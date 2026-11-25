@@ -95,6 +95,10 @@ Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 
 When the committed tree changes, regenerate INDEX. Every committed markdown change reaches the book before commit, draft or final (**DSGN-D**, ARD-CF). No orphan, no dead link, no dead anchor (**DSGN-D**, ARD-AP). A link into `raw/` is not a dead link, even though `raw/` is never committed (ARD-BW).
 Before a commit that changes markdown, rebuild the site so committed HTML matches it (ARD-CF). MkDocs / Pages nav is implementation; it must not contradict the feature tree or INDEX (**DSGN-D**).
 
+## Name collisions, merging, Change Log, plans (MUST)
+
+Before creating a feature or file, compare its name with existing ones and log a rename rather than doing it silently (document-standard DSGN-K). Merging documents keeps every decision. The Change Log is the last section and is append-only. A plan that implements SDD or the document standard includes both the skill edits and the CLAUDE-layer entries (parent DSGN-C).
+
 ## Conflicts (MUST)
 
 Detect, then report, then ask; never silently pick the spec side or the code side (**DSGN-G**). Multi-person decisions: the later decision-history entry wins; if the order is unclear, ask the user (PRD-F).

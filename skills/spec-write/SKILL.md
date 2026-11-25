@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.21"
-  spec_built_at: "2026-11-24"
-  spec_git_sha: "2bbd8a8"
+  spec_bundle_version: "1.0.22"
+  spec_built_at: "2026-11-25"
+  spec_git_sha: "e1afff8"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.21` · built 2026-11-24 · git `2bbd8a8`
+> **SDD spec bundle** `1.0.22` · built 2026-11-25 · git `e1afff8`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -65,8 +65,9 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 10. A pure standard or orchestration design may say the ownership table does not apply. If every tracker row has Owner and Evidence, link to the tracker instead of copying the table.
 11. A `file:line` citation names the commit. A renamed heading keeps the old anchor above the new title.
 12. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
-13. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
-14. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
+13. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, wayfinder asks whether to run spec-review and records a refusal (PIPE-A-D); if wayfinder is not running, ask it yourself.
+14. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
+15. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
 
 ### By type (quick)
 

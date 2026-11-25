@@ -242,7 +242,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | PRD | Product Requirements Document，需求文档：要做什么、为什么做 |
 | design | 设计文档：怎么做。放在 `design/` 目录，文件名是 `<feature>-design.md` |
 | HLD | High-Level Design，整体设计：只讲整体结构，不讲细节。本文就是 SDD 的 HLD |
-| 分篇（part）、入口文件 | design 太长时可以拆成几篇。`<feature>-design.md` 是入口文件，其他叫分篇，文件名是 `<feature>-design-<名词>.md`，名词说明这篇讲哪个方面（aspect） |
+| 分篇（part）、入口文件 | 任何类型的文档太长时都可以拆成几篇（ARD-BQ）。`<feature>-design.md` 是入口文件，其他叫分篇，文件名是 `<feature>-design-<名词>.md`，名词说明这篇讲哪个方面（aspect） |
 | decision-history | 决定记录：每条决定一行，最新的在最上面 |
 | ARD | decision-history 里一条决定的编号前缀，例如 `ARD-A`。借自业界常用的 ADR（Architecture Decision Record，架构决策记录），本套方法里写作 ARD |
 | impl-plan | Implementation plan，实现计划：先做什么、后做什么 |
@@ -386,3 +386,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-11-24 | 第 17 轮审查后：风险表的欠账改由 IMPL-Z 负责 |
 | 2026-11-24 | 第 20 轮审查后：风险表写明 IMPL-Z 已完成 |
 | 2026-11-24 | 第 23 轮审查后：术语表加「对照运行」 |
+| 2026-11-25 | 第 25 轮审查后：术语表「分篇」改为任何类型都能拆 |

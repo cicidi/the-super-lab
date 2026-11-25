@@ -49,7 +49,7 @@ last_verified: 2026-11-24
 
 **依赖：** IMPL-A。**挡住：** IMPL-B、IMPL-F、IMPL-M、IMPL-N、IMPL-R。
 
-**Verify:** 摘要里的每条 MUST 都能在 document-standard design 里找到出处；没有和 design 矛盾的说法。
+**Verify:** 摘要里的每条 MUST 都能在 document-standard design 里找到出处；`must_registry.yaml` 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。
 
 ## IMPL-D — 测试骨架和 iPhone gold 的输入
 
@@ -130,7 +130,7 @@ last_verified: 2026-11-24
 
 **依赖：** IMPL-D；语义案例部分还依赖 IMPL-Y。**挡住：** IMPL-I。
 
-**Verify:** TST-B 全部通过；TST-H 和 TST-I 需要的文件都在。
+**Verify:** TST-B 全部通过；TST-H 的机械案例文件都在。TST-I 要的 `expected_fix` 随语义案例（IMPL-Y）一起补。
 
 ## IMPL-L — 评测报告脚本
 
@@ -334,3 +334,4 @@ last_verified: 2026-11-24
 | 2026-11-24 | 第 21 轮审查后：IMPL-N 只管契约，四个例子并入 IMPL-B；IMPL-W 等 IMPL-N；IMPL-AA 加依赖 IMPL-B、IMPL-J；IMPL-AB 不再挡住 IMPL-E |
 | 2026-11-24 | 第 22 轮审查后：IMPL-AA 写明 gold v1 的基线条件；IMPL-E 加 TST-V |
 | 2026-11-24 | 第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold |
+| 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
