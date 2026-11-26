@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import build_version  # noqa: E402
 from build_sdd_reader import SDD, inline_figures, md_to_html  # noqa: E402
 
 FEATURES = ROOT / "docs/features"
@@ -794,7 +795,7 @@ def doc_page(doc: dict) -> str:
     {pager(doc["slug"])}
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · {build_version.label()}</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{asset}"></script>
@@ -846,7 +847,7 @@ def index_page() -> str:
     </section>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code> under <code>docs/features/</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code> under <code>docs/features/</code>. The Markdown is authoritative; this page is a reading view. · {build_version.label()}</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{rel_href("index.html", "assets/app.js")}"></script>
@@ -1307,7 +1308,12 @@ APP_JS = r"""
 def main() -> None:
     import argparse
 
-    argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).").parse_args()
+    parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
+    parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
+    args = parser.parse_args()
+    # Every build adds 1 to the repo's build number, printed on each page (ARD-CN).
+    if not args.no_bump:
+        build_version.bump()
     OUT.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / "styles.css").write_text(SITE_CSS, encoding="utf-8")
@@ -1320,10 +1326,10 @@ def main() -> None:
     for stale in OUT.rglob("*.html"):
         if "pipeline" in stale.relative_to(OUT).parts:
             stale.unlink()
-    print(f"Wrote {OUT} ({len(DOCS) + 1} pages)")
+    print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 
-    build_sdd_reader.main()
+    build_sdd_reader.main(bump=False)  # this run already bumped
 
 
 if __name__ == "__main__":

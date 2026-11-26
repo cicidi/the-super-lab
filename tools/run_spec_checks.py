@@ -12,6 +12,7 @@ TESTS = ROOT / "skills/spec-organize/tests"
 sys.path.insert(0, str(TESTS))
 
 from checks.book import check_book  # noqa: E402
+from checks.build_version import check_build_version  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
 from checks.registry_provenance import check_registry_provenance  # noqa: E402
 from checks.test_trace import check_test_trace  # noqa: E402
@@ -67,6 +68,7 @@ def main() -> None:
             findings.extend(check_no_commit_tree(features_root))
         findings.extend(check_index_book(ROOT))
         findings.extend(check_book(ROOT))
+        findings.extend(check_build_version(ROOT))
         findings.extend(check_publish_nav(ROOT))
         findings.extend(check_paired_html(ROOT))
         findings.extend(check_test_trace(ROOT / "docs/features/spec-driven-development"))

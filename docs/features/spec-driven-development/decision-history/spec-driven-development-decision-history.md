@@ -24,6 +24,7 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CN | 2026-11-26 | 每次生成给人看的页面都升版本号：spec 网站和 reader、spec-to-demo 的页面、发布的 Artifact 页面。HTML 用每个仓库自己的 build 号 |
 | ARD-CM | 2026-11-26 | 研究类题目用另一套文档名：proposal、synthesis、judgment-log、monitoring-plan、verification，编号 RQ-、SYN-、KJ-、MON-、VER-；证据写进 evidence 辅助文件 |
 | ARD-CL | 2026-11-24 | 划掉的 ARD 行一律保留；某篇超过行数上限要压缩时，先压缩已划掉的内容 |
 | ARD-CK | 2026-11-24 | 每次运行 `build_spec_skills.py` 都把 parent PRD 的 `version` 末位加 1，再印进 `SKILL.md`；`--check` 不升版本 |
@@ -117,6 +118,18 @@ last_verified: 2026-11-24
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-cn"></a>
+
+### ARD-CN — 每次生成页面都升版本号
+
+**原因。** ARD-CK 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。
+
+**规则。** 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 `docs/book/html/build-version.txt`，和 skill 的版本号分开。
+
+spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。
+
+**放弃的方案。** 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。
 
 <a id="ard-cm"></a>
 
@@ -890,3 +903,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
 | 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
 | 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
+| 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |

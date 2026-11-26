@@ -28,6 +28,7 @@ sys.path.insert(0, str(TESTS))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from checks.book import check_book  # noqa: E402
+from checks.build_version import check_build_version  # noqa: E402
 from checks.collision import check_collision  # noqa: E402
 from checks.figure_tree import check_figure_tree  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
@@ -73,6 +74,7 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
         findings += check_no_commit_tree(features_root)
         findings += check_index_book(ROOT)
         findings += check_book(ROOT)
+        findings += check_build_version(ROOT)
         findings += check_publish_nav(ROOT)
         findings += check_paired_html(ROOT)
         findings += check_test_trace(feature)

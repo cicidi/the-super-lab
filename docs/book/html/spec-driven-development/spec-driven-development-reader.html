@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 9095ac4 -->
+<!-- SDD reader · source .md · git ce9cd37 · build 2 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2121,13 +2121,15 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并记下拒绝、有阻塞问题时不进入 Downstream（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
 <h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
 <p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
+<h4 id="TST-AC">TST-AC — 页面上的 build 号</h4>
+<p><strong>目标：</strong> 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（<a href="decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
 <h3>Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -2502,6 +2504,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-11-26</td>
 <td>新增 TST-AB：研究类文档的检查（ARD-CM，IMPL-AC）</td>
 </tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 TST-AC：页面上的 build 号（ARD-CN）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -2525,6 +2531,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-CN</td>
+<td>2026-11-26</td>
+<td>每次生成给人看的页面都升版本号：spec 网站和 reader、spec-to-demo 的页面、发布的 Artifact 页面。HTML 用每个仓库自己的 build 号</td>
+</tr>
 <tr>
 <td>ARD-CM</td>
 <td>2026-11-26</td>
@@ -2982,6 +2993,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3>Evidence Appendix</h3>
+<a id="ard-cn"></a>
+<h4 id="ARD-CN">ARD-CN — 每次生成页面都升版本号</h4>
+<p><strong>原因。</strong> ARD-CK 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
+<p><strong>规则。</strong> 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 <code>docs/book/html/build-version.txt</code>，和 skill 的版本号分开。</p>
+<p>spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。</p>
+<p><strong>放弃的方案。</strong> 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。</p>
 <a id="ard-cm"></a>
 <h4 id="ARD-CM">ARD-CM — 研究类题目用另一套文档名和编号</h4>
 <p><strong>原因。</strong> 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。</p>
@@ -3560,6 +3577,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-11-26</td>
 <td>审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 ARD-CN：每次生成页面都升版本号</td>
 </tr>
 </tbody></table>
 </div>
@@ -5204,6 +5225,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。</li>
 <li>用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。</li>
 <li>只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。</li>
+<li>每次生成网站或 reader，本仓库的 build 号加 1，并印在每个页面上（MUST，parent ARD-CN）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。</li>
+<li>spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。</li>
 </ul>
 <h5 id="document-standard-DSGN-N-G">DSGN-N-G — 以后的 markdown 转 HTML</h5>
 <p>可以再加一份机械转换的规则，例如分篇 <code>document-standard-design-md-to-html.md</code>，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 DSGN-N-B。本篇和 <code>SPEC-HTML-STANDARD.md</code> 规定的是「要达到什么效果」。</p>
@@ -5396,6 +5419,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-11-24</td>
 <td>第 15 轮审查后：DSGN-N-H 的 html-skip 规则标 MUST</td>
 </tr>
+<tr>
+<td>2026-11-26</td>
+<td>DSGN-N-F 加两条：每次生成页面都升版本号（parent ARD-CN）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 <h2>Document Standard — 给人读的 HTML 页面（PRD）</h2>
@@ -5528,7 +5555,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 2</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{

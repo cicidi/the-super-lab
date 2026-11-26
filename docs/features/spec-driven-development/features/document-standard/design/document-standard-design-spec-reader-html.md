@@ -145,6 +145,8 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 - parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。
 - 用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。
 - 只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。
+- 每次生成网站或 reader，本仓库的 build 号加 1，并印在每个页面上（MUST，parent ARD-CN）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。
+- spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。
 
 #### DSGN-N-G — 以后的 markdown 转 HTML
 
@@ -241,3 +243,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 2026-11-24 | 第 8 轮审查后：交付物改为三个 skill，改链 ARD-CH |
 | 2026-11-24 | 第 14 轮审查后：DSGN-N-F 改为 commit 前必须重建（parent ARD-CF），去掉错别字例外 |
 | 2026-11-24 | 第 15 轮审查后：DSGN-N-H 的 html-skip 规则标 MUST |
+| 2026-11-26 | DSGN-N-F 加两条：每次生成页面都升版本号（parent ARD-CN） |

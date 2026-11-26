@@ -296,7 +296,12 @@ items:
     method: llm
     check: ''
   - id: MUST-AZ
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:151
+    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:153
     text: '可以再加一份机械转换的规则，例如分篇 `document-standard-design-md-to-html.md`，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 DSGN-N-B。本篇和 `SPEC-HTML-STANDARD.md` 规定的是「要达到什么效果」。'
     method: llm
     check: ''
+  - id: MUST-BL
+    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:148
+    text: '- 每次生成网站或 reader，本仓库的 build 号加 1，并印在每个页面上（MUST，parent ARD-CN）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。'
+    method: python
+    check: 'build_version'

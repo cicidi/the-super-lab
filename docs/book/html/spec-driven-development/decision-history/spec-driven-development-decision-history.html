@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-CN">ARD-CN</a></td>
+<td>2026-11-26</td>
+<td>每次生成给人看的页面都升版本号：spec 网站和 reader、spec-to-demo 的页面、发布的 Artifact 页面。HTML 用每个仓库自己的 build 号</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-CM">ARD-CM</a></td>
 <td>2026-11-26</td>
 <td>研究类题目用另一套文档名：proposal、synthesis、judgment-log、monitoring-plan、verification，编号 RQ-、SYN-、KJ-、MON-、VER-；证据写进 evidence 辅助文件</td>
@@ -503,6 +508,12 @@
 </tr>
 </tbody></table></div>
 <h3>Evidence Appendix</h3>
+<a id="ard-cn"></a>
+<h4 id="ARD-CN"><a class="id-ref" href="#ARD-CN">ARD-CN</a> — 每次生成页面都升版本号</h4>
+<p><strong>原因。</strong> <a class="id-ref" href="#ARD-CK">ARD-CK</a> 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
+<p><strong>规则。</strong> 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 <a href="../../build-version.txt"><code>docs/book/html/build-version.txt</code></a>，和 skill 的版本号分开。</p>
+<p>spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。</p>
+<p><strong>放弃的方案。</strong> 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。</p>
 <a id="ard-cm"></a>
 <h4 id="ARD-CM"><a class="id-ref" href="#ARD-CM">ARD-CM</a> — 研究类题目用另一套文档名和编号</h4>
 <p><strong>原因。</strong> 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。</p>
@@ -1082,13 +1093,17 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2026-11-26</td>
 <td>审查后：<a class="id-ref" href="#ARD-CM">ARD-CM</a> 写明对研究类题目改了 <a class="id-ref" href="#ARD-AE">ARD-AE</a> 的哪一部分，改正 spec-review 的说法</td>
 </tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 <a class="id-ref" href="#ARD-CN">ARD-CN</a>：每次生成页面都升版本号</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-driven-development-prd.html"><span class="label">Previous</span>Spec-Driven Development — PRD</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 2</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>
