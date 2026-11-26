@@ -27,12 +27,12 @@ metadata:
     - spec drift
     - source of truth
     - authority by concern
-  spec_bundle_version: "1.0.22"
-  spec_built_at: "2026-11-25"
-  spec_git_sha: "e1afff8"
+  spec_bundle_version: "1.0.23"
+  spec_built_at: "2026-11-26"
+  spec_git_sha: "9095ac4"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.22` · built 2026-11-25 · git `e1afff8`
+> **SDD spec bundle** `1.0.23` · built 2026-11-26 · git `9095ac4`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
