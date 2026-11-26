@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Standard — 研究类题目的文档标准 · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../../../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="research-standard-design.html" aria-current="page"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>features</span> / <span>research-standard</span> / <span>design</span> / <span>Research Standard — 研究类题目的文档标准</span></nav>
+    <article class="doc" data-doc="spec-driven-development/features/research-standard/design/research-standard-design">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>Research Standard — 研究类题目的文档标准</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2>Research Standard — 研究类题目的文档标准</h2>
+<p>本篇规定研究类题目的 feature 文档怎么写：用哪几种文档、叫什么名字、必须有哪些章节、编号怎么起、证据放在哪里、一条预测怎样从写下到验证。需求见 <a href="../prd/research-standard-prd.html">research-standard PRD</a>，决定见 parent decision-history 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>。</p>
+<p>本篇只写研究类题目和软件题目不同的地方。本篇没有写到的规则，一律按 <a href="../../document-standard/design/document-standard-design.html">document-standard design</a>、<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a> 和 <a href="../../../design/spec-driven-development-design.html">parent design</a> 里对应类型的规则执行（对应关系见 <a class="id-ref" href="#DSGN-C">DSGN-C</a>）。这三篇和本篇冲突时，研究类题目以本篇为准。本篇不规定检查脚本和 skill 怎么实现。</p>
+<p>本篇里的 PRD 编号指 research-standard PRD 的需求；ARD 编号都在 parent decision-history 里。</p>
+<p>术语和缩写见 <a href="../../../design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。本篇的 DSGN 编号只在 research-standard 内有效：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>编号</th>
+<th>讲什么</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#DSGN-A">DSGN-A</a></td>
+<td>什么题目算研究类题目</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a></td>
+<td>文档类型、目录、文件名、行数上限</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a></td>
+<td>和软件文档的对应关系</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a></td>
+<td>每种文档的必需章节</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a></td>
+<td>编号规则</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a></td>
+<td>证据怎么记</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-G">DSGN-G</a></td>
+<td>一条预测从写下到验证</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-H">DSGN-H</a></td>
+<td>外部 skill 负责什么</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-I">DSGN-I</a></td>
+<td>一个研究至少要有哪几篇</td>
+</tr>
+</tbody></table></div>
+<h3>Problem Statement</h3>
+<p>研究类题目套用软件的文档名时，遇到三个问题。</p>
+<h4>1. 名字看不出角色</h4>
+<p>prd、design、impl-plan、test-plan、decision-history 是写软件的说法。作者在 <code>~/project/stock</code> 写过一份英伟达股票研究（下文叫英伟达研究）。在那份研究里，impl-plan 写的其实是「下次该查什么、哪天回来核对」，test-plan 写的其实是「预言到期对照」。读者要读完正文才知道每篇在干什么（<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>）。</p>
+<h4>2. 证据没有可以提交的位置</h4>
+<p>按 document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>，调研资料放在不提交的 <code>raw/</code> 里。研究最核心的东西是证据，比如财报数字、股价、政策时间表；它们留在本地，换一台机器或过一年就找不到了。英伟达研究只好把这些数据写进 decision-history 的分篇，把「事件」当成「决定」来记（<a class="id-ref" href="../prd/research-standard-prd.html#PRD-B">PRD-B</a>）。</p>
+<h4>3. 预测写下以后没有规则要求回来核对</h4>
+<p>软件的 test-plan 要求马上判断通过还是不通过。研究里的预测要等几个月才知道结果，而且预测错了也有价值。现在没有规则说明预测写在哪里、到期谁来核对、错了以后改什么（<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>）。</p>
+<h3>Solution</h3>
+<p>研究类题目保留五篇文档的分工，换成研究行业的名字和编号，再加一个可以提交的证据文件。名字取自学术研究和情报分析：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>研究里的角色</th>
+<th>文档名</th>
+<th>编号</th>
+<th>名字的出处</th>
+</tr></thead><tbody>
+<tr>
+<td>研究什么、为什么、做到什么程度、范围</td>
+<td><code>proposal</code>（研究计划书）</td>
+<td><code>RQ-</code></td>
+<td>学术开题报告；RQ 是 Research Question（研究问题）</td>
+</tr>
+<tr>
+<td>综合推理和结论</td>
+<td><code>synthesis</code>（综合报告）</td>
+<td><code>SYN-</code></td>
+<td>学术研究的综合分析</td>
+</tr>
+<tr>
+<td>一条条判断</td>
+<td><code>judgment-log</code>（判断记录）</td>
+<td><code>KJ-</code></td>
+<td>情报分析；KJ 是 Key Judgment（关键判断），美国国家情报评估使用这个说法</td>
+</tr>
+<tr>
+<td>预测之后要盯什么、什么时候行动</td>
+<td><code>monitoring-plan</code>（监测计划）</td>
+<td><code>MON-</code></td>
+<td>情报分析的预警指标</td>
+</tr>
+<tr>
+<td>到期验证</td>
+<td><code>verification</code>（验证记录）</td>
+<td><code>VER-</code></td>
+<td>预测研究的事后验证</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>evidence 辅助文件</td>
+<td><code>EV-</code></td>
+<td>学术和情报通用</td>
+</tr>
+</tbody></table></div>
+<p>synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis 为准；单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人（<a class="id-ref" href="../prd/research-standard-prd.html#PRD-D">PRD-D</a>）。其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 和 verification 负责预测的闭环。</p>
+<h3>User Stories</h3>
+<p>见 <a href="../prd/research-standard-prd.html#user-stories">research-standard PRD</a>。</p>
+<h3>Implementation Decisions</h3>
+<ul>
+<li>不新增一个专门标明「研究类还是软件类」的配置字段。一篇文档属于哪一类，看它 frontmatter 里的 <code>type</code> 就知道，因为两套类型名不重复（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）。</li>
+<li>研究的决定和判断都记在本研究自己的 judgment-log 里，不写进 decision-history。</li>
+<li>检查脚本和 skill 的修改不在本篇范围内。本篇定下来以后，再按本篇改 spec-write、spec-review 和检查脚本；这项工作记在 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a>。</li>
+</ul>
+<h3>Design</h3>
+<h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — 什么题目算研究类题目</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-G">PRD-G</a>。</p>
+<p>一个题目最后交付的是对问题的认识和判断，而不是一个做出来、能控制的系统，就算研究类题目。常见的有五种：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>种类</th>
+<th>核心问题</th>
+<th>例子</th>
+</tr></thead><tbody>
+<tr>
+<td>探索</td>
+<td>这个领域有什么？</td>
+<td>现在有哪些 spec 驱动开发的工具</td>
+</tr>
+<tr>
+<td>解释</td>
+<td>为什么会这样？</td>
+<td>英伟达股价 11 月为什么大跌</td>
+</tr>
+<tr>
+<td>预测</td>
+<td>接下来会怎样？</td>
+<td>2027 年大型科技公司的 AI 投入会不会放缓</td>
+</tr>
+<tr>
+<td>评估</td>
+<td>哪个更好？</td>
+<td>几个开源框架里选哪一个</td>
+</tr>
+<tr>
+<td>学习</td>
+<td>怎样弄懂它？</td>
+<td>看懂一道著名的数学题</td>
+</tr>
+</tbody></table></div>
+<p>一个题目算不算研究类，由人在确认 feature 名字的时候决定（pipeline design 的 Map 阶段）。定为研究类以后，必须用本篇的名字和编号（<span class="lvl lvl--must">MUST</span>）。一个 feature 只能用一套名字：要么全用研究类的名字，要么全用软件的名字。一个研究里如果还要写一个工具，把工具单独建成另一个 feature。</p>
+<p>非软件题目不一定是研究类。最后要去执行一件事的题目，例如盖 shed、订行程、买手机，仍然用软件的五个名字；parent 用来打分的 iPhone 购买案例也保持不变。</p>
+<h4 id="DSGN-B"><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 文档类型、目录、文件名、行数上限</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-B">PRD-B</a>。</p>
+<p>目录和文件名的规则和 document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 一样，只是类型名不同：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>类型</th>
+<th>目录</th>
+<th>入口文件名</th>
+<th>分篇文件名</th>
+<th>行数上限（<span class="lvl lvl--must">MUST</span>）</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>docs/features/&lt;f&gt;/proposal/</code></td>
+<td><code>&lt;f&gt;-proposal.md</code></td>
+<td><code>&lt;f&gt;-proposal-&lt;名词&gt;.md</code></td>
+<td>800</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td><code>docs/features/&lt;f&gt;/synthesis/</code></td>
+<td><code>&lt;f&gt;-synthesis.md</code></td>
+<td><code>&lt;f&gt;-synthesis-&lt;名词&gt;.md</code></td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td><code>docs/features/&lt;f&gt;/judgment-log/</code></td>
+<td><code>&lt;f&gt;-judgment-log.md</code></td>
+<td><code>&lt;f&gt;-judgment-log-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
+<td>不设，只拆分篇</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td><code>docs/features/&lt;f&gt;/monitoring-plan/</code></td>
+<td><code>&lt;f&gt;-monitoring-plan.md</code></td>
+<td><code>&lt;f&gt;-monitoring-plan-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>docs/features/&lt;f&gt;/verification/</code></td>
+<td><code>&lt;f&gt;-verification.md</code></td>
+<td><code>&lt;f&gt;-verification-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
+<td>800</td>
+</tr>
+</tbody></table></div>
+<p>evidence 是辅助文件，没有自己的 <code>type</code>。它放在 judgment-log 目录里，文件名是 <code>evidence-&lt;主题&gt;.md</code>，例如 <code>judgment-log/evidence-earnings.md</code>。按 document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>，辅助文件的行数上限和所在目录的类型相同，所以 evidence 也不设上限，太长时按主题拆成几个文件。</p>
+<p><code>raw/</code> 目录的规则不变：原始资料、草稿、整篇下载的文章都放在 <code>raw/</code>，不提交。</p>
+<h4 id="DSGN-C"><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 和软件文档的对应关系</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>；<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>。</p>
+<p>本篇没有写到的规则，按下表找到对应的软件类型，执行 document-standard 里那个类型的规则。例如 judgment-log 的删除线规则，就按 decision-history 的规则执行。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>研究类型</th>
+<th>对应的软件类型</th>
+<th>内容上的差别</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>prd</code></td>
+<td>需求换成研究问题</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td><code>design</code></td>
+<td>写结论和推理过程，不写系统怎么做</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td><code>decision-history</code></td>
+<td>除了方向上的决定，还记每一个研究判断和预测</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td><code>impl-plan</code></td>
+<td>任务由日期或事件触发，不是开发任务</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>test-plan</code></td>
+<td>结果分成立、不成立、还看不出，不算通过或失败</td>
+</tr>
+<tr>
+<td>evidence 辅助文件</td>
+<td>辅助文件</td>
+<td>可以提交的证据清单</td>
+</tr>
+</tbody></table></div>
+<p>别的文档里点名软件类型的规则，这样套用：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>原规则</th>
+<th>研究类题目怎么做</th>
+</tr></thead><tbody>
+<tr>
+<td>parent design 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>：默认不自动往 decision-history 加条目，拿不准就问人</td>
+<td>照样适用于 judgment-log：AI 提出的判断，先问人再记成 <code>KJ-*</code></td>
+</tr>
+<tr>
+<td>pipeline design 的 PIPE-E-B：PRD 写清限制、偏好、时间、资源、工具五项</td>
+<td>照样适用于 proposal</td>
+</tr>
+<tr>
+<td>pipeline design：test-plan 和 impl-plan 同时开始写</td>
+<td>写下预测时，同时写 monitoring-plan 的监测项和 verification 的 Verification Schedule；Verification Log 到期后才写</td>
+</tr>
+<tr>
+<td>document-standard 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>：每个 <code>IMPL-*</code> 写依赖和挡住两行</td>
+<td>不适用于 <code>MON-*</code>，见 <a class="id-ref" href="#DSGN-D">DSGN-D</a></td>
+</tr>
+<tr>
+<td>parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>：parent 要五篇齐全</td>
+<td>改为本篇的 <a class="id-ref" href="#DSGN-I">DSGN-I</a></td>
+</tr>
+<tr>
+<td>document-standard 的 <a class="id-ref" href="#DSGN-I">DSGN-I</a>：内容分 L1 到 L4，L1 不能删</td>
+<td>研究类的 L1 是：研究问题、约束、结论、<code>KJ-*</code> 行，以及被 <code>KJ-*</code> 引用的 <code>EV-*</code> 行</td>
+</tr>
+</tbody></table></div>
+<h4 id="DSGN-D"><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 每种文档的必需章节</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>。</p>
+<p>必需章节的标题用下表的英文原文，不翻译、不编号、不能删（<span class="lvl lvl--must">MUST</span>）。某一节不适用时，保留标题，用一句话说明原因。每篇最后一节是 Change Log。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>类型</th>
+<th>必需章节</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td>Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td>Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td>Judgment Log, Evidence Appendix</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td>Schedule，以及每个监测项一个 <code>## MON-*</code> 小节</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td>Verification Schedule, Verification Log, Follow-up</td>
+</tr>
+</tbody></table></div>
+<p>各章节写什么：</p>
+<ul>
+<li><strong>proposal。</strong> Overview 写研究什么、为什么研究。Research Questions 用表格列出研究问题，每个问题一个 <code>RQ-*</code> 编号。Goals and Success Metrics 写研究要做到什么程度才算完成。Constraints 写研究必须遵守的约束，例如「不给买卖建议」。Out of Scope 写明哪些问题不研究。</li>
+<li><strong>synthesis。</strong> Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 PIPE-L 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 <code>KJ-*</code>，用 <code>SYN-*</code> 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 <code>RQ-*</code>；每个 <code>RQ-*</code> 至少在 Conclusions 里出现一次（<span class="lvl lvl--must">MUST</span>），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 <code>RQ-*</code>。Limitations 主动写出结论在什么情况下不成立。</li>
+<li><strong>judgment-log。</strong> Judgment Log 是一张表，列是 <code>ID | Date | Judgment</code>，最新的在最上面。Evidence Appendix 给每条 <code>KJ-*</code> 写五项：依据（链到 <code>EV-*</code>）、反面证据、局限、信心高低、什么情况下推翻这条判断。被推翻的判断按 decision-history 的规则划掉并链到新判断。</li>
+<li><strong>monitoring-plan。</strong> Schedule 是一张按日期排序的总表。每个 <code>## MON-*</code> 小节写三行：<code><strong>触发：</strong></code> 写日期或事件，<code><strong>关联：</strong></code> 写对应的 <code>KJ-*</code>，<code><strong>完成标准：</strong></code> 写做完是什么样子。监测项和预测无关时，<code><strong>关联：</strong></code> 写「无」。<code>MON-*</code> 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。</li>
+<li><strong>verification。</strong> Verification Schedule 列出什么时候验证哪一条。Verification Log 记录验证结果，每条一个 <code>VER-*</code>。Follow-up 写验证之后改了哪条判断、synthesis 的哪一节。</li>
+</ul>
+<h4 id="DSGN-E"><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 编号规则</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>。</p>
+<p>研究类文档用下面的编号前缀。编号的其他规则和 document-standard 的 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 一样：用字母，不用数字；写下以后不再改，也不给别的条目用；同一个 feature 的同一种文档里不重复。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>前缀</th>
+<th>用在哪里</th>
+<th>例子</th>
+</tr></thead><tbody>
+<tr>
+<td><code>RQ-</code></td>
+<td>proposal 的研究问题</td>
+<td><code>RQ-A</code></td>
+</tr>
+<tr>
+<td><code>SYN-</code></td>
+<td>synthesis 的推理小节</td>
+<td><code>SYN-B</code></td>
+</tr>
+<tr>
+<td><code>KJ-</code></td>
+<td>judgment-log 的判断</td>
+<td><code>KJ-C</code></td>
+</tr>
+<tr>
+<td><code>MON-</code></td>
+<td>monitoring-plan 的监测项</td>
+<td><code>MON-A</code></td>
+</tr>
+<tr>
+<td><code>VER-</code></td>
+<td>verification 的验证记录</td>
+<td><code>VER-A</code></td>
+</tr>
+<tr>
+<td><code>EV-</code></td>
+<td>evidence 辅助文件的证据条目</td>
+<td><code>EV-AB</code></td>
+</tr>
+<tr>
+<td><code>QUES-</code></td>
+<td>未解决的问题，和软件文档相同</td>
+<td><code>QUES-A</code></td>
+</tr>
+</tbody></table></div>
+<p>证据条目很多时，字母用完了就用两个字母，例如 <code>EV-AA</code>、<code>EV-AB</code>。<code>EV-*</code> 在整个 feature 内不重复，不论它写在哪个 evidence 文件里。</p>
+<h4 id="DSGN-F"><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 证据怎么记</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-B">PRD-B</a>。</p>
+<p>evidence 辅助文件是一张表，每条证据一行：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>列</th>
+<th>写什么</th>
+</tr></thead><tbody>
+<tr>
+<td>ID</td>
+<td><code>EV-*</code></td>
+</tr>
+<tr>
+<td>来源</td>
+<td>出处的名字，例如公司财报、某家媒体</td>
+</tr>
+<tr>
+<td>网址</td>
+<td>原文链接；只有本地文件时写 <code>raw/</code> 路径</td>
+</tr>
+<tr>
+<td>抓取日期</td>
+<td>哪天看到的这份资料</td>
+</tr>
+<tr>
+<td>摘要</td>
+<td>用自己的话写一两句，说明它证明了什么；需要原话时附一句短摘录</td>
+</tr>
+<tr>
+<td>支持的判断</td>
+<td>链到用到它的 <code>KJ-*</code></td>
+</tr>
+</tbody></table></div>
+<p>规则（<span class="lvl lvl--must">MUST</span>）：</p>
+<ul>
+<li>只写摘要和短摘录，不放整篇原文。原文可能有版权，仓库还可能是公开的。</li>
+<li>每条证据都有网址或 <code>raw/</code> 路径。两者都没有，就不能作为证据。</li>
+<li>每条 <code>KJ-*</code> 至少链到一条 <code>EV-*</code>；找不到证据时写 <code>UNKNOWN</code>，不猜。</li>
+<li>证据只记事实，不写判断。判断写在 judgment-log 里。</li>
+</ul>
+<h4 id="DSGN-G"><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 一条预测从写下到验证</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>。</p>
+<p>一条预测只写在一个地方：judgment-log 里的一条 <code>KJ-*</code>。其他文档都链到它，不重复写预测内容。到期日以这条 <code>KJ-*</code> 为准；monitoring-plan 和 verification 里的日期只是方便查找的索引。</p>
+<ol>
+<li><strong>写下预测。</strong> 在 judgment-log 加一条 <code>KJ-*</code>，写明哪天做的预测、预测什么、到哪天能知道结果、什么结果算预测错了。Evidence Appendix 照常写依据和反面证据。</li>
+<li><strong>安排监测。</strong> 在 monitoring-plan 加一条 <code>MON-*</code>，<code><strong>触发：</strong></code> 写到期日或触发事件，<code><strong>关联：</strong></code> 链到那条 <code>KJ-*</code>。</li>
+<li><strong>到期验证。</strong> 研究者或 AI 每次继续这个研究时，先看 monitoring-plan 的 Schedule 有没有到期的项。有就做验证：在 verification 加一条 <code>VER-*</code>，写验证日期、对照了哪条 <code>KJ-*</code>、结果是成立、不成立还是还看不出。结果由人确认。还看不出时，新加一条 <code>MON-*</code>，写下一次核对的日期。</li>
+<li><strong>改回结论。</strong> 预测不成立时，在 judgment-log 加一条新的 <code>KJ-*</code> 取代旧的，旧行划掉并链到新行；然后改写 synthesis 里受影响的段落，正文只写现在成立的结论。改了什么写进 verification 的 Follow-up。</li>
+</ol>
+<p>例子：9 月写下 <code>KJ-C</code>「11 月英伟达股价会跌；如果 11 月底的收盘价高于 9 月底，就算预测错了」，理由写在它的 Evidence Appendix 里。同时加 <code>MON-A</code>，触发日期是 12 月 1 日，关联写 <code>KJ-C</code>。12 月 1 日写 <code>VER-A</code>，结果是不成立。于是写 <code>KJ-H</code> 取代 <code>KJ-C</code>，把 <code>KJ-C</code> 那一行划掉并链到 <code>KJ-H</code>，改写 synthesis 的对应段落，并在 Follow-up 里记下改了什么。</p>
+<h4 id="DSGN-H"><a class="id-ref" href="#DSGN-H">DSGN-H</a> — 外部 skill 负责什么</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-F">PRD-F</a>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>工作</th>
+<th>谁负责</th>
+</tr></thead><tbody>
+<tr>
+<td>收集资料、分级来源、找反面证据</td>
+<td>academic-research-skills 这个 plugin（一次安装一组 skill 的插件）里的 deep-research skill</td>
+</tr>
+<tr>
+<td>挑战结论：有没有只挑有利的证据、有没有别的解释、有没有逻辑谬误</td>
+<td>同一个 plugin 的 devil&#x27;s advocate（专门唱反调、挑毛病的角色）</td>
+</tr>
+<tr>
+<td>把结果写成本篇规定的文档</td>
+<td>spec-write</td>
+</tr>
+<tr>
+<td>检查格式、前后是否一致、结论有没有依据</td>
+<td>spec-review；它不判断研究结论对不对</td>
+</tr>
+</tbody></table></div>
+<p>这个 plugin 的许可证是 CC BY-NC 4.0：署名后可以非商业使用，禁止商用。它以 plugin 的方式安装，不复制进本仓库（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）。</p>
+<p>没有安装这个 plugin 时，spec-write 照样按本篇写文档；收集资料和挑战结论由人或别的工具完成，并在 synthesis 的 Method 里写明用的是什么。</p>
+<h4 id="DSGN-I"><a class="id-ref" href="#DSGN-I">DSGN-I</a> — 一个研究至少要有哪几篇</h4>
+<p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>文档</th>
+<th>什么时候必须有</th>
+</tr></thead><tbody>
+<tr>
+<td>proposal</td>
+<td>每个研究都要有</td>
+</tr>
+<tr>
+<td>synthesis</td>
+<td>每个研究都要有</td>
+</tr>
+<tr>
+<td>judgment-log</td>
+<td>每个研究都要有</td>
+</tr>
+<tr>
+<td>evidence 辅助文件</td>
+<td>只要有判断引用证据，就要有</td>
+</tr>
+<tr>
+<td>monitoring-plan</td>
+<td>有预测或有按日期安排的后续工作时才要</td>
+</tr>
+<tr>
+<td>verification</td>
+<td>有预测时才要</td>
+</tr>
+</tbody></table></div>
+<p>顶层的研究类 feature 只按上表检查齐备，不按 parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 要求五篇都在。研究作为 sub-feature 放在另一个研究下面时，和 parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 一样：只检查已有的文档。</p>
+<h3>Testing Decisions</h3>
+<p>本篇是 sub-feature，按 parent design 的 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 不单独写 test-plan。检查研究类文档的测试用例，等做 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 时加进 parent test-plan。</p>
+<p>在那之前，本篇 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a> 里的 <span class="lvl lvl--must">MUST</span> 都是 Unverified: 检查脚本还不认识研究类的类型和编号（<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 完成后能测）。</p>
+<h3>Out of Scope</h3>
+<ul>
+<li>检查脚本、spec-write 和 spec-review 的修改。</li>
+<li>已有研究的迁移（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</li>
+<li>把 plugin 接进本仓库的 skill 安装脚本（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</li>
+<li>怎么做研究的方法细节，那由外部 skill 负责（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。</li>
+</ul>
+<h3>Further Notes</h3>
+<p>子问题归属：本篇是纯标准，不适用 pipeline design 的 PIPE-L 子问题归属表。研究类 feature 自己的 synthesis 要在 Method 里写这张表（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。</p>
+<h3>Alternatives Considered</h3>
+<ul>
+<li>沿用 prd、design 这些软件名字：读者看不出角色，用户认为不专业（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）。</li>
+<li>新建一个独立的「档位」配置：多一个要维护的字段，而类型名本身已经能区分。</li>
+<li>证据只放在 <code>raw/</code>：换机器或过一段时间就找不到，判断失去依据。</li>
+<li>证据放整篇原文：有版权问题。</li>
+<li>把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁，副本很快过时。</li>
+</ul>
+<h3>Drawbacks</h3>
+<ul>
+<li>同一套分工有两套名字，第一次读的人要先看 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 的对应表。</li>
+<li>检查脚本暂时不认识研究类文档，在 skill 改好之前，研究类文档只能人工检查。</li>
+</ul>
+<h3>Risks and Mitigations</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>风险</th>
+<th>应对</th>
+</tr></thead><tbody>
+<tr>
+<td>synthesis 和 judgment-log 说法不一致</td>
+<td>判断改了以后，按 <a class="id-ref" href="#DSGN-G">DSGN-G</a> 第 4 步同时改写 synthesis</td>
+</tr>
+<tr>
+<td>预测到期没人回来验证</td>
+<td>monitoring-plan 的 Schedule 按日期排序，到期项写进 verification 的 Verification Schedule</td>
+</tr>
+<tr>
+<td>evidence 里混进整篇原文</td>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 规定只写摘要和短摘录</td>
+</tr>
+</tbody></table></div>
+<h3>Open Questions</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>问题</th>
+<th>目前答案</th>
+<th>负责人</th>
+<th>是否阻塞</th>
+</tr></thead><tbody>
+<tr>
+<td id="QUES-A"><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td>检查脚本和 build 脚本怎么支持研究类文档？</td>
+<td>方向已定（用户 2026-11-26 同意）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变。工作还没做，记在 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a></td>
+<td>AI 查完人决定</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-B"><a class="id-ref" href="#QUES-B">QUES-B</a></td>
+<td>本仓库的 skill 安装脚本运行时，要不要一起装 academic-research-skills plugin？</td>
+<td>已解决：用户 2026-11-26 决定不一起装，plugin 由使用者自己安装</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-C"><a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td><code>~/project/stock</code> 里的英伟达研究要不要改成新名字？</td>
+<td>用户 2026-11-26 决定暂时不迁，等 skill 改完再定</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-D"><a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td><a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AE">ARD-AE</a> 要不要因为 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a> 划掉？</td>
+<td>已解决：用户 2026-11-26 确认不划掉；<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a> 里写明对研究类题目改了 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AE">ARD-AE</a> 的哪一部分</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
+</tbody></table></div>
+<h3>Reversibility</h3>
+<p>在还没有研究用新名字写文档之前，可以完全撤回。本篇只新增规则，不改软件文档的任何规则。撤回时删除本 sub-feature，在 parent decision-history 写一条新 ARD 划掉 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>，把 pipeline design 的 PIPE-K 改回原句，并删掉 parent design、document-standard design 和 INDEX 里指向本篇的那几行。已经用新名字写的研究，要另外改回软件的名字。</p>
+<h3>Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>日期</th>
+<th>改了什么</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-11-26</td>
+<td>新建：研究类题目的文档名、编号、必需章节、证据和预测闭环（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/research-standard-prd.html"><span class="label">Previous</span>Research Standard — 研究类题目的文档需求</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

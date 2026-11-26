@@ -55,7 +55,8 @@ docs/features/
 ├── spec-driven-development/     本 feature（parent）：PRD、本文、decision-history、impl-plan、test-plan
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
-│       └── document-standard/   sub-feature：文档标准和 reader HTML
+│       ├── document-standard/   sub-feature：文档标准和 reader HTML
+│       └── research-standard/   sub-feature：研究类题目的文档标准
 └── skill-factory/               peer feature：skill 的生产和管理
 ```
 
@@ -67,6 +68,7 @@ docs/features/
 | skill-factory | peer | 生产和管理 skill | `docs/features/skill-factory/design/` |
 | pipeline | sub-feature | 写 spec 的阶段和每阶段用的 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
 | document-standard | sub-feature | 文档标准和 reader HTML | [document-standard design](../features/document-standard/design/document-standard-design.md) |
+| research-standard | sub-feature | 研究类题目的文档标准 | [research-standard design](../features/research-standard/design/research-standard-design.md) |
 
 ### 子问题归属
 
@@ -160,6 +162,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 - **parent**（`docs/features/spec-driven-development/` 这一层，不含 `features/` 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（MUST）。
 - **sub-feature**（`features/<sub>/`）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。
+- **研究类 feature**：齐备要求见 [research-standard design](../features/research-standard/design/research-standard-design.md) 的 DSGN-I，不按上面的五篇检查。
 
 ### 旧编号对照
 
@@ -248,6 +251,13 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | impl-plan | Implementation plan，实现计划：先做什么、后做什么 |
 | test-plan | 测试计划：怎么验证做对了 |
 | how-to | 操作手册：需要人去操作结果时才写，可选 |
+| proposal | 研究计划书：研究类题目的需求文档，相当于 PRD |
+| synthesis | 综合报告：研究类题目的结论和推理过程，相当于 design |
+| judgment-log | 判断记录：研究类题目的每条判断和预测，相当于 decision-history |
+| monitoring-plan | 监测计划：预测之后盯什么、哪天行动，相当于 impl-plan |
+| verification | 验证记录：预测到期后的核对结果，相当于 test-plan |
+| 辅助文件 | 被正式文档引用、没有自己 `type` 的文件；研究类题目用它记证据，叫 evidence 文件 |
+| plugin | 一次安装一组 skill 的插件 |
 | Change Log | 每篇文档最后一节，记录这篇文档每次改了什么，只往末尾追加 |
 | frontmatter | 文档开头两行 `---` 之间的字段，例如 `feature`、`type`、`state` |
 | `raw/` | 每个 feature 下的本地草稿目录，放调研笔记、讨论记录、进度快照。不提交到 git，也不算权威 |
@@ -276,6 +286,12 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | IMPL- | impl-plan 里的任务 | IMPL-A |
 | TST- | test-plan 里的测试用例 | TST-C |
 | QUES- | 未决问题清单里的问题 | QUES-A |
+| RQ- | proposal 里的研究问题（Research Question） | RQ-A |
+| SYN- | synthesis 里的推理小节 | SYN-B |
+| KJ- | judgment-log 里的判断（Key Judgment，关键判断） | KJ-C |
+| MON- | monitoring-plan 里的监测项 | MON-A |
+| VER- | verification 里的验证记录 | VER-A |
+| EV- | evidence 文件里的证据条目 | EV-AB |
 
 编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 DSGN-B」。
 
@@ -387,3 +403,5 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-11-24 | 第 20 轮审查后：风险表写明 IMPL-Z 已完成 |
 | 2026-11-24 | 第 23 轮审查后：术语表加「对照运行」 |
 | 2026-11-25 | 第 25 轮审查后：术语表「分篇」改为任何类型都能拆 |
+| 2026-11-26 | 新增 sub-feature research-standard（ARD-CM） |
+| 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |

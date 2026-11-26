@@ -97,7 +97,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 **文件名规则（MUST）。** 提交的文档必须放在对应类型的目录里，文件名以 `<f>-<type>` 开头。有两种例外：`raw/` 下的文件；被某篇文档引用的辅助文件，它放在 `docs/features/<f>/<type>/<来源名>.md`，行数上限和它所在的类型相同。不允许单独建一个 `reference/` 类型；外部资料放在辅助文件里，或者放进 `raw/`。
 
-六种类型，每种放在哪、叫什么：
+六种类型，每种放在哪、叫什么。研究类题目另有五种类型，见 [research-standard design](../../research-standard/design/research-standard-design.md)：
 
 | 类型 | 写什么 | 目录 | 入口文件名 | 分篇文件名 |
 |---|---|---|---|---|
@@ -206,7 +206,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 ---
 ```
 
-可选字段：`spec_id`、`version`、`health`（`active`、`stale` 或 `deprecated`）、`owner`、`last_verified`、`audience`（`internal` 或 `external`，[ARD-AL](../../../decision-history/spec-driven-development-decision-history.md#ard-al)）。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。
+可选字段：`spec_id`、`version`、`health`（`active`、`stale` 或 `deprecated`）、`owner`、`last_verified`、`audience`（`internal` 或 `external`，[ARD-AL](../../../decision-history/spec-driven-development-decision-history.md#ard-al)）。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 research-standard design 的 DSGN-B、DSGN-D。
 
 **必需章节（MUST）。** 每种文档必须有下面这些 `##` 章节。标题用英文原文，不翻译、不编号、不改名、不删；可以另外加章节。比如把 Overview 写成 `## 1. 概述` 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 
@@ -270,6 +270,8 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 | `impl-plan` | `IMPL` | `IMPL-A` |
 | `test-plan` | `TST` | `TST-A` |
 | 未决问题 | `QUES` | `QUES-A` |
+
+研究类题目的前缀见 research-standard design 的 DSGN-E。
 
 **编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。
 
@@ -342,7 +344,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **编号。** `ARD-` 加字母（DSGN-F），分配后不能改。表格里的编号和 `### ARD-A — …` 小节标题里的编号一致。
 
-**推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。只推翻旧决定的一部分时，也划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）。
+**推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。只推翻旧决定的一部分时，也划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）；研究类题目的 judgment-log 相当于 decision-history，也这样用。
 
 **拆分篇。** decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。
 
@@ -523,3 +525,4 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 | 2026-11-24 | 第 16 轮审查后：DSGN-M 不再写错 DSGN-E 的 MUST 条数 |
 | 2026-11-24 | 第 17 轮审查后：QUES-A 写明 .gitignore 已改 |
 | 2026-11-24 | 第 19 轮审查后：DSGN-E 的 impl-plan 规则写明依赖、挡住各一行，没有写「无」 |
+| 2026-11-26 | DSGN-B、DSGN-E、DSGN-F、DSGN-J 各加一句，指向 research-standard design（ARD-CM） |

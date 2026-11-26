@@ -24,6 +24,7 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CM | 2026-11-26 | 研究类题目用另一套文档名：proposal、synthesis、judgment-log、monitoring-plan、verification，编号 RQ-、SYN-、KJ-、MON-、VER-；证据写进 evidence 辅助文件 |
 | ARD-CL | 2026-11-24 | 划掉的 ARD 行一律保留；某篇超过行数上限要压缩时，先压缩已划掉的内容 |
 | ARD-CK | 2026-11-24 | 每次运行 `build_spec_skills.py` 都把 parent PRD 的 `version` 末位加 1，再印进 `SKILL.md`；`--check` 不升版本 |
 | ARD-CJ | 2026-11-24 | DeepSeek 复核跑 5 次，至少 4 次一致才算定论；Claude 再逐条核对没通过或有分歧的结论，记下同意还是不同意 |
@@ -116,6 +117,24 @@ last_verified: 2026-11-24
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-cm"></a>
+
+### ARD-CM — 研究类题目用另一套文档名和编号
+
+**原因。** 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。
+
+**规则。** 分工大体不变，名字和编号换成 proposal（RQ-）、synthesis（SYN-）、judgment-log（KJ-）、monitoring-plan（MON-）、verification（VER-）。由 `type` 判断用哪一套。
+
+证据写进 judgment-log 目录下的 evidence 辅助文件（EV-），只写摘要、网址、抓取日期，不放整篇原文；`raw/` 仍不提交。
+
+一条预测只写在一条 KJ 里；MON 写触发条件，VER 写验证结果，都链到那条 KJ。synthesis 有一小节写本研究的方法。
+
+做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature [research-standard](../features/research-standard/design/research-standard-design.md) 的 design 里。
+
+**不划掉的决定。** ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。
+
+**放弃的方案。** 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。
 
 <a id="ard-cl"></a>
 
@@ -869,3 +888,5 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-11-24 | 第 10 轮审查后：ARD-CA 补上对 ARD-BE 的重述 |
 | 2026-11-24 | 第 11 轮审查后：ARD-CA 的重述分清 MUST 和 NICE，补上节点和连线上限 |
 | 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
+| 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
+| 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |

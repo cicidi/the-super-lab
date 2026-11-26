@@ -285,11 +285,19 @@ last_verified: 2026-11-24
 
 **Verify:** TST-Q 通过。
 
+## IMPL-AC — 检查脚本和 skill 支持研究类文档
+
+**目标：** 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：未开始。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** 研究类的合格样例和不合格样例通过对应检查；软件文档的检查结果和改之前一样。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -335,3 +343,4 @@ last_verified: 2026-11-24
 | 2026-11-24 | 第 22 轮审查后：IMPL-AA 写明 gold v1 的基线条件；IMPL-E 加 TST-V |
 | 2026-11-24 | 第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold |
 | 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
+| 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |

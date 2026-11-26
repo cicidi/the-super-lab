@@ -149,7 +149,7 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 
 ### PIPE-K — 非软件问题对应到五篇文档
 
-依据 PRD-K、PRD-Q：非软件的难题也用同样五篇文档，不新增文档类型。
+依据 PRD-K、PRD-Q：非软件的难题也用同样五篇文档。研究类题目分工相同，但用另一套名字和编号，见 [research-standard design](../../research-standard/design/research-standard-design.md)（[ARD-CM](../../../decision-history/spec-driven-development-decision-history.md#ard-cm)）。下表只适用于不属于研究类的非软件题目。
 
 | 内容 | 放在哪 |
 |---|---|
@@ -272,3 +272,4 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-11-24 | 第 9 轮审查后：wayfinder 不可用时改为人手维护地图目录 |
 | 2026-11-24 | 第 15 轮审查后：提交前由 wayfinder 询问审查；PIPE-A-D、PIPE-E-A、PIPE-E-B 标 MUST；放弃按阶段拆的理由跟上 ARD-CH |
 | 2026-11-24 | 第 19 轮审查后：阶段编排写明 TST-AA 静态检查规则，执行效果 Unverified |
+| 2026-11-26 | PIPE-K：研究类题目用另一套名字和编号（ARD-CM） |
