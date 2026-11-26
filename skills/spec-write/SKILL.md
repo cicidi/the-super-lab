@@ -49,16 +49,16 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 - **盖 shed**: one edit adds `PRD-A` for the permit limit. The design ownership row is `许可 | 人决定 | ARD-A`. If the setback distance was not looked up, write `UNKNOWN`.
 - **北京旅游**: add the budget requirement. Evidence is a URL. Do not invent a hotel price. The budget later drops: add a new ARD at the top of the Log, strike the old row and link the new one; in the PRD body, just rewrite the number and link the new ARD.
 - **数学题**: cite the definition's source. A lemma with no source is `UNKNOWN`. Explain "lemma" at first use, or link the glossary.
-- **股票**: the design `子问题归属` row cites the filing URL. No URL means `UNKNOWN`, not a guessed number. An open question "which fiscal year to use" is `QUES-A` in the one tracker, with owner and blocking yes/no.
+- **股票**: a research topic, so it uses the research types. Each judgment is a `KJ-*` whose basis is an `EV-*` row with the filing URL and retrieval date. No URL means `UNKNOWN`, not a guessed number. An open question "which fiscal year to use" is `QUES-A` in the one tracker, with owner and blocking yes/no.
 
 ## Process
 
 1. Read `SPEC-STANDARD.md`, `SPEC-PRESENTATION.md`, and `SPEC-HTML-STANDARD.md` (the **Site** section, ARD-BG).
-2. Decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map directory `docs/state/wayfinder-<working-name>/` (ARD-CH). On resume, read the map whose path the CLAUDE layer names.
+2. Decide whether the topic is research (it delivers knowledge and judgment, not a built system; the human confirms this with the feature name). A research feature uses the research types in `SPEC-STANDARD.md` §Research topics; every other feature uses the software types. Then decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map directory `docs/state/wayfinder-<working-name>/` (ARD-CH). On resume, read the map whose path the CLAUDE layer names.
 3. If editing, list every document that states the same fact. Edit the authority document. Replace the other copies with links.
 4. Classify each edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.
 5. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD.
-6. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no.
+6. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**; in a research feature **RQ-A**, **SYN-A**, **KJ-A**, **MON-A**, **VER-A**, **EV-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no.
 7. After create/move: regenerate INDEX when the tree changes.
 8. Cross-check before finishing: every `PRD-*` id appears in the design; every `TST-*` case names the requirement it covers; an ID from another feature names that feature ("parent test-plan 的 TST-V").
 9. On a design with sub-problems, write `子问题归属`: `| 子问题 | 归属 | 依据 |`. Owner is `AI 查`, `人决定`, or `AI 查完人决定`. 依据 is a `raw/` path, a URL, or an `ARD-*` id. If the fact was not found, write `UNKNOWN`. Do not guess. Add rows for blind spots and risks the human did not ask about.
@@ -81,6 +81,23 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 | **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM). A typo may be edited in place |
 
 After substantive spec edits, say the HTML is out of date and ask whether to rebuild with `python3 tools/build_sdd_site.py`, which rebuilds the site and the reader; rebuild before commit regardless (ARD-CF). HTML does not change the spec.
+
+### Research features
+
+Rules: `SPEC-STANDARD.md` §Research topics; authority is research-standard design.
+
+| Type | Focus |
+|---|---|
+| **proposal** | What is studied and why, **RQ-*** questions, how far to go, constraints, what is not studied |
+| **synthesis** | Summary first; this study's Method; step-by-step Analysis linking each **KJ-***; Conclusions that answer every **RQ-***; Limitations |
+| **judgment-log** | One **KJ-*** per judgment or prediction at the top of the Log; appendix entry with basis (**EV-*** or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it. Ask the human before recording a judgment the AI proposed |
+| **evidence file** | `judgment-log/evidence-<topic>.md`: one **EV-*** row per item with URL or `raw/` path, retrieval date, and a summary in your own words. Never paste a full article |
+| **monitoring-plan** | One **MON-*** per dated or event-triggered item, linked to its **KJ-*** |
+| **verification** | When an item is due, a **VER-*** with the result; then supersede the `KJ-*`, rewrite the synthesis passage, and note it in Follow-up |
+
+Before continuing a research feature, read the monitoring-plan Schedule and verify every item that is due.
+
+Gathering sources and challenging conclusions is not this skill's job. When the `academic-research-skills` plugin is installed, use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions, then write the results into the documents above. Without it, do that work by other means and say in the synthesis Method what was used.
 
 ### Section headings (MUST)
 

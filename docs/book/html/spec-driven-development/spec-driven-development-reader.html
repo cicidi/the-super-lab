@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 39b00dc -->
+<!-- SDD reader · source .md · git 6147fb5 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1413,6 +1413,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td><code>skills/spec-organize/tests/mock-mcp/</code></td>
 </tr>
 <tr>
+<td>研究类题目的文档（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）</td>
+<td>spec-write 按研究类的名字写；spec-review 查格式、一致和依据，不判断结论对不对</td>
+</tr>
+<tr>
 <td>四个例子（PRD-Q）</td>
 <td>写进 spec-write、spec-review 的 <code>SKILL.md</code> 正文，由 TST-S 检查；wayfinder 不需要</td>
 </tr>
@@ -1530,6 +1534,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-11-25</td>
 <td>第 25 轮审查后：wayfinder 每个 SDD 任务都用</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>能力表加一行：研究类题目的文档（ARD-CM）</td>
 </tr>
 </tbody></table>
 </div>
@@ -1727,9 +1735,9 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>评测不用这个 mock，所以它不挡住评测。</p>
 <p><strong>Verify:</strong> TST-Q 通过。</p>
 <h3 id="IMPL-AC">IMPL-AC — 检查脚本和 skill 支持研究类文档</h3>
-<p><strong>目标：</strong> 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：未开始。</p>
+<p><strong>目标：</strong> 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：已完成（2026-11-26）；DeepSeek 复核结果还没重跑。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
-<p><strong>Verify:</strong> 研究类的合格样例和不合格样例通过对应检查；软件文档的检查结果和改之前一样。</p>
+<p><strong>Verify:</strong> parent test-plan 的 TST-AB 通过；软件文档的检查结果和改之前一样。</p>
 <h3>Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
@@ -1867,6 +1875,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-11-26</td>
 <td>新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM）</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>IMPL-AC 已完成，Verify 改为 TST-AB</td>
 </tr>
 </tbody></table>
 </div>
@@ -2107,13 +2119,15 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
 <h4 id="TST-AA">TST-AA — wayfinder 执行进度规则</h4>
 <p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并记下拒绝、有阻塞问题时不进入 Downstream（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
+<p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <h3>Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -2483,6 +2497,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-11-25</td>
 <td>第 25 轮审查后：TST-H 机械和语义案例分开引用；TST-I 标 Unverified</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 TST-AB：研究类文档的检查（ARD-CM，IMPL-AC）</td>
 </tr>
 </tbody></table>
 </div>

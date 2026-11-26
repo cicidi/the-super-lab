@@ -68,7 +68,7 @@ synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis
 
 - 不新增一个专门标明「研究类还是软件类」的配置字段。一篇文档属于哪一类，看它 frontmatter 里的 `type` 就知道，因为两套类型名不重复（ARD-CM）。
 - 研究的决定和判断都记在本研究自己的 judgment-log 里，不写进 decision-history。
-- 检查脚本和 skill 的修改不在本篇范围内。本篇定下来以后，再按本篇改 spec-write、spec-review 和检查脚本；这项工作记在 parent impl-plan 的 IMPL-AC。
+- 检查脚本和 skill 怎么实现不在本篇范围内。按本篇修改 spec-write、spec-review 和检查脚本的工作，记在 parent impl-plan 的 IMPL-AC。
 
 ## Design
 
@@ -241,13 +241,22 @@ evidence 辅助文件是一张表，每条证据一行：
 
 ## Testing Decisions
 
-本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查研究类文档的测试用例，等做 parent impl-plan 的 IMPL-AC 时加进 parent test-plan。
+本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查研究类文档的测试用例是 parent test-plan 的 TST-AB。
 
-在那之前，本篇 DSGN-B、DSGN-D、DSGN-E、DSGN-F 里的 MUST 都是 Unverified: 检查脚本还不认识研究类的类型和编号（IMPL-AC 完成后能测）。
+| 规则 | 怎么检查 |
+|---|---|
+| DSGN-B 的类型、目录、文件名、行数上限 | 检查脚本 |
+| DSGN-D 的必需章节、Judgment Log 的表头、`MON-*` 的三行 | 检查脚本 |
+| DSGN-D 的每个 `RQ-*` 在 Conclusions 里出现 | 检查脚本 |
+| DSGN-E 的编号用字母、`EV-*` 在 feature 内不重复 | 检查脚本 |
+| DSGN-F 的每条 `KJ-*` 链到 `EV-*` 或写 `UNKNOWN`、每条证据有网址或 `raw/` 路径 | 检查脚本 |
+| DSGN-A 的一个 feature 只用一套名字；DSGN-I 的三篇必须有 | 检查脚本 |
+| DSGN-F 的不放整篇原文、证据只记事实 | Unverified: 脚本分不清摘要和原文（要靠 spec-review 人工判断） |
+| DSGN-G 的预测闭环：到期有 `VER-*`、预测不成立时有新 `KJ-*` | Unverified: 脚本不知道今天的日期和预测的到期日（要靠 spec-review 人工判断） |
 
 ## Out of Scope
 
-- 检查脚本、spec-write 和 spec-review 的修改。
+- 检查脚本、spec-write 和 spec-review 的实现细节。
 - 已有研究的迁移（QUES-C）。
 - 把 plugin 接进本仓库的 skill 安装脚本（QUES-B）。
 - 怎么做研究的方法细节，那由外部 skill 负责（DSGN-H）。
@@ -267,7 +276,7 @@ evidence 辅助文件是一张表，每条证据一行：
 ## Drawbacks
 
 - 同一套分工有两套名字，第一次读的人要先看 DSGN-C 的对应表。
-- 检查脚本暂时不认识研究类文档，在 skill 改好之前，研究类文档只能人工检查。
+- 预测有没有到期验证、证据是不是整篇原文，检查脚本查不了，只能靠人和 spec-review。
 
 ## Risks and Mitigations
 
@@ -281,7 +290,7 @@ evidence 辅助文件是一张表，每条证据一行：
 
 | ID | 问题 | 目前答案 | 负责人 | 是否阻塞 |
 |---|---|---|---|---|
-| QUES-A | 检查脚本和 build 脚本怎么支持研究类文档？ | 方向已定（用户 2026-11-26 同意）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变。工作还没做，记在 parent impl-plan 的 IMPL-AC | AI 查完人决定 | 否 |
+| QUES-A | 检查脚本和 build 脚本怎么支持研究类文档？ | 已解决（2026-11-26）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变；见 parent impl-plan 的 IMPL-AC 和 parent test-plan 的 TST-AB | AI 查完人决定 | 否 |
 | QUES-B | 本仓库的 skill 安装脚本运行时，要不要一起装 academic-research-skills plugin？ | 已解决：用户 2026-11-26 决定不一起装，plugin 由使用者自己安装 | 人决定 | 否 |
 | QUES-C | `~/project/stock` 里的英伟达研究要不要改成新名字？ | 用户 2026-11-26 决定暂时不迁，等 skill 改完再定 | 人决定 | 否 |
 | QUES-D | ARD-AE 要不要因为 ARD-CM 划掉？ | 已解决：用户 2026-11-26 确认不划掉；ARD-CM 里写明对研究类题目改了 ARD-AE 的哪一部分 | 人决定 | 否 |
@@ -295,3 +304,4 @@ evidence 辅助文件是一张表，每条证据一行：
 | 日期 | 改了什么 |
 |---|---|
 | 2026-11-26 | 新建：研究类题目的文档名、编号、必需章节、证据和预测闭环（ARD-CM） |
+| 2026-11-26 | 检查脚本已支持研究类文档：Testing Decisions 写明每条规则怎么检查，QUES-A 已解决（IMPL-AC、TST-AB） |

@@ -6,11 +6,14 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from checks.doc_types import ALL_ID_PREFIXES
+
+_PREFIX = "|".join(ALL_ID_PREFIXES + ("OQ",))
 # Bare numeric or pseudo-prefix permanent IDs (sample patterns)
 # Permanent requirement-style IDs with numeric suffix (not norm examples in prose).
 BAD = re.compile(
-    r"^\s*(?:[-*]|\d+\.)?\s*\*\*(?:PRD|DSGN|ARD|IMPL|TST|QUES|OQ)-\d+\*\*"
-    r"|^\s*\|\s*(?:PRD|DSGN|ARD|IMPL|TST|QUES|OQ)-\d+\s*\|"
+    rf"^\s*(?:[-*]|\d+\.)?\s*\*\*(?:{_PREFIX})-\d+\*\*"
+    rf"|^\s*\|\s*(?:{_PREFIX})-\d+\s*\|"
 )
 
 

@@ -6,17 +6,20 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-COMMITTED_TYPES = frozenset(
-    {"prd", "design", "impl-plan", "test-plan", "decision-history", "how-to"}
-)
+from checks.doc_types import ALL_TYPES
+
+COMMITTED_TYPES = frozenset(ALL_TYPES)
 ENTRY_RE = re.compile(
-    r"^([a-z0-9]+(?:-[a-z0-9]+)*)-(prd|design|impl-plan|test-plan|decision-history|how-to)(?:-[a-z0-9-]+)?\.md$"
+    rf"^([a-z0-9]+(?:-[a-z0-9]+)*)-({'|'.join(ALL_TYPES)})(?:-[a-z0-9-]+)?\.md$"
 )
 # Part suffixes (ARD-G, ARD-BQ): an aspect noun for prd/design/test-plan/how-to,
 # a zero-padded sequence plus phase/period name for impl-plan/decision-history.
 NOUN_PART = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 SEQ_PART = r"[0-9]{2,}-[a-z0-9]+(?:-[a-z0-9]+)*"
-SEQ_TYPES = frozenset({"impl-plan", "decision-history"})
+# Research: judgment-log, monitoring-plan and verification grow over time (research-standard DSGN-B).
+SEQ_TYPES = frozenset(
+    {"impl-plan", "decision-history", "judgment-log", "monitoring-plan", "verification"}
+)
 
 
 @dataclass(frozen=True)

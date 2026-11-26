@@ -22,6 +22,7 @@ HELPER = {
     "impl_tasks": "part of MUST-K (done line, two-way edges); execution order and read-before-write need the LLM judge",
     "paired_html": "hand-maintained HTML matches its md (ARD-AK); the HTML freshness MUST is llm-scored, TST-R checks the reader",
     "registry_provenance": "tooling: registry items resolve to their source",
+    "research": "research-standard design MUSTs (MON lines, KJ cites EV or UNKNOWN, EV ids, RQ answered); that design is not a registry source yet",
     "section_refs": "NICE: section references resolve",
     "struck_links": "part of the ARD-BM edits rule (llm-scored): body links to struck ARDs",
     "test_trace": "tooling: every parent PRD id appears in the test plan's Traceability table",
@@ -29,7 +30,7 @@ HELPER = {
 }
 
 # Every module under checks/ except package and shared plumbing.
-NOT_CHECKS = {"__init__", "runners"}
+NOT_CHECKS = {"__init__", "runners", "doc_types"}
 IMPLEMENTED = {
     p.stem for p in CHECKS.glob("*.py") if not p.name.startswith("._") and p.stem not in NOT_CHECKS
 }

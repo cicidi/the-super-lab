@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from checks.doc_types import RESEARCH_REQUIRED_TYPES, RESEARCH_TYPES
+
 TYPES = ("prd", "design", "impl-plan", "test-plan", "decision-history")
 
 
@@ -31,7 +33,9 @@ def check_parent_complete(feature_root: Path) -> list[Finding]:
     rel = feature_root.as_posix()
     findings: list[Finding] = []
     slug = feature_root.name
-    for t in TYPES:
+    # A research feature needs three types, not five (research-standard DSGN-I).
+    research = any((feature_root / t).is_dir() for t in RESEARCH_TYPES)
+    for t in RESEARCH_REQUIRED_TYPES if research else TYPES:
         dirp = feature_root / t
         if not dirp.is_dir():
             findings.append(Finding("parent_complete", rel, f"missing directory `{t}/`"))

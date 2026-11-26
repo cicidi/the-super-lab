@@ -19,9 +19,19 @@ FEATURES = ROOT / "docs/features"
 OUT = ROOT / "docs/book/html"
 ASSETS = OUT / "assets"
 
-TYPE_RANK = {"prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5}
-NAV_ORDER = ("prd", "decision-history", "design", "impl-plan", "test-plan", "how-to")
-NAV_NUM = {"prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6"}
+# Research types sit beside the software type they map to (ARD-CM); a feature uses one set.
+TYPE_RANK = {
+    "prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5,
+    "proposal": 0, "synthesis": 1, "monitoring-plan": 2, "verification": 3, "judgment-log": 4,
+}
+NAV_ORDER = (
+    "prd", "proposal", "decision-history", "judgment-log", "design", "synthesis",
+    "impl-plan", "monitoring-plan", "test-plan", "verification", "how-to",
+)
+NAV_NUM = {
+    "prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6",
+    "proposal": "1", "judgment-log": "2", "synthesis": "3", "monitoring-plan": "4", "verification": "5",
+}
 
 
 def _title(path: Path) -> str:
@@ -118,7 +128,7 @@ def _retarget_links(body: str, md_path: Path, page: Path | None = None) -> str:
     return re.sub(r'href="([^"]*)"', repl, body)
 
 
-_ID = r"(?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES)-[A-Z]+(?:-[A-Z]+)*"
+_ID = r"(?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES|RQ|SYN|KJ|MON|VER|EV)-[A-Z]+(?:-[A-Z]+)*"
 _ID_RE = re.compile(rf"\b({_ID})\b")
 
 

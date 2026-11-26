@@ -77,6 +77,8 @@ Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an o
 missing any of prd, design, decision-history, impl-plan, test-plan → severity **≥3**
 (parent design **DSGN-E**, **TST-N**).
 
+**Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names. A research feature root needs proposal, synthesis and judgment-log only.
+
 **Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `skills/SDD-DELIVERABLES.md`.
 
 **Contract authority:** `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
@@ -92,7 +94,7 @@ Illustrations, not gold. Report only. Do not edit the spec.
 - **盖 shed**: a design that skips the permit limit is severity 4. Write the gap under `docs/features/garden-shed/raw/review/`.
 - **北京旅游**: "the hotel is cheap" with no source is severity 3. Ask for a URL, or require `UNKNOWN`.
 - **数学题**: a heading `## 1. 概述` is a mechanical MUST. Suggest the English unnumbered heading. Do not rename it yourself. A proof step that uses "紧集" without explaining it is a readability finding at severity 3.
-- **股票**: a price target with no filing citation is severity 4. The report goes in `raw/review/`, not a committed `docs/work-review/`.
+- **股票**: a research feature. A `KJ-*` price judgment whose appendix cites no `EV-*` and does not say `UNKNOWN` is severity 4. Do not judge whether the judgment is right. The report goes in `raw/review/`, not a committed `docs/work-review/`.
 
 ## Process
 

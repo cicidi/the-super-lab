@@ -137,7 +137,7 @@
 <ul>
 <li>不新增一个专门标明「研究类还是软件类」的配置字段。一篇文档属于哪一类，看它 frontmatter 里的 <code>type</code> 就知道，因为两套类型名不重复（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）。</li>
 <li>研究的决定和判断都记在本研究自己的 judgment-log 里，不写进 decision-history。</li>
-<li>检查脚本和 skill 的修改不在本篇范围内。本篇定下来以后，再按本篇改 spec-write、spec-review 和检查脚本；这项工作记在 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a>。</li>
+<li>检查脚本和 skill 怎么实现不在本篇范围内。按本篇修改 spec-write、spec-review 和检查脚本的工作，记在 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a>。</li>
 </ul>
 <h3>Design</h3>
 <h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — 什么题目算研究类题目</h4>
@@ -481,11 +481,47 @@
 </tbody></table></div>
 <p>顶层的研究类 feature 只按上表检查齐备，不按 parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 要求五篇都在。研究作为 sub-feature 放在另一个研究下面时，和 parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 一样：只检查已有的文档。</p>
 <h3>Testing Decisions</h3>
-<p>本篇是 sub-feature，按 parent design 的 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 不单独写 test-plan。检查研究类文档的测试用例，等做 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 时加进 parent test-plan。</p>
-<p>在那之前，本篇 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a> 里的 <span class="lvl lvl--must">MUST</span> 都是 Unverified: 检查脚本还不认识研究类的类型和编号（<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 完成后能测）。</p>
+<p>本篇是 sub-feature，按 parent design 的 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 不单独写 test-plan。检查研究类文档的测试用例是 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>规则</th>
+<th>怎么检查</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 的类型、目录、文件名、行数上限</td>
+<td>检查脚本</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的必需章节、Judgment Log 的表头、<code>MON-*</code> 的三行</td>
+<td>检查脚本</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的每个 <code>RQ-*</code> 在 Conclusions 里出现</td>
+<td>检查脚本</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a> 的编号用字母、<code>EV-*</code> 在 feature 内不重复</td>
+<td>检查脚本</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的每条 <code>KJ-*</code> 链到 <code>EV-*</code> 或写 <code>UNKNOWN</code>、每条证据有网址或 <code>raw/</code> 路径</td>
+<td>检查脚本</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-A">DSGN-A</a> 的一个 feature 只用一套名字；<a class="id-ref" href="#DSGN-I">DSGN-I</a> 的三篇必须有</td>
+<td>检查脚本</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的不放整篇原文、证据只记事实</td>
+<td>Unverified: 脚本分不清摘要和原文（要靠 spec-review 人工判断）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-G">DSGN-G</a> 的预测闭环：到期有 <code>VER-*</code>、预测不成立时有新 <code>KJ-*</code></td>
+<td>Unverified: 脚本不知道今天的日期和预测的到期日（要靠 spec-review 人工判断）</td>
+</tr>
+</tbody></table></div>
 <h3>Out of Scope</h3>
 <ul>
-<li>检查脚本、spec-write 和 spec-review 的修改。</li>
+<li>检查脚本、spec-write 和 spec-review 的实现细节。</li>
 <li>已有研究的迁移（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</li>
 <li>把 plugin 接进本仓库的 skill 安装脚本（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</li>
 <li>怎么做研究的方法细节，那由外部 skill 负责（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。</li>
@@ -503,7 +539,7 @@
 <h3>Drawbacks</h3>
 <ul>
 <li>同一套分工有两套名字，第一次读的人要先看 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 的对应表。</li>
-<li>检查脚本暂时不认识研究类文档，在 skill 改好之前，研究类文档只能人工检查。</li>
+<li>预测有没有到期验证、证据是不是整篇原文，检查脚本查不了，只能靠人和 spec-review。</li>
 </ul>
 <h3>Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -534,7 +570,7 @@
 <tr>
 <td id="QUES-A"><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>检查脚本和 build 脚本怎么支持研究类文档？</td>
-<td>方向已定（用户 2026-11-26 同意）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变。工作还没做，记在 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a></td>
+<td>已解决（2026-11-26）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变；见 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 和 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a></td>
 <td>AI 查完人决定</td>
 <td>否</td>
 </tr>
@@ -570,6 +606,10 @@
 <tr>
 <td>2026-11-26</td>
 <td>新建：研究类题目的文档名、编号、必需章节、证据和预测闭环（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>检查脚本已支持研究类文档：Testing Decisions 写明每条规则怎么检查，<a class="id-ref" href="#QUES-A">QUES-A</a> 已解决（<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -8,6 +8,8 @@ Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a f
 
 `prd` | `design` | `impl-plan` | `test-plan` | `decision-history` | `how-to` — under `docs/features/<f>/`. Local only: `raw/**`, `.scratch/`, `docs/state/` (wayfinder maps before a feature is named, ARD-CH).
 
+Research topics use five other types: `proposal` | `synthesis` | `judgment-log` | `monitoring-plan` | `verification` — see **Research topics** below (ARD-CM).
+
 ## Path & filename (MUST)
 
 - Root: `docs/features/<f>/` (sub: `docs/features/<parent>/features/<sub>/`, frontmatter `feature` = **sub** slug).
@@ -106,6 +108,27 @@ Detect, then report, then ask; never silently pick the spec side or the code sid
 ## Figures (MUST, ARD-CA)
 
 A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename.
+
+## Research topics (MUST, ARD-CM)
+
+**Authoritative spec:** `docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
+
+| Research type | Follows the rules of | ID prefix | Required headings |
+|---|---|---|---|
+| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed |
+| `synthesis` | `design` | `SYN-` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
+| `judgment-log` | `decision-history` | `KJ-` | Judgment Log, Evidence Appendix |
+| `monitoring-plan` | `impl-plan` | `MON-` | Schedule, plus one `## MON-*` section per item |
+| `verification` | `test-plan` | `VER-` | Verification Schedule, Verification Log, Follow-up |
+
+- **Paths.** `docs/features/<f>/<type>/<f>-<type>.md`. Parts: `<f>-proposal-<noun>.md`, `<f>-synthesis-<noun>.md`; `judgment-log`, `monitoring-plan` and `verification` parts use `<NN>-<period>`. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.
+- **Evidence.** Committed evidence is a supporting file `judgment-log/evidence-<topic>.md`: one `EV-*` row per item with source, URL or `raw/` path, retrieval date, a summary in your own words, and the `KJ-*` it supports. No full copies of articles. `EV-*` ids are unique in the feature. `raw/` stays local.
+- **Judgments.** The Judgment Log table is `ID | Date | Judgment`, newest first. Each `KJ-*` appendix entry gives basis (`EV-*`, or `UNKNOWN`), counter-evidence, limits, confidence, and what would overturn it. Supersede as in decision-history: strike the row and link the new `KJ-*`.
+- **Synthesis.** Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every `RQ-*` appears in Conclusions. Method states this study's sources and standards and carries the ownership table.
+- **Predictions.** A prediction is written once, as a `KJ-*` with its due date and what counts as wrong. A `MON-*` item has `**触发：**`, `**关联：**` (the `KJ-*`, or 无) and `**完成标准：**`; it has no 依赖/挡住 lines. At the due date a `VER-*` records holds, fails, or cannot tell yet. A failed prediction gets a new `KJ-*`, a rewritten synthesis passage, and a Follow-up entry.
+- **Completeness.** A research feature needs proposal, synthesis and judgment-log. monitoring-plan and verification are needed only when there are predictions or dated follow-up work.
+
+Rules this section does not state come from the software type in the second column.
 
 ## Chapter 1 — Path, permission, scope
 

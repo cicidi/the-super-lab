@@ -6,10 +6,10 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from checks.doc_types import ALL_TYPES
+
 REQUIRED = ("feature", "type", "state")
-VALID_TYPES = frozenset(
-    {"prd", "design", "impl-plan", "test-plan", "decision-history", "how-to"}
-)
+VALID_TYPES = frozenset(ALL_TYPES)
 VALID_STATE = frozenset({"draft", "final"})
 VALID_AUDIENCE = frozenset({"internal", "external"})
 

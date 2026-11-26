@@ -18,6 +18,7 @@ from checks.ids import check_ids
 from checks.impl_tasks import check_impl_tasks
 from checks.open_questions import check_open_questions
 from checks.paths import check_committed_path, is_supporting_file
+from checks.research import check_judgment_evidence, check_monitoring_items
 from checks.resolved_refs import check_resolved_refs
 from checks.section_refs import check_section_refs
 from checks.sections import check_sections
@@ -45,6 +46,8 @@ RUNNERS = [
     check_resolved_refs,
     check_diagram_steps,
     check_figures,
+    check_monitoring_items,
+    check_judgment_evidence,
 ]
 
 

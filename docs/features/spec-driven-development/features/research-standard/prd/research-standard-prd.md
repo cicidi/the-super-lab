@@ -45,7 +45,7 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 
 ## Out of Scope
 
-- 检查脚本和 skill 怎么支持这套文档。先改 spec，spec 定下来以后再改 skill（用户 2026-11-26）。
+- 检查脚本和 skill 怎么实现对这套文档的支持。那是 parent impl-plan 的 IMPL-AC。
 - 把 `~/project/stock` 里已有的英伟达研究迁移到新名字。迁不迁由人决定，见 design 的 QUES-C。
 - 给出投资建议。这是具体研究自己的约束，写在各研究的 proposal 里。
 

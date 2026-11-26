@@ -36,6 +36,7 @@ last_verified: 2026-11-20
 | 结论要有依据，查不到写 `UNKNOWN`（PRD-N） | spec-write 写，spec-review 查 |
 | 本科生读得懂（PRD-M） | spec-write 写的时候遵守；spec-review 发现读不懂的地方，作为问题报出来；最终由 TST-V 判定 |
 | mock MCP 服务器（PRD-O） | `skills/spec-organize/tests/mock-mcp/` |
+| 研究类题目的文档（research-standard design，[ARD-CM](../decision-history/spec-driven-development-decision-history.md#ard-cm)） | spec-write 按研究类的名字写；spec-review 查格式、一致和依据，不判断结论对不对 |
 | 四个例子（PRD-Q） | 写进 spec-write、spec-review 的 `SKILL.md` 正文，由 TST-S 检查；wayfinder 不需要 |
 
 ## User Stories
@@ -111,3 +112,4 @@ last_verified: 2026-11-20
 | 2026-11-24 | 第 12 轮审查后：spec-write 的改动上限写上新建文件例外（ARD-CE） |
 | 2026-11-24 | 第 19 轮审查后：Testing Decisions 加 TST-AA |
 | 2026-11-25 | 第 25 轮审查后：wayfinder 每个 SDD 任务都用 |
+| 2026-11-26 | 能力表加一行：研究类题目的文档（ARD-CM） |

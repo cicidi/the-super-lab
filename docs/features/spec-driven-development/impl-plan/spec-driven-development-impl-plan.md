@@ -287,11 +287,11 @@ last_verified: 2026-11-24
 
 ## IMPL-AC — 检查脚本和 skill 支持研究类文档
 
-**目标：** 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：未开始。
+**目标：** 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：已完成（2026-11-26）；DeepSeek 复核结果还没重跑。
 
 **依赖：** 无。**挡住：** 无。
 
-**Verify:** 研究类的合格样例和不合格样例通过对应检查；软件文档的检查结果和改之前一样。
+**Verify:** parent test-plan 的 TST-AB 通过；软件文档的检查结果和改之前一样。
 
 ## Execution order
 
@@ -344,3 +344,4 @@ last_verified: 2026-11-24
 | 2026-11-24 | 第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold |
 | 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
 | 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |
+| 2026-11-26 | IMPL-AC 已完成，Verify 改为 TST-AB |
