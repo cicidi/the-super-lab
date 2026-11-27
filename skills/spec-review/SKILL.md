@@ -22,12 +22,12 @@ metadata:
     - check work
     - accept work
     - challenge this
-  spec_bundle_version: "1.0.24"
-  spec_built_at: "2026-11-26"
-  spec_git_sha: "f77f24d"
+  spec_bundle_version: "1.0.26"
+  spec_built_at: "2026-11-27"
+  spec_git_sha: "f9a8817"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.24` · built 2026-11-26 · git `f77f24d`
+> **SDD spec bundle** `1.0.26` · built 2026-11-27 · git `f9a8817`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -67,7 +67,7 @@ Also load `skills/spec-organize/SPEC-STANDARD.md` for **mechanical MUST** checks
 (**ARD-P**: format rules are checked by script, not by judgment): path/filename, frontmatter, letter IDs, decision-log shape, size caps,
 INDEX/dead links, and name collisions (two features, files, or IDs with the same name). `reference/` is not a committed type; `raw/` may exist locally and must not be committed — **suggest fixes only**, never apply edits.
 
-Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough, or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
+Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
 
 **Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix. A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 
@@ -77,7 +77,7 @@ Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an o
 missing any of prd, design, decision-history, impl-plan, test-plan → severity **≥3**
 (parent design **DSGN-E**, **TST-N**).
 
-**Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names. A research feature root needs proposal, synthesis and judgment-log only.
+**Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names; a `KJ-*` with no `- 确认：` line, or a judgment-log or synthesis marked `state: final` while one is `待确认`; a prediction without `- 到期日：` as a full date, without `- 什么结果算错：`, with a failure condition nobody could check objectively on the due date (「偏软」, 「明显加大」) or one dated after the due date, or with no `MON-*` naming it; an evidence table without `来源级别` (`原文`/`转述`/`百科`); a struck `EV-*` that names no replacement or is still cited as basis; body text carrying dated review notes (「2026-11-26 核对：」) instead of the current position; a committed review report (it belongs in `raw/review/`). A research feature root needs proposal, synthesis and judgment-log only.
 
 **Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `skills/SDD-DELIVERABLES.md`.
 

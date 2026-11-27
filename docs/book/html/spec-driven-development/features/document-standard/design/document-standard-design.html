@@ -504,7 +504,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>编号的范围（<span class="lvl lvl--must">MUST</span>）。</strong> 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>，例如 <code>document-standard/DSGN-B</code>，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。</p>
 <p><strong>整体设计的例外。</strong> parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要编号（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ac">ARD-AC</a>）。</p>
 <p><strong>检查方法。</strong> <code>ids.py</code> 检查文档里有没有 <code>PRD-1</code> 这类数字编号，有就报错。</p>
-<p><strong>改已有正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，正文的旧版本从 git 历史里找。错别字直接改（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
+<p><strong>改已有正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）；正文的旧版本从 git 历史里找。错别字直接改（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
 <p>AI 每次改动的大小上限（不超过 10 行，并且不超过 200 字符）不归本篇管，见 parent design 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a>。</p>
 <hr>
 <h4 id="DSGN-G"><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 冲突时以谁为准</h4>
@@ -577,7 +577,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>顺序。</strong> 新决定写在 Decision Log 的最上面，越往下越早。</p>
 <p><strong>每条都有一节说明（<span class="lvl lvl--must">MUST</span>）。</strong> 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。</p>
 <p><strong>编号。</strong> <code>ARD-</code> 加字母（<a class="id-ref" href="#DSGN-F">DSGN-F</a>），分配后不能改。表格里的编号和 <code>### ARD-A — …</code> 小节标题里的编号一致。</p>
-<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减时，不删被划掉的文字。只推翻旧决定的一部分时，也划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。这是整套 spec 里唯一使用删除线的地方（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）；研究类题目的 judgment-log 相当于 decision-history，也这样用。</p>
+<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减时，不删被划掉的文字。只推翻旧决定的一部分时，也划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。这是整套 spec 里唯一使用删除线的地方（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）；研究类题目的 judgment-log 相当于 decision-history，也这样用；它目录下的 evidence 文件同样可以用（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）。</p>
 <p><strong>拆分篇。</strong> decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。</p>
 <p><strong>什么时候加一条。</strong> 规则只写在一处：<a href="../../../design/spec-driven-development-design.html#dsgn-b">parent design 的 DSGN-B</a>。另外，改名、撞名这类流程要求记录的事（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）也要加一条。</p>
 <hr>
@@ -973,13 +973,17 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-11-26</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a> 各加一句，指向 research-standard design（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）</td>
 </tr>
+<tr>
+<td>2026-11-27</td>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的删除线规则加上研究类题目的例外（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="document-standard-design-spec-reader-html.html"><span class="label">Previous</span>Document Standard — 给人读的 HTML 页面（Design）</a><a class="next" href="../../research-standard/prd/research-standard-prd.html"><span class="label">Next</span>Research Standard — 研究类题目的文档需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 3</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 4</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

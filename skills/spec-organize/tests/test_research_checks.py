@@ -101,7 +101,7 @@ def test_monitoring_item_does_not_need_dependency_lines():
 
 def test_neg_judgment_without_evidence_or_unknown():
     text = (STUDY / "judgment-log/demo-study-judgment-log.md").read_text(encoding="utf-8")
-    text = text.replace("Basis: EV-A. Counter-evidence: none found.", "Basis: trust me. Counter-evidence: none found.")
+    text = text.replace("- 依据：EV-A\n- 反面证据：none found", "- 依据：trust me\n- 反面证据：none found")
     findings = check_judgment_evidence(Path("demo-study-judgment-log.md"), text)
     assert any("KJ-A" in f.message for f in findings)
     assert not any("KJ-B" in f.message for f in findings)
@@ -133,7 +133,7 @@ def test_neg_evidence_row_without_locator(tmp_path):
 def test_neg_judgment_cites_unknown_evidence_id(tmp_path):
     study = _copy(tmp_path)
     log = study / "judgment-log/demo-study-judgment-log.md"
-    log.write_text(log.read_text(encoding="utf-8").replace("Basis: EV-A. Counter-evidence: none found.", "Basis: EV-Z. Counter-evidence: none found."), encoding="utf-8")
+    log.write_text(log.read_text(encoding="utf-8").replace("- 依据：EV-A\n- 反面证据：none found", "- 依据：EV-Z\n- 反面证据：none found"), encoding="utf-8")
     assert any("EV-Z" in f.message for f in check_research_feature(study))
 
 
@@ -156,3 +156,102 @@ def test_parent_complete_for_research_feature(tmp_path):
 
 def test_software_feature_is_not_a_research_feature():
     assert not check_research_feature(FIX / "pos/clean-feature/docs/features/demo")
+
+
+# --- ARD-CO: confirmation, prediction lines, source level, struck evidence (TST-AD) ---
+
+from checks.research import check_judgment_confirmation, check_prediction_lines  # noqa: E402
+
+LOG = "judgment-log/demo-study-judgment-log.md"
+EVID = "judgment-log/evidence-filings.md"
+
+
+def _edit(study: Path, rel: str, old: str, new: str) -> Path:
+    path = study / rel
+    text = path.read_text(encoding="utf-8")
+    assert old in text, old
+    path.write_text(text.replace(old, new), encoding="utf-8")
+    return path
+
+
+def _msgs(findings) -> str:
+    return " | ".join(f.message for f in findings)
+
+
+def test_judgment_without_confirmation_line_is_reported(tmp_path):
+    path = _edit(_copy(tmp_path), LOG, "- 确认：用户 2026-11-26", "")
+    assert "KJ-A needs a `- 确认：` line" in _msgs(check_judgment_confirmation(path))
+
+
+def test_confirmation_needs_a_date_or_pending(tmp_path):
+    path = _edit(_copy(tmp_path), LOG, "- 确认：用户 2026-11-26", "- 确认：用户")
+    assert "KJ-A 确认 names no date" in _msgs(check_judgment_confirmation(path))
+
+
+def test_final_log_with_pending_judgment_is_reported(tmp_path):
+    path = _edit(_copy(tmp_path), LOG, "state: draft", "state: final\nfinal_date: 2026-11-27")
+    assert "state is final while a judgment is still 待确认" in _msgs(check_judgment_confirmation(path))
+
+
+def test_final_synthesis_with_pending_judgment_is_reported(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, "synthesis/demo-study-synthesis.md", "state: draft", "state: final\nfinal_date: 2026-11-27")
+    assert "state is final while a judgment is still 待确认" in _msgs(check_research_feature(study))
+
+
+def test_prediction_due_date_must_be_a_full_date(tmp_path):
+    path = _edit(_copy(tmp_path), LOG, "- 到期日：2027-02-28", "- 到期日：2027-02")
+    assert "KJ-B 到期日 is not a full date" in _msgs(check_prediction_lines(path))
+
+
+def test_prediction_needs_both_lines(tmp_path):
+    study = _copy(tmp_path)
+    path = _edit(study, LOG, "- 什么结果算错：reported revenue is lower than the prior quarter", "")
+    assert "KJ-B has 到期日 but no `- 什么结果算错：` line" in _msgs(check_prediction_lines(path))
+    path = _edit(study, LOG, "- 到期日：2027-02-28", "- 什么结果算错：revenue falls")
+    assert "KJ-B has 什么结果算错 but no `- 到期日：` line" in _msgs(check_prediction_lines(path))
+
+
+def test_prediction_without_monitoring_item_is_reported(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, "monitoring-plan/demo-study-monitoring-plan.md", "**关联：** KJ-B", "**关联：** 无")
+    assert "prediction KJ-B has no MON-* whose 关联 names it" in _msgs(check_research_feature(study))
+
+
+def test_sub_study_prediction_may_be_watched_by_the_parent_plan(tmp_path):
+    import shutil
+
+    parent = tmp_path / "docs/features/big-study"
+    sub = parent / "features/demo-study"
+    shutil.copytree(STUDY, sub)
+    shutil.rmtree(sub / "monitoring-plan")
+    plan = parent / "monitoring-plan/big-study-monitoring-plan.md"
+    plan.parent.mkdir(parents=True)
+    plan.write_text(_fm("monitoring-plan") + "## MON-A — x\n\n**关联：** KJ-B\n", encoding="utf-8")
+    assert "prediction KJ-B has no MON-*" in _msgs(check_research_feature(sub))
+    plan.write_text(_fm("monitoring-plan") + "## MON-A — x\n\n**关联：** demo-study 的 KJ-B\n", encoding="utf-8")
+    assert "prediction KJ-B" not in _msgs(check_research_feature(sub))
+
+
+def test_evidence_table_needs_source_level_column(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, EVID, "| ID | Source | 来源级别 |", "| ID | Source | Level |")
+    assert "evidence table has no 来源级别 column" in _msgs(check_research_feature(study))
+
+
+def test_source_level_has_three_values(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, EVID, "| 原文 |", "| 二手 |")
+    assert "EV-A 来源级别 is not one of 原文、转述、百科" in _msgs(check_research_feature(study))
+
+
+def test_struck_evidence_names_its_replacement_and_is_not_cited(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, EVID, "| Revenue rose from the prior quarter. |", "| ~~Revenue rose from the prior quarter.~~ |")
+    msgs = _msgs(check_research_feature(study))
+    assert "EV-A is struck but names no EV-* that replaces it" in msgs
+    assert "KJ-A still cites struck evidence EV-A as basis" in msgs
+    _edit(study, EVID, "~~ |", "~~ 已被 EV-B 取代 |\n| EV-B | Company filing, corrected | 原文 | https://example.com/filing-2 | 2026-11-27 | Revenue rose. |")
+    _edit(study, LOG, "- 依据：EV-A\n- 反面证据：UNKNOWN", "- 依据：EV-B\n- 反面证据：UNKNOWN")
+    _edit(study, LOG, "- 依据：EV-A\n- 反面证据：none found", "- 依据：EV-B\n- 反面证据：none found")
+    assert not check_research_feature(study), _msgs(check_research_feature(study))

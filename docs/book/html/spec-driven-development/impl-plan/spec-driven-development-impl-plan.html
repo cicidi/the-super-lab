@@ -222,10 +222,22 @@
 <p><strong>目标：</strong> 按 research-standard design，让检查脚本、<span class="lvl lvl--must">MUST</span> 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：已完成（2026-11-26）；DeepSeek 复核结果还没重跑。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a> 通过；软件文档的检查结果和改之前一样。</p>
+<h3 id="IMPL-AD"><a class="id-ref" href="#IMPL-AD">IMPL-AD</a> — 检查脚本和 skill 支持 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a> 的六条补充规则</h3>
+<p><strong>目标：</strong> 检查脚本查「确认」一行、预测的两行、「来源级别」一列和划掉的证据；SPEC-STANDARD.md、spec-write、spec-review 写上新规则。现状：已完成（2026-11-27）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AD">TST-AD</a> 通过。</p>
+<h3 id="IMPL-AE"><a class="id-ref" href="#IMPL-AE">IMPL-AE</a> — 网站在证据页列出引用每条证据的判断</h3>
+<p><strong>目标：</strong> 建站脚本读每条 <code>KJ-*</code> 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。现状：还没做。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 <code>KJ-*</code>。</p>
+<h3 id="IMPL-AF"><a class="id-ref" href="#IMPL-AF">IMPL-AF</a> — 检查脚本和建站脚本随 skill 安装</h3>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。现状：还没做。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站。</p>
 <h3>Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>（互不依赖，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a></li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）</li>
@@ -364,13 +376,17 @@
 <td>2026-11-26</td>
 <td><a class="id-ref" href="#IMPL-AC">IMPL-AC</a> 已完成，Verify 改为 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a></td>
 </tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 <a class="id-ref" href="#IMPL-AD">IMPL-AD</a>（已完成）、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>（都还没做）：<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a> 的检查和 skill、证据页的反查表、脚本随 skill 安装（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 3</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 4</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

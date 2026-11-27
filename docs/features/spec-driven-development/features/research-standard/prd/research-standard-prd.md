@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-26
+last_verified: 2026-11-27
 ---
 
 # Research Standard — 研究类题目的文档需求
@@ -13,7 +13,7 @@ last_verified: 2026-11-26
 
 parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于股票分析这类有门槛的难题。实际写股票研究（`~/project/stock` 里的英伟达研究）时发现，prd、design、impl-plan 这些名字是为写软件起的。研究类题目套用它们，读者看不出每篇文档在研究里扮演什么角色；证据也没有可以提交的位置，只能塞进 decision-history 的分篇。
 
-本篇整理用户在 2026-11-25 到 11-26 的讨论，列出研究类题目对文档的需求。具体做法写在 [research-standard design](../design/research-standard-design.md)，对应的决定是 parent decision-history 的 [ARD-CM](../../../decision-history/spec-driven-development-decision-history.md#ard-cm)。
+本篇整理用户在 2026-11-25 到 11-27 的讨论，列出研究类题目对文档的需求。具体做法写在 [research-standard design](../design/research-standard-design.md)，对应的决定是 parent decision-history 的 [ARD-CM](../../../decision-history/spec-driven-development-decision-history.md#ard-cm)。
 
 这里的「研究」指的是这样一类题目：最后交付的是对一个问题的认识和判断，而不是一个做出来的系统。股票分析只是其中一种。
 
@@ -42,11 +42,14 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 | PRD-E | 预测和接下来要做的事，写明日期或触发条件。到期后验证，结果记录下来。预测错了，要用一条新判断取代旧判断，并改写综合结论。 | 用户 2026-11-25 |
 | PRD-F | 怎么做研究、怎么审查内容，交给外部 skill。spec-review 检查格式、前后是否一致、结论有没有依据，不判断研究结论对不对。 | 用户 2026-11-26 |
 | PRD-G | 适用于各种研究：探索一个领域、解释一件事为什么发生、预测接下来会怎样、比较几个选项、学懂一样东西。不只适用于股票。 | 用户 2026-11-26；parent PRD-K |
+| PRD-H | AI 写下、人还没确认的判断，要能一眼看出来。还有这样的判断时，研究不能定稿（`state` 不能写 `final`）。 | 用户 2026-11-27；ARD-CO |
+| PRD-I | 预测的到期日和判错条件，要写成到期时能客观核对的样子，并且有一条监测项盯着它。 | 用户 2026-11-27；ARD-CO |
+| PRD-J | 每条证据标明来源是原文、转述还是百科。证据错了，改的时候留下痕迹。审查报告不混进正文。 | 用户 2026-11-27；ARD-CO |
 
 ## Out of Scope
 
-- 检查脚本和 skill 怎么实现对这套文档的支持。那是 parent impl-plan 的 IMPL-AC。
-- 把 `~/project/stock` 里已有的英伟达研究迁移到新名字。迁不迁由人决定，见 design 的 QUES-C。
+- 检查脚本和 skill 怎么实现对这套文档的支持。那是 parent impl-plan 的 IMPL-AC 和 IMPL-AD。
+- 给 `~/project/stock` 里已有的英伟达研究补上 ARD-CO 的新字段。什么时候补由人决定，见 design 的 QUES-E。
 - 给出投资建议。这是具体研究自己的约束，写在各研究的 proposal 里。
 
 ## Resources Needed
@@ -59,3 +62,5 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 | 日期 | 改了什么 |
 |---|---|
 | 2026-11-26 | 新建：整理研究类题目的文档需求 PRD-A 到 PRD-G（ARD-CM） |
+| 2026-11-27 | 新增 PRD-H、PRD-I、PRD-J：判断的确认、预测的写法、证据的来源级别和更正（ARD-CO） |
+| 2026-11-27 | 审查后：Overview 和 Out of Scope 改成现在的情况（ARD-CO、IMPL-AD、QUES-E） |

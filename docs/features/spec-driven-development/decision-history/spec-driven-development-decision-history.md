@@ -16,7 +16,7 @@ last_verified: 2026-11-24
 
 - **Decision Log** 是一张总表，一行一条决定，最新的在最上面。
 - **Evidence Appendix** 按同样的顺序，逐条写这条决定的原因、放弃了哪些方案。
-- 一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](#ard-bm)）。
+- 一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。除了研究类题目的 judgment-log 和它目录下的 evidence 文件（[ARD-CO](#ard-co)），整套 spec 只有这里使用删除线（[ARD-BM](#ard-bm)）。
 
 术语见 [parent design 附录：术语表](../design/spec-driven-development-design.md#glossary)。
 
@@ -24,6 +24,8 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CP | 2026-11-27 | 检查脚本和建站脚本随 skill 安装；别的仓库运行安装目录里的那一份，不再复制 |
+| ARD-CO | 2026-11-27 | 研究类文档补六条规则：判断标「确认」、预测固定写到期日和判错条件、证据加「来源级别」、证据出错划掉重记、「支持的判断」可以不写、审查报告不进正文 |
 | ARD-CN | 2026-11-26 | 每次生成给人看的页面都升版本号：spec 网站和 reader、spec-to-demo 的页面、发布的 Artifact 页面。HTML 用每个仓库自己的 build 号 |
 | ARD-CM | 2026-11-26 | 研究类题目用另一套文档名：proposal、synthesis、judgment-log、monitoring-plan、verification，编号 RQ-、SYN-、KJ-、MON-、VER-；证据写进 evidence 辅助文件 |
 | ARD-CL | 2026-11-24 | 划掉的 ARD 行一律保留；某篇超过行数上限要压缩时，先压缩已划掉的内容 |
@@ -118,6 +120,37 @@ last_verified: 2026-11-24
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-cp"></a>
+
+### ARD-CP — 脚本随 skill 安装，不复制
+
+**原因。** 作者的另一个仓库 `~/project/stock`（放英伟达研究，下面叫 stock 仓库）里没有检查脚本，2026-11-26 是用本仓库的脚本去查的。建站脚本（`tools/build_sdd_site.py`，把 markdown 生成 spec 网站）是复制过去再手工改的，两份已经不一样。用户 2026-11-27 确认改掉这种做法。
+
+**规则。** 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置由 IMPL-AF 定），对着自己的 `docs/` 检查和生成，不把脚本复制进自己的仓库。
+
+现状：还没做，见 impl-plan 的 IMPL-AF。parent design 的 DSGN-D 仍然写着脚本在 `tools/`，等 IMPL-AF 做完时一起改。做完之前，别的仓库可以用本仓库的 `tools/run_spec_checks.py` 加上自己的目录来检查。
+
+**放弃的方案。** 每个仓库各放一份脚本：改一处要同步很多处，而且已经出现了不一致。
+
+<a id="ard-co"></a>
+
+### ARD-CO — 研究类文档的六条补充规则
+
+**原因。** 2026-11-26 把 stock 仓库的英伟达研究改成研究类文档、再做反方质疑时，碰到六处标准没有规定的地方，当时只能临时处理。用户 2026-11-27 逐条确认了下面的做法。
+
+**规则。** 细则写在 [research-standard design](../features/research-standard/design/research-standard-design.md) 的 DSGN-D、DSGN-F、DSGN-G、DSGN-H。
+
+1. 每条判断写「确认」：人确认过的写确认的人和日期，没确认的写「待确认」。还有待确认的判断时，judgment-log 和 synthesis 的 `state` 不能写 `final`（定稿）。research-standard design 的 DSGN-C 原来沿用 parent design 的 DSGN-B（先问人再记），现在改成这一条。
+2. 预测固定写「到期日」和「什么结果算错」两行，每条预测有一条监测项指向它。
+3. evidence 表加「来源级别」一列，只写原文、转述、百科三种。
+4. 证据和原文不一致时，划掉旧的一行并写明被哪条取代，再加新的一行。ARD-BM 说删除线只用在 decision-history；对研究类题目，judgment-log 和它目录下的 evidence 文件也可以用。
+5. 哪条判断用了哪条证据，以判断的「依据」为准；evidence 表的「支持的判断」一列可以不写。
+6. devil's advocate 挑战结论的报告和其他审查内容的报告放 `raw/review/`；采纳的内容直接写进判断，正文不写带日期的批注。
+
+**放弃的方案。** 把没确认的判断全放在不提交的 `raw/` 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。
+
+**不划掉的决定。** ARD-BM 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。做法和 ARD-CM 对 ARD-AE 的处理一样，等用户确认。
 
 <a id="ard-cn"></a>
 
@@ -904,3 +937,6 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
 | 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
 | 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |
+| 2026-11-27 | 新增 ARD-CO：研究类文档的六条补充规则 |
+| 2026-11-27 | 新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制 |
+| 2026-11-27 | 审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头 |

@@ -293,11 +293,35 @@ last_verified: 2026-11-24
 
 **Verify:** parent test-plan 的 TST-AB 通过；软件文档的检查结果和改之前一样。
 
+## IMPL-AD — 检查脚本和 skill 支持 ARD-CO 的六条补充规则
+
+**目标：** 检查脚本查「确认」一行、预测的两行、「来源级别」一列和划掉的证据；SPEC-STANDARD.md、spec-write、spec-review 写上新规则。现状：已完成（2026-11-27）；DeepSeek 复核结果还没重跑。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** parent test-plan 的 TST-AD 通过。
+
+## IMPL-AE — 网站在证据页列出引用每条证据的判断
+
+**目标：** 建站脚本读每条 `KJ-*` 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。现状：还没做。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 `KJ-*`。
+
+## IMPL-AF — 检查脚本和建站脚本随 skill 安装
+
+**目标：** 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。现状：还没做。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** 在一个没有 `tools/` 的仓库里，用安装目录里的脚本能检查文档、生成网站。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -345,3 +369,4 @@ last_verified: 2026-11-24
 | 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
 | 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |
 | 2026-11-26 | IMPL-AC 已完成，Verify 改为 TST-AB |
+| 2026-11-27 | 新增 IMPL-AD（已完成）、IMPL-AE、IMPL-AF（都还没做）：ARD-CO 的检查和 skill、证据页的反查表、脚本随 skill 安装（ARD-CP） |

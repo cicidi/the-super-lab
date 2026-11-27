@@ -37,7 +37,7 @@
 <ul>
 <li><strong>Decision Log</strong> 是一张总表，一行一条决定，最新的在最上面。</li>
 <li><strong>Evidence Appendix</strong> 按同样的顺序，逐条写这条决定的原因、放弃了哪些方案。</li>
-<li>一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。这是整套 spec 里唯一使用删除线的地方（<a href="#ard-bm">ARD-BM</a>）。</li>
+<li>一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。除了研究类题目的 judgment-log 和它目录下的 evidence 文件（<a href="#ard-co">ARD-CO</a>），整套 spec 只有这里使用删除线（<a href="#ard-bm">ARD-BM</a>）。</li>
 </ul>
 <p>术语见 <a href="../design/spec-driven-development-design.html#glossary">parent design 附录：术语表</a>。</p>
 <h3>Decision Log</h3>
@@ -46,6 +46,16 @@
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#ARD-CP">ARD-CP</a></td>
+<td>2026-11-27</td>
+<td>检查脚本和建站脚本随 skill 安装；别的仓库运行安装目录里的那一份，不再复制</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-CO">ARD-CO</a></td>
+<td>2026-11-27</td>
+<td>研究类文档补六条规则：判断标「确认」、预测固定写到期日和判错条件、证据加「来源级别」、证据出错划掉重记、「支持的判断」可以不写、审查报告不进正文</td>
+</tr>
 <tr>
 <td><a class="id-ref" href="#ARD-CN">ARD-CN</a></td>
 <td>2026-11-26</td>
@@ -508,6 +518,26 @@
 </tr>
 </tbody></table></div>
 <h3>Evidence Appendix</h3>
+<a id="ard-cp"></a>
+<h4 id="ARD-CP"><a class="id-ref" href="#ARD-CP">ARD-CP</a> — 脚本随 skill 安装，不复制</h4>
+<p><strong>原因。</strong> 作者的另一个仓库 <code>~/project/stock</code>（放英伟达研究，下面叫 stock 仓库）里没有检查脚本，2026-11-26 是用本仓库的脚本去查的。建站脚本（<a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>，把 markdown 生成 spec 网站）是复制过去再手工改的，两份已经不一样。用户 2026-11-27 确认改掉这种做法。</p>
+<p><strong>规则。</strong> 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置由 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 定），对着自己的 <code>docs/</code> 检查和生成，不把脚本复制进自己的仓库。</p>
+<p>现状：还没做，见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a>。parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a> 仍然写着脚本在 <code>tools/</code>，等 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 做完时一起改。做完之前，别的仓库可以用本仓库的 <a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> 加上自己的目录来检查。</p>
+<p><strong>放弃的方案。</strong> 每个仓库各放一份脚本：改一处要同步很多处，而且已经出现了不一致。</p>
+<a id="ard-co"></a>
+<h4 id="ARD-CO"><a class="id-ref" href="#ARD-CO">ARD-CO</a> — 研究类文档的六条补充规则</h4>
+<p><strong>原因。</strong> 2026-11-26 把 stock 仓库的英伟达研究改成研究类文档、再做反方质疑时，碰到六处标准没有规定的地方，当时只能临时处理。用户 2026-11-27 逐条确认了下面的做法。</p>
+<p><strong>规则。</strong> 细则写在 <a href="../features/research-standard/design/research-standard-design.html">research-standard design</a> 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a>、DSGN-F、DSGN-G、DSGN-H。</p>
+<ol>
+<li>每条判断写「确认」：人确认过的写确认的人和日期，没确认的写「待确认」。还有待确认的判断时，judgment-log 和 synthesis 的 <code>state</code> 不能写 <code>final</code>（定稿）。research-standard design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a> 原来沿用 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>（先问人再记），现在改成这一条。</li>
+<li>预测固定写「到期日」和「什么结果算错」两行，每条预测有一条监测项指向它。</li>
+<li>evidence 表加「来源级别」一列，只写原文、转述、百科三种。</li>
+<li>证据和原文不一致时，划掉旧的一行并写明被哪条取代，再加新的一行。<a class="id-ref" href="#ARD-BM">ARD-BM</a> 说删除线只用在 decision-history；对研究类题目，judgment-log 和它目录下的 evidence 文件也可以用。</li>
+<li>哪条判断用了哪条证据，以判断的「依据」为准；evidence 表的「支持的判断」一列可以不写。</li>
+<li>devil&#x27;s advocate 挑战结论的报告和其他审查内容的报告放 <code>raw/review/</code>；采纳的内容直接写进判断，正文不写带日期的批注。</li>
+</ol>
+<p><strong>放弃的方案。</strong> 把没确认的判断全放在不提交的 <code>raw/</code> 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。</p>
+<p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-BM">ARD-BM</a> 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。做法和 <a class="id-ref" href="#ARD-CM">ARD-CM</a> 对 <a class="id-ref" href="#ARD-AE">ARD-AE</a> 的处理一样，等用户确认。</p>
 <a id="ard-cn"></a>
 <h4 id="ARD-CN"><a class="id-ref" href="#ARD-CN">ARD-CN</a> — 每次生成页面都升版本号</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-CK">ARD-CK</a> 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
@@ -1097,13 +1127,25 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2026-11-26</td>
 <td>新增 <a class="id-ref" href="#ARD-CN">ARD-CN</a>：每次生成页面都升版本号</td>
 </tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 <a class="id-ref" href="#ARD-CO">ARD-CO</a>：研究类文档的六条补充规则</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 <a class="id-ref" href="#ARD-CP">ARD-CP</a>：检查脚本和建站脚本随 skill 安装，不复制</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>审查后：<a class="id-ref" href="#ARD-CO">ARD-CO</a> 写明不划掉 <a class="id-ref" href="#ARD-BM">ARD-BM</a>、改的是 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a> 的哪一句；<a class="id-ref" href="#ARD-CP">ARD-CP</a> 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-driven-development-prd.html"><span class="label">Previous</span>Spec-Driven Development — PRD</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 3</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 4</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

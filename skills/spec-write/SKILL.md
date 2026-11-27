@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.24"
-  spec_built_at: "2026-11-26"
-  spec_git_sha: "f77f24d"
+  spec_bundle_version: "1.0.26"
+  spec_built_at: "2026-11-27"
+  spec_git_sha: "f9a8817"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.24` · built 2026-11-26 · git `f77f24d`
+> **SDD spec bundle** `1.0.26` · built 2026-11-27 · git `f9a8817`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -75,10 +75,10 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 |---|---|
 | **prd** | Problem, goals, requirements with **PRD-*** IDs; deferrals → **ARD-** in decision-history |
 | **design** | Behavior, contracts, boundaries, ownership table or a link to the question tracker, evidence or `UNKNOWN`. One Open Questions tracker per feature |
-| **decision-history** | New **ARD-*** row at **top** of Log, plus an Evidence Appendix entry with the reason and rejected options; supersede = ~~strike~~ the old row + link. The only place strikethrough is used |
+| **decision-history** | New **ARD-*** row at **top** of Log, plus an Evidence Appendix entry with the reason and rejected options; supersede = ~~strike~~ the old row + link. The only place strikethrough is used, besides a research feature's judgment-log and evidence files |
 | **impl-plan** | Each **IMPL-*** has a `**依赖：**` and a `**挡住：**` line (无 when none) and a done line; if A blocks B, B depends on A. Read side before write side. Mock an interface owned by another team or service when it is not live yet |
 | **test-plan** | **TST-*** cases; execution order; pass threshold; a Traceability table listing every `PRD-*` |
-| **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM). A typo may be edited in place |
+| **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM); a research feature's judgment-log and evidence files may use it (ARD-CO). A typo may be edited in place |
 
 After substantive spec edits, say the HTML is out of date and ask whether to rebuild with `python3 tools/build_sdd_site.py`, which rebuilds the site and the reader; rebuild before commit regardless (ARD-CF). HTML does not change the spec.
 
@@ -90,12 +90,14 @@ Rules: `SPEC-STANDARD.md` §Research topics; authority is research-standard desi
 |---|---|
 | **proposal** | What is studied and why, **RQ-*** questions, how far to go, constraints, what is not studied |
 | **synthesis** | Summary first; this study's Method; step-by-step Analysis linking each **KJ-***; Conclusions that answer every **RQ-***; Limitations |
-| **judgment-log** | One **KJ-*** per judgment or prediction at the top of the Log; appendix entry with basis (**EV-*** or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it. Ask the human before recording a judgment the AI proposed |
-| **evidence file** | `judgment-log/evidence-<topic>.md`: one **EV-*** row per item with URL or `raw/` path, retrieval date, and a summary in your own words. Never paste a full article |
+| **judgment-log** | One **KJ-*** per judgment or prediction at the top of the Log; appendix entry with basis (**EV-*** or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it, and `- 确认：`. A judgment the AI proposed, or whose confidence the AI assigned, is written with `待确认` until the human confirms it; then write who and the date. Never mark the judgment-log or the synthesis `state: final` while one is `待确认`. A prediction adds `- 到期日：YYYY-MM-DD` and `- 什么结果算错：` (an outcome anyone can check on that date) and gets a **MON-*** that names it |
+| **evidence file** | `judgment-log/evidence-<topic>.md`: one **EV-*** row per item with `来源级别` (`原文`, `转述` or `百科`), URL or `raw/` path, retrieval date, and a summary in your own words. Never paste a full article. A wrong row is struck and names the **EV-*** that replaces it; do not rewrite its summary. The `支持的判断` column is optional |
 | **monitoring-plan** | One **MON-*** per dated or event-triggered item, linked to its **KJ-*** |
 | **verification** | When an item is due, a **VER-*** with the result; then supersede the `KJ-*`, rewrite the synthesis passage, and note it in Follow-up |
 
 Before continuing a research feature, read the monitoring-plan Schedule and verify every item that is due.
+
+Review reports (devil's advocate, content review) stay in `raw/review/`. Write what the human accepted into the judgment's counter-evidence and limits without a date prefix; the Change Log carries the date. Proposals still waiting get one Open Questions row in the synthesis.
 
 Gathering sources and challenging conclusions is not this skill's job. When the `academic-research-skills` plugin is installed, use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions, then write the results into the documents above. Without it, do that work by other means and say in the synthesis Method what was used.
 
@@ -117,7 +119,7 @@ added; a required one is never dropped or renamed.
 - [ ] No L1 deletion to meet size cap
 - [ ] Sub-problem design has `子问题归属`; missing facts are `UNKNOWN`, not guesses
 - [ ] impl-plan: every `IMPL-*` has `**依赖：**`, `**挡住：**` (无 when none) and a done line, the two sides agree; `Execution order` does blocked work later
-- [ ] Body text states the current rule and links the ARD that changed it; strikethrough only in decision-history
+- [ ] Body text states the current rule and links the ARD that changed it; strikethrough only in decision-history (and a research feature's judgment-log and evidence files)
 - [ ] Readable by an undergraduate: complete sentences; every term explained at first use or in the glossary
 
 ### NICE
