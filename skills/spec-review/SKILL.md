@@ -22,12 +22,12 @@ metadata:
     - check work
     - accept work
     - challenge this
-  spec_bundle_version: "1.0.14"
+  spec_bundle_version: "1.0.21"
   spec_built_at: "2026-11-24"
-  spec_git_sha: "45f3741"
+  spec_git_sha: "2bbd8a8"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.14` · built 2026-11-24 · git `45f3741`
+> **SDD spec bundle** `1.0.21` · built 2026-11-24 · git `2bbd8a8`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -81,8 +81,9 @@ missing any of prd, design, decision-history, impl-plan, test-plan → severity 
 
 **Contract authority:** `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
 defines this skill's inputs, outputs, and boundary. If this body and the contract
-disagree, the contract wins; change the contract first. `DSGN-G` is a different
-rule: spec and code each own their concern, and a conflict is reported, not silently picked.
+disagree, the contract wins; change the contract first. This applies document-standard
+`DSGN-G` (authority by concern: the design owns intended behavior); a conflict between
+spec and code is reported, not silently picked.
 
 ## Example Domains
 
@@ -131,6 +132,8 @@ noted in the report as "skipped" but are NOT debated or acted upon. This
 prevents bikeshedding and keeps the design from becoming over-complicated.
 
 ### Choose Intensity
+
+Pick the mode without asking: **Full Adversarial Review** when the target is a parent spec or a skill contract, or the user asks for an adversarial review or sign-off; **Quick Scan** otherwise.
 
 Step 0 is the only way to ask. One table row at a time. Do not add a second menu that batches every finding into "quick scan or full review". If every finding is level 2 or below, say the doc passes and stop.
 

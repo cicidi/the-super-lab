@@ -45,7 +45,7 @@
 <ul>
 <li>skill 正文怎么改。本篇只规定测什么。</li>
 <li>设计本身是否合理；文档合并的策略。</li>
-<li>阶段编排（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>，见 pipeline design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-A">QUES-A</a>）。</li>
+<li>阶段编排的执行效果（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>，见 pipeline design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-A">QUES-A</a>）；wayfinder 写没写这些规则由 <a class="id-ref" href="#TST-AA">TST-AA</a> 检查。</li>
 <li>单次改动的大小（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>）。</li>
 <li>四个非软件例子的 gold（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a>）。gold 放在别处；例子写进 skill 正文，由 <a class="id-ref" href="#TST-S">TST-S</a> 检查。</li>
 </ul>
@@ -66,6 +66,10 @@
 <tr>
 <td>基线</td>
 <td>只装被测 skill、不加任何辅助 skill 的配置，即 <code>grill.skills: []</code></td>
+</tr>
+<tr>
+<td>对照运行</td>
+<td>同一 gold 版本的上一次运行，用来判断这次有没有退步；和「基线」不是一回事</td>
 </tr>
 </tbody></table></div>
 <h3>Test Assets</h3>
@@ -130,8 +134,13 @@
 <td>判分用的模型</td>
 </tr>
 <tr>
-<td><code>gold.cases</code></td>
-<td><code>gold/v1/</code></td>
+<td><code>gold.version</code>、<code>gold.models</code></td>
+<td><code>v1</code>、<code>[deepseek-flash]</code></td>
+<td>gold 版本和生成 gold 用的模型</td>
+</tr>
+<tr>
+<td><code>gold.cases.iphone.path</code>、<code>gold.cases.iphone.version</code></td>
+<td><code>gold/v1</code>、<code>v1</code></td>
 <td>iPhone 案例（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）</td>
 </tr>
 <tr>
@@ -145,9 +154,9 @@
 <td>辅助 skill；空表示基线</td>
 </tr>
 <tr>
-<td><code>target.repo</code></td>
-<td><code>.</code></td>
-<td>写 spec 的仓库；环境变量 <code>SDD_EVAL_REPO</code> 可覆盖</td>
+<td><code>target.repo</code>、<code>target.feature</code></td>
+<td><code>.</code>、<code>iphone</code></td>
+<td>写 spec 的仓库（环境变量 <code>SDD_EVAL_REPO</code> 可覆盖）和要写的 feature</td>
 </tr>
 <tr>
 <td><code>checkers.models</code>、<code>checkers.repeats</code></td>
@@ -184,7 +193,7 @@
 <p>分数 2 =（加分合计 − 减分合计）× 10 ÷ 标注总数。最高分是 GOOD 标注数 × 10 ÷ 标注总数（全是 GOOD 时才是 10），可以是负数。「类似」由判分模型判断。只在同一个 gold 版本内比较。</p>
 <p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核用同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
-<p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
+<p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3>Test Cases</h3>
 <h4 id="TST-A"><a class="id-ref" href="#TST-A">TST-A</a> — 生成 <span class="lvl lvl--must">MUST</span> 清单</h4>
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 的单次改动上限不收，它明确不作通过条件（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<span class="lvl lvl--nice">NICE</span> 规则不收（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）。</p>
@@ -201,17 +210,17 @@
 <h4 id="TST-G"><a class="id-ref" href="#TST-G">TST-G</a> — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果。</p>
 <h4 id="TST-H"><a class="id-ref" href="#TST-H">TST-H</a> — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。<strong>通过条件：</strong> 埋进去的每个问题都被找出，并引用对应的 DSGN 或 <span class="lvl lvl--must">MUST</span> 编号；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 比对编号集合。</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。<strong>通过条件：</strong> 埋进去的每个问题都被找出，并引用对应的检查名（check id，经 <code>must_registry.yaml</code> 对应到 <span class="lvl lvl--must">MUST</span> 编号；和 <code>expected.yaml</code> 里写的一样）；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 比对编号集合。</p>
 <h4 id="TST-I"><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
-<p><strong>目标：</strong> 修改建议是对的。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的上一次运行；第一次运行建立基线。</p>
+<p><strong>目标：</strong> 修改建议是对的。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <h4 id="TST-J"><a class="id-ref" href="#TST-J">TST-J</a> — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research]</code>、<code>[grill-with-docs]</code>、两个都加；wayfinder 是交付物，每种配置都带（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 <a class="id-ref" href="#TST-E">TST-E</a>。</p>
 <h4 id="TST-K"><a class="id-ref" href="#TST-K">TST-K</a> — 评测报告</h4>
-<p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、<a class="id-ref" href="#TST-F">TST-F</a> 四种输入的结果、5 次复核的结果和 Claude 的核对意见。<strong>判定：</strong> 生成报告，再按结构检查。</p>
+<p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、<a class="id-ref" href="#TST-F">TST-F</a> 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 <a class="id-ref" href="#TST-V">TST-V</a> 结果（答对比例和没解释的词）。<strong>判定：</strong> 生成报告，再按结构检查。</p>
 <h4 id="TST-L"><a class="id-ref" href="#TST-L">TST-L</a> — 5 次独立复核</h4>
 <p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 <a class="id-ref" href="#TST-K">TST-K</a> 的报告。<strong>通过条件：</strong> 同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-deepseek-flash.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。</p>
 <h4 id="TST-M"><a class="id-ref" href="#TST-M">TST-M</a> — 改了标准或 gold 之后同步测试</h4>
-<p><strong>目标：</strong> 标准或 gold 变了，测试要跟着变。<strong>输入：</strong> 改了 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 或 design；或者运行中发现了新的好例子、坏例子。<strong>通过条件：</strong> design 改了，同一批重跑 <a class="id-ref" href="#TST-A">TST-A</a>，并更新 <span class="lvl lvl--must">MUST</span> 清单和反例；加了新标注，gold 版本号加一。<strong>判定：</strong> 检查流程是否执行，以及覆盖率。</p>
+<p><strong>目标：</strong> 标准或 gold 变了，测试要跟着变。<strong>输入：</strong> 改了 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 或 design；或者运行中发现了新的好例子、坏例子。<strong>通过条件：</strong> design 改了，同一批重跑 <a class="id-ref" href="#TST-A">TST-A</a>，并更新 <span class="lvl lvl--must">MUST</span> 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。<strong>判定：</strong> 检查流程是否执行，以及覆盖率。</p>
 <h4 id="TST-N"><a class="id-ref" href="#TST-N">TST-N</a> — parent 五篇齐全，sub-feature 不要求</h4>
 <p><strong>目标：</strong> parent 五篇都在；sub-feature 不会因为缺篇而失败。<strong>输入：</strong> SDD 的 parent 目录，以及 <code>features/pipeline/</code>、<code>features/document-standard/</code>。<strong>通过条件：</strong> parent 缺任何一篇，spec-review 报出严重度 3 及以上的问题；sub-feature 只有 design 也能通过。<strong>判定：</strong> Python 检查路径，加 spec-review 的报告。</p>
 <h4 id="TST-O"><a class="id-ref" href="#TST-O">TST-O</a> — PRD 到 design 的追溯</h4>
@@ -258,8 +267,8 @@
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
 <li><a class="id-ref" href="#TST-B">TST-B</a>：检查脚本失效就停。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-V">TST-V</a>：design 的覆盖、证据、可读性。这一步的 <a class="id-ref" href="#TST-V">TST-V</a> 只测 SDD 自己的文档。</li>
-<li><a class="id-ref" href="#TST-C">TST-C</a>，然后 <a class="id-ref" href="#TST-D">TST-D</a>：第一次运行，或者 gold 升版时。</li>
-<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>。</li>
+<li><a class="id-ref" href="#TST-S">TST-S</a>，然后 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 <a class="id-ref" href="#TST-M">TST-M</a>。</li>
+<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>。</li>
 <li><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>，然后对 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-E">TST-E</a> 里 spec-write 写出的文档跑 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
 <li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>。</li>
 <li><a class="id-ref" href="#TST-Q">TST-Q</a>：mock 执行。</li>
@@ -318,7 +327,7 @@
 </tr>
 <tr>
 <td>gold 升版</td>
-<td><a class="id-ref" href="#TST-M">TST-M</a> 追加标注后，重跑 <a class="id-ref" href="#TST-E">TST-E</a> 和 <a class="id-ref" href="#TST-H">TST-H</a>，建立新的基线</td>
+<td><a class="id-ref" href="#TST-M">TST-M</a> 追加标注后，重跑 <a class="id-ref" href="#TST-E">TST-E</a> 和 <a class="id-ref" href="#TST-H">TST-H</a>，作为新版本的对照运行</td>
 </tr>
 </tbody></table></div>
 <h3>Traceability</h3>
@@ -605,6 +614,26 @@
 <tr>
 <td>2026-11-24</td>
 <td>第 18 轮审查后：<a class="id-ref" href="#TST-I">TST-I</a> 正文写明不低于上一次；<a class="id-ref" href="#TST-V">TST-V</a> 写明等间隔抽题和按小节出题</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>第 19 轮审查后：Test Scope 写明 <a class="id-ref" href="#TST-AA">TST-AA</a> 覆盖阶段编排的规则文字</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>第 20 轮审查后：eval.yaml 键表跟上实际结构</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>第 22 轮审查后：<a class="id-ref" href="#TST-S">TST-S</a> 移到生成 gold 之前；<a class="id-ref" href="#TST-K">TST-K</a> 报告加 <a class="id-ref" href="#TST-V">TST-V</a> 结果</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>第 23 轮审查后：<a class="id-ref" href="#TST-C">TST-C</a>/D 只在首次或输入变了时做；「对照运行」和「基线」分开</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>第 24 轮审查后：<a class="id-ref" href="#TST-H">TST-H</a> 引用检查名（和 spec-review、expected.yaml 一致）；gold 升版写明改哪两个键、路径不变</td>
 </tr>
 </tbody></table></div>
       </div>

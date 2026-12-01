@@ -26,7 +26,7 @@ last_verified: 2026-11-24
 
 - skill 正文怎么改。本篇只规定测什么。
 - 设计本身是否合理；文档合并的策略。
-- 阶段编排（PRD-I，见 pipeline design 的 QUES-A）。
+- 阶段编排的执行效果（PRD-I，见 pipeline design 的 QUES-A）；wayfinder 写没写这些规则由 TST-AA 检查。
 - 单次改动的大小（PRD-C）。
 - 四个非软件例子的 gold（PRD-K）。gold 放在别处；例子写进 skill 正文，由 TST-S 检查。
 
@@ -39,6 +39,7 @@ last_verified: 2026-11-24
 | requirement | 固定的需求：「给我推荐一台 iPhone，并帮我购买」 |
 | 复核 | 同一个模型独立裁决 5 次，得出最终的通过或不通过（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。`eval.yaml` 里对应的键叫 `checkers`。它和 Python 检查脚本是两回事 |
 | 基线 | 只装被测 skill、不加任何辅助 skill 的配置，即 `grill.skills: []` |
+| 对照运行 | 同一 gold 版本的上一次运行，用来判断这次有没有退步；和「基线」不是一回事 |
 
 ## Test Assets
 
@@ -61,10 +62,11 @@ last_verified: 2026-11-24
 | 键 | 值 | 含义 |
 |---|---|---|
 | `judge.model` | `deepseek-flash` | 判分用的模型 |
-| `gold.cases` | `gold/v1/` | iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
+| `gold.version`、`gold.models` | `v1`、`[deepseek-flash]` | gold 版本和生成 gold 用的模型 |
+| `gold.cases.iphone.path`、`gold.cases.iphone.version` | `gold/v1`、`v1` | iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
 | `gold.repeats` | `3` | 每个案例跑几次 |
 | `grill.skills` | `[]` | 辅助 skill；空表示基线 |
-| `target.repo` | `.` | 写 spec 的仓库；环境变量 `SDD_EVAL_REPO` 可覆盖 |
+| `target.repo`、`target.feature` | `.`、`iphone` | 写 spec 的仓库（环境变量 `SDD_EVAL_REPO` 可覆盖）和要写的 feature |
 | `checkers.models`、`checkers.repeats` | `[deepseek-flash]`、`5` | 复核用的模型和次数（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)） |
 | `single_provider` | `true` | 所有模型来自同一家服务商 |
 
@@ -89,7 +91,7 @@ last_verified: 2026-11-24
 
 **分数的用途：** 分数 1 和分数 2 是评测指标，不是产品的成功指标（PRD-G、[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
 
-**gold 增长：** 运行中发现新的好例子或坏例子，追加到 `annotations.yaml`，gold 版本号加一，`added_in` 写上新版本。报告里必须写明 gold 版本（[ARD-S](../decision-history/spec-driven-development-decision-history.md#ard-s)）。
+**gold 增长：** 运行中发现新的好例子或坏例子，追加到 `annotations.yaml`，gold 版本号加一，`added_in` 写上新版本。原地追加：`eval.yaml` 的 `gold.version` 和 `gold.cases.iphone.version` 一起改，路径 `gold/v1` 不变。报告里必须写明 gold 版本（[ARD-S](../decision-history/spec-driven-development-decision-history.md#ard-s)）。
 
 ## Test Cases
 
@@ -123,11 +125,11 @@ last_verified: 2026-11-24
 
 ### TST-H — spec-review 找问题的能力
 
-**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。**通过条件：** 埋进去的每个问题都被找出，并引用对应的 DSGN 或 MUST 编号；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。**判定：** 比对编号集合。
+**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。**通过条件：** 埋进去的每个问题都被找出，并引用对应的检查名（check id，经 `must_registry.yaml` 对应到 MUST 编号；和 `expected.yaml` 里写的一样）；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。**判定：** 比对编号集合。
 
 ### TST-I — spec-review 修改建议的质量
 
-**目标：** 修改建议是对的。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的上一次运行；第一次运行建立基线。
+**目标：** 修改建议是对的。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
 
 ### TST-J — 不同评测配置
 
@@ -135,7 +137,7 @@ last_verified: 2026-11-24
 
 ### TST-K — 评测报告
 
-**目标：** 每次运行生成一个 HTML 报告。**输入：** 任意一次运行。**通过条件：** 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、TST-F 四种输入的结果、5 次复核的结果和 Claude 的核对意见。**判定：** 生成报告，再按结构检查。
+**目标：** 每次运行生成一个 HTML 报告。**输入：** 任意一次运行。**通过条件：** 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、TST-F 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 TST-V 结果（答对比例和没解释的词）。**判定：** 生成报告，再按结构检查。
 
 ### TST-L — 5 次独立复核
 
@@ -143,7 +145,7 @@ last_verified: 2026-11-24
 
 ### TST-M — 改了标准或 gold 之后同步测试
 
-**目标：** 标准或 gold 变了，测试要跟着变。**输入：** 改了 `SPEC-STANDARD.md` 或 design；或者运行中发现了新的好例子、坏例子。**通过条件：** design 改了，同一批重跑 TST-A，并更新 MUST 清单和反例；加了新标注，gold 版本号加一。**判定：** 检查流程是否执行，以及覆盖率。
+**目标：** 标准或 gold 变了，测试要跟着变。**输入：** 改了 `SPEC-STANDARD.md` 或 design；或者运行中发现了新的好例子、坏例子。**通过条件：** design 改了，同一批重跑 TST-A，并更新 MUST 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。**判定：** 检查流程是否执行，以及覆盖率。
 
 ### TST-N — parent 五篇齐全，sub-feature 不要求
 
@@ -225,8 +227,8 @@ last_verified: 2026-11-24
 1. TST-A：MUST 清单覆盖率不到 100% 就停。
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
-4. TST-C，然后 TST-D：第一次运行，或者 gold 升版时。
-5. TST-G、TST-N、TST-R、TST-S、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA。
+4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -249,7 +251,7 @@ last_verified: 2026-11-24
 | spec-write 可以发布 | TST-E 分数 1 满分、分数 2 不退步；TST-F 四种输入全部通过；TST-L 5 次里至少 4 次通过；TST-K 报告结构齐全 |
 | spec-review 可以发布 | TST-G 没有差异；TST-H 找出 100%、误报 0；TST-I 不低于上一次；TST-L 5 次里至少 4 次通过 |
 | wayfinder 可以发布 | TST-AA 通过 |
-| gold 升版 | TST-M 追加标注后，重跑 TST-E 和 TST-H，建立新的基线 |
+| gold 升版 | TST-M 追加标注后，重跑 TST-E 和 TST-H，作为新版本的对照运行 |
 
 ## Traceability
 
@@ -332,3 +334,8 @@ document-standard 的 reader PRD：
 | 2026-11-24 | 第 13 轮审查后：TST-L 写明结论文件提交、语料 sha 过期就重跑 |
 | 2026-11-24 | 第 15 轮审查后：TST-A 的输入加 DSGN-C |
 | 2026-11-24 | 第 18 轮审查后：TST-I 正文写明不低于上一次；TST-V 写明等间隔抽题和按小节出题 |
+| 2026-11-24 | 第 19 轮审查后：Test Scope 写明 TST-AA 覆盖阶段编排的规则文字 |
+| 2026-11-24 | 第 20 轮审查后：eval.yaml 键表跟上实际结构 |
+| 2026-11-24 | 第 22 轮审查后：TST-S 移到生成 gold 之前；TST-K 报告加 TST-V 结果 |
+| 2026-11-24 | 第 23 轮审查后：TST-C/D 只在首次或输入变了时做；「对照运行」和「基线」分开 |
+| 2026-11-24 | 第 24 轮审查后：TST-H 引用检查名（和 spec-review、expected.yaml 一致）；gold 升版写明改哪两个键、路径不变 |
