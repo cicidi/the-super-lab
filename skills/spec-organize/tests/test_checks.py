@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from checks.change_log import check_change_log
 from checks.collision import check_collision
 from checks.index_book import check_index_book
@@ -353,3 +355,114 @@ def test_parent_complete_skips_subfeature_and_accepts_relative_path(tmp_path, mo
     msgs = [f.message for f in check_parent_complete(Path("docs/features/demo"))]
     assert msgs == ["missing directory `decision-history/`"]
     assert check_parent_complete(Path("docs/features/demo/features/sub")) == []
+
+
+# ---- trackers and logs as real docs write them (the checks used to return early on all of them)
+
+_OQ = """---
+feature: demo
+type: design
+---
+
+## Open Questions
+
+| ID | 问题 | 目前答案 | Owner | Blocking |
+|---|---|---|---|---|
+{rows}
+
+## Reversibility
+"""
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "| QUES-A | Which store? | undecided | human | no |",
+        "| QUES-A | 哪家店？ | 未定 | 人决定 | 否 |\n| ~~QUES-B~~ | 已解决 | 用 A | 人 | 否 |",
+        "| QUES-C | 判断修改 | 未定 | 人 | 是：本研究定稿前要先决定 |",
+        "| QUES-D | Uses `a \\| b`? | yes | human | Yes (until the pilot ends) |",
+    ],
+)
+def test_open_question_table_as_real_docs_write_it_passes(rows):
+    from checks.open_questions import check_open_questions
+
+    assert not check_open_questions(Path("x.md"), _OQ.format(rows=rows))
+
+
+@pytest.mark.parametrize(
+    "rows, word",
+    [
+        ("| OQ-1 | Which store? | undecided | human | no |", "QUES-<letter>"),
+        ("| QUES-1 | Which store? | undecided | human | no |", "QUES-<letter>"),
+        ("| QUES-A | Which store? | undecided | human |", "cells"),
+        ("| QUES-A | Which store? | undecided | human | maybe |", "blocking"),
+    ],
+)
+def test_open_question_table_with_a_bad_row_is_reported(rows, word):
+    from checks.open_questions import check_open_questions
+
+    findings = check_open_questions(Path("x.md"), _OQ.format(rows=rows))
+    assert any(word in f.message for f in findings)
+
+
+def test_open_question_section_that_only_links_to_the_tracker_passes():
+    from checks.open_questions import check_open_questions
+
+    text = "---\nfeature: demo\ntype: design\n---\n\n## Open Questions\n\nSee the [tracker](demo-design.md#open-questions).\n"
+    assert not check_open_questions(Path("x.md"), text)
+
+
+def test_tracker_count_in_prose_is_compared_with_the_table_rows():
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows="| QUES-A | a | b | c | no |\n| QUES-B | a | b | c | no |")
+    assert not check_counts(Path("x.md"), text + "\nall 2 questions are open.\n")
+    assert check_counts(Path("x.md"), text + "\nall 3 questions are open.\n")
+
+
+_LOG = """---
+feature: demo
+type: decision-history
+---
+
+## Decision Log
+
+| ID | Date | Decision |
+|---|---|---|
+{rows}
+
+## Evidence Appendix
+
+{appendix}
+
+## Change Log
+
+| Date | Change |
+|---|---|
+| 2026-11-01 | first |
+| 2026-11-09 | later |
+"""
+
+
+def test_decision_log_newest_first_with_appendix_passes():
+    rows = "| ARD-C | 2026-11-07 | c |\n| ARD-B | 2026-11-07 | b |\n| ~~ARD-A~~ | 2026-11-05 | a, replaced by ARD-C |"
+    appendix = "### ARD-C — c\n\nreason\n\n<a id=\"ard-b\"></a>\n\n### ARD-B — b\n\nreason"
+    assert not check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix=appendix))
+
+
+def test_decision_log_oldest_first_is_reported():
+    rows = "| ARD-A | 2026-11-05 | a |\n| ARD-B | 2026-11-07 | b |"
+    findings = check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix="### ARD-A\n\n### ARD-B"))
+    assert any("newest first" in f.message for f in findings)
+
+
+def test_decision_log_row_without_an_appendix_entry_is_reported():
+    rows = "| ARD-B | 2026-11-07 | b |\n| ARD-A | 2026-11-05 | a |"
+    findings = check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix='<a id="ard-b"></a>\n\n### ARD-A — a'))
+    assert any("ARD-B" in f.message and "Appendix" in f.message for f in findings)
+
+
+def test_decision_log_with_a_wrong_header_gets_only_the_header_finding():
+    text = _LOG.format(rows="| ARD-A | 2026-11-05 | a |\n| ARD-B | 2026-11-07 | b |", appendix="").replace("| ID | Date | Decision |", "| ID | When | What |")
+    findings = check_decision_log(Path("x.md"), text)
+    assert len(findings) == 1 and "must have ID | Date" in findings[0].message

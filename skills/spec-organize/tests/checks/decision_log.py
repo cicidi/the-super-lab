@@ -1,4 +1,9 @@
-"""Decision Log shape (SPEC-STANDARD / DSGN-E)."""
+"""Decision Log shape (SPEC-STANDARD / DSGN-E).
+
+Header columns, rows newest first, and an Evidence Appendix entry (`### <ID>`)
+for every row that is not struck. A log whose header is already wrong gets
+that one finding only.
+"""
 
 from __future__ import annotations
 
@@ -14,6 +19,11 @@ LOGS = {
     "decision-history": ("Decision Log", "Decision"),
     "judgment-log": ("Judgment Log", "Judgment"),
 }
+
+
+# a log row: | ARD-AB | 2026-11-05 | ... |   or struck: | ~~ARD-AB~~ | ...
+_ROW = re.compile(r"^\|[ \t]*(~~)?([A-Z]+-[A-Z]+)(?:~~)?[ \t]*\|([^|\n]*)\|", re.M)
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 @dataclass(frozen=True)
@@ -51,4 +61,17 @@ def check_decision_log(path: Path, text: str | None = None) -> list[Finding]:
         findings.append(Finding("decision_log", rel, "Status and Supersedes columns are forbidden"))
     if len(cells) > 4 or (len(cells) == 4 and cells[3] != "ready"):
         findings.append(Finding("decision_log", rel, "optional 4th column must be Ready"))
+
+    body = re.search(rf"^## {section}[ \t]*\n(.*?)(?=^## |\Z)", raw, re.S | re.M)
+    rows = _ROW.findall(body.group(1)) if body else []
+    dated = [(row_id, found.group(0)) for _, row_id, cell in rows if (found := _DATE.search(cell))]
+    for (above, newer), (below, older) in zip(dated, dated[1:]):
+        if newer < older:
+            findings.append(Finding("decision_log", rel, f"{section} runs newest first: {below} ({older}) is below {above} ({newer})"))
+            break
+    entries = set(re.findall(r"^#{2,4}[ \t]+(?:~~)?([A-Z]+-[A-Z]+)\b", raw, re.M))
+    missing = [row_id for struck, row_id, _ in rows if not struck and row_id not in entries]
+    if missing:
+        more = f" and {len(missing) - 5} more" if len(missing) > 5 else ""
+        findings.append(Finding("decision_log", rel, f"no Evidence Appendix entry (### <ID>) for: {', '.join(missing[:5])}{more}"))
     return findings
