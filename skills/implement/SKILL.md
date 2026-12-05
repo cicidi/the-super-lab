@@ -37,6 +37,32 @@ installed, fall back to the generic /code-review.
 
 Commit your work to the current branch.
 
+## Ticket status
+
+When the work comes from tickets made by /spec-ticket, keep the tracker in step
+with the work, one ticket at a time. The next session reads the tracker to find
+where to continue, so a ticket that is finished but not marked is work someone
+will start again.
+
+The tracker is the `tracker:` line in the project's `CLAUDE.local.md`
+(`local` when the line is missing).
+
+- **Pick.** Take a ticket whose `Blocked by:` tickets are all done. Never start
+  a blocked one.
+- **Claim it before the first edit.**
+  - local: add the line `Status: in-progress` under the ticket file's `Labels:` line.
+  - github: assign the issue to yourself.
+  - jira: move the issue to In Progress.
+- **Mark it done** once its tests pass and the review is finished.
+  - local: change the line to `Status: done`.
+  - github: close the issue with a comment that names the commit.
+  - jira: move the issue to Done.
+- **Stopping early.** Leave `Status: in-progress` and add one line under it,
+  `Note: <what is left>`, so the next session does not have to work it out.
+
+Only the ticket changes. The spec documents stay as they are: the tracker never
+writes back into them.
+
 ## Skill Dependencies
 
 Classify the change before touching the spec. `skills/spec-organize/CONTENT-PRIORITY.md`
