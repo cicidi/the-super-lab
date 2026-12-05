@@ -2,6 +2,8 @@
 # Runs tools/check_skills.py when a commit touches a SKILL.md (skill design, ARD-K).
 # Enable once per clone: git config core.hooksPath tools/git-hooks
 set -euo pipefail
+# A commit that changes spec docs needs a wayfinder map (ARD-CQ).
+python3 tools/check_commit_gates.py map
 changed=$(git diff --cached --name-only --diff-filter=ACMR -- 'skills/*/SKILL.md' 'personal-skills/*/SKILL.md')
 [ -z "$changed" ] && exit 0
 dirs=$(printf '%s\n' "$changed" | xargs -n1 dirname | sort -u)

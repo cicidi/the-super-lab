@@ -187,7 +187,7 @@ items:
     check: ''
   - id: MUST-BE
     source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:62
-    text: '- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就把这个选择记下来，不能悄悄跳过（MUST）。'
+    text: '- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。'
     method: llm
     check: ''
   - id: MUST-AJ
@@ -202,7 +202,7 @@ items:
     check: ''
   - id: MUST-BG
     source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:100
-    text: '- **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。'
+    text: '- **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。'
     method: llm
     check: ''
   - id: MUST-AK

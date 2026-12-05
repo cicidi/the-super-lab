@@ -311,17 +311,33 @@ last_verified: 2026-11-24
 
 ## IMPL-AF — 检查脚本和建站脚本随 skill 安装
 
-**目标：** 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。现状：还没做。
+**目标：** 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。现状：还没做。
 
 **依赖：** 无。**挡住：** 无。
 
 **Verify:** 在一个没有 `tools/` 的仓库里，用安装目录里的脚本能检查文档、生成网站。
 
+## IMPL-AG — 提交前的两条规则由 git 钩子检查
+
+**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。现状：已完成（2026-12-05）。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** parent test-plan 的 TST-AE 通过。
+
+## IMPL-AH — skill 补两个缺口，删掉重复的文字
+
+**目标：** spec-write 动笔前先启动 wayfinder；spec-write 和 wayfinder 写上 PRD 的五项（pipeline design 的 PIPE-E-B）。删掉六份 skill 文件里重复、或者没有程序读的文字，净减约 130 行。现状：已完成（2026-12-05）；DeepSeek 复核结果还没重跑。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** `tools/build_spec_skills.py --check`、`tools/check_skills.py` 通过；`run_mechanical.sh` 除 `test_judge_freshness`（DeepSeek 复核过期）一项外通过。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -370,3 +386,5 @@ last_verified: 2026-11-24
 | 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |
 | 2026-11-26 | IMPL-AC 已完成，Verify 改为 TST-AB |
 | 2026-11-27 | 新增 IMPL-AD（已完成）、IMPL-AE、IMPL-AF（都还没做）：ARD-CO 的检查和 skill、证据页的反查表、脚本随 skill 安装（ARD-CP） |
+| 2026-12-05 | 新增 IMPL-AG、IMPL-AH（都已完成）：git 钩子检查提交前的两条规则（ARD-CQ）；skill 补缺口、删重复 |
+| 2026-12-05 | 审查后：IMPL-AH 的数字和 Verify 改成实际情况；IMPL-AF 加上钩子脚本 |

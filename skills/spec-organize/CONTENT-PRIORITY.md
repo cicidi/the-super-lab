@@ -70,18 +70,8 @@ never survives is the copy. This is the same rule as the duplication section of
 
 ## What belongs at no level
 
-These do not belong in a spec at any level. They are not L4 — they are absent:
-
-- class hierarchy
-- private methods
-- temporary variables
-- internal helper functions
-- pseudocode
-- framework-specific implementation detail
-- internal algorithms that are free to be refactored
-
-If the implementation can change while externally observable behavior does not,
-the content belongs in the code, not the spec.
+Implementation detail — the list under "Do not describe" in `SPEC-SCOPE.md` — is not L4. It is absent:
+if the implementation can change while externally observable behavior does not, it belongs in the code.
 
 ## Trimming procedure
 

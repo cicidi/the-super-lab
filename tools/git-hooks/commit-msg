@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# A commit that changes spec docs needs a `Spec-Review:` line in its message (ARD-CQ, PIPE-A-D).
+# Enable once per clone: git config core.hooksPath tools/git-hooks
+# Bypass, only when the user says so: git commit --no-verify
+set -euo pipefail
+python3 "$(git rev-parse --show-toplevel)/tools/check_commit_gates.py" review "$1"

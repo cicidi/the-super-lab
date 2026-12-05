@@ -231,13 +231,21 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 <code>KJ-*</code>。</p>
 <h3 id="IMPL-AF"><a class="id-ref" href="#IMPL-AF">IMPL-AF</a> — 检查脚本和建站脚本随 skill 安装</h3>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。现状：还没做。</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。现状：还没做。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站。</p>
+<h3 id="IMPL-AG"><a class="id-ref" href="#IMPL-AG">IMPL-AG</a> — 提交前的两条规则由 git 钩子检查</h3>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。现状：已完成（2026-12-05）。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a> 通过。</p>
+<h3 id="IMPL-AH"><a class="id-ref" href="#IMPL-AH">IMPL-AH</a> — skill 补两个缺口，删掉重复的文字</h3>
+<p><strong>目标：</strong> spec-write 动笔前先启动 wayfinder；spec-write 和 wayfinder 写上 PRD 的五项（pipeline design 的 PIPE-E-B）。删掉六份 skill 文件里重复、或者没有程序读的文字，净减约 130 行。现状：已完成（2026-12-05）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 通过；<code>run_mechanical.sh</code> 除 <code>test_judge_freshness</code>（DeepSeek 复核过期）一项外通过。</p>
 <h3>Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>（互不依赖，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a></li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）</li>
@@ -380,13 +388,21 @@
 <td>2026-11-27</td>
 <td>新增 <a class="id-ref" href="#IMPL-AD">IMPL-AD</a>（已完成）、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>（都还没做）：<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a> 的检查和 skill、证据页的反查表、脚本随 skill 安装（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>）</td>
 </tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 <a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>（都已完成）：git 钩子检查提交前的两条规则（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>）；skill 补缺口、删重复</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：<a class="id-ref" href="#IMPL-AH">IMPL-AH</a> 的数字和 Verify 改成实际情况；<a class="id-ref" href="#IMPL-AF">IMPL-AF</a> 加上钩子脚本</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 4</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 7</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

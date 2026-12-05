@@ -86,7 +86,7 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 
 ## Decision history (MUST)
 
-Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When only part of an old decision is overturned, still strike the whole row, and restate the parts that still hold in the new ARD (document-standard DSGN-J).
+Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
 
 ## Size (MUST)
 
@@ -115,7 +115,7 @@ A figure states no fact that prose does not state, and never contradicts prose; 
 
 | Research type | Follows the rules of | ID prefix | Required headings |
 |---|---|---|---|
-| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed |
+| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items of PIPE-E-B, as in a prd) |
 | `synthesis` | `design` | `SYN-` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
 | `judgment-log` | `decision-history` | `KJ-` | Judgment Log, Evidence Appendix |
 | `monitoring-plan` | `impl-plan` | `MON-` | Schedule, plus one `## MON-*` section per item |
@@ -145,14 +145,6 @@ A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU
 ## Chapter 3 — Evidence, citation, reference, commit
 
 A conclusion is stated in the committed document and cites a `raw/` path, a URL, an `ARD-*` id, or a commit. A `raw/` path alone is valid evidence, even though other readers cannot open it (ARD-BW). If the fact was not found, write `UNKNOWN`. Do not guess. A `file:line` citation names the commit (ARD-AQ). An external gold is a manifest only, never a copy of someone else's spec (ARD-BD).
-
-## Before create or edit (MUST)
-
-1. Read this file and SPEC-PRESENTATION.md; for HTML pages, also `skills/spec-html-standard/SPEC-HTML-STANDARD.md` (three standard files, ARD-CH restating ARD-BX).
-2. Decide: new document from the path rules, or edit existing documents.
-3. If editing, name every document that states the same fact. Edit the authority document. Replace the other copies with links.
-4. Classify the edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.md.
-5. Reread the result as an undergraduate who has only this document and the glossary.
 
 ## NICE rules (reminders, not failures — ARD-BN)
 
