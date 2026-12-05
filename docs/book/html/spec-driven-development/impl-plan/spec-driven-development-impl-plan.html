@@ -250,6 +250,7 @@
 <p><strong>登记表：</strong> 附录检查只看有没有 <code>### 编号</code> 一节，报在 <code>decision_log</code> 名下。「每条都有一节说明」仍标为由 spec-review 判断：理由写得好不好，脚本不看。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 的正例和反例通过；本仓库真实文档的检查结果和改之前相同。</p>
+<p><strong>带出来的结果：</strong> 2026-11-06 生成的 gold 运行结果（不进 git）过不了新检查：没有逐条附录，有的日期写「未提供」。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a> 要重新生成 gold 才能通过；提交进仓库的范例通过。</p>
 <h3 id="IMPL-AJ"><a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a> — resolved_refs 认表格写法</h3>
 <p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。现状：还没做。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
@@ -422,7 +423,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 9</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 10</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

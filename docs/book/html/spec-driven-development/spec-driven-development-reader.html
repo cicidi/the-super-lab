@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 6915523 · build 9 -->
+<!-- SDD reader · source .md · git 47425e9 · build 10 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1791,6 +1791,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>登记表：</strong> 附录检查只看有没有 <code>### 编号</code> 一节，报在 <code>decision_log</code> 名下。「每条都有一节说明」仍标为由 spec-review 判断：理由写得好不好，脚本不看。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-B 的正例和反例通过；本仓库真实文档的检查结果和改之前相同。</p>
+<p><strong>带出来的结果：</strong> 2026-11-06 生成的 gold 运行结果（不进 git）过不了新检查：没有逐条附录，有的日期写「未提供」。TST-E 要重新生成 gold 才能通过；提交进仓库的范例通过。</p>
 <h3 id="IMPL-AJ">IMPL-AJ — resolved_refs 认表格写法</h3>
 <p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。现状：还没做。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
@@ -5759,7 +5760,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 9</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 10</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{
