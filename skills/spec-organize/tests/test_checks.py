@@ -466,3 +466,70 @@ def test_decision_log_with_a_wrong_header_gets_only_the_header_finding():
     text = _LOG.format(rows="| ARD-A | 2026-11-05 | a |\n| ARD-B | 2026-11-07 | b |", appendix="").replace("| ID | Date | Decision |", "| ID | When | What |")
     findings = check_decision_log(Path("x.md"), text)
     assert len(findings) == 1 and "must have ID | Date" in findings[0].message
+
+
+# ---- holes the 2026-12-05 review found in the checks above
+
+
+def test_open_question_example_in_a_code_fence_is_not_the_tracker():
+    from checks.open_questions import check_open_questions
+
+    fenced = "```markdown\n## Open Questions\n\n| ID | Q |\n|---|---|\n| OQ-1 | example |\n```\n\n"
+    good = _OQ.format(rows="| QUES-A | a | b | c | no |")
+    bad = _OQ.format(rows="| OQ-1 | a | b | c | no |")
+    head, rest = good.split("## Open Questions", 1)
+    assert not check_open_questions(Path("x.md"), head + fenced + "## Open Questions" + rest)
+    head, rest = bad.split("## Open Questions", 1)
+    assert check_open_questions(Path("x.md"), head + fenced + "## Open Questions" + rest)
+
+
+def test_open_question_section_with_two_tables_reads_both():
+    from checks.open_questions import check_open_questions
+
+    second = "\n\nResolved:\n\n| ID | 问题 | 目前答案 | Owner | Blocking |\n|---|---|---|---|---|\n{row}"
+    ok = "| QUES-A | a | b | c | no |" + second.format(row="| ~~QUES-B~~ | a | b | c | 否。已解决 |")
+    assert not check_open_questions(Path("x.md"), _OQ.format(rows=ok))
+    bad = "| QUES-A | a | b | c | no |" + second.format(row="| OQ-2 | a | b | c | no |")
+    assert check_open_questions(Path("x.md"), _OQ.format(rows=bad))
+
+
+@pytest.mark.parametrize("row", ["| QUES-A | a |  |  | no |", "| QUES-A | a | b | c | none yet |"])
+def test_open_question_row_with_an_empty_cell_or_no_yes_no_is_reported(row):
+    from checks.open_questions import check_open_questions
+
+    assert check_open_questions(Path("x.md"), _OQ.format(rows=row))
+
+
+@pytest.mark.parametrize(
+    "rows, word",
+    [
+        ("| [ARD-B](#ard-b) | 2026-11-07 | b |\n| ARD-A | 2026-11-05 | a |", "plain ID"),
+        ("| **ARD-B** | 2026-11-07 | b |\n| ARD-A | 2026-11-05 | a |", "plain ID"),
+        ("| ARD-B | Nov 7 | b |\n| ARD-A | 2026-11-05 | a |", "needs a date"),
+    ],
+)
+def test_decision_log_row_that_cannot_be_read_is_reported(rows, word):
+    findings = check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix="### ARD-B\n\n### ARD-A"))
+    assert any(word in f.message for f in findings)
+
+
+def test_decision_log_appendix_heading_of_a_longer_id_does_not_count():
+    rows = "| ARD-A | 2026-11-05 | a |"
+    findings = check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix="### ARD-A-B — a sub-point"))
+    assert any("ARD-A" in f.message and "Appendix" in f.message for f in findings)
+
+
+def test_decision_log_example_in_a_code_fence_is_not_the_log():
+    text = _LOG.format(rows="| ARD-A | 2026-11-05 | a |", appendix="### ARD-A")
+    fenced = "```markdown\n## Decision Log\n\n| ID | When | What |\n|---|---|---|\n| 1 | x | y |\n```\n\n"
+    head, rest = text.split("## Decision Log", 1)
+    assert not check_decision_log(Path("x.md"), head + fenced + "## Decision Log" + rest)
+
+
+def test_judgment_log_oldest_first_and_without_an_appendix_entry_is_reported():
+    text = (
+        "---\nfeature: demo\ntype: judgment-log\n---\n\n## Judgment Log\n\n| ID | Date | Judgment |\n|---|---|---|\n"
+        "| KJ-A | 2026-11-05 | a |\n| KJ-B | 2026-11-07 | b |\n\n## Evidence Appendix\n\n### KJ-A — a\n"
+    )
+    messages = " ".join(f.message for f in check_decision_log(Path("x.md"), text))
+    assert "newest first" in messages and "KJ-B" in messages and "Appendix" in messages

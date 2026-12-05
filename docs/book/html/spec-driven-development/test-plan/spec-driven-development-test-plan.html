@@ -198,7 +198,7 @@
 <h4 id="TST-A"><a class="id-ref" href="#TST-A">TST-A</a> — 生成 <span class="lvl lvl--must">MUST</span> 清单</h4>
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 的单次改动上限不收，它明确不作通过条件（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<span class="lvl lvl--nice">NICE</span> 规则不收（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）。</p>
 <h4 id="TST-B"><a class="id-ref" href="#TST-B">TST-B</a> — 检查脚本的反例和正例</h4>
-<p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。</p>
+<p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AI">IMPL-AI</a>）。</p>
 <h4 id="TST-C"><a class="id-ref" href="#TST-C">TST-C</a> — 生成 gold（跑 3 次）</h4>
 <p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>deepseek-flash</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
 <h4 id="TST-D"><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
@@ -671,13 +671,17 @@
 <td>2026-12-05</td>
 <td>审查后：<a class="id-ref" href="#TST-AA">TST-AA</a> 跟上审查记录的新写法和 PRD 五项；<a class="id-ref" href="#TST-AE">TST-AE</a> 写明删除也算</td>
 </tr>
+<tr>
+<td>2026-12-05</td>
+<td><a class="id-ref" href="#TST-B">TST-B</a> 写明反例包含未决问题表格和 Decision Log 顺序（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AI">IMPL-AI</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Previous</span>Spec-Driven Development — 实现计划</a><a class="next" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="label">Next</span>Document Standard — 给人读的 HTML 页面（PRD）</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 7</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 9</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

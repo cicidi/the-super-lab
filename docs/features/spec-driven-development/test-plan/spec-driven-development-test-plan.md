@@ -101,7 +101,7 @@ last_verified: 2026-11-24
 
 ### TST-B — 检查脚本的反例和正例
 
-**目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。
+**目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。
 
 ### TST-C — 生成 gold（跑 3 次）
 
@@ -363,3 +363,4 @@ document-standard 的 reader PRD：
 | 2026-11-27 | 审查后：TST-AD 的目标改成脚本实际查的情况 |
 | 2026-12-05 | 新增 TST-AE：git 钩子检查地图和审查记录（ARD-CQ，IMPL-AG） |
 | 2026-12-05 | 审查后：TST-AA 跟上审查记录的新写法和 PRD 五项；TST-AE 写明删除也算 |
+| 2026-12-05 | TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI） |
