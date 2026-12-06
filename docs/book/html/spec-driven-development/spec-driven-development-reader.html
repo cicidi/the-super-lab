@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 47425e9 · build 10 -->
+<!-- SDD reader · source .md · git 77bad06 · build 12 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1796,10 +1796,20 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。现状：还没做。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-B 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。</p>
+<h3 id="IMPL-AK">IMPL-AK — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）</h3>
+<p><strong>目标：</strong> 现状：已完成（2026-12-05）。四处都是 spec 已有规则、skill 没写到：</p>
+<ul>
+<li>spec-organize 的 Lint 不再把研究类的五种目录当成放错并挪走；研究类的文件名也不再改；Sync 只报告、不直接改（直接修格式只归 Lint，ARD-BV）；Lint 写上改动上限（ARD-CE）。</li>
+<li>研究类两条规则进了 skill：证据只记事实；验证结果由人确认（research-standard 的 DSGN-F、DSGN-G）。spec-review 的研究类清单加了「证据里写了判断」一项；「验证结果有没有人确认」没加，因为 spec 还没规定确认怎么写。</li>
+<li>spec-ingest 和 wayfinder 写明研究类题目用研究类的五种文档（ARD-CM）。</li>
+<li>wayfinder 写上四个阶段各是什么意思，并补上进入 Downstream 前的另外两个条件（PIPE-E-C；design 和 decision-history 都已存在，ARD-Z），都带上研究类的对应文档。</li>
+</ul>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<code>tools/check_skills.py</code> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
 <h3>Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ（互不依赖，可以同时做）</li>
+<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK（互不依赖，可以同时做）</li>
 <li>IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
@@ -1957,6 +1967,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-05</td>
 <td>审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处</td>
 </tr>
 </tbody></table>
 </div>
@@ -5760,7 +5774,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 10</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 12</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{

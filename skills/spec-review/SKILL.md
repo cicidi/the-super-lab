@@ -22,12 +22,12 @@ metadata:
     - check work
     - accept work
     - challenge this
-  spec_bundle_version: "1.0.29"
+  spec_bundle_version: "1.0.31"
   spec_built_at: "2026-12-05"
-  spec_git_sha: "104ec9b"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.29` · built 2026-12-05 · git `104ec9b`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -77,7 +77,7 @@ Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an o
 missing any of prd, design, decision-history, impl-plan, test-plan → severity **≥3**
 (parent design **DSGN-E**, **TST-N**).
 
-**Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names; a `KJ-*` with no `- 确认：` line, or a judgment-log or synthesis marked `state: final` while one is `待确认`; a prediction without `- 到期日：` as a full date, without `- 什么结果算错：`, with a failure condition nobody could check objectively on the due date (「偏软」, 「明显加大」) or one dated after the due date, or with no `MON-*` naming it; an evidence table without `来源级别` (`原文`/`转述`/`百科`); a struck `EV-*` that names no replacement or is still cited as basis; body text carrying dated review notes (「2026-11-26 核对：」) instead of the current position; a committed review report (it belongs in `raw/review/`). A research feature root needs proposal, synthesis and judgment-log only.
+**Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `EV-*` summary that states a judgment instead of a fact; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names; a `KJ-*` with no `- 确认：` line, or a judgment-log or synthesis marked `state: final` while one is `待确认`; a prediction without `- 到期日：` as a full date, without `- 什么结果算错：`, with a failure condition nobody could check objectively on the due date (「偏软」, 「明显加大」) or one dated after the due date, or with no `MON-*` naming it; an evidence table without `来源级别` (`原文`/`转述`/`百科`); a struck `EV-*` that names no replacement or is still cited as basis; body text carrying dated review notes (「2026-11-26 核对：」) instead of the current position; a committed review report (it belongs in `raw/review/`). A research feature root needs proposal, synthesis and judgment-log only.
 
 **Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `skills/SDD-DELIVERABLES.md`.
 

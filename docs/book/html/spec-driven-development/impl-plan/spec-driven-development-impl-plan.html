@@ -255,10 +255,20 @@
 <p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。现状：还没做。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。</p>
+<h3 id="IMPL-AK"><a class="id-ref" href="#IMPL-AK">IMPL-AK</a> — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）</h3>
+<p><strong>目标：</strong> 现状：已完成（2026-12-05）。四处都是 spec 已有规则、skill 没写到：</p>
+<ul>
+<li>spec-organize 的 Lint 不再把研究类的五种目录当成放错并挪走；研究类的文件名也不再改；Sync 只报告、不直接改（直接修格式只归 Lint，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BV">ARD-BV</a>）；Lint 写上改动上限（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CE">ARD-CE</a>）。</li>
+<li>研究类两条规则进了 skill：证据只记事实；验证结果由人确认（research-standard 的 DSGN-F、DSGN-G）。spec-review 的研究类清单加了「证据里写了判断」一项；「验证结果有没有人确认」没加，因为 spec 还没规定确认怎么写。</li>
+<li>spec-ingest 和 wayfinder 写明研究类题目用研究类的五种文档（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）。</li>
+<li>wayfinder 写上四个阶段各是什么意思，并补上进入 Downstream 前的另外两个条件（PIPE-E-C；design 和 decision-history 都已存在，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-Z">ARD-Z</a>），都带上研究类的对应文档。</li>
+</ul>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
 <h3>Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>（互不依赖，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a></li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）</li>
@@ -417,13 +427,17 @@
 <td>2026-12-05</td>
 <td>审查后：<a class="id-ref" href="#IMPL-AI">IMPL-AI</a> 写明脚本查到哪里、哪两点标准没写；新增 <a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>（还没做）</td>
 </tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 <a class="id-ref" href="#IMPL-AK">IMPL-AK</a>（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 10</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

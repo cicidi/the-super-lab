@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.29"
+  spec_bundle_version: "1.0.31"
   spec_built_at: "2026-12-05"
-  spec_git_sha: "104ec9b"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.29` · built 2026-12-05 · git `104ec9b`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -88,6 +88,11 @@ Six committed types, one local type. Every document belongs to exactly one.
 | `decision-history` | Every decision ever made for the feature, in order | yes |
 | `how-to` | Operational instructions for using the result | yes |
 | `state` | Working progress, for compaction recovery | no — gitignored |
+
+A research topic uses five other committed types: `proposal`, `synthesis`,
+`judgment-log`, `monitoring-plan`, `verification` (`SPEC-STANDARD.md` §Research
+topics, ARD-CM). Where this file and `SPEC-STANDARD.md` differ on types, paths or
+names, `SPEC-STANDARD.md` is right.
 
 Architecture and design content belongs in a `## Design` section of `design`, not
 in a separate `design` type. External material that a document cites belongs
@@ -280,7 +285,8 @@ is spec-review, not this skill.
 ### Mode A: Organize
 
 1. Identify the feature. If it is not obvious from context, ask.
-2. Identify the type from the six committed types. If the content spans types —
+2. Identify the type from the six committed types (a research topic: the five
+   research types). If the content spans types —
    product intent and technical detail together — split it: intent goes to `prd`,
    technical detail to `design`.
 3. Check the feature name and the intended filename against what already exists
@@ -309,12 +315,15 @@ rest.
      outside `docs/features/`
    - **Wrong type directory** — a committed directory other than the six types
      `prd/`, `design/`, `impl-plan/`, `test-plan/`, `decision-history/`,
-     `how-to/`. Wrong examples: `plan/`, `reference/`, `mockups/`,
+     `how-to/`, or the five research types `proposal/`, `synthesis/`,
+     `judgment-log/`, `monitoring-plan/`, `verification/` (never move or rename
+     these). Wrong examples: `plan/`, `reference/`, `mockups/`,
      `work-review/`, `issues-found/`, `devil-advocate/`. `raw/` and `.scratch/`
      are local-only; they are not wrong directories.
    - **Wrong filename** — not the entry `<feature>-<type>.md`, not a part
      (`<feature>-<type>-<noun>.md` for prd/design/test-plan/how-to;
-     `<feature>-<type>-NN-<name>.md` for impl-plan/decision-history), and not a
+     `<feature>-<type>-NN-<name>.md` for impl-plan/decision-history; research
+     parts as in `SPEC-STANDARD.md` §Research topics, Paths), and not a
      supporting file. A supporting file is an .md in any `<type>/` folder of
      the feature, without a committed `type:` frontmatter, linked from a
      committed document of that feature (document-standard DSGN-B).
@@ -342,6 +351,8 @@ rest.
 3. Apply the mechanical fixes directly: rename an invalid name to the standard
    filename (never rename a valid part or supporting file), move to
    the standard directory, add missing frontmatter, move Change Log to the end.
+   An edit inside a file stays within the edit cap of `SPEC-STANDARD.md`
+   (10 lines and 200 characters per edit, ARD-CE, ARD-BV).
 4. Report what was applied and what needs a human decision — content that must be
    split across types, or a section that has no counterpart in the standard.
 5. Regenerate INDEX.md.
@@ -397,7 +408,10 @@ Reconcile documents with each other and with the code.
      correct is a human decision. Detect, explain, show the evidence from both
      sides, and ask. Never silently pick one, and never rewrite the spec to match
      the code by default. See `AUTHORITY-BY-CONCERN.md`.
-4. Auto-fix formatting, tone, terminology, links, and heading hierarchy directly.
+4. Fix nothing in this mode. Formatting and dead links are Lint's to fix
+   (Mode B; ARD-BV allows only Lint to fix format-class items directly). Tone
+   and terminology are content: report each difference with both wordings;
+   spec-write makes the change.
 5. Report every semantic conflict with the two positions and the evidence from
    each side. Do not rewrite a decision.
 6. Append a Change Log entry to every file changed.
@@ -406,7 +420,8 @@ Reconcile documents with each other and with the code.
 
 MUST:
 
-- [ ] Every document is under `docs/features/` with a type from the six
+- [ ] Every document is under `docs/features/` with a type from the six, or from
+      the five research types
 - [ ] Filename is `<feature>-<type>.md` and matches its directory
 - [ ] Frontmatter carries all four fields; `final` has `final_date`
 - [ ] Required sections for the type are present and correctly named

@@ -359,11 +359,24 @@ last_verified: 2026-11-24
 
 **Verify:** TST-B 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。
 
+## IMPL-AK — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）
+
+**目标：** 现状：已完成（2026-12-05）。四处都是 spec 已有规则、skill 没写到：
+
+- spec-organize 的 Lint 不再把研究类的五种目录当成放错并挪走；研究类的文件名也不再改；Sync 只报告、不直接改（直接修格式只归 Lint，ARD-BV）；Lint 写上改动上限（ARD-CE）。
+- 研究类两条规则进了 skill：证据只记事实；验证结果由人确认（research-standard 的 DSGN-F、DSGN-G）。spec-review 的研究类清单加了「证据里写了判断」一项；「验证结果有没有人确认」没加，因为 spec 还没规定确认怎么写。
+- spec-ingest 和 wayfinder 写明研究类题目用研究类的五种文档（ARD-CM）。
+- wayfinder 写上四个阶段各是什么意思，并补上进入 Downstream 前的另外两个条件（PIPE-E-C；design 和 decision-history 都已存在，ARD-Z），都带上研究类的对应文档。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** `tools/build_spec_skills.py --check`、`tools/check_skills.py` 通过；`run_mechanical.sh` 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -416,3 +429,4 @@ last_verified: 2026-11-24
 | 2026-12-05 | 审查后：IMPL-AH 的数字和 Verify 改成实际情况；IMPL-AF 加上钩子脚本 |
 | 2026-12-05 | 新增 IMPL-AI（已完成）：未决问题和 Decision Log 的检查改成认真实文档的写法 |
 | 2026-12-05 | 审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做） |
+| 2026-12-05 | 新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处 |
