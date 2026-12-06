@@ -25,3 +25,28 @@ def test_id_headings_keep_their_id_and_prefix_applies():
     html = md_to_html("### PRD-G 小学入口\n\n## Overview\n", id_prefix="x-")
     assert 'id="x-PRD-G"' in html
     assert 'id="x-overview"' in html
+
+
+def test_documents_on_one_page_share_the_ids_already_given_out():
+    seen: set[str] = set()
+    first = md_to_html("## Open Questions\n", seen_ids=seen)
+    second = md_to_html("## Open Questions\n\n## Open Questions\n", seen_ids=seen)
+    assert 'id="open-questions"' in first
+    assert 'id="open-questions"' not in second
+    assert 'id="open-questions-1"' in second and 'id="open-questions-2"' in second
+
+
+def test_a_numbered_id_steps_over_a_heading_of_that_name():
+    html = md_to_html("## Notes\n\n## Notes-1\n\n## Notes\n")
+    assert 'id="notes"' in html and 'id="notes-1"' in html and 'id="notes-2"' in html
+
+
+def test_the_reader_has_no_id_twice():
+    """The reader puts every document on one page. validate_sdd_reader.py fails the
+    Pages build on a duplicate id; this fails earlier, from the sources."""
+    import re
+
+    import build_sdd_reader
+
+    ids = re.findall(r'\bid="([^"]+)"', build_sdd_reader.render())
+    assert sorted({i for i in ids if ids.count(i) > 1}) == []

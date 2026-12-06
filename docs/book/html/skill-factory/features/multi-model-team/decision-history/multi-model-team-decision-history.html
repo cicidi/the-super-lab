@@ -31,10 +31,10 @@
       </header>
       
       <div class="doc-body">
-        <h2>multi-model-team — 决策记录</h2>
+        <h2 id="multi-model-team--决策记录">multi-model-team — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>multi-model-team</code> 这个 skill 的关键决策。 需求见 <a href="../prd/multi-model-team-prd.html">PRD</a>，设计见 <a href="../design/multi-model-team-design.html">design</a>。</p>
 <p>skill-factory 层面的旧决策在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -96,7 +96,7 @@
 <td><del>架构师用 GLM 5.2，工人用 DeepSeek v4 Pro，靠 opencode 给每个 agent 单独配模型来实现</del> → <a href="#ard-k">ARD-K</a></td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：zai-coding-plan 已不再列出 glm-5.2；2026-11-24 用 glm-5.4 发了一次测试请求，回复正常。 被否决：glm-5.3。出处：用户 2026-11-24（会话 80291c19）&quot;如果有5.3 5.4 就用你的&quot;。</p>
 <h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
@@ -127,7 +127,7 @@
 <h4 id="ARD-I"><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
 <p>理由：模型搭配是用户直接指定的（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-C">PRD-C</a>）。agent 查 opencode 文档后确认可以给每个 agent 配不同模型（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-D">PRD-D</a>）。 出处：ses_0a0d1e98（2026-07-13）。</p>
 <p>用户为何这样分工，原话里没有说，属于 UNKNOWN。被否决的方案：所有角色用同一个模型（UNKNOWN，未讨论）。 背景：2026-06-24 的对比里，DeepSeek V4 Pro 按量价格低于 GLM-5.2（ses_1417bab9），这只是 agent 的分析。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -150,7 +150,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/multi-model-team-design.html"><span class="label">Previous</span>multi-model-team — 多模型团队编排</a><a class="next" href="../../pic-to-txt/prd/pic-to-txt-prd.html"><span class="label">Next</span>pic-to-txt — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

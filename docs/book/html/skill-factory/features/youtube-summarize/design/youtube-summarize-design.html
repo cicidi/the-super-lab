@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>youtube-summarize — YouTube 视频转写与总结</h2>
+        <h2 id="youtube-summarize--youtube-视频转写与总结">youtube-summarize — YouTube 视频转写与总结</h2>
 <p>本篇说明 <code>youtube-summarize</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>（commit d64e05c 定稿，之后没有再改过）。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>做频道调研时，要知道几十个同类频道的视频讲了什么，一条条看完太慢（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 很多视频没有字幕，只有声音或烧进画面的硬字幕（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。 语音识别和文字识别的结果错误很多，尤其是中英混说的专业术语，原样不能用（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个 skill，给一个链接，按六步走：取视频 id、抓元数据、分层转写、精校、总结、交付。 转写分三层，从最快的开始试，失败才往下一层退（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为频道运营者，我贴一个链接，拿回一份总结和一份修正过的文字稿。</li>
 <li>作为研究者，视频没有字幕时，我不用自己下载和转写。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>整个流程写在一份 SKILL.md 里，没有附带脚本；代码片段由运行 skill 的 agent 照着执行。 Whisper 是 OpenAI 开源的语音识别模型；OCR（光学字符识别）指从图片里认出文字。 EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音视频的命令行工具。 兄弟 skill <a href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a> 创建时，agent 读过本 skill 的结构作为参考（会话 b1cdd2d6，2026-07-18）。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发和范围。</strong> 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 不用于 Shorts、超过 2 小时的视频、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 取视频 id。</strong> 从链接的 <code>v=</code> 参数或 <code>youtu.be/</code> 短链路径里取出视频 id（Step 1）。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
@@ -58,17 +58,17 @@
 <p><strong><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 必须先试第一层再下载；精校前必须先抓元数据；第二层之后必须精校；必须报告用了哪几层。 必须支持中英文；处理完必须删掉音频和截帧等临时文件；视频超过 1 小时前必须提醒用户。 超过 2 小时的视频，没有用户确认不处理（Anti-Patterns 一节）。</p>
 <p><strong><a class="id-ref" href="#DSGN-L">DSGN-L</a> 存放位置。</strong> skill 文件在本仓库的 <code>personal-skills/youtube-summarize/</code>，业务项目只把它列为推荐 skill（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-I">PRD-I</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-M">DSGN-M</a> 尚未落地的需求。</strong> 到 GitHub 找现成 skill 的结果从未汇报（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-A">PRD-A</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 和 <code>youtube-research-pipeline</code> 合成一个、开头先问要做什么的 <code>/youtube</code>，2026-08-02 推迟后没有再做（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-J">PRD-J</a>），见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，目录下只有 SKILL.md 一个文件。 创建当晚用两条视频人工跑过：一条中文视频没有字幕，走第二层 a 并精校；一条英文视频有字幕，走第一层（ee946b73，2026-07-18）。 当时服务器上的 PyTorch 是 CPU 版，Whisper 跑在 CPU 上；后来重装显卡版才用上 GPU（同一会话）。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>Shorts、超过 2 小时的视频、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 批量处理整个频道也不在本 skill 里；当晚的 40 个频道批量转写是 agent 另写脚本完成的（ee946b73，2026-07-18），见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/youtube-summarize-prd.html">PRD</a>，决策见 <a href="../decision-history/youtube-summarize-decision-history.html">decision-history</a>。 本地音频转写另有兄弟 skill <a href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a>，两者的 Whisper 用法重复，那边的 <a class="id-ref" href="#QUES-B">QUES-B</a> 已经记下。 首版只读网页的写法可用 <code>git show db0261d</code> 查看。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只读网页上的标题、描述和评论：首版这样做，约 5 分钟后被三层转写取代（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 只靠 yt-dlp 下载字幕：agent 实测后发现很多视频没有字幕，改用字幕接口加 Whisper 退路（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 直接用 Whisper 或 OCR 的原始输出：被否决，改为必须精校（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-B">ARD-B</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>Whisper 的 <code>base</code> 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。 SKILL.md 内部有不一致：Tier Selection 一节建议&quot;大多数视频跑第二层 a&quot;，质量门却要求先试第一层；提醒线是 1 小时，拒绝线是 2 小时，见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 示例代码也对不上：yt-dlp 输出 <code>/tmp/yt_audio_&lt;id&gt;.mp3</code>，Whisper 却读 <code>/tmp/yt_audio.mp3</code>；第二层 b 要的视频文件没有给下载命令。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -90,7 +90,7 @@
 <td>提示词禁止加原文没有的内容，拿不准的用方括号标出（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -148,9 +148,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -165,7 +165,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/youtube-summarize-prd.html"><span class="label">Previous</span>youtube-summarize — 需求</a><a class="next" href="../decision-history/youtube-summarize-decision-history.html"><span class="label">Next</span>youtube-summarize — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

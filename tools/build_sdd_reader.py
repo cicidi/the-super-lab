@@ -155,7 +155,10 @@ def _heading_slug(title: str) -> str:
     return text.replace(" ", "-")
 
 
-def md_to_html(md: str, id_prefix: str = "") -> str:
+def md_to_html(md: str, id_prefix: str = "", seen_ids: set[str] | None = None) -> str:
+    """`seen_ids` holds the heading ids already given out. One page built from
+    several documents passes the same set for all of them, so two documents
+    with an "Open Questions" heading do not end up with the same id."""
     md = strip_frontmatter(md)
     lines = md.splitlines()
     out: list[str] = []
@@ -164,7 +167,7 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
     code_lang: str = ""
     code_buf: list[str] = []
     list_type: str | None = None
-    seen_slugs: dict[str, int] = {}
+    seen_ids = set() if seen_ids is None else seen_ids
 
     def close_list():
         nonlocal list_type
@@ -213,10 +216,13 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
             if id_match:
                 attr = f' id="{id_prefix}{id_match.group(1)}"'
             else:
-                slug = _heading_slug(title)
-                n = seen_slugs.get(slug, 0)
-                seen_slugs[slug] = n + 1
-                attr = f' id="{id_prefix}{slug}{f"-{n}" if n else ""}"'
+                base = hid = id_prefix + _heading_slug(title)
+                n = 0
+                while hid in seen_ids:  # also steps over a real heading named "notes-1"
+                    n += 1
+                    hid = f"{base}-{n}"
+                seen_ids.add(hid)
+                attr = f' id="{hid}"'
             out.append(f"<{tag}{attr}>{inline_md(title)}</{tag}>")
             i += 1
             continue
@@ -320,7 +326,8 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
     return "\n".join(out)
 
 
-def panel_html(panel_id: str, title: str, sources: list[tuple[str, Path]]) -> str:
+def panel_html(panel_id: str, title: str, sources: list[tuple[str, Path]],
+               seen_ids: set[str] | None = None) -> str:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from build_sdd_site import _retarget_links  # lazy: build_sdd_site imports this module
     parts = [f'<article id="{panel_id}" class="panel{" active" if panel_id == "p-prd" else ""}">']
@@ -333,7 +340,7 @@ def panel_html(panel_id: str, title: str, sources: list[tuple[str, Path]]) -> st
         # Sub-features reuse ids like DSGN-B; prefix them so one page has unique anchors.
         feat = path.relative_to(SDD).parts
         prefix = f"{feat[1]}-" if feat[0] == "features" else ""
-        parts.append(inline_figures(_retarget_links(md_to_html(text, prefix), path, OUT), path))
+        parts.append(inline_figures(_retarget_links(md_to_html(text, prefix, seen_ids), path, OUT), path))
     parts.append("</div>")
     # DSGN-N-C: Canonical names each source by its path from the repository root.
     canon = " · ".join(f"<code>{html.escape(p.relative_to(ROOT).as_posix())}</code>" for _, p in sources)
@@ -516,7 +523,8 @@ def _build_marker() -> str:
 
 def render() -> str:
     """Full reader HTML; line 1 is the build marker (git sha, build number), the rest is content."""
-    panels = "\n\n".join(panel_html(pid, title, [(r, p) for r, p in srcs]) for pid, title, srcs in PANELS)
+    seen_ids: set[str] = set()  # the reader is one page: a heading id is given out once
+    panels = "\n\n".join(panel_html(pid, title, [(r, p) for r, p in srcs], seen_ids) for pid, title, srcs in PANELS)
     # The page foot shows the build number too (ARD-CN); rendering never bumps it.
     tail = SHELL_TAIL.replace("not source of truth</p>", f"not source of truth · {build_version.label()}</p>", 1)
     return _build_marker() + SHELL_HEAD + CSS_EXTRA + SHELL_MID + panels + tail

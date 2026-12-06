@@ -31,11 +31,11 @@
       </header>
       
       <div class="doc-body">
-        <h2>skill-factory — 为什么要做，一个 skill 怎么搭</h2>
+        <h2 id="skill-factory--为什么要做一个-skill-怎么搭">skill-factory — 为什么要做，一个 skill 怎么搭</h2>
 <p>本篇是 <a href="skill-factory-design.html">skill-factory 设计</a> 的一个分篇（part）。 13 个必备章节只在入口文件里，本篇只回答两个问题。 第一，skill-factory 为什么存在，用户最初想要什么。 第二，在本仓库里，一个 skill 由哪些部分组成，又怎样从创建走到安装。</p>
-<h3>证据从哪里来</h3>
+<h3 id="证据从哪里来">证据从哪里来</h3>
 <p>用户的原话来自本机的 opencode 会话库（<code>~/.local/share/opencode/opencode.db</code>）和 Claude Code 的输入历史（<code>~/.claude/history.jsonl</code>）。 下文用会话 id 的前 8 位加日期引用，例如 ses_14b5b4b7（2026-06-10）。 opencode 库里记的是 UTC 时间，下文日期一律换算成用户本地时间（太平洋时间）。 仓库事实引用 commit 短哈希，现状以 HEAD <code>b0b9be8</code> 为准。 旧决策引用 <a href="../decision-history/skill-factory-decision-history.html">decision-history</a> 里的四位编号，例如第 0018 条。 找不到证据的地方写 UNKNOWN，不猜。</p>
-<h3>为什么要有 skill-factory</h3>
+<h3 id="为什么要有-skill-factory">为什么要有 skill-factory</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 起点：把三类 skill 放在一处。</strong> skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么步骤做。 用户的第一句话是&quot;我要做一个skill factory&quot;（ses_14b5b4b7，2026-06-10）。 用户要放三类东西：自己写的好 skill；导入的别人的 skill，并且&quot;复合版权，著名出处&quot;； 以及只给自己用的 personal skill，放进 gitignore（git 不跟踪的文件清单）。 仓库的第一个提交是 <code>5d9747e</code>（2026-06-10），内容就是 skill-create。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 开源。</strong> 用户在同一场会话里说&quot;我想做开源&quot;（ses_14b5b4b7，2026-06-10），对应第 0009 条决策。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 自举并迭代。</strong> 自举的意思是：用工厂里的第一个 skill 去造工厂的其他工具。 用户说 create skill 是&quot;最基础的一个skill&quot;（ses_14bdec5d，2026-06-10）。 用户要求 skill-create 造出 skill-import 和 skill-edit； 产品不好时，先修 skill-create，再重新生成并复审，如此反复（ses_14aa890f，2026-06-10）。 对应第 0087、0088 条决策。具体需求见 <a href="../features/skill/prd/skill-prd.html">skill 的 PRD-I</a>。</p>
@@ -44,7 +44,7 @@
 <p><strong><a class="id-ref" href="#DSGN-F">DSGN-F</a> 归属边界。</strong> 2026-08-02 用户划了一条线：和 walter-worker 运行无关的 skill 都搬到 skill-factory，和运行有关的留在 walter-worker（b682481a，2026-08-02）。 walter-worker 是用户的另一个项目，负责安装、记忆和会话分析。 同一场会话里，用户举例说 research skill 应该放在 skill-factory。</p>
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 后来加上的两个目标。</strong> 2026-07-24 用户提出：一个本地 skill 被调用超过 10 次，就导入 skill-factory 的 personal 目录（71979623，2026-07-24）。 2026-10-30 用户提出：整个项目要有一个类似 spec 的网站，介绍 skill-factory，spec-driven 是其中一个 feature（d5833bbe，2026-10-30）。</p>
 <p>入口 <a href="../prd/skill-factory-prd.html">PRD</a> 的目标表写着&quot;6 个月 50+ 个 skill&quot;&quot;每月 20+ 个 fork&quot;。 这些数字在上述会话里都找不到原话，出处是 UNKNOWN。 那份 PRD 的 Change Log 说它是从 126 条决策自动生成的。</p>
-<h3>目标与现状对照</h3>
+<h3 id="目标与现状对照">目标与现状对照</h3>
 <p>下表把用户说过的目标和 HEAD <code>b0b9be8</code> 的现状并排放。 &quot;不符&quot;一列只陈述事实，要不要改由用户决定。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>用户的目标</th>
@@ -102,26 +102,26 @@
 </tr>
 </tbody></table></div>
 <p>2026-08-02 的合并（commit <code>6086424</code>，38 个 skill 合成 11 个）还删掉了用户在 06-23 要过的改动。 例子见 <a href="../features/bug/design/bug-design.html">bug 的 design</a> 和 <a href="../features/auto-tdd/design/auto-tdd-design.html">auto-tdd 的 design</a> 的 Open Questions。</p>
-<h3>一个 skill 由什么组成</h3>
+<h3 id="一个-skill-由什么组成">一个 skill 由什么组成</h3>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> 目录。</strong> 每个 skill 是一个文件夹，里面必须有一份大写的 <code>SKILL.md</code>（<code>CONVENTIONS.md</code> 的 File Structure 一节）。 仓库只有两个放 skill 的目录。 <code>skills/</code> 放在本仓库写的 skill 和导入的 skill，HEAD 有 17 个。 <code>personal-skills/</code> 放用户自己用的 skill，HEAD 有 9 个。 早期的 <code>import-skills/</code> 和 <code>walter-worker-skills/</code> 已经不存在（commit <code>8d451059</code>、<code>93d4a4a</code>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> frontmatter。</strong> frontmatter 是 SKILL.md 开头两行 <code>---</code> 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。 规定的字段有五个：<code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code>（<code>CONVENTIONS.md</code> 的 Frontmatter 一节）。 <code>description</code> 以 &quot;Use when&quot; 开头，写触发条件，不写流程。 <code>metadata</code> 是一个自由的键值表，本仓库常用 <code>triggers</code>；导入的 skill 还用 <code>when_to_use</code>、<code>source_author</code>、<code>source_url</code>（例如 <a href="../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>）。 HEAD 的 26 个 skill 里，24 个五个字段齐全。 <code>personal-skills/create-video-workflow</code> 和 <code>personal-skills/transcribe-audio</code> 只有 <code>name</code> 和 <code>description</code>。 入口设计里的&quot;带 <code>trigger</code> 字符串的五字段格式&quot;已过时，见入口的 Known Drift 表。</p>
 <p><strong><a class="id-ref" href="#DSGN-J">DSGN-J</a> 正文章节。</strong> <code>CONVENTIONS.md</code> 的 Body Structure 一节规定了正文章节，必备的是标题加概述、<code>## When to Use</code>、<code>## When NOT to Use</code>、<code>## Process</code>。 HEAD 有 10 个 skill 至少缺一个必备章节。 7 个从 mattpocock/skills 导入的 skill 都在其中，它们把 when_to_use 写进了 <code>metadata</code>，而不是正文章节。 <a href="../features/skill/design/skill-design.html">skill 的 DSGN-C</a> 说导入时要补齐这两节，但这 7 个没有补。 另外 3 个是 <code>personal-skills/</code> 下的 <code>luma-event-scout</code>、<code>video-production-pip-style</code> 和 <code>create-video-workflow</code>。 禁止的写法（如正文里写 Changelog、TBD 占位）也在 <code>CONVENTIONS.md</code> 的 Prohibited 一节。</p>
 <p><strong><a class="id-ref" href="#DSGN-K">DSGN-K</a> 附属文件。</strong> 一个 skill 可以在 <code>SKILL.md</code> 旁边放别的文件，例如 <a href="../../../../../skills/domain-modeling/ADR-FORMAT.md"><code>skills/domain-modeling/ADR-FORMAT.md</code></a>、<a href="../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>、<code>skills/spec-review/tests/</code>。 安装时复制的是文件夹顶层的文件，所以附属文件会跟着 skill 走；<code>tests/</code> 这样的子目录不会被复制（walter-worker <code>setup/install.sh</code> 的 Step 11b，commit <code>a3d08d7</code>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-L">DSGN-L</a> 命名。</strong> 名字用 kebab-case，即全小写、用连字符连接，格式是&quot;动词-对象&quot;或&quot;领域-动作&quot;（<code>CONVENTIONS.md</code> 的 Skill Naming 一节）。 <code>name</code> 字段必须和文件夹名一致，用户原话是&quot;name 和文件夹必须匹配&quot;（ses_14aa890f，2026-06-11）。 HEAD 的 26 个 skill 都满足这一条。 导入的 skill 保留原名，见 <a href="../features/skill/prd/skill-prd.html">skill 的 PRD-E</a>。</p>
-<h3>生命周期：创建、修改、导入、安装</h3>
+<h3 id="生命周期创建修改导入安装">生命周期：创建、修改、导入、安装</h3>
 <p><strong><a class="id-ref" href="#DSGN-M">DSGN-M</a> 创建、修改、导入。</strong> 这三件事都通过一个 <code>/skill</code> 命令完成，用子命令区分（commit <code>6086424</code> 把原来四个 skill 合成一个）。 每一步做什么，见 <a href="../features/skill/design/skill-design.html">skill 的 design</a> 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-C">DSGN-C</a>，本篇不重复。 三者共同的规则是：只在源仓库 <code>~/project/the-super-lab/</code> 里改，草稿或 diff 给用户确认后才写入文件。</p>
 <p><strong><a class="id-ref" href="#DSGN-N">DSGN-N</a> 安装。</strong> 改动提交并推送后，由 walter-worker 的 <code>setup/install.sh</code> 把 skill 部署到三个 harness（运行 skill 的 AI 工具）。 Claude Code 和 Cursor 各得到一份文件夹副本，分别在 <code>~/.claude/skills/&lt;name&gt;/</code> 和 <code>~/.cursor/skills/&lt;name&gt;/</code>。 OpenCode 得到一个指回源目录的符号链接（symlink），<code>skills/</code> 进 <code>the-super-lab</code>，<code>personal-skills/</code> 进 <code>the-super-lab-personal</code>。 以上见 <code>setup/install.sh</code> Step 11b 的注释（commit <code>a3d08d7</code>，2026-11-23）。 <code>CONVENTIONS.md</code> 还写着 Cursor 得到 <code>~/.cursor/rules/&lt;name&gt;.md</code> 的扁平副本，这已过时。 不要直接改部署出去的副本，下次安装会覆盖（<code>CONVENTIONS.md</code> 的 Source Repo vs Deployed Copies 一节）。 改名后旧副本可能残留，见 <a href="../features/skill/design/skill-design.html">skill 的 design</a> 的 Risks and Mitigations。</p>
 <p><strong><a class="id-ref" href="#DSGN-O">DSGN-O</a> 列出。</strong> <code>/skill list</code> 运行 <code>coworker skill list</code>，列出每个 skill 的名字、路径和是否启用（<a href="../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a>）。</p>
-<h3>各个 skill 的规格</h3>
+<h3 id="各个-skill-的规格">各个 skill 的规格</h3>
 <p>每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。 目录是 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>，每个下面有 prd、design、decision-history 三份。 入口： <a href="../features/auto-tdd/prd/auto-tdd-prd.html">auto-tdd</a>、 <a href="../features/bug/prd/bug-prd.html">bug</a>、 <a href="../features/create-video-workflow/prd/create-video-workflow-prd.html">create-video-workflow</a>、 <a href="../features/doc-protect/prd/doc-protect-prd.html">doc-protect</a>、 <a href="../features/domain-modeling/prd/domain-modeling-prd.html">domain-modeling</a>、 <a href="../features/english-grammar-fix/prd/english-grammar-fix-prd.html">english-grammar-fix</a>、 <a href="../features/grill-with-docs/prd/grill-with-docs-prd.html">grill-with-docs</a>、 <a href="../features/implement/prd/implement-prd.html">implement</a>、 <a href="../features/luma-event-scout/prd/luma-event-scout-prd.html">luma-event-scout</a>、 <a href="../features/multi-model-team/prd/multi-model-team-prd.html">multi-model-team</a>、 <a href="../features/pic-to-txt/prd/pic-to-txt-prd.html">pic-to-txt</a>、 <a href="../features/prototype/prd/prototype-prd.html">prototype</a>、 <a href="../features/skill/prd/skill-prd.html">skill</a>、 <a href="../features/tmux-status-bar/prd/tmux-status-bar-prd.html">tmux-status-bar</a>、 <a href="../features/to-spec/prd/to-spec-prd.html">to-spec</a>、 <a href="../features/to-tickets/prd/to-tickets-prd.html">to-tickets</a>、 <a href="../features/transcribe-audio/prd/transcribe-audio-prd.html">transcribe-audio</a>、 <a href="../features/video-production-pip-style/prd/video-production-pip-style-prd.html">video-production-pip-style</a>、 <a href="../features/wayfinder/prd/wayfinder-prd.html">wayfinder</a>、 <a href="../features/youtube-summarize/prd/youtube-summarize-prd.html">youtube-summarize</a>。 <code>research</code>、<code>youtube-research-pipeline</code> 和 <code>spec-*</code> 系列还没有子 feature 规格。 2026-11-24 注：to-spec、to-tickets 已移除，规格标为 stale；取代者见 <a href="../features/spec-ingest/prd/spec-ingest-prd.html">spec-ingest</a>、<a href="../features/spec-ticket/prd/spec-ticket-prd.html">spec-ticket</a>。</p>
-<h3>未知项</h3>
+<h3 id="未知项">未知项</h3>
 <ul>
 <li>入口 PRD 里的量化目标（50+ 个 skill、20+ 个 fork 等）出自哪里：UNKNOWN。</li>
 <li><code>CONVENTIONS.md</code> 被 gitignore 是否是有意的：commit <code>226ef65</code> 的那次请求里，用户贴的文本内容看不到（b682481a，2026-08-02），所以 UNKNOWN。</li>
 <li><code>personal-skills/</code> 被 git 跟踪是否已经改了主意：没找到用户改口的原话，UNKNOWN。</li>
 <li>本仓库是否仍是公开仓库：本篇没有核实，UNKNOWN。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -140,7 +140,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="skill-factory-design-verify-upgrade.html"><span class="label">Previous</span>skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a><a class="next" href="../impl-plan/skill-factory-impl-plan.html"><span class="label">Next</span>skill-factory Implementation Plan</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

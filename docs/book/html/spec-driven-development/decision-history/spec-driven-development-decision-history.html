@@ -31,7 +31,7 @@
       </header>
       
       <div class="doc-body">
-        <h2>Spec-Driven Development — Decision History</h2>
+        <h2 id="spec-driven-development--decision-history">Spec-Driven Development — Decision History</h2>
 <p>本文件记录这套方法里所有已经生效的决定。每条决定有一个编号，格式是 <code>ARD-</code> 加字母，例如 <code>ARD-A</code>、<code>ARD-BK</code>。编号一旦写下就不再改，也不再给别的决定用。</p>
 <p>怎么读这份文件：</p>
 <ul>
@@ -40,7 +40,7 @@
 <li>一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。除了研究类题目的 judgment-log 和它目录下的 evidence 文件（<a href="#ard-co">ARD-CO</a>），整套 spec 只有这里使用删除线（<a href="#ard-bm">ARD-BM</a>）。</li>
 </ul>
 <p>术语见 <a href="../design/spec-driven-development-design.html#glossary">parent design 附录：术语表</a>。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -527,7 +527,7 @@
 <td>按关注点分权威，取代「全局只有一个真相来源」</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <a id="ard-cr"></a>
 <h4 id="ARD-CR"><a class="id-ref" href="#ARD-CR">ARD-CR</a> — 只改一两句时不划掉旧决定</h4>
 <p><strong>原因。</strong> 按 document-standard design 的 DSGN-J，只推翻旧决定的一部分也要整行划掉，并在新决定里重述仍然有效的部分；正文又不能链到划掉的决定。<a class="id-ref" href="#ARD-CM">ARD-CM</a> 改 <a class="id-ref" href="#ARD-AE">ARD-AE</a>、<a class="id-ref" href="#ARD-CO">ARD-CO</a> 改 <a class="id-ref" href="#ARD-BM">ARD-BM</a>、<a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 改 <a class="id-ref" href="#ARD-CH">ARD-CH</a>，都只改了一句，或者只加了一个例外。照规则划掉的话，每次都要重述整条旧决定，还要改掉 spec 和 skill 里几十处指向旧决定的链接。这三次用户都选了不划掉，2026-12-05 确认把这个做法写成规则。</p>
@@ -974,7 +974,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li>「唯一真相加例外清单」：很难维护，而且默认仍有一方说了算。</li>
 </ul>
 <p>采用的做法：按关注点分。想要的行为以 spec 为准，当前实现以代码为准，接口约定以机器可读的定义文件为准，数据库结构以 migration 为准，可执行的验证以测试为准。</p>
-<h3>Path Update — 2026-10-30</h3>
+<h3 id="path-update--2026-10-30">Path Update — 2026-10-30</h3>
 <p>2026-10-30 这个 feature 拆成了几个 sub-feature，历史记录里的路径对应如下：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>旧路径</th>
@@ -986,7 +986,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 </tbody></table></div>
 <p>2026-10-31 起，<code>design/spec-driven-development-design.md</code> 这个路径重新使用，现在放的是 parent 的整体设计。历史记录保持原样，这张表只是现在的指路。没有改任何决定。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -1189,7 +1189,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-driven-development-prd.html"><span class="label">Previous</span>Spec-Driven Development — PRD</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

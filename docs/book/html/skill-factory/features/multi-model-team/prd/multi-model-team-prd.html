@@ -31,19 +31,19 @@
       </header>
       
       <div class="doc-body">
-        <h2>multi-model-team — 需求</h2>
+        <h2 id="multi-model-team--需求">multi-model-team — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>multi-model-team</code> 这个 skill 的需求。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。 实现见 <a href="../design/multi-model-team-design.html">design</a>。 决策的来由见 <a href="../decision-history/multi-model-team-decision-history.html">decision-history</a>。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p>multi-model 指一个团队里不同角色用不同的大模型。 本 skill 让&quot;架构师&quot;模型分析并拆分任务，几个&quot;工人&quot;子 agent 实现，最后架构师审查。 子 agent 指由主 agent 派生、只做一件子任务的 agent。 需求起点是 2026-07-13 的一次 opencode 会话（ses_0a0d1e98）。 用户原话是&quot;create a team&quot;，任务来了先由 glm5.2 当架构师&quot;analyze and split the task&quot;。 子 agent 用 deepseek v4 pro，做完后&quot;glm 5.2 review the worker&quot;，并问能否在 opencode 里跑（同一会话）。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：架构师拆分、工人实现、架构师审查，端到端走通。 用户在访谈里把这一条选作成功标准（ses_0a0d1e98，2026-07-14）。 目标二：质量优先，正确性比速度重要（<a class="id-ref" href="#PRD-G">PRD-G</a>）。 成功指标：UNKNOWN。对话里没有可量化的指标，也没有找到这个 skill 被实际调用过的记录。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我想把一个大任务交给一个团队：一个模型负责拆分和审查，另一个模型负责写代码。</li>
 <li>作为开发者，我想在 opencode 里直接用这个团队，不用自己手动分派。</li>
 <li>作为开发者，工人卡住时，我希望它先自己重试几次，实在不行再上报。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 架构师用 GLM 分析和拆分。</strong> 用户原话：&quot;use glm5.2 as the architect analyze and split the task&quot;。现在用 glm-5.4（multi-model-team <a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a>）。 出处：ses_0a0d1e98（2026-07-13）。</p>
 <p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 多个工人用 DeepSeek v4 Pro。</strong> 用户要&quot;create serveral sub agent to work on the task&quot;。 工人&quot;use deepseek v4 pro&quot;（ses_0a0d1e98，2026-07-13）。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 做完由架构师（GLM）审查。</strong> 用户原话：&quot;once the job done , glm 5.2 review the worker&quot;。 出处：ses_0a0d1e98（2026-07-13）。</p>
@@ -52,11 +52,11 @@
 <p><strong><a class="id-ref" href="#PRD-F">PRD-F</a> 工人自己重试 3 次再上报。</strong> 访谈问失败时怎么办，用户选了&quot;workers retry up to 3 times, then escalate&quot;。 出处：ses_0a0d1e98（2026-07-14）。</p>
 <p><strong><a class="id-ref" href="#PRD-G">PRD-G</a> 质量优先。</strong> 访谈让用户给五个取舍因素定权重，用户选了 Quality-first（ses_0a0d1e98，2026-07-14）。 权重是：准确 0.50，速度 0.15，边界情况 0.20，可读性 0.05，工具集成 0.10。</p>
 <p><strong><a class="id-ref" href="#PRD-H">PRD-H</a> 提交并安装到各 AI 工具。</strong> 用户先问&quot;这个skill 在aicowork 了嘛？&quot;，然后说&quot;提交部署，安装&quot;。 出处：ses_0a0d1e98（2026-07-14）；结果是 commit 56f3e00。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>单文件小改、少于 3 步的小修、没有可独立子任务的任务，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>需要 GLM（现为 glm-5.4，<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a>）和 DeepSeek v4 Pro 两个模型的访问权限（<a class="id-ref" href="#PRD-A">PRD-A</a>、<a class="id-ref" href="#PRD-B">PRD-B</a>）。 用户的 GLM 5.2 走 Z.ai 订阅：&quot;change my default model to glm 5.2 use Z.ai&quot;（ses_0d8c6356，2026-07-03）。 opencode 的配置里要有 architect 和 worker 两个 agent（<a class="id-ref" href="#PRD-D">PRD-D</a>）。人力上，用户要批准一次拆分方案（见 design）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -75,7 +75,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="label">Previous</span>luma-event-scout — 决策记录</a><a class="next" href="../design/multi-model-team-design.html"><span class="label">Next</span>multi-model-team — 多模型团队编排</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

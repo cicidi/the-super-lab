@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>Spec-Driven Development — 实现计划</h2>
+        <h2 id="spec-driven-development--实现计划">Spec-Driven Development — 实现计划</h2>
 <p>本篇列出把 SDD 做出来的任务和先后顺序。每个任务写明依赖哪个任务、挡住了哪个任务、做到什么程度算完成（document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>）。术语见 <a href="../design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
-<h3>Global Constraints</h3>
+<h3 id="global-constraints">Global Constraints</h3>
 <ul>
 <li><strong>先改 spec，再改 skill：</strong> 做任务时发现 spec 有错，先问人，改好 spec，再改 skill 和测试。</li>
 <li><strong>skill 的写法：</strong> <code>SKILL.md</code> 用 <code>skill create</code> 或 <code>skill edit</code>（见 <a href="../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a>）来写。本篇只规定顺序。</li>
@@ -265,7 +265,7 @@
 </ul>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
-<h3>Execution order</h3>
+<h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
 <li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>（互不依赖，可以同时做）</li>
@@ -276,13 +276,13 @@
 <li><a class="id-ref" href="#IMPL-E">IMPL-E</a>（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）</li>
 <li><a class="id-ref" href="#IMPL-I">IMPL-I</a></li>
 </ol>
-<h3>Acceptance Criteria</h3>
+<h3 id="acceptance-criteria">Acceptance Criteria</h3>
 <ul>
 <li>分数 1 满分，并且 5 次独立复核里至少 4 次通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）。</li>
 <li>分数 2 不低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>：不设固定及格线）。</li>
 <li>能执行的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a> 全部通过；<code>run_spec_checks.py</code> 跑 <code>docs/features/spec-driven-development/</code> 报 0 个问题。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -437,7 +437,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

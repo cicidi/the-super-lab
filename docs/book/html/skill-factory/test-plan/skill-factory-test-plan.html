@@ -31,10 +31,10 @@
       </header>
       
       <div class="doc-body">
-        <h2>skill-factory Test Plan</h2>
-<h3>Test Plan</h3>
-<h2>skill-factory Test Plan</h2>
-<h3>Testing Decisions</h3>
+        <h2 id="skill-factory-test-plan">skill-factory Test Plan</h2>
+<h3 id="test-plan">Test Plan</h3>
+<h2 id="skill-factory-test-plan-1">skill-factory Test Plan</h2>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Level</th>
 <th>Scope</th>
@@ -61,12 +61,12 @@
 <td>Lint‑style checks (<span class="lvl lvl--must">MUST</span> / <span class="lvl lvl--nice">NICE</span> gates) set up in CI and optionally as pre‑commit hooks.</td>
 </tr>
 </tbody></table></div>
-<h4>1.1 Unit Testing</h4>
+<h4 id="11-unit-testing">1.1 Unit Testing</h4>
 <ul>
 <li><strong>Validation helpers</strong>: <code>is_under_150_lines()</code>, <code>description_length_check()</code>, <code>prefix_enforcement()</code>, <code>anti_patterns_present()</code>, <code>metadata_complete()</code>.</li>
 <li><strong>Agent sub‑components</strong>: Collector/Reviewer logic for <code>work-review</code>, Con/Pro/Judge for <code>devil-advocate</code> – test state transitions and vote aggregation.</li>
 </ul>
-<h4>1.2 Integration Testing</h4>
+<h4 id="12-integration-testing">1.2 Integration Testing</h4>
 <ul>
 <li><strong>skill-create</strong> execution (Phase 0–4) with mocked external search results.</li>
 <li><strong>skill-edit</strong> pipeline: fetch → convert → write → validate.</li>
@@ -74,14 +74,14 @@
 <li><strong>Cross‑skill</strong>: skill-edit → redirect to skill-create when ≥80% rewrite.</li>
 <li><strong>Agent orchestration</strong>: devil-advocate 5‑round debate with vote fallback; work-review with automatic test execution.</li>
 </ul>
-<h4>1.3 End‑to‑End Testing</h4>
+<h4 id="13-endtoend-testing">1.3 End‑to‑End Testing</h4>
 <ul>
 <li>Full “Create a coworker skill” journey (including commit and marketplace symlink).</li>
 <li>“Import a skill from GitHub” with metadata validation and CI enforcement.</li>
 <li>“Run work-review against a feature branch” – agent 2 runs Playwright E2E + existing unit tests, produces <code>acceptance.md</code> and <code>report.md</code>.</li>
 <li>“Trigger devil-advocate on a spec” – outputs <code>discussion.md</code> and <code>report.md</code> in <code>docs/devil-advocate/</code>.</li>
 </ul>
-<h4>1.4 Static Analysis / Content Validation</h4>
+<h4 id="14-static-analysis--content-validation">1.4 Static Analysis / Content Validation</h4>
 <ul>
 <li><strong>All skills</strong> must pass the <span class="lvl lvl--must">MUST</span> gates defined in their own <code>Quality Gates</code> section.</li>
 <li><strong>Import skills</strong> must have a complete <code>META.yaml</code> (source, upstream_commit, license, imported_at, imported_by, note).</li>
@@ -91,8 +91,8 @@
 <li><strong>Sections</strong>: must include Anti-Patterns, Quality Gates (<span class="lvl lvl--must">MUST</span>/<span class="lvl lvl--nice">NICE</span>), Philosophy‑driven overview.</li>
 </ul>
 <hr>
-<h3>Key Test Scenarios</h3>
-<h4>2.1 Skill Creation (<code>skill-create</code>)</h4>
+<h3 id="key-test-scenarios">Key Test Scenarios</h3>
+<h4 id="21-skill-creation-skill-create">2.1 Skill Creation (<code>skill-create</code>)</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -139,7 +139,7 @@
 <td><span class="lvl lvl--must">MUST</span> gate blocks commit.</td>
 </tr>
 </tbody></table></div>
-<h4>2.2 Skill Editing (<code>skill-edit</code>)</h4>
+<h4 id="22-skill-editing-skill-edit">2.2 Skill Editing (<code>skill-edit</code>)</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -176,7 +176,7 @@
 <td>Agent asks exactly one clarifying question.</td>
 </tr>
 </tbody></table></div>
-<h4>2.3 Skill Import (<code>skill-import</code>)</h4>
+<h4 id="23-skill-import-skill-import">2.3 Skill Import (<code>skill-import</code>)</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -203,8 +203,8 @@
 <td>Pipeline fails if <code>META.yaml</code> is missing or incomplete.</td>
 </tr>
 </tbody></table></div>
-<h4>2.4 Agent‑Based Skills</h4>
-<h5>Devil‑Advocate (<code>walter-worker-devil-advocate</code>)</h5>
+<h4 id="24-agentbased-skills">2.4 Agent‑Based Skills</h4>
+<h5 id="deviladvocate-walter-worker-devil-advocate">Devil‑Advocate (<code>walter-worker-devil-advocate</code>)</h5>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -226,7 +226,7 @@
 <td>Skill activates and follows same process.</td>
 </tr>
 </tbody></table></div>
-<h5>Work‑Review (<code>walter-worker-work-review</code>)</h5>
+<h5 id="workreview-walter-worker-work-review">Work‑Review (<code>walter-worker-work-review</code>)</h5>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -253,7 +253,7 @@
 <td>Skill activates.</td>
 </tr>
 </tbody></table></div>
-<h5>Multi‑Model Team (<code>multi-model-team</code>)</h5>
+<h5 id="multimodel-team-multi-model-team">Multi‑Model Team (<code>multi-model-team</code>)</h5>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -265,7 +265,7 @@
 <td>Two‑agent collaboration produces coherent output.</td>
 </tr>
 </tbody></table></div>
-<h5>Contrarian Review (<code>walter-worker-contrarian-review</code>)</h5>
+<h5 id="contrarian-review-walter-worker-contrarian-review">Contrarian Review (<code>walter-worker-contrarian-review</code>)</h5>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -282,7 +282,7 @@
 <td>Correct sub‑process invoked.</td>
 </tr>
 </tbody></table></div>
-<h4>2.5 Directory &amp; Naming Conventions</h4>
+<h4 id="25-directory--naming-conventions">2.5 Directory &amp; Naming Conventions</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -309,7 +309,7 @@
 <td>Both validated; flat structure allowed.</td>
 </tr>
 </tbody></table></div>
-<h4>2.6 Quality Gates Enforcement</h4>
+<h4 id="26-quality-gates-enforcement">2.6 Quality Gates Enforcement</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -331,7 +331,7 @@
 <td>Script executes; passes/fails reported.</td>
 </tr>
 </tbody></table></div>
-<h4>2.7 CI / Automation</h4>
+<h4 id="27-ci--automation">2.7 CI / Automation</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Scenario</th>
@@ -354,9 +354,9 @@
 </tr>
 </tbody></table></div>
 <hr>
-<h3>Quality Gates / Acceptance Criteria</h3>
+<h3 id="quality-gates--acceptance-criteria">Quality Gates / Acceptance Criteria</h3>
 <p>All skills and tools in the skill‑factory project must meet the following criteria.   <strong><span class="lvl lvl--must">MUST</span></strong> gates block commit; <strong><span class="lvl lvl--nice">NICE</span></strong> gates produce warnings.</p>
-<h4>3.1 Skill Content</h4>
+<h4 id="31-skill-content">3.1 Skill Content</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Gate</th>
 <th>Type</th>
@@ -403,7 +403,7 @@
 <td>Description begins with <code>&quot;Use when...&quot;</code>.</td>
 </tr>
 </tbody></table></div>
-<h4>3.2 Imported Skills</h4>
+<h4 id="32-imported-skills">3.2 Imported Skills</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Gate</th>
 <th>Type</th>
@@ -425,7 +425,7 @@
 <td>Imported skill name does not get <code>walter-worker-</code> prefix.</td>
 </tr>
 </tbody></table></div>
-<h4>3.3 Naming &amp; Directory</h4>
+<h4 id="33-naming--directory">3.3 Naming &amp; Directory</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Gate</th>
 <th>Type</th>
@@ -457,7 +457,7 @@
 <td>File names must include type suffix (e.g., <code>-decision-YYYY-MM-DD.md</code>).</td>
 </tr>
 </tbody></table></div>
-<h4>3.4 Process Steps</h4>
+<h4 id="34-process-steps">3.4 Process Steps</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Gate</th>
 <th>Type</th>
@@ -469,10 +469,10 @@
 <td>At least one external source consulted (GitHub ≥10 repos or web search).</td>
 </tr>
 </tbody></table></div>
-<h3>Skill Consolidation (2026-08-02)</h3>
-<h2>Skill Consolidation Test Plan</h2>
+<h3 id="skill-consolidation-2026-08-02">Skill Consolidation (2026-08-02)</h3>
+<h2 id="skill-consolidation-test-plan">Skill Consolidation Test Plan</h2>
 <blockquote class="callout" data-label="NOTE"><p><strong>Spec:</strong> docs/skill-factory/design/skill-consolidation-design.md <strong>Date:</strong> 2026-08-02</p></blockquote>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Verify 38 walter-worker-skills → 10 merged skills correctly implemented.</p>
 <ul>
 <li>10 new merged SKILL.md files created</li>
@@ -482,8 +482,8 @@
 <li>1 import-skills/tdd deleted (absorbed into auto-tdd)</li>
 </ul>
 <hr>
-<h3>Layer 1: Conventions Compliance (3 tests per merged skill — 30 tests)</h3>
-<h4>T1.1 — Frontmatter fields</h4>
+<h3 id="layer-1-conventions-compliance-3-tests-per-merged-skill--30-tests">Layer 1: Conventions Compliance (3 tests per merged skill — 30 tests)</h3>
+<h4 id="t11--frontmatter-fields">T1.1 — Frontmatter fields</h4>
 <blockquote class="callout" data-label="NOTE"><p>For each new SKILL.md: - ✅ <code>name</code> is lowercase kebab-case, 1-5 words - ✅ <code>description</code> starts with &quot;Use when...&quot;, ≤1024 chars, third person, describes trigger not workflow - ✅ <code>license: MIT</code> present - ✅ <code>compatibility</code> includes <code>claude-code,opencode</code> - ✅ No extra frontmatter fields beyond the 5 recognized</p></blockquote>
 <pre><code># Script: for each merged skill, parse frontmatter and validate
 for skill in initiative dashboard project skill doc-review doc-organize bug knowledge auto-tdd research; do
@@ -550,13 +550,13 @@ done</code></pre>
 <td>Use when exploring unknowns or designing before implementation</td>
 </tr>
 </tbody></table></div>
-<h4>T1.2 — Body structure</h4>
+<h4 id="t12--body-structure">T1.2 — Body structure</h4>
 <blockquote class="callout" data-label="NOTE"><p>For each new SKILL.md: - ✅ <code># &lt;skill-name&gt;</code> heading + 1-2 sentence overview - ✅ <code>## When to Use</code> section - ✅ <code>## When NOT to Use</code> section - ✅ <code>## Process</code> section - ✅ No prohibited content (changelog, emoji, TBD, truncated sentences)</p></blockquote>
-<h4>T1.3 — Naming convention</h4>
+<h4 id="t13--naming-convention">T1.3 — Naming convention</h4>
 <blockquote class="callout" data-label="NOTE"><p>- ✅ Each directory name matches <code>{verb}-{object}</code> or <code>{domain}-{action}</code> - ✅ SKILL.md is uppercase - ✅ No filler words in names</p></blockquote>
 <hr>
-<h3>Layer 2: Structural Tests (10 tests)</h3>
-<h4>T2.1 — Old skills deleted</h4>
+<h3 id="layer-2-structural-tests-10-tests">Layer 2: Structural Tests (10 tests)</h3>
+<h4 id="t21--old-skills-deleted">T2.1 — Old skills deleted</h4>
 <blockquote class="callout" data-label="NOTE"><p>35 old directories must NOT exist:</p></blockquote>
 <pre><code># Category 3 — CRUD sets (22 removed)
 test ! -d walter-worker-skills/initiative-create
@@ -600,22 +600,22 @@ test ! -d walter-worker-skills/find-my-unknown
 
 # import-skills absorbed
 test ! -d import-skills/tdd</code></pre>
-<h4>T2.2 — New skills exist</h4>
+<h4 id="t22--new-skills-exist">T2.2 — New skills exist</h4>
 <blockquote class="callout" data-label="NOTE"><p>10 new directories must exist with SKILL.md:</p></blockquote>
 <pre><code>for skill in initiative dashboard project skill doc-review doc-organize bug knowledge auto-tdd research; do
   test -f walter-worker-skills/$skill/SKILL.md || echo &quot;MISSING: $skill&quot;
 done</code></pre>
-<h4>T2.3 — Independent skills untouched</h4>
+<h4 id="t23--independent-skills-untouched">T2.3 — Independent skills untouched</h4>
 <blockquote class="callout" data-label="NOTE"><p>3 skills must still exist unchanged:</p></blockquote>
 <pre><code>test -f walter-worker-skills/english-grammar-fix/SKILL.md
 test -f walter-worker-skills/multi-model-team/SKILL.md
 test -f walter-worker-skills/status/SKILL.md</code></pre>
-<h4>T2.4 — Personal-skills untouched</h4>
+<h4 id="t24--personal-skills-untouched">T2.4 — Personal-skills untouched</h4>
 <blockquote class="callout" data-label="NOTE"><p>All 9 must still exist:</p></blockquote>
 <pre><code>ls personal-skills/*/SKILL.md | wc -l  # must be 9</code></pre>
 <hr>
-<h3>Layer 3: Content Merge Quality Tests (20 tests)</h3>
-<h4>T3.1 — CRUD subcommand routing</h4>
+<h3 id="layer-3-content-merge-quality-tests-20-tests">Layer 3: Content Merge Quality Tests (20 tests)</h3>
+<h4 id="t31--crud-subcommand-routing">T3.1 — CRUD subcommand routing</h4>
 <blockquote class="callout" data-label="NOTE"><p>For <code>/initiative</code>, <code>/project</code>, <code>/skill</code>, <code>/dashboard</code>:</p></blockquote>
 <div class="table-wrap"><table><thead><tr>
 <th>Test</th>
@@ -638,7 +638,7 @@ test -f walter-worker-skills/status/SKILL.md</code></pre>
 <td>Each subcommand&#x27;s process section references the CLI command it wraps</td>
 </tr>
 </tbody></table></div>
-<h4>T3.2 — Conversation-branch routing</h4>
+<h4 id="t32--conversation-branch-routing">T3.2 — Conversation-branch routing</h4>
 <blockquote class="callout" data-label="NOTE"><p>For <code>/doc-review</code>, <code>/bug</code>, <code>/knowledge</code>, <code>/auto-tdd</code>, <code>/research</code>:</p></blockquote>
 <div class="table-wrap"><table><thead><tr>
 <th>Test</th>
@@ -661,7 +661,7 @@ test -f walter-worker-skills/status/SKILL.md</code></pre>
 <td>If user gives ambiguous answer, skill asks ONE clarifying follow-up</td>
 </tr>
 </tbody></table></div>
-<h4>T3.3 — Merged logic: doc-review</h4>
+<h4 id="t33--merged-logic-doc-review">T3.3 — Merged logic: doc-review</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Test</th>
 <th>Description</th>
@@ -683,7 +683,7 @@ test -f walter-worker-skills/status/SKILL.md</code></pre>
 <td>Severity gate is explicitly defined (5-point scale, 3+ only discussed)</td>
 </tr>
 </tbody></table></div>
-<h4>T3.4 — Merged logic: bug</h4>
+<h4 id="t34--merged-logic-bug">T3.4 — Merged logic: bug</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Test</th>
 <th>Description</th>
@@ -701,7 +701,7 @@ test -f walter-worker-skills/status/SKILL.md</code></pre>
 <td>Heal branch includes trace recording from self-heal + pattern analysis from self-analyze</td>
 </tr>
 </tbody></table></div>
-<h4>T3.5 — Merged logic: research</h4>
+<h4 id="t35--merged-logic-research">T3.5 — Merged logic: research</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>Test</th>
 <th>Description</th>
@@ -720,26 +720,26 @@ test -f walter-worker-skills/status/SKILL.md</code></pre>
 </tr>
 </tbody></table></div>
 <hr>
-<h3>Layer 4: Deployment Tests (5 tests)</h3>
-<h4>T4.1 — coworker sync</h4>
+<h3 id="layer-4-deployment-tests-5-tests">Layer 4: Deployment Tests (5 tests)</h3>
+<h4 id="t41--coworker-sync">T4.1 — coworker sync</h4>
 <pre><code>coworker sync</code></pre>
 <blockquote class="callout" data-label="NOTE"><p>- ✅ No errors - ✅ All 10 new skills appear in <code>~/.claude/skills/</code> as SKILL.md files - ✅ Old skill directories removed from <code>~/.claude/skills/</code></p></blockquote>
-<h4>T4.2 — Slash command availability</h4>
+<h4 id="t42--slash-command-availability">T4.2 — Slash command availability</h4>
 <pre><code>ls ~/.claude/skills/ | grep -E &quot;^(initiative|dashboard|project|skill|doc-review|doc-organize|bug|knowledge|auto-tdd|research)$&quot; | wc -l
 # must be 10</code></pre>
-<h4>T4.3 — Old commands removed</h4>
+<h4 id="t43--old-commands-removed">T4.3 — Old commands removed</h4>
 <pre><code>ls ~/.claude/skills/ | grep -E &quot;^(initiative-create|devil-advocate|bug-hunt|self-heal|find-my-unknown)$&quot; | wc -l
 # must be 0</code></pre>
-<h4>T4.4 — Config consistency</h4>
+<h4 id="t44--config-consistency">T4.4 — Config consistency</h4>
 <pre><code># skills in coworker.yaml match actual skill directories
 coworker skill list</code></pre>
 <blockquote class="callout" data-label="NOTE"><p>- ✅ Count matches number of deployed skills (10 merged + 3 independent + ~20 other global skills) - ✅ No orphaned paths pointing to deleted skill directories</p></blockquote>
-<h4>T4.5 — coworker status still works</h4>
+<h4 id="t45--coworker-status-still-works">T4.5 — coworker status still works</h4>
 <pre><code>coworker status</code></pre>
 <blockquote class="callout" data-label="NOTE"><p>- ✅ Shows config table - ✅ Shows initiative progress if one is active</p></blockquote>
 <hr>
-<h3>Layer 5: Functional Regression (manual, via Claude Code)</h3>
-<h4>T5.1 — Each merged skill can be invoked</h4>
+<h3 id="layer-5-functional-regression-manual-via-claude-code">Layer 5: Functional Regression (manual, via Claude Code)</h3>
+<h4 id="t51--each-merged-skill-can-be-invoked">T5.1 — Each merged skill can be invoked</h4>
 <pre><code>/initiative list
 /dashboard start
 /project list
@@ -750,12 +750,12 @@ coworker skill list</code></pre>
 /knowledge           ← should ask &quot;obsidian vault or sqlite analytics?&quot;
 /auto-tdd            ← should ask &quot;basic or auto?&quot;
 /research            ← should ask &quot;discover unknowns or design spec?&quot;</code></pre>
-<h4>T5.2 — Independent skills still work</h4>
+<h4 id="t52--independent-skills-still-work">T5.2 — Independent skills still work</h4>
 <pre><code>/english-grammar-fix  ← should not break
 /multi-model-team     ← should not break
 /status               ← should run coworker status</code></pre>
 <hr>
-<h3>Summary</h3>
+<h3 id="summary">Summary</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Layer</th>
 <th>Tests</th>
@@ -792,7 +792,7 @@ coworker skill list</code></pre>
 <td></td>
 </tr>
 </tbody></table></div>
-<h4>Automation Priority</h4>
+<h4 id="automation-priority">Automation Priority</h4>
 <ol>
 <li><strong>L2 (10 tests)</strong> — run first, pure shell, catches missing/extra directories immediately</li>
 <li><strong>L4 (5 tests)</strong> — run after <code>coworker sync</code>, verifies deployment</li>
@@ -800,7 +800,7 @@ coworker skill list</code></pre>
 <li><strong>L3 (20 tests)</strong> — manual review of each merged SKILL.md body content</li>
 <li><strong>L5 (12 tests)</strong> — final smoke test in real Claude Code session</li>
 </ol>
-<h3>Known Drift</h3>
+<h3 id="known-drift">Known Drift</h3>
 <p>The document below was accurate when written and is kept as the record. These parts no longer match the repository, detected by reading the code against it on 2026-09-25. Nothing here has been rewritten — decide each one before changing it.</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Stated in this document</th>
@@ -843,13 +843,13 @@ coworker skill list</code></pre>
 <td><code>coworker skill list</code></td>
 </tr>
 </tbody></table></div>
-<h3>Test Cases</h3>
+<h3 id="test-cases">Test Cases</h3>
 <p>见本篇 <code>## Key Test Scenarios</code> 一节（2.1 到 2.7），以及 2026-08-02 合并部分的 <code>## Layer 1</code> 到 <code>## Layer 5</code> 五节（T1.1 到 T5.2）。</p>
-<h3>Test Execution Order</h3>
+<h3 id="test-execution-order">Test Execution Order</h3>
 <p>见本篇 <code>### Automation Priority</code> 一节：按 L2、L4、L1、L3、L5 的顺序运行。</p>
-<h3>Expected Pass Threshold</h3>
+<h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
 <p>见本篇 <code>## Quality Gates / Acceptance Criteria</code> 一节：<span class="lvl lvl--must">MUST</span> 门全部通过才能提交，<span class="lvl lvl--nice">NICE</span> 门只产生警告。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -878,7 +878,7 @@ coworker skill list</code></pre>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/skill-factory-impl-plan.html"><span class="label">Previous</span>skill-factory Implementation Plan</a><a class="next" href="../features/auto-tdd/prd/auto-tdd-prd.html"><span class="label">Next</span>auto-tdd — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

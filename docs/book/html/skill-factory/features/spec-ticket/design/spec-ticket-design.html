@@ -31,21 +31,21 @@
       </header>
       
       <div class="doc-body">
-        <h2>spec-ticket — 把 impl-plan 的每一步发成工单</h2>
+        <h2 id="spec-ticket--把-impl-plan-的每一步发成工单">spec-ticket — 把 impl-plan 的每一步发成工单</h2>
 <p>本篇说明新 skill <code>spec-ticket</code> 打算怎么工作。skill 还没有实现，本篇是前瞻式设计。 需求见 <a href="../prd/spec-ticket-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-ticket-decision-history.html">decision-history</a>。 审查报告指 <code>docs/features/skill-factory/raw/review/2026-11-24-spec-review-spec-ingest-spec-ticket-gaps.md</code>。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>impl-plan 已经把工作切成一条条 <code>IMPL-*</code>，但它们只在 markdown 里，tracker 上看不到（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>）。 用户想用 GitHub issue 或 Jira 演示和跟踪这些步骤，并由自己的配置决定用哪个（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>）。 现有的 to-tickets 会重新切分工作，并且每次都要用户审拆法，和 impl-plan 的切分重复（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-B">ARD-B</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个只做&quot;搬运&quot;的 skill：读 impl-plan，一条 IMPL 开一张工单，照 IMPL 写的依赖连阻塞边（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-C">PRD-C</a>）。 它把 IMPL 和工单的对应关系记在本机，重跑时只加新的（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-E">PRD-E</a>）。 它只往 tracker 写，不往 spec 写回（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，spec-review 通过后，我对一个 feature 运行 spec-ticket，tracker 上出现每条 IMPL 的工单（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>）。</li>
 <li>作为开发者，我没配置 tracker 时，工单写成本地 markdown 文件，不会意外发到网上（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>）。</li>
 <li>作为开发者，design 里还有 blocking 的问题时，spec-ticket 拒绝运行并告诉我是哪几条（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-H">PRD-H</a>）。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 由一份 SKILL.md 加三个 tracker 适配器组成；适配器指把同一套操作翻译成某个 tracker 的具体命令的部分。 三个适配器提供同一组操作：查找已有工单、创建工单、加阻塞边（<a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 发到 GitHub 或 Jira 之前，先列出将要创建的工单并请用户确认一次；写本地文件不用确认。 这是本设计自己的选择，不是用户的决定：发到网上的工单删起来麻烦（见 Reversibility），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 spec-ingest 的 spec 用 <a href="../../spec-ingest/design/spec-ingest-design.html"><code>docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md</code></a>；两者不共享代码。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与流水线位置。</strong> 输入是一个 feature 名，或一份 impl-plan 的路径（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>）。 在流水线里，它排在 spec-review 通过之后、implement 之前，占的是 to-tickets 原来的位置（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-I">PRD-I</a>）。 上游是 spec-ingest 和 spec-write 写好的 spec；spec-ticket 自己不写任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 找不到 impl-plan，或 impl-plan 里没有 <code>IMPL-*</code> 时，停下并提示先用 spec-write 写 impl-plan。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 阻塞问题闸（PIPE-E-A）。</strong> 开工单前，读该 feature design 的 Open Questions 表（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-H">PRD-H</a>）。 只要有一行 <code>QUES-*</code> 的 Blocking 列是 <code>yes</code> 或 <code>是</code>，就停下（不看目前答案一栏，<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-M">ARD-M</a>），列出这些 QUES，不开任何工单。 这条规则来自 <a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 读 tracker 配置。</strong> 在项目的 CLAUDE.local.md 里找一行 <code>tracker: github | jira | local</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-C">ARD-C</a>）。 找不到这一行或这个文件时，用 local。值不是这三个之一时，停下报错，不猜。 这一行与 wayfinder 共用；<a class="id-ref" href="#DSGN-M">DSGN-M</a> 改指向时，wayfinder 的 tracker 说明也改成读这一行（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-J">ARD-J</a>）。 本条是协调者的推荐，用户还没确认（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
@@ -60,18 +60,18 @@
 <p><strong><a class="id-ref" href="#DSGN-L">DSGN-L</a> 运行报告。</strong> 结束时在对话里报告，不写进任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 内容有：用了哪个 tracker；新开了哪些工单（IMPL 对工单号）；跳过了哪些已有的； 依赖不一致、指向不存在 ID、被删或改动的 IMPL；以及没打上的标签。</p>
 <p><strong><a class="id-ref" href="#DSGN-M">DSGN-M</a> 取代 to-tickets。</strong> SKILL.md 写好、用户确认可用后，在同一次改动里删除 <code>skills/to-tickets/</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-H">ARD-H</a>）。 要改的文件就是 <code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每一个（to-spec 同时由 spec-ingest 取代）。 改前搜一次定清单，逐处改；改完再搜一次，确认没有残留。</p>
 <p><strong><a class="id-ref" href="#DSGN-N">DSGN-N</a> 母工单。</strong> 每个 feature 一张，标题 <code>[&lt;f&gt;] feature</code>，正文只放已存在的 PRD、design、impl-plan 的链接（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-O">ARD-O</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>）。 最先建它，之后每张 IMPL 工单建时都挂在它下面。重跑时按对应表或标题找回它，不重建。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>2026-11-24 实测：agent 照 SKILL.md 手写跑完本地 6 个夹具，全过；GitHub 沙盒仓库 cicidi/spec-ticket-sandbox 开真 issue，全过；Jira 只对照模拟服务器跑过，两种链接方向都通过（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。</p>
 <p>只测外部行为：给定 impl-plan 和配置，看 tracker 上（或本地 issues 目录里）出现了什么，不测内部怎么解析。 主要测试用一个固定的小 feature 做夹具（fixture，即事先准备好的测试输入），放在 <code>skills/spec-ticket/tests/</code> 下。 夹具的 impl-plan 有四条 IMPL：一条无依赖，两条依赖它，一条依赖那两条；其中一处只在一边写了依赖。 用 <code>tracker: local</code> 跑一次，期望得到 <code>_feature.md</code> 加四个 IMPL 文件、正确的 &quot;Blocked by&quot; 行，报告里列出那处不一致。 再跑一次，期望文件都不变。加一条新 IMPL 后再跑，期望只多一个文件。 第二个夹具是真实的 <code>docs/features/spec-driven-development/impl-plan/</code>：期望已完成的 IMPL（如 IMPL-A）不开工单，非 IMPL 的依赖文字都进报告。 另备两份反例夹具：design 里有一行 Blocking 写 <code>是</code> 的中文 QUES，期望拒绝运行；依赖成环，期望停下并报出环。 <code>tracker: jira</code> 但缺环境变量时，期望停下报错、不产生任何文件；真正的 Jira 没有测试环境（见 Risks）。 GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自动测试，因为它会在网上真的开 issue；人工跑时删掉对应表再跑一次，期望不开重复 issue（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本地结果由 <a href="../../../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a> 检查：agent 跑完后，它把 issues 目录的文件名和 Blocked by 行与夹具的期望清单比对（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-N">ARD-N</a>）。 选脚本不选人工清单：重跑、删表这类检查要反复做，人工逐个比对容易漏。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>双向同步、把工单状态写回 spec（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 重新切分工作（纵向切片）；写 spec 文档（spec-ingest、spec-write）；写代码（implement）。 <code>docs/features/downstream-delivery/</code> 已原地改写为新 skill（spec-ingest 的 <a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-N">ARD-N</a>）。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>用户对本 skill 的定位是演示和跟踪，还没发现效率或准确度上的实际收益（PRD 的 Goals 一节）。 上游 skill 的需求见 <a href="../../spec-ingest/prd/spec-ingest-prd.html"><code>docs/features/skill-factory/features/spec-ingest/prd/spec-ingest-prd.md</code></a>。 被取代的旧 skill 的现状见 <a href="../../to-tickets/design/to-tickets-design.html">to-tickets design</a>。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>沿用 to-tickets 的纵向切片加用户审拆法：被否决，impl-plan 已切好（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-B">ARD-B</a>）。 把工单号写回 impl-plan，或同步工单状态：被否决，用途只是演示，同步代价大（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-D">ARD-D</a>）。 Jira 只留接口（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-F">ARD-F</a>）：被取代，用户要保留给其他人用，改为真实适配器（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。 Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API 只要 curl（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。 没配置 tracker 时报错停下：被否决，改为缺省写本地（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-C">ARD-C</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>依赖是从中文或英文的散文行里读出来的，写法稍有变化就可能漏读（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。 对应表不进 git，多台机器各有一份；只能靠按标题查找来避免重复（<a class="id-ref" href="#DSGN-G">DSGN-G</a>、<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 工单不跟着 impl-plan 更新：IMPL 改了文字，工单上还是旧的（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 用户自己说还没看到实际收益；维护这个 skill 的成本可能高于它的价值。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -101,7 +101,7 @@
 <td>改前改后各全仓搜索一次（<a class="id-ref" href="#DSGN-M">DSGN-M</a>）</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -152,9 +152,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>本 spec 只新增文档，还没有任何代码；删掉 <code>docs/features/skill-factory/features/spec-ticket/</code> 即可撤回。 将来的 SKILL.md 和移除 to-tickets 的那次改动都在 git 里，用 <code>git revert</code> 可撤回，to-tickets 可从历史取回。 本地工单和对应表在被忽略的目录里，直接删文件即可。 GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权限，这是最难撤回的一步，所以缺省不发到网上（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -213,7 +213,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-ticket-prd.html"><span class="label">Previous</span>spec-ticket — 需求</a><a class="next" href="../decision-history/spec-ticket-decision-history.html"><span class="label">Next</span>spec-ticket — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -31,13 +31,13 @@
       </header>
       
       <div class="doc-body">
-        <h2>Spec-Driven Development — Skill 契约</h2>
+        <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
 <p>本篇是 <a href="spec-driven-development-design.html">整体设计 spec-driven-development-design.md</a> 的一个分篇，只讲三个交付的 skill 各自做什么。术语见 <a href="spec-driven-development-design.html#glossary">术语表</a>。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>交付物是 spec-write、spec-review，以及负责进度规则的 wayfinder（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。如果它们的职责只写在各自的 <code>SKILL.md</code> 里，改 skill 的人可以随手改掉职责边界，而没人察觉。所以需要一份独立的契约：说清每个 skill 什么时候用、要什么输入、产出什么、不能做什么。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>本篇是三个交付 skill 行为的权威来源，<code>SKILL.md</code> 只是它的实现。两者不一致时，以本篇为准：先改本篇，再改 <code>SKILL.md</code>。具体的写作规则不在本篇重复，以三份标准文件 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a>、<a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a>、<a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 为准（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Skill</th>
 <th>什么时候用</th>
@@ -104,20 +104,20 @@
 <td>写进 spec-write、spec-review 的 <code>SKILL.md</code> 正文，由 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 检查；wayfinder 不需要</td>
 </tr>
 </tbody></table></div>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为调用 skill 的人，我想知道每个 skill 什么时候用、要给它什么、它会产出什么。</li>
 <li>作为审查的人，我希望写和审的职责不重叠，每条标准规则只在一个地方有正式说法。</li>
 <li>作为维护 skill 的人，我希望修改 <code>SKILL.md</code> 不会悄悄改变契约；契约要变，先改本篇。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <ul>
 <li><strong>以谁为准：</strong> 以本篇为准。<code>SKILL.md</code> 和本篇冲突时，先改本篇，再改 <code>SKILL.md</code>。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。</li>
 <li><strong>故意不定义：</strong> 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述已划掉的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a>）。</li>
 <li><strong>四个例子：</strong> spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-Q">PRD-Q</a>）。它们只是说明用的例子，不是本仓库的 gold。</li>
 <li><strong>暂时测不了的：</strong> 阶段编排的执行效果（wayfinder 写没写规则由 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a> 检查）、单次改动大小、不同模型之间的偏差，按 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a> 标为 <code>Unverified</code>。</li>
 </ul>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <ul>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a>：spec-write、spec-review 的 <code>SKILL.md</code> 都包含四个例子。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-O">TST-O</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a>：PRD 的每条需求都能在 design 里找到对应；归属、证据、<code>UNKNOWN</code> 写得对。</li>
@@ -127,38 +127,38 @@
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>：缺地图、或者提交说明里缺 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
 <li>暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>）、不同模型之间的偏差（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>故意不定义的事项，见上面 Implementation Decisions。</li>
 <li>已有不合规文档的迁移。</li>
 <li>每个 skill 具体的 prompt 措辞，由 <code>SKILL.md</code> 自己决定。</li>
 </ul>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <ul>
 <li>新增 skill 时，先在本篇的表里加一行，再写它的 <code>SKILL.md</code>。</li>
 <li>契约改了，要同步检查 document-standard 和 pipeline 里相关的 DSGN、PIPE 规则。</li>
 </ul>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
 <li><strong>合成一个 skill：</strong> 放弃。写和审必须分开，自己审自己写的东西看不出问题（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
 <li><strong>把契约直接写进 <code>SKILL.md</code>：</strong> 放弃。那样 <code>SKILL.md</code> 就成了权威，契约没有独立的位置，改 skill 时也没有东西能拦住越界的修改。</li>
 </ul>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <ul>
 <li>多了一层：改 skill 的行为，要同时改本篇和 <code>SKILL.md</code>。</li>
 </ul>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <ul>
 <li><strong><code>SKILL.md</code> 和本篇慢慢不一致：</strong> 冲突时以本篇为准；spec-review 审 skill 时对照本篇。</li>
 </ul>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <p>本 feature 的未决问题统一记在 <a href="spec-driven-development-design.html#open-questions">parent design 的 Open Questions</a>。和本篇有关的是 <a class="id-ref" href="spec-driven-development-design.html#QUES-A">QUES-A</a>（交付的 skill 怎么带上标准文件）和 <a class="id-ref" href="spec-driven-development-design.html#QUES-C">QUES-C</a>（新工具要不要进契约表）。</p>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <ul>
 <li>契约修改可以撤回：改回本篇和 <code>SKILL.md</code> 即可，没有数据要迁移。</li>
 <li>新增 skill 只要在表里加一行；去掉一个 skill，要同一批修改 pipeline design 和 test-plan。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -241,7 +241,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="spec-driven-development-design.html"><span class="label">Previous</span>Spec-Driven Development — 整体设计</a><a class="next" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Next</span>Spec-Driven Development — 实现计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

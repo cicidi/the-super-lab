@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>youtube-research — 决策记录</h2>
+        <h2 id="youtube-research--决策记录">youtube-research — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>youtube-research-pipeline</code> 这个 skill 的关键决策。 需求见 <a href="../prd/youtube-research-prd.html">PRD</a>，设计见 <a href="../design/youtube-research-design.html">design</a>。 Claude Code 会话按 <code>~/.claude/history.jsonl</code> 里会话 id 的前八位引用，行号写作 <code>L&lt;行号&gt;</code>。 2026-07-18 的决策都发生在会话 b1cdd2d6 里，两次提交 d7723a2 和 70959e9 前后只隔约 40 分钟。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -100,7 +100,7 @@
 <td>把一次房价调研的步骤做成可复用的 skill，放在 <code>personal-skills/</code></td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：SDD 的命名规则（<a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html">document-standard 的 DSGN-K</a>）不许新名字和已有 feature 撞车。 <code>youtube-research-pipeline</code> 含有 <code>pipeline</code> 这个词，和 SDD 的 <code>pipeline</code> 子 feature 撞车（<a href="../../../design/skill-factory-design-skill-catalog.html">skill catalog</a>）。 被否决的方案：沿用 skill 名做子 feature 名；或者给 skill 改名。skill 名保持不变，只有规格目录换名。 出处：用户 2026-11-24 审阅回复（选定 youtube-research）。</p>
 <h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -125,7 +125,7 @@
 <p>理由：首版写的路径就是当时 skill 仓库的位置（commit d7723a2）。 后来仓库改名搬家，这个路径失效，被 <a class="id-ref" href="#ARD-B">ARD-B</a> 取代。为什么写成绝对路径，没有找到讨论，属于 UNKNOWN。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：用户在一串步骤的最后要求&quot;先把这个总成可以复用的skill 然后跑这个research&quot;（L1334 第 7 条）。 L1333 的版本写作&quot;把这个变成skill&quot;。被否决的方案：每次手动重做这串步骤。出处：commit d7723a2。 放在 <code>personal-skills/</code> 而不是 <code>skills/</code>，没有找到用户的原话，属于 UNKNOWN。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -140,7 +140,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/youtube-research-design.html"><span class="label">Previous</span>youtube-research — 从题目到视频稿 HTML</a><a class="next" href="../../youtube-summarize/prd/youtube-summarize-prd.html"><span class="label">Next</span>youtube-summarize — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

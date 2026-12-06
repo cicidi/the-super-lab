@@ -31,12 +31,12 @@
       </header>
       
       <div class="doc-body">
-        <h2>Document Standard — 给人读的 HTML 页面（PRD）</h2>
+        <h2 id="document-standard--给人读的-html-页面prd">Document Standard — 给人读的 HTML 页面（PRD）</h2>
 <p>本篇是 document-standard 的一个分篇 PRD（入口是 <a href="document-standard-prd.html">document-standard-prd.md</a>），讲「给人读的 HTML 页面」要什么、不要什么。具体规则写在 <a href="../design/document-standard-design-spec-reader-html.html">reader design</a>（<a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a>）。生成 HTML 时要遵守的规则摘要在 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a>，它只是一份规则文件，不是 skill。术语见 <a href="../../../design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p>spec 的正式版本是已提交的 markdown。但一个 parent feature 往往有很多篇、好几层文档：parent 自己的五篇，加上 <code>features/&lt;sub&gt;/</code> 下各个 sub-feature 的文档。人需要一个能一次浏览全部内容的网页，而且不能为了好读就丢掉 spec 里的 <span class="lvl lvl--must">MUST</span> 规则、表格的行、编号和 L1 内容。</p>
 <p>早期手工写的汇编页删得太多，很多章节只剩几句话，和「spec 要让人读懂」的目标相反。本篇规定要什么、不要什么，细则见 <a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a>。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>目标</th>
@@ -73,13 +73,13 @@
 <td>最早可以手工维护；之后改用脚本从 markdown 生成。改用脚本以后，本篇和 <a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a> 仍然是要遵守的规则</td>
 </tr>
 </tbody></table></div>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li><strong id="PRD-G"><a class="id-ref" href="#PRD-G">PRD-G</a></strong>：作为审查的人，我希望在网页里看到完整的 <span class="lvl lvl--must">MUST</span> 表和每个 TST、IMPL 条目，不用来回打开十几个 markdown 文件。</li>
 <li><strong id="PRD-H"><a class="id-ref" href="#PRD-H">PRD-H</a></strong>：作为 feature 的负责人，我希望网页排版更好读（标题层级清楚、有表格和提示框），但不丢 design 里的 DSGN、PIPE 这些编号和它们的内容。</li>
 <li><strong id="PRD-I"><a class="id-ref" href="#PRD-I">PRD-I</a></strong>：作为 AI，我希望有一份 PRD、一份 design 和一份 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 告诉我怎么生成网页，而不是只有一句「重写一下」。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>需求</th>
@@ -105,22 +105,22 @@
 <td>如果发现 HTML 和 markdown 说法不一致，或者 HTML 暴露出 spec 本身的错误：先报告并问人，先改 markdown，再重新生成 HTML（和 <a class="id-ref" href="../design/document-standard-design.html#DSGN-G">DSGN-G</a> 的原则一样）</td>
 </tr>
 </tbody></table></div>
-<h3>Non-Functional Requirements</h3>
+<h3 id="non-functional-requirements">Non-Functional Requirements</h3>
 <ul>
 <li><strong id="PRD-O"><a class="id-ref" href="#PRD-O">PRD-O</a></strong>：纯静态网页，阅读时不需要服务器，用浏览器直接打开文件就能看；发布时由 CI 生成（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CD">ARD-CD</a>），不依赖 MkDocs（一种把 markdown 生成网站的工具）的服务。</li>
 <li><strong id="PRD-P"><a class="id-ref" href="#PRD-P">PRD-P</a></strong>：页面里不能有密钥，也不能有 <code>raw/</code> 里给机器用的评测原文；需要的话只放路径链接。</li>
 </ul>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>替代 book 摘要或 MkDocs 的导航。网页放在 <code>docs/book/html/</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bf">ARD-BF</a>）。</li>
 <li>每次 git commit 自动同步网页。目前不要求 git hook（提交时自动运行的脚本）。</li>
 <li>拿网页当检查的依据。判断对错仍以 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 和已提交的 markdown 为准。</li>
 </ul>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <ul>
 <li>一个生成静态 HTML 的脚本，加一个本地静态文件服务器（可选）。不需要后端，也不需要数据库。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -163,7 +163,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="label">Previous</span>Spec-Driven Development — 测试计划</a><a class="next" href="document-standard-prd.html"><span class="label">Next</span>Document Standard（PRD 入口）</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>
