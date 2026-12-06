@@ -50,20 +50,20 @@
 <td>新建或修改 spec 文档</td>
 <td>用户的意图；三份标准文件</td>
 <td>改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cf">ARD-CF</a>）</td>
-<td>动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 <a class="id-ref" href="spec-driven-development-design.html#DSGN-A">DSGN-A</a>；新建文件不算，挪出内容算修改，<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）；悄悄改动上游文档</td>
+<td>没有先启动 wayfinder、建或读地图就动笔（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 <a class="id-ref" href="spec-driven-development-design.html#DSGN-A">DSGN-A</a>；新建文件不算，挪出内容算修改，<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）；悄悄改动上游文档</td>
 </tr>
 <tr>
 <td>spec-review</td>
 <td>提交前；或者有人要求审查设计</td>
 <td>要审的文档目录或改动；三份标准文件，加三份审查参考（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ci">ARD-CI</a>）</td>
-<td>一张问题表，每个问题有严重度和修改建议；一次只问用户一个问题</td>
+<td>一张问题表，每个问题有严重度和修改建议，写成 <code>raw/review/</code> 下的一份报告（文档通过时也写）；一次只问用户一个问题</td>
 <td>直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题</td>
 </tr>
 <tr>
 <td>wayfinder</td>
 <td>每个 SDD 任务（再小也用，从 Create 开始）；Map 阶段规划；重新开始时；提交前</td>
 <td>用户的目标；本 feature 的地图目录</td>
-<td>更新后的地图、进度回顾、「跑不跑 spec-review」的记录</td>
+<td>更新后的地图、进度回顾、提交说明里的 <code>Spec-Review:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>）</td>
 <td>design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库</td>
 </tr>
 <tr>
@@ -124,6 +124,7 @@
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Q">TST-Q</a>：mock MCP 调用打印出记录，并且没有真实副作用。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>：每篇文档本科生读得懂。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a>：wayfinder 的 <code>SKILL.md</code> 写明进度规则。</li>
+<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>：缺地图、或者提交说明里缺 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
 <li>暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>）、不同模型之间的偏差（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
 <h3>Out of Scope</h3>
@@ -226,13 +227,21 @@
 <td>2026-11-27</td>
 <td>研究类题目一行加上 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a></td>
 </tr>
+<tr>
+<td>2026-12-05</td>
+<td>spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：spec-review 的产出写明报告文件，供提交说明的 <code>Spec-Review:</code> 一行引用</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="spec-driven-development-design.html"><span class="label">Previous</span>Spec-Driven Development — 整体设计</a><a class="next" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Next</span>Spec-Driven Development — 实现计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 4</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

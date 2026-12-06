@@ -15,6 +15,10 @@ state: draft
 
 ## Evidence Appendix
 
+### ARD-B — Output is one line
+
+Status: accepted
+
 ### ARD-A — Adopt kebab-case for feature directories
 
 Status: accepted

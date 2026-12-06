@@ -59,11 +59,11 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 - **PIPE-A-A**：任何「写或改 spec」的任务，都从 spec-write 开始，先按 `SPEC-STANDARD.md` 判断要新建哪篇、还是改哪几篇（[ARD-AJ](../../../decision-history/spec-driven-development-decision-history.md#ard-aj)）。
 - **PIPE-A-B**：路径和格式按文档标准检查。检查由检查脚本 `run_spec_checks.py` 或 spec-organize 的 Lint 模式执行。
 - **PIPE-A-C**：文档内容的增删改由 spec-write 做。格式类 MUST 的问题（例如标题写法、frontmatter 字段）可以由 spec-organize 的 Lint 模式直接修。两者都遵守 parent design 的 DSGN-A（每次改动的大小上限）（[ARD-BV](../../../decision-history/spec-driven-development-decision-history.md#ard-bv)）。
-- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就把这个选择记下来，不能悄悄跳过（MUST）。
+- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。
 - **PIPE-A-E**：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。
 - **PIPE-A-F**：维护和读取 PIPE-H 定义的进度记录；按 PIPE-G 的表推荐 skill。
 
-PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH）。
+PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交要有地图，提交说明要有 `Spec-Review:` 一行。只改了文档开头 `version:` 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 `git commit --no-verify` 绕过（ARD-CQ）。
 
 ### PIPE-B — 四个阶段总览
 
@@ -97,7 +97,7 @@ PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH）。
 PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream：
 
 - **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
-- **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。
+- **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。
 - **PIPE-E-C**：design 列出了它依赖的决定和还没定的事项，并写清了实现需要的接口和边界。实现任务的细节留到 Downstream 再定。
 
 ### PIPE-F — Downstream（下游）
@@ -115,7 +115,7 @@ PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution
 | Map | 摸底、辅助拆分 | 可替换的访谈辅助工具（例如 grill-with-docs） | 可选 |
 | Converge | 写或改文档 | spec-write | 有改动时必须 |
 | Converge | 检查路径和格式 | `run_spec_checks.py` 或 spec-organize 的 Lint | 新建、移动、合并文档后必须 |
-| 任何阶段 | 提交前 | spec-review | 询问（PIPE-A-D） |
+| 任何阶段 | 提交前 | spec-review | 询问，结果写进提交说明（PIPE-A-D） |
 | Downstream | 写 test-plan 和 impl-plan | spec-write，加上路径和格式检查 | 必须 |
 
 Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，是交付物（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
@@ -181,7 +181,7 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 
 测试见 parent 的 [test-plan](../../../test-plan/spec-driven-development-test-plan.md)。本篇至少要覆盖：
 
-- **阶段编排**：入口、进度回顾、提交前询问、进度记录的切换。wayfinder 写没写这些规则由 parent test-plan 的 TST-AA 静态检查；执行效果仍标为 Unverified（PRD-I）。
+- **阶段编排**：入口、进度回顾、提交前询问、进度记录的切换。wayfinder 写没写这些规则由 parent test-plan 的 TST-AA 静态检查；执行效果仍标为 Unverified（PRD-I）。有没有地图、提交说明里有没有审查记录，由 git 钩子检查（parent test-plan 的 TST-AE）。
 - **PRD**：五项都写了，或注明 not apply。
 - **decision-history**：方向性的决定都有 ARD 编号；推翻旧决定用删除线加链接（document-standard 的 DSGN-J）。
 - **design**：写明依赖的决定，未决事项都在问题清单里。
@@ -221,6 +221,7 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 
 - 访谈又贵又慢，小改动也要走一遍。
 - Map 阶段的产出没法用脚本检查，只能靠人确认。
+- git 钩子只查地图和审查记录在不在，不查内容；`git commit --amend` 不带新改动时不会再查（ARD-CQ）。
 
 ## Risks and Mitigations
 
@@ -273,3 +274,5 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-11-24 | 第 15 轮审查后：提交前由 wayfinder 询问审查；PIPE-A-D、PIPE-E-A、PIPE-E-B 标 MUST；放弃按阶段拆的理由跟上 ARD-CH |
 | 2026-11-24 | 第 19 轮审查后：阶段编排写明 TST-AA 静态检查规则，执行效果 Unverified |
 | 2026-11-26 | PIPE-K：研究类题目用另一套名字和编号（ARD-CM） |
+| 2026-12-05 | PIPE-A-D：不跑审查记在提交说明的 `Spec-Review:` 一行；地图和这一行由 git 钩子检查（ARD-CQ） |
+| 2026-12-05 | 审查后：写明谁能绕过钩子；PIPE-E-B 由 wayfinder 检查；Drawbacks 加钩子的局限 |

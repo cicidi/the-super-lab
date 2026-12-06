@@ -34,12 +34,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.26"
-  spec_built_at: "2026-11-27"
-  spec_git_sha: "f9a8817"
+  spec_bundle_version: "1.0.31"
+  spec_built_at: "2026-12-05"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.26` · built 2026-11-27 · git `f9a8817`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -198,10 +198,32 @@ one, else `CLAUDE.md`; if neither exists, ask the user whether to create one
   start Downstream (impl-plan, test-plan, spec-ticket). A brief that works on such
   a question names its QUES id in its body. This is different from wayfinder's
   own `Blocked by:` between briefs, which only orders briefs.
+- **What `phase` means (pipeline design PIPE-B to PIPE-F).** Create: fix a
+  working name and collect background. Map: find what is known and unknown and
+  decide whether to split; the feature directory is made when the human confirms.
+  Converge: the PRD, design and decision-history (a research feature: proposal,
+  synthesis and judgment-log) are worked until stable. Downstream: test-plan and
+  impl-plan are written (a research feature: when a prediction is written down,
+  its monitoring-plan item and the Verification Schedule). Update `phase` in the
+  header when the work moves on.
+- **Design ready before Downstream (PIPE-E-C).** Before starting Downstream,
+  check that the design (a research feature: the synthesis) lists the decisions
+  it depends on and what is still undecided, and states the interfaces and
+  boundaries the implementation needs.
+- **PRD five items before Downstream (PIPE-E-B).** Before starting Downstream,
+  check that the PRD (a research feature: the proposal) states limits,
+  preferences, time, resources and tools; one that does not apply says
+  `not apply`, never blank. If one is missing, ask the user and have
+  spec-write add it first. Design and decision-history (a research feature:
+  synthesis and judgment-log) must both exist (ARD-Z).
 - **Review gate before commit (PIPE-A-D).** Before committing or pushing a change
-  to committed docs, ask whether to run **spec-review** first. If the user says
-  no, record the skip in the map (date and "spec-review skipped by user"); never
-  skip silently.
+  to committed docs, ask whether to run **spec-review** first. Put the answer in
+  the commit message as a `Spec-Review:` line: the review report path, or
+  `Spec-Review: skipped by user` when the user says no. Never skip silently, and
+  never write `skipped by user` unless the user said so. In a repo with the SDD
+  git hooks, a commit that changes spec docs is stopped when this line or the
+  feature's map is missing (ARD-CQ). Bypass with `git commit --no-verify` only
+  when the user says so.
 - **Decisions leave the map.** A decision with direction goes into
   decision-history, the PRD or the design via **spec-write**; the map only links it.
 
@@ -245,7 +267,8 @@ Wayfinder map done
     spec-ingest
        |
        +-- Sorts all brief conclusions into prd / design / decision-history /
-       |   impl-plan / test-plan items
+       |   impl-plan / test-plan items (a research topic: proposal / synthesis /
+       |   judgment-log / monitoring-plan / verification, ARD-CM)
        +-- Hands them to spec-write, which writes docs/features/<f>/
        |
        v

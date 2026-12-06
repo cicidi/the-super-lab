@@ -86,7 +86,7 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 
 ## Decision history (MUST)
 
-Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When only part of an old decision is overturned, still strike the whole row, and restate the parts that still hold in the new ARD (document-standard DSGN-J).
+Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
 
 ## Size (MUST)
 
@@ -115,18 +115,18 @@ A figure states no fact that prose does not state, and never contradicts prose; 
 
 | Research type | Follows the rules of | ID prefix | Required headings |
 |---|---|---|---|
-| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed |
+| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items of PIPE-E-B, as in a prd) |
 | `synthesis` | `design` | `SYN-` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
 | `judgment-log` | `decision-history` | `KJ-` | Judgment Log, Evidence Appendix |
 | `monitoring-plan` | `impl-plan` | `MON-` | Schedule, plus one `## MON-*` section per item |
 | `verification` | `test-plan` | `VER-` | Verification Schedule, Verification Log, Follow-up |
 
 - **Paths.** `docs/features/<f>/<type>/<f>-<type>.md`. Parts: `<f>-proposal-<noun>.md`, `<f>-synthesis-<noun>.md`; `judgment-log`, `monitoring-plan` and `verification` parts use `<NN>-<period>`. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.
-- **Evidence.** Committed evidence is a supporting file `judgment-log/evidence-<topic>.md`: one `EV-*` row per item with source, a `来源级别` column, URL or `raw/` path, retrieval date, and a summary in your own words. `来源级别` is exactly `原文` (you opened the page published by the party that said it), `转述` (someone else's retelling, including aggregators and search snippets) or `百科` (a many-editor compilation such as Wikipedia). No full copies of articles. `EV-*` ids are unique in the feature. `raw/` stays local. A `支持的判断` column is optional and not authoritative: which judgment uses which evidence is stated only in each `KJ-*` basis.
+- **Evidence.** Committed evidence is a supporting file `judgment-log/evidence-<topic>.md`: one `EV-*` row per item with source, a `来源级别` column, URL or `raw/` path, retrieval date, and a summary in your own words. A row records facts only; a judgment goes to judgment-log. `来源级别` is exactly `原文` (you opened the page published by the party that said it), `转述` (someone else's retelling, including aggregators and search snippets) or `百科` (a many-editor compilation such as Wikipedia). No full copies of articles. `EV-*` ids are unique in the feature. `raw/` stays local. A `支持的判断` column is optional and not authoritative: which judgment uses which evidence is stated only in each `KJ-*` basis.
 - **Correcting evidence.** When a row disagrees with its source, do not rewrite the summary: strike it, write 「已被 `EV-*` 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Strikethrough is allowed in the evidence file as in judgment-log. A struck row is no longer cited as basis.
 - **Judgments.** The Judgment Log table is `ID | Date | Judgment`, newest first. Each `KJ-*` appendix entry gives basis (`EV-*`, or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it, and a `- 确认：` line (each item on its own line starting with its label, e.g. `- 依据：`): who confirmed it and the date (`用户 2026-11-27`), or `待确认` when the AI wrote it and no human has confirmed it yet (an AI-assigned confidence the human has not seen is also `待确认`). While any judgment is `待确认`, neither the judgment-log nor the synthesis may be `state: final`. Supersede as in decision-history: strike the row and link the new `KJ-*`.
 - **Synthesis.** Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every `RQ-*` appears in Conclusions. Method states this study's sources and standards and carries the ownership table.
-- **Predictions.** A prediction is written once, as a `KJ-*`. Its appendix entry adds two lines: `- 到期日：` with a full date (`2026-12-31`) and `- 什么结果算错：` with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a `MON-*` whose `**关联：**` names it; a sub-study's prediction may be watched by the parent study's monitoring-plan, written as 「<sub-study> 的 KJ-X」. A `MON-*` item has `**触发：**`, `**关联：**` (the `KJ-*`, or 无) and `**完成标准：**`; it has no 依赖/挡住 lines. At the due date a `VER-*` records holds, fails, or cannot tell yet. A failed prediction gets a new `KJ-*`, a rewritten synthesis passage, and a Follow-up entry.
+- **Predictions.** A prediction is written once, as a `KJ-*`. Its appendix entry adds two lines: `- 到期日：` with a full date (`2026-12-31`) and `- 什么结果算错：` with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a `MON-*` whose `**关联：**` names it; a sub-study's prediction may be watched by the parent study's monitoring-plan, written as 「<sub-study> 的 KJ-X」. A `MON-*` item has `**触发：**`, `**关联：**` (the `KJ-*`, or 无) and `**完成标准：**`; it has no 依赖/挡住 lines. At the due date a `VER-*` records the date checked, the `KJ-*` checked, and holds, fails, or cannot tell yet; the human confirms the result, and cannot-tell-yet gets a new `MON-*` with the next date. A failed prediction gets a new `KJ-*`, a rewritten synthesis passage, and a Follow-up entry.
 - **Review results.** Devil's-advocate and content-review reports go to `raw/review/` and are not committed. What the human accepts is written straight into the judgment's counter-evidence and limits, and new facts become evidence rows. Body text states the current position only: no dated notes such as 「2026-11-26 核对：」; what changed when goes to the Change Log. Proposals still waiting for a human stay in the report, with one Open Questions row in the synthesis.
 - **Completeness.** A research feature needs proposal, synthesis and judgment-log. monitoring-plan and verification are needed only when there are predictions or dated follow-up work.
 
@@ -145,14 +145,6 @@ A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU
 ## Chapter 3 — Evidence, citation, reference, commit
 
 A conclusion is stated in the committed document and cites a `raw/` path, a URL, an `ARD-*` id, or a commit. A `raw/` path alone is valid evidence, even though other readers cannot open it (ARD-BW). If the fact was not found, write `UNKNOWN`. Do not guess. A `file:line` citation names the commit (ARD-AQ). An external gold is a manifest only, never a copy of someone else's spec (ARD-BD).
-
-## Before create or edit (MUST)
-
-1. Read this file and SPEC-PRESENTATION.md; for HTML pages, also `skills/spec-html-standard/SPEC-HTML-STANDARD.md` (three standard files, ARD-CH restating ARD-BX).
-2. Decide: new document from the path rules, or edit existing documents.
-3. If editing, name every document that states the same fact. Edit the authority document. Replace the other copies with links.
-4. Classify the edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.md.
-5. Reread the result as an undergraduate who has only this document and the glossary.
 
 ## NICE rules (reminders, not failures — ARD-BN)
 

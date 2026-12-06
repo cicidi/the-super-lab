@@ -296,6 +296,7 @@ EXTRA_CALENDARS = [
     "cal-Z1tslEBMjjCh4fd",  # WorkOS / Pieces (Builder Nights — agent infra demos)
     "cal-jVCYJFvH7OA4SLT",  # Founders Bay (Brex pitch events, AI startup demos)
     "cal-XJxg98XtByKAGjf",  # Qualcomm / Liquid AI (Edge AI Builders Meetups)
+    "cal-KNKJBUE9rLs9fIx",  # MongoDB (.local Build Fest / hackathons, global)
 ]
 sub_calendars.update(EXTRA_CALENDARS)
 

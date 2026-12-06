@@ -272,6 +272,7 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 |---|---|
 | DSGN-B 的类型、目录、文件名、行数上限 | 检查脚本 |
 | DSGN-D 的必需章节、Judgment Log 的表头、`MON-*` 的三行 | 检查脚本 |
+| DSGN-D 的 Judgment Log 最新的在最上面、每条没划掉的 `KJ-*` 在 Evidence Appendix 有一节 | 检查脚本 |
 | DSGN-D 的每个 `RQ-*` 在 Conclusions 里出现 | 检查脚本 |
 | DSGN-E 的编号用字母、`EV-*` 在 feature 内不重复 | 检查脚本 |
 | DSGN-F 的每条 `KJ-*` 链到 `EV-*` 或写 `UNKNOWN`、每条证据有网址或 `raw/` 路径 | 检查脚本 |
@@ -337,3 +338,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 2026-11-26 | 检查脚本已支持研究类文档：Testing Decisions 写明每条规则怎么检查，QUES-A 已解决（IMPL-AC、TST-AB） |
 | 2026-11-27 | 六处补充（ARD-CO）：判断的「确认」、预测的两行、证据的「来源级别」和更正办法、「支持的判断」一列可以不写、审查报告放哪里；QUES-C 已解决，新增 QUES-E |
 | 2026-11-27 | 审查后：写清六项各占一行、脚本怎么认出预测、来源级别的定义、sub-feature 预测的关联写法；改正过期的 IMPL、TST 指向和撤回办法 |
+| 2026-12-05 | Testing Decisions 加一行：Judgment Log 的顺序和附录条目由脚本检查（parent IMPL-AI） |

@@ -67,3 +67,11 @@ def check_frontmatter(path: Path, text: str | None = None) -> list[Finding]:
             Finding("frontmatter", rel, "audience must be internal or external")
         )
     return findings
+
+
+_FENCE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.S | re.M)
+
+
+def without_fences(raw: str) -> str:
+    """The text with fenced code blocks removed: an example in a fence is not a section of the doc."""
+    return _FENCE.sub("", raw)

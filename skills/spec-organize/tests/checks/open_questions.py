@@ -1,24 +1,65 @@
-"""Open-question tracker shape (ARD-AO)."""
+"""Open-question tracker shape (ARD-AO, ARD-AG).
+
+Two forms are checked. Real docs keep the tracker as a five-column table under
+`## Open Questions`: ID, question, answer so far, owner, blocking. The older
+form, a file with `role: open-questions` and one `### QUES-<letter>` heading
+per entry, is still accepted.
+"""
 
 from __future__ import annotations
 
 import re
 from pathlib import Path
 
-from checks.frontmatter import Finding, _parse_frontmatter
+from checks.frontmatter import Finding, _parse_frontmatter, without_fences
 
 _ENTRY = re.compile(r"^###\s+QUES-[A-Z]+\b", re.M)
 _Q = re.compile(r"\*\*Question\.\*\*", re.I)
 _A = re.compile(r"\*\*Answer(?: so far)?\.\*\*", re.I)
 _O = re.compile(r"\*\*(?:Owner|Who answered)(?: \([^)]*\))?\.\*\*", re.I)
+_SECTION = re.compile(r"^## Open Questions[ \t]*\n(.*?)(?=^## |\Z)", re.S | re.M)
+_ID = re.compile(r"(?:~~)?QUES-[A-Z]+(?:~~)?")
+# yes or no, optionally followed by a reason: "是：定稿前要先决定". "none" and "not sure" do not count.
+_BLOCKING = re.compile(r"(?:~~)?(?:yes|no|是|否)(?![A-Za-z]).*", re.I | re.S)
+COLUMNS = 5
+
+
+def table_rows(raw: str) -> list[list[str]] | None:
+    """Cells of each line of the `## Open Questions` table, header first; None when there is no table."""
+    section = _SECTION.search(without_fences(raw))
+    if not section:
+        return None
+    lines = [line for line in section.group(1).splitlines() if line.startswith("|")]
+    rows = [[c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))] for line in lines]
+    rows = [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]  # drop the |---| line
+    rows = rows[:1] + [r for r in rows[1:] if r != rows[0]]  # a second table repeats the header
+    return rows or None
+
+
+def _check_table(rel: str, rows: list[list[str]]) -> list[Finding]:
+    findings: list[Finding] = []
+    if len(rows[0]) != COLUMNS:
+        findings.append(Finding("open_questions", rel, f"tracker table needs {COLUMNS} columns: ID, question, answer so far, owner, blocking"))
+        return findings
+    for cells in rows[1:]:
+        if not _ID.fullmatch(cells[0]):
+            findings.append(Finding("open_questions", rel, f"tracker row ID must be QUES-<letter>: {cells[0]!r}"))
+        elif len(cells) != COLUMNS:
+            findings.append(Finding("open_questions", rel, f"{cells[0]}: row has {len(cells)} cells, needs {COLUMNS}"))
+        elif not all(cells):
+            findings.append(Finding("open_questions", rel, f"{cells[0]}: a cell is empty; write the question, answer so far, owner and blocking"))
+        elif not _BLOCKING.fullmatch(cells[-1]):
+            findings.append(Finding("open_questions", rel, f"{cells[0]}: blocking must start with yes or no (是 / 否): {cells[-1]!r}"))
+    return findings
 
 
 def check_open_questions(path: Path, text: str | None = None) -> list[Finding]:
     raw = text if text is not None else path.read_text(encoding="utf-8")
     fm = _parse_frontmatter(raw)
-    if not fm or fm.get("role") != "open-questions":
-        return []
     rel = str(path)
+    if not fm or fm.get("role") != "open-questions":
+        rows = table_rows(raw)
+        return _check_table(rel, rows) if rows else []
     findings: list[Finding] = []
     if "## Open Questions" not in raw:
         findings.append(Finding("open_questions", rel, "tracker requires ## Open Questions"))

@@ -18,6 +18,7 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 | `check_review_case_catalog.py` | spec-review `cases/*` ↔ `cases/README.md` |
 | `must_registry_coverage.py` | Registry vs checker mapping |
 | `tst_a_anchor_check.py` | Registry source line anchors |
+| `check_commit_gates.py` | Commit gates for spec docs: wayfinder map and `Spec-Review:` line (ARD-CQ); called by `tools/git-hooks/pre-commit` and `commit-msg` |
 | `tst_a_registry_stats.py` | Registry vs scan candidate counts |
 | `tst_a_scan_must_registry.py` | Draft registry from design (destructive with `--write`) |
 | `tag_must_registry_checks.py` | Heuristic `method`/`check` tags |
