@@ -148,6 +148,13 @@ def inline_figures(page_html: str, md_path: Path) -> str:
     )
 
 
+def _heading_slug(title: str) -> str:
+    """GitHub's heading anchor: link text kept, markup and punctuation dropped, spaces to hyphens."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+    text = re.sub(r"[^\w\- ]", "", text.lower())
+    return text.replace(" ", "-")
+
+
 def md_to_html(md: str, id_prefix: str = "") -> str:
     md = strip_frontmatter(md)
     lines = md.splitlines()
@@ -157,6 +164,7 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
     code_lang: str = ""
     code_buf: list[str] = []
     list_type: str | None = None
+    seen_slugs: dict[str, int] = {}
 
     def close_list():
         nonlocal list_type
@@ -202,7 +210,13 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
                 r"^((?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES)-[A-Z]+(?:-[A-Z]+)*)\b",
                 title,
             )
-            attr = f' id="{id_prefix}{id_match.group(1)}"' if id_match else ""
+            if id_match:
+                attr = f' id="{id_prefix}{id_match.group(1)}"'
+            else:
+                slug = _heading_slug(title)
+                n = seen_slugs.get(slug, 0)
+                seen_slugs[slug] = n + 1
+                attr = f' id="{id_prefix}{slug}{f"-{n}" if n else ""}"'
             out.append(f"<{tag}{attr}>{inline_md(title)}</{tag}>")
             i += 1
             continue
