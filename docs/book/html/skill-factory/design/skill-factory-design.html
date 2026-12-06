@@ -31,19 +31,19 @@
       </header>
       
       <div class="doc-body">
-        <h2>skill-factory Specification</h2>
+        <h2 id="skill-factory-specification">skill-factory Specification</h2>
 <ul>
 <li>Part: <a href="skill-factory-design-why-and-anatomy.html">为什么要做，一个 skill 怎么搭</a></li>
 <li>Part: <a href="skill-factory-design-verify-upgrade.html">怎么验证 skill，怎么安装和升级</a></li>
 <li>Part: <a href="skill-factory-design-skill-catalog.html">skill 目录、调用关系与共性问题</a></li>
 </ul>
-<h3>Specification</h3>
-<h2>skill-factory Technical Specification</h2>
+<h3 id="specification">Specification</h3>
+<h2 id="skill-factory-technical-specification">skill-factory Technical Specification</h2>
 <p><strong>Version:</strong> 1.0   <strong>Status:</strong> Implemented   <strong>Last Updated:</strong> 2026-07-23</p>
 <hr>
-<h3>System Architecture Overview</h3>
+<h3 id="system-architecture-overview">System Architecture Overview</h3>
 <p>The <strong>skill-factory</strong> is a skill management and creation system for the OpenCode/Claude Code ecosystem. It organizes skills into three isolated directories, provides creation, editing, and import workflows, and enforces quality gates through a defined specification format.</p>
-<h4>1.1 High-Level Structure</h4>
+<h4 id="11-high-level-structure">1.1 High-Level Structure</h4>
 <pre><code>&lt;project-root&gt;/
 ├── walter-worker-skills/          # Native (first-party) skills
 ├── import-skills/               # Imported third-party skills
@@ -55,7 +55,7 @@
 ├── CONVENTIONS.md               # Project conventions
 ├── CLAUDE.md                    # Agent behavior rules
 └── .gitignore                   # Excludes personal-skills/</code></pre>
-<h4>1.2 Skill Lifecycle</h4>
+<h4 id="12-skill-lifecycle">1.2 Skill Lifecycle</h4>
 <ul>
 <li><strong>Create</strong>: via <code>skill-create</code> (self-bootstrapping process: Phase 0→1→2→3→4)</li>
 <li><strong>Edit</strong>: via <code>skill-edit</code> (Step 1→2→3→4→5→6→7)</li>
@@ -63,7 +63,7 @@
 <li><strong>Publish</strong>: via conventional commit + quality gate validation</li>
 <li><strong>Personal</strong>: via symlink (gitignored, not in marketplace)</li>
 </ul>
-<h4>1.3 Runtime Environment</h4>
+<h4 id="13-runtime-environment">1.3 Runtime Environment</h4>
 <ul>
 <li>Skills execute within <strong>Claude Code</strong> (CLI) and <strong>OpenCode</strong> (GUI) environments</li>
 <li>OpenCode installation: git plugin + project-level symlink</li>
@@ -71,8 +71,8 @@
 <li>Skills can be triggered via trigger keywords defined in skill frontmatter</li>
 </ul>
 <hr>
-<h3>Key Interfaces / APIs</h3>
-<h4>2.1 SKILL.md Frontmatter Format (5-field)</h4>
+<h3 id="key-interfaces--apis">Key Interfaces / APIs</h3>
+<h4 id="21-skillmd-frontmatter-format-5-field">2.1 SKILL.md Frontmatter Format (5-field)</h4>
 <p>All skills must have exactly these five frontmatter fields:</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Field</th>
@@ -113,7 +113,7 @@ license: MIT
 compatibility: opencode, claude-code
 trigger: review spec, 杠精, devil advocate, adversarial review
 ---</code></pre>
-<h4>2.2 META.yaml Schema (Import Only)</h4>
+<h4 id="22-metayaml-schema-import-only">2.2 META.yaml Schema (Import Only)</h4>
 <p>Required for every imported skill in <code>import-skills/</code>:</p>
 <pre><code>source: &lt;URL or repo&gt;                     # Required
 upstream_commit: &lt;commit hash&gt;            # Required
@@ -121,8 +121,8 @@ license: &lt;SPDX identifier&gt;               # Required
 imported_at: &lt;ISO 8601 timestamp&gt;         # Required
 imported_by: &lt;author/github handle&gt;       # Required
 note: &lt;free text&gt;                         # Optional</code></pre>
-<h4>2.3 Skill Workflow Interfaces</h4>
-<h5>2.3.1 <code>skill-create</code> (Self-Bootstrapping Process)</h5>
+<h4 id="23-skill-workflow-interfaces">2.3 Skill Workflow Interfaces</h4>
+<h5 id="231-skill-create-self-bootstrapping-process">2.3.1 <code>skill-create</code> (Self-Bootstrapping Process)</h5>
 <p><strong>Entry</strong>: No target exists   <strong>Phases</strong>:</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Phase</th>
@@ -172,7 +172,7 @@ note: &lt;free text&gt;                         # Optional</code></pre>
 <li><code>Philosophy-driven overview</code></li>
 <li><code>Body &lt; 150 lines</code></li>
 </ul>
-<h5>2.3.2 <code>skill-edit</code> (Modification Workflow)</h5>
+<h5 id="232-skill-edit-modification-workflow">2.3.2 <code>skill-edit</code> (Modification Workflow)</h5>
 <p><strong>Entry</strong>: Target exists and change &lt; 80% rewrite   <strong>Steps</strong>:</p>
 <ol>
 <li><strong>Check existence</strong>: If not exists → redirect to <code>skill-create</code></li>
@@ -183,7 +183,7 @@ note: &lt;free text&gt;                         # Optional</code></pre>
 <li><strong>Run quality gates</strong> (<span class="lvl lvl--must">MUST</span> gates block commit)</li>
 <li><strong>Publish</strong> with conventional commit message</li>
 </ol>
-<h5>2.3.3 <code>skill-import</code> (Third-Party Conversion)</h5>
+<h5 id="233-skill-import-third-party-conversion">2.3.3 <code>skill-import</code> (Third-Party Conversion)</h5>
 <p><strong>Entry</strong>: External source URL/repo   <strong>Steps</strong>:</p>
 <ol>
 <li><strong>Fetch source</strong> SKILL.md using webfetch/curl</li>
@@ -217,7 +217,7 @@ note: &lt;free text&gt;                         # Optional</code></pre>
 <li>Triggers are unclear</li>
 <li>Unknown body section encountered</li>
 </ul>
-<h5>2.3.4 <code>devil-advocate</code> (Adversarial Review)</h5>
+<h5 id="234-devil-advocate-adversarial-review">2.3.4 <code>devil-advocate</code> (Adversarial Review)</h5>
 <p><strong>Architecture</strong>: Main agent orchestration with 3 stateless subagents per round   <strong>Process</strong>:</p>
 <ol>
 <li>Con agent → presents arguments against</li>
@@ -231,7 +231,7 @@ note: &lt;free text&gt;                         # Optional</code></pre>
 <li><code>report.md</code> — human-readable summary</li>
 </ul>
 <p><strong>Triggers</strong>: <code>review spec</code>, <code>杠精</code>, <code>devil advocate</code>, <code>adversarial review</code></p>
-<h5>2.3.5 <code>work-review</code> (Acceptance Gatekeeper)</h5>
+<h5 id="235-work-review-acceptance-gatekeeper">2.3.5 <code>work-review</code> (Acceptance Gatekeeper)</h5>
 <p><strong>Architecture</strong>: Sequential 2-agent (Collector → Reviewer), no auto-retry   <strong>Agent 1 (Collector)</strong>:</p>
 <ul>
 <li>Writes test plan (scenarios, types, steps)</li>
@@ -252,8 +252,8 @@ note: &lt;free text&gt;                         # Optional</code></pre>
 </ul>
 <p><strong>Triggers</strong>: <code>work review</code>, <code>acceptance</code>, <code>sign off</code>, <code>verify work</code></p>
 <hr>
-<h3>Data Models / Schemas</h3>
-<h4>3.1 Skill Definition (SKILL.md)</h4>
+<h3 id="data-models--schemas">Data Models / Schemas</h3>
+<h4 id="31-skill-definition-skillmd">3.1 Skill Definition (SKILL.md)</h4>
 <p><strong>Structure</strong>:</p>
 <pre><code>---
 name: &lt;string&gt;                        # 5-field frontmatter
@@ -282,7 +282,7 @@ trigger: &lt;string&gt;                     # Comma-separated
 <li>Body (excluding frontmatter): ≤150 lines (target; soft limit)</li>
 <li>File must end with newline</li>
 </ul>
-<h4>3.2 Import Metadata (META.yaml)</h4>
+<h4 id="32-import-metadata-metayaml">3.2 Import Metadata (META.yaml)</h4>
 <pre><code>source: &lt;url&gt;
 upstream_commit: &lt;
 
@@ -353,7 +353,7 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
 </code></pre>
 <hr>
 <p>name: example-skill description: Use when the user wants to ... (describe trigger, not workflow) --- ...</p>
-<h3>Dashboard Merge Detail</h3>
+<h3 id="dashboard-merge-detail">Dashboard Merge Detail</h3>
 <p>5 → 1: <code>/dashboard [start|import|stop]</code></p>
 <div class="table-wrap"><table><thead><tr>
 <th>Subcommand</th>
@@ -373,7 +373,7 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
 </tr>
 </tbody></table></div>
 <p><code>analytics-create-db</code> is removed — DB creation happens automatically on first use. <code>analytics-once</code> and <code>analytics-import</code> are merged — <code>import</code> without <code>--files</code> does a full scan.</p>
-<h3>Files Changed</h3>
+<h3 id="files-changed">Files Changed</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>File</th>
 <th>Change</th>
@@ -420,30 +420,30 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
 </tr>
 </tbody></table></div>
 <p>Old skill directories to delete: 35 total (38 - 3 independents kept + import-skills/tdd).</p>
-<h3>Out of Scope (personal-skills)</h3>
+<h3 id="out-of-scope-personal-skills">Out of Scope (personal-skills)</h3>
 <p><code>personal-skills/</code> consolidation is deferred to a separate round. The two YouTube skills (<code>youtube-research-pipeline</code> + <code>youtube-summarize</code> → <code>/youtube</code>) are noted but not touched in this round.</p>
-<h3>Design — Project</h3>
+<h3 id="design--project">Design — Project</h3>
 <p>好的，根据您提供的完整开发历史记录，我为您整理并撰写了《skill-factory Design》技术设计文档。</p>
 <hr>
-<h2>skill-factory Design</h2>
-<h3>高层次架构 (High-level Architecture)</h3>
+<h2 id="skill-factory-design">skill-factory Design</h2>
+<h3 id="高层次架构-high-level-architecture">高层次架构 (High-level Architecture)</h3>
 <p><code>skill-factory</code> 是一个<strong>元技能工厂 (Metaskill Factory)</strong>，旨在系统化地创建、导入、编辑和管理 AI Coworker 技能。其架构核心是一个<strong>自举 (Self-Bootstrapping)</strong> 系统：核心技能 <code>skill-create</code> 既是工厂的工具也是工厂的产品，确保了全系统质量标准的一致性。</p>
-<h4>1.1 物理目录结构</h4>
+<h4 id="11-物理目录结构">1.1 物理目录结构</h4>
 <p>项目采用三层平级目录结构，严格区分技能来源和可见性，避免语义混叠：</p>
 <pre><code>&lt;project-root&gt;/
 ├── walter-worker-skills/    # 工厂原生、官方维护的技能。文件名匹配的 SKILL.md 前导元数据 (name) 带 `walter-worker-` 前缀。
 ├── import-skills/         # 从第三方导入的技能。保留原名，不添加前缀。强制要求 META.yaml 文件以记录归因信息。
 └── personal-skills/       # 用户个人私有的技能。同样带 `walter-worker-` 前缀。该目录被 .gitignore 忽略，不纳入版本控制。</code></pre>
 <p>此结构基于用户明确的 “三个独立目录” 要求，解决了原仓库结构混乱的问题。</p>
-<h4>1.2 自举系统 (Bootstrapping System)</h4>
+<h4 id="12-自举系统-bootstrapping-system">1.2 自举系统 (Bootstrapping System)</h4>
 <p>系统通过 <code>skill-create</code> 作为入口，遵循标准化的 5 阶段流程 (Phase 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4) 创建任何新技能。当 <code>skill-edit</code> 检测到目标技能不存在或修改量达到 80% 时，系统会重定向回 <code>skill-create</code>，从而保证所有技能的构建源头一致。</p>
-<h4>1.3 安装与市场策略</h4>
+<h4 id="13-安装与市场策略">1.3 安装与市场策略</h4>
 <ul>
 <li><strong>Claude Code</strong>: 使用原生 <code>extraKnownMarketplaces</code> 机制进行安装，通常以 Git 仓库形式提供。</li>
 <li><strong>OpenCode</strong>: 采用 Git plugin 结合项目级别符号链接 (symlink) 的方式，以支持其非原生的 Marketplace 环境。</li>
 <li><strong>Personal Skills</strong>: 仅通过符号链接激活，且位于 <code>.gitignore</code> 保护的目录内，保证隐私性。</li>
 </ul>
-<h3>使用的设计模式 (Design Patterns Used)</h3>
+<h3 id="使用的设计模式-design-patterns-used">使用的设计模式 (Design Patterns Used)</h3>
 <p>项目从开发过程中提炼并固化了一套模式语言：</p>
 <ol>
 <li><strong>多智能体编排 (Multi-Agent Orchestration)</strong>:</li>
@@ -476,7 +476,7 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
 <ul>
 <li>所有技能使用统一的 5 字段前导元数据 (opencode 格式) 和固定的 Body 结构 (<code>Overview</code>, <code>Workflow</code>, <code>Anti-Patterns</code>, <code>Quality Gates</code>)。导入工具会自动执行从其他格式到本模板的映射。</li>
 </ul>
-<h3>技术选择与理由 (Technology Choices and Rationale)</h3>
+<h3 id="技术选择与理由-technology-choices-and-rationale">技术选择与理由 (Technology Choices and Rationale)</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>技术/工具 / 决策</th>
 <th>理由</th>
@@ -506,8 +506,8 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
 <td>技能 <code>skill-import</code> 中用于获取远程 <code>SKILL.md</code> 内容的统一入口，<code>webfetch</code> 能更好地融入 AI 工作流，<code>curl</code> 作为备选以防不兼容。</td>
 </tr>
 </tbody></table></div>
-<h3>数据流与服务拓扑 (Data Flow and Service Topology)</h3>
-<h4>4.1 技能创建流程 (Skill Creation Flow)</h4>
+<h3 id="数据流与服务拓扑-data-flow-and-service-topology">数据流与服务拓扑 (Data Flow and Service Topology)</h3>
+<h4 id="41-技能创建流程-skill-creation-flow">4.1 技能创建流程 (Skill Creation Flow)</h4>
 <pre class="mermaid">graph TD
     User[User Request] --&gt; Phase0[Phase 0: Research]
     Phase0 --&gt; |GitHub Search, Web Search| SearchResults[External Inspiration]
@@ -529,7 +529,7 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
     end
 
     FinalCommit --&gt; SkillRepo[Target Skill Directory]</pre>
-<h4>4.2 服务拓扑 (Service Topology)</h4>
+<h4 id="42-服务拓扑-service-topology">4.2 服务拓扑 (Service Topology)</h4>
 <ul>
 <li><strong>入口</strong>: 通过 <code>opencode</code> 或 <code>Claude Code</code> 的 CLI 配置触发对应的 skill。</li>
 <li><strong>调度器</strong>: 技能的 <code>Process</code> / <code>Workflow</code> 部分定义了 Agent 编排逻辑。</li>
@@ -542,7 +542,7 @@ Each merged SKILL.md follows this structure (illustrative — not the actual con
 <li><strong><code>work-review</code></strong>: 双 Agent 验证系统，输出 <code>acceptance.md</code> 和 <code>report.md</code>。</li>
 <li><strong>其他技能</strong>: 处理特定领域问题（如 <code>youtube-summarize</code>, <code>luma-event-scout</code> 等）。</li>
 </ul>
-<h4>4.3 数据转换：导入管线 (Data Flow: Import Pipeline)</h4>
+<h4 id="43-数据转换导入管线-data-flow-import-pipeline">4.3 数据转换：导入管线 (Data Flow: Import Pipeline)</h4>
 <pre><code>External SKILL.md
       ↓ (step 2: webfetch / curl)
 Mapper (skill-import)
@@ -560,7 +560,7 @@ Mapper (skill-import)
 Internal SKILL.md + META.yaml (source, upstream_commit, etc.)
       ↓ (Output)
 import-skills/&lt;topic&gt;/ directory</code></pre>
-<h3>关键权衡与选型原因 (Key Trade-offs and Why Specific Approaches Were Chosen)</h3>
+<h3 id="关键权衡与选型原因-key-trade-offs-and-why-specific-approaches-were-chosen">关键权衡与选型原因 (Key Trade-offs and Why Specific Approaches Were Chosen)</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>权衡点</th>
 <th>选择</th>
@@ -592,21 +592,21 @@ import-skills/&lt;topic&gt;/ directory</code></pre>
 <td>这是用户明确要求，旨在最小化交互中断次数，同时确保关键决策点的准确性。</td>
 </tr>
 </tbody></table></div>
-<h3>Design — devil-advocate</h3>
-<h2>walter-worker-devil-advocate Design</h2>
+<h3 id="design--devil-advocate">Design — devil-advocate</h3>
+<h2 id="walter-worker-devil-advocate-design">walter-worker-devil-advocate Design</h2>
 <p>Date: 2026-06-11</p>
-<h3>Goal</h3>
+<h3 id="goal">Goal</h3>
 <p>Create a skill that stress-tests specs, design docs, and proposals through structured adversarial debate. Three AI agents (con, pro, judge) engage in multi-round debate, with a majority-vote fallback when consensus cannot be reached.</p>
-<h3>Use Case</h3>
+<h3 id="use-case">Use Case</h3>
 <p>Primary: review spec/design docs to discover hidden assumptions, missing edge cases, and risks before implementation.</p>
 <p>Trigger: user provides a spec, design doc, or proposal file. Pro stance defaults to &quot;this document is reasonable&quot; — no manual stance specification needed.</p>
-<h3>Output</h3>
+<h3 id="output">Output</h3>
 <p>Terminal: round-by-round summary + final conclusion + key risk highlights.</p>
 <p>Files:</p>
 <pre><code>{project-path}/docs/devil-advocate/YYYY-MM-DD-&lt;topic&gt;/
 ├── discussion.md    # Full debate record: per-round arguments, judge rulings, unresolved items
 └── report.md        # Final summary: consensus items, key risks, actionable findings (human-readable)</code></pre>
-<h3>Architecture</h3>
+<h3 id="architecture">Architecture</h3>
 <p>Main-agent orchestrated pattern (follows skill-factory bootstrap Agent-A/B/C model). The driving agent maintains round state, unresolved issues, and termination conditions.</p>
 <pre><code>User provides spec/doc
   │
@@ -636,7 +636,7 @@ import-skills/&lt;topic&gt;/ directory</code></pre>
         - Append final vote results to discussion.md
         - Generate report.md (summary for humans)
         - Print key findings to terminal</code></pre>
-<h4>Con Agent</h4>
+<h4 id="con-agent">Con Agent</h4>
 <p>Stance: attacks the document. Challenges assumptions, completeness, feasibility, risks, and simpler alternatives.</p>
 <p>Analysis dimensions:</p>
 <div class="table-wrap"><table><thead><tr>
@@ -669,14 +669,14 @@ import-skills/&lt;topic&gt;/ directory</code></pre>
 <li><strong>Evidence</strong>: quote doc line numbers, external sources, similar case studies</li>
 <li><strong>Impact</strong>: severity rating (high/medium/low)</li>
 </ul>
-<h4>Pro Agent</h4>
+<h4 id="pro-agent">Pro Agent</h4>
 <p>Stance: defends the document. Reads con&#x27;s arguments, accepts valid criticism, refutes flawed arguments, supplements with supporting evidence.</p>
 <p>Each response must include:</p>
 <ul>
 <li><strong>Accept/Refute</strong>: clear stance per con argument</li>
 <li><strong>Counter-evidence</strong>: new evidence gathered from files, web, or docs</li>
 </ul>
-<h4>Judge Agent</h4>
+<h4 id="judge-agent">Judge Agent</h4>
 <p>Stance: neutral evaluator. Assesses argument quality, identifies consensus, rules on disputes.</p>
 <p>Ruling criteria:</p>
 <div class="table-wrap"><table><thead><tr>
@@ -697,7 +697,7 @@ import-skills/&lt;topic&gt;/ directory</code></pre>
 </tr>
 </tbody></table></div>
 <p>Output: structured ruling (consensus list + ruling list + unresolved list).</p>
-<h4>Voting Phase (Phase 3)</h4>
+<h4 id="voting-phase-phase-3">Voting Phase (Phase 3)</h4>
 <p>Triggered only when 5 rounds complete with unresolved items.</p>
 <ol>
 <li>Driving agent dispatches one Task subagent per unresolved item</li>
@@ -706,7 +706,7 @@ import-skills/&lt;topic&gt;/ directory</code></pre>
 <li>Tie → marked &quot;unresolved&quot; in report</li>
 <li>Results appended to discussion.md and report.md</li>
 </ol>
-<h3>Skill Structure</h3>
+<h3 id="skill-structure">Skill Structure</h3>
 <p>File: <code>walter-worker-skills/devil-advocate/SKILL.md</code></p>
 <p>Frontmatter:</p>
 <pre><code>---
@@ -742,8 +742,8 @@ metadata:
 <li>Quality Gates</li>
 <li>Anti-Patterns</li>
 </ul>
-<h3>Quality Gates</h3>
-<h4><span class="lvl lvl--must">MUST</span></h4>
+<h3 id="quality-gates">Quality Gates</h3>
+<h4 id="must"><span class="lvl lvl--must">MUST</span></h4>
 <ul>
 <li>[ ] Frontmatter 5 fields complete</li>
 <li>[ ] name matches folder name (walter-worker-devil-advocate)</li>
@@ -756,7 +756,7 @@ metadata:
 <li>[ ] All 3 agent roles defined (con, pro, judge)</li>
 <li>[ ] Output path convention specified ({project-path}/docs/devil-advocate/)</li>
 </ul>
-<h4><span class="lvl lvl--nice">NICE</span></h4>
+<h4 id="nice"><span class="lvl lvl--nice">NICE</span></h4>
 <ul>
 <li>[ ] Body &lt; 150 lines</li>
 <li>[ ] Anti-Patterns section present</li>
@@ -764,19 +764,19 @@ metadata:
 <li>[ ] Judge ruling criteria documented as a table</li>
 <li>[ ] Sources section present</li>
 </ul>
-<h3>Sources</h3>
+<h3 id="sources">Sources</h3>
 <ul>
 <li>User requirement: 3-agent debate with con/pro/judge roles, max 5 rounds, majority-vote fallback</li>
 <li>skill-factory/CONVENTIONS.md: project-wide skill conventions</li>
 <li>skill-factory bootstrap design: Agent-A/B/C multi-subagent pattern</li>
 <li>User-confirmed: auto-review mode, both terminal + file output, primary use case is spec/design review</li>
 </ul>
-<h3>Design — work-review</h3>
-<h2>walter-worker-work-review Design</h2>
+<h3 id="design--work-review">Design — work-review</h3>
+<h2 id="walter-worker-work-review-design">walter-worker-work-review Design</h2>
 <p>Date: 2026-06-12</p>
-<h3>Goal</h3>
+<h3 id="goal-1">Goal</h3>
 <p>A gatekeeper skill that reviews completed work against synthesized acceptance criteria. Agent 1 collects docs and writes a test plan (no code). Agent 2 executes the test plan (writing code if needed, running existing tests, running Playwright) and either signs off or produces a rejection report for external workers to fix.</p>
-<h3>Architecture</h3>
+<h3 id="architecture-1">Architecture</h3>
 <pre><code>User provides: scope/design/PRD/plan paths + base branch
   │
   ├── Phase 1: Agent 1 (Collector) — Task subagent
@@ -799,7 +799,7 @@ metadata:
         4. Outcome:
            - FAIL/MISSING/BREAK → write report.md (rejection)
            - ALL PASS → write report.md (signed), mark acceptance.md [SIGNED]</code></pre>
-<h3>Acceptance Criteria Synthesis</h3>
+<h3 id="acceptance-criteria-synthesis">Acceptance Criteria Synthesis</h3>
 <p>Agent 1 derives criteria from each source:</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Source</th>
@@ -831,7 +831,7 @@ metadata:
 </tr>
 </tbody></table></div>
 <p>Each criterion includes: ID, description, source (doc + line), priority (<span class="lvl lvl--must">MUST</span>/SHOULD/<span class="lvl lvl--nice">NICE</span>).</p>
-<h3>Test Plan Structure</h3>
+<h3 id="test-plan-structure">Test Plan Structure</h3>
 <p>Agent 1 writes test scenarios without implementation code:</p>
 <pre><code>## Test Plan
 
@@ -841,7 +841,7 @@ metadata:
 | 2 | API /users returns 200 | UT | Design L30 | Run `npm test -- users` |
 | 3 | Empty form submission | FT | Plan L12 | POST /submit with empty body, expect 400 |</code></pre>
 <p>Types: E2E (Playwright), UT (unit test), FT (functional/integration test), Manual.</p>
-<h3>Agent 2 Execution Logic</h3>
+<h3 id="agent-2-execution-logic">Agent 2 Execution Logic</h3>
 <p>For each test scenario in the plan:</p>
 <ol>
 <li><strong>UT/FT — existing tests</strong>: Run the project&#x27;s test command. Record pass/fail.</li>
@@ -855,14 +855,14 @@ metadata:
 <li>Check file change list for unexpected modifications</li>
 <li>Verify regression guard items by running relevant existing tests</li>
 </ul>
-<h3>Output</h3>
+<h3 id="output-1">Output</h3>
 <p>Path: <code>{project-path}/docs/work-review/YYYY-MM-DD-&lt;topic&gt;/</code></p>
 <p>Files:</p>
 <ul>
 <li><code>acceptance.md</code> — Agent 1 output: criteria + test plan + regression guard</li>
 <li><code>report.md</code> — Agent 2 output: review conclusion</li>
 </ul>
-<h4>Rejection report</h4>
+<h4 id="rejection-report">Rejection report</h4>
 <pre><code># Work Review: &lt;topic&gt;
 ## Status: REJECTED
 ## Failed
@@ -871,7 +871,7 @@ metadata:
 | 3 | Login redirect | MISSING | No implementation found for redirect after login |
 ## Action Required
 - Fix #3 in auth module, re-run work-review</code></pre>
-<h4>Acceptance report</h4>
+<h4 id="acceptance-report">Acceptance report</h4>
 <pre><code># Work Review: &lt;topic&gt;
 ## Status: ACCEPTED
 ## Signed
@@ -879,7 +879,7 @@ metadata:
 |---|----------|--------|----------|
 | 1 | Login flow | SIGNED | src/auth.ts:42, Playwright test passed |</code></pre>
 <p>Acceptance.md is appended with <code>[SIGNED]</code> next to each passed criterion.</p>
-<h3>Skill Structure</h3>
+<h3 id="skill-structure-1">Skill Structure</h3>
 <p>File: <code>walter-worker-skills/work-review/SKILL.md</code></p>
 <p>Frontmatter:</p>
 <pre><code>---
@@ -907,8 +907,8 @@ metadata:
     For code-level review of PRs. For work without defined
     scope/design/PRD documents.
 ---</code></pre>
-<h3>Quality Gates</h3>
-<h4><span class="lvl lvl--must">MUST</span></h4>
+<h3 id="quality-gates-1">Quality Gates</h3>
+<h4 id="must-1"><span class="lvl lvl--must">MUST</span></h4>
 <ul>
 <li>[ ] Frontmatter 5 fields complete, name matches folder</li>
 <li>[ ] Agent 1 collects all specified document types</li>
@@ -920,14 +920,14 @@ metadata:
 <li>[ ] ACCEPTED report has SIGNED per criterion with evidence</li>
 <li>[ ] No TBD/TODO, no concrete-context leaks, no prohibited sections</li>
 </ul>
-<h4><span class="lvl lvl--nice">NICE</span></h4>
+<h4 id="nice-1"><span class="lvl lvl--nice">NICE</span></h4>
 <ul>
 <li>[ ] Body &lt; 150 lines</li>
 <li>[ ] Playwright scripts include screenshot on failure</li>
 <li>[ ] Each criterion cites source doc line number</li>
 <li>[ ] Regression guard items traced to git history or issues</li>
 </ul>
-<h3>Known Drift</h3>
+<h3 id="known-drift">Known Drift</h3>
 <p>The document below was accurate when written and is kept as the record. These parts no longer match the repository, detected by reading the code against it on 2026-09-25. Nothing here has been rewritten — decide each one before changing it.</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Stated in this document</th>
@@ -970,29 +970,29 @@ metadata:
 <td><code>coworker skill list</code></td>
 </tr>
 </tbody></table></div>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>见分篇 <a href="skill-factory-design-why-and-anatomy.html">为什么要做，一个 skill 怎么搭</a> 的 <code>## 为什么要有 skill-factory</code> 一节。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>见本篇 <code>## System Architecture Overview</code> 与 <code>## 高层次架构 (High-level Architecture)</code> 两节；与仓库不符之处见 <code>## Known Drift</code>。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <p>见 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## User Stories</code> 一节。</p>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>见本篇 <code>## 技术选择与理由 (Technology Choices and Rationale)</code> 一节；逐条决策见 <a href="../decision-history/skill-factory-decision-history.html">decision-history</a>。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p>见本篇 <code>## Key Interfaces / APIs</code>、<code>## Data Models / Schemas</code> 和 <code>## 数据流与服务拓扑 (Data Flow and Service Topology)</code> 三节，以及文首链接的三个分篇。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>见 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a> 的 <code>## Testing Decisions</code> 一节。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>见本篇 <code>## Out of Scope (personal-skills)</code> 一节和 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## Out of Scope</code> 一节。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>本篇与仓库现状不符之处见 <code>## Known Drift</code>；尚未核实的事项见各分篇的 <code>## 未知项</code> 一节。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>被放弃的选项和理由见本篇 <code>## 关键权衡与选型原因 (Key Trade-offs and Why Specific Approaches Were Chosen)</code> 表。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>见分篇 <a href="skill-factory-design-skill-catalog.html">skill 目录、调用关系与共性问题</a> 的 <code>## 共性问题</code> 一节（<a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AN">DSGN-AN</a> 到 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AW">DSGN-AW</a>）。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <p>见分篇 <a href="skill-factory-design-skill-catalog.html">skill 目录、调用关系与共性问题</a> 的 <code>## 建议的修复</code> 表；表中的修复只是建议，尚待用户决定。</p>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Question</th>
@@ -1002,9 +1002,9 @@ metadata:
 </tr></thead><tbody>
 </tbody></table></div>
 <p>本篇尚未登记 QUES 条目；未决事项见各分篇的 <code>## 未知项</code> 一节。</p>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>UNKNOWN：本 feature 的文档没有记录撤销或回滚的做法。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -1150,7 +1150,7 @@ metadata:
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/skill-factory-decision-history.html"><span class="label">Previous</span>skill-factory — Decision History</a><a class="next" href="skill-factory-design-skill-catalog.html"><span class="label">Next</span>skill-factory — skill 目录、调用关系与共性问题</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

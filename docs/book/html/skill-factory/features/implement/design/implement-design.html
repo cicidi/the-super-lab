@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>implement — 按 spec 和 ticket 实现</h2>
+        <h2 id="implement--按-spec-和-ticket-实现">implement — 按 spec 和 ticket 实现</h2>
 <p>本篇说明 <code>implement</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../skills/implement/SKILL.md"><code>skills/implement/SKILL.md</code></a>（commit 12c7dce 导入，f67df5b 加了 Skill Dependencies 一节）。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还缺一步把它们变成经过测试和审查的代码（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 写代码时，spec 和代码还容易悄悄走偏：改了行为却不改 spec，或者看到不一致就随手改掉一边（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/implement-prd.html#PRD-G">PRD-G</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一份 SKILL.md，正文沿用原作者的五句话（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>），TDD 和审查两句改指本仓库的 skill（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）：照 spec 或 ticket 实现，用 auto-tdd 做 TDD，勤跑类型检查和单个测试，最后跑全量，审查后提交。 后加的 Skill Dependencies 一节管动手前的分类和冲突处理（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/implement-prd.html#PRD-G">PRD-G</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，ticket 定好后，我说&quot;implement tickets&quot;，agent 就按工单写代码、跑测试、审查、提交。</li>
 <li>作为维护者，agent 发现代码和 spec 不一致时，我想先看到两边的证据，再由我决定。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>整个 skill 只有 <code>skills/implement/</code> 下的一个 SKILL.md，没有脚本、模板或附属文件。 触发词是 implement、build、implement tickets；<code>compatibility</code> 写的是 claude-code 和 opencode。 正文的执行步骤全部委托给别的 skill：TDD 交给 <code>/auto-tdd</code>，审查先交给 <code>/matt-code-review</code>；分类规则交给 spec-organize 的两份参考文件。 2026-11-24 改过仓库版后，须重跑 <code>install.sh</code>，<code>~/.claude/skills/implement/</code> 才同步。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 spec 还含糊时先用 wayfinder 或 grill-with-docs；没有 ticket 时不用。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 动手前先分类。</strong> 先判断这次改动是行为改动还是只改实现（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>）。 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。 SKILL.md 指向 <code>skills/spec-organize/</code> 下的 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>（<a class="id-ref" href="#QUES-A">QUES-A</a>）。 要改 spec 时，用 <code>/spec-write</code> 去改。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 在约定的接入点做 TDD。</strong> TDD 指先写一个会失败的测试，再写刚好让它通过的代码（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 seam（接入点）指测试能插进去观察行为的位置，例如一个公开函数或一个接口；SKILL.md 要求只在事先商量好的接入点上做。 这一步转调 <code>/auto-tdd</code>，由 auto-tdd 问用户用基本模式还是自动模式（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。 原版的 <code>/tdd</code> 已在 commit 6086424 并入 auto-tdd。</p>
@@ -54,17 +54,17 @@
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 冲突先报告。</strong> 代码和 spec 说法不一致时，两边都不悄悄改（<a class="id-ref" href="../prd/implement-prd.html#PRD-G">PRD-G</a>）。 agent 报告冲突，列出两边的证据，然后问用户以哪边为准。</p>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 auto-tdd 的关系。</strong> wayfinder 的流水线是 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd（wayfinder 的 ARD-L），build 一步用的是 auto-tdd（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）。 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> 出处。</strong> frontmatter 的 <code>source_author</code> 是 mattpocock，<code>source_url</code> 指向原仓库的 engineering/implement/SKILL.md（<a class="id-ref" href="../prd/implement-prd.html#PRD-B">PRD-B</a>）。 README 的 skill 表用 🔗 标出它来自 mattpocock/skills。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/implement/</code> 下只有 SKILL.md 一个文件。 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>spec 还含糊或决定未做完时不用本 skill；没有 ticket 可依据时也不用（SKILL.md 的 <code>when_not_to_use</code>）。 本 skill 不写 spec、不拆 ticket，这些分别是 spec-ingest / spec-write 和 spec-ticket 的事。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/implement-prd.html">PRD</a>，决策见 <a href="../decision-history/implement-decision-history.html">decision-history</a>。 用户指定的替代实现见 <a href="../../auto-tdd/design/auto-tdd-design.html">auto-tdd design</a>；skill-factory 整体见 <a href="../../../design/skill-factory-design.html">parent design</a>。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>改写正文、换成自己的步骤：没有采用，导入时原样保留（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-C">ARD-C</a>）。 流水线的 build 一步用 implement：被否决，用户指定 auto-tdd（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-B">ARD-B</a>）。 代码是唯一事实来源、冲突时直接改 spec：被否决，改为按关注点分权威、冲突先问（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-A">ARD-A</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>正文很短，几乎所有动作都委托给别的 skill；被委托的 skill 改名时，这里也要跟着改。 implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD 开发功能。两者范围重叠，agent 可能选错。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -82,7 +82,7 @@
 <td>已写明先用 matt-code-review，没有再用通用的（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -119,9 +119,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/implement/SKILL.md"><code>skills/implement/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；原始导入版可从 commit 12c7dce 取回。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -144,7 +144,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/implement-prd.html"><span class="label">Previous</span>implement — 需求</a><a class="next" href="../decision-history/implement-decision-history.html"><span class="label">Next</span>implement — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

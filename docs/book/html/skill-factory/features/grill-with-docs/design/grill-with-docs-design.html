@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>grill-with-docs — 带文档的拷问式访谈</h2>
+        <h2 id="grill-with-docs--带文档的拷问式访谈">grill-with-docs — 带文档的拷问式访谈</h2>
 <p>本篇说明 <code>grill-with-docs</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../skills/grill-with-docs/SKILL.md"><code>skills/grill-with-docs/SKILL.md</code></a>（commit 6835420 导入，93d4a4a 移到现在的位置）。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>计划或设计还含糊时，需要有人逐个追问，并把定下的术语和决策当场记下来（SKILL.md 的 <code>when_to_use</code>）。 wayfinder 的 interview（访谈）接口需要一个默认实现来做这件事（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-D">PRD-D</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个只有一句正文的组合 skill：跑一次 <code>/grilling</code> 访谈，同时用 <code>/domain-modeling</code> 记录术语和决策（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。 真正的追问和记录逻辑都在这两个被调用的 skill 里，本 skill 只负责把它们串起来。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我说&quot;grill with docs&quot;或&quot;sharpen plan&quot;，agent 就开始逐个追问我的计划。</li>
 <li>作为用 wayfinder 的开发者，定目的地时自动用上这套访谈，不用另外配置。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>正文按上游原样保留，只改 frontmatter（decision-history 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-D">ARD-D</a>）。 <code>skills/grill-with-docs/</code> 下只有 SKILL.md 一个文件，没有模板或脚本。 模板（<a href="../../../../../../../skills/domain-modeling/CONTEXT-FORMAT.md"><code>CONTEXT-FORMAT.md</code></a>、<a href="../../../../../../../skills/domain-modeling/ADR-FORMAT.md"><code>ADR-FORMAT.md</code></a>）放在被调用的 <code>skills/domain-modeling/</code> 里。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 何时触发。</strong> frontmatter 列了四个触发词：grill with docs、sharpen plan、grilling session、domain interview（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-A">PRD-A</a>）。 适用场景是计划含糊、需要把术语写进 <code>CONTEXT.md</code> 和 ADR；需求已清楚或只要快速回答时不用。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 正文只有一句。</strong> 原文是&quot;Run a <code>/grilling</code> session, using the <code>/domain-modeling</code> skill.&quot;（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。 agent 读到后，应当用 <code>/grilling</code> 的方式追问，再按 <code>/domain-modeling</code> 的规则把结论写进文档。 文中没有步骤、轮数或结束条件，这些都交给两个被调用的 skill。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> <code>/grilling</code> 的来源。</strong> <code>skills/grilling/</code> 是 2026-11-24 补导的上游 fa460cb 版（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。 它要求一次问一个问题，每题附推荐答案，事实自己查，决定交给用户（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-A">PRD-A</a>）。 wayfinder 对 grilling 的描述是&quot;one question at a time&quot;、必须有真人回答（skills/wayfinder/SKILL.md 的 Brief Types）。 上游 a4b2009（2026-07-16）起改为一轮问多个问题，与 wayfinder 不符，所以没取 HEAD（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。</p>
@@ -54,17 +54,17 @@
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 其他调用方。</strong> <code>skills/spec-ingest/</code> 在内容仍含糊、需要访谈时，让用户改用 grill-with-docs（其 <code>when_not_to_use</code>）。 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-A">ARD-A</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> 安装目标。</strong> <code>compatibility</code> 写的是 <code>claude-code,opencode</code>（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-E">PRD-E</a>）。 <code>~/.coworker/install-manifest.json</code> 记录它装到了 <code>~/.claude/skills/</code>、OpenCode 和 Cursor 三处。 <code>~/.claude/skills/grill-with-docs/SKILL.md</code> 与仓库版本逐字相同（2026-11-24 比对）。</p>
 <p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> 与上游的差异。</strong> 上游现在的正文是&quot;Call the Skill tool twice, for &quot;grilling&quot; and &quot;domain-modeling&quot;.&quot;（2026-11-24 查看）。 上游 frontmatter 还有 <code>disable-model-invocation: true</code>，即只能由用户手动调用；本仓库 2026-11-24 起也加上了（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-H">ARD-H</a>）。正文仍未同步。 这两处差异是导入后上游改的，还是导入时就不同，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试。导入时只查 frontmatter 格式、出处字段、正文原样和能否部署（wayfinder-import-spec 的 9.2 节，commit 0f3ede7）。 SDD 评测矩阵 TST-J 有 grill-docs 一行，用来比较加不加本 skill 的效果；只报分数，不设门槛（TST-J-MATRIX.md）。 没有测试会发现 <code>/grilling</code> 缺失这类断链。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>需求已经很清楚、或用户只想要一个快速回答时，不用本 skill（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/grill-with-docs-prd.html">PRD</a>，决策见 <a href="../decision-history/grill-with-docs-decision-history.html">decision-history</a>。 domain-modeling（其 <a class="id-ref" href="#QUES-C">QUES-C</a>）和 wayfinder 同样调用 <code>/grilling</code>，三者都随 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a> 一起解决。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>自己从头写一个访谈 skill：被否决，直接导入上游版本（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-F">ARD-F</a>）。 在 wayfinder 里写死访谈 skill 的名字：被否决，改为可替换的接口（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-E">ARD-E</a>）。 导入上游 HEAD 版 <code>/grilling</code>：被否决，它一轮问多个问题；改取 fa460cb 版（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>正文只有一句，行为完全取决于两个被调用的 skill；缺一个，本 skill 就只剩一个名字（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 没有结束条件，访谈何时停全凭 agent 和用户判断。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -82,7 +82,7 @@
 <td>以 commit 6835420（2026-08-02）为准，见 <a class="id-ref" href="#QUES-C">QUES-C</a></td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -119,9 +119,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/grill-with-docs/SKILL.md"><code>skills/grill-with-docs/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装到 <code>~/.claude/skills/</code> 等处的副本，须重跑安装脚本才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -148,7 +148,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/grill-with-docs-prd.html"><span class="label">Previous</span>grill-with-docs — 需求</a><a class="next" href="../decision-history/grill-with-docs-decision-history.html"><span class="label">Next</span>grill-with-docs — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

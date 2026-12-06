@@ -31,19 +31,19 @@
       </header>
       
       <div class="doc-body">
-        <h2>luma-event-scout — 需求</h2>
+        <h2 id="luma-event-scout--需求">luma-event-scout — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>luma-event-scout</code> 这个 skill 的需求。 实现见 <a href="../design/luma-event-scout-design.html">design</a>。 决策的来由见 <a href="../decision-history/luma-event-scout-decision-history.html">decision-history</a>。 opencode 会话按 id 前缀引用（数据在本机 opencode.db）。 Claude 会话按 <code>~/.claude/history.jsonl</code> 里的会话 id 前缀引用。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p>Luma（lu.ma）是一个活动发布和报名网站，湾区很多 AI 技术活动发在上面。 <code>luma-event-scout</code> 按用户的固定标准，在 Luma 上找值得去的湾区 AI 活动，写成清单。 需求起点是 2026-07-10 的 opencode 会话 ses_0b3308c4。 用户要求&quot;帮我搜一下最近一个月，哪些event 适合我&quot;，并&quot;把我的标准写成一个skill&quot;。 2026-07-23 的 Claude 会话 1de9cb65 大幅收紧了标准，并重做了抓取方法。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：不用自己翻 Luma，就拿到一份符合标准的活动清单（ses_0b3308c4，2026-07-10）。 目标二：只推荐演讲人背景过硬的活动，并列出&quot;去了就是浪费时间&quot;的活动（1de9cb65，2026-07-23）。 目标三：用户知道的好活动，skill 都要能搜到，不漏（1de9cb65，2026-07-23；98e9087f，2026-07-30）。 成功指标：UNKNOWN。用户没有给出可量化的指标。 实际的验收方式是：用户拿漏掉的活动链接追问，见 <a class="id-ref" href="#PRD-M">PRD-M</a>。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为湾区工程师，我想一次拿到未来一段时间内值得去的 AI 活动，不用自己筛。</li>
 <li>作为听众，我只想听真有背景的人讲，不想给小公司当试用产品的&quot;小白鼠&quot;。</li>
 <li>作为用户，我选定活动后，想让 agent 替我填表报名，但每一场都要我先同意。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 标准写成 skill。</strong> 用户要求把筛选标准&quot;写成一个skill 放在coworker&quot;（ses_0b3308c4，2026-07-10）。 标准要长期保存，下次不用再确认。当时的 coworker 指 ai-coworker，后改名 walter-worker（commit 40a10e4）。</p>
 <p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 地点在湾区。</strong> 最初要求&quot;在bayarea， sf&quot;（ses_0b3308c4，2026-07-10）。 2026-07-23 用户要求&quot;search 整个湾区的包括sf 和南湾， 不光是sf&quot;（1de9cb65）。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 时段。</strong> 周末，或周一到周五下午 4 点以后（ses_0b3308c4，2026-07-10）。</p>
@@ -60,11 +60,11 @@
 <p><strong><a class="id-ref" href="#PRD-N">PRD-N</a> 同意后才自动报名。</strong> 用户说&quot;如果我同意了，可以利用playwright 帮我报名&quot;（ses_0b3308c4，2026-07-10）。 Playwright 是一个用代码控制浏览器的工具。 用户后来要求用自己已登录的 Chrome 报名，&quot;不要用新的chrome&quot;（1de9cb65，2026-07-23）。</p>
 <p><strong><a class="id-ref" href="#PRD-O">PRD-O</a> 个人信息不放在 skill 里。</strong> 用户要求个人信息&quot;不要放在skill 里面而是去我本地 ~/.person_info.md 里面拿&quot;（1de9cb65，2026-07-23）。 不知道的字段&quot;猜着填或者就是NA&quot;；简历链接用 LinkedIn（同一会话）。</p>
 <p><strong><a class="id-ref" href="#PRD-P">PRD-P</a> 报名成功要看到证据。</strong> 用户要求&quot;必须得看到最后的approval 或者pending approval 页面&quot;（1de9cb65，2026-07-23）。 还要在自己的活动页面看到已批准或待批准，&quot;才算成功注册了&quot;（同一会话）。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>SKILL.md 的 when_not_to_use 写明：非技术活动、湾区以外的活动、纯社交活动都不管。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。 用户明确不要接 Luma 官方 API，原话&quot;不用写， 就抓吧&quot;（1de9cb65，2026-07-23）。</p>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>背景检查要在本机装 maigret（<a class="id-ref" href="#PRD-E">PRD-E</a>）。自动报名要 Playwright 和一个登录过 Luma 的浏览器（<a class="id-ref" href="#PRD-N">PRD-N</a>）。 个人信息在本机 <code>~/.person_info.md</code>（<a class="id-ref" href="#PRD-O">PRD-O</a>），清单和偏好在 <code>~/project/luma/</code>（<a class="id-ref" href="#PRD-I">PRD-I</a>）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -79,7 +79,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../implement/decision-history/implement-decision-history.html"><span class="label">Previous</span>implement — 决策记录</a><a class="next" href="../design/luma-event-scout-design.html"><span class="label">Next</span>luma-event-scout — Luma 湾区活动筛选</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

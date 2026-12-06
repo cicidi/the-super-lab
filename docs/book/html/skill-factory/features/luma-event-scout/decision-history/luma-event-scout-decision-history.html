@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>luma-event-scout — 决策记录</h2>
+        <h2 id="luma-event-scout--决策记录">luma-event-scout — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>luma-event-scout</code> 这个 skill 的关键决策。 需求见 <a href="../prd/luma-event-scout-prd.html">PRD</a>，设计见 <a href="../design/luma-event-scout-design.html">design</a>。 skill-factory 层面按提交逐条记的旧决策（0069 到 0079）在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 opencode 会话按 id 前缀引用；Claude 会话按 <code>~/.claude/history.jsonl</code> 和 analytics.db 里的会话 id 前缀引用。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -110,7 +110,7 @@
 <td>把七条标准写成 personal skill，只搜一个月内，用 preferences.json 记反馈</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：Strategy 1 的 Python 代码块没有结束标记，后面的 Preference Learning 标题被当成代码显示。 被否决的方案：同时删掉这段 Playwright 代码，或改 WINDOW_DAYS；这两件事还没定（<a class="id-ref" href="../design/luma-event-scout-design.html#QUES-A">QUES-A</a>、<a class="id-ref" href="../design/luma-event-scout-design.html#QUES-C">QUES-C</a>）。 出处：用户 2026-11-24 审阅回复。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -139,7 +139,7 @@
 <p>理由：用户最初说&quot;普通小公司的lead也可以， 最好是有点背景的&quot;（ses_0b3308c4，2026-07-10）。 6f4608e 首版据此写成五项背景过一项即可，小公司 lead 有 GitHub 或论文就行。 2026-07-23 被 <a class="id-ref" href="#ARD-I">ARD-I</a> 的硬门槛取代。出处：ses_0b3308c4；commit 6f4608e、0a50040。</p>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：用户一次给出七条标准，要求&quot;写成一个skill&quot;，清单放 <code>~/project/luma</code>，按兴趣反馈优化（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-A">PRD-A</a> 到 <a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-I">PRD-I</a>）。 一个月窗口来自用户紧接着的补充。用 preferences.json 存反馈，是 agent 的实现选择，用户没有指定格式。 被否决的方案：每次手动说明标准。出处：ses_0b3308c4（2026-07-10）；首次提交是 commit 6f4608e（2026-07-17）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -158,7 +158,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/luma-event-scout-design.html"><span class="label">Previous</span>luma-event-scout — Luma 湾区活动筛选</a><a class="next" href="../../multi-model-team/prd/multi-model-team-prd.html"><span class="label">Next</span>multi-model-team — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -31,22 +31,22 @@
       </header>
       
       <div class="doc-body">
-        <h2>research — 动手前找出未知</h2>
+        <h2 id="research--动手前找出未知">research — 动手前找出未知</h2>
 <p>本篇说明 <code>research</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a>（commit 6086424 新建，c127ef7 改输出路径，2026-11-24 加 Branch C 和 Branch D，见 <a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>任务越复杂，用户没说出口的决定就越多；agent 碰到这些空白会自己猜（find-my-unknown 版的开篇，commit 9e4fb21）。 猜错的地方常在写完代码后才暴露，这时改起来代价高（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-F">PRD-F</a>）。 另外，用户手上有 find-my-unknown 和 brainstorming 两个相近的 skill，不好管理（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-A">PRD-A</a>）。 wayfinder 还需要一个不用人参与的调研能力，旧版每条路都要先问用户（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个 skill，四条分支（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-A">PRD-A</a>）。发现未知分支：先默默做功课，再一次一个问题地访谈。 写设计文档分支：一问一答澄清想法，比较几个方案，写成设计文档，再交给写实现计划的 skill。 无人值守调研分支：不问用户，查资料后交回一份每条都带出处的 markdown 文件（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>）。 小测验分支：生成一份 HTML 报告，用几道题检查用户是否真懂了（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-N">PRD-N</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我说&quot;我不确定该怎么做&quot;时，选发现未知分支。</li>
 <li>作为开发者，我想从一个想法走到一份设计文档时，选写设计文档分支。</li>
 <li>作为 wayfinder，我派 <code>/research</code> 子 agent 处理一条调研 brief，它直接走无人值守调研分支。</li>
 <li>作为开发者，我说&quot;考考我&quot;时，走小测验分支。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>本 skill 只有一个 SKILL.md，没有脚本，全靠 agent 读文字执行。 发现未知分支的规则来自 find-my-unknown（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-I">ARD-I</a>）。 写设计文档分支沿用 superpowers:brainstorming 的清单，去掉了&quot;视觉辅助&quot;和&quot;提交&quot;两步（清单原文见 opencode 会话 ses_14bdec5d，2026-06-10）。 小测验分支照搬 find-my-unknown 的 Quiz 一节，只加了&quot;没有代码改动时考刚讨论的话题&quot;（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> Step 0 先看是否有人在场（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>）。 如果是子 agent、拿到了 wayfinder 的调研 brief，或者会话不能交互，就不问任何问题，直接进 Branch C（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a>）。 用户说&quot;考考我&quot;或&quot;quiz me&quot;时，直接进 Branch D（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-N">PRD-N</a>）。 其他情况只问一句&quot;你想做什么&quot;，给两个选项：发现未知、写设计文档。 各分支除了入口外不共用逻辑；是否该更深地融合，见 <a class="id-ref" href="#QUES-I">QUES-I</a>（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 默默扫描（A1）。</strong> 提问前，先读相关代码和项目规则文件（CLAUDE.md、CONVENTIONS.md）。 弄清已有什么、有哪些约束、哪些决定还没做；这一步不问用户（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 访谈（A2）。</strong> 一次只问一个问题，等用户回答后再问下一个（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-D">PRD-D</a>）。 提问顺序：先问会改变架构的（数据模型、API 形状、权限），再问范围，再问沿用哪种约定，最后问优化选择（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-E">PRD-E</a>）。</p>
@@ -59,17 +59,17 @@
 <p><strong><a class="id-ref" href="#DSGN-J">DSGN-J</a> 名字和位置（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-L">PRD-L</a>）。</strong> skill 在本仓库 <code>skills/research/</code>，名字不带前缀。 正文写明方法来自 Thariq Shihipar 的 &quot;Finding Your Unknowns&quot;；<code>source</code> 出处字段在合并时被删（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-F">ARD-F</a>），见 <a class="id-ref" href="#QUES-D">QUES-D</a>。 规格所在的子 feature 名是 find-unknowns，不是 research，避免和 <code>docs/features/discovery-research</code> 撞车（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-K">DSGN-K</a> 无人值守调研（Branch C）。</strong> 全程不问用户（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a>）。 第一步从 brief 或调用方的提示里读出问题；问题不清楚时，在文件开头写下自己的理解，然后继续。 第二步读文档、第三方 API 和本地资料（代码、文档、git 历史、知识库），优先用一手资料。 第三步写一个 markdown 文件，分四节：问题、简短答案、发现、未知。 每条说法都带出处：URL、<code>文件:行号</code> 或 commit 哈希；查不到的标 <code>UNKNOWN</code>，并写明试过什么。 文件写在调用方指定的位置，wayfinder 指定的是一次性的 <code>research/&lt;name&gt;</code> 分支；没指定就写到工作目录的 <code>research/&lt;name&gt;.md</code>。 最后交回文件路径和一句话答案。</p>
 <p><strong><a class="id-ref" href="#DSGN-L">DSGN-L</a> 小测验（Branch D）。</strong> 生成一份 HTML 报告，内容照 find-my-unknown 的原文（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-N">PRD-N</a>、<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a>）。 四部分：背景（为什么改、解决什么问题）、思路（为什么选这个做法）、改动（逐个文件讲理由）、3 到 5 道考理解而不是考记忆的题。 考的对象是刚做的改动；没有代码改动时，考刚讨论的话题，&quot;改动&quot;一节改为讲这个话题的要点。 是代码改动时，用户应先答对再合并。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/research/</code> 下只有 SKILL.md 一个文件。 2026-07-18 用户让 agent 在空目录 <code>~/project/ideas</code> 里试跑 find-my-unknown 的流程（ca8d23f7）。 合并前的真实使用有：评审文档（30bed348，2026-07-18）、讨论 PRD（71979623，2026-07-24）、设计复杂流程（d6def41e，2026-08-01）。 合并后只找到一次使用：&quot;/research 你来考考我&quot;（d8d2da7f，2026-08-02），它要的就是 Branch D 的小测验。 Branch C 还没有被 wayfinder 实际调用过的记录。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>小任务、需求已完全清楚、用户说已经规划好，都不用本 skill；已在实现阶段时改用 <code>/bug</code>（SKILL.md 的 When NOT to Use 一节）。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/find-unknowns-prd.html">PRD</a>，决策见 <a href="../decision-history/find-unknowns-decision-history.html">decision-history</a>。 2026-08-02 的合并表见 <a href="../../../design/skill-factory-design.html">parent design</a>。 find-my-unknown 完整版（264 行）可用 <code>git show 9e4fb21:ai-coworker-skills/find-my-unknown/SKILL.md</code> 查看。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>五种技巧按情况五选一：被否决，改为访谈做主线、三种技巧做辅助（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-H">ARD-H</a>）。 find-my-unknown 和 brainstorming 各自独立：被否决，2026-08-02 合成一个 skill（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-E">ARD-E</a>）。 所有问题同样深度：被否决，改为按改错代价决定（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-I">ARD-I</a>）。为 SDD 新建盲区 skill：被否决（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-B">ARD-B</a>）。 给 wayfinder 另造一个调研 skill：被否决，改为在本 skill 里加 Branch C（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 B7 依赖外部的 superpowers 插件，没装时最后一步无法执行。 触发词里有 prototype，和独立的 prototype skill 重叠，见 <a class="id-ref" href="#QUES-H">QUES-H</a>。 Branch C 靠 agent 自己判断&quot;是否有人在场&quot;，判断错了会在有人时不问，或在无人时卡住（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -87,7 +87,7 @@
 <td>每条说法必须带出处，查不到的标 UNKNOWN（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -159,9 +159,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本须重跑 <code>install.sh</code> 才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -180,7 +180,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/find-unknowns-prd.html"><span class="label">Previous</span>research — 需求</a><a class="next" href="../decision-history/find-unknowns-decision-history.html"><span class="label">Next</span>research — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

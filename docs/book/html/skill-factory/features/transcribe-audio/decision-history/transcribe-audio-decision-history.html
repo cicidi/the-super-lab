@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>transcribe-audio — 决策记录</h2>
+        <h2 id="transcribe-audio--决策记录">transcribe-audio — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>transcribe-audio</code> 这个 skill 的关键决策。 需求见 <a href="../prd/transcribe-audio-prd.html">PRD</a>，设计见 <a href="../design/transcribe-audio-design.html">design</a>。 skill-factory 层面的旧记录在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>（条目 0065）。 所有决策都发生在 2026-07-22 的会话 1de9cb65 里，前后约 4 分钟。hvg 指 hackathon-video-gen 仓库。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -65,7 +65,7 @@
 <td>做成独立的 skill，同时接进 create-video-workflow 的 Phase 1</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：agent 的收尾总结说两个仓库都已提交并推送（1de9cb65 的最后一条回复）。 hvg commit ca6bb23 新增 skill，并改了 create-video-workflow 的 Phase 1 和 hvg 的 CLAUDE.md。 本仓库 commit ee5f3d5（当年在 skill-factory 仓库）只新增了 <a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>，两份内容完全相同。 被否决的方案：只放在 hvg。用户有没有要求同时放进 skill factory，没有找到原话，属于 UNKNOWN。 后果：本仓库的 create-video-workflow 副本当时没有带上 ca6bb23 的 Phase 1 改动。 2026-11-24 已补上，见 create-video-workflow 的 ARD-P。</p>
 <h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -76,7 +76,7 @@
 <p>理由：agent 找到 openclaw 的 <code>openai-whisper-api</code> skill 和它的 <code>transcribe.sh</code>，认为那就是用户说的&quot;previous video to text script&quot;（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 首稿描述写的是&quot;using OpenAI&#x27;s transcription API&quot;，支持 gpt-4o-transcribe、whisper-1 和区分说话人的模型。 被否决的原因：用户要求本地显卡（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>），首稿在约 30 秒后被整份重写，从未提交。 出处：1de9cb65 的第一次 Write（tool_calls 表，2026-07-22）。被 <a class="id-ref" href="#ARD-B">ARD-B</a> 取代。</p>
 <h4 id="ARD-E"><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：agent 用三选一问用户：新建 skill、只写进 Phase 1、两者都做。 用户选择的原文没有保存；agent 接着说&quot;你要的是：独立 transcribe skill + 集成到 Phase 1&quot;（1de9cb65，2026-07-22）。 被否决的方案：只在 Phase 1 里写死转写命令；或者扩展用户已有的那个 video-to-text skill（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 出处：1de9cb65；hvg commit ca6bb23。因为只有复述，这条的置信度低于 80%。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -95,7 +95,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/transcribe-audio-design.html"><span class="label">Previous</span>transcribe-audio — 本地显卡音频转文字</a><a class="next" href="../../video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="label">Next</span>video-production-pip-style — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

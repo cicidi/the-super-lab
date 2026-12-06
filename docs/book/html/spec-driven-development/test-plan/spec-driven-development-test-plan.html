@@ -31,7 +31,7 @@
       </header>
       
       <div class="doc-body">
-        <h2>Spec-Driven Development — 测试计划</h2>
+        <h2 id="spec-driven-development--测试计划">Spec-Driven Development — 测试计划</h2>
 <p>本篇是整个 SDD 唯一的测试计划，sub-feature 不另写。</p>
 <ul>
 <li><strong>被测对象：</strong> 交付的三个 skill：spec-write、spec-review，以及只做静态检查（<a class="id-ref" href="#TST-AA">TST-AA</a>）的 wayfinder（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
@@ -39,7 +39,7 @@
 <li><strong>验收方式：</strong> 人不读 skill 的正文；skill 好不好用，只看本计划的测试结果。</li>
 </ul>
 <p>术语见 <a href="../design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
-<h3>Test Scope</h3>
+<h3 id="test-scope">Test Scope</h3>
 <p><strong>要测的：</strong> 把 spec-write 和 spec-review 装进任意项目后的行为。输入有三类：本仓库的 <code>docs/features/</code>、外部仓库（路径在 <code>eval.yaml</code> 里指定）、人工做的小样例（fixture）。可读性也在测试范围内（<a class="id-ref" href="#TST-V">TST-V</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>）。</p>
 <p><strong>不测或暂时测不了的（Unverified）：</strong></p>
 <ul>
@@ -72,7 +72,7 @@
 <td>同一 gold 版本的上一次运行，用来判断这次有没有退步；和「基线」不是一回事</td>
 </tr>
 </tbody></table></div>
-<h3>Test Assets</h3>
+<h3 id="test-assets">Test Assets</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>路径</th>
 <th>内容</th>
@@ -171,7 +171,7 @@
 </tbody></table></div>
 <p>这套 SDD spec 本身不是打分用的 gold。它是写法样板，由 spec-review 审查，不参与打分（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>分支：</strong> 评测产出写在 <code>target.repo</code> 的新分支 <code>eval/&lt;gold 版本&gt;/&lt;run_id&gt;</code> 上，不开 PR。<code>runs/</code> 和 <code>reports/</code> 不提交。gold 的需求、背景资料、范例、标注可以提交。跨 skill 的检查器、gold、报告都放在 <code>skills/spec-organize/</code> 下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-q">ARD-Q</a>）。</p>
-<h3>Scoring</h3>
+<h3 id="scoring">Scoring</h3>
 <p><strong>分数 1：<span class="lvl lvl--must">MUST</span> 合规。</strong> 得分是「通过的条数 / 总条数」，总条数是 <code>must_registry.yaml</code> 里的条目数。<code>method: python</code> 的由检查脚本判断，<code>method: llm</code> 的由判分模型判断，每条只有通过或不通过。</p>
 <p><strong>分数 2：和 gold 比。</strong> 对 <code>annotations.yaml</code> 里的每一条打分：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -194,7 +194,7 @@
 <p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核用同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
-<h3>Test Cases</h3>
+<h3 id="test-cases">Test Cases</h3>
 <h4 id="TST-A"><a class="id-ref" href="#TST-A">TST-A</a> — 生成 <span class="lvl lvl--must">MUST</span> 清单</h4>
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 的单次改动上限不收，它明确不作通过条件（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<span class="lvl lvl--nice">NICE</span> 规则不收（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）。</p>
 <h4 id="TST-B"><a class="id-ref" href="#TST-B">TST-B</a> — 检查脚本的反例和正例</h4>
@@ -270,7 +270,7 @@
 <p><strong>目标：</strong> 检查脚本能查出：判断缺「确认」一行、还有 <code>待确认</code> 却标了 <code>final</code>、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（<a href="../decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）。 合格样例是 <code>fixtures/pos/research-feature</code>。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <h4 id="TST-AE"><a class="id-ref" href="#TST-AE">TST-AE</a> — git 钩子检查地图和审查记录</h4>
 <p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），缺地图会被拦下，提交说明里缺 <code>Spec-Review:</code> 一行也会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
-<h3>Test Execution Order</h3>
+<h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
 <li><a class="id-ref" href="#TST-B">TST-B</a>：检查脚本失效就停。</li>
@@ -284,7 +284,7 @@
 <li><a class="id-ref" href="#TST-J">TST-J</a>（可选）。</li>
 <li>有改动时跑 <a class="id-ref" href="#TST-M">TST-M</a>，再从第 1 步开始。</li>
 </ol>
-<h3>Expected Pass Threshold</h3>
+<h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>门槛</th>
 <th>条件</th>
@@ -338,7 +338,7 @@
 <td><a class="id-ref" href="#TST-M">TST-M</a> 追加标注后，重跑 <a class="id-ref" href="#TST-E">TST-E</a> 和 <a class="id-ref" href="#TST-H">TST-H</a>，作为新版本的对照运行</td>
 </tr>
 </tbody></table></div>
-<h3>Traceability</h3>
+<h3 id="traceability">Traceability</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>PRD</th>
 <th>Covered by</th>
@@ -450,7 +450,7 @@
 <td>Unverified（还没有对应的检查脚本）</td>
 </tr>
 </tbody></table></div>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -681,7 +681,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Previous</span>Spec-Driven Development — 实现计划</a><a class="next" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="label">Next</span>Document Standard — 给人读的 HTML 页面（PRD）</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

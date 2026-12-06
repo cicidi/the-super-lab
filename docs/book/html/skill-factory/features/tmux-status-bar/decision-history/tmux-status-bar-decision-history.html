@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>tmux-status-bar — 决策记录</h2>
+        <h2 id="tmux-status-bar--决策记录">tmux-status-bar — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>tmux-status-bar</code> 这个 skill 的关键决策。 需求见 <a href="../prd/tmux-status-bar-prd.html">PRD</a>，设计见 <a href="../design/tmux-status-bar-design.html">design</a>。 skill-factory 层面只记了一条提交记录（编号 0044），见 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 opencode 会话按 ses_ 前缀引用（本机 opencode.db）；Claude Code 会话按 id 前 8 位引用（history.jsonl、analytics.db）。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -105,7 +105,7 @@
 <td>会话保存插件的安装另做成 tmux-setup skill，不放进状态栏 skill</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：8 月 1 日起用户只要显示文件夹路径（<a class="id-ref" href="#ARD-C">ARD-C</a>、<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a>），SKILL.md 没跟上；照旧版执行会覆盖本机配置（design 的 <a class="id-ref" href="../design/tmux-status-bar-design.html#QUES-C">QUES-C</a>）。 写入前备份并征得同意，依据是用户 8 月 1 日&quot;需要给用户提示确定才能安装&quot;（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-L">PRD-L</a>，<a class="id-ref" href="../design/tmux-status-bar-design.html#QUES-D">QUES-D</a>）。 被否决的方案：删掉本 skill；把五字段版留作选项；按 7 月 13 日从 CLAUDE.local.md 读 feature（<a class="id-ref" href="#ARD-D">ARD-D</a>，已被 <a class="id-ref" href="#ARD-C">ARD-C</a> 取代）。 出处：用户 2026-11-24 审阅回复&quot;update but keep the skill&quot;。状态栏段落和脚本照抄本机 <code>~/.tmux.conf</code> 与 <code>status_info.sh</code>。 本机配置同 computer-config commit eeba774 的 tmux-config spec。When NOT to Use 里的 tmux-setup 引用一并删掉（<a class="id-ref" href="../design/tmux-status-bar-design.html#QUES-E">QUES-E</a>）。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -132,7 +132,7 @@
 <p>理由：用户说&quot;改成灰色的&quot;，agent 先设 <code>bg=grey</code>；用户说&quot;再暗一点&quot;，改成 <code>colour236</code>（ses_15012457，2026-06-09）（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-G">PRD-G</a>）。 被否决的方案：tmux 默认的绿色和较亮的 <code>grey</code>。出处：同一会话；commit 5cc3d4b。 本机现在用的是 Benjamin Blue 深蓝底（computer-config commit eeba774），何时由谁决定换色，属于 UNKNOWN。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：用户要求&quot;把当前的tmux 和tmux resurrect 插件的安装变成一个tmux-setup skill&quot;（b2741719，2026-05-06）。 被否决的方案：UNKNOWN。出处：history.jsonl。本 SKILL.md 的 When NOT to Use 曾指向 tmux-setup，2026-11-24 删掉（<a class="id-ref" href="#ARD-M">ARD-M</a>）。 parent design 的&quot;已不存在&quot;表把 tmux-setup 列为已不存在的 skill，见 design 的 <a class="id-ref" href="../design/tmux-status-bar-design.html#QUES-E">QUES-E</a>。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -151,7 +151,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/tmux-status-bar-design.html"><span class="label">Previous</span>tmux-status-bar — tmux 状态栏显示项目上下文</a><a class="next" href="../../to-spec/prd/to-spec-prd.html"><span class="label">Next</span>to-spec — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

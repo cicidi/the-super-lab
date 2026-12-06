@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>wayfinder — 决策记录</h2>
+        <h2 id="wayfinder--决策记录">wayfinder — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>wayfinder</code> 这个 skill 的关键决策。 需求见 <a href="../prd/wayfinder-prd.html">PRD</a>，设计见 <a href="../design/wayfinder-design.html">design</a>。 2026-08-02 的决策都出自 Claude Code 会话 d8d2da7f，下文只写当天时间。 skill-factory 层面的决策在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -100,7 +100,7 @@
 <td><del>把 wayfinder 的术语整体换成《绝命毒师》的词</del> 已被 <a href="#ard-f">ARD-F</a> 取代</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：用户说 Matt 的 to-spec 和 to-tickets&quot;可以去掉&quot;（Q5），先建新 skill 再删旧的（Q9）。 <a class="id-ref" href="#ARD-E">ARD-E</a> 里&quot;spec 是一个 issue，由 to-spec 建&quot;不再成立：spec 写进 <code>docs/features/&lt;f&gt;/</code>，spec-ticket 开一张只放链接的母工单。 被否决：保留 to-spec、to-tickets 与新 skill 并存。出处：用户 2026-11-24 审阅回复（会话 80291c19）；commit 5370f61； <a href="../../spec-ingest/decision-history/spec-ingest-decision-history.html#ard-e">spec-ingest ARD-E</a>； <a href="../../spec-ticket/decision-history/spec-ticket-decision-history.html#ard-h">spec-ticket ARD-H</a>。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -125,7 +125,7 @@
 <p>理由：用户学完后说&quot;大部分我是同意的。 我也想使用&quot;，并要求&quot;import 这个skill 著名作者&quot;（17:22 第 1 条）（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-A">PRD-A</a>）。 导入规格第 10 节连带导入 grill-with-docs、domain-modeling、prototype；research 不导入，用 ai-coworker 自己的。 被否决的方案：原样导入不改，或一次导入整条流水线。出处：commit 7c11a7b（18:20）、0f3ede7（18:21）。</p>
 <h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：用户想把 matt 的 skill 转成自己的，&quot;rename to breaking bad words&quot;（14:25），先让 agent 找对应的词（14:27）。 17:47 到 17:50 用户放弃了这个想法，被 <a class="id-ref" href="#ARD-F">ARD-F</a> 取代。当时找到哪些词，会话记录已不在本机，属于 UNKNOWN。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -144,7 +144,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/wayfinder-design.html"><span class="label">Previous</span>wayfinder — 规划大任务的决策地图</a><a class="next" href="../../youtube-research/prd/youtube-research-prd.html"><span class="label">Next</span>youtube-research — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 13</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: e08bc1c81243987c
+corpus_sha: f69e5ef475843edc
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history uses ARD-CR…ARD-A; design/pipeline/test docs use letter
-    ids (DSGN-, PIPE-A-A, IMPL-, TST-); no PRD-1/IMPL-3 document ids appear.
-  confidence: 0.92
+  evidence: spec-driven-development-prd.md uses PRD-A…PRD-Q; decision-history ARD-A…;
+    impl-plan IMPL-A…; test-plan TST-A…
+  confidence: 0.95
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'test-plan TST-O plus test_tst_o_trace.py: DEFERRED={''PRD-G''}; every
-    other parent PRD id is cited inside a DSGN/PIPE clause body.'
-  confidence: 0.88
+  evidence: spec-driven-development-design.md DSGN-D sources PRD-B/PRD-P; pipeline-design.md
+    PIPE-A/PIPE-K cite PRD-A/J/K/Q; PRD-G deferred.
+  confidence: 0.95
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: prd/spec-driven-development-prd.md, design/spec-driven-development-design.md,
-    decision-history/, impl-plan/, test-plan/ all exist with committed .md entries.
-  confidence: 0.97
+  evidence: docs/features/spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}/
+    each hold a committed .md entry.
+  confidence: 0.98
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Each committed doc ends with ''## Change Log'': prd/spec-driven-development-prd.md,
-    design/spec-driven-development-design.md, test-plan, impl-plan, decision-history.'
-  confidence: 0.95
+  evidence: 'All target docs end with ## Change Log; e.g. spec-driven-development-design.md
+    and decision-history last H2 is Change Log.'
+  confidence: 0.98
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: design/spec-driven-development-design.md '### 子问题归属' table with rows 子问题|归属|依据,
-    owners AI 查/人决定/AI 查完人决定, evidence ARD links.
-  confidence: 0.95
+  evidence: spec-driven-development-design.md `### 子问题归属` table rows use AI 查/人决定/AI
+    查完人决定 with ARD evidence.
+  confidence: 0.98
 - id: GOOD-F
   verdict: pass
   votes:
@@ -67,8 +67,8 @@ items:
   - pass
   - pass
   evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md Example Domains
-    each list 盖 shed, 北京旅游, 数学题, 股票.
-  confidence: 0.97
+    name 盖 shed, 北京旅游, 数学题, 股票.
+  confidence: 0.98
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links all 13 committed feature files (PRD, designs, pipeline,
-    research-standard, decision-history); every link resolves in corpus.
-  confidence: 0.9
+  evidence: docs/INDEX.md links all target entries (parent five, pipeline, document-standard,
+    research-standard) and each link resolves.
+  confidence: 0.95
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: designs/impl-plan <1000, prds/test-plans <800; decision-history exempt;
-    size.py CAPS confirms no overflow.
-  confidence: 0.85
+  evidence: document-standard-design.md DSGN-B caps prd 800, design/impl 1000, test
+    800, how-to 600; target docs are under cap.
+  confidence: 0.9
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md 'Contract authority' cites docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md
-    and states the contract wins.
-  confidence: 0.97
+  evidence: skills/spec-review/SKILL.md "Contract authority" cites spec-driven-development-design-skill-contracts.md;
+    contract wins on conflict.
+  confidence: 0.98
 - id: BAD-D
   verdict: pass
   votes:
@@ -110,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Decision Log rows run ARD-CR 2026-12-05, ARD-CQ 2026-12-05 … ARD-A 2026-09-25:
-    newest first in decision-history.'
-  confidence: 0.95
+  evidence: decision-history.md Decision Log starts 2026-12-05 and descends to 2026-09-25;
+    ARD rows newest first.
+  confidence: 0.98
