@@ -23,9 +23,9 @@ last_verified: 2026-11-20
 
 | Skill | 什么时候用 | 输入 | 产出 | 不能做的事 |
 |---|---|---|---|---|
-| spec-write | 新建或修改 spec 文档 | 用户的意图；三份标准文件 | 改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（[ARD-CF](../decision-history/spec-driven-development-decision-history.md#ard-cf)） | 动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 DSGN-A；新建文件不算，挪出内容算修改，[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
-| spec-review | 提交前；或者有人要求审查设计 | 要审的文档目录或改动；三份标准文件，加三份审查参考（[ARD-CI](../decision-history/spec-driven-development-decision-history.md#ard-ci)） | 一张问题表，每个问题有严重度和修改建议；一次只问用户一个问题 | 直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题 |
-| wayfinder | Map 阶段规划；重新开始时；提交前 | 用户的目标；本 feature 的地图目录 | 更新后的地图、进度回顾、「跑不跑 spec-review」的记录 | design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库 |
+| spec-write | 新建或修改 spec 文档 | 用户的意图；三份标准文件 | 改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（[ARD-CF](../decision-history/spec-driven-development-decision-history.md#ard-cf)） | 没有先启动 wayfinder、建或读地图就动笔（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 DSGN-A；新建文件不算，挪出内容算修改，[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
+| spec-review | 提交前；或者有人要求审查设计 | 要审的文档目录或改动；三份标准文件，加三份审查参考（[ARD-CI](../decision-history/spec-driven-development-decision-history.md#ard-ci)） | 一张问题表，每个问题有严重度和修改建议，写成 `raw/review/` 下的一份报告（文档通过时也写）；一次只问用户一个问题 | 直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题 |
+| wayfinder | 每个 SDD 任务（再小也用，从 Create 开始）；Map 阶段规划；重新开始时；提交前 | 用户的目标；本 feature 的地图目录 | 更新后的地图、进度回顾、提交说明里的 `Spec-Review:` 一行（ARD-CQ） | design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库 |
 | spec-organize（内部工具，不交付） | 检查或整理路径、格式、INDEX（document-standard 的 DSGN-L） | 文档目录 | 格式问题的修正（受 parent design 的 DSGN-A 改动上限约束，[ARD-BV](../decision-history/spec-driven-development-decision-history.md#ard-bv)），或一份问题清单 | 改动文档的内容；当作交付物或入口（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 
 几项能力落在哪里：
@@ -36,6 +36,7 @@ last_verified: 2026-11-20
 | 结论要有依据，查不到写 `UNKNOWN`（PRD-N） | spec-write 写，spec-review 查 |
 | 本科生读得懂（PRD-M） | spec-write 写的时候遵守；spec-review 发现读不懂的地方，作为问题报出来；最终由 TST-V 判定 |
 | mock MCP 服务器（PRD-O） | `skills/spec-organize/tests/mock-mcp/` |
+| 研究类题目的文档（research-standard design，[ARD-CM](../decision-history/spec-driven-development-decision-history.md#ard-cm)、[ARD-CO](../decision-history/spec-driven-development-decision-history.md#ard-co)） | spec-write 按研究类的名字写；spec-review 查格式、一致和依据，不判断结论对不对 |
 | 四个例子（PRD-Q） | 写进 spec-write、spec-review 的 `SKILL.md` 正文，由 TST-S 检查；wayfinder 不需要 |
 
 ## User Stories
@@ -58,6 +59,7 @@ last_verified: 2026-11-20
 - TST-Q：mock MCP 调用打印出记录，并且没有真实副作用。
 - TST-V：每篇文档本科生读得懂。
 - TST-AA：wayfinder 的 `SKILL.md` 写明进度规则。
+- TST-AE：缺地图、或者提交说明里缺 `Spec-Review:` 一行时，git 钩子拦下提交。
 - 暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（PRD-C）、不同模型之间的偏差（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
 ## Out of Scope
@@ -110,3 +112,8 @@ last_verified: 2026-11-20
 | 2026-11-24 | 第 9 轮审查后：开头改为三个交付 skill；链到已划掉 ARD 的地方改链 |
 | 2026-11-24 | 第 12 轮审查后：spec-write 的改动上限写上新建文件例外（ARD-CE） |
 | 2026-11-24 | 第 19 轮审查后：Testing Decisions 加 TST-AA |
+| 2026-11-25 | 第 25 轮审查后：wayfinder 每个 SDD 任务都用 |
+| 2026-11-26 | 能力表加一行：研究类题目的文档（ARD-CM） |
+| 2026-11-27 | 研究类题目一行加上 ARD-CO |
+| 2026-12-05 | spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 TST-AE（ARD-CQ） |
+| 2026-12-05 | 审查后：spec-review 的产出写明报告文件，供提交说明的 `Spec-Review:` 一行引用 |

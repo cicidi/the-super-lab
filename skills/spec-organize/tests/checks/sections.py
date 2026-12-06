@@ -39,7 +39,30 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "Expected Pass Threshold",
     ),
     "decision-history": ("Decision Log", "Evidence Appendix"),
+    # Research types (research-standard DSGN-D).
+    "proposal": (
+        "Overview",
+        "Research Questions",
+        "Goals and Success Metrics",
+        "Constraints",
+        "Out of Scope",
+        "Resources Needed",
+    ),
+    "synthesis": (
+        "Summary",
+        "Background",
+        "Method",
+        "Analysis",
+        "Conclusions",
+        "Limitations",
+        "Open Questions",
+    ),
+    "judgment-log": ("Judgment Log", "Evidence Appendix"),
+    "monitoring-plan": ("Schedule",),
+    "verification": ("Verification Schedule", "Verification Log", "Follow-up"),
 }
+# Types whose parts carry no required sections; a part links back to its entry (ARD-AV).
+ENTRY_ONLY = ("design", "synthesis")
 
 
 @dataclass(frozen=True)
@@ -51,7 +74,7 @@ class Finding:
 
 RAW_H2 = re.compile(r"^##\s+(.+?)\s*$", re.M)
 _NUM = re.compile(r"^(?:\d+(?:\.\d+)*[.)]?\s+)(.+)$")
-_PART = re.compile(r"^(.+)-design-.+\.md$")
+_PART = re.compile(rf"^(.+)-({'|'.join(ENTRY_ONLY)})-.+\.md$")
 
 
 def _bare(title: str) -> tuple[bool, str]:
@@ -81,10 +104,10 @@ def check_sections(path: Path, text: str | None = None) -> list[Finding]:
     rel = str(path)
     findings: list[Finding] = []
     part = _PART.match(path.name)
-    if t == "design" and part:
-        entry = f"{part.group(1)}-design.md"
+    if t in ENTRY_ONLY and part and part.group(2) == t:
+        entry = f"{part.group(1)}-{t}.md"
         if entry not in raw:
-            findings.append(Finding("sections", rel, f"design part must link back to {entry}"))
+            findings.append(Finding("sections", rel, f"{t} part must link back to {entry}"))
         return findings
     bare = [title for _numbered, title in heads]
     for numbered, title in heads:

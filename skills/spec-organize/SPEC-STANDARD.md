@@ -8,6 +8,8 @@ Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a f
 
 `prd` | `design` | `impl-plan` | `test-plan` | `decision-history` | `how-to` — under `docs/features/<f>/`. Local only: `raw/**`, `.scratch/`, `docs/state/` (wayfinder maps before a feature is named, ARD-CH).
 
+Research topics use five other types: `proposal` | `synthesis` | `judgment-log` | `monitoring-plan` | `verification` — see **Research topics** below (ARD-CM).
+
 ## Path & filename (MUST)
 
 - Root: `docs/features/<f>/` (sub: `docs/features/<parent>/features/<sub>/`, frontmatter `feature` = **sub** slug).
@@ -56,7 +58,7 @@ Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
 ## Edits to existing prose (MUST)
 
-Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears **only** in decision-history (a superseded row, struck and linked to the new ARD). Older body wording lives in git history. A typo is fixed in place (ARD-BM, ARD-AS).
+Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears **only** in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature's judgment-log and the evidence files in its folder (ARD-CM, ARD-CO). Older body wording lives in git history. A typo is fixed in place (ARD-BM, ARD-AS).
 
 Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change needs explicit human authorization recorded as an ARD (parent design DSGN-A). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
 
@@ -84,7 +86,7 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 
 ## Decision history (MUST)
 
-Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When only part of an old decision is overturned, still strike the whole row, and restate the parts that still hold in the new ARD (document-standard DSGN-J).
+Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
 
 ## Size (MUST)
 
@@ -95,6 +97,10 @@ Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 
 When the committed tree changes, regenerate INDEX. Every committed markdown change reaches the book before commit, draft or final (**DSGN-D**, ARD-CF). No orphan, no dead link, no dead anchor (**DSGN-D**, ARD-AP). A link into `raw/` is not a dead link, even though `raw/` is never committed (ARD-BW).
 Before a commit that changes markdown, rebuild the site so committed HTML matches it (ARD-CF). MkDocs / Pages nav is implementation; it must not contradict the feature tree or INDEX (**DSGN-D**).
 
+## Name collisions, merging, Change Log, plans (MUST)
+
+Before creating a feature or file, compare its name with existing ones and log a rename rather than doing it silently (document-standard DSGN-K). Merging documents keeps every decision. The Change Log is the last section and is append-only. A plan that implements SDD or the document standard includes both the skill edits and the CLAUDE-layer entries (parent DSGN-C).
+
 ## Conflicts (MUST)
 
 Detect, then report, then ask; never silently pick the spec side or the code side (**DSGN-G**). Multi-person decisions: the later decision-history entry wins; if the order is unclear, ask the user (PRD-F).
@@ -102,6 +108,29 @@ Detect, then report, then ask; never silently pick the spec side or the code sid
 ## Figures (MUST, ARD-CA)
 
 A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename.
+
+## Research topics (MUST, ARD-CM, ARD-CO)
+
+**Authoritative spec:** `docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
+
+| Research type | Follows the rules of | ID prefix | Required headings |
+|---|---|---|---|
+| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items of PIPE-E-B, as in a prd) |
+| `synthesis` | `design` | `SYN-` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
+| `judgment-log` | `decision-history` | `KJ-` | Judgment Log, Evidence Appendix |
+| `monitoring-plan` | `impl-plan` | `MON-` | Schedule, plus one `## MON-*` section per item |
+| `verification` | `test-plan` | `VER-` | Verification Schedule, Verification Log, Follow-up |
+
+- **Paths.** `docs/features/<f>/<type>/<f>-<type>.md`. Parts: `<f>-proposal-<noun>.md`, `<f>-synthesis-<noun>.md`; `judgment-log`, `monitoring-plan` and `verification` parts use `<NN>-<period>`. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.
+- **Evidence.** Committed evidence is a supporting file `judgment-log/evidence-<topic>.md`: one `EV-*` row per item with source, a `来源级别` column, URL or `raw/` path, retrieval date, and a summary in your own words. A row records facts only; a judgment goes to judgment-log. `来源级别` is exactly `原文` (you opened the page published by the party that said it), `转述` (someone else's retelling, including aggregators and search snippets) or `百科` (a many-editor compilation such as Wikipedia). No full copies of articles. `EV-*` ids are unique in the feature. `raw/` stays local. A `支持的判断` column is optional and not authoritative: which judgment uses which evidence is stated only in each `KJ-*` basis.
+- **Correcting evidence.** When a row disagrees with its source, do not rewrite the summary: strike it, write 「已被 `EV-*` 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Strikethrough is allowed in the evidence file as in judgment-log. A struck row is no longer cited as basis.
+- **Judgments.** The Judgment Log table is `ID | Date | Judgment`, newest first. Each `KJ-*` appendix entry gives basis (`EV-*`, or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it, and a `- 确认：` line (each item on its own line starting with its label, e.g. `- 依据：`): who confirmed it and the date (`用户 2026-11-27`), or `待确认` when the AI wrote it and no human has confirmed it yet (an AI-assigned confidence the human has not seen is also `待确认`). While any judgment is `待确认`, neither the judgment-log nor the synthesis may be `state: final`. Supersede as in decision-history: strike the row and link the new `KJ-*`.
+- **Synthesis.** Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every `RQ-*` appears in Conclusions. Method states this study's sources and standards and carries the ownership table.
+- **Predictions.** A prediction is written once, as a `KJ-*`. Its appendix entry adds two lines: `- 到期日：` with a full date (`2026-12-31`) and `- 什么结果算错：` with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a `MON-*` whose `**关联：**` names it; a sub-study's prediction may be watched by the parent study's monitoring-plan, written as 「<sub-study> 的 KJ-X」. A `MON-*` item has `**触发：**`, `**关联：**` (the `KJ-*`, or 无) and `**完成标准：**`; it has no 依赖/挡住 lines. At the due date a `VER-*` records the date checked, the `KJ-*` checked, and holds, fails, or cannot tell yet; the human confirms the result, and cannot-tell-yet gets a new `MON-*` with the next date. A failed prediction gets a new `KJ-*`, a rewritten synthesis passage, and a Follow-up entry.
+- **Review results.** Devil's-advocate and content-review reports go to `raw/review/` and are not committed. What the human accepts is written straight into the judgment's counter-evidence and limits, and new facts become evidence rows. Body text states the current position only: no dated notes such as 「2026-11-26 核对：」; what changed when goes to the Change Log. Proposals still waiting for a human stay in the report, with one Open Questions row in the synthesis.
+- **Completeness.** A research feature needs proposal, synthesis and judgment-log. monitoring-plan and verification are needed only when there are predictions or dated follow-up work.
+
+Rules this section does not state come from the software type in the second column.
 
 ## Chapter 1 — Path, permission, scope
 
@@ -116,14 +145,6 @@ A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU
 ## Chapter 3 — Evidence, citation, reference, commit
 
 A conclusion is stated in the committed document and cites a `raw/` path, a URL, an `ARD-*` id, or a commit. A `raw/` path alone is valid evidence, even though other readers cannot open it (ARD-BW). If the fact was not found, write `UNKNOWN`. Do not guess. A `file:line` citation names the commit (ARD-AQ). An external gold is a manifest only, never a copy of someone else's spec (ARD-BD).
-
-## Before create or edit (MUST)
-
-1. Read this file and SPEC-PRESENTATION.md; for HTML pages, also `skills/spec-html-standard/SPEC-HTML-STANDARD.md` (three standard files, ARD-CH restating ARD-BX).
-2. Decide: new document from the path rules, or edit existing documents.
-3. If editing, name every document that states the same fact. Edit the authority document. Replace the other copies with links.
-4. Classify the edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.md.
-5. Reread the result as an undergraduate who has only this document and the glossary.
 
 ## NICE rules (reminders, not failures — ARD-BN)
 

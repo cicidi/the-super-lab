@@ -12,6 +12,7 @@ TESTS = ROOT / "skills/spec-organize/tests"
 sys.path.insert(0, str(TESTS))
 
 from checks.book import check_book  # noqa: E402
+from checks.build_version import check_build_version  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
 from checks.registry_provenance import check_registry_provenance  # noqa: E402
 from checks.test_trace import check_test_trace  # noqa: E402
@@ -22,6 +23,7 @@ from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
+from checks.research import check_research_feature, is_research_feature  # noqa: E402
 from checks.runners import run_file  # noqa: E402
 from checks.struck_links import check_struck_links  # noqa: E402
 
@@ -51,6 +53,7 @@ def main() -> None:
         print("usage: run_spec_checks.py [--summary] [docs/features/path]")
         print("  Per-file: frontmatter, paths, sections, decision_log, change_log, ids, size")
         print("  Tree (under docs/features/): collision, index_book, no_commit; parent five-doc when linting a feature root")
+        print("  Research features (proposal/synthesis/judgment-log/...): evidence ids, RQ coverage, no mixed type names")
         sys.exit(0)
     summary_only = "--summary" in flags
     target = Path(args[0]) if args else ROOT / "docs/features"
@@ -65,6 +68,7 @@ def main() -> None:
             findings.extend(check_no_commit_tree(features_root))
         findings.extend(check_index_book(ROOT))
         findings.extend(check_book(ROOT))
+        findings.extend(check_build_version(ROOT))
         findings.extend(check_publish_nav(ROOT))
         findings.extend(check_paired_html(ROOT))
         findings.extend(check_test_trace(ROOT / "docs/features/spec-driven-development"))
@@ -72,6 +76,10 @@ def main() -> None:
         findings.extend(check_registry_provenance(ROOT))
         findings.extend(check_figure_tree(ROOT))
     findings.extend(check_parent_complete(target))  # parent only; relative paths ok
+    # Research features under the target, the target itself included (research-standard design).
+    for feature in [target, *sorted(p for p in target.rglob("*") if p.is_dir())] if target.is_dir() else []:
+        if "/raw/" not in feature.as_posix() and is_research_feature(feature):
+            findings.extend(check_research_feature(feature))
     for path in sorted(target.rglob("*.md")):
         if path.name.startswith("._") or "/raw/" in path.as_posix() or ".scratch" in path.as_posix():
             continue

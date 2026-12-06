@@ -101,7 +101,7 @@ last_verified: 2026-11-24
 
 ### TST-B — 检查脚本的反例和正例
 
-**目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。
+**目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。
 
 ### TST-C — 生成 gold（跑 3 次）
 
@@ -125,11 +125,11 @@ last_verified: 2026-11-24
 
 ### TST-H — spec-review 找问题的能力
 
-**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。**通过条件：** 埋进去的每个问题都被找出，并引用对应的检查名（check id，经 `must_registry.yaml` 对应到 MUST 编号；和 `expected.yaml` 里写的一样）；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。**判定：** 比对编号集合。
+**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。**通过条件：** 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例引用 MUST 或 DSGN 编号，或案例自己的 `finding_id`；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。**判定：** 比对编号集合。
 
 ### TST-I — spec-review 修改建议的质量
 
-**目标：** 修改建议是对的。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
+**目标：** 修改建议是对的（现状：Unverified。现有机械案例没有 `expected_fix`，要等 IMPL-Y 的语义案例）。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
 
 ### TST-J — 不同评测配置
 
@@ -220,7 +220,24 @@ last_verified: 2026-11-24
 
 ### TST-AA — wayfinder 执行进度规则
 
-**目标：** `skills/wayfinder/SKILL.md` 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并记下拒绝、有阻塞问题时不进入 Downstream（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
+**目标：** `skills/wayfinder/SKILL.md` 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
+
+### TST-AB — 研究类文档的检查
+
+**目标：** 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，[ARD-CM](../decision-history/spec-driven-development-decision-history.md#ard-cm)）。合格样例是 `fixtures/pos/research-feature`，不合格的情况写在测试里。**判定：** Python（`test_research_checks.py`）。
+
+### TST-AC — 页面上的 build 号
+
+**目标：** 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（[ARD-CN](../decision-history/spec-driven-development-decision-history.md#ard-cn)）。**判定：** Python（`test_build_version.py`、检查脚本 `build_version`）。
+
+### TST-AD — 研究类文档的六条补充规则
+
+**目标：** 检查脚本能查出：判断缺「确认」一行、还有 `待确认` 却标了 `final`、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（[ARD-CO](../decision-history/spec-driven-development-decision-history.md#ard-co)）。
+合格样例是 `fixtures/pos/research-feature`。**判定：** Python（`test_research_checks.py`）。
+
+### TST-AE — git 钩子检查地图和审查记录
+
+**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），缺地图会被拦下，提交说明里缺 `Spec-Review:` 一行也会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。**判定：** Python（`test_commit_gates.py`）。
 
 ## Test Execution Order
 
@@ -228,7 +245,7 @@ last_verified: 2026-11-24
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
-5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -249,7 +266,7 @@ last_verified: 2026-11-24
 | 外部 gold | TST-T：有问题的快照上，应该找出的都找出；修好的快照上，除了允许的以外 0 个问题；源仓库不在本机就跳过 |
 | gold v1 定稿 | TST-C 每次运行都写出五篇；TST-D：范例的分数 1 满分；标注经人工认可 |
 | spec-write 可以发布 | TST-E 分数 1 满分、分数 2 不退步；TST-F 四种输入全部通过；TST-L 5 次里至少 4 次通过；TST-K 报告结构齐全 |
-| spec-review 可以发布 | TST-G 没有差异；TST-H 找出 100%、误报 0；TST-I 不低于上一次；TST-L 5 次里至少 4 次通过 |
+| spec-review 可以发布 | TST-G 没有差异；TST-H 找出 100%、误报 0；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过 |
 | wayfinder 可以发布 | TST-AA 通过 |
 | gold 升版 | TST-M 追加标注后，重跑 TST-E 和 TST-H，作为新版本的对照运行 |
 
@@ -266,7 +283,7 @@ last_verified: 2026-11-24
 | PRD-G | Unverified（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)） |
 | PRD-H | Unverified（「优先用已有的热门 skill」没法自动判定） |
 | PRD-I | Unverified（本表里的 Unverified 标注本身就是这条的落实） |
-| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I） |
+| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺地图、缺审查记录的提交） |
 | PRD-K | TST-S |
 | PRD-L | TST-P |
 | PRD-M | TST-V |
@@ -339,3 +356,11 @@ document-standard 的 reader PRD：
 | 2026-11-24 | 第 22 轮审查后：TST-S 移到生成 gold 之前；TST-K 报告加 TST-V 结果 |
 | 2026-11-24 | 第 23 轮审查后：TST-C/D 只在首次或输入变了时做；「对照运行」和「基线」分开 |
 | 2026-11-24 | 第 24 轮审查后：TST-H 引用检查名（和 spec-review、expected.yaml 一致）；gold 升版写明改哪两个键、路径不变 |
+| 2026-11-25 | 第 25 轮审查后：TST-H 机械和语义案例分开引用；TST-I 标 Unverified |
+| 2026-11-26 | 新增 TST-AB：研究类文档的检查（ARD-CM，IMPL-AC） |
+| 2026-11-26 | 新增 TST-AC：页面上的 build 号（ARD-CN） |
+| 2026-11-27 | 新增 TST-AD：研究类文档的六条补充规则（ARD-CO，IMPL-AD） |
+| 2026-11-27 | 审查后：TST-AD 的目标改成脚本实际查的情况 |
+| 2026-12-05 | 新增 TST-AE：git 钩子检查地图和审查记录（ARD-CQ，IMPL-AG） |
+| 2026-12-05 | 审查后：TST-AA 跟上审查记录的新写法和 PRD 五项；TST-AE 写明删除也算 |
+| 2026-12-05 | TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI） |

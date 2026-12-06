@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.21"
-  spec_built_at: "2026-11-24"
-  spec_git_sha: "2bbd8a8"
+  spec_bundle_version: "1.0.31"
+  spec_built_at: "2026-12-05"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.21` · built 2026-11-24 · git `2bbd8a8`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -49,37 +49,56 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 - **盖 shed**: one edit adds `PRD-A` for the permit limit. The design ownership row is `许可 | 人决定 | ARD-A`. If the setback distance was not looked up, write `UNKNOWN`.
 - **北京旅游**: add the budget requirement. Evidence is a URL. Do not invent a hotel price. The budget later drops: add a new ARD at the top of the Log, strike the old row and link the new one; in the PRD body, just rewrite the number and link the new ARD.
 - **数学题**: cite the definition's source. A lemma with no source is `UNKNOWN`. Explain "lemma" at first use, or link the glossary.
-- **股票**: the design `子问题归属` row cites the filing URL. No URL means `UNKNOWN`, not a guessed number. An open question "which fiscal year to use" is `QUES-A` in the one tracker, with owner and blocking yes/no.
+- **股票**: a research topic, so it uses the research types. Each judgment is a `KJ-*` whose basis is an `EV-*` row with the filing URL and retrieval date. No URL means `UNKNOWN`, not a guessed number. An open question "which fiscal year to use" is `QUES-A` in the one tracker, with owner and blocking yes/no.
 
 ## Process
 
-1. Read `SPEC-STANDARD.md`, `SPEC-PRESENTATION.md`, and `SPEC-HTML-STANDARD.md` (the **Site** section, ARD-BG).
-2. Decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map directory `docs/state/wayfinder-<working-name>/` (ARD-CH). On resume, read the map whose path the CLAUDE layer names.
-3. If editing, list every document that states the same fact. Edit the authority document. Replace the other copies with links.
-4. Classify each edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.
-5. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD.
-6. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no.
-7. After create/move: regenerate INDEX when the tree changes.
-8. Cross-check before finishing: every `PRD-*` id appears in the design; every `TST-*` case names the requirement it covers; an ID from another feature names that feature ("parent test-plan 的 TST-V").
-9. On a design with sub-problems, write `子问题归属`: `| 子问题 | 归属 | 依据 |`. Owner is `AI 查`, `人决定`, or `AI 查完人决定`. 依据 is a `raw/` path, a URL, or an `ARD-*` id. If the fact was not found, write `UNKNOWN`. Do not guess. Add rows for blind spots and risks the human did not ask about.
-10. A pure standard or orchestration design may say the ownership table does not apply. If every tracker row has Owner and Evidence, link to the tracker instead of copying the table.
-11. A `file:line` citation names the commit. A renamed heading keeps the old anchor above the new title.
-12. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
-13. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
-14. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
+1. Start **wayfinder** before anything else: create or read this feature's map (`docs/features/<f>/raw/state/wayfinder/map.md`; `docs/state/wayfinder-<working-name>/map.md` before the name is confirmed) and keep it current. In a repo with the SDD git hooks, a commit that changes spec docs without a map is stopped (ARD-CQ); bypass with `--no-verify` only when the user says so.
+2. Read `SPEC-STANDARD.md`, `SPEC-PRESENTATION.md`, and `SPEC-HTML-STANDARD.md` (the **Site** section, ARD-BG).
+3. Decide whether the topic is research (it delivers knowledge and judgment, not a built system; the human confirms this with the feature name). A research feature uses the research types in `SPEC-STANDARD.md` §Research topics; every other feature uses the software types. Then decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map directory `docs/state/wayfinder-<working-name>/` (ARD-CH). On resume, read the map whose path the CLAUDE layer names.
+4. If editing, list every document that states the same fact. Edit the authority document. Replace the other copies with links.
+5. Classify each edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.
+6. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD.
+7. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**; in a research feature **RQ-A**, **SYN-A**, **KJ-A**, **MON-A**, **VER-A**, **EV-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no.
+8. After create/move: regenerate INDEX when the tree changes.
+9. Cross-check before finishing: every `PRD-*` id appears in the design; every `TST-*` case names the requirement it covers; an ID from another feature names that feature ("parent test-plan 的 TST-V").
+10. On a design with sub-problems, write `子问题归属`: `| 子问题 | 归属 | 依据 |`. Owner is `AI 查`, `人决定`, or `AI 查完人决定`. 依据 is a `raw/` path, a URL, or an `ARD-*` id. If the fact was not found, write `UNKNOWN`. Do not guess. Add rows for blind spots and risks the human did not ask about.
+11. A pure standard or orchestration design may say the ownership table does not apply. If every tracker row has Owner and Evidence, link to the tracker instead of copying the table.
+12. A `file:line` citation names the commit. A renamed heading keeps the old anchor above the new title.
+13. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
+14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. In a repo with the SDD git hooks, a spec commit without this line is stopped (ARD-CQ).
+15. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
+16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
 
 ### By type (quick)
 
 | Type | Focus |
 |---|---|
-| **prd** | Problem, goals, requirements with **PRD-*** IDs; deferrals → **ARD-** in decision-history |
+| **prd** | Problem, goals, requirements with **PRD-*** IDs; deferrals → **ARD-** in decision-history; before Downstream, `## Resources Needed` states the five items — limits, preferences, time, resources, tools — and writes `not apply` for one that does not apply, never blank (PIPE-E-B) |
 | **design** | Behavior, contracts, boundaries, ownership table or a link to the question tracker, evidence or `UNKNOWN`. One Open Questions tracker per feature |
-| **decision-history** | New **ARD-*** row at **top** of Log, plus an Evidence Appendix entry with the reason and rejected options; supersede = ~~strike~~ the old row + link. The only place strikethrough is used |
+| **decision-history** | New **ARD-*** row at **top** of Log, plus an Evidence Appendix entry with the reason and rejected options; supersede = ~~strike~~ the old row + link; a new ARD that changes only a sentence or two of an old one does not strike it — it names the sentence, and the old appendix entry gets a `**后来的修改。**` line (ARD-CR). The only place strikethrough is used, besides a research feature's judgment-log and evidence files |
 | **impl-plan** | Each **IMPL-*** has a `**依赖：**` and a `**挡住：**` line (无 when none) and a done line; if A blocks B, B depends on A. Read side before write side. Mock an interface owned by another team or service when it is not live yet |
 | **test-plan** | **TST-*** cases; execution order; pass threshold; a Traceability table listing every `PRD-*` |
-| **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM). A typo may be edited in place |
+| **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM); a research feature's judgment-log and evidence files may use it (ARD-CO). A typo may be edited in place |
 
-After substantive spec edits, say the HTML is out of date and ask whether to rebuild with `python3 tools/build_sdd_site.py`, which rebuilds the site and the reader; rebuild before commit regardless (ARD-CF). HTML does not change the spec.
+### Research features
+
+Rules: `SPEC-STANDARD.md` §Research topics; authority is research-standard design.
+
+| Type | Focus |
+|---|---|
+| **proposal** | What is studied and why, **RQ-*** questions, how far to go, constraints, what is not studied; the five items of PIPE-E-B as in a prd |
+| **synthesis** | Summary first; this study's Method; step-by-step Analysis linking each **KJ-***; Conclusions that answer every **RQ-***; Limitations |
+| **judgment-log** | One **KJ-*** per judgment or prediction at the top of the Log; appendix entry with basis (**EV-*** or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it, and `- 确认：`. A judgment the AI proposed, or whose confidence the AI assigned, is written with `待确认` until the human confirms it; then write who and the date. Never mark the judgment-log or the synthesis `state: final` while one is `待确认`. A prediction adds `- 到期日：YYYY-MM-DD` and `- 什么结果算错：` (an outcome anyone can check on that date) and gets a **MON-*** that names it |
+| **evidence file** | `judgment-log/evidence-<topic>.md`: one **EV-*** row per item with `来源级别` (`原文`, `转述` or `百科`), URL or `raw/` path, retrieval date, and a summary in your own words. Never paste a full article. A wrong row is struck and names the **EV-*** that replaces it; do not rewrite its summary. The `支持的判断` column is optional |
+| **monitoring-plan** | One **MON-*** per dated or event-triggered item, linked to its **KJ-*** |
+| **verification** | When an item is due, a **VER-*** with the result; then supersede the `KJ-*`, rewrite the synthesis passage, and note it in Follow-up |
+
+Before continuing a research feature, read the monitoring-plan Schedule and verify every item that is due.
+
+Review reports (devil's advocate, content review) stay in `raw/review/`. Write what the human accepted into the judgment's counter-evidence and limits without a date prefix; the Change Log carries the date. Proposals still waiting get one Open Questions row in the synthesis.
+
+Gathering sources and challenging conclusions is not this skill's job. When the `academic-research-skills` plugin is installed, use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions, then write the results into the documents above. Without it, do that work by other means and say in the synthesis Method what was used.
 
 ### Section headings (MUST)
 
@@ -92,19 +111,11 @@ added; a required one is never dropped or renamed.
 
 ### MUST
 
-- [ ] Frontmatter and required sections for the type
-- [ ] Change Log last section; append only
 - [ ] Decision-history records only directions already in effect (parent design DSGN-B); do not add an ARD by default — ask the human when unsure
-- [ ] Decision-history: newest-first; supersede via strike + link; every ARD has an Evidence Appendix entry
 - [ ] No L1 deletion to meet size cap
-- [ ] Sub-problem design has `子问题归属`; missing facts are `UNKNOWN`, not guesses
-- [ ] impl-plan: every `IMPL-*` has `**依赖：**`, `**挡住：**` (无 when none) and a done line, the two sides agree; `Execution order` does blocked work later
-- [ ] Body text states the current rule and links the ARD that changed it; strikethrough only in decision-history
-- [ ] Readable by an undergraduate: complete sentences; every term explained at first use or in the glossary
 
 ### NICE
 
-- [ ] Links instead of restating facts owned elsewhere (L4)
 - [ ] NICE format rules in SPEC-STANDARD (ARD-BN)
 
 ## Anti-Patterns

@@ -7,23 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  triggers:
-    - spec pipeline
-    - sdd pipeline
-    - write spec
-    - update spec
-    - spec driven
-    - where am I on spec
-    - recap spec
-    - spec reader
-    - human readable spec
-    - spec html
-  spec_bundle_version: "1.0.21"
-  spec_built_at: "2026-11-24"
-  spec_git_sha: "2bbd8a8"
+  spec_bundle_version: "1.0.31"
+  spec_built_at: "2026-12-05"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.21` · built 2026-11-24 · git `2bbd8a8`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-pipeline

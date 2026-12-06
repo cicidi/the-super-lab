@@ -7,32 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  triggers:
-    - organize docs
-    - doc organize
-    - where should this go
-    - move document
-    - rename document
-    - merge docs
-    - doc merge
-    - consolidate docs
-    - too many files
-    - doc lint
-    - check docs
-    - sync docs
-    - docs inconsistent
-    - spec is stale
-    - INDEX.md
-    - feature docs
-    - spec drift
-    - source of truth
-    - authority by concern
-  spec_bundle_version: "1.0.21"
-  spec_built_at: "2026-11-24"
-  spec_git_sha: "2bbd8a8"
+  spec_bundle_version: "1.0.31"
+  spec_built_at: "2026-12-05"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.21` · built 2026-11-24 · git `2bbd8a8`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -62,68 +42,11 @@ file per type, and sync documents with each other and with the code.
 - Deciding which of two conflicting decisions is correct — this skill reports
   the conflict, a human rules on it
 
-## Example Domains
+## Reference files
 
-Illustrations, not gold. Gold lives outside this repo.
-
-- **盖 shed**: the permit limit is `PRD-A` in `docs/features/garden-shed/prd/garden-shed-prd.md`. The build sequence is `design/`, not a second prd.
-- **北京旅游**: the budget cap is a PRD requirement. The day-by-day route is `design/`. An undecided hotel stays in design `Open Questions`.
-- **数学题**: the definition being learned is `prd`. The step order is `design/`. A lemma with no source is `UNKNOWN`, not a guessed proof.
-- **股票**: the claim under analysis is `prd`. The filing URL or `raw/` note is evidence on `design/`. A missing 10-K is `UNKNOWN`.
-
-## Authority by Concern
-
-No single artifact is the source of truth for everything. Each concern has one
-authoritative artifact:
-
-| Concern | Authoritative artifact |
-|---|---|
-| Intended behavior | the feature's `design` |
-| API contract | OpenAPI, protobuf, GraphQL, JSON Schema, event schema, AsyncAPI |
-| Database structure | migrations and schema definitions |
-| Current implementation | the code |
-| Executable verification | the tests |
-
-A spec is authoritative for what the system SHOULD do. Code is authoritative for
-what the system CURRENTLY does. A disagreement is never resolved by assuming
-`spec > code` or `code > spec` — establish the intended behavior first, and ask
-when it cannot be established.
-
-## Spec Scope and Size
-
-A healthy spec is not a complete description of the code. It describes behavior,
-contracts, invariants, constraints, error semantics, state transitions, and
-architecture boundaries — not class hierarchies, private methods, or internal
-algorithms. If the implementation can change while externally observable
-behavior does not, the spec should not change.
-
-A document must stay at or under its DSGN-B hard cap (SPEC-STANDARD Size).
-`decision-history` is exempt — it is append-only history, never trimmed, only split. Split on bounded
-context, domain, ownership, or lifecycle boundaries, never on a line count.
-
-## Content Priority
-
-Content sits at one of four levels, and the level decides what happens when a
-document has to shrink:
-
-| Level | Holds | On trim |
-|---|---|---|
-| L1 Decisive | Behavior, contracts, invariants, constraints, error semantics, security rules, architecture boundaries, out-of-scope, assumptions, compatibility constraints | Never deleted |
-| L2 Rationale | Why this design, with evidence | Compressed |
-| L3 Alternatives | Why not the other approach | Deleted |
-| L4 Support | References, research, examples, raw output, links to facts owned elsewhere | Deleted first |
-
-A fact whose authoritative home is another document is a link, never a
-restatement — that copy is L4. Trim L4, then L3, then compress L2. If the
-document is still over its DSGN-B hard cap (SPEC-STANDARD Size), split it. Deleting L1 to fit the cap is a
-defect, not an optimization. See `CONTENT-PRIORITY.md`.
-
-## Spec Health
-
-A `final` document is maintained rather than rewritten. An important spec may
-carry `health` (`active` | `stale` | `deprecated`), `owner`, and `last_verified`.
-`stale` means not recently verified, not wrong. Health tracks `last_verified`,
-not `last_updated`.
+Which artifact is authoritative for which concern: `AUTHORITY-BY-CONCERN.md`. What a spec describes and
+when to split it: `SPEC-SCOPE.md`. Content levels L1–L4 and the trim order: `CONTENT-PRIORITY.md`.
+The `health`, `owner` and `last_verified` fields: `SPEC-HEALTH.md`.
 
 ## Change-Driven Sync
 
@@ -165,6 +88,11 @@ Six committed types, one local type. Every document belongs to exactly one.
 | `decision-history` | Every decision ever made for the feature, in order | yes |
 | `how-to` | Operational instructions for using the result | yes |
 | `state` | Working progress, for compaction recovery | no — gitignored |
+
+A research topic uses five other committed types: `proposal`, `synthesis`,
+`judgment-log`, `monitoring-plan`, `verification` (`SPEC-STANDARD.md` §Research
+topics, ARD-CM). Where this file and `SPEC-STANDARD.md` differ on types, paths or
+names, `SPEC-STANDARD.md` is right.
 
 Architecture and design content belongs in a `## Design` section of `design`, not
 in a separate `design` type. External material that a document cites belongs
@@ -231,7 +159,7 @@ final_date: YYYY-MM-DD
 
 `final_date` is required when `state` is `final`. A document becomes `final` when
 its content is settled; after that it is maintained rather than rewritten, and
-authority follows the concern table above rather than defaulting to the code.
+authority follows `AUTHORITY-BY-CONCERN.md` rather than defaulting to the code.
 
 An important spec may additionally carry `spec_id`, `version`, `health`, `owner`,
 `last_verified`, and `audience`. All six are optional — see `SPEC-HEALTH.md`. `health` is
@@ -357,7 +285,8 @@ is spec-review, not this skill.
 ### Mode A: Organize
 
 1. Identify the feature. If it is not obvious from context, ask.
-2. Identify the type from the six committed types. If the content spans types —
+2. Identify the type from the six committed types (a research topic: the five
+   research types). If the content spans types —
    product intent and technical detail together — split it: intent goes to `prd`,
    technical detail to `design`.
 3. Check the feature name and the intended filename against what already exists
@@ -386,12 +315,15 @@ rest.
      outside `docs/features/`
    - **Wrong type directory** — a committed directory other than the six types
      `prd/`, `design/`, `impl-plan/`, `test-plan/`, `decision-history/`,
-     `how-to/`. Wrong examples: `plan/`, `reference/`, `mockups/`,
+     `how-to/`, or the five research types `proposal/`, `synthesis/`,
+     `judgment-log/`, `monitoring-plan/`, `verification/` (never move or rename
+     these). Wrong examples: `plan/`, `reference/`, `mockups/`,
      `work-review/`, `issues-found/`, `devil-advocate/`. `raw/` and `.scratch/`
      are local-only; they are not wrong directories.
    - **Wrong filename** — not the entry `<feature>-<type>.md`, not a part
      (`<feature>-<type>-<noun>.md` for prd/design/test-plan/how-to;
-     `<feature>-<type>-NN-<name>.md` for impl-plan/decision-history), and not a
+     `<feature>-<type>-NN-<name>.md` for impl-plan/decision-history; research
+     parts as in `SPEC-STANDARD.md` §Research topics, Paths), and not a
      supporting file. A supporting file is an .md in any `<type>/` folder of
      the feature, without a committed `type:` frontmatter, linked from a
      committed document of that feature (document-standard DSGN-B).
@@ -419,6 +351,8 @@ rest.
 3. Apply the mechanical fixes directly: rename an invalid name to the standard
    filename (never rename a valid part or supporting file), move to
    the standard directory, add missing frontmatter, move Change Log to the end.
+   An edit inside a file stays within the edit cap of `SPEC-STANDARD.md`
+   (10 lines and 200 characters per edit, ARD-CE, ARD-BV).
 4. Report what was applied and what needs a human decision — content that must be
    split across types, or a section that has no counterpart in the standard.
 5. Regenerate INDEX.md.
@@ -474,7 +408,10 @@ Reconcile documents with each other and with the code.
      correct is a human decision. Detect, explain, show the evidence from both
      sides, and ask. Never silently pick one, and never rewrite the spec to match
      the code by default. See `AUTHORITY-BY-CONCERN.md`.
-4. Auto-fix formatting, tone, terminology, links, and heading hierarchy directly.
+4. Fix nothing in this mode. Formatting and dead links are Lint's to fix
+   (Mode B; ARD-BV allows only Lint to fix format-class items directly). Tone
+   and terminology are content: report each difference with both wordings;
+   spec-write makes the change.
 5. Report every semantic conflict with the two positions and the evidence from
    each side. Do not rewrite a decision.
 6. Append a Change Log entry to every file changed.
@@ -483,7 +420,8 @@ Reconcile documents with each other and with the code.
 
 MUST:
 
-- [ ] Every document is under `docs/features/` with a type from the six
+- [ ] Every document is under `docs/features/` with a type from the six, or from
+      the five research types
 - [ ] Filename is `<feature>-<type>.md` and matches its directory
 - [ ] Frontmatter carries all four fields; `final` has `final_date`
 - [ ] Required sections for the type are present and correctly named

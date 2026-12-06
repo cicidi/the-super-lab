@@ -49,7 +49,7 @@ last_verified: 2026-11-24
 
 **依赖：** IMPL-A。**挡住：** IMPL-B、IMPL-F、IMPL-M、IMPL-N、IMPL-R。
 
-**Verify:** 摘要里的每条 MUST 都能在 document-standard design 里找到出处；没有和 design 矛盾的说法。
+**Verify:** 摘要里的每条 MUST 都能在 document-standard design 里找到出处；`must_registry.yaml` 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。
 
 ## IMPL-D — 测试骨架和 iPhone gold 的输入
 
@@ -130,7 +130,7 @@ last_verified: 2026-11-24
 
 **依赖：** IMPL-D；语义案例部分还依赖 IMPL-Y。**挡住：** IMPL-I。
 
-**Verify:** TST-B 全部通过；TST-H 和 TST-I 需要的文件都在。
+**Verify:** TST-B 全部通过；TST-H 的机械案例文件都在。TST-I 要的 `expected_fix` 随语义案例（IMPL-Y）一起补。
 
 ## IMPL-L — 评测报告脚本
 
@@ -285,11 +285,98 @@ last_verified: 2026-11-24
 
 **Verify:** TST-Q 通过。
 
+## IMPL-AC — 检查脚本和 skill 支持研究类文档
+
+**目标：** 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：已完成（2026-11-26）；DeepSeek 复核结果还没重跑。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** parent test-plan 的 TST-AB 通过；软件文档的检查结果和改之前一样。
+
+## IMPL-AD — 检查脚本和 skill 支持 ARD-CO 的六条补充规则
+
+**目标：** 检查脚本查「确认」一行、预测的两行、「来源级别」一列和划掉的证据；SPEC-STANDARD.md、spec-write、spec-review 写上新规则。现状：已完成（2026-11-27）；DeepSeek 复核结果还没重跑。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** parent test-plan 的 TST-AD 通过。
+
+## IMPL-AE — 网站在证据页列出引用每条证据的判断
+
+**目标：** 建站脚本读每条 `KJ-*` 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。现状：还没做。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 `KJ-*`。
+
+## IMPL-AF — 检查脚本和建站脚本随 skill 安装
+
+**目标：** 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。现状：还没做。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** 在一个没有 `tools/` 的仓库里，用安装目录里的脚本能检查文档、生成网站。
+
+## IMPL-AG — 提交前的两条规则由 git 钩子检查
+
+**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。现状：已完成（2026-12-05）。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** parent test-plan 的 TST-AE 通过。
+
+## IMPL-AH — skill 补两个缺口，删掉重复的文字
+
+**目标：** spec-write 动笔前先启动 wayfinder；spec-write 和 wayfinder 写上 PRD 的五项（pipeline design 的 PIPE-E-B）。删掉六份 skill 文件里重复、或者没有程序读的文字，净减约 130 行。现状：已完成（2026-12-05）；DeepSeek 复核结果还没重跑。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** `tools/build_spec_skills.py --check`、`tools/check_skills.py` 通过；`run_mechanical.sh` 除 `test_judge_freshness`（DeepSeek 复核过期）一项外通过。
+
+## IMPL-AI — 检查脚本认真实文档的写法
+
+**目标：** 未决问题清单和 Decision Log 的三个检查，原来在真实文档上从不报错：`open_questions.py`、`counts.py` 只认带 `role: open-questions` 的文件，`decision_log.py` 只查表头。现在未决问题检查读 `## Open Questions` 下的五列表格（编号、五格、是否阻塞）；Decision Log 和 Judgment Log 多查两条：新的在上，每条没划掉的记录在附录里有一节。附录那一节写得好不好，仍由 spec-review 判断。现状：已完成（2026-12-05）；`resolved_refs.py` 同样不报错，是 IMPL-AJ。
+
+**还查不到的：** `counts.py` 现在会数表格的行，但只比对英文的「all N questions」；真实文档没有这句话，所以它仍然不会报。
+
+**标准没写明、脚本这样处理的两点：** 表格必须正好五列；「是否阻塞」以 yes、no、是、否开头，后面可以写原因。每格都不能空。要不要写进标准，等人决定。
+
+**Decision Log 的行：** 编号不是纯编号（带链接、加粗）或 Date 一格没有日期的行会报，因为顺序和附录在这种行上查不了。代码块里的例子不算。
+
+**登记表：** 附录检查只看有没有 `### 编号` 一节，报在 `decision_log` 名下。「每条都有一节说明」仍标为由 spec-review 判断：理由写得好不好，脚本不看。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** TST-B 的正例和反例通过；本仓库真实文档的检查结果和改之前相同。
+
+**带出来的结果：** 2026-11-06 生成的 gold 运行结果（不进 git）过不了新检查：没有逐条附录，有的日期写「未提供」。TST-E 要重新生成 gold 才能通过；提交进仓库的范例通过。
+
+## IMPL-AJ — resolved_refs 认表格写法
+
+**目标：** `resolved_refs.py` 核对「引用处写的未决或已决」和清单是否一致。它找的是 `### QUES-X` 标题，真实文档的清单是表格，所以从不报错。现状：还没做。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** TST-B 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。
+
+## IMPL-AK — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）
+
+**目标：** 现状：已完成（2026-12-05）。四处都是 spec 已有规则、skill 没写到：
+
+- spec-organize 的 Lint 不再把研究类的五种目录当成放错并挪走；研究类的文件名也不再改；Sync 只报告、不直接改（直接修格式只归 Lint，ARD-BV）；Lint 写上改动上限（ARD-CE）。
+- 研究类两条规则进了 skill：证据只记事实；验证结果由人确认（research-standard 的 DSGN-F、DSGN-G）。spec-review 的研究类清单加了「证据里写了判断」一项；「验证结果有没有人确认」没加，因为 spec 还没规定确认怎么写。
+- spec-ingest 和 wayfinder 写明研究类题目用研究类的五种文档（ARD-CM）。
+- wayfinder 写上四个阶段各是什么意思，并补上进入 Downstream 前的另外两个条件（PIPE-E-C；design 和 decision-history 都已存在，ARD-Z），都带上研究类的对应文档。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** `tools/build_spec_skills.py --check`、`tools/check_skills.py` 通过；`run_mechanical.sh` 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -334,3 +421,12 @@ last_verified: 2026-11-24
 | 2026-11-24 | 第 21 轮审查后：IMPL-N 只管契约，四个例子并入 IMPL-B；IMPL-W 等 IMPL-N；IMPL-AA 加依赖 IMPL-B、IMPL-J；IMPL-AB 不再挡住 IMPL-E |
 | 2026-11-24 | 第 22 轮审查后：IMPL-AA 写明 gold v1 的基线条件；IMPL-E 加 TST-V |
 | 2026-11-24 | 第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold |
+| 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
+| 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |
+| 2026-11-26 | IMPL-AC 已完成，Verify 改为 TST-AB |
+| 2026-11-27 | 新增 IMPL-AD（已完成）、IMPL-AE、IMPL-AF（都还没做）：ARD-CO 的检查和 skill、证据页的反查表、脚本随 skill 安装（ARD-CP） |
+| 2026-12-05 | 新增 IMPL-AG、IMPL-AH（都已完成）：git 钩子检查提交前的两条规则（ARD-CQ）；skill 补缺口、删重复 |
+| 2026-12-05 | 审查后：IMPL-AH 的数字和 Verify 改成实际情况；IMPL-AF 加上钩子脚本 |
+| 2026-12-05 | 新增 IMPL-AI（已完成）：未决问题和 Decision Log 的检查改成认真实文档的写法 |
+| 2026-12-05 | 审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做） |
+| 2026-12-05 | 新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处 |

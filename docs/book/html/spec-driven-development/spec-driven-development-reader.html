@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 6dc428e -->
+<!-- SDD reader · source .md · git 77bad06 · build 12 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -413,7 +413,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 ├── spec-driven-development/     本 feature（parent）：PRD、本文、decision-history、impl-plan、test-plan
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
-│       └── document-standard/   sub-feature：文档标准和 reader HTML
+│       ├── document-standard/   sub-feature：文档标准和 reader HTML
+│       └── research-standard/   sub-feature：研究类题目的文档标准
 └── skill-factory/               peer feature：skill 的生产和管理</code></pre>
 <p><strong>peer 还是 sub-feature：</strong> 一项工作如果可以单独写 PRD、单独交付，就放在 <code>docs/features/</code> 下面做 peer feature，不要放进 <code>spec-driven-development/features/</code> 里面。</p>
 <table><thead><tr>
@@ -445,6 +446,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>sub-feature</td>
 <td>文档标准和 reader HTML</td>
 <td><a href="features/document-standard/design/document-standard-design.html">document-standard design</a></td>
+</tr>
+<tr>
+<td>research-standard</td>
+<td>sub-feature</td>
+<td>研究类题目的文档标准</td>
+<td><a href="features/research-standard/design/research-standard-design.html">research-standard design</a></td>
 </tr>
 </tbody></table>
 <h4>子问题归属</h4>
@@ -593,6 +600,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <ul>
 <li><strong>parent</strong>（<code>docs/features/spec-driven-development/</code> 这一层，不含 <code>features/</code> 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（MUST）。</li>
 <li><strong>sub-feature</strong>（<code>features/&lt;sub&gt;/</code>）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。</li>
+<li><strong>研究类 feature</strong>：齐备要求见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a> 的 DSGN-I，不按上面的五篇检查。</li>
 </ul>
 <h4>旧编号对照</h4>
 <p>2026-11-20 起，本文的规则小节从「§数字」改成 DSGN 编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-bz">ARD-BZ</a>）：</p>
@@ -777,7 +785,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>分篇（part）、入口文件</td>
-<td>design 太长时可以拆成几篇。<code>&lt;feature&gt;-design.md</code> 是入口文件，其他叫分篇，文件名是 <code>&lt;feature&gt;-design-&lt;名词&gt;.md</code>，名词说明这篇讲哪个方面（aspect）</td>
+<td>任何类型的文档太长时都可以拆成几篇（ARD-BQ）。<code>&lt;feature&gt;-design.md</code> 是入口文件，其他叫分篇，文件名是 <code>&lt;feature&gt;-design-&lt;名词&gt;.md</code>，名词说明这篇讲哪个方面（aspect）</td>
 </tr>
 <tr>
 <td>decision-history</td>
@@ -798,6 +806,42 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>how-to</td>
 <td>操作手册：需要人去操作结果时才写，可选</td>
+</tr>
+<tr>
+<td>proposal</td>
+<td>研究计划书：研究类题目的需求文档，相当于 PRD</td>
+</tr>
+<tr>
+<td>synthesis</td>
+<td>综合报告：研究类题目的结论和推理过程，相当于 design</td>
+</tr>
+<tr>
+<td>judgment-log</td>
+<td>判断记录：研究类题目的每条判断和预测，相当于 decision-history</td>
+</tr>
+<tr>
+<td>monitoring-plan</td>
+<td>监测计划：预测之后盯什么、哪天行动，相当于 impl-plan</td>
+</tr>
+<tr>
+<td>verification</td>
+<td>验证记录：预测到期后的核对结果，相当于 test-plan</td>
+</tr>
+<tr>
+<td>辅助文件</td>
+<td>被正式文档引用、没有自己 <code>type</code> 的文件；研究类题目用它记证据，叫 evidence 文件</td>
+</tr>
+<tr>
+<td>待确认</td>
+<td>研究类题目里，AI 写下、人还没确认的判断的标记；确认后改成确认的人和日期（ARD-CO）</td>
+</tr>
+<tr>
+<td>来源级别</td>
+<td>evidence 表的一列，写这条证据是原文、转述还是百科（ARD-CO）</td>
+</tr>
+<tr>
+<td>plugin</td>
+<td>一次安装一组 skill 的插件</td>
 </tr>
 <tr>
 <td>Change Log</td>
@@ -890,6 +934,36 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>QUES-</td>
 <td>未决问题清单里的问题</td>
 <td>QUES-A</td>
+</tr>
+<tr>
+<td>RQ-</td>
+<td>proposal 里的研究问题（Research Question）</td>
+<td>RQ-A</td>
+</tr>
+<tr>
+<td>SYN-</td>
+<td>synthesis 里的推理小节</td>
+<td>SYN-B</td>
+</tr>
+<tr>
+<td>KJ-</td>
+<td>judgment-log 里的判断（Key Judgment，关键判断）</td>
+<td>KJ-C</td>
+</tr>
+<tr>
+<td>MON-</td>
+<td>monitoring-plan 里的监测项</td>
+<td>MON-A</td>
+</tr>
+<tr>
+<td>VER-</td>
+<td>verification 里的验证记录</td>
+<td>VER-A</td>
+</tr>
+<tr>
+<td>EV-</td>
+<td>evidence 文件里的证据条目</td>
+<td>EV-AB</td>
 </tr>
 </tbody></table>
 <p>编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 DSGN-B」。</p>
@@ -1268,6 +1342,22 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-11-24</td>
 <td>第 23 轮审查后：术语表加「对照运行」</td>
 </tr>
+<tr>
+<td>2026-11-25</td>
+<td>第 25 轮审查后：术语表「分篇」改为任何类型都能拆</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 sub-feature research-standard（ARD-CM）</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>术语表加「待确认」「来源级别」（ARD-CO）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2>Spec-Driven Development — Skill 契约</h2>
@@ -1289,20 +1379,20 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>新建或修改 spec 文档</td>
 <td>用户的意图；三份标准文件</td>
 <td>改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（<a href="decision-history/spec-driven-development-decision-history.html#ard-cf">ARD-CF</a>）</td>
-<td>动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 DSGN-A；新建文件不算，挪出内容算修改，<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）；悄悄改动上游文档</td>
+<td>没有先启动 wayfinder、建或读地图就动笔（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 DSGN-A；新建文件不算，挪出内容算修改，<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）；悄悄改动上游文档</td>
 </tr>
 <tr>
 <td>spec-review</td>
 <td>提交前；或者有人要求审查设计</td>
 <td>要审的文档目录或改动；三份标准文件，加三份审查参考（<a href="decision-history/spec-driven-development-decision-history.html#ard-ci">ARD-CI</a>）</td>
-<td>一张问题表，每个问题有严重度和修改建议；一次只问用户一个问题</td>
+<td>一张问题表，每个问题有严重度和修改建议，写成 <code>raw/review/</code> 下的一份报告（文档通过时也写）；一次只问用户一个问题</td>
 <td>直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题</td>
 </tr>
 <tr>
 <td>wayfinder</td>
-<td>Map 阶段规划；重新开始时；提交前</td>
+<td>每个 SDD 任务（再小也用，从 Create 开始）；Map 阶段规划；重新开始时；提交前</td>
 <td>用户的目标；本 feature 的地图目录</td>
-<td>更新后的地图、进度回顾、「跑不跑 spec-review」的记录</td>
+<td>更新后的地图、进度回顾、提交说明里的 <code>Spec-Review:</code> 一行（ARD-CQ）</td>
 <td>design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库</td>
 </tr>
 <tr>
@@ -1335,6 +1425,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td><code>skills/spec-organize/tests/mock-mcp/</code></td>
 </tr>
 <tr>
+<td>研究类题目的文档（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）</td>
+<td>spec-write 按研究类的名字写；spec-review 查格式、一致和依据，不判断结论对不对</td>
+</tr>
+<tr>
 <td>四个例子（PRD-Q）</td>
 <td>写进 spec-write、spec-review 的 <code>SKILL.md</code> 正文，由 TST-S 检查；wayfinder 不需要</td>
 </tr>
@@ -1359,6 +1453,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <li>TST-Q：mock MCP 调用打印出记录，并且没有真实副作用。</li>
 <li>TST-V：每篇文档本科生读得懂。</li>
 <li>TST-AA：wayfinder 的 <code>SKILL.md</code> 写明进度规则。</li>
+<li>TST-AE：缺地图、或者提交说明里缺 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
 <li>暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（PRD-C）、不同模型之间的偏差（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
 <h3>Out of Scope</h3>
@@ -1449,6 +1544,26 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-11-24</td>
 <td>第 19 轮审查后：Testing Decisions 加 TST-AA</td>
 </tr>
+<tr>
+<td>2026-11-25</td>
+<td>第 25 轮审查后：wayfinder 每个 SDD 任务都用</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>能力表加一行：研究类题目的文档（ARD-CM）</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>研究类题目一行加上 ARD-CO</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 TST-AE（ARD-CQ）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：spec-review 的产出写明报告文件，供提交说明的 <code>Spec-Review:</code> 一行引用</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/design/spec-driven-development-design.md</code> · <code>docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -1482,7 +1597,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> <code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code> 是可执行的规则摘要；完整规则仍在 document-standard design 和 reader design（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。</p>
 <p><strong>步骤：</strong> 每次 DSGN 规则改动，同一批修改摘要。</p>
 <p><strong>依赖：</strong> IMPL-A。<strong>挡住：</strong> IMPL-B、IMPL-F、IMPL-M、IMPL-N、IMPL-R。</p>
-<p><strong>Verify:</strong> 摘要里的每条 MUST 都能在 document-standard design 里找到出处；没有和 design 矛盾的说法。</p>
+<p><strong>Verify:</strong> 摘要里的每条 MUST 都能在 document-standard design 里找到出处；<code>must_registry.yaml</code> 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。</p>
 <h3 id="IMPL-D">IMPL-D — 测试骨架和 iPhone gold 的输入</h3>
 <p><strong>目标：</strong> 按 test-plan 在 <code>skills/spec-organize/tests/</code> 下建好测试骨架。</p>
 <p><strong>要产出的文件：</strong></p>
@@ -1526,7 +1641,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h3 id="IMPL-K">IMPL-K — 反例、正例和审查案例</h3>
 <p><strong>目标：</strong> 每个检查至少一个反例和一个正例；spec-review 的 16 个审查案例（11 个机械，5 个语义）。现状：机械案例和一个干净案例已写好；5 个语义案例还没写，要等执行器。</p>
 <p><strong>依赖：</strong> IMPL-D；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> IMPL-I。</p>
-<p><strong>Verify:</strong> TST-B 全部通过；TST-H 和 TST-I 需要的文件都在。</p>
+<p><strong>Verify:</strong> TST-B 全部通过；TST-H 的机械案例文件都在。TST-I 要的 <code>expected_fix</code> 随语义案例（IMPL-Y）一起补。</p>
 <h3 id="IMPL-L">IMPL-L — 评测报告脚本</h3>
 <p><strong>目标：</strong> <code>tools/render_eval_report.py</code> 生成一个 HTML 报告，包含分数 1、分数 2 和这次运行的信息。</p>
 <p><strong>依赖：</strong> IMPL-D。<strong>挡住：</strong> IMPL-E 的报告部分。</p>
@@ -1644,10 +1759,57 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-D。<strong>挡住：</strong> 无。</p>
 <p>评测不用这个 mock，所以它不挡住评测。</p>
 <p><strong>Verify:</strong> TST-Q 通过。</p>
+<h3 id="IMPL-AC">IMPL-AC — 检查脚本和 skill 支持研究类文档</h3>
+<p><strong>目标：</strong> 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：已完成（2026-11-26）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> parent test-plan 的 TST-AB 通过；软件文档的检查结果和改之前一样。</p>
+<h3 id="IMPL-AD">IMPL-AD — 检查脚本和 skill 支持 ARD-CO 的六条补充规则</h3>
+<p><strong>目标：</strong> 检查脚本查「确认」一行、预测的两行、「来源级别」一列和划掉的证据；SPEC-STANDARD.md、spec-write、spec-review 写上新规则。现状：已完成（2026-11-27）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> parent test-plan 的 TST-AD 通过。</p>
+<h3 id="IMPL-AE">IMPL-AE — 网站在证据页列出引用每条证据的判断</h3>
+<p><strong>目标：</strong> 建站脚本读每条 <code>KJ-*</code> 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。现状：还没做。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 <code>KJ-*</code>。</p>
+<h3 id="IMPL-AF">IMPL-AF — 检查脚本和建站脚本随 skill 安装</h3>
+<p><strong>目标：</strong> 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。现状：还没做。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站。</p>
+<h3 id="IMPL-AG">IMPL-AG — 提交前的两条规则由 git 钩子检查</h3>
+<p><strong>目标：</strong> 按 ARD-CQ，<code>tools/check_commit_gates.py</code> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。现状：已完成（2026-12-05）。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> parent test-plan 的 TST-AE 通过。</p>
+<h3 id="IMPL-AH">IMPL-AH — skill 补两个缺口，删掉重复的文字</h3>
+<p><strong>目标：</strong> spec-write 动笔前先启动 wayfinder；spec-write 和 wayfinder 写上 PRD 的五项（pipeline design 的 PIPE-E-B）。删掉六份 skill 文件里重复、或者没有程序读的文字，净减约 130 行。现状：已完成（2026-12-05）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<code>tools/check_skills.py</code> 通过；<code>run_mechanical.sh</code> 除 <code>test_judge_freshness</code>（DeepSeek 复核过期）一项外通过。</p>
+<h3 id="IMPL-AI">IMPL-AI — 检查脚本认真实文档的写法</h3>
+<p><strong>目标：</strong> 未决问题清单和 Decision Log 的三个检查，原来在真实文档上从不报错：<code>open_questions.py</code>、<code>counts.py</code> 只认带 <code>role: open-questions</code> 的文件，<code>decision_log.py</code> 只查表头。现在未决问题检查读 <code>## Open Questions</code> 下的五列表格（编号、五格、是否阻塞）；Decision Log 和 Judgment Log 多查两条：新的在上，每条没划掉的记录在附录里有一节。附录那一节写得好不好，仍由 spec-review 判断。现状：已完成（2026-12-05）；<code>resolved_refs.py</code> 同样不报错，是 IMPL-AJ。</p>
+<p><strong>还查不到的：</strong> <code>counts.py</code> 现在会数表格的行，但只比对英文的「all N questions」；真实文档没有这句话，所以它仍然不会报。</p>
+<p><strong>标准没写明、脚本这样处理的两点：</strong> 表格必须正好五列；「是否阻塞」以 yes、no、是、否开头，后面可以写原因。每格都不能空。要不要写进标准，等人决定。</p>
+<p><strong>Decision Log 的行：</strong> 编号不是纯编号（带链接、加粗）或 Date 一格没有日期的行会报，因为顺序和附录在这种行上查不了。代码块里的例子不算。</p>
+<p><strong>登记表：</strong> 附录检查只看有没有 <code>### 编号</code> 一节，报在 <code>decision_log</code> 名下。「每条都有一节说明」仍标为由 spec-review 判断：理由写得好不好，脚本不看。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> TST-B 的正例和反例通过；本仓库真实文档的检查结果和改之前相同。</p>
+<p><strong>带出来的结果：</strong> 2026-11-06 生成的 gold 运行结果（不进 git）过不了新检查：没有逐条附录，有的日期写「未提供」。TST-E 要重新生成 gold 才能通过；提交进仓库的范例通过。</p>
+<h3 id="IMPL-AJ">IMPL-AJ — resolved_refs 认表格写法</h3>
+<p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。现状：还没做。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> TST-B 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。</p>
+<h3 id="IMPL-AK">IMPL-AK — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）</h3>
+<p><strong>目标：</strong> 现状：已完成（2026-12-05）。四处都是 spec 已有规则、skill 没写到：</p>
+<ul>
+<li>spec-organize 的 Lint 不再把研究类的五种目录当成放错并挪走；研究类的文件名也不再改；Sync 只报告、不直接改（直接修格式只归 Lint，ARD-BV）；Lint 写上改动上限（ARD-CE）。</li>
+<li>研究类两条规则进了 skill：证据只记事实；验证结果由人确认（research-standard 的 DSGN-F、DSGN-G）。spec-review 的研究类清单加了「证据里写了判断」一项；「验证结果有没有人确认」没加，因为 spec 还没规定确认怎么写。</li>
+<li>spec-ingest 和 wayfinder 写明研究类题目用研究类的五种文档（ARD-CM）。</li>
+<li>wayfinder 写上四个阶段各是什么意思，并补上进入 Downstream 前的另外两个条件（PIPE-E-C；design 和 decision-history 都已存在，ARD-Z），都带上研究类的对应文档。</li>
+</ul>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<code>tools/check_skills.py</code> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
 <h3>Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X（互不依赖，可以同时做）</li>
+<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK（互不依赖，可以同时做）</li>
 <li>IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
@@ -1773,6 +1935,42 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-11-24</td>
 <td>第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td>第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM）</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>IMPL-AC 已完成，Verify 改为 TST-AB</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 IMPL-AD（已完成）、IMPL-AE、IMPL-AF（都还没做）：ARD-CO 的检查和 skill、证据页的反查表、脚本随 skill 安装（ARD-CP）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 IMPL-AG、IMPL-AH（都已完成）：git 钩子检查提交前的两条规则（ARD-CQ）；skill 补缺口、删重复</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：IMPL-AH 的数字和 Verify 改成实际情况；IMPL-AF 加上钩子脚本</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 IMPL-AI（已完成）：未决问题和 Decision Log 的检查改成认真实文档的写法</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处</td>
 </tr>
 </tbody></table>
 </div>
@@ -1949,7 +2147,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-A">TST-A — 生成 MUST 清单</h4>
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）。</p>
 <h4 id="TST-B">TST-B — 检查脚本的反例和正例</h4>
-<p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。</p>
+<p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。</p>
 <h4 id="TST-C">TST-C — 生成 gold（跑 3 次）</h4>
 <p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>deepseek-flash</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
 <h4 id="TST-D">TST-D — 提炼 gold</h4>
@@ -1961,9 +2159,9 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-G">TST-G — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果。</p>
 <h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。<strong>通过条件：</strong> 埋进去的每个问题都被找出，并引用对应的检查名（check id，经 <code>must_registry.yaml</code> 对应到 MUST 编号；和 <code>expected.yaml</code> 里写的一样）；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 比对编号集合。</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例引用 MUST 或 DSGN 编号，或案例自己的 <code>finding_id</code>；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 比对编号集合。</p>
 <h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
-<p><strong>目标：</strong> 修改建议是对的。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
+<p><strong>目标：</strong> 修改建议是对的（现状：Unverified。现有机械案例没有 <code>expected_fix</code>，要等 IMPL-Y 的语义案例）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <h4 id="TST-J">TST-J — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research]</code>、<code>[grill-with-docs]</code>、两个都加；wayfinder 是交付物，每种配置都带（ARD-CH）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 TST-E。</p>
 <h4 id="TST-K">TST-K — 评测报告</h4>
@@ -2012,14 +2210,22 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-Z">TST-Z — 每页都能从首页点到</h4>
 <p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
 <h4 id="TST-AA">TST-AA — wayfinder 执行进度规则</h4>
-<p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并记下拒绝、有阻塞问题时不进入 Downstream（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
+<p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
+<h4 id="TST-AC">TST-AC — 页面上的 build 号</h4>
+<p><strong>目标：</strong> 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（<a href="decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
+<h4 id="TST-AD">TST-AD — 研究类文档的六条补充规则</h4>
+<p><strong>目标：</strong> 检查脚本能查出：判断缺「确认」一行、还有 <code>待确认</code> 却标了 <code>final</code>、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（<a href="decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）。 合格样例是 <code>fixtures/pos/research-feature</code>。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
+<h4 id="TST-AE">TST-AE — git 钩子检查地图和审查记录</h4>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），缺地图会被拦下，提交说明里缺 <code>Spec-Review:</code> 一行也会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
 <h3>Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -2070,7 +2276,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>spec-review 可以发布</td>
-<td>TST-G 没有差异；TST-H 找出 100%、误报 0；TST-I 不低于上一次；TST-L 5 次里至少 4 次通过</td>
+<td>TST-G 没有差异；TST-H 找出 100%、误报 0；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过</td>
 </tr>
 <tr>
 <td>wayfinder 可以发布</td>
@@ -2124,7 +2330,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>PRD-J</td>
-<td>TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）</td>
+<td>TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺地图、缺审查记录的提交）</td>
 </tr>
 <tr>
 <td>PRD-K</td>
@@ -2386,6 +2592,38 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-11-24</td>
 <td>第 24 轮审查后：TST-H 引用检查名（和 spec-review、expected.yaml 一致）；gold 升版写明改哪两个键、路径不变</td>
 </tr>
+<tr>
+<td>2026-11-25</td>
+<td>第 25 轮审查后：TST-H 机械和语义案例分开引用；TST-I 标 Unverified</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 TST-AB：研究类文档的检查（ARD-CM，IMPL-AC）</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 TST-AC：页面上的 build 号（ARD-CN）</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 TST-AD：研究类文档的六条补充规则（ARD-CO，IMPL-AD）</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>审查后：TST-AD 的目标改成脚本实际查的情况</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 TST-AE：git 钩子检查地图和审查记录（ARD-CQ，IMPL-AG）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：TST-AA 跟上审查记录的新写法和 PRD 五项；TST-AE 写明删除也算</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -2400,7 +2638,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <ul>
 <li><strong>Decision Log</strong> 是一张总表，一行一条决定，最新的在最上面。</li>
 <li><strong>Evidence Appendix</strong> 按同样的顺序，逐条写这条决定的原因、放弃了哪些方案。</li>
-<li>一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。这是整套 spec 里唯一使用删除线的地方（<a href="#ard-bm">ARD-BM</a>）。</li>
+<li>一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。除了研究类题目的 judgment-log 和它目录下的 evidence 文件（<a href="#ard-co">ARD-CO</a>），整套 spec 只有这里使用删除线（<a href="#ard-bm">ARD-BM</a>）。</li>
 </ul>
 <p>术语见 <a href="design/spec-driven-development-design.html#glossary">parent design 附录：术语表</a>。</p>
 <h3>Decision Log</h3>
@@ -2409,6 +2647,36 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-CR</td>
+<td>2026-12-05</td>
+<td>新决定只改旧决定里一两句时，不划掉旧决定：新决定写明改了哪一句，旧决定的附录加一行指向新决定</td>
+</tr>
+<tr>
+<td>ARD-CQ</td>
+<td>2026-12-05</td>
+<td>提交前的两条规则由 git 钩子检查：改了 spec 文档要有地图，提交说明要有 <code>Spec-Review:</code> 一行</td>
+</tr>
+<tr>
+<td>ARD-CP</td>
+<td>2026-11-27</td>
+<td>检查脚本和建站脚本随 skill 安装；别的仓库运行安装目录里的那一份，不再复制</td>
+</tr>
+<tr>
+<td>ARD-CO</td>
+<td>2026-11-27</td>
+<td>研究类文档补六条规则：判断标「确认」、预测固定写到期日和判错条件、证据加「来源级别」、证据出错划掉重记、「支持的判断」可以不写、审查报告不进正文</td>
+</tr>
+<tr>
+<td>ARD-CN</td>
+<td>2026-11-26</td>
+<td>每次生成给人看的页面都升版本号：spec 网站和 reader、spec-to-demo 的页面、发布的 Artifact 页面。HTML 用每个仓库自己的 build 号</td>
+</tr>
+<tr>
+<td>ARD-CM</td>
+<td>2026-11-26</td>
+<td>研究类题目用另一套文档名：proposal、synthesis、judgment-log、monitoring-plan、verification，编号 RQ-、SYN-、KJ-、MON-、VER-；证据写进 evidence 辅助文件</td>
+</tr>
 <tr>
 <td>ARD-CL</td>
 <td>2026-11-24</td>
@@ -2861,6 +3129,55 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3>Evidence Appendix</h3>
+<a id="ard-cr"></a>
+<h4 id="ARD-CR">ARD-CR — 只改一两句时不划掉旧决定</h4>
+<p><strong>原因。</strong> 按 document-standard design 的 DSGN-J，只推翻旧决定的一部分也要整行划掉，并在新决定里重述仍然有效的部分；正文又不能链到划掉的决定。ARD-CM 改 ARD-AE、ARD-CO 改 ARD-BM、ARD-CQ 改 ARD-CH，都只改了一句，或者只加了一个例外。照规则划掉的话，每次都要重述整条旧决定，还要改掉 spec 和 skill 里几十处指向旧决定的链接。这三次用户都选了不划掉，2026-12-05 确认把这个做法写成规则。</p>
+<p><strong>规则。</strong> 新决定只改旧决定里的一两句，或者只给它加一个例外，其余仍然有效时，不划掉旧决定。新决定的附录写明改的是哪一句。旧决定的附录在最后加一行「后来的修改」，写明哪一句已由哪条 ARD 改成什么。旧决定的大部分或者全部不再成立时，仍然整行划掉，并在新决定里重述仍然有效的部分。</p>
+<p><strong>放弃的方案。</strong> 一律整行划掉：改动面太大，三次都没有照做。一律不划掉：旧决定大部分失效时，读者分不清哪些还有效。</p>
+<p>本条改的是 DSGN-J 里「只推翻旧决定的一部分时，也划掉整行」这一句，没有哪条旧决定因此划掉。本条从 ARD-CM 起适用。更早的决定不专门回头清查，改到或者审查到的时候，再补「后来的修改」一行。</p>
+<a id="ard-cq"></a>
+<h4 id="ARD-CQ">ARD-CQ — 提交前的两条规则由 git 钩子检查</h4>
+<p><strong>原因。</strong> 两条规则写进 skill 以后，执行得不稳定。「每个 SDD 任务都建地图」（<a href="#ard-ch">ARD-CH</a>）：到 2026-12-05，本仓库的三个工作目录里都没有地图目录；2026-11-26、27 改 spec 的那个会话自己也说，进度没有记进地图。「提交前询问是否跑 spec-review」（pipeline design 的 PIPE-A-D）：同一个会话的 4 次实质提交里有 2 次没问。那个会话用的是 Claude Fable 5.2，当时两条规则都已经写在 skill 里。只靠文字不能保证每次都做到，所以加上钩子；文字仍然保留，用来说明该做什么。用户 2026-12-05 确认改成钩子。核对记录在 <code>raw/review/2026-12-05-skill-audit/</code>（本地，不提交）。</p>
+<p><strong>规则。</strong> git 钩子是 git 在提交时自动运行的脚本。一次提交里有 <code>docs/features/</code> 下的 spec 文档时（新增、修改、改名、删除都算；<code>raw/</code> 下的不算；只改了开头 <code>version:</code> 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（<code>raw/state/wayfinder/map.md</code>，开头有 <code>phase:</code> 一行）。<code>docs/state/</code> 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 <code>Spec-Review:</code>，后面写审查报告的路径（报告在某个 <code>raw/review/</code> 目录下），或者写 <code>skipped by user</code>。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。</p>
+<p>现状：钩子只在本仓库生效，见 impl-plan 的 IMPL-AG。每个克隆要先运行一次 <code>git config core.hooksPath tools/git-hooks</code>。别的仓库怎么启用，在 IMPL-AF 里定。</p>
+<p>已知的漏洞：钩子只查地图和审查记录在不在，不查内容；<code>git commit --amend</code> 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。</p>
+<p><strong>放弃的方案。</strong> 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 ARD-CH 里「任务再小也建地图」这句，用户没有选。</p>
+<p><strong>不划掉的决定。</strong> ARD-CH 不划掉：wayfinder 仍然负责进度规则，本条只改了「不跑审查」记在哪里，并加了钩子。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
+<a id="ard-cp"></a>
+<h4 id="ARD-CP">ARD-CP — 脚本随 skill 安装，不复制</h4>
+<p><strong>原因。</strong> 作者的另一个仓库 <code>~/project/stock</code>（放英伟达研究，下面叫 stock 仓库）里没有检查脚本，2026-11-26 是用本仓库的脚本去查的。建站脚本（<code>tools/build_sdd_site.py</code>，把 markdown 生成 spec 网站）是复制过去再手工改的，两份已经不一样。用户 2026-11-27 确认改掉这种做法。</p>
+<p><strong>规则。</strong> 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置由 IMPL-AF 定），对着自己的 <code>docs/</code> 检查和生成，不把脚本复制进自己的仓库。</p>
+<p>现状：还没做，见 impl-plan 的 IMPL-AF。parent design 的 DSGN-D 仍然写着脚本在 <code>tools/</code>，等 IMPL-AF 做完时一起改。做完之前，别的仓库可以用本仓库的 <code>tools/run_spec_checks.py</code> 加上自己的目录来检查。</p>
+<p><strong>放弃的方案。</strong> 每个仓库各放一份脚本：改一处要同步很多处，而且已经出现了不一致。</p>
+<a id="ard-co"></a>
+<h4 id="ARD-CO">ARD-CO — 研究类文档的六条补充规则</h4>
+<p><strong>原因。</strong> 2026-11-26 把 stock 仓库的英伟达研究改成研究类文档、再做反方质疑时，碰到六处标准没有规定的地方，当时只能临时处理。用户 2026-11-27 逐条确认了下面的做法。</p>
+<p><strong>规则。</strong> 细则写在 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a> 的 DSGN-D、DSGN-F、DSGN-G、DSGN-H。</p>
+<ol>
+<li>每条判断写「确认」：人确认过的写确认的人和日期，没确认的写「待确认」。还有待确认的判断时，judgment-log 和 synthesis 的 <code>state</code> 不能写 <code>final</code>（定稿）。research-standard design 的 DSGN-C 原来沿用 parent design 的 DSGN-B（先问人再记），现在改成这一条。</li>
+<li>预测固定写「到期日」和「什么结果算错」两行，每条预测有一条监测项指向它。</li>
+<li>evidence 表加「来源级别」一列，只写原文、转述、百科三种。</li>
+<li>证据和原文不一致时，划掉旧的一行并写明被哪条取代，再加新的一行。ARD-BM 说删除线只用在 decision-history；对研究类题目，judgment-log 和它目录下的 evidence 文件也可以用。</li>
+<li>哪条判断用了哪条证据，以判断的「依据」为准；evidence 表的「支持的判断」一列可以不写。</li>
+<li>devil&#x27;s advocate 挑战结论的报告和其他审查内容的报告放 <code>raw/review/</code>；采纳的内容直接写进判断，正文不写带日期的批注。</li>
+</ol>
+<p><strong>放弃的方案。</strong> 把没确认的判断全放在不提交的 <code>raw/</code> 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。</p>
+<p><strong>不划掉的决定。</strong> ARD-BM 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。用户 2026-12-05 确认，依据是 <a href="#ard-cr">ARD-CR</a>。</p>
+<a id="ard-cn"></a>
+<h4 id="ARD-CN">ARD-CN — 每次生成页面都升版本号</h4>
+<p><strong>原因。</strong> ARD-CK 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
+<p><strong>规则。</strong> 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 <code>docs/book/html/build-version.txt</code>，和 skill 的版本号分开。</p>
+<p>spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。</p>
+<p><strong>放弃的方案。</strong> 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。</p>
+<a id="ard-cm"></a>
+<h4 id="ARD-CM">ARD-CM — 研究类题目用另一套文档名和编号</h4>
+<p><strong>原因。</strong> 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。</p>
+<p><strong>规则。</strong> 分工大体不变，名字和编号换成 proposal（RQ-）、synthesis（SYN-）、judgment-log（KJ-）、monitoring-plan（MON-）、verification（VER-）。由 <code>type</code> 判断用哪一套。</p>
+<p>证据写进 judgment-log 目录下的 evidence 辅助文件（EV-），只写摘要、网址、抓取日期，不放整篇原文；<code>raw/</code> 仍不提交。</p>
+<p>一条预测只写在一条 KJ 里；MON 写触发条件，VER 写验证结果，都链到那条 KJ。synthesis 有一小节写本研究的方法。</p>
+<p>做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature <a href="features/research-standard/design/research-standard-design.html">research-standard</a> 的 design 里。</p>
+<p><strong>不划掉的决定。</strong> ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。</p>
+<p><strong>放弃的方案。</strong> 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。</p>
 <a id="ard-cl"></a>
 <h4 id="ARD-CL">ARD-CL — 划掉的内容保留，压缩时先压它</h4>
 <p><strong>原因。</strong> 划掉的 ARD 行说明一条规则为什么变了，删掉就查不到来龙去脉。ARD-BE 划掉后剩下的两句也一样保留。</p>
@@ -2897,6 +3214,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>重述。</strong> 本条推翻 ARD-BX「交付物只有两个」，以及 ARD-BT、ARD-BU「进度记在 CLAUDE.local.md」的部分，三条因此划掉。</p>
 <p>仍有效的部分：spec-write、spec-review 读三份标准文件，标准文件不算交付物；Map 以访谈为主；非软件难题留在本 PRD；人在 Map 确认名字后才建 feature 目录；spec-organize 和 spec-pipeline 不是交付物。</p>
 <p><strong>放弃的方案。</strong> 交给 spec-write：正文变重，名字没定时的冲突还要另想办法。先标 Unverified：规则一直没人执行。改写 wayfinder 会和上游 mattpocock/skills 分叉，接受这个代价。</p>
+<p><strong>后来的修改。</strong> 「用户说不跑就记进地图」一句已由 <a href="#ard-cq">ARD-CQ</a> 改为：写进提交说明的 <code>Spec-Review:</code> 一行。</p>
 <a id="ard-cg"></a>
 <h4 id="ARD-CG">ARD-CG — CLAUDE 层写在哪个文件</h4>
 <p><strong>原因。</strong> DSGN-C 要求规范也写进 CLAUDE 层，但本仓库没有 <code>CLAUDE.md</code>，只有不提交的 <code>CLAUDE.local.md</code>。</p>
@@ -3050,6 +3368,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>原因。</strong> 2026-11-18 在 document-standard 的 DSGN-F 加了一条「改正文时不删旧句，划掉后在旁边写新句」。几轮下来，test-plan 的资产表一个格子里有三处删除线，读者分不清哪句是现行规则。这条规则还和 ARD-AS（删除线只留给 decision-history）直接矛盾。</p>
 <p><strong>规则。</strong> 正文只写现行规则。推翻旧说法时，在新句后面链到对应的 ARD。旧版本可以从 git 历史和 decision-history 里找到。错别字直接改。本决定重申 ARD-AS，撤销 2026-11-18 那条规则。</p>
 <p><strong>放弃的方案。</strong> 保留正文删除线：历史已经有 decision-history 和 git 两处记录，正文再记一次是重复，而且越积越难读。</p>
+<p><strong>后来的修改。</strong> 研究类题目的 judgment-log 和它目录下的 evidence 文件也可以用删除线（<a href="#ard-co">ARD-CO</a>）。</p>
 <a id="ard-bl"></a>
 <h4 id="ARD-BL">ARD-BL — 打分用的 gold 是 iPhone 案例</h4>
 <p><strong>原因。</strong> 评测的做法是：给 skill 同一份需求和背景资料，看它写出的 spec 和 gold 有多接近。ARD-BJ 把这套 SDD spec 定为 gold，但它没有对应的「输入需求」，skill 无从生成它，所以没法打分。如果拿 skill 去审 gold 本身，又成了自己考自己：改 gold 就能提高分数。</p>
@@ -3139,6 +3458,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <a id="ard-aj"></a><a id="ard-aj--entry-skills-are-spec-write-and-spec-review"></a>
 <h4 id="ARD-AJ">ARD-AJ — 入口 skill 是 spec-write 和 spec-review</h4>
 <p>使用者从 spec-write 和 spec-review 进入。路径、权限、写什么、证据这些规则写在 <code>skills/spec-organize/SPEC-STANDARD.md</code>；文字、格式、表格这些表达规则写在 <code>skills/spec-html-standard/SPEC-PRESENTATION.md</code>。spec-organize 和 spec-pipeline 不再是入口。推翻 ARD-AB。原因：四个 skill 让使用者不知道该从哪个开始；写和审两个动作已经覆盖全部场景。</p>
+<p><strong>后来的修改。</strong> 标准文件现在是三份：加了讲 HTML 页面的 <code>SPEC-HTML-STANDARD.md</code>（见 <a href="#ard-ch">ARD-CH</a> 的重述）。</p>
 <a id="ard-ai"></a>
 <h4 id="ARD-AI">ARD-AI — 那一次合并是授权的大改</h4>
 <p>人明确授权了一次性合并 SDD 的 spec 文档。那一批允许超过 10 行或 200 字符的改动，之后恢复上限。</p>
@@ -3154,6 +3474,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <a id="ard-ae"></a>
 <h4 id="ARD-AE">ARD-AE — 非软件问题的对应关系、归属和证据</h4>
 <p>非软件问题也用同样五篇文档：调研笔记放 <code>raw/research/</code>，决定放 decision-history，方案和执行步骤放 design 和 impl-plan，验证放 test-plan。每个有子问题的 design 都有一张子问题归属表，每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。每个结论都有来源；查不到的写 <code>UNKNOWN</code>。测不了的项写成 <code>Unverified: &lt;原因&gt;（&lt;什么条件下能测&gt;）</code>。</p>
+<p><strong>后来的修改。</strong> 对研究类题目，决定和调研改记在 judgment-log 和 evidence 文件里（<a href="#ard-cm">ARD-CM</a>）。</p>
 <a id="ard-ad"></a><a id="ard-ad--eval-uses-deepseek-flash-with-3-independent-runs"></a>
 <h4 id="ARD-AD">ARD-AD — 评测用 deepseek-flash 跑 3 次</h4>
 <p>目前只有 DeepSeek 的 API 可用，所以生成 gold 和判分都用 <code>deepseek-flash</code> 独立跑 3 次。不同模型之间的偏差暂时测不了，标为 Unverified。gold 由四部分组成：案例、版本、范例、标注。跑分结果 <code>runs/</code> 和报告 <code>reports/</code> 不提交。四个非软件例子（盖 shed、北京旅游、数学题、股票）写进 skill 正文作说明，不在本仓库建 gold。推翻 ARD-V 里建 gold 的部分。</p>
@@ -3423,6 +3744,46 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2026-11-24</td>
 <td>第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外</td>
 </tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 ARD-CM：研究类题目的文档名、编号和证据文件</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 ARD-CN：每次生成页面都升版本号</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 ARD-CO：研究类文档的六条补充规则</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 ARD-CQ：提交前的两条规则由 git 钩子检查</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：ARD-CQ 的原因只写核对到的事实；规则写明删除也算、地图和报告的要求、谁能绕过；补上已知的漏洞</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/decision-history/spec-driven-development-decision-history.md</code></p>
@@ -3475,11 +3836,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li><strong>PIPE-A-A</strong>：任何「写或改 spec」的任务，都从 spec-write 开始，先按 <code>SPEC-STANDARD.md</code> 判断要新建哪篇、还是改哪几篇（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
 <li><strong>PIPE-A-B</strong>：路径和格式按文档标准检查。检查由检查脚本 <code>run_spec_checks.py</code> 或 spec-organize 的 Lint 模式执行。</li>
 <li><strong>PIPE-A-C</strong>：文档内容的增删改由 spec-write 做。格式类 MUST 的问题（例如标题写法、frontmatter 字段）可以由 spec-organize 的 Lint 模式直接修。两者都遵守 parent design 的 DSGN-A（每次改动的大小上限）（<a href="decision-history/spec-driven-development-decision-history.html#ard-bv">ARD-BV</a>）。</li>
-<li><strong>PIPE-A-D</strong>：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就把这个选择记下来，不能悄悄跳过（MUST）。</li>
+<li><strong>PIPE-A-D</strong>：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 <code>Spec-Review: skipped by user</code>，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>）。</li>
 <li><strong>PIPE-A-E</strong>：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。</li>
 <li><strong>PIPE-A-F</strong>：维护和读取 PIPE-H 定义的进度记录；按 PIPE-G 的表推荐 skill。</li>
 </ul>
-<p>PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH）。</p>
+<p>PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交要有地图，提交说明要有 <code>Spec-Review:</code> 一行。只改了文档开头 <code>version:</code> 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过（ARD-CQ）。</p>
 <h4 id="pipeline-PIPE-B">PIPE-B — 四个阶段总览</h4>
 <table><thead><tr>
 <th>阶段</th>
@@ -3550,7 +3911,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <p>PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream：</p>
 <ul>
 <li><strong>PIPE-E-A</strong>：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。</li>
-<li><strong>PIPE-E-B</strong>：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。design 和 decision-history 两篇都已存在（<a href="decision-history/spec-driven-development-decision-history.html#ard-z">ARD-Z</a>）。</li>
+<li><strong>PIPE-E-B</strong>：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（<a href="decision-history/spec-driven-development-decision-history.html#ard-z">ARD-Z</a>）。</li>
 <li><strong>PIPE-E-C</strong>：design 列出了它依赖的决定和还没定的事项，并写清了实现需要的接口和边界。实现任务的细节留到 Downstream 再定。</li>
 </ul>
 <h4 id="pipeline-PIPE-F">PIPE-F — Downstream（下游）</h4>
@@ -3600,7 +3961,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>任何阶段</td>
 <td>提交前</td>
 <td>spec-review</td>
-<td>询问（PIPE-A-D）</td>
+<td>询问，结果写进提交说明（PIPE-A-D）</td>
 </tr>
 <tr>
 <td>Downstream</td>
@@ -3658,7 +4019,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 </tbody></table>
 <h4 id="pipeline-PIPE-K">PIPE-K — 非软件问题对应到五篇文档</h4>
-<p>依据 PRD-K、PRD-Q：非软件的难题也用同样五篇文档，不新增文档类型。</p>
+<p>依据 PRD-K、PRD-Q：非软件的难题也用同样五篇文档。研究类题目分工相同，但用另一套名字和编号，见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。下表只适用于不属于研究类的非软件题目。</p>
 <table><thead><tr>
 <th>内容</th>
 <th>放在哪</th>
@@ -3705,7 +4066,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <h3>Testing Decisions</h3>
 <p>测试见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。本篇至少要覆盖：</p>
 <ul>
-<li><strong>阶段编排</strong>：入口、进度回顾、提交前询问、进度记录的切换。wayfinder 写没写这些规则由 parent test-plan 的 TST-AA 静态检查；执行效果仍标为 Unverified（PRD-I）。</li>
+<li><strong>阶段编排</strong>：入口、进度回顾、提交前询问、进度记录的切换。wayfinder 写没写这些规则由 parent test-plan 的 TST-AA 静态检查；执行效果仍标为 Unverified（PRD-I）。有没有地图、提交说明里有没有审查记录，由 git 钩子检查（parent test-plan 的 TST-AE）。</li>
 <li><strong>PRD</strong>：五项都写了，或注明 not apply。</li>
 <li><strong>decision-history</strong>：方向性的决定都有 ARD 编号；推翻旧决定用删除线加链接（document-standard 的 DSGN-J）。</li>
 <li><strong>design</strong>：写明依赖的决定，未决事项都在问题清单里。</li>
@@ -3753,6 +4114,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <ul>
 <li>访谈又贵又慢，小改动也要走一遍。</li>
 <li>Map 阶段的产出没法用脚本检查，只能靠人确认。</li>
+<li>git 钩子只查地图和审查记录在不在，不查内容；<code>git commit --amend</code> 不带新改动时不会再查（ARD-CQ）。</li>
 </ul>
 <h3>Risks and Mitigations</h3>
 <table><thead><tr>
@@ -3907,6 +4269,18 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-11-24</td>
 <td>第 19 轮审查后：阶段编排写明 TST-AA 静态检查规则，执行效果 Unverified</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>PIPE-K：研究类题目用另一套名字和编号（ARD-CM）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>PIPE-A-D：不跑审查记在提交说明的 <code>Spec-Review:</code> 一行；地图和这一行由 git 钩子检查（ARD-CQ）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>审查后：写明谁能绕过钩子；PIPE-E-B 由 wayfinder 检查；Drawbacks 加钩子的局限</td>
 </tr>
 </tbody></table>
 </div>
@@ -4085,7 +4459,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li>同级的另一个 sub-feature：<code>.../pipeline/design/pipeline-design.md</code></li>
 </ul>
 <p><strong>文件名规则（MUST）。</strong> 提交的文档必须放在对应类型的目录里，文件名以 <code>&lt;f&gt;-&lt;type&gt;</code> 开头。有两种例外：<code>raw/</code> 下的文件；被某篇文档引用的辅助文件，它放在 <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;来源名&gt;.md</code>，行数上限和它所在的类型相同。不允许单独建一个 <code>reference/</code> 类型；外部资料放在辅助文件里，或者放进 <code>raw/</code>。</p>
-<p>六种类型，每种放在哪、叫什么：</p>
+<p>六种类型，每种放在哪、叫什么。研究类题目另有五种类型，见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a>：</p>
 <table><thead><tr>
 <th>类型</th>
 <th>写什么</th>
@@ -4297,7 +4671,7 @@ type: prd | design | impl-plan | test-plan | decision-history | how-to
 state: draft | final
 final_date: YYYY-MM-DD   # state 是 final 时必填
 ---</code></pre>
-<p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。</p>
+<p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 DSGN-B、DSGN-D。</p>
 <p><strong>必需章节（MUST）。</strong> 每种文档必须有下面这些 <code>##</code> 章节。标题用英文原文，不翻译、不编号、不改名、不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
 <table><thead><tr>
 <th>类型</th>
@@ -4420,13 +4794,14 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td><code>QUES-A</code></td>
 </tr>
 </tbody></table>
+<p>研究类题目的前缀见 research-standard design 的 DSGN-E。</p>
 <p><strong>编号永不改（MUST）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。</p>
 <p><strong>迁移时留对照（MUST）。</strong> 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</p>
 <p><strong>凡是要被引用的都要编号（MUST）。</strong> 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（<code>0001</code>），也不能用 <code>PRD-1</code>、<code>FR-3</code>、<code>OQ-1</code>、<code>QUES-1</code>、<code>D1</code> 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 <code>DSGN-N-A</code>，只在本篇内使用。</p>
 <p><strong>编号的范围（MUST）。</strong> 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>，例如 <code>document-standard/DSGN-B</code>，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。</p>
 <p><strong>整体设计的例外。</strong> parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-ac">ARD-AC</a>）。</p>
 <p><strong>检查方法。</strong> <code>ids.py</code> 检查文档里有没有 <code>PRD-1</code> 这类数字编号，有就报错。</p>
-<p><strong>改已有正文（MUST，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，正文的旧版本从 git 历史里找。错别字直接改（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
+<p><strong>改已有正文（MUST，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent ARD-CO）；正文的旧版本从 git 历史里找。错别字直接改（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
 <p>AI 每次改动的大小上限（不超过 10 行，并且不超过 200 字符）不归本篇管，见 parent design 的 DSGN-A。</p>
 <hr>
 <h4 id="document-standard-DSGN-G">DSGN-G — 冲突时以谁为准</h4>
@@ -4499,7 +4874,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>顺序。</strong> 新决定写在 Decision Log 的最上面，越往下越早。</p>
 <p><strong>每条都有一节说明（MUST）。</strong> 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。</p>
 <p><strong>编号。</strong> <code>ARD-</code> 加字母（DSGN-F），分配后不能改。表格里的编号和 <code>### ARD-A — …</code> 小节标题里的编号一致。</p>
-<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。只推翻旧决定的一部分时，也划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。这是整套 spec 里唯一使用删除线的地方（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）。</p>
+<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（<a href="decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。这是整套 spec 里唯一使用删除线的地方（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）；研究类题目的 judgment-log 相当于 decision-history，也这样用；它目录下的 evidence 文件同样可以用（parent ARD-CO）。</p>
 <p><strong>拆分篇。</strong> decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。</p>
 <p><strong>什么时候加一条。</strong> 规则只写在一处：<a href="design/spec-driven-development-design.html#dsgn-b">parent design 的 DSGN-B</a>。另外，改名、撞名这类流程要求记录的事（DSGN-K）也要加一条。</p>
 <hr>
@@ -4891,6 +5266,18 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-11-24</td>
 <td>第 19 轮审查后：DSGN-E 的 impl-plan 规则写明依赖、挡住各一行，没有写「无」</td>
 </tr>
+<tr>
+<td>2026-11-26</td>
+<td>DSGN-B、DSGN-E、DSGN-F、DSGN-J 各加一句，指向 research-standard design（ARD-CM）</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>DSGN-F 的删除线规则加上研究类题目的例外（parent ARD-CO）</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>DSGN-J：只改旧决定一两句时不划掉，旧决定的附录加一行指向新决定（parent ARD-CR）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>
 <h2>Document Standard — 给人读的 HTML 页面（Design）</h2>
@@ -5057,6 +5444,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。</li>
 <li>用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。</li>
 <li>只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。</li>
+<li>每次生成网站或 reader，本仓库的 build 号加 1，并印在每个页面上（MUST，parent ARD-CN）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。</li>
+<li>spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。</li>
 </ul>
 <h5 id="document-standard-DSGN-N-G">DSGN-N-G — 以后的 markdown 转 HTML</h5>
 <p>可以再加一份机械转换的规则，例如分篇 <code>document-standard-design-md-to-html.md</code>，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 DSGN-N-B。本篇和 <code>SPEC-HTML-STANDARD.md</code> 规定的是「要达到什么效果」。</p>
@@ -5249,6 +5638,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-11-24</td>
 <td>第 15 轮审查后：DSGN-N-H 的 html-skip 规则标 MUST</td>
 </tr>
+<tr>
+<td>2026-11-26</td>
+<td>DSGN-N-F 加两条：每次生成页面都升版本号（parent ARD-CN）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 <h2>Document Standard — 给人读的 HTML 页面（PRD）</h2>
@@ -5381,7 +5774,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 12</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{

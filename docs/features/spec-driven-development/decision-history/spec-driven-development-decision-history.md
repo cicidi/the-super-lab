@@ -16,7 +16,7 @@ last_verified: 2026-11-24
 
 - **Decision Log** 是一张总表，一行一条决定，最新的在最上面。
 - **Evidence Appendix** 按同样的顺序，逐条写这条决定的原因、放弃了哪些方案。
-- 一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](#ard-bm)）。
+- 一条决定被新决定推翻时，旧行不删，而是用删除线划掉，后面链到新决定。除了研究类题目的 judgment-log 和它目录下的 evidence 文件（[ARD-CO](#ard-co)），整套 spec 只有这里使用删除线（[ARD-BM](#ard-bm)）。
 
 术语见 [parent design 附录：术语表](../design/spec-driven-development-design.md#glossary)。
 
@@ -24,6 +24,12 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CR | 2026-12-05 | 新决定只改旧决定里一两句时，不划掉旧决定：新决定写明改了哪一句，旧决定的附录加一行指向新决定 |
+| ARD-CQ | 2026-12-05 | 提交前的两条规则由 git 钩子检查：改了 spec 文档要有地图，提交说明要有 `Spec-Review:` 一行 |
+| ARD-CP | 2026-11-27 | 检查脚本和建站脚本随 skill 安装；别的仓库运行安装目录里的那一份，不再复制 |
+| ARD-CO | 2026-11-27 | 研究类文档补六条规则：判断标「确认」、预测固定写到期日和判错条件、证据加「来源级别」、证据出错划掉重记、「支持的判断」可以不写、审查报告不进正文 |
+| ARD-CN | 2026-11-26 | 每次生成给人看的页面都升版本号：spec 网站和 reader、spec-to-demo 的页面、发布的 Artifact 页面。HTML 用每个仓库自己的 build 号 |
+| ARD-CM | 2026-11-26 | 研究类题目用另一套文档名：proposal、synthesis、judgment-log、monitoring-plan、verification，编号 RQ-、SYN-、KJ-、MON-、VER-；证据写进 evidence 辅助文件 |
 | ARD-CL | 2026-11-24 | 划掉的 ARD 行一律保留；某篇超过行数上限要压缩时，先压缩已划掉的内容 |
 | ARD-CK | 2026-11-24 | 每次运行 `build_spec_skills.py` 都把 parent PRD 的 `version` 末位加 1，再印进 `SKILL.md`；`--check` 不升版本 |
 | ARD-CJ | 2026-11-24 | DeepSeek 复核跑 5 次，至少 4 次一致才算定论；Claude 再逐条核对没通过或有分歧的结论，记下同意还是不同意 |
@@ -117,6 +123,95 @@ last_verified: 2026-11-24
 
 ## Evidence Appendix
 
+<a id="ard-cr"></a>
+
+### ARD-CR — 只改一两句时不划掉旧决定
+
+**原因。** 按 document-standard design 的 DSGN-J，只推翻旧决定的一部分也要整行划掉，并在新决定里重述仍然有效的部分；正文又不能链到划掉的决定。ARD-CM 改 ARD-AE、ARD-CO 改 ARD-BM、ARD-CQ 改 ARD-CH，都只改了一句，或者只加了一个例外。照规则划掉的话，每次都要重述整条旧决定，还要改掉 spec 和 skill 里几十处指向旧决定的链接。这三次用户都选了不划掉，2026-12-05 确认把这个做法写成规则。
+
+**规则。** 新决定只改旧决定里的一两句，或者只给它加一个例外，其余仍然有效时，不划掉旧决定。新决定的附录写明改的是哪一句。旧决定的附录在最后加一行「后来的修改」，写明哪一句已由哪条 ARD 改成什么。旧决定的大部分或者全部不再成立时，仍然整行划掉，并在新决定里重述仍然有效的部分。
+
+**放弃的方案。** 一律整行划掉：改动面太大，三次都没有照做。一律不划掉：旧决定大部分失效时，读者分不清哪些还有效。
+
+本条改的是 DSGN-J 里「只推翻旧决定的一部分时，也划掉整行」这一句，没有哪条旧决定因此划掉。本条从 ARD-CM 起适用。更早的决定不专门回头清查，改到或者审查到的时候，再补「后来的修改」一行。
+
+<a id="ard-cq"></a>
+
+### ARD-CQ — 提交前的两条规则由 git 钩子检查
+
+**原因。** 两条规则写进 skill 以后，执行得不稳定。「每个 SDD 任务都建地图」（[ARD-CH](#ard-ch)）：到 2026-12-05，本仓库的三个工作目录里都没有地图目录；2026-11-26、27 改 spec 的那个会话自己也说，进度没有记进地图。「提交前询问是否跑 spec-review」（pipeline design 的 PIPE-A-D）：同一个会话的 4 次实质提交里有 2 次没问。那个会话用的是 Claude Fable 5.2，当时两条规则都已经写在 skill 里。只靠文字不能保证每次都做到，所以加上钩子；文字仍然保留，用来说明该做什么。用户 2026-12-05 确认改成钩子。核对记录在 `raw/review/2026-12-05-skill-audit/`（本地，不提交）。
+
+**规则。** git 钩子是 git 在提交时自动运行的脚本。一次提交里有 `docs/features/` 下的 spec 文档时（新增、修改、改名、删除都算；`raw/` 下的不算；只改了开头 `version:` 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（`raw/state/wayfinder/map.md`，开头有 `phase:` 一行）。`docs/state/` 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 `Spec-Review:`，后面写审查报告的路径（报告在某个 `raw/review/` 目录下），或者写 `skipped by user`。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 `git commit --no-verify` 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。
+
+现状：钩子只在本仓库生效，见 impl-plan 的 IMPL-AG。每个克隆要先运行一次 `git config core.hooksPath tools/git-hooks`。别的仓库怎么启用，在 IMPL-AF 里定。
+
+已知的漏洞：钩子只查地图和审查记录在不在，不查内容；`git commit --amend` 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。
+
+**放弃的方案。** 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 ARD-CH 里「任务再小也建地图」这句，用户没有选。
+
+**不划掉的决定。** ARD-CH 不划掉：wayfinder 仍然负责进度规则，本条只改了「不跑审查」记在哪里，并加了钩子。依据是 [ARD-CR](#ard-cr)。
+
+<a id="ard-cp"></a>
+
+### ARD-CP — 脚本随 skill 安装，不复制
+
+**原因。** 作者的另一个仓库 `~/project/stock`（放英伟达研究，下面叫 stock 仓库）里没有检查脚本，2026-11-26 是用本仓库的脚本去查的。建站脚本（`tools/build_sdd_site.py`，把 markdown 生成 spec 网站）是复制过去再手工改的，两份已经不一样。用户 2026-11-27 确认改掉这种做法。
+
+**规则。** 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置由 IMPL-AF 定），对着自己的 `docs/` 检查和生成，不把脚本复制进自己的仓库。
+
+现状：还没做，见 impl-plan 的 IMPL-AF。parent design 的 DSGN-D 仍然写着脚本在 `tools/`，等 IMPL-AF 做完时一起改。做完之前，别的仓库可以用本仓库的 `tools/run_spec_checks.py` 加上自己的目录来检查。
+
+**放弃的方案。** 每个仓库各放一份脚本：改一处要同步很多处，而且已经出现了不一致。
+
+<a id="ard-co"></a>
+
+### ARD-CO — 研究类文档的六条补充规则
+
+**原因。** 2026-11-26 把 stock 仓库的英伟达研究改成研究类文档、再做反方质疑时，碰到六处标准没有规定的地方，当时只能临时处理。用户 2026-11-27 逐条确认了下面的做法。
+
+**规则。** 细则写在 [research-standard design](../features/research-standard/design/research-standard-design.md) 的 DSGN-D、DSGN-F、DSGN-G、DSGN-H。
+
+1. 每条判断写「确认」：人确认过的写确认的人和日期，没确认的写「待确认」。还有待确认的判断时，judgment-log 和 synthesis 的 `state` 不能写 `final`（定稿）。research-standard design 的 DSGN-C 原来沿用 parent design 的 DSGN-B（先问人再记），现在改成这一条。
+2. 预测固定写「到期日」和「什么结果算错」两行，每条预测有一条监测项指向它。
+3. evidence 表加「来源级别」一列，只写原文、转述、百科三种。
+4. 证据和原文不一致时，划掉旧的一行并写明被哪条取代，再加新的一行。ARD-BM 说删除线只用在 decision-history；对研究类题目，judgment-log 和它目录下的 evidence 文件也可以用。
+5. 哪条判断用了哪条证据，以判断的「依据」为准；evidence 表的「支持的判断」一列可以不写。
+6. devil's advocate 挑战结论的报告和其他审查内容的报告放 `raw/review/`；采纳的内容直接写进判断，正文不写带日期的批注。
+
+**放弃的方案。** 把没确认的判断全放在不提交的 `raw/` 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。
+
+**不划掉的决定。** ARD-BM 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。用户 2026-12-05 确认，依据是 [ARD-CR](#ard-cr)。
+
+<a id="ard-cn"></a>
+
+### ARD-CN — 每次生成页面都升版本号
+
+**原因。** ARD-CK 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。
+
+**规则。** 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 `docs/book/html/build-version.txt`，和 skill 的版本号分开。
+
+spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。
+
+**放弃的方案。** 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。
+
+<a id="ard-cm"></a>
+
+### ARD-CM — 研究类题目用另一套文档名和编号
+
+**原因。** 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。
+
+**规则。** 分工大体不变，名字和编号换成 proposal（RQ-）、synthesis（SYN-）、judgment-log（KJ-）、monitoring-plan（MON-）、verification（VER-）。由 `type` 判断用哪一套。
+
+证据写进 judgment-log 目录下的 evidence 辅助文件（EV-），只写摘要、网址、抓取日期，不放整篇原文；`raw/` 仍不提交。
+
+一条预测只写在一条 KJ 里；MON 写触发条件，VER 写验证结果，都链到那条 KJ。synthesis 有一小节写本研究的方法。
+
+做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature [research-standard](../features/research-standard/design/research-standard-design.md) 的 design 里。
+
+**不划掉的决定。** ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。
+
+**放弃的方案。** 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。
+
 <a id="ard-cl"></a>
 
 ### ARD-CL — 划掉的内容保留，压缩时先压它
@@ -188,6 +283,8 @@ last_verified: 2026-11-24
 仍有效的部分：spec-write、spec-review 读三份标准文件，标准文件不算交付物；Map 以访谈为主；非软件难题留在本 PRD；人在 Map 确认名字后才建 feature 目录；spec-organize 和 spec-pipeline 不是交付物。
 
 **放弃的方案。** 交给 spec-write：正文变重，名字没定时的冲突还要另想办法。先标 Unverified：规则一直没人执行。改写 wayfinder 会和上游 mattpocock/skills 分叉，接受这个代价。
+
+**后来的修改。** 「用户说不跑就记进地图」一句已由 [ARD-CQ](#ard-cq) 改为：写进提交说明的 `Spec-Review:` 一行。
 
 <a id="ard-cg"></a>
 
@@ -414,6 +511,8 @@ ARD-AX 和 ARD-AY 本来就是「允许」，不是要求，不受影响。其�
 
 **放弃的方案。** 保留正文删除线：历史已经有 decision-history 和 git 两处记录，正文再记一次是重复，而且越积越难读。
 
+**后来的修改。** 研究类题目的 judgment-log 和它目录下的 evidence 文件也可以用删除线（[ARD-CO](#ard-co)）。
+
 <a id="ard-bl"></a>
 
 ### ARD-BL — 打分用的 gold 是 iPhone 案例
@@ -592,6 +691,8 @@ frontmatter 的 `audience` 可以是 `internal` 或 `external`。不写不算错
 
 使用者从 spec-write 和 spec-review 进入。路径、权限、写什么、证据这些规则写在 `skills/spec-organize/SPEC-STANDARD.md`；文字、格式、表格这些表达规则写在 `skills/spec-html-standard/SPEC-PRESENTATION.md`。spec-organize 和 spec-pipeline 不再是入口。推翻 ARD-AB。原因：四个 skill 让使用者不知道该从哪个开始；写和审两个动作已经覆盖全部场景。
 
+**后来的修改。** 标准文件现在是三份：加了讲 HTML 页面的 `SPEC-HTML-STANDARD.md`（见 [ARD-CH](#ard-ch) 的重述）。
+
 <a id="ard-ai"></a>
 
 ### ARD-AI — 那一次合并是授权的大改
@@ -621,6 +722,8 @@ pipeline design 的 PIPE-E-A 到 PIPE-E-C（收敛条件）自动检查。每个
 ### ARD-AE — 非软件问题的对应关系、归属和证据
 
 非软件问题也用同样五篇文档：调研笔记放 `raw/research/`，决定放 decision-history，方案和执行步骤放 design 和 impl-plan，验证放 test-plan。每个有子问题的 design 都有一张子问题归属表，每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。每个结论都有来源；查不到的写 `UNKNOWN`。测不了的项写成 `Unverified: <原因>（<什么条件下能测>）`。
+
+**后来的修改。** 对研究类题目，决定和调研改记在 judgment-log 和 evidence 文件里（[ARD-CM](#ard-cm)）。
 
 <a id="ard-ad"></a><a id="ard-ad--eval-uses-deepseek-flash-with-3-independent-runs"></a>
 
@@ -869,3 +972,13 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-11-24 | 第 10 轮审查后：ARD-CA 补上对 ARD-BE 的重述 |
 | 2026-11-24 | 第 11 轮审查后：ARD-CA 的重述分清 MUST 和 NICE，补上节点和连线上限 |
 | 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
+| 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
+| 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
+| 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |
+| 2026-11-27 | 新增 ARD-CO：研究类文档的六条补充规则 |
+| 2026-11-27 | 新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制 |
+| 2026-11-27 | 审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头 |
+| 2026-12-05 | 新增 ARD-CQ：提交前的两条规则由 git 钩子检查 |
+| 2026-12-05 | 审查后：ARD-CQ 的原因只写核对到的事实；规则写明删除也算、地图和报告的要求、谁能绕过；补上已知的漏洞 |
+| 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
+| 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |

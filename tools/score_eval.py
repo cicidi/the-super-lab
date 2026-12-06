@@ -28,6 +28,7 @@ sys.path.insert(0, str(TESTS))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from checks.book import check_book  # noqa: E402
+from checks.build_version import check_build_version  # noqa: E402
 from checks.collision import check_collision  # noqa: E402
 from checks.figure_tree import check_figure_tree  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
@@ -38,6 +39,7 @@ from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
+from checks.research import check_research_feature  # noqa: E402
 from checks.runners import run_file  # noqa: E402
 from checks.size import check_size  # noqa: E402
 from checks.struck_links import check_struck_links  # noqa: E402
@@ -72,6 +74,7 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
         findings += check_no_commit_tree(features_root)
         findings += check_index_book(ROOT)
         findings += check_book(ROOT)
+        findings += check_build_version(ROOT)
         findings += check_publish_nav(ROOT)
         findings += check_paired_html(ROOT)
         findings += check_test_trace(feature)
@@ -79,6 +82,7 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
         findings += check_registry_provenance(ROOT)
         findings += check_figure_tree(ROOT)
     findings += check_parent_complete(feature)  # skips sub-features (DSGN-E)
+    findings += check_research_feature(feature)  # no-op for a software feature
     for path in md_files(feature):
         if path.resolve() in EXEMPT:
             continue

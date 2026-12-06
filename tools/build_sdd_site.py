@@ -13,15 +13,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import build_version  # noqa: E402
 from build_sdd_reader import SDD, inline_figures, md_to_html  # noqa: E402
 
 FEATURES = ROOT / "docs/features"
 OUT = ROOT / "docs/book/html"
 ASSETS = OUT / "assets"
 
-TYPE_RANK = {"prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5}
-NAV_ORDER = ("prd", "decision-history", "design", "impl-plan", "test-plan", "how-to")
-NAV_NUM = {"prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6"}
+# Research types sit beside the software type they map to (ARD-CM); a feature uses one set.
+TYPE_RANK = {
+    "prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5,
+    "proposal": 0, "synthesis": 1, "monitoring-plan": 2, "verification": 3, "judgment-log": 4,
+}
+NAV_ORDER = (
+    "prd", "proposal", "decision-history", "judgment-log", "design", "synthesis",
+    "impl-plan", "monitoring-plan", "test-plan", "verification", "how-to",
+)
+NAV_NUM = {
+    "prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6",
+    "proposal": "1", "judgment-log": "2", "synthesis": "3", "monitoring-plan": "4", "verification": "5",
+}
 
 
 def _title(path: Path) -> str:
@@ -118,7 +129,7 @@ def _retarget_links(body: str, md_path: Path, page: Path | None = None) -> str:
     return re.sub(r'href="([^"]*)"', repl, body)
 
 
-_ID = r"(?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES)-[A-Z]+(?:-[A-Z]+)*"
+_ID = r"(?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES|RQ|SYN|KJ|MON|VER|EV)-[A-Z]+(?:-[A-Z]+)*"
 _ID_RE = re.compile(rf"\b({_ID})\b")
 
 
@@ -784,7 +795,7 @@ def doc_page(doc: dict) -> str:
     {pager(doc["slug"])}
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · {build_version.label()}</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{asset}"></script>
@@ -836,7 +847,7 @@ def index_page() -> str:
     </section>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code> under <code>docs/features/</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code> under <code>docs/features/</code>. The Markdown is authoritative; this page is a reading view. · {build_version.label()}</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{rel_href("index.html", "assets/app.js")}"></script>
@@ -1297,7 +1308,12 @@ APP_JS = r"""
 def main() -> None:
     import argparse
 
-    argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).").parse_args()
+    parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
+    parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
+    args = parser.parse_args()
+    # Every build adds 1 to the repo's build number, printed on each page (ARD-CN).
+    if not args.no_bump:
+        build_version.bump()
     OUT.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / "styles.css").write_text(SITE_CSS, encoding="utf-8")
@@ -1310,10 +1326,10 @@ def main() -> None:
     for stale in OUT.rglob("*.html"):
         if "pipeline" in stale.relative_to(OUT).parts:
             stale.unlink()
-    print(f"Wrote {OUT} ({len(DOCS) + 1} pages)")
+    print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 
-    build_sdd_reader.main()
+    build_sdd_reader.main(bump=False)  # this run already bumped
 
 
 if __name__ == "__main__":

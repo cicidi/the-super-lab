@@ -25,6 +25,7 @@ Do not describe:
 - private methods
 - temporary variables
 - internal helper functions
+- pseudocode
 - framework-specific implementation
 - internal algorithms that are free to be refactored
 

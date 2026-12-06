@@ -71,6 +71,7 @@ not guess its content. A URL written inside an accepted file is not followed: li
 ## 3. Classify (DSGN-C)
 
 Types and ID prefixes follow `skills/spec-organize/SPEC-STANDARD.md`.
+The table below names the software types. For a research topic use the research type that follows the same rules (its §Research topics, ARD-CM): `proposal` for prd, `synthesis` for design, `judgment-log` for decision-history, `monitoring-plan` for impl-plan, `verification` for test-plan.
 
 | The item is… | Doc type |
 |---|---|

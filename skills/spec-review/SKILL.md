@@ -22,12 +22,12 @@ metadata:
     - check work
     - accept work
     - challenge this
-  spec_bundle_version: "1.0.21"
-  spec_built_at: "2026-11-24"
-  spec_git_sha: "2bbd8a8"
+  spec_bundle_version: "1.0.31"
+  spec_built_at: "2026-12-05"
+  spec_git_sha: "77bad06"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.21` · built 2026-11-24 · git `2bbd8a8`
+> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -67,15 +67,17 @@ Also load `skills/spec-organize/SPEC-STANDARD.md` for **mechanical MUST** checks
 (**ARD-P**: format rules are checked by script, not by judgment): path/filename, frontmatter, letter IDs, decision-log shape, size caps,
 INDEX/dead links, and name collisions (two features, files, or IDs with the same name). `reference/` is not a committed type; `raw/` may exist locally and must not be committed — **suggest fixes only**, never apply edits.
 
-Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough, or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
+Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
 
 **Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix. A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 
-**Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row whose text was partly overturned but is not struck, an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3.
+**Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row most of whose text was overturned but is not struck, an old ARD amended by a later one with no `**后来的修改。**` line in its appendix (ARD-CR; applies to decisions from ARD-CM on), an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3.
 
 **Parent initiative** (`docs/features/<parent>/` root, not `features/<sub>/`):
 missing any of prd, design, decision-history, impl-plan, test-plan → severity **≥3**
 (parent design **DSGN-E**, **TST-N**).
+
+**Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `EV-*` summary that states a judgment instead of a fact; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names; a `KJ-*` with no `- 确认：` line, or a judgment-log or synthesis marked `state: final` while one is `待确认`; a prediction without `- 到期日：` as a full date, without `- 什么结果算错：`, with a failure condition nobody could check objectively on the due date (「偏软」, 「明显加大」) or one dated after the due date, or with no `MON-*` naming it; an evidence table without `来源级别` (`原文`/`转述`/`百科`); a struck `EV-*` that names no replacement or is still cited as basis; body text carrying dated review notes (「2026-11-26 核对：」) instead of the current position; a committed review report (it belongs in `raw/review/`). A research feature root needs proposal, synthesis and judgment-log only.
 
 **Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `skills/SDD-DELIVERABLES.md`.
 
@@ -92,7 +94,7 @@ Illustrations, not gold. Report only. Do not edit the spec.
 - **盖 shed**: a design that skips the permit limit is severity 4. Write the gap under `docs/features/garden-shed/raw/review/`.
 - **北京旅游**: "the hotel is cheap" with no source is severity 3. Ask for a URL, or require `UNKNOWN`.
 - **数学题**: a heading `## 1. 概述` is a mechanical MUST. Suggest the English unnumbered heading. Do not rename it yourself. A proof step that uses "紧集" without explaining it is a readability finding at severity 3.
-- **股票**: a price target with no filing citation is severity 4. The report goes in `raw/review/`, not a committed `docs/work-review/`.
+- **股票**: a research feature. A `KJ-*` price judgment whose appendix cites no `EV-*` and does not say `UNKNOWN` is severity 4. Do not judge whether the judgment is right. The report goes in `raw/review/`, not a committed `docs/work-review/`.
 
 ## Process
 
@@ -127,15 +129,11 @@ Rate every finding on a 5-point scale:
 | 2 — Minor | Nice-to-have, stylistic preference | Skip |
 | 1 — Nitpick | Typo, formatting, wording preference | Skip |
 
-**Only discuss and act on findings rated 3+.** Level 1 and 2 findings are
-noted in the report as "skipped" but are NOT debated or acted upon. This
-prevents bikeshedding and keeps the design from becoming over-complicated.
-
 ### Choose Intensity
 
 Pick the mode without asking: **Full Adversarial Review** when the target is a parent spec or a skill contract, or the user asks for an adversarial review or sign-off; **Quick Scan** otherwise.
 
-Step 0 is the only way to ask. One table row at a time. Do not add a second menu that batches every finding into "quick scan or full review". If every finding is level 2 or below, say the doc passes and stop.
+Step 0 is the only way to ask. One table row at a time. Do not add a second menu that batches every finding into "quick scan or full review". If every finding is level 2 or below, say the doc passes, still write the report, and stop.
 
 ### Quick Scan
 
@@ -293,34 +291,18 @@ Produce `docs/features/<f>/raw/review/YYYY-MM-DD-spec-review-<topic>-report.md` 
 
 ### MUST (block)
 
-- [ ] Review type determined before starting (design or work completion)
-- [ ] All findings in design review rated 1-5
 - [ ] Level 1-2 findings filtered out, not debated
-- [ ] Web search performed for at least one major claim in full adversarial review
-- [ ] Two independent reviewers used in full adversarial mode
-- [ ] Debate capped at 3 rounds per issue
-- [ ] All debate and ruling files written under `raw/review/`, and not committed
-- [ ] Work completion: acceptance.md has all 3 sections (criteria, test plan, regression)
+- [ ] Report always written under `raw/review/`, also when the document passes; the commit's `Spec-Review:` line cites it
 - [ ] Work completion: Reviewer actually executes tests, doesn't just read code
-- [ ] Report always generated (GAPS.md for quick scan, review.md for full, report.md for work)
-- [ ] Spec review covers mechanical MUST, self-consistency, and readability; NICE-rule breaks are listed as skipped
 
 ### NICE (warn)
 
 - [ ] Reviewer citations include specific doc line numbers or URLs
-- [ ] E2E test failures include screenshots
-- [ ] Regression guard items have test commands
-- [ ] Work completion criteria include source document and line number
 
 ## Anti-Patterns
 
 - **Bikeshedding.** Debating level 2 findings. The severity gate exists to prevent this.
-- **No evidence.** Arguments without citations or search results. Reject and re-run.
-- **Reviewer reads code instead of testing.** Code-reading is not verification.
-  Every test scenario must produce a pass/fail from actual execution.
 - **Vague sign-off.** "Looks good" is not acceptance. SIGNED needs file:line and test result.
-- **Judge defers too much.** Only defer when both sides have truly comparable evidence.
-- **Endless debate.** 3 rounds max per issue. After that, judge rules on available evidence.
 
 ## Sources
 

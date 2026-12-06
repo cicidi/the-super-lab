@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="spec-driven-development-design.html" aria-current="page"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li></ul></details></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="spec-driven-development-design.html" aria-current="page"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li></ul></details></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -99,7 +99,8 @@
 ├── spec-driven-development/     本 feature（parent）：PRD、本文、decision-history、impl-plan、test-plan
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
-│       └── document-standard/   sub-feature：文档标准和 reader HTML
+│       ├── document-standard/   sub-feature：文档标准和 reader HTML
+│       └── research-standard/   sub-feature：研究类题目的文档标准
 └── skill-factory/               peer feature：skill 的生产和管理</code></pre>
 <p><strong>peer 还是 sub-feature：</strong> 一项工作如果可以单独写 PRD、单独交付，就放在 <code>docs/features/</code> 下面做 peer feature，不要放进 <code>spec-driven-development/features/</code> 里面。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -131,6 +132,12 @@
 <td>sub-feature</td>
 <td>文档标准和 reader HTML</td>
 <td><a href="../features/document-standard/design/document-standard-design.html">document-standard design</a></td>
+</tr>
+<tr>
+<td>research-standard</td>
+<td>sub-feature</td>
+<td>研究类题目的文档标准</td>
+<td><a href="../features/research-standard/design/research-standard-design.html">research-standard design</a></td>
 </tr>
 </tbody></table></div>
 <h4>子问题归属</h4>
@@ -279,6 +286,7 @@
 <ul>
 <li><strong>parent</strong>（<code>docs/features/spec-driven-development/</code> 这一层，不含 <code>features/</code> 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（<span class="lvl lvl--must">MUST</span>）。</li>
 <li><strong>sub-feature</strong>（<code>features/&lt;sub&gt;/</code>）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。</li>
+<li><strong>研究类 feature</strong>：齐备要求见 <a href="../features/research-standard/design/research-standard-design.html">research-standard design</a> 的 DSGN-I，不按上面的五篇检查。</li>
 </ul>
 <h4>旧编号对照</h4>
 <p>2026-11-20 起，本文的规则小节从「§数字」改成 DSGN 编号（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-bz">ARD-BZ</a>）：</p>
@@ -463,7 +471,7 @@
 </tr>
 <tr>
 <td>分篇（part）、入口文件</td>
-<td>design 太长时可以拆成几篇。<code>&lt;feature&gt;-design.md</code> 是入口文件，其他叫分篇，文件名是 <code>&lt;feature&gt;-design-&lt;名词&gt;.md</code>，名词说明这篇讲哪个方面（aspect）</td>
+<td>任何类型的文档太长时都可以拆成几篇（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BQ">ARD-BQ</a>）。<code>&lt;feature&gt;-design.md</code> 是入口文件，其他叫分篇，文件名是 <code>&lt;feature&gt;-design-&lt;名词&gt;.md</code>，名词说明这篇讲哪个方面（aspect）</td>
 </tr>
 <tr>
 <td>decision-history</td>
@@ -484,6 +492,42 @@
 <tr>
 <td>how-to</td>
 <td>操作手册：需要人去操作结果时才写，可选</td>
+</tr>
+<tr>
+<td>proposal</td>
+<td>研究计划书：研究类题目的需求文档，相当于 PRD</td>
+</tr>
+<tr>
+<td>synthesis</td>
+<td>综合报告：研究类题目的结论和推理过程，相当于 design</td>
+</tr>
+<tr>
+<td>judgment-log</td>
+<td>判断记录：研究类题目的每条判断和预测，相当于 decision-history</td>
+</tr>
+<tr>
+<td>monitoring-plan</td>
+<td>监测计划：预测之后盯什么、哪天行动，相当于 impl-plan</td>
+</tr>
+<tr>
+<td>verification</td>
+<td>验证记录：预测到期后的核对结果，相当于 test-plan</td>
+</tr>
+<tr>
+<td>辅助文件</td>
+<td>被正式文档引用、没有自己 <code>type</code> 的文件；研究类题目用它记证据，叫 evidence 文件</td>
+</tr>
+<tr>
+<td>待确认</td>
+<td>研究类题目里，AI 写下、人还没确认的判断的标记；确认后改成确认的人和日期（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
+</tr>
+<tr>
+<td>来源级别</td>
+<td>evidence 表的一列，写这条证据是原文、转述还是百科（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
+</tr>
+<tr>
+<td>plugin</td>
+<td>一次安装一组 skill 的插件</td>
 </tr>
 <tr>
 <td>Change Log</td>
@@ -576,6 +620,36 @@
 <td>QUES-</td>
 <td>未决问题清单里的问题</td>
 <td><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+</tr>
+<tr>
+<td>RQ-</td>
+<td>proposal 里的研究问题（Research Question）</td>
+<td>RQ-A</td>
+</tr>
+<tr>
+<td>SYN-</td>
+<td>synthesis 里的推理小节</td>
+<td>SYN-B</td>
+</tr>
+<tr>
+<td>KJ-</td>
+<td>judgment-log 里的判断（Key Judgment，关键判断）</td>
+<td>KJ-C</td>
+</tr>
+<tr>
+<td>MON-</td>
+<td>monitoring-plan 里的监测项</td>
+<td>MON-A</td>
+</tr>
+<tr>
+<td>VER-</td>
+<td>verification 里的验证记录</td>
+<td>VER-A</td>
+</tr>
+<tr>
+<td>EV-</td>
+<td>evidence 文件里的证据条目</td>
+<td>EV-AB</td>
 </tr>
 </tbody></table></div>
 <p>编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>」。</p>
@@ -954,13 +1028,29 @@
 <td>2026-11-24</td>
 <td>第 23 轮审查后：术语表加「对照运行」</td>
 </tr>
+<tr>
+<td>2026-11-25</td>
+<td>第 25 轮审查后：术语表「分篇」改为任何类型都能拆</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>新增 sub-feature research-standard（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>审查后：<a class="id-ref" href="#DSGN-E">DSGN-E</a> 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>术语表加「待确认」「来源级别」（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/spec-driven-development-decision-history.html"><span class="label">Previous</span>Spec-Driven Development — Decision History</a><a class="next" href="spec-driven-development-design-skill-contracts.html"><span class="label">Next</span>Spec-Driven Development — Skill 契约</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

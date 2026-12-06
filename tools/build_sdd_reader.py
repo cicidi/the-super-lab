@@ -9,6 +9,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import build_version  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SDD = ROOT / "docs/features/spec-driven-development"
 OUT = ROOT / "docs/book/html/spec-driven-development/spec-driven-development-reader.html"
@@ -144,6 +148,13 @@ def inline_figures(page_html: str, md_path: Path) -> str:
     )
 
 
+def _heading_slug(title: str) -> str:
+    """GitHub's heading anchor: link text kept, markup and punctuation dropped, spaces to hyphens."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+    text = re.sub(r"[^\w\- ]", "", text.lower())
+    return text.replace(" ", "-")
+
+
 def md_to_html(md: str, id_prefix: str = "") -> str:
     md = strip_frontmatter(md)
     lines = md.splitlines()
@@ -153,6 +164,7 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
     code_lang: str = ""
     code_buf: list[str] = []
     list_type: str | None = None
+    seen_slugs: dict[str, int] = {}
 
     def close_list():
         nonlocal list_type
@@ -198,7 +210,13 @@ def md_to_html(md: str, id_prefix: str = "") -> str:
                 r"^((?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES)-[A-Z]+(?:-[A-Z]+)*)\b",
                 title,
             )
-            attr = f' id="{id_prefix}{id_match.group(1)}"' if id_match else ""
+            if id_match:
+                attr = f' id="{id_prefix}{id_match.group(1)}"'
+            else:
+                slug = _heading_slug(title)
+                n = seen_slugs.get(slug, 0)
+                seen_slugs[slug] = n + 1
+                attr = f' id="{id_prefix}{slug}{f"-{n}" if n else ""}"'
             out.append(f"<{tag}{attr}>{inline_md(title)}</{tag}>")
             i += 1
             continue
@@ -490,19 +508,24 @@ def _build_marker() -> str:
             timeout=5,
         )
         if rev.returncode == 0:
-            return f"<!-- SDD reader · source .md · git {rev.stdout.strip()} -->\n"
+            return f"<!-- SDD reader · source .md · git {rev.stdout.strip()} · {build_version.label()} -->\n"
     except (OSError, subprocess.TimeoutExpired):
         pass
-    return "<!-- SDD reader · built by tools/build_sdd_reader.py -->\n"
+    return f"<!-- SDD reader · built by tools/build_sdd_reader.py · {build_version.label()} -->\n"
 
 
 def render() -> str:
-    """Full reader HTML; line 1 is the build marker (git sha), the rest is content."""
+    """Full reader HTML; line 1 is the build marker (git sha, build number), the rest is content."""
     panels = "\n\n".join(panel_html(pid, title, [(r, p) for r, p in srcs]) for pid, title, srcs in PANELS)
-    return _build_marker() + SHELL_HEAD + CSS_EXTRA + SHELL_MID + panels + SHELL_TAIL
+    # The page foot shows the build number too (ARD-CN); rendering never bumps it.
+    tail = SHELL_TAIL.replace("not source of truth</p>", f"not source of truth · {build_version.label()}</p>", 1)
+    return _build_marker() + SHELL_HEAD + CSS_EXTRA + SHELL_MID + panels + tail
 
 
-def main() -> None:
+def main(bump: bool = True) -> None:
+    """Build the reader. A stand-alone run is a new build (ARD-CN): it runs the
+    whole site build, which adds 1 to the build number. The site builder calls
+    this with bump=False; `--no-bump` rebuilds only the reader, number unchanged."""
     import sys
 
     missing = check_sources()
@@ -512,6 +535,13 @@ def main() -> None:
         sys.exit(1)
     if "--check-sources" in sys.argv:
         print(f"ok: {sum(len(s) for _, _, s in PANELS)} reader source file(s)")
+        return
+    if bump and "--no-bump" not in sys.argv:
+        # One number covers the whole site, so a new build rewrites every page:
+        # hand over to the site builder, which bumps and then calls back here.
+        import build_sdd_site
+
+        build_sdd_site.main()
         return
     css = render()
     OUT.parent.mkdir(parents=True, exist_ok=True)
