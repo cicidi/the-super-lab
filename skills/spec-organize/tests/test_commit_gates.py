@@ -162,3 +162,65 @@ def test_review_line_that_names_no_review_report_is_stopped(repo, value):
     _stage(repo, DOC)
     _write(repo, "README.md")
     assert _review(repo, f"docs: change\n\nSpec-Review: {value}\n").returncode == 1
+
+
+# ── a hook in a linked worktree hands GIT_DIR to everything it starts ────────
+
+
+def _git(cwd: Path, *args: str) -> str:
+    out = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                         cwd=cwd, check=True, capture_output=True, text=True)
+    return out.stdout.strip()
+
+
+@pytest.fixture
+def linked(tmp_path):
+    """A repository with one linked worktree; returns (main checkout, worktree, the worktree's git dir)."""
+    main, side = tmp_path / "main", tmp_path / "side"
+    subprocess.run(["git", "init", "-q", str(main)], check=True)
+    _git(main, "commit", "-q", "--allow-empty", "-m", "init")
+    _git(main, "worktree", "add", "-q", str(side), "-b", "side")
+    return main, side, main / ".git" / "worktrees" / "side"
+
+
+def test_the_tests_leave_alone_the_repository_git_dir_points_at(linked):
+    """Run one of the tests above the way a hook in a linked worktree would."""
+    import os
+
+    main, side, git_dir = linked
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", __file__,
+         "-k", "test_deleting_a_spec_doc_is_checked"],
+        env={**os.environ, "GIT_DIR": str(git_dir)}, capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert _git(main, "config", "core.bare") == "false"
+    assert _git(side, "log", "--format=%s") == "init"
+    assert _git(main, "status", "--short") == ""
+
+
+def test_pre_push_does_not_pass_git_dir_on(linked, tmp_path):
+    """The hook checks out the pushed commit elsewhere and runs tests there. They must not inherit GIT_DIR."""
+    import os
+
+    main, side, git_dir = linked
+    probe = side / "skills/spec-organize/tests/test_judge_freshness.py"
+    probe.parent.mkdir(parents=True)
+    probe.write_text(
+        "import os\n\n\ndef test_probe():\n"
+        "    open(os.environ['PROBE_OUT'], 'w').write(os.environ.get('GIT_DIR', 'unset'))\n",
+        encoding="utf-8",
+    )
+    _git(side, "add", "-f", ".")
+    _git(side, "commit", "-q", "-m", "probe")
+    sha = _git(side, "rev-parse", "HEAD")
+    out = tmp_path / "probe.txt"
+    hook = Path(__file__).resolve().parents[3] / "tools/git-hooks/pre-push"
+    result = subprocess.run(
+        ["bash", str(hook), "origin", "nowhere"], cwd=side, text=True, capture_output=True,
+        input=f"refs/heads/side {sha} refs/heads/side {'0' * 40}\n",
+        env={**os.environ, "GIT_DIR": str(git_dir), "PROBE_OUT": str(out)},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert out.read_text(encoding="utf-8") == "unset"
+    assert _git(main, "config", "core.bare") == "false"
