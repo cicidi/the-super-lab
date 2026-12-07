@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.31"
-  spec_built_at: "2026-12-05"
-  spec_git_sha: "77bad06"
+  spec_bundle_version: "1.0.32"
+  spec_built_at: "2026-12-07"
+  spec_git_sha: "ab3cdb6"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
+> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -53,9 +53,9 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 
 ## Process
 
-1. Start **wayfinder** before anything else: create or read this feature's map (`docs/features/<f>/raw/state/wayfinder/map.md`; `docs/state/wayfinder-<working-name>/map.md` before the name is confirmed) and keep it current. In a repo with the SDD git hooks, a commit that changes spec docs without a map is stopped (ARD-CQ); bypass with `--no-verify` only when the user says so.
+1. Find where this work is tracked before anything else (ARD-CT): run spec-ticket `resume` for the feature. Open decisions → **wayfinder** creates or reads the feature's map issue in the tracker; clear small work → spec-ticket opens one ticket. In a repo with the SDD git hooks, a commit that changes spec docs needs a `Tracker:` line naming that map issue or ticket (ARD-CQ, ARD-CT); bypass with `--no-verify` only when the user says so.
 2. Read `SPEC-STANDARD.md`, `SPEC-PRESENTATION.md`, and `SPEC-HTML-STANDARD.md` (the **Site** section, ARD-BG).
-3. Decide whether the topic is research (it delivers knowledge and judgment, not a built system; the human confirms this with the feature name). A research feature uses the research types in `SPEC-STANDARD.md` §Research topics; every other feature uses the software types. Then decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map directory `docs/state/wayfinder-<working-name>/` (ARD-CH). On resume, read the map whose path the CLAUDE layer names.
+3. Decide whether the topic is research (it delivers knowledge and judgment, not a built system; the human confirms this with the feature name). A research feature uses the research types in `SPEC-STANDARD.md` §Research topics; every other feature uses the software types. Then decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map issue, labelled with the working name (ARD-CH, ARD-CT). On resume, read the map issue the CLAUDE layer names and its latest `## Handoff` comment.
 4. If editing, list every document that states the same fact. Edit the authority document. Replace the other copies with links.
 5. Classify each edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.
 6. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD.
@@ -66,7 +66,7 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 11. A pure standard or orchestration design may say the ownership table does not apply. If every tracker row has Owner and Evidence, link to the tracker instead of copying the table.
 12. A `file:line` citation names the commit. A renamed heading keeps the old anchor above the new title.
 13. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
-14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. In a repo with the SDD git hooks, a spec commit without this line is stopped (ARD-CQ).
+14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. Add a `Tracker:` line too (step 1). In a repo with the SDD git hooks, a spec commit without either line is stopped (ARD-CQ, ARD-CT).
 15. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
 16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
 

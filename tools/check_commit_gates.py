@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Commit gates for spec docs (ARD-CQ, pipeline design PIPE-A-D).
+"""Commit gates for spec docs (ARD-CQ, ARD-CT, pipeline design PIPE-A-D).
 
-A commit that stages a spec doc under docs/features/ needs two things:
+A commit that stages a spec doc under docs/features/ needs two lines in its
+commit message:
 
-  map     a wayfinder map for the doc's feature or a parent feature; the map
-          starts with the SDD header (`phase:` line)
-  review  a `Spec-Review:` line in the commit message: the path of a review
-          report under a `raw/review/` directory, or `skipped by user`
+  tracker  a `Tracker:` line naming the map issue or ticket this work belongs
+           to: `owner/repo#12` (or `#12`), a GitHub issue URL, a Jira key such as
+           `SDD-12`, or `local:<path>` of an existing local map or ticket file
+  review   a `Spec-Review:` line: the path of a review report under a
+           `raw/review/` directory, or `skipped by user`
 
 Adding, changing, renaming and deleting a spec doc all count. A doc whose only
 change is its frontmatter `version:` line does not: tools/build_spec_skills.py
 stamps that line on every build. The gates check that the record exists, not
 that it is good.
 
-Usage (called by tools/git-hooks/pre-commit and commit-msg):
-  check_commit_gates.py map
+Usage (called by tools/git-hooks/commit-msg):
+  check_commit_gates.py tracker <commit-message-file>
   check_commit_gates.py review <commit-message-file>
 Bypass, only when the user says so: git commit --no-verify
 """
@@ -27,7 +29,12 @@ import sys
 from pathlib import Path
 
 FEATURES = Path("docs/features")
-MAP = Path("raw/state/wayfinder/map.md")
+TRACKER_LINE = re.compile(r"^Tracker:[ \t]*(\S.*?)[ \t]*$", re.M)
+TRACKER_REF = re.compile(
+    r"^(?:(?:[\w.-]+/[\w.-]+)?#\d+"  # owner/repo#12, or #12 for `tracker: github`
+    r"|https://github\.com/[\w.-]+/[\w.-]+/issues/\d+(?:#issuecomment-\d+)?"  # issue URL
+    r"|[A-Z][A-Z0-9]+-\d+)$"  # Jira key (spec ids such as TST-12 look the same; not told apart offline)
+)
 REVIEW_LINE = re.compile(r"^Spec-Review:[ \t]*(\S.*?)[ \t]*$", re.M)
 SKIPPED = "skipped by user"
 
@@ -61,34 +68,37 @@ def _without_version(text: str) -> str:
     return text[: front.start(1)] + stripped + text[front.end(1):]
 
 
-def has_map(root: Path, doc: Path) -> bool:
-    """True when the doc's feature, or a feature above it, has a wayfinder map with its header."""
-    for parent in doc.parents:
-        if parent == FEATURES:
-            return False
-        path = root / parent / MAP
-        if path.is_file() and re.search(r"^phase:", path.read_text(encoding="utf-8"), re.M):
-            return True
-    return False
+def _message_body(message: str) -> str:
+    return "\n".join(line for line in message.splitlines() if not line.startswith("#"))
 
 
-def check_map(root: Path) -> list[str]:
-    missing = [str(d) for d in staged_spec_docs() if not has_map(root, d)]
-    if not missing:
+def check_tracker(root: Path, message: str) -> list[str]:
+    if not staged_spec_docs():
         return []
-    return [
-        "no wayfinder map for these spec docs:",
-        *[f"  {m}" for m in missing],
-        f"create docs/features/<feature>/{MAP} first, starting with a `phase:` line",
-        "(wayfinder skill, SDD progress record).",
+    found = TRACKER_LINE.search(_message_body(message))
+    hint = [
+        "add a line naming the map issue or ticket this work belongs to (ARD-CT):",
+        "  Tracker: cicidi/agent-job-tracker#12",
+        "  Tracker: local:<path of an existing local map or ticket file>   (offline only)",
     ]
+    if not found:
+        return ["this commit changes spec docs and its message has no `Tracker:` line.", *hint]
+    value = found.group(1)
+    if TRACKER_REF.match(value):
+        return []
+    if value.startswith("local:"):
+        path = Path(value[len("local:"):].strip())
+        if path.parts and not path.is_absolute():
+            full = (root / path).resolve()
+            if full.is_relative_to(root.resolve()) and full.is_file():  # may be gitignored, never outside the repo
+                return []
+    return [f"`Tracker: {value}`: not an issue reference or an existing local file.", *hint]
 
 
 def check_review(root: Path, message: str) -> list[str]:
     if not staged_spec_docs():
         return []
-    body = "\n".join(line for line in message.splitlines() if not line.startswith("#"))
-    found = REVIEW_LINE.search(body)
+    found = REVIEW_LINE.search(_message_body(message))
     if not found:
         return [
             "this commit changes spec docs and its message has no `Spec-Review:` line.",
@@ -112,15 +122,14 @@ def main(argv: list[str]) -> int:
     for replay in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "rebase-merge", "rebase-apply"):
         if Path(_git("rev-parse", "--git-path", replay)).exists():
             return 0
-    if argv[1:] == ["map"]:
-        problems = check_map(root)
-    elif len(argv) == 3 and argv[1] == "review":
-        problems = check_review(root, Path(argv[2]).read_text(encoding="utf-8"))
+    checks = {"tracker": check_tracker, "review": check_review}
+    if len(argv) == 3 and argv[1] in checks:
+        problems = checks[argv[1]](root, Path(argv[2]).read_text(encoding="utf-8"))
     else:
         print(__doc__, file=sys.stderr)
         return 2
     for line in problems:
-        print(f"commit gate (ARD-CQ): {line}" if line is problems[0] else f"  {line}", file=sys.stderr)
+        print(f"commit gate (ARD-CQ, ARD-CT): {line}" if line is problems[0] else f"  {line}", file=sys.stderr)
     if problems:
         print("  bypass, only when the user says so: git commit --no-verify", file=sys.stderr)
     return 1 if problems else 0

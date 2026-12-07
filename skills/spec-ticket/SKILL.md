@@ -4,7 +4,9 @@ description: |
   Use when an impl-plan is ready and its IMPL-* steps should become tickets.
   Opens one parent ticket per feature and one child ticket per IMPL in the
   configured tracker (local markdown, GitHub, or Jira), wires blocking edges
-  from each IMPL's dependencies, and on rerun adds only new IMPLs.
+  from each IMPL's dependencies, and on rerun adds only new IMPLs. Also owns
+  the tracker side of a feature's handoff: claim, done, handoff, resume, and
+  one ticket for clear small work (SDD ARD-CT).
 license: MIT
 compatibility: claude-code,opencode
 metadata:
@@ -14,13 +16,19 @@ metadata:
     - open tickets
     - impl to issues
     - track impl-plan
+    - handoff
+    - resume feature
+    - claim ticket
   when_to_use: |
     When a feature's impl-plan has passed spec-review and you want each IMPL
     tracked as a GitHub issue, Jira issue, or local ticket file. When the
-    impl-plan gained new IMPLs and the tracker should catch up.
+    impl-plan gained new IMPLs and the tracker should catch up. Before a
+    session stops (handoff), when a new branch or worktree picks up a feature
+    (resume), before starting a ticket or brief (claim).
   when_not_to_use: |
-    When there is no impl-plan yet — write it with spec-write first. When a
-    blocking QUES is still open. When you want work re-sliced — the impl-plan
+    Opening tickets from an impl-plan: not when there is no impl-plan yet
+    (write it with spec-write first), and not while a blocking QUES is open.
+    Those limits do not apply to claim, done, handoff, resume or a single ticket. When you want work re-sliced — the impl-plan
     owns the slicing. Never to write or update spec docs.
   audience:
     - developers
@@ -33,7 +41,7 @@ metadata:
 
 Turn an impl-plan into tickets: one **parent** per feature, one **child** per `IMPL-*`.
 One-way only: the tracker never writes back into spec docs.
-Spec and rationale: `docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md` (DSGN-A…N).
+Spec and rationale: `docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md` (DSGN-A…O).
 If this file and the design disagree, the design wins.
 
 ## Inputs
@@ -57,8 +65,12 @@ No design file or no Open Questions table → nothing blocks; say so in the repo
 
 ### 3. Tracker (DSGN-C)
 
-Look for a line `tracker: github | jira | local` in the project's `CLAUDE.local.md` (shared with
-wayfinder). Missing line or file → `local`. Any other value → stop with an error.
+Look for a line `tracker: <value>` in the project's `CLAUDE.local.md`, then in `~/.claude/CLAUDE.md`;
+the first one found wins (shared with wayfinder and implement). Neither → `local`.
+Values: `github` (the current repo's issues), `github:<owner>/<repo>` (that repo's issues; SDD uses
+`github:cicidi/agent-job-tracker`, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
+In an SDD repo (one with `docs/features/spec-driven-development/`), falling back to `local` is
+not silent: put it at the top of the report, because SDD expects the private tracker.
 
 ### 4. Parse every IMPL (DSGN-D)
 
@@ -113,6 +125,8 @@ two existing tickets that were not added (step 7.4).
 
 Titles: parent `[<f>] feature`; child `[<f>] IMPL-X — <IMPL title>`. Label `ready-for-agent` on children only
 (GitHub: only if the repo has it — `gh label list --json name`; otherwise skip and report).
+GitHub: every issue also gets `feature:<f>`, and children get `project:<code repo>` (the name of the
+repo the code lives in); create a missing one with `gh label create <name> --force` (ARD-T).
 
 Parent body — links only, no copied content. List only the docs that exist; on github/jira the
 paths become full URLs (see Links below):
@@ -177,9 +191,13 @@ then the child body above. Adding an edge to an old ticket = append `, IMPL-X (<
 
 Needs gh ≥ 2.94 and `gh auth status` OK; otherwise stop (no fallback to local).
 
-- find: `gh issue list --state all --json number,title --limit 1000`, exact title match.
-- parent: `gh issue create --title "[<f>] feature" --body-file <tmp>` (no `ready-for-agent`)
-- child: `gh issue create --title "<title>" --body-file <tmp> --parent <P> [--blocked-by n1,n2] [--label ready-for-agent]`
+- repo: `github:<owner>/<repo>` → add `--repo <owner>/<repo>` to every `gh issue` / `gh label` call.
+  The Source and doc links still point at the **code** repo (`gh repo view` without `--repo`).
+- find: `gh issue list --state all --label "feature:<f>" --json number,title --limit 1000`, exact title match.
+  Label queries lag a few seconds behind a create (seen 2026-12-07): when a find right after a
+  create returns nothing, wait 5 seconds and retry once before creating, so no duplicate is made.
+- parent: `gh issue create --title "[<f>] feature" --body-file <tmp> --label "feature:<f>"` (no `ready-for-agent`)
+- child: `gh issue create --title "<title>" --body-file <tmp> --parent <P> --label "feature:<f>" --label "project:<code repo>" [--blocked-by n1,n2] [--label ready-for-agent]`
 - add edge: `gh issue edit <old> --add-blocked-by <new>`
 - Old self-hosted GitHub rejects `--blocked-by` / `--parent`: create without them and write
   `Blocked by: #n1, #n2` / `Parent: #P` lines into the body instead.
@@ -215,7 +233,8 @@ is not supported (ARD-P). Auth `-u "$JIRA_EMAIL:$JIRA_API_TOKEN"`.
 
 ### Map file (github / jira only, DSGN-G)
 
-`<feature dir>/raw/state/spec-ticket-map.md`, one row written right after each creation:
+`<feature dir>/raw/state/spec-ticket-map.md`, one row written right after each creation. It is a
+per-worktree cache: another worktree has none and finds the tickets by title (DSGN-H).
 
 ```
 | IMPL | tracker | ticket | title | created |
@@ -225,6 +244,101 @@ is not supported (ARD-P). Auth `-u "$JIRA_EMAIL:$JIRA_API_TOKEN"`.
 ```
 
 A ticket found by search (not created in this run) gets `found <date>` in the `created` column.
+
+## Claim, handoff, resume, single ticket (DSGN-O, PRD-K)
+
+A feature spans many branches, worktrees and sessions; its progress and handoff live in the
+tracker so every worktree sees them (SDD ARD-CT). Formats and timing are in the SDD pipeline
+design part `docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`
+(PIPE-H-B to PIPE-H-F); this section is how to run them. wayfinder and implement call these
+operations instead of touching the tracker themselves.
+
+Read the tracker as in step 3. Below, `R` is the tracker repo (`github:<owner>/<repo>`, or the
+current repo for plain `github`) and every `gh` call carries `--repo R`. `<branch>` is
+`git branch --show-current`; `<worktree>` is the folder name of `git rev-parse --show-toplevel`
+(never the full path); `<time>` is UTC ISO 8601.
+
+**Anchor issue.** The feature's handoff goes on its map issue: open, labels `wayfinder:map` and
+`feature:<f>` (`gh issue list --label wayfinder:map --label "feature:<f>" --state open --json number,title`).
+No map → the parent ticket `[<f>] feature`. Neither → `handoff` and `ticket` create the parent
+first (step 7.1, links only); `resume` creates nothing and reports that the feature has no tracker
+record yet.
+
+`<f>` is the feature's own slug (a sub-feature uses its own name, as in its frontmatter). It comes
+from the user, the active feature in `CLAUDE.local.md`, or the spec path; if none names it, ask.
+GitHub label names are at most 50 characters. A missing label (`feature:<f>`, `project:<repo>`,
+`claimed`, `wayfinder:<type>`) is created with `gh label create <name> --force` before use.
+
+### ticket — one ticket for clear, small work
+
+When the work has no open decisions and no impl-plan (SDD: wayfinder makes no map for it):
+`gh issue create --title "[<f>] <what>" --body-file <tmp> --label "feature:<f>" --label "project:<code repo>" --parent <parent>`.
+Body: what to do, a `Verify:` line, and `Generated by spec-ticket.` The parent is the anchor
+issue's parent ticket, created first if missing.
+
+### claim — before the first edit on a brief or ticket
+
+1. Read the issue: `gh issue view <n> --json labels,comments`.
+2. It has the `claimed` label → find the newest comment starting `claimed-by:`. If that claim is
+   under 24 hours old **and** no comment starting `handed-off:` came after it, **stop**: report who
+   holds it. Otherwise it was handed off or is stale; take it over and say so in the report.
+3. `gh issue edit <n> --add-label claimed` and
+   `gh issue comment <n> --body "claimed-by: <branch> @ <worktree> <time>"`.
+4. Read the comments again. If another live `claimed-by:` (newer than the last `handed-off:`)
+   was written before yours, you lost the race: comment `released: <branch> @ <worktree>` and stop.
+   The earliest live claim wins.
+
+All sessions share one GitHub account, so the assignee cannot tell them apart; the comment does.
+
+### done — when the work's tests pass and its review is finished
+
+`gh issue close <n> --comment "done: <code repo>@<short sha>"`, then
+`gh issue edit <n> --remove-label claimed`.
+
+### handoff — before the session stops, when work pauses, when a branch merges or is dropped
+
+Comment on the anchor issue. Every line is filled in; write `无` / `none` when empty. Comments
+are only appended, never edited, so worktrees writing at the same time cannot overwrite each other.
+
+```
+## Handoff — <date> — <branch> @ <worktree>
+- phase: <Create | Map | Converge | Downstream>
+- 本次做了: <one or two sentences>
+- 已认领没做完: #<n>（Note: <what is left>）| 无
+- 已决定还没写进 spec: <what> | 无
+- 没提交或没推送的改动: <what> | 无
+- 阻塞中的问题: QUES-<x> | 无
+- 怎么运行和测试: <commands>
+- 下一步: <one sentence>
+```
+
+Then, on every unfinished issue the handoff lists, comment
+`handed-off: <branch> @ <worktree> <time> — see #<anchor>`: that releases the claim, so the next
+session can take it over without waiting 24 hours.
+
+On a map issue, also rewrite its `last_action:` line (`gh issue view <n> --json body`, edit,
+`gh issue edit <n> --body-file <tmp>`). Leave `claimed` on unfinished issues: the handoff names
+them, and the next session takes them over.
+
+### resume — a new branch, worktree or session picks up the feature
+
+1. Find the anchor issue; read it with `gh issue view <n> --comments`.
+2. Take the newest comment that starts with `## Handoff`, and list the feature's open issues
+   that carry `claimed` (`gh issue list --label "feature:<f>" --label claimed --state open`).
+   Also list `branch:` registrations and handoffs from other branches newer than that handoff:
+   those worktrees may still be active, so do not take their live claims.
+3. Register this branch: `gh issue comment <anchor> --body "branch: <branch> @ <worktree> — <goal of this session>"`.
+4. Give the recap (wayfinder PIPE-A-E) from the handoff, the open issues and the committed docs.
+
+Read JSON with `gh ... --jq` rather than piping through `echo`: some shells turn the `\n` in
+comment bodies into real newlines and break the JSON (seen 2026-12-07).
+
+### local tracker (offline and tests)
+
+The anchor is `.scratch/<f>/map.md` (wayfinder) or `<feature dir>/raw/state/spec-ticket/issues/_feature.md`.
+claim = set `Status: claimed` plus a line `Claimed-by: <branch> @ <worktree> <time>` under the
+`Status:` line; done = `Status: done`; handoff = append the `## Handoff` block to the
+anchor file; resume = read the last `## Handoff` block. Nothing here is committed.
 
 ## Checking a local run
 

@@ -338,8 +338,12 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | CLAUDE.md、CLAUDE.local.md | AI 每次会话都会读的说明文件。`CLAUDE.local.md` 只在本地，不提交 |
 | wayfinder、grill-with-docs、research | 已有的 skill：分别用来规划路线、追问式访谈、做调研。wayfinder 还负责进度记录，是交付物（ARD-CH） |
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
-| 地图目录（map） | wayfinder 给每个 feature 建的进度目录：`map.md` 记阶段、已做的决定、还没想清的事；`issues/` 下每个文件是一个 brief。不提交（ARD-CH） |
-| brief | 地图里一个待解决的问题，一个文件；解决后关闭，结论记进 `map.md` |
+| 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT） |
+| brief | 地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图 |
+| 交接清单（handoff） | 停下前写在地图 issue 或母工单下的一条评论：做到哪了、下一步做什么（pipeline design 的 PIPE-H-E） |
+| tracker | 记录待办事项的地方。SDD 用所有项目共用的私有 GitHub 仓库 `cicidi/agent-job-tracker`，只用它的 issue（ARD-CT） |
+| 工作目录（worktree）、会话（session） | 工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话 |
+| 子 issue（sub-issue）、blocked-by | GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始 |
 | wayfinder-import | 把 wayfinder 的规划结果导入成 spec 的一项工作；曾经是 SDD 的 sub-feature，已移出（ARD-T） |
 | walter-worker | 作者的另一个项目（github.com/cicidi/walter-worker），放着一组 skill 和安装脚本；它的 feature create 命令用来新建 feature 目录 |
 | BMAD、GSD | 网上公开的两套 AI 开发流程。BMAD 按角色分工，自带大量模板；GSD 较轻，侧重管理交给 AI 的上下文。SDD 两个都不引入，只在已有 skill 上加规则（PRD-A） |
@@ -408,3 +412,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-11-26 | 新增 sub-feature research-standard（ARD-CM） |
 | 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |
 | 2026-11-27 | 术语表加「待确认」「来源级别」（ARD-CO） |
+| 2026-12-07 | 术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT） |

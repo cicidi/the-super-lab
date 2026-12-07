@@ -24,6 +24,7 @@ impl-plan 已经把工作切成一条条 `IMPL-*`，但它们只在 markdown 里
 一个只做"搬运"的 skill：读 impl-plan，一条 IMPL 开一张工单，照 IMPL 写的依赖连阻塞边（PRD-A、PRD-C）。
 它把 IMPL 和工单的对应关系记在本机，重跑时只加新的（PRD-D、PRD-E）。
 它只往 tracker 写，不往 spec 写回（PRD-F）。
+它还负责 tracker 上的认领和交接（PRD-K、DSGN-O）。
 
 ## User Stories
 
@@ -50,10 +51,10 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 只要有一行 `QUES-*` 的 Blocking 列是 `yes` 或 `是`，就停下（不看目前答案一栏，ARD-M），列出这些 QUES，不开任何工单。
 这条规则来自 `skills/wayfinder/SKILL.md`；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。
 
-**DSGN-C 读 tracker 配置。** 在项目的 CLAUDE.local.md 里找一行 `tracker: github | jira | local`（PRD-B、ARD-C）。
-找不到这一行或这个文件时，用 local。值不是这三个之一时，停下报错，不猜。
+**DSGN-C 读 tracker 配置。** 按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
+两处都没有时用 local。值不是这四种之一时，停下报错，不猜。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
-本条是协调者的推荐，用户还没确认（QUES-C）。
+用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
 
 **DSGN-D 解析 IMPL。** impl-plan 里每个 `## IMPL-X — 标题`（或 `###`）小节算一条 IMPL（PRD-A、ARD-R）。
 每条读出：ID、标题、正文、依赖、挡住、完成标准（`Verify:` 或 `完成标准`，见 `skills/spec-organize/SPEC-STANDARD.md`）。
@@ -85,8 +86,9 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 已有的工单一律不改，包括标题和正文；只在新 IMPL 挡住旧 IMPL 时，给旧工单补一条阻塞边（见 QUES-E）。
 impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关闭也不修改它的工单（PRD-F）。
 
-**DSGN-I GitHub 适配器。** 用 gh 命令行（2.94 以上，本机 2.101）操作当前仓库（PRD-B、ARD-K）。
-查找：`gh issue list --state all --json number,title --limit 1000` 取全部 issue，按标题精确匹配。
+**DSGN-I GitHub 适配器。** 用 gh 命令行（2.94 以上，本机 2.101）操作 `github:<owner>/<repo>` 指定的仓库，只写 `github` 时操作当前仓库（PRD-B、ARD-K、ARD-T）。
+查找：`gh issue list --state all --label feature:<f> --json number,title --limit 1000`，按标题精确匹配。
+每个 issue 都加 `feature:<f>` 标签，IMPL 工单再加 `project:<代码仓库>`；标签不存在时先建（ARD-T）。
 创建：`gh issue create --parent <母工单号> --blocked-by <编号>`，创建时直接带上子工单和依赖关系（DSGN-N）。
 只有旧的自建 GitHub（GHES）不认这些参数时，才退回在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q）。
 gh 没装或没登录时，停下并提示，不自动退回本地。
@@ -115,6 +117,9 @@ JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个
 
 **DSGN-N 母工单。** 每个 feature 一张，标题 `[<f>] feature`，正文只放已存在的 PRD、design、impl-plan 的链接（PRD-J、ARD-O、ARD-R）。
 最先建它，之后每张 IMPL 工单建时都挂在它下面。重跑时按对应表或标题找回它，不重建。
+
+**DSGN-O 认领和交接。** 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（PIPE-H-D 到 PIPE-H-F），这里不重复（PRD-K、ARD-T）。
+spec-ticket 提供五个操作：`ticket`（为清楚的小改动开一张工单）、`claim`（认领）、`done`（完成）、`handoff`（写交接）、`resume`（接手）。地图和 brief 由 wayfinder 自己写。
 
 ## Testing Decisions
 
@@ -176,7 +181,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 |---|---|---|---|---|
 | QUES-A | 除了每条 IMPL，要不要也为 spec 本身开一张工单？用户以前说过"spec 本身也得有一个ticket"（to-spec PRD-D） | 已定：每个 feature 一张只放链接的母工单（ARD-O、DSGN-N）；spec 仍是文档（`skills/wayfinder/SKILL.md` 第 282、292 行） | cicidi | no |
 | QUES-B | 将来接的 Jira 是云版（Jira Cloud）还是自建（Data Center）？ | 已定：只支持云版（ARD-P） | cicidi | no |
-| QUES-C | tracker 配置放在 CLAUDE.local.md 的一行 `tracker:`、缺省用本地，用户同意吗（Q4 未答）？ | 按协调者推荐暂定（ARD-C），信心中等 | cicidi | no |
+| QUES-C | tracker 配置放在 CLAUDE.local.md 的一行 `tracker:`、缺省用本地，用户同意吗（Q4 未答）？ | 已定：用户 2026-12-07 确认，还可以写仓库名（ARD-T） | cicidi | no |
 | QUES-D | downstream-delivery 的 spec 在新 skill 上线后怎么处理：删除、标为过时，还是改写？ | 已定：原地改写（spec-ingest 的 ARD-N） | cicidi | no |
 | QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 暂定补边，只加边，不改标题和正文（DSGN-H） | cicidi | no |
 | QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 暂定要（本设计自己的选择，见 Implementation Decisions） | cicidi | no |
@@ -198,6 +203,7 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-11-24 | 写 SKILL.md 时补：已完成的判定和它的边（DSGN-D、F）、slug 规则（DSGN-J）；本地测试去掉对应表 |
 | 2026-11-24 | QUES-D 已定：downstream-delivery 原地改写（spec-ingest 的 ARD-N） |
 | 2026-11-24 | QUES-B 已定：Jira 只支持云版（ARD-P） |
+| 2026-12-07 | 加 DSGN-O 认领和交接；DSGN-C 读全局配置、可写仓库名；DSGN-I 加标签；QUES-C 已定（ARD-T） |
 | 2026-11-24 | DSGN-E 加链接和锚点规则，DSGN-I 写明 Parent 退路（ARD-Q） |
 | 2026-11-24 | DSGN-D、DSGN-N 按实跑结果补清（ARD-R） |
 | 2026-11-24 | DSGN-K：按标签查找、核对链接方向（ARD-S） |

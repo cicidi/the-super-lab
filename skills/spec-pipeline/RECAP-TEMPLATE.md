@@ -4,7 +4,7 @@
 ## SDD recap — <feature-slug>
 
 **Phase:** Create | Map | Converge | Downstream  
-**State file:** CLAUDE.local.md | `docs/features/<f>/raw/state/state-YYYY-MM-DD.md`
+**Progress:** map issue or parent ticket in the tracker, plus its latest `## Handoff` comment (ARD-CT)
 
 ### Last actions
 - 

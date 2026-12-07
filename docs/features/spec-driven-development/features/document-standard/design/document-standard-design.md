@@ -137,7 +137,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `raw/design/` | 还没写进正式 design 的草稿 | `<YYYY-MM-DD>-<对象>.md` |
 | `raw/evidence/` | 证据、工具输出 | `<YYYY-MM-DD>-<简称>.md` |
 | `raw/discussion/` | 讨论记录（可选） | `<主题>.md` |
-| `raw/state/` | 进度快照，用来在长对话被压缩后恢复上下文 | `state-<YYYY-MM-DD>.md`（最多 400 行）；SDD 的进度用 `raw/state/wayfinder/` 地图目录（parent ARD-CH） |
+| `raw/state/` | 进度快照，用来在长对话被压缩后恢复上下文 | `state-<YYYY-MM-DD>.md`（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT） |
 
 旧项目里直接放在 feature 根目录的 `state/`、`research/`、`discussion/`，挪进 `raw/`。工单草稿放在 `.scratch/<feature>/`，同样不提交。
 
@@ -146,7 +146,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | 路径 | 说明 |
 |---|---|
 | `docs/features/<f>/raw/**` | 整个草稿目录，包括 `raw/state/` |
-| `docs/state/` | 名字没定时的 wayfinder 地图目录（parent ARD-CH） |
+| `docs/state/` | 名字没定时的草稿；ARD-CT 之前的旧地图搬进 tracker 后可删（parent ARD-CT） |
 | `.scratch/<feature>/` | 工单等临时文件。它不在 `docs/features/` 下，但同样不能提交 |
 
 这些路径必须写进 `.gitignore` 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。
@@ -528,3 +528,4 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 | 2026-11-26 | DSGN-B、DSGN-E、DSGN-F、DSGN-J 各加一句，指向 research-standard design（ARD-CM） |
 | 2026-11-27 | DSGN-F 的删除线规则加上研究类题目的例外（parent ARD-CO） |
 | 2026-12-05 | DSGN-J：只改旧决定一两句时不划掉，旧决定的附录加一行指向新决定（parent ARD-CR） |
+| 2026-12-07 | 本地目录表：地图搬进私有 tracker（parent ARD-CT） |

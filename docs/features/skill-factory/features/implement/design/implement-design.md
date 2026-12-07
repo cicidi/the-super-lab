@@ -66,6 +66,8 @@ implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 a
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
 README 的 skill 表用 🔗 标出它来自 mattpocock/skills。
 
+**DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领，做完关闭；停下或会话结束前用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT）。
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/implement/` 下只有 SKILL.md 一个文件。
@@ -121,3 +123,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-11-24 | 初版：按 SKILL.md 写出 implement 的 design，引用 PRD-A 到 PRD-G |
 | 2026-11-24 | 转调 auto-tdd、先用 matt-code-review、修路径（ARD-F、ARD-G），QUES-A 到 D 已答 |
 | 2026-11-24 | 现状里的 to-spec、to-tickets 改为 spec-ingest、spec-write、spec-ticket（wayfinder ARD-L） |
+| 2026-12-07 | 加 DSGN-J：认领和交接交给 spec-ticket（spec-driven-development 的 ARD-CT） |

@@ -24,6 +24,7 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CT | 2026-12-07 | 进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 `cicidi/agent-job-tracker` 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder |
 | ARD-CS | 2026-12-06 | 左侧目录每行同一字体、字号、字重，序号也一样；每行左边留同一列放展开符号，不展开的行留空 |
 | ARD-CR | 2026-12-05 | 新决定只改旧决定里一两句时，不划掉旧决定：新决定写明改了哪一句，旧决定的附录加一行指向新决定 |
 | ARD-CQ | 2026-12-05 | 提交前的两条规则由 git 钩子检查：改了 spec 文档要有地图，提交说明要有 `Spec-Review:` 一行 |
@@ -124,6 +125,28 @@ last_verified: 2026-11-24
 
 ## Evidence Appendix
 
+<a id="ard-ct"></a>
+
+### ARD-CT — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库
+
+**原因。** 一个 feature 会跨好几个会话（session）、好几个分支（branch）和工作目录（worktree）。原来的地图放在 `raw/state/` 下，不提交，只有当前工作目录看得到。2026-12-07 查到，本仓库的两个工作目录各有一份 spec-driven-development 的地图，互相看不到。
+
+[ARD-CQ](#ard-cq) 也记下了这个漏洞：新建的工作目录里没有地图。本仓库是公开的：issue 写在这里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来，所以 tracker 放在单独的私有仓库。用户 2026-12-07 确认。
+
+**规则。** feature、会话、分支是三个概念：一个 feature 有多个分支，一个分支有多个会话。进度和交接属于 feature，存在各项目共用的私有仓库 `cicidi/agent-job-tracker`。细则见 [pipeline design](../features/pipeline/design/pipeline-design.md) 的 PIPE-H。
+
+地图是一个带 `wayfinder:map` 标签的 issue，brief 是它的子 issue（sub-issue），ticket 也是 issue。每个 issue 都带 `feature:<f>` 标签，读的时候按这个标签过滤。交接清单写成地图 issue 或 parent ticket 下的评论。
+
+spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief 由 wayfinder 直接写进同一个仓库。wayfinder 仍负责进度规则，但只在有要定的事时才建地图；需求清楚的小改动直接开一个 ticket。提交说明要有一行 `Tracker:`，指向地图 issue 或 ticket，钩子检查时不用联网。
+
+本地 markdown 布局只留给测试和离线时用。旧的本地地图搬成 issue。本条的地图 issue（agent-job-tracker#1）在本条提交之前就建了，这是唯一的例外。
+
+**放弃的方案。** 地图提交进 `docs/features/<f>/`：别的分支要等合并以后才看得到，半成品也会混进 spec。放在 `~/.coworker/` 下：只在一台机器上有。用数据库：人和 AI 都不能直接读，也没法审查。用 Jira：markdown 要先转格式，wayfinder 上游也不支持。
+
+用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。
+
+本条改的是 [ARD-CH](#ard-ch) 里三处：地图目录放在 `raw/state/wayfinder/`、任务再小也建地图、CLAUDE 层只记地图路径；还有 ARD-CQ 的第一项检查，查地图改为查 `Tracker:` 一行。两条都不划掉（[ARD-CR](#ard-cr)）。
+
 <a id="ard-cs"></a>
 
 ### ARD-CS — 左侧目录对齐，字体一致
@@ -159,6 +182,8 @@ last_verified: 2026-11-24
 现状：钩子只在本仓库生效，见 impl-plan 的 IMPL-AG。每个克隆要先运行一次 `git config core.hooksPath tools/git-hooks`。别的仓库怎么启用，在 IMPL-AF 里定。
 
 已知的漏洞：钩子只查地图和审查记录在不在，不查内容；`git commit --amend` 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。
+
+**后来的修改。** 第一项检查（地图）已由 [ARD-CT](#ard-ct) 改为：提交说明要有一行 `Tracker:`。「新建的工作目录里没有地图」这个漏洞因此没有了。
 
 **放弃的方案。** 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 ARD-CH 里「任务再小也建地图」这句，用户没有选。
 
@@ -298,6 +323,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **放弃的方案。** 交给 spec-write：正文变重，名字没定时的冲突还要另想办法。先标 Unverified：规则一直没人执行。改写 wayfinder 会和上游 mattpocock/skills 分叉，接受这个代价。
 
 **后来的修改。** 「用户说不跑就记进地图」一句已由 [ARD-CQ](#ard-cq) 改为：写进提交说明的 `Spec-Review:` 一行。
+
+**后来的修改。** 地图的位置、「任务再小也建地图」和「CLAUDE 层只记地图路径」已由 [ARD-CT](#ard-ct) 改为：地图是私有 tracker 里的 issue，有要定的事才建，CLAUDE 层记 tracker 和地图 issue。
 
 <a id="ard-cg"></a>
 

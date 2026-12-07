@@ -1,0 +1,121 @@
+---
+feature: pipeline
+type: design
+state: draft
+health: active
+owner: cicidi
+last_verified: 2026-12-07
+---
+
+# Pipeline — tracker 和交接（Design）
+
+本篇是 [pipeline design](pipeline-design.md) 的分篇，把 PIPE-H（进度记录）写细：进度和交接放在哪里、怎么写、新的工作目录怎么接手。依据是 [ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
+
+## 三个概念
+
+| 概念 | 是什么 | 数量关系 |
+|---|---|---|
+| feature | 一件要交付的事，有自己的 spec 目录 `docs/features/<f>/` | — |
+| 分支和工作目录 | git 的分支（branch），以及检出这个分支的目录（worktree） | 一个 feature 可以同时或先后有好几个 |
+| 会话 | 一次和 AI 的对话（session）。对话结束，上下文就没了 | 一个分支可以有好几个 |
+
+会话会结束，分支会合并或放弃，只有 feature 一直在。所以进度和交接属于 feature，不能只存在某个会话的上下文里，也不能只存在某个工作目录里不提交的文件中。
+
+## PIPE-H-A — tracker 放在哪里
+
+tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub 仓库 `cicidi/agent-job-tracker`，只用它的 issue，不放代码。
+
+用私有仓库，是因为代码仓库可能是公开的：issue 写在公开仓库里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来。
+
+skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
+
+1. 项目的 `CLAUDE.local.md`；
+2. 全局的 `~/.claude/CLAUDE.md`；
+3. 都没有时用 `local`。
+
+| 写法 | 意思 |
+|---|---|
+| `tracker: github:cicidi/agent-job-tracker` | 用这个 GitHub 仓库的 issue（SDD 的默认写法） |
+| `tracker: github` | 用当前代码仓库自己的 issue（旧写法，仍然支持） |
+| `tracker: jira` | 用 Jira |
+| `tracker: local` | 用本地 markdown 文件，只给测试和离线时用 |
+
+## PIPE-H-B — issue 和标签
+
+| 东西 | 在 tracker 里是什么 | 标签 |
+|---|---|---|
+| 地图（map） | 一个 issue，正文开头三行是 `phase:`、`feature:`、`last_action:` | `wayfinder:map`、`feature:<f>` |
+| brief（地图里一个要定的问题） | 地图 issue 的子 issue（sub-issue） | `wayfinder:<类型>`、`feature:<f>` |
+| 母工单（parent ticket） | 一个 issue，只放链接，指向 spec 目录 | `feature:<f>` |
+| ticket（impl-plan 的一步，或一个清楚的小改动） | 母工单的子 issue | `feature:<f>`、`project:<代码仓库>` |
+
+每个 issue 都必须带 `feature:<f>` 标签。读 tracker 时一律按这个标签过滤，免得读进别的 feature 的 issue。ticket 另外带 `project:<代码仓库>`，说明代码改在哪个仓库。feature 名字还没定时，标签用暂定名；定了以后把标签改成正式名。
+
+子 issue（sub-issue）是挂在一个上级 issue 下面的 issue；blocked-by 表示「这个 issue 要等另一个关闭才能开始」，两种关系都是 GitHub 自带的。`<f>` 是 feature 自己的名字（sub-feature 用自己的名字）。GitHub 的标签名最长 50 个字符。
+
+阻塞关系用 GitHub 自带的 blocked-by。代码仓库的提交说明或 PR 用 `cicidi/agent-job-tracker#<编号>` 指向 issue。
+
+## PIPE-H-C — 什么时候建地图
+
+有要定的事，才用 wayfinder 建地图。要定的事是指还不清楚该怎么做、需要访谈、调研或者做个原型才能决定的问题。
+
+需求已经清楚的小改动不建地图，由 spec-ticket 直接开一个 ticket，进度和交接都挂在它的母工单上，粗略需求写在 ticket 正文里。CLAUDE 层记当前的地图 issue；没有地图时记这个 ticket。
+
+## PIPE-H-D — 认领
+
+开始做一个 brief 或 ticket 之前，先认领它，免得两个会话做同一件事。认领有两步：
+
+1. 给 issue 加 `claimed` 标签；
+2. 写一条评论 `claimed-by: <分支> @ <工作目录> <时间>`。
+
+所有会话都用同一个 GitHub 账号，所以 assignee（GitHub 上的负责人一栏）分不出是哪个会话，要靠这条评论。
+
+写完评论后再读一遍：如果有另一条仍然有效的 `claimed-by:` 写在自己的前面，就是两个会话同时认领了，先写的算数，后写的一方评论 `released:` 后停下。
+
+认领在两种情况下可以被接手：一是认领后写过交接，issue 下有一条比它新的 `handed-off:` 评论（见 PIPE-H-E）；二是认领超过 24 小时，算过期。接手时写一条新的 `claimed-by:` 评论。
+
+## PIPE-H-E — 交接清单
+
+会话结束前、停下手里的事之前、分支合并或放弃时，spec-ticket 在地图 issue 下写一条交接评论。没有地图时，写在 parent ticket 下。评论的第一行是 `## Handoff`，格式如下：
+
+```markdown
+## Handoff — <日期> — <分支> @ <工作目录>
+- phase: <Create | Map | Converge | Downstream>
+- 本次做了: <一两句>
+- 已认领没做完: #<编号>（Note: <还剩什么>）| 无
+- 已决定还没写进 spec: <内容> | 无
+- 没提交或没推送的改动: <说明> | 无
+- 阻塞中的问题: QUES-<x> | 无
+- 怎么运行和测试: <命令>
+- 下一步: <一句>
+```
+
+每一项都要写。没有就写「无」，不能留空。
+
+「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
+
+## PIPE-H-F — 新的分支或工作目录接手
+
+一个新的分支或工作目录开始做一个已有的 feature 时：
+
+1. 读地图 issue（没有地图时读 parent ticket）和最新的一条交接评论，再找出这个 feature 里还带 `claimed` 标签的 issue；
+2. 写一条评论登记自己：`branch: <分支> @ <工作目录> — <这次要做什么>`；
+3. 按 PIPE-A-E 给用户一份进度回顾，再开始干活。比最新交接还新的、别的分支写的登记或交接，说明那个工作目录可能还在做，不去抢它仍然有效的认领。
+
+这个 feature 在 tracker 里还什么都没有时，接手不建任何东西，只告诉用户；地图由 wayfinder 建，ticket 由 spec-ticket 开。
+
+## PIPE-H-G — 提交说明里的 `Tracker:` 一行
+
+改了 `docs/features/` 下 spec 文档的提交，提交说明要有一行 `Tracker:`，指向这次工作所属的地图 issue 或 ticket，例如 `Tracker: cicidi/agent-job-tracker#12`。git 钩子只检查这一行的格式，不联网（ARD-CT 改 ARD-CQ）。
+
+用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件，例如 `.scratch/` 下的）。
+
+## PIPE-H-H — 旧的本地地图
+
+ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/features/<f>/raw/state/wayfinder/`。每一份都搬成 tracker 里的一个地图 issue，brief 搬成子 issue。同一个 feature 在几个工作目录里各有一份时，先合并成一个 issue。搬完以后，本地目录可以删掉。ARD-CT 之前开在别处的工单没有 `feature:` 标签，不搬，留在原来的 tracker。
+
+## Change Log
+
+| Date | Change |
+|------|--------|
+| 2026-12-07 | 初版：tracker 放在私有仓库，认领、交接清单、接手和 `Tracker:` 一行的规则（ARD-CT） |

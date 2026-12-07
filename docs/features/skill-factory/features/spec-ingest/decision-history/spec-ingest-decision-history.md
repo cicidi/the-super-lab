@@ -106,6 +106,8 @@ SDD 的 ARD-AJ 已定 spec-write 是写 spec 的入口。
 feature 还没确认时，放在 wayfinder 地图目录下（SDD 的 ARD-CH）。被否决的方案：只说放在 `raw/state/`，不给文件名。
 出处：用户 2026-11-24 同意；spec-review 报告第 6 条。
 
+**后来的修改。** 「feature 还没确认时，放在 wayfinder 地图目录下」已由 SDD 的 ARD-CT 改为放在 `docs/state/spec-ingest-<暂定名>/`。
+
 ### ARD-K
 
 理由：原先写的"wayfinder、implement、README"不对，`skills/implement/` 里没有对 to-spec 的引用。

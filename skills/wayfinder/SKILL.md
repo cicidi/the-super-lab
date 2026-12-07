@@ -2,8 +2,8 @@
 name: wayfinder
 description: |
   Use when planning work too large for one agent session, and in an SDD repo for
-  every spec task, however small: it keeps the progress map and asks before
-  commit whether to run spec-review. Charts a shared map
+  every spec task that has open decisions: it keeps the progress map in the
+  tracker and asks before commit whether to run spec-review. Charts a shared map
   of decision briefs on the issue tracker, resolves them one at a time until
   the route to the destination is clear.
 license: MIT
@@ -26,20 +26,20 @@ metadata:
   when_not_to_use: |
     When the work fits in one session. When requirements are already fully
     specified with tickets ready to implement. When you just need a quick
-    spec — use spec-ingest instead. (Exception: in an SDD repo the map is always
-    created — it is the progress record for every feature.)
+    spec — use spec-ingest instead. In an SDD repo, clear small work gets one
+    ticket from spec-ticket instead of a map (ARD-CT).
   audience:
     - developers
     - architects
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.31"
-  spec_built_at: "2026-12-05"
-  spec_git_sha: "77bad06"
+  spec_bundle_version: "1.0.32"
+  spec_built_at: "2026-12-07"
+  spec_git_sha: "ab3cdb6"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
+> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -62,7 +62,7 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 **SDD override.** In an SDD repo the committed docs (decision-history, PRD, design) are authoritative; a brief holds working notes only. Before the feature directory exists, the map may also hold the rough PRD and background.
 
-**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `.scratch/`). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is always the local layout in [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
+**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `.scratch/`). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
 
 ### The map body
 
@@ -113,9 +113,9 @@ Each brief is a **child issue** of the map; the tracker's issue id is its identi
 
 Each brief carries a `wayfinder:<type>` label — one of `research`, `prototype`, `grilling`, `task` (see [Brief Types](#brief-types)).
 
-A session **claims** a brief by assigning it to the dev driving the map (SDD: set `Status: claimed` in the brief file; see [SDD progress record](#sdd-progress-record-ard-ch)), **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned brief is unclaimed.
+A session **claims** a brief by assigning it to the dev driving the map (SDD: spec-ticket `claim`, a `claimed` label plus a `claimed-by:` comment; see [SDD progress record](#sdd-progress-record-ard-ch)), **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned brief is unclaimed (SDD: the newest live `claimed-by:` comment is the claim).
 
-Blocking uses the tracker's **native** dependency relationship — essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention (SDD: a `Blocked by: NN, NN` line of brief numbers; see [SDD progress record](#sdd-progress-record-ard-ch)). A brief is **unblocked** when every brief blocking it is closed (SDD: `Status: resolved`); the **frontier** is the open, unblocked, unclaimed children — the edge of the known.
+Blocking uses the tracker's **native** dependency relationship — essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention (the local layout: a `Blocked by: NN, NN` line of brief numbers; see [SDD progress record](#sdd-progress-record-ard-ch)). A brief is **unblocked** when every brief blocking it is closed as resolved (an out-of-scope close does not count); the **frontier** is the open, unblocked, unclaimed children — the edge of the known.
 
 The answer isn't part of the body — it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a brief are linked from the issue, not pasted in.
 
@@ -157,47 +157,90 @@ Choices are recorded so the skill reads them on every invocation.
 
 In the-super-lab's spec-driven development (SDD), wayfinder owns the progress
 rules of the pipeline design (PIPE-A-D, PIPE-A-E, PIPE-A-F, PIPE-H, PIPE-E-A).
-An SDD repo is one with `docs/features/spec-driven-development/`. There the
-tracker is upstream's local-markdown layout (mattpocock/skills
-`setup-matt-pocock-skills/issue-tracker-local.md`): a directory holding
-`map.md` plus one file per brief, `issues/NN-<slug>.md`. The operations follow
-upstream, plus two SDD statuses — `claimed` and `out-of-scope`:
+An SDD repo is one with `docs/features/spec-driven-development/`. Where
+progress and handoff live is set by ARD-CT; the full rules are in the pipeline
+design part `docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`.
 
-- **Brief header:** `Status:` (one of `open`, `claimed`, `resolved`, `out-of-scope`), `Type:` (`research`, `prototype`, `grilling` or `task` — the local stand-in for the `wayfinder:<type>` label) and `Blocked by:` (brief numbers `NN, NN`, or empty).
-- **Claim:** set `Status: claimed`. **Frontier:** open briefs whose blockers are all resolved; take the lowest number first.
-- **Resolve:** add a `## Answer` section, set `Status: resolved`, and append the one-line gist to map.md **Decisions so far**.
-- **Out of scope:** set `Status: out-of-scope`. It does **not** count as resolved for blocking: any brief listing it in `Blocked by:` must be re-scoped (drop the blocker) or ruled out of scope too.
-- **Work through the map:** invoke it with the map path, not a URL or number.
+**Feature, branch, session.** A feature has many branches and worktrees over
+time; a branch has many sessions. Progress and handoff belong to the
+**feature**, so they live in the tracker, never only in one session's context
+or in one worktree's ignored files.
 
-The **map is the progress record**:
+**The tracker.** It is named by the `tracker:` line: the project's
+`CLAUDE.local.md` first, then `~/.claude/CLAUDE.md`, else `local`. In SDD it is
+`github:cicidi/agent-job-tracker`, one private repo shared by every project.
+spec-ticket owns the tracker setting and the operations wayfinder shares with
+implement: `claim`, `done`, `handoff`, `resume` and single tickets. wayfinder
+runs its own map operations below with `gh --repo <tracker repo>`. The CLAUDE layer stores only the active map issue (or,
+with no map, the ticket), e.g. `cicidi/agent-job-tracker#12` (ARD-CG).
 
-| When | Map directory | Committed? |
-|---|---|---|
-| Before the feature name is confirmed | `docs/state/wayfinder-<working-name>/map.md` and `docs/state/wayfinder-<working-name>/issues/NN-<slug>.md` | No (`docs/state/` is gitignored) |
-| After the name is confirmed and `docs/features/<f>/` exists | move the whole directory to `docs/features/<f>/raw/state/wayfinder/` (map at `docs/features/<f>/raw/state/wayfinder/map.md`) | No (`raw/` is gitignored) |
+**When to create a map (ARD-CT).** Only when the work has open decisions:
+questions that need an interview, research or a prototype before anyone knows
+what to build. Clear, small work gets no map. spec-ticket opens one ticket for
+it, and progress and handoff hang on that ticket. This replaces ARD-CH's
+rule that every task gets a map.
 
-Never commit the map directory. One directory per feature, so efforts in
-progress at the same time never overwrite each other. In SDD mode,
-**always create the map**, even when it has no briefs: the map is the progress record
-for every feature (this overrides "you don't need a map" in
-[Chart the map](#chart-the-map) step 2). The map body starts with the SDD
-header block (`phase`, `feature`, `last_action`); before the name is
-confirmed, the working name, the rough PRD and the research background live in
-its **Rough PRD and background** section. The project's CLAUDE layer stores
-only the path of the active map: write it to `CLAUDE.local.md` if the repo has
-one, else `CLAUDE.md`; if neither exists, ask the user whether to create one
-(ARD-CG).
+**The map and briefs in the tracker:**
+
+- **Map:** one issue with the labels `wayfinder:map` and `feature:<f>`. Its
+  body starts with the SDD header block (`phase`, `feature`, `last_action`).
+  Before the name is confirmed, `<f>` is the working name, and the working
+  name, rough PRD and research background live in the map's **Rough PRD and
+  background** section. When the name is confirmed, change the label.
+- **Brief:** a sub-issue of the map with the labels `wayfinder:<type>` and
+  `feature:<f>`. Blocking uses the tracker's native blocked-by.
+- **Every query filters by `feature:<f>`**, because the tracker holds every
+  project's issues.
+- **Claim:** spec-ticket `claim` adds the `claimed` label and comments
+  `claimed-by: <branch> @ <worktree> <time>`. All sessions share one account,
+  so the assignee cannot tell them apart. A claim may be taken over once a
+  newer `handed-off:` comment exists, or after 24 hours.
+- **Frontier:** open sub-issues of the map with no live claim, whose every
+  blocker is closed as completed (a blocker closed as not planned still
+  blocks); take the lowest number first. Commands: [Frontier commands](#frontier-commands).
+- **Resolve:** comment the answer, close the issue, and append the one-line
+  gist to the map body's **Decisions so far**.
+- **Out of scope:** comment `out-of-scope: <why>` and close the issue as not
+  planned. It does **not** count as resolved for blocking: every brief it
+  blocks must be re-scoped (drop the blocker) or ruled out of scope too.
+- **Work through the map:** invoke it with the map issue
+  (`cicidi/agent-job-tracker#12` or its URL).
+
+### Frontier commands
+
+1. `gh issue view <map> --json subIssues --jq '.subIssues.nodes[]|select(.state=="OPEN")|.number'`.
+2. For each, `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){labels(first:20){nodes{name}} blockedBy(first:20){nodes{number state stateReason}}}}}'`.
+3. Keep the ones without the `claimed` label (or whose claim may be taken over, see spec-ticket `claim`) and
+   whose every blocker is `CLOSED` with `stateReason` `COMPLETED`. A blocker closed as
+   `NOT_PLANNED` is out of scope, not resolved: the brief it blocks must be re-scoped
+   (`gh issue edit <n> --remove-blocked-by <blocker>`) or ruled out of scope too.
+4. Take the lowest number. Resolve = comment the answer and `gh issue close <n>`; out of scope =
+   comment `out-of-scope: <why>` and `gh issue close <n> --reason "not planned"`.
+
+**Handoff (PIPE-A-G).** Before you stop, run spec-ticket `handoff` on the map
+issue. A new branch or worktree joining a feature runs spec-ticket `resume`
+first: it reads the map and the latest `## Handoff` comment, registers the
+branch, and then you give the recap.
+
+**Offline and tests (`tracker: local`).** The local-markdown layout of
+upstream (mattpocock/skills `setup-matt-pocock-skills/issue-tracker-local.md`):
+`.scratch/<f>/map.md` plus one file per brief, `.scratch/<f>/issues/NN-<slug>.md`,
+with a header of `Status:` (`open`, `claimed`, `resolved`, `out-of-scope`),
+`Type:` and `Blocked by: NN, NN`. Claim: set `Status: claimed`. Resolve:
+add a `## Answer` section and set `Status: resolved`. Out of scope: set
+`Status: out-of-scope`, with the same blocking rule as above. Never commit it.
 
 - **Recap on resume (PIPE-A-E).** When the user asks, or a conversation resumes,
-  read the map and the committed docs, then report: what was done, where things
-  stand, what remains, and the suggested next step. The recap is not committed.
+  read the map issue, its latest handoff comment and the committed docs, then
+  report: what was done, where things stand, what remains, and the suggested
+  next step. The recap is not committed.
 - **Blocking questions stop Downstream (PIPE-E-A).** The authoritative list of
   blocking questions is the feature design's Open Questions tracker: `QUES-*`
   rows with a blocking yes/no column, one tracker per feature. While any QUES
   row marked blocking = yes is open, do not
   start Downstream (impl-plan, test-plan, spec-ticket). A brief that works on such
   a question names its QUES id in its body. This is different from wayfinder's
-  own `Blocked by:` between briefs, which only orders briefs.
+  own blocked-by between briefs, which only orders briefs.
 - **What `phase` means (pipeline design PIPE-B to PIPE-F).** Create: fix a
   working name and collect background. Map: find what is known and unknown and
   decide whether to split; the feature directory is made when the human confirms.
@@ -220,10 +263,11 @@ one, else `CLAUDE.md`; if neither exists, ask the user whether to create one
   to committed docs, ask whether to run **spec-review** first. Put the answer in
   the commit message as a `Spec-Review:` line: the review report path, or
   `Spec-Review: skipped by user` when the user says no. Never skip silently, and
-  never write `skipped by user` unless the user said so. In a repo with the SDD
-  git hooks, a commit that changes spec docs is stopped when this line or the
-  feature's map is missing (ARD-CQ). Bypass with `git commit --no-verify` only
-  when the user says so.
+  never write `skipped by user` unless the user said so. Also add a `Tracker:`
+  line naming the map issue or ticket, e.g. `Tracker: cicidi/agent-job-tracker#12`
+  (ARD-CT). In a repo with the SDD git hooks, a commit that changes spec docs is
+  stopped when either line is missing (ARD-CQ, ARD-CT). Bypass with
+  `git commit --no-verify` only when the user says so.
 - **Decisions leave the map.** A decision with direction goes into
   decision-history, the PRD or the design via **spec-write**; the map only links it.
 
@@ -246,7 +290,7 @@ Fog only ever gathers _toward_ the destination. The destination fixes the scope,
 
 Out-of-scope work never graduates — the frontier stops at the destination — so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
 
-Ruling something out of scope is a scoping act, not a step on the route. When a brief that already exists turns out to sit past the destination — mis-scoped in while charting, or exposed by a resolution — **close it** (a closed brief is unambiguously off the frontier; SDD: closing it as out of scope does **not** unblock the briefs it blocks) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed brief (SDD: set `Status: out-of-scope`, then re-scope or rule out every brief that lists it in `Blocked by:`; see [SDD progress record](#sdd-progress-record-ard-ch)). It stays out of **Decisions so far**, which records the route actually walked — a scope boundary isn't a step on it.
+Ruling something out of scope is a scoping act, not a step on the route. When a brief that already exists turns out to sit past the destination — mis-scoped in while charting, or exposed by a resolution — **close it** (a closed brief is unambiguously off the frontier; SDD: closing it as out of scope does **not** unblock the briefs it blocks) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed brief (SDD: the out-of-scope operation, then re-scope or rule out every brief it blocks; see [SDD progress record](#sdd-progress-record-ard-ch)). It stays out of **Decisions so far**, which records the route actually walked — a scope boundary isn't a step on it.
 
 ## Spec site
 
@@ -257,7 +301,7 @@ deployed by GitHub Pages from master (ARD-CF, ARD-CD).
 
 ## Spec Creation & Spec-Review Checkpoint
 
-After all briefs are resolved (SDD: or `Status: out-of-scope`, with every brief it blocked re-scoped or ruled out too) and the map is done, before handing off to
+After all briefs are resolved (SDD: or closed as out of scope, with every brief it blocked re-scoped or ruled out too) and the map is done, before handing off to
 `spec-ticket`:
 
 ```
@@ -288,7 +332,7 @@ Wayfinder map done
 The spec-review checkpoint is a gate — it must pass before `spec-ticket` can run.
 In an SDD repo, Downstream / `spec-ticket` also requires that no open QUES row is
 marked blocking = yes (PIPE-E-A). A map with no briefs is not "done" by that
-fact alone: in SDD every feature has a map.
+fact alone: in SDD a map exists only while there are decisions to make.
 This ensures all documents are consistent, complete, and deployable before any
 implementation begins.
 
@@ -324,7 +368,7 @@ Two modes. Either way, **never resolve more than one brief per session** — wit
 User invokes with a loose idea.
 
 1. **Name the destination.** Run a `/grilling` and `/domain-modeling` session to pin down what this map is finding its way to — the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed. (SDD repo: still create the map — see [SDD progress record](#sdd-progress-record-ard-ch).)
+2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed. (SDD repo: no map either — spec-ticket opens one ticket for the work; see [SDD progress record](#sdd-progress-record-ard-ch).)
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
 5. **Fire the research subagents.** For each `research` brief you just created, spin up a `/research` subagent to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the brief.
@@ -332,10 +376,10 @@ User invokes with a loose idea.
 
 ### Work through the map
 
-User invokes with a map (URL or number; in an SDD repo, the map path). A brief is **optional** — without one, you pick the next decision, not the user.
+User invokes with a map (URL or number; in an SDD repo, the map issue such as `cicidi/agent-job-tracker#12`). A brief is **optional** — without one, you pick the next decision, not the user.
 
 1. Load the **map** — the low-res view, not every brief body.
-2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: set `Status: claimed`; see [SDD progress record](#sdd-progress-record-ard-ch)).
+2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
 3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use `/grilling` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced

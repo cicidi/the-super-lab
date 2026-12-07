@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.31"
-  spec_built_at: "2026-12-05"
-  spec_git_sha: "77bad06"
+  spec_bundle_version: "1.0.32"
+  spec_built_at: "2026-12-07"
+  spec_git_sha: "ab3cdb6"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.31` · built 2026-12-05 · git `77bad06`
+> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-pipeline
@@ -38,7 +38,7 @@ Design: `docs/features/spec-driven-development/features/pipeline/design/pipeline
 Illustrations, not gold. `blocking: true` stops Downstream. `blocking: false` does not.
 
 - **盖 shed**: Map interviews permit versus cost. Converge the PRD and design before any plan. Downstream writes impl-plan and test-plan together only when no open item is `blocking: true`.
-- **北京旅游**: Create keeps the trip in the wayfinder map `docs/state/wayfinder-<name>/` until the slug exists, then in `raw/state/wayfinder/`. An undecided hotel is an open item with `blocking: false` unless the user says the trip cannot be planned without it.
+- **北京旅游**: Create keeps the trip in a wayfinder map issue in the tracker, labelled `feature:<working name>` until the slug exists (ARD-CT). An undecided hotel is an open item with `blocking: false` unless the user says the trip cannot be planned without it.
 - **数学题**: Map asks which theorem. A definition still `UNKNOWN` and marked `blocking: true` stays in Converge.
 - **股票**: Map separates facts to look up from decisions the human makes. Downstream does not start while a `blocking: true` item is open.
 
@@ -46,14 +46,14 @@ Illustrations, not gold. `blocking: true` stops Downstream. `blocking: false` do
 
 ### Step 0: Phase & state
 
-1. If `<f>` not created: read/write progress in the wayfinder map `docs/state/wayfinder-<name>/` (**PIPE-H**, ARD-CH).
-2. If `<f>` exists: read `docs/features/<f>/raw/state/wayfinder/map.md`.
+1. Find the feature's map issue (labels `wayfinder:map`, `feature:<f>`) or parent ticket in the tracker (**PIPE-H**, ARD-CT); `<f>` is the working name before the slug exists.
+2. Run spec-ticket `resume`: read the latest `## Handoff` comment before anything else.
 3. Infer phase: Create | Map | Converge | Downstream.
 
 ### Step 1: Create (when needed)
 
 - Run **feature create** (walter-worker) or confirm existing `<f>`.
-- Capture rough PRD and search/context in the wayfinder map; the CLAUDE layer stores only the map path (ARD-CG).
+- Capture rough PRD and search/context in the wayfinder map; the CLAUDE layer stores only the map issue (ARD-CG, ARD-CT).
 
 ### Step 2: Map (when splitting or unknowns)
 
@@ -103,7 +103,7 @@ Do not treat the HTML as source of truth. If assembly exposes a spec error, **as
 
 ### NICE
 
-- [ ] Phase recorded in the wayfinder map
+- [ ] Phase recorded in the wayfinder map issue; spec-ticket `handoff` written before stopping
 - [ ] Map interview notes captured before structural splits
 
 ## Anti-Patterns

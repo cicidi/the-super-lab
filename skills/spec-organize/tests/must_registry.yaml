@@ -191,32 +191,32 @@ items:
     method: llm
     check: ''
   - id: MUST-AJ
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:93
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:94
     text: '7. 子问题（PRD-L）：每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。人没问到的盲区和风险，AI 必须主动提出来。'
     method: llm
     check: ''
   - id: MUST-BF
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:99
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:100
     text: '- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。'
     method: llm
     check: ''
   - id: MUST-BG
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:100
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:101
     text: '- **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。'
     method: llm
     check: ''
   - id: MUST-AK
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:169
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:170
     text: '有子问题的 feature，它的 design 必须有一张「子问题归属」表。纯标准或纯流程的 design 可以注明不适用。'
     method: llm
     check: ''
   - id: MUST-AL
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:175
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:176
     text: '- 归属只能是这三种之一。人没问到的盲区和风险，AI 必须主动加行。'
     method: llm
     check: ''
   - id: MUST-AM
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:176
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:177
     text: '- 依据必须能追溯；查不到写 `UNKNOWN`，不能写推测。'
     method: llm
     check: ''
