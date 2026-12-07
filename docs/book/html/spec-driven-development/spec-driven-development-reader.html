@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 78b555b · build 13 -->
+<!-- SDD reader · source .md · git 2b48da8 · build 14 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2648,6 +2648,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td>ARD-CS</td>
+<td>2026-12-06</td>
+<td>左侧目录每行同一字体、字号、字重，序号也一样；每行左边留同一列放展开符号，不展开的行留空</td>
+</tr>
+<tr>
 <td>ARD-CR</td>
 <td>2026-12-05</td>
 <td>新决定只改旧决定里一两句时，不划掉旧决定：新决定写明改了哪一句，旧决定的附录加一行指向新决定</td>
@@ -3129,6 +3134,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-cs"></a>
+<h4 id="ARD-CS">ARD-CS — 左侧目录对齐，字体一致</h4>
+<p><strong>原因。</strong> 序号是 12px，能展开的行用衬线字体，和标题不一样；展开符号排在标题前面，把能展开的行往右推了 24px，同一层对不齐。用户 2026-12-06 指出这两点，要求参考 Google 的做法。</p>
+<p><strong>规则。</strong> 左侧目录每一行用同一字体、字号、字重，标题前的序号也一样。每行左边留同一宽度的一列放展开符号，不展开的行这一列留空，所以同一层的序号和标题从同一位置开始。Google Material 的树和 Google Drive 的目录都这样做。</p>
+<p><strong>放弃的方案。</strong> 展开符号放到行的右边：标题前没有提示，不容易看出这行能展开。不展开的行也画一个淡的符号：多一个记号，读者会以为能点。</p>
+<p><strong>不划掉的决定。</strong> ARD-BI 不划掉：本条只给左侧目录加了样式规则，序号和层级不变。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cr"></a>
 <h4 id="ARD-CR">ARD-CR — 只改一两句时不划掉旧决定</h4>
 <p><strong>原因。</strong> 按 document-standard design 的 DSGN-J，只推翻旧决定的一部分也要整行划掉，并在新决定里重述仍然有效的部分；正文又不能链到划掉的决定。ARD-CM 改 ARD-AE、ARD-CO 改 ARD-BM、ARD-CQ 改 ARD-CH，都只改了一句，或者只加了一个例外。照规则划掉的话，每次都要重述整条旧决定，还要改掉 spec 和 skill 里几十处指向旧决定的链接。这三次用户都选了不划掉，2026-12-05 确认把这个做法写成规则。</p>
@@ -3383,6 +3394,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <a id="ard-bi"></a><a id="ard-bi--left-sidebar-numbers-and-hierarchy"></a>
 <h4 id="ARD-BI">ARD-BI — 左侧栏的序号和层级</h4>
 <p>左侧栏按层级排列，序号可见：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to。sub-feature 不放在 design 下面，而是单独一组，编号 10，每个 sub-feature 在这组下展开。design 的分篇和 reader 放在 3 design 下面。pipeline 在左侧目录里没有单独的页面，它的内容收在 reader 汇编页里。原因：读者先按顺序读 prd、决定、design，序号让顺序一眼可见。</p>
+<p><strong>后来的修改。</strong> 每行的字体和展开符号的位置由 <a href="#ard-cs">ARD-CS</a> 规定：序号和标题同一字体，展开符号占同一列。</p>
 <a id="ard-bh"></a><a id="ard-bh--deliverable-is-only-spec-write-and-spec-review"></a>
 <h4 id="ARD-BH">ARD-BH — 交付物只有 spec-write 和 spec-review</h4>
 <p>对外交付的只有两个 skill：spec-write 负责写，spec-review 负责审。<code>SPEC-STANDARD.md</code> 和 <code>SPEC-PRESENTATION.md</code> 是这两个 skill 要读的文件，不单独算交付物。spec-organize 和 spec-pipeline 也不在交付物里。ARD-AJ 只说了标准写在哪里，没说它们算不算交付物；本条补上这一点。标准文件后来增加到三份，见 <a href="#ard-bx">ARD-BX</a>。原因：使用者只调用 skill；标准文件单独交付没有用处。</p>
@@ -3783,6 +3795,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-05</td>
 <td>第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查</td>
+</tr>
+<tr>
+<td>2026-12-06</td>
+<td>新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条</td>
 </tr>
 </tbody></table>
 </div>
@@ -5774,7 +5790,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 13</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 14</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{
