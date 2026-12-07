@@ -31,7 +31,7 @@
       </header>
       
       <div class="doc-body">
-        <h2>skill-factory PRD</h2>
+        <h2 id="skill-factory-prd">skill-factory PRD</h2>
 <p><strong>Change Log</strong></p>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -47,7 +47,7 @@
 </tr>
 </tbody></table></div>
 <hr>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p>skill-factory is a curated, framework-agnostic collection of AI agent skills, each packaged as a self-contained directory with a <code>SKILL.md</code> file. It is designed to be <strong>opencode-native</strong> – any SKILL.md-aware agent can copy, fork, or move a skill between projects without modification. The project serves:</p>
 <ul>
 <li><strong>AI agent developers</strong> who want to create, edit, and share reusable capabilities.</li>
@@ -55,7 +55,7 @@
 <li><strong>Maintainers</strong> who oversee skill quality, consistency, and version control.</li>
 </ul>
 <p>The project has grown organically through 126 documented decisions, covering everything from skill creation workflows to import policies for external contributions. This PRD formalises the requirements for the platform itself.</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Goal</th>
 <th>Success Metric</th>
@@ -85,7 +85,7 @@
 <td>100% of skills contain no hard‑coded absolute paths; all config stored in <code>~/.person_info.md</code> or environment variables</td>
 </tr>
 </tbody></table></div>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li><strong>As a skill author</strong>, I want to scaffold a new skill using a guided 5‑phase workflow (<code>skill-create</code>) so that I produce a SKILL.md that follows the schema, includes examples, and deploys to the correct source repository.</li>
 <li><strong>As a skill maintainer</strong>, I want to edit an existing skill (<code>skill-edit</code>) with safety checks (source repo enforcement) and automatic deployment so that changes are version‑controlled and traceable.</li>
@@ -95,8 +95,8 @@
 <li><strong>As a documentation curator</strong>, I want the factory to automatically generate an <code>INDEX.md</code> with summaries and content type columns for all published skills.</li>
 <li><strong>As a power user</strong>, I want to aggregate decision logs and correction traces (<code>self-heal</code>, <code>self-analyze</code>) to continuously improve skill behaviour.</li>
 </ul>
-<h3>Functional Requirements</h3>
-<h4>4.1 Skill Lifecycle</h4>
+<h3 id="functional-requirements">Functional Requirements</h3>
+<h4 id="41-skill-lifecycle">4.1 Skill Lifecycle</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Requirement</th>
@@ -128,7 +128,7 @@
 <td>Not yet implemented.</td>
 </tr>
 </tbody></table></div>
-<h4>4.2 Skill Metadata &amp; Structure</h4>
+<h4 id="42-skill-metadata--structure">4.2 Skill Metadata &amp; Structure</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Requirement</th>
@@ -155,7 +155,7 @@
 <td>P1</td>
 </tr>
 </tbody></table></div>
-<h4>4.3 Quality Assurance</h4>
+<h4 id="43-quality-assurance">4.3 Quality Assurance</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Requirement</th>
@@ -177,7 +177,7 @@
 <td>P0</td>
 </tr>
 </tbody></table></div>
-<h4>4.4 Documentation &amp; Navigation</h4>
+<h4 id="44-documentation--navigation">4.4 Documentation &amp; Navigation</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Requirement</th>
@@ -199,7 +199,7 @@
 <td>P1</td>
 </tr>
 </tbody></table></div>
-<h4>4.5 Automation &amp; CI/CD</h4>
+<h4 id="45-automation--cicd">4.5 Automation &amp; CI/CD</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Requirement</th>
@@ -216,7 +216,7 @@
 <td>P0</td>
 </tr>
 </tbody></table></div>
-<h3>Non-Functional Requirements</h3>
+<h3 id="non-functional-requirements">Non-Functional Requirements</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Requirement</th>
@@ -253,7 +253,7 @@
 <td>Mandatory.</td>
 </tr>
 </tbody></table></div>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li><strong>Defining the full set of skills</strong> – The PRD covers the platform, not the content of individual skills. Existing skills (e.g., <code>youtube‑research‑pipeline</code>, <code>luma-event-scout</code>) are examples, not requirements.</li>
 <li><strong>Building a runtime agent</strong> – skill-factory does not ship its own AI agent; it relies on external SKILL.md‑aware agents (e.g., Claude via opencode).</li>
@@ -263,9 +263,9 @@
 <li><strong>Multi‑language support</strong> – All skills are currently English‑only; internationalisation is deferred.</li>
 <li><strong>Formal verification of skill correctness</strong> – Quality relies on testing skills (<code>auto-tdd</code>, <code>bug-hunt</code>) but not external theorem proving.</li>
 </ul>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>UNKNOWN：本 feature 的文档没有记录所需的人力、时间或预算。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -292,7 +292,7 @@
     <nav class="pager" aria-label="Previous and next"><span></span><a class="next" href="../decision-history/skill-factory-decision-history.html"><span class="label">Next</span>skill-factory — Decision History</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

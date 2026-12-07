@@ -31,11 +31,11 @@
       </header>
       
       <div class="doc-body">
-        <h2>skill-factory — skill 目录、调用关系与共性问题</h2>
+        <h2 id="skill-factory--skill-目录调用关系与共性问题">skill-factory — skill 目录、调用关系与共性问题</h2>
 <p>本篇是 <a href="skill-factory-design.html">skill-factory 设计</a> 的一个分篇（part）。 13 个必备章节只在入口文件里，本篇只回答三个问题。 第一，工厂里一共有哪些 skill，各自从哪里来。 第二，这些 skill 之间谁调用谁，连成了哪几条流水线，哪些调用已经断了。 第三，给每个 skill 反推规格（reverse-spec，即从现有代码和聊天记录倒推出需求和设计）时，反复出现了哪些共性问题。 本篇是汇总，细节都在各 skill 自己的规格里，这里只链接，不重复。 skill 的组成见 <a href="skill-factory-design-why-and-anatomy.html">为什么要做，一个 skill 怎么搭</a>，验证和安装见 <a href="skill-factory-design-verify-upgrade.html">怎么验证 skill，怎么安装和升级</a>。</p>
-<h3>证据从哪里来</h3>
+<h3 id="证据从哪里来">证据从哪里来</h3>
 <p>仓库事实以 HEAD <code>ca8efab</code>（2026-11-24）为准，引用 commit 短哈希。 <code>SKILL.md:行号</code> 形式的引用都指 HEAD <code>ca8efab</code> 的文件。 各 skill 的问题引用它自己 design 里 Open Questions 表的编号，例如&quot;auto-tdd 的 QUES-A&quot;。 QUES 是 open question（未决问题）的编号前缀。 <code>research</code> 的规格放在子 feature <code>find-unknowns</code> 下（find-unknowns 的 ARD-L）。 <code>raw/</code> 路径是有效证据，即使别人打不开（SPEC-STANDARD 的 ARD-BW）。 用户原话引用会话 id 前 8 位加日期，多数转引自各 skill 的 PRD。 找不到证据的地方写 UNKNOWN，不猜。 下文的&quot;建议&quot;都等用户决定，不是决策。</p>
-<h3>skill 目录</h3>
+<h3 id="skill-目录">skill 目录</h3>
 <p><strong><a class="id-ref" href="#DSGN-AF">DSGN-AF</a> 目录。</strong> HEAD 一共有 26 份 SKILL.md：<code>skills/</code> 下 17 份，<code>personal-skills/</code> 下 9 份。 <code>skills/spec-html-standard/</code> 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。 &quot;来源&quot;一列里，&quot;自写&quot;指需求出自用户自己的会话；&quot;导入&quot;指从别人的仓库拿来。 导入的 7 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 <code>source_author: mattpocock</code> 和 <code>source_url</code>。 SDD 指 spec-driven-development（从规格驱动开发）这个 feature。 5 个 SDD skill 归那个 feature 管，本篇只列出，不分析，见 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development 设计</a>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
@@ -229,7 +229,7 @@
 </tbody></table></div>
 <p>2026-11-24 注：to-spec、to-tickets 已移除（<code>5370f61</code>），由 <a href="../features/spec-ingest/design/spec-ingest-design.html">spec-ingest</a>、<a href="../features/spec-ticket/design/spec-ticket-design.html">spec-ticket</a> 取代。</p>
 <p>2026-11-24 注：两份规格已提交，子 feature 名为 <code>find-unknowns</code> 和 <code>youtube-research</code>。 初稿时它们标为 parked，原因是名字和已有 feature 重名：<code>research</code> 撞 <code>docs/features/discovery-research</code>，<code>youtube-research-pipeline</code> 撞 SDD 的 <code>pipeline</code> 子 feature（<code>raw/state/state-loop.md</code>）。 用户已定名，见上一句的注。</p>
-<h3>调用关系</h3>
+<h3 id="调用关系">调用关系</h3>
 <p><strong><a class="id-ref" href="#DSGN-AG">DSGN-AG</a> 怎么数一条调用。</strong> 本篇把&quot;一个 SKILL.md 让 agent 去用另一个 skill&quot;记作一条调用边。 写法有三种：<code>/名字</code> 这样的斜杠命令，正文里点名&quot;调用某 skill&quot;，以及&quot;配套 skill&quot;这类列表。 只在 When NOT to Use 里说&quot;改用某 skill&quot;的，算作转介，不算调用。 被调用的 skill 在本仓库和 <code>~/.claude/skills/</code> 下都找不到，就记为断边。 被调用的名字后来改了，SKILL.md 没跟着改，也记为断边。 以上边是逐个 grep 26 份 SKILL.md 得到的（HEAD <code>ca8efab</code>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-AH">DSGN-AH</a> 规划侧的调用。</strong> wayfinder 是调用最多的 skill。 它把待定的问题写成一张张 brief（问题卡片），按类型分给别的 skill 解决（<code>skills/wayfinder/SKILL.md:123-126</code>）。 research 类 brief 交给 <code>/research</code> 子 agent 无人值守地解决。 grilling 类 brief 交给 <code>/grilling</code> 和 <code>/domain-modeling</code> 一起和用户对话。 prototype 类 brief 交给 prototype。 接口表里，访谈一栏的默认实现是 grill-with-docs 加 domain-modeling（<code>SKILL.md:135</code>）。 交付前审查时，代码文件交给 matt-code-review（<code>SKILL.md:308</code>）。 grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 <code>/grilling</code>（<code>skills/grill-with-docs/SKILL.md:31</code>）。 这里有两条断边。 第一，<code>/grilling</code> 在本仓库和 <code>~/.claude/skills/</code> 下都不存在，wayfinder 和 grill-with-docs 都调用它（grill-with-docs 的 QUES-A，domain-modeling 的 QUES-C）。 第二，prototype 链接的 <a href="../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../skills/prototype/UI.md"><code>UI.md</code></a> 从没导入（<code>skills/prototype/SKILL.md:39-40</code>，prototype 的 QUES-A）。 matt-code-review 只在 <code>~/.claude/skills/</code> 下有一份部署副本，本仓库和 walter-worker 的 <code>skills/</code> 下都没有它的源，出处是 UNKNOWN。</p>
 <pre class="mermaid">flowchart LR
@@ -326,7 +326,7 @@
 </tr>
 </tbody></table></div>
 <p>wayfinder 里原来也有 5 处 doc-review，commit <code>688cace</code>（2026-11-24 09:29）已改成 spec-review。 to-spec、to-tickets、wayfinder 三份规格写在这次修改之前，所以它们说&quot;wayfinder 仍写 doc-review&quot;已经过时，见 <a class="id-ref" href="#DSGN-AW">DSGN-AW</a>。</p>
-<h3>流水线</h3>
+<h3 id="流水线">流水线</h3>
 <p><strong><a class="id-ref" href="#DSGN-AK">DSGN-AK</a> wayfinder 交付流水线。</strong> 这是本仓库最完整的一条流水线，从模糊的想法一直走到代码。 第一段是规划：wayfinder 建地图，把 brief 分给 research、grilling、prototype 去解决（<a class="id-ref" href="#DSGN-AH">DSGN-AH</a>）。 第二段是写规格：普通仓库用 to-spec 发一个 issue，SDD 仓库用 spec-write 写进 <code>docs/features/</code>。 第三段是关口：spec-review 审过，才能拆工单。 第四段是交付：to-tickets 拆工单，auto-tdd 按工单写代码（<a class="id-ref" href="#DSGN-AI">DSGN-AI</a>）。 2026-11-24 注：to-spec、to-tickets 已移除，流水线现为 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd。 spec-ticket 为每个 feature 开一张母工单，再为每条 IMPL-* 开一张工单（<a href="../features/spec-ticket/design/spec-ticket-design.html">spec-ticket</a>）。 这条链现在有三处走不通。 grilling 类 brief 是默认类型（<code>skills/wayfinder/SKILL.md:125</code>），但它要的 <code>/grilling</code> 不存在。 research 类 brief 期待一个无人值守、产出带出处 markdown 的子 agent，但 research 的两条分支都先问用户问题（research 草稿的 QUES-A）。 prototype 类 brief 走 UI 或逻辑分支时，要读的两份说明文件不存在。 另外，用户要求所有代码都要审查，但 wayfinder 让 prototype brief 跳过审查关口（prototype 的 QUES-B）。</p>
 <p><strong><a class="id-ref" href="#DSGN-AL">DSGN-AL</a> 视频流水线。</strong> 视频相关的 6 个 skill 都在 <code>personal-skills/</code>，它们没有一个总入口来串联。 create-video-workflow 把研究文档变成演示、视频或网站，分 7 个阶段。 transcribe-audio 说自己服务于 create-video-workflow 的第 1 阶段（<code>personal-skills/transcribe-audio/SKILL.md:7</code>）。 但 create-video-workflow 并不调用它，而是把纯音频素材记为缺口（<code>personal-skills/create-video-workflow/SKILL.md:85</code>，create-video-workflow 的 QUES-D）。 hvg 仓库里的那份 create-video-workflow 加过这一步路由，本仓库的副本没有跟上（transcribe-audio 的 QUES-C）。 youtube-summarize 自带一套 Whisper 转写和 easyocr 截图识别（<code>personal-skills/youtube-summarize/SKILL.md:64-65</code>）。 这和 transcribe-audio、pic-to-txt 的功能重复，但它不调用这两个 skill（transcribe-audio 的 QUES-B，youtube-summarize 的 QUES-D）。 youtube-research-pipeline 的第 0 步调用 pic-to-txt 的 <code>ocr.py</code>，但路径指向已不存在的目录（<a class="id-ref" href="#DSGN-AJ">DSGN-AJ</a>）。 它的第 1 步派 3 个并行子 agent 查资料，这些是它自己的子 agent，不是 research skill。 video-production-pip-style 是一份手工指南，在&quot;配套资源&quot;一节列了 youtube-research-pipeline、pic-to-txt 和 doc-organize（<code>personal-skills/video-production-pip-style/SKILL.md:364-366</code>）。 把 youtube-summarize 和 youtube-research-pipeline 合成一个 <code>/youtube</code> 的提议，2026-08-02 被推迟（youtube-summarize 的 QUES-B）。</p>
 <pre class="mermaid">flowchart LR
@@ -340,7 +340,7 @@
   VPP --&gt; DO</pre>
 <p>图中虚线不是调用：第一条是 transcribe-audio 单方面声称，第二条是功能重复。</p>
 <p><strong><a class="id-ref" href="#DSGN-AM">DSGN-AM</a> 自愈和 bug 循环。</strong> 自愈（self-heal）指 AI 记下用户对它的纠正，同类纠正重复出现后，自动写成预防规则。 这件事集中在 bug skill 的三条分支里（<a href="../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a>）。 Hunt 分支找根因并修好，第 5 阶段问用户要不要跑 Heal 分支（<code>SKILL.md:94</code>）。 Report 分支把 walter-worker 自身的问题写成 GitHub issue，然后也接 Heal 分支（<code>SKILL.md:108</code>）。 Heal 分支把纠正写进 <code>.self-healing/traces/</code>，同类纠正出现 2 次以上，就把规则注入项目 CLAUDE.md 的 SELF-ANALYZE 块（<code>SKILL.md:116-139</code>）。 research 在 When NOT to Use 里说，已经在实现阶段就改用 <code>/bug hunt</code>（<code>skills/research/SKILL.md:43</code>）。 auto-tdd 的完成标准要求修代码时，连同放过这个 bug 的 spec 和 skill 一起修（<code>skills/auto-tdd/SKILL.md:123</code>）。 这个循环现在不会自己转起来。 <code>~/.claude/hooks/on-self-heal.sh</code> 文件存在，但没有在 <code>~/.claude/settings.json</code> 里注册（本篇 2026-11-24 核对，bug 的 QUES-D）。 Report 分支写死了目标仓库 <code>cicidi/walter-worker</code>（<code>SKILL.md:107</code>，bug 的 QUES-C）。 全局 CLAUDE.md 里还有一个 walter-worker-fix skill 处理同一类问题，两者没有分工（bug 的 QUES-F）。</p>
-<h3>共性问题</h3>
+<h3 id="共性问题">共性问题</h3>
 <p>下面每一条问题都在至少两个 skill 里出现过，并附上 commit 证据和受影响的 QUES。</p>
 <p><strong><a class="id-ref" href="#DSGN-AN">DSGN-AN</a> 2026-08-02 的合并删掉了用户要过的功能。</strong> commit <code>6086424</code> 把 38 个 ai-coworker skill 合成 11 个。 bug 的合并输入是本仓库的旧副本，不是 walter-worker 里的新版（bug 的 decision-history）。 结果是用户要过的改动和测试场景被删了。 auto-tdd：每做一点就提交、每 30 分钟自查一次都被删（auto-tdd 的 QUES-A、QUES-B），7bfe010 版的 5 个测试场景也删了。 bug：先收集证据再推理、深挖模式、先选仓库、先检查 hook 都被删（bug 的 QUES-A 到 QUES-D）。用户 06-23 要的新版只在 walter-worker 历史里（f8b7ffb、6511f37、5138ea3）。 skill：合并前 skill-import 的描述写着&quot;preserving original authorship&quot;（<code>git show 6086424^:ai-coworker-skills/skill-import/SKILL.md</code> 第 7 行），合并后没有了（skill 的 QUES-C）。 research：实现后的小测验和实现中的再访谈被删（research 草稿的 QUES-B、QUES-C），用户后来用过&quot;/research 你来考考我&quot;（d8d2da7f）。 是有意删减还是合并时漏掉，各 skill 的 decision-history 都写 UNKNOWN。</p>
 <p><strong><a class="id-ref" href="#DSGN-AO">DSGN-AO</a> 从 mattpocock/skills 导入时只拿了 SKILL.md。</strong> 2026-08-02 一天导入了 7 个 skill，多数 commit 只加了一个 SKILL.md。 grill-with-docs（<code>6835420</code>）只有 31 行，它要调用的 <code>/grilling</code> 是上游另一个 skill，没有一起导入（grill-with-docs 的 QUES-A）。 prototype（<code>78242fa</code>）只加了 SKILL.md，上游的 <a href="../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../skills/prototype/UI.md"><code>UI.md</code></a> 和 <code>agents/</code> 都没拿（prototype 的 QUES-A）。2026-11-05 用户实际使用时碰到了这个问题（会话 1afe4b90，见 prototype 的 design）。 domain-modeling（<code>f6255af</code>）是反例，它一起导入了 <a href="../../../../../skills/domain-modeling/ADR-FORMAT.md"><code>ADR-FORMAT.md</code></a> 和 <a href="../../../../../skills/domain-modeling/CONTEXT-FORMAT.md"><code>CONTEXT-FORMAT.md</code></a>。 导入后也没跟进上游更新：grill-with-docs 缺上游后来加的 <code>disable-model-invocation: true</code>（grill-with-docs 的 QUES-B），domain-modeling 缺 META.yaml（domain-modeling 的 QUES-D）。 <code>/skill import</code> 的步骤里没有&quot;检查依赖的文件和 skill 是否一并导入&quot;这一步（<a href="../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a>，skill 的 QUES-B）。</p>
@@ -352,7 +352,7 @@
 <p><strong><a class="id-ref" href="#DSGN-AU">DSGN-AU</a> 原作者出处丢了。</strong> 用户最初要求导入的 skill &quot;复合版权，著名出处&quot;（ses_14b5b4b7，2026-06-10，见 why-and-anatomy 篇的 <a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a>）。 auto-tdd 的基本模式来自 mattpocock/skills，commit d98ed8d（2026-06-11）删掉了 <code>source</code> 字段（auto-tdd 的 QUES-F）。 research 只在正文提到原文作者，<code>source</code> 和 <code>source_url</code> 字段没有了（research 草稿的 QUES-D）。 <code>/skill import</code> 的步骤里不记录原作者（skill 的 QUES-C，见 <a class="id-ref" href="#DSGN-AN">DSGN-AN</a>）。 2026-08-02 导入的 7 个 skill 倒是都带了 <code>source_author</code> 和 <code>source_url</code>。</p>
 <p><strong><a class="id-ref" href="#DSGN-AV">DSGN-AV</a> 仓库里的说明和实际不一致。</strong> <code>.scratch/</code> 没有被 gitignore，但 commit <code>e1465f1</code> 说它被忽略了（<code>git check-ignore</code> 于 2026-11-24 核对，to-tickets 的 QUES-D）。 本地工单因此可能被误提交。 grill-with-docs 和 domain-modeling 的导入日期，<a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 写 2026-07-25，git 是 2026-08-02（grill-with-docs 的 QUES-C）。 domain-modeling 把 ADR 写到 <code>docs/adr/</code>，本仓库的标准要求写进 decision-history（domain-modeling 的 QUES-A）。</p>
 <p><strong><a class="id-ref" href="#DSGN-AW">DSGN-AW</a> 有三份规格写完当天就部分过时。</strong> to-spec（<code>1c6b5b3</code>，05:52）、to-tickets（<code>598e86a</code>，06:24）、wayfinder（<code>3ed20a5</code>，06:53）的规格写于 2026-11-24 上午。 同日 09:29 的 <code>688cace</code> 把 wayfinder 里的 doc-review 全部改成了 spec-review。 所以 to-spec 的 QUES-F、to-tickets 的 QUES-F、wayfinder 的 QUES-D 里&quot;wayfinder 仍写 doc-review&quot;这半句已不成立。 wayfinder 的 QUES-D 里关于 <code>/grilling</code> 的另半句仍成立。 这说明逐个反推规格时，被引用的 SKILL.md 可能在同一天又被改动。</p>
-<h3>建议的修复</h3>
+<h3 id="建议的修复">建议的修复</h3>
 <p>下表是建议，等用户决定，不是决策。 &quot;严重度&quot;指不修会怎样：高是 skill 会损坏用户的东西或核心流水线走不通，中是某个 skill 跑不通，低是规格和现实不符但不影响运行。 &quot;工作量&quot;小指一处到几处文字改动，中指要补文件或改流程，大指要重新设计。 顺序一列只是位置，不是永久编号。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>顺序</th>
@@ -491,7 +491,7 @@
 <td id="DSGN-AW"><a class="id-ref" href="#DSGN-AW">DSGN-AW</a></td>
 </tr>
 </tbody></table></div>
-<h3>未知项</h3>
+<h3 id="未知项">未知项</h3>
 <ul>
 <li>matt-code-review 和 commit 两个 skill 的源在哪个仓库：只在 <code>~/.claude/skills/</code> 下找到部署副本，UNKNOWN。</li>
 <li>08-02 合并删掉那些功能是有意还是遗漏：各 skill 的 decision-history 都写 UNKNOWN。</li>
@@ -499,7 +499,7 @@
 <li>create-video-workflow v3 是否完整跑通过：UNKNOWN（create-video-workflow 的 design）。</li>
 <li>hvg 仓库的 commit b805482 本篇没有在 hvg 仓库里重新核对，转引自 create-video-workflow 的 design。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -522,7 +522,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="skill-factory-design.html"><span class="label">Previous</span>skill-factory Specification</a><a class="next" href="skill-factory-design-verify-upgrade.html"><span class="label">Next</span>skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

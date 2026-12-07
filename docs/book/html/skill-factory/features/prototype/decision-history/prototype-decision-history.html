@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>prototype — 决策记录</h2>
+        <h2 id="prototype--决策记录">prototype — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>prototype</code> 这个 skill 的关键决策。 需求见 <a href="../prd/prototype-prd.html">PRD</a>，设计见 <a href="../design/prototype-design.html">design</a>。 Claude Code 会话原文没有保留；下文引用 <code>~/.claude/history.jsonl</code> 里用户输入的会话 id 前缀和时间。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -70,7 +70,7 @@
 <td>直接导入 Matt Pocock 的版本，不自己从头写</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：commit 93d4a4a 把所有 skill 收进同一个 <code>skills/</code> 目录，prototype 只是其中之一。 被否决的方案：保留单独的 <code>import-skills/</code> 目录。这次移动的讨论没有找到，理由属于 UNKNOWN。 出处：commit 8d451059 先把 skill-factory 仓库的 import-skills 并入本仓库根目录，93d4a4a 再移到 <code>skills/</code>。</p>
 <h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -83,7 +83,7 @@
 <p>理由：用户读完 wayfinder 及其依赖后说&quot;这个wayfind 大部分我是同意的。 我也想使用&quot;（d8d2da7f，17:22）。 导入前用户问过&quot;what about prototype?&quot;（同一会话 12:12），助手当时的回答没有保留。 被否决的方案：自己写一个原型 skill。用户为何认可这个版本，属于 UNKNOWN。</p>
 <h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p>理由：本地 SKILL.md 正文与 fa460cb 一致。6bcbcb0 把逻辑分支改成 HTML 演示，取 HEAD 会对不上。 被否决的方案：取 HEAD；连 <code>agents/</code> 一起导入（fa460cb 时还没有）。 出处：用户 2026-11-24 审阅回复（&quot;D2 yes&quot;）；mattpocock/skills 的 fa460cb。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -102,7 +102,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/prototype-design.html"><span class="label">Previous</span>prototype — 用完就扔的原型</a><a class="next" href="../../skill/prd/skill-prd.html"><span class="label">Next</span>skill — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

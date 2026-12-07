@@ -14,6 +14,14 @@
 # Bypass once: git push --no-verify
 set -euo pipefail
 
+# git hands GIT_DIR to a hook that runs in a linked worktree (not in the main
+# checkout). This hook works in a second worktree and runs tests that `git
+# init` and commit in temp folders; with the variable set, those commands act
+# on this repository instead. On 2026-12-05 that put two test commits on the
+# branch being pushed and set core.bare to true, which broke the main checkout.
+# shellcheck disable=SC2046
+unset $(git rev-parse --local-env-vars)
+
 FRESH=skills/spec-organize/tests/test_judge_freshness.py
 VERDICTS=(skills/spec-organize/tests/judgments/v1-deepseek-flash.yaml
           skills/spec-organize/tests/judgments/annotations-v1-deepseek-flash.yaml)

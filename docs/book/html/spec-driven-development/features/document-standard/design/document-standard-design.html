@@ -31,7 +31,7 @@
       </header>
       
       <div class="doc-body">
-        <h2>Document Standard — 文档标准</h2>
+        <h2 id="document-standard--文档标准">Document Standard — 文档标准</h2>
 <p>本篇规定 <code>docs/features/</code> 下的 feature 文档怎么写：有哪几种文档、放在哪、叫什么名字、最长多少行、开头写什么、必须有哪些章节、编号怎么起、出现矛盾以谁为准。本篇不规定 skill 怎么拆文件、怎么加载这些规则，那属于实现。</p>
 <p>相关文档：</p>
 <ul>
@@ -101,7 +101,7 @@
 <td>给人读的 reader HTML，见<a href="document-standard-design-spec-reader-html.html">分篇</a></td>
 </tr>
 </tbody></table></div>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>feature 文档一多，如果没有统一标准，会出现四类问题：</p>
 <ul>
 <li>两份文档说法不一致时，不知道以哪份为准，AI 就会悄悄改掉其中一份。</li>
@@ -109,20 +109,20 @@
 <li>分不清一份文档是「过时了」还是「写错了」。</li>
 <li>同一个事实写在好几处，改了一处，其他几处还是旧的。</li>
 </ul>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>用一份契约规定所有文档共同遵守的格式，再用几条补充规则处理语义和流程上的问题：</p>
 <ul>
 <li><strong>契约（<a class="id-ref" href="#DSGN-A">DSGN-A</a>，包含 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-F">DSGN-F</a>）</strong>：类型、路径、行数、不能提交的文件、INDEX 和 book、frontmatter、章节、编号。大多数 <span class="lvl lvl--must">MUST</span> 规则在这里，脚本可以自动检查。</li>
 <li><strong>补充规则（<a class="id-ref" href="#DSGN-G">DSGN-G</a> 到 <a class="id-ref" href="#DSGN-L">DSGN-L</a>）</strong>：冲突以谁为准、design 写什么、内容优先级、决定怎么记、撞名怎么办、检查模式。这些多数要靠 spec-review 判断。</li>
 <li><strong>质量门槛（<a class="id-ref" href="#DSGN-M">DSGN-M</a>）</strong>：把上面的规则分成 <span class="lvl lvl--must">MUST</span> 和 <span class="lvl lvl--nice">NICE</span>。</li>
 </ul>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为写 spec 的人，我想知道文档放在哪、叫什么、最长多少行、哪份说了算。</li>
 <li>作为审 spec 的人，我希望格式规则能由脚本检查；内容上的问题只报告，不被悄悄改掉。</li>
 <li>作为 AI，我希望 frontmatter、编号、Change Log 的规则写得明确，不用猜。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <ul>
 <li>本篇的规则会摘要写进 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a>；reader design 的规则摘要写进 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>。spec-write 和 spec-review 读的是这三份摘要（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BX">ARD-BX</a>）。摘要和本篇不一致时，先改本篇，再改摘要。</li>
 <li>格式类的 <span class="lvl lvl--must">MUST</span> 由检查脚本执行；内容类的问题由 spec-review 报告。</li>
@@ -130,7 +130,7 @@
 <li>已有的不合规文档不迁移，只报告（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a>）。</li>
 <li>本篇是一份纯标准，「子问题归属表」不适用（pipeline design 的 PIPE-L 允许这样注明）。还没定的事项和它们的负责人见 <a href="#open-questions">Open Questions</a>。</li>
 </ul>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Document Contract</h4>
 <p>文档契约由下面五条组成：<a class="id-ref" href="#DSGN-B">DSGN-B</a> 规定类型和路径，<a class="id-ref" href="#DSGN-C">DSGN-C</a> 规定哪些不能提交，<a class="id-ref" href="#DSGN-D">DSGN-D</a> 规定 INDEX 和 book，<a class="id-ref" href="#DSGN-E">DSGN-E</a> 规定格式，<a class="id-ref" href="#DSGN-F">DSGN-F</a> 规定编号。</p>
 <h5 id="DSGN-B"><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 文档类型、目录、文件名、行数上限、拆分</h5>
@@ -675,31 +675,31 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>问题清单里写的总数和各状态的数量，等于实际行数（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BB">ARD-BB</a>）。</li>
 <li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）。</li>
 </ul>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="../../../test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 <span class="lvl lvl--must">MUST</span> 和禁止事项，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>写 spec 的阶段怎么安排，见 pipeline design。</li>
 <li>一次性把所有旧文档迁移到新标准。旧文档逐步改到合规即可。</li>
 <li>检查规则在 CI 或 skill 里具体怎么实现（拆几个文件、写什么 prompt、用什么 hook）。</li>
 <li>把「自动发现文档和代码不一致」做成产品。</li>
 </ul>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p><strong>历史上不合规的例子。</strong> 例如 <code>skill-factory/design/</code> 等。将来要迁移时，按 <a class="id-ref" href="#DSGN-M">DSGN-M</a> 逐项处理。</p>
 <p><strong>2026-11-07 加入的规则在哪里。</strong> 这些规则来自 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AM">ARD-AM</a> 到 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BE">ARD-BE</a>。其中的 <span class="lvl lvl--must">MUST</span> 已经写进对应小节的正文：翻译副本在 <a class="id-ref" href="#DSGN-C">DSGN-C</a>；引用代码、impl-plan 正文、未决问题清单在 <a class="id-ref" href="#DSGN-E">DSGN-E</a>；对照表和旧锚点在 <a class="id-ref" href="#DSGN-F">DSGN-F</a>。其余的是 <span class="lvl lvl--nice">NICE</span>，列在 <a class="id-ref" href="#DSGN-M">DSGN-M</a>。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
 <li><strong>只用一种 <code>spec</code> 类型装下所有内容：</strong> 放弃。文档会越来越大，也没法按关注点分开写（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）。</li>
 <li><strong>按 initiative 而不是按 feature 组织目录：</strong> 放弃。和已有的 <code>docs/features/</code> 目录结构冲突。</li>
 <li><strong>frontmatter 用 <code>status</code> 而不是 <code>health</code>：</strong> 放弃（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。</li>
 <li><strong>所有规则都是 <span class="lvl lvl--must">MUST</span>：</strong> 放弃。纯格式规则太多，作者只好把文档写得像给机器读的（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。</li>
 </ul>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <ul>
 <li>文档类型和必需章节偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>），能缓解一些。</li>
 <li>机械检查只能检查结构，检查不了内容写得好不好。</li>
 </ul>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>应对</th>
@@ -717,7 +717,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>每个检查都配有必须报错的反例（parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a>）；发现漏洞记进 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-P">IMPL-P</a></td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <p>本表是 document-standard 这个 feature 唯一的未决问题清单（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -762,13 +762,13 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>否</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <ul>
 <li>必需章节可以撤回：同时改 <a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 和 <code>sections.py</code> 三处，旧文档补上章节即可，没有数据要迁移。</li>
 <li>给必需章节改名属于新规则：旧文档还用旧名字，检查必需章节的脚本 <code>sections.py</code> 会报错，所以要同一批修改所有文档。</li>
 <li><span class="lvl lvl--must">MUST</span> 和 <span class="lvl lvl--nice">NICE</span> 的划分可以调整：改 <a class="id-ref" href="#DSGN-M">DSGN-M</a> 和 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BN">ARD-BN</a>，再同步检查脚本。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -987,7 +987,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="document-standard-design-spec-reader-html.html"><span class="label">Previous</span>Document Standard — 给人读的 HTML 页面（Design）</a><a class="next" href="../../research-standard/prd/research-standard-prd.html"><span class="label">Next</span>Research Standard — 研究类题目的文档需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -31,18 +31,18 @@
       </header>
       
       <div class="doc-body">
-        <h2>Research Standard — 研究类题目的文档需求</h2>
-<h3>Overview</h3>
+        <h2 id="research-standard--研究类题目的文档需求">Research Standard — 研究类题目的文档需求</h2>
+<h3 id="overview">Overview</h3>
 <p>parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a> 规定，这套 spec 方法不只用于软件，也用于股票分析这类有门槛的难题。实际写股票研究（<code>~/project/stock</code> 里的英伟达研究）时发现，prd、design、impl-plan 这些名字是为写软件起的。研究类题目套用它们，读者看不出每篇文档在研究里扮演什么角色；证据也没有可以提交的位置，只能塞进 decision-history 的分篇。</p>
 <p>本篇整理用户在 2026-11-25 到 11-27 的讨论，列出研究类题目对文档的需求。具体做法写在 <a href="../design/research-standard-design.html">research-standard design</a>，对应的决定是 parent decision-history 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>。</p>
 <p>这里的「研究」指的是这样一类题目：最后交付的是对一个问题的认识和判断，而不是一个做出来的系统。股票分析只是其中一种。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <ul>
 <li>研究类题目的读者打开文档目录，就能从文档名看出每篇的角色。衡量方式：每种文档的名字都来自学术研究或情报分析的常用说法（<a class="id-ref" href="#PRD-A">PRD-A</a>）。</li>
 <li>每个判断都能追到证据，证据在提交的文档里，而不是只在本地草稿里。衡量方式：每条判断至少链到一条证据，或者写明 <code>UNKNOWN</code>（<a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-C">PRD-C</a>）。</li>
 <li>写下的预测到期后有人回来核对，核对结果会改回判断和结论。衡量方式：每条预测都有验证日期，到期后有验证记录（<a class="id-ref" href="#PRD-E">PRD-E</a>）。</li>
 </ul>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为研究者，我想把研究问题、范围和目标写在一处，这样研究不会越做越散。</li>
 <li>作为研究者，我想把每一个判断单独记下来，写清依据、反面证据和信心，这样以后能知道当时为什么这样判断。</li>
@@ -50,7 +50,7 @@
 <li>作为研究者，我想在 9 月写下「11 月会怎样」的预测，12 月回来核对准不准，并且把结果记下来，这样我的判断会越来越准。</li>
 <li>作为读者，我想核对每条证据的出处，即使原文因为版权不能放进仓库。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>需求</th>
@@ -107,18 +107,18 @@
 <td>用户 2026-11-27；<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a></td>
 </tr>
 </tbody></table></div>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>检查脚本和 skill 怎么实现对这套文档的支持。那是 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 和 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AD">IMPL-AD</a>。</li>
 <li>给 <code>~/project/stock</code> 里已有的英伟达研究补上 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a> 的新字段。什么时候补由人决定，见 design 的 <a class="id-ref" href="../design/research-standard-design.html#QUES-E">QUES-E</a>。</li>
 <li>给出投资建议。这是具体研究自己的约束，写在各研究的 proposal 里。</li>
 </ul>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <ul>
 <li>外部 skill：academic-research-skills plugin（https://github.com/Imbad0202/academic-research-skills ，许可证 CC BY-NC 4.0：署名后可以非商业使用，禁止商用），2026-11-26 已按用户级装好。</li>
 <li>现有的文档标准：<a href="../../document-standard/design/document-standard-design.html">document-standard design</a>。</li>
 </ul>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>日期</th>
 <th>改了什么</th>
@@ -141,7 +141,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../document-standard/design/document-standard-design.html"><span class="label">Previous</span>Document Standard — 文档标准</a><a class="next" href="../design/research-standard-design.html"><span class="label">Next</span>Research Standard — 研究类题目的文档标准</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

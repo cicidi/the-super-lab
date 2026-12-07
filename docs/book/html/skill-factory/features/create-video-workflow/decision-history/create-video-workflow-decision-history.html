@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>create-video-workflow — 决策记录</h2>
+        <h2 id="create-video-workflow--决策记录">create-video-workflow — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>create-video-workflow</code> 这个 skill 的关键决策。 需求见 <a href="../prd/create-video-workflow-prd.html">PRD</a>，设计见 <a href="../design/create-video-workflow-design.html">design</a>。 2026-07-22 之前的决策发生在 hackathon-video-gen 仓库，那里的 commit 号前标&quot;hvg&quot;。会话按 id 前 8 位引用。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -125,7 +125,7 @@
 <td><del>5 步加 3 个检查点，把创业故事想法做成 60 秒短视频</del> 已被 <a href="#ard-g">ARD-G</a> 取代</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-Q"><a class="id-ref" href="#ARD-Q">ARD-Q</a></h4>
 <p>理由：commit c44e983 把 doc-organize 换成 spec-organize 和 spec-write；spec-organize 不是入口 skill。 本条修改了 <a class="id-ref" href="#ARD-E">ARD-E</a> 里 doc-organize 的部分；检查点的规则不变。 被否决的方案：指向 spec-organize。出处：用户 2026-11-24 审阅回复；commit c44e983。</p>
 <h4 id="ARD-P"><a class="id-ref" href="#ARD-P">ARD-P</a></h4>
@@ -160,7 +160,7 @@
 <p>理由：用户说不要绑定在创业者叙事上，把它分析成一个故事模板，再加一个模仿网络节奏的搞笑模板（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a>）。 出处：会话 18d4bf16（2026-04-18）；hvg c440a27 的 Step 0 &quot;Pick template&quot;。 被 <a class="id-ref" href="#ARD-G">ARD-G</a> 取代：v3 用灵活大纲代替模板，也不再问用户要不要模板，见 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#QUES-C">QUES-C</a>。</p>
 <h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：第一版面向不懂技术的创业者，从一个想法做出 60 秒短视频，有 3 个人工审阅点（hvg commit 35b8eda 的说明）。 发起这一版的对话没有找到，属于 UNKNOWN。 被 <a class="id-ref" href="#ARD-G">ARD-G</a> 取代；v3 的 When NOT to Use 仍让已有成稿的短视频走&quot;git 历史里的旧 5 步流程&quot;。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -179,7 +179,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/create-video-workflow-design.html"><span class="label">Previous</span>create-video-workflow — 研究文档变内容</a><a class="next" href="../../doc-protect/prd/doc-protect-prd.html"><span class="label">Next</span>doc-protect — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

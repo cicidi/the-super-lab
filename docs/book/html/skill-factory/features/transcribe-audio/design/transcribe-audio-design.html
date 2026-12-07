@@ -31,21 +31,21 @@
       </header>
       
       <div class="doc-body">
-        <h2>transcribe-audio — 本地显卡音频转文字</h2>
+        <h2 id="transcribe-audio--本地显卡音频转文字">transcribe-audio — 本地显卡音频转文字</h2>
 <p>本篇说明 <code>transcribe-audio</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>（commit ee5f3d5），与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同。 下文把 hackathon-video-gen 简称 hvg。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>用户手里有 m4a 等录音，想得到文字稿（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 没有本 skill 时，create-video-workflow 收集素材只能读文字类素材，音频只能记为缺口。 现在它的 Phase 1 把音频交给本 skill（见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 用户有一块好显卡，不想为转写按分钟付钱（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个只含 SKILL.md 的 skill，指导 agent 在本机调用 Whisper 命令行工具。 流程分五步：查显卡、处理输入、转写、清理、展示结果。没有自带脚本，也不需要 API key（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为用户，我说&quot;transcribe this&quot;并给一个 m4a，几分钟后拿到文字稿（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。</li>
 <li>作为用户，我有一段中文采访视频，想要带时间戳的中文字幕（SKILL.md 的 Full 例子，<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。</li>
 <li>作为 create-video-workflow，Phase 1 遇到音频时交给本 skill，拿回文字再汇总（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-D">PRD-D</a>）。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 不写代码，只给出命令和判断规则，由 agent 在终端里执行。 写法改编自 openclaw 项目的 <code>openai-whisper</code> skill（SKILL.md 的 Sources 一节；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 Whisper 首次运行会把模型下载到本机缓存，之后离线可用（openclaw 那份 skill 的说明）。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 用 <code>nvidia-smi</code> 查有没有 NVIDIA 显卡（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 没有时提醒用户：CPU 上会慢 5 到 10 倍，应改用 <code>tiny</code> 或 <code>base</code> 这类小模型。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、webm、mkv）先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理。 没有 ffmpeg 时，请用户自己先把音频抽出来。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 默认英文用 medium，中文或中英混合用 large，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 输出格式有四种：txt 纯文本、srt 带时间戳的字幕、tsv 带时间戳的表格、all 一次输出全部。</p>
@@ -53,17 +53,17 @@
 <p><strong><a class="id-ref" href="#DSGN-E">DSGN-E</a> 展示结果。</strong> 告诉用户字数、预计阅读时间、识别出的语言，并预览前 10 行（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 <code>--language</code> 重跑（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-F">DSGN-F</a> 质量门。</strong> 四项检查：有显卡或已提醒用户；音频文件存在且可读；输出非空且通顺；语言符合预期（抽查前几行）。</p>
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 与 create-video-workflow 的衔接。</strong> 在 hvg 里，create-video-workflow 的 Phase 1 把音频，以及抽出音轨的视频，交给本 skill（hvg commit ca6bb23；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-D">PRD-D</a>）。 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（<a href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html#ard-p">create-video-workflow 的 ARD-P</a>）。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>personal-skills/transcribe-audio/</code> 下只有 SKILL.md 一个文件。 是否转得准，目前靠 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 的质量门和人工抽查。 1de9cb65 里没有看到用真实录音跑过一次再提交的记录，属于 UNKNOWN。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>需要区分谁在说话（speaker diarization，说话人分离）时不用本 skill；Whisper 命令行不标说话人。 内容本来是文字、YouTube 已有字幕、噪音或口音极重、没有显卡时，也不用或要降级（SKILL.md 的 When NOT to Use 一节）。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/transcribe-audio-prd.html">PRD</a>，决策见 <a href="../decision-history/transcribe-audio-decision-history.html">decision-history</a>。 上游调用方见兄弟 feature <a href="../../create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a>。 skill-factory 整体设计的技术选择表里也记了&quot;Whisper（本地 GPU）&quot;一行，见 <a href="../../../design/skill-factory-design.html">parent design</a>。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>调用 OpenAI 的云端转写接口：被否决，用户要求本地显卡（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-D">ARD-D</a>）。 只在 Phase 1 里写死转写命令，不单独做 skill：被否决（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-E">ARD-E</a>）。 扩展已有的 youtube-summarize：没有被讨论过；它的第二层退路也用 Whisper 转写，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>没有显卡时会很慢，而且 SKILL.md 只给提醒，不会自动换小模型。 不能区分说话人，多人对话的稿子需要人工标注。 本 skill 与 youtube-summarize 各写了一套 Whisper 用法，一个用命令行，一个用 Python 的 <code>base</code> 模型。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -81,7 +81,7 @@
 <td>模型表写了显存需求，用户可改用更小的模型</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -125,9 +125,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 hvg 里还有一份相同的副本，两边要分别撤回。已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -146,7 +146,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/transcribe-audio-prd.html"><span class="label">Previous</span>transcribe-audio — 需求</a><a class="next" href="../decision-history/transcribe-audio-decision-history.html"><span class="label">Next</span>transcribe-audio — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

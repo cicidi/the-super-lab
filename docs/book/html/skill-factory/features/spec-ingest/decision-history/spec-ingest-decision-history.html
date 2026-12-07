@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>spec-ingest — 决策记录</h2>
+        <h2 id="spec-ingest--决策记录">spec-ingest — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>spec-ingest</code> 的关键决策。同一天的决策，编号靠后的排在上面。 需求见 <a href="../prd/spec-ingest-prd.html">PRD</a>，设计见 <a href="../design/spec-ingest-design.html">design</a>。 姊妹 skill 的决策见 <a href="../../spec-ticket/decision-history/spec-ticket-decision-history.html">spec-ticket decision-history</a>。 &quot;用户 2026-11-24（会话 80291c19）&quot;指本次需求会话；标&quot;agent 推荐&quot;的决策用户还没有确认。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -111,7 +111,7 @@
 <td>自建 skill 替代 Matt 的 to-spec，产出是用户自己的五类 spec 文档</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：三篇都很短，自 65c2634 后没人改过；改写比删除少丢东西。被否决：删除；标成过时。 出处：用户 2026-11-24（会话 80291c19）&quot;新暴露的问题也一起修复&quot;。</p>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
@@ -140,7 +140,7 @@
 <p>理由：原先写的&quot;wayfinder、implement、README&quot;不对，<code>skills/implement/</code> 里没有对 to-spec 的引用。 用 grep 定义清单，和 spec-ticket 的写法一致。被否决的方案：手写一份固定清单。 出处：spec-review 报告第 8 条（2026-11-24）。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：分类靠 agent 判断，两次运行可能不同，逐行完全一致的要求做不到。 精确检查只留给硬规则：不经 spec-write 不写、无出处标 UNKNOWN、不改提交文档。 被否决的方案：逐行完全一致。出处：spec-review 报告第 10 条（2026-11-24）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -167,7 +167,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-ingest-design.html"><span class="label">Previous</span>spec-ingest — 把已有信息分拣进 spec</a><a class="next" href="../../spec-ticket/prd/spec-ticket-prd.html"><span class="label">Next</span>spec-ticket — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

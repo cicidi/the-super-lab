@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>auto-tdd — 决策记录</h2>
+        <h2 id="auto-tdd--决策记录">auto-tdd — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>auto-tdd</code> 这个 skill 的关键决策。 需求见 <a href="../prd/auto-tdd-prd.html">PRD</a>，设计见 <a href="../design/auto-tdd-design.html">design</a>。 skill-factory 层面的旧决策在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -105,7 +105,7 @@
 <td><del>导入 mattpocock 的 tdd，作为独立的 skill</del> 已被 <a href="#ard-a">ARD-A</a> 取代</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：第二层至少调用两个真实模型，要花钱。被否决：无条件跑；完全不跑。出处：用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -132,7 +132,7 @@
 <p>理由：用户原话&quot;工作每做一点，就commit 一下&quot;和&quot;每30分钟看做没做完&quot;（ses_122b36d0）；6086424 合并时删了（<a class="id-ref" href="#ARD-B">ARD-B</a>）。 按 6086424 之前版本的第 7、8、10 条原文恢复，两种模式都要逐次提交。 被否决的方案：保持删减后的版本。出处：用户 2026-11-24 审阅回复；ses_122b36d0；commit 6086424 的父版本。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：contrarian-review 在 6086424 并入 doc-review，c44e983 又改名为 spec-review。 旧版调用它的 Mode 1（轻量验证）写缺口报告；spec-review 里对应的是 Quick Scan，按 1 到 5 级打分。 被否决的方案：用 Work Completion Review，它做验收签字，不按严重度分级。 出处：用户 2026-11-24 审阅回复；commit 6086424、c44e983；<a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Sources 一节。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -155,7 +155,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/auto-tdd-design.html"><span class="label">Previous</span>auto-tdd — 测试驱动开发循环</a><a class="next" href="../../bug/prd/bug-prd.html"><span class="label">Next</span>bug — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

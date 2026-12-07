@@ -31,19 +31,19 @@
       </header>
       
       <div class="doc-body">
-        <h2>create-video-workflow — 需求</h2>
+        <h2 id="create-video-workflow--需求">create-video-workflow — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>create-video-workflow</code> 这个 skill 的需求。 实现见 <a href="../design/create-video-workflow-design.html">design</a>，决策见 <a href="../decision-history/create-video-workflow-decision-history.html">decision-history</a>。 会话按 Claude Code 会话 id 前 8 位引用；ai-coworker 项目的会话全文存在本机 analytics.db 的 messages 表。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p><code>create-video-workflow</code> 把用户做好的研究文档，变成面向特定听众的内容：演示、自媒体视频、网站或多种格式的组合。 它是个人 skill，放在 <code>personal-skills/</code> 下。 它最早是 hackathon-video-gen 项目里的短视频 skill（commit 35b8eda，2026-04-18）：一个创业故事想法，生成 60 秒竖屏视频。 2026-07-22 用户要求做一个 skill 驱动的 workflow：研究做完后，按给的文档做 presentation 或自媒体视频（会话 1de9cb65）。 同日它被重写成 7 个阶段的 v3 版，并复制到本仓库（commit c4159a9）。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：同一批研究材料，能按听众和传播渠道产出不同风格的内容（1de9cb65，2026-07-22）。 目标二：流程灵活，&quot;worflow 不要定的太死&quot;（同一会话）。 目标三：发布前先验收，确认听众接收到的信息和最初的 goal 对得上（同一会话）。 成功指标：UNKNOWN。对话里没有可量化的指标；验收方式见 <a class="id-ref" href="#PRD-I">PRD-I</a>。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为内容创作者，我做完研究后，想把几份文档直接变成一个 YouTube 视频或一套演示。</li>
 <li>作为工程师，我想把内部文档做成给团队看的演示，语气要专业，不像论文。</li>
 <li>作为发布者，我想在内容上线前，先看到一个模拟听众的观后感，再决定发不发。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 从一份或多份研究文档出发。</strong> 输入是用户给的文档，输出是 presentation 或自媒体播放的视频（1de9cb65，2026-07-22）。</p>
 <p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 先想清楚听众。</strong> 用户说做项目通常先考虑&quot;听众是谁，是否有专业的背景&quot;。 还要判断哪些地方要讲细节，哪些可以默认大家都知道（同一会话）。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 文稿口语化，风格跟着传播渠道走。</strong> transcript 指要念出来的文稿。用户说演讲是口语化的，&quot;不太像论文&quot;。 渠道有 YouTube 类自媒体、网站展出的论文、GitHub demo（1de9cb65，2026-07-22）。 用户随后纠正：风格要结合&quot;以后传播的地方&quot;，并&quot;多加一个公司内部文档&quot;（同一会话）。</p>
@@ -58,11 +58,11 @@
 <p><strong><a class="id-ref" href="#PRD-L">PRD-L</a> 视频一段段生成，用上一段的尾帧接下一段。</strong> 用户要求视频逐个生成：前一段最后一个镜头截一张图，作为下一段的开头（会话 5cf6decf，2026-05-01）。 Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和状态记进 task.json，后台轮询更新（会话 18d4bf16，2026-04-19）。</p>
 <p><strong><a class="id-ref" href="#PRD-M">PRD-M</a> 视频要有人声，不做无声视频。</strong> 用户看到旧 skill 说做 silence 视频，要求&quot;生成要背景说话的&quot;（18d4bf16，2026-04-18）。</p>
 <p><strong><a class="id-ref" href="#PRD-N">PRD-N</a> 模板可选，不绑死。</strong> 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以&quot;问是否要模板&quot;（18d4bf16，2026-04-18）。 当前 v3 版不再提模板，也不问用户，见 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#QUES-C">QUES-C</a>。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>已有成稿、只需拼一段 30 到 60 秒短视频；只要一份文字摘要；单个 PDF 且无演示意图。这三类不用本 skill。 出处是 SKILL.md 的 When NOT to Use 一节；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>生成视频和图片要 Seedance、Gemini 等模型的 API key（<a class="id-ref" href="#PRD-D">PRD-D</a>）；拼接视频要 ffmpeg（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 发布要各平台的 API 权限，没有时手动上传（<a class="id-ref" href="#PRD-J">PRD-J</a>）。人力上，每个检查点都需要用户审阅（<a class="id-ref" href="#PRD-G">PRD-G</a>）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -81,7 +81,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../bug/decision-history/bug-decision-history.html"><span class="label">Previous</span>bug — 决策记录</a><a class="next" href="../design/create-video-workflow-design.html"><span class="label">Next</span>create-video-workflow — 研究文档变内容</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

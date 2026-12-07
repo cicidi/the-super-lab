@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>bug — 需求</h2>
+        <h2 id="bug--需求">bug — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>bug</code> 这个 skill 的需求。 实现见 <a href="../design/bug-design.html">design</a>。 决策的来由见 <a href="../decision-history/bug-decision-history.html">decision-history</a>。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p><code>bug</code> 管一个 bug 从发现到预防的全过程，分三条分支。 Hunt 指找出并修好 bug 的根因（root cause，问题最初的源头）。 Report 指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。 它由四个旧 skill 合成：bug-hunt、bug-report、self-heal、self-analyze（commit 6086424，2026-08-02）。 Heal 的起因：用户问 self-heal 和 self-analyze&quot;为什么之前我从来没见claude code 调用过他们&quot;（ses_1417bab9，2026-06-23）。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：debug 时先收集证据再推理，不靠猜（ses_1417bab9，2026-06-23）。 目标二：同一类错误不再重犯，纠正要被记下并变成规则（同一会话）。 目标三：任何 GitHub 仓库的问题，都能从同一个入口提 issue（同一会话）。 成功指标：UNKNOWN。对话里没有给出可量化的指标。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，遇到报错时，我想让 agent 先收集证据、列出假设，再动手修。</li>
 <li>作为开发者，生产出事又不知道原因时，我想让 agent 按时间线深挖。</li>
 <li>作为开发者，我想把问题提到我选定的 GitHub 仓库，而不只是 walter-worker。</li>
 <li>作为用户，我纠正过 AI 的事，希望它记住；同类纠正重复出现时，变成规则。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 一个 skill，三条分支，先问再分。</strong> 开始只问用户一个问题：Hunt、Report 还是 Heal。 证据：commit 6086424 把四个 skill 合成 <code>bug</code>；parent design 合并表的 <code>/bug</code> 一行。 提出这次合并的那段对话没有找到，属于 UNKNOWN。</p>
 <p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> Hunt 按假设驱动，不猜。</strong> 先列 3 到 5 个可能的根因，逐个用最小测试验证，确认了才修。 这一做法来自 2026-06-23 从 ai-coworker IDE 规则迁来的 bug-hunt（commit 3395648）。 迁移是用户要求的：&quot;其他的都迁移到skill factory&quot;（ses_1417bab9，2026-06-23）。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 先收集，后推理。</strong> 用户原话：&quot;收集所有信息，只要可能相关的，先不分析&quot;。 第二步是&quot;推理，并列证据， 不管是log ，代码，还是message&quot;（ses_1417bab9，2026-06-23）。 落地为 walter-worker commit f8b7ffb；2026-11-24 已恢复，见 decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>。</p>
@@ -55,11 +55,11 @@
 <p><strong><a class="id-ref" href="#PRD-H">PRD-H</a> 触发时检查 hook。</strong> hook 指 IDE 在固定时机自动运行的脚本。 用户要求两个 skill&quot;trigger 的时候都默认检查有没有hook&quot;，没有就提示用户安装（ses_1417bab9，2026-06-23）。 用户补充：hook 是全局的，Claude Code 和 OpenCode 都要装；数据是项目级的（同一会话）。 2026-11-24 起 Heal 先检查并告诉用户；要不要注册仍待用户决定，见 design 的 <a class="id-ref" href="../design/bug-design.html#QUES-D">QUES-D</a>。</p>
 <p><strong><a class="id-ref" href="#PRD-I">PRD-I</a> 分析结果写进项目的 CLAUDE.md。</strong> 用户要求 self-analyze&quot;分析当前project 下面的trace 然后总结&quot;。 总结要&quot;放到当前project level 的claude.md&quot;（ses_1417bab9，2026-06-23）。</p>
 <p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 放在 skill 仓库，不放 personal。</strong> 用户说&quot;这个self healing move 到skill-factory/ai-coworker-skill factory 里面&quot;。 又问&quot;self analyze 和heal 怎么还在personal folder 里面&quot;，随后 commit bd9bb02 从 personal-skills 删除（2026-06-23）。 现在这个 skill 位于本仓库的 <code>skills/bug/</code>（commit 93d4a4a）。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>功能需求、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>Report 需要已登录的 <code>gh</code> 命令行，以及目标仓库的写权限（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（<a class="id-ref" href="#PRD-H">PRD-H</a>）。 人力上，用户开始时选一次分支（<a class="id-ref" href="#PRD-A">PRD-A</a>）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -78,7 +78,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="label">Previous</span>auto-tdd — 决策记录</a><a class="next" href="../design/bug-design.html"><span class="label">Next</span>bug — 调试、报告与自愈</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>grill-with-docs — 决策记录</h2>
+        <h2 id="grill-with-docs--决策记录">grill-with-docs — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>grill-with-docs</code> 这个 skill 的关键决策。 需求见 <a href="../prd/grill-with-docs-prd.html">PRD</a>，设计见 <a href="../design/grill-with-docs-design.html">design</a>。 Claude Code 会话按 <code>~/.claude/history.jsonl</code> 里的会话 id 前缀引用；会话原文没有保留。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -80,7 +80,7 @@
 <td>直接导入 Matt Pocock 的版本，不自己从头写</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-H"><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：与上游一致。上游写明设了这一项后别的 skill 也调不到它，所以 wayfinder 改成和上游一样直接调用两个 skill。 被否决：保持 agent 可自行触发。出处：用户 2026-11-24（会话 80291c19）&quot;其他几个按照你说的修&quot;。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -97,7 +97,7 @@
 <p>理由：用户读完 wayfinder 及其依赖后说&quot;这个wayfind 大部分我是同意的。 我也想使用&quot;（d8d2da7f，17:22）。 导入前用户问过&quot;grill with docs , what does this do?&quot;（同一会话 10:15）。 被否决的方案：自己写一个访谈 skill。助手当时怎么回答的没有保留，用户为何满意属于 UNKNOWN。</p>
 <h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：正文调用的 <code>/grilling</code> 找不到。fa460cb 版一次问一个问题，与 wayfinder 的写法一致。 被否决的方案：取上游 HEAD。a4b2009（2026-07-16）起改为一轮问多个问题，与 wayfinder 不符。 出处：用户 2026-11-24 审阅回复（&quot;D2 yes&quot;）；mattpocock/skills 的 fa460cb。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -120,7 +120,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/grill-with-docs-design.html"><span class="label">Previous</span>grill-with-docs — 带文档的拷问式访谈</a><a class="next" href="../../implement/prd/implement-prd.html"><span class="label">Next</span>implement — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

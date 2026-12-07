@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>video-production-pip-style — 决策记录</h2>
+        <h2 id="video-production-pip-style--决策记录">video-production-pip-style — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>video-production-pip-style</code> 这个 skill 的关键决策。 需求见 <a href="../prd/video-production-pip-style-prd.html">PRD</a>，设计见 <a href="../design/video-production-pip-style-design.html">design</a>。 skill-factory 层面的旧决策在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 会话按 id 前 8 位引用，548db334 的全文在本机 analytics.db 的 <code>messages</code> 表。 <a class="id-ref" href="#ARD-B">ARD-B</a>、<a class="id-ref" href="#ARD-C">ARD-C</a>、<a class="id-ref" href="#ARD-D">ARD-D</a>、<a class="id-ref" href="#ARD-F">ARD-F</a> 都由 agent 在同一次回复里做出，用户在会话里没有逐条确认。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -80,7 +80,7 @@
 <td>写稿时用 <code>[FULL]</code> 和 <code>[PIP]</code> 标记预先规划每个引用点</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-H"><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：从样例视频 siazPdsZHuI 的 YouTube 缩略图（186 帧，320x180）量得：50 帧引用画面全是圆形小窗，35 帧在左侧居中。 证据：<code>raw/state/pip-measure/</code>。被否决：沿用原报告的右下角方框。出处：用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;。</p>
 <h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
@@ -97,7 +97,7 @@
 <p>理由：用户要求&quot;每10妙做一个截图&quot;后分析整个视频的风格（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 agent 下载样例，每 10 秒抽一帧，共 185 帧，再按颜色和版面逐帧分类，得出 PiP 占 74%、其中 97% 在右下角等数字。 被否决的方案：参考多支视频取平均。对话里没有提到，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#QUES-E">QUES-E</a>。 出处：548db334（2026-07-18）；分析报告的 Frame Type Distribution 一节。</p>
 <h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p>理由：分析报告的 Production Implications 一节认为引用密度高，每个引用点必须事先规划，剪辑师才知道哪里要做 PiP。 这一条由 agent 从分析中推出，用户没有提过（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 被否决的方案：UNKNOWN。出处：mfangdai-video 的分析报告；SKILL.md 的 Phase 1 一节。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -120,7 +120,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/video-production-pip-style-design.html"><span class="label">Previous</span>video-production-pip-style — 画中画引用式视频制作指南</a><a class="next" href="../../wayfinder/prd/wayfinder-prd.html"><span class="label">Next</span>wayfinder — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

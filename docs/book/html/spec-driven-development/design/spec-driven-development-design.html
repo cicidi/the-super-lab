@@ -31,7 +31,7 @@
       </header>
       
       <div class="doc-body">
-        <h2>Spec-Driven Development — 整体设计</h2>
+        <h2 id="spec-driven-development--整体设计">Spec-Driven Development — 整体设计</h2>
 <p>这是 SDD 的整体设计（也叫 HLD，high-level design，只讲整体结构，不讲细节）。需求写在 <a href="../prd/spec-driven-development-prd.html">PRD</a>。细节写在下面几篇，这里只放链接：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>内容</th>
@@ -55,18 +55,18 @@
 </tr>
 </tbody></table></div>
 <p>本文第一次出现的缩写和术语，都在文末的<a href="#glossary">附录：术语表</a>里解释。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>要解决的问题写在 PRD 的 Problem Statement：问题没定义清楚、需要 AI 帮忙发现未知、决定不断变化、人读不过来、非软件的难题也需要拆解。本文不重复。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>用五篇文档加三个 skill 来解决：</p>
 <ul>
 <li><strong>五篇文档</strong>：PRD、decision-history、design、impl-plan、test-plan。前三篇反复打磨，稳定后再写后两篇。</li>
 <li><strong>三个 skill</strong>：spec-write 负责写和改文档，spec-review 负责检查文档、给出修改建议，wayfinder 负责进度记录（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 </ul>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <p>用户故事见 <a href="../prd/spec-driven-development-prd.html#user-stories">PRD</a>，本文不重复。</p>
-<h3>Design</h3>
-<h4>整体结构</h4>
+<h3 id="design">Design</h3>
+<h4 id="整体结构">整体结构</h4>
 <p>SDD 由文档和 skill 两部分组成。PRD 说清楚问题，decision-history 记下方向，design 写技术方案。三篇稳定之后，impl-plan 和 test-plan 各自从 design 总结出来。所有文档放在 <code>docs/features/</code> 下面。</p>
 <p>文档之间的关系如下。上半部分是三篇文档互相打磨的循环；循环稳定后，从 design 往下各写一篇 impl-plan 和 test-plan，两篇互不依赖：</p>
 <figure class="fig"><div class="fig-scroll"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="spec-driven-development-design-fig-artifact-loop-artifact-loop-title spec-driven-development-design-fig-artifact-loop-artifact-loop-desc" viewBox="0 0 520 260" style="min-width:520px;background:#f5f5f5">
@@ -94,7 +94,7 @@
 </svg>
 </div><figcaption>SDD 文档循环与下游</figcaption></figure>
 <p>每个阶段具体怎么走，见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a>。</p>
-<h4>目录结构</h4>
+<h4 id="目录结构">目录结构</h4>
 <pre><code>docs/features/
 ├── spec-driven-development/     本 feature（parent）：PRD、本文、decision-history、impl-plan、test-plan
 │   └── features/
@@ -140,7 +140,7 @@
 <td><a href="../features/research-standard/design/research-standard-design.html">research-standard design</a></td>
 </tr>
 </tbody></table></div>
-<h4>子问题归属</h4>
+<h4 id="子问题归属">子问题归属</h4>
 <p><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-L">PRD-L</a> 要求每个子问题写明由谁处理。本 feature 的子问题如下：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>子问题</th>
@@ -179,7 +179,7 @@
 </tr>
 </tbody></table></div>
 <p>还没决定的问题见 <a href="#open-questions">Open Questions</a>。</p>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <a id="4-ai-文档编辑约束sdd-全-pipeline"></a><a id="dsgn-a"></a>
 <h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — AI 每次改文档的上限</h4>
 <p>来源：<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>。</p>
@@ -245,7 +245,7 @@
 </tbody></table></div>
 <p>项目里写哪个文件：有 <code>CLAUDE.local.md</code> 就写它，没有就写 <code>CLAUDE.md</code>，两个都没有就问用户要不要新建（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。</p>
 <p>实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <a id="7-deliverable-与测试"></a><a id="dsgn-d"></a>
 <h4 id="DSGN-D"><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 交付物和测试放在哪</h4>
 <p>来源：<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-B">PRD-B</a>（用一组 skill 引导 AI 写 spec）、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-P">PRD-P</a>（交付物是三个 skill）。</p>
@@ -278,9 +278,9 @@
 <td><code>docs/book/html/</code> 下，目录结构和 <code>docs/features/</code> 一样（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bf">ARD-BF</a>）；规范见 <a href="../features/document-standard/design/document-standard-design-spec-reader-html.html">reader design</a></td>
 </tr>
 </tbody></table></div>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>不在范围内的事项见 <a href="../prd/spec-driven-development-prd.html#out-of-scope">PRD 的 Out of Scope</a>，本文不重复。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <a id="8-parent-vs-sub-feature--review-齐备度"></a><a id="dsgn-e"></a>
 <h4 id="DSGN-E"><a class="id-ref" href="#DSGN-E">DSGN-E</a> — parent 和 sub-feature 的文档齐备要求</h4>
 <ul>
@@ -288,7 +288,7 @@
 <li><strong>sub-feature</strong>（<code>features/&lt;sub&gt;/</code>）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。</li>
 <li><strong>研究类 feature</strong>：齐备要求见 <a href="../features/research-standard/design/research-standard-design.html">research-standard design</a> 的 DSGN-I，不按上面的五篇检查。</li>
 </ul>
-<h4>旧编号对照</h4>
+<h4 id="旧编号对照">旧编号对照</h4>
 <p>2026-11-20 起，本文的规则小节从「§数字」改成 DSGN 编号（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-bz">ARD-BZ</a>）：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>旧</th>
@@ -316,20 +316,20 @@
 </tr>
 </tbody></table></div>
 <p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>」。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
 <li><strong>一个 skill 同时负责写和审</strong>：放弃。自己审自己写的东西，容易看不出问题（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
 <li><strong>一篇大文档装下所有内容</strong>：放弃。很快会超过行数上限，而且「要什么」「为什么」「怎么做」混在一起，改一处要翻全篇。</li>
 <li><strong>保留 spec-pipeline 作为统一入口</strong>：放弃。四个入口让使用者不知道该从哪个开始；写、审两个入口加上负责进度的 wayfinder 覆盖全部场景（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
 </ul>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <ul>
 <li>五篇文档加上 design 的 13 个必需章节，对小问题来说太重。sub-feature 可以只写 design（<a class="id-ref" href="#DSGN-E">DSGN-E</a>），能缓解一部分。</li>
 <li>decision-history 只增不减，越来越长。</li>
 <li>wayfinder 按 SDD 改写后和上游 mattpocock/skills 分叉，上游更新要手工合并（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li>审查和可读性判断都依赖 LLM，同样的输入两次结果可能不同。所以生成 gold 跑 3 次，复核跑 5 次（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>后果</th>
@@ -356,7 +356,7 @@
 <td>规则改动后，同一批更新检查脚本和 <span class="lvl lvl--must">MUST</span> 清单（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-M">TST-M</a>）；没接进 <span class="lvl lvl--must">MUST</span> 清单的检查脚本由 <a href="../impl-plan/spec-driven-development-impl-plan.html">impl-plan</a> 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Z">IMPL-Z</a> 处理（已完成）；<code>must_registry_coverage.py</code> 会报出新的</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <p>本表是 spec-driven-development 这个 feature（parent 这一层）唯一的未决问题清单，其他文档链到这里（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>）。「阻塞」表示这个问题不解决，就不能进入下游阶段（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -401,16 +401,16 @@
 <td>否</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <ul>
 <li>所有文档都是 git 里的 markdown，任何修改都可以用 git 撤回。</li>
 <li>决定不删除。推翻一条决定，就新写一条 ARD，旧的划掉并链到新的，所以随时能看到当初为什么这样定。</li>
 <li>skill 的修改同样可以用 git 撤回。因为 skill 必须和 spec 一致，撤回 skill 时要一起撤回对应的 spec 修改。</li>
 </ul>
 <a id="glossary"></a>
-<h3>附录：术语表</h3>
+<h3 id="附录术语表">附录：术语表</h3>
 <p>本表是整套 SDD 文档唯一的术语表。其他文档第一次用到这些词时，链到这里。</p>
-<h4>方法和流程</h4>
+<h4 id="方法和流程">方法和流程</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
 <th>意思</th>
@@ -444,7 +444,7 @@
 <td>一次超过改动上限（10 行并且 200 字符）的修改，必须有人明确授权并记一条 ARD</td>
 </tr>
 </tbody></table></div>
-<h4>文档类型</h4>
+<h4 id="文档类型">文档类型</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
 <th>意思</th>
@@ -554,7 +554,7 @@
 <td>给人读的 HTML 汇编页，内容来自 markdown，排版更好读</td>
 </tr>
 </tbody></table></div>
-<h4>feature 的组织</h4>
+<h4 id="feature-的组织">feature 的组织</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
 <th>意思</th>
@@ -580,7 +580,7 @@
 <td>一块业务边界：边界内的词意思一致。拆分文档时按它来拆，而不是按行数机械切</td>
 </tr>
 </tbody></table></div>
-<h4>编号</h4>
+<h4 id="编号">编号</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>前缀</th>
 <th>用在</th>
@@ -653,7 +653,7 @@
 </tr>
 </tbody></table></div>
 <p>编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>」。</p>
-<h4>规则的强弱</h4>
+<h4 id="规则的强弱">规则的强弱</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
 <th>意思</th>
@@ -691,7 +691,7 @@
 <td>spec-review 给每个问题打的分，1 到 5。只讨论 3 及以上的问题</td>
 </tr>
 </tbody></table></div>
-<h4>skill 和工具</h4>
+<h4 id="skill-和工具">skill 和工具</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
 <th>意思</th>
@@ -813,7 +813,7 @@
 <td>网上公开的两套 AI 开发流程。BMAD 按角色分工，自带大量模板；GSD 较轻，侧重管理交给 AI 的上下文。SDD 两个都不引入，只在已有 skill 上加规则（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-A">PRD-A</a>）</td>
 </tr>
 </tbody></table></div>
-<h4>评测</h4>
+<h4 id="评测">评测</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
 <th>意思</th>
@@ -887,7 +887,7 @@
 <td>判断对错的依据。本套测试的 oracle 是三份标准文件</td>
 </tr>
 </tbody></table></div>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -1050,7 +1050,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/spec-driven-development-decision-history.html"><span class="label">Previous</span>Spec-Driven Development — Decision History</a><a class="next" href="spec-driven-development-design-skill-contracts.html"><span class="label">Next</span>Spec-Driven Development — Skill 契约</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

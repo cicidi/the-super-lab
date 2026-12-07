@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>research — 需求</h2>
+        <h2 id="research--需求">research — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>research</code> 这个 skill 的需求。 子 feature 叫 find-unknowns，和 skill 名不同，原因见 <a href="../decision-history/find-unknowns-decision-history.html">decision-history</a> 的 <a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-L">ARD-L</a>。 实现见 <a href="../design/find-unknowns-design.html">design</a>。 Claude Code 会话按 <code>~/.claude/history.jsonl</code> 里会话 id 的前八位引用。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p><code>research</code> 用在动手写代码之前，帮用户找出还没想清楚的地方，这些地方叫 unknowns（未知点）。 它有四个分支：发现未知（Discover unknowns）、写设计文档（Design spec）、无人值守调研（Investigate AFK）和小测验（Quiz）。 源头是 2026-07-18 用户发来 Thariq Shihipar 的一篇文章，说&quot;读这个文章，帮我转变称一个skill&quot;（会话 ca8d23f7）。 文章讲怎样找出自己的未知，产出的 skill 起名 find-my-unknown（同一会话）。 brainstorming 是 superpowers 插件里的 skill，通过一问一答把想法变成设计文档。 2026-08-02 用户要求把这两个合并，合并后叫 research（会话 8903e04e，commit 6086424）。 2026-11-24 用户批准加上无人值守调研分支、恢复小测验（<a class="id-ref" href="#PRD-M">PRD-M</a>、<a class="id-ref" href="#PRD-N">PRD-N</a>）。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：写代码前找出用户的未知，用户原话是&quot;find user unknown的部分&quot;（ca8d23f7，2026-07-18）。 目标二：减少 skill 数量，用户说 skill&quot;太多了，不好管理&quot;（8903e04e，2026-08-02）。 目标三：给别的 skill 提供&quot;找未知、查资料&quot;的能力，见 <a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-K">PRD-K</a> 和 <a class="id-ref" href="#PRD-M">PRD-M</a>。 成功指标：UNKNOWN。对话里没有给出可量化的指标。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我有任务但不知道漏了什么，想让 agent 一次问一个问题帮我理清。</li>
 <li>作为开发者，我只有模糊的想法，想让 agent 陪我比较方案，再写成设计文档。</li>
 <li>作为 wayfinder 这类规划 skill，我需要一个不用人参与、能交回带出处文件的调研能力。</li>
 <li>作为开发者，我刚听完一段讲解或看完一次改动，想让 agent 考考我是否真懂了。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 先选分支。</strong> 用户问&quot;find-my-unknown 和 brainstorming 有什么相似度&quot;，随后答&quot;合并&quot;（8903e04e，2026-08-02）。 同一会话要求：分支需要的参数和条件，&quot;skill 一开始的时候要问清楚&quot;。</p>
 <p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 合并要融合逻辑。</strong> 用户说合并 skill 时&quot;不要原封不动保留&quot;（8903e04e，2026-08-02）。 能合并的逻辑合并，不能合并的加分支（同一会话）。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 以访谈为主线。</strong> interview（访谈）指 agent 提问、用户回答，agent 再根据回答追问。 用户要求&quot;通过interview 的手段&quot;找未知，&quot;可以根据每一个问题，继续追问&quot;（ca8d23f7，2026-07-18）。 用户还说&quot;每个阶段&quot;都要用类似的访谈方式和用户交流、提炼结果（同一会话）。</p>
@@ -60,11 +60,11 @@
 <p><strong><a class="id-ref" href="#PRD-M">PRD-M</a> 无人值守调研。</strong> AFK（away from keyboard）指用户不在场，agent 独自完成。 wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处的 markdown 文件（<a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 第 124、137、306 行）。 这时不能问用户问题；查不到的事实标为 UNKNOWN。出处：用户 2026-11-24 审阅回复。</p>
 <p><strong><a class="id-ref" href="#PRD-N">PRD-N</a> 小测验。</strong> 用户在听完 wayfinder 的讲解后输入&quot;/research 你来考考我&quot;（d8d2da7f，2026-08-02）。 这个小测验在 find-my-unknown 里有（commit 9e4fb21），合并时被删掉；用户 2026-11-24 批准照原样恢复。</p>
 <p><strong><a class="id-ref" href="#PRD-O">PRD-O</a> 设计文档交给 spec-write。</strong> SDD 的决策 ARD-AJ 定下 spec-write 是写规格的入口（SDD decision-history）。 在有 SDD 规格的仓库里，写设计文档要交给 spec-write，格式才符合 SPEC-STANDARD.md。出处：用户 2026-11-24 审阅回复。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>拼写错误、一行改动这类小任务，以及需求已写得毫无歧义的任务，不用本 skill（SKILL.md 的 When NOT to Use 一节）。 已经在写代码时，改用 <code>/bug</code>（同一节）。对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>人力：发现未知和写设计文档两个分支要用户回答问题，一次一个（<a class="id-ref" href="#PRD-D">PRD-D</a>）；无人值守调研分支不需要人（<a class="id-ref" href="#PRD-M">PRD-M</a>）。 工具：Design spec 分支最后交给 superpowers:writing-plans 写实现计划，要求装了 superpowers 插件（SKILL.md 的 B7 一节）。 在 SDD 仓库里，B5 还要用到 spec-write（<a class="id-ref" href="#PRD-O">PRD-O</a>）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -83,7 +83,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="label">Previous</span>english-grammar-fix — 决策记录</a><a class="next" href="../design/find-unknowns-design.html"><span class="label">Next</span>research — 动手前找出未知</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

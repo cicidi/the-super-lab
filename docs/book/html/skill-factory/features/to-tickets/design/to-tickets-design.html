@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>to-tickets — 把 spec 拆成执行工单</h2>
+        <h2 id="to-tickets--把-spec-拆成执行工单">to-tickets — 把 spec 拆成执行工单</h2>
 <p>本篇说明 <code>to-tickets</code> 这个 skill 现在怎么工作。 源文件：<code>skills/to-tickets/SKILL.md</code>（commit 8730941 导入，之后只搬过两次目录）。 本 skill 已于 2026-11-24 移除（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-H">ARD-H</a>），下文记的是移除前的样子；取代者见 <a href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket design</a>。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>spec 定下之后，下游实现需要一组大小合适、能逐张完成的工单（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-A">PRD-A</a>）。 工单之间有先后；不写清谁挡住谁，就看不出哪些现在能开工（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个拆工单的 skill：读 spec 和代码库，按纵向切片起草工单，请用户审拆法，再发布到 tracker（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 每张工单写明被哪些工单挡住；发布顺序是被依赖的在前（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，spec 过了文档审查后，我调用 to-tickets，得到一组编号的工单（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-F">PRD-F</a>）。</li>
 <li>作为开发者，我在发布前看到拆法清单，可以要求合并或再拆（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p><code>skills/to-tickets/</code> 下只有一个 SKILL.md，没有脚本或其他文件；整个 skill 就是给 agent 读的说明。 frontmatter 保留了原作者的 MIT 许可（<code>license: MIT</code>），<code>compatibility</code> 写的是 claude-code 和 opencode。 发布前必须经用户认可拆法，这是全程唯一的提问点（SKILL.md Process 第 4 步）。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与出处。</strong> spec 或计划已经可以拆分时触发（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 没有 spec 或计划、一张工单就够、或决策还没定时不用；决策没定先用 wayfinder（<code>when_not_to_use</code> 字段）。 frontmatter 的 <code>source_author: mattpocock</code> 和 <code>source_url</code> 注明原作者和原文地址（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 收集上下文。</strong> 先用对话里已有的内容；用户给了 spec 路径或 issue 编号时，读全文和评论（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 可选地读代码库：工单用项目术语表（glossary）里的词，并遵守相关的 ADR（architecture decision record，架构决策记录）。 如果先重构能让实现变简单，就先重构，即&quot;先让改动变容易，再做容易的改动&quot;（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 纵向切片。</strong> tracer bullet（曳光弹）指先打通全程的一条细线；每张工单都是这样一条线（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 它窄但完整地穿过每一层：schema、API、界面、测试；不是只做一层的横向切片。 每张完成后能单独演示或验证，大小放得进一个新的上下文窗口；需要的预重构排在最前。</p>
@@ -54,17 +54,17 @@
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 发布到 tracker。</strong> tracker 配置来自项目的 init 流程；没有配置时用本地文件（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 本地文件：每张工单一个文件，放在 <code>.scratch/&lt;feature-slug&gt;/issues/&lt;NN&gt;-&lt;slug&gt;.md</code>，按依赖顺序从 01 编号。 被依赖的排在前面；每张一个文件，不许合成一个大文件。 真实 tracker（GitHub、Linear 等）：每张工单一个 issue，按依赖顺序发，用平台自带的阻塞关系，打 <code>ready-for-agent</code> 标签。 <code>ready-for-agent</code> 表示 agent 可以直接认领，不用再分诊。不关闭、也不修改父 issue（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> 工单模板。</strong> 本地模板有：标题、要做什么、被谁挡住、状态 <code>ready-for-agent</code>、验收清单（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 issue 模板有四节：Parent（父 issue，没有可省）、What to build、Acceptance criteria、Blocked by。 &quot;要做什么&quot;写用户看得到的端到端行为，不写逐层的实现清单。不写文件路径和代码片段，它们很快过时。 例外：原型产出的状态机、schema、类型这类片段比文字更准时，可摘关键部分，并注明来自原型。</p>
 <p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> 词汇与流水线位置。</strong> 本 skill 里 ticket 只指执行工单；wayfinder 的决策工单叫 brief（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-D">PRD-D</a>）。 wayfinder 写的顺序是 wayfinder、to-spec、spec-review、to-tickets、auto-tdd（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-G">PRD-G</a>）。 spec-review 关口必须先通过才能运行 to-tickets；它写在 wayfinder 里，不在本 skill 里（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-F">PRD-F</a>）。 spec 自己的 issue 由 to-spec 建，本 skill 不建；这与用户的原话不同，见 <a class="id-ref" href="#QUES-A">QUES-A</a>（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-E">PRD-E</a>）。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/to-tickets/</code> 下只有 SKILL.md 一个文件。 downstream-delivery 的 test-plan 列了 TST-C：to-tickets 产出工单大小的块，靠人工审查；没找到运行记录，见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>不做决策（那是 wayfinder 的事）；不写 spec（to-spec）；不写代码（auto-tdd）；不关闭或修改父 issue。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/to-tickets-prd.html">PRD</a>，决策见 <a href="../decision-history/to-tickets-decision-history.html">decision-history</a>。 downstream-delivery 的 PRD-F2 说 to-tickets 把 impl-plan 拆成工单（commit 65c2634）；SKILL.md 的输入是计划、spec 或对话，没有专门提 impl-plan。 导入前用户问过工单大小一般怎么定（d8d2da7f，17:05）；当时的回答没有保留。SKILL.md 的标准是放得进一个新的上下文窗口。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>像 wayfinder 那样改写正文：没有采用，只加 frontmatter 和出处（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-F">ARD-F</a>）。 spec 写完直接拆工单：被否决，先过 spec-review 关口（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-C">ARD-C</a>）。 由 implement 接手工单：被否决，改为 auto-tdd（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-B">ARD-B</a>）。 把本地工单放进 <code>docs/features/</code>：被否决，放在 <code>.scratch/</code>（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-A">ARD-A</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>拆法要等用户认可才发布（<a class="id-ref" href="#DSGN-F">DSGN-F</a>），无人值守的流水线会停在这一步。 本地工单放在 <code>.scratch/</code>；它在 2026-11-24 才加入 .gitignore，此前可能被误提交，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。 工单发到 tracker，和 <code>docs/features/</code> 下的 impl-plan 是两条路；同一份计划可能两处各存一份。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -82,7 +82,7 @@
 <td>2026-11-24 已补 <code>.gitignore</code> 规则，见 <a class="id-ref" href="#QUES-D">QUES-D</a></td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -133,9 +133,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <code>skills/to-tickets/SKILL.md</code>，用 <code>git revert</code> 即可撤回；导入时的原样可从 commit 8730941 取回。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -162,7 +162,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/to-tickets-prd.html"><span class="label">Previous</span>to-tickets — 需求</a><a class="next" href="../decision-history/to-tickets-decision-history.html"><span class="label">Next</span>to-tickets — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

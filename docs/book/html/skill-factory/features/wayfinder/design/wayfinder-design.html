@@ -31,21 +31,21 @@
       </header>
       
       <div class="doc-body">
-        <h2>wayfinder — 规划大任务的决策地图</h2>
+        <h2 id="wayfinder--规划大任务的决策地图">wayfinder — 规划大任务的决策地图</h2>
 <p>本篇说明 <code>wayfinder</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>（commit 43cb1ef 定稿，93d4a4a 移到现在的位置）。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>一个大任务塞不进一个 agent 会话，而且从起点到终点的路还看不清。 直接动手容易冲错方向；换了会话，前面定下的决策又会丢（PRD 的目标一）。 用户学习时问过&quot;how does the issue tracker persist state across sessions?&quot;（d8d2da7f，2026-08-02 14:30）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>把规划写成 tracker 上的一张地图（map）和一组决策问题（brief），每个会话只解决一个 brief。 brief 全部定完后，交给 spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd 这条流水线（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我带着一个模糊的大想法调用 wayfinder，它和我一起定下终点，画出第一版地图。</li>
 <li>作为开发者，我在新会话里给出地图链接，它自己挑下一个能做的 brief。</li>
 <li>作为开发者，我在安装时决定四个依赖分别用谁。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>正文在 matt 原版上改写，只有 SKILL.md 一个文件（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-J">ARD-J</a>）。兄弟 skill to-spec、to-tickets、implement 只加了 frontmatter。 导入后正文只改过一次：43cb1ef 加了 Pipeline 一节；8d451059、93d4a4a 只搬目录。 SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就在本仓库 <code>skills/research/</code>。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 只规划，不执行。</strong> 每个 brief 解决一个决定；没有要决定的事了，地图就算走完，交给下游（PRD 的 Out of Scope）。 地图的 Notes 一节可以写明例外，把执行也放进地图。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 地图。</strong> 地图是 tracker 上一个带 <code>wayfinder:map</code> 标签的 issue。它是索引：每个决策只存在它的 brief 里，地图只写一行要点加链接。 正文五节：Destination、Notes、Decisions so far、Not yet specified、Out of scope（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-C">PRD-C</a>）。 打开的 brief 不列在地图上，靠查询找。给人看的地方都用 issue 标题称呼，不用裸编号。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> brief。</strong> 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。</p>
@@ -60,17 +60,17 @@
 <p><strong><a class="id-ref" href="#DSGN-L">DSGN-L</a> 流水线。</strong> 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、auto-tdd（实现）（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-M">DSGN-M</a> 出处。</strong> frontmatter 写 <code>source_author: mattpocock</code> 和指向原文件的 <code>source_url</code>（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-N">DSGN-N</a> 只写在导入规格里的需求。</strong> 完整生命周期示例只在导入规格第 8 节，SKILL.md 没有（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-I">PRD-I</a>），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 &quot;先写测试计划，再写实现计划&quot;只约束当时的导入工作，不是 skill 的行为（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-K">PRD-K</a>）。 &quot;定终点是第一个 challenge&quot;写成了画地图的一步，不是一个 brief（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p><code>skills/wayfinder/</code> 下只有 SKILL.md，没有自动测试或评测集。 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。 SDD 的 <a href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">TST-J</a> 计划比较追问时加不加 wayfinder 的效果。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>不执行（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）；不写 spec（spec-ingest、spec-write）；不开执行工单（spec-ticket）；不写代码（auto-tdd）。 一个会话能做完的工作、需求已完整且有工单的工作，都不用本 skill（<code>when_not_to_use</code> 字段）。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/wayfinder-prd.html">PRD</a>，决策见 <a href="../decision-history/wayfinder-decision-history.html">decision-history</a>。 导入规格、实现计划和测试计划已在 c44e983 删除，可用 <code>git show 0f3ede7</code> 查看。 用户后来真用过它：2026-08-25 规划一份硬件产品的 PRD 和交付合同（会话 09bbe239），2026-09-13 问&quot;当前做到哪里了&quot;（fbb18112）。 2026-09-25 用户发现已安装的 skill 里&quot;wayfinder 有两个&quot;，随后要求给 install.sh 加清理旧目录的 prune（631b8662）。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>原样导入 matt 的 wayfinder：被否决，改写了术语、接口和关口（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-J">ARD-J</a>）。 把术语整体换成《绝命毒师》的词：被否决（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-K">ARD-K</a>）。 依赖写死为 matt 的 skill：被否决，改为可替换接口（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-H">ARD-H</a>）。 spec 写完直接拆工单：被否决，中间加 spec-review 关口（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-E">ARD-E</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>tracker 的说法不统一：接口表默认 GitHub Issues，没配置时又默认 <code>.scratch/</code> 下的本地 markdown，审查关口图和实体关系却写 Jira，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。 SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 <code>skills/grilling/</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -88,7 +88,7 @@
 <td>开工前先 claim，指派即占用（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -139,9 +139,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；matt 的原版见 <code>source_url</code>。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -172,7 +172,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/wayfinder-prd.html"><span class="label">Previous</span>wayfinder — 需求</a><a class="next" href="../decision-history/wayfinder-decision-history.html"><span class="label">Next</span>wayfinder — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

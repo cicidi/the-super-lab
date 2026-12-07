@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>youtube-summarize — 决策记录</h2>
+        <h2 id="youtube-summarize--决策记录">youtube-summarize — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>youtube-summarize</code> 这个 skill 的关键决策。 需求见 <a href="../prd/youtube-summarize-prd.html">PRD</a>，设计见 <a href="../design/youtube-summarize-design.html">design</a>。 skill-factory 层面的旧记录在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>（条目 0063、0064）。 2026-07-18 的决策都发生在会话 ee946b73 里，4 次提交前后只隔约 9 分钟。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -75,7 +75,7 @@
 <td><del>首版只用浏览器读网页上的标题、描述和评论来写总结</del> 已被 <a href="#ard-e">ARD-E</a> 取代</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：用户合并 skill 时说&quot;youtube skill 也是压缩， 变成一个， 然后每次问你要干什么&quot;（8903e04e，2026-08-02，history.jsonl）（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-J">PRD-J</a>）。 合并 commit 6086424 的设计写明 <code>personal-skills/</code> 的合并另开一轮，两个 YouTube skill 合成 <code>/youtube</code> &quot;noted but not touched&quot;。 被否决的方案：在同一轮里合并。为什么推迟，属于 UNKNOWN；用户随后回的&quot;B&quot;指什么，也没有保存。 出处：commit 6086424；<a href="../../../design/skill-factory-design.html">parent design</a> 的 Out of Scope (personal-skills) 一节。</p>
 <h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -90,7 +90,7 @@
 <p>理由：agent 判断&quot;skill should be created&quot;在 skill-factory 项目里，并在那里提交（ee946b73，2026-07-18；commit db0261d）。 用户随后说&quot;把skill 放到initiative 里面就行了&quot;，agent 把它登记为该 initiative 的推荐 skill（同一会话）（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-I">PRD-I</a>）。 业务仓库 mfangdai-video 的 CLAUDE.md 至今把它列在 Key Skills 里。 被否决的方案：把 skill 文件复制进业务项目。用户这句话是否就是这个意思，没有再确认，见 design 的 <a class="id-ref" href="../design/youtube-summarize-design.html#QUES-G">QUES-G</a>。</p>
 <h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：用户要一个&quot;总结理解视频内容&quot;的 skill（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。agent 用 Playwright 打开视频页面，读标题、描述、评论来推断内容。 agent 自己承认它&quot;不能获取语音转录文字&quot;，并提议加字幕（ee946b73，2026-07-18）。 被否决的方案：先到 GitHub 找现成 skill（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-A">PRD-A</a>）。agent 没有汇报搜索结果，为什么没有采用现成方案，属于 UNKNOWN。 出处：commit db0261d。约 5 分钟后被 <a class="id-ref" href="#ARD-E">ARD-E</a> 的三层转写取代（commit cd0e658）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -105,7 +105,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/youtube-summarize-design.html"><span class="label">Previous</span>youtube-summarize — YouTube 视频转写与总结</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

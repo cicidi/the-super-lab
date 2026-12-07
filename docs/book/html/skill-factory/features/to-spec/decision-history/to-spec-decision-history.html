@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>to-spec — 决策记录</h2>
+        <h2 id="to-spec--决策记录">to-spec — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>to-spec</code> 这个 skill 的关键决策。 需求见 <a href="../prd/to-spec-prd.html">PRD</a>，设计见 <a href="../design/to-spec-design.html">design</a>。 skill-factory 层面的旧决策在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 会话按 <code>~/.claude/history.jsonl</code> 里的 id 前缀和时间引用。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -75,7 +75,7 @@
 <td><del>to-spec 列为 wayfinder 导入的后续项，这次不导入</del> 已被 <a href="#ard-d">ARD-D</a> 取代</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：用户说 Matt 的 to-spec 和 to-tickets&quot;可以去掉&quot;（Q5），并定了先建新 skill、再删旧 skill 的顺序（Q9）。 取代者：spec-ingest 把对话或本地文件分拣成文档条目，交给 spec-write；spec-ticket 拆工单。被否决：长期保留 to-spec。 出处：用户 2026-11-24 审阅回复（会话 80291c19）；<a href="../../spec-ingest/decision-history/spec-ingest-decision-history.html#ard-e">spec-ingest ARD-E</a>； <a href="../../spec-ticket/decision-history/spec-ticket-decision-history.html#ard-h">spec-ticket ARD-H</a>。</p>
 <h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
@@ -90,7 +90,7 @@
 <p>理由：用户要求注明作者（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-B">PRD-B</a>），没有替换的接口&quot;就用matt 的ksill&quot;（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-C">PRD-C</a>）。 被否决的方案：像 wayfinder 那样改写正文；wayfinder 改了术语和接口，to-spec 没有。 导入时有没有改正文，属于 UNKNOWN：212aab5 只有一个提交，看不出和原版的差别。 <a href="../../../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 说导入时把 Jira 换成 issue tracker、加了 <code>ready-for-agent</code>，但它写的导入日期是 2026-07-25，与 git 的 2026-08-02 不符。 出处：commit 212aab5（18:34）；d8d2da7f（17:22 第 1 条，17:27 第 4 条，18:34）。</p>
 <h4 id="ARD-E"><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：wayfinder 的导入规格只导入 wayfinder 直接依赖的 skill，把&quot;to-spec、to-tickets、implement&quot;列为后续导入。 被否决的方案：一次导入整条流水线。出处：commit 0f3ede7（18:21）的 wayfinder-import-spec，Out of Scope 一节。 13 分钟后（18:34）用户说&quot;continue importing to-spec&quot;，本决策被 <a class="id-ref" href="#ARD-D">ARD-D</a> 取代。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -113,7 +113,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/to-spec-design.html"><span class="label">Previous</span>to-spec — 把对话整理成 spec</a><a class="next" href="../../to-tickets/prd/to-tickets-prd.html"><span class="label">Next</span>to-tickets — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

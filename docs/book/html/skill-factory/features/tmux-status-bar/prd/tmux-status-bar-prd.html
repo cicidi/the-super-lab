@@ -31,19 +31,19 @@
       </header>
       
       <div class="doc-body">
-        <h2>tmux-status-bar — 需求</h2>
+        <h2 id="tmux-status-bar--需求">tmux-status-bar — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>tmux-status-bar</code> 这个 skill 的需求。 实现见 <a href="../design/tmux-status-bar-design.html">design</a>，决策见 <a href="../decision-history/tmux-status-bar-decision-history.html">decision-history</a>。 opencode 会话按 ses_ 前缀引用（本机 opencode.db）；Claude Code 会话按 id 前 8 位引用（history.jsonl、analytics.db）。</p>
-<h3>Overview</h3>
+<h3 id="overview">Overview</h3>
 <p>tmux 是终端复用器，一个终端里可以开多个会话（session）和窗格；底部那一行叫状态栏（status bar）。 本 skill 把状态栏改成单行：左侧显示会话名，右侧显示当前窗格的文件夹路径（<a class="id-ref" href="#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 需求最早出现在 2026-06-09：用户要把状态栏改成灰色，并显示项目路径、分支和会话创建时间（ses_15012457）。 2026-07-01 用户再次提出，并说&quot;把这个做成一个skill 放在coworker 里面&quot;（ses_0e39cb88），当晚提交为 commit 5cc3d4b。 之后用户的要求又变了三次（<a class="id-ref" href="#PRD-I">PRD-I</a>、<a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-K">PRD-K</a>）；2026-11-24 SKILL.md 按最新的 <a class="id-ref" href="#PRD-K">PRD-K</a> 改写（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>），见 design 的 <a class="id-ref" href="../design/tmux-status-bar-design.html#DSGN-H">DSGN-H</a>。</p>
-<h3>Goals and Success Metrics</h3>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：切换窗格时，不用敲命令就能看清自己在哪个项目、哪个分支（ses_1500d37d，2026-06-09）。 目标二：同时看到当前在做哪个 feature（当年叫 initiative）（ses_0e39cb88，2026-07-01）。 目标三：配置可以复用，重装或换机器时让 agent 照着 skill 重做一遍（同一会话，<a class="id-ref" href="#PRD-H">PRD-H</a>）。 成功指标：UNKNOWN。对话里没有给出可量化的指标。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我开了很多 tmux 窗格，想一眼看出每个窗格所在的项目和分支。</li>
 <li>作为开发者，我想在状态栏上看到有没有未提交、未推送的改动。</li>
 <li>作为开发者，我只说一句&quot;customize tmux&quot;，agent 就能把状态栏配好。</li>
 </ul>
-<h3>Functional Requirements</h3>
+<h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 显示项目文件夹。</strong> 用户原话：&quot;显示当前project 的folder&quot;（ses_0e39cb88，2026-07-01）。 更早时用户要的是完整路径（ses_1500d37d，2026-06-09）；7 月 1 日改成只显示文件夹名。</p>
 <p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 显示 git 分支。</strong> 用户说&quot;在tmux bar 里面显示当前project 的branch&quot;（ses_1500d37d，2026-06-09），7 月 1 日再次列入（ses_0e39cb88）。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 显示 git 状态。</strong> 用户原话要的是&quot;git tree&quot;（ses_0e39cb88，2026-07-01）。 agent 认为完整的提交图太宽，改成显示领先、落后、暂存、未跟踪的文件计数，用户没有反对。 &quot;git tree&quot;的本意属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/tmux-status-bar-design.html#QUES-A">QUES-A</a>。</p>
@@ -56,11 +56,11 @@
 <p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 显示 AI 会话信息，可分两行。</strong> 用户要加上 Build/Plan 模式、模型、effort、ctx 百分比、cost 和当前路径（ses_0a12a0e1，2026-07-13）。 放不下就&quot;go next line&quot;，所有值动态刷新；随后又要了颜色和 emoji（同一会话；walter-worker commit 87f4413）。 SKILL.md 没有这些内容。</p>
 <p><strong><a class="id-ref" href="#PRD-K">PRD-K</a> 状态栏只显示当前文件夹路径。</strong> 2026-08-01 用户说&quot;tmux 的bar 不用显示那么多数据了， 只要一个当前的 foder path 就行了&quot;（c173b9ed）。 这是用户最新的要求，取代 <a class="id-ref" href="#PRD-A">PRD-A</a> 到 <a class="id-ref" href="#PRD-G">PRD-G</a>；SKILL.md 已照本机现行配置改写（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>），见 <a class="id-ref" href="../design/tmux-status-bar-design.html#QUES-C">QUES-C</a>。</p>
 <p><strong><a class="id-ref" href="#PRD-L">PRD-L</a> 改外观前先征得同意。</strong> 2026-08-01 用户要求安装 tmux 定制前&quot;需要给用户提示确定才能安装&quot;，且&quot;对大家的claude tmux 没有影响&quot;（13f2d9db）。 这句话原本针对 walter-worker 的安装脚本；2026-11-24 起本 skill 也照办：先备份、给用户看 diff，确认后才写（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>通用 tmux 配置（快捷键、插件、配色）和 tmux 以外的提示符定制不归本 skill（SKILL.md 的 When NOT to Use 一节）。 会话保存插件另有安排：2026-05-06 用户要求把 tmux-resurrect 插件的安装做成单独的 tmux-setup skill（b2741719）。</p>
-<h3>Resources Needed</h3>
+<h3 id="resources-needed">Resources Needed</h3>
 <p>需要 tmux 3.x 和 POSIX sh，不依赖 git 和 coworker（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 人力上，用户只需说一句触发词（<a class="id-ref" href="#PRD-H">PRD-H</a>）；改完 <code>~/.tmux.conf</code> 后要重新加载配置才能看到效果。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -79,7 +79,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="label">Previous</span>spec-ticket — 决策记录</a><a class="next" href="../design/tmux-status-bar-design.html"><span class="label">Next</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

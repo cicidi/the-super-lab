@@ -31,20 +31,20 @@
       </header>
       
       <div class="doc-body">
-        <h2>tmux-status-bar — tmux 状态栏显示项目上下文</h2>
+        <h2 id="tmux-status-bar--tmux-状态栏显示项目上下文">tmux-status-bar — tmux 状态栏显示项目上下文</h2>
 <p>本篇说明 <code>tmux-status-bar</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/tmux-status-bar/SKILL.md"><code>personal-skills/tmux-status-bar/SKILL.md</code></a>（commit 5cc3d4b 加入，c2b3f22 把 initiative 改称 feature，2026-11-24 改成单行路径版，见 <a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Problem Statement</h3>
+<h3 id="problem-statement">Problem Statement</h3>
 <p>用户 8 月 1 日起只要状态栏显示当前文件夹路径（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a>），本机配置已改，旧版 SKILL.md 却仍是五字段版。 照旧版执行会不备份、不询问就覆盖 <code>~/.tmux.conf</code>（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-L">PRD-L</a>）。本 skill 要能原样重建本机现行的状态栏（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p>一个 personal skill，分四步：备份，在临时目录生成新文件，给用户看 diff，确认后写入并重新加载（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 脚本每次刷新时输出当前窗格的路径，tmux 把它放在状态栏右侧。</p>
-<h3>User Stories</h3>
+<h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我说&quot;customize tmux&quot;，agent 先备份、给我看 diff，我确认后才把状态栏配好。</li>
 <li>作为开发者，配完后看不到输出时，我按 SKILL.md 的 Fallback 一节逐项检查。</li>
 </ul>
-<h3>Implementation Decisions</h3>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐字照抄本机现行文件（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 本仓库没有单独的脚本文件，也没有安装步骤；脚本只在 agent 执行 skill 时生成。 脚本只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Design</h3>
+<h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发。</strong> 用户说&quot;customize tmux&quot;&quot;tmux bar&quot;&quot;tmux status&quot;等短语时使用（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-H">PRD-H</a>）。zsh 提示符和 tmux 插件安装不用本 skill。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 右侧路径脚本。</strong> <code>status_info.sh</code> 用 <code>tmux display-message</code> 取当前窗格路径（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a>）。家目录开头换成 <code>~</code>；取不到路径时输出 <code>~</code>（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 状态栏样式。</strong> 单行，底色 <code>#102D46</code>（Benjamin Blue 的 Deep Ocean），文字 <code>#EAE7DD</code>（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 右侧是黄色 📂 加白色路径，长度上限 200。</p>
@@ -53,17 +53,17 @@
 <p><strong><a class="id-ref" href="#DSGN-F">DSGN-F</a> 先给用户看 diff。</strong> 新文件先写到临时目录，再用 <code>diff -u</code> 和现有文件对比（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-L">PRD-L</a>）。 用户说&quot;是&quot;才写入；两份 diff 都为空就说明已是最新，直接结束（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 只替换状态栏那一段。</strong> 从 <code># --- Status Bar</code> 起到最后一条状态栏设置为止，整段替换（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 真彩色、鼠标、插件等其他行一律不动；写完用 <code>tmux source-file</code> 重新加载。</p>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> 不再显示的字段。</strong> 项目名（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-A">PRD-A</a>）、分支（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-B">PRD-B</a>）、git 状态（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-C">PRD-C</a>）、feature（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-D">PRD-D</a>）、创建时间（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-E">PRD-E</a>）、字段名（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-F">PRD-F</a>）、深灰底（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-G">PRD-G</a>）都已去掉。 worktree（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-I">PRD-I</a>）和 AI 会话信息（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-J">PRD-J</a>）也不加。依据是用户最新的要求 <a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a>（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Testing Decisions</h3>
+<h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>personal-skills/tmux-status-bar/</code> 下只有 SKILL.md 一个文件。 2026-11-24 核对过：SKILL.md 里的脚本和状态栏段落与本机文件逐字一致，<code>diff</code> 没有输出（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度。</p>
-<h3>Out of Scope</h3>
+<h3 id="out-of-scope">Out of Scope</h3>
 <p>通用 tmux 配置、插件安装、非 tmux 的终端提示符，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。</p>
-<h3>Further Notes</h3>
+<h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/tmux-status-bar-prd.html">PRD</a>，决策见 <a href="../decision-history/tmux-status-bar-decision-history.html">decision-history</a>。 本机现行的 tmux 配置记在 computer-config 仓库的 <code>docs/tmux-config/spec/tmux-config-spec.md</code>（commit eeba774）。 walter-worker 曾有带 worktree 和 emoji 的富版脚本，可用 <code>git show 87f4413:setup/status_info.sh</code> 查看（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-D">ARD-D</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-E">ARD-E</a>）。</p>
-<h3>Alternatives Considered</h3>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>在 <code>~/.tmux.conf</code> 里内联 git 命令：被否决，取不到窗格目录（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-J">ARD-J</a>）。 把会话本身改名为 <code>tmux:名字</code>：被否决，改由脚本加标签（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-G">ARD-G</a>）。 在状态栏里画提交图：被否决，太宽（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-H">ARD-H</a>）。 由 walter-worker 的安装脚本统一部署：先采纳，后撤回（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-E">ARD-E</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-B">ARD-B</a>）。 把五字段版留作选项：被否决，用户最新只要路径（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<h3>Drawbacks</h3>
+<h3 id="drawbacks">Drawbacks</h3>
 <p>脚本不读 git，状态栏上看不出分支和未提交的改动（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-C">PRD-C</a> 已被 <a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a> 取代）。 脚本全文嵌在 SKILL.md 里，改字段时说明、脚本和图例要一起改。 执行 skill 仍会换掉用户手改过的状态栏段落；有备份和确认，但要用户自己看懂 diff。</p>
-<h3>Risks and Mitigations</h3>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
 <th>缓解</th>
@@ -81,7 +81,7 @@
 <td>按选项名找旧行；都没有就插到第一行 <code>run-shell</code> 之前（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）</td>
 </tr>
 </tbody></table></div>
-<h3>Open Questions</h3>
+<h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>问题</th>
@@ -132,9 +132,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
-<h3>Reversibility</h3>
+<h3 id="reversibility">Reversibility</h3>
 <p>skill 本身在 git 跟踪的 <a href="../../../../../../../personal-skills/tmux-status-bar/SKILL.md"><code>personal-skills/tmux-status-bar/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 执行 skill 会改写 <code>~/.tmux.conf</code> 和 <code>~/.tmux/scripts/status_info.sh</code>，两者不在 git 里；写前留有 <code>.bak-时间戳</code> 副本，复制回去再重新加载即可恢复（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -153,7 +153,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/tmux-status-bar-prd.html"><span class="label">Previous</span>tmux-status-bar — 需求</a><a class="next" href="../decision-history/tmux-status-bar-decision-history.html"><span class="label">Next</span>tmux-status-bar — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

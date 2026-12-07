@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>research — 决策记录</h2>
+        <h2 id="research--决策记录">research — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>research</code> 这个 skill 的关键决策。 需求见 <a href="../prd/find-unknowns-prd.html">PRD</a>，设计见 <a href="../design/find-unknowns-design.html">design</a>。 Claude Code 会话按 <code>~/.claude/history.jsonl</code> 里会话 id 的前八位引用。 会话 ca8d23f7 的完整对话存在本机 <code>~/.coworker/analytics/analytics.db</code> 的 messages 表。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -105,7 +105,7 @@
 <td>把 Thariq Shihipar 讲&quot;找出你的未知&quot;的文章转成一个 skill</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：wayfinder 把 research 当作无人值守的子 agent 调用，要它交回带出处的 markdown 文件（<a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 第 124、137、306 行；<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>）。 旧的 Step 0 先问用户，两条分支都要访谈，子 agent 会卡住或替用户作答（旧 design 的 <a class="id-ref" href="../design/find-unknowns-design.html#QUES-A">QUES-A</a>）。 小测验照 commit 9e4fb21 里 find-my-unknown 的 Quiz 一节恢复：HTML 报告含背景、思路、改动和 3 到 5 道理解题（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-N">PRD-N</a>）。 用户用过的&quot;/research 你来考考我&quot;考的是刚讨论的话题，没有代码改动（d8d2da7f），所以题目对象也可以是刚讨论的话题。 B5 在有 <code>docs/features/spec-driven-development/</code> 的仓库里交给 spec-write（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-O">PRD-O</a>）；其他仓库照旧写文件，<a class="id-ref" href="#ARD-A">ARD-A</a> 的路径仍然有效。 被否决的方案：另造一个调研 skill 给 wayfinder 用；小测验重新设计成一问一答。前者违背 <a class="id-ref" href="#ARD-B">ARD-B</a> 的&quot;不新建 skill&quot;，后者没有历史依据。 出处：用户 2026-11-24 审阅回复；commit 6086424（删除小测验）、9e4fb21（原文）。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
@@ -132,7 +132,7 @@
 <p>理由：agent 先起名 ai-coworker-find-my-unknown，用户要求&quot;去掉前缀&quot;（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-L">PRD-L</a>）。 同一会话定下：通用 skill 放 skill 仓库，和 ai-coworker 深度绑定的才放 ai-coworker 项目。 被否决的方案：留在 ai-coworker 的 <code>skills/</code> 下（最初 fable-guide 的位置）。 出处：ca8d23f7（2026-07-18）。首次入库在 commit 9e4fb21（2026-07-23），它是一次 luma-event-scout 提交，顺带把这个文件带了进来。</p>
 <h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：用户发来文章链接，说&quot;读这个文章，帮我转变称一个skill&quot;（ca8d23f7，2026-07-18）。 最初叫 fable-guide，放在 ai-coworker 项目（同一会话）。被否决的方案：UNKNOWN，对话里没有讨论别的做法。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -151,7 +151,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/find-unknowns-design.html"><span class="label">Previous</span>research — 动手前找出未知</a><a class="next" href="../../grill-with-docs/prd/grill-with-docs-prd.html"><span class="label">Next</span>grill-with-docs — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

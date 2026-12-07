@@ -31,9 +31,9 @@
       </header>
       
       <div class="doc-body">
-        <h2>english-grammar-fix — 决策记录</h2>
+        <h2 id="english-grammar-fix--决策记录">english-grammar-fix — 决策记录</h2>
 <p>本篇按时间倒序记录 <code>english-grammar-fix</code> 这个 skill 的关键决策。 需求见 <a href="../prd/english-grammar-fix-prd.html">PRD</a>，设计见 <a href="../design/english-grammar-fix-design.html">design</a>。 skill-factory 层面的旧决策在 <a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>。 opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。</p>
-<h3>Decision Log</h3>
+<h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
@@ -75,7 +75,7 @@
 <td>只在用户手动调用时运行，不挂 hook 自动运行</td>
 </tr>
 </tbody></table></div>
-<h3>Evidence Appendix</h3>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：description 写 Auto-correct，但本 skill 只在用户调用时运行（<a class="id-ref" href="#ARD-F">ARD-F</a>），说法和行为不符。 被否决的方案：加 hook 让它自动运行；保留旧 description。 出处：用户 2026-11-24 审阅回复；design 的 <a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-A">QUES-A</a>。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -90,7 +90,7 @@
 <p>理由：UNKNOWN。规则在 2026-03-30 的首版里就有（walter-worker commit c3f771f 的 How It Works 一节）。 被否决的方案：UNKNOWN。同一提交的蓝图写&quot;Minor in italics&quot;，与 SKILL.md 的&quot;语法静默改&quot;不一致（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-B">PRD-B</a>）。 2026-06-24 的 cca25cd 把这条拆成分类和审阅两步，规则没变（<a class="id-ref" href="#ARD-B">ARD-B</a>）。出处：c3f771f；cca25cd。</p>
 <h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p>理由：UNKNOWN。首版的 Trigger 一节写&quot;Run manually&quot;，对一段文字运行 <code>/auto-patches</code>（c3f771f；<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-E">PRD-E</a>）。 被否决的方案：用 hook 在 AI 写完 commit message 或 PR 时自动运行。两个仓库里都没有这样的 hook（git grep）。 这个方案是否讨论过，属于 UNKNOWN。出处：c3f771f；会话 e6c678f2（2026-03-30 的手动调用）。</p>
-<h3>Change Log</h3>
+<h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
@@ -109,7 +109,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/english-grammar-fix-design.html"><span class="label">Previous</span>english-grammar-fix — 英文语法修正</a><a class="next" href="../../find-unknowns/prd/find-unknowns-prd.html"><span class="label">Next</span>research — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 12</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

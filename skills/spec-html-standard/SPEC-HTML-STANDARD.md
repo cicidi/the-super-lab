@@ -44,6 +44,7 @@ One website for the whole project. Entry: `docs/book/html/index.html`.
 - Inside a feature, the left column is that feature's directory. The right column is the page.
 - Every page is reachable from the entry. GitHub Pages publishes the site from `master` (ARD-CD).
 - The left directory shows hierarchy and numbers: 1 prd, 2 decision-history, 3 design, 4 impl plan, 5 test plan, 6 how to, 10 sub-feature (ARD-BI). Design parts and the reader expand under 3. Sub-features expand under 10. Pipeline has no HTML page.
+- Every directory line, its number included, uses one font, size and weight. Each line keeps the same left column for the expand mark (empty on a leaf), so one level lines up (ARD-CS).
 - After a spec edit, spec-write tells the user which pages are stale and asks whether to rebuild now; before any commit that changes markdown it rebuilds, so committed HTML matches the markdown (ARD-CF). It does not invent a second layout (DSGN-N-E, reader PRD-M).
 
 Rebuild: `python3 tools/build_sdd_site.py` (rebuilds the site and the reader)
