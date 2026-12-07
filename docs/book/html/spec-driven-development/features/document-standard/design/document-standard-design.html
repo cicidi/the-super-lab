@@ -296,7 +296,7 @@
 <tr>
 <td><code>raw/state/</code></td>
 <td>进度快照，用来在长对话被压缩后恢复上下文</td>
-<td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度用 <code>raw/state/wayfinder/</code> 地图目录（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）</td>
+<td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
 </tbody></table></div>
 <p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。工单草稿放在 <code>.scratch/&lt;feature&gt;/</code>，同样不提交。</p>
@@ -311,7 +311,7 @@
 </tr>
 <tr>
 <td><code>docs/state/</code></td>
-<td>名字没定时的 wayfinder 地图目录（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）</td>
+<td>名字没定时的草稿；<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 之前的旧地图搬进 tracker 后可删（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
 <tr>
 <td><code>.scratch/&lt;feature&gt;/</code></td>
@@ -981,13 +981,17 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-12-05</td>
 <td><a class="id-ref" href="#DSGN-J">DSGN-J</a>：只改旧决定一两句时不划掉，旧决定的附录加一行指向新决定（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CR">ARD-CR</a>）</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>本地目录表：地图搬进私有 tracker（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="document-standard-design-spec-reader-html.html"><span class="label">Previous</span>Document Standard — 给人读的 HTML 页面（Design）</a><a class="next" href="../../research-standard/prd/research-standard-prd.html"><span class="label">Next</span>Research Standard — 研究类题目的文档需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

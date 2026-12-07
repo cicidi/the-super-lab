@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-CT">ARD-CT</a></td>
+<td>2026-12-07</td>
+<td>进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 <code>cicidi/agent-job-tracker</code> 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-CS">ARD-CS</a></td>
 <td>2026-12-06</td>
 <td>左侧目录每行同一字体、字号、字重，序号也一样；每行左边留同一列放展开符号，不展开的行留空</td>
@@ -533,6 +538,17 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ct"></a>
+<h4 id="ARD-CT"><a class="id-ref" href="#ARD-CT">ARD-CT</a> — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库</h4>
+<p><strong>原因。</strong> 一个 feature 会跨好几个会话（session）、好几个分支（branch）和工作目录（worktree）。原来的地图放在 <code>raw/state/</code> 下，不提交，只有当前工作目录看得到。2026-12-07 查到，本仓库的两个工作目录各有一份 spec-driven-development 的地图，互相看不到。</p>
+<p><a href="#ard-cq">ARD-CQ</a> 也记下了这个漏洞：新建的工作目录里没有地图。本仓库是公开的：issue 写在这里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来，所以 tracker 放在单独的私有仓库。用户 2026-12-07 确认。</p>
+<p><strong>规则。</strong> feature、会话、分支是三个概念：一个 feature 有多个分支，一个分支有多个会话。进度和交接属于 feature，存在各项目共用的私有仓库 <code>cicidi/agent-job-tracker</code>。细则见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a> 的 PIPE-H。</p>
+<p>地图是一个带 <code>wayfinder:map</code> 标签的 issue，brief 是它的子 issue（sub-issue），ticket 也是 issue。每个 issue 都带 <code>feature:&lt;f&gt;</code> 标签，读的时候按这个标签过滤。交接清单写成地图 issue 或 parent ticket 下的评论。</p>
+<p>spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief 由 wayfinder 直接写进同一个仓库。wayfinder 仍负责进度规则，但只在有要定的事时才建地图；需求清楚的小改动直接开一个 ticket。提交说明要有一行 <code>Tracker:</code>，指向地图 issue 或 ticket，钩子检查时不用联网。</p>
+<p>本地 markdown 布局只留给测试和离线时用。旧的本地地图搬成 issue。本条的地图 issue（agent-job-tracker#1）在本条提交之前就建了，这是唯一的例外。</p>
+<p><strong>放弃的方案。</strong> 地图提交进 <code>docs/features/&lt;f&gt;/</code>：别的分支要等合并以后才看得到，半成品也会混进 spec。放在 <code>~/.coworker/</code> 下：只在一台机器上有。用数据库：人和 AI 都不能直接读，也没法审查。用 Jira：markdown 要先转格式，wayfinder 上游也不支持。</p>
+<p>用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。</p>
+<p>本条改的是 <a href="#ard-ch">ARD-CH</a> 里三处：地图目录放在 <code>raw/state/wayfinder/</code>、任务再小也建地图、CLAUDE 层只记地图路径；还有 <a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 的第一项检查，查地图改为查 <code>Tracker:</code> 一行。两条都不划掉（<a href="#ard-cr">ARD-CR</a>）。</p>
 <a id="ard-cs"></a>
 <h4 id="ARD-CS"><a class="id-ref" href="#ARD-CS">ARD-CS</a> — 左侧目录对齐，字体一致</h4>
 <p><strong>原因。</strong> 序号是 12px，能展开的行用衬线字体，和标题不一样；展开符号排在标题前面，把能展开的行往右推了 24px，同一层对不齐。用户 2026-12-06 指出这两点，要求参考 Google 的做法。</p>
@@ -551,6 +567,7 @@
 <p><strong>规则。</strong> git 钩子是 git 在提交时自动运行的脚本。一次提交里有 <code>docs/features/</code> 下的 spec 文档时（新增、修改、改名、删除都算；<code>raw/</code> 下的不算；只改了开头 <code>version:</code> 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（<code>raw/state/wayfinder/map.md</code>，开头有 <code>phase:</code> 一行）。<code>docs/state/</code> 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 <code>Spec-Review:</code>，后面写审查报告的路径（报告在某个 <code>raw/review/</code> 目录下），或者写 <code>skipped by user</code>。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。</p>
 <p>现状：钩子只在本仓库生效，见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AG">IMPL-AG</a>。每个克隆要先运行一次 <code>git config core.hooksPath tools/git-hooks</code>。别的仓库怎么启用，在 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 里定。</p>
 <p>已知的漏洞：钩子只查地图和审查记录在不在，不查内容；<code>git commit --amend</code> 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。</p>
+<p><strong>后来的修改。</strong> 第一项检查（地图）已由 <a href="#ard-ct">ARD-CT</a> 改为：提交说明要有一行 <code>Tracker:</code>。「新建的工作目录里没有地图」这个漏洞因此没有了。</p>
 <p><strong>放弃的方案。</strong> 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 <a class="id-ref" href="#ARD-CH">ARD-CH</a> 里「任务再小也建地图」这句，用户没有选。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-CH">ARD-CH</a> 不划掉：wayfinder 仍然负责进度规则，本条只改了「不跑审查」记在哪里，并加了钩子。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cp"></a>
@@ -625,6 +642,7 @@
 <p>仍有效的部分：spec-write、spec-review 读三份标准文件，标准文件不算交付物；Map 以访谈为主；非软件难题留在本 PRD；人在 Map 确认名字后才建 feature 目录；spec-organize 和 spec-pipeline 不是交付物。</p>
 <p><strong>放弃的方案。</strong> 交给 spec-write：正文变重，名字没定时的冲突还要另想办法。先标 Unverified：规则一直没人执行。改写 wayfinder 会和上游 mattpocock/skills 分叉，接受这个代价。</p>
 <p><strong>后来的修改。</strong> 「用户说不跑就记进地图」一句已由 <a href="#ard-cq">ARD-CQ</a> 改为：写进提交说明的 <code>Spec-Review:</code> 一行。</p>
+<p><strong>后来的修改。</strong> 地图的位置、「任务再小也建地图」和「CLAUDE 层只记地图路径」已由 <a href="#ard-ct">ARD-CT</a> 改为：地图是私有 tracker 里的 issue，有要定的事才建，CLAUDE 层记 tracker 和地图 issue。</p>
 <a id="ard-cg"></a>
 <h4 id="ARD-CG"><a class="id-ref" href="#ARD-CG">ARD-CG</a> — CLAUDE 层写在哪个文件</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a> 要求规范也写进 CLAUDE 层，但本仓库没有 <code>CLAUDE.md</code>，只有不提交的 <code>CLAUDE.local.md</code>。</p>
@@ -1205,7 +1223,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-driven-development-prd.html"><span class="label">Previous</span>Spec-Driven Development — PRD</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

@@ -55,6 +55,7 @@
 <p><strong><a class="id-ref" href="#PRD-H">PRD-H</a> 有阻塞问题时不开工单。</strong> wayfinder 规定：feature design 里有标为 blocking 的 <code>QUES-*</code> 还开着时， 不开始下游工作，包括拆工单（<a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 的 PIPE-E-A 规则）。spec-ticket 同样遵守。</p>
 <p><strong><a class="id-ref" href="#PRD-I">PRD-I</a> 取代 to-tickets。</strong> 用户说 Matt 的 to-spec 和 to-tickets&quot;可以去掉&quot;（用户 2026-11-24，Q5）。 移除在新 skill 可用之后进行；引用旧 skill 的文件（<code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每一个），在同一次改动里改指向。 顺序是：spec、spec-review、用户审阅、写 SKILL.md、最后移除旧 skill 并改指向（用户 2026-11-24，Q9）。</p>
 <p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 每个 feature 一张母工单。</strong> 正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。 用户选了方案 B（用户 2026-11-24 审阅回复&quot;B&quot;），见 decision-history 的 <a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-O">ARD-O</a>。</p>
+<p><strong><a class="id-ref" href="#PRD-K">PRD-K</a> 负责 tracker 上的认领和交接。</strong> 用户说&quot;spec-ticket 用来做交接的 skill&quot;（用户 2026-12-07）。交接放在 feature 一层，新的分支或工作目录接手时先读交接（SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>v1 不做：双向同步、把状态写回 spec（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 不重新切分工作：to-tickets 的纵向切片（tracer bullet）不要了，切分已在 impl-plan 里做完（<a class="id-ref" href="#PRD-A">PRD-A</a>）。 不写 spec 文档，那是 spec-ingest 和 spec-write 的事；不写代码，那是 implement 的事。</p>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -73,6 +74,10 @@
 <td>按审阅改 <a class="id-ref" href="#PRD-D">PRD-D</a>（本地路径）、<a class="id-ref" href="#PRD-G">PRD-G</a>（保留 Jira）、<a class="id-ref" href="#PRD-I">PRD-I</a>（改指向清单）</td>
 </tr>
 <tr>
+<td>2026-12-07</td>
+<td>加 <a class="id-ref" href="#PRD-K">PRD-K</a>：认领和交接（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）</td>
+</tr>
+<tr>
 <td>2026-11-24</td>
 <td>加 <a class="id-ref" href="#PRD-J">PRD-J</a>：每个 feature 一张母工单（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-O">ARD-O</a>）</td>
 </tr>
@@ -86,7 +91,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="label">Previous</span>spec-ingest — 决策记录</a><a class="next" href="../design/spec-ticket-design.html"><span class="label">Next</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

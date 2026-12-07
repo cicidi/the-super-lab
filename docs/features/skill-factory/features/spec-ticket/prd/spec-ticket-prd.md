@@ -72,6 +72,8 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 **PRD-J 每个 feature 一张母工单。** 正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
 用户选了方案 B（用户 2026-11-24 审阅回复"B"），见 decision-history 的 ARD-O。
 
+**PRD-K 负责 tracker 上的认领和交接。** 用户说"spec-ticket 用来做交接的 skill"（用户 2026-12-07）。交接放在 feature 一层，新的分支或工作目录接手时先读交接（SDD 的 [ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）。
+
 ## Out of Scope
 
 v1 不做：双向同步、把状态写回 spec（PRD-F）。
@@ -90,5 +92,6 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 |------|--------|
 | 2026-11-24 | 初版：按用户 2026-11-24 的问答写出 spec-ticket 的前瞻式 PRD |
 | 2026-11-24 | 按审阅改 PRD-D（本地路径）、PRD-G（保留 Jira）、PRD-I（改指向清单） |
+| 2026-12-07 | 加 PRD-K：认领和交接（ARD-T） |
 | 2026-11-24 | 加 PRD-J：每个 feature 一张母工单（ARD-O） |
 | 2026-11-24 | 背景改为现状：to-tickets 已移除（5370f61） |

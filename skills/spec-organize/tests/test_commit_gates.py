@@ -1,4 +1,4 @@
-"""TST-AE: the commit gates stop a spec commit that lacks a map or a review line (ARD-CQ)."""
+"""TST-AE: the commit gates stop a spec commit that lacks a Tracker or a review line (ARD-CQ, ARD-CT)."""
 
 import subprocess
 import sys
@@ -8,7 +8,7 @@ import pytest
 
 SCRIPT = Path(__file__).resolve().parents[3] / "tools/check_commit_gates.py"
 DOC = "docs/features/demo/features/sub/design/sub-design.md"
-MAP = "raw/state/wayfinder/map.md"
+OK = "docs: change\n\nTracker: cicidi/agent-job-tracker#1\nSpec-Review: skipped by user\n"
 
 
 @pytest.fixture
@@ -34,52 +34,80 @@ def _gate(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=repo, capture_output=True, text=True)
 
 
-def _review(repo: Path, message: str) -> subprocess.CompletedProcess:
+def _msg(repo: Path, gate: str, message: str) -> subprocess.CompletedProcess:
     msg = repo / "MSG"
     msg.write_text(message, encoding="utf-8")
-    return _gate(repo, "review", str(msg))
+    return _gate(repo, gate, str(msg))
+
+
+def _review(repo: Path, message: str) -> subprocess.CompletedProcess:
+    return _msg(repo, "review", message)
+
+
+def _tracker(repo: Path, message: str) -> subprocess.CompletedProcess:
+    return _msg(repo, "tracker", message)
 
 
 def test_commit_without_spec_docs_passes_both_gates(repo):
     _stage(repo, "tools/x.py")
     _stage(repo, "docs/features/demo/raw/review/notes.md")
-    assert _gate(repo, "map").returncode == 0
+    assert _tracker(repo, "fix: tool\n").returncode == 0
     assert _review(repo, "fix: tool\n").returncode == 0
 
 
-def test_spec_doc_without_map_is_stopped(repo):
+def test_spec_doc_without_tracker_line_is_stopped(repo):
     _stage(repo, DOC)
-    result = _gate(repo, "map")
+    result = _tracker(repo, "docs: change\n\n# Tracker: cicidi/agent-job-tracker#1\n")
     assert result.returncode == 1
-    assert DOC in result.stderr
+    assert "Tracker:" in result.stderr
 
 
 @pytest.mark.parametrize(
-    "map_path",
-    [f"docs/features/demo/features/sub/{MAP}", f"docs/features/demo/{MAP}"],
+    "value",
+    ["cicidi/agent-job-tracker#1", "#12", "https://github.com/cicidi/agent-job-tracker/issues/12",
+     "https://github.com/cicidi/agent-job-tracker/issues/12#issuecomment-345", "SDD-12"],
 )
-def test_map_of_the_feature_or_a_parent_passes(repo, map_path):
+def test_tracker_line_with_an_issue_reference_passes(repo, value):
     _stage(repo, DOC)
-    _write(repo, map_path)
-    assert _gate(repo, "map").returncode == 0
+    assert _tracker(repo, f"docs: change\n\nTracker: {value}\n").returncode == 0
 
 
-@pytest.mark.parametrize("map_path", [f"docs/features/other/{MAP}", "docs/state/wayfinder-working-name/map.md"])
-def test_map_of_another_feature_or_an_unnamed_effort_does_not_count(repo, map_path):
+def test_tracker_line_with_an_existing_local_file_passes(repo):
     _stage(repo, DOC)
-    _write(repo, map_path)
-    assert _gate(repo, "map").returncode == 1
+    _write(repo, ".scratch/sdd/map.md")
+    assert _tracker(repo, "docs: change\n\nTracker: local:.scratch/sdd/map.md\n").returncode == 0
 
 
-def test_map_without_the_header_does_not_count(repo):
+@pytest.mark.parametrize("value", ["local:.scratch/none.md", "local:/etc/hostname", "local:", "see map", "#", "local:../outside.md"])
+def test_tracker_line_that_names_nothing_is_stopped(repo, value):
     _stage(repo, DOC)
-    _write(repo, f"docs/features/demo/{MAP}", "")
-    assert _gate(repo, "map").returncode == 1
+    (repo.parent / "outside.md").write_text("x\n", encoding="utf-8")
+    assert _tracker(repo, f"docs: change\n\nTracker: {value}\n").returncode == 1
+
+
+def test_a_local_map_file_alone_no_longer_passes(repo):
+    """The old gate looked for raw/state/wayfinder/map.md; ARD-CT replaced it with the Tracker: line."""
+    _stage(repo, DOC)
+    _write(repo, "docs/features/demo/raw/state/wayfinder/map.md")
+    assert _tracker(repo, "docs: change\n").returncode == 1
+
+
+def test_commit_msg_hook_runs_both_gates(repo):
+    _stage(repo, DOC)
+    hook = SCRIPT.parent / "git-hooks/commit-msg"
+    (repo / "tools").mkdir(exist_ok=True)
+    (repo / "tools/check_commit_gates.py").write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
+    msg = repo / "MSG"
+    for text, code in [(OK, 0), ("docs: change\n\nSpec-Review: skipped by user\n", 1),
+                       ("docs: change\n\nTracker: cicidi/agent-job-tracker#1\n", 1)]:
+        msg.write_text(text, encoding="utf-8")
+        result = subprocess.run(["bash", str(hook), str(msg)], cwd=repo, capture_output=True, text=True)
+        assert result.returncode == code, text + result.stderr
 
 
 def test_non_ascii_file_name_is_checked(repo):
     _stage(repo, "docs/features/demo/design/设计.md")
-    assert _gate(repo, "map").returncode == 1
+    assert _tracker(repo, "docs: change\n").returncode == 1
     assert _review(repo, "docs: change\n").returncode == 1
 
 
@@ -87,7 +115,7 @@ def test_deleting_a_spec_doc_is_checked(repo):
     _stage(repo, DOC)
     subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "add"], cwd=repo, check=True)
     subprocess.run(["git", "rm", "-q", DOC], cwd=repo, check=True)
-    assert _gate(repo, "map").returncode == 1
+    assert _tracker(repo, "docs: change\n").returncode == 1
     assert _review(repo, "docs: remove\n").returncode == 1
 
 
@@ -106,7 +134,7 @@ def _commit_then_stage(repo: Path, staged: str) -> None:
 
 def test_a_version_stamp_alone_is_not_a_spec_change(repo):
     _commit_then_stage(repo, BASE.replace('"1.0.1"', '"1.0.2"'))
-    assert _gate(repo, "map").returncode == 0
+    assert _tracker(repo, "docs: change\n").returncode == 0
     assert _review(repo, "build: stamp\n").returncode == 0
 
 
@@ -121,7 +149,7 @@ def test_a_version_stamp_alone_is_not_a_spec_change(repo):
 )
 def test_a_version_stamp_with_any_other_change_is_checked(repo, staged):
     _commit_then_stage(repo, staged)
-    assert _gate(repo, "map").returncode == 1
+    assert _tracker(repo, "docs: change\n").returncode == 1
     assert _review(repo, "build: stamp\n").returncode == 1
 
 
@@ -132,15 +160,15 @@ def test_a_new_file_holding_only_a_version_line_is_checked(repo):
     path.parent.mkdir(parents=True)
     path.write_text('version: "1.0.1"\n', encoding="utf-8")
     subprocess.run(["git", "add", DOC], cwd=repo, check=True)
-    assert _gate(repo, "map").returncode == 1
+    assert _tracker(repo, "docs: change\n").returncode == 1
 
 
 def test_a_leftover_rebase_head_file_does_not_switch_the_gates_off(repo):
     _stage(repo, DOC)
     (repo / ".git" / "REBASE_HEAD").write_text("0" * 40 + "\n", encoding="utf-8")
-    assert _gate(repo, "map").returncode == 1
+    assert _tracker(repo, "docs: change\n").returncode == 1
     (repo / ".git" / "rebase-merge").mkdir()
-    assert _gate(repo, "map").returncode == 0
+    assert _tracker(repo, "docs: change\n").returncode == 0
 
 
 def test_spec_doc_without_review_line_is_stopped(repo):

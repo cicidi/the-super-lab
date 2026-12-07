@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 2b48da8 · build 14 -->
+<!-- SDD reader · source .md · git ab3cdb6 · build 15 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -181,7 +181,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-G</strong>（延后）：产品级成功指标和基线，暂时定不下来，见 <a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>。test-plan 里的分数是评测指标，不是产品成功指标。</p>
 <p><strong>PRD-H</strong>：流程里的每一步，优先使用已经流行的 skill，不重新发明。</p>
 <p><strong>PRD-I</strong>：每项改动都要能验证。实在验证不了的，在 spec 里标为 <code>Unverified</code> 并写明原因；标了的项不作为 test-plan 的通过条件。</p>
-<p><strong>PRD-J</strong>：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度记在 wayfinder 的地图目录里，目录建好前后的位置见 pipeline design 的 PIPE-H（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
+<p><strong>PRD-J</strong>：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里，见 pipeline design 的 PIPE-H（ARD-CT、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <p><strong>PRD-K</strong>：适用范围不限于软件，任何有门槛的难题都用同一套 spec。四个例子：盖 shed（合规、成本、施工）、北京旅游（行程、住宿、风险、预算）、看懂一道著名数学题（零基础一步步学）、分析一只股票（基本面、财报、新闻，每个结论有依据）。这四个例子不在本仓库建 gold（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</p>
 <p><strong>PRD-L</strong>：每个子问题都标明由谁处理：AI 查、人决定、或 AI 查完后人决定。人没有问到的盲区和风险，AI 必须主动提出来。</p>
 <p><strong>PRD-M</strong>：文档要让人读懂，这是硬需求，而且是通过条件。交付前，由一个 LLM（大语言模型）扮演本科水平的程序员，只读这一篇文档和术语表，回答从文档里抽出的问题；答错太多，或者有文档里没解释、术语表里也没有的术语，就不算交付（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>）。具体门槛见 test-plan 的 TST-V。</p>
@@ -336,6 +336,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-11-24</td>
 <td>第 15 轮审查后：PRD-J 写明由 wayfinder 询问审查</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>PRD-J：进度和交接改记在私有 tracker（ARD-CT）</td>
 </tr>
 </tbody></table>
 </div>
@@ -1107,12 +1111,28 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill</td>
 </tr>
 <tr>
-<td>地图目录（map）</td>
-<td>wayfinder 给每个 feature 建的进度目录：<code>map.md</code> 记阶段、已做的决定、还没想清的事；<code>issues/</code> 下每个文件是一个 brief。不提交（ARD-CH）</td>
+<td>地图（map）</td>
+<td>wayfinder 给 feature 建的进度记录：私有 tracker 里带 <code>wayfinder:map</code> 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT）</td>
 </tr>
 <tr>
 <td>brief</td>
-<td>地图里一个待解决的问题，一个文件；解决后关闭，结论记进 <code>map.md</code></td>
+<td>地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图</td>
+</tr>
+<tr>
+<td>交接清单（handoff）</td>
+<td>停下前写在地图 issue 或母工单下的一条评论：做到哪了、下一步做什么（pipeline design 的 PIPE-H-E）</td>
+</tr>
+<tr>
+<td>tracker</td>
+<td>记录待办事项的地方。SDD 用所有项目共用的私有 GitHub 仓库 <code>cicidi/agent-job-tracker</code>，只用它的 issue（ARD-CT）</td>
+</tr>
+<tr>
+<td>工作目录（worktree）、会话（session）</td>
+<td>工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话</td>
+</tr>
+<tr>
+<td>子 issue（sub-issue）、blocked-by</td>
+<td>GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始</td>
 </tr>
 <tr>
 <td>wayfinder-import</td>
@@ -1358,6 +1378,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-11-27</td>
 <td>术语表加「待确认」「来源级别」（ARD-CO）</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
@@ -1390,8 +1414,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>wayfinder</td>
-<td>每个 SDD 任务（再小也用，从 Create 开始）；Map 阶段规划；重新开始时；提交前</td>
-<td>用户的目标；本 feature 的地图目录</td>
+<td>有要定的事时（ARD-CT）；Map 阶段规划；重新开始时；提交前</td>
+<td>用户的目标；本 feature 的地图 issue</td>
 <td>更新后的地图、进度回顾、提交说明里的 <code>Spec-Review:</code> 一行（ARD-CQ）</td>
 <td>design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库</td>
 </tr>
@@ -1453,7 +1477,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <li>TST-Q：mock MCP 调用打印出记录，并且没有真实副作用。</li>
 <li>TST-V：每篇文档本科生读得懂。</li>
 <li>TST-AA：wayfinder 的 <code>SKILL.md</code> 写明进度规则。</li>
-<li>TST-AE：缺地图、或者提交说明里缺 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
+<li>TST-AE：提交说明里缺 <code>Tracker:</code> 一行或 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
 <li>暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（PRD-C）、不同模型之间的偏差（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
 <h3 id="out-of-scope-2">Out of Scope</h3>
@@ -1564,6 +1588,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-05</td>
 <td>审查后：spec-review 的产出写明报告文件，供提交说明的 <code>Spec-Review:</code> 一行引用</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 <code>Tracker:</code> 一行（ARD-CT）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/design/spec-driven-development-design.md</code> · <code>docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -1620,8 +1648,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> IMPL-O、IMPL-S。</p>
 <p><strong>Verify:</strong> 用浏览器直接打开页面能看；页面里列出的原文路径都存在。</p>
 <h3 id="IMPL-G">IMPL-G — CLAUDE 层里的 SDD 段落</h3>
-<p><strong>目标：</strong> CLAUDE 层只记当前 wayfinder 地图目录的路径，进度本身在地图里（pipeline design 的 PIPE-H；<a href="decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
-<p><strong>步骤：</strong> 在项目的 CLAUDE 层（ARD-CG）里加一段 SDD：当前地图目录的路径、reader 网页的链接。</p>
+<p><strong>目标：</strong> CLAUDE 层只记当前的地图 issue 或 ticket（ARD-CT 改），进度本身在地图里（pipeline design 的 PIPE-H；<a href="decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
+<p><strong>步骤：</strong> 在项目的 CLAUDE 层（ARD-CG）里加一段 SDD：当前地图 issue 或 ticket（ARD-CT）、reader 网页的链接。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> spec-write 开始工作时能读到这一段。</p>
 <h3 id="IMPL-H">IMPL-H — 文档整理</h3>
@@ -1717,7 +1745,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> parent design 的 DSGN-C 要求 CLAUDE 层（<code>CLAUDE.md</code>、<code>CLAUDE.local.md</code>）和 skill 里的规则一致。DSGN-A 的改动上限和 DSGN-B 的「什么时候记 ARD」要同时写进两处。</p>
 <p><strong>步骤：</strong> 标准文件改了之后，检查 CLAUDE 层里有没有对应的旧说法，一起改掉。2026-11-20 已改：<code>CLAUDE.local.md</code> 的改动上限从「10 行或 200 字符」改为「10 行并且 200 字符」，需求编号从不存在的 FR-12 改为 PRD-C（<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。</p>
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> 无。</p>
-<p><strong>Verify:</strong> CLAUDE 层里：改动上限写的是「并且」，并引用 PRD-C；没有 <code>FR-</code> 这类已禁止的编号；进度路径是 wayfinder 的地图目录（PRD-J、ARD-CH）；文档目录是 <code>docs/features/&lt;f&gt;/&lt;类型&gt;/</code>（document-standard 的 DSGN-B）；列出的 skill 是 spec-write、spec-review 和 wayfinder（ARD-CH）；写明 DSGN-B：decision-history 只记已生效的方向，AI 默认不自动加 ARD，拿不准就问人。2026-11-20 已按这几条改过 <code>CLAUDE.local.md</code>。</p>
+<p><strong>Verify:</strong> CLAUDE 层里：改动上限写的是「并且」，并引用 PRD-C；没有 <code>FR-</code> 这类已禁止的编号；进度指向 tracker 里的地图 issue 或 ticket（PRD-J、ARD-CT）；文档目录是 <code>docs/features/&lt;f&gt;/&lt;类型&gt;/</code>（document-standard 的 DSGN-B）；列出的 skill 是 spec-write、spec-review 和 wayfinder（ARD-CH）；写明 DSGN-B：decision-history 只记已生效的方向，AI 默认不自动加 ARD，拿不准就问人。2026-11-20 已按这几条改过 <code>CLAUDE.local.md</code>。</p>
 <h3 id="IMPL-S">IMPL-S — 插图与网页样式</h3>
 <p><strong>目标：</strong> 网页里的插图用 diagram-design 的默认配色，SVG 文件在生成网页时嵌进页面；插图规则分清 MUST 和 NICE（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
 <p><strong>依赖：</strong> IMPL-F。<strong>挡住：</strong> 无。</p>
@@ -1735,7 +1763,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-H。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-Z 通过；workflow 在 master 上成功部署。</p>
 <h3 id="IMPL-W">IMPL-W — wayfinder 轻量改写</h3>
-<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 改 <code>skills/wayfinder/SKILL.md</code>：地图目录当进度记录、任务再小也建，阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。</p>
+<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 改 <code>skills/wayfinder/SKILL.md</code>：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。</p>
 <p><strong>依赖：</strong> IMPL-N。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AA 通过。</p>
 <h3 id="IMPL-X">IMPL-X — 复核 5 次加 Claude 核对</h3>
@@ -1776,7 +1804,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站。</p>
 <h3 id="IMPL-AG">IMPL-AG — 提交前的两条规则由 git 钩子检查</h3>
-<p><strong>目标：</strong> 按 ARD-CQ，<code>tools/check_commit_gates.py</code> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。现状：已完成（2026-12-05）。</p>
+<p><strong>目标：</strong> 按 ARD-CQ，<code>tools/check_commit_gates.py</code> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。现状：已完成（2026-12-05）；查地图一项已由 IMPL-AL 改为查 <code>Tracker:</code> 一行。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> parent test-plan 的 TST-AE 通过。</p>
 <h3 id="IMPL-AH">IMPL-AH — skill 补两个缺口，删掉重复的文字</h3>
@@ -1806,11 +1834,23 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </ul>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<code>tools/check_skills.py</code> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
+<h3 id="IMPL-AL">IMPL-AL — 提交钩子改查 <code>Tracker:</code> 一行</h3>
+<p><strong>目标：</strong> 按 ARD-CT，<code>tools/check_commit_gates.py</code> 不再查本地地图，改查提交说明里的 <code>Tracker:</code> 一行；<code>pre-commit</code> 不再调用它，<code>commit-msg</code> 两行都查。现状：已完成（2026-12-07）。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> parent test-plan 的 TST-AE 通过。</p>
+<h3 id="IMPL-AM">IMPL-AM — 三个 skill 改用私有 tracker</h3>
+<p><strong>目标：</strong> 按 ARD-CT 和 pipeline design 的分篇「tracker 和交接」改写 skill（现状：已完成，2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-AN。</p>
+<p><strong>Verify:</strong> parent test-plan 的 TST-AA、TST-AF 通过；<code>tools/check_skills.py</code> 通过。</p>
+<h3 id="IMPL-AN">IMPL-AN — 旧的本地地图搬进 tracker</h3>
+<p><strong>目标：</strong> 按 pipeline design 的 PIPE-H-H，把 ARD-CT 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。现状：已搬（2026-12-07，agent-job-tracker 的 #1、#7、#8）；本地文件开头加了 MOVED 指向，还没删。</p>
+<p><strong>依赖：</strong> IMPL-AM。<strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK（互不依赖，可以同时做）</li>
-<li>IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）</li>
+<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM（互不依赖，可以同时做）</li>
+<li>IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
 <li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）</li>
@@ -1971,6 +2011,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-05</td>
 <td>新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>新增 IMPL-AL、IMPL-AM、IMPL-AN：进度和交接搬进私有 tracker（ARD-CT）</td>
 </tr>
 </tbody></table>
 </div>
@@ -2210,15 +2254,18 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-Z">TST-Z — 每页都能从首页点到</h4>
 <p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
 <h4 id="TST-AA">TST-AA — wayfinder 执行进度规则</h4>
-<p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
 <h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
 <p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <h4 id="TST-AC">TST-AC — 页面上的 build 号</h4>
 <p><strong>目标：</strong> 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（<a href="decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
 <h4 id="TST-AD">TST-AD — 研究类文档的六条补充规则</h4>
 <p><strong>目标：</strong> 检查脚本能查出：判断缺「确认」一行、还有 <code>待确认</code> 却标了 <code>final</code>、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（<a href="decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）。 合格样例是 <code>fixtures/pos/research-feature</code>。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
-<h4 id="TST-AE">TST-AE — git 钩子检查地图和审查记录</h4>
-<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），缺地图会被拦下，提交说明里缺 <code>Spec-Review:</code> 一行也会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<a id="tst-ae--git-钩子检查地图和审查记录"></a>
+<h4 id="TST-AE">TST-AE — git 钩子检查 Tracker 和审查记录</h4>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<h4 id="TST-AF">TST-AF — skill 写明 tracker 和交接的规则</h4>
+<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 <code>tracker:</code> 一行、issue 带 <code>feature:&lt;f&gt;</code> 标签、认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
@@ -2330,7 +2377,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>PRD-J</td>
-<td>TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺地图、缺审查记录的提交）</td>
+<td>TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则）</td>
 </tr>
 <tr>
 <td>PRD-K</td>
@@ -2624,6 +2671,14 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-05</td>
 <td>TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI）</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>TST-AA、TST-AE 跟上 ARD-CT；新增 TST-AF：tracker 和交接</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -2647,6 +2702,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-CT</td>
+<td>2026-12-07</td>
+<td>进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 <code>cicidi/agent-job-tracker</code> 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder</td>
+</tr>
 <tr>
 <td>ARD-CS</td>
 <td>2026-12-06</td>
@@ -3134,6 +3194,17 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ct"></a>
+<h4 id="ARD-CT">ARD-CT — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库</h4>
+<p><strong>原因。</strong> 一个 feature 会跨好几个会话（session）、好几个分支（branch）和工作目录（worktree）。原来的地图放在 <code>raw/state/</code> 下，不提交，只有当前工作目录看得到。2026-12-07 查到，本仓库的两个工作目录各有一份 spec-driven-development 的地图，互相看不到。</p>
+<p><a href="#ard-cq">ARD-CQ</a> 也记下了这个漏洞：新建的工作目录里没有地图。本仓库是公开的：issue 写在这里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来，所以 tracker 放在单独的私有仓库。用户 2026-12-07 确认。</p>
+<p><strong>规则。</strong> feature、会话、分支是三个概念：一个 feature 有多个分支，一个分支有多个会话。进度和交接属于 feature，存在各项目共用的私有仓库 <code>cicidi/agent-job-tracker</code>。细则见 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a> 的 PIPE-H。</p>
+<p>地图是一个带 <code>wayfinder:map</code> 标签的 issue，brief 是它的子 issue（sub-issue），ticket 也是 issue。每个 issue 都带 <code>feature:&lt;f&gt;</code> 标签，读的时候按这个标签过滤。交接清单写成地图 issue 或 parent ticket 下的评论。</p>
+<p>spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief 由 wayfinder 直接写进同一个仓库。wayfinder 仍负责进度规则，但只在有要定的事时才建地图；需求清楚的小改动直接开一个 ticket。提交说明要有一行 <code>Tracker:</code>，指向地图 issue 或 ticket，钩子检查时不用联网。</p>
+<p>本地 markdown 布局只留给测试和离线时用。旧的本地地图搬成 issue。本条的地图 issue（agent-job-tracker#1）在本条提交之前就建了，这是唯一的例外。</p>
+<p><strong>放弃的方案。</strong> 地图提交进 <code>docs/features/&lt;f&gt;/</code>：别的分支要等合并以后才看得到，半成品也会混进 spec。放在 <code>~/.coworker/</code> 下：只在一台机器上有。用数据库：人和 AI 都不能直接读，也没法审查。用 Jira：markdown 要先转格式，wayfinder 上游也不支持。</p>
+<p>用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。</p>
+<p>本条改的是 <a href="#ard-ch">ARD-CH</a> 里三处：地图目录放在 <code>raw/state/wayfinder/</code>、任务再小也建地图、CLAUDE 层只记地图路径；还有 ARD-CQ 的第一项检查，查地图改为查 <code>Tracker:</code> 一行。两条都不划掉（<a href="#ard-cr">ARD-CR</a>）。</p>
 <a id="ard-cs"></a>
 <h4 id="ARD-CS">ARD-CS — 左侧目录对齐，字体一致</h4>
 <p><strong>原因。</strong> 序号是 12px，能展开的行用衬线字体，和标题不一样；展开符号排在标题前面，把能展开的行往右推了 24px，同一层对不齐。用户 2026-12-06 指出这两点，要求参考 Google 的做法。</p>
@@ -3152,6 +3223,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>规则。</strong> git 钩子是 git 在提交时自动运行的脚本。一次提交里有 <code>docs/features/</code> 下的 spec 文档时（新增、修改、改名、删除都算；<code>raw/</code> 下的不算；只改了开头 <code>version:</code> 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（<code>raw/state/wayfinder/map.md</code>，开头有 <code>phase:</code> 一行）。<code>docs/state/</code> 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 <code>Spec-Review:</code>，后面写审查报告的路径（报告在某个 <code>raw/review/</code> 目录下），或者写 <code>skipped by user</code>。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。</p>
 <p>现状：钩子只在本仓库生效，见 impl-plan 的 IMPL-AG。每个克隆要先运行一次 <code>git config core.hooksPath tools/git-hooks</code>。别的仓库怎么启用，在 IMPL-AF 里定。</p>
 <p>已知的漏洞：钩子只查地图和审查记录在不在，不查内容；<code>git commit --amend</code> 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。</p>
+<p><strong>后来的修改。</strong> 第一项检查（地图）已由 <a href="#ard-ct">ARD-CT</a> 改为：提交说明要有一行 <code>Tracker:</code>。「新建的工作目录里没有地图」这个漏洞因此没有了。</p>
 <p><strong>放弃的方案。</strong> 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 ARD-CH 里「任务再小也建地图」这句，用户没有选。</p>
 <p><strong>不划掉的决定。</strong> ARD-CH 不划掉：wayfinder 仍然负责进度规则，本条只改了「不跑审查」记在哪里，并加了钩子。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cp"></a>
@@ -3226,6 +3298,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>仍有效的部分：spec-write、spec-review 读三份标准文件，标准文件不算交付物；Map 以访谈为主；非软件难题留在本 PRD；人在 Map 确认名字后才建 feature 目录；spec-organize 和 spec-pipeline 不是交付物。</p>
 <p><strong>放弃的方案。</strong> 交给 spec-write：正文变重，名字没定时的冲突还要另想办法。先标 Unverified：规则一直没人执行。改写 wayfinder 会和上游 mattpocock/skills 分叉，接受这个代价。</p>
 <p><strong>后来的修改。</strong> 「用户说不跑就记进地图」一句已由 <a href="#ard-cq">ARD-CQ</a> 改为：写进提交说明的 <code>Spec-Review:</code> 一行。</p>
+<p><strong>后来的修改。</strong> 地图的位置、「任务再小也建地图」和「CLAUDE 层只记地图路径」已由 <a href="#ard-ct">ARD-CT</a> 改为：地图是私有 tracker 里的 issue，有要定的事才建，CLAUDE 层记 tracker 和地图 issue。</p>
 <a id="ard-cg"></a>
 <h4 id="ARD-CG">ARD-CG — CLAUDE 层写在哪个文件</h4>
 <p><strong>原因。</strong> DSGN-C 要求规范也写进 CLAUDE 层，但本仓库没有 <code>CLAUDE.md</code>，只有不提交的 <code>CLAUDE.local.md</code>。</p>
@@ -3822,7 +3895,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <h3 id="pipeline-solution">Solution</h3>
 <p>写 spec 分四个阶段，按顺序走：</p>
 <ol>
-<li><strong>Create（立项）</strong>：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 wayfinder 的地图目录 <code>docs/state/wayfinder-&lt;暂定名&gt;/</code>。feature 目录要等 Map 阶段人确认后才建。</li>
+<li><strong>Create（立项）</strong>：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 tracker 里的地图 issue（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）。feature 目录要等 Map 阶段人确认后才建。</li>
 <li><strong>Map（摸底）</strong>：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿。可以用一个可替换的访谈辅助工具（例如 grill-with-docs）；进度记在 wayfinder 的地图里（PIPE-H）。</li>
 <li><strong>Converge（收敛）</strong>：PRD、design、decision-history 三篇反复打磨，直到满足 PIPE-E 的收敛条件。</li>
 <li><strong>Downstream（下游）</strong>：从 design 同时写出 test-plan 和 impl-plan，两篇互不依赖（和 parent PRD 的 Solution 一致）。</li>
@@ -3835,11 +3908,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </ul>
 <h3 id="pipeline-implementation-decisions">Implementation Decisions</h3>
 <ul>
-<li><strong>分工：</strong> 标准写在三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code>；写文档用 spec-write；审文档用 spec-review。进度规则由 wayfinder 执行。spec-pipeline 和 spec-organize 都不是入口（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
+<li><strong>分工：</strong> 标准写在三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code>；写文档用 spec-write；审文档用 spec-review。进度规则由 wayfinder 执行，认领、交接和工单由 spec-ticket 执行（ARD-CT）。spec-pipeline 和 spec-organize 都不是入口（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li><strong>Map 以访谈为主：</strong> AI 判断是否要记一条决定、是否建议拆出新 feature、是否只在草稿里留个线索。人确认之后，才创建 <code>docs/features/&lt;f&gt;/</code> 目录（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BU）。</li>
 <li><strong>访谈辅助可替换：</strong> Map 阶段的访谈辅助工具通过 PIPE-G 的推荐表使用，随时可以换。wayfinder 另外负责进度规则，是交付物（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
-<li><strong>进度记在哪：</strong> 进度记在 wayfinder 的地图目录里，规则见 PIPE-H（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
-<li><strong>进度回顾不是正式记录：</strong> recap 是生成给人看的，不是真相来源。真相来源是进度文件加上已提交的文档。</li>
+<li><strong>进度记在哪：</strong> 进度和交接记在私有 tracker 的 issue 里，规则见 PIPE-H（ARD-CT、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
+<li><strong>进度回顾不是正式记录：</strong> recap 是生成给人看的，不是真相来源。真相来源是 tracker 里的进度记录（issue 和交接评论）加上已提交的文档。</li>
 <li><strong>不引入重框架：</strong> 后期的任务管理接入别的 skill，本篇不引入 BMAD、GSD 这类完整的项目管理框架。</li>
 <li><strong>协作：</strong> 读上游文档，不悄悄改。发现冲突时按「发现、报告、问人」处理（document-standard 的 DSGN-G）。</li>
 <li><strong>编号：</strong> 本篇的规则编号用 <code>PIPE-</code> 前缀；DSGN 留给 document-standard。</li>
@@ -3855,8 +3928,9 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li><strong>PIPE-A-D</strong>：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 <code>Spec-Review: skipped by user</code>，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>）。</li>
 <li><strong>PIPE-A-E</strong>：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。</li>
 <li><strong>PIPE-A-F</strong>：维护和读取 PIPE-H 定义的进度记录；按 PIPE-G 的表推荐 skill。</li>
+<li><strong>PIPE-A-G</strong>：停下之前写交接清单；新的分支或工作目录接手 feature 时，先读最新的交接再开始（<a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a> 的 PIPE-H-E、PIPE-H-F）。</li>
 </ul>
-<p>PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交要有地图，提交说明要有 <code>Spec-Review:</code> 一行。只改了文档开头 <code>version:</code> 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过（ARD-CQ）。</p>
+<p>PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 spec-ticket 执行（ARD-CT）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交，提交说明要有 <code>Tracker:</code> 一行（ARD-CT）和 <code>Spec-Review:</code> 一行。只改了文档开头 <code>version:</code> 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过（ARD-CQ）。</p>
 <h4 id="pipeline-PIPE-B">PIPE-B — 四个阶段总览</h4>
 <table><thead><tr>
 <th>阶段</th>
@@ -3909,14 +3983,14 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </div><figcaption>写 spec 的四个阶段</figcaption></figure>
 <h4 id="pipeline-PIPE-C">PIPE-C — Create（立项）</h4>
 <ol>
-<li>给 feature 起一个暂定名，新建地图目录 <code>docs/state/wayfinder-&lt;暂定名&gt;/</code>，CLAUDE 层只记它的路径。这时还不建目录，目录在 Map 阶段人确认后才建（PIPE-D 第 5 步）。</li>
-<li>写一份粗略的 PRD，例如「推荐一台 iPhone 并协助购买」。这时还没有目录，粗略 PRD 先写在地图的 <code>map.md</code> 里；不要求一次写齐 PIPE-E-B 的五项。</li>
-<li>把搜索和调研得到的背景也写进地图。目录建好以后，粗略 PRD 要整理成已提交的 PRD，地图不能代替它。</li>
+<li>给 feature 起一个暂定名；有要定的事时，在 tracker 里建地图 issue，<code>feature:</code> 标签用暂定名，CLAUDE 层只记地图 issue（ARD-CT）。这时还不建目录，目录在 Map 阶段人确认后才建（PIPE-D 第 5 步）。</li>
+<li>写一份粗略的 PRD，例如「推荐一台 iPhone 并协助购买」。这时还没有目录，粗略 PRD 先写在地图 issue 的正文里；不要求一次写齐 PIPE-E-B 的五项。</li>
+<li>把搜索和调研得到的背景也写进地图 issue（没有地图时写进 ticket）。目录建好以后，粗略 PRD 要整理成已提交的 PRD，地图不能代替它。</li>
 </ol>
 <h4 id="pipeline-PIPE-D">PIPE-D — Map（摸底）</h4>
 <ol>
 <li>访谈用户（评测时用 context 包代替用户），由 AI 整理出已知和未知。</li>
-<li>AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图文件里，第 5 步建好目录后再写进 decision-history。</li>
+<li>AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。</li>
 <li>给出 Map 的结论回顾：判断的要点、建议的拆法、还没定的事项。</li>
 <li>可选：调用一个可替换的访谈辅助工具（例如 grill-with-docs），但它不能代替访谈。</li>
 <li>人确认拆法和名字之后，才用 walter-worker 的 feature create 命令建 <code>docs/features/&lt;f&gt;/</code> 目录；要不要放进 parent 的 <code>features/</code> 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BU）。</li>
@@ -3988,7 +4062,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tbody></table>
 <p>Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，是交付物（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <h4 id="pipeline-PIPE-H">PIPE-H — 进度记录</h4>
-<p>来源：PRD-J、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>。进度记录就是 wayfinder 的地图目录：<code>map.md</code> 加 <code>issues/</code> 下每个 brief 一个文件。每个 feature 一个，任务再小也建，都不提交。</p>
+<p>来源：PRD-J、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>。进度记录是私有 tracker 里带 <code>feature:&lt;f&gt;</code> 标签的 issue：有要定的事时是地图和 brief，否则是 ticket。细则见 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a>。</p>
 <table><thead><tr>
 <th>时段</th>
 <th>记在哪</th>
@@ -3996,17 +4070,17 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr></thead><tbody>
 <tr>
 <td>feature 名字还没定</td>
-<td><code>docs/state/wayfinder-&lt;暂定名&gt;/</code></td>
+<td>地图 issue，<code>feature:</code> 标签用暂定名</td>
 <td>阶段、粗略需求、Map 笔记、未定事项</td>
 </tr>
 <tr>
 <td>feature 名字已定</td>
-<td><code>docs/features/&lt;f&gt;/raw/state/wayfinder/</code>（目录建好后整个移过来）</td>
-<td><code>map.md</code> 开头写 <code>phase</code>（Create、Map、Converge、Downstream 之一）、<code>feature</code>、<code>last_action</code>；未关闭的 brief 就是未完成事项</td>
+<td>同一个地图 issue，标签改成正式名</td>
+<td>正文开头写 <code>phase</code>（Create、Map、Converge、Downstream 之一）、<code>feature</code>、<code>last_action</code>；未关闭的 brief 就是未完成事项</td>
 </tr>
 </tbody></table>
 <ul>
-<li>进度回顾读取进度记录和已提交的文档，发给用户看；回顾本身默认不提交。</li>
+<li>进度回顾读取进度记录、最新的交接评论和已提交的文档，发给用户看；回顾本身默认不提交。</li>
 <li>有方向性的结论，要正式写进 decision-history、PRD 或 design，不能长期只留在进度记录里。</li>
 </ul>
 <h4 id="pipeline-PIPE-I">PIPE-I — 协作、来源和齐备</h4>
@@ -4082,7 +4156,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <h3 id="pipeline-testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。本篇至少要覆盖：</p>
 <ul>
-<li><strong>阶段编排</strong>：入口、进度回顾、提交前询问、进度记录的切换。wayfinder 写没写这些规则由 parent test-plan 的 TST-AA 静态检查；执行效果仍标为 Unverified（PRD-I）。有没有地图、提交说明里有没有审查记录，由 git 钩子检查（parent test-plan 的 TST-AE）。</li>
+<li><strong>阶段编排</strong>：入口、进度回顾、提交前询问、进度记录的切换。wayfinder 写没写这些规则由 parent test-plan 的 TST-AA 静态检查；执行效果仍标为 Unverified（PRD-I）。提交说明里有没有 <code>Tracker:</code> 一行和审查记录，由 git 钩子检查（parent test-plan 的 TST-AE）。</li>
 <li><strong>PRD</strong>：五项都写了，或注明 not apply。</li>
 <li><strong>decision-history</strong>：方向性的决定都有 ARD 编号；推翻旧决定用删除线加链接（document-standard 的 DSGN-J）。</li>
 <li><strong>design</strong>：写明依赖的决定，未决事项都在问题清单里。</li>
@@ -4130,7 +4204,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <ul>
 <li>访谈又贵又慢，小改动也要走一遍。</li>
 <li>Map 阶段的产出没法用脚本检查，只能靠人确认。</li>
-<li>git 钩子只查地图和审查记录在不在，不查内容；<code>git commit --amend</code> 不带新改动时不会再查（ARD-CQ）。</li>
+<li>git 钩子只查 <code>Tracker:</code> 一行和审查记录在不在，不查内容，也不联网确认 issue 存在；<code>git commit --amend</code> 不带新改动时不会再查（ARD-CQ）。</li>
 </ul>
 <h3 id="pipeline-risks-and-mitigations">Risks and Mitigations</h3>
 <table><thead><tr>
@@ -4143,7 +4217,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 <tr>
 <td>AI 判断错了当前阶段</td>
-<td>以 wayfinder 的地图为准，不凭记忆</td>
+<td>以地图 issue 或 ticket 和最新的交接为准，不凭记忆</td>
 </tr>
 </tbody></table>
 <h3 id="pipeline-open-questions">Open Questions</h3>
@@ -4187,7 +4261,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <h3 id="pipeline-reversibility">Reversibility</h3>
 <ul>
 <li>阶段是叠加的：去掉 Map，不影响 Create、Converge、Downstream。</li>
-<li>wayfinder 不可用时，人按 PIPE-H 的格式手工维护地图目录。</li>
+<li>wayfinder 或 spec-ticket 不可用时，人在 tracker 网页上按 PIPE-H 的格式手工维护 issue 和交接评论。</li>
 </ul>
 <h3 id="pipeline-change-log">Change Log</h3>
 <table><thead><tr>
@@ -4297,6 +4371,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-05</td>
 <td>审查后：写明谁能绕过钩子；PIPE-E-B 由 wayfinder 检查；Drawbacks 加钩子的局限</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>进度和交接改放私有 tracker；新增 PIPE-A-G 和分篇 tracker 和交接；钩子改查 <code>Tracker:</code> 一行（ARD-CT）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4609,7 +4687,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td><code>raw/state/</code></td>
 <td>进度快照，用来在长对话被压缩后恢复上下文</td>
-<td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度用 <code>raw/state/wayfinder/</code> 地图目录（parent ARD-CH）</td>
+<td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT）</td>
 </tr>
 </tbody></table>
 <p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。工单草稿放在 <code>.scratch/&lt;feature&gt;/</code>，同样不提交。</p>
@@ -4624,7 +4702,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 <tr>
 <td><code>docs/state/</code></td>
-<td>名字没定时的 wayfinder 地图目录（parent ARD-CH）</td>
+<td>名字没定时的草稿；ARD-CT 之前的旧地图搬进 tracker 后可删（parent ARD-CT）</td>
 </tr>
 <tr>
 <td><code>.scratch/&lt;feature&gt;/</code></td>
@@ -5294,6 +5372,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-12-05</td>
 <td>DSGN-J：只改旧决定一两句时不划掉，旧决定的附录加一行指向新决定（parent ARD-CR）</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>本地目录表：地图搬进私有 tracker（parent ARD-CT）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>
 <h2 id="document-standard-document-standard--给人读的-html-页面design">Document Standard — 给人读的 HTML 页面（Design）</h2>
@@ -5790,7 +5872,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 14</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 15</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{

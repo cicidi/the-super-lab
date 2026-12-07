@@ -1,21 +1,23 @@
-"""TST-AA: wayfinder carries the SDD progress rules (parent ARD-CH)."""
+"""TST-AA: wayfinder carries the SDD progress rules (parent ARD-CH, ARD-CT)."""
 
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[3] / "skills/wayfinder/SKILL.md"
 
 REQUIRED = {
-    "map before the name is confirmed": "docs/state/wayfinder-<working-name>/map.md",
-    "map directory after the name is confirmed": "docs/features/<f>/raw/state/wayfinder/",
-    "SDD mode always creates the map": "always create the map",
+    "working name before the name is confirmed": "Before the name is confirmed, `<f>` is the working name",
+    "the map is a tracker issue with feature label (ARD-CT)": "labels `wayfinder:map` and `feature:<f>`",
+    "a map only when there are open decisions (ARD-CT)": "Only when the work has open decisions",
     "review gate asks for spec-review (PIPE-A-D)": "ask whether to run **spec-review** first",
     "a declined review is recorded in the commit message (ARD-CQ)": "`Spec-Review: skipped by user`",
     "PRD five items before Downstream (PIPE-E-B)": "PRD five items before Downstream (PIPE-E-B)",
     "blocking briefs stop Downstream (PIPE-E-A)": "do not\n  start Downstream",
     "recap on resume (PIPE-A-E)": "Recap on resume",
     "blocking questions come from the design's QUES tracker": "design's Open Questions tracker: `QUES-*`",
-    "SDD claim sets Status claimed": "set `Status: claimed`",
-    "SDD out-of-scope status": "`Status: out-of-scope`",
+    "SDD claim goes through spec-ticket (ARD-CT)": "spec-ticket `claim` adds the `claimed` label",
+    "local layout claim sets Status claimed": "set `Status: claimed`",
+    "SDD out-of-scope operation": "comment `out-of-scope: <why>`",
+    "commit message names the tracker issue (ARD-CT)": "`Tracker: cicidi/agent-job-tracker#12`",
     "SDD resolve adds an Answer section": "add a `## Answer` section",
     "SDD committed docs are authoritative": "the committed docs (decision-history, PRD, design) are authoritative",
     "SDD Downstream needs no open blocking QUES": "marked blocking = yes (PIPE-E-A)",
@@ -48,3 +50,9 @@ def test_wayfinder_has_no_bare_commit_trigger():
     front = yaml.safe_load(text.split("---", 2)[1])
     triggers = [t.strip().lower() for t in front["metadata"]["triggers"]]
     assert "commit" not in triggers, "bare `commit` trigger collides with the commit skill"
+
+
+def test_wayfinder_no_longer_keeps_the_map_in_the_worktree():
+    text = SKILL.read_text(encoding="utf-8")
+    for gone in ("raw/state/wayfinder", "docs/state/wayfinder-", "always create the map"):
+        assert gone not in text, gone

@@ -261,15 +261,18 @@
 <h4 id="TST-Z"><a class="id-ref" href="#TST-Z">TST-Z</a> — 每页都能从首页点到</h4>
 <p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。<strong>判定：</strong> Python（<a href="../../../../../tools/check_site_reachable.py"><code>tools/check_site_reachable.py</code></a>）。</p>
 <h4 id="TST-AA"><a class="id-ref" href="#TST-AA">TST-AA</a> — wayfinder 执行进度规则</h4>
-<p><strong>目标：</strong> <a href="../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<p><strong>目标：</strong> <a href="../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
 <h4 id="TST-AB"><a class="id-ref" href="#TST-AB">TST-AB</a> — 研究类文档的检查</h4>
 <p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="../decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <h4 id="TST-AC"><a class="id-ref" href="#TST-AC">TST-AC</a> — 页面上的 build 号</h4>
 <p><strong>目标：</strong> 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
 <h4 id="TST-AD"><a class="id-ref" href="#TST-AD">TST-AD</a> — 研究类文档的六条补充规则</h4>
 <p><strong>目标：</strong> 检查脚本能查出：判断缺「确认」一行、还有 <code>待确认</code> 却标了 <code>final</code>、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（<a href="../decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）。 合格样例是 <code>fixtures/pos/research-feature</code>。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
-<h4 id="TST-AE"><a class="id-ref" href="#TST-AE">TST-AE</a> — git 钩子检查地图和审查记录</h4>
-<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），缺地图会被拦下，提交说明里缺 <code>Spec-Review:</code> 一行也会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<a id="tst-ae--git-钩子检查地图和审查记录"></a>
+<h4 id="TST-AE"><a class="id-ref" href="#TST-AE">TST-AE</a> — git 钩子检查 Tracker 和审查记录</h4>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。<code>Tracker:</code> 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<h4 id="TST-AF"><a class="id-ref" href="#TST-AF">TST-AF</a> — skill 写明 tracker 和交接的规则</h4>
+<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 <code>tracker:</code> 一行、issue 带 <code>feature:&lt;f&gt;</code> 标签、认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
@@ -381,7 +384,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a></td>
-<td><a class="id-ref" href="#TST-AA">TST-AA</a>（只查 wayfinder 写没写规则；执行效果 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a>（钩子拦下缺地图、缺审查记录的提交）</td>
+<td><a class="id-ref" href="#TST-AA">TST-AA</a>（只查 wayfinder 写没写规则；执行效果 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a>（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；<a class="id-ref" href="#TST-AF">TST-AF</a>（skill 写明 tracker 和交接规则）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a></td>
@@ -675,13 +678,21 @@
 <td>2026-12-05</td>
 <td><a class="id-ref" href="#TST-B">TST-B</a> 写明反例包含未决问题表格和 Decision Log 顺序（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AI">IMPL-AI</a>）</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td><a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 跟上 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>；新增 <a class="id-ref" href="#TST-AF">TST-AF</a>：tracker 和交接</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td><a class="id-ref" href="#TST-AF">TST-AF</a> 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Previous</span>Spec-Driven Development — 实现计划</a><a class="next" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="label">Next</span>Document Standard — 给人读的 HTML 页面（PRD）</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

@@ -88,9 +88,9 @@ last_verified: 2026-11-24
 
 ## IMPL-G — CLAUDE 层里的 SDD 段落
 
-**目标：** CLAUDE 层只记当前 wayfinder 地图目录的路径，进度本身在地图里（pipeline design 的 PIPE-H；[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+**目标：** CLAUDE 层只记当前的地图 issue 或 ticket（ARD-CT 改），进度本身在地图里（pipeline design 的 PIPE-H；[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
-**步骤：** 在项目的 CLAUDE 层（ARD-CG）里加一段 SDD：当前地图目录的路径、reader 网页的链接。
+**步骤：** 在项目的 CLAUDE 层（ARD-CG）里加一段 SDD：当前地图 issue 或 ticket（ARD-CT）、reader 网页的链接。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -201,7 +201,7 @@ last_verified: 2026-11-24
 
 **依赖：** IMPL-C。**挡住：** 无。
 
-**Verify:** CLAUDE 层里：改动上限写的是「并且」，并引用 PRD-C；没有 `FR-` 这类已禁止的编号；进度路径是 wayfinder 的地图目录（PRD-J、ARD-CH）；文档目录是 `docs/features/<f>/<类型>/`（document-standard 的 DSGN-B）；列出的 skill 是 spec-write、spec-review 和 wayfinder（ARD-CH）；写明 DSGN-B：decision-history 只记已生效的方向，AI 默认不自动加 ARD，拿不准就问人。2026-11-20 已按这几条改过 `CLAUDE.local.md`。
+**Verify:** CLAUDE 层里：改动上限写的是「并且」，并引用 PRD-C；没有 `FR-` 这类已禁止的编号；进度指向 tracker 里的地图 issue 或 ticket（PRD-J、ARD-CT）；文档目录是 `docs/features/<f>/<类型>/`（document-standard 的 DSGN-B）；列出的 skill 是 spec-write、spec-review 和 wayfinder（ARD-CH）；写明 DSGN-B：decision-history 只记已生效的方向，AI 默认不自动加 ARD，拿不准就问人。2026-11-20 已按这几条改过 `CLAUDE.local.md`。
 
 ## IMPL-S — 插图与网页样式
 
@@ -237,7 +237,7 @@ last_verified: 2026-11-24
 
 ## IMPL-W — wayfinder 轻量改写
 
-**目标：** 按 [ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 改 `skills/wayfinder/SKILL.md`：地图目录当进度记录、任务再小也建，阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。
+**目标：** 按 [ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 改 `skills/wayfinder/SKILL.md`：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。
 
 **依赖：** IMPL-N。**挡住：** 无。
 
@@ -319,7 +319,7 @@ last_verified: 2026-11-24
 
 ## IMPL-AG — 提交前的两条规则由 git 钩子检查
 
-**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。现状：已完成（2026-12-05）。
+**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。现状：已完成（2026-12-05）；查地图一项已由 IMPL-AL 改为查 `Tracker:` 一行。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -372,12 +372,36 @@ last_verified: 2026-11-24
 
 **Verify:** `tools/build_spec_skills.py --check`、`tools/check_skills.py` 通过；`run_mechanical.sh` 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。
 
+## IMPL-AL — 提交钩子改查 `Tracker:` 一行
+
+**目标：** 按 ARD-CT，`tools/check_commit_gates.py` 不再查本地地图，改查提交说明里的 `Tracker:` 一行；`pre-commit` 不再调用它，`commit-msg` 两行都查。现状：已完成（2026-12-07）。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** parent test-plan 的 TST-AE 通过。
+
+## IMPL-AM — 三个 skill 改用私有 tracker
+
+**目标：** 按 ARD-CT 和 pipeline design 的分篇「tracker 和交接」改写 skill（现状：已完成，2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。
+
+**依赖：** 无。**挡住：** IMPL-AN。
+
+**Verify:** parent test-plan 的 TST-AA、TST-AF 通过；`tools/check_skills.py` 通过。
+
+## IMPL-AN — 旧的本地地图搬进 tracker
+
+**目标：** 按 pipeline design 的 PIPE-H-H，把 ARD-CT 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。现状：已搬（2026-12-07，agent-job-tracker 的 #1、#7、#8）；本地文件开头加了 MOVED 指向，还没删。
+
+**依赖：** IMPL-AM。**挡住：** 无。
+
+**Verify:** tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK（互不依赖，可以同时做）
-2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM（互不依赖，可以同时做）
+2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
@@ -430,3 +454,4 @@ last_verified: 2026-11-24
 | 2026-12-05 | 新增 IMPL-AI（已完成）：未决问题和 Decision Log 的检查改成认真实文档的写法 |
 | 2026-12-05 | 审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做） |
 | 2026-12-05 | 新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处 |
+| 2026-12-07 | 新增 IMPL-AL、IMPL-AM、IMPL-AN：进度和交接搬进私有 tracker（ARD-CT） |

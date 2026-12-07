@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-T">ARD-T</a></td>
+<td>2026-12-07</td>
+<td>负责 tracker 上的认领和交接；<code>tracker:</code> 可写 <code>github:&lt;owner&gt;/&lt;repo&gt;</code>，先读项目再读全局 CLAUDE；每个 issue 带 <code>feature:&lt;f&gt;</code> 标签</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-S">ARD-S</a></td>
 <td>2026-11-24</td>
 <td>Jira 按标签 <code>spec-ticket-&lt;f&gt;</code> 查找；每次第一条 Blocks 链接读回核对方向，反了就对调；正文按段落写 ADF</td>
@@ -138,6 +143,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-T"><a class="id-ref" href="#ARD-T">ARD-T</a></h4>
+<p>理由：一个 feature 跨好几个分支和会话，交接要放在各工作目录都看得到的地方；用户指定 spec-ticket 做交接，tracker 用私有仓库 <code>cicidi/agent-job-tracker</code>（spec-driven-development 的 ARD-CT）。 被否决：交接交给 wayfinder（它只在有要定的事时才用）；另做一个 handoff skill（tracker 读写会分在两处）。出处：用户 2026-12-07。</p>
 <h4 id="ARD-S"><a class="id-ref" href="#ARD-S">ARD-S</a></h4>
 <p>理由：Atlassian 文档说 outwardIssue 是 blocker，但 atlassian-mcp-server issue #112 在真 Jira 上看到相反结果；本机没有 Jira，只能让 skill 自己读回核对。 被否决：照文档写死方向；去掉链接。出处：用户 2026-11-24（会话 80291c19）&quot;验证都做完&quot;；模拟 Jira 实跑。</p>
 <h4 id="ARD-R"><a class="id-ref" href="#ARD-R">ARD-R</a></h4>
@@ -215,7 +222,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-ticket-design.html"><span class="label">Previous</span>spec-ticket — 把 impl-plan 的每一步发成工单</a><a class="next" href="../../tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="label">Next</span>tmux-status-bar — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

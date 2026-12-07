@@ -61,8 +61,8 @@
 </tr>
 <tr>
 <td>wayfinder</td>
-<td>每个 SDD 任务（再小也用，从 Create 开始）；Map 阶段规划；重新开始时；提交前</td>
-<td>用户的目标；本 feature 的地图目录</td>
+<td>有要定的事时（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）；Map 阶段规划；重新开始时；提交前</td>
+<td>用户的目标；本 feature 的地图 issue</td>
 <td>更新后的地图、进度回顾、提交说明里的 <code>Spec-Review:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>）</td>
 <td>design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库</td>
 </tr>
@@ -124,7 +124,7 @@
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Q">TST-Q</a>：mock MCP 调用打印出记录，并且没有真实副作用。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>：每篇文档本科生读得懂。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a>：wayfinder 的 <code>SKILL.md</code> 写明进度规则。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>：缺地图、或者提交说明里缺 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
+<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>：提交说明里缺 <code>Tracker:</code> 一行或 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
 <li>暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>）、不同模型之间的偏差（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -235,13 +235,17 @@
 <td>2026-12-05</td>
 <td>审查后：spec-review 的产出写明报告文件，供提交说明的 <code>Spec-Review:</code> 一行引用</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>wayfinder 有要定的事才用，读地图 issue；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a> 改查 <code>Tracker:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="spec-driven-development-design.html"><span class="label">Previous</span>Spec-Driven Development — 整体设计</a><a class="next" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Next</span>Spec-Driven Development — 实现计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

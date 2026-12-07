@@ -105,7 +105,8 @@ spec-write does that in its own steps (DSGN-E, ARD-I).
 
 Path: `docs/features/<f>/raw/state/spec-ingest/<YYYY-MM-DD>-sort.md` (gitignored). `<f>` is the
 feature's path below `docs/features/`, e.g. `skill-factory/features/pic-to-txt`; the date is today's. Before the
-feature is confirmed: `docs/state/wayfinder-<working-name>/spec-ingest/<YYYY-MM-DD>-sort.md`.
+feature is confirmed: `docs/state/spec-ingest-<working-name>/<YYYY-MM-DD>-sort.md` (the wayfinder map is
+an issue in the tracker now, SDD ARD-CT).
 
 ```markdown
 # spec-ingest sort — <date>

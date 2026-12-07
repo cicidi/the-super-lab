@@ -220,7 +220,7 @@ last_verified: 2026-11-24
 
 ### TST-AA — wayfinder 执行进度规则
 
-**目标：** `skills/wayfinder/SKILL.md` 写明地图目录的两个位置、任务再小也建地图、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
+**目标：** `skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
 
 ### TST-AB — 研究类文档的检查
 
@@ -235,9 +235,15 @@ last_verified: 2026-11-24
 **目标：** 检查脚本能查出：判断缺「确认」一行、还有 `待确认` 却标了 `final`、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（[ARD-CO](../decision-history/spec-driven-development-decision-history.md#ard-co)）。
 合格样例是 `fixtures/pos/research-feature`。**判定：** Python（`test_research_checks.py`）。
 
-### TST-AE — git 钩子检查地图和审查记录
+<a id="tst-ae--git-钩子检查地图和审查记录"></a>
 
-**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），缺地图会被拦下，提交说明里缺 `Spec-Review:` 一行也会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。**判定：** Python（`test_commit_gates.py`）。
+### TST-AE — git 钩子检查 Tracker 和审查记录
+
+**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 `Tracker:` 一行（ARD-CT）或缺 `Spec-Review:` 一行，都会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。`Tracker:` 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。**判定：** Python（`test_commit_gates.py`）。
+
+### TST-AF — skill 写明 tracker 和交接的规则
+
+**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 `tracker:` 一行、issue 带 `feature:<f>` 标签、认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT）。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
 
 ## Test Execution Order
 
@@ -283,7 +289,7 @@ last_verified: 2026-11-24
 | PRD-G | Unverified（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)） |
 | PRD-H | Unverified（「优先用已有的热门 skill」没法自动判定） |
 | PRD-I | Unverified（本表里的 Unverified 标注本身就是这条的落实） |
-| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺地图、缺审查记录的提交） |
+| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 `Tracker:` 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则） |
 | PRD-K | TST-S |
 | PRD-L | TST-P |
 | PRD-M | TST-V |
@@ -364,3 +370,5 @@ document-standard 的 reader PRD：
 | 2026-12-05 | 新增 TST-AE：git 钩子检查地图和审查记录（ARD-CQ，IMPL-AG） |
 | 2026-12-05 | 审查后：TST-AA 跟上审查记录的新写法和 PRD 五项；TST-AE 写明删除也算 |
 | 2026-12-05 | TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI） |
+| 2026-12-07 | TST-AA、TST-AE 跟上 ARD-CT；新增 TST-AF：tracker 和交接 |
+| 2026-12-07 | TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期 |

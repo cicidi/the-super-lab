@@ -86,7 +86,7 @@
 </tr>
 </tbody></table></div>
 <p>一个决定没有说理由时，仍归 decision-history，理由写 UNKNOWN。 一个条目归不进任何一行，或同时像两行时，标&quot;待定&quot;，在分拣表里请用户选（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> 目标 feature。</strong> 先找条目属于哪个已有的 <code>docs/features/&lt;f&gt;/</code>。 没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，等人确认（SDD 的 ARD-CH）。 确认前，分拣表放在 wayfinder 的地图目录 <code>docs/state/wayfinder-&lt;暂定名&gt;/spec-ingest/</code> 下（SDD 的 ARD-CH，<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）。 仓库里还没有 <code>docs/features/</code> 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-M">ARD-M</a>）。</p>
+<p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> 目标 feature。</strong> 先找条目属于哪个已有的 <code>docs/features/&lt;f&gt;/</code>。 没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，等人确认（SDD 的 ARD-CH）。 确认前，分拣表放在 <code>docs/state/spec-ingest-&lt;暂定名&gt;/</code> 下，不提交；地图已搬进 tracker（SDD 的 ARD-CT，<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）。 仓库里还没有 <code>docs/features/</code> 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-E">DSGN-E</a> 新文档还是改旧文档：由 spec-write 定。</strong> spec-ingest 只定文档类型和目标 feature，不定写进哪个文件（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 2、3 步决定（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-B">PRD-B</a>）。 所以 spec-write 的 SKILL.md 不用改。</p>
 <p><strong><a class="id-ref" href="#DSGN-F">DSGN-F</a> 交给 spec-write 的内容。</strong> 交接物就是分拣表，每行一个条目，列为： 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。 永久 ID（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-A">PRD-A</a> 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。 spec-write 照常遵守每次编辑不超过 10 行、200 字符的规则；表很长时，它分多次编辑（SDD 的 ARD-CE）。</p>
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不访谈，不设计接缝。</strong> spec-ingest 不向用户追问新内容，只整理输入里已有的东西（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-F">ARD-F</a>）。 to-spec 第 2 步的&quot;测试接缝确认&quot;去掉（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-G">ARD-G</a>）：设计接缝是新的设计工作，不是分拣。 输入里已有的接缝或测试说法，按 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 分到 design 的 Testing Decisions 或 test-plan。</p>
@@ -193,13 +193,17 @@
 <td>2026-11-24</td>
 <td>Testing Decisions 记下盲测结果</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>名字没定时分拣表的位置改到 <code>docs/state/spec-ingest-&lt;暂定名&gt;/</code>（SDD 的 ARD-CT）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-ingest-prd.html"><span class="label">Previous</span>spec-ingest — 需求</a><a class="next" href="../decision-history/spec-ingest-decision-history.html"><span class="label">Next</span>spec-ingest — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

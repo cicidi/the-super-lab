@@ -67,7 +67,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 
 **DSGN-D 目标 feature。** 先找条目属于哪个已有的 `docs/features/<f>/`。
 没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，等人确认（SDD 的 ARD-CH）。
-确认前，分拣表放在 wayfinder 的地图目录 `docs/state/wayfinder-<暂定名>/spec-ingest/` 下（SDD 的 ARD-CH，ARD-J）。
+确认前，分拣表放在 `docs/state/spec-ingest-<暂定名>/` 下，不提交；地图已搬进 tracker（SDD 的 ARD-CT，ARD-J）。
 仓库里还没有 `docs/features/` 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（ARD-M）。
 
 **DSGN-E 新文档还是改旧文档：由 spec-write 定。** spec-ingest 只定文档类型和目标 feature，不定写进哪个文件（ARD-I）。
@@ -163,3 +163,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-11-24 | DSGN-B 写明理由条目的去向和文件内出处规则（写 SKILL.md 时补） |
 | 2026-11-24 | DSGN-D 加无 spec 目录的仓库（ARD-M）；QUES-A 已定（ARD-N） |
 | 2026-11-24 | Testing Decisions 记下盲测结果 |
+| 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |

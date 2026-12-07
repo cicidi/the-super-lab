@@ -793,12 +793,28 @@
 <td>SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill</td>
 </tr>
 <tr>
-<td>地图目录（map）</td>
-<td>wayfinder 给每个 feature 建的进度目录：<code>map.md</code> 记阶段、已做的决定、还没想清的事；<code>issues/</code> 下每个文件是一个 brief。不提交（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）</td>
+<td>地图（map）</td>
+<td>wayfinder 给 feature 建的进度记录：私有 tracker 里带 <code>wayfinder:map</code> 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
 <tr>
 <td>brief</td>
-<td>地图里一个待解决的问题，一个文件；解决后关闭，结论记进 <code>map.md</code></td>
+<td>地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图</td>
+</tr>
+<tr>
+<td>交接清单（handoff）</td>
+<td>停下前写在地图 issue 或母工单下的一条评论：做到哪了、下一步做什么（pipeline design 的 PIPE-H-E）</td>
+</tr>
+<tr>
+<td>tracker</td>
+<td>记录待办事项的地方。SDD 用所有项目共用的私有 GitHub 仓库 <code>cicidi/agent-job-tracker</code>，只用它的 issue（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
+</tr>
+<tr>
+<td>工作目录（worktree）、会话（session）</td>
+<td>工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话</td>
+</tr>
+<tr>
+<td>子 issue（sub-issue）、blocked-by</td>
+<td>GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始</td>
 </tr>
 <tr>
 <td>wayfinder-import</td>
@@ -1044,13 +1060,17 @@
 <td>2026-11-27</td>
 <td>术语表加「待确认」「来源级别」（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/spec-driven-development-decision-history.html"><span class="label">Previous</span>Spec-Driven Development — Decision History</a><a class="next" href="spec-driven-development-design-skill-contracts.html"><span class="label">Next</span>Spec-Driven Development — Skill 契约</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 14</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>
