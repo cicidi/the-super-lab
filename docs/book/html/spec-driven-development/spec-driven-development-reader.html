@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git f03c741 · build 31 -->
+<!-- SDD reader · source .md · git 103731c · build 32 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -718,6 +718,13 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>人决定</td>
 <td>否</td>
 </tr>
+<tr>
+<td>QUES-F</td>
+<td>build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？</td>
+<td>建议：build 号只留在 <code>build-version.txt</code> 和首页，其余页面不印；另一个办法是不再提交网页，发布时 CI 本来就重建</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
 </tbody></table>
 <h3 id="reversibility">Reversibility</h3>
 <ul>
@@ -1385,6 +1392,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-12</td>
 <td>术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 QUES-F：每页印 build 号使分支合并时所有网页冲突</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -6002,7 +6013,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 31</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 32</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{
