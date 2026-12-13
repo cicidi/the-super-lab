@@ -69,7 +69,7 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 
 ## Out of Scope
 
-spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 grill-with-docs；没有 ticket 可依据时也不用。
+spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。
 这条写在 SKILL.md 的 `when_not_to_use` 字段，由导入时写入（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。
 
 ## Resources Needed
@@ -83,3 +83,4 @@ spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 gri
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的 PRD |
 | 2026-11-24 | PRD-D、PRD-E 和资源一节改为当前行为（ARD-F、ARD-G） |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |

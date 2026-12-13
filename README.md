@@ -17,16 +17,15 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | Skill | Description |
 |-------|-------------|
 | [auto-tdd](skills/auto-tdd/) | Test-driven development with multi-agent TDD loop — red-green-refactor or full continuous loop |
-| [bug](skills/bug/) | Debugging, bug reporting, and self-healing loop management |
+| [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
 | [doc-organize](skills/doc-organize/) | Document placement, naming, INDEX.md maintenance, and merge conflict resolution |
 | [doc-review](skills/doc-review/) | Adversarial design/spec review or work completion verification |
 | [domain-modeling](skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | 🔗 |
 | [english-grammar-fix](skills/english-grammar-fix/) | Auto-correct minor English grammar errors in AI responses |
-| [grill-with-docs](skills/grill-with-docs/) | Relentless interview to sharpen a plan or design with inline documentation | 🔗 |
 | [implement](skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | 🔗 |
 | [multi-model-team](skills/multi-model-team/) | Decompose large tasks into subtasks executed by specialized workers |
 | [prototype](skills/prototype/) | Build throwaway prototypes to answer design questions | 🔗 |
-| [research](skills/research/) | Surface unknowns before coding; go from vague idea to concrete design |
+| [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
 | [skill](skills/skill/) | Skill lifecycle — create, edit, import, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |

@@ -48,7 +48,7 @@
 <h3 id="design">Design</h3>
 <p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> create。</strong> 先问名字（kebab-case，即小写加连字符，如 <code>fix-bug</code>）。 再在本地、GitHub 和网上搜相似 skill，避免重复（<a class="id-ref" href="../prd/skill-prd.html#PRD-B">PRD-B</a>）。 然后按 <code>CONVENTIONS.md</code> 起草，给用户审阅；批准后才写入 <code>skills/&lt;name&gt;/SKILL.md</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../prd/skill-prd.html#PRD-H">PRD-H</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> edit。</strong> 先读现有 SKILL.md，问清改什么，改后展示 diff，确认才保存（<a class="id-ref" href="../prd/skill-prd.html#PRD-D">PRD-D</a>）。 改动必须守住三条：没有 TBD/TODO；正文不用装饰性 emoji； description（frontmatter 里告诉 agent 何时调用的那段话）以 &quot;Use when&quot; 开头且不超过 1024 字符。</p>
-<p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> import。</strong> 从 GitHub URL 取 SKILL.md，保留原名存到 <code>skills/&lt;原名&gt;/</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-E">PRD-E</a>）。 缺 <code>license</code> 补 MIT，缺 <code>compatibility</code> 补 <code>claude-code,opencode</code>， 缺 When to Use / When NOT to Use 两节就补上。 <code>metadata</code> 里记下 <code>source_author</code>、<code>source_url</code>（有 commit sha 就带上）和 <code>imported</code> 日期（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 再检查依赖：列出原文引用的每个 skill 和文件（如 <code>/grilling</code>、<a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>），缺的一并导入或在报告里标出（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 最后报告哪些改了、哪些原样保留、出处和依赖情况。</p>
+<p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> import。</strong> 从 GitHub URL 取 SKILL.md，保留原名存到 <code>skills/&lt;原名&gt;/</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-E">PRD-E</a>）。 缺 <code>license</code> 补 MIT，缺 <code>compatibility</code> 补 <code>claude-code,opencode</code>， 缺 When to Use / When NOT to Use 两节就补上。 <code>metadata</code> 里记下 <code>source_author</code>、<code>source_url</code>（有 commit sha 就带上）和 <code>imported</code> 日期（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 再检查依赖：列出原文引用的每个 skill 和文件（如 <code>/domain-modeling</code>、<a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>），缺的一并导入或在报告里标出（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 最后报告哪些改了、哪些原样保留、出处和依赖情况。</p>
 <p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> list。</strong> 运行 <code>coworker skill list</code>，显示每个 skill 的名字、路径和是否启用。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>正确性靠 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 的 diff 确认、人工审阅和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-K">ARD-K</a>）。 该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，不查内容好坏。CI 和 pre-commit 钩子也跑它（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-L">ARD-L</a>）。 产出的 skill 不好时，先修 create 再重新生成（<a class="id-ref" href="../prd/skill-prd.html#PRD-I">PRD-I</a>）。</p>
@@ -131,13 +131,17 @@
 <td>2026-11-24</td>
 <td>加 CI 和 pre-commit（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-L">ARD-L</a>）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/skill-prd.html"><span class="label">Previous</span>skill — 需求</a><a class="next" href="../decision-history/skill-decision-history.html"><span class="label">Next</span>skill — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -36,7 +36,7 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>设计讨论里，同一个词常被当成不同的意思，例如 account 可能指客户，也可能指登录用户（SKILL.md 的例子）。 决定做了，几个月后没人记得为什么。 wayfinder 定方向时，需要一个能追问并记录的访谈步骤（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-A">PRD-A</a>）。</p>
 <h3 id="solution">Solution</h3>
-<p>一个主动的 skill：讨论中追问术语，当场写进 <code>CONTEXT.md</code>；只在三个条件都满足时提议写 ADR（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 它很少单独使用，通常由 wayfinder 或 grill-with-docs 调起（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-D">PRD-D</a>）。</p>
+<p>一个主动的 skill：讨论中追问术语，当场写进 <code>CONTEXT.md</code>；只在三个条件都满足时提议写 ADR（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 它很少单独使用，通常由 wayfinder 或 research 的访谈方法调起（原来是 grill-with-docs，<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-D">PRD-D</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为开发者，我说出一个含糊的词时，agent 提出一个更准的叫法让我选。</li>
@@ -55,7 +55,7 @@
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> 当场更新 CONTEXT.md。</strong> 术语一定下来就写，不攒着批量写（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 <code>_Avoid_</code> 下（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-E">PRD-E</a>）。 只收本项目特有的概念，不收超时、错误类型这类通用编程概念；文件里不放实现细节。</p>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> ADR 少而精。</strong> 三条同时成立才提议写 ADR（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 三条是：难以撤回；没有上下文会让后来的人意外；确实在几个方案之间做了取舍。 格式按 ADR-FORMAT.md：一段话即可；在 <code>docs/adr/</code> 里找最大编号加一，文件名形如 <code>0001-slug.md</code>（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> 出处与部署。</strong> frontmatter 的 <code>source_author: mattpocock</code> 和 <code>source_url</code> 指向原文（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-B">PRD-B</a>）。 <code>compatibility: claude-code,opencode</code> 表示两种工具都能用；已安装的副本在 <code>~/.claude/skills/domain-modeling/</code>（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-F">PRD-F</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-J">DSGN-J</a> 谁来调用。</strong> wayfinder 的 interview 接口默认是 grill-with-docs 加 domain-modeling，安装时可换掉（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-D">PRD-D</a>）。 wayfinder 在定目的地和处理 grilling 类 brief 时调用它。 grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 grilling。 用户也可以直接输入 <code>/domain-modeling</code>，例如 2026-10-09 在另一个项目里用过一次（会话 26017f7a）。</p>
+<p><strong><a class="id-ref" href="#DSGN-J">DSGN-J</a> 谁来调用。</strong> wayfinder 的 interview 接口默认是 research 的访谈方法加 domain-modeling，安装时可换掉（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-D">PRD-D</a>）。 wayfinder 在定目的地和处理 grilling 类 brief 时调用它。 原来的 grill-with-docs 正文只有一句：用 domain-modeling 跑一次 grilling。这句现在在 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 用户也可以直接输入 <code>/domain-modeling</code>，例如 2026-10-09 在另一个项目里用过一次（会话 26017f7a）。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，目录下只有三个 markdown 文件。 效果只能在真实的设计讨论里用一次，再人工看 <code>CONTEXT.md</code> 和 ADR 写得对不对。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -143,13 +143,17 @@
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#QUES-C">QUES-C</a> 有答案：<code>/grilling</code> 已补导（grill-with-docs 的 ARD-G）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/domain-modeling-prd.html"><span class="label">Previous</span>domain-modeling — 需求</a><a class="next" href="../decision-history/domain-modeling-decision-history.html"><span class="label">Next</span>domain-modeling — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

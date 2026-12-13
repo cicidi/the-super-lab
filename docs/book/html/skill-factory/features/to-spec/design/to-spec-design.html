@@ -45,7 +45,7 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p><code>skills/to-spec/</code> 下只有一个 SKILL.md，没有脚本或其他文件；整个 skill 就是给 agent 读的说明。 &quot;不访谈&quot;和&quot;确认测试接缝&quot;并存：接缝是唯一的提问点（SKILL.md Process 第 2 步）。 frontmatter 保留了原作者的 MIT 许可（<code>license: MIT</code>）。</p>
 <h3 id="design">Design</h3>
-<p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与出处。</strong> 对话已经足够清楚、决定需要记成 PRD 时触发；对话还含糊时，让用户改用 grill-with-docs（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-C">PRD-C</a>）。 frontmatter 的 <code>source_author: mattpocock</code> 和 <code>source_url</code> 注明原作者和原文地址（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-B">PRD-B</a>）。</p>
+<p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与出处。</strong> 对话已经足够清楚、决定需要记成 PRD 时触发；对话还含糊时，让用户改用 research 的访谈方法（原来的 grill-with-docs，<a class="id-ref" href="../prd/to-spec-prd.html#PRD-C">PRD-C</a>）。 frontmatter 的 <code>source_author: mattpocock</code> 和 <code>source_url</code> 注明原作者和原文地址（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 选 tracker。</strong> tracker 的配置来自项目的 init 流程；没有配置时，用本地 markdown tracker（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-D">PRD-D</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 先读代码库。</strong> 用项目术语表（glossary）里的词写 spec，并遵守相关的 ADR（architecture decision record，架构决策记录）（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> 测试接缝。</strong> 接缝（seam）指测试从外部接入、观察行为的位置。优先用已有的接缝，选最高的一层（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-C">PRD-C</a>）。 接缝越少越好，理想是一个。画好后和用户确认，这是全程唯一一次提问。</p>
@@ -57,7 +57,7 @@
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/to-spec/</code> 下只有 SKILL.md 一个文件。 downstream-delivery 的 test-plan 列了 TST-A：to-spec 的产出要通过 spec-organize 的检查；没找到运行记录，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>不访谈用户补齐信息（那是 grill-with-docs 的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。</p>
+<p>不访谈用户补齐信息（那是 research 访谈方法的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/to-spec-prd.html">PRD</a>，决策见 <a href="../decision-history/to-spec-decision-history.html">decision-history</a>。 和 SDD 的关系：SDD 的 design 必需章节共 13 节，其中八节来自 to-spec 的模板（<a href="../../../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 的 Sources 一节）。 SDD 指 spec-driven-development，即从 spec 驱动开发；它定下写 spec 的入口只有 spec-write，审 spec 用 spec-review。 出处是 SDD decision-history 的 ARD-AJ（2026-11-07）和 ARD-BX（2026-11-20）；那份记录没有提到 to-spec。 导入前用户问过 spec 为什么记作 PRD，&quot;从头到位我没有看到prd 讨论&quot;（d8d2da7f，17:08）；当时的回答没有保留。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -160,13 +160,17 @@
 <td>2026-11-24</td>
 <td>开头注明本 skill 已移除，由 spec-ingest 取代（<a class="id-ref" href="../decision-history/to-spec-decision-history.html#ARD-G">ARD-G</a>）；health 改为 stale</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/to-spec-prd.html"><span class="label">Previous</span>to-spec — 需求</a><a class="next" href="../decision-history/to-spec-decision-history.html"><span class="label">Next</span>to-spec — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

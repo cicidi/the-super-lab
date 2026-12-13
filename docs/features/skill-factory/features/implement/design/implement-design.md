@@ -37,7 +37,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 ## Design
 
 **DSGN-A 什么时候用。** spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（PRD-A）。
-spec 还含糊时先用 wayfinder 或 grill-with-docs；没有 ticket 时不用。
+spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。
 
 **DSGN-B 动手前先分类。** 先判断这次改动是行为改动还是只改实现（PRD-F）。
 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。
@@ -124,3 +124,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-11-24 | 转调 auto-tdd、先用 matt-code-review、修路径（ARD-F、ARD-G），QUES-A 到 D 已答 |
 | 2026-11-24 | 现状里的 to-spec、to-tickets 改为 spec-ingest、spec-write、spec-ticket（wayfinder ARD-L） |
 | 2026-12-07 | 加 DSGN-J：认领和交接交给 spec-ticket（spec-driven-development 的 ARD-CT） |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |

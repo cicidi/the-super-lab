@@ -45,7 +45,7 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>整个 skill 只有 <code>skills/implement/</code> 下的一个 SKILL.md，没有脚本、模板或附属文件。 触发词是 implement、build、implement tickets；<code>compatibility</code> 写的是 claude-code 和 opencode。 正文的执行步骤全部委托给别的 skill：TDD 交给 <code>/auto-tdd</code>，审查先交给 <code>/matt-code-review</code>；分类规则交给 spec-organize 的两份参考文件。 2026-11-24 改过仓库版后，须重跑 <code>install.sh</code>，<code>~/.claude/skills/implement/</code> 才同步。</p>
 <h3 id="design">Design</h3>
-<p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 spec 还含糊时先用 wayfinder 或 grill-with-docs；没有 ticket 时不用。</p>
+<p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。</p>
 <p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> 动手前先分类。</strong> 先判断这次改动是行为改动还是只改实现（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>）。 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。 SKILL.md 指向 <code>skills/spec-organize/</code> 下的 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>（<a class="id-ref" href="#QUES-A">QUES-A</a>）。 要改 spec 时，用 <code>/spec-write</code> 去改。</p>
 <p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> 在约定的接入点做 TDD。</strong> TDD 指先写一个会失败的测试，再写刚好让它通过的代码（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 seam（接入点）指测试能插进去观察行为的位置，例如一个公开函数或一个接口；SKILL.md 要求只在事先商量好的接入点上做。 这一步转调 <code>/auto-tdd</code>，由 auto-tdd 问用户用基本模式还是自动模式（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。 原版的 <code>/tdd</code> 已在 commit 6086424 并入 auto-tdd。</p>
 <p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> 测试节奏。</strong> 类型检查和单个测试文件要经常跑；全量测试只在最后跑一次（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 这样每一步的反馈快，又不在中途反复付出全量测试的时间。</p>
@@ -143,13 +143,17 @@
 <td>2026-12-07</td>
 <td>加 <a class="id-ref" href="#DSGN-J">DSGN-J</a>：认领和交接交给 spec-ticket（spec-driven-development 的 ARD-CT）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/implement-prd.html"><span class="label">Previous</span>implement — 需求</a><a class="next" href="../decision-history/implement-decision-history.html"><span class="label">Next</span>implement — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

@@ -53,7 +53,7 @@
 <p><strong><a class="id-ref" href="#PRD-F">PRD-F</a> 先判断改动类型，再决定改不改 spec。</strong> 行为改动指外部能看到的行为变了；实现改动指重构、改名、内部优化、换框架。 前者要改 spec，后者不用（commit f67df5b，2026-09-25）。 这一节加在会话 631b8662 里：用户用&quot;skill edit doc-organize&quot;贴入一份长文（2026-09-25 08:58）。贴入原文没有保留，用户原话属于 UNKNOWN。</p>
 <p><strong><a class="id-ref" href="#PRD-G">PRD-G</a> 代码和 spec 冲突时，先报告再问。</strong> 不悄悄改任何一边；先列出两边的证据，再问用户（commit f67df5b）。 出处同 <a class="id-ref" href="#PRD-F">PRD-F</a>，用户原话属于 UNKNOWN。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 grill-with-docs；没有 ticket 可依据时也不用。 这条写在 SKILL.md 的 <code>when_not_to_use</code> 字段，由导入时写入（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
+<p>spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。 这条写在 SKILL.md 的 <code>when_not_to_use</code> 字段，由导入时写入（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>被实现的项目要有类型检查和测试命令，能单独跑一个测试文件，也能跑全量（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 还需要能调用的 TDD skill 和代码审查 skill（<a class="id-ref" href="#PRD-C">PRD-C</a>、<a class="id-ref" href="#PRD-E">PRD-E</a>）：现在是 auto-tdd 和 matt-code-review（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -69,13 +69,17 @@
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#PRD-D">PRD-D</a>、<a class="id-ref" href="#PRD-E">PRD-E</a> 和资源一节改为当前行为（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="label">Previous</span>grill-with-docs — 决策记录</a><a class="next" href="../design/implement-design.html"><span class="label">Next</span>implement — 按 spec 和 ticket 实现</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

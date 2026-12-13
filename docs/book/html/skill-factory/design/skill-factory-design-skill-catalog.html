@@ -231,7 +231,7 @@
 <p>2026-11-24 注：两份规格已提交，子 feature 名为 <code>find-unknowns</code> 和 <code>youtube-research</code>。 初稿时它们标为 parked，原因是名字和已有 feature 重名：<code>research</code> 撞 <code>docs/features/discovery-research</code>，<code>youtube-research-pipeline</code> 撞 SDD 的 <code>pipeline</code> 子 feature（<code>raw/state/state-loop.md</code>）。 用户已定名，见上一句的注。</p>
 <h3 id="调用关系">调用关系</h3>
 <p><strong><a class="id-ref" href="#DSGN-AG">DSGN-AG</a> 怎么数一条调用。</strong> 本篇把&quot;一个 SKILL.md 让 agent 去用另一个 skill&quot;记作一条调用边。 写法有三种：<code>/名字</code> 这样的斜杠命令，正文里点名&quot;调用某 skill&quot;，以及&quot;配套 skill&quot;这类列表。 只在 When NOT to Use 里说&quot;改用某 skill&quot;的，算作转介，不算调用。 被调用的 skill 在本仓库和 <code>~/.claude/skills/</code> 下都找不到，就记为断边。 被调用的名字后来改了，SKILL.md 没跟着改，也记为断边。 以上边是逐个 grep 26 份 SKILL.md 得到的（HEAD <code>ca8efab</code>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-AH">DSGN-AH</a> 规划侧的调用。</strong> wayfinder 是调用最多的 skill。 它把待定的问题写成一张张 brief（问题卡片），按类型分给别的 skill 解决（<code>skills/wayfinder/SKILL.md:123-126</code>）。 research 类 brief 交给 <code>/research</code> 子 agent 无人值守地解决。 grilling 类 brief 交给 <code>/grilling</code> 和 <code>/domain-modeling</code> 一起和用户对话。 prototype 类 brief 交给 prototype。 接口表里，访谈一栏的默认实现是 grill-with-docs 加 domain-modeling（<code>SKILL.md:135</code>）。 交付前审查时，代码文件交给 matt-code-review（<code>SKILL.md:308</code>）。 grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 <code>/grilling</code>（<code>skills/grill-with-docs/SKILL.md:31</code>）。 这里有两条断边。 第一，<code>/grilling</code> 在本仓库和 <code>~/.claude/skills/</code> 下都不存在，wayfinder 和 grill-with-docs 都调用它（grill-with-docs 的 QUES-A，domain-modeling 的 QUES-C）。 第二，prototype 链接的 <a href="../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../skills/prototype/UI.md"><code>UI.md</code></a> 从没导入（<code>skills/prototype/SKILL.md:39-40</code>，prototype 的 QUES-A）。 matt-code-review 只在 <code>~/.claude/skills/</code> 下有一份部署副本，本仓库和 walter-worker 的 <code>skills/</code> 下都没有它的源，出处是 UNKNOWN。</p>
+<p><strong><a class="id-ref" href="#DSGN-AH">DSGN-AH</a> 规划侧的调用。</strong> wayfinder 是调用最多的 skill。 它把待定的问题写成一张张 brief（问题卡片），按类型分给别的 skill 解决（<code>skills/wayfinder/SKILL.md:123-126</code>）。 research 类 brief 交给 <code>/research</code> 子 agent 无人值守地解决。 grilling 类 brief 交给 research 的访谈方法和 <code>/domain-modeling</code> 一起和用户对话。 prototype 类 brief 交给 prototype。 接口表里，访谈一栏的默认实现是 research 的访谈方法加 domain-modeling。 2026-12-12 起 grilling 和 grill-with-docs 并入 research；本篇下面讲 <code>/grilling</code> 和 grill-with-docs 的分析，描述的是合并之前的状态。 交付前审查时，代码文件交给 matt-code-review（<code>SKILL.md:308</code>）。 grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 <code>/grilling</code>（<code>skills/grill-with-docs/SKILL.md:31</code>）。 这里有两条断边。 第一，<code>/grilling</code> 在本仓库和 <code>~/.claude/skills/</code> 下都不存在，wayfinder 和 grill-with-docs 都调用它（grill-with-docs 的 QUES-A，domain-modeling 的 QUES-C）。 第二，prototype 链接的 <a href="../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../skills/prototype/UI.md"><code>UI.md</code></a> 从没导入（<code>skills/prototype/SKILL.md:39-40</code>，prototype 的 QUES-A）。 matt-code-review 只在 <code>~/.claude/skills/</code> 下有一份部署副本，本仓库和 walter-worker 的 <code>skills/</code> 下都没有它的源，出处是 UNKNOWN。</p>
 <pre class="mermaid">flowchart LR
   WF[wayfinder] --&gt; RS[research]
   WF --&gt; GR[&quot;/grilling（不存在）&quot;]
@@ -516,13 +516,17 @@
 <td>2026-11-24</td>
 <td>research、youtube-research-pipeline 的规格已提交，去掉 parked；建议表第 11 条标为已完成</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="skill-factory-design.html"><span class="label">Previous</span>skill-factory Specification</a><a class="next" href="skill-factory-design-verify-upgrade.html"><span class="label">Next</span>skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

@@ -18,7 +18,7 @@ Seven skills were imported from Matt Pocock's skill collection and adapted for t
 wayfinder ──→ to-spec ──→ doc-review ──→ to-tickets ──→ implement
   (decide)      (write)      (verify)       (ticket)       (build)
      │
-     ├── grill-with-docs  (interview)
+     ├── research         (interview method; was grill-with-docs)
      ├── domain-modeling  (glossary + ADRs)
      └── prototype        (throwaway artifact)
 ```
@@ -84,6 +84,8 @@ When adapting these skills, three principles were followed:
 | **Companion files** | `CONTEXT-FORMAT.md` and `ADR-FORMAT.md` shipped alongside SKILL.md | These are templates the skill references — they travel with the skill |
 
 ### 3. grill-with-docs — Relentless Interview
+
+**Status, 2026-12-12:** merged into `research` as its interview method (`skills/research/INTERVIEW.md`). The skill directory was removed. The rest of this section is the import record.
 
 | | |
 |---|---|

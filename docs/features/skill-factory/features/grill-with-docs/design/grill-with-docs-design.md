@@ -2,7 +2,7 @@
 feature: grill-with-docs
 type: design
 state: draft
-health: active
+health: deprecated
 owner: cicidi
 last_verified: 2026-12-12
 ---

@@ -22,7 +22,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 ## Solution
 
 一个主动的 skill：讨论中追问术语，当场写进 `CONTEXT.md`；只在三个条件都满足时提议写 ADR（PRD-C）。
-它很少单独使用，通常由 wayfinder 或 grill-with-docs 调起（PRD-D）。
+它很少单独使用，通常由 wayfinder 或 research 的访谈方法调起（原来是 grill-with-docs，PRD-D）。
 
 ## User Stories
 
@@ -65,9 +65,9 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 **DSGN-I 出处与部署。** frontmatter 的 `source_author: mattpocock` 和 `source_url` 指向原文（PRD-B）。
 `compatibility: claude-code,opencode` 表示两种工具都能用；已安装的副本在 `~/.claude/skills/domain-modeling/`（PRD-F）。
 
-**DSGN-J 谁来调用。** wayfinder 的 interview 接口默认是 grill-with-docs 加 domain-modeling，安装时可换掉（PRD-A、PRD-D）。
+**DSGN-J 谁来调用。** wayfinder 的 interview 接口默认是 research 的访谈方法加 domain-modeling，安装时可换掉（PRD-A、PRD-D）。
 wayfinder 在定目的地和处理 grilling 类 brief 时调用它。
-grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 grilling。
+原来的 grill-with-docs 正文只有一句：用 domain-modeling 跑一次 grilling。这句现在在 `skills/research/INTERVIEW.md`。
 用户也可以直接输入 `/domain-modeling`，例如 2026-10-09 在另一个项目里用过一次（会话 26017f7a）。
 
 ## Testing Decisions
@@ -129,3 +129,4 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 domain-modeling 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | QUES-C 有答案：`/grilling` 已补导（grill-with-docs 的 ARD-G） |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
