@@ -29,10 +29,13 @@ Check files, docs, recent commits. Understand the current project state.
 
 Ask questions one at a time. Understand purpose, constraints, success criteria.
 Prefer multiple choice when possible, open-ended when needed.
+Ask only what Phase B1 did not already tell you.
 
 ### Phase B3: Propose Approaches
 
 Present 2-3 approaches with trade-offs. Lead with the recommended option.
+When the user has already named the options, compare those; add another only
+when it is clearly better than all of them.
 YAGNI ruthlessly — remove unnecessary features from every approach.
 
 Stop here unless the user wants a design document.
@@ -58,8 +61,9 @@ Check for: placeholders (TBD/TODO), internal consistency, scope creep, ambiguity
 
 ### Phase B7: Transition
 
-After user approves the written spec, hand over to the `spec-write` skill to
-write the implementation plan (`impl-plan`).
+After user approves the written spec, offer to go on to the implementation
+plan. If the user wants it, hand over to the `spec-write` skill to write it
+(`impl-plan`).
 
 ## Unattended
 

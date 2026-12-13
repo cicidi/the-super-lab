@@ -13,11 +13,17 @@ Collect first, then reason with evidence. Two modes depending on scope.
 - **Bug in code under development: quick debug by default.**
 - **Switch a development bug to deep investigation** when it involves several
   places in the code, or when two rounds of hypotheses have all been rejected.
+- **Which is it?** A failing test, or a failure on your own machine or branch,
+  is a development bug. A failure reported from a deployed environment or by
+  real users is a production problem. When the request does not say and you
+  cannot tell from the context: with a human present, ask that one question;
+  unattended, treat it as a production problem, because that mode changes
+  nothing.
 
 | | Quick debug | Deep investigation |
 |---|---|---|
 | Changes things | Fixes the code locally | Changes nothing in production. A development bug may still be fixed locally |
-| Result | The fix and a commit | A report (see "The report") |
+| Result | The fix, committed only when a commit was asked for | A report (see "The report") |
 | Steps | Phases 1 to 5 | Collect, reason, investigate, report |
 
 Before collecting, read `SOURCES.md` and follow the three fact-gathering rules
@@ -56,6 +62,10 @@ For each hypothesis (test in order, stop at first confirmed):
 
 ### Phase 4: Fix
 
+Skip this phase and the next when the user asked only for the cause, or when a
+comparison such as "fix or rewrite" comes next (see `SKILL.md`): hand back the
+root cause and stop.
+
 Once a hypothesis is CONFIRMED:
 1. Identify the exact root cause (file:line)
 2. Apply a **minimal** fix — address only the root cause
@@ -64,7 +74,9 @@ Once a hypothesis is CONFIRMED:
 
 ### Phase 5: Document
 
-- Commit with `fix:` conventional commit format: "fix: {desc} — root cause: {cause}"
+- Commit only when the user or the caller asked for a commit. Otherwise leave
+  the fix uncommitted and say so. When you do commit, use the `fix:`
+  conventional commit format: "fix: {desc} — root cause: {cause}"
 - If the pattern is generalizable, suggest that the user run the Heal branch of `/bug`
 
 ## Deep investigation
@@ -141,8 +153,8 @@ This applies to deep investigation only.
 - You cannot see the spend. Estimate from the time you started and the number
   of rounds of queries: about ten rounds counts as the limit.
 - If the user said to keep running, there is no limit.
-- With no human present you cannot ask: hand back what you checked and the
-  blockers instead (see "Unattended").
+- With no human present you can neither ask nor report and continue: stop at
+  the limit and hand back (see "Unattended").
 
 ## The report
 
@@ -169,8 +181,8 @@ One incident, one file. The report has eight sections, in this order:
 ### Where the report is saved
 
 - If the caller names a place, save it there.
-- Otherwise save it as `<date>-<short-name>.md` in the `raw/research/` folder of
-  the feature the problem belongs to (for a sub-feature:
+- Otherwise save it as `<YYYY-MM-DD>-<short-name>.md` in the `raw/research/`
+  folder of the feature the problem belongs to (for a sub-feature:
   `docs/features/<parent>/features/<sub>/raw/research/`).
 - If you cannot tell which feature it belongs to, save it in
   `docs/state/research/` and say so.
@@ -188,9 +200,11 @@ With no human present, never ask.
 
 - **Quick debug:** you may fix the code locally. Do not commit unless the caller
   asked for a commit. Hand back what you found and what you changed.
-- **Deep investigation:** when you find the root cause, hand back the report.
-  When you reach the stop limit without finding it, hand back what you checked
-  and the blockers. Change nothing in production.
+- **Deep investigation:** write the report file in both cases. When you find
+  the root cause, hand back the path of the report and the conclusion in one
+  sentence. When you reach the stop limit without finding it, the Summary says
+  "not determined"; hand back the path, what you checked, and the blockers.
+  Change nothing in production.
 
 ## Rules
 

@@ -141,7 +141,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 它不做分流和找先例，但接受“待验证的假设”作为输入。报告按 `report` 文档类型的八节来写（spec-driven-development 下 document-standard 的 DSGN-O）。
 报告存到所属 feature 的 `report/` 目录，一件事一个文件，默认只留本地。SDD 的 IMPL-AO 做完之前，标准的检查还不认得这个目录，先存到 `raw/research/`（PRD-T）。
 写报告之前和 DSGN-K 一样，先检查目标目录是否被 git 忽略，因为报告里有线上的 ID 和日志。找不到所属 feature 时存到 `docs/state/research/` 并说明（PRD-T）。
-线上的问题不改代码、不提交，本地也不改。用户要求提 issue 时，issue 里不带线上的 ID、日志和客户数据，除非用户说要带（agent 定，ARD-W）。
+线上的问题不改代码、不提交，本地也不改。请求没说是线上还是开发、也看不出来时：有人在场就问这一个问题，无人在场按线上处理。快速调试只在用户或调用方要求时才提交（agent 定，ARD-W）。用户要求提 issue 时，issue 里不带线上的 ID、日志和客户数据，除非用户说要带（agent 定，ARD-W）。
 
 **DSGN-R 访谈（ARD-Q）。** `INTERVIEW.md` 合并了三处内容：本 skill 的发现未知分支（DSGN-B 到 DSGN-F）、grilling 和 grill-with-docs。
 规则是：事实自己查，决定才问用户；一次一题，每题带推荐答案。
@@ -245,3 +245,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-12 | spec-review 后：改 DSGN-A、DSGN-K、DSGN-O 到 DSGN-T，加 DSGN-U；补用户故事、风险、Reversibility；QUES-H、QUES-N、QUES-O 更新（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：DSGN-A、DSGN-I、DSGN-N、Risks 去掉“无人在场直接进 Branch C”；DSGN-Q 改模式划分、报告加忽略检查和兜底路径；QUES-D 关闭，QUES-N 改写 |
 | 2026-12-12 | IMPL-A 的审查后：DSGN-K 改正忽略文件的路径；DSGN-Q 补线上不改代码、issue 不带线上数据；DSGN-M 写明判断表在 `SOURCES.md` |
+| 2026-12-12 | 三次只读试跑后：DSGN-Q 补“分不清线上还是开发”和“快速调试只在被要求时提交” |

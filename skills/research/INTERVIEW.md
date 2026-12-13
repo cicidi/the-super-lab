@@ -25,7 +25,7 @@ There are two depths. Pick one before the first question.
 
 | Depth | When | Where to stop |
 |-------|------|---------------|
-| **By cost of error** (default) | The interview feeds a spec or a piece of work | Go deep where a wrong answer is expensive to fix, shallow where it is cheap. See the depth heuristic in Phase A2 |
+| **By cost of error** (default) | Every other case | Go deep where a wrong answer is expensive to fix, shallow where it is cheap. See the depth heuristic in Phase A2 |
 | **Until you agree** | The user says "grill", "grill me", "stress-test this plan" or "interview me", or a wayfinder `grilling` brief calls this method | Keep going until you and the user reach a shared understanding. See "Until you agree" below |
 
 ## By cost of error
@@ -76,6 +76,10 @@ Litmus: "If I get this wrong, how expensive is the fix?" Expensive → deep.
 After the interview: summarize all decisions, highlight remaining open questions, offer to proceed to design spec or implementation.
 
 ## Until you agree
+
+Prepare as in Phase A1 and close with the summary of Phase A3. The limits of
+Phase A2 (two or three rounds per topic, the stop condition) do not apply at
+this depth: here you stop when the user confirms a shared understanding.
 
 This is the `grilling` interview. Its instructions, in the user's voice:
 

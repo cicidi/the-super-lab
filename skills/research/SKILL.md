@@ -58,9 +58,9 @@ one method file for it, and do the work. The user does not pick a method.
 
 ## When NOT to Use
 
-- Trivial tasks (typo fix, one-line change, obvious bug)
-- Requirements are fully specified with no ambiguity
-- The user explicitly says they have already planned thoroughly
+- Trivial edits where nothing needs finding out (a typo, a one-line change)
+- For the interview method only: the requirements are already fully specified,
+  or the user says they have already planned thoroughly
 - Planning work too large for one session: use `wayfinder`
 - Filing an issue, or recording a correction as a rule: use `/bug` (Report, Heal)
 
@@ -78,10 +78,13 @@ line that fits.
 | 3 | To find a root cause | a failing test, an error, a stack trace, a production problem, "why is this failing", "investigate" | `DEBUG.md` |
 | 4 | To choose between approaches | "A or B", "which approach", "fix or rewrite", "write a design doc" | `COMPARE.md` |
 | 5 | To answer a factual question | "what is the limit of X", "how does Y work", "find out about Z" | `LOOKUP.md` |
-| 6 | To get an idea straight | "I'm not sure how to", "what am I missing", "grill me", "interview me", "stress-test this plan" | `INTERVIEW.md` |
+| 6 | To get an idea straight | "I'm not sure how to", "what am I missing", "brainstorm", "grill me", "interview me", "stress-test this plan" | `INTERVIEW.md` |
 
-**A named method is used directly.** When the caller or the user names a
-method, do not judge the purpose again.
+**A named method is used directly.** The methods are called interview,
+compare, debug, lookup and quiz. When the caller or the user names one, do not
+judge the purpose again. A wayfinder `research` brief names lookup, and a
+wayfinder `grilling` brief names interview. The word "research" on its own
+names no method.
 
 **Unattended is a condition of the run, not a purpose.** You are unattended
 when you run as a subagent, were handed a wayfinder brief, or the session is
@@ -96,18 +99,23 @@ question asks the purpose. Ask a second one only when one key piece of
 information is still missing. If it is still unclear after that, start on the
 most likely reading and say which assumption you made.
 
-**Say one line, then start.** Once the method is chosen, tell the user in one
-line which method you are using, why, and which sources you will check. Then
-start. Do not wait for a confirmation.
+**The purpose is clear but the subject is missing.** "Research this" or "this
+test failed", with nothing in the context that says which one: look for it
+first (the conversation, the uncommitted changes, a test run). If you still
+cannot tell, ask one plain question for it. It counts as one of the two.
 
-**Several purposes are done in order.** "This feature keeps breaking: fix it or
-rewrite it?" is a root cause first and a comparison second. Finish one, say in
-one line what comes next, and go on without waiting.
+**Several purposes are done in order of dependency.** What a later purpose
+needs comes first: a fact or a root cause before the comparison that rests on
+it. "This feature keeps breaking: fix it or rewrite it?" is a root cause first
+and a comparison second. Read one method file per purpose. Finish one, say in
+one line what comes next, and go on without waiting. When a comparison follows
+a root cause, stop at the root cause: do not fix anything before the comparison
+is made.
 
 ### Step 2: Read one method file
 
-Read only the file chosen in Step 1. Read `SOURCES.md` as well when the method
-needs facts gathered.
+Read only the file chosen in Step 1 (one per purpose). Read `SOURCES.md` as
+well when the method needs facts gathered.
 
 | File | Read it when |
 |------|--------------|
@@ -117,6 +125,13 @@ needs facts gathered.
 | `LOOKUP.md` | the user wants a fact or an answer |
 | `QUIZ.md` | the user asks to be quizzed |
 | `SOURCES.md` | any method is about to gather facts: past sessions, the repo, the public web |
+
+### Step 3: Say one line, then start
+
+After reading the method file, tell the user in one line, in their language,
+which method you are using (and which mode, if the method has modes), why, and
+where you will look first. Then start. Do not wait for a confirmation. When
+unattended, put that line at the top of what you hand back.
 
 ### Rules for gathering facts (all methods)
 
@@ -129,5 +144,6 @@ needs facts gathered.
    choose what to look up next, or to give the human a hint. Label it as an
    assumption. Never write it as a conclusion.
 
-These rules cover fact-gathering. The interview questions in `INTERVIEW.md`,
-which are about the user's own decisions, follow that file.
+These rules cover fact-gathering. Questions about the user's own decisions (the
+interview questions in `INTERVIEW.md`, Phase B2 in `COMPARE.md`) follow the
+method file.

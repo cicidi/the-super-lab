@@ -7,7 +7,9 @@ facts in any method.
 
 Which source you try first depends on whether you already have material on the
 subject. Check before deciding: take a quick look in the repo, and run one
-past-session search.
+past-session search. When the question is plainly about something public that
+the project holds nothing on (a third-party API's limit, news about an
+industry), skip the check: the lookup is exploratory.
 
 | Kind | When | How |
 |------|------|-----|
@@ -22,6 +24,10 @@ This covers every query that goes outside: web search, `last30days`, and any
 third-party plugin or service. Put no internal IDs, hostnames, customer data,
 or code into it. Describe the problem in general terms instead.
 
+"Outside" means the public web and third-party services. Your organisation's
+own logs, metrics, tracker and chat are not outside: search them with the IDs
+you were given.
+
 ## Past sessions
 
 Earlier sessions may already have decided or found what you are looking for.
@@ -31,6 +37,9 @@ Two commands search them:
 coworker memory search "<question>" --project <project folder name> --limit 10
 coworker memory query "<question>"
 ```
+
+`<project folder name>` is the name of the folder you are working in. In a git
+worktree that is the worktree's folder.
 
 `search` looks through notes from past sessions. `query` searches the memory
 graph and the vector memory together.
@@ -61,9 +70,10 @@ Pick the tool by the question you are asking, not by the kind of lookup:
 Use it only for a personal topic, and only when it is installed. Never use it
 for a work topic.
 
-A topic is personal when the user says so, or when `CLAUDE.local.md` marks the
-project as personal. Otherwise treat it as a work topic. Do not ask the user
-which it is.
+A topic is personal when the user says so in the request, or when the
+project's `CLAUDE.local.md` states in so many words that the project is a
+personal one. A file title such as "Personal Working Context" does not count.
+Otherwise treat it as a work topic. Do not ask the user which it is.
 
 ## Unattended
 
