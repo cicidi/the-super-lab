@@ -41,6 +41,9 @@ coworker memory query "<question>"
 `<project folder name>` is the name of the folder you are working in. In a git
 worktree that is the worktree's folder.
 
+Both commands run on this machine, so the query may contain internal IDs when
+that helps the search.
+
 `search` looks through notes from past sessions. `query` searches the memory
 graph and the vector memory together.
 
