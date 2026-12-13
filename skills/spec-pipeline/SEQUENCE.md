@@ -20,7 +20,7 @@ sequenceDiagram
   else Map
     P->>U: interview (MUST)
     opt pluggable map
-      P->>P: wayfinder / grill-with-docs
+      P->>P: wayfinder / research interview
     end
     P->>U: confirm before new paths
   else Converge

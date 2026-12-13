@@ -87,7 +87,7 @@ List current skills and ask what the user wants to do.
    - `source_url`: URL of the source SKILL.md; pin it to the commit sha
      when available (`.../blob/<sha>/...`)
    - `imported`: import date (YYYY-MM-DD)
-4. Check dependencies: list every skill (`/grilling`) and file (`LOGIC.md`,
+4. Check dependencies: list every skill (`/domain-modeling`) and file (`LOGIC.md`,
    `agents/`) the imported SKILL.md references. Import each missing one from
    the same source, or flag it in the report. Do not finish with a dangling
    reference.

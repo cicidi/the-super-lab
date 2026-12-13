@@ -214,7 +214,7 @@
 <h4 id="TST-I"><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（现状：Unverified。现有机械案例没有 <code>expected_fix</code>，要等 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Y">IMPL-Y</a> 的语义案例）。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <h4 id="TST-J"><a class="id-ref" href="#TST-J">TST-J</a> — 不同评测配置</h4>
-<p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research]</code>、<code>[grill-with-docs]</code>、两个都加；wayfinder 是交付物，每种配置都带（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 <a class="id-ref" href="#TST-E">TST-E</a>。</p>
+<p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 <a class="id-ref" href="#TST-E">TST-E</a>。</p>
 <h4 id="TST-K"><a class="id-ref" href="#TST-K">TST-K</a> — 评测报告</h4>
 <p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、<a class="id-ref" href="#TST-F">TST-F</a> 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 <a class="id-ref" href="#TST-V">TST-V</a> 结果（答对比例和没解释的词）。<strong>判定：</strong> 生成报告，再按结构检查。</p>
 <h4 id="TST-L"><a class="id-ref" href="#TST-L">TST-L</a> — 5 次独立复核</h4>
@@ -686,13 +686,17 @@
 <td>2026-12-07</td>
 <td><a class="id-ref" href="#TST-AF">TST-AF</a> 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td><a class="id-ref" href="#TST-J">TST-J</a> 的配置改成注入 research 的方法文件（find-unknowns 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-E">IMPL-E</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Previous</span>Spec-Driven Development — 实现计划</a><a class="next" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="label">Next</span>Document Standard — 给人读的 HTML 页面（PRD）</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 25</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 26</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

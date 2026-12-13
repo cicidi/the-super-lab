@@ -39,7 +39,7 @@ metadata:
     - find my unknowns
     - quiz me
     - 考考我
-  source: Thariq Shihipar, "Finding Your Unknowns"; mattpocock/skills (grilling, grill-with-docs)
+  source: Thariq Shihipar, "Finding Your Unknowns"; merged from mattpocock/skills (grilling, grill-with-docs)
   source_url: https://github.com/mattpocock/skills
 ---
 

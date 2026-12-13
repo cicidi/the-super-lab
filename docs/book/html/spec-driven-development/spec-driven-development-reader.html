@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 535e739 · build 25 -->
+<!-- SDD reader · source .md · git 7d6b846 · build 26 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1103,8 +1103,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>AI 每次会话都会读的说明文件。<code>CLAUDE.local.md</code> 只在本地，不提交</td>
 </tr>
 <tr>
-<td>wayfinder、grill-with-docs、research</td>
-<td>已有的 skill：分别用来规划路线、追问式访谈、做调研。wayfinder 还负责进度记录，是交付物（ARD-CH）</td>
+<td>wayfinder、research</td>
+<td>已有的 skill：wayfinder 规划路线；research 做追问式访谈和调研（原来的 grill-with-docs 已并入 research）。wayfinder 还负责进度记录，是交付物（ARD-CH）</td>
 </tr>
 <tr>
 <td>交付物</td>
@@ -1381,6 +1381,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-07</td>
 <td>术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -2231,7 +2235,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（现状：Unverified。现有机械案例没有 <code>expected_fix</code>，要等 IMPL-Y 的语义案例）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <h4 id="TST-J">TST-J — 不同评测配置</h4>
-<p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research]</code>、<code>[grill-with-docs]</code>、两个都加；wayfinder 是交付物，每种配置都带（ARD-CH）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 TST-E。</p>
+<p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（ARD-CH）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 TST-E。</p>
 <h4 id="TST-K">TST-K — 评测报告</h4>
 <p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、TST-F 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 TST-V 结果（答对比例和没解释的词）。<strong>判定：</strong> 生成报告，再按结构检查。</p>
 <h4 id="TST-L">TST-L — 5 次独立复核</h4>
@@ -2702,6 +2706,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-07</td>
 <td>TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>TST-J 的配置改成注入 research 的方法文件（find-unknowns 的 IMPL-E）</td>
 </tr>
 </tbody></table>
 </div>
@@ -3960,7 +3968,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <p>写 spec 分四个阶段，按顺序走：</p>
 <ol>
 <li><strong>Create（立项）</strong>：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 tracker 里的地图 issue（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）。feature 目录要等 Map 阶段人确认后才建。</li>
-<li><strong>Map（摸底）</strong>：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿。可以用一个可替换的访谈辅助工具（例如 grill-with-docs）；进度记在 wayfinder 的地图里（PIPE-H）。</li>
+<li><strong>Map（摸底）</strong>：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿。可以用一个可替换的访谈辅助工具（例如 research 的访谈方法）；进度记在 wayfinder 的地图里（PIPE-H）。</li>
 <li><strong>Converge（收敛）</strong>：PRD、design、decision-history 三篇反复打磨，直到满足 PIPE-E 的收敛条件。</li>
 <li><strong>Downstream（下游）</strong>：从 design 同时写出 test-plan 和 impl-plan，两篇互不依赖（和 parent PRD 的 Solution 一致）。</li>
 </ol>
@@ -4056,7 +4064,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li>访谈用户（评测时用 context 包代替用户），由 AI 整理出已知和未知。</li>
 <li>AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。</li>
 <li>给出 Map 的结论回顾：判断的要点、建议的拆法、还没定的事项。</li>
-<li>可选：调用一个可替换的访谈辅助工具（例如 grill-with-docs），但它不能代替访谈。</li>
+<li>可选：调用一个可替换的访谈辅助工具（例如 research 的访谈方法），但它不能代替访谈。</li>
 <li>人确认拆法和名字之后，才用 walter-worker 的 feature create 命令建 <code>docs/features/&lt;f&gt;/</code> 目录；要不要放进 parent 的 <code>features/</code> 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BU）。</li>
 <li>拆分标准（暂行）：AI 先给出几种拆法。一个人 20 小时以内能搞清楚的，算一个 feature spec；AI 估算超过 20 小时的，拆成 peer feature 或 sub-feature。估算和判断都由 AI 做（<a href="decision-history/spec-driven-development-decision-history.html#ard-y">ARD-Y</a>）。</li>
 <li>子问题（PRD-L）：每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。人没问到的盲区和风险，AI 必须主动提出来。</li>
@@ -4096,7 +4104,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>Map</td>
 <td>摸底、辅助拆分</td>
-<td>可替换的访谈辅助工具（例如 grill-with-docs）</td>
+<td>可替换的访谈辅助工具（例如 research 的访谈方法）</td>
 <td>可选</td>
 </tr>
 <tr>
@@ -4439,6 +4447,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-07</td>
 <td>进度和交接改放私有 tracker；新增 PIPE-A-G 和分篇 tracker 和交接；钩子改查 <code>Tracker:</code> 一行（ARD-CT）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>访谈辅助工具的例子改成 research 的访谈方法（find-unknowns 的 IMPL-E）</td>
 </tr>
 </tbody></table>
 </div>
@@ -5986,7 +5998,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 25</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 26</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{

@@ -243,7 +243,7 @@ def render(run_id: str, readability: Path | None = None, tstf: Path | None = Non
 {review_section()}
 
 <h2>Configs (TST-J)</h2>
-<p>Each <code>grill.skills</code> config ([], [research], [grill-with-docs], both) is recorded
+<p>Each <code>grill.skills</code> config ([], [research/LOOKUP], [research/INTERVIEW], both) is recorded
 as its own bundle; wayfinder is always on. Scores are reported, not gated.</p>
 </main></body></html>
 """
