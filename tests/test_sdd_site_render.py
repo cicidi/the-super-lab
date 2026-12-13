@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -104,6 +105,34 @@ class TestDocTransforms(unittest.TestCase):
         self.assertEqual(_callout_label("<p>UNKNOWN</p>"), "UNVERIFIED")
         self.assertEqual(_callout_label("<p>普通说明</p>"), "NOTE")
         self.assertEqual(_callout_label("<p><strong>保真：</strong>例如有风险</p>"), "NOTE")
+
+
+class TestBuildAnotherProject(unittest.TestCase):
+    """--root builds another project's specs; --out puts the pages outside it."""
+
+    def test_root_and_out_build_a_project_without_writing_into_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "project"
+            doc = project / "docs/features/demo/prd/demo-prd.md"
+            doc.parent.mkdir(parents=True)
+            doc.write_text("# Demo PRD\n\n## Overview\n\nSee `notes.txt`.\n", encoding="utf-8")
+            (project / "notes.txt").write_text("a file beside the specs\n", encoding="utf-8")
+            before = sorted(p.relative_to(project).as_posix() for p in project.rglob("*"))
+            out = Path(tmp) / "site"
+            done = subprocess.run(
+                [sys.executable, str(ROOT / "tools/build_sdd_site.py"), "--root", str(project), "--out", str(out)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue((out / "index.html").is_file())
+            page = (out / "demo/prd/demo-prd.html").read_text(encoding="utf-8")
+            self.assertIn("Demo PRD", page)
+            # The pages are outside the project, so they must not link back into it.
+            self.assertNotIn("notes.txt\"", page)
+            self.assertEqual((out / "build-version.txt").read_text(encoding="utf-8").strip(), "1")
+            after = sorted(p.relative_to(project).as_posix() for p in project.rglob("*"))
+            self.assertEqual(before, after)
 
 
 if __name__ == "__main__":
