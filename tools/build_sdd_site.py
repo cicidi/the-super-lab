@@ -10,14 +10,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_version  # noqa: E402
 from build_sdd_reader import SDD, inline_figures, md_to_html  # noqa: E402
 
+ROOT = build_version.ROOT
 FEATURES = ROOT / "docs/features"
-OUT = ROOT / "docs/book/html"
+OUT = build_version.OUT
 ASSETS = OUT / "assets"
 
 # Research types sit beside the software type they map to (ARD-CM); a feature uses one set.
@@ -219,6 +219,8 @@ def _tracked_files() -> set[str] | None:
 
 def _linkable_file(rel: str) -> bool:
     """A local file earns a link only when tracked or untracked-but-not-ignored (gitignored files never publish)."""
+    if not OUT.is_relative_to(ROOT):
+        return False  # pages written outside the project cannot reach its other files
     if not (ROOT / rel).is_file():
         return False
     tracked = _tracked_files()
@@ -1304,7 +1306,19 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
+    parser.add_argument("--root", help="build the specs of this project (default: the repo this script is in)")
+    parser.add_argument("--out", help="write the pages here (default: <root>/docs/book/html)")
     args = parser.parse_args()
+    if args.root or args.out:
+        # The paths are fixed when the modules load (build_version), so a build
+        # for another project or folder runs as a new process with them set.
+        env = dict(os.environ)
+        if args.root:
+            env["SDD_SITE_ROOT"] = str(Path(args.root).resolve())
+        if args.out:
+            env["SDD_SITE_OUT"] = str(Path(args.out).resolve())
+        cmd = [sys.executable, __file__] + (["--no-bump"] if args.no_bump else [])
+        sys.exit(subprocess.run(cmd, env=env).returncode)
     # Every build adds 1 to the repo's build number, printed on each page (ARD-CN).
     if not args.no_bump:
         build_version.bump()
@@ -1323,7 +1337,8 @@ def main() -> None:
     print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 
-    build_sdd_reader.main(bump=False)  # this run already bumped
+    if build_sdd_reader.SDD.is_dir():  # only a project that holds the SDD spec has a reader
+        build_sdd_reader.main(bump=False)  # this run already bumped
 
 
 if __name__ == "__main__":
