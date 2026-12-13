@@ -37,7 +37,7 @@ last_verified: 2026-12-12
 | `DEBUG.md` | `skills/bug/SKILL.md` 第 58 到 169 行的 Hunt 分支，和第 257 到 262 行、第 272 行的质量门 | DSGN-Q 的规则；报告的八个章节；报告存在哪里，写之前检查忽略规则，找不到 feature 时的兜底位置；停止标准怎么估 |
 | `LOOKUP.md` | `skills/research/SKILL.md` 的无人值守调研分支 | 先判断是探索还是定向（DSGN-M）；有人在场时查资料的步骤（DSGN-U）；写文件前检查忽略规则（DSGN-K） |
 | `QUIZ.md` | `skills/research/SKILL.md` 的小测验分支 | 无 |
-| `SOURCES.md` | 新写 | `coworker memory search` 和 `coworker memory query` 两条命令；公开网络的两种用法；公开查询不带内部信息；academic 只用于个人课题（DSGN-S） |
+| `SOURCES.md` | 新写 | 探索还是定向的判断表（DSGN-M）；`coworker memory search` 和 `coworker memory query` 两条命令；公开网络的两种用法；公开查询不带内部信息；academic 只用于个人课题（DSGN-S） |
 
 每份方法文件都写明无人在场时怎么办（DSGN-O）。
 
@@ -183,3 +183,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 2026-12-12 | 初版：IMPL-A 到 IMPL-G，把 research 做成唯一的调研入口（ARD-O 到 ARD-T） |
 | 2026-12-12 | spec-review 后：把必须改的位置抄进各任务；加 IMPL-H；IMPL-G 写明安装脚本会删什么、从哪里部署；改正关于检查脚本的一句（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
+| 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |

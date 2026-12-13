@@ -100,7 +100,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 每条说法都带出处：URL、`文件:行号` 或 commit 哈希；查不到的标 `UNKNOWN`，并写明试过什么。
 文件写在调用方指定的位置，wayfinder 指定的是地图所属 feature 的 `raw/research/`（wayfinder 的 ARD-M）；没指定就写到所属 feature 或子 feature 的 `raw/research/<name>.md`，不在工作目录另建 research 目录（PRD-T、ARD-N）。
 找不到所属 feature 时写到 `docs/state/research/<name>.md`，并在交回时说明（ARD-T）。
-写之前先用 `git check-ignore` 确认路径被 git 忽略；没被忽略时，先把它加进 `.git/info/exclude`，并在交回时说明（ARD-W）。
+写之前先用 `git check-ignore` 确认路径被 git 忽略；没被忽略时，先把它加进 `git rev-parse --git-path info/exclude` 打印出的那个文件（在 git worktree 里 `.git` 是一个文件，不能直接写 `.git/info/exclude`），再查一遍，并在交回时说明（ARD-W）。
 最后交回文件路径和一句话答案。
 
 **DSGN-L 小测验（Branch D）。** 生成一份 HTML 报告，内容照 find-my-unknown 的原文（PRD-N、ARD-M）。
@@ -111,7 +111,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 **DSGN-M 两种调研（PRD-P）。** 查资料前先判断属于哪一种。
 自己这边没有相关材料时，是探索型：去公开网络广泛搜，先把范围摸清。
 自己这边有相关材料时，是定向型：先读仓库里的文档和代码、以前的会话和报告，再只查具体的小问题。
-各方法查资料前都先做这个判断；用户明说要广泛搜时以用户为准（ARD-R）。
+判断之前先看一眼仓库、搜一次以前的会话，才知道有没有材料。判断的表写在 `SOURCES.md`，各方法查资料前都先做这个判断；用户明说要广泛搜时以用户为准（ARD-R）。
 
 **DSGN-N 查资料的三条规则（PRD-R、PRD-S）。** 第一，先查后问：先自己把问题的范围缩小。
 第二，只有关键的是或否，或会明显影响后面决策的地方，才停下来问；无人在场时改为交回阻塞项（DSGN-K）。
@@ -141,6 +141,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 它不做分流和找先例，但接受“待验证的假设”作为输入。报告按 `report` 文档类型的八节来写（spec-driven-development 下 document-standard 的 DSGN-O）。
 报告存到所属 feature 的 `report/` 目录，一件事一个文件，默认只留本地。SDD 的 IMPL-AO 做完之前，标准的检查还不认得这个目录，先存到 `raw/research/`（PRD-T）。
 写报告之前和 DSGN-K 一样，先检查目标目录是否被 git 忽略，因为报告里有线上的 ID 和日志。找不到所属 feature 时存到 `docs/state/research/` 并说明（PRD-T）。
+线上的问题不改代码、不提交，本地也不改。用户要求提 issue 时，issue 里不带线上的 ID、日志和客户数据，除非用户说要带（agent 定，ARD-W）。
 
 **DSGN-R 访谈（ARD-Q）。** `INTERVIEW.md` 合并了三处内容：本 skill 的发现未知分支（DSGN-B 到 DSGN-F）、grilling 和 grill-with-docs。
 规则是：事实自己查，决定才问用户；一次一题，每题带推荐答案。
@@ -243,3 +244,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-12 | 加 DSGN-O 到 DSGN-T：入口、方法文件、查 bug、访谈、来源、比较方案；改 DSGN-A、DSGN-J、DSGN-K、DSGN-M；QUES-I 到 QUES-M 已解决，加 QUES-N、QUES-O（ARD-O 到 ARD-T） |
 | 2026-12-12 | spec-review 后：改 DSGN-A、DSGN-K、DSGN-O 到 DSGN-T，加 DSGN-U；补用户故事、风险、Reversibility；QUES-H、QUES-N、QUES-O 更新（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：DSGN-A、DSGN-I、DSGN-N、Risks 去掉“无人在场直接进 Branch C”；DSGN-Q 改模式划分、报告加忽略检查和兜底路径；QUES-D 关闭，QUES-N 改写 |
+| 2026-12-12 | IMPL-A 的审查后：DSGN-K 改正忽略文件的路径；DSGN-Q 补线上不改代码、issue 不带线上数据；DSGN-M 写明判断表在 `SOURCES.md` |

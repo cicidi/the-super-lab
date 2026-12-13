@@ -42,7 +42,7 @@
 <li>改 <code>docs/</code> 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。</li>
 <li>删除或修改本仓库以外的东西之前先问用户。这包括 <code>~/.claude/skills/</code> 下已安装的目录、<code>~/.claude/settings.json</code> 里的配置，也包括重跑安装脚本，因为它会删东西（见 <a class="id-ref" href="#IMPL-G">IMPL-G</a>）。</li>
 <li><a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 只检查 <code>SKILL.md</code>。方法文件里的旧名字它查不到，要靠 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 的 grep 来查。</li>
-<li>用户工作电脑上的查 bug skill 和报告样例还没有拿到。拿到以后再补 <code>DEBUG.md</code>，不挡住本计划。</li>
+<li>用户工作电脑上的查 bug skill 和报告样例还没有拿到。拿到以后再补 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>，不挡住本计划。</li>
 </ul>
 <h3 id="IMPL-A"><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 写六份方法文件</h3>
 <p><strong>目标：</strong> 在 <code>skills/research/</code> 顶层新建六份文件。</p>
@@ -52,38 +52,38 @@
 <th>要写进去的新规则</th>
 </tr></thead><tbody>
 <tr>
-<td><code>INTERVIEW.md</code></td>
+<td><a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a></td>
 <td><a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> 的发现未知分支；<a href="../../../../../../../skills/grilling/SKILL.md"><code>skills/grilling/SKILL.md</code></a>；<a href="../../../../../../../skills/grill-with-docs/SKILL.md"><code>skills/grill-with-docs/SKILL.md</code></a></td>
 <td>问多深分两档（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-R">DSGN-R</a>）；可选的领域建模步骤；第一行的出处注释、版权行和许可声明</td>
 </tr>
 <tr>
-<td><code>COMPARE.md</code></td>
+<td><a href="../../../../../../../skills/research/COMPARE.md"><code>COMPARE.md</code></a></td>
 <td><a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> 的写设计文档分支</td>
 <td>先轻后重：默认做到给出推荐和取舍为止（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-T">DSGN-T</a>）</td>
 </tr>
 <tr>
-<td><code>DEBUG.md</code></td>
+<td><a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a></td>
 <td><a href="../../../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a> 第 58 到 169 行的 Hunt 分支，和第 257 到 262 行、第 272 行的质量门</td>
 <td><a class="id-ref" href="../design/find-unknowns-design.html#DSGN-Q">DSGN-Q</a> 的规则；报告的八个章节；报告存在哪里，写之前检查忽略规则，找不到 feature 时的兜底位置；停止标准怎么估</td>
 </tr>
 <tr>
-<td><code>LOOKUP.md</code></td>
+<td><a href="../../../../../../../skills/research/LOOKUP.md"><code>LOOKUP.md</code></a></td>
 <td><a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> 的无人值守调研分支</td>
 <td>先判断是探索还是定向（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-M">DSGN-M</a>）；有人在场时查资料的步骤（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-U">DSGN-U</a>）；写文件前检查忽略规则（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-K">DSGN-K</a>）</td>
 </tr>
 <tr>
-<td><code>QUIZ.md</code></td>
+<td><a href="../../../../../../../skills/research/QUIZ.md"><code>QUIZ.md</code></a></td>
 <td><a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> 的小测验分支</td>
 <td>无</td>
 </tr>
 <tr>
-<td><code>SOURCES.md</code></td>
+<td><a href="../../../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a></td>
 <td>新写</td>
-<td><code>coworker memory search</code> 和 <code>coworker memory query</code> 两条命令；公开网络的两种用法；公开查询不带内部信息；academic 只用于个人课题（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-S">DSGN-S</a>）</td>
+<td>探索还是定向的判断表（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-M">DSGN-M</a>）；<code>coworker memory search</code> 和 <code>coworker memory query</code> 两条命令；公开网络的两种用法；公开查询不带内部信息；academic 只用于个人课题（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-S">DSGN-S</a>）</td>
 </tr>
 </tbody></table></div>
 <p>每份方法文件都写明无人在场时怎么办（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。</p>
-<p><code>DEBUG.md</code> 里原来指回 bug skill 的三处这样改：</p>
+<p><a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 里原来指回 bug skill 的三处这样改：</p>
 <ul>
 <li>结尾“建议运行 heal 分支”改为：规律可以推广时，建议用户运行 <code>/bug</code> 的 Heal。</li>
 <li>“把报告交给 Report 提 issue”改为：报告保存成文件；用户要求提 issue 时，才用 <code>/bug</code> 的 Report（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AB">PRD-AB</a>）。</li>
@@ -132,7 +132,7 @@
 <li>skill 正文：<a href="../../../../../../../skills/implement/SKILL.md"><code>skills/implement/SKILL.md</code></a> 第 19 行、<a href="../../../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 第 25 行、<a href="../../../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a> 第 90 行。</li>
 <li><code>skills/spec-pipeline/</code> 下四份文件：<a href="../../../../../../../skills/spec-pipeline/PIPE-OPERATIONS.md"><code>PIPE-OPERATIONS.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/SEQUENCE.md"><code>SEQUENCE.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>INTEGRATIONS.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/EXTERNAL-SDD-MAP.md"><code>EXTERNAL-SDD-MAP.md</code></a>。</li>
 <li>评测工具：<a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 第 94 到 95 行按名字读 <code>skills/&lt;name&gt;/SKILL.md</code>，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。</li>
-<li>评测矩阵 <a href="../../../../../../../skills/spec-organize/tests/eval/TST-J-MATRIX.md"><code>skills/spec-organize/tests/eval/TST-J-MATRIX.md</code></a> 第 9、10 行：改成注入 <code>skills/research/INTERVIEW.md</code>。<a href="../../../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a> 第 246 行的说明文字跟着改。</li>
+<li>评测矩阵 <a href="../../../../../../../skills/spec-organize/tests/eval/TST-J-MATRIX.md"><code>skills/spec-organize/tests/eval/TST-J-MATRIX.md</code></a> 第 9、10 行：改成注入 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。<a href="../../../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a> 第 246 行的说明文字跟着改。</li>
 <li>定义这个矩阵的规格：spec-driven-development 的 test-plan 第 136 行、design 第 339 行、pipeline design 第 91 和 116 行。</li>
 </ul>
 <p>评测改成读方法文件，是 spec-review 提出后 agent 定的做法，用户没有逐条确认。</p>
@@ -161,7 +161,7 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-O">TST-O</a> 和 <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-W">TST-W</a> 通过。</p>
 <h3 id="IMPL-H"><a class="id-ref" href="#IMPL-H">IMPL-H</a> — DEBUG.md 的报告改用 report 目录</h3>
-<p><strong>目标：</strong> spec-driven-development 的 IMPL-AO 做完以前，<code>DEBUG.md</code> 把报告存到所属 feature 的 <code>raw/research/</code>。IMPL-AO 做完以后，改成存到 <code>docs/features/&lt;f&gt;/report/</code>，文件名带日期和简称（document-standard 的 <a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。</p>
+<p><strong>目标：</strong> spec-driven-development 的 IMPL-AO 做完以前，<a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 把报告存到所属 feature 的 <code>raw/research/</code>。IMPL-AO 做完以后，改成存到 <code>docs/features/&lt;f&gt;/report/</code>，文件名带日期和简称（document-standard 的 <a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>；spec-driven-development 的 IMPL-AO。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-V">TST-V</a> 里关于保存位置的一条，按新路径通过。</p>
 <h3 id="execution-order">Execution order</h3>
@@ -200,13 +200,17 @@
 <td>2026-12-12</td>
 <td>复审后：改正 <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> 引错的行号；规则各归哪份文件写全；<a class="id-ref" href="#IMPL-F">IMPL-F</a> 加重跑 LLM 评审</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td><a class="id-ref" href="#IMPL-A">IMPL-A</a> 的审查后：判断表归到 <a href="../../../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a></td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/find-unknowns-design.html"><span class="label">Previous</span>research — 动手前找出未知</a><a class="next" href="../test-plan/find-unknowns-test-plan.html"><span class="label">Next</span>research — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 19</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 21</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

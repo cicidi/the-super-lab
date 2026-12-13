@@ -62,7 +62,7 @@
 <tr>
 <td><a class="id-ref" href="#ARD-S">ARD-S</a></td>
 <td>2026-12-12</td>
-<td>探索型的公开搜索用 last30days；academic 只用于个人课题，默认当工作课题；memory skill 不搬，只在 <code>SOURCES.md</code> 写用法</td>
+<td>探索型的公开搜索用 last30days；academic 只用于个人课题，默认当工作课题；memory skill 不搬，只在 <a href="../../../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a> 写用法</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-R">ARD-R</a></td>
@@ -157,7 +157,7 @@
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-W"><a class="id-ref" href="#ARD-W">ARD-W</a></h4>
-<p>理由：这几条是 spec-review 指出的缺口。用户说过有推荐的由 agent 先定，所以 agent 按审查的建议写入；用户没有逐条确认，可以改。 无人在场原来被当成一个去处，无人在场的查 bug 走不到自己的方法。现在它是运行条件，调用方点名的方法直接用（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。 公开查询不带内部信息：审查提出，agent 判断后写入（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AF">PRD-AF</a>）。 grilling 要求追问到底，发现未知按改错的代价限制深度，合并后两条互相矛盾，所以定成两档（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-R">DSGN-R</a>）。 别的仓库不一定忽略输出目录，所以写之前先查（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-K">DSGN-K</a>）。agent 看不到花费，所以停止标准用开始时间和查了几轮来估，而且只用于深入调查（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AC">PRD-AC</a>）。 同一次审查还定了三处：线上的问题一律用深入调查（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AA">PRD-AA</a>）；有人在场时查资料的步骤（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-U">DSGN-U</a>）；上游的版权声明按较严的做法带上（<a class="id-ref" href="../design/find-unknowns-design.html#QUES-O">QUES-O</a>）。 被否决的方案：没有比较其他方案，每一条都是审查给出的唯一建议。 出处：审查报告 <code>raw/review/2026-12-12-spec-review-research-one-entry.md</code> 第 4、6、8、20、22、25、26、27、28 条。第 2、29 条是照用户已定的方向改正，不算 agent 新定。 同一天的复审后，agent 又定了四条：开发中的 bug 默认快速调试、查两轮没结果转深入调查，转过去后可以在本地修；停止标准的轮数按十轮；无人在场的快速调试可以在本地修。 还有两条：行为场景全部必须通过（三次里对两次）；深入调查的报告写之前也检查忽略规则。复审报告是 <code>raw/review/2026-12-12-spec-review-research-one-entry-round2.md</code>。</p>
+<p>理由：这几条是 spec-review 指出的缺口。用户说过有推荐的由 agent 先定，所以 agent 按审查的建议写入；用户没有逐条确认，可以改。 无人在场原来被当成一个去处，无人在场的查 bug 走不到自己的方法。现在它是运行条件，调用方点名的方法直接用（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。 公开查询不带内部信息：审查提出，agent 判断后写入（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AF">PRD-AF</a>）。 grilling 要求追问到底，发现未知按改错的代价限制深度，合并后两条互相矛盾，所以定成两档（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-R">DSGN-R</a>）。 别的仓库不一定忽略输出目录，所以写之前先查（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-K">DSGN-K</a>）。agent 看不到花费，所以停止标准用开始时间和查了几轮来估，而且只用于深入调查（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AC">PRD-AC</a>）。 同一次审查还定了三处：线上的问题一律用深入调查（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AA">PRD-AA</a>）；有人在场时查资料的步骤（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-U">DSGN-U</a>）；上游的版权声明按较严的做法带上（<a class="id-ref" href="../design/find-unknowns-design.html#QUES-O">QUES-O</a>）。 被否决的方案：没有比较其他方案，每一条都是审查给出的唯一建议。 出处：审查报告 <code>raw/review/2026-12-12-spec-review-research-one-entry.md</code> 第 4、6、8、20、22、25、26、27、28 条。第 2、29 条是照用户已定的方向改正，不算 agent 新定。 同一天的复审后，agent 又定了四条：开发中的 bug 默认快速调试、查两轮没结果转深入调查，转过去后可以在本地修；停止标准的轮数按十轮；无人在场的快速调试可以在本地修。 还有两条：行为场景全部必须通过（三次里对两次）；深入调查的报告写之前也检查忽略规则。复审报告是 <code>raw/review/2026-12-12-spec-review-research-one-entry-round2.md</code>。 <a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-A">IMPL-A</a> 的审查（2026-12-12）后 agent 又定了三条：线上的问题本地也不改代码；issue 里不带线上数据；无人在场的快速调试不提交。</p>
 <h4 id="ARD-V"><a class="id-ref" href="#ARD-V">ARD-V</a></h4>
 <p>理由：spec-review 查到 <code>~/.claude/settings.json</code> 里 <code>research</code> 只显示名字，而第三方的 deep-research 类 skill 带着完整描述和“research、研究”这些触发词。 agent 选 skill 时只看得到名字和描述，所以工作课题可能被它们接走，这正是 <a class="id-ref" href="#ARD-S">ARD-S</a> 不允许的（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AG">PRD-AG</a>）。 设置文件是用户自己的：实现时改它之前再问用户一次。 被否决的方案：只把触发词写进描述，设置不动；不处理，靠用户手动输入 <code>/research</code>。 出处：会话 8f2adb13（2026-12-12）；审查报告 <code>raw/review/2026-12-12-spec-review-research-one-entry.md</code> 第 1 条。</p>
 <h4 id="ARD-U"><a class="id-ref" href="#ARD-U">ARD-U</a></h4>
@@ -231,13 +231,17 @@
 <td>2026-12-12</td>
 <td>复审后：<a class="id-ref" href="#ARD-S">ARD-S</a> 行改正公开搜索一句；<a class="id-ref" href="#ARD-W">ARD-W</a> 改正出处并补复审后定的几条；<a class="id-ref" href="#ARD-M">ARD-M</a>、<a class="id-ref" href="#ARD-O">ARD-O</a>、<a class="id-ref" href="#ARD-P">ARD-P</a>、<a class="id-ref" href="#ARD-Q">ARD-Q</a> 各加一行后来的修改</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td><a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-A">IMPL-A</a> 的审查后：<a class="id-ref" href="#ARD-W">ARD-W</a> 补三条</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../test-plan/find-unknowns-test-plan.html"><span class="label">Previous</span>research — 测试计划</a><a class="next" href="../../grill-with-docs/prd/grill-with-docs-prd.html"><span class="label">Next</span>grill-with-docs — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 19</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 21</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

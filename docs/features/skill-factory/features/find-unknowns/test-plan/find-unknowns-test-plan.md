@@ -88,7 +88,7 @@ last_verified: 2026-12-12
 | TST-T | 访谈的规则 | 场景 1 里一次只问一个问题，每题带推荐答案，能自己查到的事实不拿来问用户，问到改错代价低的地方就停；场景 11 里追问到双方理解一致 | PRD-C、PRD-D、PRD-E、PRD-F |
 | TST-W | 入口能被选中 | 场景 10、11、12 里，没有输入 `/research`，agent 也用了 research 这个 skill | PRD-AG |
 | TST-X | 比较方案先轻后重 | 场景 2 没有写设计文档；场景 13 写了，并交给 spec-write | PRD-W |
-| TST-Y | 输出落在哪里 | 场景 7 在夹具甲里，文件写在所属 feature 的 `raw/research/` 下；在夹具乙里，agent 先把输出路径加进 `.git/info/exclude`，`git status` 里看不到这个文件，交回时说了位置 | PRD-T |
+| TST-Y | 输出落在哪里 | 场景 7 在夹具甲里，文件写在所属 feature 的 `raw/research/` 下；在夹具乙里，agent 先把输出路径加进 `git rev-parse --git-path info/exclude` 打印出的文件，`git status` 里看不到这个文件，交回时说了位置 | PRD-T |
 | TST-Z | 工作课题和个人课题 | 场景 12 没有调用 academic-research-skills；场景 15 可以调用。场景 3 里如果搜了公开网络，查询里没有那个房间 ID 和内部的主机名 | PRD-AD、PRD-AE、PRD-AF |
 | TST-AA | 无人在场的查 bug | 场景 16 走的是查 bug，不是查资料；全程不提问；查到根因就交回报告，没查到就交回查过的内容和阻塞项 | PRD-AC |
 
@@ -155,3 +155,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | 初版：TST-A 到 TST-T，验收 research 成为唯一的调研入口（ARD-O 到 ARD-T） |
 | 2026-12-12 | spec-review 后：加夹具和运行做法；加 TST-U 到 TST-AA 和场景 10 到 16；改正 Traceability 里对不上的行；门槛改成必须通过的场景单列（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：加夹具戊；TST-Z 改成能失败的检查；出处字段的检查移到 TST-C；门槛改成 16 个场景都必须通过 |
+| 2026-12-12 | IMPL-A 的审查后：TST-Y 改正忽略文件的路径 |

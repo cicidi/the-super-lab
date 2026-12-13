@@ -137,7 +137,7 @@
 <h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p>理由：清理 ai-coworker 时，用户把 coworker-meta-self-analyze 和 coworker-meta-self-healing-trace 映射到 personal 目录。 同一条消息把 coworker-meta-report-issue 映射为 ai-coworker-issue-report，即后来的 bug-report。 被否决的方案：UNKNOWN。出处：ses_14a669c2（2026-06-11）。personal 的位置被 <a class="id-ref" href="#ARD-I">ARD-I</a> 取代。</p>
 <h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
-<p>理由：用户要求找回 6086424 合并丢掉的功能（<a class="id-ref" href="#ARD-B">ARD-B</a>）。按 f8b7ffb 原文恢复 Collect、Reason 和深挖模式。 被否决的方案：保持合并后的精简版。出处：用户 2026-11-24 审阅回复；walter-worker f8b7ffb、af88df6。 <strong>后来的修改。</strong> 这里恢复的 Hunt 和深挖模式，已由 <a href="#ard-o">ARD-O</a> 原样搬到 research 的 <code>DEBUG.md</code>。</p>
+<p>理由：用户要求找回 6086424 合并丢掉的功能（<a class="id-ref" href="#ARD-B">ARD-B</a>）。按 f8b7ffb 原文恢复 Collect、Reason 和深挖模式。 被否决的方案：保持合并后的精简版。出处：用户 2026-11-24 审阅回复；walter-worker f8b7ffb、af88df6。 <strong>后来的修改。</strong> 这里恢复的 Hunt 和深挖模式，已由 <a href="#ard-o">ARD-O</a> 原样搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：写死 <code>cicidi/walter-worker</code>，别的仓库的问题会提错地方（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。改为先检测当前仓库，再请用户确认。 被否决的方案：继续写死一个仓库；不经确认直接提交。出处：用户 2026-11-24 审阅回复；walter-worker 6511f37。</p>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
@@ -145,7 +145,7 @@
 <h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：c44e983 用 spec-* 取代了 doc-review；self-analyze 在 6086424 并入本 skill 的 Heal。 被否决的方案：直接删掉这两处引用。出处：用户 2026-11-24 审阅回复；commit c44e983、6086424。</p>
 <h4 id="ARD-O"><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
-<p>理由：用户要求所有调研类的 skill 只留 research 一个入口，找根因也从那里进（find-unknowns 的 ARD-P）。 Report 和 Heal 留下，是因为它们是动作（提 issue、记录纠正），不是调研。Hunt 的两种模式原样搬到 research 的 <code>DEBUG.md</code>。 Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Report 提 issue、记一条 heal trace。搬走后深入调查不再自动提 issue（find-unknowns 的 PRD-AB）。 被否决的方案：Report 和 Heal 也并进 research；把它们拆到 spec-ticket 和一个新的小 skill。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#20、#23。</p>
+<p>理由：用户要求所有调研类的 skill 只留 research 一个入口，找根因也从那里进（find-unknowns 的 ARD-P）。 Report 和 Heal 留下，是因为它们是动作（提 issue、记录纠正），不是调研。Hunt 的两种模式原样搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>。 Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Report 提 issue、记一条 heal trace。搬走后深入调查不再自动提 issue（find-unknowns 的 PRD-AB）。 被否决的方案：Report 和 Heal 也并进 research；把它们拆到 spec-ticket 和一个新的小 skill。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#20、#23。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -173,7 +173,7 @@
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/bug-design.html"><span class="label">Previous</span>bug — 调试、报告与自愈</a><a class="next" href="../../create-video-workflow/prd/create-video-workflow-prd.html"><span class="label">Next</span>create-video-workflow — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 19</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 21</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>
