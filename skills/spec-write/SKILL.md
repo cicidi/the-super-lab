@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.34"
-  spec_built_at: "2026-12-12"
-  spec_git_sha: "7d6b846"
+  spec_bundle_version: "1.0.35"
+  spec_built_at: "2026-12-13"
+  spec_git_sha: "f03c741"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.34` · built 2026-12-12 · git `7d6b846`
+> **SDD spec bundle** `1.0.35` · built 2026-12-13 · git `f03c741`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -98,7 +98,12 @@ Before continuing a research feature, read the monitoring-plan Schedule and veri
 
 Review reports (devil's advocate, content review) stay in `raw/review/`. Write what the human accepted into the judgment's counter-evidence and limits without a date prefix; the Change Log carries the date. Proposals still waiting get one Open Questions row in the synthesis.
 
-Gathering sources and challenging conclusions is not this skill's job. When the `academic-research-skills` plugin is installed, use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions, then write the results into the documents above. Without it, do that work by other means and say in the synthesis Method what was used.
+Gathering sources and challenging conclusions is not this skill's job. Which tool does it depends on the topic (ARD-CV):
+
+- **Personal topic**, and the `academic-research-skills` plugin is installed: use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions.
+- **Work topic**: never use that plugin. Collect sources with the `research` skill (official documents for stable facts, a public search for exploratory questions) and challenge the conclusions by other means.
+
+A topic is a work topic unless the user says it is personal, or the project's `CLAUDE.local.md` states in so many words that the project is a personal one (`skills/research/SOURCES.md`). Do not ask which it is. In every case write the results into the documents above and say in the synthesis Method what was used.
 
 ### Section headings (MUST)
 

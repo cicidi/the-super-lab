@@ -286,7 +286,7 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。</p>
 <p class="impl-verify"><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
 <h3 id="IMPL-AP"><a class="id-ref" href="#IMPL-AP">IMPL-AP</a> — spec-write 里 academic 那一句</h3>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a> 改 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。现状：未开始。</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a> 改 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
 <h3 id="execution-order">Execution order</h3>
@@ -471,13 +471,17 @@
 <td>2026-12-12</td>
 <td>复审后：<a class="id-ref" href="#IMPL-AO">IMPL-AO</a> 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td><a class="id-ref" href="#IMPL-AP">IMPL-AP</a> 已完成：spec-write 的那一段按个人课题和工作课题分开写</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 30</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 31</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

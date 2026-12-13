@@ -414,7 +414,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AP — spec-write 里 academic 那一句
 
-**目标：** 按 ARD-CV 改 `skills/spec-write/SKILL.md` 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。现状：未开始。
+**目标：** 按 ARD-CV 改 `skills/spec-write/SKILL.md` 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -482,3 +482,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | 新增 IMPL-AO（`report` 文档类型）和 IMPL-AP（spec-write 里 academic 那一句），都未开始（ARD-CU、ARD-CV） |
 | 2026-12-12 | spec-review 后：IMPL-AO 补全要改的文件，改写 Verify |
 | 2026-12-12 | 复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid |
+| 2026-12-13 | IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写 |

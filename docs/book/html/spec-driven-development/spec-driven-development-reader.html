@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 15387d3 · build 30 -->
+<!-- SDD reader · source .md · git f03c741 · build 31 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1859,7 +1859,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。</p>
 <p><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
 <h3 id="IMPL-AP">IMPL-AP — spec-write 里 academic 那一句</h3>
-<p><strong>目标：</strong> 按 ARD-CV 改 <code>skills/spec-write/SKILL.md</code> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。现状：未开始。</p>
+<p><strong>目标：</strong> 按 ARD-CV 改 <code>skills/spec-write/SKILL.md</code> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>skills/spec-write/SKILL.md</code> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
 <h3 id="execution-order">Execution order</h3>
@@ -2043,6 +2043,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-12</td>
 <td>复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写</td>
 </tr>
 </tbody></table>
 </div>
@@ -5998,7 +6002,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
-  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 30</p>
+  <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth · build 31</p>
 </div>
 <script>
 document.querySelectorAll('.tabs button').forEach(btn=>{
