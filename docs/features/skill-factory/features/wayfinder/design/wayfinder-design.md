@@ -4,12 +4,13 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # wayfinder — 规划大任务的决策地图
 
 本篇说明 `wayfinder` 这个 skill 现在怎么工作。
+2026-12-12 的 ARD-M 改了两个接口和调研结果的位置；`skills/wayfinder/SKILL.md` 要等 find-unknowns 的 IMPL-D 做完才跟上。
 源文件：`skills/wayfinder/SKILL.md`（commit 43cb1ef 定稿，93d4a4a 移到现在的位置）。
 
 ## Problem Statement
@@ -51,21 +52,22 @@ claim（占用）：开工前先把 brief 指派给自己，指派就是占用�
 **DSGN-D 四类 brief。** HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（PRD-B）。
 HITL 的 brief 里，agent 不能替人回答自己提的问题。
 research（AFK）由 research 子 agent 查资料；prototype（HITL）做一个粗糙的原型给人看；
-grilling（HITL）一次问一个问题地追问，是默认类型。
+grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（ARD-M）。
 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。
 
 **DSGN-E 迷雾和范围外。** 能把问题说精确，就建 brief，哪怕它暂时被阻塞；说不精确，就写进 Not yet specified（PRD-C）。
 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。
 
-**DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 grilling 加 domain-modeling（grill-with-docs 只能手动调用，见 grill-with-docs 的 ARD-H），investigate 用 research（PRD-E）。
+**DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
 prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
 SKILL.md 说选择会被记下，但没写记在哪里，见 QUES-C。
 
-**DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 grilling 和 domain-modeling 定下终点（PRD-D）。
+**DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。
 然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。
-最后为每个 research brief 并行启动子 agent，结果放在临时的 `research/<name>` 分支。到此停止，不亲手解决任何 brief。
+最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 `raw/research/`（ARD-M）；原来是放在临时的 `research/<name>` 分支。
+本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
 
 **DSGN-H 走地图（第二种调用）。** 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（PRD-J）。
 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。
@@ -137,7 +139,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | QUES-A | 定终点（讨论 PRD）要不要做成地图上的第一个 brief（PRD-D）？ | 用户 17:27 说"3 yes"，SKILL.md 仍写成一个步骤 | cicidi | no |
 | QUES-B | 默认 tracker 是 GitHub Issues、本地 `.scratch/` 还是 Jira？ | 已定：读 `tracker:` 一行，SDD 用私有仓库 `cicidi/agent-job-tracker`，读写交给 spec-ticket（spec-driven-development 的 ARD-CT） | cicidi | no |
 | QUES-C | 安装时的四个接口选择记在哪里（PRD-E）？ | SKILL.md 说"会记下"，仓库里没有对应配置文件 | cicidi | no |
-| QUES-D | /grilling 和 doc-review 现在分别指哪个 skill？ | /grilling 指 `skills/grilling/`（2026-11-24 补导，grill-with-docs 的 ARD-G）；688cace 已把 doc-review 改成 spec-review | cicidi | no |
+| QUES-D | /grilling 和 doc-review 现在分别指哪个 skill？ | 2026-12-12 起 /grilling 并入 research 的访谈方法（ARD-M）；此前指 `skills/grilling/`（grill-with-docs 的 ARD-G）；688cace 已把 doc-review 改成 spec-review | cicidi | no |
 | QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；每个 feature 一张母工单由 spec-ticket 建（ARD-L） | cicidi | no |
 | QUES-F | 完整生命周期示例要不要放进 SKILL.md（PRD-I）？ | 只在已删除的导入规格第 8 节 | cicidi | no |
 
@@ -156,3 +158,5 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-11-24 | 流水线、DSGN-K、DSGN-L、范围外改指 spec-ingest / spec-ticket；QUES-E 已定（ARD-L） |
 | 2026-11-24 | DSGN-F：interview 默认改为 grilling 加 domain-modeling（grill-with-docs 的 ARD-H） |
 | 2026-12-07 | QUES-B 已定；SDD 的地图放私有 tracker，有要定的事才建，claim 改用标签和评论（spec-driven-development 的 ARD-CT） |
+| 2026-12-12 | DSGN-D、DSGN-F、DSGN-G、QUES-D：interview 改用 research 的访谈方法，investigate 接口改名 lookup，调研结果写到 feature 的 `raw/research/`（ARD-M） |
+| 2026-12-12 | spec-review 后：开头注明 SKILL.md 何时跟上；DSGN-G 加一句，调研结论必须写进 brief 的解决评论 |

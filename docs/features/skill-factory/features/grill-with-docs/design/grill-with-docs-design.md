@@ -4,12 +4,13 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # grill-with-docs — 带文档的拷问式访谈
 
 本篇说明 `grill-with-docs` 这个 skill 现在怎么工作。
+2026-12-12 起本 skill 并入 research 的访谈方法（ARD-I）。合并实现之后 skill 目录会删除，本篇只作历史。
 源文件：`skills/grill-with-docs/SKILL.md`（commit 6835420 导入，93d4a4a 移到现在的位置）。
 
 ## Problem Statement
@@ -109,6 +110,7 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 | QUES-B | 要不要按上游更新正文，并加 `disable-model-invocation: true`？ | 已加 disable-model-invocation（ARD-H）；正文未同步 | cicidi | no |
 | QUES-C | 要不要把 docs/book/imported-skills.md 的导入日期改成 2026-08-02？ | 该文写 2026-07-25，git 是 2026-08-02 | cicidi | no |
 | QUES-D | 安装时真的会问用户替换 interview 接口吗？ | wayfinder 接口表写"(ask on install)"，实现未核实 | cicidi | no |
+| QUES-E | skill 并入 research 以后，本子 feature 的三份文档是留作历史，还是连目录一起删掉（ARD-I）？ | 未定，先留着 | cicidi | no |
 
 ## Reversibility
 
@@ -123,3 +125,4 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 | 2026-11-24 | `/grilling` 已补导（ARD-G）：改写 DSGN-C，QUES-A 有答案 |
 | 2026-11-24 | DSGN-G：to-spec 已移除，调用方改为 spec-ingest |
 | 2026-11-24 | DSGN-I、QUES-B：已加 disable-model-invocation（ARD-H） |
+| 2026-12-12 | 开头注明并入 research（ARD-I）；加 QUES-E |

@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # bug — 调试、报告与自愈
@@ -20,6 +20,7 @@ agent debug 时容易凭猜测改代码，修了症状却没修根因（PRD-B）
 ## Solution
 
 一个 skill，三条分支（PRD-A）：Hunt 找根因并修好，Report 提 GitHub issue，Heal 记下纠正并生成规则。
+2026-12-12 起 Hunt 搬到 research（PRD-K、ARD-O）。合并实现之后本 skill 剩 Report 和 Heal 两条分支；下面讲 Hunt 的条款在那之前仍描述现状。
 
 ## User Stories
 
@@ -81,6 +82,10 @@ NICE 只提醒：查过 git log、附上建议修法、提醒积累后跑分析�
 
 **DSGN-J 存放位置。** skill 在本仓库的 `skills/bug/SKILL.md`，不在 personal-skills（PRD-J）。
 
+**DSGN-K Hunt 搬到 research。** DSGN-B 到 DSGN-E，以及 DSGN-I 里 Hunt 的质量门，搬到 research 的 `DEBUG.md`（PRD-K、ARD-O）。
+合并实现之前，这几条仍然描述现在的 `skills/bug/SKILL.md`；实现时把它们改成指向 find-unknowns 的 DSGN-Q。
+DSGN-E 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（find-unknowns 的 PRD-AB）。
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/bug/` 下只有 SKILL.md 一个文件。
@@ -140,3 +145,5 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-11-24 | 初版：按 SKILL.md 写出 bug 的 design，引用 PRD-A 到 PRD-J |
 | 2026-11-24 | 按 ARD-K 到 ARD-N 改写 DSGN-B、C、E、F、G、I；QUES-A 到 QUES-C 已答，QUES-D 部分答 |
 | 2026-11-24 | QUES-D 已答：不注册 hook |
+| 2026-12-12 | 加 DSGN-K：Hunt 搬到 research（ARD-O） |
+| 2026-12-12 | spec-review 后：Solution 和 DSGN-K 注明 Hunt 的条款何时失效，以及提 issue 一步不跟着搬 |

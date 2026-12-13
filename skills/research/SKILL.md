@@ -20,7 +20,6 @@ metadata:
     - surface unknowns
     - find my unknowns
     - prototype
-    - investigate
     - quiz me
     - 考考我
 ---
@@ -29,8 +28,9 @@ metadata:
 
 Four-branch skill for the front end of development. Discover unknowns surfaces
 blind spots before coding. Design spec takes an idea through structured
-brainstorming to a written spec ready for implementation. Investigate (AFK)
-answers a research question with no user present (wayfinder research briefs).
+brainstorming to a written spec ready for implementation. Unattended research
+(AFK) answers a research question with no user present (wayfinder research
+briefs).
 Quiz checks that the user understands a change or topic.
 
 ## When to Use
@@ -46,6 +46,9 @@ Quiz checks that the user understands a change or topic.
 - Requirements are fully specified with no ambiguity
 - The user explicitly says they have already planned thoroughly
 - Already in implementation — use /bug hunt instead
+- Finding the root cause of a bug from logs, data and code — that is bug
+  investigation, a separate skill; this skill does not use the word
+  "investigate" for any of its branches
 
 ## Process
 
@@ -53,7 +56,7 @@ Quiz checks that the user understands a change or topic.
 
 **Unattended first.** If you run as a subagent, were handed a wayfinder
 research brief, or the session is non-interactive, do NOT ask anything —
-go straight to **Branch C: Investigate (AFK)**.
+go straight to **Branch C: Unattended research (AFK)**.
 
 **Quiz request.** If the user asks to be quizzed ("quiz me", "考考我"), go
 straight to **Branch D: Quiz**.
@@ -65,6 +68,29 @@ Otherwise ask the user ONE question:
 >   know. Interview me to surface blind spots before coding.
 > - **Design spec** — I have an idea. Help me brainstorm, explore approaches,
 >   and write a concrete design document.
+
+### Step 0.5: Pick the research mode
+
+Before gathering facts in any branch (A1, B1, or Branch C step 2), decide
+which kind of research this is:
+
+| Mode | When | How |
+|------|------|-----|
+| **Exploratory** | The subject is new, the concepts are vague, and the feature has no design document yet | Cast a wide net: search the web and other broad sources to map the territory |
+| **Targeted** | The subject is already defined: the feature has a prd or design | Read the existing prd and design first, then look up only the specific small questions that remain |
+
+### Rules for gathering facts (all branches)
+
+1. **Search before asking.** Narrow the question yourself first.
+2. **Ask only when it matters.** Stop and ask only at a critical yes/no, or at
+   a point that strongly affects later decisions. Unattended, you cannot ask:
+   return the question as a blocker instead (Branch C step 3).
+3. **A guess only narrows the next search.** Use a guess or an assumption to
+   choose what to look up next, or to give the human a hint. Label it as an
+   assumption. Never write it as a conclusion.
+
+These rules cover fact-gathering. The interview questions in Branch A and
+Branch B, which are about the user's own decisions, still follow their branch.
 
 ---
 
@@ -157,28 +183,39 @@ Check for: placeholders (TBD/TODO), internal consistency, scope creep, ambiguity
 
 ### Phase B7: Transition
 
-After user approves the written spec, invoke `superpowers:writing-plans`
-to create the implementation plan.
+After user approves the written spec, hand over to the `spec-write` skill to
+write the implementation plan (`impl-plan`).
 
 ---
 
-## Branch C: Investigate (AFK)
+## Branch C: Unattended research (AFK)
 
 No human in the loop. Used when wayfinder fires `/research` as a subagent for
 a research brief, or any caller needs facts gathered unattended.
 
 1. **Read the question.** Take it from the brief or the caller's prompt. Never
    ask the user — if the question is unclear, state your reading of it at the
-   top of the output and proceed.
+   top of the output and proceed. The exception is a critical yes/no, or a
+   question that strongly affects later decisions: do not pick an answer.
+   Record it as a blocker (step 3) and finish everything that does not depend
+   on it.
 2. **Gather.** Read documentation, third-party APIs, and local sources (code,
    docs, git history, knowledge bases). Prefer primary sources.
 3. **Write one markdown file.** Sections: Question, Answer (short), Findings,
-   Unknowns. Every claim carries a citation: a URL, `path:line`, or a commit
-   hash. Anything you could not verify is marked `UNKNOWN` with what you tried.
-   Write it where the caller says (wayfinder: on the throwaway
-   `research/<name>` branch it names); if the caller names no place, write
-   `research/<name>.md` in the working directory.
-4. **Return the file path** as your final message, plus a one-line answer.
+   Unknowns, and — only when there is one — Blocked. Every claim carries a
+   citation: a URL, `path:line`, or a commit hash. Anything you could not
+   verify is marked `UNKNOWN` with what you tried. An assumption is labelled as
+   an assumption and never stated as a finding. Each Blocked entry gives the
+   question, why it decides the direction, and what you already tried.
+   Write the file where the caller says (wayfinder: on the throwaway
+   `research/<name>` branch it names). If the caller names no place, write
+   `docs/features/<feature>/raw/research/<name>.md` under the feature the
+   question belongs to (for a sub-feature:
+   `docs/features/<parent>/features/<sub>/raw/research/<name>.md`). Do not
+   create a separate `research/` folder in the working directory. If you cannot
+   tell which feature it belongs to, say so in your final message.
+4. **Return the file path** as your final message, plus a one-line answer and
+   any blocker, so the caller can put it to the human.
 
 ---
 

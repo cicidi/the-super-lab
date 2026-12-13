@@ -97,6 +97,10 @@
 <td>质量门槛：哪些是 <span class="lvl lvl--must">MUST</span>，哪些是 <span class="lvl lvl--nice">NICE</span></td>
 </tr>
 <tr>
+<td><a class="id-ref" href="#DSGN-O">DSGN-O</a></td>
+<td><code>report</code> 怎么写。<a class="id-ref" href="document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a> 在分篇「给人读的 HTML 页面」里</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a></td>
 <td>给人读的 reader HTML，见<a href="document-standard-design-spec-reader-html.html">分篇</a></td>
 </tr>
@@ -162,7 +166,7 @@
 <li>同级的另一个 sub-feature：<code>.../pipeline/design/pipeline-design.md</code></li>
 </ul>
 <p><strong>文件名规则（<span class="lvl lvl--must">MUST</span>）。</strong> 提交的文档必须放在对应类型的目录里，文件名以 <code>&lt;f&gt;-&lt;type&gt;</code> 开头。有两种例外：<code>raw/</code> 下的文件；被某篇文档引用的辅助文件，它放在 <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;来源名&gt;.md</code>，行数上限和它所在的类型相同。不允许单独建一个 <code>reference/</code> 类型；外部资料放在辅助文件里，或者放进 <code>raw/</code>。</p>
-<p>六种类型，每种放在哪、叫什么。研究类题目另有五种类型，见 <a href="../../research-standard/design/research-standard-design.html">research-standard design</a>：</p>
+<p>六种类型，每种放在哪、叫什么；第七种 <code>report</code> 是 2026-12-12 加的（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）。研究类题目另有五种类型，见 <a href="../../research-standard/design/research-standard-design.html">research-standard design</a>：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
 <th>写什么</th>
@@ -212,8 +216,15 @@
 <td><code>&lt;f&gt;-how-to.md</code></td>
 <td><code>&lt;f&gt;-how-to-&lt;场景&gt;.md</code></td>
 </tr>
+<tr>
+<td><code>report</code></td>
+<td>一件已经发生的事的起因、经过、结果</td>
+<td><code>docs/features/&lt;f&gt;/report/</code></td>
+<td><code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code></td>
+<td>没有入口文件，一件事一个文件</td>
+</tr>
 </tbody></table></div>
-<p>这六种都要提交到 git。六种都可以拆分篇；有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇（<span class="lvl lvl--must">MUST</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
+<p>前六种都要提交到 git，都可以拆分篇；<code>report</code> 见 <a class="id-ref" href="#DSGN-O">DSGN-O</a>。有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇（<span class="lvl lvl--must">MUST</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
 <p><strong>行数（<span class="lvl lvl--must">MUST</span>）。</strong> parent PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a> 规定，除 decision-history 外，任何文档不超过 1,000 行。各类型的具体数字：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
@@ -370,7 +381,7 @@
 <p><strong>frontmatter（<span class="lvl lvl--must">MUST</span>）。</strong> 每篇已提交的文档开头都有：</p>
 <pre><code>---
 feature: &lt;feature-name&gt;
-type: prd | design | impl-plan | test-plan | decision-history | how-to
+type: prd | design | impl-plan | test-plan | decision-history | how-to | report
 state: draft | final
 final_date: YYYY-MM-DD   # state 是 final 时必填
 ---</code></pre>
@@ -404,9 +415,13 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td><code>how-to</code></td>
 <td>Overview, Prerequisites, Steps, Verification</td>
 </tr>
+<tr>
+<td><code>report</code></td>
+<td>Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix</td>
+</tr>
 </tbody></table></div>
 <ul>
-<li>how-to 暂不做机械检查，其他五种按本表检查。</li>
+<li>how-to 暂不做机械检查，其他五种按本表检查。<code>report</code> 的检查等 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a> 做完才有。</li>
 <li>design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
 <li>某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。</li>
 </ul>
@@ -675,6 +690,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>问题清单里写的总数和各状态的数量，等于实际行数（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BB">ARD-BB</a>）。</li>
 <li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）。</li>
 </ul>
+<h4 id="DSGN-O"><a class="id-ref" href="#DSGN-O">DSGN-O</a> — report 怎么写</h4>
+<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。怎么做到见 <a class="id-ref" href="#QUES-G">QUES-G</a>。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 <a class="id-ref" href="#QUES-E">QUES-E</a>。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 的行数上限和检查脚本还没有定，见 <a class="id-ref" href="#QUES-F">QUES-F</a> 和 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="../../../test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 <span class="lvl lvl--must">MUST</span> 和禁止事项，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -757,7 +774,28 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td id="QUES-E"><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>图（Mermaid）在 reader 里怎么渲染，要不要统一</td>
-<td>未定</td>
+<td>用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，<code>report</code> 先照做。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-F"><a class="id-ref" href="#QUES-F">QUES-F</a></td>
+<td><code>report</code> 的建议行数和上限是多少（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
+<td>UNKNOWN，用户没有说</td>
+<td>人决定</td>
+<td>是，只挡 parent 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a></td>
+</tr>
+<tr>
+<td id="QUES-G"><a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td><code>report</code> 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
+<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。用户还没确认</td>
+<td>AI 查完人决定</td>
+<td>是，只挡 parent 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a></td>
+</tr>
+<tr>
+<td id="QUES-H"><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td><code>report</code> 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
+<td>推迟：等用户的报告样例到了再定（spec-review 2026-12-12）</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -985,13 +1023,25 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-12-07</td>
 <td>本地目录表：地图搬进私有 tracker（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td><a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a> 加第七种类型 <code>report</code>；新增 <a class="id-ref" href="#DSGN-O">DSGN-O</a> 和 <a class="id-ref" href="#QUES-F">QUES-F</a>（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>spec-review 后：report 一件事一个文件、默认只留本地、图用 Mermaid；加 <a class="id-ref" href="#QUES-G">QUES-G</a>、<a class="id-ref" href="#QUES-H">QUES-H</a>，<a class="id-ref" href="#QUES-E">QUES-E</a> 更新；条款目录加 <a class="id-ref" href="#DSGN-O">DSGN-O</a></td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>复审后：<a class="id-ref" href="#DSGN-O">DSGN-O</a> 和 <a class="id-ref" href="#QUES-E">QUES-E</a> 按用户原话写 Mermaid 的方向；<a class="id-ref" href="#QUES-F">QUES-F</a>、<a class="id-ref" href="#QUES-G">QUES-G</a> 标为挡住 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a>，<a class="id-ref" href="#QUES-G">QUES-G</a> 写入 agent 的建议</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="document-standard-design-spec-reader-html.html"><span class="label">Previous</span>Document Standard — 给人读的 HTML 页面（Design）</a><a class="next" href="../../research-standard/prd/research-standard-prd.html"><span class="label">Next</span>Research Standard — 研究类题目的文档需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 19</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

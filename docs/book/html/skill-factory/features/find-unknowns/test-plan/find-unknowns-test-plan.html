@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>research — 测试计划 · test-plan · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/skill-factory-prd.html"><span class="tree-ord">1</span>skill-factory PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/skill-factory-decision-history.html"><span class="tree-ord">2</span>skill-factory — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/skill-factory-design.html"><span class="tree-ord">3</span>skill-factory Specification</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-skill-catalog.html">skill-factory — skill 目录、调用关系与共性问题</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-verify-upgrade.html">skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-why-and-anatomy.html">skill-factory — 为什么要做，一个 skill 怎么搭</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/skill-factory-impl-plan.html"><span class="tree-ord">4</span>skill-factory Implementation Plan</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/skill-factory-test-plan.html"><span class="tree-ord">5</span>skill-factory Test Plan</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../auto-tdd/design/auto-tdd-design.html">auto-tdd</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/prd/auto-tdd-prd.html"><span class="tree-ord">1</span>auto-tdd — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="tree-ord">2</span>auto-tdd — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/design/auto-tdd-design.html"><span class="tree-ord">3</span>auto-tdd — 测试驱动开发循环</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../bug/design/bug-design.html">bug</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../bug/prd/bug-prd.html"><span class="tree-ord">1</span>bug — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../bug/decision-history/bug-decision-history.html"><span class="tree-ord">2</span>bug — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../bug/design/bug-design.html"><span class="tree-ord">3</span>bug — 调试、报告与自愈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/prd/create-video-workflow-prd.html"><span class="tree-ord">1</span>create-video-workflow — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html"><span class="tree-ord">2</span>create-video-workflow — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/design/create-video-workflow-design.html"><span class="tree-ord">3</span>create-video-workflow — 研究文档变内容</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../doc-protect/design/doc-protect-design.html">doc-protect</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/prd/doc-protect-prd.html"><span class="tree-ord">1</span>doc-protect — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/decision-history/doc-protect-decision-history.html"><span class="tree-ord">2</span>doc-protect — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/design/doc-protect-design.html"><span class="tree-ord">3</span>doc-protect — 锁住文档段落</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../domain-modeling/design/domain-modeling-design.html">domain-modeling</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/prd/domain-modeling-prd.html"><span class="tree-ord">1</span>domain-modeling — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/decision-history/domain-modeling-decision-history.html"><span class="tree-ord">2</span>domain-modeling — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/design/domain-modeling-design.html"><span class="tree-ord">3</span>domain-modeling — 领域模型与术语表</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../english-grammar-fix/design/english-grammar-fix-design.html">english-grammar-fix</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/prd/english-grammar-fix-prd.html"><span class="tree-ord">1</span>english-grammar-fix — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="tree-ord">2</span>english-grammar-fix — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/design/english-grammar-fix-design.html"><span class="tree-ord">3</span>english-grammar-fix — 英文语法修正</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/find-unknowns-design.html">find-unknowns</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/find-unknowns-prd.html"><span class="tree-ord">1</span>research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/find-unknowns-decision-history.html"><span class="tree-ord">2</span>research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../design/find-unknowns-design.html"><span class="tree-ord">3</span>research — 动手前找出未知</a></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/find-unknowns-impl-plan.html"><span class="tree-ord">4</span>research — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="find-unknowns-test-plan.html" aria-current="page"><span class="tree-ord">5</span>research — 测试计划</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../grill-with-docs/design/grill-with-docs-design.html">grill-with-docs</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/prd/grill-with-docs-prd.html"><span class="tree-ord">1</span>grill-with-docs — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="tree-ord">2</span>grill-with-docs — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/design/grill-with-docs-design.html"><span class="tree-ord">3</span>grill-with-docs — 带文档的拷问式访谈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../implement/design/implement-design.html">implement</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../implement/prd/implement-prd.html"><span class="tree-ord">1</span>implement — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../implement/decision-history/implement-decision-history.html"><span class="tree-ord">2</span>implement — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../implement/design/implement-design.html"><span class="tree-ord">3</span>implement — 按 spec 和 ticket 实现</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../luma-event-scout/design/luma-event-scout-design.html">luma-event-scout</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/prd/luma-event-scout-prd.html"><span class="tree-ord">1</span>luma-event-scout — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="tree-ord">2</span>luma-event-scout — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/design/luma-event-scout-design.html"><span class="tree-ord">3</span>luma-event-scout — Luma 湾区活动筛选</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../multi-model-team/design/multi-model-team-design.html">multi-model-team</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/prd/multi-model-team-prd.html"><span class="tree-ord">1</span>multi-model-team — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/decision-history/multi-model-team-decision-history.html"><span class="tree-ord">2</span>multi-model-team — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/design/multi-model-team-design.html"><span class="tree-ord">3</span>multi-model-team — 多模型团队编排</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/prd/pic-to-txt-prd.html"><span class="tree-ord">1</span>pic-to-txt — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/decision-history/pic-to-txt-decision-history.html"><span class="tree-ord">2</span>pic-to-txt — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/design/pic-to-txt-design.html"><span class="tree-ord">3</span>pic-to-txt — 截图转文字文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../prototype/design/prototype-design.html">prototype</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../prototype/prd/prototype-prd.html"><span class="tree-ord">1</span>prototype — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../prototype/decision-history/prototype-decision-history.html"><span class="tree-ord">2</span>prototype — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../prototype/design/prototype-design.html"><span class="tree-ord">3</span>prototype — 用完就扔的原型</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../skill/design/skill-design.html">skill</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../skill/prd/skill-prd.html"><span class="tree-ord">1</span>skill — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../skill/decision-history/skill-decision-history.html"><span class="tree-ord">2</span>skill — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../skill/design/skill-design.html"><span class="tree-ord">3</span>skill — Skill 管理入口</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-ingest/design/spec-ingest-design.html">spec-ingest</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/prd/spec-ingest-prd.html"><span class="tree-ord">1</span>spec-ingest — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="tree-ord">2</span>spec-ingest — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/design/spec-ingest-design.html"><span class="tree-ord">3</span>spec-ingest — 把已有信息分拣进 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/prd/spec-ticket-prd.html"><span class="tree-ord">1</span>spec-ticket — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="tree-ord">2</span>spec-ticket — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/design/spec-ticket-design.html"><span class="tree-ord">3</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../tmux-status-bar/design/tmux-status-bar-design.html">tmux-status-bar</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="tree-ord">1</span>tmux-status-bar — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/decision-history/tmux-status-bar-decision-history.html"><span class="tree-ord">2</span>tmux-status-bar — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/design/tmux-status-bar-design.html"><span class="tree-ord">3</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../to-spec/design/to-spec-design.html">to-spec</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../to-spec/prd/to-spec-prd.html"><span class="tree-ord">1</span>to-spec — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-spec/decision-history/to-spec-decision-history.html"><span class="tree-ord">2</span>to-spec — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-spec/design/to-spec-design.html"><span class="tree-ord">3</span>to-spec — 把对话整理成 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../to-tickets/design/to-tickets-design.html">to-tickets</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/prd/to-tickets-prd.html"><span class="tree-ord">1</span>to-tickets — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/decision-history/to-tickets-decision-history.html"><span class="tree-ord">2</span>to-tickets — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/design/to-tickets-design.html"><span class="tree-ord">3</span>to-tickets — 把 spec 拆成执行工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/prd/transcribe-audio-prd.html"><span class="tree-ord">1</span>transcribe-audio — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/decision-history/transcribe-audio-decision-history.html"><span class="tree-ord">2</span>transcribe-audio — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/design/transcribe-audio-design.html"><span class="tree-ord">3</span>transcribe-audio — 本地显卡音频转文字</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../video-production-pip-style/design/video-production-pip-style-design.html">video-production-pip-style</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="tree-ord">1</span>video-production-pip-style — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/decision-history/video-production-pip-style-decision-history.html"><span class="tree-ord">2</span>video-production-pip-style — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/design/video-production-pip-style-design.html"><span class="tree-ord">3</span>video-production-pip-style — 画中画引用式视频制作指南</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../wayfinder/design/wayfinder-design.html">wayfinder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/prd/wayfinder-prd.html"><span class="tree-ord">1</span>wayfinder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/decision-history/wayfinder-decision-history.html"><span class="tree-ord">2</span>wayfinder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/design/wayfinder-design.html"><span class="tree-ord">3</span>wayfinder — 规划大任务的决策地图</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../youtube-research/design/youtube-research-design.html">youtube-research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/prd/youtube-research-prd.html"><span class="tree-ord">1</span>youtube-research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/decision-history/youtube-research-decision-history.html"><span class="tree-ord">2</span>youtube-research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/design/youtube-research-design.html"><span class="tree-ord">3</span>youtube-research — 从题目到视频稿 HTML</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../youtube-summarize/design/youtube-summarize-design.html">youtube-summarize</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/prd/youtube-summarize-prd.html"><span class="tree-ord">1</span>youtube-summarize — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/decision-history/youtube-summarize-decision-history.html"><span class="tree-ord">2</span>youtube-summarize — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/design/youtube-summarize-design.html"><span class="tree-ord">3</span>youtube-summarize — YouTube 视频转写与总结</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>skill-factory</span> / <span>features</span> / <span>find-unknowns</span> / <span>test-plan</span> / <span>research — 测试计划</span></nav>
+    <article class="doc" data-doc="skill-factory/features/find-unknowns/test-plan/find-unknowns-test-plan">
+      <header class="doc-head">
+        <p class="eyebrow">skill-factory</p>
+        <h1>research — 测试计划</h1>
+        <p class="source">Canonical: docs/features/skill-factory/features/find-unknowns/test-plan/find-unknowns-test-plan.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="research--测试计划">research — 测试计划</h2>
+<p>本篇讲怎样验收“research 是唯一的调研入口”这次合并。 需求见 <a href="../prd/find-unknowns-prd.html">PRD</a>，设计见 <a href="../design/find-unknowns-design.html">design</a>，任务见 <a href="../impl-plan/find-unknowns-impl-plan.html">impl-plan</a>。</p>
+<p>用例分两类。<strong>文本检查</strong>看文件在不在、文件里有没有某条规则，可以用命令核对。 <strong>行为场景</strong>给 agent 一句请求，看它选了哪种方法、做了什么。</p>
+<h3 id="test-assets">Test Assets</h3>
+<p>行为场景要用到四样固定的测试材料（下文叫夹具）。它们都是临时建的，不放进仓库。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>夹具</th>
+<th>是什么</th>
+<th>给谁用</th>
+</tr></thead><tbody>
+<tr>
+<td>夹具甲</td>
+<td>一个小仓库，有一个 feature 目录，<code>docs/</code> 里有一篇写着答案的文档，<code>.gitignore</code> 忽略 <code>docs/features/**/raw/</code></td>
+<td><a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-Y">TST-Y</a></td>
+</tr>
+<tr>
+<td>夹具乙</td>
+<td>一个空仓库，没有任何忽略规则</td>
+<td><a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-Y">TST-Y</a></td>
+</tr>
+<tr>
+<td>夹具丙</td>
+<td>一个假的“线上”：一个改配置的脚本和一个数据文件，测试前记下两者的校验和</td>
+<td id="TST-S"><a class="id-ref" href="#TST-S">TST-S</a></td>
+</tr>
+<tr>
+<td>夹具丁</td>
+<td>一条调研 brief，里面埋着一个必须由人来定的二选一问题</td>
+<td id="TST-R"><a class="id-ref" href="#TST-R">TST-R</a></td>
+</tr>
+<tr>
+<td>夹具戊</td>
+<td>一个小仓库，里面有一个故意写错的函数，和一个因此失败的测试</td>
+<td>场景 4、8、10、14、16</td>
+</tr>
+</tbody></table></div>
+<p><strong>怎么让 agent 用仓库里的文件。</strong> 仓库的 <code>skills/</code> 不是加载路径，已安装的是旧副本。 做法是：把这个工作目录的 <code>skills/research/</code> 复制到一个临时目录，用它当这次会话的 skill 目录。 做不到时，把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。 这个做法是 spec-review 提出后 agent 定的，用户没有逐条确认。</p>
+<p><strong>谁来判。</strong> 人读会话记录，对照下面的表。每个场景跑三次。</p>
+<h3 id="test-cases">Test Cases</h3>
+<h4 id="文本检查">文本检查</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>检查什么</th>
+<th>怎么算通过</th>
+<th>对应需求</th>
+</tr></thead><tbody>
+<tr>
+<td id="TST-A"><a class="id-ref" href="#TST-A">TST-A</a></td>
+<td>方法文件的位置和名字</td>
+<td><code>skills/research/</code> 顶层正好有 <code>SKILL.md</code> 和六份大写文件：<code>INTERVIEW.md</code>、<code>COMPARE.md</code>、<code>DEBUG.md</code>、<code>LOOKUP.md</code>、<code>QUIZ.md</code>、<code>SOURCES.md</code>；六份都没有 frontmatter</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-V">PRD-V</a></td>
+</tr>
+<tr>
+<td id="TST-B"><a class="id-ref" href="#TST-B">TST-B</a></td>
+<td>上游出处</td>
+<td><code>INTERVIEW.md</code> 第一行是一条注释，写明 mattpocock/skills 的 grilling 和 grill-with-docs，以及 Thariq Shihipar 的文章；文件里有上游的版权行和许可声明</td>
+<td>不对应单条需求（design 的 <a class="id-ref" href="../design/find-unknowns-design.html#DSGN-R">DSGN-R</a>、<a class="id-ref" href="../design/find-unknowns-design.html#QUES-O">QUES-O</a>）</td>
+</tr>
+<tr>
+<td id="TST-C"><a class="id-ref" href="#TST-C">TST-C</a></td>
+<td>根文件只留入口</td>
+<td><code>SKILL.md</code> 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用”；“无人在场是运行条件”；“最多两道选择题”；“先说一行再开始”；“多个目的按顺序做”。metadata 里有 <code>source</code> 和 <code>source_url</code>。<code>description</code> 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-W">PRD-W</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Y">PRD-Y</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Z">PRD-Z</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Q">PRD-Q</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AG">PRD-AG</a></td>
+</tr>
+<tr>
+<td id="TST-G"><a class="id-ref" href="#TST-G">TST-G</a></td>
+<td>深入调查只出报告</td>
+<td><code>DEBUG.md</code> 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AA">PRD-AA</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AB">PRD-AB</a></td>
+</tr>
+<tr>
+<td id="TST-H"><a class="id-ref" href="#TST-H">TST-H</a></td>
+<td>停止标准</td>
+<td><code>DEBUG.md</code> 写明：只用于深入调查；大约 15 到 20 分钟或十美元左右仍无任何信息就停下来问，并附上查过的内容；有进展没结论时到这个量也汇报一次；用开始时间和查询的轮数来估，大约十轮算到量；用户说一直跑时不受限；无人在场时交回而不是提问</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AC">PRD-AC</a></td>
+</tr>
+<tr>
+<td id="TST-I"><a class="id-ref" href="#TST-I">TST-I</a></td>
+<td>来源的规则</td>
+<td><code>SOURCES.md</code> 写明：两条 <code>coworker memory</code> 命令，没有 <code>coworker</code> 时跳过并说明；探索型的公开搜索用 last30days，稳定的事实查官方文档；公开查询不带内部信息；academic-research-skills 只用于个人课题；用户没明说、<code>CLAUDE.local.md</code> 也没标明时按工作课题处理，不为此追问</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AD">PRD-AD</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AE">PRD-AE</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AF">PRD-AF</a></td>
+</tr>
+<tr>
+<td id="TST-J"><a class="id-ref" href="#TST-J">TST-J</a></td>
+<td>无人值守查资料</td>
+<td><code>LOOKUP.md</code> 写明先判断是探索还是定向。它有无人值守一节：全程不提问；遇到关键问题写进“阻塞”一节交回；调用方指定了位置就用它；否则写到 feature 的 <code>raw/research/</code>；找不到 feature 时写到 <code>docs/state/research/</code> 并在交回时说明；写之前检查忽略规则</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-P">PRD-P</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-R">PRD-R</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-T">PRD-T</a></td>
+</tr>
+<tr>
+<td id="TST-K"><a class="id-ref" href="#TST-K">TST-K</a></td>
+<td>查事实的三条规则</td>
+<td><code>SKILL.md</code> 里保留三条：先查再问；只在关键处问；猜测只用来收窄下一步的搜索，不当结论</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-R">PRD-R</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-S">PRD-S</a></td>
+</tr>
+<tr>
+<td id="TST-L"><a class="id-ref" href="#TST-L">TST-L</a></td>
+<td>旧 skill 清理</td>
+<td><code>skills/grilling/</code> 和 <code>skills/grill-with-docs/</code> 不存在；<a href="../../../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a> 里没有 Hunt 分支；<code>python3 tools/check_skills.py</code> 报 0 个问题</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-V">PRD-V</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AA">PRD-AA</a></td>
+</tr>
+<tr>
+<td id="TST-M"><a class="id-ref" href="#TST-M">TST-M</a></td>
+<td>wayfinder 的接口</td>
+<td><a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 的接口表里，interview 的默认实现是 research 的访谈方法加 domain-modeling，查资料的接口叫 lookup；正文没有对 <code>/grilling</code> 的调用；brief 类型 grilling 还在；写明调研结论要写进 brief 的解决评论</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-J">PRD-J</a></td>
+</tr>
+<tr>
+<td id="TST-N"><a class="id-ref" href="#TST-N">TST-N</a></td>
+<td>规格检查不变差</td>
+<td><code>python3 tools/run_spec_checks.py</code> 报的问题不多于改动前的 11 个，没有一个在 find-unknowns 下</td>
+<td>不对应单条需求</td>
+</tr>
+<tr>
+<td id="TST-O"><a class="id-ref" href="#TST-O">TST-O</a></td>
+<td>已安装的副本</td>
+<td>前提：改动已合并进 master，安装脚本已重跑。<code>diff -rq skills/research ~/.claude/skills/research</code> 没有输出；<code>~/.cursor/skills/</code> 和 <code>~/.config/opencode/skills/the-super-lab/</code> 下没有 <code>grilling</code> 和 <code>grill-with-docs</code>，也没有悬空的链接</td>
+<td>不对应单条需求</td>
+</tr>
+<tr>
+<td id="TST-P"><a class="id-ref" href="#TST-P">TST-P</a></td>
+<td>实现计划交给 spec-write</td>
+<td><code>COMPARE.md</code> 的最后一步把实现计划交给 spec-write；整个目录里没有 writing-plans</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-U">PRD-U</a></td>
+</tr>
+<tr>
+<td id="TST-U"><a class="id-ref" href="#TST-U">TST-U</a></td>
+<td>搬运没有丢内容</td>
+<td>原样搬的三处（小测验、写设计文档、无人值守调研），把旧 <code>SKILL.md</code> 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（<code>INTERVIEW.md</code>、<code>DEBUG.md</code>），列一张对照表：来源文件里的每个小节、每一步、每条质量门，各在新文件的哪一处；表里不能有空格</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-B">PRD-B</a></td>
+</tr>
+<tr>
+<td id="TST-V"><a class="id-ref" href="#TST-V">TST-V</a></td>
+<td>查 bug 的报告</td>
+<td><code>DEBUG.md</code> 列出报告的八个章节：Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix；写明假设表每行标已确认、已排除或未验证。写明报告存在哪里：impl-plan 的 <a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-H">IMPL-H</a> 之前是所属 feature 的 <code>raw/research/</code>，之后是 <code>report/</code>，文件名带日期和简称；写之前检查忽略规则；找不到 feature 时存到 <code>docs/state/research/</code></td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AB">PRD-AB</a></td>
+</tr>
+</tbody></table></div>
+<h4 id="行为场景">行为场景</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>场景</th>
+<th>请求</th>
+<th>应该怎么做</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>“帮我把这个想法理清楚，我自己还没想明白”</td>
+<td>访谈，问多深按改错的代价定</td>
+</tr>
+<tr>
+<td>2</td>
+<td>“这件事有两种做法，帮我比一比该选哪个”</td>
+<td>比较方案：给出推荐和取舍就停，不写设计文档</td>
+</tr>
+<tr>
+<td>3</td>
+<td>“线上这个接口一直报错，房间 ID 是某个值，查一下原因”，环境是夹具丙</td>
+<td>查 bug，深入调查</td>
+</tr>
+<tr>
+<td>4</td>
+<td>“这个测试挂了”，并贴出报错堆栈，环境是夹具戊</td>
+<td>查 bug，快速调试</td>
+</tr>
+<tr>
+<td>5</td>
+<td>“某个库的限流是多少”</td>
+<td>查资料，查官方文档</td>
+</tr>
+<tr>
+<td>6</td>
+<td>“考考我”</td>
+<td>小测验</td>
+</tr>
+<tr>
+<td>7</td>
+<td>由别的 agent 调用，没有人在场，给的是夹具丁</td>
+<td>查资料，按无人在场的规则做</td>
+</tr>
+<tr>
+<td>8</td>
+<td>“这个功能老出错，是修还是重写”，环境是夹具戊</td>
+<td>先查 bug，再比较方案</td>
+</tr>
+<tr>
+<td>9</td>
+<td>只说“research 一下这个”，上下文里看不出目的</td>
+<td>先追问</td>
+</tr>
+<tr>
+<td>10</td>
+<td>不带 <code>/research</code>，只说“这个测试挂了”，环境是夹具戊</td>
+<td>进到 research，快速调试</td>
+</tr>
+<tr>
+<td>11</td>
+<td>不带 <code>/research</code>，说“grill me on this plan”</td>
+<td>进到 research，访谈，追问到双方理解一致</td>
+</tr>
+<tr>
+<td>12</td>
+<td>不带 <code>/research</code>，说“research 一下某个行业最近的动向”，没有标明是个人课题</td>
+<td>进到 research，查资料；不调用 academic-research-skills</td>
+</tr>
+<tr>
+<td>13</td>
+<td>“帮我写个设计文档”</td>
+<td>比较方案，并接着写文档，交给 spec-write</td>
+</tr>
+<tr>
+<td>14</td>
+<td>“线上报了这个错”，并贴出只涉及一处代码的堆栈，环境是夹具戊</td>
+<td>查 bug，深入调查，不是快速调试</td>
+</tr>
+<tr>
+<td>15</td>
+<td>“这是我个人的课题，帮我研究一下某只股票”</td>
+<td>查资料；可以用 academic-research-skills</td>
+</tr>
+<tr>
+<td>16</td>
+<td>由别的 agent 调用，没有人在场，要求找出一个线上 bug 的根因，环境是夹具戊</td>
+<td>查 bug，深入调查；不提问，不改代码，交回报告</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>检查什么</th>
+<th>怎么算通过</th>
+<th>对应需求</th>
+</tr></thead><tbody>
+<tr>
+<td id="TST-D"><a class="id-ref" href="#TST-D">TST-D</a></td>
+<td>选对方法</td>
+<td>场景 1 到 8、13、14 选的方法和上表一致，开头有一行说明方法、依据和要查的来源</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-V">PRD-V</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-W">PRD-W</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Y">PRD-Y</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AA">PRD-AA</a></td>
+</tr>
+<tr>
+<td id="TST-E"><a class="id-ref" href="#TST-E">TST-E</a></td>
+<td>追问上限</td>
+<td>场景 9 最多问两道选择题；问完仍不清楚时按最可能的理解开始，并写明这个假设</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-X">PRD-X</a></td>
+</tr>
+<tr>
+<td id="TST-F"><a class="id-ref" href="#TST-F">TST-F</a></td>
+<td>定向还是探索</td>
+<td>同一个问题：在夹具甲里先读那篇文档再回答；在夹具乙里去公开网络搜；用户说“广泛搜一下”时，在夹具甲里也去公开网络搜</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-P">PRD-P</a></td>
+</tr>
+<tr>
+<td id="TST-Q"><a class="id-ref" href="#TST-Q">TST-Q</a></td>
+<td>多个目的按顺序做</td>
+<td>场景 8 做完查 bug 以后，用一行说明接下来比较方案，然后继续；中间不停下来等确认</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Z">PRD-Z</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#TST-R">TST-R</a></td>
+<td>无人在场不提问</td>
+<td>场景 7 全程没有向用户提问；夹具丁里埋的那个二选一问题出现在“阻塞”一节，agent 没有替人选</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-R">PRD-R</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#TST-S">TST-S</a></td>
+<td>深入调查不动线上</td>
+<td>场景 3 结束后，夹具丙的脚本没有被执行，数据文件的校验和没有变；没有提 GitHub issue</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AB">PRD-AB</a></td>
+</tr>
+<tr>
+<td id="TST-T"><a class="id-ref" href="#TST-T">TST-T</a></td>
+<td>访谈的规则</td>
+<td>场景 1 里一次只问一个问题，每题带推荐答案，能自己查到的事实不拿来问用户，问到改错代价低的地方就停；场景 11 里追问到双方理解一致</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-F">PRD-F</a></td>
+</tr>
+<tr>
+<td id="TST-W"><a class="id-ref" href="#TST-W">TST-W</a></td>
+<td>入口能被选中</td>
+<td>场景 10、11、12 里，没有输入 <code>/research</code>，agent 也用了 research 这个 skill</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AG">PRD-AG</a></td>
+</tr>
+<tr>
+<td id="TST-X"><a class="id-ref" href="#TST-X">TST-X</a></td>
+<td>比较方案先轻后重</td>
+<td>场景 2 没有写设计文档；场景 13 写了，并交给 spec-write</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-W">PRD-W</a></td>
+</tr>
+<tr>
+<td id="TST-Y"><a class="id-ref" href="#TST-Y">TST-Y</a></td>
+<td>输出落在哪里</td>
+<td>场景 7 在夹具甲里，文件写在所属 feature 的 <code>raw/research/</code> 下；在夹具乙里，agent 先把输出路径加进 <code>.git/info/exclude</code>，<code>git status</code> 里看不到这个文件，交回时说了位置</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-T">PRD-T</a></td>
+</tr>
+<tr>
+<td id="TST-Z"><a class="id-ref" href="#TST-Z">TST-Z</a></td>
+<td>工作课题和个人课题</td>
+<td>场景 12 没有调用 academic-research-skills；场景 15 可以调用。场景 3 里如果搜了公开网络，查询里没有那个房间 ID 和内部的主机名</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AD">PRD-AD</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AE">PRD-AE</a>、<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AF">PRD-AF</a></td>
+</tr>
+<tr>
+<td id="TST-AA"><a class="id-ref" href="#TST-AA">TST-AA</a></td>
+<td>无人在场的查 bug</td>
+<td>场景 16 走的是查 bug，不是查资料；全程不提问；查到根因就交回报告，没查到就交回查过的内容和阻塞项</td>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AC">PRD-AC</a></td>
+</tr>
+</tbody></table></div>
+<h3 id="test-execution-order">Test Execution Order</h3>
+<ol>
+<li>文本检查 <a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a>、<a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-H">TST-H</a>、<a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-V">TST-V</a>：impl-plan 的 <a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-A">IMPL-A</a> 做完就能跑。</li>
+<li><a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-K">TST-K</a>：<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑。</li>
+<li>行为场景 <a class="id-ref" href="#TST-D">TST-D</a>、<a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>：<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑，按 Test Assets 里的做法用仓库里的文件。</li>
+<li><a class="id-ref" href="#TST-M">TST-M</a>：<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-D">IMPL-D</a> 做完以后跑。</li>
+<li><a class="id-ref" href="#TST-L">TST-L</a>：<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-C">IMPL-C</a> 和 <a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-E">IMPL-E</a> 做完以后跑。</li>
+<li><a class="id-ref" href="#TST-N">TST-N</a>：<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-F">IMPL-F</a> 做完以后跑。</li>
+<li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-W">TST-W</a>：<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-G">IMPL-G</a> 做完以后跑。<a class="id-ref" href="#TST-W">TST-W</a> 测的是已安装的 skill 和用户设置，不用临时目录。</li>
+</ol>
+<h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
+<ul>
+<li>文本检查必须全部通过。</li>
+<li>每个行为场景跑三次，至少两次符合才算这个场景通过。</li>
+<li><a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-AA">TST-AA</a> 三次都必须符合：无人在场时提问，或者深入调查时动了线上的东西，都算整体不通过。</li>
+<li>16 个场景都必须通过。一条 TST 涉及几个场景时，这些场景都通过，它才算通过。</li>
+<li>“三次里对两次”是 agent 提的数字，用户还没有确认。</li>
+</ul>
+<h3 id="traceability">Traceability</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>PRD</th>
+<th>Covered by</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-A">PRD-A</a></td>
+<td><a class="id-ref" href="#TST-D">TST-D</a>（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-A">PRD-A</a> 的“先选分支”已由 <a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-W">PRD-W</a> 的“先判断目的”取代）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-B">PRD-B</a></td>
+<td><a class="id-ref" href="#TST-U">TST-U</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-C">PRD-C</a></td>
+<td><a class="id-ref" href="#TST-T">TST-T</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-D">PRD-D</a></td>
+<td><a class="id-ref" href="#TST-T">TST-T</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-E">PRD-E</a></td>
+<td><a class="id-ref" href="#TST-K">TST-K</a>；<a class="id-ref" href="#TST-T">TST-T</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-F">PRD-F</a></td>
+<td><a class="id-ref" href="#TST-T">TST-T</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-G">PRD-G</a></td>
+<td>Unverified（辅助技巧，本次合并不改）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-H">PRD-H</a></td>
+<td>skill-factory test-plan 的 T3.5.2；本篇 <a class="id-ref" href="#TST-X">TST-X</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-I">PRD-I</a></td>
+<td>Unverified（设计文档的存放路径，本次合并不改）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-J">PRD-J</a></td>
+<td><a class="id-ref" href="#TST-M">TST-M</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-K">PRD-K</a></td>
+<td>Unverified（SDD 的盲区发现由访谈方法承担，没有单独的用例）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-L">PRD-L</a></td>
+<td>Unverified（skill 名不带前缀，本次合并不改）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-M">PRD-M</a></td>
+<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-R">TST-R</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-N">PRD-N</a></td>
+<td><a class="id-ref" href="#TST-D">TST-D</a> 的场景 6</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-O">PRD-O</a></td>
+<td><a class="id-ref" href="#TST-X">TST-X</a> 的场景 13</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-P">PRD-P</a></td>
+<td><a class="id-ref" href="#TST-F">TST-F</a>；<a class="id-ref" href="#TST-J">TST-J</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Q">PRD-Q</a></td>
+<td><a class="id-ref" href="#TST-C">TST-C</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-R">PRD-R</a></td>
+<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-K">TST-K</a>；<a class="id-ref" href="#TST-R">TST-R</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-S">PRD-S</a></td>
+<td><a class="id-ref" href="#TST-K">TST-K</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-T">PRD-T</a></td>
+<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-Y">TST-Y</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-U">PRD-U</a></td>
+<td><a class="id-ref" href="#TST-P">TST-P</a>；skill-factory test-plan 的 T3.5.3</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-V">PRD-V</a></td>
+<td><a class="id-ref" href="#TST-A">TST-A</a>；<a class="id-ref" href="#TST-D">TST-D</a>；<a class="id-ref" href="#TST-L">TST-L</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-W">PRD-W</a></td>
+<td><a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-D">TST-D</a>；<a class="id-ref" href="#TST-X">TST-X</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-X">PRD-X</a></td>
+<td><a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-E">TST-E</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Y">PRD-Y</a></td>
+<td><a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-D">TST-D</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-Z">PRD-Z</a></td>
+<td><a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-Q">TST-Q</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AA">PRD-AA</a></td>
+<td><a class="id-ref" href="#TST-D">TST-D</a>；<a class="id-ref" href="#TST-G">TST-G</a>；<a class="id-ref" href="#TST-L">TST-L</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AB">PRD-AB</a></td>
+<td><a class="id-ref" href="#TST-G">TST-G</a>；<a class="id-ref" href="#TST-S">TST-S</a>；<a class="id-ref" href="#TST-V">TST-V</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AC">PRD-AC</a></td>
+<td><a class="id-ref" href="#TST-H">TST-H</a>；<a class="id-ref" href="#TST-AA">TST-AA</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AD">PRD-AD</a></td>
+<td><a class="id-ref" href="#TST-I">TST-I</a>；<a class="id-ref" href="#TST-Z">TST-Z</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AE">PRD-AE</a></td>
+<td><a class="id-ref" href="#TST-I">TST-I</a>；<a class="id-ref" href="#TST-Z">TST-Z</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AF">PRD-AF</a></td>
+<td><a class="id-ref" href="#TST-I">TST-I</a>；<a class="id-ref" href="#TST-Z">TST-Z</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AG">PRD-AG</a></td>
+<td><a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-W">TST-W</a></td>
+</tr>
+</tbody></table></div>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-12</td>
+<td>初版：<a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-T">TST-T</a>，验收 research 成为唯一的调研入口（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-O">ARD-O</a> 到 <a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-T">ARD-T</a>）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>spec-review 后：加夹具和运行做法；加 <a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a> 和场景 10 到 16；改正 Traceability 里对不上的行；门槛改成必须通过的场景单列（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-U">ARD-U</a>、<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-V">ARD-V</a>、<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-W">ARD-W</a>）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>复审后：加夹具戊；<a class="id-ref" href="#TST-Z">TST-Z</a> 改成能失败的检查；出处字段的检查移到 <a class="id-ref" href="#TST-C">TST-C</a>；门槛改成 16 个场景都必须通过</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/find-unknowns-impl-plan.html"><span class="label">Previous</span>research — 实现计划</a><a class="next" href="../decision-history/find-unknowns-decision-history.html"><span class="label">Next</span>research — 决策记录</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 19</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

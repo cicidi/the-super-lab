@@ -277,10 +277,22 @@
 <p><strong>目标：</strong> 按 pipeline design 的 PIPE-H-H，把 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。现状：已搬（2026-12-07，agent-job-tracker 的 #1、#7、#8）；本地文件开头加了 MOVED 指向，还没删。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。</p>
+<h3 id="IMPL-AO"><a class="id-ref" href="#IMPL-AO">IMPL-AO</a> — 加 <code>report</code> 文档类型</h3>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a> 和 document-standard design 的 DSGN-O，让标准和检查认得 <code>report</code>。改 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 的类型、路径和必需章节三处。</p>
+<p>改 <code>skills/spec-organize/tests/checks/</code> 下的 <code>doc_types.py</code>、<code>paths.py</code>、<code>sections.py</code>、<code>size.py</code>，并补测试。现状：未开始。</p>
+<p>还要改三处：<code>checks/parent_complete.py</code>（只有 report 的 feature 怎么算）；<code>checks/research.py</code> 里软件类和研究类不能混用的规则；<code>must_registry.yaml</code> 的 <span class="lvl lvl--must">MUST</span>-B，它引的那句话已经改写。</p>
+<p>先定 document-standard 的 QUES-F（行数上限）和 QUES-G（默认只留本地怎么做到），再动 <code>size.py</code>、忽略规则和 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>。提交到 git 的网站默认不列 report。</p>
+<p><a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。</p>
+<p class="impl-verify"><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
+<h3 id="IMPL-AP"><a class="id-ref" href="#IMPL-AP">IMPL-AP</a> — spec-write 里 academic 那一句</h3>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a> 改 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。现状：未开始。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>、<a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>（互不依赖，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>、<a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>、<a class="id-ref" href="#IMPL-AO">IMPL-AO</a>、<a class="id-ref" href="#IMPL-AP">IMPL-AP</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）；<a class="id-ref" href="#IMPL-AN">IMPL-AN</a>（它等 <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a></li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）</li>
@@ -447,13 +459,25 @@
 <td>2026-12-07</td>
 <td>新增 <a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>、<a class="id-ref" href="#IMPL-AN">IMPL-AN</a>：进度和交接搬进私有 tracker（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>新增 <a class="id-ref" href="#IMPL-AO">IMPL-AO</a>（<code>report</code> 文档类型）和 <a class="id-ref" href="#IMPL-AP">IMPL-AP</a>（spec-write 里 academic 那一句），都未开始（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a>）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>spec-review 后：<a class="id-ref" href="#IMPL-AO">IMPL-AO</a> 补全要改的文件，改写 Verify</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>复审后：<a class="id-ref" href="#IMPL-AO">IMPL-AO</a> 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-driven-development-design-skill-contracts.html"><span class="label">Previous</span>Spec-Driven Development — Skill 契约</a><a class="next" href="../test-plan/spec-driven-development-test-plan.html"><span class="label">Next</span>Spec-Driven Development — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 19</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

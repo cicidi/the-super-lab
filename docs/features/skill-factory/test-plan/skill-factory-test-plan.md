@@ -377,7 +377,7 @@ ls personal-skills/*/SKILL.md | wc -l  # must be 9
 |------|-------------|
 | T3.5.1 | Discover unknowns branch includes interview rules (one question, depth heuristic, stop condition) |
 | T3.5.2 | Design spec branch includes explore→clarify→approaches→design→spec→write→review flow |
-| T3.5.3 | After design spec completes, transitions to writing-plans |
+| T3.5.3 | After design spec completes, hands the implementation plan to spec-write (find-unknowns ARD-N) |
 
 ---
 
