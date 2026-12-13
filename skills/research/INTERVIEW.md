@@ -1,4 +1,4 @@
-<!-- Sources: mattpocock/skills, skills `grilling` and `grill-with-docs` (MIT License, see the notice at the end of this file); Thariq Shihipar, "Finding Your Unknowns". -->
+<!-- Sources: merged from mattpocock/skills, skills `grilling` and `grill-with-docs` (MIT License, see the notice at the end of this file); Thariq Shihipar, "Finding Your Unknowns". -->
 
 # Interview
 
@@ -97,7 +97,7 @@ Run the interview together with the separate `domain-modeling` skill when the
 user or the caller asks for it: the user says "grill with docs", "sharpen this
 plan" or "domain interview", or wayfinder names `domain-modeling` in its call.
 It writes the glossary (`CONTEXT.md`) and decision records (ADRs) inline as
-terms settle. This is what `grill-with-docs` did: a grilling session using the
+terms settle. This is what `grill-with-docs` did before it was merged in: a grilling session using the
 domain-modeling skill.
 
 Nobody asked, but terminology is clearly settling during the interview? Offer

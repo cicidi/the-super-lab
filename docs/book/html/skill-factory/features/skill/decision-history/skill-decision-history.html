@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-M">ARD-M</a></td>
+<td>2026-12-13</td>
+<td>check_skills.py 也查 SKILL.md 旁边的顶层 <code>.md</code> 文件（方法文件）；pre-commit 钩子在提交这些文件时也跑</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-L">ARD-L</a></td>
 <td>2026-11-24</td>
 <td>check_skills.py 也进 CI（<code>skills-check.yml</code>）和 pre-commit 钩子（<a href="../../../../../../../tools/git-hooks/pre-commit"><code>tools/git-hooks/pre-commit</code></a>，只在提交 SKILL.md 时跑）</td>
@@ -101,10 +106,14 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
+<p>理由：research 合并后，内容在 6 份方法文件里，原来的检查只读 SKILL.md，方法文件里断掉的链接和已不存在的 skill 名查不到。 方法文件不查 frontmatter。试跑：35 个 skill 的方法文件共报 4 处，3 处是出处说明，1 处是当例子的网址路径，都已处理，现在为 0。 顺带改一处旧错：标题里带“upstream”这类出处词时，原来不会被认作当前小节。 出处：agent 定；依据是用户 2026-12-12（会话 8f2adb13）“为什么代办 你不能直接开始修复吗”。</p>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：只靠 /skill 拦不住手改的 SKILL.md。钩子测过三种情况：坏的拦下，好的和不含 SKILL.md 的放行。出处：用户 2026-11-24（会话 80291c19）&quot;8 -10 按照你的建议来&quot;。</p>
+<p><strong>后来的修改。</strong> <a class="id-ref" href="#ARD-M">ARD-M</a>（2026-12-13）：钩子在提交 skill 目录下任何顶层 <code>.md</code> 时都跑，不只是 SKILL.md。</p>
 <h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：2026-11-24 审查发现 7 个 skill 引用已改名的 skill，没有工具能自动发现。旧名单取自 git 历史，不用手写。 用 4 个修复前的 SKILL.md 试跑，查出 11 处断引用；当前 27 个 skill 为 0。 被否决：沿用 <code>tests/test_skills.sh</code>（指向已不存在的 <code>~/project/skill-factory</code>）；先上 pre-commit 和 CI。 出处：用户 2026-11-24（会话 80291c19）&quot;其他几个按照你说的修&quot;。</p>
+<p><strong>后来的修改。</strong> <a class="id-ref" href="#ARD-M">ARD-M</a>（2026-12-13）：检查范围加上 SKILL.md 旁边的顶层 <code>.md</code> 文件。</p>
 <h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p>理由：用户两次要求导入保留原作者和出处（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>）。缺依赖检查，导致 08-02 导入的 grill-with-docs 和 prototype 无法运行。被否决：只补格式。出处：用户 2026-11-24 审阅回复；commit 773594b。</p>
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -146,13 +155,17 @@
 <td>2026-11-24</td>
 <td>新增 <a class="id-ref" href="#ARD-L">ARD-L</a>：CI 和 pre-commit</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#ARD-M">ARD-M</a>：check_skills.py 也查方法文件</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/skill-design.html"><span class="label">Previous</span>skill — Skill 管理入口</a><a class="next" href="../../spec-ingest/prd/spec-ingest-prd.html"><span class="label">Next</span>spec-ingest — 需求</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 29</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 30</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

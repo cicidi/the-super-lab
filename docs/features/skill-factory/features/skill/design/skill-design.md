@@ -54,7 +54,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 
 ## Testing Decisions
 
-正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）。
+正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）；它也查 SKILL.md 旁边的方法文件（ARD-M）。
 该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，不查内容好坏。CI 和 pre-commit 钩子也跑它（ARD-L）。
 产出的 skill 不好时，先修 create 再重新生成（PRD-I）。
 
@@ -108,3 +108,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-11-24 | Testing Decisions 加 check_skills.py，QUES-A 已答（ARD-K） |
 | 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
