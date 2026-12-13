@@ -4,6 +4,8 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 
 **Scope:** Improve skills, tools, tests, and derived HTML only — not committed feature spec under `docs/features/` unless the user explicitly approves (document-standard / DSGN-N frozen).
 
+**This table is a manifest, not only an index.** The judge script (judge_deepseek) reads the script names written in backticks in this file to decide which tools belong to the corpus it judges. Adding or removing a row changes that corpus, and the judge-freshness test (and with it the SDD mechanical gate in CI) fails until the judge is run again, which calls an external service. Scripts in `tools/` that are left out on purpose: the skill checker (check_skills, skill-factory tooling), build_version and check_spec_ticket_fixture. The site builder and the eval harness are excluded inside the judge script itself.
+
 | Script | Role |
 |---|---|
 | `run_spec_checks.py` | Lint `docs/features/` (`--summary`, `--help`; tree checks when path under `docs/features/`) |
