@@ -375,8 +375,8 @@ ls personal-skills/*/SKILL.md | wc -l  # must be 9
 ### T3.5 — Merged logic: research
 | Test | Description |
 |------|-------------|
-| T3.5.1 | Discover unknowns branch includes interview rules (one question, depth heuristic, stop condition) |
-| T3.5.2 | Design spec branch includes explore→clarify→approaches→design→spec→write→review flow |
+| T3.5.1 | `skills/research/INTERVIEW.md` includes interview rules (one question, depth heuristic, stop condition) |
+| T3.5.2 | `skills/research/COMPARE.md` includes explore→clarify→approaches→design→spec→write→review flow |
 | T3.5.3 | After design spec completes, hands the implementation plan to spec-write (find-unknowns ARD-N) |
 
 ---
@@ -433,7 +433,7 @@ coworker status
 /bug                 ← should ask "hunt, report, or heal?"
 /knowledge           ← should ask "obsidian vault or sqlite analytics?"
 /auto-tdd            ← should ask "basic or auto?"
-/research            ← should ask "discover unknowns or design spec?"
+/research            ← should pick the method itself; asks at most two questions only when the purpose is unclear
 ```
 
 ### T5.2 — Independent skills still work
