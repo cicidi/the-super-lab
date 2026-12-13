@@ -36,27 +36,27 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>agent debug 时容易凭猜测改代码，修了症状却没修根因（<a class="id-ref" href="../prd/bug-prd.html#PRD-B">PRD-B</a>）。 用户纠正过的错误，下个会话又犯；记录纠正的 self-heal 写好后从没被调用过（ses_1417bab9，2026-06-23；<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。</p>
 <h3 id="solution">Solution</h3>
-<p>一个 skill，三条分支（<a class="id-ref" href="../prd/bug-prd.html#PRD-A">PRD-A</a>）：Hunt 找根因并修好，Report 提 GitHub issue，Heal 记下纠正并生成规则。 2026-12-12 起 Hunt 搬到 research（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-O">ARD-O</a>）。合并实现之后本 skill 剩 Report 和 Heal 两条分支；下面讲 Hunt 的条款在那之前仍描述现状。</p>
+<p>一个 skill，两条分支：Report 提 GitHub issue，Heal 记下纠正并生成规则。 原来的第三条分支 Hunt（找根因并修好）2026-12-12 起搬到 research，已实现（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-O">ARD-O</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <ul>
-<li>作为开发者，遇到报错时选 Hunt，按证据和假设一步步修。</li>
+<li>作为开发者，遇到报错时用 research 找根因（原来的 Hunt 分支，<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>）。</li>
 <li>作为开发者，要给当前仓库或自己选定的仓库提 issue 时选 Report。</li>
 <li>作为用户，刚纠正过 AI 时选 Heal，让它记下来；攒够了再让它总结规则。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>三条分支写在同一份 SKILL.md 里（274 行），没有脚本，也不调用子 agent。 Heal 依赖的 hook 脚本不在本 skill 里。本机 <code>~/.claude/hooks/on-self-heal.sh</code> 存在，但 <code>~/.claude/settings.json</code> 没有注册它。Heal 每次先检查，并告诉用户（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。 <code>~/project</code> 下也找不到任何 <code>.self-healing/</code> 目录（2026-11-24 查看），即 Heal 目前没有积累数据。</p>
+<p>两条分支写在同一份 SKILL.md 里（149 行），没有脚本，也不调用子 agent。 Heal 依赖的 hook 脚本不在本 skill 里。本机 <code>~/.claude/hooks/on-self-heal.sh</code> 存在，但 <code>~/.claude/settings.json</code> 没有注册它。Heal 每次先检查，并告诉用户（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。 <code>~/project</code> 下也找不到任何 <code>.self-healing/</code> 目录（2026-11-24 查看），即 Heal 目前没有积累数据。</p>
 <h3 id="design">Design</h3>
-<p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> 开头只问一句&quot;What do you need?&quot;，在 Hunt、Report、Heal 中三选一（<a class="id-ref" href="../prd/bug-prd.html#PRD-A">PRD-A</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> Hunt 收集证据。</strong> 先选模式：已知代码 bug 走快速调试，原因不明走深挖（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）。 快速调试先收集：报错和堆栈、复现步骤、相关代码、git log、日志和配置、用户消息，并看主分支是否通过。 这一步不过滤、不判断相关性（<a class="id-ref" href="../prd/bug-prd.html#PRD-C">PRD-C</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> Hunt 假设与验证。</strong> 先列出找到的每条证据，再列 3 到 5 个可能的根因，按可能性排序（<a class="id-ref" href="../prd/bug-prd.html#PRD-B">PRD-B</a>）。 每个假设都要指向具体的证据（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）。 按顺序逐个验证：为每个假设设计一个只检验它的最小测试，记下预期和实际，判为确认或排除。 遇到第一个被确认的假设就停，此前不许动手修。</p>
-<p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> Hunt 修复与记录。</strong> 定位到具体的文件和行，只做针对根因的最小修复，不顺手重构（<a class="id-ref" href="../prd/bug-prd.html#PRD-B">PRD-B</a>）。 加一个回归测试（regression test，能抓住同一 bug 复发的测试），再跑全套测试确认没有新问题。 提交信息用 <code>fix:</code> 前缀；如果这个错误有普遍性，建议接着走 Heal。</p>
-<p><strong><a class="id-ref" href="#DSGN-E">DSGN-E</a> Hunt 深挖模式。</strong> 原因不明、跨多个服务的事故走深挖（<a class="id-ref" href="../prd/bug-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）。 先查遍日志、部署、监控、消息和配置变化，再列证据、标异常、排时间线，最后写事故报告并走 Report 提 issue。</p>
+<p><strong><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> 开头只问一句&quot;What do you need?&quot;，在 Report、Heal 中二选一。要找根因时不在这里做，改用 research（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>）。</p>
+<p><strong><a class="id-ref" href="#DSGN-B">DSGN-B</a> Hunt 收集证据。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。</p>
+<p><strong><a class="id-ref" href="#DSGN-C">DSGN-C</a> Hunt 假设与验证。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。</p>
+<p><strong><a class="id-ref" href="#DSGN-D">DSGN-D</a> Hunt 修复与记录。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。快速调试现在只在被要求时提交（find-unknowns 的 ARD-W）。</p>
+<p><strong><a class="id-ref" href="#DSGN-E">DSGN-E</a> Hunt 深挖模式。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。深入调查只出报告，用户要求时才走 Report 提 issue（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-F">DSGN-F</a> Report 写 issue。</strong> 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>）。 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。 标题用 <code>fix:</code> 或 <code>feat:</code>，walter-worker 自身的问题再加 <code>[coworker]</code> 前缀。 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。 标签用 <code>bug</code> 或 <code>enhancement</code>，walter-worker 自身的问题用 <code>coworker-bug</code> 或 <code>coworker-improvement</code>；是 AI 犯错时同时走 Heal。 目标仓库默认取当前仓库（<code>gh repo view</code>，不行就看 git remote），也可从项目目录里选（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。 提交前必须问用户&quot;提到这个仓库吗&quot;，用户确认才提交（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-G">DSGN-G</a> Heal 记录纠正。</strong> 用户纠正 AI 时，写一条 trace（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 识别纠正靠关键词，如 no、don&#x27;t、stop、wrong、never、&quot;I told you&quot;。 trace 追加到当前项目的 <code>.self-healing/traces/YYYY-MM-DD.yaml</code>，每天一个文件。 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。 category 五选一：code-conventions、workflow、security、architecture、tool-use。 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 没生效就告诉用户&quot;纠正只在手动跑 Heal 时记录&quot;；用户没明确要求，不安装也不注册（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <p><strong><a class="id-ref" href="#DSGN-H">DSGN-H</a> Heal 分析规律。</strong> 读所有 trace，按 category 分组，统计每条纠正出现的次数（<a class="id-ref" href="../prd/bug-prd.html#PRD-I">PRD-I</a>）。 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-H">ARD-H</a>）。 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。 最后报告分析了几条 trace、找到几个规律、写入几条规则。</p>
-<p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span> 会挡住交付：Hunt 先列证据、假设指向证据、先有假设再修、加回归测试、修复最小。 深挖报告要有证据和时间线。Report 要用户确认过仓库，有复现步骤，指明受影响的组件。 Heal 要报告 hook 状态，trace 类别合法，只有 2 次以上的规律生成规则。 <span class="lvl lvl--nice">NICE</span> 只提醒：查过 git log、附上建议修法、提醒积累后跑分析。</p>
+<p><strong><a class="id-ref" href="#DSGN-I">DSGN-I</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span> 会挡住交付。Hunt 的质量门已搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 Report 要用户确认过仓库，有复现步骤，指明受影响的组件。 Heal 要报告 hook 状态，trace 类别合法，只有 2 次以上的规律生成规则。 <span class="lvl lvl--nice">NICE</span> 只提醒：附上建议修法、提醒积累后跑分析。</p>
 <p><strong><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放位置。</strong> skill 在本仓库的 <a href="../../../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a>，不在 personal-skills（<a class="id-ref" href="../prd/bug-prd.html#PRD-J">PRD-J</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-K">DSGN-K</a> Hunt 搬到 research。</strong> <a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a>，以及 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 里 Hunt 的质量门，搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-O">ARD-O</a>）。 合并实现之前，这几条仍然描述现在的 <a href="../../../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a>；实现时把它们改成指向 find-unknowns 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（find-unknowns 的 PRD-AB）。</p>
+<p><strong><a class="id-ref" href="#DSGN-K">DSGN-K</a> Hunt 搬到 research。</strong> <a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a>，以及 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 里 Hunt 的质量门，搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-O">ARD-O</a>）。 已实现（2026-12-12）：这几条现在只指向 find-unknowns 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（find-unknowns 的 PRD-AB）。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/bug/</code> 下只有 SKILL.md 一个文件。 旧 bug-report 曾有 4 个测试场景，例如&quot;业务项目的 bug 应转去项目自己的 tracker&quot;，合并时被删（6086424）。 skill 是否好用，目前只能在真实场景里用一次再人工判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -163,13 +163,17 @@
 <td>2026-12-12</td>
 <td>spec-review 后：Solution 和 <a class="id-ref" href="#DSGN-K">DSGN-K</a> 注明 Hunt 的条款何时失效，以及提 issue 一步不跟着搬</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>find-unknowns 的 IMPL-C 实现：skill 只剩 Report 和 Heal；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 改成指向 find-unknowns 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a></td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/bug-prd.html"><span class="label">Previous</span>bug — 需求</a><a class="next" href="../decision-history/bug-decision-history.html"><span class="label">Next</span>bug — 决策记录</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 23</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 24</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>

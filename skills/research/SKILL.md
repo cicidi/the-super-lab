@@ -20,6 +20,8 @@ metadata:
     - investigate
     - debug
     - why is this failing
+    - fix this error
+    - what's wrong
     - root cause
     - grill
     - grill me
@@ -35,7 +37,6 @@ metadata:
     - help me think through this
     - surface unknowns
     - find my unknowns
-    - prototype
     - quiz me
     - 考考我
   source: Thariq Shihipar, "Finding Your Unknowns"; mattpocock/skills (grilling, grill-with-docs)

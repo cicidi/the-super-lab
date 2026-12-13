@@ -1,43 +1,40 @@
 ---
 name: bug
 description: |
-  Use when debugging, reporting bugs, or managing the self-healing loop.
-  Use when the user encounters an error, wants to file a bug, needs
-  systematic root cause investigation, or wants to record a correction
-  pattern for future prevention.
+  Use when reporting a bug or managing the self-healing loop. Use when the
+  user wants to file a GitHub issue, or wants to record a correction pattern
+  for future prevention. Finding the root cause of an error is the `research`
+  skill's job, not this one's.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
   triggers:
     - bug
-    - debug
     - report bug
     - file issue
     - self heal
     - self analyze
-    - fix this error
-    - what's wrong
-    - why is this failing
     - record correction
     - learn from mistakes
 ---
 
 # bug
 
-Three-branch skill covering the full bug lifecycle: hunt (find + fix root
-cause), report (file a GitHub issue), and heal (record corrections and
-analyze patterns for prevention).
+Two-branch skill: report (file a GitHub issue) and heal (record corrections
+and analyze patterns for prevention).
+
+Finding and fixing the root cause (formerly Branch A, Hunt) moved to the
+`research` skill: tell it what is failing and it picks the debug method.
 
 ## When to Use
 
-- Encountering an error or unexpected behavior that needs investigation
-- Unknown cause, multi-service failure, production outage, on-call (deep investigation)
 - Wanting to file a GitHub issue — on the current repo or another repo the user picks
 - The AI keeps making the same mistake and needs pattern-based prevention
 - User corrected the AI and wants that correction remembered
 
 ## When NOT to Use
 
+- Finding the root cause of an error, a failing test or a production problem → use `research`
 - Feature requests or enhancement proposals → use /feature
 - Code review of working code → use /spec-review (design review branch)
 - General questions about how something works → just ask
@@ -49,124 +46,8 @@ analyze patterns for prevention).
 Ask the user ONE question:
 
 > "What do you need?"
-> - **Hunt** — find and fix a bug (systematic root cause investigation)
 > - **Report** — file a GitHub issue (default: the current repo)
 > - **Heal** — record a correction and analyze patterns to prevent future mistakes
-
----
-
-## Branch A: Hunt — Scientific Debugging
-
-Hypothesis-driven root cause investigation. No guessing, no workarounds.
-Collect first, then reason with evidence. Two modes depending on scope.
-
-### Choose Mode
-
-- **Mode 1: Quick Debug** — known code bug, single service, stack trace available.
-  Follow Phases 1-5 below.
-- **Mode 2: Deep Investigation** — unknown cause, multi-service, production
-  outage, on-call. Follow "Mode 2: Deep Investigation" below.
-
-### Phase 1: Collect
-
-Gather ALL potentially relevant info before analyzing:
-- Error message + full stack trace
-- Failing test or reproduction steps
-- Code around the failure point (trace all callers and callees)
-- Recent git log (what changed? when did this start failing?)
-- Related logs, config values, env differences
-- Any user reports or messages about the issue
-- Does it pass on the main branch?
-- Do NOT filter or judge relevance yet — grab everything
-
-### Phase 2: Reason
-
-List evidence and form hypotheses:
-- List each piece of evidence found
-- 3-5 possible root causes, ranked by likelihood
-- Link each hypothesis to specific evidence
-  - H1 (most likely): ... — evidence: ...
-  - H2: ... — evidence: ...
-  - H3: ... — evidence: ...
-
-### Phase 3: Test Hypotheses
-
-For each hypothesis (test in order, stop at first confirmed):
-1. Define a minimal test that isolates this hypothesis
-2. Run the test
-3. Record expected vs actual → CONFIRMED or REJECTED
-
-### Phase 4: Fix
-
-Once a hypothesis is CONFIRMED:
-1. Identify the exact root cause (file:line)
-2. Apply a **minimal** fix — address only the root cause
-3. Add a regression test that would have caught this
-4. Run the full test suite — verify no regressions
-
-### Phase 5: Document
-
-- Commit with `fix:` conventional commit format: "fix: {desc} — root cause: {cause}"
-- If the pattern is generalizable, offer to run the heal branch
-
-### Mode 2: Deep Investigation
-
-Unknown cause, multi-service, production outage, on-call.
-
-1. **Collect** — exhaust all data sources before forming theories:
-   - Logs (all services, around the incident window)
-   - Git log / recent PRs / deployments
-   - Metrics, dashboards, alerts
-   - Messages: Slack, on-call pings, user reports
-   - Config changes, env diffs, infra changes
-   - Everything. Don't filter yet.
-2. **Reason** — build evidence list and timeline:
-   - List every finding from step 1
-   - Highlight anomalies: "this log line doesn't belong", "this metric spiked"
-   - Build timeline of events
-   - Form hypotheses linked to evidence
-3. **Investigate** — follow leads, verify root cause
-4. **Report** — structured report: problem, evidence, root cause, fix, prevention
-   (format below)
-5. **Issue** — file the report as a GitHub issue via Branch B: Report
-
-#### Investigation Report Format (Mode 2)
-
-```markdown
-## Investigation Report
-
-**Problem:** {description}
-**Duration:** {start} → {end or ongoing}
-**Impact:** {affected users/systems}
-
-## Root Cause
-{precise description}
-
-## Evidence
-1. {evidence}
-2. {evidence}
-
-## Timeline
-| Time | Event |
-|------|-------|
-| T1   | {event} |
-| T2   | {event} ← root cause here |
-
-## Fix
-{what to do}
-
-## Prevention
-{how to prevent recurrence}
-```
-
-### Hunt Rules
-
-- Never guess — every fix backed by evidence
-- Never fix symptoms instead of root cause
-- Never add workarounds for code you don't understand
-- Always add a regression test
-- If pattern is generalizable → log a heal trace (Branch C)
-- Use strongest model for complex investigations
 
 ---
 
@@ -254,12 +135,6 @@ A single correction does NOT trigger a rule — only repeated patterns (2+ occur
 
 ### MUST (block)
 
-- Hunt: evidence collected and listed before hypotheses
-- Hunt: every hypothesis linked to specific evidence
-- Hunt: hypotheses formed before any fix attempted
-- Hunt: regression test added
-- Hunt: fix is minimal (only root cause, no refactoring)
-- Hunt Mode 2: investigation report includes evidence and timeline
 - Report: target repo detected and confirmed by the user before filing
 - Report: reproduction steps included in issue
 - Report: affected skill/component identified
@@ -269,6 +144,5 @@ A single correction does NOT trigger a rule — only repeated patterns (2+ occur
 
 ### NICE (warn)
 
-- Hunt: git log checked for when the failure started
 - Report: suggested fix included
 - Heal: suggestion to run analyze after accumulating traces

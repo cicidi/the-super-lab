@@ -16,8 +16,8 @@ opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 
 ## Overview
 
-`bug` 管一个 bug 从发现到预防的全过程，分三条分支。2026-12-12 起找根因交给 research，合并实现后剩两条分支（PRD-K）。
-Hunt 指找出并修好 bug 的根因（root cause，问题最初的源头）。
+`bug` 管一个 bug 从发现到预防的全过程，现在分两条分支：Report 和 Heal。找根因 2026-12-12 起交给 research，已实现（PRD-K）。
+Hunt 是原来的第三条分支，指找出并修好 bug 的根因（root cause，问题最初的源头）。
 Report 指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。
 它由四个旧 skill 合成：bug-hunt、bug-report、self-heal、self-analyze（commit 6086424，2026-08-02）。
 Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来没见claude code 调用过他们"（ses_1417bab9，2026-06-23）。
@@ -38,7 +38,7 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 
 ## Functional Requirements
 
-**PRD-A 一个 skill，三条分支，先问再分。** 开始只问用户一个问题：Hunt、Report 还是 Heal。
+**PRD-A 一个 skill，两条分支，先问再分。** 开始只问用户一个问题：Report 还是 Heal。原来还有第三条分支 Hunt，见 PRD-K。
 证据：commit 6086424 把四个 skill 合成 `bug`；parent design 合并表的 `/bug` 一行。
 提出这次合并的那段对话没有找到，属于 UNKNOWN。
 
@@ -77,7 +77,7 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 现在这个 skill 位于本仓库的 `skills/bug/`（commit 93d4a4a）。
 
 **PRD-K 找根因交给 research。** Hunt 不再留在本 skill：找根因从 research 进，本 skill 只留 Report 和 Heal（ARD-O）。
-PRD-B、PRD-C、PRD-D 的规则搬到 find-unknowns 的 DSGN-Q。PRD-A 的三条分支在合并实现后变成两条。
+PRD-B、PRD-C、PRD-D 的规则搬到 find-unknowns 的 DSGN-Q。PRD-A 的三条分支已变成两条（2026-12-12 实现）。
 
 ## Out of Scope
 
@@ -98,3 +98,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | 2026-11-24 | PRD-C、D、F、H 的现状句改为已恢复（ARD-K、ARD-L、ARD-M） |
 | 2026-12-12 | 加 PRD-K：找根因交给 research，本 skill 只留 Report 和 Heal（ARD-O） |
 | 2026-12-12 | spec-review 后：Overview 注明找根因交给 research |
+| 2026-12-12 | find-unknowns 的 IMPL-C 实现：Overview 改成两条分支 |
