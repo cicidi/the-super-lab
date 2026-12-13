@@ -86,7 +86,7 @@ The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Befor
 
 ## Conventions
 
-See [CONVENTIONS.md](CONVENTIONS.md) for the project's conventions.
+The project's conventions are kept in a local `CONVENTIONS.md`. That file is git-ignored, so it is not in this repository.
 
 ## License
 
