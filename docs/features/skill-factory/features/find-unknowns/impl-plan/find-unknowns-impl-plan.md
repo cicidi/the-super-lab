@@ -138,7 +138,10 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 **目标：** 让三个地方装上的 skill 和仓库一致：Claude Code（`~/.claude/skills/`）、Cursor（`~/.cursor/skills/`）、OpenCode（`~/.config/opencode/skills/the-super-lab/`）。
 
-- walter-worker 的安装脚本从 master 那份检出部署（`setup/install.sh` 第 20 到 26 行），不是从这个工作目录。所以要等合并进 master、那份检出更新之后再跑，或者用环境变量 `THE_SUPER_LAB_DIR` 指到这里。
+- walter-worker 的安装脚本从 master 那份检出部署（`setup/install.sh` 第 20 到 26 行），不是从这个工作目录。所以要等合并进 master、那份检出更新之后再跑。不要用环境变量 `THE_SUPER_LAB_DIR` 指到这个工作目录，原因见下一条。
+- `~/.cursor/skills/` 下的大多数 skill，以及 `~/.claude/skills/` 下的 spec-review 和 spec-write，是指向 master 检出的链接。从别的目录部署时，安装脚本会顺着链接把文件写进 master 检出。
+- 从别的目录部署还会删掉只存在于 master 检出里的 skill 的已安装副本（2026-12-13 时是没提交的 import-media），并把 OpenCode 的链接全部改指到那个目录。
+- 合并之前只想让 Claude Code 先用上：把这个分支里改过的 skill 文件直接复制到 `~/.claude/skills/` 下不是链接的目录，其余两处等合并后重跑安装脚本。
 - 安装脚本会按安装清单 `~/.coworker/install-manifest.json` 删掉上次装过、这次不再产生的路径（第 941 到 1017 行）。清单里有 `grilling` 和 `grill-with-docs`，重跑就会删掉它们已安装的副本，不询问。所以运行之前先问用户。
 - Cursor 和 OpenCode 那边是指向仓库目录的链接；目录删掉以后链接会悬空，要确认安装脚本清掉了它们。
 - `~/.claude/settings.json` 的 `skillOverrides`：`research` 一项改成显示描述（PRD-AG）；`grilling` 一项删掉。两处都是问过用户再改。`bug` 一项不动。
@@ -184,3 +187,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 2026-12-12 | spec-review 后：把必须改的位置抄进各任务；加 IMPL-H；IMPL-G 写明安装脚本会删什么、从哪里部署；改正关于检查脚本的一句（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
 | 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
+| 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |

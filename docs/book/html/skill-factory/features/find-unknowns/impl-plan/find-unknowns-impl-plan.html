@@ -153,7 +153,10 @@
 <h3 id="IMPL-G"><a class="id-ref" href="#IMPL-G">IMPL-G</a> — 同步已安装的副本和用户设置</h3>
 <p><strong>目标：</strong> 让三个地方装上的 skill 和仓库一致：Claude Code（<code>~/.claude/skills/</code>）、Cursor（<code>~/.cursor/skills/</code>）、OpenCode（<code>~/.config/opencode/skills/the-super-lab/</code>）。</p>
 <ul>
-<li>walter-worker 的安装脚本从 master 那份检出部署（<code>setup/install.sh</code> 第 20 到 26 行），不是从这个工作目录。所以要等合并进 master、那份检出更新之后再跑，或者用环境变量 <code>THE_SUPER_LAB_DIR</code> 指到这里。</li>
+<li>walter-worker 的安装脚本从 master 那份检出部署（<code>setup/install.sh</code> 第 20 到 26 行），不是从这个工作目录。所以要等合并进 master、那份检出更新之后再跑。不要用环境变量 <code>THE_SUPER_LAB_DIR</code> 指到这个工作目录，原因见下一条。</li>
+<li><code>~/.cursor/skills/</code> 下的大多数 skill，以及 <code>~/.claude/skills/</code> 下的 spec-review 和 spec-write，是指向 master 检出的链接。从别的目录部署时，安装脚本会顺着链接把文件写进 master 检出。</li>
+<li>从别的目录部署还会删掉只存在于 master 检出里的 skill 的已安装副本（2026-12-13 时是没提交的 import-media），并把 OpenCode 的链接全部改指到那个目录。</li>
+<li>合并之前只想让 Claude Code 先用上：把这个分支里改过的 skill 文件直接复制到 <code>~/.claude/skills/</code> 下不是链接的目录，其余两处等合并后重跑安装脚本。</li>
 <li>安装脚本会按安装清单 <code>~/.coworker/install-manifest.json</code> 删掉上次装过、这次不再产生的路径（第 941 到 1017 行）。清单里有 <code>grilling</code> 和 <code>grill-with-docs</code>，重跑就会删掉它们已安装的副本，不询问。所以运行之前先问用户。</li>
 <li>Cursor 和 OpenCode 那边是指向仓库目录的链接；目录删掉以后链接会悬空，要确认安装脚本清掉了它们。</li>
 <li><code>~/.claude/settings.json</code> 的 <code>skillOverrides</code>：<code>research</code> 一项改成显示描述（<a class="id-ref" href="../prd/find-unknowns-prd.html#PRD-AG">PRD-AG</a>）；<code>grilling</code> 一项删掉。两处都是问过用户再改。<code>bug</code> 一项不动。</li>
@@ -204,13 +207,17 @@
 <td>2026-12-12</td>
 <td><a class="id-ref" href="#IMPL-A">IMPL-A</a> 的审查后：判断表归到 <a href="../../../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a></td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td><a class="id-ref" href="#IMPL-G">IMPL-G</a>：不再建议把 <code>THE_SUPER_LAB_DIR</code> 指到工作目录，写明原因和合并前的做法</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/find-unknowns-design.html"><span class="label">Previous</span>research — 动手前找出未知</a><a class="next" href="../test-plan/find-unknowns-test-plan.html"><span class="label">Next</span>research — 测试计划</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 28</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 29</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../../../assets/app.js"></script>
