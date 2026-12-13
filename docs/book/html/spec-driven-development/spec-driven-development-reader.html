@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 4311c42 -->
+<!-- SDD reader · source .md · git d7093e0 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -422,7 +422,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
 │       ├── document-standard/   sub-feature：文档标准和 reader HTML
-│       └── research-standard/   sub-feature：研究类题目的文档标准
+│       ├── research-standard/   sub-feature：研究类题目的文档标准
+│       └── spec-cleanup/        sub-feature：清理旧的调研和原始材料
 └── skill-factory/               peer feature：skill 的生产和管理</code></pre>
 <p><strong>peer 还是 sub-feature：</strong> 一项工作如果可以单独写 PRD、单独交付，就放在 <code>docs/features/</code> 下面做 peer feature，不要放进 <code>spec-driven-development/features/</code> 里面。</p>
 <table><thead><tr>
@@ -460,6 +461,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>sub-feature</td>
 <td>研究类题目的文档标准</td>
 <td><a href="features/research-standard/design/research-standard-design.html">research-standard design</a></td>
+</tr>
+<tr>
+<td>spec-cleanup</td>
+<td>sub-feature</td>
+<td>定期清理没人引用的旧调研和原始材料</td>
+<td><a href="features/spec-cleanup/design/spec-cleanup-design.html">spec-cleanup design</a></td>
 </tr>
 </tbody></table>
 <h4 id="子问题归属">子问题归属</h4>
@@ -593,7 +600,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>test-plan</td>
-<td>只有 parent 一份：<a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。sub-feature 不另写</td>
+<td>parent 一份：<a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW）</td>
 </tr>
 <tr>
 <td>reader HTML</td>
@@ -1408,6 +1415,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-13</td>
 <td>术语表：GitHub Pages 不再使用（ARD-DA）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>新增 sub-feature spec-cleanup（ARD-CW）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -2824,6 +2835,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句</td>
 </tr>
 <tr>
+<td>ARD-CW</td>
+<td>2026-12-12</td>
+<td>新增 sub-feature spec-cleanup：<code>raw/</code> 和 <code>research/</code> 里超过三个月、没人引用的内容定期清理，人确认后才删</td>
+</tr>
+<tr>
 <td>ARD-CV</td>
 <td>2026-12-12</td>
 <td>academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理</td>
@@ -3355,6 +3371,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>代价。</strong> 单看一个内页，看不出它是第几次生成的，要回首页看。</p>
 <p><strong>放弃的方案。</strong> 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 <code>feat/spec-cleanup</code> 用掉，所以这里跳过它。</p>
+<a id="ard-cw"></a>
+<h4 id="ARD-CW">ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期</h4>
+<p><strong>原因。</strong> 用户 2026-12-12 说 <code>raw/</code> 和 <code>research/</code> 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。</p>
+<p><strong>规则。</strong> 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 <a href="features/spec-cleanup/decision-history/spec-cleanup-decision-history.html">spec-cleanup decision-history</a>。</p>
+<p>它有自己的 impl-plan 和 test-plan。design 原来写“test-plan 只有 parent 一份，sub-feature 不另写”，那一行已改成允许这个例外。</p>
+<p><strong>放弃的方案。</strong> 不设保留期，照旧只移不删；把规则并进 document-standard，不单设 sub-feature（agent 考虑过，没有推荐：清理有自己的脚本和测试）。</p>
 <a id="ard-cv"></a>
 <h4 id="ARD-CV">ARD-CV — academic-research-skills 只用于个人课题</h4>
 <p><strong>原因。</strong> 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。</p>
@@ -4076,6 +4098,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-13</td>
 <td>新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>新增 ARD-CW（sub-feature spec-cleanup）</td>
 </tr>
 </tbody></table>
 </div>

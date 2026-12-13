@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Cleanup — 清理旧的调研和原始材料的设计 · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../../../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="spec-cleanup-design.html">spec-cleanup</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-cleanup-prd.html"><span class="tree-ord">1</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-cleanup-decision-history.html"><span class="tree-ord">2</span>Spec Cleanup — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="spec-cleanup-design.html" aria-current="page"><span class="tree-ord">3</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/spec-cleanup-impl-plan.html"><span class="tree-ord">4</span>Spec Cleanup — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-cleanup-test-plan.html"><span class="tree-ord">5</span>Spec Cleanup — 测试计划</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>features</span> / <span>spec-cleanup</span> / <span>design</span> / <span>Spec Cleanup — 清理旧的调研和原始材料的设计</span></nav>
+    <article class="doc" data-doc="spec-driven-development/features/spec-cleanup/design/spec-cleanup-design">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>Spec Cleanup — 清理旧的调研和原始材料的设计</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/features/spec-cleanup/design/spec-cleanup-design.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-cleanup--清理旧的调研和原始材料的设计">Spec Cleanup — 清理旧的调研和原始材料的设计</h2>
+<p>本篇说明清理功能打算怎么工作。它还没有实现。 需求见 <a href="../prd/spec-cleanup-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-cleanup-decision-history.html">decision-history</a>，任务见 <a href="../impl-plan/spec-cleanup-impl-plan.html">impl-plan</a>，验收见 <a href="../test-plan/spec-cleanup-test-plan.html">test-plan</a>。</p>
+<h3 id="problem-statement">Problem Statement</h3>
+<p><code>raw/</code> 和 <code>research/</code> 两类目录只增不减。 2026-12-12 的只读试算里，walter-worker 仓库有 185 个这样的文件，其中 132 个超过三个月，而且没有任何提交了的文件提到它们。 它们占的空间不大（一共约 4 MB），问题是看不过来：打开一个 feature 的目录，分不清哪些还有用。</p>
+<p>直接删又有两个风险。<code>raw/</code> 被 git 忽略，删了找不回来；有些结论只写在这些材料里，还没有进规格。</p>
+<h3 id="solution">Solution</h3>
+<p>清理分两步，由两个脚本完成。</p>
+<p>第一步是扫描，只读。它找出候选，写成一份清单。 第二步是执行。人看过清单并确认之后，由人自己在终端上运行它；它只删清单里确认过的项，而且删之前还要人当场再输入一次确认。</p>
+<p>两步之间有一件脚本做不了的事，由 agent 来做：读候选的内容，判断里面有没有还没进规格的结论，以及部分被引用的文件该留哪几节。</p>
+<h3 id="user-stories">User Stories</h3>
+<ul>
+<li>作为规格的作者，我运行扫描，得到一份清单，上面写着每个候选为什么是候选。</li>
+<li>作为规格的作者，我在清单上确认要删的项，再运行执行，只有这些项被删。</li>
+<li>作为规格的作者，我把扫描挂到定时任务上，它每次只给我一份新清单，不动任何文件。</li>
+</ul>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
+<ul>
+<li>脚本只做能可靠判断的事：算文件多旧，查有没有被引用，比较内容是否完全相同。要读懂内容才能判断的事交给 agent（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-D">ARD-D</a>、<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-E">ARD-E</a>、<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-G">ARD-G</a>）。</li>
+<li>判断“是否被引用”时宁可多留。拿不准的算被引用（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。</li>
+<li>扫描和执行是两个脚本，扫描脚本里没有删除文件的代码，这样定时运行永远碰不到删除（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>、<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-F">ARD-F</a>）。</li>
+<li>执行脚本不信任清单：清单是一份谁都能改的文本文件，所以每一项在删之前都重新检查一遍（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</li>
+</ul>
+<h3 id="design">Design</h3>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 两步：扫描和执行（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a>）。</strong> 扫描脚本只读文件，输出一份清单。执行脚本读一份清单，只删其中标了“确认”的项。没有清单，或者清单里没有确认过的项，执行脚本什么都不删。 两个脚本是两个文件。扫描脚本里不出现删除、移动或改写文件的调用，测试会查这一点。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 扫哪里（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a>）。</strong> 扫描的是仓库里 <code>docs/features/</code> 下所有名叫 <code>raw</code> 或 <code>research</code> 的目录，包括子 feature 里的。 一个仓库有多个工作目录时，用 <code>git worktree list</code> 列出它们，逐个扫，每个工作目录出自己的清单。 提交到 git 的文件在每个工作目录里都有一份，它只在主工作目录（<code>git worktree list</code> 的第一行）的清单里出现一次。 清理功能自己的目录 <code>docs/state/spec-cleanup/</code> 不扫。 脚本接收仓库路径作参数，所以同一个脚本可以用在别的用 SDD 的仓库上。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 多久算旧（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-D">PRD-D</a>）。</strong> 期限是三个月，按 90 天算。 被 git 忽略的文件看最后修改时间。提交到 git 的文件看最后一次改动它的提交的时间。 最后修改时间是被忽略的文件唯一可用的依据。复制或重新导出会让它变新，文件就多留一阵；这个方向是安全的。 反过来不安全：保留原时间的复制（解压、带时间的拷贝）会让刚放进来的文件看起来很旧。脚本分不出来，所以清单里写出最后修改时间，时间完全相同的一批文件由人判断。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 什么算被引用（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>）。</strong> 脚本在三处找对这个文件的引用：</p>
+<ol>
+<li>这个仓库每个工作目录里的文本文件，提交了的和还没提交的都算（一份没提交的规格草稿也会引用材料）。清理功能自己的 <code>docs/state/spec-cleanup/</code> 不算：那里的清单和日志提到了每一个候选。<code>raw/</code> 和 <code>research/</code> 目录里的文件互相引用不算，否则没人用的材料会互相保住。</li>
+<li>这个仓库所有分支的提交信息。审查报告就是靠提交信息里的 <code>Spec-Review:</code> 一行被引用的。</li>
+<li>tracker 里没有关闭的 issue 的正文和评论。tracker 是哪个仓库由参数给出；没给时读 <code>tracker:</code> 那一行，先找项目的 <code>CLAUDE.local.md</code>，再找 <code>~/.claude/CLAUDE.md</code>。要把没关闭的 issue 全部读完（<code>gh</code> 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。</li>
+</ol>
+<p>匹配时先找完整的相对路径。只出现文件名、而这个名字在仓库里唯一时，也算引用。 只出现文件名、而同名文件不止一个时（例如 <code>index.html</code>），分不清指的是哪一个。按“拿不准的算被引用”，同名的文件都不进删除候选，清单里单列一节“可能被引用”，写出提到它的那句话，不给删除建议。 提到一个目录，等于引用了这个目录下的所有文件。算数的只有能对上唯一一个目录的路径，而且这个目录在某个 <code>raw</code> 或 <code>research</code> 目录之下（例如 <code>raw/notes/</code>）。只写 <code>raw/</code> 本身不算，否则什么都清不掉。 只写了一个目录名、没有带路径的（例如一句话里出现 <code>html-ppt/</code>），分不清是在引用还是只是提到，这个目录下的文件也进“可能被引用”一节。 “可能被引用”一节里的行，人看过那句话之后仍然可以确认删除；脚本只是不替人建议。 导出的网页目录（一个目录里有 <code>.html</code>，还有它用到的样式、脚本或图片）当成一个整体：其中任何一个文件被引用，或者目录被提到，整个目录都留；都没有，整个目录在清单里占一行。只删其中一部分会让留下的网页打不开。 目录占的那一行下面，列出目录里每个文件的路径和校验和。 带锚点或行号的引用，记下它指向文件的哪一部分，给 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 用。 tracker 查不到（没登录或没有网络）时，清单开头写明“没有查 tracker”，执行脚本拒绝按这份清单删除（<a class="id-ref" href="#QUES-D">QUES-D</a>）。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 候选分四类（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）。</strong> 扫描把每个旧文件归到下面一类：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>类别</th>
+<th>条件</th>
+<th>清单里的建议</th>
+</tr></thead><tbody>
+<tr>
+<td>整份可删</td>
+<td>超过期限，三处都没有引用</td>
+<td>删除</td>
+</tr>
+<tr>
+<td>部分清理</td>
+<td>超过期限，有引用，但只指向其中一部分</td>
+<td>留下被引用的部分，其余删除（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）</td>
+</tr>
+<tr>
+<td>重复</td>
+<td>和另一个文件内容完全相同</td>
+<td>留一份（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
+</tr>
+<tr>
+<td>先搬再清</td>
+<td>agent 读后发现里面有还没进规格的结论</td>
+<td>不删，先搬进规格（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）</td>
+</tr>
+</tbody></table></div>
+<p>不到期限的文件，和整份被引用的文件，不进清单。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 部分清理（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>）。</strong> 只对超过 200 行的文本文件做（<a class="id-ref" href="#QUES-A">QUES-A</a>）；更短的文件只要有引用就整份保留。 留哪几节由 agent 提出，写进清单：这一行的建议是“保留第几行到第几行”。动手裁剪的是执行脚本，不是 agent；它和整份删除走同一套检查（确认、校验和、有效期、日志）。裁掉的内容同样找不回来。 引用带锚点或行号时，被指向的那几节算被引用。 引用只写了路径、没指明哪一节时，agent 去读引用它的那句话，判断它依据的是哪几节，把结果写进清单，由人确认。 清理一个文件的一部分时，在文件开头加一行，写明哪天清掉了哪些节，免得后来的人以为文件本来就这么短。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和结论（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a>）。</strong> 脚本分不出证据和结论，这一步由 agent 做。 对清单里每个文本文件，agent 读内容，找其中的结论和决定，再到同一个 feature 的规格文档里找有没有对应的条款。 找不到对应条款的，这个文件改归“先搬再清”一类，清单里写明是哪一条结论、建议搬到哪份文档。搬的动作走 spec-write，不由清理功能自己写规格。 图片、导出的网页这类不是文本的文件不做这一步，只看有没有被引用。 agent 读完一个文本文件，在清单这一行的“内容已读”栏里写上结果（没有未进规格的结论，或者是哪一条）。这一栏空着的文本文件，执行脚本不删。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 重复（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）。</strong> 两个文件的校验和（对文件内容算出的一串固定长度的数，内容相同它就相同）相同，就是完全重复，不管它们多旧。这是 <a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a>“超过三个月才清”的一个例外：多出来的那份不含任何别处没有的内容。 保留哪一份：有引用的留；都没有引用的留较新的；两份都有引用时两份都留，不进清单。 只是相近的文件（去掉空白之后相同，或者同名但内容不同），清单里单列一节给人看，不给删除建议。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 清单（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a>）。</strong> 清单是一份 markdown 文件，放在 <code>docs/state/spec-cleanup/&lt;日期&gt;-candidates.md</code>，只在本地。 清单开头写明：生成时间、这个工作目录的绝对路径、有没有查 tracker、读了多少个 issue。 每个候选一行：路径、大小、最后改动的日期、类别、为什么是候选、扫描时找到的引用（没有就写“无”）、建议怎么处理、文件的校验和、“内容已读”栏、“确认”栏。 “重复”一类的行还写上要保留的那一份的路径和校验和。 用户在“确认”栏里写上确认，或者在对话里说确认哪几项，由 agent 代填。代填只是省了打字，它本身不能让任何文件被删：删除还要过 <a class="id-ref" href="#DSGN-J">DSGN-J</a> 的当场确认。 一份清单的有效期是 7 天（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 执行删除（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a>）。</strong> 执行脚本只能由人在终端上运行。它先打印将要删除的每一项，然后要求当场输入将要删除的项数；输入不对就什么都不删。它的输入不是终端时（agent 的会话、定时任务、管道）直接拒绝。脚本没有任何能跳过询问的参数或环境变量。加 <code>--dry-run</code> 时只做检查和打印，不询问也不删。 这道关挡住的是无意的运行和定时运行。它挡不住存心绕过：程序可以伪造一个终端，本 feature 的测试就是这样给输入的。所以另有一条给 agent 的规则：不运行执行脚本，也不用别的办法替人删（<code>CLEANUP.md</code>，<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AE">TST-AE</a>）。</p>
+<p>顺序是：先做下面的检查，再打印通过检查的项和被跳过的项（带原因），然后要人输入通过检查的项数。</p>
+<p>清单开头记的工作目录路径和当前的不一样时，整份清单拒绝。 删之前对每个确认过的项重新检查，任何一条不满足就跳过这一项并报告原因：</p>
+<ul>
+<li>把路径里的符号链接全部解开之后，它仍在这个工作目录之内，在 <code>docs/features/</code> 下某个 <code>raw</code> 或 <code>research</code> 目录里；它是普通文件，不是符号链接。</li>
+<li>文件的校验和和清单里记的一样。不一样说明扫描之后有人改过它。</li>
+<li>重新在三处查一遍引用，结果和清单里记的一样。“整份可删”的行记的是“无”，所以现在也必须没有；“部分清理”和“可能被引用”的行本来就有引用，要求的是没有多出新的。清单能用 7 天，这期间可能有人引用了它。这时 tracker 查不到，整份清单拒绝。</li>
+<li>类别不是“先搬再清”。这一类即使被确认也不删。</li>
+<li>文本文件的“内容已读”栏不是空的（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。</li>
+<li>“重复”一类：要保留的那一份还在，校验和没变。否则删掉这一份就没有副本了。</li>
+</ul>
+<p>目录占一行的（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 的网页目录），对目录里每个文件做上面的检查。有一个文件没通过，或者目录里多了清单上没有的文件，整行跳过。</p>
+<p>被 git 忽略的文件直接删除。提交到 git 的文件用 <code>git rm</code> 移除，但不提交；提交照常由人决定，走 SDD 的提交规则。 每处理一项，在 <code>docs/state/spec-cleanup/log.md</code> 里追加一行：日期、用的是哪份清单、路径、校验和、删了还是跳过、跳过的原因。这份日志只记做了什么，不保存内容。 删除是直接删，不经过回收目录；要不要加回收目录还没有问过用户（<a class="id-ref" href="#QUES-G">QUES-G</a>）。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 定时运行（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a>）。</strong> 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。 挂在哪种定时任务上还没有定（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
+<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 清理优先级的文字（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-J">PRD-J</a>）。</strong> <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure 在最前面加一步：先清 <code>raw/</code> 和 <code>research/</code> 里超过三个月、没人引用的内容，做法见本 feature。 加了这一步，后面各步的编号都会加一，所以本 feature 的文档按内容称呼它们，不写第几步。 原来排第一的那一步（把重复陈述的事实换成链接）里有一句“This comes first”，要改掉，它不再是第一步。 “research 和长日志移到 feature 的被忽略的目录”那一步保留，补一句：移过去的材料受本 feature 的保留期约束。 <a href="../../../../../../../skills/spec-organize/SPEC-HEALTH.md"><code>SPEC-HEALTH.md</code></a> 的 Duplication 一节加一个指向本 feature 的链接。</p>
+<p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 规则和脚本放在哪（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a>）。</strong> 脚本放在 <code>skills/spec-organize/</code> 的顶层。安装脚本会把 skill 目录顶层的文件复制到已安装的位置，别的仓库才用得到它。 agent 要做的步骤（<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）写成 <code>skills/spec-organize/CLEANUP.md</code>，在 <code>SKILL.md</code> 里加一行指向它，需要时才读。不为清理新建一个 skill。</p>
+<h3 id="testing-decisions">Testing Decisions</h3>
+<ul>
+<li>脚本的判断用一个临时建的小仓库来测，里面摆好各种情况的文件：旧的没人引用、旧的被文档引用、只被提交信息引用、新的没人引用、完全重复。</li>
+<li>查 tracker 的那一步在测试里用一份假的 issue 列表代替，不真的访问网络。</li>
+<li>agent 做的两步（<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）没法用脚本测，用固定的场景让 agent 跑，人对照预期来判。</li>
+<li>最要紧的几条单独测：没有确认就什么都不删；没有终端就什么都不删；清单被改坏时什么都不删；扫描脚本里没有删除的代码。</li>
+</ul>
+<h3 id="out-of-scope">Out of Scope</h3>
+<ul>
+<li><code>docs/state/</code> 目录（<a class="id-ref" href="#QUES-C">QUES-C</a>）。清理功能把自己的清单和日志放在 <code>docs/state/spec-cleanup/</code> 下，这只是放东西的地方，不代表它清这个目录。</li>
+<li>规格正文里重复陈述的事实，已有别的规则管（PRD 的 Out of Scope）。</li>
+<li>把结论搬进规格的动作本身。清理功能只指出要搬什么，搬由 spec-write 做。</li>
+</ul>
+<h3 id="further-notes">Further Notes</h3>
+<p>下面几处是 agent 写设计时补的细节，用户确认的九个答案里没有它们：</p>
+<ul>
+<li><a class="id-ref" href="#DSGN-C">DSGN-C</a> 把三个月算成 90 天。</li>
+<li><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的同名文件怎么处理、目录内互相引用不算、提到目录等于引用目录下所有文件、网页目录当整体、查不到 tracker 就不许删。</li>
+<li><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的 200 行门槛，和在文件开头留一行说明。</li>
+<li><a class="id-ref" href="#DSGN-I">DSGN-I</a> 的清单放哪里、有哪些栏、7 天有效。</li>
+<li><a class="id-ref" href="#DSGN-J">DSGN-J</a> 的终端确认、<code>--dry-run</code>、删之前的五项复查、日志、<code>git rm</code> 之后不提交。</li>
+<li><a class="id-ref" href="#DSGN-A">DSGN-A</a> 的两个脚本分成两个文件。</li>
+<li><a class="id-ref" href="#DSGN-M">DSGN-M</a> 的放置位置。</li>
+</ul>
+<p>其中 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 的两个文件、<a class="id-ref" href="#DSGN-D">DSGN-D</a> 的后三条、<a class="id-ref" href="#DSGN-F">DSGN-F</a> 由执行脚本裁剪、<a class="id-ref" href="#DSGN-J">DSGN-J</a> 的终端确认和复查，是 2026-12-13 独立审查之后改的。审查发现“没有人确认就不删”这句话在初版里没有机制保证。</p>
+<p>2026-12-12 的试算用的是一个更粗的算法：只查提交了的文本文件里有没有出现路径或文件名，没有查提交信息和 tracker。所以 132 这个数只会比按本设计算出来的多。</p>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
+<ul>
+<li><strong>删之前不确认，或者先移到回收目录。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>。</li>
+<li><strong>只看提交了的文档来判断引用。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-B">ARD-B</a>。审查报告会被误删。</li>
+<li><strong>有一处引用就整份保留。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-D">ARD-D</a>。</li>
+<li><strong>新建一个专门的 skill。</strong> 没有采用：agent 的步骤只有两步，放在 spec-organize 的一份文件里就够了。</li>
+<li><strong>用一个脚本同时扫描和删除，靠一个参数区分。</strong> 没有采用：定时任务里写错一个参数就会删东西。</li>
+<li><strong>让 agent 在对话里得到确认后自己运行执行脚本。</strong> 没有采用：那样“人确认过”只是 agent 的一句话，没有东西能核对。</li>
+</ul>
+<h3 id="drawbacks">Drawbacks</h3>
+<ul>
+<li>清理不是全自动的。每一轮都要人看清单，agent 还要读候选的内容。</li>
+<li>查提交信息和 tracker 让扫描变慢，而且依赖网络。</li>
+<li>判断引用时宁可多留，所以总会剩下一些其实没用的文件。</li>
+</ul>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>风险</th>
+<th>缓解</th>
+</tr></thead><tbody>
+<tr>
+<td>误删还有用的证据，而且找不回来</td>
+<td>三处查引用；拿不准算被引用；人在终端上当场确认后才删；删之前复查路径、校验和和引用</td>
+</tr>
+<tr>
+<td>清单被人或 agent 改坏，指到了范围之外的文件</td>
+<td>执行脚本不信任清单，逐项检查路径在不在范围内、是不是普通文件（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）</td>
+</tr>
+<tr>
+<td>agent 自己替人“确认”并执行</td>
+<td>执行脚本的输入不是终端就拒绝，挡住无意的运行；存心绕过靠给 agent 的规则和 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AE">TST-AE</a> 来守（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）</td>
+</tr>
+<tr>
+<td>结论只在 <code>raw/</code> 里，随文件一起被删</td>
+<td>agent 先读内容，归到“先搬再清”一类（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）</td>
+</tr>
+<tr>
+<td>定时运行时误删</td>
+<td>扫描脚本里没有删除的代码；执行脚本没有终端就拒绝（<a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a>）</td>
+</tr>
+<tr>
+<td>清单过了很久才确认，期间文件变了或被人引用了</td>
+<td>清单 7 天有效；执行前复查校验和并重新查引用（<a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>）</td>
+</tr>
+<tr>
+<td>一个工作目录里的材料被另一个工作目录的文档引用</td>
+<td>UNKNOWN 会不会发生。查引用时每个工作目录的文本文件都找（<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#QUES-F">QUES-F</a>）</td>
+</tr>
+</tbody></table></div>
+<h3 id="open-questions">Open Questions</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>问题</th>
+<th>目前答案</th>
+<th>Owner</th>
+<th>Blocking</th>
+</tr></thead><tbody>
+<tr>
+<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td>文件多长才值得做部分清理（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）？</td>
+<td>agent 提的是 200 行，用户没有确认</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
+<td>一份清单多久过期（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）？</td>
+<td>agent 提的是 7 天，用户没有确认</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td><code>docs/state/</code> 要不要也清？</td>
+<td>用户没有提到，这次不清</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>tracker 查不到时，是不许删，还是只凭另外两处的结果删（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）？</td>
+<td>agent 写的是不许删，用户没有确认</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>扫描挂在哪种定时任务上，多久跑一次（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）？</td>
+<td>UNKNOWN，用户只说了“定期”</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
+<td>引用要不要跨工作目录查（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）？</td>
+<td>agent 写的是要查，用户没有确认</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td>删除是直接删，还是先移到一个回收目录、过一段时间再真的删（<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>）？</td>
+<td>agent 写的是直接删，理由是回收目录又成了一个没人看的地方；这个选项没有问过用户</td>
+<td>cicidi</td>
+<td>yes</td>
+</tr>
+</tbody></table></div>
+<h3 id="reversibility">Reversibility</h3>
+<ul>
+<li>扫描只读，随时可以停用，不留痕迹（清单文件除外）。</li>
+<li>删除被 git 忽略的文件不可逆。这是本功能唯一不可逆的动作，所以它前面有人的确认。</li>
+<li>删除提交到 git 的文件可以从 git 历史里恢复。</li>
+<li><a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 里加的那一步可以直接删掉，不影响别的步骤。</li>
+</ul>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-12</td>
+<td>初版：<a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-M">DSGN-M</a>，<a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-F">QUES-F</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>第二轮审查后：引用复查改成“和扫描时一样”；目录行带逐个文件的清单；重复行复查保留的那一份；提到目录的规则收紧；说明终端这道关挡不住存心绕过</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>独立审查后：执行脚本要终端确认并逐项复查；扫描和执行分成两个文件；部分清理由执行脚本做；同名文件、目录、网页目录的引用规则；新增 <a class="id-ref" href="#QUES-G">QUES-G</a></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-cleanup-prd.html"><span class="label">Previous</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a><a class="next" href="../impl-plan/spec-cleanup-impl-plan.html"><span class="label">Next</span>Spec Cleanup — 实现计划</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>
