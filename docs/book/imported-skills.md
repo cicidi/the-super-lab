@@ -62,7 +62,7 @@ When adapting these skills, three principles were followed:
 | Adaptation | What Changed | Why |
 |---|---|---|
 | **Terminology** | "ticket" → "brief" for decision tickets | Disambiguate from to-tickets' build tickets; avoids confusion between "deciding what to build" and "building it" |
-| **Pluggable Skill Interfaces** | Hardcoded skill references replaced with 4 configurable interfaces (interview, investigate, prototype, tracker) | Matt's version referenced specific skills by name. This version lets projects swap in their own — e.g., ai-coworker's `research` for `investigate` |
+| **Pluggable Skill Interfaces** | Hardcoded skill references replaced with 4 configurable interfaces (interview, lookup, prototype, tracker) | Matt's version referenced specific skills by name. This version lets projects swap in their own — e.g., ai-coworker's `research` for `investigate` |
 | **Delivery Review Gate** | New checkpoint on task brief resolution: `.md` deliverables → `doc-review`, code deliverables → `matt-code-review` | Quality gate — no deliverable leaves a brief without review |
 | **Doc-Organize: MkDocs-Ready** | Standing requirement that all documents produced are MkDocs-deployable (INDEX.md maintained, kebab-case naming, `mkdocs.yml` nav updated) | Ensures the entire decision trail is a publishable GitHub Pages site, not a pile of scratch files |
 | **Spec Creation + Doc-Review Checkpoint** | New pipeline segment after map completion: `wayfinder` → `to-spec` → `doc-review` → `to-tickets` | Closes the loop — decisions become a spec, spec gets reviewed, reviewed spec becomes build tickets |
@@ -180,7 +180,7 @@ Matt Pocock's skill collection includes several other skills. The following were
 
 | Skill | Why Excluded |
 |---|---|
-| `research` | ai-coworker has its own `research` skill — wayfinder's investigate interface points to it instead |
+| `research` | ai-coworker has its own `research` skill — wayfinder's lookup interface points to it instead |
 | `setup-matt-pocock-skills` | Replaced by ai-coworker's `init` / `project` flow |
 | `triage` | Not needed by the wayfinder → to-tickets pipeline |
 | `tdd` | ai-coworker's `auto-tdd` is a multi-agent superset |
