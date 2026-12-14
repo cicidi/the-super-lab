@@ -1,15 +1,16 @@
 ---
 name: research
 description: |
-  research, look up, find out, investigate, debug, why is this failing, root
-  cause, grill me, interview me, stress-test a plan, compare approaches, which
-  option, design doc, brainstorm, quiz me. The one entry for finding things
-  out: it works out what you want and picks the method itself. Use when the
-  user is unsure how to start or asks "what am I missing", wants a plan
+  research, look up, find out, investigate, debug, a failing test, "this test
+  failed", 测试挂了, 报错, why is this failing, root cause, grill me, interview
+  me, stress-test a plan, compare approaches, which option, design doc,
+  brainstorm, quiz me. Load this BEFORE looking into any failing test, error
+  or production problem, even when the fix looks like one line. The one entry
+  for finding things out: it picks the method itself. Also use when the user
+  is unsure how to start or asks "what am I missing", wants a plan
   stress-tested, has to choose between approaches or wants a design document,
-  hits a failing test, an error or a production problem and wants the root
-  cause, needs a fact from the docs, the code, past sessions or the web, or
-  asks to be quizzed.
+  needs a fact from the docs, the code, past sessions or the web, or asks to
+  be quizzed.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
@@ -129,10 +130,14 @@ well when the method needs facts gathered.
 
 ### Step 3: Say one line, then start
 
-After reading the method file, tell the user in one line, in their language,
-which method you are using (and which mode, if the method has modes), why, and
-where you will look first. Then start. Do not wait for a confirmation. When
-unattended, put that line at the top of what you hand back.
+After reading the method file, and before the next tool call, tell the user in
+one line, in their language, which method you are using (and which mode, if the
+method has modes), why, and where you will look first. Then start. Do not wait
+for a confirmation.
+
+Text written between tool calls is easy to miss, so the first reply also names
+the method and mode, in a few words near the top. When unattended, the whole
+line goes at the top of what you hand back.
 
 ### Rules for gathering facts (all methods)
 
