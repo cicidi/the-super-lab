@@ -40,7 +40,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 **PRD-A 单一入口。** 创建、修改、导入、列出 skill 都走一个 `/skill`。
 四件事用子命令区分：create、edit、import、list。
 证据：2026-08-02 把原来四个独立 skill 合成一个（commit 6086424；
-parent design 的 Skill Consolidation 一节）。
+[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
 
 **PRD-B 先查重再创建。** 创建前先在本地、GitHub 和网上找类似的 skill。
 用户要求在 GitHub 上"至少找到10个类似的skill"，并对比功能和优缺点（ses_14bdec5d，2026-06-10）。
@@ -67,7 +67,7 @@ parent design 的 Skill Consolidation 一节）。
 没有 deploy（部署副本）概念，只留一个版本；change log 不写进 skill，用 git log（ses_14bdec5d，2026-06-10）。
 
 **PRD-H 先给人看，再保存。** create 的草稿和 edit 的 diff，都要用户确认后才写入文件。
-证据是 `skills/skill/SKILL.md`（commit c2b3f22）和合并原则 "Ask first"（parent design）。
+证据是 `skills/skill/SKILL.md`（commit c2b3f22）和合并原则"先弄清用户要什么"（[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
 对话里没有找到用户直接提出这一条的原话，出处属于 UNKNOWN。
 
 **PRD-I 自举并迭代。** 自举指用 create 造出 import 和 edit 这两个工具本身。
@@ -89,3 +89,4 @@ parent design 的 Skill Consolidation 一节）。
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 skill 的 PRD |
 | 2026-11-24 | PRD-F 改为当前行为：import 已记录出处（ARD-J） |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

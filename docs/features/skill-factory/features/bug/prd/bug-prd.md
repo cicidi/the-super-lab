@@ -39,7 +39,7 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 ## Functional Requirements
 
 **PRD-A 一个 skill，两条分支，先问再分。** 开始只问用户一个问题：Report 还是 Heal。原来还有第三条分支 Hunt，见 PRD-K。
-证据：commit 6086424 把四个 skill 合成 `bug`；parent design 合并表的 `/bug` 一行。
+证据：commit 6086424 把四个 skill 合成 `bug`；[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a) 合并表的 `bug` 一行。
 提出这次合并的那段对话没有找到，属于 UNKNOWN。
 
 **PRD-B Hunt 按假设驱动，不猜。** 先列 3 到 5 个可能的根因，逐个用最小测试验证，确认了才修。
@@ -99,3 +99,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | 2026-12-12 | 加 PRD-K：找根因交给 research，本 skill 只留 Report 和 Heal（ARD-O） |
 | 2026-12-12 | spec-review 后：Overview 注明找根因交给 research |
 | 2026-12-12 | find-unknowns 的 IMPL-C 实现：Overview 改成两条分支 |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

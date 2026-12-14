@@ -68,7 +68,7 @@ brainstorming 是 superpowers 插件里的 skill，通过一问一答把想法�
 用户要求"把 1 2 4 作为辅助手段加回去，主线还是 interview"（同一会话）。
 1、2、4 指盲区扫描、头脑风暴加原型、参考已有实现，见同一会话里 agent 列的表。
 
-**PRD-H 设计文档分支沿用 brainstorming。** parent design 合并表第 10 行写明，Design spec 分支吸收了 superpowers:brainstorming。
+**PRD-H 设计文档分支沿用 brainstorming。** [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a) 的合并表写明，research 吸收了 superpowers 的 brainstorming。
 用户此前常用 brainstorming 推进设计，例如 ses_14b5b4b7（opencode，2026-06-10）和 b1cdd2d6（2026-07-18）。
 吸收时保留哪些步骤，没有找到用户的原话，属于 UNKNOWN。
 
@@ -178,3 +178,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 2026-12-12 | 加 PRD-V 到 PRD-AE：唯一入口、先判断目的、追问上限、查 bug 并入、停止标准、第三方 skill、工作和个人课题；改 PRD-P、PRD-Q |
 | 2026-12-12 | spec-review 后：加 PRD-AF、PRD-AG；改 PRD-T、PRD-W、PRD-Z、PRD-AA 到 PRD-AD；补两条用户故事和范围外（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：PRD-AA 补开发中的 bug 何时转深入调查；PRD-AC 补轮数；PRD-AF 改正依据；Resources Needed 改正公开搜索一句 |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

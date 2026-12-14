@@ -71,7 +71,7 @@ skill-factory 整体怎么设计，见 [parent design](../../../design/skill-fac
 ## Alternatives Considered
 
 拆成 skill-create、skill-edit、skill-import、skill-list 四个 skill：被否决。
-2026-08-02 的合并把它们收成一个带子命令的 skill，见 parent design 的 Skill Consolidation 一节。
+2026-08-02 的合并把它们收成一个带子命令的 skill，见 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)。
 
 ## Drawbacks
 
@@ -83,7 +83,7 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 风险 | 缓解 |
 |---|---|
 | 导入的 skill 带有恶意或越权指令 | DSGN-C 只补格式，不审内容；用前须人读一遍。是否加内容审查见 QUES-B |
-| 改名后旧 skill 残留在安装目录 | walter-worker `setup/install.sh` 的 `install_skill()` 没有删除分支（commit a0f4ce0）；改名后须手动删除 |
+| 改名后旧 skill 残留在安装目录 | walter-worker 的安装脚本会按安装清单清掉旧副本，例外见 [skill-factory 的 DSGN-AB](../../../design/skill-factory-design-verify-upgrade.md) |
 
 ## Open Questions
 
@@ -109,3 +109,5 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-13 | 残留副本一行更新到现状 |

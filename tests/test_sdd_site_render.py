@@ -12,7 +12,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from build_sdd_reader import inline_figures, md_to_html  # noqa: E402
+import build_sdd_site  # noqa: E402
 from build_sdd_site import _badge_levels, _callout_label  # noqa: E402
+
+
+class TestClauseAnchors(unittest.TestCase):
+    """An id links to its definition, in the case the Markdown link uses."""
+
+    def setUp(self) -> None:
+        self._lookup = build_sdd_site._lookup_id
+        build_sdd_site._lookup_id = lambda page, token: page
+
+    def tearDown(self) -> None:
+        build_sdd_site._lookup_id = self._lookup
+
+    def test_clause_head_with_title_gets_an_anchor(self) -> None:
+        html = build_sdd_site._stamp_ids("<p><strong>DSGN-A 起点。</strong> 正文</p><p><strong>DSGN-A 再提</strong></p>", "x.html")
+        self.assertEqual(html.count('id="DSGN-A"'), 1)
+        self.assertEqual(html.count('id="dsgn-a"'), 1)
+
+    def test_heading_gets_the_lowercase_alias_once(self) -> None:
+        html = build_sdd_site._stamp_ids('<h3 id="ARD-A">ARD-A</h3><h3 id="ARD-B">ARD-B</h3><a id="ard-b"></a>', "x.html")
+        self.assertEqual(html.count('id="ard-a"'), 1)
+        self.assertEqual(html.count('id="ard-b"'), 1)
 
 
 class TestMdFigures(unittest.TestCase):

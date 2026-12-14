@@ -31,7 +31,7 @@ agent debug 时容易凭猜测改代码，修了症状却没修根因（PRD-B）
 ## Implementation Decisions
 
 两条分支写在同一份 SKILL.md 里（149 行），没有脚本，也不调用子 agent。
-Heal 依赖的 hook 脚本不在本 skill 里。本机 `~/.claude/hooks/on-self-heal.sh` 存在，但 `~/.claude/settings.json` 没有注册它。Heal 每次先检查，并告诉用户（ARD-M）。
+Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经没有 `~/.claude/hooks/on-self-heal.sh`；另有 walter-worker 的 `on-correction.py` 在记录纠正，但写在别的位置（[skill-factory 的 DSGN-AM](../../../design/skill-factory-design-skill-catalog.md)）。Heal 每次先检查，并告诉用户（ARD-M）。
 `~/project` 下也找不到任何 `.self-healing/` 目录（2026-11-24 查看），即 Heal 目前没有积累数据。
 
 ## Design
@@ -91,7 +91,7 @@ skill 是否好用，目前只能在真实场景里用一次再人工判断。
 ## Further Notes
 
 需求见 [PRD](../prd/bug-prd.md)，决策见 [decision-history](../decision-history/bug-decision-history.md)。
-2026-08-02 的合并表见 [parent design](../../../design/skill-factory-design.md)。
+2026-08-02 的合并表见 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)。
 Hunt 的恢复原文来自 walter-worker 历史，可用 `git show f8b7ffb:skills/bug-hunt/SKILL.md` 查看（ARD-K）。
 
 ## Alternatives Considered
@@ -140,3 +140,5 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-12-12 | 加 DSGN-K：Hunt 搬到 research（ARD-O） |
 | 2026-12-12 | spec-review 后：Solution 和 DSGN-K 注明 Hunt 的条款何时失效，以及提 issue 一步不跟着搬 |
 | 2026-12-12 | find-unknowns 的 IMPL-C 实现：skill 只剩 Report 和 Heal；DSGN-B 到 DSGN-E 改成指向 find-unknowns 的 DSGN-Q |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-13 | hook 的现状更新 |

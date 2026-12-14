@@ -69,7 +69,7 @@ description 也写明只能手动调用（ARD-G）。
 ## Further Notes
 
 需求见 [PRD](../prd/english-grammar-fix-prd.md)，决策见 [decision-history](../decision-history/english-grammar-fix-decision-history.md)。
-2026-08-02 的合并表把它列为独立 skill，见 [parent design](../../../design/skill-factory-design.md)。
+2026-08-02 的合并没有动它，它仍是独立 skill，见 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)。
 最早的 auto-patches 版在 walter-worker 仓库，可用 `git show c3f771f:templates/personal/skills/dev-ai-tool-auto-patches.md` 查看。
 
 ## Alternatives Considered
@@ -111,3 +111,4 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处可
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 english-grammar-fix 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | 按 ARD-G 改写 DSGN-H、Drawbacks 和 QUES-A |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

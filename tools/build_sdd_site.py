@@ -298,7 +298,25 @@ def _stamp_ids(body: str, page_file: str) -> str:
         rf"<td>({_ID})</td>",
         lambda token: f'<td id="{token}">{token}</td>',
     )
-    return body
+    # A clause head written as "**DSGN-A title.**": the id and its title share one <strong>.
+    stamp(
+        rf"(?<=<p>)<strong>({_ID})(?=[\s：:])",
+        lambda token: f'<strong id="{token}">{token}',
+    )
+    stamp(
+        rf"(?<=<li>)<strong>({_ID})(?=[\s：:])",
+        lambda token: f'<strong id="{token}">{token}',
+    )
+
+    # Markdown links use GitHub's lowercase anchors (#ard-a); give every stamped id that alias too.
+    def alias(match: re.Match) -> str:
+        low = match.group(2).lower()
+        if low in present:
+            return match.group(0)
+        present.add(low)
+        return f'{match.group(0)}<a id="{low}"></a>'
+
+    return re.sub(rf'(<(?:h[1-6]|td|strong|div)\b[^>]*\bid="({_ID})"[^>]*>)', alias, body)
 
 
 def _linkify(body: str, md_path: Path, page_file: str) -> str:
