@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # bug — 调试、报告与自愈
@@ -19,39 +19,32 @@ agent debug 时容易凭猜测改代码，修了症状却没修根因（PRD-B）
 
 ## Solution
 
-一个 skill，三条分支（PRD-A）：Hunt 找根因并修好，Report 提 GitHub issue，Heal 记下纠正并生成规则。
+一个 skill，两条分支：Report 提 GitHub issue，Heal 记下纠正并生成规则。
+原来的第三条分支 Hunt（找根因并修好）2026-12-12 起搬到 research，已实现（PRD-K、ARD-O）。
 
 ## User Stories
 
-- 作为开发者，遇到报错时选 Hunt，按证据和假设一步步修。
+- 作为开发者，遇到报错时用 research 找根因（原来的 Hunt 分支，PRD-K）。
 - 作为开发者，要给当前仓库或自己选定的仓库提 issue 时选 Report。
 - 作为用户，刚纠正过 AI 时选 Heal，让它记下来；攒够了再让它总结规则。
 
 ## Implementation Decisions
 
-三条分支写在同一份 SKILL.md 里（274 行），没有脚本，也不调用子 agent。
+两条分支写在同一份 SKILL.md 里（149 行），没有脚本，也不调用子 agent。
 Heal 依赖的 hook 脚本不在本 skill 里。本机 `~/.claude/hooks/on-self-heal.sh` 存在，但 `~/.claude/settings.json` 没有注册它。Heal 每次先检查，并告诉用户（ARD-M）。
 `~/project` 下也找不到任何 `.self-healing/` 目录（2026-11-24 查看），即 Heal 目前没有积累数据。
 
 ## Design
 
-**DSGN-A 选分支。** 开头只问一句"What do you need?"，在 Hunt、Report、Heal 中三选一（PRD-A）。
+**DSGN-A 选分支。** 开头只问一句"What do you need?"，在 Report、Heal 中二选一。要找根因时不在这里做，改用 research（PRD-K）。
 
-**DSGN-B Hunt 收集证据。** 先选模式：已知代码 bug 走快速调试，原因不明走深挖（ARD-K）。
-快速调试先收集：报错和堆栈、复现步骤、相关代码、git log、日志和配置、用户消息，并看主分支是否通过。
-这一步不过滤、不判断相关性（PRD-C）。
+**DSGN-B Hunt 收集证据。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。
 
-**DSGN-C Hunt 假设与验证。** 先列出找到的每条证据，再列 3 到 5 个可能的根因，按可能性排序（PRD-B）。
-每个假设都要指向具体的证据（ARD-K）。
-按顺序逐个验证：为每个假设设计一个只检验它的最小测试，记下预期和实际，判为确认或排除。
-遇到第一个被确认的假设就停，此前不许动手修。
+**DSGN-C Hunt 假设与验证。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。
 
-**DSGN-D Hunt 修复与记录。** 定位到具体的文件和行，只做针对根因的最小修复，不顺手重构（PRD-B）。
-加一个回归测试（regression test，能抓住同一 bug 复发的测试），再跑全套测试确认没有新问题。
-提交信息用 `fix:` 前缀；如果这个错误有普遍性，建议接着走 Heal。
+**DSGN-D Hunt 修复与记录。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。快速调试现在只在被要求时提交（find-unknowns 的 ARD-W）。
 
-**DSGN-E Hunt 深挖模式。** 原因不明、跨多个服务的事故走深挖（PRD-D、ARD-K）。
-先查遍日志、部署、监控、消息和配置变化，再列证据、标异常、排时间线，最后写事故报告并走 Report 提 issue。
+**DSGN-E Hunt 深挖模式。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
 
 **DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E）。
 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。
@@ -74,12 +67,16 @@ category 五选一：code-conventions、workflow、security、architecture、too
 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。
 最后报告分析了几条 trace、找到几个规律、写入几条规则。
 
-**DSGN-I 质量门。** MUST 会挡住交付：Hunt 先列证据、假设指向证据、先有假设再修、加回归测试、修复最小。
-深挖报告要有证据和时间线。Report 要用户确认过仓库，有复现步骤，指明受影响的组件。
+**DSGN-I 质量门。** MUST 会挡住交付。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
+Report 要用户确认过仓库，有复现步骤，指明受影响的组件。
 Heal 要报告 hook 状态，trace 类别合法，只有 2 次以上的规律生成规则。
-NICE 只提醒：查过 git log、附上建议修法、提醒积累后跑分析。
+NICE 只提醒：附上建议修法、提醒积累后跑分析。
 
 **DSGN-J 存放位置。** skill 在本仓库的 `skills/bug/SKILL.md`，不在 personal-skills（PRD-J）。
+
+**DSGN-K Hunt 搬到 research。** DSGN-B 到 DSGN-E，以及 DSGN-I 里 Hunt 的质量门，搬到 research 的 `DEBUG.md`（PRD-K、ARD-O）。
+已实现（2026-12-12）：这几条现在只指向 find-unknowns 的 DSGN-Q。
+DSGN-E 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（find-unknowns 的 PRD-AB）。
 
 ## Testing Decisions
 
@@ -140,3 +137,6 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-11-24 | 初版：按 SKILL.md 写出 bug 的 design，引用 PRD-A 到 PRD-J |
 | 2026-11-24 | 按 ARD-K 到 ARD-N 改写 DSGN-B、C、E、F、G、I；QUES-A 到 QUES-C 已答，QUES-D 部分答 |
 | 2026-11-24 | QUES-D 已答：不注册 hook |
+| 2026-12-12 | 加 DSGN-K：Hunt 搬到 research（ARD-O） |
+| 2026-12-12 | spec-review 后：Solution 和 DSGN-K 注明 Hunt 的条款何时失效，以及提 issue 一步不跟着搬 |
+| 2026-12-12 | find-unknowns 的 IMPL-C 实现：skill 只剩 Report 和 Heal；DSGN-B 到 DSGN-E 改成指向 find-unknowns 的 DSGN-Q |

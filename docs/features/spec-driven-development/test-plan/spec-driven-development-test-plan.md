@@ -133,7 +133,7 @@ last_verified: 2026-11-24
 
 ### TST-J — 不同评测配置
 
-**目标：** 比较加不同辅助 skill 的效果。**输入：** `grill.skills` 分别为 `[]`、`[research]`、`[grill-with-docs]`、两个都加；wayfinder 是交付物，每种配置都带（ARD-CH）。**通过条件：** 每种配置出一份报告；先跑基线；只报分数，不设门槛。**判定：** 同 TST-E。
+**目标：** 比较加不同辅助 skill 的效果。**输入：** `grill.skills` 分别为 `[]`、`[research/LOOKUP]`、`[research/INTERVIEW]`、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（ARD-CH）。**通过条件：** 每种配置出一份报告；先跑基线；只报分数，不设门槛。**判定：** 同 TST-E。
 
 ### TST-K — 评测报告
 
@@ -228,7 +228,7 @@ last_verified: 2026-11-24
 
 ### TST-AC — 页面上的 build 号
 
-**目标：** 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（[ARD-CN](../decision-history/spec-driven-development-decision-history.md#ard-cn)）。**判定：** Python（`test_build_version.py`、检查脚本 `build_version`）。
+**目标：** 每次生成网站 build 号加 1，首页印着当前的 build 号，其他页面都不印（[ARD-CN](../decision-history/spec-driven-development-decision-history.md#ard-cn)、[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)）。**判定：** Python（`test_build_version.py`、检查脚本 `build_version`）。
 
 ### TST-AD — 研究类文档的六条补充规则
 
@@ -372,3 +372,5 @@ document-standard 的 reader PRD：
 | 2026-12-05 | TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI） |
 | 2026-12-07 | TST-AA、TST-AE 跟上 ARD-CT；新增 TST-AF：tracker 和交接 |
 | 2026-12-07 | TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期 |
+| 2026-12-12 | TST-J 的配置改成注入 research 的方法文件（find-unknowns 的 IMPL-E） |
+| 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |

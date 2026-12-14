@@ -5,9 +5,11 @@ Configure in `skills/spec-organize/tests/eval.yaml`. Each row is one eval run �
 | Run label | `grill.skills` | Phase emphasis |
 |---|---|---|
 | baseline | `[]` | Map interview only (default gold v1) |
-| research | `[research]` | Look-ups before Converge |
-| grill-docs | `[grill-with-docs]` | Adversarial unknowns before Converge |
-| both | `[research, grill-with-docs]` | Combined (order: interview → research → grill) |
+| lookup | `[research/LOOKUP]` | Look-ups before Converge |
+| interview | `[research/INTERVIEW]` | Adversarial unknowns before Converge |
+| both | `[research/LOOKUP, research/INTERVIEW]` | Combined (order: interview → lookup → grill) |
+
+A value names what is injected: `name` is the whole `skills/<name>/SKILL.md`, `name/METHOD` is one method file `skills/<name>/<METHOD>.md`. The root file of `research` is only an entry, so its method files are injected. A name that cannot be read stops the run.
 
 wayfinder is a deliverable (parent ARD-CH), so it runs in every configuration; it is not a `grill.skills` option.
 

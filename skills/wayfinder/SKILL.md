@@ -34,12 +34,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.32"
-  spec_built_at: "2026-12-07"
-  spec_git_sha: "ab3cdb6"
+  spec_bundle_version: "1.0.37"
+  spec_built_at: "2026-12-13"
+  spec_git_sha: "9ba2758"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
+> **SDD spec bundle** `1.0.37` · built 2026-12-13 · git `9ba2758`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -123,9 +123,9 @@ The answer isn't part of the body — it's recorded on resolution (see [Work thr
 
 Every brief is either **HITL** — human in the loop, worked *with* a human who speaks for themselves — or **AFK**, driven by the agent alone. A HITL brief only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
 
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `/research` **subagent**. Use when knowledge outside the current working directory is required.
+- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `research` **subagent** that is told to use its lookup method. The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to — an outline, a rough take, a stub, or UI/logic code via the /prototype skill. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
-- **Grilling** (HITL): Conversation via the /grilling and /domain-modeling skills, one question at a time. The default case.
+- **Grilling** (HITL): Conversation via the interview method of the `research` skill (depth: until you agree) and the /domain-modeling skill, one question at a time. The default case.
 - **Task** (HITL or AFK): Manual work that must happen before a *decision* can be made — nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that *does* rather than decides — and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later briefs depend on.
 
 ## Pluggable Skill Interfaces
@@ -133,10 +133,14 @@ Every brief is either **HITL** — human in the loop, worked *with* a human who 
 Wayfinder depends on four capabilities. Each is an interface with a default
 implementation; you can replace any of them with your own skill at install time.
 
+When the default is a method of `research`, name the method in the call
+("use the interview method", "use the lookup method"). `research` then uses it
+directly and does not judge the purpose again.
+
 | Interface | Purpose | Default | Your Replacement |
 |---|---|---|---|
-| **interview** | Grill user, one question at a time, write CONTEXT.md + ADRs | `grilling` + `domain-modeling` (grill-with-docs is user-invoked only) | (ask on install) |
-| **investigate** | Read docs/APIs/source, produce cited markdown file | `research` (ai-coworker) | (ask on install) |
+| **interview** | Grill user, one question at a time, write CONTEXT.md + ADRs | the interview method of `research` + `domain-modeling` | (ask on install) |
+| **lookup** | Read docs/APIs/source, produce cited markdown file | the lookup method of `research` | (ask on install) |
 | **prototype** | Build throwaway artifact to answer a design question | `prototype` | (ask on install) |
 | **tracker** | Issue CRUD — create, list, label, assign, close | `gh` CLI (GitHub Issues); in an SDD repo, the local markdown layout under [SDD progress record](#sdd-progress-record-ard-ch) | (ask on install) |
 
@@ -367,11 +371,11 @@ Two modes. Either way, **never resolve more than one brief per session** — wit
 
 User invokes with a loose idea.
 
-1. **Name the destination.** Run a `/grilling` and `/domain-modeling` session to pin down what this map is finding its way to — the spec, decision, or change. The destination fixes the scope, so it's settled first.
+1. **Name the destination.** Run an interview with the `research` skill (name the interview method, depth: until you agree) together with `/domain-modeling` to pin down what this map is finding its way to — the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed. (SDD repo: no map either — spec-ticket opens one ticket for the work; see [SDD progress record](#sdd-progress-record-ard-ch).)
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` brief you just created, spin up a `/research` subagent to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the brief.
+5. **Fire the research subagents.** For each `research` brief you just created, spin up a `research` subagent, told to use the lookup method, to resolve it in parallel. It writes its findings under the `raw/research/` folder of the map's feature (before the feature directory exists: `docs/state/research/`), and the conclusion goes into the brief's resolution comment.
 6. Stop — charting is one session's work; it hand-resolves nothing.
 
 ### Work through the map
@@ -380,7 +384,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
 
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
-3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use `/grilling` and `/domain-modeling`.
+3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced
        deliverables (files, code, documents):

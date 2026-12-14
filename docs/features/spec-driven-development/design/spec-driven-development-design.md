@@ -211,6 +211,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | wayfinder 已写进（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）；其他工具未定 | 人决定 | 否 |
 | QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 未定 | 人决定 | 否 |
 | QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 未定 | 人决定 | 否 |
+| QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | 否 |
 
 ## Reversibility
 
@@ -336,7 +337,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 检查脚本（checker） | `tools/run_spec_checks.py` 等 Python 脚本，自动检查路径、章节、编号这类机械规则 |
 | MUST 清单（registry） | `must_registry.yaml`，列出所有 MUST 规则以及每条由谁来检查（脚本或 LLM） |
 | CLAUDE.md、CLAUDE.local.md | AI 每次会话都会读的说明文件。`CLAUDE.local.md` 只在本地，不提交 |
-| wayfinder、grill-with-docs、research | 已有的 skill：分别用来规划路线、追问式访谈、做调研。wayfinder 还负责进度记录，是交付物（ARD-CH） |
+| wayfinder、research | 已有的 skill：wayfinder 规划路线；research 做追问式访谈和调研（原来的 grill-with-docs 已并入 research）。wayfinder 还负责进度记录，是交付物（ARD-CH） |
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
 | 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT） |
 | brief | 地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图 |
@@ -413,3 +414,6 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |
 | 2026-11-27 | 术语表加「待确认」「来源级别」（ARD-CO） |
 | 2026-12-07 | 术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT） |
+| 2026-12-12 | 术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E） |
+| 2026-12-13 | 新增 QUES-F：每页印 build 号使分支合并时所有网页冲突 |
+| 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |

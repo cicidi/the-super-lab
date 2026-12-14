@@ -47,14 +47,14 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 缺 `license` 补 MIT，缺 `compatibility` 补 `claude-code,opencode`，
 缺 When to Use / When NOT to Use 两节就补上。
 `metadata` 里记下 `source_author`、`source_url`（有 commit sha 就带上）和 `imported` 日期（PRD-F、ARD-J）。
-再检查依赖：列出原文引用的每个 skill 和文件（如 `/grilling`、`LOGIC.md`），缺的一并导入或在报告里标出（ARD-J）。
+再检查依赖：列出原文引用的每个 skill 和文件（如 `/domain-modeling`、`LOGIC.md`），缺的一并导入或在报告里标出（ARD-J）。
 最后报告哪些改了、哪些原样保留、出处和依赖情况。
 
 **DSGN-D list。** 运行 `coworker skill list`，显示每个 skill 的名字、路径和是否启用。
 
 ## Testing Decisions
 
-正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）。
+正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）；它也查 SKILL.md 旁边的方法文件（ARD-M）。
 该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，不查内容好坏。CI 和 pre-commit 钩子也跑它（ARD-L）。
 产出的 skill 不好时，先修 create 再重新生成（PRD-I）。
 
@@ -107,3 +107,5 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-11-24 | DSGN-C 加出处记录和依赖检查（ARD-J），QUES-C 已答 |
 | 2026-11-24 | Testing Decisions 加 check_skills.py，QUES-A 已答（ARD-K） |
 | 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |

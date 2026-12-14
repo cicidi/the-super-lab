@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-27
+last_verified: 2026-12-12
 ---
 
 # Research Standard — 研究类题目的文档标准
@@ -243,7 +243,9 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 这个 plugin 的许可证是 CC BY-NC 4.0：署名后可以非商业使用，禁止商用。它以 plugin 的方式安装，不复制进本仓库（ARD-CM）。
 
-没有安装这个 plugin 时，spec-write 照样按本篇写文档；收集资料和挑战结论由人或别的工具完成，并在 synthesis 的 Method 里写明用的是什么。
+2026-12-12 起，这个 plugin 只用于个人课题；工作课题不用它，没有标明是个人课题时按工作课题处理（parent ARD-CV）。
+
+没有安装这个 plugin 或是工作课题时，spec-write 照样按本篇写文档；收集资料和挑战结论由人或别的工具完成，并在 synthesis 的 Method 里写明用的是什么。
 
 **审查的结果写在哪里（MUST，PRD-J，ARD-CO）。** devil's advocate 挑战结论的报告和其他审查内容的报告，放在 `raw/review/`，不提交。人采纳的内容，直接写进对应判断的「反面证据」和「局限」；新找到的事实加进 evidence 文件。
 
@@ -339,3 +341,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 2026-11-27 | 六处补充（ARD-CO）：判断的「确认」、预测的两行、证据的「来源级别」和更正办法、「支持的判断」一列可以不写、审查报告放哪里；QUES-C 已解决，新增 QUES-E |
 | 2026-11-27 | 审查后：写清六项各占一行、脚本怎么认出预测、来源级别的定义、sub-feature 预测的关联写法；改正过期的 IMPL、TST 指向和撤回办法 |
 | 2026-12-05 | Testing Decisions 加一行：Judgment Log 的顺序和附录条目由脚本检查（parent IMPL-AI） |
+| 2026-12-12 | 分工表后加一句：academic-research-skills 只用于个人课题（parent ARD-CV） |

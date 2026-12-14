@@ -91,9 +91,11 @@ def call(prompt: str) -> dict:
 def build_prompt(grill: list[str] | None = None) -> str:
     extra = ""
     for name in grill or []:
-        body = ROOT / f"skills/{name}/SKILL.md"
-        if body.is_file():
-            extra += f"\n\nADDITIONAL SKILL `{name}`:\n{body.read_text(encoding='utf-8')}"
+        # `research/INTERVIEW` reads one method file; a bare name reads the skill's SKILL.md.
+        body = ROOT / (f"skills/{name}.md" if "/" in name else f"skills/{name}/SKILL.md")
+        if not body.is_file():
+            sys.exit(f"--grill: {body.relative_to(ROOT)} not found")
+        extra += f"\n\nADDITIONAL SKILL `{name}`:\n{body.read_text(encoding='utf-8')}"
     return (
         f"{INSTRUCTIONS}\n\nSPEC-STANDARD:\n{STANDARD.read_text(encoding='utf-8')}\n\n"
         f"REQUIREMENT:\n{(GOLD / 'requirement.md').read_text(encoding='utf-8')}\n\n"
@@ -117,7 +119,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--run-id", default="")
-    ap.add_argument("--grill", default="", help="comma-separated extra skills, TST-J configs")
+    ap.add_argument("--grill", default="", help="comma-separated extra skills (name, or name/METHOD for one method file), TST-J configs")
     args = ap.parse_args()
     grill = [s.strip() for s in args.grill.split(",") if s.strip()]
     if "DEEPSEEK_API_KEY" not in os.environ:

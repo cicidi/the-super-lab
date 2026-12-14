@@ -36,7 +36,7 @@ frontmatter 保留了原作者的 MIT 许可（`license: MIT`）。
 
 ## Design
 
-**DSGN-A 触发与出处。** 对话已经足够清楚、决定需要记成 PRD 时触发；对话还含糊时，让用户改用 grill-with-docs（PRD-C）。
+**DSGN-A 触发与出处。** 对话已经足够清楚、决定需要记成 PRD 时触发；对话还含糊时，让用户改用 research 的访谈方法（原来的 grill-with-docs，PRD-C）。
 frontmatter 的 `source_author: mattpocock` 和 `source_url` 注明原作者和原文地址（PRD-B）。
 
 **DSGN-B 选 tracker。** tracker 的配置来自项目的 init 流程；没有配置时，用本地 markdown tracker（PRD-D）。
@@ -73,7 +73,7 @@ downstream-delivery 的 test-plan 列了 TST-A：to-spec 的产出要通过 spec
 
 ## Out of Scope
 
-不访谈用户补齐信息（那是 grill-with-docs 的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。
+不访谈用户补齐信息（那是 research 访谈方法的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。
 
 ## Further Notes
 
@@ -128,3 +128,4 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 | 2026-11-24 | DSGN-E、DSGN-H 改为按仓库分两路并修路径（ARD-F），QUES-A、QUES-B 已答 |
 | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
 | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |

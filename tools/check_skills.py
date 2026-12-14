@@ -3,8 +3,9 @@
 
 usage: check_skills.py [SKILL_DIR ...]     (default: every skill in skills/ and personal-skills/)
 
-Checks each SKILL.md for:
-  frontmatter  YAML parses; `name` equals the directory name; `description` is set
+Checks each SKILL.md, and every other top-level `.md` file beside it (method files, standards;
+these need no frontmatter), for:
+  frontmatter  YAML parses; `name` equals the directory name; `description` is set (SKILL.md only)
   skill-ref    every `/name` in backticks names a skill that exists
   link         every relative markdown link resolves to a file
   repo-path    every `skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
@@ -30,11 +31,13 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 REPO_PATH = re.compile(r"`((?:skills|personal-skills|tools)/[^`\s*<>{}]+)`")
 FENCE = re.compile(r"^(```|~~~)")
 # Sections that may name old skills on purpose (where a skill came from).
-HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history"}
+HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history", "upstream notice"}
 # A line that says where something came from may name an old skill.
 PROVENANCE = re.compile(r"absorbed|restored from|upstream|inspired|renamed|merged|replac|formerly|source_", re.I)
 # Old skill names that are also ordinary words in this repo.
-GENERIC = {"initiative"}
+GENERIC = {"initiative", "grilling"}
+# `/name` examples that are URL routes, not skills.
+NOT_SKILLS = {"settings"}
 
 
 def skill_names():
@@ -84,12 +87,12 @@ def check_body(path, text, known, retired_re):
     for no, line in body_lines(text):
         if in_front and no > 1 and line.strip() == "---":
             in_front = False
-        if PROVENANCE.search(line):
-            continue
         if line.startswith("## "):
             section = line[3:].strip().lower()
+        if PROVENANCE.search(line):
+            continue
         for name in SKILL_REF.findall(line):
-            if name not in known and name not in EXTERNAL:
+            if name not in known and name not in EXTERNAL and name not in NOT_SKILLS:
                 out.append(f"{path}:{no} skill-ref: /{name} is not a known skill")
         trigger_item = in_front and line.lstrip().startswith("- ")
         if retired_re and not trigger_item and section not in HISTORY_SECTIONS:
@@ -122,6 +125,10 @@ def main(argv):
         text = f.read_text(encoding="utf-8")
         rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
         findings += check_frontmatter(rel, text) + check_body(rel, text, known, retired_re)
+        for sib in sorted(f.parent.glob("*.md")):
+            if sib.name != "SKILL.md":
+                srel = sib.relative_to(ROOT) if sib.is_relative_to(ROOT) else sib
+                findings += check_body(srel, sib.read_text(encoding="utf-8"), known, retired_re)
     print("\n".join(findings))
     print(f"# skills: {len(files)}  findings: {len(findings)}")
     return 1 if findings else 0

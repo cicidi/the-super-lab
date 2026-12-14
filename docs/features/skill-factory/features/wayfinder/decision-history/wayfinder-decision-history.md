@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # wayfinder — 决策记录
@@ -18,6 +18,7 @@ skill-factory 层面的决策在 [parent decision history](../../../decision-his
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-M | 2026-12-12 | interview 默认改用 research 的访谈方法；investigate 接口改名 lookup；brief 类型 grilling 不改名；调研结果默认写到 feature 的 `raw/research/` |
 | ARD-L | 2026-11-24 | 流水线改指 spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd；spec 是文档，母工单由 spec-ticket 建 |
 | ARD-A | 2026-11-03 | wayfinder 导入不再是 spec-driven-development 的 sub-feature，归属 skill-factory |
 | ARD-B | 2026-08-02 | 流水线的 build 一步用 auto-tdd；SKILL.md 加一张流水线图 |
@@ -32,6 +33,16 @@ skill-factory 层面的决策在 [parent decision history](../../../decision-his
 | ~~ARD-K~~ | ~~2026-08-02~~ | ~~把 wayfinder 的术语整体换成《绝命毒师》的词~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+### ARD-M
+
+理由：grilling 和 grill-with-docs 并入了 research 的访谈方法（find-unknowns 的 ARD-Q），interview 接口的默认实现跟着改。
+investigate 一词现在只表示查 bug（find-unknowns 的 PRD-Q），所以查资料的接口改名为 lookup，默认实现仍是 research。
+brief 类型 grilling 不改名，是因为 tracker 里已有 issue 带着 `wayfinder:grilling` 标签，改名要逐个重贴。`tools/check_skills.py` 的通用词名单要加上这个词。
+调研结果默认写到 feature 的 `raw/research/`，和 find-unknowns 的 PRD-T 一致；地图总带着 feature 标签，所以总能找到所属 feature。
+被否决的方案：brief 类型也改名；接口名 investigate 不改。
+出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #23、#24。
+spec-review 2026-12-12 补充：调研全文在本地，结论必须写进 brief 的解决评论。进度不能只留在一个工作目录的忽略文件里（spec-driven-development 的 ARD-CT）。这一句是 agent 按审查建议写入的，用户没有逐条确认。
 
 ### ARD-L
 
@@ -87,6 +98,7 @@ SDD（spec-driven-development）是本仓库从 spec 驱动开发的 feature。�
 理由：用户要求依赖的 skill 都是接口（17:22 第 4 条），安装时问用户，不替换就用 matt 的；research 用自己的（17:27 第 4 条）（PRD-E）。
 四个接口是 interview、investigate、prototype、tracker（导入规格第 4 节）。被否决的方案：写死 matt 的 skill。
 "选择要记下来"写进了 SKILL.md，但仓库里没有对应的配置文件，见 design 的 QUES-C。出处：commit 0f3ede7、7c11a7b。
+**后来的修改。** investigate 接口已改名为 lookup，默认实现仍是 research（[ARD-M](#ard-m)）。
 
 ### ARD-I
 
@@ -111,3 +123,5 @@ agent 为什么推荐 brief，会话记录已不在本机，属于 UNKNOWN。
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 wayfinder 的决策 |
 | 2026-11-24 | 新增 ARD-L：流水线改指 spec-ingest / spec-ticket，母工单由 spec-ticket 建 |
+| 2026-12-12 | 新增 ARD-M：interview 和 lookup 两个接口、brief 类型名、调研结果的默认位置 |
+| 2026-12-12 | spec-review 后：ARD-M 补一句调研结论写进 brief；ARD-H 加一行后来的修改 |

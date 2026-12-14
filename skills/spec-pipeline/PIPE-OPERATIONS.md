@@ -8,7 +8,7 @@ Norm: `pipeline-design.md` (**PIPE-***). Routing table: **`INTEGRATIONS.md`**. C
 |---|---|---|---|
 | **Create** | New `<f>` | walter-worker feature create | Feature slug + placement agreed |
 | **Create** | Context only | Notes in `CLAUDE.local.md` | No silent `docs/features/` tree |
-| **Map** | After interview | Optional **wayfinder** / **grill-with-docs** | Human OK before paths |
+| **Map** | After interview | Optional **wayfinder** / **research** (interview method) | Human OK before paths |
 | **Converge** | Edit prose | **spec-write** | ≤10 lines / 200 chars per edit |
 | **Converge** | Moves / INDEX | **spec-organize** | `run_spec_checks.py` → 0 findings |
 | **Converge** | Before commit | **spec-review** (offer) | User accept or decline recorded |

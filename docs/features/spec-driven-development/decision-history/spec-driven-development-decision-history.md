@@ -5,7 +5,7 @@ state: final
 final_date: 2026-09-25
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # Spec-Driven Development — Decision History
@@ -24,6 +24,9 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CX | 2026-12-13 | build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句 |
+| ARD-CV | 2026-12-12 | academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理 |
+| ARD-CU | 2026-12-12 | 新增第七种文档类型 `report`：写一件已经发生的事的起因、经过、结果，一个问题一个文件 |
 | ARD-CT | 2026-12-07 | 进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 `cicidi/agent-job-tracker` 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder |
 | ARD-CS | 2026-12-06 | 左侧目录每行同一字体、字号、字重，序号也一样；每行左边留同一列放展开符号，不展开的行留空 |
 | ARD-CR | 2026-12-05 | 新决定只改旧决定里一两句时，不划掉旧决定：新决定写明改了哪一句，旧决定的附录加一行指向新决定 |
@@ -124,6 +127,54 @@ last_verified: 2026-11-24
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-cx"></a>
+
+### ARD-CX — build 号只印在首页上
+
+**原因。** build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。
+
+**规则。** 本条只改 [ARD-CN](#ard-cn) 里“印在每个页面上”这一句：build 号记在 `build-version.txt`，只印在首页上。每次生成加 1、spec-to-demo 和 Artifact 页面的规则都不变。
+
+**代价。** 单看一个内页，看不出它是第几次生成的，要回首页看。
+
+**放弃的方案。** 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。
+
+**出处。** 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 `feat/spec-cleanup` 用掉，所以这里跳过它。
+
+<a id="ard-cv"></a>
+
+### ARD-CV — academic-research-skills 只用于个人课题
+
+**原因。** 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。
+
+**规则。** 本条只改 [ARD-CM](#ard-cm) 里的一句：“做研究和挑战结论交给 academic-research-skills”只在个人课题且装了这个 plugin 时适用。
+
+工作课题用别的办法收集资料和挑战结论，并在 synthesis 的 Method 里写明用了什么。没有标明是个人课题时按工作课题处理。探索型的公开搜索用 last30days；稳定的事实查官方文档。
+
+怎么判断是不是个人课题，见 skill-factory 下 find-unknowns 的 PRD-AE。spec-write 正文里那一句的改动是 impl-plan 的 IMPL-AP。
+
+**放弃的方案。** 只用 last30days、任何情况都不用它（这是 agent 的推荐，用户改了）；两个都不用。
+
+**出处。** 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #25。
+
+<a id="ard-cu"></a>
+
+### ARD-CU — 新增 `report` 文档类型
+
+**原因。** 查 bug 和线上问题得到的是一件事的起因、经过和结果，不是一个研究课题。用研究类的 `synthesis` 来写，小问题也要配 proposal 和 judgment-log。用户 2026-12-12 把这种文档定名为 `report`。
+
+**规则。** `report` 放在 `docs/features/<f>/report/`，文件名 `<f>-report-<日期>-<简称>.md`，一件事一个文件，一个文件就完整；默认只留本地，用户明说要提交的才提交。必需章节是 Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix。
+
+假设编号 `HYP-A`，证据编号 `EV-A`。细则见 [document-standard design](../features/document-standard/design/document-standard-design.md) 的 DSGN-O。
+
+图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 [ARD-CA](#ard-ca) 的“只能用静态 SVG”。`report` 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 QUES-E）。
+
+检查脚本的改动是 impl-plan 的 IMPL-AO。它做完之前，`report/` 目录过不了现在的检查。
+
+**放弃的方案。** 直接用 `synthesis`。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。
+
+**出处。** 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #21。
 
 <a id="ard-ct"></a>
 
@@ -232,6 +283,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 
 **放弃的方案。** 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。
 
+**后来的修改。** “印在每个页面上”这一句已由 [ARD-CX](#ard-cx) 改为：只印在首页上。
+
 <a id="ard-cm"></a>
 
 ### ARD-CM — 研究类题目用另一套文档名和编号
@@ -247,6 +300,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature [research-standard](../features/research-standard/design/research-standard-design.md) 的 design 里。
 
 **不划掉的决定。** ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。
+
+**后来的修改。** “做研究和挑战结论交给 academic-research-skills”这一句已由 [ARD-CV](#ard-cv) 改为只适用于个人课题。
 
 **放弃的方案。** 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。
 
@@ -401,6 +456,7 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **重述。** 本条推翻 ARD-BE「图只画流程、状态用表格不用图」的部分，SPEC-PRESENTATION 列的形状都可以画图。其余仍有效：图不能出现正文里没写的事实（MUST，见上面的规则）；步骤数和所在章节一致（NICE，ARD-BN）。另加 NICE：一张图不超过 9 个节点、12 条边。
 
 **放弃的方案。** 仅在 build 时让 AI 重画；只把配色套在 Mermaid 上。
+**后来的修改。** 用户 2026-12-12 定了新方向：图尽量都用 Mermaid（[ARD-CU](#ard-cu)）。`report` 先照做，已有的 SVG 图怎么迁还没定。
 
 <a id="ard-bz"></a>
 
@@ -880,6 +936,7 @@ review 输出修改建议，不直接改。机械规则的违反也必须出现�
 ### ARD-L — 盲区由现有 skill 发现
 
 `research` skill 已经有「发现未知」的分支，`grill-with-docs` 已经会做追问式访谈。PRD-H 要求优先用现有工具。放弃的方案：专门新建一个 skill；在现有做法够用之前不做。以后可以换成新 skill，但「这一步必须跑」的要求不变。
+**后来的修改。** grill-with-docs 已并入 research 的访谈方法；发现盲区改由 research 承担（skill-factory 下 find-unknowns 的 ARD-Q）。
 
 <a id="ard-k"></a>
 
@@ -1025,3 +1082,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
 | 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |
 | 2026-12-06 | 新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条 |
+| 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
+| 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
+| 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
+| 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |

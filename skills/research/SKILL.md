@@ -1,198 +1,150 @@
 ---
 name: research
 description: |
-  Use when starting any non-trivial task and needing to surface unknowns
-  before coding, or when designing a spec from an idea. Use when the user
-  says "I'm not sure how to", "what am I missing", wants to brainstorm,
-  or needs to go from vague idea to concrete design.
+  research, look up, find out, investigate, debug, why is this failing, root
+  cause, grill me, interview me, stress-test a plan, compare approaches, which
+  option, design doc, brainstorm, quiz me. The one entry for finding things
+  out: it works out what you want and picks the method itself. Use when the
+  user is unsure how to start or asks "what am I missing", wants a plan
+  stress-tested, has to choose between approaches or wants a design document,
+  hits a failing test, an error or a production problem and wants the root
+  cause, needs a fact from the docs, the code, past sessions or the web, or
+  asks to be quizzed.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
   triggers:
     - research
-    - discover
-    - brainstorm
+    - look up
+    - find out
+    - investigate
+    - debug
+    - why is this failing
+    - fix this error
+    - what's wrong
+    - root cause
+    - grill
+    - grill me
+    - interview me
+    - stress-test a plan
+    - compare approaches
     - design spec
+    - brainstorm
+    - discover
     - clarify requirements
     - what am I missing
     - I'm not sure how to
     - help me think through this
     - surface unknowns
     - find my unknowns
-    - prototype
-    - investigate
     - quiz me
     - 考考我
+  source: Thariq Shihipar, "Finding Your Unknowns"; merged from mattpocock/skills (grilling, grill-with-docs)
+  source_url: https://github.com/mattpocock/skills
 ---
 
 # research
 
-Four-branch skill for the front end of development. Discover unknowns surfaces
-blind spots before coding. Design spec takes an idea through structured
-brainstorming to a written spec ready for implementation. Investigate (AFK)
-answers a research question with no user present (wayfinder research briefs).
-Quiz checks that the user understands a change or topic.
+The one entry for finding things out. Work out what the user wants, read the
+one method file for it, and do the work. The user does not pick a method.
 
 ## When to Use
 
-- Starting any non-trivial feature, refactor, or project
-- The user expresses uncertainty about requirements
-- Need to go from vague idea to concrete design document
-- Working in unfamiliar codebase territory
+- The user has a task or idea in mind and is not sure what they do not know
+- A plan or design should be stress-tested before building
+- The user has to choose between approaches, or wants a design document
+- Something is broken and the user wants the root cause
+- The user needs a fact or an answer
+- The user asks to be quizzed
 
 ## When NOT to Use
 
-- Trivial tasks (typo fix, one-line change, obvious bug)
-- Requirements are fully specified with no ambiguity
-- The user explicitly says they have already planned thoroughly
-- Already in implementation — use /bug hunt instead
+- Trivial edits where nothing needs finding out (a typo, a one-line change)
+- For the interview method only: the requirements are already fully specified,
+  or the user says they have already planned thoroughly
+- Planning work too large for one session: use `wayfinder`
+- Filing an issue, or recording a correction as a rule: use `/bug` (Report, Heal)
 
 ## Process
 
-### Step 0: Determine Branch
+### Step 1: Work out what the user wants
 
-**Unattended first.** If you run as a subagent, were handed a wayfinder
-research brief, or the session is non-interactive, do NOT ask anything —
-go straight to **Branch C: Investigate (AFK)**.
+Judge the purpose, not the wording. Go down this list and stop at the first
+line that fits.
 
-**Quiz request.** If the user asks to be quizzed ("quiz me", "考考我"), go
-straight to **Branch D: Quiz**.
+| # | What the user wants | Typical signals | Read |
+|---|---------------------|-----------------|------|
+| 1 | A method the caller or user names | "use the interview method", a wayfinder call that names one | that method's file, with no further judging |
+| 2 | To be quizzed | "quiz me", "考考我" | `QUIZ.md` |
+| 3 | To find a root cause | a failing test, an error, a stack trace, a production problem, "why is this failing", "investigate" | `DEBUG.md` |
+| 4 | To choose between approaches | "A or B", "which approach", "fix or rewrite", "write a design doc" | `COMPARE.md` |
+| 5 | To answer a factual question | "what is the limit of X", "how does Y work", "find out about Z" | `LOOKUP.md` |
+| 6 | To get an idea straight | "I'm not sure how to", "what am I missing", "brainstorm", "grill me", "interview me", "stress-test this plan" | `INTERVIEW.md` |
 
-Otherwise ask the user ONE question:
+**A named method is used directly.** The methods are called interview,
+compare, debug, lookup and quiz. When the caller or the user names one, do not
+judge the purpose again. A wayfinder `research` brief names lookup, and a
+wayfinder `grilling` brief names interview. The word "research" on its own
+names no method.
 
-> "What are you trying to do?"
-> - **Discover unknowns** — I have a task in mind but I'm not sure what I don't
->   know. Interview me to surface blind spots before coding.
-> - **Design spec** — I have an idea. Help me brainstorm, explore approaches,
->   and write a concrete design document.
+**Unattended is a condition of the run, not a purpose.** You are unattended
+when you run as a subagent, were handed a wayfinder brief, or the session is
+non-interactive. Then never ask anything. Still judge the purpose from the
+list above, read that method file, and follow its "Unattended" section. If the
+purpose is unclear, take the most likely reading and state it at the top of
+what you hand back.
 
----
+**When the purpose is unclear, ask at most two multiple-choice questions.**
+Look at the context you already have first. If it is still unclear, the first
+question asks the purpose. Ask a second one only when one key piece of
+information is still missing. If it is still unclear after that, start on the
+most likely reading and say which assumption you made.
 
-## Branch A: Discover Unknowns
+**The purpose is clear but the subject is missing.** "Research this" or "this
+test failed", with nothing in the context that says which one: look for it
+first (the conversation, the uncommitted changes, a test run). If you still
+cannot tell, ask one plain question for it. It counts as one of the two.
 
-Interview-first approach. Do homework silently first, then ask ONE question
-at a time. Based on Thariq Shihipar's "Finding Your Unknowns" framework.
+**Several purposes are done in order of dependency.** What a later purpose
+needs comes first: a fact or a root cause before the comparison that rests on
+it. "This feature keeps breaking: fix it or rewrite it?" is a root cause first
+and a comparison second. Read one method file per purpose. Finish one, say in
+one line what comes next, and go on without waiting. When a comparison follows
+a root cause, stop at the root cause: do not fix anything before the comparison
+is made.
 
-### Phase A1: Scan & Prepare (silent)
+### Step 2: Read one method file
 
-Before asking anything:
-1. Read relevant code, project governance (CLAUDE.md, CONVENTIONS.md)
-2. Map the territory — what exists, what constraints are in play
-3. Identify gaps — what decisions are unmade?
-4. Use Blind Spot Scan if territory is unfamiliar
+Read only the file chosen in Step 1 (one per purpose). Read `SOURCES.md` as
+well when the method needs facts gathered.
 
-### Phase A2: Interview — One Question at a Time
+| File | Read it when |
+|------|--------------|
+| `INTERVIEW.md` | the user needs to get an idea straight, or wants a plan stress-tested |
+| `COMPARE.md` | the user has to choose between approaches, or wants a design document |
+| `DEBUG.md` | something is broken and the user wants the root cause |
+| `LOOKUP.md` | the user wants a fact or an answer |
+| `QUIZ.md` | the user asks to be quizzed |
+| `SOURCES.md` | any method is about to gather facts: past sessions, the repo, the public web |
 
-**Question priority:**
-1. Architecture-changing decisions (data model, API shape, auth)
-2. Scope decisions (what's in vs. out)
-3. Convention preferences (follow existing vs. new)
-4. Optimization choices (library, config values)
-5. Unknowns surfaced during the interview
+### Step 3: Say one line, then start
 
-**Depth heuristic:**
-| Go DEEP (2-3 rounds) | Go SHALLOW (1 round) |
-|----------------------|---------------------|
-| Backend architecture | Library/package choice |
-| API design | LLM provider |
-| Data model / schema | Config values with defaults |
-| Auth / permissions | UI styling |
+After reading the method file, tell the user in one line, in their language,
+which method you are using (and which mode, if the method has modes), why, and
+where you will look first. Then start. Do not wait for a confirmation. When
+unattended, put that line at the top of what you hand back.
 
-Litmus: "If I get this wrong, how expensive is the fix?" Expensive → deep.
+### Rules for gathering facts (all methods)
 
-**Interview rules:**
-- ONE question at a time. Wait for the answer.
-- 2-3 rounds max per topic, then summarize and pivot.
-- "I don't know" is valid → offer to explain options, pick a default, or research.
-- **Stop condition:** user says "whatever you think is best" on 2+ consecutive questions.
+1. **Search before asking.** Narrow the question yourself first.
+2. **Ask only when it matters.** Stop and ask only at a critical yes/no, or at
+   a point that strongly affects later decisions. Unattended, you cannot ask:
+   return the question as a blocker instead (the Unattended section of the
+   method file).
+3. **A guess only narrows the next search.** Use a guess or an assumption to
+   choose what to look up next, or to give the human a hint. Label it as an
+   assumption. Never write it as a conclusion.
 
-**Auxiliary tools** (serve the interview, not replace it):
-- **Blind Spot Scan:** when the user seems unaware of codebase constraints,
-  explore silently then surface as a question
-- **Brainstorming & Prototyping:** when the user says "I'll know it when I
-  see it," generate 2-3 HTML prototypes for them to react to
-- **References:** when the user says "make it like X," read X and extract
-  the semantics
-
-### Phase A3: Summarize
-
-After the interview: summarize all decisions, highlight remaining open questions, offer to proceed to design spec or implementation.
-
----
-
-## Branch B: Design Spec
-
-Structured brainstorming → design → spec → transition to implementation plan.
-
-### Phase B1: Explore Context
-
-Check files, docs, recent commits. Understand the current project state.
-
-### Phase B2: Clarify
-
-Ask questions one at a time. Understand purpose, constraints, success criteria.
-Prefer multiple choice when possible, open-ended when needed.
-
-### Phase B3: Propose Approaches
-
-Present 2-3 approaches with trade-offs. Lead with the recommended option.
-YAGNI ruthlessly — remove unnecessary features from every approach.
-
-### Phase B4: Present Design
-
-Scale each section to its complexity. Cover: architecture, components,
-data flow, error handling, testing. Get user approval section by section.
-
-### Phase B5: Write Spec
-
-If the repo has `docs/features/spec-driven-development/`, write the design
-through the `spec-write` skill (it owns the spec format; pass it the approved
-design from B4). Otherwise write to `docs/features/<feature>/design/<topic>-design.md`
-with: purpose, design decisions, architecture diagram, interface definitions,
-error handling, testing strategy.
-
-### Phase B6: Spec Self-Review
-
-Check for: placeholders (TBD/TODO), internal consistency, scope creep, ambiguity.
-
-### Phase B7: Transition
-
-After user approves the written spec, invoke `superpowers:writing-plans`
-to create the implementation plan.
-
----
-
-## Branch C: Investigate (AFK)
-
-No human in the loop. Used when wayfinder fires `/research` as a subagent for
-a research brief, or any caller needs facts gathered unattended.
-
-1. **Read the question.** Take it from the brief or the caller's prompt. Never
-   ask the user — if the question is unclear, state your reading of it at the
-   top of the output and proceed.
-2. **Gather.** Read documentation, third-party APIs, and local sources (code,
-   docs, git history, knowledge bases). Prefer primary sources.
-3. **Write one markdown file.** Sections: Question, Answer (short), Findings,
-   Unknowns. Every claim carries a citation: a URL, `path:line`, or a commit
-   hash. Anything you could not verify is marked `UNKNOWN` with what you tried.
-   Write it where the caller says (wayfinder: on the throwaway
-   `research/<name>` branch it names); if the caller names no place, write
-   `research/<name>.md` in the working directory.
-4. **Return the file path** as your final message, plus a one-line answer.
-
----
-
-## Branch D: Quiz
-
-Checks that the user understands a change or topic before moving on.
-Restored from find-my-unknown's post-implementation quiz.
-
-Generate an HTML report covering:
-- **Context:** Why this change, what problem it solves
-- **Intuition:** Why this approach over alternatives
-- **What changed:** File-by-file walkthrough with rationale (for a topic with
-  no code change, walk through its key points instead)
-- **Quiz:** 3-5 questions testing understanding (not memorization)
-
-The subject is the change just made, or the topic just discussed if there is
-no change. For a code change, the user should pass the quiz before merging.
+These rules cover fact-gathering. Questions about the user's own decisions (the
+interview questions in `INTERVIEW.md`, Phase B2 in `COMPARE.md`) follow the
+method file.

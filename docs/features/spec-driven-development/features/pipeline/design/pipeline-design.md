@@ -28,7 +28,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 写 spec 分四个阶段，按顺序走：
 
 1. **Create（立项）**：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 tracker 里的地图 issue（[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)）。feature 目录要等 Map 阶段人确认后才建。
-2. **Map（摸底）**：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿。可以用一个可替换的访谈辅助工具（例如 grill-with-docs）；进度记在 wayfinder 的地图里（PIPE-H）。
+2. **Map（摸底）**：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿。可以用一个可替换的访谈辅助工具（例如 research 的访谈方法）；进度记在 wayfinder 的地图里（PIPE-H）。
 3. **Converge（收敛）**：PRD、design、decision-history 三篇反复打磨，直到满足 PIPE-E 的收敛条件。
 4. **Downstream（下游）**：从 design 同时写出 test-plan 和 impl-plan，两篇互不依赖（和 parent PRD 的 Solution 一致）。
 
@@ -88,7 +88,7 @@ PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 s
 1. 访谈用户（评测时用 context 包代替用户），由 AI 整理出已知和未知。
 2. AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。
 3. 给出 Map 的结论回顾：判断的要点、建议的拆法、还没定的事项。
-4. 可选：调用一个可替换的访谈辅助工具（例如 grill-with-docs），但它不能代替访谈。
+4. 可选：调用一个可替换的访谈辅助工具（例如 research 的访谈方法），但它不能代替访谈。
 5. 人确认拆法和名字之后，才用 walter-worker 的 feature create 命令建 `docs/features/<f>/` 目录；要不要放进 parent 的 `features/` 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
 6. 拆分标准（暂行）：AI 先给出几种拆法。一个人 20 小时以内能搞清楚的，算一个 feature spec；AI 估算超过 20 小时的，拆成 peer feature 或 sub-feature。估算和判断都由 AI 做（[ARD-Y](../../../decision-history/spec-driven-development-decision-history.md#ard-y)）。
 7. 子问题（PRD-L）：每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。人没问到的盲区和风险，AI 必须主动提出来。
@@ -113,7 +113,7 @@ PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution
 |---|---|---|---|
 | Map 结束、人确认后 | 建 feature 目录 | walter-worker 的 feature create | 必须 |
 | Create | 补充背景 | research（举例） | 可选 |
-| Map | 摸底、辅助拆分 | 可替换的访谈辅助工具（例如 grill-with-docs） | 可选 |
+| Map | 摸底、辅助拆分 | 可替换的访谈辅助工具（例如 research 的访谈方法） | 可选 |
 | Converge | 写或改文档 | spec-write | 有改动时必须 |
 | Converge | 检查路径和格式 | `run_spec_checks.py` 或 spec-organize 的 Lint | 新建、移动、合并文档后必须 |
 | 任何阶段 | 提交前 | spec-review | 询问，结果写进提交说明（PIPE-A-D） |
@@ -278,3 +278,4 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-12-05 | PIPE-A-D：不跑审查记在提交说明的 `Spec-Review:` 一行；地图和这一行由 git 钩子检查（ARD-CQ） |
 | 2026-12-05 | 审查后：写明谁能绕过钩子；PIPE-E-B 由 wayfinder 检查；Drawbacks 加钩子的局限 |
 | 2026-12-07 | 进度和交接改放私有 tracker；新增 PIPE-A-G 和分篇 tracker 和交接；钩子改查 `Tracker:` 一行（ARD-CT） |
+| 2026-12-12 | 访谈辅助工具的例子改成 research 的访谈方法（find-unknowns 的 IMPL-E） |

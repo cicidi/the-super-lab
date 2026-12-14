@@ -5,7 +5,7 @@ state: draft
 final_date: 2026-11-03
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # Spec-Driven Development — 实现计划
@@ -396,11 +396,35 @@ last_verified: 2026-11-24
 
 **Verify:** tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。
 
+## IMPL-AO — 加 `report` 文档类型
+
+**目标：** 按 ARD-CU 和 document-standard design 的 DSGN-O，让标准和检查认得 `report`。改 `skills/spec-organize/SPEC-STANDARD.md` 的类型、路径和必需章节三处。
+
+改 `skills/spec-organize/tests/checks/` 下的 `doc_types.py`、`paths.py`、`sections.py`、`size.py`，并补测试。现状：未开始。
+
+还要改三处：`checks/parent_complete.py`（只有 report 的 feature 怎么算）；`checks/research.py` 里软件类和研究类不能混用的规则；`must_registry.yaml` 的 MUST-B，它引的那句话已经改写。
+
+先定 document-standard 的 QUES-F（行数上限）和 QUES-G（默认只留本地怎么做到），再动 `size.py`、忽略规则和 `tools/build_sdd_site.py`。提交到 git 的网站默认不列 report。
+
+`SPEC-PRESENTATION.md` 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。
+
+**依赖：** 无。**挡住：** 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。
+
+**Verify:** 在一个子 feature 下放一份八个章节齐全的 report，`python3 tools/run_spec_checks.py` 不报问题；少一个章节时报出来；这份文件默认不出现在 `git status` 里。上面列的其余每一处改动，各在 `skills/spec-organize/tests/` 里补一条测试并通过。
+
+## IMPL-AP — spec-write 里 academic 那一句
+
+**目标：** 按 ARD-CV 改 `skills/spec-write/SKILL.md` 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** `skills/spec-write/SKILL.md` 里这一段写明“个人课题”这个条件；`python3 tools/check_skills.py` 通过。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -455,3 +479,7 @@ last_verified: 2026-11-24
 | 2026-12-05 | 审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做） |
 | 2026-12-05 | 新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处 |
 | 2026-12-07 | 新增 IMPL-AL、IMPL-AM、IMPL-AN：进度和交接搬进私有 tracker（ARD-CT） |
+| 2026-12-12 | 新增 IMPL-AO（`report` 文档类型）和 IMPL-AP（spec-write 里 academic 那一句），都未开始（ARD-CU、ARD-CV） |
+| 2026-12-12 | spec-review 后：IMPL-AO 补全要改的文件，改写 Verify |
+| 2026-12-12 | 复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid |
+| 2026-12-13 | IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写 |

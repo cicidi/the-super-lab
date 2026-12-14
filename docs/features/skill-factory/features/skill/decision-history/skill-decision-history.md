@@ -19,6 +19,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-M | 2026-12-13 | check_skills.py 也查 SKILL.md 旁边的顶层 `.md` 文件（方法文件）；pre-commit 钩子在提交这些文件时也跑 |
 | ARD-L | 2026-11-24 | check_skills.py 也进 CI（`skills-check.yml`）和 pre-commit 钩子（`tools/git-hooks/pre-commit`，只在提交 SKILL.md 时跑） |
 | ARD-K | 2026-11-24 | 新增 `tools/check_skills.py` 查 frontmatter、断掉的 skill 引用、链接和仓库路径；create、edit、import 保存后都要跑 |
 | ARD-J | 2026-11-24 | import 记录 source_author、source_url（带 commit sha）和导入日期，并检查依赖 |
@@ -34,9 +35,18 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 ## Evidence Appendix
 
+### ARD-M
+
+理由：research 合并后，内容在 6 份方法文件里，原来的检查只读 SKILL.md，方法文件里断掉的链接和已不存在的 skill 名查不到。
+方法文件不查 frontmatter。试跑：35 个 skill 的方法文件共报 4 处，3 处是出处说明，1 处是当例子的网址路径，都已处理，现在为 0。
+顺带改一处旧错：标题里带“upstream”这类出处词时，原来不会被认作当前小节。
+出处：agent 定；依据是用户 2026-12-12（会话 8f2adb13）“为什么代办 你不能直接开始修复吗”。
+
 ### ARD-L
 
 理由：只靠 /skill 拦不住手改的 SKILL.md。钩子测过三种情况：坏的拦下，好的和不含 SKILL.md 的放行。出处：用户 2026-11-24（会话 80291c19）"8 -10 按照你的建议来"。
+
+**后来的修改。** ARD-M（2026-12-13）：钩子在提交 skill 目录下任何顶层 `.md` 时都跑，不只是 SKILL.md。
 
 ### ARD-K
 
@@ -44,6 +54,8 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 用 4 个修复前的 SKILL.md 试跑，查出 11 处断引用；当前 27 个 skill 为 0。
 被否决：沿用 `tests/test_skills.sh`（指向已不存在的 `~/project/skill-factory`）；先上 pre-commit 和 CI。
 出处：用户 2026-11-24（会话 80291c19）"其他几个按照你说的修"。
+
+**后来的修改。** ARD-M（2026-12-13）：检查范围加上 SKILL.md 旁边的顶层 `.md` 文件。
 
 ### ARD-J
 
@@ -116,3 +128,4 @@ ARD-F 里保留原作者的部分仍然有效（PRD-F）。
 | 2026-11-24 | 新增 ARD-J：import 记录出处并检查依赖 |
 | 2026-11-24 | 新增 ARD-K：check_skills.py |
 | 2026-11-24 | 新增 ARD-L：CI 和 pre-commit |
+| 2026-12-13 | 新增 ARD-M：check_skills.py 也查方法文件 |

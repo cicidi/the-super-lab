@@ -11,8 +11,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import build_version  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[1]
 SDD = ROOT / "docs/features/spec-driven-development"
 OUT = ROOT / "docs/book/html/spec-driven-development/spec-driven-development-reader.html"
@@ -515,19 +513,17 @@ def _build_marker() -> str:
             timeout=5,
         )
         if rev.returncode == 0:
-            return f"<!-- SDD reader · source .md · git {rev.stdout.strip()} · {build_version.label()} -->\n"
+            return f"<!-- SDD reader · source .md · git {rev.stdout.strip()} -->\n"
     except (OSError, subprocess.TimeoutExpired):
         pass
-    return f"<!-- SDD reader · built by tools/build_sdd_reader.py · {build_version.label()} -->\n"
+    return f"<!-- SDD reader · built by tools/build_sdd_reader.py -->\n"
 
 
 def render() -> str:
-    """Full reader HTML; line 1 is the build marker (git sha, build number), the rest is content."""
+    """Full reader HTML; line 1 is the build marker (git sha), the rest is content."""
     seen_ids: set[str] = set()  # the reader is one page: a heading id is given out once
     panels = "\n\n".join(panel_html(pid, title, [(r, p) for r, p in srcs], seen_ids) for pid, title, srcs in PANELS)
-    # The page foot shows the build number too (ARD-CN); rendering never bumps it.
-    tail = SHELL_TAIL.replace("not source of truth</p>", f"not source of truth · {build_version.label()}</p>", 1)
-    return _build_marker() + SHELL_HEAD + CSS_EXTRA + SHELL_MID + panels + tail
+    return _build_marker() + SHELL_HEAD + CSS_EXTRA + SHELL_MID + panels + SHELL_TAIL
 
 
 def main(bump: bool = True) -> None:
@@ -545,7 +541,7 @@ def main(bump: bool = True) -> None:
         print(f"ok: {sum(len(s) for _, _, s in PANELS)} reader source file(s)")
         return
     if bump and "--no-bump" not in sys.argv:
-        # One number covers the whole site, so a new build rewrites every page:
+        # One number covers the whole site, so the home page is rebuilt too:
         # hand over to the site builder, which bumps and then calls back here.
         import build_sdd_site
 

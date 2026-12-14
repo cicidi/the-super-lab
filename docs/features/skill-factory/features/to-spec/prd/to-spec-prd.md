@@ -68,7 +68,7 @@ to-spec 模板开头的注释写了这条上限（commit f67df5b）。
 
 ## Out of Scope
 
-对话还含糊、需要先访谈补齐时不用本 skill，改用 grill-with-docs（SKILL.md 的 `when_not_to_use` 字段，commit 212aab5）。
+对话还含糊、需要先访谈补齐时不用本 skill，改用 grill-with-docs（SKILL.md 的 `when_not_to_use` 字段，commit 212aab5）。grill-with-docs 2026-12-12 起并入 research 的访谈方法。
 拆工单和写代码也不归本 skill，分别是 to-tickets 和 auto-tdd 的事（commit 7c11a7b 的流水线图）。
 用户划这条范围的原话没有找到，属于 UNKNOWN。
 
@@ -84,3 +84,4 @@ to-spec 模板开头的注释写了这条上限（commit f67df5b）。
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的 PRD |
 | 2026-11-24 | 资源一节改为当前路径，并补上 spec-write（ARD-F） |
 | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
+| 2026-12-12 | grill-with-docs 并入 research 后补一句现状（find-unknowns 的 IMPL-F） |

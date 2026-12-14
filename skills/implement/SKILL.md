@@ -16,7 +16,7 @@ metadata:
     clear acceptance criteria and pre-agreed testing seams.
   when_not_to_use: |
     When the spec is still fuzzy or decisions are unmade — use wayfinder or
-    grill-with-docs first. When there are no tickets to work from.
+    research (its interview method) first. When there are no tickets to work from.
   audience:
     - developers
   source_author: mattpocock

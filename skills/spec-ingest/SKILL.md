@@ -22,7 +22,7 @@ metadata:
     under docs/features/.
   when_not_to_use: |
     When the content is still fuzzy and needs an interview (use
-    grill-with-docs). When you already know exactly what to write and where
+    research, which picks its interview method). When you already know exactly what to write and where
     (use spec-write directly). When the input is a URL, a meeting recording,
     or source code (not supported in v1). When you want tracker tickets
     (use spec-ticket after spec-write).

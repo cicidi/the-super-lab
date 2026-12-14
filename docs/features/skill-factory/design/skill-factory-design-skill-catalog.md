@@ -88,9 +88,10 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 wayfinder 是调用最多的 skill。
 它把待定的问题写成一张张 brief（问题卡片），按类型分给别的 skill 解决（`skills/wayfinder/SKILL.md:123-126`）。
 research 类 brief 交给 `/research` 子 agent 无人值守地解决。
-grilling 类 brief 交给 `/grilling` 和 `/domain-modeling` 一起和用户对话。
+grilling 类 brief 交给 research 的访谈方法和 `/domain-modeling` 一起和用户对话。
 prototype 类 brief 交给 prototype。
-接口表里，访谈一栏的默认实现是 grill-with-docs 加 domain-modeling（`SKILL.md:135`）。
+接口表里，访谈一栏的默认实现是 research 的访谈方法加 domain-modeling。
+2026-12-12 起 grilling 和 grill-with-docs 并入 research；本篇下面讲 `/grilling` 和 grill-with-docs 的分析，描述的是合并之前的状态。
 交付前审查时，代码文件交给 matt-code-review（`SKILL.md:308`）。
 grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 `/grilling`（`skills/grill-with-docs/SKILL.md:31`）。
 这里有两条断边。
@@ -334,3 +335,4 @@ wayfinder 的 QUES-D 里关于 `/grilling` 的另半句仍成立。
 | 2026-11-24 | 初版：skill 目录、调用关系与断边、三条流水线、共性问题和建议修复 |
 | 2026-11-24 | 目录表后和 DSGN-AK 加注：to-spec、to-tickets 已移除并被取代；建议表第 7、16 条标为已完成 |
 | 2026-11-24 | research、youtube-research-pipeline 的规格已提交，去掉 parked；建议表第 11 条标为已完成 |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |

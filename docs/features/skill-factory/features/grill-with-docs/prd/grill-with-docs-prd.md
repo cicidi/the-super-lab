@@ -2,14 +2,15 @@
 feature: grill-with-docs
 type: prd
 state: draft
-health: active
+health: deprecated
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # grill-with-docs — 需求
 
 本篇从过去的对话和提交记录里，整理用户对 `grill-with-docs` 这个 skill 的需求。
+2026-12-12 起本 skill 并入 research 的访谈方法，决定见 decision-history 的 ARD-I。
 实现见 [design](../design/grill-with-docs-design.md)。
 决策的来由见 [decision-history](../decision-history/grill-with-docs-decision-history.md)。
 Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` 里的会话 id 前缀和时间。
@@ -74,3 +75,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 grill-with-docs 的 PRD |
 | 2026-11-24 | `/grilling` 已补导（ARD-G）：更新 Overview、Out of Scope、Resources Needed |
+| 2026-12-12 | 开头注明并入 research（ARD-I） |

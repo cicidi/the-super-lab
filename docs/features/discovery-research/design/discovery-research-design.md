@@ -16,7 +16,7 @@ Specs fail when problems and vocabulary are undefined.
 
 ## Solution
 
-Skill bundle under `skills/{wayfinder,research,grill-with-docs,domain-modeling}/SKILL.md`.
+Skill bundle under `skills/{wayfinder,research,domain-modeling}/SKILL.md`. The interview that was grill-with-docs is `skills/research/INTERVIEW.md`.
 
 ## User Stories
 
@@ -77,3 +77,4 @@ UNKNOWN: this feature's docs record no undo or rollback path.
 |---|---|---|
 | 0.1 | 2026-11-04 | Initial design |
 | 0.2 | 2026-11-24 | Added the standard's required sections (pointers only, no new facts) |
+| 0.2 | 2026-12-12 | grill-with-docs merged into research: sentences that described it as current are updated |

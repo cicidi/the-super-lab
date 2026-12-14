@@ -1,0 +1,75 @@
+# Compare approaches
+
+Use this when the user wants to choose between ways of doing something:
+"A or B?", "which approach?", "should we fix it or rewrite it?", or "write a
+design doc".
+
+Structured brainstorming → design → spec → transition to implementation plan.
+
+## Light first
+
+This method has a light part and a heavy part.
+
+- **Default: stop after Phase B3.** Reply in chat with the recommended approach
+  and the trade-offs. Do not write a document.
+- **Go on to Phases B4 to B7 only when the user asks for a design document**,
+  in this request ("write a design doc for X") or after reading the
+  recommendation.
+
+Before gathering facts in Phase B1, read `SOURCES.md` and follow the three
+fact-gathering rules in `SKILL.md`.
+
+## The light part
+
+### Phase B1: Explore Context
+
+Check files, docs, recent commits. Understand the current project state.
+
+### Phase B2: Clarify
+
+Ask questions one at a time. Understand purpose, constraints, success criteria.
+Prefer multiple choice when possible, open-ended when needed.
+Ask only what Phase B1 did not already tell you.
+
+### Phase B3: Propose Approaches
+
+Present 2-3 approaches with trade-offs. Lead with the recommended option.
+When the user has already named the options, compare those; add another only
+when it is clearly better than all of them.
+YAGNI ruthlessly — remove unnecessary features from every approach.
+
+Stop here unless the user wants a design document.
+
+## The heavy part: only when a design document is asked for
+
+### Phase B4: Present Design
+
+Scale each section to its complexity. Cover: architecture, components,
+data flow, error handling, testing. Get user approval section by section.
+
+### Phase B5: Write Spec
+
+If the repo has `docs/features/spec-driven-development/`, write the design
+through the `spec-write` skill (it owns the spec format; pass it the approved
+design from B4). Otherwise write to `docs/features/<feature>/design/<topic>-design.md`
+with: purpose, design decisions, architecture diagram, interface definitions,
+error handling, testing strategy.
+
+### Phase B6: Spec Self-Review
+
+Check for: placeholders (TBD/TODO), internal consistency, scope creep, ambiguity.
+
+### Phase B7: Transition
+
+After user approves the written spec, offer to go on to the implementation
+plan. If the user wants it, hand over to the `spec-write` skill to write it
+(`impl-plan`).
+
+## Unattended
+
+With no human present, do the light part only and hand back the recommendation
+and the trade-offs. Do not ask the Phase B2 questions. Where an answer would
+not change the recommendation, state the assumption you made. Where an answer
+would change the recommendation, do not choose for the user: hand that question
+back as an open question, with the recommendation for each possible answer. Do
+not write a design document.

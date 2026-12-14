@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-27
+last_verified: 2026-12-12
 ---
 
 # Research Standard — 研究类题目的文档需求
@@ -54,7 +54,7 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 
 ## Resources Needed
 
-- 外部 skill：academic-research-skills plugin（https://github.com/Imbad0202/academic-research-skills ，许可证 CC BY-NC 4.0：署名后可以非商业使用，禁止商用），2026-11-26 已按用户级装好。
+- 外部 skill：academic-research-skills plugin（https://github.com/Imbad0202/academic-research-skills ，许可证 CC BY-NC 4.0：署名后可以非商业使用，禁止商用），2026-11-26 已按用户级装好。2026-12-12 起只用于个人课题（parent ARD-CV）。
 - 现有的文档标准：[document-standard design](../../document-standard/design/document-standard-design.md)。
 
 ## Change Log
@@ -64,3 +64,4 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 | 2026-11-26 | 新建：整理研究类题目的文档需求 PRD-A 到 PRD-G（ARD-CM） |
 | 2026-11-27 | 新增 PRD-H、PRD-I、PRD-J：判断的确认、预测的写法、证据的来源级别和更正（ARD-CO） |
 | 2026-11-27 | 审查后：Overview 和 Out of Scope 改成现在的情况（ARD-CO、IMPL-AD、QUES-E） |
+| 2026-12-12 | Resources Needed：academic-research-skills 只用于个人课题（parent ARD-CV） |

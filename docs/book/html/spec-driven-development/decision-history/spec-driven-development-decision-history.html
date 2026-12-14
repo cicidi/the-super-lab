@@ -47,6 +47,21 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-CX">ARD-CX</a></td>
+<td>2026-12-13</td>
+<td>build 号只印在首页上，其他生成的页面不再印；只改 <a class="id-ref" href="#ARD-CN">ARD-CN</a> 的一句</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-CV">ARD-CV</a></td>
+<td>2026-12-12</td>
+<td>academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-CU">ARD-CU</a></td>
+<td>2026-12-12</td>
+<td>新增第七种文档类型 <code>report</code>：写一件已经发生的事的起因、经过、结果，一个问题一个文件</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-CT">ARD-CT</a></td>
 <td>2026-12-07</td>
 <td>进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 <code>cicidi/agent-job-tracker</code> 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder</td>
@@ -538,6 +553,30 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-cx"></a>
+<h4 id="ARD-CX"><a class="id-ref" href="#ARD-CX">ARD-CX</a> — build 号只印在首页上</h4>
+<p><strong>原因。</strong> build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。</p>
+<p><strong>规则。</strong> 本条只改 <a href="#ard-cn">ARD-CN</a> 里“印在每个页面上”这一句：build 号记在 <code>build-version.txt</code>，只印在首页上。每次生成加 1、spec-to-demo 和 Artifact 页面的规则都不变。</p>
+<p><strong>代价。</strong> 单看一个内页，看不出它是第几次生成的，要回首页看。</p>
+<p><strong>放弃的方案。</strong> 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。</p>
+<p><strong>出处。</strong> 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 <code>feat/spec-cleanup</code> 用掉，所以这里跳过它。</p>
+<a id="ard-cv"></a>
+<h4 id="ARD-CV"><a class="id-ref" href="#ARD-CV">ARD-CV</a> — academic-research-skills 只用于个人课题</h4>
+<p><strong>原因。</strong> 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。</p>
+<p><strong>规则。</strong> 本条只改 <a href="#ard-cm">ARD-CM</a> 里的一句：“做研究和挑战结论交给 academic-research-skills”只在个人课题且装了这个 plugin 时适用。</p>
+<p>工作课题用别的办法收集资料和挑战结论，并在 synthesis 的 Method 里写明用了什么。没有标明是个人课题时按工作课题处理。探索型的公开搜索用 last30days；稳定的事实查官方文档。</p>
+<p>怎么判断是不是个人课题，见 skill-factory 下 find-unknowns 的 PRD-AE。spec-write 正文里那一句的改动是 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AP">IMPL-AP</a>。</p>
+<p><strong>放弃的方案。</strong> 只用 last30days、任何情况都不用它（这是 agent 的推荐，用户改了）；两个都不用。</p>
+<p><strong>出处。</strong> 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #25。</p>
+<a id="ard-cu"></a>
+<h4 id="ARD-CU"><a class="id-ref" href="#ARD-CU">ARD-CU</a> — 新增 <code>report</code> 文档类型</h4>
+<p><strong>原因。</strong> 查 bug 和线上问题得到的是一件事的起因、经过和结果，不是一个研究课题。用研究类的 <code>synthesis</code> 来写，小问题也要配 proposal 和 judgment-log。用户 2026-12-12 把这种文档定名为 <code>report</code>。</p>
+<p><strong>规则。</strong> <code>report</code> 放在 <code>docs/features/&lt;f&gt;/report/</code>，文件名 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，一件事一个文件，一个文件就完整；默认只留本地，用户明说要提交的才提交。必需章节是 Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix。</p>
+<p>假设编号 <code>HYP-A</code>，证据编号 <code>EV-A</code>。细则见 <a href="../features/document-standard/design/document-standard-design.html">document-standard design</a> 的 DSGN-O。</p>
+<p>图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 <a href="#ard-ca">ARD-CA</a> 的“只能用静态 SVG”。<code>report</code> 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-E">QUES-E</a>）。</p>
+<p>检查脚本的改动是 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a>。它做完之前，<code>report/</code> 目录过不了现在的检查。</p>
+<p><strong>放弃的方案。</strong> 直接用 <code>synthesis</code>。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。</p>
+<p><strong>出处。</strong> 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #21。</p>
 <a id="ard-ct"></a>
 <h4 id="ARD-CT"><a class="id-ref" href="#ARD-CT">ARD-CT</a> — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库</h4>
 <p><strong>原因。</strong> 一个 feature 会跨好几个会话（session）、好几个分支（branch）和工作目录（worktree）。原来的地图放在 <code>raw/state/</code> 下，不提交，只有当前工作目录看得到。2026-12-07 查到，本仓库的两个工作目录各有一份 spec-driven-development 的地图，互相看不到。</p>
@@ -596,6 +635,7 @@
 <p><strong>规则。</strong> 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 <a href="../../build-version.txt"><code>docs/book/html/build-version.txt</code></a>，和 skill 的版本号分开。</p>
 <p>spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。</p>
 <p><strong>放弃的方案。</strong> 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。</p>
+<p><strong>后来的修改。</strong> “印在每个页面上”这一句已由 <a href="#ard-cx">ARD-CX</a> 改为：只印在首页上。</p>
 <a id="ard-cm"></a>
 <h4 id="ARD-CM"><a class="id-ref" href="#ARD-CM">ARD-CM</a> — 研究类题目用另一套文档名和编号</h4>
 <p><strong>原因。</strong> 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。</p>
@@ -604,6 +644,7 @@
 <p>一条预测只写在一条 KJ 里；MON 写触发条件，VER 写验证结果，都链到那条 KJ。synthesis 有一小节写本研究的方法。</p>
 <p>做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature <a href="../features/research-standard/design/research-standard-design.html">research-standard</a> 的 design 里。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-AE">ARD-AE</a> 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。</p>
+<p><strong>后来的修改。</strong> “做研究和挑战结论交给 academic-research-skills”这一句已由 <a href="#ard-cv">ARD-CV</a> 改为只适用于个人课题。</p>
 <p><strong>放弃的方案。</strong> 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。</p>
 <a id="ard-cl"></a>
 <h4 id="ARD-CL"><a class="id-ref" href="#ARD-CL">ARD-CL</a> — 划掉的内容保留，压缩时先压它</h4>
@@ -680,7 +721,7 @@
 <p><strong>原因。</strong> 只有文字的 spec 难读；Mermaid 自动排的版不像人精心画的图；构建网页时再让 AI 画图，每次结果都不一样。</p>
 <p><strong>规则。</strong> 写 spec 时用 diagram-design 画 SVG，文件名 <code>&lt;文档名&gt;-fig-&lt;主题&gt;.svg</code>，放在引用它的 md 旁边；网页配色用 diagram-design 的默认颜色；图里有正文没有的内容或与正文矛盾，spec-review 报 severity 3。</p>
 <p><strong>重述。</strong> 本条推翻 <a class="id-ref" href="#ARD-BE">ARD-BE</a>「图只画流程、状态用表格不用图」的部分，SPEC-PRESENTATION 列的形状都可以画图。其余仍有效：图不能出现正文里没写的事实（<span class="lvl lvl--must">MUST</span>，见上面的规则）；步骤数和所在章节一致（<span class="lvl lvl--nice">NICE</span>，<a class="id-ref" href="#ARD-BN">ARD-BN</a>）。另加 <span class="lvl lvl--nice">NICE</span>：一张图不超过 9 个节点、12 条边。</p>
-<p><strong>放弃的方案。</strong> 仅在 build 时让 AI 重画；只把配色套在 Mermaid 上。</p>
+<p><strong>放弃的方案。</strong> 仅在 build 时让 AI 重画；只把配色套在 Mermaid 上。 <strong>后来的修改。</strong> 用户 2026-12-12 定了新方向：图尽量都用 Mermaid（<a href="#ard-cu">ARD-CU</a>）。<code>report</code> 先照做，已有的 SVG 图怎么迁还没定。</p>
 <a id="ard-bz"></a>
 <h4 id="ARD-BZ"><a class="id-ref" href="#ARD-BZ">ARD-BZ</a> — 补记两次编号迁移</h4>
 <p><strong>原因。</strong> document-standard 的 DSGN-F 规定：确实要改编号时，要记一条 ARD。2026-11-20 有两次改编号只引用了通用规则 <a class="id-ref" href="#ARD-AP">ARD-AP</a>，没有自己的 ARD。</p>
@@ -960,7 +1001,7 @@
 <p>当时还没想清楚多人决定冲突时以谁为准，先延后到 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-F">PRD-F</a>。后来由 <a class="id-ref" href="#ARD-AA">ARD-AA</a> 定下规则。</p>
 <a id="ard-l"></a>
 <h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a> — 盲区由现有 skill 发现</h4>
-<p><code>research</code> skill 已经有「发现未知」的分支，<code>grill-with-docs</code> 已经会做追问式访谈。<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-H">PRD-H</a> 要求优先用现有工具。放弃的方案：专门新建一个 skill；在现有做法够用之前不做。以后可以换成新 skill，但「这一步必须跑」的要求不变。</p>
+<p><code>research</code> skill 已经有「发现未知」的分支，<code>grill-with-docs</code> 已经会做追问式访谈。<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-H">PRD-H</a> 要求优先用现有工具。放弃的方案：专门新建一个 skill；在现有做法够用之前不做。以后可以换成新 skill，但「这一步必须跑」的要求不变。 <strong>后来的修改。</strong> grill-with-docs 已并入 research 的访谈方法；发现盲区改由 research 承担（skill-factory 下 find-unknowns 的 <a class="id-ref" href="#ARD-Q">ARD-Q</a>）。</p>
 <a id="ard-k"></a>
 <h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a> — AI 每次只改一小段（「满足其一即可」已被 <a class="id-ref" href="#ARD-BP">ARD-BP</a> 推翻）</h4>
 <p>一次大改动没人细看就进去了，出了问题也难找原因。当时的上限是 10 行或 200 字符，满足其中一条即可；<a href="#ard-bp">ARD-BP</a> 改为两条都要满足。更大的改动拆成多次。真要大改（restructure）需要人明确同意，<a class="id-ref" href="#ARD-AI">ARD-AI</a> 和 <a class="id-ref" href="#ARD-BK">ARD-BK</a> 就是这样的授权。放弃的方案：超出上限直接拒绝，会挡住正当的大改；只警告不拦，等于没有限制。</p>
@@ -1217,13 +1258,29 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2026-12-06</td>
 <td>新增 <a class="id-ref" href="#ARD-CS">ARD-CS</a>：左侧目录对齐、字体一致；<a class="id-ref" href="#ARD-BI">ARD-BI</a> 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>新增 <a class="id-ref" href="#ARD-CU">ARD-CU</a>（<code>report</code> 文档类型）和 <a class="id-ref" href="#ARD-CV">ARD-CV</a>（academic-research-skills 只用于个人课题）；<a class="id-ref" href="#ARD-CM">ARD-CM</a> 加一行「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>spec-review 后：<a class="id-ref" href="#ARD-CU">ARD-CU</a> 改文件名规则、默认只留本地、图用 Mermaid；<a class="id-ref" href="#ARD-CV">ARD-CV</a> 改正放弃的方案；<a class="id-ref" href="#ARD-CA">ARD-CA</a> 加一行「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>复审后：<a class="id-ref" href="#ARD-CU">ARD-CU</a> 按用户原话改写 Mermaid 一句、补放弃的方案；<a class="id-ref" href="#ARD-CV">ARD-CV</a> 改正公开搜索一句；<a class="id-ref" href="#ARD-CA">ARD-CA</a>、<a class="id-ref" href="#ARD-L">ARD-L</a> 的「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#ARD-CX">ARD-CX</a>：build 号只印在首页上；<a class="id-ref" href="#ARD-CN">ARD-CN</a> 加一行「后来的修改」</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-driven-development-prd.html"><span class="label">Previous</span>Spec-Driven Development — PRD</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>
