@@ -138,7 +138,7 @@ flowchart LR
 **DSGN-AK wayfinder 交付流水线。**
 这是本仓库最完整的一条流水线，从模糊的想法一直走到代码，顺序见 DSGN-AI。
 有不确定的决策时，wayfinder 先建一张地图；事情已经清楚时不建地图，直接由 spec-ticket 开一张工单。
-spec-ticket 为每个 feature 开一张母工单，再为每条 IMPL-* 开一张子工单。
+spec-ticket 为每条 IMPL-* 开一张子工单，挂在 feature 的地图下；没有地图时先开一张母工单。
 规则细节归 SDD 管，见 [pipeline 设计](../../spec-driven-development/features/pipeline/design/pipeline-design.md)。
 还有一处没有统一：用户要求所有代码都要审查，但 wayfinder 让原型的 brief 跳过审查关口（prototype 的 QUES-B）。
 

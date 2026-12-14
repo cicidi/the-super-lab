@@ -54,7 +54,7 @@
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 冲突先报告。</strong> 代码和 spec 说法不一致时，两边都不悄悄改（<a class="id-ref" href="../prd/implement-prd.html#PRD-G">PRD-G</a>）。 agent 报告冲突，列出两边的证据，然后问用户以哪边为准。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 auto-tdd 的关系。</strong> wayfinder 的流水线是 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd（wayfinder 的 ARD-L），build 一步用的是 auto-tdd（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）。 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 出处。</strong> frontmatter 的 <code>source_author</code> 是 mattpocock，<code>source_url</code> 指向原仓库的 engineering/implement/SKILL.md（<a class="id-ref" href="../prd/implement-prd.html#PRD-B">PRD-B</a>）。 README 的 skill 表用 🔗 标出它来自 mattpocock/skills。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 认领和交接。</strong> 做 ticket 前用 spec-ticket 的 <code>claim</code> 认领，做完关闭；停下或会话结束前用它的 <code>handoff</code> 写交接（spec-driven-development 的 ARD-CT）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 认领和交接。</strong> 做 ticket 前用 spec-ticket 的 <code>claim</code> 认领，做完关闭；停下前、PR 合并后、放弃分支时用它的 <code>handoff</code> 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 代码和 spec 一起交付。</strong> 改了行为、决定、任务或测试，同一个 PR 里用 <code>/spec-write</code> 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 里用 <code>/spec-write</code> 的唯一例外（spec-driven-development 的 ARD-CY）。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/implement/</code> 下只有 SKILL.md 一个文件。 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。</p>
@@ -151,6 +151,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>加 <a class="id-ref" href="#DSGN-K">DSGN-K</a>：代码和 spec 一起交付，写状态和结果标记（spec-driven-development 的 ARD-CY、ARD-CZ）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#DSGN-J">DSGN-J</a>：PR 合并后也写交接（spec-driven-development 的 ARD-DC）</td>
 </tr>
 </tbody></table></div>
       </div>

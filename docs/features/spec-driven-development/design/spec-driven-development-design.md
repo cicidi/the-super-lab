@@ -129,7 +129,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | `~/.claude/CLAUDE.md`，以及项目里的 `CLAUDE.md`、`CLAUDE.local.md` | 跨会话、跨 feature 的默认 AI 行为 |
 | spec-write、spec-review、wayfinder 三个 skill | 具体任务的操作步骤；规则来自三份标准文件 |
 
-项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。
+项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。当前 feature 例外：一律写在 `CLAUDE.local.md`，没有就新建（ARD-DB）。
 
 实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。
 
@@ -341,7 +341,9 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
 | 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT） |
 | brief | 地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图 |
-| 交接清单（handoff） | 停下前写在地图 issue 或母工单下的一条评论：做到哪了、下一步做什么（pipeline design 的 PIPE-H-E） |
+| 交接清单（handoff） | 停下前写在总 issue 下的一条评论：做了什么、还剩什么、下一步做什么（pipeline design 的 PIPE-H-E） |
+| 总 issue | 一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单（ARD-DC） |
+| 检出（checkout）、hook | 检出是仓库的主目录，或用 `git worktree` 另建的工作目录；hook 是 Claude Code 在固定时机自动运行的脚本，和 git 钩子不同 |
 | tracker | 记录待办事项的地方。SDD 用所有项目共用的私有 GitHub 仓库 `cicidi/agent-job-tracker`，只用它的 issue（ARD-CT） |
 | 工作目录（worktree）、会话（session） | 工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话 |
 | 子 issue（sub-issue）、blocked-by | GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始 |
@@ -414,6 +416,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |
 | 2026-11-27 | 术语表加「待确认」「来源级别」（ARD-CO） |
 | 2026-12-07 | 术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT） |
+| 2026-12-14 | 术语表：加总 issue、检出和 hook（ARD-DB、ARD-DC） |
 | 2026-12-12 | 术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E） |
 | 2026-12-13 | 新增 QUES-F：每页印 build 号使分支合并时所有网页冲突 |
 | 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |
