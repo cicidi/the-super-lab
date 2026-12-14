@@ -605,7 +605,7 @@
 <p><strong>代价。</strong> 自动交接由 LLM 根据会话记录写，可能漏掉或写错。发出前过滤密钥，但不能保证没有遗漏。</p>
 <p><strong>放弃的方案。</strong> 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。</p>
 <p>本条改的是 <a href="#ard-ct">ARD-CT</a>：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。</p>
-<p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。用户 2026-12-14 又定：被强行关掉的会话，进程不在了就马上补写，不再等 24 小时；否则当天重开读不到交接。</p>
 <p>有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket <a class="id-ref" href="#ARD-O">ARD-O</a> 和 wayfinder <a class="id-ref" href="#ARD-L">ARD-L</a> 跟着改。</p>
 <a id="ard-db"></a>
 <h4 id="ARD-DB"><a class="id-ref" href="#ARD-DB">ARD-DB</a> — 没有 feature 不能改文件</h4>
