@@ -89,7 +89,7 @@ skill 是否好用，目前只能在真实项目里用一次再人工判断。
 ## Further Notes
 
 需求见 [PRD](../prd/auto-tdd-prd.md)，决策见 [decision-history](../decision-history/auto-tdd-decision-history.md)。
-skill-factory 整体的设计和 2026-08-02 的合并表，见 [parent design](../../../design/skill-factory-design.md)。
+skill-factory 整体的设计见 [parent design](../../../design/skill-factory-design.md)，2026-08-02 的合并表见 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)。
 完整的 7bfe010 版（约 350 行）含房贷场景的举一反三示例，可用 `git show 7bfe010` 查看。
 
 ## Alternatives Considered
@@ -137,3 +137,4 @@ skill-factory 整体的设计和 2026-08-02 的合并表，见 [parent design](.
 | 2026-11-24 | 按 ARD-K、ARD-L 改写 DSGN-B、G、J；QUES-A、B、G 已答；QUES-C 不动 |
 | 2026-11-24 | QUES-C 已答（ARD-M） |
 | 2026-12-13 | 加 DSGN-K：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ） |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

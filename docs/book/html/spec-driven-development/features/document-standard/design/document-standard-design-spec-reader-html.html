@@ -44,8 +44,8 @@
 <p>规定一种叫「spec reader」的 HTML 产物：静态网页，排版好读，内容不丢。它从已提交的 markdown 派生出来，正式版本永远是 markdown。</p>
 <hr>
 <h3 id="design">Design</h3>
-<h4 id="DSGN-N"><a class="id-ref" href="#DSGN-N">DSGN-N</a> — 给人读的 HTML 页面</h4>
-<h5 id="DSGN-N-A"><a class="id-ref" href="#DSGN-N-A">DSGN-N-A</a> — 产物和路径</h5>
+<h4 id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> — 给人读的 HTML 页面</h4>
+<h5 id="DSGN-N-A"><a id="dsgn-n-a"></a><a class="id-ref" href="#DSGN-N-A">DSGN-N-A</a> — 产物和路径</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-F">PRD-F</a>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>项</th>
@@ -68,7 +68,7 @@
 <td>由 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 和 <a href="../../../../../../../tools/build_sdd_reader.py"><code>tools/build_sdd_reader.py</code></a> 从 markdown 生成。例子：<a href="../../../spec-driven-development-reader.html"><code>docs/book/html/spec-driven-development/spec-driven-development-reader.html</code></a></td>
 </tr>
 </tbody></table></div>
-<h5 id="DSGN-N-H"><a class="id-ref" href="#DSGN-N-H">DSGN-N-H</a> — 单篇页面</h5>
+<h5 id="DSGN-N-H"><a id="dsgn-n-h"></a><a class="id-ref" href="#DSGN-N-H">DSGN-N-H</a> — 单篇页面</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-J">PRD-J</a>。</p>
 <ul>
 <li>markdown 是源头，HTML 是派生物。</li>
@@ -77,7 +77,7 @@
 <li>脚本生成的页面每次从 markdown 重新生成，不带 <code>spec-paired</code> 标记。手工维护的页面要带三个标记：<code>spec-paired=hand-maintained</code>、<code>spec-source</code>（源 markdown 的路径）、<code>spec-source-sha256</code>（源文件的哈希）。源文件变了而页面没变，哈希就对不上，检查会报「过期」（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ak">ARD-AK</a>）。</li>
 <li>手工维护的页面如果有更新记录，要覆盖 markdown Change Log 里的每个日期（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ba">ARD-BA</a>，<span class="lvl lvl--nice">NICE</span>）。</li>
 </ul>
-<h5 id="DSGN-N-B"><a class="id-ref" href="#DSGN-N-B">DSGN-N-B</a> — 内容不丢（<span class="lvl lvl--must">MUST</span>）</h5>
+<h5 id="DSGN-N-B"><a id="dsgn-n-b"></a><a class="id-ref" href="#DSGN-N-B">DSGN-N-B</a> — 内容不丢（<span class="lvl lvl--must">MUST</span>）</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-K">PRD-K</a>。</p>
 <p>把 <a class="id-ref" href="document-standard-design.html#DSGN-I">DSGN-I</a> 的四个优先级对应到 HTML：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -131,7 +131,7 @@
   <text x="100" y="244" font-family="Geist,'Noto Sans SC',sans-serif" font-size="12" fill="#4f5d75">省略正文；必须链到 md</text>
 </svg>
 </div><figcaption>HTML 内容优先级 L1–L4</figcaption></figure>
-<h5 id="DSGN-N-C"><a class="id-ref" href="#DSGN-N-C">DSGN-N-C</a> — 汇编页的结构</h5>
+<h5 id="DSGN-N-C"><a id="dsgn-n-c"></a><a class="id-ref" href="#DSGN-N-C">DSGN-N-C</a> — 汇编页的结构</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a>。</p>
 <p>parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在一页里，方便从头读到尾。它是全站的一页，在左侧目录的「3 design」下面（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bi">ARD-BI</a>）。</p>
 <ul>
@@ -141,20 +141,20 @@
 <li><strong>每部分底部（<span class="lvl lvl--must">MUST</span>）：</strong> 写 <code>Canonical:</code> 加原文相对仓库根目录的路径；有多个分篇时，全部列出。</li>
 </ul>
 <p>早期的汇编页用多个 Tab 切换，现在改成全站目录加汇编页（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>）。</p>
-<h5 id="DSGN-N-I"><a class="id-ref" href="#DSGN-N-I">DSGN-N-I</a> — 全站目录</h5>
+<h5 id="DSGN-N-I"><a id="dsgn-n-i"></a><a class="id-ref" href="#DSGN-N-I">DSGN-N-I</a> — 全站目录</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-C">PRD-C</a>。</p>
 <p>全项目只有一个网站，入口是 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a>。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>）。每一页都能从入口点到；网站由 GitHub Pages 从 master 发布（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。</p>
-<h5 id="DSGN-N-K"><a class="id-ref" href="#DSGN-N-K">DSGN-N-K</a> — 正文里的链接</h5>
+<h5 id="DSGN-N-K"><a id="dsgn-n-k"></a><a class="id-ref" href="#DSGN-N-K">DSGN-N-K</a> — 正文里的链接</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-H">PRD-H</a>。</p>
 <ul>
 <li>正文里出现的编号（<code>PRD-</code>、<code>DSGN-</code>、<code>ARD-</code>、<code>IMPL-</code>、<code>TST-</code>、<code>PIPE-</code>、<code>QUES-</code>）要链到它的定义。编号前面写明了出处（例如「parent design 的 <a class="id-ref" href="document-standard-design.html#DSGN-A">DSGN-A</a>」或 <code>&lt;feature&gt;/&lt;编号&gt;</code>），就链到那个 feature。没写出处，才先找本 feature；本 feature 里没有，再链到 parent。</li>
 <li>指向 <code>docs/features/</code> 下 <code>.md</code> 的链接，改成指向 <code>docs/book/html/</code> 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 <a class="id-ref" href="#DSGN-N-L">DSGN-N-L</a>），链到汇编页里对应的那一节。</li>
 <li>指向其他已存在文件的链接，直接链到那个文件。</li>
 </ul>
-<h5 id="DSGN-N-L"><a class="id-ref" href="#DSGN-N-L">DSGN-N-L</a> — 左侧目录的序号和层级</h5>
+<h5 id="DSGN-N-L"><a id="dsgn-n-l"></a><a class="id-ref" href="#DSGN-N-L">DSGN-N-L</a> — 左侧目录的序号和层级</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-C">PRD-C</a>。</p>
 <p>左侧目录显示层级和序号：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to、10 sub-feature。design 的分篇和汇编页放在 3 下面。sub-feature 单独成一组，在 10 下面逐个展开。pipeline 在左侧目录里没有单独的页面，它的内容收在汇编页里（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bi">ARD-BI</a>）。</p>
-<h5 id="DSGN-N-D"><a class="id-ref" href="#DSGN-N-D">DSGN-N-D</a> — 视觉和技术要求</h5>
+<h5 id="DSGN-N-D"><a id="dsgn-n-d"></a><a class="id-ref" href="#DSGN-N-D">DSGN-N-D</a> — 视觉和技术要求</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-O">PRD-O</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-P">PRD-P</a>。</p>
 <ul>
 <li>全站用同一套样式：页面布局、编号标签、卡片、提示框（<span class="lvl lvl--nice">NICE</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-by">ARD-BY</a>）。</li>
@@ -165,7 +165,7 @@
 <li>不能在运行时读取 <code>.md</code> 文件来显示主要内容；只有调试时可以（<span class="lvl lvl--must">MUST</span>）。</li>
 <li>页面标题、节、小节、条目的字号、粗细、样式各不相同；段落前面不加 a、b、c 或 1、2、3 这类序号（<span class="lvl lvl--must">MUST</span>）。</li>
 </ul>
-<h5 id="DSGN-N-E"><a class="id-ref" href="#DSGN-N-E">DSGN-N-E</a> — 谁负责什么</h5>
+<h5 id="DSGN-N-E"><a id="dsgn-n-e"></a><a class="id-ref" href="#DSGN-N-E">DSGN-N-E</a> — 谁负责什么</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-N">PRD-N</a>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>角色</th>
@@ -189,7 +189,7 @@
 </tr>
 </tbody></table></div>
 <p>spec-pipeline 里的 <a href="../../../../../../../skills/spec-pipeline/SPEC-READER.md"><code>SPEC-READER.md</code></a> 如果还在，只能是指向本篇和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 的链接，避免出现两份规则。</p>
-<h5 id="DSGN-N-F"><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a> — 什么时候重新生成</h5>
+<h5 id="DSGN-N-F"><a id="dsgn-n-f"></a><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a> — 什么时候重新生成</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-M">PRD-M</a>。</p>
 <ul>
 <li>parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（<span class="lvl lvl--must">MUST</span>，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CF">ARD-CF</a>；网页过期由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 检查）。</li>
@@ -198,7 +198,7 @@
 <li>每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（<span class="lvl lvl--must">MUST</span>，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CN">ARD-CN</a>、<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CX">ARD-CX</a>）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。</li>
 <li>spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（<span class="lvl lvl--must">MUST</span>，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CN">ARD-CN</a>）。</li>
 </ul>
-<h5 id="DSGN-N-G"><a class="id-ref" href="#DSGN-N-G">DSGN-N-G</a> — 以后的 markdown 转 HTML</h5>
+<h5 id="DSGN-N-G"><a id="dsgn-n-g"></a><a class="id-ref" href="#DSGN-N-G">DSGN-N-G</a> — 以后的 markdown 转 HTML</h5>
 <p>可以再加一份机械转换的规则，例如分篇 <code>document-standard-design-md-to-html.md</code>，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 <a class="id-ref" href="#DSGN-N-B">DSGN-N-B</a>。本篇和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 规定的是「要达到什么效果」。</p>
 <hr>
 <h3 id="user-stories">User Stories</h3>
@@ -209,15 +209,15 @@
 <th>决定</th>
 </tr></thead><tbody>
 <tr>
-<td id="DSGN-N-M"><a class="id-ref" href="#DSGN-N-M">DSGN-N-M</a></td>
+<td id="DSGN-N-M"><a id="dsgn-n-m"></a><a class="id-ref" href="#DSGN-N-M">DSGN-N-M</a></td>
 <td>reader 的规则挂在 document-standard 下面，不挂在 pipeline design 下面，因为它属于「文档长什么样、怎么读」，和 <a class="id-ref" href="document-standard-design.html#DSGN-A">DSGN-A</a> 是同一类</td>
 </tr>
 <tr>
-<td id="DSGN-N-N"><a class="id-ref" href="#DSGN-N-N">DSGN-N-N</a></td>
+<td id="DSGN-N-N"><a id="dsgn-n-n"></a><a class="id-ref" href="#DSGN-N-N">DSGN-N-N</a></td>
 <td>最初的网页是手工维护的，所以先把「内容不丢」写进规则，防止 AI 再做出过度精简的页面。现在已改为脚本生成（<a class="id-ref" href="#DSGN-N-A">DSGN-N-A</a>）</td>
 </tr>
 <tr>
-<td id="DSGN-N-J"><a class="id-ref" href="#DSGN-N-J">DSGN-N-J</a></td>
+<td id="DSGN-N-J"><a id="dsgn-n-j"></a><a class="id-ref" href="#DSGN-N-J">DSGN-N-J</a></td>
 <td>可执行的规则放在 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a>；document-standard 入口文件的编号表链到本篇；不新建 reader skill</td>
 </tr>
 </tbody></table></div>

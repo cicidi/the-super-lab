@@ -176,7 +176,7 @@ Branch C 还没有被 wayfinder 实际调用过的记录。
 
 需求见 [PRD](../prd/find-unknowns-prd.md)，决策见 [decision-history](../decision-history/find-unknowns-decision-history.md)。
 合并的做法和验收见 [impl-plan](../impl-plan/find-unknowns-impl-plan.md) 和 [test-plan](../test-plan/find-unknowns-test-plan.md)。
-2026-08-02 的合并表见 [parent design](../../../design/skill-factory-design.md)。
+2026-08-02 的合并表见 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)。
 find-my-unknown 完整版（264 行）可用 `git show 9e4fb21:ai-coworker-skills/find-my-unknown/SKILL.md` 查看。
 
 ## Alternatives Considered
@@ -246,3 +246,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-12 | 复审后：DSGN-A、DSGN-I、DSGN-N、Risks 去掉“无人在场直接进 Branch C”；DSGN-Q 改模式划分、报告加忽略检查和兜底路径；QUES-D 关闭，QUES-N 改写 |
 | 2026-12-12 | IMPL-A 的审查后：DSGN-K 改正忽略文件的路径；DSGN-Q 补线上不改代码、issue 不带线上数据；DSGN-M 写明判断表在 `SOURCES.md` |
 | 2026-12-12 | 三次只读试跑后：DSGN-Q 补“分不清线上还是开发”和“快速调试只在被要求时提交” |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

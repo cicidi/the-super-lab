@@ -39,7 +39,7 @@ TDD（test-driven development，测试驱动开发）指先写一个会失败的
 
 **PRD-A 两种模式，先问再分支。** 基本模式是经典 TDD，自动模式是多 agent 持续循环。
 开始时只问用户一个问题：选哪种模式。
-证据：2026-08-02 把 auto-tdd 和导入的 tdd 合成一个 skill（commit 6086424；parent design 合并表的 `/auto-tdd` 一行）。
+证据：2026-08-02 把 auto-tdd 和导入的 tdd 合成一个 skill（commit 6086424；[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a) 合并表的 `auto-tdd` 一行）。
 提出这次合并的那段对话没有找到，属于 UNKNOWN。
 
 **PRD-B 基本模式沿用导入的 tdd。** 用户要求把 mattpocock/skills 的 tdd skill 导入 skill factory（ses_14aa890f，2026-06-10）。
@@ -99,3 +99,4 @@ edge case 的例子有客户问问题、给错的值、来回跳转（同一会�
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 auto-tdd 的 PRD |
 | 2026-11-24 | PRD-D、PRD-I 的现状句改为已恢复（ARD-K） |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
