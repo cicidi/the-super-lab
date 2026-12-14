@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git e1a4af3 -->
+<!-- SDD reader · source .md · git 1b77ace -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -3395,6 +3395,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>原因。</strong> 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。</p>
 <p>从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。</p>
 <p><strong>规则。</strong> 见 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-M</a>。</p>
+<p>一个 feature 还没有总 issue 时，自动交接先开一个。不开的话，它永远不会有交接，新会话也就不知道做到哪里。</p>
 <p><strong>代价。</strong> 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。</p>
 <p><strong>放弃的方案。</strong> 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。</p>
 <p>本条补充 <a href="#ard-dc">ARD-DC</a>：交接里命令写完整，路径写绝对路径。</p>
