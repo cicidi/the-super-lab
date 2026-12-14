@@ -420,11 +420,21 @@ last_verified: 2026-12-12
 
 **Verify:** `skills/spec-write/SKILL.md` 里这一段写明“个人课题”这个条件；`python3 tools/check_skills.py` 通过。
 
+## IMPL-AQ — 任务状态、测试结果，和代码一起交付
+
+**状态：** 进行中：还差重跑 MUST 评审（`judge_deepseek.py`）和给 SDD 自己的旧任务、旧用例补标记
+
+**目标：** 按 ARD-CY 和 ARD-CZ 改 `SPEC-STANDARD.md`、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 `marks.py`。
+
+**依赖：** 无。**挡住：** 无。
+
+**Verify:** TST-AG 通过；`./tools/run_sdd_mechanical.sh` 通过；在一个真实任务里用 implement 做完一个 `IMPL-*`，它的状态变成已完成，对应的 `TST-*` 有结果。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ（互不依赖，可以同时做）
 2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -483,3 +493,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | spec-review 后：IMPL-AO 补全要改的文件，改写 Verify |
 | 2026-12-12 | 复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid |
 | 2026-12-13 | IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写 |
+| 2026-12-13 | 新增 IMPL-AQ：任务状态、测试结果，和代码一起交付（ARD-CY、ARD-CZ） |

@@ -533,3 +533,31 @@ def test_judgment_log_oldest_first_and_without_an_appendix_entry_is_reported():
     )
     messages = " ".join(f.message for f in check_decision_log(Path("x.md"), text))
     assert "newest first" in messages and "KJ-B" in messages and "Appendix" in messages
+
+
+def _marks(kind, body):
+    from checks.marks import check_marks
+
+    return [f.message.split("`")[1] for f in check_marks(Path("x.md"), f"---\nfeature: pay\ntype: {kind}\n---\n{body}")]
+
+
+def test_marks_every_form_of_the_standard_passes():
+    """ARD-CY: the forms DSGN-E lists, in both languages; a task or case without a mark is no finding."""
+    status = ["**状态：** 未开始", "**状态：** 进行中", "**状态：** 进行中：还差测试", "**状态：** 已完成 2026-12-13（PR #81）",
+              "**状态：** 不做 2026-12-13（ARD-B）", "Status: todo", "Status: in progress", "Status: done 2026-12-13 (PR #81)",
+              "Status: dropped 2026-12-13 (ARD-B)", "no mark here"]
+    assert _marks("impl-plan", "".join(f"\n## IMPL-{chr(65 + i)} — t\n\n{s}\n" for i, s in enumerate(status))) == []
+    result = ["未跑", "通过 2026-12-13", "失败 2026-12-13：数错了", "不适用：没有这个系统", "not run", "pass 2026-12-13",
+              "fail 2026-12-13: wrong count", "n/a: no such system", ""]
+    rows = "".join(f"| TST-{chr(65 + i)} | c | {r} |\n" for i, r in enumerate(result))
+    assert _marks("test-plan", "| ID | Case | **Result** |\n|---|---|---|\n" + rows) == []
+    assert _marks("test-plan", "".join(f"\n### TST-{chr(65 + i)} — t\n\n结果：{r}\n" for i, r in enumerate(result[:-1]))) == []
+
+
+def test_marks_other_forms_are_flagged():
+    wrong = ["已完成", "已完成 2026-12-13", "✅ done", "blocked", "部分完成"]
+    assert _marks("impl-plan", "".join(f"\n## IMPL-{chr(65 + i)} — t\n\n**状态：** {s}\n" for i, s in enumerate(wrong))) == wrong
+    wrong = ["通过", "fail 2026-12-13", "跳过", "通过率 90% 以上"]
+    rows = "".join(f"| TST-{chr(65 + i)} | {r} |\n" for i, r in enumerate(wrong))
+    assert _marks("test-plan", "| ID | 结果 |\n|---|---|\n" + rows) == wrong
+    assert _marks("impl-plan", "## IMPL-A — t\n\n```\nStatus: whatever\n```\n") == []

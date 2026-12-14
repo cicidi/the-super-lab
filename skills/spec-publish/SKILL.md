@@ -38,6 +38,10 @@ only links to them.
 1. **Is the project's site current?** In an SDD repo (it has `tools/build_sdd_site.py`),
    if markdown under `docs/features/` is newer than `docs/book/html/index.html`,
    ask whether to rebuild first: `python3 tools/build_sdd_site.py`.
+   **In a linked worktree** the home page is not involved. The coworker dashboard
+   serves that worktree's own pages and says "pages out of date" when they are
+   older than the markdown: ask, rebuild there with the same command, tell the
+   user which page was rebuilt, and stop here.
 2. **Publish.** Run the script that sits next to this file:
    ```bash
    python3 <this-skill-dir>/spec_publish.py

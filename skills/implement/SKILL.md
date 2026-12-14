@@ -64,8 +64,50 @@ spec-ticket's claim, done, handoff and resume cover GitHub and local. On Jira,
 move the issue to In Progress and then Done, and write the handoff as a comment
 by hand.
 
-Only the ticket changes. The spec documents stay as they are: the tracker never
-writes back into them.
+The tracker never writes back into the spec documents. The marks below are
+written by this skill, not by the tracker.
+
+## The spec is part of the delivery
+
+The test-plan is delivered with the code, like the tests themselves (SDD ARD-CZ).
+When the work changes behavior someone outside can see, a decision, a task or a
+test, update all three in the same PR, with /spec-write:
+
+- **design**: the behavior as it is now.
+- **impl-plan**: the task that does it.
+- **test-plan**: a case for each new or changed behavior, naming the automated
+  test that runs it. A user interface needs a test in a real browser, not one
+  that reads the page's source. Write "by hand" and the steps only for what
+  cannot be automated.
+
+A refactoring, a rename or an internal optimization changes none of them.
+
+## Progress marks
+
+When the feature has an impl-plan under `docs/features/`, keep its marks in step
+with the work. The coworker dashboard counts them on each session's row; a task
+without a mark is shown as "without a mark" and does not count as done (SDD
+ARD-CY; the forms are in `SPEC-STANDARD.md`, "impl-plan tasks" and "test-plan
+results"). Marks are the one edit of the spec made without /spec-write.
+
+- **Before the first edit of a task**, set the status line of its `IMPL-*` to
+  `进行中` (`Status: in progress`).
+- **When its tests pass, the review is finished and the work is committed**, set
+  it to `已完成` (`Status: done`) with the date and that commit or the PR.
+- **After the final test run**, write the result of each `TST-*` case the run
+  covered, a failure too. /auto-tdd has written those it ran itself. Never write
+  a result for a case that was not run. A case whose behavior you changed goes
+  back to `未跑` (`not run`) until it is run again; a case that now fails sets
+  its task back to `进行中`.
+- A task or case without the mark gets one when you touch it. Leave the others.
+  In a table without the column, add `结果` (`Result`) as the last one.
+- Use the Edit tool for these edits, not a shell command: the dashboard learns
+  from it which feature the session works on.
+- Commit the finished marks together, after the commit of the work they name.
+  In a repo with the SDD git hooks that commit needs the `Tracker:` and
+  `Spec-Review:` lines like any change of a spec document.
+- When the ticket and the mark disagree, check the commits and the tests, then
+  correct both.
 
 ## Skill Dependencies
 

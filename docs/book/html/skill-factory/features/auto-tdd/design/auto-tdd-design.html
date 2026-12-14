@@ -55,6 +55,7 @@
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 质量门。</strong> 基本模式：测试描述行为而非实现，只用公开接口，代码对当前测试是最少的，红时不重构。 自动模式：不提前停，测试层按序跑，C 的裁定引用 spec，每个失败都变成跟踪的任务，每次通过后都跑 D。 两种模式都要求每个绿步单独提交；自动模式还要求每 30 分钟自查（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 存放位置。</strong> 完整 skill 就在本仓库的 <a href="../../../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a>，业务项目只引用它（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-L">PRD-L</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 逐次提交与自查。</strong> 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 自动模式每 30 分钟自查做没做完；一段时间没进展，就分析原因并加纠正任务（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 测试计划。</strong> feature 有 test-plan 时，每个要测的行为先有一个写明测试的 <code>TST-*</code>，最后一次跑完写结果（spec-driven-development 的 ARD-CY、ARD-CZ）。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/auto-tdd/</code> 下只有 SKILL.md 一个文件。 7bfe010 版曾有 5 个 Given/When/Then 形式的测试场景，合并时被删（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-B">ARD-B</a>）。 skill 是否好用，目前只能在真实项目里用一次再人工判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -159,6 +160,10 @@
 <tr>
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#QUES-C">QUES-C</a> 已答（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-M">ARD-M</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>加 <a class="id-ref" href="#DSGN-K">DSGN-K</a>：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ）</td>
 </tr>
 <tr>
 <td>2026-12-13</td>
