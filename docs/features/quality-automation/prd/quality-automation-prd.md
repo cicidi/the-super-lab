@@ -45,8 +45,17 @@ last_verified: 2026-11-04
 
 Cloud Bugbot (Cursor product)
 
+## Resources Needed
+
+- Limits: `UNKNOWN`
+- Preferences: `UNKNOWN`
+- Time: `UNKNOWN`
+- Resources: Python 3, to run `tools/run_spec_checks.py` (PRD-N1)
+- Tools: the auto-tdd, bug and spec-review skills (PRD-F1 to PRD-F3)
+
 ## Change Log
 
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-11-04 | Quality skill bundle PRD |
+| 0.2 | 2026-12-12 | Added Resources Needed; items not recorded say `UNKNOWN` |

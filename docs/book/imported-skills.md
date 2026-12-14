@@ -12,6 +12,9 @@ final_date: 2026-08-02
 
 ## Overview
 
+> **Names today (2026-12-12).** This page is the import record and keeps the names of that time.
+> `to-spec` was replaced by `spec-ingest`, and `to-tickets` by `spec-ticket` (both 2026-11-24). `doc-review` no longer exists; review is done by `spec-review`.
+
 Seven skills were imported from Matt Pocock's skill collection and adapted for the ai-coworker / the-super-lab ecosystem. They form a decision-to-delivery pipeline: **wayfinder** charts the map, **to-spec** synthesizes decisions into a spec, **to-tickets** decomposes into build tickets, and **implement** executes them. Supporting skills (**domain-modeling**, **grill-with-docs**, **prototype**) provide the interview and exploration capabilities wayfinder depends on.
 
 ```

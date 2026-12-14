@@ -18,8 +18,6 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 |-------|-------------|
 | [auto-tdd](skills/auto-tdd/) | Test-driven development with multi-agent TDD loop — red-green-refactor or full continuous loop |
 | [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
-| [doc-organize](skills/doc-organize/) | Document placement, naming, INDEX.md maintenance, and merge conflict resolution |
-| [doc-review](skills/doc-review/) | Adversarial design/spec review or work completion verification |
 | [domain-modeling](skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | 🔗 |
 | [english-grammar-fix](skills/english-grammar-fix/) | Auto-correct minor English grammar errors in AI responses |
 | [implement](skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | 🔗 |
@@ -28,7 +26,12 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
 | [skill](skills/skill/) | Skill lifecycle — create, edit, import, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
+| [spec-organize](skills/spec-organize/) | Not an entry skill: holds the spec standard (`SPEC-STANDARD.md`), the checks, and the organize modes as reference |
+| [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: holds the phase notes and checklists as reference |
+| [spec-publish](skills/spec-publish/) | Make the spec HTML sites of every project reachable from one local home page |
+| [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |
+| [spec-write](skills/spec-write/) | Draft or edit committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
 | [wayfinder](skills/wayfinder/) | Plan work too large for one agent session via decision briefs on the issue tracker | 🔗 |
 
 🔗 = imported from [mattpocock/skills](https://github.com/mattpocock/skills)
@@ -83,7 +86,7 @@ The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Befor
 
 ## Conventions
 
-See [CONVENTIONS.md](CONVENTIONS.md) for the project's conventions.
+The project's conventions are kept in a local `CONVENTIONS.md`. That file is git-ignored, so it is not in this repository.
 
 ## License
 
