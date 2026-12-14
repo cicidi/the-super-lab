@@ -612,7 +612,7 @@
 <p><strong>规则。</strong> <code>report</code> 放在 <code>docs/features/&lt;f&gt;/report/</code>，文件名 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，一件事一个文件，一个文件就完整；默认只留本地，用户明说要提交的才提交。必需章节是 Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix。</p>
 <p>假设编号 <code>HYP-A</code>，证据编号 <code>EV-A</code>。细则见 <a href="../features/document-standard/design/document-standard-design.html">document-standard design</a> 的 DSGN-O。</p>
 <p>图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 <a href="#ard-ca">ARD-CA</a> 的“只能用静态 SVG”。<code>report</code> 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-E">QUES-E</a>）。</p>
-<p>检查脚本的改动是 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a>。它做完之前，<code>report/</code> 目录过不了现在的检查。</p>
+<p>检查脚本的改动是 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a>，2026-12-14 做完。</p>
 <p><strong>放弃的方案。</strong> 直接用 <code>synthesis</code>。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。</p>
 <p><strong>出处。</strong> 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #21。</p>
 <a id="ard-ct"></a>

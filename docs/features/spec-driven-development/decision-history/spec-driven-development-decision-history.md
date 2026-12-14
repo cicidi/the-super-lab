@@ -219,7 +219,7 @@ last_verified: 2026-12-12
 
 图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 [ARD-CA](#ard-ca) 的“只能用静态 SVG”。`report` 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 QUES-E）。
 
-检查脚本的改动是 impl-plan 的 IMPL-AO。它做完之前，`report/` 目录过不了现在的检查。
+检查脚本的改动是 impl-plan 的 IMPL-AO，2026-12-14 做完。
 
 **放弃的方案。** 直接用 `synthesis`。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。
 

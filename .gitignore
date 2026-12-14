@@ -28,6 +28,9 @@ skills/spec-organize/tests/gold/v1/runs/*
 # local-only drafts (DSGN-C)
 docs/features/**/raw/
 
+# reports stay local; commit one with `git add -f` (document-standard DSGN-O)
+docs/features/**/report/
+
 # python bytecode
 __pycache__/
 *.pyc

@@ -54,7 +54,7 @@ last_verified: 2026-12-12
 | TST-O | 已安装的副本 | 前提：改动已合并进 master，安装脚本已重跑。`diff -rq skills/research ~/.claude/skills/research` 没有输出；`~/.cursor/skills/` 和 `~/.config/opencode/skills/the-super-lab/` 下没有 `grilling` 和 `grill-with-docs`，也没有悬空的链接 | 不对应单条需求 |
 | TST-P | 实现计划交给 spec-write | `COMPARE.md` 的最后一步把实现计划交给 spec-write；整个目录里没有 writing-plans | PRD-U |
 | TST-U | 搬运没有丢内容 | 原样搬的三处（小测验、写设计文档、无人值守调研），把旧 `SKILL.md` 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（`INTERVIEW.md`、`DEBUG.md`），列一张对照表：来源文件里的每个小节、每一步、每条质量门，各在新文件的哪一处；表里不能有空格 | PRD-B |
-| TST-V | 查 bug 的报告 | `DEBUG.md` 列出报告的八个章节：Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix；写明假设表每行标已确认、已排除或未验证。写明报告存在哪里：impl-plan 的 IMPL-H 之前是所属 feature 的 `raw/research/`，之后是 `report/`，文件名带日期和简称；写之前检查忽略规则；找不到 feature 时存到 `docs/state/research/` | PRD-AB |
+| TST-V | 查 bug 的报告 | `DEBUG.md` 列出报告的八个章节：Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix；写明假设表每行标已确认、已排除或未验证。写明报告存在所属 feature 的 `report/`，文件名带日期和简称，开头有 `type: report`；写之前检查忽略规则；找不到 feature 时存到 `docs/state/research/` | PRD-AB |
 
 ### 行为场景
 
@@ -157,3 +157,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | 复审后：加夹具戊；TST-Z 改成能失败的检查；出处字段的检查移到 TST-C；门槛改成 16 个场景都必须通过 |
 | 2026-12-12 | IMPL-A 的审查后：TST-Y 改正忽略文件的路径 |
 | 2026-12-13 | 追溯表去掉 skill-factory 旧测试编号 |
+| 2026-12-14 | TST-V 按新路径改写（IMPL-H） |

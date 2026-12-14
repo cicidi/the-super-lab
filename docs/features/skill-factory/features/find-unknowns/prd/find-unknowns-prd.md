@@ -111,7 +111,7 @@ wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处
 哪些内容是假设，要写清楚（8f2adb13，2026-12-12）。
 
 **PRD-T 调研结果放在 feature 里。** 输出放在所属 feature 或子 feature 的 `raw/research/` 下。
-不另设单独的 research 目录（8f2adb13，2026-12-12）。
+不另设单独的 research 目录（8f2adb13，2026-12-12）。查 bug 的报告例外，存到同一个 feature 的 `report/`（PRD-AB）。
 调用方指定了位置时听调用方的；找不到所属 feature 时写到 `docs/state/research/`（ARD-T）。
 
 **PRD-U 实现计划交给 spec-write。** 不再用 superpowers:writing-plans，实现计划一律由 spec-write 写。
@@ -179,3 +179,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 2026-12-12 | spec-review 后：加 PRD-AF、PRD-AG；改 PRD-T、PRD-W、PRD-Z、PRD-AA 到 PRD-AD；补两条用户故事和范围外（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：PRD-AA 补开发中的 bug 何时转深入调查；PRD-AC 补轮数；PRD-AF 改正依据；Resources Needed 改正公开搜索一句 |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-14 | PRD-T 写明查 bug 的报告存到 `report/` |

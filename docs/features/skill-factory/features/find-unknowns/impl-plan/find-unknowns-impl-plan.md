@@ -152,7 +152,9 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 ## IMPL-H — DEBUG.md 的报告改用 report 目录
 
-**目标：** spec-driven-development 的 IMPL-AO 做完以前，`DEBUG.md` 把报告存到所属 feature 的 `raw/research/`。IMPL-AO 做完以后，改成存到 `docs/features/<f>/report/`，文件名带日期和简称（document-standard 的 DSGN-O）。
+**状态：** 已完成 2026-12-14（分支 feat/report-type）
+
+**目标：** spec-driven-development 的 IMPL-AO 做完以前，`DEBUG.md` 把报告存到所属 feature 的 `raw/research/`。IMPL-AO 已做完，现在改成存到 `docs/features/<f>/report/`，文件名带日期和简称（document-standard 的 DSGN-O）。
 
 **依赖：** IMPL-A；spec-driven-development 的 IMPL-AO。**挡住：** 无。
 
@@ -188,3 +190,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
 | 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
 | 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
+| 2026-12-14 | IMPL-H 完成 |

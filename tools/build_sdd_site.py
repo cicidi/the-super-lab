@@ -22,15 +22,15 @@ ASSETS = OUT / "assets"
 
 # Research types sit beside the software type they map to (ARD-CM); a feature uses one set.
 TYPE_RANK = {
-    "prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5,
+    "prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5, "report": 6,
     "proposal": 0, "synthesis": 1, "monitoring-plan": 2, "verification": 3, "judgment-log": 4,
 }
 NAV_ORDER = (
     "prd", "proposal", "decision-history", "judgment-log", "design", "synthesis",
-    "impl-plan", "monitoring-plan", "test-plan", "verification", "how-to",
+    "impl-plan", "monitoring-plan", "test-plan", "verification", "how-to", "report",
 )
 NAV_NUM = {
-    "prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6",
+    "prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6", "report": "7",
     "proposal": "1", "judgment-log": "2", "synthesis": "3", "monitoring-plan": "4", "verification": "5",
 }
 
@@ -41,10 +41,39 @@ def _title(path: Path) -> str:
     return match.group(1).strip() if match else path.stem.replace("-", " ")
 
 
+_TRACKED: set[str] | None = None
+_TRACKED_LOADED = False
+
+
+def _tracked_files() -> set[str] | None:
+    """Repo-relative paths git tracks or would track (not ignored), computed once; None without git."""
+    global _TRACKED, _TRACKED_LOADED
+    if not _TRACKED_LOADED:
+        _TRACKED_LOADED = True
+        try:
+            out = subprocess.run(
+                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, check=True
+            ).stdout.decode("utf-8", "replace")
+            _TRACKED = {f for f in out.split("\0") if f}
+        except (OSError, subprocess.CalledProcessError):
+            _TRACKED = None
+    return _TRACKED
+
+
+def _is_local_report(path: Path) -> bool:
+    """A report stays out of the site unless someone committed it on purpose (document-standard DSGN-O)."""
+    if path.parent.name != "report":
+        return False
+    tracked = _tracked_files()
+    return tracked is None or path.relative_to(ROOT).as_posix() not in tracked
+
+
 def _discover() -> list[dict]:
     found = []
     for path in FEATURES.rglob("*.md"):
         if path.name.startswith("._") or "raw" in path.parts or ".scratch" in path.parts or "pipeline" in path.parts:
+            continue
+        if _is_local_report(path):
             continue
         rel = path.relative_to(FEATURES)
         kind = next((part for part in rel.parts if part in TYPE_RANK), "other")
@@ -197,25 +226,6 @@ def _files_named(name: str) -> list[Path]:
     return _NAME_INDEX.get(name, [])
 
 
-_TRACKED: set[str] | None = None
-_TRACKED_LOADED = False
-
-
-def _tracked_files() -> set[str] | None:
-    """Repo-relative paths git tracks or would track (not ignored), computed once; None without git."""
-    global _TRACKED, _TRACKED_LOADED
-    if not _TRACKED_LOADED:
-        _TRACKED_LOADED = True
-        try:
-            out = subprocess.run(
-                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, check=True
-            ).stdout.decode("utf-8", "replace")
-            _TRACKED = {f for f in out.split("\0") if f}
-        except (OSError, subprocess.CalledProcessError):
-            _TRACKED = None
-    return _TRACKED
-
-
 def _linkable_file(rel: str) -> bool:
     """A local file earns a link only when tracked or untracked-but-not-ignored (gitignored files never publish)."""
     if not (ROOT / rel).is_file():
@@ -360,9 +370,12 @@ def _linkify(body: str, md_path: Path, page_file: str) -> str:
     return re.sub(r"<code>([^<]+)</code>", code_repl, body)
 
 
-def render_source(rel: str, path: Path) -> str:
-    body = _retarget_links(md_to_html(path.read_text(encoding="utf-8")), path)
+def _wrap_tables(body: str) -> str:
     return re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', body, flags=re.S)
+
+
+def render_source(rel: str, path: Path) -> str:
+    return _wrap_tables(_retarget_links(md_to_html(path.read_text(encoding="utf-8")), path))
 
 
 def feature_home(feature: str) -> dict:
@@ -816,6 +829,31 @@ def doc_page(doc: dict) -> str:
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{asset}"></script>
+</body>
+</html>'''
+
+
+def report_page(path: Path) -> str:
+    """One report as a page of its own that can be opened from disk; its Mermaid diagram is drawn in the browser."""
+    body = _wrap_tables(md_to_html(path.read_text(encoding="utf-8")))  # the page is beside the report: links hold
+    # A report quotes logs, so its diagram gets no clickable or raw HTML.
+    script = APP_JS.replace('securityLevel: "loose"', 'securityLevel: "strict"')
+    return f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(_title(path))}</title>
+{FONT_LINK}
+<style>{SITE_CSS}</style>
+</head>
+<body>
+<main class="content" style="max-width:1000px;margin:0 auto"><article class="doc"><div class="doc-body">
+{body}
+</div></article></main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
+<script>{script}</script>
 </body>
 </html>'''
 
@@ -1321,7 +1359,15 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
+    parser.add_argument("--report", type=Path, metavar="FILE",
+                        help="only turn one local report into <name>.page.html beside it; the site is not touched")
     args = parser.parse_args()
+    if args.report:
+        target = args.report.resolve()
+        page = target.with_suffix(".page.html")
+        page.write_text(report_page(target), encoding="utf-8")
+        print(f"Wrote {page}")
+        return
     # Every build adds 1 to the repo's build number, printed on the home page only (ARD-CN, ARD-CX).
     if not args.no_bump:
         build_version.bump()

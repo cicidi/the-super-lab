@@ -66,7 +66,7 @@
 <p><strong id="PRD-Q"><a id="prd-q"></a><a class="id-ref" href="#PRD-Q">PRD-Q</a> investigate 一词只表示查 bug。</strong> 它不再是调研分支的名字；在 research 里它指向查 bug 的方法（<a class="id-ref" href="#PRD-AA">PRD-AA</a>）。 这是同一天里后改的说法，先前说的是查 bug 另用独立 skill（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a> 先自己收敛，关键处才问。</strong> 查资料时先自己把范围缩小，这一步不用问用户。 遇到关键的是或否，或会明显影响后面决策的地方，必须停下来问（8f2adb13，2026-12-12）。 无人在场时不能提问，就把这个问题作为阻塞项交回，不替用户决定（用户同日批准的改动计划）。</p>
 <p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a> 猜测只用来收窄。</strong> 猜测或假设只用来决定下一步查什么，或给人一个提示，不能当结论。 哪些内容是假设，要写清楚（8f2adb13，2026-12-12）。</p>
-<p><strong id="PRD-T"><a id="prd-t"></a><a class="id-ref" href="#PRD-T">PRD-T</a> 调研结果放在 feature 里。</strong> 输出放在所属 feature 或子 feature 的 <code>raw/research/</code> 下。 不另设单独的 research 目录（8f2adb13，2026-12-12）。 调用方指定了位置时听调用方的；找不到所属 feature 时写到 <code>docs/state/research/</code>（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-T">ARD-T</a>）。</p>
+<p><strong id="PRD-T"><a id="prd-t"></a><a class="id-ref" href="#PRD-T">PRD-T</a> 调研结果放在 feature 里。</strong> 输出放在所属 feature 或子 feature 的 <code>raw/research/</code> 下。 不另设单独的 research 目录（8f2adb13，2026-12-12）。查 bug 的报告例外，存到同一个 feature 的 <code>report/</code>（<a class="id-ref" href="#PRD-AB">PRD-AB</a>）。 调用方指定了位置时听调用方的；找不到所属 feature 时写到 <code>docs/state/research/</code>（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-T">ARD-T</a>）。</p>
 <p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 实现计划交给 spec-write。</strong> 不再用 superpowers:writing-plans，实现计划一律由 spec-write 写。 superpowers 插件已于同日卸载（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> research 是唯一的调研入口。</strong> 用户只说 research，由 skill 自己判断用哪种方法。 理由是 skill 太多，用户自己判断不过来该用哪个（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 先判断目的。</strong> 目的分四类：理清自己的想法（访谈）、在几个做法里选（比较方案）、找根因（查 bug）、回答一个事实问题（查资料）。 去哪里找由方法自己决定：以前的会话、仓库、公开网络，可以同时用几个（8f2adb13，2026-12-12）。 比较方案默认只给推荐和取舍；用户要设计文档时才接着写文档。“帮我写个设计文档”也归这一类（<a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-U">ARD-U</a>）。</p>
@@ -116,6 +116,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>合并表移到 skill-factory 的 <a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-A">ARD-A</a>，这里的指向跟着改</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#PRD-T">PRD-T</a> 写明查 bug 的报告存到 <code>report/</code></td>
 </tr>
 </tbody></table></div>
       </div>

@@ -253,13 +253,19 @@ last_verified: 2026-11-24
 
 结果：通过 2026-12-13
 
+### TST-AH — `report` 文档
+
+**目标：** 一份八节齐全的 `report` 不报问题，少一节、文件名不带日期、超过 800 行都要报；被忽略的不进网站和 INDEX，用 `git add -f` 提交的才进；只有 `report` 的 feature 不要求其他类型；`--report` 生成的本地网页画得出 Mermaid 图（ARD-CU）。**判定：** Python（`test_report_type.py`）；图由人在浏览器里看一次。
+
+结果：通过 2026-12-14
+
 ## Test Execution Order
 
 1. TST-A：MUST 清单覆盖率不到 100% 就停。
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
-5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -384,3 +390,4 @@ document-standard 的 reader PRD：
 | 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |
 | 2026-12-13 | TST-Z 的依据改为 ARD-DA |
 | 2026-12-13 | 新增 TST-AG：状态和结果的写法（ARD-CY） |
+| 2026-12-14 | 新增 TST-AH：`report` 文档（ARD-CU，IMPL-AO） |

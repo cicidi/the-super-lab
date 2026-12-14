@@ -262,6 +262,11 @@
 <td>600</td>
 </tr>
 <tr>
+<td><code>report</code></td>
+<td>100–400</td>
+<td>800</td>
+</tr>
+<tr>
 <td><code>raw/</code> 下的文件</td>
 <td>最好不超过 2,000</td>
 <td>不设</td>
@@ -319,6 +324,10 @@
 <tr>
 <td><code>docs/features/&lt;f&gt;/raw/**</code></td>
 <td>整个草稿目录，包括 <code>raw/state/</code></td>
+</tr>
+<tr>
+<td><code>docs/features/&lt;f&gt;/report/**</code></td>
+<td>默认不提交；用户明说要提交的那一份除外（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）</td>
 </tr>
 <tr>
 <td><code>docs/state/</code></td>
@@ -421,7 +430,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table></div>
 <ul>
-<li>how-to 暂不做机械检查，其他五种按本表检查。<code>report</code> 的检查等 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a> 做完才有。</li>
+<li>how-to 暂不做机械检查，其他六种按本表检查。<code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
 <li>design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
 <li>某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。</li>
 </ul>
@@ -693,7 +702,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）。</li>
 </ul>
 <h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — report 怎么写</h4>
-<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。怎么做到见 <a class="id-ref" href="#QUES-G">QUES-G</a>。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 <a class="id-ref" href="#QUES-E">QUES-E</a>。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 的行数上限和检查脚本还没有定，见 <a class="id-ref" href="#QUES-F">QUES-F</a> 和 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a>。</p>
+<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。 做法：<code>.gitignore</code> 忽略 <code>docs/features/**/report/</code>，要提交的那一份用 <code>git add -f</code>；网站和 INDEX 只收提交了的。只有 <code>report</code> 的 feature 不要求有其他类型。 想看本地那一份的网页，运行 <code>python3 tools/build_sdd_site.py --report &lt;文件&gt;</code>，它在旁边生成 <code>&lt;文件名&gt;.page.html</code>，图会画出来；别的仓库里的报告也可以。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 <a class="id-ref" href="#QUES-E">QUES-E</a>。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 建议 100 到 400 行，上限 800 行（agent 定，见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。日志原文只摘要用到的几行，全文留在 <code>raw/evidence/</code>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="../../../test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 <span class="lvl lvl--must">MUST</span> 和禁止事项，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -783,16 +792,16 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td><code>report</code> 的建议行数和上限是多少（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
-<td>UNKNOWN，用户没有说</td>
+<td>先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改</td>
 <td>人决定</td>
-<td>是，只挡 parent 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a></td>
+<td>否</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td><code>report</code> 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
-<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。用户还没确认</td>
+<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。2026-12-14 已照做（<a class="id-ref" href="#DSGN-O">DSGN-O</a>），用户可以改</td>
 <td>AI 查完人决定</td>
-<td>是，只挡 parent 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AO">IMPL-AO</a></td>
+<td>否</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
@@ -1040,6 +1049,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-13</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a> 加任务状态和测试结果（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>、<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><code>report</code> 能用了：行数、忽略规则、网页和检查都写进 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-O">DSGN-O</a>；<a class="id-ref" href="#QUES-F">QUES-F</a>、<a class="id-ref" href="#QUES-G">QUES-G</a> 按 agent 的建议先做，不再阻塞</td>
 </tr>
 </tbody></table></div>
       </div>
