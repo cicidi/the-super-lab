@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: cc259bfa41286f47
+corpus_sha: 28cb9ccc6731cf1a
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-F: IDs use prefix+letter; PRD-1/QUES-1
-    numeric forms are forbidden.'
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-F requires letter-prefix IDs; no current
+    numeric IDs, only forbidden examples/history.
+  confidence: 0.92
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: test_tst_o_trace.py traces every parent PRD id to DSGN/PIPE clauses; PRD-G
-    deferred.
-  confidence: 0.9
+  evidence: test-plan/spec-driven-development-test-plan.md TST-O traces every parent
+    PRD-* to DSGN/PIPE; PRD-G deferred.
+  confidence: 0.96
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development has prd/, design/, decision-history/, impl-plan/,
-    test-plan/ entries.
-  confidence: 0.95
+  evidence: docs/features/spec-driven-development/ contains prd, design, decision-history,
+    impl-plan, test-plan .md docs.
+  confidence: 0.98
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,8 +44,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Target docs end with '## Change Log' (e.g. pipeline-design-tracker.md,
-    test-plan.md).
+  evidence: design/spec-driven-development-design.md and every supplied feature doc
+    have last H2 Change Log.
   confidence: 0.95
 - id: GOOD-E
   verdict: pass
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 table with allowed owners
-    and ARD evidence.
-  confidence: 0.95
+  evidence: design/spec-driven-development-design.md section 子问题归属 has owner/evidence
+    rows citing ARD ids.
+  confidence: 0.97
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-write/SKILL.md and spec-review/SKILL.md Example Domains list 盖 shed,
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md name 盖 shed,
     北京旅游, 数学题, 股票.
-  confidence: 0.95
+  confidence: 0.98
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,9 +77,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists all 14 target entry docs, including pipeline-design-tracker.md;
-    links resolve.
-  confidence: 0.9
+  evidence: docs/INDEX.md lists all 15 committed feature docs and every link resolves.
+  confidence: 0.95
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,9 +87,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-B caps; no target prd/design/impl/test
-    doc exceeds cap; decision-history exempt.
-  confidence: 0.85
+  evidence: document-standard-design.md DSGN-B caps; supplied nonexempt docs are under
+    caps; decision-history exempt.
+  confidence: 0.9
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,8 +98,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md 'Contract authority' cites skill-contracts path and
-    says contract wins on conflict.
+  evidence: skills/spec-review/SKILL.md cites ...skill-contracts.md and states contract
+    wins on conflict.
   confidence: 0.98
 - id: BAD-D
   verdict: pass
@@ -110,6 +109,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Decision Log rows run ARD-DA 2026-12-13, ARD-CZ, ARD-CY, ... down to
-    ARD-A: newest first.'
-  confidence: 0.95
+  evidence: decision-history/spec-driven-development-decision-history.md Decision
+    Log dates descend newest-first.
+  confidence: 0.97
