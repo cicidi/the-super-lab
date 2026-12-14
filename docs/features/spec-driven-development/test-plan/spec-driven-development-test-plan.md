@@ -97,9 +97,9 @@ last_verified: 2026-11-24
 
 ### TST-A — 生成 MUST 清单
 
-**目标：** 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些 design。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）。
+**目标：** 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些 design。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）；`test_tst_a_registry.py` 把清单和重新扫描的结果逐条比对。
 
-结果：失败 2026-12-14：清单漏了一条，reader design 里「spec-to-demo 和 Artifact 页面每次生成版本号加 1」
+结果：通过 2026-12-14
 
 ### TST-B — 检查脚本的反例和正例
 
@@ -480,3 +480,4 @@ document-standard 的 reader PRD：
 | 2026-12-14 | TST-AI 通过（ARD-DD） |
 | 2026-12-14 | 新增 TST-AJ：`report` 文档（ARD-CU，IMPL-AO） |
 | 2026-12-14 | 30 个旧用例补上结果，只把实际跑过的写成通过（ARD-CY） |
+| 2026-12-14 | TST-A 通过：清单补上 3 条，pipeline 的两个分篇也扫描；`test_tst_a_registry.py` 防止再漏 |

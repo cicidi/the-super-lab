@@ -196,7 +196,7 @@ last_verified: 2026-12-12
 
 ## IMPL-P — 让代码和数据跟上 2026-11-20 的决定
 
-**状态：** 进行中：表里的文件都改了（12061cd），还差 TST-A：MUST 清单漏了一条
+**状态：** 已完成 2026-12-14（12061cd；TST-A 补全在分支 fix/tst-a-missing-must）
 
 **目标：** 2026-11-20 那批整理（[ARD-BS](../decision-history/spec-driven-development-decision-history.md#ard-bs)，它重述了 ARD-BK）只改了 spec 的 markdown，下面这些 markdown 以外的文件当时还按旧规则写，需要同步修改：
 
@@ -606,3 +606,4 @@ last_verified: 2026-12-12
 | 2026-12-14 | IMPL-AS 已完成（ARD-DD） |
 | 2026-12-14 | IMPL-AO 完成 |
 | 2026-12-14 | 41 个旧任务补上状态，删掉正文里重复的「现状」；IMPL-P、IMPL-AA 由已完成改为进行中（ARD-CY） |
+| 2026-12-14 | IMPL-P 完成：MUST 清单补全（TST-A） |

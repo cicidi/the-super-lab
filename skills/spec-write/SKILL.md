@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.46"
+  spec_bundle_version: "1.0.47"
   spec_built_at: "2026-12-14"
-  spec_git_sha: "3144efc"
+  spec_git_sha: "dd71e7f"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.46` · built 2026-12-14 · git `3144efc`
+> **SDD spec bundle** `1.0.47` · built 2026-12-14 · git `dd71e7f`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write

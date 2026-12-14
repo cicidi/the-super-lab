@@ -100,9 +100,10 @@ def corpus_files() -> list[Path]:
     # gold/v1/annotations.yaml BAD-A (numeric ids); corpus() keeps only SDD lines.
     docs += [INDEX]
     docs += [ROOT / "skills/spec-organize/SPEC-STANDARD.md"]
+    docs += [ROOT / "skills/spec-html-standard/SPEC-HTML-STANDARD.md"]
     docs += [
         ROOT / f"skills/{n}/SKILL.md"
-        for n in ("spec-pipeline", "spec-organize", "spec-review", "spec-write")
+        for n in ("spec-pipeline", "spec-organize", "spec-review", "spec-ticket", "spec-write")
     ]
     docs += [ROOT / "import-skills/wayfinder/SKILL.md"]
     # Enforcement evidence: checkers, tools, registry, eval config.
