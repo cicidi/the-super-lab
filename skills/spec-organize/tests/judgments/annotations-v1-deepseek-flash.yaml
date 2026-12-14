@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: ab4507200dfe8ca2
+corpus_sha: 0abb9a7937da2f31
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history/spec-driven-development-decision-history.md states ids
-    are ARD- plus a letter; glossary in parent design says all prefixes use letters.
-  confidence: 0.98
+  evidence: document-standard-design.md DSGN-F forbids PRD-1/QUES-1; current headings/table
+    keys use PRD-A, DSGN-A, ARD-A, IMPL-A, TST-A.
+  confidence: 0.95
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: test-plan TST-O traces every parent PRD id; parent design DSGN-A/D, pipeline
-    PIPE-A/PIPE-K, skill-contracts cover PRD-A–Q; PRD-G deferred.
-  confidence: 0.94
+  evidence: spec-driven-development-test-plan.md TST-O traces parent PRD ids; PRD-G
+    deferred; designs cite PRD-A..Q in DSGN/PIPE clauses.
+  confidence: 0.95
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists prd, design, decision-history, impl-plan, test-plan
-    entries under features/spec-driven-development.
-  confidence: 1.0
+  evidence: docs/features/spec-driven-development contains prd/, design/, decision-history/,
+    impl-plan/, and test-plan/ entries.
+  confidence: 0.98
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,8 +44,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: All target feature docs end with `## Change Log`, including parent design,
-    impl-plan, test-plan, and skill contracts.
+  evidence: 'All committed SDD docs end with ## Change Log, e.g. design/spec-driven-development-design.md
+    and pipeline-design-tracker.md.'
   confidence: 0.97
 - id: GOOD-E
   verdict: pass
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: design/spec-driven-development-design.md has `### 子问题归属` table with owner
-    values and ARD evidence per row.
-  confidence: 1.0
+  evidence: design/spec-driven-development-design.md has 子问题归属 table with AI 查/人决定
+    owners and ARD-id evidence.
+  confidence: 0.98
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-write/SKILL.md and spec-review/SKILL.md Example Domains list 盖 shed,
-    北京旅游, 数学题, 股票.
-  confidence: 1.0
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md each mention
+    盖 shed, 北京旅游, 数学题, 股票.
+  confidence: 0.98
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links all target feature entry files; every listed relative
-    link resolves to a file present in the corpus.
-  confidence: 0.96
+  evidence: docs/INDEX.md links every SDD feature entry; all listed links resolve
+    to corpus files.
+  confidence: 0.95
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,8 +88,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history is exempt; target prd, design, impl-plan, and test-plan
-    files are under their stated hard caps.
+  evidence: No SDD committed document exceeds caps; decision-history exempt. document-standard-design.md
+    DSGN-B caps are not exceeded.
   confidence: 0.9
 - id: BAD-C
   verdict: pass
@@ -99,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md cites spec-driven-development-design-skill-contracts.md
-    and states the contract wins on conflict.
-  confidence: 1.0
+  evidence: skills/spec-review/SKILL.md cites docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md
+    and says contract wins.
+  confidence: 0.98
 - id: BAD-D
   verdict: pass
   votes:
@@ -110,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history/spec-driven-development-decision-history.md Decision
-    Log runs 2026-12-13, 12-12, 12-07 down to 2026-09-25 newest first.
-  confidence: 1.0
+  evidence: decision-history Decision Log runs ARD-CZ 2026-12-13 down to ARD-A 2026-09-25,
+    newest first.
+  confidence: 0.98

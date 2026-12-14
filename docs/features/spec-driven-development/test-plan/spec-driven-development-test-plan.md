@@ -218,6 +218,8 @@ last_verified: 2026-11-24
 
 **目标：** `docs/book/html/` 下每个 HTML 页面都能从 `index.html` 顺着链接点到（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。**判定：** Python（`tools/check_site_reachable.py`）。
 
+结果：通过 2026-12-13
+
 ### TST-AA — wayfinder 执行进度规则
 
 **目标：** `skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
@@ -245,13 +247,19 @@ last_verified: 2026-11-24
 
 **目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 `tracker:` 一行、issue 带 `feature:<f>` 标签、认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT）。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
 
+### TST-AG — 状态和结果的写法
+
+**目标：** 写了状态的 `IMPL-*` 和写了结果的 `TST-*` 用的是 DSGN-E 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（ARD-CY）。**判定：** Python（`test_checks.py` 里名字以 `test_marks` 开头的测试）。
+
+结果：通过 2026-12-13
+
 ## Test Execution Order
 
 1. TST-A：MUST 清单覆盖率不到 100% 就停。
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
-5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -375,3 +383,4 @@ document-standard 的 reader PRD：
 | 2026-12-12 | TST-J 的配置改成注入 research 的方法文件（find-unknowns 的 IMPL-E） |
 | 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |
 | 2026-12-13 | TST-Z 的依据改为 ARD-DA |
+| 2026-12-13 | 新增 TST-AG：状态和结果的写法（ARD-CY） |

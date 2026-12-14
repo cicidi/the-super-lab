@@ -190,6 +190,7 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Y">TST-Y</a> 通过。</p>
 <h3 id="IMPL-V"><a id="impl-v"></a><a class="id-ref" href="#IMPL-V">IMPL-V</a> — 网站检查和部署</h3>
+<p><strong>状态：</strong> 已完成 2026-12-13（PR #18）</p>
 <p><strong>目标：</strong> <code>.github/workflows/spec-site.yml</code> 在 master 推送后重新生成并检查网站；按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a> 用 <code>/spec-publish</code> 部署到本机；删除从首页点不到的旧页面。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-H">IMPL-H</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Z">TST-Z</a> 通过；workflow 在 master 上通过；<code>localhost:8099/specs/</code> 列出本项目。</p>
@@ -289,10 +290,15 @@
 <p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a> 改 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
+<h3 id="IMPL-AQ"><a id="impl-aq"></a><a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a> — 任务状态、测试结果，和代码一起交付</h3>
+<p><strong>状态：</strong> 进行中：还差重跑 <span class="lvl lvl--must">MUST</span> 评审（<code>judge_deepseek.py</code>）和给 SDD 自己的旧任务、旧用例补标记</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a> 和 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a> 改 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a>、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 <code>marks.py</code>。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AG">TST-AG</a> 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；在一个真实任务里用 implement 做完一个 <code>IMPL-*</code>，它的状态变成已完成，对应的 <code>TST-*</code> 有结果。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>、<a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>、<a class="id-ref" href="#IMPL-AO">IMPL-AO</a>、<a class="id-ref" href="#IMPL-AP">IMPL-AP</a>（互不依赖，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>、<a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>、<a class="id-ref" href="#IMPL-AO">IMPL-AO</a>、<a class="id-ref" href="#IMPL-AP">IMPL-AP</a>、<a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）；<a class="id-ref" href="#IMPL-AN">IMPL-AN</a>（它等 <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a></li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）</li>
@@ -478,6 +484,10 @@
 <tr>
 <td>2026-12-13</td>
 <td><a class="id-ref" href="#IMPL-V">IMPL-V</a> 改为检查网站、部署到本机（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a>：任务状态、测试结果，和代码一起交付（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

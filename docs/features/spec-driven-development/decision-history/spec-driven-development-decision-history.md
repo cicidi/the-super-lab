@@ -25,6 +25,8 @@ last_verified: 2026-12-12
 | ID | Date | Decision |
 |---|------|----------|
 | ARD-DA | 2026-12-13 | 网站部署到本机 `http://localhost:8099/specs/`，和 coworker dashboard 同一个网站，用 `/spec-publish`；不再用 GitHub Pages；取代 ARD-CD |
+| ARD-CZ | 2026-12-13 | 改了行为、决定、任务或测试，design、impl-plan、test-plan 在同一个 PR 里一起改；test-plan 是交付的一部分 |
+| ARD-CY | 2026-12-13 | impl-plan 的每个任务有一行状态，test-plan 的每个用例有一个结果；做完任务、跑完测试的 skill 负责写 |
 | ARD-CX | 2026-12-13 | build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句 |
 | ARD-CV | 2026-12-12 | academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理 |
 | ARD-CU | 2026-12-12 | 新增第七种文档类型 `report`：写一件已经发生的事的起因、经过、结果，一个问题一个文件 |
@@ -142,6 +144,38 @@ last_verified: 2026-12-12
 **放弃的方案。** 继续用 GitHub Pages。8098 端口上单独的主页（`spec_publish.py`）：和 dashboard 分成两个地址。
 
 **出处。** 用户 2026-12-13 在会话 521bd8c8 里提出。编号 ARD-CY、ARD-CZ 已被分支 `feat/sdd-progress-marks` 用掉。
+
+<a id="ard-cz"></a>
+
+### ARD-CZ — 代码和 spec 一起交付
+
+**原因。** 用户 2026-12-13 的原话：“每次我在改 code 的时候或者做 decision 的时候，design 要改，implementation 要改，其实 test plan 也要改”，“test plan 应该也是 code delivery 的一部分”。原来 `implement` 只在行为改变时要求改 spec，没有点名 impl-plan 和 test-plan，于是功能上线了，测试计划还是旧的。
+
+**规则。** 一次改动改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里改这三篇里说到它的地方：design 写新的行为，impl-plan 写做这件事的任务，test-plan 写验证它的用例。每个新行为至少有一个用例，用例写明跑它的自动测试；没法自动跑的写“人工”和步骤。内容用 `/spec-write` 改。只重构、改名、内部优化，行为不变的，不用改 spec。
+
+**代价。** 小的行为改动也要多改三处。
+
+**放弃的方案。** 合并后再补文档：补之前文档是错的，也没有东西提醒去补。每次提交都改三篇：一个任务常有很多小提交，中途的文档没有人看，所以按 PR 算。
+
+**出处。** 用户 2026-12-13 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。
+
+<a id="ard-cy"></a>
+
+### ARD-CY — 任务有状态，测试有结果
+
+**原因。** 用户同时开着很多会话，要在 walter-worker 的看板上看到每个 feature 做到哪一步：多少任务做完，多少测试通过。原来 impl-plan 和 test-plan 都不写这些，看板没有东西可数。
+
+**规则。** impl-plan 的每个 `IMPL-*` 有一行状态，test-plan 的每个 `TST-*` 有一个结果，写法见 document-standard 的 DSGN-E。`implement` 开始和做完一个任务时改状态；谁跑了测试，谁写结果。标记只说本分支的情况。合并时两边不同，以合并后的代码为准，拿不准就重跑。
+
+**范围。** 对新写的和这次动到的任务、用例是 MUST。旧的不要求一次补齐：没有标记的，看板显示“没有标记”，不算没做。研究类 feature 的 `MON-*` 和 `VER-*` 不用标记。
+
+**和工单的关系。** 工单说谁在做，impl-plan 说做没做完。spec-ticket 的 PRD-F 和 ARD-D 仍然有效：工单不自动写回 spec，这行状态由做任务的 skill 写。两处不一致时，先查提交和测试，再把两处都改对。
+
+**代价。** 一个任务做没做完要写在两处。改标记也算改 spec 文档，提交说明照样要有 `Tracker:` 和 `Spec-Review:` 两行（ARD-CQ、ARD-CT），所以标记在任务做完时合成一次提交。
+
+**放弃的方案。** 只看工单：一个工单不一定对应一个任务，而且看板要联网才能读到。由 skill 通知看板：多一份会过时的副本；看板直接读文档就够了。
+
+**出处。** 用户 2026-12-13 在会话 7e0f5b0a 里要求；walter-worker 的 analytics-dashboard design 的 DSGN-CL；tracker cicidi/agent-job-tracker #16。
 
 <a id="ard-cx"></a>
 
@@ -1102,3 +1136,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
 | 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
 | 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
+| 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |

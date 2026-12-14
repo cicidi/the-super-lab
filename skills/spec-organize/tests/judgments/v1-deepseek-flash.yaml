@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: must
-corpus_sha: ab4507200dfe8ca2
+corpus_sha: 0abb9a7937da2f31
 items:
 - id: MUST-B
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-B: six committed types may split; entry
-    <f>-<type>.md links parts; naming by type. SPEC-STANDARD Path & filename repeats.'
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-B; SPEC-STANDARD Path & filename; spec-organize
+    SKILL splits
+  confidence: 0.96
 - id: MUST-D
   verdict: pass
   votes:
@@ -22,8 +22,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-B step 3: entry must link each part;
-    collisions per DSGN-K. SPEC-STANDARD Path & filename repeats.'
+  evidence: document-standard-design.md DSGN-B step3; SPEC-STANDARD entry must link
+    each part
   confidence: 0.95
 - id: MUST-F
   verdict: pass
@@ -33,8 +33,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-C: <name>.<lang>.md is local only, names
-    <name>.md as authoritative. SPEC-STANDARD Chapter 2 repeats.'
+  evidence: document-standard-design.md DSGN-C; SPEC-STANDARD Chapter2; translation_banner
+    checker
   confidence: 0.95
 - id: MUST-BD
   verdict: pass
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-D: committed markdown change must regenerate
-    book and INDEX before commit. SPEC-STANDARD INDEX/book repeats.'
-  confidence: 0.94
+  evidence: document-standard-design.md DSGN-D; SPEC-STANDARD INDEX/book; spec-write
+    step15
+  confidence: 0.95
 - id: MUST-BK
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-E impl-plan body: 依赖/挡住 lines, done
-    criteria, order, mock. SPEC-STANDARD impl-plan tasks repeats.'
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-E; SPEC-STANDARD impl-plan tasks; spec-write
+    By type
+  confidence: 0.96
 - id: MUST-N
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-E Readability MUST; SPEC-STANDARD Readability
-    and spec-write readability pass reflect it.
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-E; SPEC-STANDARD Readability; spec-write
+    step13
+  confidence: 0.96
 - id: MUST-BA
   verdict: pass
   votes:
@@ -77,8 +77,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-E figures MUST: no new/contradictory
-    facts, L1 not only in figure. SPEC-STANDARD Figures repeats.'
+  evidence: document-standard-design.md DSGN-E Figures; SPEC-STANDARD Figures; spec-review
+    checks
   confidence: 0.95
 - id: MUST-Q
   verdict: pass
@@ -88,9 +88,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F IDs immutable and never reused. SPEC-STANDARD
-    IDs repeats.
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-F; SPEC-STANDARD IDs; spec-write step7
+  confidence: 0.96
 - id: MUST-R
   verdict: pass
   votes:
@@ -99,8 +98,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F migration table and old anchors. SPEC-STANDARD
-    IDs repeats.
+  evidence: document-standard-design.md DSGN-F; SPEC-STANDARD IDs; spec-write step12
   confidence: 0.95
 - id: MUST-T
   verdict: pass
@@ -110,8 +108,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F ID scope unique per feature/type; cross-feature
-    as <feature>/<id>. SPEC-STANDARD IDs repeats.
+  evidence: document-standard-design.md DSGN-F; SPEC-STANDARD ID scope; spec-write
+    step9
   confidence: 0.95
 - id: MUST-U
   verdict: pass
@@ -121,9 +119,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-F: body current only, link ARD, strikethrough
-    limited; SPEC-STANDARD Edits to existing prose repeats.'
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-F; SPEC-STANDARD Edits; spec-write By
+    type
+  confidence: 0.96
 - id: MUST-V
   verdict: pass
   votes:
@@ -132,9 +130,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-J: every ARD has Evidence Appendix reason/alternatives;
-    SPEC-STANDARD Decision history repeats.'
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-J; SPEC-STANDARD Decision history; spec-write
+    decision-history
+  confidence: 0.96
 - id: MUST-X
   verdict: pass
   votes:
@@ -143,8 +141,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M requires full DSGN-A contract including
-    immutable/unreused IDs; SPEC-STANDARD IDs covers.
+  evidence: document-standard-design.md DSGN-M; SPEC-STANDARD IDs/contract; spec-review
+    MUST severity
   confidence: 0.93
 - id: MUST-Y
   verdict: pass
@@ -154,8 +152,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M and DSGN-G forbid silent conflict handling;
-    SPEC-STANDARD Conflicts repeats.
+  evidence: document-standard-design.md DSGN-M/DSGN-G; SPEC-STANDARD Conflicts; spec-organize
+    Sync
   confidence: 0.95
 - id: MUST-Z
   verdict: pass
@@ -165,8 +163,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M/DSGN-I never delete L1; SPEC-STANDARD
-    Size and spec-write say no L1 deletion.
+  evidence: document-standard-design.md DSGN-M/DSGN-I; SPEC-STANDARD Size; spec-write
+    gates
   confidence: 0.95
 - id: MUST-AA
   verdict: pass
@@ -176,9 +174,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-M: merging documents keeps every decision;
-    SPEC-STANDARD and spec-organize Mode C repeat.'
-  confidence: 0.94
+  evidence: document-standard-design.md DSGN-M; SPEC-STANDARD merging; spec-organize
+    Mode C
+  confidence: 0.95
 - id: MUST-AF
   verdict: pass
   votes:
@@ -187,9 +185,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-M/DSGN-F: body edits obey edit-existing-prose
-    rule; SPEC-STANDARD Edits to existing prose repeats.'
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-M/DSGN-F; SPEC-STANDARD Edits
+  confidence: 0.94
 - id: MUST-AG
   verdict: pass
   votes:
@@ -198,8 +195,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-M and pipeline PIPE-L: conclusions need
-    evidence, otherwise UNKNOWN. SPEC-STANDARD Chapter 3 repeats.'
+  evidence: document-standard-design.md DSGN-M; pipeline-design PIPE-L; SPEC-STANDARD
+    Chapter3
   confidence: 0.95
 - id: MUST-BJ
   verdict: pass
@@ -209,9 +206,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M lists DSGN-E MUSTs including impl deps/blocks/done,
-    commit citations, one tracker, readability. SPEC-STANDARD repeats.
-  confidence: 0.94
+  evidence: document-standard-design.md DSGN-M; SPEC-STANDARD impl-plan/IDs/Open questions/Readability
+  confidence: 0.93
 - id: MUST-AI
   verdict: pass
   votes:
@@ -220,9 +216,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-M/DSGN-C/F/J: local translation, migration
-    table/old anchors, ARD appendix. SPEC-STANDARD repeats.'
-  confidence: 0.94
+  evidence: document-standard-design.md DSGN-M; SPEC-STANDARD Edits/IDs/Decision history
+  confidence: 0.93
 - id: MUST-BB
   verdict: pass
   votes:
@@ -231,8 +226,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-M/DSGN-E: figures no new/contradictory
-    facts; SPEC-STANDARD Figures repeats.'
+  evidence: document-standard-design.md DSGN-M/DSGN-E; SPEC-STANDARD Figures; spec-review
   confidence: 0.95
 - id: MUST-BE
   verdict: pass
@@ -242,9 +236,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-A-D: ask spec-review before commit/push, record
-    skipped by user or report path. wayfinder/spec-write/check_commit_gates enforce.'
-  confidence: 0.95
+  evidence: pipeline-design.md PIPE-A-D; wayfinder SKILL review gate; check_commit_gates.py
+  confidence: 0.96
 - id: MUST-AJ
   verdict: pass
   votes:
@@ -253,9 +246,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-D step 7 and PIPE-L: subquestion owner labels
-    and AI raises blind spots. SPEC-STANDARD sub-problem ownership repeats.'
-  confidence: 0.94
+  evidence: pipeline-design.md PIPE-D step7/PIPE-L; SPEC-STANDARD Sub-problem ownership
+  confidence: 0.96
 - id: MUST-BF
   verdict: pass
   votes:
@@ -264,9 +256,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-E-A: no blocking QUES open; tracker blocking
-    column; wayfinder checks. SPEC-STANDARD Open questions repeats.'
-  confidence: 0.95
+  evidence: pipeline-design.md PIPE-E-A; wayfinder SKILL blocking stops Downstream
+  confidence: 0.96
 - id: MUST-BG
   verdict: pass
   votes:
@@ -275,9 +266,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-E-B: PRD five items or not apply; design and
-    decision-history exist. wayfinder and spec-write repeat.'
-  confidence: 0.95
+  evidence: pipeline-design.md PIPE-E-B; wayfinder SKILL PRD five items
+  confidence: 0.96
 - id: MUST-AK
   verdict: pass
   votes:
@@ -286,9 +276,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-L: design with subproblems needs ownership table;
-    pure standard/process may say not apply. SPEC-STANDARD repeats.'
-  confidence: 0.94
+  evidence: pipeline-design.md PIPE-L; SPEC-STANDARD Sub-problem ownership
+  confidence: 0.95
 - id: MUST-AL
   verdict: pass
   votes:
@@ -297,9 +286,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-L: owner one of three; AI adds blind-spot rows.
-    SPEC-STANDARD sub-problem ownership repeats.'
-  confidence: 0.94
+  evidence: pipeline-design.md PIPE-L; SPEC-STANDARD Sub-problem ownership
+  confidence: 0.95
 - id: MUST-AM
   verdict: pass
   votes:
@@ -308,9 +296,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-L: evidence traceable, unknown not guessed. SPEC-STANDARD
-    sub-problem ownership repeats.'
-  confidence: 0.94
+  evidence: pipeline-design.md PIPE-L; SPEC-STANDARD Sub-problem ownership
+  confidence: 0.95
 - id: MUST-AN
   verdict: pass
   votes:
@@ -319,9 +306,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md DSGN-C: plan must include skill edits
-    and CLAUDE-layer entries. SPEC-STANDARD plans rule repeats.'
-  confidence: 0.94
+  evidence: spec-driven-development-design.md DSGN-C; SPEC-STANDARD plans include
+    skill+CLAUDE
+  confidence: 0.95
 - id: MUST-BI
   verdict: pass
   votes:
@@ -330,9 +317,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-H: html-skip may
-    hide content but never L1; MUST.'
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-H
+  confidence: 0.94
 - id: MUST-AO
   verdict: pass
   votes:
@@ -341,8 +327,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B is titled Content
-    not lost MUST and mandates full L1 display.
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B
   confidence: 0.94
 - id: MUST-AP
   verdict: pass
@@ -352,9 +337,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-B: IDs such as PRD-A/DSGN-B
-    must be visible in HTML; MUST.'
-  confidence: 0.94
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B; spec-review reader
+    numbers visible
+  confidence: 0.95
 - id: MUST-AQ
   verdict: pass
   votes:
@@ -363,9 +348,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B forbids only problem/solution
-    and deleting Design DSGN sections.
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B not-allowed list
+  confidence: 0.94
 - id: MUST-AR
   verdict: pass
   votes:
@@ -374,9 +358,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B forbids replacing
-    a whole page with see original; L3/L4 may point.
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B not-allowed list
+  confidence: 0.94
 - id: MUST-AS
   verdict: pass
   votes:
@@ -385,9 +368,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B forbids markdown
-    preview/<pre> or unformatted markdown.
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B not-allowed list
+  confidence: 0.94
 - id: MUST-AT
   verdict: pass
   votes:
@@ -396,8 +378,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-C: page top MUST
-    explain compilation page and parent name.'
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-C page top
   confidence: 0.94
 - id: MUST-AU
   verdict: pass
@@ -407,8 +388,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-C: each part bottom
-    MUST list Canonical path(s).'
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-C per-part Canonical
   confidence: 0.94
 - id: MUST-AV
   verdict: pass
@@ -418,9 +398,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-D: direct open file
-    reads body/SVG without server; fonts/Mermaid online; MUST.'
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D; reader PRD PRD-O
+  confidence: 0.95
 - id: MUST-AW
   verdict: pass
   votes:
@@ -429,9 +408,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-D: no secrets/raw
-    eval text; paths only; MUST.'
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D; reader PRD PRD-P
+  confidence: 0.95
 - id: MUST-AX
   verdict: pass
   votes:
@@ -440,9 +418,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-D: no runtime .md
-    reads for main content; debug only; MUST.'
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D; reader PRD PRD-B
+  confidence: 0.95
 - id: MUST-AY
   verdict: pass
   votes:
@@ -451,9 +428,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-D: title/section/subsection/entry
-    styles differ; no paragraph a/b/c or 1/2/3 prefixes; MUST.'
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D; spec-review severity
+  confidence: 0.95
 - id: MUST-BC
   verdict: pass
   votes:
@@ -462,9 +438,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-F: substantive committed
-    doc changes require regeneration before commit; MUST.'
-  confidence: 0.94
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-F; spec-write step15;
+    wayfinder Spec site
+  confidence: 0.95
 - id: MUST-AZ
   verdict: pass
   votes:
@@ -473,6 +449,5 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design-spec-reader-html.md DSGN-N-G: optional mechanical
-    md-to-html rule remains bound by DSGN-N-B.'
-  confidence: 0.86
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-G
+  confidence: 0.92

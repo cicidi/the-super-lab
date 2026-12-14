@@ -52,6 +52,16 @@
 <td>网站部署到本机 <code>http://localhost:8099/specs/</code>，和 coworker dashboard 同一个网站，用 <code>/spec-publish</code>；不再用 GitHub Pages；取代 <a class="id-ref" href="#ARD-CD">ARD-CD</a></td>
 </tr>
 <tr>
+<td><a class="id-ref" href="#ARD-CZ">ARD-CZ</a></td>
+<td>2026-12-13</td>
+<td>改了行为、决定、任务或测试，design、impl-plan、test-plan 在同一个 PR 里一起改；test-plan 是交付的一部分</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-CY">ARD-CY</a></td>
+<td>2026-12-13</td>
+<td>impl-plan 的每个任务有一行状态，test-plan 的每个用例有一个结果；做完任务、跑完测试的 skill 负责写</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-CX">ARD-CX</a></td>
 <td>2026-12-13</td>
 <td>build 号只印在首页上，其他生成的页面不再印；只改 <a class="id-ref" href="#ARD-CN">ARD-CN</a> 的一句</td>
@@ -564,7 +574,23 @@
 <p><strong>规则。</strong> 部署指运行 <code>/spec-publish</code>，地址是 <code>http://localhost:8099/specs/&lt;项目&gt;/</code>。网站链接到每个仓库的主检出，所以合并后先更新主检出。CI 只生成网站和检查，不部署；<a class="id-ref" href="#ARD-CD">ARD-CD</a> 里每页都能从首页点到、删掉点不到的旧页面这两条继续有效（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Z">TST-Z</a>）。</p>
 <p><strong>代价。</strong> dashboard 没开着时看不到网站。</p>
 <p><strong>放弃的方案。</strong> 继续用 GitHub Pages。8098 端口上单独的主页（<code>spec_publish.py</code>）：和 dashboard 分成两个地址。</p>
-<p><strong>出处。</strong> 用户 2026-12-13 在会话 521bd8c8 里提出。编号 ARD-CY、ARD-CZ 已被分支 <code>feat/sdd-progress-marks</code> 用掉。</p>
+<p><strong>出处。</strong> 用户 2026-12-13 在会话 521bd8c8 里提出。编号 <a class="id-ref" href="#ARD-CY">ARD-CY</a>、<a class="id-ref" href="#ARD-CZ">ARD-CZ</a> 已被分支 <code>feat/sdd-progress-marks</code> 用掉。</p>
+<a id="ard-cz"></a>
+<h4 id="ARD-CZ"><a class="id-ref" href="#ARD-CZ">ARD-CZ</a> — 代码和 spec 一起交付</h4>
+<p><strong>原因。</strong> 用户 2026-12-13 的原话：“每次我在改 code 的时候或者做 decision 的时候，design 要改，implementation 要改，其实 test plan 也要改”，“test plan 应该也是 code delivery 的一部分”。原来 <code>implement</code> 只在行为改变时要求改 spec，没有点名 impl-plan 和 test-plan，于是功能上线了，测试计划还是旧的。</p>
+<p><strong>规则。</strong> 一次改动改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里改这三篇里说到它的地方：design 写新的行为，impl-plan 写做这件事的任务，test-plan 写验证它的用例。每个新行为至少有一个用例，用例写明跑它的自动测试；没法自动跑的写“人工”和步骤。内容用 <code>/spec-write</code> 改。只重构、改名、内部优化，行为不变的，不用改 spec。</p>
+<p><strong>代价。</strong> 小的行为改动也要多改三处。</p>
+<p><strong>放弃的方案。</strong> 合并后再补文档：补之前文档是错的，也没有东西提醒去补。每次提交都改三篇：一个任务常有很多小提交，中途的文档没有人看，所以按 PR 算。</p>
+<p><strong>出处。</strong> 用户 2026-12-13 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。</p>
+<a id="ard-cy"></a>
+<h4 id="ARD-CY"><a class="id-ref" href="#ARD-CY">ARD-CY</a> — 任务有状态，测试有结果</h4>
+<p><strong>原因。</strong> 用户同时开着很多会话，要在 walter-worker 的看板上看到每个 feature 做到哪一步：多少任务做完，多少测试通过。原来 impl-plan 和 test-plan 都不写这些，看板没有东西可数。</p>
+<p><strong>规则。</strong> impl-plan 的每个 <code>IMPL-*</code> 有一行状态，test-plan 的每个 <code>TST-*</code> 有一个结果，写法见 document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>。<code>implement</code> 开始和做完一个任务时改状态；谁跑了测试，谁写结果。标记只说本分支的情况。合并时两边不同，以合并后的代码为准，拿不准就重跑。</p>
+<p><strong>范围。</strong> 对新写的和这次动到的任务、用例是 <span class="lvl lvl--must">MUST</span>。旧的不要求一次补齐：没有标记的，看板显示“没有标记”，不算没做。研究类 feature 的 <code>MON-*</code> 和 <code>VER-*</code> 不用标记。</p>
+<p><strong>和工单的关系。</strong> 工单说谁在做，impl-plan 说做没做完。spec-ticket 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-F">PRD-F</a> 和 <a class="id-ref" href="#ARD-D">ARD-D</a> 仍然有效：工单不自动写回 spec，这行状态由做任务的 skill 写。两处不一致时，先查提交和测试，再把两处都改对。</p>
+<p><strong>代价。</strong> 一个任务做没做完要写在两处。改标记也算改 spec 文档，提交说明照样要有 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行（<a class="id-ref" href="#ARD-CQ">ARD-CQ</a>、<a class="id-ref" href="#ARD-CT">ARD-CT</a>），所以标记在任务做完时合成一次提交。</p>
+<p><strong>放弃的方案。</strong> 只看工单：一个工单不一定对应一个任务，而且看板要联网才能读到。由 skill 通知看板：多一份会过时的副本；看板直接读文档就够了。</p>
+<p><strong>出处。</strong> 用户 2026-12-13 在会话 7e0f5b0a 里要求；walter-worker 的 analytics-dashboard design 的 DSGN-CL；tracker cicidi/agent-job-tracker #16。</p>
 <a id="ard-cx"></a>
 <h4 id="ARD-CX"><a class="id-ref" href="#ARD-CX">ARD-CX</a> — build 号只印在首页上</h4>
 <p><strong>原因。</strong> build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。</p>
@@ -1289,6 +1315,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-13</td>
 <td>新增 <a class="id-ref" href="#ARD-DA">ARD-DA</a>：网站部署到本机，取代 <a class="id-ref" href="#ARD-CD">ARD-CD</a></td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#ARD-CY">ARD-CY</a>（任务有状态，测试有结果）和 <a class="id-ref" href="#ARD-CZ">ARD-CZ</a>（代码和 design、impl-plan、test-plan 一起交付）</td>
 </tr>
 </tbody></table></div>
       </div>

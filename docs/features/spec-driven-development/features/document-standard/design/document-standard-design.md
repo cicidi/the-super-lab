@@ -242,6 +242,10 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 **impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**依赖：**`、`**挡住：**`，没有就写「无」。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。
 
+**任务状态（MUST，由 spec-write 和 implement 执行）。** 每个新写的或动到的 `IMPL-*`，标题下第一行是状态：`**状态：** 未开始`、`**状态：** 进行中`，或 `**状态：** 已完成 2026-12-13（PR #81）`。英文文档写 `Status: todo`、`Status: in progress`、`Status: done 2026-12-13 (PR #81)`。完成要写日期，再写 commit 或 PR。只做了一部分，写 `进行中：还差什么`；决定不做，写 `不做 2026-12-13（ARD-B）`（英文 `dropped`）。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
+
+**测试结果（MUST，由 implement 和 auto-tdd 执行）。** 每个新写的或动到的 `TST-*` 有结果。用例表里，结果是最后一列，列名只能是「结果」（英文 `Result`）；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 `结果：…`。值是 `未跑`、`通过 2026-12-13`、`失败 2026-12-13：原因`，或 `不适用：原因`；英文写 `not run`、`pass 2026-12-13`、`fail 2026-12-13: reason`、`n/a: reason`。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 `未跑`；以后跑失败了就写失败，对应的任务改回 `进行中`（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
+
 **引用代码（MUST）。** 写「某文件第几行」时，同时写明是哪个 commit（[ARD-AQ](../../../decision-history/spec-driven-development-decision-history.md#ard-aq)）。
 
 **未决问题清单（MUST）。** 每个 feature 只有一份未决问题清单，一般是 design 的 `## Open Questions`；其他文档链过去，不抄一份。每个条目编号是 `QUES-` 加字母，写明问题、目前答案、负责人，以及是否阻塞（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)、[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（[ARD-BC](../../../decision-history/spec-driven-development-decision-history.md#ard-bc)）。
@@ -551,3 +555,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 2026-12-12 | DSGN-A、DSGN-E 加第七种类型 `report`；新增 DSGN-O 和 QUES-F（parent ARD-CU） |
 | 2026-12-12 | spec-review 后：report 一件事一个文件、默认只留本地、图用 Mermaid；加 QUES-G、QUES-H，QUES-E 更新；条款目录加 DSGN-O |
 | 2026-12-12 | 复审后：DSGN-O 和 QUES-E 按用户原话写 Mermaid 的方向；QUES-F、QUES-G 标为挡住 IMPL-AO，QUES-G 写入 agent 的建议 |
+| 2026-12-13 | DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ） |

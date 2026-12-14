@@ -47,6 +47,10 @@ website links to each project's own `docs/book/html`.
    markdown under `docs/features/` is newer than `docs/book/html/index.html`,
    ask whether to rebuild first: `python3 tools/build_sdd_site.py`.
    A rebuild of a linked project shows at once; no restart is needed.
+   **In a linked worktree** `/specs/` is not involved. The coworker dashboard
+   serves that worktree's own pages and says "pages out of date" when they are
+   older than the markdown: ask, rebuild there with the same command, tell the
+   user which page was rebuilt, and stop here.
 3. **Refresh the list of projects.** Run the link script of the walter-worker
    clone the dashboard runs from:
    ```bash

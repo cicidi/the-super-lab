@@ -62,7 +62,7 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 带条件的依赖（如"报告部分还依赖 IMPL-L"）也算依赖，宁可多连，不漏连。
 写"无"的，就没有这一项。
 不是 IMPL ID 的依赖文字（如"本批 spec 修改完成"）不丢，原样列进报告。
-小节写明已完成（"已完成""已经完成""已于…完成"，或英文 `Status: done`）的 IMPL 不开工单，列进报告（ARD-L）。
+小节写明已完成（"已完成""已经完成""已于…完成"，或状态行写 `已完成`、`不做`、英文 `Status: done`、`dropped`）的 IMPL 不开工单；状态行不抄进工单，列进报告（ARD-L）。
 
 **DSGN-E 工单内容。** 标题是 `[<feature>] IMPL-X — <IMPL 标题>`；带上 feature 和 IMPL ID，重跑时能按标题找回（PRD-A、PRD-E）。
 正文有三部分：IMPL 的原文（含完成标准），impl-plan 的仓库内路径和小节锚点，以及"Blocked by"一行（本地必写；GitHub 只作退路，见 DSGN-I；Jira 用链接，见 DSGN-K）。
