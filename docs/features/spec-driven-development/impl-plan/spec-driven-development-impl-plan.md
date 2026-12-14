@@ -227,13 +227,13 @@ last_verified: 2026-12-12
 
 **Verify:** TST-Y 通过。
 
-## IMPL-V — GitHub Pages 发布
+## IMPL-V — 网站检查和部署
 
-**目标：** `.github/workflows/pages.yml` 按 [ARD-CD](../decision-history/spec-driven-development-decision-history.md#ard-cd) 在 master 推送后重新生成并部署网站；删除从首页点不到的旧页面。
+**目标：** `.github/workflows/spec-site.yml` 在 master 推送后重新生成并检查网站；按 [ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da) 用 `/spec-publish` 部署到本机；删除从首页点不到的旧页面。
 
 **依赖：** IMPL-H。**挡住：** 无。
 
-**Verify:** TST-Z 通过；workflow 在 master 上成功部署。
+**Verify:** TST-Z 通过；workflow 在 master 上通过；`localhost:8099/specs/` 列出本项目。
 
 ## IMPL-W — wayfinder 轻量改写
 
@@ -483,3 +483,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | spec-review 后：IMPL-AO 补全要改的文件，改写 Verify |
 | 2026-12-12 | 复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid |
 | 2026-12-13 | IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写 |
+| 2026-12-13 | IMPL-V 改为检查网站、部署到本机（ARD-DA） |

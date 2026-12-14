@@ -51,7 +51,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/find-unknowns/design/find-unknowns-design.md) |
 | skill | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill/design/skill-design.md) |
 | spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类规格条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
-| spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 在本机的一个主页上列出每个项目的规格网站 | 规格还没有合并进来 |
+| spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的规格网站部署到本机 `localhost:8099/specs/`（ARD-DA） | 规格还没有合并进来 |
 | spec-ticket | skills/ | 自写（2026-11-24）；取代导入的 to-tickets | 按 impl-plan 开工单，管认领、完成和交接 | [design](../features/spec-ticket/design/spec-ticket-design.md) |
 | wayfinder | skills/ | 导入并改造（commit `7c11a7b`） | 规划一个会话装不下的大任务，逐个定下决策 | [design](../features/wayfinder/design/wayfinder-design.md) |
 | spec-write | skills/ | 自写 | 写 spec | SDD-owned |
@@ -228,3 +228,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 2026-11-24 | research、youtube-research-pipeline 的规格已提交，去掉 parked；建议表第 11 条标为已完成 |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 目录、调用关系、流水线更新到提交 `58d6a97`；共性问题改成一张表并标明现状；建议表只留没做完的（ARD-F） |
+| 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |

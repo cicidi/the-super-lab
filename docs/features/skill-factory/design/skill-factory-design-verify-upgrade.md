@@ -102,7 +102,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 |---|---|---|
 | `skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 对全部 skill 跑 `check_skills.py` |
 | `sdd-mechanical.yml` | 改到 skill、工具或规格文档的 pull request，以及推送到 master | 跑 `tools/run_sdd_mechanical.sh`，查规格文档和 `spec-*` 系列 skill |
-| `pages.yml` | 推送到 master 时 | 把文档构建成网站并发布 |
+| `spec-site.yml` | 推送到 master 时 | 把文档构建成网站并检查，不部署 |
 
 被 git 跟踪的测试都服务于 SDD 的 skill 和仓库工具：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、`spec-publish` 和网站。
 结论是：其余 skill 有格式检查，没有行为测试。
@@ -196,3 +196,4 @@ Step 11b 把 `skills/` 和 `personal-skills/` 下每个带 `SKILL.md` 的目录�
 | 2026-11-24 | 初版：从会话、两个仓库的代码和本机运行结果整理 skill 的验证方式、安装与升级流程，以及目标与现状对照 |
 | 2026-11-24 | 校验一行改为现状：test_skills.sh 已删，改用 check_skills.py |
 | 2026-12-13 | DSGN-V 到 DSGN-AE 和对照表更新到现状：检查脚本和 CI、49 个安装用例、新的安装位置、重写过的升级和修复 skill（ARD-F） |
+| 2026-12-13 | CI 表：网站 workflow 只检查、不部署（ARD-DA） |

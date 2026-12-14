@@ -216,7 +216,7 @@ last_verified: 2026-11-24
 
 ### TST-Z — 每页都能从首页点到
 
-**目标：** `docs/book/html/` 下每个 HTML 页面都能从 `index.html` 顺着链接点到（[ARD-CD](../decision-history/spec-driven-development-decision-history.md#ard-cd)）。**判定：** Python（`tools/check_site_reachable.py`）。
+**目标：** `docs/book/html/` 下每个 HTML 页面都能从 `index.html` 顺着链接点到（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。**判定：** Python（`tools/check_site_reachable.py`）。
 
 ### TST-AA — wayfinder 执行进度规则
 
@@ -374,3 +374,4 @@ document-standard 的 reader PRD：
 | 2026-12-07 | TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期 |
 | 2026-12-12 | TST-J 的配置改成注入 research 的方法文件（find-unknowns 的 IMPL-E） |
 | 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |
+| 2026-12-13 | TST-Z 的依据改为 ARD-DA |

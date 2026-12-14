@@ -149,7 +149,7 @@
 </tr>
 </tbody></table></div>
 <p>前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a> 和 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>。 GitHub 上的 master 分支没有开启保护，所以“检查通过才能合并”靠约定，不是强制的。</p>
-<p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> 规格放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 写规格用的 4 个 skill（<code>spec-write</code>、<code>spec-review</code>、<code>spec-organize</code>、<code>spec-pipeline</code>）和标准文件夹 <code>spec-html-standard</code> 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后发布到 GitHub Pages。</p>
+<p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> 规格放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 写规格用的 4 个 skill（<code>spec-write</code>、<code>spec-review</code>、<code>spec-organize</code>、<code>spec-pipeline</code>）和标准文件夹 <code>spec-html-standard</code> 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后用 <code>/spec-publish</code> 部署到本机的 <code>http://localhost:8099/specs/</code>。</p>
 <p><strong id="DSGN-BB"><a id="dsgn-bb"></a><a class="id-ref" href="#DSGN-BB">DSGN-BB</a> 出处和许可。</strong> 本仓库用 MIT 许可。导入的 skill 在 <code>metadata</code> 里写 <code>source_author</code> 和 <code>source_url</code>。 内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 README 用 🔗 标出导入的 skill，<a href="../../../imported-skills.md">导入清单</a>写明每个 skill 的来历。</p>
 <h4 id="每条需求落在哪里">每条需求落在哪里</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -469,6 +469,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>按现在的实现重写：加 <a class="id-ref" href="#DSGN-AX">DSGN-AX</a> 到 <a class="id-ref" href="#DSGN-BC">DSGN-BC</a>、需求对照表和 <a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-G">QUES-G</a>；旧的开发流水账已在早期决策里，不再重复（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>网站部署到本机 <code>localhost:8099/specs/</code>，不用 GitHub Pages（ARD-DA）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -92,7 +92,7 @@ GitHub 上的 master 分支没有开启保护，所以“检查通过才能合�
 **DSGN-BA 规格放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
 写规格用的 4 个 skill（`spec-write`、`spec-review`、`spec-organize`、`spec-pipeline`）和标准文件夹 `spec-html-standard` 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
-所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后发布到 GitHub Pages。
+所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
 **DSGN-BB 出处和许可。**
 本仓库用 MIT 许可。导入的 skill 在 `metadata` 里写 `source_author` 和 `source_url`。
@@ -215,3 +215,4 @@ README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-sk
 | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
 | 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
+| 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |

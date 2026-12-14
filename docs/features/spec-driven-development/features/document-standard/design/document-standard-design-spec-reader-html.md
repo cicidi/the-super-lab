@@ -97,7 +97,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 来源：reader PRD 的 PRD-C。
 
-全项目只有一个网站，入口是 `docs/book/html/index.html`。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（[ARD-BG](../../../decision-history/spec-driven-development-decision-history.md#ard-bg)）。每一页都能从入口点到；网站由 GitHub Pages 从 master 发布（[ARD-CD](../../../decision-history/spec-driven-development-decision-history.md#ard-cd)）。
+全项目只有一个网站，入口是 `docs/book/html/index.html`。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（[ARD-BG](../../../decision-history/spec-driven-development-decision-history.md#ard-bg)）。每一页都能从入口点到；网站用 `/spec-publish` 部署到本机（[ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)）。
 
 #### DSGN-N-K — 正文里的链接
 
@@ -245,3 +245,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 2026-11-24 | 第 15 轮审查后：DSGN-N-H 的 html-skip 规则标 MUST |
 | 2026-11-26 | DSGN-N-F 加两条：每次生成页面都升版本号（parent ARD-CN） |
 | 2026-12-13 | DSGN-N-F：build 号只印在首页上（parent ARD-CX） |
+| 2026-12-13 | 网站部署到本机，不用 GitHub Pages（ARD-DA） |

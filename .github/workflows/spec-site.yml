@@ -1,7 +1,8 @@
-name: Spec site (GitHub Pages)
+name: Spec site check
 
 # One site, one entry: docs/book/html/index.html (ARD-BG). Rebuilt from the
-# committed markdown on every push to master, then deployed (ARD-CD).
+# committed markdown on every push to master and checked. Not deployed from
+# here: /spec-publish puts it on localhost:8099/specs (ARD-DA).
 on:
   push:
     branches: [master]
@@ -9,11 +10,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: spec-site
   cancel-in-progress: true
 
 jobs:
@@ -32,17 +31,3 @@ jobs:
         run: |
           python3 tools/validate_sdd_reader.py
           python3 tools/check_site_reachable.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/book/html
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

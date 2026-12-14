@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git cf419dc -->
+<!-- SDD reader · source .md · git dc039eb -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -199,7 +199,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </ul>
 <h3 id="resources-needed">Resources Needed</h3>
 <ul>
-<li>spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>），和一份 test-plan。不需要数据库。外部服务：评测用的 <code>deepseek-flash</code> API，以及发布网站用的 GitHub Actions 和 GitHub Pages（<a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。</li>
+<li>spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>），和一份 test-plan。不需要数据库。外部服务：评测用的 <code>deepseek-flash</code> API，以及检查网站用的 GitHub Actions；网站部署在本机（<a href="decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）。</li>
 <li>评测需要 <code>deepseek-flash</code> 的 API，以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 <code>judgments/</code> 要提交（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 </ul>
 <p>进入下游前，PRD 要写清的五项（pipeline design 的 PIPE-E-B）：</p>
@@ -340,6 +340,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-07</td>
 <td>PRD-J：进度和交接改记在私有 tracker（ARD-CT）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA）</td>
 </tr>
 </tbody></table>
 </div>
@@ -1031,7 +1035,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>GitHub Pages</td>
-<td>GitHub 提供的静态网站托管；本项目由 GitHub Actions（GitHub 上的自动化脚本）生成网站后发布到这里（ARD-CD）</td>
+<td>GitHub 提供的静态网站托管；本项目不再发布到这里，GitHub Actions（GitHub 上的自动化脚本）只生成和检查网站（ARD-DA）</td>
 </tr>
 <tr>
 <td>skill</td>
@@ -1400,6 +1404,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-13</td>
 <td>QUES-F 已定：build 号只留在首页（ARD-CX）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>术语表：GitHub Pages 不再使用（ARD-DA）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -1777,10 +1785,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> <code>tools/build_spec_skills.py</code> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a> 给五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）打版本戳；每次 build 版本末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-Y 通过。</p>
-<h3 id="IMPL-V">IMPL-V — GitHub Pages 发布</h3>
-<p><strong>目标：</strong> <code>.github/workflows/pages.yml</code> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a> 在 master 推送后重新生成并部署网站；删除从首页点不到的旧页面。</p>
+<h3 id="IMPL-V">IMPL-V — 网站检查和部署</h3>
+<p><strong>目标：</strong> <code>.github/workflows/spec-site.yml</code> 在 master 推送后重新生成并检查网站；按 <a href="decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a> 用 <code>/spec-publish</code> 部署到本机；删除从首页点不到的旧页面。</p>
 <p><strong>依赖：</strong> IMPL-H。<strong>挡住：</strong> 无。</p>
-<p><strong>Verify:</strong> TST-Z 通过；workflow 在 master 上成功部署。</p>
+<p><strong>Verify:</strong> TST-Z 通过；workflow 在 master 上通过；<code>localhost:8099/specs/</code> 列出本项目。</p>
 <h3 id="IMPL-W">IMPL-W — wayfinder 轻量改写</h3>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 改 <code>skills/wayfinder/SKILL.md</code>：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。</p>
 <p><strong>依赖：</strong> IMPL-N。<strong>挡住：</strong> 无。</p>
@@ -2063,6 +2071,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-13</td>
 <td>IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td>IMPL-V 改为检查网站、部署到本机（ARD-DA）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -2299,7 +2311,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-Y">TST-Y — skill 版本戳和 PRD 一致</h4>
 <p><strong>目标：</strong> 五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）的版本戳等于 parent PRD 的 <code>version</code>，且 frontmatter 里的 <code>spec_*</code> 键各只出现一次；每次 build 版本末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。<strong>判定：</strong> Python（<code>build_spec_skills.py --check</code> 查戳；升版本由 <code>test_build_spec_skills.py</code> 查）。</p>
 <h4 id="TST-Z">TST-Z — 每页都能从首页点到</h4>
-<p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
+<p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
 <h4 id="TST-AA">TST-AA — wayfinder 执行进度规则</h4>
 <p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
 <h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
@@ -2734,6 +2746,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-13</td>
 <td>TST-AC：build 号只印在首页上（ARD-CX）</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td>TST-Z 的依据改为 ARD-DA</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -2757,6 +2773,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-DA</td>
+<td>2026-12-13</td>
+<td>网站部署到本机 <code>http://localhost:8099/specs/</code>，和 coworker dashboard 同一个网站，用 <code>/spec-publish</code>；不再用 GitHub Pages；取代 ARD-CD</td>
+</tr>
 <tr>
 <td>ARD-CX</td>
 <td>2026-12-13</td>
@@ -2853,9 +2874,9 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>改动上限只管修改已有文件；新建一个文件不算在内</td>
 </tr>
 <tr>
-<td>ARD-CD</td>
+<td><del>ARD-CD</del></td>
 <td>2026-11-24</td>
-<td>网站用 GitHub Pages 发布：推送 master 后由 GitHub Actions 从 markdown 重新生成并部署；每一页都要能从 <code>index.html</code> 点到</td>
+<td><del>网站用 GitHub Pages 发布：推送 master 后由 GitHub Actions 从 markdown 重新生成并部署；每一页都要能从 <code>index.html</code> 点到</del> → <a href="#ard-da">ARD-DA</a></td>
 </tr>
 <tr>
 <td><del>ARD-CC</del></td>
@@ -3264,6 +3285,13 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-da"></a>
+<h4 id="ARD-DA">ARD-DA — 部署到本机，不用 GitHub Pages</h4>
+<p><strong>原因。</strong> coworker dashboard 的网站已经在 <code>/specs/</code> 下列出每个项目的网页（walter-worker 的 <code>web/README.md</code>），一个地址就能看全部。私有仓库没有开 Pages，合并后部署那一步会报失败。</p>
+<p><strong>规则。</strong> 部署指运行 <code>/spec-publish</code>，地址是 <code>http://localhost:8099/specs/&lt;项目&gt;/</code>。网站链接到每个仓库的主检出，所以合并后先更新主检出。CI 只生成网站和检查，不部署；ARD-CD 里每页都能从首页点到、删掉点不到的旧页面这两条继续有效（TST-Z）。</p>
+<p><strong>代价。</strong> dashboard 没开着时看不到网站。</p>
+<p><strong>放弃的方案。</strong> 继续用 GitHub Pages。8098 端口上单独的主页（<code>spec_publish.py</code>）：和 dashboard 分成两个地址。</p>
+<p><strong>出处。</strong> 用户 2026-12-13 在会话 521bd8c8 里提出。编号 ARD-CY、ARD-CZ 已被分支 <code>feat/sdd-progress-marks</code> 用掉。</p>
 <a id="ard-cx"></a>
 <h4 id="ARD-CX">ARD-CX — build 号只印在首页上</h4>
 <p><strong>原因。</strong> build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。</p>
@@ -3984,6 +4012,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-13</td>
 <td>新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 ARD-DA：网站部署到本机，取代 ARD-CD</td>
 </tr>
 </tbody></table>
 </div>
@@ -5656,7 +5688,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p>早期的汇编页用多个 Tab 切换，现在改成全站目录加汇编页（<a href="decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>）。</p>
 <h5 id="document-standard-DSGN-N-I">DSGN-N-I — 全站目录</h5>
 <p>来源：reader PRD 的 PRD-C。</p>
-<p>全项目只有一个网站，入口是 <code>docs/book/html/index.html</code>。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（<a href="decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>）。每一页都能从入口点到；网站由 GitHub Pages 从 master 发布（<a href="decision-history/spec-driven-development-decision-history.html#ard-cd">ARD-CD</a>）。</p>
+<p>全项目只有一个网站，入口是 <code>docs/book/html/index.html</code>。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（<a href="decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>）。每一页都能从入口点到；网站用 <code>/spec-publish</code> 部署到本机（<a href="decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）。</p>
 <h5 id="document-standard-DSGN-N-K">DSGN-N-K — 正文里的链接</h5>
 <p>来源：reader PRD 的 PRD-D、PRD-H。</p>
 <ul>
@@ -5909,6 +5941,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-13</td>
 <td>DSGN-N-F：build 号只印在首页上（parent ARD-CX）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>网站部署到本机，不用 GitHub Pages（ARD-DA）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
