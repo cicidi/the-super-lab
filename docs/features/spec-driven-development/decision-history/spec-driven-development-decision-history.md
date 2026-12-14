@@ -144,6 +144,8 @@ last_verified: 2026-12-12
 
 **规则。** 见 [PIPE-H-M](../features/pipeline/design/pipeline-design-feature-context.md)。
 
+一个 feature 还没有总 issue 时，自动交接先开一个。不开的话，它永远不会有交接，新会话也就不知道做到哪里。
+
 **代价。** 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。
 
 **放弃的方案。** 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。
