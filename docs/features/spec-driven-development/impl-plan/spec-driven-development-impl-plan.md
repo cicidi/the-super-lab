@@ -438,16 +438,28 @@ last_verified: 2026-12-12
 
 **目标：** 按 ARD-DB 和 ARD-DC 改 spec-ticket、wayfinder、implement 三个 skill；在 walter-worker 里加检查 feature 的 hook、新 worktree 补 `CLAUDE.local.md`、会话开始读交接、关闭时补写交接。`test_tst_af_tracker.py` 跟上新的交接格式。tracker 里有两个总 issue 的 feature 合并成一个。
 
-**依赖：** 无。**挡住：** 无。
+**依赖：** 无。**挡住：** IMPL-AS。
 
 **Verify:** TST-AF、TST-AH 通过；`./tools/run_sdd_mechanical.sh` 通过；walter-worker 的 `bats tests/hooks/` 通过。
+
+## IMPL-AS — 新会话一开始就有固定信息
+
+**状态：** 进行中
+
+**目标：** 按 ARD-DD 和 PIPE-H-M 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。
+
+**依赖：** IMPL-AR。
+
+**挡住：** 无。
+
+**Verify:** TST-AF、TST-AI 通过；walter-worker 的测试通过。
 
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR（互不依赖，可以同时做）
-2. IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
+2. IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
@@ -508,3 +520,4 @@ last_verified: 2026-12-12
 | 2026-12-13 | IMPL-V 改为检查网站、部署到本机（ARD-DA） |
 | 2026-12-13 | 新增 IMPL-AQ：任务状态、测试结果，和代码一起交付（ARD-CY、ARD-CZ） |
 | 2026-12-14 | 新增 IMPL-AR：没有 feature 不能改文件，hook 读写交接（ARD-DB、ARD-DC） |
+| 2026-12-14 | 新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD） |

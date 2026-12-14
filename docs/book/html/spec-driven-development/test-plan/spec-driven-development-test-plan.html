@@ -283,13 +283,18 @@
 <p><strong>判定：</strong> Python 和 bats 查每个 hook（walter-worker 的 <code>tests/hooks/</code>）；再按手工步骤走一遍：开会话、改文件、关会话、重开，结果记进 Change Log。</p>
 <p>每个 hook 的测试至少包括：提交时的检查、不拦的几种情况、脚本出错时放行、断网时用本机存的交接、PR 在交接之后才合并、已经有本会话的交接时不重写、密钥被换掉、找不到唯一的总 issue 时不发。</p>
 <p>结果：通过 2026-12-14</p>
+<h4 id="TST-AI"><a id="tst-ai"></a><a class="id-ref" href="#TST-AI">TST-AI</a> — 新会话只凭开场内容答题</h4>
+<p><strong>目标：</strong> 新开的会话不用工具、不问用户，就能说清这个 feature 的进度、问题、决定、人、项目路径、依赖、该读的文件和运行方法（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DD">ARD-DD</a>）。</p>
+<p><strong>判定：</strong> 手工。在至少三个 feature 的检出里各开一个新会话，问同样的十题，答案逐条和仓库、feature 记录、tracker 对照。再让其中一个会话说出下一步并动手的第一条命令。</p>
+<p>有交接的 feature 每题都要答对；没有交接的，「上次做到哪里」答「没有交接」也算对。walter-worker 的自动测试查每一项信息的来源和长度上限。</p>
+<p>结果：未跑</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
 <li><a class="id-ref" href="#TST-B">TST-B</a>：检查脚本失效就停。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-V">TST-V</a>：design 的覆盖、证据、可读性。这一步的 <a class="id-ref" href="#TST-V">TST-V</a> 只测 SDD 自己的文档。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a>，然后 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 <a class="id-ref" href="#TST-M">TST-M</a>。</li>
-<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>。</li>
+<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>。</li>
 <li><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>，然后对 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-E">TST-E</a> 里 spec-write 写出的文档跑 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
 <li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>。</li>
 <li><a class="id-ref" href="#TST-Q">TST-Q</a>：mock 执行。</li>
@@ -394,7 +399,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a></td>
-<td><a class="id-ref" href="#TST-AA">TST-AA</a>（只查 wayfinder 写没写规则；执行效果 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a>（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；<a class="id-ref" href="#TST-AF">TST-AF</a>（skill 写明 tracker 和交接规则）；<a class="id-ref" href="#TST-AH">TST-AH</a>（feature 检查和交接走一遍）</td>
+<td><a class="id-ref" href="#TST-AA">TST-AA</a>（只查 wayfinder 写没写规则；执行效果 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a>（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；<a class="id-ref" href="#TST-AF">TST-AF</a>（skill 写明 tracker 和交接规则）；<a class="id-ref" href="#TST-AH">TST-AH</a>（feature 检查和交接走一遍）；<a class="id-ref" href="#TST-AI">TST-AI</a>（新会话只凭开场内容答题）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a></td>
@@ -719,6 +724,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#TST-AH">TST-AH</a> 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#TST-AI">TST-AI</a>：新会话只凭开场内容答题（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DD">ARD-DD</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

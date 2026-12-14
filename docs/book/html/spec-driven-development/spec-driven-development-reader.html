@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 6a1e9fb -->
+<!-- SDD reader · source .md · git e1a4af3 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -181,7 +181,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-G</strong>（延后）：产品级成功指标和基线，暂时定不下来，见 <a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>。test-plan 里的分数是评测指标，不是产品成功指标。</p>
 <p><strong>PRD-H</strong>：流程里的每一步，优先使用已经流行的 skill，不重新发明。</p>
 <p><strong>PRD-I</strong>：每项改动都要能验证。实在验证不了的，在 spec 里标为 <code>Unverified</code> 并写明原因；标了的项不作为 test-plan 的通过条件。</p>
-<p><strong>PRD-J</strong>：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。细则见 pipeline design 的 PIPE-H（ARD-CT、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
+<p><strong>PRD-J</strong>：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。新会话一开始就拿到交接和固定信息，不用问用户背景（ARD-DD）。细则见 pipeline design 的 PIPE-H（ARD-CT、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <p><strong>PRD-K</strong>：适用范围不限于软件，任何有门槛的难题都用同一套 spec。四个例子：盖 shed（合规、成本、施工）、北京旅游（行程、住宿、风险、预算）、看懂一道著名数学题（零基础一步步学）、分析一只股票（基本面、财报、新闻，每个结论有依据）。这四个例子不在本仓库建 gold（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</p>
 <p><strong>PRD-L</strong>：每个子问题都标明由谁处理：AI 查、人决定、或 AI 查完后人决定。人没有问到的盲区和风险，AI 必须主动提出来。</p>
 <p><strong>PRD-M</strong>：文档要让人读懂，这是硬需求，而且是通过条件。交付前，由一个 LLM（大语言模型）扮演本科水平的程序员，只读这一篇文档和术语表，回答从文档里抽出的问题；答错太多，或者有文档里没解释、术语表里也没有的术语，就不算交付（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>）。具体门槛见 test-plan 的 TST-V。</p>
@@ -348,6 +348,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>PRD-J：没有 feature 不能改文件，交接由 hook 补写（ARD-DB、ARD-DC）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>PRD-J：新会话一开始就拿到交接和固定信息（ARD-DD）</td>
 </tr>
 </tbody></table>
 </div>
@@ -1910,13 +1914,19 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h3 id="IMPL-AR">IMPL-AR — 没有 feature 不能改文件，hook 读写交接</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/feature-context-handoff，walter-worker PR #89）</p>
 <p><strong>目标：</strong> 按 ARD-DB 和 ARD-DC 改 spec-ticket、wayfinder、implement 三个 skill；在 walter-worker 里加检查 feature 的 hook、新 worktree 补 <code>CLAUDE.local.md</code>、会话开始读交接、关闭时补写交接。<code>test_tst_af_tracker.py</code> 跟上新的交接格式。tracker 里有两个总 issue 的 feature 合并成一个。</p>
-<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-AS。</p>
 <p><strong>Verify:</strong> TST-AF、TST-AH 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；walter-worker 的 <code>bats tests/hooks/</code> 通过。</p>
+<h3 id="IMPL-AS">IMPL-AS — 新会话一开始就有固定信息</h3>
+<p><strong>状态：</strong> 进行中</p>
+<p><strong>目标：</strong> 按 ARD-DD 和 PIPE-H-M 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。</p>
+<p><strong>依赖：</strong> IMPL-AR。</p>
+<p><strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> TST-AF、TST-AI 通过；walter-worker 的测试通过。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
 <li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR（互不依赖，可以同时做）</li>
-<li>IMPL-C；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
+<li>IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
 <li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）</li>
@@ -2109,6 +2119,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>新增 IMPL-AR：没有 feature 不能改文件，hook 读写交接（ARD-DB、ARD-DC）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD）</td>
 </tr>
 </tbody></table>
 </div>
@@ -2370,13 +2384,18 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>判定：</strong> Python 和 bats 查每个 hook（walter-worker 的 <code>tests/hooks/</code>）；再按手工步骤走一遍：开会话、改文件、关会话、重开，结果记进 Change Log。</p>
 <p>每个 hook 的测试至少包括：提交时的检查、不拦的几种情况、脚本出错时放行、断网时用本机存的交接、PR 在交接之后才合并、已经有本会话的交接时不重写、密钥被换掉、找不到唯一的总 issue 时不发。</p>
 <p>结果：通过 2026-12-14</p>
+<h4 id="TST-AI">TST-AI — 新会话只凭开场内容答题</h4>
+<p><strong>目标：</strong> 新开的会话不用工具、不问用户，就能说清这个 feature 的进度、问题、决定、人、项目路径、依赖、该读的文件和运行方法（ARD-DD）。</p>
+<p><strong>判定：</strong> 手工。在至少三个 feature 的检出里各开一个新会话，问同样的十题，答案逐条和仓库、feature 记录、tracker 对照。再让其中一个会话说出下一步并动手的第一条命令。</p>
+<p>有交接的 feature 每题都要答对；没有交接的，「上次做到哪里」答「没有交接」也算对。walter-worker 的自动测试查每一项信息的来源和长度上限。</p>
+<p>结果：未跑</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -2481,7 +2500,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>PRD-J</td>
-<td>TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则）；TST-AH（feature 检查和交接走一遍）</td>
+<td>TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则）；TST-AH（feature 检查和交接走一遍）；TST-AI（新会话只凭开场内容答题）</td>
 </tr>
 <tr>
 <td>PRD-K</td>
@@ -2807,6 +2826,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-14</td>
 <td>TST-AH 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature</td>
 </tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 TST-AI：新会话只凭开场内容答题（ARD-DD）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -2830,6 +2853,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-DD</td>
+<td>2026-12-14</td>
+<td>会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜</td>
+</tr>
 <tr>
 <td>ARD-DC</td>
 <td>2026-12-14</td>
@@ -3362,6 +3390,14 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dd"></a>
+<h4 id="ARD-DD">ARD-DD — 会话开始时给出固定信息</h4>
+<p><strong>原因。</strong> 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。</p>
+<p>从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。</p>
+<p><strong>规则。</strong> 见 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-M</a>。</p>
+<p><strong>代价。</strong> 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。</p>
+<p><strong>放弃的方案。</strong> 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。</p>
+<p>本条补充 <a href="#ard-dc">ARD-DC</a>：交接里命令写完整，路径写绝对路径。</p>
 <a id="ard-dc"></a>
 <h4 id="ARD-DC">ARD-DC — 交接写得更全，由 hook 读和补写</h4>
 <p><strong>原因。</strong> 用户 2026-12-14 指出，交接只写做了什么不够，还要写没做的和接下来做的。同一天查到 tracker 里的交接大多过时：PR 合并以后没有人补写。</p>
@@ -3370,6 +3406,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>代价。</strong> 自动交接由 LLM 根据会话记录写，可能漏掉或写错。发出前过滤密钥，但不能保证没有遗漏。</p>
 <p><strong>放弃的方案。</strong> 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。</p>
 <p>本条改的是 <a href="#ard-ct">ARD-CT</a>：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。</p>
 <p>有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket ARD-O 和 wayfinder ARD-L 跟着改。</p>
 <a id="ard-db"></a>
 <h4 id="ARD-DB">ARD-DB — 没有 feature 不能改文件</h4>
@@ -4134,6 +4171,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-14</td>
 <td>新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」</td>
 </tr>
 </tbody></table>
 </div>
