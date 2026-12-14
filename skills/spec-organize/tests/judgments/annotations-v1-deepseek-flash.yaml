@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: d5933c562c6a707b
+corpus_sha: ab4507200dfe8ca2
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/design/spec-driven-development-design.md
-    uses DSGN-A–E; PRD/ARD/IMPL/TST ids all letter-prefixed.
-  confidence: 0.86
+  evidence: decision-history/spec-driven-development-decision-history.md states ids
+    are ARD- plus a letter; glossary in parent design says all prefixes use letters.
+  confidence: 0.98
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/design/spec-driven-development-design.md
-    and pipeline/DSGN-B/PIPE clauses cite parent PRD ids; PRD-G deferred.
-  confidence: 0.9
+  evidence: test-plan TST-O traces every parent PRD id; parent design DSGN-A/D, pipeline
+    PIPE-A/PIPE-K, skill-contracts cover PRD-A–Q; PRD-G deferred.
+  confidence: 0.94
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}/
-    each contains a committed .md entry.
-  confidence: 0.98
+  evidence: docs/INDEX.md lists prd, design, decision-history, impl-plan, test-plan
+    entries under features/spec-driven-development.
+  confidence: 1.0
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,7 +44,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: All target feature docs end with `## Change Log`, e.g. docs/features/spec-driven-development/prd/spec-driven-development-prd.md.
+  evidence: All target feature docs end with `## Change Log`, including parent design,
+    impl-plan, test-plan, and skill contracts.
   confidence: 0.97
 - id: GOOD-E
   verdict: pass
@@ -54,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/design/spec-driven-development-design.md
-    子问题归属 table rows use allowed owners and ARD-* evidence.
-  confidence: 0.96
+  evidence: design/spec-driven-development-design.md has `### 子问题归属` table with owner
+    values and ARD evidence per row.
+  confidence: 1.0
 - id: GOOD-F
   verdict: pass
   votes:
@@ -65,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md Example Domains
-    name 盖 shed, 北京旅游, 数学题, 股票.
-  confidence: 0.98
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md Example Domains list 盖 shed,
+    北京旅游, 数学题, 股票.
+  confidence: 1.0
 - id: BAD-A
   verdict: pass
   votes:
@@ -76,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists every target feature entry file and all linked paths
-    exist in corpus.
-  confidence: 0.95
+  evidence: docs/INDEX.md links all target feature entry files; every listed relative
+    link resolves to a file present in the corpus.
+  confidence: 0.96
 - id: BAD-B
   verdict: pass
   votes:
@@ -87,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: No capped target doc exceeds caps in corpus; the long decision-history
-    is explicitly exempt.
-  confidence: 0.82
+  evidence: decision-history is exempt; target prd, design, impl-plan, and test-plan
+    files are under their stated hard caps.
+  confidence: 0.9
 - id: BAD-C
   verdict: pass
   votes:
@@ -98,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites spec-driven-development-design-skill-contracts.md
-    and says the contract wins on conflict.
-  confidence: 0.99
+  evidence: spec-review/SKILL.md cites spec-driven-development-design-skill-contracts.md
+    and states the contract wins on conflict.
+  confidence: 1.0
 - id: BAD-D
   verdict: pass
   votes:
@@ -109,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history Decision Log opens ARD-CX 2026-12-13, ARD-CV 2026-12-12,
-    ARD-CU 2026-12-12; descending.
-  confidence: 0.99
+  evidence: decision-history/spec-driven-development-decision-history.md Decision
+    Log runs 2026-12-13, 12-12, 12-07 down to 2026-09-25 newest first.
+  confidence: 1.0
