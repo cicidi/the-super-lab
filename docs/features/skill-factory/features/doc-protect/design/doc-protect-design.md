@@ -69,7 +69,7 @@ SKILL.md 也写了带名字的写法，如 `<!-- PROTECTED:CRITICAL-RULES -->`�
 ## Out of Scope
 
 可以自由编辑的内容、临时笔记，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
-合并上游文档时怎么保留受保护块，归 doc-organize 的 merge 模式（parent design 的合并表第 7 行）。
+合并上游文档时怎么保留受保护块，原来归 doc-organize 的 merge 模式；它现在叫 spec-organize（[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
 
 ## Further Notes
 
@@ -118,3 +118,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 doc-protect 的 design，引用 PRD-A 到 PRD-H |
 | 2026-11-24 | 按 ARD-G、ARD-H 改写 DSGN-B、C、F，Drawbacks，QUES-A、C |
+| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |

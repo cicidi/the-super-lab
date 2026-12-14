@@ -1,127 +1,163 @@
 ---
 feature: skill-factory
 type: prd
-state: final
-final_date: 2026-09-25
-health: stale
+state: draft
+health: active
 owner: cicidi
-last_verified: 2026-09-25
+last_verified: 2026-12-13
 ---
 
-# skill-factory PRD
+# skill-factory — 需求
 
-**Change Log**
-
-| Version | Date       | Author | Description |
-|---------|------------|--------|-------------|
-| 1.0     | 2026-07-24 | Team   | Initial PRD – based on 126 decisions covering skill creation/management/import workflows |
-
----
+本篇讲 skill-factory 作为一个整体要做到什么。
+怎么做见 [design](../design/skill-factory-design.md)，决策见 [decision-history](../decision-history/skill-factory-decision-history.md)，验收见 [test-plan](../test-plan/skill-factory-test-plan.md)，还没做的事见 [impl-plan](../impl-plan/skill-factory-impl-plan.md)。
+单个 skill 的需求写在它自己的子 feature 里，本篇不重复。
 
 ## Overview
 
-skill-factory is a curated, framework-agnostic collection of AI agent skills, each packaged as a self-contained directory with a `SKILL.md` file. It is designed to be **opencode-native** – any SKILL.md-aware agent can copy, fork, or move a skill between projects without modification. The project serves:
+skill 是一个文件夹，里面有一份 `SKILL.md`，告诉 AI agent 遇到某类任务时按什么步骤做。
+skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓库名是 `the-super-lab`。
+它不绑定某一个 agent：任何读得懂 `SKILL.md` 的 agent 都能用，一个 skill 可以整个文件夹复制到别的项目里。
 
-- **AI agent developers** who want to create, edit, and share reusable capabilities.
-- **End users** of AI assistants (e.g., Claude, opencode) who wish to extend agent behavior with proven, community-vetted skills.
-- **Maintainers** who oversee skill quality, consistency, and version control.
+它服务三类人：
 
-The project has grown organically through 126 documented decisions, covering everything from skill creation workflows to import policies for external contributions. This PRD formalises the requirements for the platform itself.
+- **写 skill 的人**，想创建、修改和分享可以重复使用的能力。
+- **用 AI 助手的人**，想用现成的、验证过的 skill 扩展助手的本领。
+- **维护者**，要管 skill 的质量、一致性和版本。
+
+最初的想法和用户原话见 [design 分篇](../design/skill-factory-design-why-and-anatomy.md) 的 DSGN-A 到 DSGN-G。
 
 ## Goals and Success Metrics
 
-| Goal | Success Metric |
-|------|----------------|
-| **Increase skill quantity** | 50+ production-ready skills within 6 months of PRD acceptance |
-| **Maintain quality bar** | <5% rejection rate on pull requests due to format violations |
-| **Lower creation friction** | Average time to first skill creation by a new contributor < 30 min |
-| **Adoption** | 20+ active forks / clones per month (external projects using skills) |
-| **Self‑healing** | 80% of user corrections to skill output automatically trigger pattern injection into `CLAUDE.md` |
-| **Reusability** | 100% of skills contain no hard‑coded absolute paths; all config stored in `~/.person_info.md` or environment variables |
+下面的数字来自 2026-07-24 的第一版 PRD，那一版是从决策记录自动生成的，会话里找不到用户说这些数字的原话（出处 UNKNOWN）。
+数字要不要保留，记在 design 的 QUES-C。
+
+| 目标 | 成功指标 | 2026-12-13 的情况 |
+|---|---|---|
+| 增加 skill 的数量 | PRD 通过后 6 个月内有 50 个以上能用的 skill；哪天算通过没有写，属于 UNKNOWN | 26 个 |
+| 守住质量 | 因格式问题被退回的 pull request 少于 5% | 没有统计过 |
+| 降低创建的门槛 | 新贡献者做出第一个 skill 的平均时间少于 30 分钟 | 没有测过 |
+| 有人在用 | 每月 20 个以上的 fork 或 clone | fork 为 0；clone 没有统计 |
+| 从纠正中学习 | 同类纠正重复出现时，能变成一条预防规则 | 有流程，由用户决定何时运行，见 PRD-I |
+| 可以重复使用 | 没有写死的绝对路径；个人信息放在 `~/.person_info.md` 或环境变量里 | 有 1 处写死的路径，见 impl-plan 的 IMPL-D |
 
 ## User Stories
 
-- **As a skill author**, I want to scaffold a new skill using a guided 5‑phase workflow (`skill-create`) so that I produce a SKILL.md that follows the schema, includes examples, and deploys to the correct source repository.
-- **As a skill maintainer**, I want to edit an existing skill (`skill-edit`) with safety checks (source repo enforcement) and automatic deployment so that changes are version‑controlled and traceable.
-- **As an external contributor**, I want to import a SKILL.md from another project into the factory (`skill-import`) while preserving original authorship and metadata.
-- **As an agent operator**, I want to apply a skill to my current project simply by copying the directory, without worrying about dependency resolution or runtime environment.
-- **As a quality engineer**, I want to run automated tests (e.g., `auto-tdd`, `bug-hunt`) against skills to verify correctness before promotion.
-- **As a documentation curator**, I want the factory to automatically generate an `INDEX.md` with summaries and content type columns for all published skills.
-- **As a power user**, I want to aggregate decision logs and correction traces (`self-heal`, `self-analyze`) to continuously improve skill behaviour.
+- 作为写 skill 的人，我想用一个有引导的流程创建新 skill，这样产出的 `SKILL.md` 格式正确、带示例，并且存在正确的仓库里。
+- 作为维护者，我想修改已有的 skill 时先看到差异再保存，这样改动有版本记录、可以追查。
+- 作为外部贡献者，我想把别的项目的 skill 导入进来，同时保留原作者和出处。
+- 作为使用 agent 的人，我想复制一个文件夹就能用上一个 skill，不用管依赖和运行环境。
+- 作为关心质量的人，我想在合并之前自动检查每个 skill，发现格式错误和断掉的引用。
+- 作为找 skill 的人，我想在一个地方看到所有 skill 的名字、用途和出处。
+- 作为重度用户，我想让反复出现的纠正变成规则，这样同样的错误不再犯。
 
 ## Functional Requirements
 
-### 4.1 Skill Lifecycle
+优先级沿用第一版：P0 是必须有，P1 是应该有，P2 是以后再说。
 
-| ID   | Requirement | Priority | Notes |
-|------|-------------|----------|-------|
-| F1   | **Create** – The system shall provide a `skill-create` workflow with 5 phases: (1) idea validation, (2) spec drafting, (3) precision & examples (including legal‑clause bounds), (4) implementation, (5) deployment + source repo enforcement. | P0 | Implemented; must remain stable. |
-| F2   | **Edit** – The system shall provide a `skill-edit` workflow that validates the skill directory exists in the source repository before allowing modifications, then deploys changes automatically. | P0 | Prevents drift. |
-| F3   | **Import** – The system shall allow importing a SKILL.md from any external project while preserving original authorship, commit history, and license. | P1 | Must handle merge conflicts gracefully. |
-| F4   | **Delete / Archive** – The system shall support removal of a skill with a deprecation notice and optional move to an `archived/` folder. | P2 | Not yet implemented. |
+| 优先级 | 需求 |
+|---|---|
+| P0 | PRD-A、PRD-B、PRD-E、PRD-G、PRD-J、PRD-L、PRD-O |
+| P1 | PRD-C、PRD-F、PRD-I、PRD-K、PRD-N、PRD-P |
+| P2 | PRD-D |
+| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U |
 
-### 4.2 Skill Metadata & Structure
+### skill 的一生
 
-| ID   | Requirement | Priority |
-|------|-------------|----------|
-| F5   | Every skill must contain a `SKILL.md` file with a defined schema (phases, input/output, examples, change log). | P0 |
-| F6   | Skill directories must follow a naming convention: no generic names, include type suffix (e.g., `-skill`, `-pipeline`). | P1 |
-| F7   | Configuration files (e.g., API keys, personal info) must be stored in `~/.person_info.md` or environment variables, never inside the skill directory. | P0 |
-| F8   | State files must be dated, append not overwrite, and include one of 10 allowed state types. | P1 |
+**PRD-A 创建。** 提供一个有引导的创建流程：先查有没有类似的，再起草，给用户看过才保存，最后跑检查。
+具体步骤归 [skill 的 PRD](../features/skill/prd/skill-prd.md)（PRD-B、PRD-H）。
 
-### 4.3 Quality Assurance
+**PRD-B 修改。** 修改只在源仓库里进行。目标 skill 必须已经存在；保存前给用户看差异。改动接近重写时转去创建。
 
-| ID   | Requirement | Priority |
-|------|-------------|----------|
-| F9   | The factory must include a suite of test skills (e.g., `auto-tdd`, `bug-hunt`) that other skills can invoke for continuous testing. | P1 |
-| F10  | The factory must track user corrections via `self-heal` (writing to traces) and `self-analyze` (injecting patterns into `CLAUDE.md`). | P1 |
-| F11  | All skills must pass a format validator (e.g., `SKILL.md` lint, required sections, no broken relative links) before merge. | P0 |
+**PRD-C 导入。** 可以从别的项目导入 skill。导入时保留原名、原作者、许可和带提交号的出处链接，并检查它依赖的文件和 skill 有没有一起导入。
 
-### 4.4 Documentation & Navigation
+**PRD-D 退役。** 不再用的 skill 可以移除。移除之前先说明它要废弃、由谁取代；也可以不删，移到 `archived/` 文件夹。移除时要同时处理三个地方：源仓库里的文件夹、引用它的文档、已经装到各个工具里的副本。它的规格留下并标明已废弃。
 
-| ID   | Requirement | Priority |
-|------|-------------|----------|
-| F12  | An `INDEX.md` shall be auto‑generated listing all skills with description, type, and content summary column. | P1 |
-| F13  | The project README must include a “How to Contribute” section referencing `skill-create` and `skill-import`. | P0 |
-| F14  | A decision log (`DECISIONS.md` or similar) shall be maintained with all 126+ historical decisions for traceability. | P1 |
+### skill 的样子
 
-### 4.5 Automation & CI/CD
+**PRD-E 格式。** 每个 skill 有一份 `SKILL.md`。开头的元数据有 `name`、`description`、`license`、`compatibility`、`metadata` 五个字段；正文说明什么时候用、什么时候不用、按什么步骤做。
 
-| ID   | Requirement | Priority |
-|------|-------------|----------|
-| F15  | On every pull request, run a pipeline that validates SKILL.md structure, checks for forbidden patterns (absolute paths, missing type suffix), and runs a quick smoke test against a sandbox agent. | P1 |
-| F16  | Deploy changes to the main branch only after successful validation and approval. | P0 |
+**PRD-F 命名。** 名字全小写、用连字符连接，说明做什么事，不用笼统的词。`name` 字段和文件夹名一致。导入的 skill 保留原名。
 
-## Non-Functional Requirements
+**PRD-G 配置和隐私。** 密钥和个人信息不写进 skill 文件夹，放在 `~/.person_info.md` 或环境变量里。
 
-| ID   | Requirement | Target / Constraint |
-|------|-------------|---------------------|
-| N1   **Portability** | Skills must be self-contained; no runtime dependencies beyond a SKILL.md‑aware agent. | 100% of skills pass “copy, fork, move” test. |
-| N2   **Security** | Imported skills must be scanned for malicious patterns (e.g., command injection, environment variable theft). | Scan before merge. |
-| N3   **Scalability** | The factory should support up to 500 skills without degradation of `INDEX.md` generation time. | < 1 sec per regeneration. |
-| N4   **Maintainability** | All skill creation/editing workflows must be themselves implemented as skills in the factory (e.g., `skill-create` is a skill). | Yes – ensures self‑consistency. |
-| N5   **Backward Compatibility** | Skills created under a previous schema version must continue to work; schema migrations must be documented. | Provide a `VERSION.md` per skill if needed. |
-| N6   **Documentation** | Every skill must include a `CHANGELOG.md` (or section in SKILL.md) and a meaningful description. | Mandatory. |
+**PRD-H 可以整个搬走。** 除了一个读得懂 `SKILL.md` 的 agent，skill 不要求别的运行环境。确实需要外部工具（例如 Playwright、Whisper）时，在 `SKILL.md` 里写明。
+
+### 质量
+
+**PRD-I 从纠正中学习。** 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 `CLAUDE.md` 的预防规则。
+
+**PRD-J 自动检查。** 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。改到 skill 的 pull request 都自动跑。
+
+**PRD-K 帮助测试的 skill。** 工厂里有帮助别的工作做测试的 skill，供其他 skill 调用。
+
+**PRD-L 通过检查并经过批准才合并。** 改动走 pull request，检查通过并且用户同意后，才进入 master 分支。
+
+**PRD-M 导入内容的安全。** 导入的 skill 在合并前要查有没有恶意内容，例如注入命令、读取环境变量里的密钥。
+
+### 文档和分发
+
+**PRD-N 目录。** 有一处列出所有 skill，写明名字、用途，以及是不是导入的。它由脚本生成，不靠手写。
+
+**PRD-O 贡献说明。** README 告诉别人怎样创建和导入 skill。
+
+**PRD-P 决策有记录。** 决策、理由和被否决的方案都能查到，旧决策不删。
+
+**PRD-Q 每个 skill 有规格。** 每个 skill 有自己的需求、设计和决策文档，和整个项目的文档一起做成可以浏览的网页（用户 2026-10-30，会话 d5833bbe）。
+
+**PRD-R 一处修改，装进三个工具。** 源仓库是唯一的源头。改完以后，同一份 skill 部署到 Claude Code、OpenCode 和 Cursor（用户 2026-09-24，会话 ef7cf4dd）。
+
+**PRD-S 归属边界。** 和 walter-worker 运行有关的 skill 放在 walter-worker，其余的放在这里（用户 2026-08-02，会话 b682481a）。
+
+**PRD-T 自己造自己。** 创建、修改、导入 skill 的流程，本身也是工厂里的 skill。
+
+**PRD-U 收进常用的本地 skill。** 一个只在本机的 skill 被调用超过 10 次，就收进 `personal-skills/`（用户 2026-07-24，会话 71979623）。
 
 ## Out of Scope
 
-- **Defining the full set of skills** – The PRD covers the platform, not the content of individual skills. Existing skills (e.g., `youtube‑research‑pipeline`, `luma-event-scout`) are examples, not requirements.
-- **Building a runtime agent** – skill-factory does not ship its own AI agent; it relies on external SKILL.md‑aware agents (e.g., Claude via opencode).
-- **Skill marketplace or registry** – No centralised discovery beyond the factory’s own directory; no monetisation or licensing enforcement.
-- **Runtime dependency management** – Skills may assume certain tools (e.g., Playwright, Whisper), but the factory does not manage installation.
-- **Hosting a skill execution sandbox** – The factory is a static collection; it does not provide a cloud execution environment.
-- **Multi‑language support** – All skills are currently English‑only; internationalisation is deferred.
-- **Formal verification of skill correctness** – Quality relies on testing skills (`auto-tdd`, `bug-hunt`) but not external theorem proving.
+- **规定要有哪些 skill。** 本篇讲平台，不讲某个 skill 的内容。
+- **自带一个 AI agent。** 工厂依赖外部的 agent，例如 Claude Code 和 OpenCode。
+- **市场或注册中心。** 除了本仓库的目录，没有别的发现渠道，也不收费、不强制许可。
+- **管理运行时依赖。** skill 可以要求某些工具，但工厂不负责安装它们。
+- **托管运行环境。** 工厂是一批静态文件，不提供云端执行。
+- **形式化验证。** 质量靠脚本检查、测试和人审，不做数学证明。
+- **规格文档怎么写。** 由 [spec-driven-development](../../spec-driven-development/prd/spec-driven-development-prd.md) 规定。
 
 ## Resources Needed
 
-UNKNOWN：本 feature 的文档没有记录所需的人力、时间或预算。
+- **限制：** 仓库是公开的，所以密钥、个人信息和公司内部信息都不能写进来（PRD-G）。只能在源仓库里改，不能改已安装的副本。
+- **偏好：** 一个 skill 一个文件夹，只留一个版本，改动历史放在 git 里（用户 2026-06-10，会话 ses_14bdec5d）。
+- **时间：** 除了上面 50 个 skill 的期限，没有记录别的期限，属于 UNKNOWN。
+- **资源：** 每次创建、修改、导入都要用户看一遍。人力和预算没有记录，属于 UNKNOWN。
+- **工具：** git 和 GitHub；Python 3 和 PyYAML，用来跑检查；walter-worker 的安装脚本，用来分发。
+
+## 附录：旧编号对照
+
+2026-12-13 以前，本篇用 F1 到 F16、N1 到 N6 编号。下表说明每一条去了哪里。
+“划掉”的内容和理由见 decision-history 的 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
+
+| 旧编号 | 现在 | 旧编号 | 现在 |
+|---|---|---|---|
+| F1 创建 | PRD-A | F12 INDEX.md | PRD-N |
+| F2 修改 | PRD-B | F13 README 贡献说明 | PRD-O |
+| F3 导入 | PRD-C | F14 决策日志 | PRD-P |
+| F4 删除或归档 | PRD-D | F15 PR 流水线 | PRD-J；在沙盒里试跑一项划掉 |
+| F5 SKILL.md 结构 | PRD-E | F16 验证后合并 | PRD-L |
+| F6 命名 | PRD-F；类型后缀划掉 | N1 可移植 | PRD-H |
+| F7 配置存放 | PRD-G | N2 安全 | PRD-M |
+| F8 state 文件 | 划掉，归 SDD 管 | N3 规模 | 划掉 |
+| F9 测试用的 skill | PRD-K | N4 可维护 | PRD-T |
+| F10 自愈 | PRD-I | N5 向后兼容 | 划掉 |
+| F11 格式校验 | PRD-J | N6 每个 skill 的 CHANGELOG | 划掉 |
+
+PRD-Q、PRD-R、PRD-S、PRD-U 是用户后来提出的，旧版没有。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
-| Date | Change |
+| 2026-07-24 | 1.0: Initial PRD – based on 126 decisions covering skill creation/management/import workflows |
 | 2026-07-26 | Auto-generated from 126 session decisions |
-| 2026-09-25 | Added frontmatter; normalized section names to the standard; moved Change Log to the end |
+| 2026-09-25 | 加上 frontmatter；章节名改成标准写法；Change Log 移到最后 |
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| 2026-12-13 | 按现在的实现重写：改用 PRD-A 到 PRD-U，加 4 条用户后来提出的需求，划掉不再成立的几条（ARD-F） |

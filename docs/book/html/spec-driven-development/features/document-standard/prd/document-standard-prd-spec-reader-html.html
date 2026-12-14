@@ -43,41 +43,41 @@
 <th>怎么算达到</th>
 </tr></thead><tbody>
 <tr>
-<td id="PRD-A"><a class="id-ref" href="#PRD-A">PRD-A</a></td>
+<td id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a></td>
 <td>内容不丢</td>
 <td>读者在 HTML 里看到的 L1 内容和 markdown 一样多：<span class="lvl lvl--must">MUST</span> 和禁止事项、表格的每一行、带编号的条目、Out of Scope、关键的流程图。不能做成高管摘要</td>
 </tr>
 <tr>
-<td id="PRD-B"><a class="id-ref" href="#PRD-B">PRD-B</a></td>
+<td id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a></td>
 <td>是排好版的网页，不是 markdown 预览</td>
 <td>有卡片、提示框、表格，可以有流程图。不能只是把 markdown 原文塞进 <code>&lt;pre&gt;</code>，也不能运行时读取 <code>.md</code> 文件来显示</td>
 </tr>
 <tr>
-<td id="PRD-C"><a class="id-ref" href="#PRD-C">PRD-C</a></td>
+<td id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a></td>
 <td>parent 和 sub-feature 都覆盖</td>
 <td>parent 的五篇文档，每篇存在的都有一页；每个 <code>features/&lt;sub&gt;/</code> 至少收录它的 design，有其他已提交的文档也一并收录。页面都能从左侧目录找到；pipeline 例外，它没有单独的页面，内容收在汇编页里（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bi">ARD-BI</a>）</td>
 </tr>
 <tr>
-<td id="PRD-D"><a class="id-ref" href="#PRD-D">PRD-D</a></td>
+<td id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a></td>
 <td>能追溯到原文</td>
 <td>每一页（或每个大的部分）底部写明 <code>Canonical: &lt;markdown 路径&gt;</code>；页面顶部说明：要改 spec 先改 markdown，再重新生成 HTML</td>
 </tr>
 <tr>
-<td id="PRD-E"><a class="id-ref" href="#PRD-E">PRD-E</a></td>
+<td id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a></td>
 <td>位置和命名固定</td>
 <td>parent 的汇编页是 <code>docs/book/html/&lt;parent&gt;/&lt;parent&gt;-reader.html</code>；其他页面按它在 <code>docs/features/</code> 下的相对路径放在 <code>docs/book/html/</code>，扩展名换成 <code>.html</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bf">ARD-BF</a>）</td>
 </tr>
 <tr>
-<td id="PRD-F"><a class="id-ref" href="#PRD-F">PRD-F</a></td>
+<td id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a></td>
 <td>能逐步改进</td>
 <td>最早可以手工维护；之后改用脚本从 markdown 生成。改用脚本以后，本篇和 <a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a> 仍然是要遵守的规则</td>
 </tr>
 </tbody></table></div>
 <h3 id="user-stories">User Stories</h3>
 <ul>
-<li><strong id="PRD-G"><a class="id-ref" href="#PRD-G">PRD-G</a></strong>：作为审查的人，我希望在网页里看到完整的 <span class="lvl lvl--must">MUST</span> 表和每个 TST、IMPL 条目，不用来回打开十几个 markdown 文件。</li>
-<li><strong id="PRD-H"><a class="id-ref" href="#PRD-H">PRD-H</a></strong>：作为 feature 的负责人，我希望网页排版更好读（标题层级清楚、有表格和提示框），但不丢 design 里的 DSGN、PIPE 这些编号和它们的内容。</li>
-<li><strong id="PRD-I"><a class="id-ref" href="#PRD-I">PRD-I</a></strong>：作为 AI，我希望有一份 PRD、一份 design 和一份 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 告诉我怎么生成网页，而不是只有一句「重写一下」。</li>
+<li><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a></strong>：作为审查的人，我希望在网页里看到完整的 <span class="lvl lvl--must">MUST</span> 表和每个 TST、IMPL 条目，不用来回打开十几个 markdown 文件。</li>
+<li><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a></strong>：作为 feature 的负责人，我希望网页排版更好读（标题层级清楚、有表格和提示框），但不丢 design 里的 DSGN、PIPE 这些编号和它们的内容。</li>
+<li><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a></strong>：作为 AI，我希望有一份 PRD、一份 design 和一份 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 告诉我怎么生成网页，而不是只有一句「重写一下」。</li>
 </ul>
 <h3 id="functional-requirements">Functional Requirements</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -85,30 +85,30 @@
 <th>需求</th>
 </tr></thead><tbody>
 <tr>
-<td id="PRD-J"><a class="id-ref" href="#PRD-J">PRD-J</a></td>
+<td id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a></td>
 <td>生成 HTML 必须遵守 <a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a> 的保真规则，和 document-standard 的 <a class="id-ref" href="../design/document-standard-design.html#DSGN-I">DSGN-I</a> 一致：L1 不删；L2 可以写得更短，但不能删掉事实；L3、L4 可以概括，但必须链到原文</td>
 </tr>
 <tr>
-<td id="PRD-K"><a class="id-ref" href="#PRD-K">PRD-K</a></td>
+<td id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a></td>
 <td>不能把整篇 design 或 PRD 压成一段概述。如果一种文档拆成了多个分篇，网页必须按分篇分开展示，每个分篇的 L1 都保留</td>
 </tr>
 <tr>
-<td id="PRD-L"><a class="id-ref" href="#PRD-L">PRD-L</a></td>
+<td id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a></td>
 <td>全站视觉风格统一：衬线字体的标题、等宽字体的编号标签、浅色的提示框。这一条是 <span class="lvl lvl--nice">NICE</span>：做不到只提醒，不算失败（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-by">ARD-BY</a>）</td>
 </tr>
 <tr>
-<td id="PRD-M"><a class="id-ref" href="#PRD-M">PRD-M</a></td>
+<td id="PRD-M"><a id="prd-m"></a><a class="id-ref" href="#PRD-M">PRD-M</a></td>
 <td>spec-write 改完 markdown 后，应该提示重新生成网页；用户要求时也重新生成；commit 前必须重新生成（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CF">ARD-CF</a>）。生成时必须按 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a> 做（没有单独的 reader skill）</td>
 </tr>
 <tr>
-<td id="PRD-N"><a class="id-ref" href="#PRD-N">PRD-N</a></td>
+<td id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a></td>
 <td>如果发现 HTML 和 markdown 说法不一致，或者 HTML 暴露出 spec 本身的错误：先报告并问人，先改 markdown，再重新生成 HTML（和 <a class="id-ref" href="../design/document-standard-design.html#DSGN-G">DSGN-G</a> 的原则一样）</td>
 </tr>
 </tbody></table></div>
 <h3 id="non-functional-requirements">Non-Functional Requirements</h3>
 <ul>
-<li><strong id="PRD-O"><a class="id-ref" href="#PRD-O">PRD-O</a></strong>：纯静态网页，阅读时不需要服务器，用浏览器直接打开文件就能看；发布时由 CI 生成（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CD">ARD-CD</a>），不依赖 MkDocs（一种把 markdown 生成网站的工具）的服务。</li>
-<li><strong id="PRD-P"><a class="id-ref" href="#PRD-P">PRD-P</a></strong>：页面里不能有密钥，也不能有 <code>raw/</code> 里给机器用的评测原文；需要的话只放路径链接。</li>
+<li><strong id="PRD-O"><a id="prd-o"></a><a class="id-ref" href="#PRD-O">PRD-O</a></strong>：纯静态网页，阅读时不需要服务器，用浏览器直接打开文件就能看；发布时由 CI 生成（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CD">ARD-CD</a>），不依赖 MkDocs（一种把 markdown 生成网站的工具）的服务。</li>
+<li><strong id="PRD-P"><a id="prd-p"></a><a class="id-ref" href="#PRD-P">PRD-P</a></strong>：页面里不能有密钥，也不能有 <code>raw/</code> 里给机器用的评测原文；需要的话只放路径链接。</li>
 </ul>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>

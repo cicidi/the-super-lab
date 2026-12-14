@@ -1,865 +1,37 @@
 ---
 feature: skill-factory
 type: design
-state: final
-final_date: 2026-09-25
-health: stale
+state: draft
+health: active
 owner: cicidi
-last_verified: 2026-09-25
+last_verified: 2026-12-13
 ---
 
-# skill-factory Specification
+# skill-factory — 设计
 
-- Part: [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md)
-- Part: [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)
-- Part: [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md)
+本篇是入口，讲 skill-factory 作为一个整体怎么工作。
+需求见 [PRD](../prd/skill-factory-prd.md)，决策见 [decision-history](../decision-history/skill-factory-decision-history.md)。
+现状以提交 `58d6a97`（2026-12-13）为准；walter-worker 的现状以它 master 上的 `ede9720`（2026-12-13）为准。
 
-## Specification
+细节在三个分篇里：
 
-# skill-factory Technical Specification
+- [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md)（DSGN-A 到 DSGN-O）
+- [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)（DSGN-P 到 DSGN-AE）
+- [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md)（DSGN-AF 到 DSGN-AW）
 
-**Version:** 1.0  
-**Status:** Implemented  
-**Last Updated:** 2026-07-23
-
----
-
-## System Architecture Overview
-
-The **skill-factory** is a skill management and creation system for the OpenCode/Claude Code ecosystem. It organizes skills into three isolated directories, provides creation, editing, and import workflows, and enforces quality gates through a defined specification format.
-
-### 1.1 High-Level Structure
-
-```
-<project-root>/
-├── walter-worker-skills/          # Native (first-party) skills
-├── import-skills/               # Imported third-party skills
-├── personal-skills/             # Private user skills (gitignored)
-├── docs/
-│   ├── devil-advocate/          # Devil's advocate debate outputs
-│   ├── work-review/             # Work review acceptance outputs
-│   └── ...                      # Other doc types
-├── CONVENTIONS.md               # Project conventions
-├── CLAUDE.md                    # Agent behavior rules
-└── .gitignore                   # Excludes personal-skills/
-```
-
-### 1.2 Skill Lifecycle
-
-- **Create**: via `skill-create` (self-bootstrapping process: Phase 0→1→2→3→4)
-- **Edit**: via `skill-edit` (Step 1→2→3→4→5→6→7)
-- **Import**: via `skill-import` (fetch → convert → audit → register)
-- **Publish**: via conventional commit + quality gate validation
-- **Personal**: via symlink (gitignored, not in marketplace)
-
-### 1.3 Runtime Environment
-
-- Skills execute within **Claude Code** (CLI) and **OpenCode** (GUI) environments
-- OpenCode installation: git plugin + project-level symlink
-- Claude Code: local marketplace via `extraKnownMarketplaces`
-- Skills can be triggered via trigger keywords defined in skill frontmatter
-
----
-
-## Key Interfaces / APIs
-
-### 2.1 SKILL.md Frontmatter Format (5-field)
-
-All skills must have exactly these five frontmatter fields:
-
-| Field | Description | Rules |
-|-------|-------------|-------|
-| `name` | Skill name | kebab-case; walter-worker- prefix for native/personal |
-| `description` | One-line purpose | Must start with "Use when..." |
-| `license` | License type | Default: MIT |
-| `compatibility` | Compatible platforms | Default: "opencode, claude-code" |
-| `trigger` | Activation keywords | Comma-separated; inferred from description+body |
-
-**Example:**
-```yaml
----
-name: walter-worker-dev-advocate
-description: Use when you need adversarial review of specs or design docs
-license: MIT
-compatibility: opencode, claude-code
-trigger: review spec, 杠精, devil advocate, adversarial review
----
-```
-
-### 2.2 META.yaml Schema (Import Only)
-
-Required for every imported skill in `import-skills/`:
-
-```yaml
-source: <URL or repo>                     # Required
-upstream_commit: <commit hash>            # Required
-license: <SPDX identifier>               # Required
-imported_at: <ISO 8601 timestamp>         # Required
-imported_by: <author/github handle>       # Required
-note: <free text>                         # Optional
-```
-
-### 2.3 Skill Workflow Interfaces
-
-#### 2.3.1 `skill-create` (Self-Bootstrapping Process)
-
-**Entry**: No target exists  
-**Phases**:
-| Phase | Action | Output |
-|-------|--------|--------|
-| 0 | Multi-source search (GitHub ≥10 repo results, web search) | Decision: import / absorb inspiration / build from scratch |
-| 1 | Interview (user role simulation) | Requirements |
-| 2 | Build SKILL.md following 5-field frontmatter + CONVENTIONS.md body | Draft SKILL.md (≤150 lines) |
-| 3 | Precision & Examples with legal-clause bounds + 2-3 example spectrum | Refined SKILL.md |
-| 4 | Quality gates validation + commit + publish | Final SKILL.md |
-
-**Quality Gates (MUST — block commit)**:
-- `description ≤ 500 characters`
-- `Body < 150 lines` (hardened from 500)
-- `No deploy/ concept` (prevent invalid structures)
-- `Quality Gates section present with MUST/NICE checkboxes`
-- `Anti-Patterns section present`
-- `Philosophy-driven overview`
-
-**Quality Gates (NICE — warn only)**:
-- `description ≤ 500 chars`
-- `Anti-Patterns section present`
-- `Quality Gates section present`
-- `Philosophy-driven overview`
-- `Body < 150 lines`
-
-#### 2.3.2 `skill-edit` (Modification Workflow)
-
-**Entry**: Target exists and change < 80% rewrite  
-**Steps**:
-1. **Check existence**: If not exists → redirect to `skill-create`
-2. **Fetch source**: Use `webfetch` (preferred) or `curl`
-3. **Assess scope**: If ≥80% rewrite → redirect to `skill-create`
-4. **Present diff summary** → get user approval
-5. **Make targeted edits** (Edit tool only, never Write entire file, never create new file)
-6. **Run quality gates** (MUST gates block commit)
-7. **Publish** with conventional commit message
-
-#### 2.3.3 `skill-import` (Third-Party Conversion)
-
-**Entry**: External source URL/repo  
-**Steps**:
-1. **Fetch source** SKILL.md using webfetch/curl
-2. **Auto-convert frontmatter**:
-   - `name` → kebab-case
-   - `description` → begins with "Use when..."
-   - `license` → MIT (default)
-   - `compatibility` → "opencode, claude-code" (default)
-   - `triggers` → inferred from description and body
-3. **Auto-adapt body sections**:
-   - Philosophy → overview
-   - Anti-Pattern → Anti-Patterns
-   - Workflow → Process
-   - Checklist → Quality Gates
-   - Remove: Changelog, Convention Notes
-4. **Write META.yaml** with source, upstream_commit, license, imported_at, imported_by
-5. **Place in** `import-skills/<name>/SKILL.md`
-6. **Validate quality gates** → commit
-
-**Ambiguity Triggers**: Ask user one question at a time only when:
-- No license specified
-- Triggers are unclear
-- Unknown body section encountered
-
-#### 2.3.4 `devil-advocate` (Adversarial Review)
-
-**Architecture**: Main agent orchestration with 3 stateless subagents per round  
-**Process**:
-1. Con agent → presents arguments against
-2. Pro agent → defends position
-3. Judge agent → summarizes and identifies unresolved points
-4. **Limit**: Max 5 rounds; unresolved points resolved by 3-agent majority vote
-
-**Output**: `{project-path}/docs/devil-advocate/YYYY-MM-DD-<topic>/`
-- `discussion.md` — full debate transcript
-- `report.md` — human-readable summary
-
-**Triggers**: `review spec`, `杠精`, `devil advocate`, `adversarial review`
-
-#### 2.3.5 `work-review` (Acceptance Gatekeeper)
-
-**Architecture**: Sequential 2-agent (Collector → Reviewer), no auto-retry  
-**Agent 1 (Collector)**:
-- Writes test plan (scenarios, types, steps)
-- **Does NOT** write executable test code
-
-**Agent 2 (Reviewer)**:
-- Executes test plan
-- Runs existing UT/FT
-- Writes Playwright tests for E2E
-- Uses curl/httpie for manual tests
-- Validates each acceptance criterion
-
-**Output**: `{project-path}/docs/work-review/YYYY-MM-DD-<topic>/`
-- `acceptance.md` — test plan
-- `report.md` — execution results
-
-**Triggers**: `work review`, `acceptance`, `sign off`, `verify work`
-
----
-
-## Data Models / Schemas
-
-### 3.1 Skill Definition (SKILL.md)
-
-**Structure**:
-```yaml
----
-name: <string>                        # 5-field frontmatter
-description: <string>                 # Must start "Use when..."
-license: <string>                     # Default: MIT
-compatibility: <string>               # Default: "opencode, claude-code"
-trigger: <string>                     # Comma-separated
----
-
-# Overview
-<philosophy-driven description>        # Mapped from Philosophy
-
-## Process
-<workflow description>                 # Mapped from Workflow
-
-## Anti-Patterns
-- <list of common mistakes>           # Required section
-
-## Quality Gates
-### MUST (block)
-- [ ] <gate description>
-### NICE (warn)
-- [ ] <gate description>
-```
-
-**Constraints**:
-- Body (excluding frontmatter): ≤150 lines (target; soft limit)
-- File must end with newline
-
-### 3.2 Import Metadata (META.yaml)
-
-```yaml
-source: <url>
-upstream_commit: <
-
-## Skill Consolidation (2026-08-02)
-
-# Skill Consolidation Spec
-
-> **Status:** design approved, pending implementation
-> **Date:** 2026-08-02
-
-## Goal
-
-Reduce walter-worker-skills from 38 to 13 by merging skills that are near-duplicates,
-complementary, or naturally grouped. Each merged skill uses conversation-driven
-branching (Option A pattern): ask clarifying questions upfront, then route to the
-right logic path.
-
-## Principles
-
-1. **Merge logic, don't just stack** — genuinely fuse the workflows; when they
-   differ, branch on parameters/conditions.
-2. **Ask first** — every merged skill starts by asking what the user wants,
-   presents options, then branches.
-3. **Severity gate for reviews** — `doc-review` uses a 5-point severity scale;
-   only level 3+ issues are discussed. Level 1-2 issues are skipped to avoid
-   bikeshedding and over-engineering.
-4. **Simple subcommands for CRUD sets** — `/initiative`, `/project`, `/skill`,
-   `/dashboard` accept subcommands directly (like git).
-
-## Merge Map
-
-### Category 3 — Natural CRUD Sets (subcommand-driven)
-
-| # | Merged Name | Subcommands | Absorbed | Reduction |
-|---|-------------|------------|----------|-----------|
-| 1 | **`/initiative`** | `create`, `edit`, `activate`, `deactivate`, `list`, `show`, `delete` | initiative-create, initiative-edit, initiative-activate, initiative-deactivate, initiative-list, initiative-show, initiative-remove (7) | -6 |
-| 2 | **`/dashboard`** | `start [--daemon]`, `import [--files]`, `stop` | analytics-create-db, analytics-daemon, analytics-dashboard, analytics-import, analytics-once (5) | -4 |
-| 3 | **`/project`** | `add`, `edit`, `remove`, `list`, `show`, `sync` | project-add, project-edit, project-remove, project-list, project-show, project-sync (6) | -5 |
-| 4 | **`/skill`** | `create`, `edit`, `import`, `list` | skill-create, skill-edit, skill-import, skill-list (4) | -3 |
-
-### Category 1 — Near-Duplicates (conversation-branch)
-
-| # | Merged Name | Branches | Absorbed | Reduction |
-|---|-------------|----------|----------|-----------|
-| 5 | **`/doc-review`** | `design review` (adversarial stress-test for specs/designs) / `work completion review` (acceptance check against PRD/design) | devil-advocate, contrarian-review, work-review (3) | -2 |
-| 6 | **`/bug`** | `hunt` (scientific debug: hypothesis→test→fix) / `report` (file GitHub issue) / `heal` (record correction → analyze patterns → generate prevention rules) | bug-hunt, bug-report, self-analyze, self-heal (4) | -3 |
-
-### Category 2 — Complementary (auto-detect + branch)
-
-| # | Merged Name | Branches | Absorbed | Reduction |
-|---|-------------|----------|----------|-----------|
-| 7 | **`/doc-organize`** | `organize` (decide placement/naming/maintain INDEX.md) / `merge` (resolve upstream sync conflicts with protected blocks) | doc-merge, doc-organize (2) | -1 |
-| 8 | **`/knowledge`** | `obsidian vault` (extract memory cards from sessions → Obsidian) / `sqlite analytics` (LLM analysis → session_summaries + knowledge cards → analytics.db) | session-memory, knowledge-skill (2) | -1 |
-| 9 | **`/auto-tdd`** | `basic` (red-green-refactor from imported tdd) / `auto` (multi-agent continuous TDD loop with arbiter + quality judge) | auto-tdd, tdd (import) (2) | -1 |
-| 10 | **`/research`** | `discover unknowns` (interview-style, surface blind spots before coding) / `design spec` (brainstorming → design → spec → transition to plan) | find-my-unknown, superpowers:brainstorming (2) | -1 |
-
-### Independent — No Merge
-
-| Skill | Reason |
-|-------|--------|
-| `english-grammar-fix` | Pure utility, no overlap with anything |
-| `multi-model-team` | Unique multi-model architecture, distinct workflow |
-| `status` | Simple CLI passthrough, just runs `coworker status` |
-
-## Internal Structure (Option A Pattern)
-
-Each merged SKILL.md follows this structure (illustrative — not the actual content):
-
-```markdown
----
-name: example-skill
-description: Use when the user wants to ... (describe trigger, not workflow)
----
-...
-
-## Dashboard Merge Detail
-
-5 → 1: `/dashboard [start|import|stop]`
-
-| Subcommand | Behavior |
-|------------|----------|
-| `start` (default) | Launch web dashboard on localhost:8080. DB auto-created if missing. `--daemon` flag enables background auto-import |
-| `import` | One-shot scan and import. `--files <paths>` for specific files |
-| `stop` | Stop the daemon if running |
-
-`analytics-create-db` is removed — DB creation happens automatically on first use.
-`analytics-once` and `analytics-import` are merged — `import` without `--files` does a full scan.
-
-## Files Changed
-
-| File | Change |
-|------|--------|
-| `walter-worker-skills/initiative/SKILL.md` | New merged skill (replaces 7) |
-| `walter-worker-skills/dashboard/SKILL.md` | New merged skill (replaces 5) |
-| `walter-worker-skills/project/SKILL.md` | New merged skill (replaces 6) |
-| `walter-worker-skills/skill/SKILL.md` | New merged skill (replaces 4) |
-| `walter-worker-skills/doc-review/SKILL.md` | New merged skill (replaces 3) |
-| `walter-worker-skills/doc-organize/SKILL.md` | Merged skill (replaces 2) |
-| `walter-worker-skills/bug/SKILL.md` | New merged skill (replaces 4) |
-| `walter-worker-skills/knowledge/SKILL.md` | Merged skill (replaces 2) |
-| `walter-worker-skills/auto-tdd/SKILL.md` | Merged skill (replaces 2) |
-| `walter-worker-skills/research/SKILL.md` | New merged skill (replaces 2) |
-
-Old skill directories to delete: 35 total (38 - 3 independents kept + import-skills/tdd).
-
-## Out of Scope (personal-skills)
-
-`personal-skills/` consolidation is deferred to a separate round. The two YouTube skills
-(`youtube-research-pipeline` + `youtube-summarize` → `/youtube`) are noted but not
-touched in this round.
-
-## Design — Project
-
-好的，根据您提供的完整开发历史记录，我为您整理并撰写了《skill-factory Design》技术设计文档。
-
----
-
-# skill-factory Design
-
-## 高层次架构 (High-level Architecture)
-
-`skill-factory` 是一个**元技能工厂 (Metaskill Factory)**，旨在系统化地创建、导入、编辑和管理 AI Coworker 技能。其架构核心是一个**自举 (Self-Bootstrapping)** 系统：核心技能 `skill-create` 既是工厂的工具也是工厂的产品，确保了全系统质量标准的一致性。
-
-### 1.1 物理目录结构
-
-项目采用三层平级目录结构，严格区分技能来源和可见性，避免语义混叠：
-
-```
-<project-root>/
-├── walter-worker-skills/    # 工厂原生、官方维护的技能。文件名匹配的 SKILL.md 前导元数据 (name) 带 `walter-worker-` 前缀。
-├── import-skills/         # 从第三方导入的技能。保留原名，不添加前缀。强制要求 META.yaml 文件以记录归因信息。
-└── personal-skills/       # 用户个人私有的技能。同样带 `walter-worker-` 前缀。该目录被 .gitignore 忽略，不纳入版本控制。
-```
-
-此结构基于用户明确的 “三个独立目录” 要求，解决了原仓库结构混乱的问题。
-
-### 1.2 自举系统 (Bootstrapping System)
-
-系统通过 `skill-create` 作为入口，遵循标准化的 5 阶段流程 (Phase 0 -> 1 -> 2 -> 3 -> 4) 创建任何新技能。当 `skill-edit` 检测到目标技能不存在或修改量达到 80% 时，系统会重定向回 `skill-create`，从而保证所有技能的构建源头一致。
-
-### 1.3 安装与市场策略
-
-- **Claude Code**: 使用原生 `extraKnownMarketplaces` 机制进行安装，通常以 Git 仓库形式提供。
-- **OpenCode**: 采用 Git plugin 结合项目级别符号链接 (symlink) 的方式，以支持其非原生的 Marketplace 环境。
-- **Personal Skills**: 仅通过符号链接激活，且位于 `.gitignore` 保护的目录内，保证隐私性。
-
-## 使用的设计模式 (Design Patterns Used)
-
-项目从开发过程中提炼并固化了一套模式语言：
-
-1.  **多智能体编排 (Multi-Agent Orchestration)**:
-    - **对抗性审查 (Devil’s Advocate / Contrarian Review)**: 使用多个有状态的 Agent (如 “反对者 Con”、“支持者 Pro”、“评判者 Judge”) 进行辩论。通过 “多数投票” 机制终结无限循环。
-    - **流水线审查 (Work Review)**: 采用 “收集者 (Collector) -> 审查者 (Reviewer)” 的顺序无状态 Agent 模式，实现关注点分离和清晰的执行链路。
-2.  **模拟交互式访谈 (Simulated Interactive Interview)**:
-    - 在 Phase 1 阶段，不进行真人对话，而是将用户需求预置为 “答案” 输入给系统，模拟访谈过程，从而在全自动化流程中生成标准化的技能需求规格。
-3.  **门禁系统 (Q-Gate / Quality Gates)**:
-    - 定义了 `MUST` (阻止提交) 和 `NICE` (仅警告) 两级质量门禁。这是将 “不可妥协的质量标准” 代码化并强制执行的核心模式。
-4.  **元数据驱动导入 (Metadata-Driven Import)**:
-    - 强制为每个 `import-skills` 下的技能创建 `META.yaml` 文件，记录 `source`、`upstream_commit`、`license` 等字段。这是实现知识溯源和开源合规性的关键模式。
-5.  **标准化文件模板 (Standardized Frontmatter & Body)**:
-    - 所有技能使用统一的 5 字段前导元数据 (opencode 格式) 和固定的 Body 结构 (`Overview`, `Workflow`, `Anti-Patterns`, `Quality Gates`)。导入工具会自动执行从其他格式到本模板的映射。
-
-## 技术选择与理由 (Technology Choices and Rationale)
-
-| 技术/工具 / 决策 | 理由 |
-| :--- | :--- |
-| **Git** | 所有设计决策落地的唯一版本控制工具。所有代码、文档变更均可追溯。 |
-| **opencode & Claude Code** | 作为 AI 编程工具的运行时环境。项目决策明确针对这两种工具的安装机制（Marketplace vs Symlink）进行了区分处理。 |
-| **Playwright, curl/httpie** | 作为 `skill-review` 中的自动化测试执行器。Playwright 用于 E2E (浏览器自动化测试)，curl/httpie 用于手动或 API 测试。 |
-| **SKILL.md + META.yaml** | `SKILL.md` 是技能的定义和执行文件，由 AI Agent 解析和执行。`META.yaml` 是结构化的、可由 CI 验证的元数据文件，专门用于处理第三方技能导入后的合规性问题。 |
-| **Whisper (本地 GPU)** | 音频转文字 (`transcribe-audio`) 时采用，强调本地化处理与数据安全。 |
-| **Webfetch (首选) / curl (备选)** | 技能 `skill-import` 中用于获取远程 `SKILL.md` 内容的统一入口，`webfetch` 能更好地融入 AI 工作流，`curl` 作为备选以防不兼容。 |
-
-## 数据流与服务拓扑 (Data Flow and Service Topology)
-
-### 4.1 技能创建流程 (Skill Creation Flow)
-
-```mermaid
-graph TD
-    User[User Request] --> Phase0[Phase 0: Research]
-    Phase0 --> |GitHub Search, Web Search| SearchResults[External Inspiration]
-    Phase0 --> Decision{Decision Branch}
-    Decision --> |Import| ImportProcess[Run skill-import]
-    Decision --> |Get Inspired| Phase1
-    Decision --> |Build| Phase1
-
-    subgraph Core Pipeline
-        Phase1[Phase 1: Interview] --> |Simulated| Requirements[Structured Requirements]
-        Requirements --> Phase2[Phase 2: Build]
-        Phase2 --> |Creates| SKILL_md[SKILL.md]
-        SKILL_md --> Phase3[Phase 3: Precision & Examples]
-        Phase3 --> Phase4[Phase 4: Commit]
-        Phase4 --> |Quality Gates| Pass{Pass?}
-        Pass -- Yes --> FinalCommit[Commit & Publish]
-        Pass -- No --> Reprocess[Further Refinement]
-        Reprocess --> Phase2
-    end
-
-    FinalCommit --> SkillRepo[Target Skill Directory]
-```
-
-### 4.2 服务拓扑 (Service Topology)
-
-- **入口**: 通过 `opencode` 或 `Claude Code` 的 CLI 配置触发对应的 skill。
-- **调度器**: 技能的 `Process` / `Workflow` 部分定义了 Agent 编排逻辑。
-- **技能工厂 (Core Meta-Skills)**:
-  -   **`skill-create`**: 控制器，驱动 Phase Pipeline。
-  -   **`skill-edit`**: 重定向器，判断是编辑还是重导向至 `skill-create`。
-  -   **`skill-import`**: 转换器 (Adapter)，负责获取外部内容并映射为内部标准格式。
-- **执行技能 (Application Skills)**:
-  -   **`devil-advocate`**: 多 Agent 辩论系统，输出 `discussion.md` 和 `report.md`。
-  -   **`work-review`**: 双 Agent 验证系统，输出 `acceptance.md` 和 `report.md`。
-  -   **其他技能**: 处理特定领域问题（如 `youtube-summarize`, `luma-event-scout` 等）。
-
-### 4.3 数据转换：导入管线 (Data Flow: Import Pipeline)
-
-```
-External SKILL.md
-      ↓ (step 2: webfetch / curl)
-Mapper (skill-import)
-      ↓ (Frontmatter Conversion)
-      1. name → kebab-case
-      2. description → starts with "Use when..."
-      3. defaults: license=MIT, compatibility='opencode, claude-code'
-      ↓ (Body Section Mapping)
-      Philosophy → overview
-      Anti-Pattern → Anti-Patterns
-      Workflow → Process
-      Checklist → Quality Gates
-      ↓ (Remove: Changelog, Convention Notes)
-      ↓ (Metadata Injection)
-Internal SKILL.md + META.yaml (source, upstream_commit, etc.)
-      ↓ (Output)
-import-skills/<topic>/ directory
-```
-
-## 关键权衡与选型原因 (Key Trade-offs and Why Specific Approaches Were Chosen)
-
-| 权衡点 | 选择 | 理由 |
-| :--- | :--- | :--- |
-| **线数限制 vs 内容完整性** | 在某些情况下，优先保证内容完整性，软限制 150 行。`skill-import` 预期为 186 行。 | CONVENTIONS.md 的线数限制是 “NICE” 级门禁。对于导入或特定复杂技能，强制删除必要信息会降低技能质量。 |
-| **实时真人访谈 vs 模拟访谈 vs 跳过** | 多数场景下选择 “模拟访谈 (Simulated Interview)” 或 “跳过 (Skip)”。 | 实时真人访谈会严重拖慢自动化流程。在需求由用户明确提出的情况下，跳过最为高效。模拟访谈则保证了流程的统一性。 |
-| **扁平 vs 嵌套 SKILL.md 结构** | 倾向于扁平化结构 (`skills/<name>/SKILL.md`)。 | 测试表明两者均兼容。扁平化结构在路径上更简单，减少了目录深度和潜在混乱。 |
-| **目录重命名 vs 前缀命名** | 保留原文件夹名，仅在前导元数据中添加 `walter-worker-` 前缀。 | 这是用户为避免大规模 git 文件重命名操作而做出的直接指示，仅修改了元数据层的显示逻辑。 |
-| **单次询问 vs 批量解决歧义** | 在 `skill-import` 中，对于歧义（如无许可协议、不明触发器）采用 “一次只问一个问题” 的策略。 | 这是用户明确要求，旨在最小化交互中断次数，同时确保关键决策点的准确性。 |
-
-## Design — devil-advocate
-
-# walter-worker-devil-advocate Design
-
-Date: 2026-06-11
-
-## Goal
-
-Create a skill that stress-tests specs, design docs, and proposals through structured adversarial debate. Three AI agents (con, pro, judge) engage in multi-round debate, with a majority-vote fallback when consensus cannot be reached.
-
-## Use Case
-
-Primary: review spec/design docs to discover hidden assumptions, missing edge cases, and risks before implementation.
-
-Trigger: user provides a spec, design doc, or proposal file. Pro stance defaults to "this document is reasonable" — no manual stance specification needed.
-
-## Output
-
-Terminal: round-by-round summary + final conclusion + key risk highlights.
-
-Files:
-```
-{project-path}/docs/devil-advocate/YYYY-MM-DD-<topic>/
-├── discussion.md    # Full debate record: per-round arguments, judge rulings, unresolved items
-└── report.md        # Final summary: consensus items, key risks, actionable findings (human-readable)
-```
-
-## Architecture
-
-Main-agent orchestrated pattern (follows skill-factory bootstrap Agent-A/B/C model). The driving agent maintains round state, unresolved issues, and termination conditions.
-
-```
-User provides spec/doc
-  │
-  ├── Phase 1: Prepare
-  │     - Read document
-  │     - Create output directory
-  │     - Initialize discussion.md with metadata
-  │
-  ├── Phase 2: Debate (max 5 rounds)
-  │     ┌── Per-round:
-  │     ├── Con agent (Task subagent)
-  │     │     Input: original doc + previous round unresolved items
-  │     │     Output: structured arguments against the doc
-  │     ├── Pro agent (Task subagent)
-  │     │     Input: original doc + con arguments
-  │     │     Output: counter-arguments + defense of the doc
-  │     ├── Judge agent (Task subagent)
-  │     │     Input: both sides' arguments
-  │     │     Output: consensus items + rulings + unresolved items
-  │     └── Unresolved > 0 and round < 5 → next round
-  │
-  ├── Phase 3: Vote (only if unresolved after 5 rounds)
-  │     - 3 agents vote per unresolved item
-  │     - Majority decides; tie → marked "unresolved"
-  │
-  └── Phase 4: Output
-        - Append final vote results to discussion.md
-        - Generate report.md (summary for humans)
-        - Print key findings to terminal
-```
-
-### Con Agent
-
-Stance: attacks the document. Challenges assumptions, completeness, feasibility, risks, and simpler alternatives.
-
-Analysis dimensions:
-
-| Dimension | Check |
-|-----------|-------|
-| Assumptions | What implicit assumptions does the doc make? Are they reliable? |
-| Completeness | Missing scenarios, edge cases, error handling, failure modes? |
-| Feasibility | Is the technical approach viable? Are dependencies stable? |
-| Risks | Security, performance, maintainability concerns? |
-| Alternatives | Are simpler solutions ignored? (YAGNI attack) |
-
-Each argument must include:
-- **Evidence**: quote doc line numbers, external sources, similar case studies
-- **Impact**: severity rating (high/medium/low)
-
-### Pro Agent
-
-Stance: defends the document. Reads con's arguments, accepts valid criticism, refutes flawed arguments, supplements with supporting evidence.
-
-Each response must include:
-- **Accept/Refute**: clear stance per con argument
-- **Counter-evidence**: new evidence gathered from files, web, or docs
-
-### Judge Agent
-
-Stance: neutral evaluator. Assesses argument quality, identifies consensus, rules on disputes.
-
-Ruling criteria:
-
-| Ruling | Condition |
-|--------|-----------|
-| Con wins | Argument has solid evidence, pro cannot effectively refute |
-| Pro wins | Pro provides stronger counter-evidence |
-| Deferred | Both sides' evidence is comparable, needs next round |
-
-Output: structured ruling (consensus list + ruling list + unresolved list).
-
-### Voting Phase (Phase 3)
-
-Triggered only when 5 rounds complete with unresolved items.
-
-1. Driving agent dispatches one Task subagent per unresolved item
-2. Each subagent votes: Con / Pro / Abstain
-3. Majority decides the ruling direction
-4. Tie → marked "unresolved" in report
-5. Results appended to discussion.md and report.md
-
-## Skill Structure
-
-File: `walter-worker-skills/devil-advocate/SKILL.md`
-
-Frontmatter:
-```yaml
----
-name: walter-worker-devil-advocate
-description: |
-  Use when reviewing a spec, design doc, or proposal that needs
-  adversarial stress-testing. Use when you want to find hidden
-  assumptions, missing edge cases, or risks before implementation.
-license: MIT
-compatibility: opencode
-metadata:
-  triggers:
-    - review spec
-    - review design
-    - devil advocate
-    - stress test
-    - adversarial review
-    - 杠精
-  when_to_use: |
-    When a spec, design doc, or proposal needs rigorous adversarial
-    review before implementation. When hidden assumptions, risks,
-    or missing edge cases need to be discovered.
-  when_not_to_use: |
-    For simple changes that don't warrant structured debate. For
-    reviews where all stakeholders are already aligned. For code
-    reviews (use walter-worker-issue-report instead).
----
-```
-
-Body sections:
-- Overview + When to Use / When NOT to Use
-- Process: Phase 1 (Prepare), Phase 2 (Debate rounds), Phase 3 (Vote), Phase 4 (Output)
-- Agent prompts: Con dimensions, Pro response format, Judge ruling criteria
-- Quality Gates
-- Anti-Patterns
-
-## Quality Gates
-
-### MUST
-- [ ] Frontmatter 5 fields complete
-- [ ] name matches folder name (walter-worker-devil-advocate)
-- [ ] description starts with "Use when..."
-- [ ] No workflow summary in description
-- [ ] No references to non-existent skills or directories
-- [ ] No concrete-context leaks
-- [ ] No TBD/TODO placeholders
-- [ ] Phase 2 round limit explicit (max 5)
-- [ ] All 3 agent roles defined (con, pro, judge)
-- [ ] Output path convention specified ({project-path}/docs/devil-advocate/)
-
-### NICE
-- [ ] Body < 150 lines
-- [ ] Anti-Patterns section present
-- [ ] Con analysis dimensions documented as a table
-- [ ] Judge ruling criteria documented as a table
-- [ ] Sources section present
-
-## Sources
-
-- User requirement: 3-agent debate with con/pro/judge roles, max 5 rounds, majority-vote fallback
-- skill-factory/CONVENTIONS.md: project-wide skill conventions
-- skill-factory bootstrap design: Agent-A/B/C multi-subagent pattern
-- User-confirmed: auto-review mode, both terminal + file output, primary use case is spec/design review
-
-## Design — work-review
-
-# walter-worker-work-review Design
-
-Date: 2026-06-12
-
-## Goal
-
-A gatekeeper skill that reviews completed work against synthesized acceptance criteria.
-Agent 1 collects docs and writes a test plan (no code). Agent 2 executes the test plan
-(writing code if needed, running existing tests, running Playwright) and either signs off
-or produces a rejection report for external workers to fix.
-
-## Architecture
-
-```
-User provides: scope/design/PRD/plan paths + base branch
-  │
-  ├── Phase 1: Agent 1 (Collector) — Task subagent
-  │     1. Read all docs
-  │     2. Search GitHub issues (repo, keyword-filtered)
-  │     3. Read git log (commits after base branch)
-  │     4. Read test directory structure
-  │     5. Synthesize → acceptance.md:
-  │        - Acceptance Criteria (MUST/SHOULD/NICE) with source tracing
-  │        - Test Plan (E2E/UT/FT/Manual, steps/assertions, no code)
-  │        - Regression Guard (existing features that must not break)
-  │
-  └── Phase 2: Agent 2 (Reviewer) — Task subagent
-        1. Read acceptance.md and original docs
-        2. Execute Test Plan:
-           - Existing tests (UT/FT): run dev's test suite
-           - E2E: write Playwright scripts, start dev server, run
-           - No tests: curl/httpie/script verification
-        3. Check: git diff coverage, file changes, regression
-        4. Outcome:
-           - FAIL/MISSING/BREAK → write report.md (rejection)
-           - ALL PASS → write report.md (signed), mark acceptance.md [SIGNED]
-```
-
-## Acceptance Criteria Synthesis
-
-Agent 1 derives criteria from each source:
-
-| Source | Derivation |
-|--------|-----------|
-| PRD | Functional requirements → MUST criteria |
-| Design doc | Technical constraints, architecture → MUST/SHOULD criteria |
-| Plan | Implementation steps → SHOULD criteria |
-| GitHub issues | Related bugs/features → regression guard criteria |
-| Git history | Recent changes in affected areas → regression guard |
-| Test directory | Existing test coverage → baseline for test plan |
-
-Each criterion includes: ID, description, source (doc + line), priority (MUST/SHOULD/NICE).
-
-## Test Plan Structure
-
-Agent 1 writes test scenarios without implementation code:
-
-```markdown
-## Test Plan
-
-| # | Scenario | Type | Source | Steps / Expected Behavior |
-|---|----------|------|--------|---------------------------|
-| 1 | User login flow | E2E | PRD L5 | Open /login, enter credentials, verify redirect to /dashboard |
-| 2 | API /users returns 200 | UT | Design L30 | Run `npm test -- users` |
-| 3 | Empty form submission | FT | Plan L12 | POST /submit with empty body, expect 400 |
-```
-
-Types: E2E (Playwright), UT (unit test), FT (functional/integration test), Manual.
-
-## Agent 2 Execution Logic
-
-For each test scenario in the plan:
-
-1. **UT/FT — existing tests**: Run the project's test command. Record pass/fail.
-2. **E2E — no existing automation**: Write a Playwright script based on Steps/Expected Behavior, start dev server, execute, record pass/fail with screenshots on failure.
-3. **No test coverage**: Use curl/httpie for API scenarios, or write minimal scripts. Record pass/fail.
-4. **Manual scenarios**: Walk through steps by reading code paths, verify implementation exists.
-
-Additionally:
-- Inspect `git diff` for coverage of each acceptance criterion
-- Check file change list for unexpected modifications
-- Verify regression guard items by running relevant existing tests
-
-## Output
-
-Path: `{project-path}/docs/work-review/YYYY-MM-DD-<topic>/`
-
-Files:
-- `acceptance.md` — Agent 1 output: criteria + test plan + regression guard
-- `report.md` — Agent 2 output: review conclusion
-
-### Rejection report
-
-```markdown
-# Work Review: <topic>
-## Status: REJECTED
-## Failed
-| # | Criteria | Status | Reason |
-|---|----------|--------|--------|
-| 3 | Login redirect | MISSING | No implementation found for redirect after login |
-## Action Required
-- Fix #3 in auth module, re-run work-review
-```
-
-### Acceptance report
-
-```markdown
-# Work Review: <topic>
-## Status: ACCEPTED
-## Signed
-| # | Criteria | Status | Evidence |
-|---|----------|--------|----------|
-| 1 | Login flow | SIGNED | src/auth.ts:42, Playwright test passed |
-```
-
-Acceptance.md is appended with `[SIGNED]` next to each passed criterion.
-
-## Skill Structure
-
-File: `walter-worker-skills/work-review/SKILL.md`
-
-Frontmatter:
-```yaml
----
-name: walter-worker-work-review
-description: |
-  Use when completed work needs acceptance review against scope,
-  design, and PRD. Use when a feature branch is ready for sign-off
-  and needs verification that all acceptance criteria are met with
-  no regressions.
-license: MIT
-compatibility: opencode
-metadata:
-  triggers:
-    - work review
-    - acceptance review
-    - sign off
-    - verify work
-    - check work
-  when_to_use: |
-    When a feature branch is complete and needs formal acceptance
-    review. When all acceptance criteria must be verified against
-    implementation before sign-off.
-  when_not_to_use: |
-    For pre-implementation design review (use devil-advocate).
-    For code-level review of PRs. For work without defined
-    scope/design/PRD documents.
----
-```
-
-## Quality Gates
-
-### MUST
-- [ ] Frontmatter 5 fields complete, name matches folder
-- [ ] Agent 1 collects all specified document types
-- [ ] Agent 1 produces acceptance.md with all 3 sections (criteria, test plan, regression guard)
-- [ ] Test plan has no implementation code (scenarios only)
-- [ ] Agent 2 executes test plan (existing + Playwright + scripts)
-- [ ] Agent 2 checks git diff + file changes + regression
-- [ ] report.md always generated (ACCEPTED or REJECTED)
-- [ ] ACCEPTED report has SIGNED per criterion with evidence
-- [ ] No TBD/TODO, no concrete-context leaks, no prohibited sections
-
-### NICE
-- [ ] Body < 150 lines
-- [ ] Playwright scripts include screenshot on failure
-- [ ] Each criterion cites source doc line number
-- [ ] Regression guard items traced to git history or issues
-
-## Known Drift
-
-The document below was accurate when written and is kept as the record. These
-parts no longer match the repository, detected by reading the code against it on
-2026-09-25. Nothing here has been rewritten — decide each one before changing it.
-
-| Stated in this document | Current state | Evidence |
-|---|---|---|
-| Three skill directories: `walter-worker-skills/`, `import-skills/`, `personal-skills/` | Two: `skills/` and `personal-skills/` | commit `93d4a4a`, `8d451059` |
-| `walter-worker-` prefix on native skill names | Prefix removed | commit `bc4d6cc0` |
-| Five-field frontmatter with a `trigger` string | `name`, `description`, `license`, `compatibility`, `metadata` map | `CONVENTIONS.md` |
-| `skill-create`, `skill-edit`, `skill-import` as separate skills | Merged into one `skill` skill | commit `6086424` |
-| `devil-advocate`, `work-review`, `contrarian-review` skills | Removed or merged into `doc-review` | commit `6086424` |
-| Outputs under `docs/devil-advocate/`, `docs/work-review/` | Documents live under `docs/features/` | `doc-organize` standard |
-| `self-heal`, `self-analyze`, `tmux-setup` skills | No longer present | `coworker skill list` |
+harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenCode。其他术语（SDD、ARD 等）见 [SDD 设计的术语表](../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
 ## Problem Statement
 
-见分篇 [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md) 的 `## 为什么要有 skill-factory` 一节。
+好用的做法散落在各个项目和对话里，每次都要重新解释给 AI 听。
+用户想把它们收成一份份 skill，放在一个地方：自己写的、从别人那里导入的、只给自己用的（2026-06-10，会话 ses_14b5b4b7）。
+只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复、会互相引用到不存在的名字，装好的副本也会和源文件不一样。
 
 ## Solution
 
-见本篇 `## System Architecture Overview` 与 `## 高层次架构 (High-level Architecture)` 两节；与仓库不符之处见 `## Known Drift`。
+用一个 git 仓库做唯一的源头。
+创建、修改、导入都走同一个 `skill`；每次改动由脚本检查；walter-worker 的安装脚本再把它们装进三个 AI 工具。
+每个 skill 另有一份自己的规格，说明为什么要有它、定过哪些决策。
 
 ## User Stories
 
@@ -867,75 +39,179 @@ parts no longer match the repository, detected by reading the code against it on
 
 ## Implementation Decisions
 
-见本篇 `## 技术选择与理由 (Technology Choices and Rationale)` 一节；逐条决策见 [decision-history](../decision-history/skill-factory-decision-history.md)。
+| 选择 | 理由 | 决策 |
+|---|---|---|
+| 一个 skill 一个文件夹，只留一个版本 | 用户嫌多层目录复杂；改动历史已经在 git 里 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
+| 两个目录，名字不加前缀 | 一眼能看出是公开用的还是个人用的；名字和文件夹一致 | [ARD-B](../decision-history/skill-factory-decision-history.md#ard-b) |
+| 近似的 skill 合并成一个入口 | 同类 skill 太多时，人和 agent 都难选 | [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a) |
+| 出处写在 frontmatter 里，不另建元数据文件 | 出处跟着 skill 走，安装后也看得到 | [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
+| 安装交给 walter-worker | 那边已经管着三个工具的目录和安装清单 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
+| 文档规则交给 SDD | 一条规则只有一个出处 | [ARD-E](../decision-history/skill-factory-decision-history.md#ard-e) |
 
 ## Design
 
-见本篇 `## Key Interfaces / APIs`、`## Data Models / Schemas` 和 `## 数据流与服务拓扑 (Data Flow and Service Topology)` 三节，以及文首链接的三个分篇。
+**DSGN-AX 三个部分。**
+整个系统有三部分，各管一件事。
+
+| 部分 | 管什么 | 不管什么 |
+|---|---|---|
+| 源仓库 `the-super-lab` | skill 的内容、规格、检查脚本 | 安装到哪里 |
+| `walter-worker` | 把 skill 装到本机、删掉过时的副本、升级 | skill 写得对不对 |
+| Claude Code、Cursor、OpenCode | 读取已安装的 skill 并执行 | 保存修改；直接改副本会在下次安装时丢失 |
+
+```mermaid
+flowchart LR
+  A["写或改 skill<br/>（用 skill 这个 skill）"] --> B["源仓库<br/>skills/ 和 personal-skills/"]
+  B --> C["检查<br/>check_skills.py"]
+  C --> D["pull request<br/>合并进 master"]
+  D --> E["walter-worker<br/>安装脚本"]
+  E --> F["Claude Code<br/>文件夹副本"]
+  E --> G["Cursor<br/>文件夹副本"]
+  E --> H["OpenCode<br/>符号链接"]
+```
+
+**DSGN-AY 一个 skill 的一生。**
+创建、修改和导入都通过 `/skill` 完成，具体步骤见 [skill 的设计](../features/skill/design/skill-design.md)。
+写好以后，先在本机跑 `tools/check_skills.py`，再提交、开 pull request。合并进 master 以后，重跑 walter-worker 的安装脚本，三个工具才拿到新版本。
+
+移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；重跑安装脚本，让它清掉旧副本（有两个例外，见 DSGN-AB）。
+它的规格不删，把 `health` 改成 `deprecated` 或 `stale`，例如 `grill-with-docs`、`to-spec` 和 `to-tickets`。
+
+**DSGN-AZ 四道检查。**
+
+| 顺序 | 检查 | 什么时候跑 | 查什么 |
+|---|---|---|---|
+| 1 | `python3 tools/check_skills.py` | `/skill` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径 |
+| 2 | `tools/git-hooks/pre-commit` | 提交时；每个克隆要先启用一次 | 同上，只查这次改到的 skill |
+| 3 | `.github/workflows/skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 同上，查全部 skill |
+| 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
+
+前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 DSGN-X 和 DSGN-Y。
+GitHub 上的 master 分支没有开启保护，所以“检查通过才能合并”靠约定，不是强制的。
+
+**DSGN-BA 规格放在哪里。**
+本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
+写规格用的 4 个 skill（`spec-write`、`spec-review`、`spec-organize`、`spec-pipeline`）和标准文件夹 `spec-html-standard` 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
+所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后发布到 GitHub Pages。
+
+**DSGN-BB 出处和许可。**
+本仓库用 MIT 许可。导入的 skill 在 `metadata` 里写 `source_author` 和 `source_url`。
+内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 `skills/research/INTERVIEW.md`。
+README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-skills.md)写明每个 skill 的来历。
+
+### 每条需求落在哪里
+
+| 需求 | 设计条款 | 2026-12-13 做到了吗 |
+|---|---|---|
+| PRD-A 创建 | DSGN-AY、DSGN-M | 部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 `CONVENTIONS.md` 不在仓库里（QUES-A） |
+| PRD-B 修改 | DSGN-AY、DSGN-M | 部分：会先看差异；不检查目标是否存在，接近重写时也不转去创建 |
+| PRD-C 导入 | DSGN-AY、DSGN-BB | 做到 |
+| PRD-D 退役 | DSGN-AY | 部分：没有命令，靠人做三步；没有 `archived/` 文件夹 |
+| PRD-E 格式 | DSGN-I、DSGN-J | 部分：2 个 skill 缺字段，9 个缺必备章节 |
+| PRD-F 命名 | DSGN-L | 做到 |
+| PRD-G 配置和隐私 | DSGN-BC | 部分：靠人看，没有脚本查 |
+| PRD-H 可以整个搬走 | DSGN-K | 部分：有 1 处写死的本机路径 |
+| PRD-I 从纠正中学习 | DSGN-AM | 部分：疑似的纠正会自动记下来，但 `bug` 读的是另一个位置，两边没有接上 |
+| PRD-J 自动检查 | DSGN-AZ、DSGN-W、DSGN-X | 部分：不查五个字段是否齐全，也不查必备章节 |
+| PRD-K 帮助测试的 skill | DSGN-AF | 做到：`auto-tdd` |
+| PRD-L 合并要批准 | DSGN-AZ | 靠约定 |
+| PRD-M 导入内容的安全 | 没有设计 | 没做，见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
+| PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写，README 里有 2 个已不存在的 skill，漏了 5 个 |
+| PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
+| PRD-P 决策有记录 | DSGN-BA | 做到 |
+| PRD-Q 每个 skill 有规格 | DSGN-BA | 部分：`spec-publish` 的规格还没有合并进来 |
+| PRD-R 装进三个工具 | DSGN-AA | 做到；副本和源文件是否一致没有自动检查 |
+| PRD-S 归属边界 | DSGN-F | 做到 |
+| PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
+| PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
+
+还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
+
+**DSGN-BC 个人信息。**
+仓库是公开的，`personal-skills/` 也在里面，所以任何人都读得到。
+个人资料（姓名、联系方式）放在本机的 `~/.person_info.md`，现在只有 `luma-event-scout` 会读它。密钥用环境变量。
+现在没有脚本检查 skill 里有没有混进个人信息。
 
 ## Testing Decisions
 
-见 [test-plan](../test-plan/skill-factory-test-plan.md) 的 `## Testing Decisions` 一节。
+检查分三种：脚本查格式和引用（DSGN-AZ）；SDD 的 skill 有自动测试和模型评测（DSGN-Y）；其余 skill 靠人在真实任务里用。
+用例见 [test-plan](../test-plan/skill-factory-test-plan.md)。
 
 ## Out of Scope
 
-见本篇 `## Out of Scope (personal-skills)` 一节和 [PRD](../prd/skill-factory-prd.md) 的 `## Out of Scope` 一节。
+见 [PRD](../prd/skill-factory-prd.md) 的 `## Out of Scope` 一节。`personal-skills/` 里各个 skill 的合并不在本篇范围内。
 
 ## Further Notes
 
-本篇与仓库现状不符之处见 `## Known Drift`；尚未核实的事项见各分篇的 `## 未知项` 一节。
+旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。它们的做法现在在 `skills/spec-review/SKILL.md` 里，旧全文怎么找见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
+2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。
+本仓库以前叫 `skill-factory`，2026-08-02 改名 `the-super-lab`（提交 `3aa4987`），所以 feature 名和仓库名不同。
 
 ## Alternatives Considered
 
-被放弃的选项和理由见本篇 `## 关键权衡与选型原因 (Key Trade-offs and Why Specific Approaches Were Chosen)` 表。
+| 权衡 | 选了什么 | 理由 |
+|---|---|---|
+| 控制长度，还是保证内容完整 | 内容完整优先，长度只作提醒 | 为了压行数删掉必要的说明，会让 skill 变差 |
+| 扁平还是多层目录 | 扁平：`skills/<name>/SKILL.md` | 两种都能用，扁平的路径更短、更不容易乱 |
+| 导入时遇到不清楚的地方 | 一次只问一个问题 | 用户明确要求，减少打断，又保证关键处问到 |
+| 很多小 skill，还是少数合并的入口 | 合并（ARD-A） | 入口少，用户和 agent 都更容易选对 |
+| 用插件市场安装，还是用安装脚本 | 安装脚本（ARD-D） | 一套做法覆盖三个工具 |
+| 单独的导入目录，还是和自写的放一起 | 放一起（ARD-B） | 安装时不用区分；出处写在 frontmatter 里。用户原来要的是单独目录，见 QUES-G |
 
 ## Drawbacks
 
-见分篇 [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md) 的 `## 共性问题` 一节（DSGN-AN 到 DSGN-AW）。
+- 改完一个 skill 要经过合并和重装，三个工具才看得到，中间会有一段时间源文件和副本不一样。
+- 分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，2026-11 到 12 月已经发生过。
+- 检查只看格式，一个格式正确但没有用的 skill 也能通过。
+- 反复出现的其他问题见分篇的 [共性问题](skill-factory-design-skill-catalog.md#共性问题)。
 
 ## Risks and Mitigations
 
-见分篇 [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md) 的 `## 建议的修复` 表；表中的修复只是建议，尚待用户决定。
+| 风险 | 缓解 |
+|---|---|
+| 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
+| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC。`personal-skills/` 要不要公开见 QUES-B |
+| 从落后的分支安装，装回旧版本 | 只从 master 安装。升级 skill 会先比对远端，缺提交就停下来问（walter-worker `skills/walter-worker-upgrade/SKILL.md`，提交 `c2dad71`） |
+| 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
+| 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
+
+## 子问题归属
+
+| 子问题 | 归属 | 依据 |
+|---|---|---|
+| 旧文档里哪些说法不再成立 | AI 查 | 提交 `58d6a97` 的仓库内容；ARD-F 的划掉表 |
+| skill 的格式规则放在哪里 | 人决定 | QUES-A |
+| 个人 skill 要不要公开 | 人决定 | QUES-B；第 0018 条 |
+| 数量和使用量的目标要不要保留 | 人决定 | QUES-C |
+| 质量门和行数限制要不要恢复 | AI 查完人决定 | QUES-D；DSGN-V |
+| 常用的本地 skill 怎么自动收进来 | 人决定 | QUES-E；会话 71979623 |
+| SDD 以外的 skill 要不要自动测试 | 人决定 | QUES-F；DSGN-R |
+| 导入的 skill 要不要单独一个目录 | 人决定 | QUES-G；ARD-B |
 
 ## Open Questions
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
+| QUES-A | 你当时要求忽略的 `CONVENTIONS.md`，要不要放回仓库？`skill` 创建时要读它，README 也链接到它，但它 2026-08-02 起被 git 忽略，只存在于本机的主工作目录 | 建议放回，并改掉里面过时的 Cursor 安装位置。是你 2026-08-02 要求把它加进 `.gitignore` 的（会话 b682481a），没有说原因 | cicidi | no |
+| QUES-B | `personal-skills/` 要不要继续放在公开仓库里？最初的要求是不进 git（第 0018 条） | 现在 9 个都在公开仓库里。没有找到用户改主意的原话 | cicidi | no |
+| QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 先保留。出处是 UNKNOWN，多数从来没有统计过 | cicidi | no |
+| QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 现在没有程序执行。建议去掉行数限制，把能自动查的并入 `check_skills.py` | cicidi | no |
+| QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
+| QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
+| QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 现在只剩 4 个导入的 skill，靠 frontmatter 和 README 的 🔗 区分。建议保持现状，改动要同时改安装脚本 | cicidi | no |
 
-本篇尚未登记 QUES 条目；未决事项见各分篇的 `## 未知项` 一节。
+分篇和子 feature 自己的问题记在它们各自的文档里。
 
 ## Reversibility
 
-UNKNOWN：本 feature 的文档没有记录撤销或回滚的做法。
+所有 skill 和文档都在 git 里，用 `git revert` 就能撤回。
+已经装到本机的副本不会跟着变，要重跑 walter-worker 的安装脚本。脚本部署的是本仓库主工作目录当前检出的分支（平时是 master），并按安装清单删掉不再产出的 skill。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
-| Date | Change | Reference |
-| 2026-06-10 | Public open source repository; directory structure with three skill categories (walter-worker-skills, import-skills, personal-skills); naming convention with prefix | various decisions |
-| 2026-06-10 | Repository initialization with `skill-create` as bootstrap entry point | git-commit 5d9747e9 |
-| 2026-06-11 | Three-directory structure finalized + prefix naming | git-commit a2e47245 |
-| 2026-06-11 | `skill-create` Phase 0 multi-source search (GitHub ≥10 repos, web search, import-vs-inspire decision) | git-commit d30f01c0 |
-| 2026-06-11 | `skill-import` with author preservation, import/ subdirectory | git-commit 773594b9 |
-| 2026-06-11 | `skill-edit` and `skill-import` PASS quality gates | git-commit d9baa432 |
-| 2026-06-11 | `skill-create` quality gate improvements | git-commit 33e48d2e |
-| 2026-06-11 | TDD skill imported from mattpocock/skills | git-commit eed365ce |
-| 2026-06-11 | 5 migrated coworker skills added | git-commit a5dcc4e9 |
-| 2026-06-12 | `walter-worker-devil-advocate` — multi-agent adversarial review | git-commit 70ccdc4a |
-| 2026-06-12 | `walter-worker-work-review` — 2-agent gatekeeper | git-commit 01f533c9 |
-| 2026-06-18 | `walter-worker-contrarian-review` — 5-agent adversarial review | git-commit 3a54ffc6 |
-| 2026-06-23 | Multiple skill additions, removals, and renaming; simplified naming convention | git-commit 3395648c |
-| 2026-06-23 | `self-heal` and `self-analyze` skills added | git-commit dce0d79c |
-| 2026-06-23 | `self-patch` renamed to `english-grammar-fix` | git-commit 7226d537 |
-| 2026-07-01 | `tmux-status-bar` skill added | git-commit 5cc3d4bc |
-| 2026-07-02 | Frontmatter name fixes (prefix removed from 4 skills) | git-commit bc4d6cc0 |
-| 2026-07-14 | `multi-model-team` skill (GLM 5.2 + DeepSeek v4 Pro orchestration) | git-commit 56f3e001 |
-| 2026-07-17 | `doc-organize` skill (9 doc types, 6 stages, INDEX.md) | git-commit ee7c7087 |
-| 2026-07-18 | `youtube-summarize`, `pic-to-txt`, `youtube-research-pipeline` skills | multiple commits |
-| 2026-07-22 | `skill-create` Phase 3 enhancement; `create-video-workflow` v3; `transcribe-audio` | multiple commits |
-| 2026-07-23 | `luma-event-scout` skill with API scraping, speaker gate, form filling | multiple commits |
-| 版本 | 日期 | 作者 | 变更描述 |
-| 1.0 | 2026-07-24 | AI Agent | 基于全部开发决策，首次编写完整设计文档。 |
+| 2026-07-24 | 1.0: 基于全部开发决策，首次编写完整设计文档 |
 | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
