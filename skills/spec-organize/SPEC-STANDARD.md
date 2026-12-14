@@ -50,6 +50,14 @@ unresolved items with an owner. `Reversibility` covers undo/return/rollback.
 
 Each `IMPL-*` has a `**依赖：**` line and a `**挡住：**` line (or `Depends on:` / `Blocks:`), writing 无 when there is none, and a done line (`Verify:` or `完成标准`). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it). High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).
 
+The first line under the heading of a new or touched `IMPL-*` is its status: `**状态：** 未开始` / `进行中` / `已完成 <date>（<commit or PR>）`, or `Status: todo` / `in progress` / `done <date> (<commit or PR>)`. Partly done is `进行中：<what is left>`; a task given up is `不做 <date>（<ARD>）` / `dropped <date> (<ARD>)`. Replace an old `现状：` sentence that says the same (ARD-CY).
+
+## test-plan results (MUST)
+
+A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `结果` / `Result` (an expected outcome gets another heading); a case that is a section of its own has a line `结果：` / `Result:`. The value is `未跑` / `not run`, `通过 <date>` / `pass <date>`, `失败 <date>：<原因>` / `fail <date>: <reason>`, or `不适用：<原因>` / `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `未跑` / `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
+
+Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ).
+
 ## IDs (MUST)
 
 Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`. Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).

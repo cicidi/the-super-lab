@@ -16,6 +16,7 @@ from checks.figures import check_figures
 from checks.frontmatter import check_frontmatter
 from checks.ids import check_ids
 from checks.impl_tasks import check_impl_tasks
+from checks.marks import check_marks
 from checks.open_questions import check_open_questions
 from checks.paths import check_committed_path, is_supporting_file
 from checks.research import (
@@ -45,6 +46,7 @@ RUNNERS = [
     check_anchors,
     check_code_citation_base,
     check_impl_tasks,
+    check_marks,
     check_translation_banner,
     check_section_refs,
     check_counts,

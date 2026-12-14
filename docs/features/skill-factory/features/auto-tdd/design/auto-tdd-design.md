@@ -74,6 +74,8 @@ contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL
 **DSGN-J 逐次提交与自查。** 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（PRD-I、ARD-K）。
 自动模式每 30 分钟自查做没做完；一段时间没进展，就分析原因并加纠正任务（PRD-D、ARD-K）。
 
+**DSGN-K 测试计划。** feature 有 test-plan 时，每个要测的行为先有一个写明测试的 `TST-*`，最后一次跑完写结果（spec-driven-development 的 ARD-CY、ARD-CZ）。
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/auto-tdd/` 下只有 SKILL.md 一个文件。
@@ -134,3 +136,4 @@ skill-factory 整体的设计和 2026-08-02 的合并表，见 [parent design](.
 | 2026-11-24 | 初版：按 SKILL.md 写出 auto-tdd 的 design，引用 PRD-A 到 PRD-L |
 | 2026-11-24 | 按 ARD-K、ARD-L 改写 DSGN-B、G、J；QUES-A、B、G 已答；QUES-C 不动 |
 | 2026-11-24 | QUES-C 已答（ARD-M） |
+| 2026-12-13 | 加 DSGN-K：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ） |

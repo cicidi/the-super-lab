@@ -84,7 +84,8 @@ For each `## IMPL-X — <title>` or `### IMPL-X — <title>` section (until the 
   leads into another label ("报告部分还" before "依赖 IMPL-L") is not an item, and neither is a
   qualifier after an id ("IMPL-E 的报告部分" = an edge to IMPL-E).
 - **done**: a sentence about this item itself says it is finished — `这一项已完成`, `这一项已经完成`,
-  `这一项已于 … 完成`, `本项已完成` — or a line `Status: done` → no ticket; list it in the report.
+  `这一项已于 … 完成`, `本项已完成` — or its status says so: `状态：已完成`, `现状：已完成`, `Status: done`, and
+  also `不做` / `dropped` (SDD ARD-CY) → no ticket; list it in the report. The status line is not copied into a ticket.
   "IMPL-X 已完成后…" (a condition about another item) is not done.
 
 ### 5. Edges and order (DSGN-F)

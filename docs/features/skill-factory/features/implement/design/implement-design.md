@@ -68,6 +68,8 @@ README 的 skill 表用 🔗 标出它来自 mattpocock/skills。
 
 **DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领，做完关闭；停下或会话结束前用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT）。
 
+**DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/implement/` 下只有 SKILL.md 一个文件。
@@ -125,3 +127,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-11-24 | 现状里的 to-spec、to-tickets 改为 spec-ingest、spec-write、spec-ticket（wayfinder ARD-L） |
 | 2026-12-07 | 加 DSGN-J：认领和交接交给 spec-ticket（spec-driven-development 的 ARD-CT） |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-13 | 加 DSGN-K：代码和 spec 一起交付，写状态和结果标记（spec-driven-development 的 ARD-CY、ARD-CZ） |

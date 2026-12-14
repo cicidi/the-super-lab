@@ -92,6 +92,20 @@ Always vertical slicing — one test, one implementation, repeat.
 - **Commit with proof.** Every commit message includes the number of passing
   tests (and, in auto mode, the current tier).
 
+### The test-plan (both modes)
+
+The test-plan is part of the delivery (SDD ARD-CZ). When the feature has one
+under `docs/features/`:
+
+- **Plan:** each behavior you are about to test has a `TST-*` case that names its
+  test. Add the missing cases with /spec-write.
+- **After the final run:** write the result and the date into each case you ran:
+  `通过 <date>` / `pass <date>`, or `失败 <date>：<原因>` / `fail <date>: <reason>`
+  (SDD ARD-CY; the form is in `SPEC-STANDARD.md`, "test-plan results"). A case
+  passes when all its tests pass. Do not write the planned RED, and never write
+  a result for a case that was not run. Commit the results together at the end,
+  not with each green step.
+
 ---
 
 ## Branch B: Auto TDD — Multi-Agent Continuous Loop
@@ -152,6 +166,7 @@ when fixing code, also fix specs and skills that allowed the bug.
 - [ ] Code is minimal for this test
 - [ ] Never refactor while RED
 - [ ] Each green step committed (no batched commits)
+- [ ] Each tested behavior has a `TST-*` case with its result, when the feature has a test-plan
 
 ### Auto TDD MUST
 - [ ] Never stop before complete
@@ -161,3 +176,4 @@ when fixing code, also fix specs and skills that allowed the bug.
 - [ ] Agent-C rulings cite spec sections
 - [ ] Every failure becomes a tracked task
 - [ ] Agent-D runs after every test pass
+- [ ] Each tested behavior has a `TST-*` case with its result, when the feature has a test-plan
