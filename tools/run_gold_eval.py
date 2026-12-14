@@ -92,7 +92,8 @@ def build_prompt(grill: list[str] | None = None) -> str:
     extra = ""
     for name in grill or []:
         # `research/INTERVIEW` reads one method file; a bare name reads the skill's SKILL.md.
-        body = ROOT / (f"skills/{name}.md" if "/" in name else f"skills/{name}/SKILL.md")
+        rel = f"{name}.md" if "/" in name else f"{name}/SKILL.md"
+        body = next((p for p in (ROOT / "skills" / rel, ROOT / "import-skills" / rel) if p.is_file()), ROOT / "skills" / rel)
         if not body.is_file():
             sys.exit(f"--grill: {body.relative_to(ROOT)} not found")
         extra += f"\n\nADDITIONAL SKILL `{name}`:\n{body.read_text(encoding='utf-8')}"

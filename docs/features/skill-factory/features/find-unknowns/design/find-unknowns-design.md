@@ -139,7 +139,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 “没能确定”是合法的结果，这时要列出查过哪些来源。
 深入调查只出报告，不改线上的东西，也不自动提 issue（PRD-AB）；停止标准见 PRD-AC。
 它不做分流和找先例，但接受“待验证的假设”作为输入。报告按 `report` 文档类型的八节来写（spec-driven-development 下 document-standard 的 DSGN-O）。
-报告存到所属 feature 的 `report/` 目录，一件事一个文件，默认只留本地。SDD 的 IMPL-AO 做完之前，标准的检查还不认得这个目录，先存到 `raw/research/`（PRD-T）。
+报告存到所属 feature 的 `report/` 目录，一件事一个文件，默认只留本地，用户明说要提交的那一份才提交。
 写报告之前和 DSGN-K 一样，先检查目标目录是否被 git 忽略，因为报告里有线上的 ID 和日志。找不到所属 feature 时存到 `docs/state/research/` 并说明（PRD-T）。
 线上的问题不改代码、不提交，本地也不改。请求没说是线上还是开发、也看不出来时：有人在场就问这一个问题，无人在场按线上处理。快速调试只在用户或调用方要求时才提交（agent 定，ARD-W）。用户要求提 issue 时，issue 里不带线上的 ID、日志和客户数据，除非用户说要带（agent 定，ARD-W）。
 
@@ -247,3 +247,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-12 | IMPL-A 的审查后：DSGN-K 改正忽略文件的路径；DSGN-Q 补线上不改代码、issue 不带线上数据；DSGN-M 写明判断表在 `SOURCES.md` |
 | 2026-12-12 | 三次只读试跑后：DSGN-Q 补“分不清线上还是开发”和“快速调试只在被要求时提交” |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-14 | DSGN-Q：报告存到 `report/`（IMPL-H） |

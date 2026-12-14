@@ -34,7 +34,7 @@
         <h2 id="youtube-summarize--需求">youtube-summarize — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>youtube-summarize</code> 这个 skill 的需求。 实现见 <a href="../design/youtube-summarize-design.html">design</a>。 决策的来由见 <a href="../decision-history/youtube-summarize-decision-history.html">decision-history</a>。 会话按 id 前 8 位引用。ee946b73 的全文存在本机 analytics.db 的 <code>messages</code> 表； 其中几条排队发出的用户消息只留在 <code>~/.claude/history.jsonl</code>，下文注明。日期按美国太平洋时间。</p>
 <h3 id="overview">Overview</h3>
-<p>transcript 指把视频里说的话逐字写成的文字稿。 <code>youtube-summarize</code> 拿到一个 YouTube 链接后，先取得 transcript，修正识别错误，再写一份结构化总结。 需求起点是 2026-07-18 晚上的一个房产视频研究项目（会话 ee946b73，mfangdai-video 仓库）。 用户当时在调研同类频道，要求&quot;在github 上总结归纳youtube视频的skill&quot;（history.jsonl）。 agent 当晚连续 4 次提交，把它从&quot;只读网页&quot;扩成三层转写加精校（commit db0261d、cd0e658、b04f00a、d64e05c）。 兄弟 skill <a href="../../transcribe-audio/prd/transcribe-audio-prd.html">transcribe-audio</a> 的 <a class="id-ref" href="#PRD-E">PRD-E</a> 也出自这段对话。</p>
+<p>transcript 指把视频里说的话逐字写成的文字稿。 <code>youtube-summarize</code> 拿到一个 YouTube 链接后，先取得 transcript，修正识别错误，再写一份结构化总结。 需求起点是 2026-07-18 晚上的一个视频研究项目（会话 ee946b73，一个私有视频仓库）。 用户当时在调研同类频道，要求&quot;在github 上总结归纳youtube视频的skill&quot;（history.jsonl）。 agent 当晚连续 4 次提交，把它从&quot;只读网页&quot;扩成三层转写加精校（commit db0261d、cd0e658、b04f00a、d64e05c）。 兄弟 skill <a href="../../transcribe-audio/prd/transcribe-audio-prd.html">transcribe-audio</a> 的 <a class="id-ref" href="#PRD-E">PRD-E</a> 也出自这段对话。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：不用看完视频，也能知道视频讲了什么（ee946b73，2026-07-18）。 目标二：没有字幕的视频也能变成文字（同一会话）。 目标三：最后拿到的文字稿是修正过的，可以直接用（同一会话）。 成功指标：UNKNOWN。对话里没有给出准确率、速度之类的可量化指标。</p>
 <h3 id="user-stories">User Stories</h3>

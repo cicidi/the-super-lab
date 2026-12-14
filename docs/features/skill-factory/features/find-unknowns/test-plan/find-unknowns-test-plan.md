@@ -49,12 +49,12 @@ last_verified: 2026-12-12
 | TST-J | 无人值守查资料 | `LOOKUP.md` 写明先判断是探索还是定向。它有无人值守一节：全程不提问；遇到关键问题写进“阻塞”一节交回；调用方指定了位置就用它；否则写到 feature 的 `raw/research/`；找不到 feature 时写到 `docs/state/research/` 并在交回时说明；写之前检查忽略规则 | PRD-M、PRD-P、PRD-R、PRD-T |
 | TST-K | 查事实的三条规则 | `SKILL.md` 里保留三条：先查再问；只在关键处问；猜测只用来收窄下一步的搜索，不当结论 | PRD-E、PRD-R、PRD-S |
 | TST-L | 旧 skill 清理 | `skills/grilling/` 和 `skills/grill-with-docs/` 不存在；`skills/bug/SKILL.md` 里没有 Hunt 分支；`python3 tools/check_skills.py` 报 0 个问题 | PRD-V、PRD-AA |
-| TST-M | wayfinder 的接口 | `skills/wayfinder/SKILL.md` 的接口表里，interview 的默认实现是 research 的访谈方法加 domain-modeling，查资料的接口叫 lookup；正文没有对 `/grilling` 的调用；brief 类型 grilling 还在；写明调研结论要写进 brief 的解决评论 | PRD-J |
+| TST-M | wayfinder 的接口 | `import-skills/wayfinder/SKILL.md` 的接口表里，interview 的默认实现是 research 的访谈方法加 domain-modeling，查资料的接口叫 lookup；正文没有对 `/grilling` 的调用；brief 类型 grilling 还在；写明调研结论要写进 brief 的解决评论 | PRD-J |
 | TST-N | 规格检查不变差 | `python3 tools/run_spec_checks.py` 报的问题不多于改动前的 11 个，没有一个在 find-unknowns 下 | 不对应单条需求 |
 | TST-O | 已安装的副本 | 前提：改动已合并进 master，安装脚本已重跑。`diff -rq skills/research ~/.claude/skills/research` 没有输出；`~/.cursor/skills/` 和 `~/.config/opencode/skills/the-super-lab/` 下没有 `grilling` 和 `grill-with-docs`，也没有悬空的链接 | 不对应单条需求 |
 | TST-P | 实现计划交给 spec-write | `COMPARE.md` 的最后一步把实现计划交给 spec-write；整个目录里没有 writing-plans | PRD-U |
 | TST-U | 搬运没有丢内容 | 原样搬的三处（小测验、写设计文档、无人值守调研），把旧 `SKILL.md` 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（`INTERVIEW.md`、`DEBUG.md`），列一张对照表：来源文件里的每个小节、每一步、每条质量门，各在新文件的哪一处；表里不能有空格 | PRD-B |
-| TST-V | 查 bug 的报告 | `DEBUG.md` 列出报告的八个章节：Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix；写明假设表每行标已确认、已排除或未验证。写明报告存在哪里：impl-plan 的 IMPL-H 之前是所属 feature 的 `raw/research/`，之后是 `report/`，文件名带日期和简称；写之前检查忽略规则；找不到 feature 时存到 `docs/state/research/` | PRD-AB |
+| TST-V | 查 bug 的报告 | `DEBUG.md` 列出报告的八个章节：Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix；写明假设表每行标已确认、已排除或未验证。写明报告存在所属 feature 的 `report/`，文件名带日期和简称，开头有 `type: report`；写之前检查忽略规则；找不到 feature 时存到 `docs/state/research/` | PRD-AB |
 
 ### 行为场景
 
@@ -157,3 +157,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | 复审后：加夹具戊；TST-Z 改成能失败的检查；出处字段的检查移到 TST-C；门槛改成 16 个场景都必须通过 |
 | 2026-12-12 | IMPL-A 的审查后：TST-Y 改正忽略文件的路径 |
 | 2026-12-13 | 追溯表去掉 skill-factory 旧测试编号 |
+| 2026-12-14 | TST-V 按新路径改写（IMPL-H） |

@@ -34,7 +34,7 @@
         <h2 id="video-production-pip-style--画中画引用式视频制作指南">video-production-pip-style — 画中画引用式视频制作指南</h2>
 <p>本篇说明 <code>video-production-pip-style</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/video-production-pip-style/SKILL.md"><code>personal-skills/video-production-pip-style/SKILL.md</code></a>（commit 9e4fb21 加入本仓库，之后没有改动）。 目录下只有 SKILL.md 一个文件。</p>
 <h3 id="problem-statement">Problem Statement</h3>
-<p>用户在做一个房产类 YouTube 频道，看中一位博主&quot;讲话人加大量引用&quot;的视频形式，想照着做（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 但这种形式由哪些画面组成、各占多少时间、背景怎么做，用户并不清楚，还问了能不能用绿幕（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。</p>
+<p>用户在做一个 YouTube 频道，看中一位博主&quot;讲话人加大量引用&quot;的视频形式，想照着做（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 但这种形式由哪些画面组成、各占多少时间、背景怎么做，用户并不清楚，还问了能不能用绿幕（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="solution">Solution</h3>
 <p>先按用户要求每 10 秒截一帧，量化样例视频的风格（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 再把结果写成一份制作指南：设备、背景、PiP 规格、五个制作阶段、分镜模板和检查清单（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -43,7 +43,7 @@
 <li>作为创作者，我按检查清单从拍摄走到导出，不漏掉来源标注等步骤。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>本 skill 只有文字指南，没有脚本，也不调用任何工具（decision-history 的 <a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 指南里的比例和位置数字全部来自一支样例视频的分析（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。 详细的逐帧统计不在本仓库，而在 mfangdai-video 项目的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-B">ARD-B</a>）。</p>
+<p>本 skill 只有文字指南，没有脚本，也不调用任何工具（decision-history 的 <a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 指南里的比例和位置数字全部来自一支样例视频的分析（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。 详细的逐帧统计不在本仓库，而在一个私有视频项目的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 何时使用。</strong> 适合需要大量引用图片、片段、文章和数据，又要讲话人一直在画面里的观点分析类视频（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 纯口播、录屏教程、几乎不剪辑的视频不适用。触发词包括&quot;pip video production&quot;和&quot;视频制作风格&quot;。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 风格基准。</strong> 样例时长 30 分 47 秒，每 10 秒一帧共 185 帧（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 分类结果：PiP 占 74%，全屏讲话 6%，无人全屏素材 2%，空背景过渡 4%，其他 14%。 PiP 框 97% 出现在右下角。</p>
@@ -60,7 +60,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>纯口播 vlog、录屏教程、几乎不剪辑的视频（SKILL.md 的 <code>when_not_to_use</code>）。 选题研究和写稿（交给 youtube-research-pipeline）。</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>需求见 <a href="../prd/video-production-pip-style-prd.html">PRD</a>，决策见 <a href="../decision-history/video-production-pip-style-decision-history.html">decision-history</a>。 skill-factory 整体设计见 <a href="../../../design/skill-factory-design.html">parent design</a>。 逐帧统计、背景色值和转场时间线，见 mfangdai-video 项目里的分析报告（commit 56b2585）。</p>
+<p>需求见 <a href="../prd/video-production-pip-style-prd.html">PRD</a>，决策见 <a href="../decision-history/video-production-pip-style-decision-history.html">decision-history</a>。 skill-factory 整体设计见 <a href="../../../design/skill-factory-design.html">parent design</a>。 逐帧统计、背景色值和转场时间线，见一个私有视频项目里的分析报告（commit 56b2585）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只用绿幕：没有采用，改为实体背景首推、绿幕备选（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-C">ARD-C</a>）。 用脚本自动合成 PiP：对话里没有讨论，当前是手工指南（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 参考多支视频取平均：对话里没有讨论，当前只用一支样例（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
@@ -129,7 +129,7 @@
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>分析报告要不要搬进本仓库？</td>
-<td>目前在 mfangdai-video 项目</td>
+<td>目前在一个私有视频项目</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>

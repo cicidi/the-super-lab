@@ -6,6 +6,11 @@ description: |
   "transcribe this", "convert audio to text", "make a transcript",
   or when Phase 1 of create-video-workflow encounters audio material.
   No API key needed — runs entirely on local hardware.
+license: MIT
+compatibility: claude-code,opencode
+metadata:
+  triggers:
+    - transcribe audio
 ---
 
 # transcribe-audio
@@ -126,4 +131,4 @@ Write transcript to output. Present:
 ## Sources
 
 - Whisper CLI: https://github.com/openai/whisper — confidence high, open-source, installed locally
-- Original openai-whisper skill: `/home/cicidi/project/openclaw/skills/openai-whisper/SKILL.md` — adapted pattern
+- Original openai-whisper skill: `openai-whisper` in the openclaw project — adapted pattern

@@ -19,7 +19,7 @@ last_verified: 2026-11-24
 
 transcript 指把视频里说的话逐字写成的文字稿。
 `youtube-summarize` 拿到一个 YouTube 链接后，先取得 transcript，修正识别错误，再写一份结构化总结。
-需求起点是 2026-07-18 晚上的一个房产视频研究项目（会话 ee946b73，mfangdai-video 仓库）。
+需求起点是 2026-07-18 晚上的一个视频研究项目（会话 ee946b73，一个私有视频仓库）。
 用户当时在调研同类频道，要求"在github 上总结归纳youtube视频的skill"（history.jsonl）。
 agent 当晚连续 4 次提交，把它从"只读网页"扩成三层转写加精校（commit db0261d、cd0e658、b04f00a、d64e05c）。
 兄弟 skill [transcribe-audio](../../transcribe-audio/prd/transcribe-audio-prd.md) 的 PRD-E 也出自这段对话。

@@ -13,6 +13,7 @@ final_date: 2026-08-02
 ## Overview
 
 > **Names today (2026-12-12).** This page is the import record and keeps the names of that time.
+> The four that are still here live in `import-skills/` since 2026-12-14, each with the author's `LICENSE`.
 > `to-spec` was replaced by `spec-ingest`, and `to-tickets` by `spec-ticket` (both 2026-11-24). `doc-review` no longer exists; review is done by `spec-review`.
 
 Seven skills were imported from Matt Pocock's skill collection and adapted for the ai-coworker / the-super-lab ecosystem. They form a decision-to-delivery pipeline: **wayfinder** charts the map, **to-spec** synthesizes decisions into a spec, **to-tickets** decomposes into build tickets, and **implement** executes them. Supporting skills (**domain-modeling**, **grill-with-docs**, **prototype**) provide the interview and exploration capabilities wayfinder depends on.
@@ -177,6 +178,7 @@ When adapting these skills, three principles were followed:
 2026-08-01 · phase 1 finalize  (43cb1ef) — doc-review, test plan, deploy
 2026-08-02 · merge into root   (8d451059) — import-skills/ merged into skills/
 2026-08-02 · consolidate       (93d4a4a) — all skills in single skills/ directory
+2026-12-14 · moved back      import-skills/ again, one LICENSE per skill (domain-modeling, implement, prototype, wayfinder)
 ```
 
 ## What Was NOT Imported

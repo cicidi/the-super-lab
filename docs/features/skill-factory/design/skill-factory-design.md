@@ -42,7 +42,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 | 选择 | 理由 | 决策 |
 |---|---|---|
 | 一个 skill 一个文件夹，只留一个版本 | 用户嫌多层目录复杂；改动历史已经在 git 里 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
-| 两个目录，名字不加前缀 | 一眼能看出是公开用的还是个人用的；名字和文件夹一致 | [ARD-B](../decision-history/skill-factory-decision-history.md#ard-b) |
+| 三个目录，名字不加前缀 | 一眼能看出是自己写的、别人的还是个人用的；名字和文件夹一致 | [ARD-G](../decision-history/skill-factory-decision-history.md#ard-g) |
 | 近似的 skill 合并成一个入口 | 同类 skill 太多时，人和 agent 都难选 | [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a) |
 | 出处写在 frontmatter 里，不另建元数据文件 | 出处跟着 skill 走，安装后也看得到 | [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
 | 安装交给 walter-worker | 那边已经管着三个工具的目录和安装清单 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
@@ -61,7 +61,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 
 ```mermaid
 flowchart LR
-  A["写或改 skill<br/>（用 skill 这个 skill）"] --> B["源仓库<br/>skills/ 和 personal-skills/"]
+  A["写或改 skill<br/>（用 skill 这个 skill）"] --> B["源仓库<br/>skills/、import-skills/ 和 personal-skills/"]
   B --> C["检查<br/>check_skills.py"]
   C --> D["pull request<br/>合并进 master"]
   D --> E["walter-worker<br/>安装脚本"]
@@ -95,9 +95,9 @@ GitHub 上的 master 分支没有开启保护，所以“检查通过才能合�
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
 **DSGN-BB 出处和许可。**
-本仓库用 MIT 许可。导入的 skill 在 `metadata` 里写 `source_author` 和 `source_url`。
+本仓库用 MIT 许可。导入的 skill 放在 `import-skills/`，每个带原作者的 `LICENSE`，在 `metadata` 里写 `source_author` 和 `source_url`（ARD-G）。
 内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 `skills/research/INTERVIEW.md`。
-README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-skills.md)写明每个 skill 的来历。
+README 把导入的 skill 列在单独一张表里，[导入清单](../../../book/imported-skills.md)写明每个 skill 的来历。
 
 ### 每条需求落在哪里
 
@@ -107,16 +107,16 @@ README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-sk
 | PRD-B 修改 | DSGN-AY、DSGN-M | 部分：会先看差异；不检查目标是否存在，接近重写时也不转去创建 |
 | PRD-C 导入 | DSGN-AY、DSGN-BB | 做到 |
 | PRD-D 退役 | DSGN-AY | 部分：没有命令，靠人做三步；没有 `archived/` 文件夹 |
-| PRD-E 格式 | DSGN-I、DSGN-J | 部分：2 个 skill 缺字段，9 个缺必备章节 |
+| PRD-E 格式 | DSGN-I、DSGN-J | 部分：9 个 skill 缺必备章节 |
 | PRD-F 命名 | DSGN-L | 做到 |
 | PRD-G 配置和隐私 | DSGN-BC | 部分：靠人看，没有脚本查 |
-| PRD-H 可以整个搬走 | DSGN-K | 部分：有 1 处写死的本机路径 |
+| PRD-H 可以整个搬走 | DSGN-K | 做到：`check_skills.py` 会报写死的本机路径 |
 | PRD-I 从纠正中学习 | DSGN-AM | 部分：疑似的纠正会自动记下来，但 `bug` 读的是另一个位置，两边没有接上 |
 | PRD-J 自动检查 | DSGN-AZ、DSGN-W、DSGN-X | 部分：不查五个字段是否齐全，也不查必备章节 |
 | PRD-K 帮助测试的 skill | DSGN-AF | 做到：`auto-tdd` |
 | PRD-L 合并要批准 | DSGN-AZ | 靠约定 |
 | PRD-M 导入内容的安全 | 没有设计 | 没做，见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
-| PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写，README 里有 2 个已不存在的 skill，漏了 5 个 |
+| PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写；README 和实际目录不一致时 `check_skills.py` 会报 |
 | PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
 | PRD-P 决策有记录 | DSGN-BA | 做到 |
 | PRD-Q 每个 skill 有规格 | DSGN-BA | 部分：`spec-publish` 的规格还没有合并进来 |
@@ -156,7 +156,7 @@ README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-sk
 | 导入时遇到不清楚的地方 | 一次只问一个问题 | 用户明确要求，减少打断，又保证关键处问到 |
 | 很多小 skill，还是少数合并的入口 | 合并（ARD-A） | 入口少，用户和 agent 都更容易选对 |
 | 用插件市场安装，还是用安装脚本 | 安装脚本（ARD-D） | 一套做法覆盖三个工具 |
-| 单独的导入目录，还是和自写的放一起 | 放一起（ARD-B） | 安装时不用区分；出处写在 frontmatter 里。用户原来要的是单独目录，见 QUES-G |
+| 单独的导入目录，还是和自写的放一起 | 单独的 `import-skills/`（ARD-G，取代 ARD-B） | 别人的作品单独放，守住版权；安装时照样装到一起 |
 
 ## Drawbacks
 
@@ -170,7 +170,7 @@ README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-sk
 | 风险 | 缓解 |
 |---|---|
 | 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
-| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC。`personal-skills/` 要不要公开见 QUES-B |
+| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | 只从 master 安装。升级 skill 会先比对远端，缺提交就停下来问（walter-worker `skills/walter-worker-upgrade/SKILL.md`，提交 `c2dad71`） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
 | 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
@@ -180,25 +180,25 @@ README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-sk
 | 子问题 | 归属 | 依据 |
 |---|---|---|
 | 旧文档里哪些说法不再成立 | AI 查 | 提交 `58d6a97` 的仓库内容；ARD-F 的划掉表 |
-| skill 的格式规则放在哪里 | 人决定 | QUES-A |
-| 个人 skill 要不要公开 | 人决定 | QUES-B；第 0018 条 |
+| skill 的格式规则放在哪里 | 人决定 | ARD-H |
+| 个人 skill 要不要公开 | 人决定 | ARD-H |
 | 数量和使用量的目标要不要保留 | 人决定 | QUES-C |
 | 质量门和行数限制要不要恢复 | AI 查完人决定 | QUES-D；DSGN-V |
 | 常用的本地 skill 怎么自动收进来 | 人决定 | QUES-E；会话 71979623 |
 | SDD 以外的 skill 要不要自动测试 | 人决定 | QUES-F；DSGN-R |
-| 导入的 skill 要不要单独一个目录 | 人决定 | QUES-G；ARD-B |
+| 导入的 skill 要不要单独一个目录 | 人决定 | QUES-G；ARD-G |
 
 ## Open Questions
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 你当时要求忽略的 `CONVENTIONS.md`，要不要放回仓库？`skill` 创建时要读它，README 也链接到它，但它 2026-08-02 起被 git 忽略，只存在于本机的主工作目录 | 建议放回，并改掉里面过时的 Cursor 安装位置。是你 2026-08-02 要求把它加进 `.gitignore` 的（会话 b682481a），没有说原因 | cicidi | no |
-| QUES-B | `personal-skills/` 要不要继续放在公开仓库里？最初的要求是不进 git（第 0018 条） | 现在 9 个都在公开仓库里。没有找到用户改主意的原话 | cicidi | no |
+| QUES-A | `CONVENTIONS.md` 要不要放回仓库？ | 已定：放回，Cursor 的位置已改（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
+| QUES-B | `personal-skills/` 要不要继续放在公开仓库里？ | 已定：继续公开，但不放个人数据（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
 | QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 先保留。出处是 UNKNOWN，多数从来没有统计过 | cicidi | no |
 | QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 现在没有程序执行。建议去掉行数限制，把能自动查的并入 `check_skills.py` | cicidi | no |
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
 | QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
-| QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 现在只剩 4 个导入的 skill，靠 frontmatter 和 README 的 🔗 区分。建议保持现状，改动要同时改安装脚本 | cicidi | no |
+| QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -216,3 +216,5 @@ README 用 🔗 标出导入的 skill，[导入清单](../../../book/imported-sk
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
 | 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
 | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
+| 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
+| 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |

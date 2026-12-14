@@ -32,10 +32,11 @@ last_verified: 2026-12-13
 **依赖：** 无
 **挡住：** IMPL-B
 
+**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
+
 `CONVENTIONS.md` 规定 skill 的格式，`skill` 创建时要读它，但用户 2026-08-02 要求把它加进 `.gitignore`，所以它只在本机的主工作目录里有一份。
 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。
-开始之前，用户要先回答 design 的 QUES-A；不放回的话，就把 `skill` 和 README 里指向它的地方改掉。
-本地分支 `fix/scan-findings` 去掉了 README 里的这个链接。如果它先合并，这一条要把链接加回来。
+用户 2026-12-14 决定放回（ARD-H）。README 里的链接已加回。
 
 **Verify:** 新克隆一份仓库，README 里指向 `CONVENTIONS.md` 的链接能打开；`python3 tools/check_skills.py` 仍是 0 处问题。
 
@@ -46,7 +47,7 @@ last_verified: 2026-12-13
 
 `tools/check_skills.py` 现在只查 `name` 和 `description`。
 让它再查 `license`、`compatibility`、`metadata` 是否齐全，以及必备章节是否都有。
-同时补上缺的部分：2 个 skill 缺字段，9 个缺必备章节，名单见 design 的 DSGN-I 和 DSGN-J。
+同时补上缺的部分：9 个 skill 缺必备章节，名单见 design 的 DSGN-J。缺的字段已经补齐（2026-12-14）。
 导入的 4 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。
 
 **Verify:** 拿掉一个 skill 的 `license`，检查报错；恢复以后，全部 26 个 skill 通过。
@@ -56,10 +57,9 @@ last_verified: 2026-12-13
 **依赖：** 无
 **挡住：** 无
 
-README 的表里有 2 个已不存在的 skill（`doc-organize`、`doc-review`），漏了 5 个（`spec-organize`、`spec-pipeline`、`spec-publish`、`spec-review`、`spec-write`）。
-`docs/book/imported-skills.md` 也过时了。
-本地分支 `fix/scan-findings` 已经改好一部分（它把 `youtube-summarize` 列了两次，要去掉一行），等它合并以后再补剩下的，避免改两遍。
-PRD-N 要求目录由脚本生成。最小的做法是让 `check_skills.py` 比较 README 的表和实际的文件夹，不一致就报错；同时把 `README.md` 加进 `skills-check.yml` 的触发路径，否则只改 README 的 pull request 不会跑检查。
+**状态：** 已完成 2026-12-14（分支 feat/import-skills）
+
+PRD-N 要求目录由脚本生成。最小的做法：`check_skills.py` 比较 README 的表和实际的文件夹，不一致就报错；只改 README 的 pull request 也跑这个检查。
 
 **Verify:** test-plan 的 TST-F 输出两个空集合；从 README 里删掉一行，检查报错。
 
@@ -68,8 +68,9 @@ PRD-N 要求目录由脚本生成。最小的做法是让 `check_skills.py` 比�
 **依赖：** 无
 **挡住：** 无
 
-`personal-skills/transcribe-audio/SKILL.md` 的出处一行写着本机的绝对路径。
-改成项目名加相对路径，并让 `check_skills.py` 查 `/home/<用户名>/` 和 `/Users/<用户名>/` 这样的写法。
+**状态：** 已完成 2026-12-14（分支 feat/import-skills）
+
+skill 里不写本机的绝对路径，用项目名加相对路径。`check_skills.py` 查 `/home/<用户名>/` 和 `/Users/<用户名>/` 这样的写法。
 
 **Verify:** test-plan 的 TST-E 没有输出。
 
@@ -142,3 +143,5 @@ PRD-N 要求目录由脚本生成。最小的做法是让 `check_skills.py` 比�
 | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
 | 2026-12-13 | 重写：已完成的阶段收成一张表，列出没做完的 IMPL-A 到 IMPL-F，保留合并审查的七条（ARD-F） |
+| 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
+| 2026-12-14 | IMPL-A 完成（ARD-H） |

@@ -85,12 +85,15 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 所以这些门没有挡住过提交。要不要恢复或者去掉，见入口的 [QUES-D](skill-factory-design.md#open-questions)。
 
 **DSGN-W 通用的检查脚本是 `tools/check_skills.py`。**
-它取代了过时的 `tests/test_skills.sh`（[skill 的 ARD-K](../features/skill/decision-history/skill-decision-history.md#ard-k)，2026-11-24），查四件事：
+它取代了过时的 `tests/test_skills.sh`（[skill 的 ARD-K](../features/skill/decision-history/skill-decision-history.md#ard-k)，2026-11-24），查这些：
 
 - 元数据能解析，`name` 等于文件夹名，`description` 不为空；
 - 反引号里的 `/名字` 都指向存在的 skill，包括从 git 历史里找出已经移除的旧名字；
 - 相对链接指向存在的文件；
-- 反引号里的仓库路径存在。
+- 反引号里的仓库路径存在；
+- 别人的 skill 都在 `import-skills/`，写了原作者和出处，带原作者的 `LICENSE`；
+- 没有只在一台机器上有的 `/home/<用户>/` 路径；
+- 没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。
 
 它也查 `SKILL.md` 旁边的方法文件（skill 的 ARD-M）。
 它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。
@@ -115,14 +118,14 @@ SDD 的 skill 有一套评测：用标准答案（gold）和裁判模型（judge
 其他 skill 没有类似的评测，也没有标准答案。
 
 **DSGN-Z walter-worker 那一侧有安装测试。**
-walter-worker 的 `tests/setup/test_install.bats` 用 bats（一个 shell 测试框架）测 `setup/install.sh`，共 49 个用例。
+walter-worker 的 `tests/setup/test_install.bats` 用 bats（一个 shell 测试框架）测 `setup/install.sh`，共 51 个用例。
 用例覆盖部署到三个 harness、跳过指回源目录的符号链接、按 manifest 修剪旧文件等。
-运行结果：49 个全部通过。它的 `.github/workflows/ci.yml` 也跑这些用例。
+运行结果：51 个全部通过。它的 `.github/workflows/ci.yml` 也跑这些用例。
 
 `tests/python/test_skill_factory_integration.py` 检查本仓库的 skill 存在、元数据能解析，部署副本存在并且不是空的，共 11 个用例。
 它不比较内容，所以副本过时的时候它也会通过。比较内容要用 test-plan 的 TST-I。
 它默认到 `~/project/the-super-lab` 找本仓库，找不到就全部跳过。现在主工作目录在 `~/project/the-super-lab-worktrees/the-super-lab`，所以直接运行会全部跳过；用 `THE_SUPER_LAB_DIR` 指过去以后，11 个全部通过。
-它还要求本仓库里有 `CONVENTIONS.md`，见入口的 QUES-A。
+它还要求本仓库里有 `CONVENTIONS.md`。
 
 ## 现在怎么安装和升级
 
@@ -130,7 +133,7 @@ walter-worker 的 `tests/setup/test_install.bats` 用 bats（一个 shell 测试
 Step 3 先对本仓库做一次 `git pull --ff-only`，失败只警告、继续用本地版本。
 本仓库的位置依次找 `THE_SUPER_LAB_DIR`、`~/project/the-super-lab` 和 `~/project/the-super-lab-worktrees/the-super-lab`（walter-worker 提交 `271e684`）。
 它部署的是那个目录当前检出的分支，不一定是 master，所以不要让它指向某个功能分支的工作目录。
-Step 11b 把 `skills/` 和 `personal-skills/` 下每个带 `SKILL.md` 的目录都部署出去，不看用户在前面选了哪些。
+Step 11b 把 `skills/`、`import-skills/` 和 `personal-skills/` 下每个带 `SKILL.md` 的目录都部署出去，不看用户在前面选了哪些。
 没有 `SKILL.md`、但有 `.md` 文件的目录（例如 `spec-html-standard/`）也一起部署，因为别的 skill 要读它。
 
 | 工具 | 装到哪里 | 形式 |
@@ -179,7 +182,7 @@ Step 11b 把 `skills/` 和 `personal-skills/` 下每个带 `SKILL.md` 的目录�
 | 装进 Claude Code、OpenCode、Cursor（DSGN-T） | 安装脚本部署全部 skill | 符合 | ef7cf4dd；DSGN-AA |
 | 改名或删除后不留旧副本 | manifest 修剪 | 部分：整个 skill 会清掉；共用目录和单个附属文件不会 | DSGN-AB |
 | 升级由一个 skill 全包（DSGN-U） | `walter-worker-upgrade` 已重写 | 符合 | 7b214ca4；`c2dad71` |
-| 安装和升级要测（DSGN-S） | 安装脚本有 49 个用例，更新脚本有自己的用例（`test_update.bats`） | 升级 skill 本身没有测试 | d4853c97；DSGN-Z |
+| 安装和升级要测（DSGN-S） | 安装脚本有 51 个用例，更新脚本有自己的用例（`test_update.bats`） | 升级 skill 本身没有测试 | d4853c97；DSGN-Z |
 | 先修 walter-worker 再升级分发（DSGN-U） | `walter-worker-fix` 已改好 | 符合 | 6d322231；`742985a` |
 | 用本地 marketplace 安装（第 0012 条） | 改用安装脚本 | 决策已被取代 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
 
@@ -197,3 +200,4 @@ Step 11b 把 `skills/` 和 `personal-skills/` 下每个带 `SKILL.md` 的目录�
 | 2026-11-24 | 校验一行改为现状：test_skills.sh 已删，改用 check_skills.py |
 | 2026-12-13 | DSGN-V 到 DSGN-AE 和对照表更新到现状：检查脚本和 CI、49 个安装用例、新的安装位置、重写过的升级和修复 skill（ARD-F） |
 | 2026-12-13 | CI 表：网站 workflow 只检查、不部署（ARD-DA） |
+| 2026-12-14 | DSGN-AA：也部署 `import-skills/`；DSGN-W 列全检查项；安装用例 51 个（ARD-G） |

@@ -41,6 +41,16 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-H">ARD-H</a></td>
+<td>2026-12-14</td>
+<td><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 放回 git；<code>personal-skills/</code> 继续公开；仓库里不放个人数据</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-G">ARD-G</a></td>
+<td>2026-12-14</td>
+<td>skill 分三个目录：<code>skills/</code>、<code>import-skills/</code>、<code>personal-skills/</code>，名字不加前缀；安装时装到一起</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-F">ARD-F</a></td>
 <td>2026-12-13</td>
 <td>总文档按现在的实现重写；正文只写现状，旧说法在本篇划掉；旧编号 0001 到 0130 保留</td>
@@ -61,9 +71,9 @@
 <td>和 walter-worker 运行有关的 skill 搬到 walter-worker</td>
 </tr>
 <tr>
-<td><a class="id-ref" href="#ARD-B">ARD-B</a></td>
-<td>2026-08-02</td>
-<td>只留 <code>skills/</code> 和 <code>personal-skills/</code> 两个目录，名字不加前缀</td>
+<td><del><a class="id-ref" href="#ARD-B">ARD-B</a></del></td>
+<td><del>2026-08-02</del></td>
+<td><del>只留 <code>skills/</code> 和 <code>personal-skills/</code> 两个目录，名字不加前缀</del> 已被 <a href="#ard-g">ARD-G</a> 取代</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-A">ARD-A</a></td>
@@ -730,6 +740,14 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
+<p><strong>决策。</strong> 三件事一起定：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>（写 skill 的规矩）放回 git；<code>personal-skills/</code> 的 9 个 skill 继续公开；公开的仓库里不放任何个人数据，包括 skill 和规格文档。</p>
+<p><strong>原因。</strong> <code>/skill</code> 新建 skill 时要读 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，不进 git 的话别的检出和别人都没有它（用户 2026-12-14，会话 8f2adb13）。仓库是公开的，个人数据放上去就收不回来。 需要个人资料的 skill 在运行时从仓库外的文件读，例如 luma-event-scout 读 <code>~/.person_info.md</code>。 同一天查了一遍：没有密钥、电话和地址；去掉了私有项目的名字、署名和几处个人情况。git 历史没有改写。</p>
+<p><strong>否决的方案。</strong> 把 <code>personal-skills/</code> 移出公开仓库（第 0018 条最初的要求）。</p>
+<h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
+<p><strong>决策。</strong> skill 分三个目录：<code>skills/</code> 放自己写的，<code>import-skills/</code> 放导入的别人的，<code>personal-skills/</code> 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。</p>
+<p><strong>原因。</strong> 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，提交 <code>93d4a4a</code> 没有照做（见 <a class="id-ref" href="#ARD-B">ARD-B</a>）。 搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 <a href="../features/skill/decision-history/skill-decision-history.html#ard-n">skill 的 ARD-N</a>。</p>
+<p><strong>否决的方案。</strong> 保持现状，只靠 frontmatter 和 README 的标记区分。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p><strong>决策。</strong> 总文档按现在的实现重写，取代第 0128、0129、0130 条。</p>
 <p><strong>原因。</strong> 用户 2026-12-13 说：&quot;skill factory 它这个 PRD 是对的，只是把里面有些旧的东西……strike through 了，然后整理一下，这文档还是要的……并且 update，按照现在最新的这些实现&quot;（会话 8f2adb13）。 这句话也是 SDD 要求的重组授权：SDD 规定 AI 每次最多改 10 行、200 个字符，更大的改动要用户明确同意并记成决策（SDD 的 ARD-CE）。授权范围是本 feature 的 prd、design（含三个分篇）、impl-plan、test-plan 和本篇。</p>
@@ -2436,6 +2454,14 @@
 <tr>
 <td>2026-12-13</td>
 <td>表格改成 SDD 的三列；新增 <a class="id-ref" href="#ARD-A">ARD-A</a> 到 <a class="id-ref" href="#ARD-F">ARD-F</a>；划掉结果已不成立的旧决策；旧编号移到单独一节</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#ARD-G">ARD-G</a>，<a class="id-ref" href="#ARD-B">ARD-B</a> 被取代</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#ARD-H">ARD-H</a>：规矩文件放回 git，personal skill 公开但不含个人数据</td>
 </tr>
 </tbody></table></div>
       </div>

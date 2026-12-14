@@ -114,7 +114,7 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-L">TST-L</a> 里关于 bug 的一条通过；<code>python3 tools/check_skills.py skills/bug</code> 通过；<code>grep -n &#x27;Hunt&#x27; skills/bug/SKILL.md</code> 只剩指向 research 的那一句。</p>
 <h3 id="IMPL-D"><a id="impl-d"></a><a class="id-ref" href="#IMPL-D">IMPL-D</a> — wayfinder 改接口和引用</h3>
-<p><strong>目标：</strong> 按 wayfinder 的 <a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a> 改 <a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>。</p>
+<p><strong>目标：</strong> 按 wayfinder 的 <a class="id-ref" href="../decision-history/find-unknowns-decision-history.html#ARD-M">ARD-M</a> 改 <a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>。</p>
 <ul>
 <li>接口表：<code>interview</code> 的默认实现改成 research 的访谈方法加 domain-modeling；<code>investigate</code> 一行改名为 <code>lookup</code>。</li>
 <li>正文里三处调用 <code>/grilling</code> 的地方（第 128、370、383 行）改成 research 的访谈方法。调用时点名方法，research 就不再判断目的（<a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。</li>
@@ -129,7 +129,7 @@
 <p><strong>目标：</strong> 删除 <code>skills/grilling/</code> 和 <code>skills/grill-with-docs/</code>。 在 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 的通用词名单（<code>GENERIC</code>，一批既是旧 skill 名、又是普通词的名字）里加上 <code>grilling</code>，因为 wayfinder 的 brief 类型还用这个词。</p>
 <p>其余要改的位置：</p>
 <ul>
-<li>skill 正文：<a href="../../../../../../../skills/implement/SKILL.md"><code>skills/implement/SKILL.md</code></a> 第 19 行、<a href="../../../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 第 25 行、<a href="../../../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a> 第 90 行。</li>
+<li>skill 正文：<a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 第 19 行、<a href="../../../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 第 25 行、<a href="../../../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a> 第 90 行。</li>
 <li><code>skills/spec-pipeline/</code> 下四份文件：<a href="../../../../../../../skills/spec-pipeline/PIPE-OPERATIONS.md"><code>PIPE-OPERATIONS.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/SEQUENCE.md"><code>SEQUENCE.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>INTEGRATIONS.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/EXTERNAL-SDD-MAP.md"><code>EXTERNAL-SDD-MAP.md</code></a>。</li>
 <li>评测工具：<a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 第 94 到 95 行按名字读 <code>skills/&lt;name&gt;/SKILL.md</code>，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。</li>
 <li>评测矩阵 <a href="../../../../../../../skills/spec-organize/tests/eval/TST-J-MATRIX.md"><code>skills/spec-organize/tests/eval/TST-J-MATRIX.md</code></a> 第 9、10 行：改成注入 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。<a href="../../../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a> 第 246 行的说明文字跟着改。</li>
@@ -164,7 +164,8 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-O">TST-O</a> 和 <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-W">TST-W</a> 通过。</p>
 <h3 id="IMPL-H"><a id="impl-h"></a><a class="id-ref" href="#IMPL-H">IMPL-H</a> — DEBUG.md 的报告改用 report 目录</h3>
-<p><strong>目标：</strong> spec-driven-development 的 IMPL-AO 做完以前，<a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 把报告存到所属 feature 的 <code>raw/research/</code>。IMPL-AO 做完以后，改成存到 <code>docs/features/&lt;f&gt;/report/</code>，文件名带日期和简称（document-standard 的 <a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/report-type）</p>
+<p><strong>目标：</strong> spec-driven-development 的 IMPL-AO 做完以前，<a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 把报告存到所属 feature 的 <code>raw/research/</code>。IMPL-AO 已做完，现在改成存到 <code>docs/features/&lt;f&gt;/report/</code>，文件名带日期和简称（document-standard 的 <a class="id-ref" href="../design/find-unknowns-design.html#DSGN-O">DSGN-O</a>）。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>；spec-driven-development 的 IMPL-AO。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-V">TST-V</a> 里关于保存位置的一条，按新路径通过。</p>
 <h3 id="execution-order">Execution order</h3>
@@ -210,6 +211,10 @@
 <tr>
 <td>2026-12-13</td>
 <td><a class="id-ref" href="#IMPL-G">IMPL-G</a>：不再建议把 <code>THE_SUPER_LAB_DIR</code> 指到工作目录，写明原因和合并前的做法</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-H">IMPL-H</a> 完成</td>
 </tr>
 </tbody></table></div>
       </div>

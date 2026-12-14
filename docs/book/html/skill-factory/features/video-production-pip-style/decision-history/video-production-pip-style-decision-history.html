@@ -57,7 +57,7 @@
 <tr>
 <td><a class="id-ref" href="#ARD-B">ARD-B</a></td>
 <td>2026-07-18</td>
-<td>skill 写进 skill-factory 的 <code>personal-skills/</code>，分析报告留在 mfangdai-video 项目</td>
+<td>skill 写进 skill-factory 的 <code>personal-skills/</code>，分析报告留在一个私有视频项目</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
@@ -88,15 +88,15 @@
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：UNKNOWN。commit 9e4fb21 的说明只写了 luma-event-scout 的改动，同一提交里新增了本 skill 的 366 行 SKILL.md。 被否决的方案：UNKNOWN。 旧决策 0018 说 personal skills 被 gitignore（<a href="../../../decision-history/skill-factory-decision-history.html">parent decision history</a>），本 skill 却已提交进 git，见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#QUES-G">QUES-G</a>。 出处：commit 9e4fb21（2026-07-23）。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
-<p>理由：UNKNOWN。用户没有指定存放位置，agent 在最后一条回复里列出两个位置。 skill 在 <code>~/project/skill-factory/personal-skills/video-production-pip-style/SKILL.md</code>，分析报告在 mfangdai-video 的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>。 agent 同时在 mfangdai-video 的 CLAUDE.md 里登记了这个 skill 命令。 被否决的方案：UNKNOWN。出处：548db334（2026-07-18）；mfangdai-video commit 56b2585；该项目的 memory 文件 <code>video-production-pip-style-skill.md</code>。</p>
+<p>理由：UNKNOWN。用户没有指定存放位置，agent 在最后一条回复里列出两个位置。 skill 在 <code>~/project/skill-factory/personal-skills/video-production-pip-style/SKILL.md</code>，分析报告在那个私有视频项目的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>。 agent 同时在那个私有视频项目的 CLAUDE.md 里登记了这个 skill 命令。 被否决的方案：UNKNOWN。出处：548db334（2026-07-18）；那个私有视频项目 的 commit 56b2585；该项目的 memory 文件 <code>video-production-pip-style-skill.md</code>。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
-<p>理由：用户问能否用绿幕再替换（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。分析报告测得绿色占优的像素一直低于 5%，没有抠像痕迹，于是判断样例用的是实体浅灰背景。 agent 的回答是两条路：实体背景布更简单，和样例一样；绿幕更灵活，可换成品牌色渐变。 被否决的方案：只用绿幕。出处：548db334 最后一条回复；mfangdai-video 的分析报告 Background Analysis 一节。</p>
+<p>理由：用户问能否用绿幕再替换（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。分析报告测得绿色占优的像素一直低于 5%，没有抠像痕迹，于是判断样例用的是实体浅灰背景。 agent 的回答是两条路：实体背景布更简单，和样例一样；绿幕更灵活，可换成品牌色渐变。 被否决的方案：只用绿幕。出处：548db334 最后一条回复；那个私有视频项目的分析报告 Background Analysis 一节。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
 <p>理由：UNKNOWN。用户说&quot;把我的视频做成他这种类型&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>），没有说是指南还是工具。 agent 写出的是设备清单、剪辑步骤和检查清单，所有剪辑由人在 DaVinci Resolve（一款视频剪辑软件）里完成。 被否决的方案：用脚本自动合成 PiP 画面。对话里没有讨论过这条，是否被有意否决属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#QUES-B">QUES-B</a>。 出处：548db334（2026-07-18）；SKILL.md 的 Production Workflow 一节。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：用户要求&quot;每10妙做一个截图&quot;后分析整个视频的风格（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 agent 下载样例，每 10 秒抽一帧，共 185 帧，再按颜色和版面逐帧分类，得出 PiP 占 74%、其中 97% 在右下角等数字。 被否决的方案：参考多支视频取平均。对话里没有提到，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#QUES-E">QUES-E</a>。 出处：548db334（2026-07-18）；分析报告的 Frame Type Distribution 一节。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
-<p>理由：分析报告的 Production Implications 一节认为引用密度高，每个引用点必须事先规划，剪辑师才知道哪里要做 PiP。 这一条由 agent 从分析中推出，用户没有提过（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 被否决的方案：UNKNOWN。出处：mfangdai-video 的分析报告；SKILL.md 的 Phase 1 一节。</p>
+<p>理由：分析报告的 Production Implications 一节认为引用密度高，每个引用点必须事先规划，剪辑师才知道哪里要做 PiP。 这一条由 agent 从分析中推出，用户没有提过（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 被否决的方案：UNKNOWN。出处：那个私有视频项目的分析报告；SKILL.md 的 Phase 1 一节。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>

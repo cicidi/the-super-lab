@@ -16,7 +16,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 ## Overview
 
-用户在做一个讲美国房产的 YouTube 频道，项目是 `~/project/mfangdai-video`。
+用户在做一个 YouTube 频道。
 用户这样介绍项目："do research and convert research to youtube video transcripts"（ee946b73，2026-07-18，L1297）。
 第一个题目是"The impact of AI on home prices"（同一会话，L1295）。
 2026-07-18 晚上，用户在会话 b1cdd2d6 里用一串步骤做完这个题目，再要求把这串步骤做成 skill。

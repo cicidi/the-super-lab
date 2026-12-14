@@ -1,0 +1,758 @@
+"""spec-cleanup TST-A to TST-N, TST-Q, TST-U to TST-AD, TST-AF to TST-AK: the scan and the apply script.
+
+Every case works in a small repository made for it; nothing outside tmp_path is touched."""
+
+import hashlib
+import json
+import os
+import pty
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+TOOLS = Path(__file__).resolve().parents[1]
+SCAN, APPLY = TOOLS / "spec_cleanup_scan.py", TOOLS / "spec_cleanup_apply.py"
+F = "docs/features/demo"
+OLD, NEW = 100, 10
+COLS = ["类别", "路径", "大小", "最后改动", "为什么", "引用", "引用校验", "提到它的那句话", "建议", "保留", "校验和", "内容已读", "确认"]
+
+
+def git(repo, *args, days=0):
+    stamp = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+    env = {**os.environ, "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp}
+    return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com",
+                           "-c", "core.hooksPath=/dev/null", *args], check=True, capture_output=True, text=True, env=env).stdout
+
+
+def put(repo, rel, text, days=OLD):
+    path = repo / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text) if isinstance(text, bytes) else path.write_text(text, encoding="utf-8")
+    when = (datetime.now() - timedelta(days=days)).timestamp()
+    os.utime(path, (when, when))
+    return path
+
+
+def sections(count):
+    """A file of `count` ten-line sections: `## Part 1`, `## Part 2`, ..."""
+    return "".join(f"## Part {i}\n" + "".join(f"part {i} line {n}\n" for n in range(2, 11)) for i in range(1, count + 1))
+
+
+DESIGN = f"""# Demo
+[b]({'../raw/b.md'}) and `{F}/raw/site/page.html`.
+The list is in index.html.
+Notes are under `raw/notes/`; see also [g1](../raw/g1.md), [m1](../raw/m1.md), [m2](../raw/m2.md).
+[short](../raw/short.md#part-2) and [long](../raw/long.md#part-3).
+An export called loose-site/ exists.
+"""
+
+
+@pytest.fixture
+def repo(tmp_path):
+    r = tmp_path / "repo"
+    r.mkdir()
+    git(r, "init", "-q", "-b", "main")
+    put(r, ".gitignore", "raw/\ndocs/state/\n")
+    put(r, f"{F}/design/demo-design.md", DESIGN)
+    put(r, f"{F}/research/h.md", "old committed note\n")
+    git(r, "add", ".")
+    git(r, "commit", "-qm", "start", days=OLD)
+    put(r, "other.txt", "x\n")
+    git(r, "add", ".")
+    git(r, "commit", "-qm", f"docs\n\nSpec-Review: {F}/raw/review/c.md", days=OLD)
+    for name in "abd":
+        put(r, f"{F}/raw/{name}.md", f"note {name}\n" + ("see f.md\n" if name == "a" else ""))
+    put(r, f"{F}/raw/review/c.md", "review\n")
+    put(r, f"{F}/raw/e.md", "new note\n", NEW)
+    put(r, f"{F}/raw/f.md", "note f\n")
+    for name in ("g1", "g2"):
+        put(r, f"{F}/raw/{name}.md", "the same g\n", NEW)
+    put(r, f"{F}/raw/index.html", "<p>one</p>")
+    put(r, f"{F}/raw/more/index.html", "<p>two</p>")
+    put(r, f"{F}/raw/site/page.html", "<link href=style.css>")
+    put(r, f"{F}/raw/site/style.css", "p{}")
+    put(r, f"{F}/raw/old-site/start.html", "<link href=look.css>")
+    put(r, f"{F}/raw/old-site/look.css", "b{}")
+    put(r, f"{F}/raw/loose-site/lone.txt", "loose\n")
+    put(r, f"{F}/raw/notes/one.md", "one\n")
+    put(r, f"{F}/raw/notes/two.md", "two\n")
+    put(r, f"{F}/raw/short.md", sections(5))
+    put(r, f"{F}/raw/long.md", sections(30))
+    put(r, f"{F}/raw/pic.png", b"\x89PNG\0\0")
+    put(r, f"{F}/raw/k1.md", "the same k\n", OLD + 5)
+    put(r, f"{F}/raw/k2.md", "the same k\n", OLD)
+    for name in ("m1", "m2"):
+        put(r, f"{F}/raw/{name}.md", "the same m\n")
+    put(r, f"{F}/features/child/raw/n.md", "child note\n")
+    put(r, f"{F}/raw/conclusion.md", "We decided to use B.\n")
+    put(r, f"{F}/raw/p.md", "note p\n")
+    git(r, "worktree", "add", "-q", "-b", "side", str(tmp_path / "side"))
+    put(tmp_path / "side", "docs/draft.md", "from `raw/p.md`\n")
+    issues(r)
+    return r
+
+
+def issues(repo, state="open"):
+    path = repo.parent / "issues.json"
+    path.write_text(json.dumps([
+        {"number": 7, "state": state, "title": "t", "body": "", "comments": [{"body": f"see {F}/raw/d.md"}]},
+        {"number": 8, "state": "open", "title": "u", "body": "nothing", "comments": []}]), encoding="utf-8")
+    return path
+
+
+def scan(repo, *args, env=None, read=True):
+    args = args or ("--issues", str(repo.parent / "issues.json"))
+    run = subprocess.run([sys.executable, str(SCAN), str(repo), *args], capture_output=True, text=True, check=True,
+                         env={**os.environ, **(env or {})})
+    lists = [Path(line.split("  候选")[0]) for line in run.stdout.splitlines() if "候选" in line]
+    target = next(p for p in lists if p.is_relative_to(repo))
+    if read:  # what an agent fills in before a person confirms
+        edit(target, lambda row: row.update({"内容已读": row["内容已读"] or "没有未进规格的结论"}))
+    return target
+
+
+def rows(target):
+    found = {}
+    for line in target.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| ") and not line.startswith("| 类别"):
+            row = dict(zip(COLS, [c.strip() for c in line.strip().strip("|").split(" | ")]))
+            found[row["路径"].removeprefix(F + "/")] = row
+    return found
+
+
+def edit(target, change):
+    lines = target.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("| ") and not line.startswith("| 类别"):
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+            row = dict(zip(COLS, cells))
+            change(row)
+            lines[i] = "| " + " | ".join(row[c] for c in COLS) + " |"
+    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def confirm(target, *names, **values):
+    hit = []
+
+    def change(row):
+        if row["路径"].removeprefix(F + "/") in names:
+            hit.append(row["路径"])
+            row.update({"确认": "确认", **values})
+    edit(target, change)
+    assert len(hit) == len(names), (hit, names)
+
+
+def apply(repo, target, *answers, flags=(), env=None):
+    """Run the apply script in a pretended terminal and type the answers."""
+    args = [str(target)] if target else ["--repo", str(repo)]
+    main, side = pty.openpty()
+    for answer in answers:
+        os.write(main, f"{answer}\n".encode())
+    run = subprocess.run([sys.executable, str(APPLY), *args, "--issues", str(repo.parent / "issues.json"), *flags],
+                         stdin=side, capture_output=True, text=True, timeout=60, env={**os.environ, **(env or {})})
+    os.close(main)
+    os.close(side)
+    return run.stdout + run.stderr
+
+
+def sums(repo):
+    return {p.relative_to(repo).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in repo.rglob("*") if p.is_file() and ".git" not in p.relative_to(repo).parts}
+
+
+def here(repo, name):
+    return (repo / F / name).exists()
+
+
+# --- the scan ---
+
+
+def test_what_is_a_candidate(repo):
+    found = rows(scan(repo))
+    kinds = {name: row["类别"] for name, row in found.items()}
+    for name in ("raw/a.md", "raw/f.md", "raw/pic.png", "features/child/raw/n.md", "raw/conclusion.md",
+                 "research/h.md", "raw/old-site"):
+        assert kinds.get(name) == "整份可删", (name, kinds)  # TST-A, F, AD, AC, I, AA
+    for name in ("raw/b.md", "raw/review/c.md", "raw/d.md", "raw/e.md", "raw/notes/one.md", "raw/notes/two.md", "raw/site",
+                 "raw/site/page.html", "raw/site/style.css", "raw/old-site/start.html", "raw/short.md", "raw/p.md"):
+        assert name not in kinds, name  # TST-B, C, D, E, AA, AD, AG
+
+
+def test_a_closed_issue_does_not_count(repo):
+    issues(repo, state="closed")
+    assert "raw/d.md" in rows(scan(repo))  # TST-D
+
+
+def test_duplicates(repo):
+    found = rows(scan(repo))
+    assert found["raw/g2.md"]["类别"] == "重复" and f"{F}/raw/g1.md" in found["raw/g2.md"]["建议"]  # TST-G
+    assert found["raw/k1.md"]["类别"] == "重复" and f"{F}/raw/k2.md" in found["raw/k1.md"]["建议"]  # TST-AF
+    assert not {"raw/g1.md", "raw/k2.md", "raw/m1.md", "raw/m2.md"} & set(found)
+
+
+@pytest.mark.parametrize("name, written", [
+    ("raw/notes2/one.md", "Kept under raw/notes2/."), ("raw/notes2/one.md", "证据在 docs/features/demo/raw/notes2/下的两份笔记"),
+    ("raw/notes2/2026-one.md", "See raw/notes2/2026-*.md"), ("raw/旧笔记/one.txt", "详见raw/旧笔记/"),
+    ("raw/my notes/one.txt", "[x](../raw/my%20notes/)"), ("raw/a (1).md", "[x](../raw/a%20(1).md)"),
+    ("raw/笔.md", "[x](../raw/%e7%ac%94.md)"), ("raw/q.md", "https://x.test/blob?path=raw%2Fq.md"), ("raw/q.md", "See _raw/q.md_"),
+    ("raw/my_note.md", "See my\\_note.md"), ("raw/a&b.md", "<a href='x'>a&amp;b.md</a>"), ("raw/q.md", "raw/q.md/two.md"),
+    ("raw/q.md", "See raw/Q.MD"), ("raw/q.md", "raw\\q.md"), ("raw/2026-note.md", "See raw/2026-note"),
+    ("raw/2026-note.md", "[[2026-note]]"), ("raw/same.md", "See raw/same.md"), ("raw/my notes/same.md", "See raw/my notes/same.md"),
+    ("raw/shot-1.png", "raw/shot-*.png"), ("raw/bb.md", "raw/{aa,bb}.md"), ("raw/bb/x1.md", "raw/{aa,bb}/"),
+    ("raw/shot-1.png", "证据是 raw/shot-*.png，共三张"), ("raw/shot-1.png", "raw/shot-*.png的截图"), ("raw/shot-1.png", "见raw/shot-{1,2}.png。"),
+    ("raw/shot-1.png", "See raw/*.png"),
+    ("raw/2026-note.md", "<a href='raw/2026-note.html'>"), ("raw/笔.md", '{"p": "raw/\\u7b14.md"}'),
+    ("raw/笔.md", '"raw/\\347\\254\\224.md"'), ("raw/caf\u00e9.md", "raw/cafe\u0301.md"), ("raw/cafe\u0301.md", "raw/caf\u00e9.md"),
+    ("raw/q.md", "raw/q.md-based"), ("raw/my note.md", "?f=raw/my+note.md"), ("raw/_export/same.md", "See _export/same.md")])
+def test_the_ways_a_path_is_written(repo, name, written):
+    """None of these may end up as 整份可删."""
+    put(repo, f"{F}/{name}", "text\n")
+    put(repo, "raw/same.md", "a file at the root with the same path\n")
+    put(repo, "src/same.md", "and one elsewhere\n")
+    git(repo, "add", "-f", "raw", "src")
+    assert rows(scan(repo))[name]["类别"] == "整份可删"
+    put(repo, f"{F}/design/more.md", written + "\n")
+    assert rows(scan(repo)).get(name, {}).get("类别") in (None, "可能被引用")
+
+
+@pytest.mark.parametrize("code", ["gb18030", "utf-16", "utf-16-le"])
+def test_text_that_is_not_utf8(repo, code):
+    put(repo, f"{F}/design/more.md", "证据在 raw/笔记.md\n".encode(code))
+    put(repo, f"{F}/raw/笔记.md", "x\n")
+    put(repo, f"{F}/raw/old.txt", "我们决定用 B。\n".encode(code))
+    target = scan(repo, read=False)
+    assert "raw/笔记.md" not in rows(target) and rows(target)["raw/old.txt"]["内容已读"] == ""
+    confirm(target, "raw/old.txt", 内容已读="不适用")
+    assert "内容已读" in apply(repo, target, 1) and here(repo, "raw/old.txt")
+
+
+def test_a_damaged_byte_hides_nothing(repo):
+    put(repo, f"{F}/raw/笔记.md", "x\n")
+    for bad in range(1, 5):
+        put(repo, f"{F}/design/more.md", "据".encode()[:1] * bad + "证据在 raw/笔记.md\n".encode())
+        assert "raw/笔记.md" not in rows(scan(repo))
+
+
+def test_committed_folders_are_never_skipped(repo):
+    for name, cited in (("docs/features/worktrees/design/w.md", "a"), ("docs/venv/n.md", "f"), (".worktrees/x.md", "conclusion")):
+        put(repo, name, f"{F}/raw/{cited}.md\n")
+        git(repo, "add", "-f", name)
+    assert not {"raw/a.md", "raw/f.md", "raw/conclusion.md"} & set(rows(scan(repo)))
+
+
+def test_a_linked_local_file_is_read(repo):
+    put(repo.parent, "dot/local.md", f"tracker: github:linked/tracker\n{F}/raw/a.md\n")
+    (repo / "CLAUDE.local.md").symlink_to(repo.parent / "dot/local.md")
+    assert "raw/a.md" not in rows(scan(repo))
+    assert subprocess.run([sys.executable, "-c", "import sys, pathlib, spec_cleanup_scan as s; print(s.tracker_name(pathlib.Path(sys.argv[1])))",
+                           str(repo)], cwd=TOOLS, capture_output=True, text=True).stdout.strip() == "linked/tracker"
+
+
+def test_ignored_notes_and_links_count(repo):
+    put(repo, ".gitignore", "raw/\ndocs/state/\n.scratch/\n")
+    put(repo, ".scratch/h.md", f"{F}/raw/a.md\n")
+    (repo / "docs/latest.txt").symlink_to("features/demo/raw/f.md")
+    assert not {"raw/a.md", "raw/f.md"} & set(rows(scan(repo)))
+
+
+def test_a_page_keeps_what_it_uses(repo):
+    put(repo, f"{F}/raw/rep.html", "<link href='rep_files/s.css'><img src=pics/p%20q.png>")
+    put(repo, f"{F}/raw/rep_files/s.css", "p{}")
+    put(repo, f"{F}/raw/pics/p q.png", b"\x89PNG\0")
+    put(repo, f"{F}/raw/min.html", "<LINK HREF=css/t.css rel=stylesheet><img srcset='one.png 1x, two.png 2x'><script src=m.js></script>")
+    for name, text in (("css/t.css", "@import 'u.css'"), ("css/u.css", "@import 't.css'"), ("one.png", ""), ("two.png", "."),
+                       ("m.js", "import './n.js'"), ("n.js", "1"), ("rep_files/unnamed.js", "2"), ("loose.css", "@import 'loose2.css'"),
+                       ("loose2.css", "@import 'loose.css'")):
+        put(repo, f"{F}/raw/{name}", text)
+    assert {n for n in rows(scan(repo)) if n.endswith((".css", ".js", ".png")) and "site" not in n} == \
+        {"raw/pic.png", "raw/loose.css", "raw/loose2.css"}
+
+
+def test_a_picture_in_another_zone_and_a_twin_folder(repo):
+    put(repo, f"{F}/raw/rep.html", "<img src=../research/p.png>")
+    put(repo, f"{F}/research/p.png", b"\x89PNG\0")
+    for name, days in (("rep1", OLD), ("rep2", OLD), ("rep3", NEW)):
+        put(repo, f"{F}/raw/{name}/page.html", f"<title>{name}</title><link href='look2.css'>", days)
+        put(repo, f"{F}/raw/{name}/look2.css", f"/* {name} */", days)
+    found = rows(scan(repo))
+    assert "research/p.png" not in found and {"raw/rep1", "raw/rep2"} <= set(found) and "raw/rep3" not in found
+
+
+def test_the_list_shows_the_sentence_that_matters(repo):
+    for name in ("one", "two"):
+        put(repo, f"{F}/raw/{name}/look3.css", name)
+    for name in "abcdefghijk":
+        put(repo, f"{F}/design/{name}.html", "<look3>x</look3> look3.css\n")
+    put(repo, f"{F}/design/z.md", "a look3.css\nb look3.css\nKEEP: the evidence is look3.css of the export\n")
+    put(repo, f"{F}/design/tags.html", "<look3>x</look3>\n")
+    row = rows(scan(repo))["raw/one/look3.css"]
+    assert "KEEP" in row["提到它的那句话"] and "还有 4 处" in row["提到它的那句话"] and "tags.html" not in row["引用"]
+
+
+def test_a_page_folder_with_notes_must_be_read(repo):
+    put(repo, f"{F}/raw/old-site/decision.md", "We decided to use B.\n")
+    target = scan(repo, read=False)
+    assert rows(target)["raw/old-site"]["内容已读"] == ""
+    confirm(target, "raw/old-site")
+    assert "内容已读" in apply(repo, target, 1) and here(repo, "raw/old-site")
+
+
+def test_a_repository_inside_raw_is_left_alone(repo):
+    git(repo, "init", "-q", f"{F}/raw/clone")
+    put(repo, f"{F}/raw/clone/x.txt", "x\n")
+    assert "raw/clone" not in scan(repo).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("cited, keep", [
+    (":45", "41-50"), ("#L45-L55", "41-60"), (":45,250", ""), (":45–250", ""), (":45 and 250", ""), (":45 和 :250", ""), (":45/250", ""), ("#L45,#L250", ""), ("#part-3 and line 250", ""),
+    ("#results", "311-315"), ("#nothing", "")])
+def test_which_lines_to_keep(repo, cited, keep):
+    text = sections(30) + "## Results of the pilot\n" + "a\n" * 9 + "## Results\n" + "b\n" * 4 + "## \n"
+    put(repo, f"{F}/raw/big.md", text.replace("part 1 line 5", "part 1\fline 5"))
+    put(repo, f"{F}/design/more.md", f"See raw/big.md{cited}\n")
+    row = rows(scan(repo))["raw/big.md"]
+    assert row["类别"] == "部分清理" and row["保留"].replace("311-316", "311-315") == keep
+
+
+def test_the_commit_date_counts_for_a_committed_file(repo):
+    put(repo, f"{F}/research/young.md", "new text, old modification time\n")
+    git(repo, "add", F + "/research")
+    git(repo, "commit", "-qm", "young", days=NEW)
+    put(repo, f"{F}/research/h.md", "old committed note\n", days=0)
+    found = rows(scan(repo))
+    assert "research/young.md" not in found and "research/h.md" in found  # TST-I
+
+
+def test_an_unclear_name_gets_no_advice(repo):
+    found = rows(scan(repo))
+    for name in ("raw/index.html", "raw/more/index.html", "raw/loose-site/lone.txt"):  # TST-H, and a bare folder name
+        assert found[name]["类别"] == "可能被引用" and not found[name]["建议"] and found[name]["提到它的那句话"]
+
+
+def test_a_path_to_something_else_is_no_reference(repo):
+    put(repo, f"{F}/raw/kit/templates/x.md", "x\n")
+    put(repo, "notes.txt", "The text is in src/app/templates/ and src/templates/x.md.\n")
+    put(repo, "src/templates/x.md", "another\n")
+    git(repo, "add", "src")
+    assert rows(scan(repo))["raw/kit/templates/x.md"]["类别"] == "整份可删"
+    put(repo, "notes.txt", "It was in docs/features/old-name/raw/kit/templates/ before.\n")
+    assert "raw/kit/templates/x.md" not in rows(scan(repo))
+    put(repo, "notes.txt", "It was in docs/features/demo/raw/old-kit/templates/ before.\n")
+    assert rows(scan(repo))["raw/kit/templates/x.md"]["类别"] == "可能被引用"
+
+
+def test_a_bare_folder_name_after_a_variable_is_unclear(repo):
+    put(repo, f"{F}/raw/kit/x.txt", "x\n")
+    put(repo, "run.sh", 'ls "$ROOT"/kit/\n')
+    put(repo, ".worktrees/gone/notes.txt", f"{F}/raw/a.md\n")
+    put(repo, ".gitignore", "raw/\ndocs/state/\n.worktrees/\n")
+    found = rows(scan(repo))
+    assert found["raw/kit/x.txt"]["类别"] == "可能被引用" and found["raw/a.md"]["类别"] == "整份可删"
+
+
+def test_a_path_right_after_chinese_text_is_found(repo):
+    put(repo, "notes.txt", "详见docs/features/demo/raw/a.md，以及目录docs/features/demo/raw/old-site/。\n")
+    assert not {"raw/a.md", "raw/old-site"} & set(rows(scan(repo)))
+
+
+def test_the_cleanups_own_issue_is_no_reference(repo):
+    path = issues(repo)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data[0]["labels"] = [{"name": "feature:spec-cleanup"}]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert "raw/d.md" in rows(scan(repo))
+
+
+def test_a_long_file_keeps_the_section_that_is_cited(repo):
+    row = rows(scan(repo))["raw/long.md"]
+    assert (row["类别"], row["保留"]) == ("部分清理", "21-30")
+
+
+def test_nearly_the_same_is_only_listed(repo):
+    put(repo, f"{F}/raw/a2.md", "note a\n\nsee   f.md\n")
+    text = scan(repo).read_text(encoding="utf-8")
+    assert re.search(r"去掉空白以后相同：.*raw/a\.md.*raw/a2\.md", text.split("## 相近")[1])  # TST-Q
+
+
+def test_the_scan_changes_nothing(repo):
+    side = repo.parent / "side"
+    before, status = {**sums(repo), **{"side/" + k: v for k, v in sums(side).items()}}, git(repo, "status", "--porcelain")
+    scan(repo, read=False)
+    after = {**sums(repo), **{"side/" + k: v for k, v in sums(side).items()}}
+    new = set(after) - set(before)
+    assert {k: v for k, v in after.items() if k not in new} == before and git(repo, "status", "--porcelain") == status
+    assert len(new) == 2 and all("docs/state/spec-cleanup/" in n for n in new)  # TST-I
+    listed = next((side / "docs/state/spec-cleanup").glob("*.md")).read_text(encoding="utf-8")
+    assert "research/h.md" not in listed  # TST-AG: a committed file is listed once
+
+
+def test_a_second_scan_keeps_the_first_list(repo):
+    first = scan(repo)
+    confirm(first, "raw/a.md")
+    text = first.read_text(encoding="utf-8")
+    assert scan(repo) != first and first.read_text(encoding="utf-8") == text
+
+
+def test_a_feature_called_research_is_not_a_zone(repo):
+    put(repo, "docs/features/research/design/research-design.md", "# spec\n")
+    put(repo, f"{F}/features/raw/prd/raw-prd.md", "# spec\n")
+    text = scan(repo).read_text(encoding="utf-8")
+    assert "research-design.md" not in text and "raw-prd.md" not in text
+
+
+def test_the_scan_script_cannot_delete():
+    text = SCAN.read_text(encoding="utf-8")
+    for word in ("unlink", "rmtree", "rmdir", "rename", "git rm", '"rm"', "shutil", "os.replace", "remove(", "truncate", "open("):
+        assert word not in text, word  # TST-Z
+    assert text.count("write_text(") == 1 and "write_bytes" not in text
+
+
+def test_an_unreachable_tracker_is_said_and_refused(repo):
+    fake = repo.parent / "bin"
+    fake.mkdir()
+    (fake / "gh").write_text("#!/bin/sh\nexit 1\n")
+    (fake / "gh").chmod(0o755)
+    target = scan(repo, "--tracker", "some/repo", env={"PATH": f"{fake}:{os.environ['PATH']}"})
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8")  # TST-AB
+    confirm(target, "raw/a.md")
+    assert "没有查 tracker" in apply(repo, target, 1) and here(repo, "raw/a.md")  # TST-M
+    assert "读了 2 个没有关闭的 issue、1 条评论" in scan(repo).read_text(encoding="utf-8")
+
+
+# --- the apply script ---
+
+
+def test_nothing_confirmed_nothing_done(repo):
+    target = scan(repo)
+    before = sums(repo)
+    assert "没有确认过的项" in apply(repo, target, 0) and sums(repo) == before  # TST-J
+
+
+def test_only_the_confirmed_row_goes_to_the_trash_and_can_come_back(repo):
+    target = scan(repo)
+    old = (repo / F / "raw/a.md").read_bytes()
+    confirm(target, "raw/a.md")
+    out = apply(repo, target, 1)
+    assert not here(repo, "raw/a.md") and here(repo, "raw/f.md"), out  # TST-K
+    kept = next((repo / "docs/state/spec-cleanup/trash").glob(f"*/{F}/raw/a.md"))
+    assert kept.read_bytes() == old  # TST-AJ
+    log = (repo / "docs/state/spec-cleanup/log.md").read_text(encoding="utf-8")
+    assert target.name in log and str(kept.relative_to(repo)) in log
+
+
+def test_changed_file_is_skipped(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md", "raw/f.md")
+    (repo / F / "raw/a.md").write_text("changed\n")
+    out = apply(repo, target, 1)
+    assert "扫描以后改过" in out and here(repo, "raw/a.md") and not here(repo, "raw/f.md")  # TST-L
+    assert "跳过" in (repo / "docs/state/spec-cleanup/log.md").read_text(encoding="utf-8")
+
+
+def test_an_expired_list_is_refused(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    late = (datetime.now() - timedelta(days=8)).strftime("%Y-%m-%d %H:%M:%S")
+    target.write_text(re.sub(r"生成时间：.*", f"生成时间：{late}", target.read_text(encoding="utf-8")), encoding="utf-8")
+    assert "过期" in apply(repo, target, 1) and here(repo, "raw/a.md")  # TST-M
+
+
+def test_a_committed_file_is_staged_not_committed(repo):
+    target, head = scan(repo), git(repo, "rev-parse", "HEAD")
+    confirm(target, "research/h.md")
+    apply(repo, target, 1)
+    assert f"D  {F}/research/h.md" in git(repo, "status", "--porcelain") and git(repo, "rev-parse", "HEAD") == head  # TST-N
+
+
+@pytest.mark.parametrize("stdin", ["pipe", "null"])
+def test_without_a_terminal_it_refuses(repo, stdin):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    feed = {"input": "1\n"} if stdin == "pipe" else {"stdin": subprocess.DEVNULL}
+    run = subprocess.run([sys.executable, str(APPLY), str(target), "--issues", str(repo.parent / "issues.json")],
+                         capture_output=True, text=True, **feed)
+    assert run.returncode and "拒绝" in run.stderr and here(repo, "raw/a.md")  # TST-U
+
+
+def test_wrong_number_and_dry_run_change_nothing(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    before = sums(repo)
+    for answer in (2, "y", ""):
+        assert "不对" in apply(repo, target, answer)
+    out = apply(repo, target, flags=["--dry-run"])
+    assert "raw/a.md" in out and "输入" not in out and sums(repo) == before  # TST-V
+
+
+def test_a_damaged_list_reaches_nothing_outside(repo):
+    target = scan(repo)
+    text = target.read_text(encoding="utf-8")
+    outside = put(repo.parent, "outside.md", "x\n")
+    link = repo / F / "raw/link.md"
+    link.symlink_to(repo / F / "raw/b.md")
+    (repo / F / "raw/out").symlink_to(repo.parent)
+    for rel, why in ((f"{F}/design/demo-design.md", "路径不在范围内"), (str(outside), "路径不在范围内"),
+                     (f"{F}/raw/../design/demo-design.md", "路径不在范围内"), (f"{F}/raw/out/outside.md", "路径不在范围内"),
+                     (f"{F}/raw/link.md", "不是普通文件"), (f"{F}/raw", "路径不在范围内")):
+        target.write_text(text, encoding="utf-8")
+        real = repo / rel
+        digest = hashlib.sha256(real.read_bytes()).hexdigest() if real.is_file() else "0"
+        confirm(target, "raw/a.md", 路径=rel, 校验和=digest)
+        before = sums(repo)
+        out = apply(repo, target, 1)
+        assert f"{rel}  {why}" in out, out  # TST-W
+        assert {k: v for k, v in sums(repo).items() if "spec-cleanup/" not in k} == \
+            {k: v for k, v in before.items() if "spec-cleanup/" not in k}
+    assert outside.exists()
+    target.write_text(re.sub(r"工作目录：.*", "工作目录：/elsewhere", text), encoding="utf-8")
+    confirm(target, "raw/a.md")
+    assert "拒绝这份清单" in apply(repo, target, 1) and here(repo, "raw/a.md")
+
+
+def test_a_new_reference_stops_it(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    put(repo, f"{F}/design/demo-design.md", DESIGN + "\nSee `raw/a.md`.\n")
+    assert "已被引用" in apply(repo, target, 1) and here(repo, "raw/a.md")  # TST-X
+
+
+def late(repo, target, change):
+    """Start the script, change something while it waits for the number, then answer."""
+    main, side = pty.openpty()
+    run = subprocess.Popen([sys.executable, "-u", str(APPLY), str(target), "--issues", str(repo.parent / "issues.json")],
+                           stdin=side, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for line in run.stdout:
+        if "输入将要处理的项数" in line:
+            break
+    change()
+    os.write(main, b"1\n")
+    return run.communicate(timeout=60)[0]
+
+
+def test_a_reference_made_while_it_waits(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    out = late(repo, target, lambda: put(repo, f"{F}/design/more.md", "raw/a.md\n"))
+    assert "已被引用" in out and here(repo, "raw/a.md")
+
+
+def test_only_one_run_at_a_time(repo):
+    target, second = scan(repo), []
+    confirm(target, "raw/a.md")
+    late(repo, target, lambda: second.append(apply(repo, target, 1)))
+    assert "正在运行" in second[0] and not here(repo, "raw/a.md")
+
+
+def test_a_changed_reference_stops_it(repo):
+    target = scan(repo)
+    confirm(target, "raw/long.md", "raw/index.html")
+    put(repo, f"{F}/design/demo-design.md", DESIGN + "\n[x](../raw/long.md#part-9) and `../raw/index.html`\n")
+    out = apply(repo, target, 2)
+    assert "引用和扫描时不一样" in out and "已被引用" in out and here(repo, "raw/index.html")
+    assert "## Part 9\n" in (repo / F / "raw/long.md").read_text()
+
+
+def test_a_second_citation_in_the_same_text_stops_it(repo):
+    more = put(repo, f"{F}/design/more.md", "Cost: raw/long.md, part 3\n")
+    target = scan(repo)
+    confirm(target, "raw/long.md", 保留="21-30")
+    confirm(target, "raw/index.html")
+    more.write_text("Cost: raw/long.md, part 3\nProof of the limit: raw/long.md, part 9\n")
+    put(repo, f"{F}/design/demo-design.md", DESIGN + "\nThe only proof of X is index.html.\n")
+    out = apply(repo, target, 2)
+    assert out.count("引用和扫描时不一样") == 2 and here(repo, "raw/index.html")
+    assert "## Part 9\n" in (repo / F / "raw/long.md").read_text()
+
+
+def test_another_category_does_not_free_a_cited_file(repo):
+    for kind in ("整份可删", "可能被引用"):
+        target = scan(repo)
+        confirm(target, "raw/long.md", 类别=kind)
+        assert "已被引用" in apply(repo, target, 1) and here(repo, "raw/long.md")
+
+
+def test_references_elsewhere_are_checked_again(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md", "raw/f.md")
+    put(repo.parent / "side", "docs/draft2.md", "raw/a.md\n")
+    data = json.loads((repo.parent / "issues.json").read_text(encoding="utf-8"))
+    data[1]["body"] = "see raw/f.md"
+    (repo.parent / "issues.json").write_text(json.dumps(data), encoding="utf-8")
+    assert apply(repo, target, 2).count("已被引用") == 2 and here(repo, "raw/a.md") and here(repo, "raw/f.md")
+
+
+def test_the_tracker_is_the_one_of_the_list(repo):
+    log = repo.parent / "asked"
+    (repo.parent / "bin").mkdir()
+    gh = repo.parent / "bin/gh"
+    gh.write_text(f'#!/bin/sh\necho "$@" >> {log}\necho "[[]]"\n')
+    gh.chmod(0o755)
+    env = {"PATH": f"{gh.parent}:{os.environ['PATH']}"}
+    target = scan(repo, "--tracker", "mine/tracker", env=env)
+    confirm(target, "raw/a.md")
+    assert "不是" in apply(repo, target, 1) and here(repo, "raw/a.md")  # --issues names something else
+    main, side = pty.openpty()
+    os.write(main, b"1\n")
+    subprocess.run([sys.executable, str(APPLY), str(target)], stdin=side, capture_output=True, env={**os.environ, **env})
+    assert not here(repo, "raw/a.md") and "repos/mine/tracker/" in log.read_text()
+    assert set(re.findall(r"repos/(\S+?/\S+?)/", log.read_text())) == {"mine/tracker"}
+    again = scan(repo, "--tracker", "mine/tracker", env=env)
+    confirm(again, "raw/f.md")
+    gh.write_text("#!/bin/sh\nexit 1\n")
+    run = subprocess.run([sys.executable, str(APPLY), str(again), "--dry-run"], capture_output=True, text=True, env={**os.environ, **env})
+    assert run.returncode and "查不到 tracker" in run.stderr  # TST-M
+
+
+def test_uncommitted_changes_stay(repo):
+    put(repo, f"{F}/research/h.md", "changed, not committed\n")
+    target = scan(repo)
+    confirm(target, "research/h.md")
+    assert "没提交的改动" in apply(repo, target, 1) and here(repo, "research/h.md")
+
+
+def test_an_error_half_way_puts_everything_back(repo):
+    put(repo, f"{F}/raw/old-site/sub/b.css", "b{}")
+    target = scan(repo)
+    confirm(target, "raw/old-site")
+    folder = repo / F / "raw/old-site/sub"
+    folder.chmod(0o555)
+    out = apply(repo, target, 1)
+    folder.chmod(0o755)
+    assert "跳过" in out and all(here(repo, f"raw/old-site/{n}") for n in ("look.css", "start.html", "sub/b.css"))
+
+
+def test_a_folder_that_cannot_go_is_no_error(repo):
+    put(repo, f"{F}/raw/deep/x/one.txt", "x\n")
+    target = scan(repo)
+    confirm(target, "raw/deep/x/one.txt")
+    (repo / F / "raw/deep").chmod(0o555)
+    out = apply(repo, target, 1)
+    (repo / F / "raw/deep").chmod(0o755)
+    assert "移到了" in out and "跳过" not in out and not here(repo, "raw/deep/x/one.txt")
+
+
+def test_the_file_list_of_a_folder_row_cannot_be_edited(repo):
+    target, page = scan(repo), repo / F / "raw/old-site/look.css"
+    confirm(target, "raw/old-site")
+    old = hashlib.sha256(page.read_bytes()).hexdigest()
+    page.write_text("changed")
+    target.write_text(target.read_text(encoding="utf-8").replace(old, hashlib.sha256(b"changed").hexdigest()), encoding="utf-8")
+    assert "扫描以后改过" in apply(repo, target, 1) and page.exists()
+
+
+def test_names_with_odd_characters(repo):
+    names = ["-dash.txt", "a|b.txt", "back\\slash.txt", "tick`s.txt", "star*[1].txt", "中 文.txt", "$(x).txt"]
+    for name in names:
+        put(repo, f"{F}/raw/odd/{name}", f"text of {name}\n")
+    put(repo, f"{F}/raw/odd/starX1.txt", "stays\n")
+    target = scan(repo)
+    text = target.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(text):
+        if "/raw/odd/" in line and line.startswith("| 整份可删") and "starX1" not in line:
+            text[i] = re.sub(r"\|\s*\|$", "| 确认 |", line)
+    target.write_text("\n".join(text) + "\n", encoding="utf-8")
+    out = apply(repo, target, len(names))
+    assert sorted(p.name for p in (repo / F / "raw/odd").iterdir()) == ["starX1.txt"], out
+    log = (repo / "docs/state/spec-cleanup/log.md").read_text(encoding="utf-8")
+    assert all(f"处理 `{F}/raw/odd/{n}`" in log for n in names)
+
+
+def test_an_unclear_row_can_still_be_confirmed(repo):
+    target = scan(repo)
+    confirm(target, "raw/index.html")
+    apply(repo, target, 1)
+    assert not here(repo, "raw/index.html") and here(repo, "raw/more/index.html")
+
+
+def test_unread_and_not_yet_moved_content_stays(repo):
+    target = scan(repo)
+    confirm(target, "raw/conclusion.md", 类别="先搬再清")
+    confirm(target, "raw/f.md", 内容已读="")
+    confirm(target, "raw/pic.png")
+    out = apply(repo, target, 1)  # the right number: only the picture goes
+    assert "先搬进规格" in out and "“内容已读”栏是空的" in out and not here(repo, "raw/pic.png")
+    assert here(repo, "raw/conclusion.md") and here(repo, "raw/f.md")  # TST-Y
+
+
+def test_a_folder_row_is_checked_file_by_file(repo):
+    site = repo / F / "raw/old-site"
+    target = scan(repo)
+    confirm(target, "raw/old-site")
+    extra = put(repo, f"{F}/raw/old-site/extra.js", "x")
+    assert "不一样" in apply(repo, target, 1) and site.exists()
+    extra.unlink()
+    old = (site / "look.css").read_text()
+    (site / "look.css").write_text("changed")
+    assert "改过" in apply(repo, target, 1) and (site / "start.html").exists()
+    (site / "look.css").write_text(old)
+    apply(repo, target, 1)
+    assert not site.exists()  # TST-AH
+
+
+def test_a_duplicate_stays_when_the_other_copy_changed(repo):
+    target = scan(repo)
+    confirm(target, "raw/k1.md")
+    (repo / F / "raw/k2.md").write_text("changed\n")
+    assert "要保留的那一份" in apply(repo, target, 1) and here(repo, "raw/k1.md")  # TST-AI
+
+
+def test_two_rows_cannot_take_both_copies(repo):
+    target = scan(repo)
+    row = rows(target)["raw/k1.md"]
+    swapped = {"路径": f"{F}/raw/k2.md", "类别": "重复", "校验和": row["校验和"], "保留": f"{F}/raw/k1.md@{row['校验和']}"}
+    confirm(target, "raw/k1.md")
+    confirm(target, "raw/f.md", **swapped)
+    apply(repo, target, 2)
+    assert here(repo, "raw/k1.md") != here(repo, "raw/k2.md")
+
+
+def test_cutting_a_long_file_keeps_the_whole_one_in_the_trash(repo):
+    target = scan(repo)
+    old = (repo / F / "raw/long.md").read_text()
+    confirm(target, "raw/long.md")
+    apply(repo, target, 1)
+    text = (repo / F / "raw/long.md").read_text()
+    assert text.startswith("> ") and "1-20, 31-300" in text.splitlines()[0]
+    assert "## Part 3\n" in text and "Part 2\n" not in text and "Part 4" not in text
+    assert next((repo / "docs/state/spec-cleanup/trash").glob(f"*/{F}/raw/long.md")).read_text() == old  # TST-AJ
+
+
+def test_the_trash_is_emptied_after_30_days_and_a_second_yes(repo):
+    def batch(days):
+        name = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d-120000")
+        return put(repo, f"docs/state/spec-cleanup/trash/{name}/{F}/raw/z{days}.md", "z\n")
+    fresh, due = batch(29), batch(31)
+    out = apply(repo, None, 5)
+    assert "z31.md" in out and "z29.md" not in out and due.exists()
+    run = subprocess.run([sys.executable, str(APPLY), "--repo", str(repo)], input="1\n", capture_output=True, text=True)
+    assert run.returncode and due.exists()
+    apply(repo, None, 1)
+    assert not due.exists() and fresh.exists()  # TST-AK
+    assert "z31.md" in (repo / "docs/state/spec-cleanup/log.md").read_text(encoding="utf-8")
+
+
+def test_no_option_skips_the_question():
+    text = APPLY.read_text(encoding="utf-8")
+    assert set(re.findall(r'add_argument\("(--[a-z-]+)"', text)) == {"--repo", "--dry-run", "--issues"}
+    assert "environ" not in text
+
+
+def test_the_trash_must_be_ignored_by_git(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    put(repo, ".gitignore", "raw/\n")
+    assert "没有忽略" in apply(repo, target, 1) and here(repo, "raw/a.md")
+
+
+def test_the_standard_starts_trimming_with_the_cleanup():
+    steps = re.split(r"(?m)^\d\. ", (TOOLS / "CONTENT-PRIORITY.md").read_text(encoding="utf-8").split("## Trimming procedure")[1])
+    assert "`raw/` and `research/`" in steps[1] and "90 days" in steps[1] and "features/spec-cleanup/" in steps[1]
+    assert not any("comes first" in " ".join(s.split()) for s in steps)
+    assert any("gitignored scratch" in " ".join(s.split()) and "90 days" in s for s in steps[2:])
+    health = (TOOLS / "SPEC-HEALTH.md").read_text(encoding="utf-8").split("## Duplication")[1].split("\n## ")[0]
+    assert "features/spec-cleanup/" in health  # TST-R
+    assert "`CLEANUP.md`" in (TOOLS / "SKILL.md").read_text(encoding="utf-8")

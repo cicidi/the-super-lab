@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 88f4e98 -->
+<!-- SDD reader · source .md · git fe52acf -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -430,7 +430,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
 │       ├── document-standard/   sub-feature：文档标准和 reader HTML
-│       └── research-standard/   sub-feature：研究类题目的文档标准
+│       ├── research-standard/   sub-feature：研究类题目的文档标准
+│       └── spec-cleanup/        sub-feature：清理旧的调研和原始材料
 └── skill-factory/               peer feature：skill 的生产和管理</code></pre>
 <p><strong>peer 还是 sub-feature：</strong> 一项工作如果可以单独写 PRD、单独交付，就放在 <code>docs/features/</code> 下面做 peer feature，不要放进 <code>spec-driven-development/features/</code> 里面。</p>
 <table><thead><tr>
@@ -468,6 +469,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>sub-feature</td>
 <td>研究类题目的文档标准</td>
 <td><a href="features/research-standard/design/research-standard-design.html">research-standard design</a></td>
+</tr>
+<tr>
+<td>spec-cleanup</td>
+<td>sub-feature</td>
+<td>定期清理没人引用的旧调研和原始材料</td>
+<td><a href="features/spec-cleanup/design/spec-cleanup-design.html">spec-cleanup design</a></td>
 </tr>
 </tbody></table>
 <h4 id="子问题归属">子问题归属</h4>
@@ -601,7 +608,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>test-plan</td>
-<td>只有 parent 一份：<a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。sub-feature 不另写</td>
+<td>parent 一份：<a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW）</td>
 </tr>
 <tr>
 <td>reader HTML</td>
@@ -1429,6 +1436,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-13</td>
 <td>术语表：GitHub Pages 不再使用（ARD-DA）</td>
 </tr>
+<tr>
+<td>2026-12-12</td>
+<td>新增 sub-feature spec-cleanup（ARD-CW）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
@@ -1811,7 +1822,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-H。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-Z 通过；workflow 在 master 上通过；<code>localhost:8099/specs/</code> 列出本项目。</p>
 <h3 id="IMPL-W">IMPL-W — wayfinder 轻量改写</h3>
-<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 改 <code>skills/wayfinder/SKILL.md</code>：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。</p>
+<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 改 <code>import-skills/wayfinder/SKILL.md</code>：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。</p>
 <p><strong>依赖：</strong> IMPL-N。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AA 通过。</p>
 <h3 id="IMPL-X">IMPL-X — 复核 5 次加 Claude 核对</h3>
@@ -1895,12 +1906,13 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-AM。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。</p>
 <h3 id="IMPL-AO">IMPL-AO — 加 <code>report</code> 文档类型</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/report-type）</p>
 <p><strong>目标：</strong> 按 ARD-CU 和 document-standard design 的 DSGN-O，让标准和检查认得 <code>report</code>。改 <code>skills/spec-organize/SPEC-STANDARD.md</code> 的类型、路径和必需章节三处。</p>
-<p>改 <code>skills/spec-organize/tests/checks/</code> 下的 <code>doc_types.py</code>、<code>paths.py</code>、<code>sections.py</code>、<code>size.py</code>，并补测试。现状：未开始。</p>
+<p>改 <code>skills/spec-organize/tests/checks/</code> 下的 <code>doc_types.py</code>、<code>paths.py</code>、<code>sections.py</code>、<code>size.py</code>，并补测试。</p>
 <p>还要改三处：<code>checks/parent_complete.py</code>（只有 report 的 feature 怎么算）；<code>checks/research.py</code> 里软件类和研究类不能混用的规则；<code>must_registry.yaml</code> 的 MUST-B，它引的那句话已经改写。</p>
-<p>先定 document-standard 的 QUES-F（行数上限）和 QUES-G（默认只留本地怎么做到），再动 <code>size.py</code>、忽略规则和 <code>tools/build_sdd_site.py</code>。提交到 git 的网站默认不列 report。</p>
+<p>行数上限和“默认只留本地”的做法按 document-standard 的 QUES-F、QUES-G 里 agent 的建议。改 <code>size.py</code>、忽略规则和 <code>tools/build_sdd_site.py</code>。提交到 git 的网站默认不列 report。</p>
 <p><code>SPEC-PRESENTATION.md</code> 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。</p>
-<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。</p>
 <p><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
 <h3 id="IMPL-AP">IMPL-AP — spec-write 里 academic 那一句</h3>
 <p><strong>目标：</strong> 按 ARD-CV 改 <code>skills/spec-write/SKILL.md</code> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。</p>
@@ -2127,6 +2139,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>IMPL-AS 已完成（ARD-DD）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>IMPL-AO 完成</td>
 </tr>
 </tbody></table>
 </div>
@@ -2367,7 +2383,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
 <p>结果：通过 2026-12-13</p>
 <h4 id="TST-AA">TST-AA — wayfinder 执行进度规则</h4>
-<p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<p><strong>目标：</strong> <code>import-skills/wayfinder/SKILL.md</code> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
 <h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
 <p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <h4 id="TST-AC">TST-AC — 页面上的 build 号</h4>
@@ -2394,13 +2410,16 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>有交接的 feature 每题都要答对；没有交接的，「上次做到哪里」答「没有交接」也算对。walter-worker 的自动测试查每一项信息的来源和长度上限。</p>
 <p>结果：通过 2026-12-14</p>
 <p>五个 feature 各开一个新会话，进度、决定、人和路径都答对；交接没写的几条命令和路径答「不知道」。五个会话都说对下一步并读了第一份材料，其中一个检出另开会话跑了只读命令。</p>
+<h4 id="TST-AJ">TST-AJ — <code>report</code> 文档</h4>
+<p><strong>目标：</strong> 一份八节齐全的 <code>report</code> 不报问题，少一节、文件名不带日期、超过 800 行都要报；被忽略的不进网站和 INDEX，用 <code>git add -f</code> 提交的才进；只有 <code>report</code> 的 feature 不要求其他类型；<code>--report</code> 生成的本地网页画得出 Mermaid 图（ARD-CU）。<strong>判定：</strong> Python（<code>test_report_type.py</code>）；图由人在浏览器里看一次。</p>
+<p>结果：通过 2026-12-14</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -2839,6 +2858,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-14</td>
 <td>TST-AI 通过（ARD-DD）</td>
 </tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 TST-AJ：<code>report</code> 文档（ARD-CU，IMPL-AO）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -2896,6 +2919,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>ARD-CX</td>
 <td>2026-12-13</td>
 <td>build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句</td>
+</tr>
+<tr>
+<td>ARD-CW</td>
+<td>2026-12-12</td>
+<td>新增 sub-feature spec-cleanup：<code>raw/</code> 和 <code>research/</code> 里超过三个月、没人引用的内容定期清理，人确认后才删</td>
 </tr>
 <tr>
 <td>ARD-CV</td>
@@ -3454,6 +3482,12 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>代价。</strong> 单看一个内页，看不出它是第几次生成的，要回首页看。</p>
 <p><strong>放弃的方案。</strong> 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 <code>feat/spec-cleanup</code> 用掉，所以这里跳过它。</p>
+<a id="ard-cw"></a>
+<h4 id="ARD-CW">ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期</h4>
+<p><strong>原因。</strong> 用户 2026-12-12 说 <code>raw/</code> 和 <code>research/</code> 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。</p>
+<p><strong>规则。</strong> 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 <a href="features/spec-cleanup/decision-history/spec-cleanup-decision-history.html">spec-cleanup decision-history</a>。</p>
+<p>它有自己的 impl-plan 和 test-plan。design 原来写“test-plan 只有 parent 一份，sub-feature 不另写”，那一行已改成允许这个例外。</p>
+<p><strong>放弃的方案。</strong> 不设保留期，照旧只移不删；把规则并进 document-standard，不单设 sub-feature（agent 考虑过，没有推荐：清理有自己的脚本和测试）。</p>
 <a id="ard-cv"></a>
 <h4 id="ARD-CV">ARD-CV — academic-research-skills 只用于个人课题</h4>
 <p><strong>原因。</strong> 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。</p>
@@ -3468,7 +3502,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>规则。</strong> <code>report</code> 放在 <code>docs/features/&lt;f&gt;/report/</code>，文件名 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，一件事一个文件，一个文件就完整；默认只留本地，用户明说要提交的才提交。必需章节是 Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix。</p>
 <p>假设编号 <code>HYP-A</code>，证据编号 <code>EV-A</code>。细则见 <a href="features/document-standard/design/document-standard-design.html">document-standard design</a> 的 DSGN-O。</p>
 <p>图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 <a href="#ard-ca">ARD-CA</a> 的“只能用静态 SVG”。<code>report</code> 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 QUES-E）。</p>
-<p>检查脚本的改动是 impl-plan 的 IMPL-AO。它做完之前，<code>report/</code> 目录过不了现在的检查。</p>
+<p>检查脚本的改动是 impl-plan 的 IMPL-AO，2026-12-14 做完。</p>
 <p><strong>放弃的方案。</strong> 直接用 <code>synthesis</code>。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。</p>
 <p><strong>出处。</strong> 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #21。</p>
 <a id="ard-ct"></a>
@@ -4177,6 +4211,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-13</td>
 <td>新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付）</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>新增 ARD-CW（sub-feature spec-cleanup）</td>
 </tr>
 <tr>
 <td>2026-12-14</td>
@@ -4979,6 +5017,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>600</td>
 </tr>
 <tr>
+<td><code>report</code></td>
+<td>100–400</td>
+<td>800</td>
+</tr>
+<tr>
 <td><code>raw/</code> 下的文件</td>
 <td>最好不超过 2,000</td>
 <td>不设</td>
@@ -5036,6 +5079,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td><code>docs/features/&lt;f&gt;/raw/**</code></td>
 <td>整个草稿目录，包括 <code>raw/state/</code></td>
+</tr>
+<tr>
+<td><code>docs/features/&lt;f&gt;/report/**</code></td>
+<td>默认不提交；用户明说要提交的那一份除外（DSGN-O）</td>
 </tr>
 <tr>
 <td><code>docs/state/</code></td>
@@ -5138,7 +5185,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table>
 <ul>
-<li>how-to 暂不做机械检查，其他五种按本表检查。<code>report</code> 的检查等 parent impl-plan 的 IMPL-AO 做完才有。</li>
+<li>how-to 暂不做机械检查，其他六种按本表检查。<code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
 <li>design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
 <li>某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。</li>
 </ul>
@@ -5410,7 +5457,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（ARD-CA）。</li>
 </ul>
 <h4 id="document-standard-DSGN-O">DSGN-O — report 怎么写</h4>
-<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。怎么做到见 QUES-G。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（ARD-CU）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 QUES-E。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 的行数上限和检查脚本还没有定，见 QUES-F 和 parent impl-plan 的 IMPL-AO。</p>
+<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。 做法：<code>.gitignore</code> 忽略 <code>docs/features/**/report/</code>，要提交的那一份用 <code>git add -f</code>；网站和 INDEX 只收提交了的。只有 <code>report</code> 的 feature 不要求有其他类型。 想看本地那一份的网页，运行 <code>python3 tools/build_sdd_site.py --report &lt;文件&gt;</code>，它在旁边生成 <code>&lt;文件名&gt;.page.html</code>，图会画出来；别的仓库里的报告也可以。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（ARD-CU）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 QUES-E。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 建议 100 到 400 行，上限 800 行（agent 定，见 QUES-F）。日志原文只摘要用到的几行，全文留在 <code>raw/evidence/</code>。</p>
 <h3 id="document-standard-testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 MUST 和禁止事项，由 parent test-plan 的 TST-A 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
 <h3 id="document-standard-out-of-scope-1">Out of Scope</h3>
@@ -5500,16 +5547,16 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>QUES-F</td>
 <td><code>report</code> 的建议行数和上限是多少（DSGN-O）？</td>
-<td>UNKNOWN，用户没有说</td>
+<td>先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改</td>
 <td>人决定</td>
-<td>是，只挡 parent 的 IMPL-AO</td>
+<td>否</td>
 </tr>
 <tr>
 <td>QUES-G</td>
 <td><code>report</code> 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？</td>
-<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。用户还没确认</td>
+<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。2026-12-14 已照做（DSGN-O），用户可以改</td>
 <td>AI 查完人决定</td>
-<td>是，只挡 parent 的 IMPL-AO</td>
+<td>否</td>
 </tr>
 <tr>
 <td>QUES-H</td>
@@ -5757,6 +5804,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-13</td>
 <td>DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><code>report</code> 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

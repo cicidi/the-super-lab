@@ -3,7 +3,7 @@
 # beside one (skill design, ARD-K, ARD-M).
 # Enable once per clone: git config core.hooksPath tools/git-hooks
 set -euo pipefail
-changed=$(git diff --cached --name-only --diff-filter=ACMR -- ':(glob)skills/*/*.md' ':(glob)personal-skills/*/*.md')
+changed=$(git diff --cached --name-only --diff-filter=ACMR -- ':(glob)skills/*/*.md' ':(glob)import-skills/*/*.md' ':(glob)personal-skills/*/*.md')
 [ -z "$changed" ] && exit 0
 # A folder of shared standards has no SKILL.md and is not a skill.
 dirs=$(printf '%s\n' "$changed" | xargs -n1 dirname | sort -u | while read -r d; do

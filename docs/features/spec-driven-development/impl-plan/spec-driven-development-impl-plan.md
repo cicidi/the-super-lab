@@ -239,7 +239,7 @@ last_verified: 2026-12-12
 
 ## IMPL-W — wayfinder 轻量改写
 
-**目标：** 按 [ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 改 `skills/wayfinder/SKILL.md`：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。
+**目标：** 按 [ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 改 `import-skills/wayfinder/SKILL.md`：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。
 
 **依赖：** IMPL-N。**挡住：** 无。
 
@@ -400,17 +400,19 @@ last_verified: 2026-12-12
 
 ## IMPL-AO — 加 `report` 文档类型
 
+**状态：** 已完成 2026-12-14（分支 feat/report-type）
+
 **目标：** 按 ARD-CU 和 document-standard design 的 DSGN-O，让标准和检查认得 `report`。改 `skills/spec-organize/SPEC-STANDARD.md` 的类型、路径和必需章节三处。
 
-改 `skills/spec-organize/tests/checks/` 下的 `doc_types.py`、`paths.py`、`sections.py`、`size.py`，并补测试。现状：未开始。
+改 `skills/spec-organize/tests/checks/` 下的 `doc_types.py`、`paths.py`、`sections.py`、`size.py`，并补测试。
 
 还要改三处：`checks/parent_complete.py`（只有 report 的 feature 怎么算）；`checks/research.py` 里软件类和研究类不能混用的规则；`must_registry.yaml` 的 MUST-B，它引的那句话已经改写。
 
-先定 document-standard 的 QUES-F（行数上限）和 QUES-G（默认只留本地怎么做到），再动 `size.py`、忽略规则和 `tools/build_sdd_site.py`。提交到 git 的网站默认不列 report。
+行数上限和“默认只留本地”的做法按 document-standard 的 QUES-F、QUES-G 里 agent 的建议。改 `size.py`、忽略规则和 `tools/build_sdd_site.py`。提交到 git 的网站默认不列 report。
 
 `SPEC-PRESENTATION.md` 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。
 
-**依赖：** 无。**挡住：** 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。
+**依赖：** 无。**挡住：** 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。
 
 **Verify:** 在一个子 feature 下放一份八个章节齐全的 report，`python3 tools/run_spec_checks.py` 不报问题；少一个章节时报出来；这份文件默认不出现在 `git status` 里。上面列的其余每一处改动，各在 `skills/spec-organize/tests/` 里补一条测试并通过。
 
@@ -522,3 +524,4 @@ last_verified: 2026-12-12
 | 2026-12-14 | 新增 IMPL-AR：没有 feature 不能改文件，hook 读写交接（ARD-DB、ARD-DC） |
 | 2026-12-14 | 新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD） |
 | 2026-12-14 | IMPL-AS 已完成（ARD-DD） |
+| 2026-12-14 | IMPL-AO 完成 |
