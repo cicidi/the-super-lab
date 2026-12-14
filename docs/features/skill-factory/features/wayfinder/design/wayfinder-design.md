@@ -83,7 +83,7 @@ SKILL.md 说选择会被记下，但没写记在哪里，见 QUES-C。
 
 **DSGN-K spec 和文档审查关口。** 地图走完后先跑 spec-ingest，把所有 brief 的结论分拣好，交给 spec-write 写进 `docs/features/<f>/`（ARD-L）。
 接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。
-通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 1 张母工单和 M 张执行工单（PRD-G、ARD-L）。
+通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 M 张执行工单，挂在地图下；没有地图时才另开 1 张母工单（PRD-G、ARD-L，spec-driven-development 的 ARD-DC）。
 
 **DSGN-L 流水线。** 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、auto-tdd（实现）（PRD-L、ARD-L）。
 
@@ -140,7 +140,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | QUES-B | 默认 tracker 是 GitHub Issues、本地 `.scratch/` 还是 Jira？ | 已定：读 `tracker:` 一行，SDD 用私有仓库 `cicidi/agent-job-tracker`，读写交给 spec-ticket（spec-driven-development 的 ARD-CT） | cicidi | no |
 | QUES-C | 安装时的四个接口选择记在哪里（PRD-E）？ | SKILL.md 说"会记下"，仓库里没有对应配置文件 | cicidi | no |
 | QUES-D | /grilling 和 doc-review 现在分别指哪个 skill？ | 2026-12-12 起 /grilling 并入 research 的访谈方法（ARD-M）；此前指 `skills/grilling/`（grill-with-docs 的 ARD-G）；688cace 已把 doc-review 改成 spec-review | cicidi | no |
-| QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；每个 feature 一张母工单由 spec-ticket 建（ARD-L） | cicidi | no |
+| QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；没有地图的 feature 由 spec-ticket 建一张母工单（ARD-L，spec-driven-development 的 ARD-DC） | cicidi | no |
 | QUES-F | 完整生命周期示例要不要放进 SKILL.md（PRD-I）？ | 只在已删除的导入规格第 8 节 | cicidi | no |
 
 ## Reversibility
@@ -160,3 +160,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-07 | QUES-B 已定；SDD 的地图放私有 tracker，有要定的事才建，claim 改用标签和评论（spec-driven-development 的 ARD-CT） |
 | 2026-12-12 | DSGN-D、DSGN-F、DSGN-G、QUES-D：interview 改用 research 的访谈方法，investigate 接口改名 lookup，调研结果写到 feature 的 `raw/research/`（ARD-M） |
 | 2026-12-12 | spec-review 后：开头注明 SKILL.md 何时跟上；DSGN-G 加一句，调研结论必须写进 brief 的解决评论 |
+| 2026-12-14 | 有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |

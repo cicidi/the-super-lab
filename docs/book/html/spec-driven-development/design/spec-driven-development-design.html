@@ -243,7 +243,7 @@
 <td>具体任务的操作步骤；规则来自三份标准文件</td>
 </tr>
 </tbody></table></div>
-<p>项目里写哪个文件：有 <code>CLAUDE.local.md</code> 就写它，没有就写 <code>CLAUDE.md</code>，两个都没有就问用户要不要新建（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。</p>
+<p>项目里写哪个文件：有 <code>CLAUDE.local.md</code> 就写它，没有就写 <code>CLAUDE.md</code>，两个都没有就问用户要不要新建（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。当前 feature 例外：一律写在 <code>CLAUDE.local.md</code>，没有就新建（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a>）。</p>
 <p>实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <a id="7-deliverable-与测试"></a><a id="dsgn-d"></a>
@@ -809,7 +809,15 @@
 </tr>
 <tr>
 <td>交接清单（handoff）</td>
-<td>停下前写在地图 issue 或母工单下的一条评论：做到哪了、下一步做什么（pipeline design 的 PIPE-H-E）</td>
+<td>停下前写在总 issue 下的一条评论：做了什么、还剩什么、下一步做什么（pipeline design 的 PIPE-H-E）</td>
+</tr>
+<tr>
+<td>总 issue</td>
+<td>一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）</td>
+</tr>
+<tr>
+<td>检出（checkout）、hook</td>
+<td>检出是仓库的主目录，或用 <code>git worktree</code> 另建的工作目录；hook 是 Claude Code 在固定时机自动运行的脚本，和 git 钩子不同</td>
 </tr>
 <tr>
 <td>tracker</td>
@@ -1070,6 +1078,10 @@
 <tr>
 <td>2026-12-07</td>
 <td>术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>术语表：加总 issue、检出和 hook（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）</td>
 </tr>
 <tr>
 <td>2026-12-12</td>

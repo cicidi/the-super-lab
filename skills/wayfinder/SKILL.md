@@ -34,12 +34,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.37"
-  spec_built_at: "2026-12-13"
-  spec_git_sha: "9ba2758"
+  spec_bundle_version: "1.0.40"
+  spec_built_at: "2026-12-14"
+  spec_git_sha: "6a1e9fb"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.37` · built 2026-12-13 · git `9ba2758`
+> **SDD spec bundle** `1.0.40` · built 2026-12-14 · git `6a1e9fb`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -175,14 +175,17 @@ or in one worktree's ignored files.
 `github:cicidi/agent-job-tracker`, one private repo shared by every project.
 spec-ticket owns the tracker setting and the operations wayfinder shares with
 implement: `claim`, `done`, `handoff`, `resume` and single tickets. wayfinder
-runs its own map operations below with `gh --repo <tracker repo>`. The CLAUDE layer stores only the active map issue (or,
-with no map, the ticket), e.g. `cicidi/agent-job-tracker#12` (ARD-CG).
+runs its own map operations below with `gh --repo <tracker repo>`. The CLAUDE layer stores only the feature's main
+issue, in the `Tracker issue:` line of its block: the map, or with no map the parent ticket (ARD-DC).
 
 **When to create a map (ARD-CT).** Only when the work has open decisions:
 questions that need an interview, research or a prototype before anyone knows
 what to build. Clear, small work gets no map. spec-ticket opens one ticket for
 it, and progress and handoff hang on that ticket. This replaces ARD-CH's
-rule that every task gets a map.
+rule that every task gets a map. A feature has one main issue for its whole life
+(ARD-DC): when it already has a parent ticket `[<f>] feature`, turn that issue into the
+map (add the labels and the body) instead of opening another, and keep the map open until
+the feature ends, because its tickets and handoffs hang on it.
 
 **The map and briefs in the tracker:**
 
@@ -221,7 +224,7 @@ rule that every task gets a map.
 4. Take the lowest number. Resolve = comment the answer and `gh issue close <n>`; out of scope =
    comment `out-of-scope: <why>` and `gh issue close <n> --reason "not planned"`.
 
-**Handoff (PIPE-A-G).** Before you stop, run spec-ticket `handoff` on the map
+**Handoff (PIPE-A-G).** Before you stop, and after a PR merges, run spec-ticket `handoff` on the map
 issue. A new branch or worktree joining a feature runs spec-ticket `resume`
 first: it reads the map and the latest `## Handoff` comment, registers the
 branch, and then you give the recap.

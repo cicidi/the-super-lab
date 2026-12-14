@@ -69,7 +69,7 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 移除在新 skill 可用之后进行；引用旧 skill 的文件（`grep -rln 'to-spec\|to-tickets'` 找到的每一个），在同一次改动里改指向。
 顺序是：spec、spec-review、用户审阅、写 SKILL.md、最后移除旧 skill 并改指向（用户 2026-11-24，Q9）。
 
-**PRD-J 每个 feature 一张母工单。** 正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
+**PRD-J 每个 feature 一个总 issue。** 有地图时是地图，否则是母工单（spec-driven-development 的 ARD-DC）。母工单正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
 用户选了方案 B（用户 2026-11-24 审阅回复"B"），见 decision-history 的 ARD-O。
 
 **PRD-K 负责 tracker 上的认领和交接。** 用户说"spec-ticket 用来做交接的 skill"（用户 2026-12-07）。交接放在 feature 一层，新的分支或工作目录接手时先读交接（SDD 的 [ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）。
@@ -95,3 +95,4 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 | 2026-12-07 | 加 PRD-K：认领和交接（ARD-T） |
 | 2026-11-24 | 加 PRD-J：每个 feature 一张母工单（ARD-O） |
 | 2026-11-24 | 背景改为现状：to-tickets 已移除（5370f61） |
+| 2026-12-14 | PRD-J：有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |

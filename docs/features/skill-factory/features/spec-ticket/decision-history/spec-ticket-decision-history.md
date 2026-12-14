@@ -164,6 +164,8 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 被否决的方案：A，不建母工单，只给每张工单打 `feature:<f>` 标签。
 出处：用户 2026-11-24 审阅回复"B"；`skills/wayfinder/SKILL.md` 第 282 行。
 
+**后来的修改。** 有地图的 feature 不再开母工单，工单挂在地图下（spec-driven-development 的 ARD-DC，2026-12-14）。
+
 ## Change Log
 
 | Date | Change |
@@ -175,3 +177,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-11-24 | 加 ARD-Q：链接、锚点和 Parent 退路 |
 | 2026-11-24 | 加 ARD-R：实跑后补清 |
 | 2026-11-24 | 加 ARD-S：Jira 查找、方向核对、ADF 段落 |
+| 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |

@@ -56,7 +56,7 @@
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 走地图（第二种调用）。</strong> 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-J">PRD-J</a>）。 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 交付审查关口。</strong> 走地图第 4a 步：task 类 brief 产出了文件、代码或文档时，关闭前必须过审查（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-F">PRD-F</a>）。 <code>.md</code> 文件用 spec-review（688cace 起），代码用 matt-code-review，都没有时用 Claude 默认审查；没通过就修了再审。 其余三类 brief 跳过这一步，因为它们产出的是知识和决策。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> MkDocs-ready。</strong> 每次建或移文档都顺手跑 doc-organize：维护 INDEX.md，文件名用 kebab-case（小写加连字符）（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-H">PRD-H</a>）。 目录结构对应网站导航；加了新栏目就更新 <code>mkdocs.yml</code> 的导航。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> spec 和文档审查关口。</strong> 地图走完后先跑 spec-ingest，把所有 brief 的结论分拣好，交给 spec-write 写进 <code>docs/features/&lt;f&gt;/</code>（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。 接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。 通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 1 张母工单和 M 张执行工单（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> spec 和文档审查关口。</strong> 地图走完后先跑 spec-ingest，把所有 brief 的结论分拣好，交给 spec-write 写进 <code>docs/features/&lt;f&gt;/</code>（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。 接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。 通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 M 张执行工单，挂在地图下；没有地图时才另开 1 张母工单（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>，spec-driven-development 的 ARD-DC）。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 流水线。</strong> 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、auto-tdd（实现）（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 出处。</strong> frontmatter 写 <code>source_author: mattpocock</code> 和指向原文件的 <code>source_url</code>（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 只写在导入规格里的需求。</strong> 完整生命周期示例只在导入规格第 8 节，SKILL.md 没有（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-I">PRD-I</a>），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 &quot;先写测试计划，再写实现计划&quot;只约束当时的导入工作，不是 skill 的行为（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-K">PRD-K</a>）。 &quot;定终点是第一个 challenge&quot;写成了画地图的一步，不是一个 brief（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
@@ -127,7 +127,7 @@
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>spec 的 issue 该由 to-spec 还是 to-tickets 建（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-G">PRD-G</a>）？</td>
-<td>已定：spec 是文档，不建 issue；每个 feature 一张母工单由 spec-ticket 建（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）</td>
+<td>已定：spec 是文档，不建 issue；没有地图的 feature 由 spec-ticket 建一张母工单（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>，spec-driven-development 的 ARD-DC）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -177,6 +177,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>spec-review 后：开头注明 SKILL.md 何时跟上；<a class="id-ref" href="#DSGN-G">DSGN-G</a> 加一句，调研结论必须写进 brief 的解决评论</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC）</td>
 </tr>
 </tbody></table></div>
       </div>

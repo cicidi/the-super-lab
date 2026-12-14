@@ -245,7 +245,9 @@ last_verified: 2026-11-24
 
 ### TST-AF — skill 写明 tracker 和交接的规则
 
-**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 `tracker:` 一行、issue 带 `feature:<f>` 标签、认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT）。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
+**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 `tracker:` 一行、issue 带 `feature:<f>` 标签、认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
+
+结果：通过 2026-12-14
 
 ### TST-AG — 状态和结果的写法
 
@@ -253,13 +255,23 @@ last_verified: 2026-11-24
 
 结果：通过 2026-12-13
 
+### TST-AH — feature 检查和交接实际走一遍
+
+**目标：** 在没有 feature 的检出里改文件被拦下，补上 feature 后同一次修改能成功；新 worktree 自动带上会话的 feature；关闭会话后 tracker 里多一条自动交接，下一个会话能读到（ARD-DB、ARD-DC）。
+
+**判定：** Python 和 bats 查每个 hook（walter-worker 的 `tests/hooks/`）；再按手工步骤走一遍：开会话、改文件、关会话、重开，结果记进 Change Log。
+
+每个 hook 的测试至少包括：提交时的检查、不拦的几种情况、脚本出错时放行、断网时用本机存的交接、PR 在交接之后才合并、已经有本会话的交接时不重写、密钥被换掉、找不到唯一的总 issue 时不发。
+
+结果：通过 2026-12-14
+
 ## Test Execution Order
 
 1. TST-A：MUST 清单覆盖率不到 100% 就停。
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
-5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -297,7 +309,7 @@ last_verified: 2026-11-24
 | PRD-G | Unverified（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)） |
 | PRD-H | Unverified（「优先用已有的热门 skill」没法自动判定） |
 | PRD-I | Unverified（本表里的 Unverified 标注本身就是这条的落实） |
-| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 `Tracker:` 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则） |
+| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 `Tracker:` 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则）；TST-AH（feature 检查和交接走一遍） |
 | PRD-K | TST-S |
 | PRD-L | TST-P |
 | PRD-M | TST-V |
@@ -384,3 +396,5 @@ document-standard 的 reader PRD：
 | 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |
 | 2026-12-13 | TST-Z 的依据改为 ARD-DA |
 | 2026-12-13 | 新增 TST-AG：状态和结果的写法（ARD-CY） |
+| 2026-12-14 | 新增 TST-AH：feature 检查和交接实际走一遍（ARD-DB、ARD-DC） |
+| 2026-12-14 | TST-AH 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature |

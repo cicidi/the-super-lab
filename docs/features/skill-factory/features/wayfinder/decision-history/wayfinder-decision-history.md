@@ -52,6 +52,8 @@ ARD-E 里"spec 是一个 issue，由 to-spec 建"不再成立：spec 写进 `doc
 [spec-ingest ARD-E](../../spec-ingest/decision-history/spec-ingest-decision-history.md#ard-e)；
 [spec-ticket ARD-H](../../spec-ticket/decision-history/spec-ticket-decision-history.md#ard-h)。
 
+**后来的修改。** 有地图的 feature 不再开母工单，工单挂在地图下（spec-driven-development 的 ARD-DC，2026-12-14）。
+
 ### ARD-A
 
 理由：wayfinder 导入是另一项工作，属于 skill-factory，不是 SDD 的交付物。
@@ -125,3 +127,4 @@ agent 为什么推荐 brief，会话记录已不在本机，属于 UNKNOWN。
 | 2026-11-24 | 新增 ARD-L：流水线改指 spec-ingest / spec-ticket，母工单由 spec-ticket 建 |
 | 2026-12-12 | 新增 ARD-M：interview 和 lookup 两个接口、brief 类型名、调研结果的默认位置 |
 | 2026-12-12 | spec-review 后：ARD-M 补一句调研结论写进 brief；ARD-H 加一行后来的修改 |
+| 2026-12-14 | ARD-L 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |

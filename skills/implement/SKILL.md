@@ -49,6 +49,9 @@ The tracker is the `tracker:` line: the project's `CLAUDE.local.md` first, then
 repo `github:cicidi/agent-job-tracker`. Every tracker change goes through the
 operations in /spec-ticket's "Claim, handoff, resume" section (SDD ARD-CT).
 
+- **A feature before the first edit.** A hook refuses edits in a checkout whose `CLAUDE.local.md`
+  names no feature (SDD ARD-DB). Follow its message: ask the user what the work is, activate the
+  feature, then go on. Never switch the check off to get past it.
 - **Resume first.** On a new branch, worktree or session, run spec-ticket
   `resume` for the feature before anything else.
 - **Pick.** Take a ticket whose blockers are all done. Never start a blocked
@@ -56,7 +59,7 @@ operations in /spec-ticket's "Claim, handoff, resume" section (SDD ARD-CT).
 - **Claim it before the first edit:** spec-ticket `claim`.
 - **Mark it done** once its tests pass and the review is finished: spec-ticket
   `done` (it names the commit).
-- **Stopping early, or the session is ending.** Run spec-ticket `handoff`: the
+- **Stopping early, after a PR merges, or the session is ending.** Run spec-ticket `handoff`: the
   ticket stays claimed and the handoff says what is left, so the next session
   does not have to work it out.
 

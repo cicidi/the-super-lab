@@ -63,8 +63,9 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 - **PIPE-A-E**：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。
 - **PIPE-A-F**：维护和读取 PIPE-H 定义的进度记录；按 PIPE-G 的表推荐 skill。
 - **PIPE-A-G**：停下之前写交接清单；新的分支或工作目录接手 feature 时，先读最新的交接再开始（[tracker 和交接](pipeline-design-tracker.md) 的 PIPE-H-E、PIPE-H-F）。
+- **PIPE-A-H**：检出没有 feature 时不改文件，先按 [每个会话都有 feature](pipeline-design-feature-context.md) 的 PIPE-H-J 补上（ARD-DB）。
 
-PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 spec-ticket 执行（ARD-CT）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交，提交说明要有 `Tracker:` 一行（ARD-CT）和 `Spec-Review:` 一行。只改了文档开头 `version:` 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 `git commit --no-verify` 绕过（ARD-CQ）。
+PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 spec-ticket 执行（ARD-CT），PIPE-A-H 由 walter-worker 的 hook 拦，由 Claude 补（ARD-DB）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交，提交说明要有 `Tracker:` 一行（ARD-CT）和 `Spec-Review:` 一行。只改了文档开头 `version:` 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 `git commit --no-verify` 绕过（ARD-CQ）。
 
 ### PIPE-B — 四个阶段总览
 
@@ -79,7 +80,7 @@ PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 s
 
 ### PIPE-C — Create（立项）
 
-1. 给 feature 起一个暂定名；有要定的事时，在 tracker 里建地图 issue，`feature:` 标签用暂定名，CLAUDE 层只记地图 issue（ARD-CT）。这时还不建目录，目录在 Map 阶段人确认后才建（PIPE-D 第 5 步）。
+1. 给 feature 起一个暂定名；有要定的事时，在 tracker 里建地图 issue，`feature:` 标签用暂定名，CLAUDE 层只记总 issue（ARD-CT、ARD-DC）。这时还不建目录，目录在 Map 阶段人确认后才建（PIPE-D 第 5 步）。
 2. 写一份粗略的 PRD，例如「推荐一台 iPhone 并协助购买」。这时还没有目录，粗略 PRD 先写在地图 issue 的正文里；不要求一次写齐 PIPE-E-B 的五项。
 3. 把搜索和调研得到的背景也写进地图 issue（没有地图时写进 ticket）。目录建好以后，粗略 PRD 要整理成已提交的 PRD，地图不能代替它。
 
@@ -123,7 +124,7 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 
 ### PIPE-H — 进度记录
 
-来源：PRD-J、[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)。进度记录是私有 tracker 里带 `feature:<f>` 标签的 issue：有要定的事时是地图和 brief，否则是 ticket。细则见 [tracker 和交接](pipeline-design-tracker.md)。
+来源：PRD-J、[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)。进度记录是私有 tracker 里带 `feature:<f>` 标签的 issue：总 issue 是地图或母工单，下面挂 brief 和 ticket。细则见 [tracker 和交接](pipeline-design-tracker.md) 和 [每个会话都有 feature](pipeline-design-feature-context.md)。
 
 | 时段 | 记在哪 | 记什么 |
 |---|---|---|
@@ -278,5 +279,6 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-12-05 | PIPE-A-D：不跑审查记在提交说明的 `Spec-Review:` 一行；地图和这一行由 git 钩子检查（ARD-CQ） |
 | 2026-12-05 | 审查后：写明谁能绕过钩子；PIPE-E-B 由 wayfinder 检查；Drawbacks 加钩子的局限 |
 | 2026-12-07 | 进度和交接改放私有 tracker；新增 PIPE-A-G 和分篇 tracker 和交接；钩子改查 `Tracker:` 一行（ARD-CT） |
+| 2026-12-14 | 新增 PIPE-A-H 和分篇「每个会话都有 feature」（ARD-DB、ARD-DC） |
 | 2026-12-12 | 访谈辅助工具的例子改成 research 的访谈方法（find-unknowns 的 IMPL-E） |
 | 2026-12-13 | PIPE-A-C：状态和结果标记由 implement 和 auto-tdd 写（ARD-CY） |

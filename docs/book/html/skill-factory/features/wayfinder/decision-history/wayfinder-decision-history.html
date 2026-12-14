@@ -110,6 +110,7 @@
 <p>理由：grilling 和 grill-with-docs 并入了 research 的访谈方法（find-unknowns 的 ARD-Q），interview 接口的默认实现跟着改。 investigate 一词现在只表示查 bug（find-unknowns 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-Q">PRD-Q</a>），所以查资料的接口改名为 lookup，默认实现仍是 research。 brief 类型 grilling 不改名，是因为 tracker 里已有 issue 带着 <code>wayfinder:grilling</code> 标签，改名要逐个重贴。<a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 的通用词名单要加上这个词。 调研结果默认写到 feature 的 <code>raw/research/</code>，和 find-unknowns 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-T">PRD-T</a> 一致；地图总带着 feature 标签，所以总能找到所属 feature。 被否决的方案：brief 类型也改名；接口名 investigate 不改。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #23、#24。 spec-review 2026-12-12 补充：调研全文在本地，结论必须写进 brief 的解决评论。进度不能只留在一个工作目录的忽略文件里（spec-driven-development 的 ARD-CT）。这一句是 agent 按审查建议写入的，用户没有逐条确认。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：用户说 Matt 的 to-spec 和 to-tickets&quot;可以去掉&quot;（Q5），先建新 skill 再删旧的（Q9）。 <a class="id-ref" href="#ARD-E">ARD-E</a> 里&quot;spec 是一个 issue，由 to-spec 建&quot;不再成立：spec 写进 <code>docs/features/&lt;f&gt;/</code>，spec-ticket 开一张只放链接的母工单。 被否决：保留 to-spec、to-tickets 与新 skill 并存。出处：用户 2026-11-24 审阅回复（会话 80291c19）；commit 5370f61； <a href="../../spec-ingest/decision-history/spec-ingest-decision-history.html#ard-e">spec-ingest ARD-E</a>； <a href="../../spec-ticket/decision-history/spec-ticket-decision-history.html#ard-h">spec-ticket ARD-H</a>。</p>
+<p><strong>后来的修改。</strong> 有地图的 feature 不再开母工单，工单挂在地图下（spec-driven-development 的 ARD-DC，2026-12-14）。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：wayfinder 导入是另一项工作，属于 skill-factory，不是 SDD 的交付物。 SDD（spec-driven-development）是本仓库从 spec 驱动开发的 feature。导入文档最初按用户要求放在它下面（17:58 到 18:01）。 被否决的方案：继续把导入当作 SDD 的 sub-feature。 出处：<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-t">SDD 的 ARD-T</a>。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -152,6 +153,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>spec-review 后：<a class="id-ref" href="#ARD-M">ARD-M</a> 补一句调研结论写进 brief；<a class="id-ref" href="#ARD-H">ARD-H</a> 加一行后来的修改</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#ARD-L">ARD-L</a> 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC）</td>
 </tr>
 </tbody></table></div>
       </div>
