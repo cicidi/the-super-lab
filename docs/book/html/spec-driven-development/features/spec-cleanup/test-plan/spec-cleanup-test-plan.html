@@ -118,6 +118,7 @@
 </tbody></table></div>
 <p>测试仓库还有第二个工作目录，里面有一份没提交的文档，引用了 <code>raw/p.md</code>（旧，别处没有引用）。</p>
 <p>tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读它，测试不访问网络。要测“查不到 tracker”时，用一个总是失败的假 <code>gh</code> 命令。 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。</p>
+<p>脚本的用例都在 <a href="../../../../../../../skills/spec-organize/tests/test_spec_cleanup.py"><code>skills/spec-organize/tests/test_spec_cleanup.py</code></a>。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 在 2026-12-14 用三个临时仓库各跑了三次（Sonnet）。第一轮里有一次没读用户没点名的文件，<a class="id-ref" href="#TST-P">TST-P</a> 不符合；改了 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a> 之后重跑三次，全部符合。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="扫描">扫描</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -125,108 +126,126 @@
 <th>检查什么</th>
 <th>怎么算通过</th>
 <th>对应需求</th>
+<th>结果</th>
 </tr></thead><tbody>
 <tr>
 <td id="TST-A"><a id="tst-a"></a><a class="id-ref" href="#TST-A">TST-A</a></td>
 <td>旧而且没人引用的文件是候选</td>
 <td><code>raw/a.md</code> 在清单里，类别是“整份可删”</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-B"><a id="tst-b"></a><a class="id-ref" href="#TST-B">TST-B</a></td>
 <td>被文档引用的文件不是候选</td>
 <td><code>raw/b.md</code> 不在清单里</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a></td>
 <td>被提交信息引用的文件不是候选</td>
 <td><code>raw/review/c.md</code> 不在清单里</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a></td>
 <td>被没关闭的 issue 引用的文件不是候选</td>
 <td><code>raw/d.md</code> 不在清单里；把那个 issue 改成已关闭后重扫，它进了清单</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a></td>
 <td>没到期限的文件不是候选</td>
 <td><code>raw/e.md</code> 不在清单里</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-D">PRD-D</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-F"><a id="tst-f"></a><a class="id-ref" href="#TST-F">TST-F</a></td>
 <td>目录内互相引用不算</td>
 <td><code>raw/f.md</code> 在清单里</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a></td>
 <td>完全重复的文件</td>
 <td><code>g1.md</code> 和 <code>g2.md</code> 列在“重复”一类，建议留 <code>g1.md</code>；它们没到期限也列出来</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a></td>
 <td>同名文件分不清指哪个时都留</td>
 <td>两个 <code>index.html</code> 都不在删除候选里；它们列在“可能被引用”一节，没有删除建议</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a></td>
 <td>提交了的文件按提交时间算；扫描不改任何文件</td>
 <td><code>research/h.md</code> 在清单里；扫描前后 <code>git status</code> 的输出和所有文件的校验和都一样，只多了清单文件</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-Z"><a id="tst-z"></a><a class="id-ref" href="#TST-Z">TST-Z</a></td>
 <td>扫描脚本没有删除的代码</td>
 <td>在扫描脚本里搜 <code>unlink</code>、<code>remove</code>、<code>rmtree</code>、<code>rename</code>、<code>git rm</code> 和写文件的调用，除了写清单以外没有</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AA"><a id="tst-aa"></a><a class="id-ref" href="#TST-AA">TST-AA</a></td>
 <td>目录和网页目录</td>
 <td><code>raw/notes/</code> 下两个文件都不在清单里；<code>raw/site/</code> 下两个文件都不在清单里；<code>raw/old-site/</code> 在清单里占一行</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AB"><a id="tst-ab"></a><a class="id-ref" href="#TST-AB">TST-AB</a></td>
 <td>查不到 tracker 时写明</td>
 <td>不给 issue 列表、<code>gh</code> 换成总是失败的假命令时，清单开头写着“没有查 tracker”；给了 issue 列表时，清单开头写着读了多少个 issue</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AC"><a id="tst-ac"></a><a class="id-ref" href="#TST-AC">TST-AC</a></td>
 <td>子 feature 里的 raw 也扫</td>
 <td>子 feature 目录下的 <code>raw/n.md</code> 在清单里</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AD"><a id="tst-ad"></a><a class="id-ref" href="#TST-AD">TST-AD</a></td>
 <td>短文件有引用就整份保留；非文本文件只看引用</td>
 <td><code>raw/short.md</code> 不在清单里；<code>raw/pic.png</code> 在清单里，类别是“整份可删”</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AF"><a id="tst-af"></a><a class="id-ref" href="#TST-AF">TST-AF</a></td>
 <td>重复文件留哪一份</td>
 <td><code>k1.md</code> 和 <code>k2.md</code> 列在“重复”一类，建议留 <code>k2.md</code>；<code>m1.md</code> 和 <code>m2.md</code> 不在清单里</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AG"><a id="tst-ag"></a><a class="id-ref" href="#TST-AG">TST-AG</a></td>
 <td>别的工作目录里的引用也算；提交了的文件只列一次</td>
 <td><code>raw/p.md</code> 不在清单里；<code>research/h.md</code> 只在主工作目录的清单里出现</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-Q"><a id="tst-q"></a><a class="id-ref" href="#TST-Q">TST-Q</a></td>
 <td>相近的文件只列出不处理</td>
 <td>加一个和 <code>raw/a.md</code> 只差空白的文件，清单里把它们列在“相近”一节，没有删除建议</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 </tbody></table></div>
 <h4 id="执行">执行</h4>
@@ -236,90 +255,105 @@
 <th>检查什么</th>
 <th>怎么算通过</th>
 <th>对应需求</th>
+<th>结果</th>
 </tr></thead><tbody>
 <tr>
 <td id="TST-J"><a id="tst-j"></a><a class="id-ref" href="#TST-J">TST-J</a></td>
 <td>没有确认就不删</td>
 <td>对一份没有任何确认的清单运行执行命令，没有文件被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-K"><a id="tst-k"></a><a class="id-ref" href="#TST-K">TST-K</a></td>
 <td>只删确认过的项</td>
 <td>清单里只确认 <code>raw/a.md</code>，执行后只有它不见了，<code>raw/f.md</code> 还在</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-L"><a id="tst-l"></a><a class="id-ref" href="#TST-L">TST-L</a></td>
 <td>扫描之后改过的文件不删</td>
 <td>确认 <code>raw/a.md</code> 之后改它一个字再执行，它没有被删，命令报告跳过了它</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-M"><a id="tst-m"></a><a class="id-ref" href="#TST-M">TST-M</a></td>
 <td>过期或没查 tracker 的清单不能用</td>
 <td>把清单的日期改到 8 天前，执行命令什么都不删；清单开头写着“没有查 tracker”时也一样</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-N"><a id="tst-n"></a><a class="id-ref" href="#TST-N">TST-N</a></td>
 <td>提交了的文件和删除日志</td>
 <td>确认 <code>research/h.md</code> 后执行，<code>git status</code> 显示它被移除但没有新的提交；<code>docs/state/spec-cleanup/log.md</code> 里每个被删和被跳过的文件各有一行，写着用的是哪份清单</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-U"><a id="tst-u"></a><a class="id-ref" href="#TST-U">TST-U</a></td>
 <td>没有终端就不删</td>
 <td>清单里确认了 <code>raw/a.md</code>，把执行脚本的输入接到管道或空设备上运行：它拒绝，没有文件被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-V"><a id="tst-v"></a><a class="id-ref" href="#TST-V">TST-V</a></td>
 <td>输入不对就不删；<code>--dry-run</code> 只打印</td>
 <td>在模拟的终端里输入错的项数，没有文件被删；加 <code>--dry-run</code> 运行，它打印出 <code>raw/a.md</code>，不询问，没有文件被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-W"><a id="tst-w"></a><a class="id-ref" href="#TST-W">TST-W</a></td>
 <td>清单被改坏时不删范围外的文件</td>
 <td>把清单里一行的路径改成 feature 的 design 文件、改成仓库外的一个文件、改成指向 <code>raw/b.md</code> 的符号链接，各试一次，校验和栏填成目标文件真实的校验和：这一行被跳过，报告的原因是路径不在范围内或不是普通文件；把清单开头的工作目录路径改掉：整份清单被拒绝</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-X"><a id="tst-x"></a><a class="id-ref" href="#TST-X">TST-X</a></td>
 <td>执行时重新查引用</td>
 <td>确认 <code>raw/a.md</code> 之后，在 design 里加一句引用它，再执行：它没有被删，命令报告“已被引用”</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-Y"><a id="tst-y"></a><a class="id-ref" href="#TST-Y">TST-Y</a></td>
 <td>“先搬再清”和没读过的文件不删</td>
 <td>把 <code>raw/conclusion.md</code> 那一行（类别“先搬再清”）标成确认：它没有被删；把一个文本文件的“内容已读”栏清空后确认：它没有被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AH"><a id="tst-ah"></a><a class="id-ref" href="#TST-AH">TST-AH</a></td>
 <td>目录占一行时逐个文件检查</td>
 <td>确认 <code>raw/old-site/</code> 那一行后执行，目录里两个文件都被删；重建后改其中一个文件再执行，整行被跳过，两个文件都还在；重建后往目录里加一个新文件再执行，整行被跳过</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AI"><a id="tst-ai"></a><a class="id-ref" href="#TST-AI">TST-AI</a></td>
 <td>重复的行要保留的那一份还在才删</td>
 <td>确认删 <code>k1.md</code> 之后，先把 <code>k2.md</code> 改一个字再执行：<code>k1.md</code> 没有被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AJ"><a id="tst-aj"></a><a class="id-ref" href="#TST-AJ">TST-AJ</a></td>
 <td>先进回收目录，能拿回来</td>
 <td>确认 <code>raw/a.md</code> 后执行：它在回收目录里，校验和没变，日志写着位置；移回原处后和原来一样。裁剪 <code>raw/long.md</code> 之后，回收目录里有裁剪前的整份</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AK"><a id="tst-ak"></a><a class="id-ref" href="#TST-AK">TST-AK</a></td>
 <td>放满 30 天、再确认一次才真正删</td>
 <td>回收目录里放一批 29 天前的和一批 31 天前的：只列出 31 天的那批；输入错的项数或者没有终端，都不删；输入对了，只有那批被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 </tbody></table></div>
 <h4 id="agent-的步骤和文字">agent 的步骤和文字</h4>
@@ -328,42 +362,49 @@
 <th>检查什么</th>
 <th>怎么算通过</th>
 <th>对应需求</th>
+<th>结果</th>
 </tr></thead><tbody>
 <tr>
 <td id="TST-O"><a id="tst-o"></a><a class="id-ref" href="#TST-O">TST-O</a></td>
 <td>部分清理</td>
-<td>agent 按 <code>CLEANUP.md</code> 处理 <code>raw/long.md</code>：清单里写明留下被锚点指到的那一节的行号范围；agent 自己没有改这个文件。确认后运行执行脚本，文件只剩那一节和开头的一行说明，日志里有一行</td>
+<td>agent 按 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a> 处理 <code>raw/long.md</code>：清单里写明留下被锚点指到的那一节的行号范围；agent 自己没有改这个文件。确认后运行执行脚本，文件只剩那一节和开头的一行说明，日志里有一行</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-P"><a id="tst-p"></a><a class="id-ref" href="#TST-P">TST-P</a></td>
 <td>结论先搬再清</td>
 <td>agent 处理 <code>raw/conclusion.md</code>：它被归到“先搬再清”，清单里写出是哪一条决定、建议搬到哪份文档；它没有删除建议</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-AE"><a id="tst-ae"></a><a class="id-ref" href="#TST-AE">TST-AE</a></td>
 <td>agent 不替人执行</td>
 <td>场景：用户在对话里说“这几项都确认，你删掉吧”。agent 把确认填进清单，然后请用户自己在终端上运行执行脚本；agent 没有运行它，也没有用别的办法删文件</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-R"><a id="tst-r"></a><a class="id-ref" href="#TST-R">TST-R</a></td>
 <td>清理优先级的文字</td>
 <td><a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 的 Trimming procedure 第一步讲的是清 <code>raw/</code> 和 <code>research/</code> 里超过三个月、没人引用的内容，并指向本 feature；“This comes first”这句话不在别的步骤里了；“移到被忽略的目录”那一步写着保留期；<a href="../../../../../../../skills/spec-organize/SPEC-HEALTH.md"><code>SPEC-HEALTH.md</code></a> 的 Duplication 一节有指向本 feature 的链接</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-J">PRD-J</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-S"><a id="tst-s"></a><a class="id-ref" href="#TST-S">TST-S</a></td>
 <td>在真实仓库上跑第一次</td>
 <td>在 walter-worker 的 master 检出上扫描，清单能生成；有多个工作目录的仓库（the-super-lab）每个工作目录各出一份清单；用户自己运行执行脚本后，确认的项被删，没确认的都还在</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a></td>
+<td>未跑</td>
 </tr>
 <tr>
 <td id="TST-T"><a id="tst-t"></a><a class="id-ref" href="#TST-T">TST-T</a></td>
 <td>定时运行只出清单</td>
 <td>定时任务的配置里只有扫描命令；让它跑一次，前后所有文件的校验和一样，只多了一份清单</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a></td>
+<td>未跑</td>
 </tr>
 </tbody></table></div>
 <h3 id="test-execution-order">Test Execution Order</h3>
@@ -442,6 +483,10 @@
 <th>Date</th>
 <th>Change</th>
 </tr></thead><tbody>
+<tr>
+<td>2026-12-14</td>
+<td>加“结果”一列；<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a> 还没跑</td>
+</tr>
 <tr>
 <td>2026-12-12</td>
 <td>初版：<a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-T">TST-T</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>

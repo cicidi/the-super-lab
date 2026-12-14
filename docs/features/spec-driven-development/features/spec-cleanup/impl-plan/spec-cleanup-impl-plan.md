@@ -4,7 +4,7 @@ type: impl-plan
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-14
 ---
 
 # Spec Cleanup — 实现计划
@@ -25,6 +25,8 @@ last_verified: 2026-12-12
 
 ## IMPL-A — 扫描命令
 
+**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
+
 **目标：** 写扫描脚本 `skills/spec-organize/spec_cleanup_scan.py`，只读。
 它接收仓库路径，按 design 的 DSGN-B 找文件，按 DSGN-C 算多旧，按 DSGN-D 在三处查引用（包括同名文件、目录和网页目录的规则），按 DSGN-E 和 DSGN-H 分类，按 DSGN-I 写出清单。
 查 tracker 用 `gh`，仓库由参数给出，要把没关闭的 issue 读完；查不到时在清单开头写明。
@@ -37,6 +39,8 @@ last_verified: 2026-12-12
 
 ## IMPL-B — 执行命令
 
+**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
+
 **目标：** 写执行脚本 `skills/spec-organize/spec_cleanup_apply.py`，和扫描脚本是两个文件。它读一份清单，按 design 的 DSGN-J 做：输入不是终端就拒绝；先打印再要人当场输入项数；`--dry-run` 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件移到回收目录，提交了的文件用 `git rm` 且不提交；写日志。
 回收目录按 DSGN-N 做：裁剪前先留一份；列出放满 30 天的项，再要人输入一次项数才真正删除。
 部分清理（DSGN-F）也由它做：按清单里写的行号范围留下那几节，在开头加一行说明。
@@ -47,6 +51,8 @@ last_verified: 2026-12-12
 **Verify:** test-plan 的 TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK 通过；TST-O 里裁剪的那一半通过。
 
 ## IMPL-C — agent 的步骤
+
+**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
 
 **目标：** 写 `skills/spec-organize/CLEANUP.md`，讲 agent 在扫描和执行之间做的两件事：判断部分被引用的文件留哪几节，把行号范围写进清单（DSGN-F）；找出还没进规格的结论，并填“内容已读”栏（DSGN-G）。
 这份文件要写明：agent 不运行执行脚本，把清单交给人，由人在终端上运行。
@@ -59,6 +65,8 @@ spec-organize 属于 spec bundle（一起发布、带同一个版本号的一组
 
 ## IMPL-D — 改标准的文字
 
+**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
+
 **目标：** 按 design 的 DSGN-L 改两份文件：`skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure 最前面加一步，改掉原来第一步里的“This comes first”，在“移到被忽略的目录”那一步补一句；`skills/spec-organize/SPEC-HEALTH.md` 的 Duplication 一节加链接。
 `skills/spec-organize/tests/must_registry.yaml` 按行引用标准里的句子；如果引的句子挪了位置，要刷新它。
 
@@ -68,7 +76,11 @@ spec-organize 属于 spec bundle（一起发布、带同一个版本号的一组
 
 ## IMPL-E — 在 walter-worker 上跑第一次
 
+**状态：** 未开始
+
 **目标：** 对 walter-worker 的 master 检出运行扫描，agent 按 `CLEANUP.md` 读候选，把清单交给用户确认，然后由用户自己在终端上运行执行脚本。
+只读预览（2026-12-14，没有写清单）：walter-worker 有 60 行候选，59 行在 `raw/html-ppt` 下，都是“可能被引用”；the-super-lab 没有候选。
+清单要等脚本合并、装好之后再生成，因为它只有 7 天有效。
 2026-12-12 的试算给出 132 个候选，几乎都在 `docs/features/self-evolving-agent/raw/demo-html` 和 `raw/html-ppt`。按本设计算出的数只会更少，因为还要查提交信息和 tracker。
 walter-worker 有 18 个提交到 git 的 `research/` 文件。它们如果成了候选，删除之后的提交由用户决定。
 the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有超过三个月的文件。
@@ -78,6 +90,8 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 **Verify:** test-plan 的 TST-S 通过。
 
 ## IMPL-F — 定时扫描
+
+**状态：** 未开始
 
 **目标：** 把扫描命令挂到定时任务上。挂在哪里、多久一次，先答 design 的 QUES-E。
 定时任务里只能出现扫描命令。
@@ -104,6 +118,7 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 
 | Date | Change |
 |------|--------|
+| 2026-12-14 | IMPL-A 到 IMPL-D 已完成；加状态行；IMPL-E 写上只读预览的结果 |
 | 2026-12-12 | 初版：IMPL-A 到 IMPL-F（ARD-A 到 ARD-I） |
 | 2026-12-13 | 独立审查后：扫描和执行分成两个文件；IMPL-B 加终端确认、复查和裁剪；IMPL-E 由用户运行执行脚本；QUES-G 阻塞 IMPL-B |
 | 2026-12-13 | QUES-G 已定：IMPL-B 加回收目录和到期清空（ARD-J），不再阻塞 |
