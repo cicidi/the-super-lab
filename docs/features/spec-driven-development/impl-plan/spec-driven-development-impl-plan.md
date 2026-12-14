@@ -444,7 +444,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AS — 新会话一开始就有固定信息
 
-**状态：** 进行中
+**状态：** 已完成 2026-12-14（the-super-lab PR #20、#21，walter-worker PR #91、#93）
 
 **目标：** 按 ARD-DD 和 PIPE-H-M 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。
 
@@ -521,3 +521,4 @@ last_verified: 2026-12-12
 | 2026-12-13 | 新增 IMPL-AQ：任务状态、测试结果，和代码一起交付（ARD-CY、ARD-CZ） |
 | 2026-12-14 | 新增 IMPL-AR：没有 feature 不能改文件，hook 读写交接（ARD-DB、ARD-DC） |
 | 2026-12-14 | 新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD） |
+| 2026-12-14 | IMPL-AS 已完成（ARD-DD） |

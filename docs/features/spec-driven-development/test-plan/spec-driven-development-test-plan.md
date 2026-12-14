@@ -273,7 +273,9 @@ last_verified: 2026-11-24
 
 有交接的 feature 每题都要答对；没有交接的，「上次做到哪里」答「没有交接」也算对。walter-worker 的自动测试查每一项信息的来源和长度上限。
 
-结果：未跑
+结果：通过 2026-12-14
+
+五个 feature 各开一个新会话，进度、决定、人和路径都答对；交接没写的几条命令和路径答「不知道」。五个会话都说对下一步并读了第一份材料，其中一个检出另开会话跑了只读命令。
 
 ## Test Execution Order
 
@@ -409,3 +411,4 @@ document-standard 的 reader PRD：
 | 2026-12-14 | 新增 TST-AH：feature 检查和交接实际走一遍（ARD-DB、ARD-DC） |
 | 2026-12-14 | TST-AH 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature |
 | 2026-12-14 | 新增 TST-AI：新会话只凭开场内容答题（ARD-DD） |
+| 2026-12-14 | TST-AI 通过（ARD-DD） |

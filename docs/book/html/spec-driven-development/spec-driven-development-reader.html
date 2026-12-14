@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 1b77ace -->
+<!-- SDD reader · source .md · git 88f4e98 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1917,7 +1917,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-AS。</p>
 <p><strong>Verify:</strong> TST-AF、TST-AH 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；walter-worker 的 <code>bats tests/hooks/</code> 通过。</p>
 <h3 id="IMPL-AS">IMPL-AS — 新会话一开始就有固定信息</h3>
-<p><strong>状态：</strong> 进行中</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（the-super-lab PR #20、#21，walter-worker PR #91、#93）</p>
 <p><strong>目标：</strong> 按 ARD-DD 和 PIPE-H-M 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。</p>
 <p><strong>依赖：</strong> IMPL-AR。</p>
 <p><strong>挡住：</strong> 无。</p>
@@ -2123,6 +2123,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>IMPL-AS 已完成（ARD-DD）</td>
 </tr>
 </tbody></table>
 </div>
@@ -2388,7 +2392,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> 新开的会话不用工具、不问用户，就能说清这个 feature 的进度、问题、决定、人、项目路径、依赖、该读的文件和运行方法（ARD-DD）。</p>
 <p><strong>判定：</strong> 手工。在至少三个 feature 的检出里各开一个新会话，问同样的十题，答案逐条和仓库、feature 记录、tracker 对照。再让其中一个会话说出下一步并动手的第一条命令。</p>
 <p>有交接的 feature 每题都要答对；没有交接的，「上次做到哪里」答「没有交接」也算对。walter-worker 的自动测试查每一项信息的来源和长度上限。</p>
-<p>结果：未跑</p>
+<p>结果：通过 2026-12-14</p>
+<p>五个 feature 各开一个新会话，进度、决定、人和路径都答对；交接没写的几条命令和路径答「不知道」。五个会话都说对下一步并读了第一份材料，其中一个检出另开会话跑了只读命令。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>
@@ -2829,6 +2834,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>新增 TST-AI：新会话只凭开场内容答题（ARD-DD）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>TST-AI 通过（ARD-DD）</td>
 </tr>
 </tbody></table>
 </div>
