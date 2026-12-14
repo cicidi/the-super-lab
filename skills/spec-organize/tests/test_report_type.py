@@ -1,4 +1,4 @@
-"""TST-AH: the `report` document type (document-standard DSGN-O, ARD-CU)."""
+"""TST-AJ: the `report` document type (document-standard DSGN-O, ARD-CU)."""
 
 import subprocess
 import sys

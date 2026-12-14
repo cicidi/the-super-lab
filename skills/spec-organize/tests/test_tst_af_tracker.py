@@ -1,4 +1,4 @@
-"""TST-AF: wayfinder, spec-ticket and implement state the tracker and handoff rules (parent ARD-CT)."""
+"""TST-AF: wayfinder, spec-ticket and implement state the tracker and handoff rules (parent ARD-CT, ARD-DC)."""
 
 from pathlib import Path
 
@@ -21,6 +21,9 @@ REQUIRED = {
         "resume creates nothing": "`resume` creates nothing",
         "handoff template heading": "## Handoff — <date> — <branch> @ <worktree>",
         "handoff fields never blank": "Every line is filled in",
+        "handoff carries the session id": "<!-- session:<session id> -->",
+        "one main issue per feature": "A feature has exactly one main issue",
+        "tickets hang under the map": "uses the map as the parent",
         "resume registers the branch": "branch: <branch> @ <worktree>",
         "one ticket for clear small work": "### ticket — one ticket for clear, small work",
         "doc links stay on the code repo": "still point at the **code** repo",
@@ -33,11 +36,13 @@ REQUIRED = {
         "frontier ignores not-planned blockers": "a blocker closed as not planned still",
         "queries filter by feature": "**Every query filters by `feature:<f>`**",
         "handoff before stopping": "run spec-ticket `handoff` on the map",
+        "a parent ticket becomes the map": "turn that issue into the\nmap",
     },
     "implement": {
         "resume first": "run spec-ticket\n  `resume`",
         "claim via spec-ticket": "spec-ticket `claim`",
         "handoff when stopping": "Run spec-ticket `handoff`",
+        "no edit without a feature": "names no feature (SDD ARD-DB)",
         "global tracker line": "`~/.claude/CLAUDE.md`",
     },
 }
@@ -57,8 +62,9 @@ def test_spec_ticket_handoff_template_matches_the_design():
     skill = (SKILLS / "spec-ticket/SKILL.md").read_text(encoding="utf-8")
     fields = [line.split(":")[0] for line in design.read_text(encoding="utf-8").splitlines()
               if line.startswith("- ") and ":" in line and line.split(":")[0] in (
-                  "- phase", "- 本次做了", "- 已认领没做完", "- 已决定还没写进 spec", "- 没提交或没推送的改动",
-                  "- 阻塞中的问题", "- 怎么运行和测试", "- 下一步")]
-    assert len(fields) == 8, fields
+                  "- phase", "- 本次做了", "- 还没做的", "- 已认领没做完", "- 已决定还没写进 spec",
+                  "- 没提交、没推送或没合并的改动", "- 重要决定和原因", "- 阻塞中的问题", "- 文件在哪",
+                  "- 怎么运行和测试", "- 容易踩的坑", "- 下一步")]
+    assert len(fields) == 12, fields
     for field in fields:
         assert f"\n{field}:" in skill, field

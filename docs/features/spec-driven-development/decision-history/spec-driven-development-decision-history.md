@@ -24,6 +24,9 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DD | 2026-12-14 | 会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜 |
+| ARD-DC | 2026-12-14 | 交接要写还没做的、重要决定和原因、文件在哪、容易踩的坑；会话开始时由 hook 读，关闭时由 hook 补写 |
+| ARD-DB | 2026-12-14 | 检出没有 feature 时，hook 拦住 Claude 改文件和提交，不再只提醒 |
 | ARD-DA | 2026-12-13 | 网站部署到本机 `http://localhost:8099/specs/`，和 coworker dashboard 同一个网站，用 `/spec-publish`；不再用 GitHub Pages；取代 ARD-CD |
 | ARD-CZ | 2026-12-13 | 改了行为、决定、任务或测试，design、impl-plan、test-plan 在同一个 PR 里一起改；test-plan 是交付的一部分 |
 | ARD-CY | 2026-12-13 | impl-plan 的每个任务有一行状态，test-plan 的每个用例有一个结果；做完任务、跑完测试的 skill 负责写 |
@@ -131,6 +134,56 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-dd"></a>
+
+### ARD-DD — 会话开始时给出固定信息
+
+**原因。** 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。
+
+从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。
+
+**规则。** 见 [PIPE-H-M](../features/pipeline/design/pipeline-design-feature-context.md)。
+
+一个 feature 还没有总 issue 时，自动交接先开一个。不开的话，它永远不会有交接，新会话也就不知道做到哪里。
+
+**代价。** 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。
+
+**放弃的方案。** 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。
+
+本条补充 [ARD-DC](#ard-dc)：交接里命令写完整，路径写绝对路径。
+
+<a id="ard-dc"></a>
+
+### ARD-DC — 交接写得更全，由 hook 读和补写
+
+**原因。** 用户 2026-12-14 指出，交接只写做了什么不够，还要写没做的和接下来做的。同一天查到 tracker 里的交接大多过时：PR 合并以后没有人补写。
+
+**规则。** 格式见 [PIPE-H-E](../features/pipeline/design/pipeline-design-tracker.md)，时机见 [PIPE-H-L](../features/pipeline/design/pipeline-design-feature-context.md)。
+
+一个 feature 只有一个总 issue：有地图时是地图，否则是母工单。它定了就不换，feature 结束才关。每次交接是它下面的一条评论。用户同意关闭会话时自动往私有 tracker 发评论，并标明是自动生成。
+
+**代价。** 自动交接由 LLM 根据会话记录写，可能漏掉或写错。发出前过滤密钥，但不能保证没有遗漏。
+
+**放弃的方案。** 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。
+
+本条改的是 [ARD-CT](#ard-ct)：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。
+
+**后来的修改。** [ARD-DD](#ard-dd) 补充：会话开始时除了交接，还给出固定信息。
+
+有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket ARD-O 和 wayfinder ARD-L 跟着改。
+
+<a id="ard-db"></a>
+
+### ARD-DB — 没有 feature 不能改文件
+
+**原因。** 2026-12-14 查了 84 个检出，66 个没有 `CLAUDE.local.md`，4 个有文件但没写 feature。会话开始时的 hook 只是提醒先问用户，会话可以不理。用户当天定：要强制，直接拦住。
+
+**规则。** 见 pipeline design 的 [PIPE-H-I 到 PIPE-H-K](../features/pipeline/design/pipeline-design-feature-context.md)。检查被改的文件所在的检出，不看会话的启动目录。feature 一律写在 `CLAUDE.local.md`，没有就新建；这改了 [ARD-CG](#ard-cg)。
+
+**代价。** 每次改文件多跑一次检查。用 shell 命令写文件认不全，只能在提交时再查。
+
+**放弃的方案。** 在会话开始时拦：Claude Code 的 SessionStart hook 不能拦住会话。给旧检出批量补 feature：很多检出早就不用了，脚本也不知道该填哪个。
 
 <a id="ard-da"></a>
 
@@ -259,6 +312,8 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。
 
 本条改的是 [ARD-CH](#ard-ch) 里三处：地图目录放在 `raw/state/wayfinder/`、任务再小也建地图、CLAUDE 层只记地图路径；还有 ARD-CQ 的第一项检查，查地图改为查 `Tracker:` 一行。两条都不划掉（[ARD-CR](#ard-cr)）。
+
+**后来的修改。** [ARD-DC](#ard-dc) 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。
 
 <a id="ard-cs"></a>
 
@@ -452,6 +507,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **规则。** 按顺序找：项目里有 `CLAUDE.local.md` 就写它；没有就写 `CLAUDE.md`；两个都没有，问用户要不要新建，不自己建。
 
 **放弃的方案。** 一律新建 `CLAUDE.md`：会把个人设置提交进仓库。
+
+**后来的修改。** [ARD-DB](#ard-db) 改了「两个都没有，问用户要不要新建」：当前 feature 一律写在 `CLAUDE.local.md`，没有就新建。
 
 <a id="ard-cf"></a>
 
@@ -1151,3 +1208,5 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
 | 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
 | 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
+| 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
+| 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |

@@ -47,6 +47,21 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DD">ARD-DD</a></td>
+<td>2026-12-14</td>
+<td>会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-DC">ARD-DC</a></td>
+<td>2026-12-14</td>
+<td>交接要写还没做的、重要决定和原因、文件在哪、容易踩的坑；会话开始时由 hook 读，关闭时由 hook 补写</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-DB">ARD-DB</a></td>
+<td>2026-12-14</td>
+<td>检出没有 feature 时，hook 拦住 Claude 改文件和提交，不再只提醒</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DA">ARD-DA</a></td>
 <td>2026-12-13</td>
 <td>网站部署到本机 <code>http://localhost:8099/specs/</code>，和 coworker dashboard 同一个网站，用 <code>/spec-publish</code>；不再用 GitHub Pages；取代 <a class="id-ref" href="#ARD-CD">ARD-CD</a></td>
@@ -573,6 +588,31 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dd"></a>
+<h4 id="ARD-DD"><a class="id-ref" href="#ARD-DD">ARD-DD</a> — 会话开始时给出固定信息</h4>
+<p><strong>原因。</strong> 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。</p>
+<p>从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。</p>
+<p><strong>规则。</strong> 见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-M</a>。</p>
+<p>一个 feature 还没有总 issue 时，自动交接先开一个。不开的话，它永远不会有交接，新会话也就不知道做到哪里。</p>
+<p><strong>代价。</strong> 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。</p>
+<p><strong>放弃的方案。</strong> 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。</p>
+<p>本条补充 <a href="#ard-dc">ARD-DC</a>：交接里命令写完整，路径写绝对路径。</p>
+<a id="ard-dc"></a>
+<h4 id="ARD-DC"><a class="id-ref" href="#ARD-DC">ARD-DC</a> — 交接写得更全，由 hook 读和补写</h4>
+<p><strong>原因。</strong> 用户 2026-12-14 指出，交接只写做了什么不够，还要写没做的和接下来做的。同一天查到 tracker 里的交接大多过时：PR 合并以后没有人补写。</p>
+<p><strong>规则。</strong> 格式见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">PIPE-H-E</a>，时机见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-L</a>。</p>
+<p>一个 feature 只有一个总 issue：有地图时是地图，否则是母工单。它定了就不换，feature 结束才关。每次交接是它下面的一条评论。用户同意关闭会话时自动往私有 tracker 发评论，并标明是自动生成。</p>
+<p><strong>代价。</strong> 自动交接由 LLM 根据会话记录写，可能漏掉或写错。发出前过滤密钥，但不能保证没有遗漏。</p>
+<p><strong>放弃的方案。</strong> 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。</p>
+<p>本条改的是 <a href="#ard-ct">ARD-CT</a>：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。</p>
+<p>有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket <a class="id-ref" href="#ARD-O">ARD-O</a> 和 wayfinder <a class="id-ref" href="#ARD-L">ARD-L</a> 跟着改。</p>
+<a id="ard-db"></a>
+<h4 id="ARD-DB"><a class="id-ref" href="#ARD-DB">ARD-DB</a> — 没有 feature 不能改文件</h4>
+<p><strong>原因。</strong> 2026-12-14 查了 84 个检出，66 个没有 <code>CLAUDE.local.md</code>，4 个有文件但没写 feature。会话开始时的 hook 只是提醒先问用户，会话可以不理。用户当天定：要强制，直接拦住。</p>
+<p><strong>规则。</strong> 见 pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-I 到 PIPE-H-K</a>。检查被改的文件所在的检出，不看会话的启动目录。feature 一律写在 <code>CLAUDE.local.md</code>，没有就新建；这改了 <a href="#ard-cg">ARD-CG</a>。</p>
+<p><strong>代价。</strong> 每次改文件多跑一次检查。用 shell 命令写文件认不全，只能在提交时再查。</p>
+<p><strong>放弃的方案。</strong> 在会话开始时拦：Claude Code 的 SessionStart hook 不能拦住会话。给旧检出批量补 feature：很多检出早就不用了，脚本也不知道该填哪个。</p>
 <a id="ard-da"></a>
 <h4 id="ARD-DA"><a class="id-ref" href="#ARD-DA">ARD-DA</a> — 部署到本机，不用 GitHub Pages</h4>
 <p><strong>原因。</strong> coworker dashboard 的网站已经在 <code>/specs/</code> 下列出每个项目的网页（walter-worker 的 <code>web/README.md</code>），一个地址就能看全部。私有仓库没有开 Pages，合并后部署那一步会报失败。</p>
@@ -637,6 +677,7 @@
 <p><strong>放弃的方案。</strong> 地图提交进 <code>docs/features/&lt;f&gt;/</code>：别的分支要等合并以后才看得到，半成品也会混进 spec。放在 <code>~/.coworker/</code> 下：只在一台机器上有。用数据库：人和 AI 都不能直接读，也没法审查。用 Jira：markdown 要先转格式，wayfinder 上游也不支持。</p>
 <p>用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。</p>
 <p>本条改的是 <a href="#ard-ch">ARD-CH</a> 里三处：地图目录放在 <code>raw/state/wayfinder/</code>、任务再小也建地图、CLAUDE 层只记地图路径；还有 <a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 的第一项检查，查地图改为查 <code>Tracker:</code> 一行。两条都不划掉（<a href="#ard-cr">ARD-CR</a>）。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-dc">ARD-DC</a> 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。</p>
 <a id="ard-cs"></a>
 <h4 id="ARD-CS"><a class="id-ref" href="#ARD-CS">ARD-CS</a> — 左侧目录对齐，字体一致</h4>
 <p><strong>原因。</strong> 序号是 12px，能展开的行用衬线字体，和标题不一样；展开符号排在标题前面，把能展开的行往右推了 24px，同一层对不齐。用户 2026-12-06 指出这两点，要求参考 Google 的做法。</p>
@@ -738,6 +779,7 @@
 <p><strong>原因。</strong> <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a> 要求规范也写进 CLAUDE 层，但本仓库没有 <code>CLAUDE.md</code>，只有不提交的 <code>CLAUDE.local.md</code>。</p>
 <p><strong>规则。</strong> 按顺序找：项目里有 <code>CLAUDE.local.md</code> 就写它；没有就写 <code>CLAUDE.md</code>；两个都没有，问用户要不要新建，不自己建。</p>
 <p><strong>放弃的方案。</strong> 一律新建 <code>CLAUDE.md</code>：会把个人设置提交进仓库。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-db">ARD-DB</a> 改了「两个都没有，问用户要不要新建」：当前 feature 一律写在 <code>CLAUDE.local.md</code>，没有就新建。</p>
 <a id="ard-cf"></a>
 <h4 id="ARD-CF"><a class="id-ref" href="#ARD-CF">ARD-CF</a> — 网页什么时候重建</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 要求提交的网页和 markdown 一致，spec-write 却规定用户要求时才重建，两条冲突。</p>
@@ -1334,6 +1376,14 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-12</td>
 <td>新增 <a class="id-ref" href="#ARD-CW">ARD-CW</a>（sub-feature spec-cleanup）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#ARD-DB">ARD-DB</a>（没有 feature 不能改文件）和 <a class="id-ref" href="#ARD-DC">ARD-DC</a>（交接写得更全，由 hook 读和补写）；<a class="id-ref" href="#ARD-CG">ARD-CG</a>、<a class="id-ref" href="#ARD-CT">ARD-CT</a> 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#ARD-DD">ARD-DD</a>（会话开始时给出固定信息，笔记按仓库搜）；<a class="id-ref" href="#ARD-DC">ARD-DC</a> 加「后来的修改」</td>
 </tr>
 </tbody></table></div>
       </div>
