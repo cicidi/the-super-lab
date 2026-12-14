@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 SKILLS = Path(__file__).resolve().parents[3] / "skills"
+IMPORTED = SKILLS.parent / "import-skills"  # wayfinder and implement are by another author
 
 REQUIRED = {
     "spec-ticket": {
@@ -44,7 +45,8 @@ REQUIRED = {
 
 @pytest.mark.parametrize("skill", sorted(REQUIRED))
 def test_skill_states_each_tracker_rule(skill):
-    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    root = SKILLS if (SKILLS / skill).is_dir() else IMPORTED
+    text = (root / skill / "SKILL.md").read_text(encoding="utf-8")
     missing = [what for what, needle in REQUIRED[skill].items() if needle not in text]
     assert not missing, f"{skill} SKILL.md lacks: {missing}"
 

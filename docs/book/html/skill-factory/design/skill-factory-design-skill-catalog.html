@@ -36,7 +36,7 @@
 <h3 id="证据从哪里来">证据从哪里来</h3>
 <p>仓库事实以提交 <code>58d6a97</code>（2026-12-13）为准，引用 commit 短哈希。 各 skill 的问题引用它自己 design 里 Open Questions 表的编号，例如&quot;auto-tdd 的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a>&quot;。 QUES 是 open question（未决问题）的编号前缀。 <code>research</code> 的规格放在子 feature <code>find-unknowns</code> 下（find-unknowns 的 ARD-L）。 <code>raw/</code> 路径是有效证据，即使别人打不开（SPEC-STANDARD 的 ARD-BW）。 用户原话引用会话 id 前 8 位加日期，多数转引自各 skill 的 PRD。 找不到证据的地方写 UNKNOWN，不猜。 下文的&quot;建议&quot;都等用户决定，不是决策。 2026-11-24 的初版逐条记了当时的断边和行号，旧文在 <code>git show 58d6a97:docs/features/skill-factory/design/skill-factory-design-skill-catalog.md</code>。</p>
 <h3 id="skill-目录">skill 目录</h3>
-<p><strong id="DSGN-AF"><a id="dsgn-af"></a><a class="id-ref" href="#DSGN-AF">DSGN-AF</a> 目录。</strong> 一共有 26 份 SKILL.md：<code>skills/</code> 下 17 份，<code>personal-skills/</code> 下 9 份。 <code>skills/spec-html-standard/</code> 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。 &quot;来源&quot;一列里，&quot;自写&quot;指需求出自用户自己的会话；&quot;导入&quot;指从别人的仓库拿来。 导入的 4 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 <code>source_author: mattpocock</code> 和 <code>source_url</code>。 SDD 指 spec-driven-development（从规格驱动开发）这个 feature。 下表里写 SDD-owned 的 4 个 skill 归那个 feature 管，本篇只列出，不分析，见 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development 设计</a>。</p>
+<p><strong id="DSGN-AF"><a id="dsgn-af"></a><a class="id-ref" href="#DSGN-AF">DSGN-AF</a> 目录。</strong> 一共有 26 份 SKILL.md：<code>skills/</code> 下 13 份，<code>import-skills/</code> 下 4 份，<code>personal-skills/</code> 下 9 份。 <code>skills/spec-html-standard/</code> 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。 &quot;来源&quot;一列里，&quot;自写&quot;指需求出自用户自己的会话；&quot;导入&quot;指从别人的仓库拿来。 导入的 4 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 <code>source_author: mattpocock</code> 和 <code>source_url</code>。 SDD 指 spec-driven-development（从规格驱动开发）这个 feature。 下表里写 SDD-owned 的 4 个 skill 归那个 feature 管，本篇只列出，不分析，见 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development 设计</a>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
 <th>目录</th>
@@ -60,7 +60,7 @@
 </tr>
 <tr>
 <td>domain-modeling</td>
-<td>skills/</td>
+<td>import-skills/</td>
 <td>导入（commit <code>f6255af</code>）</td>
 <td>收紧术语，写术语表 CONTEXT.md 和 ADR</td>
 <td><a href="../features/domain-modeling/design/domain-modeling-design.html">design</a></td>
@@ -74,7 +74,7 @@
 </tr>
 <tr>
 <td>implement</td>
-<td>skills/</td>
+<td>import-skills/</td>
 <td>导入（commit <code>12c7dce</code>）</td>
 <td>按 spec 或 ticket 写代码，测试先行</td>
 <td><a href="../features/implement/design/implement-design.html">design</a></td>
@@ -88,7 +88,7 @@
 </tr>
 <tr>
 <td>prototype</td>
-<td>skills/</td>
+<td>import-skills/</td>
 <td>导入（commit <code>78242fa</code>）</td>
 <td>做一个用完就扔的原型来回答设计问题</td>
 <td><a href="../features/prototype/design/prototype-design.html">design</a></td>
@@ -130,7 +130,7 @@
 </tr>
 <tr>
 <td>wayfinder</td>
-<td>skills/</td>
+<td>import-skills/</td>
 <td>导入并改造（commit <code>7c11a7b</code>）</td>
 <td>规划一个会话装不下的大任务，逐个定下决策</td>
 <td><a href="../features/wayfinder/design/wayfinder-design.html">design</a></td>
@@ -341,17 +341,17 @@
 <tr>
 <td id="DSGN-AT"><a id="dsgn-at"></a><a class="id-ref" href="#DSGN-AT">DSGN-AT</a></td>
 <td>agent 写得比用户要的多，或者改文件前不问</td>
-<td>改文件前不问的两处已改（tmux-status-bar 的 ARD-M，doc-protect 的 ARD-G）。自行添加、等用户确认的还有 multi-model-team 的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a>、<a class="id-ref" href="skill-factory-design.html#QUES-B">QUES-B</a>、<a class="id-ref" href="skill-factory-design.html#QUES-F">QUES-F</a>，find-unknowns 的 <a class="id-ref" href="skill-factory-design.html#QUES-E">QUES-E</a></td>
+<td>改文件前不问的两处已改（tmux-status-bar 的 ARD-M，doc-protect 的 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。自行添加、等用户确认的还有 multi-model-team 的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a>、<a class="id-ref" href="skill-factory-design.html#QUES-B">QUES-B</a>、<a class="id-ref" href="skill-factory-design.html#QUES-F">QUES-F</a>，find-unknowns 的 <a class="id-ref" href="skill-factory-design.html#QUES-E">QUES-E</a></td>
 </tr>
 <tr>
 <td id="DSGN-AU"><a id="dsgn-au"></a><a class="id-ref" href="#DSGN-AU">DSGN-AU</a></td>
 <td>原作者出处丢了</td>
-<td>导入步骤已规定要记，research 已补上。还剩 auto-tdd 没有注明（auto-tdd 的 <a class="id-ref" href="skill-factory-design.html#QUES-F">QUES-F</a>）</td>
+<td>导入步骤已规定要记，research 已补上。auto-tdd 和 research 的 <a href="../../../../../skills/research/COMPARE.md"><code>COMPARE.md</code></a> 2026-12-14 也补上了原作者的版权声明</td>
 </tr>
 <tr>
 <td id="DSGN-AV"><a id="dsgn-av"></a><a class="id-ref" href="#DSGN-AV">DSGN-AV</a></td>
 <td>仓库里的说明和实际不一致</td>
-<td><code>.scratch/</code> 已加进 <code>.gitignore</code>。没改的有：<a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 把导入日期写成 2026-07-25，git 记录是 2026-08-02；它还把已移除的 skill 写成现有的；README 的 skill 表也过时；domain-modeling 把决策写到 <code>docs/adr/</code>，SDD 要求写进 decision-history（domain-modeling 的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a>）</td>
+<td><code>.scratch/</code> 已加进 <code>.gitignore</code>。没改的有：<a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 把导入日期写成 2026-07-25，git 记录是 2026-08-02；它还把已移除的 skill 写成现有的；README 的 skill 表已改对，由脚本比对；domain-modeling 把决策写到 <code>docs/adr/</code>，SDD 要求写进 decision-history（domain-modeling 的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a>）</td>
 </tr>
 <tr>
 <td id="DSGN-AW"><a id="dsgn-aw"></a><a class="id-ref" href="#DSGN-AW">DSGN-AW</a></td>
@@ -384,34 +384,27 @@
 </tr>
 <tr>
 <td>3</td>
-<td>更新 README 的 skill 表和 <a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a></td>
-<td>读者找不到 skill，或者点到死链接</td>
+<td>核对 <a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 的导入日期</td>
+<td>日期和 git 记录不一致</td>
 <td>小</td>
-<td><a class="id-ref" href="#DSGN-AV">DSGN-AV</a>；impl-plan 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-C">IMPL-C</a></td>
+<td><a class="id-ref" href="#DSGN-AV">DSGN-AV</a></td>
 </tr>
 <tr>
 <td>4</td>
-<td>给 auto-tdd 注明基本模式来自 mattpocock/skills</td>
-<td>出处缺失</td>
-<td>小</td>
-<td>auto-tdd 的 <a class="id-ref" href="skill-factory-design.html#QUES-F">QUES-F</a></td>
-</tr>
-<tr>
-<td>5</td>
 <td>恢复 <code>skill</code> 在合并时丢掉的几步</td>
 <td>创建和修改 skill 时少了查重和把关</td>
 <td>小</td>
 <td>impl-plan 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-F">IMPL-F</a></td>
 </tr>
 <tr>
-<td>6</td>
+<td>5</td>
 <td>让 <code>bug</code> 的 Heal 读 walter-worker 现在记录纠正的位置</td>
 <td>记下来的纠正没有人用</td>
 <td>小</td>
 <td id="DSGN-AM"><a id="dsgn-am"></a><a class="id-ref" href="#DSGN-AM">DSGN-AM</a></td>
 </tr>
 <tr>
-<td>7</td>
+<td>6</td>
 <td>决定要不要恢复 research 的“实现中遇到偏差时再访谈”</td>
 <td>用户要过的一步一直缺着</td>
 <td>小</td>
@@ -453,6 +446,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>spec-publish 一行：部署到 <code>localhost:8099/specs/</code>（ARD-DA）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>导入的 4 个 skill 搬到 <code>import-skills/</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

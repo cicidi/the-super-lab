@@ -222,7 +222,7 @@ last_verified: 2026-11-24
 
 ### TST-AA — wayfinder 执行进度规则
 
-**目标：** `skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
+**目标：** `import-skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
 
 ### TST-AB — 研究类文档的检查
 

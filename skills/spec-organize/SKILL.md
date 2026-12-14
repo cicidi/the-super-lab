@@ -486,7 +486,7 @@ NICE:
 
 - Existing doc-organize skill: two-branch structure (organize, merge) and
   PROTECTED block handling, carried forward
-- to-spec (mattpocock): the `design` required-section template, reused verbatim
+- to-spec (mattpocock): the names of the `design` required sections
 - domain-modeling (mattpocock): ADR status vocabulary and evidence format
 - write-doc (walter-worker): Change Log format and append-only rule
 - Observed in skill-factory and wayfinder-import documents: the `prd`, `design`,

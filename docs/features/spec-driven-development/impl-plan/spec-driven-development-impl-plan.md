@@ -239,7 +239,7 @@ last_verified: 2026-12-12
 
 ## IMPL-W — wayfinder 轻量改写
 
-**目标：** 按 [ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 改 `skills/wayfinder/SKILL.md`：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。
+**目标：** 按 [ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 改 `import-skills/wayfinder/SKILL.md`：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。
 
 **依赖：** IMPL-N。**挡住：** 无。
 

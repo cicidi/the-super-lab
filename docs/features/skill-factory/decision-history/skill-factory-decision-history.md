@@ -20,11 +20,12 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-G | 2026-12-14 | skill 分三个目录：`skills/`、`import-skills/`、`personal-skills/`，名字不加前缀；安装时装到一起 |
 | ARD-F | 2026-12-13 | 总文档按现在的实现重写；正文只写现状，旧说法在本篇划掉；旧编号 0001 到 0130 保留 |
 | ARD-D | 2026-11-23 | 安装由 walter-worker 的安装脚本完成，装进 Claude Code、Cursor 和 OpenCode |
 | ARD-E | 2026-11-04 | doc-review 改名 spec-review，doc-organize 改名 spec-organize；文档规则归 SDD |
 | ARD-C | 2026-08-02 | 和 walter-worker 运行有关的 skill 搬到 walter-worker |
-| ARD-B | 2026-08-02 | 只留 `skills/` 和 `personal-skills/` 两个目录，名字不加前缀 |
+| ~~ARD-B~~ | ~~2026-08-02~~ | ~~只留 `skills/` 和 `personal-skills/` 两个目录，名字不加前缀~~ 已被 [ARD-G](#ard-g) 取代 |
 | ARD-A | 2026-08-02 | 把 38 个 skill 里近似的合并成 10 个，一个入口用子命令或提问分支 |
 
 ## 早期决策（0001 到 0130）
@@ -167,6 +168,15 @@ last_verified: 2026-12-13
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+### ARD-G
+
+**决策。** skill 分三个目录：`skills/` 放自己写的，`import-skills/` 放导入的别人的，`personal-skills/` 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。
+
+**原因。** 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，提交 `93d4a4a` 没有照做（见 ARD-B）。
+搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill 的 ARD-N](../features/skill/decision-history/skill-decision-history.md#ard-n)。
+
+**否决的方案。** 保持现状，只靠 frontmatter 和 README 的标记区分。
 
 ### ARD-F
 
@@ -1545,3 +1555,4 @@ Date: 2026-09-25
 | 2026-09-25 | Consolidated into this single append-only history; 126 decisions preserved in full |
 | 2026-09-25 | Added 0127-0130 recording the docs/features consolidation |
 | 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
+| 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |

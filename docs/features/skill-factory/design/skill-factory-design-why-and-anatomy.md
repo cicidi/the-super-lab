@@ -72,7 +72,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 | 用户的目标 | 现状 | 符合吗 | 证据 |
 |---|---|---|---|
 | personal skill 不进 git（DSGN-A） | `personal-skills/` 下 9 个 skill 都被 git 跟踪；`.gitignore` 只写了 `personal/` | 不符，见入口的 QUES-B | ses_14b5b4b7；第 0018 条；commit `a2e4724` 起跟踪 |
-| 导入的 skill 单独放一个目录 | 2026-08-02 起和自写的 skill 混在 `skills/` 里，只靠 README 的 🔗 标记和 `metadata.source_author` 区分 | 不符，见入口的 QUES-G | ses_14aa890f；commit `8d451059`、`93d4a4a` |
+| 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
 | 安装后名字带前缀 | 前缀已去掉 | 不符 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
 | 格式规则只有一个出处 `CONVENTIONS.md` | 2026-08-02 起按用户的要求被 gitignore 并移出 git，只在本机的主工作目录里有一份；新克隆的仓库和别的工作目录都没有 | 不符，见入口的 QUES-A | commit `226ef65`；[skill 的 PRD-C](../features/skill/prd/skill-prd.md) |
 | 导入时保留作者和出处 | 现有的 4 个导入的 skill（domain-modeling、implement、prototype、wayfinder）都有 `source_author` 和 `source_url`；`/skill import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
@@ -87,20 +87,20 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 
 **DSGN-H 目录。**
 每个 skill 是一个文件夹，里面必须有一份大写的 `SKILL.md`（`CONVENTIONS.md` 的 File Structure 一节；这份文件不在 git 里，见入口的 QUES-A）。
-仓库只有两个放 skill 的目录。
-`skills/` 放在本仓库写的 skill 和导入的 skill，有 17 个。
+仓库有三个放 skill 的目录（ARD-G）。
+`skills/` 放在本仓库写的 skill，有 13 个。
+`import-skills/` 放导入的别人的 skill，有 4 个，每个带原作者的 `LICENSE`。
 `personal-skills/` 放用户自己用的 skill，有 9 个。
 `skills/spec-html-standard/` 只放标准文件，没有 `SKILL.md`，不算一个 skill。
-早期的 `import-skills/` 和 `walter-worker-skills/` 已经不存在（commit `8d451059`、`93d4a4a`）。
+早期的 `walter-worker-skills/` 已经不存在（commit `93d4a4a`）。
 
 **DSGN-I frontmatter。**
 frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。
 规定的字段有五个：`name`、`description`、`license`、`compatibility`、`metadata`（`CONVENTIONS.md` 的 Frontmatter 一节）。
 `description` 以 "Use when" 开头，写触发条件，不写流程。
 现在有 5 个不是这样开头的：`research` 按自己的决定先写触发词（[find-unknowns 的 ARD-V](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)），另外 4 个是 `english-grammar-fix`、`spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
-`metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `skills/wayfinder/SKILL.md`）。
-26 个 skill 里，24 个五个字段齐全。
-`personal-skills/create-video-workflow` 和 `personal-skills/transcribe-audio` 只有 `name` 和 `description`。
+`metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `import-skills/wayfinder/SKILL.md`）。
+26 个 skill 的五个字段都齐全。
 
 **DSGN-J 正文章节。**
 `CONVENTIONS.md` 的 Body Structure 一节规定了正文章节，必备的是标题加概述、`## When to Use`、`## When NOT to Use`、`## Process`。
@@ -111,7 +111,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 禁止的写法（如正文里写 Changelog、TBD 占位）也在 `CONVENTIONS.md` 的 Prohibited 一节。
 
 **DSGN-K 附属文件。**
-一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
+一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `import-skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
 一个 skill 有几种做法时，`SKILL.md` 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。`research` 就是这样，有 6 份（[find-unknowns 的 ARD-O](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)）。
 安装时复制的是文件夹顶层的文件，所以附属文件会跟着 skill 走；`tests/` 这样的子目录不会被复制（walter-worker `setup/install.sh` 的 Step 11b，commit `a3d08d7`）。
 
@@ -131,7 +131,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 **DSGN-N 安装。**
 改动合并进 master 以后，由 walter-worker 的 `setup/install.sh` 把 skill 部署到三个 harness（运行 skill 的 AI 工具）。
 Claude Code 和 Cursor 各得到一份文件夹副本，分别在 `~/.claude/skills/<name>/` 和 `~/.cursor/skills/<name>/`。
-OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 进 `the-super-lab`，`personal-skills/` 进 `the-super-lab-personal`。
+OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 和 `import-skills/` 进 `the-super-lab`，`personal-skills/` 进 `the-super-lab-personal`。
 以上见 `setup/install.sh` Step 11b 的注释（commit `a3d08d7`，2026-11-23）。细节见 [DSGN-AA](skill-factory-design-verify-upgrade.md)。
 不要直接改部署出去的副本，下次安装会覆盖（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。
 改名或删除以后，安装脚本会按安装清单删掉旧副本，例外见 DSGN-AB。
@@ -159,3 +159,4 @@ OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 进
 | 2026-11-24 | 初版：从会话和 git 历史整理 skill-factory 的动机、目标与现状对照、skill 的组成和生命周期 |
 | 2026-11-24 | 各 skill 规格一节加注：to-spec、to-tickets 已移除并被取代 |
 | 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；规格列表并到目录分篇（ARD-F） |
+| 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |

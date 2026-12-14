@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[3] / "skills/wayfinder/SKILL.md"
+SKILL = Path(__file__).resolve().parents[3] / "import-skills/wayfinder/SKILL.md"
 
 REQUIRED = {
     "working name before the name is confirmed": "Before the name is confirmed, `<f>` is the working name",

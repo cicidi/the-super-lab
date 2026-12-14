@@ -9,8 +9,8 @@ last_verified: 2026-11-24
 
 # prototype — 用完就扔的原型
 
-本篇说明 `prototype` 这个 skill 现在怎么工作。源文件：`skills/prototype/SKILL.md`。
-commit 78242fa 导入，8d451059 和 93d4a4a 移到现在的位置，之后内容没有改过。
+本篇说明 `prototype` 这个 skill 现在怎么工作。源文件：`import-skills/prototype/SKILL.md`。
+commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；内容没有改过。
 
 ## Problem Statement
 
@@ -60,7 +60,7 @@ UI 路由沿用项目现有的路由约定，不新造顶层目录。
 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。
 
 **DSGN-J 在 wayfinder 里的位置。** wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（PRD-A、PRD-D）。
-prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（skills/wayfinder/SKILL.md），见 QUES-B。
+prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md），见 QUES-B。
 
 **DSGN-K 出处与安装。** frontmatter 写有 `source_author: mattpocock` 和原文链接（PRD-B）。
 `compatibility` 字段声明支持 Claude Code 和 OpenCode（PRD-F）。
@@ -112,7 +112,7 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
+所有改动都落在 git 跟踪的 `import-skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
 原版可从 `source_url` 重新取回。已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
 
 ## Change Log
@@ -121,3 +121,4 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 prototype 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | `LOGIC.md`、`UI.md` 已补导（ARD-F）：更新 DSGN-B、DSGN-C，QUES-A 有答案 |
+| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |

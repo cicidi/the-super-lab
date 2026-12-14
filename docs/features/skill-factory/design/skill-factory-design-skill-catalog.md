@@ -32,7 +32,7 @@ QUES 是 open question（未决问题）的编号前缀。
 ## skill 目录
 
 **DSGN-AF 目录。**
-一共有 26 份 SKILL.md：`skills/` 下 17 份，`personal-skills/` 下 9 份。
+一共有 26 份 SKILL.md：`skills/` 下 13 份，`import-skills/` 下 4 份，`personal-skills/` 下 9 份。
 `skills/spec-html-standard/` 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。
 "来源"一列里，"自写"指需求出自用户自己的会话；"导入"指从别人的仓库拿来。
 导入的 4 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 `source_author: mattpocock` 和 `source_url`。
@@ -43,17 +43,17 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 |---|---|---|---|---|
 | auto-tdd | skills/ | 自写（ses_122b36d0，2026-06-19）；基本模式源自 mattpocock 的 tdd | 让 agent 按测试驱动开发写功能、修 bug | [design](../features/auto-tdd/design/auto-tdd-design.md) |
 | bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 报 issue、记录纠正并生成预防规则；找根因在 research | [design](../features/bug/design/bug-design.md) |
-| domain-modeling | skills/ | 导入（commit `f6255af`） | 收紧术语，写术语表 CONTEXT.md 和 ADR | [design](../features/domain-modeling/design/domain-modeling-design.md) |
+| domain-modeling | import-skills/ | 导入（commit `f6255af`） | 收紧术语，写术语表 CONTEXT.md 和 ADR | [design](../features/domain-modeling/design/domain-modeling-design.md) |
 | english-grammar-fix | skills/ | 自写；前身是 ai-coworker 的 auto-patches | 修正 AI 写的英文里的小语法错误 | [design](../features/english-grammar-fix/design/english-grammar-fix-design.md) |
-| implement | skills/ | 导入（commit `12c7dce`） | 按 spec 或 ticket 写代码，测试先行 | [design](../features/implement/design/implement-design.md) |
+| implement | import-skills/ | 导入（commit `12c7dce`） | 按 spec 或 ticket 写代码，测试先行 | [design](../features/implement/design/implement-design.md) |
 | multi-model-team | skills/ | 自写（ses_0a0d1e98，2026-07-13） | 架构师模型拆任务，工人模型实现 | [design](../features/multi-model-team/design/multi-model-team-design.md) |
-| prototype | skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
+| prototype | import-skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/find-unknowns/design/find-unknowns-design.md) |
 | skill | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill/design/skill-design.md) |
 | spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类规格条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
 | spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的规格网站部署到本机 `localhost:8099/specs/`（ARD-DA） | 规格还没有合并进来 |
 | spec-ticket | skills/ | 自写（2026-11-24）；取代导入的 to-tickets | 按 impl-plan 开工单，管认领、完成和交接 | [design](../features/spec-ticket/design/spec-ticket-design.md) |
-| wayfinder | skills/ | 导入并改造（commit `7c11a7b`） | 规划一个会话装不下的大任务，逐个定下决策 | [design](../features/wayfinder/design/wayfinder-design.md) |
+| wayfinder | import-skills/ | 导入并改造（commit `7c11a7b`） | 规划一个会话装不下的大任务，逐个定下决策 | [design](../features/wayfinder/design/wayfinder-design.md) |
 | spec-write | skills/ | 自写 | 写 spec | SDD-owned |
 | spec-review | skills/ | 自写 | 审 spec 或验收 | SDD-owned |
 | spec-organize | skills/ | 自写 | 规格标准的参考文件，不是入口 | SDD-owned |
@@ -193,8 +193,8 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | DSGN-AR | 用户改了要求，SKILL.md 没跟上 | tmux-status-bar、implement、工单由谁建都已改。没改的有两处：wayfinder 的 QUES-A，luma-event-scout 的 QUES-A |
 | DSGN-AS | 几对 skill 做同一件事，没有写明分工 | 写规格、写代码、找根因三处已分清。还剩四对，见下面的建议第 2 条 |
 | DSGN-AT | agent 写得比用户要的多，或者改文件前不问 | 改文件前不问的两处已改（tmux-status-bar 的 ARD-M，doc-protect 的 ARD-G）。自行添加、等用户确认的还有 multi-model-team 的 QUES-A、QUES-B、QUES-F，find-unknowns 的 QUES-E |
-| DSGN-AU | 原作者出处丢了 | 导入步骤已规定要记，research 已补上。还剩 auto-tdd 没有注明（auto-tdd 的 QUES-F） |
-| DSGN-AV | 仓库里的说明和实际不一致 | `.scratch/` 已加进 `.gitignore`。没改的有：`docs/book/imported-skills.md` 把导入日期写成 2026-07-25，git 记录是 2026-08-02；它还把已移除的 skill 写成现有的；README 的 skill 表也过时；domain-modeling 把决策写到 `docs/adr/`，SDD 要求写进 decision-history（domain-modeling 的 QUES-A） |
+| DSGN-AU | 原作者出处丢了 | 导入步骤已规定要记，research 已补上。auto-tdd 和 research 的 `COMPARE.md` 2026-12-14 也补上了原作者的版权声明 |
+| DSGN-AV | 仓库里的说明和实际不一致 | `.scratch/` 已加进 `.gitignore`。没改的有：`docs/book/imported-skills.md` 把导入日期写成 2026-07-25，git 记录是 2026-08-02；它还把已移除的 skill 写成现有的；README 的 skill 表已改对，由脚本比对；domain-modeling 把决策写到 `docs/adr/`，SDD 要求写进 decision-history（domain-modeling 的 QUES-A） |
 | DSGN-AW | 三份规格写完当天就部分过时，因为被引用的 SKILL.md 同一天又改了 | 三份已改。教训留下：总文档写的事实要注明以哪个提交为准 |
 
 ## 建议的修复
@@ -206,11 +206,10 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 |---|---|---|---|---|
 | 1 | 定下 create-video-workflow 的脚本怎么接到新的项目目录 | 这个 skill 跑不通 | 中 | create-video-workflow 的 QUES-G |
 | 2 | 给四对重叠的 skill 写明分工：transcribe-audio 和 youtube-summarize 的转写；english-grammar-fix 和 commit 的提交信息格式；bug 的 Report 和 walter-worker-fix；research 和 prototype 的触发词 | 选错 skill，或者两处规则不一致 | 中 | transcribe-audio 的 QUES-B；english-grammar-fix 的 QUES-C；bug 的 QUES-F；find-unknowns 的 QUES-H |
-| 3 | 更新 README 的 skill 表和 `docs/book/imported-skills.md` | 读者找不到 skill，或者点到死链接 | 小 | DSGN-AV；impl-plan 的 IMPL-C |
-| 4 | 给 auto-tdd 注明基本模式来自 mattpocock/skills | 出处缺失 | 小 | auto-tdd 的 QUES-F |
-| 5 | 恢复 `skill` 在合并时丢掉的几步 | 创建和修改 skill 时少了查重和把关 | 小 | impl-plan 的 IMPL-F |
-| 6 | 让 `bug` 的 Heal 读 walter-worker 现在记录纠正的位置 | 记下来的纠正没有人用 | 小 | DSGN-AM |
-| 7 | 决定要不要恢复 research 的“实现中遇到偏差时再访谈” | 用户要过的一步一直缺着 | 小 | find-unknowns 的 QUES-C |
+| 3 | 核对 `docs/book/imported-skills.md` 的导入日期 | 日期和 git 记录不一致 | 小 | DSGN-AV |
+| 4 | 恢复 `skill` 在合并时丢掉的几步 | 创建和修改 skill 时少了查重和把关 | 小 | impl-plan 的 IMPL-F |
+| 5 | 让 `bug` 的 Heal 读 walter-worker 现在记录纠正的位置 | 记下来的纠正没有人用 | 小 | DSGN-AM |
+| 6 | 决定要不要恢复 research 的“实现中遇到偏差时再访谈” | 用户要过的一步一直缺着 | 小 | find-unknowns 的 QUES-C |
 
 ## 未知项
 
@@ -229,3 +228,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 目录、调用关系、流水线更新到提交 `58d6a97`；共性问题改成一张表并标明现状；建议表只留没做完的（ARD-F） |
 | 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |
+| 2026-12-14 | 导入的 4 个 skill 搬到 `import-skills/`（ARD-G） |

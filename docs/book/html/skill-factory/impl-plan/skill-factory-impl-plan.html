@@ -53,15 +53,17 @@
 <p class="impl-verify"><strong>Verify:</strong> 新克隆一份仓库，README 里指向 <code>CONVENTIONS.md</code> 的链接能打开；<code>python3 tools/check_skills.py</code> 仍是 0 处问题。</p>
 <h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 检查五个字段和必备章节</h3>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> 无</p>
-<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：2 个 skill 缺字段，9 个缺必备章节，名单见 design 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-I">DSGN-I</a> 和 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>。 导入的 4 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
+<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：9 个 skill 缺必备章节，名单见 design 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>。缺的字段已经补齐（2026-12-14）。 导入的 4 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
 <p class="impl-verify"><strong>Verify:</strong> 拿掉一个 skill 的 <code>license</code>，检查报错；恢复以后，全部 26 个 skill 通过。</p>
 <h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — 让 README 的目录和实际一致</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
-<p>README 的表里有 2 个已不存在的 skill（<code>doc-organize</code>、<code>doc-review</code>），漏了 5 个（<code>spec-organize</code>、<code>spec-pipeline</code>、<code>spec-publish</code>、<code>spec-review</code>、<code>spec-write</code>）。 <a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 也过时了。 本地分支 <code>fix/scan-findings</code> 已经改好一部分（它把 <code>youtube-summarize</code> 列了两次，要去掉一行），等它合并以后再补剩下的，避免改两遍。 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a> 要求目录由脚本生成。最小的做法是让 <code>check_skills.py</code> 比较 README 的表和实际的文件夹，不一致就报错；同时把 <a href="../../../../../README.md"><code>README.md</code></a> 加进 <code>skills-check.yml</code> 的触发路径，否则只改 README 的 pull request 不会跑检查。</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/import-skills）</p>
+<p><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a> 要求目录由脚本生成。最小的做法：<code>check_skills.py</code> 比较 README 的表和实际的文件夹，不一致就报错；只改 README 的 pull request 也跑这个检查。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-F">TST-F</a> 输出两个空集合；从 README 里删掉一行，检查报错。</p>
 <h3 id="IMPL-D"><a id="impl-d"></a><a class="id-ref" href="#IMPL-D">IMPL-D</a> — 去掉写死的本机路径</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
-<p><a href="../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a> 的出处一行写着本机的绝对路径。 改成项目名加相对路径，并让 <code>check_skills.py</code> 查 <code>/home/&lt;用户名&gt;/</code> 和 <code>/Users/&lt;用户名&gt;/</code> 这样的写法。</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/import-skills）</p>
+<p>skill 里不写本机的绝对路径，用项目名加相对路径。<code>check_skills.py</code> 查 <code>/home/&lt;用户名&gt;/</code> 和 <code>/Users/&lt;用户名&gt;/</code> 这样的写法。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-E">TST-E</a> 没有输出。</p>
 <h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 在 README 里写贡献说明</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
@@ -166,6 +168,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>重写：已完成的阶段收成一张表，列出没做完的 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-F">IMPL-F</a>，保留合并审查的七条（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a> 完成；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 里缺的字段已补</td>
 </tr>
 </tbody></table></div>
       </div>

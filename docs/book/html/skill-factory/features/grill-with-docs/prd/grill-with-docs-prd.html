@@ -50,12 +50,12 @@
 <p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 作为 wayfinder 的依赖导入。</strong> 用户读完 wayfinder 后说&quot;这个wayfind 大部分我是同意的。 我也想使用&quot;（d8d2da7f，17:22）。 同一条消息的第 6 条要求把导入 matt skill 的任务交给 wayfinder 编排。 wayfinder 定目的地和处理 grilling 类 brief 时都调用本 skill，所以它被列进导入清单（wayfinder-import-spec，commit 0f3ede7）。 brief 是 wayfinder 地图上的一个待决问题；grilling 类 brief 要和真人对话才能解决。</p>
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 注明原作者。</strong> 用户要求的第 1 条是&quot;import 这个skill 著名作者&quot;，即注明作者（d8d2da7f，17:22）。 commit 6835420 在 frontmatter 里写了 <code>source_author</code> 和 <code>source_url</code> 两个字段。 frontmatter 是 SKILL.md 开头两条 <code>---</code> 之间的元数据，记录名字、描述和触发词。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 沿用原版正文。</strong> 用户说接口没有替换时&quot;就用matt 的ksill&quot;，自己只替换 research（d8d2da7f，17:27）。 导入规格据此要求正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。</p>
-<p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 做成可替换的接口实现。</strong> 用户要求 wayfinder 用到的 skill 都是接口，&quot;我自己要能提供impl 替代&quot;（d8d2da7f，17:22）。 安装时问用户提供哪些实现，没给就用 matt 的 skill（同一会话 17:27）。 grill-with-docs 和 domain-modeling 一起，是 interview（访谈）接口的默认实现（skills/wayfinder/SKILL.md 的接口表）。</p>
+<p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 做成可替换的接口实现。</strong> 用户要求 wayfinder 用到的 skill 都是接口，&quot;我自己要能提供impl 替代&quot;（d8d2da7f，17:22）。 安装时问用户提供哪些实现，没给就用 matt 的 skill（同一会话 17:27）。 grill-with-docs 和 domain-modeling 一起，是 interview（访谈）接口的默认实现（import-skills/wayfinder/SKILL.md 的接口表）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 能装到 Claude Code 和 OpenCode。</strong> 导入规格的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。 SKILL.md 的 <code>compatibility</code> 字段写的是 <code>claude-code,opencode</code>。用户的原话没有找到，属于 UNKNOWN。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>需求已经很清楚、或用户只想要一个快速回答时，不用本 skill（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 导入清单只有 wayfinder、grill-with-docs、domain-modeling、prototype 四个，没有 <code>/grilling</code>（wayfinder-import-spec 的 Files to Import）。 2026-11-24 用户同意补导 <code>/grilling</code>（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>不需要外部服务或 API key。运行时依赖两个 skill：<code>/grilling</code> 和 <code>/domain-modeling</code>。 两者都在 <code>skills/</code> 下（见 Overview）。人力上，访谈必须有真人在场回答问题（skills/wayfinder/SKILL.md 的 HITL 定义）。</p>
+<p>不需要外部服务或 API key。运行时依赖两个 skill：<code>/grilling</code> 和 <code>/domain-modeling</code>。 两者现在的位置见 Overview。人力上，访谈必须有真人在场回答问题（import-skills/wayfinder/SKILL.md 的 HITL 定义）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -72,6 +72,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>开头注明并入 research（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>去掉一句过时的位置说明（skill-factory 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Static check for SKILL.md files (skill design, ARD-K).
 
-usage: check_skills.py [SKILL_DIR ...]     (default: every skill in skills/ and personal-skills/)
+usage: check_skills.py [SKILL_DIR ...]     (default: every skill in skills/, import-skills/ and personal-skills/)
 
 Checks each SKILL.md, and every other top-level `.md` file beside it (method files, standards;
 these need no frontmatter), for:
   frontmatter  YAML parses; `name` equals the directory name; `description` is set (SKILL.md only)
   skill-ref    every `/name` in backticks names a skill that exists
   link         every relative markdown link resolves to a file
-  repo-path    every `skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
+  repo-path    every `skills/...`, `import-skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
+  import       a skill in import-skills/ has `source_author`, `source_url` and the author's LICENSE file;
+               a skill elsewhere has no `source_author` other than this repo's owner
+  home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
+  readme       README.md lists every skill and nothing else (only when no SKILL_DIR is given)
+  duplicate    no two skill folders have the same name (they install to one place)
 Exit 0 when nothing is found.
 """
 import re
@@ -18,7 +23,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_ROOTS = ("skills", "personal-skills")
+IMPORT_ROOT = "import-skills"  # skills by other authors (skill ARD-N)
+OWNER = "cicidi"
+SKILL_ROOTS = ("skills", IMPORT_ROOT, "personal-skills")
 # Skills that live outside this repo: walter-worker skills and Claude Code built-ins.
 EXTERNAL = {
     "commit", "dashboard", "feature", "init", "knowledge", "matt-code-review", "memory",
@@ -28,7 +35,9 @@ EXTERNAL = {
 }
 SKILL_REF = re.compile(r"(?<![\w.~/:<-])/([a-z][a-z0-9-]*[a-z0-9])(?![\w/.-])")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-REPO_PATH = re.compile(r"`((?:skills|personal-skills|tools)/[^`\s*<>{}]+)`")
+REPO_PATH = re.compile(r"`((?:skills|import-skills|personal-skills|tools)/[^`\s*<>{}]+)`")
+HOME_PATH = re.compile(r"/(?:home|Users)/[a-z][\w.-]*/")
+README_ROW = re.compile(r"^\| \[[^\]]+\]\(((?:[a-z]+-)?skills/[a-z0-9-]+)/\)", re.M)
 FENCE = re.compile(r"^(```|~~~)")
 # Sections that may name old skills on purpose (where a skill came from).
 HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history", "upstream notice"}
@@ -80,8 +89,30 @@ def check_frontmatter(path, text):
     return out
 
 
+def check_import(path, folder, text):
+    """Another author's skill lives in import-skills/ with its source and licence (skill ARD-N)."""
+    head = text[4:].split("\n---", 1)[0] if text.startswith("---\n") else ""
+    try:
+        meta = (yaml.safe_load(head) or {}).get("metadata")
+    except yaml.YAMLError:
+        return []  # check_frontmatter reports it
+    meta = meta if isinstance(meta, dict) else {}
+    if folder.parent.name != IMPORT_ROOT:
+        author = meta.get("source_author", OWNER)
+        return [] if author == OWNER else [f"{path}:1 import: by {author}, so it belongs in {IMPORT_ROOT}/"]
+    out = [f"{path}:1 import: metadata.{key} missing" for key in ("source_author", "source_url") if not meta.get(key)]
+    licence, own = folder / "LICENSE", ROOT / "LICENSE"
+    text = licence.read_text(encoding="utf-8") if licence.is_file() else ""
+    if not text.strip() or (own.is_file() and text == own.read_text(encoding="utf-8")):
+        out.append(f"{path}:1 import: LICENSE missing (copy the author's licence file beside SKILL.md)")
+    return out
+
+
 def check_body(path, text, known, retired_re):
     out = []
+    for no, line in enumerate(text.splitlines(), 1):
+        for found in HOME_PATH.findall(line):
+            out.append(f"{path}:{no} home-path: {found} is a path on one machine")
     section = ""
     in_front = text.startswith("---\n")
     for no, line in body_lines(text):
@@ -102,7 +133,7 @@ def check_body(path, text, known, retired_re):
             if re.match(r"^(https?:|mailto:|#|~|/)", target):
                 continue
             file = target.split("#", 1)[0]
-            if file and not (path.parent / file).exists():
+            if file and not (ROOT / path.parent / file).exists():
                 out.append(f"{path}:{no} link: {target} does not resolve")
         for rel in REPO_PATH.findall(line):
             rel = rel.split("#", 1)[0].split(":", 1)[0].rstrip(".,)")
@@ -121,10 +152,23 @@ def main(argv):
     else:
         files = sorted(p for r in SKILL_ROOTS for p in (ROOT / r).glob("*/SKILL.md"))
     findings = []
+    if not argv:
+        seen = {}
+        for f in files:
+            name = f.parent.name
+            if name in seen:
+                findings.append(f"{f.relative_to(ROOT)}:1 duplicate: {name} is also in {seen[name]}/")
+            seen[name] = f.parent.parent.name
+        readme = ROOT / "README.md"
+        listed = set(README_ROW.findall(readme.read_text(encoding="utf-8"))) if readme.is_file() else set()
+        real = {f.parent.relative_to(ROOT).as_posix() for f in files}
+        findings += [f"README.md:1 readme: {r} is not listed" for r in sorted(real - listed)]
+        findings += [f"README.md:1 readme: {r} is listed but does not exist" for r in sorted(listed - real)]
     for f in files:
         text = f.read_text(encoding="utf-8")
         rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
         findings += check_frontmatter(rel, text) + check_body(rel, text, known, retired_re)
+        findings += check_import(rel, f.parent, text)
         for sib in sorted(f.parent.glob("*.md")):
             if sib.name != "SKILL.md":
                 srel = sib.relative_to(ROOT) if sib.is_relative_to(ROOT) else sib

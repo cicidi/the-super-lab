@@ -48,10 +48,10 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> create。</strong> 先问名字（kebab-case，即小写加连字符，如 <code>fix-bug</code>）。 再在本地、GitHub 和网上搜相似 skill，避免重复（<a class="id-ref" href="../prd/skill-prd.html#PRD-B">PRD-B</a>）。 然后按 <code>CONVENTIONS.md</code> 起草，给用户审阅；批准后才写入 <code>skills/&lt;name&gt;/SKILL.md</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../prd/skill-prd.html#PRD-H">PRD-H</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> edit。</strong> 先读现有 SKILL.md，问清改什么，改后展示 diff，确认才保存（<a class="id-ref" href="../prd/skill-prd.html#PRD-D">PRD-D</a>）。 改动必须守住三条：没有 TBD/TODO；正文不用装饰性 emoji； description（frontmatter 里告诉 agent 何时调用的那段话）以 &quot;Use when&quot; 开头且不超过 1024 字符。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> import。</strong> 从 GitHub URL 取 SKILL.md，保留原名存到 <code>skills/&lt;原名&gt;/</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-E">PRD-E</a>）。 缺 <code>license</code> 补 MIT，缺 <code>compatibility</code> 补 <code>claude-code,opencode</code>， 缺 When to Use / When NOT to Use 两节就补上。 <code>metadata</code> 里记下 <code>source_author</code>、<code>source_url</code>（有 commit sha 就带上）和 <code>imported</code> 日期（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 再检查依赖：列出原文引用的每个 skill 和文件（如 <code>/domain-modeling</code>、<a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>），缺的一并导入或在报告里标出（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 最后报告哪些改了、哪些原样保留、出处和依赖情况。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> import。</strong> 先看原仓库有没有许可证，没有就停下来告诉用户，什么都不存。 有许可证，再从 GitHub URL 取 SKILL.md，保留原名存到 <code>import-skills/&lt;原名&gt;/</code>，不放进 <code>skills/</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-N">ARD-N</a>）。 原仓库的许可证文件原样复制成同一目录下的 <code>LICENSE</code>。 <code>license</code> 写原仓库的许可证，缺 <code>compatibility</code> 补 <code>claude-code,opencode</code>， 缺 When to Use / When NOT to Use 两节就补上。 <code>metadata</code> 里记下 <code>source_author</code>、<code>source_url</code>（有 commit sha 就带上）和 <code>imported</code> 日期（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 再检查依赖：列出原文引用的每个 skill 和文件（如 <code>/domain-modeling</code>、<a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>），缺的一并导入或在报告里标出（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-J">ARD-J</a>）。 最后报告哪些改了、哪些原样保留、出处和依赖情况。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> list。</strong> 运行 <code>coworker skill list</code>，显示每个 skill 的名字、路径和是否启用。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>正确性靠 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 的 diff 确认、人工审阅和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-K">ARD-K</a>）；它也查 SKILL.md 旁边的方法文件（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-M">ARD-M</a>）。 该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，不查内容好坏。CI 和 pre-commit 钩子也跑它（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-L">ARD-L</a>）。 产出的 skill 不好时，先修 create 再重新生成（<a class="id-ref" href="../prd/skill-prd.html#PRD-I">PRD-I</a>）。</p>
+<p>正确性靠 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 的 diff 确认、人工审阅和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-K">ARD-K</a>）；它也查 SKILL.md 旁边的方法文件（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-M">ARD-M</a>）。 该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，也查导入的 skill 有没有出处和许可证、有没有重名（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-N">ARD-N</a>），不查内容好坏。CI 和 pre-commit 钩子也跑它（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-L">ARD-L</a>）。 产出的 skill 不好时，先修 create 再重新生成（<a class="id-ref" href="../prd/skill-prd.html#PRD-I">PRD-I</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>运行已有 skill（直接调用即可）、管理 feature（用 <code>/feature</code>）、 管理项目目录（用 <code>/project</code>）都不归本 skill 管。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -105,7 +105,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <code>skills/</code> 下，用 <code>git revert</code> 即可撤回。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
+<p>所有改动都落在 git 跟踪的 <code>skills/</code> 和 <code>import-skills/</code> 下，用 <code>git revert</code> 即可撤回。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -146,6 +146,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>残留副本一行更新到现状</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：导入存到 <code>import-skills/</code>，带上原仓库的许可证；check_skills.py 查这两点（<a class="id-ref" href="../decision-history/skill-decision-history.html#ARD-N">ARD-N</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

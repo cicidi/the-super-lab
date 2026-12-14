@@ -58,9 +58,9 @@
 <td><a href="../features/skill/decision-history/skill-decision-history.html">skill 的 ARD-G</a></td>
 </tr>
 <tr>
-<td>两个目录，名字不加前缀</td>
-<td>一眼能看出是公开用的还是个人用的；名字和文件夹一致</td>
-<td><a href="../decision-history/skill-factory-decision-history.html#ard-b">ARD-B</a></td>
+<td>三个目录，名字不加前缀</td>
+<td>一眼能看出是自己写的、别人的还是个人用的；名字和文件夹一致</td>
+<td><a href="../decision-history/skill-factory-decision-history.html#ard-g">ARD-G</a></td>
 </tr>
 <tr>
 <td>近似的 skill 合并成一个入口</td>
@@ -107,7 +107,7 @@
 </tr>
 </tbody></table></div>
 <pre class="mermaid">flowchart LR
-  A[&quot;写或改 skill&lt;br/&gt;（用 skill 这个 skill）&quot;] --&gt; B[&quot;源仓库&lt;br/&gt;skills/ 和 personal-skills/&quot;]
+  A[&quot;写或改 skill&lt;br/&gt;（用 skill 这个 skill）&quot;] --&gt; B[&quot;源仓库&lt;br/&gt;skills/、import-skills/ 和 personal-skills/&quot;]
   B --&gt; C[&quot;检查&lt;br/&gt;check_skills.py&quot;]
   C --&gt; D[&quot;pull request&lt;br/&gt;合并进 master&quot;]
   D --&gt; E[&quot;walter-worker&lt;br/&gt;安装脚本&quot;]
@@ -150,7 +150,7 @@
 </tbody></table></div>
 <p>前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a> 和 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>。 GitHub 上的 master 分支没有开启保护，所以“检查通过才能合并”靠约定，不是强制的。</p>
 <p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> 规格放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 写规格用的 4 个 skill（<code>spec-write</code>、<code>spec-review</code>、<code>spec-organize</code>、<code>spec-pipeline</code>）和标准文件夹 <code>spec-html-standard</code> 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后用 <code>/spec-publish</code> 部署到本机的 <code>http://localhost:8099/specs/</code>。</p>
-<p><strong id="DSGN-BB"><a id="dsgn-bb"></a><a class="id-ref" href="#DSGN-BB">DSGN-BB</a> 出处和许可。</strong> 本仓库用 MIT 许可。导入的 skill 在 <code>metadata</code> 里写 <code>source_author</code> 和 <code>source_url</code>。 内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 README 用 🔗 标出导入的 skill，<a href="../../../imported-skills.md">导入清单</a>写明每个 skill 的来历。</p>
+<p><strong id="DSGN-BB"><a id="dsgn-bb"></a><a class="id-ref" href="#DSGN-BB">DSGN-BB</a> 出处和许可。</strong> 本仓库用 MIT 许可。导入的 skill 放在 <code>import-skills/</code>，每个带原作者的 <code>LICENSE</code>，在 <code>metadata</code> 里写 <code>source_author</code> 和 <code>source_url</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。 内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 README 把导入的 skill 列在单独一张表里，<a href="../../../imported-skills.md">导入清单</a>写明每个 skill 的来历。</p>
 <h4 id="每条需求落在哪里">每条需求落在哪里</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>需求</th>
@@ -180,7 +180,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-E">PRD-E</a> 格式</td>
 <td><a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-I">DSGN-I</a>、<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a></td>
-<td>部分：2 个 skill 缺字段，9 个缺必备章节</td>
+<td>部分：9 个 skill 缺必备章节</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a> 命名</td>
@@ -195,7 +195,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-H">PRD-H</a> 可以整个搬走</td>
 <td><a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-K">DSGN-K</a></td>
-<td>部分：有 1 处写死的本机路径</td>
+<td>做到：<code>check_skills.py</code> 会报写死的本机路径</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-I">PRD-I</a> 从纠正中学习</td>
@@ -225,7 +225,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a> 目录</td>
 <td><a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AF">DSGN-AF</a></td>
-<td>部分：README 和目录分篇都是手写，README 里有 2 个已不存在的 skill，漏了 5 个</td>
+<td>部分：README 和目录分篇都是手写；README 和实际目录不一致时 <code>check_skills.py</code> 会报</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-O">PRD-O</a> 贡献说明</td>
@@ -304,8 +304,8 @@
 </tr>
 <tr>
 <td>单独的导入目录，还是和自写的放一起</td>
-<td>放一起（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-B">ARD-B</a>）</td>
-<td>安装时不用区分；出处写在 frontmatter 里。用户原来要的是单独目录，见 <a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td>单独的 <code>import-skills/</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>，取代 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-B">ARD-B</a>）</td>
+<td>别人的作品单独放，守住版权；安装时照样装到一起</td>
 </tr>
 </tbody></table></div>
 <h3 id="drawbacks">Drawbacks</h3>
@@ -385,7 +385,7 @@
 <tr>
 <td>导入的 skill 要不要单独一个目录</td>
 <td>人决定</td>
-<td><a class="id-ref" href="#QUES-G">QUES-G</a>；<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-B">ARD-B</a></td>
+<td><a class="id-ref" href="#QUES-G">QUES-G</a>；<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a></td>
 </tr>
 </tbody></table></div>
 <h3 id="open-questions">Open Questions</h3>
@@ -398,7 +398,7 @@
 </tr></thead><tbody>
 <tr>
 <td><a class="id-ref" href="#QUES-A">QUES-A</a></td>
-<td>你当时要求忽略的 <code>CONVENTIONS.md</code>，要不要放回仓库？<code>skill</code> 创建时要读它，README 也链接到它，但它 2026-08-02 起被 git 忽略，只存在于本机的主工作目录</td>
+<td>你当时要求忽略的 <code>CONVENTIONS.md</code>，要不要放回仓库？<code>skill</code> 创建时要读它，README 也提到它，但它 2026-08-02 起被 git 忽略，只存在于本机的主工作目录</td>
 <td>建议放回，并改掉里面过时的 Cursor 安装位置。是你 2026-08-02 要求把它加进 <code>.gitignore</code> 的（会话 b682481a），没有说原因</td>
 <td>cicidi</td>
 <td>no</td>
@@ -441,7 +441,7 @@
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>导入的 skill 要不要单独放在根目录的 <code>import-skills/</code>？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 <code>skills/</code></td>
-<td>现在只剩 4 个导入的 skill，靠 frontmatter 和 README 的 🔗 区分。建议保持现状，改动要同时改安装脚本</td>
+<td>已定：要。用户 2026-12-13 确认，已经搬过去（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -473,6 +473,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>网站部署到本机 <code>localhost:8099/specs/</code>，不用 GitHub Pages（ARD-DA）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>导入的 skill 搬到 <code>import-skills/</code>，<a class="id-ref" href="#QUES-G">QUES-G</a> 已定（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="wayfinder--规划大任务的决策地图">wayfinder — 规划大任务的决策地图</h2>
-<p>本篇说明 <code>wayfinder</code> 这个 skill 现在怎么工作。 2026-12-12 的 <a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a> 改了两个接口和调研结果的位置；<a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a> 要等 find-unknowns 的 <a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-D">IMPL-D</a> 做完才跟上。 源文件：<a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>（commit 43cb1ef 定稿，93d4a4a 移到现在的位置）。</p>
+<p>本篇说明 <code>wayfinder</code> 这个 skill 现在怎么工作。 2026-12-12 的 <a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a> 改了两个接口和调研结果的位置；<a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 要等 find-unknowns 的 <a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-D">IMPL-D</a> 做完才跟上。 源文件：<a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>（commit 43cb1ef 定稿；2026-12-14 移到现在的位置，skill-factory 的 <a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p>一个大任务塞不进一个 agent 会话，而且从起点到终点的路还看不清。 直接动手容易冲错方向；换了会话，前面定下的决策又会丢（PRD 的目标一）。 用户学习时问过&quot;how does the issue tracker persist state across sessions?&quot;（d8d2da7f，2026-08-02 14:30）。</p>
 <h3 id="solution">Solution</h3>
@@ -61,7 +61,7 @@
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 出处。</strong> frontmatter 写 <code>source_author: mattpocock</code> 和指向原文件的 <code>source_url</code>（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 只写在导入规格里的需求。</strong> 完整生命周期示例只在导入规格第 8 节，SKILL.md 没有（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-I">PRD-I</a>），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 &quot;先写测试计划，再写实现计划&quot;只约束当时的导入工作，不是 skill 的行为（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-K">PRD-K</a>）。 &quot;定终点是第一个 challenge&quot;写成了画地图的一步，不是一个 brief（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p><code>skills/wayfinder/</code> 下只有 SKILL.md，没有自动测试或评测集。 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。 SDD 的 <a href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">TST-J</a> 计划比较追问时加不加 wayfinder 的效果。</p>
+<p><code>import-skills/wayfinder/</code> 下只有 SKILL.md 和原作者的 LICENSE，没有自动测试或评测集。 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。 SDD 的 <a href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">TST-J</a> 计划比较追问时加不加 wayfinder 的效果。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>不执行（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）；不写 spec（spec-ingest、spec-write）；不开执行工单（spec-ticket）；不写代码（auto-tdd）。 一个会话能做完的工作、需求已完整且有工单的工作，都不用本 skill（<code>when_not_to_use</code> 字段）。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -140,7 +140,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/wayfinder/SKILL.md"><code>skills/wayfinder/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；matt 的原版见 <code>source_url</code>。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；matt 的原版见 <code>source_url</code>。 已安装到 <code>~/.claude/skills/</code> 的副本，须重跑 <code>install.sh</code> 才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -177,6 +177,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>spec-review 后：开头注明 SKILL.md 何时跟上；<a class="id-ref" href="#DSGN-G">DSGN-G</a> 加一句，调研结论必须写进 brief 的解决评论</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>源文件搬到 <code>import-skills/</code>，加原作者的 LICENSE（skill-factory 的 <a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

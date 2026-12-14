@@ -33,7 +33,7 @@
       <div class="doc-body">
         <h2 id="skill-factory--测试计划">skill-factory — 测试计划</h2>
 <p>本篇说明怎么确认整个工厂是好的。需求见 <a href="../prd/skill-factory-prd.html">PRD</a>。 单个 skill 的行为测试写在它自己的子 feature 里；SDD 的 skill 见 <a href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a>。</p>
-<p>“结果”写的是 2026-12-13 在提交 <code>58d6a97</code> 上实际跑出来的情况。标“没跑”的，是这次没有执行。</p>
+<p>“结果”写的是最近一次实际跑出来的情况和日期。标“没跑”的，是这次没有执行。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="能自动跑的">能自动跑的</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -48,94 +48,94 @@
 <td>skill 的名字、描述、引用、链接和路径</td>
 <td><code>python3 tools/check_skills.py</code></td>
 <td>0 处问题</td>
-<td>通过，26 个 skill</td>
+<td>通过 2026-12-14，26 个 skill</td>
 </tr>
 <tr>
 <td id="TST-B"><a id="tst-b"></a><a class="id-ref" href="#TST-B">TST-B</a></td>
 <td>检查脚本自己查得出坏例子</td>
 <td><code>python3 -m pytest -q tests/test_check_skills.py</code></td>
 <td>全部通过</td>
-<td>通过，4 个</td>
+<td>通过 2026-12-14，8 个</td>
 </tr>
 <tr>
 <td id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a></td>
 <td>pull request 上真的跑了检查</td>
 <td><code>gh run list --workflow skills-check.yml --limit 3</code></td>
 <td>最近一次是 success</td>
-<td>通过</td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a></td>
 <td>五个元数据字段齐全</td>
 <td>下面的脚本一</td>
 <td>没有输出</td>
-<td><strong>不通过</strong>：2 个 skill 缺字段，见 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-B">IMPL-B</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a></td>
 <td>没有写死的本机路径</td>
 <td>下面的脚本二</td>
 <td>没有输出</td>
-<td><strong>不通过</strong>：1 处，见 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-D">IMPL-D</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-F"><a id="tst-f"></a><a class="id-ref" href="#TST-F">TST-F</a></td>
 <td>README 的表和实际的 skill 一致</td>
 <td>下面的脚本三</td>
 <td>两个空集合</td>
-<td><strong>不通过</strong>：多 2 个，少 5 个，见 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-C">IMPL-C</a></td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a></td>
 <td>规格文档符合标准</td>
 <td><code>python3 tools/run_spec_checks.py docs/features/skill-factory</code></td>
 <td>0 处问题</td>
-<td>通过</td>
+<td>通过 2026-12-14</td>
 </tr>
 <tr>
 <td id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a></td>
 <td>安装、修剪旧副本</td>
 <td>在 walter-worker 里跑 <code>bats tests/setup/test_install.bats</code></td>
 <td>全部通过</td>
-<td>通过，49 个</td>
+<td>通过 2026-12-14，51 个</td>
 </tr>
 <tr>
 <td id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a></td>
 <td>装好的副本和源文件内容一致</td>
 <td>在本仓库主工作目录里跑下面的脚本四</td>
 <td>没有输出</td>
-<td><strong>不通过</strong>：和 master 比，8 个 skill 内容不同，<code>grilling</code> 和 <code>grill-with-docs</code> 没有装。原因是 2026-12-12 提前手工装了还没合并的版本，合并后重装即可</td>
+<td>通过 2026-12-13（提交 <code>dc039eb</code> 上重装以后）</td>
 </tr>
 <tr>
 <td id="TST-R"><a id="tst-r"></a><a class="id-ref" href="#TST-R">TST-R</a></td>
 <td>安装结果的基本检查：文件存在、不为空、元数据能解析</td>
 <td>在 walter-worker 里跑 <code>THE_SUPER_LAB_DIR=&lt;本仓库主工作目录&gt; python3 -m pytest tests/python/test_skill_factory_integration.py</code></td>
 <td>全部通过，没有跳过</td>
-<td>通过，11 个</td>
+<td>通过 2026-12-13，11 个</td>
 </tr>
 </tbody></table></div>
 <p>脚本一：</p>
 <pre><code>python3 - &lt;&lt;&#x27;E&#x27;
 import glob, yaml
 need = (&quot;name&quot;, &quot;description&quot;, &quot;license&quot;, &quot;compatibility&quot;, &quot;metadata&quot;)
-for p in sorted(glob.glob(&quot;skills/*/SKILL.md&quot;) + glob.glob(&quot;personal-skills/*/SKILL.md&quot;)):
+for p in sorted(glob.glob(&quot;skills/*/SKILL.md&quot;) + glob.glob(&quot;*-skills/*/SKILL.md&quot;)):
     fm = yaml.safe_load(open(p).read().split(&quot;---&quot;)[1])
     missing = [k for k in need if k not in fm]
     if missing:
         print(p, missing)
 E</code></pre>
 <p>脚本二：</p>
-<pre><code>git grep -nE &#x27;/home/[a-z]+/|/Users/[a-z]+/&#x27; -- skills personal-skills &#x27;:!skills/*/tests/*&#x27;</code></pre>
+<pre><code>git grep -nE &#x27;/home/[a-z]+/|/Users/[a-z]+/&#x27; -- skills import-skills personal-skills &#x27;:!skills/*/tests/*&#x27;</code></pre>
 <p>脚本三：</p>
 <pre><code>python3 - &lt;&lt;&#x27;E&#x27;
 import glob, re
-listed = set(re.findall(r&quot;\((?:personal-)?skills/([a-z-]+)/\)&quot;, open(&quot;README.md&quot;).read()))
-real = {p.split(&quot;/&quot;)[1] for p in glob.glob(&quot;skills/*/SKILL.md&quot;) + glob.glob(&quot;personal-skills/*/SKILL.md&quot;)}
+listed = set(re.findall(r&quot;\((?:personal-|import-)?skills/([a-z-]+)/\)&quot;, open(&quot;README.md&quot;).read()))
+real = {p.split(&quot;/&quot;)[1] for p in glob.glob(&quot;skills/*/SKILL.md&quot;) + glob.glob(&quot;*-skills/*/SKILL.md&quot;)}
 print(&quot;README 里多出来的&quot;, listed - real)
 print(&quot;README 里漏掉的&quot;, real - listed)
 E</code></pre>
 <p>脚本四：</p>
-<pre><code>for d in skills/*/ personal-skills/*/; do
+<pre><code>for d in skills/*/ import-skills/*/ personal-skills/*/; do
   n=$(basename &quot;$d&quot;)
   for f in &quot;$d&quot;*; do
     [ -f &quot;$f&quot; ] || continue
@@ -162,7 +162,7 @@ done</code></pre>
 <tr>
 <td id="TST-L"><a id="tst-l"></a><a class="id-ref" href="#TST-L">TST-L</a></td>
 <td>导入一个别人的 skill，它还依赖另一个文件和另一个 skill</td>
-<td>保留原名；写上原作者和带提交号的链接；指出缺的依赖；许可不清楚时只问一个问题</td>
+<td>保留原名；写上原作者和带提交号的链接；存到 <code>import-skills/&lt;原名&gt;/</code>，带原作者的 <code>LICENSE</code>；指出缺的依赖；原仓库没有许可证就停下，什么都不存</td>
 </tr>
 <tr>
 <td id="TST-M"><a id="tst-m"></a><a class="id-ref" href="#TST-M">TST-M</a></td>
@@ -201,7 +201,7 @@ done</code></pre>
 <ul>
 <li><a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a>、<a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-G">TST-G</a> 必须通过，否则不合并。</li>
 <li><a class="id-ref" href="#TST-H">TST-H</a> 必须通过，否则不安装。安装以后 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-R">TST-R</a> 必须通过，否则这次安装不算完成。</li>
-<li><a class="id-ref" href="#TST-D">TST-D</a>、<a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-K">TST-K</a> 现在不通过，是已知的缺口。对应的任务做完以后，它们也是必须通过的。</li>
+<li><a class="id-ref" href="#TST-K">TST-K</a> 现在不通过，是已知的缺口。对应的任务做完以后，它也是必须通过的。</li>
 <li>场景用例由用户判断。和预期不一样时，先改 skill，再重跑这个场景。</li>
 </ul>
 <h3 id="traceability">Traceability</h3>
@@ -320,6 +320,10 @@ done</code></pre>
 <tr>
 <td>2026-12-13</td>
 <td>重写：用例改成现在能跑的 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-R">TST-R</a>，并写上实际结果（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>脚本覆盖 <code>import-skills/</code>，<a class="id-ref" href="#TST-L">TST-L</a> 查位置和许可证（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）；重跑 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-H">TST-H</a>，结果按标准的写法记</td>
 </tr>
 </tbody></table></div>
       </div>

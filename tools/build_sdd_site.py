@@ -190,8 +190,7 @@ def _files_named(name: str) -> list[Path]:
 
         for doc in DOCS:
             add(doc["source"][1])
-        skills = ROOT / "skills"
-        if skills.is_dir():
+        for skills in (ROOT / "skills", ROOT / "import-skills"):
             for path in skills.rglob("*.md"):
                 add(path)
         _NAME_INDEX = index

@@ -87,7 +87,7 @@ SDD 的决策 ARD-L（2026-10-30）定下：盲区由现有的 research 和 gril
 同一会话定下放置规则：不依赖 ai-coworker 也能工作的通用 skill，放在 skill 仓库，而不是 ai-coworker 项目里。
 
 **PRD-M 无人值守调研。** AFK（away from keyboard）指用户不在场，agent 独自完成。
-wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处的 markdown 文件（`skills/wayfinder/SKILL.md` 第 124、137、306 行）。
+wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处的 markdown 文件（`import-skills/wayfinder/SKILL.md` 第 124、137、306 行）。
 这时不能问用户问题；查不到的事实标为 UNKNOWN。出处：用户 2026-11-24 审阅回复。
 
 **PRD-N 小测验。** 用户在听完 wayfinder 的讲解后输入"/research 你来考考我"（d8d2da7f，2026-08-02）。

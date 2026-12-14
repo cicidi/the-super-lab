@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **Create** | New initiative / `<f>` | walter-worker **feature create** | MUST | Peer vs nested: parent HLD §3.1 |
 | **Create** | Background context | **research** (`skills/research/`) | optional | Put summaries in `CLAUDE.local.md`, not raw as PRD |
-| **Map** | Explore splits / unknowns | **wayfinder** (`skills/wayfinder/`) | optional | Interview first; wayfinder **cannot** replace human Map |
+| **Map** | Explore splits / unknowns | **wayfinder** (`import-skills/wayfinder/`) | optional | Interview first; wayfinder **cannot** replace human Map |
 | **Map** | Adversarial unknowns | **research** (interview method, until you agree) | optional | When user wants stress-test before Converge |
 | **Converge** | Edit committed prose | **spec-write** | MUST if editing | ≤10 lines / 200 chars per edit (parent HLD §4) |
 | **Converge** | Paths, Lint, INDEX | **spec-organize** | MUST after move/create | Modes A–D; oracle `SPEC-STANDARD.md` |

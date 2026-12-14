@@ -87,7 +87,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 ## IMPL-D — wayfinder 改接口和引用
 
-**目标：** 按 wayfinder 的 ARD-M 改 `skills/wayfinder/SKILL.md`。
+**目标：** 按 wayfinder 的 ARD-M 改 `import-skills/wayfinder/SKILL.md`。
 
 - 接口表：`interview` 的默认实现改成 research 的访谈方法加 domain-modeling；`investigate` 一行改名为 `lookup`。
 - 正文里三处调用 `/grilling` 的地方（第 128、370、383 行）改成 research 的访谈方法。调用时点名方法，research 就不再判断目的（DSGN-O）。
@@ -107,7 +107,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 其余要改的位置：
 
-- skill 正文：`skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill/SKILL.md` 第 90 行。
+- skill 正文：`import-skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill/SKILL.md` 第 90 行。
 - `skills/spec-pipeline/` 下四份文件：`PIPE-OPERATIONS.md`、`SEQUENCE.md`、`INTEGRATIONS.md`、`EXTERNAL-SDD-MAP.md`。
 - 评测工具：`tools/run_gold_eval.py` 第 94 到 95 行按名字读 `skills/<name>/SKILL.md`，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。
 - 评测矩阵 `skills/spec-organize/tests/eval/TST-J-MATRIX.md` 第 9、10 行：改成注入 `skills/research/INTERVIEW.md`。`tools/render_eval_report.py` 第 246 行的说明文字跟着改。

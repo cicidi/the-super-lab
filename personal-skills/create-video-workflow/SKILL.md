@@ -7,6 +7,11 @@ description: |
   "turn research into a talk", or "build content from this material".
   A 7-phase, human-in-the-loop pipeline with audience-agent validation
   and CI/CD deploy to distribution channels.
+license: MIT
+compatibility: claude-code,opencode
+metadata:
+  triggers:
+    - create video
 ---
 
 # create-video-workflow
