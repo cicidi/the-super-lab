@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: ed291f0670e04942
+corpus_sha: ffdc0744e7ecbea3
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent PRD uses PRD-A–PRD-Q; designs DSGN-A–E/PIPE-A–L; impl IMPL-A–AS;
-    tests TST-A–AJ; numeric forms appear only as forbidden examples.
-  confidence: 0.88
+  evidence: spec-driven-development-design.md DSGN-F defines PRD-A/DSGN-A/PIPE-A-D/ARD-A/IMPL-A/TST-A;
+    numeric forms like PRD-1 appear only as forbidden examples.
+  confidence: 0.86
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent design DSGN-A/D cites PRD-C/B/E/P; pipeline PIPE-A/I/K/L cites
-    PRD-J/F/K/N/O/Q; PRD-G deferred (ARD-N).
-  confidence: 0.95
+  evidence: All parent PRD-A–Q cited in design clauses (PIPE-K PRD-K/PRD-Q, DSGN-D
+    PRD-P/PRD-B, DSGN-A PRD-I); PRD-G deferred (TST-O passes).
+  confidence: 0.86
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/ has prd, design, decision-history,
-    impl-plan, test-plan each with committed .md; all listed in INDEX.
-  confidence: 1.0
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/, test-plan/ each with committed .md entries.
+  confidence: 0.98
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'All feature docs, e.g. spec-driven-development-design.md and spec-cleanup-design.md,
-    end with level-2 heading ## Change Log.'
-  confidence: 0.95
+  evidence: Every committed feature doc ends with '## Change Log', e.g. decision-history,
+    design, test-plan, pipeline-design-tracker.md.
+  confidence: 0.92
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md has ### 子问题归属 table: owners 人决定/AI
-    查完人决定, evidence ARD-CK/ARD-T/ARD-CJ etc.'
-  confidence: 1.0
+  evidence: 'spec-driven-development-design.md 子问题归属 table: 6 rows, owners 人决定/AI
+    查完人决定, evidence ARD-T/ARD-CJ/ARD-BL/ARD-BN links.'
+  confidence: 0.96
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-write/SKILL.md and spec-review/SKILL.md Example Domains both list
-    盖 shed, 北京旅游, 数学题, 股票.
-  confidence: 1.0
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md Example Domains
+    both list 盖 shed, 北京旅游, 数学题, 股票.
+  confidence: 0.97
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links all 20 committed feature .md files; every listed path
-    exists in the corpus.
-  confidence: 0.95
+  evidence: docs/INDEX.md lists all 20 committed feature entry docs (including pipeline-design-feature-context,
+    spec-cleanup-impl-plan); links resolve.
+  confidence: 0.9
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: No committed feature doc appears over caps (prd 800, design/impl 1000,
-    test 800); decision-history exempt; longest test-plan well under 800.
-  confidence: 0.82
+  evidence: 'All committed docs under caps: spec-driven test-plan ~600<800, impl-plan
+    ~600<1000, prd ~180<800; decision-history exempt.'
+  confidence: 0.78
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md Contract authority cites spec-driven-development-design-skill-contracts.md
-    and states the contract wins on conflict.
-  confidence: 1.0
+  evidence: 'spec-review/SKILL.md: cites spec-driven-development-design-skill-contracts.md
+    and states ''the contract wins; change the contract first.'''
+  confidence: 0.97
 - id: BAD-D
   verdict: pass
   votes:
@@ -110,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent Decision Log dates descend 2026-12-14 through 2026-09-25; spec-cleanup
-    log descends 12-13 to 12-12.
+  evidence: 'Decision Log dates descend: ARD-DD 2026-12-14 ... ARD-A 2026-09-25; spec-cleanup
+    ARD-J 2026-12-13 down to ARD-A 2026-12-12.'
   confidence: 0.96
