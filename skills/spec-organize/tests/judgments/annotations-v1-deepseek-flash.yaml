@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: 9422a5d3e2e8763d
+corpus_sha: d5933c562c6a707b
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Decision Log uses ARD-A..ARD-CT; PRD uses PRD-A..PRD-Q; numeric forms
-    appear only as forbidden examples.
-  confidence: 0.99
+  evidence: docs/features/spec-driven-development/design/spec-driven-development-design.md
+    uses DSGN-A–E; PRD/ARD/IMPL/TST ids all letter-prefixed.
+  confidence: 0.86
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent design and pipeline design anchor PRD ids in DSGN/PIPE clauses;
-    PRD-G is deferred.
-  confidence: 0.98
+  evidence: docs/features/spec-driven-development/design/spec-driven-development-design.md
+    and pipeline/DSGN-B/PIPE clauses cite parent PRD ids; PRD-G deferred.
+  confidence: 0.9
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists parent prd, design, decision-history, impl-plan, and
-    test-plan entries.
-  confidence: 1.0
+  evidence: docs/features/spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}/
+    each contains a committed .md entry.
+  confidence: 0.98
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,9 +44,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Target documents end with ## Change Log, e.g. parent design, decision-history,
-    and test-plan.'
-  confidence: 0.98
+  evidence: All target feature docs end with `## Change Log`, e.g. docs/features/spec-driven-development/prd/spec-driven-development-prd.md.
+  confidence: 0.97
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +54,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has a 子问题归属 table with allowed owners
-    and ARD evidence.
-  confidence: 1.0
+  evidence: docs/features/spec-driven-development/design/spec-driven-development-design.md
+    子问题归属 table rows use allowed owners and ARD-* evidence.
+  confidence: 0.96
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +65,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-write/SKILL.md and spec-review/SKILL.md both list 盖 shed, 北京旅游, 数学题,
-    股票.
-  confidence: 1.0
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md Example Domains
+    name 盖 shed, 北京旅游, 数学题, 股票.
+  confidence: 0.98
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,9 +76,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links all target feature docs and every listed path exists
-    in the corpus.
-  confidence: 1.0
+  evidence: docs/INDEX.md lists every target feature entry file and all linked paths
+    exist in corpus.
+  confidence: 0.95
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,9 +87,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: No target document exceeds its cap; decision-history is exempt and other
-    docs stay under 800/1000.
-  confidence: 0.92
+  evidence: No capped target doc exceeds caps in corpus; the long decision-history
+    is explicitly exempt.
+  confidence: 0.82
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,9 +98,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md cites spec-driven-development-design-skill-contracts.md
-    and says the contract wins.
-  confidence: 1.0
+  evidence: skills/spec-review/SKILL.md cites spec-driven-development-design-skill-contracts.md
+    and says the contract wins on conflict.
+  confidence: 0.99
 - id: BAD-D
   verdict: pass
   votes:
@@ -110,5 +109,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: Decision Log runs ARD-CT 2026-12-07 down to ARD-A 2026-09-25, newest first.
-  confidence: 1.0
+  evidence: decision-history Decision Log opens ARD-CX 2026-12-13, ARD-CV 2026-12-12,
+    ARD-CU 2026-12-12; descending.
+  confidence: 0.99
