@@ -299,7 +299,7 @@ last_verified: 2026-11-24
 
 ### TST-AE — git 钩子检查 Tracker 和审查记录
 
-**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 `Tracker:` 一行（ARD-CT）或缺 `Spec-Review:` 一行，都会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。`Tracker:` 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。**判定：** Python（`test_commit_gates.py`）。
+**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 `Tracker:` 一行（ARD-CT）或缺 `Spec-Review:` 一行，都会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。`Tracker:` 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。只改任务状态和测试结果时，没有 `Spec-Review:` 一行也放行，没有 `Tracker:` 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。**判定：** Python（`test_commit_gates.py`）。
 
 结果：通过 2026-12-14
 
@@ -480,3 +480,4 @@ document-standard 的 reader PRD：
 | 2026-12-14 | TST-AI 通过（ARD-DD） |
 | 2026-12-14 | 新增 TST-AJ：`report` 文档（ARD-CU，IMPL-AO） |
 | 2026-12-14 | 30 个旧用例补上结果，只把实际跑过的写成通过（ARD-CY） |
+| 2026-12-14 | TST-AE 加上只改进度标记的情况（ARD-DE） |

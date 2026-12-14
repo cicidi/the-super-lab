@@ -46,6 +46,48 @@ def _result_cells(text: str):
         before = line
 
 
+def without_marks(text: str, well_formed: bool = False) -> str:
+    """The text with the status of each task and the result of each case taken out, to see what else changed.
+
+    With `well_formed`, a mark of another form than DSGN-E stays in, so it counts as a change.
+    Text in a code block is no mark and stays too.
+    """
+    kind = (_parse_frontmatter(text) or {}).get("type")
+    if kind not in ("impl-plan", "test-plan"):
+        return text
+    line_mark, form = (_STATUS, _STATUS_FORM) if kind == "impl-plan" else (_RESULT, _RESULT_FORM)
+    prefix = "IMPL" if kind == "impl-plan" else "TST"
+
+    def is_mark(said: str) -> bool:
+        return not well_formed or bool(form.match(said.strip()))
+
+    kept, fence, waiting, at, before = [], "", False, None, ""
+    for line in text.splitlines():
+        if re.match(r"```|~~~", line) and (not fence or line.startswith(fence)):
+            fence = "" if fence else line[:3]
+        elif fence:
+            pass
+        elif re.match(r"#{1,4} ", line):
+            waiting = bool(re.match(rf"#{{2,4}} \**{prefix}-[A-Z]", line))  # its first mark is still to come
+        elif waiting and (found := line_mark.match(line)):
+            waiting = False
+            if is_mark(found[1]):
+                continue
+        elif not line.startswith("|"):
+            at = None
+        elif re.fullmatch(r"[|\s:-]+", line):
+            names = [c.strip(" *").lower() for c in before.strip("|").split("|")]
+            at = next((i for i, name in enumerate(names) if name in ("结果", "result")), None)
+        elif at is not None and kind == "test-plan":
+            cells = re.split(r"(?<!\\)\|", line.strip().strip("|"))
+            if at < len(cells) and re.match(r"\W*TST-[A-Z]", cells[0]) and (not cells[at].strip() or is_mark(cells[at])):
+                cells[at] = ""
+                line = "|".join(cells)
+        before = line
+        kept.append(line.rstrip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
+
+
 def check_marks(path: Path, text: str | None = None) -> list[Finding]:
     raw = text if text is not None else path.read_text(encoding="utf-8")
     kind = (_parse_frontmatter(raw) or {}).get("type")

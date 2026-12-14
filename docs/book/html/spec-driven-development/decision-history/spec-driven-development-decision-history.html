@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DE">ARD-DE</a></td>
+<td>2026-12-14</td>
+<td>只改任务状态和测试结果的提交，不用 <code>Spec-Review:</code> 一行；<code>Tracker:</code> 一行照样要有；只改 <a class="id-ref" href="#ARD-CY">ARD-CY</a> 和 <a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 各一句</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DD">ARD-DD</a></td>
 <td>2026-12-14</td>
 <td>会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜</td>
@@ -588,6 +593,13 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-de"></a>
+<h4 id="ARD-DE"><a class="id-ref" href="#ARD-DE">ARD-DE</a> — 只改进度标记不用审查</h4>
+<p><strong>原因。</strong> 标记是事实：任务做完了，测试跑过了。它没有设计可审，每次都问一遍审不审，只是多一步。用户 2026-12-14 的原话：“可以跳过 review”。</p>
+<p><strong>规则。</strong> 一次提交里的 spec 文档如果都只改了任务状态和测试结果，提交说明可以没有 <code>Spec-Review:</code> 一行。git 钩子自己判断：拿掉标记以后，新旧两版一样，而且新标记是 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 列出的写法。第一次写上标记也算。只要还改了别的一个字，或者同一次提交里还有别的 spec 文档改了内容，就照旧要这一行。给用例表新加一列「结果」不算只改标记，因为表头也变了。<code>Tracker:</code> 一行照样要有，这样还能查到标记属于哪件工作。</p>
+<p><strong>放弃的方案。</strong> 写一行 <code>Spec-Review: marks only</code>，由写的人自己说：说错了没人知道，钩子能直接看出来。</p>
+<p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 和 <a class="id-ref" href="#ARD-CY">ARD-CY</a> 的其余部分仍然有效，所以不划掉，各加一行「后来的修改」（<a href="#ard-cr">ARD-CR</a>）。</p>
+<p><strong>出处。</strong> 用户 2026-12-14 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。</p>
 <a id="ard-dd"></a>
 <h4 id="ARD-DD"><a class="id-ref" href="#ARD-DD">ARD-DD</a> — 会话开始时给出固定信息</h4>
 <p><strong>原因。</strong> 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。</p>
@@ -634,6 +646,7 @@
 <p><strong>范围。</strong> 对新写的和这次动到的任务、用例是 <span class="lvl lvl--must">MUST</span>。旧的不要求一次补齐：没有标记的，看板显示“没有标记”，不算没做。研究类 feature 的 <code>MON-*</code> 和 <code>VER-*</code> 不用标记。</p>
 <p><strong>和工单的关系。</strong> 工单说谁在做，impl-plan 说做没做完。spec-ticket 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-F">PRD-F</a> 和 <a class="id-ref" href="#ARD-D">ARD-D</a> 仍然有效：工单不自动写回 spec，这行状态由做任务的 skill 写。两处不一致时，先查提交和测试，再把两处都改对。</p>
 <p><strong>代价。</strong> 一个任务做没做完要写在两处。改标记也算改 spec 文档，提交说明照样要有 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行（<a class="id-ref" href="#ARD-CQ">ARD-CQ</a>、<a class="id-ref" href="#ARD-CT">ARD-CT</a>），所以标记在任务做完时合成一次提交。</p>
+<p><strong>后来的修改。</strong> 「提交说明照样要有 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行」一句已由 <a href="#ard-de">ARD-DE</a> 改为：只改标记的提交只要 <code>Tracker:</code> 一行。</p>
 <p><strong>放弃的方案。</strong> 只看工单：一个工单不一定对应一个任务，而且看板要联网才能读到。由 skill 通知看板：多一份会过时的副本；看板直接读文档就够了。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 7e0f5b0a 里要求；walter-worker 的 analytics-dashboard design 的 DSGN-CL；tracker cicidi/agent-job-tracker #16。</p>
 <a id="ard-cx"></a>
@@ -696,7 +709,7 @@
 <p><strong>规则。</strong> git 钩子是 git 在提交时自动运行的脚本。一次提交里有 <code>docs/features/</code> 下的 spec 文档时（新增、修改、改名、删除都算；<code>raw/</code> 下的不算；只改了开头 <code>version:</code> 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（<code>raw/state/wayfinder/map.md</code>，开头有 <code>phase:</code> 一行）。<code>docs/state/</code> 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 <code>Spec-Review:</code>，后面写审查报告的路径（报告在某个 <code>raw/review/</code> 目录下），或者写 <code>skipped by user</code>。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。</p>
 <p>现状：钩子只在本仓库生效，见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AG">IMPL-AG</a>。每个克隆要先运行一次 <code>git config core.hooksPath tools/git-hooks</code>。别的仓库怎么启用，在 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 里定。</p>
 <p>已知的漏洞：钩子只查地图和审查记录在不在，不查内容；<code>git commit --amend</code> 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。</p>
-<p><strong>后来的修改。</strong> 第一项检查（地图）已由 <a href="#ard-ct">ARD-CT</a> 改为：提交说明要有一行 <code>Tracker:</code>。「新建的工作目录里没有地图」这个漏洞因此没有了。</p>
+<p><strong>后来的修改。</strong> 第一项检查（地图）已由 <a href="#ard-ct">ARD-CT</a> 改为：提交说明要有一行 <code>Tracker:</code>。「新建的工作目录里没有地图」这个漏洞因此没有了。只改任务状态和测试结果的提交，由 <a href="#ard-de">ARD-DE</a> 免去 <code>Spec-Review:</code> 一行。</p>
 <p><strong>放弃的方案。</strong> 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 <a class="id-ref" href="#ARD-CH">ARD-CH</a> 里「任务再小也建地图」这句，用户没有选。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-CH">ARD-CH</a> 不划掉：wayfinder 仍然负责进度规则，本条只改了「不跑审查」记在哪里，并加了钩子。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cp"></a>
@@ -1384,6 +1397,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-14</td>
 <td>新增 <a class="id-ref" href="#ARD-DD">ARD-DD</a>（会话开始时给出固定信息，笔记按仓库搜）；<a class="id-ref" href="#ARD-DC">ARD-DC</a> 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#ARD-DE">ARD-DE</a>（只改进度标记不用审查）；<a class="id-ref" href="#ARD-CQ">ARD-CQ</a>、<a class="id-ref" href="#ARD-CY">ARD-CY</a> 加「后来的修改」</td>
 </tr>
 </tbody></table></div>
       </div>

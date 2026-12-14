@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.46"
+  spec_bundle_version: "1.0.47"
   spec_built_at: "2026-12-14"
-  spec_git_sha: "3144efc"
+  spec_git_sha: "dd71e7f"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.46` · built 2026-12-14 · git `3144efc`
+> **SDD spec bundle** `1.0.47` · built 2026-12-14 · git `dd71e7f`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -66,7 +66,7 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 11. A pure standard or orchestration design may say the ownership table does not apply. If every tracker row has Owner and Evidence, link to the tracker instead of copying the table.
 12. A `file:line` citation names the commit. A renamed heading keeps the old anchor above the new title.
 13. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
-14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. Add a `Tracker:` line too (step 1). In a repo with the SDD git hooks, a spec commit without either line is stopped (ARD-CQ, ARD-CT).
+14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. A commit that changes nothing but task status and test results needs neither the question nor the line (ARD-DE). Add a `Tracker:` line too (step 1). In a repo with the SDD git hooks, a spec commit without either line is stopped (ARD-CQ, ARD-CT).
 15. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
 16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
 
