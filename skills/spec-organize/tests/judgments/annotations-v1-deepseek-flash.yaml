@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: 28cb9ccc6731cf1a
+corpus_sha: f149c5749782970f
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F requires letter-prefix IDs; no current
-    numeric IDs, only forbidden examples/history.
-  confidence: 0.92
+  evidence: document-standard-design.md DSGN-F requires letter suffixes; corpus headings/tables
+    use PRD-A, DSGN-A, ARD-DD, IMPL-AS, TST-AI; no numeric ids.
+  confidence: 0.94
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: test-plan/spec-driven-development-test-plan.md TST-O traces every parent
-    PRD-* to DSGN/PIPE; PRD-G deferred.
-  confidence: 0.96
+  evidence: skills/spec-organize/tests/test_tst_o_trace.py asserts every parent PRD
+    id is cited in a DSGN/PIPE clause, exempting only deferred PRD-G.
+  confidence: 0.95
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/ contains prd, design, decision-history,
-    impl-plan, test-plan .md docs.
-  confidence: 0.98
+  evidence: docs/INDEX.md links parent PRD, design, decision-history, impl-plan and
+    test-plan entries under docs/features/spec-driven-development.
+  confidence: 0.99
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: design/spec-driven-development-design.md and every supplied feature doc
-    have last H2 Change Log.
-  confidence: 0.95
+  evidence: 'skills/spec-organize/tests/checks/change_log.py enforces Change Log as
+    last; all committed feature docs in corpus end with ## Change Log.'
+  confidence: 0.97
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: design/spec-driven-development-design.md section 子问题归属 has owner/evidence
-    rows citing ARD ids.
-  confidence: 0.97
+  evidence: spec-driven-development-design.md '子问题归属' table rows use allowed owners
+    and ARD evidence, e.g. ARD-CK, ARD-T, ARD-CJ.
+  confidence: 0.99
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md name 盖 shed,
-    北京旅游, 数学题, 股票.
-  confidence: 0.98
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both list 盖
+    shed, 北京旅游, 数学题, 股票.
+  confidence: 0.99
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,8 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists all 15 committed feature docs and every link resolves.
-  confidence: 0.95
+  evidence: docs/INDEX.md links all 15 committed feature entry files; every listed
+    link resolves to a file in corpus.
+  confidence: 0.98
 - id: BAD-B
   verdict: pass
   votes:
@@ -87,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-B caps; supplied nonexempt docs are under
-    caps; decision-history exempt.
-  confidence: 0.9
+  evidence: skills/spec-organize/tests/checks/size.py caps 800/1000/800/600; committed
+    feature docs are under caps; decision-history exempt.
+  confidence: 0.88
 - id: BAD-C
   verdict: pass
   votes:
@@ -98,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites ...skill-contracts.md and states contract
-    wins on conflict.
-  confidence: 0.98
+  evidence: spec-review/SKILL.md Contract authority cites spec-driven-development-design-skill-contracts.md
+    and states the contract wins on conflict.
+  confidence: 0.99
 - id: BAD-D
   verdict: pass
   votes:
@@ -109,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history/spec-driven-development-decision-history.md Decision
-    Log dates descend newest-first.
-  confidence: 0.97
+  evidence: decision-history/...-decision-history.md Decision Log starts ARD-DD..DA
+    (12-14,12-13), then 12-12,12-07..., date descending.
+  confidence: 0.99
