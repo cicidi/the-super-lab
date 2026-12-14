@@ -54,9 +54,9 @@
 </tr></thead><tbody>
 <tr>
 <td>personal skill 不进 git（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）</td>
-<td><code>personal-skills/</code> 下 9 个 skill 都被 git 跟踪；<code>.gitignore</code> 只写了 <code>personal/</code></td>
-<td>不符，见入口的 <a class="id-ref" href="skill-factory-design.html#QUES-B">QUES-B</a></td>
-<td>ses_14b5b4b7；第 0018 条；commit <code>a2e4724</code> 起跟踪</td>
+<td>2026-12-14 改主意：9 个 skill 继续公开，不放个人数据</td>
+<td>已改</td>
+<td><a href="../decision-history/skill-factory-decision-history.html#ard-h">ARD-H</a></td>
 </tr>
 <tr>
 <td>导入的 skill 单独放一个目录</td>
@@ -71,10 +71,10 @@
 <td>ses_14b5b4b7、ses_14aa890f；commit <code>bc4d6cc</code>、<code>6086424</code></td>
 </tr>
 <tr>
-<td>格式规则只有一个出处 <code>CONVENTIONS.md</code></td>
-<td>2026-08-02 起按用户的要求被 gitignore 并移出 git，只在本机的主工作目录里有一份；新克隆的仓库和别的工作目录都没有</td>
-<td>不符，见入口的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a></td>
-<td>commit <code>226ef65</code>；<a href="../features/skill/prd/skill-prd.html">skill 的 PRD-C</a></td>
+<td>格式规则只有一个出处 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a></td>
+<td>在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有</td>
+<td>符合</td>
+<td><a href="../decision-history/skill-factory-decision-history.html#ard-h">ARD-H</a>；<a href="../features/skill/prd/skill-prd.html">skill 的 PRD-C</a></td>
 </tr>
 <tr>
 <td>导入时保留作者和出处</td>
@@ -103,22 +103,20 @@
 </tbody></table></div>
 <p>2026-08-02 的合并（commit <code>6086424</code>，见 <a href="../decision-history/skill-factory-decision-history.html#ard-a">ARD-A</a>）还删掉了用户在 06-23 要过的改动，其中大部分在 2026-11-24 恢复了。 例子见 <a href="../features/bug/design/bug-design.html">bug 的 design</a> 和 <a href="../features/auto-tdd/design/auto-tdd-design.html">auto-tdd 的 design</a> 的 Open Questions。</p>
 <h3 id="一个-skill-由什么组成">一个 skill 由什么组成</h3>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 目录。</strong> 每个 skill 是一个文件夹，里面必须有一份大写的 <code>SKILL.md</code>（<code>CONVENTIONS.md</code> 的 File Structure 一节；这份文件不在 git 里，见入口的 <a class="id-ref" href="skill-factory-design.html#QUES-A">QUES-A</a>）。 仓库有三个放 skill 的目录（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。 <code>skills/</code> 放在本仓库写的 skill，有 13 个。 <code>import-skills/</code> 放导入的别人的 skill，有 4 个，每个带原作者的 <code>LICENSE</code>。 <code>personal-skills/</code> 放用户自己用的 skill，有 9 个。 <code>skills/spec-html-standard/</code> 只放标准文件，没有 <code>SKILL.md</code>，不算一个 skill。 早期的 <code>walter-worker-skills/</code> 已经不存在（commit <code>93d4a4a</code>）。</p>
-<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> frontmatter。</strong> frontmatter 是 SKILL.md 开头两行 <code>---</code> 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。 规定的字段有五个：<code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code>（<code>CONVENTIONS.md</code> 的 Frontmatter 一节）。 <code>description</code> 以 &quot;Use when&quot; 开头，写触发条件，不写流程。 现在有 5 个不是这样开头的：<code>research</code> 按自己的决定先写触发词（<a href="../features/find-unknowns/decision-history/find-unknowns-decision-history.html">find-unknowns 的 ARD-V</a>），另外 4 个是 <code>english-grammar-fix</code>、<code>spec-organize</code>、<code>spec-pipeline</code> 和 <code>video-production-pip-style</code>。 <code>metadata</code> 是一个自由的键值表，本仓库常用 <code>triggers</code>；导入的 skill 还用 <code>when_to_use</code>、<code>source_author</code>、<code>source_url</code>（例如 <a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>）。 26 个 skill 的五个字段都齐全。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 正文章节。</strong> <code>CONVENTIONS.md</code> 的 Body Structure 一节规定了正文章节，必备的是标题加概述、<code>## When to Use</code>、<code>## When NOT to Use</code>、<code>## Process</code>。 有 9 个 skill 至少缺一个必备章节。 4 个是导入的（domain-modeling、implement、prototype、wayfinder），它们把什么时候用写进了 <code>metadata</code>，而不是正文章节。 <a href="../features/skill/design/skill-design.html">skill 的 DSGN-C</a> 说导入时要补齐，但这 4 个没有补。 <code>spec-ingest</code> 和 <code>spec-ticket</code> 也是这样，另外 3 个是 <code>personal-skills/</code> 下的 <code>luma-event-scout</code>、<code>video-production-pip-style</code> 和 <code>create-video-workflow</code>。 禁止的写法（如正文里写 Changelog、TBD 占位）也在 <code>CONVENTIONS.md</code> 的 Prohibited 一节。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 目录。</strong> 每个 skill 是一个文件夹，里面必须有一份大写的 <code>SKILL.md</code>（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 File Structure 一节）。 仓库有三个放 skill 的目录（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。 <code>skills/</code> 放在本仓库写的 skill，有 13 个。 <code>import-skills/</code> 放导入的别人的 skill，有 4 个，每个带原作者的 <code>LICENSE</code>。 <code>personal-skills/</code> 放用户自己用的 skill，有 9 个。 <code>skills/spec-html-standard/</code> 只放标准文件，没有 <code>SKILL.md</code>，不算一个 skill。 早期的 <code>walter-worker-skills/</code> 已经不存在（commit <code>93d4a4a</code>）。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> frontmatter。</strong> frontmatter 是 SKILL.md 开头两行 <code>---</code> 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。 规定的字段有五个：<code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code>（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Frontmatter 一节）。 <code>description</code> 以 &quot;Use when&quot; 开头，写触发条件，不写流程。 现在有 5 个不是这样开头的：<code>research</code> 按自己的决定先写触发词（<a href="../features/find-unknowns/decision-history/find-unknowns-decision-history.html">find-unknowns 的 ARD-V</a>），另外 4 个是 <code>english-grammar-fix</code>、<code>spec-organize</code>、<code>spec-pipeline</code> 和 <code>video-production-pip-style</code>。 <code>metadata</code> 是一个自由的键值表，本仓库常用 <code>triggers</code>；导入的 skill 还用 <code>when_to_use</code>、<code>source_author</code>、<code>source_url</code>（例如 <a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>）。 26 个 skill 的五个字段都齐全。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 正文章节。</strong> <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Body Structure 一节规定了正文章节，必备的是标题加概述、<code>## When to Use</code>、<code>## When NOT to Use</code>、<code>## Process</code>。 有 9 个 skill 至少缺一个必备章节。 4 个是导入的（domain-modeling、implement、prototype、wayfinder），它们把什么时候用写进了 <code>metadata</code>，而不是正文章节。 <a href="../features/skill/design/skill-design.html">skill 的 DSGN-C</a> 说导入时要补齐，但这 4 个没有补。 <code>spec-ingest</code> 和 <code>spec-ticket</code> 也是这样，另外 3 个是 <code>personal-skills/</code> 下的 <code>luma-event-scout</code>、<code>video-production-pip-style</code> 和 <code>create-video-workflow</code>。 禁止的写法（如正文里写 Changelog、TBD 占位）也在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Prohibited 一节。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 附属文件。</strong> 一个 skill 可以在 <code>SKILL.md</code> 旁边放别的文件，例如 <a href="../../../../../import-skills/domain-modeling/ADR-FORMAT.md"><code>import-skills/domain-modeling/ADR-FORMAT.md</code></a>、<a href="../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>、<code>skills/spec-review/tests/</code>。 一个 skill 有几种做法时，<code>SKILL.md</code> 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。<code>research</code> 就是这样，有 6 份（<a href="../features/find-unknowns/decision-history/find-unknowns-decision-history.html">find-unknowns 的 ARD-O</a>）。 安装时复制的是文件夹顶层的文件，所以附属文件会跟着 skill 走；<code>tests/</code> 这样的子目录不会被复制（walter-worker <code>setup/install.sh</code> 的 Step 11b，commit <code>a3d08d7</code>）。</p>
-<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 命名。</strong> 名字用 kebab-case，即全小写、用连字符连接，格式是&quot;动词-对象&quot;或&quot;领域-动作&quot;（<code>CONVENTIONS.md</code> 的 Skill Naming 一节）。 <code>name</code> 字段必须和文件夹名一致，用户原话是&quot;name 和文件夹必须匹配&quot;（ses_14aa890f，2026-06-11）。 26 个 skill 都满足这一条，由 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查。 导入的 skill 保留原名，见 <a href="../features/skill/prd/skill-prd.html">skill 的 PRD-E</a>。</p>
+<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 命名。</strong> 名字用 kebab-case，即全小写、用连字符连接，格式是&quot;动词-对象&quot;或&quot;领域-动作&quot;（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Skill Naming 一节）。 <code>name</code> 字段必须和文件夹名一致，用户原话是&quot;name 和文件夹必须匹配&quot;（ses_14aa890f，2026-06-11）。 26 个 skill 都满足这一条，由 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查。 导入的 skill 保留原名，见 <a href="../features/skill/prd/skill-prd.html">skill 的 PRD-E</a>。</p>
 <h3 id="生命周期创建修改导入安装">生命周期：创建、修改、导入、安装</h3>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 创建、修改、导入。</strong> 这三件事都通过一个 <code>/skill</code> 命令完成，用子命令区分（commit <code>6086424</code> 把原来四个 skill 合成一个）。 每一步做什么，见 <a href="../features/skill/design/skill-design.html">skill 的 design</a> 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-C">DSGN-C</a>，本篇不重复。 三者共同的规则是：只在源仓库 <code>~/project/the-super-lab/</code> 里改，草稿或 diff 给用户确认后才写入文件。</p>
-<p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 安装。</strong> 改动合并进 master 以后，由 walter-worker 的 <code>setup/install.sh</code> 把 skill 部署到三个 harness（运行 skill 的 AI 工具）。 Claude Code 和 Cursor 各得到一份文件夹副本，分别在 <code>~/.claude/skills/&lt;name&gt;/</code> 和 <code>~/.cursor/skills/&lt;name&gt;/</code>。 OpenCode 得到一个指回源目录的符号链接（symlink），<code>skills/</code> 和 <code>import-skills/</code> 进 <code>the-super-lab</code>，<code>personal-skills/</code> 进 <code>the-super-lab-personal</code>。 以上见 <code>setup/install.sh</code> Step 11b 的注释（commit <code>a3d08d7</code>，2026-11-23）。细节见 <a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>。 不要直接改部署出去的副本，下次安装会覆盖（<code>CONVENTIONS.md</code> 的 Source Repo vs Deployed Copies 一节）。 改名或删除以后，安装脚本会按安装清单删掉旧副本，例外见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AB">DSGN-AB</a>。</p>
+<p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 安装。</strong> 改动合并进 master 以后，由 walter-worker 的 <code>setup/install.sh</code> 把 skill 部署到三个 harness（运行 skill 的 AI 工具）。 Claude Code 和 Cursor 各得到一份文件夹副本，分别在 <code>~/.claude/skills/&lt;name&gt;/</code> 和 <code>~/.cursor/skills/&lt;name&gt;/</code>。 OpenCode 得到一个指回源目录的符号链接（symlink），<code>skills/</code> 和 <code>import-skills/</code> 进 <code>the-super-lab</code>，<code>personal-skills/</code> 进 <code>the-super-lab-personal</code>。 以上见 <code>setup/install.sh</code> Step 11b 的注释（commit <code>a3d08d7</code>，2026-11-23）。细节见 <a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>。 不要直接改部署出去的副本，下次安装会覆盖（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节）。 改名或删除以后，安装脚本会按安装清单删掉旧副本，例外见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AB">DSGN-AB</a>。</p>
 <p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> 列出。</strong> <code>/skill list</code> 运行 <code>coworker skill list</code>（<a href="../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a>）。它只列出 walter-worker 配置里登记的 skill，列不出本仓库的，见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AE">DSGN-AE</a>。</p>
 <h3 id="各个-skill-的规格">各个 skill 的规格</h3>
 <p>每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。 目录是 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>，每个下面有 prd、design、decision-history 三份，<code>find-unknowns</code> 还有 impl-plan 和 test-plan。 现有 skill 的完整列表和链接见<a href="skill-factory-design-skill-catalog.html">目录分篇</a>的 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AF">DSGN-AF</a>。 <code>grill-with-docs</code>、<code>to-spec</code>、<code>to-tickets</code> 三个 skill 已经移除，规格留作记录：它们分别由 <code>research</code>、<code>spec-ingest</code> 和 <code>spec-ticket</code> 取代。</p>
 <h3 id="未知项">未知项</h3>
 <ul>
 <li>PRD 里的量化目标（50 个 skill、每月 20 个 fork 等）出自哪里：UNKNOWN，见入口的 <a class="id-ref" href="skill-factory-design.html#QUES-C">QUES-C</a>。</li>
-<li><code>CONVENTIONS.md</code> 是用户 2026-08-02 要求加进 <code>.gitignore</code> 的（会话 b682481a）。为什么，用户没有说，UNKNOWN。</li>
-<li><code>personal-skills/</code> 被 git 跟踪是否已经改了主意：没找到用户改口的原话，UNKNOWN。</li>
 </ul>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -140,6 +138,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#DSGN-H">DSGN-H</a>：导入的 4 个 skill 单独放在 <code>import-skills/</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 放回 git，personal skill 继续公开（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

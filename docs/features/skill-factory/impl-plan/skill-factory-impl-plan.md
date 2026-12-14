@@ -32,10 +32,11 @@ last_verified: 2026-12-13
 **依赖：** 无
 **挡住：** IMPL-B
 
+**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
+
 `CONVENTIONS.md` 规定 skill 的格式，`skill` 创建时要读它，但用户 2026-08-02 要求把它加进 `.gitignore`，所以它只在本机的主工作目录里有一份。
 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。
-开始之前，用户要先回答 design 的 QUES-A；不放回的话，就把 `skill` 和 README 里指向它的地方改掉。
-本地分支 `fix/scan-findings` 去掉了 README 里的这个链接。如果它先合并，这一条要把链接加回来。
+用户 2026-12-14 决定放回（ARD-H）。README 里的链接已加回。
 
 **Verify:** 新克隆一份仓库，README 里指向 `CONVENTIONS.md` 的链接能打开；`python3 tools/check_skills.py` 仍是 0 处问题。
 
@@ -143,3 +144,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
 | 2026-12-13 | 重写：已完成的阶段收成一张表，列出没做完的 IMPL-A 到 IMPL-F，保留合并审查的七条（ARD-F） |
 | 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
+| 2026-12-14 | IMPL-A 完成（ARD-H） |

@@ -125,7 +125,7 @@ walter-worker 的 `tests/setup/test_install.bats` 用 bats（一个 shell 测试
 `tests/python/test_skill_factory_integration.py` 检查本仓库的 skill 存在、元数据能解析，部署副本存在并且不是空的，共 11 个用例。
 它不比较内容，所以副本过时的时候它也会通过。比较内容要用 test-plan 的 TST-I。
 它默认到 `~/project/the-super-lab` 找本仓库，找不到就全部跳过。现在主工作目录在 `~/project/the-super-lab-worktrees/the-super-lab`，所以直接运行会全部跳过；用 `THE_SUPER_LAB_DIR` 指过去以后，11 个全部通过。
-它还要求本仓库里有 `CONVENTIONS.md`，见入口的 QUES-A。
+它还要求本仓库里有 `CONVENTIONS.md`。
 
 ## 现在怎么安装和升级
 

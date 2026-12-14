@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="spec-cleanup--清理旧的调研和原始材料的设计">Spec Cleanup — 清理旧的调研和原始材料的设计</h2>
-<p>本篇说明清理功能怎么工作。两个脚本、agent 的步骤和标准的文字已经实现；真实仓库上的第一次执行和定时扫描还没有做，进度见 impl-plan。 需求见 <a href="../prd/spec-cleanup-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-cleanup-decision-history.html">decision-history</a>，任务见 <a href="../impl-plan/spec-cleanup-impl-plan.html">impl-plan</a>，验收见 <a href="../test-plan/spec-cleanup-test-plan.html">test-plan</a>。</p>
+<p>本篇说明清理功能怎么工作。两个脚本、agent 的步骤和标准的文字已经实现；真实仓库上的第一次执行还没有做，进度见 impl-plan。 需求见 <a href="../prd/spec-cleanup-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-cleanup-decision-history.html">decision-history</a>，任务见 <a href="../impl-plan/spec-cleanup-impl-plan.html">impl-plan</a>，验收见 <a href="../test-plan/spec-cleanup-test-plan.html">test-plan</a>。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p><code>raw/</code> 和 <code>research/</code> 两类目录只增不减。 2026-12-12 的只读试算里，walter-worker 仓库有 185 个这样的文件，其中 132 个超过三个月，而且没有任何提交了的文件提到它们。 它们占的空间不大（一共约 4 MB），问题是看不过来：打开一个 feature 的目录，分不清哪些还有用。</p>
 <p>直接删又有两个风险。<code>raw/</code> 被 git 忽略，删了找不回来；有些结论只写在这些材料里，还没有进规格。</p>
@@ -118,7 +118,7 @@
 <p>目录占一行的（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 的网页目录），对目录里每个文件做上面的检查。有一个文件没通过，或者目录里多了清单上没有的文件，整行跳过。</p>
 <p>被 git 忽略的文件移到回收目录（<a class="id-ref" href="#DSGN-N">DSGN-N</a>），不直接删。提交到 git 的文件用 <code>git rm</code> 移除，但不提交；提交照常由人决定，走 SDD 的提交规则。 一项处理到一半出错时，已经移走的文件移回原处，这一项算跳过。 动手前先在日志里写一行“开始”，中途断电也查得到东西去了哪里。 每处理一个文件、每跳过一项，在 <code>docs/state/spec-cleanup/log.md</code> 里追加一行：日期、用的是哪份清单、路径、校验和、移到了回收目录的哪里或者跳过、跳过的原因。这份日志只记做了什么，不保存内容。 本文里说“删”一个被忽略的文件，都是指移到回收目录；真正删掉只发生在 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 的到期清空。</p>
 <p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 回收目录（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a>）。</strong> 位置是 <code>docs/state/spec-cleanup/trash/&lt;执行的日期和时间&gt;/&lt;原来的路径&gt;</code>，只在本地，扫描和查引用都不看它。要拿回一个文件，按原来的路径移回去就行。 部分清理（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）裁剪一个被忽略的文件之前，先把裁剪前的整份文件复制进回收目录。提交到 git 的文件不进回收目录，git 历史里有。 放满 30 天的才能真正删除。天数按目录名里的日期算，不按文件的修改时间，因为移动不改变修改时间。 到期清空也由执行脚本做：人在终端上运行它时，它另外列出到期的项，要人再输入一次到期的项数，输入对了才删，并写进日志。没有人运行，到期的文件就一直留着。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 定时运行（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a>）。</strong> 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。 挂在哪种定时任务上还没有定（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 定时运行（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a>）。</strong> 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。 它挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 <code>~/.coworker/logs/spec-cleanup.log</code>（<a class="id-ref" href="#QUES-E">QUES-E</a>）。 放在本机，因为 <code>raw/</code> 不进 git，云端看不到。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 清理优先级的文字（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-J">PRD-J</a>）。</strong> <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure 在最前面加一步：先清 <code>raw/</code> 和 <code>research/</code> 里超过三个月、没人引用的内容，做法见本 feature。 加了这一步，后面各步的编号都会加一，所以本 feature 的文档按内容称呼它们，不写第几步。 原来排第一的那一步（把重复陈述的事实换成链接）里有一句“This comes first”，要改掉，它不再是第一步。 “research 和长日志移到 feature 的被忽略的目录”那一步保留，补一句：移过去的材料受本 feature 的保留期约束。 <a href="../../../../../../../skills/spec-organize/SPEC-HEALTH.md"><code>SPEC-HEALTH.md</code></a> 的 Duplication 一节加一个指向本 feature 的链接。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 规则和脚本放在哪（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a>）。</strong> 脚本放在 <code>skills/spec-organize/</code> 的顶层。安装脚本会把 skill 目录顶层的文件复制到已安装的位置，别的仓库才用得到它。 agent 要做的步骤（<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）写成 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>skills/spec-organize/CLEANUP.md</code></a>，在 <code>SKILL.md</code> 里加一行指向它，需要时才读。不为清理新建一个 skill。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
@@ -237,7 +237,7 @@
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>扫描挂在哪种定时任务上，多久跑一次（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）？</td>
-<td>UNKNOWN，用户只说了“定期”</td>
+<td>已定：本机 cron，每月一次（用户 2026-12-14）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -287,6 +287,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>独立审查后：执行脚本要终端确认并逐项复查；扫描和执行分成两个文件；部分清理由执行脚本做；同名文件、目录、网页目录的引用规则；新增 <a class="id-ref" href="#QUES-G">QUES-G</a></td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#QUES-E">QUES-E</a> 已定：本机 cron，每月一次</td>
 </tr>
 </tbody></table></div>
       </div>

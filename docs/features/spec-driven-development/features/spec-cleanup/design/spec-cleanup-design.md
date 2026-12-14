@@ -9,7 +9,7 @@ last_verified: 2026-12-14
 
 # Spec Cleanup — 清理旧的调研和原始材料的设计
 
-本篇说明清理功能怎么工作。两个脚本、agent 的步骤和标准的文字已经实现；真实仓库上的第一次执行和定时扫描还没有做，进度见 impl-plan。
+本篇说明清理功能怎么工作。两个脚本、agent 的步骤和标准的文字已经实现；真实仓库上的第一次执行还没有做，进度见 impl-plan。
 需求见 [PRD](../prd/spec-cleanup-prd.md)，决策见 [decision-history](../decision-history/spec-cleanup-decision-history.md)，任务见 [impl-plan](../impl-plan/spec-cleanup-impl-plan.md)，验收见 [test-plan](../test-plan/spec-cleanup-test-plan.md)。
 
 ## Problem Statement
@@ -151,7 +151,8 @@ agent 读完一个文本文件，在清单这一行的“内容已读”栏里�
 到期清空也由执行脚本做：人在终端上运行它时，它另外列出到期的项，要人再输入一次到期的项数，输入对了才删，并写进日志。没有人运行，到期的文件就一直留着。
 
 **DSGN-K 定时运行（PRD-I）。** 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（DSGN-J）。
-挂在哪种定时任务上还没有定（QUES-E）。
+它挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 `~/.coworker/logs/spec-cleanup.log`（QUES-E）。
+放在本机，因为 `raw/` 不进 git，云端看不到。
 
 **DSGN-L 清理优先级的文字（PRD-J）。** `skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure 在最前面加一步：先清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，做法见本 feature。
 加了这一步，后面各步的编号都会加一，所以本 feature 的文档按内容称呼它们，不写第几步。
@@ -228,7 +229,7 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | QUES-B | 一份清单多久过期（DSGN-I）？ | 已定：7 天。同上 | cicidi | no |
 | QUES-C | `docs/state/` 要不要也清？ | 已定：这次不清。同上 | cicidi | no |
 | QUES-D | tracker 查不到时，是不许删，还是只凭另外两处的结果删（DSGN-D）？ | 已定：不许删。同上 | cicidi | no |
-| QUES-E | 扫描挂在哪种定时任务上，多久跑一次（DSGN-K）？ | UNKNOWN，用户只说了“定期” | cicidi | no |
+| QUES-E | 扫描挂在哪种定时任务上，多久跑一次（DSGN-K）？ | 已定：本机 cron，每月一次（用户 2026-12-14） | cicidi | no |
 | QUES-F | 引用要不要跨工作目录查（DSGN-D）？ | 已定：要查。同上 | cicidi | no |
 | QUES-G | 删除是直接删，还是先移到一个回收目录、过一段时间再真的删（DSGN-J、ARD-A）？ | 已定：用户 2026-12-13 选了先放回收目录，30 天后再删（ARD-J、DSGN-N） | cicidi | no |
 
@@ -248,3 +249,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 2026-12-13 | QUES-G 已定：先放回收目录，30 天后再删（ARD-J）；新增 DSGN-N |
 | 2026-12-13 | 第二轮审查后：引用复查改成“和扫描时一样”；目录行带逐个文件的清单；重复行复查保留的那一份；提到目录的规则收紧；说明终端这道关挡不住存心绕过 |
 | 2026-12-13 | 独立审查后：执行脚本要终端确认并逐项复查；扫描和执行分成两个文件；部分清理由执行脚本做；同名文件、目录、网页目录的引用规则；新增 QUES-G |
+| 2026-12-14 | QUES-E 已定：本机 cron，每月一次 |

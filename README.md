@@ -91,7 +91,7 @@ The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Befor
 
 ## Conventions
 
-The project's conventions are kept in a local `CONVENTIONS.md`. That file is git-ignored, so it is not in this repository.
+The rules for writing a skill are in [CONVENTIONS.md](CONVENTIONS.md).
 
 ## License
 

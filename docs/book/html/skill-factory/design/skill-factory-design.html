@@ -160,7 +160,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a> 创建</td>
 <td><a class="id-ref" href="#DSGN-AY">DSGN-AY</a>、<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-M">DSGN-M</a></td>
-<td>部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 <code>CONVENTIONS.md</code> 不在仓库里（<a class="id-ref" href="#QUES-A">QUES-A</a>）</td>
+<td>部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 不在仓库里（<a class="id-ref" href="#QUES-A">QUES-A</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-B">PRD-B</a> 修改</td>
@@ -326,7 +326,7 @@
 </tr>
 <tr>
 <td>个人或公司内部信息进了公开仓库</td>
-<td>合并前由人看差异；规则见 <a class="id-ref" href="#DSGN-BC">DSGN-BC</a>。<code>personal-skills/</code> 要不要公开见 <a class="id-ref" href="#QUES-B">QUES-B</a></td>
+<td>合并前由人看差异；规则见 <a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 和 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a></td>
 </tr>
 <tr>
 <td>从落后的分支安装，装回旧版本</td>
@@ -355,12 +355,12 @@
 <tr>
 <td>skill 的格式规则放在哪里</td>
 <td>人决定</td>
-<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td><a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a></td>
 </tr>
 <tr>
 <td>个人 skill 要不要公开</td>
 <td>人决定</td>
-<td><a class="id-ref" href="#QUES-B">QUES-B</a>；第 0018 条</td>
+<td><a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a></td>
 </tr>
 <tr>
 <td>数量和使用量的目标要不要保留</td>
@@ -397,16 +397,16 @@
 <th>Blocking</th>
 </tr></thead><tbody>
 <tr>
-<td><a class="id-ref" href="#QUES-A">QUES-A</a></td>
-<td>你当时要求忽略的 <code>CONVENTIONS.md</code>，要不要放回仓库？<code>skill</code> 创建时要读它，README 也提到它，但它 2026-08-02 起被 git 忽略，只存在于本机的主工作目录</td>
-<td>建议放回，并改掉里面过时的 Cursor 安装位置。是你 2026-08-02 要求把它加进 <code>.gitignore</code> 的（会话 b682481a），没有说原因</td>
+<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 要不要放回仓库？</td>
+<td>已定：放回，Cursor 的位置已改（<a href="../decision-history/skill-factory-decision-history.html#ard-h">ARD-H</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
-<td><code>personal-skills/</code> 要不要继续放在公开仓库里？最初的要求是不进 git（第 0018 条）</td>
-<td>现在 9 个都在公开仓库里。没有找到用户改主意的原话</td>
+<td><code>personal-skills/</code> 要不要继续放在公开仓库里？</td>
+<td>已定：继续公开，但不放个人数据（<a href="../decision-history/skill-factory-decision-history.html#ard-h">ARD-H</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -477,6 +477,10 @@
 <tr>
 <td>2026-12-14</td>
 <td>导入的 skill 搬到 <code>import-skills/</code>，<a class="id-ref" href="#QUES-G">QUES-G</a> 已定（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a>、<a class="id-ref" href="#QUES-B">QUES-B</a> 已定（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

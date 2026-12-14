@@ -20,6 +20,7 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-H | 2026-12-14 | `CONVENTIONS.md` 放回 git；`personal-skills/` 继续公开；仓库里不放个人数据 |
 | ARD-G | 2026-12-14 | skill 分三个目录：`skills/`、`import-skills/`、`personal-skills/`，名字不加前缀；安装时装到一起 |
 | ARD-F | 2026-12-13 | 总文档按现在的实现重写；正文只写现状，旧说法在本篇划掉；旧编号 0001 到 0130 保留 |
 | ARD-D | 2026-11-23 | 安装由 walter-worker 的安装脚本完成，装进 Claude Code、Cursor 和 OpenCode |
@@ -168,6 +169,16 @@ last_verified: 2026-12-13
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+### ARD-H
+
+**决策。** 三件事一起定：`CONVENTIONS.md`（写 skill 的规矩）放回 git；`personal-skills/` 的 9 个 skill 继续公开；公开的仓库里不放任何个人数据，包括 skill 和规格文档。
+
+**原因。** `/skill` 新建 skill 时要读 `CONVENTIONS.md`，不进 git 的话别的检出和别人都没有它（用户 2026-12-14，会话 8f2adb13）。仓库是公开的，个人数据放上去就收不回来。
+需要个人资料的 skill 在运行时从仓库外的文件读，例如 luma-event-scout 读 `~/.person_info.md`。
+同一天查了一遍：没有密钥、电话和地址；去掉了私有项目的名字、署名和几处个人情况。git 历史没有改写。
+
+**否决的方案。** 把 `personal-skills/` 移出公开仓库（第 0018 条最初的要求）。
 
 ### ARD-G
 
@@ -1556,3 +1567,4 @@ Date: 2026-09-25
 | 2026-09-25 | Added 0127-0130 recording the docs/features consolidation |
 | 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
 | 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
+| 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |

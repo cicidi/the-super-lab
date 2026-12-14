@@ -49,8 +49,9 @@
 <h3 id="没做完的任务">没做完的任务</h3>
 <h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 把格式规则放回仓库</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a></p>
-<p><code>CONVENTIONS.md</code> 规定 skill 的格式，<code>skill</code> 创建时要读它，但用户 2026-08-02 要求把它加进 <code>.gitignore</code>，所以它只在本机的主工作目录里有一份。 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。 开始之前，用户要先回答 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-A">QUES-A</a>；不放回的话，就把 <code>skill</code> 和 README 里指向它的地方改掉。 本地分支 <code>fix/scan-findings</code> 去掉了 README 里的这个链接。如果它先合并，这一条要把链接加回来。</p>
-<p class="impl-verify"><strong>Verify:</strong> 新克隆一份仓库，README 里指向 <code>CONVENTIONS.md</code> 的链接能打开；<code>python3 tools/check_skills.py</code> 仍是 0 处问题。</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
+<p><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 规定 skill 的格式，<code>skill</code> 创建时要读它，但用户 2026-08-02 要求把它加进 <code>.gitignore</code>，所以它只在本机的主工作目录里有一份。 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。 用户 2026-12-14 决定放回（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）。README 里的链接已加回。</p>
+<p class="impl-verify"><strong>Verify:</strong> 新克隆一份仓库，README 里指向 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的链接能打开；<code>python3 tools/check_skills.py</code> 仍是 0 处问题。</p>
 <h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 检查五个字段和必备章节</h3>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> 无</p>
 <p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：9 个 skill 缺必备章节，名单见 design 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>。缺的字段已经补齐（2026-12-14）。 导入的 4 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
@@ -172,6 +173,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a> 完成；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 里缺的字段已补</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-A">IMPL-A</a> 完成（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

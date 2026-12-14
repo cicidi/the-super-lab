@@ -18,7 +18,7 @@ last_verified: 2026-11-24
 
 PiP 是 Picture-in-Picture（画中画）的缩写：主画面放别的内容，讲话人缩成角落里的一个小框。
 `video-production-pip-style` 是一份制作指南，教人拍出一种"讲话人加大量引用素材"的 YouTube 视频风格。
-需求起点是 2026-07-18 深夜 mfangdai-video 项目里的一段对话（会话 548db334）。
+需求起点是 2026-07-18 深夜一个私有视频项目里的一段对话（会话 548db334）。
 用户贴了一个 YouTube 视频链接，说这个人的视频形式有几个特点，要求据此"做一个能把我的视频做成他这种类型的skill"（同一会话）。
 同一晚的另一个会话里，用户说这个项目是把研究变成 YouTube 视频稿，"we are build a youtube influcence chanenl"（ee946b73，2026-07-18）。
 用户发起后只说了这一条需求，skill 由 agent 一次写成，会话里没有后续确认。

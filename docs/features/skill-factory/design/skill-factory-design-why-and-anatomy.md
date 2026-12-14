@@ -71,10 +71,10 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 
 | 用户的目标 | 现状 | 符合吗 | 证据 |
 |---|---|---|---|
-| personal skill 不进 git（DSGN-A） | `personal-skills/` 下 9 个 skill 都被 git 跟踪；`.gitignore` 只写了 `personal/` | 不符，见入口的 QUES-B | ses_14b5b4b7；第 0018 条；commit `a2e4724` 起跟踪 |
+| personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：9 个 skill 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
 | 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
 | 安装后名字带前缀 | 前缀已去掉 | 不符 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
-| 格式规则只有一个出处 `CONVENTIONS.md` | 2026-08-02 起按用户的要求被 gitignore 并移出 git，只在本机的主工作目录里有一份；新克隆的仓库和别的工作目录都没有 | 不符，见入口的 QUES-A | commit `226ef65`；[skill 的 PRD-C](../features/skill/prd/skill-prd.md) |
+| 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill 的 PRD-C](../features/skill/prd/skill-prd.md) |
 | 导入时保留作者和出处 | 现有的 4 个导入的 skill（domain-modeling、implement、prototype、wayfinder）都有 `source_author` 和 `source_url`；`/skill import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
 | 查重至少搜 10 个 repo（DSGN-E） | `/skill create` 保留了搜索，但没有写下限 | 部分符合 | [skill 的 PRD-B](../features/skill/prd/skill-prd.md) |
 | 修 create 再重新生成，反复迭代（DSGN-C） | 没有自动测试来判断"产品好不好" | 不符 | [skill 的 QUES-A](../features/skill/design/skill-design.md) |
@@ -86,7 +86,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 ## 一个 skill 由什么组成
 
 **DSGN-H 目录。**
-每个 skill 是一个文件夹，里面必须有一份大写的 `SKILL.md`（`CONVENTIONS.md` 的 File Structure 一节；这份文件不在 git 里，见入口的 QUES-A）。
+每个 skill 是一个文件夹，里面必须有一份大写的 `SKILL.md`（`CONVENTIONS.md` 的 File Structure 一节）。
 仓库有三个放 skill 的目录（ARD-G）。
 `skills/` 放在本仓库写的 skill，有 13 个。
 `import-skills/` 放导入的别人的 skill，有 4 个，每个带原作者的 `LICENSE`。
@@ -149,8 +149,6 @@ OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 和
 ## 未知项
 
 - PRD 里的量化目标（50 个 skill、每月 20 个 fork 等）出自哪里：UNKNOWN，见入口的 QUES-C。
-- `CONVENTIONS.md` 是用户 2026-08-02 要求加进 `.gitignore` 的（会话 b682481a）。为什么，用户没有说，UNKNOWN。
-- `personal-skills/` 被 git 跟踪是否已经改了主意：没找到用户改口的原话，UNKNOWN。
 
 ## Change Log
 
@@ -160,3 +158,4 @@ OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 和
 | 2026-11-24 | 各 skill 规格一节加注：to-spec、to-tickets 已移除并被取代 |
 | 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；规格列表并到目录分篇（ARD-F） |
 | 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
+| 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |

@@ -69,8 +69,8 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-S">TST-S</a> 通过。</p>
 <h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 定时扫描</h3>
-<p><strong>状态：</strong> 未开始</p>
-<p><strong>目标：</strong> 把扫描命令挂到定时任务上。挂在哪里、多久一次，先答 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-E">QUES-E</a>。 定时任务里只能出现扫描命令。</p>
+<p><strong>状态：</strong> 进行中</p>
+<p><strong>目标：</strong> 把扫描命令挂到定时任务上。本机 cron，每月 1 日上午 9 点（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-K">DSGN-K</a>）。合并、装好之后再挂上并跑 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a>。 定时任务里只能出现扫描命令。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a> 通过。</p>
 <h3 id="execution-order">Execution order</h3>

@@ -170,7 +170,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 风险 | 缓解 |
 |---|---|
 | 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
-| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC。`personal-skills/` 要不要公开见 QUES-B |
+| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | 只从 master 安装。升级 skill 会先比对远端，缺提交就停下来问（walter-worker `skills/walter-worker-upgrade/SKILL.md`，提交 `c2dad71`） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
 | 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
@@ -180,8 +180,8 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 子问题 | 归属 | 依据 |
 |---|---|---|
 | 旧文档里哪些说法不再成立 | AI 查 | 提交 `58d6a97` 的仓库内容；ARD-F 的划掉表 |
-| skill 的格式规则放在哪里 | 人决定 | QUES-A |
-| 个人 skill 要不要公开 | 人决定 | QUES-B；第 0018 条 |
+| skill 的格式规则放在哪里 | 人决定 | ARD-H |
+| 个人 skill 要不要公开 | 人决定 | ARD-H |
 | 数量和使用量的目标要不要保留 | 人决定 | QUES-C |
 | 质量门和行数限制要不要恢复 | AI 查完人决定 | QUES-D；DSGN-V |
 | 常用的本地 skill 怎么自动收进来 | 人决定 | QUES-E；会话 71979623 |
@@ -192,8 +192,8 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 你当时要求忽略的 `CONVENTIONS.md`，要不要放回仓库？`skill` 创建时要读它，README 也提到它，但它 2026-08-02 起被 git 忽略，只存在于本机的主工作目录 | 建议放回，并改掉里面过时的 Cursor 安装位置。是你 2026-08-02 要求把它加进 `.gitignore` 的（会话 b682481a），没有说原因 | cicidi | no |
-| QUES-B | `personal-skills/` 要不要继续放在公开仓库里？最初的要求是不进 git（第 0018 条） | 现在 9 个都在公开仓库里。没有找到用户改主意的原话 | cicidi | no |
+| QUES-A | `CONVENTIONS.md` 要不要放回仓库？ | 已定：放回，Cursor 的位置已改（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
+| QUES-B | `personal-skills/` 要不要继续放在公开仓库里？ | 已定：继续公开，但不放个人数据（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
 | QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 先保留。出处是 UNKNOWN，多数从来没有统计过 | cicidi | no |
 | QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 现在没有程序执行。建议去掉行数限制，把能自动查的并入 `check_skills.py` | cicidi | no |
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
@@ -217,3 +217,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
 | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
 | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
+| 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
