@@ -10,8 +10,8 @@ last_verified: 2026-12-12
 # wayfinder — 规划大任务的决策地图
 
 本篇说明 `wayfinder` 这个 skill 现在怎么工作。
-2026-12-12 的 ARD-M 改了两个接口和调研结果的位置；`skills/wayfinder/SKILL.md` 要等 find-unknowns 的 IMPL-D 做完才跟上。
-源文件：`skills/wayfinder/SKILL.md`（commit 43cb1ef 定稿，93d4a4a 移到现在的位置）。
+2026-12-12 的 ARD-M 改了两个接口和调研结果的位置；`import-skills/wayfinder/SKILL.md` 要等 find-unknowns 的 IMPL-D 做完才跟上。
+源文件：`import-skills/wayfinder/SKILL.md`（commit 43cb1ef 定稿；2026-12-14 移到现在的位置，skill-factory 的 ARD-G）。
 
 ## Problem Statement
 
@@ -95,7 +95,7 @@ SKILL.md 说选择会被记下，但没写记在哪里，见 QUES-C。
 
 ## Testing Decisions
 
-`skills/wayfinder/` 下只有 SKILL.md，没有自动测试或评测集。
+`import-skills/wayfinder/` 下只有 SKILL.md 和原作者的 LICENSE，没有自动测试或评测集。
 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。
 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。
 SDD 的 [TST-J](../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.md) 计划比较追问时加不加 wayfinder 的效果。
@@ -145,7 +145,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/wayfinder/SKILL.md`，用 `git revert` 即可撤回；matt 的原版见 `source_url`。
+所有改动都落在 git 跟踪的 `import-skills/wayfinder/SKILL.md`，用 `git revert` 即可撤回；matt 的原版见 `source_url`。
 已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
 
 ## Change Log
@@ -161,3 +161,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-12 | DSGN-D、DSGN-F、DSGN-G、QUES-D：interview 改用 research 的访谈方法，investigate 接口改名 lookup，调研结果写到 feature 的 `raw/research/`（ARD-M） |
 | 2026-12-12 | spec-review 后：开头注明 SKILL.md 何时跟上；DSGN-G 加一句，调研结论必须写进 brief 的解决评论 |
 | 2026-12-14 | 有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
+| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |

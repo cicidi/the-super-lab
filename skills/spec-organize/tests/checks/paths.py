@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from checks.doc_types import ALL_TYPES
+from checks.doc_types import ALL_TYPES, REPORT_TYPE
 
 COMMITTED_TYPES = frozenset(ALL_TYPES)
 ENTRY_RE = re.compile(
@@ -17,6 +18,7 @@ ENTRY_RE = re.compile(
 NOUN_PART = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 SEQ_PART = r"[0-9]{2,}-[a-z0-9]+(?:-[a-z0-9]+)*"
 # Research: judgment-log, monitoring-plan and verification grow over time (research-standard DSGN-B).
+REPORT_PART = r"[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*"
 SEQ_TYPES = frozenset(
     {"impl-plan", "decision-history", "judgment-log", "monitoring-plan", "verification"}
 )
@@ -52,8 +54,18 @@ def _type_folder(path: Path) -> tuple[str, str] | None:
 
 def _canonical_name(name: str, feature_dir: str, type_dir: str) -> bool:
     prefix = re.escape(f"{feature_dir}-{type_dir}")
+    if type_dir == REPORT_TYPE:  # no entry file: one incident, one file
+        return bool(re.match(rf"^{prefix}-{REPORT_PART}\.md$", name))
     part = SEQ_PART if type_dir in SEQ_TYPES else NOUN_PART
     return bool(re.match(rf"^{prefix}(?:-{part})?\.md$", name))
+
+
+def is_local_report(path: Path) -> bool:
+    """True for a report git ignores, or outside git: it stays on this machine (document-standard DSGN-O)."""
+    if path.parent.name != REPORT_TYPE:
+        return False
+    ignored = subprocess.run(["git", "-C", str(path.parent), "check-ignore", "-q", path.name], capture_output=True)
+    return ignored.returncode != 1
 
 
 SKIP_CITER_DIRS = frozenset({"raw", ".scratch", "features"})
@@ -122,14 +134,10 @@ def check_committed_path(path: Path, docs_root: Path | None = None) -> list[Find
     name = path.name
     if not _canonical_name(name, feature_dir, type_dir) and not is_supporting_file(path):
         shape = "NN-<name>" if type_dir in SEQ_TYPES else "<noun>"
-        findings.append(
-            Finding(
-                "paths",
-                rel,
-                f"filename must be {feature_dir}-{type_dir}.md or "
-                f"{feature_dir}-{type_dir}-{shape}.md, got {name}",
-            )
-        )
+        want = f"{feature_dir}-{type_dir}.md or {feature_dir}-{type_dir}-{shape}.md"
+        if type_dir == REPORT_TYPE:
+            want = f"{feature_dir}-{type_dir}-YYYY-MM-DD-<name>.md"
+        findings.append(Finding("paths", rel, f"filename must be {want}, got {name}"))
     if "reference" in parts:
         findings.append(Finding("paths", rel, "committed reference/ type is forbidden"))
     return findings

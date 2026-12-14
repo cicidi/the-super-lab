@@ -18,11 +18,8 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 |-------|-------------|
 | [auto-tdd](skills/auto-tdd/) | Test-driven development with multi-agent TDD loop — red-green-refactor or full continuous loop |
 | [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
-| [domain-modeling](skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | 🔗 |
 | [english-grammar-fix](skills/english-grammar-fix/) | Auto-correct minor English grammar errors in AI responses |
-| [implement](skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | 🔗 |
 | [multi-model-team](skills/multi-model-team/) | Decompose large tasks into subtasks executed by specialized workers |
-| [prototype](skills/prototype/) | Build throwaway prototypes to answer design questions | 🔗 |
 | [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
 | [skill](skills/skill/) | Skill lifecycle — create, edit, import, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
@@ -32,9 +29,17 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |
 | [spec-write](skills/spec-write/) | Draft or edit committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
-| [wayfinder](skills/wayfinder/) | Plan work too large for one agent session via decision briefs on the issue tracker | 🔗 |
 
-🔗 = imported from [mattpocock/skills](https://github.com/mattpocock/skills)
+### Imported Skills (`import-skills/`)
+
+Written by other people and kept apart from our own for their copyright. Each folder has the author's `LICENSE`, and `SKILL.md` names the author and the source. They install to the same place as the rest.
+
+| Skill | Description | Source |
+|-------|-------------|--------|
+| [domain-modeling](import-skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [implement](import-skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [prototype](import-skills/prototype/) | Build throwaway prototypes to answer design questions | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [wayfinder](import-skills/wayfinder/) | Plan work too large for one agent session via decision briefs on the issue tracker | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
 
 ### Personal Skills (`personal-skills/`)
 
@@ -66,7 +71,7 @@ Source Repo (~/project/the-super-lab/) → git push → Deployed Copy → IDE Co
 git clone https://github.com/cicidi/the-super-lab.git ~/project/the-super-lab
 ```
 
-To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`.
+To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`. The install script must be from 2026-12-14 or later: an older one does not know `import-skills/` and removes the installed copies of those skills.
 
 ## Testing
 
@@ -86,8 +91,8 @@ The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Befor
 
 ## Conventions
 
-The project's conventions are kept in a local `CONVENTIONS.md`. That file is git-ignored, so it is not in this repository.
+The rules for writing a skill are in [CONVENTIONS.md](CONVENTIONS.md).
 
 ## License
 
-MIT — see LICENSE file.
+MIT — see LICENSE file. Each skill in `import-skills/` keeps the licence of its own author, in the `LICENSE` file beside it.

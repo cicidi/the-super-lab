@@ -19,12 +19,13 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-N | 2026-12-14 | 导入的 skill 放在根目录的 `import-skills/`，每个带原作者的 LICENSE；check_skills.py 检查出处、许可证、重名、本机路径和 README 的表 |
 | ARD-M | 2026-12-13 | check_skills.py 也查 SKILL.md 旁边的顶层 `.md` 文件（方法文件）；pre-commit 钩子在提交这些文件时也跑 |
 | ARD-L | 2026-11-24 | check_skills.py 也进 CI（`skills-check.yml`）和 pre-commit 钩子（`tools/git-hooks/pre-commit`，只在提交 SKILL.md 时跑） |
 | ARD-K | 2026-11-24 | 新增 `tools/check_skills.py` 查 frontmatter、断掉的 skill 引用、链接和仓库路径；create、edit、import 保存后都要跑 |
 | ARD-J | 2026-11-24 | import 记录 source_author、source_url（带 commit sha）和导入日期，并检查依赖 |
 | ARD-A | 2026-08-02 | 把 skill-create、skill-edit、skill-import、skill-list 合成一个带子命令的 `skill` |
-| ARD-B | 2026-08-02 | 导入的 skill 和自写的放在同一个 `skills/` 下，不再单设 import 目录；保留作者出处的要求不变 |
+| ~~ARD-B~~ | ~~2026-08-02~~ | ~~导入的 skill 和自写的放在同一个 `skills/` 下，不再单设 import 目录；保留作者出处的要求不变~~ 已被 [ARD-N](#ard-n) 取代 |
 | ARD-C | 2026-07-22 | create 增加 Precision & Examples 一步：像法律条文一样写清边界，并给 2 到 3 个示例 |
 | ARD-D | 2026-06-11 | skill 文件夹名不加 `ai-coworker-` 前缀；导入的 skill 也不加 |
 | ARD-E | 2026-06-11 | create 先搜 GitHub（至少 10 个 repo）和网页，再在导入、借鉴、自写三者中选一 |
@@ -34,6 +35,15 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 | ARD-I | 2026-06-10 | 用 create 自举出 import 和 edit；产出不好时先修 create 再重做 |
 
 ## Evidence Appendix
+
+### ARD-N
+
+理由：导入的 skill 是别人的作品，单独放才看得清哪些不是自己写的，也守住版权。用户 2026-12-13（会话 8f2adb13）："因为外部的导入 skill 是外面的人的东西，我为了保持版权，对吧？都叫 import skill"；安装时可以都装到一起。
+同一个要求用户 2026-08-02 就提过（会话 b682481a），是 agent 在提交 `93d4a4a` 里把它们并进了 `skills/`，随后 import 流程也改成了存到 `skills/`。
+原仓库是 MIT 许可，要求每份副本保留版权声明和许可全文。之前只有出处链接，没有全文，这次给 4 个导入的 skill 都补上了。
+安装脚本只认得它知道的目录，所以 walter-worker 的改动要先合并、先安装（walter-worker setup-deploy 的 ARD-F），否则重装会删掉这 4 个已安装的 skill。
+只借用了一部分内容的 skill（如 `research`）留在 `skills/`，在用到的文件里写明出处和许可全文。
+被否决：保持现状，只靠 frontmatter 和 README 的标记区分。
 
 ### ARD-M
 
@@ -129,3 +139,4 @@ ARD-F 里保留原作者的部分仍然有效（PRD-F）。
 | 2026-11-24 | 新增 ARD-K：check_skills.py |
 | 2026-11-24 | 新增 ARD-L：CI 和 pre-commit |
 | 2026-12-13 | 新增 ARD-M：check_skills.py 也查方法文件 |
+| 2026-12-14 | 新增 ARD-N，ARD-B 被取代 |

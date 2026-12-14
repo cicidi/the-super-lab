@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: c2be91da994afd0b
+corpus_sha: ed291f0670e04942
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F mandates letter-prefix IDs; corpus
-    uses PRD-A/DSGN-A/ARD-A/IMPL-A/TST-A; no bare numeric ids in feature docs.
-  confidence: 0.94
+  evidence: parent PRD uses PRD-A–PRD-Q; designs DSGN-A–E/PIPE-A–L; impl IMPL-A–AS;
+    tests TST-A–AJ; numeric forms appear only as forbidden examples.
+  confidence: 0.88
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-test-plan.md TST-O passed: parent PRD-A–Q are
-    anchored in design clauses; only PRD-G is deferred.'
-  confidence: 0.97
+  evidence: parent design DSGN-A/D cites PRD-C/B/E/P; pipeline PIPE-A/I/K/L cites
+    PRD-J/F/K/N/O/Q; PRD-G deferred (ARD-N).
+  confidence: 0.95
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md lists the parent five docs; corpus has
-    prd/, design/, decision-history/, impl-plan/, test-plan/ entries.
-  confidence: 0.99
+  evidence: docs/features/spec-driven-development/ has prd, design, decision-history,
+    impl-plan, test-plan each with committed .md; all listed in INDEX.
+  confidence: 1.0
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-decision-history.md ends with ## Change Log;
-    all other committed feature docs likewise have Change Log as the last ## section.'
-  confidence: 0.96
+  evidence: 'All feature docs, e.g. spec-driven-development-design.md and spec-cleanup-design.md,
+    end with level-2 heading ## Change Log.'
+  confidence: 0.95
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md has ### 子问题归属 with rows using 人决定/AI
-    查完人决定 and ARD evidence.'
-  confidence: 0.99
+  evidence: 'spec-driven-development-design.md has ### 子问题归属 table: owners 人决定/AI
+    查完人决定, evidence ARD-CK/ARD-T/ARD-CJ etc.'
+  confidence: 1.0
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both list 盖
-    shed, 北京旅游, 数学题, 股票.
-  confidence: 0.99
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md Example Domains both list
+    盖 shed, 北京旅游, 数学题, 股票.
+  confidence: 1.0
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,8 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links all 15 committed feature entries and every link resolves.
-  confidence: 0.97
+  evidence: docs/INDEX.md links all 20 committed feature .md files; every listed path
+    exists in the corpus.
+  confidence: 0.95
 - id: BAD-B
   verdict: pass
   votes:
@@ -87,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: No feature doc exceeds caps (decision-history exempt); skills/spec-organize/tests/checks/size.py
-    enforces the stated limits.
-  confidence: 0.93
+  evidence: No committed feature doc appears over caps (prd 800, design/impl 1000,
+    test 800); decision-history exempt; longest test-plan well under 800.
+  confidence: 0.82
 - id: BAD-C
   verdict: pass
   votes:
@@ -98,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites spec-driven-development-design-skill-contracts.md
-    and says “the contract wins” on conflict.
-  confidence: 0.99
+  evidence: spec-review/SKILL.md Contract authority cites spec-driven-development-design-skill-contracts.md
+    and states the contract wins on conflict.
+  confidence: 1.0
 - id: BAD-D
   verdict: pass
   votes:
@@ -109,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows descend
-    from 2026-12-14 to 2026-09-25; newest first.
-  confidence: 0.99
+  evidence: Parent Decision Log dates descend 2026-12-14 through 2026-09-25; spec-cleanup
+    log descends 12-13 to 12-12.
+  confidence: 0.96

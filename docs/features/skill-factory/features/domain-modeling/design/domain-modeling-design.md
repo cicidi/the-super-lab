@@ -10,8 +10,8 @@ last_verified: 2026-11-24
 # domain-modeling — 领域模型与术语表
 
 本篇说明 `domain-modeling` 这个 skill 现在怎么工作。
-源文件：`skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
-commit f6255af 导入，93d4a4a 移到现在的位置，之后内容没有改过。
+源文件：`import-skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
+commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；内容没有改过。
 
 ## Problem Statement
 
@@ -119,7 +119,7 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/domain-modeling/`，用 `git revert` 即可撤回。
+所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
 它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
 已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
 
@@ -131,3 +131,4 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 | 2026-11-24 | QUES-C 有答案：`/grilling` 已补导（grill-with-docs 的 ARD-G） |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
+| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |

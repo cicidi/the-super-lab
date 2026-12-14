@@ -48,7 +48,7 @@ List current skills and ask what the user wants to do.
 |------------|-------------|
 | `create <name>` | Create a new SKILL.md with guided setup + quality gates |
 | `edit <name>` | Modify an existing skill's content or frontmatter |
-| `import <url>` | Import a skill from a GitHub URL into skills/ |
+| `import <url>` | Import a skill by another author from a GitHub URL into import-skills/ |
 | `list` | List all configured skills |
 
 ### create workflow
@@ -76,9 +76,11 @@ List current skills and ask what the user wants to do.
 
 ### import workflow
 
-1. Fetch the SKILL.md from the GitHub URL
+1. Read the SKILL.md at the GitHub URL and the source repository's licence,
+   before saving anything. No licence means no permission to copy: stop and
+   tell the user
 2. Convert to the-super-lab conventions:
-   - Add `license: MIT` if missing
+   - Set `license` to the licence of the source repository
    - Add `compatibility: claude-code,opencode` if missing
    - Verify description starts with "Use when..."
    - Add When to Use / When NOT to Use sections if missing
@@ -91,11 +93,22 @@ List current skills and ask what the user wants to do.
    `agents/`) the imported SKILL.md references. Import each missing one from
    the same source, or flag it in the report. Do not finish with a dangling
    reference.
-5. Save to `skills/<original-name>/SKILL.md`, keeping the original name
-6. Run `python3 tools/check_skills.py skills/<original-name>`; a finding is
-   a dangling reference from step 4
-7. Report what was converted vs kept as-is, the provenance recorded, and
+5. Save to `import-skills/<original-name>/SKILL.md`, keeping the original name.
+   Never save it in `skills/`: that folder is for skills written here, and other
+   people's work stays apart for its copyright. The installer puts both in the
+   same place
+6. Copy the source repository's licence file to
+   `import-skills/<original-name>/LICENSE`, unchanged
+7. Add the skill to the Imported Skills table in `README.md`
+8. Run `python3 tools/check_skills.py import-skills/<original-name>`; fix every
+   finding (a dangling reference from step 4, a missing source or licence)
+9. Report what was converted vs kept as-is, the provenance recorded, and
    each dependency imported or still missing
+
+A skill written here that copies or adapts a part of someone's text stays in
+`skills/`. Put the author's copyright and licence text in the file that uses
+it, under an `## Upstream notice` heading. For an idea alone, naming the source
+is enough.
 
 ### list workflow
 

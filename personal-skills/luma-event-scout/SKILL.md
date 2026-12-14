@@ -20,13 +20,13 @@ metadata:
 
 # Luma Event Scout
 
-Scout Lu.ma for Bay Area events matching Cicidi's criteria. Output a dual-list (recommended + strongly not recommended) to `~/project/luma/events-{YYYY}-{MM}.md`. Every speaker is background-checked via maigret.
+Scout Lu.ma for Bay Area events matching the user's criteria. Output a dual-list (recommended + strongly not recommended) to `~/project/luma/events-{YYYY}-{MM}.md`. Every speaker is background-checked via maigret.
 
 ## Skill Dependencies
 
 - `maigret`: used for speaker background checks — searches across social media, GitHub, and forums for username presence. Install: `pip install maigret`. Reference: https://github.com/soxoj/maigret
 
-## Cicidi's Preferences (Persistent)
+## The User's Preferences (Persistent)
 
 These are the default filters. Do not ask to reconfirm each time.
 

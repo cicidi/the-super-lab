@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from checks.doc_types import RESEARCH_REQUIRED_TYPES, RESEARCH_TYPES
+from checks.doc_types import REPORT_TYPE, RESEARCH_REQUIRED_TYPES, RESEARCH_TYPES, SOFTWARE_TYPES
 
 TYPES = ("prd", "design", "impl-plan", "test-plan", "decision-history")
 
@@ -30,6 +30,11 @@ def check_parent_complete(feature_root: Path) -> list[Finding]:
     if not is_parent_feature(feature_root):
         return []
     feature_root = feature_root.resolve()
+    # A feature that only holds reports, its own or its sub-features', needs no other type (document-standard DSGN-O).
+    if not any((feature_root / t).is_dir() for t in SOFTWARE_TYPES + RESEARCH_TYPES) and any(
+        feature_root.rglob(f"{REPORT_TYPE}/*-{REPORT_TYPE}-*.md")
+    ):
+        return []
     rel = feature_root.as_posix()
     findings: list[Finding] = []
     slug = feature_root.name

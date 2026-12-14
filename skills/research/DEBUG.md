@@ -181,9 +181,11 @@ One incident, one file. The report has eight sections, in this order:
 ### Where the report is saved
 
 - If the caller names a place, save it there.
-- Otherwise save it as `<YYYY-MM-DD>-<short-name>.md` in the `raw/research/`
-  folder of the feature the problem belongs to (for a sub-feature:
-  `docs/features/<parent>/features/<sub>/raw/research/`).
+- Otherwise save it in the `report/` folder of the feature the problem belongs
+  to, as `docs/features/<f>/report/<f>-report-<YYYY-MM-DD>-<short-name>.md`
+  (for a sub-feature: `docs/features/<parent>/features/<sub>/report/`, with the
+  sub-feature's name as `<f>`). It starts with frontmatter: `feature: <f>`,
+  `type: report`, `state: draft`.
 - If you cannot tell which feature it belongs to, save it in
   `docs/state/research/` and say so.
 - The report holds production IDs and logs, so it must stay local. Before
@@ -192,6 +194,9 @@ One incident, one file. The report has eight sections, in this order:
   `git rev-parse --git-path info/exclude` prints, run `git check-ignore` again
   to confirm, and say so. (Do not write to `.git/info/exclude` directly: in a
   git worktree `.git` is a file, not a folder.)
+- Commit it only when the user asks for that one file: `git add -f <path>`.
+- In a repo with `tools/build_sdd_site.py`, `--report <path>` makes a page beside
+  the report that draws the diagram. It is local too.
 - Tell the user the path when you finish.
 
 ## Unattended

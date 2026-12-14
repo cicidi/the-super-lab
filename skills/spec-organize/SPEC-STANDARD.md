@@ -8,12 +8,15 @@ Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a f
 
 `prd` | `design` | `impl-plan` | `test-plan` | `decision-history` | `how-to` — under `docs/features/<f>/`. Local only: `raw/**`, `.scratch/`, `docs/state/` (drafts before a feature is named). Wayfinder maps, tickets and handoff live in the private tracker, not in the repo (ARD-CT).
 
+`report` — one incident (a production problem, a bug that needed an investigation): its cause, course and result, in one file. It stays local unless the user asks for that one to be committed (ARD-CU, document-standard DSGN-O).
+
 Research topics use five other types: `proposal` | `synthesis` | `judgment-log` | `monitoring-plan` | `verification` — see **Research topics** below (ARD-CM).
 
 ## Path & filename (MUST)
 
 - Root: `docs/features/<f>/` (sub: `docs/features/<parent>/features/<sub>/`, frontmatter `feature` = **sub** slug).
 - Entry: `<f>-<type>.md` in `<type>/` directory. Parts: `<f>-prd-<noun>.md`, `<f>-design-<noun>.md`, `<f>-test-plan-<noun>.md`, `<f>-how-to-<noun>.md` (aspect noun); `<f>-impl-plan-<NN>-<phase>.md`, `<f>-decision-history-<NN>-<period>.md` (zero-padded sequence, ARD-G).
+- `report`: `docs/features/<f>/report/<f>-report-<YYYY-MM-DD>-<name>.md`. No entry file and no parts; a feature may hold only reports. `docs/features/**/report/` is git-ignored; commit one with `git add -f`. The site and INDEX leave out the local ones; `build_sdd_site.py --report <file>` makes a page beside one.
 - All six types may split into parts. When a type has parts, the entry file `<f>-<type>.md` must exist and link to each part (ARD-BQ).
 - No committed `reference/` type. A supporting file is an .md in any `<type>/` folder of the feature, without a committed `type:` frontmatter, linked from a committed document of that feature (document-standard DSGN-B). Figure SVG: `<doc-stem>-fig-<slug>.svg` next to the citing `.md` (ARD-CA).
 
@@ -35,6 +38,7 @@ to where the fact lives.
 | `impl-plan` | Global Constraints, Acceptance Criteria, plus one `## IMPL-*` section per task |
 | `test-plan` | Test Cases, Test Execution Order, Expected Pass Threshold |
 | `decision-history` | Decision Log, Evidence Appendix |
+| `report` | Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix (a Change Log is optional) |
 
 `how-to`: Overview, Prerequisites, Steps, Verification (not mechanically checked).
 
@@ -60,7 +64,7 @@ Each case names the automated test that runs it, or says it is done by hand and 
 
 ## IDs (MUST)
 
-Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`. Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
+Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
 IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence.
 Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
@@ -98,7 +102,7 @@ Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersed
 
 ## Size (MUST)
 
-Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600); never delete **L1** to fit. `decision-history` has no hard cap. Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
+Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
 
 ## INDEX / book (MUST)
 
@@ -115,7 +119,7 @@ Detect, then report, then ask; never silently pick the spec side or the code sid
 
 ## Figures (MUST, ARD-CA)
 
-A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename.
+A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename. A `report` draws its sequence diagram in a Mermaid block instead (ARD-CU).
 
 ## Research topics (MUST, ARD-CM, ARD-CO)
 

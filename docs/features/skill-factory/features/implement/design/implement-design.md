@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # implement — 按 spec 和 ticket 实现
 
 本篇说明 `implement` 这个 skill 现在怎么工作。
-源文件：`skills/implement/SKILL.md`（commit 12c7dce 导入，f67df5b 加了 Skill Dependencies 一节）。
+源文件：`import-skills/implement/SKILL.md`（commit 12c7dce 导入，f67df5b 加了 Skill Dependencies 一节）。
 
 ## Problem Statement
 
@@ -29,7 +29,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 
 ## Implementation Decisions
 
-整个 skill 只有 `skills/implement/` 下的一个 SKILL.md，没有脚本、模板或附属文件。
+整个 skill 只有 `import-skills/implement/` 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。
 触发词是 implement、build、implement tickets；`compatibility` 写的是 claude-code 和 opencode。
 正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`，审查先交给 `/matt-code-review`；分类规则交给 spec-organize 的两份参考文件。
 2026-11-24 改过仓库版后，须重跑 `install.sh`，`~/.claude/skills/implement/` 才同步。
@@ -64,7 +64,7 @@ agent 报告冲突，列出两边的证据，然后问用户以哪边为准。
 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（ARD-F）。
 
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
-README 的 skill 表用 🔗 标出它来自 mattpocock/skills。
+README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
 **DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领，做完关闭；停下前、PR 合并后、放弃分支时用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
 
@@ -72,7 +72,7 @@ README 的 skill 表用 🔗 标出它来自 mattpocock/skills。
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集，`skills/implement/` 下只有 SKILL.md 一个文件。
+本 skill 没有自动测试或评测集，`import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。
 
 ## Out of Scope
@@ -115,7 +115,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/implement/SKILL.md`，用 `git revert` 即可撤回；原始导入版可从 commit 12c7dce 取回。
+所有改动都落在 git 跟踪的 `import-skills/implement/SKILL.md`，用 `git revert` 即可撤回；原始导入版可从 commit 12c7dce 取回。
 已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
 
 ## Change Log
@@ -129,3 +129,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 加 DSGN-K：代码和 spec 一起交付，写状态和结果标记（spec-driven-development 的 ARD-CY、ARD-CZ） |
 | 2026-12-14 | DSGN-J：PR 合并后也写交接（spec-driven-development 的 ARD-DC） |
+| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |

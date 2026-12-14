@@ -32,7 +32,7 @@ wayfinder 的 interview（访谈）接口需要一个默认实现来做这件事
 
 正文按上游原样保留，只改 frontmatter（decision-history 的 ARD-D）。
 `skills/grill-with-docs/` 下只有 SKILL.md 一个文件，没有模板或脚本。
-模板（`CONTEXT-FORMAT.md`、`ADR-FORMAT.md`）放在被调用的 `skills/domain-modeling/` 里。
+模板（`CONTEXT-FORMAT.md`、`ADR-FORMAT.md`）放在被调用的 `import-skills/domain-modeling/` 里。
 
 ## Design
 
@@ -45,10 +45,10 @@ agent 读到后，应当用 `/grilling` 的方式追问，再按 `/domain-modeli
 
 **DSGN-C `/grilling` 的来源。** `skills/grilling/` 是 2026-11-24 补导的上游 fa460cb 版（ARD-G）。
 它要求一次问一个问题，每题附推荐答案，事实自己查，决定交给用户（PRD-A）。
-wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回答（skills/wayfinder/SKILL.md 的 Brief Types）。
+wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回答（import-skills/wayfinder/SKILL.md 的 Brief Types）。
 上游 a4b2009（2026-07-16）起改为一轮问多个问题，与 wayfinder 不符，所以没取 HEAD（ARD-G）。
 
-**DSGN-D 由 domain-modeling 负责记录。** `skills/domain-modeling/` 存在，负责收紧术语、写 `CONTEXT.md` 和 `docs/adr/`（PRD-A）。
+**DSGN-D 由 domain-modeling 负责记录。** `import-skills/domain-modeling/` 存在，负责收紧术语、写 `CONTEXT.md` 和 `docs/adr/`（PRD-A）。
 它的行为见 [domain-modeling design](../../domain-modeling/design/domain-modeling-design.md)。
 
 **DSGN-E 注明出处。** frontmatter 写了 `source_author: mattpocock`、`source_url`（上游原文链接）和 `license: MIT`（PRD-B）。

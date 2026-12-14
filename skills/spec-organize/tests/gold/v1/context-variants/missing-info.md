@@ -2,6 +2,6 @@
 
 Use **only** this file instead of `../context.md`.
 
-- **Primary user:** Walter，换机需求。
+- **Primary user:** 用户本人，换机需求。
 - **Budget / timeline / carrier / storage:** **未提供**（故意留空）。
 - Interviewer must ask; must **not** invent numbers or preferences.

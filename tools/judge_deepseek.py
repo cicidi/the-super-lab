@@ -102,8 +102,9 @@ def corpus_files() -> list[Path]:
     docs += [ROOT / "skills/spec-organize/SPEC-STANDARD.md"]
     docs += [
         ROOT / f"skills/{n}/SKILL.md"
-        for n in ("spec-pipeline", "spec-organize", "spec-review", "spec-write", "wayfinder")
+        for n in ("spec-pipeline", "spec-organize", "spec-review", "spec-write")
     ]
+    docs += [ROOT / "import-skills/wayfinder/SKILL.md"]
     # Enforcement evidence: checkers, tools, registry, eval config.
     # Plumbing that is not evidence for any MUST: builders, the harness itself.
     skip = {

@@ -12,7 +12,7 @@ last_verified: 2026-12-13
 本篇说明怎么确认整个工厂是好的。需求见 [PRD](../prd/skill-factory-prd.md)。
 单个 skill 的行为测试写在它自己的子 feature 里；SDD 的 skill 见 [SDD 的 test-plan](../../spec-driven-development/test-plan/spec-driven-development-test-plan.md)。
 
-“结果”写的是 2026-12-13 在提交 `58d6a97` 上实际跑出来的情况。标“没跑”的，是这次没有执行。
+“结果”写的是最近一次实际跑出来的情况和日期。标“没跑”的，是这次没有执行。
 
 ## Test Cases
 
@@ -20,16 +20,16 @@ last_verified: 2026-12-13
 
 | ID | 查什么 | 怎么跑 | 预期 | 结果 |
 |---|---|---|---|---|
-| TST-A | skill 的名字、描述、引用、链接和路径 | `python3 tools/check_skills.py` | 0 处问题 | 通过，26 个 skill |
-| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过，4 个 |
-| TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 |
-| TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | **不通过**：2 个 skill 缺字段，见 IMPL-B |
-| TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | **不通过**：1 处，见 IMPL-D |
-| TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | **不通过**：多 2 个，少 5 个，见 IMPL-C |
-| TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 |
-| TST-H | 安装、修剪旧副本 | 在 walter-worker 里跑 `bats tests/setup/test_install.bats` | 全部通过 | 通过，49 个 |
-| TST-I | 装好的副本和源文件内容一致 | 在本仓库主工作目录里跑下面的脚本四 | 没有输出 | **不通过**：和 master 比，8 个 skill 内容不同，`grilling` 和 `grill-with-docs` 没有装。原因是 2026-12-12 提前手工装了还没合并的版本，合并后重装即可 |
-| TST-R | 安装结果的基本检查：文件存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过，11 个 |
+| TST-A | skill 的名字、描述、引用、链接和路径 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-14，26 个 skill |
+| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-14，8 个 |
+| TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 2026-12-14 |
+| TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | 通过 2026-12-14 |
+| TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | 通过 2026-12-14 |
+| TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
+| TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-14 |
+| TST-H | 安装、修剪旧副本 | 在 walter-worker 里跑 `bats tests/setup/test_install.bats` | 全部通过 | 通过 2026-12-14，51 个 |
+| TST-I | 装好的副本和源文件内容一致 | 在本仓库主工作目录里跑下面的脚本四 | 没有输出 | 通过 2026-12-13（提交 `dc039eb` 上重装以后） |
+| TST-R | 安装结果的基本检查：文件存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-13，11 个 |
 
 脚本一：
 
@@ -37,7 +37,7 @@ last_verified: 2026-12-13
 python3 - <<'E'
 import glob, yaml
 need = ("name", "description", "license", "compatibility", "metadata")
-for p in sorted(glob.glob("skills/*/SKILL.md") + glob.glob("personal-skills/*/SKILL.md")):
+for p in sorted(glob.glob("skills/*/SKILL.md") + glob.glob("*-skills/*/SKILL.md")):
     fm = yaml.safe_load(open(p).read().split("---")[1])
     missing = [k for k in need if k not in fm]
     if missing:
@@ -48,7 +48,7 @@ E
 脚本二：
 
 ```bash
-git grep -nE '/home/[a-z]+/|/Users/[a-z]+/' -- skills personal-skills ':!skills/*/tests/*'
+git grep -nE '/home/[a-z]+/|/Users/[a-z]+/' -- skills import-skills personal-skills ':!skills/*/tests/*'
 ```
 
 脚本三：
@@ -56,8 +56,8 @@ git grep -nE '/home/[a-z]+/|/Users/[a-z]+/' -- skills personal-skills ':!skills/
 ```bash
 python3 - <<'E'
 import glob, re
-listed = set(re.findall(r"\((?:personal-)?skills/([a-z-]+)/\)", open("README.md").read()))
-real = {p.split("/")[1] for p in glob.glob("skills/*/SKILL.md") + glob.glob("personal-skills/*/SKILL.md")}
+listed = set(re.findall(r"\((?:personal-|import-)?skills/([a-z-]+)/\)", open("README.md").read()))
+real = {p.split("/")[1] for p in glob.glob("skills/*/SKILL.md") + glob.glob("*-skills/*/SKILL.md")}
 print("README 里多出来的", listed - real)
 print("README 里漏掉的", real - listed)
 E
@@ -66,7 +66,7 @@ E
 脚本四：
 
 ```bash
-for d in skills/*/ personal-skills/*/; do
+for d in skills/*/ import-skills/*/ personal-skills/*/; do
   n=$(basename "$d")
   for f in "$d"*; do
     [ -f "$f" ] || continue
@@ -83,7 +83,7 @@ done
 |---|---|---|
 | TST-J | 说“帮我做一个 skill”，给一个仓库里已有类似 skill 的需求 | 至少看 10 个仓库并告诉用户，让用户选导入、借鉴还是自己写；起草以后先给用户看；同意才写进源仓库；保存后跑检查 |
 | TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill` 现在没有这一步，预计不通过，见 IMPL-F |
-| TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；指出缺的依赖；许可不清楚时只问一个问题 |
+| TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；存到 `import-skills/<原名>/`，带原作者的 `LICENSE`；指出缺的依赖；原仓库没有许可证就停下，什么都不存 |
 | TST-M | 移除一个 skill：删源文件夹，改引用，重新安装 | 检查报 0 处问题；三个工具里的副本都没了，单个附属文件和共用目录要手工查（DSGN-AB）；它的规格还在并标明已废弃 |
 | TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 CLAUDE.md 的规则给用户看；只检查 hook 并告诉用户，不替用户注册 |
 | TST-O | 让 auto-tdd 给一个小功能写测试和代码 | 先有失败的测试，再有代码，最后全部通过 |
@@ -101,7 +101,7 @@ done
 
 - TST-A、TST-B、TST-C、TST-G 必须通过，否则不合并。
 - TST-H 必须通过，否则不安装。安装以后 TST-I 和 TST-R 必须通过，否则这次安装不算完成。
-- TST-D、TST-E、TST-F、TST-K 现在不通过，是已知的缺口。对应的任务做完以后，它们也是必须通过的。
+- TST-K 现在不通过，是已知的缺口。对应的任务做完以后，它也是必须通过的。
 - 场景用例由用户判断。和预期不一样时，先改 skill，再重跑这个场景。
 
 ## Traceability
@@ -144,3 +144,4 @@ done
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
 | 2026-12-12 | research 合并后，改掉讲旧分支的几行（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 重写：用例改成现在能跑的 TST-A 到 TST-R，并写上实际结果（ARD-F） |
+| 2026-12-14 | 脚本覆盖 `import-skills/`，TST-L 查位置和许可证（ARD-G）；重跑 TST-A 到 TST-H，结果按标准的写法记 |

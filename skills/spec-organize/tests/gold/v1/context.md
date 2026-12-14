@@ -4,7 +4,7 @@ Use only this file to answer interviewer AI questions during gold eval. If not l
 
 ## User & use
 
-- **Primary user:** Walter，自用主力机，也用来拍孩子和视频通话。
+- **Primary user:** 用户本人，自用主力机，也用来拍孩子和视频通话。
 - **Current phone:** iPhone 13，电池健康 82%，128GB 常满。
 - **Use cases:** 日常通讯、微信、拍照/短视频、偶尔 Mobile gaming（原神低画质）、Face ID、Apple Pay。
 

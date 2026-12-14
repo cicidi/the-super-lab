@@ -87,7 +87,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 ## IMPL-D — wayfinder 改接口和引用
 
-**目标：** 按 wayfinder 的 ARD-M 改 `skills/wayfinder/SKILL.md`。
+**目标：** 按 wayfinder 的 ARD-M 改 `import-skills/wayfinder/SKILL.md`。
 
 - 接口表：`interview` 的默认实现改成 research 的访谈方法加 domain-modeling；`investigate` 一行改名为 `lookup`。
 - 正文里三处调用 `/grilling` 的地方（第 128、370、383 行）改成 research 的访谈方法。调用时点名方法，research 就不再判断目的（DSGN-O）。
@@ -107,7 +107,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 其余要改的位置：
 
-- skill 正文：`skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill/SKILL.md` 第 90 行。
+- skill 正文：`import-skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill/SKILL.md` 第 90 行。
 - `skills/spec-pipeline/` 下四份文件：`PIPE-OPERATIONS.md`、`SEQUENCE.md`、`INTEGRATIONS.md`、`EXTERNAL-SDD-MAP.md`。
 - 评测工具：`tools/run_gold_eval.py` 第 94 到 95 行按名字读 `skills/<name>/SKILL.md`，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。
 - 评测矩阵 `skills/spec-organize/tests/eval/TST-J-MATRIX.md` 第 9、10 行：改成注入 `skills/research/INTERVIEW.md`。`tools/render_eval_report.py` 第 246 行的说明文字跟着改。
@@ -152,7 +152,9 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 ## IMPL-H — DEBUG.md 的报告改用 report 目录
 
-**目标：** spec-driven-development 的 IMPL-AO 做完以前，`DEBUG.md` 把报告存到所属 feature 的 `raw/research/`。IMPL-AO 做完以后，改成存到 `docs/features/<f>/report/`，文件名带日期和简称（document-standard 的 DSGN-O）。
+**状态：** 已完成 2026-12-14（分支 feat/report-type）
+
+**目标：** spec-driven-development 的 IMPL-AO 做完以前，`DEBUG.md` 把报告存到所属 feature 的 `raw/research/`。IMPL-AO 已做完，现在改成存到 `docs/features/<f>/report/`，文件名带日期和简称（document-standard 的 DSGN-O）。
 
 **依赖：** IMPL-A；spec-driven-development 的 IMPL-AO。**挡住：** 无。
 
@@ -188,3 +190,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
 | 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
 | 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
+| 2026-12-14 | IMPL-H 完成 |

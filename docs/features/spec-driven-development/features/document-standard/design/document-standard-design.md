@@ -122,6 +122,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `test-plan` | 200–600 | 800 |
 | `decision-history` | 不设 | 不设（[ARD-E](../../../decision-history/spec-driven-development-decision-history.md#ard-e)） |
 | `how-to` | 100–350 | 600 |
+| `report` | 100–400 | 800 |
 | `raw/` 下的文件 | 最好不超过 2,000 | 不设 |
 
 上限包括 frontmatter 和 Change Log。超过上限就算失败，处理方法是：
@@ -148,6 +149,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | 路径 | 说明 |
 |---|---|
 | `docs/features/<f>/raw/**` | 整个草稿目录，包括 `raw/state/` |
+| `docs/features/<f>/report/**` | 默认不提交；用户明说要提交的那一份除外（DSGN-O） |
 | `docs/state/` | 名字没定时的草稿；ARD-CT 之前的旧地图搬进 tracker 后可删（parent ARD-CT） |
 | `.scratch/<feature>/` | 工单等临时文件。它不在 `docs/features/` 下，但同样不能提交 |
 
@@ -222,7 +224,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 | `how-to` | Overview, Prerequisites, Steps, Verification |
 | `report` | Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix |
 
-- how-to 暂不做机械检查，其他五种按本表检查。`report` 的检查等 parent impl-plan 的 IMPL-AO 做完才有。
+- how-to 暂不做机械检查，其他六种按本表检查。`report` 可以不写 Change Log，因为它只讲一件事。
 - design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（[ARD-AV](../../../decision-history/spec-driven-development-decision-history.md#ard-av)）。
 - 某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。
 
@@ -428,14 +430,16 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 `report` 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（[ARD-CU](../../../decision-history/spec-driven-development-decision-history.md#ard-cu)）。
 一件事一个报告文件，文件名是 `<f>-report-<日期>-<简称>.md`，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。
-`report` 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。怎么做到见 QUES-G。
+`report` 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。
+做法：`.gitignore` 忽略 `docs/features/**/report/`，要提交的那一份用 `git add -f`；网站和 INDEX 只收提交了的。只有 `report` 的 feature 不要求有其他类型。
+想看本地那一份的网页，运行 `python3 tools/build_sdd_site.py --report <文件>`，它在旁边生成 `<文件名>.page.html`，图会画出来；别的仓库里的报告也可以。
 它和研究类的 `synthesis` 不同：`synthesis` 回答一个课题的研究问题，要和 proposal、judgment-log 配套。
 Summary 写问题、持续时间、影响、结论和把握程度。
 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（ARD-CU）；`report` 先照做，已有的 SVG 图怎么迁见 QUES-E。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。
 Hypotheses 是一张假设表，假设编号 `HYP-A`，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 `EV-A`，写法和研究类的证据编号一致。
 Unknowns 列出没能确定的事和已经查过的来源。
 值班（on-call）时，每个问题是 `on-call` 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。
-`report` 的行数上限和检查脚本还没有定，见 QUES-F 和 parent impl-plan 的 IMPL-AO。
+`report` 建议 100 到 400 行，上限 800 行（agent 定，见 QUES-F）。日志原文只摘要用到的几行，全文留在 `raw/evidence/`。
 
 ## Testing Decisions
 
@@ -485,8 +489,8 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | QUES-C | DSGN-B 的具体数字（800、1,000、600）是否合适 | 沿用现值 | 人决定 | 否 |
 | QUES-D | `raw/` 的六个子目录够不够用 | 目前够用 | 人决定 | 否 |
 | QUES-E | 图（Mermaid）在 reader 里怎么渲染，要不要统一 | 用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，`report` 先照做。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改 | 人决定 | 否 |
-| QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | UNKNOWN，用户没有说 | 人决定 | 是，只挡 parent 的 IMPL-AO |
-| QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | agent 的建议：`.gitignore` 忽略 `report/`，要提交的那一份用 `git add -f`，网站跳过被忽略的文件。用户还没确认 | AI 查完人决定 | 是，只挡 parent 的 IMPL-AO |
+| QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | 先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改 | 人决定 | 否 |
+| QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | agent 的建议：`.gitignore` 忽略 `report/`，要提交的那一份用 `git add -f`，网站跳过被忽略的文件。2026-12-14 已照做（DSGN-O），用户可以改 | AI 查完人决定 | 否 |
 | QUES-H | `report` 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？ | 推迟：等用户的报告样例到了再定（spec-review 2026-12-12） | 人决定 | 否 |
 
 ## Reversibility
@@ -556,3 +560,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 2026-12-12 | spec-review 后：report 一件事一个文件、默认只留本地、图用 Mermaid；加 QUES-G、QUES-H，QUES-E 更新；条款目录加 DSGN-O |
 | 2026-12-12 | 复审后：DSGN-O 和 QUES-E 按用户原话写 Mermaid 的方向；QUES-F、QUES-G 标为挡住 IMPL-AO，QUES-G 写入 agent 的建议 |
 | 2026-12-13 | DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ） |
+| 2026-12-14 | `report` 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞 |

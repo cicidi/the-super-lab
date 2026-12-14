@@ -87,7 +87,7 @@ SDD 的决策 ARD-L（2026-10-30）定下：盲区由现有的 research 和 gril
 同一会话定下放置规则：不依赖 ai-coworker 也能工作的通用 skill，放在 skill 仓库，而不是 ai-coworker 项目里。
 
 **PRD-M 无人值守调研。** AFK（away from keyboard）指用户不在场，agent 独自完成。
-wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处的 markdown 文件（`skills/wayfinder/SKILL.md` 第 124、137、306 行）。
+wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处的 markdown 文件（`import-skills/wayfinder/SKILL.md` 第 124、137、306 行）。
 这时不能问用户问题；查不到的事实标为 UNKNOWN。出处：用户 2026-11-24 审阅回复。
 
 **PRD-N 小测验。** 用户在听完 wayfinder 的讲解后输入"/research 你来考考我"（d8d2da7f，2026-08-02）。
@@ -111,7 +111,7 @@ wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处
 哪些内容是假设，要写清楚（8f2adb13，2026-12-12）。
 
 **PRD-T 调研结果放在 feature 里。** 输出放在所属 feature 或子 feature 的 `raw/research/` 下。
-不另设单独的 research 目录（8f2adb13，2026-12-12）。
+不另设单独的 research 目录（8f2adb13，2026-12-12）。查 bug 的报告例外，存到同一个 feature 的 `report/`（PRD-AB）。
 调用方指定了位置时听调用方的；找不到所属 feature 时写到 `docs/state/research/`（ARD-T）。
 
 **PRD-U 实现计划交给 spec-write。** 不再用 superpowers:writing-plans，实现计划一律由 spec-write 写。
@@ -179,3 +179,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 2026-12-12 | spec-review 后：加 PRD-AF、PRD-AG；改 PRD-T、PRD-W、PRD-Z、PRD-AA 到 PRD-AD；补两条用户故事和范围外（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：PRD-AA 补开发中的 bug 何时转深入调查；PRD-AC 补轮数；PRD-AF 改正依据；Resources Needed 改正公开搜索一句 |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-14 | PRD-T 写明查 bug 的报告存到 `report/` |

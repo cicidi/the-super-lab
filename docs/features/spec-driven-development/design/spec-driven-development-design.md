@@ -56,7 +56,8 @@ docs/features/
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
 │       ├── document-standard/   sub-feature：文档标准和 reader HTML
-│       └── research-standard/   sub-feature：研究类题目的文档标准
+│       ├── research-standard/   sub-feature：研究类题目的文档标准
+│       └── spec-cleanup/        sub-feature：清理旧的调研和原始材料
 └── skill-factory/               peer feature：skill 的生产和管理
 ```
 
@@ -69,6 +70,7 @@ docs/features/
 | pipeline | sub-feature | 写 spec 的阶段和每阶段用的 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
 | document-standard | sub-feature | 文档标准和 reader HTML | [document-standard design](../features/document-standard/design/document-standard-design.md) |
 | research-standard | sub-feature | 研究类题目的文档标准 | [research-standard design](../features/research-standard/design/research-standard-design.md) |
+| spec-cleanup | sub-feature | 定期清理没人引用的旧调研和原始材料 | [spec-cleanup design](../features/spec-cleanup/design/spec-cleanup-design.md) |
 
 ### 子问题归属
 
@@ -147,7 +149,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | spec-write、spec-review 读的标准文件 | `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 | 测试放在哪 | 每个 skill 的测试放在 `skills/<skill>/tests/`；跨 skill 的检查器、gold、报告放在 `skills/spec-organize/tests/`（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)） |
 | 打分用的 gold | iPhone 购买案例 `skills/spec-organize/tests/gold/v1/`；本套 spec 是写法样板，由 spec-review 审查，不用来打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
-| test-plan | 只有 parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 不另写 |
+| test-plan | parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW） |
 | reader HTML | `docs/book/html/` 下，目录结构和 `docs/features/` 一样（[ARD-BF](../decision-history/spec-driven-development-decision-history.md#ard-bf)）；规范见 [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
 
 ## Out of Scope
@@ -421,3 +423,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-12-13 | 新增 QUES-F：每页印 build 号使分支合并时所有网页冲突 |
 | 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |
 | 2026-12-13 | 术语表：GitHub Pages 不再使用（ARD-DA） |
+| 2026-12-12 | 新增 sub-feature spec-cleanup（ARD-CW） |

@@ -43,8 +43,10 @@ last_verified: 2026-11-24
 改动必须守住三条：没有 TBD/TODO；正文不用装饰性 emoji；
 description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use when" 开头且不超过 1024 字符。
 
-**DSGN-C import。** 从 GitHub URL 取 SKILL.md，保留原名存到 `skills/<原名>/`（PRD-E）。
-缺 `license` 补 MIT，缺 `compatibility` 补 `claude-code,opencode`，
+**DSGN-C import。** 先看原仓库有没有许可证，没有就停下来告诉用户，什么都不存。
+有许可证，再从 GitHub URL 取 SKILL.md，保留原名存到 `import-skills/<原名>/`，不放进 `skills/`（PRD-E、ARD-N）。
+原仓库的许可证文件原样复制成同一目录下的 `LICENSE`。
+`license` 写原仓库的许可证，缺 `compatibility` 补 `claude-code,opencode`，
 缺 When to Use / When NOT to Use 两节就补上。
 `metadata` 里记下 `source_author`、`source_url`（有 commit sha 就带上）和 `imported` 日期（PRD-F、ARD-J）。
 再检查依赖：列出原文引用的每个 skill 和文件（如 `/domain-modeling`、`LOGIC.md`），缺的一并导入或在报告里标出（ARD-J）。
@@ -55,7 +57,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 ## Testing Decisions
 
 正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）；它也查 SKILL.md 旁边的方法文件（ARD-M）。
-该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，不查内容好坏。CI 和 pre-commit 钩子也跑它（ARD-L）。
+该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，也查导入的 skill 有没有出处和许可证、有没有重名（ARD-N），不查内容好坏。CI 和 pre-commit 钩子也跑它（ARD-L）。
 产出的 skill 不好时，先修 create 再重新生成（PRD-I）。
 
 ## Out of Scope
@@ -95,7 +97,7 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/` 下，用 `git revert` 即可撤回。
+所有改动都落在 git 跟踪的 `skills/` 和 `import-skills/` 下，用 `git revert` 即可撤回。
 已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
 
 ## Change Log
@@ -111,3 +113,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-13 | 残留副本一行更新到现状 |
+| 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |

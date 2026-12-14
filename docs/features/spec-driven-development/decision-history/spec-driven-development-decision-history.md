@@ -31,6 +31,7 @@ last_verified: 2026-12-12
 | ARD-CZ | 2026-12-13 | 改了行为、决定、任务或测试，design、impl-plan、test-plan 在同一个 PR 里一起改；test-plan 是交付的一部分 |
 | ARD-CY | 2026-12-13 | impl-plan 的每个任务有一行状态，test-plan 的每个用例有一个结果；做完任务、跑完测试的 skill 负责写 |
 | ARD-CX | 2026-12-13 | build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句 |
+| ARD-CW | 2026-12-12 | 新增 sub-feature spec-cleanup：`raw/` 和 `research/` 里超过三个月、没人引用的内容定期清理，人确认后才删 |
 | ARD-CV | 2026-12-12 | academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理 |
 | ARD-CU | 2026-12-12 | 新增第七种文档类型 `report`：写一件已经发生的事的起因、经过、结果，一个问题一个文件 |
 | ARD-CT | 2026-12-07 | 进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 `cicidi/agent-job-tracker` 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder |
@@ -244,6 +245,18 @@ last_verified: 2026-12-12
 
 **出处。** 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 `feat/spec-cleanup` 用掉，所以这里跳过它。
 
+<a id="ard-cw"></a>
+
+### ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期
+
+**原因。** 用户 2026-12-12 说 `raw/` 和 `research/` 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。
+
+**规则。** 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 [spec-cleanup decision-history](../features/spec-cleanup/decision-history/spec-cleanup-decision-history.md)。
+
+它有自己的 impl-plan 和 test-plan。design 原来写“test-plan 只有 parent 一份，sub-feature 不另写”，那一行已改成允许这个例外。
+
+**放弃的方案。** 不设保留期，照旧只移不删；把规则并进 document-standard，不单设 sub-feature（agent 考虑过，没有推荐：清理有自己的脚本和测试）。
+
 <a id="ard-cv"></a>
 
 ### ARD-CV — academic-research-skills 只用于个人课题
@@ -272,7 +285,7 @@ last_verified: 2026-12-12
 
 图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 [ARD-CA](#ard-ca) 的“只能用静态 SVG”。`report` 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 QUES-E）。
 
-检查脚本的改动是 impl-plan 的 IMPL-AO。它做完之前，`report/` 目录过不了现在的检查。
+检查脚本的改动是 impl-plan 的 IMPL-AO，2026-12-14 做完。
 
 **放弃的方案。** 直接用 `synthesis`。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。
 
@@ -1194,5 +1207,6 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
 | 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
 | 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
+| 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
 | 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |

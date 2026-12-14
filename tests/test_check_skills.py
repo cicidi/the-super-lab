@@ -41,3 +41,65 @@ def test_retired_name_is_reported_except_under_a_history_heading(tmp_path, capsy
     assert "METHOD.md:3 retired: to-spec" in capsys.readouterr().out
     (d / "METHOD.md").write_text("# Method\n\n## Upstream notice\n\nAdapted from\n`to-spec` in that repo.\n", encoding="utf-8")
     assert check_skills.main([str(d)]) == 0
+
+
+def test_imported_skill_needs_its_source_and_the_authors_licence(tmp_path, capsys):
+    d = tmp_path / "import-skills" / "demo"
+    d.mkdir(parents=True)
+    (d / "METHOD.md").write_text("# Method\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    for what in ("metadata.source_author missing", "metadata.source_url missing", "LICENSE missing"):
+        assert what in out
+
+    (d / "SKILL.md").write_text(SKILL.replace(
+        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://example.com\n---"),
+        encoding="utf-8")
+    for wrong in ("", (check_skills.ROOT / "LICENSE").read_text(encoding="utf-8")):  # empty, or this repo's own
+        (d / "LICENSE").write_text(wrong, encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1
+    (d / "LICENSE").write_text("Copyright (c) someone\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_another_authors_skill_outside_import_skills_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    (d / "SKILL.md").write_text(SKILL.replace("testing.\n---", "testing.\nmetadata:\n  source_author: someone\n---"),
+                                encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "import: by someone, so it belongs in import-skills/" in capsys.readouterr().out
+    (d / "SKILL.md").write_text(SKILL.replace("testing.\n---", "testing.\nmetadata: {source_author: cicidi}\n---"),
+                                encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_the_same_name_in_two_skill_folders_is_reported(tmp_path, capsys, monkeypatch):
+    for root in ("skills", "personal-skills"):
+        d = tmp_path / root / "demo"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+        (d / "METHOD.md").write_text("# Method\n", encoding="utf-8")
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    assert check_skills.main([]) == 1
+    assert "skills/demo/SKILL.md:1 duplicate: demo is also in personal-skills/" in capsys.readouterr().out
+
+
+def test_a_path_on_one_machine_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\nSee `/home/someone/notes.md`.\n")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 home-path: /home/someone/" in capsys.readouterr().out
+
+
+def test_readme_and_the_folders_must_agree(tmp_path, capsys, monkeypatch):
+    d = tmp_path / "skills" / "demo"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    (d / "METHOD.md").write_text("# Method\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("| [gone](personal-skills/gone/) | x |\n", encoding="utf-8")
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    assert check_skills.main([]) == 1
+    out = capsys.readouterr().out
+    assert "skills/demo is not listed" in out and "personal-skills/gone is listed but does not exist" in out
+    (tmp_path / "README.md").write_text("| [demo](skills/demo/) | x |\n", encoding="utf-8")
+    assert check_skills.main([]) == 0

@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-N">ARD-N</a></td>
+<td>2026-12-14</td>
+<td>导入的 skill 放在根目录的 <code>import-skills/</code>，每个带原作者的 LICENSE；check_skills.py 检查出处、许可证、重名、本机路径和 README 的表</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-M">ARD-M</a></td>
 <td>2026-12-13</td>
 <td>check_skills.py 也查 SKILL.md 旁边的顶层 <code>.md</code> 文件（方法文件）；pre-commit 钩子在提交这些文件时也跑</td>
@@ -65,9 +70,9 @@
 <td>把 skill-create、skill-edit、skill-import、skill-list 合成一个带子命令的 <code>skill</code></td>
 </tr>
 <tr>
-<td><a class="id-ref" href="#ARD-B">ARD-B</a></td>
-<td>2026-08-02</td>
-<td>导入的 skill 和自写的放在同一个 <code>skills/</code> 下，不再单设 import 目录；保留作者出处的要求不变</td>
+<td><del><a class="id-ref" href="#ARD-B">ARD-B</a></del></td>
+<td><del>2026-08-02</del></td>
+<td><del>导入的 skill 和自写的放在同一个 <code>skills/</code> 下，不再单设 import 目录；保留作者出处的要求不变</del> 已被 <a href="#ard-n">ARD-N</a> 取代</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
@@ -106,6 +111,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
+<p>理由：导入的 skill 是别人的作品，单独放才看得清哪些不是自己写的，也守住版权。用户 2026-12-13（会话 8f2adb13）：&quot;因为外部的导入 skill 是外面的人的东西，我为了保持版权，对吧？都叫 import skill&quot;；安装时可以都装到一起。 同一个要求用户 2026-08-02 就提过（会话 b682481a），是 agent 在提交 <code>93d4a4a</code> 里把它们并进了 <code>skills/</code>，随后 import 流程也改成了存到 <code>skills/</code>。 原仓库是 MIT 许可，要求每份副本保留版权声明和许可全文。之前只有出处链接，没有全文，这次给 4 个导入的 skill 都补上了。 安装脚本只认得它知道的目录，所以 walter-worker 的改动要先合并、先安装（walter-worker setup-deploy 的 <a class="id-ref" href="#ARD-F">ARD-F</a>），否则重装会删掉这 4 个已安装的 skill。 只借用了一部分内容的 skill（如 <code>research</code>）留在 <code>skills/</code>，在用到的文件里写明出处和许可全文。 被否决：保持现状，只靠 frontmatter 和 README 的标记区分。</p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：research 合并后，内容在 6 份方法文件里，原来的检查只读 SKILL.md，方法文件里断掉的链接和已不存在的 skill 名查不到。 方法文件不查 frontmatter。试跑：35 个 skill 的方法文件共报 4 处，3 处是出处说明，1 处是当例子的网址路径，都已处理，现在为 0。 顺带改一处旧错：标题里带“upstream”这类出处词时，原来不会被认作当前小节。 出处：agent 定；依据是用户 2026-12-12（会话 8f2adb13）“为什么代办 你不能直接开始修复吗”。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
@@ -119,17 +126,17 @@
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：四个 skill 是同一组增删改查操作，合并后只有一个入口，用子命令分流（<a class="id-ref" href="../prd/skill-prd.html#PRD-A">PRD-A</a>）。 被否决的方案：保留四个独立的 skill。 出处：commit 6086424；parent design 的 Skill Consolidation 一节。 发起这次合并的那段对话没有找到，属于 UNKNOWN。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
-<p>理由：目录越少越好找；<code>CONVENTIONS.md</code> 现在写明导入的 skill 保留原名，和自写的同放 <code>skills/</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-E">PRD-E</a>）。 被否决的方案：单设 import 目录，即 <a class="id-ref" href="#ARD-F">ARD-F</a> 的做法。 出处：commit 8d451059（import-skills 并入根目录）和 93d4a4a（全部移入 <code>skills/</code>）。 <a class="id-ref" href="#ARD-F">ARD-F</a> 里保留原作者的部分仍然有效（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>）。 但当前 SKILL.md 的 import 流程没写这一步；是有意去掉还是合并时漏掉，属于 UNKNOWN。</p>
+<p>理由：目录越少越好找；<a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 现在写明导入的 skill 保留原名，和自写的同放 <code>skills/</code>（<a class="id-ref" href="../prd/skill-prd.html#PRD-E">PRD-E</a>）。 被否决的方案：单设 import 目录，即 <a class="id-ref" href="#ARD-F">ARD-F</a> 的做法。 出处：commit 8d451059（import-skills 并入根目录）和 93d4a4a（全部移入 <code>skills/</code>）。 <a class="id-ref" href="#ARD-F">ARD-F</a> 里保留原作者的部分仍然有效（<a class="id-ref" href="../prd/skill-prd.html#PRD-F">PRD-F</a>）。 但当前 SKILL.md 的 import 流程没写这一步；是有意去掉还是合并时漏掉，属于 UNKNOWN。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：让新 skill 的规则边界更精确，并用示例说明。被否决的方案：UNKNOWN。 出处：commit a7f57de。当前 SKILL.md 已没有这一步，去掉的原因属于 UNKNOWN。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
-<p>理由：用户先要求所有自写 skill 加 <code>ai-coworker-</code> 前缀，随后改口：导入的&quot;不要加前缀&quot;， 文件夹名&quot;不用加prefix，可以改 conventions&quot;（ses_14aa890f，2026-06-11）。 被否决的方案：所有 skill 文件夹都加 <code>ai-coworker-</code> 前缀。 另有一条要求：安装后显示时带前缀（ses_14b5b4b7，2026-06-10）。 现行 <code>CONVENTIONS.md</code> 没有前缀规则；这条何时取消，属于 UNKNOWN。</p>
+<p>理由：用户先要求所有自写 skill 加 <code>ai-coworker-</code> 前缀，随后改口：导入的&quot;不要加前缀&quot;， 文件夹名&quot;不用加prefix，可以改 conventions&quot;（ses_14aa890f，2026-06-11）。 被否决的方案：所有 skill 文件夹都加 <code>ai-coworker-</code> 前缀。 另有一条要求：安装后显示时带前缀（ses_14b5b4b7，2026-06-10）。 现行 <a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 没有前缀规则；这条何时取消，属于 UNKNOWN。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：用户希望先看有没有好的同类 skill，&quot;给我一些idea&quot;，再决定导入后改还是只吸收灵感（<a class="id-ref" href="../prd/skill-prd.html#PRD-B">PRD-B</a>）。 被否决的方案：只在本地扫描（parent decision history 第 0083 条）。 出处：ses_14bdec5d（2026-06-10）、ses_14aa890f（2026-06-11）；commit d30f01c。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p>理由：用户要求导入的 skill&quot;保留原作者信息&quot;，并且不放在自写目录，而放 import 目录下（ses_14aa890f，2026-06-11）。 被否决的方案：不记录来源（parent decision history 第 0085 条）。 出处：commit 773594b。目录部分已被 <a class="id-ref" href="#ARD-B">ARD-B</a> 推翻，作者部分在 <a class="id-ref" href="#ARD-B">ARD-B</a> 中重申。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
-<p>理由：用户嫌多层目录复杂，问&quot;为什么不是世界一个Skill.md 就行了&quot;（ses_14b5b4b7，2026-06-10）。 又说&quot;可以没有deploy 概念&quot;，&quot;change log 放在github log 就行&quot;（ses_14bdec5d，2026-06-10）（<a class="id-ref" href="../prd/skill-prd.html#PRD-G">PRD-G</a>）。 被否决的方案：每个 skill 多层目录、带 deploy 副本、在文件里写 change log。 出处另见 <code>CONVENTIONS.md</code>（单一版本、不写 Changelog 两条）和 parent decision history 第 0112 条。</p>
+<p>理由：用户嫌多层目录复杂，问&quot;为什么不是世界一个Skill.md 就行了&quot;（ses_14b5b4b7，2026-06-10）。 又说&quot;可以没有deploy 概念&quot;，&quot;change log 放在github log 就行&quot;（ses_14bdec5d，2026-06-10）（<a class="id-ref" href="../prd/skill-prd.html#PRD-G">PRD-G</a>）。 被否决的方案：每个 skill 多层目录、带 deploy 副本、在文件里写 change log。 出处另见 <a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>（单一版本、不写 Changelog 两条）和 parent decision history 第 0112 条。</p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：edit 是用户&quot;发现问题了&quot;后做&quot;微小的改动&quot;，不该&quot;创建新的skill，去重复&quot;（ses_14aa890f，2026-06-10）（<a class="id-ref" href="../prd/skill-prd.html#PRD-D">PRD-D</a>）。 被否决的方案：编辑不存在的 skill，或借 edit 整篇重写（parent decision history 第 0099 条）。</p>
 <h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
@@ -158,6 +165,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>新增 <a class="id-ref" href="#ARD-M">ARD-M</a>：check_skills.py 也查方法文件</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>新增 <a class="id-ref" href="#ARD-N">ARD-N</a>，<a class="id-ref" href="#ARD-B">ARD-B</a> 被取代</td>
 </tr>
 </tbody></table></div>
       </div>

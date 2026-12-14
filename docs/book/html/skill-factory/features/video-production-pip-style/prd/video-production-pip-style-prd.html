@@ -34,7 +34,7 @@
         <h2 id="video-production-pip-style--需求">video-production-pip-style — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>video-production-pip-style</code> 这个 skill 的需求。 实现见 <a href="../design/video-production-pip-style-design.html">design</a>。 决策的来由见 <a href="../decision-history/video-production-pip-style-decision-history.html">decision-history</a>。 会话按 id 前 8 位引用；548db334 的全文存在本机 analytics.db 的 <code>messages</code> 表，用户原话也在 <code>~/.claude/history.jsonl</code>。</p>
 <h3 id="overview">Overview</h3>
-<p>PiP 是 Picture-in-Picture（画中画）的缩写：主画面放别的内容，讲话人缩成角落里的一个小框。 <code>video-production-pip-style</code> 是一份制作指南，教人拍出一种&quot;讲话人加大量引用素材&quot;的 YouTube 视频风格。 需求起点是 2026-07-18 深夜 mfangdai-video 项目里的一段对话（会话 548db334）。 用户贴了一个 YouTube 视频链接，说这个人的视频形式有几个特点，要求据此&quot;做一个能把我的视频做成他这种类型的skill&quot;（同一会话）。 同一晚的另一个会话里，用户说这个项目是把研究变成 YouTube 视频稿，&quot;we are build a youtube influcence chanenl&quot;（ee946b73，2026-07-18）。 用户发起后只说了这一条需求，skill 由 agent 一次写成，会话里没有后续确认。</p>
+<p>PiP 是 Picture-in-Picture（画中画）的缩写：主画面放别的内容，讲话人缩成角落里的一个小框。 <code>video-production-pip-style</code> 是一份制作指南，教人拍出一种&quot;讲话人加大量引用素材&quot;的 YouTube 视频风格。 需求起点是 2026-07-18 深夜一个私有视频项目里的一段对话（会话 548db334）。 用户贴了一个 YouTube 视频链接，说这个人的视频形式有几个特点，要求据此&quot;做一个能把我的视频做成他这种类型的skill&quot;（同一会话）。 同一晚的另一个会话里，用户说这个项目是把研究变成 YouTube 视频稿，&quot;we are build a youtube influcence chanenl&quot;（ee946b73，2026-07-18）。 用户发起后只说了这一条需求，skill 由 agent 一次写成，会话里没有后续确认。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：把样例视频的形式拆清楚，作为用户自己频道的参照（548db334，2026-07-18）。 目标二：得到一个能复用的 skill，让用户的视频变成同一种风格（同一会话）。 成功指标：UNKNOWN。对话里没有给出可量化的指标。SKILL.md 自带的完成标准见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#DSGN-H">DSGN-H</a>。</p>
 <h3 id="user-stories">User Stories</h3>

@@ -14,6 +14,7 @@ CAPS: dict[str, int] = {
     "impl-plan": 1000,
     "test-plan": 800,
     "how-to": 600,
+    "report": 800,
     # Research types (research-standard DSGN-B); judgment-log has no cap.
     "proposal": 800,
     "synthesis": 1000,

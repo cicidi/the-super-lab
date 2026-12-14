@@ -15,7 +15,7 @@ last_verified: 2026-11-24
 
 ## Problem Statement
 
-用户在做一个房产类 YouTube 频道，看中一位博主"讲话人加大量引用"的视频形式，想照着做（PRD-A、PRD-B）。
+用户在做一个 YouTube 频道，看中一位博主"讲话人加大量引用"的视频形式，想照着做（PRD-A、PRD-B）。
 但这种形式由哪些画面组成、各占多少时间、背景怎么做，用户并不清楚，还问了能不能用绿幕（PRD-C）。
 
 ## Solution
@@ -33,7 +33,7 @@ PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。
 
 本 skill 只有文字指南，没有脚本，也不调用任何工具（decision-history 的 ARD-D）。
 指南里的比例和位置数字全部来自一支样例视频的分析（ARD-E）。
-详细的逐帧统计不在本仓库，而在 mfangdai-video 项目的 `docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md`（ARD-B）。
+详细的逐帧统计不在本仓库，而在一个私有视频项目的 `docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md`（ARD-B）。
 
 ## Design
 
@@ -90,7 +90,7 @@ SKILL.md 里的剪辑参数（缩放比例、位置坐标、宏的做法）在�
 
 需求见 [PRD](../prd/video-production-pip-style-prd.md)，决策见 [decision-history](../decision-history/video-production-pip-style-decision-history.md)。
 skill-factory 整体设计见 [parent design](../../../design/skill-factory-design.md)。
-逐帧统计、背景色值和转场时间线，见 mfangdai-video 项目里的分析报告（commit 56b2585）。
+逐帧统计、背景色值和转场时间线，见一个私有视频项目里的分析报告（commit 56b2585）。
 
 ## Alternatives Considered
 
@@ -121,7 +121,7 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | QUES-C | PiP 框到底多大？ | 已答：实测为圆形，直径约占画面宽 22%（ARD-H）。原先 SKILL.md 同时写了占宽 25% 到 30%、缩放 50% 到 55%、不超过屏幕 25%，三者不一致。原始分析报告也自相矛盾：占宽 25% 到 30%，又写占面积约 25% | cicidi | no |
 | QUES-D | 关键帧和宏的参数在 DaVinci Resolve 里是否可用？ | 关键帧用中心点绝对坐标，Inspector 用偏移量，未验证 | cicidi | no |
 | QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 目前只有一支样例 | cicidi | no |
-| QUES-F | 分析报告要不要搬进本仓库？ | 目前在 mfangdai-video 项目 | cicidi | no |
+| QUES-F | 分析报告要不要搬进本仓库？ | 目前在一个私有视频项目 | cicidi | no |
 | QUES-G | 本 skill 要不要留在 git 里？ | 旧决策 0018 说 personal skills 被 gitignore，但 commit 9e4fb21 已提交它 | cicidi | no |
 
 ## Reversibility

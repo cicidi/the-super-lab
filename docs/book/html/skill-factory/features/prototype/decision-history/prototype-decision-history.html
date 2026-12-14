@@ -42,7 +42,7 @@
 <tr>
 <td><a class="id-ref" href="#ARD-F">ARD-F</a></td>
 <td>2026-11-24</td>
-<td>补导上游 commit fa460cb 的 <a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../skills/prototype/UI.md"><code>UI.md</code></a>，原样复制；不导入 <code>agents/</code></td>
+<td>补导上游 commit fa460cb 的 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>，原样复制；不导入 <code>agents/</code></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-A">ARD-A</a></td>
@@ -52,7 +52,7 @@
 <tr>
 <td><del><a class="id-ref" href="#ARD-B">ARD-B</a></del></td>
 <td><del>2026-08-02</del></td>
-<td><del>只导入 SKILL.md，没有导入它链接的 <a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../skills/prototype/UI.md"><code>UI.md</code></a></del> 已被 <a href="#ard-f">ARD-F</a> 取代</td>
+<td><del>只导入 SKILL.md，没有导入它链接的 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a></del> 已被 <a href="#ard-f">ARD-F</a> 取代</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
@@ -74,7 +74,7 @@
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：commit 93d4a4a 把所有 skill 收进同一个 <code>skills/</code> 目录，prototype 只是其中之一。 被否决的方案：保留单独的 <code>import-skills/</code> 目录。这次移动的讨论没有找到，理由属于 UNKNOWN。 出处：commit 8d451059 先把 skill-factory 仓库的 import-skills 并入本仓库根目录，93d4a4a 再移到 <code>skills/</code>。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
-<p>理由：UNKNOWN。导入计划 Task 1 的第 4 步只用 curl 取了 SKILL.md 一个文件（.superpowers/sdd/wayfinder-import-plan/task-1-brief.md）。 上游目录里还有 <a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../skills/prototype/UI.md"><code>UI.md</code></a> 和 <code>agents/</code>（gh api 查询，2026-11-24）。同批的 domain-modeling 则连模板一起导入。 被否决的方案：整个目录一起导入。是有意省略还是漏掉，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/prototype-design.html#QUES-A">QUES-A</a>。</p>
+<p>理由：UNKNOWN。导入计划 Task 1 的第 4 步只用 curl 取了 SKILL.md 一个文件（.superpowers/sdd/wayfinder-import-plan/task-1-brief.md）。 上游目录里还有 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 和 <code>agents/</code>（gh api 查询，2026-11-24）。同批的 domain-modeling 则连模板一起导入。 被否决的方案：整个目录一起导入。是有意省略还是漏掉，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/prototype-design.html#QUES-A">QUES-A</a>。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：用户要求注明作者（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>），没有替换的接口&quot;就用matt 的ksill&quot;（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 导入规格把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。 被否决的方案：像 wayfinder 那样改写正文。 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 78242fa；wayfinder-import-spec（commit 0f3ede7）。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
@@ -94,7 +94,7 @@
 </tr>
 <tr>
 <td>2026-11-24</td>
-<td>加 <a class="id-ref" href="#ARD-F">ARD-F</a>：补导 <a href="../../../../../../../skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../skills/prototype/UI.md"><code>UI.md</code></a>（fa460cb 版）；划掉 <a class="id-ref" href="#ARD-B">ARD-B</a></td>
+<td>加 <a class="id-ref" href="#ARD-F">ARD-F</a>：补导 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>（fa460cb 版）；划掉 <a class="id-ref" href="#ARD-B">ARD-B</a></td>
 </tr>
 </tbody></table></div>
       </div>

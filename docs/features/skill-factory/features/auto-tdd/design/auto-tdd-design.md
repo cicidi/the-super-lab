@@ -110,7 +110,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 |---|---|
 | 第二层每次都调真实 LLM，耗费 token 和钱 | 用户原意是 mock 优先、用户同意才真跑（PRD-F）；SKILL.md 没写这道闸，见 QUES-C |
 | 循环不收敛，一直跑下去 | 每 30 分钟自查，没进展就分析原因（ARD-K）；仍没有时间或花费上限 |
-| 基本模式的原作者出处丢失 | d98ed8d 删掉了 mattpocock/skills 的 `source` 字段，见 QUES-F |
+| 基本模式的原作者出处丢失 | d98ed8d 删掉过 `source` 字段；2026-12-14 补回出处和原作者的版权声明（QUES-F） |
 
 ## Open Questions
 
@@ -121,7 +121,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | QUES-C | 第二层的真实 LLM 测试，要不要先得到用户同意再跑（PRD-F、PRD-G）？ | 已答：第一次跑前先问用户一次，不同意就跳过并写进报告（ARD-M） | cicidi | no |
 | QUES-D | 被测对象不是对话 agent 时，第二、三层怎么做？ | SKILL.md 没有说 | cicidi | no |
 | QUES-E | 四个角色要不要用真正的子 agent 分别执行？ | 目前是同一个 LLM 依次扮演（ses_0a0d1bce，2026-07-13） | cicidi | no |
-| QUES-F | 基本模式要不要注明来自 mattpocock/skills？ | 当前 SKILL.md 没有出处 | cicidi | no |
+| QUES-F | 基本模式要不要注明来自 mattpocock/skills？ | 已注明：`metadata.source` 和文末的 Upstream notice，MIT 许可要求保留 | cicidi | no |
 | QUES-G | 完成标准里的 contrarian review 现在指哪个 skill？ | `/spec-review` 的 Quick Scan（ARD-L） | cicidi | no |
 
 ## Reversibility
@@ -138,3 +138,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 2026-11-24 | QUES-C 已答（ARD-M） |
 | 2026-12-13 | 加 DSGN-K：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ） |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-14 | QUES-F 已答：补上出处和原作者的版权声明 |
