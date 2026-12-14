@@ -301,7 +301,8 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 Every committed document created or moved during a Wayfinder session follows
 `skills/spec-organize/SPEC-STANDARD.md` (paths, kebab-case names, INDEX.md).
 The one site is rebuilt with `python3 tools/build_sdd_site.py` before commit and
-deployed by GitHub Pages from master (ARD-CF, ARD-CD).
+deployed after merge to `http://localhost:8099/specs/` with `/spec-publish`, not to
+GitHub Pages (ARD-CF, ARD-DA).
 
 ## Spec Creation & Spec-Review Checkpoint
 

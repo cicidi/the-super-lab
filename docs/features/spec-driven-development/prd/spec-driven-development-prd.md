@@ -156,7 +156,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 ## Resources Needed
 
-- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `deepseek-flash` API，以及发布网站用的 GitHub Actions 和 GitHub Pages（[ARD-CD](../decision-history/spec-driven-development-decision-history.md#ard-cd)）。
+- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `deepseek-flash` API，以及检查网站用的 GitHub Actions；网站部署在本机（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。
 - 评测需要 `deepseek-flash` 的 API，以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
 进入下游前，PRD 要写清的五项（pipeline design 的 PIPE-E-B）：
@@ -200,3 +200,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 2026-11-24 | 第 13 轮审查后：写明复核结论文件 judgments/ 要提交 |
 | 2026-11-24 | 第 15 轮审查后：PRD-J 写明由 wayfinder 询问审查 |
 | 2026-12-07 | PRD-J：进度和交接改记在私有 tracker（ARD-CT） |
+| 2026-12-13 | Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA） |

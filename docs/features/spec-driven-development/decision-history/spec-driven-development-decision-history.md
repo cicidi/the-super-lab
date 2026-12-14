@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DA | 2026-12-13 | 网站部署到本机 `http://localhost:8099/specs/`，和 coworker dashboard 同一个网站，用 `/spec-publish`；不再用 GitHub Pages；取代 ARD-CD |
 | ARD-CZ | 2026-12-13 | 改了行为、决定、任务或测试，design、impl-plan、test-plan 在同一个 PR 里一起改；test-plan 是交付的一部分 |
 | ARD-CY | 2026-12-13 | impl-plan 的每个任务有一行状态，test-plan 的每个用例有一个结果；做完任务、跑完测试的 skill 负责写 |
 | ARD-CX | 2026-12-13 | build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句 |
@@ -45,7 +46,7 @@ last_verified: 2026-12-12
 | ARD-CG | 2026-11-24 | CLAUDE 层按顺序找：项目里有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建 |
 | ARD-CF | 2026-11-24 | spec-write 改完 markdown 要告诉用户网页还没更新，问要不要重建；commit 前必须重建，提交的网页和 markdown 一致（TST-R） |
 | ARD-CE | 2026-11-24 | 改动上限只管修改已有文件；新建一个文件不算在内 |
-| ARD-CD | 2026-11-24 | 网站用 GitHub Pages 发布：推送 master 后由 GitHub Actions 从 markdown 重新生成并部署；每一页都要能从 `index.html` 点到 |
+| ~~ARD-CD~~ | 2026-11-24 | ~~网站用 GitHub Pages 发布：推送 master 后由 GitHub Actions 从 markdown 重新生成并部署；每一页都要能从 `index.html` 点到~~ → [ARD-DA](#ard-da) |
 | ~~ARD-CC~~ | 2026-11-24 | ~~parent PRD 的 `version` 是 spec bundle（整套 SDD spec）的版本；`tools/build_spec_skills.py` 把它印进四个 SDD `SKILL.md`，只标来源，不做迁移~~ → [ARD-CK](#ard-ck) |
 | ARD-CB | 2026-11-20 | 网页离线可读指正文与已提交的 SVG 插图；字体与 Mermaid 可联网加载（reader PRD 的 PRD-O） |
 | ARD-CA | 2026-11-20 | 插图用 diagram-design 画，SVG 与 citing md 同目录；全站配色与 diagram-design 默认一致；spec-review 查图文一致 |
@@ -129,6 +130,20 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-da"></a>
+
+### ARD-DA — 部署到本机，不用 GitHub Pages
+
+**原因。** coworker dashboard 的网站已经在 `/specs/` 下列出每个项目的网页（walter-worker 的 `web/README.md`），一个地址就能看全部。私有仓库没有开 Pages，合并后部署那一步会报失败。
+
+**规则。** 部署指运行 `/spec-publish`，地址是 `http://localhost:8099/specs/<项目>/`。网站链接到每个仓库的主检出，所以合并后先更新主检出。CI 只生成网站和检查，不部署；ARD-CD 里每页都能从首页点到、删掉点不到的旧页面这两条继续有效（TST-Z）。
+
+**代价。** dashboard 没开着时看不到网站。
+
+**放弃的方案。** 继续用 GitHub Pages。8098 端口上单独的主页（`spec_publish.py`）：和 dashboard 分成两个地址。
+
+**出处。** 用户 2026-12-13 在会话 521bd8c8 里提出。编号 ARD-CY、ARD-CZ 已被分支 `feat/sdd-progress-marks` 用掉。
 
 <a id="ard-cz"></a>
 
@@ -1120,4 +1135,5 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
 | 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
 | 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
+| 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
 | 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
