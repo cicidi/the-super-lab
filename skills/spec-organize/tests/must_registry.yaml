@@ -305,13 +305,28 @@ items:
     text: '- parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。'
     method: llm
     check: ''
-  - id: MUST-AZ
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:153
-    text: '可以再加一份机械转换的规则，例如分篇 `document-standard-design-md-to-html.md`，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 DSGN-N-B。本篇和 `SPEC-HTML-STANDARD.md` 规定的是「要达到什么效果」。'
-    method: llm
-    check: ''
   - id: MUST-BL
     source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:148
     text: '- 每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。'
     method: python
     check: 'build_version'
+  - id: MUST-BO
+    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:149
+    text: '- spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。'
+    method: llm
+    check: ''
+  - id: MUST-AZ
+    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:153
+    text: '可以再加一份机械转换的规则，例如分篇 `document-standard-design-md-to-html.md`，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 DSGN-N-B。本篇和 `SPEC-HTML-STANDARD.md` 规定的是「要达到什么效果」。'
+    method: llm
+    check: ''
+  - id: MUST-BP
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md:52
+    text: '每个 issue 都必须带 `feature:<f>` 标签。读 tracker 时一律按这个标签过滤，免得读进别的 feature 的 issue。ticket 另外带 `project:<代码仓库>`，说明代码改在哪个仓库。feature 名字还没定时，标签用暂定名；定了以后把标签改成正式名。'
+    method: llm
+    check: ''
+  - id: MUST-BQ
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md:120
+    text: '用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件，例如 `.scratch/` 下的）。'
+    method: llm
+    check: ''
