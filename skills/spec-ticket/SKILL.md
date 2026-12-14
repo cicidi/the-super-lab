@@ -325,7 +325,10 @@ are only appended, never edited, so worktrees writing at the same time cannot ov
 ```
 
 The session id is in the session's start message (`Session <id>`). It tells the hooks that this session
-has written its handoff; without it they add an automatic one. Never copy a key, token or password into it.
+has written its handoff; without it they add an automatic one.
+Commands are complete and can be copied and run; paths are absolute; a list defined elsewhere is named with its file (SDD ARD-DD).
+People and dependencies do not go in the handoff. Put them in the feature record once, as soon as you learn them:
+`coworker feature edit <f> --add-person "<name>|<role>"` and `--add-dependency "<name>|<what for>"`. New sessions are given them. Never copy a key, token or password into it.
 A handoff titled `（自动生成）` was written by a script after its session closed: check it against git before
 relying on it, and read the latest hand-written one too.
 

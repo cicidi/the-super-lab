@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DD | 2026-12-14 | 会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜 |
 | ARD-DC | 2026-12-14 | 交接要写还没做的、重要决定和原因、文件在哪、容易踩的坑；会话开始时由 hook 读，关闭时由 hook 补写 |
 | ARD-DB | 2026-12-14 | 检出没有 feature 时，hook 拦住 Claude 改文件和提交，不再只提醒 |
 | ARD-DA | 2026-12-13 | 网站部署到本机 `http://localhost:8099/specs/`，和 coworker dashboard 同一个网站，用 `/spec-publish`；不再用 GitHub Pages；取代 ARD-CD |
@@ -133,6 +134,22 @@ last_verified: 2026-12-12
 
 ## Evidence Appendix
 
+<a id="ard-dd"></a>
+
+### ARD-DD — 会话开始时给出固定信息
+
+**原因。** 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。
+
+从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。
+
+**规则。** 见 [PIPE-H-M](../features/pipeline/design/pipeline-design-feature-context.md)。
+
+**代价。** 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。
+
+**放弃的方案。** 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。
+
+本条补充 [ARD-DC](#ard-dc)：交接里命令写完整，路径写绝对路径。
+
 <a id="ard-dc"></a>
 
 ### ARD-DC — 交接写得更全，由 hook 读和补写
@@ -148,6 +165,8 @@ last_verified: 2026-12-12
 **放弃的方案。** 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。
 
 本条改的是 [ARD-CT](#ard-ct)：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。
+
+**后来的修改。** [ARD-DD](#ard-dd) 补充：会话开始时除了交接，还给出固定信息。
 
 有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket ARD-O 和 wayfinder ARD-L 跟着改。
 
@@ -1174,3 +1193,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
 | 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
 | 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
+| 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |

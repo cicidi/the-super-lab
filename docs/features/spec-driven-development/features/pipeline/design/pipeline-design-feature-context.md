@@ -81,6 +81,26 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 
 **过滤密钥。** 会话记录交给 LLM 之前，先用一份固定的规则表找出密钥、token 和密码，换成 `[已删除]`；发到 tracker 之前再过滤一次。交给 LLM 的只有用户和 Claude 说的话，以及改过的文件路径，不包括工具的输出。过滤不能保证没有遗漏。
 
+## PIPE-H-M — 会话开始时的固定信息
+
+交接写的是进度，每次都变。还有一些信息很少变，但新会话没有它们就没法动手。会话开始时，hook 把它们和交接一起交给 Claude（ARD-DD）：
+
+| 信息 | 从哪里来 |
+|---|---|
+| 这个检出的分支、没提交的文件数、比远端默认分支落后多少、最近三次提交、主检出的路径 | 当场读 git |
+| feature 涉及的每个项目的绝对路径 | feature 记录加项目登记表；没登记的按常用位置找，找不到就写明找不到 |
+| 涉及的人和角色、依赖的服务和工具 | feature 记录 |
+| feature 的文档目录和里面的文件；`docs/state/` 里最新的两份旧笔记 | 读目录 |
+| 最近五条决定 | feature 记录，以及 decision-history 的 Decision Log |
+
+除了人和依赖，都是当场算出来的，所以不会过时。某一项读不到就不写那一项，不影响其他的。
+
+人和依赖由 Claude 在工作中知道以后写进 feature 记录：`coworker feature edit <f> --add-person "名字|角色"`，`--add-dependency "名称|用来做什么"`。记录只在本机，不进 git，也不发到 tracker。
+
+**以前讨论过的东西。** 会话笔记按仓库归类：同一个仓库的所有 worktree 用主检出的名字。hook 给出的搜索命令用这个名字，所以在哪个 worktree 里都能搜到别处会话的笔记。
+
+**长度。** 交接最多 5500 字，固定信息最多 3000 字，加上其他提示不超过一万字。超出的部分截掉，并写明完整内容在哪里看。
+
 ## Testing Decisions
 
 walter-worker 的 hook 由它自己的 `tests/hooks/` 和 `tests/python/` 测。本 feature 的 test-plan 查 skill 写没写规则（TST-AF）和实际走一遍的结果（TST-AH）。
@@ -90,3 +110,4 @@ walter-worker 的 hook 由它自己的 `tests/hooks/` 和 `tests/python/` 测。
 | Date | Change |
 |------|--------|
 | 2026-12-14 | 初版：没有 feature 不能改文件，交接由 hook 读和补写（ARD-DB、ARD-DC） |
+| 2026-12-14 | 新增 PIPE-H-M：会话开始时的固定信息，笔记按仓库搜（ARD-DD） |
