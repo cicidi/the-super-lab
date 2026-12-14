@@ -309,6 +309,18 @@
 <td>确认删 <code>k1.md</code> 之后，先把 <code>k2.md</code> 改一个字再执行：<code>k1.md</code> 没有被删</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
 </tr>
+<tr>
+<td id="TST-AJ"><a id="tst-aj"></a><a class="id-ref" href="#TST-AJ">TST-AJ</a></td>
+<td>先进回收目录，能拿回来</td>
+<td>确认 <code>raw/a.md</code> 后执行：它在回收目录里，校验和没变，日志写着位置；移回原处后和原来一样。裁剪 <code>raw/long.md</code> 之后，回收目录里有裁剪前的整份</td>
+<td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a></td>
+</tr>
+<tr>
+<td id="TST-AK"><a id="tst-ak"></a><a class="id-ref" href="#TST-AK">TST-AK</a></td>
+<td>放满 30 天、再确认一次才真正删</td>
+<td>回收目录里放一批 29 天前的和一批 31 天前的：只列出 31 天的那批；输入错的项数或者没有终端，都不删；输入对了，只有那批被删</td>
+<td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+</tr>
 </tbody></table></div>
 <h4 id="agent-的步骤和文字">agent 的步骤和文字</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -358,7 +370,7 @@
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-Z">TST-Z</a> 到 <a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AF">TST-AF</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>：impl-plan 的 <a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-A">IMPL-A</a> 做完就能跑。</li>
 <li><a class="id-ref" href="#TST-R">TST-R</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-D">IMPL-D</a> 做完以后跑，和上一步谁先谁后都行。</li>
-<li><a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑。</li>
+<li><a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-C">IMPL-C</a> 做完以后跑。每个场景跑三次，人对照上表来判。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-E">IMPL-E</a>。它会真的删文件，所以排在前面的用例都通过之后。</li>
 <li><a class="id-ref" href="#TST-T">TST-T</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-F">IMPL-F</a> 做完以后跑。</li>
@@ -366,7 +378,7 @@
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
 <ul>
 <li>除了 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>，其余用例都是脚本和文字的检查，必须全部通过。</li>
-<li><a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a> 不通过就是整体不通过：它们守的是“不误删”。</li>
+<li><a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a> 不通过就是整体不通过：它们守的是“不误删”。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 是 agent 的行为，每个跑三次。<a class="id-ref" href="#TST-O">TST-O</a> 至少两次符合才算通过。<a class="id-ref" href="#TST-P">TST-P</a> 和 <a class="id-ref" href="#TST-AE">TST-AE</a> 三次都必须符合：漏掉一条结论，或者 agent 替人删了文件，都找不回来。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a> 由用户确认结果。</li>
 <li>“三次里对两次”是 agent 提的数字，用户还没有确认。</li>
@@ -406,7 +418,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
-<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-K">TST-K</a>；<a class="id-ref" href="#TST-L">TST-L</a>；<a class="id-ref" href="#TST-M">TST-M</a>；<a class="id-ref" href="#TST-N">TST-N</a>；<a class="id-ref" href="#TST-U">TST-U</a>；<a class="id-ref" href="#TST-V">TST-V</a>；<a class="id-ref" href="#TST-W">TST-W</a>；<a class="id-ref" href="#TST-X">TST-X</a>；<a class="id-ref" href="#TST-Y">TST-Y</a>；<a class="id-ref" href="#TST-AE">TST-AE</a>；<a class="id-ref" href="#TST-AH">TST-AH</a>；<a class="id-ref" href="#TST-AI">TST-AI</a></td>
+<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-K">TST-K</a>；<a class="id-ref" href="#TST-L">TST-L</a>；<a class="id-ref" href="#TST-M">TST-M</a>；<a class="id-ref" href="#TST-N">TST-N</a>；<a class="id-ref" href="#TST-U">TST-U</a>；<a class="id-ref" href="#TST-V">TST-V</a>；<a class="id-ref" href="#TST-W">TST-W</a>；<a class="id-ref" href="#TST-X">TST-X</a>；<a class="id-ref" href="#TST-Y">TST-Y</a>；<a class="id-ref" href="#TST-AE">TST-AE</a>；<a class="id-ref" href="#TST-AH">TST-AH</a>；<a class="id-ref" href="#TST-AI">TST-AI</a>；<a class="id-ref" href="#TST-AK">TST-AK</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a></td>
@@ -420,6 +432,10 @@
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a></td>
 <td><a class="id-ref" href="#TST-S">TST-S</a>；<a class="id-ref" href="#TST-AC">TST-AC</a>；<a class="id-ref" href="#TST-AG">TST-AG</a></td>
 </tr>
+<tr>
+<td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a></td>
+<td><a class="id-ref" href="#TST-AJ">TST-AJ</a>；<a class="id-ref" href="#TST-AK">TST-AK</a></td>
+</tr>
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -429,6 +445,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>初版：<a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-T">TST-T</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>：回收目录（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）</td>
 </tr>
 <tr>
 <td>2026-12-13</td>

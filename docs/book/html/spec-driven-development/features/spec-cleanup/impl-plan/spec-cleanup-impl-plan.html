@@ -38,7 +38,7 @@
 <li>没有人确认，任何任务都不删文件。这包括实现和测试的过程：测试只在临时建的仓库里删东西。</li>
 <li>扫描和执行是两个脚本文件。扫描脚本里不能有删除、移动或改写文件的调用（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-K">DSGN-K</a>）。</li>
 <li>执行脚本只由人在终端上运行。agent 实现和测试它时，只在临时建的仓库里、用伪造的终端提供输入；脚本本身没有能跳过询问的参数或环境变量。agent 不在真实仓库上运行它。</li>
-<li>design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a>（要不要回收目录）是阻塞的：它没有答案之前不开始 <a class="id-ref" href="#IMPL-B">IMPL-B</a>，也不建工单。</li>
+<li>被 git 忽略的文件只移到回收目录；真正删除只发生在放满 30 天、人又确认一次之后（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-N">DSGN-N</a>）。</li>
 <li>改 <code>docs/</code> 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。</li>
 <li>改 walter-worker 仓库之前，先读它的 <code>CLAUDE.md</code> 和 <code>CLAUDE.local.md</code>。</li>
 <li>重跑安装脚本之前先问用户。它会删掉上次装过、这次不再产生的路径。</li>
@@ -48,9 +48,9 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Q">TST-Q</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Z">TST-Z</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AD">TST-AD</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AG">TST-AG</a> 通过。</p>
 <h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 执行命令</h3>
-<p><strong>目标：</strong> 写执行脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_apply.py"><code>skills/spec-organize/spec_cleanup_apply.py</code></a>，和扫描脚本是两个文件。它读一份清单，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a> 做：输入不是终端就拒绝；先打印再要人当场输入项数；<code>--dry-run</code> 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件直接删，提交了的文件用 <code>git rm</code> 且不提交；写日志。 部分清理（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-F">DSGN-F</a>）也由它做：按清单里写的行号范围留下那几节，在开头加一行说明。 清单过期、清单开头写着“没有查 tracker”、或者没有确认过的项时，什么都不删。</p>
+<p><strong>目标：</strong> 写执行脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_apply.py"><code>skills/spec-organize/spec_cleanup_apply.py</code></a>，和扫描脚本是两个文件。它读一份清单，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a> 做：输入不是终端就拒绝；先打印再要人当场输入项数；<code>--dry-run</code> 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件移到回收目录，提交了的文件用 <code>git rm</code> 且不提交；写日志。 回收目录按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-N">DSGN-N</a> 做：裁剪前先留一份；列出放满 30 天的项，再要人输入一次项数才真正删除。 部分清理（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-F">DSGN-F</a>）也由它做：按清单里写的行号范围留下那几节，在开头加一行说明。 清单过期、清单开头写着“没有查 tracker”、或者没有确认过的项时，什么都不删。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
-<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-J">TST-J</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-N">TST-N</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-U">TST-U</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Y">TST-Y</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AH">TST-AH</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AI">TST-AI</a> 通过；<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-O">TST-O</a> 里裁剪的那一半通过。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-J">TST-J</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-N">TST-N</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-U">TST-U</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Y">TST-Y</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AH">TST-AH</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AK">TST-AK</a> 通过；<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-O">TST-O</a> 里裁剪的那一半通过。</p>
 <h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — agent 的步骤</h3>
 <p><strong>目标：</strong> 写 <code>skills/spec-organize/CLEANUP.md</code>，讲 agent 在扫描和执行之间做的两件事：判断部分被引用的文件留哪几节，把行号范围写进清单（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-F">DSGN-F</a>）；找出还没进规格的结论，并填“内容已读”栏（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-G">DSGN-G</a>）。 这份文件要写明：agent 不运行执行脚本，把清单交给人，由人在终端上运行。 在 <a href="../../../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 里加一行指向它。<code>SKILL.md</code> 已经有 508 行，只加这一行，不把步骤写进去。 spec-organize 属于 spec bundle（一起发布、带同一个版本号的一组 SDD skill），改完要用 <a href="../../../../../../../tools/build_spec_skills.py"><code>tools/build_spec_skills.py</code></a> 重建版本号。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
@@ -70,7 +70,7 @@
 <h3 id="execution-order">Execution order</h3>
 <ol>
 <li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>（互不依赖，可以同时做）</li>
-<li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>（都等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>，可以同时做）。<a class="id-ref" href="#IMPL-B">IMPL-B</a> 还要等 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 有答案</li>
+<li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>（都等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-E">IMPL-E</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>）</li>
 <li><a class="id-ref" href="#IMPL-F">IMPL-F</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>；还要先答 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-E">QUES-E</a>）</li>
 </ol>
@@ -93,6 +93,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>独立审查后：扫描和执行分成两个文件；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 加终端确认、复查和裁剪；<a class="id-ref" href="#IMPL-E">IMPL-E</a> 由用户运行执行脚本；<a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 阻塞 <a class="id-ref" href="#IMPL-B">IMPL-B</a></td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td><a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 已定：<a class="id-ref" href="#IMPL-B">IMPL-B</a> 加回收目录和到期清空（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>），不再阻塞</td>
 </tr>
 </tbody></table></div>
       </div>

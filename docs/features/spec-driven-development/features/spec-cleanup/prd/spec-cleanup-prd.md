@@ -55,6 +55,8 @@ last_verified: 2026-12-13
 
 **PRD-J 最高的清理优先级。** 规格已经有一个“文档要变短时先删什么”的顺序（`skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure）。“`raw/` 里长期没人用的内容”加在这个顺序的最前面（ARD-I）。
 
+**PRD-L 删错了能拿回来。** 被 git 忽略的文件确认后先移到回收目录，放满 30 天才真正删除，期间可以拿回来（ARD-J）。
+
 **PRD-K 范围。** 所有用 SDD 的仓库都适用，先做 the-super-lab 和 walter-worker。一个仓库有多个工作目录（git worktree，同一个仓库的多份检出）时，每个工作目录的 `raw/` 分别扫（ARD-H）。
 
 ## Out of Scope
@@ -66,7 +68,7 @@ last_verified: 2026-12-13
 
 ## Resources Needed
 
-- 限制：`raw/` 被 git 忽略，删除之后无法从 git 恢复。提交到 git 的 `research/` 文件删除后可以恢复。
+- 限制：`raw/` 被 git 忽略，删除之后无法从 git 恢复，所以先放回收目录（PRD-L）。提交到 git 的 `research/` 文件删除后可以恢复。
 - 偏好：用户希望能推荐的由 agent 定，只把关键的问题留给用户（会话 8f2adb13）。
 - 时间：UNKNOWN，用户没有给期限。
 - 资源：查 tracker 里的 issue 要用 `gh` 命令行工具，并且已登录。
@@ -78,3 +80,4 @@ last_verified: 2026-12-13
 |------|--------|
 | 2026-12-12 | 初版：PRD-A 到 PRD-K，来自用户 2026-12-12 的需求和对九个问题的确认（ARD-A 到 ARD-I） |
 | 2026-12-13 | 独立审查后：PRD-G 写明是 PRD-B 的例外；PRD-H 写明确认必须出自人 |
+| 2026-12-13 | 新增 PRD-L：先放回收目录，30 天后再删（ARD-J） |

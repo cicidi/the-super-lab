@@ -18,7 +18,7 @@ last_verified: 2026-12-12
 - 没有人确认，任何任务都不删文件。这包括实现和测试的过程：测试只在临时建的仓库里删东西。
 - 扫描和执行是两个脚本文件。扫描脚本里不能有删除、移动或改写文件的调用（design 的 DSGN-A、DSGN-K）。
 - 执行脚本只由人在终端上运行。agent 实现和测试它时，只在临时建的仓库里、用伪造的终端提供输入；脚本本身没有能跳过询问的参数或环境变量。agent 不在真实仓库上运行它。
-- design 的 QUES-G（要不要回收目录）是阻塞的：它没有答案之前不开始 IMPL-B，也不建工单。
+- 被 git 忽略的文件只移到回收目录；真正删除只发生在放满 30 天、人又确认一次之后（design 的 DSGN-N）。
 - 改 `docs/` 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。
 - 改 walter-worker 仓库之前，先读它的 `CLAUDE.md` 和 `CLAUDE.local.md`。
 - 重跑安装脚本之前先问用户。它会删掉上次装过、这次不再产生的路径。
@@ -37,13 +37,14 @@ last_verified: 2026-12-12
 
 ## IMPL-B — 执行命令
 
-**目标：** 写执行脚本 `skills/spec-organize/spec_cleanup_apply.py`，和扫描脚本是两个文件。它读一份清单，按 design 的 DSGN-J 做：输入不是终端就拒绝；先打印再要人当场输入项数；`--dry-run` 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件直接删，提交了的文件用 `git rm` 且不提交；写日志。
+**目标：** 写执行脚本 `skills/spec-organize/spec_cleanup_apply.py`，和扫描脚本是两个文件。它读一份清单，按 design 的 DSGN-J 做：输入不是终端就拒绝；先打印再要人当场输入项数；`--dry-run` 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件移到回收目录，提交了的文件用 `git rm` 且不提交；写日志。
+回收目录按 DSGN-N 做：裁剪前先留一份；列出放满 30 天的项，再要人输入一次项数才真正删除。
 部分清理（DSGN-F）也由它做：按清单里写的行号范围留下那几节，在开头加一行说明。
 清单过期、清单开头写着“没有查 tracker”、或者没有确认过的项时，什么都不删。
 
 **依赖：** IMPL-A。**挡住：** IMPL-E。
 
-**Verify:** test-plan 的 TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH、TST-AI 通过；TST-O 里裁剪的那一半通过。
+**Verify:** test-plan 的 TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK 通过；TST-O 里裁剪的那一半通过。
 
 ## IMPL-C — agent 的步骤
 
@@ -88,7 +89,7 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 ## Execution order
 
 1. IMPL-A、IMPL-D（互不依赖，可以同时做）
-2. IMPL-B、IMPL-C（都等 IMPL-A，可以同时做）。IMPL-B 还要等 design 的 QUES-G 有答案
+2. IMPL-B、IMPL-C（都等 IMPL-A，可以同时做）
 3. IMPL-E（等 IMPL-A、IMPL-B、IMPL-C）
 4. IMPL-F（等 IMPL-A；还要先答 QUES-E）
 
@@ -105,3 +106,4 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 |------|--------|
 | 2026-12-12 | 初版：IMPL-A 到 IMPL-F（ARD-A 到 ARD-I） |
 | 2026-12-13 | 独立审查后：扫描和执行分成两个文件；IMPL-B 加终端确认、复查和裁剪；IMPL-E 由用户运行执行脚本；QUES-G 阻塞 IMPL-B |
+| 2026-12-13 | QUES-G 已定：IMPL-B 加回收目录和到期清空（ARD-J），不再阻塞 |

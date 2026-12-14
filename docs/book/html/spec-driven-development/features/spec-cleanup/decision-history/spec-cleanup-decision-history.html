@@ -41,6 +41,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-J">ARD-J</a></td>
+<td>2026-12-13</td>
+<td>确认之后，被 git 忽略的文件先移到回收目录，放满 30 天再真正删除</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-I">ARD-I</a></td>
 <td>2026-12-12</td>
 <td>规则写进 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 的 Trimming procedure，排在最前；细则放本 feature 的 design</td>
@@ -87,6 +92,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-J"><a id="ard-j"></a><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
+<p>理由：<code>raw/</code> 不在 git 里，直接删了找不回来；先放一段时间，发现删错了还能拿回来。用户 2026-12-13 在会话 8f2adb13 里从两个选项中选定，30 天也写在这个选项里。 放弃的方案：确认后直接删，不留副本。更简单，但删错了无法恢复。 代价：多占一阵磁盘；没有人运行到期清空，文件就一直留在回收目录里。</p>
 <h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
 <p>理由：用户说规格已有一个清理的优先级，要把“raw 里长期没用的内容”加到最高（用户 2026-12-12，会话 8f2adb13）。 用户说的优先级，agent 理解为 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure；用户确认建议答案时没有反对这个理解。 那份文件里现在有一步写着“research 和长日志移到 feature 的被忽略的目录，不要直接删”。新规则不推翻它：材料仍然先移过去，只是在那里不再永久保留。 放弃的方案：只写在本 feature 的 design 里，不改 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>。那样写规格的人按老顺序做，看不到这条。</p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
@@ -104,7 +111,8 @@
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
 <p>理由：用户说“没有被任何人引用过”的内容才清（用户 2026-12-12）。 审查报告放在 <code>raw/review/</code>，引用它的是提交信息里的 <code>Spec-Review:</code> 一行，不是任何文档。只看文档会把它们误判成没人引用。 tracker 里的 issue 也会指向 <code>raw/</code> 下的文件（例如地图的交接评论）。 放弃的方案：只看提交到 git 的文档。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
-<p>理由：<code>raw/</code> 被 git 忽略，删了找不回来。 放弃的方案：先移到一个回收目录，过一段时间再删。agent 考虑过，没有推荐：回收目录本身又成了一个没人看的地方。这个方案没有摆给用户选过，现在是 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a>。 “人确认”怎么保证：执行脚本只在终端上运行，要人当场输入确认（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。这是 2026-12-13 独立审查后 agent 补的机制，用户还没有确认。</p>
+<p>理由：<code>raw/</code> 被 git 忽略，删了找不回来。 放弃的方案：先移到一个回收目录，过一段时间再删。agent 考虑过，没有推荐：回收目录本身又成了一个没人看的地方。这个方案当时没有摆给用户选过。 “人确认”怎么保证：执行脚本只在终端上运行，要人当场输入确认（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。这是 2026-12-13 独立审查后 agent 补的机制，用户还没有确认。</p>
+<p><strong>后来的修改。</strong> “放弃的方案：先移到一个回收目录”这一句已由 <a class="id-ref" href="#ARD-J">ARD-J</a> 推翻：用户选了回收目录。“确认后才删”不变。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -117,6 +125,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>独立审查后：<a class="id-ref" href="#ARD-H">ARD-H</a> 的文件数写清包含什么；<a class="id-ref" href="#ARD-A">ARD-A</a> 补“人确认”的机制和 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a></td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#ARD-J">ARD-J</a>：先放回收目录，30 天后再删；<a class="id-ref" href="#ARD-A">ARD-A</a> 加一行“后来的修改”</td>
 </tr>
 </tbody></table></div>
       </div>

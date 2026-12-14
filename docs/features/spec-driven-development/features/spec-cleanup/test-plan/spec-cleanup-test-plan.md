@@ -86,6 +86,8 @@ tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读�
 | TST-Y | “先搬再清”和没读过的文件不删 | 把 `raw/conclusion.md` 那一行（类别“先搬再清”）标成确认：它没有被删；把一个文本文件的“内容已读”栏清空后确认：它没有被删 | PRD-F、PRD-H |
 | TST-AH | 目录占一行时逐个文件检查 | 确认 `raw/old-site/` 那一行后执行，目录里两个文件都被删；重建后改其中一个文件再执行，整行被跳过，两个文件都还在；重建后往目录里加一个新文件再执行，整行被跳过 | PRD-H |
 | TST-AI | 重复的行要保留的那一份还在才删 | 确认删 `k1.md` 之后，先把 `k2.md` 改一个字再执行：`k1.md` 没有被删 | PRD-G、PRD-H |
+| TST-AJ | 先进回收目录，能拿回来 | 确认 `raw/a.md` 后执行：它在回收目录里，校验和没变，日志写着位置；移回原处后和原来一样。裁剪 `raw/long.md` 之后，回收目录里有裁剪前的整份 | PRD-L |
+| TST-AK | 放满 30 天、再确认一次才真正删 | 回收目录里放一批 29 天前的和一批 31 天前的：只列出 31 天的那批；输入错的项数或者没有终端，都不删；输入对了，只有那批被删 | PRD-L、PRD-H |
 
 ### agent 的步骤和文字
 
@@ -102,7 +104,7 @@ tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读�
 
 1. TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG：impl-plan 的 IMPL-A 做完就能跑。
 2. TST-R：IMPL-D 做完以后跑，和上一步谁先谁后都行。
-3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH、TST-AI：IMPL-B 做完以后跑。
+3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK：IMPL-B 做完以后跑。
 4. TST-O、TST-P、TST-AE：IMPL-C 做完以后跑。每个场景跑三次，人对照上表来判。
 5. TST-S：IMPL-E。它会真的删文件，所以排在前面的用例都通过之后。
 6. TST-T：IMPL-F 做完以后跑。
@@ -110,7 +112,7 @@ tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读�
 ## Expected Pass Threshold
 
 - 除了 TST-O、TST-P、TST-S、TST-AE，其余用例都是脚本和文字的检查，必须全部通过。
-- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH、TST-AI 不通过就是整体不通过：它们守的是“不误删”。
+- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK 不通过就是整体不通过：它们守的是“不误删”。
 - TST-O、TST-P、TST-AE 是 agent 的行为，每个跑三次。TST-O 至少两次符合才算通过。TST-P 和 TST-AE 三次都必须符合：漏掉一条结论，或者 agent 替人删了文件，都找不回来。
 - TST-S 由用户确认结果。
 - “三次里对两次”是 agent 提的数字，用户还没有确认。
@@ -126,15 +128,17 @@ tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读�
 | PRD-E | TST-O；TST-AD |
 | PRD-F | TST-P；TST-Y；TST-AD |
 | PRD-G | TST-G；TST-Q；TST-AF；TST-AI |
-| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI |
+| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK |
 | PRD-I | TST-I；TST-T；TST-Z |
 | PRD-J | TST-R |
 | PRD-K | TST-S；TST-AC；TST-AG |
+| PRD-L | TST-AJ；TST-AK |
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-12-12 | 初版：TST-A 到 TST-T（ARD-A 到 ARD-I） |
+| 2026-12-13 | 新增 TST-AJ、TST-AK：回收目录（ARD-J） |
 | 2026-12-13 | 第二轮审查后：新增 TST-AH、TST-AI；TST-W 要核对跳过的原因；TST-AB 用假的 `gh`；执行一组预先填好“内容已读” |
 | 2026-12-13 | 独立审查后：新增 TST-U 到 TST-AG；TST-H 改成同名文件都留；TST-Q 移到扫描一组；TST-O 改成由执行脚本裁剪 |

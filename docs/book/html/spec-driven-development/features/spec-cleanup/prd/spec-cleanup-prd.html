@@ -60,6 +60,7 @@
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 删之前要人确认。</strong> 每次清理先出一份清单。用户确认之后才删，没确认的一项都不删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>）。确认必须出自人：agent 不能替人确认，也不能替人执行删除（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。</p>
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 定期运行。</strong> 清理能手动运行，也能挂到定时任务上。定时运行只出清单，不删任何东西（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 最高的清理优先级。</strong> 规格已经有一个“文档要变短时先删什么”的顺序（<a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure）。“<code>raw/</code> 里长期没人用的内容”加在这个顺序的最前面（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）。</p>
+<p><strong id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a> 删错了能拿回来。</strong> 被 git 忽略的文件确认后先移到回收目录，放满 30 天才真正删除，期间可以拿回来（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）。</p>
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 范围。</strong> 所有用 SDD 的仓库都适用，先做 the-super-lab 和 walter-worker。一个仓库有多个工作目录（git worktree，同一个仓库的多份检出）时，每个工作目录的 <code>raw/</code> 分别扫（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-H">ARD-H</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
@@ -70,7 +71,7 @@
 </ul>
 <h3 id="resources-needed">Resources Needed</h3>
 <ul>
-<li>限制：<code>raw/</code> 被 git 忽略，删除之后无法从 git 恢复。提交到 git 的 <code>research/</code> 文件删除后可以恢复。</li>
+<li>限制：<code>raw/</code> 被 git 忽略，删除之后无法从 git 恢复，所以先放回收目录（<a class="id-ref" href="#PRD-L">PRD-L</a>）。提交到 git 的 <code>research/</code> 文件删除后可以恢复。</li>
 <li>偏好：用户希望能推荐的由 agent 定，只把关键的问题留给用户（会话 8f2adb13）。</li>
 <li>时间：UNKNOWN，用户没有给期限。</li>
 <li>资源：查 tracker 里的 issue 要用 <code>gh</code> 命令行工具，并且已登录。</li>
@@ -88,6 +89,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>独立审查后：<a class="id-ref" href="#PRD-G">PRD-G</a> 写明是 <a class="id-ref" href="#PRD-B">PRD-B</a> 的例外；<a class="id-ref" href="#PRD-H">PRD-H</a> 写明确认必须出自人</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#PRD-L">PRD-L</a>：先放回收目录，30 天后再删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

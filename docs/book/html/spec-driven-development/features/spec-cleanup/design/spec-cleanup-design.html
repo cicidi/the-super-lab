@@ -108,7 +108,8 @@
 <li>“重复”一类：要保留的那一份还在，校验和没变。否则删掉这一份就没有副本了。</li>
 </ul>
 <p>目录占一行的（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 的网页目录），对目录里每个文件做上面的检查。有一个文件没通过，或者目录里多了清单上没有的文件，整行跳过。</p>
-<p>被 git 忽略的文件直接删除。提交到 git 的文件用 <code>git rm</code> 移除，但不提交；提交照常由人决定，走 SDD 的提交规则。 每处理一项，在 <code>docs/state/spec-cleanup/log.md</code> 里追加一行：日期、用的是哪份清单、路径、校验和、删了还是跳过、跳过的原因。这份日志只记做了什么，不保存内容。 删除是直接删，不经过回收目录；要不要加回收目录还没有问过用户（<a class="id-ref" href="#QUES-G">QUES-G</a>）。</p>
+<p>被 git 忽略的文件移到回收目录（<a class="id-ref" href="#DSGN-N">DSGN-N</a>），不直接删。提交到 git 的文件用 <code>git rm</code> 移除，但不提交；提交照常由人决定，走 SDD 的提交规则。 每处理一项，在 <code>docs/state/spec-cleanup/log.md</code> 里追加一行：日期、用的是哪份清单、路径、校验和、移到了回收目录的哪里或者跳过、跳过的原因。这份日志只记做了什么，不保存内容。 本文里说“删”一个被忽略的文件，都是指移到回收目录；真正删掉只发生在 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 的到期清空。</p>
+<p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 回收目录（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-L">PRD-L</a>）。</strong> 位置是 <code>docs/state/spec-cleanup/trash/&lt;执行的日期和时间&gt;/&lt;原来的路径&gt;</code>，只在本地，扫描和查引用都不看它。要拿回一个文件，按原来的路径移回去就行。 部分清理（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）裁剪一个被忽略的文件之前，先把裁剪前的整份文件复制进回收目录。提交到 git 的文件不进回收目录，git 历史里有。 放满 30 天的才能真正删除。天数按目录名里的日期算，不按文件的修改时间，因为移动不改变修改时间。 到期清空也由执行脚本做：人在终端上运行它时，它另外列出到期的项，要人再输入一次到期的项数，输入对了才删，并写进日志。没有人运行，到期的文件就一直留着。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 定时运行（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a>）。</strong> 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。 挂在哪种定时任务上还没有定（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 清理优先级的文字（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-J">PRD-J</a>）。</strong> <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure 在最前面加一步：先清 <code>raw/</code> 和 <code>research/</code> 里超过三个月、没人引用的内容，做法见本 feature。 加了这一步，后面各步的编号都会加一，所以本 feature 的文档按内容称呼它们，不写第几步。 原来排第一的那一步（把重复陈述的事实换成链接）里有一句“This comes first”，要改掉，它不再是第一步。 “research 和长日志移到 feature 的被忽略的目录”那一步保留，补一句：移过去的材料受本 feature 的保留期约束。 <a href="../../../../../../../skills/spec-organize/SPEC-HEALTH.md"><code>SPEC-HEALTH.md</code></a> 的 Duplication 一节加一个指向本 feature 的链接。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 规则和脚本放在哪（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-K">PRD-K</a>）。</strong> 脚本放在 <code>skills/spec-organize/</code> 的顶层。安装脚本会把 skill 目录顶层的文件复制到已安装的位置，别的仓库才用得到它。 agent 要做的步骤（<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）写成 <code>skills/spec-organize/CLEANUP.md</code>，在 <code>SKILL.md</code> 里加一行指向它，需要时才读。不为清理新建一个 skill。</p>
@@ -132,6 +133,7 @@
 <li><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的同名文件怎么处理、目录内互相引用不算、提到目录等于引用目录下所有文件、网页目录当整体、查不到 tracker 就不许删。</li>
 <li><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的 200 行门槛，和在文件开头留一行说明。</li>
 <li><a class="id-ref" href="#DSGN-I">DSGN-I</a> 的清单放哪里、有哪些栏、7 天有效。</li>
+<li><a class="id-ref" href="#DSGN-N">DSGN-N</a> 的回收目录放在哪里、裁剪前先留一份、到期清空要再确认一次。用户定的只有“先放回收目录，30 天后再删”。</li>
 <li><a class="id-ref" href="#DSGN-J">DSGN-J</a> 的终端确认、<code>--dry-run</code>、删之前的五项复查、日志、<code>git rm</code> 之后不提交。</li>
 <li><a class="id-ref" href="#DSGN-A">DSGN-A</a> 的两个脚本分成两个文件。</li>
 <li><a class="id-ref" href="#DSGN-M">DSGN-M</a> 的放置位置。</li>
@@ -140,7 +142,8 @@
 <p>2026-12-12 的试算用的是一个更粗的算法：只查提交了的文本文件里有没有出现路径或文件名，没有查提交信息和 tracker。所以 132 这个数只会比按本设计算出来的多。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
-<li><strong>删之前不确认，或者先移到回收目录。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>。</li>
+<li><strong>删之前不确认。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>。</li>
+<li><strong>确认后直接删，不留副本。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>。</li>
 <li><strong>只看提交了的文档来判断引用。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-B">ARD-B</a>。审查报告会被误删。</li>
 <li><strong>有一处引用就整份保留。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-D">ARD-D</a>。</li>
 <li><strong>新建一个专门的 skill。</strong> 没有采用：agent 的步骤只有两步，放在 spec-organize 的一份文件里就够了。</li>
@@ -240,15 +243,15 @@
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>删除是直接删，还是先移到一个回收目录、过一段时间再真的删（<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>）？</td>
-<td>agent 写的是直接删，理由是回收目录又成了一个没人看的地方；这个选项没有问过用户</td>
+<td>已定：用户 2026-12-13 选了先放回收目录，30 天后再删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>、<a class="id-ref" href="#DSGN-N">DSGN-N</a>）</td>
 <td>cicidi</td>
-<td>yes</td>
+<td>no</td>
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <ul>
 <li>扫描只读，随时可以停用，不留痕迹（清单文件除外）。</li>
-<li>删除被 git 忽略的文件不可逆。这是本功能唯一不可逆的动作，所以它前面有人的确认。</li>
+<li>被 git 忽略的文件移到回收目录，30 天内可以拿回来。到期清空不可逆，这是本功能唯一不可逆的动作，所以它前面有人的第二次确认。</li>
 <li>删除提交到 git 的文件可以从 git 历史里恢复。</li>
 <li><a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 里加的那一步可以直接删掉，不影响别的步骤。</li>
 </ul>
@@ -260,6 +263,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>初版：<a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-M">DSGN-M</a>，<a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-F">QUES-F</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td><a class="id-ref" href="#QUES-G">QUES-G</a> 已定：先放回收目录，30 天后再删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）；新增 <a class="id-ref" href="#DSGN-N">DSGN-N</a></td>
 </tr>
 <tr>
 <td>2026-12-13</td>
