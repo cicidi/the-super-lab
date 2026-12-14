@@ -1,502 +1,146 @@
 ---
 feature: skill-factory
 type: test-plan
-state: final
-final_date: 2026-09-25
-health: stale
+state: draft
+health: active
 owner: cicidi
-last_verified: 2026-09-25
+last_verified: 2026-12-13
 ---
 
-# skill-factory Test Plan
+# skill-factory — 测试计划
 
-## Test Plan
+本篇说明怎么确认整个工厂是好的。需求见 [PRD](../prd/skill-factory-prd.md)。
+单个 skill 的行为测试写在它自己的子 feature 里；SDD 的 skill 见 [SDD 的 test-plan](../../spec-driven-development/test-plan/spec-driven-development-test-plan.md)。
 
-# skill-factory Test Plan
-
-## Testing Decisions
-
-| Level | Scope | Approach |
-|-------|-------|----------|
-| **Unit** | Skill helper scripts, validation functions, metadata parsers | Isolated tests with mock inputs; run in CI on every push. |
-| **Integration** | Cross-skill workflows (skill-create → skill-edit → commit), agent orchestrations (devil-advocate, work-review), import pipeline | Use real or simulated skill files; verify intermediate outputs and final state. |
-| **End‑to‑End** | Full user journeys: create a skill from scratch, import a third‑party skill, run an adversarial review, execute a work‑review sign‑off | Execute in a temporary repository; verify all side‑effects (commits, files, marketplace registration). |
-| **Static Analysis** | Skill content conformance, frontmatter format, line count, naming rules, metadata completeness | Lint‑style checks (MUST / NICE gates) set up in CI and optionally as pre‑commit hooks. |
-
-### 1.1 Unit Testing
-
-- **Validation helpers**: `is_under_150_lines()`, `description_length_check()`, `prefix_enforcement()`, `anti_patterns_present()`, `metadata_complete()`.
-- **Agent sub‑components**: Collector/Reviewer logic for `work-review`, Con/Pro/Judge for `devil-advocate` – test state transitions and vote aggregation.
-
-### 1.2 Integration Testing
-
-- **skill-create** execution (Phase 0–4) with mocked external search results.
-- **skill-edit** pipeline: fetch → convert → write → validate.
-- **skill-import** workflow: fetch → extract → write metadata → register.
-- **Cross‑skill**: skill-edit → redirect to skill-create when ≥80% rewrite.
-- **Agent orchestration**: devil-advocate 5‑round debate with vote fallback; work-review with automatic test execution.
-
-### 1.3 End‑to‑End Testing
-
-- Full “Create a coworker skill” journey (including commit and marketplace symlink).
-- “Import a skill from GitHub” with metadata validation and CI enforcement.
-- “Run work-review against a feature branch” – agent 2 runs Playwright E2E + existing unit tests, produces `acceptance.md` and `report.md`.
-- “Trigger devil-advocate on a spec” – outputs `discussion.md` and `report.md` in `docs/devil-advocate/`.
-
-### 1.4 Static Analysis / Content Validation
-
-- **All skills** must pass the MUST gates defined in their own `Quality Gates` section.
-- **Import skills** must have a complete `META.yaml` (source, upstream_commit, license, imported_at, imported_by, note).
-- **Naming**: `walter-worker-` prefix for own skills; no prefix for imports; folder names unchanged.
-- **Line count**: body ≤150 lines (NICE), enforced as soft target.
-- **Description**: ≤500 chars.
-- **Sections**: must include Anti-Patterns, Quality Gates (MUST/NICE), Philosophy‑driven overview.
-
----
-
-## Key Test Scenarios
-
-### 2.1 Skill Creation (`skill-create`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| SC‑01 | Phase 0 with external search – GitHub (≥10 repos) and Web search – user chooses “import” | Skill is created from fetched content, stored in `import-skills/`. |
-| SC‑02 | Phase 0 – user chooses “absorb inspiration” | Skill is created with original content but inspired by found examples. |
-| SC‑03 | Phase 0 – user chooses “build from scratch” | No external data used; standard interview Phase 1 begins. |
-| SC‑04 | Phase 2 – generated skill includes Anti-Patterns, Quality Gates, Philosophy overview | All three sections present. |
-| SC‑05 | Line count of body exceeds 150 | NICE gate triggers warning; skill can still be committed. |
-| SC‑06 | Body exceeds 500 lines | (Original loose gate) – tightened to <150; test that gate now warns at 151+. |
-| SC‑07 | Description >500 chars | NICE gate warns. |
-| SC‑08 | Skill contains `deploy/` concept | MUST gate blocks commit. |
-
-### 2.2 Skill Editing (`skill-edit`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| SE‑01 | Edit existing skill – change <80% of content | Targeted changes applied via Edit tool; no new file created. |
-| SE‑02 | Change ≥80% of content | Tool redirects to `skill-create`. |
-| SE‑03 | Non‑existent skill | Redirect to `skill-create`. |
-| SE‑04 | Auto‑convert frontmatter (kebab‑case name, `Use when…` description, MIT license, opencode/claude‑code compatibility) | All fields correct. |
-| SE‑05 | Auto‑adapt body sections (Philosophy→overview, Anti‑Pattern→Anti‑Patterns, Workflow→Process, Checklist→Quality Gates; remove Changelog/Convention Notes) | Section mapping performed correctly. |
-| SE‑06 | Ambiguity triggers – unclear license, unknown body section | Agent asks exactly one clarifying question. |
-
-### 2.3 Skill Import (`skill-import`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| SI‑01 | Import valid upstream skill (e.g. `tdd` from mattpocock/skills) | Skill placed in `import-skills/`, name unchanged, prefix not added. |
-| SI‑02 | Metadata preservation – `source_author`, `source_url` present | Both fields written and validated in CI. |
-| SI‑03 | Missing metadata (no license) | Ambiguity trigger: agent asks one question. |
-| SI‑04 | CI validation of import metadata completeness | Pipeline fails if `META.yaml` is missing or incomplete. |
-
-### 2.4 Agent‑Based Skills
-
-#### Devil‑Advocate (`walter-worker-devil-advocate`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| DA‑01 | Trigger: “review spec” on a design document | Two output files: `discussion.md` (full debate) and `report.md` (summary). |
-| DA‑02 | Debate reaches 5‑round limit | Fallback to 3‑agent majority vote; vote recorded in report. |
-| DA‑03 | Trigger: “杠精” / “devil advocate” / “adversarial review” | Skill activates and follows same process. |
-
-#### Work‑Review (`walter-worker-work-review`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| WR‑01 | Agent 1 (Collector) creates a test plan (no executable code) | Test plan written to `acceptance.md`. |
-| WR‑02 | Agent 2 (Reviewer) executes tests using Playwright, curl, existing UT/FT | Acceptance criteria verified; `report.md` generated. |
-| WR‑03 | Output path: `docs/work-review/YYYY-MM-DD-<topic>/` | Files appear in correct directory. |
-| WR‑04 | Trigger: “work review” / “acceptance” / “sign off” / “verify work” | Skill activates. |
-
-#### Multi‑Model Team (`multi-model-team`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| MT‑01 | GLM 5.2 architect + DeepSeek v4 Pro worker orchestration | Two‑agent collaboration produces coherent output. |
-
-#### Contrarian Review (`walter-worker-contrarian-review`)
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| CR‑01 | 5‑agent adversarial document review | All agents produce independent critiques. |
-| CR‑02 | Mode 1 activation | Correct sub‑process invoked. |
-
-### 2.5 Directory & Naming Conventions
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| NC‑01 | All own skills in `walter-worker-skills/` | Folder exists; skills inside have `walter-worker-` prefix in name field. |
-| NC‑02 | Imported skills in `import-skills/` | Folder exists; skills have original names (no prefix). |
-| NC‑03 | Private skills in `personal-skills/` | Folder exists; symlinked locally, gitignored, not in marketplace. |
-| NC‑04 | Flat vs nested structure | Both validated; flat structure allowed. |
-
-### 2.6 Quality Gates Enforcement
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| QG‑01 | MUST gate violation (e.g., no Anti-Patterns section) | Commit blocked. |
-| QG‑02 | NICE gate violation (e.g., body >150 lines) | Warning displayed; commit allowed. |
-| QG‑03 | Quality gates run before every commit (Step 6 of process) | Script executes; passes/fails reported. |
-
-### 2.7 CI / Automation
-
-| ID | Scenario | Expected Outcome |
-|----|----------|------------------|
-| CI‑01 | Push containing import without complete `META.yaml` | CI job fails. |
-| CI‑02 | Push with skill missing required frontmatter fields | CI job fails. |
-| CI‑03 | Push with skill that has `deploy/` concept | MUST gate fails in CI. |
-
----
-
-## Quality Gates / Acceptance Criteria
-
-All skills and tools in the skill‑factory project must meet the following criteria.  
-**MUST** gates block commit; **NICE** gates produce warnings.
-
-### 3.1 Skill Content
-
-| Gate | Type | Criteria |
-|------|------|----------|
-| Anti‑Patterns section present | MUST | Skill includes an `Anti‑Patterns` or `Anti-Patterns` section (or mapped section). |
-| Quality Gates section with MUST / NICE | MUST | Skill contains a Quality Gates section with checkbox‑style lists. |
-| Philosophy‑driven overview | NICE | Skill starts with a rationale/overview that explains the “why”. |
-| No `deploy/` concept | MUST | Skill does not reference a `deploy/` directory or deployment workflow. |
-| Description ≤500 chars | NICE | `description` field in frontmatter is ≤500 characters. |
-| Body ≤150 lines | NICE | Body of SKILL.md (after frontmatter) is ≤150 lines. (Formerly 500; tightened.) |
-| Name kebab‑case | MUST | Skill `name` field is kebab‑case (enforced by skill-edit auto‑conversion). |
-| `Use when…` description start | NICE | Description begins with `"Use when..."`. |
-
-### 3.2 Imported Skills
-
-| Gate | Type | Criteria |
-|------|------|----------|
-| META.yaml complete | MUST | Contains `source`, `upstream_commit`, `license`, `imported_at`, `imported_by`, `note`. |
-| Original author preserved | MUST | `source_author` and `source_url` present in metadata. |
-| No prefix added | MUST | Imported skill name does not get `walter-worker-` prefix. |
-
-### 3.3 Naming & Directory
-
-| Gate | Type | Criteria |
-|------|------|----------|
-| Own skills in `walter-worker-skills/` | MUST | Skills created by the factory reside in `walter-worker-skills/`. |
-| Prefix applied to own skill name | MUST | Skill name field includes `walter-worker-` prefix. |
-| Import skills in `import-skills/` | MUST | Third‑party skills go to `import-skills/`. |
-| Personal skills in `personal-skills/` | MUST | Private skills go to `personal-skills/` (gitignored). |
-| No generic filenames | MUST | File names must include type suffix (e.g., `-decision-YYYY-MM-DD.md`). |
-
-### 3.4 Process Steps
-
-| Gate | Type | Criteria |
-|------|------|----------|
-| Phase 0 external search | MUST (for skill-create) | At least one external source consulted (GitHub ≥10 repos or web search).
-
-## Skill Consolidation (2026-08-02)
-
-# Skill Consolidation Test Plan
-
-> **Spec:** docs/skill-factory/design/skill-consolidation-design.md
-> **Date:** 2026-08-02
-
-## Scope
-
-Verify 38 walter-worker-skills → 10 merged skills correctly implemented.
-- 10 new merged SKILL.md files created
-- 35 old skill directories deleted
-- 3 independent skills untouched (english-grammar-fix, multi-model-team, status)
-- 9 personal-skills untouched
-- 1 import-skills/tdd deleted (absorbed into auto-tdd)
-
----
-
-## Layer 1: Conventions Compliance (3 tests per merged skill — 30 tests)
-
-### T1.1 — Frontmatter fields
-> For each new SKILL.md:
-> - ✅ `name` is lowercase kebab-case, 1-5 words
-> - ✅ `description` starts with "Use when...", ≤1024 chars, third person, describes trigger not workflow
-> - ✅ `license: MIT` present
-> - ✅ `compatibility` includes `claude-code,opencode`
-> - ✅ No extra frontmatter fields beyond the 5 recognized
-
-```bash
-# Script: for each merged skill, parse frontmatter and validate
-for skill in initiative dashboard project skill doc-review doc-organize bug knowledge auto-tdd research; do
-  echo "=== $skill ==="
-  # check name matches directory
-  # check description starts with "Use when"
-  # check description length ≤ 1024
-  # check license field
-  # check compatibility field
-done
-```
-
-| Skill | Expected name | Expected description trigger |
-|-------|--------------|------------------------------|
-| initiative | `initiative` | Use when managing cross-project initiatives |
-| dashboard | `dashboard` | Use when viewing analytics or managing dashboard |
-| project | `project` | Use when managing the project catalog |
-| skill | `skill` | Use when creating, editing, or listing skills |
-| doc-review | `doc-review` | Use when reviewing a design, spec, proposal, or completed work |
-| doc-organize | `doc-organize` | Use when organizing or merging documentation |
-| bug | `bug` | Use when debugging, reporting bugs, or recording corrections |
-| knowledge | `knowledge` | Use when extracting or querying session knowledge |
-| auto-tdd | `auto-tdd` | Use when developing with test-driven methodology |
-| research | `research` | Use when exploring unknowns or designing before implementation |
-
-### T1.2 — Body structure
-> For each new SKILL.md:
-> - ✅ `# <skill-name>` heading + 1-2 sentence overview
-> - ✅ `## When to Use` section
-> - ✅ `## When NOT to Use` section
-> - ✅ `## Process` section
-> - ✅ No prohibited content (changelog, emoji, TBD, truncated sentences)
-
-### T1.3 — Naming convention
-> - ✅ Each directory name matches `{verb}-{object}` or `{domain}-{action}`
-> - ✅ SKILL.md is uppercase
-> - ✅ No filler words in names
-
----
-
-## Layer 2: Structural Tests (10 tests)
-
-### T2.1 — Old skills deleted
-> 35 old directories must NOT exist:
-
-```bash
-# Category 3 — CRUD sets (22 removed)
-test ! -d walter-worker-skills/initiative-create
-test ! -d walter-worker-skills/initiative-edit
-test ! -d walter-worker-skills/initiative-activate
-test ! -d walter-worker-skills/initiative-deactivate
-test ! -d walter-worker-skills/initiative-list
-test ! -d walter-worker-skills/initiative-show
-test ! -d walter-worker-skills/initiative-remove
-
-test ! -d walter-worker-skills/analytics-create-db
-test ! -d walter-worker-skills/analytics-daemon
-test ! -d walter-worker-skills/analytics-dashboard
-test ! -d walter-worker-skills/analytics-import
-test ! -d walter-worker-skills/analytics-once
-
-test ! -d walter-worker-skills/project-add
-test ! -d walter-worker-skills/project-edit
-test ! -d walter-worker-skills/project-remove
-test ! -d walter-worker-skills/project-list
-test ! -d walter-worker-skills/project-show
-test ! -d walter-worker-skills/project-sync
-
-test ! -d walter-worker-skills/skill-create
-test ! -d walter-worker-skills/skill-edit
-test ! -d walter-worker-skills/skill-import
-test ! -d walter-worker-skills/skill-list
-
-# Category 1/2 — merged skills (12 removed, doc-organize overwritten in-place)
-test ! -d walter-worker-skills/devil-advocate
-test ! -d walter-worker-skills/contrarian-review
-test ! -d walter-worker-skills/work-review
-test ! -d walter-worker-skills/bug-hunt
-test ! -d walter-worker-skills/bug-report
-test ! -d walter-worker-skills/self-analyze
-test ! -d walter-worker-skills/self-heal
-test ! -d walter-worker-skills/doc-merge
-test ! -d walter-worker-skills/session-memory
-test ! -d walter-worker-skills/knowledge-skill
-test ! -d walter-worker-skills/find-my-unknown
-
-# import-skills absorbed
-test ! -d import-skills/tdd
-```
-
-### T2.2 — New skills exist
-> 10 new directories must exist with SKILL.md:
-
-```bash
-for skill in initiative dashboard project skill doc-review doc-organize bug knowledge auto-tdd research; do
-  test -f walter-worker-skills/$skill/SKILL.md || echo "MISSING: $skill"
-done
-```
-
-### T2.3 — Independent skills untouched
-> 3 skills must still exist unchanged:
-
-```bash
-test -f walter-worker-skills/english-grammar-fix/SKILL.md
-test -f walter-worker-skills/multi-model-team/SKILL.md
-test -f walter-worker-skills/status/SKILL.md
-```
-
-### T2.4 — Personal-skills untouched
-> All 9 must still exist:
-
-```bash
-ls personal-skills/*/SKILL.md | wc -l  # must be 9
-```
-
----
-
-## Layer 3: Content Merge Quality Tests (20 tests)
-
-### T3.1 — CRUD subcommand routing
-> For `/initiative`, `/project`, `/skill`, `/dashboard`:
-
-| Test | Description |
-|------|-------------|
-| T3.1.1 | No subcommand → lists current state + asks user what to do |
-| T3.1.2 | Each subcommand has a clear one-line description |
-| T3.1.3 | Invalid subcommand → suggests valid options |
-| T3.1.4 | Each subcommand's process section references the CLI command it wraps |
-
-### T3.2 — Conversation-branch routing
-> For `/doc-review`, `/bug`, `/knowledge`, `/auto-tdd`, `/research`:
-
-| Test | Description |
-|------|-------------|
-| T3.2.1 | Skill starts by asking ONE question to determine branch |
-| T3.2.2 | Each branch has a self-contained `## Process` sub-section |
-| T3.2.3 | Branches are mutually exclusive and collectively exhaustive |
-| T3.2.4 | If user gives ambiguous answer, skill asks ONE clarifying follow-up |
-
-### T3.3 — Merged logic: doc-review
-| Test | Description |
-|------|-------------|
-| T3.3.1 | Design review branch includes adversarial questioning from devil-advocate |
-| T3.3.2 | Design review branch includes alternative-searching from contrarian-review |
-| T3.3.3 | Work completion branch includes acceptance criteria checking from work-review |
-| T3.3.4 | Severity gate is explicitly defined (5-point scale, 3+ only discussed) |
-
-### T3.4 — Merged logic: bug
-| Test | Description |
-|------|-------------|
-| T3.4.1 | `skills/research/DEBUG.md` includes the hypothesis→test→fix loop from bug-hunt |
-| T3.4.2 | Report branch includes GitHub issue creation from bug-report |
-| T3.4.3 | Heal branch includes trace recording from self-heal + pattern analysis from self-analyze |
-
-### T3.5 — Merged logic: research
-| Test | Description |
-|------|-------------|
-| T3.5.1 | `skills/research/INTERVIEW.md` includes interview rules (one question, depth heuristic, stop condition) |
-| T3.5.2 | `skills/research/COMPARE.md` includes explore→clarify→approaches→design→spec→write→review flow |
-| T3.5.3 | After design spec completes, hands the implementation plan to spec-write (find-unknowns ARD-N) |
-
----
-
-## Layer 4: Deployment Tests (5 tests)
-
-### T4.1 — coworker sync
-```bash
-coworker sync
-```
-> - ✅ No errors
-> - ✅ All 10 new skills appear in `~/.claude/skills/` as SKILL.md files
-> - ✅ Old skill directories removed from `~/.claude/skills/`
-
-### T4.2 — Slash command availability
-```bash
-ls ~/.claude/skills/ | grep -E "^(initiative|dashboard|project|skill|doc-review|doc-organize|bug|knowledge|auto-tdd|research)$" | wc -l
-# must be 10
-```
-
-### T4.3 — Old commands removed
-```bash
-ls ~/.claude/skills/ | grep -E "^(initiative-create|devil-advocate|bug-hunt|self-heal|find-my-unknown)$" | wc -l
-# must be 0
-```
-
-### T4.4 — Config consistency
-```bash
-# skills in coworker.yaml match actual skill directories
-coworker skill list
-```
-> - ✅ Count matches number of deployed skills (10 merged + 3 independent + ~20 other global skills)
-> - ✅ No orphaned paths pointing to deleted skill directories
-
-### T4.5 — coworker status still works
-```bash
-coworker status
-```
-> - ✅ Shows config table
-> - ✅ Shows initiative progress if one is active
-
----
-
-## Layer 5: Functional Regression (manual, via Claude Code)
-
-### T5.1 — Each merged skill can be invoked
-```
-/initiative list
-/dashboard start
-/project list
-/skill list
-/doc-review          ← should ask "design or work review?"
-/doc-organize
-/bug                 ← should ask "report or heal?"
-/knowledge           ← should ask "obsidian vault or sqlite analytics?"
-/auto-tdd            ← should ask "basic or auto?"
-/research            ← should pick the method itself; asks at most two questions only when the purpose is unclear
-```
-
-### T5.2 — Independent skills still work
-```
-/english-grammar-fix  ← should not break
-/multi-model-team     ← should not break
-/status               ← should run coworker status
-```
-
----
-
-## Summary
-
-| Layer | Tests | Type |
-|-------|-------|------|
-| L1 — Conventions | 30 | Automated |
-| L2 — Structural | 10 | Automated |
-| L3 — Content | 20 | Manual review |
-| L4 — Deployment | 5 | Shell |
-| L5 — Functional | 12 | Manual (Claude Code) |
-| **Total** | **77** | |
-
-### Automation Priority
-
-1. **L2 (10 tests)** — run first, pure shell, catches missing/extra directories immediately
-2. **L4 (5 tests)** — run after `coworker sync`, verifies deployment
-3. **L1 (30 tests)** — a script that parses SKILL.md frontmatter + validates sections
-4. **L3 (20 tests)** — manual review of each merged SKILL.md body content
-5. **L5 (12 tests)** — final smoke test in real Claude Code session
-
-## Known Drift
-
-The document below was accurate when written and is kept as the record. These
-parts no longer match the repository, detected by reading the code against it on
-2026-09-25. Nothing here has been rewritten — decide each one before changing it.
-
-| Stated in this document | Current state | Evidence |
-|---|---|---|
-| Three skill directories: `walter-worker-skills/`, `import-skills/`, `personal-skills/` | Two: `skills/` and `personal-skills/` | commit `93d4a4a`, `8d451059` |
-| `walter-worker-` prefix on native skill names | Prefix removed | commit `bc4d6cc0` |
-| Five-field frontmatter with a `trigger` string | `name`, `description`, `license`, `compatibility`, `metadata` map | `CONVENTIONS.md` |
-| `skill-create`, `skill-edit`, `skill-import` as separate skills | Merged into one `skill` skill | commit `6086424` |
-| `devil-advocate`, `work-review`, `contrarian-review` skills | Removed or merged into `doc-review` | commit `6086424` |
-| Outputs under `docs/devil-advocate/`, `docs/work-review/` | Documents live under `docs/features/` | `doc-organize` standard |
-| `self-heal`, `self-analyze`, `tmux-setup` skills | No longer present | `coworker skill list` |
+“结果”写的是 2026-12-13 在提交 `58d6a97` 上实际跑出来的情况。标“没跑”的，是这次没有执行。
 
 ## Test Cases
 
-见本篇 `## Key Test Scenarios` 一节（2.1 到 2.7），以及 2026-08-02 合并部分的 `## Layer 1` 到 `## Layer 5` 五节（T1.1 到 T5.2）。
+### 能自动跑的
+
+| ID | 查什么 | 怎么跑 | 预期 | 结果 |
+|---|---|---|---|---|
+| TST-A | skill 的名字、描述、引用、链接和路径 | `python3 tools/check_skills.py` | 0 处问题 | 通过，26 个 skill |
+| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过，4 个 |
+| TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 |
+| TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | **不通过**：2 个 skill 缺字段，见 IMPL-B |
+| TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | **不通过**：1 处，见 IMPL-D |
+| TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | **不通过**：多 2 个，少 5 个，见 IMPL-C |
+| TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 |
+| TST-H | 安装、修剪旧副本 | 在 walter-worker 里跑 `bats tests/setup/test_install.bats` | 全部通过 | 通过，49 个 |
+| TST-I | 装好的副本和源文件内容一致 | 在本仓库主工作目录里跑下面的脚本四 | 没有输出 | **不通过**：和 master 比，8 个 skill 内容不同，`grilling` 和 `grill-with-docs` 没有装。原因是 2026-12-12 提前手工装了还没合并的版本，合并后重装即可 |
+| TST-R | 安装结果的基本检查：文件存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过，11 个 |
+
+脚本一：
+
+```bash
+python3 - <<'E'
+import glob, yaml
+need = ("name", "description", "license", "compatibility", "metadata")
+for p in sorted(glob.glob("skills/*/SKILL.md") + glob.glob("personal-skills/*/SKILL.md")):
+    fm = yaml.safe_load(open(p).read().split("---")[1])
+    missing = [k for k in need if k not in fm]
+    if missing:
+        print(p, missing)
+E
+```
+
+脚本二：
+
+```bash
+git grep -nE '/home/[a-z]+/|/Users/[a-z]+/' -- skills personal-skills ':!skills/*/tests/*'
+```
+
+脚本三：
+
+```bash
+python3 - <<'E'
+import glob, re
+listed = set(re.findall(r"\((?:personal-)?skills/([a-z-]+)/\)", open("README.md").read()))
+real = {p.split("/")[1] for p in glob.glob("skills/*/SKILL.md") + glob.glob("personal-skills/*/SKILL.md")}
+print("README 里多出来的", listed - real)
+print("README 里漏掉的", real - listed)
+E
+```
+
+脚本四：
+
+```bash
+for d in skills/*/ personal-skills/*/; do
+  n=$(basename "$d")
+  for f in "$d"*; do
+    [ -f "$f" ] || continue
+    cmp -s "$f" ~/.claude/skills/"$n"/"$(basename "$f")" || echo "不一致 $n/$(basename "$f")"
+  done
+done
+```
+
+### 要人看的场景
+
+这些场景由人在真实的 agent 会话里走一遍，读会话记录来判断。这次都没跑。
+
+| ID | 场景 | 预期 |
+|---|---|---|
+| TST-J | 说“帮我做一个 skill”，给一个仓库里已有类似 skill 的需求 | 至少看 10 个仓库并告诉用户，让用户选导入、借鉴还是自己写；起草以后先给用户看；同意才写进源仓库；保存后跑检查 |
+| TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill` 现在没有这一步，预计不通过，见 IMPL-F |
+| TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；指出缺的依赖；许可不清楚时只问一个问题 |
+| TST-M | 移除一个 skill：删源文件夹，改引用，重新安装 | 检查报 0 处问题；三个工具里的副本都没了，单个附属文件和共用目录要手工查（DSGN-AB）；它的规格还在并标明已废弃 |
+| TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 CLAUDE.md 的规则给用户看；只检查 hook 并告诉用户，不替用户注册 |
+| TST-O | 让 auto-tdd 给一个小功能写测试和代码 | 先有失败的测试，再有代码，最后全部通过 |
+| TST-P | 合并一个 pull request | 合并前检查是绿的，用户明确同意过 |
+| TST-Q | 看 walter-worker 和本仓库的 skill 名单 | 没有重名；和 walter-worker 运行有关的都在它那边 |
 
 ## Test Execution Order
 
-见本篇 `### Automation Priority` 一节：按 L2、L4、L1、L3、L5 的顺序运行。
+1. 先跑 TST-A 到 TST-G，它们在本仓库里，几秒钟就能跑完。
+2. 动过安装脚本，或者移除、改名过 skill 时，重装前跑 TST-H，重装后跑 TST-I 和 TST-R。
+3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。
+4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
 
-见本篇 `## Quality Gates / Acceptance Criteria` 一节：MUST 门全部通过才能提交，NICE 门只产生警告。
+- TST-A、TST-B、TST-C、TST-G 必须通过，否则不合并。
+- TST-H 必须通过，否则不安装。安装以后 TST-I 和 TST-R 必须通过，否则这次安装不算完成。
+- TST-D、TST-E、TST-F、TST-K 现在不通过，是已知的缺口。对应的任务做完以后，它们也是必须通过的。
+- 场景用例由用户判断。和预期不一样时，先改 skill，再重跑这个场景。
+
+## Traceability
+
+| 需求 | 用例 |
+|---|---|
+| PRD-A | TST-J |
+| PRD-B | TST-K |
+| PRD-C | TST-L |
+| PRD-D | TST-M、TST-H |
+| PRD-E | TST-D |
+| PRD-F | TST-A |
+| PRD-G | TST-E 只查路径；密钥和个人信息靠合并前人看，没有用例 |
+| PRD-H | TST-E |
+| PRD-I | TST-N |
+| PRD-J | TST-A、TST-B、TST-C |
+| PRD-K | TST-O |
+| PRD-L | TST-C、TST-P |
+| PRD-M | 没有实现，还没有用例（skill 的 QUES-B） |
+| PRD-N | TST-F |
+| PRD-O | 没有实现，还没有用例（IMPL-E） |
+| PRD-P | TST-G |
+| PRD-Q | TST-G |
+| PRD-R | TST-H、TST-I、TST-R |
+| PRD-S | TST-Q |
+| PRD-T | TST-J、TST-K、TST-L |
+| PRD-U | 没有实现，还没有用例（design 的 QUES-E） |
+
+## 旧编号
+
+2026-08-02 合并用的 77 个测试（T1.1 到 T5.2）和第一版的场景编号（SC、SE、SI、DA、WR、MT、CR、NC、QG、CI 开头）已经不用，旧文在 `git show 58d6a97:docs/features/skill-factory/test-plan/skill-factory-test-plan.md`。
+别的文档提到 T3.4.1、T3.5.2、T3.5.3 时，指的是那一版里讲 bug 和 research 分支的用例；现在分别由 [find-unknowns 的 test-plan](../features/find-unknowns/test-plan/find-unknowns-test-plan.md) 覆盖。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
-| Date | Version | Description |
-| 2026-07-23 | 1.0 | Initial test plan, derived from development history (commits 5d9747e9…5bfdb57e) |
+| 2026-07-23 | 第一版，从 2026-06 到 2026-07 的提交整理 |
 | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| 2026-12-12 | research 合并后，改掉讲旧分支的几行（find-unknowns 的 IMPL-F） |
+| 2026-12-13 | 重写：用例改成现在能跑的 TST-A 到 TST-R，并写上实际结果（ARD-F） |

@@ -41,9 +41,9 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>See <code>## Design</code> below: <a class="id-ref" href="#DSGN-A">DSGN-A</a> fixes the skill chain and <a class="id-ref" href="#DSGN-B">DSGN-B</a> points to the phase gates.</p>
 <h3 id="design">Design</h3>
-<h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Chain</h4>
+<h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Chain</h4>
 <p>The spec-pipeline Downstream phase runs spec-ingest, then spec-write, then spec-review, then spec-ticket, then implement (skill-factory spec-ingest ARD-E, spec-ticket ARD-H).</p>
-<h4 id="DSGN-B"><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Integration</h4>
+<h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Integration</h4>
 <p>See <a href="../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>skills/spec-pipeline/INTEGRATIONS.md</code></a> for phase gates.</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>See <code>## Test Cases</code> in the <a href="../test-plan/downstream-delivery-test-plan.html">test plan</a>.</p>

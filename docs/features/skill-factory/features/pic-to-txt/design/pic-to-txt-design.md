@@ -108,7 +108,7 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 | QUES-C | auto 语言检测以哪个为准（PRD-C）？ | 以 `ocr.py` 为准：看名字里的汉字（ARD-H） | cicidi | no |
 | QUES-D | 要不要把 Unlimited-OCR 加为可选引擎（PRD-C）？ | agent 2026-07-22 建议暂不；用户未回复（1de9cb65） | cicidi | no |
 | QUES-E | 要不要支持 Excel 等输出，或把一个文件夹拆成多份文档（PRD-A）？ | 当前只出一份 md 或 txt | cicidi | no |
-| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 仍指向已不存在的 `~/project/skill-factory/` | cicidi | no |
+| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已改为 `~/.claude/skills/pic-to-txt/ocr.py`（commit `de8083a`） | cicidi | no |
 | QUES-G | 2026-07-18 用户选引擎的原始答案是什么（PRD-C、PRD-D）？ | 只有 agent 的复述，答案没有存档 | cicidi | no |
 
 ## Reversibility
@@ -122,3 +122,4 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 和 ocr.py 写出 pic-to-txt 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | 按 ARD-F、G、H 改写 DSGN-A、E，Drawbacks，QUES-A、B、C |
+| 2026-12-13 | QUES-F 的答案更新到现状 |

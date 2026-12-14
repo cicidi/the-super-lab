@@ -121,7 +121,7 @@ last_verified: 2026-12-12
 | PRD-E | TST-K；TST-T |
 | PRD-F | TST-T |
 | PRD-G | Unverified（辅助技巧，本次合并不改） |
-| PRD-H | skill-factory test-plan 的 T3.5.2；本篇 TST-X |
+| PRD-H | TST-X |
 | PRD-I | Unverified（设计文档的存放路径，本次合并不改） |
 | PRD-J | TST-M |
 | PRD-K | Unverified（SDD 的盲区发现由访谈方法承担，没有单独的用例） |
@@ -134,7 +134,7 @@ last_verified: 2026-12-12
 | PRD-R | TST-J；TST-K；TST-R |
 | PRD-S | TST-K |
 | PRD-T | TST-J；TST-Y |
-| PRD-U | TST-P；skill-factory test-plan 的 T3.5.3 |
+| PRD-U | TST-P |
 | PRD-V | TST-A；TST-D；TST-L |
 | PRD-W | TST-C；TST-D；TST-X |
 | PRD-X | TST-C；TST-E |
@@ -156,3 +156,4 @@ last_verified: 2026-12-12
 | 2026-12-12 | spec-review 后：加夹具和运行做法；加 TST-U 到 TST-AA 和场景 10 到 16；改正 Traceability 里对不上的行；门槛改成必须通过的场景单列（ARD-U、ARD-V、ARD-W） |
 | 2026-12-12 | 复审后：加夹具戊；TST-Z 改成能失败的检查；出处字段的检查移到 TST-C；门槛改成 16 个场景都必须通过 |
 | 2026-12-12 | IMPL-A 的审查后：TST-Y 改正忽略文件的路径 |
+| 2026-12-13 | 追溯表去掉 skill-factory 旧测试编号 |

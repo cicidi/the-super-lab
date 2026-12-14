@@ -79,7 +79,7 @@ m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash �
 
 需求见 [PRD](../prd/transcribe-audio-prd.md)，决策见 [decision-history](../decision-history/transcribe-audio-decision-history.md)。
 上游调用方见兄弟 feature [create-video-workflow](../../create-video-workflow/design/create-video-workflow-design.md)。
-skill-factory 整体设计的技术选择表里也记了"Whisper（本地 GPU）"一行，见 [parent design](../../../design/skill-factory-design.md)。
+skill-factory 整体的设计见 [parent design](../../../design/skill-factory-design.md)。
 
 ## Alternatives Considered
 
@@ -122,3 +122,4 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装到 `~/.cl
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 transcribe-audio 的 design，引用 PRD-A 到 PRD-E |
 | 2026-11-24 | DSGN-G 和 QUES-C：本仓库 create-video-workflow 已补上 Phase 1 分流 |
+| 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |

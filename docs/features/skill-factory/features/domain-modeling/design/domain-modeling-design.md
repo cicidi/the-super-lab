@@ -114,7 +114,7 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 | QUES-A | 在本仓库用时，ADR 写到 `docs/adr/` 还是 feature 的 decision-history？ | SKILL.md 写 `docs/adr/`；spec-organize 要求并入 decision-history | cicidi | no |
 | QUES-B | 被动触发不可靠，要不要在 wayfinder 之外加显式的触发点？ | 只靠 description 和 triggers 字段 | cicidi | no |
 | QUES-C | `/grilling` 指哪个 skill？ | `skills/grilling/`，2026-11-24 取自上游 fa460cb（grill-with-docs 的 ARD-G） | cicidi | no |
-| QUES-D | 要不要跟进上游更新，补上 META.yaml？ | parent design 要求导入的 skill 带 upstream_commit，本目录没有 | cicidi | no |
+| QUES-D | 要不要跟进上游更新？ | 出处记在 frontmatter，不用 META.yaml（skill 的 ARD-J）；跟不跟进还没有定 | cicidi | no |
 | QUES-E | `CONTEXT.md` 每个项目一份，还是集中一份？ | 用户问过（d8d2da7f，10:24）；SKILL.md 是每个仓库一份；用户的结论 UNKNOWN | cicidi | no |
 
 ## Reversibility
@@ -130,3 +130,4 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 | 2026-11-24 | 初版：按 SKILL.md 写出 domain-modeling 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | QUES-C 有答案：`/grilling` 已补导（grill-with-docs 的 ARD-G） |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
