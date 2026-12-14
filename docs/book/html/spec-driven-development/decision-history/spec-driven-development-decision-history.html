@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-CX">ARD-CX</a></td>
+<td>2026-12-13</td>
+<td>build 号只印在首页上，其他生成的页面不再印；只改 <a class="id-ref" href="#ARD-CN">ARD-CN</a> 的一句</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-CV">ARD-CV</a></td>
 <td>2026-12-12</td>
 <td>academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理</td>
@@ -548,6 +553,13 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-cx"></a>
+<h4 id="ARD-CX"><a class="id-ref" href="#ARD-CX">ARD-CX</a> — build 号只印在首页上</h4>
+<p><strong>原因。</strong> build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。</p>
+<p><strong>规则。</strong> 本条只改 <a href="#ard-cn">ARD-CN</a> 里“印在每个页面上”这一句：build 号记在 <code>build-version.txt</code>，只印在首页上。每次生成加 1、spec-to-demo 和 Artifact 页面的规则都不变。</p>
+<p><strong>代价。</strong> 单看一个内页，看不出它是第几次生成的，要回首页看。</p>
+<p><strong>放弃的方案。</strong> 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。</p>
+<p><strong>出处。</strong> 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 <code>feat/spec-cleanup</code> 用掉，所以这里跳过它。</p>
 <a id="ard-cv"></a>
 <h4 id="ARD-CV"><a class="id-ref" href="#ARD-CV">ARD-CV</a> — academic-research-skills 只用于个人课题</h4>
 <p><strong>原因。</strong> 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。</p>
@@ -623,6 +635,7 @@
 <p><strong>规则。</strong> 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 <a href="../../build-version.txt"><code>docs/book/html/build-version.txt</code></a>，和 skill 的版本号分开。</p>
 <p>spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。</p>
 <p><strong>放弃的方案。</strong> 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。</p>
+<p><strong>后来的修改。</strong> “印在每个页面上”这一句已由 <a href="#ard-cx">ARD-CX</a> 改为：只印在首页上。</p>
 <a id="ard-cm"></a>
 <h4 id="ARD-CM"><a class="id-ref" href="#ARD-CM">ARD-CM</a> — 研究类题目用另一套文档名和编号</h4>
 <p><strong>原因。</strong> 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。</p>
@@ -1257,13 +1270,17 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2026-12-12</td>
 <td>复审后：<a class="id-ref" href="#ARD-CU">ARD-CU</a> 按用户原话改写 Mermaid 一句、补放弃的方案；<a class="id-ref" href="#ARD-CV">ARD-CV</a> 改正公开搜索一句；<a class="id-ref" href="#ARD-CA">ARD-CA</a>、<a class="id-ref" href="#ARD-L">ARD-L</a> 的「后来的修改」</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#ARD-CX">ARD-CX</a>：build 号只印在首页上；<a class="id-ref" href="#ARD-CN">ARD-CN</a> 加一行「后来的修改」</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-driven-development-prd.html"><span class="label">Previous</span>Spec-Driven Development — PRD</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 32</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

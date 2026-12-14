@@ -265,7 +265,7 @@
 <h4 id="TST-AB"><a class="id-ref" href="#TST-AB">TST-AB</a> — 研究类文档的检查</h4>
 <p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="../decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <h4 id="TST-AC"><a class="id-ref" href="#TST-AC">TST-AC</a> — 页面上的 build 号</h4>
-<p><strong>目标：</strong> 每次生成网站 build 号加 1，每个页面都印着当前的 build 号（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
+<p><strong>目标：</strong> 每次生成网站 build 号加 1，首页印着当前的 build 号，其他页面都不印（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-cx">ARD-CX</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
 <h4 id="TST-AD"><a class="id-ref" href="#TST-AD">TST-AD</a> — 研究类文档的六条补充规则</h4>
 <p><strong>目标：</strong> 检查脚本能查出：判断缺「确认」一行、还有 <code>待确认</code> 却标了 <code>final</code>、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（<a href="../decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）。 合格样例是 <code>fixtures/pos/research-feature</code>。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
@@ -690,13 +690,17 @@
 <td>2026-12-12</td>
 <td><a class="id-ref" href="#TST-J">TST-J</a> 的配置改成注入 research 的方法文件（find-unknowns 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-E">IMPL-E</a>）</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td><a class="id-ref" href="#TST-AC">TST-AC</a>：build 号只印在首页上（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CX">ARD-CX</a>）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
     <nav class="pager" aria-label="Previous and next"><a class="prev" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="label">Previous</span>Spec-Driven Development — 实现计划</a><a class="next" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="label">Next</span>Document Standard — 给人读的 HTML 页面（PRD）</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 32</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

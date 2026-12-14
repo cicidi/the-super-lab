@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-CX | 2026-12-13 | build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句 |
 | ARD-CV | 2026-12-12 | academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理 |
 | ARD-CU | 2026-12-12 | 新增第七种文档类型 `report`：写一件已经发生的事的起因、经过、结果，一个问题一个文件 |
 | ARD-CT | 2026-12-07 | 进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 `cicidi/agent-job-tracker` 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder |
@@ -126,6 +127,20 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-cx"></a>
+
+### ARD-CX — build 号只印在首页上
+
+**原因。** build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。
+
+**规则。** 本条只改 [ARD-CN](#ard-cn) 里“印在每个页面上”这一句：build 号记在 `build-version.txt`，只印在首页上。每次生成加 1、spec-to-demo 和 Artifact 页面的规则都不变。
+
+**代价。** 单看一个内页，看不出它是第几次生成的，要回首页看。
+
+**放弃的方案。** 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。
+
+**出处。** 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 `feat/spec-cleanup` 用掉，所以这里跳过它。
 
 <a id="ard-cv"></a>
 
@@ -267,6 +282,8 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。
 
 **放弃的方案。** 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。
+
+**后来的修改。** “印在每个页面上”这一句已由 [ARD-CX](#ard-cx) 改为：只印在首页上。
 
 <a id="ard-cm"></a>
 
@@ -1068,3 +1085,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
 | 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
 | 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
+| 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |

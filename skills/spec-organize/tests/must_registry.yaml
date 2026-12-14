@@ -302,6 +302,6 @@ items:
     check: ''
   - id: MUST-BL
     source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:148
-    text: '- 每次生成网站或 reader，本仓库的 build 号加 1，并印在每个页面上（MUST，parent ARD-CN）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。'
+    text: '- 每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。'
     method: python
     check: 'build_version'

@@ -795,7 +795,7 @@ def doc_page(doc: dict) -> str:
     {pager(doc["slug"])}
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · {build_version.label()}</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{asset}"></script>
@@ -1305,7 +1305,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
     args = parser.parse_args()
-    # Every build adds 1 to the repo's build number, printed on each page (ARD-CN).
+    # Every build adds 1 to the repo's build number, printed on the home page only (ARD-CN, ARD-CX).
     if not args.no_bump:
         build_version.bump()
     OUT.mkdir(parents=True, exist_ok=True)
