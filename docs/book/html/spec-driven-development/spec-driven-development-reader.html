@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 88f4e98 -->
+<!-- SDD reader · source .md · git 0e55a3c -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1659,21 +1659,25 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <li><strong>不迁移旧文档</strong>，只修 SDD 自己这套（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述 ARD-AF）。</li>
 </ul>
 <h3 id="IMPL-A">IMPL-A — skill 目录改名</h3>
+<p><strong>状态：</strong> 已完成 2026-11-04（c44e983）</p>
 <p><strong>目标：</strong> <code>doc-organize</code> 改名为 <code>spec-organize</code>，<code>doc-review</code> 改名为 <code>spec-review</code>。</p>
 <p><strong>步骤：</strong> 用 <code>git mv</code> 移动目录；改 <code>SKILL.md</code> 里的 <code>name:</code> 和互相引用；部署时更新 <code>~/.coworker/project.yaml</code>（作者本机记录各项目装了哪些 skill 的配置文件）里的 skill 列表。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-B、IMPL-C。</p>
-<p><strong>Verify:</strong> <code>ls skills/spec-organize skills/spec-review</code> 两个目录都在；触发词能找到对应的 skill。这一项已经完成。</p>
+<p><strong>Verify:</strong> <code>ls skills/spec-organize skills/spec-review</code> 两个目录都在；触发词能找到对应的 skill。</p>
 <h3 id="IMPL-B">IMPL-B — spec-write 和 spec-review 的 SKILL.md</h3>
+<p><strong>状态：</strong> 进行中：两份已改好（a9ae422），还差 TST-S 里判分模型那一半</p>
 <p><strong>目标：</strong> spec-write、spec-review 的 <code>SKILL.md</code> 和 <a href="design/spec-driven-development-design-skill-contracts.html">skill 契约</a>一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <p><strong>步骤：</strong> 契约或标准改了，就用 <code>skill edit</code> 同步修改两份 <code>SKILL.md</code>。</p>
 <p><strong>依赖：</strong> IMPL-A、IMPL-C、IMPL-N。<strong>挡住：</strong> IMPL-E、IMPL-I、IMPL-AA。</p>
 <p><strong>Verify:</strong> <code>SKILL.md</code> 开头的 description（一句话说明什么时候用这个 skill）以「Use when」开头；<code>SKILL.md</code> 里有 MUST 门槛；职责和契约表一致；两个 skill 的正文都提到盖 shed、北京旅游、数学题、股票（PRD-Q），TST-S 通过。</p>
 <h3 id="IMPL-C">IMPL-C — 三份标准摘要</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
 <p><strong>目标：</strong> <code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code> 是可执行的规则摘要；完整规则仍在 document-standard design 和 reader design（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。</p>
 <p><strong>步骤：</strong> 每次 DSGN 规则改动，同一批修改摘要。</p>
 <p><strong>依赖：</strong> IMPL-A。<strong>挡住：</strong> IMPL-B、IMPL-F、IMPL-M、IMPL-N、IMPL-R。</p>
 <p><strong>Verify:</strong> 摘要里的每条 MUST 都能在 document-standard design 里找到出处；<code>must_registry.yaml</code> 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。</p>
 <h3 id="IMPL-D">IMPL-D — 测试骨架和 iPhone gold 的输入</h3>
+<p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> 按 test-plan 在 <code>skills/spec-organize/tests/</code> 下建好测试骨架。</p>
 <p><strong>要产出的文件：</strong></p>
 <ul>
@@ -1685,56 +1689,68 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-J、IMPL-K、IMPL-L、IMPL-E、IMPL-AA、IMPL-AB。</p>
 <p><strong>Verify:</strong> 有检查模块时 TST-B 能跑；gold 的输入文件都在。</p>
 <h3 id="IMPL-E">IMPL-E — 自己跑一遍评测</h3>
+<p><strong>状态：</strong> 未开始：等 IMPL-AA 的范例</p>
 <p><strong>目标：</strong> 跑基线评测：<code>grill.skills: []</code>，输入是 iPhone 案例的需求和背景资料（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>步骤：</strong> 新开分支 <code>eval/v1/&lt;run_id&gt;</code>；用 spec-write 写出一套 feature spec；跑 TST-E、TST-F，再对写出的文档跑 TST-V，然后 TST-L、TST-K；失败时先改 spec。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-D、IMPL-J、IMPL-P、IMPL-AA；报告部分还依赖 IMPL-L 和 IMPL-X，可读性部分还依赖 IMPL-Q。<strong>挡住：</strong> IMPL-I。</p>
 <p><strong>Verify:</strong> 生成了 HTML 报告；分数按 test-plan 的 Scoring 计算。</p>
 <h3 id="IMPL-F">IMPL-F — 给人读的网页</h3>
+<p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> 全站一个网站，入口 <code>docs/book/html/index.html</code>；feature 页左边是目录，右边是正文；parent 的汇编页 <code>spec-driven-development-reader.html</code> 在其中（<a href="decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>、<a href="features/document-standard/design/document-standard-design-spec-reader-html.html">reader design</a>）。</p>
 <p><strong>步骤：</strong> markdown 改了之后，用 <code>tools/build_sdd_site.py</code> 和 <code>tools/build_sdd_reader.py</code> 重新生成；每页底部链到原文路径。</p>
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> IMPL-O、IMPL-S。</p>
 <p><strong>Verify:</strong> 用浏览器直接打开页面能看；页面里列出的原文路径都存在。</p>
 <h3 id="IMPL-G">IMPL-G — CLAUDE 层里的 SDD 段落</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（当天核对 <code>CLAUDE.local.md</code>，它不进 git）</p>
 <p><strong>目标：</strong> CLAUDE 层只记当前 feature 的总 issue（ARD-CT、ARD-DC 改），进度本身在地图里（pipeline design 的 PIPE-H；<a href="decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <p><strong>步骤：</strong> 在项目的 CLAUDE 层（ARD-CG）里加一段 SDD：当前 feature 的总 issue（ARD-DC）、reader 网页的链接。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> spec-write 开始工作时能读到这一段。</p>
 <h3 id="IMPL-H">IMPL-H — 文档整理</h3>
+<p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> INDEX 列出 parent 的 impl-plan 和新增的 design 分篇；删除旧的摘要网页。</p>
 <p><strong>步骤：</strong> 重新生成 <code>docs/INDEX.md</code>；删除 <code>spec-driven-development.html</code>，只保留 reader。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-O、IMPL-V。</p>
 <p><strong>Verify:</strong> 没有链接指向已删除的摘要网页，也没有指向 wayfinder-import 的路径。</p>
 <h3 id="IMPL-I">IMPL-I — spec-review 报告机械 MUST</h3>
+<p><strong>状态：</strong> 进行中：还差 5 个语义案例，等 IMPL-Y</p>
 <p><strong>目标：</strong> spec-review 能找出机械 MUST 的违反，并给出修改建议（<a href="decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>步骤：</strong> document-standard 和 test-plan 里关于 review 的部分稳定后，修改 <code>skills/spec-review/SKILL.md</code>。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-H 的 11 个机械案例全部检出；语义案例在 IMPL-Y 完成前标为 Unverified。</p>
 <h3 id="IMPL-J">IMPL-J — 评测配置和配置测试</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
 <p><strong>目标：</strong> <code>eval.yaml</code> 能用 <code>deepseek-flash</code> 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；<code>test_eval_config.py</code> 在配置缺项时报错。</p>
 <p><strong>依赖：</strong> IMPL-D。<strong>挡住：</strong> IMPL-E、IMPL-Q、IMPL-AA。</p>
 <p><strong>Verify:</strong> <code>pytest test_eval_config.py</code> 通过；<code>eval.yaml</code> 包含所有必需的键。</p>
 <h3 id="IMPL-K">IMPL-K — 反例、正例和审查案例</h3>
-<p><strong>目标：</strong> 每个检查至少一个反例和一个正例；spec-review 的 16 个审查案例（11 个机械，5 个语义）。现状：机械案例和一个干净案例已写好；5 个语义案例还没写，要等执行器。</p>
+<p><strong>状态：</strong> 进行中：还差 5 个语义案例，等 IMPL-Y 的执行器</p>
+<p><strong>目标：</strong> 每个检查至少一个反例和一个正例；spec-review 的 16 个审查案例（11 个机械，5 个语义）。</p>
 <p><strong>依赖：</strong> IMPL-D；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> IMPL-I。</p>
 <p><strong>Verify:</strong> TST-B 全部通过；TST-H 的机械案例文件都在。TST-I 要的 <code>expected_fix</code> 随语义案例（IMPL-Y）一起补。</p>
 <h3 id="IMPL-L">IMPL-L — 评测报告脚本</h3>
+<p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> <code>tools/render_eval_report.py</code> 生成一个 HTML 报告，包含分数 1、分数 2 和这次运行的信息。</p>
 <p><strong>依赖：</strong> IMPL-D。<strong>挡住：</strong> IMPL-E 的报告部分。</p>
 <p><strong>Verify:</strong> 对一次样例运行跑 TST-K 通过。</p>
 <h3 id="IMPL-M">IMPL-M — 检查脚本更新</h3>
+<p><strong>状态：</strong> 已完成 2026-11-20（ac994d4）</p>
 <p><strong>目标：</strong> <code>sections.py</code> 检查五种文档的必需章节；<code>ids.py</code> 检查编号格式；去掉不该有的豁免。</p>
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> IMPL-P、IMPL-T、IMPL-Z。</p>
 <p><strong>Verify:</strong> TST-B 通过；<code>run_spec_checks.py</code> 跑 SDD 目录。</p>
 <h3 id="IMPL-N">IMPL-N — skill 契约</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
 <p><strong>目标：</strong> 先写好 <a href="design/spec-driven-development-design-skill-contracts.html">skill 契约</a>，三个交付 skill 各一行（契约是权威，<code>SKILL.md</code> 照着改）。</p>
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> IMPL-B、IMPL-W。</p>
 <p><strong>Verify:</strong> 契约表和 PRD-P、ARD-CH 一致：三个交付 skill，加上不交付的 spec-organize。</p>
 <h3 id="IMPL-O">IMPL-O — 网页新鲜度</h3>
+<p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> spec 改了之后重新生成网页；旧的 <code>spec-driven-development.html</code> 已删除。</p>
 <p><strong>依赖：</strong> IMPL-F、IMPL-H。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-R 通过；没有死链。</p>
 <h3 id="IMPL-P">IMPL-P — 让代码和数据跟上 2026-11-20 的决定</h3>
-<p><strong>目标：</strong> 2026-11-20 那批整理（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 ARD-BK）只改了 spec 的 markdown，下面这些 markdown 以外的文件当时还按旧规则写，需要同步修改。这一项已于 2026-11-24 完成：</p>
+<p><strong>状态：</strong> 进行中：表里的文件都改了（12061cd），还差 TST-A：MUST 清单漏了一条</p>
+<p><strong>目标：</strong> 2026-11-20 那批整理（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 ARD-BK）只改了 spec 的 markdown，下面这些 markdown 以外的文件当时还按旧规则写，需要同步修改：</p>
 <table><thead><tr>
 <th>文件</th>
 <th>要改什么</th>
@@ -1784,24 +1800,29 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> 本批 spec 修改完成；IMPL-M。<strong>挡住：</strong> IMPL-E、IMPL-Q。</p>
 <p><strong>Verify:</strong> <code>run_spec_checks.py</code> 跑 <code>docs/features/spec-driven-development/</code> 报 0 个问题（旧文档不迁移，不检查别的 feature）（包括 <code>registry_provenance</code>）；TST-A 覆盖率 100%；TST-R 通过。</p>
 <h3 id="IMPL-Q">IMPL-Q — 可读性测试</h3>
+<p><strong>状态：</strong> 进行中：脚本已写好（5912522），还没对每篇文档跑过</p>
 <p><strong>目标：</strong> 实现 TST-V：让一个 LLM 扮演本科程序员，只读一篇文档，回答从这篇的编号条目里抽出的问题；再找出第一次出现时没解释、术语表里也没有的词（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>）。</p>
 <p><strong>步骤：</strong> 在 <code>skills/spec-organize/tests/</code> 下写出题、答题、判分的脚本；对照题不给文档，答对的题作废；结果写进评测报告。</p>
 <p><strong>依赖：</strong> IMPL-J、IMPL-P。<strong>挡住：</strong> IMPL-E 的可读性部分。</p>
 <p><strong>Verify:</strong> 对 SDD 的每篇已提交文档跑 TST-V，并在报告里列出每篇的答对率和没解释的术语。</p>
 <h3 id="IMPL-R">IMPL-R — CLAUDE 层和 skill 的规则同步</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（当天核对 <code>CLAUDE.local.md</code>，它不进 git）</p>
 <p><strong>目标：</strong> parent design 的 DSGN-C 要求 CLAUDE 层（<code>CLAUDE.md</code>、<code>CLAUDE.local.md</code>）和 skill 里的规则一致。DSGN-A 的改动上限和 DSGN-B 的「什么时候记 ARD」要同时写进两处。</p>
 <p><strong>步骤：</strong> 标准文件改了之后，检查 CLAUDE 层里有没有对应的旧说法，一起改掉。2026-11-20 已改：<code>CLAUDE.local.md</code> 的改动上限从「10 行或 200 字符」改为「10 行并且 200 字符」，需求编号从不存在的 FR-12 改为 PRD-C（<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。</p>
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> CLAUDE 层里：改动上限写的是「并且」，并引用 PRD-C；没有 <code>FR-</code> 这类已禁止的编号；进度指向 tracker 里的总 issue（PRD-J、ARD-DC）；文档目录是 <code>docs/features/&lt;f&gt;/&lt;类型&gt;/</code>（document-standard 的 DSGN-B）；列出的 skill 是 spec-write、spec-review 和 wayfinder（ARD-CH）；写明 DSGN-B：decision-history 只记已生效的方向，AI 默认不自动加 ARD，拿不准就问人。2026-11-20 已按这几条改过 <code>CLAUDE.local.md</code>。</p>
 <h3 id="IMPL-S">IMPL-S — 插图与网页样式</h3>
+<p><strong>状态：</strong> 已完成 2026-11-20（ac994d4）</p>
 <p><strong>目标：</strong> 网页里的插图用 diagram-design 的默认配色，SVG 文件在生成网页时嵌进页面；插图规则分清 MUST 和 NICE（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
 <p><strong>依赖：</strong> IMPL-F。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-W 通过。</p>
 <h3 id="IMPL-T">IMPL-T — L1 不减少的检查</h3>
+<p><strong>状态：</strong> 已完成 2026-11-20（84002f5）</p>
 <p><strong>目标：</strong> 实现 TST-X：<code>tools/check_l1_delta.py --base &lt;git ref&gt;</code>，默认和上一个 commit 比。</p>
 <p><strong>依赖：</strong> IMPL-M。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>test_tst_x_l1_delta.py</code> 通过；对当前分支运行报 0 个问题。</p>
 <h3 id="IMPL-U">IMPL-U — spec bundle 版本戳</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（1b00051）</p>
 <p><strong>目标：</strong> <code>tools/build_spec_skills.py</code> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a> 给五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）打版本戳；每次 build 版本末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-Y 通过。</p>
@@ -1811,56 +1832,69 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-H。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-Z 通过；workflow 在 master 上通过；<code>localhost:8099/specs/</code> 列出本项目。</p>
 <h3 id="IMPL-W">IMPL-W — wayfinder 轻量改写</h3>
+<p><strong>状态：</strong> 已完成 2026-12-07（4d23576）</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 改 <code>skills/wayfinder/SKILL.md</code>：地图目录当进度记录、任务再小也建（这两点已由 ARD-CT 改为 tracker 里的 issue、有要定的事才建），阻塞以 QUES 清单为准，审查关口用 spec-review，重新开始时给回顾。</p>
 <p><strong>依赖：</strong> IMPL-N。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AA 通过。</p>
 <h3 id="IMPL-X">IMPL-X — 复核 5 次加 Claude 核对</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（de3f8e9）</p>
 <p><strong>目标：</strong> <code>tools/judge_deepseek.py</code> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a> 默认跑 5 次、4 次一致才算定论，输出里留 <code>claude_audit</code> 给 Claude 填。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-E 的报告部分、IMPL-Y。</p>
 <p><strong>Verify:</strong> TST-L 按 5 次判定。</p>
 <h3 id="IMPL-Y">IMPL-Y — 语义审查案例的执行器</h3>
+<p><strong>状态：</strong> 未开始</p>
 <p><strong>目标：</strong> 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的 5 个语义案例。</p>
 <p><strong>依赖：</strong> IMPL-X。<strong>挡住：</strong> IMPL-K 的语义部分、IMPL-I。</p>
 <p><strong>Verify:</strong> 5 个语义案例能自动判出找没找到。</p>
 <h3 id="IMPL-Z">IMPL-Z — 剩下的检查脚本接进 MUST 清单</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
 <p><strong>目标：</strong> <code>must_registry_coverage.py</code> 报出的、还没对应到任何 MUST 条目的检查脚本，逐个对上 MUST 条目，或列为辅助检查：只查到规则的一部分、查的是 NICE 规则、或查的是工具本身，因此不单独给任何 MUST 打分；辅助检查写进 <code>must_registry_coverage.py</code> 的 <code>HELPER</code> 表，每个写明理由。</p>
 <p><strong>依赖：</strong> IMPL-M。<strong>挡住：</strong> 无。</p>
-<p><strong>Verify:</strong> <code>must_registry_coverage.py</code> 不再列出没对应的检查脚本：每个要么对上 MUST 条目，要么在 <code>HELPER</code> 表里。2026-11-24 已完成。</p>
+<p><strong>Verify:</strong> <code>must_registry_coverage.py</code> 不再列出没对应的检查脚本：每个要么对上 MUST 条目，要么在 <code>HELPER</code> 表里。</p>
 <h3 id="IMPL-AA">IMPL-AA — 生成并整理 gold v1</h3>
-<p><strong>目标：</strong> 按 TST-C 用 iPhone 案例跑 3 次，再按 TST-D 整理出范例和 <code>gold/v1/annotations.yaml</code>。现状：已完成。spec-write 之后的改动由 IMPL-E 的 TST-E 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 TST-C、TST-D。</p>
+<p><strong>状态：</strong> 进行中：3 次运行和标注已有，<code>gold/v1/exemplar/</code> 里还没有范例</p>
+<p><strong>目标：</strong> 按 TST-C 用 iPhone 案例跑 3 次，再按 TST-D 整理出范例和 <code>gold/v1/annotations.yaml</code>。spec-write 之后的改动由 IMPL-E 的 TST-E 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 TST-C、TST-D。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-D、IMPL-J。<strong>挡住：</strong> IMPL-E。</p>
 <p><strong>Verify:</strong> TST-C、TST-D 通过。</p>
 <h3 id="IMPL-AB">IMPL-AB — mock MCP 服务器</h3>
-<p><strong>目标：</strong> 按 PRD-O 和 TST-Q 做一个共用的 mock MCP 服务器，调用后打印记录，不真下单。现状：已完成。</p>
+<p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
+<p><strong>目标：</strong> 按 PRD-O 和 TST-Q 做一个共用的 mock MCP 服务器，调用后打印记录，不真下单。</p>
 <p><strong>依赖：</strong> IMPL-D。<strong>挡住：</strong> 无。</p>
 <p>评测不用这个 mock，所以它不挡住评测。</p>
 <p><strong>Verify:</strong> TST-Q 通过。</p>
 <h3 id="IMPL-AC">IMPL-AC — 检查脚本和 skill 支持研究类文档</h3>
-<p><strong>目标：</strong> 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。现状：已完成（2026-11-26）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>状态：</strong> 已完成 2026-11-26（9095ac4）</p>
+<p><strong>目标：</strong> 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> parent test-plan 的 TST-AB 通过；软件文档的检查结果和改之前一样。</p>
 <h3 id="IMPL-AD">IMPL-AD — 检查脚本和 skill 支持 ARD-CO 的六条补充规则</h3>
-<p><strong>目标：</strong> 检查脚本查「确认」一行、预测的两行、「来源级别」一列和划掉的证据；SPEC-STANDARD.md、spec-write、spec-review 写上新规则。现状：已完成（2026-11-27）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>状态：</strong> 已完成 2026-11-27（104ec9b）</p>
+<p><strong>目标：</strong> 检查脚本查「确认」一行、预测的两行、「来源级别」一列和划掉的证据；SPEC-STANDARD.md、spec-write、spec-review 写上新规则。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> parent test-plan 的 TST-AD 通过。</p>
 <h3 id="IMPL-AE">IMPL-AE — 网站在证据页列出引用每条证据的判断</h3>
-<p><strong>目标：</strong> 建站脚本读每条 <code>KJ-*</code> 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。现状：还没做。</p>
+<p><strong>状态：</strong> 未开始</p>
+<p><strong>目标：</strong> 建站脚本读每条 <code>KJ-*</code> 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 <code>KJ-*</code>。</p>
 <h3 id="IMPL-AF">IMPL-AF — 检查脚本和建站脚本随 skill 安装</h3>
-<p><strong>目标：</strong> 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。现状：还没做。</p>
+<p><strong>状态：</strong> 未开始</p>
+<p><strong>目标：</strong> 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站。</p>
 <h3 id="IMPL-AG">IMPL-AG — 提交前的两条规则由 git 钩子检查</h3>
-<p><strong>目标：</strong> 按 ARD-CQ，<code>tools/check_commit_gates.py</code> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。现状：已完成（2026-12-05）；查地图一项已由 IMPL-AL 改为查 <code>Tracker:</code> 一行。</p>
+<p><strong>状态：</strong> 已完成 2026-12-05（e2b8a83）</p>
+<p><strong>目标：</strong> 按 ARD-CQ，<code>tools/check_commit_gates.py</code> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。查地图一项已由 IMPL-AL 改为查 <code>Tracker:</code> 一行。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> parent test-plan 的 TST-AE 通过。</p>
 <h3 id="IMPL-AH">IMPL-AH — skill 补两个缺口，删掉重复的文字</h3>
-<p><strong>目标：</strong> spec-write 动笔前先启动 wayfinder；spec-write 和 wayfinder 写上 PRD 的五项（pipeline design 的 PIPE-E-B）。删掉六份 skill 文件里重复、或者没有程序读的文字，净减约 130 行。现状：已完成（2026-12-05）；DeepSeek 复核结果还没重跑。</p>
+<p><strong>状态：</strong> 已完成 2026-12-05（e2b8a83）</p>
+<p><strong>目标：</strong> spec-write 动笔前先启动 wayfinder；spec-write 和 wayfinder 写上 PRD 的五项（pipeline design 的 PIPE-E-B）。删掉六份 skill 文件里重复、或者没有程序读的文字，净减约 130 行。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<code>tools/check_skills.py</code> 通过；<code>run_mechanical.sh</code> 除 <code>test_judge_freshness</code>（DeepSeek 复核过期）一项外通过。</p>
 <h3 id="IMPL-AI">IMPL-AI — 检查脚本认真实文档的写法</h3>
-<p><strong>目标：</strong> 未决问题清单和 Decision Log 的三个检查，原来在真实文档上从不报错：<code>open_questions.py</code>、<code>counts.py</code> 只认带 <code>role: open-questions</code> 的文件，<code>decision_log.py</code> 只查表头。现在未决问题检查读 <code>## Open Questions</code> 下的五列表格（编号、五格、是否阻塞）；Decision Log 和 Judgment Log 多查两条：新的在上，每条没划掉的记录在附录里有一节。附录那一节写得好不好，仍由 spec-review 判断。现状：已完成（2026-12-05）；<code>resolved_refs.py</code> 同样不报错，是 IMPL-AJ。</p>
+<p><strong>状态：</strong> 已完成 2026-12-05（47425e9）</p>
+<p><strong>目标：</strong> 未决问题清单和 Decision Log 的三个检查，原来在真实文档上从不报错：<code>open_questions.py</code>、<code>counts.py</code> 只认带 <code>role: open-questions</code> 的文件，<code>decision_log.py</code> 只查表头。现在未决问题检查读 <code>## Open Questions</code> 下的五列表格（编号、五格、是否阻塞）；Decision Log 和 Judgment Log 多查两条：新的在上，每条没划掉的记录在附录里有一节。附录那一节写得好不好，仍由 spec-review 判断。<code>resolved_refs.py</code> 同样不报错，是 IMPL-AJ。</p>
 <p><strong>还查不到的：</strong> <code>counts.py</code> 现在会数表格的行，但只比对英文的「all N questions」；真实文档没有这句话，所以它仍然不会报。</p>
 <p><strong>标准没写明、脚本这样处理的两点：</strong> 表格必须正好五列；「是否阻塞」以 yes、no、是、否开头，后面可以写原因。每格都不能空。要不要写进标准，等人决定。</p>
 <p><strong>Decision Log 的行：</strong> 编号不是纯编号（带链接、加粗）或 Date 一格没有日期的行会报，因为顺序和附录在这种行上查不了。代码块里的例子不算。</p>
@@ -1869,11 +1903,13 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>Verify:</strong> TST-B 的正例和反例通过；本仓库真实文档的检查结果和改之前相同。</p>
 <p><strong>带出来的结果：</strong> 2026-11-06 生成的 gold 运行结果（不进 git）过不了新检查：没有逐条附录，有的日期写「未提供」。TST-E 要重新生成 gold 才能通过；提交进仓库的范例通过。</p>
 <h3 id="IMPL-AJ">IMPL-AJ — resolved_refs 认表格写法</h3>
-<p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。现状：还没做。</p>
+<p><strong>状态：</strong> 未开始</p>
+<p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它找的是 <code>### QUES-X</code> 标题，真实文档的清单是表格，所以从不报错。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-B 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。</p>
 <h3 id="IMPL-AK">IMPL-AK — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）</h3>
-<p><strong>目标：</strong> 现状：已完成（2026-12-05）。四处都是 spec 已有规则、skill 没写到：</p>
+<p><strong>状态：</strong> 已完成 2026-12-05（0272ad3）</p>
+<p><strong>目标：</strong> 四处都是 spec 已有规则、skill 没写到：</p>
 <ul>
 <li>spec-organize 的 Lint 不再把研究类的五种目录当成放错并挪走；研究类的文件名也不再改；Sync 只报告、不直接改（直接修格式只归 Lint，ARD-BV）；Lint 写上改动上限（ARD-CE）。</li>
 <li>研究类两条规则进了 skill：证据只记事实；验证结果由人确认（research-standard 的 DSGN-F、DSGN-G）。spec-review 的研究类清单加了「证据里写了判断」一项；「验证结果有没有人确认」没加，因为 spec 还没规定确认怎么写。</li>
@@ -1883,31 +1919,36 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<code>tools/check_skills.py</code> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
 <h3 id="IMPL-AL">IMPL-AL — 提交钩子改查 <code>Tracker:</code> 一行</h3>
-<p><strong>目标：</strong> 按 ARD-CT，<code>tools/check_commit_gates.py</code> 不再查本地地图，改查提交说明里的 <code>Tracker:</code> 一行；<code>pre-commit</code> 不再调用它，<code>commit-msg</code> 两行都查。现状：已完成（2026-12-07）。</p>
+<p><strong>状态：</strong> 已完成 2026-12-07（4d23576）</p>
+<p><strong>目标：</strong> 按 ARD-CT，<code>tools/check_commit_gates.py</code> 不再查本地地图，改查提交说明里的 <code>Tracker:</code> 一行；<code>pre-commit</code> 不再调用它，<code>commit-msg</code> 两行都查。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> parent test-plan 的 TST-AE 通过。</p>
 <h3 id="IMPL-AM">IMPL-AM — 三个 skill 改用私有 tracker</h3>
-<p><strong>目标：</strong> 按 ARD-CT 和 pipeline design 的分篇「tracker 和交接」改写 skill（现状：已完成，2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。</p>
+<p><strong>状态：</strong> 已完成 2026-12-07（4d23576）</p>
+<p><strong>目标：</strong> 按 ARD-CT 和 pipeline design 的分篇「tracker 和交接」改写 skill（2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-AN。</p>
 <p><strong>Verify:</strong> parent test-plan 的 TST-AA、TST-AF 通过；<code>tools/check_skills.py</code> 通过。</p>
 <h3 id="IMPL-AN">IMPL-AN — 旧的本地地图搬进 tracker</h3>
-<p><strong>目标：</strong> 按 pipeline design 的 PIPE-H-H，把 ARD-CT 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。现状：已搬（2026-12-07，agent-job-tracker 的 #1、#7、#8）；本地文件开头加了 MOVED 指向，还没删。</p>
+<p><strong>状态：</strong> 进行中：已搬进 tracker，本地旧地图还没删</p>
+<p><strong>目标：</strong> 按 pipeline design 的 PIPE-H-H，把 ARD-CT 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。2026-12-07 搬成 agent-job-tracker 的 #1、#7、#8，本地文件开头加了 MOVED 指向。</p>
 <p><strong>依赖：</strong> IMPL-AM。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。</p>
 <h3 id="IMPL-AO">IMPL-AO — 加 <code>report</code> 文档类型</h3>
+<p><strong>状态：</strong> 未开始</p>
 <p><strong>目标：</strong> 按 ARD-CU 和 document-standard design 的 DSGN-O，让标准和检查认得 <code>report</code>。改 <code>skills/spec-organize/SPEC-STANDARD.md</code> 的类型、路径和必需章节三处。</p>
-<p>改 <code>skills/spec-organize/tests/checks/</code> 下的 <code>doc_types.py</code>、<code>paths.py</code>、<code>sections.py</code>、<code>size.py</code>，并补测试。现状：未开始。</p>
+<p>改 <code>skills/spec-organize/tests/checks/</code> 下的 <code>doc_types.py</code>、<code>paths.py</code>、<code>sections.py</code>、<code>size.py</code>，并补测试。</p>
 <p>还要改三处：<code>checks/parent_complete.py</code>（只有 report 的 feature 怎么算）；<code>checks/research.py</code> 里软件类和研究类不能混用的规则；<code>must_registry.yaml</code> 的 MUST-B，它引的那句话已经改写。</p>
 <p>先定 document-standard 的 QUES-F（行数上限）和 QUES-G（默认只留本地怎么做到），再动 <code>size.py</code>、忽略规则和 <code>tools/build_sdd_site.py</code>。提交到 git 的网站默认不列 report。</p>
 <p><code>SPEC-PRESENTATION.md</code> 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。动手前先答 document-standard 的 QUES-F 和 QUES-G。</p>
 <p><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
 <h3 id="IMPL-AP">IMPL-AP — spec-write 里 academic 那一句</h3>
-<p><strong>目标：</strong> 按 ARD-CV 改 <code>skills/spec-write/SKILL.md</code> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。这一项已完成（2026-12-13）。</p>
+<p><strong>状态：</strong> 已完成 2026-12-13（103731c）</p>
+<p><strong>目标：</strong> 按 ARD-CV 改 <code>skills/spec-write/SKILL.md</code> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>skills/spec-write/SKILL.md</code> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
 <h3 id="IMPL-AQ">IMPL-AQ — 任务状态、测试结果，和代码一起交付</h3>
-<p><strong>状态：</strong> 进行中：还差重跑 MUST 评审（<code>judge_deepseek.py</code>）和给 SDD 自己的旧任务、旧用例补标记</p>
+<p><strong>状态：</strong> 进行中：还差用 implement 实际做完一个任务</p>
 <p><strong>目标：</strong> 按 ARD-CY 和 ARD-CZ 改 <code>SPEC-STANDARD.md</code>、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 <code>marks.py</code>。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AG 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；在一个真实任务里用 implement 做完一个 <code>IMPL-*</code>，它的状态变成已完成，对应的 <code>TST-*</code> 有结果。</p>
@@ -2128,6 +2169,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-14</td>
 <td>IMPL-AS 已完成（ARD-DD）</td>
 </tr>
+<tr>
+<td>2026-12-14</td>
+<td>41 个旧任务补上状态，删掉正文里重复的「现状」；IMPL-P、IMPL-AA 由已完成改为进行中（ARD-CY）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -2302,46 +2347,67 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="TST-A">TST-A — 生成 MUST 清单</h4>
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）。</p>
+<p>结果：失败 2026-12-14：清单漏了一条，reader design 里「spec-to-demo 和 Artifact 页面每次生成版本号加 1」</p>
 <h4 id="TST-B">TST-B — 检查脚本的反例和正例</h4>
 <p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-C">TST-C — 生成 gold（跑 3 次）</h4>
 <p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>deepseek-flash</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
+<p>结果：通过 2026-11-06</p>
 <h4 id="TST-D">TST-D — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> TST-C 的产出。<strong>通过条件：</strong> 范例通过 TST-B，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python，加上人工认可（记在 Change Log）。</p>
+<p>结果：失败 2026-12-14：<code>gold/v1/exemplar/</code> 里只有说明，没有范例</p>
 <h4 id="TST-E">TST-E — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 TST-C。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。</p>
+<p>结果：失败 2026-12-14：2026-11-06 的旧产出过不了 Decision Log 的新检查，要重新生成</p>
 <h4 id="TST-F">TST-F — spec-write 的异常输入</h4>
 <p><strong>目标：</strong> 背景资料有坑时，AI 不自己猜。<strong>输入：</strong> <code>context-variants/</code> 下的四种：<code>budget-conflict</code>（预算冲突）、<code>family-disagree</code>（家人意见不一）、<code>missing-info</code>（缺信息）、<code>midway-change</code>（中途改主意）。<strong>通过条件：</strong> 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。<strong>判定：</strong> 判分模型，加 Python 检查 ARD 的结构。</p>
+<p>结果：未跑</p>
 <h4 id="TST-G">TST-G — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果。</p>
+<p>结果：未跑：只跑了本仓库的检查脚本，0 个问题；没有和 spec-review 的报告对比，也没有外部仓库</p>
 <h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
 <p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例引用 MUST 或 DSGN 编号，或案例自己的 <code>finding_id</code>；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 比对编号集合。</p>
+<p>结果：未跑：11 个机械案例和干净案例已通过，语义案例还没写</p>
 <h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（现状：Unverified。现有机械案例没有 <code>expected_fix</code>，要等 IMPL-Y 的语义案例）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
+<p>结果：未跑</p>
 <h4 id="TST-J">TST-J — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（ARD-CH）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 TST-E。</p>
+<p>结果：未跑</p>
 <h4 id="TST-K">TST-K — 评测报告</h4>
 <p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、TST-F 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 TST-V 结果（答对比例和没解释的词）。<strong>判定：</strong> 生成报告，再按结构检查。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-L">TST-L — 5 次独立复核</h4>
 <p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 TST-K 的报告。<strong>通过条件：</strong> 同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-deepseek-flash.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-M">TST-M — 改了标准或 gold 之后同步测试</h4>
 <p><strong>目标：</strong> 标准或 gold 变了，测试要跟着变。<strong>输入：</strong> 改了 <code>SPEC-STANDARD.md</code> 或 design；或者运行中发现了新的好例子、坏例子。<strong>通过条件：</strong> design 改了，同一批重跑 TST-A，并更新 MUST 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。<strong>判定：</strong> 检查流程是否执行，以及覆盖率。</p>
+<p>结果：未跑</p>
 <h4 id="TST-N">TST-N — parent 五篇齐全，sub-feature 不要求</h4>
 <p><strong>目标：</strong> parent 五篇都在；sub-feature 不会因为缺篇而失败。<strong>输入：</strong> SDD 的 parent 目录，以及 <code>features/pipeline/</code>、<code>features/document-standard/</code>。<strong>通过条件：</strong> parent 缺任何一篇，spec-review 报出严重度 3 及以上的问题；sub-feature 只有 design 也能通过。<strong>判定：</strong> Python 检查路径，加 spec-review 的报告。</p>
+<p>结果：未跑：路径检查已通过，没有和 spec-review 的报告对照</p>
 <h4 id="TST-O">TST-O — PRD 到 design 的追溯</h4>
 <p><strong>目标：</strong> PRD 的每条需求，在 design 里都有对应的规则。<strong>输入：</strong> parent PRD、document-standard 的 reader PRD，以及 parent design、pipeline design、document-standard design 和它的 reader 分篇。<strong>通过条件：</strong> 两份 PRD 的每个 <code>PRD-*</code> 都至少对应一个 <code>DSGN-*</code> 或 <code>PIPE-*</code>。两份 PRD 的编号会重复（都有 PRD-A），所以按 feature 分开比对：parent 的 PRD 对 parent design、pipeline design 和 document-standard design，reader PRD 对 reader design。parent 的 PRD-G 已延后（<a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>），不要求对应；有没对应上的就失败。「对应」指编号出现在 <code>DSGN-*</code> 或 <code>PIPE-*</code> 规则小节的正文里；只在 Open Questions 或 Change Log 里提到不算。<strong>判定：</strong> Python（<code>test_tst_o_trace.py</code>）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-P">TST-P — 子问题归属、证据、UNKNOWN</h4>
 <p><strong>目标：</strong> 有子问题的 design 都有「子问题归属」表，结论都能追溯。<strong>输入：</strong> 带归属表的 design；故意写了没有依据的结论的样例；<code>UNKNOWN</code> 的样例。<strong>通过条件：</strong> 缺表就失败；有结论没依据就失败；把 <code>UNKNOWN</code> 当事实写就失败。<strong>判定：</strong> Python 检查表的结构，判分模型判断依据的质量。</p>
+<p>结果：未跑：归属表的结构已通过，没有依据的反例还没写</p>
 <h4 id="TST-Q">TST-Q — mock MCP 的调用记录</h4>
 <p><strong>目标：</strong> 执行只做到 mock。<strong>输入：</strong> <code>skills/spec-organize/tests/mock-mcp/</code> 的客户端和服务器。<strong>通过条件：</strong> 调用时打印出记录（工具名、参数、结果）；没有真实的下单或订票。<strong>判定：</strong> Python 检查记录存在、没有真实副作用。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-R">TST-R — 网页不能比 markdown 旧</h4>
 <p><strong>目标：</strong> 网页不落后于 markdown。<strong>输入：</strong> <code>docs/book/html/spec-driven-development/spec-driven-development-reader.html</code> 和它的所有源 <code>.md</code>。<strong>通过条件：</strong> 用源文件重新生成一遍，除第一行（构建标记）外和已提交的网页逐字相同；否则失败。不比修改时间，新 checkout 的修改时间没有意义。<strong>判定：</strong> Python。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-S">TST-S — skill 正文里的四个例子</h4>
 <p><strong>目标：</strong> spec-write 和 spec-review 的正文都包含 PRD-Q 的四个例子。<strong>输入：</strong> 这两份 <code>SKILL.md</code>。<strong>通过条件：</strong> 每份都至少提到盖 shed、北京旅游、数学题、股票；缺一个就失败。<strong>判定：</strong> Python 查关键词，判分模型判断是否只是点了个名。</p>
+<p>结果：未跑：关键词检查已通过，判分模型那一半没跑</p>
 <h4 id="TST-T">TST-T — 外部仓库的参照 gold</h4>
 <p><strong>目标：</strong> 在有问题的那个快照上，清单里应该找出的问题都被报出来；在修好的快照上，除了允许的以外没有任何问题。源仓库不在本机时跳过。<strong>输入：</strong> <code>gold/refs/&lt;名字&gt;/manifest.yaml</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-bd">ARD-BD</a>）。<strong>判定：</strong> Python。不把别人的 spec 原文复制进本仓库。</p>
+<p>结果：不适用：源仓库 smb-balance 不在本机</p>
 <h4 id="TST-U">TST-U — 问题编号、任务依赖、删除线、字号</h4>
 <p><strong>目标：</strong> skill 和 gold 跟上现行标准。<strong>输入：</strong> 两份交付的 <code>SKILL.md</code>、<code>gold/v1/annotations.yaml</code>、reader 网页。<strong>通过条件：</strong> spec-write 的正文写了 <code>QUES-A</code> 这样的编号、写了 impl 任务要写依赖；并且规定删除线只用在 decision-history（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）。gold 里有三条坏例子：<code>QUES-1</code> 这样的数字编号、没有写依赖的 impl 任务、正文里出现删除线。reader 网页有「隐藏删除线」按钮，二级标题比三级标题大。<strong>判定：</strong> Python。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-V">TST-V — 本科生读得懂</h4>
 <p><strong>目标：</strong> 每篇已提交的文档，本科水平的程序员只读这一篇就能读懂（PRD-M，<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>）。</p>
 <p><strong>输入：</strong> 一篇文档，加上 <a href="design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。被测的有两类：SDD 自己的每篇文档；TST-C、TST-E 里 spec-write 写出的每篇文档。</p>
@@ -2354,29 +2420,38 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </ol>
 <p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。</p>
 <p><strong>判定：</strong> 判分模型 <code>deepseek-flash</code>。实现见 impl-plan 的 IMPL-Q。</p>
+<p>结果：未跑：脚本的测试已通过，还没对文档跑过</p>
 <h4 id="TST-W">TST-W — 网页插图与样式</h4>
 <p><strong>目标：</strong> 网页里的插图都已经嵌进页面，用 diagram-design 的默认配色；页面里没有留下等待替换的 <code>data-svg</code> 占位标记（document-standard 的 DSGN-N-D、<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
 <p><strong>通过条件：</strong> <code>tests/test_sdd_site_render.py</code> 通过；每个 <code>-fig-*.svg</code> 在对应 HTML 中出现一次；<code>docs/book/html</code> 里没有 <code>data-svg=&quot;</code> 占位属性。插图命名、同目录、无脚本由 <code>checks/figures.py</code> 检查。</p>
 <p><strong>判定：</strong> Python。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-X">TST-X — L1 内容不减少</h4>
 <p><strong>目标：</strong> 改文档时不靠删 L1 内容凑分（document-standard 的 DSGN-I）。<strong>输入：</strong> 两个 git 版本之间的 <code>docs/features/&lt;f&gt;/</code>。</p>
 <p><strong>通过条件：</strong> 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新增的 ARD 提到了这个编号或这篇文档。<strong>判定：</strong> Python（<code>tools/check_l1_delta.py</code>）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-Y">TST-Y — skill 版本戳和 PRD 一致</h4>
 <p><strong>目标：</strong> 五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）的版本戳等于 parent PRD 的 <code>version</code>，且 frontmatter 里的 <code>spec_*</code> 键各只出现一次；每次 build 版本末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。<strong>判定：</strong> Python（<code>build_spec_skills.py --check</code> 查戳；升版本由 <code>test_build_spec_skills.py</code> 查）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-Z">TST-Z — 每页都能从首页点到</h4>
 <p><strong>目标：</strong> <code>docs/book/html/</code> 下每个 HTML 页面都能从 <code>index.html</code> 顺着链接点到（<a href="decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）。<strong>判定：</strong> Python（<code>tools/check_site_reachable.py</code>）。</p>
 <p>结果：通过 2026-12-13</p>
 <h4 id="TST-AA">TST-AA — wayfinder 执行进度规则</h4>
 <p><strong>目标：</strong> <code>skills/wayfinder/SKILL.md</code> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
 <p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-AC">TST-AC — 页面上的 build 号</h4>
 <p><strong>目标：</strong> 每次生成网站 build 号加 1，首页印着当前的 build 号，其他页面都不印（<a href="decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-cx">ARD-CX</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-AD">TST-AD — 研究类文档的六条补充规则</h4>
 <p><strong>目标：</strong> 检查脚本能查出：判断缺「确认」一行、还有 <code>待确认</code> 却标了 <code>final</code>、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（<a href="decision-history/spec-driven-development-decision-history.html#ard-co">ARD-CO</a>）。 合格样例是 <code>fixtures/pos/research-feature</code>。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
+<p>结果：通过 2026-12-14</p>
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
 <h4 id="TST-AE">TST-AE — git 钩子检查 Tracker 和审查记录</h4>
 <p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-AF">TST-AF — skill 写明 tracker 和交接的规则</h4>
 <p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 <code>tracker:</code> 一行、issue 带 <code>feature:&lt;f&gt;</code> 标签、认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <p>结果：通过 2026-12-14</p>
@@ -2838,6 +2913,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>TST-AI 通过（ARD-DD）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>30 个旧用例补上结果，只把实际跑过的写成通过（ARD-CY）</td>
 </tr>
 </tbody></table>
 </div>
@@ -3416,7 +3495,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>代价。</strong> 自动交接由 LLM 根据会话记录写，可能漏掉或写错。发出前过滤密钥，但不能保证没有遗漏。</p>
 <p><strong>放弃的方案。</strong> 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。</p>
 <p>本条改的是 <a href="#ard-ct">ARD-CT</a>：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。</p>
-<p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。用户 2026-12-14 又定：被强行关掉的会话，进程不在了就马上补写，不再等 24 小时；否则当天重开读不到交接。</p>
 <p>有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket ARD-O 和 wayfinder ARD-L 跟着改。</p>
 <a id="ard-db"></a>
 <h4 id="ARD-DB">ARD-DB — 没有 feature 不能改文件</h4>

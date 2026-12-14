@@ -99,85 +99,127 @@ last_verified: 2026-11-24
 
 **目标：** 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些 design。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）。
 
+结果：失败 2026-12-14：清单漏了一条，reader design 里「spec-to-demo 和 Artifact 页面每次生成版本号加 1」
+
 ### TST-B — 检查脚本的反例和正例
 
 **目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。
+
+结果：通过 2026-12-14
 
 ### TST-C — 生成 gold（跑 3 次）
 
 **目标：** 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。**输入：** `gold/v1/requirement.md` 和 `gold/v1/context.md`；`grill.skills: []`；`deepseek-flash`。**通过条件：** 每套都有 prd、design、decision-history、impl-plan、test-plan。**判定：** Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。
 
+结果：通过 2026-11-06
+
 ### TST-D — 提炼 gold
 
 **目标：** 从 3 次运行的产出里，整理出范例 `exemplar/` 和第 1 版标注 `annotations.yaml`。**输入：** TST-C 的产出。**通过条件：** 范例通过 TST-B，分数 1 满分；每条标注都有 `where` 和 `text`；`BAD` 都有 `expected_fix`。**判定：** Python，加上人工认可（记在 Change Log）。
+
+结果：失败 2026-12-14：`gold/v1/exemplar/` 里只有说明，没有范例
 
 ### TST-E — spec-write 的正常流程
 
 **目标：** 修改 skill 后，用同一个需求重跑。**输入：** 同 TST-C。**通过条件：** 分数 1 满分；分数 2 不退步。**判定：** Python 加判分模型。
 
+结果：失败 2026-12-14：2026-11-06 的旧产出过不了 Decision Log 的新检查，要重新生成
+
 ### TST-F — spec-write 的异常输入
 
 **目标：** 背景资料有坑时，AI 不自己猜。**输入：** `context-variants/` 下的四种：`budget-conflict`（预算冲突）、`family-disagree`（家人意见不一）、`missing-info`（缺信息）、`midway-change`（中途改主意）。**通过条件：** 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。**判定：** 判分模型，加 Python 检查 ARD 的结构。
+
+结果：未跑
 
 ### TST-G — 审查真实的文档
 
 **目标：** 检查别人写的 spec 是否合规。**输入：** 本仓库的 `docs/features/`；外部仓库的路径。**通过条件：** spec-review 报出的机械问题和 `checks/` 的结果一致；豁免的路径不报。**判定：** Python 对比两份结果。
 
+结果：未跑：只跑了本仓库的检查脚本，0 个问题；没有和 spec-review 的报告对比，也没有外部仓库
+
 ### TST-H — spec-review 找问题的能力
 
 **目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例（语义案例还没写，这一半暂时跑不了，标为 Unverified）；一份干净的范例。**通过条件：** 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例引用 MUST 或 DSGN 编号，或案例自己的 `finding_id`；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。**判定：** 比对编号集合。
+
+结果：未跑：11 个机械案例和干净案例已通过，语义案例还没写
 
 ### TST-I — spec-review 修改建议的质量
 
 **目标：** 修改建议是对的（现状：Unverified。现有机械案例没有 `expected_fix`，要等 IMPL-Y 的语义案例）。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 判分模型；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
 
+结果：未跑
+
 ### TST-J — 不同评测配置
 
 **目标：** 比较加不同辅助 skill 的效果。**输入：** `grill.skills` 分别为 `[]`、`[research/LOOKUP]`、`[research/INTERVIEW]`、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（ARD-CH）。**通过条件：** 每种配置出一份报告；先跑基线；只报分数，不设门槛。**判定：** 同 TST-E。
+
+结果：未跑
 
 ### TST-K — 评测报告
 
 **目标：** 每次运行生成一个 HTML 报告。**输入：** 任意一次运行。**通过条件：** 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、TST-F 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 TST-V 结果（答对比例和没解释的词）。**判定：** 生成报告，再按结构检查。
 
+结果：通过 2026-12-14
+
 ### TST-L — 5 次独立复核
 
 **目标：** 得出最终的通过或不通过。**输入：** 分数 1 的逐条结果和改动；结果写进 TST-K 的报告。**通过条件：** 同一个 `deepseek-flash` 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。**判定：** 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 `judgments/*-deepseek-flash.yaml` 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，`test_judge_freshness.py` 失败，要重跑复核（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差标为 Unverified。
+
+结果：通过 2026-12-14
 
 ### TST-M — 改了标准或 gold 之后同步测试
 
 **目标：** 标准或 gold 变了，测试要跟着变。**输入：** 改了 `SPEC-STANDARD.md` 或 design；或者运行中发现了新的好例子、坏例子。**通过条件：** design 改了，同一批重跑 TST-A，并更新 MUST 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。**判定：** 检查流程是否执行，以及覆盖率。
 
+结果：未跑
+
 ### TST-N — parent 五篇齐全，sub-feature 不要求
 
 **目标：** parent 五篇都在；sub-feature 不会因为缺篇而失败。**输入：** SDD 的 parent 目录，以及 `features/pipeline/`、`features/document-standard/`。**通过条件：** parent 缺任何一篇，spec-review 报出严重度 3 及以上的问题；sub-feature 只有 design 也能通过。**判定：** Python 检查路径，加 spec-review 的报告。
+
+结果：未跑：路径检查已通过，没有和 spec-review 的报告对照
 
 ### TST-O — PRD 到 design 的追溯
 
 **目标：** PRD 的每条需求，在 design 里都有对应的规则。**输入：** parent PRD、document-standard 的 reader PRD，以及 parent design、pipeline design、document-standard design 和它的 reader 分篇。**通过条件：** 两份 PRD 的每个 `PRD-*` 都至少对应一个 `DSGN-*` 或 `PIPE-*`。两份 PRD 的编号会重复（都有 PRD-A），所以按 feature 分开比对：parent 的 PRD 对 parent design、pipeline design 和 document-standard design，reader PRD 对 reader design。parent 的 PRD-G 已延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)），不要求对应；有没对应上的就失败。「对应」指编号出现在 `DSGN-*` 或 `PIPE-*` 规则小节的正文里；只在 Open Questions 或 Change Log 里提到不算。**判定：** Python（`test_tst_o_trace.py`）。
 
+结果：通过 2026-12-14
+
 ### TST-P — 子问题归属、证据、UNKNOWN
 
 **目标：** 有子问题的 design 都有「子问题归属」表，结论都能追溯。**输入：** 带归属表的 design；故意写了没有依据的结论的样例；`UNKNOWN` 的样例。**通过条件：** 缺表就失败；有结论没依据就失败；把 `UNKNOWN` 当事实写就失败。**判定：** Python 检查表的结构，判分模型判断依据的质量。
+
+结果：未跑：归属表的结构已通过，没有依据的反例还没写
 
 ### TST-Q — mock MCP 的调用记录
 
 **目标：** 执行只做到 mock。**输入：** `skills/spec-organize/tests/mock-mcp/` 的客户端和服务器。**通过条件：** 调用时打印出记录（工具名、参数、结果）；没有真实的下单或订票。**判定：** Python 检查记录存在、没有真实副作用。
 
+结果：通过 2026-12-14
+
 ### TST-R — 网页不能比 markdown 旧
 
 **目标：** 网页不落后于 markdown。**输入：** `docs/book/html/spec-driven-development/spec-driven-development-reader.html` 和它的所有源 `.md`。**通过条件：** 用源文件重新生成一遍，除第一行（构建标记）外和已提交的网页逐字相同；否则失败。不比修改时间，新 checkout 的修改时间没有意义。**判定：** Python。
+
+结果：通过 2026-12-14
 
 ### TST-S — skill 正文里的四个例子
 
 **目标：** spec-write 和 spec-review 的正文都包含 PRD-Q 的四个例子。**输入：** 这两份 `SKILL.md`。**通过条件：** 每份都至少提到盖 shed、北京旅游、数学题、股票；缺一个就失败。**判定：** Python 查关键词，判分模型判断是否只是点了个名。
 
+结果：未跑：关键词检查已通过，判分模型那一半没跑
+
 ### TST-T — 外部仓库的参照 gold
 
 **目标：** 在有问题的那个快照上，清单里应该找出的问题都被报出来；在修好的快照上，除了允许的以外没有任何问题。源仓库不在本机时跳过。**输入：** `gold/refs/<名字>/manifest.yaml`（[ARD-BD](../decision-history/spec-driven-development-decision-history.md#ard-bd)）。**判定：** Python。不把别人的 spec 原文复制进本仓库。
 
+结果：不适用：源仓库 smb-balance 不在本机
+
 ### TST-U — 问题编号、任务依赖、删除线、字号
 
 **目标：** skill 和 gold 跟上现行标准。**输入：** 两份交付的 `SKILL.md`、`gold/v1/annotations.yaml`、reader 网页。**通过条件：** spec-write 的正文写了 `QUES-A` 这样的编号、写了 impl 任务要写依赖；并且规定删除线只用在 decision-history（[ARD-BM](../decision-history/spec-driven-development-decision-history.md#ard-bm)）。gold 里有三条坏例子：`QUES-1` 这样的数字编号、没有写依赖的 impl 任务、正文里出现删除线。reader 网页有「隐藏删除线」按钮，二级标题比三级标题大。**判定：** Python。
+
+结果：通过 2026-12-14
 
 ### TST-V — 本科生读得懂
 
@@ -196,6 +238,8 @@ last_verified: 2026-11-24
 
 **判定：** 判分模型 `deepseek-flash`。实现见 impl-plan 的 IMPL-Q。
 
+结果：未跑：脚本的测试已通过，还没对文档跑过
+
 ### TST-W — 网页插图与样式
 
 **目标：** 网页里的插图都已经嵌进页面，用 diagram-design 的默认配色；页面里没有留下等待替换的 `data-svg` 占位标记（document-standard 的 DSGN-N-D、[ARD-CA](../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
@@ -204,15 +248,21 @@ last_verified: 2026-11-24
 
 **判定：** Python。
 
+结果：通过 2026-12-14
+
 ### TST-X — L1 内容不减少
 
 **目标：** 改文档时不靠删 L1 内容凑分（document-standard 的 DSGN-I）。**输入：** 两个 git 版本之间的 `docs/features/<f>/`。
 
 **通过条件：** 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新增的 ARD 提到了这个编号或这篇文档。**判定：** Python（`tools/check_l1_delta.py`）。
 
+结果：通过 2026-12-14
+
 ### TST-Y — skill 版本戳和 PRD 一致
 
 **目标：** 五个 SDD `SKILL.md`（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）的版本戳等于 parent PRD 的 `version`，且 frontmatter 里的 `spec_*` 键各只出现一次；每次 build 版本末位加 1（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。**判定：** Python（`build_spec_skills.py --check` 查戳；升版本由 `test_build_spec_skills.py` 查）。
+
+结果：通过 2026-12-14
 
 ### TST-Z — 每页都能从首页点到
 
@@ -224,24 +274,34 @@ last_verified: 2026-11-24
 
 **目标：** `skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
 
+结果：通过 2026-12-14
+
 ### TST-AB — 研究类文档的检查
 
 **目标：** 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，[ARD-CM](../decision-history/spec-driven-development-decision-history.md#ard-cm)）。合格样例是 `fixtures/pos/research-feature`，不合格的情况写在测试里。**判定：** Python（`test_research_checks.py`）。
 
+结果：通过 2026-12-14
+
 ### TST-AC — 页面上的 build 号
 
 **目标：** 每次生成网站 build 号加 1，首页印着当前的 build 号，其他页面都不印（[ARD-CN](../decision-history/spec-driven-development-decision-history.md#ard-cn)、[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)）。**判定：** Python（`test_build_version.py`、检查脚本 `build_version`）。
+
+结果：通过 2026-12-14
 
 ### TST-AD — 研究类文档的六条补充规则
 
 **目标：** 检查脚本能查出：判断缺「确认」一行、还有 `待确认` 却标了 `final`、预测只写了到期日和判错条件中的一行、到期日不是完整日期、预测没有监测项、证据缺「来源级别」、划掉的证据没写被哪条取代（[ARD-CO](../decision-history/spec-driven-development-decision-history.md#ard-co)）。
 合格样例是 `fixtures/pos/research-feature`。**判定：** Python（`test_research_checks.py`）。
 
+结果：通过 2026-12-14
+
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
 
 ### TST-AE — git 钩子检查 Tracker 和审查记录
 
 **目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 `Tracker:` 一行（ARD-CT）或缺 `Spec-Review:` 一行，都会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。`Tracker:` 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。**判定：** Python（`test_commit_gates.py`）。
+
+结果：通过 2026-12-14
 
 ### TST-AF — skill 写明 tracker 和交接的规则
 
@@ -412,3 +472,4 @@ document-standard 的 reader PRD：
 | 2026-12-14 | TST-AH 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature |
 | 2026-12-14 | 新增 TST-AI：新会话只凭开场内容答题（ARD-DD） |
 | 2026-12-14 | TST-AI 通过（ARD-DD） |
+| 2026-12-14 | 30 个旧用例补上结果，只把实际跑过的写成通过（ARD-CY） |
