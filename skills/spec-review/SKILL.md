@@ -22,12 +22,12 @@ metadata:
     - check work
     - accept work
     - challenge this
-  spec_bundle_version: "1.0.42"
+  spec_bundle_version: "1.0.44"
   spec_built_at: "2026-12-14"
-  spec_git_sha: "1b77ace"
+  spec_git_sha: "88f4e98"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.42` · built 2026-12-14 · git `1b77ace`
+> **SDD spec bundle** `1.0.44` · built 2026-12-14 · git `88f4e98`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review

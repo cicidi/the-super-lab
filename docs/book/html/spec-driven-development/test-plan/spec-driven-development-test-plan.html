@@ -287,7 +287,8 @@
 <p><strong>目标：</strong> 新开的会话不用工具、不问用户，就能说清这个 feature 的进度、问题、决定、人、项目路径、依赖、该读的文件和运行方法（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DD">ARD-DD</a>）。</p>
 <p><strong>判定：</strong> 手工。在至少三个 feature 的检出里各开一个新会话，问同样的十题，答案逐条和仓库、feature 记录、tracker 对照。再让其中一个会话说出下一步并动手的第一条命令。</p>
 <p>有交接的 feature 每题都要答对；没有交接的，「上次做到哪里」答「没有交接」也算对。walter-worker 的自动测试查每一项信息的来源和长度上限。</p>
-<p>结果：未跑</p>
+<p>结果：通过 2026-12-14</p>
+<p>五个 feature 各开一个新会话，进度、决定、人和路径都答对；交接没写的几条命令和路径答「不知道」。五个会话都说对下一步并读了第一份材料，其中一个检出另开会话跑了只读命令。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
@@ -728,6 +729,10 @@
 <tr>
 <td>2026-12-14</td>
 <td>新增 <a class="id-ref" href="#TST-AI">TST-AI</a>：新会话只凭开场内容答题（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DD">ARD-DD</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#TST-AI">TST-AI</a> 通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DD">ARD-DD</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
