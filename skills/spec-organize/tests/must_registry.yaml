@@ -197,7 +197,7 @@ items:
     check: ''
   - id: MUST-BE
     source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:62
-    text: '- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。'
+    text: '- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。只改任务状态和测试结果的提交不用问，也不用这一行（[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)）。'
     method: llm
     check: ''
   - id: MUST-AJ

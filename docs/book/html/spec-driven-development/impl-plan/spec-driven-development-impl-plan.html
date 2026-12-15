@@ -236,7 +236,7 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-M">IMPL-M</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>must_registry_coverage.py</code> 不再列出没对应的检查脚本：每个要么对上 <span class="lvl lvl--must">MUST</span> 条目，要么在 <code>HELPER</code> 表里。</p>
 <h3 id="IMPL-AA"><a id="impl-aa"></a><a class="id-ref" href="#IMPL-AA">IMPL-AA</a> — 生成并整理 gold v1</h3>
-<p><strong>状态：</strong> 进行中：范例已放进 <code>gold/v1/exemplar/</code>，还差人工认可（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>）</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（PR #27）</p>
 <p><strong>目标：</strong> 按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a> 用 iPhone 案例跑 3 次，再按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a> 整理出范例和 <code>gold/v1/annotations.yaml</code>。spec-write 之后的改动由 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a> 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a> 通过。</p>
@@ -268,7 +268,7 @@
 <p class="impl-verify"><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站。</p>
 <h3 id="IMPL-AG"><a id="impl-ag"></a><a class="id-ref" href="#IMPL-AG">IMPL-AG</a> — 提交前的两条规则由 git 钩子检查</h3>
 <p><strong>状态：</strong> 已完成 2026-12-05（e2b8a83）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。查地图一项已由 <a class="id-ref" href="#IMPL-AL">IMPL-AL</a> 改为查 <code>Tracker:</code> 一行。</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。查地图一项已由 <a class="id-ref" href="#IMPL-AL">IMPL-AL</a> 改为查 <code>Tracker:</code> 一行。2026-12-14 起，只改进度标记的提交不要 <code>Spec-Review:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a> 通过。</p>
 <h3 id="IMPL-AH"><a id="impl-ah"></a><a class="id-ref" href="#IMPL-AH">IMPL-AH</a> — skill 补两个缺口，删掉重复的文字</h3>
@@ -567,7 +567,15 @@
 </tr>
 <tr>
 <td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-AG">IMPL-AG</a>：只改进度标记的提交不要审查一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
 <td><a class="id-ref" href="#IMPL-AA">IMPL-AA</a>：范例放进 <code>gold/v1/exemplar/</code>，等人工认可</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-AA">IMPL-AA</a> 完成：范例经 Walter Chen 认可（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: 30a2fa88316b719b
+corpus_sha: 3a5058bacc5be2b6
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent PRD, designs, plans, tests and decision history use letter-prefix
-    IDs (PRD-A..Q, ARD-A..DD, IMPL-A..AS, TST-A..AJ); no bare numeric IDs.
-  confidence: 0.97
+  evidence: decision-history ARD-A…ARD-DE, prd PRD-A…PRD-Q, test-plan TST-A…TST-AJ,
+    impl-plan IMPL-A…IMPL-AS; design DSGN-A…E; no bare numeric id defined.
+  confidence: 0.93
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'test-plan TST-O result: 通过 2026-12-14; parent design DSGN-A cites PRD-C,
-    DSGN-D cites PRD-B/P, pipeline design cites PRD-A/J; PRD-G deferred.'
-  confidence: 0.94
+  evidence: test-plan TST-O result 「通过 2026-12-14」; each parent PRD-A…PRD-Q is cited
+    in a DSGN/PIPE clause (e.g. PRD-C in design DSGN-A); PRD-G deferred.
+  confidence: 0.9
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent has prd/spec-driven-development-prd.md, design/spec-driven-development-design.md,
-    decision-history/, impl-plan/, test-plan/ committed entries.
-  confidence: 0.99
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/, test-plan/, each with committed .md entries.
+  confidence: 0.98
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: All listed feature .md files end with a level-2 Change Log, e.g. spec-driven-development-design.md
-    and spec-driven-development-test-plan.md.
-  confidence: 0.96
+  evidence: All scoped committed .md files end with a '## Change Log' heading; e.g.
+    prd, design, impl-plan, test-plan, decision-history and all sub-feature docs.
+  confidence: 0.92
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has section 子问题归属 with table rows using
-    owners AI 查/人决定/AI 查完人决定 and ARD evidence.
-  confidence: 0.99
+  evidence: design/spec-driven-development-design.md section 「子问题归属」 has rows with
+    owner 人决定/AI 查完人决定 and evidence ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.
+  confidence: 0.97
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    盖 shed, 北京旅游, 数学题, 股票 in Example Domains.
-  confidence: 0.99
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md Example Domains
+    both name 盖 shed, 北京旅游, 数学题, 股票; test_skill_examples.py asserts it.
+  confidence: 0.96
 - id: BAD-A
   verdict: pass
   votes:
@@ -77,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links every feature entry file present in the corpus, including
-    parent and sub-feature PRDs, designs, plans and histories; links resolve.
-  confidence: 0.94
+  evidence: docs/INDEX.md links all 20 committed feature .md files (parent, document-standard,
+    research-standard, spec-cleanup) and no dead links exist.
+  confidence: 0.93
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: No committed feature .md exceeds hard caps (prd 800, design/impl 1000,
-    test 800); decision-history is exempt.
-  confidence: 0.9
+  evidence: No committed doc exceeds DSGN-B caps (prd 800, design/impl-plan 1000,
+    test-plan 800); decision-history is exempt per ARD-E; test-plan TST-B passes.
+  confidence: 0.87
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md
-    and says the contract wins on conflict.
-  confidence: 0.99
+  evidence: skills/spec-review/SKILL.md 'Contract authority:' names spec-driven-development-design-skill-contracts.md
+    and says 'the contract wins' on conflict.
+  confidence: 0.97
 - id: BAD-D
   verdict: pass
   votes:
@@ -110,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-decision-history.md Decision Log rows are date-descending:
-    ARD-DD 2026-12-14 at top through older ARD-A.'
-  confidence: 0.99
+  evidence: 'Decision Log dates descend: ARD-DE 2026-12-14, … ARD-DA 2026-12-13, …
+    ARD-A 2026-09-25; spec-cleanup log also newest first.'
+  confidence: 0.95

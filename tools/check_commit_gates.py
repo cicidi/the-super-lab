@@ -12,7 +12,9 @@ commit message:
 
 Adding, changing, renaming and deleting a spec doc all count. A doc whose only
 change is its frontmatter `version:` line does not: tools/build_spec_skills.py
-stamps that line on every build. The gates check that the record exists, not
+stamps that line on every build. A commit that only sets the status of tasks and
+the results of tests (DSGN-E) needs no `Spec-Review:` line (ARD-DE); it still
+needs the `Tracker:` line. The gates check that the record exists, not
 that it is good.
 
 Usage (called by tools/git-hooks/commit-msg):
@@ -60,6 +62,18 @@ def _only_version_stamp(doc: Path) -> bool:
     return old != new and _without_version(old) == _without_version(new)
 
 
+def _only_marks(doc: Path) -> bool:
+    """True when the staged `doc` differs from HEAD only in task status and test results, and the new ones are well formed."""
+    try:
+        old, new = _git("show", f"HEAD:{doc}"), _git("show", f":{doc}")
+    except subprocess.CalledProcessError:
+        return False  # added, deleted or renamed
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/spec-organize/tests"))
+    from checks.marks import without_marks
+
+    return without_marks(_without_version(old)) == without_marks(_without_version(new), well_formed=True)
+
+
 def _without_version(text: str) -> str:
     front = re.match(r"---\n(.*?\n)---(\n|$)", text, re.S)
     if not front:
@@ -96,7 +110,7 @@ def check_tracker(root: Path, message: str) -> list[str]:
 
 
 def check_review(root: Path, message: str) -> list[str]:
-    if not staged_spec_docs():
+    if all(_only_marks(doc) for doc in staged_spec_docs()):
         return []
     found = REVIEW_LINE.search(_message_body(message))
     if not found:
