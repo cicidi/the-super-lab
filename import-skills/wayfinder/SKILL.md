@@ -34,12 +34,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.47"
+  spec_bundle_version: "1.0.48"
   spec_built_at: "2026-12-14"
-  spec_git_sha: "dd71e7f"
+  spec_git_sha: "cda8fd5"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.47` · built 2026-12-14 · git `dd71e7f`
+> **SDD spec bundle** `1.0.48` · built 2026-12-14 · git `cda8fd5`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -270,7 +270,9 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   to committed docs, ask whether to run **spec-review** first. Put the answer in
   the commit message as a `Spec-Review:` line: the review report path, or
   `Spec-Review: skipped by user` when the user says no. Never skip silently, and
-  never write `skipped by user` unless the user said so. Also add a `Tracker:`
+  never write `skipped by user` unless the user said so. A commit that changes
+  nothing but task status and test results needs neither the question nor the
+  line (ARD-DE). Also add a `Tracker:`
   line naming the map issue or ticket, e.g. `Tracker: cicidi/agent-job-tracker#12`
   (ARD-CT). In a repo with the SDD git hooks, a commit that changes spec docs is
   stopped when either line is missing (ARD-CQ, ARD-CT). Bypass with

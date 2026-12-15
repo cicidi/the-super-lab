@@ -300,7 +300,7 @@
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
 <h4 id="TST-AE"><a id="tst-ae"></a><a class="id-ref" href="#TST-AE">TST-AE</a> — git 钩子检查 Tracker 和审查记录</h4>
-<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。<code>Tracker:</code> 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。<code>Tracker:</code> 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-AF"><a id="tst-af"></a><a class="id-ref" href="#TST-AF">TST-AF</a> — skill 写明 tracker 和交接的规则</h4>
 <p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 <code>tracker:</code> 一行、issue 带 <code>feature:&lt;f&gt;</code> 标签、认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
@@ -778,6 +778,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#TST-A">TST-A</a> 通过：清单补上 3 条，pipeline 的两个分篇也扫描；<code>test_tst_a_registry.py</code> 防止再漏</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#TST-AE">TST-AE</a> 加上只改进度标记的情况（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

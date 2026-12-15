@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: must
-corpus_sha: 1264d8688bf7d333
+corpus_sha: 3a5058bacc5be2b6
 items:
 - id: MUST-B
   verdict: pass
@@ -11,10 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-B states committed types, split parts,
-    entry-link and naming; SPEC-STANDARD.md repeats; spec-organize/SKILL.md covers
-    splitting.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-B：六种文档可拆分，入口文件链分篇；prd/design/test-plan/how-to
+    名词，impl-plan/decision-history 序号+阶段。
+  confidence: 0.99
 - id: MUST-D
   verdict: pass
   votes:
@@ -23,9 +22,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-B says entry must link parts and name
-    collisions go to DSGN-K; SPEC-STANDARD.md Path & filename repeats.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-B：有分篇时入口文件必须链到各分篇（ARD-BQ）；撞名见 DSGN-K。
+  confidence: 0.99
 - id: MUST-F
   verdict: pass
   votes:
@@ -34,9 +32,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-C states local-only translation copies
-    and source banner; SPEC-STANDARD.md Chapter 2 repeats; translation checks exist.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-C：<name>.<lang>.md 只放本地、不提交，开头写明以 <name>.md
+    为准。
+  confidence: 0.99
 - id: MUST-BD
   verdict: pass
   votes:
@@ -45,9 +43,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-D mandates rebuilding book and INDEX
-    before commit; SPEC-STANDARD.md INDEX/book MUST; spec-write step 15 rebuilds HTML.
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-D：改已提交 markdown，commit 前必须重新生成 book 和
+    INDEX（ARD-CF）。
+  confidence: 0.98
 - id: MUST-BK
   verdict: pass
   votes:
@@ -56,9 +54,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-E and SPEC-STANDARD.md impl-plan tasks
-    require deps, blocks, done, two-way edges, order, read-before-write, mock.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-E / SPEC-STANDARD.md：IMPL 写依赖、挡住、完成标准，双向一致，先读后写，mock。
+  confidence: 0.98
 - id: MUST-N
   verdict: pass
   votes:
@@ -67,9 +64,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-E readability MUST; SPEC-STANDARD.md
-    Readability; spec-write step 13 readability pass; spec-review severity rule.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-E 可读性；SPEC-STANDARD.md Readability；skills/spec-write/SKILL.md；skills/spec-review/SKILL.md。
+  confidence: 0.99
 - id: MUST-BA
   verdict: pass
   votes:
@@ -78,9 +74,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-E figure MUST; SPEC-STANDARD.md Figures;
-    spec-review/SKILL.md reports fact mismatch at severity 3 and names SVG.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-E 插图；SPEC-STANDARD.md Figures；skills/spec-review/SKILL.md
+    报严重度 3 并写 SVG 文件名。
+  confidence: 0.99
 - id: MUST-Q
   verdict: pass
   votes:
@@ -89,9 +85,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F says IDs never change or reuse; SPEC-STANDARD.md
-    IDs repeats immutable and never reused.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-F；SPEC-STANDARD.md IDs：编号永不改、永不复用。
+  confidence: 0.99
 - id: MUST-R
   verdict: pass
   votes:
@@ -100,9 +95,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F requires old-to-new table and old anchor;
-    SPEC-STANDARD.md IDs repeats both; spec-write step 12 keeps old anchor.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-F：改编号留新旧对照表，标题改名留旧锚点（ARD-AP）；skills/spec-write/SKILL.md。
+  confidence: 0.98
 - id: MUST-T
   verdict: pass
   votes:
@@ -111,9 +105,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F sets uniqueness per feature/type and
-    cross-feature citation format; SPEC-STANDARD.md IDs and spec-write step 9 repeat.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-F；SPEC-STANDARD.md IDs：同 feature 同类型唯一，跨
+    feature 写 <feature>/<编号>。
+  confidence: 0.98
 - id: MUST-U
   verdict: pass
   votes:
@@ -122,9 +116,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-F and SPEC-STANDARD.md Edits require
-    current-rule prose, ARD links, no body strikethrough; spec-write any section repeats.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-F 改已有正文；SPEC-STANDARD.md Edits；skills/spec-write/SKILL.md；skills/spec-review/SKILL.md。
+  confidence: 0.99
 - id: MUST-V
   verdict: pass
   votes:
@@ -133,9 +126,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-J requires an Evidence Appendix section
-    per ARD with reason and rejected options; SPEC-STANDARD.md Decision history repeats.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-J：每条 ARD 在 Evidence Appendix 有原因和放弃方案；skills/spec-write/SKILL.md。
+  confidence: 0.99
 - id: MUST-X
   verdict: pass
   votes:
@@ -144,9 +136,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M makes full DSGN-A contract satisfaction
-    MUST including immutable IDs; SPEC-STANDARD.md covers the contract.
-  confidence: 0.93
+  evidence: document-standard-design.md DSGN-M：DSGN-A 契约全部满足，包括编号永不改、永不复用。
+  confidence: 0.98
 - id: MUST-Y
   verdict: pass
   votes:
@@ -155,9 +146,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-G forbids silent conflict resolution;
-    SPEC-STANDARD.md Conflicts repeats; spec-review/SKILL.md reports conflicts.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-M/DSGN-G：冲突不能悄悄处理；SPEC-STANDARD.md Conflicts；skills/spec-organize/SKILL.md。
+  confidence: 0.98
 - id: MUST-Z
   verdict: pass
   votes:
@@ -166,9 +156,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-I/DSGN-M forbid deleting L1; SPEC-STANDARD.md
-    Size and spec-write/SKILL.md Quality Gates repeat.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-M/DSGN-I：不删 L1；SPEC-STANDARD.md Size；skills/spec-write/SKILL.md。
+  confidence: 0.99
 - id: MUST-AA
   verdict: pass
   votes:
@@ -177,9 +166,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M says merging keeps every decision;
-    SPEC-STANDARD.md and spec-organize/SKILL.md Mode C repeat no decision dropped.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-M：合并文档不丢任何决定；SPEC-STANDARD.md merging；skills/spec-organize/SKILL.md。
+  confidence: 0.98
 - id: MUST-AF
   verdict: pass
   votes:
@@ -188,9 +176,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M requires prose edits obey DSGN-F; SPEC-STANDARD.md
-    Edits and spec-write/SKILL.md repeat current-rule prose rules.
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-M：正文改动遵守 DSGN-F；SPEC-STANDARD.md Edits；skills/spec-write/SKILL.md。
+  confidence: 0.98
 - id: MUST-AG
   verdict: pass
   votes:
@@ -199,9 +186,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M and PIPE-L require evidence or UNKNOWN;
-    SPEC-STANDARD.md Chapter 3 and spec-write step 10 repeat.
-  confidence: 0.97
+  evidence: document-standard-design.md DSGN-M/PIPE-L；SPEC-STANDARD.md Chapter 3；skills/spec-write/SKILL.md
+    UNKNOWN；skills/spec-review/SKILL.md。
+  confidence: 0.98
 - id: MUST-BJ
   verdict: pass
   votes:
@@ -210,10 +197,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M requires all DSGN-E MUSTs; SPEC-STANDARD.md
-    and spec-write By type repeat impl deps, commit citations, one QUESTION list,
-    readability.
-  confidence: 0.95
+  evidence: document-standard-design.md DSGN-M：DSGN-E 所有 MUST 满足（依赖/挡住/完成标准、commit、唯一问题清单、可读性）。
+  confidence: 0.97
 - id: MUST-AI
   verdict: pass
   votes:
@@ -222,9 +207,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M lists translation copies, ID migration
-    table/anchors, ARD appendices; SPEC-STANDARD.md repeats each rule.
-  confidence: 0.94
+  evidence: document-standard-design.md DSGN-M：翻译副本不提交、改编号留对照/旧锚点、每条 ARD 有说明。
+  confidence: 0.98
 - id: MUST-BB
   verdict: pass
   votes:
@@ -233,9 +217,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-M and DSGN-E forbid figure facts/contradictions;
-    SPEC-STANDARD.md Figures and spec-review/SKILL.md repeat.
-  confidence: 0.96
+  evidence: document-standard-design.md DSGN-M：图不写正文没有的事实；SPEC-STANDARD.md Figures；skills/spec-review/SKILL.md。
+  confidence: 0.98
 - id: MUST-BE
   verdict: pass
   votes:
@@ -244,9 +227,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-A-D requires asking before commit and recording
-    Spec-Review; spec-write step 14 and wayfinder/SKILL.md repeat; hook checks.
-  confidence: 0.97
+  evidence: pipeline-design.md PIPE-A-D；skills/spec-write/SKILL.md；import-skills/wayfinder/SKILL.md：询问审查并写
+    Spec-Review，ARD-DE 例外。
+  confidence: 0.98
 - id: MUST-AJ
   verdict: pass
   votes:
@@ -255,9 +238,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-D and PIPE-L require ownership labels and AI-raised
-    blind spots; SPEC-STANDARD.md and spec-write step 10 repeat.
-  confidence: 0.96
+  evidence: pipeline-design.md PIPE-D/PIPE-L；SPEC-STANDARD.md ownership；skills/spec-write/SKILL.md：三种归属，AI
+    主动提盲区。
+  confidence: 0.98
 - id: MUST-BF
   verdict: pass
   votes:
@@ -266,9 +249,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-E-A blocks Downstream on any blocking QUES; wayfinder/SKILL.md
-    and spec-ticket/SKILL.md repeat the blocking gate.
-  confidence: 0.97
+  evidence: pipeline-design.md PIPE-E-A；import-skills/wayfinder/SKILL.md；skills/spec-ticket/SKILL.md
+    blocking gate：阻塞 QUES 不能进 Downstream。
+  confidence: 0.98
 - id: MUST-BG
   verdict: pass
   votes:
@@ -277,9 +260,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-E-B requires PRD five items and existing design/decision-history;
-    wayfinder/SKILL.md and spec-write By type prd repeat.
-  confidence: 0.96
+  evidence: pipeline-design.md PIPE-E-B；import-skills/wayfinder/SKILL.md；skills/spec-write/SKILL.md：五项写清/not
+    apply，design 与 decision-history 存在。
+  confidence: 0.98
 - id: MUST-AK
   verdict: pass
   votes:
@@ -288,9 +271,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-L requires ownership table for subproblems, allowing
-    pure standards/process N/A; SPEC-STANDARD.md and spec-write steps 10-11 repeat.
-  confidence: 0.96
+  evidence: pipeline-design.md PIPE-L；SPEC-STANDARD.md ownership；skills/spec-write/SKILL.md：有子问题
+    table，纯标准/流程注明不适用。
+  confidence: 0.98
 - id: MUST-AL
   verdict: pass
   votes:
@@ -299,9 +282,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-L restricts owners to three values and requires
-    AI row additions; SPEC-STANDARD.md and spec-write step 10 repeat.
-  confidence: 0.96
+  evidence: pipeline-design.md PIPE-L；SPEC-STANDARD.md ownership；skills/spec-write/SKILL.md：归属只三种，AI
+    加盲区行。
+  confidence: 0.98
 - id: MUST-AM
   verdict: pass
   votes:
@@ -310,9 +293,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md PIPE-L requires traceable evidence and UNKNOWN instead
-    of speculation; SPEC-STANDARD.md and spec-write step 10 repeat.
-  confidence: 0.96
+  evidence: pipeline-design.md PIPE-L；SPEC-STANDARD.md ownership；skills/spec-write/SKILL.md；skills/spec-review/SKILL.md：依据可追溯，查不到
+    UNKNOWN。
+  confidence: 0.98
 - id: MUST-AN
   verdict: pass
   votes:
@@ -321,9 +304,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md DSGN-C requires plans to include skill
-    and CLAUDE-layer entries; SPEC-STANDARD.md plans MUST repeats the dual channel.
-  confidence: 0.95
+  evidence: spec-driven-development-design.md DSGN-C：实施 SDD/文档标准计划同时含 skill 修改和 CLAUDE
+    层条目，同套规范。
+  confidence: 0.99
 - id: MUST-BI
   verdict: pass
   votes:
@@ -332,9 +315,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-H forbids html-skip
-    around L1; SPEC-HTML-STANDARD.md says html-skip may wrap L4, not L1.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-H；SPEC-HTML-STANDARD.md：html-skip
+    不能包 L1。
+  confidence: 0.99
 - id: MUST-AO
   verdict: pass
   votes:
@@ -343,9 +326,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B content-not-lost
-    MUST; SPEC-HTML-STANDARD.md Fidelity; spec-review/SKILL.md checks HTML fidelity.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B 内容不丢（MUST）；SPEC-HTML-STANDARD.md
+    Fidelity。
+  confidence: 0.98
 - id: MUST-AP
   verdict: pass
   votes:
@@ -354,9 +337,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B requires visible
-    IDs; SPEC-HTML-STANDARD.md Fidelity repeats; spec-review checks visibility.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B；SPEC-HTML-STANDARD.md
+    Fidelity：HTML 原样显示编号。
+  confidence: 0.98
 - id: MUST-AQ
   verdict: pass
   votes:
@@ -365,9 +348,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B forbids summary-only
-    replacement of DSGN sections; SPEC-HTML-STANDARD.md MUST NOT repeats.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B MUST NOT；SPEC-HTML-STANDARD.md：不得只留问题/方案段、删
+    DSGN 正文。
+  confidence: 0.98
 - id: MUST-AR
   verdict: pass
   votes:
@@ -376,9 +359,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B forbids replacing
-    a page with see-original; SPEC-HTML-STANDARD.md Fidelity MUST NOT repeats.
-  confidence: 0.95
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B MUST NOT；SPEC-HTML-STANDARD.md：不得用「见原文」代替整页。
+  confidence: 0.98
 - id: MUST-AS
   verdict: pass
   votes:
@@ -387,9 +369,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-B forbids raw markdown
-    preview; SPEC-HTML-STANDARD.md MUST NOT forbids raw md in pre as main UI.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-B MUST NOT；SPEC-HTML-STANDARD.md：不得做
+    markdown 预览/<pre>。
+  confidence: 0.98
 - id: MUST-AT
   verdict: pass
   votes:
@@ -398,9 +380,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-C requires page-top
-    assembly/read-md/parent note; SPEC-HTML-STANDARD.md Structure requires page header.
-  confidence: 0.95
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-C；SPEC-HTML-STANDARD.md
+    Structure：顶部说明汇编页、改 .md、parent 名。
+  confidence: 0.98
 - id: MUST-AU
   verdict: pass
   votes:
@@ -409,10 +391,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-C requires Canonical
-    paths per part; SPEC-HTML-STANDARD.md Structure requires footer Canonical listing
-    all parts.
-  confidence: 0.95
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-C；SPEC-HTML-STANDARD.md
+    Structure：每部分底部 Canonical，列出全部分篇。
+  confidence: 0.98
 - id: MUST-AV
   verdict: pass
   votes:
@@ -421,9 +402,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-D requires direct
-    offline reading of body and SVG; SPEC-HTML-STANDARD.md Visual MUST repeats.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D；SPEC-HTML-STANDARD.md：浏览器离线读正文/SVG，字体/Mermaid
+    可联网。
+  confidence: 0.98
 - id: MUST-AW
   verdict: pass
   votes:
@@ -432,9 +413,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-D forbids secrets
-    and raw eval text; SPEC-HTML-STANDARD.md Visual MUST repeats.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D；SPEC-HTML-STANDARD.md：页面无密钥、无
+    raw 评测原文。
+  confidence: 0.98
 - id: MUST-AX
   verdict: pass
   votes:
@@ -443,9 +424,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-D forbids runtime
-    md fetch; SPEC-HTML-STANDARD.md Visual MUST repeats.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D；SPEC-HTML-STANDARD.md：不得运行时读取
+    .md 显示主要内容。
+  confidence: 0.98
 - id: MUST-AY
   verdict: pass
   votes:
@@ -454,10 +435,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-D requires distinct
-    heading styles and no paragraph numbering; spec-review/SKILL.md checks heading
-    scale.
-  confidence: 0.93
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D：标题/节/小节字号粗细样式不同，段落不加
+    a/b/c 或 1/2/3。
+  confidence: 0.98
 - id: MUST-BC
   verdict: pass
   votes:
@@ -466,9 +446,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-F and DSGN-D require
-    rebuild before commit; SPEC-STANDARD.md and spec-write step 15 repeat.
-  confidence: 0.96
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-F；SPEC-HTML-STANDARD.md：实质修改后
+    commit 前重新生成（MUST，ARD-CF）。
+  confidence: 0.98
 - id: MUST-BO
   verdict: pass
   votes:
@@ -477,9 +457,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-F and SPEC-HTML-STANDARD.md
-    Build version require version bump for spec-to-demo and Artifact pages.
-  confidence: 0.95
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-F；SPEC-HTML-STANDARD.md：spec-to-demo/Artifact
+    每次生成或重发升版本。
+  confidence: 0.97
 - id: MUST-AZ
   verdict: pass
   votes:
@@ -488,9 +468,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design-spec-reader-html.md DSGN-N-G allows a conversion
-    rule but requires it satisfy DSGN-N-B; SPEC-HTML-STANDARD.md defers to DSGN-N.
-  confidence: 0.9
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-G：可加机械转换规则；自动转换仍必须满足
+    DSGN-N-B。
+  confidence: 0.95
 - id: MUST-BP
   verdict: pass
   votes:
@@ -499,9 +479,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design-tracker.md PIPE-H-B requires feature label and project
-    label, filtering; spec-ticket/SKILL.md and wayfinder/SKILL.md repeat.
-  confidence: 0.97
+  evidence: pipeline-design-tracker.md PIPE-H-B；import-skills/wayfinder/SKILL.md；skills/spec-ticket/SKILL.md：issue
+    带 feature:<f>，ticket 带 project:<repo>。
+  confidence: 0.98
 - id: MUST-BQ
   verdict: pass
   votes:
@@ -510,6 +490,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design-tracker.md PIPE-H-G defines Tracker: local:<path>; check_commit_gates.py
-    enforces existing in-repo path and rejects outside paths.'
-  confidence: 0.97
+  evidence: pipeline-design-tracker.md PIPE-H-G；tools/check_commit_gates.py：local:<路径>
+    必须指向仓库内存在的文件。
+  confidence: 0.99

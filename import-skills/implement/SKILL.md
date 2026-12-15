@@ -107,8 +107,9 @@ results"). Marks are the one edit of the spec made without /spec-write.
 - Use the Edit tool for these edits, not a shell command: the dashboard learns
   from it which feature the session works on.
 - Commit the finished marks together, after the commit of the work they name.
-  In a repo with the SDD git hooks that commit needs the `Tracker:` and
-  `Spec-Review:` lines like any change of a spec document.
+  In a repo with the SDD git hooks that commit needs the `Tracker:` line. It
+  needs no `Spec-Review:` line and no question about a review, as long as it
+  changes nothing but marks (SDD ARD-DE).
 - When the ticket and the mark disagree, check the commits and the tests, then
   correct both.
 

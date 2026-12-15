@@ -385,7 +385,7 @@ last_verified: 2026-12-12
 
 **状态：** 已完成 2026-12-05（e2b8a83）
 
-**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。查地图一项已由 IMPL-AL 改为查 `Tracker:` 一行。
+**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。查地图一项已由 IMPL-AL 改为查 `Tracker:` 一行。2026-12-14 起，只改进度标记的提交不要 `Spec-Review:` 一行（ARD-DE）。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -607,3 +607,4 @@ last_verified: 2026-12-12
 | 2026-12-14 | IMPL-AO 完成 |
 | 2026-12-14 | 41 个旧任务补上状态，删掉正文里重复的「现状」；IMPL-P、IMPL-AA 由已完成改为进行中（ARD-CY） |
 | 2026-12-14 | IMPL-P 完成：MUST 清单补全（TST-A） |
+| 2026-12-14 | IMPL-AG：只改进度标记的提交不要审查一行（ARD-DE） |
