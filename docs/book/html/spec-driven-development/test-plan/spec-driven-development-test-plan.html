@@ -196,8 +196,8 @@
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="TST-A"><a id="tst-a"></a><a class="id-ref" href="#TST-A">TST-A</a> — 生成 <span class="lvl lvl--must">MUST</span> 清单</h4>
-<p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design），以及 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 的单次改动上限不收，它明确不作通过条件（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<span class="lvl lvl--nice">NICE</span> 规则不收（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）。</p>
-<p>结果：失败 2026-12-14：清单漏了一条，reader design 里「spec-to-demo 和 Artifact 页面每次生成版本号加 1」</p>
+<p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 的单次改动上限不收，它明确不作通过条件（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<span class="lvl lvl--nice">NICE</span> 规则不收（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-B"><a id="tst-b"></a><a class="id-ref" href="#TST-B">TST-B</a> — 检查脚本的反例和正例</h4>
 <p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AI">IMPL-AI</a>）。</p>
 <p>结果：通过 2026-12-14</p>
@@ -774,6 +774,10 @@
 <tr>
 <td>2026-12-14</td>
 <td>30 个旧用例补上结果，只把实际跑过的写成通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#TST-A">TST-A</a> 通过：清单补上 3 条，pipeline 的两个分篇也扫描；<code>test_tst_a_registry.py</code> 防止再漏</td>
 </tr>
 <tr>
 <td>2026-12-14</td>
