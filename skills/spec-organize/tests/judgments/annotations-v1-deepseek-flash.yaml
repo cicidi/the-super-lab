@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: 1264d8688bf7d333
+corpus_sha: 30a2fa88316b719b
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent PRD and feature docs use letter IDs PRD-A..Q, DSGN-*, ARD-*, IMPL-*,
-    TST-*; numeric forms appear only as forbidden/migration examples.
-  confidence: 0.9
+  evidence: Parent PRD, designs, plans, tests and decision history use letter-prefix
+    IDs (PRD-A..Q, ARD-A..DD, IMPL-A..AS, TST-A..AJ); no bare numeric IDs.
+  confidence: 0.97
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: test-plan TST-O passed; parent PRD-A..Q anchor in design clauses, with
-    deferred PRD-G exempt under ARD-N.
-  confidence: 0.96
+  evidence: 'test-plan TST-O result: 通过 2026-12-14; parent design DSGN-A cites PRD-C,
+    DSGN-D cites PRD-B/P, pipeline design cites PRD-A/J; PRD-G deferred.'
+  confidence: 0.94
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,8 +33,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists parent prd, design, decision-history, impl-plan, and
-    test-plan; all five committed files exist.
+  evidence: Parent has prd/spec-driven-development-prd.md, design/spec-driven-development-design.md,
+    decision-history/, impl-plan/, test-plan/ committed entries.
   confidence: 0.99
 - id: GOOD-D
   verdict: pass
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: All committed feature documents end with a `## Change Log` heading; change_log.py
-    enforces the last-section rule.
-  confidence: 0.95
+  evidence: All listed feature .md files end with a level-2 Change Log, e.g. spec-driven-development-design.md
+    and spec-driven-development-test-plan.md.
+  confidence: 0.96
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,7 +55,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent design has `### 子问题归属`; rows use 人决定/AI 查完人决定 and cite ARD-* evidence.
+  evidence: spec-driven-development-design.md has section 子问题归属 with table rows using
+    owners AI 查/人决定/AI 查完人决定 and ARD evidence.
   confidence: 0.99
 - id: GOOD-F
   verdict: pass
@@ -65,8 +66,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md each contain
-    盖 shed, 北京旅游, 数学题, 股票.
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
+    盖 shed, 北京旅游, 数学题, 股票 in Example Domains.
   confidence: 0.99
 - id: BAD-A
   verdict: pass
@@ -76,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links all feature entries present in corpus; every INDEX
-    link resolves to an existing file.
-  confidence: 0.97
+  evidence: docs/INDEX.md links every feature entry file present in the corpus, including
+    parent and sub-feature PRDs, designs, plans and histories; links resolve.
+  confidence: 0.94
 - id: BAD-B
   verdict: pass
   votes:
@@ -87,8 +88,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: No non-decision-history document exceeds prd 800, design/impl-plan 1000,
-    or test-plan 800; decision-history is exempt.
+  evidence: No committed feature .md exceeds hard caps (prd 800, design/impl 1000,
+    test 800); decision-history is exempt.
   confidence: 0.9
 - id: BAD-C
   verdict: pass
@@ -98,7 +99,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites ...design-spec-driven-development-design-skill-contracts.md
+  evidence: skills/spec-review/SKILL.md cites docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md
     and says the contract wins on conflict.
   confidence: 0.99
 - id: BAD-D
@@ -109,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: Decision Log is date-descending from ARD-DD/DC/DB (2026-12-14) down to
-    ARD-A (2026-09-25); newest at top.
-  confidence: 0.98
+  evidence: 'spec-driven-development-decision-history.md Decision Log rows are date-descending:
+    ARD-DD 2026-12-14 at top through older ARD-A.'
+  confidence: 0.99
