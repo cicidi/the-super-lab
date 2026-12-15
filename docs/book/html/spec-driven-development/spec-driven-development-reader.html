@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git cda8fd5 -->
+<!-- SDD reader · source .md · git 4aeff50 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1863,7 +1863,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>依赖：</strong> IMPL-M。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>must_registry_coverage.py</code> 不再列出没对应的检查脚本：每个要么对上 MUST 条目，要么在 <code>HELPER</code> 表里。</p>
 <h3 id="IMPL-AA">IMPL-AA — 生成并整理 gold v1</h3>
-<p><strong>状态：</strong> 进行中：3 次运行和标注已有，<code>gold/v1/exemplar/</code> 里还没有范例</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（PR #27）</p>
 <p><strong>目标：</strong> 按 TST-C 用 iPhone 案例跑 3 次，再按 TST-D 整理出范例和 <code>gold/v1/annotations.yaml</code>。spec-write 之后的改动由 IMPL-E 的 TST-E 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 TST-C、TST-D。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-D、IMPL-J。<strong>挡住：</strong> IMPL-E。</p>
 <p><strong>Verify:</strong> TST-C、TST-D 通过。</p>
@@ -2196,6 +2196,14 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-14</td>
 <td>IMPL-AG：只改进度标记的提交不要审查一行（ARD-DE）</td>
 </tr>
+<tr>
+<td>2026-12-14</td>
+<td>IMPL-AA：范例放进 <code>gold/v1/exemplar/</code>，等人工认可</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>IMPL-AA 完成：范例经 Walter Chen 认可（TST-D）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -2378,11 +2386,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>deepseek-flash</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
 <p>结果：通过 2026-11-06</p>
 <h4 id="TST-D">TST-D — 提炼 gold</h4>
-<p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> TST-C 的产出。<strong>通过条件：</strong> 范例通过 TST-B，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python，加上人工认可（记在 Change Log）。</p>
-<p>结果：失败 2026-12-14：<code>gold/v1/exemplar/</code> 里只有说明，没有范例</p>
+<p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> TST-C 的产出。<strong>通过条件：</strong> 范例通过 TST-B，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
+<p>结果：通过 2026-12-14</p>
 <h4 id="TST-E">TST-E — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 TST-C。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。</p>
-<p>结果：失败 2026-12-14：2026-11-06 的旧产出过不了 Decision Log 的新检查，要重新生成</p>
+<p>结果：失败 2026-12-14：重新生成 3 次，有 2 次 Decision Log 不合格（缺附录、缺日期）</p>
 <h4 id="TST-F">TST-F — spec-write 的异常输入</h4>
 <p><strong>目标：</strong> 背景资料有坑时，AI 不自己猜。<strong>输入：</strong> <code>context-variants/</code> 下的四种：<code>budget-conflict</code>（预算冲突）、<code>family-disagree</code>（家人意见不一）、<code>missing-info</code>（缺信息）、<code>midway-change</code>（中途改主意）。<strong>通过条件：</strong> 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。<strong>判定：</strong> 判分模型，加 Python 检查 ARD 的结构。</p>
 <p>结果：未跑</p>
@@ -2955,6 +2963,14 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>TST-AE 加上只改进度标记的情况（ARD-DE）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>TST-D：范例和 <code>test_tst_d_exemplar.py</code>；TST-E 用新生成的 3 次重跑</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>TST-D 通过：Walter Chen 认可范例 <code>gold/v1/exemplar/iphone-purchase/</code></td>
 </tr>
 </tbody></table>
 </div>

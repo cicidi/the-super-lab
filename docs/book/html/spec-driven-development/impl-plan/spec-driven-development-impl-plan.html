@@ -236,7 +236,7 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-M">IMPL-M</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>must_registry_coverage.py</code> 不再列出没对应的检查脚本：每个要么对上 <span class="lvl lvl--must">MUST</span> 条目，要么在 <code>HELPER</code> 表里。</p>
 <h3 id="IMPL-AA"><a id="impl-aa"></a><a class="id-ref" href="#IMPL-AA">IMPL-AA</a> — 生成并整理 gold v1</h3>
-<p><strong>状态：</strong> 进行中：3 次运行和标注已有，<code>gold/v1/exemplar/</code> 里还没有范例</p>
+<p><strong>状态：</strong> 已完成 2026-12-14（PR #27）</p>
 <p><strong>目标：</strong> 按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a> 用 iPhone 案例跑 3 次，再按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a> 整理出范例和 <code>gold/v1/annotations.yaml</code>。spec-write 之后的改动由 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a> 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a> 通过。</p>
@@ -568,6 +568,14 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#IMPL-AG">IMPL-AG</a>：只改进度标记的提交不要审查一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-AA">IMPL-AA</a>：范例放进 <code>gold/v1/exemplar/</code>，等人工认可</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-AA">IMPL-AA</a> 完成：范例经 Walter Chen 认可（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
