@@ -321,7 +321,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AA — 生成并整理 gold v1
 
-**状态：** 进行中：3 次运行和标注已有，`gold/v1/exemplar/` 里还没有范例
+**状态：** 进行中：范例已放进 `gold/v1/exemplar/`，还差人工认可（TST-D）
 
 **目标：** 按 TST-C 用 iPhone 案例跑 3 次，再按 TST-D 整理出范例和 `gold/v1/annotations.yaml`。spec-write 之后的改动由 IMPL-E 的 TST-E 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 TST-C、TST-D。
 
@@ -607,3 +607,4 @@ last_verified: 2026-12-12
 | 2026-12-14 | IMPL-AO 完成 |
 | 2026-12-14 | 41 个旧任务补上状态，删掉正文里重复的「现状」；IMPL-P、IMPL-AA 由已完成改为进行中（ARD-CY） |
 | 2026-12-14 | IMPL-P 完成：MUST 清单补全（TST-A） |
+| 2026-12-14 | IMPL-AA：范例放进 `gold/v1/exemplar/`，等人工认可 |
