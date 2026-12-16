@@ -34,12 +34,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.49"
-  spec_built_at: "2026-12-14"
-  spec_git_sha: "4aeff50"
+  spec_bundle_version: "1.0.50"
+  spec_built_at: "2026-12-16"
+  spec_git_sha: "b24a852"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.49` · built 2026-12-14 · git `4aeff50`
+> **SDD spec bundle** `1.0.50` · built 2026-12-16 · git `b24a852`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.

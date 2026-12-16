@@ -208,8 +208,8 @@
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a> — spec-write 的正常流程</h4>
-<p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。</p>
-<p>结果：失败 2026-12-14：重新生成 3 次，有 2 次 Decision Log 不合格（缺附录、缺日期）</p>
+<p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。</p>
+<p>结果：通过 2026-12-16</p>
 <h4 id="TST-F"><a id="tst-f"></a><a class="id-ref" href="#TST-F">TST-F</a> — spec-write 的异常输入</h4>
 <p><strong>目标：</strong> 背景资料有坑时，AI 不自己猜。<strong>输入：</strong> <code>context-variants/</code> 下的四种：<code>budget-conflict</code>（预算冲突）、<code>family-disagree</code>（家人意见不一）、<code>missing-info</code>（缺信息）、<code>midway-change</code>（中途改主意）。<strong>通过条件：</strong> 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。<strong>判定：</strong> 判分模型，加 Python 检查 ARD 的结构。</p>
 <p>结果：未跑</p>
@@ -229,7 +229,7 @@
 <p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、<a class="id-ref" href="#TST-F">TST-F</a> 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 <a class="id-ref" href="#TST-V">TST-V</a> 结果（答对比例和没解释的词）。<strong>判定：</strong> 生成报告，再按结构检查。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-L"><a id="tst-l"></a><a class="id-ref" href="#TST-L">TST-L</a> — 5 次独立复核</h4>
-<p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 <a class="id-ref" href="#TST-K">TST-K</a> 的报告。<strong>通过条件：</strong> 同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-deepseek-flash.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。</p>
+<p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 <a class="id-ref" href="#TST-K">TST-K</a> 的报告。<strong>通过条件：</strong> 同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-deepseek-flash.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。开关 <code>judge-strict</code> 打开时，规则只写下来不算通过：要有 skill 的步骤、检查脚本或测试让 agent 照做，而且本 feature 的文档没有违反。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-M"><a id="tst-m"></a><a class="id-ref" href="#TST-M">TST-M</a> — 改了标准或 gold 之后同步测试</h4>
 <p><strong>目标：</strong> 标准或 gold 变了，测试要跟着变。<strong>输入：</strong> 改了 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 或 design；或者运行中发现了新的好例子、坏例子。<strong>通过条件：</strong> design 改了，同一批重跑 <a class="id-ref" href="#TST-A">TST-A</a>，并更新 <span class="lvl lvl--must">MUST</span> 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。<strong>判定：</strong> 检查流程是否执行，以及覆盖率。</p>
@@ -322,13 +322,17 @@
 <h4 id="TST-AJ"><a id="tst-aj"></a><a class="id-ref" href="#TST-AJ">TST-AJ</a> — <code>report</code> 文档</h4>
 <p><strong>目标：</strong> 一份八节齐全的 <code>report</code> 不报问题，少一节、文件名不带日期、超过 800 行都要报；被忽略的不进网站和 INDEX，用 <code>git add -f</code> 提交的才进；只有 <code>report</code> 的 feature 不要求其他类型；<code>--report</code> 生成的本地网页画得出 Mermaid 图（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）。<strong>判定：</strong> Python（<code>test_report_type.py</code>）；图由人在浏览器里看一次。</p>
 <p>结果：通过 2026-12-14</p>
+<h4 id="TST-AK"><a id="tst-ak"></a><a class="id-ref" href="#TST-AK">TST-AK</a> — 功能开关</h4>
+<p><strong>目标：</strong> 每个开关有默认值；在 dashboard 或命令行关掉后马上生效；关掉的 skill 被 hook 拦下，打开后照常能用（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DF">ARD-DF</a>）。</p>
+<p><strong>判定：</strong> 自动：walter-worker 的 <code>tests/python/test_flags.py</code>，和 <code>test_handoff.py</code> 里骨架交接的三个测试。手工：在 dashboard 的 Flags 页关掉一个 skill，让 Claude 调用它，再打开。</p>
+<p>结果：通过 2026-12-16</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
 <li><a class="id-ref" href="#TST-B">TST-B</a>：检查脚本失效就停。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-V">TST-V</a>：design 的覆盖、证据、可读性。这一步的 <a class="id-ref" href="#TST-V">TST-V</a> 只测 SDD 自己的文档。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a>，然后 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 <a class="id-ref" href="#TST-M">TST-M</a>。</li>
-<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AJ">TST-AJ</a>。</li>
+<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>。</li>
 <li><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>，然后对 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-E">TST-E</a> 里 spec-write 写出的文档跑 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
 <li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>。</li>
 <li><a class="id-ref" href="#TST-Q">TST-Q</a>：mock 执行。</li>
@@ -790,6 +794,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#TST-D">TST-D</a> 通过：Walter Chen 认可范例 <code>gold/v1/exemplar/iphone-purchase/</code></td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td><a class="id-ref" href="#TST-E">TST-E</a> 带上 spec-write 并按检查结果改两轮，重跑 3 次都通过；<a class="id-ref" href="#TST-L">TST-L</a> 规则要被执行才算通过；新增 <a class="id-ref" href="#TST-AK">TST-AK</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DF">ARD-DF</a>）</td>
 </tr>
 <tr>
 <td>2026-12-16</td>

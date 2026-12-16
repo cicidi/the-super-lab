@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DF">ARD-DF</a></td>
+<td>2026-12-16</td>
+<td>新加的行为和每个 skill 都有开关，在 coworker dashboard 的 Flags 页开关；关掉的 skill 由 hook 拦下</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DE">ARD-DE</a></td>
 <td>2026-12-14</td>
 <td>只改任务状态和测试结果的提交，不用 <code>Spec-Review:</code> 一行；<code>Tracker:</code> 一行照样要有；只改 <a class="id-ref" href="#ARD-CY">ARD-CY</a> 和 <a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 各一句</td>
@@ -593,6 +598,12 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-df"></a>
+<h4 id="ARD-DF"><a class="id-ref" href="#ARD-DF">ARD-DF</a> — 新功能和 skill 都有开关</h4>
+<p><strong>原因。</strong> 用户 2026-12-16 要求：新加的功能即使都是 skill，也要能在 dashboard 上打开和关掉。新做法不一定比旧的好，能关掉才敢先用起来。</p>
+<p><strong>规则。</strong> 开关存在本机一个文件里，hook 和工具直接读。skill 关掉后，Claude 调用它时被 hook 拦下。细节见 pipeline feature-context 分篇的 PIPE-H-N。</p>
+<p><strong>放弃的方案。</strong> 把关掉的 skill 移出 <code>~/.claude/skills</code>：安装程序下次又会装回来。在 settings.json 里加禁止规则：每次开关都要改用户的设置文件。</p>
+<p><strong>出处。</strong> 用户 2026-12-16 在会话 7797aca8 里要求。</p>
 <a id="ard-de"></a>
 <h4 id="ARD-DE"><a class="id-ref" href="#ARD-DE">ARD-DE</a> — 只改进度标记不用审查</h4>
 <p><strong>原因。</strong> 标记是事实：任务做完了，测试跑过了。它没有设计可审，每次都问一遍审不审，只是多一步。用户 2026-12-14 的原话：“可以跳过 review”。</p>
@@ -1402,6 +1413,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-14</td>
 <td>新增 <a class="id-ref" href="#ARD-DE">ARD-DE</a>（只改进度标记不用审查）；<a class="id-ref" href="#ARD-CQ">ARD-CQ</a>、<a class="id-ref" href="#ARD-CY">ARD-CY</a> 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>新增 <a class="id-ref" href="#ARD-DF">ARD-DF</a>（新功能和 skill 都有开关）</td>
 </tr>
 <tr>
 <td>2026-12-16</td>

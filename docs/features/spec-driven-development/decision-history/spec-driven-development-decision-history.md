@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DF | 2026-12-16 | 新加的行为和每个 skill 都有开关，在 coworker dashboard 的 Flags 页开关；关掉的 skill 由 hook 拦下 |
 | ARD-DE | 2026-12-14 | 只改任务状态和测试结果的提交，不用 `Spec-Review:` 一行；`Tracker:` 一行照样要有；只改 ARD-CY 和 ARD-CQ 各一句 |
 | ARD-DD | 2026-12-14 | 会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜 |
 | ARD-DC | 2026-12-14 | 交接要写还没做的、重要决定和原因、文件在哪、容易踩的坑；会话开始时由 hook 读，关闭时由 hook 补写 |
@@ -135,6 +136,18 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-df"></a>
+
+### ARD-DF — 新功能和 skill 都有开关
+
+**原因。** 用户 2026-12-16 要求：新加的功能即使都是 skill，也要能在 dashboard 上打开和关掉。新做法不一定比旧的好，能关掉才敢先用起来。
+
+**规则。** 开关存在本机一个文件里，hook 和工具直接读。skill 关掉后，Claude 调用它时被 hook 拦下。细节见 pipeline feature-context 分篇的 PIPE-H-N。
+
+**放弃的方案。** 把关掉的 skill 移出 `~/.claude/skills`：安装程序下次又会装回来。在 settings.json 里加禁止规则：每次开关都要改用户的设置文件。
+
+**出处。** 用户 2026-12-16 在会话 7797aca8 里要求。
 
 <a id="ard-de"></a>
 
@@ -1230,4 +1243,5 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
+| 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
 | 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |

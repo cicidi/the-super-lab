@@ -536,11 +536,23 @@ last_verified: 2026-12-12
 
 **Verify:** TST-AF、TST-AI 通过；walter-worker 的测试通过。
 
+## IMPL-AT — 交接加载、评测和判分的修复，加功能开关
+
+**状态：** 已完成 2026-12-16（the-super-lab PR #28，walter-worker PR #133）
+
+**目标：** 交接没加载要说，自动交接两次失败发骨架（PIPE-H-L）；生成评测带上 skill 并改两轮（TST-E）；判分看规则有没有被执行（TST-L）。新加的行为和每个 skill 都有开关（PIPE-H-N、ARD-DF）。
+
+**依赖：** 无。
+
+**挡住：** 无。
+
+**Verify:** TST-E、TST-L、TST-AK 通过；walter-worker 的测试通过。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT（互不依赖，可以同时做）
 2. IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -610,3 +622,4 @@ last_verified: 2026-12-12
 | 2026-12-14 | IMPL-AG：只改进度标记的提交不要审查一行（ARD-DE） |
 | 2026-12-14 | IMPL-AA：范例放进 `gold/v1/exemplar/`，等人工认可 |
 | 2026-12-14 | IMPL-AA 完成：范例经 Walter Chen 认可（TST-D） |
+| 2026-12-16 | 新增 IMPL-AT：交接加载、评测和判分的修复，加功能开关（ARD-DF） |

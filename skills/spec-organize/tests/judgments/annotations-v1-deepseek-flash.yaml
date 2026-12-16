@@ -1,7 +1,7 @@
 model: deepseek-flash
 runs: 5
 target: gold
-corpus_sha: 8b60ecfffd7e44b9
+corpus_sha: 5e362ab7504b2c7b
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'document-standard-design.md DSGN-F: prefix-letter IDs required; PRD-1/0001
-    appear only as forbidden examples; no numeric id defined.'
-  confidence: 0.9
+  evidence: document-standard-design.md DSGN-F mandates letter IDs; no PRD-1/ARD-2/IMPL-3/0001
+    used as an id (only forbidden examples).
+  confidence: 0.94
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-test-plan.md TST-O passed 2026-12-14; parent PRD
-    ids anchored in DSGN/PIPE clauses, PRD-G deferred.
-  confidence: 0.96
+  evidence: test-plan TST-O passed; parent design DSGN-A/D and pipeline PIPE-A/K/L
+    cover PRD-A–Q; PRD-G deferred per ARD-N.
+  confidence: 0.97
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,8 +33,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md lists parent prd, design, decision-history, impl-plan, test-plan;
-    all five files exist.
+  evidence: docs/features/spec-driven-development has prd, design, decision-history,
+    impl-plan, test-plan dirs with .md entries (e.g. spec-driven-development-prd.md).
   confidence: 0.99
 - id: GOOD-D
   verdict: pass
@@ -44,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'decision-history/spec-driven-development-decision-history.md ends with
-    ## Change Log; all scoped .md docs likewise.'
-  confidence: 0.98
+  evidence: 'Every target committed doc ends with ## Change Log (e.g. spec-driven-development-design.md);
+    checks/change_log.py enforces last H2.'
+  confidence: 0.96
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md 子问题归属 table rows use AI 查/人决定/AI 查完人决定
-    and ARD evidence.
-  confidence: 0.97
+  evidence: spec-driven-development-design.md has 「子问题归属」 table; rows use 人决定/AI 查完人决定
+    and cite ARD-CK/T/J/CJ/BL/BN.
+  confidence: 0.99
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,8 +66,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md Example Domains
-    mention 盖 shed, 北京旅游, 数学题, 股票.
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md Example Domains both list
+    盖 shed, 北京旅游, 数学题, 股票.
   confidence: 0.99
 - id: BAD-A
   verdict: pass
@@ -77,8 +77,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links every committed entry (20 files) and all resolve;
-    no orphan or dead link.
+  evidence: docs/INDEX.md lists all committed target feature .md entries and every
+    link resolves; index_book check passes.
   confidence: 0.98
 - id: BAD-B
   verdict: pass
@@ -88,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-test-plan.md TST-B passed; scoped docs stay under
-    DSGN-B caps; decision-history exempt.
-  confidence: 0.94
+  evidence: No non-decision-history target doc exceeds caps (prd 800/design 1000/test-plan
+    800); checks/size.py caps match.
+  confidence: 0.92
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,8 +99,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md 'Contract authority' cites the skill-contracts
-    doc and says contract wins on conflict.
+  evidence: spec-review/SKILL.md cites .../design/spec-driven-development-design-skill-contracts.md
+    and says the contract wins on conflict.
   confidence: 0.99
 - id: BAD-D
   verdict: pass
@@ -110,6 +110,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log runs ARD-DE 2026-12-14
-    down to ARD-A 2026-09-25; spec-cleanup likewise.
-  confidence: 0.97
+  evidence: Decision Log rows descend by date (ARD-DF 2026-12-16 first … ARD-A 2026-09-25
+    last); check_decision_log enforces.
+  confidence: 0.99
