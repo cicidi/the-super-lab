@@ -166,7 +166,7 @@ LENIENT = (
 def build_prompt(corpus_text: str, target: str) -> str:
     if target == "must":
         items = [{"id": i["id"], "rule": i.get("text", ""), "source": i.get("source", "")} for i in load_registry()]
-        task = LENIENT if not flag_on("judge-strict", default=False) else (
+        task = (LENIENT if not flag_on("judge-strict", default=False) else (
             "For each MUST rule decide pass only if the corpus shows the rule is applied, not merely "
             "written down. Pass needs both: (a) a step in a skill body, or a checker or test, that makes "
             "an agent apply the rule where it applies (a sentence that only restates the rule is not "
@@ -174,8 +174,7 @@ def build_prompt(corpus_text: str, target: str) -> str:
             "the rule is stated: never cite it as evidence for (a). A mechanical checker is NOT required "
             "for an llm-method rule. Fail when (a) is missing or a document breaks the rule; the "
             "evidence then names what is missing or the file that breaks it. "
-            'Return {"items":[{"id":"MUST-A","verdict":"pass|fail","evidence":"<=160 chars, cite a file","confidence":0.0}]}'
-        )
+        )) + 'Return {"items":[{"id":"MUST-A","verdict":"pass|fail","evidence":"<=160 chars, cite a file","confidence":0.0}]}'
     else:
         ann = yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]
         items = [
@@ -224,7 +223,8 @@ def call(prompt: str) -> dict:
     text = data["choices"][0]["message"]["content"]
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     start = text.find("{")
-    return json.loads(text[start:])
+    # Text after the object (a note, a second fence) must not throw the answer away.
+    return json.JSONDecoder().raw_decode(text[start:])[0]
 
 
 def needed(runs: int) -> int:
@@ -290,7 +290,11 @@ def main() -> None:
     prompt = build_prompt(corpus_text, args.target)
     runs = []
     for i in range(args.runs):
-        runs.append(call(prompt))
+        answer = call(prompt)
+        if not isinstance(answer.get("items"), list) or not answer["items"]:
+            # An empty or renamed list would read as "nothing failed".
+            sys.exit(f"run {i + 1}: the answer has no items list (keys: {sorted(answer)})")
+        runs.append(answer)
         print(f"run {i + 1}/{args.runs} done", file=sys.stderr)
     items = aggregate(runs)
     out = OUT_MUST if args.target == "must" else OUT_GOLD
