@@ -8,6 +8,8 @@
 # commit being pushed. When its verdicts are stale it re-runs the judge on that
 # commit, runs the full gate, commits the two refreshed verdict files and stops
 # the push: push again and the verdicts go with it.
+# When an item does not pass, the fresh verdicts are copied into the working
+# tree uncommitted instead, for Claude's audit (ARD-CJ).
 #
 # Needs the claude CLI, signed in (10 runs, about 750k characters each). Enable once per clone:
 #   git config core.hooksPath tools/git-hooks
@@ -51,7 +53,20 @@ while read -r _ local_sha _ _; do
     exit 1
   fi
   echo "pre-push: re-running the judge (must, gold) on ${local_sha:0:7}..." >&2
-  (cd "$tmp" && python3 tools/judge_claude.py --target must && python3 tools/judge_claude.py --target gold) </dev/null >&2
+  # The judge exits 1 when an item does not pass; the verdicts it wrote are still fresh.
+  rc=0
+  (cd "$tmp" && python3 tools/judge_claude.py --target must) </dev/null >&2 || rc=1
+  (cd "$tmp" && python3 tools/judge_claude.py --target gold) </dev/null >&2 || rc=1
+  if ! (cd "$tmp" && python3 -m pytest -q -p no:cacheprovider "$FRESH" </dev/null >/dev/null 2>&1); then
+    echo "pre-push: the judge did not finish; nothing kept. Run tools/judge_claude.py --target must and --target gold to see why." >&2
+    exit 1
+  fi
+  if (( rc )); then
+    for v in "${VERDICTS[@]}"; do cp "$tmp/$v" "$root/$v"; done
+    echo "pre-push: fresh verdicts are in the working tree, not committed: some items did not pass." >&2
+    echo "pre-push: fill claude_audit for each of them (ARD-CJ), commit both verdict files, push again." >&2
+    exit 1
+  fi
   if ! (cd "$tmp" && ./tools/run_sdd_mechanical.sh) </dev/null >/dev/null 2>&1; then
     echo "pre-push: the gate still fails with fresh judgments; run ./tools/run_sdd_mechanical.sh to see why. Nothing committed." >&2
     exit 1

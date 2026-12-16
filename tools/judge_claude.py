@@ -75,7 +75,8 @@ def corpus() -> str:
         text = p.read_text(encoding="utf-8")
         if p == INDEX:
             text = index_sdd_lines(text)
-        parts.append(f"\n===== FILE: {p.relative_to(ROOT)} =====\n{text}")
+        lines = len(p.read_text(encoding="utf-8").splitlines())  # the whole file, so a size cap can be judged
+        parts.append(f"\n===== FILE: {p.relative_to(ROOT)} ({lines} lines) =====\n{text}")
         if p.suffix == ".md":
             parts.append(figure_text(p, text))
     return "".join(parts)
@@ -186,7 +187,10 @@ def build_prompt(corpus_text: str, target: str) -> str:
             for a in ann
         ]
         task = (
-            "For each annotation decide pass if the stated behavior holds in the corpus. "
+            "Each annotation has a kind. kind=good: pass when the corpus shows the behavior holds. "
+            "kind=bad: the behavior is a defect; pass when the corpus shows the defect is absent, "
+            "fail only when the corpus shows it present, and name the file. Each FILE header gives "
+            "the file's line count. "
             'Return {"items":[{"id":"GOOD-A","verdict":"pass|fail","evidence":"<=160 chars, cite a file","confidence":0.0}]}'
         )
     scope = (
@@ -206,12 +210,22 @@ def needed(runs: int) -> int:
     return runs - 1 if runs >= 5 else runs
 
 
-def aggregate(runs: list[dict]) -> list[dict]:
+def asked_ids(target: str) -> list[str]:
+    """The ids the prompt asks about, in prompt order."""
+    if target == "must":
+        return [i["id"] for i in load_registry()]
+    return [a["id"] for a in yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]]
+
+
+def aggregate(runs: list[dict], asked: list[str] | None = None) -> list[dict]:
+    """One row per id. With `asked`, an id the model made up is dropped and an
+    asked id it left out gets fail votes, so the verdicts cover exactly what was asked."""
     need = needed(len(runs))
-    by_id: dict[str, list[dict]] = {}
+    by_id: dict[str, list[dict]] = {ident: [] for ident in asked or []}
     for run in runs:
         for item in run.get("items", []):
-            by_id.setdefault(item["id"], []).append(item)
+            if asked is None or item.get("id") in by_id:
+                by_id.setdefault(item["id"], []).append(item)
     out = []
     for ident, votes in by_id.items():
         verdicts = [v.get("verdict", "fail") for v in votes]
@@ -226,8 +240,8 @@ def aggregate(runs: list[dict]) -> list[dict]:
             "id": ident,
             "verdict": final,
             "votes": verdicts,
-            "evidence": votes[0].get("evidence", ""),
-            "confidence": votes[0].get("confidence"),
+            "evidence": votes[0].get("evidence", "") if votes else "no run answered this item",
+            "confidence": votes[0].get("confidence") if votes else None,
         }
         if final != "pass":
             row["claude_audit"] = None
@@ -270,7 +284,7 @@ def main() -> None:
             sys.exit(f"run {i + 1}: the answer has no items list (keys: {sorted(answer)})")
         runs.append(answer)
         print(f"run {i + 1}/{args.runs} done", file=sys.stderr)
-    items = aggregate(runs)
+    items = aggregate(runs, asked_ids(args.target))
     out = OUT_MUST if args.target == "must" else OUT_GOLD
     if out.is_file():
         prev = yaml.safe_load(out.read_text(encoding="utf-8")) or {}

@@ -608,6 +608,7 @@
 <p><strong>原因。</strong> 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。</p>
 <p><strong>规则。</strong> <code>judge_claude.py</code>（原 <code>judge_deepseek.py</code>）、<code>run_gold_eval.py</code>、<code>run_readability.py</code> 经 <a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 调 <code>claude -p</code>，用跑它的人自己的 Claude Code 登录。结论文件改名为 <code>judgments/*-claude-haiku.yaml</code>。</p>
 <p><strong>规则（续）。</strong> 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。</p>
+<p><strong>规则（补）。</strong> 只统计问到的条目，模型多答的编号不算；语料里每个文件标出行数。pre-push hook 遇到没通过的条目，把新结论留在工作区，等 Claude 核对后再提交。</p>
 <p><strong>代价。</strong> 写文档和判分的都是 Claude，换一家模型复核的好处没有了。<code>claude -p</code> 不能设温度，5 次投票可能更分散（推断）。Claude 核对 <code>claude_audit</code> 时，同一家模型的偏差标为 Unverified。</p>
 <p><strong>放弃的方案。</strong> 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a> 就没了。</p>
 <p><strong>出处。</strong> 用户 2026-12-16 在会话 40f68833 里说：「the supper lab 也改成不要用 deepseek」。</p>
@@ -1439,6 +1440,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-16</td>
 <td>新增 <a class="id-ref" href="#ARD-DG">ARD-DG</a>（判分改用 Claude Haiku，不再用 DeepSeek）；<a class="id-ref" href="#ARD-CJ">ARD-CJ</a> 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td><a class="id-ref" href="#ARD-DG">ARD-DG</a> 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论</td>
 </tr>
 </tbody></table></div>
       </div>

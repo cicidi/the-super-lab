@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 3f15e96 -->
+<!-- SDD reader · source .md · git 6254d15 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2406,7 +2406,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-C">TST-C — 生成 gold（跑 3 次）</h4>
 <p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>claude-haiku-5-5</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
-<p>结果：未跑：换成 Claude Haiku 后还没重跑；2026-11-06 用 DeepSeek 时通过</p>
+<p>结果：通过 2026-12-16</p>
 <h4 id="TST-D">TST-D — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> TST-C 的产出。<strong>通过条件：</strong> 范例通过 TST-B，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
 <p>结果：通过 2026-12-14</p>
@@ -2433,7 +2433,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-L">TST-L — 5 次独立复核</h4>
 <p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 TST-K 的报告。<strong>通过条件：</strong> 同一个 <code>claude-haiku-5-5</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-claude-haiku.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。开关 <code>judge-strict</code> 打开时，规则只写下来不算通过：要有 skill 的步骤、检查脚本或测试让 agent 照做，而且本 feature 的文档没有违反。</p>
-<p>结果：失败 2026-12-16: Claude Haiku 判 must 46/47、gold 9/10；没过的 MUST-BL、BAD-B 经 Claude 核对是误判，等用户决定（ARD-CJ）</p>
+<p>结果：通过 2026-12-16</p>
 <h4 id="TST-M">TST-M — 改了标准或 gold 之后同步测试</h4>
 <p><strong>目标：</strong> 标准或 gold 变了，测试要跟着变。<strong>输入：</strong> 改了 <code>SPEC-STANDARD.md</code> 或 design；或者运行中发现了新的好例子、坏例子。<strong>通过条件：</strong> design 改了，同一批重跑 TST-A，并更新 MUST 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。<strong>判定：</strong> 检查流程是否执行，以及覆盖率。</p>
 <p>结果：未跑</p>
@@ -3009,6 +3009,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-16</td>
 <td>判分和生成 gold 的模型改为 <code>claude-haiku-5-5</code>，结论文件改为 <code>*-claude-haiku.yaml</code>（ARD-DG）</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>TST-C、TST-L 用 Claude Haiku 重跑通过</td>
 </tr>
 </tbody></table>
 </div>
@@ -3595,6 +3599,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>原因。</strong> 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。</p>
 <p><strong>规则。</strong> <code>judge_claude.py</code>（原 <code>judge_deepseek.py</code>）、<code>run_gold_eval.py</code>、<code>run_readability.py</code> 经 <code>tools/claude_cli.py</code> 调 <code>claude -p</code>，用跑它的人自己的 Claude Code 登录。结论文件改名为 <code>judgments/*-claude-haiku.yaml</code>。</p>
 <p><strong>规则（续）。</strong> 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。</p>
+<p><strong>规则（补）。</strong> 只统计问到的条目，模型多答的编号不算；语料里每个文件标出行数。pre-push hook 遇到没通过的条目，把新结论留在工作区，等 Claude 核对后再提交。</p>
 <p><strong>代价。</strong> 写文档和判分的都是 Claude，换一家模型复核的好处没有了。<code>claude -p</code> 不能设温度，5 次投票可能更分散（推断）。Claude 核对 <code>claude_audit</code> 时，同一家模型的偏差标为 Unverified。</p>
 <p><strong>放弃的方案。</strong> 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：TST-L 就没了。</p>
 <p><strong>出处。</strong> 用户 2026-12-16 在会话 40f68833 里说：「the supper lab 也改成不要用 deepseek」。</p>
@@ -4426,6 +4431,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-16</td>
 <td>新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论</td>
 </tr>
 </tbody></table>
 </div>

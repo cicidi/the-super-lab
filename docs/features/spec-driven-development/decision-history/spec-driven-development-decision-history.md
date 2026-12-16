@@ -148,6 +148,8 @@ last_verified: 2026-12-12
 
 **规则（续）。** 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。
 
+**规则（补）。** 只统计问到的条目，模型多答的编号不算；语料里每个文件标出行数。pre-push hook 遇到没通过的条目，把新结论留在工作区，等 Claude 核对后再提交。
+
 **代价。** 写文档和判分的都是 Claude，换一家模型复核的好处没有了。`claude -p` 不能设温度，5 次投票可能更分散（推断）。Claude 核对 `claude_audit` 时，同一家模型的偏差标为 Unverified。
 
 **放弃的方案。** 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：TST-L 就没了。
@@ -1265,3 +1267,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
 | 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
 | 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
+| 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
