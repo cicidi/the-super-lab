@@ -51,7 +51,7 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 只要有一行 `QUES-*` 的 Blocking 列是 `yes` 或 `是`，就停下（不看目前答案一栏，ARD-M），列出这些 QUES，不开任何工单。
 这条规则来自 `import-skills/wayfinder/SKILL.md`；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。
 
-**DSGN-C 读 tracker 配置。** 先用 walter-worker 的命令 `coworker tracker resolve` 输出的 JSON（walter-worker install-and-uninstall 的 DSGN-E）：它先看项目 CLAUDE.local.md 的 `tracker:` 一行，再看 walter-worker 的 `tracker_repo` 选项，都没有就用本地，不读全局 CLAUDE.md。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
+**DSGN-C 读 tracker 配置。** 先用 walter-worker 的命令 `coworker tracker resolve` 输出的 JSON（walter-worker install-and-uninstall 的 DSGN-E）：它先看项目 CLAUDE.local.md 的 `tracker:` 一行，再看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行，再看 walter-worker 的 `tracker_repo` 选项，都没有就用本地。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
 两处都没有时用 local。值不是这四种之一时，停下报错，不猜。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。

@@ -27,7 +27,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 用私有仓库，是因为代码仓库可能是公开的：issue 写在公开仓库里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来。
 
-skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；再没有就用本地 tracker。这条路不读全局的 `~/.claude/CLAUDE.md`。它同时给出本机的 `host:` 标签（PIPE-H-B）。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
+skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 1. 项目的 `CLAUDE.local.md`；
 2. 全局的 `~/.claude/CLAUDE.md`；
