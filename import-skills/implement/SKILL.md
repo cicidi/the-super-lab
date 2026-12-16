@@ -44,7 +44,8 @@ with the work, one ticket at a time. The next session (often on another branch
 or worktree) reads the tracker to find where to continue, so a ticket that is
 finished but not marked is work someone will start again.
 
-The tracker is the `tracker:` line: the project's `CLAUDE.local.md` first, then
+The tracker is the one /spec-ticket step 3 finds: `coworker tracker resolve`, or
+without it the `tracker:` line: the project's `CLAUDE.local.md` first, then
 `~/.claude/CLAUDE.md` (`local` when neither has one). In SDD it is the private
 repo `github:cicidi/agent-job-tracker`. Every tracker change goes through the
 operations in /spec-ticket's "Claim, handoff, resume" section (SDD ARD-CT).
@@ -115,11 +116,12 @@ results"). Marks are the one edit of the spec made without /spec-write.
 
 ## Skill Dependencies
 
-Classify the change before touching the spec. `skills/spec-organize/CONTENT-PRIORITY.md`
-and `skills/spec-organize/AUTHORITY-BY-CONCERN.md` define the difference between a
+Classify the change before touching the spec. `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/CONTENT-PRIORITY.md`
+and `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/AUTHORITY-BY-CONCERN.md` define the difference between a
 behavior change and an implementation-only change. Refactoring, renaming, internal
 optimization, and framework migration do not require a spec edit; a change to
 externally observable behavior does — make that spec edit with /spec-write.
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; where it is left as written (a copied install), it means the the-super-lab checkout.
 
 When code and spec disagree, do not silently rewrite either one. Report the
 conflict, show the evidence on both sides, and ask.

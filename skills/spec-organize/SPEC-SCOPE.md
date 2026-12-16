@@ -1,6 +1,6 @@
 # Spec Scope, Size, and Context
 
-Path, permission, and evidence: `SPEC-STANDARD.md` chapters 1–3. Expression: `skills/spec-html-standard/SPEC-PRESENTATION.md`.
+Path, permission, and evidence: `SPEC-STANDARD.md` chapters 1–3. Expression: `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
 
 ## What a spec is for
 

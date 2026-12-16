@@ -6,7 +6,9 @@ commit message:
 
   tracker  a `Tracker:` line naming the map issue or ticket this work belongs
            to: `owner/repo#12` (or `#12`), a GitHub issue URL, a Jira key such as
-           `SDD-12`, or `local:<path>` of an existing local map or ticket file
+           `SDD-12`, or `local:<path>` of an existing local map or ticket file, inside
+           the repo or under the local tracker `~/.coworker/tracker/` (walter-worker
+           install-and-uninstall DSGN-E)
   review   a `Spec-Review:` line: the path of a review report under a
            `raw/review/` directory, or `skipped by user`
 
@@ -93,7 +95,8 @@ def check_tracker(root: Path, message: str) -> list[str]:
     hint = [
         "add a line naming the map issue or ticket this work belongs to (ARD-CT):",
         "  Tracker: cicidi/agent-job-tracker#12",
-        "  Tracker: local:<path of an existing local map or ticket file>   (offline only)",
+        "  Tracker: local:<path of an existing local map or ticket file>   (offline only;",
+        "           in the repo or under ~/.coworker/tracker/)",
     ]
     if not found:
         return ["this commit changes spec docs and its message has no `Tracker:` line.", *hint]
@@ -101,10 +104,14 @@ def check_tracker(root: Path, message: str) -> list[str]:
     if TRACKER_REF.match(value):
         return []
     if value.startswith("local:"):
-        path = Path(value[len("local:"):].strip())
+        path = Path(value[len("local:"):].strip()).expanduser()
         if path.parts and not path.is_absolute():
             full = (root / path).resolve()
             if full.is_relative_to(root.resolve()) and full.is_file():  # may be gitignored, never outside the repo
+                return []
+        if path.is_absolute():
+            tracker = (Path.home() / ".coworker/tracker").resolve()  # the local tracker folder (DSGN-E)
+            if path.resolve().is_relative_to(tracker) and path.is_file():
                 return []
     return [f"`Tracker: {value}`: not an issue reference or an existing local file.", *hint]
 

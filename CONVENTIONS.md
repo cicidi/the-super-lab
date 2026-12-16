@@ -80,6 +80,17 @@ Deployment runs through `walter-worker/setup/install.sh`, which updates this
 repository in place and then deploys the skills of all three directories to all
 three harnesses.
 
+In Claude Code the repository is also installed as two plugins from walter-worker's
+marketplace: `the-super-lab` (`skills/` and `import-skills/`, plugin root = the
+repository root) and `the-super-lab-personal` (`personal-skills/`, plugin root =
+that folder). Claude Code copies a plugin into its cache, so:
+
+- A skill names a file outside its own folder as `${CLAUDE_PLUGIN_ROOT}/<path from the plugin root>`,
+  never as `../...`, and says once what the variable means when it is not filled in
+  (a copied install). `tools/check_skills.py` checks that each such path exists.
+- Plugin skills are called with the plugin name as a prefix (`/the-super-lab:spec-write`).
+  Skills still name each other by the bare name, which also works in a copied install.
+
 Never create or edit skills directly in deployed copies — changes will be
 lost on next install/sync.
 

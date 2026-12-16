@@ -29,7 +29,7 @@ When user asks “where am I on spec?”:
 
 ## Eval (optional, local models)
 
-See **`skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md`**. Pipeline does not invoke models; **spec-organize** owns the interview loop.
+See **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md`**. Pipeline does not invoke models; **spec-organize** owns the interview loop.
 
 ## External samples
 

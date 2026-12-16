@@ -15,11 +15,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claude_cli  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "skills/spec-organize/tests"
@@ -35,8 +36,7 @@ def flag_on(name: str, default: bool = True) -> bool:
         return json.loads((Path.home() / ".coworker" / "flags.json").read_text(encoding="utf-8")).get(name, default) is True
     except (OSError, ValueError, AttributeError):
         return default
-API = "https://api.deepseek.com/chat/completions"
-MODEL = "deepseek-flash"
+MODEL = claude_cli.MODEL
 DOCS = {
     "prd": "prd/iphone-purchase-prd.md",
     "design": "design/iphone-purchase-design.md",
@@ -69,35 +69,7 @@ Rules:
 
 
 def call(prompt: str) -> dict:
-    body = json.dumps(
-        {
-            "model": MODEL,
-            "temperature": 0.3,
-            "max_tokens": 64000,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": prompt},
-            ],
-        }
-    ).encode()
-    req = urllib.request.Request(
-        API,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {os.environ['DEEPSEEK_API_KEY']}",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=900) as resp:
-        data = json.load(resp)
-    choice = data["choices"][0]
-    if choice.get("finish_reason") not in (None, "stop"):
-        print(f"warning: finish_reason={choice.get('finish_reason')}", file=sys.stderr)
-    text = choice["message"]["content"].strip()
-    start = text.find("{")
-    payload, _ = json.JSONDecoder().raw_decode(text[start:])
-    return payload
+    return claude_cli.ask(prompt, SYSTEM, MODEL, max_output=64000)
 
 
 def build_prompt(grill: list[str] | None = None) -> str:
@@ -173,8 +145,8 @@ def main() -> None:
     ap.add_argument("--grill", default="", help="comma-separated extra skills (name, or name/METHOD for one method file), TST-J configs")
     args = ap.parse_args()
     grill = [s.strip() for s in args.grill.split(",") if s.strip()]
-    if "DEEPSEEK_API_KEY" not in os.environ:
-        sys.exit("DEEPSEEK_API_KEY not set")
+    if not claude_cli.available():
+        sys.exit("the claude CLI is not on PATH")
     run_id = args.run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     prompt = build_prompt(grill)
     out = TESTS / "runs" / run_id

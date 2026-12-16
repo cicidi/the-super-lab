@@ -39,9 +39,11 @@ metadata:
 
 # spec-ticket
 
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
 Turn an impl-plan into tickets: one **parent** per feature, one **child** per `IMPL-*`.
 One-way only: the tracker never writes back into spec docs.
-Spec and rationale: `docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md` (DSGN-A…O).
+Spec and rationale: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md` (DSGN-A…O).
 If this file and the design disagree, the design wins.
 
 ## Inputs
@@ -65,8 +67,21 @@ No design file or no Open Questions table → nothing blocks; say so in the repo
 
 ### 3. Tracker (DSGN-C)
 
-Look for a line `tracker: <value>` in the project's `CLAUDE.local.md`, then in `~/.claude/CLAUDE.md`;
-the first one found wins (shared with wayfinder and implement). Neither → `local`.
+Ask walter-worker first (shared with wayfinder and implement):
+`coworker tracker resolve --project "$(git rev-parse --show-toplevel)"`. It applies walter-worker's
+tracker order (install-and-uninstall DSGN-E: the project's own `tracker:` line, then the
+`tracker_repo` option when that repo is private and `gh` is logged in, else the local tracker) and
+prints one JSON object: `{"kind", "repo", "path", "host_label", "source", "message"}`.
+- `kind` `github` → GitHub issues of `repo` (`owner/repo`; empty → the current repo); `jira` → Jira;
+  `local` → the local tracker under `path` (normally `~/.coworker/tracker`).
+- `host_label` (`host:<machine name>`) → the host label of the github adapter.
+- `message` not empty → tell the user and put it at the top of the report, word for word.
+
+**Fallback.** When `coworker` is not on PATH, has no `tracker` command, exits non-zero, or does not
+print one JSON object: look for a line `tracker: <value>` in the project's `CLAUDE.local.md`,
+then in `~/.claude/CLAUDE.md`; the first one found wins. Neither → `local`, with the local tracker under
+`~/.coworker/tracker`. The host label is `host:` plus the `name:` value of `~/.coworker/machine.yaml`;
+with no such file, create issues without a host label and say so in the report.
 Values: `github` (the current repo's issues), `github:<owner>/<repo>` (that repo's issues; SDD uses
 `github:cicidi/agent-job-tracker`, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
 In an SDD repo (one with `docs/features/spec-driven-development/`), falling back to `local` is
@@ -127,8 +142,9 @@ two existing tickets that were not added (step 7.4).
 
 Titles: parent `[<f>] feature`; child `[<f>] IMPL-X — <IMPL title>`. Label `ready-for-agent` on children only
 (GitHub: only if the repo has it — `gh label list --json name`; otherwise skip and report).
-GitHub: every issue also gets `feature:<f>`, and children get `project:<code repo>` (the name of the
-repo the code lives in); create a missing one with `gh label create <name> --force` (ARD-T).
+GitHub: every issue also gets `feature:<f>` and the host label `<host>` from step 3, and children get
+`project:<code repo>` (the name of the repo the code lives in); create a missing one with
+`gh label create <name> --force` (ARD-T).
 
 Parent body — links only, no copied content. List only the docs that exist; on github/jira the
 paths become full URLs (see Links below):
@@ -170,7 +186,9 @@ All three implement: **find** (by exact title), **create** (with parent and bloc
 
 ### local (DSGN-J)
 
-Dir: `<feature dir>/raw/state/spec-ticket/issues/` (gitignored with `docs/features/**/raw/`).
+Dir: `<path>/<f>/issues/`, where `<path>` is the local tracker root from step 3 (normally
+`~/.coworker/tracker`); it is outside every repository and stays on this machine. wayfinder's
+local map and briefs share the folder (`<path>/<f>/map.md`, `issues/NN-<slug>.md`).
 Parent file `_feature.md`; child file `IMPL-X-<slug>.md`, or `IMPL-X.md` when the slug is empty.
 Slug: lowercase the IMPL title (the part after `IMPL-X — `), replace each run of non-`a-z0-9`
 chars with `-`, trim `-`.
@@ -195,11 +213,19 @@ Needs gh ≥ 2.94 and `gh auth status` OK; otherwise stop (no fallback to local)
 
 - repo: `github:<owner>/<repo>` → add `--repo <owner>/<repo>` to every `gh issue` / `gh label` call.
   The Source and doc links still point at the **code** repo (`gh repo view` without `--repo`).
-- find: `gh issue list --state all --label "feature:<f>" --json number,title --limit 1000`, exact title match.
+- host label: `<host>` is `host_label` from step 3, such as `host:laptop`. Before the first create,
+  `gh label create "<host>" --force`. Every issue this skill creates gets `--label "<host>"`, so each
+  machine has its own issues for a feature.
+- **Host filter on every query.** Never pass `--label "<host>"` to `gh issue list`. Query by
+  `feature:<f>` (and the other labels the step names), add `labels` to `--json`, then keep only the
+  issues whose labels include `<host>` or include no label starting with `host:` (issues made before
+  host labels existed). With no host label (fallback, no `machine.yaml`), keep every issue.
+- find: `gh issue list --state all --label "feature:<f>" --json number,title,labels --limit 1000`,
+  host filter, exact title match.
   Label queries lag a few seconds behind a create (seen 2026-12-07): when a find right after a
   create returns nothing, wait 5 seconds and retry once before creating, so no duplicate is made.
-- parent: `gh issue create --title "[<f>] feature" --body-file <tmp> --label "feature:<f>"` (no `ready-for-agent`)
-- child: `gh issue create --title "<title>" --body-file <tmp> --parent <P> --label "feature:<f>" --label "project:<code repo>" [--blocked-by n1,n2] [--label ready-for-agent]`
+- parent: `gh issue create --title "[<f>] feature" --body-file <tmp> --label "feature:<f>" --label "<host>"` (no `ready-for-agent`)
+- child: `gh issue create --title "<title>" --body-file <tmp> --parent <P> --label "feature:<f>" --label "<host>" --label "project:<code repo>" [--blocked-by n1,n2] [--label ready-for-agent]`
 - add edge: `gh issue edit <old> --add-blocked-by <new>`
 - Old self-hosted GitHub rejects `--blocked-by` / `--parent`: create without them and write
   `Blocked by: #n1, #n2` / `Parent: #P` lines into the body instead.
@@ -251,19 +277,22 @@ A ticket found by search (not created in this run) gets `found <date>` in the `c
 
 A feature spans many branches, worktrees and sessions; its progress and handoff live in the
 tracker so every worktree sees them (SDD ARD-CT). Formats and timing are in the SDD pipeline
-design part `docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`
+design part `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`
 (PIPE-H-B to PIPE-H-F); this section is how to run them. wayfinder and implement call these
 operations instead of touching the tracker themselves.
 
 Read the tracker as in step 3. Below, `R` is the tracker repo (`github:<owner>/<repo>`, or the
 current repo for plain `github`) and every `gh` call carries `--repo R`. `<branch>` is
 `git branch --show-current`; `<worktree>` is the folder name of `git rev-parse --show-toplevel`
-(never the full path); `<time>` is UTC ISO 8601.
+(never the full path); `<time>` is UTC ISO 8601. `<host>` and the host filter are as in the github
+adapter: every issue created here carries `<host>`, and every list or find keeps only this
+machine's issues and the old ones with no `host:` label.
 
 **Anchor issue.** A feature has exactly one main issue (SDD ARD-DC); tickets hang under it and its
 handoffs are comments on it. The `Tracker issue:` line in the checkout's `CLAUDE.local.md` names it.
 No such line → its map issue: open, labels `wayfinder:map` and
-`feature:<f>` (`gh issue list --label wayfinder:map --label "feature:<f>" --state open --json number,title`).
+`feature:<f>` (`gh issue list --label wayfinder:map --label "feature:<f>" --state open --json number,title,labels`,
+then the host filter).
 No map → the parent ticket `[<f>] feature`. Neither → `handoff` and `ticket` create the parent
 first (step 7.1, links only); `resume` creates nothing and reports that the feature has no tracker
 record yet. The main issue never changes: when a feature with a parent ticket later needs a map, wayfinder
@@ -272,13 +301,13 @@ adds the map labels and body to that same issue. After finding or creating it, r
 
 `<f>` is the feature's own slug (a sub-feature uses its own name, as in its frontmatter). It comes
 from the user, the active feature in `CLAUDE.local.md`, or the spec path; if none names it, ask.
-GitHub label names are at most 50 characters. A missing label (`feature:<f>`, `project:<repo>`,
+GitHub label names are at most 50 characters. A missing label (`feature:<f>`, `project:<repo>`, `<host>`,
 `claimed`, `wayfinder:<type>`) is created with `gh label create <name> --force` before use.
 
 ### ticket — one ticket for clear, small work
 
 When the work has no open decisions and no impl-plan (SDD: wayfinder makes no map for it):
-`gh issue create --title "[<f>] <what>" --body-file <tmp> --label "feature:<f>" --label "project:<code repo>" --parent <parent>`.
+`gh issue create --title "[<f>] <what>" --body-file <tmp> --label "feature:<f>" --label "<host>" --label "project:<code repo>" --parent <parent>`.
 Body: what to do, a `Verify:` line, and `Generated by spec-ticket.` The parent is the anchor
 issue, the map included; only a feature with neither gets a parent ticket first.
 
@@ -344,7 +373,8 @@ them, and the next session takes them over.
 
 1. Find the anchor issue; read it with `gh issue view <n> --comments`.
 2. Take the newest comment that starts with `## Handoff`, and list the feature's open issues
-   that carry `claimed` (`gh issue list --label "feature:<f>" --label claimed --state open`).
+   that carry `claimed` (`gh issue list --label "feature:<f>" --label claimed --state open --json number,title,labels`,
+   then the host filter).
    Also list `branch:` registrations and handoffs from other branches newer than that handoff:
    those worktrees may still be active, so do not take their live claims.
 3. Register this branch: `gh issue comment <anchor> --body "branch: <branch> @ <worktree> — <goal of this session>"`.
@@ -355,7 +385,8 @@ comment bodies into real newlines and break the JSON (seen 2026-12-07).
 
 ### local tracker (offline and tests)
 
-The anchor is `.scratch/<f>/map.md` (wayfinder) or `<feature dir>/raw/state/spec-ticket/issues/_feature.md`.
+The anchor is `<path>/<f>/map.md` (wayfinder) or `<path>/<f>/issues/_feature.md`, with `<path>`
+the local tracker root from step 3 (normally `~/.coworker/tracker`).
 claim = set `Status: claimed` plus a line `Claimed-by: <branch> @ <worktree> <time>` under the
 `Status:` line; done = `Status: done`; handoff = append the `## Handoff` block to the
 anchor file; resume = read the last `## Handoff` block. Nothing here is committed.

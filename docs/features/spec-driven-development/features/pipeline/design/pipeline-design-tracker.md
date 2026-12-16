@@ -27,7 +27,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 用私有仓库，是因为代码仓库可能是公开的：issue 写在公开仓库里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来。
 
-skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
+skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 1. 项目的 `CLAUDE.local.md`；
 2. 全局的 `~/.claude/CLAUDE.md`；
@@ -38,7 +38,7 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 | `tracker: github:cicidi/agent-job-tracker` | 用这个 GitHub 仓库的 issue（SDD 的默认写法） |
 | `tracker: github` | 用当前代码仓库自己的 issue（旧写法，仍然支持） |
 | `tracker: jira` | 用 Jira |
-| `tracker: local` | 用本地 markdown 文件，只给测试和离线时用 |
+| `tracker: local` | 用本地 markdown 文件，放在仓库外的 `~/.coworker/tracker/<f>/`，只给测试和离线时用 |
 
 ## PIPE-H-B — issue 和标签
 
@@ -50,6 +50,8 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 | ticket（impl-plan 的一步，或一个清楚的小改动） | 总 issue（地图，没有时是母工单）的子 issue | `feature:<f>`、`project:<代码仓库>` |
 
 每个 issue 都必须带 `feature:<f>` 标签。读 tracker 时一律按这个标签过滤，免得读进别的 feature 的 issue。ticket 另外带 `project:<代码仓库>`，说明代码改在哪个仓库。feature 名字还没定时，标签用暂定名；定了以后把标签改成正式名。
+
+每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再只留带本机标签或没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 
 子 issue（sub-issue）是挂在一个上级 issue 下面的 issue；blocked-by 表示「这个 issue 要等另一个关闭才能开始」，两种关系都是 GitHub 自带的。`<f>` 是 feature 自己的名字（sub-feature 用自己的名字）。GitHub 的标签名最长 50 个字符。
 
@@ -117,7 +119,7 @@ spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-desi
 
 改了 `docs/features/` 下 spec 文档的提交，提交说明要有一行 `Tracker:`，指向这次工作所属的地图 issue 或 ticket，例如 `Tracker: cicidi/agent-job-tracker#12`。git 钩子只检查这一行的格式，不联网（ARD-CT 改 ARD-CQ）。
 
-用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件，例如 `.scratch/` 下的）。
+用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件），或本地 tracker `~/.coworker/tracker/` 下存在的文件（写成 `local:~/.coworker/tracker/...` 或绝对路径）。
 
 ## PIPE-H-H — 旧的本地地图
 
@@ -130,3 +132,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 2026-12-07 | 初版：tracker 放在私有仓库，认领、交接清单、接手和 `Tracker:` 一行的规则（ARD-CT） |
 | 2026-12-14 | 交接加四项；一个 feature 只有一个总 issue（ARD-DC） |
 | 2026-12-14 | 交接里命令写完整，路径写绝对路径（ARD-DD） |
+| 2026-12-16 | PIPE-H-A 先问 `coworker tracker resolve`（写明它的顺序和何时退回 `tracker:` 一行），本地 tracker 在 `~/.coworker/tracker/`；PIPE-H-B 加 `host:` 标签，写明机器名从哪来、为什么分机器；PIPE-H-G 接受本地 tracker 的路径（walter-worker install-and-uninstall 的 ARD-G、DSGN-E） |
