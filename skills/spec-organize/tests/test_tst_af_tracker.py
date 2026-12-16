@@ -1,4 +1,5 @@
-"""TST-AF: wayfinder, spec-ticket and implement state the tracker and handoff rules (parent ARD-CT, ARD-DC)."""
+"""TST-AF: wayfinder, spec-ticket and implement state the tracker and handoff rules (parent ARD-CT, ARD-DC;
+host label and local tracker folder: walter-worker install-and-uninstall DSGN-E)."""
 
 from pathlib import Path
 
@@ -27,6 +28,11 @@ REQUIRED = {
         "resume registers the branch": "branch: <branch> @ <worktree>",
         "one ticket for clear small work": "### ticket — one ticket for clear, small work",
         "doc links stay on the code repo": "still point at the **code** repo",
+        "tracker comes from coworker first": "coworker tracker resolve --project",
+        "fallback when coworker cannot answer": "has no `tracker` command, exits non-zero",
+        "issues carry the host label": "--label \"<host>\"",
+        "old issues without a host label are still found": "include no label starting with `host:`",
+        "local tracker outside the repo": "`<path>/<f>/issues/`",
     },
     "wayfinder": {
         "feature, branch, session": "**Feature, branch, session.**",
@@ -37,6 +43,10 @@ REQUIRED = {
         "queries filter by feature": "**Every query filters by `feature:<f>`**",
         "handoff before stopping": "run spec-ticket `handoff` on the map",
         "a parent ticket becomes the map": "turn that issue into the\nmap",
+        "tracker comes from coworker first": "coworker tracker resolve --project",
+        "maps and briefs carry the host label": "`host_label` label",
+        "queries keep old issues with no host label": "no `host:` label at all",
+        "local layout under the coworker tracker": "`<path>/<f>/issues/NN-<slug>.md`",
     },
     "implement": {
         "resume first": "run spec-ticket\n  `resume`",
