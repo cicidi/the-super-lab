@@ -9,6 +9,11 @@ these need no frontmatter), for:
   skill-ref    every `/name` in backticks names a skill that exists
   link         every relative markdown link resolves to a file
   repo-path    every `skills/...`, `import-skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
+  plugin-path  every `${CLAUDE_PLUGIN_ROOT}/...` path exists in the plugin the file ships in: the repo root for
+               skills/ and import-skills/, personal-skills/ for personal skills
+  escape       no relative link leaves the skill's folder: Claude Code copies a plugin into its cache, so a
+               path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
+               DSGN-A of walter-worker)
   import       a skill in import-skills/ has `source_author`, `source_url` and the author's LICENSE file;
                a skill elsewhere has no `source_author` other than this repo's owner
   home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
@@ -36,6 +41,7 @@ EXTERNAL = {
 SKILL_REF = re.compile(r"(?<![\w.~/:<-])/([a-z][a-z0-9-]*[a-z0-9])(?![\w/.-])")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 REPO_PATH = re.compile(r"`((?:skills|import-skills|personal-skills|tools)/[^`\s*<>{}]+)`")
+PLUGIN_PATH = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^`\s*<>{}\"')]+)")
 HOME_PATH = re.compile(r"/(?:home|Users)/[a-z][\w.-]*/")
 README_ROW = re.compile(r"^\| \[[^\]]+\]\(((?:[a-z]+-)?skills/[a-z0-9-]+)/\)", re.M)
 FENCE = re.compile(r"^(```|~~~)")
@@ -110,6 +116,10 @@ def check_import(path, folder, text):
 
 def check_body(path, text, known, retired_re):
     out = []
+    folder = (ROOT / path).parent.resolve()
+    skill_dir = folder
+    in_skill = folder.parent.name in SKILL_ROOTS and folder.parent.parent == ROOT.resolve()
+    plugin_root = ROOT / "personal-skills" if folder.parent.name == "personal-skills" else ROOT
     for no, line in enumerate(text.splitlines(), 1):
         for found in HOME_PATH.findall(line):
             out.append(f"{path}:{no} home-path: {found} is a path on one machine")
@@ -135,6 +145,12 @@ def check_body(path, text, known, retired_re):
             file = target.split("#", 1)[0]
             if file and not (ROOT / path.parent / file).exists():
                 out.append(f"{path}:{no} link: {target} does not resolve")
+            elif file and in_skill and not (ROOT / path.parent / file).resolve().is_relative_to(skill_dir):
+                out.append(f"{path}:{no} escape: {target} leaves the skill folder; write ${{CLAUDE_PLUGIN_ROOT}}/...")
+        for rel in PLUGIN_PATH.findall(line):
+            rel = rel.split("#", 1)[0].rstrip(".,;:")
+            if not (plugin_root / rel).exists():
+                out.append(f"{path}:{no} plugin-path: {rel} does not exist under {plugin_root.relative_to(ROOT) or '.'}/")
         for rel in REPO_PATH.findall(line):
             rel = rel.split("#", 1)[0].split(":", 1)[0].rstrip(".,)")
             if not (ROOT / rel).exists():

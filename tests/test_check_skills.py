@@ -103,3 +103,40 @@ def test_readme_and_the_folders_must_agree(tmp_path, capsys, monkeypatch):
     assert "skills/demo is not listed" in out and "personal-skills/gone is listed but does not exist" in out
     (tmp_path / "README.md").write_text("| [demo](skills/demo/) | x |\n", encoding="utf-8")
     assert check_skills.main([]) == 0
+
+
+def _plugin_repo(tmp_path, monkeypatch, root, method_text):
+    """A skill in <root>/demo of a fake repo, with one standard file in skills/other/."""
+    (tmp_path / "skills/other").mkdir(parents=True)
+    (tmp_path / "skills/other/STANDARD.md").write_text("x\n", encoding="utf-8")
+    (tmp_path / "personal-skills/tool").mkdir(parents=True)
+    (tmp_path / "personal-skills/tool/run.py").write_text("x\n", encoding="utf-8")
+    d = tmp_path / root / "demo"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    (d / "METHOD.md").write_text(method_text, encoding="utf-8")
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    return d
+
+
+def test_plugin_root_paths_must_exist_in_the_plugin(tmp_path, capsys, monkeypatch):
+    """skills/ and import-skills/ ship with the repo root as the plugin root (install-and-uninstall DSGN-A)."""
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/STANDARD.md`.\n")
+    assert check_skills.main([str(d)]) == 0
+    (d / "METHOD.md").write_text("# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/GONE.md`.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 plugin-path: skills/other/GONE.md does not exist" in capsys.readouterr().out
+
+
+def test_personal_skills_have_personal_skills_as_their_plugin_root(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "personal-skills", "# Method\n\nRun `${CLAUDE_PLUGIN_ROOT}/tool/run.py`.\n")
+    assert check_skills.main([str(d)]) == 0
+    (d / "METHOD.md").write_text("# Method\n\nRun `${CLAUDE_PLUGIN_ROOT}/personal-skills/tool/run.py`.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "plugin-path: personal-skills/tool/run.py does not exist under personal-skills/" in capsys.readouterr().out
+
+
+def test_a_relative_link_out_of_the_skill_folder_is_reported(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nSee [the standard](../other/STANDARD.md).\n")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 escape: ../other/STANDARD.md leaves the skill folder" in capsys.readouterr().out

@@ -82,5 +82,5 @@ tracker, API documentation, and code comments. Pick one authoritative source,
 generate the others, delete the duplicate, or give each document a distinct
 purpose. The goal is not that every document agrees; it is that no fact is
 maintained twice. Duplicate and outdated files under `raw/` and `research/` are
-cleaned up as `docs/features/spec-driven-development/features/spec-cleanup/` says
+cleaned up as `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/spec-cleanup/` says
 (steps: `CLEANUP.md`).

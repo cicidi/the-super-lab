@@ -6,7 +6,7 @@ cleanup list is waiting under `docs/state/spec-cleanup/`.
 Files there that are more than 90 days old and that nothing cites are cleaned up
 from time to time. A script makes the list, you read the files on it, and a
 person confirms and runs the second script. Rules and reasons:
-`docs/features/spec-driven-development/features/spec-cleanup/` in the-super-lab.
+`${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/spec-cleanup/` in the-super-lab.
 
 ## Never
 
