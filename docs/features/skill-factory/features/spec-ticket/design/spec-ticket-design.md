@@ -51,7 +51,7 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 只要有一行 `QUES-*` 的 Blocking 列是 `yes` 或 `是`，就停下（不看目前答案一栏，ARD-M），列出这些 QUES，不开任何工单。
 这条规则来自 `import-skills/wayfinder/SKILL.md`；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。
 
-**DSGN-C 读 tracker 配置。** 按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
+**DSGN-C 读 tracker 配置。** 先用 walter-worker 的命令 `coworker tracker resolve` 输出的 JSON（walter-worker install-and-uninstall 的 DSGN-E）：它先看项目 CLAUDE.local.md 的 `tracker:` 一行，再看 walter-worker 的 `tracker_repo` 选项，都没有就用本地，不读全局 CLAUDE.md。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
 两处都没有时用 local。值不是这四种之一时，停下报错，不猜。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
@@ -89,14 +89,15 @@ impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关�
 **DSGN-I GitHub 适配器。** 用 gh 命令行（2.94 以上，本机 2.101）操作 `github:<owner>/<repo>` 指定的仓库，只写 `github` 时操作当前仓库（PRD-B、ARD-K、ARD-T）。
 查找：`gh issue list --state all --label feature:<f> --json number,title --limit 1000`，按标题精确匹配。
 每个 issue 都加 `feature:<f>` 标签，IMPL 工单再加 `project:<代码仓库>`；标签不存在时先建（ARD-T）。
+每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值；查询只留带本机标签或没有 `host:` 标签的 issue，没有机器名时不加标签也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 创建：`gh issue create --parent <母工单号> --blocked-by <编号>`，创建时直接带上子工单和依赖关系（DSGN-N）。
 只有旧的自建 GitHub（GHES）不认这些参数时，才退回在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q）。
 gh 没装或没登录时，停下并提示，不自动退回本地。
 
-**DSGN-J 本地适配器。** 每张工单一个文件：`docs/features/<f>/raw/state/spec-ticket/issues/IMPL-X-<slug>.md`，和 wayfinder 的进度图同在 `raw/state/` 下（PRD-B、ARD-J）。
+**DSGN-J 本地适配器。** 每张工单一个文件：`~/.coworker/tracker/<f>/issues/IMPL-X-<slug>.md`，和 wayfinder 的本地地图同在仓库外的 `~/.coworker/tracker/<f>/` 下（PRD-B、ARD-J；walter-worker install-and-uninstall 的 DSGN-E）。
 slug 是标题转小写后，非 `a-z0-9` 的连续字符换成一个短横线、去掉首尾短横线；结果为空（如纯中文标题）就省略，文件名为 `IMPL-X.md`。文件名带 IMPL ID，所以文件名本身就是对应关系，本地模式不用对应表；"查找"就是看文件在不在。
 母工单是同目录的 `_feature.md`；每个 IMPL 文件带一行 `Parent: _feature`（DSGN-N）。
-"Blocked by"行写被依赖工单的 IMPL ID 和文件名。`docs/features/**/raw/` 被 git 忽略（`.gitignore`）。
+"Blocked by"行写被依赖工单的 IMPL ID 和文件名。这个目录在仓库外，不会被提交。
 
 **DSGN-K Jira 适配器。** 用 Jira REST API v3（curl 调用），连接信息来自环境变量（PRD-G、ARD-I）：
 JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个就停下，不退回本地。
@@ -212,3 +213,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-11-24 | Testing Decisions 记下本地、GitHub、模拟 Jira 的实测结果 |
 | 2026-12-14 | DSGN-N、DSGN-O：一个 feature 一个总 issue，交接时机见 PIPE-H-L（spec-driven-development 的 ARD-DC） |
 | 2026-12-14 | DSGN-O：交接里命令写完整、路径写绝对路径；人和依赖写进 feature 记录（spec-driven-development 的 ARD-DD） |
+| 2026-12-16 | DSGN-C 先问 `coworker tracker resolve`；DSGN-I 加 `host:` 标签和过滤；DSGN-J 本地目录搬到 `~/.coworker/tracker/<f>/issues/`（walter-worker install-and-uninstall 的 ARD-G、DSGN-E；本篇 ARD-J、ARD-T 加「后来的修改」） |

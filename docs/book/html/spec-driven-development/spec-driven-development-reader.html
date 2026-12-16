@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 4aeff50 -->
+<!-- SDD reader · source .md · git 49686d9 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2481,10 +2481,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
 <h4 id="TST-AE">TST-AE — git 钩子检查 Tracker 和审查记录</h4>
-<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、也不是仓库里存在的本地文件时也拦下。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
-<p>结果：通过 2026-12-14</p>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker <code>~/.coworker/tracker/</code> 下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<p>结果：通过 2026-12-16</p>
 <h4 id="TST-AF">TST-AF — skill 写明 tracker 和交接的规则</h4>
-<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 读 <code>tracker:</code> 一行、issue 带 <code>feature:&lt;f&gt;</code> 标签、认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
+<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-AG">TST-AG — 状态和结果的写法</h4>
 <p><strong>目标：</strong> 写了状态的 <code>IMPL-*</code> 和写了结果的 <code>TST-*</code> 用的是 DSGN-E 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（ARD-CY）。<strong>判定：</strong> Python（<code>test_checks.py</code> 里名字以 <code>test_marks</code> 开头的测试）。</p>
@@ -2971,6 +2971,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-14</td>
 <td>TST-D 通过：Walter Chen 认可范例 <code>gold/v1/exemplar/iphone-purchase/</code></td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>TST-AE、TST-AF 跟上 <code>host:</code> 标签、<code>coworker tracker resolve</code> 和本地 tracker 目录（walter-worker install-and-uninstall 的 DSGN-E）；TST-AE 重跑通过</td>
 </tr>
 </tbody></table>
 </div>
@@ -3640,6 +3644,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p>用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。</p>
 <p>本条改的是 <a href="#ard-ch">ARD-CH</a> 里三处：地图目录放在 <code>raw/state/wayfinder/</code>、任务再小也建地图、CLAUDE 层只记地图路径；还有 ARD-CQ 的第一项检查，查地图改为查 <code>Tracker:</code> 一行。两条都不划掉（<a href="#ard-cr">ARD-CR</a>）。</p>
 <p><strong>后来的修改。</strong> <a href="#ard-dc">ARD-DC</a> 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。</p>
+<p><strong>后来的修改。</strong> walter-worker install-and-uninstall 的 ARD-G（DSGN-E，2026-12-16）改了三处：tracker 先由 <code>coworker tracker resolve</code> 决定；GitHub 上每个 issue 带 <code>host:&lt;机器名&gt;</code> 标签，所以同一个 feature 在每台机器上各有一个总 issue，同一台机器上的各个工作目录仍然互相看得到；「本地 markdown 布局」放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code>。</p>
 <a id="ard-cs"></a>
 <h4 id="ARD-CS">ARD-CS — 左侧目录对齐，字体一致</h4>
 <p><strong>原因。</strong> 序号是 12px，能展开的行用衬线字体，和标题不一样；展开符号排在标题前面，把能展开的行往右推了 24px，同一层对不齐。用户 2026-12-06 指出这两点，要求参考 Google 的做法。</p>
@@ -4350,6 +4355,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-14</td>
 <td>新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>ARD-CT 加「后来的修改」：tracker 先问 <code>coworker tracker resolve</code>，issue 带 <code>host:</code> 标签，本地 tracker 搬到 <code>~/.coworker/tracker/</code>（walter-worker install-and-uninstall 的 ARD-G）</td>
 </tr>
 </tbody></table>
 </div>
@@ -5201,7 +5210,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT）</td>
 </tr>
 </tbody></table>
-<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。工单草稿放在 <code>.scratch/&lt;feature&gt;/</code>，同样不提交。</p>
+<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。本地的工单放在仓库外的 <code>~/.coworker/tracker/&lt;feature&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）。</p>
 <h5 id="document-standard-DSGN-C">DSGN-C — 不能提交的文件</h5>
 <table><thead><tr>
 <th>路径</th>
@@ -5221,7 +5230,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 <tr>
 <td><code>.scratch/&lt;feature&gt;/</code></td>
-<td>工单等临时文件。它不在 <code>docs/features/</code> 下，但同样不能提交</td>
+<td>旧的工单等临时文件（现在放 <code>~/.coworker/tracker/</code>）。它不在 <code>docs/features/</code> 下，但同样不能提交</td>
 </tr>
 </tbody></table>
 <p>这些路径必须写进 <code>.gitignore</code> 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。</p>
@@ -5939,6 +5948,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-14</td>
 <td><code>report</code> 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>DSGN-B、DSGN-C：本地工单从 <code>.scratch/</code> 搬到仓库外的 <code>~/.coworker/tracker/</code>（walter-worker install-and-uninstall 的 DSGN-E）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

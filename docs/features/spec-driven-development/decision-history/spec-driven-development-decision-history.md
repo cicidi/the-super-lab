@@ -332,6 +332,8 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 
 **后来的修改。** [ARD-DC](#ard-dc) 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。
 
+**后来的修改。** walter-worker install-and-uninstall 的 ARD-G（DSGN-E，2026-12-16）改了三处：tracker 先由 `coworker tracker resolve` 决定；GitHub 上每个 issue 带 `host:<机器名>` 标签，所以同一个 feature 在每台机器上各有一个总 issue，同一台机器上的各个工作目录仍然互相看得到；「本地 markdown 布局」放在仓库外的 `~/.coworker/tracker/<f>/`。
+
 <a id="ard-cs"></a>
 
 ### ARD-CS — 左侧目录对齐，字体一致
@@ -1228,3 +1230,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
+| 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
