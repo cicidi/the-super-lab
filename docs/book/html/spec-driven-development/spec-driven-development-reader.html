@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 920d27c -->
+<!-- SDD reader · source .md · git 13f3e03 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1975,7 +1975,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AF、TST-AI 通过；walter-worker 的测试通过。</p>
 <h3 id="IMPL-AT">IMPL-AT — 交接加载、评测和判分的修复，加功能开关</h3>
-<p><strong>状态：</strong> 进行中：PR 还没合并</p>
+<p><strong>状态：</strong> 已完成 2026-12-16（the-super-lab PR #28，walter-worker PR #133）</p>
 <p><strong>目标：</strong> 交接没加载要说，自动交接两次失败发骨架（PIPE-H-L）；生成评测带上 skill 并改两轮（TST-E）；判分看规则有没有被执行（TST-L）。新加的行为和每个 skill 都有开关（PIPE-H-N、ARD-DF）。</p>
 <p><strong>依赖：</strong> 无。</p>
 <p><strong>挡住：</strong> 无。</p>
@@ -2516,7 +2516,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h4 id="TST-AK">TST-AK — 功能开关</h4>
 <p><strong>目标：</strong> 每个开关有默认值；在 dashboard 或命令行关掉后马上生效；关掉的 skill 被 hook 拦下，打开后照常能用（ARD-DF）。</p>
 <p><strong>判定：</strong> 自动：walter-worker 的 <code>tests/python/test_flags.py</code>，和 <code>test_handoff.py</code> 里骨架交接的三个测试。手工：在 dashboard 的 Flags 页关掉一个 skill，让 Claude 调用它，再打开。</p>
-<p>结果：未跑</p>
+<p>结果：通过 2026-12-16</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>TST-A：MUST 清单覆盖率不到 100% 就停。</li>

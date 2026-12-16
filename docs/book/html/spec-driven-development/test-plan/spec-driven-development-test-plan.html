@@ -325,7 +325,7 @@
 <h4 id="TST-AK"><a id="tst-ak"></a><a class="id-ref" href="#TST-AK">TST-AK</a> — 功能开关</h4>
 <p><strong>目标：</strong> 每个开关有默认值；在 dashboard 或命令行关掉后马上生效；关掉的 skill 被 hook 拦下，打开后照常能用（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DF">ARD-DF</a>）。</p>
 <p><strong>判定：</strong> 自动：walter-worker 的 <code>tests/python/test_flags.py</code>，和 <code>test_handoff.py</code> 里骨架交接的三个测试。手工：在 dashboard 的 Flags 页关掉一个 skill，让 Claude 调用它，再打开。</p>
-<p>结果：未跑</p>
+<p>结果：通过 2026-12-16</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a>：<span class="lvl lvl--must">MUST</span> 清单覆盖率不到 100% 就停。</li>
