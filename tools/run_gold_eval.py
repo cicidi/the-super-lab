@@ -4,7 +4,9 @@
   python3 tools/run_gold_eval.py --runs 3 [--run-id ID]
 
 Each run answers as spec-organize + spec-write would, using ONLY
-gold/v1/requirement.md and gold/v1/context.md (interview answers). Outputs land
+gold/v1/requirement.md and gold/v1/context.md (interview answers). The prompt
+carries spec-write's SKILL.md; what the score-1 checkers find is sent back for
+up to --repairs rounds (TST-E). Outputs land
 under skills/spec-organize/tests/runs/<run_id>/gold/run<N>/ and are gitignored
 (ARD-AD: runs are not committed).
 """
@@ -23,6 +25,16 @@ ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "skills/spec-organize/tests"
 GOLD = TESTS / "gold" / "v1"
 STANDARD = ROOT / "skills/spec-organize/SPEC-STANDARD.md"
+SKILL = ROOT / "skills/spec-write/SKILL.md"
+REPAIRS = 2  # rounds of "here is what the checkers found, fix only that"
+
+
+def flag_on(name: str, default: bool = True) -> bool:
+    """A switch on the coworker dashboard's Flags page (~/.coworker/flags.json); `default` when unset."""
+    try:
+        return json.loads((Path.home() / ".coworker" / "flags.json").read_text(encoding="utf-8")).get(name, default) is True
+    except (OSError, ValueError, AttributeError):
+        return default
 API = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-flash"
 DOCS = {
@@ -99,6 +111,7 @@ def build_prompt(grill: list[str] | None = None) -> str:
         extra += f"\n\nADDITIONAL SKILL `{name}`:\n{body.read_text(encoding='utf-8')}"
     return (
         f"{INSTRUCTIONS}\n\nSPEC-STANDARD:\n{STANDARD.read_text(encoding='utf-8')}\n\n"
+        f"SKILL `spec-write` (the skill under test):\n{SKILL.read_text(encoding='utf-8')}\n\n"
         f"REQUIREMENT:\n{(GOLD / 'requirement.md').read_text(encoding='utf-8')}\n\n"
         f"CONTEXT (interview answers):\n{(GOLD / 'context.md').read_text(encoding='utf-8')}\n"
         f"{extra}"
@@ -116,9 +129,46 @@ def write_run(base: Path, payload: dict) -> list[str]:
     return missing
 
 
+def findings(run: Path) -> list[str]:
+    """What the score-1 checkers find in one written run, one line each."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from score_run import CHECKS
+
+    return [
+        f"{doc.relative_to(run)}: {f.check}: {f.message}"
+        for doc in sorted(run.rglob("*.md"))
+        for fn in CHECKS.values()
+        for f in fn(doc)
+    ]
+
+
+def repair_prompt(prompt: str, payload: dict, found: list[str]) -> str:
+    return (
+        f"{prompt}\n\nYOUR PREVIOUS ANSWER:\n{json.dumps(payload, ensure_ascii=False)}\n\n"
+        "THE CHECKERS FOUND THESE PROBLEMS:\n" + "\n".join(f"- {f}" for f in found) + "\n\n"
+        "Fix only these problems and change nothing else. Answer with the same JSON keys, "
+        "each value the full markdown of one document."
+    )
+
+
+def generate(prompt: str, base: Path, repairs: int) -> tuple[list[str], list[str], int]:
+    """Write one run; feed checker findings back up to `repairs` times (TST-E)."""
+    payload = call(prompt)
+    missing = write_run(base, payload)
+    found = findings(base)
+    rounds = 0
+    while found and rounds < repairs:
+        rounds += 1
+        payload = call(repair_prompt(prompt, payload, found))
+        missing = write_run(base, payload)
+        found = findings(base)
+    return missing, found, rounds
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--repairs", type=int, default=REPAIRS if flag_on("gold-eval-repair") else 0)
     ap.add_argument("--run-id", default="")
     ap.add_argument("--grill", default="", help="comma-separated extra skills (name, or name/METHOD for one method file), TST-J configs")
     args = ap.parse_args()
@@ -129,9 +179,9 @@ def main() -> None:
     prompt = build_prompt(grill)
     out = TESTS / "runs" / run_id
     for i in range(1, args.runs + 1):
-        payload = call(prompt)
-        missing = write_run(out / "gold" / f"run{i}", payload)
-        status = "ok" if not missing else f"missing {missing}"
+        missing, found, rounds = generate(prompt, out / "gold" / f"run{i}", args.repairs)
+        status = "ok" if not (missing or found) else f"missing {missing}, {len(found)} finding(s)"
+        status += f", {rounds} repair round(s)"
         print(f"run {i}/{args.runs}: {status}", flush=True)
     print(f"wrote {out.relative_to(ROOT)}")
 
