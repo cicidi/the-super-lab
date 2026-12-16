@@ -363,10 +363,10 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | context 包 | 模拟「人」的资料。评测时 AI 追问问题，只能从这里找答案 |
 | exemplar（范例） | 被认可的一份优秀产出 |
 | annotations（标注） | 对产出的好坏标注：`GOOD-*` 是应该做到的，`BAD-*` 是不该犯的错 |
-| judge（判分模型） | 用来打分的 LLM，目前是 `deepseek-flash` |
+| judge（判分模型） | 用来打分的 LLM，目前是 Claude Haiku（`claude-haiku-5-5`，ARD-DG） |
 | 分数 1 | MUST 合规分：通过的 MUST 条数除以 MUST 清单的总条数，必须满分 |
 | 分数 2 | 和 gold 比的分数：按标注加减分，最高分是 GOOD 标注数 × 10 ÷ 标注总数，只在同一个 gold 版本内比较，不能比上一次低 |
-| claude_audit | 复核结果文件里的一栏：DeepSeek 判为没通过或有分歧的条目，Claude 在这里写同意还是不同意，以及理由（ARD-CJ） |
+| claude_audit | 复核结果文件里的一栏：判分模型判为没通过或有分歧的条目，Claude 在这里写同意还是不同意，以及理由（ARD-CJ） |
 | 复核 | 同一个判分模型独立裁决 5 次，至少 4 次一致才算定论；没通过的条目再由 Claude 核对（ARD-CJ）。和 Python 检查脚本是两回事 |
 | 基线 | 只装被测 skill、不加任何辅助 skill 的评测配置（`eval.yaml` 里 `grill.skills: []`） |
 | 对照运行 | 同一 gold 版本的上一次评测运行，用来判断这次有没有退步 |
@@ -424,3 +424,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |
 | 2026-12-13 | 术语表：GitHub Pages 不再使用（ARD-DA） |
 | 2026-12-12 | 新增 sub-feature spec-cleanup（ARD-CW） |
+| 2026-12-16 | 术语表：判分模型改为 Claude Haiku（ARD-DG） |

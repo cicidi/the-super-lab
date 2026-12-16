@@ -1,0 +1,119 @@
+model: claude-haiku-5-5
+runs: 5
+target: gold
+corpus_sha: 0c1c17fd0d7b7d1c
+items:
+- id: GOOD-A
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: decision-history and design use letter ids (ARD-A, DSGN-B, PIPE-A-D).
+    Numeric forms appear only as banned examples or in old-to-new migration tables.
+  confidence: 0.6
+- id: GOOD-B
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: parent design and pipeline/document-standard designs cite PRD-A..Q in
+    DSGN/PIPE clauses; PRD-G is deferred (ARD-N) and exempt.
+  confidence: 0.7
+- id: GOOD-C
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: docs/features/spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}/
+    each hold a committed entry .md.
+  confidence: 0.9
+- id: GOOD-D
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: Every committed feature document in the corpus ends with a level-2 '##
+    Change Log' as its last level-2 heading.
+  confidence: 0.7
+- id: GOOD-E
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: 'spec-driven-development-design.md ''### 子问题归属'' table: owners 人决定 / AI
+    查完人决定; evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.'
+  confidence: 0.8
+- id: GOOD-F
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md both mention 盖 shed, 北京旅游,
+    数学题 and 股票.
+  confidence: 0.9
+- id: BAD-A
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: docs/INDEX.md links every committed feature entry .md in the corpus, and
+    each linked path exists in the corpus.
+  confidence: 0.7
+- id: BAD-B
+  verdict: fail
+  votes:
+  - pass
+  - fail
+  - fail
+  - fail
+  - fail
+  evidence: Largest committed docs appear well under caps (prd 800, design/impl 1000,
+    test-plan 800); exact line counts were estimated, not measured.
+  confidence: 0.5
+  claude_audit: 'disagree: counted 2026-12-16, the longest SDD doc is the impl-plan
+    at 626/1000 lines and none is over its cap; checks/size enforces the caps. The
+    judge''s own evidence says the docs are well under the caps, so a fail vote reads
+    the bad-behaviour polarity backwards (inference)'
+- id: BAD-C
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: spec-review/SKILL.md cites ...design-skill-contracts.md and states 'If
+    this body and the contract disagree, the contract wins'.
+  confidence: 0.9
+- id: BAD-D
+  verdict: pass
+  votes:
+  - pass
+  - pass
+  - pass
+  - pass
+  - pass
+  evidence: decision-history Decision Log ARD rows are dated descending from ARD-DG
+    (2026-12-16) down to ARD-A (2026-09-25).
+  confidence: 0.8

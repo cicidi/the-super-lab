@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DG">ARD-DG</a></td>
+<td>2026-12-16</td>
+<td>复核、生成 gold 和可读性判分改用 Claude Haiku（<code>claude-haiku-5-5</code>），经 <code>claude</code> CLI 调用，不需要另外的 API 密钥；不再用 DeepSeek</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DF">ARD-DF</a></td>
 <td>2026-12-16</td>
 <td>新加的行为和每个 skill 都有开关，在 coworker dashboard 的 Flags 页开关；关掉的 skill 由 hook 拦下</td>
@@ -598,6 +603,14 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dg"></a>
+<h4 id="ARD-DG"><a class="id-ref" href="#ARD-DG">ARD-DG</a> — 判分改用 Claude Haiku</h4>
+<p><strong>原因。</strong> 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。</p>
+<p><strong>规则。</strong> <code>judge_claude.py</code>（原 <code>judge_deepseek.py</code>）、<code>run_gold_eval.py</code>、<code>run_readability.py</code> 经 <a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 调 <code>claude -p</code>，用跑它的人自己的 Claude Code 登录。结论文件改名为 <code>judgments/*-claude-haiku.yaml</code>。</p>
+<p><strong>规则（续）。</strong> 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。</p>
+<p><strong>代价。</strong> 写文档和判分的都是 Claude，换一家模型复核的好处没有了。<code>claude -p</code> 不能设温度，5 次投票可能更分散（推断）。Claude 核对 <code>claude_audit</code> 时，同一家模型的偏差标为 Unverified。</p>
+<p><strong>放弃的方案。</strong> 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a> 就没了。</p>
+<p><strong>出处。</strong> 用户 2026-12-16 在会话 40f68833 里说：「the supper lab 也改成不要用 deepseek」。</p>
 <a id="ard-df"></a>
 <h4 id="ARD-DF"><a class="id-ref" href="#ARD-DF">ARD-DF</a> — 新功能和 skill 都有开关</h4>
 <p><strong>原因。</strong> 用户 2026-12-16 要求：新加的功能即使都是 skill，也要能在 dashboard 上打开和关掉。新做法不一定比旧的好，能关掉才敢先用起来。</p>
@@ -781,6 +794,7 @@
 <p><strong>重述。</strong> 本条推翻 <a class="id-ref" href="#ARD-AD">ARD-AD</a>「复核跑 3 次」的部分，<a class="id-ref" href="#ARD-AD">ARD-AD</a> 因此划掉。其余仍有效：生成 gold 跑 3 次；gold 由案例、版本、范例、标注组成；跑分结果和报告不提交（复核结论文件 <code>judgments/</code> 例外，要提交，测试靠它判断结论过没过期）；四个非软件例子写进 skill 正文，不在本仓库建 gold；只有 DeepSeek 的 API，不同模型之间的偏差标为 Unverified。</p>
 <p><strong>规则（补）。</strong> 重跑时，题目、结论、票数分布和语料 sha 都没变的条目，保留上次的 <code>claude_audit</code>；有任何一项变了就清空，等 Claude 重新核对。</p>
 <p><strong>放弃的方案。</strong> 5 次都一致才通过：次数越多越容易因一次波动失败。换更贵的模型：仍是一个模型说了算。</p>
+<p><strong>后来的修改。</strong> 判分模型由 <a href="#ard-dg">ARD-DG</a> 改为 Claude Haiku，脚本改名为 <code>judge_claude.py</code>；5 次 4 票和 <code>claude_audit</code> 的规则不变。「只有 DeepSeek 的 API」一句改为：只用 Claude Haiku。</p>
 <a id="ard-ci"></a>
 <h4 id="ARD-CI"><a class="id-ref" href="#ARD-CI">ARD-CI</a> — spec-review 的三份审查参考</h4>
 <p><strong>原因。</strong> 契约说 skill 只读三份标准文件，spec-review 的正文却还加载另外三份，两处说法不一致。</p>
@@ -1421,6 +1435,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-16</td>
 <td><a class="id-ref" href="#ARD-CT">ARD-CT</a> 加「后来的修改」：tracker 先问 <code>coworker tracker resolve</code>，issue 带 <code>host:</code> 标签，本地 tracker 搬到 <code>~/.coworker/tracker/</code>（walter-worker install-and-uninstall 的 <a class="id-ref" href="#ARD-G">ARD-G</a>）</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>新增 <a class="id-ref" href="#ARD-DG">ARD-DG</a>（判分改用 Claude Haiku，不再用 DeepSeek）；<a class="id-ref" href="#ARD-CJ">ARD-CJ</a> 加「后来的修改」</td>
 </tr>
 </tbody></table></div>
       </div>

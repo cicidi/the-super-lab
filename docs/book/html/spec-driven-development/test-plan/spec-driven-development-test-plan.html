@@ -114,7 +114,7 @@
 <td>评测报告，一次运行一个 HTML；<code>run_id</code> 是「日期加分支名」；由 <a href="../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a> 生成；不提交</td>
 </tr>
 <tr>
-<td><code>skills/spec-organize/tests/judgments/*-deepseek-flash.yaml</code></td>
+<td><code>skills/spec-organize/tests/judgments/*-claude-haiku.yaml</code></td>
 <td>复核结论：每条的结论、5 次票数、<code>claude_audit</code>、语料 sha；要提交（<a class="id-ref" href="#TST-L">TST-L</a>）</td>
 </tr>
 <tr>
@@ -130,12 +130,12 @@
 </tr></thead><tbody>
 <tr>
 <td><code>judge.model</code></td>
-<td><code>deepseek-flash</code></td>
+<td><code>claude-haiku-5-5</code></td>
 <td>判分用的模型</td>
 </tr>
 <tr>
 <td><code>gold.version</code>、<code>gold.models</code></td>
-<td><code>v1</code>、<code>[deepseek-flash]</code></td>
+<td><code>v1</code>、<code>[claude-haiku-5-5]</code></td>
 <td>gold 版本和生成 gold 用的模型</td>
 </tr>
 <tr>
@@ -160,7 +160,7 @@
 </tr>
 <tr>
 <td><code>checkers.models</code>、<code>checkers.repeats</code></td>
-<td><code>[deepseek-flash]</code>、<code>5</code></td>
+<td><code>[claude-haiku-5-5]</code>、<code>5</code></td>
 <td>复核用的模型和次数（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）</td>
 </tr>
 <tr>
@@ -191,7 +191,7 @@
 </tr>
 </tbody></table></div>
 <p>分数 2 =（加分合计 − 减分合计）× 10 ÷ 标注总数。最高分是 GOOD 标注数 × 10 ÷ 标注总数（全是 GOOD 时才是 10），可以是负数。「类似」由判分模型判断。只在同一个 gold 版本内比较。</p>
-<p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核用同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
+<p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核用同一个 <code>claude-haiku-5-5</code> 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3 id="test-cases">Test Cases</h3>
@@ -202,8 +202,8 @@
 <p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AI">IMPL-AI</a>）。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a> — 生成 gold（跑 3 次）</h4>
-<p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>deepseek-flash</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
-<p>结果：通过 2026-11-06</p>
+<p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>claude-haiku-5-5</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
+<p>结果：未跑：换成 Claude Haiku 后还没重跑；2026-11-06 用 DeepSeek 时通过</p>
 <h4 id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
 <p>结果：通过 2026-12-14</p>
@@ -229,8 +229,8 @@
 <p><strong>目标：</strong> 每次运行生成一个 HTML 报告。<strong>输入：</strong> 任意一次运行。<strong>通过条件：</strong> 报告里有 run_id、分支、gold 版本、评测配置、分数 1 的逐条结果（注明 python 或 llm）、分数 2 的加减分、<a class="id-ref" href="#TST-F">TST-F</a> 四种输入的结果、5 次复核的结果和 Claude 的核对意见、每篇生成文档的 <a class="id-ref" href="#TST-V">TST-V</a> 结果（答对比例和没解释的词）。<strong>判定：</strong> 生成报告，再按结构检查。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-L"><a id="tst-l"></a><a class="id-ref" href="#TST-L">TST-L</a> — 5 次独立复核</h4>
-<p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 <a class="id-ref" href="#TST-K">TST-K</a> 的报告。<strong>通过条件：</strong> 同一个 <code>deepseek-flash</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-deepseek-flash.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。开关 <code>judge-strict</code> 打开时，规则只写下来不算通过：要有 skill 的步骤、检查脚本或测试让 agent 照做，而且本 feature 的文档没有违反。</p>
-<p>结果：通过 2026-12-14</p>
+<p><strong>目标：</strong> 得出最终的通过或不通过。<strong>输入：</strong> 分数 1 的逐条结果和改动；结果写进 <a class="id-ref" href="#TST-K">TST-K</a> 的报告。<strong>通过条件：</strong> 同一个 <code>claude-haiku-5-5</code> 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。<strong>判定：</strong> 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 <code>judgments/*-claude-haiku.yaml</code> 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，<code>test_judge_freshness.py</code> 失败，要重跑复核（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差标为 Unverified。开关 <code>judge-strict</code> 打开时，规则只写下来不算通过：要有 skill 的步骤、检查脚本或测试让 agent 照做，而且本 feature 的文档没有违反。</p>
+<p>结果：失败 2026-12-16: Claude Haiku 判 must 46/47、gold 9/10；没过的 <span class="lvl lvl--must">MUST</span>-BL、BAD-B 经 Claude 核对是误判，等用户决定（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）</p>
 <h4 id="TST-M"><a id="tst-m"></a><a class="id-ref" href="#TST-M">TST-M</a> — 改了标准或 gold 之后同步测试</h4>
 <p><strong>目标：</strong> 标准或 gold 变了，测试要跟着变。<strong>输入：</strong> 改了 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 或 design；或者运行中发现了新的好例子、坏例子。<strong>通过条件：</strong> design 改了，同一批重跑 <a class="id-ref" href="#TST-A">TST-A</a>，并更新 <span class="lvl lvl--must">MUST</span> 清单和反例；加了新标注，按上面「gold 增长」改两个版本键，路径不变。<strong>判定：</strong> 检查流程是否执行，以及覆盖率。</p>
 <p>结果：未跑</p>
@@ -269,7 +269,7 @@
 <li>再让它列出这篇里第一次出现时没有解释、术语表里也没有的词。</li>
 </ol>
 <p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 <span class="lvl lvl--must">MUST</span> 判断大，所以这里不要求 3 次都通过。</p>
-<p><strong>判定：</strong> 判分模型 <code>deepseek-flash</code>。实现见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Q">IMPL-Q</a>。</p>
+<p><strong>判定：</strong> 判分模型 <code>claude-haiku-5-5</code>。实现见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Q">IMPL-Q</a>。</p>
 <p>结果：未跑：脚本的测试已通过，还没对文档跑过</p>
 <h4 id="TST-W"><a id="tst-w"></a><a class="id-ref" href="#TST-W">TST-W</a> — 网页插图与样式</h4>
 <p><strong>目标：</strong> 网页里的插图都已经嵌进页面，用 diagram-design 的默认配色；页面里没有留下等待替换的 <code>data-svg</code> 占位标记（document-standard 的 DSGN-N-D、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
@@ -802,6 +802,10 @@
 <tr>
 <td>2026-12-16</td>
 <td><a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AF">TST-AF</a> 跟上 <code>host:</code> 标签、<code>coworker tracker resolve</code> 和本地 tracker 目录（walter-worker install-and-uninstall 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a> 重跑通过</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>判分和生成 gold 的模型改为 <code>claude-haiku-5-5</code>，结论文件改为 <code>*-claude-haiku.yaml</code>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -54,20 +54,20 @@ last_verified: 2026-11-24
 | `skills/spec-organize/tests/gold/v1/` | iPhone gold 案例：`requirement.md`、`context.md`、`context-variants/<名字>.md`、`exemplar/`、`annotations.yaml` |
 | `skills/spec-organize/tests/gold/v1/annotations.yaml` | 标注，`GOOD-*` 是应该做到的，`BAD-*` 是不该犯的错。每条有 `where`、`text`；`BAD` 还有 `expected_fix`；`added_in` 记录是哪个 gold 版本加的 |
 | `skills/spec-organize/tests/reports/<run_id>.html` | 评测报告，一次运行一个 HTML；`run_id` 是「日期加分支名」；由 `tools/render_eval_report.py` 生成；不提交 |
-| `skills/spec-organize/tests/judgments/*-deepseek-flash.yaml` | 复核结论：每条的结论、5 次票数、`claude_audit`、语料 sha；要提交（TST-L） |
+| `skills/spec-organize/tests/judgments/*-claude-haiku.yaml` | 复核结论：每条的结论、5 次票数、`claude_audit`、语料 sha；要提交（TST-L） |
 | `skills/spec-review/tests/cases/<名字>/` | 审查案例：`input/`（故意埋了问题的文档）和 `expected.yaml`（应该找出的问题编号，以及应该忽略的严重度 1、2 的问题）；11 个机械案例，外加一个干净的；5 个语义案例还没写，要等能判 spec-review 输出的执行器 |
 
 `eval.yaml` 的键：
 
 | 键 | 值 | 含义 |
 |---|---|---|
-| `judge.model` | `deepseek-flash` | 判分用的模型 |
-| `gold.version`、`gold.models` | `v1`、`[deepseek-flash]` | gold 版本和生成 gold 用的模型 |
+| `judge.model` | `claude-haiku-5-5` | 判分用的模型 |
+| `gold.version`、`gold.models` | `v1`、`[claude-haiku-5-5]` | gold 版本和生成 gold 用的模型 |
 | `gold.cases.iphone.path`、`gold.cases.iphone.version` | `gold/v1`、`v1` | iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
 | `gold.repeats` | `3` | 每个案例跑几次 |
 | `grill.skills` | `[]` | 辅助 skill；空表示基线 |
 | `target.repo`、`target.feature` | `.`、`iphone` | 写 spec 的仓库（环境变量 `SDD_EVAL_REPO` 可覆盖）和要写的 feature |
-| `checkers.models`、`checkers.repeats` | `[deepseek-flash]`、`5` | 复核用的模型和次数（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)） |
+| `checkers.models`、`checkers.repeats` | `[claude-haiku-5-5]`、`5` | 复核用的模型和次数（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)） |
 | `single_provider` | `true` | 所有模型来自同一家服务商 |
 
 这套 SDD spec 本身不是打分用的 gold。它是写法样板，由 spec-review 审查，不参与打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
@@ -87,7 +87,7 @@ last_verified: 2026-11-24
 
 分数 2 =（加分合计 − 减分合计）× 10 ÷ 标注总数。最高分是 GOOD 标注数 × 10 ÷ 标注总数（全是 GOOD 时才是 10），可以是负数。「类似」由判分模型判断。只在同一个 gold 版本内比较。
 
-**门槛：** 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。复核用同一个 `deepseek-flash` 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差暂时测不了，标为 Unverified。
+**门槛：** 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。复核用同一个 `claude-haiku-5-5` 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差暂时测不了，标为 Unverified。
 
 **分数的用途：** 分数 1 和分数 2 是评测指标，不是产品的成功指标（PRD-G、[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
 
@@ -109,9 +109,9 @@ last_verified: 2026-11-24
 
 ### TST-C — 生成 gold（跑 3 次）
 
-**目标：** 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。**输入：** `gold/v1/requirement.md` 和 `gold/v1/context.md`；`grill.skills: []`；`deepseek-flash`。**通过条件：** 每套都有 prd、design、decision-history、impl-plan、test-plan。**判定：** Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。
+**目标：** 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。**输入：** `gold/v1/requirement.md` 和 `gold/v1/context.md`；`grill.skills: []`；`claude-haiku-5-5`。**通过条件：** 每套都有 prd、design、decision-history、impl-plan、test-plan。**判定：** Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。
 
-结果：通过 2026-11-06
+结果：未跑：换成 Claude Haiku 后还没重跑；2026-11-06 用 DeepSeek 时通过
 
 ### TST-D — 提炼 gold
 
@@ -163,9 +163,9 @@ last_verified: 2026-11-24
 
 ### TST-L — 5 次独立复核
 
-**目标：** 得出最终的通过或不通过。**输入：** 分数 1 的逐条结果和改动；结果写进 TST-K 的报告。**通过条件：** 同一个 `deepseek-flash` 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。**判定：** 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 `judgments/*-deepseek-flash.yaml` 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，`test_judge_freshness.py` 失败，要重跑复核（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差标为 Unverified。开关 `judge-strict` 打开时，规则只写下来不算通过：要有 skill 的步骤、检查脚本或测试让 agent 照做，而且本 feature 的文档没有违反。
+**目标：** 得出最终的通过或不通过。**输入：** 分数 1 的逐条结果和改动；结果写进 TST-K 的报告。**通过条件：** 同一个 `claude-haiku-5-5` 独立裁决 5 次，至少 4 次通过；不推翻 Python 检查的结果。**判定：** 跑 5 次，Claude 再核对没通过和有分歧的条目。结论写进 `judgments/*-claude-haiku.yaml` 并提交，里面记着语料 sha；SDD 文档、skill 或检查脚本改了，sha 就对不上，`test_judge_freshness.py` 失败，要重跑复核（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差标为 Unverified。开关 `judge-strict` 打开时，规则只写下来不算通过：要有 skill 的步骤、检查脚本或测试让 agent 照做，而且本 feature 的文档没有违反。
 
-结果：通过 2026-12-14
+结果：失败 2026-12-16: Claude Haiku 判 must 46/47、gold 9/10；没过的 MUST-BL、BAD-B 经 Claude 核对是误判，等用户决定（ARD-CJ）
 
 ### TST-M — 改了标准或 gold 之后同步测试
 
@@ -236,7 +236,7 @@ last_verified: 2026-11-24
 
 **通过条件：** 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。
 
-**判定：** 判分模型 `deepseek-flash`。实现见 impl-plan 的 IMPL-Q。
+**判定：** 判分模型 `claude-haiku-5-5`。实现见 impl-plan 的 IMPL-Q。
 
 结果：未跑：脚本的测试已通过，还没对文档跑过
 
@@ -494,3 +494,4 @@ document-standard 的 reader PRD：
 | 2026-12-14 | TST-D 通过：Walter Chen 认可范例 `gold/v1/exemplar/iphone-purchase/` |
 | 2026-12-16 | TST-E 带上 spec-write 并按检查结果改两轮，重跑 3 次都通过；TST-L 规则要被执行才算通过；新增 TST-AK（ARD-DF） |
 | 2026-12-16 | TST-AE、TST-AF 跟上 `host:` 标签、`coworker tracker resolve` 和本地 tracker 目录（walter-worker install-and-uninstall 的 DSGN-E）；TST-AE 重跑通过 |
+| 2026-12-16 | 判分和生成 gold 的模型改为 `claude-haiku-5-5`，结论文件改为 `*-claude-haiku.yaml`（ARD-DG） |

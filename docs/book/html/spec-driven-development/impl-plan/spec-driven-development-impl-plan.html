@@ -39,7 +39,7 @@
 <li><strong>skill 的写法：</strong> <code>SKILL.md</code> 用 <code>skill create</code> 或 <code>skill edit</code>（见 <a href="../../../../../skills/skill/SKILL.md"><code>skills/skill/SKILL.md</code></a>）来写。本篇只规定顺序。</li>
 <li><strong>测试：</strong> 测什么见 <a href="../test-plan/spec-driven-development-test-plan.html">test-plan</a>，测试文件放在 <code>skills/spec-organize/tests/</code>。</li>
 <li><strong>不做 wayfinder-import sub-feature</strong>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-t">ARD-T</a>）。</li>
-<li><strong>评测：</strong> 用 <code>deepseek-flash</code> 生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 <code>judgments/</code> 要提交（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。打分用 iPhone 案例（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</li>
+<li><strong>评测：</strong> 用 <code>claude-haiku-5-5</code>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a>）生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 <code>judgments/</code> 要提交（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。打分用 iPhone 案例（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</li>
 <li><strong>不迁移旧文档</strong>，只修 SDD 自己这套（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a>）。</li>
 </ul>
 <h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — skill 目录改名</h3>
@@ -104,7 +104,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的 11 个机械案例全部检出；语义案例在 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a> 完成前标为 Unverified。</p>
 <h3 id="IMPL-J"><a id="impl-j"></a><a class="id-ref" href="#IMPL-J">IMPL-J</a> — 评测配置和配置测试</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
-<p><strong>目标：</strong> <code>eval.yaml</code> 能用 <code>deepseek-flash</code> 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；<code>test_eval_config.py</code> 在配置缺项时报错。</p>
+<p><strong>目标：</strong> <code>eval.yaml</code> 能用 <code>claude-haiku-5-5</code> 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；<code>test_eval_config.py</code> 在配置缺项时报错。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-D">IMPL-D</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-Q">IMPL-Q</a>、<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>pytest test_eval_config.py</code> 通过；<code>eval.yaml</code> 包含所有必需的键。</p>
 <h3 id="IMPL-K"><a id="impl-k"></a><a class="id-ref" href="#IMPL-K">IMPL-K</a> — 反例、正例和审查案例</h3>
@@ -222,7 +222,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a> 通过。</p>
 <h3 id="IMPL-X"><a id="impl-x"></a><a class="id-ref" href="#IMPL-X">IMPL-X</a> — 复核 5 次加 Claude 核对</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（de3f8e9）</p>
-<p><strong>目标：</strong> <a href="../../../../../tools/judge_deepseek.py"><code>tools/judge_deepseek.py</code></a> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a> 默认跑 5 次、4 次一致才算定论，输出里留 <code>claude_audit</code> 给 Claude 填。</p>
+<p><strong>目标：</strong> <a href="../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a> 默认跑 5 次、4 次一致才算定论，输出里留 <code>claude_audit</code> 给 Claude 填。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的报告部分、<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a> 按 5 次判定。</p>
 <h3 id="IMPL-Y"><a id="impl-y"></a><a class="id-ref" href="#IMPL-Y">IMPL-Y</a> — 语义审查案例的执行器</h3>
@@ -586,6 +586,10 @@
 <tr>
 <td>2026-12-16</td>
 <td>新增 <a class="id-ref" href="#IMPL-AT">IMPL-AT</a>：交接加载、评测和判分的修复，加功能开关（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DF">ARD-DF</a>）</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td>评测和判分的模型改为 <code>claude-haiku-5-5</code>，脚本改名 <code>judge_claude.py</code>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -5,7 +5,7 @@ Usage:
   python3 tools/score_eval.py [feature_dir] [--min-score2 N]
 
 Score 1: python-method items run the mechanical checkers; llm-method items read
-verdicts from `skills/spec-organize/tests/judgments/v1-deepseek-flash.yaml`. An unjudged llm item
+verdicts from `skills/spec-organize/tests/judgments/v1-claude-haiku.yaml`. An unjudged llm item
 counts as fail — the gate is total/total.
 
 Score 2: each annotation in `skills/spec-organize/tests/annotations.yaml` is a
@@ -46,9 +46,9 @@ from checks.struck_links import check_struck_links  # noqa: E402
 from run_spec_checks import _filter_collision  # noqa: E402
 
 REGISTRY = TESTS / "must_registry.yaml"
-JUDGED = TESTS / "judgments" / "v1-deepseek-flash.yaml"
+JUDGED = TESTS / "judgments" / "v1-claude-haiku.yaml"
 ANNOTATIONS = TESTS / "annotations.yaml"
-ANNOT_VERDICTS = TESTS / "judgments" / "annotations-v1-deepseek-flash.yaml"
+ANNOT_VERDICTS = TESTS / "judgments" / "annotations-v1-claude-haiku.yaml"
 DEFAULT_FEATURE = ROOT / "docs/features/spec-driven-development"
 
 EXEMPT: set[Path] = set()  # no grandfathered paths (IMPL-M)

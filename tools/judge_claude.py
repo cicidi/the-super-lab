@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Real judge: deepseek-flash, 5 independent runs, writes cross-model verdicts.
+"""Real judge: Claude Haiku through the `claude` CLI, 5 independent runs (ARD-DG).
 
-  python3 tools/judge_deepseek.py --target must   # llm-method MUST items in the registry
-  python3 tools/judge_deepseek.py --target gold   # 10 gold annotations
+  python3 tools/judge_claude.py --target must   # llm-method MUST items in the registry
+  python3 tools/judge_claude.py --target gold   # 10 gold annotations
 
 Corpus: committed SDD markdown + the five SKILL.md + SPEC-STANDARD.md, sent whole
-(~33k tokens/run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
+(about 750k characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
 >=4 fail is fail, else "disputed" (counts as fail). Every item that is not a pass
 gets `claude_audit: null`; Claude fills it with agree/disagree and a reason and
 reports any disagreement to the user. See test-plan TST-D/E/L.
@@ -15,16 +15,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claude_cli  # noqa: E402
 from verify_sdd_tools_manifest import sdd_tool_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,10 +31,9 @@ TESTS = ROOT / "skills/spec-organize/tests"
 SDD = ROOT / "docs/features/spec-driven-development"
 REGISTRY = TESTS / "must_registry.yaml"
 ANNOTATIONS = TESTS / "annotations.yaml"
-OUT_MUST = TESTS / "judgments" / "v1-deepseek-flash.yaml"
-OUT_GOLD = TESTS / "judgments" / "annotations-v1-deepseek-flash.yaml"
-API = "https://api.deepseek.com/chat/completions"
-MODEL = "deepseek-flash"
+OUT_MUST = TESTS / "judgments" / "v1-claude-haiku.yaml"
+OUT_GOLD = TESTS / "judgments" / "annotations-v1-claude-haiku.yaml"
+MODEL = claude_cli.MODEL
 RUNS = 5
 
 SYSTEM = (
@@ -111,7 +109,7 @@ def corpus_files() -> list[Path]:
     skip = {
         "build_sdd_reader.py",
         "build_sdd_site.py",
-        "judge_deepseek.py",
+        "judge_claude.py",
         "score_eval.py",
         "render_eval_report.py",
         "verify_gates.py",
@@ -200,31 +198,7 @@ def build_prompt(corpus_text: str, target: str) -> str:
 
 
 def call(prompt: str) -> dict:
-    body = json.dumps(
-        {
-            "model": MODEL,
-            "temperature": 0.2,
-            "messages": [
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": prompt},
-            ],
-        }
-    ).encode()
-    req = urllib.request.Request(
-        API,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {os.environ['DEEPSEEK_API_KEY']}",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        data = json.load(resp)
-    text = data["choices"][0]["message"]["content"]
-    text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
-    start = text.find("{")
-    # Text after the object (a note, a second fence) must not throw the answer away.
-    return json.JSONDecoder().raw_decode(text[start:])[0]
+    return claude_cli.ask(prompt, SYSTEM, MODEL)
 
 
 def needed(runs: int) -> int:
@@ -283,8 +257,8 @@ def main() -> None:
     ap.add_argument("--target", choices=["must", "gold"], default="must")
     ap.add_argument("--runs", type=int, default=RUNS)
     args = ap.parse_args()
-    if "DEEPSEEK_API_KEY" not in os.environ:
-        sys.exit("DEEPSEEK_API_KEY not set")
+    if not claude_cli.available():
+        sys.exit("the claude CLI is not on PATH")
 
     corpus_text = corpus()
     prompt = build_prompt(corpus_text, args.target)

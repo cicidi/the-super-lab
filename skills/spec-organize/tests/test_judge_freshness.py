@@ -2,7 +2,7 @@
 
 Freshness is content-based: verdict records carry the corpus hash they were
 produced from. Any edit to spec, skills, checkers, registry, or annotations
-changes that hash and fails this test until tools/judge_deepseek.py is re-run
+changes that hash and fails this test until tools/judge_claude.py is re-run
 for both targets.
 """
 
@@ -14,7 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from judge_deepseek import OUT_GOLD, OUT_MUST, corpus, corpus_sha  # noqa: E402
+from judge_claude import OUT_GOLD, OUT_MUST, corpus, corpus_sha  # noqa: E402
 
 
 def test_judgments_match_current_corpus():
@@ -24,5 +24,5 @@ def test_judgments_match_current_corpus():
         data = yaml.safe_load(out.read_text(encoding="utf-8")) or {}
         assert data.get("corpus_sha") == current, (
             f"{out.name} was produced from a different corpus; "
-            "re-run tools/judge_deepseek.py"
+            "re-run tools/judge_claude.py"
         )
