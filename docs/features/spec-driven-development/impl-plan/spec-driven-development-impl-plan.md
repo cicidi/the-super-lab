@@ -538,7 +538,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AT — 交接加载、评测和判分的修复，加功能开关
 
-**状态：** 进行中：PR 还没合并
+**状态：** 已完成 2026-12-16（the-super-lab PR #28，walter-worker PR #133）
 
 **目标：** 交接没加载要说，自动交接两次失败发骨架（PIPE-H-L）；生成评测带上 skill 并改两轮（TST-E）；判分看规则有没有被执行（TST-L）。新加的行为和每个 skill 都有开关（PIPE-H-N、ARD-DF）。
 

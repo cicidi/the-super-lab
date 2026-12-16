@@ -349,7 +349,7 @@ last_verified: 2026-11-24
 
 **判定：** 自动：walter-worker 的 `tests/python/test_flags.py`，和 `test_handoff.py` 里骨架交接的三个测试。手工：在 dashboard 的 Flags 页关掉一个 skill，让 Claude 调用它，再打开。
 
-结果：未跑
+结果：通过 2026-12-16
 
 ## Test Execution Order
 
