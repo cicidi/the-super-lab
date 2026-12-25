@@ -114,7 +114,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/transcribe-audio/SKILL.md`，用 `git revert` 即可撤回。
-hvg 里还有一份相同的副本，两边要分别撤回。已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -123,3 +123,4 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装到 `~/.cl
 | 2026-11-24 | 初版：按 SKILL.md 写出 transcribe-audio 的 design，引用 PRD-A 到 PRD-E |
 | 2026-11-24 | DSGN-G 和 QUES-C：本仓库 create-video-workflow 已补上 Phase 1 分流 |
 | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

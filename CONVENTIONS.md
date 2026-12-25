@@ -72,13 +72,13 @@ push, skills are deployed to:
 
 | Location | Form |
 |----------|------|
-| `~/.claude/skills/<name>/` | Directory copy, so sibling files travel with the skill |
-| `~/.config/opencode/skills/the-super-lab/<name>` | Symlink to the source directory |
-| `~/.cursor/skills/<name>/` | Directory copy |
+| `~/.claude/plugins/cache/walter-worker/<plugin>/<version>/` | Claude Code's copy of each plugin |
+| `~/.config/opencode/skills/<name>` | Symlink into the clone at `~/.coworker/src/the-super-lab` |
+| `~/.cursor/skills/<name>` | Symlink into the same clone |
 
-Deployment runs through `walter-worker/setup/install.sh`, which updates this
-repository in place and then deploys the skills of all three directories to all
-three harnesses.
+Deployment is walter-worker's: the Claude Code plugins below, and its
+`setup/opencode-cursor.sh` for the other two tools. Both take this repository's
+`master` from GitHub, not a local checkout.
 
 In Claude Code the repository is also installed as three plugins from walter-worker's
 marketplace. The plugin name is the package name, and Claude Code puts it before the

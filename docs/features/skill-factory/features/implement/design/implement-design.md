@@ -32,7 +32,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 整个 skill 只有 `import-skills/implement/` 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。
 触发词是 implement、build、implement tickets；`compatibility` 写的是 claude-code 和 opencode。
 正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`，审查先交给 `/matt-code-review`；分类规则交给 spec-organize 的两份参考文件。
-2026-11-24 改过仓库版后，须重跑 `install.sh`，`~/.claude/skills/implement/` 才同步。
+仓库版改过以后，要等合并进 master、再更新安装，装出去的副本才同步。
 
 ## Design
 
@@ -116,7 +116,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/implement/SKILL.md`，用 `git revert` 即可撤回；原始导入版可从 commit 12c7dce 取回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -130,3 +130,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-13 | 加 DSGN-K：代码和 spec 一起交付，写状态和结果标记（spec-driven-development 的 ARD-CY、ARD-CZ） |
 | 2026-12-14 | DSGN-J：PR 合并后也写交接（spec-driven-development 的 ARD-DC） |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

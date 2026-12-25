@@ -85,7 +85,7 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 风险 | 缓解 |
 |---|---|
 | 导入的 skill 带有恶意或越权指令 | DSGN-C 只补格式，不审内容；用前须人读一遍。是否加内容审查见 QUES-B |
-| 改名后旧 skill 残留在安装目录 | walter-worker 的安装脚本会按安装清单清掉旧副本，例外见 [skill-factory 的 DSGN-AB](../../../design/skill-factory-design-verify-upgrade.md) |
+| 改名后旧 skill 残留在安装目录 | 更新安装以后旧副本消失，例外见 [skill-factory 的 DSGN-AB](../../../design/skill-factory-design-verify-upgrade.md) |
 
 ## Open Questions
 
@@ -98,7 +98,7 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/` 和 `import-skills/` 下，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -114,3 +114,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-13 | 残留副本一行更新到现状 |
 | 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

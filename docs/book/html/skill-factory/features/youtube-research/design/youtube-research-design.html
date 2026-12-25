@@ -46,7 +46,7 @@
 <p>本 skill 只有一个 SKILL.md，没有自己的脚本，全靠 agent 读文字执行。 唯一的外部脚本是 pic-to-txt 的 <code>ocr.py</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 调研、汇总、辩论、出 HTML、审图都交给子 agent 做，主 agent 负责调度（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 五个阶段。</strong> 顺序是：Phase 0 图片转文字、Phase 1 三路调研、Phase 1b 汇总、Phase 2 反方辩论、Phase 3+4 写 HTML、Phase 5 整理文件（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-A">PRD-A</a>）。 题目不限；同一套流程用于任何题目（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 ~/.claude/skills/pic-to-txt/ocr.py &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 这是 <code>install.sh</code> 装好的副本；没装时改用本仓库的 <a href="../../../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py&quot; &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 <code>${CLAUDE_PLUGIN_ROOT}</code> 是个人包的根；它没有被填上时，改用本仓库的 <a href="../../../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 1：三路调研。</strong> 同时派出三个子 agent，题目和已有材料相同，方向不同（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。 每个数据都要附 URL 出处，关键图表用 Playwright 截图存到 <code>screenshots/</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 三个 agent 的原始结果分别写到 <code>raw/agent-*-output.md</code>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 1b：汇总。</strong> 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 产出两个文件：<code>research/</code> 下的调研文档，和列出全部出处的 <code>.evidence.md</code>。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 2：反方辩论。</strong> 另派一个 agent 扮演反方，逐条反驳主要结论（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>）。 它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。 记录写到 <code>raw/advocate-discussion/</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。</p>
@@ -116,7 +116,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-research-pipeline/SKILL.md"><code>personal-skills/youtube-research-pipeline/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本须重跑 <code>install.sh</code> 才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-research-pipeline/SKILL.md"><code>personal-skills/youtube-research-pipeline/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -125,6 +125,10 @@
 <tr>
 <td>2026-11-24</td>
 <td>初版：按 SKILL.md 写出 youtube-research 的 design，含 <a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-C">ARD-C</a> 的修复</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>回退一节：副本靠更新安装同步，不再是重跑 <code>install.sh</code>（walter-worker 的 install-and-uninstall）</td>
 </tr>
 </tbody></table></div>
       </div>

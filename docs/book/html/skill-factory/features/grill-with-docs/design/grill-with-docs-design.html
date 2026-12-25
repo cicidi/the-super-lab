@@ -52,7 +52,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 注明出处。</strong> frontmatter 写了 <code>source_author: mattpocock</code>、<code>source_url</code>（上游原文链接）和 <code>license: MIT</code>（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换的接口实现。</strong> wayfinder 的 interview 接口默认是 grill-with-docs 加 domain-modeling（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-D">PRD-D</a>）。 接口表的替换一栏写的是&quot;(ask on install)&quot;，即安装时问用户；这一步是否真的实现，本次没有核实，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 其他调用方。</strong> <code>skills/spec-ingest/</code> 在内容仍含糊、需要访谈时，让用户改用 grill-with-docs（其 <code>when_not_to_use</code>）。 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-A">ARD-A</a>）。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 安装目标。</strong> <code>compatibility</code> 写的是 <code>claude-code,opencode</code>（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-E">PRD-E</a>）。 <code>~/.coworker/install-manifest.json</code> 记录它装到了 <code>~/.claude/skills/</code>、OpenCode 和 Cursor 三处。 <code>~/.claude/skills/grill-with-docs/SKILL.md</code> 与仓库版本逐字相同（2026-11-24 比对）。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 安装目标。</strong> <code>compatibility</code> 写的是 <code>claude-code,opencode</code>（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-E">PRD-E</a>）。 2026-11-24 那时旧安装脚本的清单记着它装到了 <code>~/.claude/skills/</code>、OpenCode 和 Cursor 三处。 那时装好的 <code>SKILL.md</code> 与仓库版本逐字相同（2026-11-24 比对）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 与上游的差异。</strong> 上游现在的正文是&quot;Call the Skill tool twice, for &quot;grilling&quot; and &quot;domain-modeling&quot;.&quot;（2026-11-24 查看）。 上游 frontmatter 还有 <code>disable-model-invocation: true</code>，即只能由用户手动调用；本仓库 2026-11-24 起也加上了（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-H">ARD-H</a>）。正文仍未同步。 这两处差异是导入后上游改的，还是导入时就不同，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试。导入时只查 frontmatter 格式、出处字段、正文原样和能否部署（wayfinder-import-spec 的 9.2 节，commit 0f3ede7）。 SDD 评测矩阵 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-J">TST-J</a> 有 grill-docs 一行，用来比较加不加本 skill 的效果；只报分数，不设门槛（TST-J-MATRIX.md）。 没有测试会发现 <code>/grilling</code> 缺失这类断链。</p>
@@ -127,7 +127,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <code>skills/grill-with-docs/SKILL.md</code>，用 <code>git revert</code> 即可撤回。 已安装到 <code>~/.claude/skills/</code> 等处的副本，须重跑安装脚本才同步。</p>
+<p>所有改动都落在 git 跟踪的 <code>skills/grill-with-docs/SKILL.md</code>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -152,6 +152,10 @@
 <tr>
 <td>2026-12-12</td>
 <td>开头注明并入 research（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>）；加 <a class="id-ref" href="#QUES-E">QUES-E</a></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>回退一节：副本靠更新安装同步，不再是重跑 <code>install.sh</code>（walter-worker 的 install-and-uninstall）</td>
 </tr>
 </tbody></table></div>
       </div>

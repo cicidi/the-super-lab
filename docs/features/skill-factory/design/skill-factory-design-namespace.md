@@ -112,12 +112,12 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 规则 | 2026-12-25 的状态 |
 |---|---|
 | DSGN-BD 源文件用裸名 | 做到，由 `check_skills.py` 检查 |
-| DSGN-BE、DSGN-BF 在 Claude Code 里带前缀 | 没做。master 上的安装脚本把三个目录都拷进 `~/.claude/skills/`，全是裸名（[DSGN-AA](skill-factory-design-verify-upgrade.md)）。要等 walter-worker 的 pull request 134 合并 |
-| DSGN-BE 个人包单独安装 | 没做。master 上的安装脚本把 `personal-skills/` 也一起装上（DSGN-AA）。同样等 pull request 134 |
+| DSGN-BE、DSGN-BF 在 Claude Code 里带前缀 | 做到：三处改动已合并，用户的机器已从旧安装迁移（test-plan 的 TST-S） |
+| DSGN-BE 个人包单独安装 | 做到：它不是 `walter-worker` 的依赖，要另外运行一次安装 |
 | DSGN-BF OpenCode 和 Cursor 用裸名 | 做到 |
 | DSGN-BG 互相引用用裸名 | 现有的文件都这样写，靠约定，没有脚本挡住带前缀的写法 |
-| DSGN-BG 不用路径跨包 | 没做。pull request 30 里 `import-skills/` 的两个 skill 有 5 处指向 `skills/` 和 `docs/` 的路径，要改成写裸名和文件名 |
-| DSGN-BG 两个包一起安装 | 没做，同第二行 |
+| DSGN-BG 不用路径跨包 | 做到：4 处路径已改成写裸名和文件名，`check_skills.py` 按包的根检查（提交 `18ba336`） |
+| DSGN-BG 两个包一起安装 | 做到：两个包都是 `walter-worker` 这个 plugin 的依赖 |
 
 要做的事写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 的 IMPL-G，验收是 [test-plan](../test-plan/skill-factory-test-plan.md) 的 TST-S。
 
@@ -139,3 +139,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 |------|--------|
 | 2026-12-25 | 初版：三个包和它们的前缀，每个工具怎么体现，互相引用用裸名、不用路径跨包，加一个包要改哪里（ARD-I） |
 | 2026-12-25 | DSGN-BF：OpenCode 里不按包分目录，QUES-H 已定 |
+| 2026-12-25 | “现在做到哪里”一表更新到三处改动合并以后 |

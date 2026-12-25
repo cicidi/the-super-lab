@@ -98,7 +98,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## IMPL-G — 按包分开安装，名字带前缀
 
-**状态：** 进行中：walter-worker 的 pull request 134 和本仓库的 pull request 30 还没有合并
+**状态：** 已完成 2026-12-25（walter-worker `a443159`，本仓库 `bb42b06` 和 `36cdd05`；用户的机器已迁移，TST-S 通过）
 **依赖：** 无
 **挡住：** 无
 
@@ -109,7 +109,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 - walter-worker 的 marketplace 把导入的 skill 拆成 `mattpocock-skills` 包，并让它随 `the-super-lab` 一起安装。
 - 本仓库的 pull request 30：导入的 skill 里跨包的路径改成写裸名和文件名；`check_skills.py` 把 `import-skills/` 当作这个包的根来查。
 - 本仓库的 `CONVENTIONS.md` 和 README 写明三个包和它们的前缀。
-- 装上以后：旧的 `~/.claude/skills/` 副本由 walter-worker 的 `setup/uninstall.sh` 清掉；再把 design 的 DSGN-AA、DSGN-AB 和 test-plan 的 TST-I、TST-R 改到新的安装方式。
+- 装上以后：旧副本里 manifest 记着的由 walter-worker 的 `setup/uninstall.sh` 清掉，其余手工删；再把 design 的 DSGN-AA、DSGN-AB 和 test-plan 的 TST-I、TST-R 改到新的安装方式。
 
 **Verify:** test-plan 的 TST-S 通过。
 
@@ -163,3 +163,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
 | 2026-12-14 | IMPL-A 完成（ARD-H） |
 | 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
+| 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |

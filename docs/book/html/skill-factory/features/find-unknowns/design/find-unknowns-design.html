@@ -226,7 +226,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>合并之前的改动都在 <a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a>。合并还会删两个 skill 目录，改 bug、wayfinder 和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>；这些都能用 <code>git revert</code> 撤回。 撤不回的有两样：<code>~/.claude/settings.json</code> 里改过的配置，和安装脚本删掉的已安装副本。前者手工改回；后者在撤回提交后重跑安装脚本。 被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本须重跑 <code>install.sh</code> 才同步。</p>
+<p>合并之前的改动都在 <a href="../../../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a>。合并还会删两个 skill 目录，改 bug、wayfinder 和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>；这些都能用 <code>git revert</code> 撤回。 撤不回的有两样：<code>~/.claude/settings.json</code> 里改过的配置，和已经更新掉的已安装副本。前者手工改回；后者在撤回提交合并后再更新一次安装。 被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本要等改动合并进 master、再更新安装才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -271,6 +271,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#DSGN-Q">DSGN-Q</a>：报告存到 <code>report/</code>（<a class="id-ref" href="../impl-plan/find-unknowns-impl-plan.html#IMPL-H">IMPL-H</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>回退一节：副本靠更新安装同步，不再是重跑 <code>install.sh</code>（walter-worker 的 install-and-uninstall）</td>
 </tr>
 </tbody></table></div>
       </div>

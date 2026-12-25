@@ -63,7 +63,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 格式按 ADR-FORMAT.md：一段话即可；在 `docs/adr/` 里找最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
 
 **DSGN-I 出处与部署。** frontmatter 的 `source_author: mattpocock` 和 `source_url` 指向原文（PRD-B）。
-`compatibility: claude-code,opencode` 表示两种工具都能用；已安装的副本在 `~/.claude/skills/domain-modeling/`（PRD-F）。
+`compatibility: claude-code,opencode` 表示两种工具都能用；在 Claude Code 里它属于 `mattpocock-skills` 这个包（PRD-F）。
 
 **DSGN-J 谁来调用。** wayfinder 的 interview 接口默认是 research 的访谈方法加 domain-modeling，安装时可换掉（PRD-A、PRD-D）。
 wayfinder 在定目的地和处理 grilling 类 brief 时调用它。
@@ -121,7 +121,7 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 
 所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
 它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -132,3 +132,4 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

@@ -60,8 +60,8 @@ wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回
 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 ARD-A）。
 
 **DSGN-H 安装目标。** `compatibility` 写的是 `claude-code,opencode`（PRD-E）。
-`~/.coworker/install-manifest.json` 记录它装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
-`~/.claude/skills/grill-with-docs/SKILL.md` 与仓库版本逐字相同（2026-11-24 比对）。
+2026-11-24 那时旧安装脚本的清单记着它装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
+那时装好的 `SKILL.md` 与仓库版本逐字相同（2026-11-24 比对）。
 
 **DSGN-I 与上游的差异。** 上游现在的正文是"Call the Skill tool twice, for "grilling" and "domain-modeling"."（2026-11-24 查看）。
 上游 frontmatter 还有 `disable-model-invocation: true`，即只能由用户手动调用；本仓库 2026-11-24 起也加上了（ARD-H）。正文仍未同步。
@@ -115,7 +115,7 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/grill-with-docs/SKILL.md`，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 等处的副本，须重跑安装脚本才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -126,3 +126,4 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 | 2026-11-24 | DSGN-G：to-spec 已移除，调用方改为 spec-ingest |
 | 2026-11-24 | DSGN-I、QUES-B：已加 disable-model-invocation（ARD-H） |
 | 2026-12-12 | 开头注明并入 research（ARD-I）；加 QUES-E |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

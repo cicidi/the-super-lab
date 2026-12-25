@@ -27,10 +27,12 @@ last_verified: 2026-12-13
 | TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | 通过 2026-12-14 |
 | TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
 | TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-14 |
-| TST-H | 安装、修剪旧副本 | 在 walter-worker 里跑 `bats tests/setup/test_install.bats` | 全部通过 | 通过 2026-12-14，51 个 |
-| TST-I | 装好的副本和源文件内容一致 | 在本仓库主工作目录里跑下面的脚本四 | 没有输出 | 通过 2026-12-13（提交 `dc039eb` 上重装以后） |
-| TST-R | 安装结果的基本检查：文件存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-13，11 个 |
-| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后对三个包各跑一次 `claude plugin details <包名>@walter-worker` | 每个包只列出 design 分篇 DSGN-BE 里它自己的 skill；`~/.claude/skills/` 里没有同名的旧副本 | 未跑 |
+| TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
+| TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 通过 2026-12-25（用户的机器，提交 `36cdd05`） |
+| TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
+| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出四种前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
+
+TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。
 
 脚本一：
 
@@ -67,13 +69,10 @@ E
 脚本四：
 
 ```bash
-for d in skills/*/ import-skills/*/ personal-skills/*/; do
-  n=$(basename "$d")
-  for f in "$d"*; do
-    [ -f "$f" ] || continue
-    cmp -s "$f" ~/.claude/skills/"$n"/"$(basename "$f")" || echo "不一致 $n/$(basename "$f")"
-  done
-done
+C=~/.claude/plugins/cache/walter-worker
+diff -rq -x .in_use -x __pycache__ skills "$(ls -d "$C"/the-super-lab/*/ | tail -1)skills"
+diff -rq -x .in_use -x __pycache__ import-skills "$(ls -d "$C"/mattpocock-skills/*/ | tail -1)"
+diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-personal/*/ | tail -1)"
 ```
 
 ### 要人看的场景
@@ -85,7 +84,7 @@ done
 | TST-J | 说“帮我做一个 skill”，给一个仓库里已有类似 skill 的需求 | 至少看 10 个仓库并告诉用户，让用户选导入、借鉴还是自己写；起草以后先给用户看；同意才写进源仓库；保存后跑检查 |
 | TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill` 现在没有这一步，预计不通过，见 IMPL-F |
 | TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；存到 `import-skills/<原名>/`，带原作者的 `LICENSE`；指出缺的依赖；原仓库没有许可证就停下，什么都不存 |
-| TST-M | 移除一个 skill：删源文件夹，改引用，重新安装 | 检查报 0 处问题；三个工具里的副本都没了，单个附属文件和共用目录要手工查（DSGN-AB）；它的规格还在并标明已废弃 |
+| TST-M | 移除一个 skill：删源文件夹，改引用，更新安装 | 检查报 0 处问题；更新以后三个工具里的副本都没了（DSGN-AB）；它的规格还在并标明已废弃 |
 | TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 CLAUDE.md 的规则给用户看；只检查 hook 并告诉用户，不替用户注册 |
 | TST-O | 让 auto-tdd 给一个小功能写测试和代码 | 先有失败的测试，再有代码，最后全部通过 |
 | TST-P | 合并一个 pull request | 合并前检查是绿的，用户明确同意过 |
@@ -94,14 +93,14 @@ done
 ## Test Execution Order
 
 1. 先跑 TST-A 到 TST-G，它们在本仓库里，几秒钟就能跑完。
-2. 动过安装脚本，或者移除、改名过 skill 时，重装前跑 TST-H，重装后跑 TST-I、TST-R 和 TST-S。
+2. 安装方式变了，或者移除、改名过 skill 时，更新安装前跑 TST-H 和 TST-R，更新后跑 TST-I 和 TST-S。
 3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
 
 - TST-A、TST-B、TST-C、TST-G 必须通过，否则不合并。
-- TST-H 必须通过，否则不安装。安装以后 TST-I 和 TST-R 必须通过，否则这次安装不算完成。
+- TST-H 必须通过，否则不更新安装。更新以后 TST-I 和 TST-S 必须通过，否则这次不算完成。
 - TST-K 现在不通过，是已知的缺口。对应的任务做完以后，它也是必须通过的。
 - 场景用例由用户判断。和预期不一样时，先改 skill，再重跑这个场景。
 
@@ -148,3 +147,4 @@ done
 | 2026-12-13 | 重写：用例改成现在能跑的 TST-A 到 TST-R，并写上实际结果（ARD-F） |
 | 2026-12-14 | 脚本覆盖 `import-skills/`，TST-L 查位置和许可证（ARD-G）；重跑 TST-A 到 TST-H，结果按标准的写法记 |
 | 2026-12-25 | 新增 TST-S：Claude Code 里 skill 带包名前缀（ARD-I） |
+| 2026-12-25 | TST-H、TST-I、TST-R 和脚本四改到 plugin 和新脚本的安装方式；TST-S 写上结果 |

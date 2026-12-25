@@ -103,7 +103,7 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处可
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/english-grammar-fix/SKILL.md`，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -112,3 +112,4 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处可
 | 2026-11-24 | 初版：按 SKILL.md 写出 english-grammar-fix 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | 按 ARD-G 改写 DSGN-H、Drawbacks 和 QUES-A |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

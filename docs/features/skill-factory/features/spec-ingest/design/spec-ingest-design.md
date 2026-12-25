@@ -151,7 +151,7 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 
 本 skill 不改提交文档，分拣表在被忽略的目录里，用户不确认就什么都不发生。
 spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回。
-删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装到 `~/.claude/skills/` 的副本须重跑 `install.sh` 才同步。
+删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -164,3 +164,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-11-24 | DSGN-D 加无 spec 目录的仓库（ARD-M）；QUES-A 已定（ARD-N） |
 | 2026-11-24 | Testing Decisions 记下盲测结果 |
 | 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
