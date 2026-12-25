@@ -146,7 +146,7 @@
 <li>其他 feature 的文档：domain-modeling、discovery-research、implement、to-spec、prototype 里写“由 grill-with-docs 调起”这类现状的句子。</li>
 <li>grill-with-docs 的三份文档把 <code>health</code> 改成 <code>deprecated</code>。</li>
 <li>最后运行 <code>python3 tools/build_sdd_site.py</code> 重建网站。</li>
-<li>规格改完后，LLM 评审的结果对应的是旧文档，要重跑 <a href="../../../../../../../tools/judge_deepseek.py"><code>tools/judge_deepseek.py</code></a>。它调用外部服务，运行前先问用户。</li>
+<li>规格改完后，LLM 评审的结果对应的是旧文档，要重跑 <a href="../../../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a>。它用 <code>claude</code> CLI 调 Claude Haiku（SDD ARD-DG）。</li>
 </ul>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/find-unknowns-test-plan.html#TST-N">TST-N</a> 通过；<code>grep -rnE &#x27;grill-with-docs|/grilling|bug hunt&#x27; skills tools README.md docs/book --exclude-dir=html</code> 只剩下写明是历史或出处的行。</p>
@@ -215,6 +215,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#IMPL-H">IMPL-H</a> 完成</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td><a class="id-ref" href="#IMPL-F">IMPL-F</a>：复核脚本改名为 <code>judge_claude.py</code>（SDD ARD-DG）</td>
 </tr>
 </tbody></table></div>
       </div>

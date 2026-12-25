@@ -47,6 +47,8 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 理由：一个 feature 跨好几个分支和会话，交接要放在各工作目录都看得到的地方；用户指定 spec-ticket 做交接，tracker 用私有仓库 `cicidi/agent-job-tracker`（spec-driven-development 的 ARD-CT）。
 被否决：交接交给 wayfinder（它只在有要定的事时才用）；另做一个 handoff skill（tracker 读写会分在两处）。出处：用户 2026-12-07。
 
+**后来的修改。** 「先读项目再读全局 CLAUDE」一句已由 walter-worker install-and-uninstall 的 ARD-G（DSGN-E）改为：先问 `coworker tracker resolve`，它不可用时才按这个顺序找 `tracker:` 一行；GitHub 上每个 issue 另带 `host:<机器名>` 标签，查询按它过滤（2026-12-16）。
+
 ### ARD-S
 
 理由：Atlassian 文档说 outwardIssue 是 blocker，但 atlassian-mcp-server issue #112 在真 Jira 上看到相反结果；本机没有 Jira，只能让 skill 自己读回核对。
@@ -133,6 +135,8 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 被否决的方案：`.scratch/<feature>/issues/`；本地也另存对应表。出处：用户 2026-11-24 审阅同意；审查报告第 6 条。
 `tracker:` 行与 wayfinder 共用，免得改指向后两个 skill 读不同的配置。
 
+**后来的修改。** 「本地工单放 `docs/features/<f>/raw/state/spec-ticket/issues/`」一句已由 walter-worker install-and-uninstall 的 ARD-G（DSGN-E）改为：放在仓库外的 `~/.coworker/tracker/<f>/issues/`，和 wayfinder 的本地地图同一个目录；文件名规则不变（2026-12-16）。
+
 ### ARD-K
 
 理由：gh 2.94 起 `gh issue create` 支持 `--blocked-by`（本机 2.101），被依赖的先建就不用第二遍连边（R3）。
@@ -178,3 +182,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-11-24 | 加 ARD-R：实跑后补清 |
 | 2026-11-24 | 加 ARD-S：Jira 查找、方向核对、ADF 段落 |
 | 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
+| 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |

@@ -11,4 +11,4 @@
 | `EXTERNAL-SDD-MAP.md` | GitHub Spec Kit → our phases |
 | `SPEC-READER.md` | Pointer to **SPEC-HTML-STANDARD** / DSGN-N |
 
-Mechanical gate: `tools/run_sdd_mechanical.sh` · tool catalog: `tools/README-SDD.md` · all SDD skills: `skills/SDD-DELIVERABLES.md`.
+Mechanical gate: `tools/run_sdd_mechanical.sh` · tool catalog: `tools/README-SDD.md` · all SDD skills: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`.

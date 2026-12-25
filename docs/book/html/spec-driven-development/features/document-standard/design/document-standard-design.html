@@ -315,7 +315,7 @@
 <td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
 </tbody></table></div>
-<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。工单草稿放在 <code>.scratch/&lt;feature&gt;/</code>，同样不提交。</p>
+<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。本地的工单放在仓库外的 <code>~/.coworker/tracker/&lt;feature&gt;/</code>（walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）。</p>
 <h5 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 不能提交的文件</h5>
 <div class="table-wrap"><table><thead><tr>
 <th>路径</th>
@@ -335,7 +335,7 @@
 </tr>
 <tr>
 <td><code>.scratch/&lt;feature&gt;/</code></td>
-<td>工单等临时文件。它不在 <code>docs/features/</code> 下，但同样不能提交</td>
+<td>旧的工单等临时文件（现在放 <code>~/.coworker/tracker/</code>）。它不在 <code>docs/features/</code> 下，但同样不能提交</td>
 </tr>
 </tbody></table></div>
 <p>这些路径必须写进 <code>.gitignore</code> 或用等效的办法排除。误提交算违反 <a class="id-ref" href="#DSGN-M">DSGN-M</a> 的 <span class="lvl lvl--must">MUST</span>。这些文件不需要 frontmatter、Change Log，也不进 INDEX。</p>
@@ -1053,6 +1053,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-14</td>
 <td><code>report</code> 能用了：行数、忽略规则、网页和检查都写进 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-O">DSGN-O</a>；<a class="id-ref" href="#QUES-F">QUES-F</a>、<a class="id-ref" href="#QUES-G">QUES-G</a> 按 agent 的建议先做，不再阻塞</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>：本地工单从 <code>.scratch/</code> 搬到仓库外的 <code>~/.coworker/tracker/</code>（walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -1,10 +1,10 @@
 # SDD eval configuration — see parent test-plan (Test Assets, TST-J/TST-L)
-# Copy to local overrides only; do not commit API secrets.
+# Models run through the claude CLI (ARD-DG); no API key.
 judge:
-  model: deepseek-flash
+  model: claude-haiku-5-5
 gold:
   version: v1
-  models: [deepseek-flash]
+  models: [claude-haiku-5-5]
   repeats: 3
   cases:
     iphone:
@@ -16,6 +16,6 @@ target:
 grill:
   skills: [] # baseline: no extra skill
 checkers:
-  models: [deepseek-flash]
+  models: [claude-haiku-5-5]
   repeats: 5 # ARD-CJ: 4 of 5 must agree
 single_provider: true

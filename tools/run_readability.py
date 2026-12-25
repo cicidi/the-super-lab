@@ -9,7 +9,7 @@ may carry sub-clauses like DSGN-N-F; max 20, sampled evenly across the doc); a d
 item uses its `##` sections as items; a doc with neither fails; drop questions the model
 answers without the doc; answer the rest with only the doc and the glossary; grade; list unexplained terms.
 A run passes at >= 80% correct and 0 unexplained terms. A doc passes when 2 of 3 runs pass.
---dry-run swaps the API for a deterministic fake model (no network, no key).
+--dry-run swaps the model for a deterministic fake one (no network).
 """
 
 from __future__ import annotations
@@ -221,11 +221,11 @@ class FakeModel:
 
 def api_model() -> Ask:
     sys.path.insert(0, str(ROOT / "tools"))
-    import judge_deepseek
+    import judge_claude
 
     cfg = yaml.safe_load(EVAL.read_text(encoding="utf-8"))
-    judge_deepseek.MODEL = cfg["judge"]["model"]
-    return judge_deepseek.call
+    judge_claude.MODEL = cfg["judge"]["model"]
+    return judge_claude.call
 
 
 def main() -> None:
@@ -239,10 +239,11 @@ def main() -> None:
     if args.dry_run:
         ask: Ask = FakeModel()
     else:
-        import os
+        sys.path.insert(0, str(ROOT / "tools"))
+        import claude_cli
 
-        if "DEEPSEEK_API_KEY" not in os.environ:
-            sys.exit("DEEPSEEK_API_KEY not set (use --dry-run to test without the API)")
+        if not claude_cli.available():
+            sys.exit("the claude CLI is not on PATH (use --dry-run to test without a model)")
         ask = api_model()
     reports = []
     for d in args.docs:

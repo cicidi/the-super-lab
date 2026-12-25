@@ -142,7 +142,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `raw/discussion/` | 讨论记录（可选） | `<主题>.md` |
 | `raw/state/` | 进度快照，用来在长对话被压缩后恢复上下文 | `state-<YYYY-MM-DD>.md`（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT） |
 
-旧项目里直接放在 feature 根目录的 `state/`、`research/`、`discussion/`，挪进 `raw/`。工单草稿放在 `.scratch/<feature>/`，同样不提交。
+旧项目里直接放在 feature 根目录的 `state/`、`research/`、`discussion/`，挪进 `raw/`。本地的工单放在仓库外的 `~/.coworker/tracker/<feature>/`（walter-worker install-and-uninstall 的 DSGN-E）。
 
 #### DSGN-C — 不能提交的文件
 
@@ -151,7 +151,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `docs/features/<f>/raw/**` | 整个草稿目录，包括 `raw/state/` |
 | `docs/features/<f>/report/**` | 默认不提交；用户明说要提交的那一份除外（DSGN-O） |
 | `docs/state/` | 名字没定时的草稿；ARD-CT 之前的旧地图搬进 tracker 后可删（parent ARD-CT） |
-| `.scratch/<feature>/` | 工单等临时文件。它不在 `docs/features/` 下，但同样不能提交 |
+| `.scratch/<feature>/` | 旧的工单等临时文件（现在放 `~/.coworker/tracker/`）。它不在 `docs/features/` 下，但同样不能提交 |
 
 这些路径必须写进 `.gitignore` 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。
 
@@ -561,3 +561,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 2026-12-12 | 复审后：DSGN-O 和 QUES-E 按用户原话写 Mermaid 的方向；QUES-F、QUES-G 标为挡住 IMPL-AO，QUES-G 写入 agent 的建议 |
 | 2026-12-13 | DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ） |
 | 2026-12-14 | `report` 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞 |
+| 2026-12-16 | DSGN-B、DSGN-C：本地工单从 `.scratch/` 搬到仓库外的 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 DSGN-E） |

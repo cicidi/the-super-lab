@@ -145,6 +145,7 @@
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-T"><a id="ard-t"></a><a class="id-ref" href="#ARD-T">ARD-T</a></h4>
 <p>理由：一个 feature 跨好几个分支和会话，交接要放在各工作目录都看得到的地方；用户指定 spec-ticket 做交接，tracker 用私有仓库 <code>cicidi/agent-job-tracker</code>（spec-driven-development 的 ARD-CT）。 被否决：交接交给 wayfinder（它只在有要定的事时才用）；另做一个 handoff skill（tracker 读写会分在两处）。出处：用户 2026-12-07。</p>
+<p><strong>后来的修改。</strong> 「先读项目再读全局 CLAUDE」一句已由 walter-worker install-and-uninstall 的 <a class="id-ref" href="#ARD-G">ARD-G</a>（<a class="id-ref" href="../design/spec-ticket-design.html#DSGN-E">DSGN-E</a>）改为：先问 <code>coworker tracker resolve</code>，它不可用时才按这个顺序找 <code>tracker:</code> 一行；GitHub 上每个 issue 另带 <code>host:&lt;机器名&gt;</code> 标签，查询按它过滤（2026-12-16）。</p>
 <h4 id="ARD-S"><a id="ard-s"></a><a class="id-ref" href="#ARD-S">ARD-S</a></h4>
 <p>理由：Atlassian 文档说 outwardIssue 是 blocker，但 atlassian-mcp-server issue #112 在真 Jira 上看到相反结果；本机没有 Jira，只能让 skill 自己读回核对。 被否决：照文档写死方向；去掉链接。出处：用户 2026-11-24（会话 80291c19）&quot;验证都做完&quot;；模拟 Jira 实跑。</p>
 <h4 id="ARD-R"><a id="ard-r"></a><a class="id-ref" href="#ARD-R">ARD-R</a></h4>
@@ -173,6 +174,7 @@
 <p>理由：用户说&quot;jira 保留，给其他人用。保留三个选项&quot;（R7）。REST API v3 只要 curl 和三个环境变量。 被否决的方案：只留接口（<a class="id-ref" href="#ARD-F">ARD-F</a>）；改用 ankitpokhrel/jira-cli，要多装工具。本机没有 Jira，未实测。 出处：用户 2026-11-24 审阅回复；审查报告第 7 条。</p>
 <h4 id="ARD-J"><a id="ard-j"></a><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p>理由：<code>.scratch/</code> 是要删掉的 to-tickets 的旧布局；放在 wayfinder 进度图旁，每个 feature 一棵被忽略的目录（R6）。 被否决的方案：<code>.scratch/&lt;feature&gt;/issues/</code>；本地也另存对应表。出处：用户 2026-11-24 审阅同意；审查报告第 6 条。 <code>tracker:</code> 行与 wayfinder 共用，免得改指向后两个 skill 读不同的配置。</p>
+<p><strong>后来的修改。</strong> 「本地工单放 <code>docs/features/&lt;f&gt;/raw/state/spec-ticket/issues/</code>」一句已由 walter-worker install-and-uninstall 的 <a class="id-ref" href="#ARD-G">ARD-G</a>（<a class="id-ref" href="../design/spec-ticket-design.html#DSGN-E">DSGN-E</a>）改为：放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/issues/</code>，和 wayfinder 的本地地图同一个目录；文件名规则不变（2026-12-16）。</p>
 <h4 id="ARD-K"><a id="ard-k"></a><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：gh 2.94 起 <code>gh issue create</code> 支持 <code>--blocked-by</code>（本机 2.101），被依赖的先建就不用第二遍连边（R3）。 <code>gh issue list --search</code> 默认只列打开的，且走搜索索引；改用 <code>--state all --json</code> 加精确匹配。 被否决的方案：先建后连的两遍做法；经 <code>gh api</code> 连依赖。正文 &quot;Blocked by&quot; 行只留给旧的自建 GitHub。 出处：审查报告第 3 条；本机 <code>gh --version</code>。这条来自审查，不是用户提出的。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
@@ -220,6 +222,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#ARD-O">ARD-O</a> 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC）</td>
+</tr>
+<tr>
+<td>2026-12-16</td>
+<td><a class="id-ref" href="#ARD-J">ARD-J</a>、<a class="id-ref" href="#ARD-T">ARD-T</a> 加「后来的修改」：本地工单搬到 <code>~/.coworker/tracker/</code>，tracker 先问 <code>coworker tracker resolve</code>，issue 带 <code>host:</code> 标签（walter-worker install-and-uninstall 的 <a class="id-ref" href="#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

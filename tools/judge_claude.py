@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Real judge: deepseek-flash, 5 independent runs, writes cross-model verdicts.
+"""Real judge: Claude Haiku through the `claude` CLI, 5 independent runs (ARD-DG).
 
-  python3 tools/judge_deepseek.py --target must   # llm-method MUST items in the registry
-  python3 tools/judge_deepseek.py --target gold   # 10 gold annotations
+  python3 tools/judge_claude.py --target must   # llm-method MUST items in the registry
+  python3 tools/judge_claude.py --target gold   # 10 gold annotations
 
 Corpus: committed SDD markdown + the five SKILL.md + SPEC-STANDARD.md, sent whole
-(~33k tokens/run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
+(about 750k characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
 >=4 fail is fail, else "disputed" (counts as fail). Every item that is not a pass
 gets `claude_audit: null`; Claude fills it with agree/disagree and a reason and
 reports any disagreement to the user. See test-plan TST-D/E/L.
@@ -15,16 +15,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claude_cli  # noqa: E402
 from verify_sdd_tools_manifest import sdd_tool_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,10 +31,9 @@ TESTS = ROOT / "skills/spec-organize/tests"
 SDD = ROOT / "docs/features/spec-driven-development"
 REGISTRY = TESTS / "must_registry.yaml"
 ANNOTATIONS = TESTS / "annotations.yaml"
-OUT_MUST = TESTS / "judgments" / "v1-deepseek-flash.yaml"
-OUT_GOLD = TESTS / "judgments" / "annotations-v1-deepseek-flash.yaml"
-API = "https://api.deepseek.com/chat/completions"
-MODEL = "deepseek-flash"
+OUT_MUST = TESTS / "judgments" / "v1-claude-haiku.yaml"
+OUT_GOLD = TESTS / "judgments" / "annotations-v1-claude-haiku.yaml"
+MODEL = claude_cli.MODEL
 RUNS = 5
 
 SYSTEM = (
@@ -77,7 +75,8 @@ def corpus() -> str:
         text = p.read_text(encoding="utf-8")
         if p == INDEX:
             text = index_sdd_lines(text)
-        parts.append(f"\n===== FILE: {p.relative_to(ROOT)} =====\n{text}")
+        lines = len(p.read_text(encoding="utf-8").splitlines())  # the whole file, so a size cap can be judged
+        parts.append(f"\n===== FILE: {p.relative_to(ROOT)} ({lines} lines) =====\n{text}")
         if p.suffix == ".md":
             parts.append(figure_text(p, text))
     return "".join(parts)
@@ -111,7 +110,7 @@ def corpus_files() -> list[Path]:
     skip = {
         "build_sdd_reader.py",
         "build_sdd_site.py",
-        "judge_deepseek.py",
+        "judge_claude.py",
         "score_eval.py",
         "render_eval_report.py",
         "verify_gates.py",
@@ -188,7 +187,10 @@ def build_prompt(corpus_text: str, target: str) -> str:
             for a in ann
         ]
         task = (
-            "For each annotation decide pass if the stated behavior holds in the corpus. "
+            "Each annotation has a kind. kind=good: pass when the corpus shows the behavior holds. "
+            "kind=bad: the behavior is a defect; pass when the corpus shows the defect is absent, "
+            "fail only when the corpus shows it present, and name the file. Each FILE header gives "
+            "the file's line count. "
             'Return {"items":[{"id":"GOOD-A","verdict":"pass|fail","evidence":"<=160 chars, cite a file","confidence":0.0}]}'
         )
     scope = (
@@ -200,31 +202,7 @@ def build_prompt(corpus_text: str, target: str) -> str:
 
 
 def call(prompt: str) -> dict:
-    body = json.dumps(
-        {
-            "model": MODEL,
-            "temperature": 0.2,
-            "messages": [
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": prompt},
-            ],
-        }
-    ).encode()
-    req = urllib.request.Request(
-        API,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {os.environ['DEEPSEEK_API_KEY']}",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        data = json.load(resp)
-    text = data["choices"][0]["message"]["content"]
-    text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
-    start = text.find("{")
-    # Text after the object (a note, a second fence) must not throw the answer away.
-    return json.JSONDecoder().raw_decode(text[start:])[0]
+    return claude_cli.ask(prompt, SYSTEM, MODEL)
 
 
 def needed(runs: int) -> int:
@@ -232,12 +210,22 @@ def needed(runs: int) -> int:
     return runs - 1 if runs >= 5 else runs
 
 
-def aggregate(runs: list[dict]) -> list[dict]:
+def asked_ids(target: str) -> list[str]:
+    """The ids the prompt asks about, in prompt order."""
+    if target == "must":
+        return [i["id"] for i in load_registry()]
+    return [a["id"] for a in yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]]
+
+
+def aggregate(runs: list[dict], asked: list[str] | None = None) -> list[dict]:
+    """One row per id. With `asked`, an id the model made up is dropped and an
+    asked id it left out gets fail votes, so the verdicts cover exactly what was asked."""
     need = needed(len(runs))
-    by_id: dict[str, list[dict]] = {}
+    by_id: dict[str, list[dict]] = {ident: [] for ident in asked or []}
     for run in runs:
         for item in run.get("items", []):
-            by_id.setdefault(item["id"], []).append(item)
+            if asked is None or item.get("id") in by_id:
+                by_id.setdefault(item["id"], []).append(item)
     out = []
     for ident, votes in by_id.items():
         verdicts = [v.get("verdict", "fail") for v in votes]
@@ -252,8 +240,8 @@ def aggregate(runs: list[dict]) -> list[dict]:
             "id": ident,
             "verdict": final,
             "votes": verdicts,
-            "evidence": votes[0].get("evidence", ""),
-            "confidence": votes[0].get("confidence"),
+            "evidence": votes[0].get("evidence", "") if votes else "no run answered this item",
+            "confidence": votes[0].get("confidence") if votes else None,
         }
         if final != "pass":
             row["claude_audit"] = None
@@ -283,8 +271,8 @@ def main() -> None:
     ap.add_argument("--target", choices=["must", "gold"], default="must")
     ap.add_argument("--runs", type=int, default=RUNS)
     args = ap.parse_args()
-    if "DEEPSEEK_API_KEY" not in os.environ:
-        sys.exit("DEEPSEEK_API_KEY not set")
+    if not claude_cli.available():
+        sys.exit("the claude CLI is not on PATH")
 
     corpus_text = corpus()
     prompt = build_prompt(corpus_text, args.target)
@@ -296,7 +284,7 @@ def main() -> None:
             sys.exit(f"run {i + 1}: the answer has no items list (keys: {sorted(answer)})")
         runs.append(answer)
         print(f"run {i + 1}/{args.runs} done", file=sys.stderr)
-    items = aggregate(runs)
+    items = aggregate(runs, asked_ids(args.target))
     out = OUT_MUST if args.target == "must" else OUT_GOLD
     if out.is_file():
         prev = yaml.safe_load(out.read_text(encoding="utf-8")) or {}
