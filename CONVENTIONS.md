@@ -55,6 +55,7 @@ metadata:               # arbitrary string-to-string map for extensions
 | Section | Required? | Notes |
 |---------|-----------|-------|
 | `# <skill-name>` + overview | Required | 1-2 sentence core principle |
+| `Spec:` line | Required; an imported skill gets it with its spec | Where the skill's spec is (see Spec) |
 | `## When to Use` | Required | Bullets with symptoms |
 | `## When NOT to Use` | Required | Anti-triggers |
 | `## Skill Dependencies` | Optional | If the skill calls other skills |
@@ -63,6 +64,31 @@ metadata:               # arbitrary string-to-string map for extensions
 | `## Anti-Patterns` | Optional | What to avoid |
 | `## Test Scenarios` | Optional | Manual verification bullets |
 | `## Sources` | Optional | Provenance per segment (confidence high/med/low) |
+
+## Spec
+
+Each skill written here has an SDD spec under `docs/features/` (skill-factory
+ARD-J): a prd, a design and a decision-history. Most have their own: `docs/features/skill-factory/features/<skill>/`. Skills that
+belong to a feature with one shared spec, such as the SDD skills, use that
+spec; only a skill with no spec at all gets a new one.
+
+- **Flow section.** The design of a skill has a `## Flow` section, directly
+  after `## Design`: Mermaid flowcharts, in Chinese, that show every step and
+  every branch of the skill. A branch the skill leaves open is drawn as
+  「没有写」, never guessed. Flowchart code does not count towards the
+  design's 1000-line cap (SDD ARD-DH), and the section may hold figures only
+  (SDD ARD-DI). For the form, copy the `Flow` section of
+  `docs/features/skill-factory/features/skill/design/skill-design.md`.
+- **Spec line.** `SKILL.md` names its spec in one line of its own, after the
+  overview and before the first `##` heading. It names the repository, because
+  an installed copy of the skill does not carry the spec:
+  ``Spec: `<path of the design>` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.``
+  `tools/check_skills.py` checks the line, the path and the `Flow` section.
+- **Spec first.** Creating or changing a skill starts in the spec: the design,
+  and its `Flow` section when a step, a condition or a branch changes. `SKILL.md`
+  follows. A change of wording that changes no behavior needs no spec change.
+- **Import.** Importing a skill writes no spec. An imported skill without one
+  gets its spec before it is first changed here.
 
 ## Source Repo vs Deployed Copies
 

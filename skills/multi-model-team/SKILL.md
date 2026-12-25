@@ -35,6 +35,8 @@ decomposes tasks and dispatches implementation to worker subagents (DeepSeek v4
 Pro), then reviews and integrates results. Workers self-correct up to 3 times
 before escalating to the architect.
 
+Spec: `docs/features/skill-factory/features/multi-model-team/design/multi-model-team-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - Task touches 3+ files or spans multiple concerns

@@ -51,7 +51,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/find-unknowns/design/find-unknowns-design.md) |
 | skill | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill/design/skill-design.md) |
 | spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类规格条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
-| spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的规格网站部署到本机 `localhost:8099/specs/`（ARD-DA） | 规格还没有合并进来 |
+| spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的规格网站部署到本机 `localhost:8099/specs/`（ARD-DA） | [design](../features/spec-publish/design/spec-publish-design.md) |
 | spec-ticket | skills/ | 自写（2026-11-24）；取代导入的 to-tickets | 按 impl-plan 开工单，管认领、完成和交接 | [design](../features/spec-ticket/design/spec-ticket-design.md) |
 | wayfinder | import-skills/ | 导入并改造（commit `7c11a7b`） | 规划一个会话装不下的大任务，逐个定下决策 | [design](../features/wayfinder/design/wayfinder-design.md) |
 | spec-write | skills/ | 自写 | 写 spec | SDD-owned |
@@ -60,6 +60,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | spec-pipeline | skills/ | 自写 | 流水线阶段说明的参考文件，不是入口 | SDD-owned |
 | create-video-workflow | personal-skills/ | 自写；最早来自 hackathon-video-gen 项目 | 把研究文档变成面向某类听众的演示或视频 | [design](../features/create-video-workflow/design/create-video-workflow-design.md) |
 | doc-protect | personal-skills/ | 自写；最早是 walter-worker 的 doc-protection | 给文档段落加上或去掉"AI 不得改动"的标记 | [design](../features/doc-protect/design/doc-protect-design.md) |
+| import-media | personal-skills/ | 自写（2026-12-25 提交进仓库） | 把 GoPro 和 Google Takeout 里的新照片视频复制到照片盘，逐个核对并记清单 | [design](../features/import-media/design/import-media-design.md) |
 | luma-event-scout | personal-skills/ | 自写（ses_0b3308c4，2026-07-10） | 在 Luma 上按用户标准找湾区 AI 活动 | [design](../features/luma-event-scout/design/luma-event-scout-design.md) |
 | pic-to-txt | personal-skills/ | 自写（b1cdd2d6，2026-07-18） | 对一个文件夹的截图做文字识别，再用 LLM 修正 | [design](../features/pic-to-txt/design/pic-to-txt-design.md) |
 | tmux-status-bar | personal-skills/ | 自写（commit `5cc3d4b`） | 改 tmux 底部状态栏显示的内容 | [design](../features/tmux-status-bar/design/tmux-status-bar-design.md) |
@@ -229,3 +230,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 2026-12-13 | 目录、调用关系、流水线更新到提交 `58d6a97`；共性问题改成一张表并标明现状；建议表只留没做完的（ARD-F） |
 | 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |
 | 2026-12-14 | 导入的 4 个 skill 搬到 `import-skills/`（ARD-G） |
+| 2026-12-25 | spec-publish 一行链到它的 design；加 import-media 一行 |

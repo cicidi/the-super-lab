@@ -30,6 +30,8 @@ metadata:
 
 Writes and edits **committed** feature spec prose. Standards: `skills/spec-organize/SPEC-STANDARD.md`, `skills/spec-html-standard/SPEC-PRESENTATION.md`, and `skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` — if this body and the contract disagree, the contract wins.
 
+Spec: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` in the the-super-lab repository (flow diagrams: its `Flow` section, under `spec-write`). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - Creating or updating prd/design/impl-plan/test-plan/decision-history content
@@ -68,7 +70,7 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 13. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
 14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. A commit that changes nothing but task status and test results needs neither the question nor the line (ARD-DE). Add a `Tracker:` line too (step 1). In a repo with the SDD git hooks, a spec commit without either line is stopped (ARD-CQ, ARD-CT).
 15. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
-16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
+16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks. A design's `## Flow` section is drawn as Mermaid flowcharts and needs no diagram-design (ARD-DI).
 
 ### By type (quick)
 

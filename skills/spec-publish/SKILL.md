@@ -26,6 +26,8 @@ dashboard: `http://localhost:8099/specs/` lists every project and
 a spec site means this address; GitHub Pages is not used. Nothing is copied: the
 website links to each project's own `docs/book/html`.
 
+Spec: `docs/features/skill-factory/features/spec-publish/design/spec-publish-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - The user asks to deploy, publish, refresh or open the spec website

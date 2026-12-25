@@ -118,7 +118,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-C**：AI 每次改 `docs/` 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。更大的改动拆成多次；确实需要一次大改（restructure）时，必须有人明确授权，并记一条 ARD。
 
-**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。各类文档的具体上限见 document-standard 的 DSGN-B。
+**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。Mermaid 流程图代码块里的行不计入（[ARD-DH](../decision-history/spec-driven-development-decision-history.md#ard-dh)）。各类文档的具体上限见 document-standard 的 DSGN-B。
 
 **PRD-E**：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 DSGN-B。
 
@@ -203,3 +203,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 2026-12-13 | Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA） |
 | 2026-12-14 | PRD-J：没有 feature 不能改文件，交接由 hook 补写（ARD-DB、ARD-DC） |
 | 2026-12-14 | PRD-J：新会话一开始就拿到交接和固定信息（ARD-DD） |
+| 2026-12-25 | PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH） |

@@ -79,6 +79,156 @@ prompt 还规定：不许改分配范围以外的文件，做完返回改动摘�
 **DSGN-J 存放和部署。** skill 放在本仓库的 `skills/multi-model-team/SKILL.md`，由安装脚本部署到各 AI 工具（PRD-H）。
 2026-07-14 首次部署时，复制到了 opencode 和 Claude Code 的配置目录（ses_0a0d1e98）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/multi-model-team/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Phase 1 和 Phase 2：Analyze（分析）和 Split（拆分）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户给出一个大任务，<br/>或者 Phase 4 把工作退回来"])
+  agents{"Prerequisites：opencode 列出了 architect<br/>和 worker 这两个 agent 吗？"}
+  stop(["停止：不开始，把 agent 的<br/>配置块给用户看"])
+  p1a["Phase 1：Analyze（由 architect，GLM 5.4 来做）<br/>1. 弄清目标和验收标准"]
+  p1b["2. 理清依赖关系：<br/>哪件事必须先做，哪件事后做"]
+  p1c["3. 找出可以并行做的工作"]
+  p1d["4. 估计子任务的数量<br/>（最好 2 到 5 个，最多 8 个）"]
+  unclear{"分析的结果不清楚吗？"}
+  askQ[/"问用户一个澄清问题"/]
+  decomp{"这个任务能拆成<br/>互相独立的子任务吗？"}
+  single{"拆出来只有一个很小的子任务吗？"}
+  direct(["结束：退回到由 architect 直接实现"])
+  p2a["Phase 2：Split：architect 写出任务拆分；<br/>每个子任务写明：描述、预期产出、<br/>依赖、优先级"]
+  p2b[/"把拆分方案给用户批准；<br/>批准之前不往下走"/]
+  ok{"批准了吗？"}
+  iter["按用户的意见改一次，<br/>然后往下走"]
+  toDispatch(["转到：Phase 3：Dispatch"])
+  start --> agents
+  agents -->|"否"| stop
+  agents -->|"是"| p1a
+  p1a --> p1b
+  p1b --> p1c
+  p1c --> p1d
+  p1d --> unclear
+  unclear -->|"是"| askQ
+  unclear -->|"否"| decomp
+  askQ --> decomp
+  decomp -->|"否"| direct
+  decomp -->|"是"| single
+  single -->|"是"| direct
+  single -->|"否"| p2a
+  p2a --> p2b
+  p2b --> ok
+  ok -->|"是"| toDispatch
+  ok -->|"否，被拒绝"| iter
+  iter --> toDispatch
+```
+
+### Phase 3：Dispatch（派发）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3：Dispatch"])
+  take["取一个还没有派发的子任务"]
+  dep{"它依赖别的子任务吗？"}
+  pre{"它依赖的子任务<br/>都成功完成了吗？"}
+  wait["先不派发它"]
+  prompt["写给 worker 的 prompt：准确的子任务描述<br/>和预期产出；文件路径和背景；只在分配的<br/>范围内做；交回改动摘要和顾虑"]
+  disp[["architect 用 Task 工具派发一个 worker<br/>（DeepSeek v4 Pro）；互相独立的<br/>子任务并行运行"]]
+  fail{"worker 报告失败了吗？"}
+  third{"这是第 3 次失败吗？"}
+  retry["worker 用同一个 prompt 重试<br/>（最多 3 次）"]
+  esc["带着失败的情况<br/>上报给 architect"]
+  re["architect 重新分析这个子任务"]
+  how{"重写 prompt，<br/>还是自己接手这个子任务？"}
+  rew["architect 重写 prompt"]
+  abs["architect 把这个子任务<br/>接过来自己做"]
+  all{"所有子任务都完成了吗？"}
+  toReview(["转到：Phase 4：Review"])
+  open(["SKILL.md 没有写"])
+  start --> take
+  take --> dep
+  dep -->|"否"| prompt
+  dep -->|"是"| pre
+  pre -->|"是"| prompt
+  pre -->|"否"| wait
+  wait --> take
+  prompt --> disp
+  disp --> fail
+  fail -->|"否"| all
+  fail -->|"是"| third
+  third -->|"否"| retry
+  third -->|"是"| esc
+  retry --> fail
+  esc --> re
+  re --> how
+  how -->|"重写"| rew
+  how -->|"接手"| abs
+  rew --> open
+  abs --> all
+  all -->|"否"| take
+  all -->|"是"| toReview
+```
+
+### Phase 4：Review（审查）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 4：Review"])
+  r1["architect（GLM 5.4）审查所有 worker 的产出：<br/>1. 核对每个子任务的产出<br/>和预期的描述一致"]
+  r2["2. 检查并行的 worker 之间<br/>有没有集成冲突"]
+  r3[["3. 运行项目的测试套件"]]
+  r4[["4. 运行项目的 lint 和<br/>typecheck 命令"]]
+  sys{"系统性问题：有 3 个或更多<br/>子任务出问题吗？"}
+  back(["转到：Phase 1 和 Phase 2：Analyze 和 Split；<br/>带着更新后的背景<br/>从 Phase 1 重新分析"])
+  issue{"还有没处理的问题吗？"}
+  sev{"这个问题有多大？"}
+  minor["architect 直接修掉"]
+  mod["带着具体的意见重新派发 worker<br/>（重试一次）"]
+  major["带着发现的问题上报给用户"]
+  open(["SKILL.md 没有写"])
+  toInt(["转到：Phase 5：Integrate"])
+  start --> r1
+  r1 --> r2
+  r2 --> r3
+  r3 --> r4
+  r4 --> sys
+  sys -->|"是"| back
+  sys -->|"否"| issue
+  issue -->|"是"| sev
+  issue -->|"否"| toInt
+  sev -->|"小"| minor
+  sev -->|"中等"| mod
+  sev -->|"大"| major
+  minor --> issue
+  mod --> issue
+  major --> open
+```
+
+### Phase 5：Integrate（集成）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 5：Integrate"])
+  i1["1. 核对所有改过的文件互相一致<br/>（import、命名、写法）"]
+  i2[["2. 最后再完整运行<br/>一次测试套件"]]
+  gate{"MUST 门槛都满足了吗？派发前拆分已获批准；<br/>worker 的 prompt 自成一体并写明预期产出；<br/>每个 worker 都交回了摘要；<br/>所有 worker 做完后运行了完整测试套件"}
+  blocked(["停止：有一条 MUST 门槛没有通过，不能完成"])
+  i3(["结束：3. 向用户报告：做了什么，<br/>由哪个 worker 做的，还有哪些顾虑"])
+  start --> i1
+  i1 --> i2
+  i2 --> gate
+  gate -->|"是"| i3
+  gate -->|"否"| blocked
+```
+
 ## Testing Decisions
 
 SKILL.md 有 5 个文字测试场景：完整功能、单个小修、工人失败自我纠错、并行冲突、缺少模型配置。
@@ -144,3 +294,4 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | 2026-11-24 | 初版：按 SKILL.md 写出 multi-model-team 的 design，引用 PRD-A 到 PRD-H |
 | 2026-11-24 | 按 ARD-J 改写 provider 和 agent 配置说明，QUES-C 已答，新增 QUES-H |
 | 2026-11-24 | 按 ARD-K 改为 glm-5.4，QUES-H 已答 |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

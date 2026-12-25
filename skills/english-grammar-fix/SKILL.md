@@ -17,6 +17,8 @@ metadata:
 Corrects minor English grammar and phrasing errors in AI-written content
 (comments, commit messages, PR descriptions, docs). Runs only when the user invokes it.
 
+Spec: `docs/features/skill-factory/features/english-grammar-fix/design/english-grammar-fix-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - When reviewing AI-generated text before publishing

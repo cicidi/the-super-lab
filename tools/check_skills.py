@@ -108,6 +108,25 @@ def check_import(path, folder, text):
     return out
 
 
+SPEC_LINE = re.compile(r"^Spec: `([^`\s]+)`", re.M)
+
+
+def check_spec(path, folder, text):
+    """A skill names its SDD spec, and that design draws the flow (skill-factory ARD-J)."""
+    m = SPEC_LINE.search(text)
+    if not m:
+        # A skill written here needs the line; an imported one gets it with its first change.
+        own = folder.is_relative_to(ROOT) and folder.parent.name in SKILL_ROOTS and folder.parent.name != IMPORT_ROOT
+        return [f"{path}:1 spec: no `Spec:` line (CONVENTIONS.md, Spec)"] if own else []
+    line = text.count("\n", 0, m.start()) + 1
+    target = ROOT / m.group(1)
+    if not target.is_file():
+        return [f"{path}:{line} spec: {m.group(1)} does not exist"]
+    if not re.search(r"^## Flow$", target.read_text(encoding="utf-8"), re.M):
+        return [f"{path}:{line} spec: {m.group(1)} has no `## Flow` section"]
+    return []
+
+
 def check_body(path, text, known, retired_re):
     out = []
     for no, line in enumerate(text.splitlines(), 1):
@@ -169,6 +188,7 @@ def main(argv):
         rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
         findings += check_frontmatter(rel, text) + check_body(rel, text, known, retired_re)
         findings += check_import(rel, f.parent, text)
+        findings += check_spec(rel, f.parent, text)
         for sib in sorted(f.parent.glob("*.md")):
             if sib.name != "SKILL.md":
                 srel = sib.relative_to(ROOT) if sib.is_relative_to(ROOT) else sib

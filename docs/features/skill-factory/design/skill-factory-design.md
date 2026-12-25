@@ -91,6 +91,7 @@ GitHub 上的 master 分支没有开启保护，所以“检查通过才能合�
 
 **DSGN-BA 规格放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
+每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`；导入别人的 skill 时不写规格，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
 写规格用的 4 个 skill（`spec-write`、`spec-review`、`spec-organize`、`spec-pipeline`）和标准文件夹 `spec-html-standard` 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
@@ -119,7 +120,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写；README 和实际目录不一致时 `check_skills.py` 会报 |
 | PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
 | PRD-P 决策有记录 | DSGN-BA | 做到 |
-| PRD-Q 每个 skill 有规格 | DSGN-BA | 部分：`spec-publish` 的规格还没有合并进来 |
+| PRD-Q 每个 skill 有规格 | DSGN-BA | 做到；每个 `SKILL.md` 用 `Spec:` 一行写明规格在哪（ARD-J） |
 | PRD-R 装进三个工具 | DSGN-AA | 做到；副本和源文件是否一致没有自动检查 |
 | PRD-S 归属边界 | DSGN-F | 做到 |
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
@@ -199,6 +200,9 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
 | QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
+| QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
+| QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill import` 导入别人的 skill 时不写规格。读得对吗？ | 先按这个读法做（ARD-J）。读错了就改 `skills/skill/SKILL.md` 的 import 步骤 | cicidi | no |
+| QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 要。和 skill 里互相矛盾的地方一起修，记在 tracker 的 cicidi/agent-job-tracker#94 | AI 查完人决定 | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -218,3 +222,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
 | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
 | 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
+| 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改规格（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |

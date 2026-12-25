@@ -78,6 +78,148 @@ NICE 只提醒：附上建议修法、提醒积累后跑分析。
 已实现（2026-12-12）：这几条现在只指向 find-unknowns 的 DSGN-Q。
 DSGN-E 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（find-unknowns 的 PRD-AB）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/bug/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：这个 skill 被调用"])
+  s0[/"Step 0：只问用户一个问题：<br/>What do you need?"/]
+  which{"走哪个分支？"}
+  toReport(["转到：Report"])
+  toHeal(["转到：Heal"])
+  start --> s0
+  s0 --> which
+  which -->|"Report：提交一个 GitHub issue"| toReport
+  which -->|"Heal：记录一次纠正，<br/>并分析重复出现的模式"| toHeal
+```
+
+### Report：提交 issue
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Report"])
+  r1[["1. 找出目标仓库：<br/>运行 gh repo view"]]
+  ghOk{"gh repo view 给出仓库了吗？"}
+  r1b[["运行 git remote get-url origin"]]
+  r1c["默认用当前仓库；同时列出 project catalog<br/>里的仓库和 Other（输入 owner/repo）"]
+  r2[/"2. 请用户确认目标：<br/>File this issue on OWNER/REPO?"/]
+  conf{"用户确认了吗？"}
+  stopNo(["停止：用户确认之前绝不提交"])
+  r3["3. 描述：实际发生了什么、预期是什么，<br/>复现步骤，相关文件和错误信息"]
+  ai{"这是 AI 犯的错吗？"}
+  r3ai["再写上：AI 做错了什么，<br/>涉及哪个 skill 或哪条规则"]
+  r4["4. 起草 issue：发生了什么、预期行为、<br/>受影响的组件、复现步骤、建议的修法"]
+  kind{"是 bug 还是 feature？"}
+  tBug["标题：fix: DESC"]
+  tFeat["标题：feat: DESC"]
+  sys4{"这个 issue 说的是 walter-worker<br/>系统本身吗？"}
+  prefix["在标题前面加上方括号里的 coworker"]
+  r5["5. 标签"]
+  sys5{"是 walter-worker 系统的 issue 吗？"}
+  lSys["coworker-bug 或 coworker-improvement"]
+  lNorm["bug 或 enhancement"]
+  gate{"MUST 门槛都满足了吗？写了复现步骤，<br/>指出了受影响的 skill 或组件"}
+  blocked(["停止：有一条 MUST 门槛没有通过"])
+  r6[["6. 创建：运行 gh issue create，带上仓库、<br/>标题、正文和标签"]]
+  r7{"7. 关联：这是 AI 犯的错吗？"}
+  toHeal(["转到：Heal，记下一条 trace"])
+  done(["结束"])
+  start --> r1
+  r1 --> ghOk
+  ghOk -->|"是"| r1c
+  ghOk -->|"否"| r1b
+  r1b --> r1c
+  r1c --> r2
+  r2 --> conf
+  conf -->|"是"| r3
+  conf -->|"否"| stopNo
+  r3 --> ai
+  ai -->|"是"| r3ai
+  ai -->|"否"| r4
+  r3ai --> r4
+  r4 --> kind
+  kind -->|"bug"| tBug
+  kind -->|"feature"| tFeat
+  tBug --> sys4
+  tFeat --> sys4
+  sys4 -->|"是"| prefix
+  sys4 -->|"否"| r5
+  prefix --> r5
+  r5 --> sys5
+  sys5 -->|"是"| lSys
+  sys5 -->|"否"| lNorm
+  lSys --> gate
+  lNorm --> gate
+  gate -->|"是"| r6
+  gate -->|"否"| blocked
+  r6 --> r7
+  r7 -->|"是"| toHeal
+  r7 -->|"否"| done
+```
+
+### Heal：记录纠正和分析模式
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Heal"])
+  c0[["Phase C0：检查 hook，不要假定它已经生效：<br/>对 Claude Code 和 OpenCode 各查一次，<br/>on-self-heal.sh 存在吗，注册了吗？"]]
+  miss{"有脚本不存在或没有注册吗？"}
+  tell["告诉用户：Self-heal hook is not active<br/>for IDE；只有你自己运行 Heal 时，<br/>纠正才会被记录"]
+  asks{"用户明确要求安装或注册 hook 吗？"}
+  noInst["不要安装或注册 hook"]
+  open(["SKILL.md 没有写"])
+  what{"现在是哪种情况？"}
+  c1a["Phase C1：Record Correction（记录纠正）<br/>1. 识别出纠正（关键词：no、don't、stop、<br/>wrong、never、not like that、I told you）"]
+  c1b["2. 把一条 trace 写进 .self-healing/traces/<br/>YYYY-MM-DD.yaml：id、timestamp、<br/>context、correction、category"]
+  cat{"MUST 门槛：category 有效吗？<br/>（code-conventions、workflow、security、<br/>architecture、tool-use）"}
+  blocked(["停止：有一条 MUST 门槛没有通过"])
+  c1c(["结束：3. 确认：Logged. Run bug, Heal,<br/>Analyze Patterns later to generate<br/>prevention rules"])
+  c2a["Phase C2：Analyze Patterns（分析模式）<br/>1. 读所有 trace 的 yaml 文件，<br/>按 category 分组，数出现次数"]
+  c2b["2. 找出模式：同一种纠正<br/>出现 2 次或更多"]
+  once{"某种纠正只出现过一次吗？"}
+  noRule["它不会产生规则"]
+  c2c["3. 生成一段写有规则的 markdown<br/>（只包含重复出现的模式）"]
+  c2d["4. 写进项目的 CLAUDE.md"]
+  blk{"已经有 SELF-ANALYZE 这一段了吗？"}
+  rep["替换它"]
+  app["把这一段加在末尾"]
+  c2e(["结束：5. 报告：分析了多少条 trace，<br/>找到多少个模式，写进了多少条规则"])
+  start --> c0
+  c0 --> miss
+  miss -->|"是"| tell
+  miss -->|"否"| what
+  tell --> asks
+  asks -->|"是（没有写）"| open
+  asks -->|"否"| noInst
+  noInst --> what
+  what -->|"用户纠正了 AI"| c1a
+  what -->|"用户想从积累的 trace<br/>生成预防规则"| c2a
+  c1a --> c1b
+  c1b --> cat
+  cat -->|"是"| c1c
+  cat -->|"否"| blocked
+  c2a --> c2b
+  c2b --> once
+  once -->|"是"| noRule
+  once -->|"否"| c2c
+  noRule --> c2c
+  c2c --> c2d
+  c2d --> blk
+  blk -->|"是"| rep
+  blk -->|"否"| app
+  rep --> c2e
+  app --> c2e
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/bug/` 下只有 SKILL.md 一个文件。
@@ -142,3 +284,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-12-12 | find-unknowns 的 IMPL-C 实现：skill 只剩 Report 和 Heal；DSGN-B 到 DSGN-E 改成指向 find-unknowns 的 DSGN-Q |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-13 | hook 的现状更新 |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

@@ -49,6 +49,8 @@ metadata:
 The one entry for finding things out. Work out what the user wants, read the
 one method file for it, and do the work. The user does not pick a method.
 
+Spec: `docs/features/skill-factory/features/find-unknowns/design/find-unknowns-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - The user has a task or idea in mind and is not sure what they do not know

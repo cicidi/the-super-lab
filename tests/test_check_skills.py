@@ -102,4 +102,37 @@ def test_readme_and_the_folders_must_agree(tmp_path, capsys, monkeypatch):
     out = capsys.readouterr().out
     assert "skills/demo is not listed" in out and "personal-skills/gone is listed but does not exist" in out
     (tmp_path / "README.md").write_text("| [demo](skills/demo/) | x |\n", encoding="utf-8")
+    # A skill written here also names its spec (skill-factory ARD-J).
+    (tmp_path / "demo-design.md").write_text("# demo\n\n## Flow\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `demo-design.md` in this repository.\n", encoding="utf-8")
     assert check_skills.main([]) == 0
+
+
+SPEC_LINE = "Spec: `{}` in the the-super-lab repository (flow diagrams: its `Flow` section).\n"
+
+
+def test_spec_line_must_name_a_design_that_has_a_flow_section(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    skill = d / "SKILL.md"
+    cases = {
+        "docs/features/no-such/design/no-such-design.md": "spec: docs/features/no-such/design/no-such-design.md does not exist",
+        "docs/features/skill-factory/features/bug/prd/bug-prd.md": "has no `## Flow` section",
+    }
+    for target, message in cases.items():
+        skill.write_text(SKILL + "\n" + SPEC_LINE.format(target), encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1
+        assert message in capsys.readouterr().out
+    skill.write_text(SKILL + "\n" + SPEC_LINE.format("docs/features/skill-factory/features/bug/design/bug-design.md"),
+                     encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_a_skill_written_here_needs_a_spec_line_and_an_imported_one_does_not(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    for root in ("skills", "personal-skills", "import-skills"):
+        d = tmp_path / root / f"demo-{root}"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+        check_skills.main([str(d)])
+        out = capsys.readouterr().out
+        assert ("spec: no `Spec:` line" in out) == (root != "import-skills"), (root, out)

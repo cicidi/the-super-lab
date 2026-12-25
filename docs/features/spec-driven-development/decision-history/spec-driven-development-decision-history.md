@@ -24,6 +24,8 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
+| ARD-DH | 2026-12-25 | 算行数上限时，Mermaid 流程图（flowchart）代码块里的行不计入；流程图可以直接画在 design 里 |
 | ARD-DF | 2026-12-16 | 新加的行为和每个 skill 都有开关，在 coworker dashboard 的 Flags 页开关；关掉的 skill 由 hook 拦下 |
 | ARD-DE | 2026-12-14 | 只改任务状态和测试结果的提交，不用 `Spec-Review:` 一行；`Tracker:` 一行照样要有；只改 ARD-CY 和 ARD-CQ 各一句 |
 | ARD-DD | 2026-12-14 | 会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜 |
@@ -136,6 +138,32 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-di"></a>
+
+### ARD-DI — Flow 一节里，流程图就是正文
+
+**原因。** skill-factory 的 ARD-J 让每个 skill 的 design 有 `## Flow` 一节，用流程图画出每一步和每个分支。按 [ARD-CA](#ard-ca)，图里的事实正文都要再写一遍，同一件事就要改两处。
+
+**规则。** design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图，图可以写正文没有重复的步骤和分支，「一张图不超过 9 个节点」的建议不适用。图和别处的正文矛盾，仍然算错。别的章节和别的图，ARD-CA 的规则不变。
+
+**代价。** 网页上的 Mermaid 图要联网加载才画得出来，断网时这一节只显示图的代码。图里标「没有写」的分支是 skill 没有说明的地方，它们不在 Open Questions 表里。
+
+**放弃的方案。** 每张图下面用文字把步骤再写一遍：两处要一起改，容易改漏。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「Flow 只有图就行」，回答的是 skill-factory design 的 QUES-I。
+
+<a id="ard-dh"></a>
+
+### ARD-DH — 流程图代码不计入行数上限
+
+**原因。** 一个 skill 的流程图有几百行 Mermaid 代码，画进 design 就会超过 1,000 行，只能另开分篇，读的人要多找一个文件。
+
+**规则。** 算行数上限时，Mermaid 流程图代码块里的行（连同开头和结尾的围栏）不计入，各种文档类型都一样。流程图代码块的认法见 document-standard 的 DSGN-B。别的 Mermaid 图、别的代码块和正文照常计入。数字和检查见 document-standard 的 DSGN-B。
+
+**放弃的方案。** 流程图单独放一个分篇：当天先这样做了，用户问为什么不放在 design 的 md 里。把 design 的上限调高：正文也会跟着变长。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。`graph` 也算流程图，依据是 Mermaid 的文档：`graph` 可以代替 `flowchart`（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。编号 ARD-DG 已被分支 `feat/install-and-uninstall` 用掉。
 
 <a id="ard-df"></a>
 
@@ -316,6 +344,8 @@ last_verified: 2026-12-12
 图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 [ARD-CA](#ard-ca) 的“只能用静态 SVG”。`report` 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 QUES-E）。
 
 检查脚本的改动是 impl-plan 的 IMPL-AO，2026-12-14 做完。
+
+**后来的修改。** 2026-12-25 起，design 的 `## Flow` 一节也用 Mermaid 流程图（[ARD-DH](#ard-dh)、[ARD-DI](#ard-di)）。
 
 **放弃的方案。** 直接用 `synthesis`。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。
 
@@ -606,6 +636,7 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 
 **放弃的方案。** 仅在 build 时让 AI 重画；只把配色套在 Mermaid 上。
 **后来的修改。** 用户 2026-12-12 定了新方向：图尽量都用 Mermaid（[ARD-CU](#ard-cu)）。`report` 先照做，已有的 SVG 图怎么迁还没定。
+用户 2026-12-25：design 的 `## Flow` 一节里，流程图就是正文，可以只有图（[ARD-DI](#ard-di)）。
 
 <a id="ard-bz"></a>
 
@@ -1242,3 +1273,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
 | 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
+| 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |

@@ -33,6 +33,8 @@ Blue colors, session name plus a green dot on the left, and the current pane's
 folder path on the right (`~` stands for the home directory). No git fields,
 no feature field.
 
+Spec: `docs/features/skill-factory/features/tmux-status-bar/design/tmux-status-bar-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - Setting up the status bar on a new machine or after a reinstall

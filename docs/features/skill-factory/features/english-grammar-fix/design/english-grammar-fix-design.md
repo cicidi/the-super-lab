@@ -57,6 +57,46 @@ description 也写明只能手动调用（ARD-G）。
 
 **DSGN-I 名字。** 目录名、name 字段和第一个触发词都是 english-grammar-fix，与用途一致（PRD-F）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/english-grammar-fix/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 处理过程
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户对一段文字调用这个 skill<br/>（只能手动调用）"])
+  s1["1. Scan：读目标文字，找出语法、<br/>文风和措辞上的问题"]
+  commit{"这段文字是 commit message 吗？"}
+  cm["commit message 的写法：用祈使语气，<br/>用 conventional commits 格式<br/>type(scope): description，<br/>标题行最多 72 个字符"]
+  keep{"这一处是 skill 不改的内容吗？<br/>（技术术语、变量名或函数名、<br/>有意写得很短的代码注释、<br/>正确但口语化的说法）"}
+  leave(["结束：保持原样，不改"])
+  s2["2. Classify：给每个问题分类"]
+  kind{"是语法问题还是文风问题？"}
+  s3["3. Apply：直接在原文里改；改好的文字<br/>替换原文，不加说明<br/>（语法问题自动改，不提示）"]
+  fixed(["结束：小修改已经做完"])
+  s4[/"4. Review：用斜体显示文风上的改动，<br/>并附上原文供对比"/]
+  ok{"用户确认还是拒绝？"}
+  open(["SKILL.md 没有写"])
+  start --> s1
+  s1 --> commit
+  commit -->|"是"| cm
+  commit -->|"否"| keep
+  cm --> keep
+  keep -->|"是"| leave
+  keep -->|"否"| s2
+  s2 --> kind
+  kind -->|"语法"| s3
+  kind -->|"文风"| s4
+  s3 --> fixed
+  s4 --> ok
+  ok -->|"确认（没有写）"| open
+  ok -->|"拒绝（没有写）"| open
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/english-grammar-fix/` 下只有 SKILL.md 一个文件。
@@ -112,3 +152,4 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处可
 | 2026-11-24 | 初版：按 SKILL.md 写出 english-grammar-fix 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | 按 ARD-G 改写 DSGN-H、Drawbacks 和 QUES-A |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

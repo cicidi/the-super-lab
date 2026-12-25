@@ -20,6 +20,7 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-J | 2026-12-25 | 在这里写的每个 skill 都有 SDD 规格，导入的 skill 在第一次修改前补上；流程图画在 design 的 Flow 一节里；`SKILL.md` 写明规格在哪；新建和修改 skill 都先改规格 |
 | ARD-H | 2026-12-14 | `CONVENTIONS.md` 放回 git；`personal-skills/` 继续公开；仓库里不放个人数据 |
 | ARD-G | 2026-12-14 | skill 分三个目录：`skills/`、`import-skills/`、`personal-skills/`，名字不加前缀；安装时装到一起 |
 | ARD-F | 2026-12-13 | 总文档按现在的实现重写；正文只写现状，旧说法在本篇划掉；旧编号 0001 到 0130 保留 |
@@ -169,6 +170,23 @@ last_verified: 2026-12-13
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+<a id="ard-j"></a>
+
+### ARD-J
+
+编号 ARD-I 已被分支 `docs/93-skill-namespace` 用掉，所以这一条是 ARD-J。
+
+**决策。** 在这里写的每个 skill 都有一份 SDD 规格；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套规格的 skill（SDD 那几个）指向那一套，完全没有规格的才新建。
+流程图画在规格的 design 那一个文件里，放在 Flow 一节，用中文。`SKILL.md` 里写一行说明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`。导入别人的 skill 时不写规格。
+
+**原因。** 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写规格、共用规格的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。
+导入不写规格，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。
+
+**否决的方案。** 在每个 skill 目录下放一份 `FLOW.md`：当天先这样做了，用户改了方向。把图放进 `SKILL.md`：agent 每次用这个 skill 都要把整个 `SKILL.md` 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。
+
+**代价。** 一个流程现在写在三处：`SKILL.md` 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 QUES-J）。装到本机的 skill 副本里没有规格文档，所以 `Spec:` 一行写明规格在 the-super-lab 仓库里。Flow 一节可以只有图，见 spec-driven-development 的 ARD-DI。
+把图单独放一个分篇 `<spec>-design-flow.md`：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 ARD-DH），于是并回 design。
 
 ### ARD-H
 
@@ -1568,3 +1586,4 @@ Date: 2026-09-25
 | 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
 | 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
 | 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |
+| 2026-12-25 | 新增 ARD-J：每个 skill 有规格，流程图在 design 里，改 skill 先改规格 |

@@ -86,6 +86,512 @@ markdown 里插入图片和视频的链接或占位符；网站把页面和资�
 **DSGN-J 存放和入口。** 一份在 hvg 的 `.claude/skills/`，hvg 的 CLAUDE.md 把它定为主入口；另一份在本仓库 `personal-skills/`（PRD-K）。
 两份目前内容相同，但没有写明谁是正本，见 QUES-F。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/create-video-workflow/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 什么时候不用
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：收到一个把材料<br/>做成内容的请求"])
+  n1{"用户已经有写好的脚本，只需要<br/>拼出一条 30-60 秒的短视频吗？"}
+  old(["结束：用 SKILL.md 的 git 历史里<br/>旧的 5 步流程，或者直接<br/>调用各个工具"])
+  n2{"用户只要一次性的<br/>文字总结吗？"}
+  sum(["结束：这由做总结的 skill 处理"])
+  n3{"材料只是一份 PDF，<br/>而且不打算做成演示吗？"}
+  ext(["结束：用更简单的提取流程"])
+  toP0(["转到：Phase 0"])
+  start --> n1
+  n1 -->|"是"| old
+  n1 -->|"否"| n2
+  n2 -->|"是"| sum
+  n2 -->|"否"| n3
+  n3 -->|"是"| ext
+  n3 -->|"否"| toP0
+```
+
+### Phase 0：渠道和受众
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 0：渠道和受众<br/>（需求文档）"])
+  a1[/"1. 问用户：这份内容要发到哪里？YouTube、<br/>社交媒体、公司内部文档、会议演讲、<br/>GitHub demo、网站，还是多个渠道"/]
+  a2["2. 对每个渠道确定：受众的专业程度、<br/>该讲多细、语气上的限制、<br/>平台对格式的要求"]
+  a3["3. 和用户一起起草 Goal statement：<br/>用一段话写出核心信息；<br/>它是 Phase 6 的验收目标"]
+  can{"用户说得清目标吗？"}
+  fb[/"退路：举例子过一遍。这是教程吗？<br/>是推介吗？是技术深入讲解吗？<br/>是公告吗？"/]
+  narrow["先收窄到一个主要渠道，<br/>再往下走"]
+  a4["4. 写 projects/NAME/requirements.md：<br/>渠道和受众画像、Goal statement、<br/>成功标准、范围（包含和不包含）"]
+  g0{"Quality gate，Phase 0：Goal statement<br/>明确而且可以衡量吗？"}
+  toP1(["转到：Phase 1"])
+  open(["SKILL.md 没有写"])
+  start --> a1
+  a1 --> a2
+  a2 --> a3
+  a3 --> can
+  can -->|"是"| a4
+  can -->|"否"| fb
+  fb --> narrow
+  narrow --> a4
+  a4 --> g0
+  g0 -->|"是"| toP1
+  g0 -->|"否（没有写）"| open
+```
+
+### Phase 1：导入来源
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 1：导入来源"])
+  b1["1. 找出所有输入来源：markdown<br/>笔记、PDF 文件、URL、音频文件"]
+  kind{"2. 对每个来源：是哪一种？"}
+  md["直接读"]
+  pdf["用手头可用的 PDF 工具提取文字"]
+  cap{"有字幕吗？"}
+  ytcap[["用 yt-dlp 或 youtube-transcript-api<br/>取字幕或文字稿"]]
+  ytaud["下载音频"]
+  web["抓下来并转成文字"]
+  gh["读 README 和相关文档"]
+  internal["当作 markdown 或 PDF 处理"]
+  ff[["用 ffmpeg 提取音频"]]
+  ta[["调用 transcribe-audio skill（本地 GPU<br/>跑 Whisper，没有 API 费用）"]]
+  whisper{"Whisper 处理得了这段音频吗？<br/>（处理不了的：噪音很大、<br/>多人同时说话）"}
+  bigger["换更大的模型再试"]
+  poor{"还是很差吗？"}
+  flagAudio["标记出来"]
+  ok{"这个来源能导入吗？（不能的：<br/>要付费、链接失效、无声视频）"}
+  gaps["记到 gaps 一节里"]
+  askGap[/"问用户：不要这个来源继续做，<br/>还是找替代来源？"/]
+  answer{"用户选哪个？"}
+  b3["3. 汇总到 projects/NAME/<br/>source_material.md：内容摘要、<br/>原文链接、标出的缺口"]
+  toCp1(["转到：Checkpoint 1"])
+  open(["SKILL.md 没有写"])
+  start --> b1
+  b1 --> kind
+  kind -->|"markdown 或文本"| md
+  kind -->|"PDF"| pdf
+  kind -->|"YouTube"| cap
+  kind -->|"网页 URL"| web
+  kind -->|"GitHub"| gh
+  kind -->|"公司内部文档"| internal
+  kind -->|"音频（m4a、mp3、wav、webm）"| ta
+  kind -->|"带音轨的视频<br/>（mp4、webm、mkv）"| ff
+  cap -->|"是"| ytcap
+  cap -->|"否"| ytaud
+  ytaud --> ta
+  ff --> ta
+  ta --> whisper
+  whisper -->|"是"| ok
+  whisper -->|"否"| bigger
+  bigger --> poor
+  poor -->|"是"| flagAudio
+  poor -->|"否"| ok
+  flagAudio --> b3
+  md --> ok
+  pdf --> ok
+  ytcap --> ok
+  web --> ok
+  gh --> ok
+  internal --> ok
+  ok -->|"是"| b3
+  ok -->|"否"| gaps
+  gaps --> askGap
+  askGap --> answer
+  answer -->|"不要它，继续做"| b3
+  answer -->|"找替代来源（没有写）"| open
+  b3 --> toCp1
+```
+
+### Checkpoint 1：审阅来源
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Checkpoint 1：审阅来源"])
+  stop["STOP。人在回路：用户说 continue<br/>之前不做任何生成"]
+  pres[/"展示来源清单（已导入的、跳过的）和对照<br/>Phase 0 Goal 的覆盖情况。问：这些材料<br/>够了吗，还要再加什么吗？"/]
+  cont{"用户确认了，<br/>并且说了 continue 吗？"}
+  may["用户可以加更多来源，<br/>或去掉不相关的"]
+  g1{"Quality gate，Phase 1：所有来源都已<br/>导入，或者缺口已经确认了吗？"}
+  toP2(["转到：Phase 2"])
+  open(["SKILL.md 没有写"])
+  start --> stop
+  stop --> pres
+  pres --> cont
+  cont -->|"还没有"| may
+  may --> cont
+  cont -->|"是"| g1
+  g1 -->|"是"| toP2
+  g1 -->|"否（没有写）"| open
+```
+
+### Phase 2：内容计划
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 2：内容计划（设计）"])
+  c1["1. 根据 Goal 和来源材料起草内容计划：<br/>输出类型、编号的内容单元列表；每个单元<br/>写类型、主题、要点、大致长度"]
+  c2["2. 写 projects/NAME/content_plan.md"]
+  c3[/"3. 展示给用户：这是大纲。<br/>这个流程覆盖了我们要讲的吗？"/]
+  acc{"用户否决这个计划吗？"}
+  stuck{"卡住了吗？"}
+  iter["再改一轮"]
+  simple["退回到简单的线性结构<br/>（开头、正文、结尾），<br/>留给 Phase 3 去细化"]
+  g2{"Quality gate，Phase 2：内容计划<br/>覆盖了 Goal 吗？"}
+  toP3(["转到：Phase 3"])
+  open(["SKILL.md 没有写"])
+  start --> c1
+  c1 --> c2
+  c2 --> c3
+  c3 --> acc
+  acc -->|"否"| g2
+  acc -->|"是"| stuck
+  stuck -->|"否"| iter
+  iter --> c1
+  stuck -->|"是"| simple
+  simple --> g2
+  g2 -->|"是"| toP3
+  g2 -->|"否（没有写）"| open
+```
+
+### Phase 3：从文字稿到 spec
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3：从文字稿到 spec"])
+  d1["1. 写 projects/NAME/transcript.md：<br/>口语化、像聊天的文字，为了被听到<br/>和看到而写；不是学术文体"]
+  tone{"由哪个渠道定语气？"}
+  t1["有吸引力、亲切、创作者风格"]
+  t2["短、有力、靠钩子抓人"]
+  t3["专业、清楚、适合团队"]
+  t4["配合幻灯片，适合口头讲"]
+  t5["偏技术，按演示流程走"]
+  stiff{"文字稿对这个渠道来说<br/>太生硬吗？"}
+  askRead[/"请用户把一段读出来：<br/>哪里读着磕绊？"/]
+  rewrite["重写那一段"]
+  d2["2. 写 projects/NAME/spec.json，每个内容<br/>单元一条：unit_id、type、source_text、<br/>on_screen_text、visual_description、<br/>voiceover、engine、format"]
+  d3{"3. 对每个单元：它推进了<br/>Phase 0 的 Goal 吗？"}
+  toCp2(["转到：Checkpoint 2"])
+  open(["SKILL.md 没有写"])
+  start --> d1
+  d1 --> tone
+  tone -->|"YouTube"| t1
+  tone -->|"抖音或社交媒体"| t2
+  tone -->|"公司内部"| t3
+  tone -->|"会议演讲"| t4
+  tone -->|"GitHub demo"| t5
+  t1 --> stiff
+  t2 --> stiff
+  t3 --> stiff
+  t4 --> stiff
+  t5 --> stiff
+  stiff -->|"是"| askRead
+  askRead --> rewrite
+  rewrite --> d2
+  stiff -->|"否"| d2
+  d2 --> d3
+  d3 -->|"是"| toCp2
+  d3 -->|"否（没有写）"| open
+```
+
+### Checkpoint 2：审阅文字稿
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Checkpoint 2：审阅文字稿"])
+  stop["STOP。人来审阅文字稿和 spec"]
+  pres[/"按渠道的语气展示文字稿。审阅 spec：所有单元<br/>都有了吗？有没有漏掉的画面描述？讨论：<br/>这对这个渠道合适吗？有要加或要删的吗？"/]
+  cont{"用户说 continue 了吗？"}
+  may["用户可以改任何一段"]
+  g3{"Quality gate，Phase 3：文字稿符合<br/>渠道语气，而且 spec<br/>覆盖了每个单元吗？"}
+  toP4(["转到：Phase 4"])
+  open(["SKILL.md 没有写"])
+  start --> stop
+  stop --> pres
+  pres --> cont
+  cont -->|"还没有"| may
+  may --> cont
+  cont -->|"是"| g3
+  g3 -->|"是"| toP4
+  g3 -->|"否（没有写）"| open
+```
+
+### Phase 4：生成素材
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 4：生成素材"])
+  e1{"1. 对 spec.json 里的每个单元：<br/>是哪一种？"}
+  gapV[/"Paths，已知缺口：运行任何脚本之前，告诉<br/>用户脚本是在 hvg 仓库下拼路径的，并问<br/>怎么接上（例如建软链接）；<br/>没问过就不要建"/]
+  vid[["现有工具链：gen_narrative.py、<br/>gen_scenes.py、gen_images.py、<br/>gen_videos.py、poll_tasks.py"]]
+  vfail{"Seedance 失败了吗？"}
+  vfb["重试、跳过这个场景，<br/>或标记为手动重做"]
+  imgHow{"单独跑脚本，还是直接调用<br/>所选引擎的 API？"}
+  gapI[/"Paths，已知缺口：运行脚本之前，<br/>告诉用户并问怎么接上"/]
+  img[["单独运行 scripts/gen_images.py"]]
+  imgApi["直接调用所选引擎的 API"]
+  ifail{"图片生成失败了吗？"}
+  ifb["调整 prompt 后重试，<br/>或退回用占位图"]
+  slide["生成幻灯片内容（用分隔符<br/>分页的 markdown）"]
+  sw[["用 spec-write 决定<br/>路径和命名"]]
+  pathOk{"类型和路径定得下来吗？"}
+  askLoc[/"放到 projects/NAME/output/，<br/>并问用户想放在哪里"/]
+  mdw["写出文档"]
+  web["生成 HTML、CSS 和 JS 文件"]
+  garbled{"输出是乱的吗？"}
+  regen["用简化的 prompt 重新生成"]
+  anim["为所选引擎生成<br/>动画 prompt"]
+  e2["2. 引擎支持时，所有素材并行生成<br/>（视频工具链：图片并行，视频按顺序，<br/>用上一段的最后一帧衔接）"]
+  e3["3. 把生成的素材写到<br/>projects/NAME/output/TYPE/"]
+  e4["4. 在 projects/NAME/gen_status.json<br/>里记录生成状态"]
+  toCp3(["转到：Checkpoint 3"])
+  start --> e1
+  e1 -->|"video"| gapV
+  e1 -->|"image"| imgHow
+  e1 -->|"slide"| slide
+  e1 -->|"markdown"| sw
+  e1 -->|"website"| web
+  e1 -->|"animation"| anim
+  gapV --> vid
+  vid --> vfail
+  vfail -->|"是"| vfb
+  vfail -->|"否"| e2
+  vfb --> e2
+  imgHow -->|"单独跑脚本"| gapI
+  imgHow -->|"直接调用 API"| imgApi
+  gapI --> img
+  img --> ifail
+  imgApi --> ifail
+  ifail -->|"是"| ifb
+  ifail -->|"否"| e2
+  ifb --> e2
+  sw --> pathOk
+  pathOk -->|"是"| mdw
+  pathOk -->|"否"| askLoc
+  askLoc --> e2
+  slide --> garbled
+  mdw --> garbled
+  web --> garbled
+  garbled -->|"是"| regen
+  garbled -->|"否"| e2
+  regen --> e2
+  anim --> e2
+  e2 --> e3
+  e3 --> e4
+  e4 --> toCp3
+```
+
+### Checkpoint 3：审阅素材
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Checkpoint 3：审阅素材"])
+  stop["STOP。人来审阅每一个生成的素材"]
+  pres[/"视频：每一段都看。图片：每一张都看。<br/>幻灯片：审内容。Markdown 和网站：<br/>审准确性和风格"/]
+  cont{"用户说 continue 了吗？"}
+  may["用户可以说 redo scene N 并附上意见、<br/>要求调整图片，或者<br/>直接改幻灯片"]
+  g4{"Quality gate，Phase 4：所有素材都已<br/>生成，或者失败都已记录了吗？"}
+  toP5(["转到：Phase 5"])
+  open(["SKILL.md 没有写"])
+  start --> stop
+  stop --> pres
+  pres --> cont
+  cont -->|"还没有"| may
+  may --> cont
+  cont -->|"是"| g4
+  g4 -->|"是"| toP5
+  g4 -->|"否（没有写）"| open
+```
+
+### Phase 5：合成
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 5：合成（构建）"])
+  f1{"1. 对每种输出类型：<br/>怎么合成？"}
+  gap[/"Paths，已知缺口：运行任何脚本之前，<br/>告诉用户并问怎么把两个项目路径接上；<br/>没问过就不要建"/]
+  vid[["scripts/concat.sh 把所有场景片段<br/>统一格式并拼接起来"]]
+  slide["把幻灯片编成一个<br/>演示文件"]
+  md["把生成的图片和视频<br/>以链接或占位符插进去"]
+  web["组装页面、链接素材、<br/>确保能导航"]
+  mixed["产出一个打包目录，里面有<br/>所有格式和一份索引"]
+  fail{"某一种类型的<br/>合成失败了吗？"}
+  partial["交出已经合成好的，其余的<br/>标记为手动合成"]
+  f2["2. 把最终输出写到<br/>projects/NAME/output/final/"]
+  f3["3. 生成 projects/NAME/output/final/<br/>README.md，列出所有输出"]
+  g5{"Quality gate，Phase 5：合成<br/>已完成并核实了吗？"}
+  toP6(["转到：Phase 6"])
+  open(["SKILL.md 没有写"])
+  start --> f1
+  f1 -->|"视频"| gap
+  f1 -->|"幻灯片"| slide
+  f1 -->|"markdown 文档"| md
+  f1 -->|"网站"| web
+  f1 -->|"多种格式混合"| mixed
+  gap --> vid
+  vid --> fail
+  slide --> fail
+  md --> fail
+  web --> fail
+  mixed --> fail
+  fail -->|"是"| partial
+  fail -->|"否"| f2
+  partial --> f2
+  f2 --> f3
+  f3 --> g5
+  g5 -->|"是"| toP6
+  g5 -->|"否（没有写）"| open
+```
+
+### Phase 6：验收
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 6：验收（听众 agent）"])
+  h1[["1. 启动一个听众 agent：一个独立的 AI 实例，<br/>按 Phase 0 需求文档里的<br/>受众画像来配置"]]
+  h2["2. agent 读文字内容（幻灯片、markdown、<br/>文字稿），看视频内容<br/>（描述看到和听到了什么）"]
+  vo{"旁白是单独生成的吗？"}
+  listen["agent 听这段音频"]
+  h3["3. agent 写出评价（印象：吸引人吗？<br/>清楚吗？有让人困惑的地方吗？）<br/>和总结（主要收获）"]
+  out["输出：projects/NAME/output/final/<br/>audience_review.md"]
+  h4[/"4. 把听众 agent 的评价<br/>和总结展示给用户"/]
+  h5{"5. agent 的总结和 Phase 0 的<br/>Goal statement 之间有差距吗？"}
+  which{"差距是哪个 Phase 带来的？"}
+  toP0(["转到：Phase 0<br/>（改进 Goal statement）"])
+  toP1(["转到：Phase 1<br/>（补充来源材料）"])
+  toP2(["转到：Phase 2<br/>（修改内容计划）"])
+  toP3(["转到：Phase 3<br/>（重写文字稿）"])
+  toP4(["转到：Phase 4<br/>（重新生成某些素材）"])
+  toCp4(["转到：Checkpoint 4"])
+  start --> h1
+  h1 --> h2
+  h2 --> vo
+  vo -->|"是"| listen
+  vo -->|"否"| h3
+  listen --> h3
+  h3 --> out
+  out --> h4
+  h4 --> h5
+  h5 -->|"否"| toCp4
+  h5 -->|"是"| which
+  which -->|"目标不清楚"| toP0
+  which -->|"缺例子或证据"| toP1
+  which -->|"结构问题"| toP2
+  which -->|"语气或清晰度问题"| toP3
+  which -->|"画面对不上"| toP4
+```
+
+### Checkpoint 4：审阅验收结果
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Checkpoint 4：审阅验收结果"])
+  stop["STOP。人来审阅<br/>听众 agent 的反馈"]
+  pres[/"把听众 agent 的评价和总结，和 Phase 0 的<br/>Goal statement 并排展示"/]
+  dec{"用户怎么决定？"}
+  back(["转到：找出的那个 Phase<br/>（Phase 0、1、2、3 或 4）"])
+  g6{"Quality gate，Phase 6：听众 agent 的总结<br/>和 Phase 0 的 Goal 一致吗？"}
+  toP7(["转到：Phase 7"])
+  open(["SKILL.md 没有写"])
+  start --> stop
+  stop --> pres
+  pres --> dec
+  dec -->|"修改"| back
+  dec -->|"通过，并说 continue"| g6
+  g6 -->|"是"| toP7
+  g6 -->|"否（没有写）"| open
+```
+
+### Phase 7：发布
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 7：发布（CI/CD 流水线）"])
+  i1["1. 对 Phase 0 定的每个渠道，<br/>执行发布"]
+  acc{"这个渠道有 API 权限吗？"}
+  exp["产出可直接导出的文件和手动上传的说明<br/>（YouTube：手动上传并附说明；<br/>抖音或 TikTok：导出成<br/>为平台优化的格式）"]
+  ch{"是哪个渠道？"}
+  yt["用 YouTube Data API 上传视频"]
+  tk["用平台的 API 上传"]
+  docs["推送到公司的文档系统<br/>（Confluence、Notion 等）"]
+  gh["commit 并 push 到目标仓库，<br/>创建一个 release"]
+  web["部署到目标托管平台"]
+  fail{"API 失败了吗？"}
+  retry["重试一次"]
+  still{"还是失败吗？"}
+  flag["标记为手动处理"]
+  i2["2. 生成 projects/NAME/output/final/<br/>release_notes.md：发布了什么、发到哪里、<br/>什么时候、线上内容的链接"]
+  i3{"3. 核实每一处发布：内容在<br/>目标 URL 上能访问吗？"}
+  g7{"Quality gate，Phase 7：所有目标渠道都已<br/>确认上线，或者可以导出了吗？"}
+  done(["结束：内容已发布到<br/>目标渠道"])
+  open(["SKILL.md 没有写"])
+  start --> i1
+  i1 --> acc
+  acc -->|"否"| exp
+  acc -->|"是"| ch
+  ch -->|"YouTube"| yt
+  ch -->|"抖音或 TikTok"| tk
+  ch -->|"公司内部文档"| docs
+  ch -->|"GitHub"| gh
+  ch -->|"网站"| web
+  yt --> fail
+  tk --> fail
+  docs --> fail
+  gh --> fail
+  web --> fail
+  fail -->|"是"| retry
+  fail -->|"否"| i2
+  retry --> still
+  still -->|"是"| flag
+  still -->|"否"| i2
+  flag --> i2
+  exp --> i2
+  i2 --> i3
+  i3 -->|"是"| g7
+  i3 -->|"否（没有写）"| open
+  g7 -->|"是"| done
+  g7 -->|"否（没有写）"| open
+```
+
+### Error Handling：任何一个 Phase 失败时
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：某个 Phase 失败了"])
+  stop["停在当前 Phase。<br/>不要进入下一个"]
+  flag["把错误记到 projects/NAME/errors.md"]
+  offer[/"给出选项：重试、跳过这个单元、<br/>修改需求，或中止"/]
+  pick{"用户选哪个？"}
+  retry(["结束：重试"])
+  skip(["结束：跳过这个单元"])
+  revise(["结束：修改需求"])
+  abort(["停止：中止"])
+  start --> stop
+  stop --> flag
+  flag --> offer
+  offer --> pick
+  pick -->|"重试"| retry
+  pick -->|"跳过这个单元"| skip
+  pick -->|"修改需求"| revise
+  pick -->|"中止"| abort
+```
+
 ## Testing Decisions
 
 SKILL.md 列了 3 个测试场景：论文做 YouTube 视频、内部文档做团队演示、GitHub 仓库做落地页。它们只写了期望行为，没有自动测试或评测集。
@@ -146,3 +652,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 create-video-workflow 的 design，引用 PRD-A 到 PRD-N |
 | 2026-11-24 | 按 ARD-O、P、Q 改写路径、依赖和 Phase 1；QUES-A、B、D 已答，新增 QUES-G |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

@@ -70,6 +70,246 @@ README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/implement/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 第一次编辑之前
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：实现 spec 或工单里<br/>描述的工作"])
+  tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
+  feature{"有 hook 因为 CLAUDE.local.md<br/>没有写 feature 而拒绝编辑吗？"}
+  askWork[/"按它的提示做：<br/>问用户这是什么工作"/]
+  activate["激活这个 feature，然后继续；<br/>绝不关掉这项检查"]
+  fresh{"这是新的分支、<br/>worktree 或会话吗？"}
+  resume[["先对这个 feature 运行<br/>spec-ticket resume，再做别的"]]
+  pick["Pick：选一张工单"]
+  blocked{"挡住它的工单都做完了吗？"}
+  never["绝不开始一张被挡住的工单"]
+  trk{"用的是哪个 tracker？"}
+  claim[["第一次编辑之前先认领：<br/>spec-ticket claim"]]
+  held{"claim 因为另一个会话<br/>占着这张工单而拦住你吗？"}
+  jira["手动把 issue 移到 In Progress"]
+  plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
+  mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>进行中（Status: in progress）"]
+  toBuild(["转到：构建、审查和提交"])
+  start --> tickets
+  tickets -->|"否"| plan
+  tickets -->|"是"| feature
+  feature -->|"是"| askWork
+  feature -->|"否"| fresh
+  askWork --> activate
+  activate --> fresh
+  fresh -->|"是"| resume
+  fresh -->|"否"| pick
+  resume --> pick
+  pick --> blocked
+  blocked -->|"否"| never
+  blocked -->|"是"| trk
+  never --> pick
+  trk -->|"GitHub 或 local"| claim
+  trk -->|"Jira"| jira
+  claim --> held
+  held -->|"是"| pick
+  held -->|"否"| plan
+  jira --> plan
+  plan -->|"是"| mark
+  plan -->|"否"| toBuild
+  mark --> toBuild
+```
+
+### 构建、审查和提交
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：构建、审查和提交"])
+  tdd[["把测试驱动的工作交给 auto-tdd，<br/>在事先商定的接缝（seam）处做；<br/>让它自己问用 basic 还是 auto 模式"]]
+  regular["经常运行类型检查，<br/>经常运行单个测试文件"]
+  full["最后运行一次完整的测试套件"]
+  installed{"做完之后：装了 matt-code-review 吗？"}
+  matt[["用 matt-code-review 审查这项工作"]]
+  generic[["退回去用通用的 code-review"]]
+  commit["把工作提交到当前分支"]
+  toClose(["转到：收尾"])
+  start --> tdd
+  tdd --> regular
+  regular --> full
+  full --> installed
+  installed -->|"是"| matt
+  installed -->|"否"| generic
+  matt --> commit
+  generic --> commit
+  commit --> toClose
+```
+
+### 收尾
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：收尾（测试通过，<br/>审查完成，工作已经提交）"])
+  plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
+  setDone["把这个 IMPL 任务改成已完成（Status: done），<br/>写上日期和那个 commit 或 PR"]
+  results["最后一次测试运行之后：写下这次运行<br/>覆盖的每个 TST 用例的结果，失败也写；<br/>没有运行的用例绝不写结果<br/>（auto-tdd 自己跑过的，它已经写了）"]
+  changed{"有没有哪个用例，你改了它的行为，<br/>但它还没有重新运行？"}
+  notRun["把它改回未跑（not run），<br/>直到它重新运行"]
+  fails{"有用例现在失败了吗？"}
+  back["把它的任务改回进行中"]
+  column{"表格里没有<br/>结果（Result）这一列吗？"}
+  addCol["加上结果（Result），放在最后一列"]
+  commitMarks["把写好的标记一起提交，放在<br/>它们所指的那次工作提交之后"]
+  hooks{"这是一个装了 SDD git hook 的仓库吗？"}
+  line["这次提交要有 Tracker 行；只要它<br/>只改了标记，就不需要 Spec-Review 行，<br/>也不用问要不要审查"]
+  tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
+  trk{"用的是哪个 tracker？"}
+  done[["标记为完成：spec-ticket done<br/>（它会写上是哪个 commit）"]]
+  jira["手动把 issue 移到 Done"]
+  finish(["结束"])
+  start --> plan
+  plan -->|"否"| tickets
+  plan -->|"是"| setDone
+  setDone --> results
+  results --> changed
+  changed -->|"是"| notRun
+  changed -->|"否"| fails
+  notRun --> fails
+  fails -->|"是"| back
+  fails -->|"否"| column
+  back --> column
+  column -->|"是"| addCol
+  column -->|"否"| commitMarks
+  addCol --> commitMarks
+  commitMarks --> hooks
+  hooks -->|"是"| line
+  hooks -->|"否"| tickets
+  line --> tickets
+  tickets -->|"否"| finish
+  tickets -->|"是"| trk
+  trk -->|"GitHub 或 local"| done
+  trk -->|"Jira"| jira
+  done --> finish
+  jira --> finish
+```
+
+### 用的是哪个 tracker
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：找出 tracker"])
+  local{"项目的 CLAUDE.local.md 里<br/>有 tracker 这一行吗？"}
+  global{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
+  useLocal(["结束：用这一行"])
+  useGlobal(["结束：用这一行"])
+  none(["结束：tracker 是 local"])
+  start --> local
+  local -->|"是"| useLocal
+  local -->|"否"| global
+  global -->|"是"| useGlobal
+  global -->|"否"| none
+```
+
+### 提前停下、PR 合并之后，或会话快结束时
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：提前停下、有 PR 合并了，<br/>或会话快结束"])
+  trk{"用的是哪个 tracker？"}
+  handoff[["运行 spec-ticket handoff：工单保持<br/>认领状态，交接里写明还剩什么"]]
+  jira["手动把交接写成一条评论"]
+  done(["结束"])
+  start --> trk
+  trk -->|"GitHub 或 local"| handoff
+  trk -->|"Jira"| jira
+  handoff --> done
+  jira --> done
+```
+
+### The spec is part of the delivery：spec 是交付的一部分
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：动 spec 之前"])
+  classify["给这次改动分类：CONTENT-PRIORITY.md 和<br/>AUTHORITY-BY-CONCERN.md 规定了<br/>行为改动和只改实现的区别"]
+  outside{"这项工作改了外面的人能看到的行为、<br/>一个决策、一个任务<br/>或一个测试吗？"}
+  none(["结束：不改 spec（重构、改名、<br/>内部优化，或者<br/>框架迁移）"])
+  write[["在同一个 PR 里用 spec-write 把三份<br/>都更新：design、impl-plan 和 test-plan"]]
+  design["design：现在的行为是什么样"]
+  impl["impl-plan：做这件事的任务"]
+  test["test-plan：每个新增或改动的行为<br/>写一个用例，并写明运行它的<br/>自动化测试"]
+  ui{"它是用户界面吗？"}
+  browser["它需要在真实浏览器里测试，<br/>不能用只读页面源码的测试"]
+  auto{"这个用例能自动化吗？"}
+  byHand["写上 by hand 和操作步骤"]
+  done(["结束：spec 和代码一起交付"])
+  start --> classify
+  classify --> outside
+  outside -->|"否"| none
+  outside -->|"是"| write
+  write --> design
+  design --> impl
+  impl --> test
+  test --> ui
+  ui -->|"是"| browser
+  ui -->|"否"| auto
+  browser --> auto
+  auto -->|"是"| done
+  auto -->|"否"| byHand
+  byHand --> done
+```
+
+### 没有标记的任务或用例
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：impl-plan 的一个任务或 test-plan<br/>的一个用例没有标记"])
+  touch{"你动到它了吗？"}
+  give(["结束：给它加上标记"])
+  leave(["结束：不管它"])
+  start --> touch
+  touch -->|"是"| give
+  touch -->|"否"| leave
+```
+
+### 工单和标记对不上时
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：工单和标记对不上"])
+  check["查 commit 和测试"]
+  fix["把两边都改对"]
+  done(["结束"])
+  start --> check
+  check --> fix
+  fix --> done
+```
+
+### 代码和 spec 对不上时
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：代码和 spec 对不上"])
+  keep["两边都不要悄悄改写"]
+  report["报告这个冲突，<br/>并给出两边的证据"]
+  ask[/"问用户"/]
+  done(["结束：用户回答"])
+  start --> keep
+  keep --> report
+  report --> ask
+  ask --> done
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
@@ -130,3 +370,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-13 | 加 DSGN-K：代码和 spec 一起交付，写状态和结果标记（spec-driven-development 的 ARD-CY、ARD-CZ） |
 | 2026-12-14 | DSGN-J：PR 合并后也写交接（spec-driven-development 的 ARD-DC） |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

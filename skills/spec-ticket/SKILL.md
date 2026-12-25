@@ -41,8 +41,9 @@ metadata:
 
 Turn an impl-plan into tickets: one **parent** per feature, one **child** per `IMPL-*`.
 One-way only: the tracker never writes back into spec docs.
-Spec and rationale: `docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md` (DSGN-A…O).
 If this file and the design disagree, the design wins.
+
+Spec: `docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
 ## Inputs
 

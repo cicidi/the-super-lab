@@ -25,6 +25,8 @@ Defines the project's documentation standard, then enforces it in four modes:
 place a document, lint the tree against the standard, consolidate sprawl into one
 file per type, and sync documents with each other and with the code.
 
+Spec: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` in the the-super-lab repository (flow diagrams: its `Flow` section, under `spec-organize`). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - Creating a document and unsure where it belongs or what to call it

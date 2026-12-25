@@ -32,6 +32,8 @@ metadata:
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 
+Spec: `docs/features/skill-factory/features/prototype/design/prototype-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## Pick a branch
 
 Identify which question is being answered — from the user's prompt, the surrounding code, or by asking if the user is around:

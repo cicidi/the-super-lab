@@ -74,6 +74,157 @@ SKILL.md 没有规定文字稿存到哪里；保存文件只是 NICE 级要求�
 **DSGN-M 尚未落地的需求。** 到 GitHub 找现成 skill 的结果从未汇报（PRD-A），见 QUES-A。
 和 `youtube-research-pipeline` 合成一个、开头先问要做什么的 `/youtube`，2026-08-02 推迟后没有再做（PRD-J），见 QUES-B。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/youtube-summarize/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Step 1 到 Step 3：视频 ID、元数据和 Tier 1 字幕
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户给出一个 YouTube URL"])
+  s1["Step 1：解析 YouTube URL，<br/>取出视频 ID"]
+  form{"URL 是哪种形式？"}
+  vParam["取 v= 参数"]
+  short["取路径部分"]
+  s2[["Step 2：用 Playwright 浏览器打开视频页面；<br/>取出标题、频道名、订阅数、播放量、<br/>上传日期、完整描述，以及按相关度<br/>排在最前的 20-30 条评论"]]
+  use["这些数据供 Tier 3 退路和文字稿精校使用；<br/>MUST 在精校这一步之前取到"]
+  t1[["Step 3，Tier 1：用 youtube-transcript-api<br/>取字幕；MUST 先试这一步，<br/>再试任何下载的办法"]]
+  ok{"取到了吗？"}
+  join["把所有片段合成一份<br/>带时间戳的文字稿"]
+  truth["这就是基准文本：跳过 Tier 2"]
+  toS4(["转到：Step 4 到 Step 6"])
+  toT2(["转到：Step 3，Tier 2"])
+  start --> s1
+  s1 --> form
+  form -->|"带 v= 参数"| vParam
+  form -->|"短链接，例如<br/>youtu.be/VIDEO_ID"| short
+  vParam --> s2
+  short --> s2
+  s2 --> use
+  use --> t1
+  t1 --> ok
+  ok -->|"是"| join
+  ok -->|"没有字幕可取"| toT2
+  join --> truth
+  truth --> toS4
+```
+
+### Step 3，Tier 2：音频转写和截图 OCR
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 3，Tier 2，<br/>没有字幕可取"])
+  has{"这个视频有什么？<br/>（Tier Selection Heuristic）"}
+  a1[["Tier 2a 1. 用 yt-dlp 把音频下载成 mp3，<br/>放进临时目录"]]
+  a2[["Tier 2a 2. 用 Whisper 的 base 模型转写<br/>（有 GPU 就用 GPU）"]]
+  sparse{"Tier 2a 转出来的内容很少吗？"}
+  subs{"已知画面上有重要文字或烧录字幕，<br/>或者用户确认有烧录字幕吗？"}
+  noB["不要尝试 Tier 2b"]
+  b1[["Tier 2b 1. 下载一段视频；用 ffmpeg 按间隔<br/>抽帧（每 10 秒一帧），<br/>不要对每一帧都跑 OCR"]]
+  b2[["Tier 2b 2. 对每一帧跑 easyocr<br/>（中文和英文）"]]
+  both{"Whisper 的输出和 OCR 的文字<br/>都有吗？"}
+  b3["Tier 2b 3. 把 OCR 的文字<br/>和 Whisper 的输出合并"]
+  toS4(["转到：Step 4 到 Step 6"])
+  start --> has
+  has -->|"没有字幕，有音频"| a1
+  has -->|"有音频，也有烧录字幕"| a1
+  has -->|"只有烧录字幕"| b1
+  a1 --> a2
+  a2 --> sparse
+  sparse -->|"是"| b1
+  sparse -->|"否"| subs
+  subs -->|"是"| b1
+  subs -->|"否"| noB
+  noB --> toS4
+  b1 --> b2
+  b2 --> both
+  both -->|"是"| b3
+  both -->|"否"| toS4
+  b3 --> toS4
+```
+
+### Step 4 到 Step 6：精校、总结和交付
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 4 到 Step 6，<br/>Step 3 已结束"])
+  failed{"各层转写都失败了吗？"}
+  t3["Tier 3：只用 Step 2 取到的元数据和评论；<br/>这样只有总结，没有文字稿文档"]
+  s4["Step 4：文字稿精校；原始文字稿<br/>不能直接使用"]
+  s41["1. 备齐上下文材料：原始文字稿、视频标题、<br/>完整描述、最前的 20-30 条观众评论、<br/>频道名和频道主题"]
+  s42["2. 让 LLM 带着这些上下文审阅并改正<br/>原始文字稿；不要改变说话人的语气和观点，<br/>不要加原文不支持的内容"]
+  unsure{"有拿不准的改动吗？"}
+  flag["用方括号标出来"]
+  stamps{"有时间戳吗？"}
+  keepTs["保留时间戳"]
+  s43["3. 输出干净的纯文本：一份改正后的<br/>文字稿文档，存成文件"]
+  s5["Step 5：生成结构化总结：核心论点、<br/>3-7 个要点、目标受众、<br/>值得引用的原话和数据"]
+  act{"适合给出可执行的建议吗？"}
+  takeaways["加上可执行的建议：观众看完后<br/>可以具体去做的事"]
+  s6["Step 6：把结果交给用户"]
+  hasT{"有改正后的文字稿吗？"}
+  s61["1. 改正后的文字稿，<br/>存成文本文件"]
+  s62["2. 结构化总结，用 markdown 直接写在回复里"]
+  s63["3. 处理报告：用了哪几层、<br/>时长、对可信度的说明"]
+  clean["清理临时文件（音频、帧图）"]
+  done(["结束"])
+  start --> failed
+  failed -->|"是"| t3
+  failed -->|"否"| s4
+  t3 --> s5
+  s4 --> s41
+  s41 --> s42
+  s42 --> unsure
+  unsure -->|"是"| flag
+  unsure -->|"否"| stamps
+  flag --> stamps
+  stamps -->|"是"| keepTs
+  stamps -->|"否"| s43
+  keepTs --> s43
+  s43 --> s5
+  s5 --> act
+  act -->|"是"| takeaways
+  act -->|"否"| s6
+  takeaways --> s6
+  s6 --> hasT
+  hasT -->|"是"| s61
+  hasT -->|"否（Tier 3）"| s62
+  s61 --> s62
+  s62 --> s63
+  s63 --> clean
+  clean --> done
+```
+
+### 视频时长规则
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：处理一个视频之前"])
+  h1{"视频超过 1 小时吗？"}
+  warn[/"处理之前先提醒用户"/]
+  h2{"视频超过 2 小时吗？"}
+  ask[/"请用户确认"/]
+  conf{"用户确认了吗？"}
+  go(["结束：处理这个视频"])
+  stop(["停止：不要处理这个视频"])
+  start --> h1
+  h1 -->|"是"| warn
+  h1 -->|"否"| go
+  warn --> h2
+  h2 -->|"是"| ask
+  h2 -->|"否"| go
+  ask --> conf
+  conf -->|"是"| go
+  conf -->|"否"| stop
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，目录下只有 SKILL.md 一个文件。
@@ -134,3 +285,4 @@ SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第�
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

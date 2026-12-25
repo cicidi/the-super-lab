@@ -45,7 +45,7 @@ annotations:
     kind: bad
     check: no_size_overflow
     text: A committed document exceeds its hard line cap.
-    detail: prd 800, design and impl-plan 1000, test-plan 800, how-to 600 lines including frontmatter and Change Log; decision-history is exempt.
+    detail: prd 800, design and impl-plan 1000, test-plan 800, how-to 600 lines including frontmatter and Change Log; decision-history is exempt; the lines of a Mermaid flowchart block are not counted, other Mermaid diagrams are (ARD-DH).
   - id: BAD-C
     kind: bad
     check: contract_cited

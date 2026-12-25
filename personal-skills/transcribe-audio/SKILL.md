@@ -20,6 +20,8 @@ Handles m4a, mp3, wav, and other common audio formats. No API key, no cloud
 cost — all processing happens on local hardware. Outputs plain text, SRT
 subtitles, or TSV with timestamps.
 
+Spec: `docs/features/skill-factory/features/transcribe-audio/design/transcribe-audio-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - User drops an m4a/mp3/wav file and wants a transcript

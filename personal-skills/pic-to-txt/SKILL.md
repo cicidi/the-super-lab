@@ -49,6 +49,8 @@ The pipeline auto-detects or accepts a language hint and routes
 to the appropriate OCR engine: PaddleOCR (best Chinese accuracy)
 or EasyOCR (good English + GPU support).
 
+Spec: `docs/features/skill-factory/features/pic-to-txt/design/pic-to-txt-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - You have a folder of screenshots from a product, app, or website
