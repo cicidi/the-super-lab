@@ -25,7 +25,7 @@ Two-mode test-driven development. Basic mode is classic red-green-refactor
 through public interfaces. Auto mode is a continuous multi-agent TDD loop
 with arbitration judge and quality judge — never stops until all tiers pass.
 
-Spec: `docs/features/skill-factory/features/auto-tdd/design/auto-tdd-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/auto-tdd/design/auto-tdd-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 

@@ -73,7 +73,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 |---|---|---|---|
 | personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：9 个 skill 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
 | 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
-| 安装后名字带前缀 | 前缀已去掉 | 不符 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
+| 安装后名字带前缀 | 2026-12-25 定了规则：Claude Code 里按包加前缀（[分篇](skill-factory-design-namespace.md)），还没有装上 | 部分 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
 | 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill 的 PRD-C](../features/skill/prd/skill-prd.md) |
 | 导入时保留作者和出处 | 现有的 4 个导入的 skill（domain-modeling、implement、prototype、wayfinder）都有 `source_author` 和 `source_url`；`/skill import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
 | 查重至少搜 10 个 repo（DSGN-E） | `/skill create` 保留了搜索，但没有写下限 | 部分符合 | [skill 的 PRD-B](../features/skill/prd/skill-prd.md) |
@@ -113,7 +113,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 **DSGN-K 附属文件。**
 一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `import-skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
 一个 skill 有几种做法时，`SKILL.md` 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。`research` 就是这样，有 6 份（[find-unknowns 的 ARD-O](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)）。
-安装时复制的是文件夹顶层的文件，所以附属文件会跟着 skill 走；`tests/` 这样的子目录不会被复制（walter-worker `setup/install.sh` 的 Step 11b，commit `a3d08d7`）。
+在 Claude Code 里整个包连同子目录一起拷进缓存，附属文件和 `tests/` 都跟着走；另外两个工具链接的是整个文件夹（[DSGN-AA](skill-factory-design-verify-upgrade.md)）。
 
 **DSGN-L 命名。**
 名字用 kebab-case，即全小写、用连字符连接，格式是"动词-对象"或"领域-动作"（`CONVENTIONS.md` 的 Skill Naming 一节）。
@@ -129,12 +129,12 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 三者共同的规则是：只在源仓库 `~/project/the-super-lab/` 里改，草稿或 diff 给用户确认后才写入文件。
 
 **DSGN-N 安装。**
-改动合并进 master 以后，由 walter-worker 的 `setup/install.sh` 把 skill 部署到三个 harness（运行 skill 的 AI 工具）。
-Claude Code 和 Cursor 各得到一份文件夹副本，分别在 `~/.claude/skills/<name>/` 和 `~/.cursor/skills/<name>/`。
-OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 和 `import-skills/` 进 `the-super-lab`，`personal-skills/` 进 `the-super-lab-personal`。
-以上见 `setup/install.sh` Step 11b 的注释（commit `a3d08d7`，2026-11-23）。细节见 [DSGN-AA](skill-factory-design-verify-upgrade.md)。
-不要直接改部署出去的副本，下次安装会覆盖（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。
-改名或删除以后，安装脚本会按安装清单删掉旧副本，例外见 DSGN-AB。
+改动合并进 master 以后，Claude Code 通过 plugin 取到它，OpenCode 和 Cursor 通过 walter-worker 的 `setup/opencode-cursor.sh` 取到它。
+Claude Code 把每个包拷进自己的 plugin 缓存，名字带包名前缀（[命名空间分篇](skill-factory-design-namespace.md)）。
+OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链接（symlink），用裸名。
+细节见 [DSGN-AA](skill-factory-design-verify-upgrade.md)。旧的 `setup/install.sh` 已在 walter-worker 的合并提交 `a443159` 里删除。
+不要直接改装出去的副本：Claude Code 的缓存更新时会换掉；另外两个工具的链接指向 `~/.coworker/src/` 里的克隆，改了它会挡住下一次更新。
+改名或删除以后旧副本怎么消失，见 [DSGN-AB](skill-factory-design-verify-upgrade.md)。
 
 **DSGN-O 列出。**
 `/skill list` 运行 `coworker skill list`（`skills/skill/SKILL.md`）。它只列出 walter-worker 配置里登记的 skill，列不出本仓库的，见 DSGN-AE。
@@ -159,3 +159,5 @@ OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 和
 | 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；规格列表并到目录分篇（ARD-F） |
 | 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
 | 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |
+| 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |
+| 2026-12-25 | DSGN-N 改到 plugin 和新脚本的安装方式（ARD-I） |

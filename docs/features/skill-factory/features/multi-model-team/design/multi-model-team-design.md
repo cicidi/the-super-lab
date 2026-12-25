@@ -76,7 +76,7 @@ prompt 还规定：不许改分配范围以外的文件，做完返回改动摘�
 **DSGN-I 质量门。** 必须满足：拆分先批准、工人 prompt 自成一体、工人返回摘要、全量测试、向用户报告（PRD-G）。
 建议满足：工人产出合并无冲突、测试覆盖率不降、lint 和类型检查一次通过。
 
-**DSGN-J 存放和部署。** skill 放在本仓库的 `skills/multi-model-team/SKILL.md`，由安装脚本部署到各 AI 工具（PRD-H）。
+**DSGN-J 存放和部署。** skill 放在本仓库的 `skills/multi-model-team/SKILL.md`，随 `the-super-lab` 这个包装到各 AI 工具（PRD-H）。
 2026-07-14 首次部署时，复制到了 opencode 和 Claude Code 的配置目录（ses_0a0d1e98）。
 
 ## Flow
@@ -285,7 +285,7 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/multi-model-team/SKILL.md`，用 `git revert` 即可撤回。
-已安装到各工具配置目录的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -294,4 +294,5 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | 2026-11-24 | 初版：按 SKILL.md 写出 multi-model-team 的 design，引用 PRD-A 到 PRD-H |
 | 2026-11-24 | 按 ARD-J 改写 provider 和 agent 配置说明，QUES-C 已答，新增 QUES-H |
 | 2026-11-24 | 按 ARD-K 改为 glm-5.4，QUES-H 已答 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

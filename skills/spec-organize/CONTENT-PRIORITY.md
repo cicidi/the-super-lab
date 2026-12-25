@@ -76,7 +76,7 @@ if the implementation can change while externally observable behavior does not, 
 ## Trimming procedure
 
 1. Clean up what is more than 90 days old and cited nowhere under the feature's
-   `raw/` and `research/`: `CLEANUP.md` (rules: `docs/features/spec-driven-development/features/spec-cleanup/`).
+   `raw/` and `research/`: `CLEANUP.md` (rules: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/spec-cleanup/`).
 2. Replace every restated fact with a link to the document that owns it: a
    duplicate is a defect, and it is not worth trimming around.
 3. Delete the remaining L4 content. Move research and long logs to the feature's

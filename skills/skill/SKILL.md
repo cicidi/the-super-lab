@@ -23,7 +23,7 @@ Manage skills in the-super-lab. Create self-contained SKILL.md files from
 workflows, edit existing skills, import from external sources, and list what's
 available.
 
-Spec: `docs/features/skill-factory/features/skill/design/skill-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill/design/skill-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 

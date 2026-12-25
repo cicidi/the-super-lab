@@ -106,10 +106,12 @@ Phase 5: Organize Outputs
 If the user provides a folder of images (screenshots, scanned slides):
 
 ```bash
-# Installed copy (install.sh deploys pic-to-txt to ~/.claude/skills/pic-to-txt/)
-python3 ~/.claude/skills/pic-to-txt/ocr.py <folder> --lang auto
-# Not installed? Use the repo copy: the-super-lab/personal-skills/pic-to-txt/ocr.py
+python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto
 ```
+
+`${CLAUDE_PLUGIN_ROOT}` is the folder that holds this plugin's skill folders (the-super-lab's
+`personal-skills/`); Claude Code fills it in. Where it is left as written (a copied install),
+use the folder the skills were copied into, such as `~/.claude/skills/`.
 
 If text already exists (research doc, notes), skip this phase entirely.
 

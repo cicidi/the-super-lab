@@ -26,7 +26,7 @@ dashboard: `http://localhost:8099/specs/` lists every project and
 a spec site means this address; GitHub Pages is not used. Nothing is copied: the
 website links to each project's own `docs/book/html`.
 
-Spec: `docs/features/skill-factory/features/spec-publish/design/spec-publish-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/design/spec-publish-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 

@@ -278,11 +278,12 @@ SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/youtube-summarize/SKILL.md`，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

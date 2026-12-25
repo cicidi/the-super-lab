@@ -406,7 +406,7 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
-原版可从 `source_url` 重新取回。已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+原版可从 `source_url` 重新取回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -415,4 +415,5 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 | 2026-11-24 | 初版：按 SKILL.md 写出 prototype 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | `LOGIC.md`、`UI.md` 已补导（ARD-F）：更新 DSGN-B、DSGN-C，QUES-A 有答案 |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

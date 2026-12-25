@@ -95,7 +95,7 @@ SKILL.md 说选择会被记下，但没写记在哪里，见 QUES-C。
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/wayfinder/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/wayfinder/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -125,23 +125,38 @@ flowchart TD
   start(["开始：找出地图、它的 brief、<br/>阻塞关系和前沿查询放在哪里"])
   sdd{"这是 SDD 仓库吗（有<br/>docs/features/spec-driven-development）？"}
   conf{"配置过 issue tracker 吗<br/>（由项目的初始化流程配置）？"}
-  dflt["默认用本地 markdown 的 tracker：<br/>issue 是 .scratch 下的文件"]
+  dflt["默认用本地 markdown 的 tracker：issue 是<br/>~/.coworker/tracker/F 下的文件，在仓库之外"]
   doc{"仓库里有一份 tracker 文档，里面有<br/>Wayfinding operations 这一节吗？"}
   consult(["结束：查这份文档，看这个仓库<br/>怎么表达这些操作"])
-  l1{"项目的 CLAUDE.local.md 里<br/>有 tracker 这一行吗？"}
+  res[["按 spec-ticket 第 3 步读 tracker：运行<br/>coworker tracker resolve --project ROOT（ROOT 是<br/>git rev-parse --show-toplevel 的输出）"]]
+  fail{"coworker、它的 tracker 命令或它的 JSON<br/>缺失，或者它以非零退出吗？"}
+  msg{"JSON 里的 message 非空吗？"}
+  tell["把它告诉用户"]
+  host["JSON 里的 host_label 就是 host 标签<br/>（见「SDD：host 标签」一节）"]
+  kind{"JSON 里的 kind 是什么？"}
+  l1{"退回去看 tracker 这一行：项目的<br/>CLAUDE.local.md 里有这一行吗？"}
   l2{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
   named["tracker 就是这一行写的那个（SDD 里：<br/>所有项目共用的一个私有仓库）"]
   ops(["结束：每个操作都通过 spec-ticket 做；<br/>wayfinder 自己的地图操作用<br/>gh --repo TRACKER REPO 来做"])
-  local(["结束：tracker 是 local（离线和测试用）：<br/>.scratch/F 下一个地图文件，<br/>每个 brief 一个文件；绝不提交它"])
+  local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.coworker/tracker），<br/>留在这台机器上；绝不提交它"])
   open(["SKILL.md 没有写"])
   start --> sdd
   sdd -->|"否"| conf
-  sdd -->|"是"| l1
+  sdd -->|"是"| res
   conf -->|"否"| dflt
   conf -->|"是"| doc
   dflt --> doc
   doc -->|"是"| consult
   doc -->|"否（没有写）"| open
+  res --> fail
+  fail -->|"是"| l1
+  fail -->|"否"| msg
+  msg -->|"是"| tell
+  msg -->|"否"| host
+  tell --> host
+  host --> kind
+  kind -->|"github：tracker 是<br/>repo 的 issue"| ops
+  kind -->|"local：tracker 是<br/>path 下的文件"| local
   l1 -->|"是"| named
   l1 -->|"否"| l2
   l2 -->|"是"| named
@@ -167,6 +182,7 @@ flowchart TD
   c3["3. 建地图（标签 wayfinder:map）：填好<br/>Destination 和 Notes，Decisions so far 留空，<br/>迷雾先粗略写进 Not yet specified"]
   sddH{"这是 SDD 仓库吗？"}
   hdr["加上标签 feature:F 和头部块<br/>（phase、feature、last_action）；<br/>feature 目录建好之前，还要写<br/>粗略的 PRD 和背景"]
+  hostL["SDD：wayfinder 建的每张地图和每个 brief<br/>还要带上 host 标签（见「SDD：host 标签」一节）"]
   c4["4. 把现在能说清的 brief 建成<br/>地图的子 issue；还说不清的<br/>留在 Not yet specified 里"]
   wire["第二遍：连上阻塞关系；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
   native{"tracker 有原生的阻塞关系吗？"}
@@ -195,7 +211,8 @@ flowchart TD
   c3 --> sddH
   sddH -->|"是"| hdr
   sddH -->|"否"| c4
-  hdr --> c4
+  hdr --> hostL
+  hostL --> c4
   c4 --> wire
   wire --> native
   native -->|"是"| nat
@@ -620,7 +637,7 @@ flowchart TD
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：SDD 仓库，对一个 brief 做操作；<br/>每个查询都按 feature:F 过滤"])
+  start(["开始：SDD 仓库，对一个 brief 做操作；<br/>每个查询都按 feature:F 和 host 过滤<br/>（见「SDD：host 标签」一节）"])
   op{"哪个操作？"}
   locC{"tracker 是 local 吗？"}
   claimG[["spec-ticket claim：加上 claimed 标签和<br/>一条 claimed-by 评论，写明分支、<br/>worktree 和时间"]]
@@ -650,6 +667,39 @@ flowchart TD
   oosG --> rule
   oosL --> rule
   rule --> done
+```
+
+### SDD：host 标签
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：SDD 仓库，用到 host 标签 HOST<br/>（JSON 里的 host_label，形如 host:机器名）"])
+  what{"这时在做什么？"}
+  mk[["先建好这个标签：<br/>gh label create HOST --force"]]
+  put["wayfinder 建的这张地图或这个 brief<br/>也带上 HOST 这个标签"]
+  own(["结束：每台机器有自己的地图"])
+  list[["这次查询按 feature:F 过滤；绝不给 gh issue list<br/>传 --label HOST；在 --json 里加上 labels"]]
+  more{"查到的 issue 里还有下一个吗？"}
+  mine{"它的标签里有 HOST 吗？"}
+  other{"它带着别的 host: 标签吗？"}
+  keep["留下它"]
+  drop["不要它"]
+  done(["结束：留下的就是查询的结果"])
+  start --> what
+  what -->|"建一张地图或一个 brief"| mk
+  what -->|"做一次查询"| list
+  mk --> put
+  put --> own
+  list --> more
+  more -->|"是"| mine
+  more -->|"否"| done
+  mine -->|"是"| keep
+  mine -->|"否"| other
+  other -->|"否：它是有 host 标签<br/>之前建的"| keep
+  other -->|"是"| drop
+  keep --> more
+  drop --> more
 ```
 
 ### SDD：handoff、resume 和 recap
@@ -828,7 +878,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/wayfinder/SKILL.md`，用 `git revert` 即可撤回；matt 的原版见 `source_url`。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -844,4 +894,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-12 | spec-review 后：开头注明 SKILL.md 何时跟上；DSGN-G 加一句，调研结论必须写进 brief 的解决评论 |
 | 2026-12-14 | 有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-16 | SKILL.md：tracker 先问 `coworker tracker resolve`；地图和 brief 带 `host:` 标签并按它过滤；本地布局从 `.scratch/` 搬到 `~/.coworker/tracker/<f>/`；仓库内路径改写成 `${CLAUDE_PLUGIN_ROOT}/...`（walter-worker install-and-uninstall 的 DSGN-A、DSGN-E） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：tracker 先问 `coworker tracker resolve`，本地目录改到 `~/.coworker/tracker`，加 host 标签一图 |

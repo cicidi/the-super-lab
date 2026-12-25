@@ -1181,8 +1181,8 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 ## Reversibility
 
 合并之前的改动都在 `skills/research/SKILL.md`。合并还会删两个 skill 目录，改 bug、wayfinder 和 `tools/check_skills.py`；这些都能用 `git revert` 撤回。
-撤不回的有两样：`~/.claude/settings.json` 里改过的配置，和安装脚本删掉的已安装副本。前者手工改回；后者在撤回提交后重跑安装脚本。
-被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本须重跑 `install.sh` 才同步。
+撤不回的有两样：`~/.claude/settings.json` 里改过的配置，和已经更新掉的已安装副本。前者手工改回；后者在撤回提交合并后再更新一次安装。
+被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -1198,4 +1198,5 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-12 | 三次只读试跑后：DSGN-Q 补“分不清线上还是开发”和“快速调试只在被要求时提交” |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-14 | DSGN-Q：报告存到 `report/`（IMPL-H） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

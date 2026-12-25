@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-import judge_deepseek as j  # noqa: E402
+import judge_claude as j  # noqa: E402
 
 
 def _runs(*verdicts):
@@ -62,3 +62,15 @@ def test_keep_audits_drops_all_when_corpus_changed():
     new = [{"id": "MUST-A", "verdict": "disputed", "votes": list(votes), "claude_audit": None}]
     (a,) = j.keep_audits(old, new, "sha1", "sha2")
     assert a["claude_audit"] is None
+
+
+def test_only_asked_ids_are_kept():
+    runs = [{"items": [{"id": "MUST-A", "verdict": "pass"}, {"id": "MUST-Z", "verdict": "fail"}]}] * 5
+    rows = j.aggregate(runs, ["MUST-A", "MUST-B"])
+    assert [r["id"] for r in rows] == ["MUST-A", "MUST-B"]
+    assert rows[0]["verdict"] == "pass"
+    assert rows[1]["verdict"] == "fail" and rows[1]["votes"] == ["fail"] * 5 and rows[1]["claude_audit"] is None
+
+
+def test_file_headers_carry_line_counts():
+    assert " lines) =====" in j.corpus()

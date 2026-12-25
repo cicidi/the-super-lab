@@ -64,7 +64,7 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 **SDD override.** In an SDD repo the committed docs (decision-history, PRD, design) are authoritative; a brief holds working notes only. Before the feature directory exists, the map may also hold the rough PRD and background.
 
-**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `.scratch/`). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
+**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
 
 ### The map body
 
@@ -165,14 +165,19 @@ In the-super-lab's spec-driven development (SDD), wayfinder owns the progress
 rules of the pipeline design (PIPE-A-D, PIPE-A-E, PIPE-A-F, PIPE-H, PIPE-E-A).
 An SDD repo is one with `docs/features/spec-driven-development/`. Where
 progress and handoff live is set by ARD-CT; the full rules are in the pipeline
-design part `docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`.
+design part `pipeline-design-tracker.md`, in `docs/features/spec-driven-development/features/pipeline/design/`
+of the the-super-lab repository. This skill ships in a plugin of its own, so the file is named by where it is in that repository, not by a path from this skill.
 
 **Feature, branch, session.** A feature has many branches and worktrees over
 time; a branch has many sessions. Progress and handoff belong to the
 **feature**, so they live in the tracker, never only in one session's context
 or in one worktree's ignored files.
 
-**The tracker.** It is named by the `tracker:` line: the project's
+**The tracker.** Read it as spec-ticket step 3 says: run
+`coworker tracker resolve --project "$(git rev-parse --show-toplevel)"` and use its JSON
+(`kind` `github` → the issues of `repo`; `local` → files under `path`; `host_label` → the host
+label below; a non-empty `message` → tell the user). When `coworker`, its `tracker` command or its
+JSON is missing, or it exits non-zero, fall back to the `tracker:` line: the project's
 `CLAUDE.local.md` first, then `~/.claude/CLAUDE.md`, else `local`. In SDD it is
 `github:cicidi/agent-job-tracker`, one private repo shared by every project.
 spec-ticket owns the tracker setting and the operations wayfinder shares with
@@ -198,8 +203,14 @@ the feature ends, because its tickets and handoffs hang on it.
   background** section. When the name is confirmed, change the label.
 - **Brief:** a sub-issue of the map with the labels `wayfinder:<type>` and
   `feature:<f>`. Blocking uses the tracker's native blocked-by.
+- **Host label:** every map and brief wayfinder creates also gets the
+  `host_label` label (`host:<machine name>`; create it first with
+  `gh label create "<host>" --force`), so each machine has its own map.
 - **Every query filters by `feature:<f>`**, because the tracker holds every
-  project's issues.
+  project's issues, **and by host**: never pass `--label "<host>"` to
+  `gh issue list`; add `labels` to `--json` and keep the issues whose labels
+  include the host label or include no `host:` label at all (made before host
+  labels existed).
 - **Claim:** spec-ticket `claim` adds the `claimed` label and comments
   `claimed-by: <branch> @ <worktree> <time>`. All sessions share one account,
   so the assignee cannot tell them apart. A claim may be taken over once a
@@ -232,8 +243,10 @@ first: it reads the map and the latest `## Handoff` comment, registers the
 branch, and then you give the recap.
 
 **Offline and tests (`tracker: local`).** The local-markdown layout of
-upstream (mattpocock/skills `setup-matt-pocock-skills/issue-tracker-local.md`):
-`.scratch/<f>/map.md` plus one file per brief, `.scratch/<f>/issues/NN-<slug>.md`,
+upstream (mattpocock/skills `setup-matt-pocock-skills/issue-tracker-local.md`),
+moved from the repo's `.scratch/` to the local tracker root (`path` from
+`coworker tracker resolve`, normally `~/.coworker/tracker`), which stays on this
+machine: `<path>/<f>/map.md` plus one file per brief, `<path>/<f>/issues/NN-<slug>.md`,
 with a header of `Status:` (`open`, `claimed`, `resolved`, `out-of-scope`),
 `Type:` and `Blocked by: NN, NN`. Claim: set `Status: claimed`. Resolve:
 add a `## Answer` section and set `Status: resolved`. Out of scope: set
@@ -306,7 +319,7 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 ## Spec site
 
 Every committed document created or moved during a Wayfinder session follows
-`skills/spec-organize/SPEC-STANDARD.md` (paths, kebab-case names, INDEX.md).
+`SPEC-STANDARD.md` of the `spec-organize` skill (paths, kebab-case names, INDEX.md); load that skill to find its folder.
 The one site is rebuilt with `python3 tools/build_sdd_site.py` before commit and
 deployed after merge to `http://localhost:8099/specs/` with `/spec-publish`, not to
 GitHub Pages (ARD-CF, ARD-DA).

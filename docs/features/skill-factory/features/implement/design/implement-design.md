@@ -32,7 +32,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 整个 skill 只有 `import-skills/implement/` 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。
 触发词是 implement、build、implement tickets；`compatibility` 写的是 claude-code 和 opencode。
 正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`，审查先交给 `/matt-code-review`；分类规则交给 spec-organize 的两份参考文件。
-2026-11-24 改过仓库版后，须重跑 `install.sh`，`~/.claude/skills/implement/` 才同步。
+仓库版改过以后，要等合并进 master、再更新安装，装出去的副本才同步。
 
 ## Design
 
@@ -72,7 +72,7 @@ README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/implement/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/implement/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -203,12 +203,16 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：找出 tracker"])
+  res{"按 spec-ticket 第 3 步找：<br/>有 coworker tracker resolve 吗？"}
+  useRes(["结束：用它找到的 tracker"])
   local{"项目的 CLAUDE.local.md 里<br/>有 tracker 这一行吗？"}
   global{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
   useLocal(["结束：用这一行"])
   useGlobal(["结束：用这一行"])
   none(["结束：tracker 是 local"])
-  start --> local
+  start --> res
+  res -->|"是"| useRes
+  res -->|"否：没有它"| local
   local -->|"是"| useLocal
   local -->|"否"| global
   global -->|"是"| useGlobal
@@ -238,7 +242,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：动 spec 之前"])
-  classify["给这次改动分类：CONTENT-PRIORITY.md 和<br/>AUTHORITY-BY-CONCERN.md 规定了<br/>行为改动和只改实现的区别"]
+  classify["给这次改动分类：spec-organize 这个 skill 的<br/>CONTENT-PRIORITY.md 和 AUTHORITY-BY-CONCERN.md<br/>规定了行为改动和只改实现的区别；<br/>加载那个 skill 来找到它的文件夹"]
   outside{"这项工作改了外面的人能看到的行为、<br/>一个决策、一个任务<br/>或一个测试吗？"}
   none(["结束：不改 spec（重构、改名、<br/>内部优化，或者<br/>框架迁移）"])
   write[["在同一个 PR 里用 spec-write 把三份<br/>都更新：design、impl-plan 和 test-plan"]]
@@ -356,7 +360,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/implement/SKILL.md`，用 `git revert` 即可撤回；原始导入版可从 commit 12c7dce 取回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -370,4 +374,6 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-13 | 加 DSGN-K：代码和 spec 一起交付，写状态和结果标记（spec-driven-development 的 ARD-CY、ARD-CZ） |
 | 2026-12-14 | DSGN-J：PR 合并后也写交接（spec-driven-development 的 ARD-DC） |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：找 tracker 先问 `coworker tracker resolve`，没有它才看 `tracker:` 一行；分类规则的文件写明属于 spec-organize |

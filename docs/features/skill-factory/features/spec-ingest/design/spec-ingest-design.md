@@ -98,7 +98,7 @@ to-spec 第 2 步的"测试接缝确认"去掉（ARD-G）：设计接缝是新�
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-ingest/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-ingest/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -355,7 +355,7 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 
 本 skill 不改提交文档，分拣表在被忽略的目录里，用户不确认就什么都不发生。
 spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回。
-删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装到 `~/.claude/skills/` 的副本须重跑 `install.sh` 才同步。
+删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -368,4 +368,5 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-11-24 | DSGN-D 加无 spec 目录的仓库（ARD-M）；QUES-A 已定（ARD-N） |
 | 2026-11-24 | Testing Decisions 记下盲测结果 |
 | 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

@@ -156,8 +156,8 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 ## Resources Needed
 
-- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `deepseek-flash` API，以及检查网站用的 GitHub Actions；网站部署在本机（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。
-- 评测需要 `deepseek-flash` 的 API，以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
+- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `claude` CLI（ARD-DG），以及检查网站用的 GitHub Actions；网站部署在本机（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。
+- 评测需要登录好的 `claude` CLI（Claude Haiku，ARD-DG），以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
 进入下游前，PRD 要写清的五项（pipeline design 的 PIPE-E-B）：
 
@@ -166,7 +166,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 限制 | 每次改动不超过 10 行并且不超过 200 字符（PRD-C）；文档行数有上限（PRD-D） |
 | 偏好 | not apply |
 | 时间 | not apply |
-| 资源 | 上面列出的 `deepseek-flash` API 和评测费用 |
+| 资源 | 上面列出的 `claude` CLI 和评测费用 |
 | 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、发布网站的 GitHub Actions |
 
 ## Change Log
@@ -203,4 +203,5 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 2026-12-13 | Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA） |
 | 2026-12-14 | PRD-J：没有 feature 不能改文件，交接由 hook 补写（ARD-DB、ARD-DC） |
 | 2026-12-14 | PRD-J：新会话一开始就拿到交接和固定信息（ARD-DD） |
+| 2026-12-16 | 限制和资源：评测改用 `claude` CLI 的 Claude Haiku，不再用 DeepSeek 的 API（ARD-DG） |
 | 2026-12-25 | PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH） |

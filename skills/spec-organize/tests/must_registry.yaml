@@ -326,7 +326,7 @@ items:
     method: llm
     check: ''
   - id: MUST-BQ
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md:120
-    text: '用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件，例如 `.scratch/` 下的）。'
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md:122
+    text: '用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件），或本地 tracker `~/.coworker/tracker/` 下存在的文件（写成 `local:~/.coworker/tracker/...` 或绝对路径）。'
     method: llm
     check: ''

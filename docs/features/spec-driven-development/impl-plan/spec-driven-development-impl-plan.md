@@ -18,7 +18,7 @@ last_verified: 2026-12-12
 - **skill 的写法：** `SKILL.md` 用 `skill create` 或 `skill edit`（见 `skills/skill/SKILL.md`）来写。本篇只规定顺序。
 - **测试：** 测什么见 [test-plan](../test-plan/spec-driven-development-test-plan.md)，测试文件放在 `skills/spec-organize/tests/`。
 - **不做 wayfinder-import sub-feature**（[ARD-T](../decision-history/spec-driven-development-decision-history.md#ard-t)）。
-- **评测：** 用 `deepseek-flash` 生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。打分用 iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
+- **评测：** 用 `claude-haiku-5-5`（[ARD-DG](../decision-history/spec-driven-development-decision-history.md#ard-dg)）生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。打分用 iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 - **不迁移旧文档**，只修 SDD 自己这套（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述 ARD-AF）。
 
 ## IMPL-A — skill 目录改名
@@ -138,7 +138,7 @@ last_verified: 2026-12-12
 
 **状态：** 已完成 2026-11-24（a9ae422）
 
-**目标：** `eval.yaml` 能用 `deepseek-flash` 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；`test_eval_config.py` 在配置缺项时报错。
+**目标：** `eval.yaml` 能用 `claude-haiku-5-5` 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；`test_eval_config.py` 在配置缺项时报错。
 
 **依赖：** IMPL-D。**挡住：** IMPL-E、IMPL-Q、IMPL-AA。
 
@@ -293,7 +293,7 @@ last_verified: 2026-12-12
 
 **状态：** 已完成 2026-11-24（de3f8e9）
 
-**目标：** `tools/judge_deepseek.py` 按 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj) 默认跑 5 次、4 次一致才算定论，输出里留 `claude_audit` 给 Claude 填。
+**目标：** `tools/judge_claude.py` 按 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj) 默认跑 5 次、4 次一致才算定论，输出里留 `claude_audit` 给 Claude 填。
 
 **依赖：** 无。**挡住：** IMPL-E 的报告部分、IMPL-Y。
 
@@ -635,4 +635,5 @@ last_verified: 2026-12-12
 | 2026-12-14 | IMPL-AA：范例放进 `gold/v1/exemplar/`，等人工认可 |
 | 2026-12-14 | IMPL-AA 完成：范例经 Walter Chen 认可（TST-D） |
 | 2026-12-16 | 新增 IMPL-AT：交接加载、评测和判分的修复，加功能开关（ARD-DF） |
+| 2026-12-16 | 评测和判分的模型改为 `claude-haiku-5-5`，脚本改名 `judge_claude.py`（ARD-DG） |
 | 2026-12-25 | 新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI） |

@@ -26,6 +26,7 @@ last_verified: 2026-12-12
 |---|------|----------|
 | ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
 | ARD-DH | 2026-12-25 | 算行数上限时，Mermaid 流程图（flowchart）代码块里的行不计入；流程图可以直接画在 design 里 |
+| ARD-DG | 2026-12-16 | 复核、生成 gold 和可读性判分改用 Claude Haiku（`claude-haiku-5-5`），经 `claude` CLI 调用，不需要另外的 API 密钥；不再用 DeepSeek |
 | ARD-DF | 2026-12-16 | 新加的行为和每个 skill 都有开关，在 coworker dashboard 的 Flags 页开关；关掉的 skill 由 hook 拦下 |
 | ARD-DE | 2026-12-14 | 只改任务状态和测试结果的提交，不用 `Spec-Review:` 一行；`Tracker:` 一行照样要有；只改 ARD-CY 和 ARD-CQ 各一句 |
 | ARD-DD | 2026-12-14 | 会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜 |
@@ -163,7 +164,25 @@ last_verified: 2026-12-12
 
 **放弃的方案。** 流程图单独放一个分篇：当天先这样做了，用户问为什么不放在 design 的 md 里。把 design 的上限调高：正文也会跟着变长。
 
-**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。`graph` 也算流程图，依据是 Mermaid 的文档：`graph` 可以代替 `flowchart`（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。编号 ARD-DG 已被分支 `feat/install-and-uninstall` 用掉。
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。`graph` 也算流程图，依据是 Mermaid 的文档：`graph` 可以代替 `flowchart`（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。
+
+<a id="ard-dg"></a>
+
+### ARD-DG — 判分改用 Claude Haiku
+
+**原因。** 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。
+
+**规则。** `judge_claude.py`（原 `judge_deepseek.py`）、`run_gold_eval.py`、`run_readability.py` 经 `tools/claude_cli.py` 调 `claude -p`，用跑它的人自己的 Claude Code 登录。结论文件改名为 `judgments/*-claude-haiku.yaml`。
+
+**规则（续）。** 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。
+
+**规则（补）。** 只统计问到的条目，模型多答的编号不算；语料里每个文件标出行数。pre-push hook 遇到没通过的条目，把新结论留在工作区，等 Claude 核对后再提交。
+
+**代价。** 写文档和判分的都是 Claude，换一家模型复核的好处没有了。`claude -p` 不能设温度，5 次投票可能更分散（推断）。Claude 核对 `claude_audit` 时，同一家模型的偏差标为 Unverified。
+
+**放弃的方案。** 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：TST-L 就没了。
+
+**出处。** 用户 2026-12-16 在会话 40f68833 里说：「the supper lab 也改成不要用 deepseek」。
 
 <a id="ard-df"></a>
 
@@ -375,6 +394,8 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 
 **后来的修改。** [ARD-DC](#ard-dc) 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。
 
+**后来的修改。** walter-worker install-and-uninstall 的 ARD-G（DSGN-E，2026-12-16）改了三处：tracker 先由 `coworker tracker resolve` 决定；GitHub 上每个 issue 带 `host:<机器名>` 标签，所以同一个 feature 在每台机器上各有一个总 issue，同一台机器上的各个工作目录仍然互相看得到；「本地 markdown 布局」放在仓库外的 `~/.coworker/tracker/<f>/`。
+
 <a id="ard-cs"></a>
 
 ### ARD-CS — 左侧目录对齐，字体一致
@@ -521,6 +542,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **规则（补）。** 重跑时，题目、结论、票数分布和语料 sha 都没变的条目，保留上次的 `claude_audit`；有任何一项变了就清空，等 Claude 重新核对。
 
 **放弃的方案。** 5 次都一致才通过：次数越多越容易因一次波动失败。换更贵的模型：仍是一个模型说了算。
+
+**后来的修改。** 判分模型由 [ARD-DG](#ard-dg) 改为 Claude Haiku，脚本改名为 `judge_claude.py`；5 次 4 票和 `claude_audit` 的规则不变。「只有 DeepSeek 的 API」一句改为：只用 Claude Haiku。
 
 <a id="ard-ci"></a>
 
@@ -1273,4 +1296,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
 | 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
 | 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
+| 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
+| 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
+| 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
 | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |

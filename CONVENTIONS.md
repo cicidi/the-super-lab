@@ -80,8 +80,12 @@ spec; only a skill with no spec at all gets a new one.
   (SDD ARD-DI). For the form, copy the `Flow` section of
   `docs/features/skill-factory/features/skill/design/skill-design.md`.
 - **Spec line.** `SKILL.md` names its spec in one line of its own, after the
-  overview and before the first `##` heading. It names the repository, because
-  an installed copy of the skill does not carry the spec:
+  overview and before the first `##` heading. A skill in `skills/` ships with
+  `docs/`, so it writes the path from the plugin root (Source Repo vs Deployed
+  Copies):
+  ``Spec: `${CLAUDE_PLUGIN_ROOT}/<path of the design>` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.``
+  A skill in `import-skills/` or `personal-skills/` ships without `docs/`, so
+  it names the repository instead:
   ``Spec: `<path of the design>` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.``
   `tools/check_skills.py` checks the line, the path and the `Flow` section.
 - **Spec first.** Creating or changing a skill starts in the spec: the design,
@@ -98,13 +102,34 @@ push, skills are deployed to:
 
 | Location | Form |
 |----------|------|
-| `~/.claude/skills/<name>/` | Directory copy, so sibling files travel with the skill |
-| `~/.config/opencode/skills/the-super-lab/<name>` | Symlink to the source directory |
-| `~/.cursor/skills/<name>/` | Directory copy |
+| `~/.claude/plugins/cache/walter-worker/<plugin>/<version>/` | Claude Code's copy of each plugin |
+| `~/.config/opencode/skills/<name>` | Symlink into the clone at `~/.coworker/src/the-super-lab` |
+| `~/.cursor/skills/<name>` | Symlink into the same clone |
 
-Deployment runs through `walter-worker/setup/install.sh`, which updates this
-repository in place and then deploys the skills of all three directories to all
-three harnesses.
+Deployment is walter-worker's: the Claude Code plugins below, and its
+`setup/opencode-cursor.sh` for the other two tools. Both take this repository's
+`master` from GitHub, not a local checkout.
+
+In Claude Code the repository is also installed as three plugins from walter-worker's
+marketplace. The plugin name is the package name, and Claude Code puts it before the
+skill's name (skill-factory ARD-I):
+
+| Folder | Plugin (prefix) | Plugin root | Installed |
+|---|---|---|---|
+| `skills/` | `the-super-lab` | the repository root | with walter-worker |
+| `import-skills/` | `mattpocock-skills` | `import-skills/` | with walter-worker |
+| `personal-skills/` | `the-super-lab-personal` | `personal-skills/` | only on request |
+
+Claude Code copies each plugin into its cache on its own, so:
+
+- A skill names a file outside its own folder as `${CLAUDE_PLUGIN_ROOT}/<path from the plugin root>`,
+  never as `../...`, and says once what the variable means when it is not filled in
+  (a copied install). `tools/check_skills.py` checks that each such path exists.
+- A path never crosses into another plugin. A skill that needs a file of another
+  package names the skill and the file ("`SPEC-STANDARD.md` of the `spec-organize` skill").
+- Plugin skills are called with the plugin name as a prefix (`/the-super-lab:spec-write`,
+  `/mattpocock-skills:wayfinder`). Skills still name each other by the bare name, which
+  Claude Code resolves and which also works in a copied install. Source files never carry the prefix.
 
 Never create or edit skills directly in deployed copies — changes will be
 lost on next install/sync.

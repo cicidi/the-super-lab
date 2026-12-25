@@ -17,7 +17,9 @@ metadata:
 
 # spec-organize
 
-**Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in `SPEC-STANDARD.md`. Presentation is in `skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
+**Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in `SPEC-STANDARD.md`. Presentation is in `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
 
 Lint wired in `tools/run_spec_checks.py`: Stale paired HTML, audience, Dead anchors, Unanchored code citations, Open-question tracker, Step drift, Diagram/step drift, impl-plan task lines, translation banner, resolved refs, counts. Do not number a required heading. A part file only needs a link back to the design entry.
 
@@ -25,7 +27,7 @@ Defines the project's documentation standard, then enforces it in four modes:
 place a document, lint the tree against the standard, consolidate sprawl into one
 file per type, and sync documents with each other and with the code.
 
-Spec: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` in the the-super-lab repository (flow diagrams: its `Flow` section, under `spec-organize`). To change this skill, change the spec there first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-organize`). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
@@ -248,9 +250,10 @@ docs/features/<feature>/raw/research/<topic>.md
 docs/features/<feature>/raw/discussion/<topic>.md
 ```
 
-`raw/**` is local only. Do not commit it. `.scratch/<feature-slug>/` holds
-tickets and issues, not spec prose. Do not move `raw/` into `.scratch/`. Lint
-does not report either tree.
+`raw/**` is local only. Do not commit it. Local tickets and issues live in the
+local tracker `~/.coworker/tracker/<feature-slug>/`, outside the repo, not in spec
+prose; an old `.scratch/` is local only too. Do not move `raw/` into `.scratch/`.
+Lint does not report either tree.
 
 ### INDEX.md
 

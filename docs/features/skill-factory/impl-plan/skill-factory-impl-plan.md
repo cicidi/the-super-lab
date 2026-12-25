@@ -96,6 +96,38 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-J 和 TST-K 在真实会话里走通。
 
+## IMPL-G — 按包分开安装，名字带前缀
+
+**状态：** 已完成 2026-12-25（walter-worker `a443159`，本仓库 `bb42b06` 和 `36cdd05`；用户的机器已迁移，TST-S 通过）
+**依赖：** 无
+**挡住：** 无
+
+本篇之内没有依赖。它要等 walter-worker 的 install-and-uninstall 把安装做成 plugin（那边的 Plugin packaging 任务）以后才能完成。
+
+落实 PRD-V，规则见 [design 分篇](../design/skill-factory-design-namespace.md)的 DSGN-BE 到 DSGN-BG。要改三处：
+
+- walter-worker 的 marketplace 把导入的 skill 拆成 `mattpocock-skills` 包，并让它随 `the-super-lab` 一起安装。
+- 本仓库的 pull request 30：导入的 skill 里跨包的路径改成写裸名和文件名；`check_skills.py` 把 `import-skills/` 当作这个包的根来查。
+- 本仓库的 `CONVENTIONS.md` 和 README 写明三个包和它们的前缀。
+- 装上以后：旧副本里 manifest 记着的由 walter-worker 的 `setup/uninstall.sh` 清掉，其余手工删；再把 design 的 DSGN-AA、DSGN-AB 和 test-plan 的 TST-I、TST-R 改到新的安装方式。
+
+**Verify:** test-plan 的 TST-S 通过。
+
+## IMPL-H — 每个 skill 的 design 画出流程，改 skill 先改规格
+
+**状态：** 进行中
+**依赖：** 无
+**挡住：** 无
+
+落实 PRD-Q 和 ARD-J，规则见 design 的 DSGN-BA。要做四件事：
+
+- 每个 skill 的 design 加 `## Flow` 一节，画出每一步和每个分支。
+- 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill` 的 create、edit 改成先改规格。
+- `tools/check_skills.py` 检查 `Spec:` 一行和它指的 Flow 一节。
+- 给还没有规格的 spec-publish 和 import-media 写规格。
+
+**Verify:** test-plan 的 TST-A、TST-B、TST-G 通过。
+
 ## 还不能开工的需求
 
 下面三条要先由用户决定，定下来以后再写成任务。
@@ -145,3 +177,6 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-13 | 重写：已完成的阶段收成一张表，列出没做完的 IMPL-A 到 IMPL-F，保留合并审查的七条（ARD-F） |
 | 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
 | 2026-12-14 | IMPL-A 完成（ARD-H） |
+| 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
+| 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
+| 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改规格（ARD-J） |

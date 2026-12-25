@@ -47,7 +47,7 @@ last_verified: 2026-11-20
 
 ### spec-write
 
-图按 `skills/spec-write/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+图按 `skills/spec-write/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 #### Process：第 1 到 5 步
 
@@ -605,7 +605,7 @@ flowchart TD
 
 ### spec-review
 
-图按 `skills/spec-review/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+图按 `skills/spec-review/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 #### spec-review：分流
 
@@ -955,7 +955,7 @@ flowchart TD
 
 ### spec-organize
 
-图按 `skills/spec-organize/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+图按 `skills/spec-organize/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 #### spec-organize：分流
 

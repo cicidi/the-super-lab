@@ -125,9 +125,9 @@ def with_method(lines: list[str]) -> list[str]:
 
 def review_section() -> str:
     """TST-L: 5-run review per item, with Claude's audit note."""
-    files = sorted((TESTS / "judgments").glob("*-deepseek-flash.yaml"))
+    files = sorted((TESTS / "judgments").glob("*-claude-haiku.yaml"))
     if not files:
-        return "<p>No review results (run <code>tools/judge_deepseek.py</code>).</p>"
+        return "<p>No review results (run <code>tools/judge_claude.py</code>).</p>"
     blocks = []
     for path in files:
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}

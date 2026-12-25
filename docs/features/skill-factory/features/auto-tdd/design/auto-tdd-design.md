@@ -354,7 +354,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/auto-tdd/SKILL.md`，用 `git revert` 即可撤回。
-被删的完整版可从 commit 7bfe010 取回。已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+被删的完整版可从 commit 7bfe010 取回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -366,4 +366,5 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 2026-12-13 | 加 DSGN-K：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ） |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-14 | QUES-F 已答：补上出处和原作者的版权声明 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

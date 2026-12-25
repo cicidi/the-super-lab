@@ -17,7 +17,7 @@ metadata:
 Corrects minor English grammar and phrasing errors in AI-written content
 (comments, commit messages, PR descriptions, docs). Runs only when the user invokes it.
 
-Spec: `docs/features/skill-factory/features/english-grammar-fix/design/english-grammar-fix-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/english-grammar-fix/design/english-grammar-fix-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 

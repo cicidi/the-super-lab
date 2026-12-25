@@ -28,9 +28,11 @@ metadata:
 
 # spec-write
 
-Writes and edits **committed** feature spec prose. Standards: `skills/spec-organize/SPEC-STANDARD.md`, `skills/spec-html-standard/SPEC-PRESENTATION.md`, and `skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` — if this body and the contract disagree, the contract wins.
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
 
-Spec: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` in the the-super-lab repository (flow diagrams: its `Flow` section, under `spec-write`). To change this skill, change the spec there first, then this file.
+Writes and edits **committed** feature spec prose. Standards: `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`, `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`, and `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` — if this body and the contract disagree, the contract wins.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-write`). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
@@ -105,7 +107,7 @@ Gathering sources and challenging conclusions is not this skill's job. Which too
 - **Personal topic**, and the `academic-research-skills` plugin is installed: use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions.
 - **Work topic**: never use that plugin. Collect sources with the `research` skill (official documents for stable facts, a public search for exploratory questions) and challenge the conclusions by other means.
 
-A topic is a work topic unless the user says it is personal, or the project's `CLAUDE.local.md` states in so many words that the project is a personal one (`skills/research/SOURCES.md`). Do not ask which it is. In every case write the results into the documents above and say in the synthesis Method what was used.
+A topic is a work topic unless the user says it is personal, or the project's `CLAUDE.local.md` states in so many words that the project is a personal one (`${CLAUDE_PLUGIN_ROOT}/skills/research/SOURCES.md`). Do not ask which it is. In every case write the results into the documents above and say in the synthesis Method what was used.
 
 ### Section headings (MUST)
 

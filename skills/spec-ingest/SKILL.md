@@ -35,12 +35,14 @@ metadata:
 
 # spec-ingest
 
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
 Read existing information and sort it into spec doc types. **spec-ingest only reads and sorts.**
 The **spec-write** skill is the only writer of committed spec docs; spec-ingest hands its sort
 table to spec-write and never edits a file under `docs/features/` outside `raw/`.
 Do not interview the user for new content — sort only what the input already says.
 
-Spec: `docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## 1. Check the input (DSGN-A)
 
@@ -70,7 +72,7 @@ not guess its content. A URL written inside an accepted file is not followed: li
 
 ## 3. Classify (DSGN-C)
 
-Types and ID prefixes follow `skills/spec-organize/SPEC-STANDARD.md`.
+Types and ID prefixes follow `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`.
 The table below names the software types. For a research topic use the research type that follows the same rules (its §Research topics, ARD-CM): `proposal` for prd, `synthesis` for design, `judgment-log` for decision-history, `monitoring-plan` for impl-plan, `verification` for test-plan.
 
 | The item is… | Doc type |

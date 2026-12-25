@@ -41,8 +41,8 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 题目不限；同一套流程用于任何题目（ARD-J）。
 
 **DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字就跳过（PRD-H）。
-命令是 `python3 ~/.claude/skills/pic-to-txt/ocr.py <folder> --lang auto`（ARD-B）。
-这是 `install.sh` 装好的副本；没装时改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
+命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
+`${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时，改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（PRD-L）。
@@ -84,7 +84,7 @@ skill 名没有改，已安装的副本和触发词都不受影响。
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/youtube-research-pipeline/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/youtube-research-pipeline/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -95,9 +95,9 @@ skill 名没有改，已安装的副本和触发词都不受影响。
 flowchart TD
   start(["开始：用户给出一个题目<br/>或一个图片文件夹"])
   imgs{"用户有没有给图片文件夹<br/>（截图、扫描的幻灯片）？"}
-  inst{"pic-to-txt 这个 skill 装了吗？"}
-  ocrInst[["运行已安装的 ocr.py，<br/>对 FOLDER 加 --lang auto"]]
-  ocrRepo[["改用仓库里 pic-to-txt<br/>skill 的 ocr.py"]]
+  inst{"CLAUDE_PLUGIN_ROOT 这个变量<br/>被 Claude Code 填上了吗？"}
+  ocrInst[["运行 CLAUDE_PLUGIN_ROOT 下<br/>pic-to-txt/ocr.py，<br/>对 FOLDER 加 --lang auto"]]
+  ocrRepo[["用 skill 被复制到的文件夹<br/>（例如 ~/.claude/skills/）下的<br/>pic-to-txt/ocr.py"]]
   first["Phase 0 必须（MUST）在 Phase 1 之前完成"]
   txt{"是否已经有文字<br/>（调研文档、笔记）？"}
   skip["整个 Phase 0 跳过"]
@@ -107,7 +107,7 @@ flowchart TD
   imgs -->|"是"| inst
   imgs -->|"否"| txt
   inst -->|"是"| ocrInst
-  inst -->|"否"| ocrRepo
+  inst -->|"否（复制安装）"| ocrRepo
   ocrInst --> first
   ocrRepo --> first
   first --> toP1
@@ -451,11 +451,13 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/youtube-research-pipeline/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-research 的 design，含 ARD-B、ARD-C 的修复 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行 |

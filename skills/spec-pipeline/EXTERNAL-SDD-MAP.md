@@ -13,4 +13,4 @@ Reference: [github/spec-kit](https://github.com/github/spec-kit) (constitution �
 | `/speckit.checklist` / `analyze` | **spec-review** + TST-B | Mechanical MUST + future semantic judge |
 | `/speckit.converge` | **Converge** loop | **PIPE-E** in pipeline design |
 
-Quality gates in Spec Kit ≈ **run_spec_checks.py** before **spec-review**. Eval grill matrix: **`skills/spec-organize/tests/eval/TST-J-MATRIX.md`**.
+Quality gates in Spec Kit ≈ **run_spec_checks.py** before **spec-review**. Eval grill matrix: **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/eval/TST-J-MATRIX.md`**.

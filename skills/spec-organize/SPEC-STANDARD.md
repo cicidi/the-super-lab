@@ -1,6 +1,6 @@
 # Spec Standard (enforceable summary)
 
-**Authoritative spec:** `docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md` (**DSGN-A–M**). If this file and the design diverge, **fix the design first**, then update this summary.
+**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md` (**DSGN-A–M**). If this file and the design diverge, **fix the design first**, then update this summary.
 
 Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a failure). The split is ARD-BN. Only MUST rules go into `must_registry.yaml`.
 
@@ -123,7 +123,7 @@ A figure states no fact that prose does not state, and never contradicts prose; 
 
 ## Research topics (MUST, ARD-CM, ARD-CO)
 
-**Authoritative spec:** `docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
+**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
 
 | Research type | Follows the rules of | ID prefix | Required headings |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Rules this section does not state come from the software type in the second colu
 
 Write behavior, contracts, invariants, constraints, error semantics, and boundaries. Do not write class hierarchies, private methods, or internal algorithms (`SPEC-SCOPE.md`). Levels L1–L4: never delete L1.
 
-A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU). Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author's own numbered subheadings under Problem Statement (ARD-BS, which restates ARD-AW). Expression form is `skills/spec-html-standard/SPEC-PRESENTATION.md`.
+A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU). Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author's own numbered subheadings under Problem Statement (ARD-BS, which restates ARD-AW). Expression form is `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
 
 ## Chapter 3 — Evidence, citation, reference, commit
 

@@ -61,7 +61,7 @@ HEIC/HEIF 照片先转成临时 JPEG：依次试 pillow-heif、`heif-convert`、
 最后报告输出路径、图片张数、所用引擎、修正前后字数和主要修正。
 
 **DSGN-H 存放位置。** skill 在本仓库的 `personal-skills/pic-to-txt/`（PRD-E）。
-由 install.sh 装到各个 AI 工具，本机 `~/.claude/skills/pic-to-txt` 就是装好的副本。
+它在个人包里：Claude Code 里要另外装 `the-super-lab-personal` 这个 plugin，另外两个工具的脚本加 `--personal` 才链接它。
 
 ## Flow
 
@@ -311,7 +311,7 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 ## Reversibility
 
 所有改动都在 git 跟踪的 `personal-skills/pic-to-txt/` 里，用 `git revert` 即可撤回。
-已安装的副本要重跑 `install.sh` 才会同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -320,4 +320,5 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 | 2026-11-24 | 初版：按 SKILL.md 和 ocr.py 写出 pic-to-txt 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | 按 ARD-F、G、H 改写 DSGN-A、E，Drawbacks，QUES-A、B、C |
 | 2026-12-13 | QUES-F 的答案更新到现状 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

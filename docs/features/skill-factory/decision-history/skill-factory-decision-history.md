@@ -21,6 +21,7 @@ last_verified: 2026-12-13
 | ID | Date | Decision |
 |---|---|---|
 | ARD-J | 2026-12-25 | 在这里写的每个 skill 都有 SDD 规格，导入的 skill 在第一次修改前补上；流程图画在 design 的 Flow 一节里；`SKILL.md` 写明规格在哪；新建和修改 skill 都先改规格 |
+| ARD-I | 2026-12-25 | Claude Code 里 skill 带包名作前缀：自己写的 `the-super-lab`，个人用的 `the-super-lab-personal`，导入的用原仓库名；源文件和另两个工具用裸名 |
 | ARD-H | 2026-12-14 | `CONVENTIONS.md` 放回 git；`personal-skills/` 继续公开；仓库里不放个人数据 |
 | ARD-G | 2026-12-14 | skill 分三个目录：`skills/`、`import-skills/`、`personal-skills/`，名字不加前缀；安装时装到一起 |
 | ARD-F | 2026-12-13 | 总文档按现在的实现重写；正文只写现状，旧说法在本篇划掉；旧编号 0001 到 0130 保留 |
@@ -175,8 +176,6 @@ last_verified: 2026-12-13
 
 ### ARD-J
 
-编号 ARD-I 已被分支 `docs/93-skill-namespace` 用掉，所以这一条是 ARD-J。
-
 **决策。** 在这里写的每个 skill 都有一份 SDD 规格；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套规格的 skill（SDD 那几个）指向那一套，完全没有规格的才新建。
 流程图画在规格的 design 那一个文件里，放在 Flow 一节，用中文。`SKILL.md` 里写一行说明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`。导入别人的 skill 时不写规格。
 
@@ -184,9 +183,22 @@ last_verified: 2026-12-13
 导入不写规格，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。
 
 **否决的方案。** 在每个 skill 目录下放一份 `FLOW.md`：当天先这样做了，用户改了方向。把图放进 `SKILL.md`：agent 每次用这个 skill 都要把整个 `SKILL.md` 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。
-
-**代价。** 一个流程现在写在三处：`SKILL.md` 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 QUES-J）。装到本机的 skill 副本里没有规格文档，所以 `Spec:` 一行写明规格在 the-super-lab 仓库里。Flow 一节可以只有图，见 spec-driven-development 的 ARD-DI。
 把图单独放一个分篇 `<spec>-design-flow.md`：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 ARD-DH），于是并回 design。
+
+**代价。** 一个流程现在写在三处：`SKILL.md` 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 QUES-J）。`skills/` 装成 plugin 后带着 `docs/`，它的 `Spec:` 一行写从 plugin 根目录起的路径；另外两个包不带规格文档，那里的 `Spec:` 一行写明规格在 the-super-lab 仓库里（ARD-I）。Flow 一节可以只有图，见 spec-driven-development 的 ARD-DI。
+
+### ARD-I
+
+**决策。** 每个 skill 属于一个包。Claude Code 把包名加在名字前面，例如 `the-super-lab:spec-write`。源文件、OpenCode 和 Cursor 里仍然用裸名。三个包和规则见 [design 分篇](../design/skill-factory-design-namespace.md)。
+OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
+
+**原因。** 用户想一眼分清哪些 skill 是自己写的、哪些是 Claude 自带的，并把它当作以后兼容和扩展的问题来定（用户 2026-12-25，会话 8613cccd）。
+只有 Claude Code 有前缀，它来自 plugin 的名字，所以前缀不写进源文件。
+
+**代价。** 导入的 skill 要拆成单独的包，walter-worker 的清单要跟着改。导入的 skill 有的被改过，前缀只说明它从哪里来。
+原仓库自己发布了一个同名的 plugin `mattpocock-skills`。用户知道后仍然选这个名字（2026-12-25）。导入的 skill 也不能再用路径读 `skills/` 里的文件。
+
+**否决的方案。** 在 `name` 里写冒号；给名字加连字符前缀；三个目录共用一个前缀；导入的叫 `the-super-lab-import` 或 `the-super-lab-mattpocock`。理由见 design 分篇的“没有选的做法”一节。
 
 ### ARD-H
 
@@ -206,6 +218,8 @@ last_verified: 2026-12-13
 搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill 的 ARD-N](../features/skill/decision-history/skill-decision-history.md#ard-n)。
 
 **否决的方案。** 保持现状，只靠 frontmatter 和 README 的标记区分。
+
+**后来的修改。** [ARD-I](#ard-i) 改了“安装时三处的 skill 都装进各个工具自己的 skill 目录”一句：在 Claude Code 里按包分开安装，名字带包名前缀。
 
 ### ARD-F
 
@@ -266,6 +280,8 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 - 用 git 插件加项目级符号链接装进 OpenCode（第 0017 条）。现在用的是用户级目录里的符号链接。
 
 本条由 agent 于 2026-12-13 根据会话和提交补记。
+
+**后来的修改。** [ARD-I](#ard-i) 改了“取代插件市场”一句：Claude Code 这一路要改用 plugin 安装，由 walter-worker 的 install-and-uninstall 来做，2026-12-25 还没有合并。
 
 ### ARD-E
 
@@ -1586,4 +1602,6 @@ Date: 2026-09-25
 | 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
 | 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
 | 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |
+| 2026-12-25 | 新增 ARD-I：Claude Code 里按包加前缀；ARD-G、ARD-D 加“后来的修改” |
+| 2026-12-25 | ARD-I 补一句：OpenCode 里不按包分目录 |
 | 2026-12-25 | 新增 ARD-J：每个 skill 有规格，流程图在 design 里，改 skill 先改规格 |

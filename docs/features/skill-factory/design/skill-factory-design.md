@@ -13,11 +13,12 @@ last_verified: 2026-12-13
 需求见 [PRD](../prd/skill-factory-prd.md)，决策见 [decision-history](../decision-history/skill-factory-decision-history.md)。
 现状以提交 `58d6a97`（2026-12-13）为准；walter-worker 的现状以它 master 上的 `ede9720`（2026-12-13）为准。
 
-细节在三个分篇里：
+细节在四个分篇里：
 
 - [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md)（DSGN-A 到 DSGN-O）
 - [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)（DSGN-P 到 DSGN-AE）
 - [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md)（DSGN-AF 到 DSGN-AW）
+- [skill 的命名空间：包和前缀](skill-factory-design-namespace.md)（DSGN-BD 到 DSGN-BI）
 
 harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenCode。其他术语（SDD、ARD 等）见 [SDD 设计的术语表](../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
@@ -30,7 +31,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 ## Solution
 
 用一个 git 仓库做唯一的源头。
-创建、修改、导入都走同一个 `skill`；每次改动由脚本检查；walter-worker 的安装脚本再把它们装进三个 AI 工具。
+创建、修改、导入都走同一个 `skill`；每次改动由脚本检查；walter-worker 再把它们装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
 每个 skill 另有一份自己的规格，说明为什么要有它、定过哪些决策。
 
 ## User Stories
@@ -43,6 +44,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 |---|---|---|
 | 一个 skill 一个文件夹，只留一个版本 | 用户嫌多层目录复杂；改动历史已经在 git 里 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
 | 三个目录，名字不加前缀 | 一眼能看出是自己写的、别人的还是个人用的；名字和文件夹一致 | [ARD-G](../decision-history/skill-factory-decision-history.md#ard-g) |
+| Claude Code 里按包加前缀，源文件仍用裸名 | 看得出 skill 是谁的，又不绑在一个工具上 | [ARD-I](../decision-history/skill-factory-decision-history.md#ard-i) |
 | 近似的 skill 合并成一个入口 | 同类 skill 太多时，人和 agent 都难选 | [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a) |
 | 出处写在 frontmatter 里，不另建元数据文件 | 出处跟着 skill 走，安装后也看得到 | [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
 | 安装交给 walter-worker | 那边已经管着三个工具的目录和安装清单 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
@@ -64,7 +66,7 @@ flowchart LR
   A["写或改 skill<br/>（用 skill 这个 skill）"] --> B["源仓库<br/>skills/、import-skills/ 和 personal-skills/"]
   B --> C["检查<br/>check_skills.py"]
   C --> D["pull request<br/>合并进 master"]
-  D --> E["walter-worker<br/>安装脚本"]
+  D --> E["walter-worker<br/>plugin 和脚本"]
   E --> F["Claude Code<br/>文件夹副本"]
   E --> G["Cursor<br/>文件夹副本"]
   E --> H["OpenCode<br/>符号链接"]
@@ -72,9 +74,9 @@ flowchart LR
 
 **DSGN-AY 一个 skill 的一生。**
 创建、修改和导入都通过 `/skill` 完成，具体步骤见 [skill 的设计](../features/skill/design/skill-design.md)。
-写好以后，先在本机跑 `tools/check_skills.py`，再提交、开 pull request。合并进 master 以后，重跑 walter-worker 的安装脚本，三个工具才拿到新版本。
+写好以后，先在本机跑 `tools/check_skills.py`，再提交、开 pull request。合并进 master 以后更新安装，三个工具才拿到新版本（分篇的 DSGN-AC）。
 
-移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；重跑安装脚本，让它清掉旧副本（有两个例外，见 DSGN-AB）。
+移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见 DSGN-AB）。
 它的规格不删，把 `health` 改成 `deprecated` 或 `stale`，例如 `grill-with-docs`、`to-spec` 和 `to-tickets`。
 
 **DSGN-AZ 四道检查。**
@@ -125,6 +127,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-S 归属边界 | DSGN-F | 做到 |
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
 | PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
+| PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
 
@@ -156,8 +159,9 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 扁平还是多层目录 | 扁平：`skills/<name>/SKILL.md` | 两种都能用，扁平的路径更短、更不容易乱 |
 | 导入时遇到不清楚的地方 | 一次只问一个问题 | 用户明确要求，减少打断，又保证关键处问到 |
 | 很多小 skill，还是少数合并的入口 | 合并（ARD-A） | 入口少，用户和 agent 都更容易选对 |
-| 用插件市场安装，还是用安装脚本 | 安装脚本（ARD-D） | 一套做法覆盖三个工具 |
-| 单独的导入目录，还是和自写的放一起 | 单独的 `import-skills/`（ARD-G，取代 ARD-B） | 别人的作品单独放，守住版权；安装时照样装到一起 |
+| 用插件市场安装，还是用安装脚本 | Claude Code 用 plugin（ARD-I），另外两个工具用脚本（ARD-D） | 只有 plugin 能给名字加前缀；另外两个工具没有 plugin |
+| 单独的导入目录，还是和自写的放一起 | 单独的 `import-skills/`（ARD-G，取代 ARD-B） | 别人的作品单独放，守住版权；在 Claude Code 里它是单独的一个包（ARD-I） |
+| 名字带不带出处 | Claude Code 里按包加前缀，源文件用裸名（ARD-I） | 没选的做法见[分篇](skill-factory-design-namespace.md#没有选的做法) |
 
 ## Drawbacks
 
@@ -172,8 +176,9 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 |---|---|
 | 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
 | 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
-| 从落后的分支安装，装回旧版本 | 只从 master 安装。升级 skill 会先比对远端，缺提交就停下来问（walter-worker `skills/walter-worker-upgrade/SKILL.md`，提交 `c2dad71`） |
+| 从落后的分支安装，装回旧版本 | plugin 和脚本都只取 GitHub 上的 master，不看本机检出的分支（分篇的 DSGN-AA） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
+| 导入的包和原作者自己发布的 plugin 同名，都叫 `mattpocock-skills` | 同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名按分篇的 DSGN-BI |
 | 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
 
 ## 子问题归属
@@ -188,6 +193,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 常用的本地 skill 怎么自动收进来 | 人决定 | QUES-E；会话 71979623 |
 | SDD 以外的 skill 要不要自动测试 | 人决定 | QUES-F；DSGN-R |
 | 导入的 skill 要不要单独一个目录 | 人决定 | QUES-G；ARD-G |
+| skill 的名字怎么带出处 | 人决定 | ARD-I |
 
 ## Open Questions
 
@@ -200,6 +206,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
 | QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
+| QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
 | QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill import` 导入别人的 skill 时不写规格。读得对吗？ | 先按这个读法做（ARD-J）。读错了就改 `skills/skill/SKILL.md` 的 import 步骤 | cicidi | no |
 | QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 要。和 skill 里互相矛盾的地方一起修，记在 tracker 的 cicidi/agent-job-tracker#94 | AI 查完人决定 | no |
@@ -209,7 +216,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 ## Reversibility
 
 所有 skill 和文档都在 git 里，用 `git revert` 就能撤回。
-已经装到本机的副本不会跟着变，要重跑 walter-worker 的安装脚本。脚本部署的是本仓库主工作目录当前检出的分支（平时是 master），并按安装清单删掉不再产出的 skill。
+已经装到本机的副本不会跟着变，要更新安装（分篇的 DSGN-AC）。plugin 和脚本默认都取 GitHub 上的 master。
 
 ## Change Log
 
@@ -222,4 +229,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
 | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
 | 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
+| 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
+| 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
+| 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
 | 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改规格（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |

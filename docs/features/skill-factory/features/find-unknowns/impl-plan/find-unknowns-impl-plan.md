@@ -128,7 +128,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 - 其他 feature 的文档：domain-modeling、discovery-research、implement、to-spec、prototype 里写“由 grill-with-docs 调起”这类现状的句子。
 - grill-with-docs 的三份文档把 `health` 改成 `deprecated`。
 - 最后运行 `python3 tools/build_sdd_site.py` 重建网站。
-- 规格改完后，LLM 评审的结果对应的是旧文档，要重跑 `tools/judge_deepseek.py`。它调用外部服务，运行前先问用户。
+- 规格改完后，LLM 评审的结果对应的是旧文档，要重跑 `tools/judge_claude.py`。它用 `claude` CLI 调 Claude Haiku（SDD ARD-DG）。
 
 **依赖：** IMPL-C、IMPL-E。**挡住：** 无。
 
@@ -191,3 +191,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
 | 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
 | 2026-12-14 | IMPL-H 完成 |
+| 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
