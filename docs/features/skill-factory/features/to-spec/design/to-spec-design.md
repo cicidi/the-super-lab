@@ -117,7 +117,7 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/to-spec/SKILL.md`，用 `git revert` 即可撤回；导入时的原样可从 commit 212aab5 取回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -129,3 +129,4 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
 | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

@@ -94,33 +94,34 @@
 </tr>
 <tr>
 <td id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a></td>
-<td>安装、修剪旧副本</td>
-<td>在 walter-worker 里跑 <code>bats tests/setup/test_install.bats</code></td>
+<td>安装、更新、卸载</td>
+<td>在 walter-worker 里跑 <code>python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py</code></td>
 <td>全部通过</td>
-<td>通过 2026-12-14，51 个</td>
+<td>通过 2026-12-25，42 个</td>
 </tr>
 <tr>
 <td id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a></td>
 <td>装好的副本和源文件内容一致</td>
-<td>在本仓库主工作目录里跑下面的脚本四</td>
+<td>更新以后，在 <code>~/.coworker/src/the-super-lab</code>（和装上的版本同一提交的干净克隆）里跑下面的脚本四</td>
 <td>没有输出</td>
-<td>通过 2026-12-13（提交 <code>dc039eb</code> 上重装以后）</td>
+<td>通过 2026-12-25（用户的机器，提交 <code>36cdd05</code>）</td>
 </tr>
 <tr>
 <td id="TST-R"><a id="tst-r"></a><a class="id-ref" href="#TST-R">TST-R</a></td>
-<td>安装结果的基本检查：文件存在、不为空、元数据能解析</td>
+<td>源文件的基本检查：skill 存在、不为空、元数据能解析</td>
 <td>在 walter-worker 里跑 <code>THE_SUPER_LAB_DIR=&lt;本仓库主工作目录&gt; python3 -m pytest tests/python/test_skill_factory_integration.py</code></td>
 <td>全部通过，没有跳过</td>
-<td>通过 2026-12-13，11 个</td>
+<td>通过 2026-12-25，11 个</td>
 </tr>
 <tr>
 <td id="TST-S"><a id="tst-s"></a><a class="id-ref" href="#TST-S">TST-S</a></td>
 <td>Claude Code 里 skill 按包带前缀</td>
-<td>装好以后对三个包各跑一次 <code>claude plugin details &lt;包名&gt;@walter-worker</code></td>
-<td>每个包只列出 design 分篇 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 里它自己的 skill；<code>~/.claude/skills/</code> 里没有同名的旧副本</td>
-<td>未跑</td>
+<td>装好以后开一个新会话，让它列出四种前缀下的 skill，以及有没有不带前缀的同名 skill</td>
+<td>每个包只有 design 分篇 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 里它自己的 skill；没有不带前缀的重复</td>
+<td>通过 2026-12-25（用户的机器，见表后）</td>
 </tr>
 </tbody></table></div>
+<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。</p>
 <p>脚本一：</p>
 <pre><code>python3 - &lt;&lt;&#x27;E&#x27;
 import glob, yaml
@@ -142,13 +143,10 @@ print(&quot;README 里多出来的&quot;, listed - real)
 print(&quot;README 里漏掉的&quot;, real - listed)
 E</code></pre>
 <p>脚本四：</p>
-<pre><code>for d in skills/*/ import-skills/*/ personal-skills/*/; do
-  n=$(basename &quot;$d&quot;)
-  for f in &quot;$d&quot;*; do
-    [ -f &quot;$f&quot; ] || continue
-    cmp -s &quot;$f&quot; ~/.claude/skills/&quot;$n&quot;/&quot;$(basename &quot;$f&quot;)&quot; || echo &quot;不一致 $n/$(basename &quot;$f&quot;)&quot;
-  done
-done</code></pre>
+<pre><code>C=~/.claude/plugins/cache/walter-worker
+diff -rq -x .in_use -x __pycache__ skills &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)skills&quot;
+diff -rq -x .in_use -x __pycache__ import-skills &quot;$(ls -d &quot;$C&quot;/mattpocock-skills/*/ | tail -1)&quot;
+diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/the-super-lab-personal/*/ | tail -1)&quot;</code></pre>
 <h4 id="要人看的场景">要人看的场景</h4>
 <p>这些场景由人在真实的 agent 会话里走一遍，读会话记录来判断。这次都没跑。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -173,8 +171,8 @@ done</code></pre>
 </tr>
 <tr>
 <td id="TST-M"><a id="tst-m"></a><a class="id-ref" href="#TST-M">TST-M</a></td>
-<td>移除一个 skill：删源文件夹，改引用，重新安装</td>
-<td>检查报 0 处问题；三个工具里的副本都没了，单个附属文件和共用目录要手工查（<a class="id-ref" href="../design/skill-factory-design-verify-upgrade.html#DSGN-AB">DSGN-AB</a>）；它的规格还在并标明已废弃</td>
+<td>移除一个 skill：删源文件夹，改引用，更新安装</td>
+<td>检查报 0 处问题；更新以后三个工具里的副本都没了（<a class="id-ref" href="../design/skill-factory-design-verify-upgrade.html#DSGN-AB">DSGN-AB</a>）；它的规格还在并标明已废弃</td>
 </tr>
 <tr>
 <td id="TST-N"><a id="tst-n"></a><a class="id-ref" href="#TST-N">TST-N</a></td>
@@ -200,14 +198,14 @@ done</code></pre>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>先跑 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-G">TST-G</a>，它们在本仓库里，几秒钟就能跑完。</li>
-<li>动过安装脚本，或者移除、改名过 skill 时，重装前跑 <a class="id-ref" href="#TST-H">TST-H</a>，重装后跑 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-R">TST-R</a> 和 <a class="id-ref" href="#TST-S">TST-S</a>。</li>
+<li>安装方式变了，或者移除、改名过 skill 时，更新安装前跑 <a class="id-ref" href="#TST-H">TST-H</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>，更新后跑 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-S">TST-S</a>。</li>
 <li>动过 <code>skill</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。</li>
 <li>合并之前看 <a class="id-ref" href="#TST-P">TST-P</a>；新增 skill 时看 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
 <ul>
 <li><a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a>、<a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-G">TST-G</a> 必须通过，否则不合并。</li>
-<li><a class="id-ref" href="#TST-H">TST-H</a> 必须通过，否则不安装。安装以后 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-R">TST-R</a> 必须通过，否则这次安装不算完成。</li>
+<li><a class="id-ref" href="#TST-H">TST-H</a> 必须通过，否则不更新安装。更新以后 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-S">TST-S</a> 必须通过，否则这次不算完成。</li>
 <li><a class="id-ref" href="#TST-K">TST-K</a> 现在不通过，是已知的缺口。对应的任务做完以后，它也是必须通过的。</li>
 <li>场景用例由用户判断。和预期不一样时，先改 skill，再重跑这个场景。</li>
 </ul>
@@ -339,6 +337,10 @@ done</code></pre>
 <tr>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#TST-S">TST-S</a>：Claude Code 里 skill 带包名前缀（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#TST-H">TST-H</a>、<a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-R">TST-R</a> 和脚本四改到 plugin 和新脚本的安装方式；<a class="id-ref" href="#TST-S">TST-S</a> 写上结果</td>
 </tr>
 </tbody></table></div>
       </div>

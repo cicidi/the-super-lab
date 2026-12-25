@@ -127,7 +127,7 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/video-production-pip-style/SKILL.md`，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 install.sh 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -136,3 +136,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 2026-11-24 | 初版：按 SKILL.md 写出 video-production-pip-style 的 design，引用 PRD-A 到 PRD-E |
 | 2026-11-24 | DSGN-I 改指 spec-write（ARD-G）；QUES-C 补上原始报告的证据 |
 | 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

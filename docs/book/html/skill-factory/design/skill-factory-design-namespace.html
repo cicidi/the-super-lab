@@ -133,11 +133,11 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="#DSGN-BE">DSGN-BE</a>、<a class="id-ref" href="#DSGN-BF">DSGN-BF</a> 在 Claude Code 里带前缀</td>
-<td>没做。master 上的安装脚本把三个目录都拷进 <code>~/.claude/skills/</code>，全是裸名（<a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。要等 walter-worker 的 pull request 134 合并</td>
+<td>做到：三处改动已合并，用户的机器已从旧安装迁移（test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-S">TST-S</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#DSGN-BE">DSGN-BE</a> 个人包单独安装</td>
-<td>没做。master 上的安装脚本把 <code>personal-skills/</code> 也一起装上（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>）。同样等 pull request 134</td>
+<td>做到：它不是 <code>walter-worker</code> 的依赖，要另外运行一次安装</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#DSGN-BF">DSGN-BF</a> OpenCode 和 Cursor 用裸名</td>
@@ -149,11 +149,11 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> 不用路径跨包</td>
-<td>没做。pull request 30 里 <code>import-skills/</code> 的两个 skill 有 5 处指向 <code>skills/</code> 和 <code>docs/</code> 的路径，要改成写裸名和文件名</td>
+<td>做到：4 处路径已改成写裸名和文件名，<code>check_skills.py</code> 按包的根检查（提交 <code>18ba336</code>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> 两个包一起安装</td>
-<td>没做，同第二行</td>
+<td>做到：两个包都是 <code>walter-worker</code> 这个 plugin 的依赖</td>
 </tr>
 </tbody></table></div>
 <p>要做的事写在 <a href="../impl-plan/skill-factory-impl-plan.html">impl-plan</a> 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-G">IMPL-G</a>，验收是 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a> 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-S">TST-S</a>。</p>
@@ -203,6 +203,10 @@
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#DSGN-BF">DSGN-BF</a>：OpenCode 里不按包分目录，<a class="id-ref" href="skill-factory-design.html#QUES-H">QUES-H</a> 已定</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>“现在做到哪里”一表更新到三处改动合并以后</td>
 </tr>
 </tbody></table></div>
       </div>

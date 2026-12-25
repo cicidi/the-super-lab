@@ -60,7 +60,7 @@
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 阶段五：整合。</strong> 架构师检查所有改动文件是否一致（import、命名、写法），再跑一次完整测试（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-C">PRD-C</a>）。 最后向用户报告：做了什么、哪个工人做的、还有什么顾虑。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 何时触发。</strong> 任务涉及 3 个以上文件、跨多个关注点、或能拆成可并行的子任务时使用（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-E">PRD-E</a>）。 触发语有大任务说法，也有&quot;use the team&quot;&quot;orchestrate this&quot;&quot;break this down&quot;等显式说法。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 质量门。</strong> 必须满足：拆分先批准、工人 prompt 自成一体、工人返回摘要、全量测试、向用户报告（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-G">PRD-G</a>）。 建议满足：工人产出合并无冲突、测试覆盖率不降、lint 和类型检查一次通过。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放和部署。</strong> skill 放在本仓库的 <a href="../../../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a>，由安装脚本部署到各 AI 工具（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-H">PRD-H</a>）。 2026-07-14 首次部署时，复制到了 opencode 和 Claude Code 的配置目录（ses_0a0d1e98）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放和部署。</strong> skill 放在本仓库的 <a href="../../../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a>，随 <code>the-super-lab</code> 这个包装到各 AI 工具（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-H">PRD-H</a>）。 2026-07-14 首次部署时，复制到了 opencode 和 Claude Code 的配置目录（ses_0a0d1e98）。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>SKILL.md 有 5 个文字测试场景：完整功能、单个小修、工人失败自我纠错、并行冲突、缺少模型配置。 没有自动测试或评测集，<code>skills/multi-model-team/</code> 下只有 SKILL.md 一个文件。</p>
 <p>opencode.db 和 Claude 会话记录里，只找到创建它的那次会话，没有找到实际调用记录。</p>
@@ -159,7 +159,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装到各工具配置目录的副本，须重跑 <code>install.sh</code> 才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -176,6 +176,10 @@
 <tr>
 <td>2026-11-24</td>
 <td>按 <a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a> 改为 glm-5.4，<a class="id-ref" href="#QUES-H">QUES-H</a> 已答</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>回退一节：副本靠更新安装同步，不再是重跑 <code>install.sh</code>（walter-worker 的 install-and-uninstall）</td>
 </tr>
 </tbody></table></div>
       </div>

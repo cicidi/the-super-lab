@@ -41,8 +41,8 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 题目不限；同一套流程用于任何题目（ARD-J）。
 
 **DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字就跳过（PRD-H）。
-命令是 `python3 ~/.claude/skills/pic-to-txt/ocr.py <folder> --lang auto`（ARD-B）。
-这是 `install.sh` 装好的副本；没装时改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
+命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
+`${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时，改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（PRD-L）。
@@ -132,10 +132,11 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/youtube-research-pipeline/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-research 的 design，含 ARD-B、ARD-C 的修复 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |

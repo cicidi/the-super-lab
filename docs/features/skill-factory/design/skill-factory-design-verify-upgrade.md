@@ -21,7 +21,7 @@ skill 的组成和生命周期见 [为什么要做，一个 skill 怎么搭](ski
 用户的原话来自本机 opencode 会话库和 Claude Code 输入历史（`~/.claude/history.jsonl`）。
 下文用会话 id 的前 8 位加日期引用，例如 ses_14aa890f（2026-06-10）。
 本仓库的现状以提交 `58d6a97`（2026-12-13）为准。
-walter-worker 是用户的另一个项目，负责安装和升级；它的现状以它 master 上的 `ede9720`（2026-12-13）为准。
+walter-worker 是用户的另一个项目，负责安装和升级；它的现状以它 master 上的合并提交 `a443159`（2026-12-25）为准。
 旧决策引用 [decision-history](../decision-history/skill-factory-decision-history.md) 的四位编号，例如第 0105 条。
 文中"运行结果"都是 2026-12-13 在本机实际跑出来的，另写日期的除外。
 找不到证据的地方写 UNKNOWN，不猜。
@@ -31,8 +31,8 @@ walter-worker 是用户的另一个项目，负责安装和升级；它的现状
 CI（持续集成）是每次推送代码时由 GitHub 自动运行的检查。
 评测（eval）是让 skill 真的跑一遍任务，再按标准答案打分。
 harness 指运行 skill 的 AI 工具，这里是 Claude Code、OpenCode 和 Cursor。
-manifest（安装清单）是安装脚本写下的"我装了哪些文件"的记录，位置是 `~/.coworker/install-manifest.json`。
-prune（修剪）指删除上一次装过、这一次不再产出的文件。
+manifest（安装清单）是旧安装脚本写下的"我装了哪些文件"的记录，位置是 `~/.coworker/install-manifest.json`。新的安装方式不再写它。
+prune（修剪）指删除上一次装过、这一次不再产出的文件。现在只有卸载旧安装时还用到它。
 
 ## 用户在验证方面要过什么
 
@@ -74,7 +74,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 **DSGN-U 升级由一个 skill 全包，修复也走升级。**
 用户说 upgrade skill 要"全包"：安装 skill，更新 CLAUDE.md（7b214ca4，2026-07-17）。
 用户还要求发现问题时先改 walter-worker 本身，再通过升级把修复带回来（6d322231，2026-07-14；e5b482e3，2026-07-17）。
-这就是 `walter-worker-fix` 和 `walter-worker-upgrade` 两个 skill 的来历。它们在 walter-worker 仓库里。
+这就是 `walter-worker-fix` 和 `walter-worker-upgrade` 两个 skill 的来历。前一个还在 walter-worker 仓库里，后一个已经删除（DSGN-AC）。
 
 ## 现在怎么验证
 
@@ -118,44 +118,44 @@ SDD 的 skill 有一套评测：用标准答案（gold）和裁判模型（judge
 其他 skill 没有类似的评测，也没有标准答案。
 
 **DSGN-Z walter-worker 那一侧有安装测试。**
-walter-worker 的 `tests/setup/test_install.bats` 用 bats（一个 shell 测试框架）测 `setup/install.sh`，共 51 个用例。
-用例覆盖部署到三个 harness、跳过指回源目录的符号链接、按 manifest 修剪旧文件等。
-运行结果：51 个全部通过。它的 `.github/workflows/ci.yml` 也跑这些用例。
+walter-worker 的 `tests/python/test_opencode_cursor_script.py` 测 `setup/opencode-cursor.sh` 的安装、更新和卸载，`tests/python/test_plugin_packaging.py` 测 marketplace 里的四个包。
+旧的 `tests/setup/test_install.bats` 随 `setup/install.sh` 一起删除了。
+运行结果：2026-12-25 它的 CI 在合并前的提交 `45ad64b` 上全部通过，Linux 和 macOS 都跑（walter-worker 的 pull request 134）。
 
-`tests/python/test_skill_factory_integration.py` 检查本仓库的 skill 存在、元数据能解析，部署副本存在并且不是空的，共 11 个用例。
-它不比较内容，所以副本过时的时候它也会通过。比较内容要用 test-plan 的 TST-I。
+`tests/python/test_skill_factory_integration.py` 检查本仓库的 skill 存在、元数据能解析，walter-worker 自己的 skill 存在并且不是空的，共 11 个用例。
+它不看装到机器上的副本。比较副本和源文件要用 test-plan 的 TST-I。
 它默认到 `~/project/the-super-lab` 找本仓库，找不到就全部跳过。现在主工作目录在 `~/project/the-super-lab-worktrees/the-super-lab`，所以直接运行会全部跳过；用 `THE_SUPER_LAB_DIR` 指过去以后，11 个全部通过。
 它还要求本仓库里有 `CONVENTIONS.md`。
 
 ## 现在怎么安装和升级
 
-**DSGN-AA 安装入口是 walter-worker 的 `setup/install.sh`。**
-Step 3 先对本仓库做一次 `git pull --ff-only`，失败只警告、继续用本地版本。
-本仓库的位置依次找 `THE_SUPER_LAB_DIR`、`~/project/the-super-lab` 和 `~/project/the-super-lab-worktrees/the-super-lab`（walter-worker 提交 `271e684`）。
-它部署的是那个目录当前检出的分支，不一定是 master，所以不要让它指向某个功能分支的工作目录。
-Step 11b 把 `skills/`、`import-skills/` 和 `personal-skills/` 下每个带 `SKILL.md` 的目录都部署出去，不看用户在前面选了哪些。
-没有 `SKILL.md`、但有 `.md` 文件的目录（例如 `spec-html-standard/`）也一起部署，因为别的 skill 要读它。
+**DSGN-AA 安装入口：Claude Code 用 plugin，OpenCode 和 Cursor 用 walter-worker 的 `setup/opencode-cursor.sh`。**
+在 Claude Code 里装 `walter-worker` 这个 plugin，`the-super-lab` 和 `mattpocock-skills` 两个包作为依赖一起装上；个人包要另外装（walter-worker 的 install-and-uninstall DSGN-A）。
+plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工作目录。另外两个工具的脚本把本仓库克隆到 `~/.coworker/src/the-super-lab`，默认也取 master。
+所以装到机器上的总是已经合并进 master 的版本，功能分支上的改动要先合并。
+脚本把 `skills/` 和 `import-skills/` 下的目录都链接出去，加 `--personal` 才链接 `personal-skills/`。
+没有 `SKILL.md`、但有 `.md` 文件的目录（例如 `spec-html-standard/`）也一起链接，因为别的 skill 要读它。在 Claude Code 里它随 `the-super-lab` 包一起拷走。
 
 | 工具 | 装到哪里 | 形式 |
 |---|---|---|
-| Claude Code | `~/.claude/skills/<name>/` | 顶层文件的副本 |
-| Cursor | `~/.cursor/skills/<name>/` | 顶层文件的副本 |
-| OpenCode | `~/.config/opencode/skills/the-super-lab/<name>` 和同级的 `the-super-lab-personal/<name>` | 指回源目录的符号链接 |
+| Claude Code | `~/.claude/plugins/cache/walter-worker/<包名>/<版本>/` | Claude Code 拷的副本，每个包一份 |
+| Cursor | `~/.cursor/skills/<name>` | 指回 `~/.coworker/src/` 的符号链接 |
+| OpenCode | `~/.config/opencode/skills/<name>`，不按包分目录（入口的 QUES-H） | 指回 `~/.coworker/src/` 的符号链接 |
 
-**DSGN-AB 修剪只删自己装过的东西。**
-安装脚本把这次装了哪些文件写进 manifest。上一次记过、这一次不再产出的路径会被删掉。
-从没被 manifest 记过的文件不会被删。
-有两个例外要手工处理：
+**DSGN-AB 更新和卸载只动自己装的东西。**
+另外两个工具的脚本每次先删掉自己建的链接，也就是指向 `~/.coworker/src/` 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。
+不是它建的文件和链接不动。Claude Code 里的副本由 `claude plugin` 命令管，本仓库不管。
+有两种情况要手工处理：
 
-- 没有 `SKILL.md` 的目录（现在只有 `spec-html-standard/`）会被部署，但不记进 manifest，所以移除以后副本还在。
-- 一个还在的 skill 如果少了一个附属文件，旧文件会留在副本里。因为 manifest 是照着已安装的目录记的，每次都会把它再记一遍。
+- 目标位置上已经有同名的文件，或者别人建的链接：脚本跳过它，并在结束时列出来。
+- 旧安装脚本留下的副本：`setup/uninstall.sh` 只删旧 manifest 里记着的文件。没记的（例如 `spec-html-standard/` 的副本）和没有 manifest 的机器要手工删。
 
 2026-11 在 `~/.claude/commands/` 里残留的两个旧副本，现在已经没有了。
 
-**DSGN-AC 升级用 `walter-worker-upgrade`。**
-这个 skill 2026-12-05 按现在的安装方式重写过（walter-worker 提交 `c2dad71`）。
-它先看两个仓库各在哪个分支、缺哪些提交，缺了就停下来问；再备份，然后运行 `setup/update.sh`，由安装脚本统一安装。
-它自己不再另装一遍。装完以后比较前后的副本，并把结果报告给用户。
+**DSGN-AC 升级：Claude Code 用 `claude plugin update`，另外两个工具用脚本的 `update`。**
+`walter-worker-upgrade` 这个 skill 已经删除（walter-worker 提交 `b40eaa4`）。
+Claude Code 里对装着的每个包各运行一次 `claude plugin update <包名>@walter-worker`，再开新会话。只更新 `walter-worker` 会不会带上两个依赖包没有验证，UNKNOWN。
+另外两个工具运行 `sh ~/.coworker/src/walter-worker/setup/opencode-cursor.sh update`，它把两个克隆更新到 master 再重建链接。
 
 **DSGN-AD 修 walter-worker 自己用 `walter-worker-fix`。**
 它 2026-12-05 改成走分支和 pull request，并去掉了不存在的试运行参数（walter-worker 提交 `742985a`）。
@@ -179,18 +179,18 @@ Step 11b 把 `skills/`、`import-skills/` 和 `personal-skills/` 下每个带 `S
 | 合并前跑格式校验（PRD-J） | `check_skills.py` 在本机、提交钩子和 CI 里都跑 | 不查字段是否齐全，也不查必备章节 | DSGN-W、DSGN-X |
 | 改 skill 同时写测试、跑到通过（DSGN-R） | `spec-*` 有测试和评测 | 其余 skill 没有行为测试 | 2891600e；DSGN-X、DSGN-Y |
 | 导入时审查内容安全（PRD-M） | 导入补格式、记出处、查依赖 | 没有内容审查 | [skill 的 QUES-B](../features/skill/design/skill-design.md) |
-| 装进 Claude Code、OpenCode、Cursor（DSGN-T） | 安装脚本部署全部 skill | 符合 | ef7cf4dd；DSGN-AA |
-| 改名或删除后不留旧副本 | manifest 修剪 | 部分：整个 skill 会清掉；共用目录和单个附属文件不会 | DSGN-AB |
-| 升级由一个 skill 全包（DSGN-U） | `walter-worker-upgrade` 已重写 | 符合 | 7b214ca4；`c2dad71` |
-| 安装和升级要测（DSGN-S） | 安装脚本有 51 个用例，更新脚本有自己的用例（`test_update.bats`） | 升级 skill 本身没有测试 | d4853c97；DSGN-Z |
+| 装进 Claude Code、OpenCode、Cursor（DSGN-T） | Claude Code 用 plugin，另外两个用脚本 | 符合 | ef7cf4dd；DSGN-AA |
+| 改名或删除后不留旧副本 | 脚本每次重建自己的链接 | 部分：Claude Code 更新以后旧版本怎么处理没有验证；旧安装留下的副本要另外删 | DSGN-AB |
+| 升级由一个 skill 全包（DSGN-U） | 那个 skill 已删除，改成每个工具一条命令 | 已改 | DSGN-AC；`b40eaa4` |
+| 安装和升级要测（DSGN-S） | 脚本和 marketplace 的清单各有 pytest 用例 | 部分：没有测试在 Claude Code 里真的更新一次（walter-worker 的 TST-K 未跑） | d4853c97；DSGN-Z |
 | 先修 walter-worker 再升级分发（DSGN-U） | `walter-worker-fix` 已改好 | 符合 | 6d322231；`742985a` |
-| 用本地 marketplace 安装（第 0012 条） | 改用安装脚本 | 决策已被取代 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
+| 用本地 marketplace 安装（第 0012 条） | 2026-12-25 重新采用，清单放在 walter-worker，不在本仓库 | 已改 | [ARD-I](../decision-history/skill-factory-decision-history.md#ard-i) |
 
 ## 未知项
 
-- OpenCode 是否能识别 `~/.config/opencode/skills/the-super-lab/<name>/` 这种多一层的目录：`install.sh` 的注释只说 OpenCode 从 `<config>/skills` 取 skill，没有说支持多深，UNKNOWN。
+- 同一台机器上再装原作者自己的 `mattpocock-skills` plugin：两个都能装上（2026-12-25 试过），会话里同名的 skill 用哪一份是 UNKNOWN。
 - 用户要的"写 skill 同时写测试"是否适用于 SDD 以外的 skill：UNKNOWN，见 DSGN-R 和入口的 QUES-F。
-- 第 0012 条的 marketplace 方案是何时、为何放弃的：没有找到记录，UNKNOWN。
+- 第 0012 条的 marketplace 方案当初是何时、为何放弃的：没有找到记录，UNKNOWN。2026-12-25 它被重新采用（ARD-I）。
 
 ## Change Log
 
@@ -201,3 +201,4 @@ Step 11b 把 `skills/`、`import-skills/` 和 `personal-skills/` 下每个带 `S
 | 2026-12-13 | DSGN-V 到 DSGN-AE 和对照表更新到现状：检查脚本和 CI、49 个安装用例、新的安装位置、重写过的升级和修复 skill（ARD-F） |
 | 2026-12-13 | CI 表：网站 workflow 只检查、不部署（ARD-DA） |
 | 2026-12-14 | DSGN-AA：也部署 `import-skills/`；DSGN-W 列全检查项；安装用例 51 个（ARD-G） |
+| 2026-12-25 | DSGN-AA、DSGN-AB、DSGN-AC 和对照表改到 plugin 和新脚本的安装方式（ARD-I） |
