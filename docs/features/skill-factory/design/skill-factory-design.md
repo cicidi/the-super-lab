@@ -13,11 +13,12 @@ last_verified: 2026-12-13
 需求见 [PRD](../prd/skill-factory-prd.md)，决策见 [decision-history](../decision-history/skill-factory-decision-history.md)。
 现状以提交 `58d6a97`（2026-12-13）为准；walter-worker 的现状以它 master 上的 `ede9720`（2026-12-13）为准。
 
-细节在三个分篇里：
+细节在四个分篇里：
 
 - [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md)（DSGN-A 到 DSGN-O）
 - [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)（DSGN-P 到 DSGN-AE）
 - [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md)（DSGN-AF 到 DSGN-AW）
+- [skill 的命名空间：包和前缀](skill-factory-design-namespace.md)（DSGN-BD 到 DSGN-BI）
 
 harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenCode。其他术语（SDD、ARD 等）见 [SDD 设计的术语表](../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
@@ -43,6 +44,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 |---|---|---|
 | 一个 skill 一个文件夹，只留一个版本 | 用户嫌多层目录复杂；改动历史已经在 git 里 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
 | 三个目录，名字不加前缀 | 一眼能看出是自己写的、别人的还是个人用的；名字和文件夹一致 | [ARD-G](../decision-history/skill-factory-decision-history.md#ard-g) |
+| Claude Code 里按包加前缀，源文件仍用裸名 | 看得出 skill 是谁的，又不绑在一个工具上 | [ARD-I](../decision-history/skill-factory-decision-history.md#ard-i) |
 | 近似的 skill 合并成一个入口 | 同类 skill 太多时，人和 agent 都难选 | [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a) |
 | 出处写在 frontmatter 里，不另建元数据文件 | 出处跟着 skill 走，安装后也看得到 | [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
 | 安装交给 walter-worker | 那边已经管着三个工具的目录和安装清单 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
@@ -124,6 +126,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-S 归属边界 | DSGN-F | 做到 |
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
 | PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
+| PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 2026-12-25 没做：Claude Code 里还是裸名，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
 
@@ -155,8 +158,9 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 扁平还是多层目录 | 扁平：`skills/<name>/SKILL.md` | 两种都能用，扁平的路径更短、更不容易乱 |
 | 导入时遇到不清楚的地方 | 一次只问一个问题 | 用户明确要求，减少打断，又保证关键处问到 |
 | 很多小 skill，还是少数合并的入口 | 合并（ARD-A） | 入口少，用户和 agent 都更容易选对 |
-| 用插件市场安装，还是用安装脚本 | 安装脚本（ARD-D） | 一套做法覆盖三个工具 |
-| 单独的导入目录，还是和自写的放一起 | 单独的 `import-skills/`（ARD-G，取代 ARD-B） | 别人的作品单独放，守住版权；安装时照样装到一起 |
+| 用插件市场安装，还是用安装脚本 | 现在是安装脚本（ARD-D）；Claude Code 这一路要改成 plugin（ARD-I） | 脚本一套做法覆盖三个工具；只有 plugin 能给名字加前缀 |
+| 单独的导入目录，还是和自写的放一起 | 单独的 `import-skills/`（ARD-G，取代 ARD-B） | 别人的作品单独放，守住版权；在 Claude Code 里它是单独的一个包（ARD-I） |
+| 名字带不带出处 | Claude Code 里按包加前缀，源文件用裸名（ARD-I） | 没选的做法见[分篇](skill-factory-design-namespace.md#没有选的做法) |
 
 ## Drawbacks
 
@@ -173,6 +177,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | 只从 master 安装。升级 skill 会先比对远端，缺提交就停下来问（walter-worker `skills/walter-worker-upgrade/SKILL.md`，提交 `c2dad71`） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
+| 导入的包和原作者自己发布的 plugin 同名，都叫 `mattpocock-skills` | 同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名按分篇的 DSGN-BI |
 | 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
 
 ## 子问题归属
@@ -187,6 +192,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 常用的本地 skill 怎么自动收进来 | 人决定 | QUES-E；会话 71979623 |
 | SDD 以外的 skill 要不要自动测试 | 人决定 | QUES-F；DSGN-R |
 | 导入的 skill 要不要单独一个目录 | 人决定 | QUES-G；ARD-G |
+| skill 的名字怎么带出处 | 人决定 | ARD-I |
 
 ## Open Questions
 
@@ -199,6 +205,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
 | QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
+| QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -218,3 +225,5 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
 | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
 | 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
+| 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
+| 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skill-factory — skill 的命名空间：包和前缀 · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/skill-factory-prd.html"><span class="tree-ord">1</span>skill-factory — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/skill-factory-decision-history.html"><span class="tree-ord">2</span>skill-factory — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="skill-factory-design.html"><span class="tree-ord">3</span>skill-factory — 设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="skill-factory-design-namespace.html" aria-current="page">skill-factory — skill 的命名空间：包和前缀</a></li><li class="tree-leaf"><a class="tree-link" href="skill-factory-design-skill-catalog.html">skill-factory — skill 目录、调用关系与共性问题</a></li><li class="tree-leaf"><a class="tree-link" href="skill-factory-design-verify-upgrade.html">skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></li><li class="tree-leaf"><a class="tree-link" href="skill-factory-design-why-and-anatomy.html">skill-factory — 为什么要做，一个 skill 怎么搭</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/skill-factory-impl-plan.html"><span class="tree-ord">4</span>skill-factory — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/skill-factory-test-plan.html"><span class="tree-ord">5</span>skill-factory — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/auto-tdd/design/auto-tdd-design.html">auto-tdd</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/prd/auto-tdd-prd.html"><span class="tree-ord">1</span>auto-tdd — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="tree-ord">2</span>auto-tdd — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/design/auto-tdd-design.html"><span class="tree-ord">3</span>auto-tdd — 测试驱动开发循环</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/bug/design/bug-design.html">bug</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/bug/prd/bug-prd.html"><span class="tree-ord">1</span>bug — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/bug/decision-history/bug-decision-history.html"><span class="tree-ord">2</span>bug — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/bug/design/bug-design.html"><span class="tree-ord">3</span>bug — 调试、报告与自愈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/prd/create-video-workflow-prd.html"><span class="tree-ord">1</span>create-video-workflow — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/decision-history/create-video-workflow-decision-history.html"><span class="tree-ord">2</span>create-video-workflow — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/design/create-video-workflow-design.html"><span class="tree-ord">3</span>create-video-workflow — 研究文档变内容</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/doc-protect/design/doc-protect-design.html">doc-protect</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/prd/doc-protect-prd.html"><span class="tree-ord">1</span>doc-protect — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/decision-history/doc-protect-decision-history.html"><span class="tree-ord">2</span>doc-protect — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/design/doc-protect-design.html"><span class="tree-ord">3</span>doc-protect — 锁住文档段落</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/domain-modeling/design/domain-modeling-design.html">domain-modeling</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/prd/domain-modeling-prd.html"><span class="tree-ord">1</span>domain-modeling — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/decision-history/domain-modeling-decision-history.html"><span class="tree-ord">2</span>domain-modeling — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/design/domain-modeling-design.html"><span class="tree-ord">3</span>domain-modeling — 领域模型与术语表</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/english-grammar-fix/design/english-grammar-fix-design.html">english-grammar-fix</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/prd/english-grammar-fix-prd.html"><span class="tree-ord">1</span>english-grammar-fix — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="tree-ord">2</span>english-grammar-fix — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/design/english-grammar-fix-design.html"><span class="tree-ord">3</span>english-grammar-fix — 英文语法修正</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/find-unknowns/design/find-unknowns-design.html">find-unknowns</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/prd/find-unknowns-prd.html"><span class="tree-ord">1</span>research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/decision-history/find-unknowns-decision-history.html"><span class="tree-ord">2</span>research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/design/find-unknowns-design.html"><span class="tree-ord">3</span>research — 动手前找出未知</a></li><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/impl-plan/find-unknowns-impl-plan.html"><span class="tree-ord">4</span>research — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/test-plan/find-unknowns-test-plan.html"><span class="tree-ord">5</span>research — 测试计划</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/grill-with-docs/design/grill-with-docs-design.html">grill-with-docs</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/prd/grill-with-docs-prd.html"><span class="tree-ord">1</span>grill-with-docs — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="tree-ord">2</span>grill-with-docs — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/design/grill-with-docs-design.html"><span class="tree-ord">3</span>grill-with-docs — 带文档的拷问式访谈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/implement/design/implement-design.html">implement</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/implement/prd/implement-prd.html"><span class="tree-ord">1</span>implement — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/implement/decision-history/implement-decision-history.html"><span class="tree-ord">2</span>implement — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/implement/design/implement-design.html"><span class="tree-ord">3</span>implement — 按 spec 和 ticket 实现</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/luma-event-scout/design/luma-event-scout-design.html">luma-event-scout</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/prd/luma-event-scout-prd.html"><span class="tree-ord">1</span>luma-event-scout — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="tree-ord">2</span>luma-event-scout — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/design/luma-event-scout-design.html"><span class="tree-ord">3</span>luma-event-scout — Luma 湾区活动筛选</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/multi-model-team/design/multi-model-team-design.html">multi-model-team</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/prd/multi-model-team-prd.html"><span class="tree-ord">1</span>multi-model-team — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/decision-history/multi-model-team-decision-history.html"><span class="tree-ord">2</span>multi-model-team — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/design/multi-model-team-design.html"><span class="tree-ord">3</span>multi-model-team — 多模型团队编排</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/prd/pic-to-txt-prd.html"><span class="tree-ord">1</span>pic-to-txt — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/decision-history/pic-to-txt-decision-history.html"><span class="tree-ord">2</span>pic-to-txt — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/design/pic-to-txt-design.html"><span class="tree-ord">3</span>pic-to-txt — 截图转文字文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/prototype/design/prototype-design.html">prototype</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/prototype/prd/prototype-prd.html"><span class="tree-ord">1</span>prototype — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/prototype/decision-history/prototype-decision-history.html"><span class="tree-ord">2</span>prototype — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/prototype/design/prototype-design.html"><span class="tree-ord">3</span>prototype — 用完就扔的原型</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/skill/design/skill-design.html">skill</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/skill/prd/skill-prd.html"><span class="tree-ord">1</span>skill — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/skill/decision-history/skill-decision-history.html"><span class="tree-ord">2</span>skill — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/skill/design/skill-design.html"><span class="tree-ord">3</span>skill — Skill 管理入口</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-ingest/design/spec-ingest-design.html">spec-ingest</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/prd/spec-ingest-prd.html"><span class="tree-ord">1</span>spec-ingest — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="tree-ord">2</span>spec-ingest — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/design/spec-ingest-design.html"><span class="tree-ord">3</span>spec-ingest — 把已有信息分拣进 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-ticket/design/spec-ticket-design.html">spec-ticket</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/prd/spec-ticket-prd.html"><span class="tree-ord">1</span>spec-ticket — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="tree-ord">2</span>spec-ticket — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/design/spec-ticket-design.html"><span class="tree-ord">3</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/tmux-status-bar/design/tmux-status-bar-design.html">tmux-status-bar</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="tree-ord">1</span>tmux-status-bar — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/decision-history/tmux-status-bar-decision-history.html"><span class="tree-ord">2</span>tmux-status-bar — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/design/tmux-status-bar-design.html"><span class="tree-ord">3</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/to-spec/design/to-spec-design.html">to-spec</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/prd/to-spec-prd.html"><span class="tree-ord">1</span>to-spec — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/decision-history/to-spec-decision-history.html"><span class="tree-ord">2</span>to-spec — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/design/to-spec-design.html"><span class="tree-ord">3</span>to-spec — 把对话整理成 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/to-tickets/design/to-tickets-design.html">to-tickets</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/prd/to-tickets-prd.html"><span class="tree-ord">1</span>to-tickets — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/decision-history/to-tickets-decision-history.html"><span class="tree-ord">2</span>to-tickets — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/design/to-tickets-design.html"><span class="tree-ord">3</span>to-tickets — 把 spec 拆成执行工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/prd/transcribe-audio-prd.html"><span class="tree-ord">1</span>transcribe-audio — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/decision-history/transcribe-audio-decision-history.html"><span class="tree-ord">2</span>transcribe-audio — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/design/transcribe-audio-design.html"><span class="tree-ord">3</span>transcribe-audio — 本地显卡音频转文字</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/video-production-pip-style/design/video-production-pip-style-design.html">video-production-pip-style</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="tree-ord">1</span>video-production-pip-style — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/decision-history/video-production-pip-style-decision-history.html"><span class="tree-ord">2</span>video-production-pip-style — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/design/video-production-pip-style-design.html"><span class="tree-ord">3</span>video-production-pip-style — 画中画引用式视频制作指南</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/wayfinder/design/wayfinder-design.html">wayfinder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/prd/wayfinder-prd.html"><span class="tree-ord">1</span>wayfinder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/decision-history/wayfinder-decision-history.html"><span class="tree-ord">2</span>wayfinder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/design/wayfinder-design.html"><span class="tree-ord">3</span>wayfinder — 规划大任务的决策地图</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/youtube-research/design/youtube-research-design.html">youtube-research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/prd/youtube-research-prd.html"><span class="tree-ord">1</span>youtube-research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/decision-history/youtube-research-decision-history.html"><span class="tree-ord">2</span>youtube-research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/design/youtube-research-design.html"><span class="tree-ord">3</span>youtube-research — 从题目到视频稿 HTML</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/youtube-summarize/design/youtube-summarize-design.html">youtube-summarize</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/prd/youtube-summarize-prd.html"><span class="tree-ord">1</span>youtube-summarize — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/decision-history/youtube-summarize-decision-history.html"><span class="tree-ord">2</span>youtube-summarize — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/design/youtube-summarize-design.html"><span class="tree-ord">3</span>youtube-summarize — YouTube 视频转写与总结</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>skill-factory</span> / <span>design</span> / <span>skill-factory — skill 的命名空间：包和前缀</span></nav>
+    <article class="doc" data-doc="skill-factory/design/skill-factory-design-namespace">
+      <header class="doc-head">
+        <p class="eyebrow">skill-factory</p>
+        <h1>skill-factory — skill 的命名空间：包和前缀</h1>
+        <p class="source">Canonical: docs/features/skill-factory/design/skill-factory-design-namespace.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="skill-factory--skill-的命名空间包和前缀">skill-factory — skill 的命名空间：包和前缀</h2>
+<p>本篇是 <a href="skill-factory-design.html">skill-factory 设计</a> 的一个分篇（part）。 13 个必备章节只在入口文件里，本篇只回答一个问题：怎样一眼看出一个 skill 是谁写的、从哪里来，同时不让源文件绑在某一个 AI 工具上。 它落实的需求是 <a href="../prd/skill-factory-prd.html">PRD-V</a>，决策是 <a href="../decision-history/skill-factory-decision-history.html#ard-i">ARD-I</a>。</p>
+<p>先说明五个词。</p>
+<ul>
+<li><strong>裸名</strong>是 <code>SKILL.md</code> 里 <code>name</code> 字段的值，例如 <code>spec-write</code>。它和文件夹同名（<a href="skill-factory-design-why-and-anatomy.html">DSGN-L</a>）。</li>
+<li><strong>包</strong>是一组一起安装、共用一个前缀的 skill。</li>
+<li><strong>前缀</strong>是工具加在裸名前面的包名，中间用冒号隔开，例如 <code>the-super-lab:spec-write</code>。</li>
+<li><strong>plugin</strong> 是 Claude Code 的安装单位。一个 plugin 带着一组 skill，Claude Code 把 plugin 的名字当作这些 skill 的前缀。plugin 的<strong>根</strong>是它被安装时整个拷走的那个文件夹。</li>
+<li><strong>marketplace</strong> 是一份清单文件，列出可以安装的 plugin，以及每个 plugin 从哪里取。</li>
+</ul>
+<h3 id="证据从哪里来">证据从哪里来</h3>
+<p>用户的话来自 2026-12-25 的会话 8613cccd。 Claude Code 的行为来自它的官方文档和同一天在本机做的五次试验。 两者都记在 <code>raw/research/2026-12-25-skill-namespace.md</code>，下文叫它“研究记录”。 walter-worker 一侧的做法来自它的 install-and-uninstall 规格和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 这两个都还没有合并。</p>
+<h3 id="用户要什么">用户要什么</h3>
+<p>用户想让 skill 的名字带上出处，原话是“这样的话我好区分哪些 skill 是我 create 的，哪些是 Claude 原生的”，以及“相当于是得有 Java 的那种 package name 一样的”。 这不是第一次提：2026-06 用户就要过“安装后名字带前缀”，后来前缀被去掉了（<a href="skill-factory-design-why-and-anatomy.html">另一个分篇的对照表</a>）。 这一次用户把它归到 skill-factory 的通用性和扩展性里，并定了四点：</p>
+<ul>
+<li>自己写的 skill 用 <code>the-super-lab:</code> 这个前缀。</li>
+<li>个人用的 skill 用 <code>the-super-lab-personal:</code>。它单独安装，这一点是 walter-worker install-and-uninstall 的 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-M">PRD-M</a> 定的，用户这次说保持。</li>
+<li>导入的 skill 用原仓库的名字作前缀，现在是 <code>mattpocock-skills:</code>。</li>
+<li>源文件、OpenCode 和 Cursor 里保持裸名。扩展先只为用户自己考虑。</li>
+</ul>
+<h3 id="规则">规则</h3>
+<p><strong id="DSGN-BD"><a id="dsgn-bd"></a><a class="id-ref" href="#DSGN-BD">DSGN-BD</a> 裸名不变，包由所在目录决定。</strong> 源文件里不写前缀：<code>name</code> 字段和文件夹名都还是裸名（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a>）。 一个 skill 属于哪个包，先看它所在的顶层目录。只有 <code>import-skills/</code> 里的 skill 才再看 <code>metadata</code> 里的 <code>source_url</code> 指向哪个仓库。 <code>skills/</code> 里的 <code>research</code> 和 <code>auto-tdd</code> 也带着 <code>mattpocock/skills</code> 的 <code>source_url</code>，因为它们合并过别人的内容。它们在 <code>skills/</code> 里，所以属于 <code>the-super-lab</code> 包。 这样同一份 <code>SKILL.md</code> 不用改，三个工具都能读（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-R">PRD-R</a>）。</p>
+<p><strong id="DSGN-BE"><a id="dsgn-be"></a><a class="id-ref" href="#DSGN-BE">DSGN-BE</a> 三个包。</strong> 下表是包名的唯一出处。加包、改包名都改这张表。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>源目录</th>
+<th>包名</th>
+<th>里面是什么</th>
+<th>plugin 的根</th>
+<th>怎么安装</th>
+</tr></thead><tbody>
+<tr>
+<td><code>skills/</code></td>
+<td><code>the-super-lab</code></td>
+<td>用户自己写的 skill</td>
+<td>仓库根</td>
+<td>随 walter-worker 一起装</td>
+</tr>
+<tr>
+<td><code>personal-skills/</code></td>
+<td><code>the-super-lab-personal</code></td>
+<td>用户个人用的 skill</td>
+<td><code>personal-skills/</code></td>
+<td>用户要的时候才装</td>
+</tr>
+<tr>
+<td><code>import-skills/</code> 里来自 <code>mattpocock/skills</code> 的</td>
+<td><code>mattpocock-skills</code></td>
+<td>别人写的、导入的 skill</td>
+<td><code>import-skills/</code></td>
+<td>随 walter-worker 一起装（<a class="id-ref" href="#DSGN-BG">DSGN-BG</a>）</td>
+</tr>
+</tbody></table></div>
+<p>起名的默认办法有两条。 自己的包用本仓库的名字 <code>the-super-lab</code>。其中要单独安装的一部分，在后面加一个说明用途的词，例如 <code>-personal</code>。 导入的包用原仓库的所有者和仓库名，全小写，用连字符连接，所以 <code>mattpocock/skills</code> 写成 <code>mattpocock-skills</code>。 默认办法得出的名字不合法、和已有的包相同，或者来源不是 GitHub 仓库时，另起一个名字，以表里写的为准。</p>
+<p>导入的 skill 有的被改过，例如 <code>wayfinder</code>。前缀说的是它从哪里来，不是说它和原仓库一字不差。改了什么看 git 历史，原作者和出处在 <code>metadata</code> 里（<a href="skill-factory-design.html">DSGN-BB</a>）。</p>
+<p>原仓库自己也发布了一个叫 <code>mattpocock-skills</code> 的 plugin（它的 <code>.claude-plugin/plugin.json</code>，2026-12-25 是 1.3.2 版），里面有这 4 个 skill 的原版。 本仓库的包和它同名、内容不同。用户 2026-12-25 知道这一点后仍然选了这个名字。后果见入口文件的 Risks and Mitigations。</p>
+<p>plugin 的根不能随便选。根是仓库根的 plugin 一定会带上 <code>skills/</code> 里的全部 skill，清单里的 <code>skills</code> 字段只能再加目录，不能去掉它（研究记录的试验四）。 所以只有 <code>the-super-lab</code> 以仓库根为根，另外两个包各以自己的目录为根。</p>
+<p><strong id="DSGN-BF"><a id="dsgn-bf"></a><a class="id-ref" href="#DSGN-BF">DSGN-BF</a> 每个工具怎么体现包。</strong></p>
+<div class="table-wrap"><table><thead><tr>
+<th>工具</th>
+<th>包怎么体现</th>
+<th>skill 叫什么</th>
+</tr></thead><tbody>
+<tr>
+<td>Claude Code</td>
+<td>每个包是一个 plugin，plugin 的名字就是包名</td>
+<td><code>the-super-lab:spec-write</code>、<code>the-super-lab-personal:pic-to-txt</code>、<code>mattpocock-skills:wayfinder</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td>不体现，所有 skill 都在 <code>~/.config/opencode/skills/&lt;裸名&gt;/</code>（入口文件的 <a class="id-ref" href="skill-factory-design.html#QUES-H">QUES-H</a> 已定）</td>
+<td>裸名</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>不体现，所有 skill 都在 <code>~/.cursor/skills/&lt;裸名&gt;/</code></td>
+<td>裸名</td>
+</tr>
+</tbody></table></div>
+<p>在 Claude Code 里裸名仍然能用。用户输入 <code>/spec-write</code>，或者模型用裸名调用，都会找到带前缀的那个 skill，只要没有别的命令用同一个名字（研究记录的试验二和试验五）。 Claude Code 的文档没有说 <code>name</code> 字段里可以写冒号，本仓库的命名规则（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a>）也只允许小写字母、数字和连字符，所以前缀不写进源文件。 OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有查。</p>
+<p><strong id="DSGN-BG"><a id="dsgn-bg"></a><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> skill 之间用裸名互相引用，不用路径跨包。</strong> <code>SKILL.md</code> 和文档里提到另一个 skill 时只写裸名，例如 <code>/spec-write</code>，不写前缀。带前缀的写法只在 Claude Code 里成立，写进去就破坏了 <a class="id-ref" href="#DSGN-BD">DSGN-BD</a>。 现在没有脚本挡住带前缀的写法：<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 的 <code>skill-ref</code> 检查只认 <code>/裸名</code>。这一条靠约定。</p>
+<p>裸名在一台机器上必须只指向一个 skill。<code>check_skills.py</code> 的 <code>duplicate</code> 检查在查全部 skill 时保证三个目录里没有重名（提交前的钩子只查改到的 skill，不查这一项）。和 walter-worker 不重名由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Q">TST-Q</a> 看。</p>
+<p><code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包互相调用：<code>spec-write</code> 调用 <code>wayfinder</code>，<code>wayfinder</code> 又调用 <code>research</code> 和 <code>spec-ticket</code>。 所以这两个包必须同时在，办法是都作为 walter-worker 这个 plugin 的依赖一起安装、一起卸载。个人包可以调用它们，反过来不行，因为个人包不一定装了。</p>
+<p>Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到另一个包的文件。 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“<code>spec-organize</code> 的 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a>”。 同一个包里跨 skill 的路径写成 <code>${CLAUDE_PLUGIN_ROOT}/&lt;从包的根算起的路径&gt;</code>，这是本仓库 pull request 30 的做法。</p>
+<p><strong id="DSGN-BH"><a id="dsgn-bh"></a><a class="id-ref" href="#DSGN-BH">DSGN-BH</a> 加一个包要改三处。</strong></p>
+<ol>
+<li>把 skill 放进本仓库。新来源的导入 skill 仍然放在 <code>import-skills/</code>，不为它另建顶层目录。</li>
+<li>在 <a class="id-ref" href="#DSGN-BE">DSGN-BE</a> 的表里加一行，写明包名、它包含哪些 skill 和 plugin 的根。</li>
+<li>在 walter-worker 的 marketplace 里加一个 plugin，根是 <code>import-skills/</code>，并列出这个包的 skill 文件夹。</li>
+</ol>
+<p>以 <code>import-skills/</code> 为根的 plugin 可以逐个列出自己的 skill 文件夹（研究记录的试验三），所以两个导入包可以共用这一个目录。 两个来源有同名的 skill 时不能都导入，因为裸名只能指向一个。这种情况还没有遇到，遇到时由用户决定导入哪一个。 这套做法只为用户自己设计。别人往里加自己的包、两个人的包名相撞怎么办，都不在范围内（用户 2026-12-25）。</p>
+<p><strong id="DSGN-BI"><a id="dsgn-bi"></a><a class="id-ref" href="#DSGN-BI">DSGN-BI</a> 包名定了就不轻易改。</strong> 包名一旦在用，就会出现在调用记录、笔记和别的仓库的清单里。改包名会让这些地方全部失效，所以改包名要先有一条新的决策，并在同一次改动里找出所有写着旧名字的地方。</p>
+<h3 id="现在做到哪里">现在做到哪里</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>规则</th>
+<th>2026-12-25 的状态</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#DSGN-BD">DSGN-BD</a> 源文件用裸名</td>
+<td>做到，由 <code>check_skills.py</code> 检查</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-BE">DSGN-BE</a>、<a class="id-ref" href="#DSGN-BF">DSGN-BF</a> 在 Claude Code 里带前缀</td>
+<td>没做。master 上的安装脚本把三个目录都拷进 <code>~/.claude/skills/</code>，全是裸名（<a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。要等 walter-worker 的 pull request 134 合并</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-BE">DSGN-BE</a> 个人包单独安装</td>
+<td>没做。master 上的安装脚本把 <code>personal-skills/</code> 也一起装上（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>）。同样等 pull request 134</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-BF">DSGN-BF</a> OpenCode 和 Cursor 用裸名</td>
+<td>做到</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> 互相引用用裸名</td>
+<td>现有的文件都这样写，靠约定，没有脚本挡住带前缀的写法</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> 不用路径跨包</td>
+<td>没做。pull request 30 里 <code>import-skills/</code> 的两个 skill 有 5 处指向 <code>skills/</code> 和 <code>docs/</code> 的路径，要改成写裸名和文件名</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> 两个包一起安装</td>
+<td>没做，同第二行</td>
+</tr>
+</tbody></table></div>
+<p>要做的事写在 <a href="../impl-plan/skill-factory-impl-plan.html">impl-plan</a> 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-G">IMPL-G</a>，验收是 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a> 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-S">TST-S</a>。</p>
+<h3 id="没有选的做法">没有选的做法</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>做法</th>
+<th>为什么不选</th>
+</tr></thead><tbody>
+<tr>
+<td>在 <code>name</code> 字段里直接写 <code>the-super-lab:spec-write</code></td>
+<td>Claude Code 的文档没有说可以；和“名字等于文件夹名”（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a>）冲突；另外两个工具读不了</td>
+</tr>
+<tr>
+<td>给名字加连字符前缀，例如 <code>the-super-lab-spec-write</code></td>
+<td>26 个 skill 都要改名、改文件夹，所有互相引用也要改。用户 2026-12-25 选了保持裸名</td>
+</tr>
+<tr>
+<td>三个目录共用 <code>the-super-lab:</code> 一个前缀</td>
+<td>从名字上分不出哪些是别人写的；个人 skill 也没法单独安装</td>
+</tr>
+<tr>
+<td>导入的叫 <code>the-super-lab-import:</code> 或 <code>the-super-lab-mattpocock:</code></td>
+<td>用户 2026-12-25 两次都选了原仓库的名字，来源更直观。后一个名字是为了避开和原作者的 plugin 同名提出的</td>
+</tr>
+<tr>
+<td>导入的包以仓库根为根，这样它的 skill 还能用路径读到 <code>skills/</code> 里的文件</td>
+<td>自己写的 13 个 skill 会同时出现在 <code>mattpocock-skills:</code> 下面（研究记录的试验四）</td>
+</tr>
+<tr>
+<td>OpenCode 里按包分目录</td>
+<td>在 OpenCode 里看不出区别，只改变磁盘上的摆放，还要改安装脚本。用户 2026-12-25 决定不分</td>
+</tr>
+<tr>
+<td>在本仓库再放一份 marketplace</td>
+<td>walter-worker 已经定了只用一个 marketplace（它的 install-and-uninstall <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）。再放一份，两份清单要一直保持一致</td>
+</tr>
+</tbody></table></div>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-25</td>
+<td>初版：三个包和它们的前缀，每个工具怎么体现，互相引用用裸名、不用路径跨包，加一个包要改哪里（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-BF">DSGN-BF</a>：OpenCode 里不按包分目录，<a class="id-ref" href="skill-factory-design.html#QUES-H">QUES-H</a> 已定</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="skill-factory-design.html"><span class="label">Previous</span>skill-factory — 设计</a><a class="next" href="skill-factory-design-skill-catalog.html"><span class="label">Next</span>skill-factory — skill 目录、调用关系与共性问题</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
