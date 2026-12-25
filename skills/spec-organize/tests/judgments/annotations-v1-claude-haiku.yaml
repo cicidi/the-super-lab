@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 7cc9921571934605
+corpus_sha: 7fb8e23c0fef5481
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'decision-history and design: every heading and table id is a letter id
-    (ARD-DG, DSGN-A, PIPE-A-D, IMPL-A, TST-A); numeric forms appear only as forbidden
-    examples'
-  confidence: 0.8
+  evidence: decision-history and design use letter ids throughout (ARD-DI, DSGN-N-B,
+    PIPE-A-D); bare-numeric ids appear only as forbidden examples
+  confidence: 0.75
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent design DSGN-A/B/C/E, pipeline design PIPE-A-D/E-B/H-*, skill-contracts
-    and document-standard design cite PRD-B through PRD-Q; PRD-G is deferred (ARD-N)
-  confidence: 0.7
+  evidence: parent PRD-A..PRD-Q each cited in a DSGN/PIPE clause (e.g. PIPE-I for
+    PRD-F, DSGN-B for PRD-D); PRD-G deferred per ARD-N
+  confidence: 0.8
 - id: GOOD-C
   verdict: pass
   votes:
@@ -34,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: INDEX.md lists prd, design, decision-history, impl-plan and test-plan
-    entries under docs/features/spec-driven-development/
-  confidence: 0.8
+  evidence: parent prd/, design/, decision-history/, impl-plan/, test-plan/ each hold
+    a committed entry, as INDEX.md lists them
+  confidence: 0.85
 - id: GOOD-D
   verdict: pass
   votes:
@@ -45,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: every corpus feature document ends with a '## Change Log' section; none
-    shows a later level-2 heading after it
-  confidence: 0.6
+  evidence: 'Change Log is the final ## section in every shown SDD feature document
+    (decision-history, design, skill-contracts, pipeline, research, spec-cleanup)'
+  confidence: 0.7
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'parent design 子问题归属 table: owners 人决定 / AI 查完人决定, evidence ARD-CK, ARD-T,
-    ARD-CJ, ARD-BL, ARD-BN'
-  confidence: 0.8
+  evidence: spec-driven-development-design.md has 子问题归属 table; owners 人决定 / AI 查完人决定;
+    evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL
+  confidence: 0.85
 - id: GOOD-F
   verdict: pass
   votes:
@@ -68,7 +67,7 @@ items:
   - pass
   - pass
   evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name shed,
-    北京旅游, 数学题 and 股票
+    北京旅游, 数学题, 股票 in their bodies
   confidence: 0.9
 - id: BAD-A
   verdict: pass
@@ -78,8 +77,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links every committed feature entry in the corpus; no missing
-    entry found in spec-driven-development tree
+  evidence: docs/INDEX.md links all 20 committed SDD feature entry files shown in
+    the corpus; no missing entry found
   confidence: 0.6
 - id: BAD-B
   verdict: pass
@@ -89,9 +88,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'line counts: parent test-plan 498 (cap 800), impl-plan 626 (cap 1000),
-    document-standard design 564 (cap 1000), all others below cap'
-  confidence: 0.85
+  evidence: Largest committed docs (skill-contracts 2122 lines) are mostly Mermaid
+    flowchart blocks, exempt; non-exempt counts well under caps (impl-plan 639, pipeline
+    683)
+  confidence: 0.7
 - id: BAD-C
   verdict: pass
   votes:
@@ -100,8 +100,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md 'Contract authority' cites spec-driven-development-design-skill-contracts.md
-    and says the contract wins on conflict
+  evidence: spec-review/SKILL.md cites skill-contracts design and states 'If this
+    body and the contract disagree, the contract wins'
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -111,6 +111,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'decision-history Decision Log: ARD rows run DG 2026-12-16 at top down
-    to A 2026-09-25, dates non-increasing'
+  evidence: decision-history Decision Log ARD rows are dated newest-first (ARD-DI
+    2026-12-25 at top down to ARD-A 2026-09-25)
   confidence: 0.8
