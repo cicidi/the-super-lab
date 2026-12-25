@@ -78,7 +78,7 @@ spec; only a skill with no spec at all gets a new one.
   「没有写」, never guessed. Flowchart code does not count towards the
   design's 1000-line cap (SDD ARD-DH), and the section may hold figures only
   (SDD ARD-DI). For the form, copy the `Flow` section of
-  `docs/features/skill-factory/features/skill/design/skill-design.md`.
+  `docs/features/skill-factory/features/skill-builder/design/skill-builder-design.md`.
 - **Spec line.** `SKILL.md` names its spec in one line of its own, after the
   overview and before the first `##` heading. A skill in `skills/` ships with
   `docs/`, so it writes the path from the plugin root (Source Repo vs Deployed
@@ -155,7 +155,7 @@ lost on next install/sync.
 - Format: `{verb}-{object}` or `{domain}-{action}`
 - Lowercase, kebab-case
 - Drop filler words (the, a, for, when, with, in, on, of)
-- Examples: `skill-create`, `skill-edit`, `skill-import`, `tdd`, `bug-hunt`, `auto-tdd`
+- Examples: `skill-builder`, `spec-write`, `bug`, `auto-tdd`
 - Max 4-5 words
 - Imported skills keep their original name as-is, wherever they live
 

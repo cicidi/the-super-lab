@@ -20,6 +20,7 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-K | 2026-12-25 | 管理 skill 的那个 skill 由 `skill` 改名为 `skill-builder`，仍是一个 skill、四种用法 |
 | ARD-J | 2026-12-25 | 在这里写的每个 skill 都有 SDD 规格，导入的 skill 在第一次修改前补上；流程图画在 design 的 Flow 一节里；`SKILL.md` 写明规格在哪；新建和修改 skill 都先改规格 |
 | ARD-I | 2026-12-25 | Claude Code 里 skill 带包名作前缀：自己写的 `the-super-lab`，个人用的 `the-super-lab-personal`，导入的用原仓库名；源文件和另两个工具用裸名 |
 | ARD-H | 2026-12-14 | `CONVENTIONS.md` 放回 git；`personal-skills/` 继续公开；仓库里不放个人数据 |
@@ -52,8 +53,8 @@ last_verified: 2026-12-13
 | ~~0011~~ | ~~2026-06-10~~ | ~~Naming convention: ai-worker-skills get prefix 'ai-worker-', imports keep original name~~ 已被 [ARD-B](#ard-b) 取代 |
 | ~~0012~~ | ~~2026-06-10~~ | ~~Use Claude Code local marketplace via extraKnownMarketplaces~~ 已被 [ARD-D](#ard-d) 取代 |
 | ~~0013~~ | ~~2026-06-10~~ | ~~skill-import skill behavior: fetch, extract, write metadata, register in marketplace~~ 已被 [ARD-D](#ard-d) 取代 |
-| ~~0014~~ | ~~2026-06-10~~ | ~~META.yaml schema with source, upstream_commit, license, imported_at, imported_by, note~~ 已被 [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) 取代 |
-| ~~0015~~ | ~~2026-06-10~~ | ~~CI workflow to validate import metadata completeness~~ 已被 [skill 的 ARD-K](../features/skill/decision-history/skill-decision-history.md#ard-k) 取代 |
+| ~~0014~~ | ~~2026-06-10~~ | ~~META.yaml schema with source, upstream_commit, license, imported_at, imported_by, note~~ 已被 [skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j) 取代 |
+| ~~0015~~ | ~~2026-06-10~~ | ~~CI workflow to validate import metadata completeness~~ 已被 [skill-builder 的 ARD-K](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k) 取代 |
 | 0016 | 2026-06-10 | Test flat vs nested SKILL.md structure |
 | ~~0017~~ | ~~2026-06-10~~ | ~~OpenCode installation: git plugin + project-level symlink~~ 已被 [ARD-D](#ard-d) 取代 |
 | 0018 | 2026-06-10 | Personal skills symlinked directly, gitignored, not in marketplace |
@@ -172,6 +173,20 @@ last_verified: 2026-12-13
 
 ## Evidence Appendix
 
+<a id="ard-k"></a>
+
+### ARD-K
+
+**决策。** 创建、修改、导入、列出 skill 的那个 skill，名字由 `skill` 改成 `skill-builder`。它仍是一个 skill，四种用法不变：`/skill-builder create`、`edit`、`import`、`list`。
+源文件夹改成 `skills/skill-builder/`，规格改成 `docs/features/skill-factory/features/skill-builder/`，三篇文档的文件名跟着改（一次 restructure）。改名以前的决策记录里写的 `/skill` 不改。
+
+**原因。** 用户 2026-12-25 的原话：「skill 前缀改一下， 不要和 claude 里面skill 关键词 重名， 然后一个path 两个重复的skill 单词。 改成skillBuilder-create skillBuild-import 等等。」（会话 3614a260）。
+名字写成 `skill-builder` 而不是 `skillBuilder`，因为 `CONVENTIONS.md` 规定 skill 的名字只用小写字母和连字符。
+
+**代价。** 已经装好的副本里还是旧名字，要等改动合并进 master、更新安装以后才变。
+
+**否决的方案。** 拆成 `skill-builder-create`、`skill-builder-edit`、`skill-builder-import`、`skill-builder-list` 四个 skill：agent 问了用户，用户选了「一个 skill，四种用法」。
+
 <a id="ard-j"></a>
 
 ### ARD-J
@@ -180,7 +195,7 @@ last_verified: 2026-12-13
 流程图画在规格的 design 那一个文件里，放在 Flow 一节，用中文。`SKILL.md` 里写一行说明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`。导入别人的 skill 时不写规格。
 
 **原因。** 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写规格、共用规格的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。
-导入不写规格，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。
+导入不写规格，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。
 
 **否决的方案。** 在每个 skill 目录下放一份 `FLOW.md`：当天先这样做了，用户改了方向。把图放进 `SKILL.md`：agent 每次用这个 skill 都要把整个 `SKILL.md` 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。
 把图单独放一个分篇 `<spec>-design-flow.md`：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 ARD-DH），于是并回 design。
@@ -215,7 +230,7 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 **决策。** skill 分三个目录：`skills/` 放自己写的，`import-skills/` 放导入的别人的，`personal-skills/` 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。
 
 **原因。** 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，提交 `93d4a4a` 没有照做（见 ARD-B）。
-搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill 的 ARD-N](../features/skill/decision-history/skill-decision-history.md#ard-n)。
+搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill-builder 的 ARD-N](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)。
 
 **否决的方案。** 保持现状，只靠 frontmatter 和 README 的标记区分。
 
@@ -248,7 +263,7 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 | ~~三个目录 `walter-worker-skills/`、`import-skills/`、`personal-skills/`~~ | design、test-plan、impl-plan | 2026-08-02 合成两个目录 | [ARD-B](#ard-b)；DSGN-H |
 | ~~名字带 `walter-worker-` 前缀；目录名带 `-skill`、`-pipeline` 类型后缀~~ | PRD 的 F6、design、test-plan | 前缀已去掉；现在 26 个 skill 里只有两个名字带这种后缀 | PRD-F |
 | ~~frontmatter 有一个 `trigger` 字符串字段~~ | design 2.1 | 触发词现在写在 `metadata` 的 `triggers` 列表里 | DSGN-I |
-| ~~每个导入的 skill 带一份 `META.yaml`，由 CI 检查是否完整~~ | design 2.2、test-plan | 仓库历史里从来没有出现过这个文件，也没有过这项 CI | [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j)、DSGN-X |
+| ~~每个导入的 skill 带一份 `META.yaml`，由 CI 检查是否完整~~ | design 2.2、test-plan | 仓库历史里从来没有出现过这个文件，也没有过这项 CI | [skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j)、DSGN-X |
 | ~~`skill-create`、`skill-edit`、`skill-import` 是三个 skill~~ | 四份都有 | 合成一个 `skill` | [ARD-A](#ard-a) |
 | ~~`devil-advocate`、`work-review`、`contrarian-review`、`bug-hunt`、`self-heal`、`self-analyze` 是单独的 skill~~ | 四份都有 | 分别并入 `spec-review`、`bug` 和 `research` | [ARD-A](#ard-a)、[ARD-E](#ard-e) |
 | ~~评审输出写到 `docs/devil-advocate/` 和 `docs/work-review/`~~ | design、test-plan | 现在写到 feature 的 `raw/review/` | `skills/spec-review/SKILL.md` |
@@ -256,10 +271,10 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 | ~~80% 的用户纠正自动写进 `CLAUDE.md`~~ | PRD 的目标表 | 现在只会自动记下疑似的纠正，规则由用户决定何时生成；2026-11-24 定下 agent 不替用户注册 hook | [bug 的 ARD-M](../features/bug/decision-history/bug-decision-history.md)；PRD-I |
 | ~~每个 pull request 在沙盒 agent 里试跑一次 skill~~ | PRD 的 F15 | 从来没有做过，也没有沙盒 | PRD-J；真实使用的场景见 test-plan 的 TST-J 到 TST-O |
 | ~~支持 500 个 skill，重新生成目录不到 1 秒~~ | PRD 的 N3 | 数字没有出处；skill 目录是手写的，没有生成这一步 | PRD-N |
-| ~~每个 skill 带 `VERSION.md`，旧格式继续可用~~ | PRD 的 N5 | 用户定下只留一个版本 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
-| ~~每个 skill 带 `CHANGELOG.md`~~ | PRD 的 N6 | 改动历史放在 git 里 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
+| ~~每个 skill 带 `VERSION.md`，旧格式继续可用~~ | PRD 的 N5 | 用户定下只留一个版本 | [skill-builder 的 ARD-G](../features/skill-builder/decision-history/skill-builder-decision-history.md) |
+| ~~每个 skill 带 `CHANGELOG.md`~~ | PRD 的 N6 | 改动历史放在 git 里 | [skill-builder 的 ARD-G](../features/skill-builder/decision-history/skill-builder-decision-history.md) |
 | ~~所有 skill 只用英文~~ | PRD 的 Out of Scope | 现在多个 skill 的触发词是中英文都有 | 无，不再规定 |
-| ~~创建时用“模拟访谈”代替真人回答~~ | design 的设计模式和取舍表 | 那是造第一批 skill 时的做法，现在的流程直接问用户 | `skills/skill/SKILL.md` |
+| ~~创建时用“模拟访谈”代替真人回答~~ | design 的设计模式和取舍表 | 那是造第一批 skill 时的做法，现在的流程直接问用户 | `skills/skill-builder/SKILL.md` |
 | ~~2026-06 到 2026-07 的七个阶段，和 2026-08-02 合并的五个阶段~~ | impl-plan | 都已完成，提交记录在早期决策和 ARD-A 里 | impl-plan 的 `## 已完成的阶段` |
 
 **没有划掉、也没有定的。** “质量门不过就挡住提交”和“正文不超过 150 行”（第 0093、0096、0105、0107、0108、0126 条）现在没有程序执行，但也没有人决定取消，见 design 的 QUES-D。
@@ -317,7 +332,7 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 
 前缀在 2026-07-02 的提交 `bc4d6cc` 里先从四个 skill 的名字里去掉，2026-08-02 合并以后全部去掉。
 
-**仍然成立的旧规则。** 导入的 skill 保留原名（第 0011 条的后半句），并保留原作者和出处（第 0023 条的前半句）。现在靠 frontmatter 里的 `source_author` 和 `source_url` 区分导入的 skill（[skill 的 ARD-B、ARD-J](../features/skill/decision-history/skill-decision-history.md)）。
+**仍然成立的旧规则。** 导入的 skill 保留原名（第 0011 条的后半句），并保留原作者和出处（第 0023 条的前半句）。现在靠 frontmatter 里的 `source_author` 和 `source_url` 区分导入的 skill（[skill-builder 的 ARD-B、ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md)）。
 
 **否决的方案。** 三个平级目录加名字前缀（第 0022、0081、0082 条）。
 
@@ -344,7 +359,7 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 | `dashboard` | analytics-create-db、-daemon、-dashboard、-import、-once | 搬到 walter-worker（ARD-C） |
 | `project` | project-add、-edit、-remove、-list、-show、-sync | 搬到 walter-worker（ARD-C） |
 | `knowledge` | session-memory、knowledge-skill | 搬到 walter-worker（ARD-C） |
-| `skill` | skill-create、-edit、-import、-list | 仍在，见 [skill](../features/skill/design/skill-design.md) |
+| `skill` | skill-create、-edit、-import、-list | 仍在，2026-12-25 改名为 skill-builder（ARD-K），见 [skill-builder](../features/skill-builder/design/skill-builder-design.md) |
 | `doc-review` | devil-advocate、contrarian-review、work-review | 改名 `spec-review`（ARD-E） |
 | `doc-organize` | doc-merge、doc-organize | 改名 `spec-organize`（ARD-E） |
 | `bug` | bug-hunt、bug-report、self-analyze、self-heal | 仍在；找根因的部分 2026-12-12 并入 `research`（[find-unknowns 的 ARD-P](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)） |
@@ -1605,3 +1620,4 @@ Date: 2026-09-25
 | 2026-12-25 | 新增 ARD-I：Claude Code 里按包加前缀；ARD-G、ARD-D 加“后来的修改” |
 | 2026-12-25 | ARD-I 补一句：OpenCode 里不按包分目录 |
 | 2026-12-25 | 新增 ARD-J：每个 skill 有规格，流程图在 design 里，改 skill 先改规格 |
+| 2026-12-25 | 新增 ARD-K：`skill` 改名为 `skill-builder`；ARD-J 记下用户对导入不写规格的确认 |

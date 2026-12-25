@@ -15,7 +15,7 @@ last_verified: 2026-12-12
 ## Global Constraints
 
 - **先改 spec，再改 skill：** 做任务时发现 spec 有错，先问人，改好 spec，再改 skill 和测试。
-- **skill 的写法：** `SKILL.md` 用 `skill create` 或 `skill edit`（见 `skills/skill/SKILL.md`）来写。本篇只规定顺序。
+- **skill 的写法：** `SKILL.md` 用 `skill-builder create` 或 `skill-builder edit`（见 `skills/skill-builder/SKILL.md`）来写。本篇只规定顺序。
 - **测试：** 测什么见 [test-plan](../test-plan/spec-driven-development-test-plan.md)，测试文件放在 `skills/spec-organize/tests/`。
 - **不做 wayfinder-import sub-feature**（[ARD-T](../decision-history/spec-driven-development-decision-history.md#ard-t)）。
 - **评测：** 用 `claude-haiku-5-5`（[ARD-DG](../decision-history/spec-driven-development-decision-history.md#ard-dg)）生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。打分用 iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
