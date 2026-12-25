@@ -174,6 +174,7 @@ last_verified: 2026-12-13
 ### ARD-I
 
 **决策。** 每个 skill 属于一个包。Claude Code 把包名加在名字前面，例如 `the-super-lab:spec-write`。源文件、OpenCode 和 Cursor 里仍然用裸名。三个包和规则见 [design 分篇](../design/skill-factory-design-namespace.md)。
+OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 
 **原因。** 用户想一眼分清哪些 skill 是自己写的、哪些是 Claude 自带的，并把它当作以后兼容和扩展的问题来定（用户 2026-12-25，会话 8613cccd）。
 只有 Claude Code 有前缀，它来自 plugin 的名字，所以前缀不写进源文件。
@@ -1586,3 +1587,4 @@ Date: 2026-09-25
 | 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
 | 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |
 | 2026-12-25 | 新增 ARD-I：Claude Code 里按包加前缀；ARD-G、ARD-D 加“后来的修改” |
+| 2026-12-25 | ARD-I 补一句：OpenCode 里不按包分目录 |

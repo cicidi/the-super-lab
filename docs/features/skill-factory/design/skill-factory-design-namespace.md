@@ -74,7 +74,7 @@ plugin 的根不能随便选。根是仓库根的 plugin 一定会带上 `skills
 | 工具 | 包怎么体现 | skill 叫什么 |
 |---|---|---|
 | Claude Code | 每个包是一个 plugin，plugin 的名字就是包名 | `the-super-lab:spec-write`、`the-super-lab-personal:pic-to-txt`、`mattpocock-skills:wayfinder` |
-| OpenCode | 还没有定，见入口文件的 QUES-H | 裸名 |
+| OpenCode | 不体现，所有 skill 都在 `~/.config/opencode/skills/<裸名>/`（入口文件的 QUES-H 已定） | 裸名 |
 | Cursor | 不体现，所有 skill 都在 `~/.cursor/skills/<裸名>/` | 裸名 |
 
 在 Claude Code 里裸名仍然能用。用户输入 `/spec-write`，或者模型用裸名调用，都会找到带前缀的那个 skill，只要没有别的命令用同一个名字（研究记录的试验二和试验五）。
@@ -130,6 +130,7 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 三个目录共用 `the-super-lab:` 一个前缀 | 从名字上分不出哪些是别人写的；个人 skill 也没法单独安装 |
 | 导入的叫 `the-super-lab-import:` 或 `the-super-lab-mattpocock:` | 用户 2026-12-25 两次都选了原仓库的名字，来源更直观。后一个名字是为了避开和原作者的 plugin 同名提出的 |
 | 导入的包以仓库根为根，这样它的 skill 还能用路径读到 `skills/` 里的文件 | 自己写的 13 个 skill 会同时出现在 `mattpocock-skills:` 下面（研究记录的试验四） |
+| OpenCode 里按包分目录 | 在 OpenCode 里看不出区别，只改变磁盘上的摆放，还要改安装脚本。用户 2026-12-25 决定不分 |
 | 在本仓库再放一份 marketplace | walter-worker 已经定了只用一个 marketplace（它的 install-and-uninstall ARD-H）。再放一份，两份清单要一直保持一致 |
 
 ## Change Log
@@ -137,3 +138,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | Date | Change |
 |------|--------|
 | 2026-12-25 | 初版：三个包和它们的前缀，每个工具怎么体现，互相引用用裸名、不用路径跨包，加一个包要改哪里（ARD-I） |
+| 2026-12-25 | DSGN-BF：OpenCode 里不按包分目录，QUES-H 已定 |

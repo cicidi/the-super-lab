@@ -205,7 +205,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
 | QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
-| QUES-H | OpenCode 里要不要按包分目录？ | walter-worker 的新脚本不分，旧脚本分成两个目录。分不分在 OpenCode 里看不出来，只影响磁盘上怎么摆 | cicidi | no |
+| QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -226,3 +226,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
 | 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
 | 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
+| 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
