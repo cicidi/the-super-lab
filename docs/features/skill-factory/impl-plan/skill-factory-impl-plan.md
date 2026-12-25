@@ -96,6 +96,23 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-J 和 TST-K 在真实会话里走通。
 
+## IMPL-G — 按包分开安装，名字带前缀
+
+**状态：** 进行中：walter-worker 的 pull request 134 和本仓库的 pull request 30 还没有合并
+**依赖：** 无
+**挡住：** 无
+
+本篇之内没有依赖。它要等 walter-worker 的 install-and-uninstall 把安装做成 plugin（那边的 Plugin packaging 任务）以后才能完成。
+
+落实 PRD-V，规则见 [design 分篇](../design/skill-factory-design-namespace.md)的 DSGN-BE 到 DSGN-BG。要改三处：
+
+- walter-worker 的 marketplace 把导入的 skill 拆成 `mattpocock-skills` 包，并让它随 `the-super-lab` 一起安装。
+- 本仓库的 pull request 30：导入的 skill 里跨包的路径改成写裸名和文件名；`check_skills.py` 把 `import-skills/` 当作这个包的根来查。
+- 本仓库的 `CONVENTIONS.md` 和 README 写明三个包和它们的前缀。
+- 装上以后：旧的 `~/.claude/skills/` 副本由 walter-worker 的 `setup/uninstall.sh` 清掉；再把 design 的 DSGN-AA、DSGN-AB 和 test-plan 的 TST-I、TST-R 改到新的安装方式。
+
+**Verify:** test-plan 的 TST-S 通过。
+
 ## 还不能开工的需求
 
 下面三条要先由用户决定，定下来以后再写成任务。
@@ -145,3 +162,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-13 | 重写：已完成的阶段收成一张表，列出没做完的 IMPL-A 到 IMPL-F，保留合并审查的七条（ARD-F） |
 | 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
 | 2026-12-14 | IMPL-A 完成（ARD-H） |
+| 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |

@@ -73,7 +73,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 |---|---|---|---|
 | personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：9 个 skill 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
 | 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
-| 安装后名字带前缀 | 前缀已去掉 | 不符 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
+| 安装后名字带前缀 | 2026-12-25 定了规则：Claude Code 里按包加前缀（[分篇](skill-factory-design-namespace.md)），还没有装上 | 部分 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
 | 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill 的 PRD-C](../features/skill/prd/skill-prd.md) |
 | 导入时保留作者和出处 | 现有的 4 个导入的 skill（domain-modeling、implement、prototype、wayfinder）都有 `source_author` 和 `source_url`；`/skill import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
 | 查重至少搜 10 个 repo（DSGN-E） | `/skill create` 保留了搜索，但没有写下限 | 部分符合 | [skill 的 PRD-B](../features/skill/prd/skill-prd.md) |
@@ -159,3 +159,4 @@ OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 和
 | 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；规格列表并到目录分篇（ARD-F） |
 | 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
 | 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |
+| 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |

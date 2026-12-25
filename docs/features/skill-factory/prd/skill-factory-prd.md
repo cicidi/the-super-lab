@@ -60,7 +60,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | P0 | PRD-A、PRD-B、PRD-E、PRD-G、PRD-J、PRD-L、PRD-O |
 | P1 | PRD-C、PRD-F、PRD-I、PRD-K、PRD-N、PRD-P |
 | P2 | PRD-D |
-| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U |
+| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U、PRD-V |
 
 ### skill 的一生
 
@@ -113,6 +113,8 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 
 **PRD-U 收进常用的本地 skill。** 一个只在本机的 skill 被调用超过 10 次，就收进 `personal-skills/`（用户 2026-07-24，会话 71979623）。
 
+**PRD-V 名字带出处。** 在支持的工具里，skill 的名字前面带着它所属的包名，看得出是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。
+
 ## Out of Scope
 
 - **规定要有哪些 skill。** 本篇讲平台，不讲某个 skill 的内容。
@@ -150,7 +152,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | F10 自愈 | PRD-I | N5 向后兼容 | 划掉 |
 | F11 格式校验 | PRD-J | N6 每个 skill 的 CHANGELOG | 划掉 |
 
-PRD-Q、PRD-R、PRD-S、PRD-U 是用户后来提出的，旧版没有。
+PRD-Q、PRD-R、PRD-S、PRD-U、PRD-V 是用户后来提出的，旧版没有。
 
 ## Change Log
 
@@ -162,3 +164,4 @@ PRD-Q、PRD-R、PRD-S、PRD-U 是用户后来提出的，旧版没有。
 | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
 | 2026-12-13 | 按现在的实现重写：改用 PRD-A 到 PRD-U，加 4 条用户后来提出的需求，划掉不再成立的几条（ARD-F） |
 | 2026-12-14 | PRD-C：导入的放在 `import-skills/`，没有许可证的不导入（ARD-G） |
+| 2026-12-25 | 新增 PRD-V：名字带出处（ARD-I） |

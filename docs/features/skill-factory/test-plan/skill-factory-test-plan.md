@@ -30,6 +30,7 @@ last_verified: 2026-12-13
 | TST-H | 安装、修剪旧副本 | 在 walter-worker 里跑 `bats tests/setup/test_install.bats` | 全部通过 | 通过 2026-12-14，51 个 |
 | TST-I | 装好的副本和源文件内容一致 | 在本仓库主工作目录里跑下面的脚本四 | 没有输出 | 通过 2026-12-13（提交 `dc039eb` 上重装以后） |
 | TST-R | 安装结果的基本检查：文件存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-13，11 个 |
+| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后对三个包各跑一次 `claude plugin details <包名>@walter-worker` | 每个包只列出 design 分篇 DSGN-BE 里它自己的 skill；`~/.claude/skills/` 里没有同名的旧副本 | 未跑 |
 
 脚本一：
 
@@ -93,7 +94,7 @@ done
 ## Test Execution Order
 
 1. 先跑 TST-A 到 TST-G，它们在本仓库里，几秒钟就能跑完。
-2. 动过安装脚本，或者移除、改名过 skill 时，重装前跑 TST-H，重装后跑 TST-I 和 TST-R。
+2. 动过安装脚本，或者移除、改名过 skill 时，重装前跑 TST-H，重装后跑 TST-I、TST-R 和 TST-S。
 3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
@@ -129,6 +130,7 @@ done
 | PRD-S | TST-Q |
 | PRD-T | TST-J、TST-K、TST-L |
 | PRD-U | 没有实现，还没有用例（design 的 QUES-E） |
+| PRD-V | TST-S |
 
 ## 旧编号
 
@@ -145,3 +147,4 @@ done
 | 2026-12-12 | research 合并后，改掉讲旧分支的几行（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 重写：用例改成现在能跑的 TST-A 到 TST-R，并写上实际结果（ARD-F） |
 | 2026-12-14 | 脚本覆盖 `import-skills/`，TST-L 查位置和许可证（ARD-G）；重跑 TST-A 到 TST-H，结果按标准的写法记 |
+| 2026-12-25 | 新增 TST-S：Claude Code 里 skill 带包名前缀（ARD-I） |

@@ -20,6 +20,7 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-I | 2026-12-25 | Claude Code 里 skill 带包名作前缀：自己写的 `the-super-lab`，个人用的 `the-super-lab-personal`，导入的用原仓库名；源文件和另两个工具用裸名 |
 | ARD-H | 2026-12-14 | `CONVENTIONS.md` 放回 git；`personal-skills/` 继续公开；仓库里不放个人数据 |
 | ARD-G | 2026-12-14 | skill 分三个目录：`skills/`、`import-skills/`、`personal-skills/`，名字不加前缀；安装时装到一起 |
 | ARD-F | 2026-12-13 | 总文档按现在的实现重写；正文只写现状，旧说法在本篇划掉；旧编号 0001 到 0130 保留 |
@@ -170,6 +171,18 @@ last_verified: 2026-12-13
 
 ## Evidence Appendix
 
+### ARD-I
+
+**决策。** 每个 skill 属于一个包。Claude Code 把包名加在名字前面，例如 `the-super-lab:spec-write`。源文件、OpenCode 和 Cursor 里仍然用裸名。三个包和规则见 [design 分篇](../design/skill-factory-design-namespace.md)。
+
+**原因。** 用户想一眼分清哪些 skill 是自己写的、哪些是 Claude 自带的，并把它当作以后兼容和扩展的问题来定（用户 2026-12-25，会话 8613cccd）。
+只有 Claude Code 有前缀，它来自 plugin 的名字，所以前缀不写进源文件。
+
+**代价。** 导入的 skill 要拆成单独的包，walter-worker 的清单要跟着改。导入的 skill 有的被改过，前缀只说明它从哪里来。
+原仓库自己发布了一个同名的 plugin `mattpocock-skills`。用户知道后仍然选这个名字（2026-12-25）。导入的 skill 也不能再用路径读 `skills/` 里的文件。
+
+**否决的方案。** 在 `name` 里写冒号；给名字加连字符前缀；三个目录共用一个前缀；导入的叫 `the-super-lab-import` 或 `the-super-lab-mattpocock`。理由见 design 分篇的“没有选的做法”一节。
+
 ### ARD-H
 
 **决策。** 三件事一起定：`CONVENTIONS.md`（写 skill 的规矩）放回 git；`personal-skills/` 的 9 个 skill 继续公开；公开的仓库里不放任何个人数据，包括 skill 和规格文档。
@@ -188,6 +201,8 @@ last_verified: 2026-12-13
 搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill 的 ARD-N](../features/skill/decision-history/skill-decision-history.md#ard-n)。
 
 **否决的方案。** 保持现状，只靠 frontmatter 和 README 的标记区分。
+
+**后来的修改。** [ARD-I](#ard-i) 改了“安装时三处的 skill 都装进各个工具自己的 skill 目录”一句：在 Claude Code 里按包分开安装，名字带包名前缀。
 
 ### ARD-F
 
@@ -248,6 +263,8 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 - 用 git 插件加项目级符号链接装进 OpenCode（第 0017 条）。现在用的是用户级目录里的符号链接。
 
 本条由 agent 于 2026-12-13 根据会话和提交补记。
+
+**后来的修改。** [ARD-I](#ard-i) 改了“取代插件市场”一句：Claude Code 这一路要改用 plugin 安装，由 walter-worker 的 install-and-uninstall 来做，2026-12-25 还没有合并。
 
 ### ARD-E
 
@@ -1568,3 +1585,4 @@ Date: 2026-09-25
 | 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
 | 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
 | 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |
+| 2026-12-25 | 新增 ARD-I：Claude Code 里按包加前缀；ARD-G、ARD-D 加“后来的修改” |
