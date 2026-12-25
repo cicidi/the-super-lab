@@ -71,7 +71,7 @@ Source Repo (~/project/the-super-lab/) → git push → Deployed Copy → IDE Co
 git clone https://github.com/cicidi/the-super-lab.git ~/project/the-super-lab
 ```
 
-In Claude Code, the skills come as plugins from walter-worker's marketplace: `the-super-lab` (`skills/` and `import-skills/`) is installed with walter-worker, and `the-super-lab-personal` (`personal-skills/`) only when you install it (`claude plugin install the-super-lab-personal@walter-worker`). Plugin skills carry the prefix, for example `/the-super-lab:spec-write`.
+In Claude Code, the skills come as plugins from walter-worker's marketplace: `the-super-lab` (`skills/`) and `mattpocock-skills` (`import-skills/`, the skills imported from mattpocock/skills) are installed with walter-worker, and `the-super-lab-personal` (`personal-skills/`) only when you install it (`claude plugin install the-super-lab-personal@walter-worker`). Plugin skills carry the prefix of their package, for example `/the-super-lab:spec-write` and `/mattpocock-skills:wayfinder`; the bare name still works.
 
 To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`. The install script must be from 2026-12-14 or later: an older one does not know `import-skills/` and removes the installed copies of those skills.
 

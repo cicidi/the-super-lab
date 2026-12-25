@@ -10,7 +10,7 @@ these need no frontmatter), for:
   link         every relative markdown link resolves to a file
   repo-path    every `skills/...`, `import-skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
   plugin-path  every `${CLAUDE_PLUGIN_ROOT}/...` path exists in the plugin the file ships in: the repo root for
-               skills/ and import-skills/, personal-skills/ for personal skills
+               skills/, and their own folder for import-skills/ and personal-skills/ (skill-factory ARD-I)
   escape       no relative link leaves the skill's folder: Claude Code copies a plugin into its cache, so a
                path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
                DSGN-A of walter-worker)
@@ -119,7 +119,8 @@ def check_body(path, text, known, retired_re):
     folder = (ROOT / path).parent.resolve()
     skill_dir = folder
     in_skill = folder.parent.name in SKILL_ROOTS and folder.parent.parent == ROOT.resolve()
-    plugin_root = ROOT / "personal-skills" if folder.parent.name == "personal-skills" else ROOT
+    # A plugin rooted at the repo root always carries skills/, so the other two are rooted at their own folder.
+    plugin_root = ROOT if folder.parent.name == "skills" else ROOT / folder.parent.name
     for no, line in enumerate(text.splitlines(), 1):
         for found in HOME_PATH.findall(line):
             out.append(f"{path}:{no} home-path: {found} is a path on one machine")

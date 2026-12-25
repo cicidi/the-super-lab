@@ -163,8 +163,8 @@ In the-super-lab's spec-driven development (SDD), wayfinder owns the progress
 rules of the pipeline design (PIPE-A-D, PIPE-A-E, PIPE-A-F, PIPE-H, PIPE-E-A).
 An SDD repo is one with `docs/features/spec-driven-development/`. Where
 progress and handoff live is set by ARD-CT; the full rules are in the pipeline
-design part `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`.
-`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; where it is left as written (a copied install), it means the the-super-lab checkout.
+design part `pipeline-design-tracker.md`, in `docs/features/spec-driven-development/features/pipeline/design/`
+of the the-super-lab repository. This skill ships in a plugin of its own, so the file is named by where it is in that repository, not by a path from this skill.
 
 **Feature, branch, session.** A feature has many branches and worktrees over
 time; a branch has many sessions. Progress and handoff belong to the
@@ -317,7 +317,7 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 ## Spec site
 
 Every committed document created or moved during a Wayfinder session follows
-`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md` (paths, kebab-case names, INDEX.md).
+`SPEC-STANDARD.md` of the `spec-organize` skill (paths, kebab-case names, INDEX.md); load that skill to find its folder.
 The one site is rebuilt with `python3 tools/build_sdd_site.py` before commit and
 deployed after merge to `http://localhost:8099/specs/` with `/spec-publish`, not to
 GitHub Pages (ARD-CF, ARD-DA).

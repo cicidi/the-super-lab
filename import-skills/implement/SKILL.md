@@ -116,12 +116,12 @@ results"). Marks are the one edit of the spec made without /spec-write.
 
 ## Skill Dependencies
 
-Classify the change before touching the spec. `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/CONTENT-PRIORITY.md`
-and `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/AUTHORITY-BY-CONCERN.md` define the difference between a
+Classify the change before touching the spec. `CONTENT-PRIORITY.md` and `AUTHORITY-BY-CONCERN.md`
+of the `spec-organize` skill define the difference between a
 behavior change and an implementation-only change. Refactoring, renaming, internal
 optimization, and framework migration do not require a spec edit; a change to
 externally observable behavior does — make that spec edit with /spec-write.
-`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; where it is left as written (a copied install), it means the the-super-lab checkout.
+The-super-lab's own skills are a different plugin from this one, so their files are named by skill and file, not by path: load that skill to find its folder.
 
 When code and spec disagree, do not silently rewrite either one. Report the
 conflict, show the evidence on both sides, and ask.

@@ -120,12 +120,22 @@ def _plugin_repo(tmp_path, monkeypatch, root, method_text):
 
 
 def test_plugin_root_paths_must_exist_in_the_plugin(tmp_path, capsys, monkeypatch):
-    """skills/ and import-skills/ ship with the repo root as the plugin root (install-and-uninstall DSGN-A)."""
+    """skills/ ships with the repo root as the plugin root (install-and-uninstall DSGN-A)."""
     d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/STANDARD.md`.\n")
     assert check_skills.main([str(d)]) == 0
     (d / "METHOD.md").write_text("# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/GONE.md`.\n", encoding="utf-8")
     assert check_skills.main([str(d)]) == 1
     assert "METHOD.md:3 plugin-path: skills/other/GONE.md does not exist" in capsys.readouterr().out
+
+
+def test_import_skills_cannot_reach_the_repo_root(tmp_path, capsys, monkeypatch):
+    """import-skills/ is a plugin of its own, rooted at that folder (skill-factory ARD-I)."""
+    d = _plugin_repo(tmp_path, monkeypatch, "import-skills", "# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/demo/SKILL.md`.\n")
+    check_skills.main([str(d)])  # the demo skill has no source metadata, so only the path finding is looked at
+    assert "plugin-path" not in capsys.readouterr().out
+    (d / "METHOD.md").write_text("# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/STANDARD.md`.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "plugin-path: skills/other/STANDARD.md does not exist under import-skills/" in capsys.readouterr().out
 
 
 def test_personal_skills_have_personal_skills_as_their_plugin_root(tmp_path, capsys, monkeypatch):
