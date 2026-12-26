@@ -119,13 +119,16 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 第三，猜测只用来决定下一步查什么，或给人一个提示；猜测要标明是假设，不能写成结论。
 这三条只管查事实。Branch A 和 Branch B 里关于用户自己决定的访谈提问，按访谈方法的规则（DSGN-R）。
 
-**DSGN-O 入口（PRD-V、PRD-W）。** 入口只判断用户想得到什么。调用方或用户点名了方法时，直接用那个方法，不再判断。用户说“考考我”时走小测验。
+**DSGN-O 入口（PRD-V、PRD-W）。** 入口只判断用户想得到什么。一个请求可以有几个目的：先找出每个目的和它的对象，不再停在第一条符合的（ARD-Y）。
+调用方或用户点名了方法时，它点名的那个目的直接用那个方法，不再判断；请求里别的目的照常判断；wayfinder 的 brief 除外，它只有点名的那一个目的（ARD-Y）。用户说“考考我”时走小测验。
 其余按目的分：理清想法走访谈，选做法走比较方案，找根因走查 bug，回答事实问题走查资料。
+访谈和比较方案这样分：手上已经有两个以上候选做法，或用户要的是一个推荐，走比较方案；还没想清楚自己要什么，走访谈；要设计文档时仍走比较方案（ARD-U、ARD-Y）。
 无人在场是运行条件，不是一类目的：先照常判断目的，再按无人在场的规则做（ARD-W）。
 无人在场时，查资料按 DSGN-K；查 bug：快速调试可以在本地修好再交回结果；深入调查查到根因就交回报告，到了 PRD-AC 的量还没查到，就交回查过的内容和阻塞项；访谈和小测验交回“需要有人在场”；比较方案只交回推荐和取舍。
-目的看不出来时先看现有上下文，再最多问两道选择题：第一题问目的，第二题只在还缺一个关键信息时问（PRD-X）。
+目的或对象看不出来时先自己找，再问，总共最多两题；两样都缺时先问对象，因为知道了对象，目的常常就清楚了（PRD-X、ARD-Y）。
+问完目的仍不清楚，按最可能的理解开始并说明假设；对象仍然缺，就说明缺什么、找过哪里，不替用户挑；这个目的和依赖它的都不做，其余照做（ARD-Y）。
 目的清楚、对象不清楚，又无人在场时，不替用户挑一个，交回「缺少对象」和找过哪些地方。
-选定后用一行说明方法、依据和要查的来源，然后直接开始（PRD-Y）。有多个目的时按顺序做（PRD-Z）。判断的先后顺序见 QUES-N。
+选定后用一行说明方法、依据和要查的来源，然后直接开始（PRD-Y）。有多个目的时按依赖排顺序做（PRD-Z）。原来的先后顺序见 QUES-N，2026-12-26 起不再用（ARD-Y）。
 
 **DSGN-P 方法文件（ARD-O）。** 方法文件放在 `skills/research/` 顶层，文件名大写，共六份。
 `INTERVIEW.md` 是访谈，`COMPARE.md` 是比较方案，`DEBUG.md` 是查 bug，`LOOKUP.md` 是查资料，`QUIZ.md` 是小测验，`SOURCES.md` 讲各个来源怎么用。
@@ -176,174 +179,96 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 
 ### 分流
 
+分流只做一件事：给请求里的每个目的选一个方法。下面是主图；目的或对象看不出来时，转到第二张图「分流：信息不够」。
+这两张图 2026-12-26 重画，原来是五张（ARD-Y）。
+
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：skill 被调用"])
-  s1["Step 1：弄清用户想要什么；看目的，<br/>不看字面；顺着清单往下看，<br/>停在第一条符合的"]
-  named{"1. 调用方或用户点名了一个方法吗？<br/>（单独一个 research 不算<br/>点名任何方法）"}
-  whichNamed{"点名的是哪个方法？<br/>不再判断目的"}
-  several{"这个请求有几个目的吗？"}
-  toSeveral(["转到：分流：有几个目的"])
-  quiz{"2. 用户想被考一考吗？<br/>（quiz me）"}
-  root{"3. 用户想找根因吗？<br/>（失败的测试、报错、stack trace、<br/>线上问题、investigate）"}
-  choose{"4. 用户想在几个方案里选一个吗？<br/>（A or B、which approach、<br/>fix or rewrite、write a design doc）"}
-  fact{"5. 用户想让一个事实问题得到回答吗？<br/>（what is the limit of X、<br/>how does Y work、find out about Z）"}
-  idea{"6. 用户想把一个想法理清楚吗？<br/>（what am I missing、brainstorm、grill me、<br/>interview me、stress-test this plan）"}
-  mQuiz["方法 quiz：QUIZ.md"]
-  mDebug["方法 debug：DEBUG.md"]
-  mCompare["方法 compare：COMPARE.md"]
-  mLookup["方法 lookup：LOOKUP.md"]
-  mInterview["方法 interview：INTERVIEW.md"]
-  toUnclear(["转到：分流：目的不清楚"])
-  toRead(["转到：分流：读方法文件<br/>并开始"])
-  start --> s1
-  s1 --> named
-  named -->|"是"| whichNamed
-  named -->|"否"| several
-  whichNamed -->|"interview，或 wayfinder 的<br/>grilling brief"| mInterview
-  whichNamed -->|"compare"| mCompare
-  whichNamed -->|"debug"| mDebug
-  whichNamed -->|"lookup，或 wayfinder 的<br/>research brief"| mLookup
-  whichNamed -->|"quiz"| mQuiz
-  several -->|"是"| toSeveral
-  several -->|"否"| quiz
-  quiz -->|"是"| mQuiz
-  quiz -->|"否"| root
-  root -->|"是"| mDebug
-  root -->|"否"| choose
-  choose -->|"是"| mCompare
-  choose -->|"否"| fact
-  fact -->|"是"| mLookup
-  fact -->|"否"| idea
-  idea -->|"是"| mInterview
-  idea -->|"否"| toUnclear
-  mQuiz --> toRead
-  mDebug --> toRead
-  mCompare --> toRead
-  mLookup --> toRead
-  mInterview --> toRead
-```
-
-### 分流：目的不清楚
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TD
-  start(["开始：分流：目的不清楚"])
-  unatt{"你是无人值守吗？（作为 subagent 运行、<br/>拿到的是 wayfinder brief，<br/>或会话是非交互的）"}
-  likely["什么都不问：取最可能的理解，<br/>写在交回的结果的<br/>最上面"]
-  ctx["先看你已经有的上下文"]
-  still{"还是不清楚吗？"}
-  q1[/"第一个选择题：<br/>问目的"/]
-  key{"还缺一条<br/>关键信息吗？"}
-  q2[/"第二个选择题<br/>（总共最多两个）"/]
-  still2{"问完还是不清楚吗？"}
-  assume["按最可能的理解开始，并说明<br/>你做了哪个假设"]
-  back(["转到：分流，目的已经确定"])
-  start --> unatt
-  unatt -->|"是"| likely
-  unatt -->|"否"| ctx
-  likely --> back
-  ctx --> still
-  still -->|"是"| q1
-  still -->|"否"| back
-  q1 --> key
-  key -->|"是"| q2
-  key -->|"否"| still2
-  q2 --> still2
-  still2 -->|"是"| assume
-  still2 -->|"否"| back
-  assume --> back
-```
-
-### 分流：有几个目的
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TD
-  start(["开始：分流：有几个目的"])
-  order["按依赖关系排顺序：后面的目的需要的<br/>东西先做（事实或根因排在<br/>依靠它的比较之前）"]
-  take["取下一个目的，为它<br/>读一个方法文件"]
-  rc{"它是后面跟着一次比较的<br/>根因吗？"}
-  stopRc["停在根因：在比较做出之前<br/>什么都不修"]
-  finish["做完这个目的"]
+  s1["Step 1：弄清用户想要什么；看目的，<br/>不看字面；找出请求里的每个目的<br/>和每个目的的对象"]
+  clear{"每个目的和它的对象<br/>都清楚吗？"}
+  toFill(["转到：分流：信息不够"])
+  order["有几个目的时按依赖排顺序：<br/>后面的目的需要的东西先做"]
+  pick{"这个目的要什么？<br/>点名了方法，就用点名的"}
+  mDebug["找根因<br/>方法 debug：DEBUG.md"]
+  mCompare["比较方案<br/>方法 compare：COMPARE.md"]
+  mLookup["查资料<br/>方法 lookup：LOOKUP.md"]
+  mInterview["访谈：找出未知<br/>方法 interview：INTERVIEW.md"]
+  mQuiz["小测验<br/>方法 quiz：QUIZ.md"]
+  s2["Step 2：只读这个方法的文件，别的方法文件不读；<br/>这个方法要去查资料时，再读 SOURCES.md<br/>（它讲去哪里查、怎么查）"]
+  s3["Step 3：用一行说明用哪个方法（和模式）、<br/>为什么、先去哪里找；不等确认就开始"]
+  work["按方法文件做完这个目的：见下面这个方法的图<br/>（后面跟着一次比较的根因：停在根因，<br/>比较做出之前什么都不修）"]
   more{"还有别的目的吗？"}
-  say["用一行说明接下来做什么，<br/>不等回答就继续"]
   done(["结束"])
-  start --> order
-  order --> take
-  take --> rc
-  rc -->|"是"| stopRc
-  rc -->|"否"| finish
-  stopRc --> more
-  finish --> more
-  more -->|"是"| say
+  start --> s1
+  s1 --> clear
+  clear -->|"否"| toFill
+  toFill -.->|"补齐后回来"| order
+  clear -->|"是"| order
+  order --> pick
+  pick -->|"哪里坏了，<br/>为什么坏"| mDebug
+  pick -->|"选哪个做法，要一个推荐；<br/>或要一份设计文档"| mCompare
+  pick -->|"一个事实问题"| mLookup
+  pick -->|"还没想清楚<br/>自己要什么"| mInterview
+  pick -->|"考考我"| mQuiz
+  mDebug --> s2
+  mCompare --> s2
+  mLookup --> s2
+  mInterview --> s2
+  mQuiz --> s2
+  s2 --> s3
+  s3 --> work
+  work --> more
+  more -->|"是：用一行说明接下来<br/>做什么，不等回答"| pick
   more -->|"否"| done
-  say --> take
 ```
 
-### 分流：读方法文件并开始
+「这个目的要什么」按下表判断。点名一个方法，只决定它点名的那个目的用什么方法；请求里别的目的照常判断。单独一个 research 不算点名任何方法。
+
+| 用户想要什么 | 常见的说法 | 点名的说法 | 方法文件 |
+|---|---|---|---|
+| 找根因 | 失败的测试、报错、stack trace、线上问题、why is this failing、investigate | debug | `DEBUG.md` |
+| 在几个做法里选一个，或要一份设计文档 | A or B、which approach、fix or rewrite、write a design doc | compare | `COMPARE.md` |
+| 让一个事实问题得到回答 | what is the limit of X、how does Y work、find out about Z | lookup，或 wayfinder 的 research brief | `LOOKUP.md` |
+| 把想法理清楚，找出自己还不知道什么 | I'm not sure how to、what am I missing、brainstorm、grill me、interview me、stress-test this plan | interview，或 wayfinder 的 grilling brief | `INTERVIEW.md` |
+| 被考一考 | quiz me、考考我 | quiz | `QUIZ.md` |
+
+访谈和比较方案这样分：手上已经有两个以上候选做法，走比较方案。还没有候选时看用户要什么：要一个推荐（“该用哪种做法”）走比较方案，它自己会提出两三个做法；还没想清楚自己要什么（“brainstorm 一下”）走访谈。要求考一考时走小测验，不管考什么。只问一个做法要不要做（“要不要重写”），是在做和不做之间选，走比较方案。要求追问或压力测试一个计划，走访谈。要设计文档时走比较方案（ARD-U）。
+
+wayfinder 的 research brief 只有查资料这一个目的，里面夹带的决定作为阻塞项交回。方法自己要查的事实不算另一个目的。几个目的互不依赖时，按用户说的先后做。两题的上限按整个请求算，一题一题问；方法文件里的提问不算在内。
+
+Step 3 的那一行写在哪里：读完方法文件之后、下一次工具调用之前，用用户的语言写；第一条回复也在靠前的位置用几个词点出方法和模式。无人值守时，整行写在交回的结果的最上面。
+
+### 分流：信息不够
+
+目的或对象看不出来时走这张图。无人值守指：作为 subagent 运行、拿到的是 wayfinder brief，或会话是非交互的。它是运行条件，不是一类目的，只在这里判断一次。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：分流：读方法文件<br/>并开始"])
-  subj{"缺少对象吗？（上下文里没有东西<br/>说明是哪一个）"}
-  toSubj(["转到：分流：缺少对象"])
-  s2["Step 2：只读 Step 1 选出的文件<br/>（每个目的一个）"]
-  facts{"这个方法需要查事实吗？"}
-  src["同时读 SOURCES.md"]
-  unatt{"Step 3：你是无人值守吗？"}
-  line["读完方法文件之后、下一次工具调用之前，<br/>用用户的语言一行告诉用户：<br/>用哪个方法（和模式）、为什么、<br/>先去哪里找"]
-  first["第一条回复也要点出方法和模式，<br/>用几个词写在靠前的位置"]
-  top["整行写在交回的结果的<br/>最上面"]
-  go["然后开始；不等确认"]
-  which{"选的是哪个方法文件？"}
-  toInterview(["转到：Interview（访谈）"])
-  toCompare(["转到：Compare（比较方案）"])
-  toDebug(["转到：Debug（找根因）"])
-  toLookup(["转到：Lookup（查资料）"])
-  toQuiz(["转到：Quiz（小测验）"])
-  start --> subj
-  subj -->|"是"| toSubj
-  subj -->|"否"| s2
-  s2 --> facts
-  facts -->|"是"| src
-  facts -->|"否"| unatt
-  src --> unatt
-  unatt -->|"否"| line
-  unatt -->|"是"| top
-  line --> first
-  first --> go
-  top --> go
-  go --> which
-  which -->|"INTERVIEW.md"| toInterview
-  which -->|"COMPARE.md"| toCompare
-  which -->|"DEBUG.md"| toDebug
-  which -->|"LOOKUP.md"| toLookup
-  which -->|"QUIZ.md"| toQuiz
-```
-
-### 分流：缺少对象
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TD
-  start(["开始：分流：缺少对象"])
-  look["先自己找：对话、<br/>未提交的改动、一次测试运行"]
-  tell{"现在能确定对象了吗？"}
+  start(["开始：分流：信息不够"])
+  look["先自己找：对话、未提交的改动、<br/>一次测试运行、当前 feature"]
+  ok{"现在清楚了吗？"}
   unatt{"你是无人值守吗？"}
-  ask[/"用一个直白的问题问它；它算作<br/>两个问题里的一个"/]
-  never(["结束：什么都不问，也不替用户挑；<br/>交回「缺少对象」和找过哪些地方"])
-  back(["转到：分流：读方法文件<br/>并开始"])
+  ask[/"读方法文件之前先问，总共最多两题：<br/>对象用一个直白的问题，目的用选择题；<br/>两样都缺时先问对象"/]
+  ok2{"问完清楚了吗？"}
+  what{"还缺的是什么？"}
+  likely["取最可能的理解，并说明你做了哪个假设<br/>（无人值守时写在交回的结果的最上面）"]
+  never(["这个目的和依赖它的都不做，不替用户挑，<br/>不读方法文件；说明「缺少对象」和找过哪些<br/>地方；其余目的回到分流继续，没有就结束"])
+  back(["回到：分流，从排顺序继续"])
   start --> look
-  look --> tell
-  tell -->|"是"| back
-  tell -->|"否"| unatt
+  look --> ok
+  ok -->|"是"| back
+  ok -->|"否"| unatt
   unatt -->|"否"| ask
-  unatt -->|"是"| never
-  ask --> back
+  ask --> ok2
+  ok2 -->|"是"| back
+  ok2 -->|"否"| what
+  unatt -->|"是：什么都不问"| what
+  what -->|"目的"| likely
+  likely --> back
+  what -->|"对象"| never
 ```
 
 ### Rules for gathering facts：查事实的规则（所有方法）
@@ -1223,7 +1148,7 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | QUES-K | 仓库里找不到所属 feature 时，Branch C 的结果写到哪里（PRD-T）？ | 已定：写到 `docs/state/research/<name>.md`，交回时说明（ARD-T） | cicidi | no |
 | QUES-L | 用“有没有设计文档”来区分两种调研，这个标准对不对（DSGN-M）？ | 已定：改为看自己这边有没有相关材料（DSGN-M、ARD-R） | cicidi | no |
 | QUES-M | wayfinder 让子 agent 把结果放在一次性的 `research/<name>` 分支，和 PRD-T 是否冲突？ | 已定：调用方指定的优先；wayfinder 的默认改为 feature 的 `raw/research/`，由 wayfinder 的规格记录 | cicidi | no |
-| QUES-N | 入口判断的先后顺序是：点名的方法、小测验、找根因、比较方案、查资料，都不像时按 PRD-X 追问，问完仍不清楚就按最可能的理解开始。这个顺序对不对（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：就用 `SKILL.md` 表里的顺序：点名的方法、小测验、找根因、比较方案、查资料、理清想法。没有改 | cicidi | no |
+| QUES-N | 入口判断的先后顺序是：点名的方法、小测验、找根因、比较方案、查资料，都不像时按 PRD-X 追问，问完仍不清楚就按最可能的理解开始。这个顺序对不对（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：就用 `SKILL.md` 表里的顺序：点名的方法、小测验、找根因、比较方案、查资料、理清想法。没有改。2026-12-26 起不再按顺序停在第一条，改为找出每个目的（ARD-Y） | cicidi | no |
 | QUES-O | 上游 mattpocock/skills 是 MIT 许可。合并改写后，要不要附上游的版权声明原文（DSGN-R）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持较严的做法：带上游的版权行和许可声明全文，因为上游 LICENSE 要求副本里带这两样 | cicidi | no |
 
 ## Reversibility
@@ -1251,3 +1176,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-25 | 消除自相矛盾（tracker #94）：深入调查里本地修放在哪一步（DSGN-Q；位置是 agent 定的，推断）；查资料只定一次探索或定向（DSGN-U）；小测验的“改动”指代码改动（DSGN-L） |
 | 2026-12-25 | Flow 补上 9 个「没有写」的分支：缺少对象、访谈得到确认、设计一节或 spec 没批准、查 bug 的五处（DSGN-H、DSGN-O、DSGN-Q、DSGN-R）。QUES-C、E、G、H、N、O 已定，其中 QUES-C 恢复了实现中的访谈，加一张图；已有答案的 QUES-A、B、D、F 标成已定。都是 agent 的选择，不是用户定的 |
 | 2026-12-26 | 规格目录由 find-unknowns 改名为 research（ARD-X） |
+| 2026-12-26 | 分流的规则改四处，五张分流图重画成两张（ARD-Y）：找出每个目的；点名只管一个目的；信息不够合成一步；访谈和比较方案按有没有候选做法分。改 DSGN-O、QUES-N |

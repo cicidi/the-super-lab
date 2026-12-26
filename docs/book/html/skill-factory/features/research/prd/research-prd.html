@@ -69,10 +69,10 @@
 <p><strong id="PRD-T"><a id="prd-t"></a><a class="id-ref" href="#PRD-T">PRD-T</a> 调研结果放在 feature 里。</strong> 输出放在所属 feature 或子 feature 的 <code>raw/research/</code> 下。 不另设单独的 research 目录（8f2adb13，2026-12-12）。查 bug 的报告例外，存到同一个 feature 的 <code>report/</code>（<a class="id-ref" href="#PRD-AB">PRD-AB</a>）。 调用方指定了位置时听调用方的；找不到所属 feature 时写到 <code>docs/state/research/</code>（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-T">ARD-T</a>）。</p>
 <p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 实现计划交给 spec-write。</strong> 不再用 superpowers:writing-plans，实现计划一律由 spec-write 写。 superpowers 插件已于同日卸载（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> research 是唯一的调研入口。</strong> 用户只说 research，由 skill 自己判断用哪种方法。 理由是 skill 太多，用户自己判断不过来该用哪个（8f2adb13，2026-12-12）。</p>
-<p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 先判断目的。</strong> 目的分四类：理清自己的想法（访谈）、在几个做法里选（比较方案）、找根因（查 bug）、回答一个事实问题（查资料）。 去哪里找由方法自己决定：以前的会话、仓库、公开网络，可以同时用几个（8f2adb13，2026-12-12）。 比较方案默认只给推荐和取舍；用户要设计文档时才接着写文档。“帮我写个设计文档”也归这一类（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-U">ARD-U</a>）。</p>
-<p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 最多追问两题。</strong> 追问前先看现有上下文：当前仓库、当前 feature、用户前面说过的话。 最多问两道选择题；之后还不清楚，就按最可能的理解开始，并写明这个假设（8f2adb13，2026-12-12）。</p>
+<p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 先判断目的。</strong> 目的分四类：理清自己的想法（访谈）、在几个做法里选（比较方案）、找根因（查 bug）、回答一个事实问题（查资料）。 去哪里找由方法自己决定：以前的会话、仓库、公开网络，可以同时用几个（8f2adb13，2026-12-12）。 比较方案默认只给推荐和取舍；用户要设计文档时才接着写文档。“帮我写个设计文档”也归这一类（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-U">ARD-U</a>）。 访谈和比较方案这样分：手上已经有两个以上候选做法，或用户要的是一个推荐，走比较方案；还没想清楚自己要什么，走访谈（agent 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Y">ARD-Y</a>）。</p>
+<p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 最多追问两题。</strong> 追问前先看现有上下文：当前仓库、当前 feature、用户前面说过的话。 最多问两道选择题；之后还不清楚，就按最可能的理解开始，并写明这个假设（8f2adb13，2026-12-12）。 对象不清楚时问的那一题也算在这两题里；目的和对象都不清楚时先问对象；问完对象仍然缺，就说明缺什么，不做这个目的（agent 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Y">ARD-Y</a>）。</p>
 <p><strong id="PRD-Y"><a id="prd-y"></a><a class="id-ref" href="#PRD-Y">PRD-Y</a> 说一行就开始。</strong> 选定后用一行说明选了哪种方法、依据是什么、打算查哪些来源，然后直接开始，不等确认（8f2adb13，2026-12-12）。</p>
-<p><strong id="PRD-Z"><a id="prd-z"></a><a class="id-ref" href="#PRD-Z">PRD-Z</a> 多个目的按顺序做。</strong> 一个请求有多个目的时，做完前一个，用一行说明接下来做什么，然后继续。 只在必须由用户定的关键问题上停（8f2adb13，2026-12-12）。</p>
+<p><strong id="PRD-Z"><a id="prd-z"></a><a class="id-ref" href="#PRD-Z">PRD-Z</a> 多个目的按顺序做。</strong> 一个请求有多个目的时，做完前一个，用一行说明接下来做什么，然后继续。 先找出请求里的每个目的，按依赖排顺序：后面的目的需要的东西先做。点名的方法只管它点名的那个目的（agent 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Y">ARD-Y</a>）。 只在必须由用户定的关键问题上停（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-AA"><a id="prd-aa"></a><a class="id-ref" href="#PRD-AA">PRD-AA</a> 查 bug 是 research 的一个方法。</strong> 它分两种模式：快速调试用于开发中的代码 bug，深入调查用于线上问题（8f2adb13，2026-12-12）。开发中的 bug 查两轮仍没有结果时也转深入调查（agent 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。 线上的问题一律用深入调查，哪怕只有一处报错堆栈（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
 <p><strong id="PRD-AB"><a id="prd-ab"></a><a class="id-ref" href="#PRD-AB">PRD-AB</a> 深入调查只出报告。</strong> 它不直接改线上的东西，修法写进报告由用户决定；也不自动提 GitHub issue，用户要求时才提（8f2adb13，2026-12-12）。 报告保存成文件，章节按 <code>report</code> 文档类型的八节（spec-driven-development 的 ARD-CU）；存在哪里见 <a class="id-ref" href="../design/research-design.html#DSGN-Q">DSGN-Q</a>。</p>
 <p><strong id="PRD-AC"><a id="prd-ac"></a><a class="id-ref" href="#PRD-AC">PRD-AC</a> 查不到就停下来问。</strong> 这一条只用于深入调查。粗略估算，大约 15 到 20 分钟或十美元左右仍然没有任何信息，就停下来问，并附上已经查过的内容。 有进展但没结论时，到这个量也汇报一次；用户说一直跑时不受此限（8f2adb13，2026-12-12）。 agent 看不到花费，所以用开始时间和查询的轮数来估，大约十轮算到量；十轮这个数是 agent 提的，用户没有确认。无人在场时不提问，把查过的内容和阻塞项交回（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
@@ -124,6 +124,10 @@
 <tr>
 <td>2026-12-26</td>
 <td>规格目录改名为 research，开头一句跟着改（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-X">ARD-X</a>）</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#PRD-W">PRD-W</a>、<a class="id-ref" href="#PRD-X">PRD-X</a>、<a class="id-ref" href="#PRD-Z">PRD-Z</a> 各补一句分流的规则（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Y">ARD-Y</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
