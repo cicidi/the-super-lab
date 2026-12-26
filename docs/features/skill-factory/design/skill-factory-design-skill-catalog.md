@@ -49,7 +49,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | multi-model-team | skills/ | 自写（ses_0a0d1e98，2026-07-13） | 架构师模型拆任务，工人模型实现 | [design](../features/multi-model-team/design/multi-model-team-design.md) |
 | prototype | import-skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/find-unknowns/design/find-unknowns-design.md) |
-| skill | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill/design/skill-design.md) |
+| skill-builder | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`）；2026-12-25 由 `skill` 改名（ARD-K） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill-builder/design/skill-builder-design.md) |
 | spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类规格条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
 | spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的规格网站部署到本机 `localhost:8099/specs/`（ARD-DA） | [design](../features/spec-publish/design/spec-publish-design.md) |
 | spec-ticket | skills/ | 自写（2026-11-24）；取代导入的 to-tickets | 按 impl-plan 开工单，管认领、完成和交接 | [design](../features/spec-ticket/design/spec-ticket-design.md) |
@@ -188,7 +188,7 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 编号 | 发生过什么 | 现在 |
 |---|---|---|
 | DSGN-AN | 2026-08-02 的合并（[ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)）删掉了用户要过的功能，例如 auto-tdd 的每步提交、bug 的先收集证据、research 的小测验 | 大部分已恢复（auto-tdd 的 ARD-K，bug 的 ARD-K，find-unknowns 的 ARD-M）。没恢复的：`skill` 创建时的“至少找 10 个仓库再三选一”和“收紧边界、配例子”，修改时的“目标不存在或接近重写就转去创建”（impl-plan 的 IMPL-F）；research 的“实现中再访谈”（find-unknowns 的 QUES-C） |
-| DSGN-AO | 从 mattpocock/skills 导入时只拿了 SKILL.md，漏了它依赖的文件和 skill | 缺的文件已补；导入步骤加了检查依赖（skill 的 ARD-J）。是否跟进上游更新还没有定（domain-modeling 的 QUES-D） |
+| DSGN-AO | 从 mattpocock/skills 导入时只拿了 SKILL.md，漏了它依赖的文件和 skill | 缺的文件已补；导入步骤加了检查依赖（skill-builder 的 ARD-J）。是否跟进上游更新还没有定（domain-modeling 的 QUES-D） |
 | DSGN-AP | 改名以后留下死引用，`c44e983` 一次改名断了 7 个 skill | 已解决：`check_skills.py` 会报错 |
 | DSGN-AQ | skill 写死了别的仓库或旧目录的路径，那边一搬家就跑不起来 | 路径已改。没解决的有两处：create-video-workflow 的 QUES-G；本机 OpenCode 仍没有配置 multi-model-team 要的 architect 和 worker |
 | DSGN-AR | 用户改了要求，SKILL.md 没跟上 | tmux-status-bar、implement、工单由谁建都已改。没改的有两处：wayfinder 的 QUES-A，luma-event-scout 的 QUES-A |
@@ -231,3 +231,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |
 | 2026-12-14 | 导入的 4 个 skill 搬到 `import-skills/`（ARD-G） |
 | 2026-12-25 | spec-publish 一行链到它的 design；加 import-media 一行 |
+| 2026-12-25 | `skill` 一行改名为 skill-builder（ARD-K） |

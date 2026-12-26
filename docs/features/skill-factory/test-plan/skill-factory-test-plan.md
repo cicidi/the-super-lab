@@ -120,7 +120,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | PRD-J | TST-A、TST-B、TST-C |
 | PRD-K | TST-O |
 | PRD-L | TST-C、TST-P |
-| PRD-M | 没有实现，还没有用例（skill 的 QUES-B） |
+| PRD-M | 没有实现，还没有用例（skill-builder 的 QUES-B） |
 | PRD-N | TST-F |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |

@@ -88,7 +88,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 **依赖：** 无
 **挡住：** 无
 
-2026-08-02 的合并丢了三步，PRD-A、PRD-B 和 skill 的 PRD-B 仍然要求它们：
+2026-08-02 的合并丢了三步，PRD-A、PRD-B 和 skill-builder 的 PRD-B 仍然要求它们：
 
 - 创建前至少在 GitHub 上看 10 个仓库，再让用户选：导入、借鉴，还是自己写。
 - 起草以后收紧边界，把含糊的规则改成“什么情况做什么”，并配两三个短例子。旧文在 `git show a7f57de:ai-coworker-skills/skill-create/SKILL.md`。
@@ -122,7 +122,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 落实 PRD-Q 和 ARD-J，规则见 design 的 DSGN-BA。要做四件事：
 
 - 每个 skill 的 design 加 `## Flow` 一节，画出每一步和每个分支。
-- 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill` 的 create、edit 改成先改规格。
+- 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill-builder` 的 create、edit 改成先改规格。
 - `tools/check_skills.py` 检查 `Spec:` 一行和它指的 Flow 一节。
 - 给还没有规格的 spec-publish 和 import-media 写规格。
 
@@ -134,7 +134,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 | 需求 | 等什么 |
 |---|---|
-| PRD-M 导入内容的安全检查 | [skill 的 QUES-B](../features/skill/design/skill-design.md) |
+| PRD-M 导入内容的安全检查 | [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
 | PRD-U 调用超过 10 次就收进来 | design 的 QUES-E |
 | PRD-D 移除 skill 要不要一个命令 | 现在靠人做三步（DSGN-AY）。用户没有提过要命令 |
 

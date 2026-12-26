@@ -42,11 +42,11 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 
 | 选择 | 理由 | 决策 |
 |---|---|---|
-| 一个 skill 一个文件夹，只留一个版本 | 用户嫌多层目录复杂；改动历史已经在 git 里 | [skill 的 ARD-G](../features/skill/decision-history/skill-decision-history.md) |
+| 一个 skill 一个文件夹，只留一个版本 | 用户嫌多层目录复杂；改动历史已经在 git 里 | [skill-builder 的 ARD-G](../features/skill-builder/decision-history/skill-builder-decision-history.md) |
 | 三个目录，名字不加前缀 | 一眼能看出是自己写的、别人的还是个人用的；名字和文件夹一致 | [ARD-G](../decision-history/skill-factory-decision-history.md#ard-g) |
 | Claude Code 里按包加前缀，源文件仍用裸名 | 看得出 skill 是谁的，又不绑在一个工具上 | [ARD-I](../decision-history/skill-factory-decision-history.md#ard-i) |
 | 近似的 skill 合并成一个入口 | 同类 skill 太多时，人和 agent 都难选 | [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a) |
-| 出处写在 frontmatter 里，不另建元数据文件 | 出处跟着 skill 走，安装后也看得到 | [skill 的 ARD-J](../features/skill/decision-history/skill-decision-history.md#ard-j) |
+| 出处写在 frontmatter 里，不另建元数据文件 | 出处跟着 skill 走，安装后也看得到 | [skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j) |
 | 安装交给 walter-worker | 那边已经管着三个工具的目录和安装清单 | [ARD-D](../decision-history/skill-factory-decision-history.md#ard-d) |
 | 文档规则交给 SDD | 一条规则只有一个出处 | [ARD-E](../decision-history/skill-factory-decision-history.md#ard-e) |
 
@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 **DSGN-AY 一个 skill 的一生。**
-创建、修改和导入都通过 `/skill` 完成，具体步骤见 [skill 的设计](../features/skill/design/skill-design.md)。
+创建、修改和导入都通过 `/skill-builder` 完成，具体步骤见 [skill-builder 的设计](../features/skill-builder/design/skill-builder-design.md)。
 写好以后，先在本机跑 `tools/check_skills.py`，再提交、开 pull request。合并进 master 以后更新安装，三个工具才拿到新版本（分篇的 DSGN-AC）。
 
 移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见 DSGN-AB）。
@@ -83,7 +83,7 @@ flowchart LR
 
 | 顺序 | 检查 | 什么时候跑 | 查什么 |
 |---|---|---|---|
-| 1 | `python3 tools/check_skills.py` | `/skill` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径 |
+| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径 |
 | 2 | `tools/git-hooks/pre-commit` | 提交时；每个克隆要先启用一次 | 同上，只查这次改到的 skill |
 | 3 | `.github/workflows/skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 同上，查全部 skill |
 | 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
@@ -118,7 +118,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-J 自动检查 | DSGN-AZ、DSGN-W、DSGN-X | 部分：不查五个字段是否齐全，也不查必备章节 |
 | PRD-K 帮助测试的 skill | DSGN-AF | 做到：`auto-tdd` |
 | PRD-L 合并要批准 | DSGN-AZ | 靠约定 |
-| PRD-M 导入内容的安全 | 没有设计 | 没做，见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
+| PRD-M 导入内容的安全 | 没有设计 | 没做，见 [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
 | PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写；README 和实际目录不一致时 `check_skills.py` 会报 |
 | PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
 | PRD-P 决策有记录 | DSGN-BA | 做到 |
@@ -174,7 +174,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 | 风险 | 缓解 |
 |---|---|
-| 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill 的 QUES-B](../features/skill/design/skill-design.md) |
+| 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
 | 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | plugin 和脚本都只取 GitHub 上的 master，不看本机检出的分支（分篇的 DSGN-AA） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
@@ -208,7 +208,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
 | QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
-| QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill import` 导入别人的 skill 时不写规格。读得对吗？ | 先按这个读法做（ARD-J）。读错了就改 `skills/skill/SKILL.md` 的 import 步骤 | cicidi | no |
+| QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写规格。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写规格，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
 | QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 要。和 skill 里互相矛盾的地方一起修，记在 tracker 的 cicidi/agent-job-tracker#94 | AI 查完人决定 | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
@@ -233,3 +233,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
 | 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
 | 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改规格（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
+| 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |

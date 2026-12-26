@@ -1,5 +1,5 @@
 ---
-feature: skill
+feature: skill-builder
 type: decision-history
 state: draft
 health: active
@@ -7,10 +7,10 @@ owner: cicidi
 last_verified: 2026-11-24
 ---
 
-# skill — 决策记录
+# skill-builder — 决策记录
 
-本篇按时间倒序记录 `skill` 这个 skill 的关键决策。
-需求见 [PRD](../prd/skill-prd.md)，设计见 [design](../design/skill-design.md)。
+本篇按时间倒序记录 `skill-builder` 这个 skill 的关键决策。它原名 `skill`，2026-12-25 改名（skill-factory 的 ARD-K）；改名以前的记录里写的 `/skill` 就是它。
+需求见 [PRD](../prd/skill-builder-prd.md)，设计见 [design](../design/skill-builder-design.md)。
 整个 skill-factory 层面的旧决策（编号 0001 起）在
 [parent decision history](../../../decision-history/skill-factory-decision-history.md)。
 opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
@@ -140,3 +140,4 @@ ARD-F 里保留原作者的部分仍然有效（PRD-F）。
 | 2026-11-24 | 新增 ARD-L：CI 和 pre-commit |
 | 2026-12-13 | 新增 ARD-M：check_skills.py 也查方法文件 |
 | 2026-12-14 | 新增 ARD-N，ARD-B 被取代 |
+| 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；旧记录里的 `/skill` 不改 |

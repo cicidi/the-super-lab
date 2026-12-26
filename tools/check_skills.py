@@ -50,7 +50,7 @@ HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history
 # A line that says where something came from may name an old skill.
 PROVENANCE = re.compile(r"absorbed|restored from|upstream|inspired|renamed|merged|replac|formerly|source_", re.I)
 # Old skill names that are also ordinary words in this repo.
-GENERIC = {"initiative", "grilling"}
+GENERIC = {"initiative", "grilling", "skill"}
 # `/name` examples that are URL routes, not skills.
 NOT_SKILLS = {"settings"}
 
