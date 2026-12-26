@@ -146,7 +146,7 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 - 用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。
 - 只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。
 - 每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。
-- 没有建站脚本的项目，用本仓库的 `python3 tools/build_sdd_site.py --root <项目目录>` 生成网站，默认写到那个项目的 `docs/book/html/`；加 `--out <目录>` 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD 规格的项目才生成汇编页。
+- 没有建站脚本的项目，用本仓库的 `python3 tools/build_sdd_site.py --root <项目目录>` 生成网站，默认写到那个项目的 `docs/book/html/`；加 `--out <目录>` 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD spec 的项目才生成汇编页。
 - spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。
 
 #### DSGN-N-G — 以后的 markdown 转 HTML

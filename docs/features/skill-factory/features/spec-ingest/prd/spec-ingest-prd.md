@@ -46,7 +46,7 @@ impl 指 impl-plan，test 指 test-plan。
 
 **PRD-B 只读和分拣，spec-write 是唯一的写入者。** 用户对"spec-ingest 只分拣、spec-write 才写"回答 yes（用户 2026-11-24（会话 80291c19），Q1）。
 spec-ingest 只给出条目、出处、文档类型和目标 feature；写进哪个文件由 spec-write 决定（ARD-I）。
-这与 SDD（spec-driven-development，从规格驱动开发）的 ARD-AJ 一致：写 spec 的入口 skill 是 spec-write（`docs/features/spec-driven-development/decision-history/`）。
+这与 SDD（spec-driven-development，从 spec 驱动开发）的 ARD-AJ 一致：写 spec 的入口 skill 是 spec-write（`docs/features/spec-driven-development/decision-history/`）。
 
 **PRD-C 第一版只接受两种输入。** 一是当前聊天的上下文，二是本地文件，格式为 md、pdf、txt。
 网址、会议转写稿、从代码反推 spec 都放到以后（用户 2026-11-24（会话 80291c19），Q2）。

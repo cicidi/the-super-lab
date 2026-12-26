@@ -12,7 +12,7 @@ last_verified: 2026-12-25
 本篇是[设计入口](spec-checks-design.md)的一个分篇。
 闸门指一个自动检查：它失败时会拦下一个动作，比如一次提交、一次 push 或一次合并。
 本篇讲仓库里的每一道闸门：机械闸门脚本、三个 git 钩子、全量检查命令、三个 CI workflow，以及 skill 检查脚本。
-另外三个分篇是[规格检查](spec-checks-design-rules.md)、[评测](spec-checks-design-evaluation.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
+另外三个分篇是[spec 检查](spec-checks-design-rules.md)、[评测](spec-checks-design-evaluation.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
 
 本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的；写着「2026-12-25 运行」的输出是当天实际跑出来的。
 SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
@@ -55,8 +55,8 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 
 | 组 | 命令 | 讲它的地方 |
 |---|---|---|
-| 规格检查 | 对每个顶层 feature 目录各运行一次 `run_spec_checks.py`、`tst_g_real_tree.py`、`run_neg_fixtures.py`、`run_pos_fixtures.py`、三个目录核对工具、`run_case_checks.py` | 规格检查分篇的 DSGN-C 到 DSGN-H |
-| MUST 清单 | `must_registry_coverage.py`、`tst_a_anchor_check.py`、`tst_a_registry_stats.py` | 规格检查分篇的 DSGN-E |
+| spec 检查 | 对每个顶层 feature 目录各运行一次 `run_spec_checks.py`、`tst_g_real_tree.py`、`run_neg_fixtures.py`、`run_pos_fixtures.py`、三个目录核对工具、`run_case_checks.py` | spec 检查分篇的 DSGN-C 到 DSGN-H |
+| MUST 清单 | `must_registry_coverage.py`、`tst_a_anchor_check.py`、`tst_a_registry_stats.py` | spec 检查分篇的 DSGN-E |
 | 评测准备 | `run_gold_ref.py`（带一个清单名字）、`test_gold_annotations.py`、`eval_preflight.py`、`check_gold_run_scaffold.py`、`check_eval_config.py`、`check_eval_reports.py`、`score_eval.py`（只读已提交的结论） | 评测分篇的 DSGN-L 和 DSGN-P |
 | 工具索引 | `verify_sdd_tools_manifest.py`，确认 `tools/README-SDD.md` 点名的每个工具都存在 | 本条 |
 | 网站和 skill 版本戳 | `build_sdd_reader.py --check-sources`、`validate_sdd_reader.py`、`check_site_reachable.py`、`build_spec_skills.py --check`、`verify_sdd_skills_map.py` | 归 SDD 管，见范围和风险分篇的 DSGN-X |
@@ -69,7 +69,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 
 闸门没有覆盖所有东西：
 
-- 它只检查 SDD 这一个 feature 目录，别的 feature 目录不检查（QUES-B）。反过来，别的 feature 的改动却可能让它失败，原因在规格检查分篇的 DSGN-D 和 DSGN-G。
+- 它只检查 SDD 这一个 feature 目录，别的 feature 目录不检查（QUES-B）。反过来，别的 feature 的改动却可能让它失败，原因在 spec 检查分篇的 DSGN-D 和 DSGN-G。
 - `skills/spec-organize/tests/` 下有 30 个测试文件，它跑其中 3 个；仓库根目录 `tests/` 下的 5 个，它一个都不跑（QUES-C）。
 - 它不跑 L1 内容检查，也不跑可读性运行（QUES-E）。
 - 它不算分数，所以发现不了一份新鲜但记着「不通过」的结论文件（QUES-H）。
@@ -139,7 +139,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 
 ### DSGN-U — 全量检查命令
 
-`tools/verify_gates.py` 跑四件事并逐件报告：用 pytest 跑 `skills/spec-organize/tests/` 下的每个测试文件、对 SDD 的 feature 目录运行规格检查器、`must_registry_coverage.py`、`score_eval.py`。
+`tools/verify_gates.py` 跑四件事并逐件报告：用 pytest 跑 `skills/spec-organize/tests/` 下的每个测试文件、对 SDD 的 feature 目录运行 spec 检查器、`must_registry_coverage.py`、`score_eval.py`。
 它开头的说明写着，它用于 `/loop` 验证循环，也就是 agent 手工启动的一种反复运行。
 
 对四件事中的每一件，它先打印一行带命令的标题；有分数行就打印分数行，没有就打印输出的最后四行；然后是 `=> PASS` 或 `=> FAIL`。

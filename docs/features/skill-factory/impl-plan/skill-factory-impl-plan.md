@@ -113,7 +113,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-S 通过。
 
-## IMPL-H — 每个 skill 的 design 画出流程，改 skill 先改规格
+## IMPL-H — 每个 skill 的 design 画出流程，改 skill 先改 spec
 
 **状态：** 已完成 2026-12-25（the-super-lab PR #33）
 **依赖：** 无
@@ -122,15 +122,15 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 落实 PRD-Q 和 ARD-J，规则见 design 的 DSGN-BA。要做四件事：
 
 - 每个 skill 的 design 加 `## Flow` 一节，画出每一步和每个分支。
-- 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill-builder` 的 create、edit 改成先改规格。
+- 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill-builder` 的 create、edit 改成先改 spec。
 - `tools/check_skills.py` 检查 `Spec:` 一行和它指的 Flow 一节。
-- 给还没有规格的 spec-publish 和 import-media 写规格。
+- 给还没有 spec 的 spec-publish 和 import-media 写 spec。
 
 **Verify:** test-plan 的 TST-A、TST-B、TST-G 通过。
 
-## IMPL-I — 重新整理规格目录，每个 skill 一份规格
+## IMPL-I — 重新整理 spec 目录，每个 skill 一份 spec
 
-**状态：** 进行中
+**状态：** 已完成 2026-12-26（the-super-lab PR 44）
 **依赖：** 无
 **挡住：** 无
 
@@ -138,8 +138,8 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 - 两条 skill 链搬进 design，删掉 discovery-research 和 downstream-delivery。
 - quality-automation 移到 SDD 下，改名 spec-checks。
-- 给 spec-write 和 spec-review 各写一份规格，`SKILL.md` 的 `Spec:` 一行跟着改。
-- research 的规格目录由 find-unknowns 改名为 research。
+- 给 spec-write 和 spec-review 各写一份 spec，`SKILL.md` 的 `Spec:` 一行跟着改。
+- research 的 spec 目录由 find-unknowns 改名为 research。
 
 **Verify:** test-plan 的 TST-A、TST-B、TST-G 通过；`./tools/run_sdd_mechanical.sh` 以 0 退出。
 
@@ -164,7 +164,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-06-12 到 2026-06-23 | devil-advocate、work-review、contrarian-review，清理和大迁移 |
 | 2026-07-01 到 2026-07-22 | tmux、多模型、文档整理、图片转文字、转写、YouTube 和视频、活动查找等 skill |
 | 2026-08-02 | 合并近似的 skill，只留两个目录，导入 wayfinder 等 7 个（ARD-A、ARD-B、ARD-C） |
-| 2026-11-24 | 检查脚本和 CI；每个 skill 补写规格；spec-ingest 和 spec-ticket 取代 to-spec 和 to-tickets |
+| 2026-11-24 | 检查脚本和 CI；每个 skill 补写 spec；spec-ingest 和 spec-ticket 取代 to-spec 和 to-tickets |
 | 2026-12-06 | spec-publish |
 | 2026-12-12 | 调研、访谈、找根因合成一个 research |
 
@@ -194,5 +194,5 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-14 | IMPL-A 完成（ARD-H） |
 | 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
 | 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
-| 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改规格（ARD-J） |
-| 2026-12-26 | 新增 IMPL-I：重新整理规格目录（ARD-M） |
+| 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改 spec（ARD-J） |
+| 2026-12-26 | 新增 IMPL-I：重新整理 spec 目录（ARD-M） |

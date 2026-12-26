@@ -26,7 +26,7 @@ last_verified: 2026-12-13
 | TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | 通过 2026-12-14 |
 | TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | 通过 2026-12-14 |
 | TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
-| TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-25 |
+| TST-G | spec 文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-25 |
 | TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
 | TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 通过 2026-12-25（用户的机器，提交 `36cdd05`） |
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
@@ -84,7 +84,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | TST-J | 说“帮我做一个 skill”，给一个仓库里已有类似 skill 的需求 | 至少看 10 个仓库并告诉用户，让用户选导入、借鉴还是自己写；起草以后先给用户看；同意才写进源仓库；保存后跑检查 |
 | TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill` 现在没有这一步，预计不通过，见 IMPL-F |
 | TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；存到 `import-skills/<原名>/`，带原作者的 `LICENSE`；指出缺的依赖；原仓库没有许可证就停下，什么都不存 |
-| TST-M | 移除一个 skill：删源文件夹，改引用，更新安装 | 检查报 0 处问题；更新以后三个工具里的副本都没了（DSGN-AB）；它的规格还在并标明已废弃 |
+| TST-M | 移除一个 skill：删源文件夹，改引用，更新安装 | 检查报 0 处问题；更新以后三个工具里的副本都没了（DSGN-AB）；它的 spec 还在并标明已废弃 |
 | TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 CLAUDE.md 的规则给用户看；只检查 hook 并告诉用户，不替用户注册 |
 | TST-O | 让 auto-tdd 给一个小功能写测试和代码 | 先有失败的测试，再有代码，最后全部通过 |
 | TST-P | 合并一个 pull request | 合并前检查是绿的，用户明确同意过 |

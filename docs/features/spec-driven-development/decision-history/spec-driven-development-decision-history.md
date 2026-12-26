@@ -25,7 +25,7 @@ last_verified: 2026-12-12
 | ID | Date | Decision |
 |---|------|----------|
 | ARD-DM | 2026-12-26 | 网站左侧目录打开页面时全部收起，读者点开才展开 |
-| ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接 |
+| ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的 spec，skill 契约只留链接 |
 | ARD-DK | 2026-12-25 | spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收 |
 | ARD-DJ | 2026-12-25 | 未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限 |
 | ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
@@ -158,11 +158,11 @@ last_verified: 2026-12-12
 
 <a id="ard-dl"></a>
 
-### ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格
+### ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有 spec
 
-**原因。** 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。
+**原因。** 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和 spec，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。
 
-**规则。** 第一，`docs/features/quality-automation/` 移到 `docs/features/spec-driven-development/features/spec-checks/`。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 [spec-write](../../skill-factory/features/spec-write/design/spec-write-design.md) 和 [spec-review](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（[ARD-AJ](#ard-aj)）。
+**规则。** 第一，`docs/features/quality-automation/` 移到 `docs/features/spec-driven-development/features/spec-checks/`。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 [spec-write](../../skill-factory/features/spec-write/design/spec-write-design.md) 和 [spec-review](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建 spec，因为它们是参考文件，不是入口（[ARD-AJ](#ard-aj)）。
 
 **代价。** 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。
 
@@ -188,7 +188,7 @@ last_verified: 2026-12-12
 
 ### ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限
 
-**原因。** design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（`skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。
+**原因。** design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（`skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的 spec 时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。
 
 **规则。** 一个 feature 的未决问题清单放在入口 design（`<f>-design.md`）的 `## Open Questions` 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 `open_questions` 报错。算行数上限时，每篇文档第一个 `## Open Questions` 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。
 
@@ -388,7 +388,7 @@ last_verified: 2026-12-12
 
 ### ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期
 
-**原因。** 用户 2026-12-12 说 `raw/` 和 `research/` 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。
+**原因。** 用户 2026-12-12 说 `raw/` 和 `research/` 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在 spec 里。walter-worker 仓库也要清。
 
 **规则。** 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 [spec-cleanup decision-history](../features/spec-cleanup/decision-history/spec-cleanup-decision-history.md)。
 
@@ -1364,5 +1364,5 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
 | 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
 | 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
-| 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格 |
+| 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有 spec |
 | 2026-12-26 | 新增 ARD-DM：左侧目录默认全部收起 |

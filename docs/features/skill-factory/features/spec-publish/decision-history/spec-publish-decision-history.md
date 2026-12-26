@@ -17,7 +17,7 @@ ARD-C 只有一部分能找到：SKILL.md 写了只部署到本机的网站、�
 下文写 `SKILL.md:行号` 时，行号都按 commit `98ae80f`。
 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 `Spec:` 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行（commit `98ae80f` 是 81 行）。
 部署到哪里这一条不记在本篇：它是 [SDD 的 ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)（2026-12-13），本篇只链接，不重复。
-SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。
+SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的那套做法。
 术语 skill、SDD 等见 [SDD 设计的术语表](../../../../spec-driven-development/design/spec-driven-development-design.md#glossary)，其余的在第一次出现时解释。
 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站；SDD 的 ARD-DA 把 spec 站点放到了这个网站上。
 本篇说网站在"本机"，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 design 的 DSGN-L。
@@ -44,7 +44,7 @@ SDD 的 ARD-DA 把 8098 端口上单独的主页列为放弃的方案，SKILL.md
 
 理由：这个脚本是 2026-12-06 第一版的做法，在 8098 端口上另起一个服务器；SDD 的 ARD-DA（2026-12-13）把 spec 站点放到 coworker dashboard 的网站上以后，它不再被任何一步运行。留着它，一运行就会起一个规则禁止的服务器（SKILL.md 的 Rules 一节）。
 删掉的是 `skills/spec-publish/spec_publish.py` 和 `tests/test_spec_publish.py`；design 里描述它的 DSGN-K 一并删去，SKILL.md 那条规则里提到这个文件的半句也删去。
-被否决的方案：留着脚本，只在规格里说明它已停用（2026-12-25 以前的做法）。
+被否决的方案：留着脚本，只在 spec 里说明它已停用（2026-12-25 以前的做法）。
 出处：用户 2026-12-25（会话 3614a260）。agent 问"删掉旧的 8098 脚本和它的测试，另开一个小 PR"，用户回答"ok"；design 的 QUES-B 记了同一个回答。
 要看当时的代码：commit `98ae80f` 里的这两个文件。
 脚本在本机留下的 `~/project/index.html` 和 `spec-home` 服务文件不在这条决策里，见 design 的 QUES-B。

@@ -60,7 +60,7 @@ SDD 决策见 docs/features/spec-driven-development/decision-history/spec-driven
 
 ### ARD-C
 
-理由：UNKNOWN。导入规格的 Files to Import 表只列了四个 skill，没有 `/grilling`，也没写为什么不列。
+理由：UNKNOWN。导入 spec 的 Files to Import 表只列了四个 skill，没有 `/grilling`，也没写为什么不列。
 结果是正文调用的 `/grilling` 在 `skills/` 和 `~/.claude/skills/` 下都找不到（2026-11-24 核对）。
 上游仓库现在有 `skills/productivity/grilling/SKILL.md`（2026-11-24 查看）；导入当时是否已有，属于 UNKNOWN。
 被否决的方案：连同 `/grilling` 一起导入（未见讨论）。
@@ -69,7 +69,7 @@ SDD 决策见 docs/features/spec-driven-development/decision-history/spec-driven
 ### ARD-D
 
 理由：用户要求注明作者（PRD-B），没有替换的接口"就用matt 的ksill"（PRD-C）。
-导入规格把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。
+导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。
 被否决的方案：像 wayfinder 那样改写正文。
 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 6835420；wayfinder-import-spec（commit 0f3ede7）。
 docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 6835420 的 2026-08-02 不符，以 git 为准。

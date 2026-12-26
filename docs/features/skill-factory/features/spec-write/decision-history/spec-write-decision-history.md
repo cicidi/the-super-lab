@@ -16,7 +16,7 @@ last_verified: 2026-12-26
 
 | ID | Date | Decision |
 |---|---|---|
-| ARD-A | 2026-12-26 | `spec-write` 的规格单独成篇，放在 skill-factory 下；SDD 的 skill 契约只留链接 |
+| ARD-A | 2026-12-26 | `spec-write` 的 spec 单独成篇，放在 skill-factory 下；SDD 的 skill 契约只留链接 |
 
 ## Evidence Appendix
 

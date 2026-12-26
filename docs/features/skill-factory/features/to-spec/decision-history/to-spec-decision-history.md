@@ -71,7 +71,7 @@ commit 7c11a7b 把这道关口写进 wayfinder 的 SKILL.md，排在 to-spec 和
 
 ### ARD-E
 
-理由：wayfinder 的导入规格只导入 wayfinder 直接依赖的 skill，把"to-spec、to-tickets、implement"列为后续导入。
+理由：wayfinder 的导入 spec 只导入 wayfinder 直接依赖的 skill，把"to-spec、to-tickets、implement"列为后续导入。
 被否决的方案：一次导入整条流水线。出处：commit 0f3ede7（18:21）的 wayfinder-import-spec，Out of Scope 一节。
 13 分钟后（18:34）用户说"continue importing to-spec"，本决策被 ARD-D 取代。
 

@@ -104,7 +104,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 | 工作流 | 什么时候跑 | 做什么 |
 |---|---|---|
 | `skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 对全部 skill 跑 `check_skills.py` |
-| `sdd-mechanical.yml` | 改到 skill、工具或规格文档的 pull request，以及推送到 master | 跑 `tools/run_sdd_mechanical.sh`，查规格文档和 `spec-*` 系列 skill |
+| `sdd-mechanical.yml` | 改到 skill、工具或 spec 文档的 pull request，以及推送到 master | 跑 `tools/run_sdd_mechanical.sh`，查 spec 文档和 `spec-*` 系列 skill |
 | `spec-site.yml` | 推送到 master 时 | 把文档构建成网站并检查，不部署 |
 
 被 git 跟踪的测试都服务于 SDD 的 skill 和仓库工具：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、`spec-publish` 和网站。

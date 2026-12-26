@@ -7,19 +7,19 @@ owner: cicidi
 last_verified: 2026-12-26
 ---
 
-# spec-write — 写和改规格文档
+# spec-write — 写和改 spec 文档
 
-本篇是 `spec-write` 这个 skill 的权威规格。源文件是 `skills/spec-write/SKILL.md`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
+本篇是 `spec-write` 这个 skill 的权威 spec。源文件是 `skills/spec-write/SKILL.md`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
 需求见 [PRD](../prd/spec-write-prd.md)，决策见 [decision-history](../decision-history/spec-write-decision-history.md)。
-它和别的 SDD skill 怎么分工，见 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)；它在整条链上的位置，见 [从规格到代码的 skill 链](../../../design/skill-factory-design-chain-delivery.md)。
+它和别的 SDD skill 怎么分工，见 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)；它在整条链上的位置，见 [从 spec 到代码的 skill 链](../../../design/skill-factory-design-chain-delivery.md)。
 
 ## Problem Statement
 
-规格文档由不同的会话、不同的模型来写。没有统一的写法时，文档会放错位置、缺章节，或者一次改得太多，让人没法逐处审查。
+spec 文档由不同的会话、不同的模型来写。没有统一的写法时，文档会放错位置、缺章节，或者一次改得太多，让人没法逐处审查。
 
 ## Solution
 
-一个 skill 负责所有要提交的规格文档：先找到这件工作记在 tracker 的哪里，读三份标准文件，再判断新建哪篇或改哪几篇，然后小步修改。
+一个 skill 负责所有要提交的 spec 文档：先找到这件工作记在 tracker 的哪里，读三份标准文件，再判断新建哪篇或改哪几篇，然后小步修改。
 
 ## User Stories
 
@@ -615,7 +615,7 @@ flowchart TD
 
 ## Out of Scope
 
-审查规格是 spec-review 的事。拆分已有的材料是 spec-ingest 的事。收集资料和质疑结论是 research 的事。
+审查 spec 是 spec-review 的事。拆分已有的材料是 spec-ingest 的事。收集资料和质疑结论是 research 的事。
 
 ## Further Notes
 

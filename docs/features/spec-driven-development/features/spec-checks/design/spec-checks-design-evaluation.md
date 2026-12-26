@@ -11,7 +11,7 @@ last_verified: 2026-12-25
 
 本篇是[设计入口](spec-checks-design.md)的一个分篇。
 它讲评测 spec skill 的那些工具：用语言模型生成样例 spec、给它们打分、请模型判断脚本查不了的规则、测可读性，再生成一份报告。
-另外三个分篇是[规格检查](spec-checks-design-rules.md)、[闸门](spec-checks-design-gates.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
+另外三个分篇是[spec 检查](spec-checks-design-rules.md)、[闸门](spec-checks-design-gates.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
 
 本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的；写着「2026-12-25 运行」的输出是当天实际跑出来的。
 评测什么、怎么打分，spec-driven-development 这个 feature（下面叫 SDD）已经规定了：评测用的文件、`eval.yaml` 每个键的含义、两个分数，以及用例 TST-C 到 TST-L、TST-T 到 TST-V，都在 [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) 里；gold（打分用的参照案例）、范例、标注这些词在 [SDD 的术语表](../../../design/spec-driven-development-design.md#glossary)里。
@@ -82,7 +82,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 
 工具的参数是清单的名字，不给时用工具里写的默认名字。
 清单里 `source` 这个键指的目录不存在时，它打印一行以 `skip TST-T: source not on this machine` 开头的话，退出码 0；CI 里永远是这种情况，因为 CI 的机器上没有那个仓库。
-目录存在时，它用 `git archive` 把 `gold_commit` 指的那个 commit 解到临时目录，对每个 markdown 文件运行[规格检查分篇](spec-checks-design-rules.md)里的逐文件检查，打印 `<名字> <commit>: N outside allow`，后面跟着检查编号不在清单 `allow` 名单里的问题。
+目录存在时，它用 `git archive` 把 `gold_commit` 指的那个 commit 解到临时目录，对每个 markdown 文件运行[spec 检查分篇](spec-checks-design-rules.md)里的逐文件检查，打印 `<名字> <commit>: N outside allow`，后面跟着检查编号不在清单 `allow` 名单里的问题。
 有这样的问题时退出码是 1。
 它需要 PyYAML、git 和 tar，不调用模型，不留下任何文件。
 
@@ -142,7 +142,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 两个工具算 SDD 的 test-plan（Scoring 一节）规定的两个分数。它们都不调用模型。
 
 `tools/score_eval.py` 给本仓库的一个 feature 打分，默认是 `docs/features/spec-driven-development`。
-分数 1：标为 `python` 的规则，它运行和规格检查器一样的检查；标为 `llm` 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 `unjudged`。
+分数 1：标为 `python` 的规则，它运行和 spec 检查器一样的检查；标为 `llm` 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 `unjudged`。
 分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。
 它每条规则打印一行（`PASS` 或 `FAIL`、编号、细节），然后是 `score1 = P/T  gate=PASS` 或 `gate=FAIL`，再每条标注一行，最后是 `score2 = S/10`。
 只有分数 1 满分时退出码才是 0。

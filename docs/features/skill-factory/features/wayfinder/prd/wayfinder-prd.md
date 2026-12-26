@@ -20,7 +20,7 @@ to-spec、to-tickets、implement 三个兄弟 skill 已写过的事实，这里�
 wayfinder 来自 mattpocock/skills，用来规划一个 agent 会话装不下的大任务。
 它在 issue tracker（GitHub Issues、Jira 这类工单系统）上建一张地图，把待定的决策一个个定下来。
 用户当天先花几小时学习它，然后说"这个wayfind 大部分我是同意的。 我也想使用。但是要改造以下"（17:22）。
-导入和改造在同一会话完成：commit 7c11a7b（18:20）导入 skill，0f3ede7（18:21）提交导入规格。
+导入和改造在同一会话完成：commit 7c11a7b（18:20）导入 skill，0f3ede7（18:21）提交导入 spec。
 
 ## Goals and Success Metrics
 
@@ -68,13 +68,13 @@ fog of war（战争迷雾）指地图上看得到方向、但还说不清的那�
 MkDocs 是把一组 markdown 生成静态网站的工具，生成的网站可放在 GitHub Pages 上。
 
 **PRD-I 给一个完整的生命周期示例。** 用户第 5 条："我需要给我一个完整的example ， life cyle"（17:22），17:27 回复"5. 好的"。
-示例写在导入规格第 8 节（commit 0f3ede7）；SKILL.md 里只有流水线和实体关系两张小图，见 design 的 QUES-F。
+示例写在导入 spec 第 8 节（commit 0f3ede7）；SKILL.md 里只有流水线和实体关系两张小图，见 design 的 QUES-F。
 
 **PRD-J 用 wayfinder 自己编排这次导入。** 用户第 6 条：把"import matt skill 的任务做成一个wayfinder 编排的人物"（17:22）。
 之后用户多次问"wayfinder 下一步"（18:04、18:07、18:28），按地图往下走。
 
 **PRD-K 先写测试计划，再写实现计划。** 用户说"应该先写test plan 在写impl plan"，并要求加进 spec（18:02、18:04）。
-导入规格第 9.1 节写了这条（commit 0f3ede7）。它约束的是导入工作，SKILL.md 里没有。
+导入 spec 第 9.1 节写了这条（commit 0f3ede7）。它约束的是导入工作，SKILL.md 里没有。
 
 **PRD-L 下游接到用户自己的 build skill。** 用户说"implement 我的替代是auto-tdd"（18:37）。
 commit 43cb1ef（18:39）给 SKILL.md 加了流水线图，最后一步是 auto-tdd。
@@ -83,7 +83,7 @@ commit 43cb1ef（18:39）给 SKILL.md 加了流水线图，最后一步是 auto-
 ## Out of Scope
 
 wayfinder 不做执行。用户问"so wayfinder is just assign the work , but not do the work?"（14:46）；SKILL.md 的 Plan, don't do 一节确认这点。
-导入规格写明不导入 setup-matt-pocock-skills（改用 ai-coworker 的 init）和 triage（wayfinder 用不到）（commit 0f3ede7 第 11 节）。
+导入 spec 写明不导入 setup-matt-pocock-skills（改用 ai-coworker 的 init）和 triage（wayfinder 用不到）（commit 0f3ede7 第 11 节）。
 to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入了，见各自 PRD 的 PRD-A。
 
 ## Resources Needed

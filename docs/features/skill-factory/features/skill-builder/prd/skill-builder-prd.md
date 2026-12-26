@@ -74,7 +74,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 **PRD-I 自举并迭代。** 自举指用 create 造出 import 和 edit 这两个工具本身。
 产出的 skill 不好时，先修 create，再重新生成并复审，如此反复（ses_14aa890f，2026-06-10）。
 
-**PRD-J 先改规格。** 新建和修改 skill 都先写或先改它的 SDD 规格，再动 SKILL.md；SKILL.md 里写明规格在哪。
+**PRD-J 先改 spec。** 新建和修改 skill 都先写或先改它的 SDD spec，再动 SKILL.md；SKILL.md 里写明 spec 在哪。
 用户 2026-12-25 要求（会话 3614a260；[skill-factory 的 ARD-J](../../../decision-history/skill-factory-decision-history.md#ard-j)）。
 
 ## Out of Scope
@@ -95,6 +95,6 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | 2026-11-24 | PRD-F 改为当前行为：import 已记录出处（ARD-J） |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-14 | PRD-F：导入的单独存到 `import-skills/`，带许可文件（ARD-N） |
-| 2026-12-25 | 新增 PRD-J：新建和修改 skill 先改规格（skill-factory 的 ARD-J） |
+| 2026-12-25 | 新增 PRD-J：新建和修改 skill 先改 spec（skill-factory 的 ARD-J） |
 | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；PRD-A 的入口是 `/skill-builder` |
 | 2026-12-25 | Out of Scope：导入前先读一遍内容（design 的 QUES-B，agent 按用户「别再问我了」定） |

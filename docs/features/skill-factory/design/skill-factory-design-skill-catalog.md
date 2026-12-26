@@ -13,8 +13,8 @@ last_verified: 2026-12-13
 13 个必备章节只在入口文件里，本篇只回答三个问题。
 第一，工厂里一共有哪些 skill，各自从哪里来。
 第二，这些 skill 之间谁调用谁，连成了哪几条流水线。
-第三，给每个 skill 反推规格（reverse-spec，即从现有代码和聊天记录倒推出需求和设计）时，反复出现了哪些共性问题，现在解决了没有。
-本篇是汇总，细节都在各 skill 自己的规格里，这里只链接，不重复。
+第三，给每个 skill 反推 spec（reverse-spec，即从现有代码和聊天记录倒推出需求和设计）时，反复出现了哪些共性问题，现在解决了没有。
+本篇是汇总，细节都在各 skill 自己的 spec 里，这里只链接，不重复。
 skill 的组成见 [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md)，验证和安装见 [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)。
 
 ## 证据从哪里来
@@ -35,10 +35,10 @@ QUES 是 open question（未决问题）的编号前缀。
 `skills/spec-html-standard/` 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。
 "来源"一列里，"自写"指需求出自用户自己的会话；"导入"指从别人的仓库拿来。
 导入的 4 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 `source_author: mattpocock` 和 `source_url`。
-SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
-下表里写 SDD-owned 的 2 个是参考文件，规格在那个 feature 里，见 [spec-driven-development 设计](../../spec-driven-development/design/spec-driven-development-design.md)。
+SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
+下表里写 SDD-owned 的 2 个是参考文件，spec 在那个 feature 里，见 [spec-driven-development 设计](../../spec-driven-development/design/spec-driven-development-design.md)。
 
-| skill | 目录 | 来源 | 一句话用途 | 规格 |
+| skill | 目录 | 来源 | 一句话用途 | spec |
 |---|---|---|---|---|
 | auto-tdd | skills/ | 自写（ses_122b36d0，2026-06-19）；基本模式源自 mattpocock 的 tdd | 让 agent 按测试驱动开发写功能、修 bug | [design](../features/auto-tdd/design/auto-tdd-design.md) |
 | bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 报 issue、记录纠正并生成预防规则；找根因在 research | [design](../features/bug/design/bug-design.md) |
@@ -48,13 +48,13 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | prototype | import-skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/research/design/research-design.md) |
 | skill-builder | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`）；2026-12-25 由 `skill` 改名（ARD-K） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill-builder/design/skill-builder-design.md) |
-| spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类规格条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
-| spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的规格网站部署到本机 `localhost:8099/specs/`（ARD-DA） | [design](../features/spec-publish/design/spec-publish-design.md) |
+| spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类 spec 条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
+| spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的 spec 网站部署到本机 `localhost:8099/specs/`（ARD-DA） | [design](../features/spec-publish/design/spec-publish-design.md) |
 | spec-ticket | skills/ | 自写（2026-11-24）；取代导入的 to-tickets | 按 impl-plan 开工单，管认领、完成和交接 | [design](../features/spec-ticket/design/spec-ticket-design.md) |
 | wayfinder | import-skills/ | 导入并改造（commit `7c11a7b`） | 规划一个会话装不下的大任务，逐个定下决策 | [design](../features/wayfinder/design/wayfinder-design.md) |
-| spec-write | skills/ | 自写 | 写和改规格文档 | [design](../features/spec-write/design/spec-write-design.md) |
-| spec-review | skills/ | 自写 | 审查规格，或验收做完的工作 | [design](../features/spec-review/design/spec-review-design.md) |
-| spec-organize | skills/ | 自写 | 规格标准的参考文件，不是入口 | SDD-owned |
+| spec-write | skills/ | 自写 | 写和改 spec 文档 | [design](../features/spec-write/design/spec-write-design.md) |
+| spec-review | skills/ | 自写 | 审查 spec，或验收做完的工作 | [design](../features/spec-review/design/spec-review-design.md) |
+| spec-organize | skills/ | 自写 | spec 标准的参考文件，不是入口 | SDD-owned |
 | spec-pipeline | skills/ | 自写 | 流水线阶段说明的参考文件，不是入口 | SDD-owned |
 | create-video-workflow | personal-skills/ | 自写；最早来自 hackathon-video-gen 项目 | 把研究文档变成面向某类听众的演示或视频 | [design](../features/create-video-workflow/design/create-video-workflow-design.md) |
 | doc-protect | personal-skills/ | 自写；最早是 walter-worker 的 doc-protection | 给文档段落加上或去掉"AI 不得改动"的标记 | [design](../features/doc-protect/design/doc-protect-design.md) |
@@ -67,7 +67,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | youtube-research-pipeline | personal-skills/ | 自写（commit `d7723a2`，2026-07-18） | 把一个话题做成带图表和文字稿的视频 HTML 页 | [design](../features/youtube-research/design/youtube-research-design.md) |
 | youtube-summarize | personal-skills/ | 自写（commit `db0261d`） | 下载 YouTube 视频的文字稿并写总结 | [design](../features/youtube-summarize/design/youtube-summarize-design.md) |
 
-已经移除、规格留作记录的 skill 有五个：
+已经移除、spec 留作记录的 skill 有五个：
 
 | 移除的 skill | 什么时候 | 由谁取代 |
 |---|---|---|
@@ -77,8 +77,8 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | [multi-model-team](../features/multi-model-team/design/multi-model-team-design.md) | 2026-12-25（ARD-L） | 没有取代者 |
 | [english-grammar-fix](../features/english-grammar-fix/design/english-grammar-fix-design.md) | 2026-12-26（ARD-O） | 没有取代者，模型自己就能做 |
 
-有一份规格的目录名和 skill 名不同：`youtube-research` 是 youtube-research-pipeline 的规格，因为原名和 SDD 的 `pipeline` 子 feature 撞车。
-research 的规格目录以前叫 `find-unknowns`，2026-12-26 改成和 skill 同名（research 的 ARD-X）。
+有一份 spec 的目录名和 skill 名不同：`youtube-research` 是 youtube-research-pipeline 的 spec，因为原名和 SDD 的 `pipeline` 子 feature 撞车。
+research 的 spec 目录以前叫 `find-unknowns`，2026-12-26 改成和 skill 同名（research 的 ARD-X）。
 
 ## 调用关系
 
@@ -91,14 +91,14 @@ research 的规格目录以前叫 `find-unknowns`，2026-12-26 改成和 skill �
 以上边是从 26 份 SKILL.md 和 research 的 6 份方法文件里找出来的。
 
 **DSGN-AH 规划侧的调用。**
-每次交接交什么、落在哪里，见[写规格之前的 skill 链](skill-factory-design-chain-before-spec.md)。
+每次交接交什么、落在哪里，见[写 spec 之前的 skill 链](skill-factory-design-chain-before-spec.md)。
 wayfinder 是调用最多的 skill。
 它把待定的问题写成一张张 brief（问题卡片），按类型分给别的 skill 解决：
 
 - 查资料的 brief 交给 research 的查资料方法，由子 agent 无人值守地做。
 - 访谈的 brief 用 research 的访谈方法和 domain-modeling，和用户对话。
 - 原型的 brief 交给 prototype。
-- 交付前审查时，规格文档交给 spec-review，代码交给 matt-code-review。
+- 交付前审查时，spec 文档交给 spec-review，代码交给 matt-code-review。
 
 research 自己也会调用别人：访谈时可以加上 domain-modeling；比较完方案，交给 spec-write 写；找到要报告的 bug，转给 bug。
 matt-code-review 只在 `~/.claude/skills/` 下有一份部署副本，本仓库和 walter-worker 的 `skills/` 下都没有它的源，出处是 UNKNOWN。
@@ -116,8 +116,8 @@ flowchart LR
 ```
 
 **DSGN-AI 交付侧的调用。**
-每次交接交什么、落在哪里，见[从规格到代码的 skill 链](skill-factory-design-chain-delivery.md)。
-地图上的决策定完以后，按这个顺序交付：spec-ingest 分拣，spec-write 写规格，spec-review 审查，spec-ticket 开工单，implement 按工单实现。
+每次交接交什么、落在哪里，见[从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md)。
+地图上的决策定完以后，按这个顺序交付：spec-ingest 分拣，spec-write 写 spec，spec-review 审查，spec-ticket 开工单，implement 按工单实现。
 spec-review 是一道关口，通过了才能开工单。
 implement 管读工单、写代码、最后审查，写代码这一步转给 auto-tdd（[implement 的 ARD-F](../features/implement/decision-history/implement-decision-history.md)）。
 
@@ -194,11 +194,11 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | DSGN-AP | 改名以后留下死引用，`c44e983` 一次改名断了 7 个 skill | 已解决：`check_skills.py` 会报错 |
 | DSGN-AQ | skill 写死了别的仓库或旧目录的路径，那边一搬家就跑不起来 | 路径已改。没解决的有一处：create-video-workflow 的 QUES-G。另一处随 multi-model-team 一起移除（ARD-L） |
 | DSGN-AR | 用户改了要求，SKILL.md 没跟上 | tmux-status-bar、implement、工单由谁建都已改。没改的有两处：wayfinder 的 QUES-A，luma-event-scout 的 QUES-A |
-| DSGN-AS | 几对 skill 做同一件事，没有写明分工 | 写规格、写代码、找根因三处已分清。还剩四对，见下面的建议第 2 条 |
+| DSGN-AS | 几对 skill 做同一件事，没有写明分工 | 写 spec、写代码、找根因三处已分清。还剩四对，见下面的建议第 2 条 |
 | DSGN-AT | agent 写得比用户要的多，或者改文件前不问 | 改文件前不问的两处已改（tmux-status-bar 的 ARD-M，doc-protect 的 ARD-G）。research 的 QUES-E 由 agent 定下保留；multi-model-team 的三条随它一起移除（ARD-L） |
 | DSGN-AU | 原作者出处丢了 | 导入步骤已规定要记，research 已补上。auto-tdd 和 research 的 `COMPARE.md` 2026-12-14 也补上了原作者的版权声明 |
 | DSGN-AV | 仓库里的说明和实际不一致 | `.scratch/` 已加进 `.gitignore`。`docs/book/imported-skills.md` 的导入日期已照 git 改成 2026-08-02；没改的有：它把已移除的 skill 写成现有的；README 的 skill 表已改对，由脚本比对；domain-modeling 在 SDD 仓库里已改为写进 decision-history（domain-modeling 的 QUES-A） |
-| DSGN-AW | 三份规格写完当天就部分过时，因为被引用的 SKILL.md 同一天又改了 | 三份已改。教训留下：总文档写的事实要注明以哪个提交为准 |
+| DSGN-AW | 三份 spec 写完当天就部分过时，因为被引用的 SKILL.md 同一天又改了 | 三份已改。教训留下：总文档写的事实要注明以哪个提交为准 |
 
 ## 建议的修复
 
@@ -227,7 +227,7 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 |------|--------|
 | 2026-11-24 | 初版：skill 目录、调用关系与断边、三条流水线、共性问题和建议修复 |
 | 2026-11-24 | 目录表后和 DSGN-AK 加注：to-spec、to-tickets 已移除并被取代；建议表第 7、16 条标为已完成 |
-| 2026-11-24 | research、youtube-research-pipeline 的规格已提交，去掉 parked；建议表第 11 条标为已完成 |
+| 2026-11-24 | research、youtube-research-pipeline 的 spec 已提交，去掉 parked；建议表第 11 条标为已完成 |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-13 | 目录、调用关系、流水线更新到提交 `58d6a97`；共性问题改成一张表并标明现状；建议表只留没做完的（ARD-F） |
 | 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |
@@ -237,5 +237,5 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 2026-12-25 | multi-model-team 从目录表移到「已移除」表；DSGN-AQ、DSGN-AT 去掉它的未决项（ARD-L） |
 | 2026-12-25 | DSGN-AI：交付的最后一步写成 implement，写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
 | 2026-12-25 | 几处「还没有定」的说法跟上各 skill 已定的回答（agent 定） |
-| 2026-12-26 | spec-write、spec-review 链到各自的规格；DSGN-AH、DSGN-AI 链到两条 skill 链；research 的规格目录改名（ARD-M） |
+| 2026-12-26 | spec-write、spec-review 链到各自的 spec；DSGN-AH、DSGN-AI 链到两条 skill 链；research 的 spec 目录改名（ARD-M） |
 | 2026-12-26 | 目录加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O），仍是 26 个 |

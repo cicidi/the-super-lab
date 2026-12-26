@@ -9,7 +9,7 @@ last_verified: 2026-12-25
 
 # spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站
 
-本篇说明 `spec-publish` 这个 skill 现在怎么工作。它是事后补写的规格，写的是代码今天的行为。
+本篇说明 `spec-publish` 这个 skill 现在怎么工作。它是事后补写的 spec，写的是代码今天的行为。
 需求见 [PRD](../prd/spec-publish-prd.md)，决策见 [decision-history](../decision-history/spec-publish-decision-history.md)。
 写本篇时（2026-12-25），源文件都按 commit `98ae80f` 核对：`skills/spec-publish/SKILL.md`（下称 SKILL.md，在 commit `98ae80f` 是 81 行）、`skills/spec-publish/spec_publish.py`（下称旧脚本，182 行）和 `tests/test_spec_publish.py`（下称测试）。
 下文写 `SKILL.md:行号`、`spec_publish.py:行号` 和 `test_spec_publish.py:行号` 时，行号都按 commit `98ae80f`。

@@ -43,7 +43,7 @@ wayfinder 的 prototype brief 调用 `/prototype`，所以它和 grill-with-docs
 commit 78242fa 在 frontmatter 里写了 `source_author` 和 `source_url`，导入测试计划的 TC-03 逐个检查这两个字段。
 
 **PRD-C 沿用原版行为。** 用户说接口没有替换时"就用matt 的ksill"，自己只有 research 一个替代（d8d2da7f，17:27）。
-导入规格据此要求 prototype 的正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
+导入 spec 据此要求 prototype 的正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
 frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、描述和触发词。
 
 **PRD-D 做成可替换的接口实现。** 用户要求 wayfinder 用到的 skill 都是接口，"我自己要能提供impl 替代"（d8d2da7f，17:22）。
@@ -52,7 +52,7 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 **PRD-E 原型要人参与。** HITL（human in the loop）指过程中要有人看、有人判断；AFK（away from keyboard）指 agent 可以独自完成。
 用户复述 wayfinder 的 brief 类型时说"Research AFK, prototype HITL, grilling HITL, task both"（d8d2da7f，17:12）。
 
-**PRD-F 能装到 Claude Code 和 OpenCode。** 导入规格的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec 的 Deployment 一行）。
+**PRD-F 能装到 Claude Code 和 OpenCode。** 导入 spec 的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec 的 Deployment 一行）。
 SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的原话没有找到，属于 UNKNOWN。
 
 ## Out of Scope

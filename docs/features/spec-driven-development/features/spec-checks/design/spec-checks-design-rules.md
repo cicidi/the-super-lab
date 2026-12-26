@@ -7,14 +7,14 @@ owner: cicidi
 last_verified: 2026-12-25
 ---
 
-# Spec Checks — 设计分篇：规格检查和 MUST 清单
+# Spec Checks — 设计分篇：spec 检查和 MUST 清单
 
 本篇是[设计入口](spec-checks-design.md)的一个分篇。
-它讲不调用语言模型就能检查 spec 文档的那些工具：规格检查器和它的检查模块、围绕 MUST 清单的工具、反例和正例、真实目录的基线、spec-review 案例的检查，以及 L1 内容检查。
+它讲不调用语言模型就能检查 spec 文档的那些工具：spec 检查器和它的检查模块、围绕 MUST 清单的工具、反例和正例、真实目录的基线、spec-review 案例的检查，以及 L1 内容检查。
 另外三个分篇是[评测](spec-checks-design-evaluation.md)、[闸门](spec-checks-design-gates.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
 
 本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的；写着「2026-12-25 运行」的输出是当天实际跑出来的。
-文档必须遵守哪些规则，本篇不重复：它们写在 spec-driven-development 这个 feature（下面叫 SDD，意思是先写规格再开发的那套做法）的文档标准里，测试用例写在 [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) 里。
+文档必须遵守哪些规则，本篇不重复：它们写在 spec-driven-development 这个 feature（下面叫 SDD，意思是先写 spec 再开发的那套做法）的文档标准里，测试用例写在 [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) 里。
 本篇只写每个工具的运行约定：对什么运行、需要什么、打印什么、退出码是多少、写什么文件、挡住什么。
 
 下面几个词全篇都用：
@@ -28,9 +28,9 @@ last_verified: 2026-12-25
 
 ## Design
 
-### DSGN-C — 规格检查器
+### DSGN-C — spec 检查器
 
-规格检查器是 `tools/run_spec_checks.py`。它实现 PRD-C，以及入口 PRD 里较早的 PRD-N1（用一条 `python3` 命令就能跑检查）。
+spec 检查器是 `tools/run_spec_checks.py`。它实现 PRD-C，以及入口 PRD 里较早的 PRD-N1（用一条 `python3` 命令就能跑检查）。
 
 | 方面 | 行为 |
 |---|---|
@@ -136,7 +136,7 @@ design 里新加一行 MUST 规则而没有进清单，机械闸门不会失败�
 这个测试不在机械闸门跑的三个测试文件里，所以 CI 不跑它（QUES-C）。
 2026-12-25 运行：清单 66 条，扫描到的候选行也是 66 条，测试通过。
 
-检查模块 `registry_provenance` 也读清单，它由规格检查器在仓库级一组里运行：确认每条规则的出处能找到，并且大部分规则来自 document-standard design 的契约条款。
+检查模块 `registry_provenance` 也读清单，它由 spec 检查器在仓库级一组里运行：确认每条规则的出处能找到，并且大部分规则来自 document-standard design 的契约条款。
 
 ### DSGN-F — 反例、正例和它们的目录核对
 
@@ -168,7 +168,7 @@ SDD 的 test-plan 要求每个检查至少有一个反例目录；没有工具�
 
 `tools/tst_g_real_tree.py` 守着 PRD-G。
 基线指一份已提交的预期数字。它读 `skills/spec-organize/tests/tst_g_baselines.txt`，这个文件每行是一个路径和这个路径预期的 MUST 问题个数。
-对每一行，它用 `--summary` 对这个路径运行规格检查器，再比较个数。
+对每一行，它用 `--summary` 对这个路径运行 spec 检查器，再比较个数。
 
 | 方面 | 行为 |
 |---|---|

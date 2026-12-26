@@ -89,7 +89,7 @@ wayfinder 的调研 brief 以子 agent 调用，走查资料（DSGN-K）；它�
 
 **DSGN-J 名字和位置（PRD-L）。** skill 在本仓库 `skills/research/`，名字不带前缀。
 正文写明方法来自 Thariq Shihipar 的 "Finding Your Unknowns"；`source` 出处字段在合并时被删（ARD-F），见 QUES-D。
-规格所在的子 feature 和 skill 同名；2026-12-26 以前叫 find-unknowns（ARD-X）。
+spec 所在的子 feature 和 skill 同名；2026-12-26 以前叫 find-unknowns（ARD-X）。
 investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，不再是调研分支的名字（PRD-Q、ARD-P）。
 
 **DSGN-K 无人值守调研（Branch C）。** 全程不问用户（PRD-M、ARD-M）。合并后它是 `LOOKUP.md` 里的一节（DSGN-P）。
@@ -1147,10 +1147,10 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | QUES-G | B7 要不要先写 test plan 再写 impl plan？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：先写 test-plan，再写 impl-plan，两篇都交给 spec-write。依据是用户的原话"先写test plan 在写impl plan"（d8d2da7f）；两篇都从 design 来，互不依赖，所以和 pipeline 不冲突 | cicidi | no |
 | QUES-H | 触发词 prototype 和 prototype skill 重叠，归谁？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：归 prototype skill。research 的触发词里已经没有 prototype 这个词，不用再改 | cicidi | no |
 | QUES-I | 各分支要不要共用一套访谈规则（PRD-B）？ | 已定：访谈合成一个方法，写在 `INTERVIEW.md`（ARD-Q） | cicidi | no |
-| QUES-J | wayfinder 的接口表里还有一个叫 investigate 的接口，要不要改名（PRD-Q）？ | 已定：改名为 lookup，由 wayfinder 的规格记录 | cicidi | no |
+| QUES-J | wayfinder 的接口表里还有一个叫 investigate 的接口，要不要改名（PRD-Q）？ | 已定：改名为 lookup，由 wayfinder 的 spec 记录 | cicidi | no |
 | QUES-K | 仓库里找不到所属 feature 时，Branch C 的结果写到哪里（PRD-T）？ | 已定：写到 `docs/state/research/<name>.md`，交回时说明（ARD-T） | cicidi | no |
 | QUES-L | 用“有没有设计文档”来区分两种调研，这个标准对不对（DSGN-M）？ | 已定：改为看自己这边有没有相关材料（DSGN-M、ARD-R） | cicidi | no |
-| QUES-M | wayfinder 让子 agent 把结果放在一次性的 `research/<name>` 分支，和 PRD-T 是否冲突？ | 已定：调用方指定的优先；wayfinder 的默认改为 feature 的 `raw/research/`，由 wayfinder 的规格记录 | cicidi | no |
+| QUES-M | wayfinder 让子 agent 把结果放在一次性的 `research/<name>` 分支，和 PRD-T 是否冲突？ | 已定：调用方指定的优先；wayfinder 的默认改为 feature 的 `raw/research/`，由 wayfinder 的 spec 记录 | cicidi | no |
 | QUES-N | 入口判断的先后顺序是：点名的方法、小测验、找根因、比较方案、查资料，都不像时按 PRD-X 追问，问完仍不清楚就按最可能的理解开始。这个顺序对不对（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：就用 `SKILL.md` 表里的顺序：点名的方法、小测验、找根因、比较方案、查资料、理清想法。没有改。2026-12-26 起不再按顺序停在第一条，改为找出每个目的（ARD-Y） | cicidi | no |
 | QUES-O | 上游 mattpocock/skills 是 MIT 许可。合并改写后，要不要附上游的版权声明原文（DSGN-R）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持较严的做法：带上游的版权行和许可声明全文，因为上游 LICENSE 要求副本里带这两样 | cicidi | no |
 
@@ -1178,7 +1178,7 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 消除自相矛盾（tracker #94）：深入调查里本地修放在哪一步（DSGN-Q；位置是 agent 定的，推断）；查资料只定一次探索或定向（DSGN-U）；小测验的“改动”指代码改动（DSGN-L） |
 | 2026-12-25 | Flow 补上 9 个「没有写」的分支：缺少对象、访谈得到确认、设计一节或 spec 没批准、查 bug 的五处（DSGN-H、DSGN-O、DSGN-Q、DSGN-R）。QUES-C、E、G、H、N、O 已定，其中 QUES-C 恢复了实现中的访谈，加一张图；已有答案的 QUES-A、B、D、F 标成已定。都是 agent 的选择，不是用户定的 |
-| 2026-12-26 | 规格目录由 find-unknowns 改名为 research（ARD-X） |
+| 2026-12-26 | spec 目录由 find-unknowns 改名为 research（ARD-X） |
 | 2026-12-26 | 分流的规则改四处，五张分流图重画成两张（ARD-Y）：找出每个目的；点名只管一个目的；信息不够合成一步；访谈和比较方案按有没有候选做法分。改 DSGN-O、QUES-N |
 | 2026-12-26 | 说明方法的那一行改到第一条回复的开头，两个目的之间不再另说一行（ARD-Z）。改 DSGN-O、分流主图、风险表 |
 | 2026-12-26 | DSGN-O：无人在场时夹着的选择交回；DSGN-Q：用户同意后线上问题可以改本地代码（ARD-AA）。改三张图的各一个框 |

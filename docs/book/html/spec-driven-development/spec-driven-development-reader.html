@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 0c1aafbe -->
+<!-- SDD reader · source .md · git 78dc93a7 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1492,7 +1492,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>2026-12-26</td>
-<td>开头的表加 spec-checks，以及 spec-write、spec-review 各自的规格（ARD-DL）</td>
+<td>开头的表加 spec-checks，以及 spec-write、spec-review 各自的 spec（ARD-DL）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -1501,7 +1501,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <h3 id="problem-statement-2">Problem Statement</h3>
 <p>交付物是 spec-write、spec-review，以及负责进度规则的 wayfinder（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。如果它们的职责只写在各自的 <code>SKILL.md</code> 里，改 skill 的人可以随手改掉职责边界，而没人察觉。所以需要一份独立的契约：说清每个 skill 什么时候用、要什么输入、产出什么、不能做什么。</p>
 <h3 id="solution-2">Solution</h3>
-<p>本篇规定三个交付 skill 怎么分工，<code>SKILL.md</code> 只是实现。spec-write 和 spec-review 的行为以它们各自的 design 为准，其余以本篇为准。和 <code>SKILL.md</code> 不一致时，先改规格，再改 <code>SKILL.md</code>。具体的写作规则不在本篇重复，以三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code> 为准（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
+<p>本篇规定三个交付 skill 怎么分工，<code>SKILL.md</code> 只是实现。spec-write 和 spec-review 的行为以它们各自的 design 为准，其余以本篇为准。和 <code>SKILL.md</code> 不一致时，先改 spec，再改 <code>SKILL.md</code>。具体的写作规则不在本篇重复，以三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code> 为准（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <h3 id="design-1">Design</h3>
 <table><thead><tr>
 <th>Skill</th>
@@ -1525,10 +1525,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>改动文档的内容；当作交付物或入口（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）</td>
 </tr>
 </tbody></table>
-<p>spec-write 和 spec-review 各有自己的规格，它们的契约和流程图在那里，本篇不重复（<a href="decision-history/spec-driven-development-decision-history.html#ard-dl">ARD-DL</a>）：</p>
+<p>spec-write 和 spec-review 各有自己的 spec，它们的契约和流程图在那里，本篇不重复（<a href="decision-history/spec-driven-development-decision-history.html#ard-dl">ARD-DL</a>）：</p>
 <ul>
-<li><a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write design</a>：新建和修改规格文档。</li>
-<li><a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a>：审查规格，验收做完的工作。</li>
+<li><a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write design</a>：新建和修改 spec 文档。</li>
+<li><a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a>：审查 spec，验收做完的工作。</li>
 </ul>
 <p>几项能力落在哪里：</p>
 <table><thead><tr>
@@ -2275,7 +2275,7 @@ flowchart TD
   nofill([&quot;停止：没读过的文件，&lt;br/&gt;绝不填这一格&quot;])
   look[&quot;找出结论和决定；每一条都到&lt;br/&gt;同一个 feature 的 spec 文档里&lt;br/&gt;去查&quot;]
   miss{&quot;有结论不在&lt;br/&gt;spec 文档里吗？&quot;}
-  okc[&quot;在「内容已读」里写&lt;br/&gt;「没有未进规格的结论」&quot;]
+  okc[&quot;在「内容已读」里写&lt;br/&gt;「没有未进 spec 的结论」&quot;]
   mv[&quot;把「类别」改成「先搬再清」，清空「建议」，&lt;br/&gt;在「内容已读」里写明是哪条结论、&lt;br/&gt;该进哪篇文档&quot;]
   never[&quot;这样的行绝不会被执行&quot;]
   sw[[&quot;spec-write 把这条结论搬进去&quot;]]
@@ -2528,7 +2528,7 @@ flowchart TD
 </ul>
 <h3 id="implementation-decisions-1">Implementation Decisions</h3>
 <ul>
-<li><strong>以谁为准：</strong> 分工、wayfinder 和 spec-organize 以本篇为准，spec-write 和 spec-review 以各自的 design 为准（ARD-DL）。<code>SKILL.md</code> 和它们冲突时，先改规格，再改 <code>SKILL.md</code>。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。</li>
+<li><strong>以谁为准：</strong> 分工、wayfinder 和 spec-organize 以本篇为准，spec-write 和 spec-review 以各自的 design 为准（ARD-DL）。<code>SKILL.md</code> 和它们冲突时，先改 spec，再改 <code>SKILL.md</code>。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。</li>
 <li><strong>故意不定义：</strong> 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述已划掉的 ARD-AF）。</li>
 <li><strong>四个例子：</strong> spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（PRD-Q）。它们只是说明用的例子，不是本仓库的 gold。</li>
 <li><strong>暂时测不了的：</strong> 阶段编排的执行效果（wayfinder 写没写规则由 TST-AA 检查）、单次改动大小、不同模型之间的偏差，按 PRD-I 标为 <code>Unverified</code>。</li>
@@ -2677,7 +2677,7 @@ flowchart TD
 </tr>
 <tr>
 <td>2026-12-26</td>
-<td>spec-write、spec-review 的契约和流程图搬到各自的规格，本篇只留链接（ARD-DL）</td>
+<td>spec-write、spec-review 的契约和流程图搬到各自的 spec，本篇只留链接（ARD-DL）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4102,7 +4102,7 @@ flowchart TD
 <tr>
 <td>ARD-DL</td>
 <td>2026-12-26</td>
-<td>quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接</td>
+<td>quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的 spec，skill 契约只留链接</td>
 </tr>
 <tr>
 <td>ARD-DK</td>
@@ -4688,9 +4688,9 @@ flowchart TD
 <p><strong>代价。</strong> 换一页后目录又全部收起，在下层的页面里看不到当前页在目录中的位置。</p>
 <p><strong>不划掉的决定。</strong> ARD-BI 和 <a href="#ard-cs">ARD-CS</a> 不变：序号、层级和样式都不改。</p>
 <a id="ard-dl"></a>
-<a id="ard-dl--spec-checks-归到-sdd-下spec-write-和-spec-review-各有规格"></a><h4 id="ARD-DL">ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格</h4>
-<p><strong>原因。</strong> 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。</p>
-<p><strong>规则。</strong> 第一，<code>docs/features/quality-automation/</code> 移到 <code>docs/features/spec-driven-development/features/spec-checks/</code>。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 <a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write</a> 和 <a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review</a> 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（<a href="#ard-aj">ARD-AJ</a>）。</p>
+<a id="ard-dl--spec-checks-归到-sdd-下spec-write-和-spec-review-各有-spec"></a><h4 id="ARD-DL">ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有 spec</h4>
+<p><strong>原因。</strong> 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和 spec，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。</p>
+<p><strong>规则。</strong> 第一，<code>docs/features/quality-automation/</code> 移到 <code>docs/features/spec-driven-development/features/spec-checks/</code>。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 <a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write</a> 和 <a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review</a> 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建 spec，因为它们是参考文件，不是入口（<a href="#ard-aj">ARD-AJ</a>）。</p>
 <p><strong>代价。</strong> 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。</p>
 <p><strong>放弃的方案。</strong> 把 quality-automation 并进 auto-tdd 和 bug：那两个 skill 和检查脚本没有关系。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 同意整张整理方案的原话：「可以，按这张表做，两个目录都删掉」。判分语料的做法是 agent 定的。</p>
@@ -4703,7 +4703,7 @@ flowchart TD
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「<code>[SIGNED]</code> 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。</p>
 <a id="ard-dj"></a>
 <a id="ard-dj--未决问题清单放在入口-design表不计入行数上限"></a><h4 id="ARD-DJ">ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限</h4>
-<p><strong>原因。</strong> design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（<code>skills/spec-ticket/SKILL.md</code> 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。</p>
+<p><strong>原因。</strong> design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（<code>skills/spec-ticket/SKILL.md</code> 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的 spec 时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。</p>
 <p><strong>规则。</strong> 一个 feature 的未决问题清单放在入口 design（<code>&lt;f&gt;-design.md</code>）的 <code>## Open Questions</code> 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 <code>open_questions</code> 报错。算行数上限时，每篇文档第一个 <code>## Open Questions</code> 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。</p>
 <p><strong>改了哪一句。</strong> <a href="#ard-dh">ARD-DH</a> 写「别的 Mermaid 图、别的代码块和正文照常计入」，本条给它加一个例外，ARD-DH 其余不变。<a href="#ard-ao">ARD-AO</a> 写清单「只在一处列出」，本条写明这一处是入口 design。</p>
 <p><strong>代价。</strong> 问题多的 feature，入口 design 会多出一张长表；表不计入上限，所以入口文件不会因为它再被拆开。表有多少行没有上限，和流程图代码一样（document-standard 的 QUES-I）。</p>
@@ -4803,7 +4803,7 @@ flowchart TD
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 <code>feat/spec-cleanup</code> 用掉，所以这里跳过它。</p>
 <a id="ard-cw"></a>
 <a id="ard-cw--新增-sub-feature-spec-cleanup给-raw-和-research-加保留期"></a><h4 id="ARD-CW">ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期</h4>
-<p><strong>原因。</strong> 用户 2026-12-12 说 <code>raw/</code> 和 <code>research/</code> 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。</p>
+<p><strong>原因。</strong> 用户 2026-12-12 说 <code>raw/</code> 和 <code>research/</code> 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在 spec 里。walter-worker 仓库也要清。</p>
 <p><strong>规则。</strong> 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 <a href="features/spec-cleanup/decision-history/spec-cleanup-decision-history.html">spec-cleanup decision-history</a>。</p>
 <p>它有自己的 impl-plan 和 test-plan。design 原来写“test-plan 只有 parent 一份，sub-feature 不另写”，那一行已改成允许这个例外。</p>
 <p><strong>放弃的方案。</strong> 不设保留期，照旧只移不删；把规则并进 document-standard，不单设 sub-feature（agent 考虑过，没有推荐：清理有自己的脚本和测试）。</p>
@@ -5580,7 +5580,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 <tr>
 <td>2026-12-26</td>
-<td>新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格</td>
+<td>新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有 spec</td>
 </tr>
 <tr>
 <td>2026-12-26</td>
@@ -7724,7 +7724,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。</li>
 <li>只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。</li>
 <li>每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。</li>
-<li>没有建站脚本的项目，用本仓库的 <code>python3 tools/build_sdd_site.py --root &lt;项目目录&gt;</code> 生成网站，默认写到那个项目的 <code>docs/book/html/</code>；加 <code>--out &lt;目录&gt;</code> 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD 规格的项目才生成汇编页。</li>
+<li>没有建站脚本的项目，用本仓库的 <code>python3 tools/build_sdd_site.py --root &lt;项目目录&gt;</code> 生成网站，默认写到那个项目的 <code>docs/book/html/</code>；加 <code>--out &lt;目录&gt;</code> 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD spec 的项目才生成汇编页。</li>
 <li>spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。</li>
 </ul>
 <a id="document-standard-dsgn-n-g--以后的-markdown-转-html"></a><h5 id="document-standard-DSGN-N-G">DSGN-N-G — 以后的 markdown 转 HTML</h5>

@@ -26,7 +26,7 @@ last_verified: 2026-12-25
 用户的话来自 2026-12-25 的会话 8613cccd。
 Claude Code 的行为来自它的官方文档和同一天在本机做的五次试验。
 两者都记在 `raw/research/2026-12-25-skill-namespace.md`，下文叫它“研究记录”。
-walter-worker 一侧的做法来自它的 install-and-uninstall 规格和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 这两个都还没有合并。
+walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 这两个都还没有合并。
 
 ## 用户要什么
 

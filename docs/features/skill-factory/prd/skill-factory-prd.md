@@ -71,7 +71,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 
 **PRD-C 导入。** 可以从别的项目导入 skill。导入时保留原名、原作者、许可和带提交号的出处链接，并检查它依赖的文件和 skill 有没有一起导入。导入的 skill 放在单独的 `import-skills/`，带上原作者的许可文件；没有许可证的不导入。
 
-**PRD-D 退役。** 不再用的 skill 可以移除。移除之前先说明它要废弃、由谁取代；也可以不删，移到 `archived/` 文件夹。移除时要同时处理三个地方：源仓库里的文件夹、引用它的文档、已经装到各个工具里的副本。它的规格留下并标明已废弃。
+**PRD-D 退役。** 不再用的 skill 可以移除。移除之前先说明它要废弃、由谁取代；也可以不删，移到 `archived/` 文件夹。移除时要同时处理三个地方：源仓库里的文件夹、引用它的文档、已经装到各个工具里的副本。它的 spec 留下并标明已废弃。
 
 ### skill 的样子
 
@@ -103,7 +103,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 
 **PRD-P 决策有记录。** 决策、理由和被否决的方案都能查到，旧决策不删。
 
-**PRD-Q 每个 skill 有规格。** 每个 skill 有自己的需求、设计和决策文档，和整个项目的文档一起做成可以浏览的网页（用户 2026-10-30，会话 d5833bbe）。设计文档里有流程图，画出这个 skill 的每一步和每个分支；改 skill 先改规格（ARD-J）。
+**PRD-Q 每个 skill 有 spec。** 每个 skill 有自己的需求、设计和决策文档，和整个项目的文档一起做成可以浏览的网页（用户 2026-10-30，会话 d5833bbe）。设计文档里有流程图，画出这个 skill 的每一步和每个分支；改 skill 先改 spec（ARD-J）。
 
 **PRD-R 一处修改，装进三个工具。** 源仓库是唯一的源头。改完以后，同一份 skill 部署到 Claude Code、OpenCode 和 Cursor（用户 2026-09-24，会话 ef7cf4dd）。
 
@@ -123,7 +123,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 - **管理运行时依赖。** skill 可以要求某些工具，但工厂不负责安装它们。
 - **托管运行环境。** 工厂是一批静态文件，不提供云端执行。
 - **形式化验证。** 质量靠脚本检查、测试和人审，不做数学证明。
-- **规格文档怎么写。** 由 [spec-driven-development](../../spec-driven-development/prd/spec-driven-development-prd.md) 规定。
+- **spec 文档怎么写。** 由 [spec-driven-development](../../spec-driven-development/prd/spec-driven-development-prd.md) 规定。
 
 ## Resources Needed
 

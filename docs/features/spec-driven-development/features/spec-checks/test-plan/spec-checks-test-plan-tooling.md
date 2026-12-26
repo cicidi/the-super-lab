@@ -26,7 +26,7 @@ last_verified: 2026-12-25
 
 | ID | 覆盖 | 用例 | 测试或命令 | 结果 |
 |---|---|---|---|---|
-| TST-D | PRD-C、PRD-N1 | 规格检查器把每个问题打印成检查编号、路径和说明；违反 MUST 规则时退出码是 1，干净的目录上是 0，路径不存在时是 1 | 检查模块由 `test_checks.py` 和 `test_tst_b_fixtures.py` 测。命令自己的输出和退出码没有测试，手工运行 `tools/run_spec_checks.py`：对 SDD 目录、对一个反例目录、对一个不存在的路径 | 通过 2026-12-25 |
+| TST-D | PRD-C、PRD-N1 | spec 检查器把每个问题打印成检查编号、路径和说明；违反 MUST 规则时退出码是 1，干净的目录上是 0，路径不存在时是 1 | 检查模块由 `test_checks.py` 和 `test_tst_b_fixtures.py` 测。命令自己的输出和退出码没有测试，手工运行 `tools/run_spec_checks.py`：对 SDD 目录、对一个反例目录、对一个不存在的路径 | 通过 2026-12-25 |
 | TST-E | PRD-D、PRD-F4 | 每个反例都被它的检查报出来，没有正例被报；这是 SDD 的 TST-B | `tools/run_neg_fixtures.py`、`tools/run_pos_fixtures.py`；`test_tst_b_fixtures.py` 的 `test_pos_clean_feature_passes_every_check` | 通过 2026-12-25 |
 | TST-F | PRD-D | 没有被任何运行器列出的样例目录或审查案例，让闸门失败 | `tools/check_neg_fixture_catalog.py`、`tools/check_pos_fixture_catalog.py`、`tools/check_review_case_catalog.py`。这三个工具自己没有测试；手工做：在临时副本里各加一个多余的目录，三个工具都应当以 1 退出并点出它 | 通过 2026-12-25 |
 | TST-G | PRD-D | 十二个 spec-review 案例里埋的毛病，检查都能找到；这是 SDD 的 TST-H 里机械的那一半 | `skills/spec-review/tests/run_case_checks.py` | 通过 2026-12-25 |
@@ -54,7 +54,7 @@ last_verified: 2026-12-25
 
 1. 运行机械闸门 `./tools/run_sdd_mechanical.sh`。它覆盖 TST-E、TST-F、TST-G、TST-H、TST-J、TST-S 和 TST-T，并通过它的三个 pytest 文件覆盖 TST-L、TST-N，以及 TST-P 里指纹的那一半。它在第一个失败处停下，所以修掉以后要再跑。
 2. 用 `python3 -m pytest -q skills/spec-organize/tests` 跑其余的测试文件，补上 TST-I 和 TST-P 里计票的那一半。CI 不做这一步（QUES-C）。
-3. 改了规格检查器以后，手工做 TST-D；改了判分、生成或可读性的脚本以后，手工做 TST-Q。
+3. 改了 spec 检查器以后，手工做 TST-D；改了判分、生成或可读性的脚本以后，手工做 TST-Q。
 4. 改了 workflow 或钩子以后，读文件做 TST-K 和 TST-R。
 5. 改了钩子以后，在一次性的克隆里手工试 TST-M 和 TST-O。有 `claude` 命令行时，TST-O 大约要 10 次模型调用。
 

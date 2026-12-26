@@ -48,13 +48,13 @@ commit 6835420 在 frontmatter 里写了 `source_author` 和 `source_url` 两个
 frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、描述和触发词。
 
 **PRD-C 沿用原版正文。** 用户说接口没有替换时"就用matt 的ksill"，自己只替换 research（d8d2da7f，17:27）。
-导入规格据此要求正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
+导入 spec 据此要求正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
 
 **PRD-D 做成可替换的接口实现。** 用户要求 wayfinder 用到的 skill 都是接口，"我自己要能提供impl 替代"（d8d2da7f，17:22）。
 安装时问用户提供哪些实现，没给就用 matt 的 skill（同一会话 17:27）。
 grill-with-docs 和 domain-modeling 一起，是 interview（访谈）接口的默认实现（import-skills/wayfinder/SKILL.md 的接口表）。
 
-**PRD-E 能装到 Claude Code 和 OpenCode。** 导入规格的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。
+**PRD-E 能装到 Claude Code 和 OpenCode。** 导入 spec 的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。
 SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的原话没有找到，属于 UNKNOWN。
 
 ## Out of Scope

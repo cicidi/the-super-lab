@@ -41,7 +41,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 ### ARD-C
 
 理由：用户要求注明作者（PRD-B），没有替换的接口"就用matt 的ksill"（PRD-C）。
-导入规格把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。
+导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。
 被否决的方案：像 wayfinder 那样改写正文。
 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 78242fa；wayfinder-import-spec（commit 0f3ede7）。
 
@@ -49,7 +49,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 
 理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，没给替换就用 matt 的（PRD-D）。
 用户把 prototype 归为 HITL，即要人参与（d8d2da7f，17:12；PRD-E）。
-"不过交付前审查"由 agent 写进导入规格；用户原话是每次交付前"所有的代码都需要review"（17:27 第 7 条），见 design 的 QUES-B。
+"不过交付前审查"由 agent 写进导入 spec；用户原话是每次交付前"所有的代码都需要review"（17:27 第 7 条），见 design 的 QUES-B。
 被否决的方案：在 wayfinder 里写死 skill 名字。出处：wayfinder-import-spec 的接口表；skills/wayfinder/SKILL.md。
 
 ### ARD-E

@@ -54,7 +54,7 @@ last_verified: 2026-12-14
 
 **状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
 
-**目标：** 写 `skills/spec-organize/CLEANUP.md`，讲 agent 在扫描和执行之间做的两件事：判断部分被引用的文件留哪几节，把行号范围写进清单（DSGN-F）；找出还没进规格的结论，并填“内容已读”栏（DSGN-G）。
+**目标：** 写 `skills/spec-organize/CLEANUP.md`，讲 agent 在扫描和执行之间做的两件事：判断部分被引用的文件留哪几节，把行号范围写进清单（DSGN-F）；找出还没进 spec 的结论，并填“内容已读”栏（DSGN-G）。
 这份文件要写明：agent 不运行执行脚本，把清单交给人，由人在终端上运行。
 在 `skills/spec-organize/SKILL.md` 里加一行指向它。`SKILL.md` 已经有 508 行，只加这一行，不把步骤写进去。
 spec-organize 属于 spec bundle（一起发布、带同一个版本号的一组 SDD skill），改完要用 `tools/build_spec_skills.py` 重建版本号。
@@ -112,7 +112,7 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 - test-plan 的用例全部通过，行为场景达到 test-plan 写的门槛。
 - `python3 tools/run_spec_checks.py` 报的问题不多于改动前，而且没有一个在 spec-cleanup 下。
 - `python3 tools/check_skills.py` 报 0 个问题。
-- 在 walter-worker 上跑完第一次之后，试算出的每个候选都有去向：删掉、保留并写明原因，或者内容已搬进规格。
+- 在 walter-worker 上跑完第一次之后，试算出的每个候选都有去向：删掉、保留并写明原因，或者内容已搬进 spec。
 
 ## Change Log
 

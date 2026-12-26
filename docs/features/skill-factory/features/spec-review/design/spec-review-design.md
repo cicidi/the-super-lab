@@ -7,19 +7,19 @@ owner: cicidi
 last_verified: 2026-12-26
 ---
 
-# spec-review — 审查规格，验收做完的工作
+# spec-review — 审查 spec，验收做完的工作
 
-本篇是 `spec-review` 这个 skill 的权威规格。源文件是 `skills/spec-review/SKILL.md` 和 `skills/spec-review/tests/`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
+本篇是 `spec-review` 这个 skill 的权威 spec。源文件是 `skills/spec-review/SKILL.md` 和 `skills/spec-review/tests/`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
 需求见 [PRD](../prd/spec-review-prd.md)，决策见 [decision-history](../decision-history/spec-review-decision-history.md)。
-它和别的 SDD skill 怎么分工，见 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)；它在整条链上的位置，见 [从规格到代码的 skill 链](../../../design/skill-factory-design-chain-delivery.md)。
+它和别的 SDD skill 怎么分工，见 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)；它在整条链上的位置，见 [从 spec 到代码的 skill 链](../../../design/skill-factory-design-chain-delivery.md)。
 
 ## Problem Statement
 
-写规格的人看不出自己漏了什么。做完的工作没有人对照验收标准逐条核对时，「做完了」只是一句话。
+写 spec 的人看不出自己漏了什么。做完的工作没有人对照验收标准逐条核对时，「做完了」只是一句话。
 
 ## Solution
 
-一个只看不改的 skill，分两条路：设计审查在动手之前挑出规格的问题，完成审查对照验收标准检查做完的工作。
+一个只看不改的 skill，分两条路：设计审查在动手之前挑出 spec 的问题，完成审查对照验收标准检查做完的工作。
 
 ## User Stories
 

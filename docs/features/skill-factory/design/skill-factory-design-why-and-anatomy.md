@@ -139,12 +139,12 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 **DSGN-O 列出。**
 `/skill-builder list` 列出本仓库三个目录下的 `SKILL.md`（`skills/skill-builder/SKILL.md`），见 DSGN-AE。
 
-## 各个 skill 的规格
+## 各个 skill 的 spec
 
 每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。
 目录是 `docs/features/skill-factory/features/<skill>/`，每个下面有 prd、design、decision-history 三份，`research` 还有 impl-plan 和 test-plan。
 现有 skill 的完整列表和链接见[目录分篇](skill-factory-design-skill-catalog.md)的 DSGN-AF。
-`grill-with-docs`、`to-spec`、`to-tickets` 三个 skill 已经移除，规格留作记录：它们分别由 `research`、`spec-ingest` 和 `spec-ticket` 取代。
+`grill-with-docs`、`to-spec`、`to-tickets` 三个 skill 已经移除，spec 留作记录：它们分别由 `research`、`spec-ingest` 和 `spec-ticket` 取代。
 
 ## 未知项
 
@@ -155,8 +155,8 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：从会话和 git 历史整理 skill-factory 的动机、目标与现状对照、skill 的组成和生命周期 |
-| 2026-11-24 | 各 skill 规格一节加注：to-spec、to-tickets 已移除并被取代 |
-| 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；规格列表并到目录分篇（ARD-F） |
+| 2026-11-24 | 各 skill spec 一节加注：to-spec、to-tickets 已移除并被取代 |
+| 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；spec 列表并到目录分篇（ARD-F） |
 | 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
 | 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |
 | 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |

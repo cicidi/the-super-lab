@@ -30,7 +30,7 @@ The decisions are DSGN-A and DSGN-B under Design. 后来的决定和理由见[�
 
 细节在四个分篇里：
 
-- [规格检查和 MUST 清单](spec-checks-design-rules.md)，DSGN-C 到 DSGN-I
+- [spec 检查和 MUST 清单](spec-checks-design-rules.md)，DSGN-C 到 DSGN-I
 - [评测](spec-checks-design-evaluation.md)，DSGN-J 到 DSGN-Q
 - [闸门和 CI](spec-checks-design-gates.md)，DSGN-R 到 DSGN-W
 - [范围、共同做法和风险](spec-checks-design-scope-and-risks.md)，DSGN-X

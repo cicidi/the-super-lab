@@ -94,7 +94,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 
 **DSGN-M 出处。** frontmatter 写 `source_author: mattpocock` 和指向原文件的 `source_url`（PRD-A）。
 
-**DSGN-N 只写在导入规格里的需求。** 完整生命周期示例只在导入规格第 8 节，SKILL.md 没有（PRD-I），见 QUES-F。
+**DSGN-N 只写在导入 spec 里的需求。** 完整生命周期示例只在导入 spec 第 8 节，SKILL.md 没有（PRD-I），见 QUES-F。
 "先写测试计划，再写实现计划"只约束当时的导入工作，不是 skill 的行为（PRD-K）。
 "定终点是第一个 challenge"写成了画地图的一步，不是一个 brief（PRD-D），见 QUES-A。
 
@@ -883,7 +883,7 @@ SDD 的 [TST-J](../../../../spec-driven-development/test-plan/spec-driven-develo
 ## Further Notes
 
 需求见 [PRD](../prd/wayfinder-prd.md)，决策见 [decision-history](../decision-history/wayfinder-decision-history.md)。
-导入规格、实现计划和测试计划已在 c44e983 删除，可用 `git show 0f3ede7` 查看。
+导入 spec、实现计划和测试计划已在 c44e983 删除，可用 `git show 0f3ede7` 查看。
 用户后来真用过它：2026-08-25 规划一份硬件产品的 PRD 和交付合同（会话 09bbe239），2026-09-13 问"当前做到哪里了"（fbb18112）。
 2026-09-25 用户发现已安装的 skill 里"wayfinder 有两个"，随后要求给 install.sh 加清理旧目录的 prune（631b8662）。
 

@@ -14,7 +14,7 @@ last_verified: 2026-12-25
 任务 IMPL-K 到 IMPL-P 是写 [design](../design/spec-checks-design.md) 时发现的缺口，都还没开始，每个都在等 cicidi 回答它引用的那个未决问题。
 需求见 [PRD](../prd/spec-checks-prd.md)。
 
-这些工作当初是在 spec-driven-development 这个 feature（下面叫 SDD，本仓库先写规格再开发的那套做法）的任务下做的。
+这些工作当初是在 spec-driven-development 这个 feature（下面叫 SDD，本仓库先写 spec 再开发的那套做法）的任务下做的。
 [SDD 的 impl-plan](../../../impl-plan/spec-driven-development-impl-plan.md) 里有对应任务的，下面会写「SDD 的 IMPL-某某」，那段工作的经过留在那里。前面带「SDD 的」的编号属于那份计划，不属于本篇。
 
 每个已完成任务的状态里，写的是按 commit `660a6b1` 最后一次改动这块工具的那个 commit 和它的日期，合并提交不算；这是 2026-12-25 对这块工作的工具文件用 `git log` 查的。
@@ -47,13 +47,13 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 缺口任务排在最后，每个排在它要改的那一块之后：IMPL-M 在 IMPL-A 之后，IMPL-P 在 IMPL-E 之后，IMPL-K、IMPL-L、IMPL-N 和 IMPL-O 在 IMPL-F 之后。它们互相不依赖。
 
-## IMPL-A — 规格检查器和检查模块
+## IMPL-A — spec 检查器和检查模块
 
 **状态：** 已完成 2026-12-25（commit `bba875c`）
 **依赖：** 无
 **挡住：** IMPL-B、IMPL-C、IMPL-D、IMPL-E、IMPL-H、IMPL-M
 
-命令 `tools/run_spec_checks.py`，和 `skills/spec-organize/tests/checks/` 下的 32 个检查模块（design 规格检查分篇的 DSGN-C 和 DSGN-D）。
+命令 `tools/run_spec_checks.py`，和 `skills/spec-organize/tests/checks/` 下的 32 个检查模块（design spec 检查分篇的 DSGN-C 和 DSGN-D）。
 检查模块是在 SDD 的 IMPL-D、IMPL-M、IMPL-Z 和 IMPL-AI 下做的；最后两次改动是任务状态和测试结果的写法（SDD 的 IMPL-AQ）和不计流程图行数（SDD 的 IMPL-AU），这两个任务在 SDD 那边还是进行中。
 
 **Verify:** `python3 tools/run_spec_checks.py docs/features/spec-driven-development` 打印 `# findings: 0`，退出码 0；`python3 -m pytest -q skills/spec-organize/tests/test_checks.py` 全部通过。2026-12-25 运行，两条都成立。
@@ -64,7 +64,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** IMPL-A
 **挡住：** IMPL-F
 
-反例和正例、两个运行器、三个目录核对工具，以及 spec-review 案例的检查（design 规格检查分篇的 DSGN-F 和 DSGN-H）。
+反例和正例、两个运行器、三个目录核对工具，以及 spec-review 案例的检查（design spec 检查分篇的 DSGN-F 和 DSGN-H）。
 反例是一个检查必须报出来的坏样本，正例是任何检查都不能报的好样本。
 这一块是在 SDD 的 IMPL-K 下做的。那个任务在 SDD 那边还是进行中，因为审查案例里语义的那一半没有执行器（SDD 的 IMPL-Y）；本任务只算机械的那一半。
 
@@ -76,7 +76,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** IMPL-A
 **挡住：** IMPL-E、IMPL-F、IMPL-H
 
-清单文件 `skills/spec-organize/tests/must_registry.yaml`，和扫描、打标签、核对它的五个工具（design 规格检查分篇的 DSGN-E）。
+清单文件 `skills/spec-organize/tests/must_registry.yaml`，和扫描、打标签、核对它的五个工具（design spec 检查分篇的 DSGN-E）。
 这一块是在 SDD 的 IMPL-D、IMPL-Z 和 IMPL-P 下做的。
 
 **Verify:** `python3 tools/must_registry_coverage.py`、`python3 tools/tst_a_anchor_check.py` 和 `python3 tools/tst_a_registry_stats.py` 都以 0 退出。2026-12-25 运行，第一条打印 `items=66 python=20 llm=46`，第二条打印 `ok: 66 registry anchors`。
@@ -87,7 +87,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** IMPL-A
 **挡住：** IMPL-F
 
-`tools/tst_g_real_tree.py` 和基线文件 `skills/spec-organize/tests/tst_g_baselines.txt`（design 规格检查分篇的 DSGN-G，决策记录的 ARD-B）。
+`tools/tst_g_real_tree.py` 和基线文件 `skills/spec-organize/tests/tst_g_baselines.txt`（design spec 检查分篇的 DSGN-G，决策记录的 ARD-B）。
 基线记着一个真实的 spec 目录预期报出几个问题。
 
 **Verify:** `python3 tools/tst_g_real_tree.py` 打印 `ok: 1 TST-G baseline(s)`，退出码 0。2026-12-25 运行成立。
@@ -141,7 +141,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** 无
 **挡住：** IMPL-N
 
-`tools/check_l1_delta.py`（design 规格检查分篇的 DSGN-I）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 MUST 行。较旧的版本默认是 `HEAD~1`，较新的版本默认是磁盘上的文件；`--base` 和 `--head` 可以指定任意两个 commit。
+`tools/check_l1_delta.py`（design spec 检查分篇的 DSGN-I）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 MUST 行。较旧的版本默认是 `HEAD~1`，较新的版本默认是磁盘上的文件；`--base` 和 `--head` 可以指定任意两个 commit。
 这一块是在 SDD 的 IMPL-T 下做的。
 
 **Verify:** `python3 -m pytest -q skills/spec-organize/tests/test_tst_x_l1_delta.py` 全部通过；`python3 tools/check_l1_delta.py` 在相对 `HEAD~1` 没有删掉条目的检出里打印 `# findings: 0`。2026-12-25 运行，两条都成立。

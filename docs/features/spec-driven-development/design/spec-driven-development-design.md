@@ -432,4 +432,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-12-25 | 新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上 |
 | 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
 | 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |
-| 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的规格（ARD-DL） |
+| 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的 spec（ARD-DL） |

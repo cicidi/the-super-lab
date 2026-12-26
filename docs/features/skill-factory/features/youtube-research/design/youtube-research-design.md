@@ -83,7 +83,7 @@ SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标
 哪一项不过就改哪一项再查；同一项改过 3 次还不过，就停下告诉用户，不说已经完成。
 完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。
 
-**DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，规格所在的子 feature 名是 `youtube-research`（ARD-A）。
+**DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，spec 所在的子 feature 名是 `youtube-research`（ARD-A）。
 两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 撞车（document-standard 的 DSGN-K 命名规则）。
 skill 名没有改，已安装的副本和触发词都不受影响。
 

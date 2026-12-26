@@ -68,7 +68,7 @@ commit 7c11a7b 把它写成 to-spec 的职责：spec 是 1 个 issue，由 to-sp
 ### ARD-E
 
 理由：用户说 ticket 用得混乱，to-tickets 的 ticket 保留，wayfinder 前面的要换名（17:22 第 2 条，17:27 "2 ok"）。
-wayfinder 导入规格的术语表把决策 ticket 改叫 brief，理由是和 to-tickets 的执行工单区分（commit 0f3ede7）。
+wayfinder 导入 spec 的术语表把决策 ticket 改叫 brief，理由是和 to-tickets 的执行工单区分（commit 0f3ede7）。
 被否决的方案：用户提过的 challenge、question、query，以及把 to-tickets 改名 toTaskTicket（17:15、17:22）。
 出处：d8d2da7f；commit 7c11a7b、0f3ede7。
 
@@ -82,7 +82,7 @@ wayfinder 导入规格的术语表把决策 ticket 改叫 brief，理由是和 t
 
 ### ARD-G
 
-理由：wayfinder 的导入规格只导入 wayfinder 直接依赖的 skill，把"to-spec、to-tickets、implement"列为后续导入。
+理由：wayfinder 的导入 spec 只导入 wayfinder 直接依赖的 skill，把"to-spec、to-tickets、implement"列为后续导入。
 被否决的方案：一次导入整条流水线。出处：commit 0f3ede7（18:21）的 wayfinder-import-spec，Out of Scope 一节。
 14 分钟后（18:35）用户说"continue with to-tickets"，本决策被 ARD-F 取代。
 

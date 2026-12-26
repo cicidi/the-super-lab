@@ -41,7 +41,7 @@ spec 是写给开发者的需求和设计文档，通常由 to-spec 产出。
 
 ## Functional Requirements
 
-**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入规格先把 to-tickets 列为"future imports"（commit 0f3ede7，18:21）。
+**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入 spec 先把 to-tickets 列为"future imports"（commit 0f3ede7，18:21）。
 14 分钟后用户说"continue with to-tickets"，commit 8730941 在 18:35 导入（d8d2da7f）。
 
 **PRD-B 注明原作者。** 用户要求的第 1 条是"import 这个skill 著名作者"，即注明作者（d8d2da7f，17:22）。

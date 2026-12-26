@@ -36,7 +36,7 @@ last_verified: 2026-12-14
 | `raw/m1.md`、`raw/m2.md` | 内容完全相同，都被 design 引用 |
 | 子 feature 目录下的 `raw/n.md` | 旧，没有引用 |
 | `raw/long.md` | 旧，300 行；design 用锚点引用了其中一节 |
-| `raw/conclusion.md` | 旧，没有引用；里面写着一条规格里没有的决定 |
+| `raw/conclusion.md` | 旧，没有引用；里面写着一条 spec 里没有的决定 |
 | `research/h.md` | 提交到 git，最后一次提交在 100 天前，没有引用 |
 
 测试仓库还有第二个工作目录，里面有一份没提交的文档，引用了 `raw/p.md`（旧，别处没有引用）。

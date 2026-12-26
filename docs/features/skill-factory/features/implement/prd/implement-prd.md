@@ -39,7 +39,7 @@ spec 是需求和设计文档；ticket 是拆好的一张张执行工单。
 
 ## Functional Requirements
 
-**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入规格先把 implement 列为"future imports"（commit 0f3ede7，18:21）。
+**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入 spec 先把 implement 列为"future imports"（commit 0f3ede7，18:21）。
 随后用户说"continue importing to-spec"（18:34）和"continue with to-tickets"（18:35），commit 12c7dce 在 18:36 导入 implement。
 要求导入 implement 的那句原话没有找到，属于 UNKNOWN。
 

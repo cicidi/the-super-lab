@@ -32,7 +32,7 @@ last_verified: 2026-12-26
 
 **PRD-A 三个角色。** 每一轮有反方、正方、裁判，各由一个新的 agent 担任，由主 agent 统筹（旧决策 0116）。
 
-**PRD-B 对象不只是规格。** 可以是文档、计划、方案推荐、查资料的结论或根因判断（agent 定，[ARD-B](../decision-history/devil-advocate-decision-history.md#ard-b)）。
+**PRD-B 对象不只是 spec。** 可以是文档、计划、方案推荐、查资料的结论或根因判断（agent 定，[ARD-B](../decision-history/devil-advocate-decision-history.md#ard-b)）。
 
 **PRD-C 每条意见带证据。** 反方的每一条写明主张、证据和影响大小；没有证据的由裁判驳回。
 
@@ -50,7 +50,7 @@ last_verified: 2026-12-26
 
 ## Out of Scope
 
-- 按规格标准审查文档、验收做完的工作：用 spec-review。
+- 按 spec 标准审查文档、验收做完的工作：用 spec-review。
 - 代码审查：用 matt-code-review。
 - 查出一个结论：用 research。本 skill 只挑战已经有的结论。
 
