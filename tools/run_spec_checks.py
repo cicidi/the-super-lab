@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -55,6 +56,12 @@ def _repo_of(target: Path) -> Path:
     return next((p for p in path.parents if path.is_relative_to(p / "docs/features")), current_repo())
 
 
+def _inside(path: Path) -> tuple[str, ...]:
+    """The folders of a path inside its project. The project itself may stand under a folder named raw."""
+    whole = Path(os.path.abspath(path)).as_posix()  # not resolve(): a link may point out of the project
+    return Path(whole.rpartition("/docs/features/")[2]).parts
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     flags = {a for a in sys.argv[1:] if a.startswith("-")}
@@ -92,10 +99,11 @@ def main() -> None:
     findings.extend(check_parent_complete(target))  # parent only; relative paths ok
     # Research features under the target, the target itself included (research-standard design).
     for feature in [target, *sorted(p for p in target.rglob("*") if p.is_dir())] if target.is_dir() else []:
-        if "/raw/" not in feature.as_posix() and is_research_feature(feature):
+        if "raw" not in _inside(feature) and is_research_feature(feature):
             findings.extend(check_research_feature(feature))
-    for path in sorted(target.rglob("*.md")):
-        if path.name.startswith("._") or "/raw/" in path.as_posix() or ".scratch" in path.as_posix():
+    for path in [target] if target.is_file() else sorted(target.rglob("*.md")):
+        inside = _inside(path)
+        if path.name.startswith("._") or "raw" in inside or ".scratch" in inside:
             continue
         if path.resolve() in EXEMPT:
             continue

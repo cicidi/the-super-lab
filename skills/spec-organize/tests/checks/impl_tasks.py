@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from checks.frontmatter import Finding, _parse_frontmatter
+from checks.frontmatter import Finding, _parse_frontmatter, without_fences
 
 _DONE = re.compile(r"Done when|Verify:|完成标准")
 # No `\b`: `IMPL-K的…` (CJK right after the id) must still match.
@@ -45,11 +45,13 @@ def check_impl_tasks(path: Path, text: str | None = None) -> list[Finding]:
     fm = _parse_frontmatter(raw)
     if not fm or fm.get("type") != "impl-plan":
         return []
-    parts = re.split(r"(?m)^## (IMPL-[A-Z]+)\b", raw)
+    parts = re.split(r"(?m)^## (IMPL-[A-Z]+)\b", without_fences(raw))
     findings: list[Finding] = []
     tasks: dict[str, str] = {}
     for i in range(1, len(parts), 2):
         ident, body = parts[i], parts[i + 1] if i + 1 < len(parts) else ""
+        if ident in tasks:
+            findings.append(Finding("impl_tasks", str(path), f"{ident} is used for more than one task"))
         tasks[ident] = re.split(r"(?m)^## ", body, maxsplit=1)[0]
         if not _DONE.search(body):
             findings.append(

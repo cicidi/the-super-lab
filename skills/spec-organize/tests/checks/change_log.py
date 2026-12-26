@@ -66,7 +66,7 @@ def check_change_log(path: Path, text: str | None = None) -> list[Finding]:
     fm = _parse_frontmatter(raw)
     if not fm:
         return []
-    headings = HEADING.findall(raw)
+    headings = HEADING.findall(without_fences(raw))
     if not headings:
         return []
     # A report is about one event and may go without a Change Log (document-standard DSGN-O).

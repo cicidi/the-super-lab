@@ -7,13 +7,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from checks.doc_types import ALL_ID_PREFIXES
+from checks.frontmatter import without_fences
 
 _PREFIX = "|".join(ALL_ID_PREFIXES + ("OQ",))
 # Bare numeric or pseudo-prefix permanent IDs (sample patterns)
 # Permanent requirement-style IDs with numeric suffix (not norm examples in prose).
 BAD = re.compile(
     rf"^\s*(?:[-*]|\d+\.)?\s*\*\*(?:{_PREFIX})-\d+\*\*"
-    rf"|^\s*\|\s*(?:{_PREFIX})-\d+\s*\|"
+    rf"|^\s*\|\s*(\*\*)?(?:{_PREFIX})-\d+(?(1)\*\*)\s*\|"
+    rf"|^#{{2,6}}\s+(?:\*\*)?(?:{_PREFIX})-\d+\b"
 )
 
 
@@ -29,7 +31,7 @@ def check_ids(path: Path, text: str | None = None) -> list[Finding]:
     if "docs/features/" not in path.as_posix():
         return []
     findings: list[Finding] = []
-    for i, line in enumerate(raw.splitlines(), 1):
+    for i, line in enumerate(without_fences(raw, blank=True).splitlines(), 1):
         m = BAD.search(line)
         if m:
             findings.append(

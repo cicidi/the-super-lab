@@ -87,7 +87,7 @@ def _entry_stems(feature_root: Path) -> list[tuple[str, str]]:
             continue
         if rel.startswith("features/"):
             continue
-        if path.name.startswith("._") or "/raw/" in path.as_posix():
+        if path.name.startswith("._") or "/raw/" in f"/{rel}":
             continue
         if path.parent.name not in COMMITTED_TYPES:
             continue

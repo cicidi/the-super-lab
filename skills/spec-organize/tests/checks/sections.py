@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import re
 from pathlib import Path
 
-from checks.frontmatter import _parse_frontmatter
+from checks.frontmatter import _parse_frontmatter, without_fences
 
 REQUIRED: dict[str, tuple[str, ...]] = {
     "prd": (
@@ -111,7 +111,7 @@ def check_sections(path: Path, text: str | None = None) -> list[Finding]:
         need = REQUIRED.get(t)
     if not need:
         return []
-    heads = _headings(raw)
+    heads = _headings(without_fences(raw))
     rel = str(path)
     findings: list[Finding] = []
     part = _PART.match(path.name)
