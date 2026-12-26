@@ -111,7 +111,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 来源：reader PRD 的 PRD-C。
 
-左侧目录显示层级和序号：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to、10 sub-feature。design 的分篇和汇编页放在 3 下面。sub-feature 单独成一组，在 10 下面逐个展开。pipeline 在左侧目录里没有单独的页面，它的内容收在汇编页里（[ARD-BI](../../../decision-history/spec-driven-development-decision-history.md#ard-bi)）。
+左侧目录显示层级和序号：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to、10 sub-feature。design 的分篇和汇编页放在 3 下面。sub-feature 单独成一组，在 10 下面逐个展开。pipeline 在左侧目录里没有单独的页面，它的内容收在汇编页里（[ARD-BI](../../../decision-history/spec-driven-development-decision-history.md#ard-bi)）。打开页面时目录全部收起（[ARD-DM](../../../decision-history/spec-driven-development-decision-history.md#ard-dm)）。
 
 #### DSGN-N-D — 视觉和技术要求
 
@@ -248,3 +248,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 2026-12-13 | DSGN-N-F：build 号只印在首页上（parent ARD-CX） |
 | 2026-12-13 | 网站部署到本机，不用 GitHub Pages（ARD-DA） |
 | 2026-12-26 | DSGN-N-F：建站脚本加 `--root` 和 `--out`，可以给别的项目生成网站 |
+| 2026-12-26 | 左侧目录默认全部收起（ARD-DM） |
