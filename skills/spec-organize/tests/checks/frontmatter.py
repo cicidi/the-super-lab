@@ -69,9 +69,30 @@ def check_frontmatter(path: Path, text: str | None = None) -> list[Finding]:
     return findings
 
 
-_FENCE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.S | re.M)
+_FENCE = re.compile(r"(`{3,}|~{3,})(.*)$")
+
+
+def fence_end(lines: list[str], i: int) -> int | None:
+    """None when line `i` opens no code fence; else the index of its closing line, or len(lines) when it never closes."""
+    opener = _FENCE.match(lines[i])
+    if not opener:
+        return None
+    mark = opener.group(1)
+    for end in range(i + 1, len(lines)):
+        closer = _FENCE.match(lines[end])
+        if closer and closer.group(1)[0] == mark[0] and len(closer.group(1)) >= len(mark) and not closer.group(2).strip():
+            return end
+    return len(lines)
 
 
 def without_fences(raw: str) -> str:
-    """The text with fenced code blocks removed: an example in a fence is not a section of the doc."""
-    return _FENCE.sub("", raw)
+    """The text with closed code fences removed: an example in a fence is not a section of the doc."""
+    lines, kept, i = raw.splitlines(), [], 0
+    while i < len(lines):
+        end = fence_end(lines, i)
+        if end is None or end == len(lines):
+            kept.append(lines[i])
+            i += 1
+        else:
+            i = end + 1
+    return "\n".join(kept) + "\n"

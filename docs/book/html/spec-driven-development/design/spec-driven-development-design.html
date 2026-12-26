@@ -197,7 +197,7 @@
 </tr></thead><tbody>
 <tr>
 <td>单次上限</td>
-<td>两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）</td>
+<td>两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J）</td>
 </tr>
 <tr>
 <td>超出时</td>
@@ -375,35 +375,35 @@
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（<a href="../decision-history/spec-driven-development-decision-history.html#ard-c">ARD-C</a> 要求 skill 能独立带走）</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-I">ARD-I</a>），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>产品级成功指标怎么量、基线是多少（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>）</td>
-<td>延后（<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）</td>
+<td>延后（<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。留着：<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-N">ARD-N</a> 已写明延后，基线数字没有人统计过</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表</td>
-<td>wayfinder 已写进（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）；其他工具未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>有 <code>CLAUDE.local.md</code> 就只写它（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>），但它不提交，别人克隆仓库拿不到 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 的规则。要不要另外在提交的文件里留一份？</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CG">ARD-CG</a></td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -417,7 +417,7 @@
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>spec-organize 的 Lint 修不修死链（tracker #94）？<code>skills/spec-organize/SKILL.md:417</code> 在 Sync 里写 &quot;Formatting and dead links are Lint&#x27;s to fix&quot;；<code>:356</code> 到 <code>:358</code> Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾</td>
-<td>未定，SKILL.md 先不改。让 Lint 修：要定目标不存在的链接改成什么；<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BV">ARD-BV</a> 举的格式类例子只有标题写法和 frontmatter 字段。只报告：改 <code>:417</code> 一句，死链由 spec-write 改</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；<a href="../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 已改</td>
 <td>cicidi</td>
 <td>否</td>
 </tr>
@@ -1135,6 +1135,10 @@
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：验收时 <span class="lvl lvl--must">MUST</span> 全过就通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a>、C、D、E、G 由 agent 定下（用户说「别再问我了」）；<a class="id-ref" href="#QUES-B">QUES-B</a> 仍延后</td>
 </tr>
 </tbody></table></div>
       </div>

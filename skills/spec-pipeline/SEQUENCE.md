@@ -15,14 +15,14 @@ sequenceDiagram
   U->>P: start / lost context
   P->>P: read map issue and latest Handoff (tracker)
   alt Create
-    P->>U: confirm feature slug
-    P->>P: feature create (walter-worker)
+    P->>U: propose a working name
   else Map
     P->>U: interview (MUST)
     opt pluggable map
       P->>P: wayfinder / research interview
     end
-    P->>U: confirm before new paths
+    P->>U: confirm name and split
+    P->>P: feature create (walter-worker)
   else Converge
     loop PRD design decision-history
       P->>W: prose edits

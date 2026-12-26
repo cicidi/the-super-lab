@@ -331,7 +331,7 @@ its tickets with the process above.
 
 ### claim — before the first edit on a brief or ticket
 
-1. Read the issue: `gh issue view <n> --json labels,comments`.
+1. Read the issue: `gh issue view <n> --json state,labels,comments`. It is closed → **stop** and report it; reopening is the user's call.
 2. It has the `claimed` label → find the newest comment starting `claimed-by:`. If that claim is
    under 24 hours old **and** no comment starting `handed-off:` came after it, **stop**: report who
    holds it. Otherwise it was handed off or is stale; take it over and say so in the report.
@@ -460,7 +460,7 @@ handoff format are the ones above. There is no host label and no wayfinder map o
 
 - **ticket:** same condition as above. Create a Task as in the adapter, `parent` the Epic, label
   `spec-ticket-<f>`, same body.
-- **claim:** `GET /rest/api/3/issue/<key>?fields=labels,status` and the comments; held by a live claim
+- **claim:** `GET /rest/api/3/issue/<key>?fields=labels,status` and the comments; already in a done status, or held by a live claim
   → stop. Otherwise add `claimed`, comment `claimed-by: …`, read the comments again and apply the race
   rule. Then move to in progress; no such transition → skip it and say so.
 - **done:** move to done; no such transition → stop and report that a person must close it. Then

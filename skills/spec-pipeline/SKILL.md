@@ -56,7 +56,7 @@ Illustrations, not gold. `blocking: true` stops Downstream. `blocking: false` do
 
 ### Step 1: Create (when needed)
 
-- Run **feature create** (walter-worker) or confirm existing `<f>`.
+- Pick a working name, or confirm the existing `<f>`. Create no directory yet: **feature create** (walter-worker) runs in Map, after the human confirms the name and split (PIPE-C, PIPE-D step 5).
 - Capture rough PRD and search/context in the wayfinder map; the CLAUDE layer stores only the map issue (ARD-CG, ARD-CT).
 
 ### Step 2: Map (when splitting or unknowns)
@@ -91,7 +91,7 @@ When the user wants a **readable spec bundle** or after major spec updates:
 3. Assemble rich HTML (tabs, cards, tables, flows) — **not** md fetch/preview.
 4. Write `docs/book/html/<parent>/<parent>-reader.html`. Other spec HTML uses the same path as its markdown under `docs/book/html/`. Canonical footers per tab.
 5. Match initiative summary HTML styling when present.
-6. For SDD parent, may run `python3 tools/build_sdd_reader.py` then `python3 tools/validate_sdd_reader.py` after `.md` updates.
+6. For SDD parent, may run `python3 tools/build_sdd_reader.py` then `python3 tools/validate_sdd_reader.py` after `.md` updates. Validate fails → fix what it reports and build again; if you cannot, stop and report, and do not commit that reader.
 
 Do not treat the HTML as source of truth. If assembly exposes a spec error, **ask the human** → update **spec** first → regenerate reader → then skills.
 

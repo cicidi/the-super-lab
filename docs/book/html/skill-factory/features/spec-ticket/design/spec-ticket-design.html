@@ -563,7 +563,9 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：claim&quot;])
-  c1[[&quot;1. 读这个 issue：&lt;br/&gt;gh issue view N --json labels,comments&quot;]]
+  c1[[&quot;1. 读这个 issue：&lt;br/&gt;gh issue view N --json state,labels,comments&quot;]]
+  closed{&quot;issue 已经关闭了吗？&quot;}
+  stopClosed([&quot;停止：报告它已经关闭；&lt;br/&gt;要不要重新打开由用户定&quot;])
   has{&quot;它有 claimed 标签吗？&quot;}
   c2[&quot;2. 找出以 claimed-by: 开头的&lt;br/&gt;最新一条评论&quot;]
   live{&quot;那次认领还不到 24 小时，并且它之后&lt;br/&gt;没有以 handed-off: 开头的评论吗？&quot;}
@@ -575,7 +577,9 @@ flowchart TD
   lost([&quot;停止：你没抢到；写评论&lt;br/&gt;released: BRANCH @ WORKTREE；&lt;br/&gt;最早的有效认领算数&quot;])
   done([&quot;结束：认领成功&quot;])
   start --&gt; c1
-  c1 --&gt; has
+  c1 --&gt; closed
+  closed --&gt;|&quot;是&quot;| stopClosed
+  closed --&gt;|&quot;否&quot;| has
   has --&gt;|&quot;是&quot;| c2
   has --&gt;|&quot;否&quot;| c3
   c2 --&gt; live
@@ -699,8 +703,8 @@ flowchart TD
   tk[[&quot;建一张 Task，parent 是 Epic，&lt;br/&gt;标签 spec-ticket-F&quot;]]
   ho[[&quot;在 Epic 上写 Handoff 评论；在每张没做完的&lt;br/&gt;工单上写 handed-off: 评论&quot;]]
   rs[[&quot;读 Epic 最新的 Handoff 评论，列出带 claimed、&lt;br/&gt;还没完成的工单；写 branch: 评论；给出回顾&quot;]]
-  held{&quot;有 claimed 标签，而且认领&lt;br/&gt;还有效吗（24 小时内、之后&lt;br/&gt;没有 handed-off:）？&quot;}
-  halt([&quot;停止：报告是谁认领的&quot;])
+  held{&quot;已经是「完成」类状态，或者有 claimed 标签&lt;br/&gt;而且认领还有效吗（24 小时内、之后&lt;br/&gt;没有 handed-off:）？&quot;}
+  halt([&quot;停止：报告已完成，或是谁认领的&quot;])
   cl[[&quot;加 claimed 标签，写 claimed-by: 评论&quot;]]
   race{&quot;重读评论：别人更早的&lt;br/&gt;有效认领在前面吗？&quot;}
   lost([&quot;停止：写 released: 评论&quot;])
@@ -858,14 +862,14 @@ flowchart TD
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反&quot;不改已有工单&quot;？</td>
-<td>暂定补边，只加边，不改标题和正文（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不算；只加阻塞边，不改标题和正文（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？</td>
-<td>暂定要（本设计自己的选择，见 Implementation Decisions）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：要，发到 GitHub 或 Jira 之前确认一次清单</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -1009,6 +1013,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>本机实测（夹具 <code>blocking-sub</code> 也跑了，结果符合期望）发现 local 的交接不放手、接手不登记：Flow 的「local tracker」照 GitHub 的规则补齐；已完成的工单不能再认领是 agent 加的</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-E">QUES-E</a>、F 由 agent 定下；GitHub 和 Jira 的 claim 先看工单是不是已经关闭，关闭了就停下（agent 加的，和 local 一致）</td>
 </tr>
 </tbody></table></div>
       </div>

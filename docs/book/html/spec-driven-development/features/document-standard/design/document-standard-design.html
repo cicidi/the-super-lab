@@ -760,28 +760,28 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>所有工具是否都支持 sub-feature 目录和 sub-feature 下的 <code>raw/</code></td>
-<td>部分已查：<code>.gitignore</code> 原来的 <code>docs/features/*/raw/</code> 漏掉了 sub-feature 下的 <code>raw/</code>，已改成 <code>docs/features/**/raw/</code>（parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-P">IMPL-P</a>，已完成）；其他工具未核实</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：本仓库的工具都支持：<a href="../../../../../../../tools/run_sdd_mechanical.sh"><code>tools/run_sdd_mechanical.sh</code></a> 每次都在带 sub-feature 的真实目录上跑并通过。仓库以外的工具没有核实，是 UNKNOWN</td>
 <td>AI 查完人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>行数上限要不要按 feature 的规模分档</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不分档，太长就拆篇</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 的具体数字（800、1,000、600）是否合适</td>
-<td>沿用现值</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：沿用现值</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td><code>raw/</code> 的六个子目录够不够用</td>
-<td>目前够用</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：够用，不加</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -795,35 +795,35 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td><code>report</code> 的建议行数和上限是多少（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
-<td>先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：建议 100 到 400 行，上限 800 行，照现状</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td><code>report</code> 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
-<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。2026-12-14 已照做（<a class="id-ref" href="#DSGN-O">DSGN-O</a>），用户可以改</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：照现状，2026-12-14 已做</td>
 <td>AI 查完人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td><code>report</code> 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
-<td>推迟：等用户的报告样例到了再定（spec-review 2026-12-12）</td>
+<td>推迟：等用户的报告样例到了再定（spec-review 2026-12-12）。留着：要用户的报告样例</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>流程图代码不计入行数上限（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>）以后，一篇文档里的流程图行数要不要另设上限？</td>
-<td>没有设：用户的原话没有给上限。现在最长的一篇全文 2,122 行，计入 334 行</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不另设上限；图太大时按步骤拆成几张</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
 <td>每次改动不超过 10 行、200 字符的上限（parent <a class="id-ref" href="#DSGN-A">DSGN-A</a>），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符</td>
-<td>没有定，现在照样适用。agent 的建议：改一张流程图算一次改动</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：流程图代码不受这个上限管，改一张流程图算一次改动；parent <a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 和 spec-write 已写明</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -1082,6 +1082,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>：<code>## Open Questions</code> 的表不计入行数上限；(&#x27;&#x27;, &#x27;<a class="id-ref" href="#DSGN-E">DSGN-E</a>&#x27;)：未决问题清单放入口 design，不放分篇和别的文件（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a>、B、C、D、F、G、I、J 由 agent 定下；<a class="id-ref" href="#QUES-H">QUES-H</a> 等报告样例</td>
 </tr>
 </tbody></table></div>
       </div>

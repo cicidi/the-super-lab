@@ -115,9 +115,9 @@ flowchart LR
 ```
 
 **DSGN-AI 交付侧的调用。**
-地图上的决策定完以后，按这个顺序交付：spec-ingest 分拣，spec-write 写规格，spec-review 审查，spec-ticket 开工单，auto-tdd 按工单写代码。
+地图上的决策定完以后，按这个顺序交付：spec-ingest 分拣，spec-write 写规格，spec-review 审查，spec-ticket 开工单，implement 按工单实现。
 spec-review 是一道关口，通过了才能开工单。
-implement 是 auto-tdd 的另一个入口：它管读工单、写代码、最后审查，写代码这一步转给 auto-tdd（[implement 的 ARD-F](../features/implement/decision-history/implement-decision-history.md)）。
+implement 管读工单、写代码、最后审查，写代码这一步转给 auto-tdd（[implement 的 ARD-F](../features/implement/decision-history/implement-decision-history.md)）。
 
 ```mermaid
 flowchart LR
@@ -125,7 +125,8 @@ flowchart LR
   SI --> SW[spec-write]
   SW --> SR[spec-review]
   SR --> ST[spec-ticket]
-  ST --> AT[auto-tdd]
+  ST --> IM[implement]
+  IM --> AT[auto-tdd]
   IM[implement] --> AT
   IM --> MCR[matt-code-review]
 ```
@@ -233,3 +234,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 2026-12-25 | spec-publish 一行链到它的 design；加 import-media 一行 |
 | 2026-12-25 | `skill` 一行改名为 skill-builder（ARD-K） |
 | 2026-12-25 | multi-model-team 从目录表移到「已移除」表；DSGN-AQ、DSGN-AT 去掉它的未决项（ARD-L） |
+| 2026-12-25 | DSGN-AI：交付的最后一步写成 implement，写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |

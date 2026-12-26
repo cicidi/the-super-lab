@@ -51,7 +51,7 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> brief。</strong> 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 <code>claimed</code> 标签并评论 <code>claimed-by:</code>（spec-driven-development 的 ARD-CT）。 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 四类 brief。</strong> HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 HITL 的 brief 里，agent 不能替人回答自己提的问题。 research（AFK）由 research 子 agent 查资料；prototype（HITL）做一个粗糙的原型给人看； grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 迷雾和范围外。</strong> 能把问题说精确，就建 brief，哪怕它暂时被阻塞；说不精确，就写进 Not yet specified（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-C">PRD-C</a>）。 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换接口。</strong> 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。lookup 这个接口原名 investigate。 prototype 用 prototype，tracker 用 <code>gh</code> 命令行操作 GitHub Issues。 首次安装时每个接口问一句，回答可以是 keep、use &lt;name&gt; 或 skip；skip 表示那类 brief 不可用。 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-I">QUES-I</a>）。 SKILL.md 说选择会被记下，但没写记在哪里，见 <a class="id-ref" href="#QUES-C">QUES-C</a>。 不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 <code>gh</code> 做法，别的系统停下问用户（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-H">QUES-H</a>）。 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换接口。</strong> 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。lookup 这个接口原名 investigate。 prototype 用 prototype，tracker 用 <code>gh</code> 命令行操作 GitHub Issues。 首次安装时每个接口问一句，回答可以是 keep、use &lt;name&gt; 或 skip；skip 表示那类 brief 不可用。 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-I">QUES-I</a>）。 选择记在项目的 <code>CLAUDE.local.md</code>，一行 <code>wayfinder interfaces:</code>；有这一行就不再问（agent 定，原 <a class="id-ref" href="#QUES-C">QUES-C</a>）。 不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 <code>gh</code> 做法，别的系统停下问用户（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-H">QUES-H</a>）。 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 画地图（第一种调用）。</strong> 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>）。 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。 然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。 最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 <code>raw/research/</code>（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）；原来是放在临时的 <code>research/&lt;name&gt;</code> 分支。 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。到此停止，不亲手解决任何 brief。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 走地图（第二种调用）。</strong> 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-J">PRD-J</a>）。 没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-J">QUES-J</a>）。 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 交付审查关口。</strong> 走地图第 4a 步：task 类 brief 产出了文件、代码或文档时，关闭前必须过审查（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-F">PRD-F</a>）。 <code>.md</code> 文件用 spec-review（688cace 起），代码用 matt-code-review，都没有时用 Claude 默认审查；没通过就修了再审。 其余三类 brief 跳过这一步，因为它们产出的是知识和决策。</p>
@@ -443,7 +443,7 @@ flowchart TD
   exists{&quot;点名的 skill 在项目里存在吗？&quot;}
   useN[&quot;用点名的那个 skill&quot;]
   skip[&quot;这一类 brief 不可用&quot;]
-  rec[&quot;记下这个选择，让 skill&lt;br/&gt;每次调用都能读到&quot;]
+  rec[&quot;记进项目的 CLAUDE.local.md，&lt;br/&gt;wayfinder interfaces: 一行&quot;]
   done([&quot;结束&quot;])
   miss[&quot;告诉用户项目里没有这个 skill&quot;]
   start --&gt; next
@@ -760,7 +760,7 @@ flowchart TD
 </tr>
 <tr>
 <td>安装时的接口选择没处保存，下次调用读不到</td>
-<td>暂无；见 <a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td>记在项目的 <code>CLAUDE.local.md</code>（<a class="id-ref" href="#QUES-C">QUES-C</a>）</td>
 </tr>
 <tr>
 <td>多个会话同时编辑 tracker，抢同一个 brief</td>
@@ -778,7 +778,7 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>定终点（讨论 PRD）要不要做成地图上的第一个 brief（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>）？</td>
-<td>用户 17:27 说&quot;3 yes&quot;，SKILL.md 仍写成一个步骤</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不做成 brief，维持画地图的第 1 步</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -792,14 +792,14 @@ flowchart TD
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>安装时的四个接口选择记在哪里（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>）？</td>
-<td>SKILL.md 说&quot;会记下&quot;，仓库里没有对应配置文件</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：记在项目的 <code>CLAUDE.local.md</code>，一行 <code>wayfinder interfaces:</code>；已有这一行就不再问</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>/grilling 和 doc-review 现在分别指哪个 skill？</td>
-<td>2026-12-12 起 /grilling 并入 research 的访谈方法（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）；此前指 <code>skills/grilling/</code>（grill-with-docs 的 <a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-G">ARD-G</a>）；688cace 已把 doc-review 改成 spec-review</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：/grilling 指 research 的访谈方法，doc-review 指 spec-review</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -813,14 +813,14 @@ flowchart TD
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>完整生命周期示例要不要放进 SKILL.md（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-I">PRD-I</a>）？</td>
-<td>只在已删除的导入规格第 8 节</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不放，SKILL.md 已经够长</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>SDD 里没有地图的小任务，wayfinder 的进度规则（回顾、提交前问审查）还管不管？<code>import-skills/wayfinder/SKILL.md:4-6</code> 的 description 写 &quot;for every spec task that has open decisions: it keeps the progress map in the tracker and asks before commit whether to run spec-review&quot;；<code>:24-25</code> 的 when_to_use 写 &quot;In an SDD repo, also when the user resumes a conversation, asks for progress or a recap, or is about to commit docs&quot;，不分有没有地图；<code>:258-259</code> 的回顾只写 &quot;read the map issue, its latest handoff comment and the committed docs&quot;，没有地图时读什么没有写。</td>
-<td>没有定。spec-driven-development 的 ARD-CT 只写「wayfinder 仍负责进度规则，但只在有要定的事时才建地图」；spec-ticket <code>SKILL.md</code> 的 resume 第 4 步对总 issue（地图或母工单）给回顾。选「都管」：description 去掉 open decisions 的限定，回顾改读总 issue；选「只管有地图的」：when_to_use 加上这个限定，小任务由 spec-write 问审查、spec-ticket 给回顾。问 cicidi（tracker cicidi/agent-job-tracker#94）。</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：都管：有没有地图都给回顾、提交前都问审查；没有地图时读总 issue（母工单）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -948,6 +948,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：仓库没有写明地图操作时，GitHub 照已有做法，别的系统停下问用户；<a class="id-ref" href="#DSGN-F">DSGN-F</a> 和 Flow 照改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a>、C、D、F、G 由 agent 定下：接口选择记在 <code>CLAUDE.local.md</code>；没有地图的小任务也给回顾、也问审查；阻塞问题检查也读子 feature 的清单</td>
 </tr>
 </tbody></table></div>
       </div>

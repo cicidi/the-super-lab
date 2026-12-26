@@ -687,7 +687,9 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：claim"])
-  c1[["1. 读这个 issue：<br/>gh issue view N --json labels,comments"]]
+  c1[["1. 读这个 issue：<br/>gh issue view N --json state,labels,comments"]]
+  closed{"issue 已经关闭了吗？"}
+  stopClosed(["停止：报告它已经关闭；<br/>要不要重新打开由用户定"])
   has{"它有 claimed 标签吗？"}
   c2["2. 找出以 claimed-by: 开头的<br/>最新一条评论"]
   live{"那次认领还不到 24 小时，并且它之后<br/>没有以 handed-off: 开头的评论吗？"}
@@ -699,7 +701,9 @@ flowchart TD
   lost(["停止：你没抢到；写评论<br/>released: BRANCH @ WORKTREE；<br/>最早的有效认领算数"])
   done(["结束：认领成功"])
   start --> c1
-  c1 --> has
+  c1 --> closed
+  closed -->|"是"| stopClosed
+  closed -->|"否"| has
   has -->|"是"| c2
   has -->|"否"| c3
   c2 --> live
@@ -844,8 +848,8 @@ flowchart TD
   tk[["建一张 Task，parent 是 Epic，<br/>标签 spec-ticket-F"]]
   ho[["在 Epic 上写 Handoff 评论；在每张没做完的<br/>工单上写 handed-off: 评论"]]
   rs[["读 Epic 最新的 Handoff 评论，列出带 claimed、<br/>还没完成的工单；写 branch: 评论；给出回顾"]]
-  held{"有 claimed 标签，而且认领<br/>还有效吗（24 小时内、之后<br/>没有 handed-off:）？"}
-  halt(["停止：报告是谁认领的"])
+  held{"已经是「完成」类状态，或者有 claimed 标签<br/>而且认领还有效吗（24 小时内、之后<br/>没有 handed-off:）？"}
+  halt(["停止：报告已完成，或是谁认领的"])
   cl[["加 claimed 标签，写 claimed-by: 评论"]]
   race{"重读评论：别人更早的<br/>有效认领在前面吗？"}
   lost(["停止：写 released: 评论"])
@@ -1001,8 +1005,8 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | QUES-B | 将来接的 Jira 是云版（Jira Cloud）还是自建（Data Center）？ | 已定：只支持云版（ARD-P） | cicidi | no |
 | QUES-C | tracker 配置放在 CLAUDE.local.md 的一行 `tracker:`、缺省用本地，用户同意吗（Q4 未答）？ | 已定：用户 2026-12-07 确认，还可以写仓库名（ARD-T） | cicidi | no |
 | QUES-D | downstream-delivery 的 spec 在新 skill 上线后怎么处理：删除、标为过时，还是改写？ | 已定：原地改写（spec-ingest 的 ARD-N） | cicidi | no |
-| QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 暂定补边，只加边，不改标题和正文（DSGN-H） | cicidi | no |
-| QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 暂定要（本设计自己的选择，见 Implementation Decisions） | cicidi | no |
+| QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不算；只加阻塞边，不改标题和正文（DSGN-H） | cicidi | no |
+| QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要，发到 GitHub 或 Jira 之前确认一次清单 | cicidi | no |
 | QUES-G | tracker 是 jira 时，`ticket`、`claim`、`done`、`handoff`、`resume` 怎么做（tracker #94）？`skills/spec-ticket/SKILL.md:290` 写 "Read the tracker as in step 3"（第 3 步可以得出 jira），但 `:313` 到 `:390` 这五个操作的每条命令都是 `gh`；local 另有 `:392` 一小节，jira 没有 | 已定：用户 2026-12-25 选了补全、不测，出问题再提 issue（ARD-W）；`SKILL.md` 已补 | cicidi | no |
 | QUES-H | SDD 仓库落到 local 的提示，coworker 答 `local` 时也要写吗（tracker #94）？`skills/spec-ticket/SKILL.md:90` 到 `:91` "In an SDD repo …, falling back to `local` is not silent: put it at the top of the report" 写在 Fallback 一段（`:83` 起）里 | 已定：用户 2026-12-25 选了要写；SDD 仓库里结果是 local 时，哪条路得到的都在报告最上面写警告（ARD-V）；`SKILL.md` 已照改 | cicidi | no |
 | QUES-I | tracker 是 local 时，`ticket`（为清楚的小改动开一张工单）怎么做？ | 已定：用户 2026-12-25 说「要补，本机测一遍」；做法见 DSGN-J 和 Flow 的「local tracker」 | cicidi | no |
@@ -1046,3 +1050,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-25 | QUES-G 已定：Flow 加「jira：五个操作」，DSGN-O 写明没有测过（ARD-W） |
 | 2026-12-25 | QUES-I 已定：DSGN-J 和 Flow 补上 local 模式的 `ticket` |
 | 2026-12-25 | 本机实测（夹具 `blocking-sub` 也跑了，结果符合期望）发现 local 的交接不放手、接手不登记：Flow 的「local tracker」照 GitHub 的规则补齐；已完成的工单不能再认领是 agent 加的 |
+| 2026-12-25 | QUES-E、F 由 agent 定下；GitHub 和 Jira 的 claim 先看工单是不是已经关闭，关闭了就停下（agent 加的，和 local 一致） |

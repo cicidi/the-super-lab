@@ -98,7 +98,7 @@ PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 s
 
 PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream：
 
-- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
+- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。检查父 feature 时，每一级子 feature 的清单也要读；检查子 feature 时只读它自己和它下面的（与 spec-ticket 的 ARD-U 相同）。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
 - **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。
 - **PIPE-E-C**：design 列出了它依赖的决定和还没定的事项，并写清了实现需要的接口和边界。实现任务的细节留到 Downstream 再定。
 
@@ -216,7 +216,7 @@ flowchart TD
 flowchart TD
   start(["开始：Step 1：Create（需要时才做）"])
   newf{"F 是一个新的 feature，<br/>还是已经存在？"}
-  fc[["运行 feature create（walter-worker）"]]
+  fc["只起一个暂定名，不建目录；目录在 Map 里<br/>人确认之后才建（PIPE-C、PIPE-D 第 5 步）"]
   conf["确认已经存在的 F"]
   slug[/"检查清单：确认 feature 的 slug，<br/>以及是嵌套放还是并列放"/]
   bg{"需要背景资料吗？（可选）"}
@@ -455,7 +455,7 @@ flowchart TD
   sdd{"6. 这是 SDD 父级，<br/>而且 md 刚更新过吗？"}
   build[["可以运行 python3 tools/build_sdd_reader.py，<br/>然后运行 python3 tools/validate_sdd_reader.py"]]
   pass{"validate 的退出码是 0 吗？"}
-  open(["SKILL.md 没有写"])
+  fixr["按 validate 报的错改生成脚本或 spec，<br/>再生成一次；改不好就停下报告，<br/>不提交没通过的 reader"]
   truth["不要把 HTML 当成事实的来源"]
   done(["结束"])
   start --> trig
@@ -478,7 +478,8 @@ flowchart TD
   sdd -->|"否"| truth
   build --> pass
   pass -->|"是"| truth
-  pass -->|"否（没有写）"| open
+  pass -->|"否"| fixr
+  fixr --> build
   truth --> done
 ```
 
@@ -498,7 +499,7 @@ flowchart TD
   goldp[["eval_preflight.py 和<br/>check_gold_run_scaffold.py（通过：输出 ok 行）"]]
   toReader(["转到：Step 6：HTML reader（可选）"])
   pass{"通过的信号出现了吗？"}
-  open(["PIPE-OPERATIONS.md 没有写"])
+  fixc["改掉报出来的问题，再跑同一项检查；<br/>改不好就停下报告，不进入下一阶段"]
   done(["结束"])
   start --> which
   which -->|"initiative 的总门槛"| gate
@@ -513,7 +514,8 @@ flowchart TD
   must --> pass
   goldp --> pass
   pass -->|"是"| done
-  pass -->|"否（没有写）"| open
+  pass -->|"否"| fixc
+  fixc --> which
 ```
 
 ### 每次改 spec 都要守的规则（MUST）
@@ -630,10 +632,10 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 
 | ID | 问题 | 目前答案 | 负责人 | 阻塞 |
 |---|---|---|---|---|
-| QUES-A | 阶段编排的执行效果怎么测试？（PRD-I） | 规则写没写由 TST-AA 静态检查；执行效果标为 Unverified | 人决定 | 否 |
-| QUES-B | 进度回顾的格式是否适用于所有项目 | 未定 | 人决定 | 否 |
-| QUES-C | 后期的任务管理接入哪个 skill | 未定 | 人决定 | 否 |
-| QUES-D | PIPE-E 的收敛条件，自动检查怎么实现 | 未定 | AI 查完人决定 | 否 |
+| QUES-A | 阶段编排的执行效果怎么测试？（PRD-I） | 规则写没写由 TST-AA 静态检查；执行效果标为 Unverified。留着：执行效果要真人走一遍才知道，这里测不了 | 人决定 | 否 |
+| QUES-B | 进度回顾的格式是否适用于所有项目 | 已定（agent 按用户 2026-12-25「别再问我了」定）：适用于所有用 SDD 的项目 | 人决定 | 否 |
+| QUES-C | 后期的任务管理接入哪个 skill | 已定（agent 按用户 2026-12-25「别再问我了」定）：开工单用 spec-ticket，写代码用 implement | 人决定 | 否 |
+| QUES-D | PIPE-E 的收敛条件，自动检查怎么实现 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不写脚本，由 AI 对着 PIPE-E 的三条逐条看文档；用户 2026-12-25 说过文档是 Markdown，让 AI 自己走 | AI 查完人决定 | 否 |
 
 ## Reversibility
 
@@ -678,3 +680,4 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：进度读写都在 tracker（PIPE-H）；机械检查何时必须（PIPE-G）；改 spec 从 spec-write 开始（PIPE-A-A） |
 | 2026-12-25 | 同一处改动的补充（tracker #94）：Map 图里建目录的是 walter-worker 的 feature create（PIPE-D 第 5 步）；recap 的 lint 和 Step 5 的机械检查写成「脚本或 spec-organize 的 Lint」，条件同 PIPE-G。skill 文件：`SKILL.md` 的 When to Use 改成参考用途、删掉把 pipeline 当成 spec-write 前一道闸的 anti-pattern，`INDEX.md` 不再叫它 Agent entry；`INTEGRATIONS.md`、`RECAP-TEMPLATE.md`、`PIPE-OPERATIONS.md` 的机械检查不再只写 optional；`PHASE-CHECKLISTS.md` 的建目录改成 feature create；`TST-C-RUNBOOK.md:16` 的访谈改成 pipeline 的 Map 步骤（没有工具读它的正文：`tools/check_gold_run_scaffold.py:13` 只查文件在不在） |
+| 2026-12-25 | QUES-B、C、D 由 agent 定下；Create 的图改成只起暂定名、不建目录；补上检查没通过时的两个分支；PIPE-E-A 写明也读子 feature 的清单 |

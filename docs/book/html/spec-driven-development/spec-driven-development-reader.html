@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 7e5133c8 -->
+<!-- SDD reader · source .md · git 2a8c95fc -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -539,7 +539,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr></thead><tbody>
 <tr>
 <td>单次上限</td>
-<td>两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）</td>
+<td>两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J）</td>
 </tr>
 <tr>
 <td>超出时</td>
@@ -717,35 +717,35 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>QUES-A</td>
 <td>交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（<a href="decision-history/spec-driven-development-decision-history.html#ard-c">ARD-C</a> 要求 skill 能独立带走）</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-B</td>
 <td>产品级成功指标怎么量、基线是多少（PRD-G）</td>
-<td>延后（<a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）</td>
+<td>延后（<a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。留着：ARD-N 已写明延后，基线数字没有人统计过</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-C</td>
 <td>以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表</td>
-<td>wayfinder 已写进（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）；其他工具未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-D</td>
 <td>用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-E</td>
 <td>有 <code>CLAUDE.local.md</code> 就只写它（<a href="decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -759,7 +759,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>QUES-G</td>
 <td>spec-organize 的 Lint 修不修死链（tracker #94）？<code>skills/spec-organize/SKILL.md:417</code> 在 Sync 里写 &quot;Formatting and dead links are Lint&#x27;s to fix&quot;；<code>:356</code> 到 <code>:358</code> Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾</td>
-<td>未定，SKILL.md 先不改。让 Lint 修：要定目标不存在的链接改成什么；ARD-BV 举的格式类例子只有标题写法和 frontmatter 字段。只报告：改 <code>:417</code> 一句，死链由 spec-write 改</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；<code>skills/spec-organize/SKILL.md</code> 已改</td>
 <td>cicidi</td>
 <td>否</td>
 </tr>
@@ -1477,6 +1477,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-25</td>
 <td>QUES-H 已定：验收时 MUST 全过就通过（ARD-DK）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -2630,7 +2634,7 @@ flowchart TD
   unres[/&quot;查出来、解释清楚、摆出两边的证据，然后问；&lt;br/&gt;绝不悄悄选一边，绝不默认把 spec&lt;br/&gt;改成和代码一致&quot;/]
   d4[&quot;4. 这个模式里什么都不修&quot;]
   item{&quot;它是哪一类事项？&quot;}
-  fmt[&quot;格式和死链接归 Lint&lt;br/&gt;来修（Mode B）&quot;]
+  fmt[&quot;格式归 Lint 来修（Mode B）；死链接只报告，&lt;br/&gt;由 spec-write 改&quot;]
   tone[&quot;语气和用词属于内容：把每处差别连同&lt;br/&gt;两种写法一起报告；&lt;br/&gt;由 spec-write 来改&quot;]
   d5[&quot;5. 报告每一处语义冲突，写明两种立场&lt;br/&gt;和各自的证据；&lt;br/&gt;不改写任何决定&quot;]
   done([&quot;结束：这个模式不改文件，&lt;br/&gt;所以不追加 Change Log&quot;])
@@ -2803,7 +2807,7 @@ flowchart TD
   des[&quot;读这个 feature 的 design&lt;br/&gt;（系统应该做什么）&quot;]
   api{&quot;有机器可读的契约吗：OpenAPI、protobuf、&lt;br/&gt;GraphQL、JSON Schema、event schema、&lt;br/&gt;AsyncAPI？&quot;}
   apir[&quot;读契约（它的准确形状）；不要在&lt;br/&gt;Markdown spec 里把它再写一遍&quot;]
-  open([&quot;AUTHORITY-BY-CONCERN.md 没有写&quot;])
+  noapi[&quot;没有契约：应该是什么样读 design，&lt;br/&gt;现在是什么样读代码；两边不一致按&lt;br/&gt;「权威来源之间有冲突」处理&quot;]
   db[&quot;读 migration 和 schema 定义&lt;br/&gt;（数据库实际是什么样）&quot;]
   code[&quot;读代码&lt;br/&gt;（系统现在做什么）&quot;]
   tests[&quot;读测试（实现是否满足预期行为）；&lt;br/&gt;一个通过的测试不等于一条需求&quot;]
@@ -2815,7 +2819,8 @@ flowchart TD
   q --&gt;|&quot;当前实现&quot;| code
   q --&gt;|&quot;可执行的验证&quot;| tests
   api --&gt;|&quot;是&quot;| apir
-  api --&gt;|&quot;否（没有写）&quot;| open
+  api --&gt;|&quot;否&quot;| noapi
+  noapi --&gt; done
   des --&gt; done
   apir --&gt; done
   db --&gt; done
@@ -2835,7 +2840,7 @@ flowchart TD
   det{&quot;答案能确定吗？&quot;}
   stop[/&quot;STOP：解释这个冲突，摆出两边的证据，&lt;br/&gt;然后问&quot;/]
   never([&quot;结束：绝不悄悄选一边；预期行为确定之前，&lt;br/&gt;绝不把 spec 或代码改成&lt;br/&gt;和另一边一致&quot;])
-  open([&quot;AUTHORITY-BY-CONCERN.md 没有写&quot;])
+  fix([&quot;结束：报告依据，改不权威的那一边：&lt;br/&gt;spec 由 spec-write 改，代码走正常的&lt;br/&gt;改代码流程；不顺手改&quot;])
   start --&gt; nov
   nov --&gt; w1
   w1 --&gt; w2
@@ -2845,7 +2850,7 @@ flowchart TD
   prod --&gt;|&quot;否&quot;| det
   keep --&gt; det
   det --&gt;|&quot;否&quot;| stop
-  det --&gt;|&quot;是（没有写）&quot;| open
+  det --&gt;|&quot;是&quot;| fix
   stop --&gt; never</pre>
 <h5 id="撞名">撞名</h5>
 <p>按 <code>NAMING.md</code> 画成。</p>
@@ -2865,8 +2870,7 @@ flowchart TD
   logit[&quot;改名是一个决定：记下来，&lt;br/&gt;不悄悄做&quot;]
   file[&quot;让各个方面的名字互不相同&quot;]
   can{&quot;能让它们互不相同吗？&quot;}
-  generic[&quot;feature 的名字太笼统&quot;]
-  open([&quot;NAMING.md 没有写&quot;])
+  generic[/&quot;feature 的名字太笼统：提出一个更具体的&lt;br/&gt;新名字，等人确认后再改名&quot;/]
   done([&quot;结束&quot;])
   start --&gt; s1
   s1 --&gt;|&quot;是&quot;| col
@@ -2888,7 +2892,7 @@ flowchart TD
   file --&gt; can
   can --&gt;|&quot;是&quot;| done
   can --&gt;|&quot;否&quot;| generic
-  generic --&gt; open</pre>
+  generic --&gt; rec</pre>
 <h5 id="内容分级">内容分级</h5>
 <p>按 <code>CONTENT-PRIORITY.md</code> 画成。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -3464,6 +3468,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的</td>
 </tr>
 </tbody></table>
 </div>
@@ -6461,7 +6469,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <h4 id="pipeline-PIPE-E">PIPE-E — Converge（收敛）</h4>
 <p>PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream：</p>
 <ul>
-<li><strong>PIPE-E-A</strong>：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。</li>
+<li><strong>PIPE-E-A</strong>：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。检查父 feature 时，每一级子 feature 的清单也要读；检查子 feature 时只读它自己和它下面的（与 spec-ticket 的 ARD-U 相同）。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。</li>
 <li><strong>PIPE-E-B</strong>：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（<a href="decision-history/spec-driven-development-decision-history.html#ard-z">ARD-Z</a>）。</li>
 <li><strong>PIPE-E-C</strong>：design 列出了它依赖的决定和还没定的事项，并写清了实现需要的接口和边界。实现任务的细节留到 Downstream 再定。</li>
 </ul>
@@ -6641,7 +6649,7 @@ flowchart TD
 flowchart TD
   start([&quot;开始：Step 1：Create（需要时才做）&quot;])
   newf{&quot;F 是一个新的 feature，&lt;br/&gt;还是已经存在？&quot;}
-  fc[[&quot;运行 feature create（walter-worker）&quot;]]
+  fc[&quot;只起一个暂定名，不建目录；目录在 Map 里&lt;br/&gt;人确认之后才建（PIPE-C、PIPE-D 第 5 步）&quot;]
   conf[&quot;确认已经存在的 F&quot;]
   slug[/&quot;检查清单：确认 feature 的 slug，&lt;br/&gt;以及是嵌套放还是并列放&quot;/]
   bg{&quot;需要背景资料吗？（可选）&quot;}
@@ -6850,7 +6858,7 @@ flowchart TD
   sdd{&quot;6. 这是 SDD 父级，&lt;br/&gt;而且 md 刚更新过吗？&quot;}
   build[[&quot;可以运行 python3 tools/build_sdd_reader.py，&lt;br/&gt;然后运行 python3 tools/validate_sdd_reader.py&quot;]]
   pass{&quot;validate 的退出码是 0 吗？&quot;}
-  open([&quot;SKILL.md 没有写&quot;])
+  fixr[&quot;按 validate 报的错改生成脚本或 spec，&lt;br/&gt;再生成一次；改不好就停下报告，&lt;br/&gt;不提交没通过的 reader&quot;]
   truth[&quot;不要把 HTML 当成事实的来源&quot;]
   done([&quot;结束&quot;])
   start --&gt; trig
@@ -6873,7 +6881,8 @@ flowchart TD
   sdd --&gt;|&quot;否&quot;| truth
   build --&gt; pass
   pass --&gt;|&quot;是&quot;| truth
-  pass --&gt;|&quot;否（没有写）&quot;| open
+  pass --&gt;|&quot;否&quot;| fixr
+  fixr --&gt; build
   truth --&gt; done</pre>
 <h4 id="pipeline-任何阶段都能做的检查">任何阶段都能做的检查</h4>
 <p>按 <code>PIPE-OPERATIONS.md</code> 和 <code>INTEGRATIONS.md</code> 画成。</p>
@@ -6888,7 +6897,7 @@ flowchart TD
   goldp[[&quot;eval_preflight.py 和&lt;br/&gt;check_gold_run_scaffold.py（通过：输出 ok 行）&quot;]]
   toReader([&quot;转到：Step 6：HTML reader（可选）&quot;])
   pass{&quot;通过的信号出现了吗？&quot;}
-  open([&quot;PIPE-OPERATIONS.md 没有写&quot;])
+  fixc[&quot;改掉报出来的问题，再跑同一项检查；&lt;br/&gt;改不好就停下报告，不进入下一阶段&quot;]
   done([&quot;结束&quot;])
   start --&gt; which
   which --&gt;|&quot;initiative 的总门槛&quot;| gate
@@ -6903,7 +6912,8 @@ flowchart TD
   must --&gt; pass
   goldp --&gt; pass
   pass --&gt;|&quot;是&quot;| done
-  pass --&gt;|&quot;否（没有写）&quot;| open</pre>
+  pass --&gt;|&quot;否&quot;| fixc
+  fixc --&gt; which</pre>
 <h4 id="pipeline-每次改-spec-都要守的规则must">每次改 spec 都要守的规则（MUST）</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -7024,28 +7034,28 @@ flowchart TD
 <tr>
 <td>QUES-A</td>
 <td>阶段编排的执行效果怎么测试？（PRD-I）</td>
-<td>规则写没写由 TST-AA 静态检查；执行效果标为 Unverified</td>
+<td>规则写没写由 TST-AA 静态检查；执行效果标为 Unverified。留着：执行效果要真人走一遍才知道，这里测不了</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-B</td>
 <td>进度回顾的格式是否适用于所有项目</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：适用于所有用 SDD 的项目</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-C</td>
 <td>后期的任务管理接入哪个 skill</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：开工单用 spec-ticket，写代码用 implement</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-D</td>
 <td>PIPE-E 的收敛条件，自动检查怎么实现</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不写脚本，由 AI 对着 PIPE-E 的三条逐条看文档；用户 2026-12-25 说过文档是 Markdown，让 AI 自己走</td>
 <td>AI 查完人决定</td>
 <td>否</td>
 </tr>
@@ -7195,6 +7205,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>同一处改动的补充（tracker #94）：Map 图里建目录的是 walter-worker 的 feature create（PIPE-D 第 5 步）；recap 的 lint 和 Step 5 的机械检查写成「脚本或 spec-organize 的 Lint」，条件同 PIPE-G。skill 文件：<code>SKILL.md</code> 的 When to Use 改成参考用途、删掉把 pipeline 当成 spec-write 前一道闸的 anti-pattern，<code>INDEX.md</code> 不再叫它 Agent entry；<code>INTEGRATIONS.md</code>、<code>RECAP-TEMPLATE.md</code>、<code>PIPE-OPERATIONS.md</code> 的机械检查不再只写 optional；<code>PHASE-CHECKLISTS.md</code> 的建目录改成 feature create；<code>TST-C-RUNBOOK.md:16</code> 的访谈改成 pipeline 的 Map 步骤（没有工具读它的正文：<code>tools/check_gold_run_scaffold.py:13</code> 只查文件在不在）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>QUES-B、C、D 由 agent 定下；Create 的图改成只起暂定名、不建目录；补上检查没通过时的两个分支；PIPE-E-A 写明也读子 feature 的清单</td>
 </tr>
 </tbody></table>
 </div>
@@ -7971,28 +7985,28 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>QUES-A</td>
 <td>所有工具是否都支持 sub-feature 目录和 sub-feature 下的 <code>raw/</code></td>
-<td>部分已查：<code>.gitignore</code> 原来的 <code>docs/features/*/raw/</code> 漏掉了 sub-feature 下的 <code>raw/</code>，已改成 <code>docs/features/**/raw/</code>（parent impl-plan 的 IMPL-P，已完成）；其他工具未核实</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：本仓库的工具都支持：<code>tools/run_sdd_mechanical.sh</code> 每次都在带 sub-feature 的真实目录上跑并通过。仓库以外的工具没有核实，是 UNKNOWN</td>
 <td>AI 查完人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-B</td>
 <td>行数上限要不要按 feature 的规模分档</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不分档，太长就拆篇</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-C</td>
 <td>DSGN-B 的具体数字（800、1,000、600）是否合适</td>
-<td>沿用现值</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：沿用现值</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-D</td>
 <td><code>raw/</code> 的六个子目录够不够用</td>
-<td>目前够用</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：够用，不加</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -8006,35 +8020,35 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>QUES-F</td>
 <td><code>report</code> 的建议行数和上限是多少（DSGN-O）？</td>
-<td>先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：建议 100 到 400 行，上限 800 行，照现状</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-G</td>
 <td><code>report</code> 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？</td>
-<td>agent 的建议：<code>.gitignore</code> 忽略 <code>report/</code>，要提交的那一份用 <code>git add -f</code>，网站跳过被忽略的文件。2026-12-14 已照做（DSGN-O），用户可以改</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：照现状，2026-12-14 已做</td>
 <td>AI 查完人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-H</td>
 <td><code>report</code> 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？</td>
-<td>推迟：等用户的报告样例到了再定（spec-review 2026-12-12）</td>
+<td>推迟：等用户的报告样例到了再定（spec-review 2026-12-12）。留着：要用户的报告样例</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-I</td>
 <td>流程图代码不计入行数上限（ARD-DH）以后，一篇文档里的流程图行数要不要另设上限？</td>
-<td>没有设：用户的原话没有给上限。现在最长的一篇全文 2,122 行，计入 334 行</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不另设上限；图太大时按步骤拆成几张</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
 <tr>
 <td>QUES-J</td>
 <td>每次改动不超过 10 行、200 字符的上限（parent DSGN-A），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符</td>
-<td>没有定，现在照样适用。agent 的建议：改一张流程图算一次改动</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：流程图代码不受这个上限管，改一张流程图算一次改动；parent DSGN-A、<code>SPEC-STANDARD.md</code> 和 spec-write 已写明</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -8293,6 +8307,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-25</td>
 <td>DSGN-B：<code>## Open Questions</code> 的表不计入行数上限；(&#x27;&#x27;, &#x27;DSGN-E&#x27;)：未决问题清单放入口 design，不放分篇和别的文件（parent ARD-DJ）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>QUES-A、B、C、D、F、G、I、J 由 agent 定下；QUES-H 等报告样例</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

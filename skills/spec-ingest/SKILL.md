@@ -95,9 +95,9 @@ Do not design test seams yourself (ARD-G).
 ## 4. Pick the target feature (DSGN-D)
 
 Find the existing `docs/features/<f>/` each item belongs to. If none fits, do not create a
-directory: propose a working name and wait for the human to confirm it (SDD ARD-CH).
-A repo with no `docs/features/` at all takes the same path: after the human confirms the name,
-spec-write creates the first feature directory. If the human does not want spec docs in this
+directory: propose a working name, write it in the sort table, and have it confirmed in step 6 (SDD ARD-CH).
+A repo with no `docs/features/` at all takes the same path: after step 6 confirms the name,
+spec-write creates the first feature directory. If the human then says they do not want spec docs in this
 repo, stop. Do not publish the spec as a tracker issue instead (ARD-M).
 
 Do **not** decide new doc vs edit, which doc is the authority, or how to resolve a conflict —
@@ -128,8 +128,8 @@ No target-file or action column. Permanent IDs (PRD-A …) are assigned by spec-
 
 ## 6. Confirm once (DSGN-H)
 
-Show the table and ask one question: is the sorting right? The user may change a row's type
-or feature, delete rows, and settle `待定` rows. Do not ask for new facts. No confirmation →
+Show the table and ask one question: are the sorting and the feature name right? The user may give another
+name, change a row's type or feature, delete rows, and settle `待定` rows. Do not ask for new facts. No confirmation →
 stop; no spec doc is written (the sort table stays as a local draft).
 
 ## 7. Hand off to spec-write (DSGN-F)

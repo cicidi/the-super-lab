@@ -66,7 +66,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 一个条目归不进任何一行，或同时像两行时，标"待定"，在分拣表里请用户选（DSGN-H）。
 
 **DSGN-D 目标 feature。** 先找条目属于哪个已有的 `docs/features/<f>/`。
-没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，等人确认（SDD 的 ARD-CH）。
+没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，写进分拣表，到 DSGN-H 一起确认（SDD 的 ARD-CH）。
 确认前，分拣表放在 `docs/state/spec-ingest-<暂定名>/` 下，不提交；地图已搬进 tracker（SDD 的 ARD-CT，ARD-J）。
 仓库里还没有 `docs/features/` 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（ARD-M）。
 
@@ -84,7 +84,7 @@ spec-write 照常遵守每次编辑不超过 10 行、200 字符的规则；表�
 to-spec 第 2 步的"测试接缝确认"去掉（ARD-G）：设计接缝是新的设计工作，不是分拣。
 输入里已有的接缝或测试说法，按 DSGN-C 分到 design 的 Testing Decisions 或 test-plan。
 
-**DSGN-H 写入前确认一次。** spec-ingest 把分拣表给用户看，只问一件事：分得对不对。
+**DSGN-H 写入前确认一次。** spec-ingest 把分拣表给用户看，只问一次：分得对不对，feature 名字对不对。
 用户可以改某行的去向、删行、裁定"待定"的行。确认后才交给 spec-write（ARD-F）。
 用户不确认，spec-ingest 就停在这里，什么都不写。
 
@@ -223,10 +223,7 @@ flowchart TD
   start(["开始：4. 选目标 feature"])
   s4["4. 找出每个条目所属的、<br/>已经存在的 docs/features/F/"]
   fits{"有合适的现有 feature 吗？"}
-  propose[/"不要建目录：提出一个暂定名，<br/>等人来确认"/]
-  ans{"人怎么回答？"}
-  stopNo(["停止：不要改成把 spec<br/>发成 tracker issue"])
-  open(["SKILL.md 没有写"])
+  propose["不要建目录：提出一个暂定名，写进分拣表；<br/>到第 6 步和分拣表一起确认"]
   leave["不要决定是新建文档还是改现有文档、<br/>哪个文档说了算、冲突怎么解决：<br/>这些由 spec-write 在它自己的步骤里做"]
   s5["5. 写分拣表（被 gitignore 忽略）：没有<br/>目标文件列和动作列；<br/>永久 ID 由 spec-write 分配"]
   conf{"feature 已经确认了吗？"}
@@ -237,10 +234,7 @@ flowchart TD
   s4 --> fits
   fits -->|"是"| leave
   fits -->|"否，或者仓库里根本<br/>没有 docs/features/"| propose
-  propose --> ans
-  ans -->|"确认这个名字（没有 docs/features/ 时，<br/>之后由 spec-write 创建<br/>第一个 feature 目录）"| leave
-  ans -->|"不想在这个仓库里<br/>放 spec 文档"| stopNo
-  ans -->|"其他回答（没有写）"| open
+  propose --> leave
   leave --> s5
   s5 --> conf
   conf -->|"是"| pathF
@@ -255,9 +249,10 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：6. 确认一次"])
-  s6[/"6. 把表给用户看，只问一个问题：<br/>分拣对吗？不要索取新的事实"/]
+  s6[/"6. 把表给用户看，只问一个问题：分拣和<br/>feature 名字对吗？不要索取新的事实"/]
+  stopNo(["停止：不要改成把 spec<br/>发成 tracker issue"])
   ok{"用户确认了吗？"}
-  apply["按用户的改动来改：某一行的类型<br/>或 feature、删掉的行、<br/>定下来的未定行"]
+  apply["按用户的改动来改：某一行的类型<br/>或 feature、删掉的行、<br/>定下来的未定行；用户给了别的名字<br/>就用那个名字"]
   stop(["停止：不写任何 spec 文档；分拣表<br/>作为本地草稿留着"])
   s7[["7. 调用 spec-write，带上分拣表的路径、<br/>目标 feature 或已确认的名字、<br/>输入清单和 UNKNOWN 清单"]]
   s8["8. 报告：每种文档类型有几个条目、spec-write<br/>新建或改了哪些文档、UNKNOWN 清单、新的 QUES、<br/>被拒绝的输入和原因；<br/>不开 tracker issue"]
@@ -269,6 +264,7 @@ flowchart TD
   ok -->|"是"| s7
   ok -->|"是，但改了<br/>一些行"| apply
   ok -->|"没有确认"| stop
+  ok -->|"不想在这个仓库里<br/>放 spec 文档"| stopNo
   apply --> s7
   s7 --> s8
   s8 --> tick
@@ -348,9 +344,9 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 |---|---|---|---|---|
 | QUES-A | spec-ingest 和 spec-ticket 上线后，`docs/features/downstream-delivery/` 怎么处理：删、合并进 skill-factory，还是标成废弃？ | 已定：原地改写，discovery-research 的 PRD-B 一并改（ARD-N） | cicidi | no |
 | QUES-B | 去掉接缝确认（ARD-G）、不建 issue（ARD-H）这两条 agent 推荐，用户是否同意？ | agent 推荐，待审；spec 本身的工单已定：spec-ticket 的 ARD-O（每个 feature 一张母工单） | cicidi | no |
-| QUES-C | 扫描版 pdf 要不要先交给 pic-to-txt 做 OCR 再分拣？ | 第一版停下报告（DSGN-A） | cicidi | no |
-| QUES-D | 分拣表在 spec-write 写完后保留还是删除？ | 留在 `raw/state/spec-ingest/`，不提交（ARD-J） | cicidi | no |
-| QUES-E | 暂定名什么时候由人确认（tracker #94）？`skills/spec-ingest/SKILL.md:98` 写 "propose a working name and wait for the human to confirm it"；`:110`、`:116` 却给了 "(proposed, not confirmed)" 时的路径和表头；`:129` 的标题是 "Confirm once"；`:137` 交接时写 "the target feature (or confirmed name)"，本篇 DSGN-F 写的却是"目标 feature 名（或暂定名）" | 未定，SKILL.md 先不改。在第 4 步问：第 5 步"未确认"的路径用不上，一共问两次。并进第 6 步：只问一次，第 4 步的"等"只表示不建目录。留给 spec-write：交接带暂定名，`:137` 的 "confirmed name" 要改。已有的依据只到这一步：确认前可以先写分拣表（DSGN-D、ARD-J） | cicidi | no |
+| QUES-C | 扫描版 pdf 要不要先交给 pic-to-txt 做 OCR 再分拣？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：照第一版：停下报告，并建议先用 pic-to-txt 转成文字，不自动转 | cicidi | no |
+| QUES-D | 分拣表在 spec-write 写完后保留还是删除？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留，不提交（ARD-J） | cicidi | no |
+| QUES-E | 暂定名什么时候由人确认（tracker #94）？`skills/spec-ingest/SKILL.md:98` 写 "propose a working name and wait for the human to confirm it"；`:110`、`:116` 却给了 "(proposed, not confirmed)" 时的路径和表头；`:129` 的标题是 "Confirm once"；`:137` 交接时写 "the target feature (or confirmed name)"，本篇 DSGN-F 写的却是"目标 feature 名（或暂定名）" | 已定（agent 按用户 2026-12-25「别再问我了」定）：并进第 6 步，只问一次；第 4 步只提暂定名、不等；交接时带的是第 6 步确认过的名字 | cicidi | no |
 
 ## Reversibility
 
@@ -372,3 +368,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 加 QUES-E：暂定名什么时候确认，SKILL.md 几处说法对不上（tracker #94），证据不足，先不改 |
+| 2026-12-25 | QUES-C、D、E 由 agent 定下：暂定名并进第 6 步一起确认，只问一次；Flow 照改 |

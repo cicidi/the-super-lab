@@ -491,16 +491,16 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 | ID | 问题 | 目前答案 | 负责人 | 阻塞 |
 |---|---|---|---|---|
-| QUES-A | 所有工具是否都支持 sub-feature 目录和 sub-feature 下的 `raw/` | 部分已查：`.gitignore` 原来的 `docs/features/*/raw/` 漏掉了 sub-feature 下的 `raw/`，已改成 `docs/features/**/raw/`（parent impl-plan 的 IMPL-P，已完成）；其他工具未核实 | AI 查完人决定 | 否 |
-| QUES-B | 行数上限要不要按 feature 的规模分档 | 未定 | 人决定 | 否 |
-| QUES-C | DSGN-B 的具体数字（800、1,000、600）是否合适 | 沿用现值 | 人决定 | 否 |
-| QUES-D | `raw/` 的六个子目录够不够用 | 目前够用 | 人决定 | 否 |
+| QUES-A | 所有工具是否都支持 sub-feature 目录和 sub-feature 下的 `raw/` | 已定（agent 按用户 2026-12-25「别再问我了」定）：本仓库的工具都支持：`tools/run_sdd_mechanical.sh` 每次都在带 sub-feature 的真实目录上跑并通过。仓库以外的工具没有核实，是 UNKNOWN | AI 查完人决定 | 否 |
+| QUES-B | 行数上限要不要按 feature 的规模分档 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不分档，太长就拆篇 | 人决定 | 否 |
+| QUES-C | DSGN-B 的具体数字（800、1,000、600）是否合适 | 已定（agent 按用户 2026-12-25「别再问我了」定）：沿用现值 | 人决定 | 否 |
+| QUES-D | `raw/` 的六个子目录够不够用 | 已定（agent 按用户 2026-12-25「别再问我了」定）：够用，不加 | 人决定 | 否 |
 | QUES-E | 图（Mermaid）在 reader 里怎么渲染，要不要统一 | 用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，`report` 先照做；2026-12-25 起 design 的 `## Flow` 一节也用 Mermaid 流程图（ARD-DH、ARD-DI）。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改 | 人决定 | 否 |
-| QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | 先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改 | 人决定 | 否 |
-| QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | agent 的建议：`.gitignore` 忽略 `report/`，要提交的那一份用 `git add -f`，网站跳过被忽略的文件。2026-12-14 已照做（DSGN-O），用户可以改 | AI 查完人决定 | 否 |
-| QUES-H | `report` 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？ | 推迟：等用户的报告样例到了再定（spec-review 2026-12-12） | 人决定 | 否 |
-| QUES-I | 流程图代码不计入行数上限（ARD-DH）以后，一篇文档里的流程图行数要不要另设上限？ | 没有设：用户的原话没有给上限。现在最长的一篇全文 2,122 行，计入 334 行 | 人决定 | 否 |
-| QUES-J | 每次改动不超过 10 行、200 字符的上限（parent DSGN-A），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符 | 没有定，现在照样适用。agent 的建议：改一张流程图算一次改动 | 人决定 | 否 |
+| QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：建议 100 到 400 行，上限 800 行，照现状 | 人决定 | 否 |
+| QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：照现状，2026-12-14 已做 | AI 查完人决定 | 否 |
+| QUES-H | `report` 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？ | 推迟：等用户的报告样例到了再定（spec-review 2026-12-12）。留着：要用户的报告样例 | 人决定 | 否 |
+| QUES-I | 流程图代码不计入行数上限（ARD-DH）以后，一篇文档里的流程图行数要不要另设上限？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另设上限；图太大时按步骤拆成几张 | 人决定 | 否 |
+| QUES-J | 每次改动不超过 10 行、200 字符的上限（parent DSGN-A），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符 | 已定（agent 按用户 2026-12-25「别再问我了」定）：流程图代码不受这个上限管，改一张流程图算一次改动；parent DSGN-A、`SPEC-STANDARD.md` 和 spec-write 已写明 | 人决定 | 否 |
 
 ## Reversibility
 
@@ -573,3 +573,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 2026-12-16 | DSGN-B、DSGN-C：本地工单从 `.scratch/` 搬到仓库外的 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 DSGN-E） |
 | 2026-12-25 | DSGN-B：Mermaid 流程图代码块不计入行数上限（parent ARD-DH）；插图规则加 Flow 一节的例外（parent ARD-DI）；新增 QUES-I、QUES-J |
 | 2026-12-25 | DSGN-B：`## Open Questions` 的表不计入行数上限；('', 'DSGN-E')：未决问题清单放入口 design，不放分篇和别的文件（parent ARD-DJ） |
+| 2026-12-25 | QUES-A、B、C、D、F、G、I、J 由 agent 定下；QUES-H 等报告样例 |

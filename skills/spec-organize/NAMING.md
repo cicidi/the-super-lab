@@ -60,7 +60,8 @@ Resolve by intent, not by picking a winner:
   distinguishable (a bare `auth` becomes `payment-auth` and `user-auth`), and
   record the rename in the affected feature's `decision-history`
 - **A file collision inside one feature** — make the aspect names distinct; if
-  they cannot be, the feature name is too generic
+  they cannot be, the feature name is too generic: propose a more specific one, wait for the human to
+  confirm it, then rename and record it as above
 
 A rename is a decision. Log it rather than performing it silently, because every
 inbound link and every reader's memory of the old name has to be updated.

@@ -1181,7 +1181,7 @@ flowchart TD
   unres[/&quot;查出来、解释清楚、摆出两边的证据，然后问；&lt;br/&gt;绝不悄悄选一边，绝不默认把 spec&lt;br/&gt;改成和代码一致&quot;/]
   d4[&quot;4. 这个模式里什么都不修&quot;]
   item{&quot;它是哪一类事项？&quot;}
-  fmt[&quot;格式和死链接归 Lint&lt;br/&gt;来修（Mode B）&quot;]
+  fmt[&quot;格式归 Lint 来修（Mode B）；死链接只报告，&lt;br/&gt;由 spec-write 改&quot;]
   tone[&quot;语气和用词属于内容：把每处差别连同&lt;br/&gt;两种写法一起报告；&lt;br/&gt;由 spec-write 来改&quot;]
   d5[&quot;5. 报告每一处语义冲突，写明两种立场&lt;br/&gt;和各自的证据；&lt;br/&gt;不改写任何决定&quot;]
   done([&quot;结束：这个模式不改文件，&lt;br/&gt;所以不追加 Change Log&quot;])
@@ -1354,7 +1354,7 @@ flowchart TD
   des[&quot;读这个 feature 的 design&lt;br/&gt;（系统应该做什么）&quot;]
   api{&quot;有机器可读的契约吗：OpenAPI、protobuf、&lt;br/&gt;GraphQL、JSON Schema、event schema、&lt;br/&gt;AsyncAPI？&quot;}
   apir[&quot;读契约（它的准确形状）；不要在&lt;br/&gt;Markdown spec 里把它再写一遍&quot;]
-  open([&quot;AUTHORITY-BY-CONCERN.md 没有写&quot;])
+  noapi[&quot;没有契约：应该是什么样读 design，&lt;br/&gt;现在是什么样读代码；两边不一致按&lt;br/&gt;「权威来源之间有冲突」处理&quot;]
   db[&quot;读 migration 和 schema 定义&lt;br/&gt;（数据库实际是什么样）&quot;]
   code[&quot;读代码&lt;br/&gt;（系统现在做什么）&quot;]
   tests[&quot;读测试（实现是否满足预期行为）；&lt;br/&gt;一个通过的测试不等于一条需求&quot;]
@@ -1366,7 +1366,8 @@ flowchart TD
   q --&gt;|&quot;当前实现&quot;| code
   q --&gt;|&quot;可执行的验证&quot;| tests
   api --&gt;|&quot;是&quot;| apir
-  api --&gt;|&quot;否（没有写）&quot;| open
+  api --&gt;|&quot;否&quot;| noapi
+  noapi --&gt; done
   des --&gt; done
   apir --&gt; done
   db --&gt; done
@@ -1386,7 +1387,7 @@ flowchart TD
   det{&quot;答案能确定吗？&quot;}
   stop[/&quot;STOP：解释这个冲突，摆出两边的证据，&lt;br/&gt;然后问&quot;/]
   never([&quot;结束：绝不悄悄选一边；预期行为确定之前，&lt;br/&gt;绝不把 spec 或代码改成&lt;br/&gt;和另一边一致&quot;])
-  open([&quot;AUTHORITY-BY-CONCERN.md 没有写&quot;])
+  fix([&quot;结束：报告依据，改不权威的那一边：&lt;br/&gt;spec 由 spec-write 改，代码走正常的&lt;br/&gt;改代码流程；不顺手改&quot;])
   start --&gt; nov
   nov --&gt; w1
   w1 --&gt; w2
@@ -1396,7 +1397,7 @@ flowchart TD
   prod --&gt;|&quot;否&quot;| det
   keep --&gt; det
   det --&gt;|&quot;否&quot;| stop
-  det --&gt;|&quot;是（没有写）&quot;| open
+  det --&gt;|&quot;是&quot;| fix
   stop --&gt; never</pre>
 <h5 id="撞名">撞名</h5>
 <p>按 <a href="../../../../../skills/spec-organize/NAMING.md"><code>NAMING.md</code></a> 画成。</p>
@@ -1416,8 +1417,7 @@ flowchart TD
   logit[&quot;改名是一个决定：记下来，&lt;br/&gt;不悄悄做&quot;]
   file[&quot;让各个方面的名字互不相同&quot;]
   can{&quot;能让它们互不相同吗？&quot;}
-  generic[&quot;feature 的名字太笼统&quot;]
-  open([&quot;NAMING.md 没有写&quot;])
+  generic[/&quot;feature 的名字太笼统：提出一个更具体的&lt;br/&gt;新名字，等人确认后再改名&quot;/]
   done([&quot;结束&quot;])
   start --&gt; s1
   s1 --&gt;|&quot;是&quot;| col
@@ -1439,7 +1439,7 @@ flowchart TD
   file --&gt; can
   can --&gt;|&quot;是&quot;| done
   can --&gt;|&quot;否&quot;| generic
-  generic --&gt; open</pre>
+  generic --&gt; rec</pre>
 <h5 id="内容分级">内容分级</h5>
 <p>按 <a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 画成。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -2015,6 +2015,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a>。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 <a class="id-ref" href="spec-driven-development-design.html#QUES-G">QUES-G</a>）；都是 agent 定的</td>
 </tr>
 </tbody></table></div>
       </div>

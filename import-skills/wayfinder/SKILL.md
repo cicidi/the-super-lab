@@ -2,8 +2,8 @@
 name: wayfinder
 description: |
   Use when planning work too large for one agent session, and in an SDD repo for
-  every spec task that has open decisions: it keeps the progress map in the
-  tracker and asks before commit whether to run spec-review. Charts a shared map
+  every spec task: it maps the open decisions in the tracker, gives the recap,
+  and asks before commit whether to run spec-review. Charts a shared map
   of decision briefs on the issue tracker, resolves them one at a time until
   the route to the destination is clear.
 license: MIT
@@ -157,7 +157,9 @@ Answers can be:
 - **"use <name>"** — use a named skill (must exist in the project; if it does not, say so and ask the same question again, never fall back to the default silently)
 - **"skip"** — that brief type is unavailable
 
-Choices are recorded so the skill reads them on every invocation.
+Record the choices in the project's `CLAUDE.local.md` as one line,
+`wayfinder interfaces: interview=<skill>, lookup=<skill>, prototype=<skill>, tracker=<name>`
+(`default` or `skip` where that was the answer). When the line exists, read it and do not ask again.
 
 ## SDD progress record (ARD-CH)
 
@@ -256,12 +258,13 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
 `Status: out-of-scope`, with the same blocking rule as above. Never commit it.
 
 - **Recap on resume (PIPE-A-E).** When the user asks, or a conversation resumes,
-  read the map issue, its latest handoff comment and the committed docs, then
+  read the feature's main issue (the map, or with no map the parent ticket), its latest handoff comment and the committed docs, then
   report: what was done, where things stand, what remains, and the suggested
   next step. The recap is not committed.
 - **Blocking questions stop Downstream (PIPE-E-A).** The authoritative list of
   blocking questions is the feature design's Open Questions tracker: `QUES-*`
-  rows with a blocking yes/no column, one tracker per feature. While any QUES
+  rows with a blocking yes/no column, one tracker per feature. For a feature with sub-features,
+  read every sub-feature's tracker too, never the parent's or a sibling's. While any QUES
   row marked blocking = yes is open, do not
   start Downstream (impl-plan, test-plan, spec-ticket). A brief that works on such
   a question names its QUES id in its body. This is different from wayfinder's
@@ -391,7 +394,7 @@ The spec is not an issue: it is written with **spec-write** into
 ## Pipeline
 
 ```
-wayfinder -> spec-ingest -> spec-write -> spec-review -> spec-ticket -> auto-tdd
+wayfinder -> spec-ingest -> spec-write -> spec-review -> spec-ticket -> implement
  (decide)    (sort)         (write)       (verify)      (ticket)       (build)
 ```
 

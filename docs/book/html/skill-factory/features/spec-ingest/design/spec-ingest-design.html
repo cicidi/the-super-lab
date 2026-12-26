@@ -86,11 +86,11 @@
 </tr>
 </tbody></table></div>
 <p>一个决定没有说理由时，仍归 decision-history，理由写 UNKNOWN。 一个条目归不进任何一行，或同时像两行时，标&quot;待定&quot;，在分拣表里请用户选（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 目标 feature。</strong> 先找条目属于哪个已有的 <code>docs/features/&lt;f&gt;/</code>。 没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，等人确认（SDD 的 ARD-CH）。 确认前，分拣表放在 <code>docs/state/spec-ingest-&lt;暂定名&gt;/</code> 下，不提交；地图已搬进 tracker（SDD 的 ARD-CT，<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）。 仓库里还没有 <code>docs/features/</code> 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-M">ARD-M</a>）。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 目标 feature。</strong> 先找条目属于哪个已有的 <code>docs/features/&lt;f&gt;/</code>。 没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，写进分拣表，到 <a class="id-ref" href="#DSGN-H">DSGN-H</a> 一起确认（SDD 的 ARD-CH）。 确认前，分拣表放在 <code>docs/state/spec-ingest-&lt;暂定名&gt;/</code> 下，不提交；地图已搬进 tracker（SDD 的 ARD-CT，<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）。 仓库里还没有 <code>docs/features/</code> 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 新文档还是改旧文档：由 spec-write 定。</strong> spec-ingest 只定文档类型和目标 feature，不定写进哪个文件（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 2、3 步决定（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-B">PRD-B</a>）。 所以 spec-write 的 SKILL.md 不用改。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 交给 spec-write 的内容。</strong> 交接物就是分拣表，每行一个条目，列为： 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。 永久 ID（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-A">PRD-A</a> 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。 spec-write 照常遵守每次编辑不超过 10 行、200 字符的规则；表很长时，它分多次编辑（SDD 的 ARD-CE）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不访谈，不设计接缝。</strong> spec-ingest 不向用户追问新内容，只整理输入里已有的东西（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-F">ARD-F</a>）。 to-spec 第 2 步的&quot;测试接缝确认&quot;去掉（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-G">ARD-G</a>）：设计接缝是新的设计工作，不是分拣。 输入里已有的接缝或测试说法，按 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 分到 design 的 Testing Decisions 或 test-plan。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 写入前确认一次。</strong> spec-ingest 把分拣表给用户看，只问一件事：分得对不对。 用户可以改某行的去向、删行、裁定&quot;待定&quot;的行。确认后才交给 spec-write（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-F">ARD-F</a>）。 用户不确认，spec-ingest 就停在这里，什么都不写。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 写入前确认一次。</strong> spec-ingest 把分拣表给用户看，只问一次：分得对不对，feature 名字对不对。 用户可以改某行的去向、删行、裁定&quot;待定&quot;的行。确认后才交给 spec-write（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-F">ARD-F</a>）。 用户不确认，spec-ingest 就停在这里，什么都不写。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 报告。</strong> 交接完成后，spec-ingest 向用户报告： 各文档类型分到几条；spec-write 新建和改了哪些文档；UNKNOWN 清单；新开的 QUES；被拒绝的输入及原因。 它不建 tracker 上的 issue（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-H">ARD-H</a>）。要建工单，用户接着跑 <a href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket</a>。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 名字和替换 to-spec。</strong> skill 名为 spec-ingest（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-E">PRD-E</a>）。 <code>skills/to-spec/</code> 已在 commit <code>5370f61</code> 删掉；同一个改动里改指了 <code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每个文件，改前改后各查一次（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-K">ARD-K</a>）。 顺序：本 spec、spec-review、用户审阅、SKILL.md、删旧并改指（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="flow">Flow</h3>
@@ -203,10 +203,7 @@ flowchart TD
   start([&quot;开始：4. 选目标 feature&quot;])
   s4[&quot;4. 找出每个条目所属的、&lt;br/&gt;已经存在的 docs/features/F/&quot;]
   fits{&quot;有合适的现有 feature 吗？&quot;}
-  propose[/&quot;不要建目录：提出一个暂定名，&lt;br/&gt;等人来确认&quot;/]
-  ans{&quot;人怎么回答？&quot;}
-  stopNo([&quot;停止：不要改成把 spec&lt;br/&gt;发成 tracker issue&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  propose[&quot;不要建目录：提出一个暂定名，写进分拣表；&lt;br/&gt;到第 6 步和分拣表一起确认&quot;]
   leave[&quot;不要决定是新建文档还是改现有文档、&lt;br/&gt;哪个文档说了算、冲突怎么解决：&lt;br/&gt;这些由 spec-write 在它自己的步骤里做&quot;]
   s5[&quot;5. 写分拣表（被 gitignore 忽略）：没有&lt;br/&gt;目标文件列和动作列；&lt;br/&gt;永久 ID 由 spec-write 分配&quot;]
   conf{&quot;feature 已经确认了吗？&quot;}
@@ -217,10 +214,7 @@ flowchart TD
   s4 --&gt; fits
   fits --&gt;|&quot;是&quot;| leave
   fits --&gt;|&quot;否，或者仓库里根本&lt;br/&gt;没有 docs/features/&quot;| propose
-  propose --&gt; ans
-  ans --&gt;|&quot;确认这个名字（没有 docs/features/ 时，&lt;br/&gt;之后由 spec-write 创建&lt;br/&gt;第一个 feature 目录）&quot;| leave
-  ans --&gt;|&quot;不想在这个仓库里&lt;br/&gt;放 spec 文档&quot;| stopNo
-  ans --&gt;|&quot;其他回答（没有写）&quot;| open
+  propose --&gt; leave
   leave --&gt; s5
   s5 --&gt; conf
   conf --&gt;|&quot;是&quot;| pathF
@@ -231,9 +225,10 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：6. 确认一次&quot;])
-  s6[/&quot;6. 把表给用户看，只问一个问题：&lt;br/&gt;分拣对吗？不要索取新的事实&quot;/]
+  s6[/&quot;6. 把表给用户看，只问一个问题：分拣和&lt;br/&gt;feature 名字对吗？不要索取新的事实&quot;/]
+  stopNo([&quot;停止：不要改成把 spec&lt;br/&gt;发成 tracker issue&quot;])
   ok{&quot;用户确认了吗？&quot;}
-  apply[&quot;按用户的改动来改：某一行的类型&lt;br/&gt;或 feature、删掉的行、&lt;br/&gt;定下来的未定行&quot;]
+  apply[&quot;按用户的改动来改：某一行的类型&lt;br/&gt;或 feature、删掉的行、&lt;br/&gt;定下来的未定行；用户给了别的名字&lt;br/&gt;就用那个名字&quot;]
   stop([&quot;停止：不写任何 spec 文档；分拣表&lt;br/&gt;作为本地草稿留着&quot;])
   s7[[&quot;7. 调用 spec-write，带上分拣表的路径、&lt;br/&gt;目标 feature 或已确认的名字、&lt;br/&gt;输入清单和 UNKNOWN 清单&quot;]]
   s8[&quot;8. 报告：每种文档类型有几个条目、spec-write&lt;br/&gt;新建或改了哪些文档、UNKNOWN 清单、新的 QUES、&lt;br/&gt;被拒绝的输入和原因；&lt;br/&gt;不开 tracker issue&quot;]
@@ -245,6 +240,7 @@ flowchart TD
   ok --&gt;|&quot;是&quot;| s7
   ok --&gt;|&quot;是，但改了&lt;br/&gt;一些行&quot;| apply
   ok --&gt;|&quot;没有确认&quot;| stop
+  ok --&gt;|&quot;不想在这个仓库里&lt;br/&gt;放 spec 文档&quot;| stopNo
   apply --&gt; s7
   s7 --&gt; s8
   s8 --&gt; tick
@@ -327,21 +323,21 @@ flowchart TD
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>扫描版 pdf 要不要先交给 pic-to-txt 做 OCR 再分拣？</td>
-<td>第一版停下报告（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：照第一版：停下报告，并建议先用 pic-to-txt 转成文字，不自动转</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>分拣表在 spec-write 写完后保留还是删除？</td>
-<td>留在 <code>raw/state/spec-ingest/</code>，不提交（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：保留，不提交（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>暂定名什么时候由人确认（tracker #94）？<code>skills/spec-ingest/SKILL.md:98</code> 写 &quot;propose a working name and wait for the human to confirm it&quot;；<code>:110</code>、<code>:116</code> 却给了 &quot;(proposed, not confirmed)&quot; 时的路径和表头；<code>:129</code> 的标题是 &quot;Confirm once&quot;；<code>:137</code> 交接时写 &quot;the target feature (or confirmed name)&quot;，本篇 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 写的却是&quot;目标 feature 名（或暂定名）&quot;</td>
-<td>未定，SKILL.md 先不改。在第 4 步问：第 5 步&quot;未确认&quot;的路径用不上，一共问两次。并进第 6 步：只问一次，第 4 步的&quot;等&quot;只表示不建目录。留给 spec-write：交接带暂定名，<code>:137</code> 的 &quot;confirmed name&quot; 要改。已有的依据只到这一步：确认前可以先写分拣表（<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：并进第 6 步，只问一次；第 4 步只提暂定名、不等；交接时带的是第 6 步确认过的名字</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -392,6 +388,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>加 <a class="id-ref" href="#QUES-E">QUES-E</a>：暂定名什么时候确认，SKILL.md 几处说法对不上（tracker #94），证据不足，先不改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-C">QUES-C</a>、D、E 由 agent 定下：暂定名并进第 6 步一起确认，只问一次；Flow 照改</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$ROOT"
-python3 tools/run_spec_checks.py docs/features/spec-driven-development
+for d in docs/features/*/; do python3 tools/run_spec_checks.py "$d"; done
 python3 tools/run_gold_ref.py smb-balance
 python3 tools/tst_g_real_tree.py
 python3 tools/check_neg_fixture_catalog.py
@@ -26,6 +26,7 @@ python3 tools/verify_sdd_skills_map.py
 python3 tools/validate_sdd_reader.py
 python3 tools/check_site_reachable.py
 python3 skills/spec-review/tests/run_case_checks.py
+python3 tools/score_eval.py
 export PYTHONPATH="$ROOT/skills/spec-organize/tests"
 PYTEST=(python3 -m pytest)
 if ! python3 -m pytest --version >/dev/null 2>&1; then
@@ -36,4 +37,4 @@ if ! python3 -m pytest --version >/dev/null 2>&1; then
     exit 1
   fi
 fi
-"${PYTEST[@]}" skills/spec-organize/tests/test_checks.py skills/spec-organize/tests/test_commit_gates.py skills/spec-organize/tests/test_judge_freshness.py -q
+"${PYTEST[@]}" skills/spec-organize/tests tests -q
