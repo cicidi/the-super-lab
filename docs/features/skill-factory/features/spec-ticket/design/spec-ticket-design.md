@@ -57,6 +57,8 @@ feature 是一棵树：它下面每一级子 feature（`features/<sub>/`）的�
 两处都没有时用 local。值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
+SDD 仓库（有 `docs/features/spec-driven-development/` 的仓库）里结果是 local 时，报告最上面写一句警告：工单开在本机，不在私有 tracker。
+`coworker` 答的、配置行写的、两处都没有才退回的，三种情况都写（ARD-V）。
 
 **DSGN-D 解析 IMPL。** impl-plan 里每个 `## IMPL-X — 标题`（或 `###`）小节算一条 IMPL（PRD-A、ARD-R）。
 每条读出：ID、标题、正文、依赖、挡住、完成标准（`Verify:` 或 `完成标准`，见 `skills/spec-organize/SPEC-STANDARD.md`）。
@@ -185,6 +187,8 @@ flowchart TD
   kind{"kind 是哪一个？"}
   kGh["用 repo（OWNER/REPO）的 GitHub issues；<br/>repo 是空的就用当前仓库"]
   kLoc["用 path 下的本地 tracker<br/>（通常是 ~/.coworker/tracker）"]
+  sddL{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
+  topL["在报告的最上面写警告：工单开在本机，<br/>不在私有 tracker；有 message 时<br/>写在 message 后面"]
   stopKind(["停止，并报错"])
   env{"JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN<br/>和 JIRA_PROJECT_KEY 都设置了吗？"}
   stopEnv(["停止：什么都不创建"])
@@ -211,7 +215,10 @@ flowchart TD
   kind -->|"local"| kLoc
   kind -->|"其他值"| stopKind
   kGh --> to4
-  kLoc --> to4
+  kLoc --> sddL
+  sddL -->|"是"| topL
+  sddL -->|"否"| to4
+  topL --> to4
   env -->|"是"| to4
   env -->|"否，缺了任何一个"| stopEnv
 ```
@@ -227,7 +234,7 @@ flowchart TD
   inUser{"这一行在 ~/.claude/CLAUDE.md 里吗？"}
   fall["用 local，本地 tracker 在<br/>~/.coworker/tracker 下"]
   sdd{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
-  top["这次退回不能悄悄做：<br/>把它写在报告的最上面"]
+  top["在报告的最上面写警告：工单开在本机，<br/>不在私有 tracker"]
   mach{"有 ~/.coworker/machine.yaml 这个文件，<br/>而且里面有 name: 的值吗？"}
   hostY["host 标签是 host: 加上<br/>这个文件里 name: 的值"]
   hostN["创建 issue 时不带 host 标签，<br/>并在报告里说明"]
@@ -242,15 +249,16 @@ flowchart TD
   inProj -->|"否"| inUser
   inUser -->|"是"| mach
   inUser -->|"否"| fall
-  fall --> sdd
-  sdd -->|"是"| top
-  sdd -->|"否"| mach
-  top --> mach
+  fall --> mach
   mach -->|"是"| hostY
   mach -->|"否"| hostN
   hostY --> val
   hostN --> val
-  val -->|"github、github:OWNER/REPO<br/>或 local"| to4
+  val -->|"github 或<br/>github:OWNER/REPO"| to4
+  val -->|"local"| sdd
+  sdd -->|"是"| top
+  sdd -->|"否"| to4
+  top --> to4
   val -->|"jira"| env
   val -->|"其他任何值"| stopVal
   env -->|"是"| to4
@@ -920,7 +928,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 暂定补边，只加边，不改标题和正文（DSGN-H） | cicidi | no |
 | QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 暂定要（本设计自己的选择，见 Implementation Decisions） | cicidi | no |
 | QUES-G | tracker 是 jira 时，`ticket`、`claim`、`done`、`handoff`、`resume` 怎么做（tracker #94）？`skills/spec-ticket/SKILL.md:290` 写 "Read the tracker as in step 3"（第 3 步可以得出 jira），但 `:313` 到 `:390` 这五个操作的每条命令都是 `gh`；local 另有 `:392` 一小节，jira 没有 | 未定，SKILL.md 先不改。给 jira 写一套对应做法：要定评论、标签、关闭在 Jira 上怎么写，还要测试。或写明这五个操作不支持 jira，遇到就停下：jira 上只能开工单，不能认领和交接。DSGN-O 和各条 ARD 都没有提 jira。已有一条手动规则：`import-skills/implement/SKILL.md:72` 到 `:74` 写 Jira 上手动把 issue 移到 In Progress 再到 Done，交接手写成评论；resume 没有写，见 implement design 的 QUES-E | cicidi | no |
-| QUES-H | SDD 仓库落到 local 的提示，coworker 答 `local` 时也要写吗（tracker #94）？`skills/spec-ticket/SKILL.md:90` 到 `:91` "In an SDD repo …, falling back to `local` is not silent: put it at the top of the report" 写在 Fallback 一段（`:83` 起）里 | 未定，SKILL.md 不改。commit `4d23576d` 写这句时只有读 `tracker:` 行一条路；`49686d9b` 加了 coworker 这条路（自带 `message`，`:81`），这句留在 Fallback 下。coworker 答 `local` 时要不要写，没有说。要写：两条路落到 local 都写在报告最上面；不要：coworker 这条路只转述 `message` | cicidi | no |
+| QUES-H | SDD 仓库落到 local 的提示，coworker 答 `local` 时也要写吗（tracker #94）？`skills/spec-ticket/SKILL.md:90` 到 `:91` "In an SDD repo …, falling back to `local` is not silent: put it at the top of the report" 写在 Fallback 一段（`:83` 起）里 | 已定：用户 2026-12-25 选了要写；SDD 仓库里结果是 local 时，哪条路得到的都在报告最上面写警告（ARD-V）；`SKILL.md` 已照改 | cicidi | no |
 
 ## Reversibility
 
@@ -955,3 +963,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-25 | 加 QUES-G：jira 上的认领和交接没有写，证据不足，先不改。加 QUES-H：SDD 落到 local 的提示在 coworker 答 `local` 时要不要写，也不改 |
 | 2026-12-25 | DSGN-B 和 Flow：阻塞问题闸读入口 design，也读每一级子 feature 的，不读父 feature 的（ARD-U）；加夹具 `blocking-sub` |
 | 2026-12-25 | DSGN-B 写明清单只在入口 design（spec-driven-development 的 ARD-DJ） |
+| 2026-12-25 | QUES-H 已定：SDD 仓库里结果是 local 时都在报告最上面写警告；DSGN-C 和第 3 步的两张图照改（ARD-V） |

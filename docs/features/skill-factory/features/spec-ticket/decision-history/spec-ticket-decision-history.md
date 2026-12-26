@@ -19,6 +19,7 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-V | 2026-12-25 | SDD 仓库里 tracker 的结果是 local 时，不管是哪条路得到的，报告最上面都写警告 |
 | ARD-U | 2026-12-25 | 阻塞问题闸也读子 feature 的未决问题清单：在哪一级开工单，就读那一级和它下面每一级的；不读父 feature 和同级的 |
 | ARD-T | 2026-12-07 | 负责 tracker 上的认领和交接；`tracker:` 可写 `github:<owner>/<repo>`，先读项目再读全局 CLAUDE；每个 issue 带 `feature:<f>` 标签 |
 | ARD-S | 2026-11-24 | Jira 按标签 `spec-ticket-<f>` 查找；每次第一条 Blocks 链接读回核对方向，反了就对调；正文按段落写 ADF |
@@ -42,6 +43,13 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 | ARD-A | 2026-11-24 | 自己新建拆工单的 skill，灵感来自 Matt Pocock 的 to-tickets，不沿用原版 |
 
 ## Evidence Appendix
+
+### ARD-V
+
+理由：SDD 仓库（有 `docs/features/spec-driven-development/` 的仓库）的工单应该开到私有 tracker，别的机器和会话才看得到。开到本机 `~/.coworker/tracker` 是意外，用户要第一眼看到。改动前只有一种情况写了警告：`coworker` 用不了、两处配置都没有 `tracker:` 一行、退回 local。`coworker` 自己答 `local` 又没带 `message` 时，报告最上面什么都没有（原 QUES-H，tracker #94）。
+规则：SDD 仓库里第 3 步的结果是 local 时，报告最上面写一句警告：工单开在本机，不在私有 tracker。三种情况都写：`coworker` 答 `local`；配置里的 `tracker:` 一行写着 `local`；两处都没有这一行而退回 local。`coworker` 带了 `message` 时，`message` 在前，警告在后。
+代价：有意用 local 的运行（比如跑本地夹具）也会多这一行。
+被否决：只在退回时写（改动前的做法）；`coworker` 这条路只转述它的 `message`。出处：用户 2026-12-25（会话 3614a260）：「要写，最上面写警告」，回答的是「`ww` 回答开到本机、又没带说明时，报告最上面要不要也写那句警告」。「配置行写着 `local` 时也写」是 agent 为了三种情况一个规则补上的，用户没有逐字说。
 
 ### ARD-U
 
@@ -192,3 +200,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
 | 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |
 | 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |
+| 2026-12-25 | 新增 ARD-V：SDD 仓库里结果是 local 时报告最上面都写警告 |

@@ -81,6 +81,9 @@ prints one JSON object: `{"kind", "repo", "path", "host_label", "source", "messa
 - `host_label` (`host:<machine name>`) → the host label of the github adapter. Empty → create issues
   without a host label and say so in the report.
 - `message` not empty → tell the user and put it at the top of the report, word for word.
+- `kind` `local` in an SDD repo (one with `docs/features/spec-driven-development/`) → not silent: put a
+  warning at the top of the report, after any `message`: the tickets are on this machine, not in the
+  private tracker SDD expects (ARD-V).
 
 **Fallback.** When `coworker` is not on PATH, has no `tracker` command, exits non-zero, or does not
 print one JSON object: look for a line `tracker: <value>` in the project's `CLAUDE.local.md`,
@@ -89,8 +92,8 @@ then in `~/.claude/CLAUDE.md`; the first one found wins. Neither → `local`, wi
 with no such file, or no `name:` value in it, create issues without a host label and say so in the report.
 Values: `github` (the current repo's issues), `github:<owner>/<repo>` (that repo's issues; SDD uses
 `github:cicidi/agent-job-tracker`, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
-In an SDD repo (one with `docs/features/spec-driven-development/`), falling back to `local` is
-not silent: put it at the top of the report, because SDD expects the private tracker.
+In an SDD repo, ending at `local` here is not silent either, whether no line was found or the line
+says `local`: put the same warning at the top of the report (ARD-V).
 
 ### 4. Parse every IMPL (DSGN-D)
 
