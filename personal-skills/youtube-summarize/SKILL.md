@@ -95,7 +95,12 @@ This data is used in two ways:
 ```python
 from youtube_transcript_api import YouTubeTranscriptApi
 ytt_api = YouTubeTranscriptApi()
-transcript = ytt_api.fetch(video_id)
+tracks = list(ytt_api.list(video_id))
+spoken = "en"  # set it to the video's language, from the title and description of Step 2
+# fetch() looks for English only unless told otherwise. The auto-generated track is in the
+# spoken language, so its language comes first; without one, use `spoken`, then any other.
+tracks.sort(key=lambda t: (not t.is_generated, not t.language_code.startswith(spoken)))
+transcript = ytt_api.fetch(video_id, languages=[t.language_code for t in tracks])
 ```
 
 Works for most videos with captions enabled (manual or auto-generated).

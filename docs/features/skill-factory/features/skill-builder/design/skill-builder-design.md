@@ -60,7 +60,8 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 导入时不写规格（skill-factory 的 ARD-J）；导入的 skill 以后要改时，按 DSGN-B 先补规格。
 最后报告哪些改了、哪些原样保留、出处和依赖情况。
 
-**DSGN-D list。** 运行 `coworker skill list`，显示每个 skill 的名字、路径和是否启用。
+**DSGN-D list。** 在 the-super-lab 的检出里列出三个目录下的 `SKILL.md`，显示每个 skill 的名字、目录和描述。
+原来运行 `coworker skill list`，但它只列 walter-worker 自己的 skill，本仓库的一个也没有。
 
 ## Flow
 
@@ -262,8 +263,8 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：list"])
-  run[["运行 coworker skill list"]]
-  done(["结束：显示每个已配置的 skill 的<br/>名字、路径和是否启用"])
+  run["在 the-super-lab 的检出里，列出 skills/、<br/>import-skills/、personal-skills/ 下的 SKILL.md"]
+  done(["结束：显示每个 skill 的<br/>名字、目录和描述"])
   start --> run
   run --> done
 ```
@@ -349,3 +350,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-12-25 | DSGN-A、DSGN-B：先起草规格，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写规格；新增 Flow 一节 |
 | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；源文件夹是 `skills/skill-builder/` |
 | 2026-12-25 | DSGN-C 和 Flow 的 import 图：保存前先读一遍内容，有危险的指令就问用户；QUES-B 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
+| 2026-12-26 | DSGN-D：list 改为直接读本仓库的三个目录（skill-factory 的 ARD-O） |

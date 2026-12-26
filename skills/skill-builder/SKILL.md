@@ -51,7 +51,7 @@ List current skills and ask what the user wants to do.
 | `create <name>` | Create a new SKILL.md with guided setup + quality gates |
 | `edit <name>` | Modify an existing skill's content or frontmatter |
 | `import <url>` | Import a skill by another author from a GitHub URL into import-skills/ |
-| `list` | List all configured skills |
+| `list` | List the skills in this repository |
 
 ### create workflow
 
@@ -131,5 +131,6 @@ is enough.
 
 ### list workflow
 
-Run `coworker skill list` to show all configured skills with name, path,
-and enabled status.
+In the the-super-lab checkout, run `ls skills/*/SKILL.md import-skills/*/SKILL.md
+personal-skills/*/SKILL.md` and show each skill's name, folder and description.
+`coworker skill list` shows walter-worker's own skills, none of these.
