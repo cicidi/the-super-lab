@@ -55,7 +55,7 @@
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 对应表。</strong> 只在 github、jira 模式下用（本地模式见 <a class="id-ref" href="#DSGN-J">DSGN-J</a>）；每个 feature 一份，放在 <code>docs/features/&lt;f&gt;/raw/state/spec-ticket-map.md</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-E">ARD-E</a>）。 内容是一张表，列为 IMPL、tracker、工单号或路径、标题、创建日期。 每开成一张工单就立即写一行，所以中途失败后重跑，也不会给已开的再开一张。 这个目录被 git 忽略，换一台机器或重新 clone 时表会丢；丢了靠 <a class="id-ref" href="#DSGN-H">DSGN-H</a> 的按标题查找兜底。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 幂等重跑。</strong> 幂等指同样的输入跑多少次，结果都和跑一次一样（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-E">PRD-E</a>）。 对每条 IMPL，先查对应表；表里没有，再让适配器按 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 的标题去 tracker 上找。 两处都没有才新开。找到的补写进对应表。 已有的工单一律不改，包括标题和正文；只在新 IMPL 挡住旧 IMPL 时，给旧工单补一条阻塞边（见 <a class="id-ref" href="#QUES-E">QUES-E</a>）。 impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关闭也不修改它的工单（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> GitHub 适配器。</strong> 用 gh 命令行（2.94 以上，本机 2.101）操作 <code>github:&lt;owner&gt;/&lt;repo&gt;</code> 指定的仓库，只写 <code>github</code> 时操作当前仓库（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-K">ARD-K</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 查找：<code>gh issue list --state all --label feature:&lt;f&gt; --json number,title --limit 1000</code>，按标题精确匹配。 每个 issue 都加 <code>feature:&lt;f&gt;</code> 标签，IMPL 工单再加 <code>project:&lt;代码仓库&gt;</code>；标签不存在时先建（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 每个 issue 还带本机的 <code>host:&lt;机器名&gt;</code> 标签，机器名是 <code>~/.coworker/machine.yaml</code> 里 <code>name:</code> 的值；查询只留带本机标签或没有 <code>host:</code> 标签的 issue，没有机器名时（<code>host_label</code> 是空的，或 Fallback 时没有 <code>machine.yaml</code>、文件里没有 <code>name:</code>）不加标签也不过滤，并在报告里说明（<code>host_label</code> 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 <a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 创建：<code>gh issue create --parent &lt;母工单号&gt; --blocked-by &lt;编号&gt;</code>，创建时直接带上子工单和依赖关系（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 只有旧的自建 GitHub（GHES）不认这些参数时，才退回在正文写 <code>Blocked by: #编号</code> 和 <code>Parent: #母工单号</code> 两行（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Q">ARD-Q</a>）。 gh 没装或没登录时，停下并提示，不自动退回本地。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 本地适配器。</strong> 每张工单一个文件：<code>~/.coworker/tracker/&lt;f&gt;/issues/IMPL-X-&lt;slug&gt;.md</code>，和 wayfinder 的本地地图同在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-J">ARD-J</a>；walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 slug 是标题转小写后，非 <code>a-z0-9</code> 的连续字符换成一个短横线、去掉首尾短横线；结果为空（如纯中文标题）就省略，文件名为 <code>IMPL-X.md</code>。文件名带 IMPL ID，所以文件名本身就是对应关系，本地模式不用对应表；&quot;查找&quot;就是看文件在不在。 母工单是同目录的 <code>_feature.md</code>；每个 IMPL 文件带一行 <code>Parent: _feature</code>（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 &quot;Blocked by&quot;行写被依赖工单的 IMPL ID 和文件名。这个目录在仓库外，不会被提交。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 本地适配器。</strong> 每张工单一个文件：<code>~/.coworker/tracker/&lt;f&gt;/issues/IMPL-X-&lt;slug&gt;.md</code>，和 wayfinder 的本地地图同在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-J">ARD-J</a>；walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 slug 是标题转小写后，非 <code>a-z0-9</code> 的连续字符换成一个短横线、去掉首尾短横线；结果为空（如纯中文标题）就省略，文件名为 <code>IMPL-X.md</code>。文件名带 IMPL ID，所以文件名本身就是对应关系，本地模式不用对应表；&quot;查找&quot;就是看文件在不在。 母工单是同目录的 <code>_feature.md</code>；每个 IMPL 文件带一行 <code>Parent: _feature</code>（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 &quot;Blocked by&quot;行写被依赖工单的 IMPL ID 和文件名。这个目录在仓库外，不会被提交。 单独一张工单（<code>ticket</code>）放在同一个目录，文件名 <code>TICKET-NN-&lt;slug&gt;.md</code>，NN 是下一个没用过的两位编号；不叫 <code>NN-&lt;slug&gt;.md</code>，因为那是 wayfinder 的 brief。做法由用户 2026-12-25 同意（原 <a class="id-ref" href="#QUES-I">QUES-I</a>），文件名是 agent 定的。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> Jira 适配器。</strong> 用 Jira REST API v3（curl 调用），连接信息来自环境变量（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）： JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个就停下，不退回本地。 查找：<code>POST /rest/api/3/search/jql</code> 按项目和标签 <code>spec-ticket-&lt;f&gt;</code> 搜，再按标题精确匹配；不用标题搜，因为它会分词，可能漏（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。 母工单建成 Epic；每张 IMPL 工单的 <code>parent</code> 字段设为这个 Epic（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 创建：<code>POST /rest/api/3/issue</code>，正文用 ADF（Atlassian 的 JSON 文档格式），标签 <code>ready-for-agent</code>。 每次运行的第一条阻塞链接建好后读回来核对方向，反了就删掉重建并对调后续链接（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。 阻塞边：开完被挡住的工单，立即用 <code>POST /rest/api/3/issueLink</code> 建类型为 Blocks 的链接。 本机没有 Jira，这一路没有实测过，链接方向要先在测试项目里核对（见 Risks）。v3 只适用于云版，自建版见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 运行报告。</strong> 结束时在对话里报告，不写进任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 内容有：用了哪个 tracker；新开了哪些工单（IMPL 对工单号）；跳过了哪些已有的； 依赖不一致、指向不存在 ID、被删或改动的 IMPL；以及没打上的标签。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 取代 to-tickets。</strong> SKILL.md 写好、用户确认可用后，在同一次改动里删除 <code>skills/to-tickets/</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-H">ARD-H</a>）。 要改的文件就是 <code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每一个（to-spec 同时由 spec-ingest 取代）。 改前搜一次定清单，逐处改；改完再搜一次，确认没有残留。</p>
@@ -651,19 +651,33 @@ flowchart TD
   start([&quot;开始：local tracker（离线和测试用）；&lt;br/&gt;这里的东西都不提交&quot;])
   anchor[&quot;总 issue 是 PATH/F/map.md（wayfinder）或&lt;br/&gt;PATH/F/issues/_feature.md；PATH 是第 3 步得到的&lt;br/&gt;本地 tracker 根目录（通常是 ~/.coworker/tracker）&quot;]
   op{&quot;哪个操作？&quot;}
-  claim[&quot;设置 Status: claimed，并在 Status: 那一行&lt;br/&gt;下面加一行&lt;br/&gt;Claimed-by: BRANCH @ WORKTREE TIME&quot;]
-  dn[&quot;设置 Status: done&quot;]
-  ho[&quot;把 Handoff 块追加到&lt;br/&gt;总 issue 的那个文件里&quot;]
-  rs[&quot;读最后一个 Handoff 块&quot;]
-  open([&quot;SKILL.md 没有写&quot;])
+  held{&quot;已经 done，或者 Claimed-by: 不到 24 小时、&lt;br/&gt;而且没有时间比它新的 handed-off: 行吗？&quot;}
+  halt([&quot;停止：报告已完成，或是谁认领的&quot;])
+  claim[&quot;设置 Status: claimed，Status: 下面只留一行&lt;br/&gt;Claimed-by: BRANCH @ WORKTREE TIME；&lt;br/&gt;重读一遍，不是自己的就停止并报告&quot;]
+  dn[&quot;设置 Status: done，文件末尾加一行 done:&lt;br/&gt;（仓库和提交号）&quot;]
+  ho[&quot;把 Handoff 块追加到总 issue 的文件；在它列出的&lt;br/&gt;每张没做完的工单末尾加一行 handed-off:&quot;]
+  rs[&quot;读最后一个 Handoff 块，列出 Status: claimed 的&lt;br/&gt;工单；在总 issue 的文件末尾加一行 branch:；&lt;br/&gt;给出回顾&quot;]
+  small{&quot;没有未定的决定，&lt;br/&gt;也没有 impl-plan 吗？&quot;}
+  other([&quot;停止：和 GitHub 上的&lt;br/&gt;ticket 操作一样分流&quot;])
+  hasA{&quot;总 issue 的文件存在吗？&quot;}
+  mkA[&quot;先建 _feature.md，只放链接&quot;]
+  tk[&quot;新建 TICKET-NN-SLUG.md：Status: open、&lt;br/&gt;Parent:、要做什么、Verify:、&lt;br/&gt;Generated by；已有的文件绝不覆盖&quot;]
   done([&quot;结束&quot;])
   start --&gt; anchor
   anchor --&gt; op
-  op --&gt;|&quot;claim&quot;| claim
+  op --&gt;|&quot;claim&quot;| held
+  held --&gt;|&quot;是&quot;| halt
+  held --&gt;|&quot;否&quot;| claim
   op --&gt;|&quot;done&quot;| dn
   op --&gt;|&quot;handoff&quot;| ho
   op --&gt;|&quot;resume&quot;| rs
-  op --&gt;|&quot;ticket（没有写）&quot;| open
+  op --&gt;|&quot;ticket&quot;| small
+  small --&gt;|&quot;否&quot;| other
+  small --&gt;|&quot;是&quot;| hasA
+  hasA --&gt;|&quot;否&quot;| mkA
+  hasA --&gt;|&quot;是&quot;| tk
+  mkA --&gt; tk
+  tk --&gt; done
   claim --&gt; done
   dn --&gt; done
   ho --&gt; done
@@ -766,7 +780,7 @@ flowchart TD
   run --&gt; done</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>2026-11-24 实测：agent 照 SKILL.md 手写跑完本地 6 个夹具，全过；GitHub 沙盒仓库 cicidi/spec-ticket-sandbox 开真 issue，全过；Jira 只对照模拟服务器跑过，两种链接方向都通过（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。</p>
-<p>只测外部行为：给定 impl-plan 和配置，看 tracker 上（或本地 issues 目录里）出现了什么，不测内部怎么解析。 主要测试用一个固定的小 feature 做夹具（fixture，即事先准备好的测试输入），放在 <code>skills/spec-ticket/tests/</code> 下。 夹具的 impl-plan 有四条 IMPL：一条无依赖，两条依赖它，一条依赖那两条；其中一处只在一边写了依赖。 用 <code>tracker: local</code> 跑一次，期望得到 <code>_feature.md</code> 加四个 IMPL 文件、正确的 &quot;Blocked by&quot; 行，报告里列出那处不一致。 再跑一次，期望文件都不变。加一条新 IMPL 后再跑，期望只多一个文件。 第二个夹具是真实的 <code>docs/features/spec-driven-development/impl-plan/</code>：期望已完成的 IMPL（如 <a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-A">IMPL-A</a>）不开工单，非 IMPL 的依赖文字都进报告。 另备两份反例夹具：design 里有一行 Blocking 写 <code>是</code> 的中文 QUES，期望拒绝运行；依赖成环，期望停下并报出环。 第三份反例夹具 <code>blocking-sub</code> 测子 feature：父 feature 和它的一个子 feature 各有一行阻塞的 QUES，期望在父 feature 上拒绝运行并列出这两行。 在它另一个没有阻塞问题的子 feature 上运行，期望照常开出一张工单（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>；2026-12-25 新建，还没有实跑）。 <code>tracker: jira</code> 但缺环境变量时，期望停下报错、不产生任何文件；真正的 Jira 没有测试环境（见 Risks）。 GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自动测试，因为它会在网上真的开 issue；人工跑时删掉对应表再跑一次，期望不开重复 issue（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本地结果由 <a href="../../../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a> 检查：agent 跑完后，它把 issues 目录的文件名和 Blocked by 行与夹具的期望清单比对（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-N">ARD-N</a>）。 选脚本不选人工清单：重跑、删表这类检查要反复做，人工逐个比对容易漏。</p>
+<p>只测外部行为：给定 impl-plan 和配置，看 tracker 上（或本地 issues 目录里）出现了什么，不测内部怎么解析。 主要测试用一个固定的小 feature 做夹具（fixture，即事先准备好的测试输入），放在 <code>skills/spec-ticket/tests/</code> 下。 夹具的 impl-plan 有四条 IMPL：一条无依赖，两条依赖它，一条依赖那两条；其中一处只在一边写了依赖。 用 <code>tracker: local</code> 跑一次，期望得到 <code>_feature.md</code> 加四个 IMPL 文件、正确的 &quot;Blocked by&quot; 行，报告里列出那处不一致。 再跑一次，期望文件都不变。加一条新 IMPL 后再跑，期望只多一个文件。 第二个夹具是真实的 <code>docs/features/spec-driven-development/impl-plan/</code>：期望已完成的 IMPL（如 <a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-A">IMPL-A</a>）不开工单，非 IMPL 的依赖文字都进报告。 另备两份反例夹具：design 里有一行 Blocking 写 <code>是</code> 的中文 QUES，期望拒绝运行；依赖成环，期望停下并报出环。 第三份反例夹具 <code>blocking-sub</code> 测子 feature：父 feature 和它的一个子 feature 各有一行阻塞的 QUES，期望在父 feature 上拒绝运行并列出这两行。 在它另一个没有阻塞问题的子 feature 上运行，期望照常开出一张工单（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>；2026-12-25 由 agent 实跑，两处都符合）。 <code>tracker: jira</code> 但缺环境变量时，期望停下报错、不产生任何文件；真正的 Jira 没有测试环境（见 Risks）。 GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自动测试，因为它会在网上真的开 issue；人工跑时删掉对应表再跑一次，期望不开重复 issue（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本地结果由 <a href="../../../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a> 检查：agent 跑完后，它把 issues 目录的文件名和 Blocked by 行与夹具的期望清单比对（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-N">ARD-N</a>）。 选脚本不选人工清单：重跑、删表这类检查要反复做，人工逐个比对容易漏。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>双向同步、把工单状态写回 spec（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 重新切分工作（纵向切片）；写 spec 文档（spec-ingest、spec-write）；写代码（implement）。 <code>docs/features/downstream-delivery/</code> 已原地改写为新 skill（spec-ingest 的 <a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-N">ARD-N</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -872,7 +886,7 @@ flowchart TD
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>tracker 是 local 时，<code>ticket</code>（为清楚的小改动开一张工单）怎么做？</td>
-<td>未定，流程图标「没有写」；<code>SKILL.md</code> 的 local tracker 一节只写了 claim、done、handoff、resume</td>
+<td>已定：用户 2026-12-25 说「要补，本机测一遍」；做法见 <a class="id-ref" href="#DSGN-J">DSGN-J</a> 和 Flow 的「local tracker」</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -987,6 +1001,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-G">QUES-G</a> 已定：Flow 加「jira：五个操作」，<a class="id-ref" href="#DSGN-O">DSGN-O</a> 写明没有测过（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-I">QUES-I</a> 已定：<a class="id-ref" href="#DSGN-J">DSGN-J</a> 和 Flow 补上 local 模式的 <code>ticket</code></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>本机实测（夹具 <code>blocking-sub</code> 也跑了，结果符合期望）发现 local 的交接不放手、接手不登记：Flow 的「local tracker」照 GitHub 的规则补齐；已完成的工单不能再认领是 agent 加的</td>
 </tr>
 </tbody></table></div>
       </div>
