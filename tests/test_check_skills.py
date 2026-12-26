@@ -194,3 +194,8 @@ def test_a_skill_written_here_needs_a_spec_line_and_an_imported_one_does_not(tmp
         check_skills.main([str(d)])
         out = capsys.readouterr().out
         assert ("spec: no `Spec:` line" in out) == (root != "import-skills"), (root, out)
+
+
+def test_the_old_name_skill_is_an_ordinary_word_not_a_retired_skill():
+    """`skills/skill/` was renamed skill-builder (skill-factory ARD-K); every file still says "skill"."""
+    assert "skill" not in check_skills.retired_names(check_skills.skill_names())

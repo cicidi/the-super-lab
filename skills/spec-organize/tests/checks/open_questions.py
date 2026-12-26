@@ -53,13 +53,25 @@ def _check_table(rel: str, rows: list[list[str]]) -> list[Finding]:
     return findings
 
 
+def misplaced_tracker(path: Path, raw: str) -> list[Finding]:
+    """ARD-DJ: the tracker table is in the entry design `<f>/design/<f>-design.md` (a research
+    feature: its entry synthesis), where spec-ticket's blocking gate reads it. Decided by where
+    the file is, so a part, a supporting file or another document type cannot hold it."""
+    type_dir, feature = path.parent.name, path.parent.parent.name
+    if "features" not in path.parts or not table_rows(raw):
+        return []
+    if type_dir in ("design", "synthesis") and path.stem == f"{feature}-{type_dir}":
+        return []
+    return [Finding("open_questions", str(path), f"the tracker table belongs in the entry design {feature}-design.md, not in a part or another file")]
+
+
 def check_open_questions(path: Path, text: str | None = None) -> list[Finding]:
     raw = text if text is not None else path.read_text(encoding="utf-8")
     fm = _parse_frontmatter(raw)
     rel = str(path)
     if not fm or fm.get("role") != "open-questions":
         rows = table_rows(raw)
-        return _check_table(rel, rows) if rows else []
+        return (misplaced_tracker(path, raw) or _check_table(rel, rows)) if rows else []
     findings: list[Finding] = []
     if "## Open Questions" not in raw:
         findings.append(Finding("open_questions", rel, "tracker requires ## Open Questions"))

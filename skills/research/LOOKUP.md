@@ -13,7 +13,7 @@ Then follow the three fact-gathering rules in `SKILL.md`.
 
 ## With a human present
 
-1. Decide exploratory or targeted (`SOURCES.md`).
+1. Start from the decision made above: exploratory or targeted.
 2. Gather. Prefer primary sources.
 3. Answer in the reply. Every claim carries a citation: a URL, `path:line`, or
    a commit hash. Anything you could not verify is marked `UNKNOWN` with what

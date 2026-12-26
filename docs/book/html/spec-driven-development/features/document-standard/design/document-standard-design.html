@@ -272,7 +272,7 @@
 <td>不设</td>
 </tr>
 </tbody></table></div>
-<p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。超过上限就算失败，处理方法是：</p>
+<p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。<code>## Open Questions</code> 一节里表格的行也不计入（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。超过上限就算失败，处理方法是：</p>
 <p>流程图代码块这样认：开头一行正好是三个反引号加 <code>mermaid</code>，结尾一行是三个反引号；块里第一条既不是空行、也不以 <code>%%</code> 开头的行，以 <code>flowchart</code> 或 <code>graph</code> 开头。以 <code>%%</code> 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。</p>
 <ol>
 <li>先按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减：从 L4 开始删，L1 永远不删。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
@@ -474,7 +474,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>任务状态（<span class="lvl lvl--must">MUST</span>，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code><strong>状态：</strong> 未开始</code>、<code><strong>状态：</strong> 进行中</code>，或 <code><strong>状态：</strong> 已完成 2026-12-13（PR #81）</code>。英文文档写 <code>Status: todo</code>、<code>Status: in progress</code>、<code>Status: done 2026-12-13 (PR #81)</code>。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>进行中：还差什么</code>；决定不做，写 <code>不做 2026-12-13（ARD-B）</code>（英文 <code>dropped</code>）。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>测试结果（<span class="lvl lvl--must">MUST</span>，由 implement 和 auto-tdd 执行）。</strong> 每个新写的或动到的 <code>TST-*</code> 有结果。用例表里，结果是最后一列，列名只能是「结果」（英文 <code>Result</code>）；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 <code>结果：…</code>。值是 <code>未跑</code>、<code>通过 2026-12-13</code>、<code>失败 2026-12-13：原因</code>，或 <code>不适用：原因</code>；英文写 <code>not run</code>、<code>pass 2026-12-13</code>、<code>fail 2026-12-13: reason</code>、<code>n/a: reason</code>。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 <code>未跑</code>；以后跑失败了就写失败，对应的任务改回 <code>进行中</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>引用代码（<span class="lvl lvl--must">MUST</span>）。</strong> 写「某文件第几行」时，同时写明是哪个 commit（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
-<p><strong>未决问题清单（<span class="lvl lvl--must">MUST</span>）。</strong> 每个 feature 只有一份未决问题清单，一般是 design 的 <code>## Open Questions</code>；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
+<p><strong>未决问题清单（<span class="lvl lvl--must">MUST</span>）。</strong> 每个 feature 只有一份未决问题清单，放在入口 design <code>&lt;f&gt;-design.md</code> 的 <code>## Open Questions</code> 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
+<p>这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有「阻塞」写「是」的未决问题，它只读入口文件，别处的表它看不到（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>，由 <code>open_questions</code> 检查）。</p>
 <p><strong>可读性（<span class="lvl lvl--must">MUST</span>）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-M">PRD-M</a>。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 检查）。具体要求：</p>
 <ul>
 <li>写完整的句子。关键词串、<code>A → B → 失败</code> 这样的箭头链、塞满缩写的表格格子，都不算句子。</li>
@@ -1077,6 +1078,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>：Mermaid 流程图代码块不计入行数上限（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>）；插图规则加 Flow 一节的例外（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）；新增 <a class="id-ref" href="#QUES-I">QUES-I</a>、<a class="id-ref" href="#QUES-J">QUES-J</a></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>：<code>## Open Questions</code> 的表不计入行数上限；(&#x27;&#x27;, &#x27;<a class="id-ref" href="#DSGN-E">DSGN-E</a>&#x27;)：未决问题清单放入口 design，不放分篇和别的文件（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

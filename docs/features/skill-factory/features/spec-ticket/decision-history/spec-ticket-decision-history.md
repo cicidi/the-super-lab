@@ -19,6 +19,7 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-U | 2026-12-25 | 阻塞问题闸也读子 feature 的未决问题清单：在哪一级开工单，就读那一级和它下面每一级的；不读父 feature 和同级的 |
 | ARD-T | 2026-12-07 | 负责 tracker 上的认领和交接；`tracker:` 可写 `github:<owner>/<repo>`，先读项目再读全局 CLAUDE；每个 issue 带 `feature:<f>` 标签 |
 | ARD-S | 2026-11-24 | Jira 按标签 `spec-ticket-<f>` 查找；每次第一条 Blocks 链接读回核对方向，反了就对调；正文按段落写 ADF |
 | ARD-R | 2026-11-24 | 按本地和 GitHub 实跑补清 SKILL.md：已完成只认"这一项…完成"；正文不带 Blocked by；母工单只列已存在的文档；确认清单含补边 |
@@ -41,6 +42,13 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 | ARD-A | 2026-11-24 | 自己新建拆工单的 skill，灵感来自 Matt Pocock 的 to-tickets，不沿用原版 |
 
 ## Evidence Appendix
+
+### ARD-U
+
+理由：一个 feature 下面可以有子 feature（`features/<sub>/`），各有自己的未决问题清单，整个是一棵树。父 feature 的任务常常实现子 feature 的设计（这一句是 agent 的推断，没有逐个任务核对），只读父 feature 自己的清单，会漏掉子 feature 里阻塞的问题。用户要这道闸挡住「问题没答就开工」。
+规则：在哪一级 feature 上开工单，就读这一级的入口 design 和它下面每一级子 feature 的入口 design 里的 Open Questions 表；父 feature 和同级 feature 的表不读。
+代价：任何一个子 feature 有阻塞的问题，父 feature 就开不了工单。wayfinder 自己的同一道检查（PIPE-E-A）没有跟着改。
+被否决：只读本 feature 的清单（改动前的做法）；子 feature 也读父 feature 的清单。出处：用户 2026-12-25（会话 3614a260）：「要看，子 feature 的表也看一遍」；「父类的肯定要看子类的，子类的只看自己的」。
 
 ### ARD-T
 
@@ -183,3 +191,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-11-24 | 加 ARD-S：Jira 查找、方向核对、ADF 段落 |
 | 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
 | 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |
+| 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |

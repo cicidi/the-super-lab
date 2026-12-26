@@ -64,7 +64,7 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 **SDD override.** In an SDD repo the committed docs (decision-history, PRD, design) are authoritative; a brief holds working notes only. Before the feature directory exists, the map may also hold the rough PRD and background.
 
-**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
+**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `coworker tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
 
 ### The map body
 
@@ -180,6 +180,9 @@ label below; a non-empty `message` → tell the user). When `coworker`, its `tra
 JSON is missing, or it exits non-zero, fall back to the `tracker:` line: the project's
 `CLAUDE.local.md` first, then `~/.claude/CLAUDE.md`, else `local`. In SDD it is
 `github:cicidi/agent-job-tracker`, one private repo shared by every project.
+On the fallback the host label is `host:` plus the `name:` value of
+`~/.coworker/machine.yaml`; with no machine name, add no host label and do not
+filter by host.
 spec-ticket owns the tracker setting and the operations wayfinder shares with
 implement: `claim`, `done`, `handoff`, `resume` and single tickets. wayfinder
 runs its own map operations below with `gh --repo <tracker repo>`. The CLAUDE layer stores only the feature's main
@@ -265,7 +268,8 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   own blocked-by between briefs, which only orders briefs.
 - **What `phase` means (pipeline design PIPE-B to PIPE-F).** Create: fix a
   working name and collect background. Map: find what is known and unknown and
-  decide whether to split; the feature directory is made when the human confirms.
+  decide whether to split; the feature directory is made when the human confirms
+  the split and the name, the same confirmation that changes the map's label.
   Converge: the PRD, design and decision-history (a research feature: proposal,
   synthesis and judgment-log) are worked until stable. Downstream: test-plan and
   impl-plan are written (a research feature: when a prediction is written down,
@@ -287,10 +291,11 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   `Spec-Review: skipped by user` when the user says no. Never skip silently, and
   never write `skipped by user` unless the user said so. A commit that changes
   nothing but task status and test results needs neither the question nor the
-  line (ARD-DE). Also add a `Tracker:`
+  `Spec-Review:` line; it still needs the `Tracker:` line (ARD-DE). Every spec
+  commit carries a `Tracker:`
   line naming the map issue or ticket, e.g. `Tracker: cicidi/agent-job-tracker#12`
   (ARD-CT). In a repo with the SDD git hooks, a commit that changes spec docs is
-  stopped when either line is missing (ARD-CQ, ARD-CT). Bypass with
+  stopped when it lacks a line it needs (ARD-CQ, ARD-CT). Bypass with
   `git commit --no-verify` only when the user says so.
 - **Decisions leave the map.** A decision with direction goes into
   decision-history, the PRD or the design via **spec-write**; the map only links it.
@@ -357,7 +362,8 @@ Wayfinder map done
 The spec-review checkpoint is a gate — it must pass before `spec-ticket` can run.
 In an SDD repo, Downstream / `spec-ticket` also requires that no open QUES row is
 marked blocking = yes (PIPE-E-A). A map with no briefs is not "done" by that
-fact alone: in SDD a map exists only while there are decisions to make.
+fact alone: in SDD a map is made only when there are decisions to make, and it
+stays open until the feature ends (ARD-CT, ARD-DC).
 This ensures all documents are consistent, complete, and deployable before any
 implementation begins.
 

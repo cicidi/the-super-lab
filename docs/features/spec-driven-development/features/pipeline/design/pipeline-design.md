@@ -221,7 +221,7 @@ flowchart TD
   slug[/"检查清单：确认 feature 的 slug，<br/>以及是嵌套放还是并列放"/]
   bg{"需要背景资料吗？（可选）"}
   rsch[["research skill"]]
-  sum["把摘要放进 CLAUDE.local.md，<br/>不要把原始材料当成 PRD"]
+  sum["把摘要放进 wayfinder map issue，<br/>不要把原始材料当成 PRD"]
   cap["把粗略的 PRD、搜索结果或背景记在<br/>wayfinder map 里；CLAUDE 这一层<br/>只存 map issue"]
   notree["检查清单：Map 或 Converge 确认结构之前，<br/>不提交目录树"]
   split{"Step 2 用于拆分或有未知项的情况：<br/>有其中一种吗？"}
@@ -256,10 +256,10 @@ flowchart TD
   wfm[["wayfinder：探索怎么拆分和有哪些未知项"]]
   rsm[["research（访谈方法，直到双方一致）：<br/>用户想在 Converge 之前<br/>做一次压力测试时用"]]
   judge["AI 判断拆分、决定和草稿"]
-  rec["检查清单：拆分和决定已经记下来<br/>（state 或 CLAUDE.local）"]
+  rec["检查清单：拆分和决定已经记下来<br/>（记在 map issue 里）"]
   ask[/"创建路径之前先请人确认"/]
   ok{"人确认了吗？"}
-  paths[["spec-organize 创建路径"]]
+  paths[["walter-worker 的 feature create<br/>建 feature 目录（PIPE-D 第 5 步）"]]
   nop["不创建路径：绝不悄悄创建<br/>docs/features 目录树"]
   sum["在 recap 里做总结"]
   toConv(["转到：Step 3：Converge"])
@@ -358,7 +358,7 @@ flowchart TD
   froz{"它会改冻结的<br/>document-standard 或 DSGN-N 吗？"}
   appr{"用户批准了吗？"}
   noed(["停止：没有用户批准，不改冻结的<br/>document-standard 或 DSGN-N"])
-  opt{"在问审查之前先跑机械检查吗？<br/>（在 SKILL.md 里是可选的；是 Converge<br/>检查清单里的一项）"}
+  opt{"在问审查之前先跑机械检查（脚本，或<br/>spec-organize 的 Lint）吗？（新建、移动或合并过<br/>文档就必须跑，否则可选，PIPE-G）"}
   sdd{"这是 SDD initiative 吗？"}
   full[["python3 tools/run_spec_checks.py docs/features/F/<br/>或完整的 ./tools/run_sdd_mechanical.sh"]]
   lint[["python3 tools/run_spec_checks.py docs/features/F/"]]
@@ -393,7 +393,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：用户要一份 recap<br/>（where am I on spec?）"])
-  r1["1. 读 state（CLAUDE.local.md 或<br/>docs/features/F/raw/state/state-NAME.md）"]
+  r1["1. 读 state：tracker 里的 map issue 或母工单，<br/>和它最新的 Handoff 评论"]
   r2["2. 输出 RECAP-TEMPLATE.md 里的各节"]
   phase["phase：Create、Map、Converge 或 Downstream；<br/>以及 state 在哪里"]
   git{"用户允许看最近的 git 或 log 吗？"}
@@ -403,7 +403,7 @@ flowchart TD
   par{"父级已经审查过了吗？"}
   five["再写上：父级五份文档里缺的那一份"]
   nxt["next skill：INTEGRATIONS.md 的<br/>路由表里的一行"]
-  lint{"3. 运行可选的 lint 吗？"}
+  lint{"3. 运行 lint 吗？（新建、移动或合并过文档<br/>就必须跑，否则可选，PIPE-G）"}
   run[["python3 tools/run_spec_checks.py<br/>docs/features/F/ --summary"]]
   keep{"用户要求把 recap<br/>追加到 raw/state 吗？"}
   app["把它追加到 raw/state"]
@@ -522,17 +522,12 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：docs/features 下的一份 feature spec<br/>将要被修改"])
-  skip{"用户明确说跳过这个 skill 了吗？"}
-  note["在 state 里记下这次跳过"]
-  thru["这次修改走这个 skill"]
+  thru["这次修改从 spec-write 开始（PIPE-A-A）；<br/>本 skill 只是参考，不是入口"]
   who{"这是哪一类工作？"}
   so[["标准归 spec-organize 管"]]
   sw[["正文的修改归 spec-write 管"]]
   done(["结束"])
-  start --> skip
-  skip -->|"是"| note
-  skip -->|"否"| thru
-  note --> done
+  start --> thru
   thru --> who
   who -->|"标准"| so
   who -->|"正文的修改"| sw
@@ -681,3 +676,5 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-12-13 | PIPE-A-C：状态和结果标记由 implement 和 auto-tdd 写（ARD-CY） |
 | 2026-12-14 | PIPE-A-D：只改进度标记的提交不用审查（ARD-DE） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 消除自相矛盾（tracker #94）：进度读写都在 tracker（PIPE-H）；机械检查何时必须（PIPE-G）；改 spec 从 spec-write 开始（PIPE-A-A） |
+| 2026-12-25 | 同一处改动的补充（tracker #94）：Map 图里建目录的是 walter-worker 的 feature create（PIPE-D 第 5 步）；recap 的 lint 和 Step 5 的机械检查写成「脚本或 spec-organize 的 Lint」，条件同 PIPE-G。skill 文件：`SKILL.md` 的 When to Use 改成参考用途、删掉把 pipeline 当成 spec-write 前一道闸的 anti-pattern，`INDEX.md` 不再叫它 Agent entry；`INTEGRATIONS.md`、`RECAP-TEMPLATE.md`、`PIPE-OPERATIONS.md` 的机械检查不再只写 optional；`PHASE-CHECKLISTS.md` 的建目录改成 feature create；`TST-C-RUNBOOK.md:16` 的访谈改成 pipeline 的 Map 步骤（没有工具读它的正文：`tools/check_gold_run_scaffold.py:13` 只查文件在不在） |

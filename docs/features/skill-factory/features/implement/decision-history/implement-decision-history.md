@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-25
 ---
 
 # implement — 决策记录
@@ -18,6 +18,7 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-H | 2026-12-05 | 加一节 Ticket status，让 ticket 的状态跟着工作走：开工前认领，测试和审查过后标成完成，提前停下留交接 |
 | ARD-G | 2026-11-24 | 审查先用 matt-code-review，没装时退回通用的 /code-review |
 | ARD-F | 2026-11-24 | 保留 implement，TDD 一步改为转调 auto-tdd（用户决定 D5 = B） |
 | ARD-A | 2026-09-25 | 加一节 Skill Dependencies：动手前先判断是行为改动还是实现改动；代码和 spec 冲突时报告证据并问人 |
@@ -27,6 +28,14 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 | ARD-E | 2026-08-02 | 交付前所有代码都要审查：优先用 ai-coworker 的 code review，没有就用 Claude 自带的 |
 
 ## Evidence Appendix
+
+<a id="ard-h"></a>
+
+### ARD-H
+
+理由：spec-ticket 建了 ticket 之后没有东西去更新它们，新会话看不出哪些已经做完（PR #7 的 Why 一段；需求是 PRD-H）。
+被否决的方案：UNKNOWN，PR #7 和提交说明都没有写。出处：commit f1ceaf5（PR #7，2026-12-05 合并）。
+**后来的修改。** 第一版由 implement 自己按 tracker 的种类写状态；commit 4d23576 起改为调用 spec-ticket 的操作，并且开工前先接手（SDD 的 ARD-CT）。现在的做法见 design 的 DSGN-J。
 
 ### ARD-F
 
@@ -57,7 +66,7 @@ implement 当时没有删，也没有改成转调 auto-tdd；2026-11-24 起改�
 理由：用户要求注明作者（PRD-B），没有替换的接口"就用matt 的ksill"（PRD-C）。
 被否决的方案：像 wayfinder 那样改写正文；wayfinder 改了术语和接口，implement 没有改。
 出处：commit 12c7dce（18:36，加入 `source_author` 和 `source_url`）；d8d2da7f（17:22 第 1 条，17:27 第 4 条）。
-正文后来只多了 ARD-A 那一节，原有五句至今未改（2026-11-24 对照 12c7dce 核对）。
+正文后来多了几节：ARD-A、ARD-H 各一节，SDD 的 ARD-CY、ARD-CZ 带来两节；TDD 和审查两句已按 ARD-F、ARD-G 改写（commit 21005c7）。
 
 ### ARD-D
 
@@ -68,7 +77,7 @@ implement 当时没有删，也没有改成转调 auto-tdd；2026-11-24 起改�
 ### ARD-E
 
 理由：用户说"每次delivery 以前，所有的代码都需要review 以下"，代码用 ai-coworker 的 code review，没有实现就用 Claude 自带的（PRD-E）。
-wayfinder 据此在 task 类 brief 关闭前加了 Delivery Review Gate：代码文件交给 `matt-code-review`（skills/wayfinder/SKILL.md）。
+wayfinder 据此在 task 类 brief 关闭前加了 Delivery Review Gate：代码文件交给 `matt-code-review`（import-skills/wayfinder/SKILL.md）。
 被否决的方案：交付不经审查。出处：d8d2da7f（17:27 第 7 条）。
 implement 正文原写 `/code-review`，没有点名 `matt-code-review`；2026-11-24 起点名，见 ARD-G。
 
@@ -78,3 +87,4 @@ implement 正文原写 `/code-review`，没有点名 `matt-code-review`；2026-1
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的决策 |
 | 2026-11-24 | 新增 ARD-F（转调 auto-tdd）和 ARD-G（先用 matt-code-review） |
+| 2026-12-25 | 新增 ARD-H（ticket 状态，commit f1ceaf5）；ARD-C 末句按现状改写；ARD-E 里 wayfinder 的路径改为 `import-skills/` |

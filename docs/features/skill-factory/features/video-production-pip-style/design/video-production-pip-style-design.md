@@ -41,6 +41,7 @@ PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。
 纯口播、录屏教程、几乎不剪辑的视频不适用。触发词包括"pip video production"和"视频制作风格"。
 
 **DSGN-B 风格基准。** 样例时长 30 分 47 秒，每 10 秒一帧共 185 帧（PRD-D）。
+`SKILL.md` 第 126 行的 186 帧是另一次取样：2026-11-24 量 PiP 时用的 YouTube 缩略图（ARD-H）。两个数各有出处，不矛盾（ARD-E）。
 分类结果：PiP 占 74%，全屏讲话 6%，无人全屏素材 2%，空背景过渡 4%，其他 14%。
 PiP 框 97% 出现在右下角。
 
@@ -488,6 +489,8 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 目前只有一支样例 | cicidi | no |
 | QUES-F | 分析报告要不要搬进本仓库？ | 目前在一个私有视频项目 | cicidi | no |
 | QUES-G | 本 skill 要不要留在 git 里？ | 旧决策 0018 说 personal skills 被 gitignore，但 commit 9e4fb21 已提交它 | cicidi | no |
+| QUES-H | 导出 4K 时，完成标准第 5 条怎么算？`SKILL.md` 第 242 行 "Export: 1080p or 4K"；第 366 行 "The final export plays correctly at 1080p" | 未定（agent-job-tracker#94）。只认 1080p：第 242 行去掉 4K。两种都行：第 366 行改成按导出的分辨率检查，或写明 4K 的文件也要在 1080p 下试播 | cicidi | no |
+| QUES-I | PiP 里要不要打手势？`SKILL.md` 第 174 行 "your hands won't be visible in PiP"；第 356 行 "In PiP, nod, react, gesture" | 未定（agent-job-tracker#94）。圆形小窗只框住脸（第 204 行，ARD-H），手确实看不见。保留 gesture：理由只剩上半身的动作。删掉：第 356 行只留 nod 和 react | cicidi | no |
 
 ## Reversibility
 
@@ -503,3 +506,5 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
+| 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |

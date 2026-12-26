@@ -402,6 +402,7 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 | QUES-B | prototype brief 要不要过交付前审查？ | wayfinder 让它跳过；用户原话是"所有的代码都需要review"（d8d2da7f，17:27） | cicidi | no |
 | QUES-C | 收尾时原型放临时分支，还是留在本地不提交？ | SKILL.md 要求临时分支；2026-11-05 的原型页留在本地未提交 | cicidi | no |
 | QUES-D | 支持 OpenCode 是用户的要求吗？ | 只见于导入规格，用户原话没有找到（PRD-F） | cicidi | no |
+| QUES-E | sub-shape B 的一次性路由放在哪里？`import-skills/prototype/UI.md:29` 写 "Create a **throwaway route** following whatever routing convention the project already uses — don't invent a new top-level structure"（`SKILL.md:48` 也这样写）；`UI.md:76` 写 "For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher"，这是一个新的顶层路径。 | 规则本身 DSGN-D 已定：沿用项目的路由约定。改不改文件没有定：两句都是上游原文（fa460cb；`gh api` 2026-12-25 查上游 HEAD 的 `UI.md:28`、`:75` 仍是这两句），而 ARD-C、ARD-F 定了正文原样导入。选「改 `UI.md:76`，去掉 `/prototype/<name>`」：这个文件不再和上游一字不差，ARD-F 要加一句后来的修改；选「不改」：两句照旧，做的时候按 DSGN-D。问 cicidi（tracker cicidi/agent-job-tracker#94）。 | cicidi | no |
 
 ## Reversibility
 
@@ -417,3 +418,4 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | tracker #94：新增 QUES-E，`UI.md:76` 的 `/prototype/<name>` 和 `UI.md:29` 的「不新造顶层结构」对不上；skill 文件没有改 |

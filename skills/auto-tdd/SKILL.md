@@ -23,7 +23,7 @@ metadata:
 
 Two-mode test-driven development. Basic mode is classic red-green-refactor
 through public interfaces. Auto mode is a continuous multi-agent TDD loop
-with arbitration judge and quality judge — never stops until all tiers pass.
+with arbitration judge and quality judge — never stops until the Completion Criteria are met.
 
 Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/auto-tdd/design/auto-tdd-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
@@ -115,7 +115,7 @@ under `docs/features/`:
 ## Branch B: Auto TDD — Multi-Agent Continuous Loop
 
 Four specialized agents in a self-sustaining loop. The loop continues until
-all todos are done, all three test tiers pass, and quality judge signs off.
+all four Completion Criteria below are met.
 
 ### Agent A — Implementation
 
@@ -132,8 +132,9 @@ test, write 2-3 variant tests by changing one dimension.
 Tier 2 calls real models and costs money: ask the user once before the first
 Tier 2 run. If they decline, skip it and say so in the report (ARD-M).
 
-**Tier 3 — Quality Judge:** Turn-by-turn analysis of response quality,
-error detection, multi-turn coherence. Score 1-10.
+**Tier 3 — Quality Judge:** Run by Agent D (below), not by Agent B.
+Turn-by-turn analysis of response quality, error detection, multi-turn
+coherence. Score 1-10.
 
 ### Agent C — Arbitration Judge
 
@@ -142,12 +143,13 @@ Priority: spec > framework conventions > style. Rulings must cite spec sections.
 
 ### Agent D — Quality Judge
 
-Runs after every test pass. Produces a quality report with score and specific
-recommendations. Sign-off required for completion.
+Runs Tier 3 after every test pass. Produces a quality report with score and
+specific recommendations. Sign-off required for completion.
 
 ### Completion Criteria
 
-ALL of: todo list empty, three tiers pass, Agent-D quality judge signs off,
+ALL of: todo list empty, every tier that ran passes (Tier 2 is skipped when
+the user declined it, ARD-M), Agent-D quality judge signs off,
 contrarian review produces zero CRITICAL + HIGH gaps. The contrarian review
 is `/spec-review` (it absorbed contrarian-review): run its Quick Scan and
 count level 5 (Critical) and level 4 (Important) findings as CRITICAL + HIGH

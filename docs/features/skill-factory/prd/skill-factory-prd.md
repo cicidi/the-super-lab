@@ -65,7 +65,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 ### skill 的一生
 
 **PRD-A 创建。** 提供一个有引导的创建流程：先查有没有类似的，再起草，给用户看过才保存，最后跑检查。
-具体步骤归 [skill 的 PRD](../features/skill/prd/skill-prd.md)（PRD-B、PRD-H）。
+具体步骤归 [skill-builder 的 PRD](../features/skill-builder/prd/skill-builder-prd.md)（PRD-B、PRD-H）。
 
 **PRD-B 修改。** 修改只在源仓库里进行。目标 skill 必须已经存在；保存前给用户看差异。改动接近重写时转去创建。
 

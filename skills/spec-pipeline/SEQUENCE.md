@@ -13,10 +13,10 @@ sequenceDiagram
   participant R as spec-review
 
   U->>P: start / lost context
-  P->>P: read CLAUDE.local or raw/state
+  P->>P: read map issue and latest Handoff (tracker)
   alt Create
     P->>U: confirm feature slug
-    P->>O: feature create (walter-worker)
+    P->>P: feature create (walter-worker)
   else Map
     P->>U: interview (MUST)
     opt pluggable map

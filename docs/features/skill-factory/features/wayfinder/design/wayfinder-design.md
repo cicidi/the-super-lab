@@ -134,6 +134,7 @@ flowchart TD
   tell["把它告诉用户"]
   host["JSON 里的 host_label 就是 host 标签<br/>（见「SDD：host 标签」一节）"]
   kind{"JSON 里的 kind 是什么？"}
+  hostF["退回的路上，host 标签是 host: 加上<br/>~/.coworker/machine.yaml 里 name: 的值；没有<br/>机器名就不加 host 标签，也不按 host 过滤"]
   l1{"退回去看 tracker 这一行：项目的<br/>CLAUDE.local.md 里有这一行吗？"}
   l2{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
   named["tracker 就是这一行写的那个（SDD 里：<br/>所有项目共用的一个私有仓库）"]
@@ -149,7 +150,8 @@ flowchart TD
   doc -->|"是"| consult
   doc -->|"否（没有写）"| open
   res --> fail
-  fail -->|"是"| l1
+  fail -->|"是"| hostF
+  hostF --> l1
   fail -->|"否"| msg
   msg -->|"是"| tell
   msg -->|"否"| host
@@ -544,7 +546,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：SDD 仓库，地图和它的 brief 上的<br/>标签 feature:F"])
-  confirmed{"feature 的名字确认了吗？"}
+  confirmed{"人确认拆法和名字了吗（和「SDD：phase」<br/>一图里 Map 之后的是同一次确认）？"}
   working(["结束：F 是暂用名；暂用名、粗略的 PRD<br/>和调研背景放在地图的<br/>Rough PRD and background 一节"])
   change(["结束：改掉标签"])
   start --> confirmed
@@ -574,8 +576,8 @@ flowchart TD
   start(["开始：SDD 仓库；工作往前走了，<br/>就更新地图头部的 phase"])
   create["Create：定一个暂用名，<br/>收集背景"]
   map["Map：找出已知和未知，<br/>决定要不要拆分"]
-  confirm{"人确认了吗？"}
-  dir["建好 feature 目录"]
+  confirm{"人确认拆法和名字了吗？"}
+  dir["建好 feature 目录，<br/>把地图的标签改成正式名"]
   rm["从地图里去掉<br/>Rough PRD and background 一节"]
   conv["Converge：打磨 PRD、design 和<br/>decision-history（research feature：<br/>proposal、synthesis 和 judgment-log）"]
   stable{"它们稳定了吗？"}
@@ -674,7 +676,9 @@ flowchart TD
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：SDD 仓库，用到 host 标签 HOST<br/>（JSON 里的 host_label，形如 host:机器名）"])
+  start(["开始：SDD 仓库，用到 host 标签 HOST（JSON 里的<br/>host_label；退回的路上是 host: 加 machine.yaml 的<br/>name:；形如 host:机器名）"])
+  has{"有机器名吗？"}
+  noHost(["结束：不加 host 标签，<br/>查询也不按 host 过滤"])
   what{"这时在做什么？"}
   mk[["先建好这个标签：<br/>gh label create HOST --force"]]
   put["wayfinder 建的这张地图或这个 brief<br/>也带上 HOST 这个标签"]
@@ -686,7 +690,9 @@ flowchart TD
   keep["留下它"]
   drop["不要它"]
   done(["结束：留下的就是查询的结果"])
-  start --> what
+  start --> has
+  has -->|"有"| what
+  has -->|"没有"| noHost
   what -->|"建一张地图或一个 brief"| mk
   what -->|"做一次查询"| list
   mk --> put
@@ -808,7 +814,7 @@ flowchart TD
   open(["SKILL.md 没有写"])
   start --> site
   site --> only
-  only -->|"是：既不用问，<br/>也不用加那一行"| tracker
+  only -->|"是：既不用问，也不用加<br/>Spec-Review 一行；Tracker 一行照样要"| tracker
   only -->|"否"| ask
   ask --> ans
   ans -->|"是"| run
@@ -869,11 +875,12 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | 定终点（讨论 PRD）要不要做成地图上的第一个 brief（PRD-D）？ | 用户 17:27 说"3 yes"，SKILL.md 仍写成一个步骤 | cicidi | no |
-| QUES-B | 默认 tracker 是 GitHub Issues、本地 `.scratch/` 还是 Jira？ | 已定：读 `tracker:` 一行，SDD 用私有仓库 `cicidi/agent-job-tracker`，读写交给 spec-ticket（spec-driven-development 的 ARD-CT） | cicidi | no |
+| QUES-B | 默认 tracker 是 GitHub Issues、本地 `.scratch/` 还是 Jira？ | 已定：读 `tracker:` 一行，SDD 用私有仓库 `cicidi/agent-job-tracker`，读写交给 spec-ticket（spec-driven-development 的 ARD-CT）；2026-12-16 起先运行 `coworker tracker resolve`，它失败才读这一行（pipeline design 的 PIPE-H-A） | cicidi | no |
 | QUES-C | 安装时的四个接口选择记在哪里（PRD-E）？ | SKILL.md 说"会记下"，仓库里没有对应配置文件 | cicidi | no |
 | QUES-D | /grilling 和 doc-review 现在分别指哪个 skill？ | 2026-12-12 起 /grilling 并入 research 的访谈方法（ARD-M）；此前指 `skills/grilling/`（grill-with-docs 的 ARD-G）；688cace 已把 doc-review 改成 spec-review | cicidi | no |
 | QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；没有地图的 feature 由 spec-ticket 建一张母工单（ARD-L，spec-driven-development 的 ARD-DC） | cicidi | no |
 | QUES-F | 完整生命周期示例要不要放进 SKILL.md（PRD-I）？ | 只在已删除的导入规格第 8 节 | cicidi | no |
+| QUES-G | SDD 里没有地图的小任务，wayfinder 的进度规则（回顾、提交前问审查）还管不管？`import-skills/wayfinder/SKILL.md:4-6` 的 description 写 "for every spec task that has open decisions: it keeps the progress map in the tracker and asks before commit whether to run spec-review"；`:24-25` 的 when_to_use 写 "In an SDD repo, also when the user resumes a conversation, asks for progress or a recap, or is about to commit docs"，不分有没有地图；`:258-259` 的回顾只写 "read the map issue, its latest handoff comment and the committed docs"，没有地图时读什么没有写。 | 没有定。spec-driven-development 的 ARD-CT 只写「wayfinder 仍负责进度规则，但只在有要定的事时才建地图」；spec-ticket `SKILL.md` 的 resume 第 4 步对总 issue（地图或母工单）给回顾。选「都管」：description 去掉 open decisions 的限定，回顾改读总 issue；选「只管有地图的」：when_to_use 加上这个限定，小任务由 spec-write 问审查、spec-ticket 给回顾。问 cicidi（tracker cicidi/agent-job-tracker#94）。 | cicidi | no |
 
 ## Reversibility
 
@@ -898,3 +905,8 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：tracker 先问 `coworker tracker resolve`，本地目录改到 `~/.coworker/tracker`，加 host 标签一图 |
+| 2026-12-25 | tracker #94：SKILL.md 第 67 行跟上「The tracker」一段，SDD 的 tracker 先问 `coworker tracker resolve`（49686d9b 只改了后一处；pipeline design 的 PIPE-H-A）；QUES-B 的答案补上这一句 |
+| 2026-12-25 | tracker #94：退回 `tracker:` 一行时，host 标签取 `~/.coworker/machine.yaml` 的 `name:`，没有机器名就不加也不过滤（pipeline design 的 PIPE-H-B）；Flow「地图放在哪里」「SDD：host 标签」两图和 SKILL.md 补上 |
+| 2026-12-25 | tracker #94：改标签和建 feature 目录是同一次确认，人确认的是拆法和名字（pipeline design 的 PIPE-D 第 5 步）；Flow「SDD：暂用名」「SDD：phase」两图和 SKILL.md 的 phase 一条写明 |
+| 2026-12-25 | tracker #94：「有要定的事才建地图」是现行规则（spec-driven-development 的 ARD-CT；4d23576d 已改掉旧句）。SKILL.md 剩下一句「a map exists only while there are decisions to make」和 ARD-DC 的「开到 feature 结束」（024e8b67）相反，已改；新增 QUES-G |
+| 2026-12-25 | tracker #94：只改任务状态和测试结果的提交只免 `Spec-Review:` 的询问和那一行，`Tracker:` 一行照样要（spec-driven-development 的 ARD-DE）；SKILL.md 的 Review gate 一条和 Flow「SDD：提交之前的审查关口」的分支写明 |

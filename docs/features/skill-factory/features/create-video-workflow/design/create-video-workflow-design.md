@@ -72,7 +72,8 @@ markdown 里插入图片和视频的链接或占位符；网站把页面和资�
 
 **DSGN-G Phase 6 听众 agent 验收，检查点 4。** 听众 agent 是另起的一个 AI 实例，按 Phase 0 的听众画像设定（PRD-I）。
 它要能读文字、看视频、听音频，写出观后感和一句话总结，存为 `audience_review.md`。
-总结和 Goal 不一致时，按原因回退：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。
+总结和 Goal 不一致时，按原因找出该回哪个阶段：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。
+Phase 6 自己不回退：回不回由用户在检查点 4 决定（ARD-E、ARD-C；PRD 的第三条 User Story）。
 检查点 4：把观后感、总结和 Goal 并排给用户，用户选通过或修改。
 
 **DSGN-H Phase 7 发布。** 按渠道发布：YouTube 和抖音走平台 API，内部文档推到 Confluence 或 Notion，GitHub 推代码并建 release，网站部署到托管平台（PRD-J）。
@@ -470,11 +471,11 @@ flowchart TD
   h4[/"4. 把听众 agent 的评价<br/>和总结展示给用户"/]
   h5{"5. agent 的总结和 Phase 0 的<br/>Goal statement 之间有差距吗？"}
   which{"差距是哪个 Phase 带来的？"}
-  toP0(["转到：Phase 0<br/>（改进 Goal statement）"])
-  toP1(["转到：Phase 1<br/>（补充来源材料）"])
-  toP2(["转到：Phase 2<br/>（修改内容计划）"])
-  toP3(["转到：Phase 3<br/>（重写文字稿）"])
-  toP4(["转到：Phase 4<br/>（重新生成某些素材）"])
+  toP0["记下：该回 Phase 0<br/>（改进 Goal statement）"]
+  toP1["记下：该回 Phase 1<br/>（补充来源材料）"]
+  toP2["记下：该回 Phase 2<br/>（修改内容计划）"]
+  toP3["记下：该回 Phase 3<br/>（重写文字稿）"]
+  toP4["记下：该回 Phase 4<br/>（重新生成某些素材）"]
   toCp4(["转到：Checkpoint 4"])
   start --> h1
   h1 --> h2
@@ -492,6 +493,11 @@ flowchart TD
   which -->|"结构问题"| toP2
   which -->|"语气或清晰度问题"| toP3
   which -->|"画面对不上"| toP4
+  toP0 --> toCp4
+  toP1 --> toCp4
+  toP2 --> toCp4
+  toP3 --> toCp4
+  toP4 --> toCp4
 ```
 
 ### Checkpoint 4：审阅验收结果
@@ -640,6 +646,8 @@ skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Pha
 | QUES-E | 听众 agent 用什么工具"看"视频、"听"音频（PRD-I）？ | SKILL.md 只要求能做到，没写怎么做 | cicidi | no |
 | QUES-F | hvg 和 `personal-skills/` 两份，哪份是正本？ | 没有同步规则；2026-11-24 只改了 `personal-skills/` 这份，hvg 那份仍写 `tools/` | cicidi | no |
 | QUES-G | hvg 脚本按 `<hvg>/projects/` 拼路径，怎么接到 video-gen-initiative？ | 未定；可建软链接，或给脚本加参数。SKILL.md 要求先问用户 | cicidi | yes |
+| QUES-H | Phase 0 的退路要不要"收窄到一个主要渠道"？`SKILL.md` 第 80 行："Narrow to one primary channel before proceeding"；第 69 行的选项里有 "or multi-channel"，第 47 行的 Full 例子 "maps three channels" | 未定（agent-job-tracker#94）。保留这句：说不清目标的用户先只做一个渠道，其余渠道以后怎么办没有写。删掉这句：多渠道的请求在退路里也照常往下走 | cicidi | no |
+| QUES-I | 要不要给 Phase 6 加一种轻量做法？Lite 例子（`SKILL.md` 第 45 行）写 "Phase 6 minimal (skim validation)"；Phase 6（第 237 到 260 行）只写了一种做法，没有 minimal 这一档 | 未定（agent-job-tracker#94）。加：要写明小请求可以省掉哪几步。不加：例子里这半句要删，Lite 也跑完整的听众 agent | cicidi | no |
 
 ## Reversibility
 
@@ -653,3 +661,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 2026-11-24 | 初版：按 SKILL.md 写出 create-video-workflow 的 design，引用 PRD-A 到 PRD-N |
 | 2026-11-24 | 按 ARD-O、P、Q 改写路径、依赖和 Phase 1；QUES-A、B、D 已答，新增 QUES-G |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：DSGN-G 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（ARD-E）；`SKILL.md` 的 Quality Gates 按 DSGN-I 改成每个阶段一条；新增 QUES-H、QUES-I |

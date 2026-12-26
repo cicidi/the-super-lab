@@ -276,6 +276,8 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | QUES-C | 本仓库的 create-video-workflow 要不要补上 hvg ca6bb23 的 Phase 1 路由（PRD-D）？ | 已补上（create-video-workflow 的 ARD-P） | cicidi | no |
 | QUES-D | 批量处理时，临时音频文件要不要按输入文件命名？ | SKILL.md 写死一个临时路径 | cicidi | no |
 | QUES-E | webm 算音频还是视频？ | 描述里列为音频，DSGN-B 里列为视频 | cicidi | no |
+| QUES-F | 没有显卡时默认用哪个模型？`SKILL.md` 第 38 行 "use a smaller model (`tiny` or `base`)"，第 55 行 "use --model tiny or base"；第 96 行 "Default: `medium` for English, `large` for Chinese or mixed-language audio"，没有提显卡 | 未定（agent-job-tracker#94）。默认值是 agent 写的，理由 UNKNOWN（ARD-C）。流程图按"没有显卡就用 tiny 或 base"画。用小模型：快，中文准确度低。仍用 medium 或 large：准，CPU 上慢 5 到 10 倍（第 52 行） | cicidi | no |
+| QUES-G | 选模型按哪一处：第 87 到 94 行的表（按用途，"Podcasts, meetings" 用 `small`），还是第 96 行的默认值（按语言，英文用 `medium`）？ | 未定（agent-job-tracker#94；ARD-C 的理由 UNKNOWN）。同一段英文播客，两处给出 `small` 和 `medium` 两个答案。按语言：表只作参考。按用途：第 96 行只在表里没有对应情况时才用 | cicidi | no |
 
 ## Reversibility
 
@@ -291,3 +293,4 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本�
 | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：新增 QUES-F（没有显卡时的默认模型）和 QUES-G（选模型的两处写法）；skill 没有改 |

@@ -15,7 +15,7 @@ last_verified: 2026-12-12
 ## Global Constraints
 
 - **先改 spec，再改 skill：** 做任务时发现 spec 有错，先问人，改好 spec，再改 skill 和测试。
-- **skill 的写法：** `SKILL.md` 用 `skill create` 或 `skill edit`（见 `skills/skill/SKILL.md`）来写。本篇只规定顺序。
+- **skill 的写法：** `SKILL.md` 用 `skill-builder create` 或 `skill-builder edit`（见 `skills/skill-builder/SKILL.md`）来写。本篇只规定顺序。
 - **测试：** 测什么见 [test-plan](../test-plan/spec-driven-development-test-plan.md)，测试文件放在 `skills/spec-organize/tests/`。
 - **不做 wayfinder-import sub-feature**（[ARD-T](../decision-history/spec-driven-development-decision-history.md#ard-t)）。
 - **评测：** 用 `claude-haiku-5-5`（[ARD-DG](../decision-history/spec-driven-development-decision-history.md#ard-dg)）生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。打分用 iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
@@ -560,11 +560,23 @@ last_verified: 2026-12-12
 
 **Verify:** TST-B 通过。
 
+## IMPL-AV — 未决问题清单放入口 design，表不计入行数上限
+
+**状态：** 进行中
+
+**目标：** `checks/size.py` 数行数时跳过 `## Open Questions` 一节里表格的行；`checks/open_questions.py` 报不在入口 design 里的未决问题表；规则写进 `SPEC-STANDARD.md`、document-standard 的 design 和 PRD-D；quality-automation、discovery-research、downstream-delivery 三个 feature 的清单搬进入口 design（ARD-DJ）。
+
+**依赖：** 无。
+
+**挡住：** 无。
+
+**Verify:** TST-B 通过；`python3 tools/run_spec_checks.py docs/features` 报 0 个问题。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV（互不依赖，可以同时做）
 2. IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -637,3 +649,4 @@ last_verified: 2026-12-12
 | 2026-12-16 | 新增 IMPL-AT：交接加载、评测和判分的修复，加功能开关（ARD-DF） |
 | 2026-12-16 | 评测和判分的模型改为 `claude-haiku-5-5`，脚本改名 `judge_claude.py`（ARD-DG） |
 | 2026-12-25 | 新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI） |
+| 2026-12-25 | 新增 IMPL-AV：未决问题清单放入口 design，表不计入行数上限（ARD-DJ） |

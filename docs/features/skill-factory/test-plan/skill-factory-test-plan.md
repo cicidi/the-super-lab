@@ -20,7 +20,7 @@ last_verified: 2026-12-13
 
 | ID | 查什么 | 怎么跑 | 预期 | 结果 |
 |---|---|---|---|---|
-| TST-A | skill 的名字、描述、引用、链接、路径和 `Spec:` 一行 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-25，27 个 skill |
+| TST-A | skill 的名字、描述、引用、链接、路径和 `Spec:` 一行 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-25，26 个 skill |
 | TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-25，16 个 |
 | TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 2026-12-14 |
 | TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | 通过 2026-12-14 |
@@ -120,7 +120,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | PRD-J | TST-A、TST-B、TST-C |
 | PRD-K | TST-O |
 | PRD-L | TST-C、TST-P |
-| PRD-M | 没有实现，还没有用例（skill 的 QUES-B） |
+| PRD-M | 没有实现，还没有用例（skill-builder 的 QUES-B） |
 | PRD-N | TST-F |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |
@@ -149,3 +149,4 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | 2026-12-25 | 新增 TST-S：Claude Code 里 skill 带包名前缀（ARD-I） |
 | 2026-12-25 | TST-H、TST-I、TST-R 和脚本四改到 plugin 和新脚本的安装方式；TST-S 写上结果 |
 | 2026-12-25 | TST-A、TST-B 加查 `Spec:` 一行（ARD-J）；重跑 TST-A、TST-B、TST-G |
+| 2026-12-25 | 重跑 TST-A：multi-model-team 移除后是 26 个 skill（ARD-L） |

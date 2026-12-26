@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Automation — 实现计划 · impl-plan · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../prd/quality-automation-prd.html"><span class="tree-ord">1</span>Quality Automation Skills — PRD</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/quality-automation-prd-tooling.html">Quality Automation — PRD 分篇：检查、评测和闸门</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/quality-automation-decision-history.html"><span class="tree-ord">2</span>Quality Automation — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/quality-automation-design.html"><span class="tree-ord">3</span>Quality Automation Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-checks.html">Quality Automation — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-evaluation.html">Quality Automation — 设计分篇：评测</a></li><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-gates.html">Quality Automation — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-scope-and-risks.html">Quality Automation — 设计分篇：范围、共同做法和风险</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-impl-plan.html" aria-current="page"><span class="tree-ord">4</span>Quality Automation — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../test-plan/quality-automation-test-plan.html"><span class="tree-ord">5</span>Quality Automation — Test Plan</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../test-plan/quality-automation-test-plan-tooling.html">Quality Automation — 测试计划分篇：检查、评测和闸门</a></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>quality-automation</span> / <span>impl-plan</span> / <span>Quality Automation — 实现计划</span></nav>
+    <article class="doc" data-doc="quality-automation/impl-plan/quality-automation-impl-plan">
+      <header class="doc-head">
+        <p class="eyebrow">quality-automation</p>
+        <h1>Quality Automation — 实现计划</h1>
+        <p class="source">Canonical: docs/features/quality-automation/impl-plan/quality-automation-impl-plan.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="quality-automation--实现计划">Quality Automation — 实现计划</h2>
+<p>这份计划是在代码做完以后补写的。 任务 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-J">IMPL-J</a> 记的是按 commit <code>660a6b1</code> 已经存在的十块工作：每块依赖什么、挡住什么、用哪条命令证明它还成立。 任务 <a class="id-ref" href="#IMPL-K">IMPL-K</a> 到 <a class="id-ref" href="#IMPL-P">IMPL-P</a> 是写 <a href="../design/quality-automation-design.html">design</a> 时发现的缺口，都还没开始，每个都在等 cicidi 回答它引用的那个未决问题。 需求见 <a href="../prd/quality-automation-prd.html">PRD</a>。</p>
+<p>这些工作当初是在 spec-driven-development 这个 feature（下面叫 SDD，本仓库先写规格再开发的那套做法）的任务下做的。 <a href="../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html">SDD 的 impl-plan</a> 里有对应任务的，下面会写「SDD 的 IMPL-某某」，那段工作的经过留在那里。前面带「SDD 的」的编号属于那份计划，不属于本篇。</p>
+<p>每个已完成任务的状态里，写的是按 commit <code>660a6b1</code> 最后一次改动这块工具的那个 commit 和它的日期，合并提交不算；这是 2026-12-25 对这块工作的工具文件用 <code>git log</code> 查的。 Verify 一行最后写着「2026-12-25 运行」的，是当天实际跑过；写着「未跑」的，是这条 Verify 还没有跑过。</p>
+<p>本篇用到的几个词：机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本；CI 指 push 之后在 GitHub 服务器上自动运行的 workflow；git 钩子是 git 在提交或 push 时自己运行的脚本；判分指请语言模型判断脚本查不了的规则。</p>
+<h3 id="global-constraints">Global Constraints</h3>
+<ul>
+<li>机械闸门的任何一步、CI 的任何一个任务，都不调用模型（<a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-J">PRD-J</a>）。</li>
+<li>一个工具只写 <a href="../design/quality-automation-design-scope-and-risks.html#implementation-decisions">design</a> 的「谁写什么」那张表里列的东西（<a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-M">PRD-M</a>）。</li>
+<li>CI 运行的就是开发者运行的那个脚本，不另加自己的检查（<a href="../decision-history/quality-automation-decision-history.html">决策记录</a>的 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-A">ARD-A</a>）。</li>
+<li>一个检查执行的规则要改时，先改 SDD 的文档，再在同一批改动里改检查模块、<span class="lvl lvl--must">MUST</span> 清单和样例。这是 SDD 的 impl-plan 的全局约束，本篇照用。</li>
+<li>缺口任务要等 cicidi 回答了它引用的未决问题才开始。问题在 <a href="../design/quality-automation-design.html#open-questions">design 的 Open Questions</a> 里。</li>
+</ul>
+<h3 id="acceptance-criteria">Acceptance Criteria</h3>
+<p>已经做完的部分：<a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-J">IMPL-J</a> 每一个的 Verify 一行在 <code>master</code> 上都成立。</p>
+<p>整个 feature：除了上面这一条，<a class="id-ref" href="../design/quality-automation-design.html#QUES-A">QUES-A</a> 到 <a class="id-ref" href="../design/quality-automation-design.html#QUES-O">QUES-O</a> 每一个都有了回答，或者 cicidi 明确说接受现状；按这些回答要做的缺口任务都做完；<code>python3 tools/run_spec_checks.py docs/features/quality-automation</code> 报 0 个问题。 未决问题都不挡住已经做完的 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-J">IMPL-J</a>；<a class="id-ref" href="#IMPL-K">IMPL-K</a> 到 <a class="id-ref" href="#IMPL-P">IMPL-P</a> 各自要等它引用的那个问题有了回答才开始。</p>
+<h3 id="execution-order">Execution Order</h3>
+<p><a class="id-ref" href="#IMPL-A">IMPL-A</a> 最先，因为别的每一块都要加载检查模块。 <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> 和 <a class="id-ref" href="#IMPL-D">IMPL-D</a> 只依赖它，可以同时做；<a class="id-ref" href="#IMPL-I">IMPL-I</a> 和 <a class="id-ref" href="#IMPL-J">IMPL-J</a> 什么都不依赖，什么时候做都行。 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 需要 <a class="id-ref" href="#IMPL-C">IMPL-C</a> 的 <span class="lvl lvl--must">MUST</span> 清单。 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 是闸门，排在它要运行的四块之后；<a class="id-ref" href="#IMPL-G">IMPL-G</a> 是钩子，排在闸门、判分脚本和 skill 检查脚本之后。 <a class="id-ref" href="#IMPL-H">IMPL-H</a> 需要 <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> 和 <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
+<p>缺口任务排在最后，每个排在它要改的那一块之后：<a class="id-ref" href="#IMPL-M">IMPL-M</a> 在 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 之后，<a class="id-ref" href="#IMPL-P">IMPL-P</a> 在 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 之后，<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-N">IMPL-N</a> 和 <a class="id-ref" href="#IMPL-O">IMPL-O</a> 在 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 之后。它们互相不依赖。</p>
+<h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 规格检查器和检查模块</h3>
+<p><strong>状态：</strong> 已完成 2026-12-25（commit <code>bba875c</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a></p>
+<p>命令 <a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a>，和 <code>skills/spec-organize/tests/checks/</code> 下的 32 个检查模块（design 规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-C">DSGN-C</a> 和 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-D">DSGN-D</a>）。 检查模块是在 SDD 的 <a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、IMPL-Z 和 IMPL-AI 下做的；最后两次改动是任务状态和测试结果的写法（SDD 的 IMPL-AQ）和不计流程图行数（SDD 的 IMPL-AU），这两个任务在 SDD 那边还是进行中。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/run_spec_checks.py docs/features/spec-driven-development</code> 打印 <code># findings: 0</code>，退出码 0；<code>python3 -m pytest -q skills/spec-organize/tests/test_checks.py</code> 全部通过。2026-12-25 运行，两条都成立。</p>
+<h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 样例、目录核对和审查案例</h3>
+<p><strong>状态：</strong> 已完成 2026-12-05（commit <code>6915523</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a></p>
+<p>反例和正例、两个运行器、三个目录核对工具，以及 spec-review 案例的检查（design 规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-F">DSGN-F</a> 和 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-H">DSGN-H</a>）。 反例是一个检查必须报出来的坏样本，正例是任何检查都不能报的好样本。 这一块是在 SDD 的 <a class="id-ref" href="#IMPL-K">IMPL-K</a> 下做的。那个任务在 SDD 那边还是进行中，因为审查案例里语义的那一半没有执行器（SDD 的 IMPL-Y）；本任务只算机械的那一半。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/run_neg_fixtures.py</code>、<code>python3 tools/run_pos_fixtures.py</code>、<code>python3 tools/check_neg_fixture_catalog.py</code>、<code>python3 tools/check_pos_fixture_catalog.py</code>、<code>python3 tools/check_review_case_catalog.py</code> 和 <code>python3 skills/spec-review/tests/run_case_checks.py</code> 都以 0 退出。2026-12-25 运行，依次打印 33 个反例、16 个正例文件、30 个反例目录、5 个正例目录、12 个审查案例和 <code>all 12 cases ok</code>。</p>
+<h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — <span class="lvl lvl--must">MUST</span> 清单的工具</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（commit <code>4a982a7</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a></p>
+<p>清单文件 <a href="../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a>，和扫描、打标签、核对它的五个工具（design 规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-E">DSGN-E</a>）。 这一块是在 SDD 的 <a class="id-ref" href="#IMPL-D">IMPL-D</a>、IMPL-Z 和 <a class="id-ref" href="#IMPL-P">IMPL-P</a> 下做的。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/must_registry_coverage.py</code>、<code>python3 tools/tst_a_anchor_check.py</code> 和 <code>python3 tools/tst_a_registry_stats.py</code> 都以 0 退出。2026-12-25 运行，第一条打印 <code>items=66 python=20 llm=46</code>，第二条打印 <code>ok: 66 registry anchors</code>。</p>
+<h3 id="IMPL-D"><a id="impl-d"></a><a class="id-ref" href="#IMPL-D">IMPL-D</a> — 真实目录的基线</h3>
+<p><strong>状态：</strong> 已完成 2026-11-04（commit <code>9acdd59</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a></p>
+<p><a href="../../../../../tools/tst_g_real_tree.py"><code>tools/tst_g_real_tree.py</code></a> 和基线文件 <a href="../../../../../skills/spec-organize/tests/tst_g_baselines.txt"><code>skills/spec-organize/tests/tst_g_baselines.txt</code></a>（design 规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-G">DSGN-G</a>，决策记录的 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-B">ARD-B</a>）。 基线记着一个真实的 spec 目录预期报出几个问题。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/tst_g_real_tree.py</code> 打印 <code>ok: 1 TST-G baseline(s)</code>，退出码 0。2026-12-25 运行成立。</p>
+<h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 评测工具</h3>
+<p><strong>状态：</strong> 已完成 2026-12-16（commit <code>a20cb99</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a></p>
+<p>生成 gold 的脚本、外部参照的检查、判分脚本和它的两个结论文件、两个打分工具、可读性运行、报告，以及五个准备检查（design 评测分篇的 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-J">DSGN-J</a> 到 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-Q">DSGN-Q</a>）。gold 是打分用的参照案例。 这一块是在 SDD 的 <a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、IMPL-Q、IMPL-X、IMPL-AA 和 IMPL-AT 下做的。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/score_eval.py</code> 打印 <code>score1 = 66/66  gate=PASS</code>，退出码 0；<code>python3 tools/eval_preflight.py</code>、<code>python3 tools/check_eval_config.py</code>、<code>python3 tools/check_gold_run_scaffold.py</code>、<code>python3 tools/check_eval_reports.py</code> 和 <code>python3 tools/test_gold_annotations.py</code> 都以 0 退出。2026-12-25 运行，都成立。调用模型的三个工具当天没有带模型运行过，只验证了找不到 <code>claude</code> 命令行时它们报一句话就停。</p>
+<h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 机械闸门和它的 CI workflow</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（commit <code>4311c42</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-O">IMPL-O</a></p>
+<p>脚本 <a href="../../../../../skills/spec-organize/tests/run_mechanical.sh"><code>skills/spec-organize/tests/run_mechanical.sh</code></a>、包装 <a href="../../../../../tools/run_sdd_mechanical.sh"><code>tools/run_sdd_mechanical.sh</code></a>，和 workflow <code>sdd-mechanical.yml</code>（design 闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-R">DSGN-R</a> 和 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-V">DSGN-V</a>，决策记录的 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-A">ARD-A</a> 和 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-C">ARD-C</a>）。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>./tools/run_sdd_mechanical.sh</code> 以 0 退出；<code>.github/workflows/sdd-mechanical.yml</code> 里除了准备环境，只有运行这个脚本的一步。2026-12-25 运行，成立。</p>
+<h3 id="IMPL-G"><a id="impl-g"></a><a class="id-ref" href="#IMPL-G">IMPL-G</a> — git 钩子</h3>
+<p><strong>状态：</strong> 已完成 2026-12-16（commit <code>a20cb99</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a> <strong>挡住：</strong> 无</p>
+<p><code>tools/git-hooks/</code> 下的 <code>pre-commit</code>、<code>commit-msg</code> 和 <code>pre-push</code> 三个钩子，以及 <a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a>（design 闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-S">DSGN-S</a> 和 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-T">DSGN-T</a>，决策记录的 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-D">ARD-D</a> 和 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-E">ARD-E</a>）。 提交说明的两行、判分用的模型这些规则是 SDD 定的，见决策记录最后一节的表。 提交时的钩子是在 SDD 的 IMPL-AG 和 IMPL-AL 下做的；<code>pre-push</code> 钩子来自 commit <code>d7211bf</code>，SDD 的 impl-plan 里没有对应的任务。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 -m pytest -q skills/spec-organize/tests/test_commit_gates.py</code> 全部通过，其中有两个测试重放「从 linked worktree 里 push」的场景。2026-12-25 运行通过。<code>pre-push</code> 钩子发现结论过期以后的那条路只能手工试，当天没有试（test-plan 工具分篇的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-O">TST-O</a>）。</p>
+<h3 id="IMPL-H"><a id="impl-h"></a><a class="id-ref" href="#IMPL-H">IMPL-H</a> — 全量检查命令</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（commit <code>eea4896</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a> <strong>挡住：</strong> 无</p>
+<p><a href="../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a>（design 闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-U">DSGN-U</a>）。SDD 的 impl-plan 里没有单独给它的任务。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/verify_gates.py</code> 打印 <code>ALL GATES PASS</code>，退出码 0。2026-12-25 运行，成立。</p>
+<h3 id="IMPL-I"><a id="impl-i"></a><a class="id-ref" href="#IMPL-I">IMPL-I</a> — L1 内容检查</h3>
+<p><strong>状态：</strong> 已完成 2026-11-24（commit <code>4426061</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-N">IMPL-N</a></p>
+<p><a href="../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>（design 规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-I">DSGN-I</a>）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 <span class="lvl lvl--must">MUST</span> 行。较旧的版本默认是 <code>HEAD~1</code>，较新的版本默认是磁盘上的文件；<code>--base</code> 和 <code>--head</code> 可以指定任意两个 commit。 这一块是在 SDD 的 IMPL-T 下做的。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 -m pytest -q skills/spec-organize/tests/test_tst_x_l1_delta.py</code> 全部通过；<code>python3 tools/check_l1_delta.py</code> 在相对 <code>HEAD~1</code> 没有删掉条目的检出里打印 <code># findings: 0</code>。2026-12-25 运行，两条都成立。</p>
+<h3 id="IMPL-J"><a id="impl-j"></a><a class="id-ref" href="#IMPL-J">IMPL-J</a> — skill 检查脚本和它的 workflow</h3>
+<p><strong>状态：</strong> 已完成 2026-12-25（commit <code>bba875c</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-G">IMPL-G</a></p>
+<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 和 workflow <code>skills-check.yml</code>（design 闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-W">DSGN-W</a> 和 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-V">DSGN-V</a>）。它进 CI 和 <code>pre-commit</code> 钩子是 skill-factory 的子 feature skill 定的，见决策记录最后一节的表。 它查什么，由 skill-factory 和它的子 feature skill-builder 规定，那边的计划记着每次加检查项的任务；本任务只记这个脚本作为一道闸门存在。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/check_skills.py</code> 打印 <code>findings: 0</code>，退出码 0；<code>python3 -m pytest -q tests/test_check_skills.py</code> 全部通过。2026-12-25 运行，第一条打印 <code># skills: 27  findings: 0</code>，第二条 16 个测试通过。</p>
+<h3 id="IMPL-K"><a id="impl-k"></a><a class="id-ref" href="#IMPL-K">IMPL-K</a> — 让闸门检查每个 feature</h3>
+<p><strong>状态：</strong> 未开始：等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-B">QUES-B</a> 的回答 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a> <strong>挡住：</strong> 无</p>
+<p>机械闸门和基线现在只检查 SDD 一个目录。 这个任务让每个 feature 目录都被检查、都进基线，并且在检查整棵树时也看每个 feature 的文档类型齐不齐。 2026-12-25 用 <code>run_spec_checks.py --summary</code> 对五个顶层 feature 目录逐个运行，每个都是 0 个问题，所以这个任务不用先补任何文档。</p>
+<p class="impl-verify"><strong>Verify:</strong> 在任意一个 feature 目录里放一篇缺必备章节的文档，<code>./tools/run_sdd_mechanical.sh</code> 以非 0 退出并点出这篇文档；拿掉以后恢复通过。</p>
+<h3 id="IMPL-L"><a id="impl-l"></a><a class="id-ref" href="#IMPL-L">IMPL-L</a> — CI 跑全部测试文件</h3>
+<p><strong>状态：</strong> 未开始：等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-C">QUES-C</a> 的回答 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a> <strong>挡住：</strong> 无</p>
+<p>CI 现在只跑 <code>skills/spec-organize/tests/</code> 下 30 个测试文件里的 3 个，仓库根目录 <code>tests/</code> 下的 5 个一个不跑。 这个任务让 CI 把它们都跑上，或者把有意不跑的写成一张名单并说明原因。 两个 workflow 的路径条件现在都不含 <code>tests/</code>，只改这个目录的提交不会启动 CI；所以还要把 <code>tests/**</code> 加进路径条件。</p>
+<p class="impl-verify"><strong>Verify:</strong> 在 <code>tests/</code> 下一个现在不进 CI 的测试文件里加一个必然失败的测试，只提交这一个文件，CI 被启动并且检查变红；拿掉以后变绿。</p>
+<h3 id="IMPL-M"><a id="impl-m"></a><a class="id-ref" href="#IMPL-M">IMPL-M</a> — 报出以数字结尾的编号</h3>
+<p><strong>状态：</strong> 未开始：等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-D">QUES-D</a> 的回答 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> 无</p>
+<p><code>ids</code> 检查现在不报 <code>PRD-F1</code> 这样的编号，而标准不允许编号里有数字。 这个任务让它报。 检查一改，现有的这类编号都会被报出来，所以要先把它们换掉：本 feature PRD 入口的五个；discovery-research 和 downstream-delivery 两个 feature 的 PRD 里的九个，以及这两个 feature 的 design 分篇和 impl-plan 里引用它们的地方；还有本 feature test-plan 工具分篇的 Traceability 表。 别的 feature 的编号属于那个 feature，要在那边各自改。编号能不能改名、要不要留新旧对照表，等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-D">QUES-D</a> 的回答。</p>
+<p class="impl-verify"><strong>Verify:</strong> 给 <code>ids</code> 检查加一个含 <code>PRD-F1</code> 的反例，<code>python3 tools/run_neg_fixtures.py</code> 通过，反例个数比现在多 1；上面说的编号都换掉以后，<code>python3 tools/run_spec_checks.py docs/features</code> 打印 <code># findings: 0</code>。</p>
+<h3 id="IMPL-N"><a id="impl-n"></a><a class="id-ref" href="#IMPL-N">IMPL-N</a> — 在一道闸门里运行 L1 内容检查</h3>
+<p><strong>状态：</strong> 未开始：等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-E">QUES-E</a> 的回答 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-I">IMPL-I</a> <strong>挡住：</strong> 无</p>
+<p>现在没有闸门运行 <a href="../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>。 这个任务按 cicidi 的回答，把它放进机械闸门或者某个钩子。 放在哪一道闸门，决定了要给它哪两个版本：它默认拿 <code>HEAD~1</code> 和磁盘上的文件比，<code>--base</code> 和 <code>--head</code> 可以指定两个 commit。</p>
+<p class="impl-verify"><strong>Verify:</strong> 做一个删掉了带编号条目、又没有在 decision-history 里写明原因的 spec 改动，选定的那道闸门拦下它并点出少了的编号。</p>
+<h3 id="IMPL-O"><a id="impl-o"></a><a class="id-ref" href="#IMPL-O">IMPL-O</a> — CI 检查结论本身，不只是新不新鲜</h3>
+<p><strong>状态：</strong> 未开始：等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-H">QUES-H</a> 的回答 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a> <strong>挡住：</strong> 无</p>
+<p>机械闸门现在只比结论文件的指纹。一份新鲜但记着「不通过」的结论文件，CI 仍然是绿的。 这个任务把 <a href="../../../../../tools/score_eval.py"><code>tools/score_eval.py</code></a> 或者等价的检查加进机械闸门。</p>
+<p class="impl-verify"><strong>Verify:</strong> 在临时副本里把结论文件中一条规则改成不通过、指纹不动，<code>./tools/run_sdd_mechanical.sh</code> 以非 0 退出。</p>
+<h3 id="IMPL-P"><a id="impl-p"></a><a class="id-ref" href="#IMPL-P">IMPL-P</a> — 让评测工具和配置、路径对上</h3>
+<p><strong>状态：</strong> 未开始：等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-F">QUES-F</a>、<a class="id-ref" href="../design/quality-automation-design.html#QUES-G">QUES-G</a> 和 <a class="id-ref" href="../design/quality-automation-design.html#QUES-I">QUES-I</a> 的回答 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a> <strong>挡住：</strong> 无</p>
+<p>有三处对不上：<code>eval.yaml</code> 的大多数键没有工具读；生成的 spec 和报告写到的位置、运行的名字，和 SDD 的 test-plan 写的不一样；SDD 的 test-plan 里有几部分评测没有工具。 这个任务按 cicidi 的回答，改工具，或者改 SDD 的文档，让两边说同一件事。改 SDD 的文档属于 SDD，要走那边的流程。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>eval.yaml</code> 里每个键要么有工具读（改它的值，工具的行为跟着变），要么已经删掉；SDD 的 test-plan 写的输出位置，和工具实际写的位置一致。</p>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-25</td>
+<td>新建，<a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-P">IMPL-P</a></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/quality-automation-design-scope-and-risks.html"><span class="label">Previous</span>Quality Automation — 设计分篇：范围、共同做法和风险</a><a class="next" href="../test-plan/quality-automation-test-plan.html"><span class="label">Next</span>Quality Automation — Test Plan</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -100,7 +100,7 @@ topics, ARD-CM). Where this file and `SPEC-STANDARD.md` differ on types, paths o
 names, `SPEC-STANDARD.md` is right.
 
 Architecture and design content belongs in a `## Design` section of `design`, not
-in a separate `design` type. External material that a document cites belongs
+in a type of its own. External material that a document cites belongs
 beside that document, not in a separate `reference` type.
 
 ### Exempt from the standard
@@ -400,7 +400,8 @@ Reconcile documents with each other and with the code.
    - **Reference drift** — a document citing an API, component, or file that no
      longer exists
    - **Duplicated facts** — the same fact maintained by hand in two places
-3. Classify each drift by the concern it touches, then resolve by authority:
+3. Classify each drift by the concern it touches, then say by authority which
+   side has to change (a finding for the report; step 4 edits nothing):
    - **Change Log first.** If one document records a later change than another,
      the later one wins — a document-to-document question.
    - **Intended behavior** — the spec is authoritative. If the code contradicts
@@ -418,8 +419,8 @@ Reconcile documents with each other and with the code.
    and terminology are content: report each difference with both wordings;
    spec-write makes the change.
 5. Report every semantic conflict with the two positions and the evidence from
-   each side. Do not rewrite a decision.
-6. Append a Change Log entry to every file changed.
+   each side. Do not rewrite a decision. No file changes in this mode, so there
+   is no Change Log entry to append.
 
 ## Quality Gates
 
@@ -427,7 +428,8 @@ MUST:
 
 - [ ] Every document is under `docs/features/` with a type from the six, or from
       the five research types
-- [ ] Filename is `<feature>-<type>.md` and matches its directory
+- [ ] Filename is the entry `<feature>-<type>.md`, a part, or a supporting file
+      (Mode B, Wrong filename), and matches its directory
 - [ ] Frontmatter carries all four fields; `final` has `final_date`
 - [ ] Required sections for the type are present and correctly named
 - [ ] Change Log present, last in the file, appended to only

@@ -6,7 +6,7 @@ Reference: [github/spec-kit](https://github.com/github/spec-kit) (constitution �
 |---|---|---|
 | `/speckit.constitution` | **Create** (once per initiative) | Parent principles in **design** / **decision-history**, not a new “constitution.md” type |
 | `/speckit.specify` | **Map → Converge** | **PRD** (what/why) |
-| `/speckit.clarify` | **Map** interview | State / `CLAUDE.local.md`; optional **research** (interview method) |
+| `/speckit.clarify` | **Map** interview | The wayfinder map issue (PIPE-D, ARD-CT); optional **research** (interview method) |
 | `/speckit.plan` | **Converge** | **design** (how/stack) |
 | `/speckit.tasks` | **Downstream** | **impl-plan** + **test-plan** (not standalone `tasks.md`) |
 | `/speckit.implement` | Out of spec harness | Code; **spec-pipeline** does not run implement |
