@@ -51,8 +51,8 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Hunt 假设与验证。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Hunt 修复与记录。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。快速调试现在只在被要求时提交（find-unknowns 的 ARD-W）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Hunt 深挖模式。</strong> 已搬到 research：见 find-unknowns design 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。深入调查只出报告，用户要求时才走 Report 提 issue（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Report 写 issue。</strong> 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>）。 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。 标题用 <code>fix:</code> 或 <code>feat:</code>，walter-worker 自身的问题再加 <code>[coworker]</code> 前缀。 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。 标签和标题按同一个划分：bug 用 <code>bug</code>，功能用 <code>enhancement</code>；walter-worker 自身的问题对应用 <code>coworker-bug</code>、<code>coworker-improvement</code>（commit a5dcc4e9 原版的场景 1、4）；是 AI 犯错时同时走 Heal。 目标仓库默认取当前仓库（<code>gh repo view</code>，不行就看 git remote），也可从项目目录里选（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。 提交前必须问用户&quot;提到这个仓库吗&quot;，用户确认才提交（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Heal 记录纠正。</strong> 用户纠正 AI 时，写一条 trace（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 识别纠正靠关键词，如 no、don&#x27;t、stop、wrong、never、&quot;I told you&quot;。 trace 追加到当前项目的 <code>.self-healing/traces/YYYY-MM-DD.yaml</code>，每天一个文件。 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。 category 五选一：code-conventions、workflow、security、architecture、tool-use。 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 没生效就告诉用户&quot;纠正只在手动跑 Heal 时记录&quot;；用户没明确要求，不安装也不注册（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Report 写 issue。</strong> 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>）。 <code>/feature</code> 只管理 feature 的工作上下文，不收功能请求（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 <code>walter-worker-fix</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。 标题用 <code>fix:</code> 或 <code>feat:</code>，walter-worker 自身的问题再加 <code>[coworker]</code> 前缀。 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。 标签和标题按同一个划分：bug 用 <code>bug</code>，功能用 <code>enhancement</code>；walter-worker 自身的问题对应用 <code>coworker-bug</code>、<code>coworker-improvement</code>（commit a5dcc4e9 原版的场景 1、4）；是 AI 犯错时同时走 Heal。 目标仓库默认取当前仓库（<code>gh repo view</code>，不行就看 git remote），也可从项目目录里选（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。 提交前必须问用户&quot;提到这个仓库吗&quot;，用户确认才提交（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Heal 记录纠正。</strong> 用户纠正 AI 时，写一条 trace（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 识别纠正靠关键词，如 no、don&#x27;t、stop、wrong、never、&quot;I told you&quot;。 trace 追加到当前项目的 <code>.self-healing/traces/YYYY-MM-DD.yaml</code>，每天一个文件。 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。 category 五选一：code-conventions、workflow、security、architecture、tool-use。 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 没生效就告诉用户&quot;纠正只在手动跑 Heal 时记录&quot;；用户没明确要求，不安装也不注册（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。 用户明确要求时：脚本在，就先给用户看要加的那一条配置，确认后只加这一条；脚本不在，就说明没有脚本，什么都不装，因为本 skill 不带 hook 脚本。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Heal 分析规律。</strong> 读所有 trace，按 category 分组，统计每条纠正出现的次数（<a class="id-ref" href="../prd/bug-prd.html#PRD-I">PRD-I</a>）。 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-H">ARD-H</a>）。 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。 最后报告分析了几条 trace、找到几个规律、写入几条规则。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span> 会挡住交付：有一条没过，就不创建 issue、不写 trace 或规则，过了才继续（<a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 Report 要用户确认过仓库，有复现步骤，指明受影响的组件。 Heal 要报告 hook 状态，trace 类别合法，只有 2 次以上的规律生成规则。 <span class="lvl lvl--nice">NICE</span> 只提醒：附上建议修法、提醒积累后跑分析。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放位置。</strong> skill 在本仓库的 <a href="../../../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a>，不在 personal-skills（<a class="id-ref" href="../prd/bug-prd.html#PRD-J">PRD-J</a>）。</p>
@@ -142,7 +142,11 @@ flowchart TD
   tell[&quot;告诉用户：Self-heal hook is not active&lt;br/&gt;for IDE；只有你自己运行 Heal 时，&lt;br/&gt;纠正才会被记录&quot;]
   asks{&quot;用户明确要求安装或注册 hook 吗？&quot;}
   noInst[&quot;不要安装或注册 hook&quot;]
-  open([&quot;SKILL.md 没有写&quot;])
+  has{&quot;那个 hook 脚本在吗？&quot;}
+  noScr[&quot;说明脚本不存在，什么都不装；&lt;br/&gt;这个 skill 不带 hook 脚本&quot;]
+  show[/&quot;给用户看要加进配置文件的&lt;br/&gt;那一条，请用户确认&quot;/]
+  okReg{&quot;用户确认了吗？&quot;}
+  reg[&quot;只加这一条，配置文件里&lt;br/&gt;别的都不动&quot;]
   what{&quot;现在是哪种情况？&quot;}
   c1a[&quot;Phase C1：Record Correction（记录纠正）&lt;br/&gt;1. 识别出纠正（关键词：no、don&#x27;t、stop、&lt;br/&gt;wrong、never、not like that、I told you）&quot;]
   c1b[&quot;2. 把一条 trace 写进 .self-healing/traces/&lt;br/&gt;YYYY-MM-DD.yaml：id、timestamp、&lt;br/&gt;context、correction、category&quot;]
@@ -164,7 +168,14 @@ flowchart TD
   miss --&gt;|&quot;是&quot;| tell
   miss --&gt;|&quot;否&quot;| what
   tell --&gt; asks
-  asks --&gt;|&quot;是（没有写）&quot;| open
+  asks --&gt;|&quot;是&quot;| has
+  has --&gt;|&quot;否&quot;| noScr
+  has --&gt;|&quot;是&quot;| show
+  noScr --&gt; what
+  show --&gt; okReg
+  okReg --&gt;|&quot;是&quot;| reg
+  okReg --&gt;|&quot;否&quot;| noInst
+  reg --&gt; what
   asks --&gt;|&quot;否&quot;| noInst
   noInst --&gt; what
   what --&gt;|&quot;用户纠正了 AI&quot;| c1a
@@ -187,7 +198,7 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/bug/</code> 下只有 SKILL.md 一个文件。 旧 bug-report 曾有 4 个测试场景，例如&quot;业务项目的 bug 应转去项目自己的 tracker&quot;，合并时被删（6086424）。 skill 是否好用，目前只能在真实场景里用一次再人工判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>功能需求转 <code>/feature</code>，代码评审转 <code>/spec-review</code> 的设计评审分支（由 doc-review 改名而来，<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-N">ARD-N</a>），一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。</p>
+<p>管理 feature 的工作上下文用 <code>/feature</code>，当场修 walter-worker 自身用 <code>walter-worker-fix</code>，代码评审转 <code>/spec-review</code> 的设计评审分支（由 doc-review 改名而来，<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-N">ARD-N</a>），一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/bug-prd.html">PRD</a>，决策见 <a href="../decision-history/bug-decision-history.html">decision-history</a>。 2026-08-02 的合并表见 <a href="../../../decision-history/skill-factory-decision-history.html#ard-a">skill-factory 的 ARD-A</a>。 Hunt 的恢复原文来自 walter-worker 历史，可用 <code>git show f8b7ffb:skills/bug-hunt/SKILL.md</code> 查看（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -223,49 +234,49 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>要不要恢复&quot;先收集一切、再推理并列证据&quot;（<a class="id-ref" href="../prd/bug-prd.html#PRD-C">PRD-C</a>）？</td>
-<td>恢复，Collect 后 Reason 并列证据（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）</td>
+<td>已定：恢复，Collect 后 Reason 并列证据（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>要不要恢复原因不明时的深挖模式（<a class="id-ref" href="../prd/bug-prd.html#PRD-D">PRD-D</a>）？</td>
-<td>恢复，含事故报告格式（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）</td>
+<td>已定：恢复，含事故报告格式（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-K">ARD-K</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>Report 要不要恢复&quot;先选仓库&quot;，面向所有 GitHub 仓库（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）？</td>
-<td>默认当前仓库，可另选，提交前请用户确认（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）</td>
+<td>已定：默认当前仓库，可另选，提交前请用户确认（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>Heal 要不要恢复&quot;先检查 hook、没有就提示安装&quot;，并注册已有的 hook（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）？</td>
-<td>已答：不替用户注册，只检查并告诉用户（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>；用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;）</td>
+<td>已定：不替用户注册，只检查并告诉用户（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>；用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>&quot;2 次以上才生成规则&quot;这个阈值是用户定的吗（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-H">ARD-H</a>）？</td>
-<td>UNKNOWN，沿用迁入的旧版</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：沿用 2 次，不改。这个数是不是用户定的，仍是 UNKNOWN，对话里没有找到</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>Report 和全局 CLAUDE.md 里的 walter-worker-fix skill 怎么分工？</td>
-<td>都处理 walter-worker 自身的问题，未划分</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：按用户要什么分：只想记下来，用 Report 提 issue；要当场修好，用 walter-worker-fix。写进了 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 和 <code>SKILL.md</code></td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>Report 管不管功能请求（tracker #94）？<code>skills/bug/SKILL.md:40</code> 写 &quot;Feature requests or enhancement proposals → use /feature&quot;；<code>:58</code> 到 <code>:59</code> 写 Report 开的 issue 包括 &quot;feature requests that need discussion&quot;，<code>:77</code> 给标题 &quot;<code>feat: {desc}</code> for features&quot;，<code>:79</code> 到 <code>:81</code> 给功能打 <code>enhancement</code>、<code>coworker-improvement</code> 标签</td>
-<td>未定，SKILL.md 不改。管：改 <code>:40</code>，写清哪一种功能请求去 /feature；不管：删掉 <code>:59</code>、<code>:77</code>、<code>:79</code> 到 <code>:81</code> 里功能的部分</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：管。<code>/feature</code> 只管理 feature 的工作上下文，不收功能请求，所以改的是「When NOT to Use」那一行，Report 一节不动</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -324,6 +335,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#QUES-G">QUES-G</a>：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 补上 1 个「没有写」的分支：用户明确要求注册 hook（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。<a class="id-ref" href="#QUES-E">QUES-E</a>、<a class="id-ref" href="#QUES-F">QUES-F</a>、<a class="id-ref" href="#QUES-G">QUES-G</a> 已定；已有答案的 <a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-D">QUES-D</a> 标成已定。都是 agent 的选择，不是用户定的</td>
 </tr>
 </tbody></table></div>
       </div>

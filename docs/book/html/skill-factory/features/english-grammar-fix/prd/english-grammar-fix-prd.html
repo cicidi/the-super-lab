@@ -43,8 +43,8 @@
 <li>作为开发者，我想让语法小错直接改掉，措辞上的改动先给我看，由我决定。</li>
 </ul>
 <h3 id="functional-requirements">Functional Requirements</h3>
-<p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 修正 AI 写的英文小错。</strong> 首版的 description 是 &quot;Auto-correct minor English grammar errors in AI responses for non-native speakers&quot;（c3f771f）。 2026-11-24 起 description 改为写明只能手动调用（<a class="id-ref" href="../decision-history/english-grammar-fix-decision-history.html#ARD-G">ARD-G</a>）。 范围是语法和措辞，不改写内容本身。 &quot;for non-native speakers&quot; 是否也包括修正用户自己写的英文，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-B">QUES-B</a>。</p>
-<p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 语法静默改，风格先给人看。</strong> 首版写明：语法小错直接改，不加说明（c3f771f 的 How It Works 一节）。 措辞和句子结构这类风格改动，用斜体显示并附上原文，供用户审阅（同一节）。 同一提交的 ai-coworker 蓝图却写&quot;Minor in italics&quot;，两处说法不一致，见 design 的 <a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-E">QUES-E</a>。</p>
+<p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 修正 AI 写的英文小错。</strong> 首版的 description 是 &quot;Auto-correct minor English grammar errors in AI responses for non-native speakers&quot;（c3f771f）。 2026-11-24 起 description 改为写明只能手动调用（<a class="id-ref" href="../decision-history/english-grammar-fix-decision-history.html#ARD-G">ARD-G</a>）。 范围是语法和措辞，不改写内容本身。 &quot;for non-native speakers&quot; 是否也包括修正用户自己写的英文，属于 UNKNOWN；现在的做法是用户指明时才改（design 的 <a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-B">QUES-B</a>）。</p>
+<p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 语法静默改，风格先给人看。</strong> 首版写明：语法小错直接改，不加说明（c3f771f 的 How It Works 一节）。 措辞和句子结构这类风格改动，用斜体显示并附上原文，供用户审阅（同一节）。 同一提交的 ai-coworker 蓝图却写&quot;Minor in italics&quot;，两处说法不一致；现在的做法是静默改（design 的 <a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-E">QUES-E</a>）。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 不碰术语和代码名。</strong> 技术术语、变量名和函数名、故意写得简短的注释、正确但口语化的表达，都不改。 出处：c3f771f 的 What It Does NOT Change 一节，至今未变。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> commit message 的写法。</strong> 用祈使语气，如 &quot;Add feature&quot; 而不是 &quot;Added feature&quot;。 格式用 Conventional Commits，即 <code>type(scope): description</code>；标题不超过 72 个字符（c3f771f）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 由用户手动触发。</strong> 首版写的是对一段文字手动运行 <code>/auto-patches</code>， 或在发布前用于 commit message、PR 描述和文档（c3f771f 的 Trigger 一节）。 2026-03-30 用户手动调用过一次（会话 e6c678f2）。之后的对话里没有找到再次调用的记录。</p>
@@ -65,6 +65,10 @@
 <tr>
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#PRD-A">PRD-A</a> 补充 description 的改动（<a class="id-ref" href="../decision-history/english-grammar-fix-decision-history.html#ARD-G">ARD-G</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#PRD-A">PRD-A</a>、<a class="id-ref" href="#PRD-B">PRD-B</a> 按 design 的 <a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-B">QUES-B</a>、<a class="id-ref" href="../design/english-grammar-fix-design.html#QUES-E">QUES-E</a> 补一句现在的做法；由 agent 按用户「别再问我了」定</td>
 </tr>
 </tbody></table></div>
       </div>

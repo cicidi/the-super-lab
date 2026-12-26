@@ -82,7 +82,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 | 7 | wayfinder 交给 spec-write | 一个已经有方向的决策 | feature 的 decision-history、PRD 或 design。地图只链接它，不存它 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Decisions leave the map 一条 |
 | 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本 feature 的链到这里结束，后面接 [downstream-delivery 的 skill 链](../../downstream-delivery/design/downstream-delivery-design-skill-chain.md) | wayfinder 的 SKILL.md 的 Spec Creation & Spec-Review Checkpoint 一节 |
 
-第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../../skill-factory/features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。
+第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../../skill-factory/features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。现在 SDD 仓库里它不写 `docs/adr/`，决定交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A）。
 第 4 步的文件在被 git 忽略的目录里，别的工作目录（worktree，同一个仓库的另一份检出）看不到它，所以结论必须写进 brief 的评论（wayfinder design 的 DSGN-G）。
 第 6 步的 matt-code-review 的源文件不在本仓库（skill catalog 的 DSGN-AH）。
 
@@ -146,7 +146,7 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 需求 | skill 现在做到了什么 | 测试用例 |
 |---|---|---|
 | PRD-A：每个 skill 有带触发词和流程的 `SKILL.md` | 做到。PRD 点名的 wayfinder、research、domain-modeling 的 `SKILL.md` 开头都有 `metadata.triggers`。2026-12-25 运行 `python3 tools/check_skills.py`，查了 26 个 skill，0 处问题 | TST-A、TST-C |
-| PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈不点名下一个 skill，要写进规格时由 spec-ingest 接（QUES-E）。domain-modeling 写到 `docs/adr/` 的 ADR 不符合，见 DSGN-D 表后的说明 | 没有 |
+| PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈不点名下一个 skill，要写进规格时由 spec-ingest 接（QUES-E）。domain-modeling 在 SDD 仓库里交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A） | 没有 |
 | PRD-F1：wayfinder 把大任务里待定的决策记成 tracker 上的 brief | 做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（QUES-A） | 没有 |
 | PRD-F2：research 做有结构的外部查找 | 做到：查资料方法（`LOOKUP.md`）加上来源规则（`SOURCES.md`） | 没有 |
 | PRD-F3：research 的访谈方法对照 CONTEXT 来访谈 | 有条件地做到。访谈只在用户或调用方要求时才和 domain-modeling 一起运行，这时才对照 `CONTEXT.md` 质疑用词；wayfinder 调用访谈时总是带上 domain-modeling | TST-B |

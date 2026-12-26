@@ -55,7 +55,7 @@
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 自举并迭代。</strong> 自举指用 create 造出 import 和 edit 这两个工具本身。 产出的 skill 不好时，先修 create，再重新生成并复审，如此反复（ses_14aa890f，2026-06-10）。</p>
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 先改规格。</strong> 新建和修改 skill 都先写或先改它的 SDD 规格，再动 SKILL.md；SKILL.md 里写明规格在哪。 用户 2026-12-25 要求（会话 3614a260；<a href="../../../decision-history/skill-factory-decision-history.html#ard-j">skill-factory 的 ARD-J</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。 导入时是否审查 skill 内容的安全性，对话里没有提过，属于 UNKNOWN，记在 design 的 <a class="id-ref" href="../design/skill-builder-design.html#QUES-B">QUES-B</a>。</p>
+<p>运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。 导入时是否审查 skill 内容的安全性，用户没有提过；agent 定为导入前先读一遍，有危险的指令就问用户（design 的 <a class="id-ref" href="../design/skill-builder-design.html#QUES-B">QUES-B</a>）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>需要 GitHub 和网页搜索能力（<a class="id-ref" href="#PRD-B">PRD-B</a>），以及 <code>coworker</code> 命令行工具来列出 skill。 人力上，每次 create、edit、import 都要用户审阅一次（<a class="id-ref" href="#PRD-H">PRD-H</a>）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -86,6 +86,10 @@
 <tr>
 <td>2026-12-25</td>
 <td>本 skill 由 <code>skill</code> 改名为 <code>skill-builder</code>，本篇跟着改名（skill-factory 的 <a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-K">ARD-K</a>）；<a class="id-ref" href="#PRD-A">PRD-A</a> 的入口是 <code>/skill-builder</code></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Out of Scope：导入前先读一遍内容（design 的 <a class="id-ref" href="../design/skill-builder-design.html#QUES-B">QUES-B</a>，agent 按用户「别再问我了」定）</td>
 </tr>
 </tbody></table></div>
       </div>

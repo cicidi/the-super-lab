@@ -45,17 +45,17 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>整个流程写在一份 SKILL.md 里，没有附带脚本；代码片段由运行 skill 的 agent 照着执行。 Whisper 是 OpenAI 开源的语音识别模型；OCR（光学字符识别）指从图片里认出文字。 EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音视频的命令行工具。 兄弟 skill <a href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a> 创建时，agent 读过本 skill 的结构作为参考（会话 b1cdd2d6，2026-07-18）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发和范围。</strong> 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 不用于 Shorts、超过 2 小时的视频、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发和范围。</strong> 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。 超过 2 小时的视频，用户确认后才处理（<a class="id-ref" href="#QUES-H">QUES-H</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 取视频 id。</strong> 从链接的 <code>v=</code> 参数或 <code>youtu.be/</code> 短链路径里取出视频 id（Step 1）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一层：字幕接口。</strong> 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>）。 成功就把它当作准确文本，跳过第二层。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一层：字幕接口。</strong> 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>）。 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 第二层 a：音频加 Whisper。</strong> 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 <code>base</code> 模型转写，有显卡就用显卡（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。 两层都有结果时合并。只有 Whisper 结果稀疏或用户确认有硬字幕时才跑这一层（Anti-Patterns 一节）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 第三层：只用元数据。</strong> 前面都失败时，只用 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓到的信息写总结，不出文字稿（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 精校。</strong> 把原始转写、标题、描述、评论、频道主题一起交给 LLM，要求按上下文改正听错的术语（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 规则：不改说话人的观点；不加原文没有的内容；拿不准的改动用方括号标出；保留时间戳；输出纯文本。 任何第二层的结果都必须经过这一步，原始输出不能当最终文字稿。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 精校。</strong> 把原始转写、标题、描述、评论、频道主题一起交给 LLM，要求按上下文改正听错的术语（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 规则：不改说话人的观点；不加原文没有的内容；拿不准的改动用方括号标出；保留时间戳；输出纯文本。 第一层和第二层的结果都必须经过这一步，原始输出不能当最终文字稿（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 结构化总结。</strong> 从精校后的文字稿（第三层时从元数据）写出五块：一句话核心观点、3 到 7 条要点、目标观众、可操作建议、值得引用的话或数据（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 交付。</strong> 返回三样东西：存成文本文件的文字稿、内联的 markdown 总结、处理报告（用了哪几层、耗时、置信度说明）（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）。 SKILL.md 没有规定文字稿存到哪里；保存文件只是 <span class="lvl lvl--nice">NICE</span> 级要求，见 <a class="id-ref" href="#QUES-C">QUES-C</a>。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 必须先试第一层再下载；精校前必须先抓元数据；第二层之后必须精校；必须报告用了哪几层。 必须支持中英文；处理完必须删掉音频和截帧等临时文件；视频超过 1 小时前必须提醒用户。 超过 2 小时的视频，没有用户确认不处理（Anti-Patterns 一节）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 交付。</strong> 返回三样东西：存成文本文件的文字稿、内联的 markdown 总结、处理报告（用了哪几层、耗时、置信度说明）（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）。 文字稿必须保存，默认存到当前工作目录，文件名是 <code>&lt;视频 id&gt;-transcript.txt</code>，并把完整路径告诉用户。 已有同名文件就在名字后面加编号，不覆盖；清理临时文件时不能碰它（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 必须先试第一层再下载；精校前必须先抓元数据；第一层和第二层之后都必须精校；必须报告用了哪几层。 必须支持中英文；处理完必须删掉音频和截帧等临时文件；视频超过 1 小时前必须提醒用户。 超过 2 小时的视频，没有用户确认不处理（Anti-Patterns 一节）。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 存放位置。</strong> skill 文件在本仓库的 <code>personal-skills/youtube-summarize/</code>，业务项目只把它列为推荐 skill（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-I">PRD-I</a>）。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 尚未落地的需求。</strong> 到 GitHub 找现成 skill 的结果从未汇报（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-A">PRD-A</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 和 <code>youtube-research-pipeline</code> 合成一个、开头先问要做什么的 <code>/youtube</code>，2026-08-02 推迟后没有再做（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-J">PRD-J</a>），见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <h3 id="flow">Flow</h3>
@@ -74,7 +74,7 @@ flowchart TD
   t1[[&quot;Step 3，Tier 1：用 youtube-transcript-api&lt;br/&gt;取字幕；MUST 先试这一步，&lt;br/&gt;再试任何下载的办法&quot;]]
   ok{&quot;取到了吗？&quot;}
   join[&quot;把所有片段合成一份&lt;br/&gt;带时间戳的文字稿&quot;]
-  truth[&quot;这就是基准文本：跳过 Tier 2&quot;]
+  truth[&quot;用它当原始文字稿：跳过 Tier 2，&lt;br/&gt;但仍要在 Step 4 精校&quot;]
   toS4([&quot;转到：Step 4 到 Step 6&quot;])
   toT2([&quot;转到：Step 3，Tier 2&quot;])
   start --&gt; s1
@@ -134,16 +134,16 @@ flowchart TD
   flag[&quot;用方括号标出来&quot;]
   stamps{&quot;有时间戳吗？&quot;}
   keepTs[&quot;保留时间戳&quot;]
-  s43[&quot;3. 输出干净的纯文本：一份改正后的&lt;br/&gt;文字稿文档，存成文件&quot;]
+  s43[&quot;3. 输出干净的纯文本：一份改正后的&lt;br/&gt;文字稿文档，存到当前工作目录的&lt;br/&gt;VIDEO_ID-transcript.txt；&lt;br/&gt;有同名文件就加编号，不覆盖&quot;]
   s5[&quot;Step 5：生成结构化总结：核心论点、&lt;br/&gt;3-7 个要点、目标受众、&lt;br/&gt;值得引用的原话和数据&quot;]
   act{&quot;适合给出可执行的建议吗？&quot;}
   takeaways[&quot;加上可执行的建议：观众看完后&lt;br/&gt;可以具体去做的事&quot;]
   s6[&quot;Step 6：把结果交给用户&quot;]
   hasT{&quot;有改正后的文字稿吗？&quot;}
-  s61[&quot;1. 改正后的文字稿，&lt;br/&gt;存成文本文件&quot;]
+  s61[&quot;1. 改正后的文字稿：&lt;br/&gt;告诉用户文件的完整路径&quot;]
   s62[&quot;2. 结构化总结，用 markdown 直接写在回复里&quot;]
   s63[&quot;3. 处理报告：用了哪几层、&lt;br/&gt;时长、对可信度的说明&quot;]
-  clean[&quot;清理临时文件（音频、帧图）&quot;]
+  clean[&quot;清理临时文件（音频、帧图），&lt;br/&gt;不删文字稿&quot;]
   done([&quot;结束&quot;])
   start --&gt; failed
   failed --&gt;|&quot;是&quot;| t3
@@ -193,13 +193,13 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，目录下只有 SKILL.md 一个文件。 创建当晚用两条视频人工跑过：一条中文视频没有字幕，走第二层 a 并精校；一条英文视频有字幕，走第一层（ee946b73，2026-07-18）。 当时服务器上的 PyTorch 是 CPU 版，Whisper 跑在 CPU 上；后来重装显卡版才用上 GPU（同一会话）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>Shorts、超过 2 小时的视频、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 批量处理整个频道也不在本 skill 里；当晚的 40 个频道批量转写是 agent 另写脚本完成的（ee946b73，2026-07-18），见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
+<p>Shorts、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 批量处理整个频道也不在本 skill 里；当晚的 40 个频道批量转写是 agent 另写脚本完成的（ee946b73，2026-07-18），见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/youtube-summarize-prd.html">PRD</a>，决策见 <a href="../decision-history/youtube-summarize-decision-history.html">decision-history</a>。 本地音频转写另有兄弟 skill <a href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a>，两者的 Whisper 用法重复，那边的 <a class="id-ref" href="#QUES-B">QUES-B</a> 已经记下。 首版只读网页的写法可用 <code>git show db0261d</code> 查看。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只读网页上的标题、描述和评论：首版这样做，约 5 分钟后被三层转写取代（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 只靠 yt-dlp 下载字幕：agent 实测后发现很多视频没有字幕，改用字幕接口加 Whisper 退路（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 直接用 Whisper 或 OCR 的原始输出：被否决，改为必须精校（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>Whisper 的 <code>base</code> 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。 SKILL.md 内部有不一致：Tier Selection 一节建议&quot;大多数视频跑第二层 a&quot;，质量门却要求先试第一层；提醒线是 1 小时，拒绝线是 2 小时，见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 示例代码也对不上：yt-dlp 输出 <code>/tmp/yt_audio_&lt;id&gt;.mp3</code>，Whisper 却读 <code>/tmp/yt_audio.mp3</code>；第二层 b 要的视频文件没有给下载命令。</p>
+<p>Whisper 的 <code>base</code> 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。 示例代码也对不上：yt-dlp 输出 <code>/tmp/yt_audio_&lt;id&gt;.mp3</code>，Whisper 却读 <code>/tmp/yt_audio.mp3</code>；第二层 b 要的视频文件没有给下载命令。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -207,7 +207,7 @@ flowchart TD
 </tr></thead><tbody>
 <tr>
 <td>清理临时文件时把文字稿也删了</td>
-<td>当晚真的发生过，用户追问文字稿去哪了（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）；SKILL.md 没有规定保存位置，见 <a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td>当晚真的发生过，用户追问文字稿去哪了（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）；现在规定了保存位置，清理时不碰它（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）</td>
 </tr>
 <tr>
 <td>文字稿全挤在一行，看起来像没转完</td>
@@ -233,70 +233,70 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>要不要补做 GitHub 搜索，和现成的开源 skill 比一比（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-A">PRD-A</a>）？</td>
-<td>从未汇报过搜索结果</td>
+<td>从未汇报过搜索结果。留着：要上网搜索和比较，这次不能联网；要不要换成现成的 skill 也得用户定</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>要不要把本 skill 和 youtube-research-pipeline 合成 <code>/youtube</code>（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-J">PRD-J</a>）？</td>
-<td>2026-08-02 推迟，用户回的&quot;B&quot;含义不明</td>
+<td>2026-08-02 推迟，用户回的&quot;B&quot;含义不明。留着：要合并、去掉一个 skill，而且用户回的&quot;B&quot;是什么意思只有用户知道</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>文字稿要不要改成必须保存，并规定保存位置（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）？</td>
-<td>现在是 <span class="lvl lvl--nice">NICE</span> 级，位置没写</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：改成必须保存，因为用户追问过文字稿去哪了（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）。默认存到当前工作目录的 <code>&lt;视频 id&gt;-transcript.txt</code>，不覆盖已有文件，并告诉用户完整路径（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>转写要不要改用 transcribe-audio，或按语言选模型？</td>
-<td>现在固定用 <code>base</code></td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不改，继续固定用 <code>base</code>，和现在的 SKILL.md 一致。中文准确率有限这一点仍记在 Drawbacks；用户要更准时可以另用 transcribe-audio</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>要不要支持一次处理一个频道最近一年的视频？</td>
-<td>当晚用户要过，agent 另写了脚本，skill 没有</td>
+<td>当晚用户要过，agent 另写了脚本，skill 没有。留着：批量处理是一个新的大功能，要用户决定做不做</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>第一层与第二层 a 的先后、1 小时和 2 小时两条线，以哪个为准？</td>
-<td>SKILL.md 前后不一致</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：永远先试第一层；第二层 a 只给没有字幕的视频用。超过 1 小时先提醒，超过 2 小时要用户确认（质量门的写法）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>&quot;把skill 放到initiative 里面&quot;是不是指只登记为推荐 skill（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-I">PRD-I</a>）？</td>
-<td>agent 这样理解，用户没确认</td>
+<td>agent 这样理解，用户没确认。留着：用户这句话是什么意思，只有用户知道</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>超过 2 小时的视频是不处理，还是用户确认后处理？<code>SKILL.md</code> 第 29 行和第 56 行（When NOT to Use：&quot;Video is over 2 hours long&quot;）；第 243 行 &quot;Do NOT process videos over 2 hours without user confirmation&quot;</td>
-<td>未定（agent-job-tracker#94）。两句同出于 commit cd0e658，b04f00a 只改了后一句的措辞。流程图按&quot;确认后处理&quot;画；1 小时那条线另见 <a class="id-ref" href="#QUES-F">QUES-F</a>。不处理：第 243 行多余。确认后处理：When NOT to Use 的那一条要改写</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：用户确认后处理，流程图本来就这样画。When NOT to Use 去掉这一条，另写一句说明要先确认（<a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>Tier 1 拿到的字幕要不要过 Step 4 精校？<code>SKILL.md</code> 第 104 行 &quot;this is the ground truth&quot;，第 230 行只要求 &quot;after any Tier 2 transcription&quot;；第 155 行 &quot;The raw transcript CANNOT be used directly&quot;，第 158 行 &quot;from Tier 1, 2a, or 2b&quot;</td>
-<td>未定（agent-job-tracker#94）。四句同在 commit d64e05c 的版本里；用户的原话只说音频和截图转出的文本（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。流程图按&quot;要过&quot;画。要过：自动字幕的错字也会改，第 104 行的说法要换。不过：Tier 1 直接进 Step 5，第 158 行去掉 Tier 1</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：要过。自动生成的字幕也有错字，流程图本来就这样画。&quot;ground truth&quot; 那句改成&quot;用作原始文字稿&quot;（<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
 <td>什么条件下跑 Tier 2b？<code>SKILL.md</code> 第 217 行：&quot;Burned-in subs only&quot; 直接用 Tier 2b；第 221 到 223 行：&quot;when you know the video has important on-screen text or burned-in subtitles&quot;；第 246 到 247 行：&quot;unless Tier 2a produced sparse results or user confirms burned-in subs exist&quot;</td>
-<td>未定（agent-job-tracker#94）。第 246 到 247 行的限制是 agent 写的，用户没有说过（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-D">ARD-D</a>）；<a class="id-ref" href="#DSGN-F">DSGN-F</a> 照这两行写。按 &quot;you know&quot;：agent 自己判断有硬字幕就能跑。按第 246 到 247 行：先跑 Tier 2a 或问用户，&quot;只有硬字幕&quot;的视频也一样</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：按流程图：Whisper 结果稀疏、已经知道画面上有重要文字或硬字幕、用户确认有硬字幕，三者有一个就跑；只有硬字幕的视频直接跑。&quot;已经知道&quot;要有页面、描述或评论作依据，不能猜（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -323,6 +323,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent-job-tracker#94：新增 <a class="id-ref" href="#QUES-H">QUES-H</a>（超过 2 小时）、<a class="id-ref" href="#QUES-I">QUES-I</a>（Tier 1 要不要精校）、<a class="id-ref" href="#QUES-J">QUES-J</a>（Tier 2b 的条件）；skill 没有改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-C">QUES-C</a>、D、F、H、I、J 已定，<a class="id-ref" href="#QUES-A">QUES-A</a>、B、E、G 写明为什么留着；<a class="id-ref" href="#DSGN-A">DSGN-A</a>、D、F、H、J、K、Flow 和 <code>SKILL.md</code> 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -300,35 +300,35 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>Skill Dependencies 里的 <code>doc-organize/</code> 路径要改成 <code>spec-organize/</code> 吗（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>）？</td>
-<td>已改为 spec-organize；现在按 skill 名和文件名引用，不写路径（commit 18ba336）；改 spec 用 spec-write</td>
+<td>已定：已改为 spec-organize；现在按 skill 名和文件名引用，不写路径（commit 18ba336）；改 spec 用 spec-write</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td><code>/tdd</code> 要改成 auto-tdd 吗（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）？</td>
-<td>是，已改为 <code>/auto-tdd</code>（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）</td>
+<td>已定：是，已改为 <code>/auto-tdd</code>（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td><code>/code-review</code> 指哪一个（<a class="id-ref" href="../prd/implement-prd.html#PRD-E">PRD-E</a>）？</td>
-<td>先用 matt-code-review，没装再用通用的 <code>/code-review</code>（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）</td>
+<td>已定：先用 matt-code-review，没装再用通用的 <code>/code-review</code>（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>用户说替代是 auto-tdd 后，implement 该删除、改成转调 auto-tdd，还是加一个可替换的 build 接口（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）？</td>
-<td>改成转调 auto-tdd，implement 保留（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）</td>
+<td>已定：改成转调 auto-tdd，implement 保留（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>walter-worker 会话开始时的 hook 还在旧目录 <code>raw/state/spec-ticket/issues/</code> 下数本机工单，要不要改到 <code>~/.coworker/tracker/</code>（<a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>）？</td>
-<td>未定；walter-worker 的 commit f4fde25 仍是旧目录</td>
+<td>未定；walter-worker 的 commit <code>9261347</code> 仍是旧目录。留着：要改的是 walter-worker 的代码，不在本仓库</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -410,6 +410,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-F">QUES-F</a> 已定：Jira 上也用 spec-ticket 的操作，不再手工做；Flow 三张图照改（spec-ticket 的 ARD-W）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-D">QUES-D</a> 早已回答，答案前标上「已定」；<a class="id-ref" href="#QUES-E">QUES-E</a> 按 walter-worker 的 commit <code>9261347</code> 重新核对，仍留着；分篇里 Jira 一行按 <a class="id-ref" href="#QUES-F">QUES-F</a> 改（agent 核对，没有新的决定）</td>
 </tr>
 </tbody></table></div>
       </div>

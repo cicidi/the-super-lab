@@ -127,7 +127,6 @@ flowchart LR
   SR --> ST[spec-ticket]
   ST --> IM[implement]
   IM --> AT[auto-tdd]
-  IM[implement] --> AT
   IM --> MCR[matt-code-review]
 ```
 
@@ -142,7 +141,7 @@ flowchart LR
 有不确定的决策时，wayfinder 先建一张地图；事情已经清楚时不建地图，直接由 spec-ticket 开一张工单。
 spec-ticket 为每条 IMPL-* 开一张子工单，挂在 feature 的地图下；没有地图时先开一张母工单。
 规则细节归 SDD 管，见 [pipeline 设计](../../spec-driven-development/features/pipeline/design/pipeline-design.md)。
-还有一处没有统一：用户要求所有代码都要审查，但 wayfinder 让原型的 brief 跳过审查关口（prototype 的 QUES-B）。
+用户要求所有代码都要审查；原型本身跳过审查关口，并进正式代码的部分走正常审查（agent 定，prototype 的 QUES-B）。
 
 **DSGN-AL 视频流水线。**
 视频相关的 6 个 skill 都在 `personal-skills/`，它们没有一个总入口来串联。
@@ -180,7 +179,7 @@ Heal 要由用户发起。记录和生成规则现在没有接上：
 - Heal 只检查并告诉用户，不替用户注册 hook（bug 的 ARD-M）。
 
 
-Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有划分（bug 的 QUES-F）。
+Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report 只提 issue，walter-worker-fix 现在就修（agent 定，bug 的 QUES-F）。
 
 ## 共性问题
 
@@ -189,14 +188,14 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 编号 | 发生过什么 | 现在 |
 |---|---|---|
 | DSGN-AN | 2026-08-02 的合并（[ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)）删掉了用户要过的功能，例如 auto-tdd 的每步提交、bug 的先收集证据、research 的小测验 | 大部分已恢复（auto-tdd 的 ARD-K，bug 的 ARD-K，find-unknowns 的 ARD-M）。没恢复的：`skill` 创建时的“至少找 10 个仓库再三选一”和“收紧边界、配例子”，修改时的“目标不存在或接近重写就转去创建”（impl-plan 的 IMPL-F）；research 的“实现中再访谈”（find-unknowns 的 QUES-C） |
-| DSGN-AO | 从 mattpocock/skills 导入时只拿了 SKILL.md，漏了它依赖的文件和 skill | 缺的文件已补；导入步骤加了检查依赖（skill-builder 的 ARD-J）。是否跟进上游更新还没有定（domain-modeling 的 QUES-D） |
+| DSGN-AO | 从 mattpocock/skills 导入时只拿了 SKILL.md，漏了它依赖的文件和 skill | 缺的文件已补；导入步骤加了检查依赖（skill-builder 的 ARD-J）。只在用户要求时才和上游比较（agent 定，domain-modeling 的 QUES-D） |
 | DSGN-AP | 改名以后留下死引用，`c44e983` 一次改名断了 7 个 skill | 已解决：`check_skills.py` 会报错 |
 | DSGN-AQ | skill 写死了别的仓库或旧目录的路径，那边一搬家就跑不起来 | 路径已改。没解决的有一处：create-video-workflow 的 QUES-G。另一处随 multi-model-team 一起移除（ARD-L） |
 | DSGN-AR | 用户改了要求，SKILL.md 没跟上 | tmux-status-bar、implement、工单由谁建都已改。没改的有两处：wayfinder 的 QUES-A，luma-event-scout 的 QUES-A |
 | DSGN-AS | 几对 skill 做同一件事，没有写明分工 | 写规格、写代码、找根因三处已分清。还剩四对，见下面的建议第 2 条 |
-| DSGN-AT | agent 写得比用户要的多，或者改文件前不问 | 改文件前不问的两处已改（tmux-status-bar 的 ARD-M，doc-protect 的 ARD-G）。自行添加、等用户确认的还有 find-unknowns 的 QUES-E；multi-model-team 的三条随它一起移除（ARD-L） |
+| DSGN-AT | agent 写得比用户要的多，或者改文件前不问 | 改文件前不问的两处已改（tmux-status-bar 的 ARD-M，doc-protect 的 ARD-G）。find-unknowns 的 QUES-E 由 agent 定下保留；multi-model-team 的三条随它一起移除（ARD-L） |
 | DSGN-AU | 原作者出处丢了 | 导入步骤已规定要记，research 已补上。auto-tdd 和 research 的 `COMPARE.md` 2026-12-14 也补上了原作者的版权声明 |
-| DSGN-AV | 仓库里的说明和实际不一致 | `.scratch/` 已加进 `.gitignore`。没改的有：`docs/book/imported-skills.md` 把导入日期写成 2026-07-25，git 记录是 2026-08-02；它还把已移除的 skill 写成现有的；README 的 skill 表已改对，由脚本比对；domain-modeling 把决策写到 `docs/adr/`，SDD 要求写进 decision-history（domain-modeling 的 QUES-A） |
+| DSGN-AV | 仓库里的说明和实际不一致 | `.scratch/` 已加进 `.gitignore`。`docs/book/imported-skills.md` 的导入日期已照 git 改成 2026-08-02；没改的有：它把已移除的 skill 写成现有的；README 的 skill 表已改对，由脚本比对；domain-modeling 在 SDD 仓库里已改为写进 decision-history（domain-modeling 的 QUES-A） |
 | DSGN-AW | 三份规格写完当天就部分过时，因为被引用的 SKILL.md 同一天又改了 | 三份已改。教训留下：总文档写的事实要注明以哪个提交为准 |
 
 ## 建议的修复
@@ -207,11 +206,11 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 顺序 | 建议 | 不修会怎样 | 工作量 | 依据 |
 |---|---|---|---|---|
 | 1 | 定下 create-video-workflow 的脚本怎么接到新的项目目录 | 这个 skill 跑不通 | 中 | create-video-workflow 的 QUES-G |
-| 2 | 给四对重叠的 skill 写明分工：transcribe-audio 和 youtube-summarize 的转写；english-grammar-fix 和 commit 的提交信息格式；bug 的 Report 和 walter-worker-fix；research 和 prototype 的触发词 | 选错 skill，或者两处规则不一致 | 中 | transcribe-audio 的 QUES-B；english-grammar-fix 的 QUES-C；bug 的 QUES-F；find-unknowns 的 QUES-H |
+| 2 | 给四对重叠的 skill 写明分工：transcribe-audio 和 youtube-summarize 的转写；english-grammar-fix 和 commit 的提交信息格式；bug 的 Report 和 walter-worker-fix；research 和 prototype 的触发词 | 选错 skill，或者两处规则不一致 | 中 | transcribe-audio 的 QUES-B；english-grammar-fix 的 QUES-C；bug 的 QUES-F；find-unknowns 的 QUES-H；2026-12-25 都已写明 |
 | 3 | 核对 `docs/book/imported-skills.md` 的导入日期 | 日期和 git 记录不一致 | 小 | DSGN-AV |
 | 4 | 恢复 `skill` 在合并时丢掉的几步 | 创建和修改 skill 时少了查重和把关 | 小 | impl-plan 的 IMPL-F |
 | 5 | 让 `bug` 的 Heal 读 walter-worker 现在记录纠正的位置 | 记下来的纠正没有人用 | 小 | DSGN-AM |
-| 6 | 决定要不要恢复 research 的“实现中遇到偏差时再访谈” | 用户要过的一步一直缺着 | 小 | find-unknowns 的 QUES-C |
+| 6 | 决定要不要恢复 research 的“实现中遇到偏差时再访谈” | 用户要过的一步一直缺着 | 小 | find-unknowns 的 QUES-C；2026-12-25 已恢复 |
 
 ## 未知项
 
@@ -235,3 +234,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题，还没有
 | 2026-12-25 | `skill` 一行改名为 skill-builder（ARD-K） |
 | 2026-12-25 | multi-model-team 从目录表移到「已移除」表；DSGN-AQ、DSGN-AT 去掉它的未决项（ARD-L） |
 | 2026-12-25 | DSGN-AI：交付的最后一步写成 implement，写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
+| 2026-12-25 | 几处「还没有定」的说法跟上各 skill 已定的回答（agent 定） |

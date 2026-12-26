@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 2a8c95fc -->
+<!-- SDD reader · source .md · git 6149130c -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -4148,8 +4148,8 @@ flowchart TD
 <td>标注，<code>GOOD-*</code> 是应该做到的，<code>BAD-*</code> 是不该犯的错。每条有 <code>where</code>、<code>text</code>；<code>BAD</code> 还有 <code>expected_fix</code>；<code>added_in</code> 记录是哪个 gold 版本加的</td>
 </tr>
 <tr>
-<td><code>skills/spec-organize/tests/reports/&lt;run_id&gt;.html</code></td>
-<td>评测报告，一次运行一个 HTML；<code>run_id</code> 是「日期加分支名」；由 <code>tools/render_eval_report.py</code> 生成；不提交</td>
+<td><code>skills/spec-organize/tests/runs/&lt;run_id&gt;/report.html</code></td>
+<td>评测报告，一次运行一个 HTML；<code>run_id</code> 是 UTC 时间；由 <code>tools/render_eval_report.py</code> 生成；不提交</td>
 </tr>
 <tr>
 <td><code>skills/spec-organize/tests/judgments/*-claude-haiku.yaml</code></td>
@@ -4194,7 +4194,7 @@ flowchart TD
 <tr>
 <td><code>target.repo</code>、<code>target.feature</code></td>
 <td><code>.</code>、<code>iphone</code></td>
-<td>写 spec 的仓库（环境变量 <code>SDD_EVAL_REPO</code> 可覆盖）和要写的 feature</td>
+<td>写 spec 的仓库（只印在报告里）和要写的 feature</td>
 </tr>
 <tr>
 <td><code>checkers.models</code>、<code>checkers.repeats</code></td>
@@ -4208,7 +4208,7 @@ flowchart TD
 </tr>
 </tbody></table>
 <p>这套 SDD spec 本身不是打分用的 gold。它是写法样板，由 spec-review 审查，不参与打分（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
-<p><strong>分支：</strong> 评测产出写在 <code>target.repo</code> 的新分支 <code>eval/&lt;gold 版本&gt;/&lt;run_id&gt;</code> 上，不开 PR。<code>runs/</code> 和 <code>reports/</code> 不提交。gold 的需求、背景资料、范例、标注可以提交。跨 skill 的检查器、gold、报告都放在 <code>skills/spec-organize/</code> 下（<a href="decision-history/spec-driven-development-decision-history.html#ard-q">ARD-Q</a>）。</p>
+<p><strong>分支：</strong> 评测产出写在 <code>target.repo</code> 的新分支 <code>eval/&lt;gold 版本&gt;/&lt;run_id&gt;</code> 上，由人手动建，没有工具建它，不开 PR。TST-F 的刁钻输入、TST-T 的坏快照、对着 <code>gold/v1/annotations.yaml</code> 打分也都是手动做。<code>runs/</code> 和 <code>reports/</code> 不提交。gold 的需求、背景资料、范例、标注可以提交。跨 skill 的检查器、gold、报告都放在 <code>skills/spec-organize/</code> 下（<a href="decision-history/spec-driven-development-decision-history.html#ard-q">ARD-Q</a>）。</p>
 <h3 id="scoring">Scoring</h3>
 <p><strong>分数 1：MUST 合规。</strong> 得分是「通过的条数 / 总条数」，总条数是 <code>must_registry.yaml</code> 里的条目数。<code>method: python</code> 的由检查脚本判断，<code>method: llm</code> 的由判分模型判断，每条只有通过或不通过。</p>
 <p><strong>分数 2：和 gold 比。</strong> 对 <code>annotations.yaml</code> 里的每一条打分：</p>
@@ -4856,6 +4856,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>TST-B 加未决问题表的用例并重跑（ARD-DJ）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>报告路径、<code>run_id</code>、<code>target.repo</code> 和分支的写法跟上现在的工具；写明哪些评测是手动做的（agent 定，quality-automation 的 QUES-F、G、I）</td>
 </tr>
 </tbody></table>
 </div>

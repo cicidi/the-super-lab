@@ -40,22 +40,22 @@
 <h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为创作者，我说&quot;把这篇论文做成 YouTube 视频&quot;，走完整流程，最后上传（SKILL.md 的 Standard 例子）。</li>
-<li>作为工程师，我说&quot;把会议记录做成团队幻灯片&quot;，走轻量流程，验收只略看（Lite 例子）。</li>
+<li>作为工程师，我说&quot;把会议记录做成团队幻灯片&quot;，走轻量流程，听众 agent 只读幻灯片（Lite 例子）。</li>
 <li>作为产品负责人，我要一个发布视频、一个落地页和内部文档，三个渠道分别验收、分别发布（Full 例子）。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 目录下只有 SKILL.md 一个文件，本身不带脚本。生成视频和图片要调用 hvg 仓库 <code>scripts/</code> 下的 Python 脚本（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>）。 所有中间文件都写在 video-gen-initiative 仓库的 <code>projects/&lt;name&gt;/</code> 下，一个内容项目一个目录（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-K">ARD-K</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>）。 hvg 脚本仍按 hvg 仓库下的 <code>projects/</code> 拼路径；跑脚本前，SKILL.md 要求先问用户怎么接上（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 声明了两个依赖。Phase 4 生成文档时，用 <code>spec-write</code> 决定路径和文件名（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）。 Phase 1 遇到音频时，用 <code>transcribe-audio</code> 转文字（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-P">ARD-P</a>）。</p>
+<p>skill 目录下只有 SKILL.md 一个文件，本身不带脚本。生成视频和图片要调用 hvg 仓库 <code>scripts/</code> 下的 Python 脚本（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>）。 所有中间文件都写在 video-gen-initiative 仓库的 <code>projects/&lt;name&gt;/</code> 下，一个内容项目一个目录（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-K">ARD-K</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>）。 hvg 脚本按自己所在目录的上一级拼 <code>projects/</code> 路径。所以跑脚本用一个单独的运行文件夹：把 hvg 的脚本目录复制进去，再把 <code>projects</code> 和 <code>.env</code> 链接进去（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 第一次建它之前先问用户；两个仓库都不改。 声明了两个依赖。Phase 4 生成文档时，用 <code>spec-write</code> 决定路径和文件名（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）。 Phase 1 遇到音频时，用 <code>transcribe-audio</code> 转文字（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-P">ARD-P</a>）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> Phase 0 渠道与听众。</strong> 先问用户内容发到哪里：YouTube、抖音或公众号、公司内部文档、会议演讲、GitHub demo、网站，或多个渠道（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-C">PRD-C</a>）。 每个渠道定下听众的专业程度、细节深度、语气和平台格式（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-B">PRD-B</a>）。 和用户一起写一段 Goal 声明，说清核心信息；它是 Phase 6 验收的靶子（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 产出 <code>requirements.md</code>：渠道与听众、Goal、成功标准、范围。用户说不清目标时，用&quot;教程、推介、深度技术、公告&quot;几类例子帮用户收窄。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 1 素材摄入和检查点 1。</strong> 输入可以是 markdown、PDF、网页、YouTube 链接、GitHub 仓库或公司内部文档（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-A">PRD-A</a>）。 每种都抽成文字，合并进 <code>source_material.md</code>。付费墙、死链、无声视频这类读不了的，记进 gaps 一节，问用户怎么办。 音频交给 <code>transcribe-audio</code>；视频先用 ffmpeg 抽音轨再转；没有字幕的 YouTube 先下载音频（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-P">ARD-P</a>）。 检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 2 内容大纲。</strong> 大纲不套模板，不强制 6 个场景；可以是 2 张幻灯片、1 段视频或 3 节文档（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 每个内容单元写明类型、主题、要点和大致长度，存为 <code>content_plan.md</code>，交给用户确认。 用户反复否定时，退回&quot;开头、主体、结尾&quot;的线性结构，留给 Phase 3 细化。不再问用户要不要模板（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a>，见 <a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 3 文稿与 spec，检查点 2。</strong> <code>transcript.md</code> 是给人听和看的文稿，不是学术文章（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-C">PRD-C</a>）。 语气按渠道分五种：YouTube 像博主聊天，抖音短而有钩子，公司内部专业清楚，会议演讲配合幻灯片，GitHub demo 偏技术演示。 <code>spec.json</code> 每个内容单元一条，是 Phase 4 的输入（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。字段有类型、文稿片段、屏幕文字、画面描述、配音 <code>voiceover</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-M">PRD-M</a>）。 还有 <code>engine</code>，按单元类型选 seedance、gemini、chatgpt 或 ffmpeg，以及输出尺寸 <code>format</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-D">PRD-D</a>）。 检查点 2：用户逐段改文稿，检查 spec 是否覆盖每个单元。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 4 资源生成，检查点 3。</strong> 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。 能并行的都并行（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-L">PRD-L</a>）。 产物放在 <code>output/&lt;type&gt;/</code>，进度记在 <code>gen_status.json</code>。失败时重试、跳过或换简化 prompt。 检查点 3：用户逐个看视频、图片和文档，可以说&quot;重做第 N 个场景&quot;。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Phase 5 合成。</strong> 视频用 <code>concat.sh</code> 统一格式后拼接；幻灯片编成一个演示文件（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。 markdown 里插入图片和视频的链接或占位符；网站把页面和资源连起来。 多格式时打成一个目录，放在 <code>output/final/</code>，并写一个 README 列出所有产物。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Phase 6 听众 agent 验收，检查点 4。</strong> 听众 agent 是另起的一个 AI 实例，按 Phase 0 的听众画像设定（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 它要能读文字、看视频、听音频，写出观后感和一句话总结，存为 <code>audience_review.md</code>。 总结和 Goal 不一致时，按原因找出该回哪个阶段：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。 Phase 6 自己不回退：回不回由用户在检查点 4 决定（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-E">ARD-E</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-C">ARD-C</a>；PRD 的第三条 User Story）。 检查点 4：把观后感、总结和 Goal 并排给用户，用户选通过或修改。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Phase 7 发布。</strong> 按渠道发布：YouTube 和抖音走平台 API，内部文档推到 Confluence 或 Notion，GitHub 推代码并建 release，网站部署到托管平台（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-J">PRD-J</a>）。 写 <code>release_notes.md</code> 记录发了什么、发到哪、何时、链接，并逐个确认链接能打开。 没有 API 时导出文件并附手动上传说明；API 失败重试一次，再转人工。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> Phase 0 渠道与听众。</strong> 先问用户内容发到哪里：YouTube、抖音或公众号、公司内部文档、会议演讲、GitHub demo、网站，或多个渠道（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-C">PRD-C</a>）。 每个渠道定下听众的专业程度、细节深度、语气和平台格式（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-B">PRD-B</a>）。 和用户一起写一段 Goal 声明，说清核心信息；它是 Phase 6 验收的靶子（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 产出 <code>requirements.md</code>：渠道与听众、Goal、成功标准、范围。用户说不清目标时，用&quot;教程、推介、深度技术、公告&quot;几类例子帮用户收窄。 收窄时先为一个主要渠道写 Goal，用户提到的其他渠道仍记在 <code>requirements.md</code> 里（<a class="id-ref" href="#QUES-H">QUES-H</a>）。Goal 不够明确时，回到起草那一步再改。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 1 素材摄入和检查点 1。</strong> 输入可以是 markdown、PDF、网页、YouTube 链接、GitHub 仓库或公司内部文档（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-A">PRD-A</a>）。 每种都抽成文字，合并进 <code>source_material.md</code>。付费墙、死链、无声视频这类读不了的，记进 gaps 一节，问用户怎么办。 音频交给 <code>transcribe-audio</code>；视频先用 ffmpeg 抽音轨再转；没有字幕的 YouTube 先下载音频（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-P">ARD-P</a>）。 检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。还有没确认的缺口时，列出来再问；用户给了替代来源，就当新来源重新导入。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 2 内容大纲。</strong> 大纲不套模板，不强制 6 个场景；可以是 2 张幻灯片、1 段视频或 3 节文档（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 每个内容单元写明类型、主题、要点和大致长度，存为 <code>content_plan.md</code>，交给用户确认。 用户反复否定时，退回&quot;开头、主体、结尾&quot;的线性结构，留给 Phase 3 细化。不再问用户要不要模板（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a>，见 <a class="id-ref" href="#QUES-C">QUES-C</a>）。 大纲没有覆盖 Goal 时，说出缺哪一点，改完再给用户看。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 3 文稿与 spec，检查点 2。</strong> <code>transcript.md</code> 是给人听和看的文稿，不是学术文章（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-C">PRD-C</a>）。 语气按渠道分五种：YouTube 像博主聊天，抖音短而有钩子，公司内部专业清楚，会议演讲配合幻灯片，GitHub demo 偏技术演示。 <code>spec.json</code> 每个内容单元一条，是 Phase 4 的输入（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。字段有类型、文稿片段、屏幕文字、画面描述、配音 <code>voiceover</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-M">PRD-M</a>）。 还有 <code>engine</code>，按单元类型选 seedance、gemini、chatgpt 或 ffmpeg，以及输出尺寸 <code>format</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-D">PRD-D</a>）。 检查点 2：用户逐段改文稿，检查 spec 是否覆盖每个单元。 对 Goal 没有帮助的单元在这里标出来，由用户决定留还是删；语气或覆盖不合格时改好再展示一次。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 4 资源生成，检查点 3。</strong> 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。 能并行的都并行（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-L">PRD-L</a>）。 产物放在 <code>output/&lt;type&gt;/</code>，进度记在 <code>gen_status.json</code>。失败时重试、跳过或换简化 prompt。 检查点 3：用户逐个看视频、图片和文档，可以说&quot;重做第 N 个场景&quot;。既没生成、失败也没记录的素材，先补记再展示。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Phase 5 合成。</strong> 视频用 <code>concat.sh</code> 统一格式后拼接；幻灯片编成一个演示文件（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。 markdown 里插入图片和视频的链接或占位符；网站把页面和资源连起来。 多格式时打成一个目录，放在 <code>output/final/</code>，并写一个 README 列出所有产物。核实不通过时，按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 的出错做法停下。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Phase 6 听众 agent 验收，检查点 4。</strong> 听众 agent 是另起的一个 AI 实例，按 Phase 0 的听众画像设定（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 它要能读文字、看视频、听音频，写出观后感和一句话总结，存为 <code>audience_review.md</code>。 看视频的做法是用 ffmpeg 每 2 秒抽一帧来看，声音交给 transcribe-audio 转成文字来读；观后感里要写明看的是静帧和文字，没有判断动作和语调（<a class="id-ref" href="#QUES-E">QUES-E</a>）。 总结和 Goal 不一致时，按原因找出该回哪个阶段：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。 Phase 6 自己不回退：回不回由用户在检查点 4 决定（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-E">ARD-E</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-C">ARD-C</a>；PRD 的第三条 User Story）。 检查点 4：把观后感、总结和 Goal 并排给用户，用户选通过或修改。 用户选通过、总结却和 Goal 不一致时，说明差距再问一次，用户仍要发布才往下走。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Phase 7 发布。</strong> 按渠道发布：YouTube 和抖音走平台 API，内部文档推到 Confluence 或 Notion，GitHub 推代码并建 release，网站部署到托管平台（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-J">PRD-J</a>）。 写 <code>release_notes.md</code> 记录发了什么、发到哪、何时、链接，并逐个确认链接能打开。打不开的记为&quot;未确认上线&quot;，交给用户处理，不自动再发一次。 没有 API 时导出文件并附手动上传说明；API 失败重试一次，再转人工。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 检查点、错误和质量门。</strong> 4 个检查点都写着 STOP，用户说 continue 才往下走（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>）。 任何阶段出错就停在原地，记进 <code>errors.md</code>，让用户选重试、跳过、改需求或放弃。 每个阶段有一条质量门，例如 Phase 0 的 Goal 必须明确可衡量，Phase 6 的总结必须对上 Goal。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放和入口。</strong> 一份在 hvg 的 <code>.claude/skills/</code>，hvg 的 CLAUDE.md 把它定为主入口；另一份在本仓库 <code>personal-skills/</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-K">PRD-K</a>）。 两份目前内容相同，但没有写明谁是正本，见 <a class="id-ref" href="#QUES-F">QUES-F</a>。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放和入口。</strong> 一份在 hvg 的 <code>.claude/skills/</code>，hvg 的 CLAUDE.md 把它定为主入口；另一份在本仓库 <code>personal-skills/</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-K">PRD-K</a>）。 本仓库这份是正本；hvg 那份是旧副本，两份内容已经不同（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../personal-skills/create-video-workflow/SKILL.md"><code>personal-skills/create-video-workflow/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -86,11 +86,10 @@ flowchart TD
   a3[&quot;3. 和用户一起起草 Goal statement：&lt;br/&gt;用一段话写出核心信息；&lt;br/&gt;它是 Phase 6 的验收目标&quot;]
   can{&quot;用户说得清目标吗？&quot;}
   fb[/&quot;退路：举例子过一遍。这是教程吗？&lt;br/&gt;是推介吗？是技术深入讲解吗？&lt;br/&gt;是公告吗？&quot;/]
-  narrow[&quot;先收窄到一个主要渠道，&lt;br/&gt;再往下走&quot;]
+  narrow[&quot;先为一个主要渠道写 Goal；&lt;br/&gt;其他渠道记在 requirements.md 里&quot;]
   a4[&quot;4. 写 projects/NAME/requirements.md：&lt;br/&gt;渠道和受众画像、Goal statement、&lt;br/&gt;成功标准、范围（包含和不包含）&quot;]
   g0{&quot;Quality gate，Phase 0：Goal statement&lt;br/&gt;明确而且可以衡量吗？&quot;}
   toP1([&quot;转到：Phase 1&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; a1
   a1 --&gt; a2
   a2 --&gt; a3
@@ -101,7 +100,7 @@ flowchart TD
   narrow --&gt; a4
   a4 --&gt; g0
   g0 --&gt;|&quot;是&quot;| toP1
-  g0 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g0 --&gt;|&quot;否：说出哪里不明确&quot;| a3</pre>
 <h4 id="phase-1导入来源">Phase 1：导入来源</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -128,7 +127,6 @@ flowchart TD
   answer{&quot;用户选哪个？&quot;}
   b3[&quot;3. 汇总到 projects/NAME/&lt;br/&gt;source_material.md：内容摘要、&lt;br/&gt;原文链接、标出的缺口&quot;]
   toCp1([&quot;转到：Checkpoint 1&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; b1
   b1 --&gt; kind
   kind --&gt;|&quot;markdown 或文本&quot;| md
@@ -161,7 +159,7 @@ flowchart TD
   gaps --&gt; askGap
   askGap --&gt; answer
   answer --&gt;|&quot;不要它，继续做&quot;| b3
-  answer --&gt;|&quot;找替代来源（没有写）&quot;| open
+  answer --&gt;|&quot;找替代来源：用户给出后&lt;br/&gt;当新来源导入&quot;| kind
   b3 --&gt; toCp1</pre>
 <h4 id="checkpoint-1审阅来源">Checkpoint 1：审阅来源</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -173,7 +171,7 @@ flowchart TD
   may[&quot;用户可以加更多来源，&lt;br/&gt;或去掉不相关的&quot;]
   g1{&quot;Quality gate，Phase 1：所有来源都已&lt;br/&gt;导入，或者缺口已经确认了吗？&quot;}
   toP2([&quot;转到：Phase 2&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  gapList[&quot;列出还没确认的缺口&quot;]
   start --&gt; stop
   stop --&gt; pres
   pres --&gt; cont
@@ -181,7 +179,8 @@ flowchart TD
   may --&gt; cont
   cont --&gt;|&quot;是&quot;| g1
   g1 --&gt;|&quot;是&quot;| toP2
-  g1 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g1 --&gt;|&quot;否&quot;| gapList
+  gapList --&gt; pres</pre>
 <h4 id="phase-2内容计划">Phase 2：内容计划</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -195,7 +194,6 @@ flowchart TD
   simple[&quot;退回到简单的线性结构&lt;br/&gt;（开头、正文、结尾），&lt;br/&gt;留给 Phase 3 去细化&quot;]
   g2{&quot;Quality gate，Phase 2：内容计划&lt;br/&gt;覆盖了 Goal 吗？&quot;}
   toP3([&quot;转到：Phase 3&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; c1
   c1 --&gt; c2
   c2 --&gt; c3
@@ -207,7 +205,7 @@ flowchart TD
   stuck --&gt;|&quot;是&quot;| simple
   simple --&gt; g2
   g2 --&gt;|&quot;是&quot;| toP3
-  g2 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g2 --&gt;|&quot;否：说出 Goal 里&lt;br/&gt;缺了哪一点&quot;| c1</pre>
 <h4 id="phase-3从文字稿到-spec">Phase 3：从文字稿到 spec</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -225,7 +223,7 @@ flowchart TD
   d2[&quot;2. 写 projects/NAME/spec.json，每个内容&lt;br/&gt;单元一条：unit_id、type、source_text、&lt;br/&gt;on_screen_text、visual_description、&lt;br/&gt;voiceover、engine、format&quot;]
   d3{&quot;3. 对每个单元：它推进了&lt;br/&gt;Phase 0 的 Goal 吗？&quot;}
   toCp2([&quot;转到：Checkpoint 2&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  mark[&quot;标出这个单元，留到 Checkpoint 2&lt;br/&gt;由用户决定留还是删&quot;]
   start --&gt; d1
   d1 --&gt; tone
   tone --&gt;|&quot;YouTube&quot;| t1
@@ -244,18 +242,19 @@ flowchart TD
   stiff --&gt;|&quot;否&quot;| d2
   d2 --&gt; d3
   d3 --&gt;|&quot;是&quot;| toCp2
-  d3 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  d3 --&gt;|&quot;否&quot;| mark
+  mark --&gt; toCp2</pre>
 <h4 id="checkpoint-2审阅文字稿">Checkpoint 2：审阅文字稿</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Checkpoint 2：审阅文字稿&quot;])
   stop[&quot;STOP。人来审阅文字稿和 spec&quot;]
-  pres[/&quot;按渠道的语气展示文字稿。审阅 spec：所有单元&lt;br/&gt;都有了吗？有没有漏掉的画面描述？讨论：&lt;br/&gt;这对这个渠道合适吗？有要加或要删的吗？&quot;/]
+  pres[/&quot;按渠道的语气展示文字稿，指出对 Goal 没有帮助的单元。审阅 spec：所有单元&lt;br/&gt;都有了吗？有没有漏掉的画面描述？讨论：&lt;br/&gt;这对这个渠道合适吗？有要加或要删的吗？&quot;/]
   cont{&quot;用户说 continue 了吗？&quot;}
   may[&quot;用户可以改任何一段&quot;]
   g3{&quot;Quality gate，Phase 3：文字稿符合&lt;br/&gt;渠道语气，而且 spec&lt;br/&gt;覆盖了每个单元吗？&quot;}
   toP4([&quot;转到：Phase 4&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  fix3[&quot;改好不合格的文字稿或 spec&quot;]
   start --&gt; stop
   stop --&gt; pres
   pres --&gt; cont
@@ -263,18 +262,19 @@ flowchart TD
   may --&gt; cont
   cont --&gt;|&quot;是&quot;| g3
   g3 --&gt;|&quot;是&quot;| toP4
-  g3 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g3 --&gt;|&quot;否&quot;| fix3
+  fix3 --&gt; pres</pre>
 <h4 id="phase-4生成素材">Phase 4：生成素材</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Phase 4：生成素材&quot;])
   e1{&quot;1. 对 spec.json 里的每个单元：&lt;br/&gt;是哪一种？&quot;}
-  gapV[/&quot;Paths，已知缺口：运行任何脚本之前，告诉&lt;br/&gt;用户脚本是在 hvg 仓库下拼路径的，并问&lt;br/&gt;怎么接上（例如建软链接）；&lt;br/&gt;没问过就不要建&quot;/]
+  gapV[/&quot;Paths，已知缺口：运行任何脚本之前，告诉&lt;br/&gt;用户要建一个运行文件夹（复制 hvg 脚本，&lt;br/&gt;链接 projects 和 .env）；用户同意才建，&lt;br/&gt;不同意就按 Error Handling 停下&quot;/]
   vid[[&quot;现有工具链：gen_narrative.py、&lt;br/&gt;gen_scenes.py、gen_images.py、&lt;br/&gt;gen_videos.py、poll_tasks.py&quot;]]
   vfail{&quot;Seedance 失败了吗？&quot;}
   vfb[&quot;重试、跳过这个场景，&lt;br/&gt;或标记为手动重做&quot;]
   imgHow{&quot;单独跑脚本，还是直接调用&lt;br/&gt;所选引擎的 API？&quot;}
-  gapI[/&quot;Paths，已知缺口：运行脚本之前，&lt;br/&gt;告诉用户并问怎么接上&quot;/]
+  gapI[/&quot;Paths，已知缺口：和 video 一样，&lt;br/&gt;用户同意才建运行文件夹&quot;/]
   img[[&quot;单独运行 scripts/gen_images.py&quot;]]
   imgApi[&quot;直接调用所选引擎的 API&quot;]
   ifail{&quot;图片生成失败了吗？&quot;}
@@ -336,7 +336,7 @@ flowchart TD
   may[&quot;用户可以说 redo scene N 并附上意见、&lt;br/&gt;要求调整图片，或者&lt;br/&gt;直接改幻灯片&quot;]
   g4{&quot;Quality gate，Phase 4：所有素材都已&lt;br/&gt;生成，或者失败都已记录了吗？&quot;}
   toP5([&quot;转到：Phase 5&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  fix4[&quot;把漏掉的素材和失败&lt;br/&gt;记到 gen_status.json&quot;]
   start --&gt; stop
   stop --&gt; pres
   pres --&gt; cont
@@ -344,13 +344,14 @@ flowchart TD
   may --&gt; cont
   cont --&gt;|&quot;是&quot;| g4
   g4 --&gt;|&quot;是&quot;| toP5
-  g4 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g4 --&gt;|&quot;否&quot;| fix4
+  fix4 --&gt; pres</pre>
 <h4 id="phase-5合成">Phase 5：合成</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Phase 5：合成（构建）&quot;])
   f1{&quot;1. 对每种输出类型：&lt;br/&gt;怎么合成？&quot;}
-  gap[/&quot;Paths，已知缺口：运行任何脚本之前，&lt;br/&gt;告诉用户并问怎么把两个项目路径接上；&lt;br/&gt;没问过就不要建&quot;/]
+  gap[/&quot;Paths，已知缺口：用 Phase 4 的运行文件夹；&lt;br/&gt;还没有就先问用户，&lt;br/&gt;同意才建&quot;/]
   vid[[&quot;scripts/concat.sh 把所有场景片段&lt;br/&gt;统一格式并拼接起来&quot;]]
   slide[&quot;把幻灯片编成一个&lt;br/&gt;演示文件&quot;]
   md[&quot;把生成的图片和视频&lt;br/&gt;以链接或占位符插进去&quot;]
@@ -362,7 +363,7 @@ flowchart TD
   f3[&quot;3. 生成 projects/NAME/output/final/&lt;br/&gt;README.md，列出所有输出&quot;]
   g5{&quot;Quality gate，Phase 5：合成&lt;br/&gt;已完成并核实了吗？&quot;}
   toP6([&quot;转到：Phase 6&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  toErr([&quot;转到：Error Handling；&lt;br/&gt;说出哪一项没有核实通过&quot;])
   start --&gt; f1
   f1 --&gt;|&quot;视频&quot;| gap
   f1 --&gt;|&quot;幻灯片&quot;| slide
@@ -381,16 +382,16 @@ flowchart TD
   f2 --&gt; f3
   f3 --&gt; g5
   g5 --&gt;|&quot;是&quot;| toP6
-  g5 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g5 --&gt;|&quot;否&quot;| toErr</pre>
 <h4 id="phase-6验收">Phase 6：验收</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Phase 6：验收（听众 agent）&quot;])
   h1[[&quot;1. 启动一个听众 agent：一个独立的 AI 实例，&lt;br/&gt;按 Phase 0 需求文档里的&lt;br/&gt;受众画像来配置&quot;]]
-  h2[&quot;2. agent 读文字内容（幻灯片、markdown、&lt;br/&gt;文字稿），看视频内容&lt;br/&gt;（描述看到和听到了什么）&quot;]
+  h2[&quot;2. agent 读文字内容（幻灯片、markdown、&lt;br/&gt;文字稿），看视频内容：&lt;br/&gt;ffmpeg 每 2 秒抽一帧来看，声音用&lt;br/&gt;transcribe-audio 转成文字来读&quot;]
   vo{&quot;旁白是单独生成的吗？&quot;}
-  listen[&quot;agent 听这段音频&quot;]
-  h3[&quot;3. agent 写出评价（印象：吸引人吗？&lt;br/&gt;清楚吗？有让人困惑的地方吗？）&lt;br/&gt;和总结（主要收获）&quot;]
+  listen[&quot;这段音频也用 transcribe-audio&lt;br/&gt;转成文字给 agent 读&quot;]
+  h3[&quot;3. agent 写出评价（印象：吸引人吗？&lt;br/&gt;清楚吗？有让人困惑的地方吗？）&lt;br/&gt;和总结（主要收获），写明看的是&lt;br/&gt;静帧和文字&quot;]
   out[&quot;输出：projects/NAME/output/final/&lt;br/&gt;audience_review.md&quot;]
   h4[/&quot;4. 把听众 agent 的评价&lt;br/&gt;和总结展示给用户&quot;/]
   h5{&quot;5. agent 的总结和 Phase 0 的&lt;br/&gt;Goal statement 之间有差距吗？&quot;}
@@ -432,14 +433,16 @@ flowchart TD
   back([&quot;转到：找出的那个 Phase&lt;br/&gt;（Phase 0、1、2、3 或 4）&quot;])
   g6{&quot;Quality gate，Phase 6：听众 agent 的总结&lt;br/&gt;和 Phase 0 的 Goal 一致吗？&quot;}
   toP7([&quot;转到：Phase 7&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  sure{&quot;说明差距，再问一次：&lt;br/&gt;用户仍然要发布吗？&quot;}
   start --&gt; stop
   stop --&gt; pres
   pres --&gt; dec
   dec --&gt;|&quot;修改&quot;| back
   dec --&gt;|&quot;通过，并说 continue&quot;| g6
   g6 --&gt;|&quot;是&quot;| toP7
-  g6 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g6 --&gt;|&quot;否&quot;| sure
+  sure --&gt;|&quot;是&quot;| toP7
+  sure --&gt;|&quot;否&quot;| back</pre>
 <h4 id="phase-7发布">Phase 7：发布</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -459,9 +462,10 @@ flowchart TD
   flag[&quot;标记为手动处理&quot;]
   i2[&quot;2. 生成 projects/NAME/output/final/&lt;br/&gt;release_notes.md：发布了什么、发到哪里、&lt;br/&gt;什么时候、线上内容的链接&quot;]
   i3{&quot;3. 核实每一处发布：内容在&lt;br/&gt;目标 URL 上能访问吗？&quot;}
-  g7{&quot;Quality gate，Phase 7：所有目标渠道都已&lt;br/&gt;确认上线，或者可以导出了吗？&quot;}
-  done([&quot;结束：内容已发布到&lt;br/&gt;目标渠道&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  g7{&quot;Quality gate，Phase 7：所有目标渠道都已&lt;br/&gt;确认上线、可以导出，&lt;br/&gt;或者交给用户处理了吗？&quot;}
+  notLive[&quot;在 release_notes.md 里记为未确认上线&lt;br/&gt;（导出的文件记为等待手动上传），&lt;br/&gt;交给用户；不自动再发一次&quot;]
+  toErr([&quot;转到：Error Handling&quot;])
+  done([&quot;结束：内容已发布到&lt;br/&gt;目标渠道，或已交给用户&quot;])
   start --&gt; i1
   i1 --&gt; acc
   acc --&gt;|&quot;否&quot;| exp
@@ -485,9 +489,10 @@ flowchart TD
   exp --&gt; i2
   i2 --&gt; i3
   i3 --&gt;|&quot;是&quot;| g7
-  i3 --&gt;|&quot;否（没有写）&quot;| open
+  i3 --&gt;|&quot;否，或只是导出&quot;| notLive
+  notLive --&gt; g7
   g7 --&gt;|&quot;是&quot;| done
-  g7 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  g7 --&gt;|&quot;否&quot;| toErr</pre>
 <h4 id="error-handling任何一个-phase-失败时">Error Handling：任何一个 Phase 失败时</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -517,7 +522,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>另建一个叫 research-to-content 的编排 skill、旧 skill 当子程序：被否决，直接改写旧的（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-G">ARD-G</a>）。 所有渠道用同一种口语化语气：被否决，改为按渠道定语气（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-F">ARD-F</a>）。 合成完就结束、由用户手动发布：被否决，加了听众验收和发布两个阶段（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>8 段加 4 个检查点，对&quot;会议记录做几张幻灯片&quot;这类小请求偏重；SKILL.md 只靠 Lite 例子示意可以简化。 听众 agent 由 AI 扮演，SKILL.md 自评这一步信心为 medium，取决于模拟听众的 prompt 质量。 skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Phase 5 的视频部分跑不起来。</p>
+<p>8 段加 4 个检查点，对&quot;会议记录做几张幻灯片&quot;这类小请求偏重；Lite 例子只减少内容，不省步骤。 听众 agent 由 AI 扮演，SKILL.md 自评这一步信心为 medium，取决于模拟听众的 prompt 质量。 听众 agent 只看静帧、读转写文字，看不出动作是否流畅，也听不出语气。 skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Phase 5 的视频部分跑不起来。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -529,7 +534,7 @@ flowchart TD
 </tr>
 <tr>
 <td>hvg 脚本写到 hvg 仓库下的 <code>projects/</code>，和 video-gen-initiative 的项目目录对不上</td>
-<td>跑脚本前先问用户怎么接上，不擅自建软链接（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>、<a class="id-ref" href="#QUES-G">QUES-G</a>）</td>
+<td>用单独的运行文件夹把两边接上，第一次建之前先问用户（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>、<a class="id-ref" href="#QUES-G">QUES-G</a>）</td>
 </tr>
 <tr>
 <td>发布到公开平台后难以撤回</td>
@@ -565,7 +570,7 @@ flowchart TD
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>要不要恢复&quot;问是否要模板&quot;（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a>）？</td>
-<td>v3 不提模板，也不问</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不恢复，和 v3 现状一致；用户自己带模板来时照用。<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a> 已注明，skill 没有改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -579,35 +584,35 @@ flowchart TD
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>听众 agent 用什么工具&quot;看&quot;视频、&quot;听&quot;音频（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）？</td>
-<td>SKILL.md 只要求能做到，没写怎么做</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：用 ffmpeg 每 2 秒抽一帧来看，声音交给 transcribe-audio 转成文字；观后感写明这个限制。<code>SKILL.md</code> Phase 6 和 <a class="id-ref" href="#DSGN-G">DSGN-G</a> 已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>hvg 和 <code>personal-skills/</code> 两份，哪份是正本？</td>
-<td>没有同步规则；2026-11-24 只改了 <code>personal-skills/</code> 这份，hvg 那份仍写 <code>tools/</code></td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：<code>personal-skills/</code> 这份是正本，改动只在这里做；hvg 那份没有动，要不要换新由用户决定</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>hvg 脚本按 <code>&lt;hvg&gt;/projects/</code> 拼路径，怎么接到 video-gen-initiative？</td>
-<td>未定；可建软链接，或给脚本加参数。SKILL.md 要求先问用户</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：用一个运行文件夹：复制 hvg 的脚本目录，链接 <code>projects</code> 和 <code>.env</code>，两个仓库都不改；第一次建之前仍先问用户（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-O">ARD-O</a>）。必须复制，因为 <code>concat.sh</code> 会解开软链接。2026-12-25 用假项目跑通 <code>concat.sh</code> 和 <code>extract_frame.py</code>；要付费的生成脚本只试了 <code>--help</code></td>
 <td>cicidi</td>
-<td>yes</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>Phase 0 的退路要不要&quot;收窄到一个主要渠道&quot;？<code>SKILL.md</code> 第 80 行：&quot;Narrow to one primary channel before proceeding&quot;；第 69 行的选项里有 &quot;or multi-channel&quot;，第 47 行的 Full 例子 &quot;maps three channels&quot;</td>
-<td>未定（agent-job-tracker#94）。保留这句：说不清目标的用户先只做一个渠道，其余渠道以后怎么办没有写。删掉这句：多渠道的请求在退路里也照常往下走</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：保留收窄，但只是先为一个主要渠道写 Goal；其他渠道留在 <code>requirements.md</code> 里。<code>SKILL.md</code> Phase 0 的退路已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>要不要给 Phase 6 加一种轻量做法？Lite 例子（<code>SKILL.md</code> 第 45 行）写 &quot;Phase 6 minimal (skim validation)&quot;；Phase 6（第 237 到 260 行）只写了一种做法，没有 minimal 这一档</td>
-<td>未定（agent-job-tracker#94）。加：要写明小请求可以省掉哪几步。不加：例子里这半句要删，Lite 也跑完整的听众 agent</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加。Lite 例子改成听众 agent 只读幻灯片；没有视频时 Phase 6 本来就轻</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -634,6 +639,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent-job-tracker#94：<a class="id-ref" href="#DSGN-G">DSGN-G</a> 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-E">ARD-E</a>）；<code>SKILL.md</code> 的 Quality Gates 按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 改成每个阶段一条；新增 <a class="id-ref" href="#QUES-H">QUES-H</a>、<a class="id-ref" href="#QUES-I">QUES-I</a></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent 定，用户没有逐条确认：补上图里没有写的分支，<a class="id-ref" href="#QUES-C">QUES-C</a>、E、F、G、H、I 已定；<a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 H、J 和 <code>SKILL.md</code> 同步改，<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a> 加注</td>
 </tr>
 </tbody></table></div>
       </div>

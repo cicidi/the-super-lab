@@ -568,7 +568,7 @@ Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览
 |---|---|---|---|---|
 | QUES-A | SKILL.md 和脚本原来写着某一台机器的绝对路径，仓库的约定不允许；怎么改？ | 已定：已改（2026-12-25）：两个文件里不再有路径，位置来自环境变量或 `~/.config/import-media/env`（DSGN-B） | cicidi | no |
 | QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | skill 已提交进仓库（用户 2026-12-25 决定）；PRD 和 decision-history 还没有，UNKNOWN。留着：PRD 和 decision-history 要写用户当初的原话和理由，源文件里没有，不能编 | cicidi | no |
-| QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 只有读位置的 4 个测试和 `--dry-run`（Testing Decisions）。留着：仓库的测试在 `tests/` 下，不在这次允许改的文件里；复制相机文件还要接上相机才能测 | cicidi | no |
+| QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 读位置和 Takeout 选包有自动测试（`tests/test_import_media.py`）。留着：从相机复制的那部分要接上相机才能测 | cicidi | no |
 | QUES-D | 两个分支 SKILL.md 没有写怎么走：`lsusb` 看得到设备而脚本仍找不到相机；Takeout 的剩余空间不够。要不要补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：补上。看得到设备：请用户确认 MTP 并重新插，再由用户选重试、读卡器或不导（DSGN-D）。空间不够：不真跑，告诉用户差多少（DSGN-F） | cicidi | no |
 | QUES-E | 一次导入，GoPro 和 Takeout 两个来源要不要都跑？`SKILL.md` 第 79 行 "### 2. GoPro" 和第 96 行 "### 3. Google Takeout" 依次排着，没有说什么时候只跑一个；脚本每次只收 `gopro` 或 `takeout` 中的一个（`import_media.py` 第 314 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：用户点名哪个就只跑哪个；要做定期导入而没有点名时两个都跑，没接相机时按 DSGN-D 问用户（DSGN-A） | cicidi | no |
 | QUES-F | Takeout 的试跑和真跑数的不是同一批 zip，要不要改脚本？试跑只列 `zips/` 里还没有的包（`import_media.py` 第 282、285 到 287 行）；真跑把全部 `takeout-*.zip` 交给 `rclone copy --immutable`（第 291 到 292 行），最后一行的 `downloaded` 仍是开头算的那个数（第 308 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：改了脚本。试跑和真跑现在用同一批包：Drive 上有、`zips/` 里还没有的那些；没有要下载的就不运行 `rclone copy`。2026-12-25 用本地文件夹代替 Drive 试过。代价：本地已有的 zip 和 Drive 上的不一样时，脚本不会发现 | cicidi | no |
@@ -588,3 +588,4 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 | 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
 | 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
+| 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |

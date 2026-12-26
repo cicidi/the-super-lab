@@ -108,7 +108,7 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 |---|---|---|---|---|
 | QUES-A | `/grilling` 指哪个 skill？要导入上游的 grilling 吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：导入过上游 fa460cb 版（ARD-G），后来并入 research 的 `INTERVIEW.md`（ARD-I）；`skills/grilling/` 已不存在 | cicidi | no |
 | QUES-B | 要不要按上游更新正文，并加 `disable-model-invocation: true`？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不同步正文。本 skill 的目录已删，`disable-model-invocation` 不再有对象；访谈的内容在 research 的 `INTERVIEW.md`，那里保持一次一问，不跟上游的一轮多问（ARD-G） | cicidi | no |
-| QUES-C | 要不要把 docs/book/imported-skills.md 的导入日期改成 2026-08-02？ | 该文写 2026-07-25，git 里七次导入都是 2026-08-02，agent 建议照 git 改。留着：那个文件不属于本 skill，这次不能改 | cicidi | no |
+| QUES-C | 要不要把 docs/book/imported-skills.md 的导入日期改成 2026-08-02？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：已照 git 改成 2026-08-02 | cicidi | no |
 | QUES-D | 安装时真的会问用户替换 interview 接口吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：没有程序会问。wayfinder 的 `SKILL.md` 有 Configuration 一节，写明第一次安装时每个接口问一句，要靠 agent 读到后照做；`tools/` 里没有实现它的脚本 | cicidi | no |
 | QUES-E | skill 并入 research 以后，本子 feature 的三份文档是留作历史，还是连目录一起删掉（ARD-I）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：留作历史，不删目录 | cicidi | no |
 

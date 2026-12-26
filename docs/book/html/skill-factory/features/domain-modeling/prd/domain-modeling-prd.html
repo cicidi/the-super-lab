@@ -53,7 +53,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>只读 <code>CONTEXT.md</code> 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 research 不随这批导入，用户用自己的 research skill 代替（d8d2da7f，17:27；wayfinder-import-spec 的来源表）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>不需要外部服务或 API key。运行时只读写项目里的 <code>CONTEXT.md</code>、<code>CONTEXT-MAP.md</code> 和 <code>docs/adr/</code>。 人力上，术语由用户在对话里拍板，agent 负责追问和记录（SKILL.md 的 During the session 一节）。</p>
+<p>不需要外部服务或 API key。运行时只读写项目里的 <code>CONTEXT.md</code>、<code>CONTEXT-MAP.md</code> 和 <code>docs/adr/</code>；SDD 仓库里的决策记录交给 spec-write 写（design 的 <a class="id-ref" href="../design/domain-modeling-design.html#QUES-A">QUES-A</a>）。 人力上，术语由用户在对话里拍板，agent 负责追问和记录（SKILL.md 的 During the session 一节）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -62,6 +62,10 @@
 <tr>
 <td>2026-11-24</td>
 <td>初版：从过去的对话和提交记录反推 domain-modeling 的 PRD</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的</td>
 </tr>
 </tbody></table></div>
       </div>

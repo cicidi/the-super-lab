@@ -46,17 +46,17 @@
 <p>skill 放在 <code>personal-skills/</code>，不在公共的 <code>skills/</code> 目录，因为标准是用户个人的（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-A">PRD-A</a>）。 抓取用 Python 标准库 urllib 直接调接口，不需要登录或 API key（commit 24d4264）。 SKILL.md 里的代码是给 agent 照着写的示例，目录里没有可直接运行的脚本。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与依赖。</strong> 用户要找湾区 AI 活动时触发（frontmatter 的 triggers）。默认偏好不再每次确认（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-A">PRD-A</a>）。 唯一声明的外部依赖是 maigret，用 <code>pip install maigret</code> 安装（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-E">PRD-E</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 地点、窗口和时段。</strong> SF 与半岛、南湾同等优先；东湾只在演讲人特别强时才考虑（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-B">PRD-B</a>）。 偏好一节写只搜一个月内（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-D">PRD-D</a>）；但过滤代码里是 <code>WINDOW_DAYS = 10</code>，两者不一致，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 周末最优先，工作日下午 4 点以后其次；工作日 4 点前的活动，除非演讲人极强，否则跳过（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-C">PRD-C</a>）。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 活动类型和 hackathon。</strong> 要讲座、炉边谈话、demo、论文讨论；不要纯社交活动和入门工作坊（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-G">PRD-G</a>）。 hackathon 和讲座同一标准，演讲人或评委也要过硬门槛，另加三条（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-L">PRD-L</a>）。 奖金必须有现金或礼品卡，只给平台或 API credit 的拒绝。 主办方须是大厂，或 B 轮以上、有知名产品的 startup。现金奖金池 1K 美元以上算加分信号。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 演讲人硬门槛。</strong> 每个演讲人和主办方必须满足一项：牛校、大厂，或有真实产品的公司的 VP 以上（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-E">PRD-E</a>）。 背景检查分五步：maigret 用户名搜索、LinkedIn、GitHub、Google Scholar 或 arXiv、公司是否真实。 除 Luma 主页外查不到任何公开痕迹，或公司只有一个落地页，都直接判不通过。 通过的人要在卡片上写证据标签，例如&quot;大厂 Google Director&quot;。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 产品分析。</strong> 有产品演示的活动，要判断它是不是&quot;AI 包装皮&quot;，即只在 ChatGPT 或 Claude 的 API 外面套一层（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-K">PRD-K</a>）。 降级信号有：能被 Claude 自定义指令或开源方案替代、用户极少、只有原型。 正面信号有：自有模型或数据、真实留存的用户、开源社区。SKILL.md 还列了几个过去被拒的例子。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 话题、费用和文化过滤。</strong> 话题须为中高级，分 8 类按优先级排：agent 类最高，其次是 LLM 架构、agent 记忆和 MCP（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-G">PRD-G</a>）。 电影动画、医疗生物也在 8 类之中。这段话题规则前面缺了小节标题，读起来像接在产品分析后面，见 <a class="id-ref" href="#QUES-H">QUES-H</a>。 只要免费活动（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-H">PRD-H</a>）。标题或描述是中文的活动跳过（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-F">PRD-F</a>）；这是否就是用户的原意，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 地点、窗口和时段。</strong> SF 与半岛、南湾同等优先；东湾和湾区其他城市只在演讲人特别强时才考虑（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-B">PRD-B</a>）。 湾区以外或只在线上的活动不要；详情页也没写城市的留下，卡片上写明地点未公布。 默认搜一个月内，过滤代码是 <code>WINDOW_DAYS = 30</code>；用户当次说了更短的窗口，就用用户说的（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="#QUES-A">QUES-A</a>）。 周末最优先，工作日下午 4 点以后其次；工作日 4 点前的活动，除非演讲人极强，否则跳过（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-C">PRD-C</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 活动类型和 hackathon。</strong> 要讲座、炉边谈话、demo、论文讨论；不要纯社交活动和入门工作坊（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-G">PRD-G</a>）。 其他类型（例如 meetup）看有没有实质内容的演讲，有就留下，没有就拒绝。 hackathon 和讲座同一标准，演讲人或评委也要过硬门槛，另加三条（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-L">PRD-L</a>）。 奖金必须有现金或礼品卡，只给平台或 API credit 的拒绝。 主办方须是大厂，或 B 轮以上、有知名产品的 startup。现金奖金池 1K 美元以上算加分信号。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 演讲人硬门槛。</strong> 每个演讲人和主办方必须满足一项：牛校、大厂，或有真实产品的公司的 VP 以上（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-E">PRD-E</a>）。 有一位不满足，整场就拒绝（<a class="id-ref" href="#QUES-I">QUES-I</a>）。 背景检查分五步：maigret 用户名搜索、LinkedIn、GitHub、Google Scholar 或 arXiv、公司是否真实。 除 Luma 主页外查不到任何公开痕迹，或公司只有一个落地页，都直接判不通过。 通过的人要在卡片上写证据标签，例如&quot;大厂 Google Director&quot;。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 产品分析。</strong> 有产品演示的活动，要判断它是不是&quot;AI 包装皮&quot;，即只在 ChatGPT 或 Claude 的 API 外面套一层（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-K">PRD-K</a>）。 降级信号有：能被 Claude 自定义指令或开源方案替代、用户极少、只有原型。没有公司或产品要介绍的活动，跳过这一步。 正面信号有：自有模型或数据、真实留存的用户、开源社区。SKILL.md 还列了几个过去被拒的例子。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 话题、费用和文化过滤。</strong> 话题须为中高级，分 8 类按优先级排：agent 类最高，其次是 LLM 架构、agent 记忆和 MCP（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-G">PRD-G</a>）。 电影动画、医疗生物也在 8 类之中。这段规则在 SKILL.md 的 Topic Requirements 小节（<a class="id-ref" href="#QUES-H">QUES-H</a>）。 只要免费活动（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-H">PRD-H</a>）。标题或描述是中文的活动跳过（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-F">PRD-F</a>）；这是否就是用户的原意，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 抓取方法。</strong> SKILL.md 记录了四种方法的演进，只有第四种管用（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-M">PRD-M</a>）。 直接抓网页拿不到日期；页面内嵌的 <code>__NEXT_DATA__</code> JSON 只有首屏约 20 场； Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对不上。 第四种是调公开接口 <code>calendar/get-items</code>，按游标分页拉某个 calendar 的全部活动。 请求要带 User-Agent 和 Referer 两个请求头，否则返回 403。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> calendar 链式发现。</strong> Luma 的 calendar 是组织者或社区的页面，不是话题分类（1de9cb65，2026-07-23）。 做法是从湾区最大的聚合 calendar（Bond AI）出发，收集它的活动里出现的其他 calendar id（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-M">PRD-M</a>）。 再加上一份手工维护的 EXTRA_CALENDARS 列表（已提交版本有 10 个，第 10 个是 commit be1052f 加的 MongoDB），全部拉取，按活动 URL 去重。 抓活动详情页时，还要从 HTML 里提取新的 calendar id 并拉取（Strategy 0c）。 每次发现新 calendar，必须写回 SKILL.md 的 EXTRA_CALENDARS，供下次使用（commit e5a4b84）。</p>
-<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 过滤和详情。</strong> 接口数据按湾区城市名单和日期窗口过滤；城市为空的活动也保留（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-D">PRD-D</a>）。 接口不给演讲人信息，所以每个候选都要再抓详情页，拿描述、演讲人和场地（Strategy 1）。 命中 agent、MCP、Claude Code 等关键字的活动，不管报名人数都要抓详情（Strategy 0d）。 原因是需审批的活动，接口里的报名人数显示为 0（commit e5a4b84）。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 过滤和详情。</strong> 接口数据按湾区城市名单和日期窗口过滤；城市为空的活动也保留（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-D">PRD-D</a>）。 接口不给演讲人信息，所以每个候选都要再抓详情页，拿描述、演讲人和场地（Strategy 1）。 命中 agent、MCP、Claude Code 等关键字的活动，不管报名人数都要抓详情（Strategy 0d）。 原因是需审批的活动，接口里的报名人数显示为 0（commit e5a4b84）。 名字没命中的活动也抓，排在命中的之后，用描述再对一次话题；还是不符合就放弃，只在摘要里报个数（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-M">PRD-M</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 输出。</strong> 清单写到 <code>~/project/luma/events-{YYYY}-{MM}.md</code>（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-I">PRD-I</a>）。 每场一张卡片，用两列表格写：时间（含周几）、地点、内容、类型、演讲人和主办方背景、要做什么、报名人数（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-J">PRD-J</a>）。 卡片后是两张汇总表：推荐（必须带演讲人证据标签）和强力不推荐（必须写具体理由）（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-K">PRD-K</a>）。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 偏好学习。</strong> 偏好存在 <code>~/project/luma/preferences.json</code>，记喜欢和不喜欢的话题、演讲人、形式（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-I">PRD-I</a>）。 出清单后请用户回复 <code>+N</code> 或 <code>-N</code>，记进文件；下次给相似的活动加分或减分。是否真在生效，见 <a class="id-ref" href="#QUES-F">QUES-F</a>。</p>
-<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 自动报名。</strong> 只有用户回复 <code>+N register</code> 才报名，绝不自主报名（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-N">PRD-N</a>）。 报名前再确认三件事：活动仍在一个月内、免费、这一场确实得到了同意。 表单数据从 <code>~/.person_info.md</code> 读，不写死在 skill 里（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-O">PRD-O</a>）。 不认识的字段合理猜测或填 N/A，绝不留空；下拉框先按关键字匹配；条款勾选框一律勾上。 提交后必须看到&quot;You&#x27;re going&quot;或待审批之类的页面，再到 Luma 的 my-events 页面确认状态；看不到就重报（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-P">PRD-P</a>）。 示例脚本新开一个 Chromium 窗口，没有沿用用户已登录的 Chrome，见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
+<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 自动报名。</strong> 只有用户回复 <code>+N register</code> 才报名，绝不自主报名（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-N">PRD-N</a>）。 报名前再确认三件事：活动仍在一个月内、免费、这一场确实得到了同意。 表单数据从 <code>~/.person_info.md</code> 读，不写死在 skill 里（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-O">PRD-O</a>）。 不认识的字段合理猜测或填 N/A，绝不留空；下拉框先按关键字匹配；条款勾选框一律勾上。 报名前的检查有一条不过，就不报名，并告诉用户是哪一条。 提交后必须看到&quot;You&#x27;re going&quot;或待审批之类的页面，再到 Luma 的 my-events 页面确认状态；看不到就重报（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-P">PRD-P</a>）。 没看到成功页面时也先去 my-events 查，免得重复报名；重报一次还看不到，就停下告诉用户没有报上。 示例脚本新开一个 Chromium 窗口，没有沿用用户已登录的 Chrome，见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 主流程。</strong> Process 一节共 12 步：找候选、抓详情、查背景、过硬门槛、产品分析、其余过滤、分类。 然后写清单、应用偏好、请用户反馈、记录反馈（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-K">PRD-K</a>）。 第 1 步是调接口拉活动（Strategy 0、0a、0c），再按 0b 过滤，和 <a class="id-ref" href="#DSGN-G">DSGN-G</a> 一致（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-D">ARD-D</a>）。 2026-12-25 之前它还写着&quot;先抓 <code>luma.com/sf/ai</code> 分类页&quot;，是 commit 24d4264 换方法时漏改的（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../personal-skills/luma-event-scout/SKILL.md"><code>personal-skills/luma-event-scout/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -99,7 +99,7 @@ flowchart TD
   start([&quot;开始：完整搜索&quot;])
   nextEv([&quot;开始：下一个候选活动&lt;br/&gt;（来自 Process 第 8 到 12 步）&quot;])
   p1[[&quot;1. 调 calendar 接口拉活动（Strategy 0、0a、0c），&lt;br/&gt;再按 Bay Area 和日期过滤（0b）；&lt;br/&gt;不要只看已经知道的 calendar&quot;]]
-  kw{&quot;候选活动符合&lt;br/&gt;话题关键词吗？&quot;}
+  kw{&quot;候选活动的名字符合&lt;br/&gt;话题关键词吗？&quot;}
   p2[&quot;2. 抓活动详情页，&lt;br/&gt;确认日期&quot;]
   p3[&quot;3. 从详情页取出日期、时间、地点、&lt;br/&gt;描述和讲者&quot;]
   p4[[&quot;4. 对每位讲者和主办人：&lt;br/&gt;运行 maigret USERNAME，查所有站点&quot;]]
@@ -114,16 +114,21 @@ flowchart TD
   r4{&quot;公司不到 5 人，而且没有&lt;br/&gt;知名投资人或收入吗？&quot;}
   r5{&quot;唯一的资历是 AI founder，之前没有&lt;br/&gt;做过工程或研究的职位吗？&quot;}
   fail[&quot;FAIL&quot;]
-  gate{&quot;5. 硬门槛，至少过一条：名校；大厂或顶尖&lt;br/&gt;AI 实验室；或在知名独角兽、有真实业绩的&lt;br/&gt;大公司任高级职位（VP 以上）？&quot;}
+  gate{&quot;5. 硬门槛，每一位都至少过一条：名校；大厂或顶尖&lt;br/&gt;AI 实验室；或在知名独角兽、有真实业绩的&lt;br/&gt;大公司任高级职位（VP 以上）？&quot;}
   ev[&quot;PASS：把证据写在输出卡片上，例如&lt;br/&gt;Stanford CS PhD、Google Director、&lt;br/&gt;VP at a Series B company&quot;]
   rej([&quot;转到：Process 第 8 到 12 步&lt;br/&gt;（立刻 REJECT 这个活动）&quot;])
   toProd([&quot;转到：Process 第 6 步&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  look[&quot;也抓活动详情页（排在命中的之后），&lt;br/&gt;确认日期，再看描述&quot;]
+  kw2{&quot;描述符合 8 个偏好话题&lt;br/&gt;之一吗？&quot;}
+  off([&quot;结束：放弃这个活动，&lt;br/&gt;只在摘要里报个数&quot;])
   start --&gt; p1
   p1 --&gt; kw
   nextEv --&gt; kw
   kw --&gt;|&quot;是&quot;| p2
-  kw --&gt;|&quot;否（没有写）&quot;| open
+  kw --&gt;|&quot;否&quot;| look
+  look --&gt; kw2
+  kw2 --&gt;|&quot;是&quot;| p3
+  kw2 --&gt;|&quot;否&quot;| off
   p2 --&gt; p3
   p3 --&gt; p4
   p4 --&gt; li
@@ -166,11 +171,10 @@ flowchart TD
   pos[&quot;加分信号：自有的模型、数据或基础设施；&lt;br/&gt;有留存的真实用户；发表过研究或有专利；&lt;br/&gt;解决真正难的问题；被真实采用的开源项目&quot;]
   noRec([&quot;转到：Process 第 8 到 12 步&lt;br/&gt;（不推荐）&quot;])
   toFilters([&quot;转到：Process 第 7 步，第 1 部分&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; p6
   p6 --&gt; demo
   demo --&gt;|&quot;是&quot;| d1
-  demo --&gt;|&quot;否（没有写）&quot;| open
+  demo --&gt;|&quot;否，跳过产品分析&quot;| toFilters
   d1 --&gt;|&quot;是&quot;| down
   d1 --&gt;|&quot;否&quot;| d2
   d2 --&gt;|&quot;是&quot;| down
@@ -195,11 +199,11 @@ flowchart TD
 flowchart TD
   start([&quot;开始：第 7 步，产品分析之后&quot;])
   p7[&quot;7. 应用其余所有过滤条件&lt;br/&gt;（时间、费用、话题、文化）&quot;]
-  win{&quot;活动在今天起&lt;br/&gt;1 个月以内吗？&quot;}
+  win{&quot;活动在今天起 1 个月以内&lt;br/&gt;（或用户说的更短窗口内）吗？&quot;}
   ign([&quot;结束：忽略这个活动&quot;])
   loc{&quot;活动在哪里？&quot;}
   exc{&quot;讲者特别出色吗？&quot;}
-  notTaken([&quot;结束：不选这个 East Bay 活动&quot;])
+  notTaken([&quot;结束：不选这个活动&quot;])
   day{&quot;活动在什么时候？&quot;}
   top[&quot;最高优先级&quot;]
   ext{&quot;讲者非同一般吗？&quot;}
@@ -208,14 +212,17 @@ flowchart TD
   zh{&quot;只用中文吗？（标题或&lt;br/&gt;描述是中文）&quot;}
   rej([&quot;转到：Process 第 8 到 12 步&lt;br/&gt;（拒绝：只要免费的）&quot;])
   toType([&quot;转到：Process 第 7 步，第 2 部分&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  away([&quot;结束：不选湾区以外&lt;br/&gt;或只在线上的活动&quot;])
+  noCity[&quot;留下，卡片上写明&lt;br/&gt;地点未公布&quot;]
   start --&gt; p7
   p7 --&gt; win
   win --&gt;|&quot;是&quot;| loc
   win --&gt;|&quot;否&quot;| ign
   loc --&gt;|&quot;San Francisco，或 Peninsula 和&lt;br/&gt;South Bay（同等优先）&quot;| day
-  loc --&gt;|&quot;East Bay（Berkeley、Oakland）&quot;| exc
-  loc --&gt;|&quot;其他地方（没有写）&quot;| open
+  loc --&gt;|&quot;East Bay（Berkeley、Oakland）&lt;br/&gt;或湾区其他城市&quot;| exc
+  loc --&gt;|&quot;湾区以外，或只在线上&quot;| away
+  loc --&gt;|&quot;详情页也没写城市&quot;| noCity
+  noCity --&gt; day
   exc --&gt;|&quot;是&quot;| day
   exc --&gt;|&quot;否&quot;| notTaken
   day --&gt;|&quot;周末（周六或周日）&quot;| top
@@ -247,13 +254,12 @@ flowchart TD
   topics[&quot;必须是高阶或中高阶。&lt;br/&gt;按 8 个偏好话题排序；最高的是：&lt;br/&gt;AI agents、autonomous workflows、&lt;br/&gt;deterministic agent systems&quot;]
   rej([&quot;转到：Process 第 8 到 12 步&lt;br/&gt;（拒绝）&quot;])
   toClassify([&quot;转到：Process 第 8 到 12 步&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; type
   type --&gt;|&quot;讲座、演讲、炉边谈话、&lt;br/&gt;演示、论文讨论&quot;| b1
   type --&gt;|&quot;纯社交酒会、&lt;br/&gt;派对、happy hour&quot;| sub
   type --&gt;|&quot;入门工作坊（Intro to、&lt;br/&gt;Learn Python or AI from scratch）&quot;| rej
   type --&gt;|&quot;hackathon&quot;| hk
-  type --&gt;|&quot;其他（没有写）&quot;| open
+  type --&gt;|&quot;其他（例如 meetup）&quot;| sub
   sub --&gt;|&quot;是&quot;| b1
   sub --&gt;|&quot;否&quot;| rej
   hk --&gt; prize
@@ -332,7 +338,7 @@ flowchart TD
   a3[&quot;0a Step 3. 加上 EXTRA_CALENDARS 列表里&lt;br/&gt;其他已知的 calendar&quot;]
   a4[[&quot;0a Step 4. 抓所有 calendar；&lt;br/&gt;按 URL 给活动去重&quot;]]
   newId{&quot;抓到的 calendar 里提到了&lt;br/&gt;新的 calendar id 吗？&quot;}
-  inWin{&quot;0b. 活动在今天起&lt;br/&gt;WINDOW_DAYS = 10 天以内开始吗？&quot;}
+  inWin{&quot;0b. 活动在今天起&lt;br/&gt;WINDOW_DAYS 天以内开始吗？&lt;br/&gt;（默认 30，用户说了更短的就用用户的）&quot;}
   inBay{&quot;0b. 城市在 Bay Area 列表里，&lt;br/&gt;或者为空（城市未知）吗？&quot;}
   drop[&quot;不把这个活动放进 bay_events&quot;]
   keep[&quot;把这个活动加进 bay_events&quot;]
@@ -371,28 +377,10 @@ flowchart TD
   start([&quot;开始：决定要不要给一个活动&lt;br/&gt;抓详情页&quot;])
   match{&quot;关键词强匹配吗？（agent、MCP、loop、&lt;br/&gt;memory、self-improv、multi-agent、&lt;br/&gt;Claude Code、Codex、tool-use）&quot;}
   must([&quot;结束：MUST 抓详情页，不管 guest_count&lt;br/&gt;是多少；0 going 不代表&lt;br/&gt;这个活动不好&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  later([&quot;结束：也抓详情页（Strategy 1），&lt;br/&gt;排在强匹配的活动之后&quot;])
   start --&gt; match
   match --&gt;|&quot;是&quot;| must
-  match --&gt;|&quot;否（没有写）&quot;| open</pre>
-<h4 id="how-to-scrape-lumastrategy-1下拉-calendar-页面">How to Scrape Luma：Strategy 1，下拉 calendar 页面</h4>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：要抓全，超出 NEXT_DATA 里&lt;br/&gt;约 20 个活动的上限&quot;])
-  open1[[&quot;运行 playwright_scroll.py：打开 calendar&lt;br/&gt;页面，等到网络空闲&quot;]]
-  scroll[&quot;滚到页面底部，等 1.5 秒，&lt;br/&gt;数链接个数&quot;]
-  same{&quot;滚了 5 次以上之后，&lt;br/&gt;链接个数和上一次一样吗？&quot;}
-  cap{&quot;已经滚了 40 次吗？&quot;}
-  ext[&quot;取出所有不重复的活动 URL&lt;br/&gt;和它们的可见文字&quot;]
-  done([&quot;结束：把活动存到&lt;br/&gt;输出的 JSON 文件&quot;])
-  start --&gt; open1
-  open1 --&gt; scroll
-  scroll --&gt; same
-  same --&gt;|&quot;是&quot;| ext
-  same --&gt;|&quot;否&quot;| cap
-  cap --&gt;|&quot;是&quot;| ext
-  cap --&gt;|&quot;否&quot;| scroll
-  ext --&gt; done</pre>
+  match --&gt;|&quot;否&quot;| later</pre>
 <h4 id="auto-registration代为报名">Auto-Registration：代为报名</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -405,7 +393,7 @@ flowchart TD
   run[[&quot;编写并运行 Playwright Python 脚本&lt;br/&gt;~/project/luma/register_event.py：&lt;br/&gt;打开活动页，点 Register 或&lt;br/&gt;Request to Join，填弹出的表单&quot;]]
   kind{&quot;是哪一种表单字段？&quot;}
   f1[&quot;1. 用 ~/.person_info.md 的内容填；&lt;br/&gt;简历链接填 LinkedIn URL&quot;]
-  tw{&quot;用户有 Twitter 或 X 吗？&quot;}
+  tw{&quot;~/.person_info.md 里有&lt;br/&gt;Twitter 或 X 账号吗？&quot;}
   twNA[&quot;Twitter 或 X 填 N/A&quot;]
   sure{&quot;2. 能从上下文&lt;br/&gt;合理地猜出该填什么吗？&quot;}
   guess[&quot;填上猜的值&quot;]
@@ -420,12 +408,15 @@ flowchart TD
   vis{&quot;在 luma.com/events（我的活动页）上：&lt;br/&gt;这个活动出现了，状态是 Approved&lt;br/&gt;或 Pending 吗？&quot;}
   redo[&quot;重新报名&quot;]
   done([&quot;结束：已报名并核实&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  why([&quot;停止：不报名，告诉用户&lt;br/&gt;是哪一条检查没过&quot;])
+  twFill[&quot;填文件里的&lt;br/&gt;Twitter 或 X 账号&quot;]
+  again{&quot;已经重报过一次了吗？&quot;}
+  giveUp([&quot;停止：告诉用户没有报上，&lt;br/&gt;以及页面上显示了什么&quot;])
   start --&gt; pc1
   pc1 --&gt;|&quot;是&quot;| pc2
-  pc1 --&gt;|&quot;否（没有写）&quot;| open
+  pc1 --&gt;|&quot;否&quot;| why
   pc2 --&gt;|&quot;是&quot;| pc3
-  pc2 --&gt;|&quot;否（没有写）&quot;| open
+  pc2 --&gt;|&quot;否&quot;| why
   pc3 --&gt;|&quot;是&quot;| info
   pc3 --&gt;|&quot;否&quot;| stop
   info --&gt; run
@@ -436,7 +427,8 @@ flowchart TD
   kind --&gt;|&quot;勾选框&quot;| chk
   f1 --&gt; tw
   tw --&gt;|&quot;否&quot;| twNA
-  tw --&gt;|&quot;是（没有写）&quot;| open
+  tw --&gt;|&quot;是&quot;| twFill
+  twFill --&gt; submit
   twNA --&gt; submit
   sure --&gt;|&quot;是&quot;| guess
   sure --&gt;|&quot;拿不准&quot;| na
@@ -451,9 +443,11 @@ flowchart TD
   chk --&gt; submit
   submit --&gt; v1
   v1 --&gt;|&quot;是&quot;| vis
-  v1 --&gt;|&quot;否（没有写）&quot;| open
+  v1 --&gt;|&quot;否，先查有没有报上&quot;| vis
   vis --&gt;|&quot;是&quot;| done
-  vis --&gt;|&quot;否，看不到&quot;| redo
+  vis --&gt;|&quot;否，看不到&quot;| again
+  again --&gt;|&quot;否&quot;| redo
+  again --&gt;|&quot;是&quot;| giveUp
   redo --&gt; run</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集；目录下只有 SKILL.md 一个文件。 SKILL.md 末尾列了 4 个手工测试场景，例如用户说&quot;+1, +3, -5&quot;时要记录反馈。 实际的验收是用户拿已知的好活动链接，问 skill 有没有搜到（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-M">PRD-M</a>）。这组链接没有存成固定的测试集。</p>
@@ -498,7 +492,7 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>搜索窗口是一个月，还是 10 天（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-D">PRD-D</a>）？</td>
-<td>偏好一节写一个月，过滤代码写 10 天</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：默认一个月，这是用户的原话（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-D">PRD-D</a>）。过滤代码改成 <code>WINDOW_DAYS = 30</code>；用户当次说了更短的窗口，就用用户说的（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -512,28 +506,28 @@ flowchart TD
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>Strategy 1 里残留的 Playwright 下拉代码要不要删？</td>
-<td>24d4264 说已删，代码还在；代码块已补上结束标记（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-N">ARD-N</a>），删不删仍未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：删掉。<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-D">ARD-D</a> 已经决定删掉失败的方法，这段代码当时就返回 0 场；教训留在方法演进表里，代码可从 git 历史取回。对应的流程图一起删</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td><a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-F">PRD-F</a> 说的是用中文办的活动吗？</td>
-<td>SKILL.md 按中文标题或描述过滤</td>
+<td>SKILL.md 按中文标题或描述过滤。留着：用户的原意只有用户知道，在那之前继续按标题或描述是中文来过滤</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>报名要不要用用户已登录的 Chrome（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-N">PRD-N</a>）？</td>
-<td>示例脚本新开 Chromium；当晚用户选了&quot;方案a&quot;，即自己在有显示器的机器上跑</td>
+<td>示例脚本新开 Chromium；当晚用户选了&quot;方案a&quot;，即自己在有显示器的机器上跑。留着：要用户已登录的浏览器才能改和试，这里不能测</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>偏好学习真的在用吗（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-I">PRD-I</a>）？</td>
-<td>preferences.json 反馈列表为空，最后更新 2026-07-10；文件里还留着资料字段</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：到 2026-12-25 还没有用过：preferences.json 的反馈列表仍是空的，最后更新仍是 2026-07-10。功能保留，流程不变；文件里的资料字段是用户的数据，没有动</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -547,14 +541,14 @@ flowchart TD
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>话题规则要不要补回小节标题（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-G">PRD-G</a>）？</td>
-<td>0a50040 删掉了 &quot;Topic Requirements&quot; 标题，正文留了下来</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：补回，标题是 Topic Requirements，正文不动</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>硬门槛是每一位讲者和主办方都要过，还是有一位过就行？<code>SKILL.md</code> 第 59 行 &quot;For each speaker and host, run this checklist. Events that fail the hard gate are REJECTED.&quot;，第 61 行 &quot;Hard gate (one must pass)&quot;，第 66 行 &quot;the speaker carries the event&quot;</td>
-<td>未定（agent-job-tracker#94）。<a class="id-ref" href="#DSGN-D">DSGN-D</a> 和流程图按&quot;每一位都要过&quot;写。每位都过：多人活动里有一位没背景，整场就拒掉。一位过就行：其余的人只查，不因此拒掉</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：每一位都要过。用户的原话是每个 speaker 和 host 都查，而且必须是牛校或大厂（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-E">PRD-E</a>）。&quot;the speaker carries the event&quot; 只是说产品小众没关系，不免除其他人的门槛（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -589,6 +583,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent-job-tracker#94：<code>SKILL.md</code> 的 Anti-Patterns 两处改成和正文一致：付费活动不推荐（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-H">PRD-H</a>），&quot;Excluded&quot; 改叫 &quot;Strongly NOT Recommended&quot;（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-I">ARD-I</a>，commit 0a50040）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 里 9 处「没有写」的分支都定了走法，<a class="id-ref" href="#QUES-A">QUES-A</a>、C、F、H、I 已定，<a class="id-ref" href="#QUES-D">QUES-D</a>、E 写明为什么留着；删掉 Strategy 1 里失效的 Playwright 下拉代码和它的图；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-L">DSGN-L</a> 和 <code>SKILL.md</code> 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的</td>
 </tr>
 </tbody></table></div>
       </div>

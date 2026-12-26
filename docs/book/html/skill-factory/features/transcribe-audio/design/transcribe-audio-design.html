@@ -46,11 +46,11 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 不写代码，只给出命令和判断规则，由 agent 在终端里执行。 写法改编自 openclaw 项目的 <code>openai-whisper</code> skill（SKILL.md 的 Sources 一节；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 Whisper 首次运行会把模型下载到本机缓存，之后离线可用（openclaw 那份 skill 的说明）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 用 <code>nvidia-smi</code> 查有没有 NVIDIA 显卡（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 没有时提醒用户：CPU 上会慢 5 到 10 倍，应改用 <code>tiny</code> 或 <code>base</code> 这类小模型。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、webm、mkv）先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理。 没有 ffmpeg 时，请用户自己先把音频抽出来。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 默认英文用 medium，中文或中英混合用 large，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 输出格式有四种：txt 纯文本、srt 带时间戳的字幕、tsv 带时间戳的表格、all 一次输出全部。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 用 <code>nvidia-smi</code> 查有没有 NVIDIA 显卡（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 没有时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 临时文件用原文件的全名加 <code>.mp3</code>，放在每次新建的临时文件夹里，批量时不会互相覆盖（<a class="id-ref" href="#QUES-D">QUES-D</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理。 没有 ffmpeg 时，请用户自己先把音频抽出来。 文件不存在、读不了或没有音轨时，说出文件名和原因，不转这个文件；批量时其余文件照常转。 两个文件会写出同名文字稿时，给它们各用一个输出文件夹。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 按用途的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 输出格式有四种：txt 纯文本、srt 带时间戳的字幕、tsv 带时间戳的表格、all 一次输出全部。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 清理文字稿。</strong> Whisper 在静音段有时会重复同一句话，要删掉（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 整段连成一块时，按停顿或句末分段；可以借 tsv 里的时间间隔判断停顿。 还要删掉模型凭空编出的字幕套话，例如&quot;Thanks for watching&quot;。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 展示结果。</strong> 告诉用户字数、预计阅读时间、识别出的语言，并预览前 10 行（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 <code>--language</code> 重跑（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 展示结果。</strong> 告诉用户字数、预计阅读时间、识别出的语言，并预览前 10 行（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 <code>--language</code> 重跑（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 输出是空的或读不通时，直说没有转出可用的文字，不当成成品，再提供同样的重跑选项。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 质量门。</strong> 四项检查：有显卡或已提醒用户；音频文件存在且可读；输出非空且通顺；语言符合预期（抽查前几行）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 与 create-video-workflow 的衔接。</strong> 在 hvg 里，create-video-workflow 的 Phase 1 把音频，以及抽出音轨的视频，交给本 skill（hvg commit ca6bb23；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-D">PRD-D</a>）。 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（<a href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html#ard-p">create-video-workflow 的 ARD-P</a>）。</p>
 <h3 id="flow">Flow</h3>
@@ -65,15 +65,15 @@ flowchart TD
   warn[&quot;提醒：没有检测到 GPU，会很慢&lt;br/&gt;（Whisper 在 CPU 上慢 5 到 10 倍）；&lt;br/&gt;改用 --model tiny 或 base&quot;]
   s1[&quot;Step 1：处理输入&quot;]
   batch{&quot;3. 是批量（多个文件）吗？&quot;}
-  loop[&quot;用一个简单的 bash 脚本&lt;br/&gt;逐个处理这些文件&quot;]
+  loop[&quot;用一个简单的 bash 脚本&lt;br/&gt;逐个处理这些文件；两个输出会同名时，&lt;br/&gt;各用一个输出文件夹&quot;]
   kind{&quot;输入是什么？&quot;}
   ff{&quot;有 ffmpeg 可用吗？&quot;}
   manual([&quot;结束：告诉用户&lt;br/&gt;自己手动提取音频&quot;])
-  extract[[&quot;1. 先用 ffmpeg 把音频提取成&lt;br/&gt;临时文件夹里的一个 mp3；&lt;br/&gt;然后转写提取出来的音频&quot;]]
+  extract[[&quot;1. 先用 ffmpeg 把音频提取成&lt;br/&gt;新建的临时文件夹里的 mp3，&lt;br/&gt;名字是原文件全名加 .mp3；&lt;br/&gt;然后转写提取出来的音频&quot;]]
   direct[&quot;2. 把文件直接交给 Whisper&quot;]
   exists{&quot;音频文件存在，&lt;br/&gt;而且可以读取吗？&quot;}
   toS2([&quot;转到：Step 2&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  bad([&quot;停止：不转这个文件；说出文件名和原因，&lt;br/&gt;请用户给对的文件。批量时&lt;br/&gt;其余文件照常转&quot;])
   start --&gt; s0
   s0 --&gt; gpu
   gpu --&gt;|&quot;是&quot;| s1
@@ -83,15 +83,15 @@ flowchart TD
   batch --&gt;|&quot;是&quot;| loop
   batch --&gt;|&quot;否&quot;| kind
   loop --&gt; kind
-  kind --&gt;|&quot;视频文件&lt;br/&gt;（mp4、webm、mkv）&quot;| ff
+  kind --&gt;|&quot;视频文件（mp4、mkv）&lt;br/&gt;或 webm&quot;| ff
   kind --&gt;|&quot;m4a、mp3 或 wav&quot;| direct
-  kind --&gt;|&quot;其他（没有写）&quot;| open
+  kind --&gt;|&quot;其他格式&quot;| ff
   ff --&gt;|&quot;是&quot;| extract
   ff --&gt;|&quot;否&quot;| manual
   extract --&gt; exists
   direct --&gt; exists
   exists --&gt;|&quot;是&quot;| toS2
-  exists --&gt;|&quot;否（没有写）&quot;| open</pre>
+  exists --&gt;|&quot;否，或者没有音轨&quot;| bad</pre>
 <h4 id="step-2转写">Step 2：转写</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -99,7 +99,7 @@ flowchart TD
   over{&quot;用户指定了别的模型吗？&quot;}
   userModel[&quot;用用户说的那个模型&quot;]
   gpu{&quot;有 GPU 可用吗？&quot;}
-  small[&quot;用小一些的模型：tiny 或 base&quot;]
+  small[&quot;默认：base；只想快速&lt;br/&gt;看一眼时用 tiny&quot;]
   audio{&quot;音频是什么语言？&quot;}
   medium[&quot;默认：medium&quot;]
   large[&quot;默认：large&quot;]
@@ -113,15 +113,13 @@ flowchart TD
   allF[&quot;--output_format all&quot;]
   run[[&quot;运行本地的 Whisper 命令：whisper AUDIO-FILE&lt;br/&gt;--model MODEL --output_format FORMAT&lt;br/&gt;--output_dir OUTPUT-DIR&quot;]]
   toS3([&quot;转到：Step 3 和 Step 4&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; over
   over --&gt;|&quot;是&quot;| userModel
   over --&gt;|&quot;否&quot;| gpu
   gpu --&gt;|&quot;否&quot;| small
   gpu --&gt;|&quot;是&quot;| audio
-  audio --&gt;|&quot;英文&quot;| medium
+  audio --&gt;|&quot;英文、其他语言，&lt;br/&gt;或还不知道&quot;| medium
   audio --&gt;|&quot;中文，或&lt;br/&gt;多种语言混合&quot;| large
-  audio --&gt;|&quot;其他（没有写）&quot;| open
   userModel --&gt; lang
   small --&gt; lang
   medium --&gt; lang
@@ -142,7 +140,7 @@ flowchart TD
 <h4 id="step-2选模型的表">Step 2：选模型的表</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：按表选一个模型&quot;])
+  start([&quot;开始：用户说了速度或准确度的要求，&lt;br/&gt;按表选一个模型&quot;])
   when{&quot;什么情况？&quot;}
   tiny([&quot;结束：tiny（约 1 GB 显存，最快，&lt;br/&gt;准确度低）&quot;])
   base([&quot;结束：base（约 1 GB 显存，快，&lt;br/&gt;准确度一般）&quot;])
@@ -151,7 +149,6 @@ flowchart TD
   large([&quot;结束：large（约 10 GB 显存，最慢，&lt;br/&gt;准确度最好）&quot;])
   inst{&quot;装了 turbo 吗？&quot;}
   turbo([&quot;结束：turbo（约 6 GB 显存，快，&lt;br/&gt;准确度接近 large）&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; when
   when --&gt;|&quot;快速预览，&lt;br/&gt;看音频能不能用&quot;| tiny
   when --&gt;|&quot;音频清楚，&lt;br/&gt;内容简单&quot;| base
@@ -160,7 +157,7 @@ flowchart TD
   when --&gt;|&quot;口音重、多种语言&lt;br/&gt;混合、音频嘈杂&quot;| large
   when --&gt;|&quot;速度和准确度&lt;br/&gt;最平衡&quot;| inst
   inst --&gt;|&quot;是&quot;| turbo
-  inst --&gt;|&quot;否（没有写）&quot;| open</pre>
+  inst --&gt;|&quot;否&quot;| medium</pre>
 <h4 id="step-3-和-step-4清理交给用户">Step 3 和 Step 4：清理，交给用户</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -179,8 +176,8 @@ flowchart TD
   offer[/&quot;提出可以换一个模型&lt;br/&gt;或语言参数再跑一次&quot;/]
   again{&quot;用户要再跑一次吗？&quot;}
   toS2([&quot;转到：Step 2&quot;])
+  empty[&quot;直说没有转出可用的文字，&lt;br/&gt;不当成成品交付&quot;]
   done([&quot;结束&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; s3
   s3 --&gt; c1
   c1 --&gt; block
@@ -192,7 +189,8 @@ flowchart TD
   remove --&gt; s4
   s4 --&gt; filled
   filled --&gt;|&quot;是&quot;| present
-  filled --&gt;|&quot;否（没有写）&quot;| open
+  filled --&gt;|&quot;否&quot;| empty
+  empty --&gt; offer
   present --&gt; wrong
   wrong --&gt;|&quot;是&quot;| rerun
   wrong --&gt;|&quot;否&quot;| offer
@@ -209,7 +207,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>调用 OpenAI 的云端转写接口：被否决，用户要求本地显卡（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-D">ARD-D</a>）。 只在 Phase 1 里写死转写命令，不单独做 skill：被否决（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-E">ARD-E</a>）。 扩展已有的 youtube-summarize：没有被讨论过；它的第二层退路也用 Whisper 转写，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>没有显卡时会很慢，而且 SKILL.md 只给提醒，不会自动换小模型。 不能区分说话人，多人对话的稿子需要人工标注。 本 skill 与 youtube-summarize 各写了一套 Whisper 用法，一个用命令行，一个用 Python 的 <code>base</code> 模型。</p>
+<p>没有显卡时会很慢，默认换成准确度较低的 <code>base</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 不能区分说话人，多人对话的稿子需要人工标注。 本 skill 与 youtube-summarize 各写了一套 Whisper 用法，一个用命令行，一个用 Python 的 <code>base</code> 模型。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -221,7 +219,7 @@ flowchart TD
 </tr>
 <tr>
 <td>批量处理时都写到同一个临时 mp3，后一个覆盖前一个</td>
-<td>SKILL.md 没有处理，见 <a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>临时文件按原文件全名命名（<a class="id-ref" href="#QUES-D">QUES-D</a>）</td>
 </tr>
 <tr>
 <td>large 模型显存不够而失败</td>
@@ -239,14 +237,14 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>用户说的&quot;full transcript&quot;指什么（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）？</td>
-<td>SKILL.md 只有 <code>--output_format all</code> 可能对应</td>
+<td>SKILL.md 只有 <code>--output_format all</code> 可能对应。留着：这句话的意思只有用户知道；现在默认出 txt，用户要时用 <code>--output_format all</code>。</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>要不要把转写合到用户&quot;已有的那个 skill&quot;里，而不是另起一个（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）？</td>
-<td>现在是独立 skill，与 youtube-summarize 的 Whisper 退路重复</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：保持独立 skill，和现状、<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-E">ARD-E</a> 一致；两边的 Whisper 用法重复，先接受。skill 没有因此改动</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -260,28 +258,28 @@ flowchart TD
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>批量处理时，临时音频文件要不要按输入文件命名？</td>
-<td>SKILL.md 写死一个临时路径</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：要。临时文件用原文件全名加 <code>.mp3</code>，放在 <code>mktemp -d</code> 新建的文件夹里；<code>SKILL.md</code> 第 1 步和 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>webm 算音频还是视频？</td>
-<td>描述里列为音频，<a class="id-ref" href="#DSGN-B">DSGN-B</a> 里列为视频</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：webm 两种都可能，所以一律先用 ffmpeg 抽音轨；只有声音的 webm 也能这样处理（2026-12-25 实测）。<code>SKILL.md</code> 第 1 步和 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>没有显卡时默认用哪个模型？<code>SKILL.md</code> 第 38 行 &quot;use a smaller model (<code>tiny</code> or <code>base</code>)&quot;，第 55 行 &quot;use --model tiny or base&quot;；第 96 行 &quot;Default: <code>medium</code> for English, <code>large</code> for Chinese or mixed-language audio&quot;，没有提显卡</td>
-<td>未定（agent-job-tracker#94）。默认值是 agent 写的，理由 UNKNOWN（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。流程图按&quot;没有显卡就用 tiny 或 base&quot;画。用小模型：快，中文准确度低。仍用 medium 或 large：准，CPU 上慢 5 到 10 倍（第 52 行）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：没有显卡时默认 <code>base</code>，只想快速看一眼时用 <code>tiny</code>，用户可以改；按语言的默认值只在有显卡时用</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>选模型按哪一处：第 87 到 94 行的表（按用途，&quot;Podcasts, meetings&quot; 用 <code>small</code>），还是第 96 行的默认值（按语言，英文用 <code>medium</code>）？</td>
-<td>未定（agent-job-tracker#94；<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a> 的理由 UNKNOWN）。同一段英文播客，两处给出 <code>small</code> 和 <code>medium</code> 两个答案。按语言：表只作参考。按用途：第 96 行只在表里没有对应情况时才用</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：默认值按语言选，表只作参考；用户说了速度或准确度的要求时才按表选</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -316,6 +314,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent-job-tracker#94：新增 <a class="id-ref" href="#QUES-F">QUES-F</a>（没有显卡时的默认模型）和 <a class="id-ref" href="#QUES-G">QUES-G</a>（选模型的两处写法）；skill 没有改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent 定，用户没有逐条确认：补上图里 5 处没有写的分支，<a class="id-ref" href="#QUES-B">QUES-B</a>、D、E、F、G 已定，<a class="id-ref" href="#QUES-A">QUES-A</a> 留着；<a class="id-ref" href="#DSGN-A">DSGN-A</a>、B、C、E 和 <code>SKILL.md</code> 同步改</td>
 </tr>
 </tbody></table></div>
       </div>

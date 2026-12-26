@@ -108,7 +108,7 @@ PR 合并以后，spec-publish 把规格的 HTML 站点更新到本机网站 `ht
 
 ## IMPL-F — 补齐 PRD 和 skill 之间的差距
 
-**状态：** 进行中：wayfinder 的规格和 `SKILL.md` 里 Pipeline 一行还没改（QUES-A）
+**状态：** 已完成 2026-12-25（PR #42）
 **依赖：** 无
 **挡住：** IMPL-G
 
@@ -151,3 +151,4 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四�
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 记下已上线的 skill 和没做的任务 |
 | 2026-12-25 | 按提交 `660a6b1` 核对后改写：已完成的任务写上日期、提交和当天运行 Verify 的结果；加 spec-publish 一项；implement 一项补上工单状态、进度标记和换包这几次改动；IMPL-F 加上 QUES-H 和 QUES-I |
 | 2026-12-25 | IMPL-F 只剩 wayfinder 一行没改；IMPL-G 去掉已改好的 TST-B；IMPL-H 已完成。依据的回答是 agent 定的 |
+| 2026-12-25 | IMPL-F 已完成：wayfinder 的 Pipeline 一行以 implement 结尾 |

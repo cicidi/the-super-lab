@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Delivery Pipeline Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/downstream-delivery-decision-history.html"><span class="tree-ord">2</span>Downstream Delivery Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="downstream-delivery-design.html"><span class="tree-ord">3</span>Delivery Pipeline Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-design-skill-chain.html" aria-current="page">Downstream Delivery Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="tree-ord">4</span>Downstream Delivery Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/downstream-delivery-test-plan.html"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Downstream Delivery Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/downstream-delivery-decision-history.html"><span class="tree-ord">2</span>Downstream Delivery Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="downstream-delivery-design.html"><span class="tree-ord">3</span>Downstream Delivery Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-design-skill-chain.html" aria-current="page">Downstream Delivery Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="tree-ord">4</span>Downstream Delivery Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/downstream-delivery-test-plan.html"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -73,7 +73,7 @@
 </tbody></table></div>
 <h3 id="链上的-skill-和交接">链上的 skill 和交接</h3>
 <h4 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 链上有哪些 skill</h4>
-<p>这条链现在用七个 skill。 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的 Overview 只点了 spec-ingest、spec-ticket、implement 三个的名字（<a class="id-ref" href="downstream-delivery-design.html#QUES-C">QUES-C</a>）。</p>
+<p>这条链现在用七个 skill。 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的 Overview 点了这七个的名字（<a class="id-ref" href="downstream-delivery-design.html#QUES-C">QUES-C</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
 <th>源目录</th>
@@ -365,16 +365,16 @@
 </tr>
 </tbody></table></div>
 <p>其余的事都由 agent 自己做：拆条目和分类，定写进哪个文件，建工单和连依赖，挑下一张工单，认领，标完成，写交接。</p>
-<h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 最后一步有两种写法</h4>
-<p>写代码这最后一步，两处文件写的不一样。</p>
+<h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 最后一步走 implement</h4>
+<p>写代码这最后一步从 implement 进（<a class="id-ref" href="downstream-delivery-design.html#QUES-A">QUES-A</a>）。2026-12-25 核对时，两处文件写的不一样。</p>
 <ul>
 <li>wayfinder 的 SKILL.md 的 Pipeline 一行写的是：wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd。wayfinder design 的 DSGN-L 和 skill catalog 的 DSGN-AI 也这样写。</li>
 <li><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 说工单由 implement 来做，写代码这一步转给 auto-tdd。<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 的表里也写 implement「照工单构建，并让工单的状态跟上」。</li>
 </ul>
-<p>两种写法在「谁写代码」上不矛盾：都是 auto-tdd 写（implement design 的 <a class="id-ref" href="#DSGN-H">DSGN-H</a>；<a href="../../skill-factory/features/implement/decision-history/implement-decision-history.html#ard-f">implement 的 ARD-F</a>）。 差别在工单和进度标记。认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 里没有工单、认领、tracker 这些内容，它只写自己跑过的测试用例的结果。 所以照第一种写法、从 spec-ticket 直接进 auto-tdd 时，工单没有人认领，做完也没有人关，impl-plan 的任务状态也没有人改。这是推断，依据是上面两个文件各写了什么；有没有实际发生过是 UNKNOWN。 哪一种写法算数，记成 <a class="id-ref" href="downstream-delivery-design.html#QUES-A">QUES-A</a>。</p>
+<p>两种写法在「谁写代码」上不矛盾：都是 auto-tdd 写（implement design 的 <a class="id-ref" href="#DSGN-H">DSGN-H</a>；<a href="../../skill-factory/features/implement/decision-history/implement-decision-history.html#ard-f">implement 的 ARD-F</a>）。 差别在工单和进度标记。认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 里没有工单、认领、tracker 这些内容，它只写自己跑过的测试用例的结果。 所以照第一种写法、从 spec-ticket 直接进 auto-tdd 时，工单没有人认领，做完也没有人关，impl-plan 的任务状态也没有人改。这是推断，依据是上面两个文件各写了什么；有没有实际发生过是 UNKNOWN。 所以以第二种写法为准。第一种写法由 wayfinder 自己的规格和 <code>SKILL.md</code> 改过来。</p>
 <h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — 合并以后：spec-publish</h4>
 <p>规格的 HTML 页面由 <code>python3 tools/build_sdd_site.py</code> 生成，生成的页面和 markdown 一起提交（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 PR 合并以后，站点要更新到本机网站 <code>http://localhost:8099/specs/</code> 上，这一步用 spec-publish（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>）。 这个网站显示的是每个仓库的主检出，所以 spec-publish 先在主检出里运行 <code>git pull --ff-only</code>，必要时问用户要不要重建页面，再运行 walter-worker 的链接脚本，最后检查页面打得开（<a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 一节）。 它不搬动、不复制、也不修改项目的规格文件。</p>
-<p>链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 <code>SKILL.md</code> 都没有提它；<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 只在 skill 清单里列了它。 所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），合并以后由谁来发布，没有文件写明（<a class="id-ref" href="downstream-delivery-design.html#QUES-G">QUES-G</a>）。</p>
+<p>链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 <code>SKILL.md</code> 都没有提它；<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 只在 skill 清单里列了它。 所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），由做完合并的那个会话运行 spec-publish，用户也可以自己叫（<a class="id-ref" href="downstream-delivery-design.html#QUES-G">QUES-G</a>）。</p>
 <h3 id="需求对照">需求对照</h3>
 <p>下表把 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的每一条需求和 skill 现在做的事对上。skill 没有做到的需求，需求先留着，差距记成未决问题。 <a href="../test-plan/downstream-delivery-test-plan.html">test plan</a> 的用例没有写它覆盖哪条需求（<a href="../impl-plan/downstream-delivery-impl-plan.html">impl-plan</a> 的 <a class="id-ref" href="../impl-plan/downstream-delivery-impl-plan.html#IMPL-G">IMPL-G</a>）；「测试用例」一列是按用例的文字得出的推断。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -403,9 +403,9 @@
 <td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-C">TST-C</a></td>
 </tr>
 <tr>
-<td>PRD-F3：implement 用 verification skill 执行任务</td>
-<td>没有照字面做到。implement 的 <code>SKILL.md</code> 没有提任何叫 verification 的 skill；它做的验证是最后跑一次全部测试，再做代码审查（<a class="id-ref" href="downstream-delivery-design.html#QUES-B">QUES-B</a>）</td>
-<td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-B">TST-B</a>，按现在的文件它会不通过</td>
+<td>PRD-F3：implement 执行任务，最后跑一次全部测试，再做代码审查</td>
+<td>做到（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 7、8 步；<a class="id-ref" href="downstream-delivery-design.html#QUES-B">QUES-B</a>）</td>
+<td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-B">TST-B</a></td>
 </tr>
 <tr>
 <td>PRD-N1：用 spec-write 和 spec-organize，不用随意的路径</td>
@@ -434,10 +434,14 @@
 <td>2026-12-25</td>
 <td>DSGN 表里 spec-ticket 一行：阻塞检查也读子 feature 的入口 design（spec-ticket 的 ARD-U）</td>
 </tr>
+<tr>
+<td>2026-12-25</td>
+<td>跟上入口 design 里 <a class="id-ref" href="downstream-delivery-design.html#QUES-A">QUES-A</a>、<a class="id-ref" href="downstream-delivery-design.html#QUES-B">QUES-B</a>、<a class="id-ref" href="downstream-delivery-design.html#QUES-C">QUES-C</a>、<a class="id-ref" href="downstream-delivery-design.html#QUES-G">QUES-G</a> 的回答；都是 agent 的选择，不是用户定的</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Previous and next"><a class="prev" href="downstream-delivery-design.html"><span class="label">Previous</span>Delivery Pipeline Skills — Design</a><a class="next" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="label">Next</span>Downstream Delivery Skills — 实现计划</a></nav>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="downstream-delivery-design.html"><span class="label">Previous</span>Downstream Delivery Skills — Design</a><a class="next" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="label">Next</span>Downstream Delivery Skills — 实现计划</a></nav>
   </main>
 </div>
 <footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>

@@ -106,7 +106,7 @@
 </tr>
 <tr>
 <td>跑什么</td>
-<td>按固定顺序跑 23 条命令，再用 pytest 跑三个测试文件。</td>
+<td>按固定顺序跑 24 条命令，再用 pytest 跑 <code>skills/spec-organize/tests</code> 和 <code>tests</code> 下的全部测试。</td>
 </tr>
 <tr>
 <td>打印什么</td>
@@ -125,7 +125,7 @@
 <td>workflow <code>SDD mechanical</code>（<a class="id-ref" href="#DSGN-V">DSGN-V</a>）；pre-push 钩子重新跑它时，还挡住 push（<a class="id-ref" href="#DSGN-T">DSGN-T</a>）。</td>
 </tr>
 </tbody></table></div>
-<p>23 条命令，按讲它们的分篇分组：</p>
+<p>24 条命令，按讲它们的分篇分组：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>组</th>
 <th>命令</th>
@@ -133,7 +133,7 @@
 </tr></thead><tbody>
 <tr>
 <td>规格检查</td>
-<td>对 <code>docs/features/spec-driven-development</code> 运行 <code>run_spec_checks.py</code>、<code>tst_g_real_tree.py</code>、<code>run_neg_fixtures.py</code>、<code>run_pos_fixtures.py</code>、三个目录核对工具、<code>run_case_checks.py</code></td>
+<td>对每个顶层 feature 目录各运行一次 <code>run_spec_checks.py</code>、<code>tst_g_real_tree.py</code>、<code>run_neg_fixtures.py</code>、<code>run_pos_fixtures.py</code>、三个目录核对工具、<code>run_case_checks.py</code></td>
 <td>规格检查分篇的 <a class="id-ref" href="quality-automation-design-checks.html#DSGN-C">DSGN-C</a> 到 <a class="id-ref" href="quality-automation-design-checks.html#DSGN-H">DSGN-H</a></td>
 </tr>
 <tr>
@@ -143,7 +143,7 @@
 </tr>
 <tr>
 <td>评测准备</td>
-<td><code>run_gold_ref.py</code>（带一个清单名字）、<code>test_gold_annotations.py</code>、<code>eval_preflight.py</code>、<code>check_gold_run_scaffold.py</code>、<code>check_eval_config.py</code>、<code>check_eval_reports.py</code></td>
+<td><code>run_gold_ref.py</code>（带一个清单名字）、<code>test_gold_annotations.py</code>、<code>eval_preflight.py</code>、<code>check_gold_run_scaffold.py</code>、<code>check_eval_config.py</code>、<code>check_eval_reports.py</code>、<code>score_eval.py</code>（只读已提交的结论）</td>
 <td>评测分篇的 <a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-L">DSGN-L</a> 和 <a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-P">DSGN-P</a></td>
 </tr>
 <tr>
@@ -197,7 +197,7 @@
 </tr>
 </tbody></table></div>
 <p>提交说明里以 <code>#</code> 开头的行不看，因为 git 把自己的注释放在那里。 合并、cherry-pick 或 rebase 进行到一半时，工具不检查，直接以 0 退出，因为这时重放的提交已经查过。 「只改了任务状态和测试结果」由工具自己判断：把标记拿掉以后新旧两版一样，并且新标记的写法合乎标准，用的是 <code>marks</code> 这个检查模块里的函数（commit <code>05d6c3a</code>）。</p>
-<p>钩子保证的是记录存在，不判断记录好不好。 <code>Spec-Review:</code> 一行可以写 <code>skipped by user</code>，所以入口 PRD 里较早的 <a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a>（文档标成 <code>final</code> 之前要过一遍审查）不是钩子执行的那条规则（<a class="id-ref" href="quality-automation-design.html#QUES-J">QUES-J</a>）。</p>
+<p>钩子保证的是记录存在，不判断记录好不好。 <code>Spec-Review:</code> 一行可以写 <code>skipped by user</code>，<a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a> 写的就是这条规则（<a class="id-ref" href="quality-automation-design.html#QUES-J">QUES-J</a>）。</p>
 <h4 id="DSGN-T"><a id="dsgn-t"></a><a class="id-ref" href="#DSGN-T">DSGN-T</a> — pre-push 钩子</h4>
 <p><code>pre-push</code> 钩子让复核结论文件和被 push 的 commit 保持一致。 没有它的话，一次改了语料里任何文件的 push 会带着过期的结论到达服务器，workflow <code>SDD mechanical</code> 就在新鲜度测试上失败；引入这个钩子的提交说，当时那个分支上失败的 CI 运行大多是这个原因（commit <code>d7211bf</code>）。 钩子实现 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-I">PRD-I</a> 和 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-K">PRD-K</a> 里关于 push 的那一半。</p>
 <p>对每个要 push 的分支，钩子这样做：</p>
@@ -234,7 +234,7 @@
 </tr></thead><tbody>
 <tr>
 <td><code>sdd-mechanical.yml</code></td>
-<td>push 到 <code>main</code>、<code>master</code> 或 <code>refactor/</code> 下的分支时，以及任何 pull request，条件是改动碰了 <code>skills/</code>、<code>import-skills/</code>、<code>tools/</code>、<code>docs/features/</code>、<a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a> 或这个 workflow 文件</td>
+<td>push 到 <code>main</code>、<code>master</code> 或 <code>refactor/</code> 下的分支时，以及任何 pull request，条件是改动碰了 <code>skills/</code>、<code>import-skills/</code>、<code>tools/</code>、<code>tests/</code>、<code>docs/features/</code>、<a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a> 或这个 workflow 文件</td>
 <td>安装 pytest 和 PyYAML，然后运行 <code>./tools/run_sdd_mechanical.sh</code></td>
 <td>commit 或 pull request 上出现一个红的检查</td>
 </tr>
@@ -251,7 +251,7 @@
 <td>commit 上出现一个红的检查；它不上传也不部署，所以对已经发布的网站没有影响</td>
 </tr>
 </tbody></table></div>
-<p>push 到不在 <code>refactor/</code> 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。 只碰了上面这些路径以外的文件的改动，例如只改 <code>tests/</code>，不会启动前两个 workflow。</p>
+<p>push 到不在 <code>refactor/</code> 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。 只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。</p>
 <p>第三个 workflow 以前会把网站部署到 GitHub Pages。SDD 后来决定网站只部署到本机，CI 只生成和检查（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>，commit <code>e36934e</code>）；文件也从 <code>pages.yml</code> 改名为 <code>spec-site.yml</code>。 怎么生成网站、每页都要能从首页点到，这些规则归 SDD 管（那里 impl-plan 的 IMPL-V）。</p>
 <p>红的检查会不会拦住合并，取决于仓库在 GitHub 上的分支保护设置，这些设置不存在仓库里。 2026-12-25 用 GitHub 的 API 查询：<code>master</code> 没有分支保护（接口返回 <code>Branch not protected</code>），仓库也没有 ruleset（另一种保护规则，接口返回空列表）。 所以按那天的设置，红的检查只是一个提示，不拦合并。这样是不是有意的，见 <a class="id-ref" href="quality-automation-design.html#QUES-L">QUES-L</a>。</p>
 <h4 id="DSGN-W"><a id="dsgn-w"></a><a class="id-ref" href="#DSGN-W">DSGN-W</a> — skill 检查脚本和仓库根目录的测试</h4>
@@ -331,8 +331,8 @@
 <td>提交（经 <code>pre-commit</code> 钩子），和 workflow <code>Skills check</code>。</td>
 </tr>
 </tbody></table></div>
-<p>它是对名字、链接和路径的静态检查，不运行任何 skill。 本 feature 的 test-plan 入口里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-C">TST-C</a>，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现（<a class="id-ref" href="quality-automation-design.html#QUES-K">QUES-K</a>）。</p>
-<p>仓库根目录的 <code>tests/</code> 下有四个测试文件：<code>test_check_skills.py</code>（这个检查脚本的 17 个测试）、<code>test_run_gold_eval_grill.py</code>、<code>test_sdd_site_render.py</code> 和 <code>test_import_media.py</code>。 没有钩子、脚本或 workflow 运行它们，包括 <code>Skills check</code> 这个 workflow；人用 <code>python3 -m pytest tests</code> 运行（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>；它们为什么放在这个目录是 <a class="id-ref" href="quality-automation-design.html#QUES-O">QUES-O</a>）。 2026-12-25 运行，34 个测试通过。</p>
+<p>它是对名字、链接和路径的静态检查，不运行任何 skill。 本 feature 的 test-plan 入口里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-C">TST-C</a>，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（<a class="id-ref" href="quality-automation-design.html#QUES-K">QUES-K</a>）。</p>
+<p>仓库根目录的 <code>tests/</code> 下有四个测试文件：<code>test_check_skills.py</code>（这个检查脚本的 17 个测试）、<code>test_run_gold_eval_grill.py</code>、<code>test_sdd_site_render.py</code> 和 <code>test_import_media.py</code>。 机械闸门用 pytest 运行它们，所以 CI 也运行（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>；它们留在这个目录，见 <a class="id-ref" href="quality-automation-design.html#QUES-O">QUES-O</a>）。 2026-12-25 运行，34 个测试通过。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -348,6 +348,16 @@
 <td>0.2</td>
 <td>2026-12-25</td>
 <td><code>tests/</code> 下是四个测试文件、34 个测试：<code>test_spec_publish.py</code> 随旧脚本删除（spec-publish 的 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-D">ARD-D</a>）</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-S">DSGN-S</a>、<a class="id-ref" href="#DSGN-W">DSGN-W</a> 跟上 <a class="id-ref" href="quality-automation-design.html#QUES-J">QUES-J</a>、<a class="id-ref" href="quality-automation-design.html#QUES-K">QUES-K</a>、<a class="id-ref" href="quality-automation-design.html#QUES-O">QUES-O</a> 的回答（agent 定的）</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-R">DSGN-R</a>、<a class="id-ref" href="#DSGN-V">DSGN-V</a>、<a class="id-ref" href="#DSGN-W">DSGN-W</a> 跟上改过的闸门：查每个 feature、跑全部测试、看已提交的结论（<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-K">IMPL-K</a>、<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-L">IMPL-L</a>、<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-O">IMPL-O</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

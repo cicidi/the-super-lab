@@ -159,7 +159,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 ## IMPL-K — 让闸门检查每个 feature
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（PR #42）
 **依赖：** IMPL-F
 **挡住：** 无
 
@@ -171,7 +171,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 ## IMPL-L — CI 跑全部测试文件
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（PR #42）
 **依赖：** IMPL-F
 **挡住：** 无
 
@@ -208,7 +208,7 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 
 ## IMPL-O — CI 检查结论本身，不只是新不新鲜
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（PR #42）
 **依赖：** IMPL-E、IMPL-F
 **挡住：** 无
 
@@ -219,7 +219,7 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 
 ## IMPL-P — 让评测工具和配置、路径对上
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（PR #42）
 **依赖：** IMPL-E
 **挡住：** 无
 
@@ -234,3 +234,4 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，IMPL-A 到 IMPL-P |
 | 0.2 | 2026-12-25 | 按 design 里 agent 定的回答：IMPL-K、IMPL-L、IMPL-O、IMPL-P 不再等回答，IMPL-M、IMPL-N 不做 |
+| 0.3 | 2026-12-25 | IMPL-K、IMPL-L、IMPL-O、IMPL-P 已完成（PR #42） |

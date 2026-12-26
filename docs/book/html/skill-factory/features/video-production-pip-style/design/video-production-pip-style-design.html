@@ -52,7 +52,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 五个制作阶段。</strong> 第一阶段写稿，用 <code>[FULL]</code>（全屏讲话）和 <code>[PIP]</code>（画中画）标记每个引用点，目标是每 10 到 30 秒换一个新画面（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-F">ARD-F</a>，<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 第二阶段先把整篇稿当口播录完。第三阶段按稿件分段收集截图、图表和视频片段。 第四阶段在 DaVinci Resolve 里剪：引用素材放下层轨道全屏，讲话人放上层轨道缩小到右下角（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 讲话人缩小时用 0.5 秒交叉溶解，引用之间直接硬切；SKILL.md 还给了缩放关键帧和&quot;保存为宏&quot;的做法。 第五阶段调音频和画面：人声约 -6 到 -3 dB，背景音乐约 -25 dB 并在说话时自动压低。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 引用来源标注。</strong> 每个引用都要在屏幕下方、PiP 左侧加一行小字，格式是&quot;Source: 刊物名 — 日期&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 白字配半透明黑底，随引用淡入，显示时长和引用相同。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 分镜模板。</strong> 开头一分钟以全屏讲话的钩子起头，随后在 PiP 和全屏之间每 10 秒左右切换。 正文按&quot;论点、两三个引用、自己的分析、反方材料、小结&quot;循环。结尾一分钟全部用全屏讲话（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 检查清单与完成标准。</strong> 清单分前期、拍摄、后期三段（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 完成标准有六条：每个 <code>[PIP]</code> 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，1080p 导出可播放，时长和稿件相符。 SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分钟才一个引用。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 检查清单与完成标准。</strong> 清单分前期、拍摄、后期三段（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 完成标准有六条：每个 <code>[PIP]</code> 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，导出文件按导出的分辨率（1080p 或 4K）能正常播放，时长和稿件相符。 有一条不满足时，回到做它的那一步改好，重新导出，再从第一条查起；时长不符时由用户决定剪短还是接受。 SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分钟才一个引用。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 相关 skill。</strong> 研究和写稿交给 youtube-research-pipeline，图片转文字交给 <a href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a>，文档整理交给 spec-write（SKILL.md 的 Companion Resources；<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-G">ARD-G</a>）。 把研究文档做成视频的完整流程见 <a href="../../create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a>，音频转文字见 <a href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a>。 本 skill 没有被这两个兄弟 skill 引用，也不引用它们。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 和用户原意的差距。</strong> 用户要的是&quot;能把我的视频做成他这种类型&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>），当前 skill 只告诉人怎么做，不处理视频文件，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。 SKILL.md 的 Background Tips 一节直接引用了用户当时的提问，是写给那一次对话的回答（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="flow">Flow</h3>
@@ -247,10 +247,12 @@ flowchart TD
   x2{&quot;Exit 2. 每个引用都有&lt;br/&gt;看得见的来源标签吗？&quot;}
   x3{&quot;Exit 3. PiP 动画流畅&lt;br/&gt;（不突兀）吗？&quot;}
   x4{&quot;Exit 4. 音频干净（没有背景&lt;br/&gt;噪音，音量一致）吗？&quot;}
-  x5{&quot;Exit 5. 最终导出的文件在 1080p 下&lt;br/&gt;能正常播放吗？&quot;}
+  x5{&quot;Exit 5. 最终导出的文件按导出的&lt;br/&gt;分辨率（1080p 或 4K）&lt;br/&gt;能正常播放吗？&quot;}
   x6{&quot;Exit 6. 总时长和计划的&lt;br/&gt;脚本长度一致吗？&quot;}
+  toP4([&quot;转到：Phase 4，改好 PiP，&lt;br/&gt;再走一遍 Phase 5&quot;])
+  len[/&quot;告诉用户差多少，问：&lt;br/&gt;剪短，还是接受这个时长？&quot;/]
+  lenPick{&quot;用户选哪个？&quot;}
   done([&quot;结束：视频完成&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
   start --&gt; a1
   a1 --&gt; a2
   a2 --&gt; a3
@@ -261,17 +263,20 @@ flowchart TD
   a5 --&gt; a6
   a6 --&gt; x1
   x1 --&gt;|&quot;是&quot;| x2
-  x1 --&gt;|&quot;否（没有写）&quot;| open
+  x1 --&gt;|&quot;否&quot;| toP4
   x2 --&gt;|&quot;是&quot;| x3
-  x2 --&gt;|&quot;否（没有写）&quot;| open
+  x2 --&gt;|&quot;否：补上标签&quot;| a3
   x3 --&gt;|&quot;是&quot;| x4
-  x3 --&gt;|&quot;否（没有写）&quot;| open
+  x3 --&gt;|&quot;否&quot;| toP4
   x4 --&gt;|&quot;是&quot;| x5
-  x4 --&gt;|&quot;否（没有写）&quot;| open
+  x4 --&gt;|&quot;否：重调音频；噪音在&lt;br/&gt;原始录音里就重录那一段&quot;| a1
   x5 --&gt;|&quot;是&quot;| x6
-  x5 --&gt;|&quot;否（没有写）&quot;| open
+  x5 --&gt;|&quot;否：重新导出&quot;| a6
   x6 --&gt;|&quot;是&quot;| done
-  x6 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  x6 --&gt;|&quot;否&quot;| len
+  len --&gt; lenPick
+  lenPick --&gt;|&quot;接受&quot;| done
+  lenPick --&gt;|&quot;剪短&quot;| toP4</pre>
 <h4 id="playbook视频结构">Playbook：视频结构</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -353,7 +358,7 @@ flowchart TD
   sparse{&quot;一分钟只有一个引用吗？&quot;}
   sparseFix[&quot;这种风格要求很高的引用密度&quot;]
   react{&quot;PiP 里的讲者没有反应吗？&quot;}
-  reactFix[&quot;点头、做反应、打手势：你仍然是&lt;br/&gt;主讲人，不是角落里一张被动的脸&quot;]
+  reactFix[&quot;点头、做表情、动一动上半身：你仍然是&lt;br/&gt;主讲人，不是角落里一张被动的脸&quot;]
   done([&quot;结束&quot;])
   start --&gt; big
   big --&gt;|&quot;是&quot;| bigFix
@@ -416,14 +421,14 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>用户说的&quot;望着&quot;指什么（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）？</td>
-<td>不确定；SKILL.md 按新闻文章和社交媒体帖子处理</td>
+<td>不确定；SKILL.md 按新闻文章和社交媒体帖子处理。留着：这个词的意思只有用户知道。</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>&quot;把我的视频做成这种类型&quot;是要指南还是自动工具（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）？</td>
-<td>当前只有手工指南</td>
+<td>当前只有手工指南。留着：做成自动工具是一个新程序，而且只有用户知道原意。</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -437,42 +442,42 @@ flowchart TD
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>关键帧和宏的参数在 DaVinci Resolve 里是否可用？</td>
-<td>关键帧用中心点绝对坐标，Inspector 用偏移量，未验证</td>
+<td>关键帧用中心点绝对坐标，Inspector 用偏移量，未验证。留着：要在 DaVinci Resolve 里实测，这里跑不了；<code>SKILL.md</code> 已写明数值未验证。</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>要不要再分析几支视频，校正 74% 等数字？</td>
-<td>目前只有一支样例</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：现在不再分析。<code>SKILL.md</code> 的 Analysis Source 一节已写明数字来自一支视频，当参考用</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>分析报告要不要搬进本仓库？</td>
-<td>目前在一个私有视频项目</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不搬。原项目是私有的，本仓库是公开的；主要数字已摘录在本篇和 decision-history</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>本 skill 要不要留在 git 里？</td>
-<td>旧决策 0018 说 personal skills 被 gitignore，但 commit 9e4fb21 已提交它</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：留在 git 里。skill-factory 的 <a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>（2026-12-14）已定 <code>personal-skills/</code> 继续公开</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>导出 4K 时，完成标准第 5 条怎么算？<code>SKILL.md</code> 第 242 行 &quot;Export: 1080p or 4K&quot;；第 366 行 &quot;The final export plays correctly at 1080p&quot;</td>
-<td>未定（agent-job-tracker#94）。只认 1080p：第 242 行去掉 4K。两种都行：第 366 行改成按导出的分辨率检查，或写明 4K 的文件也要在 1080p 下试播</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：两种都行。完成标准第 5 条改成按导出的分辨率检查，<code>SKILL.md</code> 已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>PiP 里要不要打手势？<code>SKILL.md</code> 第 174 行 &quot;your hands won&#x27;t be visible in PiP&quot;；第 356 行 &quot;In PiP, nod, react, gesture&quot;</td>
-<td>未定（agent-job-tracker#94）。圆形小窗只框住脸（第 204 行，<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>），手确实看不见。保留 gesture：理由只剩上半身的动作。删掉：第 356 行只留 nod 和 react</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：PiP 里看不见手，反模式那一条改成点头、做表情、动上半身；Phase 2 那句保留。<code>SKILL.md</code> 已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -511,6 +516,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent-job-tracker#94：<code>SKILL.md</code> 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，<a class="id-ref" href="#QUES-E">QUES-E</a>、F、G、H、I 已定，<a class="id-ref" href="#QUES-A">QUES-A</a>、B、D 留着；<a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 <code>SKILL.md</code> 同步改</td>
 </tr>
 </tbody></table></div>
       </div>

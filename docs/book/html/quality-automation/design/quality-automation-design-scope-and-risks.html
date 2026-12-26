@@ -127,7 +127,7 @@
 <ul>
 <li><a class="id-ref" href="../prd/quality-automation-prd.html#PRD-A">PRD-A</a>（auto-tdd 在真实的接缝上走红绿循环）和 PRD-F1（auto-tdd 的流程）由 skill-factory 的子 feature auto-tdd 规定。</li>
 <li>PRD-F2（bug 这个 skill）由 skill-factory 的子 feature bug 规定。</li>
-<li><a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a>（一遍找茬式的 spec-review）和 PRD-F3（spec-review 这个 skill，和存放标准的 spec-organize 配对）由 SDD 的 skill 契约规定。本 feature 贡献的是上表里点到的那两个机制。</li>
+<li><a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a>（改 spec 的提交带审查记录）和 PRD-F3（spec-review 这个 skill，和存放标准的 spec-organize 配对）由 SDD 的 skill 契约规定。本 feature 贡献的是上表里点到的那两个机制。</li>
 </ul>
 <p>本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 <a class="id-ref" href="quality-automation-design.html#QUES-N">QUES-N</a>。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
@@ -175,7 +175,7 @@
 <p>CI 只跑这些测试的一部分（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>评测和文档标准的术语在 <a href="../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 的术语表</a>里；本设计每个分篇用到的词，在第一次出现的地方解释。</p>
-<p>PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。 标准不允许编号里有数字，而编号又不能改名，所以它们原样保留，并作为问题记下来（<a class="id-ref" href="quality-automation-design.html#QUES-D">QUES-D</a>）。 新的需求编号接着用字母，并跳过 F 和 N，这样新编号不会被看成旧编号的前半截。</p>
+<p>PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。 标准不允许编号里有数字，而编号又不能改名，所以它们原样保留，检查也不报它们（<a class="id-ref" href="quality-automation-design.html#QUES-D">QUES-D</a>）。 新的需求编号接着用字母，并跳过 F 和 N，这样新编号不会被看成旧编号的前半截。</p>
 <p>有子问题的 design 通常带一张「子问题归属」表，写明每个子问题由谁定。 本 feature 每一件没定的事都是<a href="quality-automation-design.html#open-questions">设计入口的 Open Questions 表</a>里的一行，每行有负责人，依据在这一行引用的条款里；SDD 允许用问题清单代替那张表（SDD 的 ARD-AY）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>决策记录和 git 历史里能找到这些被放弃的方案：</p>
@@ -269,6 +269,11 @@
 <td>0.2</td>
 <td>2026-12-25</td>
 <td>未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-25</td>
+<td>跟上 <a class="id-ref" href="quality-automation-design.html#QUES-D">QUES-D</a>、<a class="id-ref" href="quality-automation-design.html#QUES-J">QUES-J</a> 的回答（agent 定的）</td>
 </tr>
 </tbody></table></div>
       </div>

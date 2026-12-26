@@ -57,7 +57,7 @@
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 放进视频项目并由它引导，同时进 skill factory。</strong> 用户要求把 skill 放进 hackathon-video-gen 的 skill 目录。 并在那个项目的 CLAUDE.md 里写明&quot;要靠这个skill 引导&quot;（1de9cb65，2026-07-22）。 写完后用户又说&quot;skill 也要放到skill factory&quot;（同一会话；commit c4159a9）。</p>
 <p><strong id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a> 视频一段段生成，用上一段的尾帧接下一段。</strong> 用户要求视频逐个生成：前一段最后一个镜头截一张图，作为下一段的开头（会话 5cf6decf，2026-05-01）。 Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和状态记进 task.json，后台轮询更新（会话 18d4bf16，2026-04-19）。</p>
 <p><strong id="PRD-M"><a id="prd-m"></a><a class="id-ref" href="#PRD-M">PRD-M</a> 视频要有人声，不做无声视频。</strong> 用户看到旧 skill 说做 silence 视频，要求&quot;生成要背景说话的&quot;（18d4bf16，2026-04-18）。</p>
-<p><strong id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a> 模板可选，不绑死。</strong> 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以&quot;问是否要模板&quot;（18d4bf16，2026-04-18）。 当前 v3 版不再提模板，也不问用户，见 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#QUES-C">QUES-C</a>。</p>
+<p><strong id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a> 模板可选，不绑死。</strong> 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以&quot;问是否要模板&quot;（18d4bf16，2026-04-18）。 当前 v3 版不再提模板，也不问用户；用户自己带模板来时照用（agent 定，见 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#QUES-C">QUES-C</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>已有成稿、只需拼一段 30 到 60 秒短视频；只要一份文字摘要；单个 PDF 且无演示意图。这三类不用本 skill。 出处是 SKILL.md 的 When NOT to Use 一节；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -74,6 +74,10 @@
 <tr>
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#PRD-G">PRD-G</a> 补充 doc-organize 已换成 spec-write（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#PRD-N">PRD-N</a> 注明不主动问模板，用户带来时照用（agent 定，design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#QUES-C">QUES-C</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

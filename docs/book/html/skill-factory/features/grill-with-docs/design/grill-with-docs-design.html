@@ -93,35 +93,35 @@
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td><code>/grilling</code> 指哪个 skill？要导入上游的 grilling 吗？</td>
-<td>已导入：<code>skills/grilling/</code> 取自上游 fa460cb（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：导入过上游 fa460cb 版（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>），后来并入 research 的 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>）；<code>skills/grilling/</code> 已不存在</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>要不要按上游更新正文，并加 <code>disable-model-invocation: true</code>？</td>
-<td>已加 disable-model-invocation（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-H">ARD-H</a>）；正文未同步</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不同步正文。本 skill 的目录已删，<code>disable-model-invocation</code> 不再有对象；访谈的内容在 research 的 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>，那里保持一次一问，不跟上游的一轮多问（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>要不要把 docs/book/imported-skills.md 的导入日期改成 2026-08-02？</td>
-<td>该文写 2026-07-25，git 是 2026-08-02</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：已照 git 改成 2026-08-02</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>安装时真的会问用户替换 interview 接口吗？</td>
-<td>wayfinder 接口表写&quot;(ask on install)&quot;，实现未核实</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：没有程序会问。wayfinder 的 <code>SKILL.md</code> 有 Configuration 一节，写明第一次安装时每个接口问一句，要靠 agent 读到后照做；<code>tools/</code> 里没有实现它的脚本</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>skill 并入 research 以后，本子 feature 的三份文档是留作历史，还是连目录一起删掉（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>）？</td>
-<td>未定，先留着</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：留作历史，不删目录</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -156,6 +156,10 @@
 <tr>
 <td>2026-12-25</td>
 <td>回退一节：副本靠更新安装同步，不再是重跑 <code>install.sh</code>（walter-worker 的 install-and-uninstall）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a>、<a class="id-ref" href="#QUES-B">QUES-B</a>、<a class="id-ref" href="#QUES-D">QUES-D</a>、<a class="id-ref" href="#QUES-E">QUES-E</a> 已定，<a class="id-ref" href="#QUES-C">QUES-C</a> 留着。都是 agent 的选择，不是用户定的</td>
 </tr>
 </tbody></table></div>
       </div>
