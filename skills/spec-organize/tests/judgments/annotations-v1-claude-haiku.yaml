@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 93063bcf3b2a3308
+corpus_sha: d8041c660e6af2b3
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history and design files use letter ids (ARD-BR, DSGN-N-M); numeric
-    forms appear only as forbidden examples or old-id tables
-  confidence: 0.8
+  evidence: No numeric document id defined in corpus; numeric forms (QUES-1, PRD-1,
+    PIPE-E1) appear only as forbidden examples or in an old-to-new mapping table (pipeline-design.md)
+  confidence: 0.6
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent design DSGN-C cites PRD-H, DSGN-A cites PRD-C, pipeline-design
-    cites PRD-K/M/O, skill-contracts cites PRD-P/Q; PRD-G is deferred
-  confidence: 0.6
+  evidence: Parent PRD-A..PRD-Q (PRD-G deferred) are cited in design clauses, e.g.
+    document-standard-design.md DSGN-B cites PRD-D/PRD-E and pipeline-design.md cites
+    PRD-J/L/N
+  confidence: 0.65
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,8 +34,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent prd/, design/, decision-history/, impl-plan/ and test-plan/ each
-    hold a committed entry .md in the corpus
+  evidence: spec-driven-development/ has prd/, design/, decision-history/, impl-plan/,
+    test-plan/ each with a committed entry .md
   confidence: 0.9
 - id: GOOD-D
   verdict: pass
@@ -44,9 +45,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: every feature document in the corpus ends with a level-2 Change Log section;
-    parent design's glossary sits before it
-  confidence: 0.6
+  evidence: Every corpus feature document ends with a Change Log level-2 section (e.g.
+    spec-driven-development-design.md, impl-plan, test-plan, decision-history)
+  confidence: 0.7
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has a 子问题归属 section whose owners are
-    valid and evidence cites ARD ids
+  evidence: 'spec-driven-development-design.md has ### 子问题归属 table; owners are AI
+    查完人决定/人决定 and evidence cites ARD-CK, ARD-T, ARD-BL, ARD-BN'
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -66,8 +67,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
-    shed, 北京旅游, 数学题 and 股票
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
+    shed, 北京旅游, 数学题, 股票
   confidence: 0.9
 - id: BAD-A
   verdict: pass
@@ -77,9 +78,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/INDEX.md links every committed feature entry present in the corpus;
-    all INDEX links resolve within it
-  confidence: 0.65
+  evidence: docs/INDEX.md links every corpus feature doc checked; no committed corpus
+    doc found unlinked; spec-review/spec-write PRDs absent from corpus so unverifiable
+  confidence: 0.55
 - id: BAD-B
   verdict: pass
   votes:
@@ -88,9 +89,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: largest counted docs (skill-contracts 1220 lines mostly mermaid; pipeline-design
-    683) stay within caps once flowchart blocks are excluded
-  confidence: 0.55
+  evidence: 'Non-flowchart line counts are well under caps: skill-contracts.md ~200
+    excluding mermaid of 1220 total; design 435, test-plan 501, impl-plan 653 under
+    limits'
+  confidence: 0.65
 - id: BAD-C
   verdict: pass
   votes:
@@ -99,9 +101,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites spec-review-design.md and states the
-    contract wins on conflict
-  confidence: 0.95
+  evidence: skills/spec-review/SKILL.md cites skill-factory/.../spec-review-design.md
+    as contract authority and states the contract wins on conflict
+  confidence: 0.92
 - id: BAD-D
   verdict: pass
   votes:
@@ -111,5 +113,5 @@ items:
   - pass
   - pass
   evidence: spec-driven-development-decision-history.md Decision Log ARD rows run
-    from ARD-DM 2026-12-26 downward in date order
-  confidence: 0.75
+    from ARD-DM (2026-12-26) down to ARD-I (2026-09-25) in date-descending order
+  confidence: 0.85

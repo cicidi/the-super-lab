@@ -106,7 +106,7 @@ def inline_md(s: str) -> str:
 
     s = re.sub(r"`([^`]+)`", keep, html.escape(s.replace("\0", "")))  # nothing inside code is markup
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"~~([^~]+)~~", r"<del>\1</del>", s)
     return re.sub("\0(\\d+)\0", lambda m: f"<code>{codes[int(m.group(1))]}</code>", s)
 

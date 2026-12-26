@@ -125,6 +125,9 @@ class TestMarkdown(unittest.TestCase):
         self.assertIn("<strong>a <code>b</code> c</strong>", html)
         self.assertIn('<a href="e.md"><code>d</code></a>', html)
 
+    def test_a_link_to_a_file_with_brackets_in_its_name(self) -> None:
+        self.assertIn('(<a href="a-(96%).md">x</a>)', md_to_html("([x](a-(96%).md))\n"))
+
     def test_a_numbered_list_goes_on_after_a_break(self) -> None:
         html = md_to_html("1. one\n\n```\nx\n```\n\n2. two\n3. three\n")
         self.assertIn("<ol><li>one</li>", html.replace("\n", ""))

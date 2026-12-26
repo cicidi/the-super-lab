@@ -44,11 +44,11 @@ last_verified: 2026-12-25
 
 2026-12-25 运行的三个例子：对一棵没有问题的 `docs/features/` 运行，打印 `# findings: 0`，退出码 0；对反例目录 `skills/spec-organize/tests/fixtures/neg/bad-ids` 运行，打印 7 个问题，退出码 1；给一个不存在的路径，打印 `missing:` 一行，退出码 1。
 
-路径只能是目录。给一个 markdown 文件的路径时，这个文件本身不会被检查，只跑下面 DSGN-D 的仓库级一组（2026-12-25 运行验证）。
+路径也可以是一个 markdown 文件：逐文件一组只检查这个文件，下面 DSGN-D 的仓库级一组照常跑。2026-12-26 之前，这个文件本身不会被检查，却照样打印 0 个问题。
 
 没有装 diagram-design 这个 skill 时，检查器在标准错误里多打印一行 `# skipped: figure geometry (diagram-design not installed)`。这时不检查插图的几何尺寸，运行也不因此失败。
 
-检查器跳过三类文件：名字以 `._` 开头的、在 `raw/` 目录下的、路径里带 `.scratch` 的。
+检查器跳过三类文件：名字以 `._` 开头的、在 `raw/` 目录下的、在 `.scratch` 目录下的。只看项目里面的目录：项目自己放在一个叫 `raw` 的文件夹下时，照样检查。
 一个不是 UTF-8 文本的文件会变成一个问题，检查编号是 `encoding`。
 没有被豁免的路径：工具里的豁免名单是空的。
 有一对名字的撞名问题不报：`collision` 检查报出的问题里，说的是 `delivery-pipeline` 和 `pipeline` 这两个 feature 名的那一条会被去掉。代码注释只写了一句：这样的名字对已经记下要改名，在改完之前不让它们挡住检查。
@@ -91,7 +91,7 @@ SDD 打算让检查脚本随 skill 安装，每个仓库跑自己的那一份（
 本地的翻译副本，文件名是 `<名字>.<语言>.md`，只查开头有没有写明原文是哪一篇。
 辅助文件，也就是放在某个类型目录下、自己没有 `type:` 一行、被同一个 feature 的正式文档链接的 markdown 文件，只按它所在目录的行数上限查。
 
-有三个模块的行为值得单独说一句。
+下面几个模块的行为值得单独说一句。
 
 `size` 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算；`## Open Questions` 一节里表格的行也不算（SDD 的 ARD-DJ）。Mermaid 是一种用文字画图的写法。
 哪种代码块算流程图，由 [SDD 的 ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh) 和 document-standard 的 DSGN-B 规定；`test_tst_b_fixtures.py` 里有 13 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。
@@ -100,7 +100,13 @@ SDD 打算让检查脚本随 skill 安装，每个仓库跑自己的那一份（
 
 `marks` 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果，写法由 [SDD 的 ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy) 规定。它只查已经写了的标记，没写标记的旧任务和旧用例不报。
 
-`ids` 只报「前缀加纯数字」的编号，例如 `PRD-1`，而且只在它加粗写在行首或者在表格第一格时才报。
+`anchors` 查每个写成 `[文字](地址)` 的本地链接（引用式链接和 HTML 标签不查）：文件要存在，带锚点的，锚点也要在那篇文档里。标题的锚点按 GitHub 的规则算，同名的第二个标题是 `#名字-1`。代码块、行内代码和注释里的链接是例子，不查；指向 `raw/` 的链接不算死链（SDD 的 ARD-BW）。2026-12-26 之前，不带锚点的链接完全不查。
+
+`decision_log` 查决策表的行，`impl_tasks` 查 `## IMPL-…` 标题，报同一篇里用了两次的编号，因为编号不能复用（document-standard 的 DSGN-F）。
+
+`sections` 和 `change_log` 不把代码块里的标题当成章节。
+
+`ids` 只报「前缀加纯数字」的编号，例如 `PRD-1`，而且只在它加粗写在行首、在表格第一格（加不加粗都算），或者开头一个标题时才报。
 「字母后面跟数字」的编号，例如 `PRD-F1`，它不报，虽然标准不允许编号里有数字。
 本 feature 的 PRD 入口里就有这样的编号，检查能通过（QUES-D）。
 
@@ -227,3 +233,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.1 | 2026-12-25 | 新建，DSGN-C 到 DSGN-I |
 | 0.2 | 2026-12-25 | `size` 不算未决问题表的行；`open_questions` 报不在入口 design 里的未决问题表（SDD 的 ARD-DJ） |
 | 0.3 | 2026-12-26 | 文件名改为 rules，因为 feature 改名后和旧文件名撞名；去掉已删的 PRD-F3（SDD 的 ARD-DL） |
+| 0.4 | 2026-12-26 | DSGN-C：路径可以是一个文件。DSGN-D：链接的文件都要存在，编号不能用两次，代码块里的标题不算章节 |

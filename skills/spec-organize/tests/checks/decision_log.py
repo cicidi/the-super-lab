@@ -80,6 +80,10 @@ def check_decision_log(path: Path, text: str | None = None) -> list[Finding]:
         rows.append((bool(plain.group(1)), plain.group(2), date.group(0) if date else None))
     if unreadable:
         findings.append(Finding("decision_log", rel, f"{section} row ID must be a plain ID such as ARD-AB, no link or bold: {_some(unreadable)}"))
+    ids = [row_id for _, row_id, _ in rows]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        findings.append(Finding("decision_log", rel, f"{section} uses an ID for more than one row: {_some(twice)}"))
     undated = [row_id for _, row_id, date in rows if not date]
     if undated:
         findings.append(Finding("decision_log", rel, f"{section} row needs a date (YYYY-MM-DD) in the Date cell: {_some(undated)}"))
