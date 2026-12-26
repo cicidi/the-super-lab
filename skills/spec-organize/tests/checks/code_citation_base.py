@@ -9,7 +9,7 @@ from checks.frontmatter import Finding, _parse_frontmatter
 
 _FENCE = re.compile(r"```.*?```", re.S)
 _CITE = re.compile(r"\b[\w./-]+\.(?:py|js|ts|tsx|java|go|rs|sh|yml|yaml):\d+")
-_HEX = re.compile(r"\b[0-9a-f]{7,40}\b", re.I)
+_HEX = re.compile(r"\b(?!20\d\d[01]\d[0-3]\d\b)[0-9a-f]{7,40}\b", re.I)  # 20261224 is a date
 
 
 def check_code_citation_base(path: Path, text: str | None = None) -> list[Finding]:
