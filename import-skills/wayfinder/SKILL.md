@@ -270,6 +270,8 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   working name and collect background. Map: find what is known and unknown and
   decide whether to split; the feature directory is made when the human confirms
   the split and the name, the same confirmation that changes the map's label.
+  Not confirmed → stay in Map: change the split or the name as the human says,
+  ask again, and make no directory.
   Converge: the PRD, design and decision-history (a research feature: proposal,
   synthesis and judgment-log) are worked until stable. Downstream: test-plan and
   impl-plan are written (a research feature: when a prediction is written down,
@@ -278,13 +280,15 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
 - **Design ready before Downstream (PIPE-E-C).** Before starting Downstream,
   check that the design (a research feature: the synthesis) lists the decisions
   it depends on and what is still undecided, and states the interfaces and
-  boundaries the implementation needs.
+  boundaries the implementation needs. If something is missing, stay in Converge
+  and have spec-write add it first.
 - **PRD five items before Downstream (PIPE-E-B).** Before starting Downstream,
   check that the PRD (a research feature: the proposal) states limits,
   preferences, time, resources and tools; one that does not apply says
   `not apply`, never blank. If one is missing, ask the user and have
   spec-write add it first. Design and decision-history (a research feature:
-  synthesis and judgment-log) must both exist (ARD-Z).
+  synthesis and judgment-log) must both exist (ARD-Z); have spec-write write the
+  missing one first. After any such repair, check the blocking questions again.
 - **Review gate before commit (PIPE-A-D).** Before committing or pushing a change
   to committed docs, ask whether to run **spec-review** first. Put the answer in
   the commit message as a `Spec-Review:` line: the review report path, or
@@ -295,8 +299,9 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   commit carries a `Tracker:`
   line naming the map issue or ticket, e.g. `Tracker: cicidi/agent-job-tracker#12`
   (ARD-CT). In a repo with the SDD git hooks, a commit that changes spec docs is
-  stopped when it lacks a line it needs (ARD-CQ, ARD-CT). Bypass with
-  `git commit --no-verify` only when the user says so.
+  stopped when it lacks a line it needs (ARD-CQ, ARD-CT). Add the missing line and
+  commit again; a missing `Spec-Review:` line means asking the user first. Bypass
+  with `git commit --no-verify` only when the user says so.
 - **Decisions leave the map.** A decision with direction goes into
   decision-history, the PRD or the design via **spec-write**; the map only links it.
 
@@ -411,6 +416,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
 
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
+   No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs.
 3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced

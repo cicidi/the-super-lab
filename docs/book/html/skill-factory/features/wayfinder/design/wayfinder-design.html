@@ -208,6 +208,12 @@ flowchart TD
   grill[[&quot;用 research 的 interview 方法&lt;br/&gt;和 domain-modeling&quot;]]
   byType[&quot;按它的类型规定的方式解决&lt;br/&gt;（见 Brief types 一节）&quot;]
   toRecord([&quot;转到：Work through the map：&lt;br/&gt;4. 记录结果&quot;])
+  left{&quot;还有打开着的 brief 吗？&quot;}
+  halt([&quot;停止：报告哪些 brief 被谁认领、&lt;br/&gt;被什么挡住；不做被认领或被挡住的 brief&quot;])
+  np{&quot;有 brief 的挡路项&lt;br/&gt;已关成 not planned 吗？&quot;}
+  scope[&quot;把这个 brief 重新划范围（去掉那个挡路项），&lt;br/&gt;或者也判为 out of scope&quot;]
+  sharp{&quot;Not yet specified 里有&lt;br/&gt;现在能说清楚的内容吗？&quot;}
+  fog[&quot;把能说清楚的变成新的 brief&quot;]
   open([&quot;SKILL.md 没有写&quot;])
   start --&gt; join
   join --&gt;|&quot;是&quot;| resume
@@ -220,7 +226,15 @@ flowchart TD
   any --&gt;|&quot;是&quot;| first
   any --&gt;|&quot;否&quot;| clear
   clear --&gt;|&quot;是&quot;| toSpec
-  clear --&gt;|&quot;否（没有写）&quot;| open
+  clear --&gt;|&quot;否&quot;| left
+  left --&gt;|&quot;有&quot;| np
+  np --&gt;|&quot;是&quot;| scope
+  np --&gt;|&quot;否：都被认领，&lt;br/&gt;或被还没做完的挡住&quot;| halt
+  scope --&gt; any
+  left --&gt;|&quot;没有，但路还不清楚&quot;| sharp
+  sharp --&gt;|&quot;是&quot;| fog
+  sharp --&gt;|&quot;否（没有写）&quot;| open
+  fog --&gt; any
   use --&gt; sdd
   first --&gt; sdd
   sdd --&gt;|&quot;是&quot;| claimS
@@ -489,12 +503,13 @@ flowchart TD
   stable{&quot;它们稳定了吗？&quot;}
   gates[&quot;通过关口（见「SDD：进入&lt;br/&gt;Downstream 之前的关口」一节）&quot;]
   down([&quot;结束：Downstream：写 test-plan 和 impl-plan&lt;br/&gt;（research feature：monitoring-plan 条目&lt;br/&gt;和 Verification Schedule）&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  redo[&quot;留在 Map：按人的意见改拆法或名字，&lt;br/&gt;再请人确认；不建目录&quot;]
   start --&gt; create
   create --&gt; map
   map --&gt; confirm
   confirm --&gt;|&quot;是&quot;| dir
-  confirm --&gt;|&quot;否（没有写）&quot;| open
+  confirm --&gt;|&quot;否&quot;| redo
+  redo --&gt; confirm
   dir --&gt; rm
   rm --&gt; conv
   conv --&gt; stable
@@ -659,18 +674,21 @@ flowchart TD
   both{&quot;design 和 decision-history 都存在吗？&quot;}
   ticket[[&quot;Downstream 可以开始：spec-ticket 为每个&lt;br/&gt;feature 建一张母工单，为每个&lt;br/&gt;IMPL 条目建一张工单&quot;]]
   done([&quot;结束&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  addD[[&quot;不开始 Downstream，留在 Converge：&lt;br/&gt;先让 spec-write 把 design 补齐&quot;]]
+  addB[[&quot;不开始 Downstream：先让 spec-write&lt;br/&gt;写出缺的那一篇&quot;]]
   start --&gt; ques
   ques --&gt;|&quot;是&quot;| stop
   ques --&gt;|&quot;否&quot;| design
   design --&gt;|&quot;是&quot;| prd
-  design --&gt;|&quot;否（没有写）&quot;| open
+  design --&gt;|&quot;否&quot;| addD
+  addD --&gt; ques
   prd --&gt;|&quot;否&quot;| ask
   prd --&gt;|&quot;是&quot;| both
   ask --&gt; sw
   sw --&gt; prd
   both --&gt;|&quot;是&quot;| ticket
-  both --&gt;|&quot;否（没有写）&quot;| open
+  both --&gt;|&quot;否&quot;| addB
+  addB --&gt; ques
   ticket --&gt; done</pre>
 <h4 id="sdd提交之前的审查关口">SDD：提交之前的审查关口</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -689,7 +707,7 @@ flowchart TD
   bypass{&quot;用户说要绕过吗？&quot;}
   noVerify[[&quot;git commit --no-verify&quot;]]
   after([&quot;结束：合并之后，spec-publish 把站点部署到&lt;br/&gt;localhost，不是 GitHub Pages；在地图 issue 上&lt;br/&gt;运行 spec-ticket handoff&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  addL{&quot;缺的是哪一行？&quot;}
   start --&gt; site
   site --&gt; only
   only --&gt;|&quot;是：既不用问，也不用加&lt;br/&gt;Spec-Review 一行；Tracker 一行照样要&quot;| tracker
@@ -705,7 +723,9 @@ flowchart TD
   stopped --&gt;|&quot;否&quot;| after
   stopped --&gt;|&quot;是&quot;| bypass
   bypass --&gt;|&quot;是&quot;| noVerify
-  bypass --&gt;|&quot;否（没有写）&quot;| open
+  bypass --&gt;|&quot;否&quot;| addL
+  addL --&gt;|&quot;Spec-Review&quot;| ask
+  addL --&gt;|&quot;Tracker&quot;| tracker
   noVerify --&gt; after</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p><code>import-skills/wayfinder/</code> 下只有 SKILL.md 和原作者的 LICENSE，没有自动测试或评测集。 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。 SDD 的 <a href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">TST-J</a> 计划比较追问时加不加 wayfinder 的效果。</p>
@@ -792,6 +812,27 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td>不是 SDD 的仓库配了 tracker，但仓库里没有写着「Wayfinding operations」一节的说明文档时，地图和 brief 的操作照什么做？</td>
+<td>未定，流程图标「没有写」；<code>SKILL.md</code> 只写了「if the repo has one」。SDD 仓库不受影响</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>第一次安装时用户答「use &lt;name&gt;」，但项目里没有这个 skill，怎么办？</td>
+<td>未定，流程图标「没有写」；<code>SKILL.md</code> 只说它「must exist in the project」。agent 建议：说明没有这个 skill，同一个问题再问一次；另一种做法是改用默认的</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
+<td>没有打开着的 brief、路还不清楚，Not yet specified 里又没有能说清楚的内容，怎么办？</td>
+<td>未定，流程图标「没有写」。agent 建议：再做一次大范围的访谈，像画地图第 2 步那样</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；matt 的原版见 <code>source_url</code>。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -875,6 +916,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>tracker #94：只改任务状态和测试结果的提交只免 <code>Spec-Review:</code> 的询问和那一行，<code>Tracker:</code> 一行照样要（spec-driven-development 的 ARD-DE）；SKILL.md 的 Review gate 一条和 Flow「SDD：提交之前的审查关口」的分支写明</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 补上 4 个「没有写」的分支，另一个（第 1 到 3 步）补了一半（tracker #94）。依据：第 1 到 3 步按前沿的定义、Frontier commands 第 3 步，和用户 2026-12-25（会话 3614a260）说 ticket 主要是为了防止 AI 在「dependency 还没有好的情况下」强行去做；phase 按 PIPE-D 第 5 步；Downstream 两处按 PIPE-E，补完回到阻塞问题那一关；提交按 PIPE-A-D。写成规则的是 agent</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 <a class="id-ref" href="#QUES-H">QUES-H</a>、<a class="id-ref" href="#QUES-I">QUES-I</a>、<a class="id-ref" href="#QUES-J">QUES-J</a>：还没有写、要用户定的三个分支</td>
 </tr>
 </tbody></table></div>
       </div>

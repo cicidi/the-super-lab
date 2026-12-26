@@ -19,6 +19,7 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-W | 2026-12-25 | tracker 是 jira 时五个操作的写法补全，照官方接口定义写，不测；出问题再提 issue |
 | ARD-V | 2026-12-25 | SDD 仓库里 tracker 的结果是 local 时，不管是哪条路得到的，报告最上面都写警告 |
 | ARD-U | 2026-12-25 | 阻塞问题闸也读子 feature 的未决问题清单：在哪一级开工单，就读那一级和它下面每一级的；不读父 feature 和同级的 |
 | ARD-T | 2026-12-07 | 负责 tracker 上的认领和交接；`tracker:` 可写 `github:<owner>/<repo>`，先读项目再读全局 CLAUDE；每个 issue 带 `feature:<f>` 标签 |
@@ -43,6 +44,14 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 | ARD-A | 2026-11-24 | 自己新建拆工单的 skill，灵感来自 Matt Pocock 的 to-tickets，不沿用原版 |
 
 ## Evidence Appendix
+
+### ARD-W
+
+理由：`ticket`、`claim`、`done`、`handoff`、`resume` 五个操作只有 GitHub 和本地的写法，tracker 是 jira 时没有写（原 QUES-G，tracker #94）。
+规则：在 Jira 上用标签 `claimed` 加评论认领，用状态转换关闭，交接是 Epic 上的评论。总 issue 就是那张 Epic；wayfinder 的地图不支持 Jira。
+代价：没有对着真的 Jira 或 mock 跑过，可能用不了。`SKILL.md` 和每次报告都要写明这一点；发现问题就提一个 issue。
+被否决：遇到 jira 就停下、说不支持（agent 的建议，用户没有选）。
+出处：用户 2026-12-25（会话 3614a260）：「Jira 的就是补全就好了，但是不测。然后呢，也不指望它能用，等到如果以后发现问题了，重新提issue 就好了」。接口照 Atlassian 的定义文件 https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json （2026-12-25 读取）；具体步骤是 agent 照 GitHub 的写法定的。状态类别的两个值 `indeterminate`、`done` 是 agent 凭记忆写的，定义文件里没有列出。
 
 ### ARD-V
 
@@ -201,3 +210,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |
 | 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |
 | 2026-12-25 | 新增 ARD-V：SDD 仓库里结果是 local 时报告最上面都写警告 |
+| 2026-12-25 | 新增 ARD-W：jira 上的五个操作补全，不测 |
