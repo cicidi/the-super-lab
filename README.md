@@ -19,7 +19,6 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [auto-tdd](skills/auto-tdd/) | Test-driven development with multi-agent TDD loop — red-green-refactor or full continuous loop |
 | [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
 | [english-grammar-fix](skills/english-grammar-fix/) | Auto-correct minor English grammar errors in AI responses |
-| [multi-model-team](skills/multi-model-team/) | Decompose large tasks into subtasks executed by specialized workers |
 | [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
 | [skill-builder](skills/skill-builder/) | Skill lifecycle — create, edit, import, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |

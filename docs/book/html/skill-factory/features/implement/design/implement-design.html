@@ -52,7 +52,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 做完先审查。</strong> 全部完成后先用 <code>/matt-code-review</code> 审查这次的改动（<a class="id-ref" href="../prd/implement-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）。 没装 matt-code-review 时，退回通用的 <code>/code-review</code>。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 提交到当前分支。</strong> 审查之后，把工作提交到当前所在的分支，不另开分支（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 冲突先报告。</strong> 代码和 spec 说法不一致时，两边都不悄悄改（<a class="id-ref" href="../prd/implement-prd.html#PRD-G">PRD-G</a>）。 agent 报告冲突，列出两边的证据，然后问用户以哪边为准。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 auto-tdd 的关系。</strong> wayfinder 的流水线是 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd（wayfinder 的 ARD-L），build 一步用的是 auto-tdd（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）。 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 auto-tdd 的关系。</strong> wayfinder 的流水线是 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd（wayfinder 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>），build 一步用的是 auto-tdd（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）。 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 出处。</strong> frontmatter 的 <code>source_author</code> 是 mattpocock，<code>source_url</code> 指向原仓库的 engineering/implement/SKILL.md（<a class="id-ref" href="../prd/implement-prd.html#PRD-B">PRD-B</a>）。 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 认领和交接。</strong> 做 ticket 前用 spec-ticket 的 <code>claim</code> 认领；测试通过、审查完成、工作已提交之后用它的 <code>done</code> 关闭（<code>done</code> 的评论要写 commit，spec-ticket <code>SKILL.md</code> 的 done 一节）；停下前、PR 合并后、放弃分支时用它的 <code>handoff</code> 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。 两份进度记录各管什么、哪些规则有程序把关，见分篇 <a href="implement-design-ticket-status.html">ticket 状态</a>；需求是 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>，决策是 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-H">ARD-H</a>。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 代码和 spec 一起交付。</strong> 改了行为、决定、任务或测试，同一个 PR 里用 <code>/spec-write</code> 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 里用 <code>/spec-write</code> 的唯一例外（spec-driven-development 的 ARD-CY）。</p>
@@ -357,7 +357,7 @@ flowchart TD
 </tr>
 <tr>
 <td>2026-11-24</td>
-<td>现状里的 to-spec、to-tickets 改为 spec-ingest、spec-write、spec-ticket（wayfinder ARD-L）</td>
+<td>现状里的 to-spec、to-tickets 改为 spec-ingest、spec-write、spec-ticket（wayfinder <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）</td>
 </tr>
 <tr>
 <td>2026-12-07</td>
