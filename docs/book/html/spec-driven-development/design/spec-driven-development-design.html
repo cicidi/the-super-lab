@@ -424,7 +424,7 @@
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>spec-review 验收时，SHOULD 或 <span class="lvl lvl--nice">NICE</span> 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？<code>skills/spec-review/SKILL.md:285</code> &quot;REJECTED (any FAIL or MISSING criterion)&quot;；<code>:289</code> &quot;ACCEPTED (all <span class="lvl lvl--must">MUST</span> criteria pass)&quot;</td>
-<td>未定，SKILL.md 不改。两句都由 commit <code>60864247</code> 写入（<code>ai-coworker-skills/doc-review/SKILL.md:240</code>、<code>:244</code>）；最早的 skill（commit <code>01f533c9</code>，<code>ai-coworker-skills/work-review/SKILL.md:94</code> 到 <code>:95</code>）写 &quot;REJECTED (any FAIL/MISSING/BREAK) … ACCEPTED (all PASS)&quot;。按 <code>:285</code>：一条 SHOULD 或 <span class="lvl lvl--nice">NICE</span> 不过，整项工作就 REJECTED。按 <code>:289</code>：照样 ACCEPTED，那 <code>:291</code> 的 &quot;Append <code>[SIGNED]</code> to each criterion&quot; 要补一条规则：没过的那条签不签</td>
+<td>已定：用户 2026-12-25 选了所有 <span class="lvl lvl--must">MUST</span> 都过就 ACCEPTED，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 列在报告里（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dk">ARD-DK</a>）；<code>SKILL.md</code> 已照改</td>
 <td>cicidi</td>
 <td>否</td>
 </tr>
@@ -1131,6 +1131,10 @@
 <tr>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#QUES-G">QUES-G</a>：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 <a class="id-ref" href="#QUES-H">QUES-H</a>：spec-review 的 REJECTED 和 ACCEPTED 条件对不上</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：验收时 <span class="lvl lvl--must">MUST</span> 全过就通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

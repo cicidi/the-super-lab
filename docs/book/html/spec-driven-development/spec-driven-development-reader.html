@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git d84bb17a -->
+<!-- SDD reader · source .md · git 996c87a5 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -762,7 +762,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>QUES-H</td>
 <td>spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？<code>skills/spec-review/SKILL.md:285</code> &quot;REJECTED (any FAIL or MISSING criterion)&quot;；<code>:289</code> &quot;ACCEPTED (all MUST criteria pass)&quot;</td>
-<td>未定，SKILL.md 不改。两句都由 commit <code>60864247</code> 写入（<code>ai-coworker-skills/doc-review/SKILL.md:240</code>、<code>:244</code>）；最早的 skill（commit <code>01f533c9</code>，<code>ai-coworker-skills/work-review/SKILL.md:94</code> 到 <code>:95</code>）写 &quot;REJECTED (any FAIL/MISSING/BREAK) … ACCEPTED (all PASS)&quot;。按 <code>:285</code>：一条 SHOULD 或 NICE 不过，整项工作就 REJECTED。按 <code>:289</code>：照样 ACCEPTED，那 <code>:291</code> 的 &quot;Append <code>[SIGNED]</code> to each criterion&quot; 要补一条规则：没过的那条签不签</td>
+<td>已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（<a href="decision-history/spec-driven-development-decision-history.html#ard-dk">ARD-DK</a>）；<code>SKILL.md</code> 已照改</td>
 <td>cicidi</td>
 <td>否</td>
 </tr>
@@ -1469,6 +1469,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-25</td>
 <td>新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>QUES-H 已定：验收时 MUST 全过就通过（ARD-DK）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -2289,8 +2293,8 @@ flowchart TD
   rep[&quot;Phase 3 Sign-Off（签字）：在 raw/review/ 下&lt;br/&gt;写出报告文件（不要提交 raw/）&quot;]
   res{&quot;各条标准的结果怎样？&quot;}
   rej[&quot;REJECTED：未通过标准的表（编号、标准、&lt;br/&gt;状态 FAIL 或 MISSING、原因、该改哪里），&lt;br/&gt;加上给实现者的待办事项&quot;]
-  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）&quot;]
-  sign[&quot;在验收文件里给每条标准&lt;br/&gt;加上 SIGNED 标记&quot;]
+  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）；没过的 SHOULD、NICE 标准&lt;br/&gt;另列一张表（状态、原因），不挡验收&quot;]
+  sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
   endRej([&quot;结束：不通过&quot;])
   endAcc([&quot;结束：通过&quot;])
   start --&gt; c1
@@ -2313,7 +2317,7 @@ flowchart TD
   v5 --&gt; v6
   v6 --&gt; rep
   rep --&gt; res
-  res --&gt;|&quot;有任何一条标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
+  res --&gt;|&quot;有 MUST 标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
   res --&gt;|&quot;所有 MUST&lt;br/&gt;标准都通过&quot;| acc
   rej --&gt; endRej
   acc --&gt; sign
@@ -3447,6 +3451,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4842,6 +4850,11 @@ flowchart TD
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td>ARD-DK</td>
+<td>2026-12-25</td>
+<td>spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收</td>
+</tr>
+<tr>
 <td>ARD-DI</td>
 <td>2026-12-25</td>
 <td>design 的 <code>## Flow</code> 一节里，Mermaid 流程图就是正文：这一节可以只有图</td>
@@ -5408,6 +5421,13 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dk"></a>
+<h4 id="ARD-DK">ARD-DK — 验收时 MUST 全过就通过，没过的 SHOULD、NICE 只列出来</h4>
+<p><strong>原因。</strong> spec-review 验收做完的工作时，每条验收标准分 MUST（必须）、SHOULD（应该）、NICE（最好）三级。<code>skills/spec-review/SKILL.md</code> 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 MUST 标准都过就 ACCEPTED（通过）。MUST 全过、但有一条 SHOULD 或 NICE 没过时，两句给出相反的结果（tracker #94，parent design 的 QUES-H）。</p>
+<p><strong>规则。</strong> 只有 MUST 标准 FAIL 或 MISSING 才 REJECTED。所有 MUST 标准都过就 ACCEPTED；没过的 SHOULD、NICE 标准在报告里另列一张表，写状态和原因。<code>[SIGNED]</code> 标记只加在通过的标准上。</p>
+<p><strong>代价。</strong> SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。</p>
+<p><strong>放弃的方案。</strong> 任何一条不过就拒收：和术语表里「SHOULD 等同 NICE，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。</p>
+<p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「<code>[SIGNED]</code> 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。</p>
 <a id="ard-di"></a>
 <h4 id="ARD-DI">ARD-DI — Flow 一节里，流程图就是正文</h4>
 <p><strong>原因。</strong> skill-factory 的 ARD-J 让每个 skill 的 design 有 <code>## Flow</code> 一节，用流程图画出每一步和每个分支。按 <a href="#ard-ca">ARD-CA</a>，图里的事实正文都要再写一遍，同一件事就要改两处。</p>
@@ -6267,6 +6287,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-25</td>
 <td>新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里（ARD-DJ 这个编号留给另一个还没合并的改动）</td>
 </tr>
 </tbody></table>
 </div>

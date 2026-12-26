@@ -848,8 +848,8 @@ flowchart TD
   rep[&quot;Phase 3 Sign-Off（签字）：在 raw/review/ 下&lt;br/&gt;写出报告文件（不要提交 raw/）&quot;]
   res{&quot;各条标准的结果怎样？&quot;}
   rej[&quot;REJECTED：未通过标准的表（编号、标准、&lt;br/&gt;状态 FAIL 或 MISSING、原因、该改哪里），&lt;br/&gt;加上给实现者的待办事项&quot;]
-  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）&quot;]
-  sign[&quot;在验收文件里给每条标准&lt;br/&gt;加上 SIGNED 标记&quot;]
+  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）；没过的 SHOULD、NICE 标准&lt;br/&gt;另列一张表（状态、原因），不挡验收&quot;]
+  sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
   endRej([&quot;结束：不通过&quot;])
   endAcc([&quot;结束：通过&quot;])
   start --&gt; c1
@@ -872,7 +872,7 @@ flowchart TD
   v5 --&gt; v6
   v6 --&gt; rep
   rep --&gt; res
-  res --&gt;|&quot;有任何一条标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
+  res --&gt;|&quot;有 MUST 标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
   res --&gt;|&quot;所有 MUST&lt;br/&gt;标准都通过&quot;| acc
   rej --&gt; endRej
   acc --&gt; sign
@@ -2006,6 +2006,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AK">IMPL-AK</a>）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 <a class="id-ref" href="spec-driven-development-design.html#QUES-G">QUES-G</a>，REJECTED 和 ACCEPTED 的条件见 <a class="id-ref" href="spec-driven-development-design.html#QUES-H">QUES-H</a></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>spec-review 的 Flow：只有 <span class="lvl lvl--must">MUST</span> 标准不过才 REJECTED；没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 另列一张表；SIGNED 只加在通过的标准上（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DK | 2026-12-25 | spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收 |
 | ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
 | ARD-DH | 2026-12-25 | 算行数上限时，Mermaid 流程图（flowchart）代码块里的行不计入；流程图可以直接画在 design 里 |
 | ARD-DG | 2026-12-16 | 复核、生成 gold 和可读性判分改用 Claude Haiku（`claude-haiku-5-5`），经 `claude` CLI 调用，不需要另外的 API 密钥；不再用 DeepSeek |
@@ -139,6 +140,20 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-dk"></a>
+
+### ARD-DK — 验收时 MUST 全过就通过，没过的 SHOULD、NICE 只列出来
+
+**原因。** spec-review 验收做完的工作时，每条验收标准分 MUST（必须）、SHOULD（应该）、NICE（最好）三级。`skills/spec-review/SKILL.md` 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 MUST 标准都过就 ACCEPTED（通过）。MUST 全过、但有一条 SHOULD 或 NICE 没过时，两句给出相反的结果（tracker #94，parent design 的 QUES-H）。
+
+**规则。** 只有 MUST 标准 FAIL 或 MISSING 才 REJECTED。所有 MUST 标准都过就 ACCEPTED；没过的 SHOULD、NICE 标准在报告里另列一张表，写状态和原因。`[SIGNED]` 标记只加在通过的标准上。
+
+**代价。** SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。
+
+**放弃的方案。** 任何一条不过就拒收：和术语表里「SHOULD 等同 NICE，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「`[SIGNED]` 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。
 
 <a id="ard-di"></a>
 
@@ -1300,3 +1315,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
 | 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
 | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
+| 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里（ARD-DJ 这个编号留给另一个还没合并的改动） |

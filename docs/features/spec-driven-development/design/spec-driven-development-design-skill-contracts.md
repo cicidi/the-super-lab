@@ -884,8 +884,8 @@ flowchart TD
   rep["Phase 3 Sign-Off（签字）：在 raw/review/ 下<br/>写出报告文件（不要提交 raw/）"]
   res{"各条标准的结果怎样？"}
   rej["REJECTED：未通过标准的表（编号、标准、<br/>状态 FAIL 或 MISSING、原因、该改哪里），<br/>加上给实现者的待办事项"]
-  acc["ACCEPTED：已签字的标准表（编号、标准、<br/>状态 PASS、证据写成 file:line<br/>和测试结果）"]
-  sign["在验收文件里给每条标准<br/>加上 SIGNED 标记"]
+  acc["ACCEPTED：已签字的标准表（编号、标准、<br/>状态 PASS、证据写成 file:line<br/>和测试结果）；没过的 SHOULD、NICE 标准<br/>另列一张表（状态、原因），不挡验收"]
+  sign["在验收文件里给每条通过的标准<br/>加上 SIGNED 标记"]
   endRej(["结束：不通过"])
   endAcc(["结束：通过"])
   start --> c1
@@ -908,7 +908,7 @@ flowchart TD
   v5 --> v6
   v6 --> rep
   rep --> res
-  res -->|"有任何一条标准<br/>是 FAIL 或 MISSING"| rej
+  res -->|"有 MUST 标准<br/>是 FAIL 或 MISSING"| rej
   res -->|"所有 MUST<br/>标准都通过"| acc
   rej --> endRej
   acc --> sign
@@ -2119,3 +2119,4 @@ flowchart TD
 | 2026-12-07 | wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 `Tracker:` 一行（ARD-CT） |
 | 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
 | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
+| 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |

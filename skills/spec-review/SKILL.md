@@ -282,13 +282,14 @@ Execute the test plan:
 
 Produce `docs/features/<f>/raw/review/YYYY-MM-DD-spec-review-<topic>-report.md` (do not commit `raw/`):
 
-**REJECTED** (any FAIL or MISSING criterion):
+**REJECTED** (any MUST criterion is FAIL or MISSING):
 - Failed criteria table: #, criterion, status (FAIL/MISSING), reason, fix target
 - Action items for the implementer
 
-**ACCEPTED** (all MUST criteria pass):
+**ACCEPTED** (all MUST criteria pass; a SHOULD or NICE criterion that fails does not reject the work, ARD-DK):
 - Signed criteria table: #, criterion, status (PASS), evidence (file:line + test result)
-- Append `[SIGNED]` to each criterion in acceptance.md
+- Not-passed table: every SHOULD or NICE criterion that is FAIL or MISSING, with status and reason
+- Append `[SIGNED]` to each passed criterion in acceptance.md
 
 ## Quality Gates
 
