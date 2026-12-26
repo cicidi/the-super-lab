@@ -44,7 +44,7 @@ last_verified: 2026-12-25
 | TST-S | PRD-L | 生成的 spec 和报告被 git 忽略；五个准备检查不调用模型就能通过 | `git check-ignore` 对两个生成目录；`tools/` 下的 `eval_preflight.py`、`check_eval_config.py`、`check_gold_run_scaffold.py`、`check_eval_reports.py` 和 `test_gold_annotations.py` | 通过 2026-12-25 |
 | TST-T | PRD-M | 工具索引里列的每个工具都存在 | `tools/verify_sdd_tools_manifest.py` | 通过 2026-12-25 |
 | TST-U | PRD-M | design 的「谁写什么」那张表以外的工具，不改任何文件 | 没有测试 | 未跑 |
-| TST-V | 无。现在没有哪条需求要求它，它记录的是 QUES-B 说的缺口 | 每个 feature 目录，不只是 SDD 的，都被某一道闸门检查 | 没有测试；读闸门脚本 | 不适用：现在没有需求要求它，等 QUES-B 的回答 |
+| TST-V | 无。现在没有哪条需求要求它，它记录的是 QUES-B 说的缺口 | 每个 feature 目录，不只是 SDD 的，都被某一道闸门检查 | 没有测试；读闸门脚本 | 未跑 |
 
 上面引用的未决问题在 [design 的 Open Questions](../design/quality-automation-design.md#open-questions) 里。
 
@@ -62,7 +62,7 @@ last_verified: 2026-12-25
 
 有测试或有命令的用例都必须通过，门槛是 100%。
 TST-K、TST-M、TST-O、TST-Q、TST-R 和 TST-U 没有自动测试，所以 PRD-H、PRD-J 和 PRD-M 只靠读文件和手工运行来验证。
-TST-V 不对应现在的任何需求，不算进门槛；QUES-B 有了回答以后，它要么对上一条新需求，要么删掉。
+TST-V 不对应现在的任何需求，不算进门槛；QUES-B 已定要检查每个 feature，IMPL-K 做完时跑它，并补上对应的需求。
 
 入口的门槛是「已提交的树上 0 个问题」，由入口的 TST-A 验证。
 
@@ -70,8 +70,8 @@ TST-V 不对应现在的任何需求，不算进门槛；QUES-B 有了回答以�
 
 | 需求 | 用例 |
 |---|---|
-| PRD-A | 本 feature 不验证；auto-tdd 这个 skill 由 skill-factory 规定。入口的 TST-C 没有实现（QUES-K） |
-| PRD-B | TST-G 和 TST-L 覆盖机械案例和提交上的审查记录；「标成 `final` 之前过一遍审查」没有被验证（QUES-J） |
+| PRD-A | 本 feature 不验证；auto-tdd 这个 skill 由 skill-factory 规定。入口的 TST-C 不适用（QUES-K） |
+| PRD-B | TST-L 覆盖提交上的审查记录；TST-G 覆盖审查的机械案例 |
 | PRD-C | TST-A、TST-D |
 | PRD-D | TST-E、TST-F、TST-G |
 | PRD-E | TST-H、TST-I |
@@ -82,8 +82,8 @@ TST-V 不对应现在的任何需求，不算进门槛；QUES-B 有了回答以�
 | PRD-K | TST-N、TST-O、TST-P |
 | PRD-L | TST-S |
 | PRD-M | TST-T、TST-U |
-| PRD-F1 | 入口的 TST-C，没有实现（QUES-K） |
-| PRD-F2 | 入口的 TST-C，没有实现（QUES-K） |
+| PRD-F1 | 本 feature 不验证，由 skill-factory 规定（QUES-K） |
+| PRD-F2 | 本 feature 不验证，由 skill-factory 规定（QUES-K） |
 | PRD-F3 | TST-G |
 | PRD-F4 | TST-B、TST-E |
 | PRD-N1 | TST-A、TST-D |
@@ -93,3 +93,4 @@ TST-V 不对应现在的任何需求，不算进门槛；QUES-B 有了回答以�
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，TST-D 到 TST-V，以及需求和用例的对照表 |
+| 0.2 | 2026-12-25 | TST-V 和对照表跟上 QUES-B、QUES-J、QUES-K 的回答（agent 定的） |

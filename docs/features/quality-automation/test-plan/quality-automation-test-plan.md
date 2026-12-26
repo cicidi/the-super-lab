@@ -16,7 +16,7 @@ last_verified: 2026-12-25
 |---|---|---|---|
 | **TST-A** | `run_spec_checks.py` exit 0 on docs/features | 手工运行；CI 只检查 SDD 一个目录（QUES-B）。覆盖 PRD-N1 | 通过 2026-12-25 |
 | **TST-B** | spec-organize test_checks pytest | `skills/spec-organize/tests/test_checks.py`。覆盖 PRD-F4 | 通过 2026-12-25 |
-| **TST-C** | auto-tdd + bug SKILL smoke | 还没有这个测试（QUES-K）。覆盖 PRD-F1、PRD-F2 | 未跑 |
+| **TST-C** | auto-tdd + bug SKILL smoke | 不在本 feature 测，两个 skill 归 skill-factory 规定（QUES-K） | 不适用：由 skill-factory 规定 |
 
 TST-D 到 TST-V 和需求对照表在[工具分篇](quality-automation-test-plan-tooling.md)里；QUES 在 design 里。
 
@@ -35,3 +35,4 @@ Zero mechanical spec findings on committed tree.
 |---|---|---|
 | 0.1 | 2026-11-04 | Initial |
 | 0.2 | 2026-12-25 | 加了结果一栏，改正了三个用例的出处，链到新的工具分篇 |
+| 0.3 | 2026-12-25 | TST-C 标成不适用（QUES-K，agent 定的） |

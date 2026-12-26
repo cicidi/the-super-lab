@@ -48,7 +48,7 @@ PRD 入口里关于它们的需求，由别的 feature 的文档满足：
 
 - PRD-A（auto-tdd 在真实的接缝上走红绿循环）和 PRD-F1（auto-tdd 的流程）由 skill-factory 的子 feature auto-tdd 规定。
 - PRD-F2（bug 这个 skill）由 skill-factory 的子 feature bug 规定。
-- PRD-B（一遍找茬式的 spec-review）和 PRD-F3（spec-review 这个 skill，和存放标准的 spec-organize 配对）由 SDD 的 skill 契约规定。本 feature 贡献的是上表里点到的那两个机制。
+- PRD-B（改 spec 的提交带审查记录）和 PRD-F3（spec-review 这个 skill，和存放标准的 spec-organize 配对）由 SDD 的 skill 契约规定。本 feature 贡献的是上表里点到的那两个机制。
 
 本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 QUES-N。
 
@@ -103,7 +103,7 @@ CI 只跑这些测试的一部分（QUES-C）。
 评测和文档标准的术语在 [SDD 的术语表](../../spec-driven-development/design/spec-driven-development-design.md#glossary)里；本设计每个分篇用到的词，在第一次出现的地方解释。
 
 PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。
-标准不允许编号里有数字，而编号又不能改名，所以它们原样保留，并作为问题记下来（QUES-D）。
+标准不允许编号里有数字，而编号又不能改名，所以它们原样保留，检查也不报它们（QUES-D）。
 新的需求编号接着用字母，并跳过 F 和 N，这样新编号不会被看成旧编号的前半截。
 
 有子问题的 design 通常带一张「子问题归属」表，写明每个子问题由谁定。
@@ -160,3 +160,4 @@ PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建：DSGN-X、几个共同的章节，以及 QUES-B 到 QUES-O |
 | 0.2 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
+| 0.3 | 2026-12-25 | 跟上 QUES-D、QUES-J 的回答（agent 定的） |

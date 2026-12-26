@@ -67,7 +67,7 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 **PRD-H 触发时检查 hook。** hook 指 IDE 在固定时机自动运行的脚本。
 用户要求两个 skill"trigger 的时候都默认检查有没有hook"，没有就提示用户安装（ses_1417bab9，2026-06-23）。
 用户补充：hook 是全局的，Claude Code 和 OpenCode 都要装；数据是项目级的（同一会话）。
-2026-11-24 起 Heal 先检查并告诉用户；要不要注册仍待用户决定，见 design 的 QUES-D。
+2026-11-24 起 Heal 先检查并告诉用户；用户明确要求时才注册，见 design 的 QUES-D 和 DSGN-G。
 
 **PRD-I 分析结果写进项目的 CLAUDE.md。** 用户要求 self-analyze"分析当前project 下面的trace 然后总结"。
 总结要"放到当前project level 的claude.md"（ses_1417bab9，2026-06-23）。
@@ -81,7 +81,7 @@ PRD-B、PRD-C、PRD-D 的规则搬到 find-unknowns 的 DSGN-Q。PRD-A 的三条
 
 ## Out of Scope
 
-功能需求、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
+管理 feature 的工作上下文、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）；功能请求可以用 Report 提（design 的 QUES-G）。
 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
@@ -100,3 +100,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | 2026-12-12 | spec-review 后：Overview 注明找根因交给 research |
 | 2026-12-12 | find-unknowns 的 IMPL-C 实现：Overview 改成两条分支 |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-25 | PRD-H 和 Out of Scope 跟上 design 的 QUES-D、QUES-G：明确要求才注册 hook，功能请求由 Report 提。是 agent 的选择，不是用户定的 |

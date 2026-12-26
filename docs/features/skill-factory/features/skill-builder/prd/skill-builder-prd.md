@@ -80,7 +80,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 ## Out of Scope
 
 运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。
-导入时是否审查 skill 内容的安全性，对话里没有提过，属于 UNKNOWN，记在 design 的 QUES-B。
+导入时是否审查 skill 内容的安全性，用户没有提过；agent 定为导入前先读一遍，有危险的指令就问用户（design 的 QUES-B）。
 
 ## Resources Needed
 
@@ -97,3 +97,4 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | 2026-12-14 | PRD-F：导入的单独存到 `import-skills/`，带许可文件（ARD-N） |
 | 2026-12-25 | 新增 PRD-J：新建和修改 skill 先改规格（skill-factory 的 ARD-J） |
 | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；PRD-A 的入口是 `/skill-builder` |
+| 2026-12-25 | Out of Scope：导入前先读一遍内容（design 的 QUES-B，agent 按用户「别再问我了」定） |

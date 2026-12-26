@@ -84,7 +84,7 @@ prompt 还规定：不许改分配范围以外的文件，做完返回改动摘�
 
 本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/multi-model-team/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
-图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「不再适用」表示移除前的 `SKILL.md` 没有说这个分支怎么走，skill 已移除，不再补（skill-factory 的 ARD-L）。
 
 ### Phase 1 和 Phase 2：Analyze（分析）和 Split（拆分）
 
@@ -151,7 +151,7 @@ flowchart TD
   abs["architect 把这个子任务<br/>接过来自己做"]
   all{"所有子任务都完成了吗？"}
   toReview(["转到：Phase 4：Review"])
-  open(["SKILL.md 没有写"])
+  open(["不再适用：这个 skill 已移除，<br/>移除前没有定下这一步"])
   start --> take
   take --> dep
   dep -->|"否"| prompt
@@ -193,7 +193,7 @@ flowchart TD
   minor["architect 直接修掉"]
   mod["带着具体的意见重新派发 worker<br/>（重试一次）"]
   major["带着发现的问题上报给用户"]
-  open(["SKILL.md 没有写"])
+  open(["不再适用：这个 skill 已移除，<br/>移除前没有定下这一步"])
   toInt(["转到：Phase 5：Integrate"])
   start --> r1
   r1 --> r2
@@ -274,15 +274,15 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 触发语要不要只留用户选的大任务一类（PRD-E）？ | SKILL.md 还列了"use the team"等显式说法 | cicidi | no |
-| QUES-B | 失败处理只要工人重试（PRD-F），还是保留重派、接手、上报用户等多级后备？ | SKILL.md 全都写了（ARD-E） | cicidi | no |
-| QUES-C | 配置示例要不要改成用户实际用的 `zai-coding-plan/glm-5.2`？ | 已改为 `zai-coding-plan/glm-5.2`（ARD-J） | cicidi | no |
-| QUES-D | 在 Claude Code 里怎么用这个 skill？ | SKILL.md 只写了 opencode | cicidi | no |
-| QUES-E | 工人重试时用同一个 prompt，还是调整做法？ | 阶段三和测试场景 3 说法不一致 | cicidi | no |
-| QUES-F | 拆分后先让用户批准，是否符合用户意图？ | agent 写入，用户没有逐条确认（ARD-C） | cicidi | no |
-| QUES-G | 用什么可量化的指标判断这个 skill 好用？ | UNKNOWN，也没有实际调用记录 | cicidi | no |
-| QUES-H | 架构师模型要不要换成 glm-5.3 或 glm-5.4？ | 2026-11-24 的 `opencode models` 在 zai-coding-plan 下只列出 5.3、5.4，没有 5.2。已答：换成 glm-5.4，测试请求通过（ARD-K） | cicidi | no |
-| QUES-I | 拆分被否决、改过一次后，还要不要再批准（tracker #94）？`skills/multi-model-team/SKILL.md:115` "Do not proceed until approved"；`:117` 到 `:118` "iterate once with their feedback, then proceed" | 未定，SKILL.md 不改。这道闸由 agent 写入，用户没有逐条确认（ARD-C，另见 QUES-F）。按 `:117`：改一次就分派，第二版不经批准；按 `:115`：一直改到用户批准才分派 | cicidi | no |
+| QUES-A | 触发语要不要只留用户选的大任务一类（PRD-E）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：SKILL.md 还列了"use the team"等显式说法 | cicidi | no |
+| QUES-B | 失败处理只要工人重试（PRD-F），还是保留重派、接手、上报用户等多级后备？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：SKILL.md 全都写了（ARD-E） | cicidi | no |
+| QUES-C | 配置示例要不要改成用户实际用的 `zai-coding-plan/glm-5.2`？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：已改为 `zai-coding-plan/glm-5.2`（ARD-J） | cicidi | no |
+| QUES-D | 在 Claude Code 里怎么用这个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：SKILL.md 只写了 opencode | cicidi | no |
+| QUES-E | 工人重试时用同一个 prompt，还是调整做法？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：阶段三和测试场景 3 说法不一致 | cicidi | no |
+| QUES-F | 拆分后先让用户批准，是否符合用户意图？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：agent 写入，用户没有逐条确认（ARD-C） | cicidi | no |
+| QUES-G | 用什么可量化的指标判断这个 skill 好用？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：UNKNOWN，也没有实际调用记录 | cicidi | no |
+| QUES-H | 架构师模型要不要换成 glm-5.3 或 glm-5.4？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：2026-11-24 的 `opencode models` 在 zai-coding-plan 下只列出 5.3、5.4，没有 5.2。已答：换成 glm-5.4，测试请求通过（ARD-K） | cicidi | no |
+| QUES-I | 拆分被否决、改过一次后，还要不要再批准（tracker #94）？`skills/multi-model-team/SKILL.md:115` "Do not proceed until approved"；`:117` 到 `:118` "iterate once with their feedback, then proceed" | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 ARD-L）。原来的记录：未定，SKILL.md 不改。这道闸由 agent 写入，用户没有逐条确认（ARD-C，另见 QUES-F）。按 `:117`：改一次就分派，第二版不经批准；按 `:115`：一直改到用户批准才分派 | cicidi | no |
 
 ## Reversibility
 
@@ -300,3 +300,4 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 消除自相矛盾（tracker #94）：3 次重试都失败才上报（PRD-F）。重试用不用同一个 prompt 仍是 QUES-E；拆分被否决后要不要再批准没有改，新增 QUES-I |
 | 2026-12-25 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale |
+| 2026-12-25 | QUES-A 到 QUES-I 都写成不再适用：skill 已移除（skill-factory 的 ARD-L）；Flow 里两个「没有写」的出口改为不再适用。这是 agent 的选择，不是用户逐条定的 |

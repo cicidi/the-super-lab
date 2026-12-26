@@ -60,7 +60,8 @@ interfaces, not implementation details.
 1. Confirm interface changes needed
 2. Prioritize behaviors to test
 3. Design interfaces for testability
-4. Get user approval
+4. Get user approval. If the user does not approve, change the plan as they say
+   and ask again; write no test before approval
 
 ### Phase 2: Tracer Bullet
 
@@ -73,7 +74,9 @@ interfaces, not implementation details.
 For each remaining behavior:
 1. RED — write the next test, confirm it fails
 2. GREEN — write minimal code to pass, one test at a time
-3. COMMIT — commit this green step now (see Incremental Commits below)
+3. COMMIT — commit this green step now (see Incremental Commits below). When one
+   of the Basic TDD MUST gates below about the test or the code is not met, fix
+   that and rerun the tests before you commit
 4. Never anticipate future tests
 5. Keep tests focused on observable behavior
 
@@ -84,6 +87,9 @@ After ALL tests pass:
 2. Deepen modules (SOLID)
 3. Run tests after each refactor step
 4. Never refactor while RED
+
+A test still fails? Do not refactor. Fix it first; if you cannot, tell the user
+which tests fail and stop.
 
 **Anti-pattern:** Horizontal slicing (writing all tests first, then all code).
 Always vertical slicing — one test, one implementation, repeat.
@@ -98,8 +104,8 @@ Always vertical slicing — one test, one implementation, repeat.
 
 ### The test-plan (both modes)
 
-The test-plan is part of the delivery (SDD ARD-CZ). When the feature has one
-under `docs/features/`:
+The test-plan is part of the delivery (SDD ARD-CZ). When the feature has none
+under `docs/features/`, skip this section. When it has one:
 
 - **Plan:** each behavior you are about to test has a `TST-*` case that names its
   test. Add the missing cases with /spec-write.
@@ -115,7 +121,8 @@ under `docs/features/`:
 ## Branch B: Auto TDD — Multi-Agent Continuous Loop
 
 Four specialized agents in a self-sustaining loop. The loop continues until
-all four Completion Criteria below are met.
+all four Completion Criteria below are met. The four agents are roles that you
+play in turn; start subagents for them only when the user asks.
 
 ### Agent A — Implementation
 
@@ -131,10 +138,13 @@ test, write 2-3 variant tests by changing one dimension.
 2 different models. Same variant protocol.
 Tier 2 calls real models and costs money: ask the user once before the first
 Tier 2 run. If they decline, skip it and say so in the report (ARD-M).
+When the code under test holds no conversation (a plain function, an API), there
+is no user to play: skip Tier 2 and say so in the report.
 
 **Tier 3 — Quality Judge:** Run by Agent D (below), not by Agent B.
 Turn-by-turn analysis of response quality, error detection, multi-turn
-coherence. Score 1-10.
+coherence. Score 1-10. When there is no conversation, judge the output and the
+error handling against the spec instead, with the same score.
 
 ### Agent C — Arbitration Judge
 
@@ -149,7 +159,8 @@ specific recommendations. Sign-off required for completion.
 ### Completion Criteria
 
 ALL of: todo list empty, every tier that ran passes (Tier 2 is skipped when
-the user declined it, ARD-M), Agent-D quality judge signs off,
+the user declined it, ARD-M, or when there is no conversation to test),
+Agent-D quality judge signs off,
 contrarian review produces zero CRITICAL + HIGH gaps. The contrarian review
 is `/spec-review` (it absorbed contrarian-review): run its Quick Scan and
 count level 5 (Critical) and level 4 (Important) findings as CRITICAL + HIGH
@@ -160,9 +171,9 @@ when fixing code, also fix specs and skills that allowed the bug.
 
 - **Commit incrementally** after every green step and every fix (see
   Incremental Commits above).
-- **Self-audit every 30 minutes.** Check whether the work is done. If not,
-  keep going; if there was no progress in the last interval, analyze why and
-  add corrective tasks. The agent may add tasks to its own todo list.
+- **Self-audit every 30 minutes.** Check whether the work is done. If it is,
+  go to the Completion Criteria. If not, keep going; if there was no progress in
+  the last interval, analyze why and add corrective tasks. The agent may add tasks to its own todo list.
 
 ## Quality Gates
 

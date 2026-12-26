@@ -81,7 +81,8 @@ B4 按复杂度分节展示设计，涵盖架构、组件、数据流、错误�
 仓库里有 `docs/features/spec-driven-development/` 时，把 B4 批准的设计交给 spec-write 写，格式由它负责（ARD-M）。
 其他仓库照旧写到 `docs/features/<feature>/design/<topic>-design.md`（ARD-A）。
 B6 自查：有没有 TBD/TODO 占位、前后矛盾、范围膨胀、说法含糊。
-B7 用户批准文档后，交给 spec-write 写实现计划（PRD-U、ARD-N）。
+B7 用户批准文档后，交给 spec-write，先写 test-plan 再写实现计划（PRD-U、ARD-N、QUES-G）。
+B4 有一节没批准时，按意见改好再讲一遍；B7 没批准时，改好并重做 B6 再问。批准之前不往下走。
 
 **DSGN-I 给别的 skill 调用（PRD-J、PRD-K）。** wayfinder 的接口表把 research 列为调研接口的默认实现。
 wayfinder 的调研 brief 以子 agent 调用，走查资料（DSGN-K）；它的访谈类 brief 点名访谈方法（wayfinder 的 ARD-M）。SDD 把它列为发现盲区的工具之一，走 Branch A。
@@ -123,6 +124,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 无人在场是运行条件，不是一类目的：先照常判断目的，再按无人在场的规则做（ARD-W）。
 无人在场时，查资料按 DSGN-K；查 bug：快速调试可以在本地修好再交回结果；深入调查查到根因就交回报告，到了 PRD-AC 的量还没查到，就交回查过的内容和阻塞项；访谈和小测验交回“需要有人在场”；比较方案只交回推荐和取舍。
 目的看不出来时先看现有上下文，再最多问两道选择题：第一题问目的，第二题只在还缺一个关键信息时问（PRD-X）。
+目的清楚、对象不清楚，又无人在场时，不替用户挑一个，交回「缺少对象」和找过哪些地方。
 选定后用一行说明方法、依据和要查的来源，然后直接开始（PRD-Y）。有多个目的时按顺序做（PRD-Z）。判断的先后顺序见 QUES-N。
 
 **DSGN-P 方法文件（ARD-O）。** 方法文件放在 `skills/research/` 顶层，文件名大写，共六份。
@@ -140,6 +142,10 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 深入调查只出报告，不改线上的东西，也不自动提 issue（PRD-AB）；停止标准见 PRD-AC。
 它不做分流和找先例，但接受“待验证的假设”作为输入。报告按 `report` 文档类型的八节来写（spec-driven-development 下 document-standard 的 DSGN-O）。
 报告存到所属 feature 的 `report/` 目录，一件事一个文件，默认只留本地，用户明说要提交的那一份才提交。
+第一轮假设全被否定时，带着测试结果提第二轮。先列证据、再提假设这几条没满足时，先补齐，不验证也不修。
+无人在场又推不出时间窗时，只按 ID 查，把缺的时间窗写进 Unknowns；连 ID 也没有，就写「没能确定」的报告并列为阻塞项。
+到上限停下来问以后，用户说继续或给了新线索，就从头计上限；用户说停，就写「没能确定」的报告。
+报告缺证据或时间线时先补，查不到的写 UNKNOWN 和试过什么。
 写报告之前和 DSGN-K 一样，先检查目标目录是否被 git 忽略，因为报告里有线上的 ID 和日志。找不到所属 feature 时存到 `docs/state/research/` 并说明（PRD-T）。
 线上的问题不改代码、不提交，本地也不改。请求没说是线上还是开发、也看不出来时：有人在场就问这一个问题，无人在场按线上处理。快速调试只在用户或调用方要求时才提交（agent 定，ARD-W）。用户要求提 issue 时，issue 里不带线上的 ID、日志和客户数据，除非用户说要带（agent 定，ARD-W）。
 
@@ -147,6 +153,8 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 规则是：事实自己查，决定才问用户；一次一题，每题带推荐答案。
 问多深有两档：默认按改错的代价定；用户说 grill，或 wayfinder 的 grilling brief 调用时，追问到双方理解一致为止（ARD-W）。
 领域建模是可选步骤，调用独立的 `domain-modeling` skill。
+总结得到确认后，做用户选的那一样（写设计或开始实现），两样都不要就停；这里不点名下一个 skill。
+实现中碰到和约定不一样的地方：现有代码能回答的，自己定并告诉用户；会改架构、API 或数据模型的，问一个问题（PRD-C、QUES-C）。
 出处写在 `INTERVIEW.md` 第一行的注释里：mattpocock/skills 的 grilling 和 grill-with-docs（MIT 许可），以及 Thariq Shihipar 的文章。`INTERVIEW.md` 还要带上游的版权行和许可声明，根 `SKILL.md` 的 metadata 加上 `source` 和 `source_url` 两个出处字段，它们在 ARD-F 合并时被删过（QUES-O、QUES-D）。
 
 **DSGN-S 来源（PRD-AD、PRD-AE、ARD-S）。** `SOURCES.md` 讲三种来源：以前的会话、仓库里的文档和代码、公开网络。
@@ -327,8 +335,7 @@ flowchart TD
   tell{"现在能确定对象了吗？"}
   unatt{"你是无人值守吗？"}
   ask[/"用一个直白的问题问它；它算作<br/>两个问题里的一个"/]
-  never["什么都不问"]
-  open(["SKILL.md 没有写"])
+  never(["结束：什么都不问，也不替用户挑；<br/>交回「缺少对象」和找过哪些地方"])
   back(["转到：分流：读方法文件<br/>并开始"])
   start --> look
   look --> tell
@@ -337,7 +344,6 @@ flowchart TD
   unatt -->|"否"| ask
   unatt -->|"是"| never
   ask --> back
-  never --> open
 ```
 
 ### Rules for gathering facts：查事实的规则（所有方法）
@@ -431,7 +437,9 @@ flowchart TD
   offer[/"提出可以接着做 design spec<br/>或实现"/]
   conf{"用户确认你们已经<br/>达成共同的理解了吗？"}
   noAct(["停止：不要按这个计划动手"])
-  open(["INTERVIEW.md 没有写"])
+  choice{"用户选哪一样？"}
+  goOn(["结束：接着做用户选的那一样；<br/>实现中的偏差见下一张图"])
+  neither(["结束：停在总结"])
   start --> pick
   pick --> factq
   factq -->|"是"| look
@@ -463,7 +471,31 @@ flowchart TD
   a3 --> offer
   offer --> conf
   conf -->|"否"| noAct
-  conf -->|"是（没有写）"| open
+  conf -->|"是"| choice
+  choice -->|"design spec 或实现"| goOn
+  choice -->|"都不要"| neither
+```
+
+### Interview：During implementation（实现中的偏差）
+
+按 `INTERVIEW.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：实现访谈定下的计划时，<br/>碰到和约定不一样的地方"])
+  big{"它会改变架构、API 约定<br/>或数据模型吗？"}
+  ask[/"只问一个问题，带上你推荐的答案；<br/>等用户回答"/]
+  clear{"现有代码的做法<br/>能给出答案吗？"}
+  self["自己定，并告诉用户：原来怎么约定、<br/>碰到了什么、定了什么、为什么"]
+  done(["结束：继续实现"])
+  start --> big
+  big -->|"是"| ask
+  big -->|"否"| clear
+  clear -->|"是"| self
+  clear -->|"否"| ask
+  self --> done
+  ask --> done
 ```
 
 ### Interview：Until you agree（直到双方一致）
@@ -582,15 +614,17 @@ flowchart TD
   own["写 docs/features/FEATURE/design/<br/>TOPIC-design.md：目的、设计决定、<br/>架构图、接口定义、<br/>错误处理、测试策略"]
   b6["Phase B6: Spec Self-Review（自查）：检查<br/>占位符（TBD、TODO）、前后是否一致、<br/>范围是否变大、有没有歧义"]
   b7{"Phase B7: Transition（交接）：用户<br/>批准写好的 spec 吗？"}
-  offer[/"提出可以接着写实现计划"/]
+  offer[/"提出可以接着写 test-plan<br/>和实现计划"/]
   want{"用户想要吗？"}
-  plan[["交给 spec-write skill<br/>来写（impl-plan）"]]
+  plan[["交给 spec-write skill 来写：<br/>先 test-plan，再 impl-plan"]]
   done(["结束"])
-  open(["COMPARE.md 没有写"])
+  fixSec["按用户的意见改这一节，<br/>再讲一遍"]
+  fixSpec["按用户的意见改 spec；<br/>批准之前不写计划"]
   start --> b4
   b4 --> ap
   ap -->|"是"| sec
-  ap -->|"否（没有写）"| open
+  ap -->|"否"| fixSec
+  fixSec --> b4
   sec -->|"是"| b4
   sec -->|"否"| b5
   b5 -->|"是"| sw
@@ -599,7 +633,8 @@ flowchart TD
   own --> b6
   b6 --> b7
   b7 -->|"是"| offer
-  b7 -->|"否（没有写）"| open
+  b7 -->|"否"| fixSpec
+  fixSpec --> b6
   offer --> want
   want -->|"是"| plan
   want -->|"否"| done
@@ -648,13 +683,14 @@ flowchart TD
   p1["Phase 1: Collect（收集）所有可能相关的信息：<br/>报错和完整的 stack trace、失败的测试或<br/>复现步骤、出错处周围的代码、git log、<br/>日志、配置、用户报告；先不要筛选"]
   p2["Phase 2: Reason（推理）：列出每一条证据；<br/>3-5 个可能的根因，按可能性排序；<br/>每个假设都连到具体的证据"]
   gate{"MUST 的几条都满足吗？先收集并列出证据，<br/>再提假设；每个假设都连到具体的证据；<br/>先有假设，再动手修"}
-  open(["DEBUG.md 没有写"])
+  fill["回到缺的那一步补齐；<br/>补齐之前不验证，也不修"]
   nextH{"Phase 3: Test Hypotheses（验证假设），<br/>按顺序：还有没验证的假设吗？"}
   t1["1. 定一个只针对这个假设的<br/>最小测试"]
   t2["2. 跑这个测试"]
   t3["3. 记下预期结果和实际结果"]
   res{"CONFIRMED 还是 REJECTED？"}
   two{"两轮假设<br/>都被否定了吗？"}
+  round2["带着第一轮的测试结果，<br/>提第二轮假设"]
   toDeep(["转到：Debug：Deep investigation<br/>（深入调查）"])
   skip{"Phase 4：用户只要原因，<br/>或者接下来要做 fix or rewrite<br/>这样的比较吗？"}
   rcEnd(["结束：跳过 Phase 4 和 Phase 5；<br/>交回根因，然后停止"])
@@ -674,7 +710,8 @@ flowchart TD
   p1 --> p2
   p2 --> gate
   gate -->|"是"| nextH
-  gate -->|"否（没有写）"| open
+  gate -->|"否"| fill
+  fill --> gate
   nextH -->|"是"| t1
   nextH -->|"否"| two
   t1 --> t2
@@ -683,7 +720,8 @@ flowchart TD
   res -->|"CONFIRMED：第一个被确认<br/>就停"| skip
   res -->|"REJECTED"| nextH
   two -->|"是"| toDeep
-  two -->|"否（没有写）"| open
+  two -->|"否"| round2
+  round2 --> p2
   skip -->|"是"| rcEnd
   skip -->|"否"| f1
   f1 --> f2
@@ -713,7 +751,9 @@ flowchart TD
   tw{"你能自己推出时间窗口吗？<br/>（一条消息发出的时间、<br/>一条记录上的时间戳）"}
   un{"你是无人值守吗？"}
   askTw[/"问时间窗口"/]
-  open(["DEBUG.md 没有写"])
+  hasId{"手里有 ID 吗？"}
+  noWin["不自己挑时间窗口：只按 ID 查，<br/>把缺的时间窗口写进 Unknowns"]
+  noId["停下：报告写 not determined，<br/>把缺的时间窗口列为 blocker"]
   n2["并行查各个来源，<br/>不要一个接一个地查"]
   s1["1. Collect（收集）：形成看法之前把所有数据<br/>来源查尽（日志、git log、PR、部署、指标、<br/>告警、消息、配置、环境和基础设施的<br/>改动）；先不要筛选"]
   hyp{"调用方交给你<br/>要验证的假设了吗？"}
@@ -734,7 +774,11 @@ flowchart TD
   tw -->|"是"| n2
   tw -->|"否"| un
   un -->|"否"| askTw
-  un -->|"是（什么都不问，<br/>其余没有写）"| open
+  un -->|"是：什么都不问"| hasId
+  hasId -->|"是"| noWin
+  hasId -->|"否"| noId
+  noWin --> n2
+  noId --> s4
   askTw --> n2
   n2 --> s1
   s1 --> hyp
@@ -773,7 +817,9 @@ flowchart TD
   info{"这时你手里有什么？"}
   askU[/"停下来问用户；附上<br/>你查过的所有东西"/]
   once["报告一次，然后继续"]
-  open(["DEBUG.md 没有写"])
+  reply{"用户怎么回答？"}
+  again(["结束：继续；上限从头计"])
+  giveUp(["转到：Debug：The report；<br/>写 Could not determine"])
   start --> keep
   keep -->|"是"| noLimit
   keep -->|"否"| lim
@@ -783,7 +829,9 @@ flowchart TD
   un -->|"否"| info
   info -->|"完全没有信息"| askU
   info -->|"有进展但没有结论"| once
-  askU --> open
+  askU --> reply
+  reply -->|"继续，或给了新线索"| again
+  reply -->|"不用查了"| giveUp
   once --> cont
 ```
 
@@ -797,7 +845,7 @@ flowchart TD
   start(["开始：Debug：The report（报告）"])
   w["一次事故一个文件；八节，按这个顺序：<br/>Summary、Timeline、Hypotheses、<br/>Root Cause、Fix、Prevention、Unknowns、<br/>Evidence Appendix"]
   gate{"MUST gate：报告里有<br/>证据和时间线吗？"}
-  open(["DEBUG.md 没有写"])
+  addEv["补上缺的；查不到的写 UNKNOWN<br/>和试过什么"]
   where{"调用方指定了位置吗？"}
   there["存到那里"]
   feat{"能看出这个问题<br/>属于哪个 feature 吗？"}
@@ -821,7 +869,8 @@ flowchart TD
   start --> w
   w --> gate
   gate -->|"是"| where
-  gate -->|"否（没有写）"| open
+  gate -->|"否"| addEv
+  addEv --> gate
   where -->|"是"| there
   where -->|"否"| feat
   feat -->|"否"| state
@@ -1143,7 +1192,6 @@ research 只当分流器而各 skill 保留、或全部写进一个文件：都�
 
 深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（DSGN-D、DSGN-G）。
 B7 依赖 spec-write，没装 spec-write 的环境里最后一步无法执行（ARD-N）。
-触发词里有 prototype，和独立的 prototype skill 重叠，见 QUES-H。
 Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人时不问，或在无人时卡住（DSGN-A）。
 方法文件不受 `tools/check_skills.py` 检查（DSGN-P）。`coworker memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
 
@@ -1162,21 +1210,21 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要加一条无人值守的"查资料"分支，产出带出处的 markdown，供 wayfinder 调用（PRD-J）？ | 已加 Branch C（ARD-M） | cicidi | no |
-| QUES-B | 要不要恢复实现后的小测验？ | 已照原样恢复为 Branch D，也可考刚讨论的话题（ARD-M） | cicidi | no |
-| QUES-C | 要不要恢复"实现中遇到偏差时再访谈"这一阶段（PRD-C 说每个阶段都访谈）？ | 合并时删除（ARD-F） | cicidi | no |
-| QUES-D | 要不要恢复 `source` 和 `source_url` 出处字段？ | 2026-12-12 已定：加回这两个字段，并带上游的版权行和许可声明（QUES-O、DSGN-R） | cicidi | no |
-| QUES-E | 停止条件"连续两次你看着办"要不要保留？ | agent 写入，用户没有确认（ARD-I） | cicidi | no |
-| QUES-F | B5 要不要改为交给 spec-write 写？ | SDD 仓库里交给 spec-write，其他仓库照旧（ARD-M） | cicidi | no |
-| QUES-G | B7 要不要先写 test plan 再写 impl plan？ | 用户要求"先写test plan 在写impl plan"（d8d2da7f）；B7 现在交给 spec-write 写实现计划，先后顺序没有写（ARD-N） | cicidi | no |
-| QUES-H | 触发词 prototype 和 prototype skill 重叠，归谁？ | prototype 仍是独立的 skill（ARD-O）；research 的触发词里要不要去掉这个词，还没有定 | cicidi | no |
+| QUES-A | 要不要加一条无人值守的"查资料"分支，产出带出处的 markdown，供 wayfinder 调用（PRD-J）？ | 已定：加 Branch C（ARD-M） | cicidi | no |
+| QUES-B | 要不要恢复实现后的小测验？ | 已定：照原样恢复为 Branch D，也可考刚讨论的话题（ARD-M） | cicidi | no |
+| QUES-C | 要不要恢复"实现中遇到偏差时再访谈"这一阶段（PRD-C 说每个阶段都访谈）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：恢复成一小节，写在 `INTERVIEW.md`：现有代码能回答的自己定并告诉用户，会改架构、API 或数据模型的问一个问题。依据是 PRD-C 和 commit 9e4fb21 的原文；不写 `implementation-notes.md` | cicidi | no |
+| QUES-D | 要不要恢复 `source` 和 `source_url` 出处字段？ | 已定：2026-12-12 加回这两个字段，并带上游的版权行和许可声明（QUES-O、DSGN-R） | cicidi | no |
+| QUES-E | 停止条件"连续两次你看着办"要不要保留？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留，不改。它仍是 agent 写入的规则（ARD-I），只用于默认深度；用户说 grill 时不适用 | cicidi | no |
+| QUES-F | B5 要不要改为交给 spec-write 写？ | 已定：SDD 仓库里交给 spec-write，其他仓库照旧（ARD-M） | cicidi | no |
+| QUES-G | B7 要不要先写 test plan 再写 impl plan？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：先写 test-plan，再写 impl-plan，两篇都交给 spec-write。依据是用户的原话"先写test plan 在写impl plan"（d8d2da7f）；两篇都从 design 来，互不依赖，所以和 pipeline 不冲突 | cicidi | no |
+| QUES-H | 触发词 prototype 和 prototype skill 重叠，归谁？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：归 prototype skill。research 的触发词里已经没有 prototype 这个词，不用再改 | cicidi | no |
 | QUES-I | 各分支要不要共用一套访谈规则（PRD-B）？ | 已定：访谈合成一个方法，写在 `INTERVIEW.md`（ARD-Q） | cicidi | no |
 | QUES-J | wayfinder 的接口表里还有一个叫 investigate 的接口，要不要改名（PRD-Q）？ | 已定：改名为 lookup，由 wayfinder 的规格记录 | cicidi | no |
 | QUES-K | 仓库里找不到所属 feature 时，Branch C 的结果写到哪里（PRD-T）？ | 已定：写到 `docs/state/research/<name>.md`，交回时说明（ARD-T） | cicidi | no |
 | QUES-L | 用“有没有设计文档”来区分两种调研，这个标准对不对（DSGN-M）？ | 已定：改为看自己这边有没有相关材料（DSGN-M、ARD-R） | cicidi | no |
 | QUES-M | wayfinder 让子 agent 把结果放在一次性的 `research/<name>` 分支，和 PRD-T 是否冲突？ | 已定：调用方指定的优先；wayfinder 的默认改为 feature 的 `raw/research/`，由 wayfinder 的规格记录 | cicidi | no |
-| QUES-N | 入口判断的先后顺序是：点名的方法、小测验、找根因、比较方案、查资料，都不像时按 PRD-X 追问，问完仍不清楚就按最可能的理解开始。这个顺序对不对（DSGN-O）？ | agent 提出，用户还没确认 | cicidi | no |
-| QUES-O | 上游 mattpocock/skills 是 MIT 许可。合并改写后，要不要附上游的版权声明原文（DSGN-R）？ | 按较严的做法：带上游的版权行和许可声明全文（上游 LICENSE 要求副本里带这两样）；agent 定，用户没有确认 | cicidi | no |
+| QUES-N | 入口判断的先后顺序是：点名的方法、小测验、找根因、比较方案、查资料，都不像时按 PRD-X 追问，问完仍不清楚就按最可能的理解开始。这个顺序对不对（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：就用 `SKILL.md` 表里的顺序：点名的方法、小测验、找根因、比较方案、查资料、理清想法。没有改 | cicidi | no |
+| QUES-O | 上游 mattpocock/skills 是 MIT 许可。合并改写后，要不要附上游的版权声明原文（DSGN-R）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持较严的做法：带上游的版权行和许可声明全文，因为上游 LICENSE 要求副本里带这两样 | cicidi | no |
 
 ## Reversibility
 
@@ -1201,3 +1249,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 消除自相矛盾（tracker #94）：深入调查里本地修放在哪一步（DSGN-Q；位置是 agent 定的，推断）；查资料只定一次探索或定向（DSGN-U）；小测验的“改动”指代码改动（DSGN-L） |
+| 2026-12-25 | Flow 补上 9 个「没有写」的分支：缺少对象、访谈得到确认、设计一节或 spec 没批准、查 bug 的五处（DSGN-H、DSGN-O、DSGN-Q、DSGN-R）。QUES-C、E、G、H、N、O 已定，其中 QUES-C 恢复了实现中的访谈，加一张图；已有答案的 QUES-A、B、D、F 标成已定。都是 agent 的选择，不是用户定的 |

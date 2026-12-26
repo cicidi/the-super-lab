@@ -28,7 +28,7 @@ Verify 一行最后写着「2026-12-25 运行」的，是当天实际跑过；�
 - 一个工具只写 [design](../design/quality-automation-design-scope-and-risks.md#implementation-decisions) 的「谁写什么」那张表里列的东西（PRD-M）。
 - CI 运行的就是开发者运行的那个脚本，不另加自己的检查（[决策记录](../decision-history/quality-automation-decision-history.md)的 ARD-A）。
 - 一个检查执行的规则要改时，先改 SDD 的文档，再在同一批改动里改检查模块、MUST 清单和样例。这是 SDD 的 impl-plan 的全局约束，本篇照用。
-- 缺口任务要等 cicidi 回答了它引用的未决问题才开始。问题在 [design 的 Open Questions](../design/quality-automation-design.md#open-questions) 里。
+- 缺口任务要等它引用的未决问题有了回答才开始；2026-12-25 时都已有回答。问题在 [design 的 Open Questions](../design/quality-automation-design.md#open-questions) 里。
 
 ## Acceptance Criteria
 
@@ -159,19 +159,19 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 ## IMPL-K — 让闸门检查每个 feature
 
-**状态：** 未开始：等 QUES-B 的回答
+**状态：** 未开始
 **依赖：** IMPL-F
 **挡住：** 无
 
 机械闸门和基线现在只检查 SDD 一个目录。
-这个任务让每个 feature 目录都被检查、都进基线，并且在检查整棵树时也看每个 feature 的文档类型齐不齐。
+这个任务让机械闸门对每个顶层 feature 目录各运行一次检查器，这样也会看文档类型齐不齐；基线不变（QUES-B）。
 2026-12-25 用 `run_spec_checks.py --summary` 对五个顶层 feature 目录逐个运行，每个都是 0 个问题，所以这个任务不用先补任何文档。
 
 **Verify:** 在任意一个 feature 目录里放一篇缺必备章节的文档，`./tools/run_sdd_mechanical.sh` 以非 0 退出并点出这篇文档；拿掉以后恢复通过。
 
 ## IMPL-L — CI 跑全部测试文件
 
-**状态：** 未开始：等 QUES-C 的回答
+**状态：** 未开始
 **依赖：** IMPL-F
 **挡住：** 无
 
@@ -183,32 +183,32 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 
 ## IMPL-M — 报出以数字结尾的编号
 
-**状态：** 未开始：等 QUES-D 的回答
+**状态：** 不做 2026-12-25（QUES-D 的回答：旧编号保留，检查不改）
 **依赖：** IMPL-A
 **挡住：** 无
 
 `ids` 检查现在不报 `PRD-F1` 这样的编号，而标准不允许编号里有数字。
 这个任务让它报。
 检查一改，现有的这类编号都会被报出来，所以要先把它们换掉：本 feature PRD 入口的五个；discovery-research 和 downstream-delivery 两个 feature 的 PRD 里的九个，以及这两个 feature 的 design 分篇和 impl-plan 里引用它们的地方；还有本 feature test-plan 工具分篇的 Traceability 表。
-别的 feature 的编号属于那个 feature，要在那边各自改。编号能不能改名、要不要留新旧对照表，等 QUES-D 的回答。
+别的 feature 的编号属于那个 feature，要在那边各自改。QUES-D 已定：编号不改名，所以本任务不做。
 
 **Verify:** 给 `ids` 检查加一个含 `PRD-F1` 的反例，`python3 tools/run_neg_fixtures.py` 通过，反例个数比现在多 1；上面说的编号都换掉以后，`python3 tools/run_spec_checks.py docs/features` 打印 `# findings: 0`。
 
 ## IMPL-N — 在一道闸门里运行 L1 内容检查
 
-**状态：** 未开始：等 QUES-E 的回答
+**状态：** 不做 2026-12-25（QUES-E 的回答：继续手工运行）
 **依赖：** IMPL-F、IMPL-I
 **挡住：** 无
 
 现在没有闸门运行 `tools/check_l1_delta.py`。
-这个任务按 cicidi 的回答，把它放进机械闸门或者某个钩子。
+这个任务原本要把它放进机械闸门或者某个钩子。
 放在哪一道闸门，决定了要给它哪两个版本：它默认拿 `HEAD~1` 和磁盘上的文件比，`--base` 和 `--head` 可以指定两个 commit。
 
 **Verify:** 做一个删掉了带编号条目、又没有在 decision-history 里写明原因的 spec 改动，选定的那道闸门拦下它并点出少了的编号。
 
 ## IMPL-O — CI 检查结论本身，不只是新不新鲜
 
-**状态：** 未开始：等 QUES-H 的回答
+**状态：** 未开始
 **依赖：** IMPL-E、IMPL-F
 **挡住：** 无
 
@@ -219,17 +219,18 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 
 ## IMPL-P — 让评测工具和配置、路径对上
 
-**状态：** 未开始：等 QUES-F、QUES-G 和 QUES-I 的回答
+**状态：** 未开始
 **依赖：** IMPL-E
 **挡住：** 无
 
 有三处对不上：`eval.yaml` 的大多数键没有工具读；生成的 spec 和报告写到的位置、运行的名字，和 SDD 的 test-plan 写的不一样；SDD 的 test-plan 里有几部分评测没有工具。
-这个任务按 cicidi 的回答，改工具，或者改 SDD 的文档，让两边说同一件事。改 SDD 的文档属于 SDD，要走那边的流程。
+按 QUES-F、QUES-G、QUES-I 的回答，工具不变：改 `eval.yaml` 里关于 `SDD_EVAL_REPO` 的注释，再改 SDD 的 test-plan 和手册。这些文件归 SDD，走那边的流程。
 
-**Verify:** `eval.yaml` 里每个键要么有工具读（改它的值，工具的行为跟着变），要么已经删掉；SDD 的 test-plan 写的输出位置，和工具实际写的位置一致。
+**Verify:** `eval.yaml` 不再说 `SDD_EVAL_REPO` 能覆盖 `target.repo`；SDD 的 test-plan 写的输出位置，和工具实际写的位置一致，没有工具的几部分写明由人做。
 
 ## Change Log
 
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，IMPL-A 到 IMPL-P |
+| 0.2 | 2026-12-25 | 按 design 里 agent 定的回答：IMPL-K、IMPL-L、IMPL-O、IMPL-P 不再等回答，IMPL-M、IMPL-N 不做 |

@@ -75,7 +75,7 @@ Install required OCR libraries (one-time setup):
 
 ### For Chinese documents (PaddleOCR):
 
-PaddleOCR requires two packages. The CPU version is sufficient for
+PaddleOCR (version 3 or later) requires two packages. The CPU version is sufficient for
 most use cases and avoids heavy CUDA dependencies:
 
 ```bash
@@ -133,7 +133,8 @@ python3 -c "import easyocr; print('EasyOCR ok')" 2>&1 || echo "Install: pip inst
 ```
 
 At least one engine must be available. Install missing ones before
-proceeding (see Prerequisites).
+proceeding (see Prerequisites). If none works after installing, stop and
+show the user the install error.
 
 ### Step 1: Scan the target folder
 
@@ -146,7 +147,11 @@ ls -1v <folder>/*.{png,jpg,jpeg,gif,bmp,tiff,webp,heic,HEIC,heif,HEIF} 2>/dev/nu
 `ls -1v` sorts naturally (01 comes before 02, 10 before 100).
 If images use numbered filenames like `page_01.png`, `page_02.png`,
 this produces the correct page order. Confirm the order with the user
-before proceeding.
+before proceeding, and name every image that is missing or unreadable.
+
+If the user says the count or order is wrong, ask them to rename the files,
+move the extra images out, or give another folder; then list again. Do not
+rename or delete their images yourself.
 
 Expected image naming conventions:
 - `01.png`, `02.png`, ... (simple numbered)
@@ -156,46 +161,21 @@ Expected image naming conventions:
 
 ### Step 2: Run OCR
 
-For HEIC/HEIF photos, run `ocr.py` (it converts them first). The inline
-snippets below only read formats the OCR engines support directly.
-
-**English documents (EasyOCR):**
+Run the bundled `ocr.py` for every image format; it converts HEIC/HEIF first:
 
 ```bash
-python3 -c "
-import easyocr, sys
-reader = easyocr.Reader(['en'], gpu=True)
-for img in sorted(sys.argv[1:]):
-    result = reader.readtext(img)
-    text = ' '.join([item[1] for item in result])
-    print(f'--- {img} ---')
-    print(text)
-" <folder>/*.png
+python3 /path/to/ocr.py <folder> --lang en     # English (EasyOCR)
+python3 /path/to/ocr.py <folder> --lang zh     # Chinese (PaddleOCR)
 ```
 
-**Chinese documents (PaddleOCR):**
+It saves the raw OCR output to `<folder>/_raw_ocr_output.txt` and prints it.
+The first PaddleOCR run downloads its model files.
 
-```bash
-python3 -c "
-from paddleocr import PaddleOCR
-import sys
-ocr = PaddleOCR(use_angle_cls=True, lang='ch')
-for img in sorted(sys.argv[1:]):
-    result = ocr.ocr(img, cls=True)
-    text = ' '.join([line[1][0] for line in result[0]])
-    print(f'--- {img} ---')
-    print(text)
-" <folder>/*.png
-```
-
-PaddleOCR first run downloads model files (~15 MB) — subsequent runs
-are instant.
-
-**Mixed Chinese/English:** Use PaddleOCR with `lang='ch'` — it handles
-both well. Or run both engines and merge results (PaddleOCR keeps
-Chinese, EasyOCR fills English gaps).
-
-Save raw OCR output to `<folder>/_raw_ocr_output.txt` for reference.
+**Mixed Chinese/English:** Use `--lang zh` — PaddleOCR handles both well.
+Or run both engines: run `--lang zh`, rename the raw output to
+`_raw_ocr_output_zh.txt`, run `--lang en`, rename that one to
+`_raw_ocr_output_en.txt`, then merge them into `_raw_ocr_output.txt`
+(PaddleOCR keeps Chinese, EasyOCR fills English gaps).
 
 ### Step 3: LLM refinement
 
@@ -269,6 +249,7 @@ user before proceeding.
 - MUST handle missing/invalid image paths gracefully
 - MUST clean up any temp files if created
 - NICE: show a preview of the first image's OCR output before full run
+  (copy that image to a temp folder and run `ocr.py` there with `--lang`)
 - NICE: flag low-confidence OCR regions for manual review
 - NICE: preserve paragraph breaks from original document layout
 

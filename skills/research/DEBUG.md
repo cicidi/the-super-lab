@@ -53,12 +53,20 @@ List evidence and form hypotheses:
   - H2: ... — evidence: ...
   - H3: ... — evidence: ...
 
+Before Phase 3, check the MUST gates about evidence and hypotheses (see "Quality
+gates"). When one is not met, go back and add what is missing. Test nothing and
+fix nothing until then.
+
 ### Phase 3: Test Hypotheses
 
 For each hypothesis (test in order, stop at first confirmed):
 1. Define a minimal test that isolates this hypothesis
 2. Run the test
 3. Record expected vs actual → CONFIRMED or REJECTED
+
+When every hypothesis of the first round is rejected, go back to Phase 2 with what
+the tests showed and form a second round. When that round is rejected too, switch
+to deep investigation.
 
 ### Phase 4: Fix
 
@@ -89,6 +97,9 @@ several services), and for development bugs that "Choose the mode" sent here.
 - Use the IDs you were given and a time window to cut down what you search.
 - Work the time window out yourself, from the time a message was sent or the
   timestamp on a record. Ask for it only when you cannot work it out.
+- Unattended, and you cannot work the window out: do not pick one. Search by the
+  IDs alone and list the missing window under Unknowns. With no ID either, stop:
+  write the report with "not determined" and the missing window as a blocker.
 - Query the sources in parallel, not one after another.
 
 Narrowing sets the scope: which IDs, which time window. Inside that scope,
@@ -150,6 +161,9 @@ This applies to deep investigation only.
 
 - After roughly 15 to 20 minutes, or roughly ten dollars of spend, with **no
   information at all**: stop and ask the user. Attach everything you checked.
+  If the user says to go on or gives a new lead, continue and count the limit from
+  the start again. If the user says to stop, write the report with "Could not
+  determine".
 - With progress but no conclusion at that same point: report once, then
   continue.
 - You cannot see the spend. Estimate from the time you started and the number
@@ -179,6 +193,9 @@ One incident, one file. The report has eight sections, in this order:
 8. **Evidence Appendix** — evidence numbered `EV-A`, `EV-B`, …, each marked
    found or inferred, each with its source (a log line, a query, a URL,
    `path:line`, a commit).
+
+Before saving, check that the report has evidence and a timeline. Add what is
+missing; for what cannot be found, write `UNKNOWN` and what you tried.
 
 ### Where the report is saved
 

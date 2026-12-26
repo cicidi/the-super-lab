@@ -48,6 +48,9 @@ skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本�
 反模式：没有用户指示就去掉标记；为了格式改动块内文字。
 
 **DSGN-E 质量门。** MUST：任何编辑后受保护块保持原样；开始和结束标记成对出现。
+每次编辑含受保护块的文件之后，agent 把块内文字和编辑前的比一比（QUES-B）。
+块变了，或者标记不成对时，agent 把自己的改动改回去，不提交，并告诉用户。
+改回去不用 `git checkout` 或 `git restore`，因为文件里可能有用户没提交的内容。
 NICE：找出值得保护的段落，如 PRD 需求、架构决定、法律条款、安全策略（PRD-E）。
 
 **DSGN-F 标记写法与工具。** SKILL.md 教 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 这种基本写法（PRD-A）。
@@ -97,7 +100,8 @@ flowchart TD
   commit["提交"]
   leave["不提交，改动留在工作区"]
   done(["结束"])
-  open(["SKILL.md 没有写"])
+  undo["把自己的改动改回去<br/>（不用 git checkout 或 git restore）"]
+  failed(["停止：不提交，<br/>告诉用户发生了什么"])
   start --> a1
   a1 --> several
   several -->|"否"| a2
@@ -105,7 +109,8 @@ flowchart TD
   a2 --> paired
   a2n --> paired
   paired -->|"是"| a3
-  paired -->|"否（没有写）"| open
+  paired -->|"否"| undo
+  undo --> failed
   a3 --> yes
   yes -->|"是"| commit
   yes -->|"其他情况"| leave
@@ -149,13 +154,15 @@ flowchart TD
   edit["只在保护块之外<br/>修改或添加内容"]
   same{"MUST：编辑之后<br/>保护块没有被改动？"}
   done(["结束"])
-  open(["SKILL.md 没有写"])
+  undo["把自己的改动改回去<br/>（不用 git checkout 或 git restore）"]
+  failed(["停止：不提交，<br/>告诉用户发生了什么"])
   start --> inside
   inside -->|"是"| stop
   inside -->|"否"| edit
   edit --> same
   same -->|"是"| done
-  same -->|"否（没有写）"| open
+  same -->|"否"| undo
+  undo --> failed
 ```
 
 ### 建议加保护
@@ -198,7 +205,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 
 ## Drawbacks
 
-规则只靠 agent 自觉遵守；普通编辑时没有工具拦截对块内的修改，见 QUES-B。
+规则只靠 agent 自觉遵守；普通编辑时没有工具拦截对块内的修改，只由 agent 自己比对（QUES-B）。
 每次加、减保护都要用户确认后才提交，多一步询问（ARD-G）。
 
 ## Risks and Mitigations
@@ -212,13 +219,13 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 加、减保护后要不要自动提交（PRD-D）？ | 先给用户看 diff，用户同意才提交（ARD-G） | cicidi | no |
-| QUES-B | 要不要在普通编辑时也自动检查块内是否被改（PRD-B）？ | 只有 walter-worker 合并时检查 | cicidi | no |
-| QUES-C | 带名字的标记 `PROTECTED:名字` 要不要写进 SKILL.md（PRD-A）？ | 写进 SKILL.md，结束标记用同一名字（ARD-H） | cicidi | no |
-| QUES-D | 迁移时为什么没按"skill create 新建"重写（PRD-G）？ | UNKNOWN；a5dcc4e 基本是原版 | cicidi | no |
-| QUES-E | `name` 与正文标题不一致，要不要统一（PRD-H）？ | 已统一成 `doc-protect`（2026-12-25）：名字不加前缀（skill-factory 的 ARD-G；0082 已被划掉），3395648 改了 `name`、漏了标题（ARD-C） | cicidi | no |
-| QUES-F | 为什么留在个人目录，而不是公开的 `skills/`（PRD-F）？ | UNKNOWN（ARD-D、ARD-E） | cicidi | no |
-| QUES-G | frontmatter 写 `compatibility: opencode`，它也装进 Claude Code，要不要改？ | 当前没改 | cicidi | no |
+| QUES-A | 加、减保护后要不要自动提交（PRD-D）？ | 已定：先给用户看 diff，用户同意才提交（ARD-G） | cicidi | no |
+| QUES-B | 要不要在普通编辑时也自动检查块内是否被改（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加程序。agent 每次编辑后自己比对块内文字，不对就改回去（DSGN-E）；walter-worker 合并时的检查照旧 | cicidi | no |
+| QUES-C | 带名字的标记 `PROTECTED:名字` 要不要写进 SKILL.md（PRD-A）？ | 已定：写进 SKILL.md，结束标记用同一名字（ARD-H） | cicidi | no |
+| QUES-D | 迁移时为什么没按"skill create 新建"重写（PRD-G）？ | UNKNOWN；a5dcc4e 基本是原版。留着：当时的原因只有用户知道，现在的做法不受影响 | cicidi | no |
+| QUES-E | `name` 与正文标题不一致，要不要统一（PRD-H）？ | 已定：已统一成 `doc-protect`（2026-12-25）：名字不加前缀（skill-factory 的 ARD-G；0082 已被划掉），3395648 改了 `name`、漏了标题（ARD-C） | cicidi | no |
+| QUES-F | 为什么留在个人目录，而不是公开的 `skills/`（PRD-F）？ | UNKNOWN（ARD-D、ARD-E）。留着：当时的原因只有用户知道；位置先不变 | cicidi | no |
+| QUES-G | frontmatter 写 `compatibility: opencode`，它也装进 Claude Code，要不要改？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要改，写成 `claude-code,opencode`，因为它也装进 Claude Code | cicidi | no |
 
 ## Reversibility
 
@@ -234,3 +241,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | agent-job-tracker#94：正文标题改回 `doc-protect`，和 `name` 一致；DSGN-G 和 QUES-E 跟着改 |
+| 2026-12-25 | 补上 Flow 里没有写的两个分支（检查不通过时改回自己的改动，不提交，告诉用户）；QUES-B、QUES-G 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-D、QUES-F 留着 |

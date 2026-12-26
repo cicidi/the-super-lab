@@ -46,7 +46,7 @@ impl-plan 是规格里的实现计划，它的每个任务有一个 `IMPL-` 开�
 ### DSGN-C — 链上有哪些 skill
 
 这条链现在用七个 skill。
-[PRD](../prd/downstream-delivery-prd.md) 的 Overview 只点了 spec-ingest、spec-ticket、implement 三个的名字（QUES-C）。
+[PRD](../prd/downstream-delivery-prd.md) 的 Overview 点了这七个的名字（QUES-C）。
 
 | skill | 源目录 | Claude Code 里的包 | 在链上做什么 | 它自己的 design，步骤看 Flow 一节 |
 |---|---|---|---|---|
@@ -130,9 +130,9 @@ spec-ticket 的几项检查有夹具测试：`skills/spec-ticket/tests/fixtures/
 
 其余的事都由 agent 自己做：拆条目和分类，定写进哪个文件，建工单和连依赖，挑下一张工单，认领，标完成，写交接。
 
-### DSGN-G — 最后一步有两种写法
+### DSGN-G — 最后一步走 implement
 
-写代码这最后一步，两处文件写的不一样。
+写代码这最后一步从 implement 进（QUES-A）。2026-12-25 核对时，两处文件写的不一样。
 
 - wayfinder 的 SKILL.md 的 Pipeline 一行写的是：wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd。wayfinder design 的 DSGN-L 和 skill catalog 的 DSGN-AI 也这样写。
 - `import-skills/implement/SKILL.md` 说工单由 implement 来做，写代码这一步转给 auto-tdd。`skills/SDD-DELIVERABLES.md` 的表里也写 implement「照工单构建，并让工单的状态跟上」。
@@ -140,7 +140,7 @@ spec-ticket 的几项检查有夹具测试：`skills/spec-ticket/tests/fixtures/
 两种写法在「谁写代码」上不矛盾：都是 auto-tdd 写（implement design 的 DSGN-H；[implement 的 ARD-F](../../skill-factory/features/implement/decision-history/implement-decision-history.md#ard-f)）。
 差别在工单和进度标记。认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；`skills/auto-tdd/SKILL.md` 里没有工单、认领、tracker 这些内容，它只写自己跑过的测试用例的结果。
 所以照第一种写法、从 spec-ticket 直接进 auto-tdd 时，工单没有人认领，做完也没有人关，impl-plan 的任务状态也没有人改。这是推断，依据是上面两个文件各写了什么；有没有实际发生过是 UNKNOWN。
-哪一种写法算数，记成 QUES-A。
+所以以第二种写法为准。第一种写法由 wayfinder 自己的规格和 `SKILL.md` 改过来。
 
 ### DSGN-H — 合并以后：spec-publish
 
@@ -150,7 +150,7 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 它不搬动、不复制、也不修改项目的规格文件。
 
 链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 `SKILL.md` 都没有提它；`skills/SDD-DELIVERABLES.md` 只在 skill 清单里列了它。
-所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），合并以后由谁来发布，没有文件写明（QUES-G）。
+所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），由做完合并的那个会话运行 spec-publish，用户也可以自己叫（QUES-G）。
 
 ## 需求对照
 
@@ -163,7 +163,7 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | PRD-B：implement 遵守 impl-plan 的任务 | 做到。implement 按工单干活，一张工单对应一个 `IMPL-*` 任务；它还把任务的状态写回 impl-plan（DSGN-D 第 6、10 步） | 没有 |
 | PRD-F1：spec-ingest 把对话或文件分到文档类型，spec-write 写规格 | 做到（DSGN-D 第 1 到 3 步） | TST-A |
 | PRD-F2：spec-ticket 为每个 IMPL 开一张工单 | 做到，但状态是已完成或不做的任务不开工单（DSGN-D 第 5 步） | TST-C |
-| PRD-F3：implement 用 verification skill 执行任务 | 没有照字面做到。implement 的 `SKILL.md` 没有提任何叫 verification 的 skill；它做的验证是最后跑一次全部测试，再做代码审查（QUES-B） | TST-B，按现在的文件它会不通过 |
+| PRD-F3：implement 执行任务，最后跑一次全部测试，再做代码审查 | 做到（DSGN-D 第 7、8 步；QUES-B） | TST-B |
 | PRD-N1：用 spec-write 和 spec-organize，不用随意的路径 | 做到。spec-ingest 不写提交的文档，路径和文件名由 spec-write 按 spec-organize 的 `SPEC-STANDARD.md` 定（`skills/spec-ingest/SKILL.md` 的 Hard rules 一节） | 没有 |
 
 ## Change Log
@@ -174,3 +174,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「规格随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 QUES-H（标题和目录的名字）和 QUES-I（DSGN-A 里阶段的说法） |
 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
 | 2026-12-25 | DSGN 表里 spec-ticket 一行：阻塞检查也读子 feature 的入口 design（spec-ticket 的 ARD-U） |
+| 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-G 的回答；都是 agent 的选择，不是用户定的 |

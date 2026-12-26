@@ -105,7 +105,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 「只改了任务状态和测试结果」由工具自己判断：把标记拿掉以后新旧两版一样，并且新标记的写法合乎标准，用的是 `marks` 这个检查模块里的函数（commit `05d6c3a`）。
 
 钩子保证的是记录存在，不判断记录好不好。
-`Spec-Review:` 一行可以写 `skipped by user`，所以入口 PRD 里较早的 PRD-B（文档标成 `final` 之前要过一遍审查）不是钩子执行的那条规则（QUES-J）。
+`Spec-Review:` 一行可以写 `skipped by user`，PRD-B 写的就是这条规则（QUES-J）。
 
 ### DSGN-T — pre-push 钩子
 
@@ -203,10 +203,10 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 | 挡住什么 | 提交（经 `pre-commit` 钩子），和 workflow `Skills check`。 |
 
 它是对名字、链接和路径的静态检查，不运行任何 skill。
-本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现（QUES-K）。
+本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（QUES-K）。
 
 仓库根目录的 `tests/` 下有四个测试文件：`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
-没有钩子、脚本或 workflow 运行它们，包括 `Skills check` 这个 workflow；人用 `python3 -m pytest tests` 运行（QUES-C；它们为什么放在这个目录是 QUES-O）。
+没有钩子、脚本或 workflow 运行它们，包括 `Skills check` 这个 workflow；人用 `python3 -m pytest tests` 运行（QUES-C；它们留在这个目录，见 QUES-O）。
 2026-12-25 运行，34 个测试通过。
 
 ## Change Log
@@ -215,3 +215,4 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，DSGN-R 到 DSGN-W |
 | 0.2 | 2026-12-25 | `tests/` 下是四个测试文件、34 个测试：`test_spec_publish.py` 随旧脚本删除（spec-publish 的 ARD-D） |
+| 0.3 | 2026-12-25 | DSGN-S、DSGN-W 跟上 QUES-J、QUES-K、QUES-O 的回答（agent 定的） |

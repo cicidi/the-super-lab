@@ -37,18 +37,22 @@ audience 字段在 2026-08-02 从 ai-coworker 改为 walter-worker（commit 40a1
 ## Design
 
 **DSGN-A 扫描。** 读目标文字，找出语法、风格和措辞问题（PRD-A）。
+目标是 AI 写的英文；用户自己写的，只在用户指明那段文字时才改，规则相同（QUES-B）。
 
 **DSGN-B 分类。** 每个问题归入两类之一：语法类直接改，不提示；风格类用斜体标出，等用户审阅（PRD-B）。
 
 **DSGN-C 修改。** 修正直接写在原位置；小错的修正版替换原文，不加说明（PRD-B）。
 
 **DSGN-D 审阅。** 风格改动和原文并排显示，用户逐条接受或拒绝（PRD-B）。
+接受的，改动替换原文；拒绝的，或者用户没有回答的，原文不动。
 
 **DSGN-E 语法检查项。** 主谓一致、冠词 a 和 an、同一句内时态一致、单复数一致（PRD-A）。
 还查技术写作里常混的词：it's 和 its、affect 和 effect、关系从句里的 which 和 that。
 Oxford comma 指列举三项以上时 and 前面的逗号，统一加上。
+which 和 that、Oxford comma 算风格类，先给用户看，因为原文不算错（QUES-D）。
 
 **DSGN-F commit message 规则。** 用祈使语气，用 Conventional Commits 格式，标题不超过 72 个字符（PRD-D）。
+项目或它的 commit skill 另有规定时，以那边为准（QUES-C）。
 
 **DSGN-G 不改的内容。** 技术术语、变量名和函数名、故意简短的注释、正确但口语化的表达（PRD-C）。
 
@@ -79,8 +83,9 @@ flowchart TD
   s3["3. Apply：直接在原文里改；改好的文字<br/>替换原文，不加说明<br/>（语法问题自动改，不提示）"]
   fixed(["结束：小修改已经做完"])
   s4[/"4. Review：用斜体显示文风上的改动，<br/>并附上原文供对比"/]
-  ok{"用户确认还是拒绝？"}
-  open(["SKILL.md 没有写"])
+  ok{"用户对这一处<br/>确认还是拒绝？"}
+  take(["结束：这处改动替换原文"])
+  stay(["结束：原文不动"])
   start --> s1
   s1 --> commit
   commit -->|"是"| cm
@@ -93,8 +98,8 @@ flowchart TD
   kind -->|"文风"| s4
   s3 --> fixed
   s4 --> ok
-  ok -->|"确认（没有写）"| open
-  ok -->|"拒绝（没有写）"| open
+  ok -->|"确认"| take
+  ok -->|"拒绝，<br/>或者没有回答"| stay
 ```
 
 ## Testing Decisions
@@ -121,24 +126,24 @@ flowchart TD
 ## Drawbacks
 
 本 skill 不会自己运行，用户忘了调用就没有效果（ARD-G）。
-commit message 规则和 commit skill 都写了 Conventional Commits，两处可能说法不同，见 QUES-C。
+commit message 规则和 commit skill 都写了 Conventional Commits，两处说法不同时以 commit skill 为准（QUES-C）。
 
 ## Risks and Mitigations
 
 | 风险 | 缓解 |
 |---|---|
 | 静默修改改掉了用户有意的写法 | 只静默改语法类；术语、代码名和口语表达不改（DSGN-G） |
-| which/that、Oxford comma 这类偏风格的规则被当成语法静默改 | SKILL.md 没写它们属于哪一类，见 QUES-D |
+| which/that、Oxford comma 这类偏风格的规则被当成语法静默改 | 它们算风格类，先给用户看（QUES-D） |
 
 ## Open Questions
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | AI 写完 commit message 或 PR 后要不要自动运行（PRD-E）？ | 只能手动调用，description 已写明这一点（ARD-G） | cicidi | no |
-| QUES-B | 要不要也修正用户自己写的英文（PRD-A）？ | SKILL.md 只说 AI 写的文字；原意 UNKNOWN | cicidi | no |
-| QUES-C | commit message 格式以本 skill 还是 commit skill 为准（PRD-D）？ | 两处都写了 Conventional Commits | cicidi | no |
-| QUES-D | which/that 和 Oxford comma 算语法类还是风格类（PRD-B）？ | SKILL.md 没写 | cicidi | no |
-| QUES-E | 语法小错要不要像蓝图说的那样用斜体标出（PRD-B）？ | 蓝图写 Minor in italics，SKILL.md 写静默改 | cicidi | no |
+| QUES-A | AI 写完 commit message 或 PR 后要不要自动运行（PRD-E）？ | 已定：只能手动调用，description 已写明这一点（ARD-G） | cicidi | no |
+| QUES-B | 要不要也修正用户自己写的英文（PRD-A）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：默认只改 AI 写的；用户指明要改自己写的一段时也改，规则相同。用户当初的原意仍是 UNKNOWN | cicidi | no |
+| QUES-C | commit message 格式以本 skill 还是 commit skill 为准（PRD-D）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：以项目或它的 commit skill 的规定为准；没有规定时用本 skill 的格式 | cicidi | no |
+| QUES-D | which/that 和 Oxford comma 算语法类还是风格类（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：算风格类，先给用户看，因为原文不算错 | cicidi | no |
+| QUES-E | 语法小错要不要像蓝图说的那样用斜体标出（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不标，照 SKILL.md 现在的做法静默改（ARD-E） | cicidi | no |
 
 ## Reversibility
 
@@ -154,3 +159,4 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处可
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 补上 Flow 里没有写的两个分支（确认就替换原文，拒绝就不动）；QUES-B 到 QUES-E 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |

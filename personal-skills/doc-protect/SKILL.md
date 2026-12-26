@@ -4,7 +4,7 @@ description: |
   Use when the user wants to protect a section of a document from AI edits.
   Use when user says "never change this" or "lock this section".
 license: MIT
-compatibility: opencode
+compatibility: claude-code,opencode
 metadata:
   triggers:
     - protect this section
@@ -36,7 +36,8 @@ Spec: `docs/features/skill-factory/features/doc-protect/design/doc-protect-desig
 ### Adding Protection
 
 1. Ask: "Which section should be protected?"
-2. Add `<!-- PROTECTED -->` before and `<!-- END PROTECTED -->` after
+2. Add `<!-- PROTECTED -->` before and `<!-- END PROTECTED -->` after. The diff must
+   show only the marker lines, properly paired; if not, see When a check fails
 3. Show the user the diff and ask: "Commit this as `docs: protect {section name}`?"
 4. Commit only if the user says yes; otherwise leave the change uncommitted
 
@@ -47,6 +48,15 @@ Only the human can remove protection:
 2. Remove the markers
 3. Show the user the diff and ask: "Commit this as `docs: unprotect {section name}`?"
 4. Commit only if the user says yes; otherwise leave the change uncommitted
+
+### When a check fails
+
+After every edit of a file with a protected block, compare the block with its text
+before the edit. If the block changed, or the markers are not paired:
+
+1. Undo your own edit by editing the text back. Do not use `git checkout` or
+   `git restore`: the file may hold uncommitted work of the user
+2. Commit nothing, and tell the user what happened
 
 ### PROTECTED Block Format
 
