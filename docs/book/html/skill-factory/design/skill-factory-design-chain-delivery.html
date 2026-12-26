@@ -72,7 +72,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="链上的-skill-和交接">链上的 skill 和交接</h3>
-<h4 id="DSGN-BO"><a id="dsgn-bo"></a><a class="id-ref" href="#DSGN-BO">DSGN-BO</a> — 链上有哪些 skill</h4>
+<a id="dsgn-bo--链上有哪些-skill"></a><h4 id="DSGN-BO"><a id="dsgn-bo"></a><a class="id-ref" href="#DSGN-BO">DSGN-BO</a> — 链上有哪些 skill</h4>
 <p>这条链现在用七个 skill。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
@@ -133,7 +133,7 @@
 </tbody></table></div>
 <p>to-spec 和 to-tickets 两个 skill 已经不存在，它们在 2026-11-24 被 spec-ingest 和 spec-ticket 取代（<a href="../features/spec-ingest/decision-history/spec-ingest-decision-history.html#ard-e">spec-ingest 的 ARD-E</a>；<a href="../features/spec-ticket/decision-history/spec-ticket-decision-history.html#ard-h">spec-ticket 的 ARD-H</a>）。 这条链的上游是 wayfinder，它在<a href="skill-factory-design-chain-before-spec.html">写规格之前的 skill 链</a>上。链上的审查用到 matt-code-review，它的源文件不在本仓库（skill catalog 的 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AH">DSGN-AH</a>）。</p>
 <p>包（plugin）是 Claude Code 安装 skill 的单位。Claude Code 把包名加在 skill 名字前面，例如 <code>/the-super-lab:spec-ticket</code> 和 <code>/mattpocock-skills:implement</code>；不带前缀的名字也能用。 源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节；<a href="../decision-history/skill-factory-decision-history.html#ard-i">ARD-I</a>）。 源目录分成 <code>skills/</code> 和 <code>import-skills/</code>，是 <a href="../decision-history/skill-factory-decision-history.html#ard-g">ARD-G</a> 定的。 implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包里。一个包里的 skill 不能用路径读另一个包里的文件，所以 implement 提到 spec-organize 的文件时只写 skill 名和文件名（<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Skill Dependencies 一节）。两个包一起安装（namespace 分篇的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>）。</p>
-<h4 id="DSGN-BP"><a id="dsgn-bp"></a><a class="id-ref" href="#DSGN-BP">DSGN-BP</a> — 每一次交接</h4>
+<a id="dsgn-bp--每一次交接"></a><h4 id="DSGN-BP"><a id="dsgn-bp"></a><a class="id-ref" href="#DSGN-BP">DSGN-BP</a> — 每一次交接</h4>
 <p>下表按发生的先后列出每一次交接。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>步</th>
@@ -235,7 +235,7 @@
 </tr>
 </tbody></table></div>
 <p>第 5 步的 tracker 是哪一个，spec-ticket 先问 walter-worker 的命令 <code>coworker tracker resolve</code>。这条命令用不了时才读 <code>tracker:</code> 一行，先读项目的 <code>CLAUDE.local.md</code>，再读 <code>~/.claude/CLAUDE.md</code>；两处都没有时用本地 tracker。wayfinder 和 implement 用同一个办法（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 3 步；提交 <code>49686d9</code>，2026-12-16）。 SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a>）。 本地 tracker 用于离线和测试，工单是仓库外 <code>~/.coworker/tracker/&lt;f&gt;/issues/</code> 下的 markdown 文件，不再放在 feature 的 <code>raw/state/</code> 目录里（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Adapters 一节里 local 小节）。 第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。 tracker 从不反过来写规格文档；第 10 步的标记是 implement 写的（同一节的末尾）。</p>
-<h4 id="DSGN-BQ"><a id="dsgn-bq"></a><a class="id-ref" href="#DSGN-BQ">DSGN-BQ</a> — 步骤之间的检查</h4>
+<a id="dsgn-bq--步骤之间的检查"></a><h4 id="DSGN-BQ"><a id="dsgn-bq"></a><a class="id-ref" href="#DSGN-BQ">DSGN-BQ</a> — 步骤之间的检查</h4>
 <p>下表列出一步做完、下一步开始之前要过的检查。「谁把关」一列写的是 skill 的说明，还是一段程序；只写在说明里的规则，靠 agent 照着做。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>在哪一步之前</th>
@@ -317,7 +317,7 @@
 </tr>
 </tbody></table></div>
 <p>这些规则里哪些有程序检查，implement design 的分篇 <a href="../features/implement/design/implement-design-ticket-status.html">ticket 状态</a> 的 DSGN-J-C 有一张更细的表。 spec-ticket 的几项检查有夹具测试：<code>skills/spec-ticket/tests/fixtures/</code> 下有六个夹具目录，其中 <code>blocking-ques</code> 和 <code>cycle</code> 两个是该停下的反例；本地运行的结果用 <a href="../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a> 对照期望清单。 三个 <code>SKILL.md</code> 里写没写这些 tracker 规则，有静态测试：<a href="../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a>，2026-12-25 在提交 <code>660a6b1</code> 上运行，4 个测试全部通过。</p>
-<h4 id="DSGN-BR"><a id="dsgn-br"></a><a class="id-ref" href="#DSGN-BR">DSGN-BR</a> — 人在哪里做决定</h4>
+<a id="dsgn-br--人在哪里做决定"></a><h4 id="DSGN-BR"><a id="dsgn-br"></a><a class="id-ref" href="#DSGN-BR">DSGN-BR</a> — 人在哪里做决定</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>要定的事</th>
 <th>skill 怎么做</th>
@@ -365,9 +365,9 @@
 </tr>
 </tbody></table></div>
 <p>其余的事都由 agent 自己做：拆条目和分类，定写进哪个文件，建工单和连依赖，挑下一张工单，认领，标完成，写交接。</p>
-<h4 id="DSGN-BS"><a id="dsgn-bs"></a><a class="id-ref" href="#DSGN-BS">DSGN-BS</a> — 最后一步走 implement</h4>
+<a id="dsgn-bs--最后一步走-implement"></a><h4 id="DSGN-BS"><a id="dsgn-bs"></a><a class="id-ref" href="#DSGN-BS">DSGN-BS</a> — 最后一步走 implement</h4>
 <p>写代码这最后一步从 implement 进，不从 spec-ticket 直接进 auto-tdd（入口 design 的 <a class="id-ref" href="skill-factory-design.html#QUES-M">QUES-M</a>）。 implement 把写代码转给 auto-tdd（implement design 的 <a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-H">DSGN-H</a>；<a href="../features/implement/decision-history/implement-decision-history.html#ard-f">implement 的 ARD-F</a>）。 原因在工单和进度标记：认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 没有这些内容，它只写自己跑过的测试用例的结果。 跳过 implement，工单就没有人认领，做完也没有人关。这是推断，依据是两个 <code>SKILL.md</code> 各写了什么；有没有实际发生过是 UNKNOWN。</p>
-<h4 id="DSGN-BT"><a id="dsgn-bt"></a><a class="id-ref" href="#DSGN-BT">DSGN-BT</a> — 合并以后：spec-publish</h4>
+<a id="dsgn-bt--合并以后spec-publish"></a><h4 id="DSGN-BT"><a id="dsgn-bt"></a><a class="id-ref" href="#DSGN-BT">DSGN-BT</a> — 合并以后：spec-publish</h4>
 <p>规格的 HTML 页面由 <code>python3 tools/build_sdd_site.py</code> 生成，生成的页面和 markdown 一起提交（<a class="id-ref" href="#DSGN-BQ">DSGN-BQ</a>）。 PR 合并以后，站点要更新到本机网站 <code>http://localhost:8099/specs/</code> 上，这一步用 spec-publish（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>）。 这个网站显示的是每个仓库的主检出，所以 spec-publish 先在主检出里运行 <code>git pull --ff-only</code>，必要时问用户要不要重建页面，再运行 walter-worker 的链接脚本，最后检查页面打得开（<a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 一节）。 它不搬动、不复制、也不修改项目的规格文件。</p>
 <p>链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 <code>SKILL.md</code> 都没有提它；<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 只在 skill 清单里列了它。 所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），由做完合并的那个会话运行 spec-publish，用户也可以自己叫（入口 design 的 <a class="id-ref" href="skill-factory-design.html#QUES-N">QUES-N</a>）。</p>
 <h3 id="change-log">Change Log</h3>

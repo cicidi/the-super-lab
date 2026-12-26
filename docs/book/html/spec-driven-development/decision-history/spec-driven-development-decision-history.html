@@ -634,27 +634,27 @@
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <a id="ard-dm"></a>
-<h4 id="ARD-DM"><a class="id-ref" href="#ARD-DM">ARD-DM</a> — 左侧目录默认全部收起</h4>
+<a id="ard-dm--左侧目录默认全部收起"></a><h4 id="ARD-DM"><a class="id-ref" href="#ARD-DM">ARD-DM</a> — 左侧目录默认全部收起</h4>
 <p><strong>原因。</strong> 用户 2026-12-26 在会话 fc763524 里要求：「HTML 的那些 spec 默认全部都是collapsed 的，不要 expand」。原来每一层都展开，文档多的 feature 一打开就是很长的一列。</p>
 <p><strong>规则。</strong> 每次打开一个页面，左侧目录里能展开的行都是收起的，正在看的页面所在的那一层也一样。点展开符号就展开。</p>
 <p><strong>代价。</strong> 换一页后目录又全部收起，在下层的页面里看不到当前页在目录中的位置。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-BI">ARD-BI</a> 和 <a href="#ard-cs">ARD-CS</a> 不变：序号、层级和样式都不改。</p>
 <a id="ard-dl"></a>
-<h4 id="ARD-DL"><a class="id-ref" href="#ARD-DL">ARD-DL</a> — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格</h4>
+<a id="ard-dl--spec-checks-归到-sdd-下spec-write-和-spec-review-各有规格"></a><h4 id="ARD-DL"><a class="id-ref" href="#ARD-DL">ARD-DL</a> — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格</h4>
 <p><strong>原因。</strong> 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。</p>
 <p><strong>规则。</strong> 第一，<code>docs/features/quality-automation/</code> 移到 <code>docs/features/spec-driven-development/features/spec-checks/</code>。编号不变，只删掉重复的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-A">PRD-A</a>、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 <a href="../../skill-factory/features/spec-write/design/spec-write-design.html">spec-write</a> 和 <a href="../../skill-factory/features/spec-review/design/spec-review-design.html">spec-review</a> 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（<a href="#ard-aj">ARD-AJ</a>）。</p>
 <p><strong>代价。</strong> 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。</p>
 <p><strong>放弃的方案。</strong> 把 quality-automation 并进 auto-tdd 和 bug：那两个 skill 和检查脚本没有关系。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 同意整张整理方案的原话：「可以，按这张表做，两个目录都删掉」。判分语料的做法是 agent 定的。</p>
 <a id="ard-dk"></a>
-<h4 id="ARD-DK"><a class="id-ref" href="#ARD-DK">ARD-DK</a> — 验收时 <span class="lvl lvl--must">MUST</span> 全过就通过，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 只列出来</h4>
+<a id="ard-dk--验收时-must-全过就通过没过的-shouldnice-只列出来"></a><h4 id="ARD-DK"><a class="id-ref" href="#ARD-DK">ARD-DK</a> — 验收时 <span class="lvl lvl--must">MUST</span> 全过就通过，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 只列出来</h4>
 <p><strong>原因。</strong> spec-review 验收做完的工作时，每条验收标准分 <span class="lvl lvl--must">MUST</span>（必须）、SHOULD（应该）、<span class="lvl lvl--nice">NICE</span>（最好）三级。<a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 <span class="lvl lvl--must">MUST</span> 标准都过就 ACCEPTED（通过）。<span class="lvl lvl--must">MUST</span> 全过、但有一条 SHOULD 或 <span class="lvl lvl--nice">NICE</span> 没过时，两句给出相反的结果（tracker #94，parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-H">QUES-H</a>）。</p>
 <p><strong>规则。</strong> 只有 <span class="lvl lvl--must">MUST</span> 标准 FAIL 或 MISSING 才 REJECTED。所有 <span class="lvl lvl--must">MUST</span> 标准都过就 ACCEPTED；没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 标准在报告里另列一张表，写状态和原因。<code>[SIGNED]</code> 标记只加在通过的标准上。</p>
 <p><strong>代价。</strong> SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。</p>
 <p><strong>放弃的方案。</strong> 任何一条不过就拒收：和术语表里「SHOULD 等同 <span class="lvl lvl--nice">NICE</span>，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「<code>[SIGNED]</code> 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。</p>
 <a id="ard-dj"></a>
-<h4 id="ARD-DJ"><a class="id-ref" href="#ARD-DJ">ARD-DJ</a> — 未决问题清单放在入口 design，表不计入行数上限</h4>
+<a id="ard-dj--未决问题清单放在入口-design表不计入行数上限"></a><h4 id="ARD-DJ"><a class="id-ref" href="#ARD-DJ">ARD-DJ</a> — 未决问题清单放在入口 design，表不计入行数上限</h4>
 <p><strong>原因。</strong> design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。</p>
 <p><strong>规则。</strong> 一个 feature 的未决问题清单放在入口 design（<code>&lt;f&gt;-design.md</code>）的 <code>## Open Questions</code> 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 <code>open_questions</code> 报错。算行数上限时，每篇文档第一个 <code>## Open Questions</code> 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。</p>
 <p><strong>改了哪一句。</strong> <a href="#ard-dh">ARD-DH</a> 写「别的 Mermaid 图、别的代码块和正文照常计入」，本条给它加一个例外，<a class="id-ref" href="#ARD-DH">ARD-DH</a> 其余不变。<a href="#ard-ao">ARD-AO</a> 写清单「只在一处列出」，本条写明这一处是入口 design。</p>
@@ -662,21 +662,21 @@
 <p><strong>放弃的方案。</strong> 让 spec-ticket 把分篇也读一遍：agent 2026-12-25 提出过，用户选了把清单放在入口文件。清单留在分篇、入口只留链接：就是出问题的做法。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「那确实应该指那个 dependency 和 open question 那东西确实都应该在主文档里。 然后这个表不算在那1000行文字里」。原话里的 dependency，agent 读成 impl-plan 里每个任务的「依赖」「挡住」两行：spec-ticket 读 <code>impl-plan/</code> 下的每个文件（同一文件的 Process 第 1 步），分篇里的也读得到，所以没有改动（这是 agent 的理解，还没有问用户）。把三个 feature 的清单搬进入口文件超过 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a> 的改动上限（每次不超过 10 行），这句话也是那次搬动的授权。</p>
 <a id="ard-di"></a>
-<h4 id="ARD-DI"><a class="id-ref" href="#ARD-DI">ARD-DI</a> — Flow 一节里，流程图就是正文</h4>
+<a id="ard-di--flow-一节里流程图就是正文"></a><h4 id="ARD-DI"><a class="id-ref" href="#ARD-DI">ARD-DI</a> — Flow 一节里，流程图就是正文</h4>
 <p><strong>原因。</strong> skill-factory 的 <a class="id-ref" href="#ARD-J">ARD-J</a> 让每个 skill 的 design 有 <code>## Flow</code> 一节，用流程图画出每一步和每个分支。按 <a href="#ard-ca">ARD-CA</a>，图里的事实正文都要再写一遍，同一件事就要改两处。</p>
 <p><strong>规则。</strong> design 的 <code>## Flow</code> 一节里，Mermaid 流程图就是正文：这一节可以只有图，图可以写正文没有重复的步骤和分支，「一张图不超过 9 个节点」的建议不适用。图和别处的正文矛盾，仍然算错。别的章节和别的图，<a class="id-ref" href="#ARD-CA">ARD-CA</a> 的规则不变。</p>
 <p><strong>代价。</strong> 网页上的 Mermaid 图要联网加载才画得出来，断网时这一节只显示图的代码。图里标「没有写」的分支是 skill 没有说明的地方，它们不在 Open Questions 表里。</p>
 <p><strong>放弃的方案。</strong> 每张图下面用文字把步骤再写一遍：两处要一起改，容易改漏。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「Flow 只有图就行」，回答的是 skill-factory design 的 QUES-I。</p>
 <a id="ard-dh"></a>
-<h4 id="ARD-DH"><a class="id-ref" href="#ARD-DH">ARD-DH</a> — 流程图代码不计入行数上限</h4>
+<a id="ard-dh--流程图代码不计入行数上限"></a><h4 id="ARD-DH"><a class="id-ref" href="#ARD-DH">ARD-DH</a> — 流程图代码不计入行数上限</h4>
 <p><strong>原因。</strong> 一个 skill 的流程图有几百行 Mermaid 代码，画进 design 就会超过 1,000 行，只能另开分篇，读的人要多找一个文件。</p>
 <p><strong>规则。</strong> 算行数上限时，Mermaid 流程图代码块里的行（连同开头和结尾的围栏）不计入，各种文档类型都一样。流程图代码块的认法见 document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>。别的 Mermaid 图、别的代码块和正文照常计入。数字和检查见 document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>。</p>
 <p><strong>放弃的方案。</strong> 流程图单独放一个分篇：当天先这样做了，用户问为什么不放在 design 的 md 里。把 design 的上限调高：正文也会跟着变长。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。<code>graph</code> 也算流程图，依据是 Mermaid 的文档：<code>graph</code> 可以代替 <code>flowchart</code>（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。</p>
 <p><strong>后来的修改。</strong> <a href="#ard-dj">ARD-DJ</a>（2026-12-25）在「不计入」的东西里加了一项：<code>## Open Questions</code> 一节里表格的行。</p>
 <a id="ard-dg"></a>
-<h4 id="ARD-DG"><a class="id-ref" href="#ARD-DG">ARD-DG</a> — 判分改用 Claude Haiku</h4>
+<a id="ard-dg--判分改用-claude-haiku"></a><h4 id="ARD-DG"><a class="id-ref" href="#ARD-DG">ARD-DG</a> — 判分改用 Claude Haiku</h4>
 <p><strong>原因。</strong> 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。</p>
 <p><strong>规则。</strong> <code>judge_claude.py</code>（原 <code>judge_deepseek.py</code>）、<code>run_gold_eval.py</code>、<code>run_readability.py</code> 经 <a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 调 <code>claude -p</code>，用跑它的人自己的 Claude Code 登录。结论文件改名为 <code>judgments/*-claude-haiku.yaml</code>。</p>
 <p><strong>规则（续）。</strong> 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。</p>
@@ -685,20 +685,20 @@
 <p><strong>放弃的方案。</strong> 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a> 就没了。</p>
 <p><strong>出处。</strong> 用户 2026-12-16 在会话 40f68833 里说：「the supper lab 也改成不要用 deepseek」。</p>
 <a id="ard-df"></a>
-<h4 id="ARD-DF"><a class="id-ref" href="#ARD-DF">ARD-DF</a> — 新功能和 skill 都有开关</h4>
+<a id="ard-df--新功能和-skill-都有开关"></a><h4 id="ARD-DF"><a class="id-ref" href="#ARD-DF">ARD-DF</a> — 新功能和 skill 都有开关</h4>
 <p><strong>原因。</strong> 用户 2026-12-16 要求：新加的功能即使都是 skill，也要能在 dashboard 上打开和关掉。新做法不一定比旧的好，能关掉才敢先用起来。</p>
 <p><strong>规则。</strong> 开关存在本机一个文件里，hook 和工具直接读。skill 关掉后，Claude 调用它时被 hook 拦下。细节见 pipeline feature-context 分篇的 PIPE-H-N。</p>
 <p><strong>放弃的方案。</strong> 把关掉的 skill 移出 <code>~/.claude/skills</code>：安装程序下次又会装回来。在 settings.json 里加禁止规则：每次开关都要改用户的设置文件。</p>
 <p><strong>出处。</strong> 用户 2026-12-16 在会话 7797aca8 里要求。</p>
 <a id="ard-de"></a>
-<h4 id="ARD-DE"><a class="id-ref" href="#ARD-DE">ARD-DE</a> — 只改进度标记不用审查</h4>
+<a id="ard-de--只改进度标记不用审查"></a><h4 id="ARD-DE"><a class="id-ref" href="#ARD-DE">ARD-DE</a> — 只改进度标记不用审查</h4>
 <p><strong>原因。</strong> 标记是事实：任务做完了，测试跑过了。它没有设计可审，每次都问一遍审不审，只是多一步。用户 2026-12-14 的原话：“可以跳过 review”。</p>
 <p><strong>规则。</strong> 一次提交里的 spec 文档如果都只改了任务状态和测试结果，提交说明可以没有 <code>Spec-Review:</code> 一行。git 钩子自己判断：拿掉标记以后，新旧两版一样，而且新标记是 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 列出的写法。第一次写上标记也算。只要还改了别的一个字，或者同一次提交里还有别的 spec 文档改了内容，就照旧要这一行。给用例表新加一列「结果」不算只改标记，因为表头也变了。<code>Tracker:</code> 一行照样要有，这样还能查到标记属于哪件工作。</p>
 <p><strong>放弃的方案。</strong> 写一行 <code>Spec-Review: marks only</code>，由写的人自己说：说错了没人知道，钩子能直接看出来。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 和 <a class="id-ref" href="#ARD-CY">ARD-CY</a> 的其余部分仍然有效，所以不划掉，各加一行「后来的修改」（<a href="#ard-cr">ARD-CR</a>）。</p>
 <p><strong>出处。</strong> 用户 2026-12-14 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。</p>
 <a id="ard-dd"></a>
-<h4 id="ARD-DD"><a class="id-ref" href="#ARD-DD">ARD-DD</a> — 会话开始时给出固定信息</h4>
+<a id="ard-dd--会话开始时给出固定信息"></a><h4 id="ARD-DD"><a class="id-ref" href="#ARD-DD">ARD-DD</a> — 会话开始时给出固定信息</h4>
 <p><strong>原因。</strong> 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。</p>
 <p>从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。</p>
 <p><strong>规则。</strong> 见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-M</a>。</p>
@@ -707,7 +707,7 @@
 <p><strong>放弃的方案。</strong> 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。</p>
 <p>本条补充 <a href="#ard-dc">ARD-DC</a>：交接里命令写完整，路径写绝对路径。</p>
 <a id="ard-dc"></a>
-<h4 id="ARD-DC"><a class="id-ref" href="#ARD-DC">ARD-DC</a> — 交接写得更全，由 hook 读和补写</h4>
+<a id="ard-dc--交接写得更全由-hook-读和补写"></a><h4 id="ARD-DC"><a class="id-ref" href="#ARD-DC">ARD-DC</a> — 交接写得更全，由 hook 读和补写</h4>
 <p><strong>原因。</strong> 用户 2026-12-14 指出，交接只写做了什么不够，还要写没做的和接下来做的。同一天查到 tracker 里的交接大多过时：PR 合并以后没有人补写。</p>
 <p><strong>规则。</strong> 格式见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">PIPE-H-E</a>，时机见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-L</a>。</p>
 <p>一个 feature 只有一个总 issue：有地图时是地图，否则是母工单。它定了就不换，feature 结束才关。每次交接是它下面的一条评论。用户同意关闭会话时自动往私有 tracker 发评论，并标明是自动生成。</p>
@@ -717,27 +717,27 @@
 <p><strong>后来的修改。</strong> <a href="#ard-dd">ARD-DD</a> 补充：会话开始时除了交接，还给出固定信息。用户 2026-12-14 又定：被强行关掉的会话，进程不在了就马上补写，不再等 24 小时；否则当天重开读不到交接。</p>
 <p>有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket <a class="id-ref" href="#ARD-O">ARD-O</a> 和 wayfinder <a class="id-ref" href="#ARD-L">ARD-L</a> 跟着改。</p>
 <a id="ard-db"></a>
-<h4 id="ARD-DB"><a class="id-ref" href="#ARD-DB">ARD-DB</a> — 没有 feature 不能改文件</h4>
+<a id="ard-db--没有-feature-不能改文件"></a><h4 id="ARD-DB"><a class="id-ref" href="#ARD-DB">ARD-DB</a> — 没有 feature 不能改文件</h4>
 <p><strong>原因。</strong> 2026-12-14 查了 84 个检出，66 个没有 <code>CLAUDE.local.md</code>，4 个有文件但没写 feature。会话开始时的 hook 只是提醒先问用户，会话可以不理。用户当天定：要强制，直接拦住。</p>
 <p><strong>规则。</strong> 见 pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">PIPE-H-I 到 PIPE-H-K</a>。检查被改的文件所在的检出，不看会话的启动目录。feature 一律写在 <code>CLAUDE.local.md</code>，没有就新建；这改了 <a href="#ard-cg">ARD-CG</a>。</p>
 <p><strong>代价。</strong> 每次改文件多跑一次检查。用 shell 命令写文件认不全，只能在提交时再查。</p>
 <p><strong>放弃的方案。</strong> 在会话开始时拦：Claude Code 的 SessionStart hook 不能拦住会话。给旧检出批量补 feature：很多检出早就不用了，脚本也不知道该填哪个。</p>
 <a id="ard-da"></a>
-<h4 id="ARD-DA"><a class="id-ref" href="#ARD-DA">ARD-DA</a> — 部署到本机，不用 GitHub Pages</h4>
+<a id="ard-da--部署到本机不用-github-pages"></a><h4 id="ARD-DA"><a class="id-ref" href="#ARD-DA">ARD-DA</a> — 部署到本机，不用 GitHub Pages</h4>
 <p><strong>原因。</strong> coworker dashboard 的网站已经在 <code>/specs/</code> 下列出每个项目的网页（walter-worker 的 <code>web/README.md</code>），一个地址就能看全部。私有仓库没有开 Pages，合并后部署那一步会报失败。</p>
 <p><strong>规则。</strong> 部署指运行 <code>/spec-publish</code>，地址是 <code>http://localhost:8099/specs/&lt;项目&gt;/</code>。网站链接到每个仓库的主检出，所以合并后先更新主检出。CI 只生成网站和检查，不部署；<a class="id-ref" href="#ARD-CD">ARD-CD</a> 里每页都能从首页点到、删掉点不到的旧页面这两条继续有效（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Z">TST-Z</a>）。</p>
 <p><strong>代价。</strong> dashboard 没开着时看不到网站。</p>
 <p><strong>放弃的方案。</strong> 继续用 GitHub Pages。8098 端口上单独的主页（<code>spec_publish.py</code>）：和 dashboard 分成两个地址。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 521bd8c8 里提出。编号 <a class="id-ref" href="#ARD-CY">ARD-CY</a>、<a class="id-ref" href="#ARD-CZ">ARD-CZ</a> 已被分支 <code>feat/sdd-progress-marks</code> 用掉。</p>
 <a id="ard-cz"></a>
-<h4 id="ARD-CZ"><a class="id-ref" href="#ARD-CZ">ARD-CZ</a> — 代码和 spec 一起交付</h4>
+<a id="ard-cz--代码和-spec-一起交付"></a><h4 id="ARD-CZ"><a class="id-ref" href="#ARD-CZ">ARD-CZ</a> — 代码和 spec 一起交付</h4>
 <p><strong>原因。</strong> 用户 2026-12-13 的原话：“每次我在改 code 的时候或者做 decision 的时候，design 要改，implementation 要改，其实 test plan 也要改”，“test plan 应该也是 code delivery 的一部分”。原来 <code>implement</code> 只在行为改变时要求改 spec，没有点名 impl-plan 和 test-plan，于是功能上线了，测试计划还是旧的。</p>
 <p><strong>规则。</strong> 一次改动改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里改这三篇里说到它的地方：design 写新的行为，impl-plan 写做这件事的任务，test-plan 写验证它的用例。每个新行为至少有一个用例，用例写明跑它的自动测试；没法自动跑的写“人工”和步骤。内容用 <code>/spec-write</code> 改。只重构、改名、内部优化，行为不变的，不用改 spec。</p>
 <p><strong>代价。</strong> 小的行为改动也要多改三处。</p>
 <p><strong>放弃的方案。</strong> 合并后再补文档：补之前文档是错的，也没有东西提醒去补。每次提交都改三篇：一个任务常有很多小提交，中途的文档没有人看，所以按 PR 算。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。</p>
 <a id="ard-cy"></a>
-<h4 id="ARD-CY"><a class="id-ref" href="#ARD-CY">ARD-CY</a> — 任务有状态，测试有结果</h4>
+<a id="ard-cy--任务有状态测试有结果"></a><h4 id="ARD-CY"><a class="id-ref" href="#ARD-CY">ARD-CY</a> — 任务有状态，测试有结果</h4>
 <p><strong>原因。</strong> 用户同时开着很多会话，要在 walter-worker 的看板上看到每个 feature 做到哪一步：多少任务做完，多少测试通过。原来 impl-plan 和 test-plan 都不写这些，看板没有东西可数。</p>
 <p><strong>规则。</strong> impl-plan 的每个 <code>IMPL-*</code> 有一行状态，test-plan 的每个 <code>TST-*</code> 有一个结果，写法见 document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>。<code>implement</code> 开始和做完一个任务时改状态；谁跑了测试，谁写结果。标记只说本分支的情况。合并时两边不同，以合并后的代码为准，拿不准就重跑。</p>
 <p><strong>范围。</strong> 对新写的和这次动到的任务、用例是 <span class="lvl lvl--must">MUST</span>。旧的不要求一次补齐：没有标记的，看板显示“没有标记”，不算没做。研究类 feature 的 <code>MON-*</code> 和 <code>VER-*</code> 不用标记。</p>
@@ -747,20 +747,20 @@
 <p><strong>放弃的方案。</strong> 只看工单：一个工单不一定对应一个任务，而且看板要联网才能读到。由 skill 通知看板：多一份会过时的副本；看板直接读文档就够了。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 7e0f5b0a 里要求；walter-worker 的 analytics-dashboard design 的 DSGN-CL；tracker cicidi/agent-job-tracker #16。</p>
 <a id="ard-cx"></a>
-<h4 id="ARD-CX"><a class="id-ref" href="#ARD-CX">ARD-CX</a> — build 号只印在首页上</h4>
+<a id="ard-cx--build-号只印在首页上"></a><h4 id="ARD-CX"><a class="id-ref" href="#ARD-CX">ARD-CX</a> — build 号只印在首页上</h4>
 <p><strong>原因。</strong> build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。</p>
 <p><strong>规则。</strong> 本条只改 <a href="#ard-cn">ARD-CN</a> 里“印在每个页面上”这一句：build 号记在 <code>build-version.txt</code>，只印在首页上。每次生成加 1、spec-to-demo 和 Artifact 页面的规则都不变。</p>
 <p><strong>代价。</strong> 单看一个内页，看不出它是第几次生成的，要回首页看。</p>
 <p><strong>放弃的方案。</strong> 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 <a class="id-ref" href="#ARD-CW">ARD-CW</a> 已被分支 <code>feat/spec-cleanup</code> 用掉，所以这里跳过它。</p>
 <a id="ard-cw"></a>
-<h4 id="ARD-CW"><a class="id-ref" href="#ARD-CW">ARD-CW</a> — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期</h4>
+<a id="ard-cw--新增-sub-feature-spec-cleanup给-raw-和-research-加保留期"></a><h4 id="ARD-CW"><a class="id-ref" href="#ARD-CW">ARD-CW</a> — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期</h4>
 <p><strong>原因。</strong> 用户 2026-12-12 说 <code>raw/</code> 和 <code>research/</code> 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。</p>
 <p><strong>规则。</strong> 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 <a class="id-ref" href="#ARD-A">ARD-A</a> 到 <a class="id-ref" href="#ARD-I">ARD-I</a>，见 <a href="../features/spec-cleanup/decision-history/spec-cleanup-decision-history.html">spec-cleanup decision-history</a>。</p>
 <p>它有自己的 impl-plan 和 test-plan。design 原来写“test-plan 只有 parent 一份，sub-feature 不另写”，那一行已改成允许这个例外。</p>
 <p><strong>放弃的方案。</strong> 不设保留期，照旧只移不删；把规则并进 document-standard，不单设 sub-feature（agent 考虑过，没有推荐：清理有自己的脚本和测试）。</p>
 <a id="ard-cv"></a>
-<h4 id="ARD-CV"><a class="id-ref" href="#ARD-CV">ARD-CV</a> — academic-research-skills 只用于个人课题</h4>
+<a id="ard-cv--academic-research-skills-只用于个人课题"></a><h4 id="ARD-CV"><a class="id-ref" href="#ARD-CV">ARD-CV</a> — academic-research-skills 只用于个人课题</h4>
 <p><strong>原因。</strong> 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。</p>
 <p><strong>规则。</strong> 本条只改 <a href="#ard-cm">ARD-CM</a> 里的一句：“做研究和挑战结论交给 academic-research-skills”只在个人课题且装了这个 plugin 时适用。</p>
 <p>工作课题用别的办法收集资料和挑战结论，并在 synthesis 的 Method 里写明用了什么。没有标明是个人课题时按工作课题处理。探索型的公开搜索用 last30days；稳定的事实查官方文档。</p>
@@ -768,7 +768,7 @@
 <p><strong>放弃的方案。</strong> 只用 last30days、任何情况都不用它（这是 agent 的推荐，用户改了）；两个都不用。</p>
 <p><strong>出处。</strong> 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #25。</p>
 <a id="ard-cu"></a>
-<h4 id="ARD-CU"><a class="id-ref" href="#ARD-CU">ARD-CU</a> — 新增 <code>report</code> 文档类型</h4>
+<a id="ard-cu--新增-report-文档类型"></a><h4 id="ARD-CU"><a class="id-ref" href="#ARD-CU">ARD-CU</a> — 新增 <code>report</code> 文档类型</h4>
 <p><strong>原因。</strong> 查 bug 和线上问题得到的是一件事的起因、经过和结果，不是一个研究课题。用研究类的 <code>synthesis</code> 来写，小问题也要配 proposal 和 judgment-log。用户 2026-12-12 把这种文档定名为 <code>report</code>。</p>
 <p><strong>规则。</strong> <code>report</code> 放在 <code>docs/features/&lt;f&gt;/report/</code>，文件名 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，一件事一个文件，一个文件就完整；默认只留本地，用户明说要提交的才提交。必需章节是 Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix。</p>
 <p>假设编号 <code>HYP-A</code>，证据编号 <code>EV-A</code>。细则见 <a href="../features/document-standard/design/document-standard-design.html">document-standard design</a> 的 DSGN-O。</p>
@@ -778,7 +778,7 @@
 <p><strong>放弃的方案。</strong> 直接用 <code>synthesis</code>。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。</p>
 <p><strong>出处。</strong> 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #21。</p>
 <a id="ard-ct"></a>
-<h4 id="ARD-CT"><a class="id-ref" href="#ARD-CT">ARD-CT</a> — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库</h4>
+<a id="ard-ct--进度和交接放在-feature-一层tracker-用私有-github-仓库"></a><h4 id="ARD-CT"><a class="id-ref" href="#ARD-CT">ARD-CT</a> — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库</h4>
 <p><strong>原因。</strong> 一个 feature 会跨好几个会话（session）、好几个分支（branch）和工作目录（worktree）。原来的地图放在 <code>raw/state/</code> 下，不提交，只有当前工作目录看得到。2026-12-07 查到，本仓库的两个工作目录各有一份 spec-driven-development 的地图，互相看不到。</p>
 <p><a href="#ard-cq">ARD-CQ</a> 也记下了这个漏洞：新建的工作目录里没有地图。本仓库是公开的：issue 写在这里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来，所以 tracker 放在单独的私有仓库。用户 2026-12-07 确认。</p>
 <p><strong>规则。</strong> feature、会话、分支是三个概念：一个 feature 有多个分支，一个分支有多个会话。进度和交接属于 feature，存在各项目共用的私有仓库 <code>cicidi/agent-job-tracker</code>。细则见 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a> 的 PIPE-H。</p>
@@ -791,19 +791,19 @@
 <p><strong>后来的修改。</strong> <a href="#ard-dc">ARD-DC</a> 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。</p>
 <p><strong>后来的修改。</strong> walter-worker install-and-uninstall 的 <a class="id-ref" href="#ARD-G">ARD-G</a>（<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，2026-12-16）改了三处：tracker 先由 <code>coworker tracker resolve</code> 决定；GitHub 上每个 issue 带 <code>host:&lt;机器名&gt;</code> 标签，所以同一个 feature 在每台机器上各有一个总 issue，同一台机器上的各个工作目录仍然互相看得到；「本地 markdown 布局」放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code>。</p>
 <a id="ard-cs"></a>
-<h4 id="ARD-CS"><a class="id-ref" href="#ARD-CS">ARD-CS</a> — 左侧目录对齐，字体一致</h4>
+<a id="ard-cs--左侧目录对齐字体一致"></a><h4 id="ARD-CS"><a class="id-ref" href="#ARD-CS">ARD-CS</a> — 左侧目录对齐，字体一致</h4>
 <p><strong>原因。</strong> 序号是 12px，能展开的行用衬线字体，和标题不一样；展开符号排在标题前面，把能展开的行往右推了 24px，同一层对不齐。用户 2026-12-06 指出这两点，要求参考 Google 的做法。</p>
 <p><strong>规则。</strong> 左侧目录每一行用同一字体、字号、字重，标题前的序号也一样。每行左边留同一宽度的一列放展开符号，不展开的行这一列留空，所以同一层的序号和标题从同一位置开始。Google Material 的树和 Google Drive 的目录都这样做。</p>
 <p><strong>放弃的方案。</strong> 展开符号放到行的右边：标题前没有提示，不容易看出这行能展开。不展开的行也画一个淡的符号：多一个记号，读者会以为能点。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-BI">ARD-BI</a> 不划掉：本条只给左侧目录加了样式规则，序号和层级不变。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cr"></a>
-<h4 id="ARD-CR"><a class="id-ref" href="#ARD-CR">ARD-CR</a> — 只改一两句时不划掉旧决定</h4>
+<a id="ard-cr--只改一两句时不划掉旧决定"></a><h4 id="ARD-CR"><a class="id-ref" href="#ARD-CR">ARD-CR</a> — 只改一两句时不划掉旧决定</h4>
 <p><strong>原因。</strong> 按 document-standard design 的 DSGN-J，只推翻旧决定的一部分也要整行划掉，并在新决定里重述仍然有效的部分；正文又不能链到划掉的决定。<a class="id-ref" href="#ARD-CM">ARD-CM</a> 改 <a class="id-ref" href="#ARD-AE">ARD-AE</a>、<a class="id-ref" href="#ARD-CO">ARD-CO</a> 改 <a class="id-ref" href="#ARD-BM">ARD-BM</a>、<a class="id-ref" href="#ARD-CQ">ARD-CQ</a> 改 <a class="id-ref" href="#ARD-CH">ARD-CH</a>，都只改了一句，或者只加了一个例外。照规则划掉的话，每次都要重述整条旧决定，还要改掉 spec 和 skill 里几十处指向旧决定的链接。这三次用户都选了不划掉，2026-12-05 确认把这个做法写成规则。</p>
 <p><strong>规则。</strong> 新决定只改旧决定里的一两句，或者只给它加一个例外，其余仍然有效时，不划掉旧决定。新决定的附录写明改的是哪一句。旧决定的附录在最后加一行「后来的修改」，写明哪一句已由哪条 ARD 改成什么。旧决定的大部分或者全部不再成立时，仍然整行划掉，并在新决定里重述仍然有效的部分。</p>
 <p><strong>放弃的方案。</strong> 一律整行划掉：改动面太大，三次都没有照做。一律不划掉：旧决定大部分失效时，读者分不清哪些还有效。</p>
 <p>本条改的是 DSGN-J 里「只推翻旧决定的一部分时，也划掉整行」这一句，没有哪条旧决定因此划掉。本条从 <a class="id-ref" href="#ARD-CM">ARD-CM</a> 起适用。更早的决定不专门回头清查，改到或者审查到的时候，再补「后来的修改」一行。</p>
 <a id="ard-cq"></a>
-<h4 id="ARD-CQ"><a class="id-ref" href="#ARD-CQ">ARD-CQ</a> — 提交前的两条规则由 git 钩子检查</h4>
+<a id="ard-cq--提交前的两条规则由-git-钩子检查"></a><h4 id="ARD-CQ"><a class="id-ref" href="#ARD-CQ">ARD-CQ</a> — 提交前的两条规则由 git 钩子检查</h4>
 <p><strong>原因。</strong> 两条规则写进 skill 以后，执行得不稳定。「每个 SDD 任务都建地图」（<a href="#ard-ch">ARD-CH</a>）：到 2026-12-05，本仓库的三个工作目录里都没有地图目录；2026-11-26、27 改 spec 的那个会话自己也说，进度没有记进地图。「提交前询问是否跑 spec-review」（pipeline design 的 PIPE-A-D）：同一个会话的 4 次实质提交里有 2 次没问。那个会话用的是 Claude Fable 5.2，当时两条规则都已经写在 skill 里。只靠文字不能保证每次都做到，所以加上钩子；文字仍然保留，用来说明该做什么。用户 2026-12-05 确认改成钩子。核对记录在 <code>raw/review/2026-12-05-skill-audit/</code>（本地，不提交）。</p>
 <p><strong>规则。</strong> git 钩子是 git 在提交时自动运行的脚本。一次提交里有 <code>docs/features/</code> 下的 spec 文档时（新增、修改、改名、删除都算；<code>raw/</code> 下的不算；只改了开头 <code>version:</code> 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（<code>raw/state/wayfinder/map.md</code>，开头有 <code>phase:</code> 一行）。<code>docs/state/</code> 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 <code>Spec-Review:</code>，后面写审查报告的路径（报告在某个 <code>raw/review/</code> 目录下），或者写 <code>skipped by user</code>。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 <code>git commit --no-verify</code> 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。</p>
 <p>现状：钩子只在本仓库生效，见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AG">IMPL-AG</a>。每个克隆要先运行一次 <code>git config core.hooksPath tools/git-hooks</code>。别的仓库怎么启用，在 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 里定。</p>
@@ -812,13 +812,13 @@
 <p><strong>放弃的方案。</strong> 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 <a class="id-ref" href="#ARD-CH">ARD-CH</a> 里「任务再小也建地图」这句，用户没有选。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-CH">ARD-CH</a> 不划掉：wayfinder 仍然负责进度规则，本条只改了「不跑审查」记在哪里，并加了钩子。依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cp"></a>
-<h4 id="ARD-CP"><a class="id-ref" href="#ARD-CP">ARD-CP</a> — 脚本随 skill 安装，不复制</h4>
+<a id="ard-cp--脚本随-skill-安装不复制"></a><h4 id="ARD-CP"><a class="id-ref" href="#ARD-CP">ARD-CP</a> — 脚本随 skill 安装，不复制</h4>
 <p><strong>原因。</strong> 作者的另一个仓库 <code>~/project/stock</code>（放英伟达研究，下面叫 stock 仓库）里没有检查脚本，2026-11-26 是用本仓库的脚本去查的。建站脚本（<a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>，把 markdown 生成 spec 网站）是复制过去再手工改的，两份已经不一样。用户 2026-11-27 确认改掉这种做法。</p>
 <p><strong>规则。</strong> 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置由 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 定），对着自己的 <code>docs/</code> 检查和生成，不把脚本复制进自己的仓库。</p>
 <p>现状：还没做，见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a>。parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a> 仍然写着脚本在 <code>tools/</code>，等 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AF">IMPL-AF</a> 做完时一起改。做完之前，别的仓库可以用本仓库的 <a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> 加上自己的目录来检查。</p>
 <p><strong>放弃的方案。</strong> 每个仓库各放一份脚本：改一处要同步很多处，而且已经出现了不一致。</p>
 <a id="ard-co"></a>
-<h4 id="ARD-CO"><a class="id-ref" href="#ARD-CO">ARD-CO</a> — 研究类文档的六条补充规则</h4>
+<a id="ard-co--研究类文档的六条补充规则"></a><h4 id="ARD-CO"><a class="id-ref" href="#ARD-CO">ARD-CO</a> — 研究类文档的六条补充规则</h4>
 <p><strong>原因。</strong> 2026-11-26 把 stock 仓库的英伟达研究改成研究类文档、再做反方质疑时，碰到六处标准没有规定的地方，当时只能临时处理。用户 2026-11-27 逐条确认了下面的做法。</p>
 <p><strong>规则。</strong> 细则写在 <a href="../features/research-standard/design/research-standard-design.html">research-standard design</a> 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a>、DSGN-F、DSGN-G、DSGN-H。</p>
 <ol>
@@ -832,14 +832,14 @@
 <p><strong>放弃的方案。</strong> 把没确认的判断全放在不提交的 <code>raw/</code> 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-BM">ARD-BM</a> 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。用户 2026-12-05 确认，依据是 <a href="#ard-cr">ARD-CR</a>。</p>
 <a id="ard-cn"></a>
-<h4 id="ARD-CN"><a class="id-ref" href="#ARD-CN">ARD-CN</a> — 每次生成页面都升版本号</h4>
+<a id="ard-cn--每次生成页面都升版本号"></a><h4 id="ARD-CN"><a class="id-ref" href="#ARD-CN">ARD-CN</a> — 每次生成页面都升版本号</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-CK">ARD-CK</a> 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
 <p><strong>规则。</strong> 每次生成 spec 网站或 reader，本仓库的 build 号加 1，印在每个页面上。build 号记在 <a href="../../build-version.txt"><code>docs/book/html/build-version.txt</code></a>，和 skill 的版本号分开。</p>
 <p>spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：每次生成或重新发布，页面上的版本号加 1。只做比对的检查和 CI 里的重建不加号。</p>
 <p><strong>放弃的方案。</strong> 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。</p>
 <p><strong>后来的修改。</strong> “印在每个页面上”这一句已由 <a href="#ard-cx">ARD-CX</a> 改为：只印在首页上。</p>
 <a id="ard-cm"></a>
-<h4 id="ARD-CM"><a class="id-ref" href="#ARD-CM">ARD-CM</a> — 研究类题目用另一套文档名和编号</h4>
+<a id="ard-cm--研究类题目用另一套文档名和编号"></a><h4 id="ARD-CM"><a class="id-ref" href="#ARD-CM">ARD-CM</a> — 研究类题目用另一套文档名和编号</h4>
 <p><strong>原因。</strong> 研究类题目用 prd、design 这些软件名字不专业，读者看不出每篇的角色。用户 2026-11-26 决定研究题目改用研究行业的名字。</p>
 <p><strong>规则。</strong> 分工大体不变，名字和编号换成 proposal（RQ-）、synthesis（SYN-）、judgment-log（KJ-）、monitoring-plan（MON-）、verification（VER-）。由 <code>type</code> 判断用哪一套。</p>
 <p>证据写进 judgment-log 目录下的 evidence 辅助文件（EV-），只写摘要、网址、抓取日期，不放整篇原文；<code>raw/</code> 仍不提交。</p>
@@ -849,18 +849,18 @@
 <p><strong>后来的修改。</strong> “做研究和挑战结论交给 academic-research-skills”这一句已由 <a href="#ard-cv">ARD-CV</a> 改为只适用于个人课题。</p>
 <p><strong>放弃的方案。</strong> 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。</p>
 <a id="ard-cl"></a>
-<h4 id="ARD-CL"><a class="id-ref" href="#ARD-CL">ARD-CL</a> — 划掉的内容保留，压缩时先压它</h4>
+<a id="ard-cl--划掉的内容保留压缩时先压它"></a><h4 id="ARD-CL"><a class="id-ref" href="#ARD-CL">ARD-CL</a> — 划掉的内容保留，压缩时先压它</h4>
 <p><strong>原因。</strong> 划掉的 ARD 行说明一条规则为什么变了，删掉就查不到来龙去脉。<a class="id-ref" href="#ARD-BE">ARD-BE</a> 划掉后剩下的两句也一样保留。</p>
 <p><strong>规则。</strong> 划掉的行和它的 Evidence Appendix 一律保留。某篇文档超过行数上限、必须压缩时，先压缩已划掉的内容（例如合成一行并链到新 ARD），再动别的；L1 内容仍不能删。</p>
 <p><strong>放弃的方案。</strong> 定期清理划掉的行：会丢掉历史。</p>
 <a id="ard-ck"></a>
-<h4 id="ARD-CK"><a class="id-ref" href="#ARD-CK">ARD-CK</a> — 每次 build 升版本号</h4>
+<a id="ard-ck--每次-build-升版本号"></a><h4 id="ARD-CK"><a class="id-ref" href="#ARD-CK">ARD-CK</a> — 每次 build 升版本号</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-CC">ARD-CC</a> 只说印版本号，没说什么时候升。印戳的是五个 <code>SKILL.md</code>：spec-write、spec-review、wayfinder、spec-organize、spec-pipeline。版本不升，两次不同的 build 印出同一个号，起不到标来源的作用。</p>
 <p><strong>规则。</strong> 每次运行 <code>build_spec_skills.py</code>（不带 <code>--check</code>），先把 parent PRD 的 <code>version</code> 末位加 1，例如 <code>1.0.0</code> 变成 <code>1.0.1</code>，再印进 <code>SKILL.md</code>。<code>--check</code> 只比对，不升版本。</p>
 <p><strong>重述。</strong> 本条推翻 <a class="id-ref" href="#ARD-CC">ARD-CC</a> 里放弃「自动升版」的部分，<a class="id-ref" href="#ARD-CC">ARD-CC</a> 因此划掉。其余仍有效：版本号只写在 parent PRD 的 <code>version</code>；脚本写入版本、日期、git 短 sha，拒绝重复键（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Y">TST-Y</a>）；失败处理、信息来源可信度分级、数据清理、迁移策略故意不定义，旧文档不迁移（<a class="id-ref" href="#ARD-AF">ARD-AF</a> 经 <a class="id-ref" href="#ARD-CC">ARD-CC</a> 的重述）。</p>
 <p><strong>放弃的方案。</strong> 每次由人决定升哪一位：每次都要人判断，容易忘。</p>
 <a id="ard-cj"></a>
-<h4 id="ARD-CJ"><a class="id-ref" href="#ARD-CJ">ARD-CJ</a> — 复核跑 5 次，Claude 再核对</h4>
+<a id="ard-cj--复核跑-5-次claude-再核对"></a><h4 id="ARD-CJ"><a class="id-ref" href="#ARD-CJ">ARD-CJ</a> — 复核跑 5 次，Claude 再核对</h4>
 <p><strong>原因。</strong> 2026-11-24 夜里，<span class="lvl lvl--must">MUST</span>-B 在相关内容没变的情况下出现过一次 2 比 1 的翻转，说明 3 次太少。DeepSeek 的结论本身也可能错。</p>
 <p><strong>规则。</strong> <code>judge_deepseek.py</code> 默认跑 5 次：至少 4 次通过算通过，至少 4 次不通过算不通过，其余算有分歧，按不通过计。</p>
 <p><strong>规则（续）。</strong> Claude 逐条核对不通过和有分歧的结论，把同意或不同意及理由写进 <code>claude_audit</code>。Claude 不同意时报告用户，不自己改判；Python 检查的结果仍不能推翻。</p>
@@ -870,13 +870,13 @@
 <p><strong>放弃的方案。</strong> 5 次都一致才通过：次数越多越容易因一次波动失败。换更贵的模型：仍是一个模型说了算。</p>
 <p><strong>后来的修改。</strong> 判分模型由 <a href="#ard-dg">ARD-DG</a> 改为 Claude Haiku，脚本改名为 <code>judge_claude.py</code>；5 次 4 票和 <code>claude_audit</code> 的规则不变。「只有 DeepSeek 的 API」一句改为：只用 Claude Haiku。</p>
 <a id="ard-ci"></a>
-<h4 id="ARD-CI"><a class="id-ref" href="#ARD-CI">ARD-CI</a> — spec-review 的三份审查参考</h4>
+<a id="ard-ci--spec-review-的三份审查参考"></a><h4 id="ARD-CI"><a class="id-ref" href="#ARD-CI">ARD-CI</a> — spec-review 的三份审查参考</h4>
 <p><strong>原因。</strong> 契约说 skill 只读三份标准文件，spec-review 的正文却还加载另外三份，两处说法不一致。</p>
 <p><strong>规则。</strong> spec-review 另读三份审查参考：<a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>（哪些是 L1 必有内容）、<a href="../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>（每件事以哪篇为准）、<a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a>（design 不写实现细节）。</p>
 <p>它们支撑审查里的具体检查，不是写作标准，spec-write 不必读。</p>
 <p><strong>放弃的方案。</strong> 并进 SPEC-STANDARD.md：标准文件变长，写作时又用不到。</p>
 <a id="ard-ch"></a>
-<h4 id="ARD-CH"><a class="id-ref" href="#ARD-CH">ARD-CH</a> — wayfinder 负责进度规则</h4>
+<a id="ard-ch--wayfinder-负责进度规则"></a><h4 id="ARD-CH"><a class="id-ref" href="#ARD-CH">ARD-CH</a> — wayfinder 负责进度规则</h4>
 <p><strong>原因。</strong> spec-pipeline 不再是入口 skill 以后，pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-A-F、PIPE-H、PIPE-E-A 没有 skill 负责。</p>
 <p>另外，名字没定时进度全记在 <code>CLAUDE.local.md</code> 一处，几个 feature 同时进行就会互相覆盖。名字没定时的暂定名、粗略 PRD 和背景也一起移进地图文件。</p>
 <p><strong>规则。</strong> wayfinder 的地图目录就是进度记录：<code>map.md</code> 加 <code>issues/</code> 下每个 brief 一个文件。名字没定时放在 <code>docs/state/wayfinder-&lt;暂定名&gt;/</code>，定了以后整个移到 <code>docs/features/&lt;f&gt;/raw/state/wayfinder/</code>，都不提交。</p>
@@ -888,104 +888,104 @@
 <p><strong>后来的修改。</strong> 「用户说不跑就记进地图」一句已由 <a href="#ard-cq">ARD-CQ</a> 改为：写进提交说明的 <code>Spec-Review:</code> 一行。</p>
 <p><strong>后来的修改。</strong> 地图的位置、「任务再小也建地图」和「CLAUDE 层只记地图路径」已由 <a href="#ard-ct">ARD-CT</a> 改为：地图是私有 tracker 里的 issue，有要定的事才建，CLAUDE 层记 tracker 和地图 issue。</p>
 <a id="ard-cg"></a>
-<h4 id="ARD-CG"><a class="id-ref" href="#ARD-CG">ARD-CG</a> — CLAUDE 层写在哪个文件</h4>
+<a id="ard-cg--claude-层写在哪个文件"></a><h4 id="ARD-CG"><a class="id-ref" href="#ARD-CG">ARD-CG</a> — CLAUDE 层写在哪个文件</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-C">DSGN-C</a> 要求规范也写进 CLAUDE 层，但本仓库没有 <code>CLAUDE.md</code>，只有不提交的 <code>CLAUDE.local.md</code>。</p>
 <p><strong>规则。</strong> 按顺序找：项目里有 <code>CLAUDE.local.md</code> 就写它；没有就写 <code>CLAUDE.md</code>；两个都没有，问用户要不要新建，不自己建。</p>
 <p><strong>放弃的方案。</strong> 一律新建 <code>CLAUDE.md</code>：会把个人设置提交进仓库。</p>
 <p><strong>后来的修改。</strong> <a href="#ard-db">ARD-DB</a> 改了「两个都没有，问用户要不要新建」：当前 feature 一律写在 <code>CLAUDE.local.md</code>，没有就新建。</p>
 <a id="ard-cf"></a>
-<h4 id="ARD-CF"><a class="id-ref" href="#ARD-CF">ARD-CF</a> — 网页什么时候重建</h4>
+<a id="ard-cf--网页什么时候重建"></a><h4 id="ARD-CF"><a class="id-ref" href="#ARD-CF">ARD-CF</a> — 网页什么时候重建</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 要求提交的网页和 markdown 一致，spec-write 却规定用户要求时才重建，两条冲突。</p>
 <p><strong>规则。</strong> spec-write 改完 markdown，告诉用户哪些网页还没更新，问要不要现在重建。commit 前必须重建，让提交的网页和 markdown 一致；推送 master 后 CI 再重建并部署（<a class="id-ref" href="#ARD-CD">ARD-CD</a>）。</p>
 <p><strong>放弃的方案。</strong> 不再提交 HTML、只靠 CI 生成：在本地分支上就看不到网页。</p>
 <a id="ard-ce"></a>
-<h4 id="ARD-CE"><a class="id-ref" href="#ARD-CE">ARD-CE</a> — 新建文件不受改动上限限制</h4>
+<a id="ard-ce--新建文件不受改动上限限制"></a><h4 id="ARD-CE"><a class="id-ref" href="#ARD-CE">ARD-CE</a> — 新建文件不受改动上限限制</h4>
 <p><strong>原因。</strong> 上限是为了让每次修改都看得清（<a class="id-ref" href="#ARD-BP">ARD-BP</a>）。新建的文件没有旧内容可对比，拆成十几次只多出步骤。</p>
 <p><strong>规则。</strong> 上限只管修改已有文件。新建一个文件可以一次写完，但仍要符合行数上限（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-D">PRD-D</a>）。从已有文件挪出内容另建分篇，算修改，不算新建。</p>
 <p><strong>重述。</strong> 本条推翻 <a class="id-ref" href="#ARD-BP">ARD-BP</a> 没区分新建和修改的部分，<a class="id-ref" href="#ARD-BP">ARD-BP</a> 因此划掉。其余仍有效：修改 <code>docs/</code> 下已有的 markdown，每次不超过 10 行并且不超过 200 字符；更大的改动拆开，或经人授权。</p>
 <p><strong>放弃的方案。</strong> 新建文件也按 10 行拆：步骤多，看不出好处。</p>
 <a id="ard-cd"></a>
-<h4 id="ARD-CD"><a class="id-ref" href="#ARD-CD">ARD-CD</a> — 用 GitHub Pages 发布网站</h4>
+<a id="ard-cd--用-github-pages-发布网站"></a><h4 id="ARD-CD"><a class="id-ref" href="#ARD-CD">ARD-CD</a> — 用 GitHub Pages 发布网站</h4>
 <p><strong>原因。</strong> 网站只在本地能看；还有 6 个旧页面从首页点不到，读者找不到也不知道它们过期了。</p>
 <p><strong>规则。</strong> 只从 master 部署。CI 先运行 <code>build_sdd_site.py</code> 和 <code>build_sdd_reader.py</code>，再用 <code>check_site_reachable.py</code> 确认每页都能从首页点到（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Z">TST-Z</a>）。从首页点不到的旧页面删掉。</p>
 <p><strong>放弃的方案。</strong> 直接发布已提交的 HTML（忘了重建就发布旧页面）；工作分支也部署（会互相覆盖线上版本）。</p>
 <a id="ard-cc"></a>
-<h4 id="ARD-CC"><a class="id-ref" href="#ARD-CC">ARD-CC</a> — spec bundle 版本戳</h4>
+<a id="ard-cc--spec-bundle-版本戳"></a><h4 id="ARD-CC"><a class="id-ref" href="#ARD-CC">ARD-CC</a> — spec bundle 版本戳</h4>
 <p><strong>原因。</strong> skill 正文由 spec 提炼；spec 改了以后，看不出手上的 skill 对应哪一版 spec。</p>
 <p><strong>规则。</strong> 版本号只写在 parent PRD 的 <code>version</code>。脚本把版本、日期、git 短 sha 写进 <code>SKILL.md</code>；<code>--check</code> 比对版本、拒绝重复键（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Y">TST-Y</a>）。迁移策略仍不定义。</p>
 <p>本条推翻 <a class="id-ref" href="#ARD-AF">ARD-AF</a> 里「不定义版本」的部分，<a class="id-ref" href="#ARD-AF">ARD-AF</a> 因此划掉，其余在此重述：失败处理、信息来源可信度分级、数据清理、迁移策略故意不定义；不迁移旧文档。</p>
 <p><strong>放弃的方案。</strong> 每个 <code>SKILL.md</code> 手写版本号；按 semver 自动升版。</p>
 <a id="ard-cb"></a>
-<h4 id="ARD-CB"><a class="id-ref" href="#ARD-CB">ARD-CB</a> — 离线可读范围</h4>
+<a id="ard-cb--离线可读范围"></a><h4 id="ARD-CB"><a class="id-ref" href="#ARD-CB">ARD-CB</a> — 离线可读范围</h4>
 <p><strong>原因。</strong> 插图内嵌进网页后，如果 reader PRD 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-O">PRD-O</a>「直接打开就能读」要求完全不联网，字体和 Mermaid（把文字描述画成流程图的脚本）就加载不了。</p>
 <p><strong>规则。</strong> <span class="lvl lvl--must">MUST</span>：断网时正文和 SVG 插图能读；字体和 Mermaid 可以从网上加载。</p>
 <p><strong>放弃的方案。</strong> 全站严格零联网（与 Mermaid、字体策略冲突）。</p>
 <a id="ard-ca"></a>
-<h4 id="ARD-CA"><a class="id-ref" href="#ARD-CA">ARD-CA</a> — 插图与站点样式</h4>
+<a id="ard-ca--插图与站点样式"></a><h4 id="ARD-CA"><a class="id-ref" href="#ARD-CA">ARD-CA</a> — 插图与站点样式</h4>
 <p><strong>原因。</strong> 只有文字的 spec 难读；Mermaid 自动排的版不像人精心画的图；构建网页时再让 AI 画图，每次结果都不一样。</p>
 <p><strong>规则。</strong> 写 spec 时用 diagram-design 画 SVG，文件名 <code>&lt;文档名&gt;-fig-&lt;主题&gt;.svg</code>，放在引用它的 md 旁边；网页配色用 diagram-design 的默认颜色；图里有正文没有的内容或与正文矛盾，spec-review 报 severity 3。</p>
 <p><strong>重述。</strong> 本条推翻 <a class="id-ref" href="#ARD-BE">ARD-BE</a>「图只画流程、状态用表格不用图」的部分，SPEC-PRESENTATION 列的形状都可以画图。其余仍有效：图不能出现正文里没写的事实（<span class="lvl lvl--must">MUST</span>，见上面的规则）；步骤数和所在章节一致（<span class="lvl lvl--nice">NICE</span>，<a class="id-ref" href="#ARD-BN">ARD-BN</a>）。另加 <span class="lvl lvl--nice">NICE</span>：一张图不超过 9 个节点、12 条边。</p>
 <p><strong>放弃的方案。</strong> 仅在 build 时让 AI 重画；只把配色套在 Mermaid 上。 <strong>后来的修改。</strong> 用户 2026-12-12 定了新方向：图尽量都用 Mermaid（<a href="#ard-cu">ARD-CU</a>）。<code>report</code> 先照做，已有的 SVG 图怎么迁还没定。 用户 2026-12-25：design 的 <code>## Flow</code> 一节里，流程图就是正文，可以只有图（<a href="#ard-di">ARD-DI</a>）。</p>
 <a id="ard-bz"></a>
-<h4 id="ARD-BZ"><a class="id-ref" href="#ARD-BZ">ARD-BZ</a> — 补记两次编号迁移</h4>
+<a id="ard-bz--补记两次编号迁移"></a><h4 id="ARD-BZ"><a class="id-ref" href="#ARD-BZ">ARD-BZ</a> — 补记两次编号迁移</h4>
 <p><strong>原因。</strong> document-standard 的 DSGN-F 规定：确实要改编号时，要记一条 ARD。2026-11-20 有两次改编号只引用了通用规则 <a class="id-ref" href="#ARD-AP">ARD-AP</a>，没有自己的 ARD。</p>
 <p><strong>规则。</strong> parent design 的规则小节 §4 到 §8 改为 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>，因为编号不能用纯数字。reader design 里 Implementation Decisions 表的 DSGN-N-H、DSGN-N-I 和同名小节重号，表里的改为 DSGN-N-M、DSGN-N-N。两处的对照表都留在原文件里。</p>
 <a id="ard-by"></a>
-<h4 id="ARD-BY"><a class="id-ref" href="#ARD-BY">ARD-BY</a> — 全站样式统一降为 <span class="lvl lvl--nice">NICE</span></h4>
+<a id="ard-by--全站样式统一降为-nice"></a><h4 id="ARD-BY"><a class="id-ref" href="#ARD-BY">ARD-BY</a> — 全站样式统一降为 <span class="lvl lvl--nice">NICE</span></h4>
 <p><strong>原因。</strong> reader PRD 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-L">PRD-L</a> 把全站样式统一写成功能需求，reader design 的 DSGN-N-D 却标为 <span class="lvl lvl--nice">NICE</span>，两处不一致。</p>
 <p><strong>规则。</strong> 人选择降级：<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-L">PRD-L</a> 改为 <span class="lvl lvl--nice">NICE</span>。样式不统一时只提醒，不算失败。页面能不能读懂由其他 <span class="lvl lvl--must">MUST</span> 保证（编号可见、标题层级可分、不在运行时读 <code>.md</code>）。</p>
 <p><strong>放弃的方案。</strong> 改回 <span class="lvl lvl--must">MUST</span>：样式统一很难用脚本判定，容易误报。</p>
 <a id="ard-bx"></a>
-<h4 id="ARD-BX"><a class="id-ref" href="#ARD-BX">ARD-BX</a> — 标准文件是三份</h4>
+<a id="ard-bx--标准文件是三份"></a><h4 id="ARD-BX"><a class="id-ref" href="#ARD-BX">ARD-BX</a> — 标准文件是三份</h4>
 <p><strong>原因。</strong> parent design、skill 契约和 PRD 只列了两份标准文件，但 reader design 和 spec-write 的 SKILL.md 还读第三份 <a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a>。spec-review 要审 HTML 页面，也需要这一份。</p>
 <p><strong>规则。</strong> 两个 skill 读三份标准文件：<a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 讲路径、权限、写什么和证据；<a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 讲文字、格式和表格；<a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 讲 HTML 页面。<a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 说标准写在 SPEC-STANDARD.md 和 SPEC-PRESENTATION.md，这仍然成立，本条只是加上第三份，不推翻 <a class="id-ref" href="#ARD-AJ">ARD-AJ</a>。推翻 <a class="id-ref" href="#ARD-BH">ARD-BH</a> 里「两份标准文件」的说法；<a class="id-ref" href="#ARD-BH">ARD-BH</a> 其余部分仍然有效，在此重述：交付物只有 spec-write 和 spec-review 两个 skill；三份标准文件是它们的输入，不算交付物；spec-organize 和 spec-pipeline 也不是交付物。</p>
 <p><strong>放弃的方案。</strong> 把 HTML 规则并进 SPEC-PRESENTATION.md：要改非 spec 文件，而且 markdown 和 HTML 的规则混在一起不好找。</p>
 <a id="ard-bw"></a>
-<h4 id="ARD-BW"><a class="id-ref" href="#ARD-BW">ARD-BW</a> — raw/ 文件可以单独作为证据</h4>
+<a id="ard-bw--raw-文件可以单独作为证据"></a><h4 id="ARD-BW"><a class="id-ref" href="#ARD-BW">ARD-BW</a> — raw/ 文件可以单独作为证据</h4>
 <p><strong>原因。</strong> <code>raw/</code> 不提交，别人点开是死链；但 pipeline design 的 PIPE-L、SPEC-STANDARD 和 <a class="id-ref" href="#ARD-AE">ARD-AE</a> 都接受 <code>raw/</code> 路径作证据。规则互相矛盾。</p>
 <p><strong>规则。</strong> 人选择接受：结论写进正式文档，证据可以只是一个 <code>raw/</code> 路径，即使其他读者打不开。链接检查不把指向 <code>raw/</code> 的链接算作死链。</p>
 <p><strong>放弃的方案。</strong> 证据必须有 URL、ARD 或 commit，<code>raw/</code> 只能作额外指引：更严谨，但调研阶段的大量笔记就没法引用。</p>
 <a id="ard-bv"></a>
-<h4 id="ARD-BV"><a class="id-ref" href="#ARD-BV">ARD-BV</a> — 格式修正可以由 Lint 直接做</h4>
+<a id="ard-bv--格式修正可以由-lint-直接做"></a><h4 id="ARD-BV"><a class="id-ref" href="#ARD-BV">ARD-BV</a> — 格式修正可以由 Lint 直接做</h4>
 <p><strong>原因。</strong> pipeline design 的 PIPE-A-C 说所有修改都由 spec-write 做；但 document-standard 的 DSGN-L、skill 契约和 <a class="id-ref" href="#ARD-P">ARD-P</a> 都允许整理工具直接修格式问题。</p>
 <p><strong>规则。</strong> 内容的增删改由 spec-write 做。格式类 <span class="lvl lvl--must">MUST</span>（例如标题写法、frontmatter 字段）可以由整理工具的 Lint 模式直接修。两者都受 <a class="id-ref" href="#ARD-BP">ARD-BP</a> 的改动上限约束。</p>
 <p><strong>放弃的方案。</strong> Lint 只报告不改：每个小格式问题都要绕一次 spec-write，太慢。</p>
 <a id="ard-bu"></a>
-<h4 id="ARD-BU"><a class="id-ref" href="#ARD-BU">ARD-BU</a> — 人确认后才建 feature 目录</h4>
+<a id="ard-bu--人确认后才建-feature-目录"></a><h4 id="ARD-BU"><a class="id-ref" href="#ARD-BU">ARD-BU</a> — 人确认后才建 feature 目录</h4>
 <p><strong>原因。</strong> pipeline design 里，Create 阶段（PIPE-C、PIPE-G）说要用 feature create 命令建目录，但 PIPE-D 和 Implementation Decisions 说人在 Map 阶段确认后才建。Map 在 Create 之后，两者矛盾。</p>
 <p><strong>规则。</strong> Create 阶段只把暂定的 feature 名字和进度记在 <code>CLAUDE.local.md</code>（<a class="id-ref" href="#ARD-BT">ARD-BT</a>）。人在 Map 阶段确认拆法和名字之后，才用 feature create 命令建 <code>docs/features/&lt;f&gt;/</code>。</p>
 <p><strong>放弃的方案。</strong> Create 就建目录：名字还没定就建，事后改名会留下死链。</p>
 <a id="ard-bt"></a>
-<h4 id="ARD-BT"><a class="id-ref" href="#ARD-BT">ARD-BT</a> — 重申 <a class="id-ref" href="#ARD-U">ARD-U</a>、<a class="id-ref" href="#ARD-V">ARD-V</a> 仍然有效的部分</h4>
+<a id="ard-bt--重申-ard-uard-v-仍然有效的部分"></a><h4 id="ARD-BT"><a class="id-ref" href="#ARD-BT">ARD-BT</a> — 重申 <a class="id-ref" href="#ARD-U">ARD-U</a>、<a class="id-ref" href="#ARD-V">ARD-V</a> 仍然有效的部分</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-U">ARD-U</a> 和 <a class="id-ref" href="#ARD-V">ARD-V</a> 在日志里整行被划掉，但它们只有一部分被推翻：<a class="id-ref" href="#ARD-U">ARD-U</a> 被推翻的是「spec-pipeline 是入口」，<a class="id-ref" href="#ARD-V">ARD-V</a> 被推翻的是「为四个例子建 gold」。剩下的部分仍是现行规则（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>、pipeline design 的 PIPE-D、PIPE-H、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a>），却挂在已划掉的决定上，读者会以为这些规则也作废了。</p>
 <p><strong>规则。</strong> 下面三条仍然有效，以本条为准：Map 阶段以访谈为主，产出由 AI 判断；进度在 feature 名字定之前记在 <code>CLAUDE.local.md</code>，定了以后记在 <code>docs/features/&lt;f&gt;/raw/state/</code>；非软件难题留在本 PRD，用同样五篇文档。</p>
 <a id="ard-bs"></a>
-<h4 id="ARD-BS"><a class="id-ref" href="#ARD-BS">ARD-BS</a> — 可以中英文混合；Problem Statement 保留原话</h4>
+<a id="ard-bs--可以中英文混合problem-statement-保留原话"></a><h4 id="ARD-BS"><a class="id-ref" href="#ARD-BS">ARD-BS</a> — 可以中英文混合；Problem Statement 保留原话</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-BK">ARD-BK</a> 要求正文统一为中文。审查时发现 PRD 的 Problem Statement 是作者原话，中英文混写，标题带 1 到 5 的编号。人决定保留原样：读着通顺比形式统一更重要。</p>
 <p><strong>规则。</strong> 正文可以中英文混合，只要读着通顺。英文术语第一次出现时要解释，或者收进术语表。Problem Statement 可以保留作者原话，包括原来的编号标题。推翻 <a class="id-ref" href="#ARD-BK">ARD-BK</a> 里「正文统一为中文」的说法。<a class="id-ref" href="#ARD-BK">ARD-BK</a> 其余部分仍然有效，在此重述：2026-11-20 这次整理是人明确授权的大改，可以大段重写；术语表放在 parent design 附录；单次改动上限在这一批暂停。</p>
 <p>本条也给 <a class="id-ref" href="#ARD-AW">ARD-AW</a> 加了一个例外，<a class="id-ref" href="#ARD-AW">ARD-AW</a> 因此划掉，在此重述：必需章节（<code>##</code> 级）的标题用英文、不编号；其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号。</p>
 <a id="ard-br"></a>
-<h4 id="ARD-BR"><a class="id-ref" href="#ARD-BR">ARD-BR</a> — pipeline 子条款改用字母</h4>
+<a id="ard-br--pipeline-子条款改用字母"></a><h4 id="ARD-BR"><a class="id-ref" href="#ARD-BR">ARD-BR</a> — pipeline 子条款改用字母</h4>
 <p><strong>原因。</strong> document-standard 的 DSGN-F 规定编号后面只用字母，但 pipeline design 的子条款用了数字（PIPE-A1、PIPE-E1）。人选择改名，不开例外。</p>
 <p><strong>规则。</strong> PIPE-A1 到 PIPE-A6 改为 PIPE-A-A 到 PIPE-A-F；PIPE-E1 到 PIPE-E3 改为 PIPE-E-A 到 PIPE-E-C；PIPE-F1、PIPE-F2 改为 PIPE-F-A、PIPE-F-B。新旧对照表在 pipeline design 的 Further Notes（<a class="id-ref" href="#ARD-AP">ARD-AP</a>）。</p>
 <p><strong>放弃的方案。</strong> 记一条例外，允许子条款用数字：改动最小，但标准里就多了一条特例。</p>
 <a id="ard-bq"></a>
-<h4 id="ARD-BQ"><a class="id-ref" href="#ARD-BQ">ARD-BQ</a> — 六种文档都可以拆分篇</h4>
+<a id="ard-bq--六种文档都可以拆分篇"></a><h4 id="ARD-BQ"><a class="id-ref" href="#ARD-BQ">ARD-BQ</a> — 六种文档都可以拆分篇</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-F">ARD-F</a> 只允许 design 和 impl-plan 拆分篇，理由是其他四种不会无限变长。但后来 document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a> 给六种文档都定了分篇的命名规则，DSGN-J 也允许 decision-history 拆分篇，document-standard 还已经有一个 PRD 分篇（reader PRD）。规则和实际做法都已经超出了 <a class="id-ref" href="#ARD-F">ARD-F</a>。</p>
 <p><strong>规则。</strong> 六种文档都可以拆分篇。有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇。document-standard 因此补上入口文件 <a href="../features/document-standard/prd/document-standard-prd.html"><code>document-standard-prd.md</code></a>。推翻 <a class="id-ref" href="#ARD-F">ARD-F</a>。</p>
 <p><strong>放弃的方案。</strong> 维持 <a class="id-ref" href="#ARD-F">ARD-F</a>、收紧 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>：reader PRD 会变成违规文件，又不能随意改名。允许只有分篇、没有入口：读者不知道从哪篇开始读。</p>
 <a id="ard-bp"></a>
-<h4 id="ARD-BP"><a class="id-ref" href="#ARD-BP">ARD-BP</a> — 改动上限两条都要满足</h4>
+<a id="ard-bp--改动上限两条都要满足"></a><h4 id="ARD-BP"><a class="id-ref" href="#ARD-BP">ARD-BP</a> — 改动上限两条都要满足</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-K">ARD-K</a> 写的是「10 行或 200 字符，满足其一即可」。按字面理解，一行 5,000 个字符的改动也算合规，这违背了「小步改、每步能看清」的本意。</p>
 <p><strong>规则。</strong> AI 每次改 <code>docs/</code> 下的 markdown，必须同时满足两条：不超过 10 行，并且不超过 200 字符。更大的改动拆成多次；确实需要一次大改，要人明确授权并记一条 ARD。推翻 <a class="id-ref" href="#ARD-K">ARD-K</a> 里「满足其一即可」的部分，<a class="id-ref" href="#ARD-K">ARD-K</a> 其余内容由本条完整重述。</p>
 <a id="ard-bo"></a>
-<h4 id="ARD-BO"><a class="id-ref" href="#ARD-BO">ARD-BO</a> — 可读性是通过条件</h4>
+<a id="ard-bo--可读性是通过条件"></a><h4 id="ARD-BO"><a class="id-ref" href="#ARD-BO">ARD-BO</a> — 可读性是通过条件</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-M">PRD-M</a> 把可读性定为硬需求，却又写「不作为通过条件」，等于没有要求。这套方法要解决的问题之一就是「人读不过来」（PRD Problem Statement 第 4 点），可读性必须能挡住交付。</p>
 <p><strong>怎么判。</strong> 一个 LLM 扮演本科程序员，只读被测的那一篇和 parent design 的术语表（本行在 2026-11-20 原地修订，加上术语表，和 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 一致；<a class="id-ref" href="#ARD-AN">ARD-AN</a> 允许原地修订）。脚本从这篇的编号条目（<code>PRD-*</code>、<code>DSGN-*</code>、<code>PIPE-*</code>、<code>IMPL-*</code>、<code>TST-*</code>、<code>ARD-*</code>）各出一道题，例如「<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-F">PRD-F</a> 规定多人决定冲突时怎么办」。再出一组对照题：不给文档直接问，能答对的题说明太容易，作废。答对率不足，或者有第一次出现时没有解释、术语表里也没有的词，这篇就不通过。具体门槛写在 test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>。</p>
 <p><strong>放弃的方案。</strong> 只让 LLM 打一个「好不好读」的分：主观，同一篇文档两次打分可能差很多。用句长、词频这类可读性公式打分：看不出术语有没有解释。ISO 24495-1（简明语言标准）讲的是原则和真实读者测试，不是公式；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 让模型扮演读者答题，借的正是这个思路。</p>
 <p><strong>影响。</strong> 修改 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-M">PRD-M</a>；<a class="id-ref" href="#ARD-W">ARD-W</a> 的「读懂才算通过」保留，并补上具体做法。</p>
 <a id="ard-bn"></a>
-<h4 id="ARD-BN"><a class="id-ref" href="#ARD-BN">ARD-BN</a> — 规则分 <span class="lvl lvl--must">MUST</span> 和 <span class="lvl lvl--nice">NICE</span> 两级</h4>
+<a id="ard-bn--规则分-must-和-nice-两级"></a><h4 id="ARD-BN"><a class="id-ref" href="#ARD-BN">ARD-BN</a> — 规则分 <span class="lvl lvl--must">MUST</span> 和 <span class="lvl lvl--nice">NICE</span> 两级</h4>
 <p><strong>原因。</strong> 2026-11-07 一天加了二十多条格式规则。作者为了逐条满足，只好把句子压成关键词和编号，文档越来越像给机器读的。规则越多，越没人读得完。</p>
 <p><strong>怎么分。</strong> <span class="lvl lvl--must">MUST</span> 是违反后 spec 会写错、会丢信息、会互相矛盾的规则。<span class="lvl lvl--nice">NICE</span> 是格式上的偏好，spec-review 可以提，但不算失败。下面八条降为 <span class="lvl lvl--nice">NICE</span>：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -1037,210 +1037,210 @@
 <p><a class="id-ref" href="#ARD-AX">ARD-AX</a> 和 <a class="id-ref" href="#ARD-AY">ARD-AY</a> 本来就是「允许」，不是要求，不受影响。其他规则保持 <span class="lvl lvl--must">MUST</span>。</p>
 <p><strong>放弃的方案。</strong> 全部保留、只改写法：规则数量不变，作者负担不变。全部删掉：会丢掉其中有用的写法建议。</p>
 <a id="ard-bm"></a>
-<h4 id="ARD-BM"><a class="id-ref" href="#ARD-BM">ARD-BM</a> — 删除线只用在 decision-history</h4>
+<a id="ard-bm--删除线只用在-decision-history"></a><h4 id="ARD-BM"><a class="id-ref" href="#ARD-BM">ARD-BM</a> — 删除线只用在 decision-history</h4>
 <p><strong>原因。</strong> 2026-11-18 在 document-standard 的 DSGN-F 加了一条「改正文时不删旧句，划掉后在旁边写新句」。几轮下来，test-plan 的资产表一个格子里有三处删除线，读者分不清哪句是现行规则。这条规则还和 <a class="id-ref" href="#ARD-AS">ARD-AS</a>（删除线只留给 decision-history）直接矛盾。</p>
 <p><strong>规则。</strong> 正文只写现行规则。推翻旧说法时，在新句后面链到对应的 ARD。旧版本可以从 git 历史和 decision-history 里找到。错别字直接改。本决定重申 <a class="id-ref" href="#ARD-AS">ARD-AS</a>，撤销 2026-11-18 那条规则。</p>
 <p><strong>放弃的方案。</strong> 保留正文删除线：历史已经有 decision-history 和 git 两处记录，正文再记一次是重复，而且越积越难读。</p>
 <p><strong>后来的修改。</strong> 研究类题目的 judgment-log 和它目录下的 evidence 文件也可以用删除线（<a href="#ard-co">ARD-CO</a>）。</p>
 <a id="ard-bl"></a>
-<h4 id="ARD-BL"><a class="id-ref" href="#ARD-BL">ARD-BL</a> — 打分用的 gold 是 iPhone 案例</h4>
+<a id="ard-bl--打分用的-gold-是-iphone-案例"></a><h4 id="ARD-BL"><a class="id-ref" href="#ARD-BL">ARD-BL</a> — 打分用的 gold 是 iPhone 案例</h4>
 <p><strong>原因。</strong> 评测的做法是：给 skill 同一份需求和背景资料，看它写出的 spec 和 gold 有多接近。<a class="id-ref" href="#ARD-BJ">ARD-BJ</a> 把这套 SDD spec 定为 gold，但它没有对应的「输入需求」，skill 无从生成它，所以没法打分。如果拿 skill 去审 gold 本身，又成了自己考自己：改 gold 就能提高分数。</p>
 <p><strong>规则。</strong> 打分用的 gold 是 iPhone 购买案例 <code>skills/spec-organize/tests/gold/v1/</code>：有需求 <a href="../../../../../skills/spec-organize/tests/gold/v1/requirement.md"><code>requirement.md</code></a>、背景资料 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a>、范例 <code>exemplar/</code> 和标注 <code>annotations.yaml</code>。这套 SDD spec 是写法样板：spec-review 拿它当审查对象，找出它不满足自己标准的地方，但它不参与打分。推翻 <a class="id-ref" href="#ARD-BJ">ARD-BJ</a>。</p>
 <p><strong>放弃的方案。</strong> 保留 <a class="id-ref" href="#ARD-BJ">ARD-BJ</a> 并补写一份输入需求：需求是事后补的，等于按答案出题。四个非软件例子各建一个 gold：<a class="id-ref" href="#ARD-AD">ARD-AD</a> 已决定这四个例子不在本仓库建 gold。</p>
 <a id="ard-bk"></a>
-<h4 id="ARD-BK"><a class="id-ref" href="#ARD-BK">ARD-BK</a> — 本次整理是授权的大改</h4>
+<a id="ard-bk--本次整理是授权的大改"></a><h4 id="ARD-BK"><a class="id-ref" href="#ARD-BK">ARD-BK</a> — 本次整理是授权的大改</h4>
 <p>人在 2026-11-20 明确授权这一批整理：正文统一改成中文（必需章节标题和编号仍是英文，见 document-standard 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>；后来 <a href="#ard-bs">ARD-BS</a> 放宽为允许中英文混合）；可以大段重写，但要保留原意；缩写和术语集中解释在 <a href="../design/spec-driven-development-design.html#glossary">parent design 附录</a>。这一批暂停「每次不超过 10 行或 200 字符」的上限（<a class="id-ref" href="#ARD-K">ARD-K</a>），这一批结束后恢复。做法和 <a class="id-ref" href="#ARD-AI">ARD-AI</a> 相同。</p>
 <a id="ard-bj"></a>
-<h4 id="ARD-BJ"><a class="id-ref" href="#ARD-BJ">ARD-BJ</a> — gold spec 就是这套 spec（已被 <a class="id-ref" href="#ARD-BL">ARD-BL</a> 推翻）</h4>
+<a id="ard-bj--gold-spec-就是这套-spec已被-ard-bl-推翻"></a><h4 id="ARD-BJ"><a class="id-ref" href="#ARD-BJ">ARD-BJ</a> — gold spec 就是这套 spec（已被 <a class="id-ref" href="#ARD-BL">ARD-BL</a> 推翻）</h4>
 <p>当时的想法是：这套 spec 本身就是写得最好的样板，评测通过就意味着写出了这样的 spec。后来发现它没有输入需求，无法用来打分，见 <a href="#ard-bl">ARD-BL</a>。</p>
 <a id="ard-bi"></a><a id="ard-bi--left-sidebar-numbers-and-hierarchy"></a>
-<h4 id="ARD-BI"><a class="id-ref" href="#ARD-BI">ARD-BI</a> — 左侧栏的序号和层级</h4>
+<a id="ard-bi--左侧栏的序号和层级"></a><h4 id="ARD-BI"><a class="id-ref" href="#ARD-BI">ARD-BI</a> — 左侧栏的序号和层级</h4>
 <p>左侧栏按层级排列，序号可见：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to。sub-feature 不放在 design 下面，而是单独一组，编号 10，每个 sub-feature 在这组下展开。design 的分篇和 reader 放在 3 design 下面。pipeline 在左侧目录里没有单独的页面，它的内容收在 reader 汇编页里。原因：读者先按顺序读 prd、决定、design，序号让顺序一眼可见。</p>
 <p><strong>后来的修改。</strong> 每行的字体和展开符号的位置由 <a href="#ard-cs">ARD-CS</a> 规定：序号和标题同一字体，展开符号占同一列。</p>
 <a id="ard-bh"></a><a id="ard-bh--deliverable-is-only-spec-write-and-spec-review"></a>
-<h4 id="ARD-BH"><a class="id-ref" href="#ARD-BH">ARD-BH</a> — 交付物只有 spec-write 和 spec-review</h4>
+<a id="ard-bh--交付物只有-spec-write-和-spec-review"></a><h4 id="ARD-BH"><a class="id-ref" href="#ARD-BH">ARD-BH</a> — 交付物只有 spec-write 和 spec-review</h4>
 <p>对外交付的只有两个 skill：spec-write 负责写，spec-review 负责审。<a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 和 <a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 是这两个 skill 要读的文件，不单独算交付物。spec-organize 和 spec-pipeline 也不在交付物里。<a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 只说了标准写在哪里，没说它们算不算交付物；本条补上这一点。标准文件后来增加到三份，见 <a href="#ard-bx">ARD-BX</a>。原因：使用者只调用 skill；标准文件单独交付没有用处。</p>
 <a id="ard-bg"></a>
-<h4 id="ARD-BG"><a class="id-ref" href="#ARD-BG">ARD-BG</a> — 全站一个网站，左边是目录</h4>
+<a id="ard-bg--全站一个网站左边是目录"></a><h4 id="ARD-BG"><a class="id-ref" href="#ARD-BG">ARD-BG</a> — 全站一个网站，左边是目录</h4>
 <p><a href="../../index.html"><code>docs/book/html/index.html</code></a> 列出所有 feature。每篇 spec 的 HTML 是目录里的一行。打开一个 feature，左边是这个 feature 的目录，右边是正文。原因：读者要在多篇文档之间来回跳，一个网站比一堆独立的 HTML 文件好找。推翻 <a class="id-ref" href="#ARD-AH">ARD-AH</a> 的「reader 是唯一的 HTML 交付物」：现在 reader 是网站里的一页。<a class="id-ref" href="#ARD-AH">ARD-AH</a> 里「旧的摘要页删除」已经执行，仍然有效。</p>
 <a id="ard-bf"></a>
-<h4 id="ARD-BF"><a class="id-ref" href="#ARD-BF">ARD-BF</a> — spec 的 HTML 放在 book 下</h4>
+<a id="ard-bf--spec-的-html-放在-book-下"></a><h4 id="ARD-BF"><a class="id-ref" href="#ARD-BF">ARD-BF</a> — spec 的 HTML 放在 book 下</h4>
 <p><code>docs/book/html/</code> 的目录结构和 <code>docs/features/</code> 一样。parent 的汇编页是 <code>docs/book/html/&lt;parent&gt;/&lt;parent&gt;-reader.html</code>；其他 spec 的 HTML 用相同的相对路径，只把扩展名换成 <code>.html</code>。markdown 留在 <code>docs/features/</code>。原因：HTML 和 markdown 混在一起，容易被误当成权威文件。</p>
 <a id="ard-be"></a>
-<h4 id="ARD-BE"><a class="id-ref" href="#ARD-BE">ARD-BE</a> — 图只画流程</h4>
+<a id="ard-be--图只画流程"></a><h4 id="ARD-BE"><a class="id-ref" href="#ARD-BE">ARD-BE</a> — 图只画流程</h4>
 <p>一个流程一张图。图里的步骤数要和它所在章节写的步骤范围一致。状态用表格写，不用图。图不能出现文字里没写的事实。原因：图里多出来的事实没人维护，很快就和文字不一致。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-bd"></a>
-<h4 id="ARD-BD"><a class="id-ref" href="#ARD-BD">ARD-BD</a> — 外部 gold 只留清单</h4>
+<a id="ard-bd--外部-gold-只留清单"></a><h4 id="ARD-BD"><a class="id-ref" href="#ARD-BD">ARD-BD</a> — 外部 gold 只留清单</h4>
 <p>清单记录：源仓库路径、有问题的那个 commit、修好后的 commit、应该找出的问题、允许漏掉的问题。别人的 spec 原文不复制进本仓库。原因：那些 spec 不是公开的。</p>
 <a id="ard-bc"></a>
-<h4 id="ARD-BC"><a class="id-ref" href="#ARD-BC">ARD-BC</a> — 引用处的状态与问题清单一致</h4>
+<a id="ard-bc--引用处的状态与问题清单一致"></a><h4 id="ARD-BC"><a class="id-ref" href="#ARD-BC">ARD-BC</a> — 引用处的状态与问题清单一致</h4>
 <p>在正文里提到某个 QUES 时，旁边写的「未决」或「已决」必须和问题清单里一致。原因：清单里已经关闭的问题，正文还说它未决，读者会被误导。</p>
 <a id="ard-bb"></a>
-<h4 id="ARD-BB"><a class="id-ref" href="#ARD-BB">ARD-BB</a> — 问题清单的数量要对得上</h4>
+<a id="ard-bb--问题清单的数量要对得上"></a><h4 id="ARD-BB"><a class="id-ref" href="#ARD-BB">ARD-BB</a> — 问题清单的数量要对得上</h4>
 <p>清单里写「共 N 个问题」，N 必须等于实际行数；按状态统计的数量也一样。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-ba"></a>
-<h4 id="ARD-BA"><a class="id-ref" href="#ARD-BA">ARD-BA</a> — HTML 更新记录覆盖每个日期</h4>
+<a id="ard-ba--html-更新记录覆盖每个日期"></a><h4 id="ARD-BA"><a class="id-ref" href="#ARD-BA">ARD-BA</a> — HTML 更新记录覆盖每个日期</h4>
 <p>手工维护的 reader 页面，它的更新记录要包含 markdown Change Log 里的每一个日期。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-az"></a>
-<h4 id="ARD-AZ"><a class="id-ref" href="#ARD-AZ">ARD-AZ</a> — 章节链接和步骤范围</h4>
+<a id="ard-az--章节链接和步骤范围"></a><h4 id="ARD-AZ"><a class="id-ref" href="#ARD-AZ">ARD-AZ</a> — 章节链接和步骤范围</h4>
 <p>写成「§N」的链接要落在第 N 节，或它的上一级、下一级。同一文档里的步骤范围不能重叠。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-ay"></a>
-<h4 id="ARD-AY"><a class="id-ref" href="#ARD-AY">ARD-AY</a> — 问题清单可以代替子问题归属表</h4>
+<a id="ard-ay--问题清单可以代替子问题归属表"></a><h4 id="ARD-AY"><a class="id-ref" href="#ARD-AY">ARD-AY</a> — 问题清单可以代替子问题归属表</h4>
 <p>如果每个子问题都已经是问题清单里的一行，并且每行都写了负责人和依据，design 可以只放一个链接，不必再抄一张归属表。原因：同一件事记两处，迟早不一致。</p>
 <a id="ard-ax"></a>
-<h4 id="ARD-AX"><a class="id-ref" href="#ARD-AX">ARD-AX</a> — 可以加 Ready 列</h4>
+<a id="ard-ax--可以加-ready-列"></a><h4 id="ARD-AX"><a class="id-ref" href="#ARD-AX">ARD-AX</a> — 可以加 Ready 列</h4>
 <p>Decision Log 可以加第四列 Ready，表示这条决定是否已经可以执行。仍然不能加 Status 列和 Supersedes 列：状态写在正文里，推翻关系用删除线加链接表示。</p>
 <a id="ard-aw"></a>
-<h4 id="ARD-AW"><a class="id-ref" href="#ARD-AW">ARD-AW</a> — 只有步骤类章节可以编号</h4>
+<a id="ard-aw--只有步骤类章节可以编号"></a><h4 id="ARD-AW"><a class="id-ref" href="#ARD-AW">ARD-AW</a> — 只有步骤类章节可以编号</h4>
 <p>必需章节的标题用标准规定的英文原文，不加编号。专门写一串有序步骤的章节可以编号。原因：检查脚本按标题原文找必需章节；编号会让标题对不上。</p>
 <a id="ard-av"></a>
-<h4 id="ARD-AV"><a class="id-ref" href="#ARD-AV">ARD-AV</a> — 必需章节只写在入口文件</h4>
+<a id="ard-av--必需章节只写在入口文件"></a><h4 id="ARD-AV"><a class="id-ref" href="#ARD-AV">ARD-AV</a> — 必需章节只写在入口文件</h4>
 <p>design 拆成多篇时，13 个必需章节只要求写在入口文件 <code>&lt;f&gt;-design.md</code>。其他分篇在开头链回入口，只写自己负责的那部分。原因：每个分篇都写 13 节，大部分会是空话。</p>
 <a id="ard-au"></a>
-<h4 id="ARD-AU"><a class="id-ref" href="#ARD-AU">ARD-AU</a> — 翻译副本只放本地</h4>
+<a id="ard-au--翻译副本只放本地"></a><h4 id="ARD-AU"><a class="id-ref" href="#ARD-AU">ARD-AU</a> — 翻译副本只放本地</h4>
 <p><code>&lt;name&gt;.&lt;lang&gt;.md</code> 这样的翻译副本不提交。副本开头写明以 <code>&lt;name&gt;.md</code> 为准。副本里的标题可以翻译。原因：提交的翻译副本会和原文慢慢不一致，又没人负责同步。</p>
 <a id="ard-at"></a>
-<h4 id="ARD-AT"><a class="id-ref" href="#ARD-AT">ARD-AT</a> — 完成标准、顺序、mock</h4>
+<a id="ard-at--完成标准顺序mock"></a><h4 id="ARD-AT"><a class="id-ref" href="#ARD-AT">ARD-AT</a> — 完成标准、顺序、mock</h4>
 <p>每个 <code>IMPL-*</code> 写明完成标准。先做只读的部分，再做会写入的部分。对方的接口还没上线时，先写一个 mock 代替。原因：没有完成标准的任务不知道什么时候算做完；先写后读容易把数据写坏。</p>
 <a id="ard-as"></a>
-<h4 id="ARD-AS"><a class="id-ref" href="#ARD-AS">ARD-AS</a> — 正文推翻旧说法时链到新 ARD</h4>
+<a id="ard-as--正文推翻旧说法时链到新-ard"></a><h4 id="ARD-AS"><a class="id-ref" href="#ARD-AS">ARD-AS</a> — 正文推翻旧说法时链到新 ARD</h4>
 <p>正文不再成立的句子直接改写，并链到推翻它的 ARD。删除线只留给 decision-history。错别字直接改。<a href="#ard-bm">ARD-BM</a> 重申了这条。</p>
 <a id="ard-ar"></a>
-<h4 id="ARD-AR"><a class="id-ref" href="#ARD-AR">ARD-AR</a> — 不变量写成表格</h4>
+<a id="ard-ar--不变量写成表格"></a><h4 id="ARD-AR"><a class="id-ref" href="#ARD-AR">ARD-AR</a> — 不变量写成表格</h4>
 <p>不变量是「任何时候都必须成立的事」。把它写成表格：哪些记录必须存在，或者哪些状态绝不能出现，各由谁来保证。原因：一句口号没法检查。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-aq"></a>
-<h4 id="ARD-AQ"><a class="id-ref" href="#ARD-AQ">ARD-AQ</a> — 引用代码时写明 commit</h4>
+<a id="ard-aq--引用代码时写明-commit"></a><h4 id="ARD-AQ"><a class="id-ref" href="#ARD-AQ">ARD-AQ</a> — 引用代码时写明 commit</h4>
 <p>design 或 impl-plan 里写「某文件第几行」时，同时写明是哪个 commit 的。原因：代码会变，行号会移动；不写 commit，以后没人知道当时指的是哪一行。</p>
 <a id="ard-ap"></a>
-<h4 id="ARD-AP"><a class="id-ref" href="#ARD-AP">ARD-AP</a> — 保留旧锚点</h4>
+<a id="ard-ap--保留旧锚点"></a><h4 id="ARD-AP"><a class="id-ref" href="#ARD-AP">ARD-AP</a> — 保留旧锚点</h4>
 <p>编号迁移时，保留一张新旧编号对照表。标题改名时，把旧的锚点留在新标题上方。原因：其他文档里的旧链接不会因此失效。</p>
 <a id="ard-ao"></a>
-<h4 id="ARD-AO"><a class="id-ref" href="#ARD-AO">ARD-AO</a> — 每个 feature 一份问题清单</h4>
+<a id="ard-ao--每个-feature-一份问题清单"></a><h4 id="ARD-AO"><a class="id-ref" href="#ARD-AO">ARD-AO</a> — 每个 feature 一份问题清单</h4>
 <p>很多文档都提到同一批问题时，只在一处列出，其他文档链过去。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人。原因：同一个问题记在三处，关掉一处另外两处还开着。</p>
 <a id="ard-an"></a>
-<h4 id="ARD-AN"><a class="id-ref" href="#ARD-AN">ARD-AN</a> — 就绪程度和原地修订</h4>
+<a id="ard-an--就绪程度和原地修订"></a><h4 id="ARD-AN"><a class="id-ref" href="#ARD-AN">ARD-AN</a> — 就绪程度和原地修订</h4>
 <p>一条决定可以写「这边已经定了，在等另一个团队」。同一行的措辞可以原地修订。未决事项按负责人分组。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-am"></a>
-<h4 id="ARD-AM"><a class="id-ref" href="#ARD-AM">ARD-AM</a> — 步骤编号只是位置</h4>
+<a id="ard-am--步骤编号只是位置"></a><h4 id="ARD-AM"><a class="id-ref" href="#ARD-AM">ARD-AM</a> — 步骤编号只是位置</h4>
 <p>步骤编号表示它在流程里的位置，不是永久编号。插入一步时，这一节和引用它的地方一起重新编号。按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-al"></a>
-<h4 id="ARD-AL"><a class="id-ref" href="#ARD-AL">ARD-AL</a> — audience 字段</h4>
+<a id="ard-al--audience-字段"></a><h4 id="ARD-AL"><a class="id-ref" href="#ARD-AL">ARD-AL</a> — audience 字段</h4>
 <p>frontmatter 的 <code>audience</code> 可以是 <code>internal</code> 或 <code>external</code>。不写不算错，所以已有文档不受影响；写了其他值就算错。原来的后半句「每节写明哪份文档对这些事实有权威」按 <a href="#ard-bn">ARD-BN</a> 降为 <span class="lvl lvl--nice">NICE</span>。</p>
 <a id="ard-ak"></a>
-<h4 id="ARD-AK"><a class="id-ref" href="#ARD-AK">ARD-AK</a> — markdown 是全文</h4>
+<a id="ard-ak--markdown-是全文"></a><h4 id="ARD-AK"><a class="id-ref" href="#ARD-AK">ARD-AK</a> — markdown 是全文</h4>
 <p>脚本生成的 reader 每次从 markdown 重新生成。手工维护的 HTML 要在页面里写明源文件路径和源文件的 sha256；源文件变了而 HTML 没变，检查就会报「过期」。原因：HTML 是给人读的副本，不能比 markdown 旧。</p>
 <a id="ard-aj"></a><a id="ard-aj--entry-skills-are-spec-write-and-spec-review"></a>
-<h4 id="ARD-AJ"><a class="id-ref" href="#ARD-AJ">ARD-AJ</a> — 入口 skill 是 spec-write 和 spec-review</h4>
+<a id="ard-aj--入口-skill-是-spec-write-和-spec-review"></a><h4 id="ARD-AJ"><a class="id-ref" href="#ARD-AJ">ARD-AJ</a> — 入口 skill 是 spec-write 和 spec-review</h4>
 <p>使用者从 spec-write 和 spec-review 进入。路径、权限、写什么、证据这些规则写在 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>；文字、格式、表格这些表达规则写在 <a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>skills/spec-html-standard/SPEC-PRESENTATION.md</code></a>。spec-organize 和 spec-pipeline 不再是入口。推翻 <a class="id-ref" href="#ARD-AB">ARD-AB</a>。原因：四个 skill 让使用者不知道该从哪个开始；写和审两个动作已经覆盖全部场景。</p>
 <p><strong>后来的修改。</strong> 标准文件现在是三份：加了讲 HTML 页面的 <a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>（见 <a href="#ard-ch">ARD-CH</a> 的重述）。</p>
 <a id="ard-ai"></a>
-<h4 id="ARD-AI"><a class="id-ref" href="#ARD-AI">ARD-AI</a> — 那一次合并是授权的大改</h4>
+<a id="ard-ai--那一次合并是授权的大改"></a><h4 id="ARD-AI"><a class="id-ref" href="#ARD-AI">ARD-AI</a> — 那一次合并是授权的大改</h4>
 <p>人明确授权了一次性合并 SDD 的 spec 文档。那一批允许超过 10 行或 200 字符的改动，之后恢复上限。</p>
 <a id="ard-ah"></a>
-<h4 id="ARD-AH"><a class="id-ref" href="#ARD-AH">ARD-AH</a> — reader 是唯一的 HTML 交付物（已被 <a class="id-ref" href="#ARD-BG">ARD-BG</a> 推翻）</h4>
+<a id="ard-ah--reader-是唯一的-html-交付物已被-ard-bg-推翻"></a><h4 id="ARD-AH"><a class="id-ref" href="#ARD-AH">ARD-AH</a> — reader 是唯一的 HTML 交付物（已被 <a class="id-ref" href="#ARD-BG">ARD-BG</a> 推翻）</h4>
 <p><code>spec-driven-development-reader.html</code> 是给人读的交付物。旧的摘要页 <code>spec-driven-development.html</code> 删除，原来指向它的链接改指 reader。后来改成全站一个网站，reader 是其中一页，见 <a href="#ard-bg">ARD-BG</a>。</p>
 <a id="ard-ag"></a>
-<h4 id="ARD-AG"><a class="id-ref" href="#ARD-AG">ARD-AG</a> — 收敛由规则判断</h4>
+<a id="ard-ag--收敛由规则判断"></a><h4 id="ARD-AG"><a class="id-ref" href="#ARD-AG">ARD-AG</a> — 收敛由规则判断</h4>
 <p>pipeline design 的 PIPE-E-A 到 PIPE-E-C（收敛条件）自动检查。每个未决事项都要标明是否阻塞（写在问题清单的「阻塞」列）。只要还有阻塞的事项，就不能进入下游。原因：让 AI 自己判断「够稳了」，它总会说够稳了。</p>
 <a id="ard-af"></a>
-<h4 id="ARD-AF"><a class="id-ref" href="#ARD-AF">ARD-AF</a> — 故意不定义的事项</h4>
+<a id="ard-af--故意不定义的事项"></a><h4 id="ARD-AF"><a class="id-ref" href="#ARD-AF">ARD-AF</a> — 故意不定义的事项</h4>
 <p>失败处理、skill 和 spec 的版本管理、信息来源可信度分级、数据清理，都故意不定义。已有的不合规 feature 不迁移，只修 SDD 自己这套文档。原因：先把核心流程做对，这些事项等有真实需求再定。</p>
 <a id="ard-ae"></a>
-<h4 id="ARD-AE"><a class="id-ref" href="#ARD-AE">ARD-AE</a> — 非软件问题的对应关系、归属和证据</h4>
+<a id="ard-ae--非软件问题的对应关系归属和证据"></a><h4 id="ARD-AE"><a class="id-ref" href="#ARD-AE">ARD-AE</a> — 非软件问题的对应关系、归属和证据</h4>
 <p>非软件问题也用同样五篇文档：调研笔记放 <code>raw/research/</code>，决定放 decision-history，方案和执行步骤放 design 和 impl-plan，验证放 test-plan。每个有子问题的 design 都有一张子问题归属表，每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。每个结论都有来源；查不到的写 <code>UNKNOWN</code>。测不了的项写成 <code>Unverified: &lt;原因&gt;（&lt;什么条件下能测&gt;）</code>。</p>
 <p><strong>后来的修改。</strong> 对研究类题目，决定和调研改记在 judgment-log 和 evidence 文件里（<a href="#ard-cm">ARD-CM</a>）。</p>
 <a id="ard-ad"></a><a id="ard-ad--eval-uses-deepseek-flash-with-3-independent-runs"></a>
-<h4 id="ARD-AD"><a class="id-ref" href="#ARD-AD">ARD-AD</a> — 评测用 deepseek-flash 跑 3 次</h4>
+<a id="ard-ad--评测用-deepseek-flash-跑-3-次"></a><h4 id="ARD-AD"><a class="id-ref" href="#ARD-AD">ARD-AD</a> — 评测用 deepseek-flash 跑 3 次</h4>
 <p>目前只有 DeepSeek 的 API 可用，所以生成 gold 和判分都用 <code>deepseek-flash</code> 独立跑 3 次。不同模型之间的偏差暂时测不了，标为 Unverified。gold 由四部分组成：案例、版本、范例、标注。跑分结果 <code>runs/</code> 和报告 <code>reports/</code> 不提交。四个非软件例子（盖 shed、北京旅游、数学题、股票）写进 skill 正文作说明，不在本仓库建 gold。推翻 <a class="id-ref" href="#ARD-V">ARD-V</a> 里建 gold 的部分。</p>
 <a id="ard-ac"></a>
-<h4 id="ARD-AC"><a class="id-ref" href="#ARD-AC">ARD-AC</a> — PRD 和文档标准的调整</h4>
+<a id="ard-ac--prd-和文档标准的调整"></a><h4 id="ARD-AC"><a class="id-ref" href="#ARD-AC">ARD-AC</a> — PRD 和文档标准的调整</h4>
 <p>PRD 的必需章节去掉「非功能需求」；parent PRD 补齐 Overview、Goals and Success Metrics、User Stories、Functional Requirements、Out of Scope。编号在「feature 加文档类型」内唯一，跨 feature 引用写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>。HLD 的架构章节不要求 DSGN 编号。how-to 有定义，但暂不检查。</p>
 <a id="ard-ab"></a><a id="ard-ab--four-skills-including-spec-pipeline"></a>
-<h4 id="ARD-AB"><a class="id-ref" href="#ARD-AB">ARD-AB</a> — 四个 skill（已被 <a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 推翻）</h4>
+<a id="ard-ab--四个-skill已被-ard-aj-推翻"></a><h4 id="ARD-AB"><a class="id-ref" href="#ARD-AB">ARD-AB</a> — 四个 skill（已被 <a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 推翻）</h4>
 <p>当时的交付物是四个 skill：spec-pipeline 负责编排，spec-organize 负责标准和检查，spec-review 负责找问题，spec-write 负责改文档。推翻了只列三个 skill 的 <a class="id-ref" href="#ARD-O">ARD-O</a>。</p>
 <a id="ard-aa"></a><a id="ard-aa--multi-participant-decisions-use-the-latest-history-entry-otherwise-ask"></a>
-<h4 id="ARD-AA"><a class="id-ref" href="#ARD-AA">ARD-AA</a> — 多人决定以较晚的为准，否则问</h4>
+<a id="ard-aa--多人决定以较晚的为准否则问"></a><h4 id="ARD-AA"><a class="id-ref" href="#ARD-AA">ARD-AA</a> — 多人决定以较晚的为准，否则问</h4>
 <p><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-F">PRD-F</a> 关闭。两个决定冲突时，decision-history 里时间较晚的那条为准；看不出先后，就问用户。AI 不猜谁说了算。推翻 <a class="id-ref" href="#ARD-M">ARD-M</a>。</p>
 <a id="ard-z"></a>
-<h4 id="ARD-Z"><a class="id-ref" href="#ARD-Z">ARD-Z</a> — PRD 写清五项，再进入下游</h4>
+<a id="ard-z--prd-写清五项再进入下游"></a><h4 id="ARD-Z"><a class="id-ref" href="#ARD-Z">ARD-Z</a> — PRD 写清五项，再进入下游</h4>
 <p>取代 pipeline design 的 PIPE-E-B（当时编号 PIPE-E2）里原来没定义的「六项输入」。PRD 要写清限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空。PRD、design、decision-history 三篇都存在后，才能开始写 impl-plan 和 test-plan。放弃的方案：用「building」这个词，以及让 PIPE-E-B 指向一个并没有这个定义的 PIPE-F。</p>
 <a id="ard-y"></a>
-<h4 id="ARD-Y"><a class="id-ref" href="#ARD-Y">ARD-Y</a> — 按 20 小时估算来拆分</h4>
+<a id="ard-y--按-20-小时估算来拆分"></a><h4 id="ARD-Y"><a class="id-ref" href="#ARD-Y">ARD-Y</a> — 按 20 小时估算来拆分</h4>
 <p>暂行规则（pipeline design 的 PIPE-D 第 6 步）。AI 先给出几种拆法。一个人 20 小时内能搞清楚的，算一个 feature spec；AI 估算超过 20 小时的，拆成 peer 或 sub-feature。估算和判断都由 AI 做。建目录仍要等人确认（PIPE-D 第 5 步）。</p>
 <a id="ard-x"></a>
-<h4 id="ARD-X"><a class="id-ref" href="#ARD-X">ARD-X</a> — 执行只做到 mock 调用记录</h4>
+<a id="ard-x--执行只做到-mock-调用记录"></a><h4 id="ARD-X"><a class="id-ref" href="#ARD-X">ARD-X</a> — 执行只做到 mock 调用记录</h4>
 <p>不真订票，不真交易。mock MCP 客户端调用 mock MCP 服务器，打印出调用记录就算交付成功（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-O">PRD-O</a>）。放弃的方案：真实执行，有不可撤回的副作用。</p>
 <a id="ard-w"></a>
-<h4 id="ARD-W"><a class="id-ref" href="#ARD-W">ARD-W</a> — 可读性由本科程序员判断</h4>
+<a id="ard-w--可读性由本科程序员判断"></a><h4 id="ARD-W"><a class="id-ref" href="#ARD-W">ARD-W</a> — 可读性由本科程序员判断</h4>
 <p>另一个 LLM 扮演本科程序员。它读懂了才算通过，读不懂就不算交付（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-M">PRD-M</a>）。调研时找到过 ISO 24495-1（简明语言标准），但没有拿它来打分。<a href="#ard-bo">ARD-BO</a> 补上了具体判法。</p>
 <a id="ard-v"></a>
-<h4 id="ARD-V"><a class="id-ref" href="#ARD-V">ARD-V</a> — 难题用同样五篇文档（建 gold 的部分已被 <a class="id-ref" href="#ARD-AD">ARD-AD</a> 推翻）</h4>
+<a id="ard-v--难题用同样五篇文档建-gold-的部分已被-ard-ad-推翻"></a><h4 id="ARD-V"><a class="id-ref" href="#ARD-V">ARD-V</a> — 难题用同样五篇文档（建 gold 的部分已被 <a class="id-ref" href="#ARD-AD">ARD-AD</a> 推翻）</h4>
 <p>盖 shed、北京旅游、一道著名数学题、分析一只股票，都留在本 PRD（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a>），用同样五篇文档。每个子问题写明由谁处理，每个结论引用查到的事实（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-N">PRD-N</a>）。放弃的方案：为它们另开一个 feature。仍然有效的部分由 <a href="#ard-bt">ARD-BT</a> 重述。</p>
 <a id="ard-u"></a>
-<h4 id="ARD-U"><a class="id-ref" href="#ARD-U">ARD-U</a> — spec-pipeline 编排和 Map、state 模型（已被 <a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 推翻）</h4>
+<a id="ard-u--spec-pipeline-编排和-mapstate-模型已被-ard-aj-推翻"></a><h4 id="ARD-U"><a class="id-ref" href="#ARD-U">ARD-U</a> — spec-pipeline 编排和 Map、state 模型（已被 <a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 推翻）</h4>
 <p>当时 SDD 加了 spec-pipeline 作为入口 skill：它调用 spec-organize 和 spec-write，并在提交前提示跑 spec-review。Map 阶段靠和人访谈，产出（怎么拆、记什么决定、草稿）由 AI 判断，没有固定模板。进度先记在 CLAUDE.local，feature 建好后记到 <code>docs/features/&lt;f&gt;/raw/state/</code>。放弃的方案：Map 阶段强制产出固定文件，以及 BMAD 风格的仓库根目录状态树。spec-pipeline 作为入口已被 <a class="id-ref" href="#ARD-AJ">ARD-AJ</a> 推翻；Create、Map、Converge、Downstream 四个阶段作为参考步骤保留在 pipeline design。仍然有效的部分（访谈、进度记录的位置）由 <a href="#ard-bt">ARD-BT</a> 重述。</p>
 <a id="ard-t"></a>
-<h4 id="ARD-T"><a class="id-ref" href="#ARD-T">ARD-T</a> — wayfinder-import 不是 SDD 的 sub-feature</h4>
+<a id="ard-t--wayfinder-import-不是-sdd-的-sub-feature"></a><h4 id="ARD-T"><a class="id-ref" href="#ARD-T">ARD-T</a> — wayfinder-import 不是 SDD 的 sub-feature</h4>
 <p>wayfinder 导入是另一项工作，属于 skill-factory，不属于 SDD 交付物。<code>spec-driven-development/features/wayfinder-import/</code> 下的目录删除；需要的话在别处继续。<a class="id-ref" href="#ARD-I">ARD-I</a> 的两份 spec 例外从此只是历史。</p>
 <a id="ard-s"></a>
-<h4 id="ARD-S"><a class="id-ref" href="#ARD-S">ARD-S</a> — gold 可以增长，并有版本号</h4>
+<a id="ard-s--gold-可以增长并有版本号"></a><h4 id="ARD-S"><a class="id-ref" href="#ARD-S">ARD-S</a> — gold 可以增长，并有版本号</h4>
 <p>每次跑分发现的新好例子、新坏例子，追加到 <code>annotations.yaml</code>，同时 gold 版本号加一。分数只在同一个版本内比较。放弃的方案：gold 冻结不变，那样评审中发现的问题就积累不下来。</p>
 <a id="ard-r"></a>
-<h4 id="ARD-R"><a class="id-ref" href="#ARD-R">ARD-R</a> — 两个分数和门槛</h4>
+<a id="ard-r--两个分数和门槛"></a><h4 id="ARD-R"><a class="id-ref" href="#ARD-R">ARD-R</a> — 两个分数和门槛</h4>
 <p><span class="lvl lvl--must">MUST</span> 合规分是硬底线，必须满分。对标 gold 的分数按「(加分 − 减分) × 10 / 标注总数」计算，在同一 gold 版本内不能退步。放弃的方案：给对标分设一个固定及格线，因为 gold 升版后分母会变，固定线没有意义。</p>
 <a id="ard-q"></a>
-<h4 id="ARD-Q"><a class="id-ref" href="#ARD-Q">ARD-Q</a> — 测试放在 skill 目录下</h4>
+<a id="ard-q--测试放在-skill-目录下"></a><h4 id="ARD-Q"><a class="id-ref" href="#ARD-Q">ARD-Q</a> — 测试放在 skill 目录下</h4>
 <p>skill 会被装到任意项目里，测试也要跟着走。跨 skill 的检查器、gold、报告放在 spec-organize 下（当时它是主 skill）。放弃的方案：放在仓库根目录 <code>tests/sdd/</code>，那样测试不会跟着 skill 一起部署。</p>
 <a id="ard-p"></a>
-<h4 id="ARD-P"><a class="id-ref" href="#ARD-P">ARD-P</a> — spec-review 也查机械规则</h4>
+<a id="ard-p--spec-review-也查机械规则"></a><h4 id="ARD-P"><a class="id-ref" href="#ARD-P">ARD-P</a> — spec-review 也查机械规则</h4>
 <p>review 输出修改建议，不直接改。机械规则的违反也必须出现在建议里，否则使用者拿到的审查不完整。负责整理的工具可以直接修；review 只找问题、给建议。放弃的方案：review 只看语义，那样就没法用同一套 <span class="lvl lvl--must">MUST</span> 来给 review 打分。</p>
 <a id="ard-o"></a><a id="ard-o--skills-are-spec-organize-main-spec-review-spec-write-the-standard-file-is-spec-organizespec-standardmd"></a>
-<h4 id="ARD-O"><a class="id-ref" href="#ARD-O">ARD-O</a> — skill 是 spec-organize（主）、spec-review、spec-write（已被 <a class="id-ref" href="#ARD-AB">ARD-AB</a> 推翻）</h4>
+<a id="ard-o--skill-是-spec-organize主spec-reviewspec-write已被-ard-ab-推翻"></a><h4 id="ARD-O"><a class="id-ref" href="#ARD-O">ARD-O</a> — skill 是 spec-organize（主）、spec-review、spec-write（已被 <a class="id-ref" href="#ARD-AB">ARD-AB</a> 推翻）</h4>
 <p>交付的 skill 统一用 <code>spec-</code> 前缀，因为它们服务于 spec-driven development，而不是一般的文档编辑。标准文件放在主 skill 里，叫 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a>，延续 <a class="id-ref" href="#ARD-B">ARD-B</a> 的做法。放弃的方案：单独建一个 <code>spec-standard</code> skill，三个使用方多一份要同步的副本。</p>
 <a id="ard-n"></a>
-<h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a> — 产品级成功指标延后</h4>
+<a id="ard-n--产品级成功指标延后"></a><h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a> — 产品级成功指标延后</h4>
 <p>产品级成功指标怎么量、基线是多少，目前没有数据来定，延后到 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>。test-plan 里的分数是评测指标，不是产品成功指标。</p>
 <a id="ard-m"></a>
-<h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a> — 多人决定以谁为准（已被 <a class="id-ref" href="#ARD-AA">ARD-AA</a> 推翻）</h4>
+<a id="ard-m--多人决定以谁为准已被-ard-aa-推翻"></a><h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a> — 多人决定以谁为准（已被 <a class="id-ref" href="#ARD-AA">ARD-AA</a> 推翻）</h4>
 <p>当时还没想清楚多人决定冲突时以谁为准，先延后到 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-F">PRD-F</a>。后来由 <a class="id-ref" href="#ARD-AA">ARD-AA</a> 定下规则。</p>
 <a id="ard-l"></a>
-<h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a> — 盲区由现有 skill 发现</h4>
+<a id="ard-l--盲区由现有-skill-发现"></a><h4 id="ARD-L"><a class="id-ref" href="#ARD-L">ARD-L</a> — 盲区由现有 skill 发现</h4>
 <p><code>research</code> skill 已经有「发现未知」的分支，<code>grill-with-docs</code> 已经会做追问式访谈。<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-H">PRD-H</a> 要求优先用现有工具。放弃的方案：专门新建一个 skill；在现有做法够用之前不做。以后可以换成新 skill，但「这一步必须跑」的要求不变。 <strong>后来的修改。</strong> grill-with-docs 已并入 research 的访谈方法；发现盲区改由 research 承担（skill-factory 下 find-unknowns 的 <a class="id-ref" href="#ARD-Q">ARD-Q</a>）。</p>
 <a id="ard-k"></a>
-<h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a> — AI 每次只改一小段（「满足其一即可」已被 <a class="id-ref" href="#ARD-BP">ARD-BP</a> 推翻）</h4>
+<a id="ard-k--ai-每次只改一小段满足其一即可已被-ard-bp-推翻"></a><h4 id="ARD-K"><a class="id-ref" href="#ARD-K">ARD-K</a> — AI 每次只改一小段（「满足其一即可」已被 <a class="id-ref" href="#ARD-BP">ARD-BP</a> 推翻）</h4>
 <p>一次大改动没人细看就进去了，出了问题也难找原因。当时的上限是 10 行或 200 字符，满足其中一条即可；<a href="#ard-bp">ARD-BP</a> 改为两条都要满足。更大的改动拆成多次。真要大改（restructure）需要人明确同意，<a class="id-ref" href="#ARD-AI">ARD-AI</a> 和 <a class="id-ref" href="#ARD-BK">ARD-BK</a> 就是这样的授权。放弃的方案：超出上限直接拒绝，会挡住正当的大改；只警告不拦，等于没有限制。</p>
 <a id="ard-j"></a>
-<h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a> — 五种必需文档加一种可选的 how-to</h4>
+<a id="ard-j--五种必需文档加一种可选的-how-to"></a><h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a> — 五种必需文档加一种可选的 how-to</h4>
 <p>PRD 当时写的是六种必需文档，<code>pipeline-design.md</code> 和文档标准写的是五种。五种是对的：how-to 只在需要人去操作结果时才写，不是每个 feature 都要有。当时把这五种文档叫作「阶段」；现在「阶段」专指 pipeline design 里的 Create、Map、Converge、Downstream 四步，所以这里改称「文档」。放弃的方案：为了和 PRD 一致保留六种必需文档，那样会多出一种大多数 feature 用不到的文档。</p>
 <a id="ard-i"></a>
-<h4 id="ARD-I"><a class="id-ref" href="#ARD-I">ARD-I</a> — 当时有两份 spec 文档（已成历史）</h4>
+<a id="ard-i--当时有两份-spec-文档已成历史"></a><h4 id="ARD-I"><a class="id-ref" href="#ARD-I">ARD-I</a> — 当时有两份 spec 文档（已成历史）</h4>
 <p>这是对 <a class="id-ref" href="#ARD-F">ARD-F</a> 的「每种类型默认一份」的有意例外，按规则要写明原因，不能悄悄违反。当时这个 feature 以标准本身命名，所以标准的 spec 放在这里；而 <code>wayfinder-import-design.md</code> 已经占了 <code>spec-driven-development/design/</code>，它是另一项有自己生命周期的工作。两份文件按 <a class="id-ref" href="#ARD-G">ARD-G</a> 用名称区分。放弃的方案：给 feature 改名（这个名字已在项目里用开了）；把标准单独放一个 feature（标准和导入当时属于同一项工作）；把两份合成一份（两件不相关的事写在一个文件里）。<a class="id-ref" href="#ARD-T">ARD-T</a> 删除 wayfinder-import 后，这个例外不再存在。</p>
 <a id="ard-h"></a>
-<h4 id="ARD-H"><a class="id-ref" href="#ARD-H">ARD-H</a> — 内容分四个优先级，L1 永远不删</h4>
+<a id="ard-h--内容分四个优先级l1-永远不删"></a><h4 id="ARD-H"><a class="id-ref" href="#ARD-H">ARD-H</a> — 内容分四个优先级，L1 永远不删</h4>
 <p>L1 是决定性内容：行为、接口约定、不变量、约束、错误处理、安全规则、架构边界、不在范围内的事项、前提假设、兼容性约束、未决问题。L2 是理由，L3 是放弃的方案，L4 是参考资料。文档需要瘦身时，先删 L4，再删 L3，再压缩 L2，L1 永远不删。</p>
 <p>「不在范围内」「前提假设」「兼容性约束」「未决问题」归在 L1 而不是 L2，因为丢掉其中任何一项，实现会和丢掉一条需求一样出错。如果一个事实的权威出处在别的文档，这里只能放链接（L4），不能复述一遍。</p>
 <a id="ard-g"></a>
-<h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a> — 分篇的命名</h4>
+<a id="ard-g--分篇的命名"></a><h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a> — 分篇的命名</h4>
 <pre><code>payment-design-authorization.md        design 分篇：名词，没有顺序
 payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有顺序</code></pre>
 <p>放弃的方案：两者都用序号（<code>payment-design-01.md</code>）。序号说明不了内容，插入一篇还要全部重新编号。impl-plan 本身有先后顺序，所以序号有意义；design 按业务边界拆，所以用名词。</p>
 <a id="ard-f"></a>
-<h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a> — 一个 feature 可以有多份 design 或 impl-plan（已被 <a class="id-ref" href="#ARD-BQ">ARD-BQ</a> 推翻）</h4>
+<a id="ard-f--一个-feature-可以有多份-design-或-impl-plan已被-ard-bq-推翻"></a><h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a> — 一个 feature 可以有多份 design 或 impl-plan（已被 <a class="id-ref" href="#ARD-BQ">ARD-BQ</a> 推翻）</h4>
 <p>后来六种文档都允许拆分篇，见 <a href="#ard-bq">ARD-BQ</a>。当时的内容：取代原来「每个 feature 每种类型只有一份文件」的规则，只对这两种类型放开，并删掉禁止第二份 spec 的反例。<code>prd</code>、<code>test-plan</code>、<code>decision-history</code>、<code>how-to</code> 仍是一份：它们不会无限变长。design 和 impl-plan 会，既然限制了 1,000 行，就必须允许拆成多份。</p>
 <a id="ard-e"></a>
-<h4 id="ARD-E"><a class="id-ref" href="#ARD-E">ARD-E</a> — 行数上限</h4>
+<a id="ard-e--行数上限"></a><h4 id="ARD-E"><a class="id-ref" href="#ARD-E">ARD-E</a> — 行数上限</h4>
 <p>旧的指引说 feature spec 一般 500 到 1,500 行，和 1,000 行上限矛盾。以上限为准，删掉旧指引。decision-history 不设上限：它只增不减，删减它就毁掉了它存在的意义；不设上限也就不会有删旧决定的压力。</p>
 <a id="ard-d"></a>
-<h4 id="ARD-D"><a class="id-ref" href="#ARD-D">ARD-D</a> — 字段叫 health，不叫 status</h4>
+<a id="ard-d--字段叫-health不叫-status"></a><h4 id="ARD-D"><a class="id-ref" href="#ARD-D">ARD-D</a> — 字段叫 health，不叫 status</h4>
 <p><code>state</code> 字段已经表示写作状态（<code>draft</code> 或 <code>final</code>）。再加一个叫 <code>status</code> 的字段，读者会以为是同一件事，而且它的取值（<code>draft</code>、<code>active</code>、<code>stale</code>、<code>deprecated</code>）和 <code>state</code> 有重叠。放弃的方案：把 <code>state</code> 的取值改成 <code>draft | active | stale | deprecated</code>，那样所有已有文档都要改。</p>
 <a id="ard-c"></a>
-<h4 id="ARD-C"><a class="id-ref" href="#ARD-C">ARD-C</a> — 细节放在 skill 目录的其他文件里</h4>
+<a id="ard-c--细节放在-skill-目录的其他文件里"></a><h4 id="ARD-C"><a class="id-ref" href="#ARD-C">ARD-C</a> — 细节放在 skill 目录的其他文件里</h4>
 <p>标准有十七节，全部写进 <code>SKILL.md</code> 会超过 700 行，而 skill 需要一次读完。沿用已有做法，例如 <code>domain-modeling/ADR-FORMAT.md</code> 和 <code>domain-modeling/CONTEXT-FORMAT.md</code>。这些文件和 skill 放在同一目录，跟着 skill 一起走，skill 才能装到别的项目；skill 不能指向本仓库的 <code>docs/</code>，因为别的项目里没有这个目录。</p>
 <a id="ard-b"></a>
-<h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a> — 标准放在已有的 skill 里</h4>
+<a id="ard-b--标准放在已有的-skill-里"></a><h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a> — 标准放在已有的 skill 里</h4>
 <p>文档的放置、检查和合并本来就由 <code>doc-organize</code>（后改名 spec-organize）负责，它的 Sync 模式也负责发现不一致。新建一个 skill 就得把文档标准再抄一份。放弃的方案：新建 <code>spec-driven-development</code> skill，<code>doc-organize</code> 只留一个指针；两者会共用类型列表、frontmatter 约定和必需章节，副本迟早会不一致。</p>
 <a id="ard-a"></a>
-<h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a> — 按关注点分权威</h4>
+<a id="ard-a--按关注点分权威"></a><h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a> — 按关注点分权威</h4>
 <p>原来的规则是「代码是唯一真相」，在 <code>doc-organize</code> 里写了三处。它把所有冲突都判给代码，spec 就保护不了「本来想要的行为」。比如 spec 规定重试 3 次，代码重试了 5 次：按旧规则 spec 是错的，即使 3 次才是需求。</p>
 <p>放弃的方案：</p>
 <ul>
