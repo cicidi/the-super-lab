@@ -98,7 +98,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。
 规定的字段有五个：`name`、`description`、`license`、`compatibility`、`metadata`（`CONVENTIONS.md` 的 Frontmatter 一节）。
 `description` 以 "Use when" 开头，写触发条件，不写流程。
-现在有 5 个不是这样开头的：`research` 按自己的决定先写触发词（[research 的 ARD-V](../features/research/decision-history/research-decision-history.md)），另外 4 个是 `english-grammar-fix`、`spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
+现在有 4 个不是这样开头的：`research` 按自己的决定先写触发词（[research 的 ARD-V](../features/research/decision-history/research-decision-history.md)），另外 3 个是 `spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
 `metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `import-skills/wayfinder/SKILL.md`）。
 26 个 skill 的五个字段都齐全。
 
@@ -137,7 +137,7 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 改名或删除以后旧副本怎么消失，见 [DSGN-AB](skill-factory-design-verify-upgrade.md)。
 
 **DSGN-O 列出。**
-`/skill-builder list` 运行 `coworker skill list`（`skills/skill-builder/SKILL.md`）。它只列出 walter-worker 配置里登记的 skill，列不出本仓库的，见 DSGN-AE。
+`/skill-builder list` 列出本仓库三个目录下的 `SKILL.md`（`skills/skill-builder/SKILL.md`），见 DSGN-AE。
 
 ## 各个 skill 的规格
 
@@ -162,3 +162,4 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 | 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |
 | 2026-12-25 | DSGN-N 改到 plugin 和新脚本的安装方式（ARD-I） |
 | 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
+| 2026-12-26 | 加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |

@@ -20,6 +20,8 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-O | 2026-12-26 | 检查全部 skill：致命的问题直接改；移除 `english-grammar-fix`，规格留作记录；其余不合并 |
+| ARD-N | 2026-12-26 | `devil-advocate` 恢复成单独的 skill，有自己的规格；spec-review 让出这几个触发词 |
 | ARD-M | 2026-12-26 | 删除 discovery-research 和 downstream-delivery 两个 feature，它们的 skill 链搬进本 feature 的 design；spec-write 和 spec-review 在这里各有一份规格 |
 | ARD-L | 2026-12-25 | 移除 `multi-model-team` 这个 skill；没有取代者，规格留作记录 |
 | ARD-K | 2026-12-25 | 管理 skill 的那个 skill 由 `skill` 改名为 `skill-builder`，仍是一个 skill、四种用法 |
@@ -175,6 +177,39 @@ last_verified: 2026-12-13
 
 ## Evidence Appendix
 
+<a id="ard-o"></a>
+
+### ARD-O
+
+**决策。** 用户 2026-12-26 要求检查每个 skill 有没有价值、能不能合并、有没有旧的或错的内容，并说「致命问题直接改,不致命的,保留」（会话 24324874）。致命指照着做会失败、写错地方、丢失或泄露数据。
+
+**改了八处。** 每处的规格同时改了。
+
+| skill | 原来的问题 |
+|---|---|
+| spec-publish | 链接写到 dashboard 不再读的目录 |
+| skill-builder | `list` 列出的是 walter-worker 的 skill，本仓库的一个也没有 |
+| bug | Report 带的标签不存在，建 issue 会失败 |
+| bug | Heal 的记录有用户原话，却没有被 git 忽略 |
+| import-media | 脚本路径指向旧副本，只装插件时不存在 |
+| youtube-summarize | 只取英文字幕，中文视频被当成没有字幕 |
+| tmux-status-bar | 同时连着两个会话时，路径会显示成另一个会话的 |
+| luma-event-scout | 示例代码先用后定义，并且把 UTC 当成本地时间 |
+
+**移除 `skills/english-grammar-fix/`。** 用同一段埋了错误的英文各试一次：没有读它的 agent 把语法错误全改对了，也没有动函数名和口语；读了它的 agent 留下一处没改，只列成建议。提交信息的格式另有 commit skill 管。没有别的 skill、工具或测试依赖它，2026-10-30 以来的对话记录里也没有调用过。要找回它，用 `git show f92098be:skills/english-grammar-fix/SKILL.md`。
+
+**合并。** spec-pipeline 可以并进 spec-organize，但有三个工具写死了它的名字，好处不大，这次不做。其余重叠的几对分工清楚，不合并。
+
+<a id="ard-n"></a>
+
+### ARD-N
+
+**决策。** 恢复 `skills/devil-advocate/`，规格在 [features/devil-advocate/](../features/devil-advocate/design/devil-advocate-design.md)。它改掉 [ARD-A](#ard-a) 合并表里 devil-advocate 那一项；contrarian-review 和 work-review 仍在 spec-review 里。
+
+**原因。** 用户 2026-12-26 的原话是「把devil-advoocate 弄回來. 但是一個skill 還有他的spec」（会话 24324874）。合并以后没有专门的正方，也没有 skill 负责挑战调查结论。
+
+**旧决策。** 第 0116、0118、0119 条的内容由本条重新采用；第 0120 条的触发词只有「devil advocate」和「杠精」归它，「adversarial review」仍归 spec-review；第 0117 条（输出位置）没有恢复，见 [devil-advocate 的 ARD-B](../features/devil-advocate/decision-history/devil-advocate-decision-history.md#ard-b)。
+
 <a id="ard-m"></a>
 
 ### ARD-M
@@ -328,7 +363,7 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 | ~~frontmatter 有一个 `trigger` 字符串字段~~ | design 2.1 | 触发词现在写在 `metadata` 的 `triggers` 列表里 | DSGN-I |
 | ~~每个导入的 skill 带一份 `META.yaml`，由 CI 检查是否完整~~ | design 2.2、test-plan | 仓库历史里从来没有出现过这个文件，也没有过这项 CI | [skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j)、DSGN-X |
 | ~~`skill-create`、`skill-edit`、`skill-import` 是三个 skill~~ | 四份都有 | 合成一个 `skill` | [ARD-A](#ard-a) |
-| ~~`devil-advocate`、`work-review`、`contrarian-review`、`bug-hunt`、`self-heal`、`self-analyze` 是单独的 skill~~ | 四份都有 | 分别并入 `spec-review`、`bug` 和 `research` | [ARD-A](#ard-a)、[ARD-E](#ard-e) |
+| ~~`devil-advocate`、`work-review`、`contrarian-review`、`bug-hunt`、`self-heal`、`self-analyze` 是单独的 skill~~ | 四份都有 | 分别并入 `spec-review`、`bug` 和 `research`；`devil-advocate` 2026-12-26 又恢复成单独的 skill（[ARD-N](#ard-n)） | [ARD-A](#ard-a)、[ARD-E](#ard-e) |
 | ~~评审输出写到 `docs/devil-advocate/` 和 `docs/work-review/`~~ | design、test-plan | 现在写到 feature 的 `raw/review/` | `skills/spec-review/SKILL.md` |
 | ~~state 文件带日期、只追加，共 10 种类型~~ | PRD 的 F8 | 文档类型归 SDD 规定 | [ARD-E](#ard-e) |
 | ~~80% 的用户纠正自动写进 `CLAUDE.md`~~ | PRD 的目标表 | 现在只会自动记下疑似的纠正，规则由用户决定何时生成；2026-11-24 定下 agent 不替用户注册 hook | [bug 的 ARD-M](../features/bug/decision-history/bug-decision-history.md)；PRD-I |
@@ -434,6 +469,7 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 
 **评审类 skill 合并以后还留着什么。** work-review 的做法仍在 `spec-review` 的验收分支里：先由 Collector 写测试计划，再由 Reviewer 执行；触发词也沿用（第 0120 到 0123 条、第 0125 条）。
 变了的是 devil-advocate 的辩论方式和输出位置（第 0116 到 0119 条、第 0124 条）：现在由两个评审各自独立地看，有分歧才辩论，最多 3 轮；结果写进 feature 的 `raw/review/`。
+**后来的修改。** 2026-12-26 devil-advocate 恢复成单独的 skill（[ARD-N](#ard-n)）；上面这一句仍适用于 spec-review。
 
 **推迟的一件事。** `personal-skills/` 那一轮没有动。把两个 YouTube skill 合成 `/youtube` 的想法只记了下来，见 [youtube-summarize 的 QUES-B](../features/youtube-summarize/design/youtube-summarize-design.md)。
 
@@ -1686,3 +1722,5 @@ Date: 2026-09-25
 | 2026-12-25 | 新增 ARD-K：`skill` 改名为 `skill-builder`；ARD-J 记下用户对导入不写规格的确认 |
 | 2026-12-25 | 新增 ARD-L：移除 multi-model-team |
 | 2026-12-26 | 新增 ARD-M：删除 discovery-research 和 downstream-delivery，skill 链搬进来 |
+| 2026-12-26 | 新增 ARD-N：恢复 devil-advocate；ARD-A 加一行后来的修改 |
+| 2026-12-26 | 新增 ARD-O：检查全部 skill，移除 english-grammar-fix |

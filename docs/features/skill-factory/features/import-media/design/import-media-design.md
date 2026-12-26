@@ -43,7 +43,7 @@ agent 按 SKILL.md 先试跑（dry run，只列出要做什么，不真的复制
 skill 有两个文件：SKILL.md 是给 agent 读的流程，`import_media.py` 是一个只用 Python 标准库的脚本。
 脚本调用两个外部命令行工具：`gio` 用来挂载相机并复制相机文件，`rclone` 用来列出和下载 Drive 上的文件。
 agent 自己还要运行 `findmnt`（看盘有没有挂上）和 `lsusb`（看 USB 上有没有相机）。
-SKILL.md 给出脚本安装后的位置：`~/.claude/skills/import-media/import_media.py`。
+SKILL.md 给出脚本安装后的位置：`${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py`。skill 现在随插件安装，`~/.claude/skills/` 下没有它，只可能有旧副本。
 相机文件用 `gio copy` 复制，而不是从挂载路径直接读。脚本的注释给出理由：`gio` 用一次 MTP 请求传完整个文件，从挂载路径读同一个文件测得慢约 20 倍（1.7 MB/s 对 34 MB/s）。
 MTP 是相机通过 USB 把文件交给电脑的一种连接方式。
 `gio copy` 会覆盖它的目标，所以脚本让它的目标永远是带 `.part` 后缀的临时文件名（`gio_copy_verified` 的注释）。
@@ -74,7 +74,7 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 盘不在或只读时，停下来告诉用户。
 
 **DSGN-D 第 2 步：GoPro。** agent 先请用户打开相机并用 USB 接上；相机上 Connections 里的 USB Connection 必须设成 MTP。
-然后试跑：`python3 ~/.claude/skills/import-media/import_media.py gopro --dry-run`。
+然后试跑：`python3 "${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py" gopro --dry-run`。
 试跑报告没有找到相机时，用 `lsusb` 查有没有 GoPro 设备（vendor id `2672`）。
 没有设备，说明相机没开、线只能充电、或者相机在另一种 USB 模式。读卡器里的卡可以用 `--source <卡的挂载点>`。
 `lsusb` 看得到设备而脚本仍找不到相机，说明相机接上了但没有挂载：请用户确认 USB Connection 是 MTP，再重新插一次。
@@ -91,7 +91,7 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 这条命令会打开浏览器登录 Google，必须由用户在自己的终端里运行，这样 secret 不会进入对话。
 remote 已经存在但没有 token 时，`rclone config reconnect gdrive:` 重新登录一次。
 
-**DSGN-F 第 3 步：Google Takeout 的每次运行。** 先试跑：`python3 ~/.claude/skills/import-media/import_media.py takeout --dry-run`，它列出还没下载的包和这些包的总大小。
+**DSGN-F 第 3 步：Google Takeout 的每次运行。** 先试跑：`python3 "${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py" takeout --dry-run`，它列出还没下载的包和这些包的总大小。
 agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所以一个包大约要占它两倍大小的空间。
 空间不够时不真跑：告诉用户需要多少、还剩多少，什么都不删，直接去第 4 步汇报（QUES-D）。
 真跑是同一条命令去掉 `--dry-run`，放到后台跑：它下载新的 zip，再把每个 zip 解开一次。
@@ -589,3 +589,4 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
 | 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
 | 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |
+| 2026-12-26 | 脚本路径改用插件目录（skill-factory 的 ARD-O） |

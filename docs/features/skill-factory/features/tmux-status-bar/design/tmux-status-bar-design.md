@@ -37,7 +37,7 @@ skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐�
 
 **DSGN-A 触发。** 用户说"customize tmux""tmux bar""tmux status"等短语时使用（PRD-H）。zsh 提示符和 tmux 插件安装不用本 skill。
 
-**DSGN-B 右侧路径脚本。** `status_info.sh` 用 `tmux display-message` 取当前窗格路径（PRD-K）。家目录开头换成 `~`；取不到路径时输出 `~`（ARD-M）。
+**DSGN-B 右侧路径脚本。** tmux 把当前窗格路径作为参数传给 `status_info.sh`（PRD-K）。脚本不自己问 tmux：同时连着两个会话时，`tmux display-message` 给的是最近用过的那个，另一条状态栏就显示错的路径。家目录开头换成 `~`；取不到路径时输出 `~`（ARD-M）。
 
 **DSGN-C 状态栏样式。** 单行，底色 `#102D46`（Benjamin Blue 的 Deep Ocean），文字 `#EAE7DD`（ARD-M）。
 右侧是黄色 📂 加白色路径，长度上限 200。
@@ -196,7 +196,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：tmux 为状态栏右边<br/>运行 status_info.sh"])
-  get[["用 tmux display-message<br/>读取 pane_current_path"]]
+  get["读第一个参数：tmux 传来的<br/>pane_current_path"]
   none{"路径是空的吗？"}
   tilde(["结束：打印 ~"])
   home{"路径是以 home 目录<br/>开头的吗？"}
@@ -272,3 +272,4 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | 2026-11-24 | 按 ARD-M 改写：单行路径版、写前备份并确认、只换状态栏段落；QUES-A 到 QUES-F 已答 |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 补上 Flow 里没有写的分支：diff 碰到别的行就停下，Fallback 三项检查之后怎么做；由 agent 按用户「别再问我了」定，SKILL.md 跟着改。六个问题早已由 ARD-M 回答，答案前标上「已定」 |
+| 2026-12-26 | DSGN-B：路径改由 tmux 传参（skill-factory 的 ARD-O） |

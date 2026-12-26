@@ -391,9 +391,11 @@ flowchart TD
   endTrivial(["结束：不用这个 skill"])
   endNoDoc(["结束：不用这个 skill"])
   endTalk(["结束：不用这个 skill"])
+  endDevil(["结束：改用 devil-advocate"])
   start --> what
   what -->|"代码层面的 PR review<br/>（逐行看 diff）"| endPr
   what -->|"很小的一行改动，<br/>不影响架构"| endTrivial
+  what -->|"要唱反调、杠精，<br/>或要反驳一个结论"| endDevil
   what -->|"没有具体的文档或验收标准<br/>可以对照"| endNoDoc
   what -->|"纯聊天式的头脑风暴，<br/>不需要正式产出"| endTalk
 ```
@@ -406,7 +408,7 @@ flowchart TD
 
 ## Out of Scope
 
-改文档是 spec-write 的事。代码审查用 matt-code-review。研究类文档只查格式、一致和依据，不判断结论对不对。
+改文档是 spec-write 的事。代码审查用 matt-code-review。唱反调、挑战一个结论用 devil-advocate（skill-factory 的 ARD-N）。研究类文档只查格式、一致和依据，不判断结论对不对。
 
 ## Further Notes
 
@@ -440,3 +442,4 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 | Date | Change |
 |------|--------|
 | 2026-12-26 | 初版：契约和流程图从 SDD 的 skill 契约搬来，流程图没有改 |
+| 2026-12-26 | 唱反调和挑战结论转给 devil-advocate，触发词跟着去掉（skill-factory 的 ARD-N） |
