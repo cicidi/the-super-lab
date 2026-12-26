@@ -5,7 +5,7 @@ usage: import_media.py gopro   [--source DIR] [--dry-run]
        import_media.py takeout [--dry-run]
 
 Copies only. It never overwrites, renames or deletes a file that already exists;
-the one thing it removes is its own unfinished `.part` file after a failed copy.
+the one thing it removes is its own unfinished `.importing.part` file after a failed copy.
 Every copied file is recorded in the manifest with its sha256. Camera files are
 checked by size; files taken out of a Takeout zip are checked by sha256.
 """
@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 import zipfile
+import zlib
 from pathlib import Path
 
 CONFIG = Path.home() / ".config" / "import-media" / "env"
@@ -32,7 +33,8 @@ def read_config(path):
     for line in path.read_text(encoding="utf-8").splitlines():
         m = re.match(r"\s*(?:export\s+)?(IMPORT_MEDIA_[A-Z]+)\s*=\s*(\S.*?)\s*$", line)
         if m:
-            found[m[1]] = m[2]
+            quoted = re.fullmatch(r"""(["'])(.*)\1""", m[2])
+            found[m[1]] = quoted[2] if quoted else m[2]
     return found
 
 
@@ -55,19 +57,22 @@ MANIFEST_HEADER = "imported_at\tsource\tsrc_path\tdest_path\tsize\tmtime\tsha256
 CHUNK = 4 << 20
 HEAD = 1 << 20
 MARGIN = 2 << 30  # keep this much free on the destination disk
+PART = ".importing.part"  # end of the name of an unfinished copy; no camera or Takeout file is called that
+# What the zipfile module raises for a damaged zip
+BAD_ZIP = (OSError, EOFError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error)
 TODAY = datetime.date.today().isoformat()
 
 
 def log(msg):
     line = f"[{datetime.datetime.now():%Y-%m-%d %H:%M:%S}] {msg}"
     print(line, flush=True)
-    with open(LOGS / f"import-{TODAY}.log", "a", encoding="utf-8") as f:
+    with open(LOGS / f"import-{TODAY}.log", "a", encoding="utf-8", errors="backslashreplace") as f:
         f.write(line + "\n")
 
 
 def record(source, src_path, dest, size, mtime, sha):
     new = not MANIFEST.exists()
-    with open(MANIFEST, "a", encoding="utf-8") as f:
+    with open(MANIFEST, "a", encoding="utf-8", errors="backslashreplace") as f:
         if new:
             f.write(MANIFEST_HEADER)
         now = datetime.datetime.now().isoformat(timespec="seconds")
@@ -88,25 +93,41 @@ def sha256_file(path, limit=None):
     return h.hexdigest()
 
 
-def copy_verified(fsrc, dest, size, mtime):
+def crc32_file(path):
+    crc = 0
+    with open(path, "rb") as f:
+        while block := f.read(CHUNK):
+            crc = zlib.crc32(block, crc)
+    return crc
+
+
+def keep(part, dest, source, src_path, size, mtime, sha):
+    """Give a checked copy its final name. The manifest row comes first: a file without one would be skipped next time."""
+    os.utime(part, (mtime, mtime))
+    record(source, src_path, dest, size, mtime, sha)
+    part.rename(dest)
+
+
+def copy_verified(fsrc, dest, size, mtime, src_path):
     """Stream fsrc to dest, hashing on the way, then read dest back and compare."""
     if shutil.disk_usage(dest.parent).free < size + MARGIN:
         raise OSError(f"not enough free space for {size} bytes")
-    part = dest.with_name(dest.name + ".part")
+    part = dest.with_name(dest.name + PART)
     h = hashlib.sha256()
-    with open(part, "wb") as out:
-        while block := fsrc.read(CHUNK):
-            h.update(block)
-            out.write(block)
-        out.flush()
-        os.fsync(out.fileno())
-    sha = h.hexdigest()
-    if part.stat().st_size != size or sha256_file(part) != sha:
-        part.unlink()
-        raise OSError("copy does not match the source")
-    os.utime(part, (mtime, mtime))
-    part.rename(dest)
-    return sha
+    try:
+        with open(part, "wb") as out:
+            while block := fsrc.read(CHUNK):
+                h.update(block)
+                out.write(block)
+            out.flush()
+            os.fsync(out.fileno())
+        sha = h.hexdigest()
+        if part.stat().st_size != size or sha256_file(part) != sha:
+            raise OSError("copy does not match the source")
+        keep(part, dest, "takeout", src_path, size, mtime, sha)
+    except BaseException:  # damaged data in the zip, a full disk, Ctrl-C
+        part.unlink(missing_ok=True)
+        raise
 
 
 # ---------- GoPro ----------
@@ -116,18 +137,20 @@ def gio_copy_verified(src, dest, size, mtime):
 
     gio transfers the whole file in one MTP request. Reading the same file through
     the mounted path was measured about 20 times slower (1.7 against 34 MB/s).
-    gio overwrites its target, so the target is always the `.part` name.
+    gio overwrites its target, so the target is always the unfinished name.
     """
     if shutil.disk_usage(dest.parent).free < size + MARGIN:
         raise OSError(f"not enough free space for {size} bytes")
-    part = dest.with_name(dest.name + ".part")
-    r = subprocess.run(["gio", "copy", str(src), str(part)], capture_output=True, text=True)
-    if r.returncode or part.stat().st_size != size:
+    part = dest.with_name(dest.name + PART)
+    try:
+        r = subprocess.run(["gio", "copy", str(src), str(part)], capture_output=True, text=True, errors="replace")
+        if r.returncode or part.stat().st_size != size:
+            raise OSError(r.stderr.strip() or "copy has a different size from the source")
+        sha = sha256_file(part)
+        keep(part, dest, "gopro", src, size, mtime, sha)
+    except BaseException:  # also Ctrl-C
         part.unlink(missing_ok=True)
-        raise OSError(r.stderr.strip() or "copy has a different size from the source")
-    sha = sha256_file(part)
-    os.utime(part, (mtime, mtime))
-    part.rename(dest)
+        raise
     return sha
 
 
@@ -152,8 +175,14 @@ def have_index(root):
     for dirpath, _, names in os.walk(root):
         for n in names:
             p = Path(dirpath, n)
-            index.setdefault((n, p.stat().st_size), []).append(p)
+            if p.is_file():  # not a link that leads nowhere
+                index.setdefault((n, p.stat().st_size), []).append(p)
     return index
+
+
+def files_under(top, unreadable):
+    """Every file under top, in order. The errors of folders that cannot be read go to unreadable."""
+    return sorted(Path(d, n) for d, _, names in os.walk(top, onerror=unreadable.append) for n in names)
 
 
 def run_gopro(source, dry):
@@ -166,10 +195,15 @@ def run_gopro(source, dry):
     index = have_index(GOPRO_DEST)
     log(f"gopro run: source={root} dest={batch} dry_run={dry} known_files={sum(map(len, index.values()))}")
     copied = skipped = failed = nbytes = 0
-    for src in sorted(p for p in (root / "DCIM").rglob("*") if p.is_file()):
+    unreadable = []
+    files = files_under(root / "DCIM", unreadable)
+    for e in unreadable:
+        failed += 1
+        log(f"  FAILED {e.filename}: the folder cannot be read ({e.strerror})")
+    for src in files:
         rel = src.relative_to(root)
-        st = src.stat()
         try:
+            st = src.stat()
             head = None
             same = None
             for old in index.get((src.name, st.st_size), []):
@@ -182,25 +216,25 @@ def run_gopro(source, dry):
                 log(f"  skip {rel} (already at {same})")
                 continue
             dest = batch / rel
-            if dest.exists():
+            if os.path.lexists(dest):
                 failed += 1
                 log(f"  FAILED {rel}: {dest} exists with different content; not overwritten")
                 continue
-            nbytes += st.st_size
             if dry:
                 copied += 1
+                nbytes += st.st_size
                 log(f"  would copy {rel} ({st.st_size} bytes)")
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
             sha = gio_copy_verified(src, dest, st.st_size, st.st_mtime)
-            record("gopro", src, dest, st.st_size, st.st_mtime, sha)
             index.setdefault((src.name, st.st_size), []).append(dest)
             copied += 1
+            nbytes += st.st_size
             log(f"  copied {rel} -> {dest} sha256={sha}")
         except OSError as e:
             failed += 1
             log(f"  FAILED {rel}: {e}")
-    free = shutil.disk_usage(GOPRO_DEST).free
+    free = shutil.disk_usage(DATA).free  # GOPRO_DEST is not there before the first copy
     log(f"gopro done: {'would copy' if dry else 'copied'}={copied} ({nbytes / 1e9:.1f}G) "
         f"skipped={skipped} failed={failed} free={free / 1e9:.0f}G")
     return 1 if failed else 0
@@ -247,21 +281,24 @@ def extract(zpath, out_root, src_label):
                 log(f"  FAILED {info.filename}: unsafe path in zip")
                 continue
             dest = out_root / rel
-            if dest.exists():
-                if dest.stat().st_size == info.file_size:
-                    skipped += 1
-                else:
-                    failed += 1
-                    log(f"  FAILED {rel}: {dest} exists with a different size; not overwritten")
-                continue
             try:
+                if os.path.lexists(dest):
+                    # The packages of one export can hold the same path; only the same content may be skipped.
+                    if dest.is_file() and dest.stat().st_size == info.file_size and crc32_file(dest) == info.CRC:
+                        skipped += 1
+                    else:
+                        failed += 1
+                        log(f"  FAILED {rel}: {dest} exists with different content; not overwritten")
+                    continue
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                mtime = datetime.datetime(*info.date_time).timestamp()
+                try:
+                    mtime = datetime.datetime(*info.date_time).timestamp()
+                except ValueError:  # the zip gives no date
+                    mtime = datetime.datetime(1980, 1, 1).timestamp()
                 with z.open(info) as f:
-                    sha = copy_verified(f, dest, info.file_size, mtime)
-                record("takeout", f"{src_label}!{info.filename}", dest, info.file_size, mtime, sha)
+                    copy_verified(f, dest, info.file_size, mtime, f"{src_label}!{info.filename}")
                 copied += 1
-            except (OSError, zipfile.BadZipFile) as e:
+            except BAD_ZIP as e:
                 failed += 1
                 log(f"  FAILED {rel}: {e}")
     return copied, skipped, failed
@@ -296,19 +333,27 @@ def run_takeout(dry):
     if code:
         log(f"takeout: rclone copy failed with exit code {code}")
         return 1
-    failed_total = 0
+    missing = [n for n in todo if not (zips / n).exists()]
+    for n in missing:
+        log(f"  FAILED {n}: rclone reported success, but the package is not in {zips}")
+    failed_total = len(missing)
     for z in sorted(zips.glob("takeout-*.zip")):
         marker = z.with_name(z.name + ".extracted")
         if marker.exists():
             continue
         out_root = TAKEOUT_DEST / re.sub(r"-\d+\.zip$", "", z.name)
-        copied, skipped, failed = extract(z, out_root, f"{REMOTE}/{z.name}")
+        try:
+            copied, skipped, failed = extract(z, out_root, f"{REMOTE}/{z.name}")
+        except BAD_ZIP as e:
+            failed_total += 1
+            log(f"  FAILED {z.name}: the zip cannot be read ({e}). To download it again, move {z} away first")
+            continue
         log(f"  extracted {z.name} -> {out_root}: copied={copied} skipped={skipped} failed={failed}")
         failed_total += failed
         if not failed:
             marker.touch()
     free = shutil.disk_usage(TAKEOUT_DEST).free
-    log(f"takeout done: downloaded={len(todo)} failed_files={failed_total} free={free / 1e9:.0f}G")
+    log(f"takeout done: downloaded={len(todo) - len(missing)} failed_files={failed_total} free={free / 1e9:.0f}G")
     return 1 if failed_total else 0
 
 
@@ -318,10 +363,15 @@ def main():
     ap.add_argument("--source", help="gopro only: directory that holds DCIM (skips auto-detect)")
     ap.add_argument("--dry-run", action="store_true", help="list what would be copied; write nothing but the log")
     args = ap.parse_args()
+    sys.stdout.reconfigure(errors="backslashreplace")  # a file name need not be valid UTF-8
     if not CONFIGURED:
         sys.exit(f"set IMPORT_MEDIA_DATA and IMPORT_MEDIA_LOGS, in the environment or in {CONFIG}")
     if not DATA.is_dir() or not LOGS.is_dir():
         sys.exit(f"missing {DATA} or {LOGS}: is the destination disk mounted?")
+    program = "gio" if args.what == "gopro" else "rclone"
+    reads_only = args.what == "gopro" and args.source and args.dry_run  # needs no program
+    if not reads_only and not shutil.which(program):
+        sys.exit(f"{program} is not installed")
     if args.what == "gopro":
         return run_gopro(args.source, args.dry_run)
     return run_takeout(args.dry_run)
