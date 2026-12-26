@@ -33,7 +33,9 @@ def _parse_frontmatter(text: str) -> dict[str, str] | None:
     for line in block.splitlines():
         m = re.match(r"^([a-zA-Z0-9_]+):\s*(.*)$", line.strip())
         if m:
-            out[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+            quoted = re.match(r"""(["'])(.*?)\1\s*(?:#.*)?$""", m.group(2))
+            value = quoted.group(2) if quoted else re.sub(r"(?:^|\s+)#.*$", "", m.group(2))  # without a YAML comment
+            out[m.group(1)] = value.strip().strip('"').strip("'")
     return out
 
 
@@ -85,14 +87,22 @@ def fence_end(lines: list[str], i: int) -> int | None:
     return len(lines)
 
 
-def without_fences(raw: str) -> str:
-    """The text with closed code fences removed: an example in a fence is not a section of the doc."""
+_BEFORE_FENCE = re.compile(r"^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?(?=`{3}|~{3})")
+
+
+def without_fences(raw: str, blank: bool = False) -> str:
+    """The text with closed code fences removed: an example in a fence is not a section of the doc.
+
+    A fence may stand in a list or in a quote. `blank` leaves empty lines, so that line numbers stay right.
+    """
     lines, kept, i = raw.splitlines(), [], 0
+    bare = [_BEFORE_FENCE.sub("", line) for line in lines]
     while i < len(lines):
-        end = fence_end(lines, i)
+        end = fence_end(bare, i)
         if end is None or end == len(lines):
             kept.append(lines[i])
             i += 1
         else:
+            kept += [""] * (end + 1 - i) if blank else []
             i = end + 1
     return "\n".join(kept) + "\n"

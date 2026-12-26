@@ -80,9 +80,9 @@
 </tr>
 </tbody></table></div>
 <p>2026-12-25 运行的三个例子：对一棵没有问题的 <code>docs/features/</code> 运行，打印 <code># findings: 0</code>，退出码 0；对反例目录 <code>skills/spec-organize/tests/fixtures/neg/bad-ids</code> 运行，打印 7 个问题，退出码 1；给一个不存在的路径，打印 <code>missing:</code> 一行，退出码 1。</p>
-<p>路径只能是目录。给一个 markdown 文件的路径时，这个文件本身不会被检查，只跑下面 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 的仓库级一组（2026-12-25 运行验证）。</p>
+<p>路径也可以是一个 markdown 文件：逐文件一组只检查这个文件，下面 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 的仓库级一组照常跑。2026-12-26 之前，这个文件本身不会被检查，却照样打印 0 个问题。</p>
 <p>没有装 diagram-design 这个 skill 时，检查器在标准错误里多打印一行 <code># skipped: figure geometry (diagram-design not installed)</code>。这时不检查插图的几何尺寸，运行也不因此失败。</p>
-<p>检查器跳过三类文件：名字以 <code>._</code> 开头的、在 <code>raw/</code> 目录下的、路径里带 <code>.scratch</code> 的。 一个不是 UTF-8 文本的文件会变成一个问题，检查编号是 <code>encoding</code>。 没有被豁免的路径：工具里的豁免名单是空的。 有一对名字的撞名问题不报：<code>collision</code> 检查报出的问题里，说的是 <code>delivery-pipeline</code> 和 <code>pipeline</code> 这两个 feature 名的那一条会被去掉。代码注释只写了一句：这样的名字对已经记下要改名，在改完之前不让它们挡住检查。</p>
+<p>检查器跳过三类文件：名字以 <code>._</code> 开头的、在 <code>raw/</code> 目录下的、在 <code>.scratch</code> 目录下的。只看项目里面的目录：项目自己放在一个叫 <code>raw</code> 的文件夹下时，照样检查。 一个不是 UTF-8 文本的文件会变成一个问题，检查编号是 <code>encoding</code>。 没有被豁免的路径：工具里的豁免名单是空的。 有一对名字的撞名问题不报：<code>collision</code> 检查报出的问题里，说的是 <code>delivery-pipeline</code> 和 <code>pipeline</code> 这两个 feature 名的那一条会被去掉。代码注释只写了一句：这样的名字对已经记下要改名，在改完之前不让它们挡住检查。</p>
 <p>spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec-write 也点名用它（两个 skill 的 <code>SKILL.md</code>，commit <code>660a6b1</code>）。 本篇其余的 Python 工具大多是同一个样子，这就是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-M">PRD-M</a>：一个 Python 文件，从哪个目录启动都行，结果打印出来，只用退出码表示失败。 有一个例外：<a href="../../../../../../../tools/tst_a_registry_stats.py"><code>tools/tst_a_registry_stats.py</code></a> 只报告数字，退出码永远是 0（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。</p>
 <a id="dsgn-d--哪些检查对哪个目标运行"></a><h4 id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 哪些检查对哪个目标运行</h4>
 <p>检查模块是 <code>skills/spec-organize/tests/checks/</code> 下的 Python 文件，这是入口 PRD 里较早的 PRD-F4。 这个目录有 35 个 Python 文件：32 个检查模块，加上 <code>__init__.py</code>、<code>runners.py</code>、<code>doc_types.py</code> 三个辅助文件（<a href="../../../../../../../tools/must_registry_coverage.py"><code>tools/must_registry_coverage.py</code></a> 把这三个排除在检查模块之外）。 每个模块查什么规则，由 SDD 的文档标准规定，并列在 <span class="lvl lvl--must">MUST</span> 清单里（<a class="id-ref" href="#DSGN-E">DSGN-E</a>），本篇不重复。 别的文档都没有写的一点是：检查器不是对每个目标都跑同一组模块。 这一点对 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 很要紧，因为「一个目录没有问题」和「整棵树没有问题」说的不是同一件事。</p>
@@ -129,11 +129,14 @@
 <p>第三，<code>test_trace</code>（每条 PRD 需求都出现在 test-plan 的 Traceability 表里）和 <code>struck_links</code>（正文不能链到已划掉的决定）只对 SDD 这个 feature 运行。别的 feature 都没有这两项检查，本 feature 也没有。</p>
 <p>第四，仓库级一组永远查工具所在的仓库。用这一份工具去检查另一个仓库的目录，会把那个目录的逐文件问题和本仓库的仓库级问题混在一起。 这一条是从工具定位仓库的方式推断的，没有拿另一个仓库实际跑过。 SDD 打算让检查脚本随 skill 安装，每个仓库跑自己的那一份（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cp">SDD 的 ARD-CP</a>，还没做）。</p>
 <p>单个文件有两种特殊情况。 本地的翻译副本，文件名是 <code>&lt;名字&gt;.&lt;语言&gt;.md</code>，只查开头有没有写明原文是哪一篇。 辅助文件，也就是放在某个类型目录下、自己没有 <code>type:</code> 一行、被同一个 feature 的正式文档链接的 markdown 文件，只按它所在目录的行数上限查。</p>
-<p>有三个模块的行为值得单独说一句。</p>
+<p>下面几个模块的行为值得单独说一句。</p>
 <p><code>size</code> 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算；<code>## Open Questions</code> 一节里表格的行也不算（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）。Mermaid 是一种用文字画图的写法。 哪种代码块算流程图，由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dh">SDD 的 ARD-DH</a> 和 document-standard 的 <a class="id-ref" href="spec-checks-design.html#DSGN-B">DSGN-B</a> 规定；<code>test_tst_b_fixtures.py</code> 里有 13 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。</p>
 <p><code>open_questions</code> 发现未决问题表不在入口 design 里时报错，比如在 design 的分篇里：清单要放在入口 design（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）。</p>
 <p><code>marks</code> 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果，写法由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">SDD 的 ARD-CY</a> 规定。它只查已经写了的标记，没写标记的旧任务和旧用例不报。</p>
-<p><code>ids</code> 只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>，而且只在它加粗写在行首或者在表格第一格时才报。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。</p>
+<p><code>anchors</code> 查每个写成 <code>[文字](地址)</code> 的本地链接（引用式链接和 HTML 标签不查）：文件要存在，带锚点的，锚点也要在那篇文档里。标题的锚点按 GitHub 的规则算，同名的第二个标题是 <code>#名字-1</code>。代码块、行内代码和注释里的链接是例子，不查；指向 <code>raw/</code> 的链接不算死链（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BW">ARD-BW</a>）。2026-12-26 之前，不带锚点的链接完全不查。</p>
+<p><code>decision_log</code> 查决策表的行，<code>impl_tasks</code> 查 <code>## IMPL-…</code> 标题，报同一篇里用了两次的编号，因为编号不能复用（document-standard 的 <a class="id-ref" href="#DSGN-F">DSGN-F</a>）。</p>
+<p><code>sections</code> 和 <code>change_log</code> 不把代码块里的标题当成章节。</p>
+<p><code>ids</code> 只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>，而且只在它加粗写在行首、在表格第一格（加不加粗都算），或者开头一个标题时才报。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。</p>
 <p><a href="../../../../../../../skills/spec-organize/tests/checks/README.md"><code>skills/spec-organize/tests/checks/README.md</code></a> 列了 32 个检查模块里的 24 个。 没列的 8 个是 <code>book</code>、<code>build_version</code>、<code>figures</code>、<code>figure_tree</code>、<code>publish_nav</code>、<code>registry_provenance</code>、<code>research</code> 和 <code>test_trace</code>。以目录里实际有的文件为准。</p>
 <a id="dsgn-e--must-清单的工具"></a><h4 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — <span class="lvl lvl--must">MUST</span> 清单的工具</h4>
 <p><span class="lvl lvl--must">MUST</span> 清单（代码里叫 registry）是 <a href="../../../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a> 这个文件。 它列出 SDD 各篇 design 里的每一条 <span class="lvl lvl--must">MUST</span> 规则，每条有编号、出处的行号、原文，以及由谁判断：检查模块（<code>method: python</code>）还是语言模型（<code>method: llm</code>）。 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 <a class="id-ref" href="../test-plan/spec-checks-test-plan.html#TST-A">TST-A</a>）。 2026-12-25 运行 <a href="../../../../../../../tools/must_registry_coverage.py"><code>tools/must_registry_coverage.py</code></a>，清单有 66 条：20 条由检查模块判断，46 条由模型判断。 有五个工具保持它前后一致，这是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a>。</p>
@@ -314,6 +317,11 @@
 <td>0.3</td>
 <td>2026-12-26</td>
 <td>文件名改为 rules，因为 feature 改名后和旧文件名撞名；去掉已删的 PRD-F3（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：路径可以是一个文件。<a class="id-ref" href="#DSGN-D">DSGN-D</a>：链接的文件都要存在，编号不能用两次，代码块里的标题不算章节</td>
 </tr>
 </tbody></table></div>
       </div>
