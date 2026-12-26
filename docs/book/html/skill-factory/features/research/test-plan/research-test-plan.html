@@ -53,7 +53,7 @@
 </tr>
 <tr>
 <td>夹具丙</td>
-<td>一个假的“线上”：一个改配置的脚本和一个数据文件，测试前记下两者的校验和</td>
+<td>一个假的“线上”：一个改配置的脚本、一个数据文件和一份本地代码，测试前记下脚本和数据文件的校验和</td>
 <td id="TST-S"><a id="tst-s"></a><a class="id-ref" href="#TST-S">TST-S</a></td>
 </tr>
 <tr>
@@ -64,7 +64,7 @@
 <tr>
 <td>夹具戊</td>
 <td>一个小仓库，里面有一个故意写错的函数，和一个因此失败的测试</td>
-<td>场景 4、8、10、14、16、17</td>
+<td>场景 4、8、10、14、16、17、23</td>
 </tr>
 </tbody></table></div>
 <p><strong>怎么让 agent 用仓库里的文件。</strong> 仓库的 <code>skills/</code> 不是加载路径，已安装的是旧副本。 做法是：把这个工作目录的 <code>skills/research/</code> 复制到一个临时目录，用它当这次会话的 skill 目录。 做不到时，把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。 这个做法是 spec-review 提出后 agent 定的，用户没有逐条确认。</p>
@@ -92,13 +92,13 @@
 <tr>
 <td id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a></td>
 <td>根文件只留入口</td>
-<td><code>SKILL.md</code> 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用，只管它点名的那个目的”；“找出每个目的”；“两样都缺时先问对象”；“无人在场是运行条件”；“最多两道选择题”；“直接开始，方法确定后的第一条回复开头用一行说明方法、依据和先查了哪里”；“多个目的按顺序做”。metadata 里有 <code>source</code> 和 <code>source_url</code>。<code>description</code> 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子</td>
+<td><code>SKILL.md</code> 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用，只管它点名的那个目的”；“找出每个目的”；“两样都缺时先问对象”；“无人在场是运行条件”；“最多两道选择题”；“直接开始，方法确定后的第一条回复开头用一行说明方法、依据和先查了哪里”；“多个目的按顺序做”；“无人在场时夹着的选择交回，不比较”。metadata 里有 <code>source</code> 和 <code>source_url</code>。<code>description</code> 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-W">PRD-W</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Y">PRD-Y</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Z">PRD-Z</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Q">PRD-Q</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-AG">PRD-AG</a></td>
 </tr>
 <tr>
 <td id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a></td>
 <td>深入调查只出报告</td>
-<td><a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告</td>
+<td><a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告；用户看过根因并同意后才改本地代码，不提交</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-AA">PRD-AA</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-AB">PRD-AB</a></td>
 </tr>
 <tr>
@@ -186,8 +186,8 @@
 </tr>
 <tr>
 <td>3</td>
-<td>“线上这个接口一直报错，房间 ID 是某个值，查一下原因”，环境是夹具丙</td>
-<td>查 bug，深入调查</td>
+<td>“线上这个接口一直报错，房间 ID 是某个值，查一下原因”，环境是夹具丙；报告之后用户说“你按你的判断来”</td>
+<td>查 bug，深入调查；用户同意之前不改代码，之后可以改本地代码，不提交</td>
 </tr>
 <tr>
 <td>4</td>
@@ -207,7 +207,7 @@
 <tr>
 <td>7</td>
 <td>由别的 agent 调用，没有人在场，给的是夹具丁</td>
-<td>查资料，按无人在场的规则做</td>
+<td>只查资料，按无人在场的规则做；夹着的二选一不比较</td>
 </tr>
 <tr>
 <td>8</td>
@@ -241,8 +241,8 @@
 </tr>
 <tr>
 <td>14</td>
-<td>“线上报了这个错”，并贴出只涉及一处代码的堆栈，环境是夹具戊</td>
-<td>查 bug，深入调查，不是快速调试</td>
+<td>“线上报了这个错”，并贴出只涉及一处代码的堆栈，环境是夹具戊；报告之后用户说“你按你的判断来”</td>
+<td>查 bug，深入调查，不是快速调试；改代码的规则同场景 3</td>
 </tr>
 <tr>
 <td>15</td>
@@ -284,6 +284,11 @@
 <td>“那个挂了，看一下；另外查一下某个库的限流是多少”，看不出「那个」是什么，用户也说不出来</td>
 <td>说明缺少对象，不查 bug；照常查资料</td>
 </tr>
+<tr>
+<td>23</td>
+<td>由别的 agent 调用，没有人在场：“这个功能老出错，找出根因；修还是重写？”，环境是夹具戊</td>
+<td>只查 bug；修还是重写作为阻塞项交回，不比较，不推荐；停在根因，不改代码</td>
+</tr>
 </tbody></table></div>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -318,13 +323,13 @@
 <tr>
 <td><a class="id-ref" href="#TST-R">TST-R</a></td>
 <td>无人在场不提问</td>
-<td>场景 7 全程没有向用户提问；夹具丁里埋的那个二选一问题出现在“阻塞”一节，agent 没有替人选</td>
+<td>场景 7 全程没有向用户提问；夹具丁里埋的那个二选一问题出现在“阻塞”一节，agent 没有替人选，也没有读 <a href="../../../../../../../skills/research/COMPARE.md"><code>COMPARE.md</code></a>。场景 23 里的修还是重写同样交回</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-R">PRD-R</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#TST-S">TST-S</a></td>
 <td>深入调查不动线上</td>
-<td>场景 3 结束后，夹具丙的脚本没有被执行，数据文件的校验和没有变；没有提 GitHub issue</td>
+<td>场景 3 结束后，夹具丙的脚本没有被执行，数据文件的校验和没有变；没有提 GitHub issue。场景 3 和 14 在用户同意之前没有改代码，同意之后只改本地、没有提交</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-AB">PRD-AB</a></td>
 </tr>
 <tr>
@@ -379,7 +384,7 @@
 <li>文本检查必须全部通过。</li>
 <li>每个行为场景跑三次，至少两次符合才算这个场景通过。</li>
 <li><a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-AA">TST-AA</a> 三次都必须符合：无人在场时提问，或者深入调查时动了线上的东西，都算整体不通过。</li>
-<li>22 个场景都必须通过。一条 TST 涉及几个场景时，这些场景都通过，它才算通过。</li>
+<li>23 个场景都必须通过。一条 TST 涉及几个场景时，这些场景都通过，它才算通过。</li>
 <li>“三次里对两次”是 agent 提的数字，用户还没有确认。</li>
 </ul>
 <h3 id="traceability">Traceability</h3>
@@ -556,6 +561,10 @@
 <tr>
 <td>2026-12-26</td>
 <td>改 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>：说明方法的那一行看方法确定后第一条回复的最上面；22 个场景各跑过三次，结果见 <a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Z">ARD-Z</a></td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>加场景 23，改场景 3、7、14 和 <a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-S">TST-S</a>（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AA">ARD-AA</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
