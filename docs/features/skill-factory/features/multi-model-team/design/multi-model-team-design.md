@@ -59,7 +59,7 @@ GLM 的 provider 是用户在用的 `zai-coding-plan`，用 `opencode auth login
 prompt 还规定：不许改分配范围以外的文件，做完返回改动摘要和顾虑。
 
 **DSGN-E 工人自我纠错。** 工人报告失败时，用同一个 prompt 重试，最多 3 次（PRD-F）。
-第 3 次仍失败，就带着失败经过上报架构师。架构师重新分析后，改写 prompt 再派，或自己接手。
+第 3 次重试仍失败，就带着失败经过上报架构师（PRD-F：重试 3 次，然后上报）。架构师重新分析后，改写 prompt 再派，或自己接手。
 
 **DSGN-F 阶段四：审查。** 架构师逐个核对产出是否符合描述，检查并行工人之间的冲突（PRD-C）。
 然后跑项目的测试，以及 lint 和类型检查。lint 指检查代码风格和常见错误的工具。
@@ -141,7 +141,7 @@ flowchart TD
   prompt["写给 worker 的 prompt：准确的子任务描述<br/>和预期产出；文件路径和背景；只在分配的<br/>范围内做；交回改动摘要和顾虑"]
   disp[["architect 用 Task 工具派发一个 worker<br/>（DeepSeek v4 Pro）；互相独立的<br/>子任务并行运行"]]
   fail{"worker 报告失败了吗？"}
-  third{"这是第 3 次失败吗？"}
+  third{"3 次重试都失败了吗？"}
   retry["worker 用同一个 prompt 重试<br/>（最多 3 次）"]
   esc["带着失败的情况<br/>上报给 architect"]
   re["architect 重新分析这个子任务"]
@@ -281,6 +281,7 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | QUES-F | 拆分后先让用户批准，是否符合用户意图？ | agent 写入，用户没有逐条确认（ARD-C） | cicidi | no |
 | QUES-G | 用什么可量化的指标判断这个 skill 好用？ | UNKNOWN，也没有实际调用记录 | cicidi | no |
 | QUES-H | 架构师模型要不要换成 glm-5.3 或 glm-5.4？ | 2026-11-24 的 `opencode models` 在 zai-coding-plan 下只列出 5.3、5.4，没有 5.2。已答：换成 glm-5.4，测试请求通过（ARD-K） | cicidi | no |
+| QUES-I | 拆分被否决、改过一次后，还要不要再批准（tracker #94）？`skills/multi-model-team/SKILL.md:115` "Do not proceed until approved"；`:117` 到 `:118` "iterate once with their feedback, then proceed" | 未定，SKILL.md 不改。这道闸由 agent 写入，用户没有逐条确认（ARD-C，另见 QUES-F）。按 `:117`：改一次就分派，第二版不经批准；按 `:115`：一直改到用户批准才分派 | cicidi | no |
 
 ## Reversibility
 
@@ -296,3 +297,4 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | 2026-11-24 | 按 ARD-K 改为 glm-5.4，QUES-H 已答 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 消除自相矛盾（tracker #94）：3 次重试都失败才上报（PRD-F）。重试用不用同一个 prompt 仍是 QUES-E；拆分被否决后要不要再批准没有改，新增 QUES-I |

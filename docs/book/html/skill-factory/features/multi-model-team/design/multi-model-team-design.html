@@ -54,7 +54,7 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 阶段二：拆分。</strong> 每个子任务写清描述、预期产出（改哪些文件、测试覆盖）、依赖和优先级（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-A">PRD-A</a>）。 方案交用户批准后才继续；被否决就按反馈改一次，然后继续。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 阶段三：分派。</strong> 互不依赖的子任务用 Task tool 并行派给工人（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-B">PRD-B</a>）。有依赖的，等前置子任务成功后再派。 每个工人的 prompt 自成一体，包含子任务描述和预期产出、相关文件路径。</p>
 <p>prompt 还规定：不许改分配范围以外的文件，做完返回改动摘要和顾虑。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 工人自我纠错。</strong> 工人报告失败时，用同一个 prompt 重试，最多 3 次（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-F">PRD-F</a>）。 第 3 次仍失败，就带着失败经过上报架构师。架构师重新分析后，改写 prompt 再派，或自己接手。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 工人自我纠错。</strong> 工人报告失败时，用同一个 prompt 重试，最多 3 次（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-F">PRD-F</a>）。 第 3 次重试仍失败，就带着失败经过上报架构师（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-F">PRD-F</a>：重试 3 次，然后上报）。架构师重新分析后，改写 prompt 再派，或自己接手。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 阶段四：审查。</strong> 架构师逐个核对产出是否符合描述，检查并行工人之间的冲突（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-C">PRD-C</a>）。 然后跑项目的测试，以及 lint 和类型检查。lint 指检查代码风格和常见错误的工具。</p>
 <p>小问题架构师自己修；中等问题带具体反馈重派工人一次；大问题上报用户。 3 个以上子任务都有问题时，说明是整体问题，架构师带着新信息回到阶段一。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 阶段五：整合。</strong> 架构师检查所有改动文件是否一致（import、命名、写法），再跑一次完整测试（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-C">PRD-C</a>）。 最后向用户报告：做了什么、哪个工人做的、还有什么顾虑。</p>
@@ -114,7 +114,7 @@ flowchart TD
   prompt[&quot;写给 worker 的 prompt：准确的子任务描述&lt;br/&gt;和预期产出；文件路径和背景；只在分配的&lt;br/&gt;范围内做；交回改动摘要和顾虑&quot;]
   disp[[&quot;architect 用 Task 工具派发一个 worker&lt;br/&gt;（DeepSeek v4 Pro）；互相独立的&lt;br/&gt;子任务并行运行&quot;]]
   fail{&quot;worker 报告失败了吗？&quot;}
-  third{&quot;这是第 3 次失败吗？&quot;}
+  third{&quot;3 次重试都失败了吗？&quot;}
   retry[&quot;worker 用同一个 prompt 重试&lt;br/&gt;（最多 3 次）&quot;]
   esc[&quot;带着失败的情况&lt;br/&gt;上报给 architect&quot;]
   re[&quot;architect 重新分析这个子任务&quot;]
@@ -288,6 +288,13 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>拆分被否决、改过一次后，还要不要再批准（tracker #94）？<code>skills/multi-model-team/SKILL.md:115</code> &quot;Do not proceed until approved&quot;；<code>:117</code> 到 <code>:118</code> &quot;iterate once with their feedback, then proceed&quot;</td>
+<td>未定，SKILL.md 不改。这道闸由 agent 写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-C">ARD-C</a>，另见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。按 <code>:117</code>：改一次就分派，第二版不经批准；按 <code>:115</code>：一直改到用户批准才分派</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -315,6 +322,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>消除自相矛盾（tracker #94）：3 次重试都失败才上报（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-F">PRD-F</a>）。重试用不用同一个 prompt 仍是 <a class="id-ref" href="#QUES-E">QUES-E</a>；拆分被否决后要不要再批准没有改，新增 <a class="id-ref" href="#QUES-I">QUES-I</a></td>
 </tr>
 </tbody></table></div>
       </div>

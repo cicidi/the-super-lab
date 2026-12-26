@@ -48,10 +48,10 @@
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选模式。</strong> 开头只问用户一句：基本 TDD 还是自动 TDD（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 基本模式。</strong> 测试只通过公开接口验证行为，不测内部实现（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-B">PRD-B</a>）。分四个阶段。 计划：确认要改的接口，给要测的行为排优先级，取得用户批准。 tracer bullet（曳光弹）：先为一个行为写一个测试并让它通过，证明从头到尾的路径能走通。 增量循环：每个剩下的行为都先写测试并确认失败，再写最少的代码让它通过，然后立刻提交一次（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 重构：所有测试通过后才去掉重复、加深模块，每步重构后重跑测试；测试为红时不重构。 SKILL.md 把&quot;先写完全部测试再写全部代码&quot;列为反模式，要求一个测试、一段实现地交替推进。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Agent-A 写代码。</strong> 遵守框架约定和上面的规模上限（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-C">PRD-C</a>）。 防停滞：发现已有的 bug，立即变成任务，不以&quot;不是我的活&quot;跳过（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Agent-B 三层测试。</strong> 三层严格按第一、第二、第三的顺序跑，前一层过了才跑下一层。 第一层是确定性测试：用 MockGateway（按固定规则回答的假 LLM 接口）跑固定场景，同样输入永远得到同样输出（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-F">PRD-F</a>）。 每写一个测试，就只改一个维度再写 2 到 3 个变体，这就是举一反三（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-E">PRD-E</a>）。 第二层由真实 LLM 扮演用户，至少用两个不同的模型，同样写变体（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-G">PRD-G</a>）。 第三层是质量评判：逐轮分析回复质量、找错误、看多轮对话是否连贯，打 1 到 10 分（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-H">PRD-H</a>）。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Agent-B 三层测试。</strong> 三层严格按第一、第二、第三的顺序跑，前一层过了才跑下一层。 第一层是确定性测试：用 MockGateway（按固定规则回答的假 LLM 接口）跑固定场景，同样输入永远得到同样输出（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-F">PRD-F</a>）。 每写一个测试，就只改一个维度再写 2 到 3 个变体，这就是举一反三（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-E">PRD-E</a>）。 第二层由真实 LLM 扮演用户，至少用两个不同的模型，同样写变体（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-G">PRD-G</a>）。 第三层是质量评判，由 Agent-D 执行（<a class="id-ref" href="#DSGN-F">DSGN-F</a>；commit 7bfe010 原文是 &quot;Tier 3: Quality Judge (Agent-D)&quot;）：逐轮分析回复质量、找错误、看多轮对话是否连贯，打 1 到 10 分（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-H">PRD-H</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Agent-C 仲裁。</strong> A 和 B 对测试失败的根因有分歧时，C 读失败的测试、实现代码和 spec 后裁定（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-C">PRD-C</a>）。 优先级是 spec 高于框架约定，框架约定高于代码风格；裁定必须引用 spec 的具体章节。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Agent-D 质量裁判。</strong> 每次测试通过后都运行，输出带分数和具体建议的质量报告。 没有它的签字，不能算完成（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-H">PRD-H</a>）。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 完成标准。</strong> 四条同时满足才停：todo 清单为空；三层测试都通过；Agent-D 签字； contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 HIGH 两个最高级别的问题（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-J">PRD-J</a>）。 contrarian review 现在就是 <code>/spec-review</code> 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-L">ARD-L</a>）。 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-K">PRD-K</a>）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Agent-D 质量裁判。</strong> 每次测试通过后都运行，跑的就是第三层（<a class="id-ref" href="#DSGN-D">DSGN-D</a>），输出带分数和具体建议的质量报告。 没有它的签字，不能算完成（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-H">PRD-H</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 完成标准。</strong> 四条同时满足才停：todo 清单为空；跑过的测试层都通过（用户拒绝时第二层跳过，不算没通过，<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-M">ARD-M</a>）；Agent-D 签字； contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 HIGH 两个最高级别的问题（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-J">PRD-J</a>）。 contrarian review 现在就是 <code>/spec-review</code> 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-L">ARD-L</a>）。 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-K">PRD-K</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 质量门。</strong> 基本模式：测试描述行为而非实现，只用公开接口，代码对当前测试是最少的，红时不重构。 自动模式：不提前停，测试层按序跑，C 的裁定引用 spec，每个失败都变成跟踪的任务，每次通过后都跑 D。 两种模式都要求每个绿步单独提交；自动模式还要求每 30 分钟自查（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 存放位置。</strong> 完整 skill 就在本仓库的 <a href="../../../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a>，业务项目只引用它（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-L">PRD-L</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 逐次提交与自查。</strong> 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 自动模式每 30 分钟自查做没做完；一段时间没进展，就分析原因并加纠正任务（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
@@ -133,13 +133,13 @@ flowchart TD
   decl{&quot;用户拒绝吗？&quot;}
   skip[&quot;跳过 Tier 2，并在报告里说明&quot;]
   t2[&quot;Tier 2 Simulated LLM（模拟用户）：由真实的&lt;br/&gt;LLM 扮演用户；至少用 2 个不同的模型；&lt;br/&gt;变体的做法和 Tier 1 相同&quot;]
-  t3[&quot;Tier 3 Quality Judge（质量评判）：逐轮分析&lt;br/&gt;回答质量、错误检测、多轮连贯性；&lt;br/&gt;打分 1-10&quot;]
+  t3[&quot;Tier 3 Quality Judge（质量评判），由 Agent D 执行：逐轮分析&lt;br/&gt;回答质量、错误检测、多轮连贯性；&lt;br/&gt;打分 1-10&quot;]
   fail{&quot;有失败吗？&quot;}
   task[&quot;每个失败都记成一个要跟踪的任务&quot;]
   dis{&quot;A 和 B 对根因的看法不一致吗？&quot;}
   c[&quot;Agent C（Arbitration Judge，仲裁）：读失败的&lt;br/&gt;测试、实现和 spec；优先级：先 spec，&lt;br/&gt;再框架惯例，最后风格；&lt;br/&gt;裁决要引用 spec 的章节&quot;]
   closed[&quot;Closed-loop rule（闭环规则）：修代码时，&lt;br/&gt;也要修放过这个 bug 的 spec 和 skill&quot;]
-  d[&quot;Agent D（Quality Judge，质量评判）：每次&lt;br/&gt;测试通过后都运行；出一份质量报告，&lt;br/&gt;带分数和具体建议&quot;]
+  d[&quot;Agent D（Quality Judge，质量评判）：按刚跑完的&lt;br/&gt;Tier 3 出一份质量报告，带分数和具体建议；&lt;br/&gt;完成要有它的签字&quot;]
   toDone([&quot;转到：Auto TDD：完成标准&quot;])
   start --&gt; a
   a --&gt; pre
@@ -169,7 +169,7 @@ flowchart TD
 flowchart TD
   start([&quot;开始：Auto TDD：完成标准&quot;])
   todo{&quot;todo 列表空了吗？&quot;}
-  tiers{&quot;三层测试都通过了吗？&quot;}
+  tiers{&quot;跑过的测试层都通过了吗？&lt;br/&gt;（用户拒绝时 Tier 2 跳过）&quot;}
   sign{&quot;质量评判 Agent D 签字了吗？&quot;}
   rev[[&quot;Contrarian review（反方审查）：运行&lt;br/&gt;spec-review 的 Quick Scan&quot;]]
   gaps{&quot;有 level 5（Critical）或 level 4（Important）&lt;br/&gt;的问题吗？它们算作 CRITICAL&lt;br/&gt;和 HIGH 缺口&quot;}
@@ -376,6 +376,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>消除自相矛盾（tracker #94）：第三层由 Agent-D 执行；第二层被跳过不挡完成（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-M">ARD-M</a>）；循环出口指向四条完成标准（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。Flow 里第三层只跑一次（Tier 3 那一框），Agent D 那一框是质量报告和签字；SKILL.md 开头的「never stops until all tiers pass」也改指完成标准</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -76,8 +76,9 @@ or feature requests that need discussion.
    affected component, reproduction steps, suggested fix.
    Title: `fix: {desc}` for bugs, `feat: {desc}` for features;
    prefix `[coworker]` when the issue is about the walter-worker system itself.
-5. **Labels:** `bug` or `enhancement`; for walter-worker system issues
-   `coworker-bug` or `coworker-improvement`.
+5. **Labels:** on the same split as the title: `bug` for a bug,
+   `enhancement` for a feature; for walter-worker system issues
+   `coworker-bug` for a bug, `coworker-improvement` for a feature.
 6. **Create:**
    ```bash
    gh issue create --repo {owner}/{repo} --title "{title}" \
@@ -136,6 +137,9 @@ A single correction does NOT trigger a rule — only repeated patterns (2+ occur
 ## Quality Gates
 
 ### MUST (block)
+
+A line that fails blocks the delivery until it passes: the issue is not
+created, the trace or the rule is not written.
 
 - Report: target repo detected and confirmed by the user before filing
 - Report: reproduction steps included in issue

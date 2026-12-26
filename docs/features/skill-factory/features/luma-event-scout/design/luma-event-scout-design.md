@@ -94,7 +94,8 @@ Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对�
 
 **DSGN-M 主流程。** Process 一节共 12 步：找候选、抓详情、查背景、过硬门槛、产品分析、其余过滤、分类。
 然后写清单、应用偏好、请用户反馈、记录反馈（PRD-I、PRD-K）。
-第 1 步仍写"先抓 `luma.com/sf/ai` 分类页"，与 DSGN-G 的结论矛盾，见 QUES-B。
+第 1 步是调接口拉活动（Strategy 0、0a、0c），再按 0b 过滤，和 DSGN-G 一致（ARD-D）。
+2026-12-25 之前它还写着"先抓 `luma.com/sf/ai` 分类页"，是 commit 24d4264 换方法时漏改的（QUES-B）。
 
 ## Flow
 
@@ -149,7 +150,7 @@ flowchart TD
 flowchart TD
   start(["开始：完整搜索"])
   nextEv(["开始：下一个候选活动<br/>（来自 Process 第 8 到 12 步）"])
-  p1["1. 先抓范围大的 AI 分类页<br/>（luma.com/sf/ai、luma.com/sf）；<br/>不要只看某几个 calendar"]
+  p1[["1. 调 calendar 接口拉活动（Strategy 0、0a、0c），<br/>再按 Bay Area 和日期过滤（0b）；<br/>不要只看已经知道的 calendar"]]
   kw{"候选活动符合<br/>话题关键词吗？"}
   p2["2. 抓活动详情页，<br/>确认日期"]
   p3["3. 从详情页取出日期、时间、地点、<br/>描述和讲者"]
@@ -588,13 +589,14 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | 搜索窗口是一个月，还是 10 天（PRD-D）？ | 偏好一节写一个月，过滤代码写 10 天 | cicidi | no |
-| QUES-B | Process 第 1 步要不要改成先调接口（PRD-M）？ | 仍写先抓 `luma.com/sf/ai` 分类页 | cicidi | no |
+| QUES-B | Process 第 1 步要不要改成先调接口（PRD-M）？ | 已改（2026-12-25）：第 1 步先调接口，Anti-Patterns 里"先做大范围分类搜索"那条也改成链式发现（ARD-D、ARD-A；commit 24d4264 漏改） | cicidi | no |
 | QUES-C | Strategy 1 里残留的 Playwright 下拉代码要不要删？ | 24d4264 说已删，代码还在；代码块已补上结束标记（ARD-N），删不删仍未定 | cicidi | no |
 | QUES-D | PRD-F 说的是用中文办的活动吗？ | SKILL.md 按中文标题或描述过滤 | cicidi | no |
 | QUES-E | 报名要不要用用户已登录的 Chrome（PRD-N）？ | 示例脚本新开 Chromium；当晚用户选了"方案a"，即自己在有显示器的机器上跑 | cicidi | no |
 | QUES-F | 偏好学习真的在用吗（PRD-I）？ | preferences.json 反馈列表为空，最后更新 2026-07-10；文件里还留着资料字段 | cicidi | no |
 | QUES-G | 工作区里未提交的 MongoDB calendar 要不要提交（PRD-M）？ | 只在工作区，未提交 | cicidi | no |
 | QUES-H | 话题规则要不要补回小节标题（PRD-G）？ | 0a50040 删掉了 "Topic Requirements" 标题，正文留了下来 | cicidi | no |
+| QUES-I | 硬门槛是每一位讲者和主办方都要过，还是有一位过就行？`SKILL.md` 第 59 行 "For each speaker and host, run this checklist. Events that fail the hard gate are REJECTED."，第 61 行 "Hard gate (one must pass)"，第 66 行 "the speaker carries the event" | 未定（agent-job-tracker#94）。DSGN-D 和流程图按"每一位都要过"写。每位都过：多人活动里有一位没背景，整场就拒掉。一位过就行：其余的人只查，不因此拒掉 | cicidi | no |
 
 ## Reversibility
 
@@ -609,3 +611,5 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | 2026-11-24 | 初版：按已提交的 SKILL.md 写出 luma-event-scout 的 design，引用 PRD-A 到 PRD-P |
 | 2026-11-24 | QUES-C 记录代码块已闭合（ARD-N） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：DSGN-M 和 Process 第 1 步的图改成先调接口（ARD-D），QUES-B 已答；新增 QUES-I |
+| 2026-12-25 | agent-job-tracker#94：`SKILL.md` 的 Anti-Patterns 两处改成和正文一致：付费活动不推荐（PRD-H），"Excluded" 改叫 "Strongly NOT Recommended"（ARD-I，commit 0a50040） |

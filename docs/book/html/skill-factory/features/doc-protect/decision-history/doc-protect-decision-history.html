@@ -88,7 +88,7 @@
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：本机文件里现行写法出现 181 次，另一种 <code>PROTECTED START</code>/<code>PROTECTED END</code> 只有 2 次（commit 488ef70 的说明）。 旧的合并工具把 <code>PROTECTED END</code> 当成开始标记，保护范围一直延伸到文件末尾，之后的内容再也更新不了。 被否决的方案：改用 <code>PROTECTED START</code>/<code>PROTECTED END</code> 作为标准写法。 出处：本仓库 488ef70（改 doc-organize 的说明）；walter-worker 0936956（修合并工具）；analytics 会话 1293fd4b（2026-09-25）。 doc-protect 本身没改，它一直用现行写法。用户是否亲自提出这次修复，属于 UNKNOWN。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
-<p>理由：commit 40a10e4 把全仓文字里的 ai-coworker 一律替换成 walter-worker，正文标题跟着变了。 <code>name</code> 字段在 <a class="id-ref" href="#ARD-C">ARD-C</a> 已没有前缀，所以没被替换，两者从此不一致（见 design 的 <a class="id-ref" href="../design/doc-protect-design.html#QUES-E">QUES-E</a>）。 被否决的方案：UNKNOWN。出处：commit 40a10e4（2026-08-02）。</p>
+<p>理由：commit 40a10e4 把全仓文字里的 ai-coworker 一律替换成 walter-worker，正文标题跟着变了。 <code>name</code> 字段在 <a class="id-ref" href="#ARD-C">ARD-C</a> 已没有前缀，所以没被替换，两者从此不一致（见 design 的 <a class="id-ref" href="../design/doc-protect-design.html#QUES-E">QUES-E</a>）。 被否决的方案：UNKNOWN。出处：commit 40a10e4（2026-08-02）。 后来的修改：2026-12-25 标题改回 <code>doc-protect</code>，和 <a class="id-ref" href="#ARD-C">ARD-C</a> 一致（agent-job-tracker#94；design 的 <a class="id-ref" href="../design/doc-protect-design.html#QUES-E">QUES-E</a>）。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：用户问&quot;这些命名 合理吗&quot;，要求推荐好记的名字，并让 skill factory 也按讨论的命名改（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-H">PRD-H</a>）。 被否决的方案：保留前缀。parent 决策 0082 曾要求个人 skill 的 <code>name</code> 加前缀，这次与它相反。 出处：ses_1417bab9（2026-06-23）；commit 3395648。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
@@ -109,6 +109,10 @@
 <tr>
 <td>2026-11-24</td>
 <td>新增 <a class="id-ref" href="#ARD-G">ARD-G</a>（提交前询问）和 <a class="id-ref" href="#ARD-H">ARD-H</a>（带名字的标记）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#ARD-B">ARD-B</a> 补记：正文标题已改回 <code>doc-protect</code>（agent-job-tracker#94）</td>
 </tr>
 </tbody></table></div>
       </div>

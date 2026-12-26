@@ -10,8 +10,9 @@ Generate an HTML report covering:
   no code change, walk through its key points instead)
 - **Quiz:** 3-5 questions testing understanding (not memorization)
 
-The subject is the change just made, or the topic just discussed if there is
-no change. For a code change, the user should pass the quiz before merging.
+The subject is the code change just made, or the topic just discussed if there
+is no code change. For a code change, the user should pass the quiz before
+merging.
 
 ## Unattended
 

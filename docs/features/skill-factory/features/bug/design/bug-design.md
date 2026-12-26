@@ -50,7 +50,7 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经
 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。
 标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[coworker]` 前缀。
 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
-标签用 `bug` 或 `enhancement`，walter-worker 自身的问题用 `coworker-bug` 或 `coworker-improvement`；是 AI 犯错时同时走 Heal。
+标签和标题按同一个划分：bug 用 `bug`，功能用 `enhancement`；walter-worker 自身的问题对应用 `coworker-bug`、`coworker-improvement`（commit a5dcc4e9 原版的场景 1、4）；是 AI 犯错时同时走 Heal。
 目标仓库默认取当前仓库（`gh repo view`，不行就看 git remote），也可从项目目录里选（PRD-F）。
 提交前必须问用户"提到这个仓库吗"，用户确认才提交（ARD-L）。
 
@@ -67,7 +67,7 @@ category 五选一：code-conventions、workflow、security、architecture、too
 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。
 最后报告分析了几条 trace、找到几个规律、写入几条规则。
 
-**DSGN-I 质量门。** MUST 会挡住交付。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
+**DSGN-I 质量门。** MUST 会挡住交付：有一条没过，就不创建 issue、不写 trace 或规则，过了才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
 Report 要用户确认过仓库，有复现步骤，指明受影响的组件。
 Heal 要报告 hook 状态，trace 类别合法，只有 2 次以上的规律生成规则。
 NICE 只提醒：附上建议修法、提醒积累后跑分析。
@@ -124,10 +124,10 @@ flowchart TD
   prefix["在标题前面加上方括号里的 coworker"]
   r5["5. 标签"]
   sys5{"是 walter-worker 系统的 issue 吗？"}
-  lSys["coworker-bug 或 coworker-improvement"]
-  lNorm["bug 或 enhancement"]
+  lSys["bug 用 coworker-bug，<br/>feature 用 coworker-improvement"]
+  lNorm["bug 用 bug，<br/>feature 用 enhancement"]
   gate{"MUST 门槛都满足了吗？写了复现步骤，<br/>指出了受影响的 skill 或组件"}
-  blocked(["停止：有一条 MUST 门槛没有通过"])
+  blocked(["挡住：有一条 MUST 门槛没有通过，<br/>通过之前不创建 issue"])
   r6[["6. 创建：运行 gh issue create，带上仓库、<br/>标题、正文和标签"]]
   r7{"7. 关联：这是 AI 犯的错吗？"}
   toHeal(["转到：Heal，记下一条 trace"])
@@ -181,7 +181,7 @@ flowchart TD
   c1a["Phase C1：Record Correction（记录纠正）<br/>1. 识别出纠正（关键词：no、don't、stop、<br/>wrong、never、not like that、I told you）"]
   c1b["2. 把一条 trace 写进 .self-healing/traces/<br/>YYYY-MM-DD.yaml：id、timestamp、<br/>context、correction、category"]
   cat{"MUST 门槛：category 有效吗？<br/>（code-conventions、workflow、security、<br/>architecture、tool-use）"}
-  blocked(["停止：有一条 MUST 门槛没有通过"])
+  blocked(["挡住：有一条 MUST 门槛没有通过，<br/>通过之前不算记下"])
   c1c(["结束：3. 确认：Logged. Run bug, Heal,<br/>Analyze Patterns later to generate<br/>prevention rules"])
   c2a["Phase C2：Analyze Patterns（分析模式）<br/>1. 读所有 trace 的 yaml 文件，<br/>按 category 分组，数出现次数"]
   c2b["2. 找出模式：同一种纠正<br/>出现 2 次或更多"]
@@ -266,6 +266,7 @@ Report 每次都要用户确认仓库，多一步问答，换来不会提错仓�
 | QUES-D | Heal 要不要恢复"先检查 hook、没有就提示安装"，并注册已有的 hook（PRD-H）？ | 已答：不替用户注册，只检查并告诉用户（ARD-M；用户 2026-11-24（会话 80291c19）"按照你的建议来吧"） | cicidi | no |
 | QUES-E | "2 次以上才生成规则"这个阈值是用户定的吗（ARD-H）？ | UNKNOWN，沿用迁入的旧版 | cicidi | no |
 | QUES-F | Report 和全局 CLAUDE.md 里的 walter-worker-fix skill 怎么分工？ | 都处理 walter-worker 自身的问题，未划分 | cicidi | no |
+| QUES-G | Report 管不管功能请求（tracker #94）？`skills/bug/SKILL.md:40` 写 "Feature requests or enhancement proposals → use /feature"；`:58` 到 `:59` 写 Report 开的 issue 包括 "feature requests that need discussion"，`:77` 给标题 "`feat: {desc}` for features"，`:79` 到 `:81` 给功能打 `enhancement`、`coworker-improvement` 标签 | 未定，SKILL.md 不改。管：改 `:40`，写清哪一种功能请求去 /feature；不管：删掉 `:59`、`:77`、`:79` 到 `:81` 里功能的部分 | cicidi | no |
 
 ## Reversibility
 
@@ -286,3 +287,5 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-12-13 | hook 的现状更新 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 补上两处没说清的规则（tracker #94）：标签跟标题同一个划分（DSGN-F）；MUST 没过时挡住什么（DSGN-I） |
+| 2026-12-25 | 新增 QUES-G：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改 |

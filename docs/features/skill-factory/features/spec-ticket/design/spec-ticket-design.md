@@ -52,7 +52,7 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 这条规则来自 `import-skills/wayfinder/SKILL.md`；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。
 
 **DSGN-C 读 tracker 配置。** 先用 walter-worker 的命令 `coworker tracker resolve` 输出的 JSON（walter-worker install-and-uninstall 的 DSGN-E）：它先看项目 CLAUDE.local.md 的 `tracker:` 一行，再看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行，再看 walter-worker 的 `tracker_repo` 选项，都没有就用本地。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
-两处都没有时用 local。值不是这四种之一时，停下报错，不猜。
+两处都没有时用 local。值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
 
@@ -89,7 +89,7 @@ impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关�
 **DSGN-I GitHub 适配器。** 用 gh 命令行（2.94 以上，本机 2.101）操作 `github:<owner>/<repo>` 指定的仓库，只写 `github` 时操作当前仓库（PRD-B、ARD-K、ARD-T）。
 查找：`gh issue list --state all --label feature:<f> --json number,title --limit 1000`，按标题精确匹配。
 每个 issue 都加 `feature:<f>` 标签，IMPL 工单再加 `project:<代码仓库>`；标签不存在时先建（ARD-T）。
-每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值；查询只留带本机标签或没有 `host:` 标签的 issue，没有机器名时不加标签也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
+每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值；查询只留带本机标签或没有 `host:` 标签的 issue，没有机器名时（`host_label` 是空的，或 Fallback 时没有 `machine.yaml`、文件里没有 `name:`）不加标签也不过滤，并在报告里说明（`host_label` 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 创建：`gh issue create --parent <母工单号> --blocked-by <编号>`，创建时直接带上子工单和依赖关系（DSGN-N）。
 只有旧的自建 GitHub（GHES）不认这些参数时，才退回在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q）。
 gh 没装或没登录时，停下并提示，不自动退回本地。
@@ -155,7 +155,7 @@ flowchart TD
   trk -->|"jira（没有写）"| open
   op -->|"给清楚的小工作<br/>建一张工单"| toTicket
   op -->|"在 brief 或工单上<br/>第一次修改之前"| toClaim
-  op -->|"这项工作的测试通过，<br/>审查也做完了"| toDone
+  op -->|"这项工作的测试通过，<br/>审查做完，工作也提交了"| toDone
   op -->|"会话停下之前、工作暂停时、<br/>PR 合并之后、<br/>放弃一个分支时"| toHandoff
   op -->|"新的分支、worktree 或<br/>会话接手这个 feature"| toResume
 ```
@@ -179,11 +179,11 @@ flowchart TD
   toFb(["转到：第 3 步的 Fallback"])
   msg{"message 不是空的吗？"}
   tell["告诉用户，并把它一字不差地<br/>写在报告的最上面"]
-  hl["host_label（host: 加机器名）就是<br/>github 适配器的 host 标签"]
+  hl["host_label（host: 加机器名）就是<br/>github 适配器的 host 标签；是空的就不带<br/>host 标签，并在报告里说明"]
   kind{"kind 是哪一个？"}
   kGh["用 repo（OWNER/REPO）的 GitHub issues；<br/>repo 是空的就用当前仓库"]
   kLoc["用 path 下的本地 tracker<br/>（通常是 ~/.coworker/tracker）"]
-  open(["SKILL.md 没有写"])
+  stopKind(["停止，并报错"])
   env{"JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN<br/>和 JIRA_PROJECT_KEY 都设置了吗？"}
   stopEnv(["停止：什么都不创建"])
   to4(["转到：第 4 和第 5 步"])
@@ -207,7 +207,7 @@ flowchart TD
   kind -->|"github"| kGh
   kind -->|"jira"| env
   kind -->|"local"| kLoc
-  kind -->|"其他值（没有写）"| open
+  kind -->|"其他值"| stopKind
   kGh --> to4
   kLoc --> to4
   env -->|"是"| to4
@@ -226,7 +226,7 @@ flowchart TD
   fall["用 local，本地 tracker 在<br/>~/.coworker/tracker 下"]
   sdd{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
   top["这次退回不能悄悄做：<br/>把它写在报告的最上面"]
-  mach{"有 ~/.coworker/machine.yaml 这个文件吗？"}
+  mach{"有 ~/.coworker/machine.yaml 这个文件，<br/>而且里面有 name: 的值吗？"}
   hostY["host 标签是 host: 加上<br/>这个文件里 name: 的值"]
   hostN["创建 issue 时不带 host 标签，<br/>并在报告里说明"]
   val{"值是哪一个？"}
@@ -332,7 +332,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：7. Publish（发布）"])
-  p1["7.1 先处理母工单"]
+  p1["7.1 先处理母工单（下面的对应表只用于 github<br/>和 jira；local 模式没有对应表：<br/>找就是看文件在不在，文件本身就是记录）"]
   map{"这个 feature 有<br/>开着的 map issue 吗？"}
   useMap["把这个 map 当作母工单"]
   findP["找母工单：先查对应表文件，再按标题找<br/>（方括号里的 F，后面是 feature）"]
@@ -915,6 +915,8 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | QUES-D | downstream-delivery 的 spec 在新 skill 上线后怎么处理：删除、标为过时，还是改写？ | 已定：原地改写（spec-ingest 的 ARD-N） | cicidi | no |
 | QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 暂定补边，只加边，不改标题和正文（DSGN-H） | cicidi | no |
 | QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 暂定要（本设计自己的选择，见 Implementation Decisions） | cicidi | no |
+| QUES-G | tracker 是 jira 时，`ticket`、`claim`、`done`、`handoff`、`resume` 怎么做（tracker #94）？`skills/spec-ticket/SKILL.md:290` 写 "Read the tracker as in step 3"（第 3 步可以得出 jira），但 `:313` 到 `:390` 这五个操作的每条命令都是 `gh`；local 另有 `:392` 一小节，jira 没有 | 未定，SKILL.md 先不改。给 jira 写一套对应做法：要定评论、标签、关闭在 Jira 上怎么写，还要测试。或写明这五个操作不支持 jira，遇到就停下：jira 上只能开工单，不能认领和交接。DSGN-O 和各条 ARD 都没有提 jira。已有一条手动规则：`import-skills/implement/SKILL.md:72` 到 `:74` 写 Jira 上手动把 issue 移到 In Progress 再到 Done，交接手写成评论；resume 没有写，见 implement design 的 QUES-E | cicidi | no |
+| QUES-H | SDD 仓库落到 local 的提示，coworker 答 `local` 时也要写吗（tracker #94）？`skills/spec-ticket/SKILL.md:90` 到 `:91` "In an SDD repo …, falling back to `local` is not silent: put it at the top of the report" 写在 Fallback 一段（`:83` 起）里 | 未定，SKILL.md 不改。commit `4d23576d` 写这句时只有读 `tracker:` 行一条路；`49686d9b` 加了 coworker 这条路（自带 `message`，`:81`），这句留在 Fallback 下。coworker 答 `local` 时要不要写，没有说。要写：两条路落到 local 都写在报告最上面；不要：coworker 这条路只转述 `message` | cicidi | no |
 
 ## Reversibility
 
@@ -945,3 +947,5 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-16 | DSGN-C 先问 `coworker tracker resolve`；DSGN-I 加 `host:` 标签和过滤；DSGN-J 本地目录搬到 `~/.coworker/tracker/<f>/issues/`（walter-worker install-and-uninstall 的 ARD-G、DSGN-E；本篇 ARD-J、ARD-T 加「后来的修改」） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：第 3 步先问 `coworker tracker resolve`，Fallback 另画一图；github 加 host 标签和 host 过滤；本地目录和本地总 issue 改到 `~/.coworker/tracker/<f>/` 下 |
+| 2026-12-25 | 消除自相矛盾（tracker #94）：第 7 步的对应表只用于 github、jira（DSGN-G）；DSGN-C 补未知 `kind`、DSGN-I 补 `host_label` 是空的（两处都是推断，照 Fallback 的规则）和 `machine.yaml` 里没有 `name:`；`done` 的时机加上工作已提交（命令要写 commit） |
+| 2026-12-25 | 加 QUES-G：jira 上的认领和交接没有写，证据不足，先不改。加 QUES-H：SDD 落到 local 的提示在 coworker 答 `local` 时要不要写，也不改 |

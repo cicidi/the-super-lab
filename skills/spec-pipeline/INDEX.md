@@ -2,7 +2,7 @@
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | Agent entry: phases, recap, reader step |
+| `SKILL.md` | Reference: phases, recap, reader step |
 | `INTEGRATIONS.md` | Phase → skill/tool routing (**PIPE-G** ops) |
 | `SEQUENCE.md` | Mermaid: phase loop, lint, reader |
 | `PHASE-CHECKLISTS.md` | Human/agent checklists per phase |

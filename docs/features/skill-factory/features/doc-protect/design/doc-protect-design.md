@@ -56,7 +56,7 @@ SKILL.md 也写了带名字的写法，如 `<!-- PROTECTED:CRITICAL-RULES -->`�
 工具按先后顺序配对，不核对名字。
 
 **DSGN-G 存放与命名。** 文件在 `personal-skills/doc-protect/`，属于个人 skill（PRD-F）。
-`name` 字段是 `doc-protect`（PRD-H），正文标题却是 `walter-worker-doc-protect`（QUES-E）。
+`name` 字段和正文标题都是 `doc-protect`（PRD-H、ARD-C）；标题在 2026-12-25 之前是 `walter-worker-doc-protect`（ARD-B、QUES-E）。
 
 **DSGN-H 内容来源。** 现在的规则和流程与 c3f771f 原版一致，只改成了 skill 的固定章节格式（PRD-G）。
 用户要的是"通过 skill create 新建"，这次迁移更像搬运，见 QUES-D。
@@ -216,7 +216,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | QUES-B | 要不要在普通编辑时也自动检查块内是否被改（PRD-B）？ | 只有 walter-worker 合并时检查 | cicidi | no |
 | QUES-C | 带名字的标记 `PROTECTED:名字` 要不要写进 SKILL.md（PRD-A）？ | 写进 SKILL.md，结束标记用同一名字（ARD-H） | cicidi | no |
 | QUES-D | 迁移时为什么没按"skill create 新建"重写（PRD-G）？ | UNKNOWN；a5dcc4e 基本是原版 | cicidi | no |
-| QUES-E | `name` 与正文标题不一致，要不要统一（PRD-H）？ | parent 决策 0082 要前缀，3395648 去掉了 | cicidi | no |
+| QUES-E | `name` 与正文标题不一致，要不要统一（PRD-H）？ | 已统一成 `doc-protect`（2026-12-25）：名字不加前缀（skill-factory 的 ARD-G；0082 已被划掉），3395648 改了 `name`、漏了标题（ARD-C） | cicidi | no |
 | QUES-F | 为什么留在个人目录，而不是公开的 `skills/`（PRD-F）？ | UNKNOWN（ARD-D、ARD-E） | cicidi | no |
 | QUES-G | frontmatter 写 `compatibility: opencode`，它也装进 Claude Code，要不要改？ | 当前没改 | cicidi | no |
 
@@ -233,3 +233,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | 2026-11-24 | 按 ARD-G、ARD-H 改写 DSGN-B、C、F，Drawbacks，QUES-A、C |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：正文标题改回 `doc-protect`，和 `name` 一致；DSGN-G 和 QUES-E 跟着改 |

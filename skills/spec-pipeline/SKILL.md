@@ -27,9 +27,9 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipe
 
 ## When to Use
 
-- Any task that creates or changes feature spec under `docs/features/`
+- Looking up the phase notes (Create, Map, Converge, Downstream) while working in **spec-write** or **spec-review**
 - Lost context: need recap of phase, state, and next steps
-- Before git commit of committed spec files
+- Building the human-readable HTML reader (Step 6)
 
 ## When NOT to Use
 
@@ -80,7 +80,7 @@ Ask: run **spec-review** on changed spec? Record if user declines.
 
 ### Recap (on request)
 
-List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Optionally run `python3 tools/run_spec_checks.py docs/features/<f>/` before review; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
+List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Run `python3 tools/run_spec_checks.py docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
 
 ### Step 6: Human-readable HTML reader (optional)
 
@@ -99,7 +99,7 @@ Do not treat the HTML as source of truth. If assembly exposes a spec error, **as
 
 ### MUST
 
-- [ ] Spec changes go through this skill unless user explicitly skips (note in state)
+- [ ] Spec changes start from **spec-write** (PIPE-A-A, ARD-AJ); this skill is reference, not the entry
 - [ ] **spec-organize** owns standard; **spec-write** owns prose edits
 - [ ] No silent rewrite of upstream artifacts (**PIPE-I**)
 - [ ] Submit prompt for **spec-review** before committed spec push/commit
@@ -112,7 +112,6 @@ Do not treat the HTML as source of truth. If assembly exposes a spec error, **as
 
 ## Anti-Patterns
 
-- Calling **spec-write** without pipeline phase awareness on large initiatives
 - Creating feature directories without human confirmation after Map
 - Skipping review prompt before every committed spec batch
 - Shipping a “reader” that only embeds or fetches `.md` without human-oriented layout

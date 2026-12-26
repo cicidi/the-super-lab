@@ -390,6 +390,20 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>配图的下限是 5 张还是 7 张？<code>SKILL.md</code> 第 230 行 &quot;<strong>Minimum images:</strong> At least 5-7 supporting images&quot;，一个范围当不了下限</td>
+<td>未定（agent-job-tracker#94）。用户要的是每段配一张（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-F">ARD-F</a>），没有给过张数。写 5：5 张就过关。写 7：5、6 张还要再找。也可以改成&quot;每个主要段落一张&quot;</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>审图的四个问题，哪些答案算 FAIL？<code>SKILL.md</code> 第 217 到 224 行列了四问，第 226 行只说 &quot;For each image, return: PASS / FAIL + reason&quot;</td>
+<td>未定（agent-job-tracker#94）。有一问不过就 FAIL：换图会多。只看第 1 问，也就是切不切题（用户的原话，<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-K">PRD-K</a>）：其余三问只写进理由</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-research-pipeline/SKILL.md"><code>personal-skills/youtube-research-pipeline/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -413,6 +427,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent-job-tracker#94：新增 <a class="id-ref" href="#QUES-D">QUES-D</a>（配图下限）和 <a class="id-ref" href="#QUES-E">QUES-E</a>（审图的 FAIL 条件）；skill 没有改</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -7,7 +7,7 @@ Norm: `pipeline-design.md` (**PIPE-***). Routing table: **`INTEGRATIONS.md`**. C
 | Phase | When | Command / skill | Pass signal |
 |---|---|---|---|
 | **Create** | New `<f>` | walter-worker feature create | Feature slug + placement agreed |
-| **Create** | Context only | Notes in `CLAUDE.local.md` | No silent `docs/features/` tree |
+| **Create** | Context only | Notes in the wayfinder map issue (PIPE-C, ARD-CT) | No silent `docs/features/` tree |
 | **Map** | After interview | Optional **wayfinder** / **research** (interview method) | Human OK before paths |
 | **Converge** | Edit prose | **spec-write** | ≤10 lines / 200 chars per edit |
 | **Converge** | Moves / INDEX | **spec-organize** | `run_spec_checks.py` → 0 findings |
@@ -23,13 +23,13 @@ Norm: `pipeline-design.md` (**PIPE-***). Routing table: **`INTEGRATIONS.md`**. C
 
 When user asks “where am I on spec?”:
 
-1. Read state (`CLAUDE.local.md` or `docs/features/<f>/raw/state/state-*.md`).
+1. Read state: the map issue or parent ticket in the tracker and its latest `## Handoff` comment (PIPE-H, ARD-CT).
 2. Emit **`RECAP-TEMPLATE.md`** sections.
-3. Optional lint: `python3 tools/run_spec_checks.py docs/features/<f>/ --summary`.
+3. Lint: `python3 tools/run_spec_checks.py docs/features/<f>/ --summary`. Required after a document was created, moved or merged (PIPE-G), optional otherwise.
 
 ## Eval (optional, local models)
 
-See **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md`**. Pipeline does not invoke models; **spec-organize** owns the interview loop.
+See **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md`**. Pipeline does not invoke models; the interview is the Map step of `SKILL.md` (PIPE-D), not a **spec-organize** mode.
 
 ## External samples
 

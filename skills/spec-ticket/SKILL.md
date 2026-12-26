@@ -74,15 +74,17 @@ tracker order (install-and-uninstall DSGN-E: the project's own `tracker:` line, 
 `tracker_repo` option when that repo is private and `gh` is logged in, else the local tracker) and
 prints one JSON object: `{"kind", "repo", "path", "host_label", "source", "message"}`.
 - `kind` `github` → GitHub issues of `repo` (`owner/repo`; empty → the current repo); `jira` → Jira;
-  `local` → the local tracker under `path` (normally `~/.coworker/tracker`).
-- `host_label` (`host:<machine name>`) → the host label of the github adapter.
+  `local` → the local tracker under `path` (normally `~/.coworker/tracker`). Any other `kind` → stop
+  with an error.
+- `host_label` (`host:<machine name>`) → the host label of the github adapter. Empty → create issues
+  without a host label and say so in the report.
 - `message` not empty → tell the user and put it at the top of the report, word for word.
 
 **Fallback.** When `coworker` is not on PATH, has no `tracker` command, exits non-zero, or does not
 print one JSON object: look for a line `tracker: <value>` in the project's `CLAUDE.local.md`,
 then in `~/.claude/CLAUDE.md`; the first one found wins. Neither → `local`, with the local tracker under
 `~/.coworker/tracker`. The host label is `host:` plus the `name:` value of `~/.coworker/machine.yaml`;
-with no such file, create issues without a host label and say so in the report.
+with no such file, or no `name:` value in it, create issues without a host label and say so in the report.
 Values: `github` (the current repo's issues), `github:<owner>/<repo>` (that repo's issues; SDD uses
 `github:cicidi/agent-job-tracker`, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
 In an SDD repo (one with `docs/features/spec-driven-development/`), falling back to `local` is
@@ -119,6 +121,9 @@ to add → do not ask.
 Local mode does not ask.
 
 ### 7. Publish (DSGN-H, DSGN-N)
+
+"Map file" and "map row" below are for github and jira only (DSGN-G). Local mode has no map file:
+find = the file exists, record = the file itself (Adapters, local).
 
 1. **Parent first.** A feature with an open map issue uses the map as the parent (SDD ARD-DC). Otherwise
    find the parent (map file, else title `[<f>] feature`); create it only if absent.
@@ -220,7 +225,7 @@ Needs gh ≥ 2.94 and `gh auth status` OK; otherwise stop (no fallback to local)
 - **Host filter on every query.** Never pass `--label "<host>"` to `gh issue list`. Query by
   `feature:<f>` (and the other labels the step names), add `labels` to `--json`, then keep only the
   issues whose labels include `<host>` or include no label starting with `host:` (issues made before
-  host labels existed). With no host label (fallback, no `machine.yaml`), keep every issue.
+  host labels existed). With no host label (step 3), keep every issue.
 - find: `gh issue list --state all --label "feature:<f>" --json number,title,labels --limit 1000`,
   host filter, exact title match.
   Label queries lag a few seconds behind a create (seen 2026-12-07): when a find right after a
@@ -326,7 +331,7 @@ issue, the map included; only a feature with neither gets a parent ticket first.
 
 All sessions share one GitHub account, so the assignee cannot tell them apart; the comment does.
 
-### done — when the work's tests pass and its review is finished
+### done — when the work's tests pass, its review is finished and the work is committed
 
 `gh issue close <n> --comment "done: <code repo>@<short sha>"`, then
 `gh issue edit <n> --remove-label claimed`.

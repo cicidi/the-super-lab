@@ -549,6 +549,8 @@ Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览
 | QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | skill 已提交进仓库（用户 2026-12-25 决定）；PRD 和 decision-history 还没有，UNKNOWN | cicidi | no |
 | QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 只有读位置的 4 个测试和 `--dry-run`（Testing Decisions） | cicidi | no |
 | QUES-D | 两个分支 SKILL.md 没有写怎么走：`lsusb` 看得到设备而脚本仍找不到相机；Takeout 的剩余空间不够。要不要补上？ | SKILL.md 没有写；流程图里标为「没有写」 | cicidi | no |
+| QUES-E | 一次导入，GoPro 和 Takeout 两个来源要不要都跑？`SKILL.md` 第 79 行 "### 2. GoPro" 和第 96 行 "### 3. Google Takeout" 依次排着，没有说什么时候只跑一个；脚本每次只收 `gopro` 或 `takeout` 中的一个（`import_media.py` 第 314 行） | 未定（agent-job-tracker#94）。都跑：没接相机时第 2 步会报找不到相机。只跑用户说的那个：要写明"定期导入"（第 39 行）指哪一个，还是两个 | cicidi | no |
+| QUES-F | Takeout 的试跑和真跑数的不是同一批 zip，要不要改脚本？试跑只列 `zips/` 里还没有的包（`import_media.py` 第 282、285 到 287 行）；真跑把全部 `takeout-*.zip` 交给 `rclone copy --immutable`（第 291 到 292 行），最后一行的 `downloaded` 仍是开头算的那个数（第 308 行） | 未定（agent-job-tracker#94）。脚本开头的说明和 `tests/test_import_media.py` 都没有管这件事，所以是代码问题。不改：`downloaded` 可能和 rclone 实际下载的个数不同；本地已有的 zip 和 Drive 上不一样时，试跑不提，真跑时 rclone 会报错（推断：按 `--immutable` 的含义，没有实测）。改：让真跑只下载试跑列出的那些包 | cicidi | no |
 
 ## Reversibility
 
@@ -563,3 +565,4 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 |------|--------|
 | 2026-12-25 | 初版：按 SKILL.md 和 import_media.py 反写出 import-media 的 design；流程图在 Flow 一节 |
 | 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
+| 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |

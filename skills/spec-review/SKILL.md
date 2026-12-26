@@ -106,13 +106,12 @@ Illustrations, not gold. Report only. Do not edit the spec.
 
 1. Read `SPEC-STANDARD.md` chapters 1–3 and `SPEC-PRESENTATION.md`; add `SPEC-HTML-STANDARD.md` when reviewing HTML.
 2. Decide whether the work is a new document or an edit. If an edit, name every document that states the same fact.
-3. Write findings at severity 3+ in this table. Do not edit the spec.
+3. If the user did not name the documents, the first choice is which tree to review: ask it before writing the table. Then write findings at severity 3+ in this table. Do not edit the spec.
 
 | # | 问题 | 严重度 | 选项 A | 选项 B | 建议 | 附加题 |
 |---|---|---|---|---|---|---|
 
 4. Ask row 1 only. After the answer, ask the 附加题 (an optional follow-up question for that row) when that cell is non-empty, then the next row.
-5. If the user did not name the documents, the first choice is which tree to review. Then fill the table.
 
 ---
 

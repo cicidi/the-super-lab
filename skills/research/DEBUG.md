@@ -130,7 +130,8 @@ put them in the hypothesis table first.
 
 ### Report only
 
-Deep investigation produces a report and nothing else.
+Deep investigation produces a report and nothing else. The one exception is
+the local fix of a development bug, last in this list.
 
 - It does not change anything in production: no config, no data, no deploy, no
   restart. The fix goes into the report as a recommendation.
@@ -140,7 +141,8 @@ Deep investigation produces a report and nothing else.
   Report branch of `/bug`, and leave production IDs, logs and customer data out
   of the issue unless the user says to include them.
 - A bug in code under development that was switched to deep investigation may
-  be fixed locally. It still gets a report.
+  be fixed locally, after step 3 has verified the root cause and before step 4.
+  It still gets a report.
 
 ### When to stop and ask
 

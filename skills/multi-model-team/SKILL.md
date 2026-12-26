@@ -131,8 +131,8 @@ Sequential dependencies: dispatch dependent subtasks only after their
 prerequisites complete successfully.
 
 **Worker self-correction:** If a worker reports failure, it retries with the
-same prompt up to 3 times. On the 3rd failure, escalate to the architect with
-the failure context.
+same prompt up to 3 times. When the 3rd retry also fails, escalate to the
+architect with the failure context.
 
 **Fallback:** If a worker is stuck after 3 retries, the architect re-analyzes
 the subtask and either rewrites the prompt or absorbs the subtask into its own
@@ -200,7 +200,7 @@ The architect integrates all worker outputs:
 
 ### Scenario 3: Worker failure with self-correction
 **Input:** "Add Redis caching to the API layer" (worker encounters an issue with Redis connection)
-**Expected:** Worker retries up to 3 times with progressively adjusted approaches. On 3rd failure, escalates to architect with failure context. Architect re-analyzes and either rewrites the prompt or implements directly.
+**Expected:** Worker retries up to 3 times with progressively adjusted approaches. When the 3rd retry also fails, escalates to architect with failure context. Architect re-analyzes and either rewrites the prompt or implements directly.
 
 ### Scenario 4: Integration conflict
 **Input:** Two parallel workers both modify the same config file
