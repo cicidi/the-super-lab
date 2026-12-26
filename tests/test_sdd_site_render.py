@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -126,6 +127,64 @@ class TestDocTransforms(unittest.TestCase):
         self.assertEqual(_callout_label("<p>UNKNOWN</p>"), "UNVERIFIED")
         self.assertEqual(_callout_label("<p>普通说明</p>"), "NOTE")
         self.assertEqual(_callout_label("<p><strong>保真：</strong>例如有风险</p>"), "NOTE")
+
+
+class TestBuildAnotherProject(unittest.TestCase):
+    """--root builds another project's specs; --out puts the pages outside it."""
+
+    def test_root_and_out_build_a_project_without_writing_into_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "raw/project"  # "raw" above the project must not hide its specs
+            doc = project / "docs/features/demo/prd/demo-prd.md"
+            doc.parent.mkdir(parents=True)
+            doc.write_text("# Demo PRD\n\n## Overview\n\nSee `notes.py` and [the secret](../../../../secret.md).\n", encoding="utf-8")
+            (project / "notes.py").write_text("# a file beside the specs\n", encoding="utf-8")
+            (project / "secret.md").write_text("not in git\n", encoding="utf-8")
+            before = sorted(p.relative_to(project).as_posix() for p in project.rglob("*"))
+            out = Path(tmp) / "site"
+            done = subprocess.run(
+                [sys.executable, str(ROOT / "tools/build_sdd_site.py"), "--root", str(project), "--out", str(out)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue((out / "index.html").is_file())
+            page = (out / "demo/prd/demo-prd.html").read_text(encoding="utf-8")
+            self.assertIn("Demo PRD", page)
+            # The pages are outside the project, so they must not link back into it.
+            self.assertNotIn("notes.py\"", page)
+            self.assertNotIn("secret.md", page)
+            self.assertIn("the secret", page)
+            self.assertEqual((out / "build-version.txt").read_text(encoding="utf-8").strip(), "1")
+            after = sorted(p.relative_to(project).as_posix() for p in project.rglob("*"))
+            self.assertEqual(before, after)
+
+    def test_an_empty_folder_is_an_error(self) -> None:
+        """An unset shell variable must not fall back to building into a repo."""
+        for option in ("--root", "--out"):
+            done = subprocess.run(
+                [sys.executable, str(ROOT / "tools/build_sdd_site.py"), option, ""], capture_output=True, text=True
+            )
+            self.assertEqual(done.returncode, 2, option)
+
+    def test_a_feature_named_pipeline_gets_its_page_and_other_files_stay(self) -> None:
+        """Only SDD's own pipeline has no page; nothing else in the output folder is removed."""
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "project/docs/features/pipeline/prd/pipeline-prd.md"
+            doc.parent.mkdir(parents=True)
+            doc.write_text("# Pipe PRD\n\n## Overview\n\nText.\n", encoding="utf-8")
+            out = Path(tmp) / "site"
+            other = out / "notes/pipeline/keep.html"
+            other.parent.mkdir(parents=True)
+            other.write_text("not ours", encoding="utf-8")
+            done = subprocess.run(
+                [sys.executable, str(ROOT / "tools/build_sdd_site.py"), "--root", str(Path(tmp) / "project"), "--out", str(out)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue((out / "pipeline/prd/pipeline-prd.html").is_file())
+            self.assertTrue(other.is_file())
 
 
 if __name__ == "__main__":

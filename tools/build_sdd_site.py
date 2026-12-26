@@ -10,15 +10,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_version  # noqa: E402
 from build_sdd_reader import SDD, inline_figures, md_to_html  # noqa: E402
 
+ROOT = build_version.ROOT
 FEATURES = ROOT / "docs/features"
-OUT = ROOT / "docs/book/html"
+OUT = build_version.OUT
 ASSETS = OUT / "assets"
+# The SDD sub-feature whose text is shown inside the parent page; it has no page of its own.
+_PIPELINE = "spec-driven-development/features/pipeline"
 
 # Research types sit beside the software type they map to (ARD-CM); a feature uses one set.
 TYPE_RANK = {
@@ -68,10 +70,15 @@ def _is_local_report(path: Path) -> bool:
     return tracked is None or path.relative_to(ROOT).as_posix() not in tracked
 
 
+def _omitted(path: Path) -> bool:
+    return path.is_relative_to(_PIPELINE)  # path is relative to docs/features
+
+
 def _discover() -> list[dict]:
     found = []
     for path in FEATURES.rglob("*.md"):
-        if path.name.startswith("._") or "raw" in path.parts or ".scratch" in path.parts or "pipeline" in path.parts:
+        inside = path.relative_to(FEATURES)
+        if path.name.startswith("._") or "raw" in inside.parts or ".scratch" in inside.parts or _omitted(inside):
             continue
         if _is_local_report(path):
             continue
@@ -150,12 +157,15 @@ def _retarget_links(body: str, md_path: Path, page: Path | None = None) -> str:
             rel_feat = None
         if rel_feat is not None and target.suffix == ".md" and (FEATURES / rel_feat).is_file() and not _omitted(rel_feat):
             dest = (OUT / rel_feat).with_suffix(".html")
+        if not OUT.is_relative_to(ROOT) and not dest.is_relative_to(OUT):
+            return 'href="#outside-the-site"'  # removed below: only the text stays
         new = Path(os.path.relpath(dest, start=page.parent)).as_posix()
         if frag:
             new += "#" + frag
         return f'href="{new}"'
 
-    return re.sub(r'href="([^"]*)"', repl, body)
+    body = re.sub(r'href="([^"]*)"', repl, body)
+    return re.sub(r'<a\b[^>]*href="#outside-the-site"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
 
 
 _ID = r"(?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES|RQ|SYN|KJ|MON|VER|EV)-[A-Z]+(?:-[A-Z]+)*"
@@ -228,6 +238,8 @@ def _files_named(name: str) -> list[Path]:
 
 def _linkable_file(rel: str) -> bool:
     """A local file earns a link only when tracked or untracked-but-not-ignored (gitignored files never publish)."""
+    if not OUT.is_relative_to(ROOT):
+        return False  # pages written outside the project cannot reach its other files
     if not (ROOT / rel).is_file():
         return False
     tracked = _tracked_files()
@@ -430,10 +442,6 @@ def render_tree(nodes: list[dict], current: str, from_file: str) -> str:
             )
     parts.append("</ul>")
     return "".join(parts)
-
-
-def _omitted(path: Path) -> bool:
-    return "pipeline" in path.parts
 
 
 def _is_entry(doc: dict) -> bool:
@@ -1361,13 +1369,31 @@ def main() -> None:
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
     parser.add_argument("--report", type=Path, metavar="FILE",
                         help="only turn one local report into <name>.page.html beside it; the site is not touched")
+    parser.add_argument("--root", help="build the specs of this project (default: the repo this script is in)")
+    parser.add_argument("--out", help="write the pages here (default: <root>/docs/book/html)")
     args = parser.parse_args()
+    if args.report and (args.root or args.out):
+        parser.error("--report does not go with --root or --out")
+    if args.root == "" or args.out == "":
+        parser.error("--root and --out need a folder")
+    if args.root and not (Path(args.root) / "docs/features").is_dir():
+        parser.error(f"no docs/features under {args.root}")
     if args.report:
         target = args.report.resolve()
         page = target.with_suffix(".page.html")
         page.write_text(report_page(target), encoding="utf-8")
         print(f"Wrote {page}")
         return
+    if args.root or args.out:
+        # The paths are fixed when the modules load (build_version), so a build
+        # for another project or folder runs as a new process with them set.
+        env = dict(os.environ)
+        if args.root:
+            env["SDD_SITE_ROOT"] = str(Path(args.root).resolve())
+        if args.out:
+            env["SDD_SITE_OUT"] = str(Path(args.out).resolve())
+        cmd = [sys.executable, __file__] + (["--no-bump"] if args.no_bump else [])
+        sys.exit(subprocess.run(cmd, env=env).returncode)
     # Every build adds 1 to the repo's build number, printed on the home page only (ARD-CN, ARD-CX).
     if not args.no_bump:
         build_version.bump()
@@ -1380,13 +1406,13 @@ def main() -> None:
         dest = OUT / doc["file"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc_page(doc), encoding="utf-8")
-    for stale in OUT.rglob("*.html"):
-        if "pipeline" in stale.relative_to(OUT).parts:
-            stale.unlink()
+    for stale in (OUT / _PIPELINE).rglob("*.html"):
+        stale.unlink()
     print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 
-    build_sdd_reader.main(bump=False)  # this run already bumped
+    if build_sdd_reader.SDD.is_dir():  # only a project that holds the SDD spec has a reader
+        build_sdd_reader.main(bump=False)  # this run already bumped
 
 
 if __name__ == "__main__":

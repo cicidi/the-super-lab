@@ -11,9 +11,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-ROOT = Path(__file__).resolve().parents[1]
+import build_version  # noqa: E402
+
+ROOT = build_version.ROOT
 SDD = ROOT / "docs/features/spec-driven-development"
-OUT = ROOT / "docs/book/html/spec-driven-development/spec-driven-development-reader.html"
+OUT = build_version.OUT / "spec-driven-development/spec-driven-development-reader.html"
 
 PANELS: list[tuple[str, str, list[tuple[str, Path]]]] = [
     (

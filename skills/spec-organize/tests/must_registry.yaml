@@ -311,12 +311,12 @@ items:
     method: python
     check: 'build_version'
   - id: MUST-BO
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:149
+    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:150
     text: '- spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。'
     method: llm
     check: ''
   - id: MUST-AZ
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:153
+    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md:154
     text: '可以再加一份机械转换的规则，例如分篇 `document-standard-design-md-to-html.md`，规定 markdown 的每种结构对应哪种网页组件。自动转换仍然必须满足 DSGN-N-B。本篇和 `SPEC-HTML-STANDARD.md` 规定的是「要达到什么效果」。'
     method: llm
     check: ''

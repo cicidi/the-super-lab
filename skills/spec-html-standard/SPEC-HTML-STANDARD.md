@@ -61,7 +61,7 @@ Research features show their own types at the same positions: 1 proposal, 2 judg
 ## Links (MUST, DSGN-N-K)
 
 - An ID (`PRD-`, `DSGN-`, `ARD-`, `IMPL-`, `TST-`, `PIPE-`, `QUES-`) links to its definition. If the text names the owning feature ("parent design 的 DSGN-A", or `<feature>/<id>`), link there. Only an unqualified ID resolves in the same feature first, then the parent.
-- A path written in the body is a link. A `.md` under `docs/features/` links to the same path under `docs/book/html/` with `.html`. A source with no page of its own (pipeline design) links to its section in the reader page. Any other file that exists links to that file.
+- A path written in the body is a link. A `.md` under `docs/features/` links to the same path under `docs/book/html/` with `.html`. A source with no page of its own (pipeline design) links to its section in the reader page. Any other file that exists links to that file, except when the pages are written outside the project (`--out`): then it stays text.
 
 ## Visual and technical (DSGN-N-D)
 
