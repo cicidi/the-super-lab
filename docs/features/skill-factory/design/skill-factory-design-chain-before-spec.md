@@ -118,7 +118,7 @@ SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的�
 | 要不要写设计文档，以及设计是否通过 | 人 | 比较方案默认停在推荐和取舍。用户要文档时才逐节展示设计，每一节都等用户确认 | `COMPARE.md` 的 Light first 一节和 Phase B4、B7 |
 | 要不要记术语和 ADR | 人 | 没有人要求、而术语明显在定下来时，research 只提议这一步并等回答，不自己动手写文件。domain-modeling 也只是提议写 ADR | `INTERVIEW.md` 的 Optional: domain modeling 一节；`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节 |
 | 没有人在场时遇到的关键问题 | 人 | research 的子 agent 不替人选答案。它把问题写进文件的 Blocked 一节，其余部分照常做完，由调用方交给人 | `LOOKUP.md` 的 Unattended 一节 |
-| 线上问题查到原因以后怎么处理 | 人 | 深入调查不改线上的任何东西，修法只作为建议写进报告 | `DEBUG.md` 的 Report only 一节 |
+| 线上问题查到原因以后怎么处理 | 人 | 深入调查不改线上的任何东西，修法只作为建议写进报告；用户看过根因并同意后可以改本地代码（research 的 ARD-AA） | `DEBUG.md` 的 Report only 一节 |
 | 新 feature 的名字和怎么拆分 | 人 | 人确认以后才建 feature 目录。确认之前，暂用名和粗略需求写在地图 issue 的 Rough PRD and background 一节 | wayfinder 的 SKILL.md 的 SDD progress record 一节 |
 | 提交规格文档之前要不要先跑 spec-review | 人 | wayfinder 先问，回答写进提交说明的 `Spec-Review:` 一行。只改任务状态和测试结果的提交不用问 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条 |
 
@@ -149,3 +149,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |
 | 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
 | 2026-12-25 | 从 discovery-research 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
+| 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |

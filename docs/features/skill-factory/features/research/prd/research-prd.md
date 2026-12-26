@@ -89,6 +89,7 @@ SDD 的决策 ARD-L（2026-10-30）定下：盲区由现有的 research 和 gril
 **PRD-M 无人值守调研。** AFK（away from keyboard）指用户不在场，agent 独自完成。
 wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处的 markdown 文件（`import-skills/wayfinder/SKILL.md` 第 124、137、306 行）。
 这时不能问用户问题；查不到的事实标为 UNKNOWN。出处：用户 2026-11-24 审阅回复。
+请求里夹着的选择不比较，作为阻塞项交回（用户 2026-12-26 定，ARD-AA）。
 
 **PRD-N 小测验。** 用户在听完 wayfinder 的讲解后输入"/research 你来考考我"（d8d2da7f，2026-08-02）。
 这个小测验在 find-my-unknown 里有（commit 9e4fb21），合并时被删掉；用户 2026-11-24 批准照原样恢复。
@@ -140,6 +141,7 @@ superpowers 插件已于同日卸载（8f2adb13，2026-12-12）。
 线上的问题一律用深入调查，哪怕只有一处报错堆栈（ARD-W）。
 
 **PRD-AB 深入调查只出报告。** 它不直接改线上的东西，修法写进报告由用户决定；也不自动提 GitHub issue，用户要求时才提（8f2adb13，2026-12-12）。
+用户看过根因以后说「修吧」或「按你的判断来」，就可以改本地代码；用户要求时才提交，不碰线上（用户 2026-12-26 定，ARD-AA）。
 报告保存成文件，章节按 `report` 文档类型的八节（spec-driven-development 的 ARD-CU）；存在哪里见 DSGN-Q。
 
 **PRD-AC 查不到就停下来问。** 这一条只用于深入调查。粗略估算，大约 15 到 20 分钟或十美元左右仍然没有任何信息，就停下来问，并附上已经查过的内容。
@@ -187,3 +189,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 2026-12-26 | 规格目录改名为 research，开头一句跟着改（ARD-X） |
 | 2026-12-26 | PRD-W、PRD-X、PRD-Z 各补一句分流的规则（ARD-Y） |
 | 2026-12-26 | PRD-Y、PRD-Z：说明方法的那一行改到第一条回复的开头（ARD-Z） |
+| 2026-12-26 | PRD-M、PRD-AB 各补一句：夹着的选择交回；用户同意后可以改本地代码（ARD-AA） |

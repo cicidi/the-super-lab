@@ -22,7 +22,7 @@ Collect first, then reason with evidence. Two modes depending on scope.
 
 | | Quick debug | Deep investigation |
 |---|---|---|
-| Changes things | Fixes the code locally | Changes nothing in production. A development bug may still be fixed locally |
+| Changes things | Fixes the code locally | Changes nothing in production. Code is changed only locally: a development bug, or a production problem after the user agreed (see "Report only") |
 | Result | The fix, committed only when a commit was asked for | A report (see "The report") |
 | Steps | Phases 1 to 5 | Collect, reason, investigate, report |
 
@@ -71,8 +71,8 @@ to deep investigation.
 ### Phase 4: Fix
 
 Skip this phase and the next when the user asked only for the cause, or when a
-comparison such as "fix or rewrite" comes next (see `SKILL.md`): hand back the
-root cause and stop.
+comparison such as "fix or rewrite" comes next, or, unattended, when that choice
+goes back to the user (see `SKILL.md`): hand back the root cause and stop.
 
 Once a hypothesis is CONFIRMED:
 1. Identify the exact root cause (file:line)
@@ -141,13 +141,21 @@ put them in the hypothesis table first.
 
 ### Report only
 
-Deep investigation produces a report and nothing else. The one exception is
-the local fix of a development bug, last in this list.
+Deep investigation produces a report and nothing else. The two exceptions are
+local fixes: a production problem after the user agreed, and a development bug.
 
 - It does not change anything in production: no config, no data, no deploy, no
   restart. The fix goes into the report as a recommendation.
-- **For a production problem, change no code and make no commit, not even
-  locally.** The user decides what to do with the recommendation.
+- **For a production problem, change no code before the user has seen the root
+  cause and agreed, not even locally.** After that, "fix it" or "go by your
+  judgement" is agreement, unless it plainly answers something else, such as
+  whether to file an issue. It is not agreement when it came with the first
+  request, or when the root cause could not be determined. Once agreed:
+  - Make the change you recommended in the local code, test it, and say what you
+    changed. If you recommended a rewrite, state its scope and ask first.
+  - Leave it uncommitted unless the user asks for a commit.
+  - Touch nothing in production: no data, no config, no deploy, no script run
+    against it.
 - It does not file an issue by itself. When the user asks for one, use the
   Report branch of `/bug`, and leave production IDs, logs and customer data out
   of the issue unless the user says to include them.
@@ -187,7 +195,9 @@ One incident, one file. The report has eight sections, in this order:
    hypothesis, the evidence it rests on, and its status (confirmed, rejected,
    not verified).
 4. **Root Cause** — the precise description, with `file:line` where it is code.
-5. **Fix** — what to do. In deep investigation this is a recommendation.
+5. **Fix** — what to do. In deep investigation this is a recommendation. When
+   unattended and "fix or rewrite" goes back to the user, give only the smallest
+   change that removes the root cause, and say that the choice is open.
 6. **Prevention** — how to stop it happening again.
 7. **Unknowns** — what could not be determined, and which sources were checked.
 8. **Evidence Appendix** — evidence numbered `EV-A`, `EV-B`, …, each marked
@@ -220,21 +230,25 @@ missing; for what cannot be found, write `UNKNOWN` and what you tried.
 
 ## Unattended
 
-With no human present, never ask.
+With no human present, never ask. When the request also holds a choice, hand it
+back as a blocker next to the result, in both modes (see `SKILL.md`). When that
+choice is fix or rewrite, change no code.
 
-- **Quick debug:** you may fix the code locally. Do not commit unless the caller
+- **Quick debug:** otherwise you may fix the code locally. Do not commit unless the caller
   asked for a commit. Hand back what you found and what you changed.
 - **Deep investigation:** write the report file in both cases. When you find
   the root cause, hand back the path of the report and the conclusion in one
   sentence. When you reach the stop limit without finding it, the Summary says
   "not determined"; hand back the path, what you checked, and the blockers.
-  Change nothing in production.
+  Change nothing in production, and for a production problem change no local
+  code either: nobody is there to agree.
 
 ## Rules
 
 The rules about fixes and regression tests apply when a fix is made: in quick
-debug, and for a development bug in deep investigation. For a production
-problem no fix is made, so they do not apply; the rest do.
+debug, for a development bug in deep investigation, and for a production
+problem once the user agreed to a local fix. Without a fix they do not apply;
+the rest do.
 
 - Never guess — every fix backed by evidence
 - Never fix symptoms instead of root cause
