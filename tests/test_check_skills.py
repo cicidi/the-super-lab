@@ -1,0 +1,201 @@
+"""check_skills.py reads the method files beside a SKILL.md, not only SKILL.md."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import check_skills  # noqa: E402
+
+SKILL = "---\nname: demo\ndescription: Use when testing.\n---\n\n# demo\n\nRead [the method](METHOD.md).\n"
+
+
+def make(tmp_path, method_text):
+    d = tmp_path / "demo"
+    d.mkdir()
+    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    (d / "METHOD.md").write_text(method_text, encoding="utf-8")
+    return d
+
+
+def test_dead_link_in_a_method_file_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\nSee [the notes](missing.md).\n")
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    assert "METHOD.md:3 link: missing.md does not resolve" in out
+
+
+def test_unknown_skill_in_a_method_file_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\nThen run `/no-such-skill-here`.\n")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 skill-ref: /no-such-skill-here" in capsys.readouterr().out
+
+
+def test_clean_method_file_passes_and_needs_no_frontmatter(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\nBack to [the entry](SKILL.md).\n")
+    assert check_skills.main([str(d)]) == 0
+    assert "findings: 0" in capsys.readouterr().out
+
+
+def test_retired_name_is_reported_except_under_a_history_heading(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\nUse `to-spec` first.\n")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 retired: to-spec" in capsys.readouterr().out
+    (d / "METHOD.md").write_text("# Method\n\n## Upstream notice\n\nAdapted from\n`to-spec` in that repo.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_imported_skill_needs_its_source_and_the_authors_licence(tmp_path, capsys):
+    d = tmp_path / "import-skills" / "demo"
+    d.mkdir(parents=True)
+    (d / "METHOD.md").write_text("# Method\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    for what in ("metadata.source_author missing", "metadata.source_url missing", "LICENSE missing"):
+        assert what in out
+
+    (d / "SKILL.md").write_text(SKILL.replace(
+        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://example.com\n---"),
+        encoding="utf-8")
+    for wrong in ("", (check_skills.ROOT / "LICENSE").read_text(encoding="utf-8")):  # empty, or this repo's own
+        (d / "LICENSE").write_text(wrong, encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1
+    (d / "LICENSE").write_text("Copyright (c) someone\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_another_authors_skill_outside_import_skills_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    (d / "SKILL.md").write_text(SKILL.replace("testing.\n---", "testing.\nmetadata:\n  source_author: someone\n---"),
+                                encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "import: by someone, so it belongs in import-skills/" in capsys.readouterr().out
+    (d / "SKILL.md").write_text(SKILL.replace("testing.\n---", "testing.\nmetadata: {source_author: cicidi}\n---"),
+                                encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_the_same_name_in_two_skill_folders_is_reported(tmp_path, capsys, monkeypatch):
+    for root in ("skills", "personal-skills"):
+        d = tmp_path / root / "demo"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+        (d / "METHOD.md").write_text("# Method\n", encoding="utf-8")
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    assert check_skills.main([]) == 1
+    assert "skills/demo/SKILL.md:1 duplicate: demo is also in personal-skills/" in capsys.readouterr().out
+
+
+def test_a_path_on_one_machine_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\nSee `/home/someone/notes.md`.\n")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 home-path: /home/someone/" in capsys.readouterr().out
+
+
+def test_readme_and_the_folders_must_agree(tmp_path, capsys, monkeypatch):
+    d = tmp_path / "skills" / "demo"
+    d.mkdir(parents=True)
+    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    (d / "METHOD.md").write_text("# Method\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("| [gone](personal-skills/gone/) | x |\n", encoding="utf-8")
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    assert check_skills.main([]) == 1
+    out = capsys.readouterr().out
+    assert "skills/demo is not listed" in out and "personal-skills/gone is listed but does not exist" in out
+    (tmp_path / "README.md").write_text("| [demo](skills/demo/) | x |\n", encoding="utf-8")
+    # A skill written here also names its spec (skill-factory ARD-J).
+    (tmp_path / "demo-design.md").write_text("# demo\n\n## Flow\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `demo-design.md` in this repository.\n", encoding="utf-8")
+    assert check_skills.main([]) == 0
+
+
+def _plugin_repo(tmp_path, monkeypatch, root, method_text):
+    """A skill in <root>/demo of a fake repo, with one standard file in skills/other/."""
+    (tmp_path / "skills/other").mkdir(parents=True)
+    (tmp_path / "skills/other/STANDARD.md").write_text("x\n", encoding="utf-8")
+    (tmp_path / "personal-skills/tool").mkdir(parents=True)
+    (tmp_path / "personal-skills/tool/run.py").write_text("x\n", encoding="utf-8")
+    d = tmp_path / root / "demo"
+    d.mkdir(parents=True, exist_ok=True)
+    # A skill written here names its spec (skill-factory ARD-J).
+    (tmp_path / "demo-design.md").write_text("# demo\n\n## Flow\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `demo-design.md` in this repository.\n", encoding="utf-8")
+    (d / "METHOD.md").write_text(method_text, encoding="utf-8")
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    return d
+
+
+def test_plugin_root_paths_must_exist_in_the_plugin(tmp_path, capsys, monkeypatch):
+    """skills/ ships with the repo root as the plugin root (install-and-uninstall DSGN-A)."""
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/STANDARD.md`.\n")
+    assert check_skills.main([str(d)]) == 0
+    (d / "METHOD.md").write_text("# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/GONE.md`.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 plugin-path: skills/other/GONE.md does not exist" in capsys.readouterr().out
+
+
+def test_import_skills_cannot_reach_the_repo_root(tmp_path, capsys, monkeypatch):
+    """import-skills/ is a plugin of its own, rooted at that folder (skill-factory ARD-I)."""
+    d = _plugin_repo(tmp_path, monkeypatch, "import-skills", "# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/demo/SKILL.md`.\n")
+    check_skills.main([str(d)])  # the demo skill has no source metadata, so only the path finding is looked at
+    assert "plugin-path" not in capsys.readouterr().out
+    (d / "METHOD.md").write_text("# Method\n\nRead `${CLAUDE_PLUGIN_ROOT}/skills/other/STANDARD.md`.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "plugin-path: skills/other/STANDARD.md does not exist under import-skills/" in capsys.readouterr().out
+
+
+def test_personal_skills_have_personal_skills_as_their_plugin_root(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "personal-skills", "# Method\n\nRun `${CLAUDE_PLUGIN_ROOT}/tool/run.py`.\n")
+    assert check_skills.main([str(d)]) == 0
+    (d / "METHOD.md").write_text("# Method\n\nRun `${CLAUDE_PLUGIN_ROOT}/personal-skills/tool/run.py`.\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "plugin-path: personal-skills/tool/run.py does not exist under personal-skills/" in capsys.readouterr().out
+
+
+def test_a_relative_link_out_of_the_skill_folder_is_reported(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nSee [the standard](../other/STANDARD.md).\n")
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 escape: ../other/STANDARD.md leaves the skill folder" in capsys.readouterr().out
+
+
+SPEC_LINE = "Spec: `{}` in the the-super-lab repository (flow diagrams: its `Flow` section).\n"
+
+
+def test_spec_line_must_name_a_design_that_has_a_flow_section(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    skill = d / "SKILL.md"
+    cases = {
+        "docs/features/no-such/design/no-such-design.md": "spec: docs/features/no-such/design/no-such-design.md does not exist",
+        "docs/features/skill-factory/features/bug/prd/bug-prd.md": "has no `## Flow` section",
+    }
+    for target, message in cases.items():
+        skill.write_text(SKILL + "\n" + SPEC_LINE.format(target), encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1
+        assert message in capsys.readouterr().out
+    skill.write_text(SKILL + "\n" + SPEC_LINE.format("docs/features/skill-factory/features/bug/design/bug-design.md"),
+                     encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_spec_line_may_give_the_path_from_the_plugin_root(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `${CLAUDE_PLUGIN_ROOT}/demo-design.md` (flow diagrams).\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+    (tmp_path / "demo-design.md").write_text("# demo\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "spec: demo-design.md has no `## Flow` section" in capsys.readouterr().out
+
+
+def test_a_skill_written_here_needs_a_spec_line_and_an_imported_one_does_not(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    for root in ("skills", "personal-skills", "import-skills"):
+        d = tmp_path / root / f"demo-{root}"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+        check_skills.main([str(d)])
+        out = capsys.readouterr().out
+        assert ("spec: no `Spec:` line" in out) == (root != "import-skills"), (root, out)
+
+
+def test_the_old_name_skill_is_an_ordinary_word_not_a_retired_skill():
+    """`skills/skill/` was renamed skill-builder (skill-factory ARD-K); every file still says "skill"."""
+    assert "skill" not in check_skills.retired_names(check_skills.skill_names())

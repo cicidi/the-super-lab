@@ -1,6 +1,6 @@
 # Spec Presentation
 
-How a committed spec is expressed. Paths, what to write, and evidence are in `skills/spec-organize/SPEC-STANDARD.md`. If this file and a design diverge, fix the design first. Rules marked NICE are reminders, not failures (ARD-BN).
+How a committed spec is expressed. Paths, what to write, and evidence are in `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`. If this file and a design diverge, fix the design first. Rules marked NICE are reminders, not failures (ARD-BN).
 
 Markdown is the full text. HTML is a reader view of that markdown. Generated HTML is rebuilt from the markdown; it does not add facts. A hand-maintained HTML changelog has a row for every markdown Change Log date (NICE, ARD-BA).
 
@@ -51,6 +51,6 @@ Add a diagram when the prose shape is clearer visually than as a table or list (
 | Req → design → test links | Requirement traceability |
 | Parent / child structure | Tree |
 
-Rules — MUST (SPEC-STANDARD §Figures, ARD-CA): no fact in the figure that prose does not state; L1 text must not live only in the figure; static SVG only. NICE: ≤9 nodes and ≤12 edges per figure; Simplified Chinese in `'Geist','Noto Sans SC','PingFang SC',sans-serif` at ≥12px; titles `'Instrument Serif','Noto Serif SC',serif`; keep diagram-design default skin unless onboarding says otherwise.
+Rules — MUST (SPEC-STANDARD §Figures, ARD-CA): no fact in the figure that prose does not state; L1 text must not live only in the figure; static SVG only, except in a `report`, whose sequence diagram is a Mermaid block (ARD-CU), and in a design's `## Flow` section, whose Mermaid flowcharts are the text: they may state what prose does not, and the node and edge limits do not apply there (ARD-DI). A page made from a report, an artifact too, must load Mermaid itself, or the diagram shows as plain text; `build_sdd_site.py --report` does. NICE: ≤9 nodes and ≤12 edges per figure; Simplified Chinese in `'Geist','Noto Sans SC','PingFang SC',sans-serif` at ≥12px; titles `'Instrument Serif','Noto Serif SC',serif`; keep diagram-design default skin unless onboarding says otherwise.
 
 Workflow (only when the **diagram-design** skill is installed; it does not ship with SDD): draft in `raw/diagrams/` with **diagram-design**; run `self_check.py` and `verify_geometry.py`; export `<doc-stem>-fig-<slug>.svg` beside the citing `.md`; cite with a blank-line-separated `![caption](<file>.svg)` line.

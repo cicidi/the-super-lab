@@ -16,6 +16,9 @@ metadata:
 
 Corrects minor English grammar and phrasing errors in AI-written content
 (comments, commit messages, PR descriptions, docs). Runs only when the user invokes it.
+Text the user wrote is corrected only when the user points at it; the same rules apply.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/english-grammar-fix/design/english-grammar-fix-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 
@@ -37,12 +40,14 @@ Read the target text and identify grammar, style, and phrasing issues.
 
 ### 2. Classify
 Categorize each issue: grammar (auto-fix silently), style (show in *italics* for review).
+"Which" vs "that" and a missing Oxford comma count as style, because the original is not wrong.
 
 ### 3. Apply
 Apply corrections inline — the corrected version replaces the original without comment for minor fixes.
 
 ### 4. Review
-Style changes shown with original for comparison. User confirms or rejects.
+Style changes shown with original for comparison. User confirms or rejects each one.
+Confirmed: the change replaces the original. Rejected, or no answer: the original stays.
 
 ## What It Fixes
 
@@ -55,13 +60,14 @@ Style changes shown with original for comparison. User confirms or rejects.
 ### Common Technical Writing Errors
 - "it's" vs "its"
 - "affect" vs "effect"
-- "which" vs "that" in relative clauses
-- Missing Oxford comma (standardize to include)
+- "which" vs "that" in relative clauses (style)
+- Missing Oxford comma, standardize to include (style)
 
 ### Commit Message Style
 - Ensure imperative mood: "Add feature" not "Added feature"
 - Conventional commits format: `type(scope): description`
 - Max 72 chars for subject line
+- When the project or its commit skill sets other rules, those rules win
 
 ## What It Does NOT Change
 - Technical terminology

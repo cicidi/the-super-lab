@@ -14,6 +14,7 @@ def _repo(tmp_path, monkeypatch, tracked):
     (tmp_path / "tools/run.py").write_text("", encoding="utf-8")
     (tmp_path / "tools/local.py").write_text("", encoding="utf-8")
     monkeypatch.setattr(site, "ROOT", tmp_path)
+    monkeypatch.setattr(site, "OUT", tmp_path / "docs/book/html")
     monkeypatch.setattr(site, "_TRACKED", tracked)
     monkeypatch.setattr(site, "_TRACKED_LOADED", True)
 
@@ -45,6 +46,7 @@ def test_untracked_but_not_ignored_file_is_linkable(tmp_path, monkeypatch):
     (tmp_path / "new.md").write_text("x", encoding="utf-8")
     (tmp_path / "secret.md").write_text("x", encoding="utf-8")
     monkeypatch.setattr(site, "ROOT", tmp_path)
+    monkeypatch.setattr(site, "OUT", tmp_path / "docs/book/html")
     monkeypatch.setattr(site, "_TRACKED", None)
     monkeypatch.setattr(site, "_TRACKED_LOADED", False)
     assert site._linkable_file("new.md")

@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# Runs tools/check_skills.py when a commit touches a SKILL.md (skill design, ARD-K).
+# Runs tools/check_skills.py when a commit touches a SKILL.md or a method file
+# beside one (skill design, ARD-K, ARD-M).
 # Enable once per clone: git config core.hooksPath tools/git-hooks
 set -euo pipefail
-changed=$(git diff --cached --name-only --diff-filter=ACMR -- 'skills/*/SKILL.md' 'personal-skills/*/SKILL.md')
+changed=$(git diff --cached --name-only --diff-filter=ACMR -- ':(glob)skills/*/*.md' ':(glob)import-skills/*/*.md' ':(glob)personal-skills/*/*.md')
 [ -z "$changed" ] && exit 0
-dirs=$(printf '%s\n' "$changed" | xargs -n1 dirname | sort -u)
+# A folder of shared standards has no SKILL.md and is not a skill.
+dirs=$(printf '%s\n' "$changed" | xargs -n1 dirname | sort -u | while read -r d; do
+  if [ -f "$d/SKILL.md" ]; then echo "$d"; fi
+done)
+[ -z "$dirs" ] && exit 0
 # shellcheck disable=SC2086
 python3 tools/check_skills.py $dirs || {
-  echo "check_skills found problems in a staged SKILL.md (bypass once: git commit --no-verify)" >&2
+  echo "check_skills found problems in a staged skill file (bypass once: git commit --no-verify)" >&2
   exit 1
 }

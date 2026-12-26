@@ -11,10 +11,10 @@ def config() -> dict:
     return yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 
 
-def test_judge_and_checkers_use_deepseek_flash():
+def test_judge_and_checkers_use_claude_haiku():
     data = config()
-    assert data["judge"]["model"] == "deepseek-flash"
-    assert data["checkers"]["models"] == ["deepseek-flash"]
+    assert data["judge"]["model"] == "claude-haiku-5-5"
+    assert data["checkers"]["models"] == ["claude-haiku-5-5"]
     assert data["checkers"]["repeats"] == 5
     assert data["single_provider"] is True
 

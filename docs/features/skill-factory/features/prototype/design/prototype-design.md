@@ -9,8 +9,8 @@ last_verified: 2026-11-24
 
 # prototype — 用完就扔的原型
 
-本篇说明 `prototype` 这个 skill 现在怎么工作。源文件：`skills/prototype/SKILL.md`。
-commit 78242fa 导入，8d451059 和 93d4a4a 移到现在的位置，之后内容没有改过。
+本篇说明 `prototype` 这个 skill 现在怎么工作。源文件：`import-skills/prototype/SKILL.md`。
+commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；内容没有改过。
 
 ## Problem Statement
 
@@ -30,7 +30,7 @@ wayfinder 定方向时，需要一种能做出具体东西、让人看了再判�
 
 ## Implementation Decisions
 
-全部行为写在 SKILL.md 里，没有脚本。正文与原版一致，本仓库只改了 frontmatter（PRD-B、PRD-C）。
+全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-B、PRD-C）。
 SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从上游 fa460cb 原样补导（decision-history 的 ARD-F）。
 
 ## Design
@@ -45,7 +45,7 @@ SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从
 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 `UI.md`（ARD-F）。
 
 **DSGN-D 就近放置，一眼可辨。** 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（PRD-C）。
-UI 路由沿用项目现有的路由约定，不新造顶层目录。
+UI 路由沿用项目现有的路由约定，不新造顶层目录；`UI.md` 里的 `/prototype/<name>` 只是例子（QUES-E）。
 
 **DSGN-E 一条命令运行。** 用项目已有的任务命令，例如 `pnpm <name>` 或 `python <path>`，用户不用思考就能启动（PRD-E）。
 
@@ -58,12 +58,322 @@ UI 路由沿用项目现有的路由约定，不新造顶层目录。
 
 **DSGN-I 收尾留档。** 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（PRD-C）。
 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。
+并进正式代码的部分照项目平时的做法审查。用户说不提交时，原型留在本地，并说明它在哪里（QUES-C）。
+还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。停下时不往正式代码里并东西，原型照样留档，并记下「没有结论」。
 
 **DSGN-J 在 wayfinder 里的位置。** wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（PRD-A、PRD-D）。
-prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（skills/wayfinder/SKILL.md），见 QUES-B。
+prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md）；并进正式代码的部分仍要审查（QUES-B）。
 
 **DSGN-K 出处与安装。** frontmatter 写有 `source_author: mattpocock` 和原文链接（PRD-B）。
 `compatibility` 字段声明支持 Claude Code 和 OpenCode（PRD-F）。
+
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/prototype/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一个设计问题需要<br/>用一次性的原型来回答"])
+  identify["先弄清要回答的是哪个问题：<br/>看用户的提示、周围的代码，<br/>用户在场时也可以问"]
+  which{"是哪个问题？"}
+  reach{"联系得上用户吗？"}
+  ask[/"问用户是哪个问题"/]
+  code{"周围的代码是什么？"}
+  assumeLogic["默认做 logic；在原型的开头<br/>写明这个假设"]
+  assumeUi["默认做 UI；在原型的开头<br/>写明这个假设"]
+  toLogic(["转到：Logic 原型"])
+  toUi(["转到：UI 原型：选 sub-shape"])
+  start --> identify
+  identify --> which
+  which -->|"这套逻辑或状态模型<br/>感觉对不对"| toLogic
+  which -->|"这个东西应该长什么样"| toUi
+  which -->|"确实分不清"| reach
+  reach -->|"是"| ask
+  reach -->|"否"| code
+  ask --> which
+  code -->|"后端模块"| assumeLogic
+  code -->|"页面或组件"| assumeUi
+  assumeLogic --> toLogic
+  assumeUi --> toUi
+```
+
+### Logic 原型
+
+按 `LOGIC.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Logic 原型"])
+  wrong{"问题是不是<br/>这个东西应该长什么样？"}
+  toUi(["转到：UI 原型：选 sub-shape"])
+  l1["1. 写明问题：用一段话写出状态模型和<br/>要回答的问题，放在原型的 README 里<br/>或文件开头的注释里"]
+  runtime{"2. 选语言：项目有<br/>明显在用的运行环境吗？"}
+  host["用宿主项目在用的那一种；不加<br/>新的包管理器或运行环境"]
+  askLang[/"问用户用哪种语言"/]
+  shape{"3. 把逻辑单独放进一个可搬走的模块：<br/>哪种形状适合这个问题？"}
+  reducer["纯 reducer"]
+  machine["状态机"]
+  funcs["在一个普通数据类型上的<br/>一小组纯函数"]
+  klass["方法接口清楚的<br/>类或模块"]
+  pure["保持纯：没有 I/O，没有终端代码；<br/>TUI 调用它，没有东西反向流回去"]
+  l4["4. 做一个能把状态显示出来的最小 TUI：<br/>当前状态在最上面，键盘快捷键<br/>在最下面，都在一屏里"]
+  lib{"项目里已经有<br/>样式库吗？"}
+  useLib["可以用它"]
+  ansi["用原生的 ANSI 转义码<br/>做加粗和变暗"]
+  runner{"5. 让它一条命令就能跑：<br/>宿主项目有 task runner 吗？"}
+  script["在现有的 task runner 里加一个脚本"]
+  readme["把命令写在原型 README 的<br/>最上面"]
+  l6["6. 交给用户：把运行命令<br/>告诉用户"]
+  more{"用户想加新的动作吗？"}
+  add["改原型，再交给用户；<br/>原型是会变的"]
+  answered{"原型回答了它的问题吗？"}
+  l7["7. 记下答案；验证过的逻辑搬进<br/>正式模块，TUI 外壳放到<br/>一次性的分支"]
+  toCapture(["转到：Capture it when done（收尾）"])
+  askNext[/"说清还差什么，问用户：<br/>改原型，还是停下？"/]
+  next{"用户选哪个？"}
+  noAns(["停止：不往正式代码里并东西；<br/>原型按规则 6 留档，记下问题<br/>和「没有结论」"])
+  start --> wrong
+  wrong -->|"是"| toUi
+  wrong -->|"否"| l1
+  l1 --> runtime
+  runtime -->|"是"| host
+  runtime -->|"否"| askLang
+  host --> shape
+  askLang --> shape
+  shape -->|"动作是一个个独立的事件，<br/>状态是单个值"| reducer
+  shape -->|"现在哪些动作合法，<br/>正是问题的一部分"| machine
+  shape -->|"没有隐含的当前状态，<br/>只有变换"| funcs
+  shape -->|"逻辑自己持有持续的<br/>内部状态"| klass
+  reducer --> pure
+  machine --> pure
+  funcs --> pure
+  klass --> pure
+  pure --> l4
+  l4 --> lib
+  lib -->|"是"| useLib
+  lib -->|"否"| ansi
+  useLib --> runner
+  ansi --> runner
+  runner -->|"是"| script
+  runner -->|"否"| readme
+  script --> l6
+  readme --> l6
+  l6 --> more
+  more -->|"是"| add
+  more -->|"否"| answered
+  add --> more
+  answered -->|"是"| l7
+  answered -->|"否"| askNext
+  askNext --> next
+  next -->|"改原型"| add
+  next -->|"停下"| noAns
+  l7 --> toCapture
+```
+
+### Logic 原型：TUI 怎么运行
+
+按 `LOGIC.md` 的第 4 步画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户运行原型"])
+  init["1. 初始化状态：内存里的一个对象；<br/>渲染第一帧"]
+  read["2. 读一次按键或一行输入，<br/>分发给一个修改状态的处理函数"]
+  render["3. 清屏并重新渲染整帧：<br/>替换，不是追加"]
+  quit{"4. 用户退出了吗？"}
+  done(["结束：程序退出"])
+  start --> init
+  init --> read
+  read --> render
+  render --> quit
+  quit -->|"否"| read
+  quit -->|"是"| done
+```
+
+### UI 原型：选 sub-shape
+
+按 `UI.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：UI 原型"])
+  wrong{"问题是关于逻辑或状态，<br/>而不是长什么样吗？"}
+  toLogic(["转到：Logic 原型"])
+  host{"有合适的现有页面<br/>可以放这些变体吗？"}
+  subA["Sub-shape A（首选）：在同一个路由上渲染<br/>各个变体；数据获取、参数和 auth 不动，<br/>只换渲染的部分"]
+  inside["Sub-shape A：把变体挂在<br/>宿主页面里面"]
+  sanity{"用 sub-shape B 之前再核对一次：<br/>真的没有现有页面<br/>可以嵌进去吗？"}
+  subB["Sub-shape B（最后的办法）：按项目的<br/>路由惯例建一个一次性的路由，<br/>名字一看就知道是原型"]
+  toProcess(["转到：UI 原型：过程"])
+  start --> wrong
+  wrong -->|"是"| toLogic
+  wrong -->|"否"| host
+  host -->|"是：路由已经存在"| subA
+  host -->|"是：还没有页面，但它<br/>本来就该放在某个页面里"| inside
+  host -->|"否"| sanity
+  sanity -->|"有一个"| inside
+  sanity -->|"真的没有"| subB
+  subA --> toProcess
+  inside --> toProcess
+  subB --> toProcess
+```
+
+### UI 原型：过程
+
+按 `UI.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：UI 原型：过程"])
+  u1["1. 写明问题并定 N：默认 3 个变体，<br/>最多 5 个；把计划用一行写在<br/>原型所在的位置或文件开头"]
+  u2["2. 起草每个变体：都要守住页面的用途<br/>和数据、项目的组件库、<br/>一个清楚的导出组件名"]
+  similar{"有两份草稿太像，<br/>结构上没有区别吗？"}
+  redo["带着明确的要求重做其中一份，<br/>例如：不要用卡片网格"]
+  mutate{"有变体需要改数据吗？"}
+  stub["让它指向一个 stub"]
+  u3["3. 把它们接到一起：路由上放一个切换组件；<br/>用哪个变体看 URL 的 search param，<br/>没有时用 A"]
+  shape{"哪种 sub-shape？"}
+  keepA["现有的数据获取全部留在切换组件上面；<br/>每个变体只换渲染出来的<br/>那棵子树"]
+  routeB["一次性的路由按项目的路由惯例放，<br/>挂同一个切换组件"]
+  u4["4. 做浮动的切换条：一个共用的组件，<br/>固定在屏幕底部中间，有左箭头、<br/>变体标签、右箭头"]
+  u5["5. 交给用户：给出 URL<br/>和 ?variant= 的各个 key"]
+  won{"有变体胜出了吗？"}
+  u6["6. 记下答案：哪个<br/>变体，为什么"]
+  shape2{"哪种 sub-shape？"}
+  foldA["把胜出的变体并进现有页面；从 main 里<br/>去掉落选的变体和切换组件"]
+  promB["把胜出的变体升级成正式路由；<br/>从 main 里去掉一次性路由<br/>和切换组件"]
+  rewrite["并进去时把胜出的变体认真重写；<br/>全部变体放到<br/>一次性的分支上"]
+  toCapture(["转到：Capture it when done（收尾）"])
+  askNext[/"说清还差什么，问用户：<br/>改变体，还是停下？"/]
+  next{"用户选哪个？"}
+  noAns(["停止：不往正式代码里并东西；<br/>原型按规则 6 留档，记下问题<br/>和「没有结论」"])
+  start --> u1
+  u1 --> u2
+  u2 --> similar
+  similar -->|"是"| redo
+  similar -->|"否"| mutate
+  redo --> similar
+  mutate -->|"是"| stub
+  mutate -->|"否"| u3
+  stub --> u3
+  u3 --> shape
+  shape -->|"A，现有页面"| keepA
+  shape -->|"B，新页面"| routeB
+  keepA --> u4
+  routeB --> u4
+  u4 --> u5
+  u5 --> won
+  won -->|"是"| u6
+  won -->|"否"| askNext
+  askNext --> next
+  next -->|"改变体"| u2
+  next -->|"停下"| noAns
+  u6 --> shape2
+  shape2 -->|"A"| foldA
+  shape2 -->|"B"| promB
+  foldA --> rewrite
+  promB --> rewrite
+  rewrite --> toCapture
+```
+
+### UI 原型：切换条怎么运行
+
+按 `UI.md` 的第 4 步画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：带变体的页面打开了"])
+  prod{"是 production 构建吗？"}
+  hidden(["结束：切换条不显示"])
+  name{"当前变体导出了名字吗？"}
+  both["标签显示变体的 key<br/>和那个名字"]
+  key["标签显示变体的 key"]
+  act{"用户做了什么？"}
+  focus{"焦点在 input、textarea 或<br/>contenteditable 元素上吗？"}
+  pass(["结束：不拦截方向键"])
+  cycle["切到上一个或下一个变体，<br/>到头后绕回去"]
+  url(["结束：用框架的 router 更新 URL 的<br/>search param，这样变体可以分享，<br/>刷新后也不变"])
+  start --> prod
+  prod -->|"是"| hidden
+  prod -->|"否"| name
+  name -->|"是"| both
+  name -->|"否"| key
+  both --> act
+  key --> act
+  act -->|"点了一个箭头"| cycle
+  act -->|"按了左或<br/>右方向键"| focus
+  focus -->|"是"| pass
+  focus -->|"否"| cycle
+  cycle --> url
+```
+
+### Rules that apply to both：两种原型都适用的规则
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：任何原型，logic 或 UI"])
+  r1["1. 从第一天起就是一次性的：放在靠近<br/>它将被使用的地方，起一个让人<br/>一看就知道是原型的名字"]
+  route{"它是一次性的 UI 路由吗？"}
+  convention["遵守项目的路由惯例；<br/>不要发明新的顶层结构"]
+  r2["2. 一条命令就能跑，用项目现有的<br/>task runner 支持的方式"]
+  db{"3. 问题明确<br/>涉及数据库吗？"}
+  scratch["用一个临时数据库或本地文件，<br/>名字写明 PROTOTYPE, wipe me"]
+  memory["不做持久化：状态放在内存里"]
+  r4["4. 不做打磨：不写测试，错误处理<br/>只做到能跑，<br/>不做抽象"]
+  branch{"5. 把状态显示出来：哪个分支？"}
+  logic["每个动作之后，打印或渲染<br/>全部相关的状态"]
+  ui["每次切换变体时，打印或渲染<br/>全部相关的状态"]
+  toCapture(["转到：Capture it when done（收尾）"])
+  start --> r1
+  r1 --> route
+  route -->|"是"| convention
+  route -->|"否"| r2
+  convention --> r2
+  r2 --> db
+  db -->|"是"| scratch
+  db -->|"否"| memory
+  scratch --> r4
+  memory --> r4
+  r4 --> branch
+  branch -->|"logic"| logic
+  branch -->|"UI"| ui
+  logic --> toCapture
+  ui --> toCapture
+```
+
+### Capture it when done：收尾
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Capture it when done（收尾，规则 6）"])
+  fold["把验证过的决定并进正式代码；<br/>这部分照项目平时的做法审查，<br/>原型本身不审查"]
+  nc{"用户说了不提交原型吗？"}
+  keepLocal["原型留在本地不提交，<br/>说明它在哪里"]
+  commit["把原型作为第一手资料留下来：<br/>提交到一次性的分支，不进 main"]
+  pointer["在实现用的 issue 上留一个<br/>指向那个分支的说明"]
+  answer["把答案也记下来：结论和它解决的问题，<br/>写在 issue 或一次提交里"]
+  done(["结束：main 分支只留下<br/>验证过的决定"])
+  start --> fold
+  fold --> nc
+  nc -->|"是"| keepLocal
+  nc -->|"否"| commit
+  keepLocal --> answer
+  commit --> pointer
+  pointer --> answer
+  answer --> done
+```
 
 ## Testing Decisions
 
@@ -91,7 +401,7 @@ prototype brief 属于 HITL；它的产出是决定而不是交付物，所以�
 ## Drawbacks
 
 补导的细节文件停在 fa460cb，上游之后的改动（如 6bcbcb0 改用 HTML 演示）不会自动跟进（ARD-F）。
-DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、没有提交，两者不一致（QUES-C）。
+用户说不提交时，原型只留在本地，没有分支可以找回，例如 2026-11-05 的原型页（QUES-C）。
 
 ## Risks and Mitigations
 
@@ -105,15 +415,16 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要补导上游的 `LOGIC.md`、`UI.md` 和 `agents/` 目录？ | 已补导 fa460cb 版 `LOGIC.md`、`UI.md`；`agents/` 不导入（ARD-F） | cicidi | no |
-| QUES-B | prototype brief 要不要过交付前审查？ | wayfinder 让它跳过；用户原话是"所有的代码都需要review"（d8d2da7f，17:27） | cicidi | no |
-| QUES-C | 收尾时原型放临时分支，还是留在本地不提交？ | SKILL.md 要求临时分支；2026-11-05 的原型页留在本地未提交 | cicidi | no |
-| QUES-D | 支持 OpenCode 是用户的要求吗？ | 只见于导入规格，用户原话没有找到（PRD-F） | cicidi | no |
+| QUES-A | 要不要补导上游的 `LOGIC.md`、`UI.md` 和 `agents/` 目录？ | 已定：补导 fa460cb 版 `LOGIC.md`、`UI.md`；`agents/` 不导入（ARD-F） | cicidi | no |
+| QUES-B | prototype brief 要不要过交付前审查？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：原型本身照旧跳过，因为它用完就扔、不交付；并进正式代码的部分照项目平时的做法审查。用户原话"所有的代码都需要review"（d8d2da7f，17:27）说的是交付的代码，这是 agent 的理解 | cicidi | no |
+| QUES-C | 收尾时原型放临时分支，还是留在本地不提交？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：默认放临时分支；用户说不提交时留在本地，并说明位置。2026-11-05 的原型页属于后一种 | cicidi | no |
+| QUES-D | 支持 OpenCode 是用户的要求吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留 `compatibility` 字段，不改。是不是用户的要求仍是 UNKNOWN，原话没有找到（PRD-F） | cicidi | no |
+| QUES-E | sub-shape B 的一次性路由放在哪里？`import-skills/prototype/UI.md:29` 写 "Create a **throwaway route** following whatever routing convention the project already uses — don't invent a new top-level structure"（`SKILL.md:48` 也这样写）；`UI.md:76` 写 "For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher"，这是一个新的顶层路径。 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不改 `UI.md`，它保持上游原文（ARD-C、ARD-F）；在 `SKILL.md` 规则 1 写明以项目的路由约定为准，`/prototype/<name>` 只是例子 | cicidi | no |
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
-原版可从 `source_url` 重新取回。已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+所有改动都落在 git 跟踪的 `import-skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
+原版可从 `source_url` 重新取回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -121,3 +432,8 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 prototype 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | `LOGIC.md`、`UI.md` 已补导（ARD-F）：更新 DSGN-B、DSGN-C，QUES-A 有答案 |
+| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | tracker #94：新增 QUES-E，`UI.md:76` 的 `/prototype/<name>` 和 `UI.md:29` 的「不新造顶层结构」对不上；skill 文件没有改 |
+| 2026-12-25 | Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（DSGN-I）。QUES-B 到 QUES-E 已定；已有答案的 QUES-A 标成已定。规则都加在 `SKILL.md`，`LOGIC.md`、`UI.md` 没有改。都是 agent 的选择，不是用户定的 |

@@ -13,12 +13,14 @@ SOURCES = [
     ROOT / "docs/features/spec-driven-development/design/spec-driven-development-design.md",
     # Appended last so earlier MUST-* ids keep their letters (ids never change).
     ROOT / "docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md",
+    ROOT / "docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md",
+    ROOT / "docs/features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md",
 ]
 
-# A rule line sits inside a numbered clause (### DSGN-X / ### PIPE-X) and either
+# A rule line sits inside a numbered clause (### DSGN-X, or ## PIPE-X in a design part) and either
 # carries a "（MUST" marker or says 必须/不得/禁止. Lines that only mention the word
 # MUST (overviews, rejected options, test pointers) are not rules.
-CLAUSE = re.compile(r"^#{3,4} (?:DSGN|PIPE)-[A-Z]")
+CLAUSE = re.compile(r"^#{2,4} (?:DSGN|PIPE)-[A-Z]")
 SECTION = re.compile(r"^## ")
 MARK = re.compile(r"[（(]MUST")
 MODAL = re.compile(r"必须|不得|禁止")

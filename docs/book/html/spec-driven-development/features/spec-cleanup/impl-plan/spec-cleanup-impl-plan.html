@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Cleanup — 实现计划 · impl-plan · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../../../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/design/spec-checks-design.html">spec-checks</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/prd/spec-checks-prd-tooling.html"><span class="tree-ord">1</span>Spec Checks — PRD 分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/prd/spec-checks-prd.html">Spec Checks — PRD</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/decision-history/spec-checks-decision-history.html"><span class="tree-ord">2</span>Spec Checks — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/design/spec-checks-design-evaluation.html"><span class="tree-ord">3</span>Spec Checks — 设计分篇：评测</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-gates.html">Spec Checks — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-rules.html">Spec Checks — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-scope-and-risks.html">Spec Checks — 设计分篇：范围、共同做法和风险</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design.html">Spec Checks — Design</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/impl-plan/spec-checks-impl-plan.html"><span class="tree-ord">4</span>Spec Checks — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/test-plan/spec-checks-test-plan-tooling.html"><span class="tree-ord">5</span>Spec Checks — 测试计划分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/test-plan/spec-checks-test-plan.html">Spec Checks — Test Plan</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/spec-cleanup-design.html">spec-cleanup</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-cleanup-prd.html"><span class="tree-ord">1</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-cleanup-decision-history.html"><span class="tree-ord">2</span>Spec Cleanup — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../design/spec-cleanup-design.html"><span class="tree-ord">3</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a></li><li class="tree-leaf"><a class="tree-link" href="spec-cleanup-impl-plan.html" aria-current="page"><span class="tree-ord">4</span>Spec Cleanup — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-cleanup-test-plan.html"><span class="tree-ord">5</span>Spec Cleanup — 测试计划</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>features</span> / <span>spec-cleanup</span> / <span>impl-plan</span> / <span>Spec Cleanup — 实现计划</span></nav>
+    <article class="doc" data-doc="spec-driven-development/features/spec-cleanup/impl-plan/spec-cleanup-impl-plan">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>Spec Cleanup — 实现计划</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/features/spec-cleanup/impl-plan/spec-cleanup-impl-plan.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-cleanup--实现计划">Spec Cleanup — 实现计划</h2>
+<p>本篇讲怎样把清理功能做出来，并在 walter-worker 仓库上跑第一次。 需求见 <a href="../prd/spec-cleanup-prd.html">PRD</a>，设计见 <a href="../design/spec-cleanup-design.html">design</a>，验收见 <a href="../test-plan/spec-cleanup-test-plan.html">test-plan</a>。 进度记在 tracker 的地图 issue：cicidi/agent-job-tracker#32。</p>
+<h3 id="global-constraints">Global Constraints</h3>
+<ul>
+<li>没有人确认，任何任务都不删文件。这包括实现和测试的过程：测试只在临时建的仓库里删东西。</li>
+<li>扫描和执行是两个脚本文件。扫描脚本里不能有删除、移动或改写文件的调用（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-K">DSGN-K</a>）。</li>
+<li>执行脚本只由人在终端上运行。agent 实现和测试它时，只在临时建的仓库里、用伪造的终端提供输入；脚本本身没有能跳过询问的参数或环境变量。agent 不在真实仓库上运行它。</li>
+<li>被 git 忽略的文件只移到回收目录；真正删除只发生在放满 30 天、人又确认一次之后（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-N">DSGN-N</a>）。</li>
+<li>改 <code>docs/</code> 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。</li>
+<li>改 walter-worker 仓库之前，先读它的 <code>CLAUDE.md</code> 和 <code>CLAUDE.local.md</code>。</li>
+<li>重跑安装脚本之前先问用户。它会删掉上次装过、这次不再产生的路径。</li>
+</ul>
+<h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 扫描命令</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
+<p><strong>目标：</strong> 写扫描脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_scan.py"><code>skills/spec-organize/spec_cleanup_scan.py</code></a>，只读。 它接收仓库路径，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-B">DSGN-B</a> 找文件，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-C">DSGN-C</a> 算多旧，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-D">DSGN-D</a> 在三处查引用（包括同名文件、目录和网页目录的规则），按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-E">DSGN-E</a> 和 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-H">DSGN-H</a> 分类，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-I">DSGN-I</a> 写出清单。 查 tracker 用 <code>gh</code>，仓库由参数给出，要把没关闭的 issue 读完；查不到时在清单开头写明。 查引用的那部分写成执行脚本也能调用的函数，<a class="id-ref" href="#IMPL-B">IMPL-B</a> 要用它重新查。 动手前确认一件事：安装脚本会把 skill 目录顶层的 <code>.py</code> 文件一起复制过去。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Q">TST-Q</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Z">TST-Z</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AD">TST-AD</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AG">TST-AG</a> 通过。</p>
+<h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 执行命令</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
+<p><strong>目标：</strong> 写执行脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_apply.py"><code>skills/spec-organize/spec_cleanup_apply.py</code></a>，和扫描脚本是两个文件。它读一份清单，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a> 做：输入不是终端就拒绝；先打印再要人当场输入项数；<code>--dry-run</code> 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件移到回收目录，提交了的文件用 <code>git rm</code> 且不提交；写日志。 回收目录按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-N">DSGN-N</a> 做：裁剪前先留一份；列出放满 30 天的项，再要人输入一次项数才真正删除。 部分清理（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-F">DSGN-F</a>）也由它做：按清单里写的行号范围留下那几节，在开头加一行说明。 清单过期、清单开头写着“没有查 tracker”、或者没有确认过的项时，什么都不删。</p>
+<p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-J">TST-J</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-N">TST-N</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-U">TST-U</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Y">TST-Y</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AH">TST-AH</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AK">TST-AK</a> 通过；<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-O">TST-O</a> 里裁剪的那一半通过。</p>
+<h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — agent 的步骤</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
+<p><strong>目标：</strong> 写 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>skills/spec-organize/CLEANUP.md</code></a>，讲 agent 在扫描和执行之间做的两件事：判断部分被引用的文件留哪几节，把行号范围写进清单（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-F">DSGN-F</a>）；找出还没进规格的结论，并填“内容已读”栏（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-G">DSGN-G</a>）。 这份文件要写明：agent 不运行执行脚本，把清单交给人，由人在终端上运行。 在 <a href="../../../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 里加一行指向它。<code>SKILL.md</code> 已经有 508 行，只加这一行，不把步骤写进去。 spec-organize 属于 spec bundle（一起发布、带同一个版本号的一组 SDD skill），改完要用 <a href="../../../../../../../tools/build_spec_skills.py"><code>tools/build_spec_skills.py</code></a> 重建版本号。</p>
+<p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-O">TST-O</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-P">TST-P</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AE">TST-AE</a> 通过；<code>python3 tools/check_skills.py skills/spec-organize</code> 通过。</p>
+<h3 id="IMPL-D"><a id="impl-d"></a><a class="id-ref" href="#IMPL-D">IMPL-D</a> — 改标准的文字</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
+<p><strong>目标：</strong> 按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-L">DSGN-L</a> 改两份文件：<a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure 最前面加一步，改掉原来第一步里的“This comes first”，在“移到被忽略的目录”那一步补一句；<a href="../../../../../../../skills/spec-organize/SPEC-HEALTH.md"><code>skills/spec-organize/SPEC-HEALTH.md</code></a> 的 Duplication 一节加链接。 <a href="../../../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a> 按行引用标准里的句子；如果引的句子挪了位置，要刷新它。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-R">TST-R</a> 通过；<code>python3 -m pytest -q skills/spec-organize/tests tests</code> 里和标准文字有关的测试通过。</p>
+<h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 在 walter-worker 上跑第一次</h3>
+<p><strong>状态：</strong> 未开始</p>
+<p><strong>目标：</strong> 对 walter-worker 的 master 检出运行扫描，agent 按 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a> 读候选，把清单交给用户确认，然后由用户自己在终端上运行执行脚本。 只读预览（2026-12-14，没有写清单）：walter-worker 有 60 行候选，59 行在 <code>raw/html-ppt</code> 下，都是“可能被引用”；the-super-lab 没有候选。 清单要等脚本合并、装好之后再生成，因为它只有 7 天有效。 2026-12-12 的试算给出 132 个候选，几乎都在 <code>docs/features/self-evolving-agent/raw/demo-html</code> 和 <code>raw/html-ppt</code>。按本设计算出的数只会更少，因为还要查提交信息和 tracker。 walter-worker 有 18 个提交到 git 的 <code>research/</code> 文件。它们如果成了候选，删除之后的提交由用户决定。 the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有超过三个月的文件。</p>
+<p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-S">TST-S</a> 通过。</p>
+<h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 定时扫描</h3>
+<p><strong>状态：</strong> 进行中</p>
+<p><strong>目标：</strong> 把扫描命令挂到定时任务上。本机 cron，每月 1 日上午 9 点（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-K">DSGN-K</a>）。合并、装好之后再挂上并跑 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a>。 定时任务里只能出现扫描命令。</p>
+<p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> 无。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a> 通过。</p>
+<h3 id="execution-order">Execution order</h3>
+<ol>
+<li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>（互不依赖，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>（都等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>，可以同时做）</li>
+<li><a class="id-ref" href="#IMPL-E">IMPL-E</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>）</li>
+<li><a class="id-ref" href="#IMPL-F">IMPL-F</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>；还要先答 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-E">QUES-E</a>）</li>
+</ol>
+<h3 id="acceptance-criteria">Acceptance Criteria</h3>
+<ul>
+<li>test-plan 的用例全部通过，行为场景达到 test-plan 写的门槛。</li>
+<li><code>python3 tools/run_spec_checks.py</code> 报的问题不多于改动前，而且没有一个在 spec-cleanup 下。</li>
+<li><code>python3 tools/check_skills.py</code> 报 0 个问题。</li>
+<li>在 walter-worker 上跑完第一次之后，试算出的每个候选都有去向：删掉、保留并写明原因，或者内容已搬进规格。</li>
+</ul>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-D">IMPL-D</a> 已完成；加状态行；<a class="id-ref" href="#IMPL-E">IMPL-E</a> 写上只读预览的结果</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>初版：<a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-F">IMPL-F</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>独立审查后：扫描和执行分成两个文件；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 加终端确认、复查和裁剪；<a class="id-ref" href="#IMPL-E">IMPL-E</a> 由用户运行执行脚本；<a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 阻塞 <a class="id-ref" href="#IMPL-B">IMPL-B</a></td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td><a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 已定：<a class="id-ref" href="#IMPL-B">IMPL-B</a> 加回收目录和到期清空（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>），不再阻塞</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/spec-cleanup-design.html"><span class="label">Previous</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a><a class="next" href="../test-plan/spec-cleanup-test-plan.html"><span class="label">Next</span>Spec Cleanup — 测试计划</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

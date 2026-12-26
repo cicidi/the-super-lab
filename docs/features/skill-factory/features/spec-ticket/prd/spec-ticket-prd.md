@@ -63,13 +63,14 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 所以 Jira 这一路在本机没法实测；早先"先只留接口"（Q8）的决定已被取代（ARD-I）。用哪种 Jira（云版还是自建）未知，见 design 的 QUES-B。
 
 **PRD-H 有阻塞问题时不开工单。** wayfinder 规定：feature design 里有标为 blocking 的 `QUES-*` 还开着时，
-不开始下游工作，包括拆工单（`skills/wayfinder/SKILL.md` 的 PIPE-E-A 规则）。spec-ticket 同样遵守。
+不开始下游工作，包括拆工单（`import-skills/wayfinder/SKILL.md` 的 PIPE-E-A 规则）。spec-ticket 同样遵守。
+该 feature 下面每一级子 feature 的 design 也算在内；父 feature 的不算（ARD-U）。
 
 **PRD-I 取代 to-tickets。** 用户说 Matt 的 to-spec 和 to-tickets"可以去掉"（用户 2026-11-24，Q5）。
 移除在新 skill 可用之后进行；引用旧 skill 的文件（`grep -rln 'to-spec\|to-tickets'` 找到的每一个），在同一次改动里改指向。
 顺序是：spec、spec-review、用户审阅、写 SKILL.md、最后移除旧 skill 并改指向（用户 2026-11-24，Q9）。
 
-**PRD-J 每个 feature 一张母工单。** 正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
+**PRD-J 每个 feature 一个总 issue。** 有地图时是地图，否则是母工单（spec-driven-development 的 ARD-DC）。母工单正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
 用户选了方案 B（用户 2026-11-24 审阅回复"B"），见 decision-history 的 ARD-O。
 
 **PRD-K 负责 tracker 上的认领和交接。** 用户说"spec-ticket 用来做交接的 skill"（用户 2026-12-07）。交接放在 feature 一层，新的分支或工作目录接手时先读交接（SDD 的 [ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）。
@@ -95,3 +96,5 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 | 2026-12-07 | 加 PRD-K：认领和交接（ARD-T） |
 | 2026-11-24 | 加 PRD-J：每个 feature 一张母工单（ARD-O） |
 | 2026-11-24 | 背景改为现状：to-tickets 已移除（5370f61） |
+| 2026-12-14 | PRD-J：有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
+| 2026-12-25 | PRD-H：子 feature 的阻塞问题也挡住父 feature 开工单（ARD-U） |

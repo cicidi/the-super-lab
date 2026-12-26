@@ -69,7 +69,7 @@ agent 先试了用 yt-dlp 直接下载字幕，发现"很多视频没有字幕"�
 
 理由：agent 判断"skill should be created"在 skill-factory 项目里，并在那里提交（ee946b73，2026-07-18；commit db0261d）。
 用户随后说"把skill 放到initiative 里面就行了"，agent 把它登记为该 initiative 的推荐 skill（同一会话）（PRD-I）。
-业务仓库 mfangdai-video 的 CLAUDE.md 至今把它列在 Key Skills 里。
+一个私有视频仓库的 CLAUDE.md 至今把它列在 Key Skills 里。
 被否决的方案：把 skill 文件复制进业务项目。用户这句话是否就是这个意思，没有再确认，见 design 的 QUES-G。
 
 ### ARD-G

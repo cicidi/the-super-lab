@@ -22,7 +22,7 @@ metadata:
     under docs/features/.
   when_not_to_use: |
     When the content is still fuzzy and needs an interview (use
-    grill-with-docs). When you already know exactly what to write and where
+    research, which picks its interview method). When you already know exactly what to write and where
     (use spec-write directly). When the input is a URL, a meeting recording,
     or source code (not supported in v1). When you want tracker tickets
     (use spec-ticket after spec-write).
@@ -35,12 +35,14 @@ metadata:
 
 # spec-ingest
 
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
 Read existing information and sort it into spec doc types. **spec-ingest only reads and sorts.**
 The **spec-write** skill is the only writer of committed spec docs; spec-ingest hands its sort
 table to spec-write and never edits a file under `docs/features/` outside `raw/`.
 Do not interview the user for new content — sort only what the input already says.
 
-Rationale and decisions: `docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md`.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## 1. Check the input (DSGN-A)
 
@@ -70,7 +72,7 @@ not guess its content. A URL written inside an accepted file is not followed: li
 
 ## 3. Classify (DSGN-C)
 
-Types and ID prefixes follow `skills/spec-organize/SPEC-STANDARD.md`.
+Types and ID prefixes follow `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`.
 The table below names the software types. For a research topic use the research type that follows the same rules (its §Research topics, ARD-CM): `proposal` for prd, `synthesis` for design, `judgment-log` for decision-history, `monitoring-plan` for impl-plan, `verification` for test-plan.
 
 | The item is… | Doc type |
@@ -93,9 +95,9 @@ Do not design test seams yourself (ARD-G).
 ## 4. Pick the target feature (DSGN-D)
 
 Find the existing `docs/features/<f>/` each item belongs to. If none fits, do not create a
-directory: propose a working name and wait for the human to confirm it (SDD ARD-CH).
-A repo with no `docs/features/` at all takes the same path: after the human confirms the name,
-spec-write creates the first feature directory. If the human does not want spec docs in this
+directory: propose a working name, write it in the sort table, and have it confirmed in step 6 (SDD ARD-CH).
+A repo with no `docs/features/` at all takes the same path: after step 6 confirms the name,
+spec-write creates the first feature directory. If the human then says they do not want spec docs in this
 repo, stop. Do not publish the spec as a tracker issue instead (ARD-M).
 
 Do **not** decide new doc vs edit, which doc is the authority, or how to resolve a conflict —
@@ -126,8 +128,8 @@ No target-file or action column. Permanent IDs (PRD-A …) are assigned by spec-
 
 ## 6. Confirm once (DSGN-H)
 
-Show the table and ask one question: is the sorting right? The user may change a row's type
-or feature, delete rows, and settle `待定` rows. Do not ask for new facts. No confirmation →
+Show the table and ask one question: are the sorting and the feature name right? The user may give another
+name, change a row's type or feature, delete rows, and settle `待定` rows. Do not ask for new facts. No confirmation →
 stop; no spec doc is written (the sort table stays as a local draft).
 
 ## 7. Hand off to spec-write (DSGN-F)

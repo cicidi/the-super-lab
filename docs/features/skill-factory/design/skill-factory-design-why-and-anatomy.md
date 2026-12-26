@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-13
 ---
 
 # skill-factory — 为什么要做，一个 skill 怎么搭
@@ -19,7 +19,7 @@ last_verified: 2026-11-24
 用户的原话来自本机的 opencode 会话库（`~/.local/share/opencode/opencode.db`）和 Claude Code 的输入历史（`~/.claude/history.jsonl`）。
 下文用会话 id 的前 8 位加日期引用，例如 ses_14b5b4b7（2026-06-10）。
 opencode 库里记的是 UTC 时间，下文日期一律换算成用户本地时间（太平洋时间）。
-仓库事实引用 commit 短哈希，现状以 HEAD `b0b9be8` 为准。
+仓库事实引用 commit 短哈希，现状以提交 `58d6a97`（2026-12-13）为准。
 旧决策引用 [decision-history](../decision-history/skill-factory-decision-history.md) 里的四位编号，例如第 0018 条。
 找不到证据的地方写 UNKNOWN，不猜。
 
@@ -40,7 +40,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 用户说 create skill 是"最基础的一个skill"（ses_14bdec5d，2026-06-10）。
 用户要求 skill-create 造出 skill-import 和 skill-edit；
 产品不好时，先修 skill-create，再重新生成并复审，如此反复（ses_14aa890f，2026-06-10）。
-对应第 0087、0088 条决策。具体需求见 [skill 的 PRD-I](../features/skill/prd/skill-prd.md)。
+对应第 0087、0088 条决策。具体需求见 [skill-builder 的 PRD-I](../features/skill-builder/prd/skill-builder-prd.md)。
 
 **DSGN-D 一个 skill 一个文件，只留一个版本。**
 用户问过"为什么不是世界一个Skill.md 就行了，为什么做那么多层"（ses_14b5b4b7，2026-06-10）。
@@ -61,118 +61,94 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 2026-07-24 用户提出：一个本地 skill 被调用超过 10 次，就导入 skill-factory 的 personal 目录（71979623，2026-07-24）。
 2026-10-30 用户提出：整个项目要有一个类似 spec 的网站，介绍 skill-factory，spec-driven 是其中一个 feature（d5833bbe，2026-10-30）。
 
-入口 [PRD](../prd/skill-factory-prd.md) 的目标表写着"6 个月 50+ 个 skill""每月 20+ 个 fork"。
-这些数字在上述会话里都找不到原话，出处是 UNKNOWN。
-那份 PRD 的 Change Log 说它是从 126 条决策自动生成的。
+这两个目标写进了 [PRD](../prd/skill-factory-prd.md) 的 PRD-U 和 PRD-Q。
 
 ## 目标与现状对照
 
-下表把用户说过的目标和 HEAD `b0b9be8` 的现状并排放。
+下表把用户说过的目标和现状并排放。
+每条需求做到了没有，见入口的[需求对照表](skill-factory-design.md#每条需求落在哪里)。
 "不符"一列只陈述事实，要不要改由用户决定。
 
 | 用户的目标 | 现状 | 符合吗 | 证据 |
 |---|---|---|---|
-| personal skill 不进 git（DSGN-A） | `personal-skills/` 下 9 个 skill 都被 git 跟踪；`.gitignore` 只写了 `personal/` | 不符 | ses_14b5b4b7；第 0018 条；commit `a2e4724` 起跟踪 |
-| 导入的 skill 单独放一个目录 | 2026-08-02 起和自写的 skill 混在 `skills/` 里，只靠 README 的 🔗 标记和 `metadata.source_author` 区分 | 部分符合 | ses_14aa890f；commit `8d451059`、`93d4a4a` |
-| 安装后名字带前缀 | 前缀已去掉 | 不符 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
-| 格式规则只有一个出处 `CONVENTIONS.md` | 文件还在工作区，但 2026-08-02 起被 gitignore 并移出 git，新克隆的仓库里没有它 | 不符 | commit `226ef65`；[skill 的 PRD-C](../features/skill/prd/skill-prd.md) |
-| 导入时保留作者和出处 | 7 个导入的 skill 的 frontmatter 都有 `source_author` 和 `source_url`；但 `/skill import` 的步骤里没有写这一步 | 部分符合 | 第 0085 条；[skill 的 QUES-C](../features/skill/design/skill-design.md) |
-| 查重至少搜 10 个 repo（DSGN-E） | `/skill create` 保留了搜索，但没有写下限 | 部分符合 | [skill 的 PRD-B](../features/skill/prd/skill-prd.md) |
-| 修 create 再重新生成，反复迭代（DSGN-C） | 没有自动测试来判断"产品好不好" | 不符 | [skill 的 QUES-A](../features/skill/design/skill-design.md) |
+| personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：9 个 skill 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
+| 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
+| 安装后名字带前缀 | 2026-12-25 定了规则：Claude Code 里按包加前缀（[分篇](skill-factory-design-namespace.md)），还没有装上 | 部分 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
+| 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill-builder 的 PRD-C](../features/skill-builder/prd/skill-builder-prd.md) |
+| 导入时保留作者和出处 | 现有的 4 个导入的 skill（domain-modeling、implement、prototype、wayfinder）都有 `source_author` 和 `source_url`；`/skill-builder import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j) |
+| 查重至少搜 10 个 repo（DSGN-E） | `/skill-builder create` 保留了搜索，但没有写下限 | 部分符合 | [skill-builder 的 PRD-B](../features/skill-builder/prd/skill-builder-prd.md) |
+| 修 create 再重新生成，反复迭代（DSGN-C） | 没有自动测试来判断"产品好不好" | 不符 | [skill-builder 的 QUES-A](../features/skill-builder/design/skill-builder-design.md) |
 | 调用超过 10 次就导入 personal 目录（DSGN-G） | 没找到按次数导入的代码；walter-worker 的 pending 队列把批准的 skill 放到 `~/.coworker/skills`，不是本仓库 | 未找到实现 | walter-worker `src/coworker/memory/pending.py`（commit `1096d01`） |
 
-2026-08-02 的合并（commit `6086424`，38 个 skill 合成 11 个）还删掉了用户在 06-23 要过的改动。
+2026-08-02 的合并（commit `6086424`，见 [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)）还删掉了用户在 06-23 要过的改动，其中大部分在 2026-11-24 恢复了。
 例子见 [bug 的 design](../features/bug/design/bug-design.md) 和 [auto-tdd 的 design](../features/auto-tdd/design/auto-tdd-design.md) 的 Open Questions。
 
 ## 一个 skill 由什么组成
 
 **DSGN-H 目录。**
 每个 skill 是一个文件夹，里面必须有一份大写的 `SKILL.md`（`CONVENTIONS.md` 的 File Structure 一节）。
-仓库只有两个放 skill 的目录。
-`skills/` 放在本仓库写的 skill 和导入的 skill，HEAD 有 17 个。
-`personal-skills/` 放用户自己用的 skill，HEAD 有 9 个。
-早期的 `import-skills/` 和 `walter-worker-skills/` 已经不存在（commit `8d451059`、`93d4a4a`）。
+仓库有三个放 skill 的目录（ARD-G）。
+`skills/` 放在本仓库写的 skill，有 13 个。
+`import-skills/` 放导入的别人的 skill，有 4 个，每个带原作者的 `LICENSE`。
+`personal-skills/` 放用户自己用的 skill，有 9 个。
+`skills/spec-html-standard/` 只放标准文件，没有 `SKILL.md`，不算一个 skill。
+早期的 `walter-worker-skills/` 已经不存在（commit `93d4a4a`）。
 
 **DSGN-I frontmatter。**
 frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。
 规定的字段有五个：`name`、`description`、`license`、`compatibility`、`metadata`（`CONVENTIONS.md` 的 Frontmatter 一节）。
 `description` 以 "Use when" 开头，写触发条件，不写流程。
-`metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `skills/wayfinder/SKILL.md`）。
-HEAD 的 26 个 skill 里，24 个五个字段齐全。
-`personal-skills/create-video-workflow` 和 `personal-skills/transcribe-audio` 只有 `name` 和 `description`。
-入口设计里的"带 `trigger` 字符串的五字段格式"已过时，见入口的 Known Drift 表。
+现在有 5 个不是这样开头的：`research` 按自己的决定先写触发词（[research 的 ARD-V](../features/research/decision-history/research-decision-history.md)），另外 4 个是 `english-grammar-fix`、`spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
+`metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `import-skills/wayfinder/SKILL.md`）。
+26 个 skill 的五个字段都齐全。
 
 **DSGN-J 正文章节。**
 `CONVENTIONS.md` 的 Body Structure 一节规定了正文章节，必备的是标题加概述、`## When to Use`、`## When NOT to Use`、`## Process`。
-HEAD 有 10 个 skill 至少缺一个必备章节。
-7 个从 mattpocock/skills 导入的 skill 都在其中，它们把 when_to_use 写进了 `metadata`，而不是正文章节。
-[skill 的 DSGN-C](../features/skill/design/skill-design.md) 说导入时要补齐这两节，但这 7 个没有补。
-另外 3 个是 `personal-skills/` 下的 `luma-event-scout`、`video-production-pip-style` 和 `create-video-workflow`。
+有 9 个 skill 至少缺一个必备章节。
+4 个是导入的（domain-modeling、implement、prototype、wayfinder），它们把什么时候用写进了 `metadata`，而不是正文章节。
+[skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) 说导入时要补齐，但这 4 个没有补。
+`spec-ingest` 和 `spec-ticket` 也是这样，另外 3 个是 `personal-skills/` 下的 `luma-event-scout`、`video-production-pip-style` 和 `create-video-workflow`。
 禁止的写法（如正文里写 Changelog、TBD 占位）也在 `CONVENTIONS.md` 的 Prohibited 一节。
 
 **DSGN-K 附属文件。**
-一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
-安装时复制的是文件夹顶层的文件，所以附属文件会跟着 skill 走；`tests/` 这样的子目录不会被复制（walter-worker `setup/install.sh` 的 Step 11b，commit `a3d08d7`）。
+一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `import-skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
+一个 skill 有几种做法时，`SKILL.md` 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。`research` 就是这样，有 6 份（[research 的 ARD-O](../features/research/decision-history/research-decision-history.md)）。
+在 Claude Code 里整个包连同子目录一起拷进缓存，附属文件和 `tests/` 都跟着走；另外两个工具链接的是整个文件夹（[DSGN-AA](skill-factory-design-verify-upgrade.md)）。
 
 **DSGN-L 命名。**
 名字用 kebab-case，即全小写、用连字符连接，格式是"动词-对象"或"领域-动作"（`CONVENTIONS.md` 的 Skill Naming 一节）。
 `name` 字段必须和文件夹名一致，用户原话是"name 和文件夹必须匹配"（ses_14aa890f，2026-06-11）。
-HEAD 的 26 个 skill 都满足这一条。
-导入的 skill 保留原名，见 [skill 的 PRD-E](../features/skill/prd/skill-prd.md)。
+26 个 skill 都满足这一条，由 `tools/check_skills.py` 检查。
+导入的 skill 保留原名，见 [skill-builder 的 PRD-E](../features/skill-builder/prd/skill-builder-prd.md)。
 
 ## 生命周期：创建、修改、导入、安装
 
 **DSGN-M 创建、修改、导入。**
-这三件事都通过一个 `/skill` 命令完成，用子命令区分（commit `6086424` 把原来四个 skill 合成一个）。
-每一步做什么，见 [skill 的 design](../features/skill/design/skill-design.md) 的 DSGN-A 到 DSGN-C，本篇不重复。
+这三件事都通过一个 `/skill-builder` 命令完成，用子命令区分（commit `6086424` 把原来四个 skill 合成一个）。
+每一步做什么，见 [skill-builder 的 design](../features/skill-builder/design/skill-builder-design.md) 的 DSGN-A 到 DSGN-C，本篇不重复。
 三者共同的规则是：只在源仓库 `~/project/the-super-lab/` 里改，草稿或 diff 给用户确认后才写入文件。
 
 **DSGN-N 安装。**
-改动提交并推送后，由 walter-worker 的 `setup/install.sh` 把 skill 部署到三个 harness（运行 skill 的 AI 工具）。
-Claude Code 和 Cursor 各得到一份文件夹副本，分别在 `~/.claude/skills/<name>/` 和 `~/.cursor/skills/<name>/`。
-OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 进 `the-super-lab`，`personal-skills/` 进 `the-super-lab-personal`。
-以上见 `setup/install.sh` Step 11b 的注释（commit `a3d08d7`，2026-11-23）。
-`CONVENTIONS.md` 还写着 Cursor 得到 `~/.cursor/rules/<name>.md` 的扁平副本，这已过时。
-不要直接改部署出去的副本，下次安装会覆盖（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。
-改名后旧副本可能残留，见 [skill 的 design](../features/skill/design/skill-design.md) 的 Risks and Mitigations。
+改动合并进 master 以后，Claude Code 通过 plugin 取到它，OpenCode 和 Cursor 通过 walter-worker 的 `setup/opencode-cursor.sh` 取到它。
+Claude Code 把每个包拷进自己的 plugin 缓存，名字带包名前缀（[命名空间分篇](skill-factory-design-namespace.md)）。
+OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链接（symlink），用裸名。
+细节见 [DSGN-AA](skill-factory-design-verify-upgrade.md)。旧的 `setup/install.sh` 已在 walter-worker 的合并提交 `a443159` 里删除。
+不要直接改装出去的副本：Claude Code 的缓存更新时会换掉；另外两个工具的链接指向 `~/.coworker/src/` 里的克隆，改了它会挡住下一次更新。
+改名或删除以后旧副本怎么消失，见 [DSGN-AB](skill-factory-design-verify-upgrade.md)。
 
 **DSGN-O 列出。**
-`/skill list` 运行 `coworker skill list`，列出每个 skill 的名字、路径和是否启用（`skills/skill/SKILL.md`）。
+`/skill-builder list` 运行 `coworker skill list`（`skills/skill-builder/SKILL.md`）。它只列出 walter-worker 配置里登记的 skill，列不出本仓库的，见 DSGN-AE。
 
 ## 各个 skill 的规格
 
 每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。
-目录是 `docs/features/skill-factory/features/<skill>/`，每个下面有 prd、design、decision-history 三份。
-入口：
-[auto-tdd](../features/auto-tdd/prd/auto-tdd-prd.md)、
-[bug](../features/bug/prd/bug-prd.md)、
-[create-video-workflow](../features/create-video-workflow/prd/create-video-workflow-prd.md)、
-[doc-protect](../features/doc-protect/prd/doc-protect-prd.md)、
-[domain-modeling](../features/domain-modeling/prd/domain-modeling-prd.md)、
-[english-grammar-fix](../features/english-grammar-fix/prd/english-grammar-fix-prd.md)、
-[grill-with-docs](../features/grill-with-docs/prd/grill-with-docs-prd.md)、
-[implement](../features/implement/prd/implement-prd.md)、
-[luma-event-scout](../features/luma-event-scout/prd/luma-event-scout-prd.md)、
-[multi-model-team](../features/multi-model-team/prd/multi-model-team-prd.md)、
-[pic-to-txt](../features/pic-to-txt/prd/pic-to-txt-prd.md)、
-[prototype](../features/prototype/prd/prototype-prd.md)、
-[skill](../features/skill/prd/skill-prd.md)、
-[tmux-status-bar](../features/tmux-status-bar/prd/tmux-status-bar-prd.md)、
-[to-spec](../features/to-spec/prd/to-spec-prd.md)、
-[to-tickets](../features/to-tickets/prd/to-tickets-prd.md)、
-[transcribe-audio](../features/transcribe-audio/prd/transcribe-audio-prd.md)、
-[video-production-pip-style](../features/video-production-pip-style/prd/video-production-pip-style-prd.md)、
-[wayfinder](../features/wayfinder/prd/wayfinder-prd.md)、
-[youtube-summarize](../features/youtube-summarize/prd/youtube-summarize-prd.md)。
-`research`、`youtube-research-pipeline` 和 `spec-*` 系列还没有子 feature 规格。
-2026-11-24 注：to-spec、to-tickets 已移除，规格标为 stale；取代者见 [spec-ingest](../features/spec-ingest/prd/spec-ingest-prd.md)、[spec-ticket](../features/spec-ticket/prd/spec-ticket-prd.md)。
+目录是 `docs/features/skill-factory/features/<skill>/`，每个下面有 prd、design、decision-history 三份，`research` 还有 impl-plan 和 test-plan。
+现有 skill 的完整列表和链接见[目录分篇](skill-factory-design-skill-catalog.md)的 DSGN-AF。
+`grill-with-docs`、`to-spec`、`to-tickets` 三个 skill 已经移除，规格留作记录：它们分别由 `research`、`spec-ingest` 和 `spec-ticket` 取代。
 
 ## 未知项
 
-- 入口 PRD 里的量化目标（50+ 个 skill、20+ 个 fork 等）出自哪里：UNKNOWN。
-- `CONVENTIONS.md` 被 gitignore 是否是有意的：commit `226ef65` 的那次请求里，用户贴的文本内容看不到（b682481a，2026-08-02），所以 UNKNOWN。
-- `personal-skills/` 被 git 跟踪是否已经改了主意：没找到用户改口的原话，UNKNOWN。
-- 本仓库是否仍是公开仓库：本篇没有核实，UNKNOWN。
+- PRD 里的量化目标（50 个 skill、每月 20 个 fork 等）出自哪里：UNKNOWN，见入口的 QUES-C。
 
 ## Change Log
 
@@ -180,3 +156,9 @@ OpenCode 得到一个指回源目录的符号链接（symlink），`skills/` 进
 |------|--------|
 | 2026-11-24 | 初版：从会话和 git 历史整理 skill-factory 的动机、目标与现状对照、skill 的组成和生命周期 |
 | 2026-11-24 | 各 skill 规格一节加注：to-spec、to-tickets 已移除并被取代 |
+| 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；规格列表并到目录分篇（ARD-F） |
+| 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
+| 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |
+| 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |
+| 2026-12-25 | DSGN-N 改到 plugin 和新脚本的安装方式（ARD-I） |
+| 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Per-repo build number for generated HTML (parent ARD-CN).
 
-Every build of the site or the reader adds 1 and prints the number on each
-page. The number lives beside the pages, separate from the skill bundle
-version (ARD-CK). A check or a CI rebuild passes --no-bump and keeps it.
+Every build of the site or the reader adds 1. Only the home page prints the
+number (ARD-CX): on every page it made all pages conflict when two rebuilt
+branches merged. The number lives beside the pages, separate from the skill
+bundle version (ARD-CK). A check or a CI rebuild passes --no-bump and keeps it.
 """
 
 from __future__ import annotations
@@ -37,5 +38,5 @@ def bump() -> int:
 
 
 def label() -> str:
-    """Text printed on every page; the build_version check looks for it."""
+    """Text printed on the home page; the build_version check looks for it."""
     return f"build {current()}"

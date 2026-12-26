@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Static check for SKILL.md files (skill design, ARD-K).
 
-usage: check_skills.py [SKILL_DIR ...]     (default: every skill in skills/ and personal-skills/)
+usage: check_skills.py [SKILL_DIR ...]     (default: every skill in skills/, import-skills/ and personal-skills/)
 
-Checks each SKILL.md for:
-  frontmatter  YAML parses; `name` equals the directory name; `description` is set
+Checks each SKILL.md, and every other top-level `.md` file beside it (method files, standards;
+these need no frontmatter), for:
+  frontmatter  YAML parses; `name` equals the directory name; `description` is set (SKILL.md only)
   skill-ref    every `/name` in backticks names a skill that exists
   link         every relative markdown link resolves to a file
-  repo-path    every `skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
+  repo-path    every `skills/...`, `import-skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
+  plugin-path  every `${CLAUDE_PLUGIN_ROOT}/...` path exists in the plugin the file ships in: the repo root for
+               skills/, and their own folder for import-skills/ and personal-skills/ (skill-factory ARD-I)
+  escape       no relative link leaves the skill's folder: Claude Code copies a plugin into its cache, so a
+               path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
+               DSGN-A of walter-worker)
+  import       a skill in import-skills/ has `source_author`, `source_url` and the author's LICENSE file;
+               a skill elsewhere has no `source_author` other than this repo's owner
+  home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
+  readme       README.md lists every skill and nothing else (only when no SKILL_DIR is given)
+  duplicate    no two skill folders have the same name (they install to one place)
 Exit 0 when nothing is found.
 """
 import re
@@ -17,7 +28,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_ROOTS = ("skills", "personal-skills")
+IMPORT_ROOT = "import-skills"  # skills by other authors (skill ARD-N)
+OWNER = "cicidi"
+SKILL_ROOTS = ("skills", IMPORT_ROOT, "personal-skills")
 # Skills that live outside this repo: walter-worker skills and Claude Code built-ins.
 EXTERNAL = {
     "commit", "dashboard", "feature", "init", "knowledge", "matt-code-review", "memory",
@@ -27,14 +40,19 @@ EXTERNAL = {
 }
 SKILL_REF = re.compile(r"(?<![\w.~/:<-])/([a-z][a-z0-9-]*[a-z0-9])(?![\w/.-])")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-REPO_PATH = re.compile(r"`((?:skills|personal-skills|tools)/[^`\s*<>{}]+)`")
+REPO_PATH = re.compile(r"`((?:skills|import-skills|personal-skills|tools)/[^`\s*<>{}]+)`")
+PLUGIN_PATH = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^`\s*<>{}\"')]+)")
+HOME_PATH = re.compile(r"/(?:home|Users)/[a-z][\w.-]*/")
+README_ROW = re.compile(r"^\| \[[^\]]+\]\(((?:[a-z]+-)?skills/[a-z0-9-]+)/\)", re.M)
 FENCE = re.compile(r"^(```|~~~)")
 # Sections that may name old skills on purpose (where a skill came from).
-HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history"}
+HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history", "upstream notice"}
 # A line that says where something came from may name an old skill.
 PROVENANCE = re.compile(r"absorbed|restored from|upstream|inspired|renamed|merged|replac|formerly|source_", re.I)
 # Old skill names that are also ordinary words in this repo.
-GENERIC = {"initiative"}
+GENERIC = {"initiative", "grilling", "skill"}
+# `/name` examples that are URL routes, not skills.
+NOT_SKILLS = {"settings"}
 
 
 def skill_names():
@@ -77,19 +95,65 @@ def check_frontmatter(path, text):
     return out
 
 
+def check_import(path, folder, text):
+    """Another author's skill lives in import-skills/ with its source and licence (skill ARD-N)."""
+    head = text[4:].split("\n---", 1)[0] if text.startswith("---\n") else ""
+    try:
+        meta = (yaml.safe_load(head) or {}).get("metadata")
+    except yaml.YAMLError:
+        return []  # check_frontmatter reports it
+    meta = meta if isinstance(meta, dict) else {}
+    if folder.parent.name != IMPORT_ROOT:
+        author = meta.get("source_author", OWNER)
+        return [] if author == OWNER else [f"{path}:1 import: by {author}, so it belongs in {IMPORT_ROOT}/"]
+    out = [f"{path}:1 import: metadata.{key} missing" for key in ("source_author", "source_url") if not meta.get(key)]
+    licence, own = folder / "LICENSE", ROOT / "LICENSE"
+    text = licence.read_text(encoding="utf-8") if licence.is_file() else ""
+    if not text.strip() or (own.is_file() and text == own.read_text(encoding="utf-8")):
+        out.append(f"{path}:1 import: LICENSE missing (copy the author's licence file beside SKILL.md)")
+    return out
+
+
+SPEC_LINE = re.compile(r"^Spec: `(?:\$\{CLAUDE_PLUGIN_ROOT\}/)?([^`\s]+)`", re.M)
+
+
+def check_spec(path, folder, text):
+    """A skill names its SDD spec, and that design draws the flow (skill-factory ARD-J)."""
+    m = SPEC_LINE.search(text)
+    if not m:
+        # A skill written here needs the line; an imported one gets it with its first change.
+        own = folder.is_relative_to(ROOT) and folder.parent.name in SKILL_ROOTS and folder.parent.name != IMPORT_ROOT
+        return [f"{path}:1 spec: no `Spec:` line (CONVENTIONS.md, Spec)"] if own else []
+    line = text.count("\n", 0, m.start()) + 1
+    target = ROOT / m.group(1)
+    if not target.is_file():
+        return [f"{path}:{line} spec: {m.group(1)} does not exist"]
+    if not re.search(r"^## Flow$", target.read_text(encoding="utf-8"), re.M):
+        return [f"{path}:{line} spec: {m.group(1)} has no `## Flow` section"]
+    return []
+
+
 def check_body(path, text, known, retired_re):
     out = []
+    folder = (ROOT / path).parent.resolve()
+    skill_dir = folder
+    in_skill = folder.parent.name in SKILL_ROOTS and folder.parent.parent == ROOT.resolve()
+    # A plugin rooted at the repo root always carries skills/, so the other two are rooted at their own folder.
+    plugin_root = ROOT if folder.parent.name == "skills" else ROOT / folder.parent.name
+    for no, line in enumerate(text.splitlines(), 1):
+        for found in HOME_PATH.findall(line):
+            out.append(f"{path}:{no} home-path: {found} is a path on one machine")
     section = ""
     in_front = text.startswith("---\n")
     for no, line in body_lines(text):
         if in_front and no > 1 and line.strip() == "---":
             in_front = False
-        if PROVENANCE.search(line):
-            continue
         if line.startswith("## "):
             section = line[3:].strip().lower()
+        if PROVENANCE.search(line):
+            continue
         for name in SKILL_REF.findall(line):
-            if name not in known and name not in EXTERNAL:
+            if name not in known and name not in EXTERNAL and name not in NOT_SKILLS:
                 out.append(f"{path}:{no} skill-ref: /{name} is not a known skill")
         trigger_item = in_front and line.lstrip().startswith("- ")
         if retired_re and not trigger_item and section not in HISTORY_SECTIONS:
@@ -99,8 +163,14 @@ def check_body(path, text, known, retired_re):
             if re.match(r"^(https?:|mailto:|#|~|/)", target):
                 continue
             file = target.split("#", 1)[0]
-            if file and not (path.parent / file).exists():
+            if file and not (ROOT / path.parent / file).exists():
                 out.append(f"{path}:{no} link: {target} does not resolve")
+            elif file and in_skill and not (ROOT / path.parent / file).resolve().is_relative_to(skill_dir):
+                out.append(f"{path}:{no} escape: {target} leaves the skill folder; write ${{CLAUDE_PLUGIN_ROOT}}/...")
+        for rel in PLUGIN_PATH.findall(line):
+            rel = rel.split("#", 1)[0].rstrip(".,;:")
+            if not (plugin_root / rel).exists():
+                out.append(f"{path}:{no} plugin-path: {rel} does not exist under {plugin_root.relative_to(ROOT) or '.'}/")
         for rel in REPO_PATH.findall(line):
             rel = rel.split("#", 1)[0].split(":", 1)[0].rstrip(".,)")
             if not (ROOT / rel).exists():
@@ -118,10 +188,28 @@ def main(argv):
     else:
         files = sorted(p for r in SKILL_ROOTS for p in (ROOT / r).glob("*/SKILL.md"))
     findings = []
+    if not argv:
+        seen = {}
+        for f in files:
+            name = f.parent.name
+            if name in seen:
+                findings.append(f"{f.relative_to(ROOT)}:1 duplicate: {name} is also in {seen[name]}/")
+            seen[name] = f.parent.parent.name
+        readme = ROOT / "README.md"
+        listed = set(README_ROW.findall(readme.read_text(encoding="utf-8"))) if readme.is_file() else set()
+        real = {f.parent.relative_to(ROOT).as_posix() for f in files}
+        findings += [f"README.md:1 readme: {r} is not listed" for r in sorted(real - listed)]
+        findings += [f"README.md:1 readme: {r} is listed but does not exist" for r in sorted(listed - real)]
     for f in files:
         text = f.read_text(encoding="utf-8")
         rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
         findings += check_frontmatter(rel, text) + check_body(rel, text, known, retired_re)
+        findings += check_import(rel, f.parent, text)
+        findings += check_spec(rel, f.parent, text)
+        for sib in sorted(f.parent.glob("*.md")):
+            if sib.name != "SKILL.md":
+                srel = sib.relative_to(ROOT) if sib.is_relative_to(ROOT) else sib
+                findings += check_body(srel, sib.read_text(encoding="utf-8"), known, retired_re)
     print("\n".join(findings))
     print(f"# skills: {len(files)}  findings: {len(findings)}")
     return 1 if findings else 0

@@ -18,17 +18,21 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.32"
-  spec_built_at: "2026-12-07"
-  spec_git_sha: "ab3cdb6"
+  spec_bundle_version: "1.0.50"
+  spec_built_at: "2026-12-16"
+  spec_git_sha: "b24a852"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
+> **SDD spec bundle** `1.0.50` · built 2026-12-16 · git `b24a852`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
 
-Writes and edits **committed** feature spec prose. Standards: `skills/spec-organize/SPEC-STANDARD.md`, `skills/spec-html-standard/SPEC-PRESENTATION.md`, and `skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` — if this body and the contract disagree, the contract wins.
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
+Writes and edits **committed** feature spec prose. Standards: `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`, `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`, and `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (DSGN-A) — if this body and the contract disagree, the contract wins. How the SDD skills divide the work: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
@@ -58,7 +62,7 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 3. Decide whether the topic is research (it delivers knowledge and judgment, not a built system; the human confirms this with the feature name). A research feature uses the research types in `SPEC-STANDARD.md` §Research topics; every other feature uses the software types. Then decide: create a new document from the path rules, or edit existing documents. A new feature directory is created only after the human confirms its name and split in Map; before that, keep the working name, rough PRD and progress in the wayfinder map issue, labelled with the working name (ARD-CH, ARD-CT). On resume, read the map issue the CLAUDE layer names and its latest `## Handoff` comment.
 4. If editing, list every document that states the same fact. Edit the authority document. Replace the other copies with links.
 5. Classify each edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.
-6. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD.
+6. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits; Mermaid flowchart code is outside them, one flowchart is one edit); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD; when the user does not authorize it, split.
 7. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**; in a research feature **RQ-A**, **SYN-A**, **KJ-A**, **MON-A**, **VER-A**, **EV-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no.
 8. After create/move: regenerate INDEX when the tree changes.
 9. Cross-check before finishing: every `PRD-*` id appears in the design; every `TST-*` case names the requirement it covers; an ID from another feature names that feature ("parent test-plan 的 TST-V").
@@ -66,9 +70,9 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 11. A pure standard or orchestration design may say the ownership table does not apply. If every tracker row has Owner and Evidence, link to the tracker instead of copying the table.
 12. A `file:line` citation names the commit. A renamed heading keeps the old anchor above the new title.
 13. **Readability pass.** Reread each changed section as an undergraduate programmer who has only this document and the glossary (parent design appendix). Rewrite any keyword list or arrow chain as sentences. Explain or link every term at first use; add missing terms to the glossary.
-14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. Add a `Tracker:` line too (step 1). In a repo with the SDD git hooks, a spec commit without either line is stopped (ARD-CQ, ARD-CT).
+14. Before creating a feature or file, check its name against existing ones (document-standard DSGN-K). Before commit, ask whether to run spec-review (PIPE-A-D) and put the answer in the commit message as a `Spec-Review:` line: the review report path, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. A commit that changes nothing but task status and test results needs neither the question nor the `Spec-Review:` line; it still needs the `Tracker:` line (ARD-DE). Every spec commit carries a `Tracker:` line (step 1). In a repo with the SDD git hooks, a spec commit that lacks a line it needs is stopped (ARD-CQ, ARD-CT): add the missing line and commit again; a missing `Spec-Review:` line means asking the user first.
 15. After a markdown edit, tell the user which HTML pages are now out of date and ask whether to rebuild now with `python3 tools/build_sdd_site.py` (it rebuilds the site and the reader). Before any commit, rebuild so the committed HTML matches the markdown (ARD-CF). Each page is one directory line. A feature page keeps that feature's directory on the left and the page on the right. A hand-maintained HTML file keeps `spec-source-sha256`.
-16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks.
+16. When the **diagram-design** skill is installed (it does not ship with SDD): if a section matches a shape in `SPEC-PRESENTATION.md` §Diagram and has no figure yet, add one and cite the SVG. Without it, keep existing figures and add none; do not redraw existing figures unless the user asks. A design's `## Flow` section is drawn as Mermaid flowcharts and needs no diagram-design (ARD-DI).
 
 ### By type (quick)
 
@@ -77,8 +81,8 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 | **prd** | Problem, goals, requirements with **PRD-*** IDs; deferrals → **ARD-** in decision-history; before Downstream, `## Resources Needed` states the five items — limits, preferences, time, resources, tools — and writes `not apply` for one that does not apply, never blank (PIPE-E-B) |
 | **design** | Behavior, contracts, boundaries, ownership table or a link to the question tracker, evidence or `UNKNOWN`. One Open Questions tracker per feature |
 | **decision-history** | New **ARD-*** row at **top** of Log, plus an Evidence Appendix entry with the reason and rejected options; supersede = ~~strike~~ the old row + link; a new ARD that changes only a sentence or two of an old one does not strike it — it names the sentence, and the old appendix entry gets a `**后来的修改。**` line (ARD-CR). The only place strikethrough is used, besides a research feature's judgment-log and evidence files |
-| **impl-plan** | Each **IMPL-*** has a `**依赖：**` and a `**挡住：**` line (无 when none) and a done line; if A blocks B, B depends on A. Read side before write side. Mock an interface owned by another team or service when it is not live yet |
-| **test-plan** | **TST-*** cases; execution order; pass threshold; a Traceability table listing every `PRD-*` |
+| **impl-plan** | Each **IMPL-*** has a `**依赖：**` and a `**挡住：**` line (无 when none) and a done line; if A blocks B, B depends on A. Read side before write side. Mock an interface owned by another team or service when it is not live yet. Each task starts with a line `**状态：** 未开始` (`Status: todo`); a task already built gets 已完成 with its date and commit or PR (ARD-CY) |
+| **test-plan** | **TST-*** cases, each naming the automated test that runs it (or "by hand" and the steps) and with a `结果` (`Result`) that starts as 未跑 (`not run`) (ARD-CY); part of the delivery: changes in the same PR as the code (ARD-CZ); execution order; pass threshold; a Traceability table listing every `PRD-*` |
 | **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM); a research feature's judgment-log and evidence files may use it (ARD-CO). A typo may be edited in place |
 
 ### Research features
@@ -96,9 +100,14 @@ Rules: `SPEC-STANDARD.md` §Research topics; authority is research-standard desi
 
 Before continuing a research feature, read the monitoring-plan Schedule and verify every item that is due.
 
-Review reports (devil's advocate, content review) stay in `raw/review/`. Write what the human accepted into the judgment's counter-evidence and limits without a date prefix; the Change Log carries the date. Proposals still waiting get one Open Questions row in the synthesis.
+Review reports (devil's advocate, content review) stay in `raw/review/`. Write what the human accepted into the judgment's counter-evidence and limits without a date prefix; the Change Log carries the date. Proposals still waiting get one Open Questions row in the synthesis. A rejected proposal is not written into the judgment; it stays in the report, and its Open Questions row, if it had one, is closed as rejected.
 
-Gathering sources and challenging conclusions is not this skill's job. When the `academic-research-skills` plugin is installed, use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions, then write the results into the documents above. Without it, do that work by other means and say in the synthesis Method what was used.
+Gathering sources and challenging conclusions is not this skill's job. Which tool does it depends on the topic (ARD-CV):
+
+- **Personal topic**, and the `academic-research-skills` plugin is installed: use its `deep-research` skill to collect and grade sources and its devil's advocate to challenge the conclusions. The plugin is not installed: do as for a work topic.
+- **Work topic**: never use that plugin. Collect sources with the `research` skill (official documents for stable facts, a public search for exploratory questions) and challenge the conclusions by other means.
+
+A topic is a work topic unless the user says it is personal, or the project's `CLAUDE.local.md` states in so many words that the project is a personal one (`${CLAUDE_PLUGIN_ROOT}/skills/research/SOURCES.md`). Do not ask which it is. In every case write the results into the documents above and say in the synthesis Method what was used.
 
 ### Section headings (MUST)
 

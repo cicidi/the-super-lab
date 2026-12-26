@@ -19,6 +19,9 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-W | 2026-12-25 | tracker 是 jira 时五个操作的写法补全，照官方接口定义写，不测；出问题再提 issue |
+| ARD-V | 2026-12-25 | SDD 仓库里 tracker 的结果是 local 时，不管是哪条路得到的，报告最上面都写警告 |
+| ARD-U | 2026-12-25 | 阻塞问题闸也读子 feature 的未决问题清单：在哪一级开工单，就读那一级和它下面每一级的；不读父 feature 和同级的 |
 | ARD-T | 2026-12-07 | 负责 tracker 上的认领和交接；`tracker:` 可写 `github:<owner>/<repo>`，先读项目再读全局 CLAUDE；每个 issue 带 `feature:<f>` 标签 |
 | ARD-S | 2026-11-24 | Jira 按标签 `spec-ticket-<f>` 查找；每次第一条 Blocks 链接读回核对方向，反了就对调；正文按段落写 ADF |
 | ARD-R | 2026-11-24 | 按本地和 GitHub 实跑补清 SKILL.md：已完成只认"这一项…完成"；正文不带 Blocked by；母工单只列已存在的文档；确认清单含补边 |
@@ -42,10 +45,34 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 ## Evidence Appendix
 
+### ARD-W
+
+理由：`ticket`、`claim`、`done`、`handoff`、`resume` 五个操作只有 GitHub 和本地的写法，tracker 是 jira 时没有写（原 QUES-G，tracker #94）。
+规则：在 Jira 上用标签 `claimed` 加评论认领，用状态转换关闭，交接是 Epic 上的评论。总 issue 就是那张 Epic；wayfinder 的地图不支持 Jira。
+代价：没有对着真的 Jira 或 mock 跑过，可能用不了。`SKILL.md` 和每次报告都要写明这一点；发现问题就提一个 issue。
+被否决：遇到 jira 就停下、说不支持（agent 的建议，用户没有选）。
+出处：用户 2026-12-25（会话 3614a260）：「Jira 的就是补全就好了，但是不测。然后呢，也不指望它能用，等到如果以后发现问题了，重新提issue 就好了」。接口照 Atlassian 的定义文件 https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json （2026-12-25 读取）；具体步骤是 agent 照 GitHub 的写法定的。状态类别的两个值 `indeterminate`、`done` 是 agent 凭记忆写的，定义文件里没有列出。
+
+### ARD-V
+
+理由：SDD 仓库（有 `docs/features/spec-driven-development/` 的仓库）的工单应该开到私有 tracker，别的机器和会话才看得到。开到本机 `~/.coworker/tracker` 是意外，用户要第一眼看到。改动前只有一种情况写了警告：`coworker` 用不了、两处配置都没有 `tracker:` 一行、退回 local。`coworker` 自己答 `local` 又没带 `message` 时，报告最上面什么都没有（原 QUES-H，tracker #94）。
+规则：SDD 仓库里第 3 步的结果是 local 时，报告最上面写一句警告：工单开在本机，不在私有 tracker。三种情况都写：`coworker` 答 `local`；配置里的 `tracker:` 一行写着 `local`；两处都没有这一行而退回 local。`coworker` 带了 `message` 时，`message` 在前，警告在后。
+代价：有意用 local 的运行（比如跑本地夹具）也会多这一行。
+被否决：只在退回时写（改动前的做法）；`coworker` 这条路只转述它的 `message`。出处：用户 2026-12-25（会话 3614a260）：「要写，最上面写警告」，回答的是「`ww` 回答开到本机、又没带说明时，报告最上面要不要也写那句警告」。「配置行写着 `local` 时也写」是 agent 为了三种情况一个规则补上的，用户没有逐字说。
+
+### ARD-U
+
+理由：一个 feature 下面可以有子 feature（`features/<sub>/`），各有自己的未决问题清单，整个是一棵树。父 feature 的任务常常实现子 feature 的设计（这一句是 agent 的推断，没有逐个任务核对），只读父 feature 自己的清单，会漏掉子 feature 里阻塞的问题。用户要这道闸挡住「问题没答就开工」。
+规则：在哪一级 feature 上开工单，就读这一级的入口 design 和它下面每一级子 feature 的入口 design 里的 Open Questions 表；父 feature 和同级 feature 的表不读。
+代价：任何一个子 feature 有阻塞的问题，父 feature 就开不了工单。wayfinder 自己的同一道检查（PIPE-E-A）没有跟着改。
+被否决：只读本 feature 的清单（改动前的做法）；子 feature 也读父 feature 的清单。出处：用户 2026-12-25（会话 3614a260）：「要看，子 feature 的表也看一遍」；「父类的肯定要看子类的，子类的只看自己的」。
+
 ### ARD-T
 
 理由：一个 feature 跨好几个分支和会话，交接要放在各工作目录都看得到的地方；用户指定 spec-ticket 做交接，tracker 用私有仓库 `cicidi/agent-job-tracker`（spec-driven-development 的 ARD-CT）。
 被否决：交接交给 wayfinder（它只在有要定的事时才用）；另做一个 handoff skill（tracker 读写会分在两处）。出处：用户 2026-12-07。
+
+**后来的修改。** 「先读项目再读全局 CLAUDE」一句已由 walter-worker install-and-uninstall 的 ARD-G（DSGN-E）改为：先问 `coworker tracker resolve`，它不可用时才按这个顺序找 `tracker:` 一行；GitHub 上每个 issue 另带 `host:<机器名>` 标签，查询按它过滤（2026-12-16）。
 
 ### ARD-S
 
@@ -133,6 +160,8 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 被否决的方案：`.scratch/<feature>/issues/`；本地也另存对应表。出处：用户 2026-11-24 审阅同意；审查报告第 6 条。
 `tracker:` 行与 wayfinder 共用，免得改指向后两个 skill 读不同的配置。
 
+**后来的修改。** 「本地工单放 `docs/features/<f>/raw/state/spec-ticket/issues/`」一句已由 walter-worker install-and-uninstall 的 ARD-G（DSGN-E）改为：放在仓库外的 `~/.coworker/tracker/<f>/issues/`，和 wayfinder 的本地地图同一个目录；文件名规则不变（2026-12-16）。
+
 ### ARD-K
 
 理由：gh 2.94 起 `gh issue create` 支持 `--blocked-by`（本机 2.101），被依赖的先建就不用第二遍连边（R3）。
@@ -164,6 +193,8 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 被否决的方案：A，不建母工单，只给每张工单打 `feature:<f>` 标签。
 出处：用户 2026-11-24 审阅回复"B"；`skills/wayfinder/SKILL.md` 第 282 行。
 
+**后来的修改。** 有地图的 feature 不再开母工单，工单挂在地图下（spec-driven-development 的 ARD-DC，2026-12-14）。
+
 ## Change Log
 
 | Date | Change |
@@ -175,3 +206,8 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-11-24 | 加 ARD-Q：链接、锚点和 Parent 退路 |
 | 2026-11-24 | 加 ARD-R：实跑后补清 |
 | 2026-11-24 | 加 ARD-S：Jira 查找、方向核对、ADF 段落 |
+| 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
+| 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |
+| 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |
+| 2026-12-25 | 新增 ARD-V：SDD 仓库里结果是 local 时报告最上面都写警告 |
+| 2026-12-25 | 新增 ARD-W：jira 上的五个操作补全，不测 |

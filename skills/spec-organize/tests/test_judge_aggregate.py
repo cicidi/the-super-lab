@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-import judge_deepseek as j  # noqa: E402
+import judge_claude as j  # noqa: E402
 
 
 def _runs(*verdicts):
@@ -62,3 +62,33 @@ def test_keep_audits_drops_all_when_corpus_changed():
     new = [{"id": "MUST-A", "verdict": "disputed", "votes": list(votes), "claude_audit": None}]
     (a,) = j.keep_audits(old, new, "sha1", "sha2")
     assert a["claude_audit"] is None
+
+
+def test_only_asked_ids_are_kept():
+    runs = [{"items": [{"id": "MUST-A", "verdict": "pass"}, {"id": "MUST-Z", "verdict": "fail"}]}] * 5
+    rows = j.aggregate(runs, ["MUST-A", "MUST-B"])
+    assert [r["id"] for r in rows] == ["MUST-A", "MUST-B"]
+    assert rows[0]["verdict"] == "pass"
+    assert rows[1]["verdict"] == "fail" and rows[1]["votes"] == ["fail"] * 5 and rows[1]["claude_audit"] is None
+
+
+def test_file_headers_carry_line_counts():
+    assert " lines) =====" in j.corpus()
+
+
+def test_another_features_index_row_does_not_change_the_corpus(tmp_path, monkeypatch):
+    index = tmp_path / "INDEX.md"
+    monkeypatch.setattr(j, "INDEX", index)
+    monkeypatch.setattr(j, "ROOT", tmp_path)
+    monkeypatch.setattr(j, "corpus_files", lambda: [index])
+    sdd = "# Index\n- [PRD](features/spec-driven-development/prd/x.md)\n"
+    index.write_text(sdd, encoding="utf-8")
+    before = j.corpus()
+    index.write_text(sdd + "- [Other](features/quality-automation/prd/y.md)\n", encoding="utf-8")
+    assert j.corpus() == before
+    index.write_text(sdd + "- [Checks](features/spec-driven-development/features/spec-checks/prd/y.md)\n", encoding="utf-8")
+    assert j.corpus() == before
+    index.write_text(sdd + "- [W](features/skill-factory/features/spec-write/design/spec-write-design.md)\n", encoding="utf-8")
+    assert j.corpus() != before
+    index.write_text(sdd + "- [More](features/spec-driven-development/design/z.md)\n", encoding="utf-8")
+    assert j.corpus() != before

@@ -116,17 +116,17 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | spec 的 ticket 该由 to-tickets 还是 to-spec 建（PRD-E）？ | wayfinder 写的是 to-spec（7c11a7b），与用户 17:55 原话不同 | cicidi | no |
-| QUES-B | tracker 配置放在哪（PRD-C）？ | SKILL.md 说来自 init 流程；本仓库没找到配置文件 | cicidi | no |
-| QUES-C | implement 要不要移除（PRD-G）？ | 用户说用 auto-tdd 替代，implement 仍在 `skills/` 里 | cicidi | no |
-| QUES-D | `.scratch/` 要不要加进 `.gitignore`（ARD-A）？ | 要。2026-11-24 已加入 .gitignore | cicidi | no |
-| QUES-E | downstream-delivery 的 TST-C 跑过吗？ | 没找到运行记录 | cicidi | no |
-| QUES-F | 关口用 doc-review 还是 spec-review（PRD-F）？ | spec-review。688cace（2026-11-24）已把 wayfinder 里的 doc-review 改成 spec-review | cicidi | no |
+| QUES-A | spec 的 ticket 该由 to-tickets 还是 to-spec 建（PRD-E）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-H）。原来的记录：wayfinder 写的是 to-spec（7c11a7b），与用户 17:55 原话不同 | cicidi | no |
+| QUES-B | tracker 配置放在哪（PRD-C）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-H）。原来的记录：SKILL.md 说来自 init 流程；本仓库没找到配置文件 | cicidi | no |
+| QUES-C | implement 要不要移除（PRD-G）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-H）。原来的记录：用户说用 auto-tdd 替代，implement 仍在 `skills/` 里 | cicidi | no |
+| QUES-D | `.scratch/` 要不要加进 `.gitignore`（ARD-A）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-H）。原来的记录：要。2026-11-24 已加入 .gitignore | cicidi | no |
+| QUES-E | downstream-delivery 的 TST-C 跑过吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-H）。原来的记录：没找到运行记录 | cicidi | no |
+| QUES-F | 关口用 doc-review 还是 spec-review（PRD-F）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-H）。原来的记录：spec-review。688cace（2026-11-24）已把 wayfinder 里的 doc-review 改成 spec-review | cicidi | no |
 
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/to-tickets/SKILL.md`，用 `git revert` 即可撤回；导入时的原样可从 commit 8730941 取回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -136,3 +136,5 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 | 2026-11-24 | QUES-D、QUES-F 有答案：`.scratch/` 已加入 .gitignore；wayfinder 已在 688cace 改用 spec-review |
 | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
 | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-H）。这是 agent 的选择，不是用户逐条定的 |

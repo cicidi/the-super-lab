@@ -2,14 +2,15 @@
 feature: grill-with-docs
 type: design
 state: draft
-health: active
+health: deprecated
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # grill-with-docs — 带文档的拷问式访谈
 
 本篇说明 `grill-with-docs` 这个 skill 现在怎么工作。
+2026-12-12 起本 skill 并入 research 的访谈方法（ARD-I）。合并实现之后 skill 目录会删除，本篇只作历史。
 源文件：`skills/grill-with-docs/SKILL.md`（commit 6835420 导入，93d4a4a 移到现在的位置）。
 
 ## Problem Statement
@@ -31,7 +32,7 @@ wayfinder 的 interview（访谈）接口需要一个默认实现来做这件事
 
 正文按上游原样保留，只改 frontmatter（decision-history 的 ARD-D）。
 `skills/grill-with-docs/` 下只有 SKILL.md 一个文件，没有模板或脚本。
-模板（`CONTEXT-FORMAT.md`、`ADR-FORMAT.md`）放在被调用的 `skills/domain-modeling/` 里。
+模板（`CONTEXT-FORMAT.md`、`ADR-FORMAT.md`）放在被调用的 `import-skills/domain-modeling/` 里。
 
 ## Design
 
@@ -44,10 +45,10 @@ agent 读到后，应当用 `/grilling` 的方式追问，再按 `/domain-modeli
 
 **DSGN-C `/grilling` 的来源。** `skills/grilling/` 是 2026-11-24 补导的上游 fa460cb 版（ARD-G）。
 它要求一次问一个问题，每题附推荐答案，事实自己查，决定交给用户（PRD-A）。
-wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回答（skills/wayfinder/SKILL.md 的 Brief Types）。
+wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回答（import-skills/wayfinder/SKILL.md 的 Brief Types）。
 上游 a4b2009（2026-07-16）起改为一轮问多个问题，与 wayfinder 不符，所以没取 HEAD（ARD-G）。
 
-**DSGN-D 由 domain-modeling 负责记录。** `skills/domain-modeling/` 存在，负责收紧术语、写 `CONTEXT.md` 和 `docs/adr/`（PRD-A）。
+**DSGN-D 由 domain-modeling 负责记录。** `import-skills/domain-modeling/` 存在，负责收紧术语、写 `CONTEXT.md` 和 `docs/adr/`（PRD-A）。
 它的行为见 [domain-modeling design](../../domain-modeling/design/domain-modeling-design.md)。
 
 **DSGN-E 注明出处。** frontmatter 写了 `source_author: mattpocock`、`source_url`（上游原文链接）和 `license: MIT`（PRD-B）。
@@ -59,8 +60,8 @@ wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回
 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 ARD-A）。
 
 **DSGN-H 安装目标。** `compatibility` 写的是 `claude-code,opencode`（PRD-E）。
-`~/.coworker/install-manifest.json` 记录它装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
-`~/.claude/skills/grill-with-docs/SKILL.md` 与仓库版本逐字相同（2026-11-24 比对）。
+2026-11-24 那时旧安装脚本的清单记着它装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
+那时装好的 `SKILL.md` 与仓库版本逐字相同（2026-11-24 比对）。
 
 **DSGN-I 与上游的差异。** 上游现在的正文是"Call the Skill tool twice, for "grilling" and "domain-modeling"."（2026-11-24 查看）。
 上游 frontmatter 还有 `disable-model-invocation: true`，即只能由用户手动调用；本仓库 2026-11-24 起也加上了（ARD-H）。正文仍未同步。
@@ -105,15 +106,16 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | `/grilling` 指哪个 skill？要导入上游的 grilling 吗？ | 已导入：`skills/grilling/` 取自上游 fa460cb（ARD-G） | cicidi | no |
-| QUES-B | 要不要按上游更新正文，并加 `disable-model-invocation: true`？ | 已加 disable-model-invocation（ARD-H）；正文未同步 | cicidi | no |
-| QUES-C | 要不要把 docs/book/imported-skills.md 的导入日期改成 2026-08-02？ | 该文写 2026-07-25，git 是 2026-08-02 | cicidi | no |
-| QUES-D | 安装时真的会问用户替换 interview 接口吗？ | wayfinder 接口表写"(ask on install)"，实现未核实 | cicidi | no |
+| QUES-A | `/grilling` 指哪个 skill？要导入上游的 grilling 吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：导入过上游 fa460cb 版（ARD-G），后来并入 research 的 `INTERVIEW.md`（ARD-I）；`skills/grilling/` 已不存在 | cicidi | no |
+| QUES-B | 要不要按上游更新正文，并加 `disable-model-invocation: true`？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不同步正文。本 skill 的目录已删，`disable-model-invocation` 不再有对象；访谈的内容在 research 的 `INTERVIEW.md`，那里保持一次一问，不跟上游的一轮多问（ARD-G） | cicidi | no |
+| QUES-C | 要不要把 docs/book/imported-skills.md 的导入日期改成 2026-08-02？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：已照 git 改成 2026-08-02 | cicidi | no |
+| QUES-D | 安装时真的会问用户替换 interview 接口吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：没有程序会问。wayfinder 的 `SKILL.md` 有 Configuration 一节，写明第一次安装时每个接口问一句，要靠 agent 读到后照做；`tools/` 里没有实现它的脚本 | cicidi | no |
+| QUES-E | skill 并入 research 以后，本子 feature 的三份文档是留作历史，还是连目录一起删掉（ARD-I）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：留作历史，不删目录 | cicidi | no |
 
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/grill-with-docs/SKILL.md`，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 等处的副本，须重跑安装脚本才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -123,3 +125,6 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 | 2026-11-24 | `/grilling` 已补导（ARD-G）：改写 DSGN-C，QUES-A 有答案 |
 | 2026-11-24 | DSGN-G：to-spec 已移除，调用方改为 spec-ingest |
 | 2026-11-24 | DSGN-I、QUES-B：已加 disable-model-invocation（ARD-H） |
+| 2026-12-12 | 开头注明并入 research（ARD-I）；加 QUES-E |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | QUES-A、QUES-B、QUES-D、QUES-E 已定，QUES-C 留着。都是 agent 的选择，不是用户定的 |

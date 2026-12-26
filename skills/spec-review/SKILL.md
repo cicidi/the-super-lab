@@ -22,21 +22,25 @@ metadata:
     - check work
     - accept work
     - challenge this
-  spec_bundle_version: "1.0.32"
-  spec_built_at: "2026-12-07"
-  spec_git_sha: "ab3cdb6"
+  spec_bundle_version: "1.0.50"
+  spec_built_at: "2026-12-16"
+  spec_git_sha: "b24a852"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
+> **SDD spec bundle** `1.0.50` · built 2026-12-16 · git `b24a852`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
+
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
 
 Two-branch review skill. Design review stress-tests a spec/design/proposal
 before implementation. Work completion review verifies finished work against
 acceptance criteria. Every finding in design review gets a severity rating;
 only level 3+ issues are discussed — nitpicks and minor preferences are skipped
 to avoid over-engineering.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-review/design/spec-review-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
@@ -53,21 +57,21 @@ to avoid over-engineering.
 
 ## Skill Dependencies
 
-Judge a spec under review against `SPEC-STANDARD.md` chapters 1–3 and
-`SPEC-PRESENTATION.md`; when HTML pages are in scope, also
-`skills/spec-html-standard/SPEC-HTML-STANDARD.md` (three standard files, ARD-CH restating ARD-BX). Also load content levels
-(`spec-organize/CONTENT-PRIORITY.md`), the authority model
-(`spec-organize/AUTHORITY-BY-CONCERN.md`), and `spec-organize/SPEC-SCOPE.md` — three review references beyond the three standard files (ARD-CI).
+Judge a spec under review against `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md` chapters 1–3 and
+`${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`; when HTML pages are in scope, also
+`${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-HTML-STANDARD.md` (three standard files, ARD-CH restating ARD-BX). Also load content levels
+(`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/CONTENT-PRIORITY.md`), the authority model
+(`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/AUTHORITY-BY-CONCERN.md`), and `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-SCOPE.md` — three review references beyond the three standard files (ARD-CI).
 
 Report as findings: L1 content that is missing, implementation detail that should
 not be there, and any claim about current implementation that the code does not
 support. Report them — never rewrite the spec or the code silently.
 
-Also load `skills/spec-organize/SPEC-STANDARD.md` for **mechanical MUST** checks
+Also load `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md` for **mechanical MUST** checks
 (**ARD-P**: format rules are checked by script, not by judgment): path/filename, frontmatter, letter IDs, decision-log shape, size caps,
 INDEX/dead links, and name collisions (two features, files, or IDs with the same name). `reference/` is not a committed type; `raw/` may exist locally and must not be committed — **suggest fixes only**, never apply edits.
 
-Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
+Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file; a Mermaid flowchart in a design's `## Flow` section is the text and may state what prose does not (ARD-DI), so report it only when it contradicts prose. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
 
 **Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix. A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 
@@ -79,10 +83,11 @@ missing any of prd, design, decision-history, impl-plan, test-plan → severity 
 
 **Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `EV-*` summary that states a judgment instead of a fact; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names; a `KJ-*` with no `- 确认：` line, or a judgment-log or synthesis marked `state: final` while one is `待确认`; a prediction without `- 到期日：` as a full date, without `- 什么结果算错：`, with a failure condition nobody could check objectively on the due date (「偏软」, 「明显加大」) or one dated after the due date, or with no `MON-*` naming it; an evidence table without `来源级别` (`原文`/`转述`/`百科`); a struck `EV-*` that names no replacement or is still cited as basis; body text carrying dated review notes (「2026-11-26 核对：」) instead of the current position; a committed review report (it belongs in `raw/review/`). A research feature root needs proposal, synthesis and judgment-log only.
 
-**Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `skills/SDD-DELIVERABLES.md`.
+**Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`.
 
-**Contract authority:** `docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
-defines this skill's inputs, outputs, and boundary. If this body and the contract
+**Contract authority:** `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-review/design/spec-review-design.md`
+(DSGN-A) defines this skill's inputs, outputs, and boundary; `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
+says how the SDD skills divide the work. If this body and the contract
 disagree, the contract wins; change the contract first. This applies document-standard
 `DSGN-G` (authority by concern: the design owns intended behavior); a conflict between
 spec and code is reported, not silently picked.
@@ -102,13 +107,12 @@ Illustrations, not gold. Report only. Do not edit the spec.
 
 1. Read `SPEC-STANDARD.md` chapters 1–3 and `SPEC-PRESENTATION.md`; add `SPEC-HTML-STANDARD.md` when reviewing HTML.
 2. Decide whether the work is a new document or an edit. If an edit, name every document that states the same fact.
-3. Write findings at severity 3+ in this table. Do not edit the spec.
+3. If the user did not name the documents, the first choice is which tree to review: ask it before writing the table. Then write findings at severity 3+ in this table. Do not edit the spec.
 
 | # | 问题 | 严重度 | 选项 A | 选项 B | 建议 | 附加题 |
 |---|---|---|---|---|---|---|
 
 4. Ask row 1 only. After the answer, ask the 附加题 (an optional follow-up question for that row) when that cell is non-empty, then the next row.
-5. If the user did not name the documents, the first choice is which tree to review. Then fill the table.
 
 ---
 
@@ -279,13 +283,14 @@ Execute the test plan:
 
 Produce `docs/features/<f>/raw/review/YYYY-MM-DD-spec-review-<topic>-report.md` (do not commit `raw/`):
 
-**REJECTED** (any FAIL or MISSING criterion):
+**REJECTED** (any MUST criterion is FAIL or MISSING):
 - Failed criteria table: #, criterion, status (FAIL/MISSING), reason, fix target
 - Action items for the implementer
 
-**ACCEPTED** (all MUST criteria pass):
+**ACCEPTED** (all MUST criteria pass; a SHOULD or NICE criterion that fails does not reject the work, ARD-DK):
 - Signed criteria table: #, criterion, status (PASS), evidence (file:line + test result)
-- Append `[SIGNED]` to each criterion in acceptance.md
+- Not-passed table: every SHOULD or NICE criterion that is FAIL or MISSING, with status and reason
+- Append `[SIGNED]` to each passed criterion in acceptance.md
 
 ## Quality Gates
 
@@ -310,4 +315,4 @@ Produce `docs/features/<f>/raw/review/YYYY-MM-DD-spec-review-<topic>-report.md` 
 - contrarian-review (skill-factory): 2-mode structure, web search mandate, cross-model review
 - work-review (skill-factory): collector/reviewer gatekeeper pattern for work acceptance
 - User requirement: severity gate (5-point scale, 1-2 skipped), "不要钻牛角尖"
-- `skills/spec-organize/SPEC-STANDARD.md`: section headings, IDs, and paths
+- `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`: section headings, IDs, and paths

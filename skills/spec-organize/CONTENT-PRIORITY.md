@@ -75,16 +75,18 @@ if the implementation can change while externally observable behavior does not, 
 
 ## Trimming procedure
 
-1. Replace every restated fact with a link to the document that owns it. This
-   comes first: a duplicate is a defect, and it is not worth trimming around.
-2. Delete the remaining L4 content. Move research and long logs to the feature's
+1. Clean up what is more than 90 days old and cited nowhere under the feature's
+   `raw/` and `research/`: `CLEANUP.md` (rules: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/spec-cleanup/`).
+2. Replace every restated fact with a link to the document that owns it: a
+   duplicate is a defect, and it is not worth trimming around.
+3. Delete the remaining L4 content. Move research and long logs to the feature's
    gitignored scratch rather than deleting them outright, and keep a link if the
-   spec cites them.
-3. Delete L3 content, unless a rejected alternative is the only thing preventing
+   spec cites them. What you move there falls under the 90 days of step 1.
+4. Delete L3 content, unless a rejected alternative is the only thing preventing
    the decision from being relitigated.
-4. Compress L2 — keep the reason, drop the narration.
-5. Never delete L1.
-6. If the document is still over its type's DSGN-B hard cap (SPEC-STANDARD Size), the boundary is wrong. Split it on
+5. Compress L2 — keep the reason, drop the narration.
+6. Never delete L1.
+7. If the document is still over its type's DSGN-B hard cap (SPEC-STANDARD Size), the boundary is wrong. Split it on
    a bounded context, domain, ownership, or lifecycle edge and name the parts by
    the rules in `SKILL.md`.
 

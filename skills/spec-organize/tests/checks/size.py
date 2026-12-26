@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from checks.frontmatter import _parse_frontmatter
+from checks.frontmatter import _parse_frontmatter, fence_end
 from checks.paths import supporting_type
 
 CAPS: dict[str, int] = {
@@ -14,12 +14,48 @@ CAPS: dict[str, int] = {
     "impl-plan": 1000,
     "test-plan": 800,
     "how-to": 600,
+    "report": 800,
     # Research types (research-standard DSGN-B); judgment-log has no cap.
     "proposal": 800,
     "synthesis": 1000,
     "monitoring-plan": 1000,
     "verification": 800,
 }
+
+
+def counted_lines(text: str) -> int:
+    """Lines that count towards the cap: all but Mermaid flowchart blocks (ARD-DH)
+    and the table lines under `## Open Questions` (ARD-DJ).
+
+    A flowchart block opens with a line that is exactly three backticks and
+    `mermaid`, closes with a line of three backticks, and its first line that is
+    neither blank nor starts with `%%` (a comment or an init line) begins with
+    `flowchart` or `graph`. Such a block is not counted, fences included.
+    Everything else counts: other Mermaid diagrams, other code blocks (a
+    flowchart quoted inside one too), and a flowchart block that never closes.
+    """
+    lines = text.splitlines()
+    count, i = 0, 0
+    tracker = seen = False  # inside the first `## Open Questions` section; one was seen
+    while i < len(lines):
+        end = fence_end(lines, i)
+        if end is None:
+            if lines[i].startswith("## "):
+                tracker = lines[i].strip() == "## Open Questions" and not seen
+                seen = seen or tracker
+            if not (tracker and lines[i].startswith("|")):
+                count += 1
+            i += 1
+            continue
+        closed = end < len(lines)
+        body = [s.strip() for s in lines[i + 1:end]]
+        first = next((s for s in body if s and not s.startswith("%%")), "")
+        if closed and lines[i].rstrip() == "```mermaid" and first.split(" ")[0] in ("flowchart", "graph"):
+            i = end + 1
+            continue
+        count += min(end, len(lines) - 1) - i + 1
+        i = end + 1
+    return count
 
 
 @dataclass(frozen=True)
@@ -41,13 +77,13 @@ def check_size(path: Path, text: str | None = None) -> list[Finding]:
     cap = CAPS.get(t)
     if cap is None:
         return []
-    lines = len(raw.splitlines())
+    lines = counted_lines(raw)
     if lines > cap:
         return [
             Finding(
                 "size",
                 str(path),
-                f"{lines} lines exceeds hard cap {cap} for type `{t}`",
+                f"{lines} lines (Mermaid flowcharts not counted) exceeds hard cap {cap} for type `{t}`",
             )
         ]
     return []

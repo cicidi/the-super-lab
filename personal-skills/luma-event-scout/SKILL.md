@@ -20,23 +20,27 @@ metadata:
 
 # Luma Event Scout
 
-Scout Lu.ma for Bay Area events matching Cicidi's criteria. Output a dual-list (recommended + strongly not recommended) to `~/project/luma/events-{YYYY}-{MM}.md`. Every speaker is background-checked via maigret.
+Scout Lu.ma for Bay Area events matching the user's criteria. Output a dual-list (recommended + strongly not recommended) to `~/project/luma/events-{YYYY}-{MM}.md`. Every speaker is background-checked via maigret.
+
+Spec: `docs/features/skill-factory/features/luma-event-scout/design/luma-event-scout-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
 ## Skill Dependencies
 
 - `maigret`: used for speaker background checks — searches across social media, GitHub, and forums for username presence. Install: `pip install maigret`. Reference: https://github.com/soxoj/maigret
 
-## Cicidi's Preferences (Persistent)
+## The User's Preferences (Persistent)
 
 These are the default filters. Do not ask to reconfirm each time.
 
 ### Location
 - **San Francisco** — primary
 - **Peninsula + South Bay** — Palo Alto, Mountain View, Stanford, Menlo Park, Sunnyvale, Cupertino, San Jose, Santa Clara. Equal priority to SF. Many AI companies are HQ'd here.
-- **East Bay** — Berkeley, Oakland — secondary, only if exceptional speaker
+- **East Bay** — Berkeley, Oakland — secondary, only if exceptional speaker. The same goes for any other Bay Area city.
+- Outside the Bay Area, or online only — skip
+- City still unknown after reading the detail page — keep the event and write on the card that the location is not published
 
 ### Time Range
-- Only search events within **1 month** from the current date. Ignore events beyond this window.
+- Only search events within **1 month** from the current date. Ignore events beyond this window. If the user asks for a shorter window (e.g. "next 10 days"), use that one for this run.
 
 ### Timing
 - Weekends (Sat/Sun) — highest priority
@@ -47,6 +51,7 @@ These are the default filters. Do not ask to reconfirm each time.
 - Lectures, talks, fireside chats, demos, paper discussions
 - NOT: pure networking mixers, parties, happy hours (unless there's a substantive talk)
 - NOT: beginner workshops ("Intro to...", "Learn Python/AI from scratch")
+- Any other type (e.g. a meetup) — keep it only if there is a substantive talk; otherwise reject
 - Hackathons — acceptable, same bar as talks. Topic must be advanced and relevant. Speaker/judge gate still applies. Additional hackathon-specific gates:
   - **Prize pool**: must include cash or gift cards (Amazon, Visa, etc.). Reject events that only offer "platform credits" or "API credits" as prizes — these are product-testing exercises, not real hackathons.
   - **Host quality**: must be hosted by a 大厂 (FAANG, OpenAI, Nvidia, etc.) or a 知名 startup (Series B+, known product). Reject hackathons from tiny companies using participants as free product testers. Check: would this company exist in 2 years? If not, skip.
@@ -56,12 +61,12 @@ These are the default filters. Do not ask to reconfirm each time.
 
 For each speaker and host, run this checklist. Events that fail the hard gate are REJECTED.
 
-**Hard gate (one must pass):**
+**Hard gate (every speaker and host must meet at least one; if one person meets none, reject the event):**
 - **牛校**: Stanford, Berkeley, MIT, CMU, Caltech, Harvard, 清华, 北大, Oxford, Cambridge, ETH Zurich, or equivalent top-tier CS/AI program
 - **大厂**: FAANG (Meta/Google/Apple/Amazon/Netflix), Microsoft, OpenAI, Anthropic, DeepMind, Nvidia, top AI labs
 - **知名独角兽/大公司**: senior role (VP+) at a company with real traction (Series B+, known product)
 
-If the speaker has a 牛校 or 大厂 background, a niche/small product is fine — the speaker carries the event.
+If the speaker has a 牛校 or 大厂 background, a niche/small product is fine — the speaker carries the event. This is about the product only; the other speakers and hosts still have to pass the gate.
 
 **Background check (MUST for every speaker/host):**
 1. **maigret username search**: use maigret to search for the speaker's online presence
@@ -86,7 +91,7 @@ If the speaker has a 牛校 or 大厂 background, a niche/small product is fine 
 
 ### Product/Company Analysis (the "AI wrapper filter")
 
-For events where a company/product is being presented or demoed, evaluate:
+For events where a company/product is being presented or demoed, evaluate the signals below. If no company or product is presented, skip this analysis.
 
 **Automatic downgrade signals:**
 - Product is a thin wrapper around ChatGPT/Claude/Gemini API with no proprietary tech
@@ -111,6 +116,9 @@ For events where a company/product is being presented or demoed, evaluate:
 - eBPF-based observability agents — kernel-level, not API-wrapper
 - Custom speech/vision models trained on proprietary data
 - MCP infrastructure with real security/auth layers
+
+### Topic Requirements
+
 Must be advanced or intermediate-advanced. Reject these signals of beginner content:
 - Phrase "no experience required" or "beginners welcome"
 - Title starts with "Introduction to..." or "Learn the basics of..."
@@ -163,17 +171,18 @@ def register():
 
 ### Registration Form Filling Rules
 
-1. **Personal info**: read from `~/.person_info.md`. Resume link = LinkedIn URL. Twitter/X = N/A unless user has one.
+1. **Personal info**: read from `~/.person_info.md`. Resume link = LinkedIn URL. Twitter/X = the account in that file, or N/A if it has none.
 2. **Unknown fields**: guess reasonably based on context. If unsure, fill `N/A`. Never leave a field blank — blank fields block submission.
 3. **Select dropdowns**: try keyword match first, then pick first non-placeholder option, then N/A.
 4. **Checkboxes**: always check terms/consent boxes.
-5. **Verification (MUST)**: after submitting, verify the page shows "You're going", "Pending approval", or "Request submitted". Then go to `https://luma.com/events` (user's my-events page) and confirm the event appears with Approved or Pending status. If not visible, redo the registration.
+5. **Verification (MUST)**: after submitting, verify the page shows "You're going", "Pending approval", or "Request submitted". Then go to `https://luma.com/events` (user's my-events page) and confirm the event appears with Approved or Pending status. If the page showed none of these, check my-events first, so that you do not register twice. If the event is not visible there, redo the registration once. If it is still not visible, stop and tell the user that it did not go through and what the page showed.
 
 ### Pre-check before registering
 - Verify event is still within 1 month
 - Verify event is free
 - Confirm user approval was given for this specific event
 - Do NOT register without explicit user approval (NEVER auto-register autonomously)
+- If any check fails, do not register; tell the user which one failed
 
 ## Output Format
 
@@ -355,10 +364,12 @@ for cid in new_calendars:
 
 Events with strong keyword matches (agent, MCP, loop, memory, self-improv, multi-agent, Claude Code, Codex, tool-use) **MUST be detail-fetched regardless of guest_count**. The API's `guest_count` is 0 for approval-based events — 0 going does NOT mean the event is bad. Never skip a detail fetch just because going=0.
 
+Events without a strong match are detail-fetched too (Strategy 1), after the strong matches.
+
 ### Strategy 0b: Bay Area + date filtering
 
 ```python
-WINDOW_DAYS = 10  # from current date
+WINDOW_DAYS = 30  # from current date; use the user's shorter window if they gave one
 BAY_AREA_CITIES = ['san francisco','palo alto','mountain view','menlo park',
     'sunnyvale','santa clara','san jose','cupertino','berkeley','oakland',
     'redwood city','south san francisco','foster city','los altos','campbell',
@@ -379,46 +390,6 @@ for e in all_events.values():
 ### Strategy 1: Individual event pages (for speaker detail)
 
 The API gives event metadata but NOT speaker/host names. For each event that passes the date + Bay Area filter, use WebFetch on the event URL to get full description, speaker names, bios, and venue.
-
-For full coverage beyond the ~20-event `__NEXT_DATA__` limit. Navigate to a calendar page, scroll until no new events load, then extract.
-
-```python
-# playwright_scroll.py — save to ~/project/luma/
-import asyncio
-from playwright.async_api import async_playwright
-
-async def scroll_and_extract(calendar_url, output_file):
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page()
-        await page.goto(calendar_url, wait_until="networkidle", timeout=30000)
-        await page.wait_for_timeout(3000)
-        
-        prev = 0
-        for i in range(40):
-            await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            await page.wait_for_timeout(1500)
-            links = await page.evaluate(
-                "document.querySelectorAll('a[href^=\"/\"]').length")
-            if links == prev and i > 5: break
-            prev = links
-        
-        # Extract all unique event URLs with visible text
-        data = await page.evaluate('''() => {
-            const seen = new Set();
-            return Array.from(document.querySelectorAll('a[href^="/"]'))
-                .map(a => ({url: a.href, text: a.closest("div")?.innerText?.slice(0,200)||""}))
-                .filter(x => x.url.includes("lu.ma/") && !seen.has(x.url) && seen.add(x.url));
-        }''')
-        
-        import json
-        with open(output_file, 'w') as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-        print(f"Saved {len(data)} events to {output_file}")
-        await browser.close()
-
-asyncio.run(scroll_and_extract("https://luma.com/genai-sf", "events.json"))
-```
 
 ## Preference Learning
 
@@ -445,12 +416,12 @@ After each list is generated:
 
 ## Process
 
-1. Fetch broad AI category pages first (`luma.com/sf/ai`, `luma.com/sf`) — do NOT limit to specific calendars
-2. For each candidate event matching topic keywords, fetch the event detail page to confirm the date
+1. Fetch events with the calendar API first (Strategy 0, 0a, 0c), then filter by Bay Area and date (Strategy 0b) — do NOT limit to the calendars already known
+2. Fetch the event detail page of each candidate to confirm the date, starting with the names that match topic keywords. If the name does not match, check the description against the preferred topics; if none fits, drop the event and only count it in the summary
 3. Extract date, time, location, description, speakers from the detail page
 4. **For every speaker and host**: run maigret username search, then check LinkedIn/GitHub/Google Scholar
-5. **Apply hard speaker gate**: 牛校 or 大厂 or 知名独角兽VP+ → PASS. Neither → REJECT immediately
-6. **Product analysis**: is this company real tech or an AI wrapper? Check for moat
+5. **Apply hard speaker gate**: 牛校 or 大厂 or 知名独角兽VP+ → PASS. Every speaker and host must pass; if one does not → REJECT the event immediately
+6. **Product analysis** (only when a company or product is presented): is this company real tech or an AI wrapper? Check for moat
 7. Apply all remaining filters (timing, cost, topic, culture)
 8. **Classify every event**: Recommended (with speaker credential tag) or Strongly NOT Recommended (with specific rejection reason)
 9. Write dual-list output to `~/project/luma/events-{YYYY}-{MM}.md`
@@ -460,7 +431,7 @@ After each list is generated:
 
 ## Anti-Patterns
 
-- Do not include paid events without clearly calling them out
+- Do not recommend paid events — free only
 - Do not recommend events where speakers have no verifiable background
 - Do not skip speaker background checks — this is the core value prop
 - Do not skip maigret search for any speaker or host — every name must be checked
@@ -470,9 +441,9 @@ After each list is generated:
 - Do not recommend events from tiny companies with no traction unless the speaker has 牛校/大厂 credentials
 - Do not recommend hackathons that only offer "platform credits" or "API credits" as prizes — these are product-testing exercises
 - Do not recommend hackathons hosted by small/unknown companies — they're using participants as free labor
-- Do not rely only on specific calendars — always start with broad AI category search
+- Do not rely only on the calendars already known — always chain-discover new ones (Strategy 0a, 0c)
 - Do not recommend an event without a speaker credential tag on the output card
-- Do not list an event in "Excluded" without a specific rejection reason
+- Do not list an event in "Strongly NOT Recommended" without a specific rejection reason
 
 ### Concrete Examples of Past Rejects
 

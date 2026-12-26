@@ -97,7 +97,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 来源：reader PRD 的 PRD-C。
 
-全项目只有一个网站，入口是 `docs/book/html/index.html`。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（[ARD-BG](../../../decision-history/spec-driven-development-decision-history.md#ard-bg)）。每一页都能从入口点到；网站由 GitHub Pages 从 master 发布（[ARD-CD](../../../decision-history/spec-driven-development-decision-history.md#ard-cd)）。
+全项目只有一个网站，入口是 `docs/book/html/index.html`。每篇 spec 的 HTML 是目录里的一行。先在目录里选 feature；进入后，左边是这个 feature 的目录，右边是正文（[ARD-BG](../../../decision-history/spec-driven-development-decision-history.md#ard-bg)）。每一页都能从入口点到；网站用 `/spec-publish` 部署到本机（[ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)）。
 
 #### DSGN-N-K — 正文里的链接
 
@@ -105,7 +105,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 - 正文里出现的编号（`PRD-`、`DSGN-`、`ARD-`、`IMPL-`、`TST-`、`PIPE-`、`QUES-`）要链到它的定义。编号前面写明了出处（例如「parent design 的 DSGN-A」或 `<feature>/<编号>`），就链到那个 feature。没写出处，才先找本 feature；本 feature 里没有，再链到 parent。
 - 指向 `docs/features/` 下 `.md` 的链接，改成指向 `docs/book/html/` 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 DSGN-N-L），链到汇编页里对应的那一节。
-- 指向其他已存在文件的链接，直接链到那个文件。
+- 指向其他已存在文件的链接，直接链到那个文件。网页写到项目外面时除外，见 DSGN-N-F。
 
 #### DSGN-N-L — 左侧目录的序号和层级
 
@@ -145,7 +145,8 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 - parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。
 - 用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。
 - 只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。
-- 每次生成网站或 reader，本仓库的 build 号加 1，并印在每个页面上（MUST，parent ARD-CN）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。
+- 每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。
+- 没有建站脚本的项目，用本仓库的 `python3 tools/build_sdd_site.py --root <项目目录>` 生成网站，默认写到那个项目的 `docs/book/html/`；加 `--out <目录>` 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD 规格的项目才生成汇编页。
 - spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。
 
 #### DSGN-N-G — 以后的 markdown 转 HTML
@@ -244,3 +245,6 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 2026-11-24 | 第 14 轮审查后：DSGN-N-F 改为 commit 前必须重建（parent ARD-CF），去掉错别字例外 |
 | 2026-11-24 | 第 15 轮审查后：DSGN-N-H 的 html-skip 规则标 MUST |
 | 2026-11-26 | DSGN-N-F 加两条：每次生成页面都升版本号（parent ARD-CN） |
+| 2026-12-13 | DSGN-N-F：build 号只印在首页上（parent ARD-CX） |
+| 2026-12-13 | 网站部署到本机，不用 GitHub Pages（ARD-DA） |
+| 2026-12-26 | DSGN-N-F：建站脚本加 `--root` 和 `--out`，可以给别的项目生成网站 |

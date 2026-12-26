@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Cleanup — 决策记录 · decision-history · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../../../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/design/spec-checks-design.html">spec-checks</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/prd/spec-checks-prd-tooling.html"><span class="tree-ord">1</span>Spec Checks — PRD 分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/prd/spec-checks-prd.html">Spec Checks — PRD</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/decision-history/spec-checks-decision-history.html"><span class="tree-ord">2</span>Spec Checks — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/design/spec-checks-design-evaluation.html"><span class="tree-ord">3</span>Spec Checks — 设计分篇：评测</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-gates.html">Spec Checks — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-rules.html">Spec Checks — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-scope-and-risks.html">Spec Checks — 设计分篇：范围、共同做法和风险</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design.html">Spec Checks — Design</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/impl-plan/spec-checks-impl-plan.html"><span class="tree-ord">4</span>Spec Checks — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-checks/test-plan/spec-checks-test-plan-tooling.html"><span class="tree-ord">5</span>Spec Checks — 测试计划分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/test-plan/spec-checks-test-plan.html">Spec Checks — Test Plan</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/spec-cleanup-design.html">spec-cleanup</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-cleanup-prd.html"><span class="tree-ord">1</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a></li><li class="tree-leaf"><a class="tree-link" href="spec-cleanup-decision-history.html" aria-current="page"><span class="tree-ord">2</span>Spec Cleanup — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../design/spec-cleanup-design.html"><span class="tree-ord">3</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/spec-cleanup-impl-plan.html"><span class="tree-ord">4</span>Spec Cleanup — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-cleanup-test-plan.html"><span class="tree-ord">5</span>Spec Cleanup — 测试计划</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>features</span> / <span>spec-cleanup</span> / <span>decision-history</span> / <span>Spec Cleanup — 决策记录</span></nav>
+    <article class="doc" data-doc="spec-driven-development/features/spec-cleanup/decision-history/spec-cleanup-decision-history">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>Spec Cleanup — 决策记录</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/features/spec-cleanup/decision-history/spec-cleanup-decision-history.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-cleanup--决策记录">Spec Cleanup — 决策记录</h2>
+<p>本篇按时间倒序记录清理功能的关键决策。 需求见 <a href="../prd/spec-cleanup-prd.html">PRD</a>，设计见 <a href="../design/spec-cleanup-design.html">design</a>。</p>
+<p>九条决定的来历相同：2026-12-12 agent 在 tracker 的地图 issue（cicidi/agent-job-tracker#32）里列出九个问题和建议答案，用户在会话 8f2adb13 里回答“都同意，按建议答案写清理功能的 spec”。 所以每条的“放弃的方案”是 agent 考虑过、没有推荐的做法，不是摆给用户选过的选项。</p>
+<h3 id="decision-log">Decision Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>Date</th>
+<th>Decision</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#ARD-J">ARD-J</a></td>
+<td>2026-12-13</td>
+<td>确认之后，被 git 忽略的文件先移到回收目录，放满 30 天再真正删除</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-I">ARD-I</a></td>
+<td>2026-12-12</td>
+<td>规则写进 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 的 Trimming procedure，排在最前；细则放本 feature 的 design</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-H">ARD-H</a></td>
+<td>2026-12-12</td>
+<td>范围是所有用 SDD 的仓库，先做 the-super-lab 和 walter-worker；每个工作目录的 <code>raw/</code> 分别扫</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-G">ARD-G</a></td>
+<td>2026-12-12</td>
+<td>结论只存在于 <code>raw/</code> 里时不删，先列为“要搬进规格的内容”，搬完再清</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-F">ARD-F</a></td>
+<td>2026-12-12</td>
+<td>清理是一个能手动运行、也能挂到定时任务上的命令；定时运行只出清单，不删</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-E">ARD-E</a></td>
+<td>2026-12-12</td>
+<td>内容完全相同的文件自动列进清单；只是相近的，列出来给人看，不自动处理</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-D">ARD-D</a></td>
+<td>2026-12-12</td>
+<td>大部分没被引用的文件：脚本只找候选，留哪几节由 agent 提出、人确认</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
+<td>2026-12-12</td>
+<td>三个月的起点：被忽略的文件按最后修改时间，提交了的文件按最后一次提交的时间</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-B">ARD-B</a></td>
+<td>2026-12-12</td>
+<td>三种情况算被引用：提交的文档提到它；提交信息提到它；没关闭的 issue 提到它</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-A">ARD-A</a></td>
+<td>2026-12-12</td>
+<td>删之前要人确认：每次先出清单，用户确认后才删</td>
+</tr>
+</tbody></table></div>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-J"><a id="ard-j"></a><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
+<p>理由：<code>raw/</code> 不在 git 里，直接删了找不回来；先放一段时间，发现删错了还能拿回来。用户 2026-12-13 在会话 8f2adb13 里从两个选项中选定，30 天也写在这个选项里。 放弃的方案：确认后直接删，不留副本。更简单，但删错了无法恢复。 代价：多占一阵磁盘；没有人运行到期清空，文件就一直留在回收目录里。</p>
+<h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
+<p>理由：用户说规格已有一个清理的优先级，要把“raw 里长期没用的内容”加到最高（用户 2026-12-12，会话 8f2adb13）。 用户说的优先级，agent 理解为 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure；用户确认建议答案时没有反对这个理解。 那份文件里现在有一步写着“research 和长日志移到 feature 的被忽略的目录，不要直接删”。新规则不推翻它：材料仍然先移过去，只是在那里不再永久保留。 放弃的方案：只写在本 feature 的 design 里，不改 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>。那样写规格的人按老顺序做，看不到这条。</p>
+<h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
+<p>理由：用户要求 walter-worker 仓库下的规格内容也要清理（用户 2026-12-12）。 2026-12-12 的只读试算：the-super-lab 的 master 检出有 40 个相关文件，没有一个超过三个月（2026-12-13 重数：26 个在 <code>raw/</code> 和 <code>research/</code> 下，14 个在 <code>docs/state/</code> 下，后者不在本次范围里）；walter-worker 有 185 个，其中 132 个超过三个月且没被引用。 the-super-lab 的每个工作目录各有自己的 <code>raw/</code>，它们不在 git 里，互相看不到，所以要分别扫。 放弃的方案：只扫 master 那一份检出。别的工作目录里的旧材料会一直留着。</p>
+<h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
+<p>理由：用户说只保留能当证据的东西，结论和决定都应该在别的规格文件里（用户 2026-12-12）。 如果一条结论只存在于 <code>raw/</code> 里，直接按“没被引用”删掉，结论就丢了。 放弃的方案：一律按是否被引用来删，不看内容。</p>
+<h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
+<p>理由：用户要求“定期清理”（用户 2026-12-12）。 定时运行时没有人在场，而 <a class="id-ref" href="#ARD-A">ARD-A</a> 要求人确认才删，所以定时运行只能出清单。 放弃的方案：定时运行直接删除超过期限的内容。</p>
+<h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
+<p>理由：用户要求把明显重复的内容清掉（用户 2026-12-12）。 “完全相同”可以由脚本可靠地判断。“相近”要读内容才知道哪一份该留，脚本判断不了。 放弃的方案：相近的内容也由脚本自动合并。</p>
+<h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
+<p>理由：用户说文件内容大部分没被引用时，把被引用的留下来，没引用的清掉（用户 2026-12-12）。 哪几节算“被引用的部分”，要读引用它的那句话才知道，脚本做不了。 放弃的方案：只要文件里有一处被引用，就整份保留。这样不符合用户的要求。</p>
+<h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
+<p>理由：用户给的期限是三个月（用户 2026-12-12）。被 git 忽略的文件没有提交记录，只有最后修改时间可用。 放弃的方案：按文件名里的日期算。不是每个文件名都带日期。</p>
+<h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
+<p>理由：用户说“没有被任何人引用过”的内容才清（用户 2026-12-12）。 审查报告放在 <code>raw/review/</code>，引用它的是提交信息里的 <code>Spec-Review:</code> 一行，不是任何文档。只看文档会把它们误判成没人引用。 tracker 里的 issue 也会指向 <code>raw/</code> 下的文件（例如地图的交接评论）。 放弃的方案：只看提交到 git 的文档。</p>
+<h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
+<p>理由：<code>raw/</code> 被 git 忽略，删了找不回来。 放弃的方案：先移到一个回收目录，过一段时间再删。agent 考虑过，没有推荐：回收目录本身又成了一个没人看的地方。这个方案当时没有摆给用户选过。 “人确认”怎么保证：执行脚本只在终端上运行，要人当场输入确认（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。这是 2026-12-13 独立审查后 agent 补的机制，用户还没有确认。</p>
+<p><strong>后来的修改。</strong> “放弃的方案：先移到一个回收目录”这一句已由 <a class="id-ref" href="#ARD-J">ARD-J</a> 推翻：用户选了回收目录。“确认后才删”不变。</p>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-12</td>
+<td>初版：<a class="id-ref" href="#ARD-A">ARD-A</a> 到 <a class="id-ref" href="#ARD-I">ARD-I</a>，用户确认了地图 issue 里九个问题的建议答案</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>独立审查后：<a class="id-ref" href="#ARD-H">ARD-H</a> 的文件数写清包含什么；<a class="id-ref" href="#ARD-A">ARD-A</a> 补“人确认”的机制和 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a></td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>新增 <a class="id-ref" href="#ARD-J">ARD-J</a>：先放回收目录，30 天后再删；<a class="id-ref" href="#ARD-A">ARD-A</a> 加一行“后来的修改”</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../test-plan/spec-cleanup-test-plan.html"><span class="label">Previous</span>Spec Cleanup — 测试计划</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

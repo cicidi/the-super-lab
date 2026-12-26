@@ -16,7 +16,9 @@ last_verified: 2026-11-24
 |---|---|
 | 文档放哪、叫什么、写哪些章节、编号怎么起 | [document-standard design](../features/document-standard/design/document-standard-design.md) |
 | 写 spec 分几个阶段、每个阶段用哪个 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
-| spec-write 和 spec-review 各自的输入、输出和职责边界 | [skill 契约](spec-driven-development-design-skill-contracts.md) |
+| 几个 SDD skill 怎么分工 | [skill 契约](spec-driven-development-design-skill-contracts.md) |
+| spec-write 和 spec-review 各自的输入、输出和流程 | [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)、[spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) |
+| 检查脚本、评测工具、git 钩子和 CI | [spec-checks design](../features/spec-checks/design/spec-checks-design.md) |
 | 给人读的 HTML 页面 | [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
 
 本文第一次出现的缩写和术语，都在文末的[附录：术语表](#glossary)里解释。
@@ -56,7 +58,8 @@ docs/features/
 │   └── features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
 │       ├── document-standard/   sub-feature：文档标准和 reader HTML
-│       └── research-standard/   sub-feature：研究类题目的文档标准
+│       ├── research-standard/   sub-feature：研究类题目的文档标准
+│       └── spec-cleanup/        sub-feature：清理旧的调研和原始材料
 └── skill-factory/               peer feature：skill 的生产和管理
 ```
 
@@ -69,6 +72,7 @@ docs/features/
 | pipeline | sub-feature | 写 spec 的阶段和每阶段用的 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
 | document-standard | sub-feature | 文档标准和 reader HTML | [document-standard design](../features/document-standard/design/document-standard-design.md) |
 | research-standard | sub-feature | 研究类题目的文档标准 | [research-standard design](../features/research-standard/design/research-standard-design.md) |
+| spec-cleanup | sub-feature | 定期清理没人引用的旧调研和原始材料 | [spec-cleanup design](../features/spec-cleanup/design/spec-cleanup-design.md) |
 
 ### 子问题归属
 
@@ -97,7 +101,7 @@ PRD-L 要求每个子问题写明由谁处理。本 feature 的子问题如下�
 
 | 规则 | 说明 |
 |---|---|
-| 单次上限 | 两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)） |
+| 单次上限 | 两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J） |
 | 超出时 | 拆成多次改；或者由人明确授权一次大改（restructure），并记一条 ARD |
 | 和文档标准的关系 | 行数上限、路径、frontmatter 见 document-standard 的 DSGN-B 和 DSGN-E |
 | 怎么验证 | 测试无法检查单次改动的大小，所以这一条不作为 test-plan 的通过条件（PRD-I） |
@@ -129,7 +133,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | `~/.claude/CLAUDE.md`，以及项目里的 `CLAUDE.md`、`CLAUDE.local.md` | 跨会话、跨 feature 的默认 AI 行为 |
 | spec-write、spec-review、wayfinder 三个 skill | 具体任务的操作步骤；规则来自三份标准文件 |
 
-项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。
+项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。当前 feature 例外：一律写在 `CLAUDE.local.md`，没有就新建（ARD-DB）。
 
 实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。
 
@@ -147,7 +151,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | spec-write、spec-review 读的标准文件 | `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 | 测试放在哪 | 每个 skill 的测试放在 `skills/<skill>/tests/`；跨 skill 的检查器、gold、报告放在 `skills/spec-organize/tests/`（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)） |
 | 打分用的 gold | iPhone 购买案例 `skills/spec-organize/tests/gold/v1/`；本套 spec 是写法样板，由 spec-review 审查，不用来打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
-| test-plan | 只有 parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 不另写 |
+| test-plan | parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW） |
 | reader HTML | `docs/book/html/` 下，目录结构和 `docs/features/` 一样（[ARD-BF](../decision-history/spec-driven-development-decision-history.md#ard-bf)）；规范见 [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
 
 ## Out of Scope
@@ -206,11 +210,14 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 | ID | 问题 | 目前答案 | 负责人 | 阻塞 |
 |---|---|---|---|---|
-| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 未定 | 人决定 | 否 |
-| QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)） | 人决定 | 否 |
-| QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | wayfinder 已写进（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）；其他工具未定 | 人决定 | 否 |
-| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 未定 | 人决定 | 否 |
-| QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 未定 | 人决定 | 否 |
+| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录 | 人决定 | 否 |
+| QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | 否 |
+| QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | 否 |
+| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | 否 |
+| QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | 否 |
+| QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | 否 |
+| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417` 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | 否 |
+| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285` "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | 否 |
 
 ## Reversibility
 
@@ -316,7 +323,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 |---|---|
 | SVG | 一种用文字描述的矢量图片格式，浏览器能直接显示，放大不会模糊 |
 | diagram-design | 一个画图的 skill，按固定的配色和字体画出 SVG 插图（ARD-CA）。它不随 SDD 一起交付；没有安装时，spec-write 不新画图，只保留已有插图 |
-| GitHub Pages | GitHub 提供的静态网站托管；本项目由 GitHub Actions（GitHub 上的自动化脚本）生成网站后发布到这里（ARD-CD） |
+| GitHub Pages | GitHub 提供的静态网站托管；本项目不再发布到这里，GitHub Actions（GitHub 上的自动化脚本）只生成和检查网站（ARD-DA） |
 | skill | 一份写给 AI 的操作说明（`SKILL.md`），告诉它遇到某类任务时按什么步骤做 |
 | spec bundle | 整套 SDD spec 作为一个整体；版本号写在 parent PRD 的 `version`，每次 build 末位加 1 再印进 skill，用来看出 skill 出自哪一版 spec（ARD-CK） |
 | spec-write | 交付的 skill 之一：新建或修改 spec 文档 |
@@ -336,11 +343,13 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 检查脚本（checker） | `tools/run_spec_checks.py` 等 Python 脚本，自动检查路径、章节、编号这类机械规则 |
 | MUST 清单（registry） | `must_registry.yaml`，列出所有 MUST 规则以及每条由谁来检查（脚本或 LLM） |
 | CLAUDE.md、CLAUDE.local.md | AI 每次会话都会读的说明文件。`CLAUDE.local.md` 只在本地，不提交 |
-| wayfinder、grill-with-docs、research | 已有的 skill：分别用来规划路线、追问式访谈、做调研。wayfinder 还负责进度记录，是交付物（ARD-CH） |
+| wayfinder、research | 已有的 skill：wayfinder 规划路线；research 做追问式访谈和调研（原来的 grill-with-docs 已并入 research）。wayfinder 还负责进度记录，是交付物（ARD-CH） |
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
 | 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT） |
 | brief | 地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图 |
-| 交接清单（handoff） | 停下前写在地图 issue 或母工单下的一条评论：做到哪了、下一步做什么（pipeline design 的 PIPE-H-E） |
+| 交接清单（handoff） | 停下前写在总 issue 下的一条评论：做了什么、还剩什么、下一步做什么（pipeline design 的 PIPE-H-E） |
+| 总 issue | 一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单（ARD-DC） |
+| 检出（checkout）、hook | 检出是仓库的主目录，或用 `git worktree` 另建的工作目录；hook 是 Claude Code 在固定时机自动运行的脚本，和 git 钩子不同 |
 | tracker | 记录待办事项的地方。SDD 用所有项目共用的私有 GitHub 仓库 `cicidi/agent-job-tracker`，只用它的 issue（ARD-CT） |
 | 工作目录（worktree）、会话（session） | 工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话 |
 | 子 issue（sub-issue）、blocked-by | GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始 |
@@ -358,10 +367,10 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | context 包 | 模拟「人」的资料。评测时 AI 追问问题，只能从这里找答案 |
 | exemplar（范例） | 被认可的一份优秀产出 |
 | annotations（标注） | 对产出的好坏标注：`GOOD-*` 是应该做到的，`BAD-*` 是不该犯的错 |
-| judge（判分模型） | 用来打分的 LLM，目前是 `deepseek-flash` |
+| judge（判分模型） | 用来打分的 LLM，目前是 Claude Haiku（`claude-haiku-5-5`，ARD-DG） |
 | 分数 1 | MUST 合规分：通过的 MUST 条数除以 MUST 清单的总条数，必须满分 |
 | 分数 2 | 和 gold 比的分数：按标注加减分，最高分是 GOOD 标注数 × 10 ÷ 标注总数，只在同一个 gold 版本内比较，不能比上一次低 |
-| claude_audit | 复核结果文件里的一栏：DeepSeek 判为没通过或有分歧的条目，Claude 在这里写同意还是不同意，以及理由（ARD-CJ） |
+| claude_audit | 复核结果文件里的一栏：判分模型判为没通过或有分歧的条目，Claude 在这里写同意还是不同意，以及理由（ARD-CJ） |
 | 复核 | 同一个判分模型独立裁决 5 次，至少 4 次一致才算定论；没通过的条目再由 Claude 核对（ARD-CJ）。和 Python 检查脚本是两回事 |
 | 基线 | 只装被测 skill、不加任何辅助 skill 的评测配置（`eval.yaml` 里 `grill.skills: []`） |
 | 对照运行 | 同一 gold 版本的上一次评测运行，用来判断这次有没有退步 |
@@ -413,3 +422,14 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |
 | 2026-11-27 | 术语表加「待确认」「来源级别」（ARD-CO） |
 | 2026-12-07 | 术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT） |
+| 2026-12-14 | 术语表：加总 issue、检出和 hook（ARD-DB、ARD-DC） |
+| 2026-12-12 | 术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E） |
+| 2026-12-13 | 新增 QUES-F：每页印 build 号使分支合并时所有网页冲突 |
+| 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |
+| 2026-12-13 | 术语表：GitHub Pages 不再使用（ARD-DA） |
+| 2026-12-12 | 新增 sub-feature spec-cleanup（ARD-CW） |
+| 2026-12-16 | 术语表：判分模型改为 Claude Haiku（ARD-DG） |
+| 2026-12-25 | 新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上 |
+| 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
+| 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |
+| 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的规格（ARD-DL） |

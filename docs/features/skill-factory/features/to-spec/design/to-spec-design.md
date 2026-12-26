@@ -36,7 +36,7 @@ frontmatter 保留了原作者的 MIT 许可（`license: MIT`）。
 
 ## Design
 
-**DSGN-A 触发与出处。** 对话已经足够清楚、决定需要记成 PRD 时触发；对话还含糊时，让用户改用 grill-with-docs（PRD-C）。
+**DSGN-A 触发与出处。** 对话已经足够清楚、决定需要记成 PRD 时触发；对话还含糊时，让用户改用 research 的访谈方法（原来的 grill-with-docs，PRD-C）。
 frontmatter 的 `source_author: mattpocock` 和 `source_url` 注明原作者和原文地址（PRD-B）。
 
 **DSGN-B 选 tracker。** tracker 的配置来自项目的 init 流程；没有配置时，用本地 markdown tracker（PRD-D）。
@@ -73,7 +73,7 @@ downstream-delivery 的 test-plan 列了 TST-A：to-spec 的产出要通过 spec
 
 ## Out of Scope
 
-不访谈用户补齐信息（那是 grill-with-docs 的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。
+不访谈用户补齐信息（那是 research 访谈方法的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。
 
 ## Further Notes
 
@@ -107,17 +107,17 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | Skill Dependencies 要不要改指 spec-organize（PRD-F）？ | 是，已改指 `skills/spec-organize/` 下的文件 | cicidi | no |
-| QUES-B | 产出应是哪种文档类型？ | SDD 仓库交 spec-write 定 prd、design；非 SDD 仓库是 tracker 上的 PRD（ARD-F） | cicidi | no |
-| QUES-C | to-spec 和 spec-write 怎么分工？ | SDD 只把 spec-write 列为写 spec 的入口（ARD-AJ、ARD-BX），没提 to-spec | cicidi | no |
-| QUES-D | downstream-delivery 的 TST-A 跑过吗？ | 没找到运行记录 | cicidi | no |
-| QUES-E | 本地 markdown tracker 写到哪个目录（PRD-D）？ | SKILL.md 没写 | cicidi | no |
-| QUES-F | 关口用 doc-review 还是 spec-review（PRD-E）？ | spec-review。688cace（2026-11-24）已把 wayfinder 里的 doc-review 改成 spec-review | cicidi | no |
+| QUES-A | Skill Dependencies 要不要改指 spec-organize（PRD-F）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：是，已改指 `skills/spec-organize/` 下的文件 | cicidi | no |
+| QUES-B | 产出应是哪种文档类型？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：SDD 仓库交 spec-write 定 prd、design；非 SDD 仓库是 tracker 上的 PRD（ARD-F） | cicidi | no |
+| QUES-C | to-spec 和 spec-write 怎么分工？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：SDD 只把 spec-write 列为写 spec 的入口（ARD-AJ、ARD-BX），没提 to-spec | cicidi | no |
+| QUES-D | downstream-delivery 的 TST-A 跑过吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：没找到运行记录 | cicidi | no |
+| QUES-E | 本地 markdown tracker 写到哪个目录（PRD-D）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：SKILL.md 没写 | cicidi | no |
+| QUES-F | 关口用 doc-review 还是 spec-review（PRD-E）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：spec-review。688cace（2026-11-24）已把 wayfinder 里的 doc-review 改成 spec-review | cicidi | no |
 
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/to-spec/SKILL.md`，用 `git revert` 即可撤回；导入时的原样可从 commit 212aab5 取回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -128,3 +128,6 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 | 2026-11-24 | DSGN-E、DSGN-H 改为按仓库分两路并修路径（ARD-F），QUES-A、QUES-B 已答 |
 | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
 | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-G）。这是 agent 的选择，不是用户逐条定的 |

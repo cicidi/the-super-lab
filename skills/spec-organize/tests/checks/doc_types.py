@@ -1,4 +1,4 @@
-"""Document types and id prefixes: software set plus the research set (ARD-CM).
+"""Document types and id prefixes: software set, research set (ARD-CM), and `report` (ARD-CU).
 
 A research type follows the rules of the software type it maps to unless
 research-standard design says otherwise (its DSGN-C).
@@ -17,11 +17,13 @@ RESEARCH_TO_SOFTWARE = {
     "verification": "test-plan",
 }
 RESEARCH_TYPES = tuple(RESEARCH_TO_SOFTWARE)
-ALL_TYPES = SOFTWARE_TYPES + RESEARCH_TYPES
+# One incident, one file; fits in a software and in a research feature (document-standard DSGN-O).
+REPORT_TYPE = "report"
+ALL_TYPES = SOFTWARE_TYPES + RESEARCH_TYPES + (REPORT_TYPE,)
 
 SOFTWARE_ID_PREFIXES = ("PRD", "DSGN", "ARD", "IMPL", "TST", "QUES")
 RESEARCH_ID_PREFIXES = ("RQ", "SYN", "KJ", "MON", "VER", "EV")
-ALL_ID_PREFIXES = SOFTWARE_ID_PREFIXES + RESEARCH_ID_PREFIXES
+ALL_ID_PREFIXES = SOFTWARE_ID_PREFIXES + RESEARCH_ID_PREFIXES + ("HYP",)
 
 # Research features need these three; monitoring-plan and verification only
 # when the study makes predictions (research-standard DSGN-I).

@@ -7,25 +7,29 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.32"
-  spec_built_at: "2026-12-07"
-  spec_git_sha: "ab3cdb6"
+  spec_bundle_version: "1.0.50"
+  spec_built_at: "2026-12-16"
+  spec_git_sha: "b24a852"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
+> **SDD spec bundle** `1.0.50` · built 2026-12-16 · git `b24a852`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-pipeline
 
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
 **Not an entry skill (ARD-AJ).** Create, map, converge, and downstream steps live in the standards and in **spec-write**. Review is **spec-review**. The notes below are reference, not an entry point.
 
-Design: `docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (**PIPE-***). Ops index: **`INDEX.md`**; routing: **`INTEGRATIONS.md`**; commands: **`PIPE-OPERATIONS.md`**; external SDD map: **`EXTERNAL-SDD-MAP.md`**; flows: **`SEQUENCE.md`**; checklists: **`PHASE-CHECKLISTS.md`** (this directory). Registry coverage: `python3 tools/must_registry_coverage.py`.
+Design: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (**PIPE-***). Ops index: **`INDEX.md`**; routing: **`INTEGRATIONS.md`**; commands: **`PIPE-OPERATIONS.md`**; external SDD map: **`EXTERNAL-SDD-MAP.md`**; flows: **`SEQUENCE.md`**; checklists: **`PHASE-CHECKLISTS.md`** (this directory). Registry coverage: `python3 tools/must_registry_coverage.py`.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
-- Any task that creates or changes feature spec under `docs/features/`
+- Looking up the phase notes (Create, Map, Converge, Downstream) while working in **spec-write** or **spec-review**
 - Lost context: need recap of phase, state, and next steps
-- Before git commit of committed spec files
+- Building the human-readable HTML reader (Step 6)
 
 ## When NOT to Use
 
@@ -52,7 +56,7 @@ Illustrations, not gold. `blocking: true` stops Downstream. `blocking: false` do
 
 ### Step 1: Create (when needed)
 
-- Run **feature create** (walter-worker) or confirm existing `<f>`.
+- Pick a working name, or confirm the existing `<f>`. Create no directory yet: **feature create** (walter-worker) runs in Map, after the human confirms the name and split (PIPE-C, PIPE-D step 5).
 - Capture rough PRD and search/context in the wayfinder map; the CLAUDE layer stores only the map issue (ARD-CG, ARD-CT).
 
 ### Step 2: Map (when splitting or unknowns)
@@ -76,18 +80,18 @@ Ask: run **spec-review** on changed spec? Record if user declines.
 
 ### Recap (on request)
 
-List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Optionally run `python3 tools/run_spec_checks.py docs/features/<f>/` before review; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
+List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Run `python3 tools/run_spec_checks.py docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
 
 ### Step 6: Human-readable HTML reader (optional)
 
 When the user wants a **readable spec bundle** or after major spec updates:
 
-1. Load **`skills/spec-html-standard/SPEC-HTML-STANDARD.md`** (**DSGN-N** fidelity — no executive-summary trimming).
+1. Load **`${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-HTML-STANDARD.md`** (**DSGN-N** fidelity — no executive-summary trimming).
 2. Gather canonical paths: parent five types; each `features/<sub>/` (at least `design/`).
 3. Assemble rich HTML (tabs, cards, tables, flows) — **not** md fetch/preview.
 4. Write `docs/book/html/<parent>/<parent>-reader.html`. Other spec HTML uses the same path as its markdown under `docs/book/html/`. Canonical footers per tab.
 5. Match initiative summary HTML styling when present.
-6. For SDD parent, may run `python3 tools/build_sdd_reader.py` then `python3 tools/validate_sdd_reader.py` after `.md` updates.
+6. For SDD parent, may run `python3 tools/build_sdd_reader.py` then `python3 tools/validate_sdd_reader.py` after `.md` updates. Validate fails → fix what it reports and build again; if you cannot, stop and report, and do not commit that reader.
 
 Do not treat the HTML as source of truth. If assembly exposes a spec error, **ask the human** → update **spec** first → regenerate reader → then skills.
 
@@ -95,7 +99,7 @@ Do not treat the HTML as source of truth. If assembly exposes a spec error, **as
 
 ### MUST
 
-- [ ] Spec changes go through this skill unless user explicitly skips (note in state)
+- [ ] Spec changes start from **spec-write** (PIPE-A-A, ARD-AJ); this skill is reference, not the entry
 - [ ] **spec-organize** owns standard; **spec-write** owns prose edits
 - [ ] No silent rewrite of upstream artifacts (**PIPE-I**)
 - [ ] Submit prompt for **spec-review** before committed spec push/commit
@@ -108,7 +112,6 @@ Do not treat the HTML as source of truth. If assembly exposes a spec error, **as
 
 ## Anti-Patterns
 
-- Calling **spec-write** without pipeline phase awareness on large initiatives
 - Creating feature directories without human confirmation after Map
 - Skipping review prompt before every committed spec batch
 - Shipping a “reader” that only embeds or fetches `.md` without human-oriented layout

@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-25
 ---
 
 # implement — 需求
@@ -67,15 +67,19 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 **PRD-G 代码和 spec 冲突时，先报告再问。** 不悄悄改任何一边；先列出两边的证据，再问用户（commit f67df5b）。
 出处同 PRD-F，用户原话属于 UNKNOWN。
 
+**PRD-H ticket 的状态跟着工作走。** 开工前认领 ticket，做完标成完成，提前停下留交接，让下一个会话从 tracker 看出做到哪（commit f1ceaf5、4d23576）。
+用户原话属于 UNKNOWN：f1ceaf5 的提交说明只留了一个会话链接，要问 cicidi 当时是怎么提的。设计见 DSGN-J。
+
 ## Out of Scope
 
-spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 grill-with-docs；没有 ticket 可依据时也不用。
+spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。
 这条写在 SKILL.md 的 `when_not_to_use` 字段，由导入时写入（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。
 
 ## Resources Needed
 
 被实现的项目要有类型检查和测试命令，能单独跑一个测试文件，也能跑全量（PRD-C）。
 还需要能调用的 TDD skill 和代码审查 skill（PRD-C、PRD-E）：现在是 auto-tdd 和 matt-code-review（ARD-F、ARD-G）。
+按 ticket 做的时候，还要 spec-ticket 这个 skill 和它找到的 tracker（PRD-H）。
 
 ## Change Log
 
@@ -83,3 +87,5 @@ spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 gri
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的 PRD |
 | 2026-11-24 | PRD-D、PRD-E 和资源一节改为当前行为（ARD-F、ARD-G） |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-25 | 加 PRD-H：ticket 的状态跟着工作走（commit f1ceaf5、4d23576）；资源一节加 spec-ticket 和 tracker |

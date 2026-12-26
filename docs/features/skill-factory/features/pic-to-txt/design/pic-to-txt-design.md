@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # pic-to-txt — 截图转文字文档
 
 本篇说明 `pic-to-txt` 这个 skill 现在怎么工作。
-源文件：`personal-skills/pic-to-txt/SKILL.md` 和 `ocr.py`，都由 commit 1e029ae（2026-07-18）加入，之后没有改过。
+源文件：`personal-skills/pic-to-txt/SKILL.md` 和 `ocr.py`，都由 commit 1e029ae（2026-07-18）加入。
 
 ## Problem Statement
 
@@ -31,6 +31,7 @@ OCR 能认出文字，但会有错字、断词和丢标点，不能直接用（P
 
 两个引擎都是 Python 库，脚本只在用到时才导入，没装的那个不影响另一个（`ocr.py`）。
 EasyOCR 固定 `gpu=True`；PaddleOCR 打开方向分类，能处理旋转的文字（`ocr.py`）。
+`ocr.py` 用 PaddleOCR 3.x 的接口，并关掉 oneDNN：paddlepaddle 3.3.1 在 CPU 上开着它会报错（2026-12-25 实测）。
 LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd2d6 当晚的运行）。
 
 ## Design
@@ -39,14 +40,17 @@ LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd
 2026-07-26 漏触发过一次（a2dcb9ad）。现在加了照片转文字、OCR these photos、HEIC、pic 2 txt、把图片导成文档（ARD-G）。
 
 **DSGN-B 检查依赖。** 第 0 步分别试着导入 paddleocr 和 easyocr，至少一个可用才继续，否则先安装（PRD-C）。
+装完还是一个都不能用时，停下，把安装报错告诉用户。
 
 **DSGN-C 扫描和排序。** 第 1 步用 `ls -1v` 列出图片；它按自然顺序排，01 在 02 前，10 在 100 前（PRD-D）。
 跑 OCR 前，必须让用户确认图片数量和顺序，并确认这些图片属于同一份文档（PRD-A）。
+读不了的图片要在这时逐张说出来。用户说不对时，请用户改文件名、挪走多余的图或换一个文件夹，然后重新列一遍；skill 自己不改名也不删图。
 
 **DSGN-D 选引擎。** 中文用 PaddleOCR（`lang='ch'`），英文用 EasyOCR；中英混排优先 PaddleOCR（PRD-C）。
+中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（`ocr.py` 的 `detect_language`，第 50 到 60 行）。
 语言说不清时先问用户。
 
-**DSGN-E 脚本 `ocr.py`。** 用法是 `ocr.py <folder> [--lang zh|en|auto]`，默认 auto（PRD-C）。
+**DSGN-E 脚本 `ocr.py`。** 所有图片都用它做 OCR，`SKILL.md` 不再带内联代码（QUES-H）。用法是 `ocr.py <folder> [--lang zh|en|auto]`，默认 auto（PRD-C）。
 auto 的规则：文件名或文件夹名里有汉字就判为中文，否则判为英文。
 SKILL.md 照此描述，并提醒 `IMG_1234.HEIC` 这类名字总被判为英文，中文要传 `--lang zh`（ARD-H）。
 每张图的结果前加一行 `--- 文件名 ---`，合起来存为 `_raw_ocr_output.txt`，同时打到标准输出（PRD-A）。
@@ -61,7 +65,201 @@ HEIC/HEIF 照片先转成临时 JPEG：依次试 pillow-heif、`heif-convert`、
 最后报告输出路径、图片张数、所用引擎、修正前后字数和主要修正。
 
 **DSGN-H 存放位置。** skill 在本仓库的 `personal-skills/pic-to-txt/`（PRD-E）。
-由 install.sh 装到各个 AI 工具，本机 `~/.claude/skills/pic-to-txt` 就是装好的副本。
+它在个人包里：Claude Code 里要另外装 `the-super-lab-personal` 这个 plugin，另外两个工具的脚本加 `--personal` 才链接它。
+
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/pic-to-txt/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Step 0 和 Step 1：检查依赖，扫描文件夹
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户给出一个放图片的文件夹"])
+  s0[["Step 0：检查依赖：用 python3<br/>试着 import paddleocr 和 easyocr"]]
+  miss{"缺少某个 OCR 库吗？"}
+  docs{"要处理哪种文档？<br/>（Prerequisites）"}
+  pipZh[["pip install paddlepaddle paddleocr"]]
+  pipEn[["pip install easyocr"]]
+  pipAll[["pip install paddlepaddle paddleocr easyocr"]]
+  one{"至少有一个引擎可用吗？"}
+  s1[["Step 1：扫描目标文件夹：用 ls -1v 列出<br/>所有图片文件，按文件名排序<br/>（自然排序：01 在 02 前，10 在 100 前）"]]
+  bad{"有图片路径缺失或无效吗？"}
+  grace["逐张说出哪些图片读不了，<br/>和下面的确认一起问"]
+  noEng(["停止：没有可用的 OCR 引擎；<br/>把安装报错告诉用户"])
+  fix[/"请用户改文件名、挪走多余的图片，<br/>或换一个文件夹；skill 自己<br/>不改名也不删图片"/]
+  ask[/"请用户确认图片数量和顺序；<br/>核实文件夹里的所有图片<br/>都属于同一份文档"/]
+  ok{"用户确认了吗？"}
+  toS2(["转到：Step 2"])
+  start --> s0
+  s0 --> miss
+  miss -->|"是"| docs
+  miss -->|"否"| s1
+  docs -->|"中文"| pipZh
+  docs -->|"英文"| pipEn
+  docs -->|"两种都有"| pipAll
+  pipZh --> one
+  pipEn --> one
+  pipAll --> one
+  one -->|"是"| s1
+  one -->|"否"| noEng
+  s1 --> bad
+  bad -->|"是"| grace
+  bad -->|"否"| ask
+  grace --> ask
+  ask --> ok
+  ok -->|"是"| toS2
+  ok -->|"否"| fix
+  fix --> s1
+```
+
+### Step 2：运行 OCR
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 2，顺序已经确认"])
+  rules["不要跳过语言检测，不要打乱排序<br/>来处理图片，OCR 之前不要<br/>缩小图片或降低分辨率"]
+  amb{"语言说不清吗<br/>（从文件夹名看两种都有可能）？"}
+  askLang[/"先问用户，再往下走"/]
+  preview["最好做到：完整运行之前，<br/>先给用户看第一张图的 OCR 结果"]
+  lang{"用户怎么说，<br/>或者内容是什么语言？"}
+  sEn[["运行 ocr.py FOLDER --lang en"]]
+  mixed{"中英文混合：<br/>走哪一种？"}
+  both[["ocr.py 先跑 --lang zh，再跑 --lang en；<br/>每次跑完把 _raw_ocr_output.txt 改名，<br/>加上 _zh 或 _en"]]
+  merge["合并：中文用 PaddleOCR 的，英文缺的<br/>部分用 EasyOCR 补上；写到<br/>FOLDER/_raw_ocr_output.txt"]
+  cnName{"文字是中文，但文件名和文件夹名里<br/>都没有汉字吗<br/>（照片名像 IMG_1234.HEIC）？"}
+  sZh[["运行 ocr.py FOLDER --lang zh"]]
+  sAuto[["运行 ocr.py FOLDER --lang auto"]]
+  toScript(["转到：ocr.py"])
+  toS3(["转到：Step 3 到 Step 5"])
+  start --> rules
+  rules --> amb
+  amb -->|"是"| askLang
+  amb -->|"否"| preview
+  askLang --> preview
+  preview --> lang
+  lang -->|"英文"| sEn
+  lang -->|"中文"| sZh
+  lang -->|"混合"| mixed
+  lang -->|"auto"| cnName
+  mixed -->|"PaddleOCR 加 lang ch<br/>（拿不准时优先用）"| sZh
+  mixed -->|"两个引擎都跑"| both
+  cnName -->|"是"| sZh
+  cnName -->|"否"| sAuto
+  sZh --> toScript
+  sEn --> toScript
+  sAuto --> toScript
+  both --> merge
+  merge --> toS3
+```
+
+### ocr.py
+
+按 SKILL.md 旁边的配套脚本 ocr.py 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：ocr.py FOLDER<br/>加 --lang zh、en 或 auto"])
+  isDir{"FOLDER 是一个目录吗？"}
+  stopDir(["停止：报错，找不到文件夹"])
+  find["找出图片文件（png、jpg、jpeg、gif、bmp、<br/>tiff、webp、heic、heif），按自然顺序排序"]
+  any{"找到图片文件了吗？"}
+  stopNone(["停止：报错，没有找到图片文件"])
+  auto{"--lang 是 auto（默认值）吗？"}
+  cn{"图片文件名或文件夹名里<br/>有汉字吗？"}
+  setZh["语言定为 zh"]
+  setEn["语言定为 en"]
+  heic{"这张图是 HEIC 或 HEIF 吗？"}
+  asIs["直接用原图"]
+  pillow{"装了 pillow-heif 吗？"}
+  conv["用 pillow-heif<br/>转成一个临时 JPEG"]
+  tool{"heif-convert、magick 或 convert<br/>（按这个顺序试）能转换它吗？"}
+  stopHeic(["停止：报错，<br/>并列出可以安装的工具"])
+  more{"还有下一张图吗？"}
+  engine{"是哪种语言？"}
+  runP["对所有图片运行 PaddleOCR（lang ch）；<br/>没有文字的图片得到空文本"]
+  runE["对所有图片运行 EasyOCR（en，gpu）"]
+  tidy["删掉放临时 JPEG 的<br/>临时文件夹"]
+  write["把原始 OCR 文本写到<br/>FOLDER/_raw_ocr_output.txt"]
+  print["把文本打印到 stdout"]
+  toS3(["转到：Step 3 到 Step 5"])
+  start --> isDir
+  isDir -->|"否"| stopDir
+  isDir -->|"是"| find
+  find --> any
+  any -->|"否"| stopNone
+  any -->|"是"| auto
+  auto -->|"是"| cn
+  auto -->|"否：给了 zh 或 en"| heic
+  cn -->|"是"| setZh
+  cn -->|"否"| setEn
+  setZh --> heic
+  setEn --> heic
+  heic -->|"是"| pillow
+  heic -->|"否"| asIs
+  pillow -->|"是"| conv
+  pillow -->|"否"| tool
+  tool -->|"是"| more
+  tool -->|"否"| stopHeic
+  conv --> more
+  asIs --> more
+  more -->|"是"| heic
+  more -->|"否"| engine
+  engine -->|"zh"| runP
+  engine -->|"en"| runE
+  runP --> tidy
+  runE --> tidy
+  tidy --> write
+  write --> print
+  print --> toS3
+```
+
+### Step 3 到 Step 5：润色，保存，报告
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 3 到 Step 5，<br/>原始 OCR 输出已经保存"])
+  s3["Step 3：LLM 润色（必须做）：原始 OCR 输出<br/>不能当作最终结果；<br/>让一个 LLM 充当文档编辑"]
+  rules["规则：改正 OCR 错误，恢复标点和分段，<br/>保持原来的内容和意思，<br/>不要添加、不要总结，<br/>保留标题、列表和章节"]
+  unsure{"有拿不准的词或句子吗？"}
+  flag["用 sic? 或 unclear 标出来"]
+  title{"文档有清楚的<br/>题目或标题吗？"}
+  keepTitle["保留它"]
+  lowc["最好做到：把 OCR 把握不大的<br/>区域标出来，留给人工复查"]
+  s4["Step 4：把润色后的文本保存在图片旁边；<br/>文件名用文件夹的名字"]
+  fmt{"存成哪种文件？"}
+  md["保存为 FOLDER/FOLDER_NAME.md"]
+  txt["保存为 FOLDER/FOLDER_NAME.txt"]
+  tmp{"过程中建了临时文件吗？"}
+  clean["把它们清理掉"]
+  s5["Step 5：向用户报告：1. 输出文件，<br/>2. 图片数量，3. 用的 OCR 引擎，4. 原始和<br/>润色后的字数，5. 值得一提的改正"]
+  done(["结束"])
+  start --> s3
+  s3 --> rules
+  rules --> unsure
+  unsure -->|"是"| flag
+  unsure -->|"否"| title
+  flag --> title
+  title -->|"是"| keepTitle
+  title -->|"否"| lowc
+  keepTitle --> lowc
+  lowc --> s4
+  s4 --> fmt
+  fmt -->|"markdown，便于阅读"| md
+  fmt -->|"纯文本"| txt
+  md --> tmp
+  txt --> tmp
+  tmp -->|"是"| clean
+  tmp -->|"否"| s5
+  clean --> s5
+  s5 --> done
+```
 
 ## Testing Decisions
 
@@ -69,6 +267,7 @@ HEIC/HEIF 照片先转成临时 JPEG：依次试 pillow-heif、`heif-convert`、
 创建当天，agent 用项目里的英文幻灯片跑过 `ocr.py`，EasyOCR 正常出字（b1cdd2d6）。
 随后完整跑了 26 张幻灯片，原始约 2806 词，修正后约 3065 词（同一会话）。
 PaddleOCR 当天还没安装，那条路径创建时没有测过（同一会话）。
+2026-12-25 用 PaddleOCR 3.7.0 测出 `ocr.py` 的中文路径一直报错，改完后中文 PNG、空白图和 HEIC 都能跑通。
 
 ## Out of Scope
 
@@ -88,7 +287,6 @@ Unlimited-OCR（百度的视觉大模型 OCR）：2026-07-22 讨论过，没有�
 ## Drawbacks
 
 HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-heif、`heif-convert` 或 ImageMagick 之一（ARD-F）。
-SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.py`（ARD-F）。
 一个文件夹只出一份 md 或 txt。2026-08-03 用户要过 md 加 Excel，还要按图片拆成多份（会话 8be9c74b），见 QUES-E。
 
 ## Risks and Mitigations
@@ -106,15 +304,16 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 | QUES-A | 要不要支持 HEIC 照片（PRD-A）？ | 支持，`ocr.py` 先转成 JPEG（ARD-F） | cicidi | no |
 | QUES-B | 触发词要不要加上"导成文档""转文字稿"等说法（PRD-F）？ | 已加照片转文字、pic 2 txt、把图片导成文档等（ARD-G） | cicidi | no |
 | QUES-C | auto 语言检测以哪个为准（PRD-C）？ | 以 `ocr.py` 为准：看名字里的汉字（ARD-H） | cicidi | no |
-| QUES-D | 要不要把 Unlimited-OCR 加为可选引擎（PRD-C）？ | agent 2026-07-22 建议暂不；用户未回复（1de9cb65） | cicidi | no |
-| QUES-E | 要不要支持 Excel 等输出，或把一个文件夹拆成多份文档（PRD-A）？ | 当前只出一份 md 或 txt | cicidi | no |
-| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 仍指向已不存在的 `~/project/skill-factory/` | cicidi | no |
-| QUES-G | 2026-07-18 用户选引擎的原始答案是什么（PRD-C、PRD-D）？ | 只有 agent 的复述，答案没有存档 | cicidi | no |
+| QUES-D | 要不要把 Unlimited-OCR 加为可选引擎（PRD-C）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加。照 agent 2026-07-22 的建议维持现状，两个引擎够用；以后有需要再开 | cicidi | no |
+| QUES-E | 要不要支持 Excel 等输出，或把一个文件夹拆成多份文档（PRD-A）？ | 当前只出一份 md 或 txt。留着：这是新功能，拆分的规则也只有用户知道。 | cicidi | no |
+| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已改为 `~/.claude/skills/pic-to-txt/ocr.py`（commit `de8083a`） | cicidi | no |
+| QUES-G | 2026-07-18 用户选引擎的原始答案是什么（PRD-C、PRD-D）？ | 只有 agent 的复述，答案没有存档。留着：这是只有用户记得的事实，不影响现在的做法。 | cicidi | no |
+| QUES-H | 不是 HEIC 的图片，什么时候用 `ocr.py`，什么时候用第 2 步的内联代码？`SKILL.md` 第 110 到 112 行说 `ocr.py` "handles the OCR heavy lifting"；第 159 到 160 行只说 HEIC 要用 `ocr.py`；第 162 到 189 行给的是两段内联代码 | 已定（agent 按用户 2026-12-25「别再问我了」定）：所有图片都用 `ocr.py`，`SKILL.md` 第 2 步的两段内联代码删掉；内联的 PaddleOCR 代码用的是旧接口，在 3.x 上跑不通 | cicidi | no |
 
 ## Reversibility
 
 所有改动都在 git 跟踪的 `personal-skills/pic-to-txt/` 里，用 `git revert` 即可撤回。
-已安装的副本要重跑 `install.sh` 才会同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -122,3 +321,8 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 和 ocr.py 写出 pic-to-txt 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | 按 ARD-F、G、H 改写 DSGN-A、E，Drawbacks，QUES-A、B、C |
+| 2026-12-13 | QUES-F 的答案更新到现状 |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：DSGN-D 写明中英混排不走 auto；`SKILL.md` 的 Language Selection 表把 mixed 从 auto 那一行移到 PaddleOCR 那一行；新增 QUES-H |
+| 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-D、H 已定，QUES-E、G 留着；`ocr.py` 改用 PaddleOCR 3.x 接口；DSGN-B、C、E 和 `SKILL.md` 同步改 |

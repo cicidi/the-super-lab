@@ -6,11 +6,11 @@ Reference: [github/spec-kit](https://github.com/github/spec-kit) (constitution �
 |---|---|---|
 | `/speckit.constitution` | **Create** (once per initiative) | Parent principles in **design** / **decision-history**, not a new “constitution.md” type |
 | `/speckit.specify` | **Map → Converge** | **PRD** (what/why) |
-| `/speckit.clarify` | **Map** interview | State / `CLAUDE.local.md`; optional **grill-with-docs** |
+| `/speckit.clarify` | **Map** interview | The wayfinder map issue (PIPE-D, ARD-CT); optional **research** (interview method) |
 | `/speckit.plan` | **Converge** | **design** (how/stack) |
 | `/speckit.tasks` | **Downstream** | **impl-plan** + **test-plan** (not standalone `tasks.md`) |
 | `/speckit.implement` | Out of spec harness | Code; **spec-pipeline** does not run implement |
 | `/speckit.checklist` / `analyze` | **spec-review** + TST-B | Mechanical MUST + future semantic judge |
 | `/speckit.converge` | **Converge** loop | **PIPE-E** in pipeline design |
 
-Quality gates in Spec Kit ≈ **run_spec_checks.py** before **spec-review**. Eval grill matrix: **`skills/spec-organize/tests/eval/TST-J-MATRIX.md`**.
+Quality gates in Spec Kit ≈ **run_spec_checks.py** before **spec-review**. Eval grill matrix: **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/eval/TST-J-MATRIX.md`**.

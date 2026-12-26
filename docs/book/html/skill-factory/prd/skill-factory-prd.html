@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>skill-factory PRD · prd · Spec Atlas</title>
+<title>skill-factory — 需求 · prd · Spec Atlas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../assets/styles.css">
 </head>
@@ -18,261 +18,229 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="skill-factory-prd.html" aria-current="page"><span class="tree-ord">1</span>skill-factory PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/skill-factory-decision-history.html"><span class="tree-ord">2</span>skill-factory — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/skill-factory-design.html"><span class="tree-ord">3</span>skill-factory Specification</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-skill-catalog.html">skill-factory — skill 目录、调用关系与共性问题</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-verify-upgrade.html">skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-why-and-anatomy.html">skill-factory — 为什么要做，一个 skill 怎么搭</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/skill-factory-impl-plan.html"><span class="tree-ord">4</span>skill-factory Implementation Plan</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/skill-factory-test-plan.html"><span class="tree-ord">5</span>skill-factory Test Plan</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/auto-tdd/design/auto-tdd-design.html">auto-tdd</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/prd/auto-tdd-prd.html"><span class="tree-ord">1</span>auto-tdd — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="tree-ord">2</span>auto-tdd — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/design/auto-tdd-design.html"><span class="tree-ord">3</span>auto-tdd — 测试驱动开发循环</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/bug/design/bug-design.html">bug</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/bug/prd/bug-prd.html"><span class="tree-ord">1</span>bug — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/bug/decision-history/bug-decision-history.html"><span class="tree-ord">2</span>bug — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/bug/design/bug-design.html"><span class="tree-ord">3</span>bug — 调试、报告与自愈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/prd/create-video-workflow-prd.html"><span class="tree-ord">1</span>create-video-workflow — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/decision-history/create-video-workflow-decision-history.html"><span class="tree-ord">2</span>create-video-workflow — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/design/create-video-workflow-design.html"><span class="tree-ord">3</span>create-video-workflow — 研究文档变内容</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/doc-protect/design/doc-protect-design.html">doc-protect</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/prd/doc-protect-prd.html"><span class="tree-ord">1</span>doc-protect — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/decision-history/doc-protect-decision-history.html"><span class="tree-ord">2</span>doc-protect — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/design/doc-protect-design.html"><span class="tree-ord">3</span>doc-protect — 锁住文档段落</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/domain-modeling/design/domain-modeling-design.html">domain-modeling</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/prd/domain-modeling-prd.html"><span class="tree-ord">1</span>domain-modeling — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/decision-history/domain-modeling-decision-history.html"><span class="tree-ord">2</span>domain-modeling — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/design/domain-modeling-design.html"><span class="tree-ord">3</span>domain-modeling — 领域模型与术语表</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/english-grammar-fix/design/english-grammar-fix-design.html">english-grammar-fix</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/prd/english-grammar-fix-prd.html"><span class="tree-ord">1</span>english-grammar-fix — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="tree-ord">2</span>english-grammar-fix — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/design/english-grammar-fix-design.html"><span class="tree-ord">3</span>english-grammar-fix — 英文语法修正</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/find-unknowns/design/find-unknowns-design.html">find-unknowns</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/prd/find-unknowns-prd.html"><span class="tree-ord">1</span>research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/decision-history/find-unknowns-decision-history.html"><span class="tree-ord">2</span>research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/find-unknowns/design/find-unknowns-design.html"><span class="tree-ord">3</span>research — 动手前找出未知</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/grill-with-docs/design/grill-with-docs-design.html">grill-with-docs</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/prd/grill-with-docs-prd.html"><span class="tree-ord">1</span>grill-with-docs — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="tree-ord">2</span>grill-with-docs — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/design/grill-with-docs-design.html"><span class="tree-ord">3</span>grill-with-docs — 带文档的拷问式访谈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/implement/design/implement-design.html">implement</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/implement/prd/implement-prd.html"><span class="tree-ord">1</span>implement — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/implement/decision-history/implement-decision-history.html"><span class="tree-ord">2</span>implement — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/implement/design/implement-design.html"><span class="tree-ord">3</span>implement — 按 spec 和 ticket 实现</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/luma-event-scout/design/luma-event-scout-design.html">luma-event-scout</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/prd/luma-event-scout-prd.html"><span class="tree-ord">1</span>luma-event-scout — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="tree-ord">2</span>luma-event-scout — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/design/luma-event-scout-design.html"><span class="tree-ord">3</span>luma-event-scout — Luma 湾区活动筛选</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/multi-model-team/design/multi-model-team-design.html">multi-model-team</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/prd/multi-model-team-prd.html"><span class="tree-ord">1</span>multi-model-team — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/decision-history/multi-model-team-decision-history.html"><span class="tree-ord">2</span>multi-model-team — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/design/multi-model-team-design.html"><span class="tree-ord">3</span>multi-model-team — 多模型团队编排</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/prd/pic-to-txt-prd.html"><span class="tree-ord">1</span>pic-to-txt — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/decision-history/pic-to-txt-decision-history.html"><span class="tree-ord">2</span>pic-to-txt — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/design/pic-to-txt-design.html"><span class="tree-ord">3</span>pic-to-txt — 截图转文字文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/prototype/design/prototype-design.html">prototype</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/prototype/prd/prototype-prd.html"><span class="tree-ord">1</span>prototype — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/prototype/decision-history/prototype-decision-history.html"><span class="tree-ord">2</span>prototype — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/prototype/design/prototype-design.html"><span class="tree-ord">3</span>prototype — 用完就扔的原型</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/skill/design/skill-design.html">skill</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/skill/prd/skill-prd.html"><span class="tree-ord">1</span>skill — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/skill/decision-history/skill-decision-history.html"><span class="tree-ord">2</span>skill — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/skill/design/skill-design.html"><span class="tree-ord">3</span>skill — Skill 管理入口</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-ingest/design/spec-ingest-design.html">spec-ingest</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/prd/spec-ingest-prd.html"><span class="tree-ord">1</span>spec-ingest — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="tree-ord">2</span>spec-ingest — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/design/spec-ingest-design.html"><span class="tree-ord">3</span>spec-ingest — 把已有信息分拣进 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-ticket/design/spec-ticket-design.html">spec-ticket</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/prd/spec-ticket-prd.html"><span class="tree-ord">1</span>spec-ticket — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="tree-ord">2</span>spec-ticket — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/design/spec-ticket-design.html"><span class="tree-ord">3</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/tmux-status-bar/design/tmux-status-bar-design.html">tmux-status-bar</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="tree-ord">1</span>tmux-status-bar — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/decision-history/tmux-status-bar-decision-history.html"><span class="tree-ord">2</span>tmux-status-bar — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/design/tmux-status-bar-design.html"><span class="tree-ord">3</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/to-spec/design/to-spec-design.html">to-spec</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/prd/to-spec-prd.html"><span class="tree-ord">1</span>to-spec — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/decision-history/to-spec-decision-history.html"><span class="tree-ord">2</span>to-spec — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/design/to-spec-design.html"><span class="tree-ord">3</span>to-spec — 把对话整理成 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/to-tickets/design/to-tickets-design.html">to-tickets</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/prd/to-tickets-prd.html"><span class="tree-ord">1</span>to-tickets — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/decision-history/to-tickets-decision-history.html"><span class="tree-ord">2</span>to-tickets — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/design/to-tickets-design.html"><span class="tree-ord">3</span>to-tickets — 把 spec 拆成执行工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/prd/transcribe-audio-prd.html"><span class="tree-ord">1</span>transcribe-audio — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/decision-history/transcribe-audio-decision-history.html"><span class="tree-ord">2</span>transcribe-audio — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/design/transcribe-audio-design.html"><span class="tree-ord">3</span>transcribe-audio — 本地显卡音频转文字</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/video-production-pip-style/design/video-production-pip-style-design.html">video-production-pip-style</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="tree-ord">1</span>video-production-pip-style — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/decision-history/video-production-pip-style-decision-history.html"><span class="tree-ord">2</span>video-production-pip-style — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/design/video-production-pip-style-design.html"><span class="tree-ord">3</span>video-production-pip-style — 画中画引用式视频制作指南</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/wayfinder/design/wayfinder-design.html">wayfinder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/prd/wayfinder-prd.html"><span class="tree-ord">1</span>wayfinder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/decision-history/wayfinder-decision-history.html"><span class="tree-ord">2</span>wayfinder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/design/wayfinder-design.html"><span class="tree-ord">3</span>wayfinder — 规划大任务的决策地图</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/youtube-research/design/youtube-research-design.html">youtube-research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/prd/youtube-research-prd.html"><span class="tree-ord">1</span>youtube-research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/decision-history/youtube-research-decision-history.html"><span class="tree-ord">2</span>youtube-research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/design/youtube-research-design.html"><span class="tree-ord">3</span>youtube-research — 从题目到视频稿 HTML</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/youtube-summarize/design/youtube-summarize-design.html">youtube-summarize</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/prd/youtube-summarize-prd.html"><span class="tree-ord">1</span>youtube-summarize — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/decision-history/youtube-summarize-decision-history.html"><span class="tree-ord">2</span>youtube-summarize — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/design/youtube-summarize-design.html"><span class="tree-ord">3</span>youtube-summarize — YouTube 视频转写与总结</a></li></ul></details></li></ul></details></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="skill-factory-prd.html" aria-current="page"><span class="tree-ord">1</span>skill-factory — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/skill-factory-decision-history.html"><span class="tree-ord">2</span>skill-factory — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/skill-factory-design.html"><span class="tree-ord">3</span>skill-factory — 设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-chain-before-spec.html">skill-factory — 写规格之前的 skill 链</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-chain-delivery.html">skill-factory — 从规格到代码的 skill 链</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-namespace.html">skill-factory — skill 的命名空间：包和前缀</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-skill-catalog.html">skill-factory — skill 目录、调用关系与共性问题</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-verify-upgrade.html">skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></li><li class="tree-leaf"><a class="tree-link" href="../design/skill-factory-design-why-and-anatomy.html">skill-factory — 为什么要做，一个 skill 怎么搭</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/skill-factory-impl-plan.html"><span class="tree-ord">4</span>skill-factory — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/skill-factory-test-plan.html"><span class="tree-ord">5</span>skill-factory — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/auto-tdd/design/auto-tdd-design.html">auto-tdd</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/prd/auto-tdd-prd.html"><span class="tree-ord">1</span>auto-tdd — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="tree-ord">2</span>auto-tdd — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/auto-tdd/design/auto-tdd-design.html"><span class="tree-ord">3</span>auto-tdd — 测试驱动开发循环</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/bug/design/bug-design.html">bug</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/bug/prd/bug-prd.html"><span class="tree-ord">1</span>bug — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/bug/decision-history/bug-decision-history.html"><span class="tree-ord">2</span>bug — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/bug/design/bug-design.html"><span class="tree-ord">3</span>bug — 调试、报告与自愈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/prd/create-video-workflow-prd.html"><span class="tree-ord">1</span>create-video-workflow — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/decision-history/create-video-workflow-decision-history.html"><span class="tree-ord">2</span>create-video-workflow — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/create-video-workflow/design/create-video-workflow-design.html"><span class="tree-ord">3</span>create-video-workflow — 研究文档变内容</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/doc-protect/design/doc-protect-design.html">doc-protect</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/prd/doc-protect-prd.html"><span class="tree-ord">1</span>doc-protect — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/decision-history/doc-protect-decision-history.html"><span class="tree-ord">2</span>doc-protect — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/doc-protect/design/doc-protect-design.html"><span class="tree-ord">3</span>doc-protect — 锁住文档段落</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/domain-modeling/design/domain-modeling-design.html">domain-modeling</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/prd/domain-modeling-prd.html"><span class="tree-ord">1</span>domain-modeling — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/decision-history/domain-modeling-decision-history.html"><span class="tree-ord">2</span>domain-modeling — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/domain-modeling/design/domain-modeling-design.html"><span class="tree-ord">3</span>domain-modeling — 领域模型与术语表</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/english-grammar-fix/design/english-grammar-fix-design.html">english-grammar-fix</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/prd/english-grammar-fix-prd.html"><span class="tree-ord">1</span>english-grammar-fix — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="tree-ord">2</span>english-grammar-fix — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/english-grammar-fix/design/english-grammar-fix-design.html"><span class="tree-ord">3</span>english-grammar-fix — 英文语法修正</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/grill-with-docs/design/grill-with-docs-design.html">grill-with-docs</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/prd/grill-with-docs-prd.html"><span class="tree-ord">1</span>grill-with-docs — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="tree-ord">2</span>grill-with-docs — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/grill-with-docs/design/grill-with-docs-design.html"><span class="tree-ord">3</span>grill-with-docs — 带文档的拷问式访谈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/implement/design/implement-design.html">implement</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/implement/prd/implement-prd.html"><span class="tree-ord">1</span>implement — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/implement/decision-history/implement-decision-history.html"><span class="tree-ord">2</span>implement — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/implement/design/implement-design-ticket-status.html"><span class="tree-ord">3</span>implement — ticket 状态：规则在哪里，两份记录，谁来把关</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/implement/design/implement-design.html">implement — 按 spec 和 ticket 实现</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/luma-event-scout/design/luma-event-scout-design.html">luma-event-scout</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/prd/luma-event-scout-prd.html"><span class="tree-ord">1</span>luma-event-scout — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="tree-ord">2</span>luma-event-scout — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/luma-event-scout/design/luma-event-scout-design.html"><span class="tree-ord">3</span>luma-event-scout — Luma 湾区活动筛选</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/multi-model-team/design/multi-model-team-design.html">multi-model-team</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/prd/multi-model-team-prd.html"><span class="tree-ord">1</span>multi-model-team — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/decision-history/multi-model-team-decision-history.html"><span class="tree-ord">2</span>multi-model-team — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/multi-model-team/design/multi-model-team-design.html"><span class="tree-ord">3</span>multi-model-team — 多模型团队编排</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/prd/pic-to-txt-prd.html"><span class="tree-ord">1</span>pic-to-txt — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/decision-history/pic-to-txt-decision-history.html"><span class="tree-ord">2</span>pic-to-txt — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/pic-to-txt/design/pic-to-txt-design.html"><span class="tree-ord">3</span>pic-to-txt — 截图转文字文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/prototype/design/prototype-design.html">prototype</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/prototype/prd/prototype-prd.html"><span class="tree-ord">1</span>prototype — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/prototype/decision-history/prototype-decision-history.html"><span class="tree-ord">2</span>prototype — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/prototype/design/prototype-design.html"><span class="tree-ord">3</span>prototype — 用完就扔的原型</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/research/design/research-design.html">research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/research/prd/research-prd.html"><span class="tree-ord">1</span>research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/research/decision-history/research-decision-history.html"><span class="tree-ord">2</span>research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/research/design/research-design.html"><span class="tree-ord">3</span>research — 动手前找出未知</a></li><li class="tree-leaf"><a class="tree-link" href="../features/research/impl-plan/research-impl-plan.html"><span class="tree-ord">4</span>research — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../features/research/test-plan/research-test-plan.html"><span class="tree-ord">5</span>research — 测试计划</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/skill-builder/design/skill-builder-design.html">skill-builder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/skill-builder/prd/skill-builder-prd.html"><span class="tree-ord">1</span>skill-builder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/skill-builder/decision-history/skill-builder-decision-history.html"><span class="tree-ord">2</span>skill-builder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/skill-builder/design/skill-builder-design.html"><span class="tree-ord">3</span>skill-builder — Skill 管理入口</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-ingest/design/spec-ingest-design.html">spec-ingest</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/prd/spec-ingest-prd.html"><span class="tree-ord">1</span>spec-ingest — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="tree-ord">2</span>spec-ingest — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ingest/design/spec-ingest-design.html"><span class="tree-ord">3</span>spec-ingest — 把已有信息分拣进 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-publish/design/spec-publish-design.html">spec-publish</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-publish/prd/spec-publish-prd.html"><span class="tree-ord">1</span>spec-publish — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-publish/decision-history/spec-publish-decision-history.html"><span class="tree-ord">2</span>spec-publish — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-publish/design/spec-publish-design.html"><span class="tree-ord">3</span>spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-review/design/spec-review-design.html">spec-review</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-review/prd/spec-review-prd.html"><span class="tree-ord">1</span>spec-review — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-review/decision-history/spec-review-decision-history.html"><span class="tree-ord">2</span>spec-review — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-review/design/spec-review-design.html"><span class="tree-ord">3</span>spec-review — 审查规格，验收做完的工作</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-ticket/design/spec-ticket-design.html">spec-ticket</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/prd/spec-ticket-prd.html"><span class="tree-ord">1</span>spec-ticket — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="tree-ord">2</span>spec-ticket — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-ticket/design/spec-ticket-design.html"><span class="tree-ord">3</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/spec-write/design/spec-write-design.html">spec-write</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-write/prd/spec-write-prd.html"><span class="tree-ord">1</span>spec-write — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-write/decision-history/spec-write-decision-history.html"><span class="tree-ord">2</span>spec-write — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-write/design/spec-write-design.html"><span class="tree-ord">3</span>spec-write — 写和改规格文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/tmux-status-bar/design/tmux-status-bar-design.html">tmux-status-bar</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="tree-ord">1</span>tmux-status-bar — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/decision-history/tmux-status-bar-decision-history.html"><span class="tree-ord">2</span>tmux-status-bar — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/tmux-status-bar/design/tmux-status-bar-design.html"><span class="tree-ord">3</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/to-spec/design/to-spec-design.html">to-spec</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/prd/to-spec-prd.html"><span class="tree-ord">1</span>to-spec — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/decision-history/to-spec-decision-history.html"><span class="tree-ord">2</span>to-spec — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-spec/design/to-spec-design.html"><span class="tree-ord">3</span>to-spec — 把对话整理成 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/to-tickets/design/to-tickets-design.html">to-tickets</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/prd/to-tickets-prd.html"><span class="tree-ord">1</span>to-tickets — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/decision-history/to-tickets-decision-history.html"><span class="tree-ord">2</span>to-tickets — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/to-tickets/design/to-tickets-design.html"><span class="tree-ord">3</span>to-tickets — 把 spec 拆成执行工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/prd/transcribe-audio-prd.html"><span class="tree-ord">1</span>transcribe-audio — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/decision-history/transcribe-audio-decision-history.html"><span class="tree-ord">2</span>transcribe-audio — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/transcribe-audio/design/transcribe-audio-design.html"><span class="tree-ord">3</span>transcribe-audio — 本地显卡音频转文字</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/video-production-pip-style/design/video-production-pip-style-design.html">video-production-pip-style</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="tree-ord">1</span>video-production-pip-style — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/decision-history/video-production-pip-style-decision-history.html"><span class="tree-ord">2</span>video-production-pip-style — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/video-production-pip-style/design/video-production-pip-style-design.html"><span class="tree-ord">3</span>video-production-pip-style — 画中画引用式视频制作指南</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/wayfinder/design/wayfinder-design.html">wayfinder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/prd/wayfinder-prd.html"><span class="tree-ord">1</span>wayfinder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/decision-history/wayfinder-decision-history.html"><span class="tree-ord">2</span>wayfinder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/wayfinder/design/wayfinder-design.html"><span class="tree-ord">3</span>wayfinder — 规划大任务的决策地图</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/youtube-research/design/youtube-research-design.html">youtube-research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/prd/youtube-research-prd.html"><span class="tree-ord">1</span>youtube-research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/decision-history/youtube-research-decision-history.html"><span class="tree-ord">2</span>youtube-research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-research/design/youtube-research-design.html"><span class="tree-ord">3</span>youtube-research — 从题目到视频稿 HTML</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/youtube-summarize/design/youtube-summarize-design.html">youtube-summarize</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/prd/youtube-summarize-prd.html"><span class="tree-ord">1</span>youtube-summarize — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/decision-history/youtube-summarize-decision-history.html"><span class="tree-ord">2</span>youtube-summarize — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/youtube-summarize/design/youtube-summarize-design.html"><span class="tree-ord">3</span>youtube-summarize — YouTube 视频转写与总结</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../features/import-media/design/import-media-design.html">import-media</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/import-media/design/import-media-design.html"><span class="tree-ord">3</span>import-media — 把 GoPro 和 Google Takeout 的照片视频导入照片盘</a></li></ul></details></li></ul></details></li></ul>
   </nav>
 </aside>
   <main class="content">
-    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>skill-factory</span> / <span>prd</span> / <span>skill-factory PRD</span></nav>
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>skill-factory</span> / <span>prd</span> / <span>skill-factory — 需求</span></nav>
     <article class="doc" data-doc="skill-factory/prd/skill-factory-prd">
       <header class="doc-head">
         <p class="eyebrow">skill-factory</p>
-        <h1>skill-factory PRD</h1>
+        <h1>skill-factory — 需求</h1>
         <p class="source">Canonical: docs/features/skill-factory/prd/skill-factory-prd.md</p>
       </header>
       
       <div class="doc-body">
-        <h2 id="skill-factory-prd">skill-factory PRD</h2>
-<p><strong>Change Log</strong></p>
-<div class="table-wrap"><table><thead><tr>
-<th>Version</th>
-<th>Date</th>
-<th>Author</th>
-<th>Description</th>
-</tr></thead><tbody>
-<tr>
-<td>1.0</td>
-<td>2026-07-24</td>
-<td>Team</td>
-<td>Initial PRD – based on 126 decisions covering skill creation/management/import workflows</td>
-</tr>
-</tbody></table></div>
-<hr>
+        <h2 id="skill-factory--需求">skill-factory — 需求</h2>
+<p>本篇讲 skill-factory 作为一个整体要做到什么。 怎么做见 <a href="../design/skill-factory-design.html">design</a>，决策见 <a href="../decision-history/skill-factory-decision-history.html">decision-history</a>，验收见 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a>，还没做的事见 <a href="../impl-plan/skill-factory-impl-plan.html">impl-plan</a>。 单个 skill 的需求写在它自己的子 feature 里，本篇不重复。</p>
 <h3 id="overview">Overview</h3>
-<p>skill-factory is a curated, framework-agnostic collection of AI agent skills, each packaged as a self-contained directory with a <code>SKILL.md</code> file. It is designed to be <strong>opencode-native</strong> – any SKILL.md-aware agent can copy, fork, or move a skill between projects without modification. The project serves:</p>
+<p>skill 是一个文件夹，里面有一份 <code>SKILL.md</code>，告诉 AI agent 遇到某类任务时按什么步骤做。 skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓库名是 <code>the-super-lab</code>。 它不绑定某一个 agent：任何读得懂 <code>SKILL.md</code> 的 agent 都能用，一个 skill 可以整个文件夹复制到别的项目里。</p>
+<p>它服务三类人：</p>
 <ul>
-<li><strong>AI agent developers</strong> who want to create, edit, and share reusable capabilities.</li>
-<li><strong>End users</strong> of AI assistants (e.g., Claude, opencode) who wish to extend agent behavior with proven, community-vetted skills.</li>
-<li><strong>Maintainers</strong> who oversee skill quality, consistency, and version control.</li>
+<li><strong>写 skill 的人</strong>，想创建、修改和分享可以重复使用的能力。</li>
+<li><strong>用 AI 助手的人</strong>，想用现成的、验证过的 skill 扩展助手的本领。</li>
+<li><strong>维护者</strong>，要管 skill 的质量、一致性和版本。</li>
 </ul>
-<p>The project has grown organically through 126 documented decisions, covering everything from skill creation workflows to import policies for external contributions. This PRD formalises the requirements for the platform itself.</p>
+<p>最初的想法和用户原话见 <a href="../design/skill-factory-design-why-and-anatomy.html">design 分篇</a> 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-G">DSGN-G</a>。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
+<p>下面的数字来自 2026-07-24 的第一版 PRD，那一版是从决策记录自动生成的，会话里找不到用户说这些数字的原话（出处 UNKNOWN）。 数字要不要保留，记在 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-C">QUES-C</a>。</p>
 <div class="table-wrap"><table><thead><tr>
-<th>Goal</th>
-<th>Success Metric</th>
+<th>目标</th>
+<th>成功指标</th>
+<th>2026-12-13 的情况</th>
 </tr></thead><tbody>
 <tr>
-<td><strong>Increase skill quantity</strong></td>
-<td>50+ production-ready skills within 6 months of PRD acceptance</td>
+<td>增加 skill 的数量</td>
+<td>PRD 通过后 6 个月内有 50 个以上能用的 skill；哪天算通过没有写，属于 UNKNOWN</td>
+<td>26 个</td>
 </tr>
 <tr>
-<td><strong>Maintain quality bar</strong></td>
-<td>&lt;5% rejection rate on pull requests due to format violations</td>
+<td>守住质量</td>
+<td>因格式问题被退回的 pull request 少于 5%</td>
+<td>没有统计过</td>
 </tr>
 <tr>
-<td><strong>Lower creation friction</strong></td>
-<td>Average time to first skill creation by a new contributor &lt; 30 min</td>
+<td>降低创建的门槛</td>
+<td>新贡献者做出第一个 skill 的平均时间少于 30 分钟</td>
+<td>没有测过</td>
 </tr>
 <tr>
-<td><strong>Adoption</strong></td>
-<td>20+ active forks / clones per month (external projects using skills)</td>
+<td>有人在用</td>
+<td>每月 20 个以上的 fork 或 clone</td>
+<td>fork 为 0；clone 没有统计</td>
 </tr>
 <tr>
-<td><strong>Self‑healing</strong></td>
-<td>80% of user corrections to skill output automatically trigger pattern injection into <code>CLAUDE.md</code></td>
+<td>从纠正中学习</td>
+<td>同类纠正重复出现时，能变成一条预防规则</td>
+<td>有流程，由用户决定何时运行，见 <a class="id-ref" href="#PRD-I">PRD-I</a></td>
 </tr>
 <tr>
-<td><strong>Reusability</strong></td>
-<td>100% of skills contain no hard‑coded absolute paths; all config stored in <code>~/.person_info.md</code> or environment variables</td>
+<td>可以重复使用</td>
+<td>没有写死的绝对路径；个人信息放在 <code>~/.person_info.md</code> 或环境变量里</td>
+<td>有 1 处写死的路径，见 impl-plan 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-D">IMPL-D</a></td>
 </tr>
 </tbody></table></div>
 <h3 id="user-stories">User Stories</h3>
 <ul>
-<li><strong>As a skill author</strong>, I want to scaffold a new skill using a guided 5‑phase workflow (<code>skill-create</code>) so that I produce a SKILL.md that follows the schema, includes examples, and deploys to the correct source repository.</li>
-<li><strong>As a skill maintainer</strong>, I want to edit an existing skill (<code>skill-edit</code>) with safety checks (source repo enforcement) and automatic deployment so that changes are version‑controlled and traceable.</li>
-<li><strong>As an external contributor</strong>, I want to import a SKILL.md from another project into the factory (<code>skill-import</code>) while preserving original authorship and metadata.</li>
-<li><strong>As an agent operator</strong>, I want to apply a skill to my current project simply by copying the directory, without worrying about dependency resolution or runtime environment.</li>
-<li><strong>As a quality engineer</strong>, I want to run automated tests (e.g., <code>auto-tdd</code>, <code>bug-hunt</code>) against skills to verify correctness before promotion.</li>
-<li><strong>As a documentation curator</strong>, I want the factory to automatically generate an <code>INDEX.md</code> with summaries and content type columns for all published skills.</li>
-<li><strong>As a power user</strong>, I want to aggregate decision logs and correction traces (<code>self-heal</code>, <code>self-analyze</code>) to continuously improve skill behaviour.</li>
+<li>作为写 skill 的人，我想用一个有引导的流程创建新 skill，这样产出的 <code>SKILL.md</code> 格式正确、带示例，并且存在正确的仓库里。</li>
+<li>作为维护者，我想修改已有的 skill 时先看到差异再保存，这样改动有版本记录、可以追查。</li>
+<li>作为外部贡献者，我想把别的项目的 skill 导入进来，同时保留原作者和出处。</li>
+<li>作为使用 agent 的人，我想复制一个文件夹就能用上一个 skill，不用管依赖和运行环境。</li>
+<li>作为关心质量的人，我想在合并之前自动检查每个 skill，发现格式错误和断掉的引用。</li>
+<li>作为找 skill 的人，我想在一个地方看到所有 skill 的名字、用途和出处。</li>
+<li>作为重度用户，我想让反复出现的纠正变成规则，这样同样的错误不再犯。</li>
 </ul>
 <h3 id="functional-requirements">Functional Requirements</h3>
-<h4 id="41-skill-lifecycle">4.1 Skill Lifecycle</h4>
+<p>优先级沿用第一版：P0 是必须有，P1 是应该有，P2 是以后再说。</p>
 <div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Priority</th>
-<th>Notes</th>
+<th>优先级</th>
+<th>需求</th>
 </tr></thead><tbody>
 <tr>
-<td>F1</td>
-<td><strong>Create</strong> – The system shall provide a <code>skill-create</code> workflow with 5 phases: (1) idea validation, (2) spec drafting, (3) precision &amp; examples (including legal‑clause bounds), (4) implementation, (5) deployment + source repo enforcement.</td>
 <td>P0</td>
-<td>Implemented; must remain stable.</td>
+<td><a class="id-ref" href="#PRD-A">PRD-A</a>、<a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-E">PRD-E</a>、<a class="id-ref" href="#PRD-G">PRD-G</a>、<a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-L">PRD-L</a>、<a class="id-ref" href="#PRD-O">PRD-O</a></td>
 </tr>
 <tr>
-<td>F2</td>
-<td><strong>Edit</strong> – The system shall provide a <code>skill-edit</code> workflow that validates the skill directory exists in the source repository before allowing modifications, then deploys changes automatically.</td>
-<td>P0</td>
-<td>Prevents drift.</td>
-</tr>
-<tr>
-<td>F3</td>
-<td><strong>Import</strong> – The system shall allow importing a SKILL.md from any external project while preserving original authorship, commit history, and license.</td>
 <td>P1</td>
-<td>Must handle merge conflicts gracefully.</td>
+<td><a class="id-ref" href="#PRD-C">PRD-C</a>、<a class="id-ref" href="#PRD-F">PRD-F</a>、<a class="id-ref" href="#PRD-I">PRD-I</a>、<a class="id-ref" href="#PRD-K">PRD-K</a>、<a class="id-ref" href="#PRD-N">PRD-N</a>、<a class="id-ref" href="#PRD-P">PRD-P</a></td>
 </tr>
 <tr>
-<td>F4</td>
-<td><strong>Delete / Archive</strong> – The system shall support removal of a skill with a deprecation notice and optional move to an <code>archived/</code> folder.</td>
 <td>P2</td>
-<td>Not yet implemented.</td>
+<td id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a></td>
+</tr>
+<tr>
+<td>第一版没有标，或者是后来提出的</td>
+<td><a class="id-ref" href="#PRD-H">PRD-H</a>、<a class="id-ref" href="#PRD-M">PRD-M</a>、<a class="id-ref" href="#PRD-Q">PRD-Q</a>、<a class="id-ref" href="#PRD-R">PRD-R</a>、<a class="id-ref" href="#PRD-S">PRD-S</a>、<a class="id-ref" href="#PRD-T">PRD-T</a>、<a class="id-ref" href="#PRD-U">PRD-U</a>、<a class="id-ref" href="#PRD-V">PRD-V</a></td>
 </tr>
 </tbody></table></div>
-<h4 id="42-skill-metadata--structure">4.2 Skill Metadata &amp; Structure</h4>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Priority</th>
-</tr></thead><tbody>
-<tr>
-<td>F5</td>
-<td>Every skill must contain a <code>SKILL.md</code> file with a defined schema (phases, input/output, examples, change log).</td>
-<td>P0</td>
-</tr>
-<tr>
-<td>F6</td>
-<td>Skill directories must follow a naming convention: no generic names, include type suffix (e.g., <code>-skill</code>, <code>-pipeline</code>).</td>
-<td>P1</td>
-</tr>
-<tr>
-<td>F7</td>
-<td>Configuration files (e.g., API keys, personal info) must be stored in <code>~/.person_info.md</code> or environment variables, never inside the skill directory.</td>
-<td>P0</td>
-</tr>
-<tr>
-<td>F8</td>
-<td>State files must be dated, append not overwrite, and include one of 10 allowed state types.</td>
-<td>P1</td>
-</tr>
-</tbody></table></div>
-<h4 id="43-quality-assurance">4.3 Quality Assurance</h4>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Priority</th>
-</tr></thead><tbody>
-<tr>
-<td>F9</td>
-<td>The factory must include a suite of test skills (e.g., <code>auto-tdd</code>, <code>bug-hunt</code>) that other skills can invoke for continuous testing.</td>
-<td>P1</td>
-</tr>
-<tr>
-<td>F10</td>
-<td>The factory must track user corrections via <code>self-heal</code> (writing to traces) and <code>self-analyze</code> (injecting patterns into <code>CLAUDE.md</code>).</td>
-<td>P1</td>
-</tr>
-<tr>
-<td>F11</td>
-<td>All skills must pass a format validator (e.g., <code>SKILL.md</code> lint, required sections, no broken relative links) before merge.</td>
-<td>P0</td>
-</tr>
-</tbody></table></div>
-<h4 id="44-documentation--navigation">4.4 Documentation &amp; Navigation</h4>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Priority</th>
-</tr></thead><tbody>
-<tr>
-<td>F12</td>
-<td>An <code>INDEX.md</code> shall be auto‑generated listing all skills with description, type, and content summary column.</td>
-<td>P1</td>
-</tr>
-<tr>
-<td>F13</td>
-<td>The project README must include a “How to Contribute” section referencing <code>skill-create</code> and <code>skill-import</code>.</td>
-<td>P0</td>
-</tr>
-<tr>
-<td>F14</td>
-<td>A decision log (<code>DECISIONS.md</code> or similar) shall be maintained with all 126+ historical decisions for traceability.</td>
-<td>P1</td>
-</tr>
-</tbody></table></div>
-<h4 id="45-automation--cicd">4.5 Automation &amp; CI/CD</h4>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Priority</th>
-</tr></thead><tbody>
-<tr>
-<td>F15</td>
-<td>On every pull request, run a pipeline that validates SKILL.md structure, checks for forbidden patterns (absolute paths, missing type suffix), and runs a quick smoke test against a sandbox agent.</td>
-<td>P1</td>
-</tr>
-<tr>
-<td>F16</td>
-<td>Deploy changes to the main branch only after successful validation and approval.</td>
-<td>P0</td>
-</tr>
-</tbody></table></div>
-<h3 id="non-functional-requirements">Non-Functional Requirements</h3>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Target / Constraint</th>
-</tr></thead><tbody>
-<tr>
-<td>N1   <strong>Portability</strong></td>
-<td>Skills must be self-contained; no runtime dependencies beyond a SKILL.md‑aware agent.</td>
-<td>100% of skills pass “copy, fork, move” test.</td>
-</tr>
-<tr>
-<td>N2   <strong>Security</strong></td>
-<td>Imported skills must be scanned for malicious patterns (e.g., command injection, environment variable theft).</td>
-<td>Scan before merge.</td>
-</tr>
-<tr>
-<td>N3   <strong>Scalability</strong></td>
-<td>The factory should support up to 500 skills without degradation of <code>INDEX.md</code> generation time.</td>
-<td>&lt; 1 sec per regeneration.</td>
-</tr>
-<tr>
-<td>N4   <strong>Maintainability</strong></td>
-<td>All skill creation/editing workflows must be themselves implemented as skills in the factory (e.g., <code>skill-create</code> is a skill).</td>
-<td>Yes – ensures self‑consistency.</td>
-</tr>
-<tr>
-<td>N5   <strong>Backward Compatibility</strong></td>
-<td>Skills created under a previous schema version must continue to work; schema migrations must be documented.</td>
-<td>Provide a <code>VERSION.md</code> per skill if needed.</td>
-</tr>
-<tr>
-<td>N6   <strong>Documentation</strong></td>
-<td>Every skill must include a <code>CHANGELOG.md</code> (or section in SKILL.md) and a meaningful description.</td>
-<td>Mandatory.</td>
-</tr>
-</tbody></table></div>
+<h4 id="skill-的一生">skill 的一生</h4>
+<p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 创建。</strong> 提供一个有引导的创建流程：先查有没有类似的，再起草，给用户看过才保存，最后跑检查。 具体步骤归 <a href="../features/skill-builder/prd/skill-builder-prd.html">skill-builder 的 PRD</a>（<a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-H">PRD-H</a>）。</p>
+<p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 修改。</strong> 修改只在源仓库里进行。目标 skill 必须已经存在；保存前给用户看差异。改动接近重写时转去创建。</p>
+<p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 导入。</strong> 可以从别的项目导入 skill。导入时保留原名、原作者、许可和带提交号的出处链接，并检查它依赖的文件和 skill 有没有一起导入。导入的 skill 放在单独的 <code>import-skills/</code>，带上原作者的许可文件；没有许可证的不导入。</p>
+<p><strong><a class="id-ref" href="#PRD-D">PRD-D</a> 退役。</strong> 不再用的 skill 可以移除。移除之前先说明它要废弃、由谁取代；也可以不删，移到 <code>archived/</code> 文件夹。移除时要同时处理三个地方：源仓库里的文件夹、引用它的文档、已经装到各个工具里的副本。它的规格留下并标明已废弃。</p>
+<h4 id="skill-的样子">skill 的样子</h4>
+<p><strong><a class="id-ref" href="#PRD-E">PRD-E</a> 格式。</strong> 每个 skill 有一份 <code>SKILL.md</code>。开头的元数据有 <code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code> 五个字段；正文说明什么时候用、什么时候不用、按什么步骤做。</p>
+<p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 命名。</strong> 名字全小写、用连字符连接，说明做什么事，不用笼统的词。<code>name</code> 字段和文件夹名一致。导入的 skill 保留原名。</p>
+<p><strong><a class="id-ref" href="#PRD-G">PRD-G</a> 配置和隐私。</strong> 密钥和个人信息不写进 skill 文件夹，放在 <code>~/.person_info.md</code> 或环境变量里。</p>
+<p><strong><a class="id-ref" href="#PRD-H">PRD-H</a> 可以整个搬走。</strong> 除了一个读得懂 <code>SKILL.md</code> 的 agent，skill 不要求别的运行环境。确实需要外部工具（例如 Playwright、Whisper）时，在 <code>SKILL.md</code> 里写明。</p>
+<h4 id="质量">质量</h4>
+<p><strong><a class="id-ref" href="#PRD-I">PRD-I</a> 从纠正中学习。</strong> 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 <code>CLAUDE.md</code> 的预防规则。</p>
+<p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 自动检查。</strong> 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。改到 skill 的 pull request 都自动跑。</p>
+<p><strong><a class="id-ref" href="#PRD-K">PRD-K</a> 帮助测试的 skill。</strong> 工厂里有帮助别的工作做测试的 skill，供其他 skill 调用。</p>
+<p><strong><a class="id-ref" href="#PRD-L">PRD-L</a> 通过检查并经过批准才合并。</strong> 改动走 pull request，检查通过并且用户同意后，才进入 master 分支。</p>
+<p><strong><a class="id-ref" href="#PRD-M">PRD-M</a> 导入内容的安全。</strong> 导入的 skill 在合并前要查有没有恶意内容，例如注入命令、读取环境变量里的密钥。</p>
+<h4 id="文档和分发">文档和分发</h4>
+<p><strong><a class="id-ref" href="#PRD-N">PRD-N</a> 目录。</strong> 有一处列出所有 skill，写明名字、用途，以及是不是导入的。它由脚本生成，不靠手写。</p>
+<p><strong><a class="id-ref" href="#PRD-O">PRD-O</a> 贡献说明。</strong> README 告诉别人怎样创建和导入 skill。</p>
+<p><strong><a class="id-ref" href="#PRD-P">PRD-P</a> 决策有记录。</strong> 决策、理由和被否决的方案都能查到，旧决策不删。</p>
+<p><strong id="PRD-Q"><a id="prd-q"></a><a class="id-ref" href="#PRD-Q">PRD-Q</a> 每个 skill 有规格。</strong> 每个 skill 有自己的需求、设计和决策文档，和整个项目的文档一起做成可以浏览的网页（用户 2026-10-30，会话 d5833bbe）。设计文档里有流程图，画出这个 skill 的每一步和每个分支；改 skill 先改规格（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）。</p>
+<p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a> 一处修改，装进三个工具。</strong> 源仓库是唯一的源头。改完以后，同一份 skill 部署到 Claude Code、OpenCode 和 Cursor（用户 2026-09-24，会话 ef7cf4dd）。</p>
+<p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a> 归属边界。</strong> 和 walter-worker 运行有关的 skill 放在 walter-worker，其余的放在这里（用户 2026-08-02，会话 b682481a）。</p>
+<p><strong><a class="id-ref" href="#PRD-T">PRD-T</a> 自己造自己。</strong> 创建、修改、导入 skill 的流程，本身也是工厂里的 skill。</p>
+<p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 收进常用的本地 skill。</strong> 一个只在本机的 skill 被调用超过 10 次，就收进 <code>personal-skills/</code>（用户 2026-07-24，会话 71979623）。</p>
+<p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> 名字带出处。</strong> 在支持的工具里，skill 的名字前面带着它所属的包名，看得出是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
-<li><strong>Defining the full set of skills</strong> – The PRD covers the platform, not the content of individual skills. Existing skills (e.g., <code>youtube‑research‑pipeline</code>, <code>luma-event-scout</code>) are examples, not requirements.</li>
-<li><strong>Building a runtime agent</strong> – skill-factory does not ship its own AI agent; it relies on external SKILL.md‑aware agents (e.g., Claude via opencode).</li>
-<li><strong>Skill marketplace or registry</strong> – No centralised discovery beyond the factory’s own directory; no monetisation or licensing enforcement.</li>
-<li><strong>Runtime dependency management</strong> – Skills may assume certain tools (e.g., Playwright, Whisper), but the factory does not manage installation.</li>
-<li><strong>Hosting a skill execution sandbox</strong> – The factory is a static collection; it does not provide a cloud execution environment.</li>
-<li><strong>Multi‑language support</strong> – All skills are currently English‑only; internationalisation is deferred.</li>
-<li><strong>Formal verification of skill correctness</strong> – Quality relies on testing skills (<code>auto-tdd</code>, <code>bug-hunt</code>) but not external theorem proving.</li>
+<li><strong>规定要有哪些 skill。</strong> 本篇讲平台，不讲某个 skill 的内容。</li>
+<li><strong>自带一个 AI agent。</strong> 工厂依赖外部的 agent，例如 Claude Code 和 OpenCode。</li>
+<li><strong>市场或注册中心。</strong> 除了本仓库的目录，没有别的发现渠道，也不收费、不强制许可。</li>
+<li><strong>管理运行时依赖。</strong> skill 可以要求某些工具，但工厂不负责安装它们。</li>
+<li><strong>托管运行环境。</strong> 工厂是一批静态文件，不提供云端执行。</li>
+<li><strong>形式化验证。</strong> 质量靠脚本检查、测试和人审，不做数学证明。</li>
+<li><strong>规格文档怎么写。</strong> 由 <a href="../../spec-driven-development/prd/spec-driven-development-prd.html">spec-driven-development</a> 规定。</li>
 </ul>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>UNKNOWN：本 feature 的文档没有记录所需的人力、时间或预算。</p>
+<ul>
+<li><strong>限制：</strong> 仓库是公开的，所以密钥、个人信息和公司内部信息都不能写进来（<a class="id-ref" href="#PRD-G">PRD-G</a>）。只能在源仓库里改，不能改已安装的副本。</li>
+<li><strong>偏好：</strong> 一个 skill 一个文件夹，只留一个版本，改动历史放在 git 里（用户 2026-06-10，会话 ses_14bdec5d）。</li>
+<li><strong>时间：</strong> 除了上面 50 个 skill 的期限，没有记录别的期限，属于 UNKNOWN。</li>
+<li><strong>资源：</strong> 每次创建、修改、导入都要用户看一遍。人力和预算没有记录，属于 UNKNOWN。</li>
+<li><strong>工具：</strong> git 和 GitHub；Python 3 和 PyYAML，用来跑检查；walter-worker 的安装脚本，用来分发。</li>
+</ul>
+<h3 id="附录旧编号对照">附录：旧编号对照</h3>
+<p>2026-12-13 以前，本篇用 F1 到 F16、N1 到 N6 编号。下表说明每一条去了哪里。 “划掉”的内容和理由见 decision-history 的 <a href="../decision-history/skill-factory-decision-history.html#ard-f">ARD-F</a>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>旧编号</th>
+<th>现在</th>
+<th>旧编号</th>
+<th>现在</th>
+</tr></thead><tbody>
+<tr>
+<td>F1 创建</td>
+<td id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a></td>
+<td>F12 INDEX.md</td>
+<td id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a></td>
+</tr>
+<tr>
+<td>F2 修改</td>
+<td id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a></td>
+<td>F13 README 贡献说明</td>
+<td id="PRD-O"><a id="prd-o"></a><a class="id-ref" href="#PRD-O">PRD-O</a></td>
+</tr>
+<tr>
+<td>F3 导入</td>
+<td id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a></td>
+<td>F14 决策日志</td>
+<td id="PRD-P"><a id="prd-p"></a><a class="id-ref" href="#PRD-P">PRD-P</a></td>
+</tr>
+<tr>
+<td>F4 删除或归档</td>
+<td><a class="id-ref" href="#PRD-D">PRD-D</a></td>
+<td>F15 PR 流水线</td>
+<td><a class="id-ref" href="#PRD-J">PRD-J</a>；在沙盒里试跑一项划掉</td>
+</tr>
+<tr>
+<td>F5 SKILL.md 结构</td>
+<td id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a></td>
+<td>F16 验证后合并</td>
+<td id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a></td>
+</tr>
+<tr>
+<td>F6 命名</td>
+<td><a class="id-ref" href="#PRD-F">PRD-F</a>；类型后缀划掉</td>
+<td>N1 可移植</td>
+<td id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a></td>
+</tr>
+<tr>
+<td>F7 配置存放</td>
+<td id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a></td>
+<td>N2 安全</td>
+<td id="PRD-M"><a id="prd-m"></a><a class="id-ref" href="#PRD-M">PRD-M</a></td>
+</tr>
+<tr>
+<td>F8 state 文件</td>
+<td>划掉，归 SDD 管</td>
+<td>N3 规模</td>
+<td>划掉</td>
+</tr>
+<tr>
+<td>F9 测试用的 skill</td>
+<td id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a></td>
+<td>N4 可维护</td>
+<td id="PRD-T"><a id="prd-t"></a><a class="id-ref" href="#PRD-T">PRD-T</a></td>
+</tr>
+<tr>
+<td>F10 自愈</td>
+<td id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a></td>
+<td>N5 向后兼容</td>
+<td>划掉</td>
+</tr>
+<tr>
+<td>F11 格式校验</td>
+<td id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a></td>
+<td>N6 每个 skill 的 CHANGELOG</td>
+<td>划掉</td>
+</tr>
+</tbody></table></div>
+<p><a class="id-ref" href="#PRD-Q">PRD-Q</a>、<a class="id-ref" href="#PRD-R">PRD-R</a>、<a class="id-ref" href="#PRD-S">PRD-S</a>、<a class="id-ref" href="#PRD-U">PRD-U</a>、<a class="id-ref" href="#PRD-V">PRD-V</a> 是用户后来提出的，旧版没有。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
 <th>Change</th>
 </tr></thead><tbody>
 <tr>
-<td>Date</td>
-<td>Change</td>
+<td>2026-07-24</td>
+<td>1.0: Initial PRD – based on 126 decisions covering skill creation/management/import workflows</td>
 </tr>
 <tr>
 <td>2026-07-26</td>
@@ -280,11 +248,23 @@
 </tr>
 <tr>
 <td>2026-09-25</td>
-<td>Added frontmatter; normalized section names to the standard; moved Change Log to the end</td>
+<td>加上 frontmatter；章节名改成标准写法；Change Log 移到最后</td>
 </tr>
 <tr>
 <td>2026-11-24</td>
 <td>补齐标准要求的小节（指向已有内容，不新增事实）</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>按现在的实现重写：改用 <a class="id-ref" href="#PRD-A">PRD-A</a> 到 <a class="id-ref" href="#PRD-U">PRD-U</a>，加 4 条用户后来提出的需求，划掉不再成立的几条（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td><a class="id-ref" href="#PRD-C">PRD-C</a>：导入的放在 <code>import-skills/</code>，没有许可证的不导入（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 <a class="id-ref" href="#PRD-V">PRD-V</a>：名字带出处（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
@@ -292,7 +272,7 @@
     <nav class="pager" aria-label="Previous and next"><span></span><a class="next" href="../decision-history/skill-factory-decision-history.html"><span class="label">Next</span>skill-factory — Decision History</a></nav>
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · build 15</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
 <script src="../../assets/app.js"></script>

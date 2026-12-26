@@ -47,6 +47,8 @@ while the main screen shows external content:
 > disappears — it stays visible reacting to content, which creates a
 > personal connection even during heavy citation segments.
 
+Spec: `docs/features/skill-factory/features/video-production-pip-style/design/video-production-pip-style-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## Analysis Source
 
 This skill is based on frame-by-frame analysis (185 frames @ 1/10s) of:
@@ -351,8 +353,8 @@ If you want a **green backdrop** as your signature brand color:
 - **Busy background:** If there's content AND PiP, the background behind
   PiP should not have competing text/faces in that corner.
 - **One citation per minute:** The style demands HIGH citation density.
-- **No speaker reaction:** In PiP, nod, react, gesture — you're still
-  the presenter, not a passive face in the corner.
+- **No speaker reaction:** In PiP, nod, react with your face, and move your upper
+  body (your hands are outside the circle) — you're still the presenter, not a passive face in the corner.
 
 ## Exit Criteria
 
@@ -361,8 +363,16 @@ The video is complete when:
 2. Every citation has a visible source label
 3. PiP animations are smooth (not jarring)
 4. Audio is clean (no background noise, consistent levels)
-5. The final export plays correctly at 1080p
+5. The final export plays correctly at the resolution you exported (1080p or 4K)
 6. Total runtime matches the planned script length
+
+If one is not met, go back to the step that produces it, fix it, export again,
+and check the list from the top:
+- 1 or 3: Phase 4 (PiP edit)
+- 2: Phase 5, step 3 (source labels)
+- 4: Phase 5, step 1; if the noise is in the recording, record that part again
+- 5: Phase 5, step 6 (export)
+- 6: tell the user the difference and ask whether to trim (Phase 4) or accept it
 
 ## Companion Resources
 

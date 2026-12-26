@@ -6,13 +6,17 @@ commit message:
 
   tracker  a `Tracker:` line naming the map issue or ticket this work belongs
            to: `owner/repo#12` (or `#12`), a GitHub issue URL, a Jira key such as
-           `SDD-12`, or `local:<path>` of an existing local map or ticket file
+           `SDD-12`, or `local:<path>` of an existing local map or ticket file, inside
+           the repo or under the local tracker `~/.coworker/tracker/` (walter-worker
+           install-and-uninstall DSGN-E)
   review   a `Spec-Review:` line: the path of a review report under a
            `raw/review/` directory, or `skipped by user`
 
 Adding, changing, renaming and deleting a spec doc all count. A doc whose only
 change is its frontmatter `version:` line does not: tools/build_spec_skills.py
-stamps that line on every build. The gates check that the record exists, not
+stamps that line on every build. A commit that only sets the status of tasks and
+the results of tests (DSGN-E) needs no `Spec-Review:` line (ARD-DE); it still
+needs the `Tracker:` line. The gates check that the record exists, not
 that it is good.
 
 Usage (called by tools/git-hooks/commit-msg):
@@ -60,6 +64,18 @@ def _only_version_stamp(doc: Path) -> bool:
     return old != new and _without_version(old) == _without_version(new)
 
 
+def _only_marks(doc: Path) -> bool:
+    """True when the staged `doc` differs from HEAD only in task status and test results, and the new ones are well formed."""
+    try:
+        old, new = _git("show", f"HEAD:{doc}"), _git("show", f":{doc}")
+    except subprocess.CalledProcessError:
+        return False  # added, deleted or renamed
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/spec-organize/tests"))
+    from checks.marks import without_marks
+
+    return without_marks(_without_version(old)) == without_marks(_without_version(new), well_formed=True)
+
+
 def _without_version(text: str) -> str:
     front = re.match(r"---\n(.*?\n)---(\n|$)", text, re.S)
     if not front:
@@ -79,7 +95,8 @@ def check_tracker(root: Path, message: str) -> list[str]:
     hint = [
         "add a line naming the map issue or ticket this work belongs to (ARD-CT):",
         "  Tracker: cicidi/agent-job-tracker#12",
-        "  Tracker: local:<path of an existing local map or ticket file>   (offline only)",
+        "  Tracker: local:<path of an existing local map or ticket file>   (offline only;",
+        "           in the repo or under ~/.coworker/tracker/)",
     ]
     if not found:
         return ["this commit changes spec docs and its message has no `Tracker:` line.", *hint]
@@ -87,16 +104,20 @@ def check_tracker(root: Path, message: str) -> list[str]:
     if TRACKER_REF.match(value):
         return []
     if value.startswith("local:"):
-        path = Path(value[len("local:"):].strip())
+        path = Path(value[len("local:"):].strip()).expanduser()
         if path.parts and not path.is_absolute():
             full = (root / path).resolve()
             if full.is_relative_to(root.resolve()) and full.is_file():  # may be gitignored, never outside the repo
+                return []
+        if path.is_absolute():
+            tracker = (Path.home() / ".coworker/tracker").resolve()  # the local tracker folder (DSGN-E)
+            if path.resolve().is_relative_to(tracker) and path.is_file():
                 return []
     return [f"`Tracker: {value}`: not an issue reference or an existing local file.", *hint]
 
 
 def check_review(root: Path, message: str) -> list[str]:
-    if not staged_spec_docs():
+    if all(_only_marks(doc) for doc in staged_spec_docs()):
         return []
     found = REVIEW_LINE.search(_message_body(message))
     if not found:

@@ -17,22 +17,28 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | Skill | Description |
 |-------|-------------|
 | [auto-tdd](skills/auto-tdd/) | Test-driven development with multi-agent TDD loop — red-green-refactor or full continuous loop |
-| [bug](skills/bug/) | Debugging, bug reporting, and self-healing loop management |
-| [doc-organize](skills/doc-organize/) | Document placement, naming, INDEX.md maintenance, and merge conflict resolution |
-| [doc-review](skills/doc-review/) | Adversarial design/spec review or work completion verification |
-| [domain-modeling](skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | 🔗 |
+| [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
 | [english-grammar-fix](skills/english-grammar-fix/) | Auto-correct minor English grammar errors in AI responses |
-| [grill-with-docs](skills/grill-with-docs/) | Relentless interview to sharpen a plan or design with inline documentation | 🔗 |
-| [implement](skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | 🔗 |
-| [multi-model-team](skills/multi-model-team/) | Decompose large tasks into subtasks executed by specialized workers |
-| [prototype](skills/prototype/) | Build throwaway prototypes to answer design questions | 🔗 |
-| [research](skills/research/) | Surface unknowns before coding; go from vague idea to concrete design |
-| [skill](skills/skill/) | Skill lifecycle — create, edit, import, list skills |
+| [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
+| [skill-builder](skills/skill-builder/) | Skill lifecycle — create, edit, import, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
+| [spec-organize](skills/spec-organize/) | Not an entry skill: holds the spec standard (`SPEC-STANDARD.md`), the checks, and the organize modes as reference |
+| [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: holds the phase notes and checklists as reference |
+| [spec-publish](skills/spec-publish/) | Deploy each project's spec HTML site to the coworker dashboard website on this machine (`localhost:8099/specs/`) |
+| [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |
-| [wayfinder](skills/wayfinder/) | Plan work too large for one agent session via decision briefs on the issue tracker | 🔗 |
+| [spec-write](skills/spec-write/) | Draft or edit committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
 
-🔗 = imported from [mattpocock/skills](https://github.com/mattpocock/skills)
+### Imported Skills (`import-skills/`)
+
+Written by other people and kept apart from our own for their copyright. Each folder has the author's `LICENSE`, and `SKILL.md` names the author and the source. They install to the same place as the rest.
+
+| Skill | Description | Source |
+|-------|-------------|--------|
+| [domain-modeling](import-skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [implement](import-skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [prototype](import-skills/prototype/) | Build throwaway prototypes to answer design questions | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [wayfinder](import-skills/wayfinder/) | Plan work too large for one agent session via decision briefs on the issue tracker | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
 
 ### Personal Skills (`personal-skills/`)
 
@@ -40,6 +46,7 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 |-------|-------------|
 | [create-video-workflow](personal-skills/create-video-workflow/) | Convert research documents into audience-tailored content — presentations, videos, websites |
 | [doc-protect](personal-skills/doc-protect/) | Protect sections of documents from AI edits |
+| [import-media](personal-skills/import-media/) | Copy new photos and videos from a GoPro and from Google Takeout packages onto the photo disk, checked and recorded |
 | [luma-event-scout](personal-skills/luma-event-scout/) | Scout AI/tech events on Luma in the Bay Area with advanced filtering |
 | [pic-to-txt](personal-skills/pic-to-txt/) | Convert a folder of screenshot images into a clean text document via OCR |
 | [tmux-status-bar](personal-skills/tmux-status-bar/) | Set up tmux status bar with session, git, and feature info |
@@ -64,7 +71,9 @@ Source Repo (~/project/the-super-lab/) → git push → Deployed Copy → IDE Co
 git clone https://github.com/cicidi/the-super-lab.git ~/project/the-super-lab
 ```
 
-To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`.
+In Claude Code, the skills come as plugins from walter-worker's marketplace: `the-super-lab` (`skills/`) and `mattpocock-skills` (`import-skills/`, the skills imported from mattpocock/skills) are installed with walter-worker, and `the-super-lab-personal` (`personal-skills/`) only when you install it (`claude plugin install the-super-lab-personal@walter-worker`). Plugin skills carry the prefix of their package, for example `/the-super-lab:spec-write` and `/mattpocock-skills:wayfinder`; the bare name still works.
+
+To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`. The install script must be from 2026-12-14 or later: an older one does not know `import-skills/` and removes the installed copies of those skills.
 
 ## Testing
 
@@ -80,12 +89,12 @@ CI runs it on every push and pull request (`.github/workflows/skills-check.yml`)
 git config core.hooksPath tools/git-hooks
 ```
 
-The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Before a push, it checks that the deepseek judgments under `skills/spec-organize/tests/judgments/` match the commit being pushed. The judged corpus includes the checkers, so even a one-line checker edit makes them stale, and SDD mechanical then fails in CI. When they are stale, the hook re-runs `tools/judge_deepseek.py` (needs `DEEPSEEK_API_KEY`), runs the full gate, commits the refreshed verdicts and stops the push; push again. Bypass once: `git push --no-verify`.
+The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Before a push, it checks that the judgments under `skills/spec-organize/tests/judgments/` match the commit being pushed. The judged corpus includes the checkers, so even a one-line checker edit makes them stale, and SDD mechanical then fails in CI. When they are stale, the hook re-runs `tools/judge_claude.py` (needs the `claude` CLI, signed in), runs the full gate, commits the refreshed verdicts and stops the push; push again. When an item does not pass, it leaves the fresh verdicts uncommitted in the working tree for Claude's audit instead. Bypass once: `git push --no-verify`.
 
 ## Conventions
 
-See [CONVENTIONS.md](CONVENTIONS.md) for the project's conventions.
+The rules for writing a skill are in [CONVENTIONS.md](CONVENTIONS.md).
 
 ## License
 
-MIT — see LICENSE file.
+MIT — see LICENSE file. Each skill in `import-skills/` keeps the licence of its own author, in the `LICENSE` file beside it.

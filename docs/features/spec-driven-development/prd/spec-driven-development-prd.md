@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.32"
+version: "1.0.50"
 last_verified: 2026-11-24
 ---
 
@@ -118,7 +118,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-C**：AI 每次改 `docs/` 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。更大的改动拆成多次；确实需要一次大改（restructure）时，必须有人明确授权，并记一条 ARD。
 
-**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。各类文档的具体上限见 document-standard 的 DSGN-B。
+**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。Mermaid 流程图代码块里的行不计入（[ARD-DH](../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里那张未决问题表的行也不计入（[ARD-DJ](../decision-history/spec-driven-development-decision-history.md#ard-dj)）。各类文档的具体上限见 document-standard 的 DSGN-B。
 
 **PRD-E**：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 DSGN-B。
 
@@ -130,7 +130,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-I**：每项改动都要能验证。实在验证不了的，在 spec 里标为 `Unverified` 并写明原因；标了的项不作为 test-plan 的通过条件。
 
-**PRD-J**：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里，见 pipeline design 的 PIPE-H（ARD-CT、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+**PRD-J**：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。新会话一开始就拿到交接和固定信息，不用问用户背景（ARD-DD）。细则见 pipeline design 的 PIPE-H（ARD-CT、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
 **PRD-K**：适用范围不限于软件，任何有门槛的难题都用同一套 spec。四个例子：盖 shed（合规、成本、施工）、北京旅游（行程、住宿、风险、预算）、看懂一道著名数学题（零基础一步步学）、分析一只股票（基本面、财报、新闻，每个结论有依据）。这四个例子不在本仓库建 gold（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
@@ -156,8 +156,8 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 ## Resources Needed
 
-- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `deepseek-flash` API，以及发布网站用的 GitHub Actions 和 GitHub Pages（[ARD-CD](../decision-history/spec-driven-development-decision-history.md#ard-cd)）。
-- 评测需要 `deepseek-flash` 的 API，以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
+- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `claude` CLI（ARD-DG），以及检查网站用的 GitHub Actions；网站部署在本机（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。
+- 评测需要登录好的 `claude` CLI（Claude Haiku，ARD-DG），以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
 进入下游前，PRD 要写清的五项（pipeline design 的 PIPE-E-B）：
 
@@ -166,7 +166,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 限制 | 每次改动不超过 10 行并且不超过 200 字符（PRD-C）；文档行数有上限（PRD-D） |
 | 偏好 | not apply |
 | 时间 | not apply |
-| 资源 | 上面列出的 `deepseek-flash` API 和评测费用 |
+| 资源 | 上面列出的 `claude` CLI 和评测费用 |
 | 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、发布网站的 GitHub Actions |
 
 ## Change Log
@@ -200,3 +200,9 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 2026-11-24 | 第 13 轮审查后：写明复核结论文件 judgments/ 要提交 |
 | 2026-11-24 | 第 15 轮审查后：PRD-J 写明由 wayfinder 询问审查 |
 | 2026-12-07 | PRD-J：进度和交接改记在私有 tracker（ARD-CT） |
+| 2026-12-13 | Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA） |
+| 2026-12-14 | PRD-J：没有 feature 不能改文件，交接由 hook 补写（ARD-DB、ARD-DC） |
+| 2026-12-14 | PRD-J：新会话一开始就拿到交接和固定信息（ARD-DD） |
+| 2026-12-16 | 限制和资源：评测改用 `claude` CLI 的 Claude Haiku，不再用 DeepSeek 的 API（ARD-DG） |
+| 2026-12-25 | PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH） |
+| 2026-12-25 | PRD-D：未决问题清单的表不计入行数上限（ARD-DJ） |

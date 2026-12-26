@@ -3,8 +3,8 @@
 Score 2 has no fixed floor (ARD-R): a human compares it with the previous run of
 the same gold version; run results are not committed, except `judgments/` (ARD-CJ).
 
-Verdicts come from `judgments/*-deepseek-flash.yaml`, written by
-tools/judge_deepseek.py: 5 independent runs, at least 4 agreeing (ARD-CJ).
+Verdicts come from `judgments/*-claude-haiku.yaml`, written by
+tools/judge_claude.py: 5 independent runs, at least 4 agreeing (ARD-CJ).
 """
 
 import re

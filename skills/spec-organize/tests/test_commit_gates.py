@@ -78,6 +78,29 @@ def test_tracker_line_with_an_existing_local_file_passes(repo):
     assert _tracker(repo, "docs: change\n\nTracker: local:.scratch/sdd/map.md\n").returncode == 0
 
 
+@pytest.mark.parametrize("value", ["~/.coworker/tracker/sdd/map.md", "$HOME_ABS/.coworker/tracker/sdd/map.md"])
+def test_tracker_line_with_a_file_in_the_local_tracker_passes(repo, tmp_path, monkeypatch, value):
+    """The local tracker lives in ~/.coworker/tracker/, outside every repo (walter-worker DSGN-E)."""
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    (home / ".coworker/tracker/sdd").mkdir(parents=True)
+    (home / ".coworker/tracker/sdd/map.md").write_text("x\n", encoding="utf-8")
+    _stage(repo, DOC)
+    value = value.replace("$HOME_ABS", str(home))
+    assert _tracker(repo, f"docs: change\n\nTracker: local:{value}\n").returncode == 0
+
+
+@pytest.mark.parametrize("value", ["~/.coworker/tracker/sdd/none.md", "~/.coworker/other.md", "~/.coworker/tracker/../x.md"])
+def test_tracker_line_outside_or_missing_in_the_local_tracker_is_stopped(repo, tmp_path, monkeypatch, value):
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    (home / ".coworker/tracker").mkdir(parents=True)
+    (home / ".coworker/other.md").write_text("x\n", encoding="utf-8")
+    (home / ".coworker/x.md").write_text("x\n", encoding="utf-8")
+    _stage(repo, DOC)
+    assert _tracker(repo, f"docs: change\n\nTracker: local:{value}\n").returncode == 1
+
+
 @pytest.mark.parametrize("value", ["local:.scratch/none.md", "local:/etc/hostname", "local:", "see map", "#", "local:../outside.md"])
 def test_tracker_line_that_names_nothing_is_stopped(repo, value):
     _stage(repo, DOC)
@@ -176,6 +199,54 @@ def test_spec_doc_without_review_line_is_stopped(repo):
     result = _review(repo, "docs: change\n\nbody\n# Spec-Review: skipped by user\n")
     assert result.returncode == 1
     assert "Spec-Review:" in result.stderr
+
+
+PLAN = "---\ntype: {}\n---\n# Plan\n\n{}\n\n## Change Log\n"
+IMPL = PLAN.format("impl-plan", "## IMPL-A — One\n\nBuild it.\n\n## IMPL-B — Two\n\n**状态：** 进行中\n\nBuild more.\n\n```\nStatus: todo\n```")
+TEST = PLAN.format("test-plan", "| ID | Case | Result |\n|---|---|---|\n| **TST-A** | One | not run |\n| **TST-B** | Two \\| three | |\n\n### TST-C — Three\n\nLook.")
+
+
+def _commit_then_change(repo: Path, kind: str, old: str, new: str) -> None:
+    path = repo / f"docs/features/demo/{kind}/demo-{kind}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for text in (old, new):
+        path.write_text(text, encoding="utf-8")
+        _git(repo, "add", "-A")
+        if text is old:
+            _git(repo, "commit", "-qm", "add")
+
+
+@pytest.mark.parametrize("kind, old, new", [
+    ("impl-plan", IMPL, IMPL.replace("进行中", "已完成 2026-12-14（abc1234）")),
+    ("impl-plan", IMPL, IMPL.replace("One\n\n", "One\n\n**状态：** 进行中\n\n")),  # the first mark of a task
+    ("test-plan", TEST, TEST.replace("not run", "pass 2026-12-14").replace("three | |", "three | fail 2026-12-14: no data |")),
+    ("test-plan", TEST, TEST.replace("Look.", "Look.\n\n结果：通过 2026-12-14")),
+])
+def test_marks_alone_need_a_tracker_line_and_no_review(repo, kind, old, new):
+    _commit_then_change(repo, kind, old, new)
+    assert _review(repo, "docs: marks\n").returncode == 0
+    assert _tracker(repo, "docs: marks\n").returncode == 1
+
+
+@pytest.mark.parametrize("kind, old, new", [
+    ("impl-plan", IMPL, IMPL.replace("进行中", "已完成 2026-12-14（abc1234）").replace("Build it.", "Build that.")),
+    ("impl-plan", IMPL, IMPL.replace("进行中", "差不多了")),  # no mark of DSGN-E
+    ("impl-plan", IMPL, IMPL.replace("Build more.", "Build more.\n\nStatus: todo")),  # a second one is text
+    ("impl-plan", IMPL, IMPL.replace("Status: todo", "Status: done 2026-12-14 (x)")),  # an example in a code block
+    ("test-plan", TEST, TEST.replace("not run", "pass 2026-12-14").replace("| One |", "| Other |")),
+    ("test-plan", TEST, TEST.replace("not run", "fine")),
+    ("test-plan", TEST, TEST.replace("| **TST-A** | One | not run |\n", "")),
+    ("design", IMPL.replace("impl-plan", "design"), IMPL.replace("impl-plan", "design").replace("进行中", "未开始")),
+])
+def test_any_other_change_still_needs_a_review(repo, kind, old, new):
+    _commit_then_change(repo, kind, old, new)
+    assert _review(repo, "docs: marks\n").returncode == 1
+
+
+def test_marks_beside_another_changed_document_need_a_review(repo):
+    _commit_then_change(repo, "impl-plan", IMPL, IMPL.replace("进行中", "已完成 2026-12-14（abc1234）"))
+    _stage(repo, DOC)
+    assert _review(repo, "docs: marks\n").returncode == 1
 
 
 def test_review_line_passes_when_skipped_or_report_exists(repo):

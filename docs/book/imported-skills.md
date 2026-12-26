@@ -12,13 +12,17 @@ final_date: 2026-08-02
 
 ## Overview
 
+> **Names today (2026-12-12).** This page is the import record and keeps the names of that time.
+> The four that are still here live in `import-skills/` since 2026-12-14, each with the author's `LICENSE`.
+> `to-spec` was replaced by `spec-ingest`, and `to-tickets` by `spec-ticket` (both 2026-11-24). `doc-review` no longer exists; review is done by `spec-review`.
+
 Seven skills were imported from Matt Pocock's skill collection and adapted for the ai-coworker / the-super-lab ecosystem. They form a decision-to-delivery pipeline: **wayfinder** charts the map, **to-spec** synthesizes decisions into a spec, **to-tickets** decomposes into build tickets, and **implement** executes them. Supporting skills (**domain-modeling**, **grill-with-docs**, **prototype**) provide the interview and exploration capabilities wayfinder depends on.
 
 ```
 wayfinder ──→ to-spec ──→ doc-review ──→ to-tickets ──→ implement
   (decide)      (write)      (verify)       (ticket)       (build)
      │
-     ├── grill-with-docs  (interview)
+     ├── research         (interview method; was grill-with-docs)
      ├── domain-modeling  (glossary + ADRs)
      └── prototype        (throwaway artifact)
 ```
@@ -53,7 +57,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `7c11a7b`) |
+| **Imported** | `2026-08-02` (commit `7c11a7b`) |
 | **Role** | Entry point — charts a shared map of decision briefs on the issue tracker |
 | **Original** | Charts a map, works through decision briefs one at a time until the route to the destination is clear |
 
@@ -62,7 +66,7 @@ When adapting these skills, three principles were followed:
 | Adaptation | What Changed | Why |
 |---|---|---|
 | **Terminology** | "ticket" → "brief" for decision tickets | Disambiguate from to-tickets' build tickets; avoids confusion between "deciding what to build" and "building it" |
-| **Pluggable Skill Interfaces** | Hardcoded skill references replaced with 4 configurable interfaces (interview, investigate, prototype, tracker) | Matt's version referenced specific skills by name. This version lets projects swap in their own — e.g., ai-coworker's `research` for `investigate` |
+| **Pluggable Skill Interfaces** | Hardcoded skill references replaced with 4 configurable interfaces (interview, lookup, prototype, tracker) | Matt's version referenced specific skills by name. This version lets projects swap in their own — e.g., ai-coworker's `research` for `investigate` |
 | **Delivery Review Gate** | New checkpoint on task brief resolution: `.md` deliverables → `doc-review`, code deliverables → `matt-code-review` | Quality gate — no deliverable leaves a brief without review |
 | **Doc-Organize: MkDocs-Ready** | Standing requirement that all documents produced are MkDocs-deployable (INDEX.md maintained, kebab-case naming, `mkdocs.yml` nav updated) | Ensures the entire decision trail is a publishable GitHub Pages site, not a pile of scratch files |
 | **Spec Creation + Doc-Review Checkpoint** | New pipeline segment after map completion: `wayfinder` → `to-spec` → `doc-review` → `to-tickets` | Closes the loop — decisions become a spec, spec gets reviewed, reviewed spec becomes build tickets |
@@ -72,7 +76,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `f6255af`) |
+| **Imported** | `2026-08-02` (commit `f6255af`) |
 | **Role** | Builds and sharpens a project's domain model — challenges fuzzy terminology, writes CONTEXT.md glossary and ADRs |
 | **Original** | Active discipline: challenge terms, invent edge cases, write glossary/decisions as they crystallize |
 
@@ -85,9 +89,11 @@ When adapting these skills, three principles were followed:
 
 ### 3. grill-with-docs — Relentless Interview
 
+**Status, 2026-12-12:** merged into `research` as its interview method (`skills/research/INTERVIEW.md`). The skill directory was removed. The rest of this section is the import record.
+
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `6835420`) |
+| **Imported** | `2026-08-02` (commit `6835420`) |
 | **Role** | Composes `/grilling` and `/domain-modeling` into one session — interviews the user relentlessly to sharpen a plan |
 | **Original** | Run a grilling session using domain-modeling skill |
 
@@ -101,7 +107,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `78242fa`) |
+| **Imported** | `2026-08-02` (commit `78242fa`) |
 | **Role** | Builds throwaway code to answer design questions — logic/state-model terminal apps or UI variations |
 | **Original** | Two branches: logic terminal app or UI variations on a single route |
 
@@ -115,7 +121,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `212aab5`) |
+| **Imported** | `2026-08-02` (commit `212aab5`) |
 | **Role** | Synthesizes current conversation into a spec (PRD), publishes to the issue tracker |
 | **Original** | No interview — just synthesis of what was already discussed |
 
@@ -131,7 +137,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `8730941`) |
+| **Imported** | `2026-08-02` (commit `8730941`) |
 | **Role** | Breaks a plan/design/conversation into tracer-bullet tickets with declared blocking edges |
 | **Original** | Vertical slices through every layer, each demoable on its own, sized for one context window |
 
@@ -147,7 +153,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `12c7dce`) |
+| **Imported** | `2026-08-02` (commit `12c7dce`) |
 | **Role** | Implements work from spec/tickets — TDD at pre-agreed seams, typechecking, code review, commit |
 | **Original** | Use `/tdd` where possible, run typechecking, full test suite, code review, commit |
 
@@ -162,16 +168,17 @@ When adapting these skills, three principles were followed:
 ## Import History
 
 ```
-2026-07-25 · grill-with-docs   (6835420) — first import
-2026-07-25 · domain-modeling   (f6255af)
-2026-07-25 · prototype         (78242fa)
-2026-07-25 · wayfinder         (7c11a7b) — imported AND adapted
-2026-07-25 · to-spec           (212aab5)
-2026-07-25 · to-tickets        (8730941)
-2026-07-25 · implement         (12c7dce)
+2026-08-02 · grill-with-docs   (6835420) — first import
+2026-08-02 · domain-modeling   (f6255af)
+2026-08-02 · prototype         (78242fa)
+2026-08-02 · wayfinder         (7c11a7b) — imported AND adapted
+2026-08-02 · to-spec           (212aab5)
+2026-08-02 · to-tickets        (8730941)
+2026-08-02 · implement         (12c7dce)
 2026-08-01 · phase 1 finalize  (43cb1ef) — doc-review, test plan, deploy
 2026-08-02 · merge into root   (8d451059) — import-skills/ merged into skills/
 2026-08-02 · consolidate       (93d4a4a) — all skills in single skills/ directory
+2026-12-14 · moved back      import-skills/ again, one LICENSE per skill (domain-modeling, implement, prototype, wayfinder)
 ```
 
 ## What Was NOT Imported
@@ -180,7 +187,7 @@ Matt Pocock's skill collection includes several other skills. The following were
 
 | Skill | Why Excluded |
 |---|---|
-| `research` | ai-coworker has its own `research` skill — wayfinder's investigate interface points to it instead |
+| `research` | ai-coworker has its own `research` skill — wayfinder's lookup interface points to it instead |
 | `setup-matt-pocock-skills` | Replaced by ai-coworker's `init` / `project` flow |
 | `triage` | Not needed by the wayfinder → to-tickets pipeline |
 | `tdd` | ai-coworker's `auto-tdd` is a multi-agent superset |

@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from checks.paths import COMMITTED_TYPES, ENTRY_RE
+from checks.paths import COMMITTED_TYPES, ENTRY_RE, is_local_report
 
 LINK_RE = re.compile(r"\]\((features/[^)#]+\.md)\)")
 
@@ -56,7 +56,7 @@ def check_index_book(repo_root: Path) -> list[Finding]:
         rel = _committed_relative(path, docs)
         if rel is None:
             continue
-        if rel not in linked and rel not in text:
+        if rel not in linked and rel not in text and not is_local_report(path):
             findings.append(
                 Finding("index_book", rel, "committed entry not linked from INDEX.md")
             )

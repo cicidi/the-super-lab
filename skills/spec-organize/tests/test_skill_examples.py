@@ -17,7 +17,7 @@ EXAMPLES = [
 ]
 SKILL_NAMES = ["spec-review", "spec-write"]  # TST-S: the deliverables that write and review specs
 
-CONTRACT = "docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md"
+CONTRACT = "docs/features/skill-factory/features/spec-review/design/spec-review-design.md"
 
 
 def body(name: str) -> str:

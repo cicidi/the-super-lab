@@ -49,6 +49,7 @@ skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐�
 副本名形如 `~/.tmux.conf.bak-YYYYmmdd-HHMMSS`（PRD-L、ARD-M）。
 
 **DSGN-F 先给用户看 diff。** 新文件先写到临时目录，再用 `diff -u` 和现有文件对比（PRD-L）。
+conf 的 diff 碰到状态栏以外的行时，什么都不写，告诉用户是哪些行，然后停下。
 用户说"是"才写入；两份 diff 都为空就说明已是最新，直接结束（ARD-M）。
 
 **DSGN-G 只替换状态栏那一段。** 从 `# --- Status Bar` 起到最后一条状态栏设置为止，整段替换（ARD-M）。
@@ -57,11 +58,163 @@ skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐�
 **DSGN-H 不再显示的字段。** 项目名（PRD-A）、分支（PRD-B）、git 状态（PRD-C）、feature（PRD-D）、创建时间（PRD-E）、字段名（PRD-F）、深灰底（PRD-G）都已去掉。
 worktree（PRD-I）和 AI 会话信息（PRD-J）也不加。依据是用户最新的要求 PRD-K（ARD-C、ARD-M）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/tmux-status-bar/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Step 1 和 Step 2：备份，写出拟用的文件
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：设置或恢复状态栏"])
+  hasConf{"Step 1：~/.tmux.conf 存在吗？"}
+  bakConf["把它复制为 ~/.tmux.conf.bak-TS<br/>（TS 是日期和时间）"]
+  hasScr{"~/.tmux/scripts/status_info.sh 存在吗？"}
+  bakScr["把它复制为同一文件夹里的<br/>status_info.sh.bak-TS"]
+  tell["把备份的路径告诉用户"]
+  tmp["Step 2：把拟用的文件写到临时目录<br/>（mktemp -d），不写到真实路径"]
+  scr["拟用的 status_info.sh：<br/>和 SKILL.md 里的脚本一字不差"]
+  conf{"~/.tmux.conf 存在吗？"}
+  alone["拟用的文件里<br/>只有状态栏这一段"]
+  marker{"文件里有一行<br/>Status Bar 注释吗？"}
+  range["替换从这一行开始，到它后面最后一行<br/>status、message-style、pane border style<br/>或 window-status 设置为止的范围"]
+  strip["删掉现有的每一行<br/>设置这些选项的内容"]
+  removed{"有删掉任何一行吗？"}
+  atFirst["把这一段插到<br/>第一个被删的行原来的位置"]
+  runShell{"文件里有 run-shell 行吗？"}
+  beforeRun["把这一段插到第一行 run-shell 之前<br/>（插件必须留在最后）"]
+  atEnd["把这一段插到文件末尾"]
+  next(["转到：Step 3 和 Step 4"])
+  start --> hasConf
+  hasConf -->|"是"| bakConf
+  hasConf -->|"否"| hasScr
+  bakConf --> hasScr
+  hasScr -->|"是"| bakScr
+  hasScr -->|"否"| tell
+  bakScr --> tell
+  tell --> tmp
+  tmp --> scr
+  scr --> conf
+  conf -->|"否"| alone
+  conf -->|"是"| marker
+  marker -->|"是"| range
+  marker -->|"其他情况"| strip
+  strip --> removed
+  removed -->|"是"| atFirst
+  removed -->|"否"| runShell
+  runShell -->|"是"| beforeRun
+  runShell -->|"否"| atEnd
+  alone --> next
+  range --> next
+  atFirst --> next
+  beforeRun --> next
+  atEnd --> next
+```
+
+### Step 3 和 Step 4：给用户看 diff，写入并重新加载
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 3 和 Step 4"])
+  show["Step 3：对两个文件各运行 diff -u，<br/>把两份 diff（或新文件）给用户看"]
+  only{"conf 的 diff 里<br/>只有状态栏相关的行吗？"}
+  empty{"两份 diff 都是空的吗？"}
+  upToDate(["停止：告诉用户状态栏已经是最新的"])
+  ask[/"问：Apply these changes?"/]
+  yes{"用户说 yes 了吗？"}
+  nothing(["停止：什么都不改"])
+  write["Step 4：建好 ~/.tmux/scripts，把脚本<br/>复制进去并设为可执行，<br/>把 conf 复制为 ~/.tmux.conf"]
+  reload[["运行 tmux source-file ~/.tmux.conf"]]
+  done(["结束：状态栏设置好了"])
+  others(["停止：什么都不写，<br/>告诉用户还碰到了哪些行"])
+  start --> show
+  show --> only
+  only -->|"是"| empty
+  only -->|"否"| others
+  empty -->|"是"| upToDate
+  empty -->|"否"| ask
+  ask --> yes
+  yes -->|"是"| write
+  yes -->|"否"| nothing
+  write --> reload
+  reload --> done
+```
+
+### Undo：撤销
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：需要撤销这次改动"])
+  back["把 .bak-TS 文件复制回去"]
+  reload[["再运行一次 tmux source-file"]]
+  done(["结束"])
+  start --> back
+  back --> reload
+  reload --> done
+```
+
+### Fallback：出问题时的检查
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：状态栏右边什么都不显示，<br/>或者只显示 ~"])
+  c1["检查：tmux display-message -p -F 加<br/>pane_current_path 能返回一个路径"]
+  c2["检查：脚本有执行权限"]
+  c3["检查：status-right-length 是 200"]
+  which{"把三项的结果告诉用户；<br/>哪一项不对？"}
+  noPath(["停止：问题在 tmux，<br/>不在这两个文件里；什么都不改"])
+  askX[/"问用户要不要给脚本加上执行权限"/]
+  yesX{"用户说 yes 了吗？"}
+  addX["运行 chmod +x"]
+  same(["停止：什么都不改"])
+  again(["转到：Step 1 和 Step 2，重新做一遍"])
+  unknown(["停止：告诉用户没有找到原因"])
+  done(["结束"])
+  start --> c1
+  c1 --> c2
+  c2 --> c3
+  c3 --> which
+  which -->|"取不到路径"| noPath
+  which -->|"没有执行权限"| askX
+  which -->|"长度不是 200"| again
+  which -->|"三项都对"| unknown
+  askX --> yesX
+  yesX -->|"是"| addX
+  yesX -->|"否"| same
+  addX --> done
+```
+
+### 拟用的 status_info.sh 打印什么
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：tmux 为状态栏右边<br/>运行 status_info.sh"])
+  get[["用 tmux display-message<br/>读取 pane_current_path"]]
+  none{"路径是空的吗？"}
+  tilde(["结束：打印 ~"])
+  home{"路径是以 home 目录<br/>开头的吗？"}
+  short(["结束：打印 ~/ 加上路径的其余部分"])
+  full(["结束：原样打印路径"])
+  start --> get
+  get --> none
+  none -->|"是"| tilde
+  none -->|"否"| home
+  home -->|"是"| short
+  home -->|"否"| full
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`personal-skills/tmux-status-bar/` 下只有 SKILL.md 一个文件。
 2026-11-24 核对过：SKILL.md 里的脚本和状态栏段落与本机文件逐字一致，`diff` 没有输出（ARD-M）。
-验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度。
+验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度，再按不对的那一项处理。
 
 ## Out of Scope
 
@@ -99,12 +252,12 @@ walter-worker 曾有带 worktree 和 emoji 的富版脚本，可用 `git show 87
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户说的"git tree"是状态计数，还是别的（比如 worktree 列表）（PRD-C）？ | 不再显示 git 信息，问题不再适用（ARD-M） | cicidi | no |
-| QUES-B | feature 该读 `.coworker/features/.active` 还是 CLAUDE.local.md（PRD-D）？ | 两者都不读，feature 字段已去掉（ARD-M） | cicidi | no |
-| QUES-C | skill 要不要改成只显示文件夹路径（PRD-K），把五字段版留作选项？ | 改成只显示文件夹路径，不留五字段选项（ARD-M） | cicidi | no |
-| QUES-D | 改 `~/.tmux.conf` 前要不要先征得用户同意（PRD-L）？ | 要。先备份、给用户看 diff，确认后才写（ARD-M） | cicidi | no |
-| QUES-E | When NOT to Use 指向的 tmux-setup 已不存在，改指哪里？ | 删掉这条引用，不改指别处（ARD-M） | cicidi | no |
-| QUES-F | worktree 字段（PRD-I）和 AI 会话信息（PRD-J）还要补进 skill 吗？ | 不补，用户最新要求只显示路径（PRD-K、ARD-M） | cicidi | no |
+| QUES-A | 用户说的"git tree"是状态计数，还是别的（比如 worktree 列表）（PRD-C）？ | 已定：不再显示 git 信息，问题不再适用（ARD-M） | cicidi | no |
+| QUES-B | feature 该读 `.coworker/features/.active` 还是 CLAUDE.local.md（PRD-D）？ | 已定：两者都不读，feature 字段已去掉（ARD-M） | cicidi | no |
+| QUES-C | skill 要不要改成只显示文件夹路径（PRD-K），把五字段版留作选项？ | 已定：改成只显示文件夹路径，不留五字段选项（ARD-M） | cicidi | no |
+| QUES-D | 改 `~/.tmux.conf` 前要不要先征得用户同意（PRD-L）？ | 已定：要。先备份、给用户看 diff，确认后才写（ARD-M） | cicidi | no |
+| QUES-E | When NOT to Use 指向的 tmux-setup 已不存在，改指哪里？ | 已定：删掉这条引用，不改指别处（ARD-M） | cicidi | no |
+| QUES-F | worktree 字段（PRD-I）和 AI 会话信息（PRD-J）还要补进 skill 吗？ | 已定：不补，用户最新要求只显示路径（PRD-K、ARD-M） | cicidi | no |
 
 ## Reversibility
 
@@ -117,3 +270,5 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 tmux-status-bar 的 design，引用 PRD-A 到 PRD-L |
 | 2026-11-24 | 按 ARD-M 改写：单行路径版、写前备份并确认、只换状态栏段落；QUES-A 到 QUES-F 已答 |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 补上 Flow 里没有写的分支：diff 碰到别的行就停下，Fallback 三项检查之后怎么做；由 agent 按用户「别再问我了」定，SKILL.md 跟着改。六个问题早已由 ARD-M 回答，答案前标上「已定」 |

@@ -21,6 +21,7 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 | `anchors.py` | `anchors` |
 | `code_citation_base.py` | `code_citation_base` |
 | `impl_tasks.py` | `impl_tasks` |
+| `marks.py` | `marks` |
 | `translation_banner.py` | `translation_banner` |
 | `section_refs.py` | `section_refs` |
 | `counts.py` | `counts` |

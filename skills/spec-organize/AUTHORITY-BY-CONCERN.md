@@ -30,6 +30,9 @@ the prose from it.
 
 ## Deciding what to establish
 
+No machine-readable contract for an API → read the `design` for the intended shape and the code for
+the current one; if they disagree, follow the conflict section below.
+
 Before reading anything, answer: *what concern am I trying to establish?* Then
 read the artifact that owns that concern. Do not read the code to learn intended
 behavior, and do not read the spec to learn the current call graph.
@@ -55,6 +58,9 @@ resolves it. Work through:
 5. Are the tests merely recording the current implementation?
 6. Is there a production-behavior or compatibility requirement?
 7. Which artifact is authoritative for this concern?
+
+If the answer is determinable, report it with its evidence and change the side that is not
+authoritative: spec-write edits a spec, code goes through the normal code change. Never fix it in passing.
 
 If the answer is not determinable, STOP. Explain the conflict, show the evidence
 on each side, and ask. Never silently pick a side, and never rewrite the spec or

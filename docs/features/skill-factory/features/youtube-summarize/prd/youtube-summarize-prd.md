@@ -19,7 +19,7 @@ last_verified: 2026-11-24
 
 transcript 指把视频里说的话逐字写成的文字稿。
 `youtube-summarize` 拿到一个 YouTube 链接后，先取得 transcript，修正识别错误，再写一份结构化总结。
-需求起点是 2026-07-18 晚上的一个房产视频研究项目（会话 ee946b73，mfangdai-video 仓库）。
+需求起点是 2026-07-18 晚上的一个视频研究项目（会话 ee946b73，一个私有视频仓库）。
 用户当时在调研同类频道，要求"在github 上总结归纳youtube视频的skill"（history.jsonl）。
 agent 当晚连续 4 次提交，把它从"只读网页"扩成三层转写加精校（commit db0261d、cd0e658、b04f00a、d64e05c）。
 兄弟 skill [transcribe-audio](../../transcribe-audio/prd/transcribe-audio-prd.md) 的 PRD-E 也出自这段对话。
@@ -63,7 +63,7 @@ metadata 指标题、频道、描述这类视频信息。"聊天"按 agent 的�
 
 **PRD-G 产出一份文字稿文档。** 同一句话的结尾是"然后生成一个文本的文档"（ee946b73，2026-07-18）。
 测试视频的文字稿在清理临时文件时被删，用户追问"刚才转得transcript 呢？"（history.jsonl，同日）。
-这说明用户期望文字稿留下来。当前 SKILL.md 把保存文件列为 NICE（可选），见 design 的 QUES-C。
+这说明用户期望文字稿留下来。保存因此是必须的，位置见 design 的 QUES-C（agent 定，用户没有逐条确认）。
 
 **PRD-H 中文英文都能转，能自动识别语言。** 用户问"中文英文， 都能转吗？"和"能自动识别语言吗？"（ee946b73，2026-07-18，history.jsonl）。
 agent 用一条中文视频演示了 Whisper 自动识别出中文（同一会话）。这两条也被 transcribe-audio 的 PRD-E 引为背景。
@@ -79,17 +79,19 @@ agent 把它登记为该 initiative 的推荐 skill，skill 文件本身留在 s
 
 ## Out of Scope
 
-SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、超过 2 小时的视频、要下载视频本身、非公开视频。
+SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开视频。
+超过 2 小时的视频要用户先确认（design 的 QUES-H）。
 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
 
 本机要装 youtube-transcript-api、yt-dlp、ffmpeg、openai-whisper 和 easyocr（SKILL.md 的 Prerequisites 一节）。
 最好有 NVIDIA 显卡（PRD-D）。抓元数据和评论要用 Playwright 浏览器。不需要 API key。
-人力上，用户只给链接；视频超过 1 小时时要回答一次是否继续（SKILL.md 的 Quality Gates）。
+人力上，用户只给链接；视频超过 1 小时时会收到提醒，超过 2 小时时要回答一次是否继续（SKILL.md 的 Quality Gates）。
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 youtube-summarize 的 PRD |
+| 2026-12-25 | PRD-G 改成文字稿必须保存；Out of Scope 和 Resources Needed 改成超过 2 小时要用户确认。由 agent 按用户「别再问我了」定（design 的 QUES-C、QUES-F、QUES-H） |

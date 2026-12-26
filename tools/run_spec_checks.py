@@ -30,8 +30,8 @@ from checks.struck_links import check_struck_links  # noqa: E402
 # No grandfathered paths: the standard applies to every committed document (IMPL-M).
 EXEMPT: set[Path] = set()
 
-# Slug pairs already tracked for rename (avoid blocking lint until resolved)
-COLLISION_ALLOW = {frozenset({"delivery-pipeline", "pipeline"})}
+# Slug pairs allowed: tracked for rename, or a name the user chose (research, its ARD-X)
+COLLISION_ALLOW = {frozenset({"delivery-pipeline", "pipeline"}), frozenset({"research", "youtube-research"})}
 
 
 def _filter_collision(findings: list) -> list:

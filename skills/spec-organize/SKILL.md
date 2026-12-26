@@ -7,23 +7,27 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.32"
-  spec_built_at: "2026-12-07"
-  spec_git_sha: "ab3cdb6"
+  spec_bundle_version: "1.0.50"
+  spec_built_at: "2026-12-16"
+  spec_git_sha: "b24a852"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.32` · built 2026-12-07 · git `ab3cdb6`
+> **SDD spec bundle** `1.0.50` · built 2026-12-16 · git `b24a852`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
 
-**Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in `SPEC-STANDARD.md`. Presentation is in `skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
+`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+
+**Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in `SPEC-STANDARD.md`. Presentation is in `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
 
 Lint wired in `tools/run_spec_checks.py`: Stale paired HTML, audience, Dead anchors, Unanchored code citations, Open-question tracker, Step drift, Diagram/step drift, impl-plan task lines, translation banner, resolved refs, counts. Do not number a required heading. A part file only needs a link back to the design entry.
 
 Defines the project's documentation standard, then enforces it in four modes:
 place a document, lint the tree against the standard, consolidate sprawl into one
 file per type, and sync documents with each other and with the code.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-organize`). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
@@ -71,6 +75,7 @@ Sibling files in this skill's directory, loaded on demand:
 | `SPEC-SCOPE.md` | Writing a spec, or deciding whether something belongs in one |
 | `SPEC-HEALTH.md` | Auditing spec health, staleness, or drift |
 | `CONTENT-PRIORITY.md` | Trimming or splitting a spec, or classifying a piece of content |
+| `CLEANUP.md` | Cleaning up old files under `raw/` and `research/` |
 | `NAMING.md` | Placing, naming, or splitting a document, or resolving a name collision |
 
 ## The Standard
@@ -95,7 +100,7 @@ topics, ARD-CM). Where this file and `SPEC-STANDARD.md` differ on types, paths o
 names, `SPEC-STANDARD.md` is right.
 
 Architecture and design content belongs in a `## Design` section of `design`, not
-in a separate `design` type. External material that a document cites belongs
+in a type of its own. External material that a document cites belongs
 beside that document, not in a separate `reference` type.
 
 ### Exempt from the standard
@@ -245,9 +250,10 @@ docs/features/<feature>/raw/research/<topic>.md
 docs/features/<feature>/raw/discussion/<topic>.md
 ```
 
-`raw/**` is local only. Do not commit it. `.scratch/<feature-slug>/` holds
-tickets and issues, not spec prose. Do not move `raw/` into `.scratch/`. Lint
-does not report either tree.
+`raw/**` is local only. Do not commit it. Local tickets and issues live in the
+local tracker `~/.coworker/tracker/<feature-slug>/`, outside the repo, not in spec
+prose; an old `.scratch/` is local only too. Do not move `raw/` into `.scratch/`.
+Lint does not report either tree.
 
 ### INDEX.md
 
@@ -394,7 +400,8 @@ Reconcile documents with each other and with the code.
    - **Reference drift** — a document citing an API, component, or file that no
      longer exists
    - **Duplicated facts** — the same fact maintained by hand in two places
-3. Classify each drift by the concern it touches, then resolve by authority:
+3. Classify each drift by the concern it touches, then say by authority which
+   side has to change (a finding for the report; step 4 edits nothing):
    - **Change Log first.** If one document records a later change than another,
      the later one wins — a document-to-document question.
    - **Intended behavior** — the spec is authoritative. If the code contradicts
@@ -407,13 +414,13 @@ Reconcile documents with each other and with the code.
      correct is a human decision. Detect, explain, show the evidence from both
      sides, and ask. Never silently pick one, and never rewrite the spec to match
      the code by default. See `AUTHORITY-BY-CONCERN.md`.
-4. Fix nothing in this mode. Formatting and dead links are Lint's to fix
+4. Fix nothing in this mode. Formatting is Lint's to fix; a dead link is reported and spec-write corrects it
    (Mode B; ARD-BV allows only Lint to fix format-class items directly). Tone
    and terminology are content: report each difference with both wordings;
    spec-write makes the change.
 5. Report every semantic conflict with the two positions and the evidence from
-   each side. Do not rewrite a decision.
-6. Append a Change Log entry to every file changed.
+   each side. Do not rewrite a decision. No file changes in this mode, so there
+   is no Change Log entry to append.
 
 ## Quality Gates
 
@@ -421,7 +428,8 @@ MUST:
 
 - [ ] Every document is under `docs/features/` with a type from the six, or from
       the five research types
-- [ ] Filename is `<feature>-<type>.md` and matches its directory
+- [ ] Filename is the entry `<feature>-<type>.md`, a part, or a supporting file
+      (Mode B, Wrong filename), and matches its directory
 - [ ] Frontmatter carries all four fields; `final` has `final_date`
 - [ ] Required sections for the type are present and correctly named
 - [ ] Change Log present, last in the file, appended to only
@@ -486,7 +494,7 @@ NICE:
 
 - Existing doc-organize skill: two-branch structure (organize, merge) and
   PROTECTED block handling, carried forward
-- to-spec (mattpocock): the `design` required-section template, reused verbatim
+- to-spec (mattpocock): the names of the `design` required sections
 - domain-modeling (mattpocock): ADR status vocabulary and evidence format
 - write-doc (walter-worker): Change Log format and append-only rule
 - Observed in skill-factory and wayfinder-import documents: the `prd`, `design`,

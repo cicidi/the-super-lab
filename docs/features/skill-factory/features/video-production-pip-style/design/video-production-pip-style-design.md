@@ -15,7 +15,7 @@ last_verified: 2026-11-24
 
 ## Problem Statement
 
-用户在做一个房产类 YouTube 频道，看中一位博主"讲话人加大量引用"的视频形式，想照着做（PRD-A、PRD-B）。
+用户在做一个 YouTube 频道，看中一位博主"讲话人加大量引用"的视频形式，想照着做（PRD-A、PRD-B）。
 但这种形式由哪些画面组成、各占多少时间、背景怎么做，用户并不清楚，还问了能不能用绿幕（PRD-C）。
 
 ## Solution
@@ -33,7 +33,7 @@ PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。
 
 本 skill 只有文字指南，没有脚本，也不调用任何工具（decision-history 的 ARD-D）。
 指南里的比例和位置数字全部来自一支样例视频的分析（ARD-E）。
-详细的逐帧统计不在本仓库，而在 mfangdai-video 项目的 `docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md`（ARD-B）。
+详细的逐帧统计不在本仓库，而在一个私有视频项目的 `docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md`（ARD-B）。
 
 ## Design
 
@@ -41,20 +41,21 @@ PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。
 纯口播、录屏教程、几乎不剪辑的视频不适用。触发词包括"pip video production"和"视频制作风格"。
 
 **DSGN-B 风格基准。** 样例时长 30 分 47 秒，每 10 秒一帧共 185 帧（PRD-D）。
+`SKILL.md` 第 126 行的 186 帧是另一次取样：2026-11-24 量 PiP 时用的 YouTube 缩略图（ARD-H）。两个数各有出处，不矛盾（ARD-E）。
 分类结果：PiP 占 74%，全屏讲话 6%，无人全屏素材 2%，空背景过渡 4%，其他 14%。
-PiP 框 97% 出现在右下角。
+PiP 是圆形小窗，2026-11-24 量的 50 帧引用画面里有 35 帧放在左侧居中（ARD-H）。
 
 **DSGN-C 设备与背景。** 设备分最低和推荐两档，最低档是 1080p 摄像头、纯色背景、两盏柔光灯和领夹麦。
 背景给两个方案（PRD-C）。方案 A 是实体浅灰背景布，和样例一致，不用抠像。
 方案 B 是绿幕，后期抠掉再换成浅灰渐变、品牌色或虚化的办公室。
 如果想以绿色作为品牌色，SKILL.md 建议换成饱和度约 30% 的绿色渐变，而不是直接留着抠像用的绿。
 
-**DSGN-D PiP 规格与用法。** PiP 框放右下角，圆角，可加 2px 白边（PRD-B）。
+**DSGN-D PiP 规格与用法。** PiP 是圆形，直径约占画面宽 22%，放在引用画面空着的地方，多数在左侧居中，可加细白边（PRD-B、ARD-H）。
 一张场景表规定何时用全屏讲话、何时用 PiP：开头、换段、情绪性结论和结尾用全屏讲话；引用来源、回应素材、讲数据时用 PiP。
 
 **DSGN-E 五个制作阶段。** 第一阶段写稿，用 `[FULL]`（全屏讲话）和 `[PIP]`（画中画）标记每个引用点，目标是每 10 到 30 秒换一个新画面（ARD-F，PRD-A）。
 第二阶段先把整篇稿当口播录完。第三阶段按稿件分段收集截图、图表和视频片段。
-第四阶段在 DaVinci Resolve 里剪：引用素材放下层轨道全屏，讲话人放上层轨道缩小到右下角（PRD-B）。
+第四阶段在 DaVinci Resolve 里剪：引用素材放下层轨道全屏，讲话人放上层轨道，遮罩成圆形后缩小，默认放左侧居中（PRD-B、ARD-H）。
 讲话人缩小时用 0.5 秒交叉溶解，引用之间直接硬切；SKILL.md 还给了缩放关键帧和"保存为宏"的做法。
 第五阶段调音频和画面：人声约 -6 到 -3 dB，背景音乐约 -25 dB 并在说话时自动压低。
 
@@ -65,7 +66,8 @@ PiP 框 97% 出现在右下角。
 正文按"论点、两三个引用、自己的分析、反方材料、小结"循环。结尾一分钟全部用全屏讲话（PRD-A、PRD-B）。
 
 **DSGN-H 检查清单与完成标准。** 清单分前期、拍摄、后期三段（PRD-E）。
-完成标准有六条：每个 `[PIP]` 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，1080p 导出可播放，时长和稿件相符。
+完成标准有六条：每个 `[PIP]` 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，导出文件按导出的分辨率（1080p 或 4K）能正常播放，时长和稿件相符。
+有一条不满足时，回到做它的那一步改好，重新导出，再从第一条查起；时长不符时由用户决定剪短还是接受。
 SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分钟才一个引用。
 
 **DSGN-I 相关 skill。** 研究和写稿交给 youtube-research-pipeline，图片转文字交给 [pic-to-txt](../../pic-to-txt/design/pic-to-txt-design.md)，文档整理交给 spec-write（SKILL.md 的 Companion Resources；ARD-G）。
@@ -74,6 +76,376 @@ SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分
 
 **DSGN-J 和用户原意的差距。** 用户要的是"能把我的视频做成他这种类型"（PRD-E），当前 skill 只告诉人怎么做，不处理视频文件，见 QUES-B。
 SKILL.md 的 Background Tips 一节直接引用了用户当时的提问，是写给那一次对话的回答（PRD-C）。
+
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/video-production-pip-style/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 什么时候不用
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：要做一条视频"])
+  vlog{"纯粹对着镜头讲的 vlog，<br/>不需要引用材料吗？"}
+  tut{"是录屏或教程类内容<br/>（另一种形式）吗？"}
+  minEdit{"是几乎不剪辑的视频吗？（这种风格<br/>需要大量后期制作）"}
+  notFor(["结束：这种情况不用这个 skill"])
+  toWork(["转到：Production Workflow，<br/>Phase 1 到 Phase 3"])
+  start --> vlog
+  vlog -->|"是"| notFor
+  vlog -->|"否"| tut
+  tut -->|"是"| notFor
+  tut -->|"否"| minEdit
+  minEdit -->|"是"| notFor
+  minEdit -->|"否"| toWork
+```
+
+### 准备：设备和背景
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：选设备和背景"])
+  eq{"用哪一套设备？"}
+  eqMin["摄像头（至少 1080p）、素色背景、<br/>2 个柔光箱或主光灯、领夹麦、<br/>用来剪辑的电脑"]
+  eqRec["单反或微单相机、带三点布光的绿幕、<br/>提词器、电容麦、<br/>2 台或更多显示器"]
+  bg{"用哪一种背景方案？"}
+  a1["哑光的浅灰或白色背景布；用 2 个柔光箱<br/>打匀（左右各一个，45 度）；<br/>人离背景布 3-6 英尺"]
+  aDone["干净、专业，不需要抠像"]
+  b1["绿幕加三点布光"]
+  b2[["后期抠像（DaVinci Resolve：<br/>3D Keyer、Qualifier 选绿色、<br/>Clean Black and White、<br/>Spill suppression）"]]
+  brand{"想用绿色背景作为<br/>品牌的标志色吗？"}
+  g1["1. 绿幕只用来抠像"]
+  g2["2. 换成纯绿色渐变（品牌绿，<br/>不是抠像绿），饱和度<br/>约 30%"]
+  g3["3. 加一点暗角或灯光效果，<br/>让它看起来是有意为之"]
+  repl{"换成哪一种背景？"}
+  r1["浅灰渐变（最接近<br/>样例视频）"]
+  r2["带 logo 和品牌色的<br/>定制背景"]
+  r3["轻微的动态背景（流动的<br/>渐变、粒子效果）"]
+  r4["虚化的办公室或书架"]
+  req["定制背景应当干净、不杂乱，和肤色、发色<br/>有反差，不要花哨或分散注意力，<br/>颜色要和你的品牌一致"]
+  done(["结束：背景准备好了"])
+  start --> eq
+  eq -->|"最简（起步）"| eqMin
+  eq -->|"推荐"| eqRec
+  eqMin --> bg
+  eqRec --> bg
+  bg -->|"Option A：实体背景布<br/>（求简单）"| a1
+  bg -->|"Option B：绿幕<br/>（求灵活）"| b1
+  a1 --> aDone
+  aDone --> done
+  b1 --> b2
+  b2 --> brand
+  brand -->|"是"| g1
+  brand -->|"否"| repl
+  g1 --> g2
+  g2 --> g3
+  g3 --> req
+  repl -->|"浅灰渐变"| r1
+  repl -->|"定制品牌背景"| r2
+  repl -->|"轻微动态"| r3
+  repl -->|"虚化，前提是你有<br/>真实的背景"| r4
+  r1 --> req
+  r2 --> req
+  r3 --> req
+  r4 --> req
+  req --> done
+```
+
+### 一个场景用全屏出镜还是 PiP
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：脚本里的一个场景"])
+  st{"是哪一种场景？"}
+  full(["结束：全屏出镜"])
+  pip(["结束：PiP + 全屏内容"])
+  pipChart(["结束：PiP + 全屏图表"])
+  start --> st
+  st -->|"开场或钩子<br/>（前 30-60 秒）"| full
+  st -->|"转场或铺垫<br/>（新的一节开始）"| full
+  st -->|"引用来源<br/>（文章、片段、图表）"| pip
+  st -->|"对内容做反应<br/>（视频片段、推文、引语）"| pip
+  st -->|"情绪时刻<br/>（严肃的结论、观点）"| full
+  st -->|"深入讲数据<br/>（统计和图表）"| pipChart
+  st -->|"结尾<br/>（收尾、CTA）"| full
+```
+
+### Production Workflow：Phase 1 到 Phase 3
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Production Workflow"])
+  ph1["Phase 1：写脚本，带 FULL 和 PIP 标记；<br/>每个要展示外部内容的地方<br/>都加一个 PIP 标记"]
+  dens["引用密度目标：每 10-30 秒<br/>换一个新画面"]
+  ph2["Phase 2：录制出镜讲话"]
+  r1["1. 布置好背景和灯光"]
+  r2["2. 把整份脚本录成出镜讲话<br/>（先不放引用内容）"]
+  r3["3. 用提词器，讲得更顺"]
+  r4{"4. 能录 4K 吗？"}
+  rec4k["用 4K 录"]
+  recHi["用能达到的最高画质录"]
+  r5["5. 眼睛一直看镜头"]
+  r6["6. 手势自然：PiP 里看不到手，<br/>但上半身的肢体语言有用"]
+  ph3["Phase 3：收集所有要展示的内容：文章截图<br/>（整页，不裁剪）、标题、视频片段、社交媒体<br/>帖子、自己做的图和标注、数据图表"]
+  chart{"需要自己做数据图表吗？"}
+  mk[["用 Canva 或 Flourish 做"]]
+  org["把材料按脚本的章节<br/>分文件夹整理"]
+  toP4(["转到：Phase 4"])
+  start --> ph1
+  ph1 --> dens
+  dens --> ph2
+  ph2 --> r1
+  r1 --> r2
+  r2 --> r3
+  r3 --> r4
+  r4 -->|"是"| rec4k
+  r4 -->|"否"| recHi
+  rec4k --> r5
+  recHi --> r5
+  r5 --> r6
+  r6 --> ph3
+  ph3 --> chart
+  chart -->|"是"| mk
+  chart -->|"否"| org
+  mk --> org
+  org --> toP4
+```
+
+### Phase 4：在 DaVinci Resolve 里做 PiP 剪辑
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 4：在 DaVinci Resolve 里<br/>做 PiP 剪辑"])
+  s1["1. 导入出镜讲话的视频<br/>和所有引用材料"]
+  s2["2. 布置时间线，每一节：<br/>Track 1 放引用内容（全屏），<br/>Track 2 放出镜讲话（缩小）"]
+  s3["3. 做 PiP 效果：出镜片段放 Track 2；<br/>Inspector，Transform；把片段遮罩成圆形，<br/>框住脸；缩到画面宽度的约 22%"]
+  pos{"引用内容在左侧中部<br/>留出位置了吗？"}
+  left["默认放左侧中部：圆心离左边<br/>约 16-18%，<br/>上下居中"]
+  other["右侧、上方或中间：图表或文章<br/>哪里有空就放哪里"]
+  border{"加边框吗？（可选，<br/>看起来更干净）"}
+  bord["2px 白色边框"]
+  s4{"4. 把引用内容放在 Track 1，<br/>全屏，在 PiP 下面：是哪一种？"}
+  img["图片：放大到铺满屏幕"]
+  clip["视频片段：原声静音，<br/>用你自己的旁白"]
+  chart["图表：作为静帧或<br/>短的推近视频加入"]
+  s5{"5. 转场：是哪一种切换？"}
+  t1["缩小时用 0.5 秒 cross dissolve"]
+  key["PiP 关键帧：第 0 帧全屏，无遮罩；<br/>第 5 帧正在缩小；第 10 帧到位；<br/>ease-in 和 ease-out；具体数值未验证，<br/>调一次后存成宏"]
+  t2["硬切（尽量少用转场）"]
+  t3["用 0.5 秒 cross dissolve 回到<br/>全屏出镜"]
+  toP5(["转到：Phase 5 和 Exit Criteria"])
+  start --> s1
+  s1 --> s2
+  s2 --> s3
+  s3 --> pos
+  pos -->|"是"| left
+  pos -->|"否"| other
+  left --> border
+  other --> border
+  border -->|"是"| bord
+  border -->|"否"| s4
+  bord --> s4
+  s4 -->|"图片"| img
+  s4 -->|"视频片段"| clip
+  s4 -->|"图表"| chart
+  img --> s5
+  clip --> s5
+  chart --> s5
+  s5 -->|"从全屏出镜切到 PiP"| t1
+  s5 -->|"两个引用之间"| t2
+  s5 -->|"新的一节开始"| t3
+  t1 --> key
+  key --> toP5
+  t2 --> toP5
+  t3 --> toP5
+```
+
+### DaVinci Resolve PiP Macro：PiP 宏
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用宏让 PiP 做得更快"])
+  m1["1. 右键点 PiP 片段，<br/>Create Compound Clip"]
+  m2["2. 加到 Effects，Macros；存为 PiP Circle<br/>Left（圆形遮罩框住脸，约占画面宽度<br/>22%，左侧中部，2px 白色边框）"]
+  m3(["结束：3. 把 PiP 宏拖放到<br/>任何片段上"])
+  start --> m1
+  m1 --> m2
+  m2 --> m3
+```
+
+### Phase 5 和 Exit Criteria：音频、润色和完成标准
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 5：音频和润色"])
+  a1["1. 旁白音量：平均 -6dB 到 -3dB"]
+  a2["2. 背景音乐：低沉的持续音或氛围音，<br/>-25dB，说话时压低"]
+  a3["3. 引用文字标签：每个引用都加一个小的来源<br/>标签，在屏幕底部、略偏 PiP 左侧；半透明<br/>黑底上的白色无衬线字；淡入后<br/>和引用一起留在画面上"]
+  point{"4. 要指出引用里的<br/>某个地方吗？"}
+  callout["加一个不显眼的黄色圆圈或箭头<br/>动画（时长 0.5 秒）"]
+  a5["5. 调色：出镜画面略偏暖<br/>（色温 +200K）"]
+  a6["6. 导出：1080p 或 4K，24fps 或 30fps"]
+  x1{"Exit 1. 脚本里每个标了 PIP 的段落<br/>都有对应的 PiP 剪辑吗？"}
+  x2{"Exit 2. 每个引用都有<br/>看得见的来源标签吗？"}
+  x3{"Exit 3. PiP 动画流畅<br/>（不突兀）吗？"}
+  x4{"Exit 4. 音频干净（没有背景<br/>噪音，音量一致）吗？"}
+  x5{"Exit 5. 最终导出的文件按导出的<br/>分辨率（1080p 或 4K）<br/>能正常播放吗？"}
+  x6{"Exit 6. 总时长和计划的<br/>脚本长度一致吗？"}
+  toP4(["转到：Phase 4，改好 PiP，<br/>再走一遍 Phase 5"])
+  len[/"告诉用户差多少，问：<br/>剪短，还是接受这个时长？"/]
+  lenPick{"用户选哪个？"}
+  done(["结束：视频完成"])
+  start --> a1
+  a1 --> a2
+  a2 --> a3
+  a3 --> point
+  point -->|"是"| callout
+  point -->|"否"| a5
+  callout --> a5
+  a5 --> a6
+  a6 --> x1
+  x1 -->|"是"| x2
+  x1 -->|"否"| toP4
+  x2 -->|"是"| x3
+  x2 -->|"否：补上标签"| a3
+  x3 -->|"是"| x4
+  x3 -->|"否"| toP4
+  x4 -->|"是"| x5
+  x4 -->|"否：重调音频；噪音在<br/>原始录音里就重录那一段"| a1
+  x5 -->|"是"| x6
+  x5 -->|"否：重新导出"| a6
+  x6 -->|"是"| done
+  x6 -->|"否"| len
+  len --> lenPick
+  lenPick -->|"接受"| done
+  lenPick -->|"剪短"| toP4
+```
+
+### Playbook：视频结构
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：视频的结构"])
+  o1["Opening，00-10 秒。全屏出镜：<br/>钩子、大胆的论断"]
+  o2["10-30 秒。PiP：惊人的统计数字或标题，<br/>然后继续展示证据"]
+  o3["30-40 秒。全屏出镜：交代背景"]
+  o4["40-60 秒。PiP：另一个数据点，<br/>然后是画面证据"]
+  b1["Body Section。全屏出镜，10-20 秒：<br/>提出论点"]
+  b2["PiP，20-40 秒：展示 2-3 个<br/>支持这一点的引用"]
+  b3["全屏出镜，10 秒：你对刚才内容的<br/>分析或看法"]
+  b4["PiP，20-40 秒：展示反方论点<br/>或另一组数据"]
+  b5["全屏出镜，10 秒：综合、结论"]
+  more{"还有下一个 Body Section 吗？<br/>（这个模式重复）"}
+  e1["Ending，最后 60 秒，全屏出镜：有感染力<br/>或有力的结论；行动号召（订阅、<br/>评论）；接下来看什么"]
+  done(["结束"])
+  start --> o1
+  o1 --> o2
+  o2 --> o3
+  o3 --> o4
+  o4 --> b1
+  b1 --> b2
+  b2 --> b3
+  b3 --> b4
+  b4 --> b5
+  b5 --> more
+  more -->|"是"| b1
+  more -->|"否"| e1
+  e1 --> done
+```
+
+### Checklist：检查清单
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Checklist"])
+  pre1["Pre-Production：写带 FULL 和 PIP 标记的<br/>脚本；收集所有引用材料<br/>（文章、片段、图表）"]
+  gs1{"用绿幕吗？"}
+  pre2["做定制背景"]
+  pre3["测试灯光和音量"]
+  pr1["Production：录下所有出镜讲话的段落<br/>（一条连续的镜头）；录下<br/>其他需要的旁白"]
+  scr{"需要录屏吗？"}
+  pr2["录屏"]
+  pr3["导出引用用的片段和图片"]
+  po1["Post-Production：把所有素材导入<br/>时间线；给标了 PIP 的段落<br/>加上 PiP 效果"]
+  gs2{"用绿幕吗？"}
+  po2["抠掉绿幕"]
+  po3["替换背景；加引用<br/>来源标签；在关键数据上<br/>加标注和高亮"]
+  po4["加背景音乐；混音；<br/>给出镜画面调色；<br/>加片头和片尾"]
+  done(["结束：导出最终视频"])
+  start --> pre1
+  pre1 --> gs1
+  gs1 -->|"是"| pre2
+  gs1 -->|"否"| pre3
+  pre2 --> pre3
+  pre3 --> pr1
+  pr1 --> scr
+  scr -->|"是"| pr2
+  scr -->|"否"| pr3
+  pr2 --> pr3
+  pr3 --> po1
+  po1 --> gs2
+  gs2 -->|"是"| po2
+  gs2 -->|"否"| po3
+  po2 --> po3
+  po3 --> po4
+  po4 --> done
+```
+
+### Common Anti-Patterns：常见反模式
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：检查剪辑里有没有反模式"])
+  big{"PiP 比屏幕宽度的约 22%<br/>大很多吗？"}
+  bigFix["看起来业余：圆形应该约占<br/>屏幕宽度的 22%"]
+  small{"PiP 小到认不出人吗？"}
+  smallFix["应该仍然认得出人；<br/>在手机尺寸上试一下"]
+  label{"没有来源标签吗？"}
+  labelFix["观众需要知道引用<br/>来自哪里"]
+  static{"PiP 是静态的吗？"}
+  staticFix["给缩小加动画（ease in 和 ease out），<br/>否则看起来很突兀"]
+  busy{"内容和 PiP 同时在屏幕上，而 PiP 那一角<br/>后面有抢眼的文字或人脸吗？"}
+  busyFix["PiP 后面的背景，在那一角<br/>不应该有抢眼的文字或人脸"]
+  sparse{"一分钟只有一个引用吗？"}
+  sparseFix["这种风格要求很高的引用密度"]
+  react{"PiP 里的讲者没有反应吗？"}
+  reactFix["点头、做表情、动一动上半身：你仍然是<br/>主讲人，不是角落里一张被动的脸"]
+  done(["结束"])
+  start --> big
+  big -->|"是"| bigFix
+  big -->|"否"| small
+  bigFix --> small
+  small -->|"是"| smallFix
+  small -->|"否"| label
+  smallFix --> label
+  label -->|"是"| labelFix
+  label -->|"否"| static
+  labelFix --> static
+  static -->|"是"| staticFix
+  static -->|"否"| busy
+  staticFix --> busy
+  busy -->|"是"| busyFix
+  busy -->|"否"| sparse
+  busyFix --> sparse
+  sparse -->|"是"| sparseFix
+  sparse -->|"否"| react
+  sparseFix --> react
+  react -->|"是"| reactFix
+  react -->|"否"| done
+  reactFix --> done
+```
 
 ## Testing Decisions
 
@@ -90,7 +462,7 @@ SKILL.md 里的剪辑参数（缩放比例、位置坐标、宏的做法）在�
 
 需求见 [PRD](../prd/video-production-pip-style-prd.md)，决策见 [decision-history](../decision-history/video-production-pip-style-decision-history.md)。
 skill-factory 整体设计见 [parent design](../../../design/skill-factory-design.md)。
-逐帧统计、背景色值和转场时间线，见 mfangdai-video 项目里的分析报告（commit 56b2585）。
+逐帧统计、背景色值和转场时间线，见一个私有视频项目里的分析报告（commit 56b2585）。
 
 ## Alternatives Considered
 
@@ -116,18 +488,20 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户说的"望着"指什么（PRD-A）？ | 不确定；SKILL.md 按新闻文章和社交媒体帖子处理 | cicidi | no |
-| QUES-B | "把我的视频做成这种类型"是要指南还是自动工具（PRD-E）？ | 当前只有手工指南 | cicidi | no |
+| QUES-A | 用户说的"望着"指什么（PRD-A）？ | 不确定；SKILL.md 按新闻文章和社交媒体帖子处理。留着：这个词的意思只有用户知道。 | cicidi | no |
+| QUES-B | "把我的视频做成这种类型"是要指南还是自动工具（PRD-E）？ | 当前只有手工指南。留着：做成自动工具是一个新程序，而且只有用户知道原意。 | cicidi | no |
 | QUES-C | PiP 框到底多大？ | 已答：实测为圆形，直径约占画面宽 22%（ARD-H）。原先 SKILL.md 同时写了占宽 25% 到 30%、缩放 50% 到 55%、不超过屏幕 25%，三者不一致。原始分析报告也自相矛盾：占宽 25% 到 30%，又写占面积约 25% | cicidi | no |
-| QUES-D | 关键帧和宏的参数在 DaVinci Resolve 里是否可用？ | 关键帧用中心点绝对坐标，Inspector 用偏移量，未验证 | cicidi | no |
-| QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 目前只有一支样例 | cicidi | no |
-| QUES-F | 分析报告要不要搬进本仓库？ | 目前在 mfangdai-video 项目 | cicidi | no |
-| QUES-G | 本 skill 要不要留在 git 里？ | 旧决策 0018 说 personal skills 被 gitignore，但 commit 9e4fb21 已提交它 | cicidi | no |
+| QUES-D | 关键帧和宏的参数在 DaVinci Resolve 里是否可用？ | 关键帧用中心点绝对坐标，Inspector 用偏移量，未验证。留着：要在 DaVinci Resolve 里实测，这里跑不了；`SKILL.md` 已写明数值未验证。 | cicidi | no |
+| QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：现在不再分析。`SKILL.md` 的 Analysis Source 一节已写明数字来自一支视频，当参考用 | cicidi | no |
+| QUES-F | 分析报告要不要搬进本仓库？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不搬。原项目是私有的，本仓库是公开的；主要数字已摘录在本篇和 decision-history | cicidi | no |
+| QUES-G | 本 skill 要不要留在 git 里？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：留在 git 里。skill-factory 的 ARD-H（2026-12-14）已定 `personal-skills/` 继续公开 | cicidi | no |
+| QUES-H | 导出 4K 时，完成标准第 5 条怎么算？`SKILL.md` 第 242 行 "Export: 1080p or 4K"；第 366 行 "The final export plays correctly at 1080p" | 已定（agent 按用户 2026-12-25「别再问我了」定）：两种都行。完成标准第 5 条改成按导出的分辨率检查，`SKILL.md` 已改 | cicidi | no |
+| QUES-I | PiP 里要不要打手势？`SKILL.md` 第 174 行 "your hands won't be visible in PiP"；第 356 行 "In PiP, nod, react, gesture" | 已定（agent 按用户 2026-12-25「别再问我了」定）：PiP 里看不见手，反模式那一条改成点头、做表情、动上半身；Phase 2 那句保留。`SKILL.md` 已改 | cicidi | no |
 
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/video-production-pip-style/SKILL.md`，用 `git revert` 即可撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 install.sh 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -136,3 +510,9 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 2026-11-24 | 初版：按 SKILL.md 写出 video-production-pip-style 的 design，引用 PRD-A 到 PRD-E |
 | 2026-11-24 | DSGN-I 改指 spec-write（ARD-G）；QUES-C 补上原始报告的证据 |
 | 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
+| 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |
+| 2026-12-25 | agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，QUES-E、F、G、H、I 已定，QUES-A、B、D 留着；DSGN-H 和 `SKILL.md` 同步改 |
+| 2026-12-25 | DSGN-B、DSGN-D、DSGN-E 里旧的「右下角、圆角方框」改成 ARD-H 量出来的圆形、左侧居中；`SKILL.md` 早已是这样，没有改 |

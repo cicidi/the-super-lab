@@ -1,6 +1,6 @@
 # Spec Standard (enforceable summary)
 
-**Authoritative spec:** `docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md` (**DSGN-A–M**). If this file and the design diverge, **fix the design first**, then update this summary.
+**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md` (**DSGN-A–M**). If this file and the design diverge, **fix the design first**, then update this summary.
 
 Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a failure). The split is ARD-BN. Only MUST rules go into `must_registry.yaml`.
 
@@ -8,12 +8,15 @@ Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a f
 
 `prd` | `design` | `impl-plan` | `test-plan` | `decision-history` | `how-to` — under `docs/features/<f>/`. Local only: `raw/**`, `.scratch/`, `docs/state/` (drafts before a feature is named). Wayfinder maps, tickets and handoff live in the private tracker, not in the repo (ARD-CT).
 
+`report` — one incident (a production problem, a bug that needed an investigation): its cause, course and result, in one file. It stays local unless the user asks for that one to be committed (ARD-CU, document-standard DSGN-O).
+
 Research topics use five other types: `proposal` | `synthesis` | `judgment-log` | `monitoring-plan` | `verification` — see **Research topics** below (ARD-CM).
 
 ## Path & filename (MUST)
 
 - Root: `docs/features/<f>/` (sub: `docs/features/<parent>/features/<sub>/`, frontmatter `feature` = **sub** slug).
 - Entry: `<f>-<type>.md` in `<type>/` directory. Parts: `<f>-prd-<noun>.md`, `<f>-design-<noun>.md`, `<f>-test-plan-<noun>.md`, `<f>-how-to-<noun>.md` (aspect noun); `<f>-impl-plan-<NN>-<phase>.md`, `<f>-decision-history-<NN>-<period>.md` (zero-padded sequence, ARD-G).
+- `report`: `docs/features/<f>/report/<f>-report-<YYYY-MM-DD>-<name>.md`. No entry file and no parts; a feature may hold only reports. `docs/features/**/report/` is git-ignored; commit one with `git add -f`. The site and INDEX leave out the local ones; `build_sdd_site.py --report <file>` makes a page beside one.
 - All six types may split into parts. When a type has parts, the entry file `<f>-<type>.md` must exist and link to each part (ARD-BQ).
 - No committed `reference/` type. A supporting file is an .md in any `<type>/` folder of the feature, without a committed `type:` frontmatter, linked from a committed document of that feature (document-standard DSGN-B). Figure SVG: `<doc-stem>-fig-<slug>.svg` next to the citing `.md` (ARD-CA).
 
@@ -35,6 +38,7 @@ to where the fact lives.
 | `impl-plan` | Global Constraints, Acceptance Criteria, plus one `## IMPL-*` section per task |
 | `test-plan` | Test Cases, Test Execution Order, Expected Pass Threshold |
 | `decision-history` | Decision Log, Evidence Appendix |
+| `report` | Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix (a Change Log is optional) |
 
 `how-to`: Overview, Prerequisites, Steps, Verification (not mechanically checked).
 
@@ -50,9 +54,17 @@ unresolved items with an owner. `Reversibility` covers undo/return/rollback.
 
 Each `IMPL-*` has a `**依赖：**` line and a `**挡住：**` line (or `Depends on:` / `Blocks:`), writing 无 when there is none, and a done line (`Verify:` or `完成标准`). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it). High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).
 
+The first line under the heading of a new or touched `IMPL-*` is its status: `**状态：** 未开始` / `进行中` / `已完成 <date>（<commit or PR>）`, or `Status: todo` / `in progress` / `done <date> (<commit or PR>)`. Partly done is `进行中：<what is left>`; a task given up is `不做 <date>（<ARD>）` / `dropped <date> (<ARD>)`. Replace an old `现状：` sentence that says the same (ARD-CY).
+
+## test-plan results (MUST)
+
+A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `结果` / `Result` (an expected outcome gets another heading); a case that is a section of its own has a line `结果：` / `Result:`. The value is `未跑` / `not run`, `通过 <date>` / `pass <date>`, `失败 <date>：<原因>` / `fail <date>: <reason>`, or `不适用：<原因>` / `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `未跑` / `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
+
+Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ).
+
 ## IDs (MUST)
 
-Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`. Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
+Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
 IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence.
 Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
@@ -60,7 +72,7 @@ Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
 Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears **only** in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature's judgment-log and the evidence files in its folder (ARD-CM, ARD-CO). Older body wording lives in git history. A typo is fixed in place (ARD-BM, ARD-AS).
 
-Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change needs explicit human authorization recorded as an ARD (parent design DSGN-A). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
+Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change needs explicit human authorization recorded as an ARD (parent design DSGN-A). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
 
 ## Readability (MUST)
 
@@ -73,7 +85,9 @@ An undergraduate programmer who reads only this one document must understand it 
 
 ## Open questions (MUST)
 
-One tracker per feature, usually the design's `## Open Questions`. Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+
+The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a `QUES-*` row is blocking, and it reads only the entry file (ARD-DJ).
 
 ## Sub-problem ownership (MUST, PRD-L / PIPE-L)
 
@@ -90,7 +104,7 @@ Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersed
 
 ## Size (MUST)
 
-Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600); never delete **L1** to fit. `decision-history` has no hard cap. Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
+Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. A Mermaid flowchart block is not counted, fences included (ARD-DH): it opens with exactly ```` ```mermaid ````, closes with ```` ``` ````, and its first line that is neither blank nor starts with `%%` begins with `flowchart` or `graph`. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. The table lines under the first `## Open Questions` heading are not counted either (ARD-DJ). Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
 
 ## INDEX / book (MUST)
 
@@ -107,11 +121,11 @@ Detect, then report, then ask; never silently pick the spec side or the code sid
 
 ## Figures (MUST, ARD-CA)
 
-A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename.
+A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename. A `report` draws its sequence diagram in a Mermaid block instead (ARD-CU). In a design's `## Flow` section the Mermaid flowchart is the text: the section may hold figures only, and they may state steps and branches that prose does not repeat (ARD-DI).
 
 ## Research topics (MUST, ARD-CM, ARD-CO)
 
-**Authoritative spec:** `docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
+**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
 
 | Research type | Follows the rules of | ID prefix | Required headings |
 |---|---|---|---|
@@ -140,7 +154,7 @@ Rules this section does not state come from the software type in the second colu
 
 Write behavior, contracts, invariants, constraints, error semantics, and boundaries. Do not write class hierarchies, private methods, or internal algorithms (`SPEC-SCOPE.md`). Levels L1–L4: never delete L1.
 
-A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU). Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author's own numbered subheadings under Problem Statement (ARD-BS, which restates ARD-AW). Expression form is `skills/spec-html-standard/SPEC-PRESENTATION.md`.
+A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU). Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author's own numbered subheadings under Problem Statement (ARD-BS, which restates ARD-AW). Expression form is `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
 
 ## Chapter 3 — Evidence, citation, reference, commit
 

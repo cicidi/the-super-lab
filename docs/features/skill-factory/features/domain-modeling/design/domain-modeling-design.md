@@ -10,8 +10,8 @@ last_verified: 2026-11-24
 # domain-modeling — 领域模型与术语表
 
 本篇说明 `domain-modeling` 这个 skill 现在怎么工作。
-源文件：`skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
-commit f6255af 导入，93d4a4a 移到现在的位置，之后内容没有改过。
+源文件：`import-skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
+commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；原版正文没有改写，2026-12-25 加了几句本仓库自己的规则。
 
 ## Problem Statement
 
@@ -22,7 +22,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 ## Solution
 
 一个主动的 skill：讨论中追问术语，当场写进 `CONTEXT.md`；只在三个条件都满足时提议写 ADR（PRD-C）。
-它很少单独使用，通常由 wayfinder 或 grill-with-docs 调起（PRD-D）。
+它很少单独使用，通常由 wayfinder 或 research 的访谈方法调起（原来是 grill-with-docs，PRD-D）。
 
 ## User Stories
 
@@ -34,7 +34,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 
 全部行为写在 SKILL.md 里，没有脚本。
 两个模板文件放在同一目录，SKILL.md 用相对链接引用它们（PRD-E）。
-正文与原版一致，本仓库只改了 frontmatter（PRD-C，decision-history 的 ARD-B）。
+原版正文和两个模板没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。
 
 ## Design
 
@@ -52,7 +52,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 
 **DSGN-E 用具体场景压测。** 讨论概念之间的关系时，agent 自己编边界场景，逼用户说清边界在哪里（PRD-C）。
 
-**DSGN-F 与代码对照。** 用户说某件事怎么运作时，查代码是否一致；不一致就当面指出（PRD-C）。
+**DSGN-F 与代码对照。** 用户说某件事怎么运作时，查代码是否一致；不一致就当面指出（PRD-C）。一致时不用说什么，会话继续。
 
 **DSGN-G 当场更新 CONTEXT.md。** 术语一定下来就写，不攒着批量写（PRD-C）。
 格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。
@@ -61,14 +61,188 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 **DSGN-H ADR 少而精。** 三条同时成立才提议写 ADR（PRD-C）。
 三条是：难以撤回；没有上下文会让后来的人意外；确实在几个方案之间做了取舍。
 格式按 ADR-FORMAT.md：一段话即可；在 `docs/adr/` 里找最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
+用户不接受提议时不写；决定没有变，这次会话里就不再提。
+SDD 仓库（有 `docs/features/spec-driven-development/`）里不建 `docs/adr/`，交给 spec-write 写进 feature 的 decision-history（QUES-A）。
 
 **DSGN-I 出处与部署。** frontmatter 的 `source_author: mattpocock` 和 `source_url` 指向原文（PRD-B）。
-`compatibility: claude-code,opencode` 表示两种工具都能用；已安装的副本在 `~/.claude/skills/domain-modeling/`（PRD-F）。
+`compatibility: claude-code,opencode` 表示两种工具都能用；在 Claude Code 里它属于 `mattpocock-skills` 这个包（PRD-F）。
 
-**DSGN-J 谁来调用。** wayfinder 的 interview 接口默认是 grill-with-docs 加 domain-modeling，安装时可换掉（PRD-A、PRD-D）。
+**DSGN-J 谁来调用。** wayfinder 的 interview 接口默认是 research 的访谈方法加 domain-modeling，安装时可换掉（PRD-A、PRD-D）。
 wayfinder 在定目的地和处理 grilling 类 brief 时调用它。
-grill-with-docs 的正文只有一句：用 domain-modeling 跑一次 grilling。
+原来的 grill-with-docs 正文只有一句：用 domain-modeling 跑一次 grilling。这句现在在 `skills/research/INTERVIEW.md`。
 用户也可以直接输入 `/domain-modeling`，例如 2026-10-09 在另一个项目里用过一次（会话 26017f7a）。
+
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/domain-modeling/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 用哪些 context 文件
+
+按 `SKILL.md`（File structure）和 `CONTEXT-FORMAT.md`（Single vs multi-context repos）画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：做设计时用到这个 skill"])
+  map{"仓库根目录下有<br/>CONTEXT-MAP.md 吗？"}
+  multi["仓库有多个 context：读这张 map，<br/>找到每个 context 放在哪里"]
+  clear{"当前话题属于哪个 context，<br/>清楚吗？"}
+  infer["用你推断出的那个 context"]
+  ask[/"问用户是哪个 context"/]
+  root{"根目录下有 CONTEXT.md 吗？"}
+  single["只有一个 context：用根目录的 CONTEXT.md"]
+  lazy["还没有文件：等第一个术语定下来时，<br/>再创建根目录的 CONTEXT.md"]
+  session(["转到：During the session（会话进行中）"])
+  start --> map
+  map -->|"是"| multi
+  map -->|"否"| root
+  multi --> clear
+  clear -->|"是"| infer
+  clear -->|"否"| ask
+  infer --> session
+  ask --> session
+  root -->|"是"| single
+  root -->|"否"| lazy
+  single --> session
+  lazy --> session
+```
+
+### During the session：会话进行中
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：During the session（会话进行中）"])
+  what{"对话里发生了什么？"}
+  callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？"/]
+  propose[/"提出一个准确的标准术语：<br/>你指的是这个还是那个？"/]
+  scenario["用具体场景做压力测试：编出能探到<br/>边界情况的场景，逼出概念之间<br/>准确的界线"]
+  check["核对代码是不是一致"]
+  contra{"有矛盾吗？"}
+  surface[/"把它摆出来：代码做的是 X，<br/>你说的是 Y；哪个对？"/]
+  toContext(["转到：Update CONTEXT.md inline<br/>（当场更新 CONTEXT.md）"])
+  toAdr(["转到：Offer ADRs sparingly（少量提议 ADR）"])
+  on(["结束：会话继续"])
+  start --> what
+  what -->|"用户用的术语和 CONTEXT.md<br/>里的说法冲突"| callOut
+  what -->|"用户用了含糊<br/>或一词多义的术语"| propose
+  what -->|"正在讨论领域里<br/>各概念的关系"| scenario
+  what -->|"用户说明某件事<br/>是怎么运作的"| check
+  what -->|"一个术语定下来了"| toContext
+  what -->|"做出了一个决定"| toAdr
+  callOut --> on
+  propose --> on
+  scenario --> on
+  check --> contra
+  contra -->|"是"| surface
+  contra -->|"否：不用说什么"| on
+  surface --> on
+```
+
+### Update CONTEXT.md inline：当场更新 CONTEXT.md
+
+按 `SKILL.md` 和 `CONTEXT-FORMAT.md` 里的规则画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一个术语定下来了"])
+  kind{"它是实现细节、spec、<br/>草稿笔记或<br/>实现上的决定吗？"}
+  out(["停止：不要写进 CONTEXT.md；<br/>它只是术语表，不放别的"])
+  own{"这个概念是这个 context 特有的，<br/>还是通用的编程概念？"}
+  skip(["停止：通用的编程概念<br/>不属于 CONTEXT.md"])
+  exists{"CONTEXT.md 存在吗？"}
+  create["现在就创建，写进第一个术语"]
+  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么"]
+  many{"同一个概念<br/>有多个词吗？"}
+  avoid["选最好的一个，<br/>其余的列在 Avoid 下面"]
+  cluster{"术语自然地分成几组了吗？"}
+  group["把术语分到各个小标题下面"]
+  flat["平铺成一个列表就可以"]
+  done(["结束：回到 During the session"])
+  start --> kind
+  kind -->|"是"| out
+  kind -->|"否"| own
+  own -->|"通用的"| skip
+  own -->|"这个 context 特有的"| exists
+  exists -->|"否"| create
+  exists -->|"是"| write
+  create --> write
+  write --> many
+  many -->|"是"| avoid
+  many -->|"否"| cluster
+  avoid --> cluster
+  cluster -->|"是"| group
+  cluster -->|"否"| flat
+  group --> done
+  flat --> done
+```
+
+### Offer ADRs sparingly：少量提议 ADR
+
+按 `SKILL.md` 和 `ADR-FORMAT.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：做出了一个决定"])
+  hard{"1. 难以撤回：以后改主意的<br/>代价大吗？"}
+  surprise{"2. 不知道背景会觉得意外：以后的读者<br/>会奇怪为什么这样做吗？"}
+  trade{"3. 是真实取舍的结果：<br/>当时确实有别的方案吗？"}
+  skip(["停止：不写 ADR"])
+  offer[/"提议创建一份 ADR"/]
+  taken{"用户接受这个提议吗？"}
+  declined(["停止：不写；决定没有变，<br/>这次会话里不再提它"])
+  sdd{"是 SDD 仓库吗？（有 docs/features/<br/>spec-driven-development/）"}
+  sw[["交给 spec-write，写进 feature 的<br/>decision-history；不建 docs/adr"]]
+  where{"有多个 context：这个决定<br/>只属于其中一个 context 吗？"}
+  local["用那个 context 里面的 docs/adr"]
+  system["用根目录下的 docs/adr"]
+  dir{"那个 docs/adr 目录存在吗？"}
+  mkdir["现在就创建，放第一份 ADR"]
+  number["在目录里找到现有的最大编号，<br/>加一"]
+  write["写 NNNN-slug.md：一个短标题，再用<br/>1 到 3 句写明背景、<br/>决定了什么、为什么"]
+  revisit{"这个决定以后会被重新讨论吗？"}
+  status["加上 Status frontmatter"]
+  options{"被否决的方案<br/>值得记下来吗？"}
+  considered["加上 Considered Options"]
+  effects{"有不明显的后续影响<br/>需要点明吗？"}
+  conseq["加上 Consequences"]
+  done(["结束：回到 During the session"])
+  start --> hard
+  hard -->|"否"| skip
+  hard -->|"是"| surprise
+  surprise -->|"否"| skip
+  surprise -->|"是"| trade
+  trade -->|"否"| skip
+  trade -->|"是"| offer
+  offer --> taken
+  taken -->|"是"| sdd
+  taken -->|"否"| declined
+  sdd -->|"是"| sw
+  sdd -->|"否"| where
+  sw --> done
+  where -->|"是"| local
+  where -->|"否"| system
+  local --> dir
+  system --> dir
+  dir -->|"否"| mkdir
+  dir -->|"是"| number
+  mkdir --> number
+  number --> write
+  write --> revisit
+  revisit -->|"是"| status
+  revisit -->|"否"| options
+  status --> options
+  options -->|"是"| considered
+  options -->|"否"| effects
+  considered --> effects
+  effects -->|"是"| conseq
+  effects -->|"否"| done
+  conseq --> done
+```
 
 ## Testing Decisions
 
@@ -96,14 +270,14 @@ SDD 的 ARD-C 决定把标准细节放在 skill 目录的其他文件里，引�
 ## Drawbacks
 
 是否调用全靠 agent 自己判断。用户当时就说"the passive way is not guaranteed"（d8d2da7f，12:06）。
-用户还指出不同模型调用 skill 的能力不同（同一会话 12:07），见 QUES-B。
-ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-A。
+用户还指出不同模型调用 skill 的能力不同（同一会话 12:07）；显式的触发点只有 wayfinder 和 research 的访谈方法（QUES-B）。
+ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库写 `docs/adr/`（QUES-A）。
 
 ## Risks and Mitigations
 
 | 风险 | 缓解 |
 |---|---|
-| 在本仓库按原样写 `docs/adr/`，与 spec 标准冲突 | spec-organize 把 `docs/adr/` 当作旧布局，要求并入 decision-history；SKILL.md 没写，见 QUES-A |
+| 在本仓库按原样写 `docs/adr/`，与 spec 标准冲突 | SDD 仓库里交给 spec-write 写进 decision-history（DSGN-H、QUES-A） |
 | grill-with-docs 和 wayfinder 引用的 `/grilling` 曾找不到 | 2026-11-24 已补导，见 QUES-C |
 | 上游原版更新后，本地副本落后 | 没有同步机制；`source_url` 至少能找到原文，见 QUES-D |
 
@@ -111,17 +285,17 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 在本仓库用时，ADR 写到 `docs/adr/` 还是 feature 的 decision-history？ | SKILL.md 写 `docs/adr/`；spec-organize 要求并入 decision-history | cicidi | no |
-| QUES-B | 被动触发不可靠，要不要在 wayfinder 之外加显式的触发点？ | 只靠 description 和 triggers 字段 | cicidi | no |
-| QUES-C | `/grilling` 指哪个 skill？ | `skills/grilling/`，2026-11-24 取自上游 fa460cb（grill-with-docs 的 ARD-G） | cicidi | no |
-| QUES-D | 要不要跟进上游更新，补上 META.yaml？ | parent design 要求导入的 skill 带 upstream_commit，本目录没有 | cicidi | no |
-| QUES-E | `CONTEXT.md` 每个项目一份，还是集中一份？ | 用户问过（d8d2da7f，10:24）；SKILL.md 是每个仓库一份；用户的结论 UNKNOWN | cicidi | no |
+| QUES-A | 在本仓库用时，ADR 写到 `docs/adr/` 还是 feature 的 decision-history？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 仓库写进 feature 的 decision-history，由 spec-write 写，因为 spec-organize 把 `docs/adr/` 当作旧布局；其他仓库照旧写 `docs/adr/`。改了 DSGN-H 和 `SKILL.md` | cicidi | no |
+| QUES-B | 被动触发不可靠，要不要在 wayfinder 之外加显式的触发点？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再加。现在除了 wayfinder，research 的 `INTERVIEW.md` 也会在用户要求时调用它，术语明显在定下来时提议用它 | cicidi | no |
+| QUES-C | `/grilling` 指哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`/grilling` 已不是独立的 skill，内容并入 research 的 `INTERVIEW.md`（grill-with-docs 的 ARD-I）；wayfinder 也改成点名访谈方法 | cicidi | no |
+| QUES-D | 要不要跟进上游更新？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不自动跟进。用户要求时，再照 frontmatter 的 `source_url` 和上游比对 | cicidi | no |
+| QUES-E | `CONTEXT.md` 每个项目一份，还是集中一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持现状：每个仓库一份；有 `CONTEXT-MAP.md` 时每个 context 一份。用户当时（d8d2da7f，10:24）的结论仍是 UNKNOWN | cicidi | no |
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/domain-modeling/`，用 `git revert` 即可撤回。
+所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
 它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
-已安装到 `~/.claude/skills/` 的副本，须重跑 `install.sh` 才同步。
+已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -129,3 +303,9 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 domain-modeling 的 design，引用 PRD-A 到 PRD-F |
 | 2026-11-24 | QUES-C 有答案：`/grilling` 已补导（grill-with-docs 的 ARD-G） |
+| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
+| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 补上 2 个「没有写」的分支：代码和说法一致、用户不接受 ADR 提议。QUES-A 到 QUES-E 已定，SDD 仓库的 ADR 改写进 decision-history。规则都加在 `SKILL.md`，两个模板没有改。都是 agent 的选择，不是用户定的 |

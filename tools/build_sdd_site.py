@@ -19,18 +19,20 @@ ROOT = build_version.ROOT
 FEATURES = ROOT / "docs/features"
 OUT = build_version.OUT
 ASSETS = OUT / "assets"
+# The SDD sub-feature whose text is shown inside the parent page; it has no page of its own.
+_PIPELINE = "spec-driven-development/features/pipeline"
 
 # Research types sit beside the software type they map to (ARD-CM); a feature uses one set.
 TYPE_RANK = {
-    "prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5,
+    "prd": 0, "design": 1, "impl-plan": 2, "test-plan": 3, "decision-history": 4, "how-to": 5, "report": 6,
     "proposal": 0, "synthesis": 1, "monitoring-plan": 2, "verification": 3, "judgment-log": 4,
 }
 NAV_ORDER = (
     "prd", "proposal", "decision-history", "judgment-log", "design", "synthesis",
-    "impl-plan", "monitoring-plan", "test-plan", "verification", "how-to",
+    "impl-plan", "monitoring-plan", "test-plan", "verification", "how-to", "report",
 )
 NAV_NUM = {
-    "prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6",
+    "prd": "1", "decision-history": "2", "design": "3", "impl-plan": "4", "test-plan": "5", "how-to": "6", "report": "7",
     "proposal": "1", "judgment-log": "2", "synthesis": "3", "monitoring-plan": "4", "verification": "5",
 }
 
@@ -41,10 +43,44 @@ def _title(path: Path) -> str:
     return match.group(1).strip() if match else path.stem.replace("-", " ")
 
 
+_TRACKED: set[str] | None = None
+_TRACKED_LOADED = False
+
+
+def _tracked_files() -> set[str] | None:
+    """Repo-relative paths git tracks or would track (not ignored), computed once; None without git."""
+    global _TRACKED, _TRACKED_LOADED
+    if not _TRACKED_LOADED:
+        _TRACKED_LOADED = True
+        try:
+            out = subprocess.run(
+                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, check=True
+            ).stdout.decode("utf-8", "replace")
+            _TRACKED = {f for f in out.split("\0") if f}
+        except (OSError, subprocess.CalledProcessError):
+            _TRACKED = None
+    return _TRACKED
+
+
+def _is_local_report(path: Path) -> bool:
+    """A report stays out of the site unless someone committed it on purpose (document-standard DSGN-O)."""
+    if path.parent.name != "report":
+        return False
+    tracked = _tracked_files()
+    return tracked is None or path.relative_to(ROOT).as_posix() not in tracked
+
+
+def _omitted(path: Path) -> bool:
+    return path.is_relative_to(_PIPELINE)  # path is relative to docs/features
+
+
 def _discover() -> list[dict]:
     found = []
     for path in FEATURES.rglob("*.md"):
-        if path.name.startswith("._") or "raw" in path.parts or ".scratch" in path.parts or "pipeline" in path.parts:
+        inside = path.relative_to(FEATURES)
+        if path.name.startswith("._") or "raw" in inside.parts or ".scratch" in inside.parts or _omitted(inside):
+            continue
+        if _is_local_report(path):
             continue
         rel = path.relative_to(FEATURES)
         kind = next((part for part in rel.parts if part in TYPE_RANK), "other")
@@ -121,12 +157,15 @@ def _retarget_links(body: str, md_path: Path, page: Path | None = None) -> str:
             rel_feat = None
         if rel_feat is not None and target.suffix == ".md" and (FEATURES / rel_feat).is_file() and not _omitted(rel_feat):
             dest = (OUT / rel_feat).with_suffix(".html")
+        if not OUT.is_relative_to(ROOT) and not dest.is_relative_to(OUT):
+            return 'href="#outside-the-site"'  # removed below: only the text stays
         new = Path(os.path.relpath(dest, start=page.parent)).as_posix()
         if frag:
             new += "#" + frag
         return f'href="{new}"'
 
-    return re.sub(r'href="([^"]*)"', repl, body)
+    body = re.sub(r'href="([^"]*)"', repl, body)
+    return re.sub(r'<a\b[^>]*href="#outside-the-site"[^>]*>(.*?)</a>', r"\1", body, flags=re.S)
 
 
 _ID = r"(?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES|RQ|SYN|KJ|MON|VER|EV)-[A-Z]+(?:-[A-Z]+)*"
@@ -190,31 +229,11 @@ def _files_named(name: str) -> list[Path]:
 
         for doc in DOCS:
             add(doc["source"][1])
-        skills = ROOT / "skills"
-        if skills.is_dir():
+        for skills in (ROOT / "skills", ROOT / "import-skills"):
             for path in skills.rglob("*.md"):
                 add(path)
         _NAME_INDEX = index
     return _NAME_INDEX.get(name, [])
-
-
-_TRACKED: set[str] | None = None
-_TRACKED_LOADED = False
-
-
-def _tracked_files() -> set[str] | None:
-    """Repo-relative paths git tracks or would track (not ignored), computed once; None without git."""
-    global _TRACKED, _TRACKED_LOADED
-    if not _TRACKED_LOADED:
-        _TRACKED_LOADED = True
-        try:
-            out = subprocess.run(
-                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, check=True
-            ).stdout.decode("utf-8", "replace")
-            _TRACKED = {f for f in out.split("\0") if f}
-        except (OSError, subprocess.CalledProcessError):
-            _TRACKED = None
-    return _TRACKED
 
 
 def _linkable_file(rel: str) -> bool:
@@ -300,7 +319,25 @@ def _stamp_ids(body: str, page_file: str) -> str:
         rf"<td>({_ID})</td>",
         lambda token: f'<td id="{token}">{token}</td>',
     )
-    return body
+    # A clause head written as "**DSGN-A title.**": the id and its title share one <strong>.
+    stamp(
+        rf"(?<=<p>)<strong>({_ID})(?=[\s：:])",
+        lambda token: f'<strong id="{token}">{token}',
+    )
+    stamp(
+        rf"(?<=<li>)<strong>({_ID})(?=[\s：:])",
+        lambda token: f'<strong id="{token}">{token}',
+    )
+
+    # Markdown links use GitHub's lowercase anchors (#ard-a); give every stamped id that alias too.
+    def alias(match: re.Match) -> str:
+        low = match.group(2).lower()
+        if low in present:
+            return match.group(0)
+        present.add(low)
+        return f'{match.group(0)}<a id="{low}"></a>'
+
+    return re.sub(rf'(<(?:h[1-6]|td|strong|div)\b[^>]*\bid="({_ID})"[^>]*>)', alias, body)
 
 
 def _linkify(body: str, md_path: Path, page_file: str) -> str:
@@ -345,9 +382,12 @@ def _linkify(body: str, md_path: Path, page_file: str) -> str:
     return re.sub(r"<code>([^<]+)</code>", code_repl, body)
 
 
-def render_source(rel: str, path: Path) -> str:
-    body = _retarget_links(md_to_html(path.read_text(encoding="utf-8")), path)
+def _wrap_tables(body: str) -> str:
     return re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', body, flags=re.S)
+
+
+def render_source(rel: str, path: Path) -> str:
+    return _wrap_tables(_retarget_links(md_to_html(path.read_text(encoding="utf-8")), path))
 
 
 def feature_home(feature: str) -> dict:
@@ -402,10 +442,6 @@ def render_tree(nodes: list[dict], current: str, from_file: str) -> str:
             )
     parts.append("</ul>")
     return "".join(parts)
-
-
-def _omitted(path: Path) -> bool:
-    return "pipeline" in path.parts
 
 
 def _is_entry(doc: dict) -> bool:
@@ -797,10 +833,35 @@ def doc_page(doc: dict) -> str:
     {pager(doc["slug"])}
   </main>
 </div>
-<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view. · {build_version.label()}</div></footer>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
 <script src="{asset}"></script>
+</body>
+</html>'''
+
+
+def report_page(path: Path) -> str:
+    """One report as a page of its own that can be opened from disk; its Mermaid diagram is drawn in the browser."""
+    body = _wrap_tables(md_to_html(path.read_text(encoding="utf-8")))  # the page is beside the report: links hold
+    # A report quotes logs, so its diagram gets no clickable or raw HTML.
+    script = APP_JS.replace('securityLevel: "loose"', 'securityLevel: "strict"')
+    return f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(_title(path))}</title>
+{FONT_LINK}
+<style>{SITE_CSS}</style>
+</head>
+<body>
+<main class="content" style="max-width:1000px;margin:0 auto"><article class="doc"><div class="doc-body">
+{body}
+</div></article></main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){{mermaid.initialize({{startOnLoad:false}});}}</script>
+<script>{script}</script>
 </body>
 </html>'''
 
@@ -1306,9 +1367,23 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
+    parser.add_argument("--report", type=Path, metavar="FILE",
+                        help="only turn one local report into <name>.page.html beside it; the site is not touched")
     parser.add_argument("--root", help="build the specs of this project (default: the repo this script is in)")
     parser.add_argument("--out", help="write the pages here (default: <root>/docs/book/html)")
     args = parser.parse_args()
+    if args.report and (args.root or args.out):
+        parser.error("--report does not go with --root or --out")
+    if args.root == "" or args.out == "":
+        parser.error("--root and --out need a folder")
+    if args.root and not (Path(args.root) / "docs/features").is_dir():
+        parser.error(f"no docs/features under {args.root}")
+    if args.report:
+        target = args.report.resolve()
+        page = target.with_suffix(".page.html")
+        page.write_text(report_page(target), encoding="utf-8")
+        print(f"Wrote {page}")
+        return
     if args.root or args.out:
         # The paths are fixed when the modules load (build_version), so a build
         # for another project or folder runs as a new process with them set.
@@ -1319,7 +1394,7 @@ def main() -> None:
             env["SDD_SITE_OUT"] = str(Path(args.out).resolve())
         cmd = [sys.executable, __file__] + (["--no-bump"] if args.no_bump else [])
         sys.exit(subprocess.run(cmd, env=env).returncode)
-    # Every build adds 1 to the repo's build number, printed on each page (ARD-CN).
+    # Every build adds 1 to the repo's build number, printed on the home page only (ARD-CN, ARD-CX).
     if not args.no_bump:
         build_version.bump()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -1331,9 +1406,8 @@ def main() -> None:
         dest = OUT / doc["file"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc_page(doc), encoding="utf-8")
-    for stale in OUT.rglob("*.html"):
-        if "pipeline" in stale.relative_to(OUT).parts:
-            stale.unlink()
+    for stale in (OUT / _PIPELINE).rglob("*.html"):
+        stale.unlink()
     print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 

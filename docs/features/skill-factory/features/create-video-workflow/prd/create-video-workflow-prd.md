@@ -79,7 +79,7 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 **PRD-M 视频要有人声，不做无声视频。** 用户看到旧 skill 说做 silence 视频，要求"生成要背景说话的"（18d4bf16，2026-04-18）。
 
 **PRD-N 模板可选，不绑死。** 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以"问是否要模板"（18d4bf16，2026-04-18）。
-当前 v3 版不再提模板，也不问用户，见 design 的 QUES-C。
+当前 v3 版不再提模板，也不问用户；用户自己带模板来时照用（agent 定，见 design 的 QUES-C）。
 
 ## Out of Scope
 
@@ -97,3 +97,4 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 create-video-workflow 的 PRD |
 | 2026-11-24 | PRD-G 补充 doc-organize 已换成 spec-write（ARD-Q） |
+| 2026-12-25 | PRD-N 注明不主动问模板，用户带来时照用（agent 定，design 的 QUES-C） |

@@ -6,9 +6,10 @@ Norm: `pipeline-design.md` (**PIPE-***). Routing table: **`INTEGRATIONS.md`**. C
 
 | Phase | When | Command / skill | Pass signal |
 |---|---|---|---|
-| **Create** | New `<f>` | walter-worker feature create | Feature slug + placement agreed |
-| **Create** | Context only | Notes in `CLAUDE.local.md` | No silent `docs/features/` tree |
-| **Map** | After interview | Optional **wayfinder** / **grill-with-docs** | Human OK before paths |
+| **Create** | New `<f>` | Working name only, no directory | Working name in the map issue |
+| **Create** | Context only | Notes in the wayfinder map issue (PIPE-C, ARD-CT) | No silent `docs/features/` tree |
+| **Map** | After interview | Optional **wayfinder** / **research** (interview method) | Human OK before paths |
+| **Map** | After the human confirms name and split | walter-worker feature create | Directory exists at the agreed place |
 | **Converge** | Edit prose | **spec-write** | ≤10 lines / 200 chars per edit |
 | **Converge** | Moves / INDEX | **spec-organize** | `run_spec_checks.py` → 0 findings |
 | **Converge** | Before commit | **spec-review** (offer) | User accept or decline recorded |
@@ -19,17 +20,19 @@ Norm: `pipeline-design.md` (**PIPE-***). Routing table: **`INTEGRATIONS.md`**. C
 | **Any** | Reader | `build_sdd_reader.py` → `validate_sdd_reader.py` | validate exit 0 |
 | **Any** | Gold prep | `eval_preflight.py` + `check_gold_run_scaffold.py` | ok lines |
 
+No pass signal → fix what the check reports and run it again. If you cannot, stop and report; do not start the next phase.
+
 ## Recap command bundle
 
 When user asks “where am I on spec?”:
 
-1. Read state (`CLAUDE.local.md` or `docs/features/<f>/raw/state/state-*.md`).
+1. Read state: the map issue or parent ticket in the tracker and its latest `## Handoff` comment (PIPE-H, ARD-CT).
 2. Emit **`RECAP-TEMPLATE.md`** sections.
-3. Optional lint: `python3 tools/run_spec_checks.py docs/features/<f>/ --summary`.
+3. Lint: `python3 tools/run_spec_checks.py docs/features/<f>/ --summary`. Required after a document was created, moved or merged (PIPE-G), optional otherwise.
 
 ## Eval (optional, local models)
 
-See **`skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md`**. Pipeline does not invoke models; **spec-organize** owns the interview loop.
+See **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md`**. Pipeline does not invoke models; the interview is the Map step of `SKILL.md` (PIPE-D), not a **spec-organize** mode.
 
 ## External samples
 

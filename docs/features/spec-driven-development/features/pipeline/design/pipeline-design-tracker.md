@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-07
+last_verified: 2026-12-14
 ---
 
 # Pipeline — tracker 和交接（Design）
@@ -27,7 +27,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 用私有仓库，是因为代码仓库可能是公开的：issue 写在公开仓库里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来。
 
-skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
+skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 1. 项目的 `CLAUDE.local.md`；
 2. 全局的 `~/.claude/CLAUDE.md`；
@@ -38,7 +38,7 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 | `tracker: github:cicidi/agent-job-tracker` | 用这个 GitHub 仓库的 issue（SDD 的默认写法） |
 | `tracker: github` | 用当前代码仓库自己的 issue（旧写法，仍然支持） |
 | `tracker: jira` | 用 Jira |
-| `tracker: local` | 用本地 markdown 文件，只给测试和离线时用 |
+| `tracker: local` | 用本地 markdown 文件，放在仓库外的 `~/.coworker/tracker/<f>/`，只给测试和离线时用 |
 
 ## PIPE-H-B — issue 和标签
 
@@ -47,9 +47,11 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 | 地图（map） | 一个 issue，正文开头三行是 `phase:`、`feature:`、`last_action:` | `wayfinder:map`、`feature:<f>` |
 | brief（地图里一个要定的问题） | 地图 issue 的子 issue（sub-issue） | `wayfinder:<类型>`、`feature:<f>` |
 | 母工单（parent ticket） | 一个 issue，只放链接，指向 spec 目录 | `feature:<f>` |
-| ticket（impl-plan 的一步，或一个清楚的小改动） | 母工单的子 issue | `feature:<f>`、`project:<代码仓库>` |
+| ticket（impl-plan 的一步，或一个清楚的小改动） | 总 issue（地图，没有时是母工单）的子 issue | `feature:<f>`、`project:<代码仓库>` |
 
 每个 issue 都必须带 `feature:<f>` 标签。读 tracker 时一律按这个标签过滤，免得读进别的 feature 的 issue。ticket 另外带 `project:<代码仓库>`，说明代码改在哪个仓库。feature 名字还没定时，标签用暂定名；定了以后把标签改成正式名。
+
+每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再只留带本机标签或没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 
 子 issue（sub-issue）是挂在一个上级 issue 下面的 issue；blocked-by 表示「这个 issue 要等另一个关闭才能开始」，两种关系都是 GitHub 自带的。`<f>` 是 feature 自己的名字（sub-feature 用自己的名字）。GitHub 的标签名最长 50 个字符。
 
@@ -59,7 +61,9 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 有要定的事，才用 wayfinder 建地图。要定的事是指还不清楚该怎么做、需要访谈、调研或者做个原型才能决定的问题。
 
-需求已经清楚的小改动不建地图，由 spec-ticket 直接开一个 ticket，进度和交接都挂在它的母工单上，粗略需求写在 ticket 正文里。CLAUDE 层记当前的地图 issue；没有地图时记这个 ticket。
+需求已经清楚的小改动不建地图，由 spec-ticket 直接开一个 ticket，进度和交接都挂在它的母工单上，粗略需求写在 ticket 正文里。CLAUDE 层的 `Tracker issue:` 一行记这个 feature 的总 issue：有地图时是地图，否则是母工单。已经有地图的 feature 不再另开母工单，ticket 直接挂在地图下（ARD-DC）。
+
+总 issue 定了就不换，feature 结束才关。先开了母工单、后来又有要定的事时，在同一个 issue 上加地图标签和正文，不另开地图。
 
 ## PIPE-H-D — 认领
 
@@ -76,23 +80,30 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 ## PIPE-H-E — 交接清单
 
-会话结束前、停下手里的事之前、分支合并或放弃时，spec-ticket 在地图 issue 下写一条交接评论。没有地图时，写在 parent ticket 下。评论的第一行是 `## Handoff`，格式如下：
+spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-design-feature-context.md)。评论的第一行是 `## Handoff`，格式如下：
 
 ```markdown
 ## Handoff — <日期> — <分支> @ <工作目录>
 - phase: <Create | Map | Converge | Downstream>
-- 本次做了: <一两句>
+- 本次做了: <3 到 6 条，写结果>
+- 还没做的: <每件一条> | 无
 - 已认领没做完: #<编号>（Note: <还剩什么>）| 无
 - 已决定还没写进 spec: <内容> | 无
-- 没提交或没推送的改动: <说明> | 无
+- 没提交、没推送或没合并的改动: <说明，PR 写完整网址> | 无
+- 重要决定和原因: <决定 — 原因> | 无
 - 阻塞中的问题: QUES-<x> | 无
+- 文件在哪: <分支、工作目录、主要文件>
 - 怎么运行和测试: <命令>
-- 下一步: <一句>
+- 容易踩的坑: <说明> | 无
+- 下一步: <接下来先做什么，再做什么>
+<!-- session:<会话编号> -->
 ```
 
-每一项都要写。没有就写「无」，不能留空。
+每一项都要写。没有就写「无」，不能留空。接手的人只看这一条就要能继续干活，不用回头翻旧会话。最后一行的会话编号在会话开始时由 hook 告诉 Claude，用来判断这个会话写没写过交接（ARD-DC）。
 
-「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
+命令写完整，能直接复制运行；路径写绝对路径；引用别处定的清单（例如「五项核对」）时写明在哪个文件（ARD-DD）。
+
+「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时。自动生成的交接不写这条评论。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
 
 ## PIPE-H-F — 新的分支或工作目录接手
 
@@ -108,7 +119,7 @@ skill 按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 改了 `docs/features/` 下 spec 文档的提交，提交说明要有一行 `Tracker:`，指向这次工作所属的地图 issue 或 ticket，例如 `Tracker: cicidi/agent-job-tracker#12`。git 钩子只检查这一行的格式，不联网（ARD-CT 改 ARD-CQ）。
 
-用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件，例如 `.scratch/` 下的）。
+用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件），或本地 tracker `~/.coworker/tracker/` 下存在的文件（写成 `local:~/.coworker/tracker/...` 或绝对路径）。
 
 ## PIPE-H-H — 旧的本地地图
 
@@ -119,3 +130,6 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | Date | Change |
 |------|--------|
 | 2026-12-07 | 初版：tracker 放在私有仓库，认领、交接清单、接手和 `Tracker:` 一行的规则（ARD-CT） |
+| 2026-12-14 | 交接加四项；一个 feature 只有一个总 issue（ARD-DC） |
+| 2026-12-14 | 交接里命令写完整，路径写绝对路径（ARD-DD） |
+| 2026-12-16 | PIPE-H-A 先问 `coworker tracker resolve`（写明它的顺序和何时退回 `tracker:` 一行），本地 tracker 在 `~/.coworker/tracker/`；PIPE-H-B 加 `host:` 标签，写明机器名从哪来、为什么分机器；PIPE-H-G 接受本地 tracker 的路径（walter-worker install-and-uninstall 的 ARD-G、DSGN-E） |

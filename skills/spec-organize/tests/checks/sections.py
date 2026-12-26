@@ -39,6 +39,17 @@ REQUIRED: dict[str, tuple[str, ...]] = {
         "Expected Pass Threshold",
     ),
     "decision-history": ("Decision Log", "Evidence Appendix"),
+    # document-standard DSGN-O.
+    "report": (
+        "Summary",
+        "Timeline",
+        "Hypotheses",
+        "Root Cause",
+        "Fix",
+        "Prevention",
+        "Unknowns",
+        "Evidence Appendix",
+    ),
     # Research types (research-standard DSGN-D).
     "proposal": (
         "Overview",

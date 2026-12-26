@@ -15,13 +15,17 @@ metadata:
     - test first
     - red green refactor
     - write tests first
+  source: basic mode adapted from upstream mattpocock/skills (tdd)
+  source_url: https://github.com/mattpocock/skills
 ---
 
 # auto-tdd
 
 Two-mode test-driven development. Basic mode is classic red-green-refactor
 through public interfaces. Auto mode is a continuous multi-agent TDD loop
-with arbitration judge and quality judge — never stops until all tiers pass.
+with arbitration judge and quality judge — never stops until the Completion Criteria are met.
+
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/auto-tdd/design/auto-tdd-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 
@@ -56,7 +60,8 @@ interfaces, not implementation details.
 1. Confirm interface changes needed
 2. Prioritize behaviors to test
 3. Design interfaces for testability
-4. Get user approval
+4. Get user approval. If the user does not approve, change the plan as they say
+   and ask again; write no test before approval
 
 ### Phase 2: Tracer Bullet
 
@@ -69,7 +74,9 @@ interfaces, not implementation details.
 For each remaining behavior:
 1. RED — write the next test, confirm it fails
 2. GREEN — write minimal code to pass, one test at a time
-3. COMMIT — commit this green step now (see Incremental Commits below)
+3. COMMIT — commit this green step now (see Incremental Commits below). When one
+   of the Basic TDD MUST gates below about the test or the code is not met, fix
+   that and rerun the tests before you commit
 4. Never anticipate future tests
 5. Keep tests focused on observable behavior
 
@@ -80,6 +87,9 @@ After ALL tests pass:
 2. Deepen modules (SOLID)
 3. Run tests after each refactor step
 4. Never refactor while RED
+
+A test still fails? Do not refactor. Fix it first; if you cannot, tell the user
+which tests fail and stop.
 
 **Anti-pattern:** Horizontal slicing (writing all tests first, then all code).
 Always vertical slicing — one test, one implementation, repeat.
@@ -92,12 +102,27 @@ Always vertical slicing — one test, one implementation, repeat.
 - **Commit with proof.** Every commit message includes the number of passing
   tests (and, in auto mode, the current tier).
 
+### The test-plan (both modes)
+
+The test-plan is part of the delivery (SDD ARD-CZ). When the feature has none
+under `docs/features/`, skip this section. When it has one:
+
+- **Plan:** each behavior you are about to test has a `TST-*` case that names its
+  test. Add the missing cases with /spec-write.
+- **After the final run:** write the result and the date into each case you ran:
+  `通过 <date>` / `pass <date>`, or `失败 <date>：<原因>` / `fail <date>: <reason>`
+  (SDD ARD-CY; the form is in `SPEC-STANDARD.md`, "test-plan results"). A case
+  passes when all its tests pass. Do not write the planned RED, and never write
+  a result for a case that was not run. Commit the results together at the end,
+  not with each green step.
+
 ---
 
 ## Branch B: Auto TDD — Multi-Agent Continuous Loop
 
 Four specialized agents in a self-sustaining loop. The loop continues until
-all todos are done, all three test tiers pass, and quality judge signs off.
+all four Completion Criteria below are met. The four agents are roles that you
+play in turn; start subagents for them only when the user asks.
 
 ### Agent A — Implementation
 
@@ -113,9 +138,13 @@ test, write 2-3 variant tests by changing one dimension.
 2 different models. Same variant protocol.
 Tier 2 calls real models and costs money: ask the user once before the first
 Tier 2 run. If they decline, skip it and say so in the report (ARD-M).
+When the code under test holds no conversation (a plain function, an API), there
+is no user to play: skip Tier 2 and say so in the report.
 
-**Tier 3 — Quality Judge:** Turn-by-turn analysis of response quality,
-error detection, multi-turn coherence. Score 1-10.
+**Tier 3 — Quality Judge:** Run by Agent D (below), not by Agent B.
+Turn-by-turn analysis of response quality, error detection, multi-turn
+coherence. Score 1-10. When there is no conversation, judge the output and the
+error handling against the spec instead, with the same score.
 
 ### Agent C — Arbitration Judge
 
@@ -124,12 +153,14 @@ Priority: spec > framework conventions > style. Rulings must cite spec sections.
 
 ### Agent D — Quality Judge
 
-Runs after every test pass. Produces a quality report with score and specific
-recommendations. Sign-off required for completion.
+Runs Tier 3 after every test pass. Produces a quality report with score and
+specific recommendations. Sign-off required for completion.
 
 ### Completion Criteria
 
-ALL of: todo list empty, three tiers pass, Agent-D quality judge signs off,
+ALL of: todo list empty, every tier that ran passes (Tier 2 is skipped when
+the user declined it, ARD-M, or when there is no conversation to test),
+Agent-D quality judge signs off,
 contrarian review produces zero CRITICAL + HIGH gaps. The contrarian review
 is `/spec-review` (it absorbed contrarian-review): run its Quick Scan and
 count level 5 (Critical) and level 4 (Important) findings as CRITICAL + HIGH
@@ -140,9 +171,9 @@ when fixing code, also fix specs and skills that allowed the bug.
 
 - **Commit incrementally** after every green step and every fix (see
   Incremental Commits above).
-- **Self-audit every 30 minutes.** Check whether the work is done. If not,
-  keep going; if there was no progress in the last interval, analyze why and
-  add corrective tasks. The agent may add tasks to its own todo list.
+- **Self-audit every 30 minutes.** Check whether the work is done. If it is,
+  go to the Completion Criteria. If not, keep going; if there was no progress in
+  the last interval, analyze why and add corrective tasks. The agent may add tasks to its own todo list.
 
 ## Quality Gates
 
@@ -152,6 +183,7 @@ when fixing code, also fix specs and skills that allowed the bug.
 - [ ] Code is minimal for this test
 - [ ] Never refactor while RED
 - [ ] Each green step committed (no batched commits)
+- [ ] Each tested behavior has a `TST-*` case with its result, when the feature has a test-plan
 
 ### Auto TDD MUST
 - [ ] Never stop before complete
@@ -161,3 +193,33 @@ when fixing code, also fix specs and skills that allowed the bug.
 - [ ] Agent-C rulings cite spec sections
 - [ ] Every failure becomes a tracked task
 - [ ] Agent-D runs after every test pass
+- [ ] Each tested behavior has a `TST-*` case with its result, when the feature has a test-plan
+
+## Upstream notice
+
+Basic mode is adapted from `tdd` in mattpocock/skills, used under the MIT
+License:
+
+```
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

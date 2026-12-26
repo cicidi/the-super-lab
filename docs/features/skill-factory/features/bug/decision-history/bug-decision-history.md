@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # bug — 决策记录
@@ -18,6 +18,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-O | 2026-12-12 | Hunt 并进 research，成为查 bug 的方法；本 skill 只留 Report 和 Heal |
 | ARD-N | 2026-11-24 | 改正失效引用：doc-review 改为 spec-review；self-analyze 改为 Heal 的 Analyze Patterns |
 | ARD-M | 2026-11-24 | Heal 先检查 hook 是否存在、是否已注册；没注册就告诉用户，不替用户注册 |
 | ARD-L | 2026-11-24 | Report 默认用当前仓库（gh repo view 或 git remote），提交前请用户确认目标仓库 |
@@ -40,6 +41,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 理由：commit 6086424 的说明是，近似重复的 skill 合成一个，先问清问题，再分到对应流程（PRD-A）。
 被否决的方案：保留四个独立 skill。同一天 walter-worker commit e964925 也换成同样的 `bug`。
 出处：commit 6086424；parent design 合并表的 `/bug` 一行。发起合并的那段对话没有找到，属于 UNKNOWN。
+**后来的修改。** 三条分支里的 Hunt 已由 [ARD-O](#ard-o) 搬到 research，本 skill 剩 Report 和 Heal。
 
 ### ARD-B
 
@@ -100,6 +102,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 理由：用户要求找回 6086424 合并丢掉的功能（ARD-B）。按 f8b7ffb 原文恢复 Collect、Reason 和深挖模式。
 被否决的方案：保持合并后的精简版。出处：用户 2026-11-24 审阅回复；walter-worker f8b7ffb、af88df6。
+**后来的修改。** 这里恢复的 Hunt 和深挖模式，已由 [ARD-O](#ard-o) 原样搬到 research 的 `DEBUG.md`。
 
 ### ARD-L
 
@@ -117,9 +120,19 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 理由：c44e983 用 spec-* 取代了 doc-review；self-analyze 在 6086424 并入本 skill 的 Heal。
 被否决的方案：直接删掉这两处引用。出处：用户 2026-11-24 审阅回复；commit c44e983、6086424。
 
+### ARD-O
+
+理由：用户要求所有调研类的 skill 只留 research 一个入口，找根因也从那里进（find-unknowns 的 ARD-P）。
+Report 和 Heal 留下，是因为它们是动作（提 issue、记录纠正），不是调研。Hunt 的两种模式原样搬到 research 的 `DEBUG.md`。
+Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Report 提 issue、记一条 heal trace。搬走后深入调查不再自动提 issue（find-unknowns 的 PRD-AB）。
+被否决的方案：Report 和 Heal 也并进 research；把它们拆到 spec-ticket 和一个新的小 skill。
+出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#20、#23。
+
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 bug 的决策 |
 | 2026-11-24 | 加 ARD-K 到 ARD-N：恢复 06-23 的 Hunt，Report 先确认仓库，Heal 检查 hook，修失效引用；ARD-B 被取代 |
+| 2026-12-12 | 加 ARD-O：Hunt 并进 research |
+| 2026-12-12 | spec-review 后：ARD-A、ARD-K 各加一行后来的修改 |

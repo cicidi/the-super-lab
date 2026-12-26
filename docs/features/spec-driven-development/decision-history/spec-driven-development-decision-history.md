@@ -5,7 +5,7 @@ state: final
 final_date: 2026-09-25
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # Spec-Driven Development — Decision History
@@ -24,6 +24,24 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接 |
+| ARD-DK | 2026-12-25 | spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收 |
+| ARD-DJ | 2026-12-25 | 未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限 |
+| ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
+| ARD-DH | 2026-12-25 | 算行数上限时，Mermaid 流程图（flowchart）代码块里的行不计入；流程图可以直接画在 design 里 |
+| ARD-DG | 2026-12-16 | 复核、生成 gold 和可读性判分改用 Claude Haiku（`claude-haiku-5-5`），经 `claude` CLI 调用，不需要另外的 API 密钥；不再用 DeepSeek |
+| ARD-DF | 2026-12-16 | 新加的行为和每个 skill 都有开关，在 coworker dashboard 的 Flags 页开关；关掉的 skill 由 hook 拦下 |
+| ARD-DE | 2026-12-14 | 只改任务状态和测试结果的提交，不用 `Spec-Review:` 一行；`Tracker:` 一行照样要有；只改 ARD-CY 和 ARD-CQ 各一句 |
+| ARD-DD | 2026-12-14 | 会话开始时再给出固定信息：代码在哪、涉及谁、依赖什么、文档和最近的决定；笔记按仓库搜 |
+| ARD-DC | 2026-12-14 | 交接要写还没做的、重要决定和原因、文件在哪、容易踩的坑；会话开始时由 hook 读，关闭时由 hook 补写 |
+| ARD-DB | 2026-12-14 | 检出没有 feature 时，hook 拦住 Claude 改文件和提交，不再只提醒 |
+| ARD-DA | 2026-12-13 | 网站部署到本机 `http://localhost:8099/specs/`，和 coworker dashboard 同一个网站，用 `/spec-publish`；不再用 GitHub Pages；取代 ARD-CD |
+| ARD-CZ | 2026-12-13 | 改了行为、决定、任务或测试，design、impl-plan、test-plan 在同一个 PR 里一起改；test-plan 是交付的一部分 |
+| ARD-CY | 2026-12-13 | impl-plan 的每个任务有一行状态，test-plan 的每个用例有一个结果；做完任务、跑完测试的 skill 负责写 |
+| ARD-CX | 2026-12-13 | build 号只印在首页上，其他生成的页面不再印；只改 ARD-CN 的一句 |
+| ARD-CW | 2026-12-12 | 新增 sub-feature spec-cleanup：`raw/` 和 `research/` 里超过三个月、没人引用的内容定期清理，人确认后才删 |
+| ARD-CV | 2026-12-12 | academic-research-skills 只用于个人课题；工作课题不用，没有标明时按工作课题处理 |
+| ARD-CU | 2026-12-12 | 新增第七种文档类型 `report`：写一件已经发生的事的起因、经过、结果，一个问题一个文件 |
 | ARD-CT | 2026-12-07 | 进度和交接放在 feature 一层：所有项目共用私有 GitHub 仓库 `cicidi/agent-job-tracker` 做 tracker；spec-ticket 负责 tracker 读写和交接；有要定的事才用 wayfinder |
 | ARD-CS | 2026-12-06 | 左侧目录每行同一字体、字号、字重，序号也一样；每行左边留同一列放展开符号，不展开的行留空 |
 | ARD-CR | 2026-12-05 | 新决定只改旧决定里一两句时，不划掉旧决定：新决定写明改了哪一句，旧决定的附录加一行指向新决定 |
@@ -40,7 +58,7 @@ last_verified: 2026-11-24
 | ARD-CG | 2026-11-24 | CLAUDE 层按顺序找：项目里有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建 |
 | ARD-CF | 2026-11-24 | spec-write 改完 markdown 要告诉用户网页还没更新，问要不要重建；commit 前必须重建，提交的网页和 markdown 一致（TST-R） |
 | ARD-CE | 2026-11-24 | 改动上限只管修改已有文件；新建一个文件不算在内 |
-| ARD-CD | 2026-11-24 | 网站用 GitHub Pages 发布：推送 master 后由 GitHub Actions 从 markdown 重新生成并部署；每一页都要能从 `index.html` 点到 |
+| ~~ARD-CD~~ | 2026-11-24 | ~~网站用 GitHub Pages 发布：推送 master 后由 GitHub Actions 从 markdown 重新生成并部署；每一页都要能从 `index.html` 点到~~ → [ARD-DA](#ard-da) |
 | ~~ARD-CC~~ | 2026-11-24 | ~~parent PRD 的 `version` 是 spec bundle（整套 SDD spec）的版本；`tools/build_spec_skills.py` 把它印进四个 SDD `SKILL.md`，只标来源，不做迁移~~ → [ARD-CK](#ard-ck) |
 | ARD-CB | 2026-11-20 | 网页离线可读指正文与已提交的 SVG 插图；字体与 Mermaid 可联网加载（reader PRD 的 PRD-O） |
 | ARD-CA | 2026-11-20 | 插图用 diagram-design 画，SVG 与 citing md 同目录；全站配色与 diagram-design 默认一致；spec-review 查图文一致 |
@@ -125,6 +143,282 @@ last_verified: 2026-11-24
 
 ## Evidence Appendix
 
+<a id="ard-dl"></a>
+
+### ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格
+
+**原因。** 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。
+
+**规则。** 第一，`docs/features/quality-automation/` 移到 `docs/features/spec-driven-development/features/spec-checks/`。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 [spec-write](../../skill-factory/features/spec-write/design/spec-write-design.md) 和 [spec-review](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（[ARD-AJ](#ard-aj)）。
+
+**代价。** 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。
+
+**放弃的方案。** 把 quality-automation 并进 auto-tdd 和 bug：那两个 skill 和检查脚本没有关系。
+
+**出处。** 用户 2026-12-25 同意整张整理方案的原话：「可以，按这张表做，两个目录都删掉」。判分语料的做法是 agent 定的。
+
+<a id="ard-dk"></a>
+
+### ARD-DK — 验收时 MUST 全过就通过，没过的 SHOULD、NICE 只列出来
+
+**原因。** spec-review 验收做完的工作时，每条验收标准分 MUST（必须）、SHOULD（应该）、NICE（最好）三级。`skills/spec-review/SKILL.md` 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 MUST 标准都过就 ACCEPTED（通过）。MUST 全过、但有一条 SHOULD 或 NICE 没过时，两句给出相反的结果（tracker #94，parent design 的 QUES-H）。
+
+**规则。** 只有 MUST 标准 FAIL 或 MISSING 才 REJECTED。所有 MUST 标准都过就 ACCEPTED；没过的 SHOULD、NICE 标准在报告里另列一张表，写状态和原因。`[SIGNED]` 标记只加在通过的标准上。
+
+**代价。** SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。
+
+**放弃的方案。** 任何一条不过就拒收：和术语表里「SHOULD 等同 NICE，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「`[SIGNED]` 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。
+
+<a id="ard-dj"></a>
+
+### ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限
+
+**原因。** design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（`skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。
+
+**规则。** 一个 feature 的未决问题清单放在入口 design（`<f>-design.md`）的 `## Open Questions` 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 `open_questions` 报错。算行数上限时，每篇文档第一个 `## Open Questions` 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。
+
+**改了哪一句。** [ARD-DH](#ard-dh) 写「别的 Mermaid 图、别的代码块和正文照常计入」，本条给它加一个例外，ARD-DH 其余不变。[ARD-AO](#ard-ao) 写清单「只在一处列出」，本条写明这一处是入口 design。
+
+**代价。** 问题多的 feature，入口 design 会多出一张长表；表不计入上限，所以入口文件不会因为它再被拆开。表有多少行没有上限，和流程图代码一样（document-standard 的 QUES-I）。
+
+**放弃的方案。** 让 spec-ticket 把分篇也读一遍：agent 2026-12-25 提出过，用户选了把清单放在入口文件。清单留在分篇、入口只留链接：就是出问题的做法。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「那确实应该指那个 dependency 和 open question 那东西确实都应该在主文档里。 然后这个表不算在那1000行文字里」。原话里的 dependency，agent 读成 impl-plan 里每个任务的「依赖」「挡住」两行：spec-ticket 读 `impl-plan/` 下的每个文件（同一文件的 Process 第 1 步），分篇里的也读得到，所以没有改动（这是 agent 的理解，还没有问用户）。把三个 feature 的清单搬进入口文件超过 PRD-C 的改动上限（每次不超过 10 行），这句话也是那次搬动的授权。
+
+<a id="ard-di"></a>
+
+### ARD-DI — Flow 一节里，流程图就是正文
+
+**原因。** skill-factory 的 ARD-J 让每个 skill 的 design 有 `## Flow` 一节，用流程图画出每一步和每个分支。按 [ARD-CA](#ard-ca)，图里的事实正文都要再写一遍，同一件事就要改两处。
+
+**规则。** design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图，图可以写正文没有重复的步骤和分支，「一张图不超过 9 个节点」的建议不适用。图和别处的正文矛盾，仍然算错。别的章节和别的图，ARD-CA 的规则不变。
+
+**代价。** 网页上的 Mermaid 图要联网加载才画得出来，断网时这一节只显示图的代码。图里标「没有写」的分支是 skill 没有说明的地方，它们不在 Open Questions 表里。
+
+**放弃的方案。** 每张图下面用文字把步骤再写一遍：两处要一起改，容易改漏。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「Flow 只有图就行」，回答的是 skill-factory design 的 QUES-I。
+
+<a id="ard-dh"></a>
+
+### ARD-DH — 流程图代码不计入行数上限
+
+**原因。** 一个 skill 的流程图有几百行 Mermaid 代码，画进 design 就会超过 1,000 行，只能另开分篇，读的人要多找一个文件。
+
+**规则。** 算行数上限时，Mermaid 流程图代码块里的行（连同开头和结尾的围栏）不计入，各种文档类型都一样。流程图代码块的认法见 document-standard 的 DSGN-B。别的 Mermaid 图、别的代码块和正文照常计入。数字和检查见 document-standard 的 DSGN-B。
+
+**放弃的方案。** 流程图单独放一个分篇：当天先这样做了，用户问为什么不放在 design 的 md 里。把 design 的上限调高：正文也会跟着变长。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。`graph` 也算流程图，依据是 Mermaid 的文档：`graph` 可以代替 `flowchart`（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。
+
+**后来的修改。** [ARD-DJ](#ard-dj)（2026-12-25）在「不计入」的东西里加了一项：`## Open Questions` 一节里表格的行。
+
+<a id="ard-dg"></a>
+
+### ARD-DG — 判分改用 Claude Haiku
+
+**原因。** 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。
+
+**规则。** `judge_claude.py`（原 `judge_deepseek.py`）、`run_gold_eval.py`、`run_readability.py` 经 `tools/claude_cli.py` 调 `claude -p`，用跑它的人自己的 Claude Code 登录。结论文件改名为 `judgments/*-claude-haiku.yaml`。
+
+**规则（续）。** 每次调用在空目录里跑，不带工具、设置、插件和 MCP，用户的 CLAUDE.md、hook 和 skill 影响不了结论。
+
+**规则（补）。** 只统计问到的条目，模型多答的编号不算；语料里每个文件标出行数。pre-push hook 遇到没通过的条目，把新结论留在工作区，等 Claude 核对后再提交。
+
+**代价。** 写文档和判分的都是 Claude，换一家模型复核的好处没有了。`claude -p` 不能设温度，5 次投票可能更分散（推断）。Claude 核对 `claude_audit` 时，同一家模型的偏差标为 Unverified。
+
+**放弃的方案。** 换 Gemini 等别家：仍要 key，仍把语料发给第三方。去掉判分：TST-L 就没了。
+
+**出处。** 用户 2026-12-16 在会话 40f68833 里说：「the supper lab 也改成不要用 deepseek」。
+
+<a id="ard-df"></a>
+
+### ARD-DF — 新功能和 skill 都有开关
+
+**原因。** 用户 2026-12-16 要求：新加的功能即使都是 skill，也要能在 dashboard 上打开和关掉。新做法不一定比旧的好，能关掉才敢先用起来。
+
+**规则。** 开关存在本机一个文件里，hook 和工具直接读。skill 关掉后，Claude 调用它时被 hook 拦下。细节见 pipeline feature-context 分篇的 PIPE-H-N。
+
+**放弃的方案。** 把关掉的 skill 移出 `~/.claude/skills`：安装程序下次又会装回来。在 settings.json 里加禁止规则：每次开关都要改用户的设置文件。
+
+**出处。** 用户 2026-12-16 在会话 7797aca8 里要求。
+
+<a id="ard-de"></a>
+
+### ARD-DE — 只改进度标记不用审查
+
+**原因。** 标记是事实：任务做完了，测试跑过了。它没有设计可审，每次都问一遍审不审，只是多一步。用户 2026-12-14 的原话：“可以跳过 review”。
+
+**规则。** 一次提交里的 spec 文档如果都只改了任务状态和测试结果，提交说明可以没有 `Spec-Review:` 一行。git 钩子自己判断：拿掉标记以后，新旧两版一样，而且新标记是 DSGN-E 列出的写法。第一次写上标记也算。只要还改了别的一个字，或者同一次提交里还有别的 spec 文档改了内容，就照旧要这一行。给用例表新加一列「结果」不算只改标记，因为表头也变了。`Tracker:` 一行照样要有，这样还能查到标记属于哪件工作。
+
+**放弃的方案。** 写一行 `Spec-Review: marks only`，由写的人自己说：说错了没人知道，钩子能直接看出来。
+
+**不划掉的决定。** ARD-CQ 和 ARD-CY 的其余部分仍然有效，所以不划掉，各加一行「后来的修改」（[ARD-CR](#ard-cr)）。
+
+**出处。** 用户 2026-12-14 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。
+
+<a id="ard-dd"></a>
+
+### ARD-DD — 会话开始时给出固定信息
+
+**原因。** 2026-12-14 让五个新会话只凭开场内容答题。有交接的说得清做到哪里，但都不知道项目的绝对路径、有哪些人、依赖什么；没有交接的连最近的决定也不知道。
+
+从 worktree 里搜以前的笔记，只搜到这个文件夹名下的 6 条，搜不到同一仓库的 1277 条。
+
+**规则。** 见 [PIPE-H-M](../features/pipeline/design/pipeline-design-feature-context.md)。
+
+一个 feature 还没有总 issue 时，自动交接先开一个。不开的话，它永远不会有交接，新会话也就不知道做到哪里。
+
+**代价。** 开场内容变长。总长限制在 Claude Code 允许的一万字以内，交接和固定信息各有上限。
+
+**放弃的方案。** 每次交接都重写这些：内容很少变，重写会写漏，也会互相对不上。另写一个说明文件：没有人更新，很快过时。
+
+本条补充 [ARD-DC](#ard-dc)：交接里命令写完整，路径写绝对路径。
+
+<a id="ard-dc"></a>
+
+### ARD-DC — 交接写得更全，由 hook 读和补写
+
+**原因。** 用户 2026-12-14 指出，交接只写做了什么不够，还要写没做的和接下来做的。同一天查到 tracker 里的交接大多过时：PR 合并以后没有人补写。
+
+**规则。** 格式见 [PIPE-H-E](../features/pipeline/design/pipeline-design-tracker.md)，时机见 [PIPE-H-L](../features/pipeline/design/pipeline-design-feature-context.md)。
+
+一个 feature 只有一个总 issue：有地图时是地图，否则是母工单。它定了就不换，feature 结束才关。每次交接是它下面的一条评论。用户同意关闭会话时自动往私有 tracker 发评论，并标明是自动生成。
+
+**代价。** 自动交接由 LLM 根据会话记录写，可能漏掉或写错。发出前过滤密钥，但不能保证没有遗漏。
+
+**放弃的方案。** 另存一个状态文件：和 tracker 里的记录会对不上。每次回复后都写：一个会话会留下几十条，没人看得完。
+
+本条改的是 [ARD-CT](#ard-ct)：交接加了四项，「本次做了」和「下一步」写得更细，没合并的 PR 也要写。
+
+**后来的修改。** [ARD-DD](#ard-dd) 补充：会话开始时除了交接，还给出固定信息。用户 2026-12-14 又定：被强行关掉的会话，进程不在了就马上补写，不再等 24 小时；否则当天重开读不到交接。
+
+有地图的 feature 不再开母工单，ticket 挂在地图下；skill-factory 的 spec-ticket ARD-O 和 wayfinder ARD-L 跟着改。
+
+<a id="ard-db"></a>
+
+### ARD-DB — 没有 feature 不能改文件
+
+**原因。** 2026-12-14 查了 84 个检出，66 个没有 `CLAUDE.local.md`，4 个有文件但没写 feature。会话开始时的 hook 只是提醒先问用户，会话可以不理。用户当天定：要强制，直接拦住。
+
+**规则。** 见 pipeline design 的 [PIPE-H-I 到 PIPE-H-K](../features/pipeline/design/pipeline-design-feature-context.md)。检查被改的文件所在的检出，不看会话的启动目录。feature 一律写在 `CLAUDE.local.md`，没有就新建；这改了 [ARD-CG](#ard-cg)。
+
+**代价。** 每次改文件多跑一次检查。用 shell 命令写文件认不全，只能在提交时再查。
+
+**放弃的方案。** 在会话开始时拦：Claude Code 的 SessionStart hook 不能拦住会话。给旧检出批量补 feature：很多检出早就不用了，脚本也不知道该填哪个。
+
+<a id="ard-da"></a>
+
+### ARD-DA — 部署到本机，不用 GitHub Pages
+
+**原因。** coworker dashboard 的网站已经在 `/specs/` 下列出每个项目的网页（walter-worker 的 `web/README.md`），一个地址就能看全部。私有仓库没有开 Pages，合并后部署那一步会报失败。
+
+**规则。** 部署指运行 `/spec-publish`，地址是 `http://localhost:8099/specs/<项目>/`。网站链接到每个仓库的主检出，所以合并后先更新主检出。CI 只生成网站和检查，不部署；ARD-CD 里每页都能从首页点到、删掉点不到的旧页面这两条继续有效（TST-Z）。
+
+**代价。** dashboard 没开着时看不到网站。
+
+**放弃的方案。** 继续用 GitHub Pages。8098 端口上单独的主页（`spec_publish.py`）：和 dashboard 分成两个地址。
+
+**出处。** 用户 2026-12-13 在会话 521bd8c8 里提出。编号 ARD-CY、ARD-CZ 已被分支 `feat/sdd-progress-marks` 用掉。
+
+<a id="ard-cz"></a>
+
+### ARD-CZ — 代码和 spec 一起交付
+
+**原因。** 用户 2026-12-13 的原话：“每次我在改 code 的时候或者做 decision 的时候，design 要改，implementation 要改，其实 test plan 也要改”，“test plan 应该也是 code delivery 的一部分”。原来 `implement` 只在行为改变时要求改 spec，没有点名 impl-plan 和 test-plan，于是功能上线了，测试计划还是旧的。
+
+**规则。** 一次改动改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里改这三篇里说到它的地方：design 写新的行为，impl-plan 写做这件事的任务，test-plan 写验证它的用例。每个新行为至少有一个用例，用例写明跑它的自动测试；没法自动跑的写“人工”和步骤。内容用 `/spec-write` 改。只重构、改名、内部优化，行为不变的，不用改 spec。
+
+**代价。** 小的行为改动也要多改三处。
+
+**放弃的方案。** 合并后再补文档：补之前文档是错的，也没有东西提醒去补。每次提交都改三篇：一个任务常有很多小提交，中途的文档没有人看，所以按 PR 算。
+
+**出处。** 用户 2026-12-13 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。
+
+<a id="ard-cy"></a>
+
+### ARD-CY — 任务有状态，测试有结果
+
+**原因。** 用户同时开着很多会话，要在 walter-worker 的看板上看到每个 feature 做到哪一步：多少任务做完，多少测试通过。原来 impl-plan 和 test-plan 都不写这些，看板没有东西可数。
+
+**规则。** impl-plan 的每个 `IMPL-*` 有一行状态，test-plan 的每个 `TST-*` 有一个结果，写法见 document-standard 的 DSGN-E。`implement` 开始和做完一个任务时改状态；谁跑了测试，谁写结果。标记只说本分支的情况。合并时两边不同，以合并后的代码为准，拿不准就重跑。
+
+**范围。** 对新写的和这次动到的任务、用例是 MUST。旧的不要求一次补齐：没有标记的，看板显示“没有标记”，不算没做。研究类 feature 的 `MON-*` 和 `VER-*` 不用标记。
+
+**和工单的关系。** 工单说谁在做，impl-plan 说做没做完。spec-ticket 的 PRD-F 和 ARD-D 仍然有效：工单不自动写回 spec，这行状态由做任务的 skill 写。两处不一致时，先查提交和测试，再把两处都改对。
+
+**代价。** 一个任务做没做完要写在两处。改标记也算改 spec 文档，提交说明照样要有 `Tracker:` 和 `Spec-Review:` 两行（ARD-CQ、ARD-CT），所以标记在任务做完时合成一次提交。
+
+**后来的修改。** 「提交说明照样要有 `Tracker:` 和 `Spec-Review:` 两行」一句已由 [ARD-DE](#ard-de) 改为：只改标记的提交只要 `Tracker:` 一行。
+
+**放弃的方案。** 只看工单：一个工单不一定对应一个任务，而且看板要联网才能读到。由 skill 通知看板：多一份会过时的副本；看板直接读文档就够了。
+
+**出处。** 用户 2026-12-13 在会话 7e0f5b0a 里要求；walter-worker 的 analytics-dashboard design 的 DSGN-CL；tracker cicidi/agent-job-tracker #16。
+
+<a id="ard-cx"></a>
+
+### ARD-CX — build 号只印在首页上
+
+**原因。** build 号印在每个页面上，重建一次，104 个提交了的网页全部变化。两个都重建过的分支合并时，每一页都冲突，差别只有页脚这一行。
+
+**规则。** 本条只改 [ARD-CN](#ard-cn) 里“印在每个页面上”这一句：build 号记在 `build-version.txt`，只印在首页上。每次生成加 1、spec-to-demo 和 Artifact 页面的规则都不变。
+
+**代价。** 单看一个内页，看不出它是第几次生成的，要回首页看。
+
+**放弃的方案。** 不再提交网页，改为生成到仓库以外：冲突彻底消失，但要等生成脚本支持写到别处，改动更大。保持原样，每次合并后重建一次来解决冲突。
+
+**出处。** 用户 2026-12-13 在会话 8f2adb13 里选定；tracker cicidi/agent-job-tracker #50。编号 ARD-CW 已被分支 `feat/spec-cleanup` 用掉，所以这里跳过它。
+
+<a id="ard-cw"></a>
+
+### ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期
+
+**原因。** 用户 2026-12-12 说 `raw/` 和 `research/` 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。
+
+**规则。** 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 [spec-cleanup decision-history](../features/spec-cleanup/decision-history/spec-cleanup-decision-history.md)。
+
+它有自己的 impl-plan 和 test-plan。design 原来写“test-plan 只有 parent 一份，sub-feature 不另写”，那一行已改成允许这个例外。
+
+**放弃的方案。** 不设保留期，照旧只移不删；把规则并进 document-standard，不单设 sub-feature（agent 考虑过，没有推荐：清理有自己的脚本和测试）。
+
+<a id="ard-cv"></a>
+
+### ARD-CV — academic-research-skills 只用于个人课题
+
+**原因。** 用户 2026-12-12 说试过几次这个 plugin，觉得不特别好，而且学术调研和工作里的调研是两回事；工作里的调研和值班不用它，个人课题（例如股票）可以用。
+
+**规则。** 本条只改 [ARD-CM](#ard-cm) 里的一句：“做研究和挑战结论交给 academic-research-skills”只在个人课题且装了这个 plugin 时适用。
+
+工作课题用别的办法收集资料和挑战结论，并在 synthesis 的 Method 里写明用了什么。没有标明是个人课题时按工作课题处理。探索型的公开搜索用 last30days；稳定的事实查官方文档。
+
+怎么判断是不是个人课题，见 skill-factory 下 find-unknowns 的 PRD-AE。spec-write 正文里那一句的改动是 impl-plan 的 IMPL-AP。
+
+**放弃的方案。** 只用 last30days、任何情况都不用它（这是 agent 的推荐，用户改了）；两个都不用。
+
+**出处。** 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #25。
+
+<a id="ard-cu"></a>
+
+### ARD-CU — 新增 `report` 文档类型
+
+**原因。** 查 bug 和线上问题得到的是一件事的起因、经过和结果，不是一个研究课题。用研究类的 `synthesis` 来写，小问题也要配 proposal 和 judgment-log。用户 2026-12-12 把这种文档定名为 `report`。
+
+**规则。** `report` 放在 `docs/features/<f>/report/`，文件名 `<f>-report-<日期>-<简称>.md`，一件事一个文件，一个文件就完整；默认只留本地，用户明说要提交的才提交。必需章节是 Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix。
+
+假设编号 `HYP-A`，证据编号 `EV-A`。细则见 [document-standard design](../features/document-standard/design/document-standard-design.md) 的 DSGN-O。
+
+图用 Mermaid 画。用户的原话是“尽量都用 mermaid 包括 html 还有 artifact 渲染”，所以方向是所有文档的图尽量用 Mermaid，不再是 [ARD-CA](#ard-ca) 的“只能用静态 SVG”。`report` 先照做；已有的 SVG 图怎么迁还没定（document-standard 的 QUES-E）。
+
+检查脚本的改动是 impl-plan 的 IMPL-AO，2026-12-14 做完。
+
+**后来的修改。** 2026-12-25 起，design 的 `## Flow` 一节也用 Mermaid 流程图（[ARD-DH](#ard-dh)、[ARD-DI](#ard-di)）。
+
+**放弃的方案。** 直接用 `synthesis`。报告不放进 SDD，另放在私人的调研目录里：用户先提过，后来改为留在 SDD 里。审查后又放弃四个：默认提交；每件事建一个子 feature；只用静态 SVG；构建时把 Mermaid 转成 SVG。
+
+**出处。** 会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #21。
+
 <a id="ard-ct"></a>
 
 ### ARD-CT — 进度和交接放在 feature 一层，tracker 用私有 GitHub 仓库
@@ -146,6 +440,10 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 用代码仓库自己的 issue：公开仓库会泄露信息，还会读进陌生人写的内容。每个项目各开一个 tracker：跨项目的 feature 会散在好几处。
 
 本条改的是 [ARD-CH](#ard-ch) 里三处：地图目录放在 `raw/state/wayfinder/`、任务再小也建地图、CLAUDE 层只记地图路径；还有 ARD-CQ 的第一项检查，查地图改为查 `Tracker:` 一行。两条都不划掉（[ARD-CR](#ard-cr)）。
+
+**后来的修改。** [ARD-DC](#ard-dc) 改了「交接清单写成地图 issue 或 parent ticket 下的评论」：加了几项内容，hook 也会写；有地图就不再开母工单。
+
+**后来的修改。** walter-worker install-and-uninstall 的 ARD-G（DSGN-E，2026-12-16）改了三处：tracker 先由 `coworker tracker resolve` 决定；GitHub 上每个 issue 带 `host:<机器名>` 标签，所以同一个 feature 在每台机器上各有一个总 issue，同一台机器上的各个工作目录仍然互相看得到；「本地 markdown 布局」放在仓库外的 `~/.coworker/tracker/<f>/`。
 
 <a id="ard-cs"></a>
 
@@ -183,7 +481,7 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 
 已知的漏洞：钩子只查地图和审查记录在不在，不查内容；`git commit --amend` 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。
 
-**后来的修改。** 第一项检查（地图）已由 [ARD-CT](#ard-ct) 改为：提交说明要有一行 `Tracker:`。「新建的工作目录里没有地图」这个漏洞因此没有了。
+**后来的修改。** 第一项检查（地图）已由 [ARD-CT](#ard-ct) 改为：提交说明要有一行 `Tracker:`。「新建的工作目录里没有地图」这个漏洞因此没有了。只改任务状态和测试结果的提交，由 [ARD-DE](#ard-de) 免去 `Spec-Review:` 一行。
 
 **放弃的方案。** 钩子只提醒不拦：效果和现在的文字提醒一样。把地图改成可选：等于收回 ARD-CH 里「任务再小也建地图」这句，用户没有选。
 
@@ -232,6 +530,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 
 **放弃的方案。** 和 skill 共用一个版本号：没有 SDD PRD 的仓库（例如 stock）用不了，而且生成一次网页就要重新给 skill 盖戳。
 
+**后来的修改。** “印在每个页面上”这一句已由 [ARD-CX](#ard-cx) 改为：只印在首页上。
+
 <a id="ard-cm"></a>
 
 ### ARD-CM — 研究类题目用另一套文档名和编号
@@ -247,6 +547,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature [research-standard](../features/research-standard/design/research-standard-design.md) 的 design 里。
 
 **不划掉的决定。** ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。
+
+**后来的修改。** “做研究和挑战结论交给 academic-research-skills”这一句已由 [ARD-CV](#ard-cv) 改为只适用于个人课题。
 
 **放弃的方案。** 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。
 
@@ -289,6 +591,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **规则（补）。** 重跑时，题目、结论、票数分布和语料 sha 都没变的条目，保留上次的 `claude_audit`；有任何一项变了就清空，等 Claude 重新核对。
 
 **放弃的方案。** 5 次都一致才通过：次数越多越容易因一次波动失败。换更贵的模型：仍是一个模型说了算。
+
+**后来的修改。** 判分模型由 [ARD-DG](#ard-dg) 改为 Claude Haiku，脚本改名为 `judge_claude.py`；5 次 4 票和 `claude_audit` 的规则不变。「只有 DeepSeek 的 API」一句改为：只用 Claude Haiku。
 
 <a id="ard-ci"></a>
 
@@ -335,6 +639,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **规则。** 按顺序找：项目里有 `CLAUDE.local.md` 就写它；没有就写 `CLAUDE.md`；两个都没有，问用户要不要新建，不自己建。
 
 **放弃的方案。** 一律新建 `CLAUDE.md`：会把个人设置提交进仓库。
+
+**后来的修改。** [ARD-DB](#ard-db) 改了「两个都没有，问用户要不要新建」：当前 feature 一律写在 `CLAUDE.local.md`，没有就新建。
 
 <a id="ard-cf"></a>
 
@@ -401,6 +707,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 **重述。** 本条推翻 ARD-BE「图只画流程、状态用表格不用图」的部分，SPEC-PRESENTATION 列的形状都可以画图。其余仍有效：图不能出现正文里没写的事实（MUST，见上面的规则）；步骤数和所在章节一致（NICE，ARD-BN）。另加 NICE：一张图不超过 9 个节点、12 条边。
 
 **放弃的方案。** 仅在 build 时让 AI 重画；只把配色套在 Mermaid 上。
+**后来的修改。** 用户 2026-12-12 定了新方向：图尽量都用 Mermaid（[ARD-CU](#ard-cu)）。`report` 先照做，已有的 SVG 图怎么迁还没定。
+用户 2026-12-25：design 的 `## Flow` 一节里，流程图就是正文，可以只有图（[ARD-DI](#ard-di)）。
 
 <a id="ard-bz"></a>
 
@@ -880,6 +1188,7 @@ review 输出修改建议，不直接改。机械规则的违反也必须出现�
 ### ARD-L — 盲区由现有 skill 发现
 
 `research` skill 已经有「发现未知」的分支，`grill-with-docs` 已经会做追问式访谈。PRD-H 要求优先用现有工具。放弃的方案：专门新建一个 skill；在现有做法够用之前不做。以后可以换成新 skill，但「这一步必须跑」的要求不变。
+**后来的修改。** grill-with-docs 已并入 research 的访谈方法；发现盲区改由 research 承担（skill-factory 下 find-unknowns 的 ARD-Q）。
 
 <a id="ard-k"></a>
 
@@ -1025,3 +1334,21 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
 | 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |
 | 2026-12-06 | 新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条 |
+| 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
+| 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
+| 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
+| 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
+| 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
+| 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
+| 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
+| 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
+| 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
+| 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
+| 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
+| 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
+| 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
+| 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
+| 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
+| 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
+| 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
+| 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格 |

@@ -2,14 +2,15 @@
 feature: grill-with-docs
 type: prd
 state: draft
-health: active
+health: deprecated
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-12
 ---
 
 # grill-with-docs — 需求
 
 本篇从过去的对话和提交记录里，整理用户对 `grill-with-docs` 这个 skill 的需求。
+2026-12-12 起本 skill 并入 research 的访谈方法，决定见 decision-history 的 ARD-I。
 实现见 [design](../design/grill-with-docs-design.md)。
 决策的来由见 [decision-history](../decision-history/grill-with-docs-decision-history.md)。
 Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` 里的会话 id 前缀和时间。
@@ -51,7 +52,7 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 
 **PRD-D 做成可替换的接口实现。** 用户要求 wayfinder 用到的 skill 都是接口，"我自己要能提供impl 替代"（d8d2da7f，17:22）。
 安装时问用户提供哪些实现，没给就用 matt 的 skill（同一会话 17:27）。
-grill-with-docs 和 domain-modeling 一起，是 interview（访谈）接口的默认实现（skills/wayfinder/SKILL.md 的接口表）。
+grill-with-docs 和 domain-modeling 一起，是 interview（访谈）接口的默认实现（import-skills/wayfinder/SKILL.md 的接口表）。
 
 **PRD-E 能装到 Claude Code 和 OpenCode。** 导入规格的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。
 SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的原话没有找到，属于 UNKNOWN。
@@ -66,7 +67,7 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 ## Resources Needed
 
 不需要外部服务或 API key。运行时依赖两个 skill：`/grilling` 和 `/domain-modeling`。
-两者都在 `skills/` 下（见 Overview）。人力上，访谈必须有真人在场回答问题（skills/wayfinder/SKILL.md 的 HITL 定义）。
+两者现在的位置见 Overview。人力上，访谈必须有真人在场回答问题（import-skills/wayfinder/SKILL.md 的 HITL 定义）。
 
 ## Change Log
 
@@ -74,3 +75,5 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 grill-with-docs 的 PRD |
 | 2026-11-24 | `/grilling` 已补导（ARD-G）：更新 Overview、Out of Scope、Resources Needed |
+| 2026-12-12 | 开头注明并入 research（ARD-I） |
+| 2026-12-14 | 去掉一句过时的位置说明（skill-factory 的 ARD-G） |
