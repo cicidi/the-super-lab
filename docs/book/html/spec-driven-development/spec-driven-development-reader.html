@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 996c87a5 -->
+<!-- SDD reader · source .md · git d6c4e170 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -175,7 +175,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-A</strong>：写 spec 的流程沿用现有流程并加以改进，不另造一套。流程分哪几个阶段、每个阶段做什么，写在 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a>。</p>
 <p><strong>PRD-B</strong>：提供一组 skill。skill 本质上是写得好的 prompt，引导 AI 完成 spec 的四件事：书写、命名、检查、更新。</p>
 <p><strong>PRD-C</strong>：AI 每次改 <code>docs/</code> 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。更大的改动拆成多次；确实需要一次大改（restructure）时，必须有人明确授权，并记一条 ARD。</p>
-<p><strong>PRD-D</strong>：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（<a href="decision-history/spec-driven-development-decision-history.html#ard-e">ARD-E</a>）。Mermaid 流程图代码块里的行不计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。各类文档的具体上限见 document-standard 的 DSGN-B。</p>
+<p><strong>PRD-D</strong>：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（<a href="decision-history/spec-driven-development-decision-history.html#ard-e">ARD-E</a>）。Mermaid 流程图代码块里的行不计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。<code>## Open Questions</code> 一节里那张未决问题表的行也不计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。各类文档的具体上限见 document-standard 的 DSGN-B。</p>
 <p><strong>PRD-E</strong>：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 DSGN-B。</p>
 <p><strong>PRD-F</strong>：多个人的决定互相冲突时，以 decision-history 里时间较晚的那条为准；看不出先后，就问用户。AI 不猜测谁说了算。</p>
 <p><strong>PRD-G</strong>（延后）：产品级成功指标和基线，暂时定不下来，见 <a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>。test-plan 里的分数是评测指标，不是产品成功指标。</p>
@@ -360,6 +360,10 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>2026-12-25</td>
 <td>PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>PRD-D：未决问题清单的表不计入行数上限（ARD-DJ）</td>
 </tr>
 </tbody></table>
 </div>
@@ -3792,10 +3796,16 @@ flowchart TD
 <p><strong>依赖：</strong> 无。</p>
 <p><strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-B 通过。</p>
+<h3 id="IMPL-AV">IMPL-AV — 未决问题清单放入口 design，表不计入行数上限</h3>
+<p><strong>状态：</strong> 进行中</p>
+<p><strong>目标：</strong> <code>checks/size.py</code> 数行数时跳过 <code>## Open Questions</code> 一节里表格的行；<code>checks/open_questions.py</code> 报不在入口 design 里的未决问题表；规则写进 <code>SPEC-STANDARD.md</code>、document-standard 的 design 和 PRD-D；quality-automation、discovery-research、downstream-delivery 三个 feature 的清单搬进入口 design（ARD-DJ）。</p>
+<p><strong>依赖：</strong> 无。</p>
+<p><strong>挡住：</strong> 无。</p>
+<p><strong>Verify:</strong> TST-B 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 报 0 个问题。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU（互不依赖，可以同时做）</li>
+<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV（互不依赖，可以同时做）</li>
 <li>IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
@@ -4034,6 +4044,10 @@ flowchart TD
 <td>2026-12-25</td>
 <td>新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI）</td>
 </tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 IMPL-AV：未决问题清单放入口 design，表不计入行数上限（ARD-DJ）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -4210,7 +4224,7 @@ flowchart TD
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
 <p>结果：通过 2026-12-14</p>
 <h4 id="TST-B">TST-B — 检查脚本的反例和正例</h4>
-<p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 8 个用例（<code>test_tst_b_fixtures.py</code> 里名字带 <code>size</code> 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）。</p>
+<p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 13 个用例（<code>test_tst_b_fixtures.py</code> 里名字带 <code>size</code> 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）；<code>## Open Questions</code> 的表不计入，别处的表、这一节里的文字、第二个同名的节照常计入（ARD-DJ、IMPL-AV）。不在入口 design 里的未决问题表报错，用例是 <code>test_checks.py</code> 里名字带 <code>open_questions_table</code> 的两个。</p>
 <p>结果：通过 2026-12-25</p>
 <h4 id="TST-C">TST-C — 生成 gold（跑 3 次）</h4>
 <p><strong>目标：</strong> 在基线配置下，用 iPhone 案例跑 3 次，写出 3 套 feature spec（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。<strong>输入：</strong> <code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>；<code>grill.skills: []</code>；<code>claude-haiku-5-5</code>。<strong>通过条件：</strong> 每套都有 prd、design、decision-history、impl-plan、test-plan。<strong>判定：</strong> Python 检查文件，判分模型检查内容。不同模型之间的偏差标为 Unverified。</p>
@@ -4826,6 +4840,10 @@ flowchart TD
 <td>2026-12-25</td>
 <td>TST-B 加行数检查的流程图用例并重跑（ARD-DH）</td>
 </tr>
+<tr>
+<td>2026-12-25</td>
+<td>TST-B 加未决问题表的用例并重跑（ARD-DJ）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -4853,6 +4871,11 @@ flowchart TD
 <td>ARD-DK</td>
 <td>2026-12-25</td>
 <td>spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收</td>
+</tr>
+<tr>
+<td>ARD-DJ</td>
+<td>2026-12-25</td>
+<td>未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限</td>
 </tr>
 <tr>
 <td>ARD-DI</td>
@@ -5428,6 +5451,14 @@ flowchart TD
 <p><strong>代价。</strong> SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。</p>
 <p><strong>放弃的方案。</strong> 任何一条不过就拒收：和术语表里「SHOULD 等同 NICE，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「<code>[SIGNED]</code> 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。</p>
+<a id="ard-dj"></a>
+<h4 id="ARD-DJ">ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限</h4>
+<p><strong>原因。</strong> design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（<code>skills/spec-ticket/SKILL.md</code> 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。</p>
+<p><strong>规则。</strong> 一个 feature 的未决问题清单放在入口 design（<code>&lt;f&gt;-design.md</code>）的 <code>## Open Questions</code> 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 <code>open_questions</code> 报错。算行数上限时，每篇文档第一个 <code>## Open Questions</code> 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。</p>
+<p><strong>改了哪一句。</strong> <a href="#ard-dh">ARD-DH</a> 写「别的 Mermaid 图、别的代码块和正文照常计入」，本条给它加一个例外，ARD-DH 其余不变。<a href="#ard-ao">ARD-AO</a> 写清单「只在一处列出」，本条写明这一处是入口 design。</p>
+<p><strong>代价。</strong> 问题多的 feature，入口 design 会多出一张长表；表不计入上限，所以入口文件不会因为它再被拆开。表有多少行没有上限，和流程图代码一样（document-standard 的 QUES-I）。</p>
+<p><strong>放弃的方案。</strong> 让 spec-ticket 把分篇也读一遍：agent 2026-12-25 提出过，用户选了把清单放在入口文件。清单留在分篇、入口只留链接：就是出问题的做法。</p>
+<p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「那确实应该指那个 dependency 和 open question 那东西确实都应该在主文档里。 然后这个表不算在那1000行文字里」。原话里的 dependency，agent 读成 impl-plan 里每个任务的「依赖」「挡住」两行：spec-ticket 读 <code>impl-plan/</code> 下的每个文件（同一文件的 Process 第 1 步），分篇里的也读得到，所以没有改动（这是 agent 的理解，还没有问用户）。把三个 feature 的清单搬进入口文件超过 PRD-C 的改动上限（每次不超过 10 行），这句话也是那次搬动的授权。</p>
 <a id="ard-di"></a>
 <h4 id="ARD-DI">ARD-DI — Flow 一节里，流程图就是正文</h4>
 <p><strong>原因。</strong> skill-factory 的 ARD-J 让每个 skill 的 design 有 <code>## Flow</code> 一节，用流程图画出每一步和每个分支。按 <a href="#ard-ca">ARD-CA</a>，图里的事实正文都要再写一遍，同一件事就要改两处。</p>
@@ -5441,6 +5472,7 @@ flowchart TD
 <p><strong>规则。</strong> 算行数上限时，Mermaid 流程图代码块里的行（连同开头和结尾的围栏）不计入，各种文档类型都一样。流程图代码块的认法见 document-standard 的 DSGN-B。别的 Mermaid 图、别的代码块和正文照常计入。数字和检查见 document-standard 的 DSGN-B。</p>
 <p><strong>放弃的方案。</strong> 流程图单独放一个分篇：当天先这样做了，用户问为什么不放在 design 的 md 里。把 design 的上限调高：正文也会跟着变长。</p>
 <p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。<code>graph</code> 也算流程图，依据是 Mermaid 的文档：<code>graph</code> 可以代替 <code>flowchart</code>（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。</p>
+<p><strong>后来的修改。</strong> <a href="#ard-dj">ARD-DJ</a>（2026-12-25）在「不计入」的东西里加了一项：<code>## Open Questions</code> 一节里表格的行。</p>
 <a id="ard-dg"></a>
 <h4 id="ARD-DG">ARD-DG — 判分改用 Claude Haiku</h4>
 <p><strong>原因。</strong> 用户 2026-12-16 要求 the-super-lab 不再用 DeepSeek。原来 push 前的钩子要用用户的 DeepSeek API 密钥把仓库内容发给 DeepSeek，Claude 不替用户往第三方发内容，只能等用户自己跑。</p>
@@ -6290,7 +6322,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tr>
 <tr>
 <td>2026-12-25</td>
-<td>新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里（ARD-DJ 这个编号留给另一个还没合并的改动）</td>
+<td>新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里</td>
 </tr>
 </tbody></table>
 </div>
@@ -7442,7 +7478,7 @@ flowchart TD
 <td>不设</td>
 </tr>
 </tbody></table>
-<p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。超过上限就算失败，处理方法是：</p>
+<p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。<code>## Open Questions</code> 一节里表格的行也不计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。超过上限就算失败，处理方法是：</p>
 <p>流程图代码块这样认：开头一行正好是三个反引号加 <code>mermaid</code>，结尾一行是三个反引号；块里第一条既不是空行、也不以 <code>%%</code> 开头的行，以 <code>flowchart</code> 或 <code>graph</code> 开头。以 <code>%%</code> 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。</p>
 <ol>
 <li>先按 DSGN-I 删减：从 L4 开始删，L1 永远不删。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
@@ -7644,7 +7680,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>任务状态（MUST，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code><strong>状态：</strong> 未开始</code>、<code><strong>状态：</strong> 进行中</code>，或 <code><strong>状态：</strong> 已完成 2026-12-13（PR #81）</code>。英文文档写 <code>Status: todo</code>、<code>Status: in progress</code>、<code>Status: done 2026-12-13 (PR #81)</code>。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>进行中：还差什么</code>；决定不做，写 <code>不做 2026-12-13（ARD-B）</code>（英文 <code>dropped</code>）。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>测试结果（MUST，由 implement 和 auto-tdd 执行）。</strong> 每个新写的或动到的 <code>TST-*</code> 有结果。用例表里，结果是最后一列，列名只能是「结果」（英文 <code>Result</code>）；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 <code>结果：…</code>。值是 <code>未跑</code>、<code>通过 2026-12-13</code>、<code>失败 2026-12-13：原因</code>，或 <code>不适用：原因</code>；英文写 <code>not run</code>、<code>pass 2026-12-13</code>、<code>fail 2026-12-13: reason</code>、<code>n/a: reason</code>。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 <code>未跑</code>；以后跑失败了就写失败，对应的任务改回 <code>进行中</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>引用代码（MUST）。</strong> 写「某文件第几行」时，同时写明是哪个 commit（<a href="decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
-<p><strong>未决问题清单（MUST）。</strong> 每个 feature 只有一份未决问题清单，一般是 design 的 <code>## Open Questions</code>；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
+<p><strong>未决问题清单（MUST）。</strong> 每个 feature 只有一份未决问题清单，放在入口 design <code>&lt;f&gt;-design.md</code> 的 <code>## Open Questions</code> 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
+<p>这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有「阻塞」写「是」的未决问题，它只读入口文件，别处的表它看不到（<a href="decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>，由 <code>open_questions</code> 检查）。</p>
 <p><strong>可读性（MUST）。</strong> 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>，由 parent test-plan 的 TST-V 检查）。具体要求：</p>
 <ul>
 <li>写完整的句子。关键词串、<code>A → B → 失败</code> 这样的箭头链、塞满缩写的表格格子，都不算句子。</li>
@@ -8247,6 +8284,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-25</td>
 <td>DSGN-B：Mermaid 流程图代码块不计入行数上限（parent ARD-DH）；插图规则加 Flow 一节的例外（parent ARD-DI）；新增 QUES-I、QUES-J</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>DSGN-B：<code>## Open Questions</code> 的表不计入行数上限；(&#x27;&#x27;, &#x27;DSGN-E&#x27;)：未决问题清单放入口 design，不放分篇和别的文件（parent ARD-DJ）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

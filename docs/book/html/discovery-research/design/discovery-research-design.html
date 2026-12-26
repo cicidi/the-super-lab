@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/discovery-research-prd.html"><span class="tree-ord">1</span>Discovery &amp; Research Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="discovery-research-design.html" aria-current="page"><span class="tree-ord">3</span>Discovery &amp; Research Skills — Design</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/discovery-research-test-plan.html"><span class="tree-ord">5</span>Discovery &amp; Research — Test Plan</a></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/discovery-research-prd.html"><span class="tree-ord">1</span>Discovery &amp; Research Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/discovery-research-decision-history.html"><span class="tree-ord">2</span>Discovery &amp; Research Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="discovery-research-design.html" aria-current="page"><span class="tree-ord">3</span>Discovery &amp; Research Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="discovery-research-design-skill-chain.html">Discovery &amp; Research Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/discovery-research-impl-plan.html"><span class="tree-ord">4</span>Discovery &amp; Research Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/discovery-research-test-plan.html"><span class="tree-ord">5</span>Discovery &amp; Research — Test Plan</a></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -35,14 +35,14 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>Specs fail when problems and vocabulary are undefined.</p>
 <h3 id="solution">Solution</h3>
-<p>Skill bundle under <code>skills/{wayfinder,research,domain-modeling}/SKILL.md</code>. The interview that was grill-with-docs is <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>.</p>
+<p>Skill bundle: <a href="../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> and <code>import-skills/{wayfinder,domain-modeling}/SKILL.md</code> (<a href="discovery-research-design-skill-chain.html">skill chain</a>, <a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-C">DSGN-C</a>; the directory split is <a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-g">skill-factory ARD-G</a>). The interview that was grill-with-docs is <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>.</p>
 <h3 id="user-stories">User Stories</h3>
 <p>See <code>## User Stories</code> in the <a href="../prd/discovery-research-prd.html">PRD</a>.</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>See <code>## Design</code> below: <a class="id-ref" href="#DSGN-A">DSGN-A</a> fixes the pipeline position and <a class="id-ref" href="#DSGN-B">DSGN-B</a> the pairing with spec-organize.</p>
 <h3 id="design">Design</h3>
 <h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Pipeline position</h4>
-<p>Create / Map phases of <strong>spec-pipeline</strong>; outputs land in <code>raw/</code> or CONTEXT.</p>
+<p>These skills serve the first two phases of the SDD pipeline: Create names the feature and collects background; Map finds what is known and what is still undecided. Research notes land in the feature&#x27;s <code>raw/</code> and terms in <code>CONTEXT.md</code>; the map and its briefs (wayfinder&#x27;s planning issues) are kept in the tracker (<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD ARD-CT</a>). Each handoff is <a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-D">DSGN-D</a> and <a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-E">DSGN-E</a> of the <a href="discovery-research-design-skill-chain.html">skill chain</a>.</p>
 <h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Dependencies</h4>
 <p>Pairs with <strong>spec-organize</strong> for placement after synthesis.</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
@@ -50,9 +50,9 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>Automated web crawling infrastructure</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>Not applicable: this feature&#x27;s docs record no further notes.</p>
+<p>The shipped skills and the open work are in the <a href="../impl-plan/discovery-research-impl-plan.html">implementation plan</a>.</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>UNKNOWN: this feature&#x27;s docs record no rejected options.</p>
+<p>Rejected options are recorded with each decision in the feature that owns it; the table that links them closes the <a href="../decision-history/discovery-research-decision-history.html">decision history</a>.</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>UNKNOWN: this feature&#x27;s docs record no drawbacks of the chosen design.</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -65,8 +65,43 @@
 <th>Owner</th>
 <th>Blocking</th>
 </tr></thead><tbody>
+<tr>
+<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td>PRD-F1 和第一条用户故事要 wayfinder「读入杂乱的材料、把对话对应到文档」，wayfinder 两样都不做。这条需求是保留、改写，还是移到 spec-ingest？</td>
+<td>wayfinder 把待定的问题记成 tracker 上的 issue。把对话或本地文件分拣成规格条目是 spec-ingest 做的事，它属于 downstream-delivery。要问用户选哪一种</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
+<td>PRD 的 Overview 说这些 skill 都在 <code>skills/</code> 下，并且没有提 prototype。现在 wayfinder 和 domain-modeling 在 <code>import-skills/</code> 下，链上还用到 prototype（<a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-C">DSGN-C</a>）。PRD 要不要跟着改？</td>
+<td>目录是 2026-12-14 分开的（<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-g">skill-factory 的 ARD-G</a>）。prototype 从导入起就是 wayfinder 的 prototype 接口的默认实现（prototype 的 decision-history 的 ARD-D）。要用户决定 PRD 改不改</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td>PRD-N1 要求 skill「能干净地复制到别的项目」。现在 skill 由 walter-worker 安装，不再由人复制。这条需求是改成「能作为 plugin 安装」，还是仍然要求手工复制也能用？</td>
+<td>UNKNOWN。本仓库有静态检查：<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 查 skill 引用的路径在包里存在，并且不跨包。把这几个 skill 手工复制进另一个项目再运行，没有找到这样的测试或记录。要问用户这条需求现在的意思</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>discovery-research 还要不要作为一个独立的 feature 留着？</td>
+<td>没有定。每一次交接都已经写在 skill 文件里，调用关系也在 skill catalog 的 DSGN-AH 里；<a href="discovery-research-design-skill-chain.html">skill 链分篇</a>只是把它们连起来。相邻的 downstream-delivery 在 2026-11-24 定过「原地改写，不删除」（spec-ingest 的 decision-history 的 ARD-N），那次没有说到本 feature 的去留。要问用户</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？</td>
+<td><a href="../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a> 的 Phase A3 只说问用户要不要接着写设计或开始实现，没有点名任何 skill。spec-ingest 的 <code>SKILL.md</code> 说它接收「已经有结论的对话」，所以它可以接；这是推断，两个文件都没有写这次交接。要问用户：要不要在 <a href="../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a> 里写明交给 spec-ingest</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
-<p>No open questions are recorded for this feature.</p>
+<p>这张表是 discovery-research 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。Blocking 一列写 yes，表示这个问题不解决，就不能为本 feature 写实现计划、测试计划和开工单。</p>
 <h3 id="reversibility">Reversibility</h3>
 <p>UNKNOWN: this feature&#x27;s docs record no undo or rollback path.</p>
 <h3 id="change-log">Change Log</h3>
@@ -90,10 +125,20 @@
 <td>2026-12-12</td>
 <td>grill-with-docs merged into research: sentences that described it as current are updated</td>
 </tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-25</td>
+<td>Checked against <code>660a6b1</code>: Solution paths follow skill-factory ARD-G; <a class="id-ref" href="#DSGN-A">DSGN-A</a> says what the two phases are and where outputs land (SDD ARD-CT); Further Notes, Alternatives Considered and Open Questions link the new impl-plan, decision history and skill-chain part</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>2026-12-25</td>
+<td>未决问题清单从 skill-chain 分篇搬到本篇（SDD 的 ARD-DJ：清单放入口 design）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/discovery-research-prd.html"><span class="label">Previous</span>Discovery &amp; Research Skills — PRD</a><a class="next" href="../test-plan/discovery-research-test-plan.html"><span class="label">Next</span>Discovery &amp; Research — Test Plan</a></nav>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/discovery-research-decision-history.html"><span class="label">Previous</span>Discovery &amp; Research Skills — 决策记录</a><a class="next" href="discovery-research-design-skill-chain.html"><span class="label">Next</span>Discovery &amp; Research Skills — skill 链（Design 分篇）</a></nav>
   </main>
 </div>
 <footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>

@@ -47,7 +47,7 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 上游是 spec-ingest 和 spec-write 写好的 spec；spec-ticket 自己不写任何 spec 文档（PRD-F）。
 找不到 impl-plan，或 impl-plan 里没有 `IMPL-*` 时，停下并提示先用 spec-write 写 impl-plan。
 
-**DSGN-B 阻塞问题闸（PIPE-E-A）。** 开工单前，读该 feature 入口 design（`<f>-design.md`）的 Open Questions 表（PRD-H）。
+**DSGN-B 阻塞问题闸（PIPE-E-A）。** 开工单前，读该 feature 入口 design（`<f>-design.md`）的 Open Questions 表（PRD-H）；清单只放在入口 design 里（spec-driven-development 的 ARD-DJ）。
 只要有一行 `QUES-*` 的 Blocking 列是 `yes` 或 `是`，就停下（不看目前答案一栏，ARD-M），列出这些 QUES，不开任何工单。
 这条规则来自 `import-skills/wayfinder/SKILL.md`；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。
 feature 是一棵树：它下面每一级子 feature（`features/<sub>/`）的入口 design 也读，规则相同；父 feature 和同级 feature 的表不读（ARD-U）。
@@ -954,3 +954,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-25 | 消除自相矛盾（tracker #94）：第 7 步的对应表只用于 github、jira（DSGN-G）；DSGN-C 补未知 `kind`、DSGN-I 补 `host_label` 是空的（两处都是推断，照 Fallback 的规则）和 `machine.yaml` 里没有 `name:`；`done` 的时机加上工作已提交（命令要写 commit） |
 | 2026-12-25 | 加 QUES-G：jira 上的认领和交接没有写，证据不足，先不改。加 QUES-H：SDD 落到 local 的提示在 coworker 答 `local` 时要不要写，也不改 |
 | 2026-12-25 | DSGN-B 和 Flow：阻塞问题闸读入口 design，也读每一级子 feature 的，不读父 feature 的（ARD-U）；加夹具 `blocking-sub` |
+| 2026-12-25 | DSGN-B 写明清单只在入口 design（spec-driven-development 的 ARD-DJ） |

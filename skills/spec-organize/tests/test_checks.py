@@ -561,3 +561,34 @@ def test_marks_other_forms_are_flagged():
     rows = "".join(f"| TST-{chr(65 + i)} | {r} |\n" for i, r in enumerate(wrong))
     assert _marks("test-plan", "| ID | 结果 |\n|---|---|\n" + rows) == wrong
     assert _marks("impl-plan", "## IMPL-A — t\n\n```\nStatus: whatever\n```\n") == []
+
+
+def test_neg_open_questions_table_in_a_design_part():
+    # ARD-DJ: the tracker is in the entry design, where spec-ticket's blocking gate reads it.
+    from checks.open_questions import check_open_questions
+
+    head = "---\nfeature: demo\ntype: design\nstate: draft\n---\n\n"
+    table = "## Open Questions\n\n| ID | Question | Answer so far | Owner | Blocking |\n|---|---|---|---|---|\n| QUES-A | q | a | o | no |\n"
+    part = Path("docs/features/demo/design/demo-design-scope.md")
+    entry = Path("docs/features/demo/design/demo-design.md")
+    assert any("entry design" in f.message for f in check_open_questions(part, head + table))
+    assert not check_open_questions(entry, head + table)
+    assert not check_open_questions(part, head + "## Open Questions\n\nSee the entry design.\n")
+
+
+def test_neg_open_questions_table_outside_the_entry_design():
+    # ARD-DJ decides by where the file is, not by its frontmatter.
+    from checks.open_questions import check_open_questions
+    from checks.runners import run_file
+
+    table = "## Open Questions\n\n| ID | Question | Answer so far | Owner | Blocking |\n|---|---|---|---|---|\n| QUES-A | q | a | o | yes |\n"
+    def doc(feature, typ):
+        return f"---\nfeature: {feature}\ntype: {typ}\nstate: draft\n---\n\n" + table
+    sub_part = Path("docs/features/p/features/sub/design/sub-design-scope.md")
+    assert any("entry design" in f.message for f in check_open_questions(sub_part, doc("p", "design")))
+    prd = Path("docs/features/demo/prd/demo-prd.md")
+    assert any("entry design" in f.message for f in check_open_questions(prd, doc("demo", "prd")))
+    supporting = Path("docs/features/demo/design/questions.md")
+    assert any("entry design" in f.message for f in run_file(supporting, table))
+    assert not check_open_questions(Path("docs/features/p/features/sub/design/sub-design.md"), doc("sub", "design"))
+    assert not check_open_questions(Path("docs/features/r/synthesis/r-synthesis.md"), doc("r", "synthesis"))

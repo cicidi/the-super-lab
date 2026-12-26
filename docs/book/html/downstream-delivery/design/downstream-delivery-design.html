@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Delivery Pipeline Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-design.html" aria-current="page"><span class="tree-ord">3</span>Delivery Pipeline Skills — Design</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/downstream-delivery-test-plan.html"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Delivery Pipeline Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/downstream-delivery-decision-history.html"><span class="tree-ord">2</span>Downstream Delivery Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="downstream-delivery-design.html" aria-current="page"><span class="tree-ord">3</span>Delivery Pipeline Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-design-skill-chain.html">Downstream Delivery Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="tree-ord">4</span>Downstream Delivery Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/downstream-delivery-test-plan.html"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -35,24 +35,24 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>Specs without delivery skills stall at markdown.</p>
 <h3 id="solution">Solution</h3>
-<p>Skills orchestrate spec-write → tickets → code changes with verification-before-completion.</p>
+<p>Skills orchestrate spec-write → tickets → code changes with verification-before-completion. What the skills do today is <a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-D">DSGN-D</a> of the <a href="downstream-delivery-design-skill-chain.html">skill chain</a>; implement does not name verification-before-completion, which is <a class="id-ref" href="#QUES-B">QUES-B</a>.</p>
 <h3 id="user-stories">User Stories</h3>
 <p>See <code>## User Stories</code> in the <a href="../prd/downstream-delivery-prd.html">PRD</a>.</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>See <code>## Design</code> below: <a class="id-ref" href="#DSGN-A">DSGN-A</a> fixes the skill chain and <a class="id-ref" href="#DSGN-B">DSGN-B</a> points to the phase gates.</p>
 <h3 id="design">Design</h3>
 <h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Chain</h4>
-<p>The spec-pipeline Downstream phase runs spec-ingest, then spec-write, then spec-review, then spec-ticket, then implement (skill-factory spec-ingest ARD-E, spec-ticket ARD-H).</p>
+<p>The spec-pipeline Downstream phase runs spec-ingest, then spec-write, then spec-review, then spec-ticket, then implement (skill-factory spec-ingest ARD-E, spec-ticket ARD-H). The last step is written two ways (<a class="id-ref" href="#QUES-A">QUES-A</a>), and spec-publish follows the merge (<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD ARD-DA</a>): <a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-G">DSGN-G</a> and <a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-H">DSGN-H</a> of the <a href="downstream-delivery-design-skill-chain.html">skill chain</a>. Whether &quot;Downstream phase&quot; is still the right name for this order is its <a class="id-ref" href="#QUES-I">QUES-I</a>.</p>
 <h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Integration</h4>
-<p>See <a href="../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>skills/spec-pipeline/INTEGRATIONS.md</code></a> for phase gates.</p>
+<p>See <a href="../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>skills/spec-pipeline/INTEGRATIONS.md</code></a> for phase gates. That file lists no gates (<a class="id-ref" href="#QUES-D">QUES-D</a>); the checks the skills apply are <a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-E">DSGN-E</a> of the <a href="downstream-delivery-design-skill-chain.html">skill chain</a>.</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>See <code>## Test Cases</code> in the <a href="../test-plan/downstream-delivery-test-plan.html">test plan</a>.</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>CI deploy automation</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>Not applicable: this feature&#x27;s docs record no further notes.</p>
+<p>The shipped skills and the open work are in the <a href="../impl-plan/downstream-delivery-impl-plan.html">implementation plan</a>.</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>UNKNOWN: this feature&#x27;s docs record no rejected options.</p>
+<p>Rejected options are recorded with each decision in the feature that owns it; the table that links them closes the <a href="../decision-history/downstream-delivery-decision-history.html">decision history</a>.</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>UNKNOWN: this feature&#x27;s docs record no drawbacks of the chosen design.</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -65,8 +65,71 @@
 <th>Owner</th>
 <th>Blocking</th>
 </tr></thead><tbody>
+<tr>
+<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td>写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？</td>
+<td>两种写法都在文件里（<a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-G">DSGN-G</a>）。只有 implement 写了认领工单、标完成和改任务状态这几步，所以推断：要让工单和进度标记跟上工作，就得走 implement。要问用户：是把 wayfinder 的 Pipeline 一行改成以 implement 结尾，还是把这几步也写进 auto-tdd</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
+<td>PRD-F3 说的 verification skill 指什么？入口 design 的 Solution 和 test plan 的 <a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-B">TST-B</a> 点名 verification-before-completion，implement 的 <code>SKILL.md</code> 里没有这个词</td>
+<td>本仓库里只有 <a href="../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a> 提到 verification-before-completion（2026-12-25 用 <code>git grep</code> 查过）。implement 现在的验证是全部测试加代码审查。要问用户：这条需求是改成现在的做法，还是让 implement 真的调用那个 skill</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td>PRD 的 Overview 只点了三个 skill 的名字，链上现在用七个（<a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-C">DSGN-C</a>）。spec-write、spec-review、auto-tdd、spec-publish 算不算这个 feature 的范围？</td>
+<td>spec-write 和 spec-review 的规格在 SDD，auto-tdd 和 spec-publish 的规格在 skill-factory 的子 feature 里。把它们算进来只是在 PRD 里点名，不搬规格。要用户决定 PRD 改不改</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>入口 design 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 指向 <a href="../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>skills/spec-pipeline/INTEGRATIONS.md</code></a> 找步骤之间的检查。这份文件里没有检查，也没有提 spec-ingest、spec-ticket、implement、auto-tdd 中的任何一个。它是更新、删掉，还是留着不管？</td>
+<td>它是一张把 skill 对应到 pipeline 阶段的表，里面的编号还是旧的 PIPE-A4、PIPE-A5，进度状态还写在 <code>CLAUDE.local.md</code> 里。spec-pipeline 已经不是入口 skill（SDD 的 ARD-AJ）。入口 design 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 这一句没有改，只在后面加了一句指向 skill 链分篇的 <a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-E">DSGN-E</a>。要问用户怎么处理这份文件</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>downstream-delivery 还要不要作为一个独立的 feature 留着？</td>
+<td>2026-11-24 定的是原地改写，不删除（<a href="../../skill-factory/features/spec-ingest/decision-history/spec-ingest-decision-history.html#ard-n">spec-ingest 的 ARD-N</a>）。那以后每一次交接都已经写在 skill 文件里，调用关系在 skill catalog 的 DSGN-AI 里；<a href="downstream-delivery-design-skill-chain.html">skill 链分篇</a>只是把它们连起来。要问用户这个决定现在还算不算数</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
+<td>spec-ticket 开工单之前只读入口文件 <code>&lt;f&gt;-design.md</code> 的 Open Questions 表。未决问题清单放在 design 的分篇里时，那里的阻塞问题它看不到。要不要让它跟着入口文件的链接去读，或者规定清单必须放在入口文件里？</td>
+<td>已定（用户 2026-12-25，SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）：清单必须放在入口 design 里，检查脚本会报放在分篇里的清单。本表和 discovery-research、quality-automation 的表都已搬到入口文件</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td>不经 wayfinder 的交付，PR 合并以后由谁运行 spec-publish？</td>
+<td>没有文件写明（<a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-H">DSGN-H</a>）。要问用户：是写进 implement 的收尾步骤，写进 spec-write，还是继续由用户自己叫</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td>入口 design 和 PRD 的标题是 Delivery Pipeline Skills，feature 的目录叫 downstream-delivery，test plan 的标题又是 Downstream Delivery。标题要不要改成和目录一致？</td>
+<td>推断：这个 feature 原来叫 delivery-pipeline，在第一次提交（<code>65c2634</code>，2026-11-06）之前，因为和 SDD 的子 feature pipeline 名字太像而改了名。依据有两条。git 历史里没有叫 <code>docs/features/delivery-pipeline</code> 的目录。<a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> 里名字撞车检查的例外清单 <code>COLLISION_ALLOW</code> 仍然列着 <code>delivery-pipeline</code> 和 <code>pipeline</code> 这一对（提交 <code>660a6b1</code> 的第 34 行；这张清单是提交 <code>d9e2c04</code> 加的，2026-11-04）。改名是谁在哪一天定的，是 UNKNOWN。要问用户：标题改不改，那一对例外还要不要留</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>入口 design 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 说这个顺序是「spec-pipeline 的 Downstream 阶段」跑的。这个说法还对不对？</td>
+<td>SDD pipeline design 把写规格分成四个阶段。其中 Downstream 只指从 design 写出 test-plan 和 impl-plan；打磨 PRD 和 design 属于前一个阶段 Converge，写代码不在这四个阶段里。spec-pipeline 也已经不是入口 skill（SDD 的 ARD-AJ）。skill 链分篇的 <a class="id-ref" href="downstream-delivery-design-skill-chain.html#DSGN-D">DSGN-D</a> 按 skill 文件列出 13 步，没有用阶段的名字。要问用户：<a class="id-ref" href="#DSGN-A">DSGN-A</a> 这一句是改成不提阶段，还是保留</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
-<p>No open questions are recorded for this feature.</p>
+<p>这张表是 downstream-delivery 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。Blocking 一列写 yes，表示这个问题不解决，就不能为本 feature 写实现计划、测试计划和开工单。</p>
 <h3 id="reversibility">Reversibility</h3>
 <p>UNKNOWN: this feature&#x27;s docs record no undo or rollback path.</p>
 <h3 id="change-log">Change Log</h3>
@@ -90,10 +153,20 @@
 <td>2026-11-24</td>
 <td>Added the standard&#x27;s required sections (pointers only, no new facts)</td>
 </tr>
+<tr>
+<td>0.4</td>
+<td>2026-12-25</td>
+<td>Checked against <code>660a6b1</code>: Solution, <a class="id-ref" href="#DSGN-A">DSGN-A</a> and <a class="id-ref" href="#DSGN-B">DSGN-B</a> keep their wording and each gain a pointer to the skill-chain part and its open question (<a class="id-ref" href="#QUES-A">QUES-A</a>, <a class="id-ref" href="#QUES-B">QUES-B</a>, <a class="id-ref" href="#QUES-D">QUES-D</a>, <a class="id-ref" href="#QUES-I">QUES-I</a>); Further Notes, Alternatives Considered and Open Questions link the new impl-plan, decision history and skill-chain part</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>2026-12-25</td>
+<td>未决问题清单从 skill-chain 分篇搬到本篇（SDD 的 ARD-DJ：清单放入口 design）</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/downstream-delivery-prd.html"><span class="label">Previous</span>Delivery Pipeline Skills — PRD</a><a class="next" href="../test-plan/downstream-delivery-test-plan.html"><span class="label">Next</span>Downstream Delivery — Test Plan</a></nav>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/downstream-delivery-decision-history.html"><span class="label">Previous</span>Downstream Delivery Skills — 决策记录</a><a class="next" href="downstream-delivery-design-skill-chain.html"><span class="label">Next</span>Downstream Delivery Skills — skill 链（Design 分篇）</a></nav>
   </main>
 </div>
 <footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Automation — 决策记录 · decision-history · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../prd/quality-automation-prd.html"><span class="tree-ord">1</span>Quality Automation Skills — PRD</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/quality-automation-prd-tooling.html">Quality Automation — PRD 分篇：检查、评测和闸门</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-decision-history.html" aria-current="page"><span class="tree-ord">2</span>Quality Automation — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/quality-automation-design.html"><span class="tree-ord">3</span>Quality Automation Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-checks.html">Quality Automation — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-evaluation.html">Quality Automation — 设计分篇：评测</a></li><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-gates.html">Quality Automation — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../design/quality-automation-design-scope-and-risks.html">Quality Automation — 设计分篇：范围、共同做法和风险</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/quality-automation-impl-plan.html"><span class="tree-ord">4</span>Quality Automation — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../test-plan/quality-automation-test-plan.html"><span class="tree-ord">5</span>Quality Automation — Test Plan</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../test-plan/quality-automation-test-plan-tooling.html">Quality Automation — 测试计划分篇：检查、评测和闸门</a></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>quality-automation</span> / <span>decision-history</span> / <span>Quality Automation — 决策记录</span></nav>
+    <article class="doc" data-doc="quality-automation/decision-history/quality-automation-decision-history">
+      <header class="doc-head">
+        <p class="eyebrow">quality-automation</p>
+        <h1>Quality Automation — 决策记录</h1>
+        <p class="source">Canonical: docs/features/quality-automation/decision-history/quality-automation-decision-history.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="quality-automation--决策记录">Quality Automation — 决策记录</h2>
+<p>本篇记录规格检查、评测和闸门这三块里，属于本 feature 自己、现在还生效的决定。 需求见 <a href="../prd/quality-automation-prd.html">PRD</a>，设计见 <a href="../design/quality-automation-design.html">design</a>。 每一条的出处都是一个 commit，2026-12-25 按 commit <code>660a6b1</code> 核对过；没有为了解释代码而编造的决定。 出处里找不到的事写 UNKNOWN，并写明要问谁、问什么。</p>
+<p>这三块里还有很多做法，是 spec-driven-development（下面叫 SDD，本仓库先写规格再开发的那套做法）或 skill-factory 定下的。 它们不是本 feature 的决定，所以不进下面的 Decision Log；最后一节的表只列出它们在哪里，规则和理由留在原处。</p>
+<p>本篇用到的几个词：ARD 是一条决定的编号前缀。 git 钩子是 git 在提交或 push 时自己运行的脚本。 CI 指 push 之后在 GitHub 服务器上自动运行的 workflow。 判分指请语言模型判断脚本查不了的规则；复核结论文件是记着这些结论的已提交文件；语料是发给模型看的全部文字。 机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本。 这些词在 design 的各个分篇里有更完整的解释。</p>
+<h3 id="decision-log">Decision Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>Date</th>
+<th>Decision</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#ARD-E">ARD-E</a></td>
+<td>2026-12-05</td>
+<td><code>pre-push</code> 钩子和测试共用的设置文件，在做任何事之前先清掉 git 绑定仓库的环境变量</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-D">ARD-D</a></td>
+<td>2026-11-24</td>
+<td>被 push 的 commit 的结论过期时，<code>pre-push</code> 钩子重新判分，并拦下这次 push；结论全部通过时，它自己提交两个结论文件</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
+<td>2026-11-24</td>
+<td>结论文件新不新鲜，是机械闸门的一步；判分的语料只收工具索引里列出的工具</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-B">ARD-B</a></td>
+<td>2026-11-04</td>
+<td>真实的 spec 目录由一份已提交的「问题个数」基线把关</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-A">ARD-A</a></td>
+<td>2026-11-04</td>
+<td>所有不调用模型的检查由一个脚本运行；CI 的 workflow 只调用这个脚本</td>
+</tr>
+</tbody></table></div>
+<h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-e"></a>
+<h4 id="ARD-E"><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
+<p>git 给在 linked worktree（用 <code>git worktree add</code> 另开的工作目录）里运行的钩子设 <code>GIT_DIR</code> 这样的环境变量。 <code>pre-push</code> 钩子在第二个 worktree 里干活，还会启动在临时目录里建仓库的测试；带着这些变量，那些命令就作用到正在被 push 的仓库上。 2026-12-05 的一次 push 因此在分支上多了两个测试提交，并把共享配置里的 <code>core.bare</code> 设成了 true，之后主检出拒绝执行任何 git 命令。 修法是在钩子的开头和 <a href="../../../../../skills/spec-organize/tests/conftest.py"><code>skills/spec-organize/tests/conftest.py</code></a> 里清掉这些变量，这样不管从哪个钩子启动，测试都是安全的；同时加了两个重放这个场景的测试。 被放弃的方案：UNKNOWN，这个提交没有提到别的做法；要问 cicidi 当时有没有考虑过别的修法。 出处：commit <code>1250dd5</code>。</p>
+<a id="ard-d"></a>
+<h4 id="ARD-D"><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
+<p>判分的语料把检查模块也收进去，作为规则被执行的证据。 所以只要改了 SDD 的文档、skill、检查模块、<span class="lvl lvl--must">MUST</span> 清单或者标注，两个结论文件就都过期，机械闸门随后在 CI 里失败。引入钩子的提交说，那个分支上失败的 CI 运行大多是这个原因。 钩子在一个临时的 worktree 里检查被 push 的 commit；结论过期时在那里重新判分、跑整个闸门、提交两个刷新过的文件，并拦下这次 push，让下一次 push 带上它们。 提交说明里写着它在一个沙盒克隆里手工试过：结论新鲜的 push 大约一秒通过；改了一个检查模块以后，钩子重新判分并提交，第二次 push 通过。 被放弃的方案：UNKNOWN，这个提交没有提到别的做法（例如在 CI 里重新判分）；要问 cicidi。 出处：commit <code>d7211bf</code>；<a href="../../../../../README.md"><code>README.md</code></a>（commit <code>660a6b1</code>）里讲钩子的一段。</p>
+<p><strong>后来的修改。</strong> 2026-12-16 起，钩子经 <code>claude</code> 命令行判分，不再要密钥；有条目没通过时不提交，把结论留在工作目录里等 Claude 核对（commit <code>6254d15</code> 和 <code>a20cb99</code>，跟随 SDD 的 ARD-DG）。钩子现在的步骤在 design 闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-T">DSGN-T</a>。</p>
+<a id="ard-c"></a>
+<h4 id="ARD-C"><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
+<p>在这次改动之前，判分的语料收 <code>tools/</code> 下的每个 Python 文件，所以加一个不相干的工具也会让结论过期。 现在语料只收 <a href="../../../../../tools/README-SDD.md"><code>tools/README-SDD.md</code></a> 列出的工具，再去掉生成类的脚本和评测脚本自己；测试 <code>test_judge_freshness.py</code> 也加进了机械闸门跑的名单。 它带来的一个后果是：在工具索引里加一个工具或删一个工具，语料就变了。 被放弃的方案：UNKNOWN，这个提交没有提到别的做法；要问 cicidi。 出处：commit <code>6337632</code>，提交说明里有一句 &quot;judge corpus uses the SDD tools manifest (unrelated tools no longer stale the judgments); freshness test now in run_mechanical.sh&quot;。</p>
+<a id="ard-b"></a>
+<h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
+<p><a href="../../../../../tools/tst_g_real_tree.py"><code>tools/tst_g_real_tree.py</code></a> 把每个列出的路径上的问题个数和 <a href="../../../../../skills/spec-organize/tests/tst_g_baselines.txt"><code>skills/spec-organize/tests/tst_g_baselines.txt</code></a> 比，有任何不同就失败。 旁边的说明 <a href="../../../../../skills/spec-organize/tests/TST-G.md"><code>TST-G.md</code></a> 写着，只有用户同意了 spec 的改动才更新基线。 按 commit <code>660a6b1</code>，列出的路径只有 SDD 这一个 feature，0 个问题。 理由：UNKNOWN，提交说明只说加了什么；要问 cicidi 为什么用个数而不是逐条比。 被放弃的方案：UNKNOWN，同上。 出处：commit <code>9acdd59</code>。</p>
+<a id="ard-a"></a>
+<h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
+<p>脚本 <a href="../../../../../skills/spec-organize/tests/run_mechanical.sh"><code>skills/spec-organize/tests/run_mechanical.sh</code></a> 里是检查的名单。 workflow <code>sdd-mechanical.yml</code> 是为了调用它而加的；同一天又在 <code>tools/</code> 下加了一层包装 <a href="../../../../../tools/run_sdd_mechanical.sh"><code>tools/run_sdd_mechanical.sh</code></a>。 理由：UNKNOWN，两个提交说明都只说加了什么；要问 cicidi。 被放弃的方案：UNKNOWN，同上。 出处：commit <code>38f4f68</code>（workflow）和 commit <code>145fa8a</code>（包装）。</p>
+<h3 id="别处定下本-feature-跟着做的决定">别处定下、本 feature 跟着做的决定</h3>
+<p>下表每一行是别的 feature 的一条决定，本 feature 的工具照着它做。 这里只给一个标签和链接，规则本身和理由在链接的那一条里；第三栏是本 feature 的 design 里写到它的条款。 「SDD」后面的链接指 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html">SDD 的决策记录</a>；「skill」指 skill-factory 的子 feature skill 的决策记录。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>主题</th>
+<th>定下它的决定</th>
+<th>本 feature 写到它的地方</th>
+</tr></thead><tbody>
+<tr>
+<td>测试和工具放在哪</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-q">ARD-Q</a></td>
+<td>范围分篇的 <a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#DSGN-X">DSGN-X</a></td>
+</tr>
+<tr>
+<td>评测的两个分数</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a></td>
+<td>评测分篇的 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-N">DSGN-N</a></td>
+</tr>
+<tr>
+<td>外部的参照 spec</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-bd">ARD-BD</a></td>
+<td>评测分篇的 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-L">DSGN-L</a></td>
+</tr>
+<tr>
+<td>规则分 <span class="lvl lvl--must">MUST</span> 和 <span class="lvl lvl--nice">NICE</span> 两级</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a></td>
+<td>规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-C">DSGN-C</a></td>
+</tr>
+<tr>
+<td>判分跑几次、几票算数、谁来核对</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a></td>
+<td>评测分篇的 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-M">DSGN-M</a></td>
+</tr>
+<tr>
+<td>改 spec 的提交要带的两行</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a> 和 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a></td>
+<td>闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-S">DSGN-S</a></td>
+</tr>
+<tr>
+<td>只改任务状态和测试结果的提交</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-de">ARD-DE</a></td>
+<td>闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-S">DSGN-S</a></td>
+</tr>
+<tr>
+<td>spec 网站在哪里部署</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a></td>
+<td>闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-V">DSGN-V</a></td>
+</tr>
+<tr>
+<td>本机的功能开关</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-df">ARD-DF</a></td>
+<td>评测分篇的 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-K">DSGN-K</a> 和 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-M">DSGN-M</a></td>
+</tr>
+<tr>
+<td>判分用哪个模型、怎么调用</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a></td>
+<td>评测分篇的 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-M">DSGN-M</a> 和 <a class="id-ref" href="../design/quality-automation-design-evaluation.html#DSGN-Q">DSGN-Q</a></td>
+</tr>
+<tr>
+<td>流程图代码和行数上限</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a></td>
+<td>规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-D">DSGN-D</a></td>
+</tr>
+<tr>
+<td>未决问题清单放哪里、算不算行数</td>
+<td>SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a></td>
+<td>规格检查分篇的 <a class="id-ref" href="../design/quality-automation-design-checks.html#DSGN-D">DSGN-D</a></td>
+</tr>
+<tr>
+<td>skill 检查脚本，以及它进 CI 和 <code>pre-commit</code> 钩子</td>
+<td>skill-builder 的 <a href="../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-k">ARD-K</a> 和 <a href="../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-l">ARD-L</a></td>
+<td>闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-W">DSGN-W</a> 和 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-S">DSGN-S</a></td>
+</tr>
+<tr>
+<td>skill 检查脚本后来加的检查项</td>
+<td>skill-builder 的 <a href="../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-m">ARD-M</a> 和 <a href="../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-n">ARD-N</a>；skill-factory 的 <a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-i">ARD-I</a> 和 <a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-j">ARD-J</a></td>
+<td>闸门分篇的 <a class="id-ref" href="../design/quality-automation-design-gates.html#DSGN-W">DSGN-W</a></td>
+</tr>
+</tbody></table></div>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-25</td>
+<td>新建：<a class="id-ref" href="#ARD-A">ARD-A</a> 到 <a class="id-ref" href="#ARD-E">ARD-E</a>，以及一张别处定下的决定的对照表</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-25</td>
+<td>对照表加一行：SDD 的 ARD-DJ</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/quality-automation-prd-tooling.html"><span class="label">Previous</span>Quality Automation — PRD 分篇：检查、评测和闸门</a><a class="next" href="../design/quality-automation-design.html"><span class="label">Next</span>Quality Automation Skills — Design</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
