@@ -90,11 +90,21 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | TST-P | 合并一个 pull request | 合并前检查是绿的，用户明确同意过 |
 | TST-Q | 看 walter-worker 和本仓库的 skill 名单 | 没有重名；和 walter-worker 运行有关的都在它那边 |
 
+从 discovery-research 和 downstream-delivery 搬来的用例（ARD-M）也由人走一遍，没跑时不挡合并：
+
+| ID | 场景 | 预期 | 结果 |
+|---|---|---|---|
+| TST-T | 让 research 回答一个关于某个库的文档行为的问题 | 回答写明来源和链接；没找到的写 `UNKNOWN` | 未跑 |
+| TST-U | 在一个空的测试仓库里，用 domain-modeling 定下一个术语 | `CONTEXT.md` 里有这个术语和它的意思 | 未跑 |
+| TST-V | 用本地 tracker 对 `skills/spec-ticket/tests/fixtures/basic` 运行 spec-ticket，再运行 `python3 tools/check_spec_ticket_fixture.py <issues 目录> skills/spec-ticket/tests/fixtures/basic/expected.txt` | 退出码是 0 | 未跑 |
+| TST-W | 对 `skills/spec-ingest/tests/fixture-notes.md` 运行 spec-ingest，和同一目录的 `expected-routing.md` 对照 | 每一条都分到预期的文档类型 | 未跑 |
+| TST-X | 让 implement 做 TST-V 开出的一张工单 | 只做那一个任务；impl-plan 里它的状态写上日期 | 未跑 |
+
 ## Test Execution Order
 
 1. 先跑 TST-A 到 TST-G，它们在本仓库里，几秒钟就能跑完。
 2. 安装方式变了，或者移除、改名过 skill 时，更新安装前跑 TST-H 和 TST-R，更新后跑 TST-I 和 TST-S。
-3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。
+3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
@@ -121,7 +131,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | PRD-K | TST-O |
 | PRD-L | TST-C、TST-P |
 | PRD-M | 没有实现，还没有用例（skill-builder 的 QUES-B） |
-| PRD-N | TST-F |
+| PRD-N | TST-F；链上的交接：TST-T 到 TST-X |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |
 | PRD-Q | TST-A、TST-B、TST-G |
@@ -134,7 +144,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 ## 旧编号
 
 2026-08-02 合并用的 77 个测试（T1.1 到 T5.2）和第一版的场景编号（SC、SE、SI、DA、WR、MT、CR、NC、QG、CI 开头）已经不用，旧文在 `git show 58d6a97:docs/features/skill-factory/test-plan/skill-factory-test-plan.md`。
-别的文档提到 T3.4.1、T3.5.2、T3.5.3 时，指的是那一版里讲 bug 和 research 分支的用例；现在分别由 [find-unknowns 的 test-plan](../features/find-unknowns/test-plan/find-unknowns-test-plan.md) 覆盖。
+别的文档提到 T3.4.1、T3.5.2、T3.5.3 时，指的是那一版里讲 bug 和 research 分支的用例；现在分别由 [research 的 test-plan](../features/research/test-plan/research-test-plan.md) 覆盖。
 
 ## Change Log
 
@@ -150,3 +160,4 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | 2026-12-25 | TST-H、TST-I、TST-R 和脚本四改到 plugin 和新脚本的安装方式；TST-S 写上结果 |
 | 2026-12-25 | TST-A、TST-B 加查 `Spec:` 一行（ARD-J）；重跑 TST-A、TST-B、TST-G |
 | 2026-12-25 | 重跑 TST-A：multi-model-team 移除后是 26 个 skill（ARD-L） |
+| 2026-12-26 | 加 TST-T 到 TST-X：从删掉的两个 feature 搬来的手工用例（ARD-M） |

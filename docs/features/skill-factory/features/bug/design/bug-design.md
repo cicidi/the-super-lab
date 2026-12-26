@@ -38,13 +38,13 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经
 
 **DSGN-A 选分支。** 开头只问一句"What do you need?"，在 Report、Heal 中二选一。要找根因时不在这里做，改用 research（PRD-K）。
 
-**DSGN-B Hunt 收集证据。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。
+**DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 DSGN-Q。
 
-**DSGN-C Hunt 假设与验证。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。
+**DSGN-C Hunt 假设与验证。** 已搬到 research：见 research design 的 DSGN-Q。
 
-**DSGN-D Hunt 修复与记录。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。快速调试现在只在被要求时提交（find-unknowns 的 ARD-W）。
+**DSGN-D Hunt 修复与记录。** 已搬到 research：见 research design 的 DSGN-Q。快速调试现在只在被要求时提交（research 的 ARD-W）。
 
-**DSGN-E Hunt 深挖模式。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
+**DSGN-E Hunt 深挖模式。** 已搬到 research：见 research design 的 DSGN-Q。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
 
 **DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E）。
 `/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
@@ -78,8 +78,8 @@ NICE 只提醒：附上建议修法、提醒积累后跑分析。
 **DSGN-J 存放位置。** skill 在本仓库的 `skills/bug/SKILL.md`，不在 personal-skills（PRD-J）。
 
 **DSGN-K Hunt 搬到 research。** DSGN-B 到 DSGN-E，以及 DSGN-I 里 Hunt 的质量门，搬到 research 的 `DEBUG.md`（PRD-K、ARD-O）。
-已实现（2026-12-12）：这几条现在只指向 find-unknowns 的 DSGN-Q。
-DSGN-E 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（find-unknowns 的 PRD-AB）。
+已实现（2026-12-12）：这几条现在只指向 research 的 DSGN-Q。
+DSGN-E 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（research 的 PRD-AB）。
 
 ## Flow
 

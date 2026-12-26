@@ -128,6 +128,21 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-A、TST-B、TST-G 通过。
 
+## IMPL-I — 重新整理规格目录，每个 skill 一份规格
+
+**状态：** 进行中
+**依赖：** 无
+**挡住：** 无
+
+落实 ARD-M、SDD 的 ARD-DL 和 research 的 ARD-X（工单 cicidi/agent-job-tracker#128）：
+
+- 两条 skill 链搬进 design，删掉 discovery-research 和 downstream-delivery。
+- quality-automation 移到 SDD 下，改名 spec-checks。
+- 给 spec-write 和 spec-review 各写一份规格，`SKILL.md` 的 `Spec:` 一行跟着改。
+- research 的规格目录由 find-unknowns 改名为 research。
+
+**Verify:** test-plan 的 TST-A、TST-B、TST-G 通过；`./tools/run_sdd_mechanical.sh` 以 0 退出。
+
 ## 还不能开工的需求
 
 下面三条要先由用户决定，定下来以后再写成任务。
@@ -180,3 +195,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
 | 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
 | 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改规格（ARD-J） |
+| 2026-12-26 | 新增 IMPL-I：重新整理规格目录（ARD-M） |

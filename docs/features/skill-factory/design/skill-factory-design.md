@@ -13,12 +13,14 @@ last_verified: 2026-12-13
 需求见 [PRD](../prd/skill-factory-prd.md)，决策见 [decision-history](../decision-history/skill-factory-decision-history.md)。
 现状以提交 `58d6a97`（2026-12-13）为准；walter-worker 的现状以它 master 上的 `ede9720`（2026-12-13）为准。
 
-细节在四个分篇里：
+细节在六个分篇里：
 
 - [为什么要做，一个 skill 怎么搭](skill-factory-design-why-and-anatomy.md)（DSGN-A 到 DSGN-O）
 - [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)（DSGN-P 到 DSGN-AE）
 - [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md)（DSGN-AF 到 DSGN-AW）
 - [skill 的命名空间：包和前缀](skill-factory-design-namespace.md)（DSGN-BD 到 DSGN-BI）
+- [写规格之前的 skill 链](skill-factory-design-chain-before-spec.md)（DSGN-BJ 到 DSGN-BN）
+- [从规格到代码的 skill 链](skill-factory-design-chain-delivery.md)（DSGN-BO 到 DSGN-BT）
 
 harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenCode。其他术语（SDD、ARD 等）见 [SDD 设计的术语表](../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
@@ -94,7 +96,7 @@ GitHub 上的 master 分支没有开启保护，所以“检查通过才能合�
 **DSGN-BA 规格放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
 每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`；导入别人的 skill 时不写规格，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
-写规格用的 4 个 skill（`spec-write`、`spec-review`、`spec-organize`、`spec-pipeline`）和标准文件夹 `spec-html-standard` 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
+`spec-write` 和 `spec-review` 也在这里各有规格，它们守的标准和决定归 SDD（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的规格归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
 **DSGN-BB 出处和许可。**
@@ -210,6 +212,9 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
 | QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写规格。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写规格，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
 | QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：全部补上。用户 2026-12-25 先说只补每天用的几个，后来又说「还有那些没做完的 一口气干完 别再问我了」 | AI 查完人决定 | no |
+| QUES-L | 用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`INTERVIEW.md` 不点名下一个 skill；用户选择写进规格时，由 spec-ingest 接。原来是 discovery-research 的 QUES-E（ARD-M） | cicidi | no |
+| QUES-M | 写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：走 implement，它把写代码转给 auto-tdd，因为只有 implement 写了认领工单、标完成和改任务状态这几步。原来是 downstream-delivery 的 QUES-A（ARD-M） | cicidi | no |
+| QUES-N | 不经 wayfinder 的交付，PR 合并以后由谁运行 spec-publish？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：由做完合并的那个会话运行，用户也可以自己叫。原来是 downstream-delivery 的 QUES-G（ARD-M） | cicidi | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -236,3 +241,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
 | 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
 | 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
+| 2026-12-26 | 加两个分篇：写规格之前和从规格到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的规格在这里（ARD-M） |

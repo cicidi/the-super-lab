@@ -77,7 +77,7 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 现在这个 skill 位于本仓库的 `skills/bug/`（commit 93d4a4a）。
 
 **PRD-K 找根因交给 research。** Hunt 不再留在本 skill：找根因从 research 进，本 skill 只留 Report 和 Heal（ARD-O）。
-PRD-B、PRD-C、PRD-D 的规则搬到 find-unknowns 的 DSGN-Q。PRD-A 的三条分支已变成两条（2026-12-12 实现）。
+PRD-B、PRD-C、PRD-D 的规则搬到 research 的 DSGN-Q。PRD-A 的三条分支已变成两条（2026-12-12 实现）。
 
 ## Out of Scope
 

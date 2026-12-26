@@ -49,8 +49,8 @@ annotations:
   - id: BAD-C
     kind: bad
     check: contract_cited
-    text: spec-review does not read the skill contracts authority.
-    detail: spec-review/SKILL.md must reference docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md and state that the contract wins on conflict.
+    text: spec-review does not read its contract.
+    detail: spec-review/SKILL.md must reference docs/features/skill-factory/features/spec-review/design/spec-review-design.md and state that the contract wins on conflict.
   - id: BAD-D
     kind: bad
     check: dh_newest_first

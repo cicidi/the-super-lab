@@ -20,6 +20,7 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-M | 2026-12-26 | 删除 discovery-research 和 downstream-delivery 两个 feature，它们的 skill 链搬进本 feature 的 design；spec-write 和 spec-review 在这里各有一份规格 |
 | ARD-L | 2026-12-25 | 移除 `multi-model-team` 这个 skill；没有取代者，规格留作记录 |
 | ARD-K | 2026-12-25 | 管理 skill 的那个 skill 由 `skill` 改名为 `skill-builder`，仍是一个 skill、四种用法 |
 | ARD-J | 2026-12-25 | 在这里写的每个 skill 都有 SDD 规格，导入的 skill 在第一次修改前补上；流程图画在 design 的 Flow 一节里；`SKILL.md` 写明规格在哪；新建和修改 skill 都先改规格 |
@@ -174,6 +175,55 @@ last_verified: 2026-12-13
 
 ## Evidence Appendix
 
+<a id="ard-m"></a>
+
+### ARD-M
+
+**决策。** 删除 `docs/features/discovery-research/` 和 `docs/features/downstream-delivery/`。两篇 skill 链搬成本 feature 的分篇：[写规格之前](../design/skill-factory-design-chain-before-spec.md)和[从规格到代码](../design/skill-factory-design-chain-delivery.md)。`spec-write` 和 `spec-review` 在 `features/` 下各有一份规格。quality-automation 的去向见 [SDD 的 ARD-DL](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dl)。
+
+**原因。** 用户 2026-12-25 在会话 bec6e8cd 里问 discovery-research 是不是一个 skill，并要求「每一个skill单独一个spec」。它不是 skill：它和 downstream-delivery 都只描述一组 skill 怎么交接，那些 skill 在这里已经各有规格。用户看过整理方案以后说：「可以，按这张表做，两个目录都删掉」。这推翻了 spec-ingest 的 ARD-N（原地改写，不删除），也推翻了 agent 当天定下的「留着」。
+
+**搬走的和没搬的。** 两条链、还有用的已定问题（design 的 QUES-L 到 QUES-N）和没跑过的手工用例（test-plan 的 TST-T 到 TST-X）搬过来了。两份 PRD 和实现计划没有搬：需求由各 skill 自己的 PRD 写着，任务都已完成。
+下面这些也没有搬，因为它们只说那两个 feature 自己：两边的 ARD-A（记下缺哪些章节）、DSGN-A 和 DSGN-B（旧入口 design 的位置和依赖）、discovery-research 的 QUES-A 到 QUES-D、downstream-delivery 的 QUES-B 到 QUES-F、QUES-H、QUES-I，以及已经通过的用例（discovery-research 的 TST-A 到 TST-D，downstream-delivery 的 TST-A、TST-B）。
+[ARD-J](#ard-j) 里「共用一套规格的 skill 指向那一套」一句，对 spec-write 和 spec-review 不再适用。旧全文用 `git show 06a8bdb4:docs/features/<旧目录>/` 加文件路径来找。
+
+**编号对照。** 别的文档和旧提交里的旧编号这样对应：
+
+| 旧编号 | 现在 |
+|---|---|
+| discovery-research 的 DSGN-C 到 DSGN-G | DSGN-BJ 到 DSGN-BN |
+| downstream-delivery 的 DSGN-C 到 DSGN-H | DSGN-BO 到 DSGN-BT |
+| discovery-research 的 QUES-E | QUES-L |
+| downstream-delivery 的 QUES-A | QUES-M |
+| downstream-delivery 的 QUES-G | QUES-N |
+| discovery-research 的 TST-E、TST-F | TST-T、TST-U |
+| downstream-delivery 的 TST-C、TST-D、TST-E | TST-V、TST-W、TST-X |
+
+**两条链跟着做的决定。** 它们不是这里定的，各记在下面的地方：
+
+| 哪一件事 | 记在哪里 |
+|---|---|
+| 这一组的 skill 在 Claude Code 里各属于哪个包，名字带什么前缀 | [ARD-I](#ard-i) |
+| 导入的 skill 和在本仓库写的 skill 各放在哪个目录 | [ARD-G](#ard-g) |
+| 查清楚一件事从哪个 skill 进入；grilling 和 grill-with-docs 两个 skill 的去向 | [research 的 ARD-O](../features/research/decision-history/research-decision-history.md#ard-o) 和 [ARD-Q](../features/research/decision-history/research-decision-history.md#ard-q)；[grill-with-docs 的 ARD-I](../features/grill-with-docs/decision-history/grill-with-docs-decision-history.md#ard-i) |
+| wayfinder 的访谈和查资料两个接口默认用哪个 skill，查资料的结果写到哪里 | [wayfinder 的 ARD-M](../features/wayfinder/decision-history/wayfinder-decision-history.md#ard-m) |
+| research 在没有人在场时怎么查资料 | [research 的 ARD-M](../features/research/decision-history/research-decision-history.md#ard-m) 和 [ARD-W](../features/research/decision-history/research-decision-history.md#ard-w) |
+| wayfinder 的地图和 brief 记在哪里，什么时候才建地图 | [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) |
+| 一个 feature 在 tracker 上有几个总 issue | [SDD 的 ARD-DC](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dc) |
+| tracker 是哪一个由谁来答，issue 带什么机器标签，本地 tracker 放在哪里 | walter-worker 的 install-and-uninstall 的 ARD-G。它不在本仓库；SDD 的 ARD-CT 末尾的「后来的修改」写了它改的地方 |
+| research 这个 skill 的规格目录叫什么名字 | [research 的 ARD-X](../features/research/decision-history/research-decision-history.md#ard-x) |
+| 写规格时的盲区由谁来发现 | [SDD 的 ARD-L](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-l)；[research 的 ARD-B](../features/research/decision-history/research-decision-history.md#ard-b) |
+| 规格的 HTML 站点在 PR 合并以后发布到哪里 | [SDD 的 ARD-DA](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)；spec-publish 这个 skill 是怎么来的，见 [spec-publish 的 ARD-A](../features/spec-publish/decision-history/spec-publish-decision-history.md#ard-a) |
+| 改了行为时哪几份规格文档要一起改 | [SDD 的 ARD-CZ](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cz) |
+| 任务状态和测试结果由谁写回规格，这样的提交要不要审查 | [SDD 的 ARD-CY](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cy) 和 [ARD-DE](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-de) |
+| 工单的状态和交接记在哪里 | [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) |
+| 认领、完成、交接、接手这几个操作归哪个 skill | [spec-ticket 的 ARD-T](../features/spec-ticket/decision-history/spec-ticket-decision-history.md#ard-t) |
+| implement 什么时候改工单的状态 | [implement 的 ARD-H](../features/implement/decision-history/implement-decision-history.md#ard-h) |
+| implement 和 auto-tdd 怎么分工 | [implement 的 ARD-B](../features/implement/decision-history/implement-decision-history.md#ard-b) 和 [ARD-F](../features/implement/decision-history/implement-decision-history.md#ard-f) |
+| implement 做完以后用哪个 skill 审查 | [implement 的 ARD-G](../features/implement/decision-history/implement-decision-history.md#ard-g) |
+| to-spec 和 to-tickets 由哪两个 skill 取代 | [spec-ingest 的 ARD-E](../features/spec-ingest/decision-history/spec-ingest-decision-history.md#ard-e)；[spec-ticket 的 ARD-H](../features/spec-ticket/decision-history/spec-ticket-decision-history.md#ard-h) |
+| spec-ingest 和 spec-write 各写什么 | [spec-ingest 的 ARD-B](../features/spec-ingest/decision-history/spec-ingest-decision-history.md#ard-b) 和 [ARD-I](../features/spec-ingest/decision-history/spec-ingest-decision-history.md#ard-i) |
+
 <a id="ard-l"></a>
 
 ### ARD-L
@@ -204,6 +254,8 @@ last_verified: 2026-12-13
 
 **决策。** 在这里写的每个 skill 都有一份 SDD 规格；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套规格的 skill（SDD 那几个）指向那一套，完全没有规格的才新建。
 流程图画在规格的 design 那一个文件里，放在 Flow 一节，用中文。`SKILL.md` 里写一行说明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`。导入别人的 skill 时不写规格。
+
+**后来的修改。** spec-write 和 spec-review 不再共用 SDD 那一套，各有一份规格（[ARD-M](#ard-m)）。
 
 **原因。** 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写规格、共用规格的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。
 导入不写规格，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。
@@ -373,9 +425,9 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 | `skill` | skill-create、-edit、-import、-list | 仍在，2026-12-25 改名为 skill-builder（ARD-K），见 [skill-builder](../features/skill-builder/design/skill-builder-design.md) |
 | `doc-review` | devil-advocate、contrarian-review、work-review | 改名 `spec-review`（ARD-E） |
 | `doc-organize` | doc-merge、doc-organize | 改名 `spec-organize`（ARD-E） |
-| `bug` | bug-hunt、bug-report、self-analyze、self-heal | 仍在；找根因的部分 2026-12-12 并入 `research`（[find-unknowns 的 ARD-P](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)） |
+| `bug` | bug-hunt、bug-report、self-analyze、self-heal | 仍在；找根因的部分 2026-12-12 并入 `research`（[research 的 ARD-P](../features/research/decision-history/research-decision-history.md)） |
 | `auto-tdd` | auto-tdd、导入的 tdd | 仍在，见 [auto-tdd](../features/auto-tdd/design/auto-tdd-design.md) |
-| `research` | find-my-unknown、superpowers 的 brainstorming | 仍在，2026-12-12 起是唯一的调研入口（[find-unknowns 的 ARD-O](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)） |
+| `research` | find-my-unknown、superpowers 的 brainstorming | 仍在，2026-12-12 起是唯一的调研入口（[research 的 ARD-O](../features/research/decision-history/research-decision-history.md)） |
 
 **没有合并的三个。** `english-grammar-fix` 是独立的小工具，和别的 skill 没有重叠（原文是 "Pure utility, no overlap with anything"）。
 `multi-model-team` 的多模型流程是独有的（原文是 "Unique multi-model architecture"）。`status` 只是转调一条命令，后来也搬到了 walter-worker。
@@ -1633,3 +1685,4 @@ Date: 2026-09-25
 | 2026-12-25 | 新增 ARD-J：每个 skill 有规格，流程图在 design 里，改 skill 先改规格 |
 | 2026-12-25 | 新增 ARD-K：`skill` 改名为 `skill-builder`；ARD-J 记下用户对导入不写规格的确认 |
 | 2026-12-25 | 新增 ARD-L：移除 multi-model-team |
+| 2026-12-26 | 新增 ARD-M：删除 discovery-research 和 downstream-delivery，skill 链搬进来 |

@@ -98,7 +98,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。
 规定的字段有五个：`name`、`description`、`license`、`compatibility`、`metadata`（`CONVENTIONS.md` 的 Frontmatter 一节）。
 `description` 以 "Use when" 开头，写触发条件，不写流程。
-现在有 5 个不是这样开头的：`research` 按自己的决定先写触发词（[find-unknowns 的 ARD-V](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)），另外 4 个是 `english-grammar-fix`、`spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
+现在有 5 个不是这样开头的：`research` 按自己的决定先写触发词（[research 的 ARD-V](../features/research/decision-history/research-decision-history.md)），另外 4 个是 `english-grammar-fix`、`spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
 `metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `import-skills/wayfinder/SKILL.md`）。
 26 个 skill 的五个字段都齐全。
 
@@ -112,7 +112,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 
 **DSGN-K 附属文件。**
 一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `import-skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
-一个 skill 有几种做法时，`SKILL.md` 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。`research` 就是这样，有 6 份（[find-unknowns 的 ARD-O](../features/find-unknowns/decision-history/find-unknowns-decision-history.md)）。
+一个 skill 有几种做法时，`SKILL.md` 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。`research` 就是这样，有 6 份（[research 的 ARD-O](../features/research/decision-history/research-decision-history.md)）。
 在 Claude Code 里整个包连同子目录一起拷进缓存，附属文件和 `tests/` 都跟着走；另外两个工具链接的是整个文件夹（[DSGN-AA](skill-factory-design-verify-upgrade.md)）。
 
 **DSGN-L 命名。**
@@ -142,7 +142,7 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 ## 各个 skill 的规格
 
 每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。
-目录是 `docs/features/skill-factory/features/<skill>/`，每个下面有 prd、design、decision-history 三份，`find-unknowns` 还有 impl-plan 和 test-plan。
+目录是 `docs/features/skill-factory/features/<skill>/`，每个下面有 prd、design、decision-history 三份，`research` 还有 impl-plan 和 test-plan。
 现有 skill 的完整列表和链接见[目录分篇](skill-factory-design-skill-catalog.md)的 DSGN-AF。
 `grill-with-docs`、`to-spec`、`to-tickets` 三个 skill 已经移除，规格留作记录：它们分别由 `research`、`spec-ingest` 和 `spec-ticket` 取代。
 

@@ -59,13 +59,15 @@ def figure_text(md: Path, text: str) -> str:
 
 
 INDEX = ROOT / "docs/INDEX.md"
-_SDD_LINE = re.compile(r"spec-driven[- ]development", re.IGNORECASE)
+# The two skill designs are in the corpus, so their INDEX rows are too (ARD-DL).
+_SDD_LINE = re.compile(r"spec-driven[- ]development|/spec-(?:write|review)-design\.md", re.IGNORECASE)
 
 
 def index_sdd_lines(text: str) -> str:
     """Only the INDEX lines about SDD (plus the title), so another feature's row
-    does not make SDD judgments stale."""
-    keep = [ln for ln in text.splitlines() if ln.startswith("# ") or _SDD_LINE.search(ln)]
+    does not make SDD judgments stale. spec-checks is not in the corpus (ARD-DL)."""
+    keep = [ln for ln in text.splitlines() if ln.startswith("# ")
+            or (_SDD_LINE.search(ln) and "/features/spec-checks/" not in ln)]
     return "\n".join(keep) + "\n"
 
 
@@ -94,7 +96,14 @@ def corpus_files() -> list[Path]:
     docs = [
         p
         for p in sorted(SDD.rglob("*.md"))
-        if not p.name.startswith("._") and "raw" not in p.parts and "site" not in p.parts
+        # spec-checks describes the tools; it is not evidence for a MUST (ARD-DL).
+        if not p.name.startswith("._")
+        and not {"raw", "site", "spec-checks"} & set(p.relative_to(SDD).parts)
+    ]
+    # The contracts of these two SDD skills live with the skill specs (ARD-DL).
+    docs += [
+        ROOT / f"docs/features/skill-factory/features/{n}/design/{n}-design.md"
+        for n in ("spec-review", "spec-write")
     ]
     # tests/annotations.yaml BAD-A (check: index_complete) judges INDEX entries, not
     # gold/v1/annotations.yaml BAD-A (numeric ids); corpus() keeps only SDD lines.

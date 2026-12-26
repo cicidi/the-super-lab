@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spec-review — 审查规格，验收做完的工作 · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/skill-factory-prd.html"><span class="tree-ord">1</span>skill-factory — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/skill-factory-decision-history.html"><span class="tree-ord">2</span>skill-factory — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/skill-factory-design.html"><span class="tree-ord">3</span>skill-factory — 设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-chain-before-spec.html">skill-factory — 写规格之前的 skill 链</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-chain-delivery.html">skill-factory — 从规格到代码的 skill 链</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-namespace.html">skill-factory — skill 的命名空间：包和前缀</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-skill-catalog.html">skill-factory — skill 目录、调用关系与共性问题</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-verify-upgrade.html">skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-why-and-anatomy.html">skill-factory — 为什么要做，一个 skill 怎么搭</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/skill-factory-impl-plan.html"><span class="tree-ord">4</span>skill-factory — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/skill-factory-test-plan.html"><span class="tree-ord">5</span>skill-factory — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../auto-tdd/design/auto-tdd-design.html">auto-tdd</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/prd/auto-tdd-prd.html"><span class="tree-ord">1</span>auto-tdd — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="tree-ord">2</span>auto-tdd — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/design/auto-tdd-design.html"><span class="tree-ord">3</span>auto-tdd — 测试驱动开发循环</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../bug/design/bug-design.html">bug</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../bug/prd/bug-prd.html"><span class="tree-ord">1</span>bug — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../bug/decision-history/bug-decision-history.html"><span class="tree-ord">2</span>bug — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../bug/design/bug-design.html"><span class="tree-ord">3</span>bug — 调试、报告与自愈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/prd/create-video-workflow-prd.html"><span class="tree-ord">1</span>create-video-workflow — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html"><span class="tree-ord">2</span>create-video-workflow — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/design/create-video-workflow-design.html"><span class="tree-ord">3</span>create-video-workflow — 研究文档变内容</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../doc-protect/design/doc-protect-design.html">doc-protect</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/prd/doc-protect-prd.html"><span class="tree-ord">1</span>doc-protect — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/decision-history/doc-protect-decision-history.html"><span class="tree-ord">2</span>doc-protect — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/design/doc-protect-design.html"><span class="tree-ord">3</span>doc-protect — 锁住文档段落</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../domain-modeling/design/domain-modeling-design.html">domain-modeling</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/prd/domain-modeling-prd.html"><span class="tree-ord">1</span>domain-modeling — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/decision-history/domain-modeling-decision-history.html"><span class="tree-ord">2</span>domain-modeling — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/design/domain-modeling-design.html"><span class="tree-ord">3</span>domain-modeling — 领域模型与术语表</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../english-grammar-fix/design/english-grammar-fix-design.html">english-grammar-fix</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/prd/english-grammar-fix-prd.html"><span class="tree-ord">1</span>english-grammar-fix — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="tree-ord">2</span>english-grammar-fix — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/design/english-grammar-fix-design.html"><span class="tree-ord">3</span>english-grammar-fix — 英文语法修正</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../grill-with-docs/design/grill-with-docs-design.html">grill-with-docs</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/prd/grill-with-docs-prd.html"><span class="tree-ord">1</span>grill-with-docs — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="tree-ord">2</span>grill-with-docs — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/design/grill-with-docs-design.html"><span class="tree-ord">3</span>grill-with-docs — 带文档的拷问式访谈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../implement/design/implement-design.html">implement</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../implement/prd/implement-prd.html"><span class="tree-ord">1</span>implement — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../implement/decision-history/implement-decision-history.html"><span class="tree-ord">2</span>implement — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../implement/design/implement-design-ticket-status.html"><span class="tree-ord">3</span>implement — ticket 状态：规则在哪里，两份记录，谁来把关</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../implement/design/implement-design.html">implement — 按 spec 和 ticket 实现</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../luma-event-scout/design/luma-event-scout-design.html">luma-event-scout</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/prd/luma-event-scout-prd.html"><span class="tree-ord">1</span>luma-event-scout — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="tree-ord">2</span>luma-event-scout — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/design/luma-event-scout-design.html"><span class="tree-ord">3</span>luma-event-scout — Luma 湾区活动筛选</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../multi-model-team/design/multi-model-team-design.html">multi-model-team</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/prd/multi-model-team-prd.html"><span class="tree-ord">1</span>multi-model-team — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/decision-history/multi-model-team-decision-history.html"><span class="tree-ord">2</span>multi-model-team — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/design/multi-model-team-design.html"><span class="tree-ord">3</span>multi-model-team — 多模型团队编排</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/prd/pic-to-txt-prd.html"><span class="tree-ord">1</span>pic-to-txt — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/decision-history/pic-to-txt-decision-history.html"><span class="tree-ord">2</span>pic-to-txt — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/design/pic-to-txt-design.html"><span class="tree-ord">3</span>pic-to-txt — 截图转文字文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../prototype/design/prototype-design.html">prototype</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../prototype/prd/prototype-prd.html"><span class="tree-ord">1</span>prototype — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../prototype/decision-history/prototype-decision-history.html"><span class="tree-ord">2</span>prototype — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../prototype/design/prototype-design.html"><span class="tree-ord">3</span>prototype — 用完就扔的原型</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../research/design/research-design.html">research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../research/prd/research-prd.html"><span class="tree-ord">1</span>research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../research/decision-history/research-decision-history.html"><span class="tree-ord">2</span>research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../research/design/research-design.html"><span class="tree-ord">3</span>research — 动手前找出未知</a></li><li class="tree-leaf"><a class="tree-link" href="../../research/impl-plan/research-impl-plan.html"><span class="tree-ord">4</span>research — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../research/test-plan/research-test-plan.html"><span class="tree-ord">5</span>research — 测试计划</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../skill-builder/design/skill-builder-design.html">skill-builder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../skill-builder/prd/skill-builder-prd.html"><span class="tree-ord">1</span>skill-builder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../skill-builder/decision-history/skill-builder-decision-history.html"><span class="tree-ord">2</span>skill-builder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../skill-builder/design/skill-builder-design.html"><span class="tree-ord">3</span>skill-builder — Skill 管理入口</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-ingest/design/spec-ingest-design.html">spec-ingest</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/prd/spec-ingest-prd.html"><span class="tree-ord">1</span>spec-ingest — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="tree-ord">2</span>spec-ingest — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/design/spec-ingest-design.html"><span class="tree-ord">3</span>spec-ingest — 把已有信息分拣进 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-publish/design/spec-publish-design.html">spec-publish</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-publish/prd/spec-publish-prd.html"><span class="tree-ord">1</span>spec-publish — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-publish/decision-history/spec-publish-decision-history.html"><span class="tree-ord">2</span>spec-publish — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-publish/design/spec-publish-design.html"><span class="tree-ord">3</span>spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="spec-review-design.html">spec-review</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-review-prd.html"><span class="tree-ord">1</span>spec-review — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-review-decision-history.html"><span class="tree-ord">2</span>spec-review — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="spec-review-design.html" aria-current="page"><span class="tree-ord">3</span>spec-review — 审查规格，验收做完的工作</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/prd/spec-ticket-prd.html"><span class="tree-ord">1</span>spec-ticket — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="tree-ord">2</span>spec-ticket — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/design/spec-ticket-design.html"><span class="tree-ord">3</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-write/design/spec-write-design.html">spec-write</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-write/prd/spec-write-prd.html"><span class="tree-ord">1</span>spec-write — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-write/decision-history/spec-write-decision-history.html"><span class="tree-ord">2</span>spec-write — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-write/design/spec-write-design.html"><span class="tree-ord">3</span>spec-write — 写和改规格文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../tmux-status-bar/design/tmux-status-bar-design.html">tmux-status-bar</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="tree-ord">1</span>tmux-status-bar — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/decision-history/tmux-status-bar-decision-history.html"><span class="tree-ord">2</span>tmux-status-bar — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/design/tmux-status-bar-design.html"><span class="tree-ord">3</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../to-spec/design/to-spec-design.html">to-spec</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../to-spec/prd/to-spec-prd.html"><span class="tree-ord">1</span>to-spec — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-spec/decision-history/to-spec-decision-history.html"><span class="tree-ord">2</span>to-spec — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-spec/design/to-spec-design.html"><span class="tree-ord">3</span>to-spec — 把对话整理成 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../to-tickets/design/to-tickets-design.html">to-tickets</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/prd/to-tickets-prd.html"><span class="tree-ord">1</span>to-tickets — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/decision-history/to-tickets-decision-history.html"><span class="tree-ord">2</span>to-tickets — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/design/to-tickets-design.html"><span class="tree-ord">3</span>to-tickets — 把 spec 拆成执行工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/prd/transcribe-audio-prd.html"><span class="tree-ord">1</span>transcribe-audio — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/decision-history/transcribe-audio-decision-history.html"><span class="tree-ord">2</span>transcribe-audio — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/design/transcribe-audio-design.html"><span class="tree-ord">3</span>transcribe-audio — 本地显卡音频转文字</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../video-production-pip-style/design/video-production-pip-style-design.html">video-production-pip-style</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="tree-ord">1</span>video-production-pip-style — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/decision-history/video-production-pip-style-decision-history.html"><span class="tree-ord">2</span>video-production-pip-style — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/design/video-production-pip-style-design.html"><span class="tree-ord">3</span>video-production-pip-style — 画中画引用式视频制作指南</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../wayfinder/design/wayfinder-design.html">wayfinder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/prd/wayfinder-prd.html"><span class="tree-ord">1</span>wayfinder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/decision-history/wayfinder-decision-history.html"><span class="tree-ord">2</span>wayfinder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/design/wayfinder-design.html"><span class="tree-ord">3</span>wayfinder — 规划大任务的决策地图</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../youtube-research/design/youtube-research-design.html">youtube-research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/prd/youtube-research-prd.html"><span class="tree-ord">1</span>youtube-research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/decision-history/youtube-research-decision-history.html"><span class="tree-ord">2</span>youtube-research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/design/youtube-research-design.html"><span class="tree-ord">3</span>youtube-research — 从题目到视频稿 HTML</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../youtube-summarize/design/youtube-summarize-design.html">youtube-summarize</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/prd/youtube-summarize-prd.html"><span class="tree-ord">1</span>youtube-summarize — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/decision-history/youtube-summarize-decision-history.html"><span class="tree-ord">2</span>youtube-summarize — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/design/youtube-summarize-design.html"><span class="tree-ord">3</span>youtube-summarize — YouTube 视频转写与总结</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../import-media/design/import-media-design.html">import-media</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../import-media/design/import-media-design.html"><span class="tree-ord">3</span>import-media — 把 GoPro 和 Google Takeout 的照片视频导入照片盘</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>skill-factory</span> / <span>features</span> / <span>spec-review</span> / <span>design</span> / <span>spec-review — 审查规格，验收做完的工作</span></nav>
+    <article class="doc" data-doc="skill-factory/features/spec-review/design/spec-review-design">
+      <header class="doc-head">
+        <p class="eyebrow">skill-factory</p>
+        <h1>spec-review — 审查规格，验收做完的工作</h1>
+        <p class="source">Canonical: docs/features/skill-factory/features/spec-review/design/spec-review-design.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-review--审查规格验收做完的工作">spec-review — 审查规格，验收做完的工作</h2>
+<p>本篇是 <code>spec-review</code> 这个 skill 的权威规格。源文件是 <a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 和 <code>skills/spec-review/tests/</code>；两边不一致时以本篇为准，先改本篇，再改 <code>SKILL.md</code>。 需求见 <a href="../prd/spec-review-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-review-decision-history.html">decision-history</a>。 它和别的 SDD skill 怎么分工，见 <a href="../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.html">SDD 的 skill 契约</a>；它在整条链上的位置，见 <a href="../../../design/skill-factory-design-chain-delivery.html">从规格到代码的 skill 链</a>。</p>
+<h3 id="problem-statement">Problem Statement</h3>
+<p>写规格的人看不出自己漏了什么。做完的工作没有人对照验收标准逐条核对时，「做完了」只是一句话。</p>
+<h3 id="solution">Solution</h3>
+<p>一个只看不改的 skill，分两条路：设计审查在动手之前挑出规格的问题，完成审查对照验收标准检查做完的工作。</p>
+<h3 id="user-stories">User Stories</h3>
+<p>见 <a href="../prd/spec-review-prd.html">PRD</a> 的 <code>## User Stories</code> 一节。</p>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
+<p>行为写在 <code>SKILL.md</code> 里，规则写在标准文件里，决定写在 SDD 的 decision-history 里。<a href="../decision-history/spec-review-decision-history.html#别处定下的决定">decision-history</a> 有一张表，写明每件事记在哪一条。</p>
+<h3 id="design">Design</h3>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 契约。</strong> 下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-A">PRD-A</a> 到 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a>）。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>项</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td>什么时候用</td>
+<td>提交前；或者有人要求审查设计</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>要审的文档目录或改动；三份标准文件，加三份审查参考（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ci">SDD 的 ARD-CI</a>）</td>
+</tr>
+<tr>
+<td>产出</td>
+<td>一张问题表，每个问题有严重度和修改建议，写成 <code>raw/review/</code> 下的一份报告（文档通过时也写）；一次只问用户一个问题</td>
+</tr>
+<tr>
+<td>不能做的事</td>
+<td>直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题</td>
+</tr>
+</tbody></table></div>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 审查时读什么。</strong> 除三份标准文件外，还读 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>、<a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ci">SDD 的 ARD-CI</a>）。脚本能查的规则先跑 <a href="../../../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a>（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-E">PRD-E</a>）。<a href="../../../../../../../skills/spec-review/tests/run_case_checks.py"><code>skills/spec-review/tests/run_case_checks.py</code></a> 只查审查案例里脚本能查的那一半；读懂内容的那一半没有执行器（SDD 的 IMPL-Y），所以 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-D">PRD-D</a> 和 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a> 的效果靠人看。提交说明里有没有审查一行由 git 钩子查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-C">PRD-C</a>）。</p>
+<h3 id="flow">Flow</h3>
+<p>本节画出这个 skill 从开始到结束的每一步和每一个分支。</p>
+<p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
+<p>图按 <a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<h4 id="spec-review分流">spec-review：分流</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：skill 被调用&quot;])
+  s0[&quot;Step 0：一次只问一个选择&lt;br/&gt;（图在 Step 0 一节）&quot;]
+  which{&quot;要做哪一种审查？&quot;}
+  toA([&quot;转到：Branch A：设计审查&quot;])
+  toB([&quot;转到：Branch B：工作完成审查&quot;])
+  start --&gt; s0
+  s0 --&gt; which
+  which --&gt;|&quot;在实现之前，对 spec、设计文档&lt;br/&gt;或提案做压力测试&quot;| toA
+  which --&gt;|&quot;对照验收标准&lt;br/&gt;核实已完成的工作&quot;| toB</pre>
+<h4 id="step-0一次只问一个选择">Step 0：一次只问一个选择</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：Step 0：一次只问一个选择&quot;])
+  z1[&quot;1. 读 SPEC-STANDARD.md 第 1 到 3 章&lt;br/&gt;和 SPEC-PRESENTATION.md&quot;]
+  html{&quot;审查的是 HTML 吗？&quot;}
+  addHtml[&quot;加读 SPEC-HTML-STANDARD.md&quot;]
+  z2[&quot;2. 判断这次工作是&lt;br/&gt;新文档还是修改&quot;]
+  kind{&quot;新文档还是修改？&quot;}
+  same[&quot;列出写了同一个事实的&lt;br/&gt;每一篇文档&quot;]
+  named{&quot;用户点名了要审查的文档吗？&quot;}
+  z5[/&quot;3. 先问第一个选择：&lt;br/&gt;审查哪一棵文档树&quot;/]
+  z3[&quot;3（续）. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
+  z4[/&quot;4. 只问第 1 行&quot;/]
+  extra{&quot;这一行的附加题一格&lt;br/&gt;有内容吗？&quot;}
+  askExtra[/&quot;用户回答后，问这一行的&lt;br/&gt;附加题（可选的追问）&quot;/]
+  more{&quot;还有下一行吗？&quot;}
+  next[/&quot;问下一行&quot;/]
+  done([&quot;结束：每一行都问过了&quot;])
+  start --&gt; z1
+  z1 --&gt; html
+  html --&gt;|&quot;是&quot;| addHtml
+  html --&gt;|&quot;否&quot;| z2
+  addHtml --&gt; z2
+  z2 --&gt; kind
+  kind --&gt;|&quot;是修改&quot;| same
+  kind --&gt;|&quot;是新文档&quot;| named
+  same --&gt; named
+  named --&gt;|&quot;否&quot;| z5
+  named --&gt;|&quot;是&quot;| z3
+  z5 --&gt; z3
+  z3 --&gt; z4
+  z4 --&gt; extra
+  extra --&gt;|&quot;是&quot;| askExtra
+  extra --&gt;|&quot;否&quot;| more
+  askExtra --&gt; more
+  more --&gt;|&quot;是&quot;| next
+  more --&gt;|&quot;否&quot;| done
+  next --&gt; extra</pre>
+<h4 id="哪些情况记为问题">哪些情况记为问题</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：在被审查的 spec 里&lt;br/&gt;发现了一处情况&quot;])
+  research{&quot;是研究类 feature 吗？&quot;}
+  rNote[&quot;审查格式、一致性、每个结论有没有证据；&lt;br/&gt;不判断结论对不对；它的根目录只需要&lt;br/&gt;proposal、synthesis 和 judgment-log&quot;]
+  what{&quot;发现的是什么？&quot;}
+  sevMust[&quot;严重度 3 或以上&quot;]
+  sevSelf[&quot;严重度 3 或以上&quot;]
+  sevParent[&quot;严重度 3 或以上&quot;]
+  sevRes[&quot;严重度 3 或以上&quot;]
+  nice[&quot;严重度 2：列为已跳过，&lt;br/&gt;不讨论&quot;]
+  read[&quot;严重度 3：引用原句，&lt;br/&gt;给出直白的改写&quot;]
+  mech[&quot;引用时带上检查 id 和路径&quot;]
+  l1[&quot;记为一个问题&quot;]
+  done([&quot;结束：只提修改建议；不悄悄改写 spec&lt;br/&gt;或代码；不动手改&quot;])
+  start --&gt; research
+  research --&gt;|&quot;是&quot;| rNote
+  research --&gt;|&quot;否&quot;| what
+  rNote --&gt; what
+  what --&gt;|&quot;违反了 SPEC-STANDARD 的一条 MUST 规则&lt;br/&gt;（reader HTML：没有划线开关，或者章、&lt;br/&gt;小节、条款用同一个字号）&quot;| sevMust
+  what --&gt;|&quot;违反了一条 NICE 规则&quot;| nice
+  what --&gt;|&quot;可读性：一个术语没有解释、术语表里&lt;br/&gt;也没有，或者有一节本科程序员读不懂&quot;| read
+  what --&gt;|&quot;自洽：spec 违反了&lt;br/&gt;它自己的一条规则&quot;| sevSelf
+  what --&gt;|&quot;parent initiative 的根目录缺 prd、design、&lt;br/&gt;decision-history、impl-plan、test-plan&lt;br/&gt;中的任何一篇&quot;| sevParent
+  what --&gt;|&quot;研究类 feature 违反了格式、&lt;br/&gt;一致性或证据的规则&quot;| sevRes
+  what --&gt;|&quot;缺 L1 内容，有不该出现的实现细节，&lt;br/&gt;或者关于当前实现的说法&lt;br/&gt;在代码里找不到依据&quot;| l1
+  what --&gt;|&quot;机械检查查出的&lt;br/&gt;一个问题&quot;| mech
+  sevMust --&gt; done
+  sevSelf --&gt; done
+  sevParent --&gt; done
+  sevRes --&gt; done
+  nice --&gt; done
+  read --&gt; done
+  mech --&gt; done
+  l1 --&gt; done</pre>
+<h4 id="branch-a设计审查">Branch A：设计审查</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：Branch A：设计审查&quot;])
+  pick[&quot;不问用户，自己选模式&quot;]
+  big{&quot;目标是 parent spec 或 skill 契约，&lt;br/&gt;或者用户要的是对抗审查或签字确认吗？&quot;}
+  toFull([&quot;转到：Full Adversarial Review：Phase 1&quot;])
+  toQuick([&quot;转到：Quick Scan：快速扫描&quot;])
+  start --&gt; pick
+  pick --&gt; big
+  big --&gt;|&quot;是&quot;| toFull
+  big --&gt;|&quot;否&quot;| toQuick</pre>
+<h4 id="branch-aseverity-gate严重度门槛和提问">Branch A：Severity Gate（严重度门槛）和提问</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：一个问题按 5 级标度&lt;br/&gt;评了严重度&quot;])
+  level{&quot;是哪一级？&quot;}
+  l5[&quot;必须改&quot;]
+  l4[&quot;应该改&quot;]
+  l3[&quot;讨论后决定&quot;]
+  skip2[&quot;跳过：过滤掉，不辩论&quot;]
+  skip1[&quot;跳过：过滤掉，不辩论&quot;]
+  allLow{&quot;每个问题都在 2 级或以下吗？&quot;}
+  pass[&quot;说明这篇文档通过&quot;]
+  write[&quot;仍然把报告写到 raw/review/ 下；&lt;br/&gt;commit 的 Spec-Review: 行引用它&quot;]
+  stop([&quot;停止&quot;])
+  ask[&quot;提问只能走 Step 0：一次问表里的一行；&lt;br/&gt;不另加一个菜单，把所有问题一起&lt;br/&gt;归到 quick scan 或 full review&quot;]
+  toS0([&quot;转到：Step 0（表和表里的行）&quot;])
+  start --&gt; level
+  level --&gt;|&quot;5 - Critical（严重）&quot;| l5
+  level --&gt;|&quot;4 - Important（重要）&quot;| l4
+  level --&gt;|&quot;3 - Worth discussing（值得讨论）&quot;| l3
+  level --&gt;|&quot;2 - Minor（次要）&quot;| skip2
+  level --&gt;|&quot;1 - Nitpick（小毛病）&quot;| skip1
+  l5 --&gt; allLow
+  l4 --&gt; allLow
+  l3 --&gt; allLow
+  skip2 --&gt; allLow
+  skip1 --&gt; allLow
+  allLow --&gt;|&quot;是&quot;| pass
+  allLow --&gt;|&quot;否&quot;| ask
+  pass --&gt; write
+  write --&gt; stop
+  ask --&gt; toS0</pre>
+<h4 id="quick-scan快速扫描">Quick Scan：快速扫描</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：Quick Scan：快速扫描&quot;])
+  q1[&quot;1. 读目标文档&quot;]
+  mech[[&quot;运行机械检查：&lt;br/&gt;python3 tools/run_spec_checks.py&lt;br/&gt;对象是 docs/features/F/ 或被审查的文档树&quot;]]
+  q2[&quot;2. 质疑每一个说法：假设成立吗？&lt;br/&gt;边界情况有没有覆盖？有没有忽略业界的&lt;br/&gt;其他做法？spec 守不守自己的规则？&lt;br/&gt;本科生能读懂每一节吗？&quot;]
+  q3[&quot;3. 上网找相反的证据或更好的做法&lt;br/&gt;（每个主要说法至少搜一次）&quot;]
+  q4[&quot;4. 按严重度标度给每个问题评 1 到 5 级&lt;br/&gt;（见 Branch A：Severity Gate 和提问一节）&quot;]
+  q5[&quot;5. 把缺口报告（Gap Report）写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
+  done([&quot;结束：缺口报告已写好，&lt;br/&gt;结论是 PASS 或 NEEDS WORK&quot;])
+  start --&gt; q1
+  q1 --&gt; mech
+  mech --&gt; q2
+  q2 --&gt; q3
+  q3 --&gt; q4
+  q4 --&gt; q5
+  q5 --&gt; done</pre>
+<h4 id="full-adversarial-reviewphase-1独立评审">Full Adversarial Review：Phase 1（独立评审）</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：Full Adversarial Review，&lt;br/&gt;Phase 1：独立评审&quot;])
+  launch[&quot;同时启动两个 reviewer&quot;]
+  a1[&quot;Reviewer A，1. 读目标文档&quot;]
+  a2[&quot;Reviewer A，2. 对每一节提出质疑：&lt;br/&gt;假设、可行性、风险、边界情况&quot;]
+  a3[&quot;Reviewer A，3. 为每个主要说法或决定上网查；&lt;br/&gt;找业界做法、相反的证据或更好的方案；&lt;br/&gt;写出 URL&quot;]
+  a4[&quot;Reviewer A，4. 输出有结构的问题：&lt;br/&gt;章节、疑点、带 URL 的证据、&lt;br/&gt;严重度 1 到 5、建议的改法&quot;]
+  b1[&quot;Reviewer B，1. 独立读目标文档&lt;br/&gt;（不看 Reviewer A 的输出）&quot;]
+  b2[&quot;Reviewer B，2. 从正确、完整、清楚、&lt;br/&gt;一致四个方面评审&quot;]
+  b3[&quot;Reviewer B，3. 核对每一条声称的约束：&lt;br/&gt;是真的，还是假设的？&quot;]
+  b4[&quot;Reviewer B，4. 输出有结构的问题：&lt;br/&gt;章节、疑点、证据（文档行号或代码引用）、&lt;br/&gt;严重度 1 到 5、建议的改法&quot;]
+  to2([&quot;转到：Full Adversarial Review：&lt;br/&gt;Phase 2 和 Phase 3&quot;])
+  start --&gt; launch
+  launch --&gt; a1
+  launch --&gt; b1
+  a1 --&gt; a2
+  a2 --&gt; a3
+  a3 --&gt; a4
+  b1 --&gt; b2
+  b2 --&gt; b3
+  b3 --&gt; b4
+  a4 --&gt; to2
+  b4 --&gt; to2</pre>
+<h4 id="full-adversarial-reviewphase-2-和-phase-3裁决和报告">Full Adversarial Review：Phase 2 和 Phase 3（裁决和报告）</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：Phase 2：裁决，由协调者&lt;br/&gt;（主持这次审查的 agent）来做&quot;])
+  p1[&quot;1. 按严重度过滤&quot;]
+  lvl{&quot;这个问题在 3 级或以上吗？&quot;}
+  drop[&quot;丢掉：两个 reviewer 的 1 到 2 级问题&lt;br/&gt;都不辩论&quot;]
+  p2[&quot;2. 对比两边的问题&quot;]
+  both{&quot;两个 reviewer 各自独立地&lt;br/&gt;指出了同一个问题吗？&quot;}
+  ev{&quot;简短复查：这个问题&lt;br/&gt;有具体证据吗？&quot;}
+  acc[&quot;接受这个问题，记下改法&quot;]
+  skip[&quot;跳过它&quot;]
+  p3[&quot;3. 分歧&quot;]
+  dis{&quot;两个 reviewer 对严重度&lt;br/&gt;或改法有分歧吗？&quot;}
+  r1[&quot;集中辩论（最多 3 轮）。第 1 轮：&lt;br/&gt;双方各用最多 3 句话说明理由&quot;]
+  r2[&quot;第 2 轮：带证据反驳&lt;br/&gt;（引用出处或代码）&quot;]
+  r3[&quot;第 3 轮：最终立场，每方最多 2 句；&lt;br/&gt;不加新证据&quot;]
+  p4[&quot;4. 辩论后由裁判裁定；&lt;br/&gt;裁定是最终的&quot;]
+  rule{&quot;裁定是什么？&quot;}
+  ruled[&quot;记下裁定&quot;]
+  defer[&quot;在报告里标为暂缓；&lt;br/&gt;不再辩论&quot;]
+  rep[&quot;Phase 3：把审查报告写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
+  done([&quot;结束：报告已写好，结论是&lt;br/&gt;APPROVED、NEEDS REVISION 或 BLOCKED&quot;])
+  start --&gt; p1
+  p1 --&gt; lvl
+  lvl --&gt;|&quot;否&quot;| drop
+  lvl --&gt;|&quot;是&quot;| p2
+  p2 --&gt; both
+  both --&gt;|&quot;是&quot;| acc
+  both --&gt;|&quot;否，只有一个 reviewer&quot;| ev
+  ev --&gt;|&quot;是&quot;| acc
+  ev --&gt;|&quot;否&quot;| skip
+  acc --&gt; p3
+  p3 --&gt; dis
+  dis --&gt;|&quot;是&quot;| r1
+  dis --&gt;|&quot;否&quot;| rep
+  r1 --&gt; r2
+  r2 --&gt; r3
+  r3 --&gt; p4
+  p4 --&gt; rule
+  rule --&gt;|&quot;接受提议、驳回&lt;br/&gt;或折中&quot;| ruled
+  rule --&gt;|&quot;平局&quot;| defer
+  ruled --&gt; rep
+  defer --&gt; rep
+  drop --&gt; rep
+  skip --&gt; rep
+  rep --&gt; done</pre>
+<h4 id="branch-b工作完成审查">Branch B：工作完成审查</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：Branch B：工作完成审查&quot;])
+  c1[&quot;Phase 1 Collector（收集），1. 读用户给的&lt;br/&gt;PRD、设计文档、spec 和实现计划&quot;]
+  c2[&quot;2. 搜相关的 GitHub issue&lt;br/&gt;（按主题关键词过滤）&quot;]
+  c3[&quot;3. 读 git log&lt;br/&gt;（从 base 分支以来的 commit）&quot;]
+  c4[&quot;4. 扫一遍测试目录&lt;br/&gt;和已有的测试文件&quot;]
+  syn[&quot;汇总成 raw/review/ 下的验收文件：&lt;br/&gt;Acceptance Criteria、Test Plan、&lt;br/&gt;Regression Guard&quot;]
+  exec[&quot;Phase 2 Reviewer（审查）：执行测试计划；&lt;br/&gt;真的把测试跑起来，不只是读代码&quot;]
+  v1[[&quot;1. 跑已有的测试集；&lt;br/&gt;记下通过和失败的数量&quot;]]
+  e2e{&quot;有 E2E 场景吗？&quot;}
+  v2[&quot;2. 按测试计划的 Steps 写 Playwright 脚本，&lt;br/&gt;启动 dev server，跑测试，&lt;br/&gt;给失败的地方截图&quot;]
+  api{&quot;有 API 场景吗？&quot;}
+  v3[[&quot;3. 用 curl 或 httpie 请求各个 endpoint；&lt;br/&gt;核对响应&quot;]]
+  man{&quot;有手工场景吗？&quot;}
+  v4[&quot;4. 沿代码路径走一遍；核对逻辑&quot;]
+  v5[&quot;5. 对照验收标准检查 git diff 的覆盖：&lt;br/&gt;每个改动的文件都应该&lt;br/&gt;对得上一条标准&quot;]
+  v6[&quot;6. 查有没有调试代码、写死的密钥、&lt;br/&gt;遗留的 console.log&quot;]
+  rep[&quot;Phase 3 Sign-Off（签字）：在 raw/review/ 下&lt;br/&gt;写出报告文件（不要提交 raw/）&quot;]
+  res{&quot;各条标准的结果怎样？&quot;}
+  rej[&quot;REJECTED：未通过标准的表（编号、标准、&lt;br/&gt;状态 FAIL 或 MISSING、原因、该改哪里），&lt;br/&gt;加上给实现者的待办事项&quot;]
+  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）；没过的 SHOULD、NICE 标准&lt;br/&gt;另列一张表（状态、原因），不挡验收&quot;]
+  sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
+  endRej([&quot;结束：不通过&quot;])
+  endAcc([&quot;结束：通过&quot;])
+  start --&gt; c1
+  c1 --&gt; c2
+  c2 --&gt; c3
+  c3 --&gt; c4
+  c4 --&gt; syn
+  syn --&gt; exec
+  exec --&gt; v1
+  v1 --&gt; e2e
+  e2e --&gt;|&quot;是&quot;| v2
+  e2e --&gt;|&quot;否&quot;| api
+  v2 --&gt; api
+  api --&gt;|&quot;是&quot;| v3
+  api --&gt;|&quot;否&quot;| man
+  v3 --&gt; man
+  man --&gt;|&quot;是&quot;| v4
+  man --&gt;|&quot;否&quot;| v5
+  v4 --&gt; v5
+  v5 --&gt; v6
+  v6 --&gt; rep
+  rep --&gt; res
+  res --&gt;|&quot;有 MUST 标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
+  res --&gt;|&quot;所有 MUST&lt;br/&gt;标准都通过&quot;| acc
+  rej --&gt; endRej
+  acc --&gt; sign
+  sign --&gt; endAcc</pre>
+<h4 id="附带规则">附带规则</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：审查过程中的任何时候&quot;])
+  what{&quot;遇到了什么？&quot;}
+  contract[&quot;以契约为准；&lt;br/&gt;先改契约&quot;]
+  code[&quot;报告这个冲突；&lt;br/&gt;不悄悄选一边&quot;]
+  raw[&quot;它不能被提交&quot;]
+  done([&quot;结束&quot;])
+  start --&gt; what
+  what --&gt;|&quot;本 SKILL.md 的正文和&lt;br/&gt;skill 契约不一致&quot;| contract
+  what --&gt;|&quot;spec 和代码&lt;br/&gt;有冲突&quot;| code
+  what --&gt;|&quot;本地有一个&lt;br/&gt;raw/ 目录&quot;| raw
+  contract --&gt; done
+  code --&gt; done
+  raw --&gt; done</pre>
+<h4 id="when-not-to-use什么时候不用">When NOT to Use：什么时候不用</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：来了一个请求&quot;])
+  what{&quot;是什么情况？&quot;}
+  endPr([&quot;结束：不用这个 skill&quot;])
+  endTrivial([&quot;结束：不用这个 skill&quot;])
+  endNoDoc([&quot;结束：不用这个 skill&quot;])
+  endTalk([&quot;结束：不用这个 skill&quot;])
+  start --&gt; what
+  what --&gt;|&quot;代码层面的 PR review&lt;br/&gt;（逐行看 diff）&quot;| endPr
+  what --&gt;|&quot;很小的一行改动，&lt;br/&gt;不影响架构&quot;| endTrivial
+  what --&gt;|&quot;没有具体的文档或验收标准&lt;br/&gt;可以对照&quot;| endNoDoc
+  what --&gt;|&quot;纯聊天式的头脑风暴，&lt;br/&gt;不需要正式产出&quot;| endTalk</pre>
+<h3 id="testing-decisions">Testing Decisions</h3>
+<ul>
+<li><a href="../../../../../../../skills/spec-organize/tests/test_skill_examples.py"><code>skills/spec-organize/tests/test_skill_examples.py</code></a>：正文有四个例子，并引用 skill 契约（SDD 的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-S">TST-S</a>）。</li>
+<li><code>python3 skills/spec-review/tests/run_case_checks.py</code>：审查案例里机械的那一半（SDD 的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-H">TST-H</a>）。</li>
+<li><code>python3 tools/check_skills.py skills/spec-review</code>：格式和 <code>Spec:</code> 一行。</li>
+</ul>
+<h3 id="out-of-scope">Out of Scope</h3>
+<p>改文档是 spec-write 的事。代码审查用 matt-code-review。研究类文档只查格式、一致和依据，不判断结论对不对。</p>
+<h3 id="further-notes">Further Notes</h3>
+<p>流程图 2026-12-25 画成，2026-12-26 从 SDD 的 skill 契约原样搬来；更早的修改记录在那一篇的 Change Log 里。</p>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
+<p>把写和审合成一个 skill：放弃（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-aj">SDD 的 ARD-AJ</a>）。任何一条标准不过就拒收：放弃（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dk">SDD 的 ARD-DK</a>）。</p>
+<h3 id="drawbacks">Drawbacks</h3>
+<p>SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要同时改本篇和 <code>SKILL.md</code>。</p>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>风险</th>
+<th>缓解</th>
+</tr></thead><tbody>
+<tr>
+<td><code>SKILL.md</code> 和本篇慢慢不一致</td>
+<td>以本篇为准，先改本篇，再改 <code>SKILL.md</code>（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）</td>
+</tr>
+<tr>
+<td>用户跳过审查</td>
+<td>提交说明里写明 <code>skipped by user</code>，看得出来</td>
+</tr>
+</tbody></table></div>
+<h3 id="open-questions">Open Questions</h3>
+<p>本 skill 现在没有自己的未决问题。SDD 的 skill 怎么带上标准文件，记在 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#open-questions">SDD design 的 Open Questions</a> 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-A">QUES-A</a>。</p>
+<h3 id="reversibility">Reversibility</h3>
+<p>改动都在 git 里，用 <code>git revert</code> 撤回本篇和 <code>SKILL.md</code>。已安装的副本要更新安装才同步。</p>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-26</td>
+<td>初版：契约和流程图从 SDD 的 skill 契约搬来，流程图没有改</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-review-prd.html"><span class="label">Previous</span>spec-review — 需求</a><a class="next" href="../decision-history/spec-review-decision-history.html"><span class="label">Next</span>spec-review — 决策记录</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

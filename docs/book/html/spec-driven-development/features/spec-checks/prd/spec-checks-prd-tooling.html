@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Checks — PRD 分篇：检查、评测和闸门 · prd · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../../../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/spec-checks-design.html">spec-checks</a></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="spec-checks-prd-tooling.html" aria-current="page"><span class="tree-ord">1</span>Spec Checks — PRD 分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="spec-checks-prd.html">Spec Checks — PRD</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-checks-decision-history.html"><span class="tree-ord">2</span>Spec Checks — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/spec-checks-design-evaluation.html"><span class="tree-ord">3</span>Spec Checks — 设计分篇：评测</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/spec-checks-design-gates.html">Spec Checks — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../design/spec-checks-design-rules.html">Spec Checks — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../design/spec-checks-design-scope-and-risks.html">Spec Checks — 设计分篇：范围、共同做法和风险</a></li><li class="tree-leaf"><a class="tree-link" href="../design/spec-checks-design.html">Spec Checks — Design</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/spec-checks-impl-plan.html"><span class="tree-ord">4</span>Spec Checks — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../test-plan/spec-checks-test-plan-tooling.html"><span class="tree-ord">5</span>Spec Checks — 测试计划分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-checks-test-plan.html">Spec Checks — Test Plan</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-cleanup/design/spec-cleanup-design.html">spec-cleanup</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/prd/spec-cleanup-prd.html"><span class="tree-ord">1</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/decision-history/spec-cleanup-decision-history.html"><span class="tree-ord">2</span>Spec Cleanup — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/design/spec-cleanup-design.html"><span class="tree-ord">3</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/impl-plan/spec-cleanup-impl-plan.html"><span class="tree-ord">4</span>Spec Cleanup — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/test-plan/spec-cleanup-test-plan.html"><span class="tree-ord">5</span>Spec Cleanup — 测试计划</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>features</span> / <span>spec-checks</span> / <span>prd</span> / <span>Spec Checks — PRD 分篇：检查、评测和闸门</span></nav>
+    <article class="doc" data-doc="spec-driven-development/features/spec-checks/prd/spec-checks-prd-tooling">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>Spec Checks — PRD 分篇：检查、评测和闸门</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/features/spec-checks/prd/spec-checks-prd-tooling.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-checks--prd-分篇检查评测和闸门">Spec Checks — PRD 分篇：检查、评测和闸门</h2>
+<p>本篇是 <a href="spec-checks-prd.html">PRD 入口</a>的一个分篇。 入口只点了规格检查器的名。本篇补上其余那些自动检查 spec 和 skill 的工具的需求。 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹；spec 指一个 feature 的那组规格文档。</p>
+<p>这些需求是 2026-12-25 按 commit <code>660a6b1</code> 的代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。 这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 <a href="../design/spec-checks-design.html#open-questions">design 的未决问题</a>里的 <a class="id-ref" href="../design/spec-checks-design.html#QUES-N">QUES-N</a>。</p>
+<h3 id="overview">Overview</h3>
+<p>这个仓库里有 skill，也有规定它们的 spec 文档。有三类自动化守着它们的质量。</p>
+<ul>
+<li><strong>检查</strong>：读 spec 文档、报告违规的脚本，不调用语言模型。</li>
+<li><strong>评测</strong>：用语言模型生成样例 spec，给它们打分，再请模型判断脚本查不了的规则。</li>
+<li><strong>闸门</strong>：检查失败时会拦下一个动作的地方。动作可以是一次提交、一次 push，或者一次 CI 运行；CI 指 push 之后 GitHub 自动执行的 workflow。</li>
+</ul>
+<p>这些工具大部分是为 spec-driven-development 这个 feature（下面叫 SDD，本仓库先写规格再开发的那套做法）做的。它们执行的规则、测试用例和分数，由 SDD 的文档规定，不是本 feature 的需求，这里不重复。 本 feature 要求的是这些工具能被运行、能被信任：每个工具的启动方式和报告方式是可预期的；闸门拦下该拦的动作；没有哪个命令在用户不知道的情况下调用模型。 <a href="../design/spec-checks-design.html">design</a> 写了代码现在的行为，包括它没达到需求的地方。</p>
+<h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>目标</th>
+<th>怎样算达到</th>
+</tr></thead><tbody>
+<tr>
+<td>违反规则的改动在进 <code>master</code> 之前被发现</td>
+<td>每道闸门在它该失败的情况下以非 0 的退出码结束；碰了 skill、工具或 spec 的每个 pull request 和每次到 <code>master</code> 的 push，CI 都运行机械闸门</td>
+</tr>
+<tr>
+<td>在自己的机器上和在 CI 里得到同一个答案</td>
+<td>CI 运行的就是开发者运行的那个脚本，不另加自己的步骤</td>
+</tr>
+<tr>
+<td>不会在不知情时调用模型</td>
+<td>只有 design 点名的工具调用模型；它们都经 <code>claude</code> 命令行调用，自己不读密钥；CI 里不调用</td>
+</tr>
+<tr>
+<td>一个检查只有被证明过才被信任</td>
+<td>每个检查模块都有一个它必须查出来的样例；仓库里的每条模型结论都对得上它判的那份内容</td>
+</tr>
+</tbody></table></div>
+<p>退出码是一个命令结束时交给 shell 的数字，0 表示成功。机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本。</p>
+<h3 id="user-stories">User Stories</h3>
+<ol>
+<li>作为维护者，我想用一条命令知道我的改动能不能过 CI，这样我不用等 push 以后看到红的检查才知道。</li>
+<li>作为写 spec 的人，我想让忘了 tracker 一行或审查记录的提交当场被拦下，并看到能被接受的写法，这样我能在提交建立之前改好。tracker 指记工单和进度的地方。</li>
+<li>作为仓库的主人，我想确切知道哪些命令会把我的文件发给模型、发了什么，这样我能决定什么时候运行它们。</li>
+<li>作为改了一个检查模块的贡献者，我想让过期的模型结论在我的 push 到达服务器之前被刷新，这样 CI 不会因为一个和我的改动无关的原因失败。</li>
+</ol>
+<h3 id="functional-requirements">Functional Requirements</h3>
+<p>编号接着入口的 <a class="id-ref" href="spec-checks-prd.html#PRD-B">PRD-B</a> 往下排。字母 F 和 N 跳过，因为入口里较早的编号 PRD-F4 和 PRD-N1 是以它们开头的。<a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-A">PRD-A</a> 和 PRD-F1 到 PRD-F3 已删，编号不再用。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>需求</th>
+</tr></thead><tbody>
+<tr>
+<td><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a></strong></td>
+<td>规格检查器用一条命令检查一个 feature 目录或整棵 <code>docs/features/</code>。它把每个问题打印成检查编号、路径和说明；当且仅当至少违反了一条 <span class="lvl lvl--must">MUST</span> 规则时，以非 0 的退出码结束。<span class="lvl lvl--must">MUST</span> 规则指违反了就算失败的规则。</td>
+</tr>
+<tr>
+<td><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a></strong></td>
+<td>每个检查模块都由样例证明：一个它必须报出来的反例，和任何检查都不能报的正例。没有被任何运行器用到的样例目录或审查案例，会让闸门失败。</td>
+</tr>
+<tr>
+<td><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a></strong></td>
+<td><span class="lvl lvl--must">MUST</span> 清单保持前后一致：每条由脚本判断的规则写的检查模块都存在；每条规则的出处那一行仍然是它的原文；其中任何一点不成立，闸门失败。<span class="lvl lvl--must">MUST</span> 清单是列出 SDD 每条 <span class="lvl lvl--must">MUST</span> 规则的那个文件。</td>
+</tr>
+<tr>
+<td><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a></strong></td>
+<td>有一份已提交的基线，记着真实的 spec 目录预期报出多少个问题。个数不一样，闸门失败。</td>
+</tr>
+<tr>
+<td><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a></strong></td>
+<td>由一个脚本，也就是机械闸门，运行所有不需要模型的检查。CI 运行的是同一个脚本。</td>
+</tr>
+<tr>
+<td><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a></strong></td>
+<td>每种错误在最早能看见它的地方被拦下：暂存了格式不对的 skill 文件的提交；改了 spec 却没带那两行记录的提交；模型结论已经过期的 push；以及一次 CI 运行。被拦下的动作要打印哪里不对、怎样才能通过；只有用户能决定绕过一道闸门。</td>
+</tr>
+<tr>
+<td><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a></strong></td>
+<td>只有 design 点名的工具调用模型。调用都经 <code>claude</code> 命令行；工具自己不读、不保存任何 API 密钥，只把运行时的环境变量原样交给命令行。找不到命令行时，工具报一句话就停，什么都不写。没有任何 CI 任务调用模型。</td>
+</tr>
+<tr>
+<td><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a></strong></td>
+<td>模型的结论和它判的那份内容的指纹一起提交。内容变了，闸门失败，直到重新得出结论。指纹是那份内容的摘要，内容变一个字它就变。</td>
+</tr>
+<tr>
+<td><strong id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a></strong></td>
+<td>评测生成的产出，也就是样例 spec 和报告，从不提交。为评测做准备的检查不调用模型。</td>
+</tr>
+<tr>
+<td><strong id="PRD-M"><a id="prd-m"></a><a class="id-ref" href="#PRD-M">PRD-M</a></strong></td>
+<td>每个 Python 工具都在仓库里用 <code>python3</code> 启动，用退出码表示失败，并且不改任何文件，除非 design 把它列为会写文件的工具。</td>
+</tr>
+</tbody></table></div>
+<p><a class="id-ref" href="#PRD-J">PRD-J</a> 没有规定命令行用哪个凭据：环境里同时有登录和密钥变量时它用哪一个，是 UNKNOWN，见 design 评测分篇的 <a class="id-ref" href="../design/spec-checks-design-evaluation.html#DSGN-Q">DSGN-Q</a>。 <a class="id-ref" href="#PRD-M">PRD-M</a> 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，不在这条需求里；另有一个已知的例外，<a href="../../../../../../../tools/tst_a_registry_stats.py"><code>tools/tst_a_registry_stats.py</code></a> 只报告数字，退出码永远是 0。</p>
+<h3 id="out-of-scope">Out of Scope</h3>
+<ul>
+<li>spec 文档必须遵守的规则、测试用例和打分公式：归 SDD。</li>
+<li>判分用哪个模型、怎么投票：归 SDD（它的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a> 和 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）。</li>
+<li>生成和发布 spec 网站，以及给 skill 盖版本戳：归 SDD。</li>
+<li>auto-tdd、bug、spec-review 这几个 skill 本身，以及 skill 文件的格式规则：归 skill-factory 和 SDD。对照表是 <a href="../design/spec-checks-design-scope-and-risks.html">design 范围和风险分篇</a>的 <a class="id-ref" href="../design/spec-checks-design-scope-and-risks.html#DSGN-X">DSGN-X</a>。</li>
+<li>把检查脚本装进别的仓库：SDD 已经决定要做、还没做（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cp">SDD 的 ARD-CP</a>）。</li>
+<li>Cursor 的云端 Bugbot，入口里已经写了。</li>
+</ul>
+<h3 id="resources-needed">Resources Needed</h3>
+<p>入口的 <a href="spec-checks-prd.html#resources-needed">Resources Needed</a> 写了五项，其中三项是 <code>UNKNOWN</code>。本篇补上工具这一部分：</p>
+<ul>
+<li>限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用，按钩子的注释每次大约 75 万个字符。</li>
+<li>偏好：判分用 Claude Haiku，经 <code>claude</code> 命令行调用，不用 DeepSeek（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dg">SDD 的 ARD-DG</a>）。别的偏好：UNKNOWN，要问 cicidi。</li>
+<li>时间：UNKNOWN。要问 cicidi：design 里列为未决问题的那些缺口，有没有要补上的期限。</li>
+<li>资源：一个能用的 <code>claude</code> 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。工具自己不读 API 密钥。</li>
+<li>工具：Python 3、Bash、git、pytest（Python 的测试运行器）和 PyYAML（读写 YAML 文件的 Python 包）。哪个工具需要哪个包，见 <a href="../design/spec-checks-design-scope-and-risks.html#implementation-decisions">design 范围和风险分篇</a>。</li>
+</ul>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-25</td>
+<td>新建，<a class="id-ref" href="#PRD-C">PRD-C</a> 到 <a class="id-ref" href="#PRD-M">PRD-M</a></td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-26</td>
+<td>跟上入口删掉的四条需求（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../../research-standard/design/research-standard-design.html"><span class="label">Previous</span>Research Standard — 研究类题目的文档标准</a><a class="next" href="spec-checks-prd.html"><span class="label">Next</span>Spec Checks — PRD</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

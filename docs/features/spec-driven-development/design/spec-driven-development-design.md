@@ -16,7 +16,9 @@ last_verified: 2026-11-24
 |---|---|
 | 文档放哪、叫什么、写哪些章节、编号怎么起 | [document-standard design](../features/document-standard/design/document-standard-design.md) |
 | 写 spec 分几个阶段、每个阶段用哪个 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
-| spec-write 和 spec-review 各自的输入、输出和职责边界 | [skill 契约](spec-driven-development-design-skill-contracts.md) |
+| 几个 SDD skill 怎么分工 | [skill 契约](spec-driven-development-design-skill-contracts.md) |
+| spec-write 和 spec-review 各自的输入、输出和流程 | [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)、[spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) |
+| 检查脚本、评测工具、git 钩子和 CI | [spec-checks design](../features/spec-checks/design/spec-checks-design.md) |
 | 给人读的 HTML 页面 | [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
 
 本文第一次出现的缩写和术语，都在文末的[附录：术语表](#glossary)里解释。
@@ -430,3 +432,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-12-25 | 新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上 |
 | 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
 | 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |
+| 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的规格（ARD-DL） |

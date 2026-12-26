@@ -335,14 +335,14 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 |---|---|
 | agent 把自己的推测当成条目写进表 | DSGN-B 规定输入里没明说的不进表；每条必须带出处或 UNKNOWN |
 | 两个 skill 都判断写进哪个文件，规则分叉 | DSGN-E 规定只有 spec-write 判断（ARD-I） |
-| `docs/features/downstream-delivery/` 仍把 to-spec 写成下游 skill，删 to-spec 后它成了过时的重复文档 | 已原地改写，指向新 skill（ARD-N） |
+| `docs/features/downstream-delivery/` 仍把 to-spec 写成下游 skill，删 to-spec 后它成了过时的重复文档 | 已原地改写，指向新 skill（ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M |
 | 删 to-spec 时漏改某个引用，留下断链 | 删除和改指在同一个改动里做，改完用 `grep -rn to-spec` 查一遍（ARD-E） |
 
 ## Open Questions
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | spec-ingest 和 spec-ticket 上线后，`docs/features/downstream-delivery/` 怎么处理：删、合并进 skill-factory，还是标成废弃？ | 已定：原地改写，discovery-research 的 PRD-B 一并改（ARD-N） | cicidi | no |
+| QUES-A | spec-ingest 和 spec-ticket 上线后，`docs/features/downstream-delivery/` 怎么处理：删、合并进 skill-factory，还是标成废弃？ | 已定：原地改写，discovery-research 的 PRD-B 一并改（ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M | cicidi | no |
 | QUES-B | 去掉接缝确认（ARD-G）、不建 issue（ARD-H）这两条 agent 推荐，用户是否同意？ | agent 推荐，待审；spec 本身的工单已定：spec-ticket 的 ARD-O（每个 feature 一张母工单） | cicidi | no |
 | QUES-C | 扫描版 pdf 要不要先交给 pic-to-txt 做 OCR 再分拣？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：照第一版：停下报告，并建议先用 pic-to-txt 转成文字，不自动转 | cicidi | no |
 | QUES-D | 分拣表在 spec-write 写完后保留还是删除？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留，不提交（ARD-J） | cicidi | no |
@@ -369,3 +369,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 加 QUES-E：暂定名什么时候确认，SKILL.md 几处说法对不上（tracker #94），证据不足，先不改 |
 | 2026-12-25 | QUES-C、D、E 由 agent 定下：暂定名并进第 6 步一起确认，只问一次；Flow 照改 |
+| 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |

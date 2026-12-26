@@ -37,13 +37,13 @@ last_verified: 2026-12-12
 
 **状态：** 进行中：两份已改好（a9ae422），还差 TST-S 里判分模型那一半
 
-**目标：** spec-write、spec-review 的 `SKILL.md` 和 [skill 契约](../design/spec-driven-development-design-skill-contracts.md)一致（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+**目标：** spec-write、spec-review 的 `SKILL.md` 和各自的契约（[spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)、[spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)）一致（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
 **步骤：** 契约或标准改了，就用 `skill edit` 同步修改两份 `SKILL.md`。
 
 **依赖：** IMPL-A、IMPL-C、IMPL-N。**挡住：** IMPL-E、IMPL-I、IMPL-AA。
 
-**Verify:** `SKILL.md` 开头的 description（一句话说明什么时候用这个 skill）以「Use when」开头；`SKILL.md` 里有 MUST 门槛；职责和契约表一致；两个 skill 的正文都提到盖 shed、北京旅游、数学题、股票（PRD-Q），TST-S 通过。
+**Verify:** `SKILL.md` 开头的 description（一句话说明什么时候用这个 skill）以「Use when」开头；`SKILL.md` 里有 MUST 门槛；职责和各自 design 里的契约一致；两个 skill 的正文都提到盖 shed、北京旅游、数学题、股票（PRD-Q），TST-S 通过。
 
 ## IMPL-C — 三份标准摘要
 
@@ -178,11 +178,11 @@ last_verified: 2026-12-12
 
 **状态：** 已完成 2026-11-24（a9ae422）
 
-**目标：** 先写好 [skill 契约](../design/spec-driven-development-design-skill-contracts.md)，三个交付 skill 各一行（契约是权威，`SKILL.md` 照着改）。
+**目标：** 先写好 [skill 契约](../design/spec-driven-development-design-skill-contracts.md)，三个交付 skill 都有契约（契约是权威，`SKILL.md` 照着改）。spec-write 和 spec-review 的契约后来搬到各自的 design（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)）。
 
 **依赖：** IMPL-C。**挡住：** IMPL-B、IMPL-W。
 
-**Verify:** 契约表和 PRD-P、ARD-CH 一致：三个交付 skill，加上不交付的 spec-organize。
+**Verify:** 契约和 PRD-P、ARD-CH 一致：契约表里有 wayfinder 和不交付的 spec-organize，并链到 spec-write 和 spec-review 的契约。
 
 ## IMPL-O — 网页新鲜度
 
@@ -490,7 +490,7 @@ last_verified: 2026-12-12
 
 `SPEC-PRESENTATION.md` 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。
 
-**依赖：** 无。**挡住：** 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。
+**依赖：** 无。**挡住：** 无。skill-factory 下 research 实现计划的最后一个任务在等它。
 
 **Verify:** 在一个子 feature 下放一份八个章节齐全的 report，`python3 tools/run_spec_checks.py` 不报问题；少一个章节时报出来；这份文件默认不出现在 `git status` 里。上面列的其余每一处改动，各在 `skills/spec-organize/tests/` 里补一条测试并通过。
 
@@ -650,3 +650,4 @@ last_verified: 2026-12-12
 | 2026-12-16 | 评测和判分的模型改为 `claude-haiku-5-5`，脚本改名 `judge_claude.py`（ARD-DG） |
 | 2026-12-25 | 新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI） |
 | 2026-12-25 | 新增 IMPL-AV：未决问题清单放入口 design，表不计入行数上限（ARD-DJ） |
+| 2026-12-26 | IMPL-B、IMPL-N 跟着契约的新位置改（ARD-DL） |
