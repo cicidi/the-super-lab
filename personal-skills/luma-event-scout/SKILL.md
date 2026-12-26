@@ -247,6 +247,16 @@ This is the primary method. It finds ALL events, not just 20.
 
 ```python
 import urllib.request, json
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Los_Angeles")
+
+def to_pacific(start_at):
+    """start_at is UTC: 5:30pm in San Francisco is already the next day there."""
+    if not start_at:
+        return "?"
+    return datetime.fromisoformat(start_at.replace("Z", "+00:00")).astimezone(PACIFIC).isoformat()
 
 def fetch_calendar(calendar_id):
     events = []
@@ -264,7 +274,7 @@ def fetch_calendar(calendar_id):
             ev = entry.get("event", {})
             events.append({
                 "name": ev.get("name","?"),
-                "start": ev.get("start_at","?"),
+                "start": to_pacific(ev.get("start_at")),
                 "city": (ev.get("geo_address_json",{}) or {}).get("city",""),
                 "cal_id": ev.get("calendar_api_id",""),
                 "url": f"https://lu.ma/{ev.get('url','')}",
@@ -319,6 +329,31 @@ for cid in sub_calendars:
 
 **Calendar discovery is iterative**: each new calendar you fetch may reference new `calendar_api_id` values. Chain-discover until no new IDs appear.
 
+### Strategy 0b: Bay Area + date filtering
+
+```python
+WINDOW_DAYS = 30  # from current date; use the user's shorter window if they gave one
+BAY_AREA_CITIES = ['san francisco','palo alto','mountain view','menlo park',
+    'sunnyvale','santa clara','san jose','cupertino','berkeley','oakland',
+    'redwood city','south san francisco','foster city','los altos','campbell',
+    'milpitas','fremont','san mateo','burlingame']
+
+window_start = datetime.now(PACIFIC).strftime('%Y-%m-%d')
+window_end = (datetime.now(PACIFIC) + timedelta(days=WINDOW_DAYS)).strftime('%Y-%m-%d')
+
+def filter_bay_events():
+    kept = []
+    for e in all_events.values():
+        city = e['city'].lower()
+        in_window = window_start <= e['start'][:10] <= window_end
+        in_bay = any(c in city for c in BAY_AREA_CITIES) or city == ''  # include unknown city
+        if in_window and in_bay:
+            kept.append(e)
+    return kept
+
+bay_events = filter_bay_events()
+```
+
 ### Strategy 0c: URL-based calendar discovery (MUST — catches calendars missed by Bond AI chain)
 
 **The Bond AI chain misses many quality calendars** (Reboot, OpenAI Codex meetups, WorkOS Builder Nights, Qualcomm events). Every time you fetch a detail page for an event, extract any new calendar IDs and add them to the fetch list.
@@ -331,7 +366,7 @@ def extract_calendar_ids_from_page(url):
     req = urllib.request.Request(url)
     req.add_header("User-Agent", "Mozilla/5.0")
     html = urllib.request.urlopen(req, timeout=15).read().decode()
-    return set(re.findall(r'cal-[a-zA-Z0-9]+', html))
+    return set(re.findall(r'\bcal-[a-zA-Z0-9]{15}\b', html))
 
 # After Strategy 0a/0b, when you have bay_events, ALSO discover new calendars:
 new_calendars = set()
@@ -354,6 +389,8 @@ for cid in new_calendars:
         if e['url'] not in all_events:
             all_events[e['url']] = e
 
+bay_events = filter_bay_events()  # the new events pass the same filter
+
 # IMPORTANT: after the run, add new_calendars to EXTRA_CALENDARS in this SKILL.md
 # so they persist for future scouts.
 ```
@@ -365,27 +402,6 @@ for cid in new_calendars:
 Events with strong keyword matches (agent, MCP, loop, memory, self-improv, multi-agent, Claude Code, Codex, tool-use) **MUST be detail-fetched regardless of guest_count**. The API's `guest_count` is 0 for approval-based events — 0 going does NOT mean the event is bad. Never skip a detail fetch just because going=0.
 
 Events without a strong match are detail-fetched too (Strategy 1), after the strong matches.
-
-### Strategy 0b: Bay Area + date filtering
-
-```python
-WINDOW_DAYS = 30  # from current date; use the user's shorter window if they gave one
-BAY_AREA_CITIES = ['san francisco','palo alto','mountain view','menlo park',
-    'sunnyvale','santa clara','san jose','cupertino','berkeley','oakland',
-    'redwood city','south san francisco','foster city','los altos','campbell',
-    'milpitas','fremont','san mateo','burlingame']
-
-window_start = datetime.now().strftime('%Y-%m-%d')
-window_end = (datetime.now() + timedelta(days=WINDOW_DAYS)).strftime('%Y-%m-%d')
-
-bay_events = []
-for e in all_events.values():
-    city = e['city'].lower()
-    in_window = window_start <= e['start'][:10] <= window_end
-    in_bay = any(c in city for c in BAY_AREA_CITIES) or city == ''  # include unknown city
-    if in_window and in_bay:
-        bay_events.append(e)
-```
 
 ### Strategy 1: Individual event pages (for speaker detail)
 
@@ -416,7 +432,7 @@ After each list is generated:
 
 ## Process
 
-1. Fetch events with the calendar API first (Strategy 0, 0a, 0c), then filter by Bay Area and date (Strategy 0b) — do NOT limit to the calendars already known
+1. Fetch events with the calendar API first (Strategy 0, 0a), filter by Bay Area and date (Strategy 0b), then add newly found calendars and filter again (Strategy 0c) — do NOT limit to the calendars already known
 2. Fetch the event detail page of each candidate to confirm the date, starting with the names that match topic keywords. If the name does not match, check the description against the preferred topics; if none fits, drop the event and only count it in the summary
 3. Extract date, time, location, description, speakers from the detail page
 4. **For every speaker and host**: run maigret username search, then check LinkedIn/GitHub/Google Scholar

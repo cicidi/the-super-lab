@@ -31,7 +31,7 @@ QUES 是 open question（未决问题）的编号前缀。
 ## skill 目录
 
 **DSGN-AF 目录。**
-一共有 26 份 SKILL.md：`skills/` 下 13 份，`import-skills/` 下 4 份，`personal-skills/` 下 9 份。
+一共有 26 份 SKILL.md：`skills/` 下 12 份，`import-skills/` 下 4 份，`personal-skills/` 下 10 份。
 `skills/spec-html-standard/` 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。
 "来源"一列里，"自写"指需求出自用户自己的会话；"导入"指从别人的仓库拿来。
 导入的 4 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 `source_author: mattpocock` 和 `source_url`。
@@ -42,8 +42,8 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 |---|---|---|---|---|
 | auto-tdd | skills/ | 自写（ses_122b36d0，2026-06-19）；基本模式源自 mattpocock 的 tdd | 让 agent 按测试驱动开发写功能、修 bug | [design](../features/auto-tdd/design/auto-tdd-design.md) |
 | bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 报 issue、记录纠正并生成预防规则；找根因在 research | [design](../features/bug/design/bug-design.md) |
+| devil-advocate | skills/ | 自写（2026-06-11）；2026-08-02 并进 spec-review，2026-12-26 恢复（ARD-N） | 让反方、正方、裁判三个 agent 辩一个结论、计划或文档 | [design](../features/devil-advocate/design/devil-advocate-design.md) |
 | domain-modeling | import-skills/ | 导入（commit `f6255af`） | 收紧术语，写术语表 CONTEXT.md 和 ADR | [design](../features/domain-modeling/design/domain-modeling-design.md) |
-| english-grammar-fix | skills/ | 自写；前身是 ai-coworker 的 auto-patches | 修正 AI 写的英文里的小语法错误 | [design](../features/english-grammar-fix/design/english-grammar-fix-design.md) |
 | implement | import-skills/ | 导入（commit `12c7dce`） | 按 spec 或 ticket 写代码，测试先行 | [design](../features/implement/design/implement-design.md) |
 | prototype | import-skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/research/design/research-design.md) |
@@ -67,7 +67,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | youtube-research-pipeline | personal-skills/ | 自写（commit `d7723a2`，2026-07-18） | 把一个话题做成带图表和文字稿的视频 HTML 页 | [design](../features/youtube-research/design/youtube-research-design.md) |
 | youtube-summarize | personal-skills/ | 自写（commit `db0261d`） | 下载 YouTube 视频的文字稿并写总结 | [design](../features/youtube-summarize/design/youtube-summarize-design.md) |
 
-已经移除、规格留作记录的 skill 有四个：
+已经移除、规格留作记录的 skill 有五个：
 
 | 移除的 skill | 什么时候 | 由谁取代 |
 |---|---|---|
@@ -75,6 +75,7 @@ SDD 指 spec-driven-development（从规格驱动开发）这个 feature。
 | [to-tickets](../features/to-tickets/design/to-tickets-design.md) | 2026-11-24（`5370f61`） | spec-ticket |
 | [grill-with-docs](../features/grill-with-docs/design/grill-with-docs-design.md)，连同 grilling | 2026-12-12（`a202117`） | research 的访谈方法 |
 | [multi-model-team](../features/multi-model-team/design/multi-model-team-design.md) | 2026-12-25（ARD-L） | 没有取代者 |
+| [english-grammar-fix](../features/english-grammar-fix/design/english-grammar-fix-design.md) | 2026-12-26（ARD-O） | 没有取代者，模型自己就能做 |
 
 有一份规格的目录名和 skill 名不同：`youtube-research` 是 youtube-research-pipeline 的规格，因为原名和 SDD 的 `pipeline` 子 feature 撞车。
 research 的规格目录以前叫 `find-unknowns`，2026-12-26 改成和 skill 同名（research 的 ARD-X）。
@@ -237,3 +238,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 2026-12-25 | DSGN-AI：交付的最后一步写成 implement，写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
 | 2026-12-25 | 几处「还没有定」的说法跟上各 skill 已定的回答（agent 定） |
 | 2026-12-26 | spec-write、spec-review 链到各自的规格；DSGN-AH、DSGN-AI 链到两条 skill 链；research 的规格目录改名（ARD-M） |
+| 2026-12-26 | 目录加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O），仍是 26 个 |

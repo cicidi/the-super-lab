@@ -52,13 +52,14 @@ Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，�
 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。
 标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[coworker]` 前缀。
 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
-标签和标题按同一个划分：bug 用 `bug`，功能用 `enhancement`；walter-worker 自身的问题对应用 `coworker-bug`、`coworker-improvement`（commit a5dcc4e9 原版的场景 1、4）；是 AI 犯错时同时走 Heal。
+标签和标题按同一个划分：bug 用 `bug`，功能用 `enhancement`。标签不存在时 `gh issue create` 会失败，所以先用 `gh label list` 查，没有的就不带。原来给 walter-worker 用的 `coworker-bug`、`coworker-improvement` 在那个仓库里并不存在，2026-12-26 去掉；是 AI 犯错时同时走 Heal。
 目标仓库默认取当前仓库（`gh repo view`，不行就看 git remote），也可从项目目录里选（PRD-F）。
 提交前必须问用户"提到这个仓库吗"，用户确认才提交（ARD-L）。
 
 **DSGN-G Heal 记录纠正。** 用户纠正 AI 时，写一条 trace（PRD-G）。
 识别纠正靠关键词，如 no、don't、stop、wrong、never、"I told you"。
 trace 追加到当前项目的 `.self-healing/traces/YYYY-MM-DD.yaml`，每天一个文件。
+里面有用户的原话，不能提交：写之前先确认 `.self-healing/` 被 git 忽略，没有就加进 `git rev-parse --git-path info/exclude` 打印出的文件。
 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。
 category 五选一：code-conventions、workflow、security、architecture、tool-use。
 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（PRD-H）。
@@ -125,10 +126,9 @@ flowchart TD
   tFeat["标题：feat: DESC"]
   sys4{"这个 issue 说的是 walter-worker<br/>系统本身吗？"}
   prefix["在标题前面加上方括号里的 coworker"]
-  r5["5. 标签"]
-  sys5{"是 walter-worker 系统的 issue 吗？"}
-  lSys["bug 用 coworker-bug，<br/>feature 用 coworker-improvement"]
-  lNorm["bug 用 bug，<br/>feature 用 enhancement"]
+  r5["5. 标签：bug 用 bug，<br/>feature 用 enhancement"]
+  lab{"目标仓库里有这个标签吗？<br/>（gh label list）"}
+  noLab["不带标签"]
   gate{"MUST 门槛都满足了吗？写了复现步骤，<br/>指出了受影响的 skill 或组件"}
   blocked(["挡住：有一条 MUST 门槛没有通过，<br/>通过之前不创建 issue"])
   r6[["6. 创建：运行 gh issue create，带上仓库、<br/>标题、正文和标签"]]
@@ -156,11 +156,10 @@ flowchart TD
   sys4 -->|"是"| prefix
   sys4 -->|"否"| r5
   prefix --> r5
-  r5 --> sys5
-  sys5 -->|"是"| lSys
-  sys5 -->|"否"| lNorm
-  lSys --> gate
-  lNorm --> gate
+  r5 --> lab
+  lab -->|"没有"| noLab
+  lab -->|"有"| gate
+  noLab --> gate
   gate -->|"是"| r6
   gate -->|"否"| blocked
   r6 --> r7
@@ -186,7 +185,7 @@ flowchart TD
   reg["只加这一条，配置文件里<br/>别的都不动"]
   what{"现在是哪种情况？"}
   c1a["Phase C1：Record Correction（记录纠正）<br/>1. 识别出纠正（关键词：no、don't、stop、<br/>wrong、never、not like that、I told you）"]
-  c1b["2. 把一条 trace 写进 .self-healing/traces/<br/>YYYY-MM-DD.yaml：id、timestamp、<br/>context、correction、category"]
+  c1b["2. 先确认 .self-healing/ 被 git 忽略，<br/>没有就加进 info/exclude；再把一条 trace 写进 .self-healing/traces/<br/>YYYY-MM-DD.yaml：id、timestamp、<br/>context、correction、category"]
   cat{"MUST 门槛：category 有效吗？<br/>（code-conventions、workflow、security、<br/>architecture、tool-use）"}
   blocked(["挡住：有一条 MUST 门槛没有通过，<br/>通过之前不算记下"])
   c1c(["结束：3. 确认：Logged. Run bug, Heal,<br/>Analyze Patterns later to generate<br/>prevention rules"])
@@ -304,3 +303,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-12-25 | 补上两处没说清的规则（tracker #94）：标签跟标题同一个划分（DSGN-F）；MUST 没过时挡住什么（DSGN-I） |
 | 2026-12-25 | 新增 QUES-G：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改 |
 | 2026-12-25 | Flow 补上 1 个「没有写」的分支：用户明确要求注册 hook（DSGN-G）。QUES-E、QUES-F、QUES-G 已定；已有答案的 QUES-A 到 QUES-D 标成已定。都是 agent 的选择，不是用户定的 |
+| 2026-12-26 | DSGN-F：去掉不存在的标签，先查再带；DSGN-G：写 trace 前确认被 git 忽略（skill-factory 的 ARD-O） |

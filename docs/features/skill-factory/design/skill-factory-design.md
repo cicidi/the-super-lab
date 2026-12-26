@@ -149,7 +149,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Further Notes
 
-旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。它们的做法现在在 `skills/spec-review/SKILL.md` 里，旧全文怎么找见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
+旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 `skills/spec-review/SKILL.md` 里；devil-advocate 2026-12-26 恢复，有[自己的规格](../features/devil-advocate/design/devil-advocate-design.md)（ARD-N）。旧全文怎么找见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
 2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。
 本仓库以前叫 `skill-factory`，2026-08-02 改名 `the-super-lab`（提交 `3aa4987`），所以 feature 名和仓库名不同。
 
@@ -242,3 +242,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
 | 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
 | 2026-12-26 | 加两个分篇：写规格之前和从规格到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的规格在这里（ARD-M） |
+| 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |

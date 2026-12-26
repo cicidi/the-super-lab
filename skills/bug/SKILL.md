@@ -78,8 +78,9 @@ or feature requests that need discussion.
    Title: `fix: {desc}` for bugs, `feat: {desc}` for features;
    prefix `[coworker]` when the issue is about the walter-worker system itself.
 5. **Labels:** on the same split as the title: `bug` for a bug,
-   `enhancement` for a feature; for walter-worker system issues
-   `coworker-bug` for a bug, `coworker-improvement` for a feature.
+   `enhancement` for a feature. `gh issue create` fails when a label does not
+   exist: check with `gh label list --repo {owner}/{repo} --limit 1000` and leave out a
+   missing one.
 6. **Create:**
    ```bash
    gh issue create --repo {owner}/{repo} --title "{title}" \
@@ -121,7 +122,10 @@ Then go on to Phase C1 or C2.
 
 When the user corrects the AI:
 1. Detect the correction (trigger keywords: no, don't, stop, wrong, never, "not like that", "I told you")
-2. Write a trace to `.self-healing/traces/YYYY-MM-DD.yaml`:
+2. The trace quotes the user, so it must not be committed. In a git repository run
+   `git check-ignore .self-healing/traces/x.yaml`; when it prints nothing, add
+   `.self-healing/` to the file `git rev-parse --git-path info/exclude` prints.
+   Then write the trace to `.self-healing/traces/YYYY-MM-DD.yaml`:
    ```yaml
    - id: <uuid>
      timestamp: <ISO8601>

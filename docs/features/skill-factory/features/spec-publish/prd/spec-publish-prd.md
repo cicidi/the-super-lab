@@ -91,7 +91,7 @@ SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"�
 agent 问用户，在那个 worktree 里重建页面，告诉用户重建了哪个页面，然后结束（SKILL.md:51-53）。
 这一段由 commit `3da0c77`（2026-12-13）加入；为什么加，见 design 的 QUES-G。
 
-**PRD-H 刷新项目列表。** agent 运行 walter-worker 的链接脚本 `web/link_specs.py`（SKILL.md:54-58）。
+**PRD-H 刷新项目列表。** agent 运行 随 dashboard 安装的链接脚本 `coworker.dashboard.link_specs`。
 SKILL.md 说这个脚本把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。
 
 **PRD-I 检查结果，401 不算看到页面。** 发布后按 Goals 里的完成标准检查（SKILL.md:62-65）。
@@ -119,7 +119,7 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 
 ## Resources Needed
 
-工具：一个正在运行的 coworker dashboard（8099 端口），以及 walter-worker 的 `web/link_specs.py`（SKILL.md:54-61）。
+工具：一个正在运行的 coworker dashboard（8099 端口），以及 walter-worker 的 `coworker.dashboard.link_specs`（SKILL.md:54-61）。
 工具还包括 `git`、`curl` 和 Python 3，SKILL.md 的步骤用到这三样（SKILL.md:44、SKILL.md:48、SKILL.md:57、SKILL.md:64）。
 资源：各项目要先有自己的站点文件 `docs/book/html/index.html`（SKILL.md:33）。
 限制：不用 GitHub Pages，不另起服务器，不打印密码（PRD-C、PRD-J）。
@@ -136,3 +136,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
 | 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
 | 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |
+| 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |

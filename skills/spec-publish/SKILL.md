@@ -61,16 +61,17 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
    user which page was rebuilt, and stop here. If the user says no, rebuild nothing,
    say that the pages stay out of date, and stop. If the pages are current, say so
    and stop.
-3. **Refresh the list of projects.** Run the link script of the walter-worker
-   clone the dashboard runs from:
+3. **Refresh the list of projects.** Run the link script that is installed with the
+   dashboard, with the dashboard's own Python (the first line of `coworker` names it):
    ```bash
-   python3 ~/.coworker/deploy/walter-worker/web/link_specs.py
+   "$(head -1 ~/.coworker/bin/coworker | cut -c3-)" -m coworker.dashboard.link_specs
    ```
-   It links new projects, drops removed ones and rewrites the list page. If that
-   clone does not exist, use `web/link_specs.py` of the walter-worker checkout the
-   dashboard is installed from.
+   It links new projects, drops removed ones and rewrites the list page in
+   `~/.coworker/web/specs`, the folder the dashboard serves. If the command fails,
+   stop and tell the user what it printed; do not use the script of an old
+   walter-worker clone, which writes to a folder nothing reads.
 4. **Check.** The project shows as `linked` in the output, without
-   `(pages out of date)`, and
+   `(pages out of date)`, `ls ~/.coworker/web/specs/<project>/index.html` finds the page, and
    `curl -s -o /dev/null -w "%{http_code}" http://localhost:8099/specs/<project>/`
    gives 200, or 401 when the dashboard has a password. A 401 proves only that the
    server is up: ask the user to open the page, or say it was not seen.
