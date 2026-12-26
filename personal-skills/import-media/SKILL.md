@@ -68,7 +68,9 @@ on the card are not copied twice.
 ## Process
 
 The script is `import_media.py` in this skill's directory
-(`~/.claude/skills/import-media/import_media.py`).
+(`${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py`). `${CLAUDE_PLUGIN_ROOT}` is the
+folder that holds this plugin's skill folders; Claude Code fills it in. Where it is
+left as written (a copied install), use the folder the skills were copied into.
 
 Run only the source the user names. When the user asks for the regular import and
 names no source, run both: GoPro first, then Takeout.
@@ -83,7 +85,7 @@ If the disk is missing or read-only, stop and tell the user.
 
 1. Ask the user to turn the camera on and connect it by USB. On the camera,
    Connections > USB Connection must be set to MTP.
-2. Dry run: `python3 ~/.claude/skills/import-media/import_media.py gopro --dry-run`.
+2. Dry run: `python3 "${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py" gopro --dry-run`.
    If it reports that no camera was found, check `lsusb` for a GoPro device
    (vendor id `2672`). No device means the camera is off, the cable carries
    power only, or the camera is in a different USB mode. A card in a card
@@ -120,7 +122,7 @@ One-time setup, done by the user:
 
 Each run:
 
-1. Dry run: `python3 ~/.claude/skills/import-media/import_media.py takeout --dry-run`.
+1. Dry run: `python3 "${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py" takeout --dry-run`.
    It lists the packages not yet downloaded and their total size. Show the user
    this summary.
 2. Compare the size with the free space. The zips are kept after extraction,

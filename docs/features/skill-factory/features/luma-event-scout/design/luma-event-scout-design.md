@@ -77,6 +77,7 @@ Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对�
 每次发现新 calendar，必须写回 SKILL.md 的 EXTRA_CALENDARS，供下次使用（commit e5a4b84）。
 
 **DSGN-I 过滤和详情。** 接口数据按湾区城市名单和日期窗口过滤；城市为空的活动也保留（PRD-B、PRD-D）。
+接口的 `start_at` 是 UTC，拉取时就换成太平洋时间，否则晚上的活动会算到第二天。顺序是 0a、0b、0c，0c 找到的新活动再过一遍 0b。
 接口不给演讲人信息，所以每个候选都要再抓详情页，拿描述、演讲人和场地（Strategy 1）。
 命中 agent、MCP、Claude Code 等关键字的活动，不管报名人数都要抓详情（Strategy 0d）。
 原因是需审批的活动，接口里的报名人数显示为 0（commit e5a4b84）。
@@ -100,7 +101,7 @@ Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对�
 
 **DSGN-M 主流程。** Process 一节共 12 步：找候选、抓详情、查背景、过硬门槛、产品分析、其余过滤、分类。
 然后写清单、应用偏好、请用户反馈、记录反馈（PRD-I、PRD-K）。
-第 1 步是调接口拉活动（Strategy 0、0a、0c），再按 0b 过滤，和 DSGN-G 一致（ARD-D）。
+第 1 步是调接口拉活动（Strategy 0、0a），按 0b 过滤，用 0c 补上新 calendar，再过滤一次，和 DSGN-G 一致（ARD-D）。
 2026-12-25 之前它还写着"先抓 `luma.com/sf/ai` 分类页"，是 commit 24d4264 换方法时漏改的（QUES-B）。
 
 ## Flow
@@ -156,7 +157,7 @@ flowchart TD
 flowchart TD
   start(["开始：完整搜索"])
   nextEv(["开始：下一个候选活动<br/>（来自 Process 第 8 到 12 步）"])
-  p1[["1. 调 calendar 接口拉活动（Strategy 0、0a、0c），<br/>再按 Bay Area 和日期过滤（0b）；<br/>不要只看已经知道的 calendar"]]
+  p1[["1. 调 calendar 接口拉活动（Strategy 0、0a），<br/>按 Bay Area 和日期过滤（0b），用 0c 补上<br/>新 calendar，再过滤一次；<br/>不要只看已经知道的 calendar"]]
   kw{"候选活动的名字符合<br/>话题关键词吗？"}
   p2["2. 抓活动详情页，<br/>确认日期"]
   p3["3. 从详情页取出日期、时间、地点、<br/>描述和讲者"]
@@ -428,7 +429,7 @@ flowchart TD
   err{"有页面抓取失败吗？"}
   pass["跳过那一页"]
   c2["去掉已知不是 calendar 的 id<br/>（cal-wrapper、cal-upload、cal-first）<br/>和已经抓过的 calendar"]
-  c3[["抓新发现的 calendar 的活动；<br/>按 URL 去重"]]
+  c3[["抓新发现的 calendar 的活动；<br/>按 URL 去重，再过一遍 0b 的过滤"]]
   s1[["Strategy 1. 对每个通过日期和 Bay Area<br/>过滤的活动：用 WebFetch 抓活动 URL，<br/>取完整描述、讲者姓名、简介和场地"]]
   c4["运行结束后（MUST）：把新 calendar 加进<br/>SKILL.md 的 EXTRA_CALENDARS，<br/>以后的搜索才会带上它们"]
   done(["结束"])
@@ -610,3 +611,4 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | 2026-12-25 | agent-job-tracker#94：DSGN-M 和 Process 第 1 步的图改成先调接口（ARD-D），QUES-B 已答；新增 QUES-I |
 | 2026-12-25 | agent-job-tracker#94：`SKILL.md` 的 Anti-Patterns 两处改成和正文一致：付费活动不推荐（PRD-H），"Excluded" 改叫 "Strongly NOT Recommended"（ARD-I，commit 0a50040） |
 | 2026-12-25 | Flow 里 9 处「没有写」的分支都定了走法，QUES-A、C、F、H、I 已定，QUES-D、E 写明为什么留着；删掉 Strategy 1 里失效的 Playwright 下拉代码和它的图；DSGN-B 到 DSGN-F、DSGN-I、DSGN-L 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| 2026-12-26 | DSGN-I 和 Flow：时间换成太平洋时间；0b 在 0c 之前，之后再过滤一次（skill-factory 的 ARD-O） |

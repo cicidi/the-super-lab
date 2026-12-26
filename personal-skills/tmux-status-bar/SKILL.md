@@ -79,7 +79,8 @@ real paths yet.
 #!/bin/sh
 # Simple status: current folder path only
 
-PANE_PATH=$(tmux display-message -p -F '#{pane_current_path}' 2>/dev/null)
+# tmux passes the path of the pane this bar belongs to
+PANE_PATH=$1
 
 if [ -z "$PANE_PATH" ]; then
   echo "~"
@@ -108,7 +109,7 @@ set -g status-left-length 40
 set -g status-left "#[fg=#F2C94C]#{session_name} #[fg=#5F8D4E]● "
 
 set -g status-right-length 200
-set -g status-right "#[fg=#F2C94C]📂 #[fg=brightwhite]#(~/.tmux/scripts/status_info.sh) "
+set -g status-right "#[fg=#F2C94C]📂 #[fg=brightwhite]#(~/.tmux/scripts/status_info.sh #{q:pane_current_path}) "
 
 setw -g window-status-current-style 'fg=#102D46,bg=#F2C94C,bold'
 setw -g window-status-current-format ' #I:#W#F '

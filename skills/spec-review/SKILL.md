@@ -3,8 +3,8 @@ name: spec-review
 description: |
   Use when the user wants a design/spec review (adversarial stress-test before
   implementation) or a work completion review (verify finished work against
-  acceptance criteria). Use when the user asks for review, sign-off, devil's
-  advocate, adversarial check, or acceptance verification.
+  acceptance criteria). Use when the user asks for a spec review, sign-off, or
+  acceptance verification.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
@@ -13,15 +13,12 @@ metadata:
     - design review
     - spec review
     - adversarial review
-    - devil advocate
-    - 杠精
     - work review
     - acceptance review
     - sign off
     - verify work
     - check work
     - accept work
-    - challenge this
   spec_bundle_version: "1.0.50"
   spec_built_at: "2026-12-16"
   spec_git_sha: "b24a852"
@@ -46,12 +43,13 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-review/de
 
 - Spec, design doc, or proposal needs adversarial scrutiny before implementation
 - Finished feature needs formal acceptance check against PRD/design
-- User asks for review, sign-off, devil's advocate, or 杠精
+- User asks for review or sign-off
 
 ## When NOT to Use
 
 - Code-level PR review (line-by-line diff review)
 - Trivial one-line changes with no architectural impact
+- The user asks for a devil's advocate or 杠精, or wants a conclusion argued against: use `devil-advocate`
 - No concrete document or acceptance criteria to review against
 - Purely conversational brainstorming without formal output
 

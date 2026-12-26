@@ -46,7 +46,7 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 **DSGN-C 抓元数据和评论。** 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。
 这些信息有两个用途：第三层兜底，以及精校时的上下文（PRD-E、PRD-F）。
 
-**DSGN-D 第一层：字幕接口。** 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（PRD-C）。
+**DSGN-D 第一层：字幕接口。** 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（PRD-C）。先列出这条视频有哪些语言的字幕，把原声语言排在最前再取：有自动生成的字幕时以它的语言为准，没有时按第 2 步的标题和描述判断；不给语言时接口只找英文，中文视频会被误判成没有字幕。
 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（QUES-I）。
 
 **DSGN-E 第二层 a：音频加 Whisper。** 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 `base` 模型转写，有显卡就用显卡（PRD-C、PRD-D）。
@@ -293,3 +293,4 @@ Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill tra
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
 | 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
 | 2026-12-25 | `SKILL.md` 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条 |
+| 2026-12-26 | DSGN-D：先列语言再取字幕（skill-factory 的 ARD-O） |

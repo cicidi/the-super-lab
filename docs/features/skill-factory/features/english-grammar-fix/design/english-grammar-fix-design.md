@@ -2,7 +2,7 @@
 feature: english-grammar-fix
 type: design
 state: draft
-health: active
+health: stale
 owner: cicidi
 last_verified: 2026-11-24
 ---
@@ -11,6 +11,7 @@ last_verified: 2026-11-24
 
 本篇说明 `english-grammar-fix` 这个 skill 现在怎么工作。
 源文件：`skills/english-grammar-fix/SKILL.md`（commit cca25cd 定稿，40a10e4 改了 audience 字段，93d4a4a 移到现在的位置）。
+本 skill 已于 2026-12-26 移除（skill-factory 的 ARD-O），下文记的是移除前的样子；没有取代者，下面的未决问题不再处理。
 
 ## Problem Statement
 
@@ -160,3 +161,4 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处说
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 补上 Flow 里没有写的两个分支（确认就替换原文，拒绝就不动）；QUES-B 到 QUES-E 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
+| 2026-12-26 | 本 skill 已移除，本篇留作记录（skill-factory 的 ARD-O） |
