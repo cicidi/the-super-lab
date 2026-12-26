@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 6aa6e8c0 -->
+<!-- SDD reader · source .md · git 8c4c3a45 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -4095,6 +4095,11 @@ flowchart TD
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td>ARD-DM</td>
+<td>2026-12-26</td>
+<td>网站左侧目录打开页面时全部收起，读者点开才展开</td>
+</tr>
+<tr>
 <td>ARD-DL</td>
 <td>2026-12-26</td>
 <td>quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接</td>
@@ -4676,6 +4681,12 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dm"></a>
+<h4 id="ARD-DM">ARD-DM — 左侧目录默认全部收起</h4>
+<p><strong>原因。</strong> 用户 2026-12-26 在会话 fc763524 里要求：「HTML 的那些 spec 默认全部都是collapsed 的，不要 expand」。原来每一层都展开，文档多的 feature 一打开就是很长的一列。</p>
+<p><strong>规则。</strong> 每次打开一个页面，左侧目录里能展开的行都是收起的，正在看的页面所在的那一层也一样。点展开符号就展开。</p>
+<p><strong>代价。</strong> 换一页后目录又全部收起，在下层的页面里看不到当前页在目录中的位置。</p>
+<p><strong>不划掉的决定。</strong> ARD-BI 和 <a href="#ard-cs">ARD-CS</a> 不变：序号、层级和样式都不改。</p>
 <a id="ard-dl"></a>
 <h4 id="ARD-DL">ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格</h4>
 <p><strong>原因。</strong> 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。</p>
@@ -5570,6 +5581,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-26</td>
 <td>新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>新增 ARD-DM：左侧目录默认全部收起</td>
 </tr>
 </tbody></table>
 </div>
@@ -7666,7 +7681,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <h5 id="document-standard-DSGN-N-L">DSGN-N-L — 左侧目录的序号和层级</h5>
 <p>来源：reader PRD 的 PRD-C。</p>
-<p>左侧目录显示层级和序号：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to、10 sub-feature。design 的分篇和汇编页放在 3 下面。sub-feature 单独成一组，在 10 下面逐个展开。pipeline 在左侧目录里没有单独的页面，它的内容收在汇编页里（<a href="decision-history/spec-driven-development-decision-history.html#ard-bi">ARD-BI</a>）。</p>
+<p>左侧目录显示层级和序号：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to、10 sub-feature。design 的分篇和汇编页放在 3 下面。sub-feature 单独成一组，在 10 下面逐个展开。pipeline 在左侧目录里没有单独的页面，它的内容收在汇编页里（<a href="decision-history/spec-driven-development-decision-history.html#ard-bi">ARD-BI</a>）。打开页面时目录全部收起（<a href="decision-history/spec-driven-development-decision-history.html#ard-dm">ARD-DM</a>）。</p>
 <h5 id="document-standard-DSGN-N-D">DSGN-N-D — 视觉和技术要求</h5>
 <p>来源：reader PRD 的 PRD-B、PRD-H、PRD-L、PRD-O、PRD-P。</p>
 <ul>
@@ -7918,6 +7933,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-26</td>
 <td>DSGN-N-F：建站脚本加 <code>--root</code> 和 <code>--out</code>，可以给别的项目生成网站</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>左侧目录默认全部收起（ARD-DM）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>

@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DM | 2026-12-26 | 网站左侧目录打开页面时全部收起，读者点开才展开 |
 | ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接 |
 | ARD-DK | 2026-12-25 | spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收 |
 | ARD-DJ | 2026-12-25 | 未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限 |
@@ -142,6 +143,18 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-dm"></a>
+
+### ARD-DM — 左侧目录默认全部收起
+
+**原因。** 用户 2026-12-26 在会话 fc763524 里要求：「HTML 的那些 spec 默认全部都是collapsed 的，不要 expand」。原来每一层都展开，文档多的 feature 一打开就是很长的一列。
+
+**规则。** 每次打开一个页面，左侧目录里能展开的行都是收起的，正在看的页面所在的那一层也一样。点展开符号就展开。
+
+**代价。** 换一页后目录又全部收起，在下层的页面里看不到当前页在目录中的位置。
+
+**不划掉的决定。** ARD-BI 和 [ARD-CS](#ard-cs) 不变：序号、层级和样式都不改。
 
 <a id="ard-dl"></a>
 
@@ -1352,3 +1365,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
 | 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
 | 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格 |
+| 2026-12-26 | 新增 ARD-DM：左侧目录默认全部收起 |

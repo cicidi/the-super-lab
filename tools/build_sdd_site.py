@@ -437,7 +437,7 @@ def render_tree(nodes: list[dict], current: str, from_file: str) -> str:
             )
         else:
             parts.append(
-                f'<li class="tree-branch"><details open><summary>{html.escape(node["label"])}</summary>'
+                f'<li class="tree-branch"><details><summary>{html.escape(node["label"])}</summary>'
                 f'{render_tree(node["children"], current, from_file)}</details></li>'
             )
     parts.append("</ul>")
@@ -523,7 +523,7 @@ def _numbered_docs(pages: list[dict], current: str, from_file: str) -> str:
             link = _leaf(first, current, from_file, NAV_NUM[kind]).removeprefix('<li class="tree-leaf">').removesuffix("</li>")
             inner = "".join(_leaf(doc, current, from_file) for doc in rest)
             chunks.append(
-                f'<li class="tree-branch"><details open><summary>{link}</summary><ul class="tree">{inner}</ul></details></li>'
+                f'<li class="tree-branch"><details><summary>{link}</summary><ul class="tree">{inner}</ul></details></li>'
             )
         else:
             chunks.append(_leaf(first, current, from_file, NAV_NUM[kind]))
@@ -533,7 +533,7 @@ def _numbered_docs(pages: list[dict], current: str, from_file: str) -> str:
 def _sub_branch(name: str, pages: list[dict], current: str, from_file: str) -> str:
     home = _sub_home(pages, name)
     return (
-        '<li class="tree-branch"><details open><summary>'
+        '<li class="tree-branch"><details><summary>'
         f'<a class="tree-link" href="{rel_href(from_file, home["file"])}">{html.escape(name)}</a>'
         '</summary><ul class="tree">'
         + _numbered_docs(pages, current, from_file)
@@ -565,7 +565,7 @@ def _feature_tree(feature: str, current: str, from_file: str) -> str:
         if entry is not None and inner:
             link = _leaf(entry, current, from_file, num).removeprefix('<li class="tree-leaf">').removesuffix("</li>")
             parts.append(
-                f'<li class="tree-branch"><details open><summary>{link}</summary>'
+                f'<li class="tree-branch"><details><summary>{link}</summary>'
                 f'<ul class="tree">{inner}</ul></details></li>'
             )
         elif entry is not None:
@@ -575,7 +575,7 @@ def _feature_tree(feature: str, current: str, from_file: str) -> str:
     if subs:
         inner = "".join(_sub_branch(name, pages, current, from_file) for name, pages in subs.items())
         parts.append(
-            '<li class="tree-branch"><details open><summary>'
+            '<li class="tree-branch"><details><summary>'
             '<span class="tree-link"><span class="tree-ord">10</span>sub-feature</span>'
             f'</summary><ul class="tree">{inner}</ul></details></li>'
         )

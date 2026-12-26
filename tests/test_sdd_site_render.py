@@ -159,6 +159,11 @@ class TestBuildAnotherProject(unittest.TestCase):
             after = sorted(p.relative_to(project).as_posix() for p in project.rglob("*"))
             self.assertEqual(before, after)
 
+    def test_the_directory_starts_closed(self) -> None:
+        """ARD-DM."""
+        source = (ROOT / "tools" / "build_sdd_site.py").read_text(encoding="utf-8")
+        assert "<details><summary>" in source and "<details open" not in source
+
     def test_an_empty_folder_is_an_error(self) -> None:
         """An unset shell variable must not fall back to building into a repo."""
         for option in ("--root", "--out"):
