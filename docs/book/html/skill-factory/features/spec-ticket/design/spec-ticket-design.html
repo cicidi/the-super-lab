@@ -48,7 +48,7 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与流水线位置。</strong> 输入是一个 feature 名，或一份 impl-plan 的路径（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>）。 在流水线里，它排在 spec-review 通过之后、implement 之前，占的是 to-tickets 原来的位置（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-I">PRD-I</a>）。 上游是 spec-ingest 和 spec-write 写好的 spec；spec-ticket 自己不写任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 找不到 impl-plan，或 impl-plan 里没有 <code>IMPL-*</code> 时，停下并提示先用 spec-write 写 impl-plan。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 阻塞问题闸（PIPE-E-A）。</strong> 开工单前，读该 feature 入口 design（<code>&lt;f&gt;-design.md</code>）的 Open Questions 表（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-H">PRD-H</a>）；清单只放在入口 design 里（spec-driven-development 的 ARD-DJ）。 只要有一行 <code>QUES-*</code> 的 Blocking 列是 <code>yes</code> 或 <code>是</code>，就停下（不看目前答案一栏，<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-M">ARD-M</a>），列出这些 QUES，不开任何工单。 这条规则来自 <a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。 feature 是一棵树：它下面每一级子 feature（<code>features/&lt;sub&gt;/</code>）的入口 design 也读，规则相同；父 feature 和同级 feature 的表不读（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>）。 停下时，每一行 QUES 都写明它在哪个文件里。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 读 tracker 配置。</strong> 先用 walter-worker 的命令 <code>coworker tracker resolve</code> 输出的 JSON（walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）：它先看项目 CLAUDE.local.md 的 <code>tracker:</code> 一行，再看全局 <code>~/.claude/CLAUDE.md</code> 的 <code>tracker:</code> 一行，再看 walter-worker 的 <code>tracker_repo</code> 选项，都没有就用本地。<code>coworker</code> 不在 PATH 上、没有 <code>tracker</code> 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 <code>tracker:</code> 一行：先找项目的 CLAUDE.local.md，再找全局的 <code>~/.claude/CLAUDE.md</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。值是 <code>github</code>、<code>github:&lt;owner&gt;/&lt;repo&gt;</code>、<code>jira</code> 或 <code>local</code>。 两处都没有时用 local。值不是这四种之一时，停下报错，不猜；JSON 里的 <code>kind</code> 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 &quot;Any other value → stop&quot; 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker <code>src/coworker/tracker.py:39</code>）。 这一行与 wayfinder 共用；<a class="id-ref" href="#DSGN-M">DSGN-M</a> 改指向时，wayfinder 的 tracker 说明也改成读这一行（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-J">ARD-J</a>）。 用户 2026-12-07 确认；SDD 用 <code>github:cicidi/agent-job-tracker</code>（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 读 tracker 配置。</strong> 先用 walter-worker 的命令 <code>coworker tracker resolve</code> 输出的 JSON（walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）：它先看项目 CLAUDE.local.md 的 <code>tracker:</code> 一行，再看全局 <code>~/.claude/CLAUDE.md</code> 的 <code>tracker:</code> 一行，再看 walter-worker 的 <code>tracker_repo</code> 选项，都没有就用本地。<code>coworker</code> 不在 PATH 上、没有 <code>tracker</code> 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 <code>tracker:</code> 一行：先找项目的 CLAUDE.local.md，再找全局的 <code>~/.claude/CLAUDE.md</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。值是 <code>github</code>、<code>github:&lt;owner&gt;/&lt;repo&gt;</code>、<code>jira</code> 或 <code>local</code>。 两处都没有时用 local。值不是这四种之一时，停下报错，不猜；JSON 里的 <code>kind</code> 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 &quot;Any other value → stop&quot; 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker <code>src/coworker/tracker.py:39</code>）。 这一行与 wayfinder 共用；<a class="id-ref" href="#DSGN-M">DSGN-M</a> 改指向时，wayfinder 的 tracker 说明也改成读这一行（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-J">ARD-J</a>）。 用户 2026-12-07 确认；SDD 用 <code>github:cicidi/agent-job-tracker</code>（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 SDD 仓库（有 <code>docs/features/spec-driven-development/</code> 的仓库）里结果是 local 时，报告最上面写一句警告：工单开在本机，不在私有 tracker。 <code>coworker</code> 答的、配置行写的、两处都没有才退回的，三种情况都写（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-V">ARD-V</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 解析 IMPL。</strong> impl-plan 里每个 <code>## IMPL-X — 标题</code>（或 <code>###</code>）小节算一条 IMPL（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>）。 每条读出：ID、标题、正文、依赖、挡住、完成标准（<code>Verify:</code> 或 <code>完成标准</code>，见 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>）。 在整个 IMPL 小节里找 <code>依赖</code>、<code>挡住</code> 标签（或英文 Depends on、Blocks），不限行首，取其后的所有 <code>IMPL-*</code> ID（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-L">ARD-L</a>）。 带条件的依赖（如&quot;报告部分还依赖 IMPL-L&quot;）也算依赖，宁可多连，不漏连。 写&quot;无&quot;的，就没有这一项。 不是 IMPL ID 的依赖文字（如&quot;本批 spec 修改完成&quot;）不丢，原样列进报告。 小节写明已完成（&quot;已完成&quot;&quot;已经完成&quot;&quot;已于…完成&quot;，或状态行写 <code>已完成</code>、<code>不做</code>、英文 <code>Status: done</code>、<code>dropped</code>）的 IMPL 不开工单；状态行不抄进工单，列进报告（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 工单内容。</strong> 标题是 <code>[&lt;feature&gt;] IMPL-X — &lt;IMPL 标题&gt;</code>；带上 feature 和 IMPL ID，重跑时能按标题找回（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-E">PRD-E</a>）。 正文有三部分：IMPL 的原文（含完成标准），impl-plan 的仓库内路径和小节锚点，以及&quot;Blocked by&quot;一行（本地必写；GitHub 只作退路，见 <a class="id-ref" href="#DSGN-I">DSGN-I</a>；Jira 用链接，见 <a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 原文里的相对链接改成从仓库根算起的路径，GitHub 上改成完整网址；锚点按 GitHub 规则从小节标题算出（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Q">ARD-Q</a>）。 正文末尾注明&quot;由 spec-ticket 生成，以 impl-plan 为准，工单上的修改不会写回&quot;（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 沿用 to-tickets 的 <code>ready-for-agent</code> 标签，表示 agent 可以直接认领；只打在 IMPL 工单上，母工单不打（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>）；仓库里没有这个标签时不打，并在报告里说明。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 阻塞边。</strong> 甲挡住乙，条件是乙的依赖里写了甲，或者甲的挡住里写了乙；两边取并集（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-C">PRD-C</a>）。 两边写得不一致时照样连，并在报告里列出不一致的地方，供作者修 impl-plan。 依赖指向一个不存在的 IMPL ID 时，跳过这条边并报告。被依赖的 IMPL 已完成时，它不再挡人，这条边也跳过并报告。依赖成环时，停下并报告环上的 IMPL，不开工单。 按依赖顺序一遍开完：被依赖的先开，开后面的工单时前面的编号已经有了，当场就能连边（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-K">ARD-K</a>）。</p>
@@ -113,6 +113,8 @@ flowchart TD
   kind{&quot;kind 是哪一个？&quot;}
   kGh[&quot;用 repo（OWNER/REPO）的 GitHub issues；&lt;br/&gt;repo 是空的就用当前仓库&quot;]
   kLoc[&quot;用 path 下的本地 tracker&lt;br/&gt;（通常是 ~/.coworker/tracker）&quot;]
+  sddL{&quot;是 SDD 仓库（有 docs/features/&lt;br/&gt;spec-driven-development/ 的仓库）吗？&quot;}
+  topL[&quot;在报告的最上面写警告：工单开在本机，&lt;br/&gt;不在私有 tracker；有 message 时&lt;br/&gt;写在 message 后面&quot;]
   stopKind([&quot;停止，并报错&quot;])
   env{&quot;JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN&lt;br/&gt;和 JIRA_PROJECT_KEY 都设置了吗？&quot;}
   stopEnv([&quot;停止：什么都不创建&quot;])
@@ -139,7 +141,10 @@ flowchart TD
   kind --&gt;|&quot;local&quot;| kLoc
   kind --&gt;|&quot;其他值&quot;| stopKind
   kGh --&gt; to4
-  kLoc --&gt; to4
+  kLoc --&gt; sddL
+  sddL --&gt;|&quot;是&quot;| topL
+  sddL --&gt;|&quot;否&quot;| to4
+  topL --&gt; to4
   env --&gt;|&quot;是&quot;| to4
   env --&gt;|&quot;否，缺了任何一个&quot;| stopEnv</pre>
 <h4 id="第-3-步的-fallback">第 3 步的 Fallback</h4>
@@ -151,7 +156,7 @@ flowchart TD
   inUser{&quot;这一行在 ~/.claude/CLAUDE.md 里吗？&quot;}
   fall[&quot;用 local，本地 tracker 在&lt;br/&gt;~/.coworker/tracker 下&quot;]
   sdd{&quot;是 SDD 仓库（有 docs/features/&lt;br/&gt;spec-driven-development/ 的仓库）吗？&quot;}
-  top[&quot;这次退回不能悄悄做：&lt;br/&gt;把它写在报告的最上面&quot;]
+  top[&quot;在报告的最上面写警告：工单开在本机，&lt;br/&gt;不在私有 tracker&quot;]
   mach{&quot;有 ~/.coworker/machine.yaml 这个文件，&lt;br/&gt;而且里面有 name: 的值吗？&quot;}
   hostY[&quot;host 标签是 host: 加上&lt;br/&gt;这个文件里 name: 的值&quot;]
   hostN[&quot;创建 issue 时不带 host 标签，&lt;br/&gt;并在报告里说明&quot;]
@@ -166,15 +171,16 @@ flowchart TD
   inProj --&gt;|&quot;否&quot;| inUser
   inUser --&gt;|&quot;是&quot;| mach
   inUser --&gt;|&quot;否&quot;| fall
-  fall --&gt; sdd
-  sdd --&gt;|&quot;是&quot;| top
-  sdd --&gt;|&quot;否&quot;| mach
-  top --&gt; mach
+  fall --&gt; mach
   mach --&gt;|&quot;是&quot;| hostY
   mach --&gt;|&quot;否&quot;| hostN
   hostY --&gt; val
   hostN --&gt; val
-  val --&gt;|&quot;github、github:OWNER/REPO&lt;br/&gt;或 local&quot;| to4
+  val --&gt;|&quot;github 或&lt;br/&gt;github:OWNER/REPO&quot;| to4
+  val --&gt;|&quot;local&quot;| sdd
+  sdd --&gt;|&quot;是&quot;| top
+  sdd --&gt;|&quot;否&quot;| to4
+  top --&gt; to4
   val --&gt;|&quot;jira&quot;| env
   val --&gt;|&quot;其他任何值&quot;| stopVal
   env --&gt;|&quot;是&quot;| to4
@@ -804,7 +810,7 @@ flowchart TD
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>SDD 仓库落到 local 的提示，coworker 答 <code>local</code> 时也要写吗（tracker #94）？<code>skills/spec-ticket/SKILL.md:90</code> 到 <code>:91</code> &quot;In an SDD repo …, falling back to <code>local</code> is not silent: put it at the top of the report&quot; 写在 Fallback 一段（<code>:83</code> 起）里</td>
-<td>未定，SKILL.md 不改。commit <code>4d23576d</code> 写这句时只有读 <code>tracker:</code> 行一条路；<code>49686d9b</code> 加了 coworker 这条路（自带 <code>message</code>，<code>:81</code>），这句留在 Fallback 下。coworker 答 <code>local</code> 时要不要写，没有说。要写：两条路落到 local 都写在报告最上面；不要：coworker 这条路只转述 <code>message</code></td>
+<td>已定：用户 2026-12-25 选了要写；SDD 仓库里结果是 local 时，哪条路得到的都在报告最上面写警告（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-V">ARD-V</a>）；<code>SKILL.md</code> 已照改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -903,6 +909,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 写明清单只在入口 design（spec-driven-development 的 ARD-DJ）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：SDD 仓库里结果是 local 时都在报告最上面写警告；<a class="id-ref" href="#DSGN-C">DSGN-C</a> 和第 3 步的两张图照改（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-V">ARD-V</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
