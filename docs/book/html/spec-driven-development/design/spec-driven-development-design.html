@@ -196,7 +196,7 @@
 <p>还没决定的问题见 <a href="#open-questions">Open Questions</a>。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <a id="4-ai-文档编辑约束sdd-全-pipeline"></a><a id="dsgn-a"></a>
-<h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — AI 每次改文档的上限</h4>
+<a id="dsgn-a--ai-每次改文档的上限"></a><h4 id="DSGN-A"><a class="id-ref" href="#DSGN-A">DSGN-A</a> — AI 每次改文档的上限</h4>
 <p>来源：<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>。</p>
 <p>适用于 AI 对 <code>docs/</code> 下 markdown 文档的每一次修改：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -222,7 +222,7 @@
 </tbody></table></div>
 <p>这条规则写在 spec-write 的正文里，靠 skill 执行，不靠测试。</p>
 <a id="5-decision-history--何时写agent-写-spec-时注意"></a><a id="dsgn-b"></a>
-<h4 id="DSGN-B"><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 什么时候写 decision-history</h4>
+<a id="dsgn-b--什么时候写-decision-history"></a><h4 id="DSGN-B"><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 什么时候写 decision-history</h4>
 <p>decision-history 只记已经对外生效、或者已经逼着现实改变的方向。它不是 design 写作过程中的思考日记。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>应该记</th>
@@ -243,7 +243,7 @@
 </tbody></table></div>
 <p>没提交的草稿和 <code>raw/design/</code> 不能代替 decision-history。要把草稿里的结论正式写进文档时，按上表判断要不要记。AI 补写 feature spec 时，默认不自动往 decision-history 里加条目；拿不准就问人。</p>
 <a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a>
-<h4 id="DSGN-C"><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 规范要同时写进 CLAUDE.md 和 skill</h4>
+<a id="dsgn-c--规范要同时写进-claudemd-和-skill"></a><h4 id="DSGN-C"><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 规范要同时写进 CLAUDE.md 和 skill</h4>
 <p><a class="id-ref" href="#DSGN-A">DSGN-A</a>（改动上限）、<a class="id-ref" href="#DSGN-B">DSGN-B</a>（什么时候记决定）以及各篇文档的职责，要让 AI 在任何会话里都记得，不能只写在本仓库的 skill 正文里（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-H">PRD-H</a>：复用已有的机制）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>渠道</th>
@@ -262,7 +262,7 @@
 <p>实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <a id="7-deliverable-与测试"></a><a id="dsgn-d"></a>
-<h4 id="DSGN-D"><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 交付物和测试放在哪</h4>
+<a id="dsgn-d--交付物和测试放在哪"></a><h4 id="DSGN-D"><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 交付物和测试放在哪</h4>
 <p>来源：<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-B">PRD-B</a>（用一组 skill 引导 AI 写 spec）、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-P">PRD-P</a>（交付物是三个 skill）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>项</th>
@@ -297,7 +297,7 @@
 <p>不在范围内的事项见 <a href="../prd/spec-driven-development-prd.html#out-of-scope">PRD 的 Out of Scope</a>，本文不重复。</p>
 <h3 id="further-notes">Further Notes</h3>
 <a id="8-parent-vs-sub-feature--review-齐备度"></a><a id="dsgn-e"></a>
-<h4 id="DSGN-E"><a class="id-ref" href="#DSGN-E">DSGN-E</a> — parent 和 sub-feature 的文档齐备要求</h4>
+<a id="dsgn-e--parent-和-sub-feature-的文档齐备要求"></a><h4 id="DSGN-E"><a class="id-ref" href="#DSGN-E">DSGN-E</a> — parent 和 sub-feature 的文档齐备要求</h4>
 <ul>
 <li><strong>parent</strong>（<code>docs/features/spec-driven-development/</code> 这一层，不含 <code>features/</code> 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（<span class="lvl lvl--must">MUST</span>）。</li>
 <li><strong>sub-feature</strong>（<code>features/&lt;sub&gt;/</code>）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。</li>

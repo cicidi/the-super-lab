@@ -48,9 +48,9 @@
 <li><a href="spec-checks-design-gates.html">闸门和 CI</a>，<a class="id-ref" href="spec-checks-design-gates.html#DSGN-R">DSGN-R</a> 到 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-W">DSGN-W</a></li>
 <li><a href="spec-checks-design-scope-and-risks.html">范围、共同做法和风险</a>，<a class="id-ref" href="spec-checks-design-scope-and-risks.html#DSGN-X">DSGN-X</a></li>
 </ul>
-<h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — spec checks</h4>
+<a id="dsgn-a--spec-checks"></a><h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — spec checks</h4>
 <p><a href="../../../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> loads checks from <code>skills/spec-organize/tests/checks/</code>.</p>
-<h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Human+agent review</h4>
+<a id="dsgn-b--humanagent-review"></a><h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Human+agent review</h4>
 <p>A review record on every spec commit (<a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a>). <code>commit-msg</code> 钩子（git 在提交时自己运行的脚本）要求每个改 spec 的提交带一行 <code>Spec-Review:</code>，可以写 <code>skipped by user</code>。 细节见<a href="spec-checks-design-gates.html">闸门分篇</a>的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-S">DSGN-S</a>；<a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a> 按 <a class="id-ref" href="#QUES-J">QUES-J</a> 改写过。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>See the <a href="../test-plan/spec-checks-test-plan.html">test-plan</a>. 这些工具自己怎么被测试，见<a href="spec-checks-design-scope-and-risks.html#testing-decisions">范围分篇</a>。</p>

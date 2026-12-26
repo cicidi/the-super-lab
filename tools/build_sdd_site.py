@@ -62,12 +62,15 @@ def _tracked_files() -> set[str] | None:
     return _TRACKED
 
 
-def _is_local_report(path: Path) -> bool:
-    """A report stays out of the site unless someone committed it on purpose (document-standard DSGN-O)."""
-    if path.parent.name != "report":
-        return False
+def _is_local(path: Path) -> bool:
+    """A document git ignores stays out: the pages are committed, and would publish it (document-standard DSGN-C, DSGN-D).
+
+    Without git nothing is known to be ignored; only a report is then taken for local (DSGN-O).
+    """
     tracked = _tracked_files()
-    return tracked is None or path.relative_to(ROOT).as_posix() not in tracked
+    if tracked is None:
+        return path.parent.name == "report"
+    return path.relative_to(ROOT).as_posix() not in tracked
 
 
 def _omitted(path: Path) -> bool:
@@ -80,7 +83,7 @@ def _discover() -> list[dict]:
         inside = path.relative_to(FEATURES)
         if path.name.startswith("._") or "raw" in inside.parts or ".scratch" in inside.parts or _omitted(inside):
             continue
-        if _is_local_report(path):
+        if _is_local(path):
             continue
         rel = path.relative_to(FEATURES)
         kind = next((part for part in rel.parts if part in TYPE_RANK), "other")
@@ -185,7 +188,7 @@ def _index_ids() -> dict[tuple[str, str, str], str]:
     patterns = (
         (0, re.compile(rf"^#{{1,6}}\s+({_ID})\b")),
         (1, re.compile(rf"^(?:[-*] \*\*|\*\*|\| \*\*)({_ID})\b")),
-        (2, re.compile(rf"^\| ({_ID})\b")),
+        (2, re.compile(rf"^\| ({_ID}) *\|")),
     )
     for doc in DOCS:
         parent, sub = _scope(doc["file"])
@@ -1406,8 +1409,10 @@ def main() -> None:
         dest = OUT / doc["file"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc_page(doc), encoding="utf-8")
-    for stale in (OUT / _PIPELINE).rglob("*.html"):
-        stale.unlink()
+    pages = {OUT / doc["file"] for doc in DOCS}
+    for page in OUT.rglob("*.html"):  # a page this script made of a document that is gone; any other file stays
+        if page not in pages and '<p class="source">Canonical: docs/features/' in page.read_text(encoding="utf-8", errors="replace"):
+            page.unlink()
     print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 

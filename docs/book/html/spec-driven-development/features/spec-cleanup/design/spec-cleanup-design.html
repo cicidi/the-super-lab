@@ -62,7 +62,7 @@
 <li>这个仓库每个工作目录里的文本文件，提交了的和还没提交的都算（一份没提交的规格草稿也会引用材料）。清理功能自己的 <code>docs/state/spec-cleanup/</code> 不算：那里的清单和日志提到了每一个候选。<code>raw/</code> 和 <code>research/</code> 目录里的文件互相引用不算，否则没人用的材料会互相保住。</li>
 </ol>
 <p>   被 git 忽略的笔记（例如 <code>.scratch/</code>）也算；依赖包、缓存、<code>.env</code> 文件和留在仓库里的旧 worktree 副本不查。    符号链接算引用了它指向的文件。</p>
-<ol>
+<ol start="2">
 <li>这个仓库所有分支的提交信息。审查报告就是靠提交信息里的 <code>Spec-Review:</code> 一行被引用的。</li>
 <li>tracker 里没有关闭的 issue 的正文和评论。带 <code>feature:spec-cleanup</code> 标签的不算：清理功能自己的 issue 会列出候选，那不是留下它们的理由。</li>
 </ol>

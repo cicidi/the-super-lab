@@ -98,12 +98,22 @@ def strip_frontmatter(text: str) -> str:
 
 
 def inline_md(s: str) -> str:
-    s = html.escape(s)
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    codes: list[str] = []
+
+    def keep(match: re.Match) -> str:
+        codes.append(match.group(1))
+        return f"\0{len(codes) - 1}\0"
+
+    s = re.sub(r"`([^`]+)`", keep, html.escape(s.replace("\0", "")))  # nothing inside code is markup
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"~~([^~]+)~~", r"<del>\1</del>", s)
-    return s
+    return re.sub("\0(\\d+)\0", lambda m: f"<code>{codes[int(m.group(1))]}</code>", s)
+
+
+def _cells(row: str) -> list[str]:
+    """The cells of a table row; `\\|` is a pipe inside a cell."""
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
 
 
 def _prefix_svg_ids(svg: str, prefix: str) -> str:
@@ -213,8 +223,13 @@ def md_to_html(md: str, id_prefix: str = "", seen_ids: set[str] | None = None) -
                 r"^((?:PRD|DSGN|ARD|IMPL|TST|PIPE|QUES)-[A-Z]+(?:-[A-Z]+)*)\b",
                 title,
             )
+            head_anchor = ""
             if id_match:
                 attr = f' id="{id_prefix}{id_match.group(1)}"'
+                slug = id_prefix + _heading_slug(title)  # the anchor GitHub gives the whole heading
+                if title != id_match.group(1) and slug not in seen_ids:
+                    seen_ids.add(slug)
+                    head_anchor = f'<a id="{slug}"></a>'
             else:
                 base = hid = id_prefix + _heading_slug(title)
                 n = 0
@@ -223,7 +238,7 @@ def md_to_html(md: str, id_prefix: str = "", seen_ids: set[str] | None = None) -
                     hid = f"{base}-{n}"
                 seen_ids.add(hid)
                 attr = f' id="{hid}"'
-            out.append(f"<{tag}{attr}>{inline_md(title)}</{tag}>")
+            out.append(f"{head_anchor}<{tag}{attr}>{inline_md(title)}</{tag}>")
             i += 1
             continue
 
@@ -242,16 +257,15 @@ def md_to_html(md: str, id_prefix: str = "", seen_ids: set[str] | None = None) -
             if len(table_lines) < 2:
                 out.append(f"<p>{inline_md(line)}</p>")
                 continue
-            header = [c.strip() for c in table_lines[0].strip("|").split("|")]
+            header = _cells(table_lines[0])
             body_rows = table_lines[2:] if len(table_lines) > 1 and re.match(r"^\|[\s\-:|]+\|$", table_lines[1]) else table_lines[1:]
             out.append("<table><thead><tr>")
             for c in header:
                 out.append(f"<th>{inline_md(c)}</th>")
             out.append("</tr></thead><tbody>")
             for row in body_rows:
-                cells = [c.strip() for c in row.strip("|").split("|")]
                 out.append("<tr>")
-                for c in cells:
+                for c in _cells(row):
                     out.append(f"<td>{inline_md(c)}</td>")
                 out.append("</tr>")
             out.append("</tbody></table>")
@@ -267,7 +281,7 @@ def md_to_html(md: str, id_prefix: str = "", seen_ids: set[str] | None = None) -
             continue
 
         m_ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
-        m_ol = re.match(r"^(\s*)\d+\.\s+(.*)$", line)
+        m_ol = re.match(r"^(\s*)(\d+)\.\s+(.*)$", line)
         if m_ul:
             if list_type != "ul":
                 close_list()
@@ -279,9 +293,10 @@ def md_to_html(md: str, id_prefix: str = "", seen_ids: set[str] | None = None) -
         if m_ol:
             if list_type != "ol":
                 close_list()
-                out.append("<ol>")
+                start = int(m_ol.group(2))  # a list goes on after a code block or an indented line
+                out.append("<ol>" if start == 1 else f'<ol start="{start}">')
                 list_type = "ol"
-            out.append(f"<li>{inline_md(m_ol.group(2))}</li>")
+            out.append(f"<li>{inline_md(m_ol.group(3))}</li>")
             i += 1
             continue
 

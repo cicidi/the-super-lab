@@ -135,9 +135,9 @@
 <li>本篇是一份纯标准，「子问题归属表」不适用（pipeline design 的 PIPE-L 允许这样注明）。还没定的事项和它们的负责人见 <a href="#open-questions">Open Questions</a>。</li>
 </ul>
 <h3 id="design">Design</h3>
-<h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Document Contract</h4>
+<a id="dsgn-a--document-contract"></a><h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Document Contract</h4>
 <p>文档契约由下面五条组成：<a class="id-ref" href="#DSGN-B">DSGN-B</a> 规定类型和路径，<a class="id-ref" href="#DSGN-C">DSGN-C</a> 规定哪些不能提交，<a class="id-ref" href="#DSGN-D">DSGN-D</a> 规定 INDEX 和 book，<a class="id-ref" href="#DSGN-E">DSGN-E</a> 规定格式，<a class="id-ref" href="#DSGN-F">DSGN-F</a> 规定编号。</p>
-<h5 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 文档类型、目录、文件名、行数上限、拆分</h5>
+<a id="dsgn-b--文档类型目录文件名行数上限拆分"></a><h5 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 文档类型、目录、文件名、行数上限、拆分</h5>
 <p>来源：parent PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a>（行数上限）和 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-E">PRD-E</a>（目录、文件名、目录之间的关系）。</p>
 <p><code>&lt;f&gt;</code> 表示 feature 的名字，用小写字母和连字符（例如 <code>spec-driven-development</code>），并且要和文件名里的 feature 部分一致。</p>
 <p>feature 有两种放法：</p>
@@ -317,7 +317,7 @@
 </tr>
 </tbody></table></div>
 <p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。本地的工单放在仓库外的 <code>~/.coworker/tracker/&lt;feature&gt;/</code>（walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）。</p>
-<h5 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 不能提交的文件</h5>
+<a id="dsgn-c--不能提交的文件"></a><h5 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 不能提交的文件</h5>
 <div class="table-wrap"><table><thead><tr>
 <th>路径</th>
 <th>说明</th>
@@ -341,7 +341,7 @@
 </tbody></table></div>
 <p>这些路径必须写进 <code>.gitignore</code> 或用等效的办法排除。误提交算违反 <a class="id-ref" href="#DSGN-M">DSGN-M</a> 的 <span class="lvl lvl--must">MUST</span>。这些文件不需要 frontmatter、Change Log，也不进 INDEX。</p>
 <p><strong>本地翻译副本（<span class="lvl lvl--must">MUST</span>）。</strong> <code>&lt;name&gt;.&lt;lang&gt;.md</code> 这样的翻译副本只放在本地，不提交。副本开头写明以 <code>&lt;name&gt;.md</code> 为准；副本里的标题可以翻译（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-au">ARD-AU</a>）。</p>
-<h5 id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> — INDEX 和 book</h5>
+<a id="dsgn-d--index-和-book"></a><h5 id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> — INDEX 和 book</h5>
 <p><code>docs/features/</code> 里已提交的文档是唯一的真相来源。INDEX 和 book 都是从它们派生出来的，不用 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 的 frontmatter 和 Change Log，也不能在里面写新的决定。</p>
 <div class="table-wrap"><table><thead><tr>
 <th></th>
@@ -387,7 +387,7 @@
 <li>book 可以另外用来发布 MkDocs 或 GitHub Pages 网站。网站的导航怎么排属于实现，但不能和 feature 目录、INDEX 矛盾。</li>
 </ul>
 <p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>CONTEXT.md</code>（领域术语表）和 <a href="../../../../../../../README.md"><code>README.md</code></a>（仓库说明）。</p>
-<h5 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 格式</h5>
+<a id="dsgn-e--格式"></a><h5 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 格式</h5>
 <p><strong>frontmatter（<span class="lvl lvl--must">MUST</span>）。</strong> 每篇已提交的文档开头都有：</p>
 <pre><code>---
 feature: &lt;feature-name&gt;
@@ -470,8 +470,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table></div>
 <p>KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-Q">PRD-Q</a> 要求方法通用）。</p>
-<p><strong>impl-plan 正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 每个 <code>IMPL-*</code> 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 <code><strong>依赖：</strong></code>、<code><strong>挡住：</strong></code>，没有就写「无」。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-at">ARD-AT</a>）。</p>
-<p><strong>任务状态（<span class="lvl lvl--must">MUST</span>，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code><strong>状态：</strong> 未开始</code>、<code><strong>状态：</strong> 进行中</code>，或 <code><strong>状态：</strong> 已完成 2026-12-13（PR #81）</code>。英文文档写 <code>Status: todo</code>、<code>Status: in progress</code>、<code>Status: done 2026-12-13 (PR #81)</code>。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>进行中：还差什么</code>；决定不做，写 <code>不做 2026-12-13（ARD-B）</code>（英文 <code>dropped</code>）。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
+<p><strong>impl-plan 正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 每个 <code>IMPL-*</code> 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 <code>**依赖：**</code>、<code>**挡住：**</code>，没有就写「无」。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-at">ARD-AT</a>）。</p>
+<p><strong>任务状态（<span class="lvl lvl--must">MUST</span>，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code>**状态：** 未开始</code>、<code>**状态：** 进行中</code>，或 <code>**状态：** 已完成 2026-12-13（PR #81）</code>。英文文档写 <code>Status: todo</code>、<code>Status: in progress</code>、<code>Status: done 2026-12-13 (PR #81)</code>。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>进行中：还差什么</code>；决定不做，写 <code>不做 2026-12-13（ARD-B）</code>（英文 <code>dropped</code>）。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>测试结果（<span class="lvl lvl--must">MUST</span>，由 implement 和 auto-tdd 执行）。</strong> 每个新写的或动到的 <code>TST-*</code> 有结果。用例表里，结果是最后一列，列名只能是「结果」（英文 <code>Result</code>）；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 <code>结果：…</code>。值是 <code>未跑</code>、<code>通过 2026-12-13</code>、<code>失败 2026-12-13：原因</code>，或 <code>不适用：原因</code>；英文写 <code>not run</code>、<code>pass 2026-12-13</code>、<code>fail 2026-12-13: reason</code>、<code>n/a: reason</code>。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 <code>未跑</code>；以后跑失败了就写失败，对应的任务改回 <code>进行中</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>引用代码（<span class="lvl lvl--must">MUST</span>）。</strong> 写「某文件第几行」时，同时写明是哪个 commit（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
 <p><strong>未决问题清单（<span class="lvl lvl--must">MUST</span>）。</strong> 每个 feature 只有一份未决问题清单，放在入口 design <code>&lt;f&gt;-design.md</code> 的 <code>## Open Questions</code> 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
@@ -488,7 +488,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>Decision Log（<span class="lvl lvl--must">MUST</span>）。</strong> 表头是 <code>ID | Date | Decision</code>，可以加第四列 <code>Ready</code>；不能有 Status 列和 Supersedes 列（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ax">ARD-AX</a>）。最新的决定写在表的最上面。</p>
 <p><strong>Change Log（<span class="lvl lvl--must">MUST</span>）。</strong> 每篇文档的最后一节，只往末尾追加，不改旧行。</p>
 <p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。</p>
-<h5 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 编号，以及怎么改已有正文</h5>
+<a id="dsgn-f--编号以及怎么改已有正文"></a><h5 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 编号，以及怎么改已有正文</h5>
 <p>需要被引用的条目都用「前缀加字母」编号，字母按 Excel 列号的顺序：<code>A</code> 到 <code>Z</code>，接着 <code>AA</code> 到 <code>AZ</code>，再 <code>BA</code>……可以在已有条目之间插入新编号。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>文档类型</th>
@@ -536,7 +536,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>改已有正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）；正文的旧版本从 git 历史里找。错别字直接改（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
 <p>AI 每次改动的大小上限（不超过 10 行，并且不超过 200 字符）不归本篇管，见 parent design 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a>。</p>
 <hr>
-<h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 冲突时以谁为准</h4>
+<a id="dsgn-g--冲突时以谁为准"></a><h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 冲突时以谁为准</h4>
 <p>不设一个「全局唯一的真相来源」，而是按关注点分：每类事实认一份文档为准。两份文档不一致时，按「发现、报告、问人」处理：不能悄悄改掉其中一份，也不能默认 design 一定比代码对。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>关注点</th>
@@ -565,14 +565,14 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tbody></table></div>
 <p>design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改，不整篇重写；人明确授权并记成 ARD 的大改除外（例如 2026-11-20 的整理，见 parent decision-history 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BK">ARD-BK</a>）。</p>
 <hr>
-<h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — design 写什么、不写什么</h4>
+<a id="dsgn-h--design-写什么不写什么"></a><h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — design 写什么、不写什么</h4>
 <p><strong>写：</strong> 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。</p>
 <p><strong>不写：</strong> 类的层级结构、私有方法、框架内部的细节。按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减时，这些本来就不该出现。</p>
 <p><strong>判断方法：</strong> 如果实现可以改、而外部看到的行为不变，那这部分就不该写进 design。</p>
 <p><strong>AI 读文档的顺序：</strong> 全局规则、领域 design、架构、接口约定、例子和测试、代码。如果回答一个很窄的问题也要读完整篇 design，说明 design 的边界划得不对，应该重新拆分。</p>
 <p>行数和拆分见 <a class="id-ref" href="#DSGN-B">DSGN-B</a>，编号见 <a class="id-ref" href="#DSGN-F">DSGN-F</a>。</p>
 <hr>
-<h4 id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> — 内容的四个优先级</h4>
+<a id="dsgn-i--内容的四个优先级"></a><h4 id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> — 内容的四个优先级</h4>
 <p>文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 拆分篇（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>级别</th>
@@ -601,7 +601,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table></div>
 <hr>
-<h4 id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> — decision-history 怎么写</h4>
+<a id="dsgn-j--decision-history-怎么写"></a><h4 id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> — decision-history 怎么写</h4>
 <p><strong>它是什么。</strong> decision-history 是所有决定的索引加正文：Decision Log 一行一条，Evidence Appendix 每条一节（格式见 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）。它不是 PRD 或 design 的摘要。</p>
 <p><strong>顺序。</strong> 新决定写在 Decision Log 的最上面，越往下越早。</p>
 <p><strong>每条都有一节说明（<span class="lvl lvl--must">MUST</span>）。</strong> 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。</p>
@@ -610,7 +610,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>拆分篇。</strong> decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。</p>
 <p><strong>什么时候加一条。</strong> 规则只写在一处：<a href="../../../design/spec-driven-development-design.html#dsgn-b">parent design 的 DSGN-B</a>。另外，改名、撞名这类流程要求记录的事（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）也要加一条。</p>
 <hr>
-<h4 id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> — 名字撞车时怎么处理</h4>
+<a id="dsgn-k--名字撞车时怎么处理"></a><h4 id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> — 名字撞车时怎么处理</h4>
 <p>新建 feature 或文件时，必须和已有的名字比一比。符合下面任何一条，就算撞车：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>情况</th>
@@ -641,7 +641,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <p>改名本身就是一个决定：要更新所有指向它的链接，不能悄悄改。</p>
 <hr>
-<h4 id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> — 检查和整理文档的几种模式</h4>
+<a id="dsgn-l--检查和整理文档的几种模式"></a><h4 id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> — 检查和整理文档的几种模式</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>模式</th>
 <th>由谁执行</th>
@@ -675,7 +675,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tbody></table></div>
 <p>设计本身是否合理，由 Review 的内容审查负责，不属于本标准的 <span class="lvl lvl--must">MUST</span>。</p>
 <hr>
-<h4 id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> — 质量门槛</h4>
+<a id="dsgn-m--质量门槛"></a><h4 id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> — 质量门槛</h4>
 <p><strong><span class="lvl lvl--must">MUST</span>，做不到就算失败：</strong></p>
 <ul>
 <li><a class="id-ref" href="#DSGN-A">DSGN-A</a> 契约全部满足，包括编号永不改、永不复用（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）。</li>
@@ -704,7 +704,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>问题清单里写的总数和各状态的数量，等于实际行数（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BB">ARD-BB</a>）。</li>
 <li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）。</li>
 </ul>
-<h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — report 怎么写</h4>
+<a id="dsgn-o--report-怎么写"></a><h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — report 怎么写</h4>
 <p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。 做法：<code>.gitignore</code> 忽略 <code>docs/features/**/report/</code>，要提交的那一份用 <code>git add -f</code>；网站和 INDEX 只收提交了的。只有 <code>report</code> 的 feature 不要求有其他类型。 想看本地那一份的网页，运行 <code>python3 tools/build_sdd_site.py --report &lt;文件&gt;</code>，它在旁边生成 <code>&lt;文件名&gt;.page.html</code>，图会画出来；别的仓库里的报告也可以。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 <a class="id-ref" href="#QUES-E">QUES-E</a>。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 建议 100 到 400 行，上限 800 行（agent 定，见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。日志原文只摘要用到的几行，全文留在 <code>raw/evidence/</code>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="../../../test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 <span class="lvl lvl--must">MUST</span> 和禁止事项，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>

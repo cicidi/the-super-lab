@@ -113,6 +113,24 @@ class TestBuiltSite(unittest.TestCase):
             self.assertEqual(count, 1, f"{svg.name} in {page}")
 
 
+class TestMarkdown(unittest.TestCase):
+    def test_a_pipe_that_is_escaped_stays_in_its_cell(self) -> None:
+        html = md_to_html("| a | b |\n|---|---|\n| `x \\| y` | |\n")
+        self.assertIn("<td><code>x | y</code></td>", html)
+        self.assertEqual(html.count("<td>"), 2)
+
+    def test_code_is_shown_as_it_is_written(self) -> None:
+        html = md_to_html("Write `**bold**` and `[a](b.md)`, not **a `b` c** or [`d`](e.md).\n")
+        self.assertIn("<code>**bold**</code> and <code>[a](b.md)</code>", html)
+        self.assertIn("<strong>a <code>b</code> c</strong>", html)
+        self.assertIn('<a href="e.md"><code>d</code></a>', html)
+
+    def test_a_numbered_list_goes_on_after_a_break(self) -> None:
+        html = md_to_html("1. one\n\n```\nx\n```\n\n2. two\n3. three\n")
+        self.assertIn("<ol><li>one</li>", html.replace("\n", ""))
+        self.assertIn('<ol start="2"><li>two</li><li>three</li></ol>', html.replace("\n", ""))
+
+
 class TestDocTransforms(unittest.TestCase):
     def test_level_badges(self) -> None:
         body = "<p>这条是 MUST，<code>MUST</code> 不变；NICE；MUST NOT</p>"
@@ -190,6 +208,53 @@ class TestBuildAnotherProject(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertTrue((out / "pipeline/prd/pipeline-prd.html").is_file())
             self.assertTrue(other.is_file())
+
+    def _build(self, project: Path) -> Path:
+        done = subprocess.run(
+            [sys.executable, str(ROOT / "tools/build_sdd_site.py"), "--root", str(project)], capture_output=True, text=True
+        )
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return project / "docs/book/html"
+
+    def test_a_document_git_ignores_is_not_published(self) -> None:
+        """The pages are committed, so a private note would go out with them."""
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(project)], check=True)
+            (project / ".gitignore").write_text("docs/features/*/discussion/\n", encoding="utf-8")
+            for name in ("prd/demo-prd.md", "discussion/talk.md"):
+                doc = project / "docs/features/demo" / name
+                doc.parent.mkdir(parents=True)
+                doc.write_text(f"# Title of {name}\n", encoding="utf-8")
+            out = self._build(project)
+            self.assertTrue((out / "demo/prd/demo-prd.html").is_file())
+            self.assertFalse((out / "demo/discussion").exists())
+            self.assertNotIn("talk", (out / "index.html").read_text(encoding="utf-8"))
+
+    def test_the_page_of_a_removed_document_goes_and_other_pages_stay(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            folder = project / "docs/features/demo/design"
+            folder.mkdir(parents=True)
+            for name in ("demo-design", "demo-design-old"):
+                (folder / f"{name}.md").write_text(f"# {name}\n", encoding="utf-8")
+            out = self._build(project)
+            hand = out / "demo/design/by-hand.html"
+            hand.write_text("<p>not made by the builder</p>", encoding="utf-8")
+            (folder / "demo-design-old.md").unlink()
+            self._build(project)
+            left = sorted(p.name for p in (out / "demo/design").iterdir())
+            self.assertEqual(left, ["by-hand.html", "demo-design.html"])
+
+    def test_an_id_that_only_stands_in_a_table_cell_is_no_definition(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            doc = project / "docs/features/demo/prd/demo-prd.md"
+            doc.parent.mkdir(parents=True)
+            doc.write_text("# Demo\n\n| Moved | To |\n|---|---|\n| PRD-Q; IMPL-O | x |\n| PRD-R | y |\n\nPRD-Q and PRD-R.\n", encoding="utf-8")
+            page = (self._build(project) / "demo/prd/demo-prd.html").read_text(encoding="utf-8")
+            self.assertNotIn('href="#PRD-Q"', page)
+            self.assertIn('href="#PRD-R"', page)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@
 <p>本篇是 <a href="implement-design.html">implement design</a> 的分篇（part），补充入口文件里的 <a class="id-ref" href="implement-design.html#DSGN-J">DSGN-J</a>。13 个必备章节只在入口文件里。 需求是 <a href="../prd/implement-prd.html">PRD</a> 的 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>，决策是 <a href="../decision-history/implement-decision-history.html#ard-h">decision-history</a> 的 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-H">ARD-H</a>。</p>
 <p>先说明几个词。 ticket（工单）指 spec-ticket 这个 skill 按 impl-plan 开出的一张张任务单。 tracker 指存放工单的地方，可以是 GitHub 的 issue、Jira，或者本机的 markdown 文件。 认领（claim）指在工单上写明「这一张我在做」，免得两个会话做同一件事。 agent 指读 <code>SKILL.md</code> 并照着做事的 AI 编程助手。 hook 指 Claude Code 在固定时机自动运行的脚本；git 钩子指 git 在提交时自动运行的脚本，两者不是一回事。 检出指 git 仓库的主目录，或者它的一个 worktree（同一个仓库另开的工作目录）。 SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。</p>
 <p>implement 每一步怎么走，已经画在入口文件的 <a href="implement-design.html#flow">Flow 一节</a>里：先接手、挑工单、认领、标成完成、写交接，以及用哪个 tracker。本篇不再讲一遍。 本篇只写流程图和 <a class="id-ref" href="implement-design.html#DSGN-J">DSGN-J</a> 没有说的三件事：这些规则各写在哪里（<a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a>），implement 手里的两份进度记录各管什么（<a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a>），哪些规则有程序检查、哪些只靠 agent 照着做（<a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a>）。 本篇按 commit <code>660a6b1</code>（2026-12-25）的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a>（下称 SKILL.md）和 <a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 核对。</p>
-<h3 id="DSGN-J-A"><a id="dsgn-j-a"></a><a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a> — 规则各写在哪里</h3>
+<a id="dsgn-j-a--规则各写在哪里"></a><h3 id="DSGN-J-A"><a id="dsgn-j-a"></a><a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a> — 规则各写在哪里</h3>
 <p>implement 自己不直接改 tracker。SKILL.md 的 Ticket status 一节规定，每一次改动都通过 spec-ticket 的操作完成，所以大部分规则不归本 feature 管。 下表说明想查一件事的时候该看哪里。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>想知道的事</th>
@@ -66,7 +66,7 @@
 <td>入口文件 Flow 一节各图里标着 Jira 的分支：同样运行 spec-ticket 的操作，Jira 上没有测过（入口文件的 <a class="id-ref" href="implement-design.html#QUES-F">QUES-F</a>）</td>
 </tr>
 </tbody></table></div>
-<h3 id="DSGN-J-B"><a id="dsgn-j-b"></a><a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a> — 两份进度记录</h3>
+<a id="dsgn-j-b--两份进度记录"></a><h3 id="DSGN-J-B"><a id="dsgn-j-b"></a><a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a> — 两份进度记录</h3>
 <p>implement 做完一件事，要在两个地方记下来。两处记的东西不一样，谁也代替不了谁。</p>
 <div class="table-wrap"><table><thead><tr>
 <th></th>
@@ -101,7 +101,7 @@
 <li>两份记录对不上时，先查 commit 和测试，再把两边都改对（入口文件 Flow 一节的「工单和标记对不上时」）。</li>
 </ul>
 <p>两份记录还有一个差别：ticket 的状态是分机器的。 GitHub 上，spec-ticket 只读带本机 <code>host:</code> 标签的 issue 和没有这个标签的旧 issue（PIPE-H-B）；本机文件的 tracker 只在这一台机器上。 进度标记提交并推送以后，每台机器都看得到。 所以换一台机器接着做的时候，能依靠的是进度标记，不是 ticket 的状态。这一句是本篇的推断，SKILL.md 没有写。</p>
-<h3 id="DSGN-J-C"><a id="dsgn-j-c"></a><a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a> — 哪些规则有程序把关</h3>
+<a id="dsgn-j-c--哪些规则有程序把关"></a><h3 id="DSGN-J-C"><a id="dsgn-j-c"></a><a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a> — 哪些规则有程序把关</h3>
 <p>「程序」指有脚本或测试自动检查；「只靠 agent」指规则只写在 SKILL.md 里，agent 不照做也没有东西拦住它。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>规则</th>

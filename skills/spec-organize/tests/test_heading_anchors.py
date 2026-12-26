@@ -50,3 +50,9 @@ def test_the_reader_has_no_id_twice():
 
     ids = re.findall(r'\bid="([^"]+)"', build_sdd_reader.render())
     assert sorted({i for i in ids if ids.count(i) > 1}) == []
+
+
+def test_an_id_heading_with_a_title_has_githubs_anchor_too():
+    html = md_to_html("### ARD-T — What it builds\n\n### ARD-U\n")
+    assert '<a id="ard-t--what-it-builds"></a><h4 id="ARD-T">' in html
+    assert html.count("<a id=") == 1  # a bare id gets its lowercase alias from the site builder

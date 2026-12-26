@@ -142,9 +142,7 @@
 <tr>
 <td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
 <td>2026-11-24</td>
-<td>tracker 配置是 CLAUDE.local.md 里的一行 `tracker: github \</td>
-<td>jira \</td>
-<td>local`；缺省用本地（协调者推荐）</td>
+<td>tracker 配置是 CLAUDE.local.md 里的一行 <code>tracker: github | jira | local</code>；缺省用本地（协调者推荐）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-B">ARD-B</a></td>
@@ -199,7 +197,7 @@
 <h4 id="ARD-K"><a id="ard-k"></a><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：gh 2.94 起 <code>gh issue create</code> 支持 <code>--blocked-by</code>（本机 2.101），被依赖的先建就不用第二遍连边（R3）。 <code>gh issue list --search</code> 默认只列打开的，且走搜索索引；改用 <code>--state all --json</code> 加精确匹配。 被否决的方案：先建后连的两遍做法；经 <code>gh api</code> 连依赖。正文 &quot;Blocked by&quot; 行只留给旧的自建 GitHub。 出处：审查报告第 3 条；本机 <code>gh --version</code>。这条来自审查，不是用户提出的。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
-<p>理由：SDD impl-plan 里 <code><strong>挡住：</strong></code> 都在行中间，跟在依赖句后面；<a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-A">IMPL-A</a> 写着&quot;这一项已经完成&quot;（R2）。 被否决的方案：只认行首标签；悄悄丢掉非 IMPL 的依赖；已完成的也开票。 出处：审查报告第 2 条；<a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html"><code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></a>。</p>
+<p>理由：SDD impl-plan 里 <code>**挡住：**</code> 都在行中间，跟在依赖句后面；<a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-A">IMPL-A</a> 写着&quot;这一项已经完成&quot;（R2）。 被否决的方案：只认行首标签；悄悄丢掉非 IMPL 的依赖；已完成的也开票。 出处：审查报告第 2 条；<a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html"><code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></a>。</p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：SDD 的 design 用 <code>是</code>/<code>否</code> 填 Blocking 列；每行都有目前答案（&quot;暂定…&quot;），&quot;有没有答案&quot;无法判断（R4）。 留在表里的行就算开着（SPEC-STANDARD 的 ARD-BC）。被否决的方案：只认 <code>yes</code>；再看答案一栏。 出处：审查报告第 4 条；<a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>。</p>
 <h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
