@@ -103,10 +103,10 @@ names no method.
 **Several purposes are done in order of dependency.** What a later purpose
 needs comes first: a fact or a root cause before the comparison that rests on
 it. "This feature keeps breaking: fix it or rewrite it?" is a root cause first
-and a comparison second. Read one method file per purpose. Finish one, say in
-one line what comes next, and go on without waiting. When a comparison follows
-a root cause, stop at the root cause: do not fix anything before the comparison
-is made. Facts a method gathers for itself are not a separate purpose. Purposes
+and a comparison second. Read one method file per purpose. Finish one and go
+on to the next without waiting; the reply gives the results in that order. When
+a comparison follows a root cause, stop at the root cause: do not fix anything
+before the comparison is made. Facts a method gathers for itself are not a separate purpose. Purposes
 that do not depend on each other are done in the order the
 user gave them.
 
@@ -117,9 +117,9 @@ the uncommitted changes, a test run, the active feature. If it is still
 unclear, ask: one plain question for a subject, a multiple-choice question for
 a purpose, two questions in total for the request, one after the other. The
 questions a method file asks are not counted. Ask before you read a method
-file; the Step 3 line follows once the method is known. When both are missing,
-ask for the subject first, because it often shows the purpose. If a purpose is
-still unclear after that, start on the most likely reading and say which
+file; the Step 3 line opens the first reply once the method is known. When both
+are missing, ask for the subject first, because it often shows the purpose. If a
+purpose is still unclear after that, start on the most likely reading and say which
 assumption you made. If the subject is still missing, do not pick one: say
 what is missing and where you looked, leave out that purpose and any that
 depend on it, and carry on with the rest.
@@ -147,16 +147,30 @@ well when the method needs facts gathered.
 | `QUIZ.md` | the user asks to be quizzed |
 | `SOURCES.md` | any method is about to gather facts: past sessions, the repo, the public web |
 
-### Step 3: Say one line, then start
+### Step 3: Start, and open the first reply with one line
 
-After reading the method file, and before the next tool call, tell the user in
-one line, in their language, which method you are using (and which mode, if the
-method has modes), why, and where you will look first. Then start. Do not wait
-for a confirmation.
+After reading the method file, start. Do not wait for a confirmation.
 
-Text written between tool calls is easy to miss, so the first reply also names
-the method and mode, in a few words near the top. When unattended, the whole
-line goes at the top of what you hand back.
+The first reply after the method is known (with several purposes, after every
+method is known) opens with one line, above any heading, conclusion or
+question, in the user's language. It says three things:
+
+- **Method**: which method, and which mode if the method has modes. With
+  several purposes, name each method in order. If the mode is still open, say
+  so.
+- **Why**: what in the request led to it.
+- **Looked first**: the source you went to first. If you have not looked yet,
+  say where you will; if nothing needs looking up, say that.
+
+For example: "Method: lookup (targeted). Why: you ask for a number our own docs
+may hold. Looked first: `docs/api.md`."
+
+When unattended, it is the first line of your final message, with any
+assumption right after it. A file you write keeps the format its method file
+gives.
+
+Text written between tool calls is easy to miss. Saying the line there too is
+fine, but it does not replace the line in the reply.
 
 ### Rules for gathering facts (all methods)
 
