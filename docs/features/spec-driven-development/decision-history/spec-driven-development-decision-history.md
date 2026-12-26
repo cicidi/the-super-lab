@@ -24,8 +24,12 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DV | 2026-12-26 | 没解释的词，指读者要用到、但从文档、术语表和常识都查不到意思的词；编号、文件名、命令、品牌和一般编程词汇不算 |
+| ARD-DU | 2026-12-26 | 脚本留在 `tools/`，随 plugin 安装，默认对着运行时所在的仓库工作；别的仓库的提交钩子由用户运行一条命令打开 |
+| ARD-DO | 2026-12-26 | 决定写明依赖哪几条决定；被依赖的决定变了，脚本点名依赖它的每一条，只提醒，不拦提交 |
+| ARD-DN | 2026-12-26 | 每篇文档的 Change Log 都有 Version 列，用三段版本号，按改动的性质升哪一段；文档一律叫 spec |
 | ARD-DM | 2026-12-26 | 网站左侧目录打开页面时全部收起，读者点开才展开 |
-| ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接 |
+| ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的 spec，skill 契约只留链接 |
 | ARD-DK | 2026-12-25 | spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收 |
 | ARD-DJ | 2026-12-25 | 未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限 |
 | ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
@@ -144,6 +148,72 @@ last_verified: 2026-12-12
 
 ## Evidence Appendix
 
+<a id="ard-dv"></a>
+
+### ARD-DV — 什么算没解释的词
+
+**依赖：** [ARD-BO](#ard-bo)
+
+**原因。** [ARD-BO](#ard-bo) 要求文档里没有未解释的词，却没说哪些词算。2026-12-26 第一次对生成的文档跑 TST-V，每篇列出 17 到 30 个词，其中很多是 `ARD-A` 这样的编号和品牌名。这样没有一篇能通过，真正要补的词也被埋在里面。
+
+**规则。** 定义写在 test-plan 的 TST-V。词在文档任何地方解释过都算解释过，和 PRD-M 的说法一致；写文档时仍要在第一次出现的地方解释（document-standard 的 DSGN-E）。模型要给每个词附上原句，脚本据此去掉不算的词。
+
+**代价。** 脚本只认几种简单的解释句式，也会认错：括号里写的不是意思，例如「回潮（月底做）」，它也当作解释过。模型每次列的词不完全一样，一遍是 0 个不保证下一遍也是 0 个。
+
+**放弃的方案。** 允许每篇有几个没解释的词：放过的可能正好是要紧的那个。把编号和品牌名都写进术语表：表会变得很长，读者并不需要。
+
+**谁定的。** agent 定的，用户没有确认。
+
+<a id="ard-du"></a>
+
+### ARD-DU — 别的仓库直接运行安装好的脚本，提交钩子由用户打开
+
+**原因。** [ARD-CP](#ard-cp) 定了脚本随 skill 安装、不复制，留下两件事：脚本放在安装目录的哪里，别的仓库怎么启用钩子。2026-12-25 起整个仓库作为一个 Claude Code plugin 安装（skill-factory 的 ARD-I），`tools/` 已经跟着装了。缺的只有一点：脚本把自己所在的仓库当成检查对象，在别的仓库里运行时，查的是安装目录里的文档，网站也会生成到安装目录里。
+
+**规则。** 第一，脚本不搬，仍在 `tools/`，skill 里写成 `${CLAUDE_PLUGIN_ROOT}/tools/<文件名>`。检查脚本 `run_spec_checks.py`、建站脚本 `build_sdd_site.py` 和 `check_site_reachable.py` 默认对着当前目录所在的 git 仓库工作；给了路径或 `--root` 时，以给的为准。改 the-super-lab 自己时，运行那个检出里的 `tools/`，不用安装的那一份。
+
+第二，别的仓库要打开提交钩子时，用户在那个仓库里运行一次 `bash <plugin 目录>/tools/enable_commit_hook.sh`。它只新写一个 `commit-msg` 钩子文件，删掉这个文件就关掉了。那个仓库已经有 `commit-msg` 钩子，或者设了 `core.hooksPath`（git 改用另一个钩子目录的设置）时，它什么都不改，只打印一行命令，由用户加进自己的钩子。skill 可以说出这条命令，不能自己运行它。
+
+第三，只打开 `commit-msg`。`pre-commit` 查的是本仓库的 skill 文件，`pre-push` 管的是本仓库的复核结论，都不给别的仓库装。
+
+**代价。** 写进去的钩子每次提交时去找最新装的那一版；the-super-lab 卸载以后，提交照样能过，钩子只打印一行提醒。没有装 the-super-lab 的机器，例如 CI，要先克隆本仓库才能运行这些脚本。
+
+**放弃的方案。** 把脚本搬进某个 skill 的目录：`tools/` 已经随 plugin 安装，搬动要改所有引用它们的地方，没有好处。让别的仓库把 `core.hooksPath` 指到安装目录：那个仓库原有的钩子会全部失效；安装目录的名字带版本号，旧版本被删掉以后，git 找不到钩子也不报错。
+
+**出处。** 用户 2026-11-27 确认了 ARD-CP；本条的三点规则是 agent 定的，用户没有逐条确认。
+
+<a id="ard-do"></a>
+
+### ARD-DO — 决定写明依赖，被依赖的变了就点名
+
+**依赖：** [ARD-BN](#ard-bn)、[ARD-CQ](#ard-cq)、[ARD-CR](#ard-cr)
+
+**原因。** 所有者 2026-12-26 要求：每条决定写明它严格依赖哪几条；被依赖的变了，马上提醒人，依赖它的那几条是保留、改，还是作废（tracker #145）。原来一条决定只写「被哪条取代」，不写依赖哪条，所以推翻一条决定时，没有办法找出哪些决定的前提也没了。
+
+**规则。** 见 document-standard 的 [DSGN-J](../features/document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)。漏写依赖、没有处理结果，都只是提醒（NICE，[ARD-BN](#ard-bn)）。提交时由 [ARD-CQ](#ard-cq) 的那个 `commit-msg` 钩子打印警告，提交照常通过。
+
+**代价。** 依赖靠写的人填，漏写的依赖提醒不到。「改过」按文字比较，改一个错字也会点名。改过的决定只在提交它的那一次提醒，提交以后就不再提醒；被划掉的决定一直提醒，直到记下处理结果。
+
+**放弃的方案。** 拦住提交：处理结果常常要先问人，拦住会逼写的人随便填一个。给所有旧决定补依赖：旧决定有一百多条，补的时候只能猜。只看被划掉的决定：只改一两句的旧决定不划掉（[ARD-CR](#ard-cr)），那样的改动也会动到别的决定的前提。
+
+**谁定的。** 要求是所有者提的。「只提醒，不拦提交」「只管新决定」「跨 feature 的依赖也算」、哪一天起算新决定，以及「依赖复核」一行的写法，是 agent 定的，所有者还没有逐条确认。所有者还要一张决策树图，这次没做，见 PRD 的 Out of Scope。
+
+<a id="ard-dn"></a>
+
+### ARD-DN — 三段版本号；一律叫 spec
+
+**依赖：** [ARD-CK](#ard-ck)
+
+**原因。** 所有者 2026-12-26 要求：spec 用三段的语义化版本号，每次修改按规范升号；统一叫 spec（tracker #146）。原来的两段号每改一次第二段就加一，从号码看不出改动大不大。
+
+**规则。** 升号规则见 document-standard 的 DSGN-E 的「版本号」，意思取自语义化版本的规范（semver.org）。这个号和 frontmatter 的 `version` 无关：parent PRD 的那个 `version` 是 skill 的版本，由 build 脚本自动加 1（[ARD-CK](#ard-ck)）。不用 spec 的中文译名，由检查脚本 `wording` 查，只查 the-super-lab 自己。
+
+**代价。** 2026-12-26 那时，132 篇文档里只有 11 篇有 Version 列，所以用脚本一次给其余的都加了这一列：旧的行写「—」，末尾加一行 `0.1.0`（已定稿的加 `1.0.0`）。用词检查不看场合：在本仓库里写商品参数时也不能用那个词，改写成「参数」。别的仓库可能真的在写商品参数，所以不查。
+
+**放弃的方案。** 一个 feature 的几篇文档共用一个号：改一篇，其他几篇也跟着升，看不出改的是哪一篇。把旧的两段号改写成三段：Change Log 只追加，不改旧行。唯一的例外是 2026-12-26 统一用词的那次提交：它把旧行里的中文译名也换成了 spec，意思没变。
+
+**谁定的。** 要求是所有者提的，升号规则是工单里写着「待所有者确认」的草案。一篇文档一个号、旧号当作 `X.Y.0`、定稿时记 `1.0.0`、给没有这一列的 Change Log 一次加齐、从哪一天起查、用词只查本仓库、旧行也统一用词，是 agent 按工单的建议定的，所有者还没有逐条确认。
+
 <a id="ard-dm"></a>
 
 ### ARD-DM — 左侧目录默认全部收起
@@ -158,11 +228,11 @@ last_verified: 2026-12-12
 
 <a id="ard-dl"></a>
 
-### ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格
+### ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有 spec
 
-**原因。** 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。
+**原因。** 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和 spec，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。
 
-**规则。** 第一，`docs/features/quality-automation/` 移到 `docs/features/spec-driven-development/features/spec-checks/`。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 [spec-write](../../skill-factory/features/spec-write/design/spec-write-design.md) 和 [spec-review](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（[ARD-AJ](#ard-aj)）。
+**规则。** 第一，`docs/features/quality-automation/` 移到 `docs/features/spec-driven-development/features/spec-checks/`。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 [spec-write](../../skill-factory/features/spec-write/design/spec-write-design.md) 和 [spec-review](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建 spec，因为它们是参考文件，不是入口（[ARD-AJ](#ard-aj)）。
 
 **代价。** 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。
 
@@ -188,7 +258,7 @@ last_verified: 2026-12-12
 
 ### ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限
 
-**原因。** design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（`skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。
+**原因。** design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（`skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的 spec 时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。
 
 **规则。** 一个 feature 的未决问题清单放在入口 design（`<f>-design.md`）的 `## Open Questions` 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 `open_questions` 报错。算行数上限时，每篇文档第一个 `## Open Questions` 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。
 
@@ -388,7 +458,7 @@ last_verified: 2026-12-12
 
 ### ARD-CW — 新增 sub-feature spec-cleanup：给 raw 和 research 加保留期
 
-**原因。** 用户 2026-12-12 说 `raw/` 和 `research/` 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在规格里。walter-worker 仓库也要清。
+**原因。** 用户 2026-12-12 说 `raw/` 和 `research/` 下的材料只增不减，占地方，看不过来；只该留能当证据的东西，结论和决定应该在 spec 里。walter-worker 仓库也要清。
 
 **规则。** 超过三个月、没有被引用的内容定期清掉；删之前出清单，人确认后才删。九条细则是 sub-feature 自己的 ARD-A 到 ARD-I，见 [spec-cleanup decision-history](../features/spec-cleanup/decision-history/spec-cleanup-decision-history.md)。
 
@@ -490,7 +560,7 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 
 **规则。** git 钩子是 git 在提交时自动运行的脚本。一次提交里有 `docs/features/` 下的 spec 文档时（新增、修改、改名、删除都算；`raw/` 下的不算；只改了开头 `version:` 一行的也不算，重建 skill 时脚本会改这一行），钩子检查两件事，缺一件就拦下这次提交。第一，这篇文档所在的 feature 或它的上级 feature 有地图（`raw/state/wayfinder/map.md`，开头有 `phase:` 一行）。`docs/state/` 下的地图不算：feature 目录建好以后，地图应该已经移进去。第二，提交说明里有一行 `Spec-Review:`，后面写审查报告的路径（报告在某个 `raw/review/` 目录下），或者写 `skipped by user`。用户说不跑审查时，记录写在这一行，不再记进地图：地图不提交，事后看不到，换工作目录也会丢。合并、cherry-pick、rebase 进行中的提交不查，它们重放的是已经查过的提交。只有用户明确说可以时，才用 `git commit --no-verify` 绕过钩子；AI 不能自己决定绕过。另外，spec-write 动笔前先启动 wayfinder，建或读地图。
 
-现状：钩子只在本仓库生效，见 impl-plan 的 IMPL-AG。每个克隆要先运行一次 `git config core.hooksPath tools/git-hooks`。别的仓库怎么启用，在 IMPL-AF 里定。
+现状：钩子只在本仓库生效，见 impl-plan 的 IMPL-AG。每个克隆要先运行一次 `git config core.hooksPath tools/git-hooks`。别的仓库怎么启用，见 [ARD-DU](#ard-du)。
 
 已知的漏洞：钩子只查地图和审查记录在不在，不查内容；`git commit --amend` 不带新改动时不会再查；新建的工作目录里没有地图，要重新建。
 
@@ -506,9 +576,9 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 
 **原因。** 作者的另一个仓库 `~/project/stock`（放英伟达研究，下面叫 stock 仓库）里没有检查脚本，2026-11-26 是用本仓库的脚本去查的。建站脚本（`tools/build_sdd_site.py`，把 markdown 生成 spec 网站）是复制过去再手工改的，两份已经不一样。用户 2026-11-27 确认改掉这种做法。
 
-**规则。** 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置由 IMPL-AF 定），对着自己的 `docs/` 检查和生成，不把脚本复制进自己的仓库。
+**规则。** 检查脚本、建站脚本和它们依赖的文件，随 SDD 的 skill 一起安装。别的仓库直接运行 skill 安装目录里的那一份（目录的位置见 [ARD-DU](#ard-du)），对着自己的 `docs/` 检查和生成，不把脚本复制进自己的仓库。
 
-现状：还没做，见 impl-plan 的 IMPL-AF。parent design 的 DSGN-D 仍然写着脚本在 `tools/`，等 IMPL-AF 做完时一起改。做完之前，别的仓库可以用本仓库的 `tools/run_spec_checks.py` 加上自己的目录来检查。
+现状：已经能这样用（IMPL-AF）。目录在哪里、钩子怎么启用，由 [ARD-DU](#ard-du) 定。stock 仓库里复制的那几份脚本还没有删，要在那个仓库里删。
 
 **放弃的方案。** 每个仓库各放一份脚本：改一处要同步很多处，而且已经出现了不一致。
 
@@ -1296,73 +1366,77 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-09-25 | Initial creation; records the SDD standard's adoption and the two-spec exception |
-| 2026-10-30 | Added a path-update note after the feature was split into sub-features |
-| 2026-10-30 | Added decisions ARD-J–ARD-N from the PRD revision: five stages, small edits, existing-skill blind spots, two deferrals |
-| 2026-11-03 | 旧数字 ID → `ARD-A`–`ARD-N`; Log 倒序；格式对齐 document-standard **DSGN-E**/**DSGN-J** |
-| 2026-11-03 | ARD-O–ARD-S：skill 命名、review 边界、测试位置、eval 评分与门槛、gold 版本化 |
-| 2026-11-03 | ARD-T：移除 wayfinder-import sub-feature 树 |
-| 2026-11-03 | ARD-U：spec-pipeline 编排；Map interview；state 两阶段 |
-| 2026-11-04 | ARD-V–ARD-X：非软件难题留在本 PRD；可读性由本科程序员 LLM 打分；执行以 mock MCP log 为交付 |
-| 2026-11-04 | ARD-Y：Map 拆分以一人 20 小时为界，估算和评判由 AI 做 |
-| 2026-11-04 | ARD-Z：PRD 五项写明或 not apply；design 与 decision history 都在才进 Downstream |
-| 2026-11-04 | PRD-F 关闭 ARD-M 的延期：按 history 时间，否则问用户。无新 ARD（A–Z 已用完） |
-| 2026-11-04 | ARD-AA–AI：PRD-F 关闭、4 skill、文档标准、eval、非软件映射、未定义项、自动收敛、reader、restructure 授权 |
-| 2026-11-07 | ARD-AJ：入口改为 spec-write 与 spec-review；标准两份文档；organize 与 pipeline 不再是入口 |
-| 2026-11-07 | ARD-U 划掉并链到 ARD-AJ；四阶段名称留在 pipeline-design 作参考 |
-| 2026-11-07 | ARD-AK：手写 HTML 用 spec-source 与 sha256；不一致则 paired_html_stale |
-| 2026-11-07 | ARD-AL：audience 只允许 internal 或 external；缺省不算失败 |
-| 2026-11-07 | ARD-AM–BE：步骤号、tracker、锚点、commit、图、外部 gold（逐字稿） |
-| 2026-11-07 | 保留 ARD-O 旧锚点（ARD-AP） |
-| 2026-11-07 | ARD-BF：spec HTML 统一放 docs/book/html/，目录与 features 同构 |
-| 2026-11-07 | ARD-BG：全站一份目录；feature 页左目录右正文 |
-| 2026-11-18 | ARD-BH：交付只有 spec-write 与 spec-review |
-| 2026-11-18 | ARD-BI：左侧栏 1–6 加 10 sub-feature |
-| 2026-11-18 | ARD-BJ：gold spec 就是这套 spec-driven-development |
-| 2026-11-20 | ARD-BK–BO：授权本次大改；gold 改回 iPhone 案例（推翻 ARD-BJ）；删除线只在 decision-history；规则分 MUST 与 NICE；可读性成为通过条件 |
-| 2026-11-20 | 全文改为中文；Evidence Appendix 改为与 Log 同序，补齐 ARD-M、ARD-N 与 ARD-AM 之后各条的原因；每条加短锚点，旧英文锚点保留（ARD-AP）；Path Update 说明旧路径已重新使用（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：ARD-BP–BT（改动上限两条都要满足、六种文档都可拆分篇、PIPE 子条款改字母、允许中英文混合、重申 ARD-U/V 仍有效的部分）；划掉 ARD-AH、ARD-F、ARD-K；ARD-J 的「阶段」改称「文档」；跨 feature 的编号补上 feature 名 |
-| 2026-11-24 | ARD-CC：spec bundle 版本戳（审查 F7 选方案一） |
-| 2026-11-24 | Evidence Appendix 的 ARD-CB 移到 ARD-CA 前，与 Log 同序；ARD-CA、ARD-CB 改写成完整句子 |
-| 2026-11-24 | 划掉 ARD-AF，由 ARD-CC 重述仍有效的部分 |
-| 2026-11-24 | ARD-CD：GitHub Pages 发布，删除 6 个从首页点不到的旧页面 |
-| 2026-11-24 | ARD-BO 的放弃方案改正对 ISO 24495-1 的描述（审查 F16） |
-| 2026-11-24 | 补记 2026-11-20 的 Log 变化：新增 ARD-BU 到 ARD-CB；划掉 ARD-BH、ARD-BE、ARD-AW、ARD-BK（各自链到推翻它的 ARD） |
-| 2026-11-24 | 新增 ARD-CE 到 ARD-CL；划掉 ARD-CC、ARD-BX、ARD-BP、ARD-BT、ARD-BU（各自链到推翻它的 ARD） |
-| 2026-11-24 | 第 8 轮审查后：划掉 ARD-AD，由 ARD-CJ 重述并写明范围；ARD-CE 写明挪出内容算修改；ARD-CH 地图改为目录、阻塞以 QUES 为准；ARD-CK 写明五个 SKILL.md |
-| 2026-11-24 | 第 9 轮审查后：ARD-CK、ARD-CJ、ARD-CH 补全被划掉条目里仍有效的部分；ARD-CJ 写明 claude_audit 何时保留 |
-| 2026-11-24 | 第 10 轮审查后：ARD-CA 补上对 ARD-BE 的重述 |
-| 2026-11-24 | 第 11 轮审查后：ARD-CA 的重述分清 MUST 和 NICE，补上节点和连线上限 |
-| 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
-| 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
-| 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
-| 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |
-| 2026-11-27 | 新增 ARD-CO：研究类文档的六条补充规则 |
-| 2026-11-27 | 新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制 |
-| 2026-11-27 | 审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头 |
-| 2026-12-05 | 新增 ARD-CQ：提交前的两条规则由 git 钩子检查 |
-| 2026-12-05 | 审查后：ARD-CQ 的原因只写核对到的事实；规则写明删除也算、地图和报告的要求、谁能绕过；补上已知的漏洞 |
-| 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
-| 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |
-| 2026-12-06 | 新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条 |
-| 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
-| 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
-| 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
-| 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
-| 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
-| 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
-| 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
-| 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
-| 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
-| 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
-| 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
-| 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
-| 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
-| 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
-| 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
-| 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
-| 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
-| 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格 |
-| 2026-12-26 | 新增 ARD-DM：左侧目录默认全部收起 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-09-25 | Initial creation; records the SDD standard's adoption and the two-spec exception |
+| — | 2026-10-30 | Added a path-update note after the feature was split into sub-features |
+| — | 2026-10-30 | Added decisions ARD-J–ARD-N from the PRD revision: five stages, small edits, existing-skill blind spots, two deferrals |
+| — | 2026-11-03 | 旧数字 ID → `ARD-A`–`ARD-N`; Log 倒序；格式对齐 document-standard **DSGN-E**/**DSGN-J** |
+| — | 2026-11-03 | ARD-O–ARD-S：skill 命名、review 边界、测试位置、eval 评分与门槛、gold 版本化 |
+| — | 2026-11-03 | ARD-T：移除 wayfinder-import sub-feature 树 |
+| — | 2026-11-03 | ARD-U：spec-pipeline 编排；Map interview；state 两阶段 |
+| — | 2026-11-04 | ARD-V–ARD-X：非软件难题留在本 PRD；可读性由本科程序员 LLM 打分；执行以 mock MCP log 为交付 |
+| — | 2026-11-04 | ARD-Y：Map 拆分以一人 20 小时为界，估算和评判由 AI 做 |
+| — | 2026-11-04 | ARD-Z：PRD 五项写明或 not apply；design 与 decision history 都在才进 Downstream |
+| — | 2026-11-04 | PRD-F 关闭 ARD-M 的延期：按 history 时间，否则问用户。无新 ARD（A–Z 已用完） |
+| — | 2026-11-04 | ARD-AA–AI：PRD-F 关闭、4 skill、文档标准、eval、非软件映射、未定义项、自动收敛、reader、restructure 授权 |
+| — | 2026-11-07 | ARD-AJ：入口改为 spec-write 与 spec-review；标准两份文档；organize 与 pipeline 不再是入口 |
+| — | 2026-11-07 | ARD-U 划掉并链到 ARD-AJ；四阶段名称留在 pipeline-design 作参考 |
+| — | 2026-11-07 | ARD-AK：手写 HTML 用 spec-source 与 sha256；不一致则 paired_html_stale |
+| — | 2026-11-07 | ARD-AL：audience 只允许 internal 或 external；缺省不算失败 |
+| — | 2026-11-07 | ARD-AM–BE：步骤号、tracker、锚点、commit、图、外部 gold（逐字稿） |
+| — | 2026-11-07 | 保留 ARD-O 旧锚点（ARD-AP） |
+| — | 2026-11-07 | ARD-BF：spec HTML 统一放 docs/book/html/，目录与 features 同构 |
+| — | 2026-11-07 | ARD-BG：全站一份目录；feature 页左目录右正文 |
+| — | 2026-11-18 | ARD-BH：交付只有 spec-write 与 spec-review |
+| — | 2026-11-18 | ARD-BI：左侧栏 1–6 加 10 sub-feature |
+| — | 2026-11-18 | ARD-BJ：gold spec 就是这套 spec-driven-development |
+| — | 2026-11-20 | ARD-BK–BO：授权本次大改；gold 改回 iPhone 案例（推翻 ARD-BJ）；删除线只在 decision-history；规则分 MUST 与 NICE；可读性成为通过条件 |
+| — | 2026-11-20 | 全文改为中文；Evidence Appendix 改为与 Log 同序，补齐 ARD-M、ARD-N 与 ARD-AM 之后各条的原因；每条加短锚点，旧英文锚点保留（ARD-AP）；Path Update 说明旧路径已重新使用（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：ARD-BP–BT（改动上限两条都要满足、六种文档都可拆分篇、PIPE 子条款改字母、允许中英文混合、重申 ARD-U/V 仍有效的部分）；划掉 ARD-AH、ARD-F、ARD-K；ARD-J 的「阶段」改称「文档」；跨 feature 的编号补上 feature 名 |
+| — | 2026-11-24 | ARD-CC：spec bundle 版本戳（审查 F7 选方案一） |
+| — | 2026-11-24 | Evidence Appendix 的 ARD-CB 移到 ARD-CA 前，与 Log 同序；ARD-CA、ARD-CB 改写成完整句子 |
+| — | 2026-11-24 | 划掉 ARD-AF，由 ARD-CC 重述仍有效的部分 |
+| — | 2026-11-24 | ARD-CD：GitHub Pages 发布，删除 6 个从首页点不到的旧页面 |
+| — | 2026-11-24 | ARD-BO 的放弃方案改正对 ISO 24495-1 的描述（审查 F16） |
+| — | 2026-11-24 | 补记 2026-11-20 的 Log 变化：新增 ARD-BU 到 ARD-CB；划掉 ARD-BH、ARD-BE、ARD-AW、ARD-BK（各自链到推翻它的 ARD） |
+| — | 2026-11-24 | 新增 ARD-CE 到 ARD-CL；划掉 ARD-CC、ARD-BX、ARD-BP、ARD-BT、ARD-BU（各自链到推翻它的 ARD） |
+| — | 2026-11-24 | 第 8 轮审查后：划掉 ARD-AD，由 ARD-CJ 重述并写明范围；ARD-CE 写明挪出内容算修改；ARD-CH 地图改为目录、阻塞以 QUES 为准；ARD-CK 写明五个 SKILL.md |
+| — | 2026-11-24 | 第 9 轮审查后：ARD-CK、ARD-CJ、ARD-CH 补全被划掉条目里仍有效的部分；ARD-CJ 写明 claude_audit 何时保留 |
+| — | 2026-11-24 | 第 10 轮审查后：ARD-CA 补上对 ARD-BE 的重述 |
+| — | 2026-11-24 | 第 11 轮审查后：ARD-CA 的重述分清 MUST 和 NICE，补上节点和连线上限 |
+| — | 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
+| — | 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
+| — | 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
+| — | 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |
+| — | 2026-11-27 | 新增 ARD-CO：研究类文档的六条补充规则 |
+| — | 2026-11-27 | 新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制 |
+| — | 2026-11-27 | 审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头 |
+| — | 2026-12-05 | 新增 ARD-CQ：提交前的两条规则由 git 钩子检查 |
+| — | 2026-12-05 | 审查后：ARD-CQ 的原因只写核对到的事实；规则写明删除也算、地图和报告的要求、谁能绕过；补上已知的漏洞 |
+| — | 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
+| — | 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |
+| — | 2026-12-06 | 新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条 |
+| — | 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
+| — | 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
+| — | 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
+| — | 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
+| — | 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
+| — | 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
+| — | 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
+| — | 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
+| — | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
+| — | 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
+| — | 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
+| — | 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
+| — | 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
+| — | 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
+| — | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
+| — | 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
+| — | 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
+| — | 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有 spec |
+| — | 2026-12-26 | 新增 ARD-DM：左侧目录默认全部收起 |
+| — | 2026-12-26 | 新增 ARD-DU：脚本留在 `tools/` 随 plugin 安装，对着当前仓库工作，提交钩子由用户打开（agent 定的）；ARD-CP、ARD-CQ 的现状跟着改 |
+| — | 2026-12-26 | 新增 ARD-DN（三段版本号，一律叫 spec）和 ARD-DO（决定写明依赖，被依赖的变了就点名） |
+| — | 2026-12-26 | 新增 ARD-DV：什么算没解释的词（agent 定的） |
+| 1.0.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

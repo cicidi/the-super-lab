@@ -9,12 +9,12 @@ last_verified: 2026-12-25
 
 # Spec Checks — 决策记录
 
-本篇记录规格检查、评测和闸门这三块里，属于本 feature 自己、现在还生效的决定。
+本篇记录 spec 检查、评测和闸门这三块里，属于本 feature 自己、现在还生效的决定。
 需求见 [PRD](../prd/spec-checks-prd.md)，设计见 [design](../design/spec-checks-design.md)。
 每一条的出处都是一个 commit，2026-12-25 按 commit `660a6b1` 核对过；没有为了解释代码而编造的决定。
 出处里找不到的事写 UNKNOWN，并写明要问谁、问什么。
 
-这三块里还有很多做法，是 spec-driven-development（下面叫 SDD，本仓库先写规格再开发的那套做法）或 skill-factory 定下的。
+这三块里还有很多做法，是 spec-driven-development（下面叫 SDD，本仓库先写 spec 再开发的那套做法）或 skill-factory 定下的。
 它们不是本 feature 的决定，所以不进下面的 Decision Log；最后一节的表只列出它们在哪里，规则和理由留在原处。
 
 本篇用到的几个词：ARD 是一条决定的编号前缀。
@@ -102,15 +102,15 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | 测试和工具放在哪 | SDD 的 [ARD-Q](../../../decision-history/spec-driven-development-decision-history.md#ard-q) | 范围分篇的 DSGN-X |
 | 评测的两个分数 | SDD 的 [ARD-R](../../../decision-history/spec-driven-development-decision-history.md#ard-r) | 评测分篇的 DSGN-N |
 | 外部的参照 spec | SDD 的 [ARD-BD](../../../decision-history/spec-driven-development-decision-history.md#ard-bd) | 评测分篇的 DSGN-L |
-| 规则分 MUST 和 NICE 两级 | SDD 的 [ARD-BN](../../../decision-history/spec-driven-development-decision-history.md#ard-bn) | 规格检查分篇的 DSGN-C |
+| 规则分 MUST 和 NICE 两级 | SDD 的 [ARD-BN](../../../decision-history/spec-driven-development-decision-history.md#ard-bn) | spec 检查分篇的 DSGN-C |
 | 判分跑几次、几票算数、谁来核对 | SDD 的 [ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj) | 评测分篇的 DSGN-M |
 | 改 spec 的提交要带的两行 | SDD 的 [ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq) 和 [ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct) | 闸门分篇的 DSGN-S |
 | 只改任务状态和测试结果的提交 | SDD 的 [ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de) | 闸门分篇的 DSGN-S |
 | spec 网站在哪里部署 | SDD 的 [ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da) | 闸门分篇的 DSGN-V |
 | 本机的功能开关 | SDD 的 [ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) | 评测分篇的 DSGN-K 和 DSGN-M |
 | 判分用哪个模型、怎么调用 | SDD 的 [ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg) | 评测分篇的 DSGN-M 和 DSGN-Q |
-| 流程图代码和行数上限 | SDD 的 [ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh) | 规格检查分篇的 DSGN-D |
-| 未决问题清单放哪里、算不算行数 | SDD 的 [ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj) | 规格检查分篇的 DSGN-D |
+| 流程图代码和行数上限 | SDD 的 [ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh) | spec 检查分篇的 DSGN-D |
+| 未决问题清单放哪里、算不算行数 | SDD 的 [ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj) | spec 检查分篇的 DSGN-D |
 | skill 检查脚本，以及它进 CI 和 `pre-commit` 钩子 | skill-builder 的 [ARD-K](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k) 和 [ARD-L](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-l) | 闸门分篇的 DSGN-W 和 DSGN-S |
 | skill 检查脚本后来加的检查项 | skill-builder 的 [ARD-M](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m) 和 [ARD-N](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)；skill-factory 的 [ARD-I](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-i) 和 [ARD-J](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j) | 闸门分篇的 DSGN-W |
 

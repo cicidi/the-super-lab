@@ -1,7 +1,10 @@
 """ARD-CJ: 5 judge runs, 4 must agree; non-pass items leave room for Claude's audit."""
 
+import json
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 import judge_claude as j  # noqa: E402
@@ -92,3 +95,41 @@ def test_another_features_index_row_does_not_change_the_corpus(tmp_path, monkeyp
     assert j.corpus() != before
     index.write_text(sdd + "- [More](features/spec-driven-development/design/z.md)\n", encoding="utf-8")
     assert j.corpus() != before
+
+
+def test_the_judge_is_told_that_index_is_an_excerpt(tmp_path, monkeypatch):
+    index, other = tmp_path / "INDEX.md", tmp_path / "other.md"
+    monkeypatch.setattr(j, "INDEX", index)
+    monkeypatch.setattr(j, "ROOT", tmp_path)
+    monkeypatch.setattr(j, "corpus_files", lambda: [index, other])
+    index.write_text("# Index\n- [PRD](features/spec-driven-development/prd/x.md)\n", encoding="utf-8")
+    other.write_text("# Other\n", encoding="utf-8")
+    text = j.corpus()
+    head, body = text.split("FILE: INDEX.md (2 lines) =====\n")
+    note = body.split("# Index\n")[0]
+    assert "EXCERPT" in note and "not evidence that a document is unlisted" in note
+    assert text.count("EXCERPT") == 1  # only INDEX is cut; every other file is whole
+def test_the_prompt_carries_the_text_of_every_rule():
+    prompt = j.build_prompt("", "must")
+    for item in j.load_registry():
+        assert json.dumps(item["text"], ensure_ascii=False) in prompt, item["id"]
+
+
+def test_an_answer_without_items_is_refused_and_writes_nothing(monkeypatch, tmp_path):
+    monkeypatch.setattr(j, "OUT_MUST", tmp_path / "must.yaml")
+    monkeypatch.setattr(j.claude_cli, "available", lambda: True)
+    monkeypatch.setattr(sys, "argv", ["judge_claude.py", "--runs", "1"])
+    for answer in ({"items": []}, {"verdicts": [{"id": "MUST-A"}]}):
+        monkeypatch.setattr(j, "call", lambda prompt, answer=answer: answer)
+        with pytest.raises(SystemExit, match="no items list"):
+            j.main()
+    assert not j.OUT_MUST.exists()
+
+
+def test_the_strict_mode_is_off_until_its_switch_is_on(monkeypatch, tmp_path):
+    monkeypatch.setattr(j.Path, "home", lambda: tmp_path)
+    assert j.LENIENT in j.build_prompt("", "must")
+    (tmp_path / ".coworker").mkdir()
+    (tmp_path / ".coworker/flags.json").write_text('{"judge-strict": true}', encoding="utf-8")
+    prompt = j.build_prompt("", "must")
+    assert j.LENIENT not in prompt and "the rule is applied, not merely written down" in prompt

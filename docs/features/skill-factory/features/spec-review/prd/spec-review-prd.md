@@ -10,23 +10,23 @@ last_verified: 2026-12-26
 # spec-review — 需求
 
 本篇写 `spec-review` 这个 skill 要做到什么。skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent 怎么做一类事。
-本篇的内容来自 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)和 SDD 已有的决定，没有新的需求；整理成单独一份规格是 2026-12-26 做的（[ARD-A](../decision-history/spec-review-decision-history.md#ard-a)）。
+本篇的内容来自 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)和 SDD 已有的决定，没有新的需求；整理成单独一份 spec 是 2026-12-26 做的（[ARD-A](../decision-history/spec-review-decision-history.md#ard-a)）。
 实现见 [design](../design/spec-review-design.md)，决策见 [decision-history](../decision-history/spec-review-decision-history.md)。
-SDD 指 spec-driven-development 这个 feature，本仓库先写规格再写代码的那套做法；术语见 [SDD 的术语表](../../../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
+SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代码的那套做法；术语见 [SDD 的术语表](../../../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
 ## Overview
 
-一个只看不改的 skill，分两条路：设计审查在动手之前挑出规格的问题，完成审查对照验收标准检查做完的工作。
+一个只看不改的 skill，分两条路：设计审查在动手之前挑出 spec 的问题，完成审查对照验收标准检查做完的工作。
 它是 SDD 交付的 skill，服务于 SDD 的 [PRD](../../../../spec-driven-development/prd/spec-driven-development-prd.md)。
 
 ## Goals and Success Metrics
 
-目标：作为写规格的人，我想在提交之前知道哪里有严重的问题，并拿到修改建议。
+目标：作为写 spec 的人，我想在提交之前知道哪里有严重的问题，并拿到修改建议。
 成功指标：由 SDD 的 [test-plan](../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.md) 规定，本篇不另立。
 
 ## User Stories
 
-- 作为写规格的人，我想在提交之前知道哪里有严重的问题，并拿到修改建议。
+- 作为写 spec 的人，我想在提交之前知道哪里有严重的问题，并拿到修改建议。
 - 作为用户，我想一次只回答一个问题，并且不用讨论小问题。
 - 作为用户，我想在验收时看到每条标准的证据，这样我知道是真的做完了。
 
@@ -58,6 +58,7 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写规格再写代�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

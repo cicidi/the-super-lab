@@ -10,6 +10,7 @@ last_verified: 2026-12-25
 # import-media — 把 GoPro 和 Google Takeout 的照片视频导入照片盘
 
 本篇说明 `import-media` 这个 skill 现在怎么工作。
+需求见 [PRD](../prd/import-media-prd.md)，决策见 [decision-history](../decision-history/import-media-decision-history.md)。
 源文件：`personal-skills/import-media/SKILL.md` 和它旁边的脚本 `import_media.py`。
 这个 skill 在 2026-12-25 提交进仓库。提交前，照片盘和日志目录的位置从两个文件里拿掉，改由环境变量或本机的配置文件给出（DSGN-B）。
 本篇是从这两个文件反过来写成的；两个文件没有说的事，写 UNKNOWN。
@@ -51,10 +52,10 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 
 ## Design
 
-**DSGN-A 何时用，何时不用。** 用户接上了 GoPro、Drive 里到了新的 Takeout 包、或者用户要做定期导入时用（SKILL.md 的 When to Use 一节）。
+**DSGN-A 何时用，何时不用。** 用户接上了 GoPro、Drive 里到了新的 Takeout 包、或者用户要做定期导入时用（PRD-A；SKILL.md 的 When to Use 一节）。
 整理、去重或改名照片库，不用，那是照片库项目的事。要腾出相机或 Drive 的空间，不用，本 skill 从不删除。
 从手机或别的相机导入，也不用：只支持 GoPro 和 Takeout（When NOT to Use 一节）。
-用户点名了一个来源，就只跑那一个；用户要做定期导入而没有点名，两个都跑，先 GoPro，后 Takeout（QUES-E）。
+用户点名了一个来源，就只跑那一个；用户要做定期导入而没有点名，两个都跑，先 GoPro，后 Takeout（PRD-I、ARD-G、QUES-E）。
 
 **DSGN-B 文件放在哪里。** 下表是 SKILL.md 的 Where things go 一节，路径相对于照片盘或日志目录。
 
@@ -66,8 +67,8 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 | 运行日志 | 日志目录的 `import-<YYYY-MM-DD>.log` |
 | 清单（每个复制的文件一行，带 sha256） | 日志目录的 `import-manifest.tsv` |
 
-数据目录（照片盘上的 `data` 目录）和日志目录每台机器不同，仓库里不写。脚本先从环境变量 `IMPORT_MEDIA_DATA` 和 `IMPORT_MEDIA_LOGS` 读；没有，就读 `~/.config/import-media/env` 里 `NAME=value` 形式的行，值两边的引号不算在内；两处都没有，脚本退出并说明要设哪两个名字（QUES-A）。
-每次 GoPro 导入有自己的 `import-<日期>` 目录，因为相机清卡后会重复使用文件名。
+数据目录（照片盘上的 `data` 目录）和日志目录每台机器不同，仓库里不写。脚本先从环境变量 `IMPORT_MEDIA_DATA` 和 `IMPORT_MEDIA_LOGS` 读；没有，就读 `~/.config/import-media/env` 里 `NAME=value` 形式的行，值两边的引号不算在内；两处都没有，脚本退出并说明要设哪两个名字（PRD-H、ARD-E、QUES-A）。
+每次 GoPro 导入有自己的 `import-<日期>` 目录，因为相机清卡后会重复使用文件名（ARD-A）。
 `IMPORT_MEDIA_REMOTE` 是 Drive 文件夹，读法相同，默认值是 `gdrive:Takeout`（`import_media.py` 开头）。
 
 **DSGN-C 第 1 步：检查目标盘。** agent 对数据目录运行 `findmnt --target`，确认挂载选项以 `rw`（可读写）开头。
@@ -78,26 +79,26 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 试跑报告没有找到相机时，用 `lsusb` 查有没有 GoPro 设备（vendor id `2672`）。
 没有设备，说明相机没开、线只能充电、或者相机在另一种 USB 模式。读卡器里的卡可以用 `--source <卡的挂载点>`。
 `lsusb` 看得到设备而脚本仍找不到相机，说明相机接上了但没有挂载：请用户确认 USB Connection 是 MTP，再重新插一次。
-两种情况都把查到的告诉用户，并问：重试、改用读卡器，还是这次不导 GoPro；用户回答之后才再试跑（QUES-D）。
-试跑之后，agent 把最后一行给用户看：要复制的文件数、总大小、剩余空间。
+两种情况都把查到的告诉用户，并问：重试、改用读卡器，还是这次不导 GoPro；用户回答之后才再试跑（ARD-H、QUES-D）。
+试跑之后，agent 把最后一行给用户看：要复制的文件数、总大小、剩余空间（PRD-C）。
 真跑是同一条命令去掉 `--dry-run`；总大小超过几个 GB 时放到后台跑。SKILL.md 记了一个测得的速度：USB 2 上约 30 MB/s，所以 100 GB 大约一小时。
 最后读运行的最后一行，写着 `failed=0` 才可以报告成功。
 
 **DSGN-E 第 3 步：Google Takeout 的一次性设置。** 这一段由用户自己做，共三件事。
 第一，在 Google Takeout 里只选 Google Photos，delivery method 选 "Add to Drive"，file type 选 `.zip`。选定期导出（每 2 个月一次，共 1 年）后，新的包会自动送到 Drive。
 第二，在 Google Cloud console 建一个个人的 OAuth client，也就是让 `rclone` 以用户身份登录 Google 所用的一对 id 和 secret。要求是：项目启用 Google Drive API，OAuth consent screen 的 audience 选 "External" 并发布，credential 类型选 "Desktop app"。
-用个人 client 的理由写在 SKILL.md 里：`rclone` 共用的 client 正在停用，2026-12-12 Google 拒绝了一次通过它的登录，错误是 `Error 403: rate_limit_exceeded`。
+用个人 client 的理由写在 SKILL.md 里（ARD-C）：`rclone` 共用的 client 正在停用，2026-12-12 Google 拒绝了一次通过它的登录，错误是 `Error 403: rate_limit_exceeded`。
 第三，用这个 client 建只读的 Drive remote：`rclone config create gdrive drive scope=drive.readonly client_id=<id> client_secret=<secret>`。remote 是 `rclone` 里一个远端存储的配置名。
 这条命令会打开浏览器登录 Google，必须由用户在自己的终端里运行，这样 secret 不会进入对话。
 remote 已经存在但没有 token 时，`rclone config reconnect gdrive:` 重新登录一次。
 
 **DSGN-F 第 3 步：Google Takeout 的每次运行。** 先试跑：`python3 "${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py" takeout --dry-run`，它列出还没下载的包和这些包的总大小。
 agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所以一个包大约要占它两倍大小的空间。
-空间不够时不真跑：告诉用户需要多少、还剩多少，什么都不删，直接去第 4 步汇报（QUES-D）。
+空间不够时不真跑：告诉用户需要多少、还剩多少，什么都不删，直接去第 4 步汇报（ARD-H、QUES-D）。
 真跑是同一条命令去掉 `--dry-run`，放到后台跑：它下载新的 zip，再把每个 zip 解开一次。
 最后读运行的最后一行，写着 `failed_files=0` 才可以报告成功。
 
-**DSGN-G 第 4 步：汇报。** agent 按运行日志告诉用户：复制了多少文件、跳过了多少、失败的文件和原因、复制了多少字节、还剩多少空间，以及日志和清单的路径。
+**DSGN-G 第 4 步：汇报。** agent 按运行日志告诉用户：复制了多少文件、跳过了多少、失败的文件和原因、复制了多少字节、还剩多少空间，以及日志和清单的路径（PRD-G）。
 还要说明：照片库项目的 catalog（照片目录库）要重新扫描 `data/gopro` 和 `data/google-takeout`，新文件才会出现在照片库里。
 
 **DSGN-H 脚本的共同规则。** 脚本的用法是 `import_media.py gopro [--source DIR] [--dry-run]` 和 `import_media.py takeout [--dry-run]`。
@@ -106,7 +107,7 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 每条日志同时打印到屏幕和追加到当天的 `import-<日期>.log`。试跑时除了日志什么都不写。
 清单是一个 tab 分隔的文件，列是 `imported_at`、`source`、`src_path`、`dest_path`、`size`、`mtime`、`sha256`；文件不存在时先写表头。
 复制一个文件之前，目标盘的剩余空间必须不少于文件大小加 2 GiB，否则这个文件记为失败。
-每个文件先写成带 `.importing.part` 后缀的名字；核对通过后设好修改时间，在清单里加一行，最后才改成最终名字。清单写不进去，这个文件就算失败，不留在盘上：留下的话，下次会被跳过，清单里永远没有它。
+每个文件先写成带 `.importing.part` 后缀的名字；核对通过后设好修改时间，在清单里加一行，最后才改成最终名字。清单写不进去，这个文件就算失败（PRD-E），不留在盘上：留下的话，下次会被跳过，清单里永远没有它。
 目标位置有失效的链接时，也算已经存在，不替换。
 有文件失败时，脚本的 exit code 是 1；全部成功时是 0。
 
@@ -114,9 +115,9 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 没给时，脚本用 `gio` 挂载 MTP 或 gphoto2 设备，再找路径里带 gopro 字样的 `DCIM` 目录，最多找 10 次，每次间隔 1 秒。
 找不到相机，或者根目录下没有 `DCIM` 目录时，日志记 `no camera found`，exit code 是 1。
 `DCIM` 下读不了的文件夹，每个记一条 `FAILED`，算一个失败；中途消失的文件只算它自己失败。
-对 `DCIM` 下的每个文件，脚本先看 `data/gopro` 下是否已有文件名相同、大小相同、前 1 MiB 的 sha256 也相同的文件；有就记 `skip`，不再复制。所以留在卡上的旧文件不会被复制第二次。
+对 `DCIM` 下的每个文件，脚本先看 `data/gopro` 下是否已有文件名相同、大小相同、前 1 MiB 的 sha256 也相同的文件；有就记 `skip`，不再复制。所以留在卡上的旧文件不会被复制第二次（PRD-F）。
 这一批的目标路径已经存在时，记 `FAILED`，不覆盖。
-试跑时只记 `would copy`。真跑时用 `gio copy` 复制到 `.part`，`gio` 报错或大小和源文件不同，就删掉 `.part` 并记 `FAILED`。
+试跑时只记 `would copy`。真跑时用 `gio copy`（ARD-B）复制到 `.part`，`gio` 报错或大小和源文件不同，就删掉 `.part` 并记 `FAILED`。
 成功时算出副本的 sha256，在清单里加一行，改成最终名字，日志记 `copied`。
 最后一行以 `gopro done:` 开头，给出 `copied`（试跑时是 `would copy`）、总大小、`skipped`、`failed` 和 `free`。
 
@@ -125,12 +126,12 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 只有名字是 `takeout-*.zip` 的文件算作要导入的包。有 `.tgz` 或 `.tar.gz` 文件时，日志记一条 `WARNING`：这些文件被忽略，Takeout 要导出成 `.zip`。
 要下载的，是 Drive 上还不在 `zips/` 目录里的那些 zip。
 试跑时，对每个要下载的包记 `would download`，再记 `rclone size` 给出的这些包的总大小，exit code 是 0。
-真跑时用 `rclone copy` 加 `--immutable`，只下载同一批包；没有要下载的，就不运行它（QUES-F）。
+真跑时用 `rclone copy` 加 `--immutable`，只下载同一批包；没有要下载的，就不运行它（PRD-D、ARD-F、QUES-F）。
 下载失败，日志记 `rclone copy failed`，exit code 是 1。
 `rclone` 报成功而某个包不在 `zips/` 里，记一条 `FAILED`，算一个失败，`downloaded` 不算它。
 之后对 `zips/` 里每个旁边没有 `.extracted` 标记的 zip，按 DSGN-K 解开到 `takeout-<export time>` 目录（zip 文件名去掉末尾的序号）。
 一个 zip 本身读不出来（例如下载坏了），记一条 `FAILED`，算一个失败，接着解下一个 zip；要重新下载，先把坏的那个移走。
-一个 zip 的所有条目都没有失败，才在它旁边写下 `.extracted` 标记；有标记的 zip 以后不再解。
+一个 zip 的所有条目都没有失败，才在它旁边写下 `.extracted` 标记；有标记的 zip 以后不再解（PRD-F）。
 最后一行以 `takeout done:` 开头，给出 `downloaded`、`failed_files` 和 `free`。
 
 **DSGN-K 脚本：解开一个 zip。** 脚本逐个处理 zip 里的条目，目录条目直接跳过。
@@ -144,9 +145,9 @@ zip 没有给条目写日期时，修改时间用 1980-01-01，zip 格式里最�
 函数最后交回三个计数：复制的、跳过的、失败的。
 
 **DSGN-L 质量门和反模式。** SKILL.md 的 Quality Gates 一节有四条 MUST 和一条 NICE。
-MUST：真跑之前先试跑，并把试跑的汇总给用户看。
-MUST NOT：不得删除、移动或改名相机上、Drive 上或照片盘上的任何东西。
-MUST NOT：运行没有以 `failed=0` 结束时，不得说存储卡可以清空。
+MUST：真跑之前先试跑，并把试跑的汇总给用户看（PRD-C）。
+MUST NOT：不得删除、移动或改名相机上、Drive 上或照片盘上的任何东西（PRD-B）。
+MUST NOT：运行没有以 `failed=0` 结束时，不得说存储卡可以清空（PRD-G）。
 MUST：把日志里每一条 `FAILED` 行都报告给用户。
 NICE：GoPro 真跑之后再试跑一次，确认它报告没有剩下要复制的文件。
 反模式有三条：手工用 `cp` 或 `rsync` 复制（清单被跳过）；往已有的目录（例如 `data/gopro/DCIM`）里写，那些文件是照片库项目的源文件，必须保持原样；用 `unzip` 解 Takeout 的 zip（清单行和 `.extracted` 标记被跳过）。
@@ -556,11 +557,11 @@ flowchart TD
 ## Further Notes
 
 skill-factory 整体的设计见 [parent design](../../../design/skill-factory-design.md)。
-写本篇时，本 skill 没有 PRD，也没有 decision-history（QUES-B）。
+PRD 和 decision-history 是 2026-12-26 补写的，用户当初的原话和理由没有找到（QUES-B）。
 
 ## Alternatives Considered
 
-两个源文件只记了下面几个被放弃的做法；其他考虑过什么：UNKNOWN，因为没有 decision-history。
+两个源文件只记了下面几个被放弃的做法；其他考虑过什么：UNKNOWN，没有记录。
 
 从挂载路径直接读相机文件：没有采用，测得比 `gio copy` 慢约 20 倍（`import_media.py` 的注释）。
 用 `rclone` 共用的 OAuth client：没有采用，它正在停用，2026-12-12 的一次登录被拒绝（DSGN-E）。
@@ -596,7 +597,7 @@ Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | SKILL.md 和脚本原来写着某一台机器的绝对路径，仓库的约定不允许；怎么改？ | 已定：已改（2026-12-25）：两个文件里不再有路径，位置来自环境变量或 `~/.config/import-media/env`（DSGN-B） | cicidi | no |
-| QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | skill 已提交进仓库（用户 2026-12-25 决定）；PRD 和 decision-history 还没有，UNKNOWN。留着：PRD 和 decision-history 要写用户当初的原话和理由，源文件里没有，不能编 | cicidi | no |
+| QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | 已定（2026-12-26）：两篇都补上了，只写 design、git 历史和 SKILL.md 里有记录的事；用户当初的原话和理由没有找到，写 UNKNOWN。skill 提交进仓库是用户 2026-12-25 决定的（ARD-D） | cicidi | no |
 | QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 复制、核对和清单现在有自动测试，用文件夹代替相机和 Drive（`tests/test_import_media.py`）。留着：通过 MTP 找到并读真的相机，要接上相机才能测 | cicidi | no |
 | QUES-D | 两个分支 SKILL.md 没有写怎么走：`lsusb` 看得到设备而脚本仍找不到相机；Takeout 的剩余空间不够。要不要补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：补上。看得到设备：请用户确认 MTP 并重新插，再由用户选重试、读卡器或不导（DSGN-D）。空间不够：不真跑，告诉用户差多少（DSGN-F） | cicidi | no |
 | QUES-E | 一次导入，GoPro 和 Takeout 两个来源要不要都跑？`SKILL.md` 第 79 行 "### 2. GoPro" 和第 96 行 "### 3. Google Takeout" 依次排着，没有说什么时候只跑一个；脚本每次只收 `gopro` 或 `takeout` 中的一个（`import_media.py` 第 314 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：用户点名哪个就只跑哪个；要做定期导入而没有点名时两个都跑，没接相机时按 DSGN-D 问用户（DSGN-A） | cicidi | no |
@@ -611,12 +612,14 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-25 | 初版：按 SKILL.md 和 import_media.py 反写出 import-media 的 design；流程图在 Flow 一节 |
-| 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
-| 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
-| 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
-| 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |
-| 2026-12-26 | 脚本路径改用插件目录（skill-factory 的 ARD-O） |
-| 2026-12-26 | 已有的文件要大小和 CRC-32 都相同才跳过；坏的 zip 和坏的条目只算自己失败；没下载到的包和读不了的文件夹算失败；先记清单再改成最终名字；没有装的程序会说出来；配置值可以带引号；复制和清单有了自动测试（QUES-C） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-25 | 初版：按 SKILL.md 和 import_media.py 反写出 import-media 的 design；流程图在 Flow 一节 |
+| — | 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
+| — | 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
+| — | 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
+| — | 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |
+| — | 2026-12-26 | 脚本路径改用插件目录（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | 已有的文件要大小和 CRC-32 都相同才跳过；坏的 zip 和坏的条目只算自己失败；没下载到的包和读不了的文件夹算失败；先记清单再改成最终名字；没有装的程序会说出来；配置值可以带引号；复制和清单有了自动测试（QUES-C） |
+| — | 2026-12-26 | 补上 PRD 和 decision-history，各条款引用它们的编号；QUES-B 已定（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

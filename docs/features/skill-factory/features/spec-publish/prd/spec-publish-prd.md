@@ -9,7 +9,7 @@ last_verified: 2026-12-25
 
 # spec-publish — 需求
 
-本篇整理用户对 `spec-publish` 这个 skill 的需求。skill 已经在用，本篇是事后补写的规格（reverse spec）。
+本篇整理用户对 `spec-publish` 这个 skill 的需求。skill 已经在用，本篇是事后补写的 spec（reverse spec）。
 skill 指放在 `skills/<名字>/` 下、agent 按需读取的一份说明（SKILL.md）和它旁边的文件。
 agent 指读这份说明并照着做事的 AI 编程助手。
 实现见 [design](../design/spec-publish-design.md)，决策的来由见 [decision-history](../decision-history/spec-publish-decision-history.md)。
@@ -24,7 +24,7 @@ SKILL.md 在 2026-12-13 改过三次（commit `3da0c77`、`e36934e` 和合并提
 
 ## Overview
 
-用户的每个项目都有自己的 spec 站点：一组由 markdown 规格文档生成的 HTML 页面，入口是 `<项目>/docs/book/html/index.html`。
+用户的每个项目都有自己的 spec 站点：一组由 markdown spec 文档生成的 HTML 页面，入口是 `<项目>/docs/book/html/index.html`。
 用户要从一个地方进到所有项目的站点，并且不搬动这些文件。
 用户原话："我的所有spec 显得文档, 都统一发布,在project 下一个主页……每一个project 网页一层 每个project 一个spec , link 到我的spec html 不要改他们的文件位置"（用户 2026-12-06，会话 27f2734d）。
 现在的做法是把 spec 站点部署在本机，和 coworker dashboard 用同一个网站（SKILL.md:23-24）。
@@ -35,7 +35,7 @@ walter-worker 是作者的另一个项目，不在本仓库；第 3 步用的链
 网站只链接到各项目自己的 `docs/book/html`，什么都不复制（SKILL.md:26-27）。
 2026-12-06 的第一版做法不同：旧脚本在 `~/project/index.html` 写一个主页，再由 `127.0.0.1:8098` 上单独的服务器提供（commit `545f6f8`）。
 2026-12-13 起改成现在的地址，原因记在 [SDD 的 ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)。
-SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。
+SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的那套做法。
 旧脚本在 2026-12-25 删除（decision-history 的 ARD-D）；在那以前 SKILL.md 说它和 8098 上的页面是以前的做法，已经停用（SKILL.md:74-75）。
 
 ## Goals and Success Metrics
@@ -84,7 +84,7 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 主检出里有没提交的改动，或者它不在默认分支上时，agent 停下并告诉用户（design 的 QUES-I）。
 SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"这一句只在 SKILL.md 里，用户有没有单独要求过，属于 UNKNOWN。
 
-**PRD-F 发布前问页面是否要重建。** 在有 `tools/build_sdd_site.py` 的仓库里，如果 `docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新，agent 先问用户要不要重建（SKILL.md:46-48）。
+**PRD-F 发布前问页面是否要重建。** 在有 `docs/features/` 的仓库里，如果那里的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面，agent 先问用户要不要重建（SKILL.md:46-48）。
 这一步出自 SKILL.md；用户有没有单独要求过，属于 UNKNOWN。
 
 **PRD-G 在 linked worktree 里只重建那里的页面。** 在 linked worktree 里运行本 skill 时，`/specs/` 不参与（SKILL.md:50）。
@@ -111,7 +111,7 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 ## Out of Scope
 
 写或改 spec 的 markdown 不归本 skill，那是 spec-write 的事（SKILL.md:37）。
-生成 spec 站点的建站脚本不归本 skill：站点由各仓库自己的 `tools/build_sdd_site.py` 生成，本 skill 只在页面过期时问用户要不要运行它（PRD-F、PRD-G）。
+生成 spec 站点的建站脚本不归本 skill：站点由随 the-super-lab 安装的 `tools/build_sdd_site.py` 生成（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)），本 skill 只在页面过期时问用户要不要运行它（PRD-F、PRD-G）。
 `/specs/` 这个网站和链接脚本都属于 walter-worker 项目，不在本仓库里（SKILL.md:54-61）。
 本 skill 不部署到 GitHub Pages（PRD-C），也不替用户决定把站点公开（PRD-L）。
 网站不显示 linked worktree 里的站点（PRD-D）。
@@ -129,11 +129,13 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的代码和会话 27f2734d、8f2adb13 的用户原话补写 spec-publish 的 PRD |
-| 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
-| 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
-| 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
-| 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |
-| 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的代码和会话 27f2734d、8f2adb13 的用户原话补写 spec-publish 的 PRD |
+| — | 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
+| — | 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
+| — | 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
+| — | 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |
+| — | 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | PRD-F：有 `docs/features/` 的仓库都问，不再要求仓库自己有建站脚本（SDD 的 ARD-DU，agent 定的） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -21,7 +21,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 | ARD-AA | 2026-12-26 | 线上问题：用户看过根因并同意后，可以改本地代码，不提交，不碰线上。无人在场时，夹在请求里的选择不比较，交回给用户 |
 | ARD-Z | 2026-12-26 | 说明方法、依据和先查哪里的那一行，写在方法确定之后第一条回复的最上面；查资料途中不再要求 |
 | ARD-Y | 2026-12-26 | 分流简化：找出每个目的；点名只管一个目的；信息不够合成一步，先问对象；访谈和比较方案按用户要推荐还是要理清想法分；五张分流图重画成两张 |
-| ARD-X | 2026-12-26 | 规格目录由 find-unknowns 改名为 research，和 skill 同名 |
+| ARD-X | 2026-12-26 | spec 目录由 find-unknowns 改名为 research，和 skill 同名 |
 | ARD-W | 2026-12-12 | spec-review 提出、agent 按推荐写入的规则：无人在场是运行条件；公开查询不带内部信息；访谈深浅两档；写文件前查忽略规则；停止标准怎么估 |
 | ARD-V | 2026-12-12 | `research` 的描述开头写触发词，用户设置里显示它的描述，保证请求能进到这个入口 |
 | ARD-U | 2026-12-12 | 比较方案先轻后重：默认只给推荐和取舍，用户要设计文档时才写文档 |
@@ -97,7 +97,7 @@ agent 补的细节，用户没有逐条确认：第一次请求里的「按你�
 
 理由：用户 2026-12-26 的原话是「spec 改成research 不叫find unknow」。这句话由另一个 Claude 会话（名为 Research skill 当前版本）转来，本条的作者没有直接看到。
 当初不用 research，是因为它和 `docs/features/discovery-research` 撞车（[ARD-L](#ard-l)）；那个目录已经删除（[skill-factory 的 ARD-M](../../../decision-history/skill-factory-decision-history.md#ard-m)），这个理由不再成立。
-代价：规格检查仍会报 research 和 `youtube-research` 撞名，因为前一个名字的词全在后一个里面。这一对加进了 `tools/run_spec_checks.py` 的例外清单 `COLLISION_ALLOW`，是 agent 加的。
+代价：spec 检查仍会报 research 和 `youtube-research` 撞名，因为前一个名字的词全在后一个里面。这一对加进了 `tools/run_spec_checks.py` 的例外清单 `COLLISION_ALLOW`，是 agent 加的。
 旧记录和 tracker 上写的 find-unknowns 就是现在的 research，编号没有变。
 
 ### ARD-W
@@ -162,7 +162,7 @@ memory skill 不搬进来，是因为它只是 `coworker memory` 命令的包装
 这取代了 QUES-I 原来的答案“各写一套，只共用入口”。领域建模留作可选步骤，调用独立的 domain-modeling skill。
 被否决的方案：三个都保留，由入口分流；只留 grilling 两个，删掉 research 里的发现未知访谈。
 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17 的 Notes。
-**后来的修改。** 问多深由一条规则改成两档：只为和用户对齐的访谈问到理解一致，为规格做的访谈按改错的代价停（[ARD-W](#ard-w)）。
+**后来的修改。** 问多深由一条规则改成两档：只为和用户对齐的访谈问到理解一致，为 spec 做的访谈按改错的代价停（[ARD-W](#ard-w)）。
 
 ### ARD-P
 
@@ -216,7 +216,7 @@ B5 在有 `docs/features/spec-driven-development/` 的仓库里交给 spec-write
 
 理由：SDD 的命名规则（[document-standard 的 DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)）不许新名字和已有 feature 撞车。
 `research` 和已有的 `docs/features/discovery-research` 撞车（[skill catalog](../../../design/skill-factory-design-skill-catalog.md)）。
-被否决的方案：沿用 skill 名做子 feature 名；`research-skill`（和已有子 feature `skill` 撞车）；给 skill 改名。skill 名保持不变，只有规格目录换名。
+被否决的方案：沿用 skill 名做子 feature 名；`research-skill`（和已有子 feature `skill` 撞车）；给 skill 改名。skill 名保持不变，只有 spec 目录换名。
 出处：用户 2026-11-24（会话 80291c19）"其他几个按照你说的修"，即采用推荐名 find-unknowns。
 
 ### ARD-A
@@ -287,17 +287,18 @@ commit 6086424 删掉的有：四类未知的表、实现中的访谈、实现�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 research 的决策 |
-| 2026-11-24 | 加 ARD-L（子 feature 名 find-unknowns）和 ARD-M（Branch C、Branch D、B5 交给 spec-write） |
-| 2026-12-12 | 加 ARD-N：两种调研、investigate 留给查 bug、提问和猜测的规则、输出路径、B7 改交 spec-write |
-| 2026-12-12 | 加 ARD-O 到 ARD-T：唯一入口和方法文件、查 bug 并入、访谈合一、先判断目的、第三方 skill 和 memory、找不到 feature 时的去处；ARD-N 加一行后来的修改 |
-| 2026-12-12 | spec-review 后：加 ARD-U、ARD-V、ARD-W；改正 ARD-O、ARD-Q、ARD-S 里被否决的方案；ARD-B、ARD-D、ARD-E 加一行后来的修改 |
-| 2026-12-12 | 复审后：ARD-S 行改正公开搜索一句；ARD-W 改正出处并补复审后定的几条；ARD-M、ARD-O、ARD-P、ARD-Q 各加一行后来的修改 |
-| 2026-12-12 | IMPL-A 的审查后：ARD-W 补三条 |
-| 2026-12-12 | 三次只读试跑后：ARD-W 补两条 |
-| 2026-12-26 | 新增 ARD-X：规格目录改名为 research，取代 ARD-L |
-| 2026-12-26 | 新增 ARD-Y：分流的四条规则和两张图；ARD-R 加一行后来的修改 |
-| 2026-12-26 | 新增 ARD-Z：说明方法的那一行写在第一条回复的最上面 |
-| 2026-12-26 | 新增 ARD-AA：线上问题的本地修、无人在场时夹着的选择；ARD-W 加一行后来的修改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 research 的决策 |
+| — | 2026-11-24 | 加 ARD-L（子 feature 名 find-unknowns）和 ARD-M（Branch C、Branch D、B5 交给 spec-write） |
+| — | 2026-12-12 | 加 ARD-N：两种调研、investigate 留给查 bug、提问和猜测的规则、输出路径、B7 改交 spec-write |
+| — | 2026-12-12 | 加 ARD-O 到 ARD-T：唯一入口和方法文件、查 bug 并入、访谈合一、先判断目的、第三方 skill 和 memory、找不到 feature 时的去处；ARD-N 加一行后来的修改 |
+| — | 2026-12-12 | spec-review 后：加 ARD-U、ARD-V、ARD-W；改正 ARD-O、ARD-Q、ARD-S 里被否决的方案；ARD-B、ARD-D、ARD-E 加一行后来的修改 |
+| — | 2026-12-12 | 复审后：ARD-S 行改正公开搜索一句；ARD-W 改正出处并补复审后定的几条；ARD-M、ARD-O、ARD-P、ARD-Q 各加一行后来的修改 |
+| — | 2026-12-12 | IMPL-A 的审查后：ARD-W 补三条 |
+| — | 2026-12-12 | 三次只读试跑后：ARD-W 补两条 |
+| — | 2026-12-26 | 新增 ARD-X：spec 目录改名为 research，取代 ARD-L |
+| — | 2026-12-26 | 新增 ARD-Y：分流的四条规则和两张图；ARD-R 加一行后来的修改 |
+| — | 2026-12-26 | 新增 ARD-Z：说明方法的那一行写在第一条回复的最上面 |
+| — | 2026-12-26 | 新增 ARD-AA：线上问题的本地修、无人在场时夹着的选择；ARD-W 加一行后来的修改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

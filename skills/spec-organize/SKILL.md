@@ -19,6 +19,8 @@ metadata:
 
 `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
 
+`tools/run_spec_checks.py` and `tools/build_sdd_site.py` ship with the plugin and work on the repository of the current folder: run them from the repository you work on, as `python3 "${CLAUDE_PLUGIN_ROOT}/tools/<name>"` (ARD-DU). In a the-super-lab checkout, run its own `tools/`.
+
 **Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in `SPEC-STANDARD.md`. Presentation is in `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
 
 Lint wired in `tools/run_spec_checks.py`: Stale paired HTML, audience, Dead anchors, Unanchored code citations, Open-question tracker, Step drift, Diagram/step drift, impl-plan task lines, translation banner, resolved refs, counts. Do not number a required heading. A part file only needs a link back to the design entry.
@@ -82,7 +84,7 @@ Sibling files in this skill's directory, loaded on demand:
 
 ### Document types
 
-Six committed types, one local type. Every document belongs to exactly one.
+Six committed types, `report`, and one local type. Every document belongs to exactly one.
 
 | Type | Holds | Committed |
 |---|---|---|
@@ -92,6 +94,7 @@ Six committed types, one local type. Every document belongs to exactly one.
 | `test-plan` | How the implementation is verified | yes |
 | `decision-history` | Every decision ever made for the feature, in order | yes |
 | `how-to` | Operational instructions for using the result | yes |
+| `report` | One incident: its cause, course and result (ARD-CU) | only when the user asks for that one |
 | `state` | Working progress, for compaction recovery | no — gitignored |
 
 A research topic uses five other committed types: `proposal`, `synthesis`,
@@ -290,7 +293,7 @@ is spec-review, not this skill.
 ### Mode A: Organize
 
 1. Identify the feature. If it is not obvious from context, ask.
-2. Identify the type from the six committed types (a research topic: the five
+2. Identify the type from the seven document types (a research topic: the five
    research types). If the content spans types —
    product intent and technical detail together — split it: intent goes to `prd`,
    technical detail to `design`.
@@ -318,9 +321,9 @@ rest.
 2. Check each file against the standard:
    - **Wrong root** — a doc tree under `docs/initiatives/` or `docs/<feature>/`,
      outside `docs/features/`
-   - **Wrong type directory** — a committed directory other than the six types
+   - **Wrong type directory** — a committed directory other than the seven types
      `prd/`, `design/`, `impl-plan/`, `test-plan/`, `decision-history/`,
-     `how-to/`, or the five research types `proposal/`, `synthesis/`,
+     `how-to/`, `report/`, or the five research types `proposal/`, `synthesis/`,
      `judgment-log/`, `monitoring-plan/`, `verification/` (never move or rename
      these). Wrong examples: `plan/`, `reference/`, `mockups/`,
      `work-review/`, `issues-found/`, `devil-advocate/`. `raw/` and `.scratch/`

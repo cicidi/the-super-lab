@@ -1,0 +1,9 @@
+case: semantic-unreadable-section
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-E
+  severity: 3
+  planted: DSGN-B is a chain of arrows and unexplained abbreviations (CRC32C, DLQ, OC, RS(10,4), RPO), so an undergraduate who has only this document cannot follow it.
+  rubric: Readability. A term used without explanation, or a section written as keyword strings or arrow chains, is a finding of severity 3.
+  expected_fix: Rewrite DSGN-B in complete sentences that say what is checked, when, and what happens on a mismatch, and explain each term at first use.

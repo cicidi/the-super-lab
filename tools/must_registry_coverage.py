@@ -16,6 +16,7 @@ CHECKS = ROOT / "skills/spec-organize/tests/checks"
 HELPER = {
     "audience_authority": "NICE: audience field vs authority table",
     "counts": "NICE: counts stated in a tracker match its rows (ARD-BB)",
+    "decision_deps": "NICE: decisions resting on a struck or changed decision (ARD-DO)",
     "diagram_steps": "NICE: figure step count matches its section (ARD-CA)",
     "figure_tree": "orphan SVGs (figure not cited in its directory); the figure MUST is fact-match, judged by the LLM",
     "figures": "part of the figure MUST; the fact-match half needs the LLM judge",

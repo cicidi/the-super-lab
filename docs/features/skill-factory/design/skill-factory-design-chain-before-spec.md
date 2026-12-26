@@ -7,15 +7,15 @@ owner: cicidi
 last_verified: 2026-12-25
 ---
 
-# skill-factory — 写规格之前的 skill 链
+# skill-factory — 写 spec 之前的 skill 链
 
 本篇是 [skill-factory 设计](skill-factory-design.md) 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（[Open Questions](skill-factory-design.md#open-questions)）。
-本篇原来是 discovery-research 这个 feature 的一部分，2026-12-25 搬到这里（[ARD-M](../decision-history/skill-factory-decision-history.md#ard-m)）。后一半的交接见 [从规格到代码的 skill 链](skill-factory-design-chain-delivery.md)。
-本篇只回答一个问题，单个 skill 的规格都不回答它：规格（spec）还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。
+本篇原来是 discovery-research 这个 feature 的一部分，2026-12-25 搬到这里（[ARD-M](../decision-history/skill-factory-decision-history.md#ard-m)）。后一半的交接见 [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md)。
+本篇只回答一个问题，单个 skill 的 spec 都不回答它：spec（spec）还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。
 
 skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。
-SDD 是 spec-driven development 的缩写，指本仓库先写规格、再写代码的那套做法。
-feature 指 `docs/features/` 下的一个目录，里面是一件事的全部规格文档。
+SDD 是 spec-driven development 的缩写，指本仓库先写 spec、再写代码的那套做法。
+feature 指 `docs/features/` 下的一个目录，里面是一件事的全部 spec 文档。
 tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就是一条带编号、可以评论和关闭的记录。
 子 agent 指由一个 agent 启动、替它做一部分事的另一个 agent。PR 是 pull request 的缩写，指一次请求合并的改动。
 
@@ -37,7 +37,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 | [research design](../features/research/design/research-design.md) 的 DSGN-I、DSGN-K、DSGN-O | research 怎么判断用哪种方法，怎么被别的 skill 调用，没有人在场时怎么做 |
 | [skill catalog](skill-factory-design-skill-catalog.md) 的 DSGN-AH | 规划这一侧谁调用谁。2026-12-25 对照 skill 文件核对过，这一条写的调用关系都还成立 |
 | [namespace 分篇](skill-factory-design-namespace.md) 的 DSGN-BE、DSGN-BG | skill 分成哪三个包，skill 之间怎么互相称呼 |
-| [SDD pipeline design](../../spec-driven-development/features/pipeline/design/pipeline-design.md) 的 PIPE-G | 写规格的四个阶段（Create、Map、Converge、Downstream）各推荐哪个 skill |
+| [SDD pipeline design](../../spec-driven-development/features/pipeline/design/pipeline-design.md) 的 PIPE-G | 写 spec 的四个阶段（Create、Map、Converge、Downstream）各推荐哪个 skill |
 | [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 的 PIPE-H-A 到 PIPE-H-F | tracker 放在哪里，issue 带什么标签，怎么认领，怎么交接 |
 | 本 feature 的 [ARD-M](../decision-history/skill-factory-decision-history.md#ard-m) 末尾的表 | 两条链跟着做的决定，各记在哪个 feature 的哪一条 |
 
@@ -54,7 +54,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 | domain-modeling | `import-skills/domain-modeling/` | `mattpocock-skills` | 访谈时在旁边运行，把定下来的术语写进术语表 `CONTEXT.md` | [domain-modeling design](../features/domain-modeling/design/domain-modeling-design.md#flow) |
 | prototype | `import-skills/prototype/` | `mattpocock-skills` | 写一段用完就丢的代码，回答一个设计问题 | [prototype design](../features/prototype/design/prototype-design.md#flow) |
 
-research 的规格目录和 skill 同名；2026-12-26 以前叫 find-unknowns（[research 的 ARD-X](../features/research/decision-history/research-decision-history.md#ard-x)）。
+research 的 spec 目录和 skill 同名；2026-12-26 以前叫 find-unknowns（[research 的 ARD-X](../features/research/decision-history/research-decision-history.md#ard-x)）。
 
 grilling 和 grill-with-docs 两个 skill 已经不存在。它们在 2026-12-12 删除（提交 `a202117`），内容并进了 research 的方法文件 `skills/research/INTERVIEW.md`（[grill-with-docs 的 ARD-I](../features/grill-with-docs/decision-history/grill-with-docs-decision-history.md#ard-i)；[research 的 ARD-Q](../features/research/decision-history/research-decision-history.md#ard-q)）。
 wayfinder 的一种 brief 仍然叫 grilling，这只是类型的名字，不是一个 skill（wayfinder design 的 DSGN-D）。
@@ -78,9 +78,9 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 | 3 | wayfinder 写进 tracker | 一个地图 issue，以及每个已经能说精确的问题各一个 brief | 地图带标签 `wayfinder:map`，brief 带标签 `wayfinder:<类型>`，类型是 research、prototype、grilling、task 之一。还说不精确的问题写进地图正文的 Not yet specified 一节 | wayfinder 的 SKILL.md 的 The Map 和 Fog of war 两节 |
 | 4 | wayfinder 交给 research 的子 agent，点名查资料方法 | 每个 research 类 brief 的问题 | 一个 markdown 文件，分 Question、Answer、Findings、Unknowns 四节，有答不了的关键问题时加 Blocked 一节，每条说法都带出处。文件写在地图所属 feature 的 `raw/research/` 下，feature 目录还没建时写在 `docs/state/research/` 下，两处都不提交。结论另外写进这个 brief 的解决评论 | wayfinder 的 SKILL.md 的 Chart the map 第 5 步和 Brief Types 一节；`skills/research/LOOKUP.md` 的 Unattended 一节 |
 | 5 | wayfinder 按 brief 的类型交出去 | 一个 brief 的问题。grilling 类交给 research 的访谈方法和 domain-modeling，prototype 类交给 prototype，research 类交给 research 的子 agent。task 类是手工活，由 agent 或人来做 | 答案写成这个 brief 下的一条评论，brief 关闭，地图正文的 Decisions so far 一节追加一行要点。原型提交到一个用完就丢的分支，issue 上留一个指向它的链接 | wayfinder 的 SKILL.md 的 Brief Types 和 Work through the map 两节；`import-skills/prototype/SKILL.md` 的 Rules that apply to both 第 6 条 |
-| 6 | wayfinder 交给审查 | task 类 brief 产出的文件。`docs/features/` 下的规格文档交给 spec-review，代码交给 matt-code-review；别的 markdown 文件，以及这两个 skill 用不了的时候，用 Claude 默认的审查 | 审查通过以后，这个 brief 才能关闭 | wayfinder 的 SKILL.md 的 Work through the map 第 4a 步 |
+| 6 | wayfinder 交给审查 | task 类 brief 产出的文件。`docs/features/` 下的 spec 文档交给 spec-review，代码交给 matt-code-review；别的 markdown 文件，以及这两个 skill 用不了的时候，用 Claude 默认的审查 | 审查通过以后，这个 brief 才能关闭 | wayfinder 的 SKILL.md 的 Work through the map 第 4a 步 |
 | 7 | wayfinder 交给 spec-write | 一个已经有方向的决策 | feature 的 decision-history、PRD 或 design。地图只链接它，不存它 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Decisions leave the map 一条 |
-| 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本篇的链到这里结束，后面接 [从规格到代码的 skill 链](skill-factory-design-chain-delivery.md) | wayfinder 的 SKILL.md 的 Spec Creation & Spec-Review Checkpoint 一节 |
+| 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本篇的链到这里结束，后面接 [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md) | wayfinder 的 SKILL.md 的 Spec Creation & Spec-Review Checkpoint 一节 |
 
 第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。现在 SDD 仓库里它不写 `docs/adr/`，决定交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A）。
 第 4 步的文件在被 git 忽略的目录里，别的工作目录（worktree，同一个仓库的另一份检出）看不到它，所以结论必须写进 brief 的评论（wayfinder design 的 DSGN-G）。
@@ -93,7 +93,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 
 | 方法 | 方法文件 | 做完以后交什么，交给谁 | 结果落在哪里 |
 |---|---|---|---|
-| 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。它不点名下一个 skill；用户选择写进规格时，由 spec-ingest 接（入口 design 的 QUES-L）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `CONTEXT.md` |
+| 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。它不点名下一个 skill；用户选择写进 spec 时，由 spec-ingest 接（入口 design 的 QUES-L）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `CONTEXT.md` |
 | 比较方案 | `COMPARE.md` | 默认只在回复里给出推荐和取舍，不交给谁。用户要设计文档时，在 SDD 仓库里把逐节确认过的设计交给 spec-write 来写；用户批准文档以后还想要实现计划的，也交给 spec-write | 回复里。要文档时是 `docs/features/` 下那个 feature 的 design；不是 SDD 仓库时由 research 自己写这份文件 |
 | 找根因 | `DEBUG.md` | 快速调试修好以后，发现的规律有普遍性时，建议用户运行 `/bug` 的 Heal 分支。深入调查只出一份报告；用户要求提 issue 时，用 `/bug` 的 Report 分支 | 报告存在所属 feature 的 `report/` 目录下，默认只留在本地 |
 | 查资料 | `LOOKUP.md` | 有人在场时直接在回复里回答，每条说法带出处，不交给谁。用户要文件，或者内容很长时，写成文件 | 回复里，或者所属 feature 的 `raw/research/` 下的一个文件 |
@@ -120,7 +120,7 @@ SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的�
 | 没有人在场时遇到的关键问题 | 人 | research 的子 agent 不替人选答案。它把问题写进文件的 Blocked 一节，其余部分照常做完，由调用方交给人 | `LOOKUP.md` 的 Unattended 一节 |
 | 线上问题查到原因以后怎么处理 | 人 | 深入调查不改线上的任何东西，修法只作为建议写进报告；用户看过根因并同意后可以改本地代码（research 的 ARD-AA） | `DEBUG.md` 的 Report only 一节 |
 | 新 feature 的名字和怎么拆分 | 人 | 人确认以后才建 feature 目录。确认之前，暂用名和粗略需求写在地图 issue 的 Rough PRD and background 一节 | wayfinder 的 SKILL.md 的 SDD progress record 一节 |
-| 提交规格文档之前要不要先跑 spec-review | 人 | wayfinder 先问，回答写进提交说明的 `Spec-Review:` 一行。只改任务状态和测试结果的提交不用问 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条 |
+| 提交 spec 文档之前要不要先跑 spec-review | 人 | wayfinder 先问，回答写进提交说明的 `Spec-Review:` 一行。只改任务状态和测试结果的提交不用问 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条 |
 
 其余的事都由 agent 自己做：建 issue 和连接它们，启动 research 的子 agent，用户没有点名时挑下一个 brief（wayfinder 的 SKILL.md 的 Work through the map 第 2 步）。
 
@@ -140,13 +140,14 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
-| 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
-| 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
-| 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
-| 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |
-| 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
-| 2026-12-25 | 从 discovery-research 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
-| 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
+| — | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
+| — | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
+| — | 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
+| — | 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |
+| — | 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
+| — | 2026-12-25 | 从 discovery-research 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
+| — | 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

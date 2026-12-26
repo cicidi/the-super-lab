@@ -42,7 +42,7 @@ def check_no_commit_tree(features_root: Path) -> list[Finding]:
         rel = path.as_posix()
         if path.name.startswith("._"):
             continue
-        parts = path.parts
+        parts = path.relative_to(features_root).parts  # the project may stand under a folder named raw
         if "reference" in parts:
             findings.append(
                 Finding(
@@ -57,10 +57,10 @@ def check_no_commit_tree(features_root: Path) -> list[Finding]:
                 findings.append(
                     Finding("no_commit", rel, "tracked translation copy must not be committed")
                 )
-        if path.is_file() and path.suffix == ".md" and "/raw/" in rel:
-            # raw/ may exist locally; only *tracked* raw markdown is a violation.
+        if path.is_file() and path.suffix == ".md" and "raw" in parts:
+            # raw/ may exist locally; only *tracked* raw markdown is a violation, so there is none outside git.
             rel_to_top = path.relative_to(top).as_posix() if top else rel
-            if tracked is None or rel_to_top in tracked:
+            if tracked is not None and rel_to_top in tracked:
                 findings.append(
                     Finding(
                         "no_commit",

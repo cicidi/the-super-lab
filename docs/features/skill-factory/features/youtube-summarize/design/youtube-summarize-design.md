@@ -39,7 +39,7 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 
 **DSGN-A 触发和范围。** 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（PRD-B）。
 不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。
-超过 2 小时的视频，用户确认后才处理（QUES-H）。
+超过 2 小时的视频，用户确认后才处理（PRD-K、QUES-H）。
 
 **DSGN-B 取视频 id。** 从链接的 `v=` 参数或 `youtu.be/` 短链路径里取出视频 id（Step 1）。
 
@@ -69,7 +69,7 @@ Whisper 不指定语言时会自动识别，中文、英文和中英混说都能
 
 **DSGN-K 质量门。** 必须先试第一层再下载；精校前必须先抓元数据；第一层和第二层之后都必须精校；必须报告用了哪几层。
 必须支持中英文；处理完必须删掉音频和截帧等临时文件；视频超过 1 小时前必须提醒用户。
-超过 2 小时的视频，没有用户确认不处理（Anti-Patterns 一节）。
+超过 2 小时的视频，没有用户确认不处理（PRD-K；Anti-Patterns 一节）。
 
 **DSGN-L 存放位置。** skill 文件在本仓库的 `personal-skills/youtube-summarize/`，业务项目只把它列为推荐 skill（PRD-I）。
 
@@ -285,12 +285,14 @@ Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill tra
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
-| 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
-| 2026-12-25 | `SKILL.md` 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条 |
-| 2026-12-26 | DSGN-D：先列语言再取字幕（skill-factory 的 ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
+| — | 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| — | 2026-12-25 | `SKILL.md` 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条 |
+| — | 2026-12-26 | DSGN-D：先列语言再取字幕（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | DSGN-A、DSGN-K 引用新的 PRD-K |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

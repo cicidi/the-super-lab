@@ -110,8 +110,9 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 multi-model-team 的决策 |
-| 2026-11-24 | 新增 ARD-J：provider 改为 zai-coding-plan，写明 agent 配置 |
-| 2026-11-24 | 新增 ARD-K：架构师改用 glm-5.4，ARD-I 划掉 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 multi-model-team 的决策 |
+| — | 2026-11-24 | 新增 ARD-J：provider 改为 zai-coding-plan，写明 agent 配置 |
+| — | 2026-11-24 | 新增 ARD-K：架构师改用 glm-5.4，ARD-I 划掉 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

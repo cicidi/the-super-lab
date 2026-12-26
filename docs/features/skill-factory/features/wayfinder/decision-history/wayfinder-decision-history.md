@@ -69,13 +69,13 @@ SDD（spec-driven-development）是本仓库从 spec 驱动开发的 feature。�
 ### ARD-C
 
 理由：agent 准备直接写实现计划时，用户说"改一下， 应该先写test plan 在写impl plan"（18:02），并要求写进 spec（18:04）（PRD-K）。
-被否决的方案：先写实现计划。出处：commit 0f3ede7 导入规格第 9.1 节和 test plan 文件。
+被否决的方案：先写实现计划。出处：commit 0f3ede7 导入 spec 第 9.1 节和 test plan 文件。
 
 ### ARD-D
 
 理由：用户问 doc-organize 能不能保证"所有文档 mkdoc ready to deploy as github webpage"（17:57）（PRD-H）。
-导入规格第 6 节写明这是随写随做的纪律，每次建或移文档都跑 doc-organize，不是单独一道关口。
-被否决的方案：单独设一道整理关口（导入规格第 6 节 "NOT a separate checkpoint"）。"随写随做"的形式由 agent 写入，用户没有逐条确认。出处：commit 0f3ede7、7c11a7b。
+导入 spec 第 6 节写明这是随写随做的纪律，每次建或移文档都跑 doc-organize，不是单独一道关口。
+被否决的方案：单独设一道整理关口（导入 spec 第 6 节 "NOT a separate checkpoint"）。"随写随做"的形式由 agent 写入，用户没有逐条确认。出处：commit 0f3ede7、7c11a7b。
 
 ### ARD-E
 
@@ -85,20 +85,20 @@ SDD（spec-driven-development）是本仓库从 spec 驱动开发的 feature。�
 
 ### ARD-F
 
-理由：agent 逐节展示导入规格时，用户说"map 不改， 还是这个名字""fog of war 也不该"（17:47）（PRD-C）。
+理由：agent 逐节展示导入 spec 时，用户说"map 不改， 还是这个名字""fog of war 也不该"（17:47）（PRD-C）。
 用户又说"Breaking Bad terminology 不用提这个"（17:49），"不用非要按照break bad 来"（17:50）。
-被否决的方案：ARD-K 的整体改名。导入规格只改 ticket 一个词，但第 11 节仍把这次改名列为"separate future map"（commit 0f3ede7）。
+被否决的方案：ARD-K 的整体改名。导入 spec 只改 ticket 一个词，但第 11 节仍把这次改名列为"separate future map"（commit 0f3ede7）。
 
 ### ARD-G
 
 理由：用户要求"每次delivery 以前"都审查：文档用 doc-review，代码用 code review，没有就用 Claude 默认的（17:27 第 7 条）（PRD-F）。
-只拦 task 类 brief，研究、访谈、原型三类跳过，因为它们产出的是知识和决策（导入规格第 5 节）。这条范围由 agent 写入。
+只拦 task 类 brief，研究、访谈、原型三类跳过，因为它们产出的是知识和决策（导入 spec 第 5 节）。这条范围由 agent 写入。
 被否决的方案：不设审查直接关闭 brief。出处：commit 0f3ede7、7c11a7b。
 
 ### ARD-H
 
 理由：用户要求依赖的 skill 都是接口（17:22 第 4 条），安装时问用户，不替换就用 matt 的；research 用自己的（17:27 第 4 条）（PRD-E）。
-四个接口是 interview、investigate、prototype、tracker（导入规格第 4 节）。被否决的方案：写死 matt 的 skill。
+四个接口是 interview、investigate、prototype、tracker（导入 spec 第 4 节）。被否决的方案：写死 matt 的 skill。
 "选择要记下来"写进了 SKILL.md，但仓库里没有对应的配置文件，见 design 的 QUES-C。出处：commit 0f3ede7、7c11a7b。
 **后来的修改。** investigate 接口已改名为 lookup，默认实现仍是 research（[ARD-M](#ard-m)）。
 
@@ -111,7 +111,7 @@ agent 为什么推荐 brief，会话记录已不在本机，属于 UNKNOWN。
 ### ARD-J
 
 理由：用户学完后说"大部分我是同意的。 我也想使用"，并要求"import 这个skill 著名作者"（17:22 第 1 条）（PRD-A）。
-导入规格第 10 节连带导入 grill-with-docs、domain-modeling、prototype；research 不导入，用 ai-coworker 自己的。
+导入 spec 第 10 节连带导入 grill-with-docs、domain-modeling、prototype；research 不导入，用 ai-coworker 自己的。
 被否决的方案：原样导入不改，或一次导入整条流水线。出处：commit 7c11a7b（18:20）、0f3ede7（18:21）。
 
 ### ARD-K
@@ -121,10 +121,11 @@ agent 为什么推荐 brief，会话记录已不在本机，属于 UNKNOWN。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 wayfinder 的决策 |
-| 2026-11-24 | 新增 ARD-L：流水线改指 spec-ingest / spec-ticket，母工单由 spec-ticket 建 |
-| 2026-12-12 | 新增 ARD-M：interview 和 lookup 两个接口、brief 类型名、调研结果的默认位置 |
-| 2026-12-12 | spec-review 后：ARD-M 补一句调研结论写进 brief；ARD-H 加一行后来的修改 |
-| 2026-12-14 | ARD-L 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 wayfinder 的决策 |
+| — | 2026-11-24 | 新增 ARD-L：流水线改指 spec-ingest / spec-ticket，母工单由 spec-ticket 建 |
+| — | 2026-12-12 | 新增 ARD-M：interview 和 lookup 两个接口、brief 类型名、调研结果的默认位置 |
+| — | 2026-12-12 | spec-review 后：ARD-M 补一句调研结论写进 brief；ARD-H 加一行后来的修改 |
+| — | 2026-12-14 | ARD-L 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

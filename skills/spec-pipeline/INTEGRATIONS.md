@@ -16,7 +16,7 @@
 | **Downstream** | impl-plan / test-plan | **spec-write** + **spec-organize** | MUST | Parallel, both from design 篇 |
 | **Any** | Human reader HTML | **SPEC-HTML-STANDARD** + `tools/build_sdd_reader.py` | optional | No spec edits; derived HTML only |
 | **Any** | Reader smoke test | `tools/validate_sdd_reader.py` | optional | After build; panel ids + Mermaid CDN |
-| **Any** | Mechanical MUST (TST-B) | `python3 tools/run_spec_checks.py docs/features/<f>/` | MUST after a document was created, moved or merged (PIPE-G); optional otherwise | Tree: collision, INDEX, `no_commit`; see **`SEQUENCE.md`** lint diagram |
+| **Any** | Mechanical MUST (TST-B) | `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` | MUST after a document was created, moved or merged (PIPE-G); optional otherwise | Tree: collision, INDEX, `no_commit`; see **`SEQUENCE.md`** lint diagram |
 | **Any** | Registry vs checkers (TST-A) | `python3 tools/must_registry_coverage.py` | optional | After editing `must_registry.yaml` or checkers |
 | **Downstream** | Gold eval preflight | `python3 tools/eval_preflight.py` | optional | Before TST-C; configure `eval.yaml` locally |
 | **Downstream** | Gold run scaffold | `python3 tools/check_gold_run_scaffold.py` | optional | Runbook + `runs/_template`; see **`gold/v1/TST-C-RUNBOOK.md`** |

@@ -123,10 +123,11 @@ walter-worker 的 hook 由它自己的 `tests/hooks/` 和 `tests/python/` 测。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-14 | 初版：没有 feature 不能改文件，交接由 hook 读和补写（ARD-DB、ARD-DC） |
-| 2026-12-14 | 新增 PIPE-H-M：会话开始时的固定信息，笔记按仓库搜（ARD-DD） |
-| 2026-12-14 | PIPE-H-L：还没有总 issue 时，自动交接先开一个（ARD-DD） |
-| 2026-12-14 | PIPE-H-L：进程不在了就马上补写，不等 24 小时（ARD-DC） |
-| 2026-12-16 | PIPE-H-L：交接没加载要说，自动交接两次失败就发骨架；新增 PIPE-H-N 功能开关（ARD-DF） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-14 | 初版：没有 feature 不能改文件，交接由 hook 读和补写（ARD-DB、ARD-DC） |
+| — | 2026-12-14 | 新增 PIPE-H-M：会话开始时的固定信息，笔记按仓库搜（ARD-DD） |
+| — | 2026-12-14 | PIPE-H-L：还没有总 issue 时，自动交接先开一个（ARD-DD） |
+| — | 2026-12-14 | PIPE-H-L：进程不在了就马上补写，不等 24 小时（ARD-DC） |
+| — | 2026-12-16 | PIPE-H-L：交接没加载要说，自动交接两次失败就发骨架；新增 PIPE-H-N 功能开关（ARD-DF） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

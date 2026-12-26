@@ -25,7 +25,7 @@ python3 tools/eval_next_steps.py   # preflight + printed checklist
 
 ## Variants (TST-F)
 
-Re-run interview using one file under `context-variants/` instead of `context.md`; note variant path in interview header.
+`python3 tools/run_judged_cases.py f --run-id <id>` writes and judges all four, and `render_eval_report.py --run-id <id>` shows them. By hand: re-run the interview with one file under `context-variants/`, without its `## Expected` part, and note the variant path in the interview header.
 
 ## Grill matrix (TST-J)
 

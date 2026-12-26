@@ -44,7 +44,7 @@ wayfinder 的访谈步骤调用 `/domain-modeling`，所以它和 grill-with-doc
 commit f6255af 在 frontmatter 里写了 `source_author` 和 `source_url` 两个字段。
 
 **PRD-C 沿用原版行为。** 用户说接口没有替换时"就用matt 的skill"，自己只有 research 一个替代（d8d2da7f，17:27）。
-导入规格据此要求正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
+导入 spec 据此要求正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
 frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、描述和触发词。
 
 **PRD-D 做成可替换的接口实现。** 用户要求 wayfinder 用到的 skill 都是接口，"我自己要能提供impl 替代"（d8d2da7f，17:22）。
@@ -54,7 +54,7 @@ domain-modeling 是 interview（访谈）接口的默认实现之一。
 **PRD-E 模板跟着 skill 走。** `CONTEXT-FORMAT.md` 和 `ADR-FORMAT.md` 两个模板放在 skill 目录里，与 SKILL.md 一起导入（commit f6255af）。
 出处是 docs/book/imported-skills.md 的改编表；用户提出这一点的原话没有找到，属于 UNKNOWN。
 
-**PRD-F 能装到 Claude Code 和 OpenCode。** 导入规格的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。
+**PRD-F 能装到 Claude Code 和 OpenCode。** 导入 spec 的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。
 SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的原话没有找到，属于 UNKNOWN。
 
 ## Out of Scope
@@ -70,7 +70,8 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
-| 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
+| — | 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

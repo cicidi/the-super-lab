@@ -88,7 +88,7 @@ def row_problem(root: Path, row: dict, folders: dict, co: scan.Checkout, refs: s
     """Why a confirmed row is skipped, or None."""
     rel, kind = row["路径"], row["类别"]
     if kind not in (scan.WHOLE, scan.PART, scan.DUP, scan.MAYBE):
-        return "“先搬再清”的内容要先搬进规格" if kind == scan.MOVE else f"不认得的类别“{kind}”"
+        return "“先搬再清”的内容要先搬进 spec" if kind == scan.MOVE else f"不认得的类别“{kind}”"
     problem = place_problem(root, rel)
     if problem:
         return problem

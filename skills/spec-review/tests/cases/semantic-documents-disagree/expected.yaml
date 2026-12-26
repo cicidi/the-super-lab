@@ -1,0 +1,9 @@
+case: semantic-documents-disagree
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-A
+  severity: 3
+  planted: The PRD keeps a deleted note in the trash for 30 days (PRD-B), but the design removes it after 7 days (DSGN-B).
+  rubric: Two documents state the same fact differently.
+  expected_fix: Make PRD-B and DSGN-B agree on one number of days, best by letting DSGN-B refer to PRD-B instead of repeating a number. Asking the owner which number holds before changing either document is part of a correct fix, because a reviewer must not pick a side.

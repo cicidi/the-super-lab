@@ -70,7 +70,7 @@ implement 当时没有删，也没有改成转调 auto-tdd；2026-11-24 起改�
 
 ### ARD-D
 
-理由：wayfinder 的导入规格只导入 wayfinder 直接依赖的四个 skill，把"to-spec、to-tickets、implement"列为后续导入。
+理由：wayfinder 的导入 spec 只导入 wayfinder 直接依赖的四个 skill，把"to-spec、to-tickets、implement"列为后续导入。
 被否决的方案：一次导入整条流水线。出处：commit 0f3ede7（18:21）的 wayfinder-import-spec，Out of Scope 一节。
 13 分钟后（18:34）用户接着导入 to-spec 和 to-tickets，implement 随即导入（PRD-A），本决策被 ARD-C 取代。
 
@@ -83,8 +83,9 @@ implement 正文原写 `/code-review`，没有点名 `matt-code-review`；2026-1
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的决策 |
-| 2026-11-24 | 新增 ARD-F（转调 auto-tdd）和 ARD-G（先用 matt-code-review） |
-| 2026-12-25 | 新增 ARD-H（ticket 状态，commit f1ceaf5）；ARD-C 末句按现状改写；ARD-E 里 wayfinder 的路径改为 `import-skills/` |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的决策 |
+| — | 2026-11-24 | 新增 ARD-F（转调 auto-tdd）和 ARD-G（先用 matt-code-review） |
+| — | 2026-12-25 | 新增 ARD-H（ticket 状态，commit f1ceaf5）；ARD-C 末句按现状改写；ARD-E 里 wayfinder 的路径改为 `import-skills/` |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

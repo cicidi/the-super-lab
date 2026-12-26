@@ -25,7 +25,7 @@ person confirms and runs the second script. Rules and reasons:
    nobody has confirmed too, because the user needs to know what is in them before
    deciding. For a folder row, read the text files in it. Look for conclusions and
    decisions, and look each one up in the spec documents of the same feature.
-   - All of them are there, or there are none: write `没有未进规格的结论` in `内容已读`.
+   - All of them are there, or there are none: write `没有未进 spec 的结论` in `内容已读`.
    - One is missing: change `类别` to `先搬再清`, empty `建议`, and write in
      `内容已读` which conclusion it is and which document it should go to. Such a
      row is never carried out. After `spec-write` has moved the conclusion, scan again.

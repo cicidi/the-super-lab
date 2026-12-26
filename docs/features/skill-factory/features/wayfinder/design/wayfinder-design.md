@@ -61,9 +61,9 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 **DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
 prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
-点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（用户 2026-12-25 定，原 QUES-I）。
+点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
 选择记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；有这一行就不再问（agent 定，原 QUES-C）。
-不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 `gh` 做法，别的系统停下问用户（用户 2026-12-25 定，原 QUES-H）。
+不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 `gh` 做法，别的系统停下问用户（PRD-O；用户 2026-12-25 定，原 QUES-H）。
 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
@@ -73,7 +73,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
 
 **DSGN-H 走地图（第二种调用）。** 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（PRD-J）。
-没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（用户 2026-12-25 定，原 QUES-J）。
+没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（PRD-M；用户 2026-12-25 定，原 QUES-J）。
 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。
 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。
 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。
@@ -94,7 +94,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 
 **DSGN-M 出处。** frontmatter 写 `source_author: mattpocock` 和指向原文件的 `source_url`（PRD-A）。
 
-**DSGN-N 只写在导入规格里的需求。** 完整生命周期示例只在导入规格第 8 节，SKILL.md 没有（PRD-I），见 QUES-F。
+**DSGN-N 只写在导入 spec 里的需求。** 完整生命周期示例只在导入 spec 第 8 节，SKILL.md 没有（PRD-I），见 QUES-F。
 "先写测试计划，再写实现计划"只约束当时的导入工作，不是 skill 的行为（PRD-K）。
 "定终点是第一个 challenge"写成了画地图的一步，不是一个 brief（PRD-D），见 QUES-A。
 
@@ -883,7 +883,7 @@ SDD 的 [TST-J](../../../../spec-driven-development/test-plan/spec-driven-develo
 ## Further Notes
 
 需求见 [PRD](../prd/wayfinder-prd.md)，决策见 [decision-history](../decision-history/wayfinder-decision-history.md)。
-导入规格、实现计划和测试计划已在 c44e983 删除，可用 `git show 0f3ede7` 查看。
+导入 spec、实现计划和测试计划已在 c44e983 删除，可用 `git show 0f3ede7` 查看。
 用户后来真用过它：2026-08-25 规划一份硬件产品的 PRD 和交付合同（会话 09bbe239），2026-09-13 问"当前做到哪里了"（fbb18112）。
 2026-09-25 用户发现已安装的 skill 里"wayfinder 有两个"，随后要求给 install.sh 加清理旧目录的 prune（631b8662）。
 
@@ -929,32 +929,34 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 wayfinder 的 design，引用 PRD-A 到 PRD-L |
-| 2026-11-24 | QUES-D 有答案：`/grilling` 已补导；doc-review 已在 688cace 改为 spec-review |
-| 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
-| 2026-11-24 | 流水线、DSGN-K、DSGN-L、范围外改指 spec-ingest / spec-ticket；QUES-E 已定（ARD-L） |
-| 2026-11-24 | DSGN-F：interview 默认改为 grilling 加 domain-modeling（grill-with-docs 的 ARD-H） |
-| 2026-12-07 | QUES-B 已定；SDD 的地图放私有 tracker，有要定的事才建，claim 改用标签和评论（spec-driven-development 的 ARD-CT） |
-| 2026-12-12 | DSGN-D、DSGN-F、DSGN-G、QUES-D：interview 改用 research 的访谈方法，investigate 接口改名 lookup，调研结果写到 feature 的 `raw/research/`（ARD-M） |
-| 2026-12-12 | spec-review 后：开头注明 SKILL.md 何时跟上；DSGN-G 加一句，调研结论必须写进 brief 的解决评论 |
-| 2026-12-14 | 有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
-| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
-| 2026-12-16 | SKILL.md：tracker 先问 `coworker tracker resolve`；地图和 brief 带 `host:` 标签并按它过滤；本地布局从 `.scratch/` 搬到 `~/.coworker/tracker/<f>/`；仓库内路径改写成 `${CLAUDE_PLUGIN_ROOT}/...`（walter-worker install-and-uninstall 的 DSGN-A、DSGN-E） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：tracker 先问 `coworker tracker resolve`，本地目录改到 `~/.coworker/tracker`，加 host 标签一图 |
-| 2026-12-25 | tracker #94：SKILL.md 第 67 行跟上「The tracker」一段，SDD 的 tracker 先问 `coworker tracker resolve`（49686d9b 只改了后一处；pipeline design 的 PIPE-H-A）；QUES-B 的答案补上这一句 |
-| 2026-12-25 | tracker #94：退回 `tracker:` 一行时，host 标签取 `~/.coworker/machine.yaml` 的 `name:`，没有机器名就不加也不过滤（pipeline design 的 PIPE-H-B）；Flow「地图放在哪里」「SDD：host 标签」两图和 SKILL.md 补上 |
-| 2026-12-25 | tracker #94：改标签和建 feature 目录是同一次确认，人确认的是拆法和名字（pipeline design 的 PIPE-D 第 5 步）；Flow「SDD：暂用名」「SDD：phase」两图和 SKILL.md 的 phase 一条写明 |
-| 2026-12-25 | tracker #94：「有要定的事才建地图」是现行规则（spec-driven-development 的 ARD-CT；4d23576d 已改掉旧句）。SKILL.md 剩下一句「a map exists only while there are decisions to make」和 ARD-DC 的「开到 feature 结束」（024e8b67）相反，已改；新增 QUES-G |
-| 2026-12-25 | tracker #94：只改任务状态和测试结果的提交只免 `Spec-Review:` 的询问和那一行，`Tracker:` 一行照样要（spec-driven-development 的 ARD-DE）；SKILL.md 的 Review gate 一条和 Flow「SDD：提交之前的审查关口」的分支写明 |
-| 2026-12-25 | Flow 补上 4 个「没有写」的分支，另一个（第 1 到 3 步）补了一半（tracker #94）。依据：第 1 到 3 步按前沿的定义、Frontier commands 第 3 步，和用户 2026-12-25（会话 3614a260）说 ticket 主要是为了防止 AI 在「dependency 还没有好的情况下」强行去做；phase 按 PIPE-D 第 5 步；Downstream 两处按 PIPE-E，补完回到阻塞问题那一关；提交按 PIPE-A-D。写成规则的是 agent |
-| 2026-12-25 | 新增 QUES-H、QUES-I、QUES-J：还没有写、要用户定的三个分支 |
-| 2026-12-25 | QUES-I 已定：点名的 skill 不存在就说明并再问一次；DSGN-F 和 Flow 照改 |
-| 2026-12-25 | QUES-J 已定：说不出下一个决定时再做一轮大范围的访谈；DSGN-H 和 Flow 照改 |
-| 2026-12-25 | QUES-H 已定：仓库没有写明地图操作时，GitHub 照已有做法，别的系统停下问用户；DSGN-F 和 Flow 照改 |
-| 2026-12-25 | QUES-A、C、D、F、G 由 agent 定下：接口选择记在 `CLAUDE.local.md`；没有地图的小任务也给回顾、也问审查；阻塞问题检查也读子 feature 的清单 |
-| 2026-12-25 | DSGN-L 和 Flow：流水线最后一步改成 implement，它把写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
-| 2026-12-26 | DSGN-L 的出处改指 skill-factory design 的 QUES-M（ARD-M） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 wayfinder 的 design，引用 PRD-A 到 PRD-L |
+| — | 2026-11-24 | QUES-D 有答案：`/grilling` 已补导；doc-review 已在 688cace 改为 spec-review |
+| — | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
+| — | 2026-11-24 | 流水线、DSGN-K、DSGN-L、范围外改指 spec-ingest / spec-ticket；QUES-E 已定（ARD-L） |
+| — | 2026-11-24 | DSGN-F：interview 默认改为 grilling 加 domain-modeling（grill-with-docs 的 ARD-H） |
+| — | 2026-12-07 | QUES-B 已定；SDD 的地图放私有 tracker，有要定的事才建，claim 改用标签和评论（spec-driven-development 的 ARD-CT） |
+| — | 2026-12-12 | DSGN-D、DSGN-F、DSGN-G、QUES-D：interview 改用 research 的访谈方法，investigate 接口改名 lookup，调研结果写到 feature 的 `raw/research/`（ARD-M） |
+| — | 2026-12-12 | spec-review 后：开头注明 SKILL.md 何时跟上；DSGN-G 加一句，调研结论必须写进 brief 的解决评论 |
+| — | 2026-12-14 | 有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
+| — | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| — | 2026-12-16 | SKILL.md：tracker 先问 `coworker tracker resolve`；地图和 brief 带 `host:` 标签并按它过滤；本地布局从 `.scratch/` 搬到 `~/.coworker/tracker/<f>/`；仓库内路径改写成 `${CLAUDE_PLUGIN_ROOT}/...`（walter-worker install-and-uninstall 的 DSGN-A、DSGN-E） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：tracker 先问 `coworker tracker resolve`，本地目录改到 `~/.coworker/tracker`，加 host 标签一图 |
+| — | 2026-12-25 | tracker #94：SKILL.md 第 67 行跟上「The tracker」一段，SDD 的 tracker 先问 `coworker tracker resolve`（49686d9b 只改了后一处；pipeline design 的 PIPE-H-A）；QUES-B 的答案补上这一句 |
+| — | 2026-12-25 | tracker #94：退回 `tracker:` 一行时，host 标签取 `~/.coworker/machine.yaml` 的 `name:`，没有机器名就不加也不过滤（pipeline design 的 PIPE-H-B）；Flow「地图放在哪里」「SDD：host 标签」两图和 SKILL.md 补上 |
+| — | 2026-12-25 | tracker #94：改标签和建 feature 目录是同一次确认，人确认的是拆法和名字（pipeline design 的 PIPE-D 第 5 步）；Flow「SDD：暂用名」「SDD：phase」两图和 SKILL.md 的 phase 一条写明 |
+| — | 2026-12-25 | tracker #94：「有要定的事才建地图」是现行规则（spec-driven-development 的 ARD-CT；4d23576d 已改掉旧句）。SKILL.md 剩下一句「a map exists only while there are decisions to make」和 ARD-DC 的「开到 feature 结束」（024e8b67）相反，已改；新增 QUES-G |
+| — | 2026-12-25 | tracker #94：只改任务状态和测试结果的提交只免 `Spec-Review:` 的询问和那一行，`Tracker:` 一行照样要（spec-driven-development 的 ARD-DE）；SKILL.md 的 Review gate 一条和 Flow「SDD：提交之前的审查关口」的分支写明 |
+| — | 2026-12-25 | Flow 补上 4 个「没有写」的分支，另一个（第 1 到 3 步）补了一半（tracker #94）。依据：第 1 到 3 步按前沿的定义、Frontier commands 第 3 步，和用户 2026-12-25（会话 3614a260）说 ticket 主要是为了防止 AI 在「dependency 还没有好的情况下」强行去做；phase 按 PIPE-D 第 5 步；Downstream 两处按 PIPE-E，补完回到阻塞问题那一关；提交按 PIPE-A-D。写成规则的是 agent |
+| — | 2026-12-25 | 新增 QUES-H、QUES-I、QUES-J：还没有写、要用户定的三个分支 |
+| — | 2026-12-25 | QUES-I 已定：点名的 skill 不存在就说明并再问一次；DSGN-F 和 Flow 照改 |
+| — | 2026-12-25 | QUES-J 已定：说不出下一个决定时再做一轮大范围的访谈；DSGN-H 和 Flow 照改 |
+| — | 2026-12-25 | QUES-H 已定：仓库没有写明地图操作时，GitHub 照已有做法，别的系统停下问用户；DSGN-F 和 Flow 照改 |
+| — | 2026-12-25 | QUES-A、C、D、F、G 由 agent 定下：接口选择记在 `CLAUDE.local.md`；没有地图的小任务也给回顾、也问审查；阻塞问题检查也读子 feature 的清单 |
+| — | 2026-12-25 | DSGN-L 和 Flow：流水线最后一步改成 implement，它把写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
+| — | 2026-12-26 | DSGN-L 的出处改指 skill-factory design 的 QUES-M（ARD-M） |
+| — | 2026-12-26 | DSGN-F、DSGN-H 引用新的 PRD-M、PRD-N、PRD-O |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

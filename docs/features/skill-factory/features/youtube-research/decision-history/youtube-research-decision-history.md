@@ -37,7 +37,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 理由：SDD 的命名规则（[document-standard 的 DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)）不许新名字和已有 feature 撞车。
 `youtube-research-pipeline` 含有 `pipeline` 这个词，和 SDD 的 `pipeline` 子 feature 撞车（[skill catalog](../../../design/skill-factory-design-skill-catalog.md)）。
-被否决的方案：沿用 skill 名做子 feature 名；或者给 skill 改名。skill 名保持不变，只有规格目录换名。
+被否决的方案：沿用 skill 名做子 feature 名；或者给 skill 改名。skill 名保持不变，只有 spec 目录换名。
 出处：用户 2026-11-24 审阅回复（选定 youtube-research）。
 
 ### ARD-B
@@ -105,6 +105,7 @@ L1333 的版本写作"把这个变成skill"。被否决的方案：每次手动�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：反推 youtube-research 的决策，含 2026-11-24 的路径和改名修复（ARD-A 到 ARD-C） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：反推 youtube-research 的决策，含 2026-11-24 的路径和改名修复（ARD-A 到 ARD-C） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -1,6 +1,6 @@
 # spec-review case `expected.yaml` blocks
 
-Mechanical cases under `cases/*/expected.yaml` drive **`run_case_checks.py`** today.
+The `mechanical:` and `tree:` blocks of `cases/*/expected.yaml` drive **`run_case_checks.py`**.
 
 ## `mechanical:` (active)
 
@@ -22,16 +22,17 @@ tree:
     - parent_complete
 ```
 
-## `semantic:` (TST-H / TST-I — not executed yet)
+## `semantic:` (active, TST-H / TST-I)
 
-Planned fields for LLM judge cases (suggest-only review):
+Run by `run_semantic_cases.py`, which a person starts because it asks a model. `run_case_checks.py` skips the block; `tools/check_review_case_catalog.py` checks its form in CI.
 
 ```yaml
 semantic:
-  severity: must | should
-  finding_id: REV-SEM-001
-  expected_fix: One sentence fix hint for the agent
-  rubric: Optional short criterion quoted from design
+  finding_id: REV-SEM-A       # unique among the cases
+  severity: 3                 # 3 to 5: the lowest level the report may give the finding
+  planted: What is wrong in the input, with the clause ids
+  rubric: The rule it breaks, in one sentence
+  expected_fix: What a correct fix does
 ```
 
-When implemented, **`run_case_checks.py`** will skip `semantic` until a judge runner exists; mechanical + tree gates stay in CI.
+The reviewer never sees this file. The judge gets `planted`, `rubric`, `expected_fix` and the report.

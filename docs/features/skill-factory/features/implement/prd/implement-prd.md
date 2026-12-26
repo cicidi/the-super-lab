@@ -39,7 +39,7 @@ spec 是需求和设计文档；ticket 是拆好的一张张执行工单。
 
 ## Functional Requirements
 
-**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入规格先把 implement 列为"future imports"（commit 0f3ede7，18:21）。
+**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入 spec 先把 implement 列为"future imports"（commit 0f3ede7，18:21）。
 随后用户说"continue importing to-spec"（18:34）和"continue with to-tickets"（18:35），commit 12c7dce 在 18:36 导入 implement。
 要求导入 implement 的那句原话没有找到，属于 UNKNOWN。
 
@@ -83,9 +83,10 @@ spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 res
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的 PRD |
-| 2026-11-24 | PRD-D、PRD-E 和资源一节改为当前行为（ARD-F、ARD-G） |
-| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
-| 2026-12-25 | 加 PRD-H：ticket 的状态跟着工作走（commit f1ceaf5、4d23576）；资源一节加 spec-ticket 和 tracker |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 implement 的 PRD |
+| — | 2026-11-24 | PRD-D、PRD-E 和资源一节改为当前行为（ARD-F、ARD-G） |
+| — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| — | 2026-12-25 | 加 PRD-H：ticket 的状态跟着工作走（commit f1ceaf5、4d23576）；资源一节加 spec-ticket 和 tracker |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

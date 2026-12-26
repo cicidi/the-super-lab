@@ -196,7 +196,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 - book 在 `docs/book/` 下，不用 DSGN-E 的 frontmatter。检查只看链接是否有效、摘要指向的文件是否存在。
 - HTML 页面在 `docs/book/html/`，目录结构和 `docs/features/` 一样。HTML 也不是真相来源（[ARD-BF](../../../decision-history/spec-driven-development-decision-history.md#ard-bf)）。
-- book 可以另外用来发布 MkDocs 或 GitHub Pages 网站。网站的导航怎么排属于实现，但不能和 feature 目录、INDEX 矛盾。
+- 网站用 `/spec-publish` 部署到本机，不发布到 GitHub Pages（ARD-DA）。网站的导航怎么排属于实现，但不能和 feature 目录、INDEX 矛盾。
 
 另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：`CONTEXT.md`（领域术语表）和 `README.md`（仓库说明）。
 
@@ -243,7 +243,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 | Acceptance Criteria | 做到什么程度算完成（对应 KEP 的 Graduation Criteria） |
 | Resources Needed | 需要哪些资源（对应 KEP 的 Infrastructure Needed） |
 
-KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 PRD-Q 要求方法通用）。
+KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 [PRD-Q](../../../prd/spec-driven-development-prd.md) 要求方法通用）。
 
 **impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**依赖：**`、`**挡住：**`，没有就写「无」。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。
 
@@ -255,22 +255,37 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 **未决问题清单（MUST）。** 每个 feature 只有一份未决问题清单，放在入口 design `<f>-design.md` 的 `## Open Questions` 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 `QUES-` 加字母，写明问题、目前答案、负责人，以及是否阻塞（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)、[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（[ARD-BC](../../../decision-history/spec-driven-development-decision-history.md#ard-bc)）。
 
-这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有「阻塞」写「是」的未决问题，它只读入口文件，别处的表它看不到（[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)，由 `open_questions` 检查）。
+这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有「阻塞」写「是」的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 [PRD-T](../../../prd/spec-driven-development-prd.md)，[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)，由 `open_questions` 检查）。
 
 **可读性（MUST）。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。具体要求：
 
 - 写完整的句子。关键词串、`A → B → 失败` 这样的箭头链、塞满缩写的表格格子，都不算句子。
 - 每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 [parent design 的附录](../../../design/spec-driven-development-design.md#glossary)；新术语加到那里。
+- 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。检查脚本 `wording` 查 `docs/features/` 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。
 - 正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - 必需章节的标题和编号用英文。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
 
-design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（[ARD-DI](../../../decision-history/spec-driven-development-decision-history.md#ard-di)）。
+design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（parent PRD 的 [PRD-S](../../../prd/spec-driven-development-prd.md)，[ARD-DI](../../../decision-history/spec-driven-development-decision-history.md#ard-di)）。
 
 **Decision Log（MUST）。** 表头是 `ID | Date | Decision`，可以加第四列 `Ready`；不能有 Status 列和 Supersedes 列（[ARD-AX](../../../decision-history/spec-driven-development-decision-history.md#ard-ax)）。最新的决定写在表的最上面。
 
 **Change Log（MUST）。** 每篇文档的最后一节，只往末尾追加，不改旧行。
+
+**版本号（MUST）。** 每篇文档的 Change Log 都有 Version 一列，新的一行写三段版本号 `MAJOR.MINOR.PATCH`，并且比上一行高（parent PRD 的 PRD-AA，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。一篇文档一个号，就是最后一行的号。升哪一段看改动的性质：
+
+| 升哪一段 | 什么时候 | 例子 |
+|---|---|---|
+| MAJOR | 已有的要求变了或没了，照旧版做出来的东西不再符合 | 改掉或删除一条需求；推翻一条决定 |
+| MINOR | 只增加，旧的仍然成立 | 新增一条需求、一条 design 规则或一个测试用例 |
+| PATCH | 意思不变 | 改错字和链接，把话说清楚，填测试结果 |
+
+- 升 MAJOR 时后两段归零，升 MINOR 时 PATCH 归零。一次改动占了几类，按最高的一类升。
+- 旧的两段号不改，`0.5` 当作 `0.5.0`；它的下一行就写三段。
+- `0.y.z` 表示还没定稿，这时要求变了也只升 MINOR。`state` 改成 `final` 的那次修改记 `1.0.0`，从此要求变了就升 MAJOR。
+- 这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 `0.1.0`（已定稿的记 `1.0.0`）。frontmatter 的 `version` 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- 检查脚本 `change_log` 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。
 
 **其他：** 夹在 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。
 
@@ -362,6 +377,23 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（[ARD-CR](../../../decision-history/spec-driven-development-decision-history.md#ard-cr)）。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）；研究类题目的 judgment-log 相当于 decision-history，也这样用；它目录下的 evidence 文件同样可以用（parent ARD-CO）。
 
+**依赖哪些决定（NICE）。** 2026-12-27 起的新决定，在附录里写一行 `**依赖：** ARD-X、ARD-Y`，列出它靠哪几条决定才成立；一条都没有就写「无」（parent PRD 的 PRD-AB，[ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)）。英文文档写 `Depends on:`。依赖别的 feature 的决定，写成 `<feature>/ARD-X`。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。
+
+**被依赖的决定变了（NICE）。** 检查脚本 `decision_deps` 找出两种决定：被划掉的，和文字跟 git 里上一次提交不同的。它点名依赖它们的每一条决定，隔着几条的间接依赖也算。人对点名的每一条选保留、改或作废，记在那一条的附录里：
+
+```markdown
+**依赖复核：** ARD-X 2026-12-28 保留：<原因>
+```
+
+英文写 `Dependency review: ARD-X 2026-12-28 keep: <reason>`，另外两个词是 `change` 和 `drop`。
+
+- 记了结果就不再点名。ARD-X 以后又变了，要再记一次。
+- 选作废的，还要照上面的做法划掉整行。
+- 选保留，说明这一条没有变，脚本就不再往下找依赖它的决定；选改或作废，继续点名它们。
+- 只加了依赖或依赖复核这两种行，不算改过。跟着这次改动一起新写的决定不点名，因为写的时候已经知道改了什么。
+- 全部只是提醒：`run_spec_checks.py` 把它们列成 NICE；提交里有 decision-history 时，`commit-msg` 钩子把它们打印成警告，提交照常通过。
+- 研究类题目的 judgment-log 不写这两行。
+
 **拆分篇。** decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。
 
 **什么时候加一条。** 规则只写在一处：[parent design 的 DSGN-B](../../../design/spec-driven-development-design.md#dsgn-b)。另外，改名、撞名这类流程要求记录的事（DSGN-K）也要加一条。
@@ -394,7 +426,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 | 模式 | 由谁执行 | 做什么 |
 |---|---|---|
 | Organize | spec-organize | 按顺序处理：确定 feature 和类型、检查撞名、路径和文件名、frontmatter 和章节、Change Log、INDEX |
-| Lint | spec-organize | 扫描 `docs/features/`；格式类的 MUST 直接修；内容上的问题只报告 |
+| Lint | spec-organize | 扫描 `docs/features/`；格式类的 MUST 直接修；内容上的问题只报告；死链也只报告，由 spec-write 改（parent PRD 的 [PRD-V](../../../prd/spec-driven-development-prd.md)） |
 | Consolidate | spec-organize | 先提出合并方案，人批准后再合并；所有决定都保留；`raw/` 里的旧内容要么被引用，要么删除 |
 | Sync | spec-organize | 找出文档和代码不一致的地方，按 DSGN-G 判断以谁为准；内容冲突只报告 |
 | Review | spec-review | 和 Lint 一样找问题（格式 MUST 加内容问题），但不改，只输出带严重度的修改建议 |
@@ -427,6 +459,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 - 每节写明哪份文档对这些事实有权威（ARD-AL 的后半句）。
 - 步骤编号只表示位置（ARD-AM）。
 - 决定的就绪程度可以写在条目里，同一行可以原地修订，未决事项按负责人分组（ARD-AN）。
+- 新决定写明依赖哪些决定；被依赖的决定变了，记下保留、改还是作废（DSGN-J，ARD-DO）。
 - 不变量写成表格，不写成口号（ARD-AR）。
 - 写成「§N」的链接落在第 N 节或它的上下级；同一篇里的步骤范围不重叠（ARD-AZ）。
 - 手工维护的 HTML 更新记录，覆盖 markdown Change Log 里的每个日期（ARD-BA）。
@@ -456,6 +489,7 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 - 写 spec 的阶段怎么安排，见 pipeline design。
 - 一次性把所有旧文档迁移到新标准。旧文档逐步改到合规即可。
+- 把决定之间的依赖画成决策树图。这是以后的一步，要用的数据就是 DSGN-J 的依赖行。
 - 检查规则在 CI 或 skill 里具体怎么实现（拆几个文件、写什么 prompt、用什么 hook）。
 - 把「自动发现文档和代码不一致」做成产品。
 
@@ -510,67 +544,70 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-09-25 | Initial English spec + doc-organize adoption |
-| 2026-10-31 | 中文重写；SDD sub 路径与小改动（Unverified） |
-| 2026-11-03 | DSGN-A 契约表（含 sub/raw/size/split）；D2–D9 精简；state 在 `raw/state/` |
-| 2026-11-03 | 全文去重精简（保留契约与非重复补充） |
-| 2026-11-03 | Spec 独立化：去掉 doc-organize 倒推表述与 skill 文件映射；impl 出 scope |
-| 2026-11-03 | DSGN-C Commit=no 不得入 git；D1-3 INDEX.md 与 docs/book 规范 |
-| 2026-11-03 | DSGN-D 重写：INDEX / book 目的、读者、与 source of truth 关系 |
-| 2026-11-03 | DSGN-D book：AI 摘要层、push 应更新；对齐 doc-organize「assembled from final」 |
-| 2026-11-03 | AI edit 约束移至 parent HLD §4；本 spec 仅 pointer |
-| 2026-11-03 | 术语：feature spec 合称；技术设计 type/folder 改为 `design`（原 `spec/`） |
-| 2026-11-03 | D5：何时 append → parent HLD §5 |
-| 2026-11-03 | 移除原 D4 Spec Health；D5–D9 重编号为 D4–D8 |
-| 2026-11-03 | D5：decision-history 角色 / split / 何时 append 改写 |
-| 2026-11-03 | D5/D1-4：字母 ID、倒序、supersede=strike+链；去 Supersedes 列 |
-| 2026-11-03 | D1-5：PRD/DSGN/ARD/IMPL/TST 前缀 ID |
-| 2026-11-03 | 前缀 `Design`→`DSGN`，`TEST`→`TST` |
-| 2026-11-03 | D1-5：ID immutable；D8 MUST 引用 |
-| 2026-11-03 | D1-5：凡有序号即前缀 ID；禁裸数字/伪前缀 |
-| 2026-11-06 | Open Questions 的 ID 前缀为 `QUES`（`QUES-A`，禁止 `QUES-1` / `OQ-1`） |
-| 2026-11-03 | 本篇 `D1`–`D8`/`D1-*` 重命名为 **DSGN-A**–**DSGN-M** |
-| 2026-11-03 | Testing Decisions → `../test-plan/document-standard-test-plan.md` |
-| 2026-11-03 | Feature 级 test plan（parent 仅 harness） |
-| 2026-11-03 | Testing Decisions → parent test plan（被测 = skill）；DSGN-L 加 Review 行；doc-write → spec-write |
-| 2026-11-03 | **DSGN-N** spec reader HTML → aspect design + `skills/spec-html-standard/` |
-| 2026-11-04 | DSGN-E PRD 去掉 NFR；how-to 标未检查；DSGN-F ID 作用域、HLD 例外、标题检查 |
-| 2026-11-04 | DSGN-E impl-plan 改为 IMPL-* tasks |
-| 2026-11-04 | design 补 User Stories / Implementation Decisions 章节 |
-| 2026-11-04 | decision-history 硬 cap 改为不设，与 ARD-E 一致 |
-| 2026-11-04 | decision-history 去掉「宜 ≤600 行」，目标行数也不设 |
-| 2026-11-06 | impl-plan 正文：依赖、挡住谁、Execution order |
-| 2026-11-07 | 入口改为 spec-write 与 spec-review；标准见两份摘要（ARD-AJ） |
-| 2026-11-07 | 开篇被测改为 spec-write / spec-review，与 test-plan 一致 |
-| 2026-11-07 | Further Notes 写入 ARD-AM–BE 的 DSGN-C/E/F/G/H/J 规则 |
-| 2026-11-07 | DSGN-D：book/html 镜像 features 树（ARD-BF） |
-| 2026-11-18 | 改已有正文：删除线留旧句，旁边写新句和 ref |
-| 2026-11-20 | 全文改写为完整句子；术语表改为链到 parent design；标题去掉「待 Review」；DSGN-B 大表拆成「路径」和「行数」两张；DSGN-F 改已有正文改为只写现行规则、删除线只在 decision-history（ARD-BM）；DSGN-M 分 MUST 与 NICE（ARD-BN）；Testing Decisions 被测改为 spec-write 与 spec-review；Open Questions 改为 QUES 清单；补写子问题归属不适用的说明（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：DSGN-E 加入可读性、未决问题清单、引用代码、impl 依赖两头对得上（ARD-BO、ARD-BS）；DSGN-C 加翻译副本、DSGN-F 加对照表和旧锚点、DSGN-J 加每条 ARD 都有说明，原来只在 Further Notes 里的规则移进正文；DSGN-B 六种文档都可拆分篇并需入口文件（ARD-BQ），写明辅助文件例外；跨 feature 的编号写明出处 |
-| 2026-11-20 | 第 2 轮审查后：`.gitignore` 规则改为 `docs/features/**/raw/`；raw/ 草稿可作依据、指向 raw/ 的链接不算死链（ARD-BW）；DSGN-J 删去和 parent DSGN-B 重复的表，只留链接；DSGN-M 的条目改写成完整句子；PROTECTED、`sections.py`、`registry_provenance` 第一次出现时解释；指向 parent test-plan、impl-plan 的编号写明出处 |
-| 2026-11-20 | 第 3 轮审查后：DSGN-A 写明三份摘要（ARD-BX）；DSGN-E 写明 Problem Statement 小标题可以保留编号（ARD-BS 重述 ARD-AW）；DSGN-J 写明只推翻一部分时也整行划掉；子问题归属表不适用的理由改为只引 PIPE-L |
-| 2026-11-24 | DSGN-G：final 后经 ARD 授权的大改除外（parent ARD-BS）；不迁移旧文档改链 ARD-CC |
-| 2026-11-24 | DSGN-E 加「插图（MUST）」，DSGN-M 门槛加一条（ARD-CA，与 SPEC-STANDARD 一致） |
-| 2026-11-24 | raw/state 一行注明 SDD 用 wayfinder-map.md（parent ARD-CH） |
-| 2026-11-24 | 第 8 轮审查后：被测对象三个 skill；本地目录表加 docs/state/；改链 ARD-CH、ARD-CK |
-| 2026-11-24 | 第 9 轮审查后：链到已划掉 ARD 的地方改链 |
-| 2026-11-24 | 第 11 轮审查后：DSGN-M 的图规则改为 ARD-CA 保留的部分 |
-| 2026-11-24 | 第 15 轮审查后：DSGN-D 的 book 更新改为 commit 前必须重建，去掉 draft 例外（ARD-CF） |
-| 2026-11-24 | 第 16 轮审查后：DSGN-M 不再写错 DSGN-E 的 MUST 条数 |
-| 2026-11-24 | 第 17 轮审查后：QUES-A 写明 .gitignore 已改 |
-| 2026-11-24 | 第 19 轮审查后：DSGN-E 的 impl-plan 规则写明依赖、挡住各一行，没有写「无」 |
-| 2026-11-26 | DSGN-B、DSGN-E、DSGN-F、DSGN-J 各加一句，指向 research-standard design（ARD-CM） |
-| 2026-11-27 | DSGN-F 的删除线规则加上研究类题目的例外（parent ARD-CO） |
-| 2026-12-05 | DSGN-J：只改旧决定一两句时不划掉，旧决定的附录加一行指向新决定（parent ARD-CR） |
-| 2026-12-07 | 本地目录表：地图搬进私有 tracker（parent ARD-CT） |
-| 2026-12-12 | DSGN-A、DSGN-E 加第七种类型 `report`；新增 DSGN-O 和 QUES-F（parent ARD-CU） |
-| 2026-12-12 | spec-review 后：report 一件事一个文件、默认只留本地、图用 Mermaid；加 QUES-G、QUES-H，QUES-E 更新；条款目录加 DSGN-O |
-| 2026-12-12 | 复审后：DSGN-O 和 QUES-E 按用户原话写 Mermaid 的方向；QUES-F、QUES-G 标为挡住 IMPL-AO，QUES-G 写入 agent 的建议 |
-| 2026-12-13 | DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ） |
-| 2026-12-14 | `report` 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞 |
-| 2026-12-16 | DSGN-B、DSGN-C：本地工单从 `.scratch/` 搬到仓库外的 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 DSGN-E） |
-| 2026-12-25 | DSGN-B：Mermaid 流程图代码块不计入行数上限（parent ARD-DH）；插图规则加 Flow 一节的例外（parent ARD-DI）；新增 QUES-I、QUES-J |
-| 2026-12-25 | DSGN-B：`## Open Questions` 的表不计入行数上限；('', 'DSGN-E')：未决问题清单放入口 design，不放分篇和别的文件（parent ARD-DJ） |
-| 2026-12-25 | QUES-A、B、C、D、F、G、I、J 由 agent 定下；QUES-H 等报告样例 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-09-25 | Initial English spec + doc-organize adoption |
+| — | 2026-10-31 | 中文重写；SDD sub 路径与小改动（Unverified） |
+| — | 2026-11-03 | DSGN-A 契约表（含 sub/raw/size/split）；D2–D9 精简；state 在 `raw/state/` |
+| — | 2026-11-03 | 全文去重精简（保留契约与非重复补充） |
+| — | 2026-11-03 | Spec 独立化：去掉 doc-organize 倒推表述与 skill 文件映射；impl 出 scope |
+| — | 2026-11-03 | DSGN-C Commit=no 不得入 git；D1-3 INDEX.md 与 docs/book 规范 |
+| — | 2026-11-03 | DSGN-D 重写：INDEX / book 目的、读者、与 source of truth 关系 |
+| — | 2026-11-03 | DSGN-D book：AI 摘要层、push 应更新；对齐 doc-organize「assembled from final」 |
+| — | 2026-11-03 | AI edit 约束移至 parent HLD §4；本 spec 仅 pointer |
+| — | 2026-11-03 | 术语：feature spec 合称；技术设计 type/folder 改为 `design`（原 `spec/`） |
+| — | 2026-11-03 | D5：何时 append → parent HLD §5 |
+| — | 2026-11-03 | 移除原 D4 Spec Health；D5–D9 重编号为 D4–D8 |
+| — | 2026-11-03 | D5：decision-history 角色 / split / 何时 append 改写 |
+| — | 2026-11-03 | D5/D1-4：字母 ID、倒序、supersede=strike+链；去 Supersedes 列 |
+| — | 2026-11-03 | D1-5：PRD/DSGN/ARD/IMPL/TST 前缀 ID |
+| — | 2026-11-03 | 前缀 `Design`→`DSGN`，`TEST`→`TST` |
+| — | 2026-11-03 | D1-5：ID immutable；D8 MUST 引用 |
+| — | 2026-11-03 | D1-5：凡有序号即前缀 ID；禁裸数字/伪前缀 |
+| — | 2026-11-06 | Open Questions 的 ID 前缀为 `QUES`（`QUES-A`，禁止 `QUES-1` / `OQ-1`） |
+| — | 2026-11-03 | 本篇 `D1`–`D8`/`D1-*` 重命名为 **DSGN-A**–**DSGN-M** |
+| — | 2026-11-03 | Testing Decisions → `../test-plan/document-standard-test-plan.md` |
+| — | 2026-11-03 | Feature 级 test plan（parent 仅 harness） |
+| — | 2026-11-03 | Testing Decisions → parent test plan（被测 = skill）；DSGN-L 加 Review 行；doc-write → spec-write |
+| — | 2026-11-03 | **DSGN-N** spec reader HTML → aspect design + `skills/spec-html-standard/` |
+| — | 2026-11-04 | DSGN-E PRD 去掉 NFR；how-to 标未检查；DSGN-F ID 作用域、HLD 例外、标题检查 |
+| — | 2026-11-04 | DSGN-E impl-plan 改为 IMPL-* tasks |
+| — | 2026-11-04 | design 补 User Stories / Implementation Decisions 章节 |
+| — | 2026-11-04 | decision-history 硬 cap 改为不设，与 ARD-E 一致 |
+| — | 2026-11-04 | decision-history 去掉「宜 ≤600 行」，目标行数也不设 |
+| — | 2026-11-06 | impl-plan 正文：依赖、挡住谁、Execution order |
+| — | 2026-11-07 | 入口改为 spec-write 与 spec-review；标准见两份摘要（ARD-AJ） |
+| — | 2026-11-07 | 开篇被测改为 spec-write / spec-review，与 test-plan 一致 |
+| — | 2026-11-07 | Further Notes 写入 ARD-AM–BE 的 DSGN-C/E/F/G/H/J 规则 |
+| — | 2026-11-07 | DSGN-D：book/html 镜像 features 树（ARD-BF） |
+| — | 2026-11-18 | 改已有正文：删除线留旧句，旁边写新句和 ref |
+| — | 2026-11-20 | 全文改写为完整句子；术语表改为链到 parent design；标题去掉「待 Review」；DSGN-B 大表拆成「路径」和「行数」两张；DSGN-F 改已有正文改为只写现行规则、删除线只在 decision-history（ARD-BM）；DSGN-M 分 MUST 与 NICE（ARD-BN）；Testing Decisions 被测改为 spec-write 与 spec-review；Open Questions 改为 QUES 清单；补写子问题归属不适用的说明（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：DSGN-E 加入可读性、未决问题清单、引用代码、impl 依赖两头对得上（ARD-BO、ARD-BS）；DSGN-C 加翻译副本、DSGN-F 加对照表和旧锚点、DSGN-J 加每条 ARD 都有说明，原来只在 Further Notes 里的规则移进正文；DSGN-B 六种文档都可拆分篇并需入口文件（ARD-BQ），写明辅助文件例外；跨 feature 的编号写明出处 |
+| — | 2026-11-20 | 第 2 轮审查后：`.gitignore` 规则改为 `docs/features/**/raw/`；raw/ 草稿可作依据、指向 raw/ 的链接不算死链（ARD-BW）；DSGN-J 删去和 parent DSGN-B 重复的表，只留链接；DSGN-M 的条目改写成完整句子；PROTECTED、`sections.py`、`registry_provenance` 第一次出现时解释；指向 parent test-plan、impl-plan 的编号写明出处 |
+| — | 2026-11-20 | 第 3 轮审查后：DSGN-A 写明三份摘要（ARD-BX）；DSGN-E 写明 Problem Statement 小标题可以保留编号（ARD-BS 重述 ARD-AW）；DSGN-J 写明只推翻一部分时也整行划掉；子问题归属表不适用的理由改为只引 PIPE-L |
+| — | 2026-11-24 | DSGN-G：final 后经 ARD 授权的大改除外（parent ARD-BS）；不迁移旧文档改链 ARD-CC |
+| — | 2026-11-24 | DSGN-E 加「插图（MUST）」，DSGN-M 门槛加一条（ARD-CA，与 SPEC-STANDARD 一致） |
+| — | 2026-11-24 | raw/state 一行注明 SDD 用 wayfinder-map.md（parent ARD-CH） |
+| — | 2026-11-24 | 第 8 轮审查后：被测对象三个 skill；本地目录表加 docs/state/；改链 ARD-CH、ARD-CK |
+| — | 2026-11-24 | 第 9 轮审查后：链到已划掉 ARD 的地方改链 |
+| — | 2026-11-24 | 第 11 轮审查后：DSGN-M 的图规则改为 ARD-CA 保留的部分 |
+| — | 2026-11-24 | 第 15 轮审查后：DSGN-D 的 book 更新改为 commit 前必须重建，去掉 draft 例外（ARD-CF） |
+| — | 2026-11-24 | 第 16 轮审查后：DSGN-M 不再写错 DSGN-E 的 MUST 条数 |
+| — | 2026-11-24 | 第 17 轮审查后：QUES-A 写明 .gitignore 已改 |
+| — | 2026-11-24 | 第 19 轮审查后：DSGN-E 的 impl-plan 规则写明依赖、挡住各一行，没有写「无」 |
+| — | 2026-11-26 | DSGN-B、DSGN-E、DSGN-F、DSGN-J 各加一句，指向 research-standard design（ARD-CM） |
+| — | 2026-11-27 | DSGN-F 的删除线规则加上研究类题目的例外（parent ARD-CO） |
+| — | 2026-12-05 | DSGN-J：只改旧决定一两句时不划掉，旧决定的附录加一行指向新决定（parent ARD-CR） |
+| — | 2026-12-07 | 本地目录表：地图搬进私有 tracker（parent ARD-CT） |
+| — | 2026-12-12 | DSGN-A、DSGN-E 加第七种类型 `report`；新增 DSGN-O 和 QUES-F（parent ARD-CU） |
+| — | 2026-12-12 | spec-review 后：report 一件事一个文件、默认只留本地、图用 Mermaid；加 QUES-G、QUES-H，QUES-E 更新；条款目录加 DSGN-O |
+| — | 2026-12-12 | 复审后：DSGN-O 和 QUES-E 按用户原话写 Mermaid 的方向；QUES-F、QUES-G 标为挡住 IMPL-AO，QUES-G 写入 agent 的建议 |
+| — | 2026-12-13 | DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ） |
+| — | 2026-12-14 | `report` 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞 |
+| — | 2026-12-16 | DSGN-B、DSGN-C：本地工单从 `.scratch/` 搬到仓库外的 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 DSGN-E） |
+| — | 2026-12-25 | DSGN-B：Mermaid 流程图代码块不计入行数上限（parent ARD-DH）；插图规则加 Flow 一节的例外（parent ARD-DI）；新增 QUES-I、QUES-J |
+| — | 2026-12-25 | DSGN-B：`## Open Questions` 的表不计入行数上限；('', 'DSGN-E')：未决问题清单放入口 design，不放分篇和别的文件（parent ARD-DJ） |
+| — | 2026-12-25 | QUES-A、B、C、D、F、G、I、J 由 agent 定下；QUES-H 等报告样例 |
+| — | 2026-12-26 | DSGN-E、DSGN-L 写明对应的 parent PRD 条款；Lint 对死链只报告；DSGN-D 改成网站部署到本机（ARD-DA） |
+| — | 2026-12-26 | DSGN-E 加三段版本号和「一律叫 spec」；DSGN-J 加决定之间的依赖和依赖复核（parent ARD-DN、ARD-DO） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

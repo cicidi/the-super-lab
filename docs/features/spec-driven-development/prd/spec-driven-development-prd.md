@@ -146,13 +146,30 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-Q**：书写、命名、检查、更新，以及 PRD-K 到 PRD-O，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出四个例子：盖 shed、北京旅游、数学题、股票。skill 好不好用，只看测试结果。
 
+**PRD-R**：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（ARD-CZ）。
+
+**PRD-S**：design 的 `## Flow` 一节里，流程图就是正文。这一节可以只有图；图里画过的步骤和分支，不用再用文字写一遍（ARD-DI）。
+
+**PRD-T**：一个 feature 只有一份未决问题清单，放在入口 design 里（研究类 feature 放在入口 synthesis），不放在分篇或别的文档里。这样开工前检查有没有阻塞的问题时不会漏看（ARD-AO、ARD-DJ）。
+
+**PRD-U**：新建 feature 目录之前，必须先由用户确认 feature 的名字和拆法。确认之前只用暂定名，不建目录（ARD-CH）。
+
+**PRD-V**：整理 spec（spec-organize）时发现文档里的死链，也就是指向不存在的文件的链接，只报告，不自己改。由 spec-write 来改，因为该指向哪里要由写文档的人判断（design 的 QUES-G）。
+
+**PRD-AA**：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 `MAJOR.MINOR.PATCH`，让人从号码看出：照旧版做出来的东西还符不符合。升号规则见 document-standard 的 DSGN-E（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
+
+**PRD-AB**：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)）。
+
+**PRD-AC**：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
+
 ## Out of Scope
 
 - 真实下单、订票、交易。执行只做到 mock MCP 的调用记录。
 - 多人决定的细致仲裁规则，例如两个决定时间相同怎么办。目前只按 decision-history 的先后，看不出就问用户。
 - 在本仓库为四个非软件例子建 gold。例子写进 skill 正文，gold 放在别处。
 - 把已有的不合规文档批量迁移到新标准。
-- skill 和 spec 的迁移策略。版本只做来源标记：每次 build 把 PRD 的 `version` 末位加 1 再印进 skill（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 PRD-AA 的文档版本号是两回事：每次 build 把 PRD 的 `version` 末位加 1 再印进 skill（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- 把决定之间的依赖画成决策树图。PRD-AB 先记下依赖、做提醒；图以后再做。
 
 ## Resources Needed
 
@@ -167,42 +184,45 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 偏好 | not apply |
 | 时间 | not apply |
 | 资源 | 上面列出的 `claude` CLI 和评测费用 |
-| 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、发布网站的 GitHub Actions |
+| 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、检查网站的 GitHub Actions |
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-04 | 新增 Problem 5：有门槛的非软件难题（shed、北京旅游、数学题、股票）要拆成可查/可决策的小问题，spec 兼学习、决策与执行 |
-| 2026-11-04 | 新增 PRD-K：范围覆盖非软件难题，四个 gold example |
-| 2026-11-04 | 新增 PRD-L：子问题归属（AI 查 / 人决定 / 查完再决定）；AI 主动暴露盲区与风险 |
-| 2026-11-04 | 新增 PRD-M：可读性硬需求，LLM 以本科程序员真人身份按「能不能看懂」打分 |
-| 2026-11-04 | 新增 PRD-N：结论必须追溯到查到的事实；查不到标未知 |
-| 2026-11-04 | 新增 PRD-O：执行用 mock MCP client/server，call 打出 log 即成功 |
-| 2026-11-04 | 新增 PRD-P：交付是 spec-organize / spec-review / spec-write / spec-pipeline，写出的 spec 满足 PRD-K 到 PRD-O |
-| 2026-11-04 | 新增 PRD-Q：skill 不绑定具体题目，以后的新题也要能做；正文是否点名例子未定，验收只看测试 |
-| 2026-11-04 | PRD-F 关闭延期：按 decision history 时间较晚者；看不出先后则问用户；AI 不猜测 |
-| 2026-11-04 | 选择题：G/H/J 维持；I 验不了的不进测试；K 的 gold 放到别处；M 测不了；N 评测只用 context；O 共用一个 mock server；Q 正文写出四个例子 |
-| 2026-11-04 | 补 frontmatter、Overview、Goals and Success Metrics、User Stories、Out of Scope；Requirements → Functional Requirements |
-| 2026-11-04 | PRD-C 改为硬上限 10 行或 200 字符；PRD-G 区分 eval 分数与产品 metric；Solution 术语改 design 篇 |
-| 2026-11-07 | PRD-J/P/Q 与 Resources：入口为 spec-write 与 spec-review（ARD-AJ） |
-| 2026-11-07 | Overview 与 Goals 验收改为 spec-write 与 spec-review（ARD-AJ） |
-| 2026-11-18 | PRD-P：交付只有 spec-write 与 spec-review（ARD-BH） |
-| 2026-11-20 | PRD-M 改为通过条件（ARD-BO）；PRD-A、B、D、E 改写成可检查的句子，PRD-D 与 DSGN-B 的行数上限对齐；PRD-P 去掉删除线（ARD-BM）；Overview、Goals、Solution 改为完整句子并链到术语表（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：PRD-C 改为两条都要满足（ARD-BP）；PRD-D 写明 decision-history 例外；PRD-M 与 TST-V 对齐，允许查术语表；PRD-J 链到 ARD-BT；Problem Statement 保留原话（ARD-BS） |
-| 2026-11-20 | 第 2、3 轮审查后：Resources 写明三份标准文件；PRD-P 改链 ARD-BX（ARD-BH 已被它取代） |
-| 2026-11-20 | Resources Needed 加上 PIPE-E-B 要求的五项；偏好、时间写 not apply |
-| 2026-11-24 | Out of Scope：版本只做来源标记（ARD-CC） |
-| 2026-11-24 | Resources：列出外部服务 deepseek API、GitHub Actions 和 Pages（ARD-CD） |
-| 2026-11-24 | PRD-C：新建文件不算在改动上限内（ARD-CE） |
-| 2026-11-24 | 第 8 轮审查后：PRD-J、PRD-P、Resources 跟上 ARD-CH；复核次数跟上 ARD-CJ；改链 ARD-CE、ARD-CK |
-| 2026-11-24 | 第 9 轮审查后：PRD-K 的链接改到重述它的 ARD-CJ |
-| 2026-11-24 | 第 13 轮审查后：写明复核结论文件 judgments/ 要提交 |
-| 2026-11-24 | 第 15 轮审查后：PRD-J 写明由 wayfinder 询问审查 |
-| 2026-12-07 | PRD-J：进度和交接改记在私有 tracker（ARD-CT） |
-| 2026-12-13 | Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA） |
-| 2026-12-14 | PRD-J：没有 feature 不能改文件，交接由 hook 补写（ARD-DB、ARD-DC） |
-| 2026-12-14 | PRD-J：新会话一开始就拿到交接和固定信息（ARD-DD） |
-| 2026-12-16 | 限制和资源：评测改用 `claude` CLI 的 Claude Haiku，不再用 DeepSeek 的 API（ARD-DG） |
-| 2026-12-25 | PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH） |
-| 2026-12-25 | PRD-D：未决问题清单的表不计入行数上限（ARD-DJ） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-04 | 新增 Problem 5：有门槛的非软件难题（shed、北京旅游、数学题、股票）要拆成可查/可决策的小问题，spec 兼学习、决策与执行 |
+| — | 2026-11-04 | 新增 PRD-K：范围覆盖非软件难题，四个 gold example |
+| — | 2026-11-04 | 新增 PRD-L：子问题归属（AI 查 / 人决定 / 查完再决定）；AI 主动暴露盲区与风险 |
+| — | 2026-11-04 | 新增 PRD-M：可读性硬需求，LLM 以本科程序员真人身份按「能不能看懂」打分 |
+| — | 2026-11-04 | 新增 PRD-N：结论必须追溯到查到的事实；查不到标未知 |
+| — | 2026-11-04 | 新增 PRD-O：执行用 mock MCP client/server，call 打出 log 即成功 |
+| — | 2026-11-04 | 新增 PRD-P：交付是 spec-organize / spec-review / spec-write / spec-pipeline，写出的 spec 满足 PRD-K 到 PRD-O |
+| — | 2026-11-04 | 新增 PRD-Q：skill 不绑定具体题目，以后的新题也要能做；正文是否点名例子未定，验收只看测试 |
+| — | 2026-11-04 | PRD-F 关闭延期：按 decision history 时间较晚者；看不出先后则问用户；AI 不猜测 |
+| — | 2026-11-04 | 选择题：G/H/J 维持；I 验不了的不进测试；K 的 gold 放到别处；M 测不了；N 评测只用 context；O 共用一个 mock server；Q 正文写出四个例子 |
+| — | 2026-11-04 | 补 frontmatter、Overview、Goals and Success Metrics、User Stories、Out of Scope；Requirements → Functional Requirements |
+| — | 2026-11-04 | PRD-C 改为硬上限 10 行或 200 字符；PRD-G 区分 eval 分数与产品 metric；Solution 术语改 design 篇 |
+| — | 2026-11-07 | PRD-J/P/Q 与 Resources：入口为 spec-write 与 spec-review（ARD-AJ） |
+| — | 2026-11-07 | Overview 与 Goals 验收改为 spec-write 与 spec-review（ARD-AJ） |
+| — | 2026-11-18 | PRD-P：交付只有 spec-write 与 spec-review（ARD-BH） |
+| — | 2026-11-20 | PRD-M 改为通过条件（ARD-BO）；PRD-A、B、D、E 改写成可检查的句子，PRD-D 与 DSGN-B 的行数上限对齐；PRD-P 去掉删除线（ARD-BM）；Overview、Goals、Solution 改为完整句子并链到术语表（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：PRD-C 改为两条都要满足（ARD-BP）；PRD-D 写明 decision-history 例外；PRD-M 与 TST-V 对齐，允许查术语表；PRD-J 链到 ARD-BT；Problem Statement 保留原话（ARD-BS） |
+| — | 2026-11-20 | 第 2、3 轮审查后：Resources 写明三份标准文件；PRD-P 改链 ARD-BX（ARD-BH 已被它取代） |
+| — | 2026-11-20 | Resources Needed 加上 PIPE-E-B 要求的五项；偏好、时间写 not apply |
+| — | 2026-11-24 | Out of Scope：版本只做来源标记（ARD-CC） |
+| — | 2026-11-24 | Resources：列出外部服务 deepseek API、GitHub Actions 和 Pages（ARD-CD） |
+| — | 2026-11-24 | PRD-C：新建文件不算在改动上限内（ARD-CE） |
+| — | 2026-11-24 | 第 8 轮审查后：PRD-J、PRD-P、Resources 跟上 ARD-CH；复核次数跟上 ARD-CJ；改链 ARD-CE、ARD-CK |
+| — | 2026-11-24 | 第 9 轮审查后：PRD-K 的链接改到重述它的 ARD-CJ |
+| — | 2026-11-24 | 第 13 轮审查后：写明复核结论文件 judgments/ 要提交 |
+| — | 2026-11-24 | 第 15 轮审查后：PRD-J 写明由 wayfinder 询问审查 |
+| — | 2026-12-07 | PRD-J：进度和交接改记在私有 tracker（ARD-CT） |
+| — | 2026-12-13 | Resources：去掉 GitHub Pages，网站部署在本机（ARD-DA） |
+| — | 2026-12-14 | PRD-J：没有 feature 不能改文件，交接由 hook 补写（ARD-DB、ARD-DC） |
+| — | 2026-12-14 | PRD-J：新会话一开始就拿到交接和固定信息（ARD-DD） |
+| — | 2026-12-16 | 限制和资源：评测改用 `claude` CLI 的 Claude Haiku，不再用 DeepSeek 的 API（ARD-DG） |
+| — | 2026-12-25 | PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH） |
+| — | 2026-12-25 | PRD-D：未决问题清单的表不计入行数上限（ARD-DJ） |
+| — | 2026-12-26 | 新增 PRD-R 到 PRD-V：把已经在执行、但 PRD 没写的五条要求补上（tracker #156）；Resources：GitHub Actions 只检查网站，不发布（ARD-DA） |
+| — | 2026-12-26 | 新增 PRD-AA（三段版本号）、PRD-AB（决定之间的依赖）、PRD-AC（一律叫 spec）；Out of Scope 加决策树图（ARD-DN、ARD-DO） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

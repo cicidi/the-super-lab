@@ -65,7 +65,9 @@ not guess its content. A URL written inside an accepted file is not followed: li
   - chat message → `用户 <date>（会话 <id prefix>）`
   - file line that names who said/decided it, or cites a reference → that attribution or
     reference, plus `path Lnn` (pdf: `path p.nn`)
-  - file line that states a fact with no attribution and no reference → `UNKNOWN（path Lnn）`
+  - file line that states a fact with no attribution and no reference → `UNKNOWN（path Lnn）`.
+    A phrase that only points at a kind of source ("by national standard", "everyone in the industry
+    does this"), with no document name, number or link to check, is not a reference: `UNKNOWN` too
   - an open question needs no evidence → `path Lnn`
 - Keep unsourced items in the table; their source is `UNKNOWN`. Never invent a source.
 - Do not add anything the input does not say. Your own inferences are not items.
@@ -88,6 +90,8 @@ The table below names the software types. For a research topic use the research 
 | fits no row, or two rows equally well | `待定` — the user picks at step 6 |
 
 Pick the most natural row when one is clearly better; use `待定` only for a real tie.
+Requirement or behavior: a need or a limit that holds however the thing is built is prd; how one part
+is made or works (its shape, size, direction) is design.
 
 Seams or testing remarks already in the input go to design (Testing Decisions) or test-plan.
 Do not design test seams yourself (ARD-G).

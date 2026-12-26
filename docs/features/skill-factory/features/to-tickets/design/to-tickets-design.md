@@ -130,11 +130,12 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 to-tickets 的 design，引用 PRD-A 到 PRD-G |
-| 2026-11-24 | QUES-D、QUES-F 有答案：`.scratch/` 已加入 .gitignore；wayfinder 已在 688cace 改用 spec-review |
-| 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
-| 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-H）。这是 agent 的选择，不是用户逐条定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 to-tickets 的 design，引用 PRD-A 到 PRD-G |
+| — | 2026-11-24 | QUES-D、QUES-F 有答案：`.scratch/` 已加入 .gitignore；wayfinder 已在 688cace 改用 spec-review |
+| — | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
+| — | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-H）。这是 agent 的选择，不是用户逐条定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

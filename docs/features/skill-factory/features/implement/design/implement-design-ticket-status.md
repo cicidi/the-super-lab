@@ -19,7 +19,7 @@ tracker 指存放工单的地方，可以是 GitHub 的 issue、Jira，或者本
 agent 指读 `SKILL.md` 并照着做事的 AI 编程助手。
 hook 指 Claude Code 在固定时机自动运行的脚本；git 钩子指 git 在提交时自动运行的脚本，两者不是一回事。
 检出指 git 仓库的主目录，或者它的一个 worktree（同一个仓库另开的工作目录）。
-SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。
+SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的那套做法。
 
 implement 每一步怎么走，已经画在入口文件的 [Flow 一节](implement-design.md#flow)里：先接手、挑工单、认领、标成完成、写交接，以及用哪个 tracker。本篇不再讲一遍。
 本篇只写流程图和 DSGN-J 没有说的三件事：这些规则各写在哪里（DSGN-J-A），implement 手里的两份进度记录各管什么（DSGN-J-B），哪些规则有程序检查、哪些只靠 agent 照着做（DSGN-J-C）。
@@ -81,7 +81,8 @@ walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-25 | 初版：只写入口文件和 Flow 一节没有说的三件事：规则各写在哪里、两份进度记录、哪些规则有程序把关 |
-| 2026-12-25 | Jira 一行改成现在的做法：同样用 spec-ticket 的操作（入口文件的 QUES-F） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-25 | 初版：只写入口文件和 Flow 一节没有说的三件事：规则各写在哪里、两份进度记录、哪些规则有程序把关 |
+| — | 2026-12-25 | Jira 一行改成现在的做法：同样用 spec-ticket 的操作（入口文件的 QUES-F） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

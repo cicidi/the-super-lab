@@ -121,13 +121,14 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 to-spec 的 design，引用 PRD-A 到 PRD-H |
-| 2026-11-24 | QUES-F 有答案：wayfinder 已在 688cace 改用 spec-review |
-| 2026-11-24 | DSGN-E、DSGN-H 改为按仓库分两路并修路径（ARD-F），QUES-A、QUES-B 已答 |
-| 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
-| 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
-| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-G）。这是 agent 的选择，不是用户逐条定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 to-spec 的 design，引用 PRD-A 到 PRD-H |
+| — | 2026-11-24 | QUES-F 有答案：wayfinder 已在 688cace 改用 spec-review |
+| — | 2026-11-24 | DSGN-E、DSGN-H 改为按仓库分两路并修路径（ARD-F），QUES-A、QUES-B 已答 |
+| — | 2026-11-24 | 正文里的 doc-review 改为 spec-review，跟上 688cace |
+| — | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
+| — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-G）。这是 agent 的选择，不是用户逐条定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -317,12 +317,13 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-h
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 和 ocr.py 写出 pic-to-txt 的 design，引用 PRD-A 到 PRD-F |
-| 2026-11-24 | 按 ARD-F、G、H 改写 DSGN-A、E，Drawbacks，QUES-A、B、C |
-| 2026-12-13 | QUES-F 的答案更新到现状 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：DSGN-D 写明中英混排不走 auto；`SKILL.md` 的 Language Selection 表把 mixed 从 auto 那一行移到 PaddleOCR 那一行；新增 QUES-H |
-| 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-D、H 已定，QUES-E、G 留着；`ocr.py` 改用 PaddleOCR 3.x 接口；DSGN-B、C、E 和 `SKILL.md` 同步改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 和 ocr.py 写出 pic-to-txt 的 design，引用 PRD-A 到 PRD-F |
+| — | 2026-11-24 | 按 ARD-F、G、H 改写 DSGN-A、E，Drawbacks，QUES-A、B、C |
+| — | 2026-12-13 | QUES-F 的答案更新到现状 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：DSGN-D 写明中英混排不走 auto；`SKILL.md` 的 Language Selection 表把 mixed 从 auto 那一行移到 PaddleOCR 那一行；新增 QUES-H |
+| — | 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-D、H 已定，QUES-E、G 留着；`ocr.py` 改用 PaddleOCR 3.x 接口；DSGN-B、C、E 和 `SKILL.md` 同步改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -70,7 +70,8 @@ commit 3395648 去掉 `ai-coworker-` 前缀，改名为 `doc-protect`。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 doc-protect 的 PRD |
-| 2026-11-24 | PRD-D 补充提交前询问（ARD-G） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 doc-protect 的 PRD |
+| — | 2026-11-24 | PRD-D 补充提交前询问（ARD-G） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -82,8 +82,9 @@ agent 回复说 `personal-skills/` 只剩 doc-protect 和 session-memory；用�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 doc-protect 的决策 |
-| 2026-11-24 | 新增 ARD-G（提交前询问）和 ARD-H（带名字的标记） |
-| 2026-12-25 | ARD-B 补记：正文标题已改回 `doc-protect`（agent-job-tracker#94） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 doc-protect 的决策 |
+| — | 2026-11-24 | 新增 ARD-G（提交前询问）和 ARD-H（带名字的标记） |
+| — | 2026-12-25 | ARD-B 补记：正文标题已改回 `doc-protect`（agent-job-tracker#94） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

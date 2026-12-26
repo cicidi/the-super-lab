@@ -291,13 +291,14 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 multi-model-team 的 design，引用 PRD-A 到 PRD-H |
-| 2026-11-24 | 按 ARD-J 改写 provider 和 agent 配置说明，QUES-C 已答，新增 QUES-H |
-| 2026-11-24 | 按 ARD-K 改为 glm-5.4，QUES-H 已答 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 消除自相矛盾（tracker #94）：3 次重试都失败才上报（PRD-F）。重试用不用同一个 prompt 仍是 QUES-E；拆分被否决后要不要再批准没有改，新增 QUES-I |
-| 2026-12-25 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale |
-| 2026-12-25 | QUES-A 到 QUES-I 都写成不再适用：skill 已移除（skill-factory 的 ARD-L）；Flow 里两个「没有写」的出口改为不再适用。这是 agent 的选择，不是用户逐条定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 multi-model-team 的 design，引用 PRD-A 到 PRD-H |
+| — | 2026-11-24 | 按 ARD-J 改写 provider 和 agent 配置说明，QUES-C 已答，新增 QUES-H |
+| — | 2026-11-24 | 按 ARD-K 改为 glm-5.4，QUES-H 已答 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 消除自相矛盾（tracker #94）：3 次重试都失败才上报（PRD-F）。重试用不用同一个 prompt 仍是 QUES-E；拆分被否决后要不要再批准没有改，新增 QUES-I |
+| — | 2026-12-25 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale |
+| — | 2026-12-25 | QUES-A 到 QUES-I 都写成不再适用：skill 已移除（skill-factory 的 ARD-L）；Flow 里两个「没有写」的出口改为不再适用。这是 agent 的选择，不是用户逐条定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

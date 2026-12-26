@@ -1,0 +1,77 @@
+"""The semantic spec-review cases (SDD IMPL-Y, TST-H, TST-I): the files are well formed, and the
+runner reads the judge's answer right. Canned answers only; no test here calls a model."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "skills/spec-review/tests")]
+
+import check_review_case_catalog as catalog  # noqa: E402
+import run_semantic_cases as runner  # noqa: E402
+
+REPORT = "| 1 | 4 | Retention | The PRD says 30 days,\n but the design says 7 days | Use one number |"
+
+
+def answer(**over) -> dict:
+    return {"found": True, "quote": "The PRD says 30 days, but the design says 7 days",
+            "severity": 4, "fix_ok": True, "reason": "same clash", **over}
+
+
+def test_found_with_a_real_quote():
+    v = runner.read_verdict(answer(), REPORT, 3)
+    assert (v["outcome"], v["fix_ok"]) == ("found", True)
+
+
+def test_not_found_has_no_fix():
+    v = runner.read_verdict(answer(found=False, quote="", severity=0, fix_ok=True), REPORT, 3)
+    assert (v["outcome"], v["fix_ok"]) == ("missed", False)
+
+
+def test_a_problem_below_the_severity_bar_is_missed():
+    v = runner.read_verdict(answer(severity=2), REPORT, 3)
+    assert (v["outcome"], v["fix_ok"]) == ("missed", False)
+
+
+@pytest.mark.parametrize("quote", ["The PRD never says how long", "", "7"])
+def test_a_quote_that_is_not_in_the_report_is_no_verdict(quote):
+    with pytest.raises(ValueError, match="quote"):
+        runner.read_verdict(answer(quote=quote), REPORT, 3)
+
+
+@pytest.mark.parametrize("bad", [{"found": "yes"}, {"severity": "high"}, {"fix_ok": None}])
+def test_an_answer_of_the_wrong_shape_is_no_verdict(bad):
+    with pytest.raises(ValueError):
+        runner.read_verdict(answer(**bad), REPORT, 3)
+
+
+def test_the_reports_are_read_from_raw_review(tmp_path):
+    folder = tmp_path / "docs/features/demo/raw/review"
+    folder.mkdir(parents=True)
+    (folder / "2026-12-26-spec-review-demo-gaps.md").write_text("# Gap Report", encoding="utf-8")
+    (tmp_path / "docs/features/demo/other.md").write_text("not a report", encoding="utf-8")
+    assert runner.read_reports(tmp_path) == "# Gap Report"
+
+
+def test_the_five_semantic_cases_are_well_formed():
+    cases = catalog.semantic_cases()
+    assert len(cases) == 5
+    assert catalog.semantic_problems(cases) == []
+
+
+def test_a_semantic_block_with_a_gap_is_reported():
+    good = {"finding_id": "REV-SEM-A", "severity": 3, "rubric": "r", "planted": "p", "expected_fix": "f"}
+    assert catalog.semantic_problems({"x": good}) == []
+    assert "expected_fix" in catalog.semantic_problems({"x": {**good, "expected_fix": ""}})[0]
+    assert "severity" in catalog.semantic_problems({"x": {**good, "severity": 2}})[0]
+    assert "finding_id" in catalog.semantic_problems({"x": {**good, "finding_id": "REV-SEM-1"}})[0]
+    assert "REV-SEM-A" in catalog.semantic_problems({"x": good, "y": good})[0]
+
+
+def test_the_gate_does_not_start_the_runner():
+    gate = (ROOT / "skills/spec-organize/tests/run_mechanical.sh").read_text(encoding="utf-8")
+    assert "run_semantic_cases" not in gate

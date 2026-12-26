@@ -14,11 +14,11 @@ last_verified: 2026-12-25
 
 | ID | Case | Oracle | 结果 |
 |---|---|---|---|
-| **TST-A** | `run_spec_checks.py` exit 0 on docs/features | 手工运行；CI 只检查 SDD 一个目录（QUES-B）。覆盖 PRD-N1 | 通过 2026-12-25 |
+| **TST-A** | `run_spec_checks.py` exit 0 on docs/features | 手工运行；机械闸门对每个顶层 feature 目录各跑一次（QUES-B）。覆盖 PRD-N1 | 通过 2026-12-25 |
 | **TST-B** | spec-organize test_checks pytest | `skills/spec-organize/tests/test_checks.py`。覆盖 PRD-F4 | 通过 2026-12-25 |
 | **TST-C** | auto-tdd + bug SKILL smoke | 不在本 feature 测，两个 skill 归 skill-factory 规定（QUES-K） | 不适用：由 skill-factory 规定 |
 
-TST-D 到 TST-V 和需求对照表在[工具分篇](spec-checks-test-plan-tooling.md)里；QUES 在 design 里。
+TST-D 到 TST-AA、TST-AI、TST-AM、TST-AN 和需求对照表在[工具分篇](spec-checks-test-plan-tooling.md)里；QUES 在 design 里。
 
 ## Test Execution Order
 
@@ -36,3 +36,5 @@ Zero mechanical spec findings on committed tree.
 | 0.1 | 2026-11-04 | Initial |
 | 0.2 | 2026-12-25 | 加了结果一栏，改正了三个用例的出处，链到新的工具分篇 |
 | 0.3 | 2026-12-25 | TST-C 标成不适用（QUES-K，agent 定的） |
+| 0.3.1 | 2026-12-26 | TST-A 跟上现在的闸门；工具分篇的用例到 TST-AA |
+| 0.3.2 | 2026-12-26 | 工具分篇的用例加上 TST-AM 和 TST-AN |

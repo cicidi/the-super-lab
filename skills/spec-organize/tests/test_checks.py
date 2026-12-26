@@ -592,3 +592,100 @@ def test_neg_open_questions_table_outside_the_entry_design():
     assert any("entry design" in f.message for f in run_file(supporting, table))
     assert not check_open_questions(Path("docs/features/p/features/sub/design/sub-design.md"), doc("sub", "design"))
     assert not check_open_questions(Path("docs/features/r/synthesis/r-synthesis.md"), doc("r", "synthesis"))
+
+
+_TRACKER = """---
+feature: {f}
+type: design
+state: draft
+---
+
+# {f}
+
+{body}
+
+## Open Questions
+
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+| ~~QUES-A~~ | ~~Which store?~~ | the first one | human | no |
+| QUES-B | 用哪个接口？ | 已定（用户 2026-12-25）：用新的 | human | no |
+| QUES-C | 要不要改名？ | 还没定 | human | no |
+| QUES-D | 图怎么画？ | 用户说尽量用 Mermaid | human | no |
+| QUES-E | 原意是什么？ | 只有复述。留着：只有用户知道 | human | no |
+
+## Reversibility
+"""
+
+
+def _status_findings(tmp_path, body: str, *, own: str = "", type_dir: str = "impl-plan") -> list[str]:
+    from checks.resolved_refs import check_resolved_refs
+
+    features = tmp_path / "docs/features"
+    for rel, f in (("demo", "demo"), ("top/features/other", "other")):
+        design = features / rel / "design" / f"{f}-design.md"
+        design.parent.mkdir(parents=True, exist_ok=True)
+        design.write_text(_TRACKER.format(f=f, body=own), encoding="utf-8")
+    doc = features / "demo" / type_dir / f"demo-{type_dir}.md"
+    doc.parent.mkdir(parents=True, exist_ok=True)
+    if type_dir != "design":
+        doc.write_text(body, encoding="utf-8")
+    return [f.message for f in check_resolved_refs(doc)]
+
+
+@pytest.mark.parametrize(
+    "body, says",
+    [
+        ("[QUES-A](../design/demo-design.md#open-questions) 未决。", "QUES-A is open"),
+        ("[QUES-C](../design/demo-design.md) 已决。", "QUES-C is closed"),
+        ("QUES-B 还没定。", "QUES-B is open"),
+        ("归谁还没有定（QUES-B），这次先不动。", "QUES-B is open"),
+        ("用户还没有定，见 design 的 QUES-B。", "QUES-B is open"),
+        ("这两件事还没定（QUES-C、QUES-B）。", "QUES-B is open"),
+        ("怎么接还没有定，这是一个阻塞问题（other 的 QUES-B）。", "QUES-B is open"),
+        ("见 other/QUES-B (still open).", "QUES-B is open"),
+        ("按 [other 的 QUES-C](../../top/features/other/design/other-design.md)（2026-12-07 已定）。", "QUES-C is closed"),
+        ("QUES-E 已解决。", "QUES-E is closed"),
+        ("QUES-C is resolved.", "QUES-C is closed"),
+    ],
+)
+def test_neg_a_question_cited_with_the_wrong_status(tmp_path, body, says):
+    found = _status_findings(tmp_path, body)
+    assert len(found) == 1 and says in found[0], found
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "QUES-A 已决，QUES-B 已定，QUES-C 还没定。",
+        "QUES-B 已定，QUES-C 见 design。",  # the status belongs to the question before it
+        "名字还没定。细节见 QUES-B。",  # another sentence
+        "工具已定，细节见 QUES-C。",  # something else is settled
+        "QUES-D 已定。QUES-D 未决。",  # the tracker does not say
+        "QUES-B 写在 design 的未决问题里。见 design 的未决问题（QUES-B）。",  # the name of the list
+        "See the open questions (QUES-B).",
+        "条目写成 `QUES-B` 未决。",  # an example in code
+        "```\nQUES-B 未决\n```\n",
+        "~~还没定（QUES-B）~~",
+        "walter-worker 的 QUES-B 未决。SDD 的 QUES-B 未决。",  # a tracker that is not known here
+        "QUES-Z 未决。",
+        "等 QUES-B 已定以后再做。等 QUES-B 已定，再开工。",  # a condition is not a status
+        "在 QUES-C 没定之前先不做。",
+        "after QUES-B is resolved, start. If QUES-C is still open, ask.",
+        "如果还没定（QUES-C），先问。",
+        "QUES-B 已定后动手。QUES-B 已定才开工。",
+        "这一步做 QUES-C\n\n还没定的见下。",  # another paragraph
+        "格式未定义（QUES-B）。QUES-B 未定义格式。",  # undefined, not undecided
+        "其余没定（QUES-B 除外）。都已定（QUES-C 除外）。",
+        "原来是什么是 UNKNOWN，见 QUES-B。",
+        "QUES-B 当时是怎么定的，未决问题表里有。",
+        "正文。\n\n## Change Log\n\n| 2026-11-24 | QUES-B 未决 |\n",  # what was true that day
+    ],
+)
+def test_pos_no_false_alarm_about_a_cited_question(tmp_path, body):
+    assert not _status_findings(tmp_path, body)
+
+
+def test_the_entry_design_is_checked_against_its_own_table(tmp_path):
+    assert not _status_findings(tmp_path, "", own="QUES-B 已定。", type_dir="design")
+    assert _status_findings(tmp_path, "", own="QUES-B 未决。", type_dir="design")

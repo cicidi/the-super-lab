@@ -50,9 +50,10 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
    not its linked worktrees. After a merge, run `git pull --ff-only` there; if that
    checkout has uncommitted work or is not on the repo's default branch, stop and
    tell the user.
-2. **Are the pages current?** In an SDD repo (it has `tools/build_sdd_site.py`), if
-   markdown under `docs/features/` is newer than `docs/book/html/index.html`,
-   ask whether to rebuild first: `python3 tools/build_sdd_site.py`.
+2. **Are the pages current?** If the repo has `docs/features/`, and markdown
+   there is newer than `docs/book/html/index.html` or that page does not exist yet, ask
+   whether to rebuild first: from that checkout, `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py"`
+   (in a the-super-lab checkout, its own `tools/build_sdd_site.py`).
    A rebuild of a linked project shows at once; no restart is needed. If the user
    says no, go on with the old pages and say in step 5 that they are out of date.
    **In a linked worktree** `/specs/` is not involved. The coworker dashboard

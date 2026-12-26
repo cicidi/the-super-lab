@@ -65,7 +65,7 @@ last_verified: 2026-12-12
 四条分支的正文搬走以后从这里删掉。
 删掉两句和新决定矛盾的话：第 48 行“已在实现阶段时改用 /bug hunt”，第 49 到 51 行“查 bug 是另一个独立的 skill”。
 `docs/features/skill-factory/test-plan/skill-factory-test-plan.md` 里描述 research 旧分支的三行跟着改：第 378、379、436 行。
-触发词 prototype 归谁还没有定（QUES-H），这次先不动它。
+触发词 prototype 归谁，做这个任务时先不动；后来由 agent 定为归 prototype skill（design 的 QUES-H）。
 
 **依赖：** IMPL-A。**挡住：** IMPL-C、IMPL-D、IMPL-E。
 
@@ -76,7 +76,7 @@ last_verified: 2026-12-12
 **目标：** `skills/bug/SKILL.md` 只留 Report 和 Heal（bug 的 PRD-K、ARD-O）。
 Hunt 分支换成一句话，指向 research。描述、触发词、开头的三选一问题和质量门里关于 Hunt 的部分一起改。
 
-规格跟着改：
+spec 跟着改：
 
 - bug design 的 Solution、DSGN-A 到 DSGN-E、DSGN-I，bug PRD 的 Overview：改成两条分支，Hunt 的条款指向本 feature 的 DSGN-Q。
 - `docs/features/skill-factory/test-plan/skill-factory-test-plan.md` 里讲 Hunt 的两行：第 371 行（T3.4.1）和第 433 行。
@@ -111,7 +111,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 - `skills/spec-pipeline/` 下四份文件：`PIPE-OPERATIONS.md`、`SEQUENCE.md`、`INTEGRATIONS.md`、`EXTERNAL-SDD-MAP.md`。
 - 评测工具：`tools/run_gold_eval.py` 第 94 到 95 行按名字读 `skills/<name>/SKILL.md`，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。
 - 评测矩阵 `skills/spec-organize/tests/eval/TST-J-MATRIX.md` 第 9、10 行：改成注入 `skills/research/INTERVIEW.md`。`tools/render_eval_report.py` 第 246 行的说明文字跟着改。
-- 定义这个矩阵的规格：spec-driven-development 的 test-plan 第 136 行、design 第 339 行、pipeline design 第 91 和 116 行。
+- 定义这个矩阵的 spec：spec-driven-development 的 test-plan 第 136 行、design 第 339 行、pipeline design 第 91 和 116 行。
 
 评测改成读方法文件，是 spec-review 提出后 agent 定的做法，用户没有逐条确认。
 
@@ -128,7 +128,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 - 其他 feature 的文档：domain-modeling、discovery-research、implement、to-spec、prototype 里写“由 grill-with-docs 调起”这类现状的句子。
 - grill-with-docs 的三份文档把 `health` 改成 `deprecated`。
 - 最后运行 `python3 tools/build_sdd_site.py` 重建网站。
-- 规格改完后，LLM 评审的结果对应的是旧文档，要重跑 `tools/judge_claude.py`。它用 `claude` CLI 调 Claude Haiku（SDD ARD-DG）。
+- spec 改完后，LLM 评审的结果对应的是旧文档，要重跑 `tools/judge_claude.py`。它用 `claude` CLI 调 Claude Haiku（SDD ARD-DG）。
 
 **依赖：** IMPL-C、IMPL-E。**挡住：** 无。
 
@@ -183,12 +183,14 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版：IMPL-A 到 IMPL-G，把 research 做成唯一的调研入口（ARD-O 到 ARD-T） |
-| 2026-12-12 | spec-review 后：把必须改的位置抄进各任务；加 IMPL-H；IMPL-G 写明安装脚本会删什么、从哪里部署；改正关于检查脚本的一句（ARD-U、ARD-V、ARD-W） |
-| 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
-| 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
-| 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
-| 2026-12-14 | IMPL-H 完成 |
-| 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版：IMPL-A 到 IMPL-G，把 research 做成唯一的调研入口（ARD-O 到 ARD-T） |
+| — | 2026-12-12 | spec-review 后：把必须改的位置抄进各任务；加 IMPL-H；IMPL-G 写明安装脚本会删什么、从哪里部署；改正关于检查脚本的一句（ARD-U、ARD-V、ARD-W） |
+| — | 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
+| — | 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
+| — | 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
+| — | 2026-12-14 | IMPL-H 完成 |
+| — | 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
+| — | 2026-12-26 | IMPL-B：QUES-H 已定，正文跟上 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

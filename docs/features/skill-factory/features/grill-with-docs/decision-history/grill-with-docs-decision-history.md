@@ -33,7 +33,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 
 理由：用户要求所有调研类的 skill 只留 research 一个入口；访谈类的三处内容合成 research 的 `INTERVIEW.md`（find-unknowns 的 ARD-O、ARD-Q）。
 上游的出处写在 `INTERVIEW.md` 第一行的注释里。两个 skill 目录在合并实现时删除，触发词移到 research。
-本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，用户还没有定，见 design 的 QUES-E。
+本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，写这条时还没有定；后来由 agent 定为留作历史、不删，见 design 的 QUES-E。
 被否决的方案：三个访谈类的 skill 都保留，由入口分流。
 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#23。
 
@@ -60,7 +60,7 @@ SDD 决策见 docs/features/spec-driven-development/decision-history/spec-driven
 
 ### ARD-C
 
-理由：UNKNOWN。导入规格的 Files to Import 表只列了四个 skill，没有 `/grilling`，也没写为什么不列。
+理由：UNKNOWN。导入 spec 的 Files to Import 表只列了四个 skill，没有 `/grilling`，也没写为什么不列。
 结果是正文调用的 `/grilling` 在 `skills/` 和 `~/.claude/skills/` 下都找不到（2026-11-24 核对）。
 上游仓库现在有 `skills/productivity/grilling/SKILL.md`（2026-11-24 查看）；导入当时是否已有，属于 UNKNOWN。
 被否决的方案：连同 `/grilling` 一起导入（未见讨论）。
@@ -69,7 +69,7 @@ SDD 决策见 docs/features/spec-driven-development/decision-history/spec-driven
 ### ARD-D
 
 理由：用户要求注明作者（PRD-B），没有替换的接口"就用matt 的ksill"（PRD-C）。
-导入规格把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。
+导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。
 被否决的方案：像 wayfinder 那样改写正文。
 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 6835420；wayfinder-import-spec（commit 0f3ede7）。
 docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 6835420 的 2026-08-02 不符，以 git 为准。
@@ -96,10 +96,12 @@ docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 68354
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 grill-with-docs 的决策 |
-| 2026-11-24 | 加 ARD-G：补导 `/grilling`（fa460cb 版）；划掉 ARD-C |
-| 2026-11-24 | 加 ARD-H：disable-model-invocation |
-| 2026-12-12 | 加 ARD-I：并入 research 的访谈方法；ARD-H 加一行后来的修改 |
-| 2026-12-12 | spec-review 后：ARD-G 加一行后来的修改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 grill-with-docs 的决策 |
+| — | 2026-11-24 | 加 ARD-G：补导 `/grilling`（fa460cb 版）；划掉 ARD-C |
+| — | 2026-11-24 | 加 ARD-H：disable-model-invocation |
+| — | 2026-12-12 | 加 ARD-I：并入 research 的访谈方法；ARD-H 加一行后来的修改 |
+| — | 2026-12-12 | spec-review 后：ARD-G 加一行后来的修改 |
+| — | 2026-12-26 | ARD-I：QUES-E 已定，说明跟上 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -21,7 +21,7 @@ last_verified: 2026-11-24
 ## Solution
 
 先按用户要求每 10 秒截一帧，量化样例视频的风格（PRD-D）。
-再把结果写成一份制作指南：设备、背景、PiP 规格、五个制作阶段、分镜模板和检查清单（PRD-E）。
+再把结果写成一份制作指南：设备、背景、PiP spec、五个制作阶段、分镜模板和检查清单（PRD-E）。
 PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。
 
 ## User Stories
@@ -50,7 +50,7 @@ PiP 是圆形小窗，2026-11-24 量的 50 帧引用画面里有 35 帧放在左
 方案 B 是绿幕，后期抠掉再换成浅灰渐变、品牌色或虚化的办公室。
 如果想以绿色作为品牌色，SKILL.md 建议换成饱和度约 30% 的绿色渐变，而不是直接留着抠像用的绿。
 
-**DSGN-D PiP 规格与用法。** PiP 是圆形，直径约占画面宽 22%，放在引用画面空着的地方，多数在左侧居中，可加细白边（PRD-B、ARD-H）。
+**DSGN-D PiP spec 与用法。** PiP 是圆形，直径约占画面宽 22%，放在引用画面空着的地方，多数在左侧居中，可加细白边（PRD-B、ARD-H）。
 一张场景表规定何时用全屏讲话、何时用 PiP：开头、换段、情绪性结论和结尾用全屏讲话；引用来源、回应素材、讲数据时用 PiP。
 
 **DSGN-E 五个制作阶段。** 第一阶段写稿，用 `[FULL]`（全屏讲话）和 `[PIP]`（画中画）标记每个引用点，目标是每 10 到 30 秒换一个新画面（ARD-F，PRD-A）。
@@ -505,14 +505,15 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 video-production-pip-style 的 design，引用 PRD-A 到 PRD-E |
-| 2026-11-24 | DSGN-I 改指 spec-write（ARD-G）；QUES-C 补上原始报告的证据 |
-| 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
-| 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |
-| 2026-12-25 | agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，QUES-E、F、G、H、I 已定，QUES-A、B、D 留着；DSGN-H 和 `SKILL.md` 同步改 |
-| 2026-12-25 | DSGN-B、DSGN-D、DSGN-E 里旧的「右下角、圆角方框」改成 ARD-H 量出来的圆形、左侧居中；`SKILL.md` 早已是这样，没有改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 video-production-pip-style 的 design，引用 PRD-A 到 PRD-E |
+| — | 2026-11-24 | DSGN-I 改指 spec-write（ARD-G）；QUES-C 补上原始报告的证据 |
+| — | 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
+| — | 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |
+| — | 2026-12-25 | agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，QUES-E、F、G、H、I 已定，QUES-A、B、D 留着；DSGN-H 和 `SKILL.md` 同步改 |
+| — | 2026-12-25 | DSGN-B、DSGN-D、DSGN-E 里旧的「右下角、圆角方框」改成 ARD-H 量出来的圆形、左侧居中；`SKILL.md` 早已是这样，没有改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -132,12 +132,13 @@ ARD-F 里保留原作者的部分仍然有效（PRD-F）。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 skill 的决策 |
-| 2026-11-24 | 新增 ARD-J：import 记录出处并检查依赖 |
-| 2026-11-24 | 新增 ARD-K：check_skills.py |
-| 2026-11-24 | 新增 ARD-L：CI 和 pre-commit |
-| 2026-12-13 | 新增 ARD-M：check_skills.py 也查方法文件 |
-| 2026-12-14 | 新增 ARD-N，ARD-B 被取代 |
-| 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；旧记录里的 `/skill` 不改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 skill 的决策 |
+| — | 2026-11-24 | 新增 ARD-J：import 记录出处并检查依赖 |
+| — | 2026-11-24 | 新增 ARD-K：check_skills.py |
+| — | 2026-11-24 | 新增 ARD-L：CI 和 pre-commit |
+| — | 2026-12-13 | 新增 ARD-M：check_skills.py 也查方法文件 |
+| — | 2026-12-14 | 新增 ARD-N，ARD-B 被取代 |
+| — | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；旧记录里的 `/skill` 不改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

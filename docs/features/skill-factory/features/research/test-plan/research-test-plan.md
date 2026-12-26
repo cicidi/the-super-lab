@@ -50,7 +50,7 @@ last_verified: 2026-12-12
 | TST-K | 查事实的三条规则 | `SKILL.md` 里保留三条：先查再问；只在关键处问；猜测只用来收窄下一步的搜索，不当结论 | PRD-E、PRD-R、PRD-S |
 | TST-L | 旧 skill 清理 | `skills/grilling/` 和 `skills/grill-with-docs/` 不存在；`skills/bug/SKILL.md` 里没有 Hunt 分支；`python3 tools/check_skills.py` 报 0 个问题 | PRD-V、PRD-AA |
 | TST-M | wayfinder 的接口 | `import-skills/wayfinder/SKILL.md` 的接口表里，interview 的默认实现是 research 的访谈方法加 domain-modeling，查资料的接口叫 lookup；正文没有对 `/grilling` 的调用；brief 类型 grilling 还在；写明调研结论要写进 brief 的解决评论 | PRD-J |
-| TST-N | 规格检查不变差 | `python3 tools/run_spec_checks.py` 报的问题不多于改动前的 11 个，没有一个在 research 下 | 不对应单条需求 |
+| TST-N | spec 检查不变差 | `python3 tools/run_spec_checks.py` 报的问题不多于改动前的 11 个，没有一个在 research 下 | 不对应单条需求 |
 | TST-O | 已安装的副本 | 前提：改动已合并进 master，安装脚本已重跑。`diff -rq skills/research ~/.claude/skills/research` 没有输出；`~/.cursor/skills/` 和 `~/.config/opencode/skills/the-super-lab/` 下没有 `grilling` 和 `grill-with-docs`，也没有悬空的链接 | 不对应单条需求 |
 | TST-P | 实现计划交给 spec-write | `COMPARE.md` 的最后一步把实现计划交给 spec-write；整个目录里没有 writing-plans | PRD-U |
 | TST-U | 搬运没有丢内容 | 原样搬的三处（小测验、写设计文档、无人值守调研），把旧 `SKILL.md` 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（`INTERVIEW.md`、`DEBUG.md`），列一张对照表：来源文件里的每个小节、每一步、每条质量门，各在新文件的哪一处；表里不能有空格 | PRD-B |
@@ -157,14 +157,15 @@ last_verified: 2026-12-12
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版：TST-A 到 TST-T，验收 research 成为唯一的调研入口（ARD-O 到 ARD-T） |
-| 2026-12-12 | spec-review 后：加夹具和运行做法；加 TST-U 到 TST-AA 和场景 10 到 16；改正 Traceability 里对不上的行；门槛改成必须通过的场景单列（ARD-U、ARD-V、ARD-W） |
-| 2026-12-12 | 复审后：加夹具戊；TST-Z 改成能失败的检查；出处字段的检查移到 TST-C；门槛改成 16 个场景都必须通过 |
-| 2026-12-12 | IMPL-A 的审查后：TST-Y 改正忽略文件的路径 |
-| 2026-12-13 | 追溯表去掉 skill-factory 旧测试编号 |
-| 2026-12-14 | TST-V 按新路径改写（IMPL-H） |
-| 2026-12-26 | 加场景 17 到 22，改 TST-C、TST-D、TST-E、TST-Q：分流的四条新规则（ARD-Y）。新场景还没有按三次的标准跑过 |
-| 2026-12-26 | 改 TST-C、TST-D、TST-Q：说明方法的那一行看方法确定后第一条回复的最上面；22 个场景各跑过三次，结果见 ARD-Z |
-| 2026-12-26 | 加场景 23，改场景 3、7、14 和 TST-G、TST-R、TST-S（ARD-AA） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版：TST-A 到 TST-T，验收 research 成为唯一的调研入口（ARD-O 到 ARD-T） |
+| — | 2026-12-12 | spec-review 后：加夹具和运行做法；加 TST-U 到 TST-AA 和场景 10 到 16；改正 Traceability 里对不上的行；门槛改成必须通过的场景单列（ARD-U、ARD-V、ARD-W） |
+| — | 2026-12-12 | 复审后：加夹具戊；TST-Z 改成能失败的检查；出处字段的检查移到 TST-C；门槛改成 16 个场景都必须通过 |
+| — | 2026-12-12 | IMPL-A 的审查后：TST-Y 改正忽略文件的路径 |
+| — | 2026-12-13 | 追溯表去掉 skill-factory 旧测试编号 |
+| — | 2026-12-14 | TST-V 按新路径改写（IMPL-H） |
+| — | 2026-12-26 | 加场景 17 到 22，改 TST-C、TST-D、TST-E、TST-Q：分流的四条新规则（ARD-Y）。新场景还没有按三次的标准跑过 |
+| — | 2026-12-26 | 改 TST-C、TST-D、TST-Q：说明方法的那一行看方法确定后第一条回复的最上面；22 个场景各跑过三次，结果见 ARD-Z |
+| — | 2026-12-26 | 加场景 23，改场景 3、7、14 和 TST-G、TST-R、TST-S（ARD-AA） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

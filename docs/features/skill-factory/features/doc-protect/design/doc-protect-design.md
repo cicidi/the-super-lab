@@ -234,11 +234,12 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 doc-protect 的 design，引用 PRD-A 到 PRD-H |
-| 2026-11-24 | 按 ARD-G、ARD-H 改写 DSGN-B、C、F，Drawbacks，QUES-A、C |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：正文标题改回 `doc-protect`，和 `name` 一致；DSGN-G 和 QUES-E 跟着改 |
-| 2026-12-25 | 补上 Flow 里没有写的两个分支（检查不通过时改回自己的改动，不提交，告诉用户）；QUES-B、QUES-G 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-D、QUES-F 留着 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 doc-protect 的 design，引用 PRD-A 到 PRD-H |
+| — | 2026-11-24 | 按 ARD-G、ARD-H 改写 DSGN-B、C、F，Drawbacks，QUES-A、C |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：正文标题改回 `doc-protect`，和 `name` 一致；DSGN-G 和 QUES-E 跟着改 |
+| — | 2026-12-25 | 补上 Flow 里没有写的两个分支（检查不通过时改回自己的改动，不提交，告诉用户）；QUES-B、QUES-G 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-D、QUES-F 留着 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

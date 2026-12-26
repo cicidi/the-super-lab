@@ -35,7 +35,7 @@ last_verified: 2026-12-12
 
 ## IMPL-B — spec-write 和 spec-review 的 SKILL.md
 
-**状态：** 进行中：两份已改好（a9ae422），还差 TST-S 里判分模型那一半
+**状态：** 已完成 2026-12-26（PR #57）
 
 **目标：** spec-write、spec-review 的 `SKILL.md` 和各自的契约（[spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)、[spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)）一致（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
@@ -76,11 +76,13 @@ last_verified: 2026-12-12
 
 ## IMPL-E — 自己跑一遍评测
 
-**状态：** 未开始：等 IMPL-AA 的范例
+**状态：** 进行中：评测已跑完，报告已生成；TST-V 没通过
 
 **目标：** 跑基线评测：`grill.skills: []`，输入是 iPhone 案例的需求和背景资料（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 
-**步骤：** 新开分支 `eval/v1/<run_id>`；用 spec-write 写出一套 feature spec；跑 TST-E、TST-F，再对写出的文档跑 TST-V，然后 TST-L、TST-K；失败时先改 spec。
+**步骤：** 用 spec-write 写出一套 feature spec；跑 TST-E、TST-F，再对写出的文档跑 TST-V，然后 TST-L、TST-K；失败时先改 spec。
+
+**怎么跑的：** 2026-12-26 直接在工作目录里跑，没有新开分支 `eval/v1/<run_id>`，因为产出都在被 git 忽略的 `tests/runs/` 下。改之前的一批是 `20261226-baseline`，改之后的是 `20261226-after-fix`，大约 84 次模型调用。预算冲突的输入改好以后只重跑了这一种，和 IMPL-Q 的结果一起放在 `20261226-merged`。TST-L 没有在这里重跑，报告里用的是已提交的结论。
 
 **依赖：** IMPL-B、IMPL-D、IMPL-J、IMPL-P、IMPL-AA；报告部分还依赖 IMPL-L 和 IMPL-X，可读性部分还依赖 IMPL-Q。**挡住：** IMPL-I。
 
@@ -124,7 +126,7 @@ last_verified: 2026-12-12
 
 ## IMPL-I — spec-review 报告机械 MUST
 
-**状态：** 进行中：还差 5 个语义案例，等 IMPL-Y
+**状态：** 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为范例改正后还没有一次审查不报严重度 3 以上的问题
 
 **目标：** spec-review 能找出机械 MUST 的违反，并给出修改建议（[ARD-P](../decision-history/spec-driven-development-decision-history.md#ard-p)）。
 
@@ -132,7 +134,7 @@ last_verified: 2026-12-12
 
 **依赖：** IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。**挡住：** 无。
 
-**Verify:** TST-H 的 11 个机械案例全部检出；语义案例在 IMPL-Y 完成前标为 Unverified。
+**Verify:** TST-H 的 11 个机械案例全部检出；5 个语义案例由 IMPL-Y 的执行器判断，全部找到。
 
 ## IMPL-J — 评测配置和配置测试
 
@@ -146,13 +148,13 @@ last_verified: 2026-12-12
 
 ## IMPL-K — 反例、正例和审查案例
 
-**状态：** 进行中：还差 5 个语义案例，等 IMPL-Y 的执行器
+**状态：** 已完成 2026-12-26（PR #57）
 
 **目标：** 每个检查至少一个反例和一个正例；spec-review 的 16 个审查案例（11 个机械，5 个语义）。
 
 **依赖：** IMPL-D；语义案例部分还依赖 IMPL-Y。**挡住：** IMPL-I。
 
-**Verify:** TST-B 全部通过；TST-H 的机械案例文件都在。TST-I 要的 `expected_fix` 随语义案例（IMPL-Y）一起补。
+**Verify:** TST-B 全部通过；TST-H 的 16 个案例文件都在，5 个语义案例带着 TST-I 要的 `expected_fix`；`python3 tools/check_review_case_catalog.py` 通过。
 
 ## IMPL-L — 评测报告脚本
 
@@ -217,9 +219,11 @@ last_verified: 2026-12-12
 
 ## IMPL-Q — 可读性测试
 
-**状态：** 进行中：脚本已写好（5912522），还没对每篇文档跑过
+**状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 实现 TST-V：让一个 LLM 扮演本科程序员，只读一篇文档，回答从这篇的编号条目里抽出的问题；再找出第一次出现时没解释、术语表里也没有的词（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)）。
+**目标：** 实现 TST-V：让一个 LLM 扮演本科程序员，只读一篇文档，回答从这篇的编号条目里抽出的问题；再找出文档里没解释、术语表里也没有的词（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)、[ARD-DV](../decision-history/spec-driven-development-decision-history.md#ard-dv)）。
+
+**怎么跑的：** 2026-12-26 每篇跑一遍，和 IMPL-E 的预算冲突重跑一起，大约 200 次模型调用。结果写在 test-plan 的 TST-V。查出的词补了解释，只重查改过的文档。
 
 **步骤：** 在 `skills/spec-organize/tests/` 下写出题、答题、判分的脚本；对照题不给文档，答对的题作废；结果写进评测报告。
 
@@ -301,13 +305,13 @@ last_verified: 2026-12-12
 
 ## IMPL-Y — 语义审查案例的执行器
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的 5 个语义案例。
+**目标：** 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的 5 个语义案例。它由人启动，CI 只查案例文件写得对不对，不调用模型。做法见 spec-checks 的 [DSGN-H-A](../features/spec-checks/design/spec-checks-design-rules.md)。
 
 **依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I。
 
-**Verify:** 5 个语义案例能自动判出找没找到。
+**Verify:** `python3 skills/spec-review/tests/run_semantic_cases.py` 对 5 个语义案例能自动判出找没找到；`tests/test_semantic_cases.py` 通过。
 
 ## IMPL-Z — 剩下的检查脚本接进 MUST 清单
 
@@ -363,23 +367,23 @@ last_verified: 2026-12-12
 
 ## IMPL-AE — 网站在证据页列出引用每条证据的判断
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-26（PR #57）
 
 **目标：** 建站脚本读每条 `KJ-*` 的「依据」，在 evidence 页的每一行后面列出引用它的判断，不再靠人维护「支持的判断」一列（research-standard design 的 DSGN-F）。
 
 **依赖：** 无。**挡住：** 无。
 
-**Verify:** 样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 `KJ-*`。
+**Verify:** TST-AX 通过：样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 `KJ-*`。
 
 ## IMPL-AF — 检查脚本和建站脚本随 skill 安装
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 按 ARD-CP，把检查脚本、建站脚本和它们依赖的文件放进随 skill 安装的目录，脚本对着运行时所在的仓库工作。stock 仓库删掉复制过去的脚本。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库怎么启用钩子，在这一步定。
+**目标：** 按 ARD-CP，检查脚本、建站脚本和它们依赖的文件随 skill 安装，脚本对着运行时所在的仓库工作。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库用 `tools/enable_commit_hook.sh` 启用（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。stock 仓库删掉复制过去的脚本，在那个仓库里做，不算在本任务里。
 
 **依赖：** 无。**挡住：** 无。
 
-**Verify:** 在一个没有 `tools/` 的仓库里，用安装目录里的脚本能检查文档、生成网站。
+**Verify:** 在一个没有 `tools/` 的仓库里，用安装目录里的脚本能检查文档、生成网站，提交钩子能打开（parent test-plan 的 TST-BF）。
 
 ## IMPL-AG — 提交前的两条规则由 git 钩子检查
 
@@ -423,9 +427,9 @@ last_verified: 2026-12-12
 
 ## IMPL-AJ — resolved_refs 认表格写法
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** `resolved_refs.py` 核对「引用处写的未决或已决」和清单是否一致。它找的是 `### QUES-X` 标题，真实文档的清单是表格，所以从不报错。
+**目标：** `resolved_refs.py` 核对「引用处写的未决或已决」和清单是否一致。它原来只找 `### QUES-X` 标题，而真实文档的清单是表格，所以从不报错；现在表格也认，没有链接的引用（例如 `QUES-A 已定`）也核对。认哪些写法见 spec-checks design 的 DSGN-D。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -468,7 +472,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AN — 旧的本地地图搬进 tracker
 
-**状态：** 进行中：已搬进 tracker，本地旧地图还没删
+**状态：** 已完成 2026-12-26（agent-job-tracker#1、#7、#8；本仓库的旧地图目录已移进回收站）
 
 **目标：** 按 pipeline design 的 PIPE-H-H，把 ARD-CT 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。2026-12-07 搬成 agent-job-tracker 的 #1、#7、#8，本地文件开头加了 MOVED 指向。
 
@@ -506,13 +510,15 @@ last_verified: 2026-12-12
 
 ## IMPL-AQ — 任务状态、测试结果，和代码一起交付
 
-**状态：** 进行中：还差用 implement 实际做完一个任务
+**状态：** 进行中：代码已完成（PR #57）；只差用 implement 做完一个真实任务
 
 **目标：** 按 ARD-CY 和 ARD-CZ 改 `SPEC-STANDARD.md`、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 `marks.py`。
 
 **依赖：** 无。**挡住：** 无。
 
 **Verify:** TST-AG 通过；`./tools/run_sdd_mechanical.sh` 通过；在一个真实任务里用 implement 做完一个 `IMPL-*`，它的状态变成已完成，对应的 `TST-*` 有结果。
+
+2026-12-26 在一个一次性的测试仓库里跑过（skill-factory 的 TST-X）：implement 做完 IMPL-A，把状态写成 `Status: done 2026-12-26 (e9e7a6b)`，给 TST-A 写上「通过 2026-12-26」，没有动别的任务和用例。
 
 ## IMPL-AR — 没有 feature 不能改文件，hook 读写交接
 
@@ -572,11 +578,35 @@ last_verified: 2026-12-12
 
 **Verify:** TST-B 通过；`python3 tools/run_spec_checks.py docs/features` 报 0 个问题。
 
+## IMPL-BA — 三段版本号，一律叫 spec
+
+**状态：** 已完成 2026-12-26（PR #57）
+
+**目标：** 按 ARD-DN，`checks/change_log.py` 查 Version 列里新的一行是不是三段号、有没有比上一行高；新的 `checks/wording.py` 查 spec 的中文译名；规则写进 document-standard 的 DSGN-E、`SPEC-STANDARD.md`、spec-write 和 spec-review。
+
+**依赖：** 无。
+
+**挡住：** 无。
+
+**Verify:** TST-AP 通过；`python3 tools/run_spec_checks.py docs/features` 报 0 个问题。
+
+## IMPL-BB — 决定之间的依赖
+
+**状态：** 已完成 2026-12-26（PR #57）
+
+**目标：** 按 ARD-DO，新的 `checks/decision_deps.py` 读依赖行，点名依赖了变过的决定、又没有记处理结果的决定；`run_spec_checks.py` 把它们列成 NICE，`commit-msg` 钩子经 `check_commit_gates.py deps` 打印警告；规则写进 document-standard 的 DSGN-J、`SPEC-STANDARD.md`、spec-write 和 spec-review。决策树图不在这个任务里。
+
+**依赖：** 无。
+
+**挡住：** 无。
+
+**Verify:** TST-AQ 通过；在真实的仓库副本里推翻一条被依赖的决定，提交时能看到依赖它的那几条。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB（互不依赖，可以同时做）
 2. IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -592,62 +622,71 @@ last_verified: 2026-12-12
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-03 | Initial parent impl-plan; tasks 1–9 |
-| 2026-11-03 | Task 6：Reader 改为富格式汇编，非 MD fetch |
-| 2026-11-04 | Task 1–9 → IMPL-A–I；新增 IMPL-J–O：eval 配置、fixtures/cases、报告、检查器、skill 契约、reader |
-| 2026-11-04 | Global Constraints 加 eval/no-migration；IMPL-D gold 路径改 iphone/v1 |
-| 2026-11-18 | IMPL-D / IMPL-E：gold spec 改为这套 spec-driven-development（ARD-BJ） |
-| 2026-11-20 | 每个 IMPL 写明依赖和挡住谁，执行顺序改为分组；IMPL-B 改为 spec-write 和 spec-review；IMPL-D、IMPL-E 改回 iPhone gold（ARD-BL）；IMPL-F 改为全站网页（ARD-BG）；验收的分数 2 从「不低于 6」改为「不低于上一次」，和 ARD-R、test-plan 一致；新增 IMPL-P（markdown 以外的欠账）和 IMPL-Q（可读性测试）；全文改为中文（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：依赖和挡住两头对齐（C 挡住 F；D 挡住 L；J 挡住 Q；E 依赖 J、L、Q；I 依赖 E） |
-| 2026-11-20 | 第 2 轮审查后：IMPL-C 改为三份标准摘要（ARD-BX）；IMPL-P 加上 `.gitignore` 和 raw/ 链接两项，数字改为 15/32，解释 System Context 豁免；新增 IMPL-R（CLAUDE 层同步）；IMPL-G 写明暂定名也记在 CLAUDE.local.md（ARD-BU） |
-| 2026-11-20 | 第 3 轮审查后：IMPL-A 解释 `~/.coworker/project.yaml`；IMPL-R 的检查加上进度路径、文档目录和 skill 列表 |
-| 2026-11-20 | IMPL-P 除 MUST 清单出处外已完成；IMPL-Q 脚本就绪（未跑 API）；新增 IMPL-T |
-| 2026-11-24 | IMPL-S、IMPL-T 移到依赖之后的批次；新增 IMPL-U；不迁移旧文档改链 ARD-CC |
-| 2026-11-24 | 新增 IMPL-V：GitHub Pages 发布（ARD-CD） |
-| 2026-11-24 | IMPL-K 进度：11 个机械审查案例已齐；5 个语义案例待 judge 执行器 |
-| 2026-11-24 | IMPL-U 写明四个 skill；IMPL-P 现状更新；Verify 和验收只查 SDD 目录、覆盖到 TST-Z；IMPL-F、IMPL-H、IMPL-M 补上挡住的任务；IMPL-S 改成完整句子 |
-| 2026-11-24 | IMPL-P 标为已完成，改引 ARD-BS |
-| 2026-11-24 | 新增 IMPL-W、IMPL-X；IMPL-R 进度路径改为地图文件（ARD-CH）；IMPL-U 加升版本（ARD-CK） |
-| 2026-11-24 | 第 8 轮审查后：IMPL-G 改为 CLAUDE 层只记地图路径；评测次数跟上 ARD-CJ；IMPL-U 五个 SKILL.md；验收改到 TST-AA |
-| 2026-11-24 | 第 9 轮审查后：IMPL-W 目标跟上地图目录和 QUES 规则；改链 ARD-CK、ARD-CE |
-| 2026-11-24 | 第 11 轮审查后：IMPL-E 先跑 TST-L 再跑 TST-K，依赖 IMPL-X；IMPL-K 写明现状 |
-| 2026-11-24 | 第 12 轮审查后：新增 IMPL-Y 语义案例执行器；IMPL-I 只要求机械案例；IMPL-R 加 DSGN-B 检查 |
-| 2026-11-24 | 第 13 轮审查后：IMPL-X、IMPL-K 补上和 IMPL-Y 的双向依赖；judgments/ 要提交 |
-| 2026-11-24 | 第 17 轮审查后：新增 IMPL-Z；执行顺序第 2 步写清 IMPL-Y 等 IMPL-X |
-| 2026-11-24 | 第 18 轮审查后：IMPL-Z 写明什么是辅助检查、记在哪，已完成 |
-| 2026-11-24 | 第 20 轮审查后：IMPL-N 先于 IMPL-B（契约是权威）；新增 IMPL-AA（gold v1）、IMPL-AB（mock MCP），都已完成 |
-| 2026-11-24 | 第 21 轮审查后：IMPL-N 只管契约，四个例子并入 IMPL-B；IMPL-W 等 IMPL-N；IMPL-AA 加依赖 IMPL-B、IMPL-J；IMPL-AB 不再挡住 IMPL-E |
-| 2026-11-24 | 第 22 轮审查后：IMPL-AA 写明 gold v1 的基线条件；IMPL-E 加 TST-V |
-| 2026-11-24 | 第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold |
-| 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
-| 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |
-| 2026-11-26 | IMPL-AC 已完成，Verify 改为 TST-AB |
-| 2026-11-27 | 新增 IMPL-AD（已完成）、IMPL-AE、IMPL-AF（都还没做）：ARD-CO 的检查和 skill、证据页的反查表、脚本随 skill 安装（ARD-CP） |
-| 2026-12-05 | 新增 IMPL-AG、IMPL-AH（都已完成）：git 钩子检查提交前的两条规则（ARD-CQ）；skill 补缺口、删重复 |
-| 2026-12-05 | 审查后：IMPL-AH 的数字和 Verify 改成实际情况；IMPL-AF 加上钩子脚本 |
-| 2026-12-05 | 新增 IMPL-AI（已完成）：未决问题和 Decision Log 的检查改成认真实文档的写法 |
-| 2026-12-05 | 审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做） |
-| 2026-12-05 | 新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处 |
-| 2026-12-07 | 新增 IMPL-AL、IMPL-AM、IMPL-AN：进度和交接搬进私有 tracker（ARD-CT） |
-| 2026-12-12 | 新增 IMPL-AO（`report` 文档类型）和 IMPL-AP（spec-write 里 academic 那一句），都未开始（ARD-CU、ARD-CV） |
-| 2026-12-12 | spec-review 后：IMPL-AO 补全要改的文件，改写 Verify |
-| 2026-12-12 | 复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid |
-| 2026-12-13 | IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写 |
-| 2026-12-13 | IMPL-V 改为检查网站、部署到本机（ARD-DA） |
-| 2026-12-13 | 新增 IMPL-AQ：任务状态、测试结果，和代码一起交付（ARD-CY、ARD-CZ） |
-| 2026-12-14 | 新增 IMPL-AR：没有 feature 不能改文件，hook 读写交接（ARD-DB、ARD-DC） |
-| 2026-12-14 | 新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD） |
-| 2026-12-14 | IMPL-AS 已完成（ARD-DD） |
-| 2026-12-14 | IMPL-AO 完成 |
-| 2026-12-14 | 41 个旧任务补上状态，删掉正文里重复的「现状」；IMPL-P、IMPL-AA 由已完成改为进行中（ARD-CY） |
-| 2026-12-14 | IMPL-P 完成：MUST 清单补全（TST-A） |
-| 2026-12-14 | IMPL-AG：只改进度标记的提交不要审查一行（ARD-DE） |
-| 2026-12-14 | IMPL-AA：范例放进 `gold/v1/exemplar/`，等人工认可 |
-| 2026-12-14 | IMPL-AA 完成：范例经 Walter Chen 认可（TST-D） |
-| 2026-12-16 | 新增 IMPL-AT：交接加载、评测和判分的修复，加功能开关（ARD-DF） |
-| 2026-12-16 | 评测和判分的模型改为 `claude-haiku-5-5`，脚本改名 `judge_claude.py`（ARD-DG） |
-| 2026-12-25 | 新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI） |
-| 2026-12-25 | 新增 IMPL-AV：未决问题清单放入口 design，表不计入行数上限（ARD-DJ） |
-| 2026-12-26 | IMPL-B、IMPL-N 跟着契约的新位置改（ARD-DL） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-03 | Initial parent impl-plan; tasks 1–9 |
+| — | 2026-11-03 | Task 6：Reader 改为富格式汇编，非 MD fetch |
+| — | 2026-11-04 | Task 1–9 → IMPL-A–I；新增 IMPL-J–O：eval 配置、fixtures/cases、报告、检查器、skill 契约、reader |
+| — | 2026-11-04 | Global Constraints 加 eval/no-migration；IMPL-D gold 路径改 iphone/v1 |
+| — | 2026-11-18 | IMPL-D / IMPL-E：gold spec 改为这套 spec-driven-development（ARD-BJ） |
+| — | 2026-11-20 | 每个 IMPL 写明依赖和挡住谁，执行顺序改为分组；IMPL-B 改为 spec-write 和 spec-review；IMPL-D、IMPL-E 改回 iPhone gold（ARD-BL）；IMPL-F 改为全站网页（ARD-BG）；验收的分数 2 从「不低于 6」改为「不低于上一次」，和 ARD-R、test-plan 一致；新增 IMPL-P（markdown 以外的欠账）和 IMPL-Q（可读性测试）；全文改为中文（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：依赖和挡住两头对齐（C 挡住 F；D 挡住 L；J 挡住 Q；E 依赖 J、L、Q；I 依赖 E） |
+| — | 2026-11-20 | 第 2 轮审查后：IMPL-C 改为三份标准摘要（ARD-BX）；IMPL-P 加上 `.gitignore` 和 raw/ 链接两项，数字改为 15/32，解释 System Context 豁免；新增 IMPL-R（CLAUDE 层同步）；IMPL-G 写明暂定名也记在 CLAUDE.local.md（ARD-BU） |
+| — | 2026-11-20 | 第 3 轮审查后：IMPL-A 解释 `~/.coworker/project.yaml`；IMPL-R 的检查加上进度路径、文档目录和 skill 列表 |
+| — | 2026-11-20 | IMPL-P 除 MUST 清单出处外已完成；IMPL-Q 脚本就绪（未跑 API）；新增 IMPL-T |
+| — | 2026-11-24 | IMPL-S、IMPL-T 移到依赖之后的批次；新增 IMPL-U；不迁移旧文档改链 ARD-CC |
+| — | 2026-11-24 | 新增 IMPL-V：GitHub Pages 发布（ARD-CD） |
+| — | 2026-11-24 | IMPL-K 进度：11 个机械审查案例已齐；5 个语义案例待 judge 执行器 |
+| — | 2026-11-24 | IMPL-U 写明四个 skill；IMPL-P 现状更新；Verify 和验收只查 SDD 目录、覆盖到 TST-Z；IMPL-F、IMPL-H、IMPL-M 补上挡住的任务；IMPL-S 改成完整句子 |
+| — | 2026-11-24 | IMPL-P 标为已完成，改引 ARD-BS |
+| — | 2026-11-24 | 新增 IMPL-W、IMPL-X；IMPL-R 进度路径改为地图文件（ARD-CH）；IMPL-U 加升版本（ARD-CK） |
+| — | 2026-11-24 | 第 8 轮审查后：IMPL-G 改为 CLAUDE 层只记地图路径；评测次数跟上 ARD-CJ；IMPL-U 五个 SKILL.md；验收改到 TST-AA |
+| — | 2026-11-24 | 第 9 轮审查后：IMPL-W 目标跟上地图目录和 QUES 规则；改链 ARD-CK、ARD-CE |
+| — | 2026-11-24 | 第 11 轮审查后：IMPL-E 先跑 TST-L 再跑 TST-K，依赖 IMPL-X；IMPL-K 写明现状 |
+| — | 2026-11-24 | 第 12 轮审查后：新增 IMPL-Y 语义案例执行器；IMPL-I 只要求机械案例；IMPL-R 加 DSGN-B 检查 |
+| — | 2026-11-24 | 第 13 轮审查后：IMPL-X、IMPL-K 补上和 IMPL-Y 的双向依赖；judgments/ 要提交 |
+| — | 2026-11-24 | 第 17 轮审查后：新增 IMPL-Z；执行顺序第 2 步写清 IMPL-Y 等 IMPL-X |
+| — | 2026-11-24 | 第 18 轮审查后：IMPL-Z 写明什么是辅助检查、记在哪，已完成 |
+| — | 2026-11-24 | 第 20 轮审查后：IMPL-N 先于 IMPL-B（契约是权威）；新增 IMPL-AA（gold v1）、IMPL-AB（mock MCP），都已完成 |
+| — | 2026-11-24 | 第 21 轮审查后：IMPL-N 只管契约，四个例子并入 IMPL-B；IMPL-W 等 IMPL-N；IMPL-AA 加依赖 IMPL-B、IMPL-J；IMPL-AB 不再挡住 IMPL-E |
+| — | 2026-11-24 | 第 22 轮审查后：IMPL-AA 写明 gold v1 的基线条件；IMPL-E 加 TST-V |
+| — | 2026-11-24 | 第 23 轮审查后：IMPL-AA 改正：spec-write 改动由 TST-E 对照 gold v1，不重做 gold |
+| — | 2026-11-25 | 第 25 轮审查后：IMPL-K、IMPL-C 的 Verify 跟上现状 |
+| — | 2026-11-26 | 新增 IMPL-AC：检查脚本和 skill 支持研究类文档（ARD-CM） |
+| — | 2026-11-26 | IMPL-AC 已完成，Verify 改为 TST-AB |
+| — | 2026-11-27 | 新增 IMPL-AD（已完成）、IMPL-AE、IMPL-AF（都还没做）：ARD-CO 的检查和 skill、证据页的反查表、脚本随 skill 安装（ARD-CP） |
+| — | 2026-12-05 | 新增 IMPL-AG、IMPL-AH（都已完成）：git 钩子检查提交前的两条规则（ARD-CQ）；skill 补缺口、删重复 |
+| — | 2026-12-05 | 审查后：IMPL-AH 的数字和 Verify 改成实际情况；IMPL-AF 加上钩子脚本 |
+| — | 2026-12-05 | 新增 IMPL-AI（已完成）：未决问题和 Decision Log 的检查改成认真实文档的写法 |
+| — | 2026-12-05 | 审查后：IMPL-AI 写明脚本查到哪里、哪两点标准没写；新增 IMPL-AJ（还没做） |
+| — | 2026-12-05 | 新增 IMPL-AK（已完成）：skill 补审查双方同意的四处缺口；独立审查后改了五处 |
+| — | 2026-12-07 | 新增 IMPL-AL、IMPL-AM、IMPL-AN：进度和交接搬进私有 tracker（ARD-CT） |
+| — | 2026-12-12 | 新增 IMPL-AO（`report` 文档类型）和 IMPL-AP（spec-write 里 academic 那一句），都未开始（ARD-CU、ARD-CV） |
+| — | 2026-12-12 | spec-review 后：IMPL-AO 补全要改的文件，改写 Verify |
+| — | 2026-12-12 | 复审后：IMPL-AO 写明谁在等它、动手前先答哪两个问题，Verify 覆盖每一处改动，artifact 也要能渲染 Mermaid |
+| — | 2026-12-13 | IMPL-AP 已完成：spec-write 的那一段按个人课题和工作课题分开写 |
+| — | 2026-12-13 | IMPL-V 改为检查网站、部署到本机（ARD-DA） |
+| — | 2026-12-13 | 新增 IMPL-AQ：任务状态、测试结果，和代码一起交付（ARD-CY、ARD-CZ） |
+| — | 2026-12-14 | 新增 IMPL-AR：没有 feature 不能改文件，hook 读写交接（ARD-DB、ARD-DC） |
+| — | 2026-12-14 | 新增 IMPL-AS：新会话一开始就有固定信息（ARD-DD） |
+| — | 2026-12-14 | IMPL-AS 已完成（ARD-DD） |
+| — | 2026-12-14 | IMPL-AO 完成 |
+| — | 2026-12-14 | 41 个旧任务补上状态，删掉正文里重复的「现状」；IMPL-P、IMPL-AA 由已完成改为进行中（ARD-CY） |
+| — | 2026-12-14 | IMPL-P 完成：MUST 清单补全（TST-A） |
+| — | 2026-12-14 | IMPL-AG：只改进度标记的提交不要审查一行（ARD-DE） |
+| — | 2026-12-14 | IMPL-AA：范例放进 `gold/v1/exemplar/`，等人工认可 |
+| — | 2026-12-14 | IMPL-AA 完成：范例经 Walter Chen 认可（TST-D） |
+| — | 2026-12-16 | 新增 IMPL-AT：交接加载、评测和判分的修复，加功能开关（ARD-DF） |
+| — | 2026-12-16 | 评测和判分的模型改为 `claude-haiku-5-5`，脚本改名 `judge_claude.py`（ARD-DG） |
+| — | 2026-12-25 | 新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI） |
+| — | 2026-12-25 | 新增 IMPL-AV：未决问题清单放入口 design，表不计入行数上限（ARD-DJ） |
+| — | 2026-12-26 | IMPL-B、IMPL-N 跟着契约的新位置改（ARD-DL） |
+| — | 2026-12-26 | IMPL-AF：代码写好，等合并（ARD-DU）；stock 仓库删脚本改到那个仓库里做（agent 定的） |
+| — | 2026-12-26 | IMPL-AE、IMPL-AJ 的代码写好，等合并 |
+| — | 2026-12-26 | 新增 IMPL-BA（三段版本号，一律叫 spec，ARD-DN）和 IMPL-BB（决定之间的依赖，ARD-DO） |
+| — | 2026-12-26 | IMPL-E 跑完，写明没有新开分支、哪两个用例没通过；IMPL-B 的 TST-S 已通过，等合并 |
+| — | 2026-12-26 | IMPL-Q 跑过 SDD 的 31 篇，写明还差什么；IMPL-E 的 TST-F 已通过 |
+| — | 2026-12-26 | IMPL-Y、IMPL-K、IMPL-I：语义案例和执行器已写好，跑过三遍（TST-H、TST-I）；IMPL-AQ 记下 implement 在测试仓库里做完一个任务 |
+| — | 2026-12-26 | IMPL-I：11 个机械案例都由 spec-review 找出，只差 TST-H 的干净范例；IMPL-AQ：只差一个真实任务 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | IMPL-B、K、Q、Y、AE、AF、AJ、BA、BB 已完成（PR #57） |

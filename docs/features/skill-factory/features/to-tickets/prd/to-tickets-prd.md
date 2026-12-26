@@ -41,7 +41,7 @@ spec 是写给开发者的需求和设计文档，通常由 to-spec 产出。
 
 ## Functional Requirements
 
-**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入规格先把 to-tickets 列为"future imports"（commit 0f3ede7，18:21）。
+**PRD-A 作为 wayfinder 流水线的一环导入。** wayfinder 的导入 spec 先把 to-tickets 列为"future imports"（commit 0f3ede7，18:21）。
 14 分钟后用户说"continue with to-tickets"，commit 8730941 在 18:35 导入（d8d2da7f）。
 
 **PRD-B 注明原作者。** 用户要求的第 1 条是"import 这个skill 著名作者"，即注明作者（d8d2da7f，17:22）。
@@ -76,7 +76,8 @@ commit 8730941 在 frontmatter 里写了 `source_author` 和 `source_url`。fron
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 to-tickets 的 PRD |
-| 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 to-tickets 的 PRD |
+| — | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

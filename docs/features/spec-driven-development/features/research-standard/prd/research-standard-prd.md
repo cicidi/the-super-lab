@@ -59,9 +59,10 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 
 ## Change Log
 
-| 日期 | 改了什么 |
-|---|---|
-| 2026-11-26 | 新建：整理研究类题目的文档需求 PRD-A 到 PRD-G（ARD-CM） |
-| 2026-11-27 | 新增 PRD-H、PRD-I、PRD-J：判断的确认、预测的写法、证据的来源级别和更正（ARD-CO） |
-| 2026-11-27 | 审查后：Overview 和 Out of Scope 改成现在的情况（ARD-CO、IMPL-AD、QUES-E） |
-| 2026-12-12 | Resources Needed：academic-research-skills 只用于个人课题（parent ARD-CV） |
+| 版本 | 日期 | 改了什么 |
+|------|---|---|
+| — | 2026-11-26 | 新建：整理研究类题目的文档需求 PRD-A 到 PRD-G（ARD-CM） |
+| — | 2026-11-27 | 新增 PRD-H、PRD-I、PRD-J：判断的确认、预测的写法、证据的来源级别和更正（ARD-CO） |
+| — | 2026-11-27 | 审查后：Overview 和 Out of Scope 改成现在的情况（ARD-CO、IMPL-AD、QUES-E） |
+| — | 2026-12-12 | Resources Needed：academic-research-skills 只用于个人课题（parent ARD-CV） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

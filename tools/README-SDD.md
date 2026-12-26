@@ -4,11 +4,11 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 
 **Scope:** Improve skills, tools, tests, and derived HTML only — not committed feature spec under `docs/features/` unless the user explicitly approves (document-standard / DSGN-N frozen).
 
-**This table is a manifest, not only an index.** The judge script (judge_claude) reads the script names written in backticks in this file to decide which tools belong to the corpus it judges. Adding or removing a row changes that corpus, and the judge-freshness test (and with it the SDD mechanical gate in CI) fails until the judge is run again, which asks Claude Haiku through the `claude` CLI (ARD-DG). Scripts in `tools/` that are left out on purpose: the skill checker (check_skills, skill-factory tooling), build_version, check_spec_ticket_fixture and claude_cli (the model call the judge uses). The site builder and the eval harness are excluded inside the judge script itself.
+**This table is a manifest, not only an index.** The judge script (judge_claude) reads the script names written in backticks in this file to decide which tools belong to the corpus it judges. Adding or removing a row changes that corpus, and the judge-freshness test (and with it the SDD mechanical gate in CI) fails until the judge is run again, which asks Claude Haiku through the `claude` CLI (ARD-DG). Scripts in `tools/` that are left out on purpose: the skill checker (check_skills, skill-factory tooling), build_version, check_spec_ticket_fixture, claude_cli (the model call the judge uses), run_judged_cases (TST-F, TST-S, TST-P) and compare_review_report (TST-G). The site builder and the eval harness are excluded inside the judge script itself.
 
 | Script | Role |
 |---|---|
-| `run_spec_checks.py` | Lint `docs/features/` (`--summary`, `--help`; tree checks when path under `docs/features/`) |
+| `run_spec_checks.py` | Lint `docs/features/` of the repository it is run in, or the given path (`--summary`, `--help`; tree checks when path under `docs/features/`) |
 | `run_gold_ref.py` | TST-T external gold; skips when the source checkout is absent |
 | `tst_g_real_tree.py` | TST-G finding counts vs `tst_g_baselines.txt` |
 | `run_neg_fixtures.py` / `run_pos_fixtures.py` | TST-B fixture gates |
@@ -17,10 +17,11 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 | `test_gold_annotations.py` | Gold `annotations.yaml` schema (TST-D) |
 | `check_neg_fixture_catalog.py` | `neg/*` dirs ↔ runner `CASES` |
 | `check_pos_fixture_catalog.py` | `pos/*` ↔ `fixtures/README.md` |
-| `check_review_case_catalog.py` | spec-review `cases/*` ↔ `cases/README.md` |
+| `check_review_case_catalog.py` | spec-review `cases/*` ↔ `cases/README.md`; `semantic:` blocks well formed |
 | `must_registry_coverage.py` | Registry vs checker mapping |
 | `tst_a_anchor_check.py` | Registry source line anchors |
-| `check_commit_gates.py` | Commit gates for spec docs: `Tracker:` line (ARD-CT) and `Spec-Review:` line (ARD-CQ); called by `tools/git-hooks/commit-msg` |
+| `check_commit_gates.py` | Commit gates for spec docs: `Tracker:` line (ARD-CT) and `Spec-Review:` line (ARD-CQ), and a warning for decisions that rest on a changed one (ARD-DO); called by `tools/git-hooks/commit-msg` |
+| `enable_commit_hook.sh` | Run by the user in another repository: switches the `commit-msg` hook on there (ARD-DU) |
 | `tst_a_registry_stats.py` | Registry vs scan candidate counts |
 | `tst_a_scan_must_registry.py` | Draft registry from design (destructive with `--write`) |
 | `tag_must_registry_checks.py` | Heuristic `method`/`check` tags |
@@ -37,5 +38,6 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 | `eval_next_steps.py` | Preflight + printed TST-C+ checklist (no API) |
 | `verify_sdd_tools_manifest.py` | README-SDD tool files exist |
 | `skills/spec-review/tests/run_case_checks.py` | TST-H mechanical cases |
+| `skills/spec-review/tests/run_semantic_cases.py` | TST-H and TST-I semantic cases: runs spec-review and judges the report; started by a person, never by CI |
 
 CI: `.github/workflows/sdd-mechanical.yml`.

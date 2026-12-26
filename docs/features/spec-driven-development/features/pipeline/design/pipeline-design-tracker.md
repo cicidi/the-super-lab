@@ -127,9 +127,10 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-07 | 初版：tracker 放在私有仓库，认领、交接清单、接手和 `Tracker:` 一行的规则（ARD-CT） |
-| 2026-12-14 | 交接加四项；一个 feature 只有一个总 issue（ARD-DC） |
-| 2026-12-14 | 交接里命令写完整，路径写绝对路径（ARD-DD） |
-| 2026-12-16 | PIPE-H-A 先问 `coworker tracker resolve`（写明它的顺序和何时退回 `tracker:` 一行），本地 tracker 在 `~/.coworker/tracker/`；PIPE-H-B 加 `host:` 标签，写明机器名从哪来、为什么分机器；PIPE-H-G 接受本地 tracker 的路径（walter-worker install-and-uninstall 的 ARD-G、DSGN-E） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-07 | 初版：tracker 放在私有仓库，认领、交接清单、接手和 `Tracker:` 一行的规则（ARD-CT） |
+| — | 2026-12-14 | 交接加四项；一个 feature 只有一个总 issue（ARD-DC） |
+| — | 2026-12-14 | 交接里命令写完整，路径写绝对路径（ARD-DD） |
+| — | 2026-12-16 | PIPE-H-A 先问 `coworker tracker resolve`（写明它的顺序和何时退回 `tracker:` 一行），本地 tracker 在 `~/.coworker/tracker/`；PIPE-H-B 加 `host:` 标签，写明机器名从哪来、为什么分机器；PIPE-H-G 接受本地 tracker 的路径（walter-worker install-and-uninstall 的 ARD-G、DSGN-E） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

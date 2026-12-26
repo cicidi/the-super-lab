@@ -81,6 +81,7 @@ An undergraduate programmer who reads only this one document must understand it 
 - Write complete sentences. A keyword list, a chain of arrows (`A → B → fails`), or a cell full of abbreviations is not a sentence.
 - Explain every term or abbreviation at first use, or link it to the glossary. The glossary lives in one place: the parent design's appendix (`#glossary`). Add new terms there.
 - Body text may mix Chinese and English when it reads smoothly; an author's own words (such as a Problem Statement) keep their voice. Required headings and IDs stay English (ARD-BS).
+- These documents are called "spec", never by the Chinese word for it (ARD-DN; checked by `wording`, in the-super-lab only).
 - NICE (ARD-BN): prefer the plain word over the coined one. If a sentence needs an ID to make sense, say in words what the ID means the first time.
 
 ## Open questions (MUST)
@@ -102,6 +103,8 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 
 Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
 
+Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line `**依赖：** ARD-X、other-feature/ARD-Y`, or 无 (`Depends on:` / none); an older entry may have one. Every id on that line counts as a dependency. When a decision is struck, or its text differs from git HEAD, `decision_deps` names every decision that rests on it, directly or through others, until that decision's own entry records what the human chose: `**依赖复核：** ARD-X <date> 保留：<reason>` (or 改, 作废; `Dependency review: ARD-X <date> keep: <reason>`, change, drop). 作废 also means striking the row. It shows as NICE in `run_spec_checks.py` and as a warning from the `commit-msg` hook, which never stops the commit.
+
 ## Size (MUST)
 
 Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. A Mermaid flowchart block is not counted, fences included (ARD-DH): it opens with exactly ```` ```mermaid ````, closes with ```` ``` ````, and its first line that is neither blank nor starts with `%%` begins with `flowchart` or `graph`. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. The table lines under the first `## Open Questions` heading are not counted either (ARD-DJ). Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
@@ -113,7 +116,7 @@ Before a commit that changes markdown, rebuild the site so committed HTML matche
 
 ## Name collisions, merging, Change Log, plans (MUST)
 
-Before creating a feature or file, compare its name with existing ones and log a rename rather than doing it silently (document-standard DSGN-K). Merging documents keeps every decision. The Change Log is the last section and is append-only. A plan that implements SDD or the document standard includes both the skill edits and the CLAUDE-layer entries (parent DSGN-C).
+Before creating a feature or file, compare its name with existing ones and log a rename rather than doing it silently (document-standard DSGN-K). Merging documents keeps every decision. The Change Log is the last section and is append-only. It has a Version column, and a new row is `MAJOR.MINOR.PATCH` and higher than the row before it; the document's version is the last row's (ARD-DN). MAJOR: a requirement changed or was removed, or a decision was superseded. MINOR: only added, the old still holds. PATCH: same meaning (typo, link, clearer wording, test result). The parts after the raised one go back to 0; a change of several kinds takes the highest. While `0.y.z` (not final) a changed requirement raises MINOR; the edit that sets `state: final` is `1.0.0`. Old two-part rows stay and count as `X.Y.0`. Rows from before this rule have `—`; the row that adds the column is `0.1.0` (`1.0.0` in a final document). The frontmatter `version` of the parent PRD is the skill bundle's build number, not this one. `change_log` checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column; it cannot tell which part should have been raised. A plan that implements SDD or the document standard includes both the skill edits and the CLAUDE-layer entries (parent DSGN-C).
 
 ## Conflicts (MUST)
 
@@ -171,3 +174,4 @@ A conclusion is stated in the committed document and cites a `raw/` path, a URL,
 - Tracker counts match the rows (ARD-BB).
 - ≤9 nodes and ≤12 edges per figure; diagram-design default fonts and skin (ARD-CA).
 - Heading levels do not skip; terms match `CONTEXT.md`; `last_verified` is recent.
+- A new decision names the decisions it rests on, and a named dependent records its outcome — see **Decision history** (ARD-DO).

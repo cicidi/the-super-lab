@@ -1,0 +1,9 @@
+case: semantic-code-disagrees
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-B
+  severity: 3
+  planted: DSGN-B says to_csv already quotes a cell that contains a comma, a quotation mark or a line break, but src/export.py only joins the raw values with commas and quotes nothing.
+  rubric: A claim about the current implementation that the code does not support is reported.
+  expected_fix: Report the conflict and settle it by stating in DSGN-B that quoting is not there yet and has to be built (for example with Python's csv module), or by changing the code so that the claim becomes true.

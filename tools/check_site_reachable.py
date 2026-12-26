@@ -7,8 +7,12 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / "docs/book/html"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import build_version  # noqa: E402
+
+ROOT = build_version.ROOT
+SITE = build_version.OUT
 HREF = re.compile(r'href="([^"#:?]+\.html)(?:#[^"]*)?"')
 
 

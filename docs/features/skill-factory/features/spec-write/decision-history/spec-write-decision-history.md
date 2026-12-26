@@ -16,7 +16,7 @@ last_verified: 2026-12-26
 
 | ID | Date | Decision |
 |---|---|---|
-| ARD-A | 2026-12-26 | `spec-write` 的规格单独成篇，放在 skill-factory 下；SDD 的 skill 契约只留链接 |
+| ARD-A | 2026-12-26 | `spec-write` 的 spec 单独成篇，放在 skill-factory 下；SDD 的 skill 契约只留链接 |
 
 ## Evidence Appendix
 
@@ -42,9 +42,13 @@ last_verified: 2026-12-26
 | 研究类题目怎么写 | [SDD 的 ARD-CM](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cm) |
 | 一条新决定只改旧决定的一两句时怎么写 | [SDD 的 ARD-CR](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cr) |
 | 只改进度标记的提交要不要审查 | [SDD 的 ARD-DE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-de) |
+| Change Log 的三段版本号 | [SDD 的 ARD-DN](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dn) |
+| 决定之间的依赖和依赖复核 | [SDD 的 ARD-DO](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-do) |
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-26 | 初版 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-26 | 初版 |
+| — | 2026-12-26 | 「别处定下的决定」加两行：SDD 的 ARD-DN、ARD-DO |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

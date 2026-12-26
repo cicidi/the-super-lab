@@ -17,7 +17,7 @@ last_verified: 2026-11-20
 
 ## Solution
 
-本篇规定三个交付 skill 怎么分工，`SKILL.md` 只是实现。spec-write 和 spec-review 的行为以它们各自的 design 为准，其余以本篇为准。和 `SKILL.md` 不一致时，先改规格，再改 `SKILL.md`。具体的写作规则不在本篇重复，以三份标准文件 `SPEC-STANDARD.md`、`SPEC-PRESENTATION.md`、`SPEC-HTML-STANDARD.md` 为准（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+本篇规定三个交付 skill 怎么分工，`SKILL.md` 只是实现。spec-write 和 spec-review 的行为以它们各自的 design 为准，其余以本篇为准。和 `SKILL.md` 不一致时，先改 spec，再改 `SKILL.md`。具体的写作规则不在本篇重复，以三份标准文件 `SPEC-STANDARD.md`、`SPEC-PRESENTATION.md`、`SPEC-HTML-STANDARD.md` 为准（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
 ## Design
 
@@ -26,10 +26,12 @@ last_verified: 2026-11-20
 | wayfinder | 有要定的事时（ARD-CT）；Map 阶段规划；重新开始时；提交前 | 用户的目标；本 feature 的地图 issue | 更新后的地图、进度回顾、提交说明里的 `Spec-Review:` 一行（ARD-CQ） | design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库 |
 | spec-organize（内部工具，不交付） | 检查或整理路径、格式、INDEX（document-standard 的 DSGN-L） | 文档目录 | 格式问题的修正（受 parent design 的 DSGN-A 改动上限约束，[ARD-BV](../decision-history/spec-driven-development-decision-history.md#ard-bv)），或一份问题清单 | 改动文档的内容；当作交付物或入口（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 
-spec-write 和 spec-review 各有自己的规格，它们的契约和流程图在那里，本篇不重复（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)）：
+spec-write 和 spec-review 各有自己的 spec，它们的契约和流程图在那里，本篇不重复（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)）：
 
-- [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)：新建和修改规格文档。
-- [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)：审查规格，验收做完的工作。
+- [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)：新建和修改 spec 文档。
+- [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)：审查 spec，验收做完的工作。
+
+skill 里点名的检查脚本和建站脚本，用 plugin 目录 `tools/` 下的那一份，在要检查的仓库里运行（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
 
 几项能力落在哪里：
 
@@ -85,7 +87,7 @@ flowchart TD
   start(["开始：Mode A：Organize"])
   a1{"1. 从上下文能看出是哪个 feature 吗？"}
   askF[/"问是哪个 feature"/]
-  a2["2. 从六种提交类型里认出文档类型<br/>（研究题目：五种研究类型）"]
+  a2["2. 从七种类型里认出文档类型<br/>（研究题目：五种研究类型）"]
   span{"内容跨了类型吗：产品意图<br/>和技术细节写在一起？"}
   splitT["拆开：意图放进 prd，<br/>技术细节放进 design"]
   a3["3. 把 feature 名字和打算用的文件名<br/>同已有的对一遍<br/>（NAMING.md 列出了撞名信号）"]
@@ -176,7 +178,7 @@ flowchart TD
   start(["开始：Mode B：Lint，第 2 步，<br/>一个文件或目录"])
   k1{"根目录不对：有文档树在 docs/initiatives<br/>或 docs/FEATURE 下面，<br/>不在 docs/features 里吗？"}
   f1["问题：根目录不对"]
-  k2{"类型目录不对：有一个提交的目录既不是<br/>六种类型，也不是五种研究类型吗？<br/>（raw 和 .scratch 只在本地，不算错）"}
+  k2{"类型目录不对：有一个提交的目录既不是<br/>七种类型，也不是五种研究类型吗？<br/>（raw 和 .scratch 只在本地，不算错）"}
   f2["问题：类型目录不对，例如 plan、reference、<br/>mockups、work-review、issues-found、<br/>devil-advocate（绝不移动或改名<br/>研究类型的目录）"]
   k3{"文件名不对：它既不是入口文件<br/>FEATURE-TYPE.md，也不是分篇，<br/>也不是辅助文件吗？"}
   f3["问题：文件名不对"]
@@ -419,7 +421,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：任何模式要改一个文件之前"])
-  prot{"内容在 PROTECTED 和 END PROTECTED<br/>（或 PROTECTED START 和 PROTECTED END）<br/>两个标记之间吗？"}
+  prot{"内容在 PROTECTED 和 END PROTECTED<br/>（或 PROTECTED START 和 PROTECTED END）<br/>两个标记之间吗？（标记之间的内容 AI 不能改）"}
   stop(["停止：任何模式都不改它"])
   exm{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、CONTEXT.md、README.md）？"}
   nofm["它不是有类型的文档：不加 frontmatter、<br/>type 或 Change Log"]
@@ -856,7 +858,7 @@ flowchart TD
   nofill(["停止：没读过的文件，<br/>绝不填这一格"])
   look["找出结论和决定；每一条都到<br/>同一个 feature 的 spec 文档里<br/>去查"]
   miss{"有结论不在<br/>spec 文档里吗？"}
-  okc["在「内容已读」里写<br/>「没有未进规格的结论」"]
+  okc["在「内容已读」里写<br/>「没有未进 spec 的结论」"]
   mv["把「类别」改成「先搬再清」，清空「建议」，<br/>在「内容已读」里写明是哪条结论、<br/>该进哪篇文档"]
   never["这样的行绝不会被执行"]
   sw[["spec-write 把这条结论搬进去"]]
@@ -1141,7 +1143,7 @@ flowchart TD
 
 ## Implementation Decisions
 
-- **以谁为准：** 分工、wayfinder 和 spec-organize 以本篇为准，spec-write 和 spec-review 以各自的 design 为准（ARD-DL）。`SKILL.md` 和它们冲突时，先改规格，再改 `SKILL.md`。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。
+- **以谁为准：** 分工、wayfinder 和 spec-organize 以本篇为准，spec-write 和 spec-review 以各自的 design 为准（ARD-DL）。`SKILL.md` 和它们冲突时，先改 spec，再改 `SKILL.md`。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。
 - **故意不定义：** 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述已划掉的 ARD-AF）。
 - **四个例子：** spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（PRD-Q）。它们只是说明用的例子，不是本仓库的 gold。
 - **暂时测不了的：** 阶段编排的执行效果（wayfinder 写没写规则由 TST-AA 检查）、单次改动大小、不同模型之间的偏差，按 PRD-I 标为 `Unverified`。
@@ -1191,30 +1193,33 @@ flowchart TD
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-04 | Initial creation; four skill contracts, shared capabilities, testing pointers |
-| 2026-11-07 | 契约改为 spec-write 与 spec-review；标准两份文档（ARD-AJ） |
-| 2026-11-07 | part 链回 spec-driven-development-design.md（ARD-AV） |
-| 2026-11-20 | 全文改写为完整句子；Problem Statement 写明为什么需要契约；Alternatives 不再引用已推翻的 ARD-AB；Open Questions 链到 parent 的唯一问题清单；加入可读性的落点与 TST-V（ARD-BK、ARD-BO） |
-| 2026-11-20 | 第 1 轮审查后：契约表加 spec-organize 一行，写明它是内部工具、不交付；PIPE 子条款编号改为字母（ARD-BR） |
-| 2026-11-20 | 第 2 轮审查后：标准文件改为三份（ARD-BX）；spec-organize 修格式同样受改动上限约束（ARD-BV）；改动上限写成「超过 10 行或超过 200 字符」都算超 |
-| 2026-11-20 | 第 3 轮审查后：交付物改链 ARD-BX（ARD-BH 已被它取代） |
-| 2026-11-24 | 故意不定义：版本改为来源标记（ARD-CC） |
-| 2026-11-24 | 交付物加上 wayfinder（ARD-CH）；spec-review 另读三份审查参考（ARD-CI） |
-| 2026-11-24 | 第 8 轮审查后：spec-write 加重建网页职责（ARD-CF）；四个例子只要求 spec-write、spec-review；wayfinder 阻塞以 QUES 为准 |
-| 2026-11-24 | 第 9 轮审查后：开头改为三个交付 skill；链到已划掉 ARD 的地方改链 |
-| 2026-11-24 | 第 12 轮审查后：spec-write 的改动上限写上新建文件例外（ARD-CE） |
-| 2026-11-24 | 第 19 轮审查后：Testing Decisions 加 TST-AA |
-| 2026-11-25 | 第 25 轮审查后：wayfinder 每个 SDD 任务都用 |
-| 2026-11-26 | 能力表加一行：研究类题目的文档（ARD-CM） |
-| 2026-11-27 | 研究类题目一行加上 ARD-CO |
-| 2026-12-05 | spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 TST-AE（ARD-CQ） |
-| 2026-12-05 | 审查后：spec-review 的产出写明报告文件，供提交说明的 `Spec-Review:` 一行引用 |
-| 2026-12-07 | wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 `Tracker:` 一行（ARD-CT） |
-| 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
-| 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
-| 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |
-| 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |
-| 2026-12-25 | 补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的 |
-| 2026-12-26 | spec-write、spec-review 的契约和流程图搬到各自的规格，本篇只留链接（ARD-DL） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-04 | Initial creation; four skill contracts, shared capabilities, testing pointers |
+| — | 2026-11-07 | 契约改为 spec-write 与 spec-review；标准两份文档（ARD-AJ） |
+| — | 2026-11-07 | part 链回 spec-driven-development-design.md（ARD-AV） |
+| — | 2026-11-20 | 全文改写为完整句子；Problem Statement 写明为什么需要契约；Alternatives 不再引用已推翻的 ARD-AB；Open Questions 链到 parent 的唯一问题清单；加入可读性的落点与 TST-V（ARD-BK、ARD-BO） |
+| — | 2026-11-20 | 第 1 轮审查后：契约表加 spec-organize 一行，写明它是内部工具、不交付；PIPE 子条款编号改为字母（ARD-BR） |
+| — | 2026-11-20 | 第 2 轮审查后：标准文件改为三份（ARD-BX）；spec-organize 修格式同样受改动上限约束（ARD-BV）；改动上限写成「超过 10 行或超过 200 字符」都算超 |
+| — | 2026-11-20 | 第 3 轮审查后：交付物改链 ARD-BX（ARD-BH 已被它取代） |
+| — | 2026-11-24 | 故意不定义：版本改为来源标记（ARD-CC） |
+| — | 2026-11-24 | 交付物加上 wayfinder（ARD-CH）；spec-review 另读三份审查参考（ARD-CI） |
+| — | 2026-11-24 | 第 8 轮审查后：spec-write 加重建网页职责（ARD-CF）；四个例子只要求 spec-write、spec-review；wayfinder 阻塞以 QUES 为准 |
+| — | 2026-11-24 | 第 9 轮审查后：开头改为三个交付 skill；链到已划掉 ARD 的地方改链 |
+| — | 2026-11-24 | 第 12 轮审查后：spec-write 的改动上限写上新建文件例外（ARD-CE） |
+| — | 2026-11-24 | 第 19 轮审查后：Testing Decisions 加 TST-AA |
+| — | 2026-11-25 | 第 25 轮审查后：wayfinder 每个 SDD 任务都用 |
+| — | 2026-11-26 | 能力表加一行：研究类题目的文档（ARD-CM） |
+| — | 2026-11-27 | 研究类题目一行加上 ARD-CO |
+| — | 2026-12-05 | spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 TST-AE（ARD-CQ） |
+| — | 2026-12-05 | 审查后：spec-review 的产出写明报告文件，供提交说明的 `Spec-Review:` 一行引用 |
+| — | 2026-12-07 | wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 `Tracker:` 一行（ARD-CT） |
+| — | 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
+| — | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
+| — | 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |
+| — | 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |
+| — | 2026-12-25 | 补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的 |
+| — | 2026-12-26 | spec-write、spec-review 的契约和流程图搬到各自的 spec，本篇只留链接（ARD-DL） |
+| — | 2026-12-26 | 写明 skill 点名的脚本从哪里运行（ARD-DU） |
+| — | 2026-12-26 | Mode A、Mode B 的 Flow 改成七种文档类型（ARD-CU 加了 `report`）；写明保护标记的意思 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

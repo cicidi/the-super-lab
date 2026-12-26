@@ -117,8 +117,9 @@ C 的判定顺序（spec 优先于框架约定，约定优先于风格）由 age
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 auto-tdd 的决策 |
-| 2026-11-24 | 加 ARD-K（恢复逐次提交和 30 分钟自查）、ARD-L（contrarian review 指 spec-review） |
-| 2026-11-24 | 加 ARD-M：第二层先问用户 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 auto-tdd 的决策 |
+| — | 2026-11-24 | 加 ARD-K（恢复逐次提交和 30 分钟自查）、ARD-L（contrarian review 指 spec-review） |
+| — | 2026-11-24 | 加 ARD-M：第二层先问用户 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

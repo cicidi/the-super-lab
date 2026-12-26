@@ -71,14 +71,15 @@ commit 7c11a7b 把这道关口写进 wayfinder 的 SKILL.md，排在 to-spec 和
 
 ### ARD-E
 
-理由：wayfinder 的导入规格只导入 wayfinder 直接依赖的 skill，把"to-spec、to-tickets、implement"列为后续导入。
+理由：wayfinder 的导入 spec 只导入 wayfinder 直接依赖的 skill，把"to-spec、to-tickets、implement"列为后续导入。
 被否决的方案：一次导入整条流水线。出处：commit 0f3ede7（18:21）的 wayfinder-import-spec，Out of Scope 一节。
 13 分钟后（18:34）用户说"continue importing to-spec"，本决策被 ARD-D 取代。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的决策 |
-| 2026-11-24 | 新增 ARD-F：SDD 仓库交给 spec-write |
-| 2026-11-24 | 新增 ARD-G：移除本 skill，由 spec-ingest / spec-ticket 取代；health 改为 stale |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的决策 |
+| — | 2026-11-24 | 新增 ARD-F：SDD 仓库交给 spec-write |
+| — | 2026-11-24 | 新增 ARD-G：移除本 skill，由 spec-ingest / spec-ticket 取代；health 改为 stale |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

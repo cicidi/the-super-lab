@@ -9,7 +9,7 @@ last_verified: 2026-12-26
 
 # devil-advocate — 让反方、正方、裁判辩一个结论
 
-本篇是 `devil-advocate` 这个 skill 的权威规格。源文件是 `skills/devil-advocate/SKILL.md`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
+本篇是 `devil-advocate` 这个 skill 的权威 spec。源文件是 `skills/devil-advocate/SKILL.md`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
 需求见 [PRD](../prd/devil-advocate-prd.md)，决策见 [decision-history](../decision-history/devil-advocate-decision-history.md)。
 
 ## Problem Statement
@@ -212,6 +212,7 @@ flowchart TD
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-26 | 初版 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-26 | 初版 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

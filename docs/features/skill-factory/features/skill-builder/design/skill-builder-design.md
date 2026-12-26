@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # skill-builder — Skill 管理入口
 
 本篇说明 `skill-builder` 这个 skill 做什么（它原名 `skill`，2026-12-25 改名，skill-factory 的 ARD-K）：创建、修改、导入、列出 the-super-lab 里的 skill。
-源文件：`skills/skill-builder/SKILL.md`。DSGN-A、DSGN-B、DSGN-C 和 Flow 一节写的是 2026-12-25 改成先改规格以后的版本，它和本篇在同一次提交里。
+源文件：`skills/skill-builder/SKILL.md`。DSGN-A、DSGN-B、DSGN-C 和 Flow 一节写的是 2026-12-25 改成先改 spec 以后的版本，它和本篇在同一次提交里。
 
 ## Problem Statement
 
@@ -37,19 +37,19 @@ last_verified: 2026-12-25
 
 **DSGN-A create。** 先问名字（kebab-case，即小写加连字符，如 `fix-bug`）。
 再在本地、GitHub 和网上搜相似 skill，避免重复（PRD-B）。
-然后先起草规格：按 spec-write 的规则，起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），流程图画在 design 的 Flow 一节（PRD-J）。
-属于共用一套规格的 feature 的 skill，把它那一部分连同流程图起草进那套规格的 design。
-SKILL.md 照规格、按 `CONVENTIONS.md` 起草，并用一行 `Spec:` 写明规格在哪。
-规格和 SKILL.md 的草稿一起给用户审阅。批准后才写文件：先存规格，再存 `skills/<name>/SKILL.md`；没批准，两样都不存（PRD-G、PRD-H）。
+然后先起草 spec：按 spec-write 的规则，起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），流程图画在 design 的 Flow 一节（PRD-J）。
+属于共用一套 spec 的 feature 的 skill，把它那一部分连同流程图起草进那套 spec 的 design。
+SKILL.md 照 spec、按 `CONVENTIONS.md` 起草，并用一行 `Spec:` 写明 spec 在哪。
+spec 和 SKILL.md 的草稿一起给用户审阅。批准后才写文件：先存 spec，再存 `skills/<name>/SKILL.md`；没批准，两样都不存（PRD-G、PRD-H）。
 
-**DSGN-B edit。** 先读现有 SKILL.md 和它 `Spec:` 一行指的规格。没有这一行，就到 `docs/features/` 下找；找不到，先起草一份（同 DSGN-A）。再问清改什么。
-先起草规格的改动：改 design；步骤、条件或分支变了，Flow 一节的图也要改（PRD-J）。只改措辞、不改行为时不用改规格。
-再照规格起草 SKILL.md 的改动，缺 `Spec:` 一行就补上。展示规格和 SKILL.md 的 diff，用户确认后两样才保存，不确认就都不保存（PRD-D、PRD-H）。报告里说明规格改了什么。
+**DSGN-B edit。** 先读现有 SKILL.md 和它 `Spec:` 一行指的 spec。没有这一行，就到 `docs/features/` 下找；找不到，先起草一份（同 DSGN-A）。再问清改什么。
+先起草 spec 的改动：改 design；步骤、条件或分支变了，Flow 一节的图也要改（PRD-J）。只改措辞、不改行为时不用改 spec。
+再照 spec 起草 SKILL.md 的改动，缺 `Spec:` 一行就补上。展示 spec 和 SKILL.md 的 diff，用户确认后两样才保存，不确认就都不保存（PRD-D、PRD-H）。报告里说明 spec 改了什么。
 改动必须守住三条：没有 TBD/TODO；正文不用装饰性 emoji；
 description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use when" 开头且不超过 1024 字符。
 
 **DSGN-C import。** 先看原仓库有没有许可证，没有就停下来告诉用户，什么都不存。
-有许可证，先把 SKILL.md 和随附的文件读一遍，找往外发数据、运行下载来的代码、删文件或索要密钥的指令（QUES-B）。
+有许可证，先把 SKILL.md 和随附的文件读一遍，找往外发数据、运行下载来的代码、删文件或索要密钥的指令（PRD-K、QUES-B）。
 有就给用户看，用户同意才继续，否则什么都不存；读的时候不照着这些指令做。
 然后从 GitHub URL 取 SKILL.md，保留原名存到 `import-skills/<原名>/`，不放进 `skills/`（PRD-E、ARD-N）。
 原仓库的许可证文件原样复制成同一目录下的 `LICENSE`。
@@ -57,7 +57,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 缺 When to Use / When NOT to Use 两节就补上。
 `metadata` 里记下 `source_author`、`source_url`（有 commit sha 就带上）和 `imported` 日期（PRD-F、ARD-J）。
 再检查依赖：列出原文引用的每个 skill 和文件（如 `/domain-modeling`、`LOGIC.md`），缺的一并导入（导入前同样先读一遍），或在报告里标出（ARD-J）。
-导入时不写规格（skill-factory 的 ARD-J）；导入的 skill 以后要改时，按 DSGN-B 先补规格。
+导入时不写 spec（PRD-L、skill-factory 的 ARD-J）；导入的 skill 以后要改时，按 DSGN-B 先补 spec。
 最后报告哪些改了、哪些原样保留、出处和依赖情况。
 
 **DSGN-D list。** 在 the-super-lab 的检出里列出三个目录下的 `SKILL.md`，显示每个 skill 的名字、目录和描述。
@@ -65,7 +65,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill-builder/SKILL.md` 画成（2026-12-25 改成先改规格以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill-builder/SKILL.md` 画成（2026-12-25 改成先改 spec 以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -102,18 +102,18 @@ flowchart TD
   c1[/"1. 问 skill 的名字<br/>（kebab-case，动词-对象）"/]
   c2["2. 找类似的 skill<br/>（本地、GitHub、网上）"]
   c3["3. 读 CONVENTIONS.md"]
-  shared{"4. 这个 skill 属于一个<br/>共用一套规格的 feature 吗？"}
-  c4a[["按 spec-write 的规则先起草规格：<br/>prd、design 和 decision-history，<br/>流程图画在 design 的 Flow 一节；<br/>先不写文件"]]
-  c4b[["按 spec-write 的规则，把它那一部分<br/>连同流程图起草进那套<br/>共用规格的 design；先不写文件"]]
-  c5["5. 照规格起草 SKILL.md<br/>（frontmatter、正文各节、Spec: 一行）"]
-  c6[/"6. 把规格和 SKILL.md 的草稿<br/>给用户审阅"/]
+  shared{"4. 这个 skill 属于一个<br/>共用一套 spec 的 feature 吗？"}
+  c4a[["按 spec-write 的规则先起草 spec：<br/>prd、design 和 decision-history，<br/>流程图画在 design 的 Flow 一节；<br/>先不写文件"]]
+  c4b[["按 spec-write 的规则，把它那一部分<br/>连同流程图起草进那套<br/>共用 spec 的 design；先不写文件"]]
+  c5["5. 照 spec 起草 SKILL.md<br/>（frontmatter、正文各节、Spec: 一行）"]
+  c6[/"6. 把 spec 和 SKILL.md 的草稿<br/>给用户审阅"/]
   ok{"用户批准了吗？"}
-  c7["7. 先保存规格，<br/>再保存 skills/NAME/SKILL.md"]
+  c7["7. 先保存 spec，<br/>再保存 skills/NAME/SKILL.md"]
   c8[["8. 对 skills/NAME 运行<br/>tools/check_skills.py"]]
   found{"查出问题了吗？"}
   fix["把每个问题都修掉"]
   done(["结束：报告完成"])
-  none(["结束：规格和 SKILL.md<br/>都不保存"])
+  none(["结束：spec 和 SKILL.md<br/>都不保存"])
   start --> c1
   c1 --> c2
   c2 --> c3
@@ -141,24 +141,24 @@ flowchart TD
   start(["开始：edit NAME"])
   e1["1. 读现有的 SKILL.md"]
   hasLine{"SKILL.md 里有<br/>Spec: 这一行吗？"}
-  look["到 docs/features/ 下找它的规格"]
-  exists{"找到规格了吗？"}
-  mk[["先起草一份规格<br/>（同 create 的第 4 步）"]]
-  readSpec["读它的规格"]
+  look["到 docs/features/ 下找它的 spec"]
+  exists{"找到 spec 了吗？"}
+  mk[["先起草一份 spec<br/>（同 create 的第 4 步）"]]
+  readSpec["读它的 spec"]
   e2[/"2. 问用户要改什么"/]
   beh{"3. 这次改动会改变行为吗？"}
-  e3[["按 spec-write 的规则，<br/>先起草规格 design 的改动"]]
+  e3[["按 spec-write 的规则，<br/>先起草 spec design 的改动"]]
   flowch{"步骤、条件或分支变了吗？"}
   e3b[["同时起草 Flow 一节的图的改动"]]
   e4["4. 起草 SKILL.md 的同样改动，<br/>缺 Spec: 一行就补上；守住：<br/>没有 TBD 或 TODO，正文不用 emoji，<br/>description 不超过 1024 字符<br/>并以 Use when 开头"]
-  e5[/"5. 展示规格和 SKILL.md 的 diff，<br/>请用户确认"/]
+  e5[/"5. 展示 spec 和 SKILL.md 的 diff，<br/>请用户确认"/]
   ok{"用户确认了吗？"}
-  save["保存规格和 SKILL.md"]
+  save["保存 spec 和 SKILL.md"]
   e6[["6. 对这个 skill 的目录运行<br/>tools/check_skills.py"]]
   found{"查出问题了吗？"}
   fix["把每个问题都修掉"]
-  done(["结束：报告完成，<br/>并说明规格改了什么"])
-  none(["结束：规格和 SKILL.md<br/>都不保存"])
+  done(["结束：报告完成，<br/>并说明 spec 改了什么"])
+  none(["结束：spec 和 SKILL.md<br/>都不保存"])
   start --> e1
   e1 --> hasLine
   hasLine -->|"有"| readSpec
@@ -334,20 +334,22 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 skill 的 design |
-| 2026-11-24 | 引用 PRD-A 到 PRD-I，新增 QUES-C，链接 PRD 和 decision-history |
-| 2026-11-24 | DSGN-C 加出处记录和依赖检查（ARD-J），QUES-C 已答 |
-| 2026-11-24 | Testing Decisions 加 check_skills.py，QUES-A 已答（ARD-K） |
-| 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
-| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
-| 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-13 | 残留副本一行更新到现状 |
-| 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | DSGN-A、DSGN-B：先起草规格，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写规格；新增 Flow 一节 |
-| 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；源文件夹是 `skills/skill-builder/` |
-| 2026-12-25 | DSGN-C 和 Flow 的 import 图：保存前先读一遍内容，有危险的指令就问用户；QUES-B 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
-| 2026-12-26 | DSGN-D：list 改为直接读本仓库的三个目录（skill-factory 的 ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 skill 的 design |
+| — | 2026-11-24 | 引用 PRD-A 到 PRD-I，新增 QUES-C，链接 PRD 和 decision-history |
+| — | 2026-11-24 | DSGN-C 加出处记录和依赖检查（ARD-J），QUES-C 已答 |
+| — | 2026-11-24 | Testing Decisions 加 check_skills.py，QUES-A 已答（ARD-K） |
+| — | 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
+| — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| — | 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-13 | 残留副本一行更新到现状 |
+| — | 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | DSGN-A、DSGN-B：先起草 spec，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写 spec；新增 Flow 一节 |
+| — | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；源文件夹是 `skills/skill-builder/` |
+| — | 2026-12-25 | DSGN-C 和 Flow 的 import 图：保存前先读一遍内容，有危险的指令就问用户；QUES-B 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
+| — | 2026-12-26 | DSGN-D：list 改为直接读本仓库的三个目录（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | DSGN-C 引用新的 PRD-K、PRD-L |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

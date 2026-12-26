@@ -71,8 +71,9 @@ Claude Code 的输入记录在 `~/.claude/history.jsonl`，按会话 id 前 8 �
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 english-grammar-fix 的 PRD |
-| 2026-11-24 | PRD-A 补充 description 的改动（ARD-G） |
-| 2026-12-25 | PRD-A、PRD-B 按 design 的 QUES-B、QUES-E 补一句现在的做法；由 agent 按用户「别再问我了」定 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 english-grammar-fix 的 PRD |
+| — | 2026-11-24 | PRD-A 补充 description 的改动（ARD-G） |
+| — | 2026-12-25 | PRD-A、PRD-B 按 design 的 QUES-B、QUES-E 补一句现在的做法；由 agent 按用户「别再问我了」定 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

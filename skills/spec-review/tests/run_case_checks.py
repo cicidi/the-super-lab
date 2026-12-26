@@ -23,7 +23,7 @@ from checks.open_questions import check_open_questions  # noqa: E402
 from checks.code_citation_base import check_code_citation_base  # noqa: E402
 from checks.impl_tasks import check_impl_tasks  # noqa: E402
 
-EXPECTED_MECHANICAL = 12  # TST-H: 11 planted-defect cases + 1 clean (5 semantic need a judge runner)
+EXPECTED_MECHANICAL = 17  # TST-H: 11 planted-defect cases, 1 clean, 5 semantic whose input is mechanically clean
 
 RUNNERS = [
     check_frontmatter,
@@ -54,6 +54,9 @@ def _load_expected(case_dir: Path) -> dict:
         if s == "tree:":
             block = "tree"
             out.setdefault("tree", {})
+            continue
+        if s == "semantic:":  # run_semantic_cases.py reads it
+            block = None
             continue
         if block == "mechanical":
             if s.startswith("min_findings:"):
@@ -95,7 +98,7 @@ def main() -> None:
     if "--help" in sys.argv or "-h" in sys.argv:
         print("usage: run_case_checks.py [--help]")
         print("  Runs mechanical:/tree: blocks in cases/*/expected.yaml under cases/*/input/")
-        print("  semantic: blocks documented in EXPECTED-YAML.md (not executed)")
+        print("  semantic: blocks are run by run_semantic_cases.py, not here")
         sys.exit(0)
     failures = 0
     ok_count = 0

@@ -111,7 +111,7 @@ def scan(repo, *args, env=None, read=True):
     lists = [Path(line.split("  候选")[0]) for line in run.stdout.splitlines() if "候选" in line]
     target = next(p for p in lists if p.is_relative_to(repo))
     if read:  # what an agent fills in before a person confirms
-        edit(target, lambda row: row.update({"内容已读": row["内容已读"] or "没有未进规格的结论"}))
+        edit(target, lambda row: row.update({"内容已读": row["内容已读"] or "没有未进 spec 的结论"}))
     return target
 
 
@@ -701,7 +701,7 @@ def test_unread_and_not_yet_moved_content_stays(repo):
     confirm(target, "raw/f.md", 内容已读="")
     confirm(target, "raw/pic.png")
     out = apply(repo, target, 1)  # the right number: only the picture goes
-    assert "先搬进规格" in out and "“内容已读”栏是空的" in out and not here(repo, "raw/pic.png")
+    assert "先搬进 spec" in out and "“内容已读”栏是空的" in out and not here(repo, "raw/pic.png")
     assert here(repo, "raw/conclusion.md") and here(repo, "raw/f.md")  # TST-Y
 
 

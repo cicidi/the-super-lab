@@ -102,7 +102,9 @@ results"). Marks are the one edit of the spec made without /spec-write.
 - **Before the first edit of a task**, set the status line of its `IMPL-*` to
   `进行中` (`Status: in progress`).
 - **When its tests pass, the review is finished and the work is committed**, set
-  it to `已完成` (`Status: done`) with the date and that commit or the PR.
+  it to done with the date and that commit or the PR, in this form:
+  `**状态：** 已完成 2026-12-26（a1b2c3d）`, or `Status: done 2026-12-26 (a1b2c3d)`.
+  A checker rejects a line where the date is missing or stands inside the brackets.
 - **After the final test run**, write the result of each `TST-*` case the run
   covered, a failure too. /auto-tdd has written those it ran itself. Never write
   a result for a case that was not run. A case whose behavior you changed goes

@@ -48,7 +48,7 @@ One website for the whole project. Entry: `docs/book/html/index.html`.
 - When a page opens, every branch of the directory is closed; a click opens it (ARD-DM).
 - After a spec edit, spec-write tells the user which pages are stale and asks whether to rebuild now; before any commit that changes markdown it rebuilds, so committed HTML matches the markdown (ARD-CF). It does not invent a second layout (DSGN-N-E, reader PRD-M).
 
-Rebuild: `python3 tools/build_sdd_site.py` (rebuilds the site and the reader)
+Rebuild: `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py"`, run from the repository whose site it is (ARD-DU); in the-super-lab, `python3 tools/build_sdd_site.py`, which rebuilds the reader too
 
 Research features show their own types at the same positions: 1 proposal, 2 judgment-log, 3 synthesis, 4 monitoring-plan, 5 verification (ARD-CM).
 
@@ -73,7 +73,7 @@ Research features show their own types at the same positions: 1 proposal, 2 judg
 
 ## Workflow
 
-- **spec-write:** after the markdown edit, tell the user the HTML is stale and ask whether to rebuild the one site now (`python3 tools/build_sdd_site.py`); before any commit that changes markdown, rebuild so the committed HTML matches (ARD-CF)
+- **spec-write:** after the markdown edit, tell the user the HTML is stale and ask whether to rebuild the one site now (the Rebuild command above); before any commit that changes markdown, rebuild so the committed HTML matches (ARD-CF)
 - Conflict or spec bug found while assembling → **Ask human** → fix md → regenerate HTML
 - SDD parent: `python3 tools/build_sdd_site.py` (rebuilds the site and the reader) then `python3 tools/validate_sdd_reader.py`
 

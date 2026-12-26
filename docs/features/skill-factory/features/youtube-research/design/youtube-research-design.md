@@ -83,7 +83,7 @@ SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标
 哪一项不过就改哪一项再查；同一项改过 3 次还不过，就停下告诉用户，不说已经完成。
 完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。
 
-**DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，规格所在的子 feature 名是 `youtube-research`（ARD-A）。
+**DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，spec 所在的子 feature 名是 `youtube-research`（ARD-A）。
 两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 撞车（document-standard 的 DSGN-K 命名规则）。
 skill 名没有改，已安装的副本和触发词都不受影响。
 
@@ -495,11 +495,12 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 youtube-research 的 design，含 ARD-B、ARD-C 的修复 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行 |
-| 2026-12-25 | agent-job-tracker#94：新增 QUES-D（配图下限）和 QUES-E（审图的 FAIL 条件）；skill 没有改 |
-| 2026-12-25 | Flow 里 15 处「没有写」的分支都定了走法，QUES-A 到 QUES-E 已定；DSGN-B 到 DSGN-H、DSGN-J、DSGN-K 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-research 的 design，含 ARD-B、ARD-C 的修复 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行 |
+| — | 2026-12-25 | agent-job-tracker#94：新增 QUES-D（配图下限）和 QUES-E（审图的 FAIL 条件）；skill 没有改 |
+| — | 2026-12-25 | Flow 里 15 处「没有写」的分支都定了走法，QUES-A 到 QUES-E 已定；DSGN-B 到 DSGN-H、DSGN-J、DSGN-K 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

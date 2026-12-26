@@ -19,8 +19,8 @@ last_verified: 2026-12-13
 - [怎么验证 skill，怎么安装和升级](skill-factory-design-verify-upgrade.md)（DSGN-P 到 DSGN-AE）
 - [skill 目录、调用关系与共性问题](skill-factory-design-skill-catalog.md)（DSGN-AF 到 DSGN-AW）
 - [skill 的命名空间：包和前缀](skill-factory-design-namespace.md)（DSGN-BD 到 DSGN-BI）
-- [写规格之前的 skill 链](skill-factory-design-chain-before-spec.md)（DSGN-BJ 到 DSGN-BN）
-- [从规格到代码的 skill 链](skill-factory-design-chain-delivery.md)（DSGN-BO 到 DSGN-BT）
+- [写 spec 之前的 skill 链](skill-factory-design-chain-before-spec.md)（DSGN-BJ 到 DSGN-BN）
+- [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md)（DSGN-BO 到 DSGN-BT）
 
 harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenCode。其他术语（SDD、ARD 等）见 [SDD 设计的术语表](../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
@@ -34,7 +34,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 
 用一个 git 仓库做唯一的源头。
 创建、修改、导入都走同一个 `skill`；每次改动由脚本检查；walter-worker 再把它们装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
-每个 skill 另有一份自己的规格，说明为什么要有它、定过哪些决策。
+每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。
 
 ## User Stories
 
@@ -59,7 +59,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 
 | 部分 | 管什么 | 不管什么 |
 |---|---|---|
-| 源仓库 `the-super-lab` | skill 的内容、规格、检查脚本 | 安装到哪里 |
+| 源仓库 `the-super-lab` | skill 的内容、spec、检查脚本 | 安装到哪里 |
 | `walter-worker` | 把 skill 装到本机、删掉过时的副本、升级 | skill 写得对不对 |
 | Claude Code、Cursor、OpenCode | 读取已安装的 skill 并执行 | 保存修改；直接改副本会在下次安装时丢失 |
 
@@ -79,13 +79,13 @@ flowchart LR
 写好以后，先在本机跑 `tools/check_skills.py`，再提交、开 pull request。合并进 master 以后更新安装，三个工具才拿到新版本（分篇的 DSGN-AC）。
 
 移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见 DSGN-AB）。
-它的规格不删，把 `health` 改成 `deprecated` 或 `stale`，例如 `grill-with-docs`、`to-spec` 和 `to-tickets`。
+它的 spec 不删，把 `health` 改成 `deprecated` 或 `stale`，例如 `grill-with-docs`、`to-spec` 和 `to-tickets`。
 
 **DSGN-AZ 四道检查。**
 
 | 顺序 | 检查 | 什么时候跑 | 查什么 |
 |---|---|---|---|
-| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径 |
+| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径、`Spec:` 一行；旁边的方法文件也查（PRD-J） |
 | 2 | `tools/git-hooks/pre-commit` | 提交时；每个克隆要先启用一次 | 同上，只查这次改到的 skill |
 | 3 | `.github/workflows/skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 同上，查全部 skill |
 | 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
@@ -93,10 +93,11 @@ flowchart LR
 前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 DSGN-X 和 DSGN-Y。
 GitHub 上的 master 分支没有开启保护，所以“检查通过才能合并”靠约定，不是强制的。
 
-**DSGN-BA 规格放在哪里。**
+**DSGN-BA spec 放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
-每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明规格在哪。新建和修改 skill 都先改规格，再改 `SKILL.md`；导入别人的 skill 时不写规格，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
-`spec-write` 和 `spec-review` 也在这里各有规格，它们守的标准和决定归 SDD（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的规格归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
+每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
+图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（PRD-X、QUES-K）。现在已经没有这个标记，由 test-plan 的 TST-Y 查。
+`spec-write` 和 `spec-review` 也在这里各有 spec，它们守的标准和决定归 SDD（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的 spec 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
 **DSGN-BB 出处和许可。**
@@ -114,28 +115,31 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-D 退役 | DSGN-AY | 部分：没有命令，靠人做三步；没有 `archived/` 文件夹 |
 | PRD-E 格式 | DSGN-I、DSGN-J | 部分：9 个 skill 缺必备章节 |
 | PRD-F 命名 | DSGN-L | 做到 |
-| PRD-G 配置和隐私 | DSGN-BC | 部分：靠人看，没有脚本查 |
+| PRD-G 配置和隐私 | DSGN-BC | 部分：`check_skills.py` 查写死的用户目录；密钥和个人信息靠人看 |
 | PRD-H 可以整个搬走 | DSGN-K | 做到：`check_skills.py` 会报写死的本机路径 |
 | PRD-I 从纠正中学习 | DSGN-AM | 部分：疑似的纠正会自动记下来，但 `bug` 读的是另一个位置，两边没有接上 |
 | PRD-J 自动检查 | DSGN-AZ、DSGN-W、DSGN-X | 部分：不查五个字段是否齐全，也不查必备章节 |
 | PRD-K 帮助测试的 skill | DSGN-AF | 做到：`auto-tdd` |
 | PRD-L 合并要批准 | DSGN-AZ | 靠约定 |
-| PRD-M 导入内容的安全 | 没有设计 | 没做，见 [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
+| PRD-M 导入内容的安全 | [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) | 部分（2026-12-25）：agent 导入前先读一遍，有危险的指令就问用户；没有脚本查 |
 | PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写；README 和实际目录不一致时 `check_skills.py` 会报 |
 | PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
 | PRD-P 决策有记录 | DSGN-BA | 做到 |
-| PRD-Q 每个 skill 有规格 | DSGN-BA | 做到；每个 `SKILL.md` 用 `Spec:` 一行写明规格在哪（ARD-J） |
+| PRD-Q 每个 skill 有 spec | DSGN-BA | 做到；每个 `SKILL.md` 用 `Spec:` 一行写明 spec 在哪（ARD-J） |
 | PRD-R 装进三个工具 | DSGN-AA | 做到；副本和源文件是否一致没有自动检查 |
 | PRD-S 归属边界 | DSGN-F | 做到 |
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
 | PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
+| PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹 |
+| PRD-X 每个分支都写明怎么走 | DSGN-BA | 做到（2026-12-26 查过）：图里没有「没有写」的标记 |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
 
 **DSGN-BC 个人信息。**
 仓库是公开的，`personal-skills/` 也在里面，所以任何人都读得到。
 个人资料（姓名、联系方式）放在本机的 `~/.person_info.md`，现在只有 `luma-event-scout` 会读它。密钥用环境变量。
+只在某一台机器上成立的路径也不写进 skill（PRD-G）。例如 `import-media` 的照片盘位置，放在环境变量或 `~/.config/import-media/env` 里。
 现在没有脚本检查 skill 里有没有混进个人信息。
 
 ## Testing Decisions
@@ -149,7 +153,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Further Notes
 
-旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 `skills/spec-review/SKILL.md` 里；devil-advocate 2026-12-26 恢复，有[自己的规格](../features/devil-advocate/design/devil-advocate-design.md)（ARD-N）。旧全文怎么找见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
+旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 `skills/spec-review/SKILL.md` 里；devil-advocate 2026-12-26 恢复，有[自己的 spec](../features/devil-advocate/design/devil-advocate-design.md)（ARD-N）。旧全文怎么找见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
 2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。
 本仓库以前叫 `skill-factory`，2026-08-02 改名 `the-super-lab`（提交 `3aa4987`），所以 feature 名和仓库名不同。
 
@@ -176,7 +180,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 | 风险 | 缓解 |
 |---|---|
-| 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
+| 导入的 skill 带有恶意指令 | agent 导入前先读一遍，有危险的指令就问用户（[skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md)）；合并前由人再读一遍。脚本只查格式 |
 | 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | plugin 和脚本都只取 GitHub 上的 master，不看本机检出的分支（分篇的 DSGN-AA） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
@@ -210,9 +214,9 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
 | QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
-| QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写规格。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写规格，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
+| QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写 spec。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写 spec，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
 | QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：全部补上。用户 2026-12-25 先说只补每天用的几个，后来又说「还有那些没做完的 一口气干完 别再问我了」 | AI 查完人决定 | no |
-| QUES-L | 用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`INTERVIEW.md` 不点名下一个 skill；用户选择写进规格时，由 spec-ingest 接。原来是 discovery-research 的 QUES-E（ARD-M） | cicidi | no |
+| QUES-L | 用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`INTERVIEW.md` 不点名下一个 skill；用户选择写进 spec 时，由 spec-ingest 接。原来是 discovery-research 的 QUES-E（ARD-M） | cicidi | no |
 | QUES-M | 写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：走 implement，它把写代码转给 auto-tdd，因为只有 implement 写了认领工单、标完成和改任务状态这几步。原来是 downstream-delivery 的 QUES-A（ARD-M） | cicidi | no |
 | QUES-N | 不经 wayfinder 的交付，PR 合并以后由谁运行 spec-publish？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：由做完合并的那个会话运行，用户也可以自己叫。原来是 downstream-delivery 的 QUES-G（ARD-M） | cicidi | no |
 
@@ -225,21 +229,23 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-07-24 | 1.0: 基于全部开发决策，首次编写完整设计文档 |
-| 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
-| 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
-| 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
-| 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
-| 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
-| 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
-| 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
-| 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
-| 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
-| 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改规格（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
-| 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
-| 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
-| 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
-| 2026-12-26 | 加两个分篇：写规格之前和从规格到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的规格在这里（ARD-M） |
-| 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-07-24 | 1.0: 基于全部开发决策，首次编写完整设计文档 |
+| — | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
+| — | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| — | 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
+| — | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
+| — | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
+| — | 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
+| — | 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
+| — | 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
+| — | 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
+| — | 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改 spec（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
+| — | 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
+| — | 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
+| — | 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
+| — | 2026-12-26 | 加两个分篇：写 spec 之前和从 spec 到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的 spec 在这里（ARD-M） |
+| — | 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |
+| — | 2026-12-26 | 对照表加 PRD-W、PRD-X，PRD-G 和 PRD-M 两行按现状改；DSGN-AZ、BA、BC 写明 PRD-J、PRD-X、PRD-G（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

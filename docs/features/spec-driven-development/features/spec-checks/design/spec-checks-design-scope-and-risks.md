@@ -11,10 +11,10 @@ last_verified: 2026-12-25
 
 本篇是[设计入口](spec-checks-design.md)的一个分篇。
 它放的是和整个 feature 有关的内容：哪件事归哪个 feature 管、每个工具共同的做法、这些工具自己怎么被测试、缺点和风险。未决问题清单在[设计入口](spec-checks-design.md#open-questions)。
-讲具体工具的三个分篇是[规格检查](spec-checks-design-rules.md)、[评测](spec-checks-design-evaluation.md)和[闸门](spec-checks-design-gates.md)。
+讲具体工具的三个分篇是[spec 检查](spec-checks-design-rules.md)、[评测](spec-checks-design-evaluation.md)和[闸门](spec-checks-design-gates.md)。
 
 本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的。是推断、不是直接从代码读到的话，句子里会写明「推断」。
-SDD 指 spec-driven-development 这个 feature，也就是本仓库先写规格再开发的那套做法。
+SDD 指 spec-driven-development 这个 feature，也就是本仓库先写 spec 再开发的那套做法。
 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹。
 
 ## Design
@@ -26,7 +26,7 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 
 | 内容 | 归谁管 | 本 feature 补什么 |
 |---|---|---|
-| spec 文档必须有什么：路径、章节、编号、行数 | SDD 的 [document-standard design](../../../features/document-standard/design/document-standard-design.md) | 不补；规格检查分篇的 DSGN-D 只说哪个检查对哪个目标运行 |
+| spec 文档必须有什么：路径、章节、编号、行数 | SDD 的 [document-standard design](../../../features/document-standard/design/document-standard-design.md) | 不补；spec 检查分篇的 DSGN-D 只说哪个检查对哪个目标运行 |
 | 测什么、怎样算通过、两个分数、评测用的文件、`eval.yaml` 的键 | [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) | 每个工具的运行约定：输入、需要什么、输出、退出码、结果写到哪里 |
 | 做出这些工具的任务 | [SDD 的 impl-plan](../../../impl-plan/spec-driven-development-impl-plan.md) | 现在验证每一块用的命令，以及为发现的缺口列的任务 |
 | 测试和工具放在哪 | SDD design 的 [DSGN-D](../../../design/spec-driven-development-design.md#dsgn-d) | 不补 |
@@ -39,11 +39,11 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | skill 文件的格式规则 | skill-factory 和它的子 feature skill-builder（ARD-K 到 ARD-N；skill-factory 的 ARD-I、ARD-J） | `check_skills.py` 的运行约定（闸门分篇的 DSGN-W） |
 | auto-tdd 这个 skill | skill-factory 的子 feature [auto-tdd](../../../../skill-factory/features/auto-tdd/design/auto-tdd-design.md) | 不补 |
 | bug 这个 skill | skill-factory 的子 feature [bug](../../../../skill-factory/features/bug/design/bug-design.md) | 不补 |
-| spec-review 这个 skill | skill-factory 的子 feature [spec-review](../../../../skill-factory/features/spec-review/design/spec-review-design.md) | 它的机械测试案例（规格检查分篇的 DSGN-H），和提交上的审查记录（闸门分篇的 DSGN-S） |
+| spec-review 这个 skill | skill-factory 的子 feature [spec-review](../../../../skill-factory/features/spec-review/design/spec-review-design.md) | 它的机械测试案例（spec 检查分篇的 DSGN-H），和提交上的审查记录（闸门分篇的 DSGN-S） |
 | `tools/check_spec_ticket_fixture.py` | skill-factory 的子 feature [spec-ticket](../../../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) | 不补 |
 | 评测里用的 mock 工具服务器 | SDD 的 test-plan 的 TST-Q | 不补 |
 
-auto-tdd、bug 和 spec-review 三个 skill 的需求原来也写在 PRD 入口里，2026-12-26 删掉了，因为它们自己的规格已经写着（SDD 的 ARD-DL）。
+auto-tdd、bug 和 spec-review 三个 skill 的需求原来也写在 PRD 入口里，2026-12-26 删掉了，因为它们自己的 spec 已经写着（SDD 的 ARD-DL）。
 PRD-B（改 spec 的提交带审查记录）的规则由 SDD 规定，本 feature 贡献的是上表里 spec-review 一行点到的那两个机制。
 
 本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 QUES-N。
@@ -55,7 +55,7 @@ PRD-B（改 spec 的提交带审查记录）的规则由 SDD 规定，本 featur
 每个工具是一个 Python 文件，放在 `tools/` 下；spec-review 案例的检查放在 `skills/spec-review/tests/` 下。
 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。
 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。
-有两个例外：提交闸门工具和钩子问 git 当前目录属于哪个仓库。
+例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、`check_site_reachable.py`、提交闸门工具（`check_commit_gates.py`，提交时查提交说明）和钩子，它们默认作用在当前目录所在的仓库上（SDD 的 ARD-DU）。
 
 Python 工具用退出码表示结果：0 是通过，1 是失败。
 有两个例外：`check_commit_gates.py` 还用 2，表示命令行写错；`tst_a_registry_stats.py` 只报告数字，退出码永远是 0。
@@ -63,8 +63,8 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 
 工具依赖的东西很少。
 全部需要 Python 3；CI 用 Python 3.12，没有文件写明最低版本：UNKNOWN，要问 cicidi 最低支持到哪个版本。
-有 11 个工具需要 PyYAML（读写 YAML 文件的 Python 包）。
-8 个直接导入它：`check_skills.py`、`judge_claude.py`、`render_eval_report.py`、`run_gold_ref.py`、`run_readability.py`、`score_eval.py`、`tst_a_anchor_check.py` 和 `tst_a_scan_must_registry.py`。
+有 12 个工具需要 PyYAML（读写 YAML 文件的 Python 包）。
+9 个直接导入它：`check_skills.py`、`judge_claude.py`、`render_eval_report.py`、`run_gold_ref.py`、`run_judged_cases.py`、`run_readability.py`、`score_eval.py`、`tst_a_anchor_check.py` 和 `tst_a_scan_must_registry.py`。
 3 个是间接需要：`score_run.py` 导入 `score_eval`；`run_gold_eval.py` 在第一次模型调用之后导入 `score_run`；`tst_a_registry_stats.py` 会启动扫描器。
 测试需要 pytest（Python 的测试运行器）。
 调用模型都经过 `tools/claude_cli.py` 去启动 `claude` 命令行，不依赖任何厂商的库（SDD 的 ARD-DG）。
@@ -76,6 +76,7 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 |---|---|
 | `judge_claude.py` | `skills/spec-organize/tests/judgments/` 下的两个复核结论文件，它们要提交 |
 | `run_gold_eval.py` | `skills/spec-organize/tests/runs/` 下生成的 spec，被 git 忽略 |
+| `run_judged_cases.py` | `skills/spec-organize/tests/runs/` 下生成的 spec 和结果，被 git 忽略 |
 | `run_readability.py --out` | 给定路径上的一个 JSON 文件 |
 | `render_eval_report.py` | 一份 HTML 报告，默认在 `skills/spec-organize/tests/runs/` 下，被 git 忽略 |
 | `tst_a_scan_must_registry.py --write` 和 `tag_must_registry_checks.py` | MUST 清单，一个已提交的文件 |
@@ -92,7 +93,7 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 第二，需要 git 仓库的测试在临时目录里自己建一个；共用的设置文件 `conftest.py` 先清掉 git 的环境变量，这样的测试就碰不到真的仓库（闸门分篇的 DSGN-T）。
 第三，读生成结果的测试在结果目录不存在时跳过自己，因为那个目录从不提交。
 
-CI 只跑这些测试的一部分（QUES-C）。
+CI 经机械闸门跑全部这些测试（QUES-C）。
 
 ## Further Notes
 
@@ -112,7 +113,7 @@ PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。
 - 只把提交前的两条规则写在 skill 的文字里。SDD 发现这样执行得不稳定，才改成由钩子检查；它放弃的另一个方案是钩子只提醒不拦（SDD 的 ARD-CQ）。
 - 判分跑 3 次。同样的内容出现过一次结论翻转，SDD 改成 5 次；它放弃的方案是 5 次都一致才算通过，以及换更贵的模型（SDD 的 ARD-CJ）。
 - 判分换成别家的模型，或者去掉判分。SDD 选了经 `claude` CLI 调用 Claude Haiku（SDD 的 ARD-DG）。
-- 每个用到检查脚本和建站脚本的仓库各复制一份。SDD 放弃了它（SDD 的 ARD-CP）；替代的做法还没做。
+- 每个用到检查脚本和建站脚本的仓库各复制一份。SDD 放弃了它，改为运行随 plugin 安装的那一份（SDD 的 ARD-CP、ARD-DU）。
 - 沿用旧的 skill 测试 shell 脚本。skill-factory 的子 feature skill-builder 放弃了它，因为它指向一个已经不存在的目录（那里的 ARD-K）。
 - 继续用 GitHub Pages 发布网站。SDD 放弃了它（SDD 的 ARD-DA）。
 
@@ -132,18 +133,18 @@ PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。
 
 | 风险 | 后果 | 现在怎么应对 |
 |---|---|---|
-| 任何 feature 的文档没有列进 `docs/INDEX.md` | SDD 目录的问题个数上涨，一次没碰 SDD 的改动也会让机械闸门失败（规格检查分篇的 DSGN-D 和 DSGN-G） | 在同一次提交里把文档列进 INDEX。补别的 feature 的行不会让判分的结论过期；补讲 SDD 的行会，要重新判分（评测分篇的 DSGN-M） |
+| 任何 feature 的文档没有列进 `docs/INDEX.md` | SDD 目录的问题个数上涨，一次没碰 SDD 的改动也会让机械闸门失败（spec 检查分篇的 DSGN-D 和 DSGN-G） | 在同一次提交里把文档列进 INDEX。补别的 feature 的行不会让判分的结论过期；补讲 SDD 的行会，要重新判分（评测分篇的 DSGN-M） |
 | 从 linked worktree 里运行的钩子作用到真的仓库上 | 被 push 的分支上多出测试提交，共享的配置被改坏；2026-12-05 发生过 | 钩子和测试的设置文件清掉 git 的环境变量，有两个测试重放这个场景（commit `1250dd5`） |
 | 内容被发给模型服务 | 判分脚本发出 SDD 的文档、skill 正文和工具源码；可读性运行发出交给它的任何文件 | 调用只从运行者自己机器上的 `claude` 命令行发出，CI 里不调用。没有检查确认一个文件适不适合发 |
 | 模型的结论在两次运行之间变了 | 一条规则今天通过、明天不通过，而内容没有变 | 跑 5 次、4 次一致才算定论，再由 Claude 核对（SDD 的 ARD-CJ） |
 | 本机开关 `judge-strict` 改了提示，结论文件却不记录 | 两个人对同一份语料判出不同的结论，从文件上看不出原因；这是从代码推断的，没有实际遇到 | 没有应对（QUES-M） |
 | 有人用 `--no-verify` 绕过闸门 | 一个缺那两行的 spec 提交到了服务器，服务器上没有任何东西重查 | CI 里的机械闸门仍然能发现过期的结论和检查问题。提交说明的两行不会被重查（QUES-L） |
-| MUST 清单的工具重写了手工改过的内容 | 手工设的标签被换掉（规格检查分篇的 DSGN-E） | 清单是已提交的文件，`git diff` 看得到改动，git 也能恢复 |
-| 一份新鲜的结论文件里记着「不通过」 | CI 仍然是绿的，因为闸门只比指纹 | `verify_gates.py` 和完整的 pytest 运行会在这上面失败，但它们都不在 CI 里（QUES-H） |
+| MUST 清单的工具重写了手工改过的内容 | 手工设的标签被换掉（spec 检查分篇的 DSGN-E） | 清单是已提交的文件，`git diff` 看得到改动，git 也能恢复 |
+| 10 条标注的结论里有没通过的 | CI 仍然是绿的，因为 `score_eval.py` 只在 MUST 规则没通过时失败 | pre-push 钩子刷新结论时会停下，让人核对（闸门分篇的 DSGN-T） |
 
 ## Reversibility
 
-- 一个克隆里的钩子用 `git config --unset core.hooksPath` 关掉；用 `git commit --no-verify` 或 `git push --no-verify` 跳过一次。
+- 一个克隆里的钩子用 `git config --unset core.hooksPath` 关掉；别的仓库里用 `enable_commit_hook.sh` 打开的钩子，删掉它写的那个文件就关掉；用 `git commit --no-verify` 或 `git push --no-verify` 跳过一次。
 - 一个 workflow 可以通过删掉或停用 `.github/workflows/` 下它的文件来停掉。
 - pre-push 钩子建的结论提交是一个普通的提交：可以 revert，结论文件也可以重新运行判分脚本生成。
 - 生成的 spec 和报告被 git 忽略，随时可以删。
@@ -157,4 +158,7 @@ PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。
 | 0.1 | 2026-12-25 | 新建：DSGN-X、几个共同的章节，以及 QUES-B 到 QUES-O |
 | 0.2 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
 | 0.3 | 2026-12-25 | 跟上 QUES-D、QUES-J 的回答（agent 定的） |
-| 0.4 | 2026-12-26 | 去掉 PRD 入口里已删的几条需求，spec-review 一行链到它自己的规格（SDD 的 ARD-DL） |
+| 0.4 | 2026-12-26 | 去掉 PRD 入口里已删的几条需求，spec-review 一行链到它自己的 spec（SDD 的 ARD-DL） |
+| 0.5.0 | 2026-12-26 | 工具怎么找仓库、别的仓库怎么用和怎么关钩子（SDD 的 ARD-DU） |
+| 0.5.1 | 2026-12-26 | 机械闸门跑全部测试、看 MUST 结论以后，改掉两处过时的话 |
+| 0.5.2 | 2026-12-26 | 会写文件的工具和需要 PyYAML 的工具各加上 `run_judged_cases.py` |

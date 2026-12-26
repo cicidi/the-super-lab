@@ -94,8 +94,8 @@ wayfinder 把 research 当作 AFK 子 agent 调用，要它交回一份带出处
 **PRD-N 小测验。** 用户在听完 wayfinder 的讲解后输入"/research 你来考考我"（d8d2da7f，2026-08-02）。
 这个小测验在 find-my-unknown 里有（commit 9e4fb21），合并时被删掉；用户 2026-11-24 批准照原样恢复。
 
-**PRD-O 设计文档交给 spec-write。** SDD 的决策 ARD-AJ 定下 spec-write 是写规格的入口（SDD decision-history）。
-在有 SDD 规格的仓库里，写设计文档要交给 spec-write，格式才符合 SPEC-STANDARD.md。出处：用户 2026-11-24 审阅回复。
+**PRD-O 设计文档交给 spec-write。** SDD 的决策 ARD-AJ 定下 spec-write 是写 spec 的入口（SDD decision-history）。
+在有 SDD spec 的仓库里，写设计文档要交给 spec-write，格式才符合 SPEC-STANDARD.md。出处：用户 2026-11-24 审阅回复。
 
 **PRD-P 调研分两种。** 对一个东西还不了解、概念模糊时，要像爬虫一样广泛搜索。
 东西已经定义得差不多时，先看已有的设计，再查具体的小问题（8f2adb13，2026-12-12）。
@@ -176,17 +176,18 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 research 的 PRD |
-| 2026-11-24 | 加 PRD-M、PRD-N、PRD-O：无人值守调研、小测验、B5 交给 spec-write；子 feature 改名 find-unknowns |
-| 2026-12-12 | 加 PRD-P 到 PRD-U：两种调研、investigate 留给查 bug、关键处才问、猜测只收窄、输出进 `raw/research/`、实现计划交给 spec-write |
-| 2026-12-12 | 加 PRD-V 到 PRD-AE：唯一入口、先判断目的、追问上限、查 bug 并入、停止标准、第三方 skill、工作和个人课题；改 PRD-P、PRD-Q |
-| 2026-12-12 | spec-review 后：加 PRD-AF、PRD-AG；改 PRD-T、PRD-W、PRD-Z、PRD-AA 到 PRD-AD；补两条用户故事和范围外（ARD-U、ARD-V、ARD-W） |
-| 2026-12-12 | 复审后：PRD-AA 补开发中的 bug 何时转深入调查；PRD-AC 补轮数；PRD-AF 改正依据；Resources Needed 改正公开搜索一句 |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-14 | PRD-T 写明查 bug 的报告存到 `report/` |
-| 2026-12-26 | 规格目录改名为 research，开头一句跟着改（ARD-X） |
-| 2026-12-26 | PRD-W、PRD-X、PRD-Z 各补一句分流的规则（ARD-Y） |
-| 2026-12-26 | PRD-Y、PRD-Z：说明方法的那一行改到第一条回复的开头（ARD-Z） |
-| 2026-12-26 | PRD-M、PRD-AB 各补一句：夹着的选择交回；用户同意后可以改本地代码（ARD-AA） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 research 的 PRD |
+| — | 2026-11-24 | 加 PRD-M、PRD-N、PRD-O：无人值守调研、小测验、B5 交给 spec-write；子 feature 改名 find-unknowns |
+| — | 2026-12-12 | 加 PRD-P 到 PRD-U：两种调研、investigate 留给查 bug、关键处才问、猜测只收窄、输出进 `raw/research/`、实现计划交给 spec-write |
+| — | 2026-12-12 | 加 PRD-V 到 PRD-AE：唯一入口、先判断目的、追问上限、查 bug 并入、停止标准、第三方 skill、工作和个人课题；改 PRD-P、PRD-Q |
+| — | 2026-12-12 | spec-review 后：加 PRD-AF、PRD-AG；改 PRD-T、PRD-W、PRD-Z、PRD-AA 到 PRD-AD；补两条用户故事和范围外（ARD-U、ARD-V、ARD-W） |
+| — | 2026-12-12 | 复审后：PRD-AA 补开发中的 bug 何时转深入调查；PRD-AC 补轮数；PRD-AF 改正依据；Resources Needed 改正公开搜索一句 |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-14 | PRD-T 写明查 bug 的报告存到 `report/` |
+| — | 2026-12-26 | spec 目录改名为 research，开头一句跟着改（ARD-X） |
+| — | 2026-12-26 | PRD-W、PRD-X、PRD-Z 各补一句分流的规则（ARD-Y） |
+| — | 2026-12-26 | PRD-Y、PRD-Z：说明方法的那一行改到第一条回复的开头（ARD-Z） |
+| — | 2026-12-26 | PRD-M、PRD-AB 各补一句：夹着的选择交回；用户同意后可以改本地代码（ARD-AA） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
