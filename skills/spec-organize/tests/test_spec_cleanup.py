@@ -194,6 +194,33 @@ def test_duplicates(repo):
     assert not {"raw/g1.md", "raw/k2.md", "raw/m1.md", "raw/m2.md"} & set(found)
 
 
+def test_of_two_copies_the_committed_one_stays(repo):
+    """The newer copy is ignored by git, so it is on this machine only."""
+    put(repo, f"{F}/research/kept.md", "the same words\n")
+    git(repo, "add", f"{F}/research/kept.md")
+    git(repo, "commit", "-q", "-m", "a study", days=OLD)
+    put(repo, f"{F}/raw/copy.md", "the same words\n", days=NEW)
+    found = rows(scan(repo))
+    assert "research/kept.md" not in found
+    assert found["raw/copy.md"]["类别"] == "重复" and f"{F}/research/kept.md" in found["raw/copy.md"]["建议"]  # TST-AL
+
+
+@pytest.mark.parametrize("committed_before", [False, True])
+def test_a_copy_with_uncommitted_content_does_not_count_as_committed(repo, committed_before):
+    """Staged only, or edited since its commit: git does not have this text, so the clean committed copy stays."""
+    put(repo, f"{F}/research/kept.md", "the same words\n")
+    git(repo, "add", f"{F}/research/kept.md")
+    if committed_before:
+        put(repo, f"{F}/research/other.md", "something else\n")
+        git(repo, "add", f"{F}/research/other.md")
+    git(repo, "commit", "-q", "-m", "a study", days=OLD)
+    put(repo, f"{F}/research/other.md", "the same words\n", days=NEW)
+    if not committed_before:
+        git(repo, "add", f"{F}/research/other.md")
+    found = rows(scan(repo))
+    assert "research/kept.md" not in found and found["research/other.md"]["类别"] == "重复"  # TST-AL
+
+
 @pytest.mark.parametrize("name, written", [
     ("raw/notes2/one.md", "Kept under raw/notes2/."), ("raw/notes2/one.md", "证据在 docs/features/demo/raw/notes2/下的两份笔记"),
     ("raw/notes2/2026-one.md", "See raw/notes2/2026-*.md"), ("raw/旧笔记/one.txt", "详见raw/旧笔记/"),

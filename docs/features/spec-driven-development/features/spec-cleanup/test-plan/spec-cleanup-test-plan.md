@@ -68,6 +68,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | TST-AC | 子 feature 里的 raw 也扫 | 子 feature 目录下的 `raw/n.md` 在清单里 | PRD-A、PRD-K | 通过 2026-12-14 |
 | TST-AD | 短文件有引用就整份保留；非文本文件只看引用 | `raw/short.md` 不在清单里；`raw/pic.png` 在清单里，类别是“整份可删” | PRD-E、PRD-F | 通过 2026-12-14 |
 | TST-AF | 重复文件留哪一份 | `k1.md` 和 `k2.md` 列在“重复”一类，建议留 `k2.md`；`m1.md` 和 `m2.md` 不在清单里 | PRD-G | 通过 2026-12-14 |
+| TST-AL | 重复的两份里有一份提交到 git | `research/kept.md` 已提交，内容相同的 `raw/copy.md` 较新而且被忽略：清单建议删 `raw/copy.md`，`research/kept.md` 不在清单里；另一份只加进暂存区，或者提交以后改过，结果也一样 | PRD-G | 通过 2026-12-26 |
 | TST-AG | 别的工作目录里的引用也算；提交了的文件只列一次 | `raw/p.md` 不在清单里；`research/h.md` 只在主工作目录的清单里出现 | PRD-C、PRD-K | 通过 2026-12-14 |
 | TST-Q | 相近的文件只列出不处理 | 加一个和 `raw/a.md` 只差空白的文件，清单里把它们列在“相近”一节，没有删除建议 | PRD-G | 通过 2026-12-14 |
 
@@ -130,7 +131,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | PRD-D | TST-E；TST-I |
 | PRD-E | TST-O；TST-AD |
 | PRD-F | TST-P；TST-Y；TST-AD |
-| PRD-G | TST-G；TST-Q；TST-AF；TST-AI |
+| PRD-G | TST-G；TST-Q；TST-AF；TST-AI；TST-AL |
 | PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK |
 | PRD-I | TST-I；TST-T；TST-Z |
 | PRD-J | TST-R |
