@@ -8,6 +8,7 @@ import pytest
 
 from checks.anchors import check_anchors
 from checks.change_log import check_change_log
+from checks.code_citation_base import check_code_citation_base
 from checks.decision_log import check_decision_log
 from checks.frontmatter import check_frontmatter
 from checks.ids import check_ids
@@ -79,6 +80,13 @@ def test_an_id_that_is_used_twice_is_reported(doc):
     assert check_impl_tasks(doc, HEAD.format("impl-plan") + task) == []
     assert check_impl_tasks(doc, HEAD.format("impl-plan") + task + f"```md\n{task}```\n") == []
     assert ["IMPL-A" in f.message for f in check_impl_tasks(doc, HEAD.format("impl-plan") + task * 2)] == [True]
+
+
+def test_a_date_is_not_the_commit_of_a_citation(doc):
+    said = HEAD.format("design") + "See src/a.py:12, read {}.\n"
+    for commit in ("at 1cc5737b", "at 1234567", "on 20261224 at 59ff678b"):
+        assert check_code_citation_base(doc, said.format(commit)) == [], commit
+    assert len(check_code_citation_base(doc, said.format("on 20261224"))) == 1
 
 
 def _run(target):
