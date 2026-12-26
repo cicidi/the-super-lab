@@ -109,7 +109,8 @@
 │       ├── pipeline/            sub-feature：写 spec 的阶段
 │       ├── document-standard/   sub-feature：文档标准和 reader HTML
 │       ├── research-standard/   sub-feature：研究类题目的文档标准
-│       └── spec-cleanup/        sub-feature：清理旧的调研和原始材料
+│       ├── spec-cleanup/        sub-feature：清理旧的调研和原始材料
+│       └── spec-checks/         sub-feature：检查脚本、闸门和评测工具
 └── skill-factory/               peer feature：skill 的生产和管理</code></pre>
 <p><strong>peer 还是 sub-feature：</strong> 一项工作如果可以单独写 PRD、单独交付，就放在 <code>docs/features/</code> 下面做 peer feature，不要放进 <code>spec-driven-development/features/</code> 里面。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -153,6 +154,12 @@
 <td>sub-feature</td>
 <td>定期清理没人引用的旧调研和原始材料</td>
 <td><a href="../features/spec-cleanup/design/spec-cleanup-design.html">spec-cleanup design</a></td>
+</tr>
+<tr>
+<td>spec-checks</td>
+<td>sub-feature</td>
+<td>检查 spec 的脚本、提交和推送前的闸门、评测工具</td>
+<td><a href="../features/spec-checks/design/spec-checks-design.html">spec-checks design</a></td>
 </tr>
 </tbody></table></div>
 <h4 id="子问题归属">子问题归属</h4>
@@ -205,7 +212,7 @@
 </tr></thead><tbody>
 <tr>
 <td>单次上限</td>
-<td>两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J）</td>
+<td>两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#QUES-J">QUES-J</a>）</td>
 </tr>
 <tr>
 <td>超出时</td>
@@ -213,7 +220,7 @@
 </tr>
 <tr>
 <td>和文档标准的关系</td>
-<td>行数上限、路径、frontmatter 见 document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 和 <a class="id-ref" href="#DSGN-E">DSGN-E</a></td>
+<td>行数上限、路径、frontmatter 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a> 和 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a></td>
 </tr>
 <tr>
 <td>怎么验证</td>
@@ -237,7 +244,7 @@
 <td>「想过又改主意」的每一步；design 里改一句话就能说清的事</td>
 </tr>
 <tr>
-<td>流程要求记录的改名、撞名、推翻旧决定（见 document-standard 的 DSGN-J、DSGN-K）</td>
+<td>流程要求记录的改名、撞名、推翻旧决定（见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>、<a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-K">DSGN-K</a>）</td>
 <td>只是补充 design 正文、还没定下来的理由</td>
 </tr>
 </tbody></table></div>
@@ -279,6 +286,10 @@
 <tr>
 <td>测试放在哪</td>
 <td>每个 skill 的测试放在 <code>skills/&lt;skill&gt;/tests/</code>；跨 skill 的检查器、gold、报告放在 <code>skills/spec-organize/tests/</code>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-q">ARD-Q</a>）</td>
+</tr>
+<tr>
+<td>检查脚本、建站脚本和 git 钩子</td>
+<td>在 <code>tools/</code> 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）</td>
 </tr>
 <tr>
 <td>打分用的 gold</td>
@@ -330,7 +341,7 @@
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a></td>
 </tr>
 </tbody></table></div>
-<p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>」。</p>
+<p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>」。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
 <li><strong>一个 skill 同时负责写和审</strong>：放弃。自己审自己写的东西，容易看不出问题（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
@@ -383,7 +394,7 @@
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（<a href="../decision-history/spec-driven-development-decision-history.html#ard-c">ARD-C</a> 要求 skill 能独立带走）</td>
-<td>已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-I">ARD-I</a>），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>，由 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BF">TST-BF</a> 检查）</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -466,6 +477,10 @@
 <tr>
 <td>上游、下游</td>
 <td>上游指 PRD、decision-history、design 这三篇；下游指从 design 总结出来的 impl-plan 和 test-plan</td>
+</tr>
+<tr>
+<td>子问题归属表</td>
+<td>一篇 design 里的表：每个子问题由谁处理、写在哪里（pipeline design 的 PIPE-L）</td>
 </tr>
 <tr>
 <td>阶段编排</td>
@@ -568,6 +583,22 @@
 <tr>
 <td>Change Log</td>
 <td>每篇文档最后一节，记录这篇文档每次改了什么，只往末尾追加</td>
+</tr>
+<tr>
+<td>Evidence Appendix（证据附录）</td>
+<td>decision-history 和 report 里的一节，写每条决定或结论的理由和依据</td>
+</tr>
+<tr>
+<td>Traceability（对照表）</td>
+<td>test-plan 里的一张表：每条需求由哪些测试用例验证</td>
+</tr>
+<tr>
+<td>版本号（<code>MAJOR.MINOR.PATCH</code>）</td>
+<td>Change Log 里 Version 一列的三段号：依次表示要求变了、只增加、意思不变（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>依赖、依赖复核</td>
+<td>决定附录里的两行：这条决定靠哪几条决定才成立；那几条变了以后，这一条是保留、改还是作废（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a>）</td>
 </tr>
 <tr>
 <td>frontmatter</td>
@@ -688,7 +719,7 @@
 <td>EV-AB</td>
 </tr>
 </tbody></table></div>
-<p>编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>」。</p>
+<p>编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>」。</p>
 <h4 id="规则的强弱">规则的强弱</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>术语</th>
@@ -782,11 +813,15 @@
 </tr>
 <tr>
 <td>Organize、Lint、Consolidate、Sync 模式</td>
-<td>spec-organize 的几种工作方式：整理、扫描并修格式、合并文档、找文档和代码的不一致。详见 document-standard design 的 DSGN-L</td>
+<td>spec-organize 的几种工作方式：整理、扫描并修格式、合并文档、找文档和代码的不一致。详见 document-standard design 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-L">DSGN-L</a></td>
 </tr>
 <tr>
 <td><code>skill create</code>、<code>skill edit</code></td>
 <td>新建和修改 <code>SKILL.md</code> 的两个已有 skill 命令</td>
+</tr>
+<tr>
+<td>Artifact 工具</td>
+<td>Claude 自带的网页发布工具：把一个 HTML 页面发布成网上的一个地址</td>
 </tr>
 <tr>
 <td>触发词</td>
@@ -817,8 +852,8 @@
 <td><code>must_registry.yaml</code>，列出所有 <span class="lvl lvl--must">MUST</span> 规则以及每条由谁来检查（脚本或 LLM）</td>
 </tr>
 <tr>
-<td>CLAUDE.md、CLAUDE.local.md</td>
-<td>AI 每次会话都会读的说明文件。<code>CLAUDE.local.md</code> 只在本地，不提交</td>
+<td>CLAUDE.md、CLAUDE.local.md、CLAUDE 层</td>
+<td>AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层。<code>CLAUDE.local.md</code> 只在本地，不提交</td>
 </tr>
 <tr>
 <td>wayfinder、research</td>
@@ -841,8 +876,8 @@
 <td>停下前写在总 issue 下的一条评论：做了什么、还剩什么、下一步做什么（pipeline design 的 PIPE-H-E）</td>
 </tr>
 <tr>
-<td>总 issue</td>
-<td>一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）</td>
+<td>总 issue、母工单</td>
+<td>总 issue 是一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单，也就是一个只放链接、指向 spec 目录的 issue（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）</td>
 </tr>
 <tr>
 <td>检出（checkout）、hook</td>
@@ -863,6 +898,22 @@
 <tr>
 <td>wayfinder-import</td>
 <td>把 wayfinder 的规划结果导入成 spec 的一项工作；曾经是 SDD 的 sub-feature，已移出（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-T">ARD-T</a>）</td>
+</tr>
+<tr>
+<td>coworker dashboard</td>
+<td>walter-worker 带的本机网页，有 skill 开关的 Flags 页，也列出每个项目的 spec 网站</td>
+</tr>
+<tr>
+<td>硬上限</td>
+<td>一篇文档最多能有多少行；超过就必须拆成分篇（document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>）</td>
+</tr>
+<tr>
+<td>ACCEPTED、REJECTED、SIGNED</td>
+<td>spec-review 验收时写的结论：整份通过、整份不通过、这一条标准已核对通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
+</tr>
+<tr>
+<td>机械闸门</td>
+<td>脚本 <a href="../../../../../tools/run_sdd_mechanical.sh"><code>tools/run_sdd_mechanical.sh</code></a>：依次跑所有不调用模型的检查和测试，有一步失败就停下</td>
 </tr>
 <tr>
 <td>walter-worker</td>
@@ -915,6 +966,18 @@
 <td>和 gold 比的分数：按标注加减分，最高分是 GOOD 标注数 × 10 ÷ 标注总数，只在同一个 gold 版本内比较，不能比上一次低</td>
 </tr>
 <tr>
+<td>语料、指纹</td>
+<td>语料是判分模型要读的全部文件；指纹是由语料内容算出的一串字符，内容一改它就变</td>
+</tr>
+<tr>
+<td>结论文件</td>
+<td>判分结果的 YAML 文件：每条 <span class="lvl lvl--must">MUST</span> 规则通过没有，和判分时的指纹。指纹和现在的对不上，结论就过期了</td>
+</tr>
+<tr>
+<td>可读性运行</td>
+<td>运行 <a href="../../../../../tools/run_readability.py"><code>tools/run_readability.py</code></a>：让模型扮演读者，看能不能读懂一篇文档（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>）</td>
+</tr>
+<tr>
 <td>claude_audit</td>
 <td>复核结果文件里的一栏：判分模型判为没通过或有分歧的条目，Claude 在这里写同意还是不同意，以及理由（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）</td>
 </tr>
@@ -949,208 +1012,279 @@
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
+<th>Version</th>
 <th>Date</th>
 <th>Change</th>
 </tr></thead><tbody>
 <tr>
+<td>—</td>
 <td>2026-10-31</td>
 <td>收窄为 HLD only；peer/sub review 表</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§4 AI 编辑约束</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>术语 feature spec 合称；技术设计目录 <code>design/</code>；循环图改为 design</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§5 decision-history 何时写；§6 CLAUDE.md + skill 双通道</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§7 Deliverable 与测试；skill 名 spec-organize / spec-review / spec-write</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>移除 wayfinder-import sub-feature（§2.2、§3.2）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§8 parent review 须五篇齐备；sub-feature 不要求</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§7 增加 spec-pipeline deliverable 与 pipeline design 指针</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§7 Spec reader HTML；parent impl-plan 路径</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-03</td>
 <td>§7 reader 规范 → <strong>spec-html-standard</strong>（无 spec-reader skill）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-04</td>
 <td>§4：spec-write 已有正文；人不读 skill，靠 test plan 验收</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-04</td>
 <td>§4：单次编辑大小测试验不了，不作为 test plan 的通过条件</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-04</td>
 <td>补齐 design 八章节；§7 增加 skill-contracts aspect design 指针</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-04</td>
 <td>Intro 允许 aspect design；§7 Standard 引用 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AB">ARD-AB</a></td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-04</td>
 <td>Out of Scope 收窄多人 decision 条款</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-07</td>
 <td>Solution 与 §7 Deliverable 改为 spec-write、spec-review 与两份标准（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AJ">ARD-AJ</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-07</td>
 <td>§7 reader 改到 docs/book/html/（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BF">ARD-BF</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-18</td>
 <td>§7 Deliverable 只留 spec-write 与 spec-review（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BH">ARD-BH</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-20</td>
 <td>补齐 Alternatives Considered、Drawbacks、Risks and Mitigations、Open Questions、Reversibility 五个必需章节；规则小节 §4–§8 改为 <a class="id-ref" href="#DSGN-A">DSGN-A</a>–E 并留对照表；新增全套唯一的术语表附录；User Stories 和 Out of Scope 改为链到 PRD，不再重复；gold 改为 iPhone 案例（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BL">ARD-BL</a>）；全文改写为完整句子（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BK">ARD-BK</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-20</td>
 <td>第 1 轮审查后：<a class="id-ref" href="#DSGN-A">DSGN-A</a> 改为两条都要满足（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BP">ARD-BP</a>）；<a class="id-ref" href="#DSGN-D">DSGN-D</a> 写明来源 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-P">PRD-P</a>；<a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 上方保留旧锚点（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AP">ARD-AP</a>）；术语表补上 SDD、LLM、阶段、上下游、阶段编排、进度回顾、大改、walter-worker、BMAD、GSD、分数 1、分数 2、复核、基线、run_id；SHOULD 改为等同 <span class="lvl lvl--nice">NICE</span></td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-20</td>
 <td>第 2 轮审查后：标准文件改为三份（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BX">ARD-BX</a>）；<a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 加短锚点 <code>dsgn-a</code> 到 <code>dsgn-e</code>；对照表链到 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BZ">ARD-BZ</a>；术语表改正 ARD 的来历，补上 SPEC-HTML-STANDARD、spec-organize 的几种模式、skill create、触发词、MkDocs、Mermaid、wayfinder-import</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-20</td>
 <td>第 3 轮审查后：交付物改链 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BX">ARD-BX</a>；术语表补上 CI、hook；<a class="id-ref" href="#QUES-C">QUES-C</a> 的「map 工具」改为 Map 阶段的辅助工具</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>术语表补上 spec bundle；子问题归属的迁移一行改链 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CC">ARD-CC</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a> 已划掉）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>术语表补上 SVG、diagram-design、GitHub Pages</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>术语表写明 diagram-design 不随 SDD 交付，未安装时不新画图</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：CLAUDE 层写哪个文件（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CG">ARD-CG</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 8 轮审查后：三个交付 skill（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）；复核 5 次（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）；<a class="id-ref" href="#DSGN-A">DSGN-A</a> 加新建文件例外（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CE">ARD-CE</a>）；术语表加地图目录、brief、交付物、claude_audit，改写 BMAD、GSD；新增 <a class="id-ref" href="#QUES-E">QUES-E</a>；Drawbacks 加 wayfinder 分叉</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 9 轮审查后：链到已划掉 ARD 的地方改链；<a class="id-ref" href="#QUES-A">QUES-A</a> 改为三个交付 skill</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 10 轮审查后：分数 2 最高分写对；<a class="id-ref" href="#QUES-D">QUES-D</a>、<a class="id-ref" href="#QUES-E">QUES-E</a> 按编号排</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 14 轮审查后：放弃 spec-pipeline 的理由跟上 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a></td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 15 轮审查后：<a class="id-ref" href="#DSGN-E">DSGN-E</a> 的 parent 五篇齐全标 <span class="lvl lvl--must">MUST</span></td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 17 轮审查后：风险表的欠账改由 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Z">IMPL-Z</a> 负责</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 20 轮审查后：风险表写明 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Z">IMPL-Z</a> 已完成</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-24</td>
 <td>第 23 轮审查后：术语表加「对照运行」</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-25</td>
 <td>第 25 轮审查后：术语表「分篇」改为任何类型都能拆</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-26</td>
 <td>新增 sub-feature research-standard（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-26</td>
 <td>审查后：<a class="id-ref" href="#DSGN-E">DSGN-E</a> 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-11-27</td>
 <td>术语表加「待确认」「来源级别」（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-07</td>
 <td>术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-14</td>
 <td>术语表：加总 issue、检出和 hook（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-12</td>
-<td>术语表：grill-with-docs 并入 research（find-unknowns 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-E">IMPL-E</a>）</td>
+<td>术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>新增 <a class="id-ref" href="#QUES-F">QUES-F</a>：每页印 build 号使分支合并时所有网页冲突</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td><a class="id-ref" href="#QUES-F">QUES-F</a> 已定：build 号只留在首页（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CX">ARD-CX</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>术语表：GitHub Pages 不再使用（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-12</td>
 <td>新增 sub-feature spec-cleanup（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CW">ARD-CW</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-16</td>
 <td>术语表：判分模型改为 Claude Haiku（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#QUES-G">QUES-G</a>：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 <a class="id-ref" href="#QUES-H">QUES-H</a>：spec-review 的 REJECTED 和 ACCEPTED 条件对不上</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：验收时 <span class="lvl lvl--must">MUST</span> 全过就通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-A">QUES-A</a>、C、D、E、G 由 agent 定下（用户说「别再问我了」）；<a class="id-ref" href="#QUES-B">QUES-B</a> 仍延后</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-26</td>
 <td>开头的表加 spec-checks，以及 spec-write、spec-review 各自的 spec（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 加脚本和钩子一行；<a class="id-ref" href="#QUES-A">QUES-A</a> 写明装好的脚本能用在别的仓库（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td>术语表加「版本号」和「依赖、依赖复核」（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a>）</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td>feature 表和目录加上 spec-checks；术语表加 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 查出的词，例如机械闸门、语料、硬上限</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>2026-12-26</td>
+<td>开始用三段版本号（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

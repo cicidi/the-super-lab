@@ -45,9 +45,9 @@
 </ul>
 <a id="impl-a--扫描命令"></a><h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 扫描命令</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
-<p><strong>目标：</strong> 写扫描脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_scan.py"><code>skills/spec-organize/spec_cleanup_scan.py</code></a>，只读。 它接收仓库路径，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-B">DSGN-B</a> 找文件，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-C">DSGN-C</a> 算多旧，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-D">DSGN-D</a> 在三处查引用（包括同名文件、目录和网页目录的规则），按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-E">DSGN-E</a> 和 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-H">DSGN-H</a> 分类，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-I">DSGN-I</a> 写出清单。 查 tracker 用 <code>gh</code>，仓库由参数给出，要把没关闭的 issue 读完；查不到时在清单开头写明。 查引用的那部分写成执行脚本也能调用的函数，<a class="id-ref" href="#IMPL-B">IMPL-B</a> 要用它重新查。 动手前确认一件事：安装脚本会把 skill 目录顶层的 <code>.py</code> 文件一起复制过去。</p>
+<p><strong>目标：</strong> 写扫描脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_scan.py"><code>skills/spec-organize/spec_cleanup_scan.py</code></a>，只读。 它接收仓库路径，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-B">DSGN-B</a> 找文件，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-C">DSGN-C</a> 算多旧，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-D">DSGN-D</a> 在三处查引用（包括同名文件、目录和网页目录的规则；网页目录是装着导出的网页和它的样式、图片的目录），按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-E">DSGN-E</a> 和 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-H">DSGN-H</a> 分类，按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-I">DSGN-I</a> 写出清单。 查 tracker 用 <code>gh</code>，仓库由参数给出，要把没关闭的 issue 读完；查不到时在清单开头写明。 查引用的那部分写成执行脚本也能调用的函数，<a class="id-ref" href="#IMPL-B">IMPL-B</a> 要用它重新查。 动手前确认一件事：安装脚本会把 skill 目录顶层的 <code>.py</code> 文件一起复制过去。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>。</p>
-<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Q">TST-Q</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Z">TST-Z</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AD">TST-AD</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AG">TST-AG</a> 通过。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Q">TST-Q</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Z">TST-Z</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AD">TST-AD</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AG">TST-AG</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AL">TST-AL</a> 通过。</p>
 <a id="impl-b--执行命令"></a><h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 执行命令</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
 <p><strong>目标：</strong> 写执行脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_apply.py"><code>skills/spec-organize/spec_cleanup_apply.py</code></a>，和扫描脚本是两个文件。它读一份清单，按 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a> 做：输入不是终端就拒绝；先打印再要人当场输入项数；<code>--dry-run</code> 只打印；清单记的工作目录和当前不一样就拒绝；先对每个确认过的项做复查（目录占一行的逐个文件查，重复的还要查保留的那一份），再打印，再询问；被忽略的文件移到回收目录，提交了的文件用 <code>git rm</code> 且不提交；写日志。 回收目录按 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-N">DSGN-N</a> 做：裁剪前先留一份；列出放满 30 天的项，再要人输入一次项数才真正删除。 部分清理（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-F">DSGN-F</a>）也由它做：按清单里写的行号范围留下那几节，在开头加一行说明。 清单过期、清单开头写着“没有查 tracker”、或者没有确认过的项时，什么都不删。</p>
@@ -69,7 +69,7 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-S">TST-S</a> 通过。</p>
 <a id="impl-f--定时扫描"></a><h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 定时扫描</h3>
-<p><strong>状态：</strong> 进行中</p>
+<p><strong>状态：</strong> 已完成 2026-12-26（cron 已挂上，<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a> 通过）</p>
 <p><strong>目标：</strong> 把扫描命令挂到定时任务上。本机 cron，每月 1 日上午 9 点（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-K">DSGN-K</a>）。合并、装好之后再挂上并跑 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a>。 定时任务里只能出现扫描命令。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-T">TST-T</a> 通过。</p>
@@ -78,7 +78,7 @@
 <li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>（都等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-E">IMPL-E</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>）</li>
-<li><a class="id-ref" href="#IMPL-F">IMPL-F</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>；还要先答 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-E">QUES-E</a>）</li>
+<li><a class="id-ref" href="#IMPL-F">IMPL-F</a>（等 <a class="id-ref" href="#IMPL-A">IMPL-A</a>）</li>
 </ol>
 <h3 id="acceptance-criteria">Acceptance Criteria</h3>
 <ul>
@@ -89,24 +89,39 @@
 </ul>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
+<th>Version</th>
 <th>Date</th>
 <th>Change</th>
 </tr></thead><tbody>
 <tr>
+<td>—</td>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-D">IMPL-D</a> 已完成；加状态行；<a class="id-ref" href="#IMPL-E">IMPL-E</a> 写上只读预览的结果</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-12</td>
 <td>初版：<a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-F">IMPL-F</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>独立审查后：扫描和执行分成两个文件；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 加终端确认、复查和裁剪；<a class="id-ref" href="#IMPL-E">IMPL-E</a> 由用户运行执行脚本；<a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 阻塞 <a class="id-ref" href="#IMPL-B">IMPL-B</a></td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td><a class="id-ref" href="../design/spec-cleanup-design.html#QUES-G">QUES-G</a> 已定：<a class="id-ref" href="#IMPL-B">IMPL-B</a> 加回收目录和到期清空（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>），不再阻塞</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#IMPL-A">IMPL-A</a> 的 Verify 加上 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AL">TST-AL</a>；执行顺序去掉已经定了的 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-E">QUES-E</a>；解释网页目录</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>2026-12-26</td>
+<td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

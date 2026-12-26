@@ -34,7 +34,7 @@
         <h2 id="spec-checks--prd">Spec Checks — PRD</h2>
 <h3 id="overview">Overview</h3>
 <p>The tools that check specs and skills automatically: the spec checker (<a href="../../../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a>), the evaluation tools, the git hooks and the CI gate. This is a sub-feature of spec-driven-development. It was the top-level feature quality-automation until 2026-12-26 (<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dl">SDD ARD-DL</a>).</p>
-<p>其余检查、评测和闸门工具的需求（<a class="id-ref" href="spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="spec-checks-prd-tooling.html#PRD-M">PRD-M</a>）在<a href="spec-checks-prd-tooling.html">工具分篇</a>里。</p>
+<p>其余检查、评测和闸门工具的需求（<a class="id-ref" href="spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="spec-checks-prd-tooling.html#PRD-V">PRD-V</a>）在<a href="spec-checks-prd-tooling.html">工具分篇</a>里。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Goal</th>
@@ -42,7 +42,7 @@
 </tr></thead><tbody>
 <tr>
 <td><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a></strong></td>
-<td>every commit that changes a spec carries a <code>Spec-Review:</code> record: the report path, or <code>skipped by user</code> when the user declined</td>
+<td>every commit that changes a spec carries a <code>Spec-Review:</code> record: the path of a review report inside this repository, or <code>skipped by user</code> when the user declined. A commit that only sets task status and test results needs none (SDD <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>)</td>
 </tr>
 </tbody></table></div>
 <h3 id="user-stories">User Stories</h3>
@@ -109,6 +109,11 @@
 <td>0.5</td>
 <td>2026-12-26</td>
 <td>Removed <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-A">PRD-A</a>, PRD-F1, PRD-F2 and PRD-F3: the specs of auto-tdd, bug and spec-review state them (SDD <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>). The removed ids are not reused</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#PRD-B">PRD-B</a>: no record for a commit that only sets task status and test results (SDD <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>); the report must be inside the repository (tracker #156)</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -56,8 +56,8 @@
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 三个月从哪天算。</strong> 被 git 忽略的文件按最后修改时间算；提交到 git 的文件按最后一次提交的时间算（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-C">ARD-C</a>）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 部分被引用的文件。</strong> 一个文件大部分内容没被引用时，留下被引用的部分，其余清掉。扫描脚本只负责找出这样的文件；留哪几节由 agent 提出，人确认；确认之后由执行脚本裁剪（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-D">ARD-D</a>）。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 只留证据，结论进 spec。</strong> 清理之后，这两类目录里只保留能当证据的东西。结论和决定应该在 spec 文档里。一条结论如果只存在于 <code>raw/</code> 或 <code>research/</code> 里，就不删它所在的内容，先把它列为“要搬进 spec 的内容”，搬完再清（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-G">ARD-G</a>）。</p>
-<p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 明显重复的内容。</strong> 内容完全相同的文件自动列进清单，不管它们多旧；这是 <a class="id-ref" href="#PRD-B">PRD-B</a> 的一个例外。只是相近的，列出来给人看，不自动处理（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-E">ARD-E</a>）。</p>
-<p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 删之前要人确认。</strong> 每次清理先出一份清单。用户确认之后才删，没确认的一项都不删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>）。确认必须出自人：agent 不能替人确认，也不能替人执行删除（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。</p>
+<p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 明显重复的内容。</strong> 内容完全相同的文件自动列进清单，不管它们多旧；这是 <a class="id-ref" href="#PRD-B">PRD-B</a> 的一个例外。只是相近的，列出来给人看，不自动处理（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-E">ARD-E</a>）。 完全相同的几份里留哪一份：先留有引用的；都没有引用时，留已经提交到 git、之后没有改过的；还分不出来，留较新的。几份都有引用时都留着。</p>
+<p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 删之前要人确认。</strong> 每次清理先出一份清单。用户确认之后才删，没确认的一项都不删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>）。确认必须出自人：agent 只能把用户说过的确认照着填进清单，不能自己决定确认哪一项，也不能替人执行删除（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。</p>
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 定期运行。</strong> 清理能手动运行，也能挂到定时任务上。定时运行只出清单，不删任何东西（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 最高的清理优先级。</strong> spec 已经有一个“文档要变短时先删什么”的顺序（<a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>skills/spec-organize/CONTENT-PRIORITY.md</code></a> 的 Trimming procedure）。“<code>raw/</code> 里长期没人用的内容”加在这个顺序的最前面（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）。</p>
 <p><strong id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a> 删错了能拿回来。</strong> 被 git 忽略的文件确认后先移到回收目录，放满 30 天才真正删除，期间可以拿回来（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）。</p>
@@ -79,20 +79,39 @@
 </ul>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
+<th>Version</th>
 <th>Date</th>
 <th>Change</th>
 </tr></thead><tbody>
 <tr>
+<td>—</td>
 <td>2026-12-12</td>
 <td>初版：<a class="id-ref" href="#PRD-A">PRD-A</a> 到 <a class="id-ref" href="#PRD-K">PRD-K</a>，来自用户 2026-12-12 的需求和对九个问题的确认（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>独立审查后：<a class="id-ref" href="#PRD-G">PRD-G</a> 写明是 <a class="id-ref" href="#PRD-B">PRD-B</a> 的例外；<a class="id-ref" href="#PRD-H">PRD-H</a> 写明确认必须出自人</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>新增 <a class="id-ref" href="#PRD-L">PRD-L</a>：先放回收目录，30 天后再删（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#PRD-G">PRD-G</a> 写明完全相同的几份里留哪一份（tracker #156）；design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-H">DSGN-H</a> 和脚本已经这样做</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#PRD-H">PRD-H</a> 写清：agent 只能照用户说过的确认来填，和 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-I">DSGN-I</a> 一致</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>2026-12-26</td>
+<td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -27,7 +27,7 @@ Google Takeout 是 Google 的数据导出服务，它把导出的照片打成 zi
 
 一份 SKILL.md 流程加一个脚本 `import_media.py`。
 脚本只做复制：它从不覆盖、改名、删除或转换任何文件，相机上、Drive 上、照片盘上都一样。
-它唯一会删的，是复制失败后它自己留下的未完成的 `.part` 文件（`import_media.py` 开头的说明）。
+它唯一会删的，是复制失败后它自己留下的未完成的 `.importing.part` 文件（下文简称 `.part`）（`import_media.py` 开头的说明）。
 相机文件复制后按大小核对；从 Takeout zip 取出的文件按 sha256 核对。sha256 是由文件内容算出的一串校验值，内容不同，值就不同。
 每个复制成功的文件在清单（manifest）里记一行，写明来源和 sha256。
 agent 按 SKILL.md 先试跑（dry run，只列出要做什么，不真的复制），把结果给用户看，再真跑，最后汇报。
@@ -67,7 +67,7 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 | 运行日志 | 日志目录的 `import-<YYYY-MM-DD>.log` |
 | 清单（每个复制的文件一行，带 sha256） | 日志目录的 `import-manifest.tsv` |
 
-数据目录（照片盘上的 `data` 目录）和日志目录每台机器不同，仓库里不写。脚本先从环境变量 `IMPORT_MEDIA_DATA` 和 `IMPORT_MEDIA_LOGS` 读；没有，就读 `~/.config/import-media/env` 里 `NAME=value` 形式的行；两处都没有，脚本退出并说明要设哪两个名字（PRD-H、ARD-E、QUES-A）。
+数据目录（照片盘上的 `data` 目录）和日志目录每台机器不同，仓库里不写。脚本先从环境变量 `IMPORT_MEDIA_DATA` 和 `IMPORT_MEDIA_LOGS` 读；没有，就读 `~/.config/import-media/env` 里 `NAME=value` 形式的行，值两边的引号不算在内；两处都没有，脚本退出并说明要设哪两个名字（PRD-H、ARD-E、QUES-A）。
 每次 GoPro 导入有自己的 `import-<日期>` 目录，因为相机清卡后会重复使用文件名（ARD-A）。
 `IMPORT_MEDIA_REMOTE` 是 Drive 文件夹，读法相同，默认值是 `gdrive:Takeout`（`import_media.py` 开头）。
 
@@ -103,19 +103,22 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 
 **DSGN-H 脚本的共同规则。** 脚本的用法是 `import_media.py gopro [--source DIR] [--dry-run]` 和 `import_media.py takeout [--dry-run]`。
 启动时，数据目录或日志目录不存在，脚本就退出，并显示以 `is the destination disk mounted?` 结尾的消息。
+要用的程序（GoPro 是 `gio`，Takeout 是 `rclone`）没有装时，脚本也退出，并说缺哪一个；`gopro --source DIR --dry-run` 用不到 `gio`，不查。
 每条日志同时打印到屏幕和追加到当天的 `import-<日期>.log`。试跑时除了日志什么都不写。
 清单是一个 tab 分隔的文件，列是 `imported_at`、`source`、`src_path`、`dest_path`、`size`、`mtime`、`sha256`；文件不存在时先写表头。
 复制一个文件之前，目标盘的剩余空间必须不少于文件大小加 2 GiB，否则这个文件记为失败。
-每个文件先写成带 `.part` 后缀的名字，核对通过后才改成最终名字，并把修改时间设成源文件的时间（PRD-E）。
+每个文件先写成带 `.importing.part` 后缀的名字；核对通过后设好修改时间，在清单里加一行，最后才改成最终名字。清单写不进去，这个文件就算失败（PRD-E），不留在盘上：留下的话，下次会被跳过，清单里永远没有它。
+目标位置有失效的链接时，也算已经存在，不替换。
 有文件失败时，脚本的 exit code 是 1；全部成功时是 0。
 
 **DSGN-I 脚本：gopro。** 给了 `--source DIR` 时，脚本把它当作相机的根目录，不自动找相机。
 没给时，脚本用 `gio` 挂载 MTP 或 gphoto2 设备，再找路径里带 gopro 字样的 `DCIM` 目录，最多找 10 次，每次间隔 1 秒。
 找不到相机，或者根目录下没有 `DCIM` 目录时，日志记 `no camera found`，exit code 是 1。
+`DCIM` 下读不了的文件夹，每个记一条 `FAILED`，算一个失败；中途消失的文件只算它自己失败。
 对 `DCIM` 下的每个文件，脚本先看 `data/gopro` 下是否已有文件名相同、大小相同、前 1 MiB 的 sha256 也相同的文件；有就记 `skip`，不再复制。所以留在卡上的旧文件不会被复制第二次（PRD-F）。
 这一批的目标路径已经存在时，记 `FAILED`，不覆盖。
 试跑时只记 `would copy`。真跑时用 `gio copy`（ARD-B）复制到 `.part`，`gio` 报错或大小和源文件不同，就删掉 `.part` 并记 `FAILED`。
-成功时算出副本的 sha256，改成最终名字，在清单里加一行，日志记 `copied`。
+成功时算出副本的 sha256，在清单里加一行，改成最终名字，日志记 `copied`。
 最后一行以 `gopro done:` 开头，给出 `copied`（试跑时是 `would copy`）、总大小、`skipped`、`failed` 和 `free`。
 
 **DSGN-J 脚本：takeout。** 环境变量里没有 `RCLONE_DRIVE_CLIENT_ID`，而 home 目录下有 `.zshrc.secrets` 文件时，脚本从这个文件读出 client 的 id 和 secret。
@@ -125,16 +128,20 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 试跑时，对每个要下载的包记 `would download`，再记 `rclone size` 给出的这些包的总大小，exit code 是 0。
 真跑时用 `rclone copy` 加 `--immutable`，只下载同一批包；没有要下载的，就不运行它（PRD-D、ARD-F、QUES-F）。
 下载失败，日志记 `rclone copy failed`，exit code 是 1。
+`rclone` 报成功而某个包不在 `zips/` 里，记一条 `FAILED`，算一个失败，`downloaded` 不算它。
 之后对 `zips/` 里每个旁边没有 `.extracted` 标记的 zip，按 DSGN-K 解开到 `takeout-<export time>` 目录（zip 文件名去掉末尾的序号）。
+一个 zip 本身读不出来（例如下载坏了），记一条 `FAILED`，算一个失败，接着解下一个 zip；要重新下载，先把坏的那个移走。
 一个 zip 的所有条目都没有失败，才在它旁边写下 `.extracted` 标记；有标记的 zip 以后不再解（PRD-F）。
 最后一行以 `takeout done:` 开头，给出 `downloaded`、`failed_files` 和 `free`。
 
 **DSGN-K 脚本：解开一个 zip。** 脚本逐个处理 zip 里的条目，目录条目直接跳过。
 条目的路径是绝对路径或含有 `..` 时，记 `FAILED: unsafe path in zip`，不解。
-目标文件已经存在时：大小和条目相同就算跳过；大小不同就记 `FAILED`，不覆盖。
+目标文件已经存在时：大小和 CRC-32（zip 里给每个条目记的校验值）都和条目相同才算跳过；否则记 `FAILED`，不覆盖。只比大小不够：两个包里可以有路径和大小都相同、内容不同的文件。
 否则把条目写到 `.part`，一边写一边算 sha256；写完后核对大小，再把 `.part` 重新读一遍算 sha256，两个值要一致。
 不一致就删掉 `.part`，记 `FAILED: copy does not match the source`。
-一致就改成最终名字，在清单里加一行：`source` 列写 `takeout`，`src_path` 列写成 `<Drive 文件夹>/<zip 名>!<条目名>`。
+条目的数据损坏、解不出来时，同样删掉 `.part`，记 `FAILED`，接着处理下一个条目。
+zip 没有给条目写日期时，修改时间用 1980-01-01，zip 格式里最早的日期。
+一致就在清单里加一行，再改成最终名字：`source` 列写 `takeout`，`src_path` 列写成 `<Drive 文件夹>/<zip 名>!<条目名>`。
 函数最后交回三个计数：复制的、跳过的、失败的。
 
 **DSGN-L 质量门和反模式。** SKILL.md 的 Quality Gates 一节有四条 MUST 和一条 NICE。
@@ -340,6 +347,8 @@ flowchart TD
   noCfg(["停止：退出，并提示要设这两个名字"])
   dirs{"数据目录和日志目录<br/>都存在吗？"}
   noDisk(["停止：退出，并显示消息 is the<br/>destination disk mounted?"])
+  prog{"gio 装了吗，或者是<br/>--source 加试跑？"}
+  noProg(["停止：退出，并显示<br/>gio is not installed"])
   src{"给了 --source DIR 吗？"}
   auto[["用 gio 挂载相机，找 GoPro 的<br/>DCIM 目录，最多找 10 次，<br/>每次间隔 1 秒"]]
   dcim{"有没有一个带 DCIM 目录<br/>的根目录？"}
@@ -356,7 +365,8 @@ flowchart TD
   gio[["用 gio copy 复制到<br/>目标文件名加 .part"]]
   ok{"gio 成功了吗，而且大小<br/>和源文件相同吗？"}
   failCp["删掉 .part 文件；日志记 FAILED"]
-  keep["算出副本的 sha256，设好它的时间，<br/>把 .part 改成最终文件名，<br/>在清单里加一行，日志记 copied"]
+  unread["DCIM 下读不了的文件夹：<br/>每个日志记 FAILED"]
+  keep["算出副本的 sha256，设好它的时间，<br/>在清单里加一行，把 .part 改成<br/>最终文件名，日志记 copied"]
   sum["日志记最后一行：copied 或 would copy、<br/>大小、skipped、failed、free"]
   any{"failed 大于 0 吗？"}
   exit1(["结束：exit code 1"])
@@ -365,12 +375,15 @@ flowchart TD
   cfg -->|"否"| noCfg
   cfg -->|"是"| dirs
   dirs -->|"否"| noDisk
-  dirs -->|"是"| src
+  dirs -->|"是"| prog
+  prog -->|"否"| noProg
+  prog -->|"是"| src
   src -->|"是"| dcim
   src -->|"否"| auto
   auto --> dcim
   dcim -->|"否"| noCam
-  dcim -->|"是"| more
+  dcim -->|"是"| unread
+  unread --> more
   more -->|"是"| known
   more -->|"否"| sum
   known -->|"是"| skip
@@ -407,6 +420,8 @@ flowchart TD
   noCfg(["停止：退出，并提示要设这两个名字"])
   dirs{"数据目录和日志目录<br/>都存在吗？"}
   noDisk(["停止：退出，并显示消息 is the<br/>destination disk mounted?"])
+  prog{"rclone 装了吗？"}
+  noProg(["停止：退出，并显示<br/>rclone is not installed"])
   client{"环境变量里是否没有 OAuth client id，<br/>而且 home 目录里有 secrets 文件？"}
   load["从 secrets 文件读出<br/>client id 和 secret"]
   list[["rclone lsf：列出 Drive<br/>文件夹里的文件"]]
@@ -421,8 +436,12 @@ flowchart TD
   copy[["rclone copy 加 --immutable：<br/>只下载要下载的那些 zip"]]
   copied{"rclone copy 成功了吗？"}
   noCopy(["停止：日志记 rclone copy failed；<br/>exit code 1"])
+  arrived{"每个包都在 zips 目录里了吗？"}
+  lost["对缺的每个包日志记 FAILED；<br/>failed_files 加 1"]
   more{"zips 目录里还有下一个<br/>takeout zip 吗？"}
   marker{"这个 zip 旁边有<br/>.extracted 标记吗？"}
+  badZip["日志记 FAILED：the zip cannot be read；<br/>failed_files 加 1"]
+  readable{"这个 zip 读得出来吗？"}
   extract["把 zip 解开到 takeout-EXPORT TIME<br/>（见「脚本内部：解开一个 zip」一节）"]
   clean{"是否每个条目都解开了，<br/>没有一个失败？"}
   mark["写下 .extracted 标记"]
@@ -434,7 +453,9 @@ flowchart TD
   cfg -->|"否"| noCfg
   cfg -->|"是"| dirs
   dirs -->|"否"| noDisk
-  dirs -->|"是"| client
+  dirs -->|"是"| prog
+  prog -->|"否"| noProg
+  prog -->|"是"| client
   client -->|"是"| load
   client -->|"否"| list
   load --> list
@@ -451,11 +472,17 @@ flowchart TD
   none -->|"没有"| more
   copy --> copied
   copied -->|"否"| noCopy
-  copied -->|"是"| more
+  copied -->|"是"| arrived
+  arrived -->|"是"| more
+  arrived -->|"否"| lost
+  lost --> more
   more -->|"是"| marker
   more -->|"否"| sum
   marker -->|"是"| more
-  marker -->|"否"| extract
+  marker -->|"否"| readable
+  readable -->|"否"| badZip
+  readable -->|"是"| extract
+  badZip --> more
   extract --> clean
   clean -->|"是"| mark
   clean -->|"否"| more
@@ -478,15 +505,15 @@ flowchart TD
   unsafe{"它的路径是绝对路径，<br/>或者含有 .. 这一段吗？"}
   failPath["日志记 FAILED：unsafe path in zip"]
   exists{"目标文件已经存在吗？"}
-  same{"大小和这个条目相同吗？"}
+  same{"大小和 CRC-32 都和<br/>这个条目相同吗？"}
   skip["算作跳过"]
-  failSize["日志记 FAILED：exists with a different<br/>size; not overwritten"]
+  failSize["日志记 FAILED：exists with different<br/>content; not overwritten"]
   space{"剩余空间是否至少有<br/>条目大小加 2 GiB？"}
   failSp["日志记 FAILED：not enough free space"]
   stream["把条目写到目标文件名加 .part，<br/>一边写一边算 hash"]
-  match{".part 的大小对吗，重新读出来的<br/>sha256 也一致吗？"}
-  failCp["删掉 .part 文件；日志记 FAILED：<br/>copy does not match the source"]
-  keep["设好它的时间，把 .part 改成<br/>最终文件名，在清单里加一行"]
+  match{"数据解得出来吗，.part 的大小对吗，重新读出来的<br/>sha256 也一致吗？"}
+  failCp["删掉 .part 文件；<br/>日志记 FAILED 和原因"]
+  keep["设好它的时间，在清单里加一行，<br/>把 .part 改成最终文件名"]
   done(["结束：交回 copied、skipped<br/>和 failed 三个计数"])
   start --> more
   more -->|"否"| done
@@ -514,7 +541,7 @@ flowchart TD
 
 ## Testing Decisions
 
-自动测试只有 `tests/test_import_media.py` 的 4 个：位置从环境变量和配置文件里怎么读，以及脚本里没有某一台机器的路径。复制、核对和清单没有自动测试（QUES-C），也没有评测集；SKILL.md 里没有 Test Scenarios 一节。
+自动测试在 `tests/test_import_media.py`：位置怎么读，Takeout 选哪些包，以及用文件夹代替相机和 Drive 真跑脚本（复制、跳过、清单、坏的 zip）。真的相机和真的 Drive 没有自动测试（QUES-C），也没有评测集；SKILL.md 里没有 Test Scenarios 一节。
 能在真跑之前检查结果的只有脚本的 `--dry-run`，以及 DSGN-L 里那条 NICE：真跑之后再试跑一次。
 两个源文件里有三个测得的数字：USB 2 上约 30 MB/s（SKILL.md），以及 1.7 MB/s 对 34 MB/s（`import_media.py` 的注释）。
 这些数字是哪一天、在哪一次运行里测的：UNKNOWN。
@@ -546,6 +573,8 @@ PRD 和 decision-history 是 2026-12-26 补写的，用户当初的原话和理�
 解开之后 zip 还留着，一个 Takeout 包大约占它两倍大小的空间（DSGN-F）。
 相机文件只按大小核对；清单里的 sha256 是副本的，不是从相机上的源文件算出来的（DSGN-I）。
 判断一个相机文件是否已经导入过，只比较文件名、大小和前 1 MiB，不读完整个文件（DSGN-I）。
+一个 zip 只要有一个条目失败，就没有 `.extracted` 标记，以后每次运行都要把它已经解出的文件重读一遍来算 CRC-32（DSGN-K）。
+2026-12-26 以前写下的 `.extracted` 标记仍然有效，那时只比大小，所以那时错跳过的文件不会再被发现（DSGN-K）。
 Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览器里登录（DSGN-E）。
 导入之后，照片库项目的 catalog 要重新扫描，新文件才会出现在照片库里（DSGN-G）。
 数据目录和日志目录没有默认值，每台机器要先设好环境变量或配置文件，否则脚本不运行（DSGN-B）。
@@ -569,7 +598,7 @@ Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览
 |---|---|---|---|---|
 | QUES-A | SKILL.md 和脚本原来写着某一台机器的绝对路径，仓库的约定不允许；怎么改？ | 已定：已改（2026-12-25）：两个文件里不再有路径，位置来自环境变量或 `~/.config/import-media/env`（DSGN-B） | cicidi | no |
 | QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | 已定（2026-12-26）：两篇都补上了，只写 design、git 历史和 SKILL.md 里有记录的事；用户当初的原话和理由没有找到，写 UNKNOWN。skill 提交进仓库是用户 2026-12-25 决定的（ARD-D） | cicidi | no |
-| QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 读位置和 Takeout 选包有自动测试（`tests/test_import_media.py`）。留着：从相机复制的那部分要接上相机才能测 | cicidi | no |
+| QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 复制、核对和清单现在有自动测试，用文件夹代替相机和 Drive（`tests/test_import_media.py`）。留着：通过 MTP 找到并读真的相机，要接上相机才能测 | cicidi | no |
 | QUES-D | 两个分支 SKILL.md 没有写怎么走：`lsusb` 看得到设备而脚本仍找不到相机；Takeout 的剩余空间不够。要不要补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：补上。看得到设备：请用户确认 MTP 并重新插，再由用户选重试、读卡器或不导（DSGN-D）。空间不够：不真跑，告诉用户差多少（DSGN-F） | cicidi | no |
 | QUES-E | 一次导入，GoPro 和 Takeout 两个来源要不要都跑？`SKILL.md` 第 79 行 "### 2. GoPro" 和第 96 行 "### 3. Google Takeout" 依次排着，没有说什么时候只跑一个；脚本每次只收 `gopro` 或 `takeout` 中的一个（`import_media.py` 第 314 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：用户点名哪个就只跑哪个；要做定期导入而没有点名时两个都跑，没接相机时按 DSGN-D 问用户（DSGN-A） | cicidi | no |
 | QUES-F | Takeout 的试跑和真跑数的不是同一批 zip，要不要改脚本？试跑只列 `zips/` 里还没有的包（`import_media.py` 第 282、285 到 287 行）；真跑把全部 `takeout-*.zip` 交给 `rclone copy --immutable`（第 291 到 292 行），最后一行的 `downloaded` 仍是开头算的那个数（第 308 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：改了脚本。试跑和真跑现在用同一批包：Drive 上有、`zips/` 里还没有的那些；没有要下载的就不运行 `rclone copy`。2026-12-25 用本地文件夹代替 Drive 试过。代价：本地已有的 zip 和 Drive 上的不一样时，脚本不会发现 | cicidi | no |
@@ -583,12 +612,14 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-25 | 初版：按 SKILL.md 和 import_media.py 反写出 import-media 的 design；流程图在 Flow 一节 |
-| 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
-| 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
-| 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
-| 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |
-| 2026-12-26 | 脚本路径改用插件目录（skill-factory 的 ARD-O） |
-| 2026-12-26 | 补上 PRD 和 decision-history，各条款引用它们的编号；QUES-B 已定（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-25 | 初版：按 SKILL.md 和 import_media.py 反写出 import-media 的 design；流程图在 Flow 一节 |
+| — | 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
+| — | 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
+| — | 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
+| — | 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |
+| — | 2026-12-26 | 脚本路径改用插件目录（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | 已有的文件要大小和 CRC-32 都相同才跳过；坏的 zip 和坏的条目只算自己失败；没下载到的包和读不了的文件夹算失败；先记清单再改成最终名字；没有装的程序会说出来；配置值可以带引号；复制和清单有了自动测试（QUES-C） |
+| — | 2026-12-26 | 补上 PRD 和 decision-history，各条款引用它们的编号；QUES-B 已定（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

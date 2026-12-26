@@ -411,12 +411,12 @@
 <td>定时运行只出清单</td>
 <td>定时任务的配置里只有扫描命令；让它跑一次，前后所有文件的校验和一样，只多了一份清单</td>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a></td>
-<td>未跑</td>
+<td>通过 2026-12-26</td>
 </tr>
 </tbody></table></div>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
-<li><a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-Z">TST-Z</a> 到 <a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AF">TST-AF</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>：impl-plan 的 <a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-A">IMPL-A</a> 做完就能跑。</li>
+<li><a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-Z">TST-Z</a> 到 <a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AF">TST-AF</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AL">TST-AL</a>：impl-plan 的 <a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-A">IMPL-A</a> 做完就能跑。</li>
 <li><a class="id-ref" href="#TST-R">TST-R</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-D">IMPL-D</a> 做完以后跑，和上一步谁先谁后都行。</li>
 <li><a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-C">IMPL-C</a> 做完以后跑。每个场景跑三次，人对照上表来判。</li>
@@ -487,28 +487,44 @@
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
+<th>Version</th>
 <th>Date</th>
 <th>Change</th>
 </tr></thead><tbody>
 <tr>
+<td>—</td>
 <td>2026-12-14</td>
 <td>加“结果”一列；<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a> 还没跑</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-12</td>
 <td>初版：<a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-T">TST-T</a>（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a> 到 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-I">ARD-I</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>新增 <a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>：回收目录（<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>）</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>第二轮审查后：新增 <a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>；<a class="id-ref" href="#TST-W">TST-W</a> 要核对跳过的原因；<a class="id-ref" href="#TST-AB">TST-AB</a> 用假的 <code>gh</code>；执行一组预先填好“内容已读”</td>
 </tr>
 <tr>
+<td>—</td>
 <td>2026-12-13</td>
 <td>独立审查后：新增 <a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-AG">TST-AG</a>；<a class="id-ref" href="#TST-H">TST-H</a> 改成同名文件都留；<a class="id-ref" href="#TST-Q">TST-Q</a> 移到扫描一组；<a class="id-ref" href="#TST-O">TST-O</a> 改成由执行脚本裁剪</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#TST-AL">TST-AL</a>：重复的两份里有一份已提交（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）；执行顺序也加上它</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>2026-12-26</td>
+<td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

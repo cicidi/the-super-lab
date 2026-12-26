@@ -94,7 +94,7 @@
 </tr>
 <tr>
 <td>skill 文件的格式规则</td>
-<td>skill-factory 和它的子 feature skill-builder（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-K">ARD-K</a> 到 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-N">ARD-N</a>；skill-factory 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-I">ARD-I</a>、<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-J">ARD-J</a>）</td>
+<td>skill-factory 和它的子 feature skill-builder（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-K">ARD-K</a> 到 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-N">ARD-N</a>；skill-factory 的 <a class="id-ref" href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>、<a class="id-ref" href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）</td>
 <td><code>check_skills.py</code> 的运行约定（闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-W">DSGN-W</a>）</td>
 </tr>
 <tr>
@@ -127,9 +127,9 @@
 <p>本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 <a class="id-ref" href="spec-checks-design.html#QUES-N">QUES-N</a>。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>下面这些做法对三个分篇里的 Python 工具成立，例外在句子里点了名。它们是从代码读出来的；有决策记录的，在<a href="../decision-history/spec-checks-decision-history.html">决策记录</a>里有链接。</p>
-<p>每个工具是一个 Python 文件，放在 <code>tools/</code> 下；spec-review 案例的检查放在 <code>skills/spec-review/tests/</code> 下。 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。 有两个例外：提交闸门工具和钩子问 git 当前目录属于哪个仓库。</p>
+<p>每个工具是一个 Python 文件，放在 <code>tools/</code> 下；spec-review 案例的检查放在 <code>skills/spec-review/tests/</code> 下。 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。 例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、<code>check_site_reachable.py</code>、提交闸门工具（<code>check_commit_gates.py</code>，提交时查提交说明）和钩子，它们默认作用在当前目录所在的仓库上（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）。</p>
 <p>Python 工具用退出码表示结果：0 是通过，1 是失败。 有两个例外：<code>check_commit_gates.py</code> 还用 2，表示命令行写错；<code>tst_a_registry_stats.py</code> 只报告数字，退出码永远是 0。 成批的问题打印在标准输出（程序放正常结果的输出通道）里；小检查的一句话原因打印在标准错误（放出错信息的通道）里。</p>
-<p>工具依赖的东西很少。 全部需要 Python 3；CI 用 Python 3.12，没有文件写明最低版本：UNKNOWN，要问 cicidi 最低支持到哪个版本。 有 11 个工具需要 PyYAML（读写 YAML 文件的 Python 包）。 8 个直接导入它：<code>check_skills.py</code>、<code>judge_claude.py</code>、<code>render_eval_report.py</code>、<code>run_gold_ref.py</code>、<code>run_readability.py</code>、<code>score_eval.py</code>、<code>tst_a_anchor_check.py</code> 和 <code>tst_a_scan_must_registry.py</code>。 3 个是间接需要：<code>score_run.py</code> 导入 <code>score_eval</code>；<code>run_gold_eval.py</code> 在第一次模型调用之后导入 <code>score_run</code>；<code>tst_a_registry_stats.py</code> 会启动扫描器。 测试需要 pytest（Python 的测试运行器）。 调用模型都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 去启动 <code>claude</code> 命令行，不依赖任何厂商的库（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）。 工具自己不读 API 密钥，只把运行时的环境变量原样交给命令行；命令行用哪个凭据是 UNKNOWN，见评测分篇的 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-Q">DSGN-Q</a>。</p>
+<p>工具依赖的东西很少。 全部需要 Python 3；CI 用 Python 3.12，没有文件写明最低版本：UNKNOWN，要问 cicidi 最低支持到哪个版本。 有 12 个工具需要 PyYAML（读写 YAML 文件的 Python 包）。 9 个直接导入它：<code>check_skills.py</code>、<code>judge_claude.py</code>、<code>render_eval_report.py</code>、<code>run_gold_ref.py</code>、<code>run_judged_cases.py</code>、<code>run_readability.py</code>、<code>score_eval.py</code>、<code>tst_a_anchor_check.py</code> 和 <code>tst_a_scan_must_registry.py</code>。 3 个是间接需要：<code>score_run.py</code> 导入 <code>score_eval</code>；<code>run_gold_eval.py</code> 在第一次模型调用之后导入 <code>score_run</code>；<code>tst_a_registry_stats.py</code> 会启动扫描器。 测试需要 pytest（Python 的测试运行器）。 调用模型都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 去启动 <code>claude</code> 命令行，不依赖任何厂商的库（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）。 工具自己不读 API 密钥，只把运行时的环境变量原样交给命令行；命令行用哪个凭据是 UNKNOWN，见评测分篇的 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-Q">DSGN-Q</a>。</p>
 <p>大多数工具只读。会写文件的名单很短，下表是全部；<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-M">PRD-M</a> 说的「名单」就是它。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>谁写</th>
@@ -142,6 +142,10 @@
 <tr>
 <td><code>run_gold_eval.py</code></td>
 <td><code>skills/spec-organize/tests/runs/</code> 下生成的 spec，被 git 忽略</td>
+</tr>
+<tr>
+<td><code>run_judged_cases.py</code></td>
+<td><code>skills/spec-organize/tests/runs/</code> 下生成的 spec 和结果，被 git 忽略</td>
 </tr>
 <tr>
 <td><code>run_readability.py --out</code></td>
@@ -167,7 +171,7 @@
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>这些工具由放在它们旁边的样例和 pytest 文件测试，这是 SDD 给它所有测试定的做法（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-q">SDD 的 ARD-Q</a>）。 本 feature 各条需求的用例在 <a href="../test-plan/spec-checks-test-plan.html">test-plan</a> 和它的<a href="../test-plan/spec-checks-test-plan-tooling.html">工具分篇</a>里。</p>
 <p>有三个做法决定了这些测试的样子。 第一，没有测试调用模型：可读性的测试用内置的替身，判分的测试只测计票。 第二，需要 git 仓库的测试在临时目录里自己建一个；共用的设置文件 <code>conftest.py</code> 先清掉 git 的环境变量，这样的测试就碰不到真的仓库（闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-T">DSGN-T</a>）。 第三，读生成结果的测试在结果目录不存在时跳过自己，因为那个目录从不提交。</p>
-<p>CI 只跑这些测试的一部分（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>）。</p>
+<p>CI 经机械闸门跑全部这些测试（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>评测和文档标准的术语在 <a href="../../../design/spec-driven-development-design.html#glossary">SDD 的术语表</a>里；本设计每个分篇用到的词，在第一次出现的地方解释。</p>
 <p>PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。 标准不允许编号里有数字，而编号又不能改名，所以它们原样保留，检查也不报它们（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。 新的需求编号接着用字母，并跳过 F 和 N，这样新编号不会被看成旧编号的前半截。</p>
@@ -178,7 +182,7 @@
 <li>只把提交前的两条规则写在 skill 的文字里。SDD 发现这样执行得不稳定，才改成由钩子检查；它放弃的另一个方案是钩子只提醒不拦（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>）。</li>
 <li>判分跑 3 次。同样的内容出现过一次结论翻转，SDD 改成 5 次；它放弃的方案是 5 次都一致才算通过，以及换更贵的模型（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）。</li>
 <li>判分换成别家的模型，或者去掉判分。SDD 选了经 <code>claude</code> CLI 调用 Claude Haiku（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）。</li>
-<li>每个用到检查脚本和建站脚本的仓库各复制一份。SDD 放弃了它（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>）；替代的做法还没做。</li>
+<li>每个用到检查脚本和建站脚本的仓库各复制一份。SDD 放弃了它，改为运行随 plugin 安装的那一份（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>、<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）。</li>
 <li>沿用旧的 skill 测试 shell 脚本。skill-factory 的子 feature skill-builder 放弃了它，因为它指向一个已经不存在的目录（那里的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-K">ARD-K</a>）。</li>
 <li>继续用 GitHub Pages 发布网站。SDD 放弃了它（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a>）。</li>
 </ul>
@@ -235,14 +239,14 @@
 <td>清单是已提交的文件，<code>git diff</code> 看得到改动，git 也能恢复</td>
 </tr>
 <tr>
-<td>一份新鲜的结论文件里记着「不通过」</td>
-<td>CI 仍然是绿的，因为闸门只比指纹</td>
-<td><code>verify_gates.py</code> 和完整的 pytest 运行会在这上面失败，但它们都不在 CI 里（<a class="id-ref" href="spec-checks-design.html#QUES-H">QUES-H</a>）</td>
+<td>10 条标注的结论里有没通过的</td>
+<td>CI 仍然是绿的，因为 <code>score_eval.py</code> 只在 <span class="lvl lvl--must">MUST</span> 规则没通过时失败</td>
+<td>pre-push 钩子刷新结论时会停下，让人核对（闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-T">DSGN-T</a>）</td>
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <ul>
-<li>一个克隆里的钩子用 <code>git config --unset core.hooksPath</code> 关掉；用 <code>git commit --no-verify</code> 或 <code>git push --no-verify</code> 跳过一次。</li>
+<li>一个克隆里的钩子用 <code>git config --unset core.hooksPath</code> 关掉；别的仓库里用 <code>enable_commit_hook.sh</code> 打开的钩子，删掉它写的那个文件就关掉；用 <code>git commit --no-verify</code> 或 <code>git push --no-verify</code> 跳过一次。</li>
 <li>一个 workflow 可以通过删掉或停用 <code>.github/workflows/</code> 下它的文件来停掉。</li>
 <li>pre-push 钩子建的结论提交是一个普通的提交：可以 revert，结论文件也可以重新运行判分脚本生成。</li>
 <li>生成的 spec 和报告被 git 忽略，随时可以删。</li>
@@ -274,6 +278,21 @@
 <td>0.4</td>
 <td>2026-12-26</td>
 <td>去掉 PRD 入口里已删的几条需求，spec-review 一行链到它自己的 spec（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-26</td>
+<td>工具怎么找仓库、别的仓库怎么用和怎么关钩子（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）</td>
+</tr>
+<tr>
+<td>0.5.1</td>
+<td>2026-12-26</td>
+<td>机械闸门跑全部测试、看 <span class="lvl lvl--must">MUST</span> 结论以后，改掉两处过时的话</td>
+</tr>
+<tr>
+<td>0.5.2</td>
+<td>2026-12-26</td>
+<td>会写文件的工具和需要 PyYAML 的工具各加上 <code>run_judged_cases.py</code></td>
 </tr>
 </tbody></table></div>
       </div>

@@ -75,6 +75,9 @@ left as written (a copied install), use the folder the skills were copied into.
 Run only the source the user names. When the user asks for the regular import and
 names no source, run both: GoPro first, then Takeout.
 
+When the script stops with `gio is not installed` or `rclone is not installed`, tell the user
+which program is missing and stop.
+
 ### 1. Check the destination
 
 Run `findmnt --target <IMPORT_MEDIA_DATA>`, with the data directory from the
@@ -133,7 +136,8 @@ Each run:
    downloads the new zips, then extracts each one once (a `.extracted` marker
    is written next to a zip that extracted without failures).
 4. Read the last line of the run. `failed_files=0` is required before
-   reporting success.
+   reporting success. A zip that is damaged is not downloaded again while it is in
+   `zips/`: ask the user to move it away, then run again.
 
 ### 4. Report
 
