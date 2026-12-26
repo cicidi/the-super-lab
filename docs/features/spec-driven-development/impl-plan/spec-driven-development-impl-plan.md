@@ -550,7 +550,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AU — 流程图代码不计入行数上限
 
-**状态：** 进行中
+**状态：** 已完成 2026-12-25（the-super-lab PR #33）
 
 **目标：** `skills/spec-organize/tests/checks/size.py` 数行数时跳过 Mermaid 流程图代码块（ARD-DH，认法见 document-standard 的 DSGN-B）；`SPEC-STANDARD.md` 的 Size 和 Figures 两节写上这条和 Flow 一节的例外（ARD-DI）。
 
@@ -562,7 +562,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AV — 未决问题清单放入口 design，表不计入行数上限
 
-**状态：** 进行中
+**状态：** 已完成 2026-12-25（the-super-lab PR #36）
 
 **目标：** `checks/size.py` 数行数时跳过 `## Open Questions` 一节里表格的行；`checks/open_questions.py` 报不在入口 design 里的未决问题表；规则写进 `SPEC-STANDARD.md`、document-standard 的 design 和 PRD-D；quality-automation、discovery-research、downstream-delivery 三个 feature 的清单搬进入口 design（ARD-DJ）。
 
