@@ -50,7 +50,7 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一层：字幕接口。</strong> 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>）。 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 第二层 a：音频加 Whisper。</strong> 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 <code>base</code> 模型转写，有显卡就用显卡（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 第三层：只用元数据。</strong> 前面都失败时，只用 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓到的信息写总结，不出文字稿（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 精校。</strong> 把原始转写、标题、描述、评论、频道主题一起交给 LLM，要求按上下文改正听错的术语（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 规则：不改说话人的观点；不加原文没有的内容；拿不准的改动用方括号标出；保留时间戳；输出纯文本。 第一层和第二层的结果都必须经过这一步，原始输出不能当最终文字稿（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 结构化总结。</strong> 从精校后的文字稿（第三层时从元数据）写出五块：一句话核心观点、3 到 7 条要点、目标观众、可操作建议、值得引用的话或数据（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。</p>
@@ -100,7 +100,7 @@ flowchart TD
   sparse{&quot;Tier 2a 转出来的内容很少吗？&quot;}
   subs{&quot;已知画面上有重要文字或烧录字幕，&lt;br/&gt;或者用户确认有烧录字幕吗？&quot;}
   noB[&quot;不要尝试 Tier 2b&quot;]
-  b1[[&quot;Tier 2b 1. 下载一段视频；用 ffmpeg 按间隔&lt;br/&gt;抽帧（每 10 秒一帧），&lt;br/&gt;不要对每一帧都跑 OCR&quot;]]
+  b1[[&quot;Tier 2b 1. 用 yt-dlp 下载视频；用 ffmpeg 按间隔&lt;br/&gt;抽帧（每 10 秒一帧），&lt;br/&gt;不要对每一帧都跑 OCR&quot;]]
   b2[[&quot;Tier 2b 2. 对每一帧跑 easyocr&lt;br/&gt;（中文和英文）&quot;]]
   both{&quot;Whisper 的输出和 OCR 的文字&lt;br/&gt;都有吗？&quot;}
   b3[&quot;Tier 2b 3. 把 OCR 的文字&lt;br/&gt;和 Whisper 的输出合并&quot;]
@@ -199,7 +199,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只读网页上的标题、描述和评论：首版这样做，约 5 分钟后被三层转写取代（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 只靠 yt-dlp 下载字幕：agent 实测后发现很多视频没有字幕，改用字幕接口加 Whisper 退路（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 直接用 Whisper 或 OCR 的原始输出：被否决，改为必须精校（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>Whisper 的 <code>base</code> 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。 示例代码也对不上：yt-dlp 输出 <code>/tmp/yt_audio_&lt;id&gt;.mp3</code>，Whisper 却读 <code>/tmp/yt_audio.mp3</code>；第二层 b 要的视频文件没有给下载命令。</p>
+<p>Whisper 的 <code>base</code> 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -327,6 +327,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-C">QUES-C</a>、D、F、H、I、J 已定，<a class="id-ref" href="#QUES-A">QUES-A</a>、B、E、G 写明为什么留着；<a class="id-ref" href="#DSGN-A">DSGN-A</a>、D、F、H、J、K、Flow 和 <code>SKILL.md</code> 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><code>SKILL.md</code> 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条</td>
 </tr>
 </tbody></table></div>
       </div>

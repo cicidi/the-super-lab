@@ -328,7 +328,7 @@ flowchart TD
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>walter-worker 会话开始时的 hook 还在旧目录 <code>raw/state/spec-ticket/issues/</code> 下数本机工单，要不要改到 <code>~/.coworker/tracker/</code>（<a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>）？</td>
-<td>未定；walter-worker 的 commit <code>9261347</code> 仍是旧目录。留着：要改的是 walter-worker 的代码，不在本仓库</td>
+<td>已定（agent 按用户 2026-12-25「把剩下的几处小活也做完」定）：要改。改动在 cicidi/walter-worker#167，合并以后生效；它按会话的 feature 读 <code>~/.coworker/tracker/&lt;f&gt;/issues/</code> 下的 <code>IMPL-*</code> 和 <code>TICKET-*</code></td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -414,6 +414,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-D">QUES-D</a> 早已回答，答案前标上「已定」；<a class="id-ref" href="#QUES-E">QUES-E</a> 按 walter-worker 的 commit <code>9261347</code> 重新核对，仍留着；分篇里 Jira 一行按 <a class="id-ref" href="#QUES-F">QUES-F</a> 改（agent 核对，没有新的决定）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-E">QUES-E</a> 已定：hook 改读本机 tracker 目录，改动在 cicidi/walter-worker#167</td>
 </tr>
 </tbody></table></div>
       </div>

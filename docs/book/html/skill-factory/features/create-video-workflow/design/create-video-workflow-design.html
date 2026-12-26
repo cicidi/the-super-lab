@@ -50,7 +50,7 @@
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 1 素材摄入和检查点 1。</strong> 输入可以是 markdown、PDF、网页、YouTube 链接、GitHub 仓库或公司内部文档（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-A">PRD-A</a>）。 每种都抽成文字，合并进 <code>source_material.md</code>。付费墙、死链、无声视频这类读不了的，记进 gaps 一节，问用户怎么办。 音频交给 <code>transcribe-audio</code>；视频先用 ffmpeg 抽音轨再转；没有字幕的 YouTube 先下载音频（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-P">ARD-P</a>）。 检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。还有没确认的缺口时，列出来再问；用户给了替代来源，就当新来源重新导入。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 2 内容大纲。</strong> 大纲不套模板，不强制 6 个场景；可以是 2 张幻灯片、1 段视频或 3 节文档（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 每个内容单元写明类型、主题、要点和大致长度，存为 <code>content_plan.md</code>，交给用户确认。 用户反复否定时，退回&quot;开头、主体、结尾&quot;的线性结构，留给 Phase 3 细化。不再问用户要不要模板（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a>，见 <a class="id-ref" href="#QUES-C">QUES-C</a>）。 大纲没有覆盖 Goal 时，说出缺哪一点，改完再给用户看。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 3 文稿与 spec，检查点 2。</strong> <code>transcript.md</code> 是给人听和看的文稿，不是学术文章（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-C">PRD-C</a>）。 语气按渠道分五种：YouTube 像博主聊天，抖音短而有钩子，公司内部专业清楚，会议演讲配合幻灯片，GitHub demo 偏技术演示。 <code>spec.json</code> 每个内容单元一条，是 Phase 4 的输入（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。字段有类型、文稿片段、屏幕文字、画面描述、配音 <code>voiceover</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-M">PRD-M</a>）。 还有 <code>engine</code>，按单元类型选 seedance、gemini、chatgpt 或 ffmpeg，以及输出尺寸 <code>format</code>（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-D">PRD-D</a>）。 检查点 2：用户逐段改文稿，检查 spec 是否覆盖每个单元。 对 Goal 没有帮助的单元在这里标出来，由用户决定留还是删；语气或覆盖不合格时改好再展示一次。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 4 资源生成，检查点 3。</strong> 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。 能并行的都并行（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-L">PRD-L</a>）。 产物放在 <code>output/&lt;type&gt;/</code>，进度记在 <code>gen_status.json</code>。失败时重试、跳过或换简化 prompt。 检查点 3：用户逐个看视频、图片和文档，可以说&quot;重做第 N 个场景&quot;。既没生成、失败也没记录的素材，先补记再展示。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 4 资源生成，检查点 3。</strong> 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-E">PRD-E</a>）。 这些脚本不读 <code>spec.json</code>，只读自己的 <code>metadata.json</code>。所以先把视频单元写成一段 idea 交给 <code>gen_narrative.py</code> 和 <code>gen_scenes.py</code>，再逐个场景和 spec 核对，改对以后才生成图片。 模板的场景数是固定的（现有两个模板都是 6 个），和视频单元数对不上时，由用户定哪些单元合并、哪些场景跳过。 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-Q">ARD-Q</a>）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。 能并行的都并行（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-L">PRD-L</a>）。 产物放在 <code>output/&lt;type&gt;/</code>，进度记在 <code>gen_status.json</code>。失败时重试、跳过或换简化 prompt。 检查点 3：用户逐个看视频、图片和文档，可以说&quot;重做第 N 个场景&quot;。既没生成、失败也没记录的素材，先补记再展示。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Phase 5 合成。</strong> 视频用 <code>concat.sh</code> 统一格式后拼接；幻灯片编成一个演示文件（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-F">PRD-F</a>）。 markdown 里插入图片和视频的链接或占位符；网站把页面和资源连起来。 多格式时打成一个目录，放在 <code>output/final/</code>，并写一个 README 列出所有产物。核实不通过时，按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 的出错做法停下。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Phase 6 听众 agent 验收，检查点 4。</strong> 听众 agent 是另起的一个 AI 实例，按 Phase 0 的听众画像设定（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 它要能读文字、看视频、听音频，写出观后感和一句话总结，存为 <code>audience_review.md</code>。 看视频的做法是用 ffmpeg 每 2 秒抽一帧来看，声音交给 transcribe-audio 转成文字来读；观后感里要写明看的是静帧和文字，没有判断动作和语调（<a class="id-ref" href="#QUES-E">QUES-E</a>）。 总结和 Goal 不一致时，按原因找出该回哪个阶段：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。 Phase 6 自己不回退：回不回由用户在检查点 4 决定（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-E">ARD-E</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-C">ARD-C</a>；PRD 的第三条 User Story）。 检查点 4：把观后感、总结和 Goal 并排给用户，用户选通过或修改。 用户选通过、总结却和 Goal 不一致时，说明差距再问一次，用户仍要发布才往下走。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Phase 7 发布。</strong> 按渠道发布：YouTube 和抖音走平台 API，内部文档推到 Confluence 或 Notion，GitHub 推代码并建 release，网站部署到托管平台（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-J">PRD-J</a>）。 写 <code>release_notes.md</code> 记录发了什么、发到哪、何时、链接，并逐个确认链接能打开。打不开的记为&quot;未确认上线&quot;，交给用户处理，不自动再发一次。 没有 API 时导出文件并附手动上传说明；API 失败重试一次，再转人工。</p>
@@ -270,12 +270,17 @@ flowchart TD
   start([&quot;开始：Phase 4：生成素材&quot;])
   e1{&quot;1. 对 spec.json 里的每个单元：&lt;br/&gt;是哪一种？&quot;}
   gapV[/&quot;Paths，已知缺口：运行任何脚本之前，告诉&lt;br/&gt;用户要建一个运行文件夹（复制 hvg 脚本，&lt;br/&gt;链接 projects 和 .env）；用户同意才建，&lt;br/&gt;不同意就按 Error Handling 停下&quot;/]
-  vid[[&quot;现有工具链：gen_narrative.py、&lt;br/&gt;gen_scenes.py、gen_images.py、&lt;br/&gt;gen_videos.py、poll_tasks.py&quot;]]
+  vcount{&quot;视频单元数和模板的&lt;br/&gt;场景数一样吗？&quot;}
+  vmap[/&quot;和用户商定：哪些单元合并，&lt;br/&gt;哪些场景跳过&quot;/]
+  vmeta[[&quot;把视频单元写成一段 idea，运行&lt;br/&gt;gen_narrative.py、gen_scenes.py，&lt;br/&gt;得到各场景的 metadata.json&quot;]]
+  vsame{&quot;各场景的配音、屏幕文字、画面&lt;br/&gt;和 spec.json 一致吗？&quot;}
+  vfix[&quot;改对场景的 metadata.json&quot;]
+  vid[[&quot;gen_images.py、&lt;br/&gt;gen_videos.py、poll_tasks.py&quot;]]
   vfail{&quot;Seedance 失败了吗？&quot;}
   vfb[&quot;重试、跳过这个场景，&lt;br/&gt;或标记为手动重做&quot;]
-  imgHow{&quot;单独跑脚本，还是直接调用&lt;br/&gt;所选引擎的 API？&quot;}
+  imgHow{&quot;这张图属于已有 metadata.json&lt;br/&gt;的场景吗？&quot;}
   gapI[/&quot;Paths，已知缺口：和 video 一样，&lt;br/&gt;用户同意才建运行文件夹&quot;/]
-  img[[&quot;单独运行 scripts/gen_images.py&quot;]]
+  img[[&quot;对这个场景运行&lt;br/&gt;scripts/gen_images.py&quot;]]
   imgApi[&quot;直接调用所选引擎的 API&quot;]
   ifail{&quot;图片生成失败了吗？&quot;}
   ifb[&quot;调整 prompt 后重试，&lt;br/&gt;或退回用占位图&quot;]
@@ -299,13 +304,20 @@ flowchart TD
   e1 --&gt;|&quot;markdown&quot;| sw
   e1 --&gt;|&quot;website&quot;| web
   e1 --&gt;|&quot;animation&quot;| anim
-  gapV --&gt; vid
+  gapV --&gt; vcount
+  vcount --&gt;|&quot;是&quot;| vmeta
+  vcount --&gt;|&quot;否&quot;| vmap
+  vmap --&gt; vmeta
+  vmeta --&gt; vsame
+  vsame --&gt;|&quot;是&quot;| vid
+  vsame --&gt;|&quot;否&quot;| vfix
+  vfix --&gt; vid
   vid --&gt; vfail
   vfail --&gt;|&quot;是&quot;| vfb
   vfail --&gt;|&quot;否&quot;| e2
   vfb --&gt; e2
-  imgHow --&gt;|&quot;单独跑脚本&quot;| gapI
-  imgHow --&gt;|&quot;直接调用 API&quot;| imgApi
+  imgHow --&gt;|&quot;是&quot;| gapI
+  imgHow --&gt;|&quot;否&quot;| imgApi
   gapI --&gt; img
   img --&gt; ifail
   imgApi --&gt; ifail
@@ -643,6 +655,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent 定，用户没有逐条确认：补上图里没有写的分支，<a class="id-ref" href="#QUES-C">QUES-C</a>、E、F、G、H、I 已定；<a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 H、J 和 <code>SKILL.md</code> 同步改，<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-N">PRD-N</a> 加注</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a> 和 Phase 4 的图写明 hvg 脚本不读 <code>spec.json</code>，怎么把视频单元交给它们、生成图片前怎么核对；单张图只有属于已有场景时才跑脚本。对着 hvg 的 <code>scripts/</code> 读出来的，没有付费跑过；<code>SKILL.md</code> 同步改（agent 定）</td>
 </tr>
 </tbody></table></div>
       </div>

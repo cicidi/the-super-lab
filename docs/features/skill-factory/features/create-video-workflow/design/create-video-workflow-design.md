@@ -65,6 +65,8 @@ Phase 1 遇到音频时，用 `transcribe-audio` 转文字（ARD-P）。
 对 Goal 没有帮助的单元在这里标出来，由用户决定留还是删；语气或覆盖不合格时改好再展示一次。
 
 **DSGN-E Phase 4 资源生成，检查点 3。** 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（PRD-E）。
+这些脚本不读 `spec.json`，只读自己的 `metadata.json`。所以先把视频单元写成一段 idea 交给 `gen_narrative.py` 和 `gen_scenes.py`，再逐个场景和 spec 核对，改对以后才生成图片。
+模板的场景数是固定的（现有两个模板都是 6 个），和视频单元数对不上时，由用户定哪些单元合并、哪些场景跳过。
 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（PRD-G、ARD-Q）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。
 能并行的都并行（PRD-F）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（PRD-L）。
 产物放在 `output/<type>/`，进度记在 `gen_status.json`。失败时重试、跳过或换简化 prompt。
@@ -340,12 +342,17 @@ flowchart TD
   start(["开始：Phase 4：生成素材"])
   e1{"1. 对 spec.json 里的每个单元：<br/>是哪一种？"}
   gapV[/"Paths，已知缺口：运行任何脚本之前，告诉<br/>用户要建一个运行文件夹（复制 hvg 脚本，<br/>链接 projects 和 .env）；用户同意才建，<br/>不同意就按 Error Handling 停下"/]
-  vid[["现有工具链：gen_narrative.py、<br/>gen_scenes.py、gen_images.py、<br/>gen_videos.py、poll_tasks.py"]]
+  vcount{"视频单元数和模板的<br/>场景数一样吗？"}
+  vmap[/"和用户商定：哪些单元合并，<br/>哪些场景跳过"/]
+  vmeta[["把视频单元写成一段 idea，运行<br/>gen_narrative.py、gen_scenes.py，<br/>得到各场景的 metadata.json"]]
+  vsame{"各场景的配音、屏幕文字、画面<br/>和 spec.json 一致吗？"}
+  vfix["改对场景的 metadata.json"]
+  vid[["gen_images.py、<br/>gen_videos.py、poll_tasks.py"]]
   vfail{"Seedance 失败了吗？"}
   vfb["重试、跳过这个场景，<br/>或标记为手动重做"]
-  imgHow{"单独跑脚本，还是直接调用<br/>所选引擎的 API？"}
+  imgHow{"这张图属于已有 metadata.json<br/>的场景吗？"}
   gapI[/"Paths，已知缺口：和 video 一样，<br/>用户同意才建运行文件夹"/]
-  img[["单独运行 scripts/gen_images.py"]]
+  img[["对这个场景运行<br/>scripts/gen_images.py"]]
   imgApi["直接调用所选引擎的 API"]
   ifail{"图片生成失败了吗？"}
   ifb["调整 prompt 后重试，<br/>或退回用占位图"]
@@ -369,13 +376,20 @@ flowchart TD
   e1 -->|"markdown"| sw
   e1 -->|"website"| web
   e1 -->|"animation"| anim
-  gapV --> vid
+  gapV --> vcount
+  vcount -->|"是"| vmeta
+  vcount -->|"否"| vmap
+  vmap --> vmeta
+  vmeta --> vsame
+  vsame -->|"是"| vid
+  vsame -->|"否"| vfix
+  vfix --> vid
   vid --> vfail
   vfail -->|"是"| vfb
   vfail -->|"否"| e2
   vfb --> e2
-  imgHow -->|"单独跑脚本"| gapI
-  imgHow -->|"直接调用 API"| imgApi
+  imgHow -->|"是"| gapI
+  imgHow -->|"否"| imgApi
   gapI --> img
   img --> ifail
   imgApi --> ifail
@@ -675,3 +689,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | agent-job-tracker#94：DSGN-G 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（ARD-E）；`SKILL.md` 的 Quality Gates 按 DSGN-I 改成每个阶段一条；新增 QUES-H、QUES-I |
 | 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-C、E、F、G、H、I 已定；DSGN-A 到 H、J 和 `SKILL.md` 同步改，PRD-N 加注 |
+| 2026-12-25 | DSGN-E 和 Phase 4 的图写明 hvg 脚本不读 `spec.json`，怎么把视频单元交给它们、生成图片前怎么核对；单张图只有属于已有场景时才跑脚本。对着 hvg 的 `scripts/` 读出来的，没有付费跑过；`SKILL.md` 同步改（agent 定） |

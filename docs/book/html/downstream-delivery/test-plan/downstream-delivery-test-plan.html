@@ -33,34 +33,94 @@
       <div class="doc-body">
         <h2 id="downstream-delivery--test-plan">Downstream Delivery — Test Plan</h2>
 <h3 id="test-cases">Test Cases</h3>
+<p><code>Result</code> is the last real run and its date; <code>not run</code> means nobody has run the case.</p>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
+<th>Requirement</th>
 <th>Case</th>
-<th>Oracle</th>
+<th>How to run</th>
+<th>Expected</th>
+<th>Result</th>
 </tr></thead><tbody>
 <tr>
 <td><strong id="TST-A"><a id="tst-a"></a><a class="id-ref" href="#TST-A">TST-A</a></strong></td>
-<td>spec-write output after spec-ingest passes spec-organize lint</td>
-<td>run_spec_checks on sample</td>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-A">PRD-A</a>, PRD-N1</td>
+<td>Spec documents follow SPEC-STANDARD in path, name and format. The sample is every feature under <code>docs/features/</code> of this repository</td>
+<td><code>for d in docs/features/*/; do python3 tools/run_spec_checks.py &quot;$d&quot;; done</code></td>
+<td>0 findings for every feature</td>
+<td>pass 2026-12-25</td>
 </tr>
 <tr>
 <td><strong id="TST-B"><a id="tst-b"></a><a class="id-ref" href="#TST-B">TST-B</a></strong></td>
-<td>implement skill ends with one full test run and a code review</td>
-<td>SKILL.md</td>
+<td>PRD-F3</td>
+<td>implement ends with one full test run and a code review</td>
+<td>By hand: read <a class="id-ref" href="../design/downstream-delivery-design-skill-chain.html#DSGN-D">DSGN-D</a>, steps 7 and 8, in the <a href="../design/downstream-delivery-design-skill-chain.html">skill-chain part</a> against <a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a></td>
+<td>The skill has both steps, in that order</td>
+<td>pass 2026-12-25</td>
 </tr>
 <tr>
 <td><strong id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a></strong></td>
-<td>spec-ticket opens one ticket per IMPL</td>
-<td><a href="../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a></td>
+<td>PRD-F2</td>
+<td>spec-ticket opens one ticket per open IMPL</td>
+<td>By hand: run spec-ticket on <code>skills/spec-ticket/tests/fixtures/basic</code> with the local tracker, then <code>python3 tools/check_spec_ticket_fixture.py &lt;issues dir&gt; skills/spec-ticket/tests/fixtures/basic/expected.txt</code></td>
+<td>exit code 0</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><strong id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a></strong></td>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-A">PRD-A</a>, PRD-F1</td>
+<td>spec-ingest sorts a file into document types</td>
+<td>By hand: run spec-ingest on <a href="../../../../../skills/spec-ingest/tests/fixture-notes.md"><code>skills/spec-ingest/tests/fixture-notes.md</code></a> and compare its sort table with <a href="../../../../../skills/spec-ingest/tests/expected-routing.md"><code>expected-routing.md</code></a> in the same folder</td>
+<td>Every item goes to the expected document type</td>
+<td>not run</td>
+</tr>
+<tr>
+<td><strong id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a></strong></td>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-B">PRD-B</a></td>
+<td>implement works from one ticket, which stands for one <code>IMPL-*</code>, and writes the task&#x27;s state back to the impl-plan</td>
+<td>By hand: run implement on one ticket made by <a class="id-ref" href="#TST-C">TST-C</a></td>
+<td>Only that task is built; its state line in the impl-plan has the date</td>
+<td>not run</td>
 </tr>
 </tbody></table></div>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
-<li>Lint generated specs in fixture repo  </li>
-<li>Read <a class="id-ref" href="../design/downstream-delivery-design-skill-chain.html#DSGN-E">DSGN-E</a> of the skill-chain design part against the SKILL.md files  </li>
+<li><a class="id-ref" href="#TST-A">TST-A</a>: automated, also in CI.</li>
+<li><a class="id-ref" href="#TST-B">TST-B</a>: read after a change to implement.</li>
+<li><a class="id-ref" href="#TST-C">TST-C</a>, then <a class="id-ref" href="#TST-E">TST-E</a> on a ticket it made; <a class="id-ref" href="#TST-D">TST-D</a>: by hand, when the skill changes.</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
-<p>New specs from spec-write meet SPEC-STANDARD frontmatter + Change Log.</p>
+<p><a class="id-ref" href="#TST-A">TST-A</a> and <a class="id-ref" href="#TST-B">TST-B</a> pass. <a class="id-ref" href="#TST-C">TST-C</a> to <a class="id-ref" href="#TST-E">TST-E</a> do not block a release while they are <code>not run</code>.</p>
+<h3 id="traceability">Traceability</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Requirement</th>
+<th>Cases</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-A">PRD-A</a></td>
+<td><a class="id-ref" href="#TST-A">TST-A</a>, <a class="id-ref" href="#TST-D">TST-D</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-B">PRD-B</a></td>
+<td><a class="id-ref" href="#TST-E">TST-E</a></td>
+</tr>
+<tr>
+<td>PRD-F1</td>
+<td><a class="id-ref" href="#TST-D">TST-D</a></td>
+</tr>
+<tr>
+<td>PRD-F2</td>
+<td><a class="id-ref" href="#TST-C">TST-C</a></td>
+</tr>
+<tr>
+<td>PRD-F3</td>
+<td><a class="id-ref" href="#TST-B">TST-B</a></td>
+</tr>
+<tr>
+<td>PRD-N1</td>
+<td><a class="id-ref" href="#TST-A">TST-A</a></td>
+</tr>
+</tbody></table></div>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -81,6 +141,11 @@
 <td>0.3</td>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#TST-B">TST-B</a> follows the new PRD-F3, step 2 names <a class="id-ref" href="../design/downstream-delivery-design-skill-chain.html#DSGN-E">DSGN-E</a> (design <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-B">QUES-B</a>, <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-D">QUES-D</a>). Chosen by the agent</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>2026-12-25</td>
+<td>Requirement, how to run and result for each case; <a class="id-ref" href="#TST-A">TST-A</a> names its sample; new <a class="id-ref" href="#TST-D">TST-D</a>, <a class="id-ref" href="#TST-E">TST-E</a> and Traceability (impl-plan <a class="id-ref" href="../impl-plan/downstream-delivery-impl-plan.html#IMPL-G">IMPL-G</a>). Chosen by the agent</td>
 </tr>
 </tbody></table></div>
       </div>

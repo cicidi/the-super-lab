@@ -117,17 +117,19 @@ If no captions available, download audio and transcribe:
    ```python
    import whisper
    model = whisper.load_model("base")
-   result = model.transcribe("/tmp/yt_audio.mp3")
+   result = model.transcribe(f"/tmp/yt_audio_{video_id}.mp3")
    ```
 
 #### Tier 2b — Screenshots + OCR (burned-in subtitles)
 
 Some videos have hardcoded subtitles or important on-screen text:
 
-1. Download a video segment and extract frames at intervals:
+1. Download the video (720p is enough for OCR) and extract frames at intervals:
    ```
-   ffmpeg -i /tmp/yt_video.mp4 -vf "fps=1/10" -q:v 2 \
-     /tmp/yt_frames/frame_%04d.jpg
+   yt-dlp -f "bv*[height<=720][ext=mp4]/b[ext=mp4]" -o "/tmp/yt_video_%(id)s.mp4" <URL>
+   mkdir -p /tmp/yt_frames_<video_id>
+   ffmpeg -i /tmp/yt_video_<video_id>.mp4 -vf "fps=1/10" -q:v 2 \
+     /tmp/yt_frames_<video_id>/frame_%04d.jpg
    ```
 
 2. Run OCR on each frame:
