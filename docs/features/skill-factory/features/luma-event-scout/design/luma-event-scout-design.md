@@ -602,13 +602,14 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按已提交的 SKILL.md 写出 luma-event-scout 的 design，引用 PRD-A 到 PRD-P |
-| 2026-11-24 | QUES-C 记录代码块已闭合（ARD-N） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | MongoDB calendar 已由 commit be1052f 提交：改 DSGN-H 的个数、Further Notes、Drawbacks，QUES-G 有答案；开头写明核对到哪个 commit |
-| 2026-12-25 | agent-job-tracker#94：DSGN-M 和 Process 第 1 步的图改成先调接口（ARD-D），QUES-B 已答；新增 QUES-I |
-| 2026-12-25 | agent-job-tracker#94：`SKILL.md` 的 Anti-Patterns 两处改成和正文一致：付费活动不推荐（PRD-H），"Excluded" 改叫 "Strongly NOT Recommended"（ARD-I，commit 0a50040） |
-| 2026-12-25 | Flow 里 9 处「没有写」的分支都定了走法，QUES-A、C、F、H、I 已定，QUES-D、E 写明为什么留着；删掉 Strategy 1 里失效的 Playwright 下拉代码和它的图；DSGN-B 到 DSGN-F、DSGN-I、DSGN-L 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
-| 2026-12-26 | DSGN-I 和 Flow：时间换成太平洋时间；0b 在 0c 之前，之后再过滤一次（skill-factory 的 ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按已提交的 SKILL.md 写出 luma-event-scout 的 design，引用 PRD-A 到 PRD-P |
+| — | 2026-11-24 | QUES-C 记录代码块已闭合（ARD-N） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | MongoDB calendar 已由 commit be1052f 提交：改 DSGN-H 的个数、Further Notes、Drawbacks，QUES-G 有答案；开头写明核对到哪个 commit |
+| — | 2026-12-25 | agent-job-tracker#94：DSGN-M 和 Process 第 1 步的图改成先调接口（ARD-D），QUES-B 已答；新增 QUES-I |
+| — | 2026-12-25 | agent-job-tracker#94：`SKILL.md` 的 Anti-Patterns 两处改成和正文一致：付费活动不推荐（PRD-H），"Excluded" 改叫 "Strongly NOT Recommended"（ARD-I，commit 0a50040） |
+| — | 2026-12-25 | Flow 里 9 处「没有写」的分支都定了走法，QUES-A、C、F、H、I 已定，QUES-D、E 写明为什么留着；删掉 Strategy 1 里失效的 Playwright 下拉代码和它的图；DSGN-B 到 DSGN-F、DSGN-I、DSGN-L 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| — | 2026-12-26 | DSGN-I 和 Flow：时间换成太平洋时间；0b 在 0c 之前，之后再过滤一次（skill-factory 的 ARD-O） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

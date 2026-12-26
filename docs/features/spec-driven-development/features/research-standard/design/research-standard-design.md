@@ -336,12 +336,13 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 ## Change Log
 
-| 日期 | 改了什么 |
-|---|---|
-| 2026-11-26 | 新建：研究类题目的文档名、编号、必需章节、证据和预测闭环（ARD-CM） |
-| 2026-11-26 | 检查脚本已支持研究类文档：Testing Decisions 写明每条规则怎么检查，QUES-A 已解决（IMPL-AC、TST-AB） |
-| 2026-11-27 | 六处补充（ARD-CO）：判断的「确认」、预测的两行、证据的「来源级别」和更正办法、「支持的判断」一列可以不写、审查报告放哪里；QUES-C 已解决，新增 QUES-E |
-| 2026-11-27 | 审查后：写清六项各占一行、脚本怎么认出预测、来源级别的定义、sub-feature 预测的关联写法；改正过期的 IMPL、TST 指向和撤回办法 |
-| 2026-12-05 | Testing Decisions 加一行：Judgment Log 的顺序和附录条目由脚本检查（parent IMPL-AI） |
-| 2026-12-12 | 分工表后加一句：academic-research-skills 只用于个人课题（parent ARD-CV） |
-| 2026-12-26 | DSGN-F：网站的证据页列出引用每条证据的判断（parent IMPL-AE） |
+| 版本 | 日期 | 改了什么 |
+|------|---|---|
+| — | 2026-11-26 | 新建：研究类题目的文档名、编号、必需章节、证据和预测闭环（ARD-CM） |
+| — | 2026-11-26 | 检查脚本已支持研究类文档：Testing Decisions 写明每条规则怎么检查，QUES-A 已解决（IMPL-AC、TST-AB） |
+| — | 2026-11-27 | 六处补充（ARD-CO）：判断的「确认」、预测的两行、证据的「来源级别」和更正办法、「支持的判断」一列可以不写、审查报告放哪里；QUES-C 已解决，新增 QUES-E |
+| — | 2026-11-27 | 审查后：写清六项各占一行、脚本怎么认出预测、来源级别的定义、sub-feature 预测的关联写法；改正过期的 IMPL、TST 指向和撤回办法 |
+| — | 2026-12-05 | Testing Decisions 加一行：Judgment Log 的顺序和附录条目由脚本检查（parent IMPL-AI） |
+| — | 2026-12-12 | 分工表后加一句：academic-research-skills 只用于个人课题（parent ARD-CV） |
+| — | 2026-12-26 | DSGN-F：网站的证据页列出引用每条证据的判断（parent IMPL-AE） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

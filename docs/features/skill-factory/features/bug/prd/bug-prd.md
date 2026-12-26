@@ -98,13 +98,14 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 bug 的 PRD |
-| 2026-11-24 | PRD-C、D、F、H 的现状句改为已恢复（ARD-K、ARD-L、ARD-M） |
-| 2026-12-12 | 加 PRD-K：找根因交给 research，本 skill 只留 Report 和 Heal（ARD-O） |
-| 2026-12-12 | spec-review 后：Overview 注明找根因交给 research |
-| 2026-12-12 | find-unknowns 的 IMPL-C 实现：Overview 改成两条分支 |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-25 | PRD-H 和 Out of Scope 跟上 design 的 QUES-D、QUES-G：明确要求才注册 hook，功能请求由 Report 提。是 agent 的选择，不是用户定的 |
-| 2026-12-26 | 加 PRD-L（功能请求也用 Report 提，原来只写在 Out of Scope）和 PRD-M（纠正记录只留在本机）（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 bug 的 PRD |
+| — | 2026-11-24 | PRD-C、D、F、H 的现状句改为已恢复（ARD-K、ARD-L、ARD-M） |
+| — | 2026-12-12 | 加 PRD-K：找根因交给 research，本 skill 只留 Report 和 Heal（ARD-O） |
+| — | 2026-12-12 | spec-review 后：Overview 注明找根因交给 research |
+| — | 2026-12-12 | find-unknowns 的 IMPL-C 实现：Overview 改成两条分支 |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-25 | PRD-H 和 Out of Scope 跟上 design 的 QUES-D、QUES-G：明确要求才注册 hook，功能请求由 Report 提。是 agent 的选择，不是用户定的 |
+| — | 2026-12-26 | 加 PRD-L（功能请求也用 Report 提，原来只写在 Out of Scope）和 PRD-M（纠正记录只留在本机）（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

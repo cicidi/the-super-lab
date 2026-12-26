@@ -334,21 +334,22 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 skill 的 design |
-| 2026-11-24 | 引用 PRD-A 到 PRD-I，新增 QUES-C，链接 PRD 和 decision-history |
-| 2026-11-24 | DSGN-C 加出处记录和依赖检查（ARD-J），QUES-C 已答 |
-| 2026-11-24 | Testing Decisions 加 check_skills.py，QUES-A 已答（ARD-K） |
-| 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
-| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
-| 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-13 | 残留副本一行更新到现状 |
-| 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | DSGN-A、DSGN-B：先起草 spec，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写 spec；新增 Flow 一节 |
-| 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；源文件夹是 `skills/skill-builder/` |
-| 2026-12-25 | DSGN-C 和 Flow 的 import 图：保存前先读一遍内容，有危险的指令就问用户；QUES-B 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
-| 2026-12-26 | DSGN-D：list 改为直接读本仓库的三个目录（skill-factory 的 ARD-O） |
-| 2026-12-26 | DSGN-C 引用新的 PRD-K、PRD-L |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 skill 的 design |
+| — | 2026-11-24 | 引用 PRD-A 到 PRD-I，新增 QUES-C，链接 PRD 和 decision-history |
+| — | 2026-11-24 | DSGN-C 加出处记录和依赖检查（ARD-J），QUES-C 已答 |
+| — | 2026-11-24 | Testing Decisions 加 check_skills.py，QUES-A 已答（ARD-K） |
+| — | 2026-11-24 | 加 CI 和 pre-commit（ARD-L） |
+| — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| — | 2026-12-13 | Testing Decisions：check_skills.py 也查方法文件（ARD-M） |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-13 | 残留副本一行更新到现状 |
+| — | 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | DSGN-A、DSGN-B：先起草 spec，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写 spec；新增 Flow 一节 |
+| — | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；源文件夹是 `skills/skill-builder/` |
+| — | 2026-12-25 | DSGN-C 和 Flow 的 import 图：保存前先读一遍内容，有危险的指令就问用户；QUES-B 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
+| — | 2026-12-26 | DSGN-D：list 改为直接读本仓库的三个目录（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | DSGN-C 引用新的 PRD-K、PRD-L |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

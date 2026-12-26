@@ -112,14 +112,15 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按用户 2026-11-24 的问答写出 spec-ticket 的前瞻式 PRD |
-| 2026-11-24 | 按审阅改 PRD-D（本地路径）、PRD-G（保留 Jira）、PRD-I（改指向清单） |
-| 2026-12-07 | 加 PRD-K：认领和交接（ARD-T） |
-| 2026-11-24 | 加 PRD-J：每个 feature 一张母工单（ARD-O） |
-| 2026-11-24 | 背景改为现状：to-tickets 已移除（5370f61） |
-| 2026-12-14 | PRD-J：有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
-| 2026-12-25 | PRD-H：子 feature 的阻塞问题也挡住父 feature 开工单（ARD-U） |
-| 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现；PRD-B 的配置和 PRD-G 的云版已定；PRD-D 的本地工单在 `~/.coworker/tracker/` 下。PRD-J 补上何时开总 issue |
-| 2026-12-26 | 加 PRD-L 到 PRD-R：按已经实现的做法补写（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按用户 2026-11-24 的问答写出 spec-ticket 的前瞻式 PRD |
+| — | 2026-11-24 | 按审阅改 PRD-D（本地路径）、PRD-G（保留 Jira）、PRD-I（改指向清单） |
+| — | 2026-12-07 | 加 PRD-K：认领和交接（ARD-T） |
+| — | 2026-11-24 | 加 PRD-J：每个 feature 一张母工单（ARD-O） |
+| — | 2026-11-24 | 背景改为现状：to-tickets 已移除（5370f61） |
+| — | 2026-12-14 | PRD-J：有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC） |
+| — | 2026-12-25 | PRD-H：子 feature 的阻塞问题也挡住父 feature 开工单（ARD-U） |
+| — | 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现；PRD-B 的配置和 PRD-G 的云版已定；PRD-D 的本地工单在 `~/.coworker/tracker/` 下。PRD-J 补上何时开总 issue |
+| — | 2026-12-26 | 加 PRD-L 到 PRD-R：按已经实现的做法补写（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

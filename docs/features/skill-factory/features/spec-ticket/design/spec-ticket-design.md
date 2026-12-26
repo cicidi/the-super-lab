@@ -1025,36 +1025,37 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：spec-ticket 的前瞻式 design，DSGN-A 到 DSGN-M，引用 PRD-A 到 PRD-I |
-| 2026-11-24 | 按审查报告改 DSGN-B、C、D、E、F、G、I、J、K、M，测试与风险；Jira 改真实适配器（ARD-I 到 ARD-N） |
-| 2026-11-24 | 加 DSGN-N 母工单，改 DSGN-I、J、K；QUES-A 由 ARD-O 回答 |
-| 2026-11-24 | 写 SKILL.md 时补：已完成的判定和它的边（DSGN-D、F）、slug 规则（DSGN-J）；本地测试去掉对应表 |
-| 2026-11-24 | QUES-D 已定：downstream-delivery 原地改写（spec-ingest 的 ARD-N） |
-| 2026-11-24 | QUES-B 已定：Jira 只支持云版（ARD-P） |
-| 2026-12-07 | 加 DSGN-O 认领和交接；DSGN-C 读全局配置、可写仓库名；DSGN-I 加标签；QUES-C 已定（ARD-T） |
-| 2026-11-24 | DSGN-E 加链接和锚点规则，DSGN-I 写明 Parent 退路（ARD-Q） |
-| 2026-11-24 | DSGN-D、DSGN-N 按实跑结果补清（ARD-R） |
-| 2026-11-24 | DSGN-K：按标签查找、核对链接方向（ARD-S） |
-| 2026-11-24 | SKILL.md 第 6–8 步补清：补边时机、两张旧工单间的新边只报告、按标题找到的补写对应表（ARD-R） |
-| 2026-11-24 | 母工单不打 ready-for-agent；Jira 方向核对后再读一次（ARD-R、ARD-S） |
-| 2026-11-24 | Testing Decisions 记下本地、GitHub、模拟 Jira 的实测结果 |
-| 2026-12-14 | DSGN-N、DSGN-O：一个 feature 一个总 issue，交接时机见 PIPE-H-L（spec-driven-development 的 ARD-DC） |
-| 2026-12-14 | DSGN-O：交接里命令写完整、路径写绝对路径；人和依赖写进 feature 记录（spec-driven-development 的 ARD-DD） |
-| 2026-12-16 | DSGN-C 先问 `coworker tracker resolve`；DSGN-I 加 `host:` 标签和过滤；DSGN-J 本地目录搬到 `~/.coworker/tracker/<f>/issues/`（walter-worker install-and-uninstall 的 ARD-G、DSGN-E；本篇 ARD-J、ARD-T 加「后来的修改」） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：第 3 步先问 `coworker tracker resolve`，Fallback 另画一图；github 加 host 标签和 host 过滤；本地目录和本地总 issue 改到 `~/.coworker/tracker/<f>/` 下 |
-| 2026-12-25 | 消除自相矛盾（tracker #94）：第 7 步的对应表只用于 github、jira（DSGN-G）；DSGN-C 补未知 `kind`、DSGN-I 补 `host_label` 是空的（两处都是推断，照 Fallback 的规则）和 `machine.yaml` 里没有 `name:`；`done` 的时机加上工作已提交（命令要写 commit） |
-| 2026-12-25 | 加 QUES-G：jira 上的认领和交接没有写，证据不足，先不改。加 QUES-H：SDD 落到 local 的提示在 coworker 答 `local` 时要不要写，也不改 |
-| 2026-12-25 | DSGN-B 和 Flow：阻塞问题闸读入口 design，也读每一级子 feature 的，不读父 feature 的（ARD-U）；加夹具 `blocking-sub` |
-| 2026-12-25 | DSGN-B 写明清单只在入口 design（spec-driven-development 的 ARD-DJ） |
-| 2026-12-25 | QUES-H 已定：SDD 仓库里结果是 local 时都在报告最上面写警告；DSGN-C 和第 3 步的两张图照改（ARD-V） |
-| 2026-12-25 | Flow 补上 4 个「没有写」的分支（tracker #94）。依据：第 6 步按 PRD-F（以 impl-plan 为准）；没有 remote 时按 ARD-Q 的仓库根路径；jira 方向核对按同一段第二次 GET 的写法；`ticket` 按 spec-write 第 1 步的分工（有未定的决定）和本 skill 的主流程（有 impl-plan）。写成规则的是 agent |
-| 2026-12-25 | 新增 QUES-I：local 模式下的 `ticket` 操作没有写 |
-| 2026-12-25 | QUES-G 已定：Flow 加「jira：五个操作」，DSGN-O 写明没有测过（ARD-W） |
-| 2026-12-25 | QUES-I 已定：DSGN-J 和 Flow 补上 local 模式的 `ticket` |
-| 2026-12-25 | 本机实测（夹具 `blocking-sub` 也跑了，结果符合期望）发现 local 的交接不放手、接手不登记：Flow 的「local tracker」照 GitHub 的规则补齐；已完成的工单不能再认领是 agent 加的 |
-| 2026-12-25 | QUES-E、F 由 agent 定下；GitHub 和 Jira 的 claim 先看工单是不是已经关闭，关闭了就停下（agent 加的，和 local 一致） |
-| 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |
-| 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现，to-tickets 已移除，Reversibility 按现状写；DSGN-C、J、O 引用 PRD-D 和新的 PRD-L 到 PRD-R |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：spec-ticket 的前瞻式 design，DSGN-A 到 DSGN-M，引用 PRD-A 到 PRD-I |
+| — | 2026-11-24 | 按审查报告改 DSGN-B、C、D、E、F、G、I、J、K、M，测试与风险；Jira 改真实适配器（ARD-I 到 ARD-N） |
+| — | 2026-11-24 | 加 DSGN-N 母工单，改 DSGN-I、J、K；QUES-A 由 ARD-O 回答 |
+| — | 2026-11-24 | 写 SKILL.md 时补：已完成的判定和它的边（DSGN-D、F）、slug 规则（DSGN-J）；本地测试去掉对应表 |
+| — | 2026-11-24 | QUES-D 已定：downstream-delivery 原地改写（spec-ingest 的 ARD-N） |
+| — | 2026-11-24 | QUES-B 已定：Jira 只支持云版（ARD-P） |
+| — | 2026-12-07 | 加 DSGN-O 认领和交接；DSGN-C 读全局配置、可写仓库名；DSGN-I 加标签；QUES-C 已定（ARD-T） |
+| — | 2026-11-24 | DSGN-E 加链接和锚点规则，DSGN-I 写明 Parent 退路（ARD-Q） |
+| — | 2026-11-24 | DSGN-D、DSGN-N 按实跑结果补清（ARD-R） |
+| — | 2026-11-24 | DSGN-K：按标签查找、核对链接方向（ARD-S） |
+| — | 2026-11-24 | SKILL.md 第 6–8 步补清：补边时机、两张旧工单间的新边只报告、按标题找到的补写对应表（ARD-R） |
+| — | 2026-11-24 | 母工单不打 ready-for-agent；Jira 方向核对后再读一次（ARD-R、ARD-S） |
+| — | 2026-11-24 | Testing Decisions 记下本地、GitHub、模拟 Jira 的实测结果 |
+| — | 2026-12-14 | DSGN-N、DSGN-O：一个 feature 一个总 issue，交接时机见 PIPE-H-L（spec-driven-development 的 ARD-DC） |
+| — | 2026-12-14 | DSGN-O：交接里命令写完整、路径写绝对路径；人和依赖写进 feature 记录（spec-driven-development 的 ARD-DD） |
+| — | 2026-12-16 | DSGN-C 先问 `coworker tracker resolve`；DSGN-I 加 `host:` 标签和过滤；DSGN-J 本地目录搬到 `~/.coworker/tracker/<f>/issues/`（walter-worker install-and-uninstall 的 ARD-G、DSGN-E；本篇 ARD-J、ARD-T 加「后来的修改」） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：第 3 步先问 `coworker tracker resolve`，Fallback 另画一图；github 加 host 标签和 host 过滤；本地目录和本地总 issue 改到 `~/.coworker/tracker/<f>/` 下 |
+| — | 2026-12-25 | 消除自相矛盾（tracker #94）：第 7 步的对应表只用于 github、jira（DSGN-G）；DSGN-C 补未知 `kind`、DSGN-I 补 `host_label` 是空的（两处都是推断，照 Fallback 的规则）和 `machine.yaml` 里没有 `name:`；`done` 的时机加上工作已提交（命令要写 commit） |
+| — | 2026-12-25 | 加 QUES-G：jira 上的认领和交接没有写，证据不足，先不改。加 QUES-H：SDD 落到 local 的提示在 coworker 答 `local` 时要不要写，也不改 |
+| — | 2026-12-25 | DSGN-B 和 Flow：阻塞问题闸读入口 design，也读每一级子 feature 的，不读父 feature 的（ARD-U）；加夹具 `blocking-sub` |
+| — | 2026-12-25 | DSGN-B 写明清单只在入口 design（spec-driven-development 的 ARD-DJ） |
+| — | 2026-12-25 | QUES-H 已定：SDD 仓库里结果是 local 时都在报告最上面写警告；DSGN-C 和第 3 步的两张图照改（ARD-V） |
+| — | 2026-12-25 | Flow 补上 4 个「没有写」的分支（tracker #94）。依据：第 6 步按 PRD-F（以 impl-plan 为准）；没有 remote 时按 ARD-Q 的仓库根路径；jira 方向核对按同一段第二次 GET 的写法；`ticket` 按 spec-write 第 1 步的分工（有未定的决定）和本 skill 的主流程（有 impl-plan）。写成规则的是 agent |
+| — | 2026-12-25 | 新增 QUES-I：local 模式下的 `ticket` 操作没有写 |
+| — | 2026-12-25 | QUES-G 已定：Flow 加「jira：五个操作」，DSGN-O 写明没有测过（ARD-W） |
+| — | 2026-12-25 | QUES-I 已定：DSGN-J 和 Flow 补上 local 模式的 `ticket` |
+| — | 2026-12-25 | 本机实测（夹具 `blocking-sub` 也跑了，结果符合期望）发现 local 的交接不放手、接手不登记：Flow 的「local tracker」照 GitHub 的规则补齐；已完成的工单不能再认领是 agent 加的 |
+| — | 2026-12-25 | QUES-E、F 由 agent 定下；GitHub 和 Jira 的 claim 先看工单是不是已经关闭，关闭了就停下（agent 加的，和 local 一致） |
+| — | 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |
+| — | 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现，to-tickets 已移除，Reversibility 按现状写；DSGN-C、J、O 引用 PRD-D 和新的 PRD-L 到 PRD-R |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

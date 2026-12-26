@@ -183,13 +183,14 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版：IMPL-A 到 IMPL-G，把 research 做成唯一的调研入口（ARD-O 到 ARD-T） |
-| 2026-12-12 | spec-review 后：把必须改的位置抄进各任务；加 IMPL-H；IMPL-G 写明安装脚本会删什么、从哪里部署；改正关于检查脚本的一句（ARD-U、ARD-V、ARD-W） |
-| 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
-| 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
-| 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
-| 2026-12-14 | IMPL-H 完成 |
-| 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
-| 2026-12-26 | IMPL-B：QUES-H 已定，正文跟上 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版：IMPL-A 到 IMPL-G，把 research 做成唯一的调研入口（ARD-O 到 ARD-T） |
+| — | 2026-12-12 | spec-review 后：把必须改的位置抄进各任务；加 IMPL-H；IMPL-G 写明安装脚本会删什么、从哪里部署；改正关于检查脚本的一句（ARD-U、ARD-V、ARD-W） |
+| — | 2026-12-12 | 复审后：改正 IMPL-B、IMPL-C 引错的行号；规则各归哪份文件写全；IMPL-F 加重跑 LLM 评审 |
+| — | 2026-12-12 | IMPL-A 的审查后：判断表归到 `SOURCES.md` |
+| — | 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
+| — | 2026-12-14 | IMPL-H 完成 |
+| — | 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
+| — | 2026-12-26 | IMPL-B：QUES-H 已定，正文跟上 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

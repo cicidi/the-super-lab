@@ -288,20 +288,21 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 bug 的 design，引用 PRD-A 到 PRD-J |
-| 2026-11-24 | 按 ARD-K 到 ARD-N 改写 DSGN-B、C、E、F、G、I；QUES-A 到 QUES-C 已答，QUES-D 部分答 |
-| 2026-11-24 | QUES-D 已答：不注册 hook |
-| 2026-12-12 | 加 DSGN-K：Hunt 搬到 research（ARD-O） |
-| 2026-12-12 | spec-review 后：Solution 和 DSGN-K 注明 Hunt 的条款何时失效，以及提 issue 一步不跟着搬 |
-| 2026-12-12 | find-unknowns 的 IMPL-C 实现：skill 只剩 Report 和 Heal；DSGN-B 到 DSGN-E 改成指向 find-unknowns 的 DSGN-Q |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-13 | hook 的现状更新 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 补上两处没说清的规则（tracker #94）：标签跟标题同一个划分（DSGN-F）；MUST 没过时挡住什么（DSGN-I） |
-| 2026-12-25 | 新增 QUES-G：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改 |
-| 2026-12-25 | Flow 补上 1 个「没有写」的分支：用户明确要求注册 hook（DSGN-G）。QUES-E、QUES-F、QUES-G 已定；已有答案的 QUES-A 到 QUES-D 标成已定。都是 agent 的选择，不是用户定的 |
-| 2026-12-26 | DSGN-F：去掉不存在的标签，先查再带；DSGN-G：写 trace 前确认被 git 忽略（skill-factory 的 ARD-O） |
-| 2026-12-26 | DSGN-F、DSGN-G 引用新的 PRD-L、PRD-M，DSGN-A 引用 PRD-A |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 bug 的 design，引用 PRD-A 到 PRD-J |
+| — | 2026-11-24 | 按 ARD-K 到 ARD-N 改写 DSGN-B、C、E、F、G、I；QUES-A 到 QUES-C 已答，QUES-D 部分答 |
+| — | 2026-11-24 | QUES-D 已答：不注册 hook |
+| — | 2026-12-12 | 加 DSGN-K：Hunt 搬到 research（ARD-O） |
+| — | 2026-12-12 | spec-review 后：Solution 和 DSGN-K 注明 Hunt 的条款何时失效，以及提 issue 一步不跟着搬 |
+| — | 2026-12-12 | find-unknowns 的 IMPL-C 实现：skill 只剩 Report 和 Heal；DSGN-B 到 DSGN-E 改成指向 find-unknowns 的 DSGN-Q |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-13 | hook 的现状更新 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 补上两处没说清的规则（tracker #94）：标签跟标题同一个划分（DSGN-F）；MUST 没过时挡住什么（DSGN-I） |
+| — | 2026-12-25 | 新增 QUES-G：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改 |
+| — | 2026-12-25 | Flow 补上 1 个「没有写」的分支：用户明确要求注册 hook（DSGN-G）。QUES-E、QUES-F、QUES-G 已定；已有答案的 QUES-A 到 QUES-D 标成已定。都是 agent 的选择，不是用户定的 |
+| — | 2026-12-26 | DSGN-F：去掉不存在的标签，先查再带；DSGN-G：写 trace 前确认被 git 忽略（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | DSGN-F、DSGN-G 引用新的 PRD-L、PRD-M，DSGN-A 引用 PRD-A |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

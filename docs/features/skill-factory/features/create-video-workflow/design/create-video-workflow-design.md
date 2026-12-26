@@ -682,12 +682,13 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 create-video-workflow 的 design，引用 PRD-A 到 PRD-N |
-| 2026-11-24 | 按 ARD-O、P、Q 改写路径、依赖和 Phase 1；QUES-A、B、D 已答，新增 QUES-G |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：DSGN-G 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（ARD-E）；`SKILL.md` 的 Quality Gates 按 DSGN-I 改成每个阶段一条；新增 QUES-H、QUES-I |
-| 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-C、E、F、G、H、I 已定；DSGN-A 到 H、J 和 `SKILL.md` 同步改，PRD-N 加注 |
-| 2026-12-25 | DSGN-E 和 Phase 4 的图写明 hvg 脚本不读 `spec.json`，怎么把视频单元交给它们、生成图片前怎么核对；单张图只有属于已有场景时才跑脚本。对着 hvg 的 `scripts/` 读出来的，没有付费跑过；`SKILL.md` 同步改（agent 定） |
-| 2026-12-26 | DSGN-E 引用新的 PRD-O |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 create-video-workflow 的 design，引用 PRD-A 到 PRD-N |
+| — | 2026-11-24 | 按 ARD-O、P、Q 改写路径、依赖和 Phase 1；QUES-A、B、D 已答，新增 QUES-G |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：DSGN-G 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（ARD-E）；`SKILL.md` 的 Quality Gates 按 DSGN-I 改成每个阶段一条；新增 QUES-H、QUES-I |
+| — | 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-C、E、F、G、H、I 已定；DSGN-A 到 H、J 和 `SKILL.md` 同步改，PRD-N 加注 |
+| — | 2026-12-25 | DSGN-E 和 Phase 4 的图写明 hvg 脚本不读 `spec.json`，怎么把视频单元交给它们、生成图片前怎么核对；单张图只有属于已有场景时才跑脚本。对着 hvg 的 `scripts/` 读出来的，没有付费跑过；`SKILL.md` 同步改（agent 定） |
+| — | 2026-12-26 | DSGN-E 引用新的 PRD-O |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -102,8 +102,9 @@ to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 wayfinder 的 PRD |
-| 2026-11-24 | PRD-G 补一句现状：母工单由 spec-ticket 建（ARD-L） |
-| 2026-12-26 | 加 PRD-M、PRD-N、PRD-O：用户 2026-12-25 定下的三个分支（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 wayfinder 的 PRD |
+| — | 2026-11-24 | PRD-G 补一句现状：母工单由 spec-ticket 建（ARD-L） |
+| — | 2026-12-26 | 加 PRD-M、PRD-N、PRD-O：用户 2026-12-25 定下的三个分支（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

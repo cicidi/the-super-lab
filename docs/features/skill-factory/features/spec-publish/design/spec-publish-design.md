@@ -356,14 +356,15 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的 SKILL.md、脚本和测试补写 spec-publish 的 design |
-| 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支 |
-| 2026-12-25 | QUES-B、QUES-E、QUES-F 记下用户的回答 |
-| 2026-12-25 | 审查后修改：新增 DSGN-L（访问范围和密码）和 QUES-J，说明"spec 文件"规则的范围，改正行号说明和几处引用 |
-| 2026-12-25 | 旧脚本和它的测试已删除（ARD-D）：DSGN-J 改写，DSGN-K 的描述删去，测试、风险和未决问题跟着改 |
-| 2026-12-25 | 补上 Flow 里没有写的分支；QUES-A、C、D、G、H、I、J 和 QUES-F 剩下的两件由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-B 剩两个本机文件，留给用户 |
-| 2026-12-26 | DSGN-G、DSGN-H 和 Flow：改用随 dashboard 安装的 `coworker.dashboard.link_specs`；旧 clone 里的脚本写到没有人读的目录（skill-factory 的 ARD-O） |
-| 2026-12-26 | DSGN-E 和 Flow：建站脚本用 plugin 里的那一份，有 `docs/features/` 的仓库都能重建（SDD 的 ARD-DU） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的 SKILL.md、脚本和测试补写 spec-publish 的 design |
+| — | 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支 |
+| — | 2026-12-25 | QUES-B、QUES-E、QUES-F 记下用户的回答 |
+| — | 2026-12-25 | 审查后修改：新增 DSGN-L（访问范围和密码）和 QUES-J，说明"spec 文件"规则的范围，改正行号说明和几处引用 |
+| — | 2026-12-25 | 旧脚本和它的测试已删除（ARD-D）：DSGN-J 改写，DSGN-K 的描述删去，测试、风险和未决问题跟着改 |
+| — | 2026-12-25 | 补上 Flow 里没有写的分支；QUES-A、C、D、G、H、I、J 和 QUES-F 剩下的两件由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-B 剩两个本机文件，留给用户 |
+| — | 2026-12-26 | DSGN-G、DSGN-H 和 Flow：改用随 dashboard 安装的 `coworker.dashboard.link_specs`；旧 clone 里的脚本写到没有人读的目录（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | DSGN-E 和 Flow：建站脚本用 plugin 里的那一份，有 `docs/features/` 的仓库都能重建（SDD 的 ARD-DU） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

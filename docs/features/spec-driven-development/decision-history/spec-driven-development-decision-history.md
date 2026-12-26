@@ -1366,76 +1366,77 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-09-25 | Initial creation; records the SDD standard's adoption and the two-spec exception |
-| 2026-10-30 | Added a path-update note after the feature was split into sub-features |
-| 2026-10-30 | Added decisions ARD-J–ARD-N from the PRD revision: five stages, small edits, existing-skill blind spots, two deferrals |
-| 2026-11-03 | 旧数字 ID → `ARD-A`–`ARD-N`; Log 倒序；格式对齐 document-standard **DSGN-E**/**DSGN-J** |
-| 2026-11-03 | ARD-O–ARD-S：skill 命名、review 边界、测试位置、eval 评分与门槛、gold 版本化 |
-| 2026-11-03 | ARD-T：移除 wayfinder-import sub-feature 树 |
-| 2026-11-03 | ARD-U：spec-pipeline 编排；Map interview；state 两阶段 |
-| 2026-11-04 | ARD-V–ARD-X：非软件难题留在本 PRD；可读性由本科程序员 LLM 打分；执行以 mock MCP log 为交付 |
-| 2026-11-04 | ARD-Y：Map 拆分以一人 20 小时为界，估算和评判由 AI 做 |
-| 2026-11-04 | ARD-Z：PRD 五项写明或 not apply；design 与 decision history 都在才进 Downstream |
-| 2026-11-04 | PRD-F 关闭 ARD-M 的延期：按 history 时间，否则问用户。无新 ARD（A–Z 已用完） |
-| 2026-11-04 | ARD-AA–AI：PRD-F 关闭、4 skill、文档标准、eval、非软件映射、未定义项、自动收敛、reader、restructure 授权 |
-| 2026-11-07 | ARD-AJ：入口改为 spec-write 与 spec-review；标准两份文档；organize 与 pipeline 不再是入口 |
-| 2026-11-07 | ARD-U 划掉并链到 ARD-AJ；四阶段名称留在 pipeline-design 作参考 |
-| 2026-11-07 | ARD-AK：手写 HTML 用 spec-source 与 sha256；不一致则 paired_html_stale |
-| 2026-11-07 | ARD-AL：audience 只允许 internal 或 external；缺省不算失败 |
-| 2026-11-07 | ARD-AM–BE：步骤号、tracker、锚点、commit、图、外部 gold（逐字稿） |
-| 2026-11-07 | 保留 ARD-O 旧锚点（ARD-AP） |
-| 2026-11-07 | ARD-BF：spec HTML 统一放 docs/book/html/，目录与 features 同构 |
-| 2026-11-07 | ARD-BG：全站一份目录；feature 页左目录右正文 |
-| 2026-11-18 | ARD-BH：交付只有 spec-write 与 spec-review |
-| 2026-11-18 | ARD-BI：左侧栏 1–6 加 10 sub-feature |
-| 2026-11-18 | ARD-BJ：gold spec 就是这套 spec-driven-development |
-| 2026-11-20 | ARD-BK–BO：授权本次大改；gold 改回 iPhone 案例（推翻 ARD-BJ）；删除线只在 decision-history；规则分 MUST 与 NICE；可读性成为通过条件 |
-| 2026-11-20 | 全文改为中文；Evidence Appendix 改为与 Log 同序，补齐 ARD-M、ARD-N 与 ARD-AM 之后各条的原因；每条加短锚点，旧英文锚点保留（ARD-AP）；Path Update 说明旧路径已重新使用（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：ARD-BP–BT（改动上限两条都要满足、六种文档都可拆分篇、PIPE 子条款改字母、允许中英文混合、重申 ARD-U/V 仍有效的部分）；划掉 ARD-AH、ARD-F、ARD-K；ARD-J 的「阶段」改称「文档」；跨 feature 的编号补上 feature 名 |
-| 2026-11-24 | ARD-CC：spec bundle 版本戳（审查 F7 选方案一） |
-| 2026-11-24 | Evidence Appendix 的 ARD-CB 移到 ARD-CA 前，与 Log 同序；ARD-CA、ARD-CB 改写成完整句子 |
-| 2026-11-24 | 划掉 ARD-AF，由 ARD-CC 重述仍有效的部分 |
-| 2026-11-24 | ARD-CD：GitHub Pages 发布，删除 6 个从首页点不到的旧页面 |
-| 2026-11-24 | ARD-BO 的放弃方案改正对 ISO 24495-1 的描述（审查 F16） |
-| 2026-11-24 | 补记 2026-11-20 的 Log 变化：新增 ARD-BU 到 ARD-CB；划掉 ARD-BH、ARD-BE、ARD-AW、ARD-BK（各自链到推翻它的 ARD） |
-| 2026-11-24 | 新增 ARD-CE 到 ARD-CL；划掉 ARD-CC、ARD-BX、ARD-BP、ARD-BT、ARD-BU（各自链到推翻它的 ARD） |
-| 2026-11-24 | 第 8 轮审查后：划掉 ARD-AD，由 ARD-CJ 重述并写明范围；ARD-CE 写明挪出内容算修改；ARD-CH 地图改为目录、阻塞以 QUES 为准；ARD-CK 写明五个 SKILL.md |
-| 2026-11-24 | 第 9 轮审查后：ARD-CK、ARD-CJ、ARD-CH 补全被划掉条目里仍有效的部分；ARD-CJ 写明 claude_audit 何时保留 |
-| 2026-11-24 | 第 10 轮审查后：ARD-CA 补上对 ARD-BE 的重述 |
-| 2026-11-24 | 第 11 轮审查后：ARD-CA 的重述分清 MUST 和 NICE，补上节点和连线上限 |
-| 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
-| 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
-| 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
-| 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |
-| 2026-11-27 | 新增 ARD-CO：研究类文档的六条补充规则 |
-| 2026-11-27 | 新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制 |
-| 2026-11-27 | 审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头 |
-| 2026-12-05 | 新增 ARD-CQ：提交前的两条规则由 git 钩子检查 |
-| 2026-12-05 | 审查后：ARD-CQ 的原因只写核对到的事实；规则写明删除也算、地图和报告的要求、谁能绕过；补上已知的漏洞 |
-| 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
-| 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |
-| 2026-12-06 | 新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条 |
-| 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
-| 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
-| 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
-| 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
-| 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
-| 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
-| 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
-| 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
-| 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
-| 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
-| 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
-| 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
-| 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
-| 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
-| 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
-| 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
-| 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
-| 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有 spec |
-| 2026-12-26 | 新增 ARD-DM：左侧目录默认全部收起 |
-| 2026-12-26 | 新增 ARD-DU：脚本留在 `tools/` 随 plugin 安装，对着当前仓库工作，提交钩子由用户打开（agent 定的）；ARD-CP、ARD-CQ 的现状跟着改 |
-| 2026-12-26 | 新增 ARD-DN（三段版本号，一律叫 spec）和 ARD-DO（决定写明依赖，被依赖的变了就点名） |
-| 2026-12-26 | 新增 ARD-DV：什么算没解释的词（agent 定的） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-09-25 | Initial creation; records the SDD standard's adoption and the two-spec exception |
+| — | 2026-10-30 | Added a path-update note after the feature was split into sub-features |
+| — | 2026-10-30 | Added decisions ARD-J–ARD-N from the PRD revision: five stages, small edits, existing-skill blind spots, two deferrals |
+| — | 2026-11-03 | 旧数字 ID → `ARD-A`–`ARD-N`; Log 倒序；格式对齐 document-standard **DSGN-E**/**DSGN-J** |
+| — | 2026-11-03 | ARD-O–ARD-S：skill 命名、review 边界、测试位置、eval 评分与门槛、gold 版本化 |
+| — | 2026-11-03 | ARD-T：移除 wayfinder-import sub-feature 树 |
+| — | 2026-11-03 | ARD-U：spec-pipeline 编排；Map interview；state 两阶段 |
+| — | 2026-11-04 | ARD-V–ARD-X：非软件难题留在本 PRD；可读性由本科程序员 LLM 打分；执行以 mock MCP log 为交付 |
+| — | 2026-11-04 | ARD-Y：Map 拆分以一人 20 小时为界，估算和评判由 AI 做 |
+| — | 2026-11-04 | ARD-Z：PRD 五项写明或 not apply；design 与 decision history 都在才进 Downstream |
+| — | 2026-11-04 | PRD-F 关闭 ARD-M 的延期：按 history 时间，否则问用户。无新 ARD（A–Z 已用完） |
+| — | 2026-11-04 | ARD-AA–AI：PRD-F 关闭、4 skill、文档标准、eval、非软件映射、未定义项、自动收敛、reader、restructure 授权 |
+| — | 2026-11-07 | ARD-AJ：入口改为 spec-write 与 spec-review；标准两份文档；organize 与 pipeline 不再是入口 |
+| — | 2026-11-07 | ARD-U 划掉并链到 ARD-AJ；四阶段名称留在 pipeline-design 作参考 |
+| — | 2026-11-07 | ARD-AK：手写 HTML 用 spec-source 与 sha256；不一致则 paired_html_stale |
+| — | 2026-11-07 | ARD-AL：audience 只允许 internal 或 external；缺省不算失败 |
+| — | 2026-11-07 | ARD-AM–BE：步骤号、tracker、锚点、commit、图、外部 gold（逐字稿） |
+| — | 2026-11-07 | 保留 ARD-O 旧锚点（ARD-AP） |
+| — | 2026-11-07 | ARD-BF：spec HTML 统一放 docs/book/html/，目录与 features 同构 |
+| — | 2026-11-07 | ARD-BG：全站一份目录；feature 页左目录右正文 |
+| — | 2026-11-18 | ARD-BH：交付只有 spec-write 与 spec-review |
+| — | 2026-11-18 | ARD-BI：左侧栏 1–6 加 10 sub-feature |
+| — | 2026-11-18 | ARD-BJ：gold spec 就是这套 spec-driven-development |
+| — | 2026-11-20 | ARD-BK–BO：授权本次大改；gold 改回 iPhone 案例（推翻 ARD-BJ）；删除线只在 decision-history；规则分 MUST 与 NICE；可读性成为通过条件 |
+| — | 2026-11-20 | 全文改为中文；Evidence Appendix 改为与 Log 同序，补齐 ARD-M、ARD-N 与 ARD-AM 之后各条的原因；每条加短锚点，旧英文锚点保留（ARD-AP）；Path Update 说明旧路径已重新使用（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：ARD-BP–BT（改动上限两条都要满足、六种文档都可拆分篇、PIPE 子条款改字母、允许中英文混合、重申 ARD-U/V 仍有效的部分）；划掉 ARD-AH、ARD-F、ARD-K；ARD-J 的「阶段」改称「文档」；跨 feature 的编号补上 feature 名 |
+| — | 2026-11-24 | ARD-CC：spec bundle 版本戳（审查 F7 选方案一） |
+| — | 2026-11-24 | Evidence Appendix 的 ARD-CB 移到 ARD-CA 前，与 Log 同序；ARD-CA、ARD-CB 改写成完整句子 |
+| — | 2026-11-24 | 划掉 ARD-AF，由 ARD-CC 重述仍有效的部分 |
+| — | 2026-11-24 | ARD-CD：GitHub Pages 发布，删除 6 个从首页点不到的旧页面 |
+| — | 2026-11-24 | ARD-BO 的放弃方案改正对 ISO 24495-1 的描述（审查 F16） |
+| — | 2026-11-24 | 补记 2026-11-20 的 Log 变化：新增 ARD-BU 到 ARD-CB；划掉 ARD-BH、ARD-BE、ARD-AW、ARD-BK（各自链到推翻它的 ARD） |
+| — | 2026-11-24 | 新增 ARD-CE 到 ARD-CL；划掉 ARD-CC、ARD-BX、ARD-BP、ARD-BT、ARD-BU（各自链到推翻它的 ARD） |
+| — | 2026-11-24 | 第 8 轮审查后：划掉 ARD-AD，由 ARD-CJ 重述并写明范围；ARD-CE 写明挪出内容算修改；ARD-CH 地图改为目录、阻塞以 QUES 为准；ARD-CK 写明五个 SKILL.md |
+| — | 2026-11-24 | 第 9 轮审查后：ARD-CK、ARD-CJ、ARD-CH 补全被划掉条目里仍有效的部分；ARD-CJ 写明 claude_audit 何时保留 |
+| — | 2026-11-24 | 第 10 轮审查后：ARD-CA 补上对 ARD-BE 的重述 |
+| — | 2026-11-24 | 第 11 轮审查后：ARD-CA 的重述分清 MUST 和 NICE，补上节点和连线上限 |
+| — | 2026-11-24 | 第 13 轮审查后：ARD-CJ 写明 judgments/ 是「结果不提交」的例外 |
+| — | 2026-11-26 | 新增 ARD-CM：研究类题目的文档名、编号和证据文件 |
+| — | 2026-11-26 | 审查后：ARD-CM 写明对研究类题目改了 ARD-AE 的哪一部分，改正 spec-review 的说法 |
+| — | 2026-11-26 | 新增 ARD-CN：每次生成页面都升版本号 |
+| — | 2026-11-27 | 新增 ARD-CO：研究类文档的六条补充规则 |
+| — | 2026-11-27 | 新增 ARD-CP：检查脚本和建站脚本随 skill 安装，不复制 |
+| — | 2026-11-27 | 审查后：ARD-CO 写明不划掉 ARD-BM、改的是 DSGN-C 的哪一句；ARD-CP 解释 stock 仓库、建站脚本和安装目录；删除线的例外写进开头 |
+| — | 2026-12-05 | 新增 ARD-CQ：提交前的两条规则由 git 钩子检查 |
+| — | 2026-12-05 | 审查后：ARD-CQ 的原因只写核对到的事实；规则写明删除也算、地图和报告的要求、谁能绕过；补上已知的漏洞 |
+| — | 2026-12-05 | 新增 ARD-CR：只改一两句时不划掉旧决定；ARD-CH、ARD-BM、ARD-AE 各加一行「后来的修改」；ARD-CQ 写明只改版本号的提交不查 |
+| — | 2026-12-05 | 第二轮审查后：ARD-CR 写明从 ARD-CM 起适用，ARD-AJ 补「后来的修改」；ARD-CQ 写明合并、cherry-pick、rebase 进行中不查 |
+| — | 2026-12-06 | 新增 ARD-CS：左侧目录对齐、字体一致；ARD-BI 加一行「后来的修改」；SPEC-HTML-STANDARD 加一条 |
+| — | 2026-12-12 | 新增 ARD-CU（`report` 文档类型）和 ARD-CV（academic-research-skills 只用于个人课题）；ARD-CM 加一行「后来的修改」 |
+| — | 2026-12-12 | spec-review 后：ARD-CU 改文件名规则、默认只留本地、图用 Mermaid；ARD-CV 改正放弃的方案；ARD-CA 加一行「后来的修改」 |
+| — | 2026-12-12 | 复审后：ARD-CU 按用户原话改写 Mermaid 一句、补放弃的方案；ARD-CV 改正公开搜索一句；ARD-CA、ARD-L 的「后来的修改」 |
+| — | 2026-12-13 | 新增 ARD-CX：build 号只印在首页上；ARD-CN 加一行「后来的修改」 |
+| — | 2026-12-13 | 新增 ARD-DA：网站部署到本机，取代 ARD-CD |
+| — | 2026-12-13 | 新增 ARD-CY（任务有状态，测试有结果）和 ARD-CZ（代码和 design、impl-plan、test-plan 一起交付） |
+| — | 2026-12-12 | 新增 ARD-CW（sub-feature spec-cleanup） |
+| — | 2026-12-14 | 新增 ARD-DB（没有 feature 不能改文件）和 ARD-DC（交接写得更全，由 hook 读和补写）；ARD-CG、ARD-CT 加「后来的修改」 |
+| — | 2026-12-14 | 新增 ARD-DD（会话开始时给出固定信息，笔记按仓库搜）；ARD-DC 加「后来的修改」 |
+| — | 2026-12-14 | 新增 ARD-DE（只改进度标记不用审查）；ARD-CQ、ARD-CY 加「后来的修改」 |
+| — | 2026-12-16 | 新增 ARD-DF（新功能和 skill 都有开关） |
+| — | 2026-12-16 | ARD-CT 加「后来的修改」：tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签，本地 tracker 搬到 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 ARD-G） |
+| — | 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
+| — | 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
+| — | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
+| — | 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
+| — | 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
+| — | 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有 spec |
+| — | 2026-12-26 | 新增 ARD-DM：左侧目录默认全部收起 |
+| — | 2026-12-26 | 新增 ARD-DU：脚本留在 `tools/` 随 plugin 安装，对着当前仓库工作，提交钩子由用户打开（agent 定的）；ARD-CP、ARD-CQ 的现状跟着改 |
+| — | 2026-12-26 | 新增 ARD-DN（三段版本号，一律叫 spec）和 ARD-DO（决定写明依赖，被依赖的变了就点名） |
+| — | 2026-12-26 | 新增 ARD-DV：什么算没解释的词（agent 定的） |
+| 1.0.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -79,9 +79,10 @@ to-spec 模板开头的注释写了这条上限（commit f67df5b）。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的 PRD |
-| 2026-11-24 | 资源一节改为当前路径，并补上 spec-write（ARD-F） |
-| 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
-| 2026-12-12 | grill-with-docs 并入 research 后补一句现状（find-unknowns 的 IMPL-F） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的 PRD |
+| — | 2026-11-24 | 资源一节改为当前路径，并补上 spec-write（ARD-F） |
+| — | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
+| — | 2026-12-12 | grill-with-docs 并入 research 后补一句现状（find-unknowns 的 IMPL-F） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -119,12 +119,13 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 grill-with-docs 的 design，引用 PRD-A 到 PRD-E |
-| 2026-11-24 | `/grilling` 已补导（ARD-G）：改写 DSGN-C，QUES-A 有答案 |
-| 2026-11-24 | DSGN-G：to-spec 已移除，调用方改为 spec-ingest |
-| 2026-11-24 | DSGN-I、QUES-B：已加 disable-model-invocation（ARD-H） |
-| 2026-12-12 | 开头注明并入 research（ARD-I）；加 QUES-E |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | QUES-A、QUES-B、QUES-D、QUES-E 已定，QUES-C 留着。都是 agent 的选择，不是用户定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 grill-with-docs 的 design，引用 PRD-A 到 PRD-E |
+| — | 2026-11-24 | `/grilling` 已补导（ARD-G）：改写 DSGN-C，QUES-A 有答案 |
+| — | 2026-11-24 | DSGN-G：to-spec 已移除，调用方改为 spec-ingest |
+| — | 2026-11-24 | DSGN-I、QUES-B：已加 disable-model-invocation（ARD-H） |
+| — | 2026-12-12 | 开头注明并入 research（ARD-I）；加 QUES-E |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | QUES-A、QUES-B、QUES-D、QUES-E 已定，QUES-C 留着。都是 agent 的选择，不是用户定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -53,6 +53,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的决策 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的决策 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -1162,23 +1162,24 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 research 的 design，引用 PRD-A 到 PRD-L |
-| 2026-11-24 | 加 DSGN-K（Branch C）、DSGN-L（Branch D），改 DSGN-A、DSGN-H、DSGN-I；QUES-A、QUES-B、QUES-F 已解决（ARD-M） |
-| 2026-12-12 | 加 DSGN-M（两种调研）、DSGN-N（查资料的三条规则），改 DSGN-H、DSGN-J、DSGN-K；加 QUES-J 到 QUES-M（ARD-N） |
-| 2026-12-12 | 加 DSGN-O 到 DSGN-T：入口、方法文件、查 bug、访谈、来源、比较方案；改 DSGN-A、DSGN-J、DSGN-K、DSGN-M；QUES-I 到 QUES-M 已解决，加 QUES-N、QUES-O（ARD-O 到 ARD-T） |
-| 2026-12-12 | spec-review 后：改 DSGN-A、DSGN-K、DSGN-O 到 DSGN-T，加 DSGN-U；补用户故事、风险、Reversibility；QUES-H、QUES-N、QUES-O 更新（ARD-U、ARD-V、ARD-W） |
-| 2026-12-12 | 复审后：DSGN-A、DSGN-I、DSGN-N、Risks 去掉“无人在场直接进 Branch C”；DSGN-Q 改模式划分、报告加忽略检查和兜底路径；QUES-D 关闭，QUES-N 改写 |
-| 2026-12-12 | IMPL-A 的审查后：DSGN-K 改正忽略文件的路径；DSGN-Q 补线上不改代码、issue 不带线上数据；DSGN-M 写明判断表在 `SOURCES.md` |
-| 2026-12-12 | 三次只读试跑后：DSGN-Q 补“分不清线上还是开发”和“快速调试只在被要求时提交” |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-14 | DSGN-Q：报告存到 `report/`（IMPL-H） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 消除自相矛盾（tracker #94）：深入调查里本地修放在哪一步（DSGN-Q；位置是 agent 定的，推断）；查资料只定一次探索或定向（DSGN-U）；小测验的“改动”指代码改动（DSGN-L） |
-| 2026-12-25 | Flow 补上 9 个「没有写」的分支：缺少对象、访谈得到确认、设计一节或 spec 没批准、查 bug 的五处（DSGN-H、DSGN-O、DSGN-Q、DSGN-R）。QUES-C、E、G、H、N、O 已定，其中 QUES-C 恢复了实现中的访谈，加一张图；已有答案的 QUES-A、B、D、F 标成已定。都是 agent 的选择，不是用户定的 |
-| 2026-12-26 | spec 目录由 find-unknowns 改名为 research（ARD-X） |
-| 2026-12-26 | 分流的规则改四处，五张分流图重画成两张（ARD-Y）：找出每个目的；点名只管一个目的；信息不够合成一步；访谈和比较方案按有没有候选做法分。改 DSGN-O、QUES-N |
-| 2026-12-26 | 说明方法的那一行改到第一条回复的开头，两个目的之间不再另说一行（ARD-Z）。改 DSGN-O、分流主图、风险表 |
-| 2026-12-26 | DSGN-O：无人在场时夹着的选择交回；DSGN-Q：用户同意后线上问题可以改本地代码（ARD-AA）。改三张图的各一个框 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 research 的 design，引用 PRD-A 到 PRD-L |
+| — | 2026-11-24 | 加 DSGN-K（Branch C）、DSGN-L（Branch D），改 DSGN-A、DSGN-H、DSGN-I；QUES-A、QUES-B、QUES-F 已解决（ARD-M） |
+| — | 2026-12-12 | 加 DSGN-M（两种调研）、DSGN-N（查资料的三条规则），改 DSGN-H、DSGN-J、DSGN-K；加 QUES-J 到 QUES-M（ARD-N） |
+| — | 2026-12-12 | 加 DSGN-O 到 DSGN-T：入口、方法文件、查 bug、访谈、来源、比较方案；改 DSGN-A、DSGN-J、DSGN-K、DSGN-M；QUES-I 到 QUES-M 已解决，加 QUES-N、QUES-O（ARD-O 到 ARD-T） |
+| — | 2026-12-12 | spec-review 后：改 DSGN-A、DSGN-K、DSGN-O 到 DSGN-T，加 DSGN-U；补用户故事、风险、Reversibility；QUES-H、QUES-N、QUES-O 更新（ARD-U、ARD-V、ARD-W） |
+| — | 2026-12-12 | 复审后：DSGN-A、DSGN-I、DSGN-N、Risks 去掉“无人在场直接进 Branch C”；DSGN-Q 改模式划分、报告加忽略检查和兜底路径；QUES-D 关闭，QUES-N 改写 |
+| — | 2026-12-12 | IMPL-A 的审查后：DSGN-K 改正忽略文件的路径；DSGN-Q 补线上不改代码、issue 不带线上数据；DSGN-M 写明判断表在 `SOURCES.md` |
+| — | 2026-12-12 | 三次只读试跑后：DSGN-Q 补“分不清线上还是开发”和“快速调试只在被要求时提交” |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-14 | DSGN-Q：报告存到 `report/`（IMPL-H） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 消除自相矛盾（tracker #94）：深入调查里本地修放在哪一步（DSGN-Q；位置是 agent 定的，推断）；查资料只定一次探索或定向（DSGN-U）；小测验的“改动”指代码改动（DSGN-L） |
+| — | 2026-12-25 | Flow 补上 9 个「没有写」的分支：缺少对象、访谈得到确认、设计一节或 spec 没批准、查 bug 的五处（DSGN-H、DSGN-O、DSGN-Q、DSGN-R）。QUES-C、E、G、H、N、O 已定，其中 QUES-C 恢复了实现中的访谈，加一张图；已有答案的 QUES-A、B、D、F 标成已定。都是 agent 的选择，不是用户定的 |
+| — | 2026-12-26 | spec 目录由 find-unknowns 改名为 research（ARD-X） |
+| — | 2026-12-26 | 分流的规则改四处，五张分流图重画成两张（ARD-Y）：找出每个目的；点名只管一个目的；信息不够合成一步；访谈和比较方案按有没有候选做法分。改 DSGN-O、QUES-N |
+| — | 2026-12-26 | 说明方法的那一行改到第一条回复的开头，两个目的之间不再另说一行（ARD-Z）。改 DSGN-O、分流主图、风险表 |
+| — | 2026-12-26 | DSGN-O：无人在场时夹着的选择交回；DSGN-Q：用户同意后线上问题可以改本地代码（ARD-AA）。改三张图的各一个框 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

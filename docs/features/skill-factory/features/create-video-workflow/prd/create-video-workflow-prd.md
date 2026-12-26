@@ -97,9 +97,10 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 create-video-workflow 的 PRD |
-| 2026-11-24 | PRD-G 补充 doc-organize 已换成 spec-write（ARD-Q） |
-| 2026-12-25 | PRD-N 注明不主动问模板，用户带来时照用（agent 定，design 的 QUES-C） |
-| 2026-12-26 | 加 PRD-O：生成付费的图片和视频之前，逐个场景对照批准过的方案（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 create-video-workflow 的 PRD |
+| — | 2026-11-24 | PRD-G 补充 doc-organize 已换成 spec-write（ARD-Q） |
+| — | 2026-12-25 | PRD-N 注明不主动问模板，用户带来时照用（agent 定，design 的 QUES-C） |
+| — | 2026-12-26 | 加 PRD-O：生成付费的图片和视频之前，逐个场景对照批准过的方案（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

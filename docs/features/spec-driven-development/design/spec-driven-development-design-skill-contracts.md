@@ -1193,32 +1193,33 @@ flowchart TD
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-04 | Initial creation; four skill contracts, shared capabilities, testing pointers |
-| 2026-11-07 | 契约改为 spec-write 与 spec-review；标准两份文档（ARD-AJ） |
-| 2026-11-07 | part 链回 spec-driven-development-design.md（ARD-AV） |
-| 2026-11-20 | 全文改写为完整句子；Problem Statement 写明为什么需要契约；Alternatives 不再引用已推翻的 ARD-AB；Open Questions 链到 parent 的唯一问题清单；加入可读性的落点与 TST-V（ARD-BK、ARD-BO） |
-| 2026-11-20 | 第 1 轮审查后：契约表加 spec-organize 一行，写明它是内部工具、不交付；PIPE 子条款编号改为字母（ARD-BR） |
-| 2026-11-20 | 第 2 轮审查后：标准文件改为三份（ARD-BX）；spec-organize 修格式同样受改动上限约束（ARD-BV）；改动上限写成「超过 10 行或超过 200 字符」都算超 |
-| 2026-11-20 | 第 3 轮审查后：交付物改链 ARD-BX（ARD-BH 已被它取代） |
-| 2026-11-24 | 故意不定义：版本改为来源标记（ARD-CC） |
-| 2026-11-24 | 交付物加上 wayfinder（ARD-CH）；spec-review 另读三份审查参考（ARD-CI） |
-| 2026-11-24 | 第 8 轮审查后：spec-write 加重建网页职责（ARD-CF）；四个例子只要求 spec-write、spec-review；wayfinder 阻塞以 QUES 为准 |
-| 2026-11-24 | 第 9 轮审查后：开头改为三个交付 skill；链到已划掉 ARD 的地方改链 |
-| 2026-11-24 | 第 12 轮审查后：spec-write 的改动上限写上新建文件例外（ARD-CE） |
-| 2026-11-24 | 第 19 轮审查后：Testing Decisions 加 TST-AA |
-| 2026-11-25 | 第 25 轮审查后：wayfinder 每个 SDD 任务都用 |
-| 2026-11-26 | 能力表加一行：研究类题目的文档（ARD-CM） |
-| 2026-11-27 | 研究类题目一行加上 ARD-CO |
-| 2026-12-05 | spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 TST-AE（ARD-CQ） |
-| 2026-12-05 | 审查后：spec-review 的产出写明报告文件，供提交说明的 `Spec-Review:` 一行引用 |
-| 2026-12-07 | wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 `Tracker:` 一行（ARD-CT） |
-| 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
-| 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
-| 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |
-| 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |
-| 2026-12-25 | 补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的 |
-| 2026-12-26 | spec-write、spec-review 的契约和流程图搬到各自的 spec，本篇只留链接（ARD-DL） |
-| 2026-12-26 | 写明 skill 点名的脚本从哪里运行（ARD-DU） |
-| 2026-12-26 | Mode A、Mode B 的 Flow 改成七种文档类型（ARD-CU 加了 `report`）；写明保护标记的意思 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-04 | Initial creation; four skill contracts, shared capabilities, testing pointers |
+| — | 2026-11-07 | 契约改为 spec-write 与 spec-review；标准两份文档（ARD-AJ） |
+| — | 2026-11-07 | part 链回 spec-driven-development-design.md（ARD-AV） |
+| — | 2026-11-20 | 全文改写为完整句子；Problem Statement 写明为什么需要契约；Alternatives 不再引用已推翻的 ARD-AB；Open Questions 链到 parent 的唯一问题清单；加入可读性的落点与 TST-V（ARD-BK、ARD-BO） |
+| — | 2026-11-20 | 第 1 轮审查后：契约表加 spec-organize 一行，写明它是内部工具、不交付；PIPE 子条款编号改为字母（ARD-BR） |
+| — | 2026-11-20 | 第 2 轮审查后：标准文件改为三份（ARD-BX）；spec-organize 修格式同样受改动上限约束（ARD-BV）；改动上限写成「超过 10 行或超过 200 字符」都算超 |
+| — | 2026-11-20 | 第 3 轮审查后：交付物改链 ARD-BX（ARD-BH 已被它取代） |
+| — | 2026-11-24 | 故意不定义：版本改为来源标记（ARD-CC） |
+| — | 2026-11-24 | 交付物加上 wayfinder（ARD-CH）；spec-review 另读三份审查参考（ARD-CI） |
+| — | 2026-11-24 | 第 8 轮审查后：spec-write 加重建网页职责（ARD-CF）；四个例子只要求 spec-write、spec-review；wayfinder 阻塞以 QUES 为准 |
+| — | 2026-11-24 | 第 9 轮审查后：开头改为三个交付 skill；链到已划掉 ARD 的地方改链 |
+| — | 2026-11-24 | 第 12 轮审查后：spec-write 的改动上限写上新建文件例外（ARD-CE） |
+| — | 2026-11-24 | 第 19 轮审查后：Testing Decisions 加 TST-AA |
+| — | 2026-11-25 | 第 25 轮审查后：wayfinder 每个 SDD 任务都用 |
+| — | 2026-11-26 | 能力表加一行：研究类题目的文档（ARD-CM） |
+| — | 2026-11-27 | 研究类题目一行加上 ARD-CO |
+| — | 2026-12-05 | spec-write 动笔前先启动 wayfinder；审查记录写进提交说明；Testing Decisions 加 TST-AE（ARD-CQ） |
+| — | 2026-12-05 | 审查后：spec-review 的产出写明报告文件，供提交说明的 `Spec-Review:` 一行引用 |
+| — | 2026-12-07 | wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 `Tracker:` 一行（ARD-CT） |
+| — | 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
+| — | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
+| — | 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |
+| — | 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |
+| — | 2026-12-25 | 补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的 |
+| — | 2026-12-26 | spec-write、spec-review 的契约和流程图搬到各自的 spec，本篇只留链接（ARD-DL） |
+| — | 2026-12-26 | 写明 skill 点名的脚本从哪里运行（ARD-DU） |
+| — | 2026-12-26 | Mode A、Mode B 的 Flow 改成七种文档类型（ARD-CU 加了 `report`）；写明保护标记的意思 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

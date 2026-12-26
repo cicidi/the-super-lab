@@ -77,6 +77,7 @@ Google Takeout 是 Google 的数据导出服务，它把导出的照片打成 zi
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-26 | 初版：从 SKILL.md、脚本和 design 整理出 PRD-A 到 PRD-I（tracker cicidi/agent-job-tracker#156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-26 | 初版：从 SKILL.md、脚本和 design 整理出 PRD-A 到 PRD-I（tracker cicidi/agent-job-tracker#156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

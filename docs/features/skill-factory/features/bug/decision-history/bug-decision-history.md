@@ -130,9 +130,10 @@ Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Rep
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 bug 的决策 |
-| 2026-11-24 | 加 ARD-K 到 ARD-N：恢复 06-23 的 Hunt，Report 先确认仓库，Heal 检查 hook，修失效引用；ARD-B 被取代 |
-| 2026-12-12 | 加 ARD-O：Hunt 并进 research |
-| 2026-12-12 | spec-review 后：ARD-A、ARD-K 各加一行后来的修改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 bug 的决策 |
+| — | 2026-11-24 | 加 ARD-K 到 ARD-N：恢复 06-23 的 Hunt，Report 先确认仓库，Heal 检查 hook，修失效引用；ARD-B 被取代 |
+| — | 2026-12-12 | 加 ARD-O：Hunt 并进 research |
+| — | 2026-12-12 | spec-review 后：ARD-A、ARD-K 各加一行后来的修改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

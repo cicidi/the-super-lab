@@ -266,10 +266,11 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 tmux-status-bar 的 design，引用 PRD-A 到 PRD-L |
-| 2026-11-24 | 按 ARD-M 改写：单行路径版、写前备份并确认、只换状态栏段落；QUES-A 到 QUES-F 已答 |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 补上 Flow 里没有写的分支：diff 碰到别的行就停下，Fallback 三项检查之后怎么做；由 agent 按用户「别再问我了」定，SKILL.md 跟着改。六个问题早已由 ARD-M 回答，答案前标上「已定」 |
-| 2026-12-26 | DSGN-B：路径改由 tmux 传参（skill-factory 的 ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 tmux-status-bar 的 design，引用 PRD-A 到 PRD-L |
+| — | 2026-11-24 | 按 ARD-M 改写：单行路径版、写前备份并确认、只换状态栏段落；QUES-A 到 QUES-F 已答 |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 补上 Flow 里没有写的分支：diff 碰到别的行就停下，Fallback 三项检查之后怎么做；由 agent 按用户「别再问我了」定，SKILL.md 跟着改。六个问题早已由 ARD-M 回答，答案前标上「已定」 |
+| — | 2026-12-26 | DSGN-B：路径改由 tmux 传参（skill-factory 的 ARD-O） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

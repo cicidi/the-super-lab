@@ -66,6 +66,7 @@ agent 照此对 30 分 47 秒的样例抽了 185 帧（同一会话的最后一�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 video-production-pip-style 的 PRD |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 video-production-pip-style 的 PRD |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

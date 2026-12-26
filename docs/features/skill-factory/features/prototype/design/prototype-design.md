@@ -428,12 +428,13 @@ flowchart TD
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 prototype 的 design，引用 PRD-A 到 PRD-F |
-| 2026-11-24 | `LOGIC.md`、`UI.md` 已补导（ARD-F）：更新 DSGN-B、DSGN-C，QUES-A 有答案 |
-| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | tracker #94：新增 QUES-E，`UI.md:76` 的 `/prototype/<name>` 和 `UI.md:29` 的「不新造顶层结构」对不上；skill 文件没有改 |
-| 2026-12-25 | Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（DSGN-I）。QUES-B 到 QUES-E 已定；已有答案的 QUES-A 标成已定。规则都加在 `SKILL.md`，`LOGIC.md`、`UI.md` 没有改。都是 agent 的选择，不是用户定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 prototype 的 design，引用 PRD-A 到 PRD-F |
+| — | 2026-11-24 | `LOGIC.md`、`UI.md` 已补导（ARD-F）：更新 DSGN-B、DSGN-C，QUES-A 有答案 |
+| — | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | tracker #94：新增 QUES-E，`UI.md:76` 的 `/prototype/<name>` 和 `UI.md:29` 的「不新造顶层结构」对不上；skill 文件没有改 |
+| — | 2026-12-25 | Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（DSGN-I）。QUES-B 到 QUES-E 已定；已有答案的 QUES-A 标成已定。规则都加在 `SKILL.md`，`LOGIC.md`、`UI.md` 没有改。都是 agent 的选择，不是用户定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

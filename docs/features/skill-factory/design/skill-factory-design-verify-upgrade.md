@@ -196,15 +196,16 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从会话、两个仓库的代码和本机运行结果整理 skill 的验证方式、安装与升级流程，以及目标与现状对照 |
-| 2026-11-24 | 校验一行改为现状：test_skills.sh 已删，改用 check_skills.py |
-| 2026-12-13 | DSGN-V 到 DSGN-AE 和对照表更新到现状：检查脚本和 CI、49 个安装用例、新的安装位置、重写过的升级和修复 skill（ARD-F） |
-| 2026-12-13 | CI 表：网站 workflow 只检查、不部署（ARD-DA） |
-| 2026-12-14 | DSGN-AA：也部署 `import-skills/`；DSGN-W 列全检查项；安装用例 51 个（ARD-G） |
-| 2026-12-25 | DSGN-AA、DSGN-AB、DSGN-AC 和对照表改到 plugin 和新脚本的安装方式（ARD-I） |
-| 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
-| 2026-12-25 | DSGN-V：质量门只当清单、去掉 150 行限制（agent 定，入口的 QUES-D） |
-| 2026-12-26 | 数目重数：加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
-| 2026-12-26 | DSGN-W 补上 `Spec:` 一行和插件路径两项检查（PRD-J、PRD-W）；对照表的 PRD-M 一行按现状改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从会话、两个仓库的代码和本机运行结果整理 skill 的验证方式、安装与升级流程，以及目标与现状对照 |
+| — | 2026-11-24 | 校验一行改为现状：test_skills.sh 已删，改用 check_skills.py |
+| — | 2026-12-13 | DSGN-V 到 DSGN-AE 和对照表更新到现状：检查脚本和 CI、49 个安装用例、新的安装位置、重写过的升级和修复 skill（ARD-F） |
+| — | 2026-12-13 | CI 表：网站 workflow 只检查、不部署（ARD-DA） |
+| — | 2026-12-14 | DSGN-AA：也部署 `import-skills/`；DSGN-W 列全检查项；安装用例 51 个（ARD-G） |
+| — | 2026-12-25 | DSGN-AA、DSGN-AB、DSGN-AC 和对照表改到 plugin 和新脚本的安装方式（ARD-I） |
+| — | 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
+| — | 2026-12-25 | DSGN-V：质量门只当清单、去掉 150 行限制（agent 定，入口的 QUES-D） |
+| — | 2026-12-26 | 数目重数：加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
+| — | 2026-12-26 | DSGN-W 补上 `Spec:` 一行和插件路径两项检查（PRD-J、PRD-W）；对照表的 PRD-M 一行按现状改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

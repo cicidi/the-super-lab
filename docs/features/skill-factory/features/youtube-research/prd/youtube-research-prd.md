@@ -87,6 +87,7 @@ HTML 运行时要从网上加载 Chart.js 和 Google Fonts（SKILL.md 的 Design
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从会话 b1cdd2d6 和提交记录反推 youtube-research 的 PRD |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从会话 b1cdd2d6 和提交记录反推 youtube-research 的 PRD |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

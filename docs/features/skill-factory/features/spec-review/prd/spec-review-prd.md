@@ -58,6 +58,7 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

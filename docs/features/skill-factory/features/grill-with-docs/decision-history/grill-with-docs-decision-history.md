@@ -96,11 +96,12 @@ docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 68354
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 grill-with-docs 的决策 |
-| 2026-11-24 | 加 ARD-G：补导 `/grilling`（fa460cb 版）；划掉 ARD-C |
-| 2026-11-24 | 加 ARD-H：disable-model-invocation |
-| 2026-12-12 | 加 ARD-I：并入 research 的访谈方法；ARD-H 加一行后来的修改 |
-| 2026-12-12 | spec-review 后：ARD-G 加一行后来的修改 |
-| 2026-12-26 | ARD-I：QUES-E 已定，说明跟上 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 grill-with-docs 的决策 |
+| — | 2026-11-24 | 加 ARD-G：补导 `/grilling`（fa460cb 版）；划掉 ARD-C |
+| — | 2026-11-24 | 加 ARD-H：disable-model-invocation |
+| — | 2026-12-12 | 加 ARD-I：并入 research 的访谈方法；ARD-H 加一行后来的修改 |
+| — | 2026-12-12 | spec-review 后：ARD-G 加一行后来的修改 |
+| — | 2026-12-26 | ARD-I：QUES-E 已定，说明跟上 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

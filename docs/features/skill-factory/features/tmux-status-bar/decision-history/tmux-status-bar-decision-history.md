@@ -116,7 +116,8 @@ parent design 的"已不存在"表把 tmux-setup 列为已不存在的 skill，�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 tmux-status-bar 的决策 |
-| 2026-11-24 | 加 ARD-M：SKILL.md 照抄本机单行路径状态栏，写前备份并确认；ARD-A、G 到 K 被取代 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 tmux-status-bar 的决策 |
+| — | 2026-11-24 | 加 ARD-M：SKILL.md 照抄本机单行路径状态栏，写前备份并确认；ARD-A、G 到 K 被取代 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

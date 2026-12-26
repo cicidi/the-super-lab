@@ -76,7 +76,8 @@ commit 8730941 在 frontmatter 里写了 `source_author` 和 `source_url`。fron
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 to-tickets 的 PRD |
-| 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 to-tickets 的 PRD |
+| — | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ticket 取代（ARD-H）；health 改为 stale |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

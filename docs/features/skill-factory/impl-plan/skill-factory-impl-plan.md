@@ -182,16 +182,17 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-07-24 | 第一版，按七个阶段记录 2026-06 到 2026-07 的开发，版本号 0.1 到 1.0 |
-| 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
-| 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
-| 2026-12-13 | 重写：已完成的阶段收成一张表，列出没做完的 IMPL-A 到 IMPL-F，保留合并审查的七条（ARD-F） |
-| 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
-| 2026-12-14 | IMPL-A 完成（ARD-H） |
-| 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
-| 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
-| 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改 spec（ARD-J） |
-| 2026-12-26 | 新增 IMPL-I：重新整理 spec 目录（ARD-M） |
-| 2026-12-26 | PRD-M 从「还不能开工」里去掉：skill-builder 的 import 已经先读一遍内容（它的 DSGN-C） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-07-24 | 第一版，按七个阶段记录 2026-06 到 2026-07 的开发，版本号 0.1 到 1.0 |
+| — | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
+| — | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| — | 2026-12-13 | 重写：已完成的阶段收成一张表，列出没做完的 IMPL-A 到 IMPL-F，保留合并审查的七条（ARD-F） |
+| — | 2026-12-14 | IMPL-C、IMPL-D 完成；IMPL-B 里缺的字段已补 |
+| — | 2026-12-14 | IMPL-A 完成（ARD-H） |
+| — | 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
+| — | 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
+| — | 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改 spec（ARD-J） |
+| — | 2026-12-26 | 新增 IMPL-I：重新整理 spec 目录（ARD-M） |
+| — | 2026-12-26 | PRD-M 从「还不能开工」里去掉：skill-builder 的 import 已经先读一遍内容（它的 DSGN-C） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

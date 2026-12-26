@@ -373,15 +373,16 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 auto-tdd 的 design，引用 PRD-A 到 PRD-L |
-| 2026-11-24 | 按 ARD-K、ARD-L 改写 DSGN-B、G、J；QUES-A、B、G 已答；QUES-C 不动 |
-| 2026-11-24 | QUES-C 已答（ARD-M） |
-| 2026-12-13 | 加 DSGN-K：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ） |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-14 | QUES-F 已答：补上出处和原作者的版权声明 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 消除自相矛盾（tracker #94）：第三层由 Agent-D 执行；第二层被跳过不挡完成（ARD-M）；循环出口指向四条完成标准（DSGN-G）。Flow 里第三层只跑一次（Tier 3 那一框），Agent D 那一框是质量报告和签字；SKILL.md 开头的「never stops until all tiers pass」也改指完成标准 |
-| 2026-12-25 | Flow 补上 5 个「没有写」的分支：计划没批准、质量门没过、还有测试失败、自查时已做完、没有 test-plan。QUES-D、QUES-E 已定；已有答案的 QUES-A、B、C、F、G 标成已定。都是 agent 的选择，不是用户定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 auto-tdd 的 design，引用 PRD-A 到 PRD-L |
+| — | 2026-11-24 | 按 ARD-K、ARD-L 改写 DSGN-B、G、J；QUES-A、B、G 已答；QUES-C 不动 |
+| — | 2026-11-24 | QUES-C 已答（ARD-M） |
+| — | 2026-12-13 | 加 DSGN-K：新行为写进 test-plan，跑完测试写结果（spec-driven-development 的 ARD-CY、ARD-CZ） |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-14 | QUES-F 已答：补上出处和原作者的版权声明 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 消除自相矛盾（tracker #94）：第三层由 Agent-D 执行；第二层被跳过不挡完成（ARD-M）；循环出口指向四条完成标准（DSGN-G）。Flow 里第三层只跑一次（Tier 3 那一框），Agent D 那一框是质量报告和签字；SKILL.md 开头的「never stops until all tiers pass」也改指完成标准 |
+| — | 2026-12-25 | Flow 补上 5 个「没有写」的分支：计划没批准、质量门没过、还有测试失败、自查时已做完、没有 test-plan。QUES-D、QUES-E 已定；已有答案的 QUES-A、B、C、F、G 标成已定。都是 agent 的选择，不是用户定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

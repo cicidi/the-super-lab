@@ -149,12 +149,13 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
-| 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「spec 随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 QUES-H（标题和目录的名字）和 QUES-I（DSGN-A 里阶段的说法） |
-| 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
-| 2026-12-25 | DSGN 表里 spec-ticket 一行：阻塞检查也读子 feature 的入口 design（spec-ticket 的 ARD-U） |
-| 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-G 的回答；都是 agent 的选择，不是用户定的 |
-| 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
-| 2026-12-25 | 从 downstream-delivery 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
+| — | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「spec 随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 QUES-H（标题和目录的名字）和 QUES-I（DSGN-A 里阶段的说法） |
+| — | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
+| — | 2026-12-25 | DSGN 表里 spec-ticket 一行：阻塞检查也读子 feature 的入口 design（spec-ticket 的 ARD-U） |
+| — | 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-G 的回答；都是 agent 的选择，不是用户定的 |
+| — | 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
+| — | 2026-12-25 | 从 downstream-delivery 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

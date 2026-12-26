@@ -94,13 +94,14 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 skill 的 PRD |
-| 2026-11-24 | PRD-F 改为当前行为：import 已记录出处（ARD-J） |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-14 | PRD-F：导入的单独存到 `import-skills/`，带许可文件（ARD-N） |
-| 2026-12-25 | 新增 PRD-J：新建和修改 skill 先改 spec（skill-factory 的 ARD-J） |
-| 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；PRD-A 的入口是 `/skill-builder` |
-| 2026-12-25 | Out of Scope：导入前先读一遍内容（design 的 QUES-B，agent 按用户「别再问我了」定） |
-| 2026-12-26 | 加 PRD-K（导入前先读一遍，原来写在 Out of Scope）和 PRD-L（导入时不写 spec）（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 skill 的 PRD |
+| — | 2026-11-24 | PRD-F 改为当前行为：import 已记录出处（ARD-J） |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-14 | PRD-F：导入的单独存到 `import-skills/`，带许可文件（ARD-N） |
+| — | 2026-12-25 | 新增 PRD-J：新建和修改 skill 先改 spec（skill-factory 的 ARD-J） |
+| — | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；PRD-A 的入口是 `/skill-builder` |
+| — | 2026-12-25 | Out of Scope：导入前先读一遍内容（design 的 QUES-B，agent 按用户「别再问我了」定） |
+| — | 2026-12-26 | 加 PRD-K（导入前先读一遍，原来写在 Out of Scope）和 PRD-L（导入时不写 spec）（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

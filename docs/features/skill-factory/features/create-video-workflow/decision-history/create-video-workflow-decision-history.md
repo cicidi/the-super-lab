@@ -140,7 +140,8 @@ v3 保留了这条：Phase 4 说视频按顺序生成，用尾帧衔接。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 create-video-workflow 的决策 |
-| 2026-11-24 | 新增 ARD-O（路径）、ARD-P（音频分流）、ARD-Q（spec-write） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 create-video-workflow 的决策 |
+| — | 2026-11-24 | 新增 ARD-O（路径）、ARD-P（音频分流）、ARD-Q（spec-write） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

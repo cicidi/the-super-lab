@@ -70,7 +70,8 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
-| 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
+| — | 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

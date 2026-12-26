@@ -68,6 +68,7 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的 PRD |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的 PRD |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

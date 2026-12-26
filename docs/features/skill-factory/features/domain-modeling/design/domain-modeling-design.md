@@ -299,13 +299,14 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 domain-modeling 的 design，引用 PRD-A 到 PRD-F |
-| 2026-11-24 | QUES-C 有答案：`/grilling` 已补导（grill-with-docs 的 ARD-G） |
-| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
-| 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
-| 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | Flow 补上 2 个「没有写」的分支：代码和说法一致、用户不接受 ADR 提议。QUES-A 到 QUES-E 已定，SDD 仓库的 ADR 改写进 decision-history。规则都加在 `SKILL.md`，两个模板没有改。都是 agent 的选择，不是用户定的 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 domain-modeling 的 design，引用 PRD-A 到 PRD-F |
+| — | 2026-11-24 | QUES-C 有答案：`/grilling` 已补导（grill-with-docs 的 ARD-G） |
+| — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| — | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
+| — | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | Flow 补上 2 个「没有写」的分支：代码和说法一致、用户不接受 ADR 提议。QUES-A 到 QUES-E 已定，SDD 仓库的 ADR 改写进 decision-history。规则都加在 `SKILL.md`，两个模板没有改。都是 agent 的选择，不是用户定的 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

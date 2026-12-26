@@ -112,6 +112,7 @@ OAuth client 是让 `rclone` 以用户身份登录 Google 所用的一对 id 和
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-26 | 初版：从 design、git 历史和 SKILL.md 整理出 ARD-A 到 ARD-I |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-26 | 初版：从 design、git 历史和 SKILL.md 整理出 ARD-A 到 ARD-I |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

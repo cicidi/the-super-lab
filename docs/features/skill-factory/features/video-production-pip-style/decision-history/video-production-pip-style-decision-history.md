@@ -83,8 +83,9 @@ agent 下载样例，每 10 秒抽一帧，共 185 帧，再按颜色和版面�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 video-production-pip-style 的决策 |
-| 2026-11-24 | 新增 ARD-G：doc-organize 换成 spec-write |
-| 2026-11-24 | 新增 ARD-H：PiP 按实测改为圆形、约 22% 宽 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 video-production-pip-style 的决策 |
+| — | 2026-11-24 | 新增 ARD-G：doc-organize 换成 spec-write |
+| — | 2026-11-24 | 新增 ARD-H：PiP 按实测改为圆形、约 22% 宽 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

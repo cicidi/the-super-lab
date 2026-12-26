@@ -140,13 +140,14 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
-| 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
-| 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
-| 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
-| 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |
-| 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
-| 2026-12-25 | 从 discovery-research 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
-| 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
+| — | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
+| — | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
+| — | 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
+| — | 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |
+| — | 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
+| — | 2026-12-25 | 从 discovery-research 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
+| — | 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

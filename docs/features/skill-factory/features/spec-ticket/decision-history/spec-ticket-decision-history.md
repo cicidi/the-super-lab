@@ -197,18 +197,19 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：记录用户 2026-11-24 对 spec-ticket 的决策 ARD-A 到 ARD-H |
-| 2026-11-24 | 按审查报告加 ARD-I 到 ARD-N；ARD-F 被 ARD-I、ARD-J 取代 |
-| 2026-11-24 | 加 ARD-O：每个 feature 一张母工单（用户选 B） |
-| 2026-11-24 | 加 ARD-P：Jira 只支持云版 |
-| 2026-11-24 | 加 ARD-Q：链接、锚点和 Parent 退路 |
-| 2026-11-24 | 加 ARD-R：实跑后补清 |
-| 2026-11-24 | 加 ARD-S：Jira 查找、方向核对、ADF 段落 |
-| 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
-| 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |
-| 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |
-| 2026-12-25 | 新增 ARD-V：SDD 仓库里结果是 local 时报告最上面都写警告 |
-| 2026-12-25 | 新增 ARD-W：jira 上的五个操作补全，不测 |
-| 2026-12-26 | 开头改成现状：skill 已经实现；2026-11-24 以后的决策各有出处（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：记录用户 2026-11-24 对 spec-ticket 的决策 ARD-A 到 ARD-H |
+| — | 2026-11-24 | 按审查报告加 ARD-I 到 ARD-N；ARD-F 被 ARD-I、ARD-J 取代 |
+| — | 2026-11-24 | 加 ARD-O：每个 feature 一张母工单（用户选 B） |
+| — | 2026-11-24 | 加 ARD-P：Jira 只支持云版 |
+| — | 2026-11-24 | 加 ARD-Q：链接、锚点和 Parent 退路 |
+| — | 2026-11-24 | 加 ARD-R：实跑后补清 |
+| — | 2026-11-24 | 加 ARD-S：Jira 查找、方向核对、ADF 段落 |
+| — | 2026-12-14 | ARD-O 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
+| — | 2026-12-16 | ARD-J、ARD-T 加「后来的修改」：本地工单搬到 `~/.coworker/tracker/`，tracker 先问 `coworker tracker resolve`，issue 带 `host:` 标签（walter-worker install-and-uninstall 的 ARD-G） |
+| — | 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |
+| — | 2026-12-25 | 新增 ARD-V：SDD 仓库里结果是 local 时报告最上面都写警告 |
+| — | 2026-12-25 | 新增 ARD-W：jira 上的五个操作补全，不测 |
+| — | 2026-12-26 | 开头改成现状：skill 已经实现；2026-11-24 以后的决策各有出处（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

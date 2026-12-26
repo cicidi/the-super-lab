@@ -153,12 +153,13 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处说
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 english-grammar-fix 的 design，引用 PRD-A 到 PRD-F |
-| 2026-11-24 | 按 ARD-G 改写 DSGN-H、Drawbacks 和 QUES-A |
-| 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 补上 Flow 里没有写的两个分支（确认就替换原文，拒绝就不动）；QUES-B 到 QUES-E 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
-| 2026-12-26 | 本 skill 已移除，本篇留作记录（skill-factory 的 ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 english-grammar-fix 的 design，引用 PRD-A 到 PRD-F |
+| — | 2026-11-24 | 按 ARD-G 改写 DSGN-H、Drawbacks 和 QUES-A |
+| — | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 补上 Flow 里没有写的两个分支（确认就替换原文，拒绝就不动）；QUES-B 到 QUES-E 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
+| — | 2026-12-26 | 本 skill 已移除，本篇留作记录（skill-factory 的 ARD-O） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

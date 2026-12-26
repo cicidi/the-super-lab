@@ -223,20 +223,21 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：skill 目录、调用关系与断边、三条流水线、共性问题和建议修复 |
-| 2026-11-24 | 目录表后和 DSGN-AK 加注：to-spec、to-tickets 已移除并被取代；建议表第 7、16 条标为已完成 |
-| 2026-11-24 | research、youtube-research-pipeline 的 spec 已提交，去掉 parked；建议表第 11 条标为已完成 |
-| 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
-| 2026-12-13 | 目录、调用关系、流水线更新到提交 `58d6a97`；共性问题改成一张表并标明现状；建议表只留没做完的（ARD-F） |
-| 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |
-| 2026-12-14 | 导入的 4 个 skill 搬到 `import-skills/`（ARD-G） |
-| 2026-12-25 | spec-publish 一行链到它的 design；加 import-media 一行 |
-| 2026-12-25 | `skill` 一行改名为 skill-builder（ARD-K） |
-| 2026-12-25 | multi-model-team 从目录表移到「已移除」表；DSGN-AQ、DSGN-AT 去掉它的未决项（ARD-L） |
-| 2026-12-25 | DSGN-AI：交付的最后一步写成 implement，写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
-| 2026-12-25 | 几处「还没有定」的说法跟上各 skill 已定的回答（agent 定） |
-| 2026-12-26 | spec-write、spec-review 链到各自的 spec；DSGN-AH、DSGN-AI 链到两条 skill 链；research 的 spec 目录改名（ARD-M） |
-| 2026-12-26 | 目录加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O），仍是 26 个 |
-| 2026-12-26 | create-video-workflow 的 QUES-G 已定，正文跟上 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：skill 目录、调用关系与断边、三条流水线、共性问题和建议修复 |
+| — | 2026-11-24 | 目录表后和 DSGN-AK 加注：to-spec、to-tickets 已移除并被取代；建议表第 7、16 条标为已完成 |
+| — | 2026-11-24 | research、youtube-research-pipeline 的 spec 已提交，去掉 parked；建议表第 11 条标为已完成 |
+| — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
+| — | 2026-12-13 | 目录、调用关系、流水线更新到提交 `58d6a97`；共性问题改成一张表并标明现状；建议表只留没做完的（ARD-F） |
+| — | 2026-12-13 | spec-publish 一行：部署到 `localhost:8099/specs/`（ARD-DA） |
+| — | 2026-12-14 | 导入的 4 个 skill 搬到 `import-skills/`（ARD-G） |
+| — | 2026-12-25 | spec-publish 一行链到它的 design；加 import-media 一行 |
+| — | 2026-12-25 | `skill` 一行改名为 skill-builder（ARD-K） |
+| — | 2026-12-25 | multi-model-team 从目录表移到「已移除」表；DSGN-AQ、DSGN-AT 去掉它的未决项（ARD-L） |
+| — | 2026-12-25 | DSGN-AI：交付的最后一步写成 implement，写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
+| — | 2026-12-25 | 几处「还没有定」的说法跟上各 skill 已定的回答（agent 定） |
+| — | 2026-12-26 | spec-write、spec-review 链到各自的 spec；DSGN-AH、DSGN-AI 链到两条 skill 链；research 的 spec 目录改名（ARD-M） |
+| — | 2026-12-26 | 目录加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O），仍是 26 个 |
+| — | 2026-12-26 | create-video-workflow 的 QUES-G 已定，正文跟上 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

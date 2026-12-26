@@ -229,22 +229,23 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-07-24 | 1.0: 基于全部开发决策，首次编写完整设计文档 |
-| 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
-| 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
-| 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
-| 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
-| 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
-| 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
-| 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
-| 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
-| 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
-| 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改 spec（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
-| 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
-| 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
-| 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
-| 2026-12-26 | 加两个分篇：写 spec 之前和从 spec 到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的 spec 在这里（ARD-M） |
-| 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |
-| 2026-12-26 | 对照表加 PRD-W、PRD-X，PRD-G 和 PRD-M 两行按现状改；DSGN-AZ、BA、BC 写明 PRD-J、PRD-X、PRD-G（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-07-24 | 1.0: 基于全部开发决策，首次编写完整设计文档 |
+| — | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
+| — | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| — | 2026-12-13 | 按现在的实现重写：加 DSGN-AX 到 DSGN-BC、需求对照表和 QUES-A 到 QUES-G；旧的开发流水账已在早期决策里，不再重复（ARD-F） |
+| — | 2026-12-13 | 网站部署到本机 `localhost:8099/specs/`，不用 GitHub Pages（ARD-DA） |
+| — | 2026-12-14 | 导入的 skill 搬到 `import-skills/`，QUES-G 已定（ARD-G） |
+| — | 2026-12-14 | QUES-A、QUES-B 已定（ARD-H） |
+| — | 2026-12-25 | 新增分篇：skill 的命名空间，DSGN-BD 到 DSGN-BI；对照表加 PRD-V；加 QUES-H 和一条同名的风险（ARD-I） |
+| — | 2026-12-25 | QUES-H 已定：OpenCode 里不按包分目录（ARD-I） |
+| — | 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
+| — | 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改 spec（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
+| — | 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
+| — | 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
+| — | 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
+| — | 2026-12-26 | 加两个分篇：写 spec 之前和从 spec 到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的 spec 在这里（ARD-M） |
+| — | 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |
+| — | 2026-12-26 | 对照表加 PRD-W、PRD-X，PRD-G 和 PRD-M 两行按现状改；DSGN-AZ、BA、BC 写明 PRD-J、PRD-X、PRD-G（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -66,14 +66,15 @@ spec 的正式版本是已提交的 markdown。但一个 parent feature 往往�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-03 | Initial aspect PRD；强调禁止过度精简 |
-| 2026-11-03 | 实现改为 **spec-html-standard**（SPEC-HTML-STANDARD.md），非 spec-reader skill |
-| 2026-11-07 | PRD-E：HTML 放到 docs/book/html/，按 feature 树建目录（ARD-BF） |
-| 2026-11-20 | 从「单文件、按 Tab 浏览」改为全站左侧目录（PRD-C，ARD-BG、ARD-BI）；PRD-L 不再引用已删除的旧 HTML；PRD-M 由 spec-write 提示重新生成，不再由 spec-pipeline 触发（ARD-AJ）；PRD-O 改为静态网页；Overview 改正 reader 路径；全文改写为完整句子（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：链回新的入口文件 document-standard-prd.md（ARD-BQ）；PRD-C 写明 pipeline 没有单独页面（ARD-BI） |
-| 2026-11-20 | 第 2 轮审查后：PRD-L 降为 NICE（ARD-BY）；MkDocs、git hook 第一次出现时解释 |
-| 2026-11-24 | PRD-O：阅读时不需要服务器，发布由 CI 生成（ARD-CD） |
-| 2026-11-24 | 第 14 轮审查后：PRD-M 加 commit 前必须重建（parent ARD-CF） |
-| 2026-12-26 | PRD-O：CI 只检查网站，不发布，网站在本机提供（ARD-DA）；新增 PRD-Q 到 PRD-T，都是已经上线的行为（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-03 | Initial aspect PRD；强调禁止过度精简 |
+| — | 2026-11-03 | 实现改为 **spec-html-standard**（SPEC-HTML-STANDARD.md），非 spec-reader skill |
+| — | 2026-11-07 | PRD-E：HTML 放到 docs/book/html/，按 feature 树建目录（ARD-BF） |
+| — | 2026-11-20 | 从「单文件、按 Tab 浏览」改为全站左侧目录（PRD-C，ARD-BG、ARD-BI）；PRD-L 不再引用已删除的旧 HTML；PRD-M 由 spec-write 提示重新生成，不再由 spec-pipeline 触发（ARD-AJ）；PRD-O 改为静态网页；Overview 改正 reader 路径；全文改写为完整句子（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：链回新的入口文件 document-standard-prd.md（ARD-BQ）；PRD-C 写明 pipeline 没有单独页面（ARD-BI） |
+| — | 2026-11-20 | 第 2 轮审查后：PRD-L 降为 NICE（ARD-BY）；MkDocs、git hook 第一次出现时解释 |
+| — | 2026-11-24 | PRD-O：阅读时不需要服务器，发布由 CI 生成（ARD-CD） |
+| — | 2026-11-24 | 第 14 轮审查后：PRD-M 加 commit 前必须重建（parent ARD-CF） |
+| — | 2026-12-26 | PRD-O：CI 只检查网站，不发布，网站在本机提供（ARD-DA）；新增 PRD-Q 到 PRD-T，都是已经上线的行为（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

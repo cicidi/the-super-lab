@@ -525,92 +525,93 @@ document-standard 的 reader PRD：
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-03 | Initiative harness only；Phase 1 测例在 document-standard test-plan |
-| 2026-11-03 | document-standard 改回 feature 级 test plan |
-| 2026-11-03 | 重写为 initiative 级：被测 = spec-organize / spec-review；两分制；gold 版本化；资产在 skills/<skill>/tests |
-| 2026-11-03 | 移除 wayfinder-import 例外与 out-of-scope 项 |
-| 2026-11-03 | §8 对齐：parent 五篇齐备（TST-N）；sub 豁免 |
-| 2026-11-04 | 被测三 skill + spec-pipeline 编排 out of scope（HLD §7） |
-| 2026-11-04 | 验收：四个 skill 是产出；人不读正文，只看测试结果 |
-| 2026-11-04 | PRD-C 单次编辑大小列为测不了，移出 test plan |
-| 2026-11-04 | TST-F：多人冲突取 decision history 较晚者，否则问用户，不得猜 |
-| 2026-11-04 | 选择题：PRD-M 与四套 gold 移出本计划；PRD-N 评测只用 context |
-| 2026-11-04 | 单模型 deepseek-flash 3 次 run；gold case/version/exemplar/annotations 四词；runs/reports 不入库 |
-| 2026-11-04 | 新增 TST-O PRD→design、TST-P 归属/证据、TST-Q mock MCP、TST-R reader、TST-S 四例 |
-| 2026-11-04 | TST-D/TST-K 改为 3 次 run/checker；TST-H 改为 11 机械 + 5 语义案例 |
-| 2026-11-04 | 标注 gold 实际目录 v1 与目标 iphone/v1 的迁移 |
-| 2026-11-07 | 被测改为 spec-write 与 spec-review；TST-S 只查这两份（ARD-AJ） |
-| 2026-11-07 | TST-T：外部 gold 只留 manifest，不复制私有正文（ARD-BD） |
-| 2026-11-07 | TST-R 输入改为 docs/book/html/ 下的 reader（ARD-BF） |
-| 2026-11-18 | TST-U：QUES、impl 依赖、删除线、字号 |
-| 2026-11-18 | 验收：产出只有 spec-write 与 spec-review（ARD-BH） |
-| 2026-11-18 | Gold spec 改为这套 spec-driven-development（ARD-BJ） |
-| 2026-11-18 | 资产表与 TST-C 改指这套 spec；`gold/v1` 只是练习案例（ARD-BJ） |
-| 2026-11-20 | gold 改回 iPhone 案例，资产表与 TST-C 去掉删除线（ARD-BL、ARD-BM）；新增 TST-V 可读性测试，PRD-M 从 Unverified 改为由 TST-V 覆盖（ARD-BO）；TST-E、TST-F、TST-G 和发布门槛从 spec-organize 改为 spec-write 和 spec-review；「checker」改称「复核」，避免和检查脚本混淆；TST-U 改为删除线只在 decision-history；TST-A、TST-N 改引 parent design 的 DSGN 编号；TST-S、TST-T 按编号顺序排列；追溯表补上能对应的测试；全文改写为完整句子（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：`eval.yaml` 的说明从一个表格单元拆成逐键的表 |
-| 2026-11-20 | 第 2 轮审查后：TST-A 扫描所有 design 分篇和 parent 的 DSGN-E；TST-O 加入 reader PRD，追溯表加 reader PRD 一节；TST-V 分两次跑（先测 SDD 文档，spec-write 跑完再测它的产出）；PRD-H 改为 Unverified |
-| 2026-11-20 | 第 3 轮审查后：判断依据改为三份标准文件，交付物改链 ARD-BX；TST-O 按 feature 分开比对编号，PRD-G 已延后不要求对应 |
-| 2026-11-20 | TST-X：L1 内容不减少 |
-| 2026-11-24 | 新增 TST-Y（ARD-CC）；DSGN-N-D 补 feature 名；eval.yaml 现状更新 |
-| 2026-11-24 | TST-R 改为比较内容，不比修改时间 |
-| 2026-11-24 | 新增 TST-Z：每页都能从首页点到（ARD-CD） |
-| 2026-11-24 | TST-O：编号要出现在规则小节正文里才算对应 |
-| 2026-11-24 | TST-A：写明 parent DSGN-A 的改动上限不收进清单 |
-| 2026-11-24 | TST-X 改引 DSGN-I；TST-W 改成完整句子；TST-Y 写明四个 skill；门槛表补 TST-W 到 TST-Z，TST-R 按内容比较 |
-| 2026-11-24 | TST-W 写明查的是 `data-svg="` 占位属性 |
-| 2026-11-24 | 复核改为 5 次、至少 4 次通过，Claude 再核对（ARD-CJ）；TST-Y 加升版本（ARD-CK）；新增 TST-AA（ARD-CH） |
-| 2026-11-24 | 第 8 轮审查后：被测对象三个 skill；checkers.repeats 改 5；TST-Y 五个 SKILL.md、升版本由单元测试判；TST-AA 加进执行顺序、门槛和追溯表 |
-| 2026-11-24 | 第 9 轮审查后：TST-J 的辅助 skill 不再含 wayfinder；门槛表加 wayfinder 发布行；PRD-P 追溯加 TST-AA；改链 ARD-CH |
-| 2026-11-24 | 第 10 轮审查后：分数 2 最高分写对；TST-L 先于 TST-K，报告带复核结果 |
-| 2026-11-24 | 第 11 轮审查后：语义审查案例标明还没写；门槛表加 TST-N、TST-C、TST-K |
-| 2026-11-24 | 第 12 轮审查后：TST-G 移到 spec-review 发布门槛 |
-| 2026-11-24 | 第 13 轮审查后：TST-L 写明结论文件提交、语料 sha 过期就重跑 |
-| 2026-11-24 | 第 15 轮审查后：TST-A 的输入加 DSGN-C |
-| 2026-11-24 | 第 18 轮审查后：TST-I 正文写明不低于上一次；TST-V 写明等间隔抽题和按小节出题 |
-| 2026-11-24 | 第 19 轮审查后：Test Scope 写明 TST-AA 覆盖阶段编排的规则文字 |
-| 2026-11-24 | 第 20 轮审查后：eval.yaml 键表跟上实际结构 |
-| 2026-11-24 | 第 22 轮审查后：TST-S 移到生成 gold 之前；TST-K 报告加 TST-V 结果 |
-| 2026-11-24 | 第 23 轮审查后：TST-C/D 只在首次或输入变了时做；「对照运行」和「基线」分开 |
-| 2026-11-24 | 第 24 轮审查后：TST-H 引用检查名（和 spec-review、expected.yaml 一致）；gold 升版写明改哪两个键、路径不变 |
-| 2026-11-25 | 第 25 轮审查后：TST-H 机械和语义案例分开引用；TST-I 标 Unverified |
-| 2026-11-26 | 新增 TST-AB：研究类文档的检查（ARD-CM，IMPL-AC） |
-| 2026-11-26 | 新增 TST-AC：页面上的 build 号（ARD-CN） |
-| 2026-11-27 | 新增 TST-AD：研究类文档的六条补充规则（ARD-CO，IMPL-AD） |
-| 2026-11-27 | 审查后：TST-AD 的目标改成脚本实际查的情况 |
-| 2026-12-05 | 新增 TST-AE：git 钩子检查地图和审查记录（ARD-CQ，IMPL-AG） |
-| 2026-12-05 | 审查后：TST-AA 跟上审查记录的新写法和 PRD 五项；TST-AE 写明删除也算 |
-| 2026-12-05 | TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI） |
-| 2026-12-07 | TST-AA、TST-AE 跟上 ARD-CT；新增 TST-AF：tracker 和交接 |
-| 2026-12-07 | TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期 |
-| 2026-12-12 | TST-J 的配置改成注入 research 的方法文件（find-unknowns 的 IMPL-E） |
-| 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |
-| 2026-12-13 | TST-Z 的依据改为 ARD-DA |
-| 2026-12-13 | 新增 TST-AG：状态和结果的写法（ARD-CY） |
-| 2026-12-14 | 新增 TST-AH：feature 检查和交接实际走一遍（ARD-DB、ARD-DC） |
-| 2026-12-14 | TST-AH 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature |
-| 2026-12-14 | 新增 TST-AI：新会话只凭开场内容答题（ARD-DD） |
-| 2026-12-14 | TST-AI 通过（ARD-DD） |
-| 2026-12-14 | 新增 TST-AJ：`report` 文档（ARD-CU，IMPL-AO） |
-| 2026-12-14 | 30 个旧用例补上结果，只把实际跑过的写成通过（ARD-CY） |
-| 2026-12-14 | TST-A 通过：清单补上 3 条，pipeline 的两个分篇也扫描；`test_tst_a_registry.py` 防止再漏 |
-| 2026-12-14 | TST-AE 加上只改进度标记的情况（ARD-DE） |
-| 2026-12-14 | TST-D：范例和 `test_tst_d_exemplar.py`；TST-E 用新生成的 3 次重跑 |
-| 2026-12-14 | TST-D 通过：Walter Chen 认可范例 `gold/v1/exemplar/iphone-purchase/` |
-| 2026-12-16 | TST-E 带上 spec-write 并按检查结果改两轮，重跑 3 次都通过；TST-L 规则要被执行才算通过；新增 TST-AK（ARD-DF） |
-| 2026-12-16 | TST-AE、TST-AF 跟上 `host:` 标签、`coworker tracker resolve` 和本地 tracker 目录（walter-worker install-and-uninstall 的 DSGN-E）；TST-AE 重跑通过 |
-| 2026-12-16 | 判分和生成 gold 的模型改为 `claude-haiku-5-5`，结论文件改为 `*-claude-haiku.yaml`（ARD-DG） |
-| 2026-12-16 | TST-C、TST-L 用 Claude Haiku 重跑通过 |
-| 2026-12-25 | TST-B 加行数检查的流程图用例并重跑（ARD-DH） |
-| 2026-12-25 | TST-B 加未决问题表的用例并重跑（ARD-DJ） |
-| 2026-12-25 | 报告路径、`run_id`、`target.repo` 和分支的写法跟上现在的工具；写明哪些评测是手动做的（agent 定，quality-automation 的 QUES-F、G、I） |
-| 2026-12-26 | 新增 TST-BF：安装好的脚本用在别的仓库（ARD-DU，IMPL-AF），通过 |
-| 2026-12-26 | TST-B 加引用处状态和清单相反的反例并重跑（IMPL-AJ）；新增 TST-AX（IMPL-AE） |
-| 2026-12-26 | Traceability 加 parent 的 PRD-R 到 PRD-V，和 reader PRD 的 PRD-Q 到 PRD-T（tracker #156） |
-| 2026-12-26 | 新增 TST-AP（三段版本号，一律叫 spec）和 TST-AQ（决定之间的依赖），都跑过并通过（ARD-DN、ARD-DO） |
-| 2026-12-26 | IMPL-E 的评测：TST-E、TST-G、TST-K、TST-N、TST-P、TST-S 通过，TST-F、TST-V 失败；写明 TST-F、TST-G、TST-P、TST-S 用什么工具跑 |
-| 2026-12-26 | TST-V 写明什么是没解释的词（ARD-DV），加对照文字，写上 SDD 31 篇的结果；TST-F 的预算冲突改好输入后重跑通过 |
-| 2026-12-26 | TST-H、TST-I 第一次跑语义案例：都找到；TST-H 因为干净的范例上有严重度 3 以上的问题，记为失败（IMPL-Y、IMPL-K） |
-| 2026-12-26 | TST-H 重跑：16 个案例都找到；范例改正后仍有 5 个严重度 3 的问题，还是失败；TST-D 记下范例改过、还没有人认可 |
-| 2026-12-26 | 按独立审查改：TST-D 改为等人认可；TST-G 补跑外部仓库；TST-F 用改过的范例和 spec-write 全部重跑，都通过 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-03 | Initiative harness only；Phase 1 测例在 document-standard test-plan |
+| — | 2026-11-03 | document-standard 改回 feature 级 test plan |
+| — | 2026-11-03 | 重写为 initiative 级：被测 = spec-organize / spec-review；两分制；gold 版本化；资产在 skills/<skill>/tests |
+| — | 2026-11-03 | 移除 wayfinder-import 例外与 out-of-scope 项 |
+| — | 2026-11-03 | §8 对齐：parent 五篇齐备（TST-N）；sub 豁免 |
+| — | 2026-11-04 | 被测三 skill + spec-pipeline 编排 out of scope（HLD §7） |
+| — | 2026-11-04 | 验收：四个 skill 是产出；人不读正文，只看测试结果 |
+| — | 2026-11-04 | PRD-C 单次编辑大小列为测不了，移出 test plan |
+| — | 2026-11-04 | TST-F：多人冲突取 decision history 较晚者，否则问用户，不得猜 |
+| — | 2026-11-04 | 选择题：PRD-M 与四套 gold 移出本计划；PRD-N 评测只用 context |
+| — | 2026-11-04 | 单模型 deepseek-flash 3 次 run；gold case/version/exemplar/annotations 四词；runs/reports 不入库 |
+| — | 2026-11-04 | 新增 TST-O PRD→design、TST-P 归属/证据、TST-Q mock MCP、TST-R reader、TST-S 四例 |
+| — | 2026-11-04 | TST-D/TST-K 改为 3 次 run/checker；TST-H 改为 11 机械 + 5 语义案例 |
+| — | 2026-11-04 | 标注 gold 实际目录 v1 与目标 iphone/v1 的迁移 |
+| — | 2026-11-07 | 被测改为 spec-write 与 spec-review；TST-S 只查这两份（ARD-AJ） |
+| — | 2026-11-07 | TST-T：外部 gold 只留 manifest，不复制私有正文（ARD-BD） |
+| — | 2026-11-07 | TST-R 输入改为 docs/book/html/ 下的 reader（ARD-BF） |
+| — | 2026-11-18 | TST-U：QUES、impl 依赖、删除线、字号 |
+| — | 2026-11-18 | 验收：产出只有 spec-write 与 spec-review（ARD-BH） |
+| — | 2026-11-18 | Gold spec 改为这套 spec-driven-development（ARD-BJ） |
+| — | 2026-11-18 | 资产表与 TST-C 改指这套 spec；`gold/v1` 只是练习案例（ARD-BJ） |
+| — | 2026-11-20 | gold 改回 iPhone 案例，资产表与 TST-C 去掉删除线（ARD-BL、ARD-BM）；新增 TST-V 可读性测试，PRD-M 从 Unverified 改为由 TST-V 覆盖（ARD-BO）；TST-E、TST-F、TST-G 和发布门槛从 spec-organize 改为 spec-write 和 spec-review；「checker」改称「复核」，避免和检查脚本混淆；TST-U 改为删除线只在 decision-history；TST-A、TST-N 改引 parent design 的 DSGN 编号；TST-S、TST-T 按编号顺序排列；追溯表补上能对应的测试；全文改写为完整句子（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：`eval.yaml` 的说明从一个表格单元拆成逐键的表 |
+| — | 2026-11-20 | 第 2 轮审查后：TST-A 扫描所有 design 分篇和 parent 的 DSGN-E；TST-O 加入 reader PRD，追溯表加 reader PRD 一节；TST-V 分两次跑（先测 SDD 文档，spec-write 跑完再测它的产出）；PRD-H 改为 Unverified |
+| — | 2026-11-20 | 第 3 轮审查后：判断依据改为三份标准文件，交付物改链 ARD-BX；TST-O 按 feature 分开比对编号，PRD-G 已延后不要求对应 |
+| — | 2026-11-20 | TST-X：L1 内容不减少 |
+| — | 2026-11-24 | 新增 TST-Y（ARD-CC）；DSGN-N-D 补 feature 名；eval.yaml 现状更新 |
+| — | 2026-11-24 | TST-R 改为比较内容，不比修改时间 |
+| — | 2026-11-24 | 新增 TST-Z：每页都能从首页点到（ARD-CD） |
+| — | 2026-11-24 | TST-O：编号要出现在规则小节正文里才算对应 |
+| — | 2026-11-24 | TST-A：写明 parent DSGN-A 的改动上限不收进清单 |
+| — | 2026-11-24 | TST-X 改引 DSGN-I；TST-W 改成完整句子；TST-Y 写明四个 skill；门槛表补 TST-W 到 TST-Z，TST-R 按内容比较 |
+| — | 2026-11-24 | TST-W 写明查的是 `data-svg="` 占位属性 |
+| — | 2026-11-24 | 复核改为 5 次、至少 4 次通过，Claude 再核对（ARD-CJ）；TST-Y 加升版本（ARD-CK）；新增 TST-AA（ARD-CH） |
+| — | 2026-11-24 | 第 8 轮审查后：被测对象三个 skill；checkers.repeats 改 5；TST-Y 五个 SKILL.md、升版本由单元测试判；TST-AA 加进执行顺序、门槛和追溯表 |
+| — | 2026-11-24 | 第 9 轮审查后：TST-J 的辅助 skill 不再含 wayfinder；门槛表加 wayfinder 发布行；PRD-P 追溯加 TST-AA；改链 ARD-CH |
+| — | 2026-11-24 | 第 10 轮审查后：分数 2 最高分写对；TST-L 先于 TST-K，报告带复核结果 |
+| — | 2026-11-24 | 第 11 轮审查后：语义审查案例标明还没写；门槛表加 TST-N、TST-C、TST-K |
+| — | 2026-11-24 | 第 12 轮审查后：TST-G 移到 spec-review 发布门槛 |
+| — | 2026-11-24 | 第 13 轮审查后：TST-L 写明结论文件提交、语料 sha 过期就重跑 |
+| — | 2026-11-24 | 第 15 轮审查后：TST-A 的输入加 DSGN-C |
+| — | 2026-11-24 | 第 18 轮审查后：TST-I 正文写明不低于上一次；TST-V 写明等间隔抽题和按小节出题 |
+| — | 2026-11-24 | 第 19 轮审查后：Test Scope 写明 TST-AA 覆盖阶段编排的规则文字 |
+| — | 2026-11-24 | 第 20 轮审查后：eval.yaml 键表跟上实际结构 |
+| — | 2026-11-24 | 第 22 轮审查后：TST-S 移到生成 gold 之前；TST-K 报告加 TST-V 结果 |
+| — | 2026-11-24 | 第 23 轮审查后：TST-C/D 只在首次或输入变了时做；「对照运行」和「基线」分开 |
+| — | 2026-11-24 | 第 24 轮审查后：TST-H 引用检查名（和 spec-review、expected.yaml 一致）；gold 升版写明改哪两个键、路径不变 |
+| — | 2026-11-25 | 第 25 轮审查后：TST-H 机械和语义案例分开引用；TST-I 标 Unverified |
+| — | 2026-11-26 | 新增 TST-AB：研究类文档的检查（ARD-CM，IMPL-AC） |
+| — | 2026-11-26 | 新增 TST-AC：页面上的 build 号（ARD-CN） |
+| — | 2026-11-27 | 新增 TST-AD：研究类文档的六条补充规则（ARD-CO，IMPL-AD） |
+| — | 2026-11-27 | 审查后：TST-AD 的目标改成脚本实际查的情况 |
+| — | 2026-12-05 | 新增 TST-AE：git 钩子检查地图和审查记录（ARD-CQ，IMPL-AG） |
+| — | 2026-12-05 | 审查后：TST-AA 跟上审查记录的新写法和 PRD 五项；TST-AE 写明删除也算 |
+| — | 2026-12-05 | TST-B 写明反例包含未决问题表格和 Decision Log 顺序（IMPL-AI） |
+| — | 2026-12-07 | TST-AA、TST-AE 跟上 ARD-CT；新增 TST-AF：tracker 和交接 |
+| — | 2026-12-07 | TST-AF 实跑：agent-job-tracker #2 到 #6 走完开票、认领、抢占被拦、交接、接手、完成、前沿和排除，全部按预期 |
+| — | 2026-12-12 | TST-J 的配置改成注入 research 的方法文件（find-unknowns 的 IMPL-E） |
+| — | 2026-12-13 | TST-AC：build 号只印在首页上（ARD-CX） |
+| — | 2026-12-13 | TST-Z 的依据改为 ARD-DA |
+| — | 2026-12-13 | 新增 TST-AG：状态和结果的写法（ARD-CY） |
+| — | 2026-12-14 | 新增 TST-AH：feature 检查和交接实际走一遍（ARD-DB、ARD-DC） |
+| — | 2026-12-14 | TST-AH 实跑：agent-job-tracker #55 上走完拦下、补 feature、改文件、自动交接、下一个会话读到；新 worktree 自动带上 feature |
+| — | 2026-12-14 | 新增 TST-AI：新会话只凭开场内容答题（ARD-DD） |
+| — | 2026-12-14 | TST-AI 通过（ARD-DD） |
+| — | 2026-12-14 | 新增 TST-AJ：`report` 文档（ARD-CU，IMPL-AO） |
+| — | 2026-12-14 | 30 个旧用例补上结果，只把实际跑过的写成通过（ARD-CY） |
+| — | 2026-12-14 | TST-A 通过：清单补上 3 条，pipeline 的两个分篇也扫描；`test_tst_a_registry.py` 防止再漏 |
+| — | 2026-12-14 | TST-AE 加上只改进度标记的情况（ARD-DE） |
+| — | 2026-12-14 | TST-D：范例和 `test_tst_d_exemplar.py`；TST-E 用新生成的 3 次重跑 |
+| — | 2026-12-14 | TST-D 通过：Walter Chen 认可范例 `gold/v1/exemplar/iphone-purchase/` |
+| — | 2026-12-16 | TST-E 带上 spec-write 并按检查结果改两轮，重跑 3 次都通过；TST-L 规则要被执行才算通过；新增 TST-AK（ARD-DF） |
+| — | 2026-12-16 | TST-AE、TST-AF 跟上 `host:` 标签、`coworker tracker resolve` 和本地 tracker 目录（walter-worker install-and-uninstall 的 DSGN-E）；TST-AE 重跑通过 |
+| — | 2026-12-16 | 判分和生成 gold 的模型改为 `claude-haiku-5-5`，结论文件改为 `*-claude-haiku.yaml`（ARD-DG） |
+| — | 2026-12-16 | TST-C、TST-L 用 Claude Haiku 重跑通过 |
+| — | 2026-12-25 | TST-B 加行数检查的流程图用例并重跑（ARD-DH） |
+| — | 2026-12-25 | TST-B 加未决问题表的用例并重跑（ARD-DJ） |
+| — | 2026-12-25 | 报告路径、`run_id`、`target.repo` 和分支的写法跟上现在的工具；写明哪些评测是手动做的（agent 定，quality-automation 的 QUES-F、G、I） |
+| — | 2026-12-26 | 新增 TST-BF：安装好的脚本用在别的仓库（ARD-DU，IMPL-AF），通过 |
+| — | 2026-12-26 | TST-B 加引用处状态和清单相反的反例并重跑（IMPL-AJ）；新增 TST-AX（IMPL-AE） |
+| — | 2026-12-26 | Traceability 加 parent 的 PRD-R 到 PRD-V，和 reader PRD 的 PRD-Q 到 PRD-T（tracker #156） |
+| — | 2026-12-26 | 新增 TST-AP（三段版本号，一律叫 spec）和 TST-AQ（决定之间的依赖），都跑过并通过（ARD-DN、ARD-DO） |
+| — | 2026-12-26 | IMPL-E 的评测：TST-E、TST-G、TST-K、TST-N、TST-P、TST-S 通过，TST-F、TST-V 失败；写明 TST-F、TST-G、TST-P、TST-S 用什么工具跑 |
+| — | 2026-12-26 | TST-V 写明什么是没解释的词（ARD-DV），加对照文字，写上 SDD 31 篇的结果；TST-F 的预算冲突改好输入后重跑通过 |
+| — | 2026-12-26 | TST-H、TST-I 第一次跑语义案例：都找到；TST-H 因为干净的范例上有严重度 3 以上的问题，记为失败（IMPL-Y、IMPL-K） |
+| — | 2026-12-26 | TST-H 重跑：16 个案例都找到；范例改正后仍有 5 个严重度 3 的问题，还是失败；TST-D 记下范例改过、还没有人认可 |
+| — | 2026-12-26 | 按独立审查改：TST-D 改为等人认可；TST-G 补跑外部仓库；TST-F 用改过的范例和 spec-write 全部重跑，都通过 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -129,12 +129,13 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的代码和会话 27f2734d、8f2adb13 的用户原话补写 spec-publish 的 PRD |
-| 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
-| 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
-| 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
-| 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |
-| 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |
-| 2026-12-26 | PRD-F：有 `docs/features/` 的仓库都问，不再要求仓库自己有建站脚本（SDD 的 ARD-DU，agent 定的） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的代码和会话 27f2734d、8f2adb13 的用户原话补写 spec-publish 的 PRD |
+| — | 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
+| — | 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
+| — | 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
+| — | 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |
+| — | 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | PRD-F：有 `docs/features/` 的仓库都问，不再要求仓库自己有建站脚本（SDD 的 ARD-DU，agent 定的） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

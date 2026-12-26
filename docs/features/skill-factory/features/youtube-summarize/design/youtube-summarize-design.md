@@ -285,13 +285,14 @@ Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill tra
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
-| 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
-| 2026-12-25 | `SKILL.md` 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条 |
-| 2026-12-26 | DSGN-D：先列语言再取字幕（skill-factory 的 ARD-O） |
-| 2026-12-26 | DSGN-A、DSGN-K 引用新的 PRD-K |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
+| — | 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| — | 2026-12-25 | `SKILL.md` 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条 |
+| — | 2026-12-26 | DSGN-D：先列语言再取字幕（skill-factory 的 ARD-O） |
+| — | 2026-12-26 | DSGN-A、DSGN-K 引用新的 PRD-K |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

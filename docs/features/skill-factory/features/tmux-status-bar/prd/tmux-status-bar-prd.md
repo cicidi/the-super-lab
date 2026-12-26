@@ -85,7 +85,8 @@ SKILL.md 没有这些内容。
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 tmux-status-bar 的 PRD |
-| 2026-11-24 | 按 ARD-M 更新 Overview、PRD-D、PRD-K、PRD-L 和 Resources Needed 的现状描述 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 tmux-status-bar 的 PRD |
+| — | 2026-11-24 | 按 ARD-M 更新 Overview、PRD-D、PRD-K、PRD-L 和 Resources Needed 的现状描述 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

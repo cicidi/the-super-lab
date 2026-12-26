@@ -289,12 +289,13 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 transcribe-audio 的 design，引用 PRD-A 到 PRD-E |
-| 2026-11-24 | DSGN-G 和 QUES-C：本仓库 create-video-workflow 已补上 Phase 1 分流 |
-| 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：新增 QUES-F（没有显卡时的默认模型）和 QUES-G（选模型的两处写法）；skill 没有改 |
-| 2026-12-25 | agent 定，用户没有逐条确认：补上图里 5 处没有写的分支，QUES-B、D、E、F、G 已定，QUES-A 留着；DSGN-A、B、C、E 和 `SKILL.md` 同步改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 transcribe-audio 的 design，引用 PRD-A 到 PRD-E |
+| — | 2026-11-24 | DSGN-G 和 QUES-C：本仓库 create-video-workflow 已补上 Phase 1 分流 |
+| — | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：新增 QUES-F（没有显卡时的默认模型）和 QUES-G（选模型的两处写法）；skill 没有改 |
+| — | 2026-12-25 | agent 定，用户没有逐条确认：补上图里 5 处没有写的分支，QUES-B、D、E、F、G 已定，QUES-A 留着；DSGN-A、B、C、E 和 `SKILL.md` 同步改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

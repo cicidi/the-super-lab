@@ -78,7 +78,8 @@ spec-ingest 只给出条目、出处、文档类型和目标 feature；写进哪
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按会话 80291c19 的用户决定写出 spec-ingest 的正向 PRD |
-| 2026-11-24 | 按 spec-review：PRD-B 加分工（ARD-I）并定义 SDD；PRD-F 改指清单改为 grep（ARD-K） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按会话 80291c19 的用户决定写出 spec-ingest 的正向 PRD |
+| — | 2026-11-24 | 按 spec-review：PRD-B 加分工（ARD-I）并定义 SDD；PRD-F 改指清单改为 grep（ARD-K） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

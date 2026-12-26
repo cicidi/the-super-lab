@@ -287,17 +287,18 @@ commit 6086424 删掉的有：四类未知的表、实现中的访谈、实现�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 research 的决策 |
-| 2026-11-24 | 加 ARD-L（子 feature 名 find-unknowns）和 ARD-M（Branch C、Branch D、B5 交给 spec-write） |
-| 2026-12-12 | 加 ARD-N：两种调研、investigate 留给查 bug、提问和猜测的规则、输出路径、B7 改交 spec-write |
-| 2026-12-12 | 加 ARD-O 到 ARD-T：唯一入口和方法文件、查 bug 并入、访谈合一、先判断目的、第三方 skill 和 memory、找不到 feature 时的去处；ARD-N 加一行后来的修改 |
-| 2026-12-12 | spec-review 后：加 ARD-U、ARD-V、ARD-W；改正 ARD-O、ARD-Q、ARD-S 里被否决的方案；ARD-B、ARD-D、ARD-E 加一行后来的修改 |
-| 2026-12-12 | 复审后：ARD-S 行改正公开搜索一句；ARD-W 改正出处并补复审后定的几条；ARD-M、ARD-O、ARD-P、ARD-Q 各加一行后来的修改 |
-| 2026-12-12 | IMPL-A 的审查后：ARD-W 补三条 |
-| 2026-12-12 | 三次只读试跑后：ARD-W 补两条 |
-| 2026-12-26 | 新增 ARD-X：spec 目录改名为 research，取代 ARD-L |
-| 2026-12-26 | 新增 ARD-Y：分流的四条规则和两张图；ARD-R 加一行后来的修改 |
-| 2026-12-26 | 新增 ARD-Z：说明方法的那一行写在第一条回复的最上面 |
-| 2026-12-26 | 新增 ARD-AA：线上问题的本地修、无人在场时夹着的选择；ARD-W 加一行后来的修改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 research 的决策 |
+| — | 2026-11-24 | 加 ARD-L（子 feature 名 find-unknowns）和 ARD-M（Branch C、Branch D、B5 交给 spec-write） |
+| — | 2026-12-12 | 加 ARD-N：两种调研、investigate 留给查 bug、提问和猜测的规则、输出路径、B7 改交 spec-write |
+| — | 2026-12-12 | 加 ARD-O 到 ARD-T：唯一入口和方法文件、查 bug 并入、访谈合一、先判断目的、第三方 skill 和 memory、找不到 feature 时的去处；ARD-N 加一行后来的修改 |
+| — | 2026-12-12 | spec-review 后：加 ARD-U、ARD-V、ARD-W；改正 ARD-O、ARD-Q、ARD-S 里被否决的方案；ARD-B、ARD-D、ARD-E 加一行后来的修改 |
+| — | 2026-12-12 | 复审后：ARD-S 行改正公开搜索一句；ARD-W 改正出处并补复审后定的几条；ARD-M、ARD-O、ARD-P、ARD-Q 各加一行后来的修改 |
+| — | 2026-12-12 | IMPL-A 的审查后：ARD-W 补三条 |
+| — | 2026-12-12 | 三次只读试跑后：ARD-W 补两条 |
+| — | 2026-12-26 | 新增 ARD-X：spec 目录改名为 research，取代 ARD-L |
+| — | 2026-12-26 | 新增 ARD-Y：分流的四条规则和两张图；ARD-R 加一行后来的修改 |
+| — | 2026-12-26 | 新增 ARD-Z：说明方法的那一行写在第一条回复的最上面 |
+| — | 2026-12-26 | 新增 ARD-AA：线上问题的本地修、无人在场时夹着的选择；ARD-W 加一行后来的修改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

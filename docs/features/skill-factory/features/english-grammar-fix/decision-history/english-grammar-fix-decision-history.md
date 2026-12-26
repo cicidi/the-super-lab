@@ -74,7 +74,8 @@ agent 的方案把 coworker-meta-auto-patches 归入 self-* 一组，叫 self-pa
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 english-grammar-fix 的决策 |
-| 2026-11-24 | 新增 ARD-G：description 改为只能手动调用 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 english-grammar-fix 的决策 |
+| — | 2026-11-24 | 新增 ARD-G：description 改为只能手动调用 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -69,6 +69,7 @@ SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube �
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 transcribe-audio 的 PRD |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 transcribe-audio 的 PRD |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

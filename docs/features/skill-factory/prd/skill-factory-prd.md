@@ -165,13 +165,14 @@ PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-07-24 | 1.0: Initial PRD – based on 126 decisions covering skill creation/management/import workflows |
-| 2026-07-26 | Auto-generated from 126 session decisions |
-| 2026-09-25 | 加上 frontmatter；章节名改成标准写法；Change Log 移到最后 |
-| 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
-| 2026-12-13 | 按现在的实现重写：改用 PRD-A 到 PRD-U，加 4 条用户后来提出的需求，划掉不再成立的几条（ARD-F） |
-| 2026-12-14 | PRD-C：导入的放在 `import-skills/`，没有许可证的不导入（ARD-G） |
-| 2026-12-25 | 新增 PRD-V：名字带出处（ARD-I） |
-| 2026-12-26 | 加 PRD-W（装成插件后仍找得到文件）、PRD-X（每个分支都写明怎么走）；PRD-G 加上本机路径；PRD-J 加上方法文件、spec 位置和流程图（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-07-24 | 1.0: Initial PRD – based on 126 decisions covering skill creation/management/import workflows |
+| — | 2026-07-26 | Auto-generated from 126 session decisions |
+| — | 2026-09-25 | 加上 frontmatter；章节名改成标准写法；Change Log 移到最后 |
+| — | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| — | 2026-12-13 | 按现在的实现重写：改用 PRD-A 到 PRD-U，加 4 条用户后来提出的需求，划掉不再成立的几条（ARD-F） |
+| — | 2026-12-14 | PRD-C：导入的放在 `import-skills/`，没有许可证的不导入（ARD-G） |
+| — | 2026-12-25 | 新增 PRD-V：名字带出处（ARD-I） |
+| — | 2026-12-26 | 加 PRD-W（装成插件后仍找得到文件）、PRD-X（每个分支都写明怎么走）；PRD-G 加上本机路径；PRD-J 加上方法文件、spec 位置和流程图（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

@@ -152,14 +152,15 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从会话和 git 历史整理 skill-factory 的动机、目标与现状对照、skill 的组成和生命周期 |
-| 2026-11-24 | 各 skill spec 一节加注：to-spec、to-tickets 已移除并被取代 |
-| 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；spec 列表并到目录分篇（ARD-F） |
-| 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
-| 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |
-| 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |
-| 2026-12-25 | DSGN-N 改到 plugin 和新脚本的安装方式（ARD-I） |
-| 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
-| 2026-12-26 | 加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从会话和 git 历史整理 skill-factory 的动机、目标与现状对照、skill 的组成和生命周期 |
+| — | 2026-11-24 | 各 skill spec 一节加注：to-spec、to-tickets 已移除并被取代 |
+| — | 2026-12-13 | 现状更新到提交 `58d6a97`：导入的 skill 剩 4 个、方法文件、缺章节的 skill、安装和列出的做法；spec 列表并到目录分篇（ARD-F） |
+| — | 2026-12-14 | DSGN-H：导入的 4 个 skill 单独放在 `import-skills/`（ARD-G） |
+| — | 2026-12-14 | `CONVENTIONS.md` 放回 git，personal skill 继续公开（ARD-H） |
+| — | 2026-12-25 | 对照表“安装后名字带前缀”一行：规则已定，还没有装上（ARD-I） |
+| — | 2026-12-25 | DSGN-N 改到 plugin 和新脚本的安装方式（ARD-I） |
+| — | 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
+| — | 2026-12-26 | 加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

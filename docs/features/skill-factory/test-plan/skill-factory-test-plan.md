@@ -169,18 +169,19 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-07-23 | 第一版，从 2026-06 到 2026-07 的提交整理 |
-| 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
-| 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
-| 2026-12-12 | research 合并后，改掉讲旧分支的几行（find-unknowns 的 IMPL-F） |
-| 2026-12-13 | 重写：用例改成现在能跑的 TST-A 到 TST-R，并写上实际结果（ARD-F） |
-| 2026-12-14 | 脚本覆盖 `import-skills/`，TST-L 查位置和许可证（ARD-G）；重跑 TST-A 到 TST-H，结果按标准的写法记 |
-| 2026-12-25 | 新增 TST-S：Claude Code 里 skill 带包名前缀（ARD-I） |
-| 2026-12-25 | TST-H、TST-I、TST-R 和脚本四改到 plugin 和新脚本的安装方式；TST-S 写上结果 |
-| 2026-12-25 | TST-A、TST-B 加查 `Spec:` 一行（ARD-J）；重跑 TST-A、TST-B、TST-G |
-| 2026-12-25 | 重跑 TST-A：multi-model-team 移除后是 26 个 skill（ARD-L） |
-| 2026-12-26 | 加 TST-T 到 TST-X：从删掉的两个 feature 搬来的手工用例（ARD-M） |
-| 2026-12-26 | 加 TST-Y（图里没有「没有写」的分支，已跑）和 TST-Z（导入带危险指令的 skill，未跑）；对照表加 PRD-W、PRD-X；重跑 TST-A、B、E、G（tracker #156） |
-| 2026-12-26 | TST-T 到 TST-X 第一次跑：三个通过，TST-W、TST-X 改清楚 skill 后重跑通过（tracker #159） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-07-23 | 第一版，从 2026-06 到 2026-07 的提交整理 |
+| — | 2026-09-25 | Merged the companion document of the same type into this file; added frontmatter and the drift table |
+| — | 2026-11-24 | 补齐标准要求的小节（指向已有内容，不新增事实） |
+| — | 2026-12-12 | research 合并后，改掉讲旧分支的几行（find-unknowns 的 IMPL-F） |
+| — | 2026-12-13 | 重写：用例改成现在能跑的 TST-A 到 TST-R，并写上实际结果（ARD-F） |
+| — | 2026-12-14 | 脚本覆盖 `import-skills/`，TST-L 查位置和许可证（ARD-G）；重跑 TST-A 到 TST-H，结果按标准的写法记 |
+| — | 2026-12-25 | 新增 TST-S：Claude Code 里 skill 带包名前缀（ARD-I） |
+| — | 2026-12-25 | TST-H、TST-I、TST-R 和脚本四改到 plugin 和新脚本的安装方式；TST-S 写上结果 |
+| — | 2026-12-25 | TST-A、TST-B 加查 `Spec:` 一行（ARD-J）；重跑 TST-A、TST-B、TST-G |
+| — | 2026-12-25 | 重跑 TST-A：multi-model-team 移除后是 26 个 skill（ARD-L） |
+| — | 2026-12-26 | 加 TST-T 到 TST-X：从删掉的两个 feature 搬来的手工用例（ARD-M） |
+| — | 2026-12-26 | 加 TST-Y（图里没有「没有写」的分支，已跑）和 TST-Z（导入带危险指令的 skill，未跑）；对照表加 PRD-W、PRD-X；重跑 TST-A、B、E、G（tracker #156） |
+| — | 2026-12-26 | TST-T 到 TST-X 第一次跑：三个通过，TST-W、TST-X 改清楚 skill 后重跑通过（tracker #159） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

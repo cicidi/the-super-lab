@@ -77,8 +77,9 @@ commit 7c11a7b 把这道关口写进 wayfinder 的 SKILL.md，排在 to-spec 和
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的决策 |
-| 2026-11-24 | 新增 ARD-F：SDD 仓库交给 spec-write |
-| 2026-11-24 | 新增 ARD-G：移除本 skill，由 spec-ingest / spec-ticket 取代；health 改为 stale |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 to-spec 的决策 |
+| — | 2026-11-24 | 新增 ARD-F：SDD 仓库交给 spec-write |
+| — | 2026-11-24 | 新增 ARD-G：移除本 skill，由 spec-ingest / spec-ticket 取代；health 改为 stale |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

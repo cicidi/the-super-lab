@@ -1708,19 +1708,20 @@ Date: 2026-09-25
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-07-26 | Auto-generated from session analysis into fourteen per-day records |
-| 2026-09-25 | Consolidated into this single append-only history; 126 decisions preserved in full |
-| 2026-09-25 | Added 0127-0130 recording the docs/features consolidation |
-| 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
-| 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
-| 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |
-| 2026-12-25 | 新增 ARD-I：Claude Code 里按包加前缀；ARD-G、ARD-D 加“后来的修改” |
-| 2026-12-25 | ARD-I 补一句：OpenCode 里不按包分目录 |
-| 2026-12-25 | 新增 ARD-J：每个 skill 有 spec，流程图在 design 里，改 skill 先改 spec |
-| 2026-12-25 | 新增 ARD-K：`skill` 改名为 `skill-builder`；ARD-J 记下用户对导入不写 spec 的确认 |
-| 2026-12-25 | 新增 ARD-L：移除 multi-model-team |
-| 2026-12-26 | 新增 ARD-M：删除 discovery-research 和 downstream-delivery，skill 链搬进来 |
-| 2026-12-26 | 新增 ARD-N：恢复 devil-advocate；ARD-A 加一行后来的修改 |
-| 2026-12-26 | 新增 ARD-O：检查全部 skill，移除 english-grammar-fix |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-07-26 | Auto-generated from session analysis into fourteen per-day records |
+| — | 2026-09-25 | Consolidated into this single append-only history; 126 decisions preserved in full |
+| — | 2026-09-25 | Added 0127-0130 recording the docs/features consolidation |
+| — | 2026-12-13 | 表格改成 SDD 的三列；新增 ARD-A 到 ARD-F；划掉结果已不成立的旧决策；旧编号移到单独一节 |
+| — | 2026-12-14 | 新增 ARD-G，ARD-B 被取代 |
+| — | 2026-12-14 | 新增 ARD-H：规矩文件放回 git，personal skill 公开但不含个人数据 |
+| — | 2026-12-25 | 新增 ARD-I：Claude Code 里按包加前缀；ARD-G、ARD-D 加“后来的修改” |
+| — | 2026-12-25 | ARD-I 补一句：OpenCode 里不按包分目录 |
+| — | 2026-12-25 | 新增 ARD-J：每个 skill 有 spec，流程图在 design 里，改 skill 先改 spec |
+| — | 2026-12-25 | 新增 ARD-K：`skill` 改名为 `skill-builder`；ARD-J 记下用户对导入不写 spec 的确认 |
+| — | 2026-12-25 | 新增 ARD-L：移除 multi-model-team |
+| — | 2026-12-26 | 新增 ARD-M：删除 discovery-research 和 downstream-delivery，skill 链搬进来 |
+| — | 2026-12-26 | 新增 ARD-N：恢复 devil-advocate；ARD-A 加一行后来的修改 |
+| — | 2026-12-26 | 新增 ARD-O：检查全部 skill，移除 english-grammar-fix |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

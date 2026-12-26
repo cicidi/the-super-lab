@@ -358,18 +358,19 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：spec-ingest 的正向 design，覆盖 PRD-A 到 PRD-G |
-| 2026-11-24 | 按 spec-review 改 DSGN-D、E、F、H、I、J、测试和风险（ARD-I 到 ARD-L）；QUES-B 指向 spec-ticket |
-| 2026-11-24 | QUES-B：spec 本身的工单已定，见 spec-ticket 的 ARD-O |
-| 2026-11-24 | DSGN-B 写明理由条目的去向和文件内出处规则（写 SKILL.md 时补） |
-| 2026-11-24 | DSGN-D 加无 spec 目录的仓库（ARD-M）；QUES-A 已定（ARD-N） |
-| 2026-11-24 | Testing Decisions 记下盲测结果 |
-| 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | 加 QUES-E：暂定名什么时候确认，SKILL.md 几处说法对不上（tracker #94），证据不足，先不改 |
-| 2026-12-25 | QUES-C、D、E 由 agent 定下：暂定名并进第 6 步一起确认，只问一次；Flow 照改 |
-| 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |
-| 2026-12-26 | DSGN-B 写明只提到一类来源不算引用；DSGN-C 写明需求和行为怎么分（skill-factory 的 TST-W 第一次跑没过） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：spec-ingest 的正向 design，覆盖 PRD-A 到 PRD-G |
+| — | 2026-11-24 | 按 spec-review 改 DSGN-D、E、F、H、I、J、测试和风险（ARD-I 到 ARD-L）；QUES-B 指向 spec-ticket |
+| — | 2026-11-24 | QUES-B：spec 本身的工单已定，见 spec-ticket 的 ARD-O |
+| — | 2026-11-24 | DSGN-B 写明理由条目的去向和文件内出处规则（写 SKILL.md 时补） |
+| — | 2026-11-24 | DSGN-D 加无 spec 目录的仓库（ARD-M）；QUES-A 已定（ARD-N） |
+| — | 2026-11-24 | Testing Decisions 记下盲测结果 |
+| — | 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | 加 QUES-E：暂定名什么时候确认，SKILL.md 几处说法对不上（tracker #94），证据不足，先不改 |
+| — | 2026-12-25 | QUES-C、D、E 由 agent 定下：暂定名并进第 6 步一起确认，只问一次；Flow 照改 |
+| — | 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |
+| — | 2026-12-26 | DSGN-B 写明只提到一类来源不算引用；DSGN-C 写明需求和行为怎么分（skill-factory 的 TST-W 第一次跑没过） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

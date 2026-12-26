@@ -123,10 +123,11 @@ feature 还没确认时，放在 wayfinder 地图目录下（SDD 的 ARD-CH）�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：记录会话 80291c19 的用户决定和两条 agent 推荐 |
-| 2026-11-24 | 按 spec-review 加 ARD-I 到 ARD-L；ARD-H 指向 spec-ticket 的 QUES-A；ARD-D、ARD-E 修正 |
-| 2026-11-24 | ARD-H 改为已定：spec-ticket 的 ARD-O（每个 feature 一张母工单） |
-| 2026-11-24 | 加 ARD-M（无 spec 目录的仓库）、ARD-N（downstream-delivery 改写） |
-| 2026-12-26 | ARD-N 被 skill-factory 的 ARD-M 取代：两个 feature 已删除 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：记录会话 80291c19 的用户决定和两条 agent 推荐 |
+| — | 2026-11-24 | 按 spec-review 加 ARD-I 到 ARD-L；ARD-H 指向 spec-ticket 的 QUES-A；ARD-D、ARD-E 修正 |
+| — | 2026-11-24 | ARD-H 改为已定：spec-ticket 的 ARD-O（每个 feature 一张母工单） |
+| — | 2026-11-24 | 加 ARD-M（无 spec 目录的仓库）、ARD-N（downstream-delivery 改写） |
+| — | 2026-12-26 | ARD-N 被 skill-factory 的 ARD-M 取代：两个 feature 已删除 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

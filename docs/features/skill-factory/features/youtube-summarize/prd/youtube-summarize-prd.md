@@ -94,8 +94,9 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 youtube-summarize 的 PRD |
-| 2026-12-25 | PRD-G 改成文字稿必须保存；Out of Scope 和 Resources Needed 改成超过 2 小时要用户确认。由 agent 按用户「别再问我了」定（design 的 QUES-C、QUES-F、QUES-H） |
-| 2026-12-26 | 加 PRD-K：超过 2 小时要用户确认，原来只写在 Out of Scope（tracker #156） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 youtube-summarize 的 PRD |
+| — | 2026-12-25 | PRD-G 改成文字稿必须保存；Out of Scope 和 Resources Needed 改成超过 2 小时要用户确认。由 agent 按用户「别再问我了」定（design 的 QUES-C、QUES-F、QUES-H） |
+| — | 2026-12-26 | 加 PRD-K：超过 2 小时要用户确认，原来只写在 Out of Scope（tracker #156） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

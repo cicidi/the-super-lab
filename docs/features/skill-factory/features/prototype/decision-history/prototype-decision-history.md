@@ -66,7 +66,8 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的决策 |
-| 2026-11-24 | 加 ARD-F：补导 `LOGIC.md`、`UI.md`（fa460cb 版）；划掉 ARD-B |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的决策 |
+| — | 2026-11-24 | 加 ARD-F：补导 `LOGIC.md`、`UI.md`（fa460cb 版）；划掉 ARD-B |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

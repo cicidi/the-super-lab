@@ -505,14 +505,15 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：按 SKILL.md 写出 video-production-pip-style 的 design，引用 PRD-A 到 PRD-E |
-| 2026-11-24 | DSGN-I 改指 spec-write（ARD-G）；QUES-C 补上原始报告的证据 |
-| 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
-| 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
-| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
-| 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
-| 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |
-| 2026-12-25 | agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，QUES-E、F、G、H、I 已定，QUES-A、B、D 留着；DSGN-H 和 `SKILL.md` 同步改 |
-| 2026-12-25 | DSGN-B、DSGN-D、DSGN-E 里旧的「右下角、圆角方框」改成 ARD-H 量出来的圆形、左侧居中；`SKILL.md` 早已是这样，没有改 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：按 SKILL.md 写出 video-production-pip-style 的 design，引用 PRD-A 到 PRD-E |
+| — | 2026-11-24 | DSGN-I 改指 spec-write（ARD-G）；QUES-C 补上原始报告的证据 |
+| — | 2026-11-24 | QUES-C 已答：PiP 实测（ARD-H） |
+| — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| — | 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
+| — | 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |
+| — | 2026-12-25 | agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，QUES-E、F、G、H、I 已定，QUES-A、B、D 留着；DSGN-H 和 `SKILL.md` 同步改 |
+| — | 2026-12-25 | DSGN-B、DSGN-D、DSGN-E 里旧的「右下角、圆角方框」改成 ARD-H 量出来的圆形、左侧居中；`SKILL.md` 早已是这样，没有改 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

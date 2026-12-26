@@ -76,7 +76,8 @@ opencode 的配置里要有 architect 和 worker 两个 agent（PRD-D）。人�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-24 | 初版：从过去的对话和提交记录反推 multi-model-team 的 PRD |
-| 2026-11-24 | PRD-A、PRD-C 的模型改为 glm-5.4（ARD-K） |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-11-24 | 初版：从过去的对话和提交记录反推 multi-model-team 的 PRD |
+| — | 2026-11-24 | PRD-A、PRD-C 的模型改为 glm-5.4（ARD-K） |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

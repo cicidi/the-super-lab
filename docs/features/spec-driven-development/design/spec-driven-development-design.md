@@ -397,58 +397,59 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-10-31 | 收窄为 HLD only；peer/sub review 表 |
-| 2026-11-03 | §4 AI 编辑约束 |
-| 2026-11-03 | 术语 feature spec 合称；技术设计目录 `design/`；循环图改为 design |
-| 2026-11-03 | §5 decision-history 何时写；§6 CLAUDE.md + skill 双通道 |
-| 2026-11-03 | §7 Deliverable 与测试；skill 名 spec-organize / spec-review / spec-write |
-| 2026-11-03 | 移除 wayfinder-import sub-feature（§2.2、§3.2） |
-| 2026-11-03 | §8 parent review 须五篇齐备；sub-feature 不要求 |
-| 2026-11-03 | §7 增加 spec-pipeline deliverable 与 pipeline design 指针 |
-| 2026-11-03 | §7 Spec reader HTML；parent impl-plan 路径 |
-| 2026-11-03 | §7 reader 规范 → **spec-html-standard**（无 spec-reader skill） |
-| 2026-11-04 | §4：spec-write 已有正文；人不读 skill，靠 test plan 验收 |
-| 2026-11-04 | §4：单次编辑大小测试验不了，不作为 test plan 的通过条件 |
-| 2026-11-04 | 补齐 design 八章节；§7 增加 skill-contracts aspect design 指针 |
-| 2026-11-04 | Intro 允许 aspect design；§7 Standard 引用 ARD-AB |
-| 2026-11-04 | Out of Scope 收窄多人 decision 条款 |
-| 2026-11-07 | Solution 与 §7 Deliverable 改为 spec-write、spec-review 与两份标准（ARD-AJ） |
-| 2026-11-07 | §7 reader 改到 docs/book/html/（ARD-BF） |
-| 2026-11-18 | §7 Deliverable 只留 spec-write 与 spec-review（ARD-BH） |
-| 2026-11-20 | 补齐 Alternatives Considered、Drawbacks、Risks and Mitigations、Open Questions、Reversibility 五个必需章节；规则小节 §4–§8 改为 DSGN-A–E 并留对照表；新增全套唯一的术语表附录；User Stories 和 Out of Scope 改为链到 PRD，不再重复；gold 改为 iPhone 案例（ARD-BL）；全文改写为完整句子（ARD-BK） |
-| 2026-11-20 | 第 1 轮审查后：DSGN-A 改为两条都要满足（ARD-BP）；DSGN-D 写明来源 PRD-B、PRD-P；DSGN-A 到 DSGN-E 上方保留旧锚点（ARD-AP）；术语表补上 SDD、LLM、阶段、上下游、阶段编排、进度回顾、大改、walter-worker、BMAD、GSD、分数 1、分数 2、复核、基线、run_id；SHOULD 改为等同 NICE |
-| 2026-11-20 | 第 2 轮审查后：标准文件改为三份（ARD-BX）；DSGN-A 到 DSGN-E 加短锚点 `dsgn-a` 到 `dsgn-e`；对照表链到 ARD-BZ；术语表改正 ARD 的来历，补上 SPEC-HTML-STANDARD、spec-organize 的几种模式、skill create、触发词、MkDocs、Mermaid、wayfinder-import |
-| 2026-11-20 | 第 3 轮审查后：交付物改链 ARD-BX；术语表补上 CI、hook；QUES-C 的「map 工具」改为 Map 阶段的辅助工具 |
-| 2026-11-24 | 术语表补上 spec bundle；子问题归属的迁移一行改链 ARD-CC（ARD-AF 已划掉） |
-| 2026-11-24 | 术语表补上 SVG、diagram-design、GitHub Pages |
-| 2026-11-24 | 术语表写明 diagram-design 不随 SDD 交付，未安装时不新画图 |
-| 2026-11-24 | DSGN-C：CLAUDE 层写哪个文件（ARD-CG） |
-| 2026-11-24 | 第 8 轮审查后：三个交付 skill（ARD-CH）；复核 5 次（ARD-CJ）；DSGN-A 加新建文件例外（ARD-CE）；术语表加地图目录、brief、交付物、claude_audit，改写 BMAD、GSD；新增 QUES-E；Drawbacks 加 wayfinder 分叉 |
-| 2026-11-24 | 第 9 轮审查后：链到已划掉 ARD 的地方改链；QUES-A 改为三个交付 skill |
-| 2026-11-24 | 第 10 轮审查后：分数 2 最高分写对；QUES-D、QUES-E 按编号排 |
-| 2026-11-24 | 第 14 轮审查后：放弃 spec-pipeline 的理由跟上 ARD-CH |
-| 2026-11-24 | 第 15 轮审查后：DSGN-E 的 parent 五篇齐全标 MUST |
-| 2026-11-24 | 第 17 轮审查后：风险表的欠账改由 IMPL-Z 负责 |
-| 2026-11-24 | 第 20 轮审查后：风险表写明 IMPL-Z 已完成 |
-| 2026-11-24 | 第 23 轮审查后：术语表加「对照运行」 |
-| 2026-11-25 | 第 25 轮审查后：术语表「分篇」改为任何类型都能拆 |
-| 2026-11-26 | 新增 sub-feature research-standard（ARD-CM） |
-| 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |
-| 2026-11-27 | 术语表加「待确认」「来源级别」（ARD-CO） |
-| 2026-12-07 | 术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT） |
-| 2026-12-14 | 术语表：加总 issue、检出和 hook（ARD-DB、ARD-DC） |
-| 2026-12-12 | 术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E） |
-| 2026-12-13 | 新增 QUES-F：每页印 build 号使分支合并时所有网页冲突 |
-| 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |
-| 2026-12-13 | 术语表：GitHub Pages 不再使用（ARD-DA） |
-| 2026-12-12 | 新增 sub-feature spec-cleanup（ARD-CW） |
-| 2026-12-16 | 术语表：判分模型改为 Claude Haiku（ARD-DG） |
-| 2026-12-25 | 新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上 |
-| 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
-| 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |
-| 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的 spec（ARD-DL） |
-| 2026-12-26 | DSGN-D 加脚本和钩子一行；QUES-A 写明装好的脚本能用在别的仓库（ARD-DU） |
-| 2026-12-26 | 术语表加「版本号」和「依赖、依赖复核」（ARD-DN、ARD-DO） |
-| 2026-12-26 | feature 表和目录加上 spec-checks；术语表加 TST-V 查出的词，例如机械闸门、语料、硬上限 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-10-31 | 收窄为 HLD only；peer/sub review 表 |
+| — | 2026-11-03 | §4 AI 编辑约束 |
+| — | 2026-11-03 | 术语 feature spec 合称；技术设计目录 `design/`；循环图改为 design |
+| — | 2026-11-03 | §5 decision-history 何时写；§6 CLAUDE.md + skill 双通道 |
+| — | 2026-11-03 | §7 Deliverable 与测试；skill 名 spec-organize / spec-review / spec-write |
+| — | 2026-11-03 | 移除 wayfinder-import sub-feature（§2.2、§3.2） |
+| — | 2026-11-03 | §8 parent review 须五篇齐备；sub-feature 不要求 |
+| — | 2026-11-03 | §7 增加 spec-pipeline deliverable 与 pipeline design 指针 |
+| — | 2026-11-03 | §7 Spec reader HTML；parent impl-plan 路径 |
+| — | 2026-11-03 | §7 reader 规范 → **spec-html-standard**（无 spec-reader skill） |
+| — | 2026-11-04 | §4：spec-write 已有正文；人不读 skill，靠 test plan 验收 |
+| — | 2026-11-04 | §4：单次编辑大小测试验不了，不作为 test plan 的通过条件 |
+| — | 2026-11-04 | 补齐 design 八章节；§7 增加 skill-contracts aspect design 指针 |
+| — | 2026-11-04 | Intro 允许 aspect design；§7 Standard 引用 ARD-AB |
+| — | 2026-11-04 | Out of Scope 收窄多人 decision 条款 |
+| — | 2026-11-07 | Solution 与 §7 Deliverable 改为 spec-write、spec-review 与两份标准（ARD-AJ） |
+| — | 2026-11-07 | §7 reader 改到 docs/book/html/（ARD-BF） |
+| — | 2026-11-18 | §7 Deliverable 只留 spec-write 与 spec-review（ARD-BH） |
+| — | 2026-11-20 | 补齐 Alternatives Considered、Drawbacks、Risks and Mitigations、Open Questions、Reversibility 五个必需章节；规则小节 §4–§8 改为 DSGN-A–E 并留对照表；新增全套唯一的术语表附录；User Stories 和 Out of Scope 改为链到 PRD，不再重复；gold 改为 iPhone 案例（ARD-BL）；全文改写为完整句子（ARD-BK） |
+| — | 2026-11-20 | 第 1 轮审查后：DSGN-A 改为两条都要满足（ARD-BP）；DSGN-D 写明来源 PRD-B、PRD-P；DSGN-A 到 DSGN-E 上方保留旧锚点（ARD-AP）；术语表补上 SDD、LLM、阶段、上下游、阶段编排、进度回顾、大改、walter-worker、BMAD、GSD、分数 1、分数 2、复核、基线、run_id；SHOULD 改为等同 NICE |
+| — | 2026-11-20 | 第 2 轮审查后：标准文件改为三份（ARD-BX）；DSGN-A 到 DSGN-E 加短锚点 `dsgn-a` 到 `dsgn-e`；对照表链到 ARD-BZ；术语表改正 ARD 的来历，补上 SPEC-HTML-STANDARD、spec-organize 的几种模式、skill create、触发词、MkDocs、Mermaid、wayfinder-import |
+| — | 2026-11-20 | 第 3 轮审查后：交付物改链 ARD-BX；术语表补上 CI、hook；QUES-C 的「map 工具」改为 Map 阶段的辅助工具 |
+| — | 2026-11-24 | 术语表补上 spec bundle；子问题归属的迁移一行改链 ARD-CC（ARD-AF 已划掉） |
+| — | 2026-11-24 | 术语表补上 SVG、diagram-design、GitHub Pages |
+| — | 2026-11-24 | 术语表写明 diagram-design 不随 SDD 交付，未安装时不新画图 |
+| — | 2026-11-24 | DSGN-C：CLAUDE 层写哪个文件（ARD-CG） |
+| — | 2026-11-24 | 第 8 轮审查后：三个交付 skill（ARD-CH）；复核 5 次（ARD-CJ）；DSGN-A 加新建文件例外（ARD-CE）；术语表加地图目录、brief、交付物、claude_audit，改写 BMAD、GSD；新增 QUES-E；Drawbacks 加 wayfinder 分叉 |
+| — | 2026-11-24 | 第 9 轮审查后：链到已划掉 ARD 的地方改链；QUES-A 改为三个交付 skill |
+| — | 2026-11-24 | 第 10 轮审查后：分数 2 最高分写对；QUES-D、QUES-E 按编号排 |
+| — | 2026-11-24 | 第 14 轮审查后：放弃 spec-pipeline 的理由跟上 ARD-CH |
+| — | 2026-11-24 | 第 15 轮审查后：DSGN-E 的 parent 五篇齐全标 MUST |
+| — | 2026-11-24 | 第 17 轮审查后：风险表的欠账改由 IMPL-Z 负责 |
+| — | 2026-11-24 | 第 20 轮审查后：风险表写明 IMPL-Z 已完成 |
+| — | 2026-11-24 | 第 23 轮审查后：术语表加「对照运行」 |
+| — | 2026-11-25 | 第 25 轮审查后：术语表「分篇」改为任何类型都能拆 |
+| — | 2026-11-26 | 新增 sub-feature research-standard（ARD-CM） |
+| — | 2026-11-26 | 审查后：DSGN-E 加研究类 feature 的齐备要求；术语表加研究类的文档名和编号前缀 |
+| — | 2026-11-27 | 术语表加「待确认」「来源级别」（ARD-CO） |
+| — | 2026-12-07 | 术语表：地图和 brief 改成 tracker 里的 issue，加交接清单（ARD-CT） |
+| — | 2026-12-14 | 术语表：加总 issue、检出和 hook（ARD-DB、ARD-DC） |
+| — | 2026-12-12 | 术语表：grill-with-docs 并入 research（find-unknowns 的 IMPL-E） |
+| — | 2026-12-13 | 新增 QUES-F：每页印 build 号使分支合并时所有网页冲突 |
+| — | 2026-12-13 | QUES-F 已定：build 号只留在首页（ARD-CX） |
+| — | 2026-12-13 | 术语表：GitHub Pages 不再使用（ARD-DA） |
+| — | 2026-12-12 | 新增 sub-feature spec-cleanup（ARD-CW） |
+| — | 2026-12-16 | 术语表：判分模型改为 Claude Haiku（ARD-DG） |
+| — | 2026-12-25 | 新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上 |
+| — | 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
+| — | 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |
+| — | 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的 spec（ARD-DL） |
+| — | 2026-12-26 | DSGN-D 加脚本和钩子一行；QUES-A 写明装好的脚本能用在别的仓库（ARD-DU） |
+| — | 2026-12-26 | 术语表加「版本号」和「依赖、依赖复核」（ARD-DN、ARD-DO） |
+| — | 2026-12-26 | feature 表和目录加上 spec-checks；术语表加 TST-V 查出的词，例如机械闸门、语料、硬上限 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |

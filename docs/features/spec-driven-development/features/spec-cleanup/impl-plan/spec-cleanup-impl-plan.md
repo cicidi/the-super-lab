@@ -116,10 +116,11 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-12-14 | IMPL-A 到 IMPL-D 已完成；加状态行；IMPL-E 写上只读预览的结果 |
-| 2026-12-12 | 初版：IMPL-A 到 IMPL-F（ARD-A 到 ARD-I） |
-| 2026-12-13 | 独立审查后：扫描和执行分成两个文件；IMPL-B 加终端确认、复查和裁剪；IMPL-E 由用户运行执行脚本；QUES-G 阻塞 IMPL-B |
-| 2026-12-13 | QUES-G 已定：IMPL-B 加回收目录和到期清空（ARD-J），不再阻塞 |
-| 2026-12-26 | IMPL-A 的 Verify 加上 TST-AL；执行顺序去掉已经定了的 QUES-E；解释网页目录 |
+| Version | Date | Change |
+|------|------|--------|
+| — | 2026-12-14 | IMPL-A 到 IMPL-D 已完成；加状态行；IMPL-E 写上只读预览的结果 |
+| — | 2026-12-12 | 初版：IMPL-A 到 IMPL-F（ARD-A 到 ARD-I） |
+| — | 2026-12-13 | 独立审查后：扫描和执行分成两个文件；IMPL-B 加终端确认、复查和裁剪；IMPL-E 由用户运行执行脚本；QUES-G 阻塞 IMPL-B |
+| — | 2026-12-13 | QUES-G 已定：IMPL-B 加回收目录和到期清空（ARD-J），不再阻塞 |
+| — | 2026-12-26 | IMPL-A 的 Verify 加上 TST-AL；执行顺序去掉已经定了的 QUES-E；解释网页目录 |
+| 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
