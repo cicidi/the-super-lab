@@ -145,6 +145,24 @@ def test_deleting_a_spec_doc_is_checked(repo):
 BASE = '---\nfeature: demo\nversion: "1.0.1"\n---\nbody\n-- a dashed line\nversion: 7\n'
 
 
+@pytest.mark.parametrize("change", ["to another ending", "into raw/", "into a link"])
+def test_a_spec_doc_that_stops_being_one_is_checked(repo, change):
+    """git names only the new path of a renamed file, and a link in place of a file is a change of its type."""
+    _write(repo, DOC, "a document that is long enough for git to see a rename\n" * 5)
+    _git(repo, "add", "-f", DOC)
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "init")
+    if change == "into a link":
+        (repo / DOC).unlink()
+        (repo / DOC).symlink_to("elsewhere.md")
+        _git(repo, "add", "-f", DOC)
+    else:
+        new = DOC.replace(".md", ".txt") if change == "to another ending" else "docs/features/demo/raw/old.md"
+        (repo / new).parent.mkdir(parents=True, exist_ok=True)
+        _git(repo, "mv", DOC, new)
+    assert _tracker(repo, "docs: move\n").returncode == 1
+    assert _review(repo, "docs: move\n").returncode == 1
+
+
 def _commit_then_stage(repo: Path, staged: str) -> None:
     doc = repo / DOC
     doc.parent.mkdir(parents=True)
@@ -256,10 +274,11 @@ def test_review_line_passes_when_skipped_or_report_exists(repo):
     assert _review(repo, "docs: change\n\nSpec-Review: docs/features/demo/raw/review/report.md\n").returncode == 0
 
 
-@pytest.mark.parametrize("value", ["docs/features/demo/raw/review/none.md", "README.md", "/etc/hostname"])
+@pytest.mark.parametrize("value", ["docs/features/demo/raw/review/none.md", "README.md", "/etc/hostname", "../raw/review/other.md"])
 def test_review_line_that_names_no_review_report_is_stopped(repo, value):
     _stage(repo, DOC)
     _write(repo, "README.md")
+    _write(repo, "../raw/review/other.md")
     assert _review(repo, f"docs: change\n\nSpec-Review: {value}\n").returncode == 1
 
 
