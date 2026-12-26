@@ -17,7 +17,7 @@ from checks.frontmatter import check_frontmatter
 from checks.ids import check_ids
 from checks.impl_tasks import check_impl_tasks
 from checks.marks import check_marks
-from checks.open_questions import check_open_questions
+from checks.open_questions import check_open_questions, misplaced_tracker
 from checks.paths import check_committed_path, is_supporting_file
 from checks.research import (
     check_judgment_confirmation,
@@ -61,12 +61,12 @@ RUNNERS = [
 
 
 def run_file(path: Path, text: str) -> list:
-    """Translation copies are banner-only (ARD-AU); supporting files are size-only."""
+    """Translation copies are banner-only (ARD-AU); supporting files get size and tracker placement."""
     if _TRANSLATION.match(path.name):
         return check_translation_banner(path, text)
     # Supporting files skip document checks but keep their folder's size cap (DSGN-B).
     if is_supporting_file(path, text):
-        return check_size(path, text)
+        return check_size(path, text) + misplaced_tracker(path, text)
     findings = []
     for fn in RUNNERS:
         findings.extend(fn(path, text))

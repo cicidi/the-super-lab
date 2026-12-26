@@ -4,13 +4,13 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-25
 ---
 
 # luma-event-scout — Luma 湾区活动筛选
 
 本篇说明 `luma-event-scout` 这个 skill 现在怎么工作。
-源文件：`personal-skills/luma-event-scout/SKILL.md`，按 git 已提交的版本描述（最后改动是 commit 40a10e4）。
+源文件：`personal-skills/luma-event-scout/SKILL.md`，按 git 已提交的版本描述（2026-12-25 按 commit bba875c 核对）。
 
 ## Problem Statement
 
@@ -69,7 +69,7 @@ Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对�
 
 **DSGN-H calendar 链式发现。** Luma 的 calendar 是组织者或社区的页面，不是话题分类（1de9cb65，2026-07-23）。
 做法是从湾区最大的聚合 calendar（Bond AI）出发，收集它的活动里出现的其他 calendar id（PRD-M）。
-再加上一份手工维护的 EXTRA_CALENDARS 列表（已提交版本有 9 个），全部拉取，按活动 URL 去重。
+再加上一份手工维护的 EXTRA_CALENDARS 列表（已提交版本有 10 个，第 10 个是 commit be1052f 加的 MongoDB），全部拉取，按活动 URL 去重。
 抓活动详情页时，还要从 HTML 里提取新的 calendar id 并拉取（Strategy 0c）。
 每次发现新 calendar，必须写回 SKILL.md 的 EXTRA_CALENDARS，供下次使用（commit e5a4b84）。
 
@@ -558,8 +558,7 @@ SKILL.md 末尾列了 4 个手工测试场景，例如用户说"+1, +3, -5"时�
 ## Further Notes
 
 需求见 [PRD](../prd/luma-event-scout-prd.md)，决策见 [decision-history](../decision-history/luma-event-scout-decision-history.md)。
-工作区里的 SKILL.md 有一处未提交的改动（来自另一个会话）：在 EXTRA_CALENDARS 里多加了一个 MongoDB calendar。
-本篇按已提交版本描述，见 QUES-G。
+EXTRA_CALENDARS 里的 MongoDB calendar 由 commit be1052f（2026-12-05）提交；提交说明写它此前一直在工作区里没有提交，这次按原样提交（QUES-G）。
 `~/project/luma/docs/` 下有一份 2026-07-26 自动生成的 PRD 和决策时间线，可作旁证；它由 LLM 生成，不是用户原话。
 
 ## Alternatives Considered
@@ -572,7 +571,7 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 
 链式发现靠社交关系：没跟任何已知 calendar 交叉挂载的独立社区仍会漏（1de9cb65，2026-07-23）。
 公开接口没有文档，Luma 改版就可能失效。
-每次运行都要改写 SKILL.md 自身（写回新 calendar），skill 文件会一直变；工作区里那处未提交改动就属于这种写回。
+每次运行都要改写 SKILL.md 自身（写回新 calendar），skill 文件会一直变；commit be1052f 提交的 MongoDB 一行推断就是这种写回，提交说明没有写它的来源。
 
 ## Risks and Mitigations
 
@@ -593,7 +592,7 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | QUES-D | PRD-F 说的是用中文办的活动吗？ | SKILL.md 按中文标题或描述过滤 | cicidi | no |
 | QUES-E | 报名要不要用用户已登录的 Chrome（PRD-N）？ | 示例脚本新开 Chromium；当晚用户选了"方案a"，即自己在有显示器的机器上跑 | cicidi | no |
 | QUES-F | 偏好学习真的在用吗（PRD-I）？ | preferences.json 反馈列表为空，最后更新 2026-07-10；文件里还留着资料字段 | cicidi | no |
-| QUES-G | 工作区里未提交的 MongoDB calendar 要不要提交（PRD-M）？ | 只在工作区，未提交 | cicidi | no |
+| QUES-G | 工作区里未提交的 MongoDB calendar 要不要提交（PRD-M）？ | 已提交：commit be1052f（2026-12-05）按原样提交 | cicidi | no |
 | QUES-H | 话题规则要不要补回小节标题（PRD-G）？ | 0a50040 删掉了 "Topic Requirements" 标题，正文留了下来 | cicidi | no |
 
 ## Reversibility
@@ -609,3 +608,4 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | 2026-11-24 | 初版：按已提交的 SKILL.md 写出 luma-event-scout 的 design，引用 PRD-A 到 PRD-P |
 | 2026-11-24 | QUES-C 记录代码块已闭合（ARD-N） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | MongoDB calendar 已由 commit be1052f 提交：改 DSGN-H 的个数、Further Notes、Drawbacks，QUES-G 有答案；开头写明核对到哪个 commit |

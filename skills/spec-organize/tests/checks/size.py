@@ -28,7 +28,8 @@ _FENCE = re.compile(r"(`{3,}|~{3,})(.*)$")
 
 
 def counted_lines(text: str) -> int:
-    """Lines that count towards the cap: all but Mermaid flowchart blocks (ARD-DH).
+    """Lines that count towards the cap: all but Mermaid flowchart blocks (ARD-DH)
+    and the table lines under `## Open Questions` (ARD-DJ).
 
     A flowchart block opens with a line that is exactly three backticks and
     `mermaid`, closes with a line of three backticks, and its first line that is
@@ -39,10 +40,15 @@ def counted_lines(text: str) -> int:
     """
     lines = text.splitlines()
     count, i = 0, 0
+    tracker = seen = False  # inside the first `## Open Questions` section; one was seen
     while i < len(lines):
         opener = _FENCE.match(lines[i])
         if not opener:
-            count += 1
+            if lines[i].startswith("## "):
+                tracker = lines[i].strip() == "## Open Questions" and not seen
+                seen = seen or tracker
+            if not (tracker and lines[i].startswith("|")):
+                count += 1
             i += 1
             continue
         mark, info = opener.group(1), opener.group(2).strip()

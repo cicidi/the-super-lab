@@ -74,3 +74,17 @@ def test_only_asked_ids_are_kept():
 
 def test_file_headers_carry_line_counts():
     assert " lines) =====" in j.corpus()
+
+
+def test_another_features_index_row_does_not_change_the_corpus(tmp_path, monkeypatch):
+    index = tmp_path / "INDEX.md"
+    monkeypatch.setattr(j, "INDEX", index)
+    monkeypatch.setattr(j, "ROOT", tmp_path)
+    monkeypatch.setattr(j, "corpus_files", lambda: [index])
+    sdd = "# Index\n- [PRD](features/spec-driven-development/prd/x.md)\n"
+    index.write_text(sdd, encoding="utf-8")
+    before = j.corpus()
+    index.write_text(sdd + "- [Other](features/quality-automation/prd/y.md)\n", encoding="utf-8")
+    assert j.corpus() == before
+    index.write_text(sdd + "- [More](features/spec-driven-development/design/z.md)\n", encoding="utf-8")
+    assert j.corpus() != before

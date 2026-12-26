@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downstream Delivery Skills — skill 链（Design 分篇） · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Delivery Pipeline Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/downstream-delivery-decision-history.html"><span class="tree-ord">2</span>Downstream Delivery Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="downstream-delivery-design.html"><span class="tree-ord">3</span>Delivery Pipeline Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-design-skill-chain.html" aria-current="page">Downstream Delivery Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="tree-ord">4</span>Downstream Delivery Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/downstream-delivery-test-plan.html"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>downstream-delivery</span> / <span>design</span> / <span>Downstream Delivery Skills — skill 链（Design 分篇）</span></nav>
+    <article class="doc" data-doc="downstream-delivery/design/downstream-delivery-design-skill-chain">
+      <header class="doc-head">
+        <p class="eyebrow">downstream-delivery</p>
+        <h1>Downstream Delivery Skills — skill 链（Design 分篇）</h1>
+        <p class="source">Canonical: docs/features/downstream-delivery/design/downstream-delivery-design-skill-chain.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="downstream-delivery-skills--skill-链design-分篇">Downstream Delivery Skills — skill 链（Design 分篇）</h2>
+<p>本篇是 <a href="downstream-delivery-design.html">downstream-delivery design</a> 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（<a href="downstream-delivery-design.html#open-questions">Open Questions</a>）。 本篇只回答一个问题，单个 skill 的规格都不回答它：决定已经做完、要把它们变成规格和代码的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。</p>
+<p>skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。 SDD 是 spec-driven development 的缩写，指本仓库先写规格（spec）、再写代码的那套做法。 tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就是一条带编号、可以评论和关闭的记录。工单（ticket）是代表一项实现任务的 issue。 feature 指 <code>docs/features/</code> 下的一个目录，里面是一件事的全部规格文档。 impl-plan 是规格里的实现计划，它的每个任务有一个 <code>IMPL-</code> 开头的编号。 地图（map）是 wayfinder 这个 skill 在 tracker 上记规划的那个 issue；一个 feature 有地图时，它的工单都挂在地图下。</p>
+<h3 id="证据从哪里来">证据从哪里来</h3>
+<p>本篇的事实读自提交 <code>660a6b1</code>（2026-12-25）的 skill 文件。 链上这几个 skill 的文件，和 master 的合并提交 <code>3e291d5</code> 相比，只有提交 <code>bba875c</code> 的改动：每个 <code>SKILL.md</code> 加上或改写了 <code>Spec:</code> 一行，spec-write 和 spec-review 另各改了一句关于 Flow 一节的话。同一个提交给每个 skill 的 design 加了 <code>## Flow</code> 一节。 引用 skill 文件时写文件名和小节的标题，不写行号。 一个 skill 内部每一步怎么走，本篇不重复。权威是它自己 design 里的 <code>## Flow</code> 一节，那里用流程图画出每一步和每个分支（<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-j">skill-factory 的 ARD-J</a>）。<a class="id-ref" href="#DSGN-C">DSGN-C</a> 的表里每一行都链到那一节。 查不到的事写 UNKNOWN，并写明要去问什么。标「推断」的句子是写本篇的 agent 的结论，没有别的出处。</p>
+<h3 id="这条链在别处写了什么">这条链在别处写了什么</h3>
+<p>下面几份文档各写了这条链的一部分。本篇把它们连起来，只补它们没有写的三件事：一次交接交的是什么，结果落在哪里，这次交接写在哪个文件里。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>文档</th>
+<th>它写了什么</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../../skill-factory/design/skill-factory-design-skill-catalog.html">skill-factory 的 skill catalog</a> 的 DSGN-AI、DSGN-AK</td>
+<td>交付这一侧谁调用谁，以及从想法到代码的整条流水线。2026-12-25 对照 skill 文件核对过，这两条写的调用关系都还成立</td>
+</tr>
+<tr>
+<td><a href="../../skill-factory/features/implement/design/implement-design.html">implement design</a> 的 <a class="id-ref" href="#DSGN-H">DSGN-H</a>、DSGN-J、DSGN-K，以及它的分篇 <a href="../../skill-factory/features/implement/design/implement-design-ticket-status.html">ticket 状态</a></td>
+<td>implement 和 auto-tdd 的关系；工单的状态和规格里的进度标记各管什么</td>
+</tr>
+<tr>
+<td><a href="../../skill-factory/features/spec-ticket/design/spec-ticket-design.html">spec-ticket design</a> 的 <a class="id-ref" href="downstream-delivery-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>、DSGN-N、DSGN-O</td>
+<td>开工单之前的检查，tracker 怎么找，母工单，认领和交接</td>
+</tr>
+<tr>
+<td><a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">SDD pipeline design</a> 的 PIPE-E-A、PIPE-E-B、PIPE-E-C、PIPE-G</td>
+<td>进入 Downstream 阶段之前的三项检查，每个阶段推荐哪个 skill。Downstream 指决定做完以后写实现计划、测试计划和开工单的阶段</td>
+</tr>
+<tr>
+<td><a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">pipeline design 的 tracker 分篇</a> 的 PIPE-H-A 到 PIPE-H-F</td>
+<td>tracker 放在哪里，issue 带什么标签，怎么认领，怎么交接</td>
+</tr>
+<tr>
+<td>本 feature 的 <a href="../decision-history/downstream-delivery-decision-history.html">decision-history</a> 末尾的表</td>
+<td>这条链跟着做的决定，各记在哪个 feature 的哪一条</td>
+</tr>
+<tr>
+<td><a href="../../skill-factory/design/skill-factory-design-namespace.html">skill-factory 的 namespace 分篇</a> 的 DSGN-BE、DSGN-BG</td>
+<td>skill 分成哪三个包，skill 之间怎么互相称呼</td>
+</tr>
+</tbody></table></div>
+<h3 id="链上的-skill-和交接">链上的 skill 和交接</h3>
+<h4 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 链上有哪些 skill</h4>
+<p>这条链现在用七个 skill。 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的 Overview 只点了 spec-ingest、spec-ticket、implement 三个的名字（<a class="id-ref" href="downstream-delivery-design.html#QUES-C">QUES-C</a>）。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>skill</th>
+<th>源目录</th>
+<th>Claude Code 里的包</th>
+<th>在链上做什么</th>
+<th>它自己的 design，步骤看 Flow 一节</th>
+</tr></thead><tbody>
+<tr>
+<td>spec-ingest</td>
+<td><code>skills/spec-ingest/</code></td>
+<td><code>the-super-lab</code></td>
+<td>读当前对话或本地文件，把里面已有的话拆成条目，分到各类规格文档。它只读和分拣，不写提交的文档</td>
+<td><a href="../../skill-factory/features/spec-ingest/design/spec-ingest-design.html#flow">spec-ingest design</a></td>
+</tr>
+<tr>
+<td>spec-write</td>
+<td><code>skills/spec-write/</code></td>
+<td><code>the-super-lab</code></td>
+<td>唯一写提交的规格文档的 skill</td>
+<td><a href="../../spec-driven-development/design/spec-driven-development-design-skill-contracts.html#flow">SDD 的 skill contracts 分篇</a>的 spec-write 小节</td>
+</tr>
+<tr>
+<td>spec-review</td>
+<td><code>skills/spec-review/</code></td>
+<td><code>the-super-lab</code></td>
+<td>审查规格，也可以对照验收标准验收做完的工作</td>
+<td>同一篇的 spec-review 小节</td>
+</tr>
+<tr>
+<td>spec-ticket</td>
+<td><code>skills/spec-ticket/</code></td>
+<td><code>the-super-lab</code></td>
+<td>把 impl-plan 的每个任务变成一张工单，并负责 tracker 上的认领、完成和交接</td>
+<td><a href="../../skill-factory/features/spec-ticket/design/spec-ticket-design.html#flow">spec-ticket design</a></td>
+</tr>
+<tr>
+<td>implement</td>
+<td><code>import-skills/implement/</code></td>
+<td><code>mattpocock-skills</code></td>
+<td>照工单干活：挑工单、认领、写代码、审查、提交、标完成</td>
+<td><a href="../../skill-factory/features/implement/design/implement-design.html#flow">implement design</a></td>
+</tr>
+<tr>
+<td>auto-tdd</td>
+<td><code>skills/auto-tdd/</code></td>
+<td><code>the-super-lab</code></td>
+<td>用测试驱动的方式写代码，也就是先写一个会失败的测试，再写刚好让它通过的代码</td>
+<td><a href="../../skill-factory/features/auto-tdd/design/auto-tdd-design.html#flow">auto-tdd design</a></td>
+</tr>
+<tr>
+<td>spec-publish</td>
+<td><code>skills/spec-publish/</code></td>
+<td><code>the-super-lab</code></td>
+<td>PR 合并以后，把规格的 HTML 站点更新到本机的网站上。PR 指 pull request，一次请求合并的改动</td>
+<td><a href="../../skill-factory/features/spec-publish/design/spec-publish-design.html#flow">spec-publish design</a></td>
+</tr>
+</tbody></table></div>
+<p>to-spec 和 to-tickets 两个 skill 已经不存在，它们在 2026-11-24 被 spec-ingest 和 spec-ticket 取代（<a href="../../skill-factory/features/spec-ingest/decision-history/spec-ingest-decision-history.html#ard-e">spec-ingest 的 ARD-E</a>；<a href="../../skill-factory/features/spec-ticket/decision-history/spec-ticket-decision-history.html#ard-h">spec-ticket 的 ARD-H</a>）。 这条链的上游是 wayfinder，它属于 <a href="../../discovery-research/design/discovery-research-design-skill-chain.html">discovery-research 的 skill 链</a>。链上的审查用到 matt-code-review，它的源文件不在本仓库（skill catalog 的 DSGN-AH）。</p>
+<p>包（plugin）是 Claude Code 安装 skill 的单位。Claude Code 把包名加在 skill 名字前面，例如 <code>/the-super-lab:spec-ticket</code> 和 <code>/mattpocock-skills:implement</code>；不带前缀的名字也能用。 源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节；<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-i">skill-factory 的 ARD-I</a>）。 源目录分成 <code>skills/</code> 和 <code>import-skills/</code>，是 <a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-g">skill-factory 的 ARD-G</a> 定的。 implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包里。一个包里的 skill 不能用路径读另一个包里的文件，所以 implement 提到 spec-organize 的文件时只写 skill 名和文件名（<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Skill Dependencies 一节）。两个包一起安装（namespace 分篇的 DSGN-BG）。</p>
+<h4 id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 每一次交接</h4>
+<p>下表按发生的先后列出每一次交接。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>步</th>
+<th>谁交给谁</th>
+<th>交的是什么</th>
+<th>结果落在哪里</th>
+<th>交接写在哪里</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>wayfinder 或用户交给 spec-ingest</td>
+<td>已经有结论的材料：当前对话，或者本地的 <code>.md</code>、<code>.pdf</code>、<code>.txt</code> 文件。别的输入第一版不收</td>
+<td>还没有落到任何地方</td>
+<td><a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>（下称 wayfinder 的 SKILL.md）的 Spec Creation &amp; Spec-Review Checkpoint 一节；<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 1 节</td>
+</tr>
+<tr>
+<td>2</td>
+<td>spec-ingest 交给 spec-write</td>
+<td>用户确认过的分拣表：每个条目一行，写着原话、出处、文档类型和目标 feature。另外交出输入清单和出处是 UNKNOWN 的条目清单</td>
+<td>分拣表在 <code>docs/features/&lt;f&gt;/raw/state/spec-ingest/&lt;日期&gt;-sort.md</code>；feature 还没确认时在 <code>docs/state/spec-ingest-&lt;暂用名&gt;/</code> 下。两处都不提交</td>
+<td><a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 5、7 节</td>
+</tr>
+<tr>
+<td>3</td>
+<td>spec-write 写进仓库</td>
+<td>规格文档。写进哪个文件、新建还是修改、用什么编号，都由 spec-write 决定</td>
+<td><code>docs/features/&lt;f&gt;/</code> 下的 PRD、design、decision-history、impl-plan、test-plan，随后提交</td>
+<td><a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 4、7 节；<a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Process 一节</td>
+</tr>
+<tr>
+<td>4</td>
+<td>spec-write 或 wayfinder 交给 spec-review</td>
+<td>要提交的规格文档。提交之前先问用户要不要审查</td>
+<td>审查报告在 <code>docs/features/&lt;f&gt;/raw/review/</code> 下，不提交。提交说明里写一行 <code>Spec-Review:</code>，值是报告的路径，用户不要审查时是 <code>skipped by user</code></td>
+<td><a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Process 第 14 步；wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条；<a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Branch A</td>
+</tr>
+<tr>
+<td>5</td>
+<td>impl-plan 交给 spec-ticket</td>
+<td>impl-plan 里每个还没完成的 <code>IMPL-*</code> 任务，以及任务之间的依赖</td>
+<td>每个任务一张子工单，挂在这个 feature 的总 issue 下：有地图时是地图，没有时是标题为 <code>[&lt;f&gt;] feature</code> 的母工单。工单带 <code>feature:&lt;f&gt;</code>、本机的 host 标签、<code>project:&lt;代码仓库&gt;</code> 和 <code>ready-for-agent</code> 四个标签。状态是已完成或不做的任务不开工单</td>
+<td><a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 1 到 8 步和 Ticket content 一节</td>
+</tr>
+<tr>
+<td>6</td>
+<td>tracker 交给 implement</td>
+<td>这个 feature 上一次的交接，以及还开着的工单</td>
+<td>implement 先运行 spec-ticket 的 <code>resume</code> 读交接，再挑一张挡住它的工单都已完成的工单，用 spec-ticket 的 <code>claim</code> 认领。认领是工单上的 <code>claimed</code> 标签加一条 <code>claimed-by:</code> 评论</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节；<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 resume 和 claim 两小节</td>
+</tr>
+<tr>
+<td>7</td>
+<td>implement 交给 auto-tdd</td>
+<td>写代码这一步，在事先商量好的测试接入点上做</td>
+<td>代码和测试。auto-tdd 每通过一步提交一次，并把它跑过的测试用例的结果写进 test-plan</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的开头一段；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 的 Incremental Commits 和 The test-plan 两小节</td>
+</tr>
+<tr>
+<td>8</td>
+<td>implement 交给审查</td>
+<td>做完的全部改动。先用 matt-code-review，没有装时用通用的 <code>/code-review</code></td>
+<td>审查通过以后提交到当前分支</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的开头一段</td>
+</tr>
+<tr>
+<td>9</td>
+<td>implement 交给 spec-write</td>
+<td>这次工作改了外部看得到的行为、一个决定、一个任务或一个测试时，要跟着改的规格</td>
+<td>同一个 PR 里的 design、impl-plan、test-plan。只改实现的重构、改名、内部优化不用改规格</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 The spec is part of the delivery 和 Skill Dependencies 两节</td>
+</tr>
+<tr>
+<td>10</td>
+<td>implement 直接写进规格</td>
+<td>两种进度标记：任务的状态一行，和测试用例的结果</td>
+<td>impl-plan 里 <code>IMPL-*</code> 的状态改成 <code>进行中</code>，做完后改成 <code>已完成</code> 加日期和提交；test-plan 里跑过的 <code>TST-*</code> 写上结果。这是唯一不经 spec-write 的规格修改，标记在它们指的那次工作提交之后一起提交</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Progress marks 一节</td>
+</tr>
+<tr>
+<td>11</td>
+<td>implement 交给 spec-ticket</td>
+<td>一张做完的工单：测试通过，审查结束</td>
+<td>spec-ticket 的 <code>done</code> 关闭这张工单，评论里写 <code>done: &lt;代码仓库&gt;@&lt;提交&gt;</code>，并去掉 <code>claimed</code> 标签</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节；<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 done 小节</td>
+</tr>
+<tr>
+<td>12</td>
+<td>implement 交给下一个会话</td>
+<td>提前停下、PR 合并以后、会话快结束时，还剩什么没做</td>
+<td>spec-ticket 的 <code>handoff</code> 在这个 feature 的总 issue 下写一条交接评论</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节；<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 handoff 小节</td>
+</tr>
+<tr>
+<td>13</td>
+<td>PR 合并以后交给 spec-publish</td>
+<td>合并进主干的规格和它的 HTML 页面</td>
+<td>本机网站 <code>http://localhost:8099/specs/</code> 上这个项目的站点</td>
+<td>wayfinder 的 SKILL.md 的 Spec site 一节；<a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 一节。详见 <a class="id-ref" href="#DSGN-H">DSGN-H</a></td>
+</tr>
+</tbody></table></div>
+<p>第 5 步的 tracker 是哪一个，spec-ticket 先问 walter-worker 的命令 <code>coworker tracker resolve</code>。这条命令用不了时才读 <code>tracker:</code> 一行，先读项目的 <code>CLAUDE.local.md</code>，再读 <code>~/.claude/CLAUDE.md</code>；两处都没有时用本地 tracker。wayfinder 和 implement 用同一个办法（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 3 步；提交 <code>49686d9</code>，2026-12-16）。 SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a>）。 本地 tracker 用于离线和测试，工单是仓库外 <code>~/.coworker/tracker/&lt;f&gt;/issues/</code> 下的 markdown 文件，不再放在 feature 的 <code>raw/state/</code> 目录里（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Adapters 一节里 local 小节）。 第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。 tracker 从不反过来写规格文档；第 10 步的标记是 implement 写的（同一节的末尾）。</p>
+<h4 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 步骤之间的检查</h4>
+<p>下表列出一步做完、下一步开始之前要过的检查。「谁把关」一列写的是 skill 的说明，还是一段程序；只写在说明里的规则，靠 agent 照着做。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>在哪一步之前</th>
+<th>检查什么</th>
+<th>没过会怎样</th>
+<th>谁把关，写在哪里</th>
+</tr></thead><tbody>
+<tr>
+<td>spec-ingest 交给 spec-write</td>
+<td>用户确认分拣表分得对</td>
+<td>不写任何规格文档，分拣表留作本地草稿</td>
+<td>说明：<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 6 节</td>
+</tr>
+<tr>
+<td>spec-write 建新的 feature 目录</td>
+<td>人确认了 feature 的名字</td>
+<td>不建目录</td>
+<td>说明：<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 4 节</td>
+</tr>
+<tr>
+<td>第一次编辑文件</td>
+<td>这个工作目录的 <code>CLAUDE.local.md</code> 写着当前的 feature</td>
+<td>编辑被拒绝，agent 要先问用户这是什么工作，再激活 feature</td>
+<td>程序：walter-worker 装的 hook，也就是每次编辑之前自动运行的一段检查（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-db">SDD 的 ARD-DB</a>）；说明：<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节</td>
+</tr>
+<tr>
+<td>提交规格文档</td>
+<td>提交说明里有 <code>Tracker:</code> 一行和 <code>Spec-Review:</code> 一行。只改进度标记的提交不用 <code>Spec-Review:</code> 一行</td>
+<td>提交被拒绝</td>
+<td>程序：<a href="../../../../../tools/git-hooks/commit-msg"><code>tools/git-hooks/commit-msg</code></a> 调用 <a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a>（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cq">SDD 的 ARD-CQ</a>、<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-de">ARD-DE</a>）。它查这两行在不在，不查审查的质量</td>
+</tr>
+<tr>
+<td>提交规格文档</td>
+<td>HTML 站点已经用 <code>python3 tools/build_sdd_site.py</code> 重建，和 markdown 一致</td>
+<td>提交的页面是旧的</td>
+<td>说明：<a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Process 第 15 步（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cf">SDD 的 ARD-CF</a>）</td>
+</tr>
+<tr>
+<td>进入 Downstream 阶段</td>
+<td>没有阻塞的未决问题；PRD 写清了限制、偏好、时间、资源、工具五项；design 写清了接口和边界</td>
+<td>不开始写 impl-plan、test-plan，也不开工单</td>
+<td>说明：wayfinder 的 SKILL.md 的 SDD progress record 一节（pipeline design 的 PIPE-E-A、PIPE-E-B、PIPE-E-C）</td>
+</tr>
+<tr>
+<td>spec-ticket 开工单</td>
+<td>impl-plan 存在，并且有 <code>## IMPL-X — &lt;标题&gt;</code> 这样的小节</td>
+<td>停下，提示先用 spec-write 写 impl-plan</td>
+<td>说明：<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 1 步</td>
+</tr>
+<tr>
+<td>spec-ticket 开工单</td>
+<td>design 的 Open Questions 表里没有 Blocking 写 <code>yes</code> 或 <code>是</code> 的行</td>
+<td>停下并列出这些行，一张工单都不开</td>
+<td>说明：同一文件的 Process 第 2 步。它只读入口文件 <code>&lt;feature 目录&gt;/design/&lt;f&gt;-design.md</code>（<a class="id-ref" href="downstream-delivery-design.html#QUES-F">QUES-F</a>）</td>
+</tr>
+<tr>
+<td>spec-ticket 开工单</td>
+<td>任务之间的依赖没有成环</td>
+<td>停下并报出环上的任务，一张工单都不开</td>
+<td>说明：同一文件的 Process 第 5 步</td>
+</tr>
+<tr>
+<td>spec-ticket 在 GitHub 或 Jira 上开工单</td>
+<td>用户看过要建的工单清单并同意</td>
+<td>不建。本地 tracker 不问</td>
+<td>说明：同一文件的 Process 第 6 步</td>
+</tr>
+<tr>
+<td>implement 开始做一张工单</td>
+<td>挡住它的工单都已完成；没有别的会话正认领着它</td>
+<td>不开始。<code>claim</code> 发现 24 小时内有别人的认领、之后又没有交接时会停下</td>
+<td>说明：<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节；<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 claim 小节</td>
+</tr>
+<tr>
+<td>implement 把工单标成完成</td>
+<td>测试通过，审查结束</td>
+<td>工单留着不关</td>
+<td>说明：同上两处</td>
+</tr>
+</tbody></table></div>
+<p>这些规则里哪些有程序检查，implement design 的分篇 <a href="../../skill-factory/features/implement/design/implement-design-ticket-status.html">ticket 状态</a> 的 DSGN-J-C 有一张更细的表。 spec-ticket 的几项检查有夹具测试：<code>skills/spec-ticket/tests/fixtures/</code> 下有六个夹具目录，其中 <code>blocking-ques</code> 和 <code>cycle</code> 两个是该停下的反例；本地运行的结果用 <a href="../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a> 对照期望清单。 三个 <code>SKILL.md</code> 里写没写这些 tracker 规则，有静态测试：<a href="../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a>，2026-12-25 在提交 <code>660a6b1</code> 上运行，4 个测试全部通过。</p>
+<h4 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 人在哪里做决定</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>要定的事</th>
+<th>skill 怎么做</th>
+<th>写在哪里</th>
+</tr></thead><tbody>
+<tr>
+<td>分拣表分得对不对</td>
+<td>spec-ingest 只问这一个问题。用户可以改一行的类型或 feature、删行、定下标着待定的行。它不向用户要新的事实</td>
+<td><a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 6 节</td>
+</tr>
+<tr>
+<td>新 feature 的名字，以及这个仓库要不要放规格文档</td>
+<td>spec-ingest 提一个暂用名，等人确认。人不想在这个仓库放规格文档时就停下，不改成把规格发成 issue</td>
+<td><a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 4 节</td>
+</tr>
+<tr>
+<td>提交规格之前要不要先跑 spec-review</td>
+<td>先问用户，回答写进提交说明。用户没有明说不要时，不能写 <code>skipped by user</code></td>
+<td><a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Process 第 14 步</td>
+</tr>
+<tr>
+<td>要不要在 GitHub 或 Jira 上真的建工单</td>
+<td>spec-ticket 列出要建的工单和要加的依赖，问一次</td>
+<td><a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 6 步</td>
+</tr>
+<tr>
+<td>写代码用基本模式还是自动模式</td>
+<td>auto-tdd 开头只问这一个问题</td>
+<td><a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 的 Step 0</td>
+</tr>
+<tr>
+<td>要不要跑会花钱的第二层测试，也就是让一个真实的大语言模型扮演用户</td>
+<td>auto-tdd 在第一次跑之前问一次。用户不同意就跳过，并在报告里写明</td>
+<td><a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 的 Agent B 小节</td>
+</tr>
+<tr>
+<td>代码和规格说法不一致时以哪边为准</td>
+<td>implement 两边都不悄悄改。它列出两边的证据，问用户</td>
+<td><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Skill Dependencies 一节的最后一段</td>
+</tr>
+<tr>
+<td>发布站点之前要不要先重建页面</td>
+<td>spec-publish 发现 markdown 比页面新时先问</td>
+<td><a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 第 2 步</td>
+</tr>
+</tbody></table></div>
+<p>其余的事都由 agent 自己做：拆条目和分类，定写进哪个文件，建工单和连依赖，挑下一张工单，认领，标完成，写交接。</p>
+<h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 最后一步有两种写法</h4>
+<p>写代码这最后一步，两处文件写的不一样。</p>
+<ul>
+<li>wayfinder 的 SKILL.md 的 Pipeline 一行写的是：wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd。wayfinder design 的 DSGN-L 和 skill catalog 的 DSGN-AI 也这样写。</li>
+<li><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 说工单由 implement 来做，写代码这一步转给 auto-tdd。<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 的表里也写 implement「照工单构建，并让工单的状态跟上」。</li>
+</ul>
+<p>两种写法在「谁写代码」上不矛盾：都是 auto-tdd 写（implement design 的 <a class="id-ref" href="#DSGN-H">DSGN-H</a>；<a href="../../skill-factory/features/implement/decision-history/implement-decision-history.html#ard-f">implement 的 ARD-F</a>）。 差别在工单和进度标记。认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 里没有工单、认领、tracker 这些内容，它只写自己跑过的测试用例的结果。 所以照第一种写法、从 spec-ticket 直接进 auto-tdd 时，工单没有人认领，做完也没有人关，impl-plan 的任务状态也没有人改。这是推断，依据是上面两个文件各写了什么；有没有实际发生过是 UNKNOWN。 哪一种写法算数，记成 <a class="id-ref" href="downstream-delivery-design.html#QUES-A">QUES-A</a>。</p>
+<h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — 合并以后：spec-publish</h4>
+<p>规格的 HTML 页面由 <code>python3 tools/build_sdd_site.py</code> 生成，生成的页面和 markdown 一起提交（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 PR 合并以后，站点要更新到本机网站 <code>http://localhost:8099/specs/</code> 上，这一步用 spec-publish（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>）。 这个网站显示的是每个仓库的主检出，所以 spec-publish 先在主检出里运行 <code>git pull --ff-only</code>，必要时问用户要不要重建页面，再运行 walter-worker 的链接脚本，最后检查页面打得开（<a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 一节）。 它不搬动、不复制、也不修改项目的规格文件。</p>
+<p>链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 <code>SKILL.md</code> 都没有提它；<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 只在 skill 清单里列了它。 所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），合并以后由谁来发布，没有文件写明（<a class="id-ref" href="downstream-delivery-design.html#QUES-G">QUES-G</a>）。</p>
+<h3 id="需求对照">需求对照</h3>
+<p>下表把 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的每一条需求和 skill 现在做的事对上。skill 没有做到的需求，需求先留着，差距记成未决问题。 <a href="../test-plan/downstream-delivery-test-plan.html">test plan</a> 的用例没有写它覆盖哪条需求（<a href="../impl-plan/downstream-delivery-impl-plan.html">impl-plan</a> 的 <a class="id-ref" href="../impl-plan/downstream-delivery-impl-plan.html#IMPL-G">IMPL-G</a>）；「测试用例」一列是按用例的文字得出的推断。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>需求</th>
+<th>skill 现在做到了什么</th>
+<th>测试用例</th>
+</tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-A">PRD-A</a>：spec-ingest 分拣输入，spec-write 按标准写出文档</td>
+<td>做到（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 1 到 3 步）</td>
+<td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-A">TST-A</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-B">PRD-B</a>：implement 遵守 impl-plan 的任务</td>
+<td>做到。implement 按工单干活，一张工单对应一个 <code>IMPL-*</code> 任务；它还把任务的状态写回 impl-plan（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 6、10 步）</td>
+<td>没有</td>
+</tr>
+<tr>
+<td>PRD-F1：spec-ingest 把对话或文件分到文档类型，spec-write 写规格</td>
+<td>做到（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 1 到 3 步）</td>
+<td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-A">TST-A</a></td>
+</tr>
+<tr>
+<td>PRD-F2：spec-ticket 为每个 IMPL 开一张工单</td>
+<td>做到，但状态是已完成或不做的任务不开工单（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 5 步）</td>
+<td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-C">TST-C</a></td>
+</tr>
+<tr>
+<td>PRD-F3：implement 用 verification skill 执行任务</td>
+<td>没有照字面做到。implement 的 <code>SKILL.md</code> 没有提任何叫 verification 的 skill；它做的验证是最后跑一次全部测试，再做代码审查（<a class="id-ref" href="downstream-delivery-design.html#QUES-B">QUES-B</a>）</td>
+<td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-B">TST-B</a>，按现在的文件它会不通过</td>
+</tr>
+<tr>
+<td>PRD-N1：用 spec-write 和 spec-organize，不用随意的路径</td>
+<td>做到。spec-ingest 不写提交的文档，路径和文件名由 spec-write 按 spec-organize 的 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 定（<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的 Hard rules 一节）</td>
+<td>没有</td>
+</tr>
+</tbody></table></div>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-12</td>
+<td>初版草稿（没有提交）：按提交 <code>6fd1f3c</code> 的 skill 文件写出</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>按提交 <code>660a6b1</code> 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「规格随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 <a class="id-ref" href="downstream-delivery-design.html#QUES-H">QUES-H</a>（标题和目录的名字）和 <a class="id-ref" href="downstream-delivery-design.html#QUES-I">QUES-I</a>（<a class="id-ref" href="downstream-delivery-design.html#DSGN-A">DSGN-A</a> 里阶段的说法）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="downstream-delivery-design.html"><span class="label">Previous</span>Delivery Pipeline Skills — Design</a><a class="next" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="label">Next</span>Downstream Delivery Skills — 实现计划</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@ state: draft
 final_date: 2026-11-04
 health: active
 owner: cicidi
-last_verified: 2026-11-04
+last_verified: 2026-12-25
 ---
 
 # Quality Automation Skills — PRD
@@ -13,6 +13,8 @@ last_verified: 2026-11-04
 ## Overview
 
 **auto-tdd**, **bug**, **spec-review**, and spec check tooling (`tools/run_spec_checks.py`) for quality gates.
+
+其余检查、评测和闸门工具的需求（PRD-C 到 PRD-M）在[工具分篇](quality-automation-prd-tooling.md)里。
 
 ## Goals and Success Metrics
 
@@ -59,3 +61,4 @@ Cloud Bugbot (Cursor product)
 |---|---|---|
 | 0.1 | 2026-11-04 | Quality skill bundle PRD |
 | 0.2 | 2026-12-12 | Added Resources Needed; items not recorded say `UNKNOWN` |
+| 0.3 | 2026-12-25 | Overview 链到新的工具分篇（PRD-C 到 PRD-M） |
