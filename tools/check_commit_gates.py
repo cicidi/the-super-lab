@@ -50,7 +50,8 @@ def _git(*args: str) -> str:
 def staged_spec_docs() -> list[Path]:
     """Staged markdown under docs/features/, leaving out local-only raw/ material."""
     # -z: git quotes non-ASCII names otherwise, and a quoted name does not end in .md
-    names = _git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMRD", "--", str(FEATURES)).split("\0")
+    # --no-renames: of a renamed file git names only the new path, which need not be a spec doc any more
+    names = _git("diff", "--cached", "--name-only", "-z", "--no-renames", "--", str(FEATURES)).split("\0")
     docs = [Path(n) for n in names if n.endswith(".md")]
     return [d for d in docs if "raw" not in d.parts and not _only_version_stamp(d)]
 
@@ -131,7 +132,7 @@ def check_review(root: Path, message: str) -> list[str]:
     if value == SKIPPED:
         return []
     report = Path(value)
-    if report.is_absolute() or "raw/review/" not in report.as_posix() or not (root / report).is_file():
+    if report.is_absolute() or ".." in report.parts or "raw/review/" not in report.as_posix() or not (root / report).is_file():
         return [f"`Spec-Review: {value}`: not a report under raw/review/. Give the report path, or `{SKIPPED}`."]
     return []
 
