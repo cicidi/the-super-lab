@@ -72,43 +72,33 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/research/desig
 
 ### Step 1: Work out what the user wants
 
-Judge the purpose, not the wording. Go down this list and stop at the first
-line that fits.
+Judge the purpose, not the wording. A request can hold more than one purpose:
+find every one, and what each is about (its subject). Then pick one method per
+purpose from this table.
 
-| # | What the user wants | Typical signals | Read |
-|---|---------------------|-----------------|------|
-| 1 | A method the caller or user names | "use the interview method", a wayfinder call that names one | that method's file, with no further judging |
-| 2 | To be quizzed | "quiz me", "考考我" | `QUIZ.md` |
-| 3 | To find a root cause | a failing test, an error, a stack trace, a production problem, "why is this failing", "investigate" | `DEBUG.md` |
-| 4 | To choose between approaches | "A or B", "which approach", "fix or rewrite", "write a design doc" | `COMPARE.md` |
-| 5 | To answer a factual question | "what is the limit of X", "how does Y work", "find out about Z" | `LOOKUP.md` |
-| 6 | To get an idea straight | "I'm not sure how to", "what am I missing", "brainstorm", "grill me", "interview me", "stress-test this plan" | `INTERVIEW.md` |
+| What the user wants | Typical signals | Read |
+|---------------------|-----------------|------|
+| To find a root cause | a failing test, an error, a stack trace, a production problem, "why is this failing", "investigate" | `DEBUG.md` |
+| To choose between approaches, or to get a design document | "A or B", "which approach", "fix or rewrite", "write a design doc" | `COMPARE.md` |
+| To answer a factual question | "what is the limit of X", "how does Y work", "find out about Z" | `LOOKUP.md` |
+| To get an idea straight and find what they do not know yet | "I'm not sure how to", "what am I missing", "brainstorm", "grill me", "interview me", "stress-test this plan" | `INTERVIEW.md` |
+| To be quizzed | "quiz me", "考考我" | `QUIZ.md` |
 
-**A named method is used directly.** The methods are called interview,
-compare, debug, lookup and quiz. When the caller or the user names one, do not
-judge the purpose again. A wayfinder `research` brief names lookup, and a
-wayfinder `grilling` brief names interview. The word "research" on its own
+**Interview or compare.** Two or more candidate approaches are on hand (the
+user named them, or the context holds them): compare. None yet: compare if the
+user wants a recommendation ("which approach should we use?"), interview if
+they are still working out what they want ("brainstorm"). A yes-or-no about one approach ("should we rewrite it?") compares doing it with
+not doing it: compare. A request to grill or stress-test one plan is an
+interview. A request for a design document is a comparison. A request to be
+quizzed is a quiz, whatever its subject.
+
+**A named method is used directly, for the purpose it names.** The methods are
+called interview, compare, debug, lookup and quiz. When the caller or the user
+names one, do not judge that purpose again. Any other purpose in a user's request is
+still judged from the table; a wayfinder brief has no other purpose. A wayfinder `research` brief names lookup, and a
+wayfinder `grilling` brief names interview. A wayfinder `research` brief holds
+only the lookup: a decision inside it goes back as a blocker. The word "research" on its own
 names no method.
-
-**Unattended is a condition of the run, not a purpose.** You are unattended
-when you run as a subagent, were handed a wayfinder brief, or the session is
-non-interactive. Then never ask anything. Still judge the purpose from the
-list above, read that method file, and follow its "Unattended" section. If the
-purpose is unclear, take the most likely reading and state it at the top of
-what you hand back.
-
-**When the purpose is unclear, ask at most two multiple-choice questions.**
-Look at the context you already have first. If it is still unclear, the first
-question asks the purpose. Ask a second one only when one key piece of
-information is still missing. If it is still unclear after that, start on the
-most likely reading and say which assumption you made.
-
-**The purpose is clear but the subject is missing.** "Research this" or "this
-test failed", with nothing in the context that says which one: look for it
-first (the conversation, the uncommitted changes, a test run). If you still
-cannot tell, ask one plain question for it. It counts as one of the two.
-Unattended, do not ask and do not pick one for the user: hand back that the
-subject is missing and where you looked.
 
 **Several purposes are done in order of dependency.** What a later purpose
 needs comes first: a fact or a root cause before the comparison that rests on
@@ -116,7 +106,32 @@ it. "This feature keeps breaking: fix it or rewrite it?" is a root cause first
 and a comparison second. Read one method file per purpose. Finish one, say in
 one line what comes next, and go on without waiting. When a comparison follows
 a root cause, stop at the root cause: do not fix anything before the comparison
-is made.
+is made. Facts a method gathers for itself are not a separate purpose. Purposes
+that do not depend on each other are done in the order the
+user gave them.
+
+**When a purpose or its subject is unclear, look first, then ask at most two
+questions.** "Research this" or "this test failed", with nothing that says
+which one, has no subject. Look for what is missing first: the conversation,
+the uncommitted changes, a test run, the active feature. If it is still
+unclear, ask: one plain question for a subject, a multiple-choice question for
+a purpose, two questions in total for the request, one after the other. The
+questions a method file asks are not counted. Ask before you read a method
+file; the Step 3 line follows once the method is known. When both are missing,
+ask for the subject first, because it often shows the purpose. If a purpose is
+still unclear after that, start on the most likely reading and say which
+assumption you made. If the subject is still missing, do not pick one: say
+what is missing and where you looked, leave out that purpose and any that
+depend on it, and carry on with the rest.
+
+**Unattended is a condition of the run, not a purpose.** You are unattended
+when you run as a subagent, were handed a wayfinder brief, or the session is
+non-interactive. Then never ask anything. Still judge each purpose from the
+table, read that method file, and follow its "Unattended" section. If a
+purpose is unclear, take the most likely reading and state it at the top of
+what you hand back. If a subject is missing, do not pick one for the user and
+do not read a method file for it: hand back that the subject is missing and
+where you looked, and carry on with the purposes that do not depend on it.
 
 ### Step 2: Read one method file
 

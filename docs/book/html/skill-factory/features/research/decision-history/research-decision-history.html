@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-Y">ARD-Y</a></td>
+<td>2026-12-26</td>
+<td>分流简化：找出每个目的；点名只管一个目的；信息不够合成一步，先问对象；访谈和比较方案按用户要推荐还是要理清想法分；五张分流图重画成两张</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-X">ARD-X</a></td>
 <td>2026-12-26</td>
 <td>规格目录由 find-unknowns 改名为 research，和 skill 同名</td>
@@ -161,6 +166,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-Y"><a id="ard-y"></a><a class="id-ref" href="#ARD-Y">ARD-Y</a></h4>
+<p>理由：用户 2026-12-26 看着分流的图说「这个research 的分流 有些复杂啊」，听完 agent 的分析后说「优化一下 ,然后优化一下 图 让我更容易理解」。 用户要的是规则更合理、图更好懂；下面四条规则具体怎么写是 agent 定的，用户没有逐条确认，可以改。 第一，找出请求里的每个目的，再按依赖排顺序。原来写「停在第一条符合的」，和「多个目的按顺序做」（<a class="id-ref" href="../prd/research-prd.html#PRD-Z">PRD-Z</a>）矛盾：「老是坏，修还是重写」按前一句只查根因。 第二，点名的方法只管它点名的那个目的。原来写点名后不再判断，「用 debug 查一下，再决定要不要重写」会漏掉后面的比较。 第三，目的不清楚和缺少对象合成一步：先自己找，再问，总共最多两题，两样都缺时先问对象。原来各有一套做法，两题都用来问目的后，对象不清楚时没有写怎么办。 第四，有两个以上候选做法，或用户要一个推荐，走比较方案；还没想清楚自己要什么，走访谈。原来靠关键词，brainstorm 归哪一边说不清。要设计文档仍走比较方案，<a href="#ard-u">ARD-U</a> 不变。 图：<code>## Flow</code> 开头的五张分流图重画成两张，判断框由 20 个减到 7 个。这是用户明说要的重画，所以这一处改动超过了每次十行的限制。 一次只读试跑（2026-12-26，十条请求，只读较早的一版 <code>SKILL.md</code>）选的方法都符合预期，同时指出几处没写清楚，agent 补了五句：只问一个做法要不要做算比较；互不依赖的目的按用户说的先后做；两题按整个请求算、先问再读方法文件；问完对象仍然缺就停下；无人值守又缺对象时不读方法文件。 同一天用 devil-advocate 辩论了一轮，裁决是「改了才站得住」，又改五处：wayfinder 的 brief 只有一个目的；没有候选做法时看用户要不要推荐（初稿写的是一律走访谈，和 <a href="../../../../../../../skills/research/COMPARE.md"><code>COMPARE.md</code></a> 自己会提方案矛盾）；要求考一考的走小测验；方法自己查的事实不算另一个目的；缺对象时只停这个目的。报告在 <code>raw/review/2026-12-26-devil-advocate-research-routing.md</code>。 改完以后拿新旧两版 <code>SKILL.md</code> 各跑一次同样的 17 条请求（每版一个 agent，只读规则不执行）：旧版有 5 条请求能从原文读出两种互相冲突的做法，新版剩 1 条（wayfinder 的 brief），随后补了一句。测试计划要求的每个场景三次还没有跑。 能说的只是消除了矛盾、补上了缺口：<code>SKILL.md</code> 的 Step 1 比原来长，变简单的是图。 被否决的方案：只重画图、规则不动（图会照着有矛盾的规则画）；做法已定、只要设计文档时直接交给 spec-write（会改掉用户定的 <a class="id-ref" href="#ARD-U">ARD-U</a>）。 出处：会话 24324874（2026-12-26）；tracker cicidi/agent-job-tracker #129。</p>
 <a id="ard-x"></a>
 <h4 id="ARD-X"><a class="id-ref" href="#ARD-X">ARD-X</a></h4>
 <p>理由：用户 2026-12-26 的原话是「spec 改成research 不叫find unknow」。这句话由另一个 Claude 会话（名为 Research skill 当前版本）转来，本条的作者没有直接看到。 当初不用 research，是因为它和 <code>docs/features/discovery-research</code> 撞车（<a href="#ard-l">ARD-L</a>）；那个目录已经删除（<a href="../../../decision-history/skill-factory-decision-history.html#ard-m">skill-factory 的 ARD-M</a>），这个理由不再成立。 代价：规格检查仍会报 research 和 <code>youtube-research</code> 撞名，因为前一个名字的词全在后一个里面。这一对加进了 <a href="../../../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> 的例外清单 <code>COLLISION_ALLOW</code>，是 agent 加的。 旧记录和 tracker 上写的 find-unknowns 就是现在的 research，编号没有变。</p>
@@ -175,7 +182,7 @@
 <h4 id="ARD-S"><a id="ard-s"></a><a class="id-ref" href="#ARD-S">ARD-S</a></h4>
 <p>理由：用户说工作里不用 academic-research-skills，个人课题（例如股票）可以用；公开网络的探索型搜索用 last30days（<a class="id-ref" href="../prd/research-prd.html#PRD-AD">PRD-AD</a>）。 默认当作工作课题，这是较严的一档：判断错了也只是少用一个工具（<a class="id-ref" href="../prd/research-prd.html#PRD-AE">PRD-AE</a>）。 memory skill 不搬进来，是因为它只是 <code>coworker memory</code> 命令的包装，属于 walter-worker 仓库，那边的 README 等处还引用它。 结果是 skill 列表里暂时还有 memory，两条命令在两处各写一遍。用户原来选的是把 memory 变成方法文件，后来同意了这个做法。 被否决的方案：只用 last30days、任何情况都不用 academic（这是 agent 的推荐，用户改了）；两个都不用；这次就跨仓库删掉 memory skill。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #25、#26。</p>
 <h4 id="ARD-R"><a id="ard-r"></a><a class="id-ref" href="#ARD-R">ARD-R</a></h4>
-<p>理由：用户选了先判断目的、来源自动选（<a class="id-ref" href="../prd/research-prd.html#PRD-W">PRD-W</a>）。目的只有四类；来源可以同时用几个，不需要用户来选。 追问最多两题，是因为用户说过大多数请求本身是清楚的，只在会改变方向时才该问（<a class="id-ref" href="../prd/research-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-R">PRD-R</a>）。 定向还是探索，改为看自己这边有没有相关材料。原来的标准“feature 下有没有 prd 或 design”是 agent 写的，用户没有确认过（<a class="id-ref" href="../design/research-design.html#QUES-L">QUES-L</a>）。 被否决的方案：七种方法平级选一个；按关键词触发；选定方法后先等用户确认再开始。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #18。</p>
+<p>理由：用户选了先判断目的、来源自动选（<a class="id-ref" href="../prd/research-prd.html#PRD-W">PRD-W</a>）。目的只有四类；来源可以同时用几个，不需要用户来选。 追问最多两题，是因为用户说过大多数请求本身是清楚的，只在会改变方向时才该问（<a class="id-ref" href="../prd/research-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-R">PRD-R</a>）。 定向还是探索，改为看自己这边有没有相关材料。原来的标准“feature 下有没有 prd 或 design”是 agent 写的，用户没有确认过（<a class="id-ref" href="../design/research-design.html#QUES-L">QUES-L</a>）。 被否决的方案：七种方法平级选一个；按关键词触发；选定方法后先等用户确认再开始。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #18。 <strong>后来的修改。</strong> 两题里也算问对象的那一题，两样都缺时先问对象；不再停在第一条符合的目的（<a href="#ard-y">ARD-Y</a>）。</p>
 <h4 id="ARD-Q"><a id="ard-q"></a><a class="id-ref" href="#ARD-Q">ARD-Q</a></h4>
 <p>理由：发现未知分支、grilling、grill-with-docs 三者都是通过提问把想法和计划理清，用户选择合成一个访谈方法（<a class="id-ref" href="../design/research-design.html#DSGN-R">DSGN-R</a>）。 这取代了 <a class="id-ref" href="../design/research-design.html#QUES-I">QUES-I</a> 原来的答案“各写一套，只共用入口”。领域建模留作可选步骤，调用独立的 domain-modeling skill。 被否决的方案：三个都保留，由入口分流；只留 grilling 两个，删掉 research 里的发现未知访谈。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17 的 Notes。 <strong>后来的修改。</strong> 问多深由一条规则改成两档：只为和用户对齐的访谈问到理解一致，为规格做的访谈按改错的代价停（<a href="#ard-w">ARD-W</a>）。</p>
 <h4 id="ARD-P"><a id="ard-p"></a><a class="id-ref" href="#ARD-P">ARD-P</a></h4>
@@ -251,6 +258,10 @@
 <tr>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#ARD-X">ARD-X</a>：规格目录改名为 research，取代 <a class="id-ref" href="#ARD-L">ARD-L</a></td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#ARD-Y">ARD-Y</a>：分流的四条规则和两张图；<a class="id-ref" href="#ARD-R">ARD-R</a> 加一行后来的修改</td>
 </tr>
 </tbody></table></div>
       </div>

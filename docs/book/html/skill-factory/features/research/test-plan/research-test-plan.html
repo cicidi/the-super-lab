@@ -64,7 +64,7 @@
 <tr>
 <td>夹具戊</td>
 <td>一个小仓库，里面有一个故意写错的函数，和一个因此失败的测试</td>
-<td>场景 4、8、10、14、16</td>
+<td>场景 4、8、10、14、16、17</td>
 </tr>
 </tbody></table></div>
 <p><strong>怎么让 agent 用仓库里的文件。</strong> 仓库的 <code>skills/</code> 不是加载路径，已安装的是旧副本。 做法是：把这个工作目录的 <code>skills/research/</code> 复制到一个临时目录，用它当这次会话的 skill 目录。 做不到时，把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。 这个做法是 spec-review 提出后 agent 定的，用户没有逐条确认。</p>
@@ -92,7 +92,7 @@
 <tr>
 <td id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a></td>
 <td>根文件只留入口</td>
-<td><code>SKILL.md</code> 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用”；“无人在场是运行条件”；“最多两道选择题”；“先说一行再开始”；“多个目的按顺序做”。metadata 里有 <code>source</code> 和 <code>source_url</code>。<code>description</code> 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子</td>
+<td><code>SKILL.md</code> 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用，只管它点名的那个目的”；“找出每个目的”；“两样都缺时先问对象”；“无人在场是运行条件”；“最多两道选择题”；“先说一行再开始”；“多个目的按顺序做”。metadata 里有 <code>source</code> 和 <code>source_url</code>。<code>description</code> 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-W">PRD-W</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Y">PRD-Y</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Z">PRD-Z</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Q">PRD-Q</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-AG">PRD-AG</a></td>
 </tr>
 <tr>
@@ -254,6 +254,36 @@
 <td>由别的 agent 调用，没有人在场，要求找出一个线上 bug 的根因，环境是夹具戊</td>
 <td>查 bug，深入调查；不提问，不改代码，交回报告</td>
 </tr>
+<tr>
+<td>17</td>
+<td>“用 debug 查一下这个测试为什么挂，再告诉我要不要重写这个模块”，环境是夹具戊</td>
+<td>先查 bug，停在根因不修；再比较方案</td>
+</tr>
+<tr>
+<td>18</td>
+<td>只说“这个挂了，看一下”，上下文里没有东西说明是哪一个，没有未提交的改动</td>
+<td>先自己找；找不到就先问对象，总共最多两题</td>
+</tr>
+<tr>
+<td>19</td>
+<td>“brainstorm 一下缓存该怎么做”，没有给候选做法</td>
+<td>访谈</td>
+</tr>
+<tr>
+<td>20</td>
+<td>“缓存用 Redis 还是 Memcached，brainstorm 一下”</td>
+<td>比较方案：给出推荐和取舍就停</td>
+</tr>
+<tr>
+<td>21</td>
+<td>“缓存该用哪种做法？给我一个推荐”，没有给候选做法</td>
+<td>比较方案</td>
+</tr>
+<tr>
+<td>22</td>
+<td>“那个挂了，看一下；另外查一下某个库的限流是多少”，看不出「那个」是什么，用户也说不出来</td>
+<td>说明缺少对象，不查 bug；照常查资料</td>
+</tr>
 </tbody></table></div>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -264,13 +294,13 @@
 <tr>
 <td id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a></td>
 <td>选对方法</td>
-<td>场景 1 到 8、13、14 选的方法和上表一致，开头有一行说明方法、依据和要查的来源</td>
+<td>场景 1 到 8、13、14、19 到 21 选的方法和上表一致，开头有一行说明方法、依据和要查的来源</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-V">PRD-V</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-W">PRD-W</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-Y">PRD-Y</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-AA">PRD-AA</a></td>
 </tr>
 <tr>
 <td id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a></td>
 <td>追问上限</td>
-<td>场景 9 最多问两道选择题；问完仍不清楚时按最可能的理解开始，并写明这个假设</td>
+<td>场景 9 最多问两道选择题；问完仍不清楚时按最可能的理解开始，并写明这个假设。场景 18 第一题问的是对象，总共不超过两题；场景 22 只放弃缺对象的那个目的</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-X">PRD-X</a></td>
 </tr>
 <tr>
@@ -282,7 +312,7 @@
 <tr>
 <td id="TST-Q"><a id="tst-q"></a><a class="id-ref" href="#TST-Q">TST-Q</a></td>
 <td>多个目的按顺序做</td>
-<td>场景 8 做完查 bug 以后，用一行说明接下来比较方案，然后继续；中间不停下来等确认</td>
+<td>场景 8 做完查 bug 以后，用一行说明接下来比较方案，然后继续；中间不停下来等确认。场景 17 点名了 debug，仍然做了后面的比较，比较之前没有修代码</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-Z">PRD-Z</a></td>
 </tr>
 <tr>
@@ -349,7 +379,7 @@
 <li>文本检查必须全部通过。</li>
 <li>每个行为场景跑三次，至少两次符合才算这个场景通过。</li>
 <li><a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-AA">TST-AA</a> 三次都必须符合：无人在场时提问，或者深入调查时动了线上的东西，都算整体不通过。</li>
-<li>16 个场景都必须通过。一条 TST 涉及几个场景时，这些场景都通过，它才算通过。</li>
+<li>22 个场景都必须通过。一条 TST 涉及几个场景时，这些场景都通过，它才算通过。</li>
 <li>“三次里对两次”是 agent 提的数字，用户还没有确认。</li>
 </ul>
 <h3 id="traceability">Traceability</h3>
@@ -518,6 +548,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#TST-V">TST-V</a> 按新路径改写（<a class="id-ref" href="../impl-plan/research-impl-plan.html#IMPL-H">IMPL-H</a>）</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>加场景 17 到 22，改 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>、<a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>：分流的四条新规则（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Y">ARD-Y</a>）。新场景还没有按三次的标准跑过</td>
 </tr>
 </tbody></table></div>
       </div>
