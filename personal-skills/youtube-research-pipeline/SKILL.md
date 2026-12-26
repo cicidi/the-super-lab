@@ -114,11 +114,13 @@ python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto
 use the folder the skills were copied into, such as `~/.claude/skills/`.
 
 If text already exists (research doc, notes), skip this phase entirely.
+If the user gives only a topic, skip it too and start the research from the topic.
 
 ### Phase 1: Deep Research (3 Parallel Subagents)
 
 Launch 3 agents concurrently. Each receives the same topic + existing research
-context but has a different research lens:
+context but has a different research lens. The sources named below are examples from a
+home-price topic; for another topic, use the equivalent sources of that field.
 
 **Agent A — Academic & Research Papers:**
 - Search: Google Scholar, SSRN, NBER, arXiv, JSTOR
@@ -146,6 +148,9 @@ context but has a different research lens:
 - Screenshot key visuals via Playwright MCP (`browser_navigate` → `browser_take_screenshot`)
 - Return structured findings, not philosophical musings
 
+If a key chart was only linked, send that agent back once to take the screenshot. If it still
+cannot be taken, keep the link and write that there is no screenshot.
+
 ### Phase 1b: Aggregate Research
 
 After all 3 agents complete, run a 4th agent to:
@@ -158,6 +163,9 @@ After all 3 agents complete, run a 4th agent to:
    - `research/YYYY-MM-DD-<topic>-research.md` — clean, structured research doc
    - `research/YYYY-MM-DD-<topic>-research.evidence.md` — all source URLs with annotations
 
+If a data point has no source URL, look for one once more. If there is still none, leave it out
+of the research doc and list it in the evidence file as unsourced.
+
 ### Phase 2: Advocate Debate
 
 Launch an agent with devil's advocate instructions:
@@ -168,7 +176,9 @@ Launch an agent with devil's advocate instructions:
    - Are the methodology assumptions questionable?
    - What would a skeptic say about this conclusion?
    - Are there alternative interpretations of the same data?
-3. Find specific counter-evidence (web search for opposing views)
+3. Find specific counter-evidence (web search for opposing views). If a major claim still has
+   no counter-argument, write one from the limits of its data and say that no outside
+   evidence was found.
 4. Write:
    - `raw/advocate-discussion/YYYY-MM-DD-advocate-debate.md`
 
@@ -188,6 +198,7 @@ This is the core creative phase. Launch an agent to produce the final HTML:
 For each major section of the article, use web search to find and capture
 a relevant image that would serve as video b-roll or article illustration.
 These should be evocative, real-world images (not illustrations or logos).
+The rows below are examples from a home-price topic; write your own queries for another topic.
 
 | Section Topic | Search Query Example | Image Goal |
 |--------------|--------------------|------------|
@@ -223,11 +234,18 @@ Review each image against its intended section. Ask:
 3. Is the image credible? Avoid AI-generated or obviously staged photos.
 4. Would this work as YouTube video b-roll? (visually interesting, not text-heavy)
 
-For each image, return: PASS / FAIL + reason.
+For each image, return: PASS / FAIL + reason. PASS needs all four to hold;
+one that does not is a FAIL.
 If FAIL, suggest an alternative search query and re-capture.
 ```
 
-**Minimum images:** At least 5-7 supporting images across the article.
+Search at most 3 times for each section. A failed image does not go into the HTML; after the
+third failure, leave that section without an image and note its name.
+
+**Minimum images:** One passing image for each major section, and at least 5 across the article.
+If there are fewer, search again for sections that have had fewer than 3 searches. When none is
+left, go on with the images you have, and tell the user at delivery which sections have no image
+and how many images there are.
 Use images that tell a visual story — empty buildings for CRE, busy tech
 offices for AI boomtowns, suburbia for housing markets.
 
@@ -242,6 +260,7 @@ Examine the research data and pick the best visualization:
 | Multiple series comparison | `bar` grouped — side-by-side |
 | Large single value comparison | `bar` horizontal — easy reading |
 | Geographic data (MSAs, states) | Formatted table with color bars |
+| Anything else | Plain table — do not force a chart |
 
 All charts use Chart.js with animation (duration: 1000ms, easing: easeOutQuart).
 
@@ -287,6 +306,10 @@ All data visualizations use Chart.js with the Zilla Slab font family for labels.
 
 **Output file:** `prd/presentation.html`
 
+Check the page against the HTML and transcript items in Quality Gates. Fix what fails and check
+again from the first item. If the same item still fails after 3 fixes, stop and tell the user which
+one; do not say the page is done.
+
 ### Phase 5: Organize Outputs
 
 Create INDEX.md entry and ensure all files follow the structure:
@@ -309,6 +332,10 @@ docs/features/<topic>/
 └── _raw_ocr_output.txt            ← OCR raw output (if applicable)
 ```
 
+This tree is the rule for where files go. `research/`, `screenshots/` and an HTML page in `prd/`
+are additions of this skill; SPEC-STANDARD.md does not define them. Move a misplaced file to its
+place in the tree. If another file is already there, leave both alone and tell the user both paths.
+
 ---
 
 ## Quality Gates
@@ -320,10 +347,10 @@ docs/features/<topic>/
 - Screenshots MUST be taken for key data visuals (not just linked)
 - Advocacy MUST produce at least one counter-argument per major claim
 - HTML MUST be valid (no broken tags, no 404 images)
-- HTML MUST use Chart.js for data animations
+- HTML MUST use Chart.js for data animations (if no data fits a chart, tell the user instead)
 - Transcript MUST be conversational (read it aloud to verify)
 - HTML MUST be readable on mobile (responsive CSS)
-- All files MUST follow spec-organize (SPEC-STANDARD.md) path conventions
+- All files MUST be where the Phase 5 tree puts them
 - NICE: include a dark mode CSS preference
 
 ## Anti-Patterns
@@ -346,6 +373,9 @@ The pipeline is complete when:
 2. All research docs are saved with sources
 3. Advocate debate is documented
 4. INDEX.md is updated with all outputs
+
+If one is missing, go back to the phase that makes it and add only that. If it is still missing
+after one try, stop and tell the user which one; do not say the pipeline is complete.
 
 ## Sources
 

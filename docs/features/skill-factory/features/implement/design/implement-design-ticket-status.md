@@ -37,7 +37,7 @@ implement 自己不直接改 tracker。SKILL.md 的 Ticket status 一节规定�
 | 认领、完成、交接、接手在 tracker 里各写下什么 | spec-ticket design 的 DSGN-O，和它 Flow 一节的 claim、done、handoff、resume 四张图。格式定在 SDD pipeline design 的分篇 [tracker 和交接](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md)（PIPE-H-D 到 PIPE-H-F） |
 | tracker 是本机文件时，文件在哪里、状态怎么写 | spec-ticket design 的 DSGN-J，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 `~/.coworker/tracker/<f>/` 下，`<f>` 是 feature 的名字 |
 | GitHub 上的 issue 为什么分机器 | 分篇「tracker 和交接」的 PIPE-H-B：每个 issue 带一个本机的 `host:` 标签 |
-| tracker 是 Jira 时怎么办 | 入口文件 Flow 一节各图里标着 Jira 的分支：spec-ticket 的四个操作不管 Jira，由 agent 手动做 |
+| tracker 是 Jira 时怎么办 | 入口文件 Flow 一节各图里标着 Jira 的分支：同样运行 spec-ticket 的操作，Jira 上没有测过（入口文件的 QUES-F） |
 
 ## DSGN-J-B — 两份进度记录
 
@@ -84,3 +84,4 @@ walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张
 | Date | Change |
 |------|--------|
 | 2026-12-25 | 初版：只写入口文件和 Flow 一节没有说的三件事：规则各写在哪里、两份进度记录、哪些规则有程序把关 |
+| 2026-12-25 | Jira 一行改成现在的做法：同样用 spec-ticket 的操作（入口文件的 QUES-F） |

@@ -42,7 +42,7 @@ Spec: `docs/features/skill-factory/features/create-video-workflow/design/create-
 
 These show the range of what this skill handles — a lite single-format request, a standard video request, and a full multi-format request — so the AI can interpolate between them.
 
-- **Lite (simple):** "Turn these meeting notes into a team slide deck" → Phase 0 channel=internal, audience=team. Phase 1-2 plan a few slides. Phase 3 transcript is professional. Phase 4 generates slides. Phase 6 minimal (skim validation). Phase 7 push to internal docs.
+- **Lite (simple):** "Turn these meeting notes into a team slide deck" → Phase 0 channel=internal, audience=team. Phase 1-2 plan a few slides. Phase 3 transcript is professional. Phase 4 generates slides. Phase 6 audience agent only reads the slides. Phase 7 push to internal docs.
 - **Standard (video):** "Make a YouTube video from this research paper" → Phase 0 channel=YouTube, audience=general public, goal=explain the finding. Full 7-phase pipeline with video toolchain, audience agent watches the video, Phase 7 uploads.
 - **Full (multi-format):** "Build everything from this product spec — a launch video, a landing page, and internal docs" → Phase 0 maps three channels. Phase 2 plans video + website + docs as parallel units. Phase 4 parallel generation with different engines per type. Phase 5 assembles a package. Phase 6 validates each channel separately. Phase 7 deploys to all three.
 
@@ -53,11 +53,19 @@ These show the range of what this skill handles — a lite single-format request
 
 ## Paths
 
-- `scripts/` means `~/project/hackathon-video-gen/scripts/` (the hvg repo). It was named `tools/` before hvg commit b805482.
+- `scripts/` means the `scripts/` folder of the hackathon-video-gen (hvg) repo, `~/project/hackathon-video-gen/`. It was named `tools/` before hvg commit b805482.
 - `projects/<name>/` means `~/project/video-gen-initiative/projects/<name>/`. Project data moved there in video-gen-initiative commit d000be2.
-- Known gap: the hvg scripts still build paths as `<hvg repo>/projects/<name>/`, and `~/project/hackathon-video-gen/projects/` does not exist.
-  Before running any script in Phase 4 or 5, tell the user and ask how to bridge the two
-  (for example a symlink `~/project/hackathon-video-gen/projects` → `~/project/video-gen-initiative/projects`). Do not create it without asking.
+- If either repo is not at that path, look for its checkout at `~/project/<repo>-worktrees/<repo>/`. If it is not there either, ask the user where it is.
+- The hvg scripts look for `projects/` and `.env` one level above their own folder. Run them from a separate run folder, so that neither repo changes. Before creating it for the first time, tell the user what it contains and create it only if they agree; if they do not, stop as described in Error Handling.
+  ```bash
+  HVG=<hvg checkout>; INIT=<video-gen-initiative checkout>
+  RUN=~/.cache/create-video-workflow/hvg-run
+  mkdir -p "$RUN"
+  cp -r "$HVG"/{scripts,lib,engines,schemas,templates} "$RUN"/   # copy: concat.sh resolves symlinks
+  ln -sfn "$INIT/projects" "$RUN/projects"
+  ln -sfn "$HVG/.env" "$RUN/.env"
+  ```
+  Then run `"$RUN"/scripts/<script>`. Repeat the `cp` line when the hvg scripts change. Keep the folder while video tasks are running: `tasks.json` is stored in it.
 
 ---
 
@@ -77,7 +85,7 @@ Goal: produce a requirements document that answers: what are we saying, to whom,
 
 **Output:** `projects/<name>/requirements.md`
 
-**Fallback:** if the user can't articulate the goal, walk through examples: "Is this a tutorial? A pitch? A technical deep-dive? An announcement?" Narrow to one primary channel before proceeding.
+**Fallback:** if the user can't articulate the goal, walk through examples: "Is this a tutorial? A pitch? A technical deep-dive? An announcement?" Write the Goal for one primary channel first, and keep any other channels the user named in `requirements.md`. If the Goal is still not explicit and measurable, say what is unclear and redo step 3.
 
 ---
 
@@ -100,7 +108,7 @@ Goal: gather and normalize all input materials.
 
 **Output:** `projects/<name>/source_material.md`
 
-**Fallback:** for sources that can't be ingested (paywalled, dead links, silent video), flag in a `gaps` section and ask the user whether to proceed without or find alternatives. For audio that Whisper can't handle (heavy noise, overlapping speakers), try a larger model then flag if still poor.
+**Fallback:** for sources that can't be ingested (paywalled, dead links, silent video), flag in a `gaps` section and ask the user whether to proceed without or find alternatives. For audio that Whisper can't handle (heavy noise, overlapping speakers), try a larger model then flag if still poor. When the user supplies an alternative source, ingest it like any other source.
 
 ---
 
@@ -113,7 +121,7 @@ Present:
 - Coverage assessment: does the material support the Phase 0 Goal? Any obvious gaps?
 - Ask: "Is this enough material, or do we need to add anything?"
 
-User can add more sources, remove irrelevant ones, or confirm and proceed.
+User can add more sources, remove irrelevant ones, or confirm and proceed. If a gap is still not acknowledged, list it and ask again.
 
 ---
 
@@ -131,7 +139,7 @@ Goal: produce a flexible content outline — not a rigid template.
 
 **Output:** `projects/<name>/content_plan.md`
 
-**Fallback:** if the user rejects the plan, iterate. If stuck, fall back to a simple linear structure (intro → body → conclusion) and let Phase 3 refine it.
+**Fallback:** if the user rejects the plan, iterate. If stuck, fall back to a simple linear structure (intro → body → conclusion) and let Phase 3 refine it. If the plan does not cover the Goal, name the missing point, revise the plan, and present it again.
 
 ---
 
@@ -157,7 +165,7 @@ The spec document is the equivalent of a software spec — Phase 4's code reads 
    - `voiceover`: spoken text (for video)
    - `engine`: preferred generation engine — `seedance` / `gemini` / `chatgpt` / `ffmpeg` — based on the unit type and format
    - `format`: output dimensions or format constraints
-3. For each unit, confirm: does it advance the Goal from Phase 0?
+3. For each unit, confirm: does it advance the Goal from Phase 0? If not, mark the unit and let the user decide at Checkpoint 2 whether to keep or cut it.
 
 **Output:** `projects/<name>/transcript.md` + `projects/<name>/spec.json`
 
@@ -171,7 +179,8 @@ The spec document is the equivalent of a software spec — Phase 4's code reads 
 
 - Present transcript in the channel's tone. User can edit any segment.
 - Review the spec: are all units covered? Any missing visual descriptions?
-- Discuss: "Does this sound right for the channel? Anything to add or cut?"
+- Discuss: "Does this sound right for the channel? Anything to add or cut?" Point out the units marked in Phase 3 step 3.
+- If the tone does not match or the spec misses a unit, fix it and present again.
 - User says "continue" to proceed.
 
 ---
@@ -210,6 +219,7 @@ Goal: parallel generation of all assets specified in `spec.json`. Existing Pytho
 - Images: review each image. User can request adjustments.
 - Slides: review content. User can edit in place.
 - Markdown/Website: review for accuracy and style.
+- If an asset is neither generated nor recorded as failed, record it in `gen_status.json` and present again.
 - User says "continue" to proceed to composition.
 
 ---
@@ -230,7 +240,7 @@ Goal: assemble all reviewed assets into the final output package.
 
 **Output:** final assembled content in `projects/<name>/output/final/`
 
-**Fallback:** if composition fails on a specific type, produce what assembled and flag the rest for manual assembly.
+**Fallback:** if composition fails on a specific type, produce what assembled and flag the rest for manual assembly. If the final output does not pass verification, say which item failed and follow Error Handling.
 
 ---
 
@@ -242,8 +252,9 @@ Goal: simulate the target audience and verify the Goal from Phase 0 was achieved
 1. Launch an **audience agent** — an independent AI instance configured with the audience profile from Phase 0's requirements document.
 2. The audience agent must be able to:
    - Read text content (slides, markdown, transcripts)
-   - Watch video content (describe what is seen and heard)
-   - Listen to audio (if voiceover is generated separately)
+   - Watch video content: extract one frame every 2 seconds with ffmpeg (`ffmpeg -i <video> -vf fps=1/2 <dir>/%04d.png`) and look at the frames; read the soundtrack as text through `transcribe-audio`
+   - Listen to audio (if voiceover is generated separately): also through `transcribe-audio`
+   - Say in the review that it saw still frames and read a transcript, so motion and tone of voice were not judged
 3. The audience agent produces:
    - A **review/观后感**: what impression did the content leave? Was it engaging? Clear? Did anything confuse?
    - A **summary**: what was the main takeaway? Does it match the Phase 0 Goal statement?
@@ -267,6 +278,7 @@ Goal: simulate the target audience and verify the Goal from Phase 0 was achieved
 
 - Present audience agent review + summary side-by-side with the Phase 0 Goal statement.
 - User decides: "pass" (proceed to deploy), or "revise" (go back to the identified phase).
+- If the user passes it but the summary does not match the Goal, state the gap and ask once more. Deploy only if they still want to; otherwise revise.
 - User says "continue" to proceed to deploy.
 
 ---
@@ -283,7 +295,7 @@ Goal: publish the validated content to the distribution channels specified in Ph
    - GitHub: commit and push to the target repository, create a release
    - Website: deploy to the target hosting platform
 2. Generate `projects/<name>/output/final/release_notes.md` listing: what was published, where, when, and links to live content.
-3. Verify each deployment: confirm the content is accessible at the target URL.
+3. Verify each deployment: confirm the content is accessible at the target URL. If it is not, record it as "not confirmed live" in the release notes and hand it to the user; do not publish it a second time on your own. Record exported files as waiting for manual upload.
 
 **Output:** published content at target channels + `projects/<name>/output/final/release_notes.md`
 
@@ -307,8 +319,8 @@ Before proceeding past each phase, confirm:
 - Phase 3: Transcript matches the channel tone; spec covers every unit
 - Phase 4: All assets generated or failures documented
 - Phase 5: Composition complete and verified
-- Phase 6: Audience agent summary aligns with Phase 0 Goal
-- Phase 7: All target channels confirmed live or export-ready
+- Phase 6: Audience agent summary aligns with Phase 0 Goal, or the user accepted the gap
+- Phase 7: All target channels confirmed live, export-ready, or handed to the user; otherwise follow Error Handling
 
 ## Test Scenarios
 
@@ -328,7 +340,7 @@ Before proceeding past each phase, confirm:
 
 - Phase 0-2 (Requirements + Design): confidence high — modeled on software development lifecycle, adapted for content creation
 - Phase 3 (Transcript → Spec): confidence high — channel-aware tone profiles derived from platform conventions
-- Phase 4 (Asset Generation): confidence high — existing toolchain at `~/project/hackathon-video-gen/scripts/` (gen_narrative.py, gen_scenes.py, gen_images.py, gen_videos.py, poll_tasks.py, concat.sh, extract_frame.py) for video/image; new generators for slides/markdown/website/animation
+- Phase 4 (Asset Generation): confidence high — existing toolchain in the hvg `scripts/` folder (see Paths) (gen_narrative.py, gen_scenes.py, gen_images.py, gen_videos.py, poll_tasks.py, concat.sh, extract_frame.py) for video/image; new generators for slides/markdown/website/animation
 - Phase 5 (Composition): confidence high — ffmpeg for video; template-based assembly for other formats
 - Phase 6 (Validation): confidence medium — audience agent concept depends on quality of simulated audience prompt
 - Phase 7 (Deploy): confidence medium — platform API availability varies; manual-upload fallback included

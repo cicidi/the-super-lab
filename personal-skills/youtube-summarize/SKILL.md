@@ -26,9 +26,8 @@ metadata:
     When needing a clean corrected transcript of a video.
   when_not_to_use: |
     For short-form content (Shorts) under 60 seconds where description
-    is sufficient. For very long videos (>2 hours) that would hit
-    transcription time/cost limits. For content behind age-gates or
-    private videos that cannot be accessed.
+    is sufficient. For content behind age-gates or private videos
+    that cannot be accessed.
 ---
 
 # youtube-summarize
@@ -53,9 +52,10 @@ Spec: `docs/features/skill-factory/features/youtube-summarize/design/youtube-sum
 ## When NOT to Use
 
 - Video is a YouTube Short under 60 seconds (description is sufficient)
-- Video is over 2 hours long (would exceed reasonable processing time)
 - User asks for a download or offline copy of the video
 - Only usable for publicly available content
+
+A video over 2 hours long is processed only after the user confirms.
 
 ## Prerequisites
 
@@ -101,7 +101,8 @@ transcript = ytt_api.fetch(video_id)
 Works for most videos with captions enabled (manual or auto-generated).
 Combine all snippets into one transcript with timestamps.
 
-If successful, this is the ground truth — skip Tier 2.
+If successful, use it as the raw transcript and skip Tier 2. It still goes through Step 4,
+because captions can contain errors too.
 
 #### Tier 2a — Audio download + Whisper transcription
 
@@ -147,7 +148,7 @@ extracted in Step 2. This produces a summary but no transcript document.
 
 ### Step 4: Transcript refinement (LLM review & correct)
 
-Whisper and OCR both produce errors, especially with:
+Captions, Whisper and OCR all produce errors, especially with:
 - Mixed Chinese/English content (房贷专业术语)
 - Accented speech or background noise
 - Low-quality OCR from burned-in subs
@@ -181,7 +182,9 @@ The raw transcript CANNOT be used directly. Instead:
    - Output as clean plain text
    ```
 
-3. **Output:** A corrected transcript document saved to a file.
+3. **Output:** A corrected transcript document, saved as `<video_id>-transcript.txt` in the
+   current working directory unless the user names another place. If that file exists, add a
+   number to the name; never overwrite it.
 
 ### Step 5: Generate structured summary
 
@@ -204,7 +207,7 @@ the transcript.
 ### Step 6: Deliver output
 
 Return to the user:
-1. **Corrected transcript** — saved as a text file
+1. **Corrected transcript** — the full path of the saved text file
 2. **Structured summary** — inline markdown
 3. **Processing report** — which tiers were used, duration, any notes on confidence
 
@@ -218,30 +221,36 @@ Return to the user:
 | Audio + burned-in subs | Tier 2a + 2b combined | Medium (~60-180s) |
 | Everything fails | Tier 3 (metadata only) | Fast (~2s) |
 
-Recommendation: For most videos, run Tier 2a (Whisper). Only add
-Tier 2b (OCR) when you know the video has important on-screen text
-or burned-in subtitles. The refinement step (Step 4) always runs
-after Tier 2a/2b to clean up errors.
+Always try Tier 1 first. For videos without captions, run Tier 2a (Whisper).
+Run Tier 2b (OCR) only when one of these is true:
+- Tier 2a produced sparse results
+- The video page, description or comments show that the video has important
+  on-screen text or burned-in subtitles (do not guess)
+- The user confirms that burned-in subtitles exist
+
+If the video has burned-in subtitles only, go straight to Tier 2b. The refinement
+step (Step 4) always runs after Tier 1, 2a or 2b to clean up errors.
 
 ## Quality Gates
 
 - MUST attempt Tier 1 (captions API) before any download approach
 - MUST extract metadata + comments before refinement step
-- MUST run transcript refinement after any Tier 2 transcription
+- MUST run transcript refinement after Tier 1 or any Tier 2 transcription
 - MUST report which tier(s) were used in the output
 - MUST handle Chinese and English content
-- MUST clean up temp files (audio, frames) after processing
-- MUST warn user before processing videos over 1 hour
-- NICE: save corrected transcript to a file for user to reuse
+- MUST clean up temp files (audio, frames) after processing, but never the saved transcript
+- MUST warn user before processing videos over 1 hour, and wait for the user to confirm
+  when the video is over 2 hours
+- MUST save the corrected transcript to a file and give the user its full path
 - NICE: note low-confidence corrections with [brackets]
 
 ## Anti-Patterns
 
-- Do NOT use raw Whisper/OCR output as the final transcript (always
+- Do NOT use raw caption/Whisper/OCR output as the final transcript (always
   refine with LLM using metadata + comments as context)
 - Do NOT run OCR on every frame — sample at reasonable intervals
 - Do NOT process videos over 2 hours without user confirmation
 - Do NOT fabricate information in the transcript during refinement
 - Do NOT keep downloaded audio or frame files after processing
-- Do NOT attempt Tier 2b unless Tier 2a produced sparse results
-  or user confirms burned-in subs exist
+- Do NOT attempt Tier 2b unless one of its conditions under Tier Selection
+  Heuristic is true

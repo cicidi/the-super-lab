@@ -70,6 +70,9 @@ on the card are not copied twice.
 The script is `import_media.py` in this skill's directory
 (`~/.claude/skills/import-media/import_media.py`).
 
+Run only the source the user names. When the user asks for the regular import and
+names no source, run both: GoPro first, then Takeout.
+
 ### 1. Check the destination
 
 Run `findmnt --target <IMPORT_MEDIA_DATA>`, with the data directory from the
@@ -85,6 +88,10 @@ If the disk is missing or read-only, stop and tell the user.
    (vendor id `2672`). No device means the camera is off, the cable carries
    power only, or the camera is in a different USB mode. A card in a card
    reader works with `--source <mount point of the card>`.
+   When `lsusb` does list a GoPro, the camera is connected but not mounted: ask the
+   user to check that the USB Connection is MTP and to plug it in again.
+   In both cases tell the user what was found and ask: try again, use a card reader,
+   or leave the GoPro out this time. Repeat the dry run only after the answer.
 3. Show the user the last line of the dry run: files to copy, total size,
    free space.
 4. Real run: the same command without `--dry-run`. Start it in the background
@@ -114,9 +121,12 @@ One-time setup, done by the user:
 Each run:
 
 1. Dry run: `python3 ~/.claude/skills/import-media/import_media.py takeout --dry-run`.
-   It lists the packages not yet downloaded and the total size on Drive.
+   It lists the packages not yet downloaded and their total size. Show the user
+   this summary.
 2. Compare the size with the free space. The zips are kept after extraction,
-   so a package needs about twice its size.
+   so a package needs about twice its size. If the space is too small, do not start
+   the real run: tell the user how much is needed and how much is free, delete
+   nothing, and go to step 4.
 3. Real run in the background: the same command without `--dry-run`. It
    downloads the new zips, then extracts each one once (a `.extracted` marker
    is written next to a zip that extracted without failures).

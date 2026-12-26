@@ -30,7 +30,7 @@ wayfinder 定方向时，需要一种能做出具体东西、让人看了再判�
 
 ## Implementation Decisions
 
-全部行为写在 SKILL.md 里，没有脚本。正文与原版一致，本仓库只改了 frontmatter（PRD-B、PRD-C）。
+全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-B、PRD-C）。
 SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从上游 fa460cb 原样补导（decision-history 的 ARD-F）。
 
 ## Design
@@ -45,7 +45,7 @@ SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从
 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 `UI.md`（ARD-F）。
 
 **DSGN-D 就近放置，一眼可辨。** 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（PRD-C）。
-UI 路由沿用项目现有的路由约定，不新造顶层目录。
+UI 路由沿用项目现有的路由约定，不新造顶层目录；`UI.md` 里的 `/prototype/<name>` 只是例子（QUES-E）。
 
 **DSGN-E 一条命令运行。** 用项目已有的任务命令，例如 `pnpm <name>` 或 `python <path>`，用户不用思考就能启动（PRD-E）。
 
@@ -58,9 +58,11 @@ UI 路由沿用项目现有的路由约定，不新造顶层目录。
 
 **DSGN-I 收尾留档。** 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（PRD-C）。
 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。
+并进正式代码的部分照项目平时的做法审查。用户说不提交时，原型留在本地，并说明它在哪里（QUES-C）。
+还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。停下时不往正式代码里并东西，原型照样留档，并记下「没有结论」。
 
 **DSGN-J 在 wayfinder 里的位置。** wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（PRD-A、PRD-D）。
-prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md），见 QUES-B。
+prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md）；并进正式代码的部分仍要审查（QUES-B）。
 
 **DSGN-K 出处与安装。** frontmatter 写有 `source_author: mattpocock` 和原文链接（PRD-B）。
 `compatibility` 字段声明支持 Claude Code 和 OpenCode（PRD-F）。
@@ -129,11 +131,13 @@ flowchart TD
   readme["把命令写在原型 README 的<br/>最上面"]
   l6["6. 交给用户：把运行命令<br/>告诉用户"]
   more{"用户想加新的动作吗？"}
-  add["加上；原型是会变的"]
+  add["改原型，再交给用户；<br/>原型是会变的"]
   answered{"原型回答了它的问题吗？"}
   l7["7. 记下答案；验证过的逻辑搬进<br/>正式模块，TUI 外壳放到<br/>一次性的分支"]
   toCapture(["转到：Capture it when done（收尾）"])
-  open(["SKILL.md 没有写"])
+  askNext[/"说清还差什么，问用户：<br/>改原型，还是停下？"/]
+  next{"用户选哪个？"}
+  noAns(["停止：不往正式代码里并东西；<br/>原型按规则 6 留档，记下问题<br/>和「没有结论」"])
   start --> wrong
   wrong -->|"是"| toUi
   wrong -->|"否"| l1
@@ -165,7 +169,10 @@ flowchart TD
   more -->|"否"| answered
   add --> more
   answered -->|"是"| l7
-  answered -->|"否（没有写）"| open
+  answered -->|"否"| askNext
+  askNext --> next
+  next -->|"改原型"| add
+  next -->|"停下"| noAns
   l7 --> toCapture
 ```
 
@@ -236,7 +243,7 @@ flowchart TD
   u3["3. 把它们接到一起：路由上放一个切换组件；<br/>用哪个变体看 URL 的 search param，<br/>没有时用 A"]
   shape{"哪种 sub-shape？"}
   keepA["现有的数据获取全部留在切换组件上面；<br/>每个变体只换渲染出来的<br/>那棵子树"]
-  routeB["一次性的路由放在 /prototype/NAME 下，<br/>挂同一个切换组件"]
+  routeB["一次性的路由按项目的路由惯例放，<br/>挂同一个切换组件"]
   u4["4. 做浮动的切换条：一个共用的组件，<br/>固定在屏幕底部中间，有左箭头、<br/>变体标签、右箭头"]
   u5["5. 交给用户：给出 URL<br/>和 ?variant= 的各个 key"]
   won{"有变体胜出了吗？"}
@@ -246,7 +253,9 @@ flowchart TD
   promB["把胜出的变体升级成正式路由；<br/>从 main 里去掉一次性路由<br/>和切换组件"]
   rewrite["并进去时把胜出的变体认真重写；<br/>全部变体放到<br/>一次性的分支上"]
   toCapture(["转到：Capture it when done（收尾）"])
-  open(["SKILL.md 没有写"])
+  askNext[/"说清还差什么，问用户：<br/>改变体，还是停下？"/]
+  next{"用户选哪个？"}
+  noAns(["停止：不往正式代码里并东西；<br/>原型按规则 6 留档，记下问题<br/>和「没有结论」"])
   start --> u1
   u1 --> u2
   u2 --> similar
@@ -264,7 +273,10 @@ flowchart TD
   u4 --> u5
   u5 --> won
   won -->|"是"| u6
-  won -->|"否（没有写）"| open
+  won -->|"否"| askNext
+  askNext --> next
+  next -->|"改变体"| u2
+  next -->|"停下"| noAns
   u6 --> shape2
   shape2 -->|"A"| foldA
   shape2 -->|"B"| promB
@@ -346,13 +358,18 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Capture it when done（收尾，规则 6）"])
-  fold["把验证过的决定<br/>并进正式代码"]
+  fold["把验证过的决定并进正式代码；<br/>这部分照项目平时的做法审查，<br/>原型本身不审查"]
+  nc{"用户说了不提交原型吗？"}
+  keepLocal["原型留在本地不提交，<br/>说明它在哪里"]
   commit["把原型作为第一手资料留下来：<br/>提交到一次性的分支，不进 main"]
   pointer["在实现用的 issue 上留一个<br/>指向那个分支的说明"]
   answer["把答案也记下来：结论和它解决的问题，<br/>写在 issue 或一次提交里"]
   done(["结束：main 分支只留下<br/>验证过的决定"])
   start --> fold
-  fold --> commit
+  fold --> nc
+  nc -->|"是"| keepLocal
+  nc -->|"否"| commit
+  keepLocal --> answer
   commit --> pointer
   pointer --> answer
   answer --> done
@@ -384,7 +401,7 @@ flowchart TD
 ## Drawbacks
 
 补导的细节文件停在 fa460cb，上游之后的改动（如 6bcbcb0 改用 HTML 演示）不会自动跟进（ARD-F）。
-DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、没有提交，两者不一致（QUES-C）。
+用户说不提交时，原型只留在本地，没有分支可以找回，例如 2026-11-05 的原型页（QUES-C）。
 
 ## Risks and Mitigations
 
@@ -398,11 +415,11 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要补导上游的 `LOGIC.md`、`UI.md` 和 `agents/` 目录？ | 已补导 fa460cb 版 `LOGIC.md`、`UI.md`；`agents/` 不导入（ARD-F） | cicidi | no |
-| QUES-B | prototype brief 要不要过交付前审查？ | wayfinder 让它跳过；用户原话是"所有的代码都需要review"（d8d2da7f，17:27） | cicidi | no |
-| QUES-C | 收尾时原型放临时分支，还是留在本地不提交？ | SKILL.md 要求临时分支；2026-11-05 的原型页留在本地未提交 | cicidi | no |
-| QUES-D | 支持 OpenCode 是用户的要求吗？ | 只见于导入规格，用户原话没有找到（PRD-F） | cicidi | no |
-| QUES-E | sub-shape B 的一次性路由放在哪里？`import-skills/prototype/UI.md:29` 写 "Create a **throwaway route** following whatever routing convention the project already uses — don't invent a new top-level structure"（`SKILL.md:48` 也这样写）；`UI.md:76` 写 "For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher"，这是一个新的顶层路径。 | 规则本身 DSGN-D 已定：沿用项目的路由约定。改不改文件没有定：两句都是上游原文（fa460cb；`gh api` 2026-12-25 查上游 HEAD 的 `UI.md:28`、`:75` 仍是这两句），而 ARD-C、ARD-F 定了正文原样导入。选「改 `UI.md:76`，去掉 `/prototype/<name>`」：这个文件不再和上游一字不差，ARD-F 要加一句后来的修改；选「不改」：两句照旧，做的时候按 DSGN-D。问 cicidi（tracker cicidi/agent-job-tracker#94）。 | cicidi | no |
+| QUES-A | 要不要补导上游的 `LOGIC.md`、`UI.md` 和 `agents/` 目录？ | 已定：补导 fa460cb 版 `LOGIC.md`、`UI.md`；`agents/` 不导入（ARD-F） | cicidi | no |
+| QUES-B | prototype brief 要不要过交付前审查？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：原型本身照旧跳过，因为它用完就扔、不交付；并进正式代码的部分照项目平时的做法审查。用户原话"所有的代码都需要review"（d8d2da7f，17:27）说的是交付的代码，这是 agent 的理解 | cicidi | no |
+| QUES-C | 收尾时原型放临时分支，还是留在本地不提交？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：默认放临时分支；用户说不提交时留在本地，并说明位置。2026-11-05 的原型页属于后一种 | cicidi | no |
+| QUES-D | 支持 OpenCode 是用户的要求吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留 `compatibility` 字段，不改。是不是用户的要求仍是 UNKNOWN，原话没有找到（PRD-F） | cicidi | no |
+| QUES-E | sub-shape B 的一次性路由放在哪里？`import-skills/prototype/UI.md:29` 写 "Create a **throwaway route** following whatever routing convention the project already uses — don't invent a new top-level structure"（`SKILL.md:48` 也这样写）；`UI.md:76` 写 "For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher"，这是一个新的顶层路径。 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不改 `UI.md`，它保持上游原文（ARD-C、ARD-F）；在 `SKILL.md` 规则 1 写明以项目的路由约定为准，`/prototype/<name>` 只是例子 | cicidi | no |
 
 ## Reversibility
 
@@ -419,3 +436,4 @@ DSGN-I 要求开临时分支，但 2026-11-05 的原型页实际留在本地、�
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | tracker #94：新增 QUES-E，`UI.md:76` 的 `/prototype/<name>` 和 `UI.md:29` 的「不新造顶层结构」对不上；skill 文件没有改 |
+| 2026-12-25 | Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（DSGN-I）。QUES-B 到 QUES-E 已定；已有答案的 QUES-A 标成已定。规则都加在 `SKILL.md`，`LOGIC.md`、`UI.md` 没有改。都是 agent 的选择，不是用户定的 |

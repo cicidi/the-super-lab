@@ -280,16 +280,19 @@ def run_takeout(dry):
     if other:
         log(f"  WARNING {len(other)} .tgz files are ignored; export Takeout as .zip")
     todo = [n for n in wanted if not (zips / n).exists()]
+    only_todo = [arg for n in todo for arg in ("--include", f"/{n}")]
     if dry:
-        code, sizes = rclone("size", REMOTE, "--include", "takeout-*.zip")
+        sizes = rclone("size", REMOTE, *only_todo)[1] if todo else ["nothing"]
         for n in todo:
             log(f"  would download {n}")
         log(f"takeout done (dry run): would download={len(todo)} of {len(wanted)}; "
-            f"all zips on Drive: {' '.join(sizes[-2:])}")
+            f"size to download: {' '.join(sizes[-2:])}")
         return 0
     zips.mkdir(parents=True, exist_ok=True)
-    code, _ = rclone("copy", REMOTE, str(zips), "--include", "takeout-*.zip",
-                     "--immutable", "--stats", "60s", "--stats-one-line", "-v", live=True)
+    code = 0
+    if todo:  # without a filter rclone would copy the whole folder
+        code, _ = rclone("copy", REMOTE, str(zips), *only_todo,
+                         "--immutable", "--stats", "60s", "--stats-one-line", "-v", live=True)
     if code:
         log(f"takeout: rclone copy failed with exit code {code}")
         return 1

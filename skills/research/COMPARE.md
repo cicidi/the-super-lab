@@ -46,6 +46,8 @@ Stop here unless the user wants a design document.
 
 Scale each section to its complexity. Cover: architecture, components,
 data flow, error handling, testing. Get user approval section by section.
+When the user does not approve a section, change it as they say and present it
+again before the next one.
 
 ### Phase B5: Write Spec
 
@@ -61,9 +63,12 @@ Check for: placeholders (TBD/TODO), internal consistency, scope creep, ambiguity
 
 ### Phase B7: Transition
 
-After user approves the written spec, offer to go on to the implementation
-plan. If the user wants it, hand over to the `spec-write` skill to write it
-(`impl-plan`).
+When the user does not approve the written spec, change it as they say, repeat
+Phase B6 and ask again. Write no plan before approval.
+
+After user approves the written spec, offer to go on to the test plan and the
+implementation plan. If the user wants them, hand over to the `spec-write` skill
+to write the `test-plan` first, then the `impl-plan`.
 
 ## Unattended
 

@@ -107,12 +107,12 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | Skill Dependencies 要不要改指 spec-organize（PRD-F）？ | 是，已改指 `skills/spec-organize/` 下的文件 | cicidi | no |
-| QUES-B | 产出应是哪种文档类型？ | SDD 仓库交 spec-write 定 prd、design；非 SDD 仓库是 tracker 上的 PRD（ARD-F） | cicidi | no |
-| QUES-C | to-spec 和 spec-write 怎么分工？ | SDD 只把 spec-write 列为写 spec 的入口（ARD-AJ、ARD-BX），没提 to-spec | cicidi | no |
-| QUES-D | downstream-delivery 的 TST-A 跑过吗？ | 没找到运行记录 | cicidi | no |
-| QUES-E | 本地 markdown tracker 写到哪个目录（PRD-D）？ | SKILL.md 没写 | cicidi | no |
-| QUES-F | 关口用 doc-review 还是 spec-review（PRD-E）？ | spec-review。688cace（2026-11-24）已把 wayfinder 里的 doc-review 改成 spec-review | cicidi | no |
+| QUES-A | Skill Dependencies 要不要改指 spec-organize（PRD-F）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：是，已改指 `skills/spec-organize/` 下的文件 | cicidi | no |
+| QUES-B | 产出应是哪种文档类型？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：SDD 仓库交 spec-write 定 prd、design；非 SDD 仓库是 tracker 上的 PRD（ARD-F） | cicidi | no |
+| QUES-C | to-spec 和 spec-write 怎么分工？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：SDD 只把 spec-write 列为写 spec 的入口（ARD-AJ、ARD-BX），没提 to-spec | cicidi | no |
+| QUES-D | downstream-delivery 的 TST-A 跑过吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：没找到运行记录 | cicidi | no |
+| QUES-E | 本地 markdown tracker 写到哪个目录（PRD-D）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：SKILL.md 没写 | cicidi | no |
+| QUES-F | 关口用 doc-review 还是 spec-review（PRD-E）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（ARD-G）。原来的记录：spec-review。688cace（2026-11-24）已把 wayfinder 里的 doc-review 改成 spec-review | cicidi | no |
 
 ## Reversibility
 
@@ -130,3 +130,4 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 | 2026-11-24 | 开头注明本 skill 已移除，由 spec-ingest 取代（ARD-G）；health 改为 stale |
 | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-G）。这是 agent 的选择，不是用户逐条定的 |

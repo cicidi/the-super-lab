@@ -27,14 +27,15 @@ SKILL.md 自称"7-phase"，但实际编号从 0 到 7，共 8 段。
 ## User Stories
 
 - 作为创作者，我说"把这篇论文做成 YouTube 视频"，走完整流程，最后上传（SKILL.md 的 Standard 例子）。
-- 作为工程师，我说"把会议记录做成团队幻灯片"，走轻量流程，验收只略看（Lite 例子）。
+- 作为工程师，我说"把会议记录做成团队幻灯片"，走轻量流程，听众 agent 只读幻灯片（Lite 例子）。
 - 作为产品负责人，我要一个发布视频、一个落地页和内部文档，三个渠道分别验收、分别发布（Full 例子）。
 
 ## Implementation Decisions
 
 skill 目录下只有 SKILL.md 一个文件，本身不带脚本。生成视频和图片要调用 hvg 仓库 `scripts/` 下的 Python 脚本（ARD-H、ARD-O）。
 所有中间文件都写在 video-gen-initiative 仓库的 `projects/<name>/` 下，一个内容项目一个目录（ARD-K、ARD-O）。
-hvg 脚本仍按 hvg 仓库下的 `projects/` 拼路径；跑脚本前，SKILL.md 要求先问用户怎么接上（QUES-G）。
+hvg 脚本按自己所在目录的上一级拼 `projects/` 路径。所以跑脚本用一个单独的运行文件夹：把 hvg 的脚本目录复制进去，再把 `projects` 和 `.env` 链接进去（QUES-G）。
+第一次建它之前先问用户；两个仓库都不改。
 声明了两个依赖。Phase 4 生成文档时，用 `spec-write` 决定路径和文件名（PRD-G、ARD-Q）。
 Phase 1 遇到音频时，用 `transcribe-audio` 转文字（ARD-P）。
 
@@ -44,40 +45,45 @@ Phase 1 遇到音频时，用 `transcribe-audio` 转文字（ARD-P）。
 每个渠道定下听众的专业程度、细节深度、语气和平台格式（PRD-B）。
 和用户一起写一段 Goal 声明，说清核心信息；它是 Phase 6 验收的靶子（PRD-I）。
 产出 `requirements.md`：渠道与听众、Goal、成功标准、范围。用户说不清目标时，用"教程、推介、深度技术、公告"几类例子帮用户收窄。
+收窄时先为一个主要渠道写 Goal，用户提到的其他渠道仍记在 `requirements.md` 里（QUES-H）。Goal 不够明确时，回到起草那一步再改。
 
 **DSGN-B Phase 1 素材摄入和检查点 1。** 输入可以是 markdown、PDF、网页、YouTube 链接、GitHub 仓库或公司内部文档（PRD-A）。
 每种都抽成文字，合并进 `source_material.md`。付费墙、死链、无声视频这类读不了的，记进 gaps 一节，问用户怎么办。
 音频交给 `transcribe-audio`；视频先用 ffmpeg 抽音轨再转；没有字幕的 YouTube 先下载音频（ARD-P）。
-检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。
+检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。还有没确认的缺口时，列出来再问；用户给了替代来源，就当新来源重新导入。
 
 **DSGN-C Phase 2 内容大纲。** 大纲不套模板，不强制 6 个场景；可以是 2 张幻灯片、1 段视频或 3 节文档（PRD-E）。
 每个内容单元写明类型、主题、要点和大致长度，存为 `content_plan.md`，交给用户确认。
 用户反复否定时，退回"开头、主体、结尾"的线性结构，留给 Phase 3 细化。不再问用户要不要模板（PRD-N，见 QUES-C）。
+大纲没有覆盖 Goal 时，说出缺哪一点，改完再给用户看。
 
 **DSGN-D Phase 3 文稿与 spec，检查点 2。** `transcript.md` 是给人听和看的文稿，不是学术文章（PRD-C）。
 语气按渠道分五种：YouTube 像博主聊天，抖音短而有钩子，公司内部专业清楚，会议演讲配合幻灯片，GitHub demo 偏技术演示。
 `spec.json` 每个内容单元一条，是 Phase 4 的输入（PRD-H）。字段有类型、文稿片段、屏幕文字、画面描述、配音 `voiceover`（PRD-M）。
 还有 `engine`，按单元类型选 seedance、gemini、chatgpt 或 ffmpeg，以及输出尺寸 `format`（PRD-D）。
 检查点 2：用户逐段改文稿，检查 spec 是否覆盖每个单元。
+对 Goal 没有帮助的单元在这里标出来，由用户决定留还是删；语气或覆盖不合格时改好再展示一次。
 
 **DSGN-E Phase 4 资源生成，检查点 3。** 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（PRD-E）。
 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（PRD-G、ARD-Q）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。
 能并行的都并行（PRD-F）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（PRD-L）。
 产物放在 `output/<type>/`，进度记在 `gen_status.json`。失败时重试、跳过或换简化 prompt。
-检查点 3：用户逐个看视频、图片和文档，可以说"重做第 N 个场景"。
+检查点 3：用户逐个看视频、图片和文档，可以说"重做第 N 个场景"。既没生成、失败也没记录的素材，先补记再展示。
 
 **DSGN-F Phase 5 合成。** 视频用 `concat.sh` 统一格式后拼接；幻灯片编成一个演示文件（PRD-F）。
 markdown 里插入图片和视频的链接或占位符；网站把页面和资源连起来。
-多格式时打成一个目录，放在 `output/final/`，并写一个 README 列出所有产物。
+多格式时打成一个目录，放在 `output/final/`，并写一个 README 列出所有产物。核实不通过时，按 DSGN-I 的出错做法停下。
 
 **DSGN-G Phase 6 听众 agent 验收，检查点 4。** 听众 agent 是另起的一个 AI 实例，按 Phase 0 的听众画像设定（PRD-I）。
 它要能读文字、看视频、听音频，写出观后感和一句话总结，存为 `audience_review.md`。
+看视频的做法是用 ffmpeg 每 2 秒抽一帧来看，声音交给 transcribe-audio 转成文字来读；观后感里要写明看的是静帧和文字，没有判断动作和语调（QUES-E）。
 总结和 Goal 不一致时，按原因找出该回哪个阶段：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。
 Phase 6 自己不回退：回不回由用户在检查点 4 决定（ARD-E、ARD-C；PRD 的第三条 User Story）。
 检查点 4：把观后感、总结和 Goal 并排给用户，用户选通过或修改。
+用户选通过、总结却和 Goal 不一致时，说明差距再问一次，用户仍要发布才往下走。
 
 **DSGN-H Phase 7 发布。** 按渠道发布：YouTube 和抖音走平台 API，内部文档推到 Confluence 或 Notion，GitHub 推代码并建 release，网站部署到托管平台（PRD-J）。
-写 `release_notes.md` 记录发了什么、发到哪、何时、链接，并逐个确认链接能打开。
+写 `release_notes.md` 记录发了什么、发到哪、何时、链接，并逐个确认链接能打开。打不开的记为"未确认上线"，交给用户处理，不自动再发一次。
 没有 API 时导出文件并附手动上传说明；API 失败重试一次，再转人工。
 
 **DSGN-I 检查点、错误和质量门。** 4 个检查点都写着 STOP，用户说 continue 才往下走（PRD-G）。
@@ -85,7 +91,7 @@ Phase 6 自己不回退：回不回由用户在检查点 4 决定（ARD-E、ARD-
 每个阶段有一条质量门，例如 Phase 0 的 Goal 必须明确可衡量，Phase 6 的总结必须对上 Goal。
 
 **DSGN-J 存放和入口。** 一份在 hvg 的 `.claude/skills/`，hvg 的 CLAUDE.md 把它定为主入口；另一份在本仓库 `personal-skills/`（PRD-K）。
-两份目前内容相同，但没有写明谁是正本，见 QUES-F。
+本仓库这份是正本；hvg 那份是旧副本，两份内容已经不同（QUES-F）。
 
 ## Flow
 
@@ -126,11 +132,10 @@ flowchart TD
   a3["3. 和用户一起起草 Goal statement：<br/>用一段话写出核心信息；<br/>它是 Phase 6 的验收目标"]
   can{"用户说得清目标吗？"}
   fb[/"退路：举例子过一遍。这是教程吗？<br/>是推介吗？是技术深入讲解吗？<br/>是公告吗？"/]
-  narrow["先收窄到一个主要渠道，<br/>再往下走"]
+  narrow["先为一个主要渠道写 Goal；<br/>其他渠道记在 requirements.md 里"]
   a4["4. 写 projects/NAME/requirements.md：<br/>渠道和受众画像、Goal statement、<br/>成功标准、范围（包含和不包含）"]
   g0{"Quality gate，Phase 0：Goal statement<br/>明确而且可以衡量吗？"}
   toP1(["转到：Phase 1"])
-  open(["SKILL.md 没有写"])
   start --> a1
   a1 --> a2
   a2 --> a3
@@ -141,7 +146,7 @@ flowchart TD
   narrow --> a4
   a4 --> g0
   g0 -->|"是"| toP1
-  g0 -->|"否（没有写）"| open
+  g0 -->|"否：说出哪里不明确"| a3
 ```
 
 ### Phase 1：导入来源
@@ -172,7 +177,6 @@ flowchart TD
   answer{"用户选哪个？"}
   b3["3. 汇总到 projects/NAME/<br/>source_material.md：内容摘要、<br/>原文链接、标出的缺口"]
   toCp1(["转到：Checkpoint 1"])
-  open(["SKILL.md 没有写"])
   start --> b1
   b1 --> kind
   kind -->|"markdown 或文本"| md
@@ -205,7 +209,7 @@ flowchart TD
   gaps --> askGap
   askGap --> answer
   answer -->|"不要它，继续做"| b3
-  answer -->|"找替代来源（没有写）"| open
+  answer -->|"找替代来源：用户给出后<br/>当新来源导入"| kind
   b3 --> toCp1
 ```
 
@@ -221,7 +225,7 @@ flowchart TD
   may["用户可以加更多来源，<br/>或去掉不相关的"]
   g1{"Quality gate，Phase 1：所有来源都已<br/>导入，或者缺口已经确认了吗？"}
   toP2(["转到：Phase 2"])
-  open(["SKILL.md 没有写"])
+  gapList["列出还没确认的缺口"]
   start --> stop
   stop --> pres
   pres --> cont
@@ -229,7 +233,8 @@ flowchart TD
   may --> cont
   cont -->|"是"| g1
   g1 -->|"是"| toP2
-  g1 -->|"否（没有写）"| open
+  g1 -->|"否"| gapList
+  gapList --> pres
 ```
 
 ### Phase 2：内容计划
@@ -247,7 +252,6 @@ flowchart TD
   simple["退回到简单的线性结构<br/>（开头、正文、结尾），<br/>留给 Phase 3 去细化"]
   g2{"Quality gate，Phase 2：内容计划<br/>覆盖了 Goal 吗？"}
   toP3(["转到：Phase 3"])
-  open(["SKILL.md 没有写"])
   start --> c1
   c1 --> c2
   c2 --> c3
@@ -259,7 +263,7 @@ flowchart TD
   stuck -->|"是"| simple
   simple --> g2
   g2 -->|"是"| toP3
-  g2 -->|"否（没有写）"| open
+  g2 -->|"否：说出 Goal 里<br/>缺了哪一点"| c1
 ```
 
 ### Phase 3：从文字稿到 spec
@@ -281,7 +285,7 @@ flowchart TD
   d2["2. 写 projects/NAME/spec.json，每个内容<br/>单元一条：unit_id、type、source_text、<br/>on_screen_text、visual_description、<br/>voiceover、engine、format"]
   d3{"3. 对每个单元：它推进了<br/>Phase 0 的 Goal 吗？"}
   toCp2(["转到：Checkpoint 2"])
-  open(["SKILL.md 没有写"])
+  mark["标出这个单元，留到 Checkpoint 2<br/>由用户决定留还是删"]
   start --> d1
   d1 --> tone
   tone -->|"YouTube"| t1
@@ -300,7 +304,8 @@ flowchart TD
   stiff -->|"否"| d2
   d2 --> d3
   d3 -->|"是"| toCp2
-  d3 -->|"否（没有写）"| open
+  d3 -->|"否"| mark
+  mark --> toCp2
 ```
 
 ### Checkpoint 2：审阅文字稿
@@ -310,12 +315,12 @@ flowchart TD
 flowchart TD
   start(["开始：Checkpoint 2：审阅文字稿"])
   stop["STOP。人来审阅文字稿和 spec"]
-  pres[/"按渠道的语气展示文字稿。审阅 spec：所有单元<br/>都有了吗？有没有漏掉的画面描述？讨论：<br/>这对这个渠道合适吗？有要加或要删的吗？"/]
+  pres[/"按渠道的语气展示文字稿，指出对 Goal 没有帮助的单元。审阅 spec：所有单元<br/>都有了吗？有没有漏掉的画面描述？讨论：<br/>这对这个渠道合适吗？有要加或要删的吗？"/]
   cont{"用户说 continue 了吗？"}
   may["用户可以改任何一段"]
   g3{"Quality gate，Phase 3：文字稿符合<br/>渠道语气，而且 spec<br/>覆盖了每个单元吗？"}
   toP4(["转到：Phase 4"])
-  open(["SKILL.md 没有写"])
+  fix3["改好不合格的文字稿或 spec"]
   start --> stop
   stop --> pres
   pres --> cont
@@ -323,7 +328,8 @@ flowchart TD
   may --> cont
   cont -->|"是"| g3
   g3 -->|"是"| toP4
-  g3 -->|"否（没有写）"| open
+  g3 -->|"否"| fix3
+  fix3 --> pres
 ```
 
 ### Phase 4：生成素材
@@ -333,12 +339,12 @@ flowchart TD
 flowchart TD
   start(["开始：Phase 4：生成素材"])
   e1{"1. 对 spec.json 里的每个单元：<br/>是哪一种？"}
-  gapV[/"Paths，已知缺口：运行任何脚本之前，告诉<br/>用户脚本是在 hvg 仓库下拼路径的，并问<br/>怎么接上（例如建软链接）；<br/>没问过就不要建"/]
+  gapV[/"Paths，已知缺口：运行任何脚本之前，告诉<br/>用户要建一个运行文件夹（复制 hvg 脚本，<br/>链接 projects 和 .env）；用户同意才建，<br/>不同意就按 Error Handling 停下"/]
   vid[["现有工具链：gen_narrative.py、<br/>gen_scenes.py、gen_images.py、<br/>gen_videos.py、poll_tasks.py"]]
   vfail{"Seedance 失败了吗？"}
   vfb["重试、跳过这个场景，<br/>或标记为手动重做"]
   imgHow{"单独跑脚本，还是直接调用<br/>所选引擎的 API？"}
-  gapI[/"Paths，已知缺口：运行脚本之前，<br/>告诉用户并问怎么接上"/]
+  gapI[/"Paths，已知缺口：和 video 一样，<br/>用户同意才建运行文件夹"/]
   img[["单独运行 scripts/gen_images.py"]]
   imgApi["直接调用所选引擎的 API"]
   ifail{"图片生成失败了吗？"}
@@ -404,7 +410,7 @@ flowchart TD
   may["用户可以说 redo scene N 并附上意见、<br/>要求调整图片，或者<br/>直接改幻灯片"]
   g4{"Quality gate，Phase 4：所有素材都已<br/>生成，或者失败都已记录了吗？"}
   toP5(["转到：Phase 5"])
-  open(["SKILL.md 没有写"])
+  fix4["把漏掉的素材和失败<br/>记到 gen_status.json"]
   start --> stop
   stop --> pres
   pres --> cont
@@ -412,7 +418,8 @@ flowchart TD
   may --> cont
   cont -->|"是"| g4
   g4 -->|"是"| toP5
-  g4 -->|"否（没有写）"| open
+  g4 -->|"否"| fix4
+  fix4 --> pres
 ```
 
 ### Phase 5：合成
@@ -422,7 +429,7 @@ flowchart TD
 flowchart TD
   start(["开始：Phase 5：合成（构建）"])
   f1{"1. 对每种输出类型：<br/>怎么合成？"}
-  gap[/"Paths，已知缺口：运行任何脚本之前，<br/>告诉用户并问怎么把两个项目路径接上；<br/>没问过就不要建"/]
+  gap[/"Paths，已知缺口：用 Phase 4 的运行文件夹；<br/>还没有就先问用户，<br/>同意才建"/]
   vid[["scripts/concat.sh 把所有场景片段<br/>统一格式并拼接起来"]]
   slide["把幻灯片编成一个<br/>演示文件"]
   md["把生成的图片和视频<br/>以链接或占位符插进去"]
@@ -434,7 +441,7 @@ flowchart TD
   f3["3. 生成 projects/NAME/output/final/<br/>README.md，列出所有输出"]
   g5{"Quality gate，Phase 5：合成<br/>已完成并核实了吗？"}
   toP6(["转到：Phase 6"])
-  open(["SKILL.md 没有写"])
+  toErr(["转到：Error Handling；<br/>说出哪一项没有核实通过"])
   start --> f1
   f1 -->|"视频"| gap
   f1 -->|"幻灯片"| slide
@@ -453,7 +460,7 @@ flowchart TD
   f2 --> f3
   f3 --> g5
   g5 -->|"是"| toP6
-  g5 -->|"否（没有写）"| open
+  g5 -->|"否"| toErr
 ```
 
 ### Phase 6：验收
@@ -463,10 +470,10 @@ flowchart TD
 flowchart TD
   start(["开始：Phase 6：验收（听众 agent）"])
   h1[["1. 启动一个听众 agent：一个独立的 AI 实例，<br/>按 Phase 0 需求文档里的<br/>受众画像来配置"]]
-  h2["2. agent 读文字内容（幻灯片、markdown、<br/>文字稿），看视频内容<br/>（描述看到和听到了什么）"]
+  h2["2. agent 读文字内容（幻灯片、markdown、<br/>文字稿），看视频内容：<br/>ffmpeg 每 2 秒抽一帧来看，声音用<br/>transcribe-audio 转成文字来读"]
   vo{"旁白是单独生成的吗？"}
-  listen["agent 听这段音频"]
-  h3["3. agent 写出评价（印象：吸引人吗？<br/>清楚吗？有让人困惑的地方吗？）<br/>和总结（主要收获）"]
+  listen["这段音频也用 transcribe-audio<br/>转成文字给 agent 读"]
+  h3["3. agent 写出评价（印象：吸引人吗？<br/>清楚吗？有让人困惑的地方吗？）<br/>和总结（主要收获），写明看的是<br/>静帧和文字"]
   out["输出：projects/NAME/output/final/<br/>audience_review.md"]
   h4[/"4. 把听众 agent 的评价<br/>和总结展示给用户"/]
   h5{"5. agent 的总结和 Phase 0 的<br/>Goal statement 之间有差距吗？"}
@@ -512,14 +519,16 @@ flowchart TD
   back(["转到：找出的那个 Phase<br/>（Phase 0、1、2、3 或 4）"])
   g6{"Quality gate，Phase 6：听众 agent 的总结<br/>和 Phase 0 的 Goal 一致吗？"}
   toP7(["转到：Phase 7"])
-  open(["SKILL.md 没有写"])
+  sure{"说明差距，再问一次：<br/>用户仍然要发布吗？"}
   start --> stop
   stop --> pres
   pres --> dec
   dec -->|"修改"| back
   dec -->|"通过，并说 continue"| g6
   g6 -->|"是"| toP7
-  g6 -->|"否（没有写）"| open
+  g6 -->|"否"| sure
+  sure -->|"是"| toP7
+  sure -->|"否"| back
 ```
 
 ### Phase 7：发布
@@ -543,9 +552,10 @@ flowchart TD
   flag["标记为手动处理"]
   i2["2. 生成 projects/NAME/output/final/<br/>release_notes.md：发布了什么、发到哪里、<br/>什么时候、线上内容的链接"]
   i3{"3. 核实每一处发布：内容在<br/>目标 URL 上能访问吗？"}
-  g7{"Quality gate，Phase 7：所有目标渠道都已<br/>确认上线，或者可以导出了吗？"}
-  done(["结束：内容已发布到<br/>目标渠道"])
-  open(["SKILL.md 没有写"])
+  g7{"Quality gate，Phase 7：所有目标渠道都已<br/>确认上线、可以导出，<br/>或者交给用户处理了吗？"}
+  notLive["在 release_notes.md 里记为未确认上线<br/>（导出的文件记为等待手动上传），<br/>交给用户；不自动再发一次"]
+  toErr(["转到：Error Handling"])
+  done(["结束：内容已发布到<br/>目标渠道，或已交给用户"])
   start --> i1
   i1 --> acc
   acc -->|"否"| exp
@@ -569,9 +579,10 @@ flowchart TD
   exp --> i2
   i2 --> i3
   i3 -->|"是"| g7
-  i3 -->|"否（没有写）"| open
+  i3 -->|"否，或只是导出"| notLive
+  notLive --> g7
   g7 -->|"是"| done
-  g7 -->|"否（没有写）"| open
+  g7 -->|"否"| toErr
 ```
 
 ### Error Handling：任何一个 Phase 失败时
@@ -622,8 +633,9 @@ Phase 1 的音频分流照搬 hvg commit ca6bb23（2026-07-22）里 hvg 那份 S
 
 ## Drawbacks
 
-8 段加 4 个检查点，对"会议记录做几张幻灯片"这类小请求偏重；SKILL.md 只靠 Lite 例子示意可以简化。
+8 段加 4 个检查点，对"会议记录做几张幻灯片"这类小请求偏重；Lite 例子只减少内容，不省步骤。
 听众 agent 由 AI 扮演，SKILL.md 自评这一步信心为 medium，取决于模拟听众的 prompt 质量。
+听众 agent 只看静帧、读转写文字，看不出动作是否流畅，也听不出语气。
 skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Phase 5 的视频部分跑不起来。
 
 ## Risks and Mitigations
@@ -631,7 +643,7 @@ skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Pha
 | 风险 | 缓解 |
 |---|---|
 | hvg 再次改动脚本目录，SKILL.md 的路径又失效 | SKILL.md 的 Paths 一节集中写明路径，改一处即可（ARD-O） |
-| hvg 脚本写到 hvg 仓库下的 `projects/`，和 video-gen-initiative 的项目目录对不上 | 跑脚本前先问用户怎么接上，不擅自建软链接（ARD-O、QUES-G） |
+| hvg 脚本写到 hvg 仓库下的 `projects/`，和 video-gen-initiative 的项目目录对不上 | 用单独的运行文件夹把两边接上，第一次建之前先问用户（ARD-O、QUES-G） |
 | 发布到公开平台后难以撤回 | 检查点 4 由用户决定通过与否；没有 API 时只导出文件（DSGN-H） |
 | 视频 API 贵且排队久，用户问过"seedance 的api 这么贵"（18d4bf16，2026-04-19） | 检查点 3 逐个审阅，坏场景单独重做 |
 
@@ -641,13 +653,13 @@ skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Pha
 |---|---|---|---|---|
 | QUES-A | 脚本路径改成 `scripts/` 吗？ | 已改为 hvg 的 `scripts/`（ARD-O） | cicidi | no |
 | QUES-B | 项目文件写在哪个仓库？ | video-gen-initiative 的 `projects/<name>/`（ARD-O） | cicidi | no |
-| QUES-C | 要不要恢复"问是否要模板"（PRD-N）？ | v3 不提模板，也不问 | cicidi | no |
+| QUES-C | 要不要恢复"问是否要模板"（PRD-N）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不恢复，和 v3 现状一致；用户自己带模板来时照用。PRD-N 已注明，skill 没有改 | cicidi | no |
 | QUES-D | Phase 1 遇到音频，要不要调 transcribe-audio？ | 要调用，已照搬 hvg ca6bb23 的分流（ARD-P） | cicidi | no |
-| QUES-E | 听众 agent 用什么工具"看"视频、"听"音频（PRD-I）？ | SKILL.md 只要求能做到，没写怎么做 | cicidi | no |
-| QUES-F | hvg 和 `personal-skills/` 两份，哪份是正本？ | 没有同步规则；2026-11-24 只改了 `personal-skills/` 这份，hvg 那份仍写 `tools/` | cicidi | no |
-| QUES-G | hvg 脚本按 `<hvg>/projects/` 拼路径，怎么接到 video-gen-initiative？ | 未定；可建软链接，或给脚本加参数。SKILL.md 要求先问用户 | cicidi | yes |
-| QUES-H | Phase 0 的退路要不要"收窄到一个主要渠道"？`SKILL.md` 第 80 行："Narrow to one primary channel before proceeding"；第 69 行的选项里有 "or multi-channel"，第 47 行的 Full 例子 "maps three channels" | 未定（agent-job-tracker#94）。保留这句：说不清目标的用户先只做一个渠道，其余渠道以后怎么办没有写。删掉这句：多渠道的请求在退路里也照常往下走 | cicidi | no |
-| QUES-I | 要不要给 Phase 6 加一种轻量做法？Lite 例子（`SKILL.md` 第 45 行）写 "Phase 6 minimal (skim validation)"；Phase 6（第 237 到 260 行）只写了一种做法，没有 minimal 这一档 | 未定（agent-job-tracker#94）。加：要写明小请求可以省掉哪几步。不加：例子里这半句要删，Lite 也跑完整的听众 agent | cicidi | no |
+| QUES-E | 听众 agent 用什么工具"看"视频、"听"音频（PRD-I）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：用 ffmpeg 每 2 秒抽一帧来看，声音交给 transcribe-audio 转成文字；观后感写明这个限制。`SKILL.md` Phase 6 和 DSGN-G 已改 | cicidi | no |
+| QUES-F | hvg 和 `personal-skills/` 两份，哪份是正本？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`personal-skills/` 这份是正本，改动只在这里做；hvg 那份没有动，要不要换新由用户决定 | cicidi | no |
+| QUES-G | hvg 脚本按 `<hvg>/projects/` 拼路径，怎么接到 video-gen-initiative？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：用一个运行文件夹：复制 hvg 的脚本目录，链接 `projects` 和 `.env`，两个仓库都不改；第一次建之前仍先问用户（ARD-O）。必须复制，因为 `concat.sh` 会解开软链接。2026-12-25 用假项目跑通 `concat.sh` 和 `extract_frame.py`；要付费的生成脚本只试了 `--help` | cicidi | no |
+| QUES-H | Phase 0 的退路要不要"收窄到一个主要渠道"？`SKILL.md` 第 80 行："Narrow to one primary channel before proceeding"；第 69 行的选项里有 "or multi-channel"，第 47 行的 Full 例子 "maps three channels" | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留收窄，但只是先为一个主要渠道写 Goal；其他渠道留在 `requirements.md` 里。`SKILL.md` Phase 0 的退路已改 | cicidi | no |
+| QUES-I | 要不要给 Phase 6 加一种轻量做法？Lite 例子（`SKILL.md` 第 45 行）写 "Phase 6 minimal (skim validation)"；Phase 6（第 237 到 260 行）只写了一种做法，没有 minimal 这一档 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加。Lite 例子改成听众 agent 只读幻灯片；没有视频时 Phase 6 本来就轻 | cicidi | no |
 
 ## Reversibility
 
@@ -662,3 +674,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 2026-11-24 | 按 ARD-O、P、Q 改写路径、依赖和 Phase 1；QUES-A、B、D 已答，新增 QUES-G |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | agent-job-tracker#94：DSGN-G 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（ARD-E）；`SKILL.md` 的 Quality Gates 按 DSGN-I 改成每个阶段一条；新增 QUES-H、QUES-I |
+| 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-C、E、F、G、H、I 已定；DSGN-A 到 H、J 和 `SKILL.md` 同步改，PRD-N 加注 |

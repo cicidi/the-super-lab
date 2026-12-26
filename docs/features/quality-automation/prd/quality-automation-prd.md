@@ -21,7 +21,7 @@ last_verified: 2026-12-25
 | Goal | Metric |
 |---|---|
 | **PRD-A** | auto-tdd drives red-green on real seams |
-| **PRD-B** | spec-review adversarial pass before `final` |
+| **PRD-B** | every commit that changes a spec carries a `Spec-Review:` record: the report path, or `skipped by user` when the user declined |
 
 ## User Stories
 
@@ -62,3 +62,4 @@ Cloud Bugbot (Cursor product)
 | 0.1 | 2026-11-04 | Quality skill bundle PRD |
 | 0.2 | 2026-12-12 | Added Resources Needed; items not recorded say `UNKNOWN` |
 | 0.3 | 2026-12-25 | Overview 链到新的工具分篇（PRD-C 到 PRD-M） |
+| 0.4 | 2026-12-25 | PRD-B says the rule the `commit-msg` hook enforces (design QUES-J). Chosen by the agent, not by the owner |

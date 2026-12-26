@@ -75,6 +75,19 @@ Litmus: "If I get this wrong, how expensive is the fix?" Expensive → deep.
 
 After the interview: summarize all decisions, highlight remaining open questions, offer to proceed to design spec or implementation.
 
+When the user confirms the shared understanding, go on with the one they picked.
+If they want neither, stop at the summary.
+
+### During implementation: when the work departs from what was agreed
+
+This applies when the implementation follows in the same session.
+
+- The point changes the architecture, an API contract or the data model: ask one
+  question, with your recommended answer, and wait.
+- Any other point that existing code already answers: decide it yourself and tell
+  the user what was agreed, what came up, what you decided and why.
+- Existing code does not answer it: ask one question.
+
 ## Until you agree
 
 Prepare as in Phase A1 and close with the summary of Phase A3. The limits of

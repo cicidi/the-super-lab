@@ -53,7 +53,7 @@ SKILL.md 的第 4 步给了一个可检查的完成标准（SKILL.md:62-66）：
 - 作为开发者，我希望网站列的是已经合并的版本，而不是每个分支工作目录里的草稿。
 - 作为开发者，分支合并之后，我想让网站显示合并后的内容。
 - 作为在分支工作目录里写 spec 的开发者，页面比 markdown 旧时，我想先被问一句要不要重建。
-- 作为开发者，我希望电脑重启后这个网址还能打开。用户 2026-12-06 为第一版的主页提过这个要求；现在是否做到，见 design 的 QUES-C。
+- 作为开发者，我希望电脑重启后这个网址还能打开。用户 2026-12-06 为第一版的主页提过这个要求；现在由 dashboard 的系统服务做到（design 的 QUES-C）。
 
 ## Functional Requirements
 
@@ -66,7 +66,7 @@ SKILL.md 的 Quality Gates 把它写成一条必须遵守的规则：不移动�
 规则的原文是"MUST: never move, copy or edit a project's spec files"；SKILL.md 没有定义"spec files"指哪些文件。
 同一份 SKILL.md 又规定了两件会改动项目目录的事：合并后在主检出里运行 `git pull --ff-only`（PRD-E），以及用户同意之后重新生成 `docs/book/html` 下的 HTML 页面（PRD-F）。
 所以这条规则说的不可能是"项目目录里什么都不变"。
-推断（写本篇的 agent 的结论）：它指不把项目的站点文件搬到或复制到别处，也不由本 skill 去改 spec 的 markdown。规则的原意要问用户，见 design 的 QUES-J。
+推断（写本篇的 agent 的结论）：它指不把项目的站点文件搬到或复制到别处，也不由本 skill 去改 spec 的 markdown。SKILL.md 从 2026-12-25 起按这个推断写明（design 的 QUES-J）。
 
 **PRD-C 部署目标是 dashboard 的网站。** spec 站点只部署到 `localhost:8099/specs/`，不部署到 GitHub Pages，也不为它另起一个服务器（SKILL.md:71、SKILL.md:74-75）。
 GitHub Pages 是 GitHub 提供的静态网站托管。
@@ -81,7 +81,7 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 出处：agent 问该链接哪些目录，用户选了"Main checkout only"（用户 2026-12-06，会话 27f2734d 的提问记录）。
 
 **PRD-E 合并后先更新主检出。** 分支合并之后，agent 先在主检出里运行 `git pull --ff-only`（SKILL.md:44）。
-主检出里有没提交的改动，或者它在别的分支上时，agent 停下并告诉用户（SKILL.md:44-45）。
+主检出里有没提交的改动，或者它不在默认分支上时，agent 停下并告诉用户（design 的 QUES-I）。
 SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"这一句只在 SKILL.md 里，用户有没有单独要求过，属于 UNKNOWN。
 
 **PRD-F 发布前问页面是否要重建。** 在有 `tools/build_sdd_site.py` 的仓库里，如果 `docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新，agent 先问用户要不要重建（SKILL.md:46-48）。
@@ -106,7 +106,7 @@ SKILL.md 说这个脚本把新项目链接上，去掉已经不存在的项目�
 workflow 指 GitHub Actions 的自动化脚本。
 用户说"对 publish 的话是 publish 在 local， 我只 publish 在 local"，并说要对外分享时会明说建 artifact、发到哪里（用户 2026-12-12，会话 8f2adb13）。
 artifact 指 Claude 发布到网上、可以把链接发给别人的页面。
-SKILL.md 没有提 artifact，见 design 的 QUES-H。
+SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）。
 
 ## Out of Scope
 
@@ -115,7 +115,7 @@ SKILL.md 没有提 artifact，见 design 的 QUES-H。
 `/specs/` 这个网站和链接脚本都属于 walter-worker 项目，不在本仓库里（SKILL.md:54-61）。
 本 skill 不部署到 GitHub Pages（PRD-C），也不替用户决定把站点公开（PRD-L）。
 网站不显示 linked worktree 里的站点（PRD-D）。
-按 SKILL.md，新项目有了第一个站点后运行本 skill，链接脚本就把它链接上（SKILL.md:33、SKILL.md:59）。网站会不会自己发现新项目，SKILL.md 和旧脚本都没有说，属于 UNKNOWN；要去查 walter-worker。
+按 SKILL.md，新项目有了第一个站点后运行本 skill，链接脚本就把它链接上（SKILL.md:33、SKILL.md:59）。打开 `/specs/` 列表页时，dashboard 也会自己运行这个脚本（design 的 QUES-A）。
 
 ## Resources Needed
 
@@ -135,3 +135,4 @@ SKILL.md 没有提 artifact，见 design 的 QUES-H。
 | 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
 | 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
 | 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
+| 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |

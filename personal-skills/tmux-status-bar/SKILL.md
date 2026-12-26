@@ -135,7 +135,8 @@ diff -u ~/.tmux/scripts/status_info.sh "$TMP/status_info.sh"
 ```
 
 Show both diffs (or "new file") to the user. Check that the conf diff only
-touches status-bar lines. If both diffs are empty, say the bar is already
+touches status-bar lines. If it touches any other line, write nothing, tell the
+user which lines those are, and stop. If both diffs are empty, say the bar is already
 up to date and stop. Otherwise ask: "Apply these changes?" Stop here and
 change nothing if the user does not say yes.
 
@@ -157,6 +158,13 @@ If the right side shows nothing or only `~`, check:
 - `tmux display-message -p -F '#{pane_current_path}'` returns a path
 - The script has execute permission
 - `status-right-length` is 200
+
+Tell the user what each check showed, then act on the one that failed:
+- No path: the problem is in tmux, not in these files. Change nothing.
+- No execute permission: ask, then run `chmod +x ~/.tmux/scripts/status_info.sh`.
+- Another length: run Steps 1 to 4 again.
+
+If all three pass, say that the cause was not found and stop.
 
 ## Status Bar Layout
 

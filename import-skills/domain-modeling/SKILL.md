@@ -83,7 +83,7 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 ### Cross-reference with code
 
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible -- which is right?"
+When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible -- which is right?" If the code agrees, there is nothing to raise; carry on.
 
 ### Update CONTEXT.md inline
 
@@ -100,3 +100,7 @@ Only offer to create an ADR when all three are true:
 3. **The result of a real trade-off** -- there were genuine alternatives and you picked one for specific reasons
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+
+If the user declines the offer, write nothing, and do not offer the same decision again in this session unless it changes.
+
+**In an SDD repo** (one with `docs/features/spec-driven-development/`), do not create `docs/adr/`. Hand an accepted decision to the `spec-write` skill, which records it in the feature's decision-history. This replaces the `docs/adr/` location and ADR-FORMAT.md there; the three conditions above still hold.

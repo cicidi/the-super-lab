@@ -116,14 +116,12 @@ def run_paddleocr(images: list[tuple[str, Path]]) -> str:
     """Run PaddleOCR on all images, return combined text."""
     from paddleocr import PaddleOCR
 
-    ocr = PaddleOCR(use_angle_cls=True, lang="ch", show_log=False)
+    # PaddleOCR 3.x API; oneDNN is off because paddlepaddle 3.3.1 crashes with it on CPU.
+    ocr = PaddleOCR(use_textline_orientation=True, lang="ch", enable_mkldnn=False)
     output_parts = []
     for name, img in images:
-        result = ocr.ocr(str(img), cls=True)
-        if result[0]:
-            text = " ".join(line[1][0] for line in result[0])
-        else:
-            text = ""
+        result = ocr.predict(str(img))
+        text = " ".join(result[0]["rec_texts"])
         output_parts.append(f"--- {name} ---\n{text}")
     return "\n\n".join(output_parts)
 
