@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DL | 2026-12-26 | quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接 |
 | ARD-DK | 2026-12-25 | spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收 |
 | ARD-DJ | 2026-12-25 | 未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限 |
 | ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
@@ -141,6 +142,20 @@ last_verified: 2026-12-12
 | ARD-A | 2026-09-25 | 按关注点分权威，取代「全局只有一个真相来源」 |
 
 ## Evidence Appendix
+
+<a id="ard-dl"></a>
+
+### ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格
+
+**原因。** 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。
+
+**规则。** 第一，`docs/features/quality-automation/` 移到 `docs/features/spec-driven-development/features/spec-checks/`。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 [spec-write](../../skill-factory/features/spec-write/design/spec-write-design.md) 和 [spec-review](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（[ARD-AJ](#ard-aj)）。
+
+**代价。** 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。
+
+**放弃的方案。** 把 quality-automation 并进 auto-tdd 和 bug：那两个 skill 和检查脚本没有关系。
+
+**出处。** 用户 2026-12-25 同意整张整理方案的原话：「可以，按这张表做，两个目录都删掉」。判分语料的做法是 agent 定的。
 
 <a id="ard-dk"></a>
 
@@ -1336,3 +1351,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
 | 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |
 | 2026-12-25 | 新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里 |
+| 2026-12-26 | 新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格 |

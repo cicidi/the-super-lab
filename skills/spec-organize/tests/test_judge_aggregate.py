@@ -86,5 +86,9 @@ def test_another_features_index_row_does_not_change_the_corpus(tmp_path, monkeyp
     before = j.corpus()
     index.write_text(sdd + "- [Other](features/quality-automation/prd/y.md)\n", encoding="utf-8")
     assert j.corpus() == before
+    index.write_text(sdd + "- [Checks](features/spec-driven-development/features/spec-checks/prd/y.md)\n", encoding="utf-8")
+    assert j.corpus() == before
+    index.write_text(sdd + "- [W](features/skill-factory/features/spec-write/design/spec-write-design.md)\n", encoding="utf-8")
+    assert j.corpus() != before
     index.write_text(sdd + "- [More](features/spec-driven-development/design/z.md)\n", encoding="utf-8")
     assert j.corpus() != before

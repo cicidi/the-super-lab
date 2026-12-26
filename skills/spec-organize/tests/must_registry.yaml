@@ -231,12 +231,12 @@ items:
     method: llm
     check: ''
   - id: MUST-AN
-    source: docs/features/spec-driven-development/design/spec-driven-development-design.md:136
+    source: docs/features/spec-driven-development/design/spec-driven-development-design.md:138
     text: '实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。'
     method: llm
     check: ''
   - id: MUST-BH
-    source: docs/features/spec-driven-development/design/spec-driven-development-design.md:165
+    source: docs/features/spec-driven-development/design/spec-driven-development-design.md:167
     text: '- **parent**（`docs/features/spec-driven-development/` 这一层，不含 `features/` 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（MUST）。'
     method: python
     check: 'parent_complete'

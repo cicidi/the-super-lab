@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 2d361b64 -->
+<!-- SDD reader · source .md · git 0c454603 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -388,8 +388,16 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td><a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a></td>
 </tr>
 <tr>
-<td>spec-write 和 spec-review 各自的输入、输出和职责边界</td>
+<td>几个 SDD skill 怎么分工</td>
 <td><a href="design/spec-driven-development-design-skill-contracts.html">skill 契约</a></td>
+</tr>
+<tr>
+<td>spec-write 和 spec-review 各自的输入、输出和流程</td>
+<td><a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write design</a>、<a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a></td>
+</tr>
+<tr>
+<td>检查脚本、评测工具、git 钩子和 CI</td>
+<td><a href="features/spec-checks/design/spec-checks-design.html">spec-checks design</a></td>
 </tr>
 <tr>
 <td>给人读的 HTML 页面</td>
@@ -1482,14 +1490,18 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-25</td>
 <td>QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后</td>
 </tr>
+<tr>
+<td>2026-12-26</td>
+<td>开头的表加 spec-checks，以及 spec-write、spec-review 各自的规格（ARD-DL）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
-<p>本篇是 <a href="design/spec-driven-development-design.html">整体设计 spec-driven-development-design.md</a> 的一个分篇，只讲三个交付的 skill 各自做什么。术语见 <a href="design/spec-driven-development-design.html#glossary">术语表</a>。</p>
+<p>本篇是 <a href="design/spec-driven-development-design.html">整体设计 spec-driven-development-design.md</a> 的一个分篇，讲三个交付的 skill 怎么分工，以及 wayfinder 和 spec-organize 的契约；spec-write 和 spec-review 的契约在它们各自的 design 里。术语见 <a href="design/spec-driven-development-design.html#glossary">术语表</a>。</p>
 <h3 id="problem-statement-2">Problem Statement</h3>
 <p>交付物是 spec-write、spec-review，以及负责进度规则的 wayfinder（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。如果它们的职责只写在各自的 <code>SKILL.md</code> 里，改 skill 的人可以随手改掉职责边界，而没人察觉。所以需要一份独立的契约：说清每个 skill 什么时候用、要什么输入、产出什么、不能做什么。</p>
 <h3 id="solution-2">Solution</h3>
-<p>本篇是三个交付 skill 行为的权威来源，<code>SKILL.md</code> 只是它的实现。两者不一致时，以本篇为准：先改本篇，再改 <code>SKILL.md</code>。具体的写作规则不在本篇重复，以三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code> 为准（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
+<p>本篇规定三个交付 skill 怎么分工，<code>SKILL.md</code> 只是实现。spec-write 和 spec-review 的行为以它们各自的 design 为准，其余以本篇为准。和 <code>SKILL.md</code> 不一致时，先改规格，再改 <code>SKILL.md</code>。具体的写作规则不在本篇重复，以三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code> 为准（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <h3 id="design-1">Design</h3>
 <table><thead><tr>
 <th>Skill</th>
@@ -1498,20 +1510,6 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <th>产出</th>
 <th>不能做的事</th>
 </tr></thead><tbody>
-<tr>
-<td>spec-write</td>
-<td>新建或修改 spec 文档</td>
-<td>用户的意图；三份标准文件</td>
-<td>改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（<a href="decision-history/spec-driven-development-decision-history.html#ard-cf">ARD-CF</a>）</td>
-<td>没有先启动 wayfinder、建或读地图就动笔（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（parent design 的 DSGN-A；新建文件不算，挪出内容算修改，<a href="decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）；悄悄改动上游文档</td>
-</tr>
-<tr>
-<td>spec-review</td>
-<td>提交前；或者有人要求审查设计</td>
-<td>要审的文档目录或改动；三份标准文件，加三份审查参考（<a href="decision-history/spec-driven-development-decision-history.html#ard-ci">ARD-CI</a>）</td>
-<td>一张问题表，每个问题有严重度和修改建议，写成 <code>raw/review/</code> 下的一份报告（文档通过时也写）；一次只问用户一个问题</td>
-<td>直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题</td>
-</tr>
 <tr>
 <td>wayfinder</td>
 <td>有要定的事时（ARD-CT）；Map 阶段规划；重新开始时；提交前</td>
@@ -1527,6 +1525,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>改动文档的内容；当作交付物或入口（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）</td>
 </tr>
 </tbody></table>
+<p>spec-write 和 spec-review 各有自己的规格，它们的契约和流程图在那里，本篇不重复（<a href="decision-history/spec-driven-development-decision-history.html#ard-dl">ARD-DL</a>）：</p>
+<ul>
+<li><a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write design</a>：新建和修改规格文档。</li>
+<li><a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a>：审查规格，验收做完的工作。</li>
+</ul>
 <p>几项能力落在哪里：</p>
 <table><thead><tr>
 <th>能力</th>
@@ -1558,809 +1561,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <h3 id="flow">Flow</h3>
-<p>本节画出下面每个 skill 从开始到结束的每一步和每一个分支，一个 skill 一小节。</p>
+<p>本节画出 spec-organize 从开始到结束的每一步和每一个分支。spec-write 和 spec-review 的流程图在它们各自的 design 里。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
-<h4 id="spec-write">spec-write</h4>
-<p>图按 <code>skills/spec-write/SKILL.md</code> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
-<h5 id="process第-1-到-5-步">Process：第 1 到 5 步</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：skill 被调用&quot;])
-  s1[[&quot;1. 先为这个 feature 运行 spec-ticket resume，&lt;br/&gt;在做任何别的事之前&quot;]]
-  kind{&quot;有还没定的决定，&lt;br/&gt;还是明确的小工作？&quot;}
-  wf[[&quot;wayfinder 在 tracker 里新建或读取&lt;br/&gt;这个 feature 的 map issue&quot;]]
-  tk[[&quot;spec-ticket 开一张 ticket&quot;]]
-  s2[&quot;2. 读 SPEC-STANDARD.md、SPEC-PRESENTATION.md&lt;br/&gt;和 SPEC-HTML-STANDARD.md（Site 一节）&quot;]
-  res{&quot;3. 这个题目是研究吗？（它交付的是知识和&lt;br/&gt;判断，不是做出来的系统；由人在确认&lt;br/&gt;feature 名字时一起确认）&quot;}
-  rtypes[&quot;用 SPEC-STANDARD.md 的 Research topics&lt;br/&gt;一节里的研究类文档类型&quot;]
-  stypes[&quot;用软件类的文档类型&quot;]
-  newOrEdit{&quot;新建一篇文档，&lt;br/&gt;还是修改已有的文档？&quot;}
-  name14[&quot;14. 新建 feature 或文件之前，&lt;br/&gt;把它的名字和已有的名字对一遍&quot;]
-  dir{&quot;需要新建 feature 目录吗？&quot;}
-  conf{&quot;人已经在 Map 阶段确认了&lt;br/&gt;它的名字和拆分吗？&quot;}
-  mkdir[&quot;新建 feature 目录&quot;]
-  hold([&quot;停止：还不建 feature 目录；暂用名、&lt;br/&gt;粗略的 PRD 和进度留在 wayfinder 的&lt;br/&gt;map issue 里，用暂用名做标签&quot;])
-  newdoc[&quot;按路径规则&lt;br/&gt;新建文档&quot;]
-  resume{&quot;这是一次续做（resume）吗？&quot;}
-  readmap[&quot;读 CLAUDE 层指明的 map issue&lt;br/&gt;和它最新的 Handoff 评论&quot;]
-  s4q{&quot;4. 是修改吗？&quot;}
-  s4[&quot;列出写了同一个事实的每一篇文档；&lt;br/&gt;改权威的那一篇；&lt;br/&gt;其余各处换成链接&quot;]
-  s5[&quot;5. 把每处修改归为 prose、format、style、&lt;br/&gt;table 或 icon，再按 SPEC-PRESENTATION 处理&quot;]
-  next([&quot;转到：Process：第 6 到 9 步&quot;])
-  start --&gt; s1
-  s1 --&gt; kind
-  kind --&gt;|&quot;有还没定的决定&quot;| wf
-  kind --&gt;|&quot;明确的小工作&quot;| tk
-  wf --&gt; s2
-  tk --&gt; s2
-  s2 --&gt; res
-  res --&gt;|&quot;是&quot;| rtypes
-  res --&gt;|&quot;否&quot;| stypes
-  rtypes --&gt; newOrEdit
-  stypes --&gt; newOrEdit
-  newOrEdit --&gt;|&quot;新文档&quot;| name14
-  newOrEdit --&gt;|&quot;修改已有的&quot;| resume
-  name14 --&gt; dir
-  dir --&gt;|&quot;是&quot;| conf
-  dir --&gt;|&quot;否&quot;| newdoc
-  conf --&gt;|&quot;是&quot;| mkdir
-  conf --&gt;|&quot;否&quot;| hold
-  mkdir --&gt; newdoc
-  newdoc --&gt; resume
-  resume --&gt;|&quot;是&quot;| readmap
-  resume --&gt;|&quot;否&quot;| s4q
-  readmap --&gt; s4q
-  s4q --&gt;|&quot;是&quot;| s4
-  s4q --&gt;|&quot;否&quot;| s5
-  s4 --&gt; s5
-  s5 --&gt; next</pre>
-<h5 id="process第-6-到-9-步">Process：第 6 到 9 步</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Process：第 6 到 9 步&quot;])
-  s6{&quot;6. 这处修改是在 docs 下已有的文件里，&lt;br/&gt;还是一个新文件？&quot;}
-  moved{&quot;内容是从已有文件里&lt;br/&gt;搬出来的吗？&quot;}
-  onego[&quot;新文件可以一次写完&quot;]
-  fits{&quot;这处修改不超过 10 行，也不超过&lt;br/&gt;200 个字符吗（两条都要满足）？&quot;}
-  doEdit[&quot;做这处修改&quot;]
-  how{&quot;拆开，还是申请 restructure？&quot;}
-  split[&quot;拆成几处修改，每一处&lt;br/&gt;都在两条上限之内&quot;]
-  askR[/&quot;申请做一次 restructure（重组）&quot;/]
-  auth{&quot;得到授权了吗？&quot;}
-  recARD[&quot;把这次授权记成一条 ARD&quot;]
-  s7[&quot;7. 只用字母前缀的 ID：PRD-A、DSGN-B、&lt;br/&gt;ARD-C、IMPL-A、TST-A、QUES-A&quot;]
-  rs{&quot;是研究类 feature 吗？&quot;}
-  rids[&quot;用 RQ-A、SYN-A、KJ-A、&lt;br/&gt;MON-A、VER-A、EV-A&quot;]
-  oq[&quot;Open Questions 的条目写成 QUES-A，不写&lt;br/&gt;OQ-1 或 QUES-1，并带上问题、目前的答案、&lt;br/&gt;负责人、是否 blocking（yes 或 no）&quot;]
-  s8{&quot;8. 新建或移动之后：&lt;br/&gt;目录树变了吗？&quot;}
-  idx[&quot;重新生成 INDEX&quot;]
-  s9[&quot;9. 收尾前交叉核对：每个 PRD id 都出现在&lt;br/&gt;design 里；每个 TST 用例写明它覆盖的需求；&lt;br/&gt;来自别的 feature 的 ID 写明是哪个 feature&quot;]
-  next([&quot;转到：Process：第 10 到 13 步&quot;])
-  start --&gt; s6
-  s6 --&gt;|&quot;新文件&quot;| moved
-  s6 --&gt;|&quot;已有文件&quot;| fits
-  moved --&gt;|&quot;是：它算作&lt;br/&gt;一处修改&quot;| fits
-  moved --&gt;|&quot;否&quot;| onego
-  fits --&gt;|&quot;是&quot;| doEdit
-  fits --&gt;|&quot;否&quot;| how
-  how --&gt;|&quot;拆开&quot;| split
-  how --&gt;|&quot;restructure&quot;| askR
-  askR --&gt; auth
-  auth --&gt;|&quot;是&quot;| recARD
-  auth --&gt;|&quot;否&quot;| split
-  onego --&gt; s7
-  doEdit --&gt; s7
-  split --&gt; s7
-  recARD --&gt; s7
-  s7 --&gt; rs
-  rs --&gt;|&quot;是&quot;| rids
-  rs --&gt;|&quot;否&quot;| oq
-  rids --&gt; oq
-  oq --&gt; s8
-  s8 --&gt;|&quot;是&quot;| idx
-  s8 --&gt;|&quot;否&quot;| s9
-  idx --&gt; s9
-  s9 --&gt; next</pre>
-<h5 id="process第-10-到-13-步">Process：第 10 到 13 步</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Process：第 10 到 13 步&quot;])
-  s10{&quot;10. 这是一篇有子问题的 design 吗？&quot;}
-  s11a{&quot;11. 它是纯标准类&lt;br/&gt;或编排类的 design 吗？&quot;}
-  may[&quot;它可以写明归属表&lt;br/&gt;不适用&quot;]
-  s11b{&quot;11. tracker 的每一行都有&lt;br/&gt;Owner 和 Evidence 吗？&quot;}
-  link[&quot;链接到 tracker，&lt;br/&gt;不复制那张表&quot;]
-  tbl[&quot;10. 写「子问题归属」表，列是子问题、&lt;br/&gt;归属、依据。归属写 AI 查、&lt;br/&gt;人决定，或 AI 查完人决定&quot;]
-  basis[&quot;依据写 raw 路径、&lt;br/&gt;URL 或 ARD id&quot;]
-  found{&quot;事实查到了吗？&quot;}
-  unk[&quot;写 UNKNOWN；不要猜&quot;]
-  blind[&quot;为人没有问到的盲点和风险&lt;br/&gt;加上几行&quot;]
-  s12a{&quot;12. 有 file:line 形式的引用吗？&quot;}
-  commit[&quot;引用里写明是哪个 commit&quot;]
-  s12b{&quot;12. 有标题改了名吗？&quot;}
-  anchor[&quot;在新标题上方保留旧的锚点&quot;]
-  s13[&quot;13. 可读性检查：把每个改过的章节重读一遍，&lt;br/&gt;把自己当成手上只有这篇文档和术语表的&lt;br/&gt;本科程序员&quot;]
-  kw{&quot;有关键词罗列或箭头串吗？&quot;}
-  sent[&quot;改写成句子&quot;]
-  term[&quot;每个术语第一次出现时解释或加链接&quot;]
-  miss{&quot;有术语不在术语表里吗？&quot;}
-  addg[&quot;把它加进术语表&quot;]
-  next([&quot;转到：Process：第 14 到 16 步&quot;])
-  start --&gt; s10
-  s10 --&gt;|&quot;是&quot;| s11a
-  s10 --&gt;|&quot;否&quot;| s12a
-  s11a --&gt;|&quot;是&quot;| may
-  s11a --&gt;|&quot;否&quot;| s11b
-  may --&gt; s12a
-  s11b --&gt;|&quot;是&quot;| link
-  s11b --&gt;|&quot;否&quot;| tbl
-  link --&gt; s12a
-  tbl --&gt; basis
-  basis --&gt; found
-  found --&gt;|&quot;是&quot;| blind
-  found --&gt;|&quot;否&quot;| unk
-  unk --&gt; blind
-  blind --&gt; s12a
-  s12a --&gt;|&quot;是&quot;| commit
-  s12a --&gt;|&quot;否&quot;| s12b
-  commit --&gt; s12b
-  s12b --&gt;|&quot;是&quot;| anchor
-  s12b --&gt;|&quot;否&quot;| s13
-  anchor --&gt; s13
-  s13 --&gt; kw
-  kw --&gt;|&quot;是&quot;| sent
-  kw --&gt;|&quot;否&quot;| term
-  sent --&gt; term
-  term --&gt; miss
-  miss --&gt;|&quot;是&quot;| addg
-  miss --&gt;|&quot;否&quot;| next
-  addg --&gt; next</pre>
-<h5 id="process第-14-到-16-步">Process：第 14 到 16 步</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Process：第 14 到 16 步&quot;])
-  s14[&quot;14. 名字检查在新建之前做（第 1 到 5 步）；&lt;br/&gt;提交的规则在「提交之前」一节&quot;]
-  s15[&quot;15. 改了 markdown 之后：告诉用户&lt;br/&gt;哪些 HTML 页面已经过期&quot;]
-  askB[/&quot;问要不要现在用&lt;br/&gt;python3 tools/build_sdd_site.py 重建&quot;/]
-  now{&quot;现在重建吗？&quot;}
-  build[[&quot;运行 python3 tools/build_sdd_site.py&lt;br/&gt;（它重建站点和 reader）&quot;]]
-  site[&quot;每个页面是目录里的一行；feature 页面&lt;br/&gt;左边是这个 feature 的目录，&lt;br/&gt;右边是页面&quot;]
-  hand{&quot;有手工维护的 HTML 文件吗？&quot;}
-  sha[&quot;它保留 spec-source-sha256&quot;]
-  s16{&quot;16. 装了 diagram-design 这个 skill 吗？&lt;br/&gt;（它不随 SDD 交付）&quot;}
-  match{&quot;有一节符合 SPEC-PRESENTATION.md 的&lt;br/&gt;Diagram 一节里的某种图形，&lt;br/&gt;而且还没有图吗？&quot;}
-  add[&quot;加一张图，并引用这个 SVG&quot;]
-  none[&quot;保留已有的图，不新加图&quot;]
-  redraw{&quot;用户要求重画&lt;br/&gt;已有的图了吗？&quot;}
-  doRedraw[&quot;可以重画已有的图&quot;]
-  noRedraw[&quot;不重画已有的图&quot;]
-  done([&quot;结束：任何提交之前，转到「提交之前」一节&quot;])
-  start --&gt; s14
-  s14 --&gt; s15
-  s15 --&gt; askB
-  askB --&gt; now
-  now --&gt;|&quot;是&quot;| build
-  now --&gt;|&quot;否&quot;| site
-  build --&gt; site
-  site --&gt; hand
-  hand --&gt;|&quot;是&quot;| sha
-  hand --&gt;|&quot;否&quot;| s16
-  sha --&gt; s16
-  s16 --&gt;|&quot;是&quot;| match
-  s16 --&gt;|&quot;否&quot;| none
-  match --&gt;|&quot;是&quot;| add
-  match --&gt;|&quot;否&quot;| done
-  add --&gt; done
-  none --&gt; redraw
-  redraw --&gt;|&quot;是&quot;| doRedraw
-  redraw --&gt;|&quot;否&quot;| noRedraw
-  doRedraw --&gt; done
-  noRedraw --&gt; done</pre>
-<h5 id="提交之前">提交之前</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：提交之前（第 1、14、15 步）&quot;])
-  only{&quot;14. 这次提交只改了任务状态&lt;br/&gt;和测试结果吗？&quot;}
-  skipQ[&quot;既不用问那个问题，&lt;br/&gt;也不用写 Spec-Review 行&quot;]
-  ask[/&quot;14. 问要不要运行 spec-review&quot;/]
-  ans{&quot;用户怎么回答？&quot;}
-  rev[[&quot;运行 spec-review&quot;]]
-  path[&quot;commit message 里的 Spec-Review 行：&lt;br/&gt;审查报告的路径&quot;]
-  skipped[&quot;commit message 里的 Spec-Review 行：&lt;br/&gt;skipped by user（用户没有这样说，&lt;br/&gt;就绝不这样写）&quot;]
-  trk[&quot;再加一行 Tracker：写明第 1 步的&lt;br/&gt;map issue 或 ticket&quot;]
-  reb[[&quot;15. 用 python3 tools/build_sdd_site.py 重建，&lt;br/&gt;让提交的 HTML 和 markdown 一致&quot;]]
-  hooks{&quot;这个 repo 装了 SDD 的 git hook 吗？&quot;}
-  both{&quot;这次 spec 提交带齐了该有的行吗&lt;br/&gt;（Spec-Review、Tracker）？&quot;}
-  byp{&quot;用户说了要绕过吗？&quot;}
-  nov[&quot;用 --no-verify 提交&quot;]
-  stopped{&quot;hook 拦下了这次提交：&lt;br/&gt;缺的是哪一行？&quot;}
-  done([&quot;结束：提交继续进行&quot;])
-  start --&gt; only
-  only --&gt;|&quot;是&quot;| skipQ
-  only --&gt;|&quot;否&quot;| ask
-  skipQ --&gt; trk
-  ask --&gt; ans
-  ans --&gt;|&quot;运行&quot;| rev
-  ans --&gt;|&quot;不运行&quot;| skipped
-  rev --&gt; path
-  path --&gt; trk
-  skipped --&gt; trk
-  trk --&gt; reb
-  reb --&gt; hooks
-  hooks --&gt;|&quot;是&quot;| both
-  hooks --&gt;|&quot;否&quot;| done
-  both --&gt;|&quot;是&quot;| done
-  both --&gt;|&quot;否&quot;| byp
-  byp --&gt;|&quot;是&quot;| nov
-  byp --&gt;|&quot;否&quot;| stopped
-  stopped --&gt;|&quot;Spec-Review&quot;| ask
-  stopped --&gt;|&quot;Tracker&quot;| trk
-  nov --&gt; done</pre>
-<h5 id="by-type按类型prddesign-和-decision-history">By type（按类型）：prd、design 和 decision-history</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：要写某一种类型的文档&quot;])
-  type{&quot;哪一种类型？&quot;}
-  prd[&quot;prd：问题、目标、&lt;br/&gt;带 PRD id 的需求&quot;]
-  defer{&quot;有内容被推迟吗？&quot;}
-  ard[&quot;把这次推迟记成 decision-history&lt;br/&gt;里的一条 ARD&quot;]
-  five[&quot;进入 Downstream 之前：Resources Needed&lt;br/&gt;写明五项：限制、偏好、时间、&lt;br/&gt;资源、工具&quot;]
-  appl{&quot;五项里有不适用的吗？&quot;}
-  na[&quot;那一项写 not apply，不能留空&quot;]
-  design[&quot;design：行为、契约、边界、归属表或指向&lt;br/&gt;question tracker 的链接、证据或 UNKNOWN；&lt;br/&gt;每个 feature 只有一个 Open Questions tracker&quot;]
-  eff{&quot;decision-history：这个方向&lt;br/&gt;已经生效了吗？（MUST 门槛）&quot;}
-  noard[&quot;不加 ARD&quot;]
-  askh[/&quot;问人&quot;/]
-  told([&quot;结束：按人说的继续&quot;])
-  row[&quot;在 Log 的最上面加一行新的 ARD，并在&lt;br/&gt;Evidence Appendix 里加一条，&lt;br/&gt;写明理由和被否决的选项&quot;]
-  rel{&quot;新的 ARD 改动了旧的某一条吗？&quot;}
-  strike[&quot;Supersede（取代）：划掉旧的那一行，链接到&lt;br/&gt;新的（划线只用在这里，以及研究类的&lt;br/&gt;judgment-log 和 evidence 文件里）&quot;]
-  sent[&quot;不划掉：新的 ARD 指明是哪一句，&lt;br/&gt;旧的 appendix 条目加一行&lt;br/&gt;「后来的修改」&quot;]
-  other([&quot;转到：By type：impl-plan、test-plan 和 any&quot;])
-  done([&quot;结束&quot;])
-  start --&gt; type
-  type --&gt;|&quot;prd&quot;| prd
-  type --&gt;|&quot;design&quot;| design
-  type --&gt;|&quot;decision-history&quot;| eff
-  type --&gt;|&quot;impl-plan、test-plan&lt;br/&gt;或 any&quot;| other
-  prd --&gt; defer
-  defer --&gt;|&quot;是&quot;| ard
-  defer --&gt;|&quot;否&quot;| five
-  ard --&gt; five
-  five --&gt; appl
-  appl --&gt;|&quot;是&quot;| na
-  appl --&gt;|&quot;否&quot;| done
-  na --&gt; done
-  design --&gt; done
-  eff --&gt;|&quot;是&quot;| row
-  eff --&gt;|&quot;否&quot;| noard
-  eff --&gt;|&quot;不确定&quot;| askh
-  noard --&gt; done
-  askh --&gt; told
-  row --&gt; rel
-  rel --&gt;|&quot;整条取代它&quot;| strike
-  rel --&gt;|&quot;只改一两句&quot;| sent
-  rel --&gt;|&quot;否&quot;| done
-  strike --&gt; done
-  sent --&gt; done</pre>
-<h5 id="by-type按类型impl-plantest-plan-和-any">By type（按类型）：impl-plan、test-plan 和 any</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：By type：impl-plan、test-plan 和 any&quot;])
-  type{&quot;哪一种类型？&quot;}
-  impl[&quot;impl-plan：每个 IMPL 有一行「依赖」、&lt;br/&gt;一行「挡住」和一行完成条件；&lt;br/&gt;A 挡住 B，B 就依赖 A&quot;]
-  nonedep{&quot;它不依赖任何东西，&lt;br/&gt;或者不挡住任何东西吗？&quot;}
-  wu[&quot;在那一行写「无」&quot;]
-  order[&quot;先做读的一侧，再做写的一侧&quot;]
-  live{&quot;有另一个团队或服务负责的接口&lt;br/&gt;还没有上线吗？&quot;}
-  mock[&quot;用 mock 代替它&quot;]
-  built{&quot;这个任务已经做完了吗？&quot;}
-  donest[&quot;状态行：「已完成」，带上日期&lt;br/&gt;和 commit 或 PR&quot;]
-  todo[&quot;任务以这一行开头：&lt;br/&gt;「状态：未开始」（Status: todo）&quot;]
-  test[&quot;test-plan：TST 用例；执行顺序；通过门槛；&lt;br/&gt;一张列出每个 PRD id 的 Traceability 表；&lt;br/&gt;它和代码在同一个 PR 里改&quot;]
-  auto{&quot;有自动化测试跑这个用例吗？&quot;}
-  nameT[&quot;用例写明是哪个自动化测试&quot;]
-  hand[&quot;用例写明是手工做（by hand），并给出步骤&quot;]
-  result[&quot;它的「结果」（Result）一开始写&lt;br/&gt;「未跑」（not run）&quot;]
-  any{&quot;any 类型：已有的一句话里&lt;br/&gt;改的是什么？&quot;}
-  typo[&quot;错别字可以直接改&quot;]
-  rule[&quot;写现在的规则，并链接到&lt;br/&gt;改动它的那条 ARD&quot;]
-  strk{&quot;这篇文档在哪里？&quot;}
-  ok[&quot;可以用划线&quot;]
-  nostrike[&quot;不用划线&quot;]
-  done([&quot;结束&quot;])
-  start --&gt; type
-  type --&gt;|&quot;impl-plan&quot;| impl
-  type --&gt;|&quot;test-plan&quot;| test
-  type --&gt;|&quot;any&quot;| any
-  impl --&gt; nonedep
-  nonedep --&gt;|&quot;是&quot;| wu
-  nonedep --&gt;|&quot;否&quot;| order
-  wu --&gt; order
-  order --&gt; live
-  live --&gt;|&quot;是&quot;| mock
-  live --&gt;|&quot;否&quot;| built
-  mock --&gt; built
-  built --&gt;|&quot;是&quot;| donest
-  built --&gt;|&quot;否&quot;| todo
-  donest --&gt; done
-  todo --&gt; done
-  test --&gt; auto
-  auto --&gt;|&quot;是&quot;| nameT
-  auto --&gt;|&quot;否&quot;| hand
-  nameT --&gt; result
-  hand --&gt; result
-  result --&gt; done
-  any --&gt;|&quot;错别字&quot;| typo
-  any --&gt;|&quot;其他任何改动&quot;| rule
-  typo --&gt; done
-  rule --&gt; strk
-  strk --&gt;|&quot;decision-history，或研究类的&lt;br/&gt;judgment-log、evidence 文件&quot;| ok
-  strk --&gt;|&quot;其他任何地方&quot;| nostrike
-  ok --&gt; done
-  nostrike --&gt; done</pre>
-<h5 id="section-headings-must章节标题">Section headings (MUST)：章节标题</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：写或改一个章节标题&quot;])
-  req{&quot;它是标准要求的&lt;br/&gt;必备标题吗？&quot;}
-  exact[&quot;用标准里一字不差的英文，不加编号；&lt;br/&gt;不翻译、不改名、不删掉，&lt;br/&gt;也不在前面加数字&quot;]
-  addok[&quot;可以另外加章节&quot;]
-  done([&quot;结束&quot;])
-  start --&gt; req
-  req --&gt;|&quot;是&quot;| exact
-  req --&gt;|&quot;否&quot;| addok
-  exact --&gt; done
-  addok --&gt; done</pre>
-<h5 id="篇幅上限must">篇幅上限（MUST）</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：一篇文档要满足篇幅上限&quot;])
-  l1{&quot;这次修改会删掉 L1 内容吗？&quot;}
-  stop([&quot;停止：不能为了满足篇幅上限删 L1 内容&quot;])
-  done([&quot;结束：可以做这次修改&quot;])
-  start --&gt; l1
-  l1 --&gt;|&quot;是&quot;| stop
-  l1 --&gt;|&quot;否&quot;| done</pre>
-<h5 id="本-skill-和-skill-契约不一致时">本 skill 和 skill 契约不一致时</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：正在按 SKILL.md 的正文做&quot;])
-  dis{&quot;正文和 skill 契约&lt;br/&gt;不一致吗？&quot;}
-  wins[&quot;以契约为准&quot;]
-  body[&quot;按正文做&quot;]
-  done([&quot;结束&quot;])
-  start --&gt; dis
-  dis --&gt;|&quot;是&quot;| wins
-  dis --&gt;|&quot;否&quot;| body
-  wins --&gt; done
-  body --&gt; done</pre>
-<h5 id="research-features研究类-feature按类型">Research features（研究类 feature）：按类型</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：要写研究类 feature 的一篇文档&quot;])
-  type{&quot;哪一种类型？&quot;}
-  prop[&quot;proposal：研究什么、为什么，RQ 问题，&lt;br/&gt;做到多深，约束，不研究什么；&lt;br/&gt;五项和 prd 一样&quot;]
-  syn[&quot;synthesis：先写摘要；本次研究的 Method；&lt;br/&gt;一步步的 Analysis，链接到每个 KJ；&lt;br/&gt;回答每个 RQ 的 Conclusions；Limitations&quot;]
-  mon[&quot;monitoring-plan：每个有日期或由事件触发&lt;br/&gt;的事项写一个 MON，链接到它的 KJ&quot;]
-  due{&quot;verification：有事项到期了吗？&quot;}
-  ver[&quot;写一个带结果的 VER；然后 supersede&lt;br/&gt;那个 KJ，重写 synthesis 里的那一段，&lt;br/&gt;并在 Follow-up 里记一笔&quot;]
-  ev[&quot;evidence 文件：每项一行 EV，带「来源级别」&lt;br/&gt;（原文、转述或百科）、URL 或 raw 路径、&lt;br/&gt;取得日期、用自己的话写的摘要；不贴全文；&lt;br/&gt;「支持的判断」一列可选&quot;]
-  wrong{&quot;有一行写错了吗？&quot;}
-  strike[&quot;划掉它，写明取代它的 EV；&lt;br/&gt;不重写它的摘要&quot;]
-  jl([&quot;转到：Research features：judgment-log&quot;])
-  done([&quot;结束&quot;])
-  start --&gt; type
-  type --&gt;|&quot;proposal&quot;| prop
-  type --&gt;|&quot;synthesis&quot;| syn
-  type --&gt;|&quot;judgment-log&quot;| jl
-  type --&gt;|&quot;evidence 文件&quot;| ev
-  type --&gt;|&quot;monitoring-plan&quot;| mon
-  type --&gt;|&quot;verification&quot;| due
-  prop --&gt; done
-  syn --&gt; done
-  mon --&gt; done
-  due --&gt;|&quot;是&quot;| ver
-  due --&gt;|&quot;否&quot;| done
-  ver --&gt; done
-  ev --&gt; wrong
-  wrong --&gt;|&quot;是&quot;| strike
-  wrong --&gt;|&quot;否&quot;| done
-  strike --&gt; done</pre>
-<h5 id="research-featuresjudgment-log">Research features：judgment-log</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Research features：judgment-log&quot;])
-  kj[&quot;每个判断或预测写一个 KJ，&lt;br/&gt;放在 Log 的最上面&quot;]
-  app[&quot;Appendix 条目：依据、反面证据、局限、&lt;br/&gt;信心、什么会推翻它，&lt;br/&gt;以及一行「确认」&quot;]
-  basis{&quot;这个依据有对应的 EV 行吗？&quot;}
-  evb[&quot;依据写 EV id&quot;]
-  unk[&quot;依据写 UNKNOWN&quot;]
-  pred{&quot;它是一个预测吗？&quot;}
-  duep[&quot;加上「到期日」（YYYY-MM-DD 形式的日期）&lt;br/&gt;和「什么结果算错」（到那一天谁都能&lt;br/&gt;核对的结果）&quot;]
-  monp[&quot;给它配一个写明它的 MON&quot;]
-  ai{&quot;这个判断是 AI 提出的，&lt;br/&gt;或者信心是 AI 给的吗？&quot;}
-  pend[&quot;写上「待确认」&quot;]
-  hc{&quot;人确认过了吗？&quot;}
-  who[&quot;写明谁确认的和日期&quot;]
-  nofinal([&quot;停止：只要还有一条是「待确认」，就不能把&lt;br/&gt;judgment-log 或 synthesis 的 state 标成 final&quot;])
-  done([&quot;结束&quot;])
-  start --&gt; kj
-  kj --&gt; app
-  app --&gt; basis
-  basis --&gt;|&quot;是&quot;| evb
-  basis --&gt;|&quot;否&quot;| unk
-  evb --&gt; pred
-  unk --&gt; pred
-  pred --&gt;|&quot;是&quot;| duep
-  pred --&gt;|&quot;否&quot;| ai
-  duep --&gt; monp
-  monp --&gt; ai
-  ai --&gt;|&quot;是&quot;| pend
-  ai --&gt;|&quot;否&quot;| done
-  pend --&gt; hc
-  hc --&gt;|&quot;是&quot;| who
-  hc --&gt;|&quot;否&quot;| nofinal
-  who --&gt; done</pre>
-<h5 id="research-features继续之前">Research features：继续之前</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：继续做一个研究类 feature 之前&quot;])
-  read[&quot;读 monitoring-plan 的 Schedule&quot;]
-  due{&quot;有事项到期了吗？&quot;}
-  verify[&quot;核实每一个到期的事项&quot;]
-  done([&quot;结束：继续&quot;])
-  start --&gt; read
-  read --&gt; due
-  due --&gt;|&quot;是&quot;| verify
-  due --&gt;|&quot;否&quot;| done
-  verify --&gt; done</pre>
-<h5 id="research-features审查报告">Research features：审查报告</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：有一份审查报告&lt;br/&gt;（devil&#x27;s advocate、content review）&quot;])
-  stay[&quot;报告留在 raw/review 里&quot;]
-  acc{&quot;人对每条提议&lt;br/&gt;是怎么处理的？&quot;}
-  write[&quot;写进那个判断的反面证据和局限里，&lt;br/&gt;不加日期前缀；&lt;br/&gt;日期由 Change Log 记&quot;]
-  wait[&quot;还在等的提议，在 synthesis 的&lt;br/&gt;Open Questions 里记一行&quot;]
-  rej[&quot;不写进那个判断，只留在报告里；&lt;br/&gt;它在 Open Questions 里有一行的话，&lt;br/&gt;写明已拒绝并关掉&quot;]
-  done([&quot;结束&quot;])
-  start --&gt; stay
-  stay --&gt; acc
-  acc --&gt;|&quot;已接受&quot;| write
-  acc --&gt;|&quot;还在等&quot;| wait
-  acc --&gt;|&quot;已拒绝&quot;| rej
-  rej --&gt; done
-  write --&gt; done
-  wait --&gt; done</pre>
-<h5 id="research-features收集资料">Research features：收集资料</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：需要收集资料&lt;br/&gt;或质疑结论&quot;])
-  note[&quot;这不是本 skill 的工作；用哪个工具&lt;br/&gt;看题目是哪一种。不要问用户是哪一种&quot;]
-  pers{&quot;用户说过这个题目是个人的吗？或者项目的&lt;br/&gt;CLAUDE.local.md 明明白白写了&lt;br/&gt;这个项目是个人的吗？&quot;}
-  work[&quot;工作题目：绝不用&lt;br/&gt;academic-research-skills 插件&quot;]
-  wsrc[[&quot;用 research skill 收集资料：稳定的事实&lt;br/&gt;查官方文档，探索性的问题&lt;br/&gt;做公开搜索&quot;]]
-  wch[&quot;用别的办法质疑结论&quot;]
-  inst{&quot;个人题目：装了 academic-research-skills&lt;br/&gt;插件吗？&quot;}
-  deep[[&quot;它的 deep-research skill 收集资料并评级；&lt;br/&gt;它的 devil&#x27;s advocate&lt;br/&gt;质疑结论&quot;]]
-  write[&quot;所有情况下：把结果写进研究文档，&lt;br/&gt;并在 synthesis 的 Method 里&lt;br/&gt;写明用了什么&quot;]
-  done([&quot;结束&quot;])
-  start --&gt; note
-  note --&gt; pers
-  pers --&gt;|&quot;否&quot;| work
-  pers --&gt;|&quot;是&quot;| inst
-  work --&gt; wsrc
-  wsrc --&gt; wch
-  wch --&gt; write
-  inst --&gt;|&quot;是&quot;| deep
-  inst --&gt;|&quot;否：和工作题目&lt;br/&gt;用同样的办法&quot;| wsrc
-  deep --&gt; write
-  write --&gt; done</pre>
-<h4 id="spec-review">spec-review</h4>
-<p>图按 <code>skills/spec-review/SKILL.md</code> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
-<h5 id="spec-review分流">spec-review：分流</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：skill 被调用&quot;])
-  s0[&quot;Step 0：一次只问一个选择&lt;br/&gt;（图在 Step 0 一节）&quot;]
-  which{&quot;要做哪一种审查？&quot;}
-  toA([&quot;转到：Branch A：设计审查&quot;])
-  toB([&quot;转到：Branch B：工作完成审查&quot;])
-  start --&gt; s0
-  s0 --&gt; which
-  which --&gt;|&quot;在实现之前，对 spec、设计文档&lt;br/&gt;或提案做压力测试&quot;| toA
-  which --&gt;|&quot;对照验收标准&lt;br/&gt;核实已完成的工作&quot;| toB</pre>
-<h5 id="step-0一次只问一个选择">Step 0：一次只问一个选择</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Step 0：一次只问一个选择&quot;])
-  z1[&quot;1. 读 SPEC-STANDARD.md 第 1 到 3 章&lt;br/&gt;和 SPEC-PRESENTATION.md&quot;]
-  html{&quot;审查的是 HTML 吗？&quot;}
-  addHtml[&quot;加读 SPEC-HTML-STANDARD.md&quot;]
-  z2[&quot;2. 判断这次工作是&lt;br/&gt;新文档还是修改&quot;]
-  kind{&quot;新文档还是修改？&quot;}
-  same[&quot;列出写了同一个事实的&lt;br/&gt;每一篇文档&quot;]
-  named{&quot;用户点名了要审查的文档吗？&quot;}
-  z5[/&quot;3. 先问第一个选择：&lt;br/&gt;审查哪一棵文档树&quot;/]
-  z3[&quot;3（续）. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
-  z4[/&quot;4. 只问第 1 行&quot;/]
-  extra{&quot;这一行的附加题一格&lt;br/&gt;有内容吗？&quot;}
-  askExtra[/&quot;用户回答后，问这一行的&lt;br/&gt;附加题（可选的追问）&quot;/]
-  more{&quot;还有下一行吗？&quot;}
-  next[/&quot;问下一行&quot;/]
-  done([&quot;结束：每一行都问过了&quot;])
-  start --&gt; z1
-  z1 --&gt; html
-  html --&gt;|&quot;是&quot;| addHtml
-  html --&gt;|&quot;否&quot;| z2
-  addHtml --&gt; z2
-  z2 --&gt; kind
-  kind --&gt;|&quot;是修改&quot;| same
-  kind --&gt;|&quot;是新文档&quot;| named
-  same --&gt; named
-  named --&gt;|&quot;否&quot;| z5
-  named --&gt;|&quot;是&quot;| z3
-  z5 --&gt; z3
-  z3 --&gt; z4
-  z4 --&gt; extra
-  extra --&gt;|&quot;是&quot;| askExtra
-  extra --&gt;|&quot;否&quot;| more
-  askExtra --&gt; more
-  more --&gt;|&quot;是&quot;| next
-  more --&gt;|&quot;否&quot;| done
-  next --&gt; extra</pre>
-<h5 id="哪些情况记为问题">哪些情况记为问题</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：在被审查的 spec 里&lt;br/&gt;发现了一处情况&quot;])
-  research{&quot;是研究类 feature 吗？&quot;}
-  rNote[&quot;审查格式、一致性、每个结论有没有证据；&lt;br/&gt;不判断结论对不对；它的根目录只需要&lt;br/&gt;proposal、synthesis 和 judgment-log&quot;]
-  what{&quot;发现的是什么？&quot;}
-  sevMust[&quot;严重度 3 或以上&quot;]
-  sevSelf[&quot;严重度 3 或以上&quot;]
-  sevParent[&quot;严重度 3 或以上&quot;]
-  sevRes[&quot;严重度 3 或以上&quot;]
-  nice[&quot;严重度 2：列为已跳过，&lt;br/&gt;不讨论&quot;]
-  read[&quot;严重度 3：引用原句，&lt;br/&gt;给出直白的改写&quot;]
-  mech[&quot;引用时带上检查 id 和路径&quot;]
-  l1[&quot;记为一个问题&quot;]
-  done([&quot;结束：只提修改建议；不悄悄改写 spec&lt;br/&gt;或代码；不动手改&quot;])
-  start --&gt; research
-  research --&gt;|&quot;是&quot;| rNote
-  research --&gt;|&quot;否&quot;| what
-  rNote --&gt; what
-  what --&gt;|&quot;违反了 SPEC-STANDARD 的一条 MUST 规则&lt;br/&gt;（reader HTML：没有划线开关，或者章、&lt;br/&gt;小节、条款用同一个字号）&quot;| sevMust
-  what --&gt;|&quot;违反了一条 NICE 规则&quot;| nice
-  what --&gt;|&quot;可读性：一个术语没有解释、术语表里&lt;br/&gt;也没有，或者有一节本科程序员读不懂&quot;| read
-  what --&gt;|&quot;自洽：spec 违反了&lt;br/&gt;它自己的一条规则&quot;| sevSelf
-  what --&gt;|&quot;parent initiative 的根目录缺 prd、design、&lt;br/&gt;decision-history、impl-plan、test-plan&lt;br/&gt;中的任何一篇&quot;| sevParent
-  what --&gt;|&quot;研究类 feature 违反了格式、&lt;br/&gt;一致性或证据的规则&quot;| sevRes
-  what --&gt;|&quot;缺 L1 内容，有不该出现的实现细节，&lt;br/&gt;或者关于当前实现的说法&lt;br/&gt;在代码里找不到依据&quot;| l1
-  what --&gt;|&quot;机械检查查出的&lt;br/&gt;一个问题&quot;| mech
-  sevMust --&gt; done
-  sevSelf --&gt; done
-  sevParent --&gt; done
-  sevRes --&gt; done
-  nice --&gt; done
-  read --&gt; done
-  mech --&gt; done
-  l1 --&gt; done</pre>
-<h5 id="branch-a设计审查">Branch A：设计审查</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Branch A：设计审查&quot;])
-  pick[&quot;不问用户，自己选模式&quot;]
-  big{&quot;目标是 parent spec 或 skill 契约，&lt;br/&gt;或者用户要的是对抗审查或签字确认吗？&quot;}
-  toFull([&quot;转到：Full Adversarial Review：Phase 1&quot;])
-  toQuick([&quot;转到：Quick Scan：快速扫描&quot;])
-  start --&gt; pick
-  pick --&gt; big
-  big --&gt;|&quot;是&quot;| toFull
-  big --&gt;|&quot;否&quot;| toQuick</pre>
-<h5 id="branch-aseverity-gate严重度门槛和提问">Branch A：Severity Gate（严重度门槛）和提问</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：一个问题按 5 级标度&lt;br/&gt;评了严重度&quot;])
-  level{&quot;是哪一级？&quot;}
-  l5[&quot;必须改&quot;]
-  l4[&quot;应该改&quot;]
-  l3[&quot;讨论后决定&quot;]
-  skip2[&quot;跳过：过滤掉，不辩论&quot;]
-  skip1[&quot;跳过：过滤掉，不辩论&quot;]
-  allLow{&quot;每个问题都在 2 级或以下吗？&quot;}
-  pass[&quot;说明这篇文档通过&quot;]
-  write[&quot;仍然把报告写到 raw/review/ 下；&lt;br/&gt;commit 的 Spec-Review: 行引用它&quot;]
-  stop([&quot;停止&quot;])
-  ask[&quot;提问只能走 Step 0：一次问表里的一行；&lt;br/&gt;不另加一个菜单，把所有问题一起&lt;br/&gt;归到 quick scan 或 full review&quot;]
-  toS0([&quot;转到：Step 0（表和表里的行）&quot;])
-  start --&gt; level
-  level --&gt;|&quot;5 - Critical（严重）&quot;| l5
-  level --&gt;|&quot;4 - Important（重要）&quot;| l4
-  level --&gt;|&quot;3 - Worth discussing（值得讨论）&quot;| l3
-  level --&gt;|&quot;2 - Minor（次要）&quot;| skip2
-  level --&gt;|&quot;1 - Nitpick（小毛病）&quot;| skip1
-  l5 --&gt; allLow
-  l4 --&gt; allLow
-  l3 --&gt; allLow
-  skip2 --&gt; allLow
-  skip1 --&gt; allLow
-  allLow --&gt;|&quot;是&quot;| pass
-  allLow --&gt;|&quot;否&quot;| ask
-  pass --&gt; write
-  write --&gt; stop
-  ask --&gt; toS0</pre>
-<h5 id="quick-scan快速扫描">Quick Scan：快速扫描</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Quick Scan：快速扫描&quot;])
-  q1[&quot;1. 读目标文档&quot;]
-  mech[[&quot;运行机械检查：&lt;br/&gt;python3 tools/run_spec_checks.py&lt;br/&gt;对象是 docs/features/F/ 或被审查的文档树&quot;]]
-  q2[&quot;2. 质疑每一个说法：假设成立吗？&lt;br/&gt;边界情况有没有覆盖？有没有忽略业界的&lt;br/&gt;其他做法？spec 守不守自己的规则？&lt;br/&gt;本科生能读懂每一节吗？&quot;]
-  q3[&quot;3. 上网找相反的证据或更好的做法&lt;br/&gt;（每个主要说法至少搜一次）&quot;]
-  q4[&quot;4. 按严重度标度给每个问题评 1 到 5 级&lt;br/&gt;（见 Branch A：Severity Gate 和提问一节）&quot;]
-  q5[&quot;5. 把缺口报告（Gap Report）写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
-  done([&quot;结束：缺口报告已写好，&lt;br/&gt;结论是 PASS 或 NEEDS WORK&quot;])
-  start --&gt; q1
-  q1 --&gt; mech
-  mech --&gt; q2
-  q2 --&gt; q3
-  q3 --&gt; q4
-  q4 --&gt; q5
-  q5 --&gt; done</pre>
-<h5 id="full-adversarial-reviewphase-1独立评审">Full Adversarial Review：Phase 1（独立评审）</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Full Adversarial Review，&lt;br/&gt;Phase 1：独立评审&quot;])
-  launch[&quot;同时启动两个 reviewer&quot;]
-  a1[&quot;Reviewer A，1. 读目标文档&quot;]
-  a2[&quot;Reviewer A，2. 对每一节提出质疑：&lt;br/&gt;假设、可行性、风险、边界情况&quot;]
-  a3[&quot;Reviewer A，3. 为每个主要说法或决定上网查；&lt;br/&gt;找业界做法、相反的证据或更好的方案；&lt;br/&gt;写出 URL&quot;]
-  a4[&quot;Reviewer A，4. 输出有结构的问题：&lt;br/&gt;章节、疑点、带 URL 的证据、&lt;br/&gt;严重度 1 到 5、建议的改法&quot;]
-  b1[&quot;Reviewer B，1. 独立读目标文档&lt;br/&gt;（不看 Reviewer A 的输出）&quot;]
-  b2[&quot;Reviewer B，2. 从正确、完整、清楚、&lt;br/&gt;一致四个方面评审&quot;]
-  b3[&quot;Reviewer B，3. 核对每一条声称的约束：&lt;br/&gt;是真的，还是假设的？&quot;]
-  b4[&quot;Reviewer B，4. 输出有结构的问题：&lt;br/&gt;章节、疑点、证据（文档行号或代码引用）、&lt;br/&gt;严重度 1 到 5、建议的改法&quot;]
-  to2([&quot;转到：Full Adversarial Review：&lt;br/&gt;Phase 2 和 Phase 3&quot;])
-  start --&gt; launch
-  launch --&gt; a1
-  launch --&gt; b1
-  a1 --&gt; a2
-  a2 --&gt; a3
-  a3 --&gt; a4
-  b1 --&gt; b2
-  b2 --&gt; b3
-  b3 --&gt; b4
-  a4 --&gt; to2
-  b4 --&gt; to2</pre>
-<h5 id="full-adversarial-reviewphase-2-和-phase-3裁决和报告">Full Adversarial Review：Phase 2 和 Phase 3（裁决和报告）</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Phase 2：裁决，由协调者&lt;br/&gt;（主持这次审查的 agent）来做&quot;])
-  p1[&quot;1. 按严重度过滤&quot;]
-  lvl{&quot;这个问题在 3 级或以上吗？&quot;}
-  drop[&quot;丢掉：两个 reviewer 的 1 到 2 级问题&lt;br/&gt;都不辩论&quot;]
-  p2[&quot;2. 对比两边的问题&quot;]
-  both{&quot;两个 reviewer 各自独立地&lt;br/&gt;指出了同一个问题吗？&quot;}
-  ev{&quot;简短复查：这个问题&lt;br/&gt;有具体证据吗？&quot;}
-  acc[&quot;接受这个问题，记下改法&quot;]
-  skip[&quot;跳过它&quot;]
-  p3[&quot;3. 分歧&quot;]
-  dis{&quot;两个 reviewer 对严重度&lt;br/&gt;或改法有分歧吗？&quot;}
-  r1[&quot;集中辩论（最多 3 轮）。第 1 轮：&lt;br/&gt;双方各用最多 3 句话说明理由&quot;]
-  r2[&quot;第 2 轮：带证据反驳&lt;br/&gt;（引用出处或代码）&quot;]
-  r3[&quot;第 3 轮：最终立场，每方最多 2 句；&lt;br/&gt;不加新证据&quot;]
-  p4[&quot;4. 辩论后由裁判裁定；&lt;br/&gt;裁定是最终的&quot;]
-  rule{&quot;裁定是什么？&quot;}
-  ruled[&quot;记下裁定&quot;]
-  defer[&quot;在报告里标为暂缓；&lt;br/&gt;不再辩论&quot;]
-  rep[&quot;Phase 3：把审查报告写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
-  done([&quot;结束：报告已写好，结论是&lt;br/&gt;APPROVED、NEEDS REVISION 或 BLOCKED&quot;])
-  start --&gt; p1
-  p1 --&gt; lvl
-  lvl --&gt;|&quot;否&quot;| drop
-  lvl --&gt;|&quot;是&quot;| p2
-  p2 --&gt; both
-  both --&gt;|&quot;是&quot;| acc
-  both --&gt;|&quot;否，只有一个 reviewer&quot;| ev
-  ev --&gt;|&quot;是&quot;| acc
-  ev --&gt;|&quot;否&quot;| skip
-  acc --&gt; p3
-  p3 --&gt; dis
-  dis --&gt;|&quot;是&quot;| r1
-  dis --&gt;|&quot;否&quot;| rep
-  r1 --&gt; r2
-  r2 --&gt; r3
-  r3 --&gt; p4
-  p4 --&gt; rule
-  rule --&gt;|&quot;接受提议、驳回&lt;br/&gt;或折中&quot;| ruled
-  rule --&gt;|&quot;平局&quot;| defer
-  ruled --&gt; rep
-  defer --&gt; rep
-  drop --&gt; rep
-  skip --&gt; rep
-  rep --&gt; done</pre>
-<h5 id="branch-b工作完成审查">Branch B：工作完成审查</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：Branch B：工作完成审查&quot;])
-  c1[&quot;Phase 1 Collector（收集），1. 读用户给的&lt;br/&gt;PRD、设计文档、spec 和实现计划&quot;]
-  c2[&quot;2. 搜相关的 GitHub issue&lt;br/&gt;（按主题关键词过滤）&quot;]
-  c3[&quot;3. 读 git log&lt;br/&gt;（从 base 分支以来的 commit）&quot;]
-  c4[&quot;4. 扫一遍测试目录&lt;br/&gt;和已有的测试文件&quot;]
-  syn[&quot;汇总成 raw/review/ 下的验收文件：&lt;br/&gt;Acceptance Criteria、Test Plan、&lt;br/&gt;Regression Guard&quot;]
-  exec[&quot;Phase 2 Reviewer（审查）：执行测试计划；&lt;br/&gt;真的把测试跑起来，不只是读代码&quot;]
-  v1[[&quot;1. 跑已有的测试集；&lt;br/&gt;记下通过和失败的数量&quot;]]
-  e2e{&quot;有 E2E 场景吗？&quot;}
-  v2[&quot;2. 按测试计划的 Steps 写 Playwright 脚本，&lt;br/&gt;启动 dev server，跑测试，&lt;br/&gt;给失败的地方截图&quot;]
-  api{&quot;有 API 场景吗？&quot;}
-  v3[[&quot;3. 用 curl 或 httpie 请求各个 endpoint；&lt;br/&gt;核对响应&quot;]]
-  man{&quot;有手工场景吗？&quot;}
-  v4[&quot;4. 沿代码路径走一遍；核对逻辑&quot;]
-  v5[&quot;5. 对照验收标准检查 git diff 的覆盖：&lt;br/&gt;每个改动的文件都应该&lt;br/&gt;对得上一条标准&quot;]
-  v6[&quot;6. 查有没有调试代码、写死的密钥、&lt;br/&gt;遗留的 console.log&quot;]
-  rep[&quot;Phase 3 Sign-Off（签字）：在 raw/review/ 下&lt;br/&gt;写出报告文件（不要提交 raw/）&quot;]
-  res{&quot;各条标准的结果怎样？&quot;}
-  rej[&quot;REJECTED：未通过标准的表（编号、标准、&lt;br/&gt;状态 FAIL 或 MISSING、原因、该改哪里），&lt;br/&gt;加上给实现者的待办事项&quot;]
-  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）；没过的 SHOULD、NICE 标准&lt;br/&gt;另列一张表（状态、原因），不挡验收&quot;]
-  sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
-  endRej([&quot;结束：不通过&quot;])
-  endAcc([&quot;结束：通过&quot;])
-  start --&gt; c1
-  c1 --&gt; c2
-  c2 --&gt; c3
-  c3 --&gt; c4
-  c4 --&gt; syn
-  syn --&gt; exec
-  exec --&gt; v1
-  v1 --&gt; e2e
-  e2e --&gt;|&quot;是&quot;| v2
-  e2e --&gt;|&quot;否&quot;| api
-  v2 --&gt; api
-  api --&gt;|&quot;是&quot;| v3
-  api --&gt;|&quot;否&quot;| man
-  v3 --&gt; man
-  man --&gt;|&quot;是&quot;| v4
-  man --&gt;|&quot;否&quot;| v5
-  v4 --&gt; v5
-  v5 --&gt; v6
-  v6 --&gt; rep
-  rep --&gt; res
-  res --&gt;|&quot;有 MUST 标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
-  res --&gt;|&quot;所有 MUST&lt;br/&gt;标准都通过&quot;| acc
-  rej --&gt; endRej
-  acc --&gt; sign
-  sign --&gt; endAcc</pre>
-<h5 id="附带规则">附带规则</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：审查过程中的任何时候&quot;])
-  what{&quot;遇到了什么？&quot;}
-  contract[&quot;以契约为准；&lt;br/&gt;先改契约&quot;]
-  code[&quot;报告这个冲突；&lt;br/&gt;不悄悄选一边&quot;]
-  raw[&quot;它不能被提交&quot;]
-  done([&quot;结束&quot;])
-  start --&gt; what
-  what --&gt;|&quot;本 SKILL.md 的正文和&lt;br/&gt;skill 契约不一致&quot;| contract
-  what --&gt;|&quot;spec 和代码&lt;br/&gt;有冲突&quot;| code
-  what --&gt;|&quot;本地有一个&lt;br/&gt;raw/ 目录&quot;| raw
-  contract --&gt; done
-  code --&gt; done
-  raw --&gt; done</pre>
-<h5 id="when-not-to-use什么时候不用">When NOT to Use：什么时候不用</h5>
-<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
-flowchart TD
-  start([&quot;开始：来了一个请求&quot;])
-  what{&quot;是什么情况？&quot;}
-  endPr([&quot;结束：不用这个 skill&quot;])
-  endTrivial([&quot;结束：不用这个 skill&quot;])
-  endNoDoc([&quot;结束：不用这个 skill&quot;])
-  endTalk([&quot;结束：不用这个 skill&quot;])
-  start --&gt; what
-  what --&gt;|&quot;代码层面的 PR review&lt;br/&gt;（逐行看 diff）&quot;| endPr
-  what --&gt;|&quot;很小的一行改动，&lt;br/&gt;不影响架构&quot;| endTrivial
-  what --&gt;|&quot;没有具体的文档或验收标准&lt;br/&gt;可以对照&quot;| endNoDoc
-  what --&gt;|&quot;纯聊天式的头脑风暴，&lt;br/&gt;不需要正式产出&quot;| endTalk</pre>
 <h4 id="spec-organize">spec-organize</h4>
 <p>图按 <code>skills/spec-organize/SKILL.md</code> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <h5 id="spec-organize分流">spec-organize：分流</h5>
@@ -3322,11 +2524,11 @@ flowchart TD
 <ul>
 <li>作为调用 skill 的人，我想知道每个 skill 什么时候用、要给它什么、它会产出什么。</li>
 <li>作为审查的人，我希望写和审的职责不重叠，每条标准规则只在一个地方有正式说法。</li>
-<li>作为维护 skill 的人，我希望修改 <code>SKILL.md</code> 不会悄悄改变契约；契约要变，先改本篇。</li>
+<li>作为维护 skill 的人，我希望修改 <code>SKILL.md</code> 不会悄悄改变契约；契约要变，先改写着它的那一篇。</li>
 </ul>
 <h3 id="implementation-decisions-1">Implementation Decisions</h3>
 <ul>
-<li><strong>以谁为准：</strong> 以本篇为准。<code>SKILL.md</code> 和本篇冲突时，先改本篇，再改 <code>SKILL.md</code>。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。</li>
+<li><strong>以谁为准：</strong> 分工、wayfinder 和 spec-organize 以本篇为准，spec-write 和 spec-review 以各自的 design 为准（ARD-DL）。<code>SKILL.md</code> 和它们冲突时，先改规格，再改 <code>SKILL.md</code>。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。</li>
 <li><strong>故意不定义：</strong> 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述已划掉的 ARD-AF）。</li>
 <li><strong>四个例子：</strong> spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（PRD-Q）。它们只是说明用的例子，不是本仓库的 gold。</li>
 <li><strong>暂时测不了的：</strong> 阶段编排的执行效果（wayfinder 写没写规则由 TST-AA 检查）、单次改动大小、不同模型之间的偏差，按 PRD-I 标为 <code>Unverified</code>。</li>
@@ -3359,11 +2561,11 @@ flowchart TD
 </ul>
 <h3 id="drawbacks-1">Drawbacks</h3>
 <ul>
-<li>多了一层：改 skill 的行为，要同时改本篇和 <code>SKILL.md</code>。</li>
+<li>多了一层：改 skill 的行为，要同时改契约所在的那一篇和 <code>SKILL.md</code>。</li>
 </ul>
 <h3 id="risks-and-mitigations-1">Risks and Mitigations</h3>
 <ul>
-<li><strong><code>SKILL.md</code> 和本篇慢慢不一致：</strong> 冲突时以本篇为准；spec-review 审 skill 时对照本篇。</li>
+<li><strong><code>SKILL.md</code> 和契约慢慢不一致：</strong> 冲突时以契约为准；spec-review 审 skill 时对照契约所在的那一篇。</li>
 </ul>
 <h3 id="open-questions-1">Open Questions</h3>
 <p>本 feature 的未决问题统一记在 <a href="design/spec-driven-development-design.html#open-questions">parent design 的 Open Questions</a>。和本篇有关的是 QUES-A（交付的 skill 怎么带上标准文件）和 QUES-C（新工具要不要进契约表）。</p>
@@ -3473,6 +2675,10 @@ flowchart TD
 <td>2026-12-25</td>
 <td>补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的</td>
 </tr>
+<tr>
+<td>2026-12-26</td>
+<td>spec-write、spec-review 的契约和流程图搬到各自的规格，本篇只留链接（ARD-DL）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/design/spec-driven-development-design.md</code> · <code>docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -3500,10 +2706,10 @@ flowchart TD
 <p><strong>Verify:</strong> <code>ls skills/spec-organize skills/spec-review</code> 两个目录都在；触发词能找到对应的 skill。</p>
 <h3 id="IMPL-B">IMPL-B — spec-write 和 spec-review 的 SKILL.md</h3>
 <p><strong>状态：</strong> 进行中：两份已改好（a9ae422），还差 TST-S 里判分模型那一半</p>
-<p><strong>目标：</strong> spec-write、spec-review 的 <code>SKILL.md</code> 和 <a href="design/spec-driven-development-design-skill-contracts.html">skill 契约</a>一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
+<p><strong>目标：</strong> spec-write、spec-review 的 <code>SKILL.md</code> 和各自的契约（<a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write design</a>、<a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a>）一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</p>
 <p><strong>步骤：</strong> 契约或标准改了，就用 <code>skill edit</code> 同步修改两份 <code>SKILL.md</code>。</p>
 <p><strong>依赖：</strong> IMPL-A、IMPL-C、IMPL-N。<strong>挡住：</strong> IMPL-E、IMPL-I、IMPL-AA。</p>
-<p><strong>Verify:</strong> <code>SKILL.md</code> 开头的 description（一句话说明什么时候用这个 skill）以「Use when」开头；<code>SKILL.md</code> 里有 MUST 门槛；职责和契约表一致；两个 skill 的正文都提到盖 shed、北京旅游、数学题、股票（PRD-Q），TST-S 通过。</p>
+<p><strong>Verify:</strong> <code>SKILL.md</code> 开头的 description（一句话说明什么时候用这个 skill）以「Use when」开头；<code>SKILL.md</code> 里有 MUST 门槛；职责和各自 design 里的契约一致；两个 skill 的正文都提到盖 shed、北京旅游、数学题、股票（PRD-Q），TST-S 通过。</p>
 <h3 id="IMPL-C">IMPL-C — 三份标准摘要</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
 <p><strong>目标：</strong> <code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code> 是可执行的规则摘要；完整规则仍在 document-standard design 和 reader design（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。</p>
@@ -3574,9 +2780,9 @@ flowchart TD
 <p><strong>Verify:</strong> TST-B 通过；<code>run_spec_checks.py</code> 跑 SDD 目录。</p>
 <h3 id="IMPL-N">IMPL-N — skill 契约</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
-<p><strong>目标：</strong> 先写好 <a href="design/spec-driven-development-design-skill-contracts.html">skill 契约</a>，三个交付 skill 各一行（契约是权威，<code>SKILL.md</code> 照着改）。</p>
+<p><strong>目标：</strong> 先写好 <a href="design/spec-driven-development-design-skill-contracts.html">skill 契约</a>，三个交付 skill 都有契约（契约是权威，<code>SKILL.md</code> 照着改）。spec-write 和 spec-review 的契约后来搬到各自的 design（<a href="decision-history/spec-driven-development-decision-history.html#ard-dl">ARD-DL</a>）。</p>
 <p><strong>依赖：</strong> IMPL-C。<strong>挡住：</strong> IMPL-B、IMPL-W。</p>
-<p><strong>Verify:</strong> 契约表和 PRD-P、ARD-CH 一致：三个交付 skill，加上不交付的 spec-organize。</p>
+<p><strong>Verify:</strong> 契约和 PRD-P、ARD-CH 一致：契约表里有 wayfinder 和不交付的 spec-organize，并链到 spec-write 和 spec-review 的契约。</p>
 <h3 id="IMPL-O">IMPL-O — 网页新鲜度</h3>
 <p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> spec 改了之后重新生成网页；旧的 <code>spec-driven-development.html</code> 已删除。</p>
@@ -3774,7 +2980,7 @@ flowchart TD
 <p>还要改三处：<code>checks/parent_complete.py</code>（只有 report 的 feature 怎么算）；<code>checks/research.py</code> 里软件类和研究类不能混用的规则；<code>must_registry.yaml</code> 的 MUST-B，它引的那句话已经改写。</p>
 <p>行数上限和“默认只留本地”的做法按 document-standard 的 QUES-F、QUES-G 里 agent 的建议。改 <code>size.py</code>、忽略规则和 <code>tools/build_sdd_site.py</code>。提交到 git 的网站默认不列 report。</p>
 <p><code>SPEC-PRESENTATION.md</code> 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。</p>
-<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 find-unknowns 实现计划的最后一个任务在等它。</p>
+<p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 research 实现计划的最后一个任务在等它。</p>
 <p><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
 <h3 id="IMPL-AP">IMPL-AP — spec-write 里 academic 那一句</h3>
 <p><strong>状态：</strong> 已完成 2026-12-13（103731c）</p>
@@ -4060,6 +3266,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 IMPL-AV：未决问题清单放入口 design，表不计入行数上限（ARD-DJ）</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>IMPL-B、IMPL-N 跟着契约的新位置改（ARD-DL）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4885,6 +4095,11 @@ flowchart TD
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td>ARD-DL</td>
+<td>2026-12-26</td>
+<td>quality-automation 移到 SDD 下，改名 spec-checks；spec-write 和 spec-review 的契约搬到 skill-factory 下各自的规格，skill 契约只留链接</td>
+</tr>
+<tr>
 <td>ARD-DK</td>
 <td>2026-12-25</td>
 <td>spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收</td>
@@ -5461,6 +4676,13 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dl"></a>
+<h4 id="ARD-DL">ARD-DL — spec-checks 归到 SDD 下，spec-write 和 spec-review 各有规格</h4>
+<p><strong>原因。</strong> 用户 2026-12-25 在会话 bec6e8cd 里要求重新整理 skill 和规格，并要求「每一个skill单独一个spec」，也问了 quality-automation 是干什么的、还有没有用。查下来：它写的检查脚本、git 钩子和 CI 都在用，这些工具本来就是在 SDD 的任务下做的；名字却看不出这一点，PRD 里还重复写着 auto-tdd、bug 和 spec-review 三个 skill 的需求。</p>
+<p><strong>规则。</strong> 第一，<code>docs/features/quality-automation/</code> 移到 <code>docs/features/spec-driven-development/features/spec-checks/</code>。编号不变，只删掉重复的 PRD-A、PRD-F1、PRD-F2、PRD-F3。第二，spec-write 和 spec-review 的契约和流程图搬到 <a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write</a> 和 <a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review</a> 的 design。它们仍然是 SDD 交付的 skill。第三，spec-organize 和 spec-pipeline 不单独建规格，因为它们是参考文件，不是入口（<a href="#ard-aj">ARD-AJ</a>）。</p>
+<p><strong>代价。</strong> 旧文档和旧提交里的 quality-automation 指的就是现在的 spec-checks。判分的语料原来不含 quality-automation，现在仍然排除 spec-checks，并另外加进那两篇 design，所以判分看到的内容基本不变。</p>
+<p><strong>放弃的方案。</strong> 把 quality-automation 并进 auto-tdd 和 bug：那两个 skill 和检查脚本没有关系。</p>
+<p><strong>出处。</strong> 用户 2026-12-25 同意整张整理方案的原话：「可以，按这张表做，两个目录都删掉」。判分语料的做法是 agent 定的。</p>
 <a id="ard-dk"></a>
 <h4 id="ARD-DK">ARD-DK — 验收时 MUST 全过就通过，没过的 SHOULD、NICE 只列出来</h4>
 <p><strong>原因。</strong> spec-review 验收做完的工作时，每条验收标准分 MUST（必须）、SHOULD（应该）、NICE（最好）三级。<code>skills/spec-review/SKILL.md</code> 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 MUST 标准都过就 ACCEPTED（通过）。MUST 全过、但有一条 SHOULD 或 NICE 没过时，两句给出相反的结果（tracker #94，parent design 的 QUES-H）。</p>
@@ -6344,6 +5566,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-25</td>
 <td>新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>新增 ARD-DL：spec-checks 归到 SDD 下，spec-write、spec-review 各有规格</td>
 </tr>
 </tbody></table>
 </div>

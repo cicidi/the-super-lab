@@ -10,7 +10,7 @@ last_verified: 2026-12-12
 # wayfinder — 规划大任务的决策地图
 
 本篇说明 `wayfinder` 这个 skill 现在怎么工作。
-2026-12-12 的 ARD-M 改了两个接口和调研结果的位置；`import-skills/wayfinder/SKILL.md` 要等 find-unknowns 的 IMPL-D 做完才跟上。
+2026-12-12 的 ARD-M 改了两个接口和调研结果的位置；`import-skills/wayfinder/SKILL.md` 要等 research 的 IMPL-D 做完才跟上。
 源文件：`import-skills/wayfinder/SKILL.md`（commit 43cb1ef 定稿；2026-12-14 移到现在的位置，skill-factory 的 ARD-G）。
 
 ## Problem Statement
@@ -90,7 +90,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。
 通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 M 张执行工单，挂在地图下；没有地图时才另开 1 张母工单（PRD-G、ARD-L，spec-driven-development 的 ARD-DC）。
 
-**DSGN-L 流水线。** 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、implement（实现，写代码这一步它转给 auto-tdd）（PRD-L、ARD-L；最后一步由 agent 改，downstream-delivery 的 QUES-A）。
+**DSGN-L 流水线。** 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、implement（实现，写代码这一步它转给 auto-tdd）（PRD-L、ARD-L；最后一步由 agent 改，skill-factory design 的 QUES-M）。
 
 **DSGN-M 出处。** frontmatter 写 `source_author: mattpocock` 和指向原文件的 `source_url`（PRD-A）。
 
@@ -957,3 +957,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-25 | QUES-H 已定：仓库没有写明地图操作时，GitHub 照已有做法，别的系统停下问用户；DSGN-F 和 Flow 照改 |
 | 2026-12-25 | QUES-A、C、D、F、G 由 agent 定下：接口选择记在 `CLAUDE.local.md`；没有地图的小任务也给回顾、也问审查；阻塞问题检查也读子 feature 的清单 |
 | 2026-12-25 | DSGN-L 和 Flow：流水线最后一步改成 implement，它把写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
+| 2026-12-26 | DSGN-L 的出处改指 skill-factory design 的 QUES-M（ARD-M） |

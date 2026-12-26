@@ -963,7 +963,7 @@ GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自�
 
 双向同步、把工单状态写回 spec（PRD-F）。
 重新切分工作（纵向切片）；写 spec 文档（spec-ingest、spec-write）；写代码（implement）。
-`docs/features/downstream-delivery/` 已原地改写为新 skill（spec-ingest 的 ARD-N）。
+`docs/features/downstream-delivery/` 已原地改写为新 skill（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M。
 
 ## Further Notes
 
@@ -993,7 +993,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | 依赖读错，阻塞边连错或漏连 | 两边取并集，不一致的地方写进报告（DSGN-F）；夹具专门测单边依赖 |
 | 换机器后对应表丢失，GitHub 上开出重复 issue | 开新工单前按带 feature 和 IMPL ID 的标题查找（DSGN-E、DSGN-H） |
 | 误把工单发到公开仓库 | 缺省写本地（DSGN-C）；发到网上前请用户确认一次（QUES-F） |
-| `docs/features/downstream-delivery/` 还描述 to-spec 和 to-tickets，新 skill 上线后成为过时的重复文档 | 已原地改写（spec-ingest 的 ARD-N） |
+| `docs/features/downstream-delivery/` 还描述 to-spec 和 to-tickets，新 skill 上线后成为过时的重复文档 | 已原地改写（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M |
 | Jira 这一路本机没有实测（没有 Jira），链接方向或字段格式可能不对 | 第一次用真实 Jira 时，先在测试项目开两张票核对（DSGN-K） |
 | 移除 to-tickets 后有残留引用，形成断链 | 改前改后各全仓搜索一次（DSGN-M） |
 
@@ -1004,7 +1004,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | QUES-A | 除了每条 IMPL，要不要也为 spec 本身开一张工单？用户以前说过"spec 本身也得有一个ticket"（to-spec PRD-D） | 已定：每个 feature 一张只放链接的母工单（ARD-O、DSGN-N）；spec 仍是文档（`import-skills/wayfinder/SKILL.md` 第 282、292 行） | cicidi | no |
 | QUES-B | 将来接的 Jira 是云版（Jira Cloud）还是自建（Data Center）？ | 已定：只支持云版（ARD-P） | cicidi | no |
 | QUES-C | tracker 配置放在 CLAUDE.local.md 的一行 `tracker:`、缺省用本地，用户同意吗（Q4 未答）？ | 已定：用户 2026-12-07 确认，还可以写仓库名（ARD-T） | cicidi | no |
-| QUES-D | downstream-delivery 的 spec 在新 skill 上线后怎么处理：删除、标为过时，还是改写？ | 已定：原地改写（spec-ingest 的 ARD-N） | cicidi | no |
+| QUES-D | downstream-delivery 的 spec 在新 skill 上线后怎么处理：删除、标为过时，还是改写？ | 已定：原地改写（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M | cicidi | no |
 | QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不算；只加阻塞边，不改标题和正文（DSGN-H） | cicidi | no |
 | QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要，发到 GitHub 或 Jira 之前确认一次清单 | cicidi | no |
 | QUES-G | tracker 是 jira 时，`ticket`、`claim`、`done`、`handoff`、`resume` 怎么做（tracker #94）？`skills/spec-ticket/SKILL.md:290` 写 "Read the tracker as in step 3"（第 3 步可以得出 jira），但 `:313` 到 `:390` 这五个操作的每条命令都是 `gh`；local 另有 `:392` 一小节，jira 没有 | 已定：用户 2026-12-25 选了补全、不测，出问题再提 issue（ARD-W）；`SKILL.md` 已补 | cicidi | no |
@@ -1051,3 +1051,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-25 | QUES-I 已定：DSGN-J 和 Flow 补上 local 模式的 `ticket` |
 | 2026-12-25 | 本机实测（夹具 `blocking-sub` 也跑了，结果符合期望）发现 local 的交接不放手、接手不登记：Flow 的「local tracker」照 GitHub 的规则补齐；已完成的工单不能再认领是 agent 加的 |
 | 2026-12-25 | QUES-E、F 由 agent 定下；GitHub 和 Jira 的 claim 先看工单是不是已经关闭，关闭了就停下（agent 加的，和 local 一致） |
+| 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |

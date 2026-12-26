@@ -40,7 +40,7 @@ acceptance criteria. Every finding in design review gets a severity rating;
 only level 3+ issues are discussed — nitpicks and minor preferences are skipped
 to avoid over-engineering.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-review`). To change this skill, change the spec first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-review/design/spec-review-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## When to Use
 
@@ -85,8 +85,9 @@ missing any of prd, design, decision-history, impl-plan, test-plan → severity 
 
 **Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`.
 
-**Contract authority:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
-defines this skill's inputs, outputs, and boundary. If this body and the contract
+**Contract authority:** `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-review/design/spec-review-design.md`
+(DSGN-A) defines this skill's inputs, outputs, and boundary; `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
+says how the SDD skills divide the work. If this body and the contract
 disagree, the contract wins; change the contract first. This applies document-standard
 `DSGN-G` (authority by concern: the design owns intended behavior); a conflict between
 spec and code is reported, not silently picked.

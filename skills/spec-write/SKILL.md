@@ -30,9 +30,9 @@ metadata:
 
 `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
 
-Writes and edits **committed** feature spec prose. Standards: `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`, `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`, and `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` — if this body and the contract disagree, the contract wins.
+Writes and edits **committed** feature spec prose. Standards: `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`, `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`, and `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-HTML-STANDARD.md` (one site, ARD-BG). Contract: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (DSGN-A) — if this body and the contract disagree, the contract wins. How the SDD skills divide the work: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-write`). To change this skill, change the spec first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## When to Use
 

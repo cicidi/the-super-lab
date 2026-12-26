@@ -214,7 +214,7 @@ def a_no_size_overflow(feature: Path) -> bool:
 
 def a_contract_cited(feature: Path) -> bool:
     text = (ROOT / "skills/spec-review/SKILL.md").read_text(encoding="utf-8")
-    return "spec-driven-development-design-skill-contracts.md" in text
+    return "spec-review/design/spec-review-design.md" in text
 
 
 def a_dh_newest_first(feature: Path) -> bool:

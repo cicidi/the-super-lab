@@ -114,7 +114,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 SDD 的 skill 有一套评测：用标准答案（gold）和裁判模型（judge）给 skill 的产出打分，配置在 `skills/spec-organize/tests/eval.yaml`。
 最近一次是 commit `58d6a97`（2026-12-13）：43 条 MUST 和 10 份标准答案全过。
 这套评测的设计见 [SDD 的 test-plan](../../spec-driven-development/test-plan/spec-driven-development-test-plan.md)，本篇不重复。
-`research` 有一份写在测试计划里的行为场景表，由人读会话记录来判，2026-12-12 做过三次只读试跑（[find-unknowns 的 test-plan](../features/find-unknowns/test-plan/find-unknowns-test-plan.md)）。
+`research` 有一份写在测试计划里的行为场景表，由人读会话记录来判，2026-12-12 做过三次只读试跑（[research 的 test-plan](../features/research/test-plan/research-test-plan.md)）。
 其他 skill 没有类似的评测，也没有标准答案。
 
 **DSGN-Z walter-worker 那一侧有安装测试。**

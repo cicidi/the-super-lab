@@ -1,0 +1,442 @@
+---
+feature: spec-review
+type: design
+state: draft
+health: active
+owner: cicidi
+last_verified: 2026-12-26
+---
+
+# spec-review — 审查规格，验收做完的工作
+
+本篇是 `spec-review` 这个 skill 的权威规格。源文件是 `skills/spec-review/SKILL.md` 和 `skills/spec-review/tests/`；两边不一致时以本篇为准，先改本篇，再改 `SKILL.md`。
+需求见 [PRD](../prd/spec-review-prd.md)，决策见 [decision-history](../decision-history/spec-review-decision-history.md)。
+它和别的 SDD skill 怎么分工，见 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)；它在整条链上的位置，见 [从规格到代码的 skill 链](../../../design/skill-factory-design-chain-delivery.md)。
+
+## Problem Statement
+
+写规格的人看不出自己漏了什么。做完的工作没有人对照验收标准逐条核对时，「做完了」只是一句话。
+
+## Solution
+
+一个只看不改的 skill，分两条路：设计审查在动手之前挑出规格的问题，完成审查对照验收标准检查做完的工作。
+
+## User Stories
+
+见 [PRD](../prd/spec-review-prd.md) 的 `## User Stories` 一节。
+
+## Implementation Decisions
+
+行为写在 `SKILL.md` 里，规则写在标准文件里，决定写在 SDD 的 decision-history 里。[decision-history](../decision-history/spec-review-decision-history.md#别处定下的决定) 有一张表，写明每件事记在哪一条。
+
+## Design
+
+**DSGN-A 契约。** 下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（PRD-A 到 PRD-F）。
+
+| 项 | 内容 |
+|---|---|
+| 什么时候用 | 提交前；或者有人要求审查设计 |
+| 输入 | 要审的文档目录或改动；三份标准文件，加三份审查参考（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)） |
+| 产出 | 一张问题表，每个问题有严重度和修改建议，写成 `raw/review/` 下的一份报告（文档通过时也写）；一次只问用户一个问题 |
+| 不能做的事 | 直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题 |
+
+**DSGN-B 审查时读什么。** 除三份标准文件外，还读 `CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md` 和 `SPEC-SCOPE.md`（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)）。脚本能查的规则先跑 `tools/run_spec_checks.py`（PRD-A、PRD-B）。
+
+**DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。`skills/spec-review/tests/run_case_checks.py` 只查审查案例里脚本能查的那一半；读懂内容的那一半没有执行器（SDD 的 IMPL-Y），所以 PRD-B、PRD-D 和 PRD-F 的效果靠人看。提交说明里有没有审查一行由 git 钩子查（PRD-C）。
+
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+图按 `skills/spec-review/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+### spec-review：分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：skill 被调用"])
+  s0["Step 0：一次只问一个选择<br/>（图在 Step 0 一节）"]
+  which{"要做哪一种审查？"}
+  toA(["转到：Branch A：设计审查"])
+  toB(["转到：Branch B：工作完成审查"])
+  start --> s0
+  s0 --> which
+  which -->|"在实现之前，对 spec、设计文档<br/>或提案做压力测试"| toA
+  which -->|"对照验收标准<br/>核实已完成的工作"| toB
+```
+
+### Step 0：一次只问一个选择
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 0：一次只问一个选择"])
+  z1["1. 读 SPEC-STANDARD.md 第 1 到 3 章<br/>和 SPEC-PRESENTATION.md"]
+  html{"审查的是 HTML 吗？"}
+  addHtml["加读 SPEC-HTML-STANDARD.md"]
+  z2["2. 判断这次工作是<br/>新文档还是修改"]
+  kind{"新文档还是修改？"}
+  same["列出写了同一个事实的<br/>每一篇文档"]
+  named{"用户点名了要审查的文档吗？"}
+  z5[/"3. 先问第一个选择：<br/>审查哪一棵文档树"/]
+  z3["3（续）. 把严重度 3 及以上的问题写进表里<br/>（编号、问题、严重度、选项 A、选项 B、<br/>建议、附加题）；不改 spec"]
+  z4[/"4. 只问第 1 行"/]
+  extra{"这一行的附加题一格<br/>有内容吗？"}
+  askExtra[/"用户回答后，问这一行的<br/>附加题（可选的追问）"/]
+  more{"还有下一行吗？"}
+  next[/"问下一行"/]
+  done(["结束：每一行都问过了"])
+  start --> z1
+  z1 --> html
+  html -->|"是"| addHtml
+  html -->|"否"| z2
+  addHtml --> z2
+  z2 --> kind
+  kind -->|"是修改"| same
+  kind -->|"是新文档"| named
+  same --> named
+  named -->|"否"| z5
+  named -->|"是"| z3
+  z5 --> z3
+  z3 --> z4
+  z4 --> extra
+  extra -->|"是"| askExtra
+  extra -->|"否"| more
+  askExtra --> more
+  more -->|"是"| next
+  more -->|"否"| done
+  next --> extra
+```
+
+### 哪些情况记为问题
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：在被审查的 spec 里<br/>发现了一处情况"])
+  research{"是研究类 feature 吗？"}
+  rNote["审查格式、一致性、每个结论有没有证据；<br/>不判断结论对不对；它的根目录只需要<br/>proposal、synthesis 和 judgment-log"]
+  what{"发现的是什么？"}
+  sevMust["严重度 3 或以上"]
+  sevSelf["严重度 3 或以上"]
+  sevParent["严重度 3 或以上"]
+  sevRes["严重度 3 或以上"]
+  nice["严重度 2：列为已跳过，<br/>不讨论"]
+  read["严重度 3：引用原句，<br/>给出直白的改写"]
+  mech["引用时带上检查 id 和路径"]
+  l1["记为一个问题"]
+  done(["结束：只提修改建议；不悄悄改写 spec<br/>或代码；不动手改"])
+  start --> research
+  research -->|"是"| rNote
+  research -->|"否"| what
+  rNote --> what
+  what -->|"违反了 SPEC-STANDARD 的一条 MUST 规则<br/>（reader HTML：没有划线开关，或者章、<br/>小节、条款用同一个字号）"| sevMust
+  what -->|"违反了一条 NICE 规则"| nice
+  what -->|"可读性：一个术语没有解释、术语表里<br/>也没有，或者有一节本科程序员读不懂"| read
+  what -->|"自洽：spec 违反了<br/>它自己的一条规则"| sevSelf
+  what -->|"parent initiative 的根目录缺 prd、design、<br/>decision-history、impl-plan、test-plan<br/>中的任何一篇"| sevParent
+  what -->|"研究类 feature 违反了格式、<br/>一致性或证据的规则"| sevRes
+  what -->|"缺 L1 内容，有不该出现的实现细节，<br/>或者关于当前实现的说法<br/>在代码里找不到依据"| l1
+  what -->|"机械检查查出的<br/>一个问题"| mech
+  sevMust --> done
+  sevSelf --> done
+  sevParent --> done
+  sevRes --> done
+  nice --> done
+  read --> done
+  mech --> done
+  l1 --> done
+```
+
+### Branch A：设计审查
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Branch A：设计审查"])
+  pick["不问用户，自己选模式"]
+  big{"目标是 parent spec 或 skill 契约，<br/>或者用户要的是对抗审查或签字确认吗？"}
+  toFull(["转到：Full Adversarial Review：Phase 1"])
+  toQuick(["转到：Quick Scan：快速扫描"])
+  start --> pick
+  pick --> big
+  big -->|"是"| toFull
+  big -->|"否"| toQuick
+```
+
+### Branch A：Severity Gate（严重度门槛）和提问
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一个问题按 5 级标度<br/>评了严重度"])
+  level{"是哪一级？"}
+  l5["必须改"]
+  l4["应该改"]
+  l3["讨论后决定"]
+  skip2["跳过：过滤掉，不辩论"]
+  skip1["跳过：过滤掉，不辩论"]
+  allLow{"每个问题都在 2 级或以下吗？"}
+  pass["说明这篇文档通过"]
+  write["仍然把报告写到 raw/review/ 下；<br/>commit 的 Spec-Review: 行引用它"]
+  stop(["停止"])
+  ask["提问只能走 Step 0：一次问表里的一行；<br/>不另加一个菜单，把所有问题一起<br/>归到 quick scan 或 full review"]
+  toS0(["转到：Step 0（表和表里的行）"])
+  start --> level
+  level -->|"5 - Critical（严重）"| l5
+  level -->|"4 - Important（重要）"| l4
+  level -->|"3 - Worth discussing（值得讨论）"| l3
+  level -->|"2 - Minor（次要）"| skip2
+  level -->|"1 - Nitpick（小毛病）"| skip1
+  l5 --> allLow
+  l4 --> allLow
+  l3 --> allLow
+  skip2 --> allLow
+  skip1 --> allLow
+  allLow -->|"是"| pass
+  allLow -->|"否"| ask
+  pass --> write
+  write --> stop
+  ask --> toS0
+```
+
+### Quick Scan：快速扫描
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Quick Scan：快速扫描"])
+  q1["1. 读目标文档"]
+  mech[["运行机械检查：<br/>python3 tools/run_spec_checks.py<br/>对象是 docs/features/F/ 或被审查的文档树"]]
+  q2["2. 质疑每一个说法：假设成立吗？<br/>边界情况有没有覆盖？有没有忽略业界的<br/>其他做法？spec 守不守自己的规则？<br/>本科生能读懂每一节吗？"]
+  q3["3. 上网找相反的证据或更好的做法<br/>（每个主要说法至少搜一次）"]
+  q4["4. 按严重度标度给每个问题评 1 到 5 级<br/>（见 Branch A：Severity Gate 和提问一节）"]
+  q5["5. 把缺口报告（Gap Report）写到<br/>docs/features/F/raw/review/ 下<br/>（不要提交 raw/）"]
+  done(["结束：缺口报告已写好，<br/>结论是 PASS 或 NEEDS WORK"])
+  start --> q1
+  q1 --> mech
+  mech --> q2
+  q2 --> q3
+  q3 --> q4
+  q4 --> q5
+  q5 --> done
+```
+
+### Full Adversarial Review：Phase 1（独立评审）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Full Adversarial Review，<br/>Phase 1：独立评审"])
+  launch["同时启动两个 reviewer"]
+  a1["Reviewer A，1. 读目标文档"]
+  a2["Reviewer A，2. 对每一节提出质疑：<br/>假设、可行性、风险、边界情况"]
+  a3["Reviewer A，3. 为每个主要说法或决定上网查；<br/>找业界做法、相反的证据或更好的方案；<br/>写出 URL"]
+  a4["Reviewer A，4. 输出有结构的问题：<br/>章节、疑点、带 URL 的证据、<br/>严重度 1 到 5、建议的改法"]
+  b1["Reviewer B，1. 独立读目标文档<br/>（不看 Reviewer A 的输出）"]
+  b2["Reviewer B，2. 从正确、完整、清楚、<br/>一致四个方面评审"]
+  b3["Reviewer B，3. 核对每一条声称的约束：<br/>是真的，还是假设的？"]
+  b4["Reviewer B，4. 输出有结构的问题：<br/>章节、疑点、证据（文档行号或代码引用）、<br/>严重度 1 到 5、建议的改法"]
+  to2(["转到：Full Adversarial Review：<br/>Phase 2 和 Phase 3"])
+  start --> launch
+  launch --> a1
+  launch --> b1
+  a1 --> a2
+  a2 --> a3
+  a3 --> a4
+  b1 --> b2
+  b2 --> b3
+  b3 --> b4
+  a4 --> to2
+  b4 --> to2
+```
+
+### Full Adversarial Review：Phase 2 和 Phase 3（裁决和报告）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 2：裁决，由协调者<br/>（主持这次审查的 agent）来做"])
+  p1["1. 按严重度过滤"]
+  lvl{"这个问题在 3 级或以上吗？"}
+  drop["丢掉：两个 reviewer 的 1 到 2 级问题<br/>都不辩论"]
+  p2["2. 对比两边的问题"]
+  both{"两个 reviewer 各自独立地<br/>指出了同一个问题吗？"}
+  ev{"简短复查：这个问题<br/>有具体证据吗？"}
+  acc["接受这个问题，记下改法"]
+  skip["跳过它"]
+  p3["3. 分歧"]
+  dis{"两个 reviewer 对严重度<br/>或改法有分歧吗？"}
+  r1["集中辩论（最多 3 轮）。第 1 轮：<br/>双方各用最多 3 句话说明理由"]
+  r2["第 2 轮：带证据反驳<br/>（引用出处或代码）"]
+  r3["第 3 轮：最终立场，每方最多 2 句；<br/>不加新证据"]
+  p4["4. 辩论后由裁判裁定；<br/>裁定是最终的"]
+  rule{"裁定是什么？"}
+  ruled["记下裁定"]
+  defer["在报告里标为暂缓；<br/>不再辩论"]
+  rep["Phase 3：把审查报告写到<br/>docs/features/F/raw/review/ 下<br/>（不要提交 raw/）"]
+  done(["结束：报告已写好，结论是<br/>APPROVED、NEEDS REVISION 或 BLOCKED"])
+  start --> p1
+  p1 --> lvl
+  lvl -->|"否"| drop
+  lvl -->|"是"| p2
+  p2 --> both
+  both -->|"是"| acc
+  both -->|"否，只有一个 reviewer"| ev
+  ev -->|"是"| acc
+  ev -->|"否"| skip
+  acc --> p3
+  p3 --> dis
+  dis -->|"是"| r1
+  dis -->|"否"| rep
+  r1 --> r2
+  r2 --> r3
+  r3 --> p4
+  p4 --> rule
+  rule -->|"接受提议、驳回<br/>或折中"| ruled
+  rule -->|"平局"| defer
+  ruled --> rep
+  defer --> rep
+  drop --> rep
+  skip --> rep
+  rep --> done
+```
+
+### Branch B：工作完成审查
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Branch B：工作完成审查"])
+  c1["Phase 1 Collector（收集），1. 读用户给的<br/>PRD、设计文档、spec 和实现计划"]
+  c2["2. 搜相关的 GitHub issue<br/>（按主题关键词过滤）"]
+  c3["3. 读 git log<br/>（从 base 分支以来的 commit）"]
+  c4["4. 扫一遍测试目录<br/>和已有的测试文件"]
+  syn["汇总成 raw/review/ 下的验收文件：<br/>Acceptance Criteria、Test Plan、<br/>Regression Guard"]
+  exec["Phase 2 Reviewer（审查）：执行测试计划；<br/>真的把测试跑起来，不只是读代码"]
+  v1[["1. 跑已有的测试集；<br/>记下通过和失败的数量"]]
+  e2e{"有 E2E 场景吗？"}
+  v2["2. 按测试计划的 Steps 写 Playwright 脚本，<br/>启动 dev server，跑测试，<br/>给失败的地方截图"]
+  api{"有 API 场景吗？"}
+  v3[["3. 用 curl 或 httpie 请求各个 endpoint；<br/>核对响应"]]
+  man{"有手工场景吗？"}
+  v4["4. 沿代码路径走一遍；核对逻辑"]
+  v5["5. 对照验收标准检查 git diff 的覆盖：<br/>每个改动的文件都应该<br/>对得上一条标准"]
+  v6["6. 查有没有调试代码、写死的密钥、<br/>遗留的 console.log"]
+  rep["Phase 3 Sign-Off（签字）：在 raw/review/ 下<br/>写出报告文件（不要提交 raw/）"]
+  res{"各条标准的结果怎样？"}
+  rej["REJECTED：未通过标准的表（编号、标准、<br/>状态 FAIL 或 MISSING、原因、该改哪里），<br/>加上给实现者的待办事项"]
+  acc["ACCEPTED：已签字的标准表（编号、标准、<br/>状态 PASS、证据写成 file:line<br/>和测试结果）；没过的 SHOULD、NICE 标准<br/>另列一张表（状态、原因），不挡验收"]
+  sign["在验收文件里给每条通过的标准<br/>加上 SIGNED 标记"]
+  endRej(["结束：不通过"])
+  endAcc(["结束：通过"])
+  start --> c1
+  c1 --> c2
+  c2 --> c3
+  c3 --> c4
+  c4 --> syn
+  syn --> exec
+  exec --> v1
+  v1 --> e2e
+  e2e -->|"是"| v2
+  e2e -->|"否"| api
+  v2 --> api
+  api -->|"是"| v3
+  api -->|"否"| man
+  v3 --> man
+  man -->|"是"| v4
+  man -->|"否"| v5
+  v4 --> v5
+  v5 --> v6
+  v6 --> rep
+  rep --> res
+  res -->|"有 MUST 标准<br/>是 FAIL 或 MISSING"| rej
+  res -->|"所有 MUST<br/>标准都通过"| acc
+  rej --> endRej
+  acc --> sign
+  sign --> endAcc
+```
+
+### 附带规则
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：审查过程中的任何时候"])
+  what{"遇到了什么？"}
+  contract["以契约为准；<br/>先改契约"]
+  code["报告这个冲突；<br/>不悄悄选一边"]
+  raw["它不能被提交"]
+  done(["结束"])
+  start --> what
+  what -->|"本 SKILL.md 的正文和<br/>skill 契约不一致"| contract
+  what -->|"spec 和代码<br/>有冲突"| code
+  what -->|"本地有一个<br/>raw/ 目录"| raw
+  contract --> done
+  code --> done
+  raw --> done
+```
+
+### When NOT to Use：什么时候不用
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：来了一个请求"])
+  what{"是什么情况？"}
+  endPr(["结束：不用这个 skill"])
+  endTrivial(["结束：不用这个 skill"])
+  endNoDoc(["结束：不用这个 skill"])
+  endTalk(["结束：不用这个 skill"])
+  start --> what
+  what -->|"代码层面的 PR review<br/>（逐行看 diff）"| endPr
+  what -->|"很小的一行改动，<br/>不影响架构"| endTrivial
+  what -->|"没有具体的文档或验收标准<br/>可以对照"| endNoDoc
+  what -->|"纯聊天式的头脑风暴，<br/>不需要正式产出"| endTalk
+```
+
+## Testing Decisions
+
+- `skills/spec-organize/tests/test_skill_examples.py`：正文有四个例子，并引用 skill 契约（SDD 的 TST-S）。
+- `python3 skills/spec-review/tests/run_case_checks.py`：审查案例里机械的那一半（SDD 的 TST-H）。
+- `python3 tools/check_skills.py skills/spec-review`：格式和 `Spec:` 一行。
+
+## Out of Scope
+
+改文档是 spec-write 的事。代码审查用 matt-code-review。研究类文档只查格式、一致和依据，不判断结论对不对。
+
+## Further Notes
+
+流程图 2026-12-25 画成，2026-12-26 从 SDD 的 skill 契约原样搬来；更早的修改记录在那一篇的 Change Log 里。
+
+## Alternatives Considered
+
+把写和审合成一个 skill：放弃（[SDD 的 ARD-AJ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-aj)）。任何一条标准不过就拒收：放弃（[SDD 的 ARD-DK](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dk)）。
+
+## Drawbacks
+
+SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要同时改本篇和 `SKILL.md`。
+
+## Risks and Mitigations
+
+| 风险 | 缓解 |
+|---|---|
+| `SKILL.md` 和本篇慢慢不一致 | 以本篇为准，先改本篇，再改 `SKILL.md`（skill-factory 的 ARD-J） |
+| 用户跳过审查 | 提交说明里写明 `skipped by user`，看得出来 |
+
+## Open Questions
+
+本 skill 现在没有自己的未决问题。SDD 的 skill 怎么带上标准文件，记在 [SDD design 的 Open Questions](../../../../spec-driven-development/design/spec-driven-development-design.md#open-questions) 的 QUES-A。
+
+## Reversibility
+
+改动都在 git 里，用 `git revert` 撤回本篇和 `SKILL.md`。已安装的副本要更新安装才同步。
+
+## Change Log
+
+| Date | Change |
+|------|--------|
+| 2026-12-26 | 初版：契约和流程图从 SDD 的 skill 契约搬来，流程图没有改 |
