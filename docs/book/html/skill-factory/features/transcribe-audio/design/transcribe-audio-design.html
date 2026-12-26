@@ -271,6 +271,20 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
+<td>没有显卡时默认用哪个模型？<code>SKILL.md</code> 第 38 行 &quot;use a smaller model (<code>tiny</code> or <code>base</code>)&quot;，第 55 行 &quot;use --model tiny or base&quot;；第 96 行 &quot;Default: <code>medium</code> for English, <code>large</code> for Chinese or mixed-language audio&quot;，没有提显卡</td>
+<td>未定（agent-job-tracker#94）。默认值是 agent 写的，理由 UNKNOWN（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。流程图按&quot;没有显卡就用 tiny 或 base&quot;画。用小模型：快，中文准确度低。仍用 medium 或 large：准，CPU 上慢 5 到 10 倍（第 52 行）</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td>选模型按哪一处：第 87 到 94 行的表（按用途，&quot;Podcasts, meetings&quot; 用 <code>small</code>），还是第 96 行的默认值（按语言，英文用 <code>medium</code>）？</td>
+<td>未定（agent-job-tracker#94；<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a> 的理由 UNKNOWN）。同一段英文播客，两处给出 <code>small</code> 和 <code>medium</code> 两个答案。按语言：表只作参考。按用途：第 96 行只在表里没有对应情况时才用</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -298,6 +312,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent-job-tracker#94：新增 <a class="id-ref" href="#QUES-F">QUES-F</a>（没有显卡时的默认模型）和 <a class="id-ref" href="#QUES-G">QUES-G</a>（选模型的两处写法）；skill 没有改</td>
 </tr>
 </tbody></table></div>
       </div>

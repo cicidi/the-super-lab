@@ -248,11 +248,11 @@ Goal: simulate the target audience and verify the Goal from Phase 0 was achieved
    - A **review/观后感**: what impression did the content leave? Was it engaging? Clear? Did anything confuse?
    - A **summary**: what was the main takeaway? Does it match the Phase 0 Goal statement?
 4. Present the audience agent's review and summary to the user.
-5. Compare the agent's summary against the Phase 0 Goal statement. If there's a gap — the agent took away something different from the intended message — identify which phase needs revision and loop back.
+5. Compare the agent's summary against the Phase 0 Goal statement. If there's a gap — the agent took away something different from the intended message — identify which phase needs revision. Do not loop back here: the user decides at Checkpoint 4.
 
 **Output:** `projects/<name>/output/final/audience_review.md`
 
-**Fallback:** if the audience agent's review shows a misalignment, go back to the phase that introduced the gap:
+**Fallback:** if the audience agent's review shows a misalignment and the user chooses "revise" at Checkpoint 4, go back to the phase that introduced the gap:
 - Goal not clear → Phase 0 (refine goal statement)
 - Missing examples or evidence → Phase 1 (add source material)
 - Structure issue → Phase 2 (revise content plan)
@@ -300,7 +300,7 @@ On any phase failure:
 
 ## Quality Gates
 
-Before proceeding past each checkpoint, confirm:
+Before proceeding past each phase, confirm:
 - Phase 0: Goal statement is explicit and measurable
 - Phase 1: All sources ingested or gaps acknowledged
 - Phase 2: Content plan covers the Goal

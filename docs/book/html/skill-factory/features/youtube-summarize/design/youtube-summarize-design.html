@@ -279,6 +279,27 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td>超过 2 小时的视频是不处理，还是用户确认后处理？<code>SKILL.md</code> 第 29 行和第 56 行（When NOT to Use：&quot;Video is over 2 hours long&quot;）；第 243 行 &quot;Do NOT process videos over 2 hours without user confirmation&quot;</td>
+<td>未定（agent-job-tracker#94）。两句同出于 commit cd0e658，b04f00a 只改了后一句的措辞。流程图按&quot;确认后处理&quot;画；1 小时那条线另见 <a class="id-ref" href="#QUES-F">QUES-F</a>。不处理：第 243 行多余。确认后处理：When NOT to Use 的那一条要改写</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>Tier 1 拿到的字幕要不要过 Step 4 精校？<code>SKILL.md</code> 第 104 行 &quot;this is the ground truth&quot;，第 230 行只要求 &quot;after any Tier 2 transcription&quot;；第 155 行 &quot;The raw transcript CANNOT be used directly&quot;，第 158 行 &quot;from Tier 1, 2a, or 2b&quot;</td>
+<td>未定（agent-job-tracker#94）。四句同在 commit d64e05c 的版本里；用户的原话只说音频和截图转出的文本（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。流程图按&quot;要过&quot;画。要过：自动字幕的错字也会改，第 104 行的说法要换。不过：Tier 1 直接进 Step 5，第 158 行去掉 Tier 1</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
+<td>什么条件下跑 Tier 2b？<code>SKILL.md</code> 第 217 行：&quot;Burned-in subs only&quot; 直接用 Tier 2b；第 221 到 223 行：&quot;when you know the video has important on-screen text or burned-in subtitles&quot;；第 246 到 247 行：&quot;unless Tier 2a produced sparse results or user confirms burned-in subs exist&quot;</td>
+<td>未定（agent-job-tracker#94）。第 246 到 247 行的限制是 agent 写的，用户没有说过（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-D">ARD-D</a>）；<a class="id-ref" href="#DSGN-F">DSGN-F</a> 照这两行写。按 &quot;you know&quot;：agent 自己判断有硬字幕就能跑。按第 246 到 247 行：先跑 Tier 2a 或问用户，&quot;只有硬字幕&quot;的视频也一样</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -298,6 +319,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent-job-tracker#94：新增 <a class="id-ref" href="#QUES-H">QUES-H</a>（超过 2 小时）、<a class="id-ref" href="#QUES-I">QUES-I</a>（Tier 1 要不要精校）、<a class="id-ref" href="#QUES-J">QUES-J</a>（Tier 2b 的条件）；skill 没有改</td>
 </tr>
 </tbody></table></div>
       </div>

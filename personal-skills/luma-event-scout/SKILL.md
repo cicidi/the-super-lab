@@ -447,7 +447,7 @@ After each list is generated:
 
 ## Process
 
-1. Fetch broad AI category pages first (`luma.com/sf/ai`, `luma.com/sf`) — do NOT limit to specific calendars
+1. Fetch events with the calendar API first (Strategy 0, 0a, 0c), then filter by Bay Area and date (Strategy 0b) — do NOT limit to the calendars already known
 2. For each candidate event matching topic keywords, fetch the event detail page to confirm the date
 3. Extract date, time, location, description, speakers from the detail page
 4. **For every speaker and host**: run maigret username search, then check LinkedIn/GitHub/Google Scholar
@@ -462,7 +462,7 @@ After each list is generated:
 
 ## Anti-Patterns
 
-- Do not include paid events without clearly calling them out
+- Do not recommend paid events — free only
 - Do not recommend events where speakers have no verifiable background
 - Do not skip speaker background checks — this is the core value prop
 - Do not skip maigret search for any speaker or host — every name must be checked
@@ -472,9 +472,9 @@ After each list is generated:
 - Do not recommend events from tiny companies with no traction unless the speaker has 牛校/大厂 credentials
 - Do not recommend hackathons that only offer "platform credits" or "API credits" as prizes — these are product-testing exercises
 - Do not recommend hackathons hosted by small/unknown companies — they're using participants as free labor
-- Do not rely only on specific calendars — always start with broad AI category search
+- Do not rely only on the calendars already known — always chain-discover new ones (Strategy 0a, 0c)
 - Do not recommend an event without a speaker credential tag on the output card
-- Do not list an event in "Excluded" without a specific rejection reason
+- Do not list an event in "Strongly NOT Recommended" without a specific rejection reason
 
 ### Concrete Examples of Past Rejects
 

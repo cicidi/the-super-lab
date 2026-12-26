@@ -51,7 +51,7 @@
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> AI 的规则。</strong> 不得修改、移动、删除或重排块内内容；可以读它，可以在块外加内容（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-B">PRD-B</a>）。 可以建议加保护，但不给用户没要求的内容加（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>）。 反模式：没有用户指示就去掉标记；为了格式改动块内文字。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span>：任何编辑后受保护块保持原样；开始和结束标记成对出现。 <span class="lvl lvl--nice">NICE</span>：找出值得保护的段落，如 PRD 需求、架构决定、法律条款、安全策略（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 标记写法与工具。</strong> SKILL.md 教 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 这种基本写法（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-A">PRD-A</a>）。 walter-worker 的合并工具还认 <code>PROTECTED START</code>/<code>PROTECTED END</code>；没写结束标记时，保护会延伸到文件末尾（0936956）。 SKILL.md 也写了带名字的写法，如 <code>&lt;!-- PROTECTED:CRITICAL-RULES --&gt;</code>，结束标记用同一个名字（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-H">ARD-H</a>）。 工具按先后顺序配对，不核对名字。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 存放与命名。</strong> 文件在 <code>personal-skills/doc-protect/</code>，属于个人 skill（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-F">PRD-F</a>）。 <code>name</code> 字段是 <code>doc-protect</code>（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-H">PRD-H</a>），正文标题却是 <code>walter-worker-doc-protect</code>（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 存放与命名。</strong> 文件在 <code>personal-skills/doc-protect/</code>，属于个人 skill（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-F">PRD-F</a>）。 <code>name</code> 字段和正文标题都是 <code>doc-protect</code>（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-C">ARD-C</a>）；标题在 2026-12-25 之前是 <code>walter-worker-doc-protect</code>（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 内容来源。</strong> 现在的规则和流程与 c3f771f 原版一致，只改成了 skill 的固定章节格式（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-G">PRD-G</a>）。 用户要的是&quot;通过 skill create 新建&quot;，这次迁移更像搬运，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../personal-skills/doc-protect/SKILL.md"><code>personal-skills/doc-protect/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -206,7 +206,7 @@ flowchart TD
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td><code>name</code> 与正文标题不一致，要不要统一（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-H">PRD-H</a>）？</td>
-<td>parent 决策 0082 要前缀，3395648 去掉了</td>
+<td>已统一成 <code>doc-protect</code>（2026-12-25）：名字不加前缀（skill-factory 的 <a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-G">ARD-G</a>；0082 已被划掉），3395648 改了 <code>name</code>、漏了标题（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-C">ARD-C</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -247,6 +247,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent-job-tracker#94：正文标题改回 <code>doc-protect</code>，和 <code>name</code> 一致；<a class="id-ref" href="#DSGN-G">DSGN-G</a> 和 <a class="id-ref" href="#QUES-E">QUES-E</a> 跟着改</td>
 </tr>
 </tbody></table></div>
       </div>

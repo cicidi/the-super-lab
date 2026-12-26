@@ -52,15 +52,15 @@ SKILL.md 把"先写完全部测试再写全部代码"列为反模式，要求一
 第一层是确定性测试：用 MockGateway（按固定规则回答的假 LLM 接口）跑固定场景，同样输入永远得到同样输出（PRD-F）。
 每写一个测试，就只改一个维度再写 2 到 3 个变体，这就是举一反三（PRD-E）。
 第二层由真实 LLM 扮演用户，至少用两个不同的模型，同样写变体（PRD-G）。
-第三层是质量评判：逐轮分析回复质量、找错误、看多轮对话是否连贯，打 1 到 10 分（PRD-H）。
+第三层是质量评判，由 Agent-D 执行（DSGN-F；commit 7bfe010 原文是 "Tier 3: Quality Judge (Agent-D)"）：逐轮分析回复质量、找错误、看多轮对话是否连贯，打 1 到 10 分（PRD-H）。
 
 **DSGN-E Agent-C 仲裁。** A 和 B 对测试失败的根因有分歧时，C 读失败的测试、实现代码和 spec 后裁定（PRD-C）。
 优先级是 spec 高于框架约定，框架约定高于代码风格；裁定必须引用 spec 的具体章节。
 
-**DSGN-F Agent-D 质量裁判。** 每次测试通过后都运行，输出带分数和具体建议的质量报告。
+**DSGN-F Agent-D 质量裁判。** 每次测试通过后都运行，跑的就是第三层（DSGN-D），输出带分数和具体建议的质量报告。
 没有它的签字，不能算完成（PRD-H）。
 
-**DSGN-G 完成标准。** 四条同时满足才停：todo 清单为空；三层测试都通过；Agent-D 签字；
+**DSGN-G 完成标准。** 四条同时满足才停：todo 清单为空；跑过的测试层都通过（用户拒绝时第二层跳过，不算没通过，ARD-M）；Agent-D 签字；
 contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 HIGH 两个最高级别的问题（PRD-D、PRD-J）。
 contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（ARD-L）。
 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（PRD-K）。
@@ -166,13 +166,13 @@ flowchart TD
   decl{"用户拒绝吗？"}
   skip["跳过 Tier 2，并在报告里说明"]
   t2["Tier 2 Simulated LLM（模拟用户）：由真实的<br/>LLM 扮演用户；至少用 2 个不同的模型；<br/>变体的做法和 Tier 1 相同"]
-  t3["Tier 3 Quality Judge（质量评判）：逐轮分析<br/>回答质量、错误检测、多轮连贯性；<br/>打分 1-10"]
+  t3["Tier 3 Quality Judge（质量评判），由 Agent D 执行：逐轮分析<br/>回答质量、错误检测、多轮连贯性；<br/>打分 1-10"]
   fail{"有失败吗？"}
   task["每个失败都记成一个要跟踪的任务"]
   dis{"A 和 B 对根因的看法不一致吗？"}
   c["Agent C（Arbitration Judge，仲裁）：读失败的<br/>测试、实现和 spec；优先级：先 spec，<br/>再框架惯例，最后风格；<br/>裁决要引用 spec 的章节"]
   closed["Closed-loop rule（闭环规则）：修代码时，<br/>也要修放过这个 bug 的 spec 和 skill"]
-  d["Agent D（Quality Judge，质量评判）：每次<br/>测试通过后都运行；出一份质量报告，<br/>带分数和具体建议"]
+  d["Agent D（Quality Judge，质量评判）：按刚跑完的<br/>Tier 3 出一份质量报告，带分数和具体建议；<br/>完成要有它的签字"]
   toDone(["转到：Auto TDD：完成标准"])
   start --> a
   a --> pre
@@ -206,7 +206,7 @@ flowchart TD
 flowchart TD
   start(["开始：Auto TDD：完成标准"])
   todo{"todo 列表空了吗？"}
-  tiers{"三层测试都通过了吗？"}
+  tiers{"跑过的测试层都通过了吗？<br/>（用户拒绝时 Tier 2 跳过）"}
   sign{"质量评判 Agent D 签字了吗？"}
   rev[["Contrarian review（反方审查）：运行<br/>spec-review 的 Quick Scan"]]
   gaps{"有 level 5（Critical）或 level 4（Important）<br/>的问题吗？它们算作 CRITICAL<br/>和 HIGH 缺口"}
@@ -368,3 +368,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 2026-12-14 | QUES-F 已答：补上出处和原作者的版权声明 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 消除自相矛盾（tracker #94）：第三层由 Agent-D 执行；第二层被跳过不挡完成（ARD-M）；循环出口指向四条完成标准（DSGN-G）。Flow 里第三层只跑一次（Tier 3 那一框），Agent D 那一框是质量报告和签字；SKILL.md 开头的「never stops until all tiers pass」也改指完成标准 |

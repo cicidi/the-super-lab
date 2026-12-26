@@ -374,6 +374,13 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>sub-shape B 的一次性路由放在哪里？<code>import-skills/prototype/UI.md:29</code> 写 &quot;Create a <strong>throwaway route</strong> following whatever routing convention the project already uses — don&#x27;t invent a new top-level structure&quot;（<code>SKILL.md:48</code> 也这样写）；<code>UI.md:76</code> 写 &quot;For sub-shape B (new page): the throwaway route under <code>/prototype/&lt;name&gt;</code> mounts the same switcher&quot;，这是一个新的顶层路径。</td>
+<td>规则本身 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 已定：沿用项目的路由约定。改不改文件没有定：两句都是上游原文（fa460cb；<code>gh api</code> 2026-12-25 查上游 HEAD 的 <code>UI.md:28</code>、<code>:75</code> 仍是这两句），而 <a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a> 定了正文原样导入。选「改 <code>UI.md:76</code>，去掉 <code>/prototype/&lt;name&gt;</code>」：这个文件不再和上游一字不差，<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a> 要加一句后来的修改；选「不改」：两句照旧，做的时候按 <a class="id-ref" href="#DSGN-D">DSGN-D</a>。问 cicidi（tracker cicidi/agent-job-tracker#94）。</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 原版可从 <code>source_url</code> 重新取回。已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -401,6 +408,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>tracker #94：新增 <a class="id-ref" href="#QUES-E">QUES-E</a>，<code>UI.md:76</code> 的 <code>/prototype/&lt;name&gt;</code> 和 <code>UI.md:29</code> 的「不新造顶层结构」对不上；skill 文件没有改</td>
 </tr>
 </tbody></table></div>
       </div>

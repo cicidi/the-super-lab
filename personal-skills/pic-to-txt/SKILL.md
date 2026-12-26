@@ -252,9 +252,9 @@ Report back:
 
 | User says | OCR engine | Best for |
 |-----------|-----------|----------|
-| "中文" / Chinese content | PaddleOCR (ch) | Chinese documents, mixed CJK |
+| "中文" / Chinese or mixed Chinese/English content | PaddleOCR (ch) | Chinese documents, mixed CJK |
 | "英文" / English content | EasyOCR (en) | Clean English text, GPU accelerated |
-| "auto" / mixed | `ocr.py --lang auto`: Chinese characters in file or folder names → PaddleOCR, else EasyOCR; or ask user | When unsure, prefer PaddleOCR for mixed C/E |
+| "auto" | `ocr.py --lang auto`: Chinese characters in file or folder names → PaddleOCR, else EasyOCR; or ask user | When unsure, prefer PaddleOCR for mixed C/E |
 
 When the language is ambiguous (folder name could be either), ask the
 user before proceeding.

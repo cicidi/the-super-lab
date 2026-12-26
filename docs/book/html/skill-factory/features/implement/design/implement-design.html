@@ -54,7 +54,7 @@
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 冲突先报告。</strong> 代码和 spec 说法不一致时，两边都不悄悄改（<a class="id-ref" href="../prd/implement-prd.html#PRD-G">PRD-G</a>）。 agent 报告冲突，列出两边的证据，然后问用户以哪边为准。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 auto-tdd 的关系。</strong> wayfinder 的流水线是 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd（wayfinder 的 ARD-L），build 一步用的是 auto-tdd（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>）。 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 出处。</strong> frontmatter 的 <code>source_author</code> 是 mattpocock，<code>source_url</code> 指向原仓库的 engineering/implement/SKILL.md（<a class="id-ref" href="../prd/implement-prd.html#PRD-B">PRD-B</a>）。 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 认领和交接。</strong> 做 ticket 前用 spec-ticket 的 <code>claim</code> 认领，做完关闭；停下前、PR 合并后、放弃分支时用它的 <code>handoff</code> 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。 两份进度记录各管什么、哪些规则有程序把关，见分篇 <a href="implement-design-ticket-status.html">ticket 状态</a>；需求是 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>，决策是 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-H">ARD-H</a>。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 认领和交接。</strong> 做 ticket 前用 spec-ticket 的 <code>claim</code> 认领；测试通过、审查完成、工作已提交之后用它的 <code>done</code> 关闭（<code>done</code> 的评论要写 commit，spec-ticket <code>SKILL.md</code> 的 done 一节）；停下前、PR 合并后、放弃分支时用它的 <code>handoff</code> 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。 两份进度记录各管什么、哪些规则有程序把关，见分篇 <a href="implement-design-ticket-status.html">ticket 状态</a>；需求是 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>，决策是 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-H">ARD-H</a>。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 代码和 spec 一起交付。</strong> 改了行为、决定、任务或测试，同一个 PR 里用 <code>/spec-write</code> 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 里用 <code>/spec-write</code> 的唯一例外（spec-driven-development 的 ARD-CY）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -64,7 +64,7 @@
 flowchart TD
   start([&quot;开始：实现 spec 或工单里&lt;br/&gt;描述的工作&quot;])
   tickets{&quot;这项工作来自&lt;br/&gt;spec-ticket 建的工单吗？&quot;}
-  feature{&quot;有 hook 因为 CLAUDE.local.md&lt;br/&gt;没有写 feature 而拒绝编辑吗？&quot;}
+  feature{&quot;有 hook 因为 CLAUDE.local.md 没有写 feature&lt;br/&gt;而拒绝编辑吗（有没有工单都会查）？&quot;}
   askWork[/&quot;按它的提示做：&lt;br/&gt;问用户这是什么工作&quot;/]
   activate[&quot;激活这个 feature，然后继续；&lt;br/&gt;绝不关掉这项检查&quot;]
   fresh{&quot;这是新的分支、&lt;br/&gt;worktree 或会话吗？&quot;}
@@ -79,13 +79,13 @@ flowchart TD
   plan{&quot;这个 feature 在 docs/features 下&lt;br/&gt;有 impl-plan 吗？&quot;}
   mark[&quot;一个任务第一次编辑之前：用 Edit 工具&lt;br/&gt;把它的 IMPL 条目的状态行改成&lt;br/&gt;进行中（Status: in progress）&quot;]
   toBuild([&quot;转到：构建、审查和提交&quot;])
-  start --&gt; tickets
-  tickets --&gt;|&quot;否&quot;| plan
-  tickets --&gt;|&quot;是&quot;| feature
+  start --&gt; feature
   feature --&gt;|&quot;是&quot;| askWork
-  feature --&gt;|&quot;否&quot;| fresh
+  feature --&gt;|&quot;否&quot;| tickets
   askWork --&gt; activate
-  activate --&gt; fresh
+  activate --&gt; tickets
+  tickets --&gt;|&quot;否&quot;| plan
+  tickets --&gt;|&quot;是&quot;| fresh
   fresh --&gt;|&quot;是&quot;| resume
   fresh --&gt;|&quot;否&quot;| pick
   resume --&gt; pick
@@ -172,7 +172,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：找出 tracker&quot;])
-  res{&quot;按 spec-ticket 第 3 步找：&lt;br/&gt;有 coworker tracker resolve 吗？&quot;}
+  res{&quot;按 spec-ticket 第 3 步运行 coworker tracker resolve：&lt;br/&gt;它以 0 退出，并输出一个 JSON 对象吗？&quot;}
   useRes([&quot;结束：用它找到的 tracker&quot;])
   local{&quot;项目的 CLAUDE.local.md 里&lt;br/&gt;有 tracker 这一行吗？&quot;}
   global{&quot;home 目录下 .claude 文件夹里的&lt;br/&gt;CLAUDE.md 有这一行吗？&quot;}
@@ -181,7 +181,7 @@ flowchart TD
   none([&quot;结束：tracker 是 local&quot;])
   start --&gt; res
   res --&gt;|&quot;是&quot;| useRes
-  res --&gt;|&quot;否：没有它&quot;| local
+  res --&gt;|&quot;否：coworker 不在 PATH 上、没有 tracker 命令、&lt;br/&gt;退出码不是 0，或者没输出一个 JSON 对象&quot;| local
   local --&gt;|&quot;是&quot;| useLocal
   local --&gt;|&quot;否&quot;| global
   global --&gt;|&quot;是&quot;| useGlobal
@@ -332,6 +332,13 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
+<td>tracker 是 Jira 时，新的分支、worktree 或会话怎么 resume？<code>import-skills/implement/SKILL.md:61-62</code> 写 &quot;On a new branch, worktree or session, run spec-ticket <code>resume</code> for the feature before anything else&quot;；<code>:72-74</code> 写 &quot;spec-ticket&#x27;s claim, done, handoff and resume cover GitHub and local. On Jira, move the issue to In Progress and then Done, and write the handoff as a comment by hand&quot;，没有说 Jira 上的 resume。</td>
+<td>没有定：spec-ticket <code>SKILL.md</code> 的 resume 一节只有 <code>gh</code> 命令和本地文件，Jira 上怎么做是 UNKNOWN，问 cicidi（tracker cicidi/agent-job-tracker#94）。选「手动读最新一条交接评论」：<code>:72-74</code> 那句加上 resume，Flow 里 Jira 多一个手动步骤；选「Jira 上不做 resume」：写明新会话先问用户进度，「Resume first」只管 GitHub 和 local。同一个缺口在 spec-ticket 那边是它 design 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-G">QUES-G</a>（<a href="../../spec-ticket/design/spec-ticket-design.html"><code>docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md</code></a>）：五个操作在 jira 上都没有写，两条一起定。</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；原始导入版可从 commit 12c7dce 取回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -391,6 +398,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#QUES-A">QUES-A</a> 和风险表：两份分类文件按 skill 名引用，不写路径；写明属于 <code>mattpocock-skills</code> plugin（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>tracker #94：没有 feature 就拦编辑的 hook 不分有没有工单（pipeline design 的 PIPE-H-I、ARD-DB），Flow 第一张图把它移到「来自工单吗」之前，SKILL.md 把这一条移出 Ticket status</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>tracker #94：<a class="id-ref" href="#DSGN-J">DSGN-J</a> 和 SKILL.md 写明工单在工作提交之后才标完成（spec-ticket 的 <code>done</code> 要写 commit）；「没有 coworker tracker resolve」按 spec-ticket 第 3 步的 Fallback 写出四种情况；新增 <a class="id-ref" href="#QUES-F">QUES-F</a>（Jira 上的 resume），它指向 spec-ticket design 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-G">QUES-G</a></td>
 </tr>
 </tbody></table></div>
       </div>

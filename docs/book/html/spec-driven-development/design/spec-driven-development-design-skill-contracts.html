@@ -628,8 +628,8 @@ flowchart TD
   kind{&quot;新文档还是修改？&quot;}
   same[&quot;列出写了同一个事实的&lt;br/&gt;每一篇文档&quot;]
   named{&quot;用户点名了要审查的文档吗？&quot;}
-  z5[/&quot;5. 第一个选择是审查哪一棵文档树&quot;/]
-  z3[&quot;3. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
+  z5[/&quot;3. 先问第一个选择：&lt;br/&gt;审查哪一棵文档树&quot;/]
+  z3[&quot;3（续）. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
   z4[/&quot;4. 只问第 1 行&quot;/]
   extra{&quot;这一行的附加题一格&lt;br/&gt;有内容吗？&quot;}
   askExtra[/&quot;用户回答后，问这一行的&lt;br/&gt;附加题（可选的追问）&quot;/]
@@ -848,8 +848,8 @@ flowchart TD
   rep[&quot;Phase 3 Sign-Off（签字）：在 raw/review/ 下&lt;br/&gt;写出报告文件（不要提交 raw/）&quot;]
   res{&quot;各条标准的结果怎样？&quot;}
   rej[&quot;REJECTED：未通过标准的表（编号、标准、&lt;br/&gt;状态 FAIL 或 MISSING、原因、该改哪里），&lt;br/&gt;加上给实现者的待办事项&quot;]
-  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）&quot;]
-  sign[&quot;在验收文件里给每条标准&lt;br/&gt;加上 SIGNED 标记&quot;]
+  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）；没过的 SHOULD、NICE 标准&lt;br/&gt;另列一张表（状态、原因），不挡验收&quot;]
+  sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
   endRej([&quot;结束：不通过&quot;])
   endAcc([&quot;结束：通过&quot;])
   start --&gt; c1
@@ -872,7 +872,7 @@ flowchart TD
   v5 --&gt; v6
   v6 --&gt; rep
   rep --&gt; res
-  res --&gt;|&quot;有任何一条标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
+  res --&gt;|&quot;有 MUST 标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
   res --&gt;|&quot;所有 MUST&lt;br/&gt;标准都通过&quot;| acc
   rej --&gt; endRej
   acc --&gt; sign
@@ -1170,7 +1170,7 @@ flowchart TD
   start([&quot;开始：Mode D：Sync&quot;])
   d1[&quot;1. 读每个 feature 的文档&quot;]
   d2[&quot;2. 检查文档内部和文档之间的漂移&lt;br/&gt;（见 Mode D：Sync，第 2 步的检查一节）&quot;]
-  d3[&quot;3. 按漂移涉及的关注点（concern）给每处&lt;br/&gt;漂移分类，再按权威来源解决&quot;]
+  d3[&quot;3. 按漂移涉及的关注点（concern）给每处&lt;br/&gt;漂移分类，再按权威来源说出哪一边要改&lt;br/&gt;（只写进报告）&quot;]
   later{&quot;先看 Change Log：有一篇文档记的改动&lt;br/&gt;比另一篇更晚吗？&quot;}
   wins[&quot;以更晚的那篇为准&lt;br/&gt;（这是文档对文档的问题）&quot;]
   concern{&quot;这处漂移涉及哪个关注点？&quot;}
@@ -1183,8 +1183,7 @@ flowchart TD
   fmt[&quot;格式和死链接归 Lint&lt;br/&gt;来修（Mode B）&quot;]
   tone[&quot;语气和用词属于内容：把每处差别连同&lt;br/&gt;两种写法一起报告；&lt;br/&gt;由 spec-write 来改&quot;]
   d5[&quot;5. 报告每一处语义冲突，写明两种立场&lt;br/&gt;和各自的证据；&lt;br/&gt;不改写任何决定&quot;]
-  d6[&quot;6. 给每个改过的文件&lt;br/&gt;追加一条 Change Log&quot;]
-  done([&quot;结束&quot;])
+  done([&quot;结束：这个模式不改文件，&lt;br/&gt;所以不追加 Change Log&quot;])
   start --&gt; d1
   d1 --&gt; d2
   d2 --&gt; d3
@@ -1204,10 +1203,9 @@ flowchart TD
   item --&gt;|&quot;格式或死链接&quot;| fmt
   item --&gt;|&quot;语气和用词&quot;| tone
   item --&gt;|&quot;语义冲突&quot;| d5
-  fmt --&gt; d6
-  tone --&gt; d6
-  d5 --&gt; d6
-  d6 --&gt; done</pre>
+  fmt --&gt; done
+  tone --&gt; done
+  d5 --&gt; done</pre>
 <h5 id="mode-dsync第-2-步的检查">Mode D：Sync，第 2 步的检查</h5>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -2004,6 +2002,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>）；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-AK">IMPL-AK</a>）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 <a class="id-ref" href="spec-driven-development-design.html#QUES-G">QUES-G</a>，REJECTED 和 ACCEPTED 的条件见 <a class="id-ref" href="spec-driven-development-design.html#QUES-H">QUES-H</a></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>spec-review 的 Flow：只有 <span class="lvl lvl--must">MUST</span> 标准不过才 REJECTED；没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 另列一张表；SIGNED 只加在通过的标准上（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -54,6 +54,7 @@ doc-protect 本身没改，它一直用现行写法。用户是否亲自提出�
 理由：commit 40a10e4 把全仓文字里的 ai-coworker 一律替换成 walter-worker，正文标题跟着变了。
 `name` 字段在 ARD-C 已没有前缀，所以没被替换，两者从此不一致（见 design 的 QUES-E）。
 被否决的方案：UNKNOWN。出处：commit 40a10e4（2026-08-02）。
+后来的修改：2026-12-25 标题改回 `doc-protect`，和 ARD-C 一致（agent-job-tracker#94；design 的 QUES-E）。
 
 ### ARD-C
 
@@ -85,3 +86,4 @@ agent 回复说 `personal-skills/` 只剩 doc-protect 和 session-memory；用�
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 doc-protect 的决策 |
 | 2026-11-24 | 新增 ARD-G（提交前询问）和 ARD-H（带名字的标记） |
+| 2026-12-25 | ARD-B 补记：正文标题已改回 `doc-protect`（agent-job-tracker#94） |

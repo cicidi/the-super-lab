@@ -350,6 +350,7 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 | QUES-B | 去掉接缝确认（ARD-G）、不建 issue（ARD-H）这两条 agent 推荐，用户是否同意？ | agent 推荐，待审；spec 本身的工单已定：spec-ticket 的 ARD-O（每个 feature 一张母工单） | cicidi | no |
 | QUES-C | 扫描版 pdf 要不要先交给 pic-to-txt 做 OCR 再分拣？ | 第一版停下报告（DSGN-A） | cicidi | no |
 | QUES-D | 分拣表在 spec-write 写完后保留还是删除？ | 留在 `raw/state/spec-ingest/`，不提交（ARD-J） | cicidi | no |
+| QUES-E | 暂定名什么时候由人确认（tracker #94）？`skills/spec-ingest/SKILL.md:98` 写 "propose a working name and wait for the human to confirm it"；`:110`、`:116` 却给了 "(proposed, not confirmed)" 时的路径和表头；`:129` 的标题是 "Confirm once"；`:137` 交接时写 "the target feature (or confirmed name)"，本篇 DSGN-F 写的却是"目标 feature 名（或暂定名）" | 未定，SKILL.md 先不改。在第 4 步问：第 5 步"未确认"的路径用不上，一共问两次。并进第 6 步：只问一次，第 4 步的"等"只表示不建目录。留给 spec-write：交接带暂定名，`:137` 的 "confirmed name" 要改。已有的依据只到这一步：确认前可以先写分拣表（DSGN-D、ARD-J） | cicidi | no |
 
 ## Reversibility
 
@@ -370,3 +371,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 加 QUES-E：暂定名什么时候确认，SKILL.md 几处说法对不上（tracker #94），证据不足，先不改 |

@@ -447,6 +447,8 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | QUES-A | 用户点名用 superpowers:brainstorming 补充已有调研（PRD-L），要不要在流程里加这一步？ | SKILL.md 没有调用 brainstorming，只把已有材料交给三个调研 agent | cicidi | no |
 | QUES-B | `docs/features/<topic>/` 下的 `research/`、`screenshots/`、`prd/presentation.html` 是否符合 SPEC-STANDARD.md？ | 未核对；SPEC-STANDARD.md 的 `prd/` 放 PRD 文档，不放 HTML | cicidi | no |
 | QUES-C | 三路调研的数据源（Moody's、Zillow、FHFA 等）偏房产，换题目时要不要改成通用写法？ | SKILL.md 写的是房产数据源的例子 | cicidi | no |
+| QUES-D | 配图的下限是 5 张还是 7 张？`SKILL.md` 第 230 行 "**Minimum images:** At least 5-7 supporting images"，一个范围当不了下限 | 未定（agent-job-tracker#94）。用户要的是每段配一张（PRD-J、ARD-F），没有给过张数。写 5：5 张就过关。写 7：5、6 张还要再找。也可以改成"每个主要段落一张" | cicidi | no |
+| QUES-E | 审图的四个问题，哪些答案算 FAIL？`SKILL.md` 第 217 到 224 行列了四问，第 226 行只说 "For each image, return: PASS / FAIL + reason" | 未定（agent-job-tracker#94）。有一问不过就 FAIL：换图会多。只看第 1 问，也就是切不切题（用户的原话，PRD-K）：其余三问只写进理由 | cicidi | no |
 
 ## Reversibility
 
@@ -461,3 +463,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行 |
+| 2026-12-25 | agent-job-tracker#94：新增 QUES-D（配图下限）和 QUES-E（审图的 FAIL 条件）；skill 没有改 |

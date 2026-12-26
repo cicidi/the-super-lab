@@ -67,7 +67,7 @@ implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 a
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
-**DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领，做完关闭；停下前、PR 合并后、放弃分支时用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
+**DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领；测试通过、审查完成、工作已提交之后用它的 `done` 关闭（`done` 的评论要写 commit，spec-ticket `SKILL.md` 的 done 一节）；停下前、PR 合并后、放弃分支时用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
 两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
@@ -85,7 +85,7 @@ README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 flowchart TD
   start(["开始：实现 spec 或工单里<br/>描述的工作"])
   tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
-  feature{"有 hook 因为 CLAUDE.local.md<br/>没有写 feature 而拒绝编辑吗？"}
+  feature{"有 hook 因为 CLAUDE.local.md 没有写 feature<br/>而拒绝编辑吗（有没有工单都会查）？"}
   askWork[/"按它的提示做：<br/>问用户这是什么工作"/]
   activate["激活这个 feature，然后继续；<br/>绝不关掉这项检查"]
   fresh{"这是新的分支、<br/>worktree 或会话吗？"}
@@ -100,13 +100,13 @@ flowchart TD
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
   mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>进行中（Status: in progress）"]
   toBuild(["转到：构建、审查和提交"])
-  start --> tickets
-  tickets -->|"否"| plan
-  tickets -->|"是"| feature
+  start --> feature
   feature -->|"是"| askWork
-  feature -->|"否"| fresh
+  feature -->|"否"| tickets
   askWork --> activate
-  activate --> fresh
+  activate --> tickets
+  tickets -->|"否"| plan
+  tickets -->|"是"| fresh
   fresh -->|"是"| resume
   fresh -->|"否"| pick
   resume --> pick
@@ -205,7 +205,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：找出 tracker"])
-  res{"按 spec-ticket 第 3 步找：<br/>有 coworker tracker resolve 吗？"}
+  res{"按 spec-ticket 第 3 步运行 coworker tracker resolve：<br/>它以 0 退出，并输出一个 JSON 对象吗？"}
   useRes(["结束：用它找到的 tracker"])
   local{"项目的 CLAUDE.local.md 里<br/>有 tracker 这一行吗？"}
   global{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
@@ -214,7 +214,7 @@ flowchart TD
   none(["结束：tracker 是 local"])
   start --> res
   res -->|"是"| useRes
-  res -->|"否：没有它"| local
+  res -->|"否：coworker 不在 PATH 上、没有 tracker 命令、<br/>退出码不是 0，或者没输出一个 JSON 对象"| local
   local -->|"是"| useLocal
   local -->|"否"| global
   global -->|"是"| useGlobal
@@ -360,6 +360,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | QUES-C | `/code-review` 指哪一个（PRD-E）？ | 先用 matt-code-review，没装再用通用的 `/code-review`（ARD-G） | cicidi | no |
 | QUES-D | 用户说替代是 auto-tdd 后，implement 该删除、改成转调 auto-tdd，还是加一个可替换的 build 接口（PRD-D）？ | 改成转调 auto-tdd，implement 保留（ARD-F） | cicidi | no |
 | QUES-E | walter-worker 会话开始时的 hook 还在旧目录 `raw/state/spec-ticket/issues/` 下数本机工单，要不要改到 `~/.coworker/tracker/`（PRD-H）？ | 未定；walter-worker 的 commit f4fde25 仍是旧目录 | cicidi | no |
+| QUES-F | tracker 是 Jira 时，新的分支、worktree 或会话怎么 resume？`import-skills/implement/SKILL.md:61-62` 写 "On a new branch, worktree or session, run spec-ticket `resume` for the feature before anything else"；`:72-74` 写 "spec-ticket's claim, done, handoff and resume cover GitHub and local. On Jira, move the issue to In Progress and then Done, and write the handoff as a comment by hand"，没有说 Jira 上的 resume。 | 没有定：spec-ticket `SKILL.md` 的 resume 一节只有 `gh` 命令和本地文件，Jira 上怎么做是 UNKNOWN，问 cicidi（tracker cicidi/agent-job-tracker#94）。选「手动读最新一条交接评论」：`:72-74` 那句加上 resume，Flow 里 Jira 多一个手动步骤；选「Jira 上不做 resume」：写明新会话先问用户进度，「Resume first」只管 GitHub 和 local。同一个缺口在 spec-ticket 那边是它 design 的 QUES-G（`docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md`）：五个操作在 jira 上都没有写，两条一起定。 | cicidi | no |
 
 ## Reversibility
 
@@ -383,3 +384,5 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：找 tracker 先问 `coworker tracker resolve`，没有它才看 `tracker:` 一行；分类规则的文件写明属于 spec-organize |
 | 2026-12-25 | DSGN-J 链接新分篇 ticket 状态，引用 PRD-H、ARD-H；加 QUES-E；Testing Decisions 写上 TST-AF |
 | 2026-12-25 | DSGN-B、QUES-A 和风险表：两份分类文件按 skill 名引用，不写路径；写明属于 `mattpocock-skills` plugin（skill-factory 的 ARD-I） |
+| 2026-12-25 | tracker #94：没有 feature 就拦编辑的 hook 不分有没有工单（pipeline design 的 PIPE-H-I、ARD-DB），Flow 第一张图把它移到「来自工单吗」之前，SKILL.md 把这一条移出 Ticket status |
+| 2026-12-25 | tracker #94：DSGN-J 和 SKILL.md 写明工单在工作提交之后才标完成（spec-ticket 的 `done` 要写 commit）；「没有 coworker tracker resolve」按 spec-ticket 第 3 步的 Fallback 写出四种情况；新增 QUES-F（Jira 上的 resume），它指向 spec-ticket design 的 QUES-G |

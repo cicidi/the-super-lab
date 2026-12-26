@@ -105,7 +105,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 
 **DSGN-L 小测验（Branch D）。** 生成一份 HTML 报告，内容照 find-my-unknown 的原文（PRD-N、ARD-M）。
 四部分：背景（为什么改、解决什么问题）、思路（为什么选这个做法）、改动（逐个文件讲理由）、3 到 5 道考理解而不是考记忆的题。
-考的对象是刚做的改动；没有代码改动时，考刚讨论的话题，"改动"一节改为讲这个话题的要点。
+考的对象是刚做的代码改动；没有代码改动时，考刚讨论的话题，"改动"一节改为讲这个话题的要点。
 是代码改动时，用户应先答对再合并。
 
 **DSGN-M 两种调研（PRD-P）。** 查资料前先判断属于哪一种。
@@ -133,7 +133,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 `tools/check_skills.py` 只检查 `SKILL.md`（第 119 行），方法文件里的引用它不查，改动时要人工核对。
 
 **DSGN-Q 查 bug（PRD-AA、ARD-P）。** 线上的问题一律用深入调查。开发中的 bug 默认用快速调试：收集、推理、验证假设、修复、记录。
-涉及多处代码、或两轮假设都被排除时，转深入调查：收集、推理、追查、出报告。开发中的 bug 转入深入调查后可以在本地修，仍要出报告（agent 定，ARD-W）。两种模式的步骤来自 `bug` skill 原来的 Hunt 分支。
+涉及多处代码、或两轮假设都被排除时，转深入调查：收集、推理、追查、出报告。开发中的 bug 转入深入调查后可以在本地修，仍要出报告（agent 定，ARD-W）；这是“只出报告”的唯一例外（例外本身来自 ARD-W）。修放在追查确认根因之后、出报告之前：这个位置是 agent 2026-12-25 定的（推断），因为 skill 原来没有给它写步骤（`skills/research/DEBUG.md` 的 Deep investigation 一节）。两种模式的步骤来自 `bug` skill 原来的 Hunt 分支。
 深入调查先用 ID 和时间窗把范围缩小。时间窗先从消息的发送时间或记录的时间戳推出来，推不出来再问。几个来源并行查。
 假设表的每一行标已确认、已排除或未验证。证据分“查到的”和“推断的”；读代码得出的结论分“必然如此”和“允许如此”。
 “没能确定”是合法的结果，这时要列出查过哪些来源。
@@ -156,7 +156,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 **DSGN-T 比较方案（ARD-O、ARD-U）。** `COMPARE.md` 来自原来的写设计文档分支（DSGN-G、DSGN-H）：澄清想法，给出两三个方案和取舍，逐节确认，写文档交给 spec-write。
 先轻后重：默认做到给出推荐和取舍为止，直接回复；用户要设计文档时，才接着逐节确认，并交给 spec-write 写文档（ARD-U）。
 
-**DSGN-U 有人在场时查资料（PRD-W）。** 先按 DSGN-M 定先看哪里，再按 DSGN-N 的三条规则查；各个来源怎么用见 DSGN-S。
+**DSGN-U 有人在场时查资料（PRD-W）。** 先按 DSGN-M 定先看哪里（只定一次，步骤里不再定），再按 DSGN-N 的三条规则查；各个来源怎么用见 DSGN-S。
 答案直接回复，每条说法带出处，查不到的标 `UNKNOWN`。用户要文件，或内容很长时，按 DSGN-K 的格式和路径写成文件。
 这一条是 spec-review 指出缺口后 agent 写的，用户没有逐条确认（ARD-W）。
 
@@ -725,7 +725,7 @@ flowchart TD
   cnd["Could not determine 也是有效的结果：<br/>列出你查过的每一个来源"]
   kind{"是线上问题，还是转成 deep investigation<br/>的开发 bug？"}
   noCh["不改代码，不提交，本地也不行；<br/>线上什么都不改；修法作为建议<br/>写进报告；由用户决定"]
-  may["可以在本地修；<br/>仍然要出报告"]
+  may["确认了根因的，可以在本地修<br/>（第 3 步之后、第 4 步之前）；<br/>仍然要出报告"]
   issue{"Deep investigation 不会自己提 issue：<br/>用户要求提吗？"}
   bug[["用 bug skill 的 Report 分支；线上的 ID、<br/>日志和客户数据不写进去，<br/>除非用户说要写"]]
   s4(["转到：Debug：The report（4. Report）"])
@@ -890,7 +890,7 @@ flowchart TD
   start(["开始：Lookup（查资料）"])
   src["现在就读 SOURCES.md，在查别的东西之前<br/>先定 exploratory 还是 targeted；然后遵守<br/>SKILL.md 里查事实的<br/>三条规则"]
   unatt{"Unattended（无人值守）：没有人参与吗？<br/>（wayfinder 为一个 research brief 把 research<br/>作为 subagent 启动，或某个调用方需要<br/>无人值守地查事实）"}
-  h1["1. 定 exploratory 还是 targeted<br/>（SOURCES.md）"]
+  h1["1. 沿用上面定下的 exploratory<br/>或 targeted，不再定一次"]
   h2["2. 查。优先用第一手来源"]
   long{"4. 用户要一个文件，<br/>或者答案很长吗？"}
   h3(["结束：3. 在回复里回答：每个说法都带出处；<br/>没能核实的标 UNKNOWN，并写明试过什么；<br/>假设要标明是假设"])
@@ -978,8 +978,8 @@ flowchart TD
   start(["开始：Quiz（小测验）"])
   unatt{"Unattended（无人值守）：没有人在场吗？"}
   hb(["结束：不生成小测验；交回<br/>needs a human present，并说出小测验<br/>本来要考的改动或话题"])
-  subj{"刚做了一处改动吗？"}
-  sChange["对象是刚做的改动"]
+  subj{"刚做了一处代码改动吗？"}
+  sChange["对象是刚做的代码改动"]
   sTopic["对象是刚讨论的话题"]
   gen["生成一份 HTML 报告：Context（为什么做这个<br/>改动，它解决什么问题）、Intuition（为什么<br/>用这个办法而不用别的）、Quiz（3-5 个<br/>考理解的问题）"]
   code{"是代码改动吗？"}
@@ -1200,3 +1200,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-14 | DSGN-Q：报告存到 `report/`（IMPL-H） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 消除自相矛盾（tracker #94）：深入调查里本地修放在哪一步（DSGN-Q；位置是 agent 定的，推断）；查资料只定一次探索或定向（DSGN-U）；小测验的“改动”指代码改动（DSGN-L） |

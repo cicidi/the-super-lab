@@ -636,8 +636,8 @@ flowchart TD
   kind{"新文档还是修改？"}
   same["列出写了同一个事实的<br/>每一篇文档"]
   named{"用户点名了要审查的文档吗？"}
-  z5[/"5. 第一个选择是审查哪一棵文档树"/]
-  z3["3. 把严重度 3 及以上的问题写进表里<br/>（编号、问题、严重度、选项 A、选项 B、<br/>建议、附加题）；不改 spec"]
+  z5[/"3. 先问第一个选择：<br/>审查哪一棵文档树"/]
+  z3["3（续）. 把严重度 3 及以上的问题写进表里<br/>（编号、问题、严重度、选项 A、选项 B、<br/>建议、附加题）；不改 spec"]
   z4[/"4. 只问第 1 行"/]
   extra{"这一行的附加题一格<br/>有内容吗？"}
   askExtra[/"用户回答后，问这一行的<br/>附加题（可选的追问）"/]
@@ -884,8 +884,8 @@ flowchart TD
   rep["Phase 3 Sign-Off（签字）：在 raw/review/ 下<br/>写出报告文件（不要提交 raw/）"]
   res{"各条标准的结果怎样？"}
   rej["REJECTED：未通过标准的表（编号、标准、<br/>状态 FAIL 或 MISSING、原因、该改哪里），<br/>加上给实现者的待办事项"]
-  acc["ACCEPTED：已签字的标准表（编号、标准、<br/>状态 PASS、证据写成 file:line<br/>和测试结果）"]
-  sign["在验收文件里给每条标准<br/>加上 SIGNED 标记"]
+  acc["ACCEPTED：已签字的标准表（编号、标准、<br/>状态 PASS、证据写成 file:line<br/>和测试结果）；没过的 SHOULD、NICE 标准<br/>另列一张表（状态、原因），不挡验收"]
+  sign["在验收文件里给每条通过的标准<br/>加上 SIGNED 标记"]
   endRej(["结束：不通过"])
   endAcc(["结束：通过"])
   start --> c1
@@ -908,7 +908,7 @@ flowchart TD
   v5 --> v6
   v6 --> rep
   rep --> res
-  res -->|"有任何一条标准<br/>是 FAIL 或 MISSING"| rej
+  res -->|"有 MUST 标准<br/>是 FAIL 或 MISSING"| rej
   res -->|"所有 MUST<br/>标准都通过"| acc
   rej --> endRej
   acc --> sign
@@ -1245,7 +1245,7 @@ flowchart TD
   start(["开始：Mode D：Sync"])
   d1["1. 读每个 feature 的文档"]
   d2["2. 检查文档内部和文档之间的漂移<br/>（见 Mode D：Sync，第 2 步的检查一节）"]
-  d3["3. 按漂移涉及的关注点（concern）给每处<br/>漂移分类，再按权威来源解决"]
+  d3["3. 按漂移涉及的关注点（concern）给每处<br/>漂移分类，再按权威来源说出哪一边要改<br/>（只写进报告）"]
   later{"先看 Change Log：有一篇文档记的改动<br/>比另一篇更晚吗？"}
   wins["以更晚的那篇为准<br/>（这是文档对文档的问题）"]
   concern{"这处漂移涉及哪个关注点？"}
@@ -1258,8 +1258,7 @@ flowchart TD
   fmt["格式和死链接归 Lint<br/>来修（Mode B）"]
   tone["语气和用词属于内容：把每处差别连同<br/>两种写法一起报告；<br/>由 spec-write 来改"]
   d5["5. 报告每一处语义冲突，写明两种立场<br/>和各自的证据；<br/>不改写任何决定"]
-  d6["6. 给每个改过的文件<br/>追加一条 Change Log"]
-  done(["结束"])
+  done(["结束：这个模式不改文件，<br/>所以不追加 Change Log"])
   start --> d1
   d1 --> d2
   d2 --> d3
@@ -1279,10 +1278,9 @@ flowchart TD
   item -->|"格式或死链接"| fmt
   item -->|"语气和用词"| tone
   item -->|"语义冲突"| d5
-  fmt --> d6
-  tone --> d6
-  d5 --> d6
-  d6 --> done
+  fmt --> done
+  tone --> done
+  d5 --> done
 ```
 
 #### Mode D：Sync，第 2 步的检查
@@ -2120,3 +2118,5 @@ flowchart TD
 | 2026-12-05 | 审查后：spec-review 的产出写明报告文件，供提交说明的 `Spec-Review:` 一行引用 |
 | 2026-12-07 | wayfinder 有要定的事才用，读地图 issue；TST-AE 改查 `Tracker:` 一行（ARD-CT） |
 | 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
+| 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
+| 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |

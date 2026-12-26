@@ -46,7 +46,7 @@
 <p>本 skill 只有文字指南，没有脚本，也不调用任何工具（decision-history 的 <a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 指南里的比例和位置数字全部来自一支样例视频的分析（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。 详细的逐帧统计不在本仓库，而在一个私有视频项目的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 何时使用。</strong> 适合需要大量引用图片、片段、文章和数据，又要讲话人一直在画面里的观点分析类视频（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 纯口播、录屏教程、几乎不剪辑的视频不适用。触发词包括&quot;pip video production&quot;和&quot;视频制作风格&quot;。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 风格基准。</strong> 样例时长 30 分 47 秒，每 10 秒一帧共 185 帧（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 分类结果：PiP 占 74%，全屏讲话 6%，无人全屏素材 2%，空背景过渡 4%，其他 14%。 PiP 框 97% 出现在右下角。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 风格基准。</strong> 样例时长 30 分 47 秒，每 10 秒一帧共 185 帧（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 <code>SKILL.md</code> 第 126 行的 186 帧是另一次取样：2026-11-24 量 PiP 时用的 YouTube 缩略图（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>）。两个数各有出处，不矛盾（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。 分类结果：PiP 占 74%，全屏讲话 6%，无人全屏素材 2%，空背景过渡 4%，其他 14%。 PiP 框 97% 出现在右下角。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 设备与背景。</strong> 设备分最低和推荐两档，最低档是 1080p 摄像头、纯色背景、两盏柔光灯和领夹麦。 背景给两个方案（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。方案 A 是实体浅灰背景布，和样例一致，不用抠像。 方案 B 是绿幕，后期抠掉再换成浅灰渐变、品牌色或虚化的办公室。 如果想以绿色作为品牌色，SKILL.md 建议换成饱和度约 30% 的绿色渐变，而不是直接留着抠像用的绿。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> PiP 规格与用法。</strong> PiP 框放右下角，圆角，可加 2px 白边（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 一张场景表规定何时用全屏讲话、何时用 PiP：开头、换段、情绪性结论和结尾用全屏讲话；引用来源、回应素材、讲数据时用 PiP。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 五个制作阶段。</strong> 第一阶段写稿，用 <code>[FULL]</code>（全屏讲话）和 <code>[PIP]</code>（画中画）标记每个引用点，目标是每 10 到 30 秒换一个新画面（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-F">ARD-F</a>，<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 第二阶段先把整篇稿当口播录完。第三阶段按稿件分段收集截图、图表和视频片段。 第四阶段在 DaVinci Resolve 里剪：引用素材放下层轨道全屏，讲话人放上层轨道缩小到右下角（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 讲话人缩小时用 0.5 秒交叉溶解，引用之间直接硬切；SKILL.md 还给了缩放关键帧和&quot;保存为宏&quot;的做法。 第五阶段调音频和画面：人声约 -6 到 -3 dB，背景音乐约 -25 dB 并在说话时自动压低。</p>
@@ -462,6 +462,20 @@ flowchart TD
 <td>cicidi</td>
 <td>no</td>
 </tr>
+<tr>
+<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td>导出 4K 时，完成标准第 5 条怎么算？<code>SKILL.md</code> 第 242 行 &quot;Export: 1080p or 4K&quot;；第 366 行 &quot;The final export plays correctly at 1080p&quot;</td>
+<td>未定（agent-job-tracker#94）。只认 1080p：第 242 行去掉 4K。两种都行：第 366 行改成按导出的分辨率检查，或写明 4K 的文件也要在 1080p 下试播</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>PiP 里要不要打手势？<code>SKILL.md</code> 第 174 行 &quot;your hands won&#x27;t be visible in PiP&quot;；第 356 行 &quot;In PiP, nod, react, gesture&quot;</td>
+<td>未定（agent-job-tracker#94）。圆形小窗只框住脸（第 204 行，<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>），手确实看不见。保留 gesture：理由只剩上半身的动作。删掉：第 356 行只留 nod 和 react</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/video-production-pip-style/SKILL.md"><code>personal-skills/video-production-pip-style/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
@@ -489,6 +503,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent-job-tracker#94：<a class="id-ref" href="#DSGN-B">DSGN-B</a> 写明 185 帧和 186 帧是两次取样；新增 <a class="id-ref" href="#QUES-H">QUES-H</a>（导出分辨率）和 <a class="id-ref" href="#QUES-I">QUES-I</a>（PiP 里的手势）；skill 没有改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>agent-job-tracker#94：<code>SKILL.md</code> 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改</td>
 </tr>
 </tbody></table></div>
       </div>

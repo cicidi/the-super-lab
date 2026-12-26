@@ -13,7 +13,7 @@ python3 tools/eval_next_steps.py   # preflight + printed checklist
 ## Baseline run (one model)
 
 1. Read **`requirement.md`** and **`context.md`** only for simulated human answers (**「未提供」** when absent).
-2. Run **spec-organize** Map interview; log Q/A in `runs/<model-slug>/interview.md` (copy from `runs/_template/interview.md`).
+2. Run the Map interview (the Map step of the pipeline: `skills/spec-pipeline/SKILL.md` Step 2, PIPE-D); log Q/A in `runs/<model-slug>/interview.md` (copy from `runs/_template/interview.md`).
 3. Converge toward feature slug **`iphone-purchase`** under `docs/features/` only when human approves committed spec (eval may keep outputs under `runs/` until TST-D).
 4. Do not commit API keys; keep `eval.yaml` models empty in git.
 

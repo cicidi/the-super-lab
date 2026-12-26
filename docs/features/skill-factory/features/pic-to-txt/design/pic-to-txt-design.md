@@ -44,6 +44,7 @@ LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd
 跑 OCR 前，必须让用户确认图片数量和顺序，并确认这些图片属于同一份文档（PRD-A）。
 
 **DSGN-D 选引擎。** 中文用 PaddleOCR（`lang='ch'`），英文用 EasyOCR；中英混排优先 PaddleOCR（PRD-C）。
+中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（`ocr.py` 的 `detect_language`，第 50 到 60 行）。
 语言说不清时先问用户。
 
 **DSGN-E 脚本 `ocr.py`。** 用法是 `ocr.py <folder> [--lang zh|en|auto]`，默认 auto（PRD-C）。
@@ -307,6 +308,7 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 | QUES-E | 要不要支持 Excel 等输出，或把一个文件夹拆成多份文档（PRD-A）？ | 当前只出一份 md 或 txt | cicidi | no |
 | QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已改为 `~/.claude/skills/pic-to-txt/ocr.py`（commit `de8083a`） | cicidi | no |
 | QUES-G | 2026-07-18 用户选引擎的原始答案是什么（PRD-C、PRD-D）？ | 只有 agent 的复述，答案没有存档 | cicidi | no |
+| QUES-H | 不是 HEIC 的图片，什么时候用 `ocr.py`，什么时候用第 2 步的内联代码？`SKILL.md` 第 110 到 112 行说 `ocr.py` "handles the OCR heavy lifting"；第 159 到 160 行只说 HEIC 要用 `ocr.py`；第 162 到 189 行给的是两段内联代码 | 未定（agent-job-tracker#94）。`ocr.py` 是 agent 加的，用户没有专门要求（ARD-C）。都用 `ocr.py`：内联代码可以删，原始输出由脚本存盘。两种都留：要写明各自在什么条件下用 | cicidi | no |
 
 ## Reversibility
 
@@ -322,3 +324,4 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 | 2026-12-13 | QUES-F 的答案更新到现状 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：DSGN-D 写明中英混排不走 auto；`SKILL.md` 的 Language Selection 表把 mixed 从 auto 那一行移到 PaddleOCR 那一行；新增 QUES-H |

@@ -414,6 +414,20 @@
 <td>人决定</td>
 <td>否</td>
 </tr>
+<tr>
+<td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td>spec-organize 的 Lint 修不修死链（tracker #94）？<code>skills/spec-organize/SKILL.md:417</code> 在 Sync 里写 &quot;Formatting and dead links are Lint&#x27;s to fix&quot;；<code>:356</code> 到 <code>:358</code> Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾</td>
+<td>未定，SKILL.md 先不改。让 Lint 修：要定目标不存在的链接改成什么；<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-BV">ARD-BV</a> 举的格式类例子只有标题写法和 frontmatter 字段。只报告：改 <code>:417</code> 一句，死链由 spec-write 改</td>
+<td>cicidi</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td>spec-review 验收时，SHOULD 或 <span class="lvl lvl--nice">NICE</span> 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？<code>skills/spec-review/SKILL.md:285</code> &quot;REJECTED (any FAIL or MISSING criterion)&quot;；<code>:289</code> &quot;ACCEPTED (all <span class="lvl lvl--must">MUST</span> criteria pass)&quot;</td>
+<td>已定：用户 2026-12-25 选了所有 <span class="lvl lvl--must">MUST</span> 都过就 ACCEPTED，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 列在报告里（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dk">ARD-DK</a>）；<code>SKILL.md</code> 已照改</td>
+<td>cicidi</td>
+<td>否</td>
+</tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
 <ul>
@@ -1113,6 +1127,14 @@
 <tr>
 <td>2026-12-16</td>
 <td>术语表：判分模型改为 Claude Haiku（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 <a class="id-ref" href="#QUES-G">QUES-G</a>：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 <a class="id-ref" href="#QUES-H">QUES-H</a>：spec-review 的 REJECTED 和 ACCEPTED 条件对不上</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：验收时 <span class="lvl lvl--must">MUST</span> 全过就通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

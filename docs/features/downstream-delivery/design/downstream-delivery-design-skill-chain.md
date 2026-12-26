@@ -105,7 +105,7 @@ tracker 从不反过来写规格文档；第 10 步的标记是 implement 写的
 | 提交规格文档 | HTML 站点已经用 `python3 tools/build_sdd_site.py` 重建，和 markdown 一致 | 提交的页面是旧的 | 说明：`skills/spec-write/SKILL.md` 的 Process 第 15 步（[SDD 的 ARD-CF](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cf)） |
 | 进入 Downstream 阶段 | 没有阻塞的未决问题；PRD 写清了限制、偏好、时间、资源、工具五项；design 写清了接口和边界 | 不开始写 impl-plan、test-plan，也不开工单 | 说明：wayfinder 的 SKILL.md 的 SDD progress record 一节（pipeline design 的 PIPE-E-A、PIPE-E-B、PIPE-E-C） |
 | spec-ticket 开工单 | impl-plan 存在，并且有 `## IMPL-X — <标题>` 这样的小节 | 停下，提示先用 spec-write 写 impl-plan | 说明：`skills/spec-ticket/SKILL.md` 的 Process 第 1 步 |
-| spec-ticket 开工单 | design 的 Open Questions 表里没有 Blocking 写 `yes` 或 `是` 的行 | 停下并列出这些行，一张工单都不开 | 说明：同一文件的 Process 第 2 步。它只读入口文件 `<feature 目录>/design/<f>-design.md`（QUES-F） |
+| spec-ticket 开工单 | design 的 Open Questions 表里没有 Blocking 写 `yes` 或 `是` 的行 | 停下并列出这些行，一张工单都不开 | 说明：同一文件的 Process 第 2 步。它读本 feature 的入口文件 `<feature 目录>/design/<f>-design.md`，以及下面每一级子 feature 的入口文件；不读分篇，也不读父 feature 的（QUES-F；spec-ticket 的 ARD-U） |
 | spec-ticket 开工单 | 任务之间的依赖没有成环 | 停下并报出环上的任务，一张工单都不开 | 说明：同一文件的 Process 第 5 步 |
 | spec-ticket 在 GitHub 或 Jira 上开工单 | 用户看过要建的工单清单并同意 | 不建。本地 tracker 不问 | 说明：同一文件的 Process 第 6 步 |
 | implement 开始做一张工单 | 挡住它的工单都已完成；没有别的会话正认领着它 | 不开始。`claim` 发现 24 小时内有别人的认领、之后又没有交接时会停下 | 说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 claim 小节 |
@@ -173,3 +173,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
 | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「规格随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 QUES-H（标题和目录的名字）和 QUES-I（DSGN-A 里阶段的说法） |
 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
+| 2026-12-25 | DSGN 表里 spec-ticket 一行：阻塞检查也读子 feature 的入口 design（spec-ticket 的 ARD-U） |

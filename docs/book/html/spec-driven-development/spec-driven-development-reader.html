@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git d61c7e61 -->
+<!-- SDD reader · source .md · git d6c4e170 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -756,6 +756,20 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>人决定</td>
 <td>否</td>
 </tr>
+<tr>
+<td>QUES-G</td>
+<td>spec-organize 的 Lint 修不修死链（tracker #94）？<code>skills/spec-organize/SKILL.md:417</code> 在 Sync 里写 &quot;Formatting and dead links are Lint&#x27;s to fix&quot;；<code>:356</code> 到 <code>:358</code> Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾</td>
+<td>未定，SKILL.md 先不改。让 Lint 修：要定目标不存在的链接改成什么；ARD-BV 举的格式类例子只有标题写法和 frontmatter 字段。只报告：改 <code>:417</code> 一句，死链由 spec-write 改</td>
+<td>cicidi</td>
+<td>否</td>
+</tr>
+<tr>
+<td>QUES-H</td>
+<td>spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？<code>skills/spec-review/SKILL.md:285</code> &quot;REJECTED (any FAIL or MISSING criterion)&quot;；<code>:289</code> &quot;ACCEPTED (all MUST criteria pass)&quot;</td>
+<td>已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（<a href="decision-history/spec-driven-development-decision-history.html#ard-dk">ARD-DK</a>）；<code>SKILL.md</code> 已照改</td>
+<td>cicidi</td>
+<td>否</td>
+</tr>
 </tbody></table>
 <h3 id="reversibility">Reversibility</h3>
 <ul>
@@ -1456,6 +1470,14 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-16</td>
 <td>术语表：判分模型改为 Claude Haiku（ARD-DG）</td>
 </tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>QUES-H 已定：验收时 MUST 全过就通过（ARD-DK）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
@@ -2055,8 +2077,8 @@ flowchart TD
   kind{&quot;新文档还是修改？&quot;}
   same[&quot;列出写了同一个事实的&lt;br/&gt;每一篇文档&quot;]
   named{&quot;用户点名了要审查的文档吗？&quot;}
-  z5[/&quot;5. 第一个选择是审查哪一棵文档树&quot;/]
-  z3[&quot;3. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
+  z5[/&quot;3. 先问第一个选择：&lt;br/&gt;审查哪一棵文档树&quot;/]
+  z3[&quot;3（续）. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
   z4[/&quot;4. 只问第 1 行&quot;/]
   extra{&quot;这一行的附加题一格&lt;br/&gt;有内容吗？&quot;}
   askExtra[/&quot;用户回答后，问这一行的&lt;br/&gt;附加题（可选的追问）&quot;/]
@@ -2275,8 +2297,8 @@ flowchart TD
   rep[&quot;Phase 3 Sign-Off（签字）：在 raw/review/ 下&lt;br/&gt;写出报告文件（不要提交 raw/）&quot;]
   res{&quot;各条标准的结果怎样？&quot;}
   rej[&quot;REJECTED：未通过标准的表（编号、标准、&lt;br/&gt;状态 FAIL 或 MISSING、原因、该改哪里），&lt;br/&gt;加上给实现者的待办事项&quot;]
-  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）&quot;]
-  sign[&quot;在验收文件里给每条标准&lt;br/&gt;加上 SIGNED 标记&quot;]
+  acc[&quot;ACCEPTED：已签字的标准表（编号、标准、&lt;br/&gt;状态 PASS、证据写成 file:line&lt;br/&gt;和测试结果）；没过的 SHOULD、NICE 标准&lt;br/&gt;另列一张表（状态、原因），不挡验收&quot;]
+  sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
   endRej([&quot;结束：不通过&quot;])
   endAcc([&quot;结束：通过&quot;])
   start --&gt; c1
@@ -2299,7 +2321,7 @@ flowchart TD
   v5 --&gt; v6
   v6 --&gt; rep
   rep --&gt; res
-  res --&gt;|&quot;有任何一条标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
+  res --&gt;|&quot;有 MUST 标准&lt;br/&gt;是 FAIL 或 MISSING&quot;| rej
   res --&gt;|&quot;所有 MUST&lt;br/&gt;标准都通过&quot;| acc
   rej --&gt; endRej
   acc --&gt; sign
@@ -2597,7 +2619,7 @@ flowchart TD
   start([&quot;开始：Mode D：Sync&quot;])
   d1[&quot;1. 读每个 feature 的文档&quot;]
   d2[&quot;2. 检查文档内部和文档之间的漂移&lt;br/&gt;（见 Mode D：Sync，第 2 步的检查一节）&quot;]
-  d3[&quot;3. 按漂移涉及的关注点（concern）给每处&lt;br/&gt;漂移分类，再按权威来源解决&quot;]
+  d3[&quot;3. 按漂移涉及的关注点（concern）给每处&lt;br/&gt;漂移分类，再按权威来源说出哪一边要改&lt;br/&gt;（只写进报告）&quot;]
   later{&quot;先看 Change Log：有一篇文档记的改动&lt;br/&gt;比另一篇更晚吗？&quot;}
   wins[&quot;以更晚的那篇为准&lt;br/&gt;（这是文档对文档的问题）&quot;]
   concern{&quot;这处漂移涉及哪个关注点？&quot;}
@@ -2610,8 +2632,7 @@ flowchart TD
   fmt[&quot;格式和死链接归 Lint&lt;br/&gt;来修（Mode B）&quot;]
   tone[&quot;语气和用词属于内容：把每处差别连同&lt;br/&gt;两种写法一起报告；&lt;br/&gt;由 spec-write 来改&quot;]
   d5[&quot;5. 报告每一处语义冲突，写明两种立场&lt;br/&gt;和各自的证据；&lt;br/&gt;不改写任何决定&quot;]
-  d6[&quot;6. 给每个改过的文件&lt;br/&gt;追加一条 Change Log&quot;]
-  done([&quot;结束&quot;])
+  done([&quot;结束：这个模式不改文件，&lt;br/&gt;所以不追加 Change Log&quot;])
   start --&gt; d1
   d1 --&gt; d2
   d2 --&gt; d3
@@ -2631,10 +2652,9 @@ flowchart TD
   item --&gt;|&quot;格式或死链接&quot;| fmt
   item --&gt;|&quot;语气和用词&quot;| tone
   item --&gt;|&quot;语义冲突&quot;| d5
-  fmt --&gt; d6
-  tone --&gt; d6
-  d5 --&gt; d6
-  d6 --&gt; done</pre>
+  fmt --&gt; done
+  tone --&gt; done
+  d5 --&gt; done</pre>
 <h5 id="mode-dsync第-2-步的检查">Mode D：Sync，第 2 步的检查</h5>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -3431,6 +3451,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4840,6 +4868,11 @@ flowchart TD
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td>ARD-DK</td>
+<td>2026-12-25</td>
+<td>spec-review 验收：所有 MUST 标准都过就算 ACCEPTED；没过的 SHOULD、NICE 标准列在报告里，不挡验收</td>
+</tr>
+<tr>
 <td>ARD-DJ</td>
 <td>2026-12-25</td>
 <td>未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限</td>
@@ -5411,6 +5444,13 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dk"></a>
+<h4 id="ARD-DK">ARD-DK — 验收时 MUST 全过就通过，没过的 SHOULD、NICE 只列出来</h4>
+<p><strong>原因。</strong> spec-review 验收做完的工作时，每条验收标准分 MUST（必须）、SHOULD（应该）、NICE（最好）三级。<code>skills/spec-review/SKILL.md</code> 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 MUST 标准都过就 ACCEPTED（通过）。MUST 全过、但有一条 SHOULD 或 NICE 没过时，两句给出相反的结果（tracker #94，parent design 的 QUES-H）。</p>
+<p><strong>规则。</strong> 只有 MUST 标准 FAIL 或 MISSING 才 REJECTED。所有 MUST 标准都过就 ACCEPTED；没过的 SHOULD、NICE 标准在报告里另列一张表，写状态和原因。<code>[SIGNED]</code> 标记只加在通过的标准上。</p>
+<p><strong>代价。</strong> SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。</p>
+<p><strong>放弃的方案。</strong> 任何一条不过就拒收：和术语表里「SHOULD 等同 NICE，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。</p>
+<p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「<code>[SIGNED]</code> 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。</p>
 <a id="ard-dj"></a>
 <h4 id="ARD-DJ">ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限</h4>
 <p><strong>原因。</strong> design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（<code>skills/spec-ticket/SKILL.md</code> 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。</p>
@@ -6284,6 +6324,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2026-12-25</td>
 <td>新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行</td>
 </tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 ARD-DK：spec-review 验收时 MUST 全过就通过，没过的 SHOULD、NICE 列在报告里</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/decision-history/spec-driven-development-decision-history.md</code></p>
@@ -6597,7 +6641,7 @@ flowchart TD
   slug[/&quot;检查清单：确认 feature 的 slug，&lt;br/&gt;以及是嵌套放还是并列放&quot;/]
   bg{&quot;需要背景资料吗？（可选）&quot;}
   rsch[[&quot;research skill&quot;]]
-  sum[&quot;把摘要放进 CLAUDE.local.md，&lt;br/&gt;不要把原始材料当成 PRD&quot;]
+  sum[&quot;把摘要放进 wayfinder map issue，&lt;br/&gt;不要把原始材料当成 PRD&quot;]
   cap[&quot;把粗略的 PRD、搜索结果或背景记在&lt;br/&gt;wayfinder map 里；CLAUDE 这一层&lt;br/&gt;只存 map issue&quot;]
   notree[&quot;检查清单：Map 或 Converge 确认结构之前，&lt;br/&gt;不提交目录树&quot;]
   split{&quot;Step 2 用于拆分或有未知项的情况：&lt;br/&gt;有其中一种吗？&quot;}
@@ -6627,10 +6671,10 @@ flowchart TD
   wfm[[&quot;wayfinder：探索怎么拆分和有哪些未知项&quot;]]
   rsm[[&quot;research（访谈方法，直到双方一致）：&lt;br/&gt;用户想在 Converge 之前&lt;br/&gt;做一次压力测试时用&quot;]]
   judge[&quot;AI 判断拆分、决定和草稿&quot;]
-  rec[&quot;检查清单：拆分和决定已经记下来&lt;br/&gt;（state 或 CLAUDE.local）&quot;]
+  rec[&quot;检查清单：拆分和决定已经记下来&lt;br/&gt;（记在 map issue 里）&quot;]
   ask[/&quot;创建路径之前先请人确认&quot;/]
   ok{&quot;人确认了吗？&quot;}
-  paths[[&quot;spec-organize 创建路径&quot;]]
+  paths[[&quot;walter-worker 的 feature create&lt;br/&gt;建 feature 目录（PIPE-D 第 5 步）&quot;]]
   nop[&quot;不创建路径：绝不悄悄创建&lt;br/&gt;docs/features 目录树&quot;]
   sum[&quot;在 recap 里做总结&quot;]
   toConv([&quot;转到：Step 3：Converge&quot;])
@@ -6714,7 +6758,7 @@ flowchart TD
   froz{&quot;它会改冻结的&lt;br/&gt;document-standard 或 DSGN-N 吗？&quot;}
   appr{&quot;用户批准了吗？&quot;}
   noed([&quot;停止：没有用户批准，不改冻结的&lt;br/&gt;document-standard 或 DSGN-N&quot;])
-  opt{&quot;在问审查之前先跑机械检查吗？&lt;br/&gt;（在 SKILL.md 里是可选的；是 Converge&lt;br/&gt;检查清单里的一项）&quot;}
+  opt{&quot;在问审查之前先跑机械检查（脚本，或&lt;br/&gt;spec-organize 的 Lint）吗？（新建、移动或合并过&lt;br/&gt;文档就必须跑，否则可选，PIPE-G）&quot;}
   sdd{&quot;这是 SDD initiative 吗？&quot;}
   full[[&quot;python3 tools/run_spec_checks.py docs/features/F/&lt;br/&gt;或完整的 ./tools/run_sdd_mechanical.sh&quot;]]
   lint[[&quot;python3 tools/run_spec_checks.py docs/features/F/&quot;]]
@@ -6744,7 +6788,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：用户要一份 recap&lt;br/&gt;（where am I on spec?）&quot;])
-  r1[&quot;1. 读 state（CLAUDE.local.md 或&lt;br/&gt;docs/features/F/raw/state/state-NAME.md）&quot;]
+  r1[&quot;1. 读 state：tracker 里的 map issue 或母工单，&lt;br/&gt;和它最新的 Handoff 评论&quot;]
   r2[&quot;2. 输出 RECAP-TEMPLATE.md 里的各节&quot;]
   phase[&quot;phase：Create、Map、Converge 或 Downstream；&lt;br/&gt;以及 state 在哪里&quot;]
   git{&quot;用户允许看最近的 git 或 log 吗？&quot;}
@@ -6754,7 +6798,7 @@ flowchart TD
   par{&quot;父级已经审查过了吗？&quot;}
   five[&quot;再写上：父级五份文档里缺的那一份&quot;]
   nxt[&quot;next skill：INTEGRATIONS.md 的&lt;br/&gt;路由表里的一行&quot;]
-  lint{&quot;3. 运行可选的 lint 吗？&quot;}
+  lint{&quot;3. 运行 lint 吗？（新建、移动或合并过文档&lt;br/&gt;就必须跑，否则可选，PIPE-G）&quot;}
   run[[&quot;python3 tools/run_spec_checks.py&lt;br/&gt;docs/features/F/ --summary&quot;]]
   keep{&quot;用户要求把 recap&lt;br/&gt;追加到 raw/state 吗？&quot;}
   app[&quot;把它追加到 raw/state&quot;]
@@ -6859,17 +6903,12 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：docs/features 下的一份 feature spec&lt;br/&gt;将要被修改&quot;])
-  skip{&quot;用户明确说跳过这个 skill 了吗？&quot;}
-  note[&quot;在 state 里记下这次跳过&quot;]
-  thru[&quot;这次修改走这个 skill&quot;]
+  thru[&quot;这次修改从 spec-write 开始（PIPE-A-A）；&lt;br/&gt;本 skill 只是参考，不是入口&quot;]
   who{&quot;这是哪一类工作？&quot;}
   so[[&quot;标准归 spec-organize 管&quot;]]
   sw[[&quot;正文的修改归 spec-write 管&quot;]]
   done([&quot;结束&quot;])
-  start --&gt; skip
-  skip --&gt;|&quot;是&quot;| note
-  skip --&gt;|&quot;否&quot;| thru
-  note --&gt; done
+  start --&gt; thru
   thru --&gt; who
   who --&gt;|&quot;标准&quot;| so
   who --&gt;|&quot;正文的修改&quot;| sw
@@ -7143,6 +7182,14 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 消除自相矛盾（tracker #94）：进度读写都在 tracker（PIPE-H）；机械检查何时必须（PIPE-G）；改 spec 从 spec-write 开始（PIPE-A-A）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>同一处改动的补充（tracker #94）：Map 图里建目录的是 walter-worker 的 feature create（PIPE-D 第 5 步）；recap 的 lint 和 Step 5 的机械检查写成「脚本或 spec-organize 的 Lint」，条件同 PIPE-G。skill 文件：<code>SKILL.md</code> 的 When to Use 改成参考用途、删掉把 pipeline 当成 spec-write 前一道闸的 anti-pattern，<code>INDEX.md</code> 不再叫它 Agent entry；<code>INTEGRATIONS.md</code>、<code>RECAP-TEMPLATE.md</code>、<code>PIPE-OPERATIONS.md</code> 的机械检查不再只写 optional；<code>PHASE-CHECKLISTS.md</code> 的建目录改成 feature create；<code>TST-C-RUNBOOK.md:16</code> 的访谈改成 pipeline 的 Map 步骤（没有工具读它的正文：<code>tools/check_gold_run_scaffold.py:13</code> 只查文件在不在）</td>
 </tr>
 </tbody></table>
 </div>

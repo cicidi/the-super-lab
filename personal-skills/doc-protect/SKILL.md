@@ -13,7 +13,7 @@ metadata:
     - never edit this block
 ---
 
-# walter-worker-doc-protect
+# doc-protect
 
 Manage PROTECTED blocks in documents. AI must never modify content inside
 blocks marked with PROTECTED and END PROTECTED tags.

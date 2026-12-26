@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DK">ARD-DK</a></td>
+<td>2026-12-25</td>
+<td>spec-review 验收：所有 <span class="lvl lvl--must">MUST</span> 标准都过就算 ACCEPTED；没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 标准列在报告里，不挡验收</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DJ">ARD-DJ</a></td>
 <td>2026-12-25</td>
 <td>未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限</td>
@@ -618,6 +623,13 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dk"></a>
+<h4 id="ARD-DK"><a class="id-ref" href="#ARD-DK">ARD-DK</a> — 验收时 <span class="lvl lvl--must">MUST</span> 全过就通过，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 只列出来</h4>
+<p><strong>原因。</strong> spec-review 验收做完的工作时，每条验收标准分 <span class="lvl lvl--must">MUST</span>（必须）、SHOULD（应该）、<span class="lvl lvl--nice">NICE</span>（最好）三级。<a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Sign-Off 一步有两句话对不上：一句说任何一条标准 FAIL（没过）或 MISSING（没做）就 REJECTED（拒收），另一句说所有 <span class="lvl lvl--must">MUST</span> 标准都过就 ACCEPTED（通过）。<span class="lvl lvl--must">MUST</span> 全过、但有一条 SHOULD 或 <span class="lvl lvl--nice">NICE</span> 没过时，两句给出相反的结果（tracker #94，parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-H">QUES-H</a>）。</p>
+<p><strong>规则。</strong> 只有 <span class="lvl lvl--must">MUST</span> 标准 FAIL 或 MISSING 才 REJECTED。所有 <span class="lvl lvl--must">MUST</span> 标准都过就 ACCEPTED；没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 标准在报告里另列一张表，写状态和原因。<code>[SIGNED]</code> 标记只加在通过的标准上。</p>
+<p><strong>代价。</strong> SHOULD 级的标准没有东西强制，可能一直不做；报告里那张表是唯一的提醒。</p>
+<p><strong>放弃的方案。</strong> 任何一条不过就拒收：和术语表里「SHOULD 等同 <span class="lvl lvl--nice">NICE</span>，做不到不算失败」矛盾，也和设计审查只讨论 3 级以上问题的做法不一致。</p>
+<p><strong>出处。</strong> 用户 2026-12-25 在会话 3614a260 里的原话：「算通过，没过的应该和最好列在报告里」。「<code>[SIGNED]</code> 只加在通过的标准上」是 agent 按同一文件的「SIGNED needs file:line and test result」补的，用户没有逐字说。</p>
 <a id="ard-dj"></a>
 <h4 id="ARD-DJ"><a class="id-ref" href="#ARD-DJ">ARD-DJ</a> — 未决问题清单放在入口 design，表不计入行数上限</h4>
 <p><strong>原因。</strong> design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。</p>
@@ -1490,6 +1502,10 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#ARD-DJ">ARD-DJ</a>：未决问题清单放入口 design，表不计入行数上限；<a class="id-ref" href="#ARD-DH">ARD-DH</a> 加「后来的修改」一行</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 <a class="id-ref" href="#ARD-DK">ARD-DK</a>：spec-review 验收时 <span class="lvl lvl--must">MUST</span> 全过就通过，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 列在报告里</td>
 </tr>
 </tbody></table></div>
       </div>

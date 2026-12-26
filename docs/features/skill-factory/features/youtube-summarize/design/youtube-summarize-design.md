@@ -274,6 +274,9 @@ SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第�
 | QUES-E | 要不要支持一次处理一个频道最近一年的视频？ | 当晚用户要过，agent 另写了脚本，skill 没有 | cicidi | no |
 | QUES-F | 第一层与第二层 a 的先后、1 小时和 2 小时两条线，以哪个为准？ | SKILL.md 前后不一致 | cicidi | no |
 | QUES-G | "把skill 放到initiative 里面"是不是指只登记为推荐 skill（PRD-I）？ | agent 这样理解，用户没确认 | cicidi | no |
+| QUES-H | 超过 2 小时的视频是不处理，还是用户确认后处理？`SKILL.md` 第 29 行和第 56 行（When NOT to Use："Video is over 2 hours long"）；第 243 行 "Do NOT process videos over 2 hours without user confirmation" | 未定（agent-job-tracker#94）。两句同出于 commit cd0e658，b04f00a 只改了后一句的措辞。流程图按"确认后处理"画；1 小时那条线另见 QUES-F。不处理：第 243 行多余。确认后处理：When NOT to Use 的那一条要改写 | cicidi | no |
+| QUES-I | Tier 1 拿到的字幕要不要过 Step 4 精校？`SKILL.md` 第 104 行 "this is the ground truth"，第 230 行只要求 "after any Tier 2 transcription"；第 155 行 "The raw transcript CANNOT be used directly"，第 158 行 "from Tier 1, 2a, or 2b" | 未定（agent-job-tracker#94）。四句同在 commit d64e05c 的版本里；用户的原话只说音频和截图转出的文本（PRD-F）。流程图按"要过"画。要过：自动字幕的错字也会改，第 104 行的说法要换。不过：Tier 1 直接进 Step 5，第 158 行去掉 Tier 1 | cicidi | no |
+| QUES-J | 什么条件下跑 Tier 2b？`SKILL.md` 第 217 行："Burned-in subs only" 直接用 Tier 2b；第 221 到 223 行："when you know the video has important on-screen text or burned-in subtitles"；第 246 到 247 行："unless Tier 2a produced sparse results or user confirms burned-in subs exist" | 未定（agent-job-tracker#94）。第 246 到 247 行的限制是 agent 写的，用户没有说过（ARD-D）；DSGN-F 照这两行写。按 "you know"：agent 自己判断有硬字幕就能跑。按第 246 到 247 行：先跑 Tier 2a 或问用户，"只有硬字幕"的视频也一样 | cicidi | no |
 
 ## Reversibility
 
@@ -287,3 +290,4 @@ SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第�
 | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-summarize 的 design，引用 PRD-A 到 PRD-J |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
