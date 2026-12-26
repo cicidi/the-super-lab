@@ -69,9 +69,9 @@ operations in /spec-ticket's "Claim, handoff, resume" section (SDD ARD-CT).
   ticket stays claimed and the handoff says what is left, so the next session
   does not have to work it out.
 
-spec-ticket's claim, done, handoff and resume cover GitHub and local. On Jira,
-move the issue to In Progress and then Done, and write the handoff as a comment
-by hand.
+spec-ticket's claim, done, handoff and resume cover GitHub, local and Jira. The
+Jira steps were never tested: when one fails, report it and suggest opening an
+issue (spec-ticket ARD-W).
 
 The tracker never writes back into the spec documents. The marks below are
 written by this skill, not by the tracker.

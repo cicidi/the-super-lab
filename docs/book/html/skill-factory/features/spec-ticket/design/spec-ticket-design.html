@@ -60,7 +60,7 @@
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 运行报告。</strong> 结束时在对话里报告，不写进任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 内容有：用了哪个 tracker；新开了哪些工单（IMPL 对工单号）；跳过了哪些已有的； 依赖不一致、指向不存在 ID、被删或改动的 IMPL；以及没打上的标签。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 取代 to-tickets。</strong> SKILL.md 写好、用户确认可用后，在同一次改动里删除 <code>skills/to-tickets/</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-H">ARD-H</a>）。 要改的文件就是 <code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每一个（to-spec 同时由 spec-ingest 取代）。 改前搜一次定清单，逐处改；改完再搜一次，确认没有残留。</p>
 <p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 母工单。</strong> 没有地图的 feature 各一张；有地图时不开，工单挂在地图下（spec-driven-development 的 ARD-DC）。标题 <code>[&lt;f&gt;] feature</code>，正文只放已存在的 PRD、design、impl-plan 的链接（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-O">ARD-O</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>）。 最先建它，之后每张 IMPL 工单建时都挂在它下面。重跑时按对应表或标题找回它，不重建。</p>
-<p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> 认领和交接。</strong> 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（PIPE-H-D 到 PIPE-H-F）和「每个会话都有 feature」（PIPE-H-L），这里不重复（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 spec-ticket 提供五个操作：<code>ticket</code>（为清楚的小改动开一张工单）、<code>claim</code>（认领）、<code>done</code>（完成）、<code>handoff</code>（写交接）、<code>resume</code>（接手）。地图和 brief 由 wayfinder 自己写。</p>
+<p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> 认领和交接。</strong> 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（PIPE-H-D 到 PIPE-H-F）和「每个会话都有 feature」（PIPE-H-L），这里不重复（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 spec-ticket 提供五个操作：<code>ticket</code>（为清楚的小改动开一张工单）、<code>claim</code>（认领）、<code>done</code>（完成）、<code>handoff</code>（写交接）、<code>resume</code>（接手）。地图和 brief 由 wayfinder 自己写。 tracker 是 jira 时五个操作也有写法，没有测过；步骤见 Flow 的「jira：五个操作」（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -73,7 +73,7 @@ flowchart TD
   rd[&quot;按第 3 步的办法读出 tracker&quot;]
   trk{&quot;是哪个 tracker？&quot;}
   toLocal([&quot;转到：local tracker&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  toJira([&quot;转到：jira：五个操作&quot;])
   op{&quot;哪个操作？&quot;}
   toTicket([&quot;转到：ticket&quot;])
   toClaim([&quot;转到：claim&quot;])
@@ -86,7 +86,7 @@ flowchart TD
   rd --&gt; trk
   trk --&gt;|&quot;local&quot;| toLocal
   trk --&gt;|&quot;github 或&lt;br/&gt;github:OWNER/REPO&quot;| op
-  trk --&gt;|&quot;jira（没有写）&quot;| open
+  trk --&gt;|&quot;jira&quot;| toJira
   op --&gt;|&quot;给清楚的小工作&lt;br/&gt;建一张工单&quot;| toTicket
   op --&gt;|&quot;在 brief 或工单上&lt;br/&gt;第一次修改之前&quot;| toClaim
   op --&gt;|&quot;这项工作的测试通过，&lt;br/&gt;审查做完，工作也提交了&quot;| toDone
@@ -668,6 +668,61 @@ flowchart TD
   dn --&gt; done
   ho --&gt; done
   rs --&gt; done</pre>
+<h4 id="jira五个操作">jira：五个操作</h4>
+<p>没有对着真的 Jira 跑过（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）。</p>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：tracker 是 jira；在报告里&lt;br/&gt;写明这些步骤没有测过&quot;])
+  op{&quot;哪个操作？&quot;}
+  epic[&quot;总 issue 是 feature 的 Epic：先看对应表，&lt;br/&gt;再按标签 spec-ticket-F 和标题查找&quot;]
+  hasE{&quot;找到 Epic 了吗？&quot;}
+  what{&quot;是 resume 吗？&quot;}
+  none([&quot;结束：报告这个 feature&lt;br/&gt;还没有 tracker 记录&quot;])
+  mkE[[&quot;先建 Epic（第 7.1 步）&quot;]]
+  next{&quot;哪个操作？&quot;}
+  small{&quot;没有未定的决定，&lt;br/&gt;也没有 impl-plan 吗？&quot;}
+  other([&quot;停止：和 GitHub 上的&lt;br/&gt;ticket 操作一样分流&quot;])
+  tk[[&quot;建一张 Task，parent 是 Epic，&lt;br/&gt;标签 spec-ticket-F&quot;]]
+  ho[[&quot;在 Epic 上写 Handoff 评论；在每张没做完的&lt;br/&gt;工单上写 handed-off: 评论&quot;]]
+  rs[[&quot;读 Epic 最新的 Handoff 评论，列出带 claimed、&lt;br/&gt;还没完成的工单；写 branch: 评论；给出回顾&quot;]]
+  held{&quot;有 claimed 标签，而且认领&lt;br/&gt;还有效吗（24 小时内、之后&lt;br/&gt;没有 handed-off:）？&quot;}
+  halt([&quot;停止：报告是谁认领的&quot;])
+  cl[[&quot;加 claimed 标签，写 claimed-by: 评论&quot;]]
+  race{&quot;重读评论：别人更早的&lt;br/&gt;有效认领在前面吗？&quot;}
+  lost([&quot;停止：写 released: 评论&quot;])
+  prog[&quot;有转到「进行中」类状态的转换&lt;br/&gt;就执行它，没有就跳过&quot;]
+  dn{&quot;有转到「完成」类状态的转换吗？&quot;}
+  noDone([&quot;停止并报告：要人手工关闭&quot;])
+  close[[&quot;执行转换，写 done: 评论，&lt;br/&gt;去掉 claimed 标签&quot;]]
+  fin([&quot;结束&quot;])
+  start --&gt; op
+  op --&gt;|&quot;claim&quot;| held
+  op --&gt;|&quot;done&quot;| dn
+  op --&gt;|&quot;ticket&quot;| small
+  op --&gt;|&quot;handoff 或 resume&quot;| epic
+  small --&gt;|&quot;否&quot;| other
+  small --&gt;|&quot;是&quot;| epic
+  epic --&gt; hasE
+  hasE --&gt;|&quot;是&quot;| next
+  hasE --&gt;|&quot;否&quot;| what
+  what --&gt;|&quot;是&quot;| none
+  what --&gt;|&quot;否&quot;| mkE
+  mkE --&gt; next
+  next --&gt;|&quot;ticket&quot;| tk
+  next --&gt;|&quot;handoff&quot;| ho
+  next --&gt;|&quot;resume&quot;| rs
+  tk --&gt; fin
+  ho --&gt; fin
+  rs --&gt; fin
+  held --&gt;|&quot;是&quot;| halt
+  held --&gt;|&quot;否&quot;| cl
+  cl --&gt; race
+  race --&gt;|&quot;是&quot;| lost
+  race --&gt;|&quot;否&quot;| prog
+  prog --&gt; fin
+  dn --&gt;|&quot;否&quot;| noDone
+  dn --&gt;|&quot;是&quot;| close
+  close --&gt; fin</pre>
 <h4 id="附带规则">附带规则</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -803,7 +858,7 @@ flowchart TD
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>tracker 是 jira 时，<code>ticket</code>、<code>claim</code>、<code>done</code>、<code>handoff</code>、<code>resume</code> 怎么做（tracker #94）？<code>skills/spec-ticket/SKILL.md:290</code> 写 &quot;Read the tracker as in step 3&quot;（第 3 步可以得出 jira），但 <code>:313</code> 到 <code>:390</code> 这五个操作的每条命令都是 <code>gh</code>；local 另有 <code>:392</code> 一小节，jira 没有</td>
-<td>未定，SKILL.md 先不改。给 jira 写一套对应做法：要定评论、标签、关闭在 Jira 上怎么写，还要测试。或写明这五个操作不支持 jira，遇到就停下：jira 上只能开工单，不能认领和交接。<a class="id-ref" href="#DSGN-O">DSGN-O</a> 和各条 ARD 都没有提 jira。已有一条手动规则：<code>import-skills/implement/SKILL.md:72</code> 到 <code>:74</code> 写 Jira 上手动把 issue 移到 In Progress 再到 Done，交接手写成评论；resume 没有写，见 implement design 的 <a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>已定：用户 2026-12-25 选了补全、不测，出问题再提 issue（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）；<code>SKILL.md</code> 已补</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -928,6 +983,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#QUES-I">QUES-I</a>：local 模式下的 <code>ticket</code> 操作没有写</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-G">QUES-G</a> 已定：Flow 加「jira：五个操作」，<a class="id-ref" href="#DSGN-O">DSGN-O</a> 写明没有测过（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

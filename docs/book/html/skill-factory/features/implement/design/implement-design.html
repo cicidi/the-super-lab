@@ -75,7 +75,7 @@ flowchart TD
   trk{&quot;用的是哪个 tracker？&quot;}
   claim[[&quot;第一次编辑之前先认领：&lt;br/&gt;spec-ticket claim&quot;]]
   held{&quot;claim 因为另一个会话&lt;br/&gt;占着这张工单而拦住你吗？&quot;}
-  jira[&quot;手动把 issue 移到 In Progress&quot;]
+  jira[[&quot;运行 spec-ticket claim&lt;br/&gt;（Jira 上没有测过）&quot;]]
   plan{&quot;这个 feature 在 docs/features 下&lt;br/&gt;有 impl-plan 吗？&quot;}
   mark[&quot;一个任务第一次编辑之前：用 Edit 工具&lt;br/&gt;把它的 IMPL 条目的状态行改成&lt;br/&gt;进行中（Status: in progress）&quot;]
   toBuild([&quot;转到：构建、审查和提交&quot;])
@@ -142,7 +142,7 @@ flowchart TD
   tickets{&quot;这项工作来自&lt;br/&gt;spec-ticket 建的工单吗？&quot;}
   trk{&quot;用的是哪个 tracker？&quot;}
   done[[&quot;标记为完成：spec-ticket done&lt;br/&gt;（它会写上是哪个 commit）&quot;]]
-  jira[&quot;手动把 issue 移到 Done&quot;]
+  jira[[&quot;运行 spec-ticket done&lt;br/&gt;（Jira 上没有测过）&quot;]]
   finish([&quot;结束&quot;])
   start --&gt; plan
   plan --&gt;|&quot;否&quot;| tickets
@@ -192,7 +192,7 @@ flowchart TD
   start([&quot;开始：提前停下、有 PR 合并了，&lt;br/&gt;或会话快结束&quot;])
   trk{&quot;用的是哪个 tracker？&quot;}
   handoff[[&quot;运行 spec-ticket handoff：工单保持&lt;br/&gt;认领状态，交接里写明还剩什么&quot;]]
-  jira[&quot;手动把交接写成一条评论&quot;]
+  jira[[&quot;运行 spec-ticket handoff&lt;br/&gt;（Jira 上没有测过）&quot;]]
   done([&quot;结束&quot;])
   start --&gt; trk
   trk --&gt;|&quot;GitHub 或 local&quot;| handoff
@@ -335,7 +335,7 @@ flowchart TD
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>tracker 是 Jira 时，新的分支、worktree 或会话怎么 resume？<code>import-skills/implement/SKILL.md:61-62</code> 写 &quot;On a new branch, worktree or session, run spec-ticket <code>resume</code> for the feature before anything else&quot;；<code>:72-74</code> 写 &quot;spec-ticket&#x27;s claim, done, handoff and resume cover GitHub and local. On Jira, move the issue to In Progress and then Done, and write the handoff as a comment by hand&quot;，没有说 Jira 上的 resume。</td>
-<td>没有定：spec-ticket <code>SKILL.md</code> 的 resume 一节只有 <code>gh</code> 命令和本地文件，Jira 上怎么做是 UNKNOWN，问 cicidi（tracker cicidi/agent-job-tracker#94）。选「手动读最新一条交接评论」：<code>:72-74</code> 那句加上 resume，Flow 里 Jira 多一个手动步骤；选「Jira 上不做 resume」：写明新会话先问用户进度，「Resume first」只管 GitHub 和 local。同一个缺口在 spec-ticket 那边是它 design 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-G">QUES-G</a>（<a href="../../spec-ticket/design/spec-ticket-design.html"><code>docs/features/skill-factory/features/spec-ticket/design/spec-ticket-design.md</code></a>）：五个操作在 jira 上都没有写，两条一起定。</td>
+<td>已定：用户 2026-12-25 选了把 Jira 上的五个操作补全、不测（spec-ticket 的 ARD-W）；Jira 上也运行 spec-ticket <code>resume</code></td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -406,6 +406,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>tracker #94：<a class="id-ref" href="#DSGN-J">DSGN-J</a> 和 SKILL.md 写明工单在工作提交之后才标完成（spec-ticket 的 <code>done</code> 要写 commit）；「没有 coworker tracker resolve」按 spec-ticket 第 3 步的 Fallback 写出四种情况；新增 <a class="id-ref" href="#QUES-F">QUES-F</a>（Jira 上的 resume），它指向 spec-ticket design 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-G">QUES-G</a></td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-F">QUES-F</a> 已定：Jira 上也用 spec-ticket 的操作，不再手工做；Flow 三张图照改（spec-ticket 的 ARD-W）</td>
 </tr>
 </tbody></table></div>
       </div>

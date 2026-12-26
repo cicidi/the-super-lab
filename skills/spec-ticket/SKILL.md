@@ -296,7 +296,7 @@ design part `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/feature
 (PIPE-H-B to PIPE-H-F); this section is how to run them. wayfinder and implement call these
 operations instead of touching the tracker themselves.
 
-Read the tracker as in step 3. Below, `R` is the tracker repo (`github:<owner>/<repo>`, or the
+Read the tracker as in step 3. `jira` → use [jira](#jira-the-five-operations-never-tested) below in place of the `gh` commands. Below, `R` is the tracker repo (`github:<owner>/<repo>`, or the
 current repo for plain `github`) and every `gh` call carries `--repo R`. `<branch>` is
 `git branch --show-current`; `<worktree>` is the folder name of `git rev-parse --show-toplevel`
 (never the full path); `<time>` is UTC ISO 8601. `<host>` and the host filter are as in the github
@@ -407,6 +407,38 @@ the local tracker root from step 3 (normally `~/.coworker/tracker`).
 claim = set `Status: claimed` plus a line `Claimed-by: <branch> @ <worktree> <time>` under the
 `Status:` line; done = `Status: done`; handoff = append the `## Handoff` block to the
 anchor file; resume = read the last `## Handoff` block. Nothing here is committed.
+
+### jira: the five operations (never tested)
+
+Written from Atlassian's API definition, not run against a real Jira or a mock (ARD-W). Say so in
+the report. When a call fails, stop, report the response and suggest opening an issue; do not improvise.
+`KEY` is the issue key. Env, auth, labels, search and ADF are as in the jira adapter. Comment texts, the 24-hour rule and the
+handoff format are the ones above. There is no host label and no wayfinder map on Jira.
+
+- **Anchor:** the feature's Epic `[<f>] feature`: map file first, then search by label and exact
+  summary. None → `ticket` and `handoff` create it first (step 7.1); `resume` reports there is no
+  record yet. Do not write it to `coworker feature edit --tracker-issue`, which takes a GitHub issue.
+- **comment:** `POST /rest/api/3/issue/KEY/comment` with `{"body": <ADF>}`.
+- **read comments:** `GET /rest/api/3/issue/KEY/comment?orderBy=-created&maxResults=100`; page with
+  `startAt`. The text is in the ADF `text` nodes.
+- **label:** `PUT /rest/api/3/issue/<key>` with `{"update":{"labels":[{"add":"claimed"}]}}`, or `remove`.
+- **move:** `GET /rest/api/3/issue/KEY/transitions`; take the one whose `to.statusCategory.key` is
+  the wanted one (`indeterminate` = in progress, `done` = done; these two values are from the agent's
+  memory, the API definition does not list them), then `POST` the same path with
+  `{"transition":{"id":"<id>"}}`.
+
+- **ticket:** same condition as above. Create a Task as in the adapter, `parent` the Epic, label
+  `spec-ticket-<f>`, same body.
+- **claim:** `GET /rest/api/3/issue/<key>?fields=labels,status` and the comments; held by a live claim
+  → stop. Otherwise add `claimed`, comment `claimed-by: …`, read the comments again and apply the race
+  rule. Then move to in progress; no such transition → skip it and say so.
+- **done:** move to done; no such transition → stop and report that a person must close it. Then
+  comment `done: <code repo>@<short sha>` and remove `claimed`.
+- **handoff:** comment the `## Handoff` block on the Epic, then `handed-off: … — see <epic key>` on
+  every unfinished issue it lists. Leave `claimed`.
+- **resume:** newest `## Handoff` comment on the Epic; open claimed issues with the JQL
+  `project = $JIRA_PROJECT_KEY AND labels = "spec-ticket-<f>" AND labels = claimed AND statusCategory != Done`;
+  comment `branch: …` on the Epic; give the recap.
 
 ## Checking a local run
 

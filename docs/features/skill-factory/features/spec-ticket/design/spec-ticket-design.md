@@ -125,6 +125,7 @@ JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个
 
 **DSGN-O 认领和交接。** 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（PIPE-H-D 到 PIPE-H-F）和「每个会话都有 feature」（PIPE-H-L），这里不重复（PRD-K、ARD-T）。
 spec-ticket 提供五个操作：`ticket`（为清楚的小改动开一张工单）、`claim`（认领）、`done`（完成）、`handoff`（写交接）、`resume`（接手）。地图和 brief 由 wayfinder 自己写。
+tracker 是 jira 时五个操作也有写法，没有测过；步骤见 Flow 的「jira：五个操作」（ARD-W）。
 
 ## Flow
 
@@ -143,7 +144,7 @@ flowchart TD
   rd["按第 3 步的办法读出 tracker"]
   trk{"是哪个 tracker？"}
   toLocal(["转到：local tracker"])
-  open(["SKILL.md 没有写"])
+  toJira(["转到：jira：五个操作"])
   op{"哪个操作？"}
   toTicket(["转到：ticket"])
   toClaim(["转到：claim"])
@@ -156,7 +157,7 @@ flowchart TD
   rd --> trk
   trk -->|"local"| toLocal
   trk -->|"github 或<br/>github:OWNER/REPO"| op
-  trk -->|"jira（没有写）"| open
+  trk -->|"jira"| toJira
   op -->|"给清楚的小工作<br/>建一张工单"| toTicket
   op -->|"在 brief 或工单上<br/>第一次修改之前"| toClaim
   op -->|"这项工作的测试通过，<br/>审查做完，工作也提交了"| toDone
@@ -808,6 +809,66 @@ flowchart TD
   rs --> done
 ```
 
+### jira：五个操作
+
+没有对着真的 Jira 跑过（ARD-W）。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：tracker 是 jira；在报告里<br/>写明这些步骤没有测过"])
+  op{"哪个操作？"}
+  epic["总 issue 是 feature 的 Epic：先看对应表，<br/>再按标签 spec-ticket-F 和标题查找"]
+  hasE{"找到 Epic 了吗？"}
+  what{"是 resume 吗？"}
+  none(["结束：报告这个 feature<br/>还没有 tracker 记录"])
+  mkE[["先建 Epic（第 7.1 步）"]]
+  next{"哪个操作？"}
+  small{"没有未定的决定，<br/>也没有 impl-plan 吗？"}
+  other(["停止：和 GitHub 上的<br/>ticket 操作一样分流"])
+  tk[["建一张 Task，parent 是 Epic，<br/>标签 spec-ticket-F"]]
+  ho[["在 Epic 上写 Handoff 评论；在每张没做完的<br/>工单上写 handed-off: 评论"]]
+  rs[["读 Epic 最新的 Handoff 评论，列出带 claimed、<br/>还没完成的工单；写 branch: 评论；给出回顾"]]
+  held{"有 claimed 标签，而且认领<br/>还有效吗（24 小时内、之后<br/>没有 handed-off:）？"}
+  halt(["停止：报告是谁认领的"])
+  cl[["加 claimed 标签，写 claimed-by: 评论"]]
+  race{"重读评论：别人更早的<br/>有效认领在前面吗？"}
+  lost(["停止：写 released: 评论"])
+  prog["有转到「进行中」类状态的转换<br/>就执行它，没有就跳过"]
+  dn{"有转到「完成」类状态的转换吗？"}
+  noDone(["停止并报告：要人手工关闭"])
+  close[["执行转换，写 done: 评论，<br/>去掉 claimed 标签"]]
+  fin(["结束"])
+  start --> op
+  op -->|"claim"| held
+  op -->|"done"| dn
+  op -->|"ticket"| small
+  op -->|"handoff 或 resume"| epic
+  small -->|"否"| other
+  small -->|"是"| epic
+  epic --> hasE
+  hasE -->|"是"| next
+  hasE -->|"否"| what
+  what -->|"是"| none
+  what -->|"否"| mkE
+  mkE --> next
+  next -->|"ticket"| tk
+  next -->|"handoff"| ho
+  next -->|"resume"| rs
+  tk --> fin
+  ho --> fin
+  rs --> fin
+  held -->|"是"| halt
+  held -->|"否"| cl
+  cl --> race
+  race -->|"是"| lost
+  race -->|"否"| prog
+  prog --> fin
+  dn -->|"否"| noDone
+  dn -->|"是"| close
+  close --> fin
+```
+
 ### 附带规则
 
 ```mermaid
@@ -927,7 +988,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | QUES-D | downstream-delivery 的 spec 在新 skill 上线后怎么处理：删除、标为过时，还是改写？ | 已定：原地改写（spec-ingest 的 ARD-N） | cicidi | no |
 | QUES-E | 新 IMPL 挡住旧 IMPL 时，给旧工单补阻塞边，算不算违反"不改已有工单"？ | 暂定补边，只加边，不改标题和正文（DSGN-H） | cicidi | no |
 | QUES-F | 发到 GitHub 或 Jira 前，要不要先请用户确认一次清单？ | 暂定要（本设计自己的选择，见 Implementation Decisions） | cicidi | no |
-| QUES-G | tracker 是 jira 时，`ticket`、`claim`、`done`、`handoff`、`resume` 怎么做（tracker #94）？`skills/spec-ticket/SKILL.md:290` 写 "Read the tracker as in step 3"（第 3 步可以得出 jira），但 `:313` 到 `:390` 这五个操作的每条命令都是 `gh`；local 另有 `:392` 一小节，jira 没有 | 未定，SKILL.md 先不改。给 jira 写一套对应做法：要定评论、标签、关闭在 Jira 上怎么写，还要测试。或写明这五个操作不支持 jira，遇到就停下：jira 上只能开工单，不能认领和交接。DSGN-O 和各条 ARD 都没有提 jira。已有一条手动规则：`import-skills/implement/SKILL.md:72` 到 `:74` 写 Jira 上手动把 issue 移到 In Progress 再到 Done，交接手写成评论；resume 没有写，见 implement design 的 QUES-E | cicidi | no |
+| QUES-G | tracker 是 jira 时，`ticket`、`claim`、`done`、`handoff`、`resume` 怎么做（tracker #94）？`skills/spec-ticket/SKILL.md:290` 写 "Read the tracker as in step 3"（第 3 步可以得出 jira），但 `:313` 到 `:390` 这五个操作的每条命令都是 `gh`；local 另有 `:392` 一小节，jira 没有 | 已定：用户 2026-12-25 选了补全、不测，出问题再提 issue（ARD-W）；`SKILL.md` 已补 | cicidi | no |
 | QUES-H | SDD 仓库落到 local 的提示，coworker 答 `local` 时也要写吗（tracker #94）？`skills/spec-ticket/SKILL.md:90` 到 `:91` "In an SDD repo …, falling back to `local` is not silent: put it at the top of the report" 写在 Fallback 一段（`:83` 起）里 | 已定：用户 2026-12-25 选了要写；SDD 仓库里结果是 local 时，哪条路得到的都在报告最上面写警告（ARD-V）；`SKILL.md` 已照改 | cicidi | no |
 | QUES-I | tracker 是 local 时，`ticket`（为清楚的小改动开一张工单）怎么做？ | 未定，流程图标「没有写」；`SKILL.md` 的 local tracker 一节只写了 claim、done、handoff、resume | cicidi | no |
 
@@ -967,3 +1028,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-25 | QUES-H 已定：SDD 仓库里结果是 local 时都在报告最上面写警告；DSGN-C 和第 3 步的两张图照改（ARD-V） |
 | 2026-12-25 | Flow 补上 4 个「没有写」的分支（tracker #94）。依据：第 6 步按 PRD-F（以 impl-plan 为准）；没有 remote 时按 ARD-Q 的仓库根路径；jira 方向核对按同一段第二次 GET 的写法；`ticket` 按 spec-write 第 1 步的分工（有未定的决定）和本 skill 的主流程（有 impl-plan）。写成规则的是 agent |
 | 2026-12-25 | 新增 QUES-I：local 模式下的 `ticket` 操作没有写 |
+| 2026-12-25 | QUES-G 已定：Flow 加「jira：五个操作」，DSGN-O 写明没有测过（ARD-W） |
