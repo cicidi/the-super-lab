@@ -2,7 +2,7 @@
 feature: multi-model-team
 type: design
 state: draft
-health: active
+health: stale
 owner: cicidi
 last_verified: 2026-11-24
 ---
@@ -11,6 +11,7 @@ last_verified: 2026-11-24
 
 本篇说明 `multi-model-team` 这个 skill 现在怎么工作。
 源文件：`skills/multi-model-team/SKILL.md`（commit 56f3e00 创建，93d4a4a 移到现在的位置，内容未改）。
+本 skill 已于 2026-12-25 移除（skill-factory 的 ARD-L），下文记的是移除前的样子；没有取代者，下面的未决问题不再处理。
 
 ## Problem Statement
 
@@ -298,3 +299,4 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 消除自相矛盾（tracker #94）：3 次重试都失败才上报（PRD-F）。重试用不用同一个 prompt 仍是 QUES-E；拆分被否决后要不要再批准没有改，新增 QUES-I |
+| 2026-12-25 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale |

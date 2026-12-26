@@ -20,6 +20,7 @@ last_verified: 2026-12-13
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-L | 2026-12-25 | 移除 `multi-model-team` 这个 skill；没有取代者，规格留作记录 |
 | ARD-K | 2026-12-25 | 管理 skill 的那个 skill 由 `skill` 改名为 `skill-builder`，仍是一个 skill、四种用法 |
 | ARD-J | 2026-12-25 | 在这里写的每个 skill 都有 SDD 规格，导入的 skill 在第一次修改前补上；流程图画在 design 的 Flow 一节里；`SKILL.md` 写明规格在哪；新建和修改 skill 都先改规格 |
 | ARD-I | 2026-12-25 | Claude Code 里 skill 带包名作前缀：自己写的 `the-super-lab`，个人用的 `the-super-lab-personal`，导入的用原仓库名；源文件和另两个工具用裸名 |
@@ -172,6 +173,16 @@ last_verified: 2026-12-13
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+<a id="ard-l"></a>
+
+### ARD-L
+
+**决策。** 删除 `skills/multi-model-team/`。这个 skill 让一个架构师模型拆任务、几个工人模型去实现。没有别的 skill 取代它。它的规格（`docs/features/skill-factory/features/multi-model-team/`）留作记录，和以前移除的 skill 一样，design 开头写明已移除。
+
+**原因。** 用户 2026-12-25 在会话 3614a260 里的原话：「这个 multi model team 不要了，删除。这个 skill 不要了。」当时 agent 正在问它的一个未决问题（拆分被否决后要不要再批准）。
+
+**代价。** 它的规格里还开着的未决问题不再处理。已经装好的副本里这个 skill 还在，要等改动合并进 master、更新安装以后才消失。要找回它，用 `git show 49ce316d:skills/multi-model-team/SKILL.md`。
 
 <a id="ard-k"></a>
 
@@ -1621,3 +1632,4 @@ Date: 2026-09-25
 | 2026-12-25 | ARD-I 补一句：OpenCode 里不按包分目录 |
 | 2026-12-25 | 新增 ARD-J：每个 skill 有规格，流程图在 design 里，改 skill 先改规格 |
 | 2026-12-25 | 新增 ARD-K：`skill` 改名为 `skill-builder`；ARD-J 记下用户对导入不写规格的确认 |
+| 2026-12-25 | 新增 ARD-L：移除 multi-model-team |

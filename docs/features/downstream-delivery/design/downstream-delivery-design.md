@@ -69,7 +69,7 @@ UNKNOWN: this feature's docs record no risks or mitigations.
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | 写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？ | 两种写法都在文件里（DSGN-G）。只有 implement 写了认领工单、标完成和改任务状态这几步，所以推断：要让工单和进度标记跟上工作，就得走 implement。要问用户：是把 wayfinder 的 Pipeline 一行改成以 implement 结尾，还是把这几步也写进 auto-tdd | cicidi | no |
-| QUES-B | PRD-F3 说的 verification skill 指什么？入口 design 的 Solution 和 test plan 的 TST-B 点名 verification-before-completion，implement 的 `SKILL.md` 里没有这个词 | 本仓库里只有 `skills/multi-model-team/SKILL.md` 提到 verification-before-completion（2026-12-25 用 `git grep` 查过）。implement 现在的验证是全部测试加代码审查。要问用户：这条需求是改成现在的做法，还是让 implement 真的调用那个 skill | cicidi | no |
+| QUES-B | PRD-F3 说的 verification skill 指什么？入口 design 的 Solution 和 test plan 的 TST-B 点名 verification-before-completion，implement 的 `SKILL.md` 里没有这个词 | 本仓库里只有 `skills/multi-model-team/SKILL.md` 提到过 verification-before-completion（2026-12-25 用 `git grep` 查过）；这个 skill 同一天已移除（skill-factory 的 ARD-L）。implement 现在的验证是全部测试加代码审查。要问用户：这条需求是改成现在的做法，还是让 implement 真的调用那个 skill | cicidi | no |
 | QUES-C | PRD 的 Overview 只点了三个 skill 的名字，链上现在用七个（DSGN-C）。spec-write、spec-review、auto-tdd、spec-publish 算不算这个 feature 的范围？ | spec-write 和 spec-review 的规格在 SDD，auto-tdd 和 spec-publish 的规格在 skill-factory 的子 feature 里。把它们算进来只是在 PRD 里点名，不搬规格。要用户决定 PRD 改不改 | cicidi | no |
 | QUES-D | 入口 design 的 DSGN-B 指向 `skills/spec-pipeline/INTEGRATIONS.md` 找步骤之间的检查。这份文件里没有检查，也没有提 spec-ingest、spec-ticket、implement、auto-tdd 中的任何一个。它是更新、删掉，还是留着不管？ | 它是一张把 skill 对应到 pipeline 阶段的表，里面的编号还是旧的 PIPE-A4、PIPE-A5，进度状态还写在 `CLAUDE.local.md` 里。spec-pipeline 已经不是入口 skill（SDD 的 ARD-AJ）。入口 design 的 DSGN-B 这一句没有改，只在后面加了一句指向 skill 链分篇的 DSGN-E。要问用户怎么处理这份文件 | cicidi | no |
 | QUES-E | downstream-delivery 还要不要作为一个独立的 feature 留着？ | 2026-11-24 定的是原地改写，不删除（[spec-ingest 的 ARD-N](../../skill-factory/features/spec-ingest/decision-history/spec-ingest-decision-history.md#ard-n)）。那以后每一次交接都已经写在 skill 文件里，调用关系在 skill catalog 的 DSGN-AI 里；[skill 链分篇](downstream-delivery-design-skill-chain.md)只是把它们连起来。要问用户这个决定现在还算不算数 | cicidi | no |
@@ -93,3 +93,4 @@ UNKNOWN: this feature's docs record no undo or rollback path.
 | 0.3 | 2026-11-24 | Added the standard's required sections (pointers only, no new facts) |
 | 0.4 | 2026-12-25 | Checked against `660a6b1`: Solution, DSGN-A and DSGN-B keep their wording and each gain a pointer to the skill-chain part and its open question (QUES-A, QUES-B, QUES-D, QUES-I); Further Notes, Alternatives Considered and Open Questions link the new impl-plan, decision history and skill-chain part |
 | 0.5 | 2026-12-25 | 未决问题清单从 skill-chain 分篇搬到本篇（SDD 的 ARD-DJ：清单放入口 design） |
+| 0.6 | 2026-12-25 | QUES-B：提到那个词的 multi-model-team 已移除（skill-factory 的 ARD-L） |

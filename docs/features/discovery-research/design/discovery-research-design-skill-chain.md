@@ -145,7 +145,7 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 
 | 需求 | skill 现在做到了什么 | 测试用例 |
 |---|---|---|
-| PRD-A：每个 skill 有带触发词和流程的 `SKILL.md` | 做到。PRD 点名的 wayfinder、research、domain-modeling 的 `SKILL.md` 开头都有 `metadata.triggers`。2026-12-25 运行 `python3 tools/check_skills.py`，查了 27 个 skill，0 处问题 | TST-A、TST-C |
+| PRD-A：每个 skill 有带触发词和流程的 `SKILL.md` | 做到。PRD 点名的 wayfinder、research、domain-modeling 的 `SKILL.md` 开头都有 `metadata.triggers`。2026-12-25 运行 `python3 tools/check_skills.py`，查了 26 个 skill，0 处问题 | TST-A、TST-C |
 | PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈没有写交给谁（QUES-E）。domain-modeling 写到 `docs/adr/` 的 ADR 不符合，见 DSGN-D 表后的说明 | 没有 |
 | PRD-F1：wayfinder 读入材料，把对话对应到文档 | 没有照字面做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（QUES-A） | 没有 |
 | PRD-F2：research 做有结构的外部查找 | 做到：查资料方法（`LOOKUP.md`）加上来源规则（`SOURCES.md`） | 没有 |
@@ -160,3 +160,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
 | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
+| 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
