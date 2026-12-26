@@ -158,7 +158,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 
 | workflow 文件 | 什么时候开始 | 跑什么 | 失败意味着 |
 |---|---|---|---|
-| `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，以及任何 pull request，条件是改动碰了 `skills/`、`import-skills/`、`tools/`、`tests/`、`docs/features/`、`docs/INDEX.md` 或这个 workflow 文件 | 安装 pytest 和 PyYAML，然后运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
+| `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，以及任何 pull request，条件是改动碰了 `skills/`、`import-skills/`、`tools/`、`tests/`、`docs/features/`、`docs/INDEX.md` 或这个 workflow 文件 | 取完整的 git 历史，安装 pytest 和 PyYAML，然后运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
 | `skills-check.yml` | 同样的分支和 pull request，条件是改动碰了 `skills/`、`import-skills/`、`personal-skills/`、`README.md`、`tools/check_skills.py` 或这个 workflow 文件 | 取完整的 git 历史，安装 PyYAML，然后运行 `python3 tools/check_skills.py` | commit 或 pull request 上出现一个红的检查 |
 | `spec-site.yml` | push 到 `master`，或者手工启动 | 不升 build 号，从 markdown 重新生成网站和 reader，再运行 `validate_sdd_reader.py` 和 `check_site_reachable.py` | commit 上出现一个红的检查；它不上传也不部署，所以对已经发布的网站没有影响 |
 
