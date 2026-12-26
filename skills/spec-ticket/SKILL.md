@@ -51,6 +51,7 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ticket/de
 
 A feature name (`docs/features/<f>/`) or an impl-plan path. The **feature dir** is the parent of the
 `impl-plan/` directory; `<f>` is its name. The design is `<feature dir>/design/<f>-design.md`.
+A **sub-feature** is a directory `features/<sub>/` below the feature dir, at any depth; its design is `features/<sub>/design/<sub>-design.md`.
 
 ## Process
 
@@ -61,10 +62,11 @@ Find `<feature dir>/impl-plan/*.md`. No file, or no `## IMPL-X — <title>` (or 
 
 ### 2. Blocking-question gate (DSGN-B)
 
-Read the design's `## Open Questions` table. The blocking column is headed `Blocking` or `阻塞`.
-If any `QUES-*` row has `yes` or `是` there
-(case-insensitive), stop and list those rows. Do not judge the answer cell. Create nothing.
-No design file or no Open Questions table → nothing blocks; say so in the report.
+Features form a tree (ARD-U). Read the `## Open Questions` table of the design, and of the design of every
+sub-feature below the feature dir. Never read the table of a parent feature or of a sibling.
+The blocking column is headed `Blocking` or `阻塞`. If any `QUES-*` row has `yes` or `是` there
+(case-insensitive), stop and list those rows, each with its file. Do not judge the answer cell. Create nothing.
+None of these design files has an Open Questions table → nothing blocks; say so in the report.
 
 ### 3. Tracker (DSGN-C)
 

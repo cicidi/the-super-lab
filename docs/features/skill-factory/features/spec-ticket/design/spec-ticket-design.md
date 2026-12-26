@@ -47,9 +47,11 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 上游是 spec-ingest 和 spec-write 写好的 spec；spec-ticket 自己不写任何 spec 文档（PRD-F）。
 找不到 impl-plan，或 impl-plan 里没有 `IMPL-*` 时，停下并提示先用 spec-write 写 impl-plan。
 
-**DSGN-B 阻塞问题闸（PIPE-E-A）。** 开工单前，读该 feature design 的 Open Questions 表（PRD-H）。
+**DSGN-B 阻塞问题闸（PIPE-E-A）。** 开工单前，读该 feature 入口 design（`<f>-design.md`）的 Open Questions 表（PRD-H）。
 只要有一行 `QUES-*` 的 Blocking 列是 `yes` 或 `是`，就停下（不看目前答案一栏，ARD-M），列出这些 QUES，不开任何工单。
 这条规则来自 `import-skills/wayfinder/SKILL.md`；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。
+feature 是一棵树：它下面每一级子 feature（`features/<sub>/`）的入口 design 也读，规则相同；父 feature 和同级 feature 的表不读（ARD-U）。
+停下时，每一行 QUES 都写明它在哪个文件里。
 
 **DSGN-C 读 tracker 配置。** 先用 walter-worker 的命令 `coworker tracker resolve` 输出的 JSON（walter-worker install-and-uninstall 的 DSGN-E）：它先看项目 CLAUDE.local.md 的 `tracker:` 一行，再看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行，再看 walter-worker 的 `tracker_repo` 选项，都没有就用本地。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
 两处都没有时用 local。值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
@@ -169,11 +171,11 @@ flowchart TD
   s1["1. Locate：在 FEATURE DIR/impl-plan/<br/>里找 impl-plan 文件"]
   has{"有文件带着 IMPL-X 加标题的<br/>标题行（2 级或 3 级）吗？"}
   stopPlan(["停止：先用 spec-write<br/>写出 impl-plan"])
-  s2["2. Blocking-question gate：读 design 的<br/>Open Questions 表（阻塞那一列的<br/>表头是 Blocking 或 阻塞）"]
-  tbl{"有带 Open Questions 表的<br/>design 文件吗？"}
+  s2["2. Blocking-question gate：读本 feature 的 design<br/>和它下面每一级子 feature 的 design 的<br/>Open Questions 表（阻塞那一列的<br/>表头是 Blocking 或 阻塞）；<br/>不读父 feature 和同级 feature 的"]
+  tbl{"这些 design 文件里，有带<br/>Open Questions 表的吗？"}
   none["没有东西挡路；在报告里说明"]
   blk{"有 QUES 行在阻塞列里写着 yes 或 是 吗<br/>（不分大小写）？"}
-  stopQ(["停止：列出这些行；不要评判<br/>答案那一格；什么都不创建"])
+  stopQ(["停止：列出这些行和各自所在的文件；<br/>不要评判答案那一格；什么都不创建"])
   s3[["3. Tracker：先问 walter-worker：<br/>coworker tracker resolve --project，<br/>带上 git rev-parse --show-toplevel 的结果"]]
   okJson{"coworker 在 PATH 上、有 tracker 命令、退出码是 0，<br/>并且打印出一个 JSON 对象（kind、repo、path、<br/>host_label、source、message）吗？"}
   toFb(["转到：第 3 步的 Fallback"])
@@ -862,6 +864,8 @@ flowchart TD
 再跑一次，期望文件都不变。加一条新 IMPL 后再跑，期望只多一个文件。
 第二个夹具是真实的 `docs/features/spec-driven-development/impl-plan/`：期望已完成的 IMPL（如 IMPL-A）不开工单，非 IMPL 的依赖文字都进报告。
 另备两份反例夹具：design 里有一行 Blocking 写 `是` 的中文 QUES，期望拒绝运行；依赖成环，期望停下并报出环。
+第三份反例夹具 `blocking-sub` 测子 feature：父 feature 和它的一个子 feature 各有一行阻塞的 QUES，期望在父 feature 上拒绝运行并列出这两行。
+在它另一个没有阻塞问题的子 feature 上运行，期望照常开出一张工单（ARD-U；2026-12-25 新建，还没有实跑）。
 `tracker: jira` 但缺环境变量时，期望停下报错、不产生任何文件；真正的 Jira 没有测试环境（见 Risks）。
 GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自动测试，因为它会在网上真的开 issue；人工跑时删掉对应表再跑一次，期望不开重复 issue（DSGN-H）。
 本地结果由 `tools/check_spec_ticket_fixture.py` 检查：agent 跑完后，它把 issues 目录的文件名和 Blocked by 行与夹具的期望清单比对（ARD-N）。
@@ -949,3 +953,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：第 3 步先问 `coworker tracker resolve`，Fallback 另画一图；github 加 host 标签和 host 过滤；本地目录和本地总 issue 改到 `~/.coworker/tracker/<f>/` 下 |
 | 2026-12-25 | 消除自相矛盾（tracker #94）：第 7 步的对应表只用于 github、jira（DSGN-G）；DSGN-C 补未知 `kind`、DSGN-I 补 `host_label` 是空的（两处都是推断，照 Fallback 的规则）和 `machine.yaml` 里没有 `name:`；`done` 的时机加上工作已提交（命令要写 commit） |
 | 2026-12-25 | 加 QUES-G：jira 上的认领和交接没有写，证据不足，先不改。加 QUES-H：SDD 落到 local 的提示在 coworker 答 `local` 时要不要写，也不改 |
+| 2026-12-25 | DSGN-B 和 Flow：阻塞问题闸读入口 design，也读每一级子 feature 的，不读父 feature 的（ARD-U）；加夹具 `blocking-sub` |

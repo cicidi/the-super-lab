@@ -52,7 +52,7 @@
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 重跑只加新的，不重复。</strong> 再次运行时只为新出现的 IMPL 开工单，已开过的不再开（用户 2026-11-24，Q8）。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 单向，不回写。</strong> 不做双向同步，也不把工单状态写回 spec 文档（用户 2026-11-24，Q8）。 双向同步指 tracker 上的改动会自动反映回 spec，反之亦然。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 保留 Jira，给其他人用。</strong> 用户说&quot;jira 保留，给其他人用。保留三个选项&quot;（用户 2026-11-24 审阅）。 本机没有 Jira 连接：没有 Jira 的 MCP 服务；GitHub 有 gh 命令行和 GitHub MCP。 所以 Jira 这一路在本机没法实测；早先&quot;先只留接口&quot;（Q8）的决定已被取代（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。用哪种 Jira（云版还是自建）未知，见 design 的 <a class="id-ref" href="../design/spec-ticket-design.html#QUES-B">QUES-B</a>。</p>
-<p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 有阻塞问题时不开工单。</strong> wayfinder 规定：feature design 里有标为 blocking 的 <code>QUES-*</code> 还开着时， 不开始下游工作，包括拆工单（<a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 的 PIPE-E-A 规则）。spec-ticket 同样遵守。</p>
+<p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 有阻塞问题时不开工单。</strong> wayfinder 规定：feature design 里有标为 blocking 的 <code>QUES-*</code> 还开着时， 不开始下游工作，包括拆工单（<a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 的 PIPE-E-A 规则）。spec-ticket 同样遵守。 该 feature 下面每一级子 feature 的 design 也算在内；父 feature 的不算（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>）。</p>
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 取代 to-tickets。</strong> 用户说 Matt 的 to-spec 和 to-tickets&quot;可以去掉&quot;（用户 2026-11-24，Q5）。 移除在新 skill 可用之后进行；引用旧 skill 的文件（<code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每一个），在同一次改动里改指向。 顺序是：spec、spec-review、用户审阅、写 SKILL.md、最后移除旧 skill 并改指向（用户 2026-11-24，Q9）。</p>
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 每个 feature 一个总 issue。</strong> 有地图时是地图，否则是母工单（spec-driven-development 的 ARD-DC）。母工单正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。 用户选了方案 B（用户 2026-11-24 审阅回复&quot;B&quot;），见 decision-history 的 <a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-O">ARD-O</a>。</p>
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 负责 tracker 上的认领和交接。</strong> 用户说&quot;spec-ticket 用来做交接的 skill&quot;（用户 2026-12-07）。交接放在 feature 一层，新的分支或工作目录接手时先读交接（SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）。</p>
@@ -88,6 +88,10 @@
 <tr>
 <td>2026-12-14</td>
 <td><a class="id-ref" href="#PRD-J">PRD-J</a>：有地图的 feature 不再开母工单（spec-driven-development 的 ARD-DC）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#PRD-H">PRD-H</a>：子 feature 的阻塞问题也挡住父 feature 开工单（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
