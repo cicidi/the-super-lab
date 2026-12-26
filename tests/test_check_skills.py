@@ -199,3 +199,45 @@ def test_a_skill_written_here_needs_a_spec_line_and_an_imported_one_does_not(tmp
 def test_the_old_name_skill_is_an_ordinary_word_not_a_retired_skill():
     """`skills/skill/` was renamed skill-builder (skill-factory ARD-K); every file still says "skill"."""
     assert "skill" not in check_skills.retired_names(check_skills.skill_names())
+
+
+def test_a_dead_link_is_reported_on_a_line_about_an_old_name_too(tmp_path, capsys, monkeypatch):
+    """Such a line may name a skill that is gone; what it links to is followed like any other link."""
+    text = ("# Method\n\nThis replaces `/no-such-skill-here`.\n"
+            "The two were merged, see [the notes](missing.md).\n"
+            "It replaces `${CLAUDE_PLUGIN_ROOT}/skills/other/GONE.md`.\n")
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", text)
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    assert "METHOD.md:4 link: missing.md" in out and "METHOD.md:5 plugin-path: skills/other/GONE.md" in out
+    assert "skill-ref" not in out
+
+
+def test_every_way_to_write_a_link_is_checked(tmp_path, capsys):
+    d = make(tmp_path, '# Method\n\n[a](one.md "a title")\n[b](<two words.md>)\n[c](SKILL.md "here")\n[d](<METHOD.md>)\n')
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    assert "METHOD.md:3 link: one.md" in out and "METHOD.md:4 link: two words.md" in out
+    assert "findings: 2" in out
+
+
+def test_a_code_block_ends_only_at_its_own_fence(tmp_path, capsys):
+    """A block that shows another fence hid every line after it."""
+    for block in ("````md\n```\n````", "```\n~~~\n```", "```md\n```bash\n```", "- step\n  ```\n  [x](in-the-block.md)\n  ```"):
+        d = tmp_path / str(len(list(tmp_path.iterdir())))
+        d.mkdir()
+        make(d, f"# Method\n\n{block}\n\nSee [the notes](missing.md).\n")
+        assert check_skills.main([str(d / "demo")]) == 1, block
+        out = capsys.readouterr().out
+        assert "link: missing.md" in out and "findings: 1" in out, (block, out)
+
+
+def test_a_broken_skill_is_a_finding_and_not_a_crash(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    for head in ("- a", "just words"):
+        (d / "SKILL.md").write_text(f"---\n{head}\n---\n\n# demo\n", encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1
+        assert "frontmatter: not a list of `key: value` lines" in capsys.readouterr().out
+    (d / "SKILL.md").unlink()
+    assert check_skills.main([str(d)]) == 1
+    assert "frontmatter: no SKILL.md" in capsys.readouterr().out

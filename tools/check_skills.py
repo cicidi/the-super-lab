@@ -39,15 +39,15 @@ EXTERNAL = {
     "code-review", "simplify", "loop", "schedule", "review", "security-review",
 }
 SKILL_REF = re.compile(r"(?<![\w.~/:<-])/([a-z][a-z0-9-]*[a-z0-9])(?![\w/.-])")
-LINK = re.compile(r"\]\(([^)\s]+)\)")
+LINK = re.compile(r"""\]\(\s*(?:<([^<>]+)>|([^)\s<]+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)""")  # [x](a.md), (<a b.md>), (a.md "title")
 REPO_PATH = re.compile(r"`((?:skills|import-skills|personal-skills|tools)/[^`\s*<>{}]+)`")
 PLUGIN_PATH = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^`\s*<>{}\"')]+)")
 HOME_PATH = re.compile(r"/(?:home|Users)/[a-z][\w.-]*/")
 README_ROW = re.compile(r"^\| \[[^\]]+\]\(((?:[a-z]+-)?skills/[a-z0-9-]+)/\)", re.M)
-FENCE = re.compile(r"^(```|~~~)")
+FENCE = re.compile(r"^(`{3,}|~{3,})(.*)")
 # Sections that may name old skills on purpose (where a skill came from).
 HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history", "upstream notice"}
-# A line that says where something came from may name an old skill.
+# A line that says where something came from may name an old skill or an old repo path. Its links must work.
 PROVENANCE = re.compile(r"absorbed|restored from|upstream|inspired|renamed|merged|replac|formerly|source_", re.I)
 # Old skill names that are also ordinary words in this repo.
 GENERIC = {"initiative", "grilling", "skill"}
@@ -70,12 +70,15 @@ def retired_names(known):
 
 def body_lines(text):
     """Yield (line_no, line) outside fenced code blocks."""
-    fenced = False
+    fence = ""  # the open block's marker; only a bare one of the same sign, as long or longer, closes it
     for no, line in enumerate(text.splitlines(), 1):
-        if FENCE.match(line.strip()):
-            fenced = not fenced
-            continue
-        if not fenced:
+        mark = FENCE.match(line.strip())
+        if fence:
+            if mark and mark[1].startswith(fence) and not mark[2].strip():
+                fence = ""
+        elif mark and not (mark[1][0] == "`" and "`" in mark[2]):
+            fence = mark[1]
+        else:
             yield no, line
 
 
@@ -87,6 +90,8 @@ def check_frontmatter(path, text):
         meta = yaml.safe_load(head) or {}
     except yaml.YAMLError as e:
         return [f"{path}:1 frontmatter: YAML error: {e}".splitlines()[0]]
+    if not isinstance(meta, dict):
+        return [f"{path}:1 frontmatter: not a list of `key: value` lines"]
     out = []
     if meta.get("name") != path.parent.name:
         out.append(f"{path}:1 frontmatter: name {meta.get('name')!r} != directory {path.parent.name!r}")
@@ -100,7 +105,7 @@ def check_import(path, folder, text):
     head = text[4:].split("\n---", 1)[0] if text.startswith("---\n") else ""
     try:
         meta = (yaml.safe_load(head) or {}).get("metadata")
-    except yaml.YAMLError:
+    except (yaml.YAMLError, AttributeError):
         return []  # check_frontmatter reports it
     meta = meta if isinstance(meta, dict) else {}
     if folder.parent.name != IMPORT_ROOT:
@@ -150,16 +155,15 @@ def check_body(path, text, known, retired_re):
             in_front = False
         if line.startswith("## "):
             section = line[3:].strip().lower()
-        if PROVENANCE.search(line):
-            continue
-        for name in SKILL_REF.findall(line):
+        old_names = PROVENANCE.search(line)
+        for name in [] if old_names else SKILL_REF.findall(line):
             if name not in known and name not in EXTERNAL and name not in NOT_SKILLS:
                 out.append(f"{path}:{no} skill-ref: /{name} is not a known skill")
         trigger_item = in_front and line.lstrip().startswith("- ")
-        if retired_re and not trigger_item and section not in HISTORY_SECTIONS:
+        if retired_re and not old_names and not trigger_item and section not in HISTORY_SECTIONS:
             for name in sorted(set(retired_re.findall(line))):
                 out.append(f"{path}:{no} retired: {name} was a skill and no longer exists")
-        for target in LINK.findall(line):
+        for target in (a or b for a, b in LINK.findall(line)):
             if re.match(r"^(https?:|mailto:|#|~|/)", target):
                 continue
             file = target.split("#", 1)[0]
@@ -171,7 +175,7 @@ def check_body(path, text, known, retired_re):
             rel = rel.split("#", 1)[0].rstrip(".,;:")
             if not (plugin_root / rel).exists():
                 out.append(f"{path}:{no} plugin-path: {rel} does not exist under {plugin_root.relative_to(ROOT) or '.'}/")
-        for rel in REPO_PATH.findall(line):
+        for rel in [] if old_names else REPO_PATH.findall(line):
             rel = rel.split("#", 1)[0].split(":", 1)[0].rstrip(".,)")
             if not (ROOT / rel).exists():
                 out.append(f"{path}:{no} repo-path: {rel} does not exist")
@@ -201,6 +205,9 @@ def main(argv):
         findings += [f"README.md:1 readme: {r} is not listed" for r in sorted(real - listed)]
         findings += [f"README.md:1 readme: {r} is listed but does not exist" for r in sorted(listed - real)]
     for f in files:
+        if not f.is_file():
+            findings.append(f"{f}:1 frontmatter: no SKILL.md")
+            continue
         text = f.read_text(encoding="utf-8")
         rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
         findings += check_frontmatter(rel, text) + check_body(rel, text, known, retired_re)
