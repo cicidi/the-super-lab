@@ -192,7 +192,8 @@ Goal: parallel generation of all assets specified in `spec.json`. Existing Pytho
 **MUST:**
 1. For each unit in `spec.json`, dispatch to the appropriate generator:
    - `type: video` → use existing toolchain: `scripts/gen_narrative.py` + `scripts/gen_scenes.py` + `scripts/gen_images.py` + `scripts/gen_videos.py` + `scripts/poll_tasks.py`
-   - `type: image` → `scripts/gen_images.py` (standalone) or direct API call to chosen engine
+     The scripts do not read `spec.json`. See **From `spec.json` to the video scripts** below.
+   - `type: image` → `scripts/gen_images.py --project <name> --scene <N>` when the image belongs to a scene that already has its `metadata.json`; otherwise a direct API call to the chosen engine
    - `type: slide` → generate slide content (markdown with slide separators)
    - `type: markdown` → use `spec-write` to determine path and naming, then write the document
    - `type: website` → generate HTML/CSS/JS files
@@ -200,6 +201,12 @@ Goal: parallel generation of all assets specified in `spec.json`. Existing Pytho
 2. All asset generation runs in parallel where the engine supports it. The existing video toolchain has its own internal parallelism (images can generate in parallel; videos are sequential with last-frame chaining).
 3. Write generated assets to `projects/<name>/output/<type>/`.
 4. Track generation status in `projects/<name>/gen_status.json`.
+
+**From `spec.json` to the video scripts:** the scripts keep their own data in `projects/<name>/metadata.json` and `projects/<name>/scene/scene_<N>/metadata.json`. Carry the approved spec over like this:
+1. Choose the template. Each template in `templates/` has a fixed list of scenes (6 in both templates of 2026-12). When the number of video units differs, agree with the user which units share a scene or which scenes are skipped.
+2. Write one idea text from the Goal and every video unit, in order: `source_text`, `visual_description`, `on_screen_text`, `voiceover`. Run `gen_narrative.py --project <name> --template <template> --format <format> --idea "<text>"`, then `gen_scenes.py --project <name>`. The format is `vertical_9_16`, `horizontal_16_9` or `square_1_1`.
+3. A model writes the scenes, so they can differ from what the user approved. Before generating any image, compare each scene file with its units: `audio.voiceover.text` with `voiceover`, `on_screen.text` with `on_screen_text`, and the picture with `visual_description`. Correct the scene file where it differs.
+4. Then run `gen_images.py`, `gen_videos.py` and `poll_tasks.py`.
 
 **Output:** all generated assets in `projects/<name>/output/`
 

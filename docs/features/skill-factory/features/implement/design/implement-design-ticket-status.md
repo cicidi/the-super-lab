@@ -77,7 +77,7 @@ GitHub 上，spec-ticket 只读带本机 `host:` 标签的 issue 和没有这个
 | SKILL.md 里一直写着这些规则 | 程序。测试 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 implement 的 SKILL.md 里有五句话：先接手、用 spec-ticket 认领、停下时写交接、没有 feature 不改文件、读全局的 `tracker:` 一行 | SDD test-plan 的 TST-AF；2026-12-25 运行这个文件，4 个测试全部通过 |
 
 标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 `tools/`、`skills/` 和 `import-skills/` 的 Python 和 shell 脚本里搜 `claimed`，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 `test_tst_aa_wayfinder.py`）。
-walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 `Status: done`，但它找的是工单搬家以前的目录，见入口文件 Open Questions 的 QUES-E。
+walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 `Status: done`，cicidi/walter-worker#167 合并以前，它找的是工单搬家以前的目录，见入口文件 Open Questions 的 QUES-E。
 
 ## Change Log
 

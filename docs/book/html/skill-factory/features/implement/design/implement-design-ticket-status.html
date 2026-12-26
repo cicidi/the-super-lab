@@ -144,7 +144,7 @@
 <td>SDD test-plan 的 TST-AF；2026-12-25 运行这个文件，4 个测试全部通过</td>
 </tr>
 </tbody></table></div>
-<p>标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>，但它找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a class="id-ref" href="implement-design.html#QUES-E">QUES-E</a>。</p>
+<p>标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>，cicidi/walter-worker#167 合并以前，它找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a class="id-ref" href="implement-design.html#QUES-E">QUES-E</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>

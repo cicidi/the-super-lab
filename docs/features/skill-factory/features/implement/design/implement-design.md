@@ -359,7 +359,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | QUES-B | `/tdd` 要改成 auto-tdd 吗（PRD-C、PRD-D）？ | 已定：是，已改为 `/auto-tdd`（ARD-F） | cicidi | no |
 | QUES-C | `/code-review` 指哪一个（PRD-E）？ | 已定：先用 matt-code-review，没装再用通用的 `/code-review`（ARD-G） | cicidi | no |
 | QUES-D | 用户说替代是 auto-tdd 后，implement 该删除、改成转调 auto-tdd，还是加一个可替换的 build 接口（PRD-D）？ | 已定：改成转调 auto-tdd，implement 保留（ARD-F） | cicidi | no |
-| QUES-E | walter-worker 会话开始时的 hook 还在旧目录 `raw/state/spec-ticket/issues/` 下数本机工单，要不要改到 `~/.coworker/tracker/`（PRD-H）？ | 未定；walter-worker 的 commit `9261347` 仍是旧目录。留着：要改的是 walter-worker 的代码，不在本仓库 | cicidi | no |
+| QUES-E | walter-worker 会话开始时的 hook 还在旧目录 `raw/state/spec-ticket/issues/` 下数本机工单，要不要改到 `~/.coworker/tracker/`（PRD-H）？ | 已定（agent 按用户 2026-12-25「把剩下的几处小活也做完」定）：要改。改动在 cicidi/walter-worker#167，合并以后生效；它按会话的 feature 读 `~/.coworker/tracker/<f>/issues/` 下的 `IMPL-*` 和 `TICKET-*` | cicidi | no |
 | QUES-F | tracker 是 Jira 时，新的分支、worktree 或会话怎么 resume？`import-skills/implement/SKILL.md:61-62` 写 "On a new branch, worktree or session, run spec-ticket `resume` for the feature before anything else"；`:72-74` 写 "spec-ticket's claim, done, handoff and resume cover GitHub and local. On Jira, move the issue to In Progress and then Done, and write the handoff as a comment by hand"，没有说 Jira 上的 resume。 | 已定：用户 2026-12-25 选了把 Jira 上的五个操作补全、不测（spec-ticket 的 ARD-W）；Jira 上也运行 spec-ticket `resume` | cicidi | no |
 
 ## Reversibility
@@ -388,3 +388,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-25 | tracker #94：DSGN-J 和 SKILL.md 写明工单在工作提交之后才标完成（spec-ticket 的 `done` 要写 commit）；「没有 coworker tracker resolve」按 spec-ticket 第 3 步的 Fallback 写出四种情况；新增 QUES-F（Jira 上的 resume），它指向 spec-ticket design 的 QUES-G |
 | 2026-12-25 | QUES-F 已定：Jira 上也用 spec-ticket 的操作，不再手工做；Flow 三张图照改（spec-ticket 的 ARD-W） |
 | 2026-12-25 | QUES-A 到 QUES-D 早已回答，答案前标上「已定」；QUES-E 按 walter-worker 的 commit `9261347` 重新核对，仍留着；分篇里 Jira 一行按 QUES-F 改（agent 核对，没有新的决定） |
+| 2026-12-25 | QUES-E 已定：hook 改读本机 tracker 目录，改动在 cicidi/walter-worker#167 |

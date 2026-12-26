@@ -155,16 +155,16 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 ## 需求对照
 
 下表把 [PRD](../prd/downstream-delivery-prd.md) 的每一条需求和 skill 现在做的事对上。skill 没有做到的需求，需求先留着，差距记成未决问题。
-[test plan](../test-plan/downstream-delivery-test-plan.md) 的用例没有写它覆盖哪条需求（[impl-plan](../impl-plan/downstream-delivery-impl-plan.md) 的 IMPL-G）；「测试用例」一列是按用例的文字得出的推断。
+「测试用例」一列和 test plan 的 Traceability 一致。
 
 | 需求 | skill 现在做到了什么 | 测试用例 |
 |---|---|---|
-| PRD-A：spec-ingest 分拣输入，spec-write 按标准写出文档 | 做到（DSGN-D 第 1 到 3 步） | TST-A |
-| PRD-B：implement 遵守 impl-plan 的任务 | 做到。implement 按工单干活，一张工单对应一个 `IMPL-*` 任务；它还把任务的状态写回 impl-plan（DSGN-D 第 6、10 步） | 没有 |
-| PRD-F1：spec-ingest 把对话或文件分到文档类型，spec-write 写规格 | 做到（DSGN-D 第 1 到 3 步） | TST-A |
-| PRD-F2：spec-ticket 为每个 IMPL 开一张工单 | 做到，但状态是已完成或不做的任务不开工单（DSGN-D 第 5 步） | TST-C |
+| PRD-A：spec-ingest 分拣输入，spec-write 按标准写出文档 | 做到（DSGN-D 第 1 到 3 步） | TST-A、TST-D（没跑） |
+| PRD-B：implement 遵守 impl-plan 的任务 | 做到。implement 按工单干活，一张工单对应一个 `IMPL-*` 任务；它还把任务的状态写回 impl-plan（DSGN-D 第 6、10 步） | TST-E（没跑） |
+| PRD-F1：spec-ingest 把对话或文件分到文档类型，spec-write 写规格 | 做到（DSGN-D 第 1 到 3 步） | TST-D（没跑） |
+| PRD-F2：spec-ticket 为每个 IMPL 开一张工单 | 做到，但状态是已完成或不做的任务不开工单（DSGN-D 第 5 步） | TST-C（没跑） |
 | PRD-F3：implement 执行任务，最后跑一次全部测试，再做代码审查 | 做到（DSGN-D 第 7、8 步；QUES-B） | TST-B |
-| PRD-N1：用 spec-write 和 spec-organize，不用随意的路径 | 做到。spec-ingest 不写提交的文档，路径和文件名由 spec-write 按 spec-organize 的 `SPEC-STANDARD.md` 定（`skills/spec-ingest/SKILL.md` 的 Hard rules 一节） | 没有 |
+| PRD-N1：用 spec-write 和 spec-organize，不用随意的路径 | 做到。spec-ingest 不写提交的文档，路径和文件名由 spec-write 按 spec-organize 的 `SPEC-STANDARD.md` 定（`skills/spec-ingest/SKILL.md` 的 Hard rules 一节） | TST-A |
 
 ## Change Log
 
@@ -175,3 +175,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
 | 2026-12-25 | DSGN 表里 spec-ticket 一行：阻塞检查也读子 feature 的入口 design（spec-ticket 的 ARD-U） |
 | 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-G 的回答；都是 agent 的选择，不是用户定的 |
+| 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |

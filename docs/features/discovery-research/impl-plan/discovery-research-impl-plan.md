@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # Discovery & Research Skills — 实现计划
 
 本计划是 skill 上线以后补写的。
-IMPL-A 到 IMPL-D 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。IMPL-E 和 IMPL-F 是 2026-12-25 核对时发现还没做的事。
+IMPL-A 到 IMPL-D 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。IMPL-E 和 IMPL-F 是 2026-12-25 核对时发现、当天补做的事。
 skill 之间按什么顺序交接，见 design 的分篇 [skill 链](../design/discovery-research-design-skill-chain.md)；需求见 [PRD](../prd/discovery-research-prd.md)。
 
 skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。
@@ -33,7 +33,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 
 ## Execution order
 
-IMPL-A 到 IMPL-D 已经完成。没做的两项里先做 IMPL-E，因为 IMPL-F 要给需求补测试用例，而 IMPL-E 可能改这些需求和它们的编号。
+IMPL-A 到 IMPL-D 已经完成。IMPL-E、IMPL-F 也已完成，本计划没有剩下的任务。
 
 ## IMPL-A — research：查清楚一件事的唯一入口
 
@@ -103,11 +103,11 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F4` 和 `PRD-N1` 这五�
 
 ## IMPL-F — 把 test plan 补到标准要求
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（分支 docs/94-small-leftovers）
 **依赖：** IMPL-E
 **挡住：** 无
 
-[test plan](../test-plan/discovery-research-test-plan.md) 现在有四处不够。
+[test plan](../test-plan/discovery-research-test-plan.md) 2026-12-25 核对时有四处不够，都已补上；TST-E、TST-F 是手工用例，还没跑过。
 第一，它没有 `## Traceability` 一节，三个用例也没有写各自覆盖哪条需求。
 第二，用例没有 `结果` 一列。
 第三，按 design 的「需求对照」，PRD-B、PRD-F1、PRD-F2、PRD-F4、PRD-N1 五条需求没有用例。
@@ -123,3 +123,4 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F4` 和 `PRD-N1` 这五�
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 记下六个已上线的 skill 和三项没做的任务 |
 | 2026-12-25 | 按提交 `660a6b1` 核对后改写：grilling 和 grill-with-docs 两项去掉，因为这两个 skill 已并入 research；已完成的任务写上日期、提交和当天运行 Verify 的结果；去掉「research 重新设计合并后再核对」一项，这次核对已经做了 |
 | 2026-12-25 | IMPL-E 已完成：QUES-A、QUES-B、QUES-C 由 agent 定下，PRD 已改；带数字的旧编号保留 |
+| 2026-12-25 | IMPL-F 已完成：test plan 补上需求、跑法、结果和 Traceability |

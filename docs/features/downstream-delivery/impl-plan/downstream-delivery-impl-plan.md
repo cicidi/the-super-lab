@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # Downstream Delivery Skills — 实现计划
 
 本计划是 skill 上线以后补写的。
-IMPL-A 到 IMPL-E 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。IMPL-F、IMPL-G、IMPL-H 是 2026-12-25 核对时发现还没做的事。
+IMPL-A 到 IMPL-E 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。IMPL-F、IMPL-G、IMPL-H 是 2026-12-25 核对时发现、当天补做的事。
 skill 之间按什么顺序交接，见 design 的分篇 [skill 链](../design/downstream-delivery-design-skill-chain.md)；需求见 [PRD](../prd/downstream-delivery-prd.md)。
 
 skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。
@@ -35,7 +35,7 @@ spec-write 和 spec-review 也在链上，但它们是 SDD 的交付物，任务
 
 ## Execution order
 
-IMPL-A 到 IMPL-E 已经完成。没做的三项里先做 IMPL-F，因为 IMPL-G 要给需求补测试用例，而 IMPL-F 可能改这些需求和它们的编号。IMPL-H 和另外两项无关，什么时候做都可以。
+IMPL-A 到 IMPL-E 已经完成。IMPL-F、IMPL-G、IMPL-H 也已完成，本计划没有剩下的任务。
 
 ## IMPL-A — spec-ingest：把已有的材料分拣成规格条目
 
@@ -121,14 +121,14 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四�
 
 ## IMPL-G — 把 test plan 补到标准要求
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（分支 docs/94-small-leftovers）
 **依赖：** IMPL-F
 **挡住：** 无
 
-[test plan](../test-plan/downstream-delivery-test-plan.md) 现在有三处不够。
+[test plan](../test-plan/downstream-delivery-test-plan.md) 2026-12-25 核对时有三处不够，都已补上；TST-C、TST-D、TST-E 是手工用例，还没跑过。
 第一，它没有 `## Traceability` 一节，三个用例也没有写各自覆盖哪条需求。
 第二，用例没有 `结果` 一列。
-第三，TST-A 说在样例上运行检查，没有写样例在哪里，是 UNKNOWN。
+第三，TST-A 说在样例上运行检查，没有写样例在哪里。
 这个任务补上 Traceability 表和结果一列，让每个用例写明覆盖的需求和跑它的自动测试（或者手工步骤），并给 PRD-B、PRD-N1 这两条没有用例的需求各补一个用例或写明理由。
 
 **Verify:** test plan 有 `## Traceability` 一节，列出 PRD 的全部需求编号；每个用例写明覆盖的需求和怎么跑，并有 `结果`；`python3 tools/run_spec_checks.py docs/features/downstream-delivery` 报告 0 处问题。
@@ -152,3 +152,4 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四�
 | 2026-12-25 | 按提交 `660a6b1` 核对后改写：已完成的任务写上日期、提交和当天运行 Verify 的结果；加 spec-publish 一项；implement 一项补上工单状态、进度标记和换包这几次改动；IMPL-F 加上 QUES-H 和 QUES-I |
 | 2026-12-25 | IMPL-F 只剩 wayfinder 一行没改；IMPL-G 去掉已改好的 TST-B；IMPL-H 已完成。依据的回答是 agent 定的 |
 | 2026-12-25 | IMPL-F 已完成：wayfinder 的 Pipeline 一行以 implement 结尾 |
+| 2026-12-25 | IMPL-G 已完成：test plan 补上需求、跑法、结果和 Traceability |

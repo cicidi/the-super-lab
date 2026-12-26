@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="downstream-delivery-skills--实现计划">Downstream Delivery Skills — 实现计划</h2>
-<p>本计划是 skill 上线以后补写的。 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a> 是 2026-12-25 核对时发现还没做的事。 skill 之间按什么顺序交接，见 design 的分篇 <a href="../design/downstream-delivery-design-skill-chain.html">skill 链</a>；需求见 <a href="../prd/downstream-delivery-prd.html">PRD</a>。</p>
+<p>本计划是 skill 上线以后补写的。 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a> 是 2026-12-25 核对时发现、当天补做的事。 skill 之间按什么顺序交接，见 design 的分篇 <a href="../design/downstream-delivery-design-skill-chain.html">skill 链</a>；需求见 <a href="../prd/downstream-delivery-prd.html">PRD</a>。</p>
 <p>skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。 tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就是一条带编号、可以评论和关闭的记录。工单（ticket）是代表一项实现任务的 issue。 PR 是 pull request 的缩写，指一次请求合并的改动。 已完成的任务，状态一行写的日期和提交，是这个 skill 最近一次改变它在链上的做法的那次提交；更早的提交写在任务的正文里。 状态是已完成的任务，spec-ticket 这个 skill 不为它开工单（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 4 步）。 spec-write 和 spec-review 也在链上，但它们是 SDD 的交付物，任务记在 SDD 的实现计划里，本计划不重复。</p>
 <h3 id="global-constraints">Global Constraints</h3>
 <ul>
@@ -48,7 +48,7 @@
 <li>本 feature 的<a href="../design/downstream-delivery-design.html#open-questions">未决问题清单</a>里没有 Blocking 写 yes 的问题。2026-12-25 时没有。</li>
 </ul>
 <h3 id="execution-order">Execution order</h3>
-<p><a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 已经完成。没做的三项里先做 <a class="id-ref" href="#IMPL-F">IMPL-F</a>，因为 <a class="id-ref" href="#IMPL-G">IMPL-G</a> 要给需求补测试用例，而 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 可能改这些需求和它们的编号。<a class="id-ref" href="#IMPL-H">IMPL-H</a> 和另外两项无关，什么时候做都可以。</p>
+<p><a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 已经完成。<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a> 也已完成，本计划没有剩下的任务。</p>
 <h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — spec-ingest：把已有的材料分拣成规格条目</h3>
 <p><strong>状态：</strong> 已完成 2026-12-07（提交 <code>4d23576</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
 <p>spec-ingest 读当前对话或本地文件，拆成带出处的条目，分到文档类型和目标 feature，请用户确认一次，再把分拣表交给 spec-write（design 的 <a class="id-ref" href="../design/downstream-delivery-design-skill-chain.html#DSGN-D">DSGN-D</a> 第 1、2 步）。 它在 2026-11-24 加入，取代 to-spec（提交 <code>8963182</code>）。2026-12-07 改了 feature 确认之前分拣表放的位置，因为 wayfinder 的地图搬到了 tracker（提交 <code>4d23576</code>）。 它的规格在子 feature <a href="../../skill-factory/features/spec-ingest/design/spec-ingest-design.html">spec-ingest</a> 里。</p>
@@ -74,8 +74,8 @@
 <p>核对时发现 PRD、入口 design 和 skill 有三处对不上，各记成一个未决问题：<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-A">QUES-A</a>（最后一步是 implement 还是 auto-tdd），<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-B">QUES-B</a>（PRD-F3 说的 verification skill 在 implement 里找不到），<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-C">QUES-C</a>（PRD 只点了三个 skill 的名字，链上有七个）。 入口 design 自己还有两处记成了未决问题：<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-H">QUES-H</a>（标题和目录的名字不一致）和 <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-I">QUES-I</a>（<a class="id-ref" href="../design/downstream-delivery-design.html#DSGN-A">DSGN-A</a> 里「Downstream 阶段」的说法）。 五个问题 2026-12-25 由 agent 定下，PRD 和入口 design 已改成和回答一致。<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-A">QUES-A</a> 要改 wayfinder，先改它自己的规格。 PRD 里还有一处不符合标准：<code>PRD-F1</code> 到 <code>PRD-F3</code> 和 <code>PRD-N1</code> 这四个编号带数字，而标准要求编号只用字母（<a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 的 IDs 一节）。它们原样保留，因为编号不能改名（quality-automation 的 <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-D">QUES-D</a>）；新编号只用字母。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-A">QUES-A</a>、<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-B">QUES-B</a>、<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-C">QUES-C</a>、<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-H">QUES-H</a>、<a class="id-ref" href="../design/downstream-delivery-design.html#QUES-I">QUES-I</a> 在未决问题清单里都有回答；PRD 和入口 design 里它们点到的句子和回答一致；wayfinder 的 Pipeline 一行以 implement 结尾。</p>
 <h3 id="IMPL-G"><a id="impl-g"></a><a class="id-ref" href="#IMPL-G">IMPL-G</a> — 把 test plan 补到标准要求</h3>
-<p><strong>状态：</strong> 未开始 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a> <strong>挡住：</strong> 无</p>
-<p><a href="../test-plan/downstream-delivery-test-plan.html">test plan</a> 现在有三处不够。 第一，它没有 <code>## Traceability</code> 一节，三个用例也没有写各自覆盖哪条需求。 第二，用例没有 <code>结果</code> 一列。 第三，<a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-A">TST-A</a> 说在样例上运行检查，没有写样例在哪里，是 UNKNOWN。 这个任务补上 Traceability 表和结果一列，让每个用例写明覆盖的需求和跑它的自动测试（或者手工步骤），并给 <a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-B">PRD-B</a>、PRD-N1 这两条没有用例的需求各补一个用例或写明理由。</p>
+<p><strong>状态：</strong> 已完成 2026-12-25（分支 docs/94-small-leftovers） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a> <strong>挡住：</strong> 无</p>
+<p><a href="../test-plan/downstream-delivery-test-plan.html">test plan</a> 2026-12-25 核对时有三处不够，都已补上；<a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-D">TST-D</a>、<a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-E">TST-E</a> 是手工用例，还没跑过。 第一，它没有 <code>## Traceability</code> 一节，三个用例也没有写各自覆盖哪条需求。 第二，用例没有 <code>结果</code> 一列。 第三，<a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-A">TST-A</a> 说在样例上运行检查，没有写样例在哪里。 这个任务补上 Traceability 表和结果一列，让每个用例写明覆盖的需求和跑它的自动测试（或者手工步骤），并给 <a class="id-ref" href="../prd/downstream-delivery-prd.html#PRD-B">PRD-B</a>、PRD-N1 这两条没有用例的需求各补一个用例或写明理由。</p>
 <p class="impl-verify"><strong>Verify:</strong> test plan 有 <code>## Traceability</code> 一节，列出 PRD 的全部需求编号；每个用例写明覆盖的需求和怎么跑，并有 <code>结果</code>；<code>python3 tools/run_spec_checks.py docs/features/downstream-delivery</code> 报告 0 处问题。</p>
 <h3 id="IMPL-H"><a id="impl-h"></a><a class="id-ref" href="#IMPL-H">IMPL-H</a> — 定下 <a href="../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>skills/spec-pipeline/INTEGRATIONS.md</code></a> 的去留</h3>
 <p><strong>状态：</strong> 已完成 2026-12-25（分支 docs/94-remaining-branches） <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
@@ -101,6 +101,10 @@
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#IMPL-F">IMPL-F</a> 已完成：wayfinder 的 Pipeline 一行以 implement 结尾</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#IMPL-G">IMPL-G</a> 已完成：test plan 补上需求、跑法、结果和 Traceability</td>
 </tr>
 </tbody></table></div>
       </div>

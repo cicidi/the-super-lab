@@ -141,17 +141,17 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 ## 需求对照
 
 下表把 [PRD](../prd/discovery-research-prd.md) 的每一条需求和 skill 现在做的事对上。skill 没有做到的需求，需求先留着，差距记成未决问题。
-[test plan](../test-plan/discovery-research-test-plan.md) 的用例没有写它覆盖哪条需求（[impl-plan](../impl-plan/discovery-research-impl-plan.md) 的 IMPL-F）；「测试用例」一列是按用例的文字得出的推断。
+「测试用例」一列和 test plan 的 Traceability 一致。
 
 | 需求 | skill 现在做到了什么 | 测试用例 |
 |---|---|---|
 | PRD-A：每个 skill 有带触发词和流程的 `SKILL.md` | 做到。PRD 点名的 wayfinder、research、domain-modeling 的 `SKILL.md` 开头都有 `metadata.triggers`。2026-12-25 运行 `python3 tools/check_skills.py`，查了 26 个 skill，0 处问题 | TST-A、TST-C |
-| PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈不点名下一个 skill，要写进规格时由 spec-ingest 接（QUES-E）。domain-modeling 在 SDD 仓库里交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A） | 没有 |
-| PRD-F1：wayfinder 把大任务里待定的决策记成 tracker 上的 brief | 做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（QUES-A） | 没有 |
-| PRD-F2：research 做有结构的外部查找 | 做到：查资料方法（`LOOKUP.md`）加上来源规则（`SOURCES.md`） | 没有 |
+| PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈不点名下一个 skill，要写进规格时由 spec-ingest 接（QUES-E）。domain-modeling 在 SDD 仓库里交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A） | TST-D（只查 wayfinder） |
+| PRD-F1：wayfinder 把大任务里待定的决策记成 tracker 上的 brief | 做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（QUES-A） | TST-D |
+| PRD-F2：research 做有结构的外部查找 | 做到：查资料方法（`LOOKUP.md`）加上来源规则（`SOURCES.md`） | TST-E（没跑） |
 | PRD-F3：research 的访谈方法对照 CONTEXT 来访谈 | 有条件地做到。访谈只在用户或调用方要求时才和 domain-modeling 一起运行，这时才对照 `CONTEXT.md` 质疑用词；wayfinder 调用访谈时总是带上 domain-modeling | TST-B |
-| PRD-F4：domain-modeling 维护术语表 `CONTEXT.md` | 做到（`import-skills/domain-modeling/SKILL.md` 的 Update CONTEXT.md inline 一节） | 没有 |
-| PRD-N1：skill 作为 plugin 安装到别的项目，引用的路径都在自己的包里 | 做到，路径由 `tools/check_skills.py` 检查。Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。这条需求按 QUES-C 改写过 | 本 feature 没有。安装由 [skill-factory test plan](../../skill-factory/test-plan/skill-factory-test-plan.md) 的 TST-H、TST-I、TST-S 检查 |
+| PRD-F4：domain-modeling 维护术语表 `CONTEXT.md` | 做到（`import-skills/domain-modeling/SKILL.md` 的 Update CONTEXT.md inline 一节） | TST-F（没跑） |
+| PRD-N1：skill 作为 plugin 安装到别的项目，引用的路径都在自己的包里 | 做到，路径由 `tools/check_skills.py` 检查。Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。这条需求按 QUES-C 改写过 | TST-A 查路径；安装由 [skill-factory test plan](../../skill-factory/test-plan/skill-factory-test-plan.md) 的 TST-H、TST-I、TST-S 检查 |
 
 ## Change Log
 
@@ -162,3 +162,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
 | 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
 | 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |
+| 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |

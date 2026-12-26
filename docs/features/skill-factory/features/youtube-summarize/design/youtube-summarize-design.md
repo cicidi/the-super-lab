@@ -52,7 +52,7 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 **DSGN-E 第二层 a：音频加 Whisper。** 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 `base` 模型转写，有显卡就用显卡（PRD-C、PRD-D）。
 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（PRD-H）。
 
-**DSGN-F 第二层 b：截图加 OCR。** 针对硬字幕：用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（PRD-D、PRD-H）。
+**DSGN-F 第二层 b：截图加 OCR。** 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（PRD-D、PRD-H）。
 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（QUES-J）。
 
 **DSGN-G 第三层：只用元数据。** 前面都失败时，只用 DSGN-C 抓到的信息写总结，不出文字稿（PRD-E）。
@@ -127,7 +127,7 @@ flowchart TD
   sparse{"Tier 2a 转出来的内容很少吗？"}
   subs{"已知画面上有重要文字或烧录字幕，<br/>或者用户确认有烧录字幕吗？"}
   noB["不要尝试 Tier 2b"]
-  b1[["Tier 2b 1. 下载一段视频；用 ffmpeg 按间隔<br/>抽帧（每 10 秒一帧），<br/>不要对每一帧都跑 OCR"]]
+  b1[["Tier 2b 1. 用 yt-dlp 下载视频；用 ffmpeg 按间隔<br/>抽帧（每 10 秒一帧），<br/>不要对每一帧都跑 OCR"]]
   b2[["Tier 2b 2. 对每一帧跑 easyocr<br/>（中文和英文）"]]
   both{"Whisper 的输出和 OCR 的文字<br/>都有吗？"}
   b3["Tier 2b 3. 把 OCR 的文字<br/>和 Whisper 的输出合并"]
@@ -253,7 +253,6 @@ Shorts、下载视频本身、非公开或有年龄限制的视频，都不用�
 ## Drawbacks
 
 Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 `large`，见 QUES-D。
-示例代码也对不上：yt-dlp 输出 `/tmp/yt_audio_<id>.mp3`，Whisper 却读 `/tmp/yt_audio.mp3`；第二层 b 要的视频文件没有给下载命令。
 
 ## Risks and Mitigations
 
@@ -293,3 +292,4 @@ Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill tra
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
 | 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
+| 2026-12-25 | `SKILL.md` 的示例命令对上了：Whisper 读 yt-dlp 写出的同一个文件，第二层 b 补上下载视频的命令，临时文件名都带视频 id；Drawbacks 去掉这一条 |
