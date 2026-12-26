@@ -85,7 +85,9 @@ An undergraduate programmer who reads only this one document must understand it 
 
 ## Open questions (MUST)
 
-One tracker per feature, usually the design's `## Open Questions`. Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+
+The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a `QUES-*` row is blocking, and it reads only the entry file (ARD-DJ).
 
 ## Sub-problem ownership (MUST, PRD-L / PIPE-L)
 
@@ -102,7 +104,7 @@ Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersed
 
 ## Size (MUST)
 
-Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. A Mermaid flowchart block is not counted, fences included (ARD-DH): it opens with exactly ```` ```mermaid ````, closes with ```` ``` ````, and its first line that is neither blank nor starts with `%%` begins with `flowchart` or `graph`. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
+Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. A Mermaid flowchart block is not counted, fences included (ARD-DH): it opens with exactly ```` ```mermaid ````, closes with ```` ``` ````, and its first line that is neither blank nor starts with `%%` begins with `flowchart` or `graph`. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. The table lines under the first `## Open Questions` heading are not counted either (ARD-DJ). Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
 
 ## INDEX / book (MUST)
 

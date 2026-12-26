@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="discovery--research-skills--skill-链design-分篇">Discovery &amp; Research Skills — skill 链（Design 分篇）</h2>
-<p>本篇是 <a href="discovery-research-design.html">discovery-research design</a> 的一个分篇（part）。13 个必备章节的标题都在入口文件里；其中 Open Questions 一节，入口文件只留一句链接，表在本篇末尾。 本篇只回答一个问题，单个 skill 的规格都不回答它：规格（spec）还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。</p>
+<p>本篇是 <a href="discovery-research-design.html">discovery-research design</a> 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（<a href="discovery-research-design.html#open-questions">Open Questions</a>）。 本篇只回答一个问题，单个 skill 的规格都不回答它：规格（spec）还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。</p>
 <p>skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。 SDD 是 spec-driven development 的缩写，指本仓库先写规格、再写代码的那套做法。 feature 指 <code>docs/features/</code> 下的一个目录，里面是一件事的全部规格文档。 tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就是一条带编号、可以评论和关闭的记录。 子 agent 指由一个 agent 启动、替它做一部分事的另一个 agent。PR 是 pull request 的缩写，指一次请求合并的改动。</p>
 <h3 id="证据从哪里来">证据从哪里来</h3>
 <p>本篇的事实读自提交 <code>660a6b1</code>（2026-12-25）的 skill 文件。 链上这几个 skill 的文件，和 master 的合并提交 <code>3e291d5</code> 相比，只多了提交 <code>bba875c</code> 加的一行 <code>Spec:</code>；同一个提交给每个 skill 的 design 加了 <code>## Flow</code> 一节。 引用 skill 文件时写文件名和小节的标题，不写行号。 一个 skill 内部每一步怎么走，本篇不重复。权威是它自己 design 里的 <code>## Flow</code> 一节，那里用流程图画出每一步和每个分支（<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-j">skill-factory 的 ARD-J</a>）。<a class="id-ref" href="#DSGN-C">DSGN-C</a> 的表里每一行都链到那一节。 查不到的事写 UNKNOWN，并写明要去问什么。标「推断」的句子是写本篇的 agent 的结论，没有别的出处。</p>
@@ -73,7 +73,7 @@
 </tbody></table></div>
 <h3 id="链上的-skill-和交接">链上的 skill 和交接</h3>
 <h4 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 链上有哪些 skill</h4>
-<p>这条链现在用四个 skill。 <a href="../prd/discovery-research-prd.html">PRD</a> 点了其中三个的名字；prototype 在链上，PRD 没有提（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
+<p>这条链现在用四个 skill。 <a href="../prd/discovery-research-prd.html">PRD</a> 点了其中三个的名字；prototype 在链上，PRD 没有提（<a class="id-ref" href="discovery-research-design.html#QUES-B">QUES-B</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
 <th>源目录</th>
@@ -191,7 +191,7 @@
 <tr>
 <td>访谈</td>
 <td><a href="../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a></td>
-<td>汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。接着交给哪个 skill，没有写（<a class="id-ref" href="#QUES-E">QUES-E</a>）。用户或调用方要求时，访谈和 domain-modeling 一起运行</td>
+<td>汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。接着交给哪个 skill，没有写（<a class="id-ref" href="discovery-research-design.html#QUES-E">QUES-E</a>）。用户或调用方要求时，访谈和 domain-modeling 一起运行</td>
 <td>对话里。用了 domain-modeling 时还有 <code>CONTEXT.md</code></td>
 </tr>
 <tr>
@@ -308,12 +308,12 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/discovery-research-prd.html#PRD-B">PRD-B</a>：产出进入 SDD 流程</td>
-<td>wayfinder 做到（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 7、8 步），research 的比较方案做到（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。research 的访谈没有写交给谁（<a class="id-ref" href="#QUES-E">QUES-E</a>）。domain-modeling 写到 <code>docs/adr/</code> 的 ADR 不符合，见 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 表后的说明</td>
+<td>wayfinder 做到（<a class="id-ref" href="#DSGN-D">DSGN-D</a> 第 7、8 步），research 的比较方案做到（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。research 的访谈没有写交给谁（<a class="id-ref" href="discovery-research-design.html#QUES-E">QUES-E</a>）。domain-modeling 写到 <code>docs/adr/</code> 的 ADR 不符合，见 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 表后的说明</td>
 <td>没有</td>
 </tr>
 <tr>
 <td>PRD-F1：wayfinder 读入材料，把对话对应到文档</td>
-<td>没有照字面做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（<a class="id-ref" href="#QUES-A">QUES-A</a>）</td>
+<td>没有照字面做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（<a class="id-ref" href="discovery-research-design.html#QUES-A">QUES-A</a>）</td>
 <td>没有</td>
 </tr>
 <tr>
@@ -333,53 +333,8 @@
 </tr>
 <tr>
 <td>PRD-N1：skill 能干净地复制到别的项目</td>
-<td>安装方式已经变了：Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节）。这条需求现在指什么是 UNKNOWN（<a class="id-ref" href="#QUES-C">QUES-C</a>）</td>
+<td>安装方式已经变了：Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节）。这条需求现在指什么是 UNKNOWN（<a class="id-ref" href="discovery-research-design.html#QUES-C">QUES-C</a>）</td>
 <td>本 feature 没有。安装由 <a href="../../skill-factory/test-plan/skill-factory-test-plan.html">skill-factory test plan</a> 的 TST-H、TST-I、TST-S 检查</td>
-</tr>
-</tbody></table></div>
-<h3 id="open-questions">Open Questions</h3>
-<p>这张表是 discovery-research 这个 feature 唯一的未决问题清单。Blocking 一列写 yes，表示这个问题不解决，就不能为本 feature 写实现计划、测试计划和开工单。 spec-ticket 开工单之前只读入口文件的表，读不到这一张；这件事记在 <a href="../../downstream-delivery/design/downstream-delivery-design-skill-chain.html#open-questions">downstream-delivery 的 QUES-F</a>。</p>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Question</th>
-<th>Answer so far</th>
-<th>Owner</th>
-<th>Blocking</th>
-</tr></thead><tbody>
-<tr>
-<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
-<td>PRD-F1 和第一条用户故事要 wayfinder「读入杂乱的材料、把对话对应到文档」，wayfinder 两样都不做。这条需求是保留、改写，还是移到 spec-ingest？</td>
-<td>wayfinder 把待定的问题记成 tracker 上的 issue。把对话或本地文件分拣成规格条目是 spec-ingest 做的事，它属于 downstream-delivery。要问用户选哪一种</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
-<td>PRD 的 Overview 说这些 skill 都在 <code>skills/</code> 下，并且没有提 prototype。现在 wayfinder 和 domain-modeling 在 <code>import-skills/</code> 下，链上还用到 prototype（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。PRD 要不要跟着改？</td>
-<td>目录是 2026-12-14 分开的（<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-g">skill-factory 的 ARD-G</a>）。prototype 从导入起就是 wayfinder 的 prototype 接口的默认实现（prototype 的 decision-history 的 ARD-D）。要用户决定 PRD 改不改</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
-<td>PRD-N1 要求 skill「能干净地复制到别的项目」。现在 skill 由 walter-worker 安装，不再由人复制。这条需求是改成「能作为 plugin 安装」，还是仍然要求手工复制也能用？</td>
-<td>UNKNOWN。本仓库有静态检查：<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 查 skill 引用的路径在包里存在，并且不跨包。把这几个 skill 手工复制进另一个项目再运行，没有找到这样的测试或记录。要问用户这条需求现在的意思</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
-<td>discovery-research 还要不要作为一个独立的 feature 留着？</td>
-<td>没有定。每一次交接都已经写在 skill 文件里，调用关系也在 skill catalog 的 DSGN-AH 里；本篇只是把它们连起来。相邻的 downstream-delivery 在 2026-11-24 定过「原地改写，不删除」（spec-ingest 的 decision-history 的 ARD-N），那次没有说到本 feature 的去留。要问用户</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
-<td>用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？</td>
-<td><a href="../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a> 的 Phase A3 只说问用户要不要接着写设计或开始实现，没有点名任何 skill。spec-ingest 的 <code>SKILL.md</code> 说它接收「已经有结论的对话」，所以它可以接；这是推断，两个文件都没有写这次交接。要问用户：要不要在 <a href="../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a> 里写明交给 spec-ingest</td>
-<td>cicidi</td>
-<td>no</td>
 </tr>
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
@@ -394,6 +349,10 @@
 <tr>
 <td>2026-12-25</td>
 <td>按提交 <code>660a6b1</code> 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节</td>
 </tr>
 </tbody></table></div>
       </div>

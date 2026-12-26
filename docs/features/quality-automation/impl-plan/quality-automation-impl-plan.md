@@ -28,7 +28,7 @@ Verify 一行最后写着「2026-12-25 运行」的，是当天实际跑过；�
 - 一个工具只写 [design](../design/quality-automation-design-scope-and-risks.md#implementation-decisions) 的「谁写什么」那张表里列的东西（PRD-M）。
 - CI 运行的就是开发者运行的那个脚本，不另加自己的检查（[决策记录](../decision-history/quality-automation-decision-history.md)的 ARD-A）。
 - 一个检查执行的规则要改时，先改 SDD 的文档，再在同一批改动里改检查模块、MUST 清单和样例。这是 SDD 的 impl-plan 的全局约束，本篇照用。
-- 缺口任务要等 cicidi 回答了它引用的未决问题才开始。问题在 [design 的 Open Questions](../design/quality-automation-design-scope-and-risks.md#open-questions) 里。
+- 缺口任务要等 cicidi 回答了它引用的未决问题才开始。问题在 [design 的 Open Questions](../design/quality-automation-design.md#open-questions) 里。
 
 ## Acceptance Criteria
 

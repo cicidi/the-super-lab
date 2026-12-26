@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DJ | 2026-12-25 | 未决问题清单放在入口 design 里，不放分篇；清单那张表的行不计入行数上限 |
 | ARD-DI | 2026-12-25 | design 的 `## Flow` 一节里，Mermaid 流程图就是正文：这一节可以只有图 |
 | ARD-DH | 2026-12-25 | 算行数上限时，Mermaid 流程图（flowchart）代码块里的行不计入；流程图可以直接画在 design 里 |
 | ARD-DG | 2026-12-16 | 复核、生成 gold 和可读性判分改用 Claude Haiku（`claude-haiku-5-5`），经 `claude` CLI 调用，不需要另外的 API 密钥；不再用 DeepSeek |
@@ -140,6 +141,22 @@ last_verified: 2026-12-12
 
 ## Evidence Appendix
 
+<a id="ard-dj"></a>
+
+### ARD-DJ — 未决问题清单放在入口 design，表不计入行数上限
+
+**原因。** design 超过行数上限时，会拆成一个入口文件和几个分篇。spec-ticket 开 ticket 之前检查有没有阻塞的未决问题，这道检查只读入口文件（`skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步）。2026-12-25 补写 quality-automation、discovery-research、downstream-delivery 这三个 feature 的规格时，清单被放进了分篇，入口文件只留一句链接：以后分篇里出现阻塞的问题，这道检查看不到。用户要这道检查挡住「依赖没好、问题没答就开工」。
+
+**规则。** 一个 feature 的未决问题清单放在入口 design（`<f>-design.md`）的 `## Open Questions` 一节；研究类 feature 放在入口 synthesis。design 的分篇、同目录的辅助文件、别的类型的文档里出现这张表，检查脚本 `open_questions` 报错。算行数上限时，每篇文档第一个 `## Open Questions` 一节里表格的行不计入，各类文档都一样；这一节里别的文字照常计入。
+
+**改了哪一句。** [ARD-DH](#ard-dh) 写「别的 Mermaid 图、别的代码块和正文照常计入」，本条给它加一个例外，ARD-DH 其余不变。[ARD-AO](#ard-ao) 写清单「只在一处列出」，本条写明这一处是入口 design。
+
+**代价。** 问题多的 feature，入口 design 会多出一张长表；表不计入上限，所以入口文件不会因为它再被拆开。表有多少行没有上限，和流程图代码一样（document-standard 的 QUES-I）。
+
+**放弃的方案。** 让 spec-ticket 把分篇也读一遍：agent 2026-12-25 提出过，用户选了把清单放在入口文件。清单留在分篇、入口只留链接：就是出问题的做法。
+
+**出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「那确实应该指那个 dependency 和 open question 那东西确实都应该在主文档里。 然后这个表不算在那1000行文字里」。原话里的 dependency，agent 读成 impl-plan 里每个任务的「依赖」「挡住」两行：spec-ticket 读 `impl-plan/` 下的每个文件（同一文件的 Process 第 1 步），分篇里的也读得到，所以没有改动（这是 agent 的理解，还没有问用户）。把三个 feature 的清单搬进入口文件超过 PRD-C 的改动上限（每次不超过 10 行），这句话也是那次搬动的授权。
+
 <a id="ard-di"></a>
 
 ### ARD-DI — Flow 一节里，流程图就是正文
@@ -165,6 +182,8 @@ last_verified: 2026-12-12
 **放弃的方案。** 流程图单独放一个分篇：当天先这样做了，用户问为什么不放在 design 的 md 里。把 design 的上限调高：正文也会跟着变长。
 
 **出处。** 用户 2026-12-25 在会话 3614a260 里的原话：「不超过1000行，把这个 flow chart 的代码除外」。按这句话，各 skill 的流程图当天并进了各自的 design（一次 restructure）。agent 先做成所有 Mermaid 图都不计入，用户当天改回：「只算 flow chart 就行，其他 Mermaid 图照常计入」。各种文档类型都适用，是 agent 的理解。`graph` 也算流程图，依据是 Mermaid 的文档：`graph` 可以代替 `flowchart`（mermaid.js.org/syntax/flowchart.html）。流程图的行数没有另设上限，因为用户的原话没有给；要不要设，见 document-standard 的 QUES-I。
+
+**后来的修改。** [ARD-DJ](#ard-dj)（2026-12-25）在「不计入」的东西里加了一项：`## Open Questions` 一节里表格的行。
 
 <a id="ard-dg"></a>
 
@@ -1300,3 +1319,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2026-12-16 | 新增 ARD-DG（判分改用 Claude Haiku，不再用 DeepSeek）；ARD-CJ 加「后来的修改」 |
 | 2026-12-16 | ARD-DG 加「规则（补）」：只统计问到的条目，文件标行数，hook 留下没通过的结论 |
 | 2026-12-25 | 新增 ARD-DH（流程图代码不计入行数上限）和 ARD-DI（Flow 一节里流程图就是正文）；ARD-CA、ARD-CU 加「后来的修改」 |
+| 2026-12-25 | 新增 ARD-DJ：未决问题清单放入口 design，表不计入行数上限；ARD-DH 加「后来的修改」一行 |

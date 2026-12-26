@@ -9,7 +9,7 @@ last_verified: 2026-12-25
 
 # Downstream Delivery Skills — skill 链（Design 分篇）
 
-本篇是 [downstream-delivery design](downstream-delivery-design.md) 的一个分篇（part）。13 个必备章节的标题都在入口文件里；其中 Open Questions 一节，入口文件只留一句链接，表在本篇末尾。
+本篇是 [downstream-delivery design](downstream-delivery-design.md) 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（[Open Questions](downstream-delivery-design.md#open-questions)）。
 本篇只回答一个问题，单个 skill 的规格都不回答它：决定已经做完、要把它们变成规格和代码的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。
 
 skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。
@@ -166,25 +166,10 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | PRD-F3：implement 用 verification skill 执行任务 | 没有照字面做到。implement 的 `SKILL.md` 没有提任何叫 verification 的 skill；它做的验证是最后跑一次全部测试，再做代码审查（QUES-B） | TST-B，按现在的文件它会不通过 |
 | PRD-N1：用 spec-write 和 spec-organize，不用随意的路径 | 做到。spec-ingest 不写提交的文档，路径和文件名由 spec-write 按 spec-organize 的 `SPEC-STANDARD.md` 定（`skills/spec-ingest/SKILL.md` 的 Hard rules 一节） | 没有 |
 
-## Open Questions
-
-这张表是 downstream-delivery 这个 feature 唯一的未决问题清单。Blocking 一列写 yes，表示这个问题不解决，就不能为本 feature 写实现计划、测试计划和开工单。
-
-| ID | Question | Answer so far | Owner | Blocking |
-|---|---|---|---|---|
-| QUES-A | 写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？ | 两种写法都在文件里（DSGN-G）。只有 implement 写了认领工单、标完成和改任务状态这几步，所以推断：要让工单和进度标记跟上工作，就得走 implement。要问用户：是把 wayfinder 的 Pipeline 一行改成以 implement 结尾，还是把这几步也写进 auto-tdd | cicidi | no |
-| QUES-B | PRD-F3 说的 verification skill 指什么？入口 design 的 Solution 和 test plan 的 TST-B 点名 verification-before-completion，implement 的 `SKILL.md` 里没有这个词 | 本仓库里只有 `skills/multi-model-team/SKILL.md` 提到 verification-before-completion（2026-12-25 用 `git grep` 查过）。implement 现在的验证是全部测试加代码审查。要问用户：这条需求是改成现在的做法，还是让 implement 真的调用那个 skill | cicidi | no |
-| QUES-C | PRD 的 Overview 只点了三个 skill 的名字，链上现在用七个（DSGN-C）。spec-write、spec-review、auto-tdd、spec-publish 算不算这个 feature 的范围？ | spec-write 和 spec-review 的规格在 SDD，auto-tdd 和 spec-publish 的规格在 skill-factory 的子 feature 里。把它们算进来只是在 PRD 里点名，不搬规格。要用户决定 PRD 改不改 | cicidi | no |
-| QUES-D | 入口 design 的 DSGN-B 指向 `skills/spec-pipeline/INTEGRATIONS.md` 找步骤之间的检查。这份文件里没有检查，也没有提 spec-ingest、spec-ticket、implement、auto-tdd 中的任何一个。它是更新、删掉，还是留着不管？ | 它是一张把 skill 对应到 pipeline 阶段的表，里面的编号还是旧的 PIPE-A4、PIPE-A5，进度状态还写在 `CLAUDE.local.md` 里。spec-pipeline 已经不是入口 skill（SDD 的 ARD-AJ）。入口 design 的 DSGN-B 这一句没有改，只在后面加了一句指向本篇的 DSGN-E。要问用户怎么处理这份文件 | cicidi | no |
-| QUES-E | downstream-delivery 还要不要作为一个独立的 feature 留着？ | 2026-11-24 定的是原地改写，不删除（[spec-ingest 的 ARD-N](../../skill-factory/features/spec-ingest/decision-history/spec-ingest-decision-history.md#ard-n)）。那以后每一次交接都已经写在 skill 文件里，调用关系在 skill catalog 的 DSGN-AI 里；本篇只是把它们连起来。要问用户这个决定现在还算不算数 | cicidi | no |
-| QUES-F | spec-ticket 开工单之前只读入口文件 `<f>-design.md` 的 Open Questions 表。未决问题清单放在 design 的分篇里时，那里的阻塞问题它看不到。要不要让它跟着入口文件的链接去读，或者规定清单必须放在入口文件里？ | 依据是 `skills/spec-ticket/SKILL.md` 的 Inputs 一节和 Process 第 2 步。本 feature 和 discovery-research 的清单都在 skill 链分篇里，入口文件只有一句链接；现在两张表里没有 Blocking 写 yes 的行，所以还没有问题被漏掉。看不到是推断，没有实际运行验证。要问用户选哪种改法 | cicidi | no |
-| QUES-G | 不经 wayfinder 的交付，PR 合并以后由谁运行 spec-publish？ | 没有文件写明（DSGN-H）。要问用户：是写进 implement 的收尾步骤，写进 spec-write，还是继续由用户自己叫 | cicidi | no |
-| QUES-H | 入口 design 和 PRD 的标题是 Delivery Pipeline Skills，feature 的目录叫 downstream-delivery，test plan 的标题又是 Downstream Delivery。标题要不要改成和目录一致？ | 推断：这个 feature 原来叫 delivery-pipeline，在第一次提交（`65c2634`，2026-11-06）之前，因为和 SDD 的子 feature pipeline 名字太像而改了名。依据有两条。git 历史里没有叫 `docs/features/delivery-pipeline` 的目录。`tools/run_spec_checks.py` 里名字撞车检查的例外清单 `COLLISION_ALLOW` 仍然列着 `delivery-pipeline` 和 `pipeline` 这一对（提交 `660a6b1` 的第 34 行；这张清单是提交 `d9e2c04` 加的，2026-11-04）。改名是谁在哪一天定的，是 UNKNOWN。要问用户：标题改不改，那一对例外还要不要留 | cicidi | no |
-| QUES-I | 入口 design 的 DSGN-A 说这个顺序是「spec-pipeline 的 Downstream 阶段」跑的。这个说法还对不对？ | SDD pipeline design 把写规格分成四个阶段。其中 Downstream 只指从 design 写出 test-plan 和 impl-plan；打磨 PRD 和 design 属于前一个阶段 Converge，写代码不在这四个阶段里。spec-pipeline 也已经不是入口 skill（SDD 的 ARD-AJ）。本篇的 DSGN-D 按 skill 文件列出 13 步，没有用阶段的名字。要问用户：DSGN-A 这一句是改成不提阶段，还是保留 | cicidi | no |
-
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
 | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「规格随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 QUES-H（标题和目录的名字）和 QUES-I（DSGN-A 里阶段的说法） |
+| 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |

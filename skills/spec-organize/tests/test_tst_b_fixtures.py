@@ -130,3 +130,44 @@ def test_pos_clean_feature_passes_every_check():
         findings += check_ids(path)
         findings += check_size(path)
     assert not findings, findings
+
+
+_OQ_TABLE = "## Open Questions\n\n| ID | Question | Answer so far | Owner | Blocking |\n|---|---|---|---|---|\n" + "".join(
+    f"| QUES-{chr(65 + i // 26)}{chr(65 + i % 26)} | q | a | o | no |\n" for i in range(60)
+)
+
+
+def test_pos_size_does_not_count_the_open_questions_table():
+    # ARD-DJ: the rows of the tracker table under `## Open Questions` are not counted towards the cap.
+    text = _HEAD + "\n".join(f"line {i}" for i in range(980)) + "\n\n" + _OQ_TABLE
+    assert len(text.splitlines()) > 1000
+    assert check_size(Path("demo-design.md"), text) == []
+
+
+def test_neg_size_counts_other_tables_and_the_prose_under_open_questions():
+    # Only table lines, and only in that section: a table elsewhere and prose in the section count.
+    elsewhere = _HEAD + "\n".join(f"line {i}" for i in range(980)) + "\n\n" + _OQ_TABLE.replace("## Open Questions", "## Design")
+    assert check_size(Path("demo-design.md"), elsewhere)
+    prose = _HEAD + "\n".join(f"line {i}" for i in range(980)) + "\n\n## Open Questions\n\n" + "\n".join(f"note {i}" for i in range(60)) + "\n"
+    assert check_size(Path("demo-design.md"), prose)
+
+
+def _size_doc(tail: str) -> str:
+    return _HEAD + "\n".join(f"line {i}" for i in range(940)) + "\n\n" + tail
+
+
+_PIPES = "".join(f"| row {i} | x |\n" for i in range(70))
+
+
+def test_neg_size_open_questions_exemption_ends_with_the_section():
+    # ARD-DJ exempts the tracker table only: a table in the next section counts again.
+    assert check_size(Path("demo-design.md"), _size_doc(_OQ_TABLE)) == []
+    assert check_size(Path("demo-design.md"), _size_doc(_OQ_TABLE + "\n## Change Log\n\n" + _PIPES))
+
+
+def test_neg_size_open_questions_exemption_needs_the_exact_first_heading():
+    fenced = "```\n## Open Questions\n```\n\n" + _PIPES
+    assert check_size(Path("demo-design.md"), _size_doc(fenced))
+    assert check_size(Path("demo-design.md"), _size_doc("## Open Questions (old)\n\n" + _PIPES))
+    second = _OQ_TABLE + "\n## Reversibility\n\ntext\n\n## Open Questions\n\n" + _PIPES
+    assert check_size(Path("demo-design.md"), _size_doc(second))

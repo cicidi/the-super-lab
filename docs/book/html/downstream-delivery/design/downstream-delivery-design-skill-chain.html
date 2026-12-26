@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="downstream-delivery-skills--skill-链design-分篇">Downstream Delivery Skills — skill 链（Design 分篇）</h2>
-<p>本篇是 <a href="downstream-delivery-design.html">downstream-delivery design</a> 的一个分篇（part）。13 个必备章节的标题都在入口文件里；其中 Open Questions 一节，入口文件只留一句链接，表在本篇末尾。 本篇只回答一个问题，单个 skill 的规格都不回答它：决定已经做完、要把它们变成规格和代码的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。</p>
+<p>本篇是 <a href="downstream-delivery-design.html">downstream-delivery design</a> 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（<a href="downstream-delivery-design.html#open-questions">Open Questions</a>）。 本篇只回答一个问题，单个 skill 的规格都不回答它：决定已经做完、要把它们变成规格和代码的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。</p>
 <p>skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。 SDD 是 spec-driven development 的缩写，指本仓库先写规格（spec）、再写代码的那套做法。 tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就是一条带编号、可以评论和关闭的记录。工单（ticket）是代表一项实现任务的 issue。 feature 指 <code>docs/features/</code> 下的一个目录，里面是一件事的全部规格文档。 impl-plan 是规格里的实现计划，它的每个任务有一个 <code>IMPL-</code> 开头的编号。 地图（map）是 wayfinder 这个 skill 在 tracker 上记规划的那个 issue；一个 feature 有地图时，它的工单都挂在地图下。</p>
 <h3 id="证据从哪里来">证据从哪里来</h3>
 <p>本篇的事实读自提交 <code>660a6b1</code>（2026-12-25）的 skill 文件。 链上这几个 skill 的文件，和 master 的合并提交 <code>3e291d5</code> 相比，只有提交 <code>bba875c</code> 的改动：每个 <code>SKILL.md</code> 加上或改写了 <code>Spec:</code> 一行，spec-write 和 spec-review 另各改了一句关于 Flow 一节的话。同一个提交给每个 skill 的 design 加了 <code>## Flow</code> 一节。 引用 skill 文件时写文件名和小节的标题，不写行号。 一个 skill 内部每一步怎么走，本篇不重复。权威是它自己 design 里的 <code>## Flow</code> 一节，那里用流程图画出每一步和每个分支（<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-j">skill-factory 的 ARD-J</a>）。<a class="id-ref" href="#DSGN-C">DSGN-C</a> 的表里每一行都链到那一节。 查不到的事写 UNKNOWN，并写明要去问什么。标「推断」的句子是写本篇的 agent 的结论，没有别的出处。</p>
@@ -73,7 +73,7 @@
 </tbody></table></div>
 <h3 id="链上的-skill-和交接">链上的 skill 和交接</h3>
 <h4 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 链上有哪些 skill</h4>
-<p>这条链现在用七个 skill。 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的 Overview 只点了 spec-ingest、spec-ticket、implement 三个的名字（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
+<p>这条链现在用七个 skill。 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的 Overview 只点了 spec-ingest、spec-ticket、implement 三个的名字（<a class="id-ref" href="downstream-delivery-design.html#QUES-C">QUES-C</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
 <th>源目录</th>
@@ -289,7 +289,7 @@
 <td>spec-ticket 开工单</td>
 <td>design 的 Open Questions 表里没有 Blocking 写 <code>yes</code> 或 <code>是</code> 的行</td>
 <td>停下并列出这些行，一张工单都不开</td>
-<td>说明：同一文件的 Process 第 2 步。它只读入口文件 <code>&lt;feature 目录&gt;/design/&lt;f&gt;-design.md</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）</td>
+<td>说明：同一文件的 Process 第 2 步。它只读入口文件 <code>&lt;feature 目录&gt;/design/&lt;f&gt;-design.md</code>（<a class="id-ref" href="downstream-delivery-design.html#QUES-F">QUES-F</a>）</td>
 </tr>
 <tr>
 <td>spec-ticket 开工单</td>
@@ -371,10 +371,10 @@
 <li>wayfinder 的 SKILL.md 的 Pipeline 一行写的是：wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd。wayfinder design 的 DSGN-L 和 skill catalog 的 DSGN-AI 也这样写。</li>
 <li><a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 说工单由 implement 来做，写代码这一步转给 auto-tdd。<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 的表里也写 implement「照工单构建，并让工单的状态跟上」。</li>
 </ul>
-<p>两种写法在「谁写代码」上不矛盾：都是 auto-tdd 写（implement design 的 <a class="id-ref" href="#DSGN-H">DSGN-H</a>；<a href="../../skill-factory/features/implement/decision-history/implement-decision-history.html#ard-f">implement 的 ARD-F</a>）。 差别在工单和进度标记。认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 里没有工单、认领、tracker 这些内容，它只写自己跑过的测试用例的结果。 所以照第一种写法、从 spec-ticket 直接进 auto-tdd 时，工单没有人认领，做完也没有人关，impl-plan 的任务状态也没有人改。这是推断，依据是上面两个文件各写了什么；有没有实际发生过是 UNKNOWN。 哪一种写法算数，记成 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
+<p>两种写法在「谁写代码」上不矛盾：都是 auto-tdd 写（implement design 的 <a class="id-ref" href="#DSGN-H">DSGN-H</a>；<a href="../../skill-factory/features/implement/decision-history/implement-decision-history.html#ard-f">implement 的 ARD-F</a>）。 差别在工单和进度标记。认领工单、标完成、写交接、改 impl-plan 的任务状态，这几步只写在 implement 里；<a href="../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 里没有工单、认领、tracker 这些内容，它只写自己跑过的测试用例的结果。 所以照第一种写法、从 spec-ticket 直接进 auto-tdd 时，工单没有人认领，做完也没有人关，impl-plan 的任务状态也没有人改。这是推断，依据是上面两个文件各写了什么；有没有实际发生过是 UNKNOWN。 哪一种写法算数，记成 <a class="id-ref" href="downstream-delivery-design.html#QUES-A">QUES-A</a>。</p>
 <h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — 合并以后：spec-publish</h4>
 <p>规格的 HTML 页面由 <code>python3 tools/build_sdd_site.py</code> 生成，生成的页面和 markdown 一起提交（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 PR 合并以后，站点要更新到本机网站 <code>http://localhost:8099/specs/</code> 上，这一步用 spec-publish（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>）。 这个网站显示的是每个仓库的主检出，所以 spec-publish 先在主检出里运行 <code>git pull --ff-only</code>，必要时问用户要不要重建页面，再运行 walter-worker 的链接脚本，最后检查页面打得开（<a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 一节）。 它不搬动、不复制、也不修改项目的规格文件。</p>
-<p>链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 <code>SKILL.md</code> 都没有提它；<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 只在 skill 清单里列了它。 所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），合并以后由谁来发布，没有文件写明（<a class="id-ref" href="#QUES-G">QUES-G</a>）。</p>
+<p>链上的 skill 里，只有 wayfinder 的 SKILL.md 点了 spec-publish 的名字，在 Spec site 一节里。implement 和 spec-write 的 <code>SKILL.md</code> 都没有提它；<a href="../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 只在 skill 清单里列了它。 所以不经 wayfinder 的交付（例如一张没有地图的工单由 implement 做完并合并），合并以后由谁来发布，没有文件写明（<a class="id-ref" href="downstream-delivery-design.html#QUES-G">QUES-G</a>）。</p>
 <h3 id="需求对照">需求对照</h3>
 <p>下表把 <a href="../prd/downstream-delivery-prd.html">PRD</a> 的每一条需求和 skill 现在做的事对上。skill 没有做到的需求，需求先留着，差距记成未决问题。 <a href="../test-plan/downstream-delivery-test-plan.html">test plan</a> 的用例没有写它覆盖哪条需求（<a href="../impl-plan/downstream-delivery-impl-plan.html">impl-plan</a> 的 <a class="id-ref" href="../impl-plan/downstream-delivery-impl-plan.html#IMPL-G">IMPL-G</a>）；「测试用例」一列是按用例的文字得出的推断。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -404,86 +404,13 @@
 </tr>
 <tr>
 <td>PRD-F3：implement 用 verification skill 执行任务</td>
-<td>没有照字面做到。implement 的 <code>SKILL.md</code> 没有提任何叫 verification 的 skill；它做的验证是最后跑一次全部测试，再做代码审查（<a class="id-ref" href="#QUES-B">QUES-B</a>）</td>
+<td>没有照字面做到。implement 的 <code>SKILL.md</code> 没有提任何叫 verification 的 skill；它做的验证是最后跑一次全部测试，再做代码审查（<a class="id-ref" href="downstream-delivery-design.html#QUES-B">QUES-B</a>）</td>
 <td><a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-B">TST-B</a>，按现在的文件它会不通过</td>
 </tr>
 <tr>
 <td>PRD-N1：用 spec-write 和 spec-organize，不用随意的路径</td>
 <td>做到。spec-ingest 不写提交的文档，路径和文件名由 spec-write 按 spec-organize 的 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>SPEC-STANDARD.md</code></a> 定（<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的 Hard rules 一节）</td>
 <td>没有</td>
-</tr>
-</tbody></table></div>
-<h3 id="open-questions">Open Questions</h3>
-<p>这张表是 downstream-delivery 这个 feature 唯一的未决问题清单。Blocking 一列写 yes，表示这个问题不解决，就不能为本 feature 写实现计划、测试计划和开工单。</p>
-<div class="table-wrap"><table><thead><tr>
-<th>ID</th>
-<th>Question</th>
-<th>Answer so far</th>
-<th>Owner</th>
-<th>Blocking</th>
-</tr></thead><tbody>
-<tr>
-<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
-<td>写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？</td>
-<td>两种写法都在文件里（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。只有 implement 写了认领工单、标完成和改任务状态这几步，所以推断：要让工单和进度标记跟上工作，就得走 implement。要问用户：是把 wayfinder 的 Pipeline 一行改成以 implement 结尾，还是把这几步也写进 auto-tdd</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
-<td>PRD-F3 说的 verification skill 指什么？入口 design 的 Solution 和 test plan 的 <a class="id-ref" href="../test-plan/downstream-delivery-test-plan.html#TST-B">TST-B</a> 点名 verification-before-completion，implement 的 <code>SKILL.md</code> 里没有这个词</td>
-<td>本仓库里只有 <a href="../../../../../skills/multi-model-team/SKILL.md"><code>skills/multi-model-team/SKILL.md</code></a> 提到 verification-before-completion（2026-12-25 用 <code>git grep</code> 查过）。implement 现在的验证是全部测试加代码审查。要问用户：这条需求是改成现在的做法，还是让 implement 真的调用那个 skill</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
-<td>PRD 的 Overview 只点了三个 skill 的名字，链上现在用七个（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。spec-write、spec-review、auto-tdd、spec-publish 算不算这个 feature 的范围？</td>
-<td>spec-write 和 spec-review 的规格在 SDD，auto-tdd 和 spec-publish 的规格在 skill-factory 的子 feature 里。把它们算进来只是在 PRD 里点名，不搬规格。要用户决定 PRD 改不改</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
-<td>入口 design 的 <a class="id-ref" href="downstream-delivery-design.html#DSGN-B">DSGN-B</a> 指向 <a href="../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>skills/spec-pipeline/INTEGRATIONS.md</code></a> 找步骤之间的检查。这份文件里没有检查，也没有提 spec-ingest、spec-ticket、implement、auto-tdd 中的任何一个。它是更新、删掉，还是留着不管？</td>
-<td>它是一张把 skill 对应到 pipeline 阶段的表，里面的编号还是旧的 PIPE-A4、PIPE-A5，进度状态还写在 <code>CLAUDE.local.md</code> 里。spec-pipeline 已经不是入口 skill（SDD 的 ARD-AJ）。入口 design 的 <a class="id-ref" href="downstream-delivery-design.html#DSGN-B">DSGN-B</a> 这一句没有改，只在后面加了一句指向本篇的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>。要问用户怎么处理这份文件</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
-<td>downstream-delivery 还要不要作为一个独立的 feature 留着？</td>
-<td>2026-11-24 定的是原地改写，不删除（<a href="../../skill-factory/features/spec-ingest/decision-history/spec-ingest-decision-history.html#ard-n">spec-ingest 的 ARD-N</a>）。那以后每一次交接都已经写在 skill 文件里，调用关系在 skill catalog 的 DSGN-AI 里；本篇只是把它们连起来。要问用户这个决定现在还算不算数</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
-<td>spec-ticket 开工单之前只读入口文件 <code>&lt;f&gt;-design.md</code> 的 Open Questions 表。未决问题清单放在 design 的分篇里时，那里的阻塞问题它看不到。要不要让它跟着入口文件的链接去读，或者规定清单必须放在入口文件里？</td>
-<td>依据是 <a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Inputs 一节和 Process 第 2 步。本 feature 和 discovery-research 的清单都在 skill 链分篇里，入口文件只有一句链接；现在两张表里没有 Blocking 写 yes 的行，所以还没有问题被漏掉。看不到是推断，没有实际运行验证。要问用户选哪种改法</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
-<td>不经 wayfinder 的交付，PR 合并以后由谁运行 spec-publish？</td>
-<td>没有文件写明（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。要问用户：是写进 implement 的收尾步骤，写进 spec-write，还是继续由用户自己叫</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
-<td>入口 design 和 PRD 的标题是 Delivery Pipeline Skills，feature 的目录叫 downstream-delivery，test plan 的标题又是 Downstream Delivery。标题要不要改成和目录一致？</td>
-<td>推断：这个 feature 原来叫 delivery-pipeline，在第一次提交（<code>65c2634</code>，2026-11-06）之前，因为和 SDD 的子 feature pipeline 名字太像而改了名。依据有两条。git 历史里没有叫 <code>docs/features/delivery-pipeline</code> 的目录。<a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> 里名字撞车检查的例外清单 <code>COLLISION_ALLOW</code> 仍然列着 <code>delivery-pipeline</code> 和 <code>pipeline</code> 这一对（提交 <code>660a6b1</code> 的第 34 行；这张清单是提交 <code>d9e2c04</code> 加的，2026-11-04）。改名是谁在哪一天定的，是 UNKNOWN。要问用户：标题改不改，那一对例外还要不要留</td>
-<td>cicidi</td>
-<td>no</td>
-</tr>
-<tr>
-<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
-<td>入口 design 的 <a class="id-ref" href="downstream-delivery-design.html#DSGN-A">DSGN-A</a> 说这个顺序是「spec-pipeline 的 Downstream 阶段」跑的。这个说法还对不对？</td>
-<td>SDD pipeline design 把写规格分成四个阶段。其中 Downstream 只指从 design 写出 test-plan 和 impl-plan；打磨 PRD 和 design 属于前一个阶段 Converge，写代码不在这四个阶段里。spec-pipeline 也已经不是入口 skill（SDD 的 ARD-AJ）。本篇的 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 按 skill 文件列出 13 步，没有用阶段的名字。要问用户：<a class="id-ref" href="downstream-delivery-design.html#DSGN-A">DSGN-A</a> 这一句是改成不提阶段，还是保留</td>
-<td>cicidi</td>
-<td>no</td>
 </tr>
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
@@ -497,7 +424,11 @@
 </tr>
 <tr>
 <td>2026-12-25</td>
-<td>按提交 <code>660a6b1</code> 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「规格随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 <a class="id-ref" href="#QUES-H">QUES-H</a>（标题和目录的名字）和 <a class="id-ref" href="#QUES-I">QUES-I</a>（<a class="id-ref" href="downstream-delivery-design.html#DSGN-A">DSGN-A</a> 里阶段的说法）</td>
+<td>按提交 <code>660a6b1</code> 逐条核对后改写：加上目录、包、tracker 的新规则，implement 的进度标记和「规格随代码交付」，「交接写在哪里」一列；spec-publish 从「链外」改为合并以后的一步；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条；加 <a class="id-ref" href="downstream-delivery-design.html#QUES-H">QUES-H</a>（标题和目录的名字）和 <a class="id-ref" href="downstream-delivery-design.html#QUES-I">QUES-I</a>（<a class="id-ref" href="downstream-delivery-design.html#DSGN-A">DSGN-A</a> 里阶段的说法）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -31,7 +31,7 @@ spec-write 和 spec-review 也在链上，但它们是 SDD 的交付物，任务
 
 - 每个已完成任务的 Verify 仍然成立。IMPL-A 到 IMPL-E 的 Verify 在 2026-12-25、提交 `660a6b1` 上都运行过，结果写在各任务里。
 - IMPL-F、IMPL-G、IMPL-H 各自做完，或者由用户决定不做。
-- 本 feature 的[未决问题清单](../design/downstream-delivery-design-skill-chain.md#open-questions)里没有 Blocking 写 yes 的问题。2026-12-25 时没有。
+- 本 feature 的[未决问题清单](../design/downstream-delivery-design.md#open-questions)里没有 Blocking 写 yes 的问题。2026-12-25 时没有。
 
 ## Execution order
 

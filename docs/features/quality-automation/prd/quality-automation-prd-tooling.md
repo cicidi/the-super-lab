@@ -14,7 +14,7 @@ last_verified: 2026-12-25
 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹；spec 指一个 feature 的那组规格文档。
 
 这些需求是 2026-12-25 按 commit `660a6b1` 的代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。
-这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 [design 的未决问题](../design/quality-automation-design-scope-and-risks.md#open-questions)里的 QUES-N。
+这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 [design 的未决问题](../design/quality-automation-design.md#open-questions)里的 QUES-N。
 
 ## Overview
 

@@ -83,7 +83,7 @@
 <td id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a></td>
 <td><a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-E">PRD-E</a></td>
 <td>design 里的每一条 <span class="lvl lvl--must">MUST</span> 规则都在清单里</td>
-<td><code>test_tst_a_registry.py</code> 的 <code>test_registry_holds_every_scanned_rule</code> 和 <code>test_every_part_of_the_two_designs_is_scanned</code>。CI 不跑这个文件（<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-C">QUES-C</a>）</td>
+<td><code>test_tst_a_registry.py</code> 的 <code>test_registry_holds_every_scanned_rule</code> 和 <code>test_every_part_of_the_two_designs_is_scanned</code>。CI 不跑这个文件（<a class="id-ref" href="../design/quality-automation-design.html#QUES-C">QUES-C</a>）</td>
 <td>通过 2026-12-25</td>
 </tr>
 <tr>
@@ -172,24 +172,24 @@
 </tr>
 <tr>
 <td id="TST-V"><a id="tst-v"></a><a class="id-ref" href="#TST-V">TST-V</a></td>
-<td>无。现在没有哪条需求要求它，它记录的是 <a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-B">QUES-B</a> 说的缺口</td>
+<td>无。现在没有哪条需求要求它，它记录的是 <a class="id-ref" href="../design/quality-automation-design.html#QUES-B">QUES-B</a> 说的缺口</td>
 <td>每个 feature 目录，不只是 SDD 的，都被某一道闸门检查</td>
 <td>没有测试；读闸门脚本</td>
-<td>不适用：现在没有需求要求它，等 <a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-B">QUES-B</a> 的回答</td>
+<td>不适用：现在没有需求要求它，等 <a class="id-ref" href="../design/quality-automation-design.html#QUES-B">QUES-B</a> 的回答</td>
 </tr>
 </tbody></table></div>
-<p>上面引用的未决问题在 <a href="../design/quality-automation-design-scope-and-risks.html#open-questions">design 的 Open Questions</a> 里。</p>
+<p>上面引用的未决问题在 <a href="../design/quality-automation-design.html#open-questions">design 的 Open Questions</a> 里。</p>
 <p>没有任何用例覆盖的：<code>score_eval.py</code>、<code>score_run.py</code>、<code>render_eval_report.py</code> 和 <code>check_l1_delta.py</code> 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；<code>run_gold_eval.py</code> 和 <code>judge_claude.py</code> 在命令行出错或超时时的行为；<a href="../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 整条命令；以及 <code>spec-site.yml</code> 这个 workflow 失败时的样子。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>运行机械闸门 <code>./tools/run_sdd_mechanical.sh</code>。它覆盖 <a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-H">TST-H</a>、<a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-S">TST-S</a> 和 <a class="id-ref" href="#TST-T">TST-T</a>，并通过它的三个 pytest 文件覆盖 <a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-N">TST-N</a>，以及 <a class="id-ref" href="#TST-P">TST-P</a> 里指纹的那一半。它在第一个失败处停下，所以修掉以后要再跑。</li>
-<li>用 <code>python3 -m pytest -q skills/spec-organize/tests</code> 跑其余的测试文件，补上 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-P">TST-P</a> 里计票的那一半。CI 不做这一步（<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-C">QUES-C</a>）。</li>
+<li>用 <code>python3 -m pytest -q skills/spec-organize/tests</code> 跑其余的测试文件，补上 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-P">TST-P</a> 里计票的那一半。CI 不做这一步（<a class="id-ref" href="../design/quality-automation-design.html#QUES-C">QUES-C</a>）。</li>
 <li>改了规格检查器以后，手工做 <a class="id-ref" href="#TST-D">TST-D</a>；改了判分、生成或可读性的脚本以后，手工做 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 <li>改了 workflow 或钩子以后，读文件做 <a class="id-ref" href="#TST-K">TST-K</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>。</li>
 <li>改了钩子以后，在一次性的克隆里手工试 <a class="id-ref" href="#TST-M">TST-M</a> 和 <a class="id-ref" href="#TST-O">TST-O</a>。有 <code>claude</code> 命令行时，<a class="id-ref" href="#TST-O">TST-O</a> 大约要 10 次模型调用。</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
-<p>有测试或有命令的用例都必须通过，门槛是 100%。 <a class="id-ref" href="#TST-K">TST-K</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a> 和 <a class="id-ref" href="#TST-U">TST-U</a> 没有自动测试，所以 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-M">PRD-M</a> 只靠读文件和手工运行来验证。 <a class="id-ref" href="#TST-V">TST-V</a> 不对应现在的任何需求，不算进门槛；<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-B">QUES-B</a> 有了回答以后，它要么对上一条新需求，要么删掉。</p>
+<p>有测试或有命令的用例都必须通过，门槛是 100%。 <a class="id-ref" href="#TST-K">TST-K</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a> 和 <a class="id-ref" href="#TST-U">TST-U</a> 没有自动测试，所以 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-M">PRD-M</a> 只靠读文件和手工运行来验证。 <a class="id-ref" href="#TST-V">TST-V</a> 不对应现在的任何需求，不算进门槛；<a class="id-ref" href="../design/quality-automation-design.html#QUES-B">QUES-B</a> 有了回答以后，它要么对上一条新需求，要么删掉。</p>
 <p>入口的门槛是「已提交的树上 0 个问题」，由入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-A">TST-A</a> 验证。</p>
 <h3 id="traceability">Traceability</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -198,11 +198,11 @@
 </tr></thead><tbody>
 <tr>
 <td><a class="id-ref" href="../prd/quality-automation-prd.html#PRD-A">PRD-A</a></td>
-<td>本 feature 不验证；auto-tdd 这个 skill 由 skill-factory 规定。入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-C">TST-C</a> 没有实现（<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-K">QUES-K</a>）</td>
+<td>本 feature 不验证；auto-tdd 这个 skill 由 skill-factory 规定。入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-C">TST-C</a> 没有实现（<a class="id-ref" href="../design/quality-automation-design.html#QUES-K">QUES-K</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a></td>
-<td><a class="id-ref" href="#TST-G">TST-G</a> 和 <a class="id-ref" href="#TST-L">TST-L</a> 覆盖机械案例和提交上的审查记录；「标成 <code>final</code> 之前过一遍审查」没有被验证（<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-J">QUES-J</a>）</td>
+<td><a class="id-ref" href="#TST-G">TST-G</a> 和 <a class="id-ref" href="#TST-L">TST-L</a> 覆盖机械案例和提交上的审查记录；「标成 <code>final</code> 之前过一遍审查」没有被验证（<a class="id-ref" href="../design/quality-automation-design.html#QUES-J">QUES-J</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-C">PRD-C</a></td>
@@ -246,11 +246,11 @@
 </tr>
 <tr>
 <td>PRD-F1</td>
-<td>入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-C">TST-C</a>，没有实现（<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-K">QUES-K</a>）</td>
+<td>入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-C">TST-C</a>，没有实现（<a class="id-ref" href="../design/quality-automation-design.html#QUES-K">QUES-K</a>）</td>
 </tr>
 <tr>
 <td>PRD-F2</td>
-<td>入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-C">TST-C</a>，没有实现（<a class="id-ref" href="../design/quality-automation-design-scope-and-risks.html#QUES-K">QUES-K</a>）</td>
+<td>入口的 <a class="id-ref" href="quality-automation-test-plan.html#TST-C">TST-C</a>，没有实现（<a class="id-ref" href="../design/quality-automation-design.html#QUES-K">QUES-K</a>）</td>
 </tr>
 <tr>
 <td>PRD-F3</td>

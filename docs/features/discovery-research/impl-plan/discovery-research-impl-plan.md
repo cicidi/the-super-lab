@@ -29,7 +29,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 
 - 每个已完成任务的 Verify 仍然成立。IMPL-A 到 IMPL-D 的 Verify 在 2026-12-25、提交 `660a6b1` 上都运行过，结果写在各任务里。
 - IMPL-E 和 IMPL-F 各自做完，或者由用户决定不做。
-- 本 feature 的[未决问题清单](../design/discovery-research-design-skill-chain.md#open-questions)里没有 Blocking 写 yes 的问题。2026-12-25 时没有。
+- 本 feature 的[未决问题清单](../design/discovery-research-design.md#open-questions)里没有 Blocking 写 yes 的问题。2026-12-25 时没有。
 
 ## Execution order
 

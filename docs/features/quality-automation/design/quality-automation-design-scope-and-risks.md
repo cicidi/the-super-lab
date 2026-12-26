@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # Quality Automation — 设计分篇：范围、共同做法和风险
 
 本篇是[设计入口](quality-automation-design.md)的一个分篇。
-它放的是和整个 feature 有关的内容：哪件事归哪个 feature 管、每个工具共同的做法、这些工具自己怎么被测试、缺点和风险，以及未决问题清单。
+它放的是和整个 feature 有关的内容：哪件事归哪个 feature 管、每个工具共同的做法、这些工具自己怎么被测试、缺点和风险。未决问题清单在[设计入口](quality-automation-design.md#open-questions)。
 讲具体工具的三个分篇是[规格检查](quality-automation-design-checks.md)、[评测](quality-automation-design-evaluation.md)和[闸门](quality-automation-design-gates.md)。
 
 本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的。是推断、不是直接从代码读到的话，句子里会写明「推断」。
@@ -107,7 +107,7 @@ PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。
 新的需求编号接着用字母，并跳过 F 和 N，这样新编号不会被看成旧编号的前半截。
 
 有子问题的 design 通常带一张「子问题归属」表，写明每个子问题由谁定。
-本 feature 每一件没定的事都是下面 Open Questions 表里的一行，每行有负责人，依据在这一行引用的条款里；SDD 允许用问题清单代替那张表（SDD 的 ARD-AY）。
+本 feature 每一件没定的事都是[设计入口的 Open Questions 表](quality-automation-design.md#open-questions)里的一行，每行有负责人，依据在这一行引用的条款里；SDD 允许用问题清单代替那张表（SDD 的 ARD-AY）。
 
 ## Alternatives Considered
 
@@ -145,29 +145,6 @@ PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。
 | MUST 清单的工具重写了手工改过的内容 | 手工设的标签被换掉（规格检查分篇的 DSGN-E） | 清单是已提交的文件，`git diff` 看得到改动，git 也能恢复 |
 | 一份新鲜的结论文件里记着「不通过」 | CI 仍然是绿的，因为闸门只比指纹 | `verify_gates.py` 和完整的 pytest 运行会在这上面失败，但它们都不在 CI 里（QUES-H） |
 
-## Open Questions
-
-quality-automation 这个 feature 的未决问题只有一张清单：[设计入口](quality-automation-design.md#open-questions)里的 QUES-A，加上下表的 QUES-B 到 QUES-O。别的文档链到这里，不抄。
-「阻塞」一栏写 no，意思是这个问题不挡住本 feature 这些文档的提交，也不挡住已经做完的任务（impl-plan 的 IMPL-A 到 IMPL-J）。
-格子里点了名的任务是 impl-plan 里的缺口任务，它要等这个问题有了回答才开始。
-
-| ID | 问题 | 目前的回答 | 负责人 | 阻塞 |
-|---|---|---|---|---|
-| QUES-B | 机械闸门和基线只检查 `docs/features/spec-driven-development`；对整棵树运行时又不检查每个 feature 的文档类型齐不齐。test-plan 入口要求已提交的树上 0 个问题。要不要让每个 feature 都被检查、都进基线？ | 未定。2026-12-25 用 `run_spec_checks.py --summary` 对五个顶层 feature 目录逐个运行，每个都是 0 个问题，所以现在加进闸门不会马上失败 | cicidi | no；IMPL-K 等它 |
-| QUES-C | CI 只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个，`tests/` 下的 5 个一个不跑。`test_tst_a_registry.py`、`test_tst_x_l1_delta.py`、`tests/test_check_skills.py` 这些都只能手工跑。这是有意的吗？ | 未定。`tools/verify_gates.py` 跑那 30 个，但没有闸门调用它 | cicidi | no；IMPL-L 等它 |
-| QUES-D | `ids` 检查不报 `PRD-F1` 这样的编号，而标准不允许。要不要让它报？本 feature 的五个这样的编号要不要换掉，并留一张新旧对照表？ | 未定。编号暂时原样保留。discovery-research 和 downstream-delivery 两个 feature 的 PRD 里也有这样的编号 | cicidi | no；IMPL-M 等它 |
-| QUES-E | 没有闸门运行 L1 内容检查（不调用模型）和可读性运行（调用模型）。L1 检查要不要进机械闸门或者某个钩子？ | 未定 | cicidi | no；IMPL-N 等它 |
-| QUES-F | `eval.yaml` 的大多数键，以及环境变量 `SDD_EVAL_REPO`，没有任何干活的工具读（评测分篇的 DSGN-J）。是让工具去读这个文件，还是把文件减到只剩被读的部分？ | 未定 | cicidi | no；IMPL-P 等它 |
-| QUES-G | SDD 的 test-plan 说生成的 spec 放在以运行命名的分支上，报告放在 `reports/<run_id>.html`，`run_id` 是日期加分支名。工具把两样都写到 `skills/spec-organize/tests/runs/` 下，`run_id` 是 UTC 时间；手册又写了第三个目录。哪个对？ | 未定。默认路径上的报告，`check_eval_reports.py` 看不到 | cicidi | no；IMPL-P 等它 |
-| QUES-H | CI 检查结论文件新不新鲜，不检查结论是不是通过。`score_eval.py` 要不要进机械闸门？ | 未定。按 commit `660a6b1`，所有结论都是通过 | cicidi | no；IMPL-O 等它 |
-| QUES-I | SDD 的 test-plan 写的评测里，有几部分没有工具：四种有坑的输入（那里的 TST-F）、外部参照里有问题的那个快照（那里的 TST-T）、对照 `gold/v1/annotations.yaml` 打分、建评测分支。这些是要补的缺口，还是本来就留给人做？ | 未定。手册为第一项写了手工流程 | cicidi | no；IMPL-P 等它 |
-| QUES-J | PRD-B 要求文档标成 `final` 之前过一遍 spec-review。没有任何东西盯着这个变化；钩子要求的是每次改 spec 的提交带一条审查记录，而记录可以是 `skipped by user`。PRD-B 要不要改写成实际执行的那条规则？ | 未定 | cicidi | no |
-| QUES-K | test-plan 入口的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现。是写一个，还是把这个用例搬到 skill-factory？ | 未定。`check_skills.py` 只查格式 | cicidi | no |
-| QUES-L | 2026-12-25 用 GitHub 的 API 查到 `master` 没有分支保护，仓库也没有 ruleset，所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？ | 现状已查到（闸门分篇的 DSGN-V）；是不是有意的：UNKNOWN，要问 cicidi | cicidi | no |
-| QUES-M | 判分的宽严由本机开关 `judge-strict` 决定，结论文件和指纹都不记录用的是哪一种（评测分篇的 DSGN-M）。要不要把开关的状态写进结论文件？ | 未定。这是核对代码时发现的，没有人提过 | cicidi | no |
-| QUES-N | 本 feature 的文档只写「怎么运行、挡住什么」，规则留在 SDD；PRD 工具分篇的 PRD-C 到 PRD-M 是按代码倒推写下的。这样分工、这些需求，用户确认过吗？ | UNKNOWN：没有找到会话或提交记着用户对这件事的决定。要问 cicidi；它和入口里的 QUES-A（这个 feature 要不要保留）是连着的。在 cicidi 确认之前，本 feature 的这些文档保持 `draft` | cicidi | no |
-| QUES-O | 仓库根目录的 `tests/` 下有五个测试文件，不在 SDD 的 ARD-Q 定的位置（`skills/<skill>/tests/`）。是有意放在那里，还是该搬？ | 未定。在 `docs/features/` 下搜这五个文件名，只找到用到它们的测试用例，没有找到解释这个位置的决定 | cicidi | no |
-
 ## Reversibility
 
 - 一个克隆里的钩子用 `git config --unset core.hooksPath` 关掉；用 `git commit --no-verify` 或 `git push --no-verify` 跳过一次。
@@ -182,3 +159,4 @@ quality-automation 这个 feature 的未决问题只有一张清单：[设计入
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建：DSGN-X、几个共同的章节，以及 QUES-B 到 QUES-O |
+| 0.2 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |

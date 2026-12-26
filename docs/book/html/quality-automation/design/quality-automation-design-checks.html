@@ -125,14 +125,15 @@
 </tbody></table></div>
 <p>从这张表可以推出四件事。</p>
 <p>第一，对一个 feature 目录运行，也会报出属于别的 feature 的问题，因为仓库级一组看的是整个仓库。 例如别的 feature 加了一篇文档却没有列进 <a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a>，每个 feature 的运行结果里都会出现一个 <code>index_book</code> 问题。</p>
-<p>第二，对整棵树运行时，不检查每个 feature 的文档类型齐不齐，因为这时目标是 <code>docs/features/</code>，不是某个 feature 目录。 一个缺 impl-plan 的 feature，只有单独检查它的目录时才会被报出来（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-B">QUES-B</a>）。</p>
+<p>第二，对整棵树运行时，不检查每个 feature 的文档类型齐不齐，因为这时目标是 <code>docs/features/</code>，不是某个 feature 目录。 一个缺 impl-plan 的 feature，只有单独检查它的目录时才会被报出来（<a class="id-ref" href="quality-automation-design.html#QUES-B">QUES-B</a>）。</p>
 <p>第三，<code>test_trace</code>（每条 PRD 需求都出现在 test-plan 的 Traceability 表里）和 <code>struck_links</code>（正文不能链到已划掉的决定）只对 SDD 这个 feature 运行。别的 feature 都没有这两项检查，本 feature 也没有。</p>
 <p>第四，仓库级一组永远查工具所在的仓库。用这一份工具去检查另一个仓库的目录，会把那个目录的逐文件问题和本仓库的仓库级问题混在一起。 这一条是从工具定位仓库的方式推断的，没有拿另一个仓库实际跑过。 SDD 打算让检查脚本随 skill 安装，每个仓库跑自己的那一份（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cp">SDD 的 ARD-CP</a>，还没做）。</p>
 <p>单个文件有两种特殊情况。 本地的翻译副本，文件名是 <code>&lt;名字&gt;.&lt;语言&gt;.md</code>，只查开头有没有写明原文是哪一篇。 辅助文件，也就是放在某个类型目录下、自己没有 <code>type:</code> 一行、被同一个 feature 的正式文档链接的 markdown 文件，只按它所在目录的行数上限查。</p>
 <p>有三个模块的行为值得单独说一句。</p>
-<p><code>size</code> 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算。Mermaid 是一种用文字画图的写法。 哪种代码块算流程图，由 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dh">SDD 的 ARD-DH</a> 和 document-standard 的 <a class="id-ref" href="quality-automation-design.html#DSGN-B">DSGN-B</a> 规定；<code>test_tst_b_fixtures.py</code> 里有 8 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。</p>
+<p><code>size</code> 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算；<code>## Open Questions</code> 一节里表格的行也不算（SDD 的 ARD-DJ）。Mermaid 是一种用文字画图的写法。 哪种代码块算流程图，由 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dh">SDD 的 ARD-DH</a> 和 document-standard 的 <a class="id-ref" href="quality-automation-design.html#DSGN-B">DSGN-B</a> 规定；<code>test_tst_b_fixtures.py</code> 里有 13 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。</p>
+<p><code>open_questions</code> 发现未决问题表不在入口 design 里时报错，比如在 design 的分篇里：清单要放在入口 design（SDD 的 ARD-DJ）。</p>
 <p><code>marks</code> 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果，写法由 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cy">SDD 的 ARD-CY</a> 规定。它只查已经写了的标记，没写标记的旧任务和旧用例不报。</p>
-<p><code>ids</code> 只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>，而且只在它加粗写在行首或者在表格第一格时才报。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-D">QUES-D</a>）。</p>
+<p><code>ids</code> 只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>，而且只在它加粗写在行首或者在表格第一格时才报。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="quality-automation-design.html#QUES-D">QUES-D</a>）。</p>
 <p><a href="../../../../../skills/spec-organize/tests/checks/README.md"><code>skills/spec-organize/tests/checks/README.md</code></a> 列了 32 个检查模块里的 24 个。 没列的 8 个是 <code>book</code>、<code>build_version</code>、<code>figures</code>、<code>figure_tree</code>、<code>publish_nav</code>、<code>registry_provenance</code>、<code>research</code> 和 <code>test_trace</code>。以目录里实际有的文件为准。</p>
 <h4 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — <span class="lvl lvl--must">MUST</span> 清单的工具</h4>
 <p><span class="lvl lvl--must">MUST</span> 清单（代码里叫 registry）是 <a href="../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a> 这个文件。 它列出 SDD 各篇 design 里的每一条 <span class="lvl lvl--must">MUST</span> 规则，每条有编号、出处的行号、原文，以及由谁判断：检查模块（<code>method: python</code>）还是语言模型（<code>method: llm</code>）。 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-A">TST-A</a>）。 2026-12-25 运行 <a href="../../../../../tools/must_registry_coverage.py"><code>tools/must_registry_coverage.py</code></a>，清单有 66 条：20 条由检查模块判断，46 条由模型判断。 有五个工具保持它前后一致，这是 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-E">PRD-E</a>。</p>
@@ -181,7 +182,7 @@
 </tbody></table></div>
 <p>前三个在机械闸门里跑。后两个在 design 改了以后由人手工跑，SDD 的 test-plan 把这件事写成那里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-M">TST-M</a>。 出处工具和扫描器需要 PyYAML；统计工具会启动扫描器，所以也需要。另外两个只需要 Python 3。 前两个工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：把一条规则的模块名改成不存在的名字，覆盖工具打印 <code>unknown check modules:</code> 并以 1 退出；把一条规则的出处行号加一，出处工具打印 <code>drifted</code> 并以 1 退出。</p>
 <p>扫描器的规则是：原文没变的规则保留原来的编号、<code>method</code> 和 <code>check</code>；新规则拿下一个没用过的字母，<code>method</code> 是 <code>llm</code>。 打标签的工具会覆盖每条规则的 <code>method</code> 和 <code>check</code>：一个人手工设的、任何模式都产生不了的标签，会被换成 <code>llm</code> 和空的 <code>check</code>。 这两个工具都重写一个已提交的文件，所以提交前要用 <code>git diff</code> 看一遍结果。</p>
-<p>design 里新加一行 <span class="lvl lvl--must">MUST</span> 规则而没有进清单，机械闸门不会失败：统计工具能看出来，但它的退出码永远是 0。 能让它失败的是测试 <a href="../../../../../skills/spec-organize/tests/test_tst_a_registry.py"><code>skills/spec-organize/tests/test_tst_a_registry.py</code></a>（commit <code>4a982a7</code> 加的）：它把清单和一次新的扫描两边对比，多一条少一条都失败，还确认 document-standard 和 pipeline 两个子 feature 的每篇 design 分篇都在扫描范围里。 这个测试不在机械闸门跑的三个测试文件里，所以 CI 不跑它（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-C">QUES-C</a>）。 2026-12-25 运行：清单 66 条，扫描到的候选行也是 66 条，测试通过。</p>
+<p>design 里新加一行 <span class="lvl lvl--must">MUST</span> 规则而没有进清单，机械闸门不会失败：统计工具能看出来，但它的退出码永远是 0。 能让它失败的是测试 <a href="../../../../../skills/spec-organize/tests/test_tst_a_registry.py"><code>skills/spec-organize/tests/test_tst_a_registry.py</code></a>（commit <code>4a982a7</code> 加的）：它把清单和一次新的扫描两边对比，多一条少一条都失败，还确认 document-standard 和 pipeline 两个子 feature 的每篇 design 分篇都在扫描范围里。 这个测试不在机械闸门跑的三个测试文件里，所以 CI 不跑它（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>）。 2026-12-25 运行：清单 66 条，扫描到的候选行也是 66 条，测试通过。</p>
 <p>检查模块 <code>registry_provenance</code> 也读清单，它由规格检查器在仓库级一组里运行：确认每条规则的出处能找到，并且大部分规则来自 document-standard design 的契约条款。</p>
 <h4 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 反例、正例和它们的目录核对</h4>
 <p>这里的样例（代码里叫 fixture）指为了测试而保留的一小棵文档目录。 反例故意违反一条规则，对应的检查必须把它报出来。正例是对的，任何检查都不能报它。 用例本身由 SDD 的 test-plan 规定（那里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-B">TST-B</a>）。 下面的工具证明 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-D">PRD-D</a>：没有一个它查得出来的样例，就不信任一个检查模块。</p>
@@ -223,7 +224,7 @@
 </tr>
 </tbody></table></div>
 <p>样例目录在 <code>skills/spec-organize/tests/fixtures/</code> 下。 这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-25 运行的。 33 和 30 两个数字不一样，是因为 33 个反例里有 4 个共用 <code>figures/</code> 这一个目录。 三个核对工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：各加一个没登记的目录，三个工具都以 1 退出并说出多的是哪个目录。</p>
-<p>有两点容易漏看。 正例的核对工具比的是它自己写死的名单，不是 <code>fixtures/README.md</code> 的文字，所以那个文件写错了也不会失败。 有 8 个检查模块在 <code>fixtures/neg/</code> 下没有目录：<code>book</code>、<code>build_version</code>、<code>marks</code>、<code>publish_nav</code>、<code>registry_provenance</code>、<code>research</code>、<code>struck_links</code> 和 <code>test_trace</code>。 它们的坏样例是在 pytest 文件里现造的：<code>marks</code> 和 <code>registry_provenance</code> 的在 <code>test_checks.py</code>，这个文件在机械闸门里跑；其余的在 <code>test_gates.py</code>、<code>test_build_version.py</code>、<code>test_research_checks.py</code>、<code>test_report_type.py</code> 和 <code>test_struck_links.py</code>，CI 不跑这几个文件（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-C">QUES-C</a>）。 SDD 的 test-plan 要求每个检查至少有一个反例目录；没有工具会发现一个检查模块缺反例目录。</p>
+<p>有两点容易漏看。 正例的核对工具比的是它自己写死的名单，不是 <code>fixtures/README.md</code> 的文字，所以那个文件写错了也不会失败。 有 8 个检查模块在 <code>fixtures/neg/</code> 下没有目录：<code>book</code>、<code>build_version</code>、<code>marks</code>、<code>publish_nav</code>、<code>registry_provenance</code>、<code>research</code>、<code>struck_links</code> 和 <code>test_trace</code>。 它们的坏样例是在 pytest 文件里现造的：<code>marks</code> 和 <code>registry_provenance</code> 的在 <code>test_checks.py</code>，这个文件在机械闸门里跑；其余的在 <code>test_gates.py</code>、<code>test_build_version.py</code>、<code>test_research_checks.py</code>、<code>test_report_type.py</code> 和 <code>test_struck_links.py</code>，CI 不跑这几个文件（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>）。 SDD 的 test-plan 要求每个检查至少有一个反例目录；没有工具会发现一个检查模块缺反例目录。</p>
 <h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 真实目录的基线</h4>
 <p><a href="../../../../../tools/tst_g_real_tree.py"><code>tools/tst_g_real_tree.py</code></a> 守着 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-G">PRD-G</a>。 基线指一份已提交的预期数字。它读 <a href="../../../../../skills/spec-organize/tests/tst_g_baselines.txt"><code>skills/spec-organize/tests/tst_g_baselines.txt</code></a>，这个文件每行是一个路径和这个路径预期的 <span class="lvl lvl--must">MUST</span> 问题个数。 对每一行，它用 <code>--summary</code> 对这个路径运行规格检查器，再比较个数。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -255,7 +256,7 @@
 <td>机械闸门，以及经由它的 CI。</td>
 </tr>
 </tbody></table></div>
-<p>按 commit <code>660a6b1</code>，基线只有一行：<code>docs/features/spec-driven-development</code>，0 个问题。 别的顶层 feature 目录都没有行，它们的问题不受这道闸管（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-B">QUES-B</a>）。</p>
+<p>按 commit <code>660a6b1</code>，基线只有一行：<code>docs/features/spec-driven-development</code>，0 个问题。 别的顶层 feature 目录都没有行，它们的问题不受这道闸管（<a class="id-ref" href="quality-automation-design.html#QUES-B">QUES-B</a>）。</p>
 <p>个数里包含 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 的仓库级一组。所以像 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 的第一点说的那样，别的 feature 的一篇文档没有列进 <a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a>，SDD 目录的个数就会涨，一次完全没碰 SDD 目录的改动也可能让闸门在这个工具上失败。 办法是在同一次提交里把这篇文档列进 INDEX，文档标准本来就这样要求。 给别的 feature 补 INDEX 行不会让判分的结论过期，因为判分的语料只收 INDEX 里讲 SDD 的行（评测分篇的 <a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-M">DSGN-M</a>）。 个数比基线少也算失败：2026-12-25 在仓库的一份临时副本里把基线改成比实际多 1，工具以 1 退出。</p>
 <p>SDD 的 test-plan 里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-G">TST-G</a> 要的比这个工具做的多：它还要拿 spec-review 报出来的问题和检查的结果对比。这一步没有工具，SDD 的 test-plan 把那个用例的结果写成没跑。</p>
 <h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — spec-review 案例的检查</h4>
@@ -289,10 +290,10 @@
 </tr>
 <tr>
 <td>挡住什么</td>
-<td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-E">QUES-E</a>）。</td>
+<td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它（<a class="id-ref" href="quality-automation-design.html#QUES-E">QUES-E</a>）。</td>
 </tr>
 </tbody></table></div>
-<p>它报两种情况：一个以编号开头的标题（例如 <code>### DSGN-C</code>）在旧版本的文件里有、现在没了；一个文件里含 <span class="lvl lvl--must">MUST</span> 字样的行比以前少。 如果两个版本之间，某篇 decision-history 新加的行里提到了这个编号或这个文件，就不算问题。 <code>raw/</code> 下的文件不看。整篇被删掉的文档，算它的标题全丢了。 它的测试是 <a href="../../../../../skills/spec-organize/tests/test_tst_x_l1_delta.py"><code>skills/spec-organize/tests/test_tst_x_l1_delta.py</code></a>，5 个测试 2026-12-25 运行通过；CI 不跑这个文件（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-C">QUES-C</a>）。</p>
+<p>它报两种情况：一个以编号开头的标题（例如 <code>### DSGN-C</code>）在旧版本的文件里有、现在没了；一个文件里含 <span class="lvl lvl--must">MUST</span> 字样的行比以前少。 如果两个版本之间，某篇 decision-history 新加的行里提到了这个编号或这个文件，就不算问题。 <code>raw/</code> 下的文件不看。整篇被删掉的文档，算它的标题全丢了。 它的测试是 <a href="../../../../../skills/spec-organize/tests/test_tst_x_l1_delta.py"><code>skills/spec-organize/tests/test_tst_x_l1_delta.py</code></a>，5 个测试 2026-12-25 运行通过；CI 不跑这个文件（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -303,6 +304,11 @@
 <td>0.1</td>
 <td>2026-12-25</td>
 <td>新建，<a class="id-ref" href="#DSGN-C">DSGN-C</a> 到 <a class="id-ref" href="#DSGN-I">DSGN-I</a></td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-25</td>
+<td><code>size</code> 不算未决问题表的行；<code>open_questions</code> 报不在入口 design 里的未决问题表（SDD 的 ARD-DJ）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -9,7 +9,7 @@ last_verified: 2026-12-25
 
 # Discovery & Research Skills — skill 链（Design 分篇）
 
-本篇是 [discovery-research design](discovery-research-design.md) 的一个分篇（part）。13 个必备章节的标题都在入口文件里；其中 Open Questions 一节，入口文件只留一句链接，表在本篇末尾。
+本篇是 [discovery-research design](discovery-research-design.md) 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（[Open Questions](discovery-research-design.md#open-questions)）。
 本篇只回答一个问题，单个 skill 的规格都不回答它：规格（spec）还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。
 
 skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。
@@ -153,22 +153,10 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | PRD-F4：domain-modeling 维护术语表 `CONTEXT.md` | 做到（`import-skills/domain-modeling/SKILL.md` 的 Update CONTEXT.md inline 一节） | 没有 |
 | PRD-N1：skill 能干净地复制到别的项目 | 安装方式已经变了：Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。这条需求现在指什么是 UNKNOWN（QUES-C） | 本 feature 没有。安装由 [skill-factory test plan](../../skill-factory/test-plan/skill-factory-test-plan.md) 的 TST-H、TST-I、TST-S 检查 |
 
-## Open Questions
-
-这张表是 discovery-research 这个 feature 唯一的未决问题清单。Blocking 一列写 yes，表示这个问题不解决，就不能为本 feature 写实现计划、测试计划和开工单。
-spec-ticket 开工单之前只读入口文件的表，读不到这一张；这件事记在 [downstream-delivery 的 QUES-F](../../downstream-delivery/design/downstream-delivery-design-skill-chain.md#open-questions)。
-
-| ID | Question | Answer so far | Owner | Blocking |
-|---|---|---|---|---|
-| QUES-A | PRD-F1 和第一条用户故事要 wayfinder「读入杂乱的材料、把对话对应到文档」，wayfinder 两样都不做。这条需求是保留、改写，还是移到 spec-ingest？ | wayfinder 把待定的问题记成 tracker 上的 issue。把对话或本地文件分拣成规格条目是 spec-ingest 做的事，它属于 downstream-delivery。要问用户选哪一种 | cicidi | no |
-| QUES-B | PRD 的 Overview 说这些 skill 都在 `skills/` 下，并且没有提 prototype。现在 wayfinder 和 domain-modeling 在 `import-skills/` 下，链上还用到 prototype（DSGN-C）。PRD 要不要跟着改？ | 目录是 2026-12-14 分开的（[skill-factory 的 ARD-G](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-g)）。prototype 从导入起就是 wayfinder 的 prototype 接口的默认实现（prototype 的 decision-history 的 ARD-D）。要用户决定 PRD 改不改 | cicidi | no |
-| QUES-C | PRD-N1 要求 skill「能干净地复制到别的项目」。现在 skill 由 walter-worker 安装，不再由人复制。这条需求是改成「能作为 plugin 安装」，还是仍然要求手工复制也能用？ | UNKNOWN。本仓库有静态检查：`tools/check_skills.py` 查 skill 引用的路径在包里存在，并且不跨包。把这几个 skill 手工复制进另一个项目再运行，没有找到这样的测试或记录。要问用户这条需求现在的意思 | cicidi | no |
-| QUES-D | discovery-research 还要不要作为一个独立的 feature 留着？ | 没有定。每一次交接都已经写在 skill 文件里，调用关系也在 skill catalog 的 DSGN-AH 里；本篇只是把它们连起来。相邻的 downstream-delivery 在 2026-11-24 定过「原地改写，不删除」（spec-ingest 的 decision-history 的 ARD-N），那次没有说到本 feature 的去留。要问用户 | cicidi | no |
-| QUES-E | 用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？ | `INTERVIEW.md` 的 Phase A3 只说问用户要不要接着写设计或开始实现，没有点名任何 skill。spec-ingest 的 `SKILL.md` 说它接收「已经有结论的对话」，所以它可以接；这是推断，两个文件都没有写这次交接。要问用户：要不要在 `INTERVIEW.md` 里写明交给 spec-ingest | cicidi | no |
-
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 的 skill 文件写出 |
 | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
+| 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |

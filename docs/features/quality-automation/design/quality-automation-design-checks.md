@@ -93,8 +93,10 @@ SDD 打算让检查脚本随 skill 安装，每个仓库跑自己的那一份（
 
 有三个模块的行为值得单独说一句。
 
-`size` 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算。Mermaid 是一种用文字画图的写法。
-哪种代码块算流程图，由 [SDD 的 ARD-DH](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dh) 和 document-standard 的 DSGN-B 规定；`test_tst_b_fixtures.py` 里有 8 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。
+`size` 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算；`## Open Questions` 一节里表格的行也不算（SDD 的 ARD-DJ）。Mermaid 是一种用文字画图的写法。
+哪种代码块算流程图，由 [SDD 的 ARD-DH](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dh) 和 document-standard 的 DSGN-B 规定；`test_tst_b_fixtures.py` 里有 13 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。
+
+`open_questions` 发现未决问题表不在入口 design 里时报错，比如在 design 的分篇里：清单要放在入口 design（SDD 的 ARD-DJ）。
 
 `marks` 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果，写法由 [SDD 的 ARD-CY](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cy) 规定。它只查已经写了的标记，没写标记的旧任务和旧用例不报。
 
@@ -224,3 +226,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，DSGN-C 到 DSGN-I |
+| 0.2 | 2026-12-25 | `size` 不算未决问题表的行；`open_questions` 报不在入口 design 里的未决问题表（SDD 的 ARD-DJ） |

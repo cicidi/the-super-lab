@@ -110,6 +110,7 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | 本机的功能开关 | SDD 的 [ARD-DF](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-df) | 评测分篇的 DSGN-K 和 DSGN-M |
 | 判分用哪个模型、怎么调用 | SDD 的 [ARD-DG](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dg) | 评测分篇的 DSGN-M 和 DSGN-Q |
 | 流程图代码和行数上限 | SDD 的 [ARD-DH](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dh) | 规格检查分篇的 DSGN-D |
+| 未决问题清单放哪里、算不算行数 | SDD 的 [ARD-DJ](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dj) | 规格检查分篇的 DSGN-D |
 | skill 检查脚本，以及它进 CI 和 `pre-commit` 钩子 | skill-builder 的 [ARD-K](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k) 和 [ARD-L](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-l) | 闸门分篇的 DSGN-W 和 DSGN-S |
 | skill 检查脚本后来加的检查项 | skill-builder 的 [ARD-M](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m) 和 [ARD-N](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)；skill-factory 的 [ARD-I](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-i) 和 [ARD-J](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j) | 闸门分篇的 DSGN-W |
 
@@ -118,3 +119,4 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建：ARD-A 到 ARD-E，以及一张别处定下的决定的对照表 |
+| 0.2 | 2026-12-25 | 对照表加一行：SDD 的 ARD-DJ |

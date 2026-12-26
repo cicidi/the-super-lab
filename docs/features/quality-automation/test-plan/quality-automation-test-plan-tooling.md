@@ -46,7 +46,7 @@ last_verified: 2026-12-25
 | TST-U | PRD-M | design 的「谁写什么」那张表以外的工具，不改任何文件 | 没有测试 | 未跑 |
 | TST-V | 无。现在没有哪条需求要求它，它记录的是 QUES-B 说的缺口 | 每个 feature 目录，不只是 SDD 的，都被某一道闸门检查 | 没有测试；读闸门脚本 | 不适用：现在没有需求要求它，等 QUES-B 的回答 |
 
-上面引用的未决问题在 [design 的 Open Questions](../design/quality-automation-design-scope-and-risks.md#open-questions) 里。
+上面引用的未决问题在 [design 的 Open Questions](../design/quality-automation-design.md#open-questions) 里。
 
 没有任何用例覆盖的：`score_eval.py`、`score_run.py`、`render_eval_report.py` 和 `check_l1_delta.py` 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；`run_gold_eval.py` 和 `judge_claude.py` 在命令行出错或超时时的行为；`tools/verify_gates.py` 整条命令；以及 `spec-site.yml` 这个 workflow 失败时的样子。
 
