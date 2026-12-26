@@ -9,6 +9,7 @@
 - Delivery within 30 days is a wish, as in the pack; the end of December is the limit.
 - The delivery area and the objection to Pro Max now name their source. Terms are explained.
 - Every unknown has a row in the open questions (QUES-G to QUES-N are new). ARD-F records that the user places the order. Two test cases (TST-I, TST-J) were missing.
+- The user story about the cap follows DSGN-A, the design links the PRD's Out of Scope list, and SIM is explained.
 - A task whose question is still open is not done, and the AppleCare+ reminder is set after the order.
 
 Its facts were compared with `../context.md`. One reading goes further than the pack: ARD-F gives up automatic ordering because the requirement leaves payment out. What the pack does not say is written as an open question or `未提供`.

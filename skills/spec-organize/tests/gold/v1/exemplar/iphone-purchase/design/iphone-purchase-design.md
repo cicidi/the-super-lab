@@ -14,7 +14,7 @@ state: draft
 
 ## User Stories
 
-作为用户，我希望先看到在 USD 1,200 内含税总价的可下单候选，并知道为什么标准版、Plus 或 Pro 被选中或排除。作为用户，我希望下单前看到存储、成色、渠道、双卡、退货和到货的核对结果，避免买到不能用的机器。作为预算守门人的妻子，希望任何超过 USD 1,200 的方案被直接拒绝。作为需要保留 T-Mobile 号码的用户，希望 eSIM 迁移和实体 SIM 双卡在下单前被确认。
+作为用户，我希望先看到在 USD 1,200 内含税总价的可下单候选，并知道为什么标准版、Plus 或 Pro 被选中或排除。作为用户，我希望下单前看到存储、成色、渠道、双卡、退货和到货的核对结果，避免买到不能用的机器。作为预算守门人的妻子，希望延后 AppleCare+ 以后仍超过 USD 1,200 的方案被拒绝。作为需要保留 T-Mobile 号码的用户，希望 eSIM 迁移和实体 SIM 双卡在下单前被确认。
 
 ## Implementation Decisions
 
@@ -40,7 +40,7 @@ state: draft
 
 ## Out of Scope
 
-真实支付 API 集成、自动下单、未核实型号参数、Marketplace 个人卖家、价格预测、未经查询的 Trade-In 金额估算不在本设计范围。实际下单由用户按清单执行。
+范围外的事和 PRD 的 [Out of Scope](../prd/iphone-purchase-prd.md#out-of-scope) 一样。实际下单由用户按清单执行。
 
 ## Further Notes
 
@@ -67,7 +67,7 @@ state: draft
 
 ### 术语
 
-lineup 指 Apple 当期官方在售机型集合。硬上限指含税结账总价不可超过 USD 1,200。eSIM 指嵌入式 SIM，不需要插卡即可使用运营商号码。Marketplace 指平台上的第三方个人卖家。Trade-In 指旧机抵扣回收。Amazon 自营指 Amazon 自己卖的商品，不是平台上别的卖家的。UNKNOWN 表示上下文包未提供且尚未核实。
+lineup 指 Apple 当期官方在售机型集合。硬上限指含税结账总价不可超过 USD 1,200。SIM 是手机里存放运营商号码的小卡，实体 SIM 是插进机身的那张。eSIM 指嵌入式 SIM，不需要插卡即可使用运营商号码。Marketplace 指平台上的第三方个人卖家。Trade-In 指旧机抵扣回收。Amazon 自营指 Amazon 自己卖的商品，不是平台上别的卖家的。UNKNOWN 表示上下文包未提供且尚未核实。
 
 上下文包指事先写好的模拟用户回答，本 feature 的用户事实都出自它。SKU 指商店里可以单独下单的一种具体商品。官翻指 Apple 官方翻新后再出售的机器。运营商认证二手指运营商检查过再出售的二手机。AppleCare+ 是 Apple 的付费保修服务。iCloud 是 Apple 的网上存储空间。Plus、Pro 和 Pro Max 是 iPhone 的型号名；当期有哪些型号、价格多少，见 QUES-A。「17 Duo」是一个还没有核实的传闻机型名。T-Mobile 是美国的手机运营商。Costco 是美国的会员制超市。Face ID 是 iPhone 的人脸解锁，Apple Pay 是 Apple 的手机支付。双卡指一台手机同时用实体 SIM 和 eSIM 两个号码。
 

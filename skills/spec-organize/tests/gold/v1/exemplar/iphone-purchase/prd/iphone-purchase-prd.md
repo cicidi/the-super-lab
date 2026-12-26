@@ -38,7 +38,7 @@ state: draft
 
 ## Out of Scope
 
-真实支付 API 集成、自动下单机器人、未核实型号参数或传闻、Marketplace 个人卖家、价格预测、以及未经查询的 Trade-In 金额估算不在本 feature 范围内。
+真实支付 API 集成、自动下单、未核实型号参数或传闻、Marketplace 个人卖家、价格预测、以及未经查询的 Trade-In 金额估算不在本 feature 范围内。
 
 ## Resources Needed
 
