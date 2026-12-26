@@ -40,20 +40,23 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 **DSGN-A 五个阶段。** 顺序是：Phase 0 图片转文字、Phase 1 三路调研、Phase 1b 汇总、Phase 2 反方辩论、Phase 3+4 写 HTML、Phase 5 整理文件（PRD-A）。
 题目不限；同一套流程用于任何题目（ARD-J）。
 
-**DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字就跳过（PRD-H）。
+**DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（PRD-H）。
 命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
 `${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时，改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（PRD-L）。
-每个数据都要附 URL 出处，关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。
+SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（QUES-C）。
+每个数据都要附 URL 出处，关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。漏截的图派回去补一次，还是截不到就留链接并写明没有截图。
 三个 agent 的原始结果分别写到 `raw/agent-*-output.md`。
 
 **DSGN-D Phase 1b：汇总。** 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（PRD-B）。
 产出两个文件：`research/` 下的调研文档，和列出全部出处的 `.evidence.md`。
+没有出处的数据再找一次；还是没有，就不写进调研文档，只在 `.evidence.md` 里记成没有出处。
 
 **DSGN-E Phase 2：反方辩论。** 另派一个 agent 扮演反方，逐条反驳主要结论（PRD-D）。
 它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。
+哪个论断找不到外部反例，就按数据的局限写一条反方意见，并写明没有找到外部证据。
 记录写到 `raw/advocate-discussion/`（ARD-H）。
 
 **DSGN-F Phase 3+4：文字稿。** 一个 agent 把调研和辩论写成一个 HTML（PRD-F、ARD-H）。
@@ -62,21 +65,23 @@ A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势�
 
 **DSGN-G 配图和审图。** 每个主要段落找一张真实照片当配图，不用插画或 logo（PRD-J、ARD-F）。
 用 Playwright 打开单张图片的地址，只截 `img` 元素，存为 `screenshots/video-<段落名>.png` 并记下出处。
-截完后另派一个子 agent 逐张审核：切不切题、够不够具体、可不可信、能不能当视频画面；不合格就换关键词重找（PRD-K、ARD-E）。
-全文至少 5 到 7 张图。
+截完后另派一个子 agent 逐张审核：切不切题、够不够具体、可不可信、能不能当视频画面；四问有一问不过就是不合格，换关键词重找，不合格的图不放进 HTML（PRD-K、ARD-E、QUES-E）。
+每个主要段落一张，全文至少 5 张（QUES-D）。每段最多搜 3 次；还是不够就用现有的图，交付时告诉用户哪些段落没有图。
 
-**DSGN-H 图表。** agent 看数据的形状选图表：时间序列用折线图，排名用柱状图，占比用环形图，地区数据用带色条的表格（PRD-A、ARD-J）。
+**DSGN-H 图表。** agent 看数据的形状选图表：时间序列用折线图，排名用柱状图，占比用环形图，地区数据用带色条的表格（PRD-A、ARD-J）。对不上任何一种形状的数据用普通表格，不硬套图表。
 图表一律用 Chart.js，并带 1 秒的入场动画（PRD-F）。
 
 **DSGN-I 主题。** 默认用 scatterbrain 主题：暖色纸张底、软木板背景、便利贴样式的段落、拍立得样式的截图（PRD-I、ARD-G）。
 SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标题。
 
 **DSGN-J Phase 5：整理文件。** 所有产物放在 `docs/features/<topic>/` 下，HTML 存为 `prd/presentation.html`（PRD-F、PRD-G、ARD-D）。
-SKILL.md 要求文件位置符合 spec-organize 的约定，即 SPEC-STANDARD.md（ARD-C）。最后在 INDEX.md 里加一条。
-这个目录结构和 SPEC-STANDARD.md 是否一致，见 QUES-B。
+文件位置以 SKILL.md 的 Phase 5 目录树为准，它在 SPEC-STANDARD.md 之外多出几个文件夹（QUES-B、ARD-C）。最后在 INDEX.md 里加一条。
+放错的文件移到目录树的位置；那里已经有别的文件时，两个都不动，把路径告诉用户。
 
 **DSGN-K 质量门。** 三个调研 agent 必须并行，全部完成后才汇总（PRD-C）。
 每个数据必须有出处；每个主要结论至少有一条反方意见；HTML 必须有效、手机上能读，文字稿要读出声来检查是否口语（PRD-B、PRD-D、PRD-E）。
+哪一项不过就改哪一项再查；同一项改过 3 次还不过，就停下告诉用户，不说已经完成。
+完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。
 
 **DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，规格所在的子 feature 名是 `youtube-research`（ARD-A）。
 两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 撞车（document-standard 的 DSGN-K 命名规则）。
@@ -102,7 +107,7 @@ flowchart TD
   txt{"是否已经有文字<br/>（调研文档、笔记）？"}
   skip["整个 Phase 0 跳过"]
   toP1(["转到：Phase 1"])
-  open(["SKILL.md 没有写"])
+  bare["只有题目：Phase 0 也跳过，<br/>从题目直接开始调研"]
   start --> imgs
   imgs -->|"是"| inst
   imgs -->|"否"| txt
@@ -112,8 +117,9 @@ flowchart TD
   ocrRepo --> first
   first --> toP1
   txt -->|"是"| skip
-  txt -->|"否（没有写）"| open
+  txt -->|"否，只有题目"| bare
   skip --> toP1
+  bare --> toP1
 ```
 
 ### Phase 1：深度调研
@@ -131,7 +137,7 @@ flowchart TD
   waitAll["等 3 个 agent 都做完，<br/>再开始汇总"]
   shots{"关键的数据图表是否都截了图，<br/>而不只是给了链接？"}
   toP1b(["转到：Phase 1b"])
-  open(["SKILL.md 没有写"])
+  retake["派回对应的 agent 补截一次；<br/>还是截不到，就留链接，<br/>并写明没有截图"]
   start --> launch
   launch --> rules
   rules --> agA
@@ -144,7 +150,8 @@ flowchart TD
   waitAll --> allDone
   allDone -->|"是"| shots
   shots -->|"是"| toP1b
-  shots -->|"否（没有写）"| open
+  shots -->|"否"| retake
+  retake --> toP1b
 ```
 
 ### Phase 1b：汇总调研
@@ -163,7 +170,7 @@ flowchart TD
   b5["5. 写 research/DATE-TOPIC-research.md<br/>（干净、有结构的调研文档）和<br/>research/DATE-TOPIC-research.evidence.md<br/>（全部出处 URL，带注解）"]
   cited{"调研里的每个数据<br/>是否都有出处 URL？"}
   toP2(["转到：Phase 2"])
-  open(["SKILL.md 没有写"])
+  nosrc["再找一次出处；还是没有，<br/>就从调研文档里拿掉这个数据，<br/>在 evidence 文件里记成没有出处"]
   start --> run
   run --> b1
   b1 --> b2
@@ -175,7 +182,8 @@ flowchart TD
   b4 --> b5
   b5 --> cited
   cited -->|"是"| toP2
-  cited -->|"否（没有写）"| open
+  cited -->|"否"| nosrc
+  nosrc --> toP2
 ```
 
 ### Phase 2：反方辩论
@@ -191,14 +199,15 @@ flowchart TD
   counter{"每个主要论断是否至少<br/>有一条反方意见？"}
   d4["4. 写 raw/advocate-discussion/<br/>DATE-advocate-debate.md"]
   toP34(["转到：Phase 3+4"])
-  open(["SKILL.md 没有写"])
+  limit["给缺的论断按数据的局限<br/>写一条反方意见，并写明<br/>没有找到外部证据"]
   start --> launch
   launch --> d1
   d1 --> d2
   d2 --> d3
   d3 --> counter
   counter -->|"是"| d4
-  counter -->|"否（没有写）"| open
+  counter -->|"否"| limit
+  limit --> d4
   d4 --> toP34
 ```
 
@@ -274,9 +283,13 @@ flowchart TD
   verdict{"对这张图交回的是什么？"}
   fail["建议一个别的搜索词，<br/>然后重新截图"]
   more{"还有下一张图要审吗？"}
-  min{"全文是否至少有<br/>5 到 7 张配图？"}
+  min{"是否每个主要段落都有一张通过的图，<br/>而且全文至少 5 张？"}
   toChart(["转到：Phase 3+4 选图表"])
-  open(["SKILL.md 没有写"])
+  tries{"这一段已经搜过 3 次图了吗？"}
+  noPic["这一段不放图，记下段落名"]
+  left{"还有没搜满 3 次的段落吗？"}
+  toFind(["转到：Phase 3+4 找配图<br/>（只找这些段落）"])
+  tell["用现有的图继续；交付时告诉用户<br/>哪些段落没有图、全文有几张"]
   start --> launch
   launch --> r1
   r1 --> r2
@@ -289,13 +302,19 @@ flowchart TD
   genNo --> r3
   r3 --> r4
   r4 --> verdict
-  verdict -->|"PASS 和理由"| more
-  verdict -->|"FAIL 和理由"| fail
+  verdict -->|"四问都过：<br/>PASS 和理由"| more
+  verdict -->|"有一问不过：<br/>FAIL 和理由"| tries
+  tries -->|"否"| fail
+  tries -->|"是"| noPic
+  noPic --> more
   fail --> r1
   more -->|"是"| r1
   more -->|"否"| min
   min -->|"是"| toChart
-  min -->|"否（没有写）"| open
+  min -->|"否"| left
+  left -->|"是"| toFind
+  left -->|"否"| tell
+  tell --> toChart
 ```
 
 ### Phase 3+4：选图表
@@ -314,7 +333,7 @@ flowchart TD
   table["带色条的格式化表格"]
   anim["所有图表都用 Chart.js，并带动画<br/>（duration 1000 毫秒，<br/>easing easeOutQuart）"]
   toDesign(["转到：Phase 3+4 设计系统和输出"])
-  open(["SKILL.md 没有写"])
+  plain["普通表格，不硬套图表"]
   start --> exam
   exam --> shape
   shape -->|"时间序列<br/>（日期和数值）"| line
@@ -323,7 +342,7 @@ flowchart TD
   shape -->|"多组数据<br/>的比较"| grouped
   shape -->|"大的单个数值<br/>的比较"| horiz
   shape -->|"地区数据<br/>（MSA、州）"| table
-  shape -->|"其他（没有写）"| open
+  shape -->|"其他"| plain
   line --> anim
   bar --> anim
   dough --> anim
@@ -331,6 +350,7 @@ flowchart TD
   horiz --> anim
   anim --> toDesign
   table --> toDesign
+  plain --> toDesign
 ```
 
 ### Phase 3+4：设计系统和输出
@@ -349,20 +369,26 @@ flowchart TD
   mobile{"HTML 在手机上能读吗<br/>（响应式 CSS）？"}
   dark["有更好（Nice to have）：<br/>加上深色模式的 CSS 偏好设置"]
   toP5(["转到：Phase 5"])
-  open(["SKILL.md 没有写"])
+  tries{"同一项已经改过 3 次<br/>还是不过吗？"}
+  fix["改 prd/presentation.html 里<br/>不过的那一项，再从头检查"]
+  stop(["停止：告诉用户哪一项不过，<br/>不说已经完成"])
   start --> theme
   theme --> fonts
   fonts --> labels
   labels --> out
   out --> valid
   valid -->|"是"| chartjs
-  valid -->|"否（没有写）"| open
+  valid -->|"否"| tries
   chartjs -->|"是"| spoken
-  chartjs -->|"否（没有写）"| open
+  chartjs -->|"否，但有能画的数据"| tries
+  chartjs -->|"否，没有能画的数据<br/>（交付时告诉用户）"| spoken
   spoken -->|"是"| mobile
-  spoken -->|"否（没有写）"| open
+  spoken -->|"否"| tries
   mobile -->|"是"| dark
-  mobile -->|"否（没有写）"| open
+  mobile -->|"否"| tries
+  tries -->|"否"| fix
+  tries -->|"是"| stop
+  fix --> valid
   dark --> toP5
 ```
 
@@ -376,13 +402,18 @@ flowchart TD
   tree["确保所有文件都按 docs/features/TOPIC<br/>下的结构放：raw/、research/、<br/>prd/presentation.html、screenshots/"]
   ocr{"用过 OCR 吗？"}
   slides["slides/ 放原始图片；<br/>_raw_ocr_output.txt 放 OCR 的原始输出"]
-  paths{"所有文件是否都符合 spec-organize<br/>（SPEC-STANDARD.md）的路径约定？"}
+  paths{"所有文件是否都在<br/>上面目录树的位置？"}
   x1{"1. prd/presentation.html<br/>是否存在，并且有效？"}
   x2{"2. 所有调研文档是否<br/>都连同出处存好了？"}
   x3{"3. 反方辩论是否有记录？"}
   x4{"4. INDEX.md 是否已经<br/>写进全部产出？"}
   done(["结束：整条流水线完成"])
-  open(["SKILL.md 没有写"])
+  clash{"该放的位置上<br/>已经有别的文件吗？"}
+  mv["把放错的文件移过去"]
+  both["两个文件都不动，<br/>把两个路径告诉用户"]
+  missed{"缺的这一项<br/>已经补过一次了吗？"}
+  patch["回到产出它的那个 Phase，<br/>只补缺的这一项"]
+  stop(["停止：告诉用户缺哪一项，<br/>不说已经完成"])
   start --> idx
   idx --> tree
   tree --> ocr
@@ -390,15 +421,22 @@ flowchart TD
   ocr -->|"否"| paths
   slides --> paths
   paths -->|"是"| x1
-  paths -->|"否（没有写）"| open
+  paths -->|"否"| clash
+  clash -->|"否"| mv
+  clash -->|"是"| both
+  mv --> x1
+  both --> x1
   x1 -->|"是"| x2
-  x1 -->|"否（没有写）"| open
+  x1 -->|"否"| missed
   x2 -->|"是"| x3
-  x2 -->|"否（没有写）"| open
+  x2 -->|"否"| missed
   x3 -->|"是"| x4
-  x3 -->|"否（没有写）"| open
+  x3 -->|"否"| missed
   x4 -->|"是"| done
-  x4 -->|"否（没有写）"| open
+  x4 -->|"否"| missed
+  missed -->|"否"| patch
+  missed -->|"是"| stop
+  patch --> x1
 ```
 
 ## Testing Decisions
@@ -444,11 +482,11 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户点名用 superpowers:brainstorming 补充已有调研（PRD-L），要不要在流程里加这一步？ | SKILL.md 没有调用 brainstorming，只把已有材料交给三个调研 agent | cicidi | no |
-| QUES-B | `docs/features/<topic>/` 下的 `research/`、`screenshots/`、`prd/presentation.html` 是否符合 SPEC-STANDARD.md？ | 未核对；SPEC-STANDARD.md 的 `prd/` 放 PRD 文档，不放 HTML | cicidi | no |
-| QUES-C | 三路调研的数据源（Moody's、Zillow、FHFA 等）偏房产，换题目时要不要改成通用写法？ | SKILL.md 写的是房产数据源的例子 | cicidi | no |
-| QUES-D | 配图的下限是 5 张还是 7 张？`SKILL.md` 第 230 行 "**Minimum images:** At least 5-7 supporting images"，一个范围当不了下限 | 未定（agent-job-tracker#94）。用户要的是每段配一张（PRD-J、ARD-F），没有给过张数。写 5：5 张就过关。写 7：5、6 张还要再找。也可以改成"每个主要段落一张" | cicidi | no |
-| QUES-E | 审图的四个问题，哪些答案算 FAIL？`SKILL.md` 第 217 到 224 行列了四问，第 226 行只说 "For each image, return: PASS / FAIL + reason" | 未定（agent-job-tracker#94）。有一问不过就 FAIL：换图会多。只看第 1 问，也就是切不切题（用户的原话，PRD-K）：其余三问只写进理由 | cicidi | no |
+| QUES-A | 用户点名用 superpowers:brainstorming 补充已有调研（PRD-L），要不要在流程里加这一步？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加。用户点名它是为了当次补充已有调研；把已有材料交给三个调研 agent 已经做到这一点（PRD-L）。流程不变 | cicidi | no |
+| QUES-B | `docs/features/<topic>/` 下的 `research/`、`screenshots/`、`prd/presentation.html` 是否符合 SPEC-STANDARD.md？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：核对过，不完全符合：SPEC-STANDARD.md 没有 `research/`、`screenshots/`，`prd/` 也不放 HTML。目录不改，因为 HTML 放 `prd/` 是用户说的（PRD-F）；质量门改成以 Phase 5 的目录树为准（DSGN-J） | cicidi | no |
+| QUES-C | 三路调研的数据源（Moody's、Zillow、FHFA 等）偏房产，换题目时要不要改成通用写法？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：改成通用写法。房产来源保留作例子，SKILL.md 加一句：换题目时用同类的来源和搜索词（DSGN-C） | cicidi | no |
+| QUES-D | 配图的下限是 5 张还是 7 张？`SKILL.md` 第 230 行 "**Minimum images:** At least 5-7 supporting images"，一个范围当不了下限 | 已定（agent 按用户 2026-12-25「别再问我了」定）：每个主要段落一张（PRD-J、ARD-F），全文至少 5 张。取原来那个范围的下限（DSGN-G） | cicidi | no |
+| QUES-E | 审图的四个问题，哪些答案算 FAIL？`SKILL.md` 第 217 到 224 行列了四问，第 226 行只说 "For each image, return: PASS / FAIL + reason" | 已定（agent 按用户 2026-12-25「别再问我了」定）：四问有一问不过就 FAIL。DSGN-G 本来就把四问都列为审核标准。每段最多搜 3 次，免得一直换图 | cicidi | no |
 
 ## Reversibility
 
@@ -464,3 +502,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行 |
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-D（配图下限）和 QUES-E（审图的 FAIL 条件）；skill 没有改 |
+| 2026-12-25 | Flow 里 15 处「没有写」的分支都定了走法，QUES-A 到 QUES-E 已定；DSGN-B 到 DSGN-H、DSGN-J、DSGN-K 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |

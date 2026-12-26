@@ -49,6 +49,7 @@ skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐�
 副本名形如 `~/.tmux.conf.bak-YYYYmmdd-HHMMSS`（PRD-L、ARD-M）。
 
 **DSGN-F 先给用户看 diff。** 新文件先写到临时目录，再用 `diff -u` 和现有文件对比（PRD-L）。
+conf 的 diff 碰到状态栏以外的行时，什么都不写，告诉用户是哪些行，然后停下。
 用户说"是"才写入；两份 diff 都为空就说明已是最新，直接结束（ARD-M）。
 
 **DSGN-G 只替换状态栏那一段。** 从 `# --- Status Bar` 起到最后一条状态栏设置为止，整段替换（ARD-M）。
@@ -129,11 +130,11 @@ flowchart TD
   write["Step 4：建好 ~/.tmux/scripts，把脚本<br/>复制进去并设为可执行，<br/>把 conf 复制为 ~/.tmux.conf"]
   reload[["运行 tmux source-file ~/.tmux.conf"]]
   done(["结束：状态栏设置好了"])
-  open(["SKILL.md 没有写"])
+  others(["停止：什么都不写，<br/>告诉用户还碰到了哪些行"])
   start --> show
   show --> only
   only -->|"是"| empty
-  only -->|"否（没有写）"| open
+  only -->|"否"| others
   empty -->|"是"| upToDate
   empty -->|"否"| ask
   ask --> yes
@@ -166,11 +167,27 @@ flowchart TD
   c1["检查：tmux display-message -p -F 加<br/>pane_current_path 能返回一个路径"]
   c2["检查：脚本有执行权限"]
   c3["检查：status-right-length 是 200"]
-  open(["SKILL.md 没有写"])
+  which{"把三项的结果告诉用户；<br/>哪一项不对？"}
+  noPath(["停止：问题在 tmux，<br/>不在这两个文件里；什么都不改"])
+  askX[/"问用户要不要给脚本加上执行权限"/]
+  yesX{"用户说 yes 了吗？"}
+  addX["运行 chmod +x"]
+  same(["停止：什么都不改"])
+  again(["转到：Step 1 和 Step 2，重新做一遍"])
+  unknown(["停止：告诉用户没有找到原因"])
+  done(["结束"])
   start --> c1
   c1 --> c2
   c2 --> c3
-  c3 --> open
+  c3 --> which
+  which -->|"取不到路径"| noPath
+  which -->|"没有执行权限"| askX
+  which -->|"长度不是 200"| again
+  which -->|"三项都对"| unknown
+  askX --> yesX
+  yesX -->|"是"| addX
+  yesX -->|"否"| same
+  addX --> done
 ```
 
 ### 拟用的 status_info.sh 打印什么
@@ -197,7 +214,7 @@ flowchart TD
 
 本 skill 没有自动测试或评测集，`personal-skills/tmux-status-bar/` 下只有 SKILL.md 一个文件。
 2026-11-24 核对过：SKILL.md 里的脚本和状态栏段落与本机文件逐字一致，`diff` 没有输出（ARD-M）。
-验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度。
+验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度，再按不对的那一项处理。
 
 ## Out of Scope
 
@@ -235,12 +252,12 @@ walter-worker 曾有带 worktree 和 emoji 的富版脚本，可用 `git show 87
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户说的"git tree"是状态计数，还是别的（比如 worktree 列表）（PRD-C）？ | 不再显示 git 信息，问题不再适用（ARD-M） | cicidi | no |
-| QUES-B | feature 该读 `.coworker/features/.active` 还是 CLAUDE.local.md（PRD-D）？ | 两者都不读，feature 字段已去掉（ARD-M） | cicidi | no |
-| QUES-C | skill 要不要改成只显示文件夹路径（PRD-K），把五字段版留作选项？ | 改成只显示文件夹路径，不留五字段选项（ARD-M） | cicidi | no |
-| QUES-D | 改 `~/.tmux.conf` 前要不要先征得用户同意（PRD-L）？ | 要。先备份、给用户看 diff，确认后才写（ARD-M） | cicidi | no |
-| QUES-E | When NOT to Use 指向的 tmux-setup 已不存在，改指哪里？ | 删掉这条引用，不改指别处（ARD-M） | cicidi | no |
-| QUES-F | worktree 字段（PRD-I）和 AI 会话信息（PRD-J）还要补进 skill 吗？ | 不补，用户最新要求只显示路径（PRD-K、ARD-M） | cicidi | no |
+| QUES-A | 用户说的"git tree"是状态计数，还是别的（比如 worktree 列表）（PRD-C）？ | 已定：不再显示 git 信息，问题不再适用（ARD-M） | cicidi | no |
+| QUES-B | feature 该读 `.coworker/features/.active` 还是 CLAUDE.local.md（PRD-D）？ | 已定：两者都不读，feature 字段已去掉（ARD-M） | cicidi | no |
+| QUES-C | skill 要不要改成只显示文件夹路径（PRD-K），把五字段版留作选项？ | 已定：改成只显示文件夹路径，不留五字段选项（ARD-M） | cicidi | no |
+| QUES-D | 改 `~/.tmux.conf` 前要不要先征得用户同意（PRD-L）？ | 已定：要。先备份、给用户看 diff，确认后才写（ARD-M） | cicidi | no |
+| QUES-E | When NOT to Use 指向的 tmux-setup 已不存在，改指哪里？ | 已定：删掉这条引用，不改指别处（ARD-M） | cicidi | no |
+| QUES-F | worktree 字段（PRD-I）和 AI 会话信息（PRD-J）还要补进 skill 吗？ | 已定：不补，用户最新要求只显示路径（PRD-K、ARD-M） | cicidi | no |
 
 ## Reversibility
 
@@ -254,3 +271,4 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | 2026-11-24 | 初版：按 SKILL.md 写出 tmux-status-bar 的 design，引用 PRD-A 到 PRD-L |
 | 2026-11-24 | 按 ARD-M 改写：单行路径版、写前备份并确认、只换状态栏段落；QUES-A 到 QUES-F 已答 |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | 补上 Flow 里没有写的分支：diff 碰到别的行就停下，Fallback 三项检查之后怎么做；由 agent 按用户「别再问我了」定，SKILL.md 跟着改。六个问题早已由 ARD-M 回答，答案前标上「已定」 |

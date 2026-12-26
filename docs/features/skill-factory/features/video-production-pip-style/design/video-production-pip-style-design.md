@@ -66,7 +66,8 @@ PiP 框 97% 出现在右下角。
 正文按"论点、两三个引用、自己的分析、反方材料、小结"循环。结尾一分钟全部用全屏讲话（PRD-A、PRD-B）。
 
 **DSGN-H 检查清单与完成标准。** 清单分前期、拍摄、后期三段（PRD-E）。
-完成标准有六条：每个 `[PIP]` 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，1080p 导出可播放，时长和稿件相符。
+完成标准有六条：每个 `[PIP]` 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，导出文件按导出的分辨率（1080p 或 4K）能正常播放，时长和稿件相符。
+有一条不满足时，回到做它的那一步改好，重新导出，再从第一条查起；时长不符时由用户决定剪短还是接受。
 SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分钟才一个引用。
 
 **DSGN-I 相关 skill。** 研究和写稿交给 youtube-research-pipeline，图片转文字交给 [pic-to-txt](../../pic-to-txt/design/pic-to-txt-design.md)，文档整理交给 spec-write（SKILL.md 的 Companion Resources；ARD-G）。
@@ -297,10 +298,12 @@ flowchart TD
   x2{"Exit 2. 每个引用都有<br/>看得见的来源标签吗？"}
   x3{"Exit 3. PiP 动画流畅<br/>（不突兀）吗？"}
   x4{"Exit 4. 音频干净（没有背景<br/>噪音，音量一致）吗？"}
-  x5{"Exit 5. 最终导出的文件在 1080p 下<br/>能正常播放吗？"}
+  x5{"Exit 5. 最终导出的文件按导出的<br/>分辨率（1080p 或 4K）<br/>能正常播放吗？"}
   x6{"Exit 6. 总时长和计划的<br/>脚本长度一致吗？"}
+  toP4(["转到：Phase 4，改好 PiP，<br/>再走一遍 Phase 5"])
+  len[/"告诉用户差多少，问：<br/>剪短，还是接受这个时长？"/]
+  lenPick{"用户选哪个？"}
   done(["结束：视频完成"])
-  open(["SKILL.md 没有写"])
   start --> a1
   a1 --> a2
   a2 --> a3
@@ -311,17 +314,20 @@ flowchart TD
   a5 --> a6
   a6 --> x1
   x1 -->|"是"| x2
-  x1 -->|"否（没有写）"| open
+  x1 -->|"否"| toP4
   x2 -->|"是"| x3
-  x2 -->|"否（没有写）"| open
+  x2 -->|"否：补上标签"| a3
   x3 -->|"是"| x4
-  x3 -->|"否（没有写）"| open
+  x3 -->|"否"| toP4
   x4 -->|"是"| x5
-  x4 -->|"否（没有写）"| open
+  x4 -->|"否：重调音频；噪音在<br/>原始录音里就重录那一段"| a1
   x5 -->|"是"| x6
-  x5 -->|"否（没有写）"| open
+  x5 -->|"否：重新导出"| a6
   x6 -->|"是"| done
-  x6 -->|"否（没有写）"| open
+  x6 -->|"否"| len
+  len --> lenPick
+  lenPick -->|"接受"| done
+  lenPick -->|"剪短"| toP4
 ```
 
 ### Playbook：视频结构
@@ -415,7 +421,7 @@ flowchart TD
   sparse{"一分钟只有一个引用吗？"}
   sparseFix["这种风格要求很高的引用密度"]
   react{"PiP 里的讲者没有反应吗？"}
-  reactFix["点头、做反应、打手势：你仍然是<br/>主讲人，不是角落里一张被动的脸"]
+  reactFix["点头、做表情、动一动上半身：你仍然是<br/>主讲人，不是角落里一张被动的脸"]
   done(["结束"])
   start --> big
   big -->|"是"| bigFix
@@ -482,15 +488,15 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户说的"望着"指什么（PRD-A）？ | 不确定；SKILL.md 按新闻文章和社交媒体帖子处理 | cicidi | no |
-| QUES-B | "把我的视频做成这种类型"是要指南还是自动工具（PRD-E）？ | 当前只有手工指南 | cicidi | no |
+| QUES-A | 用户说的"望着"指什么（PRD-A）？ | 不确定；SKILL.md 按新闻文章和社交媒体帖子处理。留着：这个词的意思只有用户知道。 | cicidi | no |
+| QUES-B | "把我的视频做成这种类型"是要指南还是自动工具（PRD-E）？ | 当前只有手工指南。留着：做成自动工具是一个新程序，而且只有用户知道原意。 | cicidi | no |
 | QUES-C | PiP 框到底多大？ | 已答：实测为圆形，直径约占画面宽 22%（ARD-H）。原先 SKILL.md 同时写了占宽 25% 到 30%、缩放 50% 到 55%、不超过屏幕 25%，三者不一致。原始分析报告也自相矛盾：占宽 25% 到 30%，又写占面积约 25% | cicidi | no |
-| QUES-D | 关键帧和宏的参数在 DaVinci Resolve 里是否可用？ | 关键帧用中心点绝对坐标，Inspector 用偏移量，未验证 | cicidi | no |
-| QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 目前只有一支样例 | cicidi | no |
-| QUES-F | 分析报告要不要搬进本仓库？ | 目前在一个私有视频项目 | cicidi | no |
-| QUES-G | 本 skill 要不要留在 git 里？ | 旧决策 0018 说 personal skills 被 gitignore，但 commit 9e4fb21 已提交它 | cicidi | no |
-| QUES-H | 导出 4K 时，完成标准第 5 条怎么算？`SKILL.md` 第 242 行 "Export: 1080p or 4K"；第 366 行 "The final export plays correctly at 1080p" | 未定（agent-job-tracker#94）。只认 1080p：第 242 行去掉 4K。两种都行：第 366 行改成按导出的分辨率检查，或写明 4K 的文件也要在 1080p 下试播 | cicidi | no |
-| QUES-I | PiP 里要不要打手势？`SKILL.md` 第 174 行 "your hands won't be visible in PiP"；第 356 行 "In PiP, nod, react, gesture" | 未定（agent-job-tracker#94）。圆形小窗只框住脸（第 204 行，ARD-H），手确实看不见。保留 gesture：理由只剩上半身的动作。删掉：第 356 行只留 nod 和 react | cicidi | no |
+| QUES-D | 关键帧和宏的参数在 DaVinci Resolve 里是否可用？ | 关键帧用中心点绝对坐标，Inspector 用偏移量，未验证。留着：要在 DaVinci Resolve 里实测，这里跑不了；`SKILL.md` 已写明数值未验证。 | cicidi | no |
+| QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：现在不再分析。`SKILL.md` 的 Analysis Source 一节已写明数字来自一支视频，当参考用 | cicidi | no |
+| QUES-F | 分析报告要不要搬进本仓库？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不搬。原项目是私有的，本仓库是公开的；主要数字已摘录在本篇和 decision-history | cicidi | no |
+| QUES-G | 本 skill 要不要留在 git 里？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：留在 git 里。skill-factory 的 ARD-H（2026-12-14）已定 `personal-skills/` 继续公开 | cicidi | no |
+| QUES-H | 导出 4K 时，完成标准第 5 条怎么算？`SKILL.md` 第 242 行 "Export: 1080p or 4K"；第 366 行 "The final export plays correctly at 1080p" | 已定（agent 按用户 2026-12-25「别再问我了」定）：两种都行。完成标准第 5 条改成按导出的分辨率检查，`SKILL.md` 已改 | cicidi | no |
+| QUES-I | PiP 里要不要打手势？`SKILL.md` 第 174 行 "your hands won't be visible in PiP"；第 356 行 "In PiP, nod, react, gesture" | 已定（agent 按用户 2026-12-25「别再问我了」定）：PiP 里看不见手，反模式那一条改成点头、做表情、动上半身；Phase 2 那句保留。`SKILL.md` 已改 | cicidi | no |
 
 ## Reversibility
 
@@ -508,3 +514,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | agent-job-tracker#94：DSGN-B 写明 185 帧和 186 帧是两次取样；新增 QUES-H（导出分辨率）和 QUES-I（PiP 里的手势）；skill 没有改 |
 | 2026-12-25 | agent-job-tracker#94：`SKILL.md` 第 238 行的 12pt 是个例子，落在第 261 行的 12-14pt 之内，两句可以同时照做，没有改 |
+| 2026-12-25 | agent 定，用户没有逐条确认：补上完成标准不满足时的 6 处分支，QUES-E、F、G、H、I 已定，QUES-A、B、D 留着；DSGN-H 和 `SKILL.md` 同步改 |

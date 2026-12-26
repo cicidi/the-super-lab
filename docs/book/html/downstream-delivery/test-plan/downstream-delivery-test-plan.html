@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Delivery Pipeline Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/downstream-delivery-decision-history.html"><span class="tree-ord">2</span>Downstream Delivery Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/downstream-delivery-design.html"><span class="tree-ord">3</span>Delivery Pipeline Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/downstream-delivery-design-skill-chain.html">Downstream Delivery Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="tree-ord">4</span>Downstream Delivery Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-test-plan.html" aria-current="page"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/downstream-delivery-prd.html"><span class="tree-ord">1</span>Downstream Delivery Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/downstream-delivery-decision-history.html"><span class="tree-ord">2</span>Downstream Delivery Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/downstream-delivery-design.html"><span class="tree-ord">3</span>Downstream Delivery Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/downstream-delivery-design-skill-chain.html">Downstream Delivery Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/downstream-delivery-impl-plan.html"><span class="tree-ord">4</span>Downstream Delivery Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="downstream-delivery-test-plan.html" aria-current="page"><span class="tree-ord">5</span>Downstream Delivery — Test Plan</a></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><strong id="TST-B"><a id="tst-b"></a><a class="id-ref" href="#TST-B">TST-B</a></strong></td>
-<td>implement skill references verification-before-completion</td>
+<td>implement skill ends with one full test run and a code review</td>
 <td>SKILL.md</td>
 </tr>
 <tr>
@@ -57,7 +57,7 @@
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>Lint generated specs in fixture repo  </li>
-<li>Pipeline integration doc review  </li>
+<li>Read <a class="id-ref" href="../design/downstream-delivery-design-skill-chain.html#DSGN-E">DSGN-E</a> of the skill-chain design part against the SKILL.md files  </li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
 <p>New specs from spec-write meet SPEC-STANDARD frontmatter + Change Log.</p>
@@ -76,6 +76,11 @@
 <td>0.2</td>
 <td>2026-11-24</td>
 <td><a class="id-ref" href="#TST-A">TST-A</a>, <a class="id-ref" href="#TST-C">TST-C</a> name spec-write, spec-ticket</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#TST-B">TST-B</a> follows the new PRD-F3, step 2 names <a class="id-ref" href="../design/downstream-delivery-design-skill-chain.html#DSGN-E">DSGN-E</a> (design <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-B">QUES-B</a>, <a class="id-ref" href="../design/downstream-delivery-design.html#QUES-D">QUES-D</a>). Chosen by the agent</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -52,12 +52,12 @@
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> Report 只留一个提 issue 的入口。</strong> 用户说&quot;bug-create 和bug-report 重复了， merge成一个&quot;。 出处：ses_1417bab9（2026-06-23）；walter-worker commit 4285718。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> Report 面向所有 GitHub 仓库。</strong> 用户原话：&quot;bug report 应该是通过对于所有github&quot;（ses_1417bab9，2026-06-23）。 落地为 walter-worker commit 6511f37：先列项目目录（project catalog）里的仓库让用户选。 2026-11-24 起默认当前仓库，提交前请用户确认，见 decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> Heal 把纠正记成 trace。</strong> trace 指一条纠正记录。 数据存在当前项目的 <code>.self-healing/traces/{date}.yaml</code>（ses_1417bab9，2026-06-23）。</p>
-<p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 触发时检查 hook。</strong> hook 指 IDE 在固定时机自动运行的脚本。 用户要求两个 skill&quot;trigger 的时候都默认检查有没有hook&quot;，没有就提示用户安装（ses_1417bab9，2026-06-23）。 用户补充：hook 是全局的，Claude Code 和 OpenCode 都要装；数据是项目级的（同一会话）。 2026-11-24 起 Heal 先检查并告诉用户；要不要注册仍待用户决定，见 design 的 <a class="id-ref" href="../design/bug-design.html#QUES-D">QUES-D</a>。</p>
+<p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 触发时检查 hook。</strong> hook 指 IDE 在固定时机自动运行的脚本。 用户要求两个 skill&quot;trigger 的时候都默认检查有没有hook&quot;，没有就提示用户安装（ses_1417bab9，2026-06-23）。 用户补充：hook 是全局的，Claude Code 和 OpenCode 都要装；数据是项目级的（同一会话）。 2026-11-24 起 Heal 先检查并告诉用户；用户明确要求时才注册，见 design 的 <a class="id-ref" href="../design/bug-design.html#QUES-D">QUES-D</a> 和 <a class="id-ref" href="../design/bug-design.html#DSGN-G">DSGN-G</a>。</p>
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 分析结果写进项目的 CLAUDE.md。</strong> 用户要求 self-analyze&quot;分析当前project 下面的trace 然后总结&quot;。 总结要&quot;放到当前project level 的claude.md&quot;（ses_1417bab9，2026-06-23）。</p>
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 放在 skill 仓库，不放 personal。</strong> 用户说&quot;这个self healing move 到skill-factory/ai-coworker-skill factory 里面&quot;。 又问&quot;self analyze 和heal 怎么还在personal folder 里面&quot;，随后 commit bd9bb02 从 personal-skills 删除（2026-06-23）。 现在这个 skill 位于本仓库的 <code>skills/bug/</code>（commit 93d4a4a）。</p>
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 找根因交给 research。</strong> Hunt 不再留在本 skill：找根因从 research 进，本 skill 只留 Report 和 Heal（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-O">ARD-O</a>）。 <a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-C">PRD-C</a>、<a class="id-ref" href="#PRD-D">PRD-D</a> 的规则搬到 find-unknowns 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。<a class="id-ref" href="#PRD-A">PRD-A</a> 的三条分支已变成两条（2026-12-12 实现）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>功能需求、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
+<p>管理 feature 的工作上下文、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）；功能请求可以用 Report 提（design 的 <a class="id-ref" href="../design/bug-design.html#QUES-G">QUES-G</a>）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>Report 需要已登录的 <code>gh</code> 命令行，以及目标仓库的写权限（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（<a class="id-ref" href="#PRD-H">PRD-H</a>）。 人力上，用户开始时选一次分支（<a class="id-ref" href="#PRD-A">PRD-A</a>）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -88,6 +88,10 @@
 <tr>
 <td>2026-12-13</td>
 <td>合并表移到 skill-factory 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-A">ARD-A</a>，这里的指向跟着改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#PRD-H">PRD-H</a> 和 Out of Scope 跟上 design 的 <a class="id-ref" href="../design/bug-design.html#QUES-D">QUES-D</a>、<a class="id-ref" href="../design/bug-design.html#QUES-G">QUES-G</a>：明确要求才注册 hook，功能请求由 Report 提。是 agent 的选择，不是用户定的</td>
 </tr>
 </tbody></table></div>
       </div>

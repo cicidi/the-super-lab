@@ -46,16 +46,16 @@
 <p>本 skill 只有一个 SKILL.md，没有自己的脚本，全靠 agent 读文字执行。 唯一的外部脚本是 pic-to-txt 的 <code>ocr.py</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 调研、汇总、辩论、出 HTML、审图都交给子 agent 做，主 agent 负责调度（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 五个阶段。</strong> 顺序是：Phase 0 图片转文字、Phase 1 三路调研、Phase 1b 汇总、Phase 2 反方辩论、Phase 3+4 写 HTML、Phase 5 整理文件（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-A">PRD-A</a>）。 题目不限；同一套流程用于任何题目（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py&quot; &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 <code>${CLAUDE_PLUGIN_ROOT}</code> 是个人包的根；它没有被填上时，改用本仓库的 <a href="../../../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 1：三路调研。</strong> 同时派出三个子 agent，题目和已有材料相同，方向不同（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。 每个数据都要附 URL 出处，关键图表用 Playwright 截图存到 <code>screenshots/</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 三个 agent 的原始结果分别写到 <code>raw/agent-*-output.md</code>。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 1b：汇总。</strong> 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 产出两个文件：<code>research/</code> 下的调研文档，和列出全部出处的 <code>.evidence.md</code>。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 2：反方辩论。</strong> 另派一个 agent 扮演反方，逐条反驳主要结论（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>）。 它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。 记录写到 <code>raw/advocate-discussion/</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py&quot; &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 <code>${CLAUDE_PLUGIN_ROOT}</code> 是个人包的根；它没有被填上时，改用本仓库的 <a href="../../../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 1：三路调研。</strong> 同时派出三个子 agent，题目和已有材料相同，方向不同（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 每个数据都要附 URL 出处，关键图表用 Playwright 截图存到 <code>screenshots/</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。漏截的图派回去补一次，还是截不到就留链接并写明没有截图。 三个 agent 的原始结果分别写到 <code>raw/agent-*-output.md</code>。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 1b：汇总。</strong> 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 产出两个文件：<code>research/</code> 下的调研文档，和列出全部出处的 <code>.evidence.md</code>。 没有出处的数据再找一次；还是没有，就不写进调研文档，只在 <code>.evidence.md</code> 里记成没有出处。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 2：反方辩论。</strong> 另派一个 agent 扮演反方，逐条反驳主要结论（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>）。 它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。 哪个论断找不到外部反例，就按数据的局限写一条反方意见，并写明没有找到外部证据。 记录写到 <code>raw/advocate-discussion/</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Phase 3+4：文字稿。</strong> 一个 agent 把调研和辩论写成一个 HTML（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。 语气像跟朋友聊天，长度约 2500 到 5000 词，读完 10 到 20 分钟（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-E">PRD-E</a>）。 结构是：开场钩子、背景、主要发现、反方观点、结论、出处；每个数字旁边都标出处。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 配图和审图。</strong> 每个主要段落找一张真实照片当配图，不用插画或 logo（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-F">ARD-F</a>）。 用 Playwright 打开单张图片的地址，只截 <code>img</code> 元素，存为 <code>screenshots/video-&lt;段落名&gt;.png</code> 并记下出处。 截完后另派一个子 agent 逐张审核：切不切题、够不够具体、可不可信、能不能当视频画面；不合格就换关键词重找（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-E">ARD-E</a>）。 全文至少 5 到 7 张图。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 图表。</strong> agent 看数据的形状选图表：时间序列用折线图，排名用柱状图，占比用环形图，地区数据用带色条的表格（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。 图表一律用 Chart.js，并带 1 秒的入场动画（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 配图和审图。</strong> 每个主要段落找一张真实照片当配图，不用插画或 logo（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-F">ARD-F</a>）。 用 Playwright 打开单张图片的地址，只截 <code>img</code> 元素，存为 <code>screenshots/video-&lt;段落名&gt;.png</code> 并记下出处。 截完后另派一个子 agent 逐张审核：切不切题、够不够具体、可不可信、能不能当视频画面；四问有一问不过就是不合格，换关键词重找，不合格的图不放进 HTML（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-E">ARD-E</a>、<a class="id-ref" href="#QUES-E">QUES-E</a>）。 每个主要段落一张，全文至少 5 张（<a class="id-ref" href="#QUES-D">QUES-D</a>）。每段最多搜 3 次；还是不够就用现有的图，交付时告诉用户哪些段落没有图。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 图表。</strong> agent 看数据的形状选图表：时间序列用折线图，排名用柱状图，占比用环形图，地区数据用带色条的表格（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。对不上任何一种形状的数据用普通表格，不硬套图表。 图表一律用 Chart.js，并带 1 秒的入场动画（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 主题。</strong> 默认用 scatterbrain 主题：暖色纸张底、软木板背景、便利贴样式的段落、拍立得样式的截图（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-G">ARD-G</a>）。 SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标题。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> Phase 5：整理文件。</strong> 所有产物放在 <code>docs/features/&lt;topic&gt;/</code> 下，HTML 存为 <code>prd/presentation.html</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-D">ARD-D</a>）。 SKILL.md 要求文件位置符合 spec-organize 的约定，即 SPEC-STANDARD.md（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-C">ARD-C</a>）。最后在 INDEX.md 里加一条。 这个目录结构和 SPEC-STANDARD.md 是否一致，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 三个调研 agent 必须并行，全部完成后才汇总（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>）。 每个数据必须有出处；每个主要结论至少有一条反方意见；HTML 必须有效、手机上能读，文字稿要读出声来检查是否口语（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-E">PRD-E</a>）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> Phase 5：整理文件。</strong> 所有产物放在 <code>docs/features/&lt;topic&gt;/</code> 下，HTML 存为 <code>prd/presentation.html</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-D">ARD-D</a>）。 文件位置以 SKILL.md 的 Phase 5 目录树为准，它在 SPEC-STANDARD.md 之外多出几个文件夹（<a class="id-ref" href="#QUES-B">QUES-B</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-C">ARD-C</a>）。最后在 INDEX.md 里加一条。 放错的文件移到目录树的位置；那里已经有别的文件时，两个都不动，把路径告诉用户。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 三个调研 agent 必须并行，全部完成后才汇总（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>）。 每个数据必须有出处；每个主要结论至少有一条反方意见；HTML 必须有效、手机上能读，文字稿要读出声来检查是否口语（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-E">PRD-E</a>）。 哪一项不过就改哪一项再查；同一项改过 3 次还不过，就停下告诉用户，不说已经完成。 完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 名字。</strong> skill 名是 <code>youtube-research-pipeline</code>，规格所在的子 feature 名是 <code>youtube-research</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-A">ARD-A</a>）。 两个名字不同，是因为 skill 名里的 <code>pipeline</code> 和 SDD 的 <code>pipeline</code> 子 feature 撞车（document-standard 的 <a class="id-ref" href="#DSGN-K">DSGN-K</a> 命名规则）。 skill 名没有改，已安装的副本和触发词都不受影响。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../personal-skills/youtube-research-pipeline/SKILL.md"><code>personal-skills/youtube-research-pipeline/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -72,7 +72,7 @@ flowchart TD
   txt{&quot;是否已经有文字&lt;br/&gt;（调研文档、笔记）？&quot;}
   skip[&quot;整个 Phase 0 跳过&quot;]
   toP1([&quot;转到：Phase 1&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  bare[&quot;只有题目：Phase 0 也跳过，&lt;br/&gt;从题目直接开始调研&quot;]
   start --&gt; imgs
   imgs --&gt;|&quot;是&quot;| inst
   imgs --&gt;|&quot;否&quot;| txt
@@ -82,8 +82,9 @@ flowchart TD
   ocrRepo --&gt; first
   first --&gt; toP1
   txt --&gt;|&quot;是&quot;| skip
-  txt --&gt;|&quot;否（没有写）&quot;| open
-  skip --&gt; toP1</pre>
+  txt --&gt;|&quot;否，只有题目&quot;| bare
+  skip --&gt; toP1
+  bare --&gt; toP1</pre>
 <h4 id="phase-1深度调研">Phase 1：深度调研</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -97,7 +98,7 @@ flowchart TD
   waitAll[&quot;等 3 个 agent 都做完，&lt;br/&gt;再开始汇总&quot;]
   shots{&quot;关键的数据图表是否都截了图，&lt;br/&gt;而不只是给了链接？&quot;}
   toP1b([&quot;转到：Phase 1b&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  retake[&quot;派回对应的 agent 补截一次；&lt;br/&gt;还是截不到，就留链接，&lt;br/&gt;并写明没有截图&quot;]
   start --&gt; launch
   launch --&gt; rules
   rules --&gt; agA
@@ -110,7 +111,8 @@ flowchart TD
   waitAll --&gt; allDone
   allDone --&gt;|&quot;是&quot;| shots
   shots --&gt;|&quot;是&quot;| toP1b
-  shots --&gt;|&quot;否（没有写）&quot;| open</pre>
+  shots --&gt;|&quot;否&quot;| retake
+  retake --&gt; toP1b</pre>
 <h4 id="phase-1b汇总调研">Phase 1b：汇总调研</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -125,7 +127,7 @@ flowchart TD
   b5[&quot;5. 写 research/DATE-TOPIC-research.md&lt;br/&gt;（干净、有结构的调研文档）和&lt;br/&gt;research/DATE-TOPIC-research.evidence.md&lt;br/&gt;（全部出处 URL，带注解）&quot;]
   cited{&quot;调研里的每个数据&lt;br/&gt;是否都有出处 URL？&quot;}
   toP2([&quot;转到：Phase 2&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  nosrc[&quot;再找一次出处；还是没有，&lt;br/&gt;就从调研文档里拿掉这个数据，&lt;br/&gt;在 evidence 文件里记成没有出处&quot;]
   start --&gt; run
   run --&gt; b1
   b1 --&gt; b2
@@ -137,7 +139,8 @@ flowchart TD
   b4 --&gt; b5
   b5 --&gt; cited
   cited --&gt;|&quot;是&quot;| toP2
-  cited --&gt;|&quot;否（没有写）&quot;| open</pre>
+  cited --&gt;|&quot;否&quot;| nosrc
+  nosrc --&gt; toP2</pre>
 <h4 id="phase-2反方辩论">Phase 2：反方辩论</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -149,14 +152,15 @@ flowchart TD
   counter{&quot;每个主要论断是否至少&lt;br/&gt;有一条反方意见？&quot;}
   d4[&quot;4. 写 raw/advocate-discussion/&lt;br/&gt;DATE-advocate-debate.md&quot;]
   toP34([&quot;转到：Phase 3+4&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  limit[&quot;给缺的论断按数据的局限&lt;br/&gt;写一条反方意见，并写明&lt;br/&gt;没有找到外部证据&quot;]
   start --&gt; launch
   launch --&gt; d1
   d1 --&gt; d2
   d2 --&gt; d3
   d3 --&gt; counter
   counter --&gt;|&quot;是&quot;| d4
-  counter --&gt;|&quot;否（没有写）&quot;| open
+  counter --&gt;|&quot;否&quot;| limit
+  limit --&gt; d4
   d4 --&gt; toP34</pre>
 <h4 id="phase-34制作-html">Phase 3+4：制作 HTML</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -220,9 +224,13 @@ flowchart TD
   verdict{&quot;对这张图交回的是什么？&quot;}
   fail[&quot;建议一个别的搜索词，&lt;br/&gt;然后重新截图&quot;]
   more{&quot;还有下一张图要审吗？&quot;}
-  min{&quot;全文是否至少有&lt;br/&gt;5 到 7 张配图？&quot;}
+  min{&quot;是否每个主要段落都有一张通过的图，&lt;br/&gt;而且全文至少 5 张？&quot;}
   toChart([&quot;转到：Phase 3+4 选图表&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  tries{&quot;这一段已经搜过 3 次图了吗？&quot;}
+  noPic[&quot;这一段不放图，记下段落名&quot;]
+  left{&quot;还有没搜满 3 次的段落吗？&quot;}
+  toFind([&quot;转到：Phase 3+4 找配图&lt;br/&gt;（只找这些段落）&quot;])
+  tell[&quot;用现有的图继续；交付时告诉用户&lt;br/&gt;哪些段落没有图、全文有几张&quot;]
   start --&gt; launch
   launch --&gt; r1
   r1 --&gt; r2
@@ -235,13 +243,19 @@ flowchart TD
   genNo --&gt; r3
   r3 --&gt; r4
   r4 --&gt; verdict
-  verdict --&gt;|&quot;PASS 和理由&quot;| more
-  verdict --&gt;|&quot;FAIL 和理由&quot;| fail
+  verdict --&gt;|&quot;四问都过：&lt;br/&gt;PASS 和理由&quot;| more
+  verdict --&gt;|&quot;有一问不过：&lt;br/&gt;FAIL 和理由&quot;| tries
+  tries --&gt;|&quot;否&quot;| fail
+  tries --&gt;|&quot;是&quot;| noPic
+  noPic --&gt; more
   fail --&gt; r1
   more --&gt;|&quot;是&quot;| r1
   more --&gt;|&quot;否&quot;| min
   min --&gt;|&quot;是&quot;| toChart
-  min --&gt;|&quot;否（没有写）&quot;| open</pre>
+  min --&gt;|&quot;否&quot;| left
+  left --&gt;|&quot;是&quot;| toFind
+  left --&gt;|&quot;否&quot;| tell
+  tell --&gt; toChart</pre>
 <h4 id="phase-34选图表">Phase 3+4：选图表</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -256,7 +270,7 @@ flowchart TD
   table[&quot;带色条的格式化表格&quot;]
   anim[&quot;所有图表都用 Chart.js，并带动画&lt;br/&gt;（duration 1000 毫秒，&lt;br/&gt;easing easeOutQuart）&quot;]
   toDesign([&quot;转到：Phase 3+4 设计系统和输出&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  plain[&quot;普通表格，不硬套图表&quot;]
   start --&gt; exam
   exam --&gt; shape
   shape --&gt;|&quot;时间序列&lt;br/&gt;（日期和数值）&quot;| line
@@ -265,14 +279,15 @@ flowchart TD
   shape --&gt;|&quot;多组数据&lt;br/&gt;的比较&quot;| grouped
   shape --&gt;|&quot;大的单个数值&lt;br/&gt;的比较&quot;| horiz
   shape --&gt;|&quot;地区数据&lt;br/&gt;（MSA、州）&quot;| table
-  shape --&gt;|&quot;其他（没有写）&quot;| open
+  shape --&gt;|&quot;其他&quot;| plain
   line --&gt; anim
   bar --&gt; anim
   dough --&gt; anim
   grouped --&gt; anim
   horiz --&gt; anim
   anim --&gt; toDesign
-  table --&gt; toDesign</pre>
+  table --&gt; toDesign
+  plain --&gt; toDesign</pre>
 <h4 id="phase-34设计系统和输出">Phase 3+4：设计系统和输出</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -287,20 +302,26 @@ flowchart TD
   mobile{&quot;HTML 在手机上能读吗&lt;br/&gt;（响应式 CSS）？&quot;}
   dark[&quot;有更好（Nice to have）：&lt;br/&gt;加上深色模式的 CSS 偏好设置&quot;]
   toP5([&quot;转到：Phase 5&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  tries{&quot;同一项已经改过 3 次&lt;br/&gt;还是不过吗？&quot;}
+  fix[&quot;改 prd/presentation.html 里&lt;br/&gt;不过的那一项，再从头检查&quot;]
+  stop([&quot;停止：告诉用户哪一项不过，&lt;br/&gt;不说已经完成&quot;])
   start --&gt; theme
   theme --&gt; fonts
   fonts --&gt; labels
   labels --&gt; out
   out --&gt; valid
   valid --&gt;|&quot;是&quot;| chartjs
-  valid --&gt;|&quot;否（没有写）&quot;| open
+  valid --&gt;|&quot;否&quot;| tries
   chartjs --&gt;|&quot;是&quot;| spoken
-  chartjs --&gt;|&quot;否（没有写）&quot;| open
+  chartjs --&gt;|&quot;否，但有能画的数据&quot;| tries
+  chartjs --&gt;|&quot;否，没有能画的数据&lt;br/&gt;（交付时告诉用户）&quot;| spoken
   spoken --&gt;|&quot;是&quot;| mobile
-  spoken --&gt;|&quot;否（没有写）&quot;| open
+  spoken --&gt;|&quot;否&quot;| tries
   mobile --&gt;|&quot;是&quot;| dark
-  mobile --&gt;|&quot;否（没有写）&quot;| open
+  mobile --&gt;|&quot;否&quot;| tries
+  tries --&gt;|&quot;否&quot;| fix
+  tries --&gt;|&quot;是&quot;| stop
+  fix --&gt; valid
   dark --&gt; toP5</pre>
 <h4 id="phase-5整理产出">Phase 5：整理产出</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -310,13 +331,18 @@ flowchart TD
   tree[&quot;确保所有文件都按 docs/features/TOPIC&lt;br/&gt;下的结构放：raw/、research/、&lt;br/&gt;prd/presentation.html、screenshots/&quot;]
   ocr{&quot;用过 OCR 吗？&quot;}
   slides[&quot;slides/ 放原始图片；&lt;br/&gt;_raw_ocr_output.txt 放 OCR 的原始输出&quot;]
-  paths{&quot;所有文件是否都符合 spec-organize&lt;br/&gt;（SPEC-STANDARD.md）的路径约定？&quot;}
+  paths{&quot;所有文件是否都在&lt;br/&gt;上面目录树的位置？&quot;}
   x1{&quot;1. prd/presentation.html&lt;br/&gt;是否存在，并且有效？&quot;}
   x2{&quot;2. 所有调研文档是否&lt;br/&gt;都连同出处存好了？&quot;}
   x3{&quot;3. 反方辩论是否有记录？&quot;}
   x4{&quot;4. INDEX.md 是否已经&lt;br/&gt;写进全部产出？&quot;}
   done([&quot;结束：整条流水线完成&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  clash{&quot;该放的位置上&lt;br/&gt;已经有别的文件吗？&quot;}
+  mv[&quot;把放错的文件移过去&quot;]
+  both[&quot;两个文件都不动，&lt;br/&gt;把两个路径告诉用户&quot;]
+  missed{&quot;缺的这一项&lt;br/&gt;已经补过一次了吗？&quot;}
+  patch[&quot;回到产出它的那个 Phase，&lt;br/&gt;只补缺的这一项&quot;]
+  stop([&quot;停止：告诉用户缺哪一项，&lt;br/&gt;不说已经完成&quot;])
   start --&gt; idx
   idx --&gt; tree
   tree --&gt; ocr
@@ -324,15 +350,22 @@ flowchart TD
   ocr --&gt;|&quot;否&quot;| paths
   slides --&gt; paths
   paths --&gt;|&quot;是&quot;| x1
-  paths --&gt;|&quot;否（没有写）&quot;| open
+  paths --&gt;|&quot;否&quot;| clash
+  clash --&gt;|&quot;否&quot;| mv
+  clash --&gt;|&quot;是&quot;| both
+  mv --&gt; x1
+  both --&gt; x1
   x1 --&gt;|&quot;是&quot;| x2
-  x1 --&gt;|&quot;否（没有写）&quot;| open
+  x1 --&gt;|&quot;否&quot;| missed
   x2 --&gt;|&quot;是&quot;| x3
-  x2 --&gt;|&quot;否（没有写）&quot;| open
+  x2 --&gt;|&quot;否&quot;| missed
   x3 --&gt;|&quot;是&quot;| x4
-  x3 --&gt;|&quot;否（没有写）&quot;| open
+  x3 --&gt;|&quot;否&quot;| missed
   x4 --&gt;|&quot;是&quot;| done
-  x4 --&gt;|&quot;否（没有写）&quot;| open</pre>
+  x4 --&gt;|&quot;否&quot;| missed
+  missed --&gt;|&quot;否&quot;| patch
+  missed --&gt;|&quot;是&quot;| stop
+  patch --&gt; x1</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，目录下只有 SKILL.md 一个文件。 首次真实运行就是创建它的那次：2026-07-18 用&quot;The impact of AI on home prices&quot;跑通（b1cdd2d6）。 opencode 的 skill 使用计数里记了 1 次使用，最后一次在 2026-07-23（<code>~/.local/share/opencode/opencode.db</code>，会话 ses_043c755b 读到的计数文件）。 那次用在哪个题目、效果如何，属于 UNKNOWN。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -372,35 +405,35 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>用户点名用 superpowers:brainstorming 补充已有调研（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>），要不要在流程里加这一步？</td>
-<td>SKILL.md 没有调用 brainstorming，只把已有材料交给三个调研 agent</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加。用户点名它是为了当次补充已有调研；把已有材料交给三个调研 agent 已经做到这一点（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。流程不变</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td><code>docs/features/&lt;topic&gt;/</code> 下的 <code>research/</code>、<code>screenshots/</code>、<code>prd/presentation.html</code> 是否符合 SPEC-STANDARD.md？</td>
-<td>未核对；SPEC-STANDARD.md 的 <code>prd/</code> 放 PRD 文档，不放 HTML</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：核对过，不完全符合：SPEC-STANDARD.md 没有 <code>research/</code>、<code>screenshots/</code>，<code>prd/</code> 也不放 HTML。目录不改，因为 HTML 放 <code>prd/</code> 是用户说的（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>）；质量门改成以 Phase 5 的目录树为准（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>三路调研的数据源（Moody&#x27;s、Zillow、FHFA 等）偏房产，换题目时要不要改成通用写法？</td>
-<td>SKILL.md 写的是房产数据源的例子</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：改成通用写法。房产来源保留作例子，SKILL.md 加一句：换题目时用同类的来源和搜索词（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>配图的下限是 5 张还是 7 张？<code>SKILL.md</code> 第 230 行 &quot;<strong>Minimum images:</strong> At least 5-7 supporting images&quot;，一个范围当不了下限</td>
-<td>未定（agent-job-tracker#94）。用户要的是每段配一张（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-F">ARD-F</a>），没有给过张数。写 5：5 张就过关。写 7：5、6 张还要再找。也可以改成&quot;每个主要段落一张&quot;</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：每个主要段落一张（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-F">ARD-F</a>），全文至少 5 张。取原来那个范围的下限（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>审图的四个问题，哪些答案算 FAIL？<code>SKILL.md</code> 第 217 到 224 行列了四问，第 226 行只说 &quot;For each image, return: PASS / FAIL + reason&quot;</td>
-<td>未定（agent-job-tracker#94）。有一问不过就 FAIL：换图会多。只看第 1 问，也就是切不切题（用户的原话，<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-K">PRD-K</a>）：其余三问只写进理由</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：四问有一问不过就 FAIL。<a class="id-ref" href="#DSGN-G">DSGN-G</a> 本来就把四问都列为审核标准。每段最多搜 3 次，免得一直换图</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -431,6 +464,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>agent-job-tracker#94：新增 <a class="id-ref" href="#QUES-D">QUES-D</a>（配图下限）和 <a class="id-ref" href="#QUES-E">QUES-E</a>（审图的 FAIL 条件）；skill 没有改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 里 15 处「没有写」的分支都定了走法，<a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-E">QUES-E</a> 已定；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-H">DSGN-H</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a> 和 <code>SKILL.md</code> 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的</td>
 </tr>
 </tbody></table></div>
       </div>

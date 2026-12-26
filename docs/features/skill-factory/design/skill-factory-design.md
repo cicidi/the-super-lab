@@ -201,15 +201,15 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 |---|---|---|---|---|
 | QUES-A | `CONVENTIONS.md` 要不要放回仓库？ | 已定：放回，Cursor 的位置已改（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
 | QUES-B | `personal-skills/` 要不要继续放在公开仓库里？ | 已定：继续公开，但不放个人数据（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
-| QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 先保留。出处是 UNKNOWN，多数从来没有统计过 | cicidi | no |
-| QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 现在没有程序执行。建议去掉行数限制，把能自动查的并入 `check_skills.py` | cicidi | no |
-| QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库 | cicidi | no |
-| QUES-F | SDD 以外的 skill 要不要有自动测试？ | 没有找到原话（DSGN-R）。现在只有格式检查 | cicidi | no |
+| QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留数字，出处仍是 UNKNOWN；它们是愿望，不当验收条件 | cicidi | no |
+| QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：去掉 150 行限制；skill 里的 Quality Gates 是给 AI 看的清单，能挡住提交的只有 `tools/check_skills.py` 和 CI | cicidi | no |
+| QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不做；需要时由用户说要收哪个 skill | cicidi | no |
+| QUES-F | SDD 以外的 skill 要不要有自动测试？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；带脚本的 skill 改脚本时要实际跑一次 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
 | QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
 | QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写规格。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写规格，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
-| QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 要。用户 2026-12-25 定：先补每天用的 wayfinder、spec-ticket、spec-write、spec-review、implement，别的 skill 等下次要改时再补。记在 tracker 的 cicidi/agent-job-tracker#94 | AI 查完人决定 | no |
+| QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：全部补上。用户 2026-12-25 先说只补每天用的几个，后来又说「还有那些没做完的 一口气干完 别再问我了」 | AI 查完人决定 | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -235,3 +235,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改规格（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
 | 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
 | 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
+| 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |

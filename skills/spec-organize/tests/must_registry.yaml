@@ -205,9 +205,9 @@ items:
     text: '7. 子问题（PRD-L）：每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。人没问到的盲区和风险，AI 必须主动提出来。'
     method: llm
     check: ''
-  - id: MUST-BF
+  - id: MUST-BS
     source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:101
-    text: '- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。'
+    text: '- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。检查父 feature 时，每一级子 feature 的清单也要读；检查子 feature 时只读它自己和它下面的（与 spec-ticket 的 ARD-U 相同）。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。'
     method: llm
     check: ''
   - id: MUST-BG

@@ -91,15 +91,15 @@ wayfinder 把大任务画成 tracker 上的一张地图，把一个个要定的�
 
 ## IMPL-E — 补齐 PRD 和 skill 之间的差距
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（分支 docs/94-remaining-branches）
 **依赖：** 无
 **挡住：** IMPL-F
 
 核对时发现 PRD 和 skill 有三处对不上，各记成一个未决问题：QUES-A（PRD-F1 写的事 wayfinder 不做），QUES-B（PRD 写的目录过时了，也没有提 prototype），QUES-C（PRD-N1 现在指什么不清楚）。
-用户回答这三个问题以后，用 spec-write 把 PRD 改成和回答一致。
-PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F4` 和 `PRD-N1` 这五个编号带数字，而标准要求编号只用字母（`skills/spec-organize/SPEC-STANDARD.md` 的 IDs 一节）。改编号时留一张旧编号对新编号的表。
+三个问题 2026-12-25 由 agent 定下，PRD 已改成和回答一致。
+PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F4` 和 `PRD-N1` 这五个编号带数字，而标准要求编号只用字母（`skills/spec-organize/SPEC-STANDARD.md` 的 IDs 一节）。它们原样保留，因为编号不能改名（quality-automation 的 QUES-D）；新编号只用字母。
 
-**Verify:** QUES-A、QUES-B、QUES-C 在未决问题清单里都有用户的回答；PRD 里它们点到的行和回答一致；PRD 的编号都只用字母，并有旧编号对新编号的表。
+**Verify:** QUES-A、QUES-B、QUES-C 在未决问题清单里都有回答；PRD 里它们点到的行和回答一致。2026-12-25 成立。
 
 ## IMPL-F — 把 test plan 补到标准要求
 
@@ -122,3 +122,4 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F4` 和 `PRD-N1` 这五�
 |------|--------|
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 记下六个已上线的 skill 和三项没做的任务 |
 | 2026-12-25 | 按提交 `660a6b1` 核对后改写：grilling 和 grill-with-docs 两项去掉，因为这两个 skill 已并入 research；已完成的任务写上日期、提交和当天运行 Verify 的结果；去掉「research 重新设计合并后再核对」一项，这次核对已经做了 |
+| 2026-12-25 | IMPL-E 已完成：QUES-A、QUES-B、QUES-C 由 agent 定下，PRD 已改；带数字的旧编号保留 |

@@ -20,7 +20,7 @@ python3 tools/eval_next_steps.py   # preflight + printed checklist
 ## Parallel runs (TST-C)
 
 - Set three entries in `eval.yaml` → `gold.models`.
-- Same requirement/context; separate `runs/<model>/` trees.
+- Same requirement/context; separate `runs/<model>/` trees (this manual process only; the tools write elsewhere).
 - Compare only within the same `gold.version` in `annotations.yaml`.
 
 ## Variants (TST-F)

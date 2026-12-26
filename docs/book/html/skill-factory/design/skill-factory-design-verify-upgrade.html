@@ -45,7 +45,7 @@
 <p><strong id="DSGN-T"><a id="dsgn-t"></a><a class="id-ref" href="#DSGN-T">DSGN-T</a> 同一份 skill 装进所有 AI 工具。</strong> 2026-07-14 用户说，安装和升级都要覆盖两个 IDE，&quot;script and skill 都要作&quot;（6d322231，2026-07-14）。 2026-07-24 用户要求 skill 同时放进 Claude Code 和 OpenCode 的 skill 目录，并问两者能否共用一个目录（71979623，2026-07-24）。 2026-09-24 用户把规则定下来：the-super-lab 是唯一的源头，每次先改这里，再部署到 Claude Code、OpenCode 和 Cursor（ef7cf4dd，2026-09-24）。 2026-11-23 用户问 Claude Code 和 Cursor 的 skill 地址变没变，walter-worker 的安装还能不能用（00df8b66，2026-11-23）。 这一问直接引出了 walter-worker 的 commit <code>a3d08d7</code>。</p>
 <p><strong id="DSGN-U"><a id="dsgn-u"></a><a class="id-ref" href="#DSGN-U">DSGN-U</a> 升级由一个 skill 全包，修复也走升级。</strong> 用户说 upgrade skill 要&quot;全包&quot;：安装 skill，更新 CLAUDE.md（7b214ca4，2026-07-17）。 用户还要求发现问题时先改 walter-worker 本身，再通过升级把修复带回来（6d322231，2026-07-14；e5b482e3，2026-07-17）。 这就是 <code>walter-worker-fix</code> 和 <code>walter-worker-upgrade</code> 两个 skill 的来历。前一个还在 walter-worker 仓库里，后一个已经删除（<a class="id-ref" href="#DSGN-AC">DSGN-AC</a>）。</p>
 <h3 id="现在怎么验证">现在怎么验证</h3>
-<p><strong id="DSGN-V"><a id="dsgn-v"></a><a class="id-ref" href="#DSGN-V">DSGN-V</a> 质量门只写在文字里，没有程序去执行。</strong> 早期决策定过两级门：<span class="lvl lvl--must">MUST</span> 门不满足就挡住提交，<span class="lvl lvl--nice">NICE</span> 门只给警告（第 0096、0105、0112 条）。 现在 <code>/skill-builder</code> 的创建、修改和导入流程在保存以后只跑 <code>check_skills.py</code>，不检查 <code>## Quality Gates</code> 里写的条目。 26 个 skill 里，14 个有 <code>## Quality Gates</code> 一节，14 个文件超过 150 行。 所以这些门没有挡住过提交。要不要恢复或者去掉，见入口的 <a href="skill-factory-design.html#open-questions">QUES-D</a>。</p>
+<p><strong id="DSGN-V"><a id="dsgn-v"></a><a class="id-ref" href="#DSGN-V">DSGN-V</a> 质量门只写在文字里，没有程序去执行。</strong> 早期决策定过两级门：<span class="lvl lvl--must">MUST</span> 门不满足就挡住提交，<span class="lvl lvl--nice">NICE</span> 门只给警告（第 0096、0105、0112 条）。 现在 <code>/skill-builder</code> 的创建、修改和导入流程在保存以后只跑 <code>check_skills.py</code>，不检查 <code>## Quality Gates</code> 里写的条目。 26 个 skill 里，14 个有 <code>## Quality Gates</code> 一节，14 个文件超过 150 行。 所以这些门没有挡住过提交。它们只当给 AI 看的清单，150 行限制已去掉，见入口的 <a href="skill-factory-design.html#open-questions">QUES-D</a>。</p>
 <p><strong id="DSGN-W"><a id="dsgn-w"></a><a class="id-ref" href="#DSGN-W">DSGN-W</a> 通用的检查脚本是 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>。</strong> 它取代了过时的 <code>tests/test_skills.sh</code>（<a href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ard-k">skill-builder 的 ARD-K</a>，2026-11-24），查这些：</p>
 <ul>
 <li>元数据能解析，<code>name</code> 等于文件夹名，<code>description</code> 不为空；</li>
@@ -228,6 +228,10 @@
 <tr>
 <td>2026-12-25</td>
 <td><code>/skill</code> 改写成 <code>/skill-builder</code>，链接跟着改（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-K">ARD-K</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-V">DSGN-V</a>：质量门只当清单、去掉 150 行限制（agent 定，入口的 <a class="id-ref" href="skill-factory-design.html#QUES-D">QUES-D</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -57,7 +57,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `7c11a7b`) |
+| **Imported** | `2026-08-02` (commit `7c11a7b`) |
 | **Role** | Entry point — charts a shared map of decision briefs on the issue tracker |
 | **Original** | Charts a map, works through decision briefs one at a time until the route to the destination is clear |
 
@@ -76,7 +76,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `f6255af`) |
+| **Imported** | `2026-08-02` (commit `f6255af`) |
 | **Role** | Builds and sharpens a project's domain model — challenges fuzzy terminology, writes CONTEXT.md glossary and ADRs |
 | **Original** | Active discipline: challenge terms, invent edge cases, write glossary/decisions as they crystallize |
 
@@ -93,7 +93,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `6835420`) |
+| **Imported** | `2026-08-02` (commit `6835420`) |
 | **Role** | Composes `/grilling` and `/domain-modeling` into one session — interviews the user relentlessly to sharpen a plan |
 | **Original** | Run a grilling session using domain-modeling skill |
 
@@ -107,7 +107,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `78242fa`) |
+| **Imported** | `2026-08-02` (commit `78242fa`) |
 | **Role** | Builds throwaway code to answer design questions — logic/state-model terminal apps or UI variations |
 | **Original** | Two branches: logic terminal app or UI variations on a single route |
 
@@ -121,7 +121,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `212aab5`) |
+| **Imported** | `2026-08-02` (commit `212aab5`) |
 | **Role** | Synthesizes current conversation into a spec (PRD), publishes to the issue tracker |
 | **Original** | No interview — just synthesis of what was already discussed |
 
@@ -137,7 +137,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `8730941`) |
+| **Imported** | `2026-08-02` (commit `8730941`) |
 | **Role** | Breaks a plan/design/conversation into tracer-bullet tickets with declared blocking edges |
 | **Original** | Vertical slices through every layer, each demoable on its own, sized for one context window |
 
@@ -153,7 +153,7 @@ When adapting these skills, three principles were followed:
 
 | | |
 |---|---|
-| **Imported** | `2026-07-25` (commit `12c7dce`) |
+| **Imported** | `2026-08-02` (commit `12c7dce`) |
 | **Role** | Implements work from spec/tickets — TDD at pre-agreed seams, typechecking, code review, commit |
 | **Original** | Use `/tdd` where possible, run typechecking, full test suite, code review, commit |
 
@@ -168,13 +168,13 @@ When adapting these skills, three principles were followed:
 ## Import History
 
 ```
-2026-07-25 · grill-with-docs   (6835420) — first import
-2026-07-25 · domain-modeling   (f6255af)
-2026-07-25 · prototype         (78242fa)
-2026-07-25 · wayfinder         (7c11a7b) — imported AND adapted
-2026-07-25 · to-spec           (212aab5)
-2026-07-25 · to-tickets        (8730941)
-2026-07-25 · implement         (12c7dce)
+2026-08-02 · grill-with-docs   (6835420) — first import
+2026-08-02 · domain-modeling   (f6255af)
+2026-08-02 · prototype         (78242fa)
+2026-08-02 · wayfinder         (7c11a7b) — imported AND adapted
+2026-08-02 · to-spec           (212aab5)
+2026-08-02 · to-tickets        (8730941)
+2026-08-02 · implement         (12c7dce)
 2026-08-01 · phase 1 finalize  (43cb1ef) — doc-review, test plan, deploy
 2026-08-02 · merge into root   (8d451059) — import-skills/ merged into skills/
 2026-08-02 · consolidate       (93d4a4a) — all skills in single skills/ directory

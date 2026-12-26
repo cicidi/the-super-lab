@@ -54,6 +54,7 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 **DSGN-A 何时用，何时不用。** 用户接上了 GoPro、Drive 里到了新的 Takeout 包、或者用户要做定期导入时用（SKILL.md 的 When to Use 一节）。
 整理、去重或改名照片库，不用，那是照片库项目的事。要腾出相机或 Drive 的空间，不用，本 skill 从不删除。
 从手机或别的相机导入，也不用：只支持 GoPro 和 Takeout（When NOT to Use 一节）。
+用户点名了一个来源，就只跑那一个；用户要做定期导入而没有点名，两个都跑，先 GoPro，后 Takeout（QUES-E）。
 
 **DSGN-B 文件放在哪里。** 下表是 SKILL.md 的 Where things go 一节，路径相对于照片盘或日志目录。
 
@@ -76,7 +77,8 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 然后试跑：`python3 ~/.claude/skills/import-media/import_media.py gopro --dry-run`。
 试跑报告没有找到相机时，用 `lsusb` 查有没有 GoPro 设备（vendor id `2672`）。
 没有设备，说明相机没开、线只能充电、或者相机在另一种 USB 模式。读卡器里的卡可以用 `--source <卡的挂载点>`。
-`lsusb` 看得到设备而脚本仍找不到相机时怎么办，SKILL.md 没有写（QUES-D）。
+`lsusb` 看得到设备而脚本仍找不到相机，说明相机接上了但没有挂载：请用户确认 USB Connection 是 MTP，再重新插一次。
+两种情况都把查到的告诉用户，并问：重试、改用读卡器，还是这次不导 GoPro；用户回答之后才再试跑（QUES-D）。
 试跑之后，agent 把最后一行给用户看：要复制的文件数、总大小、剩余空间。
 真跑是同一条命令去掉 `--dry-run`；总大小超过几个 GB 时放到后台跑。SKILL.md 记了一个测得的速度：USB 2 上约 30 MB/s，所以 100 GB 大约一小时。
 最后读运行的最后一行，写着 `failed=0` 才可以报告成功。
@@ -89,9 +91,9 @@ frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 这条命令会打开浏览器登录 Google，必须由用户在自己的终端里运行，这样 secret 不会进入对话。
 remote 已经存在但没有 token 时，`rclone config reconnect gdrive:` 重新登录一次。
 
-**DSGN-F 第 3 步：Google Takeout 的每次运行。** 先试跑：`python3 ~/.claude/skills/import-media/import_media.py takeout --dry-run`，它列出还没下载的包和 Drive 上的总大小。
+**DSGN-F 第 3 步：Google Takeout 的每次运行。** 先试跑：`python3 ~/.claude/skills/import-media/import_media.py takeout --dry-run`，它列出还没下载的包和这些包的总大小。
 agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所以一个包大约要占它两倍大小的空间。
-空间不够时怎么办，SKILL.md 没有写（QUES-D）。
+空间不够时不真跑：告诉用户需要多少、还剩多少，什么都不删，直接去第 4 步汇报（QUES-D）。
 真跑是同一条命令去掉 `--dry-run`，放到后台跑：它下载新的 zip，再把每个 zip 解开一次。
 最后读运行的最后一行，写着 `failed_files=0` 才可以报告成功。
 
@@ -119,8 +121,9 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 然后用 `rclone lsf` 列出 Drive 文件夹里的文件；列不出来，日志记 `cannot list`，exit code 是 1。
 只有名字是 `takeout-*.zip` 的文件算作要导入的包。有 `.tgz` 或 `.tar.gz` 文件时，日志记一条 `WARNING`：这些文件被忽略，Takeout 要导出成 `.zip`。
 要下载的，是 Drive 上还不在 `zips/` 目录里的那些 zip。
-试跑时，对每个要下载的包记 `would download`，再记 `rclone size` 给出的全部 zip 的大小，exit code 是 0。
-真跑时用 `rclone copy` 加 `--immutable` 下载；下载失败，日志记 `rclone copy failed`，exit code 是 1。
+试跑时，对每个要下载的包记 `would download`，再记 `rclone size` 给出的这些包的总大小，exit code 是 0。
+真跑时用 `rclone copy` 加 `--immutable`，只下载同一批包；没有要下载的，就不运行它（QUES-F）。
+下载失败，日志记 `rclone copy failed`，exit code 是 1。
 之后对 `zips/` 里每个旁边没有 `.extracted` 标记的 zip，按 DSGN-K 解开到 `takeout-<export time>` 目录（zip 文件名去掉末尾的序号）。
 一个 zip 的所有条目都没有失败，才在它旁边写下 `.extracted` 标记；有标记的 zip 以后不再解。
 最后一行以 `takeout done:` 开头，给出 `downloaded`、`failed_files` 和 `free`。
@@ -156,11 +159,15 @@ flowchart TD
   s1[["1. 对数据目录<br/>运行 findmnt --target"]]
   rw{"盘在不在，而且挂载选项<br/>是否以 rw 开头？"}
   stop(["停止：告诉用户盘不在<br/>或者是只读的"])
+  which{"要导入哪个来源？"}
   toGopro(["转到：2. GoPro"])
+  toTakeout(["转到：3. Google Takeout"])
   start --> s1
   s1 --> rw
   rw -->|"否"| stop
-  rw -->|"是"| toGopro
+  rw -->|"是"| which
+  which -->|"用户点名 GoPro，或者<br/>没有点名（两个都跑）"| toGopro
+  which -->|"用户只点名 Takeout"| toTakeout
 ```
 
 ### 2. GoPro
@@ -184,8 +191,12 @@ flowchart TD
   f0{"它写的是 failed=0 吗？"}
   nice[["NICE：再试跑一次，确认它报告<br/>没有剩下要复制的文件"]]
   bad["不要报告成功；不得（MUST NOT）<br/>说存储卡可以清空"]
+  mtp["相机接上了，但没有挂载：请用户确认<br/>USB Connection 是 MTP，再重新插一次"]
+  askCam[/"把查到的告诉用户，并问：重试、<br/>改用读卡器，还是这次不导 GoPro？"/]
+  cam{"用户怎么选？"}
+  both{"这次也要导入 Takeout 吗？"}
   toTakeout(["转到：3. Google Takeout"])
-  open(["SKILL.md 没有写"])
+  toReport(["转到：4. 汇报"])
   start --> g1
   g1 --> g2
   g2 --> noCam
@@ -193,9 +204,13 @@ flowchart TD
   noCam -->|"否"| g3
   lsusb --> dev
   dev -->|"否"| cause
-  dev -->|"是（没有写）"| open
+  dev -->|"是"| mtp
   cause --> card
-  card --> open
+  mtp --> card
+  card --> askCam
+  askCam --> cam
+  cam -->|"重试，或者改用读卡器<br/>（加 --source）"| g2
+  cam -->|"这次不导"| both
   g3 --> big
   big -->|"是"| runBg
   big -->|"否"| run
@@ -204,8 +219,10 @@ flowchart TD
   g5 --> f0
   f0 -->|"是"| nice
   f0 -->|"否"| bad
-  nice --> toTakeout
-  bad --> toTakeout
+  nice --> both
+  bad --> both
+  both -->|"是"| toTakeout
+  both -->|"否"| toReport
 ```
 
 ### 3. Google Takeout：每次运行
@@ -216,7 +233,7 @@ flowchart TD
   start(["开始：3. Google Takeout"])
   setup{"一次性设置做过了吗？"}
   toSetup(["转到：Google Takeout：一次性设置"])
-  t1[["3.1 试跑：<br/>import_media.py takeout --dry-run<br/>（列出还没下载的包<br/>和 Drive 上的总大小）"]]
+  t1[["3.1 试跑：<br/>import_media.py takeout --dry-run<br/>（列出还没下载的包<br/>和它们的总大小）"]]
   show["真跑之前必须（MUST）：<br/>给用户看试跑的汇总"]
   t2["3.2 把这个大小和剩余空间比一比；<br/>解开之后 zip 还留着，所以一个包<br/>大约要占它两倍大小的空间"]
   room{"剩余空间够吗？"}
@@ -225,8 +242,8 @@ flowchart TD
   f0{"它写的是 failed_files=0 吗？"}
   good["可以报告成功"]
   bad["不要报告成功"]
+  small["不真跑：告诉用户需要多少空间、<br/>还剩多少；什么都不删"]
   toReport(["转到：4. 汇报"])
-  open(["SKILL.md 没有写"])
   start --> setup
   setup -->|"否"| toSetup
   setup -->|"是"| t1
@@ -234,7 +251,8 @@ flowchart TD
   show --> t2
   t2 --> room
   room -->|"是"| t3
-  room -->|"否（没有写）"| open
+  room -->|"否"| small
+  small --> toReport
   t3 --> t4
   t4 --> f0
   f0 -->|"是"| good
@@ -397,8 +415,9 @@ flowchart TD
   warn["日志记 WARNING：这些文件被忽略；<br/>export Takeout as .zip"]
   todo["要下载的：Drive 上每一个还不在<br/>zips 目录里的 takeout zip"]
   dry{"是试跑吗？"}
-  dryEnd(["结束：对每个包日志记 would download，<br/>再记全部 zip 的 rclone size；<br/>exit code 0"])
-  copy[["rclone copy 加 --immutable：<br/>下载 takeout zip"]]
+  dryEnd(["结束：对每个包日志记 would download，<br/>再记这些包的 rclone size；<br/>exit code 0"])
+  none{"有要下载的包吗？"}
+  copy[["rclone copy 加 --immutable：<br/>只下载要下载的那些 zip"]]
   copied{"rclone copy 成功了吗？"}
   noCopy(["停止：日志记 rclone copy failed；<br/>exit code 1"])
   more{"zips 目录里还有下一个<br/>takeout zip 吗？"}
@@ -426,7 +445,9 @@ flowchart TD
   warn --> todo
   todo --> dry
   dry -->|"是"| dryEnd
-  dry -->|"否"| copy
+  dry -->|"否"| none
+  none -->|"有"| copy
+  none -->|"没有"| more
   copy --> copied
   copied -->|"否"| noCopy
   copied -->|"是"| more
@@ -545,12 +566,12 @@ Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | SKILL.md 和脚本原来写着某一台机器的绝对路径，仓库的约定不允许；怎么改？ | 已改（2026-12-25）：两个文件里不再有路径，位置来自环境变量或 `~/.config/import-media/env`（DSGN-B） | cicidi | no |
-| QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | skill 已提交进仓库（用户 2026-12-25 决定）；PRD 和 decision-history 还没有，UNKNOWN | cicidi | no |
-| QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 只有读位置的 4 个测试和 `--dry-run`（Testing Decisions） | cicidi | no |
-| QUES-D | 两个分支 SKILL.md 没有写怎么走：`lsusb` 看得到设备而脚本仍找不到相机；Takeout 的剩余空间不够。要不要补上？ | SKILL.md 没有写；流程图里标为「没有写」 | cicidi | no |
-| QUES-E | 一次导入，GoPro 和 Takeout 两个来源要不要都跑？`SKILL.md` 第 79 行 "### 2. GoPro" 和第 96 行 "### 3. Google Takeout" 依次排着，没有说什么时候只跑一个；脚本每次只收 `gopro` 或 `takeout` 中的一个（`import_media.py` 第 314 行） | 未定（agent-job-tracker#94）。都跑：没接相机时第 2 步会报找不到相机。只跑用户说的那个：要写明"定期导入"（第 39 行）指哪一个，还是两个 | cicidi | no |
-| QUES-F | Takeout 的试跑和真跑数的不是同一批 zip，要不要改脚本？试跑只列 `zips/` 里还没有的包（`import_media.py` 第 282、285 到 287 行）；真跑把全部 `takeout-*.zip` 交给 `rclone copy --immutable`（第 291 到 292 行），最后一行的 `downloaded` 仍是开头算的那个数（第 308 行） | 未定（agent-job-tracker#94）。脚本开头的说明和 `tests/test_import_media.py` 都没有管这件事，所以是代码问题。不改：`downloaded` 可能和 rclone 实际下载的个数不同；本地已有的 zip 和 Drive 上不一样时，试跑不提，真跑时 rclone 会报错（推断：按 `--immutable` 的含义，没有实测）。改：让真跑只下载试跑列出的那些包 | cicidi | no |
+| QUES-A | SKILL.md 和脚本原来写着某一台机器的绝对路径，仓库的约定不允许；怎么改？ | 已定：已改（2026-12-25）：两个文件里不再有路径，位置来自环境变量或 `~/.config/import-media/env`（DSGN-B） | cicidi | no |
+| QUES-B | 这个 skill 没有 PRD 和 decision-history；要不要补？ | skill 已提交进仓库（用户 2026-12-25 决定）；PRD 和 decision-history 还没有，UNKNOWN。留着：PRD 和 decision-history 要写用户当初的原话和理由，源文件里没有，不能编 | cicidi | no |
+| QUES-C | 脚本的复制、核对和清单没有自动测试；要不要加？ | 读位置和 Takeout 选包有自动测试（`tests/test_import_media.py`）。留着：从相机复制的那部分要接上相机才能测 | cicidi | no |
+| QUES-D | 两个分支 SKILL.md 没有写怎么走：`lsusb` 看得到设备而脚本仍找不到相机；Takeout 的剩余空间不够。要不要补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：补上。看得到设备：请用户确认 MTP 并重新插，再由用户选重试、读卡器或不导（DSGN-D）。空间不够：不真跑，告诉用户差多少（DSGN-F） | cicidi | no |
+| QUES-E | 一次导入，GoPro 和 Takeout 两个来源要不要都跑？`SKILL.md` 第 79 行 "### 2. GoPro" 和第 96 行 "### 3. Google Takeout" 依次排着，没有说什么时候只跑一个；脚本每次只收 `gopro` 或 `takeout` 中的一个（`import_media.py` 第 314 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：用户点名哪个就只跑哪个；要做定期导入而没有点名时两个都跑，没接相机时按 DSGN-D 问用户（DSGN-A） | cicidi | no |
+| QUES-F | Takeout 的试跑和真跑数的不是同一批 zip，要不要改脚本？试跑只列 `zips/` 里还没有的包（`import_media.py` 第 282、285 到 287 行）；真跑把全部 `takeout-*.zip` 交给 `rclone copy --immutable`（第 291 到 292 行），最后一行的 `downloaded` 仍是开头算的那个数（第 308 行） | 已定（agent 按用户 2026-12-25「别再问我了」定）：改了脚本。试跑和真跑现在用同一批包：Drive 上有、`zips/` 里还没有的那些；没有要下载的就不运行 `rclone copy`。2026-12-25 用本地文件夹代替 Drive 试过。代价：本地已有的 zip 和 Drive 上的不一样时，脚本不会发现 | cicidi | no |
 
 ## Reversibility
 
@@ -566,3 +587,5 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 | 2026-12-25 | 初版：按 SKILL.md 和 import_media.py 反写出 import-media 的 design；流程图在 Flow 一节 |
 | 2026-12-25 | skill 提交进仓库：位置改由环境变量或配置文件给出，不写某一台机器的路径；QUES-A 已答 |
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-E（两个来源要不要都跑）和 QUES-F（Takeout 试跑和真跑的差别）；skill 没有改 |
+| 2026-12-25 | 补上 Flow 里没有写的两个分支；QUES-D、E、F 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；脚本改成试跑和真跑用同一批 Takeout 包；QUES-B、QUES-C 留着 |
+| 2026-12-25 | QUES-C：Takeout 选包加了测试；复制相机文件仍没有 |

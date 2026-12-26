@@ -7,6 +7,7 @@ on:
       - "skills/**"
       - "import-skills/**"
       - "tools/**"
+      - "tests/**"
       - "docs/features/**"
       - "docs/INDEX.md"
       - ".github/workflows/sdd-mechanical.yml"
@@ -15,6 +16,7 @@ on:
       - "skills/**"
       - "import-skills/**"
       - "tools/**"
+      - "tests/**"
       - "docs/features/**"
       - "docs/INDEX.md"
       - ".github/workflows/sdd-mechanical.yml"
@@ -24,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # tests/test_check_skills.py reads the names of removed skills from git history
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

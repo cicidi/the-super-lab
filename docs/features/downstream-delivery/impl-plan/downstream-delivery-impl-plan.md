@@ -108,16 +108,16 @@ PR 合并以后，spec-publish 把规格的 HTML 站点更新到本机网站 `ht
 
 ## IMPL-F — 补齐 PRD 和 skill 之间的差距
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（PR #42）
 **依赖：** 无
 **挡住：** IMPL-G
 
 核对时发现 PRD、入口 design 和 skill 有三处对不上，各记成一个未决问题：QUES-A（最后一步是 implement 还是 auto-tdd），QUES-B（PRD-F3 说的 verification skill 在 implement 里找不到），QUES-C（PRD 只点了三个 skill 的名字，链上有七个）。
 入口 design 自己还有两处记成了未决问题：QUES-H（标题和目录的名字不一致）和 QUES-I（DSGN-A 里「Downstream 阶段」的说法）。
-用户回答这五个问题以后，用 spec-write 把 PRD 和入口 design 改成和回答一致。入口 design 的 Solution 一节在 QUES-B 有回答之前不改。QUES-A 的回答如果要改 skill，先改那个 skill 自己的规格。
-PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四个编号带数字，而标准要求编号只用字母（`skills/spec-organize/SPEC-STANDARD.md` 的 IDs 一节）。改编号时留一张旧编号对新编号的表。
+五个问题 2026-12-25 由 agent 定下，PRD 和入口 design 已改成和回答一致。QUES-A 要改 wayfinder，先改它自己的规格。
+PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四个编号带数字，而标准要求编号只用字母（`skills/spec-organize/SPEC-STANDARD.md` 的 IDs 一节）。它们原样保留，因为编号不能改名（quality-automation 的 QUES-D）；新编号只用字母。
 
-**Verify:** QUES-A、QUES-B、QUES-C、QUES-H、QUES-I 在未决问题清单里都有用户的回答；PRD 和入口 design 里它们点到的句子和回答一致；PRD 的编号都只用字母，并有旧编号对新编号的表。
+**Verify:** QUES-A、QUES-B、QUES-C、QUES-H、QUES-I 在未决问题清单里都有回答；PRD 和入口 design 里它们点到的句子和回答一致；wayfinder 的 Pipeline 一行以 implement 结尾。
 
 ## IMPL-G — 把 test plan 补到标准要求
 
@@ -125,25 +125,24 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四�
 **依赖：** IMPL-F
 **挡住：** 无
 
-[test plan](../test-plan/downstream-delivery-test-plan.md) 现在有四处不够。
+[test plan](../test-plan/downstream-delivery-test-plan.md) 现在有三处不够。
 第一，它没有 `## Traceability` 一节，三个用例也没有写各自覆盖哪条需求。
 第二，用例没有 `结果` 一列。
-第三，TST-B 检查 implement 的 `SKILL.md` 提到 verification-before-completion，按现在的文件它会不通过（QUES-B）。
-第四，TST-A 说在样例上运行检查，没有写样例在哪里，是 UNKNOWN；执行顺序一节说的「pipeline integration doc」指的文件已经过时（QUES-D）。
-这个任务补上 Traceability 表和结果一列，让每个用例写明覆盖的需求和跑它的自动测试（或者手工步骤），按 IMPL-F 的回答改写 TST-B，并给 PRD-B、PRD-N1 这两条没有用例的需求各补一个用例或写明理由。
+第三，TST-A 说在样例上运行检查，没有写样例在哪里，是 UNKNOWN。
+这个任务补上 Traceability 表和结果一列，让每个用例写明覆盖的需求和跑它的自动测试（或者手工步骤），并给 PRD-B、PRD-N1 这两条没有用例的需求各补一个用例或写明理由。
 
 **Verify:** test plan 有 `## Traceability` 一节，列出 PRD 的全部需求编号；每个用例写明覆盖的需求和怎么跑，并有 `结果`；`python3 tools/run_spec_checks.py docs/features/downstream-delivery` 报告 0 处问题。
 
 ## IMPL-H — 定下 `skills/spec-pipeline/INTEGRATIONS.md` 的去留
 
-**状态：** 未开始
+**状态：** 已完成 2026-12-25（分支 docs/94-remaining-branches）
 **依赖：** 无
 **挡住：** 无
 
 入口 design 的 DSGN-B 指向这份文件找步骤之间的检查。它里面没有检查，也没有提这条链上的 spec-ingest、spec-ticket、implement、auto-tdd，用的还是旧编号（QUES-D）。
-用户决定它是更新、删掉还是留着不管；要更新或删掉时，按 SDD 的做法先改规格，再改文件。
+2026-12-25 由 agent 定下：文件留着不管，DSGN-B 改为指向 skill 链分篇的 DSGN-E。
 
-**Verify:** QUES-D 在未决问题清单里有用户的回答；这份文件的现状和回答一致。
+**Verify:** QUES-D 在未决问题清单里有回答；入口 design 的 DSGN-B 不再指向这份文件。2026-12-25 成立。
 
 ## Change Log
 
@@ -151,3 +150,5 @@ PRD 里还有一处不符合标准：`PRD-F1` 到 `PRD-F3` 和 `PRD-N1` 这四�
 |------|--------|
 | 2026-12-12 | 初版草稿（没有提交）：按提交 `6fd1f3c` 记下已上线的 skill 和没做的任务 |
 | 2026-12-25 | 按提交 `660a6b1` 核对后改写：已完成的任务写上日期、提交和当天运行 Verify 的结果；加 spec-publish 一项；implement 一项补上工单状态、进度标记和换包这几次改动；IMPL-F 加上 QUES-H 和 QUES-I |
+| 2026-12-25 | IMPL-F 只剩 wayfinder 一行没改；IMPL-G 去掉已改好的 TST-B；IMPL-H 已完成。依据的回答是 agent 定的 |
+| 2026-12-25 | IMPL-F 已完成：wayfinder 的 Pipeline 一行以 implement 结尾 |

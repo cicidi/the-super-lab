@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from checks.frontmatter import _parse_frontmatter
+from checks.frontmatter import _parse_frontmatter, fence_end
 from checks.paths import supporting_type
 
 CAPS: dict[str, int] = {
@@ -24,9 +23,6 @@ CAPS: dict[str, int] = {
 }
 
 
-_FENCE = re.compile(r"(`{3,}|~{3,})(.*)$")
-
-
 def counted_lines(text: str) -> int:
     """Lines that count towards the cap: all but Mermaid flowchart blocks (ARD-DH)
     and the table lines under `## Open Questions` (ARD-DJ).
@@ -42,8 +38,8 @@ def counted_lines(text: str) -> int:
     count, i = 0, 0
     tracker = seen = False  # inside the first `## Open Questions` section; one was seen
     while i < len(lines):
-        opener = _FENCE.match(lines[i])
-        if not opener:
+        end = fence_end(lines, i)
+        if end is None:
             if lines[i].startswith("## "):
                 tracker = lines[i].strip() == "## Open Questions" and not seen
                 seen = seen or tracker
@@ -51,18 +47,10 @@ def counted_lines(text: str) -> int:
                 count += 1
             i += 1
             continue
-        mark, info = opener.group(1), opener.group(2).strip()
-        end = i + 1
-        while end < len(lines):
-            closer = _FENCE.match(lines[end])
-            if closer and closer.group(1)[0] == mark[0] and len(closer.group(1)) >= len(mark) \
-                    and not closer.group(2).strip():
-                break
-            end += 1
         closed = end < len(lines)
         body = [s.strip() for s in lines[i + 1:end]]
         first = next((s for s in body if s and not s.startswith("%%")), "")
-        if closed and mark == "```" and info == "mermaid" and first.split(" ")[0] in ("flowchart", "graph"):
+        if closed and lines[i].rstrip() == "```mermaid" and first.split(" ")[0] in ("flowchart", "graph"):
             i = end + 1
             continue
         count += min(end, len(lines) - 1) - i + 1

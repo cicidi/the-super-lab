@@ -38,7 +38,8 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 ## Design
 
 **DSGN-A 触发和范围。** 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（PRD-B）。
-不用于 Shorts、超过 2 小时的视频、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。
+不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。
+超过 2 小时的视频，用户确认后才处理（QUES-H）。
 
 **DSGN-B 取视频 id。** 从链接的 `v=` 参数或 `youtu.be/` 短链路径里取出视频 id（Step 1）。
 
@@ -46,26 +47,27 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 这些信息有两个用途：第三层兜底，以及精校时的上下文（PRD-E、PRD-F）。
 
 **DSGN-D 第一层：字幕接口。** 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（PRD-C）。
-成功就把它当作准确文本，跳过第二层。
+成功就用它当原始文字稿，跳过第二层；它同样要经过精校（QUES-I）。
 
 **DSGN-E 第二层 a：音频加 Whisper。** 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 `base` 模型转写，有显卡就用显卡（PRD-C、PRD-D）。
 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（PRD-H）。
 
 **DSGN-F 第二层 b：截图加 OCR。** 针对硬字幕：用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（PRD-D、PRD-H）。
-两层都有结果时合并。只有 Whisper 结果稀疏或用户确认有硬字幕时才跑这一层（Anti-Patterns 一节）。
+两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（QUES-J）。
 
 **DSGN-G 第三层：只用元数据。** 前面都失败时，只用 DSGN-C 抓到的信息写总结，不出文字稿（PRD-E）。
 
 **DSGN-H 精校。** 把原始转写、标题、描述、评论、频道主题一起交给 LLM，要求按上下文改正听错的术语（PRD-F）。
 规则：不改说话人的观点；不加原文没有的内容；拿不准的改动用方括号标出；保留时间戳；输出纯文本。
-任何第二层的结果都必须经过这一步，原始输出不能当最终文字稿。
+第一层和第二层的结果都必须经过这一步，原始输出不能当最终文字稿（QUES-I）。
 
 **DSGN-I 结构化总结。** 从精校后的文字稿（第三层时从元数据）写出五块：一句话核心观点、3 到 7 条要点、目标观众、可操作建议、值得引用的话或数据（PRD-B）。
 
 **DSGN-J 交付。** 返回三样东西：存成文本文件的文字稿、内联的 markdown 总结、处理报告（用了哪几层、耗时、置信度说明）（PRD-G）。
-SKILL.md 没有规定文字稿存到哪里；保存文件只是 NICE 级要求，见 QUES-C。
+文字稿必须保存，默认存到当前工作目录，文件名是 `<视频 id>-transcript.txt`，并把完整路径告诉用户。
+已有同名文件就在名字后面加编号，不覆盖；清理临时文件时不能碰它（QUES-C）。
 
-**DSGN-K 质量门。** 必须先试第一层再下载；精校前必须先抓元数据；第二层之后必须精校；必须报告用了哪几层。
+**DSGN-K 质量门。** 必须先试第一层再下载；精校前必须先抓元数据；第一层和第二层之后都必须精校；必须报告用了哪几层。
 必须支持中英文；处理完必须删掉音频和截帧等临时文件；视频超过 1 小时前必须提醒用户。
 超过 2 小时的视频，没有用户确认不处理（Anti-Patterns 一节）。
 
@@ -95,7 +97,7 @@ flowchart TD
   t1[["Step 3，Tier 1：用 youtube-transcript-api<br/>取字幕；MUST 先试这一步，<br/>再试任何下载的办法"]]
   ok{"取到了吗？"}
   join["把所有片段合成一份<br/>带时间戳的文字稿"]
-  truth["这就是基准文本：跳过 Tier 2"]
+  truth["用它当原始文字稿：跳过 Tier 2，<br/>但仍要在 Step 4 精校"]
   toS4(["转到：Step 4 到 Step 6"])
   toT2(["转到：Step 3，Tier 2"])
   start --> s1
@@ -163,16 +165,16 @@ flowchart TD
   flag["用方括号标出来"]
   stamps{"有时间戳吗？"}
   keepTs["保留时间戳"]
-  s43["3. 输出干净的纯文本：一份改正后的<br/>文字稿文档，存成文件"]
+  s43["3. 输出干净的纯文本：一份改正后的<br/>文字稿文档，存到当前工作目录的<br/>VIDEO_ID-transcript.txt；<br/>有同名文件就加编号，不覆盖"]
   s5["Step 5：生成结构化总结：核心论点、<br/>3-7 个要点、目标受众、<br/>值得引用的原话和数据"]
   act{"适合给出可执行的建议吗？"}
   takeaways["加上可执行的建议：观众看完后<br/>可以具体去做的事"]
   s6["Step 6：把结果交给用户"]
   hasT{"有改正后的文字稿吗？"}
-  s61["1. 改正后的文字稿，<br/>存成文本文件"]
+  s61["1. 改正后的文字稿：<br/>告诉用户文件的完整路径"]
   s62["2. 结构化总结，用 markdown 直接写在回复里"]
   s63["3. 处理报告：用了哪几层、<br/>时长、对可信度的说明"]
-  clean["清理临时文件（音频、帧图）"]
+  clean["清理临时文件（音频、帧图），<br/>不删文字稿"]
   done(["结束"])
   start --> failed
   failed -->|"是"| t3
@@ -233,7 +235,7 @@ flowchart TD
 
 ## Out of Scope
 
-Shorts、超过 2 小时的视频、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
+Shorts、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
 批量处理整个频道也不在本 skill 里；当晚的 40 个频道批量转写是 agent 另写脚本完成的（ee946b73，2026-07-18），见 QUES-E。
 
 ## Further Notes
@@ -251,14 +253,13 @@ Shorts、超过 2 小时的视频、下载视频本身、非公开或有年龄�
 ## Drawbacks
 
 Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 `large`，见 QUES-D。
-SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第二层 a"，质量门却要求先试第一层；提醒线是 1 小时，拒绝线是 2 小时，见 QUES-F。
 示例代码也对不上：yt-dlp 输出 `/tmp/yt_audio_<id>.mp3`，Whisper 却读 `/tmp/yt_audio.mp3`；第二层 b 要的视频文件没有给下载命令。
 
 ## Risks and Mitigations
 
 | 风险 | 缓解 |
 |---|---|
-| 清理临时文件时把文字稿也删了 | 当晚真的发生过，用户追问文字稿去哪了（PRD-G）；SKILL.md 没有规定保存位置，见 QUES-C |
+| 清理临时文件时把文字稿也删了 | 当晚真的发生过，用户追问文字稿去哪了（PRD-G）；现在规定了保存位置，清理时不碰它（DSGN-J） |
 | 文字稿全挤在一行，看起来像没转完 | 当晚一条 30 分钟视频就这样，用户问"why transcript so short"（ee946b73，history.jsonl）；SKILL.md 没有排版规则 |
 | 机器有显卡但 PyTorch 是 CPU 版，Whisper 很慢 | 当晚重装显卡版解决（ee946b73）；SKILL.md 只说"有显卡就用"，不检查 |
 | 精校时 LLM 编造内容 | 提示词禁止加原文没有的内容，拿不准的用方括号标出（DSGN-H） |
@@ -267,16 +268,16 @@ SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要补做 GitHub 搜索，和现成的开源 skill 比一比（PRD-A）？ | 从未汇报过搜索结果 | cicidi | no |
-| QUES-B | 要不要把本 skill 和 youtube-research-pipeline 合成 `/youtube`（PRD-J）？ | 2026-08-02 推迟，用户回的"B"含义不明 | cicidi | no |
-| QUES-C | 文字稿要不要改成必须保存，并规定保存位置（PRD-G）？ | 现在是 NICE 级，位置没写 | cicidi | no |
-| QUES-D | 转写要不要改用 transcribe-audio，或按语言选模型？ | 现在固定用 `base` | cicidi | no |
-| QUES-E | 要不要支持一次处理一个频道最近一年的视频？ | 当晚用户要过，agent 另写了脚本，skill 没有 | cicidi | no |
-| QUES-F | 第一层与第二层 a 的先后、1 小时和 2 小时两条线，以哪个为准？ | SKILL.md 前后不一致 | cicidi | no |
-| QUES-G | "把skill 放到initiative 里面"是不是指只登记为推荐 skill（PRD-I）？ | agent 这样理解，用户没确认 | cicidi | no |
-| QUES-H | 超过 2 小时的视频是不处理，还是用户确认后处理？`SKILL.md` 第 29 行和第 56 行（When NOT to Use："Video is over 2 hours long"）；第 243 行 "Do NOT process videos over 2 hours without user confirmation" | 未定（agent-job-tracker#94）。两句同出于 commit cd0e658，b04f00a 只改了后一句的措辞。流程图按"确认后处理"画；1 小时那条线另见 QUES-F。不处理：第 243 行多余。确认后处理：When NOT to Use 的那一条要改写 | cicidi | no |
-| QUES-I | Tier 1 拿到的字幕要不要过 Step 4 精校？`SKILL.md` 第 104 行 "this is the ground truth"，第 230 行只要求 "after any Tier 2 transcription"；第 155 行 "The raw transcript CANNOT be used directly"，第 158 行 "from Tier 1, 2a, or 2b" | 未定（agent-job-tracker#94）。四句同在 commit d64e05c 的版本里；用户的原话只说音频和截图转出的文本（PRD-F）。流程图按"要过"画。要过：自动字幕的错字也会改，第 104 行的说法要换。不过：Tier 1 直接进 Step 5，第 158 行去掉 Tier 1 | cicidi | no |
-| QUES-J | 什么条件下跑 Tier 2b？`SKILL.md` 第 217 行："Burned-in subs only" 直接用 Tier 2b；第 221 到 223 行："when you know the video has important on-screen text or burned-in subtitles"；第 246 到 247 行："unless Tier 2a produced sparse results or user confirms burned-in subs exist" | 未定（agent-job-tracker#94）。第 246 到 247 行的限制是 agent 写的，用户没有说过（ARD-D）；DSGN-F 照这两行写。按 "you know"：agent 自己判断有硬字幕就能跑。按第 246 到 247 行：先跑 Tier 2a 或问用户，"只有硬字幕"的视频也一样 | cicidi | no |
+| QUES-A | 要不要补做 GitHub 搜索，和现成的开源 skill 比一比（PRD-A）？ | 从未汇报过搜索结果。留着：要上网搜索和比较，这次不能联网；要不要换成现成的 skill 也得用户定 | cicidi | no |
+| QUES-B | 要不要把本 skill 和 youtube-research-pipeline 合成 `/youtube`（PRD-J）？ | 2026-08-02 推迟，用户回的"B"含义不明。留着：要合并、去掉一个 skill，而且用户回的"B"是什么意思只有用户知道 | cicidi | no |
+| QUES-C | 文字稿要不要改成必须保存，并规定保存位置（PRD-G）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：改成必须保存，因为用户追问过文字稿去哪了（PRD-G）。默认存到当前工作目录的 `<视频 id>-transcript.txt`，不覆盖已有文件，并告诉用户完整路径（DSGN-J） | cicidi | no |
+| QUES-D | 转写要不要改用 transcribe-audio，或按语言选模型？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不改，继续固定用 `base`，和现在的 SKILL.md 一致。中文准确率有限这一点仍记在 Drawbacks；用户要更准时可以另用 transcribe-audio | cicidi | no |
+| QUES-E | 要不要支持一次处理一个频道最近一年的视频？ | 当晚用户要过，agent 另写了脚本，skill 没有。留着：批量处理是一个新的大功能，要用户决定做不做 | cicidi | no |
+| QUES-F | 第一层与第二层 a 的先后、1 小时和 2 小时两条线，以哪个为准？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：永远先试第一层；第二层 a 只给没有字幕的视频用。超过 1 小时先提醒，超过 2 小时要用户确认（质量门的写法） | cicidi | no |
+| QUES-G | "把skill 放到initiative 里面"是不是指只登记为推荐 skill（PRD-I）？ | agent 这样理解，用户没确认。留着：用户这句话是什么意思，只有用户知道 | cicidi | no |
+| QUES-H | 超过 2 小时的视频是不处理，还是用户确认后处理？`SKILL.md` 第 29 行和第 56 行（When NOT to Use："Video is over 2 hours long"）；第 243 行 "Do NOT process videos over 2 hours without user confirmation" | 已定（agent 按用户 2026-12-25「别再问我了」定）：用户确认后处理，流程图本来就这样画。When NOT to Use 去掉这一条，另写一句说明要先确认（DSGN-A、DSGN-K） | cicidi | no |
+| QUES-I | Tier 1 拿到的字幕要不要过 Step 4 精校？`SKILL.md` 第 104 行 "this is the ground truth"，第 230 行只要求 "after any Tier 2 transcription"；第 155 行 "The raw transcript CANNOT be used directly"，第 158 行 "from Tier 1, 2a, or 2b" | 已定（agent 按用户 2026-12-25「别再问我了」定）：要过。自动生成的字幕也有错字，流程图本来就这样画。"ground truth" 那句改成"用作原始文字稿"（DSGN-D、DSGN-H） | cicidi | no |
+| QUES-J | 什么条件下跑 Tier 2b？`SKILL.md` 第 217 行："Burned-in subs only" 直接用 Tier 2b；第 221 到 223 行："when you know the video has important on-screen text or burned-in subtitles"；第 246 到 247 行："unless Tier 2a produced sparse results or user confirms burned-in subs exist" | 已定（agent 按用户 2026-12-25「别再问我了」定）：按流程图：Whisper 结果稀疏、已经知道画面上有重要文字或硬字幕、用户确认有硬字幕，三者有一个就跑；只有硬字幕的视频直接跑。"已经知道"要有页面、描述或评论作依据，不能猜（DSGN-F） | cicidi | no |
 
 ## Reversibility
 
@@ -291,3 +292,4 @@ SKILL.md 内部有不一致：Tier Selection 一节建议"大多数视频跑第�
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | agent-job-tracker#94：新增 QUES-H（超过 2 小时）、QUES-I（Tier 1 要不要精校）、QUES-J（Tier 2b 的条件）；skill 没有改 |
+| 2026-12-25 | QUES-C、D、F、H、I、J 已定，QUES-A、B、E、G 写明为什么留着；DSGN-A、D、F、H、J、K、Flow 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |

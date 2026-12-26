@@ -414,7 +414,7 @@ Reconcile documents with each other and with the code.
      correct is a human decision. Detect, explain, show the evidence from both
      sides, and ask. Never silently pick one, and never rewrite the spec to match
      the code by default. See `AUTHORITY-BY-CONCERN.md`.
-4. Fix nothing in this mode. Formatting and dead links are Lint's to fix
+4. Fix nothing in this mode. Formatting is Lint's to fix; a dead link is reported and spec-write corrects it
    (Mode B; ARD-BV allows only Lint to fix format-class items directly). Tone
    and terminology are content: report each difference with both wordings;
    spec-write makes the change.

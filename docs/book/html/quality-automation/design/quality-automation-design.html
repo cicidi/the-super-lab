@@ -51,7 +51,7 @@
 <h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — spec checks</h4>
 <p><a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> loads checks from <code>skills/spec-organize/tests/checks/</code>.</p>
 <h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Human+agent review</h4>
-<p>spec-review before marking docs <code>final</code>; auto-tdd during implement phase. 现在执行的规则不同：<code>commit-msg</code> 钩子（git 在提交时自己运行的脚本）要求每个改 spec 的提交带一行 <code>Spec-Review:</code>，可以写 <code>skipped by user</code>。 没有东西检查「标成 <code>final</code> 之前」这一步，见<a href="quality-automation-design-gates.html">闸门分篇</a>的 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-S">DSGN-S</a> 和 <a class="id-ref" href="#QUES-J">QUES-J</a>。</p>
+<p>A review record on every spec commit (<a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a>); auto-tdd during implement phase. <code>commit-msg</code> 钩子（git 在提交时自己运行的脚本）要求每个改 spec 的提交带一行 <code>Spec-Review:</code>，可以写 <code>skipped by user</code>。 细节见<a href="quality-automation-design-gates.html">闸门分篇</a>的 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-S">DSGN-S</a>；<a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a> 按 <a class="id-ref" href="#QUES-J">QUES-J</a> 改写过。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>See the <a href="../test-plan/quality-automation-test-plan.html">test-plan</a>. 这些工具自己怎么被测试，见<a href="quality-automation-design-scope-and-risks.html#testing-decisions">范围分篇</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -75,110 +75,110 @@
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>Keep this feature, or fold it into the <code>auto-tdd</code> and <code>bug</code> features under skill-factory?</td>
-<td>Open</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：留着。删除或合并一个 feature 仍然要用户自己提出</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>机械闸门和基线只检查 <code>docs/features/spec-driven-development</code>；对整棵树运行时又不检查每个 feature 的文档类型齐不齐。test-plan 入口要求已提交的树上 0 个问题。要不要让每个 feature 都被检查、都进基线？</td>
-<td>未定。2026-12-25 用 <code>run_spec_checks.py --summary</code> 对五个顶层 feature 目录逐个运行，每个都是 0 个问题，所以现在加进闸门不会马上失败</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：要检查。机械闸门对每个顶层 feature 目录各运行一次检查器；基线仍然只记 SDD，因为 <span class="lvl lvl--must">MUST</span> 问题本来就会让检查器失败。依据：2026-12-25 用 <code>run_spec_checks.py --summary</code> 对五个顶层 feature 目录逐个运行，每个都是 0 个问题，所以现在加进闸门不会马上失败</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-K">IMPL-K</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>CI 只跑 <code>skills/spec-organize/tests/</code> 下 30 个测试文件里的 3 个，<code>tests/</code> 下的 5 个一个不跑。<code>test_tst_a_registry.py</code>、<code>test_tst_x_l1_delta.py</code>、<a href="../../../../../tests/test_check_skills.py"><code>tests/test_check_skills.py</code></a> 这些都只能手工跑。这是有意的吗？</td>
-<td>未定。<a href="../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 跑那 30 个，但没有闸门调用它</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：CI 要跑这两个目录的全部测试；当初只跑三个是不是有意的，没有记录。2026-12-25 本机一起运行，414 个通过、1 个跳过，用时 15 秒。依据：<a href="../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 跑那 30 个，但没有闸门调用它</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-L">IMPL-L</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td><code>ids</code> 检查不报 <code>PRD-F1</code> 这样的编号，而标准不允许。要不要让它报？本 feature 的五个这样的编号要不要换掉，并留一张新旧对照表？</td>
-<td>未定。编号暂时原样保留。discovery-research 和 downstream-delivery 两个 feature 的 PRD 里也有这样的编号</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：旧编号原样保留，检查也不改，因为标准规定编号不能改名。新编号只用字母，由审查来看</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-M">IMPL-M</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>没有闸门运行 L1 内容检查（不调用模型）和可读性运行（调用模型）。L1 检查要不要进机械闸门或者某个钩子？</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：都不进闸门，继续手工运行。L1 检查把 <span class="lvl lvl--must">MUST</span> 行变少也算失败，正常改写句子可能被误拦（推断）；可读性运行要花钱</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-N">IMPL-N</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td><code>eval.yaml</code> 的大多数键，以及环境变量 <code>SDD_EVAL_REPO</code>，没有任何干活的工具读（评测分篇的 <a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-J">DSGN-J</a>）。是让工具去读这个文件，还是把文件减到只剩被读的部分？</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：文件保持现状，它是印在报告里的说明，不驱动工具。只改掉说 <code>SDD_EVAL_REPO</code> 能覆盖 <code>target.repo</code> 的那句注释</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-P">IMPL-P</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>SDD 的 test-plan 说生成的 spec 放在以运行命名的分支上，报告放在 <code>reports/&lt;run_id&gt;.html</code>，<code>run_id</code> 是日期加分支名。工具把两样都写到 <code>skills/spec-organize/tests/runs/</code> 下，<code>run_id</code> 是 UTC 时间；手册又写了第三个目录。哪个对？</td>
-<td>未定。默认路径上的报告，<code>check_eval_reports.py</code> 看不到</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：以工具现在写的位置和 <code>run_id</code> 为准。SDD 的 test-plan 和手册在那边改。依据：默认路径上的报告，<code>check_eval_reports.py</code> 看不到</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-P">IMPL-P</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>CI 检查结论文件新不新鲜，不检查结论是不是通过。<code>score_eval.py</code> 要不要进机械闸门？</td>
-<td>未定。按 commit <code>660a6b1</code>，所有结论都是通过</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：要进。闸门在最后加一条 <code>score_eval.py</code>，2026-12-25 运行它的退出码是 0。依据：按 commit <code>660a6b1</code>，所有结论都是通过</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-O">IMPL-O</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>SDD 的 test-plan 写的评测里，有几部分没有工具：四种有坑的输入（那里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-F">TST-F</a>）、外部参照里有问题的那个快照（那里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-T">TST-T</a>）、对照 <code>gold/v1/annotations.yaml</code> 打分、建评测分支。这些是要补的缺口，还是本来就留给人做？</td>
-<td>未定。手册为第一项写了手工流程</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：留给人做，不补工具。SDD 的 test-plan 在那边写明。依据：手册为第一项写了手工流程</td>
 <td>cicidi</td>
-<td>no；<a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-P">IMPL-P</a> 等它</td>
+<td>no</td>
 </tr>
 <tr>
 <td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
 <td><a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a> 要求文档标成 <code>final</code> 之前过一遍 spec-review。没有任何东西盯着这个变化；钩子要求的是每次改 spec 的提交带一条审查记录，而记录可以是 <code>skipped by user</code>。<a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a> 要不要改写成实际执行的那条规则？</td>
-<td>未定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：改写。<a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a> 写成钩子实际执行的规则</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-K"><a id="ques-k"></a><a class="id-ref" href="#QUES-K">QUES-K</a></td>
 <td>test-plan 入口的 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-C">TST-C</a>，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现。是写一个，还是把这个用例搬到 skill-factory？</td>
-<td>未定。<code>check_skills.py</code> 只查格式</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：都不做。这两个 skill 归 skill-factory 规定，<a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-C">TST-C</a> 标成不适用。依据：<code>check_skills.py</code> 只查格式</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-L"><a id="ques-l"></a><a class="id-ref" href="#QUES-L">QUES-L</a></td>
 <td>2026-12-25 用 GitHub 的 API 查到 <code>master</code> 没有分支保护，仓库也没有 ruleset，所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？</td>
-<td>现状已查到（闸门分篇的 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-V">DSGN-V</a>）；是不是有意的：UNKNOWN，要问 cicidi</td>
+<td>现状已查到（闸门分篇的 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-V">DSGN-V</a>）；是不是有意的：UNKNOWN，要问 cicidi。留着：开分支保护要用仓库主人的账号改 GitHub 设置</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-M"><a id="ques-m"></a><a class="id-ref" href="#QUES-M">QUES-M</a></td>
 <td>判分的宽严由本机开关 <code>judge-strict</code> 决定，结论文件和指纹都不记录用的是哪一种（评测分篇的 <a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-M">DSGN-M</a>）。要不要把开关的状态写进结论文件？</td>
-<td>未定。这是核对代码时发现的，没有人提过</td>
+<td>未定。这是核对代码时发现的，没有人提过。留着：改判分脚本以后要真的调用模型跑一次才能验证，这里不能跑</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-N"><a id="ques-n"></a><a class="id-ref" href="#QUES-N">QUES-N</a></td>
 <td>本 feature 的文档只写「怎么运行、挡住什么」，规则留在 SDD；PRD 工具分篇的 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-M">PRD-M</a> 是按代码倒推写下的。这样分工、这些需求，用户确认过吗？</td>
-<td>UNKNOWN：没有找到会话或提交记着用户对这件事的决定。要问 cicidi；它和QUES-A（这个 feature 要不要保留）是连着的。在 cicidi 确认之前，本 feature 的这些文档保持 <code>draft</code></td>
+<td>UNKNOWN：没有找到会话或提交记着用户对这件事的决定。要问 cicidi；它和QUES-A（这个 feature 要不要保留）是连着的。在 cicidi 确认之前，本 feature 的这些文档保持 <code>draft</code>。留着：只有用户能说自己确认过没有</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-O"><a id="ques-o"></a><a class="id-ref" href="#QUES-O">QUES-O</a></td>
 <td>仓库根目录的 <code>tests/</code> 下有四个测试文件，不在 SDD 的 ARD-Q 定的位置（<code>skills/&lt;skill&gt;/tests/</code>）。是有意放在那里，还是该搬？</td>
-<td>未定。在 <code>docs/features/</code> 下搜这四个文件名，只找到用到它们的测试用例，没有找到解释这个位置的决定</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：留在那里。它们测的是 <code>tools/</code> 下的脚本和一个 personal skill 的脚本，不属于 <code>skills/</code> 下的某一个 skill。依据：在 <code>docs/features/</code> 下搜这四个文件名，只找到用到它们的测试用例，没有找到解释这个位置的决定</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 </tbody></table></div>
-<p>这张表是 quality-automation 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。Blocking 一栏写 no，意思是这个问题不挡住本 feature 这些文档的提交，也不挡住已经做完的任务（impl-plan 的 <a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-J">IMPL-J</a>）。格子里点了名的任务是 impl-plan 里的缺口任务，它要等这个问题有了回答才开始。</p>
+<p>这张表是 quality-automation 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。Blocking 一栏写 no，意思是这个问题不挡住本 feature 这些文档的提交，也不挡住已经做完的任务（impl-plan 的 <a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-J">IMPL-J</a>）。缺口任务 <a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-K">IMPL-K</a> 到 <a class="id-ref" href="../impl-plan/quality-automation-impl-plan.html#IMPL-P">IMPL-P</a> 等的问题都已有回答。</p>
 <h3 id="reversibility">Reversibility</h3>
 <p>见<a href="quality-automation-design-scope-and-risks.html#reversibility">范围分篇</a>。</p>
 <h3 id="change-log">Change Log</h3>
@@ -211,6 +211,11 @@
 <td>0.5</td>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-O">QUES-O</a>：<code>tests/</code> 下是四个测试文件（<code>test_spec_publish.py</code> 已删除）</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-K">QUES-K</a> 和 <a class="id-ref" href="#QUES-O">QUES-O</a> 已定，<a class="id-ref" href="#QUES-L">QUES-L</a>、<a class="id-ref" href="#QUES-M">QUES-M</a>、<a class="id-ref" href="#QUES-N">QUES-N</a> 写明为什么留着；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 跟着 <a class="id-ref" href="../prd/quality-automation-prd.html#PRD-B">PRD-B</a> 改。都是 agent 的选择，不是用户定的</td>
 </tr>
 </tbody></table></div>
       </div>

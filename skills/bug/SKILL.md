@@ -37,7 +37,8 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/bug/design/bug
 ## When NOT to Use
 
 - Finding the root cause of an error, a failing test or a production problem → use `research`
-- Feature requests or enhancement proposals → use /feature
+- Creating, switching or listing feature contexts → use /feature. A feature request goes through Report
+- Fixing walter-worker itself now → use `walter-worker-fix`. Report only files the issue
 - Code review of working code → use /spec-review (design review branch)
 - General questions about how something works → just ask
 
@@ -107,7 +108,14 @@ grep -qs on-self-heal.sh ~/.config/opencode/config.json ~/.config/opencode/openc
 If a script is missing or not registered, tell the user:
 "Self-heal hook is not active for {ide} — corrections are only logged when
 you run Heal yourself." Do NOT install or register the hook unless the user
-explicitly asks.
+explicitly asks. When the user does ask:
+
+- The script exists but is not registered: show the exact entry you would add to
+  that IDE's config file. After the user confirms, add only that entry and change
+  nothing else in the file. If they do not confirm, leave the file alone.
+- The script is missing: say so and install nothing. This skill ships no hook script.
+
+Then go on to Phase C1 or C2.
 
 ### Phase C1: Record Correction
 

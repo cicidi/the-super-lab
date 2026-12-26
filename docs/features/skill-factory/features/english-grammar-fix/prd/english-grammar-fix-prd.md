@@ -39,11 +39,11 @@ Claude Code 的输入记录在 `~/.claude/history.jsonl`，按会话 id 前 8 �
 "Auto-correct minor English grammar errors in AI responses for non-native speakers"（c3f771f）。
 2026-11-24 起 description 改为写明只能手动调用（ARD-G）。
 范围是语法和措辞，不改写内容本身。
-"for non-native speakers" 是否也包括修正用户自己写的英文，属于 UNKNOWN，见 design 的 QUES-B。
+"for non-native speakers" 是否也包括修正用户自己写的英文，属于 UNKNOWN；现在的做法是用户指明时才改（design 的 QUES-B）。
 
 **PRD-B 语法静默改，风格先给人看。** 首版写明：语法小错直接改，不加说明（c3f771f 的 How It Works 一节）。
 措辞和句子结构这类风格改动，用斜体显示并附上原文，供用户审阅（同一节）。
-同一提交的 ai-coworker 蓝图却写"Minor in italics"，两处说法不一致，见 design 的 QUES-E。
+同一提交的 ai-coworker 蓝图却写"Minor in italics"，两处说法不一致；现在的做法是静默改（design 的 QUES-E）。
 
 **PRD-C 不碰术语和代码名。** 技术术语、变量名和函数名、故意写得简短的注释、正确但口语化的表达，都不改。
 出处：c3f771f 的 What It Does NOT Change 一节，至今未变。
@@ -75,3 +75,4 @@ Claude Code 的输入记录在 `~/.claude/history.jsonl`，按会话 id 前 8 �
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 english-grammar-fix 的 PRD |
 | 2026-11-24 | PRD-A 补充 description 的改动（ARD-G） |
+| 2026-12-25 | PRD-A、PRD-B 按 design 的 QUES-B、QUES-E 补一句现在的做法；由 agent 按用户「别再问我了」定 |

@@ -2,8 +2,8 @@
 name: wayfinder
 description: |
   Use when planning work too large for one agent session, and in an SDD repo for
-  every spec task that has open decisions: it keeps the progress map in the
-  tracker and asks before commit whether to run spec-review. Charts a shared map
+  every spec task: it maps the open decisions in the tracker, gives the recap,
+  and asks before commit whether to run spec-review. Charts a shared map
   of decision briefs on the issue tracker, resolves them one at a time until
   the route to the destination is clear.
 license: MIT
@@ -64,7 +64,7 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 **SDD override.** In an SDD repo the committed docs (decision-history, PRD, design) are authoritative; a brief holds working notes only. Before the feature directory exists, the map may also hold the rough PRD and background.
 
-**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `coworker tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
+**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `coworker tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section. No such doc → for GitHub, use those same inline `gh` operations against the configured repo, except that you claim by assigning the issue to yourself, so the frontier also leaves out assigned briefs; for the local-markdown tracker, use the layout under `tracker: local` there; for any other tracker, stop, say its operations are not written, and ask the user.
 
 ### The map body
 
@@ -154,10 +154,12 @@ On first install, the user is asked one question per interface:
 
 Answers can be:
 - **"keep" / "default"** — use the default implementation
-- **"use <name>"** — use a named skill (must exist in the project)
+- **"use <name>"** — use a named skill (must exist in the project; if it does not, say so and ask the same question again, never fall back to the default silently)
 - **"skip"** — that brief type is unavailable
 
-Choices are recorded so the skill reads them on every invocation.
+Record the choices in the project's `CLAUDE.local.md` as one line,
+`wayfinder interfaces: interview=<skill>, lookup=<skill>, prototype=<skill>, tracker=<name>`
+(`default` or `skip` where that was the answer). When the line exists, read it and do not ask again.
 
 ## SDD progress record (ARD-CH)
 
@@ -256,12 +258,13 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
 `Status: out-of-scope`, with the same blocking rule as above. Never commit it.
 
 - **Recap on resume (PIPE-A-E).** When the user asks, or a conversation resumes,
-  read the map issue, its latest handoff comment and the committed docs, then
+  read the feature's main issue (the map, or with no map the parent ticket), its latest handoff comment and the committed docs, then
   report: what was done, where things stand, what remains, and the suggested
   next step. The recap is not committed.
 - **Blocking questions stop Downstream (PIPE-E-A).** The authoritative list of
   blocking questions is the feature design's Open Questions tracker: `QUES-*`
-  rows with a blocking yes/no column, one tracker per feature. While any QUES
+  rows with a blocking yes/no column, one tracker per feature. For a feature with sub-features,
+  read every sub-feature's tracker too, never the parent's or a sibling's. While any QUES
   row marked blocking = yes is open, do not
   start Downstream (impl-plan, test-plan, spec-ticket). A brief that works on such
   a question names its QUES id in its body. This is different from wayfinder's
@@ -391,7 +394,7 @@ The spec is not an issue: it is written with **spec-write** into
 ## Pipeline
 
 ```
-wayfinder -> spec-ingest -> spec-write -> spec-review -> spec-ticket -> auto-tdd
+wayfinder -> spec-ingest -> spec-write -> spec-review -> spec-ticket -> implement
  (decide)    (sort)         (write)       (verify)      (ticket)       (build)
 ```
 
@@ -416,7 +419,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
 
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
-   No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs.
+   No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs. Nothing can be stated precisely → run another breadth-first interview with the user, as in step 2 of Chart the map, and put what it surfaces on the map; if it surfaces nothing, stop and ask the user how they'd like to proceed.
 3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced

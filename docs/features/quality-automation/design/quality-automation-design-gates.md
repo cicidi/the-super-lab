@@ -45,19 +45,19 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 |---|---|
 | 对什么运行 | 没有参数。脚本自己切到仓库根目录。 |
 | 需要什么 | Bash、Python 3、PyYAML、pytest 和 git。它先找作为 Python 模块的 pytest，再找 `.venv/bin/pytest`；两个都没有时打印怎么安装，退出码 1。 |
-| 跑什么 | 按固定顺序跑 23 条命令，再用 pytest 跑三个测试文件。 |
+| 跑什么 | 按固定顺序跑 24 条命令，再用 pytest 跑 `skills/spec-organize/tests` 和 `tests` 下的全部测试。 |
 | 打印什么 | 按顺序打印每条命令的输出。它自己不打印小结。 |
 | 退出码 | 在第一条失败的命令处停下，返回那条命令的退出码。后面的命令不跑，所以一次运行只露出一个失败。 |
 | 写什么 | 不写被跟踪的文件。生成类的脚本只用它们的只读模式（`--check-sources`、`--check`）。pytest 在它自己的临时目录里建测试用的仓库，在本仓库之外。 |
 | 挡住什么 | workflow `SDD mechanical`（DSGN-V）；pre-push 钩子重新跑它时，还挡住 push（DSGN-T）。 |
 
-23 条命令，按讲它们的分篇分组：
+24 条命令，按讲它们的分篇分组：
 
 | 组 | 命令 | 讲它的地方 |
 |---|---|---|
-| 规格检查 | 对 `docs/features/spec-driven-development` 运行 `run_spec_checks.py`、`tst_g_real_tree.py`、`run_neg_fixtures.py`、`run_pos_fixtures.py`、三个目录核对工具、`run_case_checks.py` | 规格检查分篇的 DSGN-C 到 DSGN-H |
+| 规格检查 | 对每个顶层 feature 目录各运行一次 `run_spec_checks.py`、`tst_g_real_tree.py`、`run_neg_fixtures.py`、`run_pos_fixtures.py`、三个目录核对工具、`run_case_checks.py` | 规格检查分篇的 DSGN-C 到 DSGN-H |
 | MUST 清单 | `must_registry_coverage.py`、`tst_a_anchor_check.py`、`tst_a_registry_stats.py` | 规格检查分篇的 DSGN-E |
-| 评测准备 | `run_gold_ref.py`（带一个清单名字）、`test_gold_annotations.py`、`eval_preflight.py`、`check_gold_run_scaffold.py`、`check_eval_config.py`、`check_eval_reports.py` | 评测分篇的 DSGN-L 和 DSGN-P |
+| 评测准备 | `run_gold_ref.py`（带一个清单名字）、`test_gold_annotations.py`、`eval_preflight.py`、`check_gold_run_scaffold.py`、`check_eval_config.py`、`check_eval_reports.py`、`score_eval.py`（只读已提交的结论） | 评测分篇的 DSGN-L 和 DSGN-P |
 | 工具索引 | `verify_sdd_tools_manifest.py`，确认 `tools/README-SDD.md` 点名的每个工具都存在 | 本条 |
 | 网站和 skill 版本戳 | `build_sdd_reader.py --check-sources`、`validate_sdd_reader.py`、`check_site_reachable.py`、`build_spec_skills.py --check`、`verify_sdd_skills_map.py` | 归 SDD 管，见范围和风险分篇的 DSGN-X |
 
@@ -105,7 +105,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 「只改了任务状态和测试结果」由工具自己判断：把标记拿掉以后新旧两版一样，并且新标记的写法合乎标准，用的是 `marks` 这个检查模块里的函数（commit `05d6c3a`）。
 
 钩子保证的是记录存在，不判断记录好不好。
-`Spec-Review:` 一行可以写 `skipped by user`，所以入口 PRD 里较早的 PRD-B（文档标成 `final` 之前要过一遍审查）不是钩子执行的那条规则（QUES-J）。
+`Spec-Review:` 一行可以写 `skipped by user`，PRD-B 写的就是这条规则（QUES-J）。
 
 ### DSGN-T — pre-push 钩子
 
@@ -158,12 +158,12 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 
 | workflow 文件 | 什么时候开始 | 跑什么 | 失败意味着 |
 |---|---|---|---|
-| `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，以及任何 pull request，条件是改动碰了 `skills/`、`import-skills/`、`tools/`、`docs/features/`、`docs/INDEX.md` 或这个 workflow 文件 | 安装 pytest 和 PyYAML，然后运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
+| `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，以及任何 pull request，条件是改动碰了 `skills/`、`import-skills/`、`tools/`、`tests/`、`docs/features/`、`docs/INDEX.md` 或这个 workflow 文件 | 取完整的 git 历史，安装 pytest 和 PyYAML，然后运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
 | `skills-check.yml` | 同样的分支和 pull request，条件是改动碰了 `skills/`、`import-skills/`、`personal-skills/`、`README.md`、`tools/check_skills.py` 或这个 workflow 文件 | 取完整的 git 历史，安装 PyYAML，然后运行 `python3 tools/check_skills.py` | commit 或 pull request 上出现一个红的检查 |
 | `spec-site.yml` | push 到 `master`，或者手工启动 | 不升 build 号，从 markdown 重新生成网站和 reader，再运行 `validate_sdd_reader.py` 和 `check_site_reachable.py` | commit 上出现一个红的检查；它不上传也不部署，所以对已经发布的网站没有影响 |
 
 push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。
-只碰了上面这些路径以外的文件的改动，例如只改 `tests/`，不会启动前两个 workflow。
+只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。
 
 第三个 workflow 以前会把网站部署到 GitHub Pages。SDD 后来决定网站只部署到本机，CI 只生成和检查（[SDD 的 ARD-DA](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)，commit `e36934e`）；文件也从 `pages.yml` 改名为 `spec-site.yml`。
 怎么生成网站、每页都要能从首页点到，这些规则归 SDD 管（那里 impl-plan 的 IMPL-V）。
@@ -203,10 +203,10 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 | 挡住什么 | 提交（经 `pre-commit` 钩子），和 workflow `Skills check`。 |
 
 它是对名字、链接和路径的静态检查，不运行任何 skill。
-本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现（QUES-K）。
+本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（QUES-K）。
 
 仓库根目录的 `tests/` 下有四个测试文件：`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
-没有钩子、脚本或 workflow 运行它们，包括 `Skills check` 这个 workflow；人用 `python3 -m pytest tests` 运行（QUES-C；它们为什么放在这个目录是 QUES-O）。
+机械闸门用 pytest 运行它们，所以 CI 也运行（QUES-C；它们留在这个目录，见 QUES-O）。
 2026-12-25 运行，34 个测试通过。
 
 ## Change Log
@@ -215,3 +215,5 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，DSGN-R 到 DSGN-W |
 | 0.2 | 2026-12-25 | `tests/` 下是四个测试文件、34 个测试：`test_spec_publish.py` 随旧脚本删除（spec-publish 的 ARD-D） |
+| 0.3 | 2026-12-25 | DSGN-S、DSGN-W 跟上 QUES-J、QUES-K、QUES-O 的回答（agent 定的） |
+| 0.4 | 2026-12-25 | DSGN-R、DSGN-V、DSGN-W 跟上改过的闸门：查每个 feature、跑全部测试、看已提交的结论（IMPL-K、IMPL-L、IMPL-O） |

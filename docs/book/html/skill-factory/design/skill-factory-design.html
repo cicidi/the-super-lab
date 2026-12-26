@@ -438,28 +438,28 @@
 <tr>
 <td><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？</td>
-<td>先保留。出处是 UNKNOWN，多数从来没有统计过</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：保留数字，出处仍是 UNKNOWN；它们是愿望，不当验收条件</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>质量门（<span class="lvl lvl--must">MUST</span> 门挡住提交）和 150 行的限制还算不算规则？</td>
-<td>现在没有程序执行。建议去掉行数限制，把能自动查的并入 <code>check_skills.py</code></td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：去掉 150 行限制；skill 里的 Quality Gates 是给 AI 看的清单，能挡住提交的只有 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 和 CI</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>“调用超过 10 次就收进来”（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a>）要不要做？</td>
-<td>没有实现。walter-worker 有一个待批准队列，但不按次数，也不放进本仓库</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不做；需要时由用户说要收哪个 skill</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>SDD 以外的 skill 要不要有自动测试？</td>
-<td>没有找到原话（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-R">DSGN-R</a>）。现在只有格式检查</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；带脚本的 skill 改脚本时要实际跑一次</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -494,7 +494,7 @@
 <tr>
 <td id="QUES-K"><a id="ques-k"></a><a class="id-ref" href="#QUES-K">QUES-K</a></td>
 <td>Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？</td>
-<td>要。用户 2026-12-25 定：先补每天用的 wayfinder、spec-ticket、spec-write、spec-review、implement，别的 skill 等下次要改时再补。记在 tracker 的 cicidi/agent-job-tracker#94</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：全部补上。用户 2026-12-25 先说只补每天用的几个，后来又说「还有那些没做完的 一口气干完 别再问我了」</td>
 <td>AI 查完人决定</td>
 <td>no</td>
 </tr>
@@ -558,6 +558,10 @@
 <tr>
 <td>2026-12-25</td>
 <td><a class="id-ref" href="#QUES-K">QUES-K</a>：用户定下先补每天用的五个 skill，其余等要改时再补</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-C">QUES-C</a>、D、E、F 由 agent 定下；<a class="id-ref" href="#QUES-K">QUES-K</a> 改为全部补上（用户的话）</td>
 </tr>
 </tbody></table></div>
       </div>

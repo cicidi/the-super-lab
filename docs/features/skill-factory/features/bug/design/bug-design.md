@@ -47,6 +47,8 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经
 **DSGN-E Hunt 深挖模式。** 已搬到 research：见 find-unknowns design 的 DSGN-Q。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
 
 **DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E）。
+`/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
+Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 `walter-worker-fix`（QUES-F）。
 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。
 标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[coworker]` 前缀。
 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
@@ -61,6 +63,7 @@ trace 追加到当前项目的 `.self-healing/traces/YYYY-MM-DD.yaml`，每天�
 category 五选一：code-conventions、workflow、security、architecture、tool-use。
 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（PRD-H）。
 没生效就告诉用户"纠正只在手动跑 Heal 时记录"；用户没明确要求，不安装也不注册（ARD-M）。
+用户明确要求时：脚本在，就先给用户看要加的那一条配置，确认后只加这一条；脚本不在，就说明没有脚本，什么都不装，因为本 skill 不带 hook 脚本。
 
 **DSGN-H Heal 分析规律。** 读所有 trace，按 category 分组，统计每条纠正出现的次数（PRD-I）。
 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 ARD-H）。
@@ -176,7 +179,11 @@ flowchart TD
   tell["告诉用户：Self-heal hook is not active<br/>for IDE；只有你自己运行 Heal 时，<br/>纠正才会被记录"]
   asks{"用户明确要求安装或注册 hook 吗？"}
   noInst["不要安装或注册 hook"]
-  open(["SKILL.md 没有写"])
+  has{"那个 hook 脚本在吗？"}
+  noScr["说明脚本不存在，什么都不装；<br/>这个 skill 不带 hook 脚本"]
+  show[/"给用户看要加进配置文件的<br/>那一条，请用户确认"/]
+  okReg{"用户确认了吗？"}
+  reg["只加这一条，配置文件里<br/>别的都不动"]
   what{"现在是哪种情况？"}
   c1a["Phase C1：Record Correction（记录纠正）<br/>1. 识别出纠正（关键词：no、don't、stop、<br/>wrong、never、not like that、I told you）"]
   c1b["2. 把一条 trace 写进 .self-healing/traces/<br/>YYYY-MM-DD.yaml：id、timestamp、<br/>context、correction、category"]
@@ -198,7 +205,14 @@ flowchart TD
   miss -->|"是"| tell
   miss -->|"否"| what
   tell --> asks
-  asks -->|"是（没有写）"| open
+  asks -->|"是"| has
+  has -->|"否"| noScr
+  has -->|"是"| show
+  noScr --> what
+  show --> okReg
+  okReg -->|"是"| reg
+  okReg -->|"否"| noInst
+  reg --> what
   asks -->|"否"| noInst
   noInst --> what
   what -->|"用户纠正了 AI"| c1a
@@ -228,7 +242,7 @@ skill 是否好用，目前只能在真实场景里用一次再人工判断。
 
 ## Out of Scope
 
-功能需求转 `/feature`，代码评审转 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N），一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
+管理 feature 的工作上下文用 `/feature`，当场修 walter-worker 自身用 `walter-worker-fix`，代码评审转 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N），一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
 
 ## Further Notes
 
@@ -260,13 +274,13 @@ Report 每次都要用户确认仓库，多一步问答，换来不会提错仓�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要恢复"先收集一切、再推理并列证据"（PRD-C）？ | 恢复，Collect 后 Reason 并列证据（ARD-K） | cicidi | no |
-| QUES-B | 要不要恢复原因不明时的深挖模式（PRD-D）？ | 恢复，含事故报告格式（ARD-K） | cicidi | no |
-| QUES-C | Report 要不要恢复"先选仓库"，面向所有 GitHub 仓库（PRD-F）？ | 默认当前仓库，可另选，提交前请用户确认（ARD-L） | cicidi | no |
-| QUES-D | Heal 要不要恢复"先检查 hook、没有就提示安装"，并注册已有的 hook（PRD-H）？ | 已答：不替用户注册，只检查并告诉用户（ARD-M；用户 2026-11-24（会话 80291c19）"按照你的建议来吧"） | cicidi | no |
-| QUES-E | "2 次以上才生成规则"这个阈值是用户定的吗（ARD-H）？ | UNKNOWN，沿用迁入的旧版 | cicidi | no |
-| QUES-F | Report 和全局 CLAUDE.md 里的 walter-worker-fix skill 怎么分工？ | 都处理 walter-worker 自身的问题，未划分 | cicidi | no |
-| QUES-G | Report 管不管功能请求（tracker #94）？`skills/bug/SKILL.md:40` 写 "Feature requests or enhancement proposals → use /feature"；`:58` 到 `:59` 写 Report 开的 issue 包括 "feature requests that need discussion"，`:77` 给标题 "`feat: {desc}` for features"，`:79` 到 `:81` 给功能打 `enhancement`、`coworker-improvement` 标签 | 未定，SKILL.md 不改。管：改 `:40`，写清哪一种功能请求去 /feature；不管：删掉 `:59`、`:77`、`:79` 到 `:81` 里功能的部分 | cicidi | no |
+| QUES-A | 要不要恢复"先收集一切、再推理并列证据"（PRD-C）？ | 已定：恢复，Collect 后 Reason 并列证据（ARD-K） | cicidi | no |
+| QUES-B | 要不要恢复原因不明时的深挖模式（PRD-D）？ | 已定：恢复，含事故报告格式（ARD-K） | cicidi | no |
+| QUES-C | Report 要不要恢复"先选仓库"，面向所有 GitHub 仓库（PRD-F）？ | 已定：默认当前仓库，可另选，提交前请用户确认（ARD-L） | cicidi | no |
+| QUES-D | Heal 要不要恢复"先检查 hook、没有就提示安装"，并注册已有的 hook（PRD-H）？ | 已定：不替用户注册，只检查并告诉用户（ARD-M；用户 2026-11-24（会话 80291c19）"按照你的建议来吧"） | cicidi | no |
+| QUES-E | "2 次以上才生成规则"这个阈值是用户定的吗（ARD-H）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：沿用 2 次，不改。这个数是不是用户定的，仍是 UNKNOWN，对话里没有找到 | cicidi | no |
+| QUES-F | Report 和全局 CLAUDE.md 里的 walter-worker-fix skill 怎么分工？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：按用户要什么分：只想记下来，用 Report 提 issue；要当场修好，用 walter-worker-fix。写进了 DSGN-F 和 `SKILL.md` | cicidi | no |
+| QUES-G | Report 管不管功能请求（tracker #94）？`skills/bug/SKILL.md:40` 写 "Feature requests or enhancement proposals → use /feature"；`:58` 到 `:59` 写 Report 开的 issue 包括 "feature requests that need discussion"，`:77` 给标题 "`feat: {desc}` for features"，`:79` 到 `:81` 给功能打 `enhancement`、`coworker-improvement` 标签 | 已定（agent 按用户 2026-12-25「别再问我了」定）：管。`/feature` 只管理 feature 的工作上下文，不收功能请求，所以改的是「When NOT to Use」那一行，Report 一节不动 | cicidi | no |
 
 ## Reversibility
 
@@ -289,3 +303,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | 补上两处没说清的规则（tracker #94）：标签跟标题同一个划分（DSGN-F）；MUST 没过时挡住什么（DSGN-I） |
 | 2026-12-25 | 新增 QUES-G：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改 |
+| 2026-12-25 | Flow 补上 1 个「没有写」的分支：用户明确要求注册 hook（DSGN-G）。QUES-E、QUES-F、QUES-G 已定；已有答案的 QUES-A 到 QUES-D 标成已定。都是 agent 的选择，不是用户定的 |

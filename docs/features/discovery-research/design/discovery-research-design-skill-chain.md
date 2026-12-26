@@ -45,7 +45,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 ### DSGN-C — 链上有哪些 skill
 
 这条链现在用四个 skill。
-[PRD](../prd/discovery-research-prd.md) 点了其中三个的名字；prototype 在链上，PRD 没有提（QUES-B）。
+[PRD](../prd/discovery-research-prd.md) 的 Overview 点了这四个的名字（QUES-B）。
 
 | skill | 源目录 | Claude Code 里的包 | 在链上做什么 | 它自己的 design，步骤看 Flow 一节 |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 | 7 | wayfinder 交给 spec-write | 一个已经有方向的决策 | feature 的 decision-history、PRD 或 design。地图只链接它，不存它 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Decisions leave the map 一条 |
 | 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本 feature 的链到这里结束，后面接 [downstream-delivery 的 skill 链](../../downstream-delivery/design/downstream-delivery-design-skill-chain.md) | wayfinder 的 SKILL.md 的 Spec Creation & Spec-Review Checkpoint 一节 |
 
-第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../../skill-factory/features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。
+第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../../skill-factory/features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。现在 SDD 仓库里它不写 `docs/adr/`，决定交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A）。
 第 4 步的文件在被 git 忽略的目录里，别的工作目录（worktree，同一个仓库的另一份检出）看不到它，所以结论必须写进 brief 的评论（wayfinder design 的 DSGN-G）。
 第 6 步的 matt-code-review 的源文件不在本仓库（skill catalog 的 DSGN-AH）。
 
@@ -93,7 +93,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 
 | 方法 | 方法文件 | 做完以后交什么，交给谁 | 结果落在哪里 |
 |---|---|---|---|
-| 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。接着交给哪个 skill，没有写（QUES-E）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `CONTEXT.md` |
+| 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。它不点名下一个 skill；用户选择写进规格时，由 spec-ingest 接（QUES-E）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `CONTEXT.md` |
 | 比较方案 | `COMPARE.md` | 默认只在回复里给出推荐和取舍，不交给谁。用户要设计文档时，在 SDD 仓库里把逐节确认过的设计交给 spec-write 来写；用户批准文档以后还想要实现计划的，也交给 spec-write | 回复里。要文档时是 `docs/features/` 下那个 feature 的 design；不是 SDD 仓库时由 research 自己写这份文件 |
 | 找根因 | `DEBUG.md` | 快速调试修好以后，发现的规律有普遍性时，建议用户运行 `/bug` 的 Heal 分支。深入调查只出一份报告；用户要求提 issue 时，用 `/bug` 的 Report 分支 | 报告存在所属 feature 的 `report/` 目录下，默认只留在本地 |
 | 查资料 | `LOOKUP.md` | 有人在场时直接在回复里回答，每条说法带出处，不交给谁。用户要文件，或者内容很长时，写成文件 | 回复里，或者所属 feature 的 `raw/research/` 下的一个文件 |
@@ -146,12 +146,12 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 需求 | skill 现在做到了什么 | 测试用例 |
 |---|---|---|
 | PRD-A：每个 skill 有带触发词和流程的 `SKILL.md` | 做到。PRD 点名的 wayfinder、research、domain-modeling 的 `SKILL.md` 开头都有 `metadata.triggers`。2026-12-25 运行 `python3 tools/check_skills.py`，查了 26 个 skill，0 处问题 | TST-A、TST-C |
-| PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈没有写交给谁（QUES-E）。domain-modeling 写到 `docs/adr/` 的 ADR 不符合，见 DSGN-D 表后的说明 | 没有 |
-| PRD-F1：wayfinder 读入材料，把对话对应到文档 | 没有照字面做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（QUES-A） | 没有 |
+| PRD-B：产出进入 SDD 流程 | wayfinder 做到（DSGN-D 第 7、8 步），research 的比较方案做到（DSGN-E）。research 的访谈不点名下一个 skill，要写进规格时由 spec-ingest 接（QUES-E）。domain-modeling 在 SDD 仓库里交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A） | 没有 |
+| PRD-F1：wayfinder 把大任务里待定的决策记成 tracker 上的 brief | 做到。wayfinder 不读输入文件，也不写文档：它把要定的问题记成 tracker 上的 issue，有方向的决策交给 spec-write 去写（QUES-A） | 没有 |
 | PRD-F2：research 做有结构的外部查找 | 做到：查资料方法（`LOOKUP.md`）加上来源规则（`SOURCES.md`） | 没有 |
 | PRD-F3：research 的访谈方法对照 CONTEXT 来访谈 | 有条件地做到。访谈只在用户或调用方要求时才和 domain-modeling 一起运行，这时才对照 `CONTEXT.md` 质疑用词；wayfinder 调用访谈时总是带上 domain-modeling | TST-B |
 | PRD-F4：domain-modeling 维护术语表 `CONTEXT.md` | 做到（`import-skills/domain-modeling/SKILL.md` 的 Update CONTEXT.md inline 一节） | 没有 |
-| PRD-N1：skill 能干净地复制到别的项目 | 安装方式已经变了：Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。这条需求现在指什么是 UNKNOWN（QUES-C） | 本 feature 没有。安装由 [skill-factory test plan](../../skill-factory/test-plan/skill-factory-test-plan.md) 的 TST-H、TST-I、TST-S 检查 |
+| PRD-N1：skill 作为 plugin 安装到别的项目，引用的路径都在自己的包里 | 做到，路径由 `tools/check_skills.py` 检查。Claude Code 里装成 plugin，OpenCode 和 Cursor 里是指向克隆的链接（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节）。这条需求按 QUES-C 改写过 | 本 feature 没有。安装由 [skill-factory test plan](../../skill-factory/test-plan/skill-factory-test-plan.md) 的 TST-H、TST-I、TST-S 检查 |
 
 ## Change Log
 
@@ -161,3 +161,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 2026-12-25 | 按提交 `660a6b1` 逐条核对后改写：grilling 和 grill-with-docs 已并入 research；加上目录、包、tracker 的新规则和「交接写在哪里」一列；每个 skill 的步骤改为链到它 design 的 Flow 一节；别的 feature 定的决定，直接引它所在的那一条 |
 | 2026-12-25 | 未决问题清单搬到入口 design（SDD 的 ARD-DJ）；本篇不再有 Open Questions 一节 |
 | 2026-12-25 | 重跑 `check_skills.py`：multi-model-team 移除后是 26 个 skill（skill-factory 的 ARD-L） |
+| 2026-12-25 | 跟上入口 design 里 QUES-A、QUES-B、QUES-C、QUES-E 的回答；都是 agent 的选择，不是用户定的 |

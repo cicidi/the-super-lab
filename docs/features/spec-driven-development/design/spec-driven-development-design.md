@@ -99,7 +99,7 @@ PRD-L 要求每个子问题写明由谁处理。本 feature 的子问题如下�
 
 | 规则 | 说明 |
 |---|---|
-| 单次上限 | 两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)） |
+| 单次上限 | 两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J） |
 | 超出时 | 拆成多次改；或者由人明确授权一次大改（restructure），并记一条 ARD |
 | 和文档标准的关系 | 行数上限、路径、frontmatter 见 document-standard 的 DSGN-B 和 DSGN-E |
 | 怎么验证 | 测试无法检查单次改动的大小，所以这一条不作为 test-plan 的通过条件（PRD-I） |
@@ -208,13 +208,13 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 | ID | 问题 | 目前答案 | 负责人 | 阻塞 |
 |---|---|---|---|---|
-| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 未定 | 人决定 | 否 |
-| QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)） | 人决定 | 否 |
-| QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | wayfinder 已写进（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）；其他工具未定 | 人决定 | 否 |
-| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 未定 | 人决定 | 否 |
-| QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 未定 | 人决定 | 否 |
+| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录 | 人决定 | 否 |
+| QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | 否 |
+| QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | 否 |
+| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | 否 |
+| QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | 否 |
 | QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | 否 |
-| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417` 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 未定，SKILL.md 先不改。让 Lint 修：要定目标不存在的链接改成什么；ARD-BV 举的格式类例子只有标题写法和 frontmatter 字段。只报告：改 `:417` 一句，死链由 spec-write 改 | cicidi | 否 |
+| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417` 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | 否 |
 | QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285` "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | 否 |
 
 ## Reversibility
@@ -429,3 +429,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-12-16 | 术语表：判分模型改为 Claude Haiku（ARD-DG） |
 | 2026-12-25 | 新增 QUES-G：spec-organize 的 Lint 修不修死链，SKILL.md 两处说法对不上（tracker #94）；新增 QUES-H：spec-review 的 REJECTED 和 ACCEPTED 条件对不上 |
 | 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
+| 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |

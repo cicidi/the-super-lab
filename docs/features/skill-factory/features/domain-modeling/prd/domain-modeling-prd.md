@@ -65,7 +65,7 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 
 ## Resources Needed
 
-不需要外部服务或 API key。运行时只读写项目里的 `CONTEXT.md`、`CONTEXT-MAP.md` 和 `docs/adr/`。
+不需要外部服务或 API key。运行时只读写项目里的 `CONTEXT.md`、`CONTEXT-MAP.md` 和 `docs/adr/`；SDD 仓库里的决策记录交给 spec-write 写（design 的 QUES-A）。
 人力上，术语由用户在对话里拍板，agent 负责追问和记录（SKILL.md 的 During the session 一节）。
 
 ## Change Log
@@ -73,3 +73,4 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 | Date | Change |
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
+| 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |

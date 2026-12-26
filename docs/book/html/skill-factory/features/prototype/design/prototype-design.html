@@ -44,18 +44,18 @@
 <li>作为后来的读者，我想在 issue 或提交里查到原型回答了什么问题、结论是什么。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>全部行为写在 SKILL.md 里，没有脚本。正文与原版一致，本仓库只改了 frontmatter（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 SKILL.md 用相对链接指向 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>；两者于 2026-11-24 从上游 fa460cb 原样补导（decision-history 的 <a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。</p>
+<p>全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 <code>SKILL.md</code> 里加了几句自己的规则（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 SKILL.md 用相对链接指向 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>；两者于 2026-11-24 从上游 fa460cb 原样补导（decision-history 的 <a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> 从用户的话和周围的代码判断问题类型；用户在场就直接问（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。 问题含糊又问不到人时，后端模块走逻辑分支，页面或组件走 UI 分支，并把这个假设写在原型开头。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 逻辑分支。</strong> 回答&quot;这个逻辑或状态模型对不对&quot;。做一个很小的交互式终端程序，把状态机推过纸上难想清的情况。 细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>，<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> UI 分支。</strong> 回答&quot;这个应该长什么样&quot;。在同一个路由上生成几种差别很大的 UI 变体。 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 就近放置，一眼可辨。</strong> 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 UI 路由沿用项目现有的路由约定，不新造顶层目录。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 就近放置，一眼可辨。</strong> 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 UI 路由沿用项目现有的路由约定，不新造顶层目录；<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 里的 <code>/prototype/&lt;name&gt;</code> 只是例子（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 一条命令运行。</strong> 用项目已有的任务命令，例如 <code>pnpm &lt;name&gt;</code> 或 <code>python &lt;path&gt;</code>，用户不用思考就能启动（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 默认不持久化。</strong> 状态只放内存。问题本身涉及数据库时，用临时库或本地文件，名字写明&quot;PROTOTYPE — wipe me&quot;。 持久化正是原型要检验的东西，不该成为它的依赖（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不打磨。</strong> 不写测试，不做超出&quot;能跑&quot;所需的错误处理，不做抽象。目的是尽快学到东西（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 展示状态。</strong> 逻辑分支每做一步、UI 分支每切一次变体，都打印或渲染全部相关状态，让用户看到变了什么（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
-<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 收尾留档。</strong> 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 在 wayfinder 里的位置。</strong> wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。 prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md），见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 收尾留档。</strong> 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。 并进正式代码的部分照项目平时的做法审查。用户说不提交时，原型留在本地，并说明它在哪里（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。停下时不往正式代码里并东西，原型照样留档，并记下「没有结论」。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 在 wayfinder 里的位置。</strong> wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。 prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md）；并进正式代码的部分仍要审查（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 出处与安装。</strong> frontmatter 写有 <code>source_author: mattpocock</code> 和原文链接（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>）。 <code>compatibility</code> 字段声明支持 Claude Code 和 OpenCode（<a class="id-ref" href="../prd/prototype-prd.html#PRD-F">PRD-F</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -111,11 +111,13 @@ flowchart TD
   readme[&quot;把命令写在原型 README 的&lt;br/&gt;最上面&quot;]
   l6[&quot;6. 交给用户：把运行命令&lt;br/&gt;告诉用户&quot;]
   more{&quot;用户想加新的动作吗？&quot;}
-  add[&quot;加上；原型是会变的&quot;]
+  add[&quot;改原型，再交给用户；&lt;br/&gt;原型是会变的&quot;]
   answered{&quot;原型回答了它的问题吗？&quot;}
   l7[&quot;7. 记下答案；验证过的逻辑搬进&lt;br/&gt;正式模块，TUI 外壳放到&lt;br/&gt;一次性的分支&quot;]
   toCapture([&quot;转到：Capture it when done（收尾）&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  askNext[/&quot;说清还差什么，问用户：&lt;br/&gt;改原型，还是停下？&quot;/]
+  next{&quot;用户选哪个？&quot;}
+  noAns([&quot;停止：不往正式代码里并东西；&lt;br/&gt;原型按规则 6 留档，记下问题&lt;br/&gt;和「没有结论」&quot;])
   start --&gt; wrong
   wrong --&gt;|&quot;是&quot;| toUi
   wrong --&gt;|&quot;否&quot;| l1
@@ -147,7 +149,10 @@ flowchart TD
   more --&gt;|&quot;否&quot;| answered
   add --&gt; more
   answered --&gt;|&quot;是&quot;| l7
-  answered --&gt;|&quot;否（没有写）&quot;| open
+  answered --&gt;|&quot;否&quot;| askNext
+  askNext --&gt; next
+  next --&gt;|&quot;改原型&quot;| add
+  next --&gt;|&quot;停下&quot;| noAns
   l7 --&gt; toCapture</pre>
 <h4 id="logic-原型tui-怎么运行">Logic 原型：TUI 怎么运行</h4>
 <p>按 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 的第 4 步画成。</p>
@@ -203,7 +208,7 @@ flowchart TD
   u3[&quot;3. 把它们接到一起：路由上放一个切换组件；&lt;br/&gt;用哪个变体看 URL 的 search param，&lt;br/&gt;没有时用 A&quot;]
   shape{&quot;哪种 sub-shape？&quot;}
   keepA[&quot;现有的数据获取全部留在切换组件上面；&lt;br/&gt;每个变体只换渲染出来的&lt;br/&gt;那棵子树&quot;]
-  routeB[&quot;一次性的路由放在 /prototype/NAME 下，&lt;br/&gt;挂同一个切换组件&quot;]
+  routeB[&quot;一次性的路由按项目的路由惯例放，&lt;br/&gt;挂同一个切换组件&quot;]
   u4[&quot;4. 做浮动的切换条：一个共用的组件，&lt;br/&gt;固定在屏幕底部中间，有左箭头、&lt;br/&gt;变体标签、右箭头&quot;]
   u5[&quot;5. 交给用户：给出 URL&lt;br/&gt;和 ?variant= 的各个 key&quot;]
   won{&quot;有变体胜出了吗？&quot;}
@@ -213,7 +218,9 @@ flowchart TD
   promB[&quot;把胜出的变体升级成正式路由；&lt;br/&gt;从 main 里去掉一次性路由&lt;br/&gt;和切换组件&quot;]
   rewrite[&quot;并进去时把胜出的变体认真重写；&lt;br/&gt;全部变体放到&lt;br/&gt;一次性的分支上&quot;]
   toCapture([&quot;转到：Capture it when done（收尾）&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  askNext[/&quot;说清还差什么，问用户：&lt;br/&gt;改变体，还是停下？&quot;/]
+  next{&quot;用户选哪个？&quot;}
+  noAns([&quot;停止：不往正式代码里并东西；&lt;br/&gt;原型按规则 6 留档，记下问题&lt;br/&gt;和「没有结论」&quot;])
   start --&gt; u1
   u1 --&gt; u2
   u2 --&gt; similar
@@ -231,7 +238,10 @@ flowchart TD
   u4 --&gt; u5
   u5 --&gt; won
   won --&gt;|&quot;是&quot;| u6
-  won --&gt;|&quot;否（没有写）&quot;| open
+  won --&gt;|&quot;否&quot;| askNext
+  askNext --&gt; next
+  next --&gt;|&quot;改变体&quot;| u2
+  next --&gt;|&quot;停下&quot;| noAns
   u6 --&gt; shape2
   shape2 --&gt;|&quot;A&quot;| foldA
   shape2 --&gt;|&quot;B&quot;| promB
@@ -300,13 +310,18 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Capture it when done（收尾，规则 6）&quot;])
-  fold[&quot;把验证过的决定&lt;br/&gt;并进正式代码&quot;]
+  fold[&quot;把验证过的决定并进正式代码；&lt;br/&gt;这部分照项目平时的做法审查，&lt;br/&gt;原型本身不审查&quot;]
+  nc{&quot;用户说了不提交原型吗？&quot;}
+  keepLocal[&quot;原型留在本地不提交，&lt;br/&gt;说明它在哪里&quot;]
   commit[&quot;把原型作为第一手资料留下来：&lt;br/&gt;提交到一次性的分支，不进 main&quot;]
   pointer[&quot;在实现用的 issue 上留一个&lt;br/&gt;指向那个分支的说明&quot;]
   answer[&quot;把答案也记下来：结论和它解决的问题，&lt;br/&gt;写在 issue 或一次提交里&quot;]
   done([&quot;结束：main 分支只留下&lt;br/&gt;验证过的决定&quot;])
   start --&gt; fold
-  fold --&gt; commit
+  fold --&gt; nc
+  nc --&gt;|&quot;是&quot;| keepLocal
+  nc --&gt;|&quot;否&quot;| commit
+  keepLocal --&gt; answer
   commit --&gt; pointer
   pointer --&gt; answer
   answer --&gt; done</pre>
@@ -319,7 +334,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>自己从头写原型 skill：被否决，直接导入 Matt Pocock 的版本（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-E">ARD-E</a>）。 像 wayfinder 那样改写正文：被否决，只改 frontmatter（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-C">ARD-C</a>）。 在 wayfinder 里写死 skill 名字：被否决，做成可替换的接口（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-D">ARD-D</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>补导的细节文件停在 fa460cb，上游之后的改动（如 6bcbcb0 改用 HTML 演示）不会自动跟进（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 要求开临时分支，但 2026-11-05 的原型页实际留在本地、没有提交，两者不一致（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
+<p>补导的细节文件停在 fa460cb，上游之后的改动（如 6bcbcb0 改用 HTML 演示）不会自动跟进（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。 用户说不提交时，原型只留在本地，没有分支可以找回，例如 2026-11-05 的原型页（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -349,35 +364,35 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>要不要补导上游的 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 和 <code>agents/</code> 目录？</td>
-<td>已补导 fa460cb 版 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>；<code>agents/</code> 不导入（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）</td>
+<td>已定：补导 fa460cb 版 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>；<code>agents/</code> 不导入（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>prototype brief 要不要过交付前审查？</td>
-<td>wayfinder 让它跳过；用户原话是&quot;所有的代码都需要review&quot;（d8d2da7f，17:27）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：原型本身照旧跳过，因为它用完就扔、不交付；并进正式代码的部分照项目平时的做法审查。用户原话&quot;所有的代码都需要review&quot;（d8d2da7f，17:27）说的是交付的代码，这是 agent 的理解</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>收尾时原型放临时分支，还是留在本地不提交？</td>
-<td>SKILL.md 要求临时分支；2026-11-05 的原型页留在本地未提交</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：默认放临时分支；用户说不提交时留在本地，并说明位置。2026-11-05 的原型页属于后一种</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>支持 OpenCode 是用户的要求吗？</td>
-<td>只见于导入规格，用户原话没有找到（<a class="id-ref" href="../prd/prototype-prd.html#PRD-F">PRD-F</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：保留 <code>compatibility</code> 字段，不改。是不是用户的要求仍是 UNKNOWN，原话没有找到（<a class="id-ref" href="../prd/prototype-prd.html#PRD-F">PRD-F</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>sub-shape B 的一次性路由放在哪里？<code>import-skills/prototype/UI.md:29</code> 写 &quot;Create a <strong>throwaway route</strong> following whatever routing convention the project already uses — don&#x27;t invent a new top-level structure&quot;（<code>SKILL.md:48</code> 也这样写）；<code>UI.md:76</code> 写 &quot;For sub-shape B (new page): the throwaway route under <code>/prototype/&lt;name&gt;</code> mounts the same switcher&quot;，这是一个新的顶层路径。</td>
-<td>规则本身 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 已定：沿用项目的路由约定。改不改文件没有定：两句都是上游原文（fa460cb；<code>gh api</code> 2026-12-25 查上游 HEAD 的 <code>UI.md:28</code>、<code>:75</code> 仍是这两句），而 <a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a> 定了正文原样导入。选「改 <code>UI.md:76</code>，去掉 <code>/prototype/&lt;name&gt;</code>」：这个文件不再和上游一字不差，<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a> 要加一句后来的修改；选「不改」：两句照旧，做的时候按 <a class="id-ref" href="#DSGN-D">DSGN-D</a>。问 cicidi（tracker cicidi/agent-job-tracker#94）。</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不改 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>，它保持上游原文（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）；在 <code>SKILL.md</code> 规则 1 写明以项目的路由约定为准，<code>/prototype/&lt;name&gt;</code> 只是例子</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -412,6 +427,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>tracker #94：新增 <a class="id-ref" href="#QUES-E">QUES-E</a>，<code>UI.md:76</code> 的 <code>/prototype/&lt;name&gt;</code> 和 <code>UI.md:29</code> 的「不新造顶层结构」对不上；skill 文件没有改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。<a class="id-ref" href="#QUES-B">QUES-B</a> 到 <a class="id-ref" href="#QUES-E">QUES-E</a> 已定；已有答案的 <a class="id-ref" href="#QUES-A">QUES-A</a> 标成已定。规则都加在 <code>SKILL.md</code>，<a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>、<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 没有改。都是 agent 的选择，不是用户定的</td>
 </tr>
 </tbody></table></div>
       </div>

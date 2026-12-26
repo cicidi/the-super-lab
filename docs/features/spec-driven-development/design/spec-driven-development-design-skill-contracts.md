@@ -1256,7 +1256,7 @@ flowchart TD
   unres[/"查出来、解释清楚、摆出两边的证据，然后问；<br/>绝不悄悄选一边，绝不默认把 spec<br/>改成和代码一致"/]
   d4["4. 这个模式里什么都不修"]
   item{"它是哪一类事项？"}
-  fmt["格式和死链接归 Lint<br/>来修（Mode B）"]
+  fmt["格式归 Lint 来修（Mode B）；死链接只报告，<br/>由 spec-write 改"]
   tone["语气和用词属于内容：把每处差别连同<br/>两种写法一起报告；<br/>由 spec-write 来改"]
   d5["5. 报告每一处语义冲突，写明两种立场<br/>和各自的证据；<br/>不改写任何决定"]
   done(["结束：这个模式不改文件，<br/>所以不追加 Change Log"])
@@ -1451,7 +1451,7 @@ flowchart TD
   des["读这个 feature 的 design<br/>（系统应该做什么）"]
   api{"有机器可读的契约吗：OpenAPI、protobuf、<br/>GraphQL、JSON Schema、event schema、<br/>AsyncAPI？"}
   apir["读契约（它的准确形状）；不要在<br/>Markdown spec 里把它再写一遍"]
-  open(["AUTHORITY-BY-CONCERN.md 没有写"])
+  noapi["没有契约：应该是什么样读 design，<br/>现在是什么样读代码；两边不一致按<br/>「权威来源之间有冲突」处理"]
   db["读 migration 和 schema 定义<br/>（数据库实际是什么样）"]
   code["读代码<br/>（系统现在做什么）"]
   tests["读测试（实现是否满足预期行为）；<br/>一个通过的测试不等于一条需求"]
@@ -1463,7 +1463,8 @@ flowchart TD
   q -->|"当前实现"| code
   q -->|"可执行的验证"| tests
   api -->|"是"| apir
-  api -->|"否（没有写）"| open
+  api -->|"否"| noapi
+  noapi --> done
   des --> done
   apir --> done
   db --> done
@@ -1488,7 +1489,7 @@ flowchart TD
   det{"答案能确定吗？"}
   stop[/"STOP：解释这个冲突，摆出两边的证据，<br/>然后问"/]
   never(["结束：绝不悄悄选一边；预期行为确定之前，<br/>绝不把 spec 或代码改成<br/>和另一边一致"])
-  open(["AUTHORITY-BY-CONCERN.md 没有写"])
+  fix(["结束：报告依据，改不权威的那一边：<br/>spec 由 spec-write 改，代码走正常的<br/>改代码流程；不顺手改"])
   start --> nov
   nov --> w1
   w1 --> w2
@@ -1498,7 +1499,7 @@ flowchart TD
   prod -->|"否"| det
   keep --> det
   det -->|"否"| stop
-  det -->|"是（没有写）"| open
+  det -->|"是"| fix
   stop --> never
 ```
 
@@ -1523,8 +1524,7 @@ flowchart TD
   logit["改名是一个决定：记下来，<br/>不悄悄做"]
   file["让各个方面的名字互不相同"]
   can{"能让它们互不相同吗？"}
-  generic["feature 的名字太笼统"]
-  open(["NAMING.md 没有写"])
+  generic[/"feature 的名字太笼统：提出一个更具体的<br/>新名字，等人确认后再改名"/]
   done(["结束"])
   start --> s1
   s1 -->|"是"| col
@@ -1546,7 +1546,7 @@ flowchart TD
   file --> can
   can -->|"是"| done
   can -->|"否"| generic
-  generic --> open
+  generic --> rec
 ```
 
 #### 内容分级
@@ -2122,3 +2122,4 @@ flowchart TD
 | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
 | 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |
 | 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |
+| 2026-12-25 | 补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的 |

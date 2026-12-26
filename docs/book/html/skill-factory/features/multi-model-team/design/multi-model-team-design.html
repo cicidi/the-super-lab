@@ -63,7 +63,7 @@
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放和部署。</strong> skill 放在本仓库的 <code>skills/multi-model-team/SKILL.md</code>，随 <code>the-super-lab</code> 这个包装到各 AI 工具（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-H">PRD-H</a>）。 2026-07-14 首次部署时，复制到了 opencode 和 Claude Code 的配置目录（ses_0a0d1e98）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <code>skills/multi-model-team/SKILL.md</code> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
-<p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
+<p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「不再适用」表示移除前的 <code>SKILL.md</code> 没有说这个分支怎么走，skill 已移除，不再补（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <h4 id="phase-1-和-phase-2analyze分析和-split拆分">Phase 1 和 Phase 2：Analyze（分析）和 Split（拆分）</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -123,7 +123,7 @@ flowchart TD
   abs[&quot;architect 把这个子任务&lt;br/&gt;接过来自己做&quot;]
   all{&quot;所有子任务都完成了吗？&quot;}
   toReview([&quot;转到：Phase 4：Review&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  open([&quot;不再适用：这个 skill 已移除，&lt;br/&gt;移除前没有定下这一步&quot;])
   start --&gt; take
   take --&gt; dep
   dep --&gt;|&quot;否&quot;| prompt
@@ -161,7 +161,7 @@ flowchart TD
   minor[&quot;architect 直接修掉&quot;]
   mod[&quot;带着具体的意见重新派发 worker&lt;br/&gt;（重试一次）&quot;]
   major[&quot;带着发现的问题上报给用户&quot;]
-  open([&quot;SKILL.md 没有写&quot;])
+  open([&quot;不再适用：这个 skill 已移除，&lt;br/&gt;移除前没有定下这一步&quot;])
   toInt([&quot;转到：Phase 5：Integrate&quot;])
   start --&gt; r1
   r1 --&gt; r2
@@ -235,63 +235,63 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>触发语要不要只留用户选的大任务一类（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-E">PRD-E</a>）？</td>
-<td>SKILL.md 还列了&quot;use the team&quot;等显式说法</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：SKILL.md 还列了&quot;use the team&quot;等显式说法</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>失败处理只要工人重试（<a class="id-ref" href="../prd/multi-model-team-prd.html#PRD-F">PRD-F</a>），还是保留重派、接手、上报用户等多级后备？</td>
-<td>SKILL.md 全都写了（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-E">ARD-E</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：SKILL.md 全都写了（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-E">ARD-E</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
 <td>配置示例要不要改成用户实际用的 <code>zai-coding-plan/glm-5.2</code>？</td>
-<td>已改为 <code>zai-coding-plan/glm-5.2</code>（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-J">ARD-J</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：已改为 <code>zai-coding-plan/glm-5.2</code>（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-J">ARD-J</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>在 Claude Code 里怎么用这个 skill？</td>
-<td>SKILL.md 只写了 opencode</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：SKILL.md 只写了 opencode</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>工人重试时用同一个 prompt，还是调整做法？</td>
-<td>阶段三和测试场景 3 说法不一致</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：阶段三和测试场景 3 说法不一致</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>拆分后先让用户批准，是否符合用户意图？</td>
-<td>agent 写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-C">ARD-C</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：agent 写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-C">ARD-C</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
 <td>用什么可量化的指标判断这个 skill 好用？</td>
-<td>UNKNOWN，也没有实际调用记录</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：UNKNOWN，也没有实际调用记录</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>架构师模型要不要换成 glm-5.3 或 glm-5.4？</td>
-<td>2026-11-24 的 <code>opencode models</code> 在 zai-coding-plan 下只列出 5.3、5.4，没有 5.2。已答：换成 glm-5.4，测试请求通过（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：2026-11-24 的 <code>opencode models</code> 在 zai-coding-plan 下只列出 5.3、5.4，没有 5.2。已答：换成 glm-5.4，测试请求通过（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>拆分被否决、改过一次后，还要不要再批准（tracker #94）？<code>skills/multi-model-team/SKILL.md:115</code> &quot;Do not proceed until approved&quot;；<code>:117</code> 到 <code>:118</code> &quot;iterate once with their feedback, then proceed&quot;</td>
-<td>未定，SKILL.md 不改。这道闸由 agent 写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-C">ARD-C</a>，另见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。按 <code>:117</code>：改一次就分派，第二版不经批准；按 <code>:115</code>：一直改到用户批准才分派</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不再适用：这个 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）。原来的记录：未定，SKILL.md 不改。这道闸由 agent 写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-C">ARD-C</a>，另见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。按 <code>:117</code>：改一次就分派，第二版不经批准；按 <code>:115</code>：一直改到用户批准才分派</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -330,6 +330,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>写明 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）；health 改为 stale</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-A">QUES-A</a> 到 <a class="id-ref" href="#QUES-I">QUES-I</a> 都写成不再适用：skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）；Flow 里两个「没有写」的出口改为不再适用。这是 agent 的选择，不是用户逐条定的</td>
 </tr>
 </tbody></table></div>
       </div>

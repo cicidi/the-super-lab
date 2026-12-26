@@ -107,6 +107,8 @@ most likely reading and say which assumption you made.
 test failed", with nothing in the context that says which one: look for it
 first (the conversation, the uncommitted changes, a test run). If you still
 cannot tell, ask one plain question for it. It counts as one of the two.
+Unattended, do not ask and do not pick one for the user: hand back that the
+subject is missing and where you looked.
 
 **Several purposes are done in order of dependency.** What a later purpose
 needs comes first: a fact or a root cause before the comparison that rests on

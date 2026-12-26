@@ -82,7 +82,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 早期决策定过两级门：MUST 门不满足就挡住提交，NICE 门只给警告（第 0096、0105、0112 条）。
 现在 `/skill-builder` 的创建、修改和导入流程在保存以后只跑 `check_skills.py`，不检查 `## Quality Gates` 里写的条目。
 26 个 skill 里，14 个有 `## Quality Gates` 一节，14 个文件超过 150 行。
-所以这些门没有挡住过提交。要不要恢复或者去掉，见入口的 [QUES-D](skill-factory-design.md#open-questions)。
+所以这些门没有挡住过提交。它们只当给 AI 看的清单，150 行限制已去掉，见入口的 [QUES-D](skill-factory-design.md#open-questions)。
 
 **DSGN-W 通用的检查脚本是 `tools/check_skills.py`。**
 它取代了过时的 `tests/test_skills.sh`（[skill-builder 的 ARD-K](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k)，2026-11-24），查这些：
@@ -203,3 +203,4 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 | 2026-12-14 | DSGN-AA：也部署 `import-skills/`；DSGN-W 列全检查项；安装用例 51 个（ARD-G） |
 | 2026-12-25 | DSGN-AA、DSGN-AB、DSGN-AC 和对照表改到 plugin 和新脚本的安装方式（ARD-I） |
 | 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
+| 2026-12-25 | DSGN-V：质量门只当清单、去掉 150 行限制（agent 定，入口的 QUES-D） |

@@ -6,7 +6,7 @@
 
 | Phase | Intent | Skill / tool | Required | Notes |
 |---|---|---|---|---|
-| **Create** | New initiative / `<f>` | walter-worker **feature create** | MUST | Peer vs nested: parent HLD §3.1 |
+| **Map** | After the human confirms name and split | walter-worker **feature create** | MUST | Peer vs nested: parent HLD §3.1 |
 | **Create** | Background context | **research** (`${CLAUDE_PLUGIN_ROOT}/skills/research/`) | optional | Put summaries in the wayfinder map issue, not raw as PRD (PIPE-C) |
 | **Map** | Explore splits / unknowns | **wayfinder** (`${CLAUDE_PLUGIN_ROOT}/import-skills/wayfinder/`) | optional | Interview first; wayfinder **cannot** replace human Map |
 | **Map** | Adversarial unknowns | **research** (interview method, until you agree) | optional | When user wants stress-test before Converge |
