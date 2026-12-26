@@ -127,8 +127,15 @@ depend on it, and carry on with the rest.
 **Unattended is a condition of the run, not a purpose.** You are unattended
 when you run as a subagent, were handed a wayfinder brief, or the session is
 non-interactive. Then never ask anything. Still judge each purpose from the
-table, read that method file, and follow its "Unattended" section. If a
-purpose is unclear, take the most likely reading and state it at the top of
+table, read that method file, and follow its "Unattended" section. One
+exception: a choice that comes along with another purpose is not compared,
+unless the caller named compare. Examples: "how often does it retry, and do we
+drop or queue what fails?" and "this keeps breaking: fix it or rewrite it?". Do
+the other purpose, and hand the choice back as a blocker with the facts that
+bear on it and no recommendation. When the choice is fix or rewrite, stop at
+the root cause and change no code: fixing would make the choice. A request that
+is only a choice still goes to compare.
+If a purpose is unclear, take the most likely reading and state it at the top of
 what you hand back. If a subject is missing, do not pick one for the user and
 do not read a method file for it: hand back that the subject is missing and
 where you looked, and carry on with the purposes that do not depend on it.
