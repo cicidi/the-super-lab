@@ -146,13 +146,30 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-Q**：书写、命名、检查、更新，以及 PRD-K 到 PRD-O，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出四个例子：盖 shed、北京旅游、数学题、股票。skill 好不好用，只看测试结果。
 
+**PRD-R**：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（ARD-CZ）。
+
+**PRD-S**：design 的 `## Flow` 一节里，流程图就是正文。这一节可以只有图；图里画过的步骤和分支，不用再用文字写一遍（ARD-DI）。
+
+**PRD-T**：一个 feature 只有一份未决问题清单，放在入口 design 里（研究类 feature 放在入口 synthesis），不放在分篇或别的文档里。这样开工前检查有没有阻塞的问题时不会漏看（ARD-AO、ARD-DJ）。
+
+**PRD-U**：新建 feature 目录之前，必须先由用户确认 feature 的名字和拆法。确认之前只用暂定名，不建目录（ARD-CH）。
+
+**PRD-V**：整理 spec（spec-organize）时发现文档里的死链，也就是指向不存在的文件的链接，只报告，不自己改。由 spec-write 来改，因为该指向哪里要由写文档的人判断（design 的 QUES-G）。
+
+**PRD-AA**：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 `MAJOR.MINOR.PATCH`，让人从号码看出：照旧版做出来的东西还符不符合。升号规则见 document-standard 的 DSGN-E（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
+
+**PRD-AB**：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)）。
+
+**PRD-AC**：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
+
 ## Out of Scope
 
 - 真实下单、订票、交易。执行只做到 mock MCP 的调用记录。
 - 多人决定的细致仲裁规则，例如两个决定时间相同怎么办。目前只按 decision-history 的先后，看不出就问用户。
 - 在本仓库为四个非软件例子建 gold。例子写进 skill 正文，gold 放在别处。
 - 把已有的不合规文档批量迁移到新标准。
-- skill 和 spec 的迁移策略。版本只做来源标记：每次 build 把 PRD 的 `version` 末位加 1 再印进 skill（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 PRD-AA 的文档版本号是两回事：每次 build 把 PRD 的 `version` 末位加 1 再印进 skill（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- 把决定之间的依赖画成决策树图。PRD-AB 先记下依赖、做提醒；图以后再做。
 
 ## Resources Needed
 
@@ -167,7 +184,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 偏好 | not apply |
 | 时间 | not apply |
 | 资源 | 上面列出的 `claude` CLI 和评测费用 |
-| 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、发布网站的 GitHub Actions |
+| 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、检查网站的 GitHub Actions |
 
 ## Change Log
 
@@ -206,3 +223,5 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 2026-12-16 | 限制和资源：评测改用 `claude` CLI 的 Claude Haiku，不再用 DeepSeek 的 API（ARD-DG） |
 | 2026-12-25 | PRD-D：Mermaid 流程图代码块不计入行数上限（ARD-DH） |
 | 2026-12-25 | PRD-D：未决问题清单的表不计入行数上限（ARD-DJ） |
+| 2026-12-26 | 新增 PRD-R 到 PRD-V：把已经在执行、但 PRD 没写的五条要求补上（tracker #156）；Resources：GitHub Actions 只检查网站，不发布（ARD-DA） |
+| 2026-12-26 | 新增 PRD-AA（三段版本号）、PRD-AB（决定之间的依赖）、PRD-AC（一律叫 spec）；Out of Scope 加决策树图（ARD-DN、ARD-DO） |

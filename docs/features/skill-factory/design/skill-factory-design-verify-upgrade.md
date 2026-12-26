@@ -92,10 +92,12 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 - 相对链接指向存在的文件；
 - 反引号里的仓库路径存在；
 - 别人的 skill 都在 `import-skills/`，写了原作者和出处，带原作者的 `LICENSE`；
+- 有 `Spec:` 一行，它指的 design 存在并且有 Flow 一节；导入的 skill 可以没有这一行（PRD-J）；
+- `${CLAUDE_PLUGIN_ROOT}/` 开头的路径在它所属的包里存在，相对链接不指到 skill 文件夹外面（PRD-W）；
 - 没有只在一台机器上有的 `/home/<用户>/` 路径；
 - 没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。
 
-它也查 `SKILL.md` 旁边的方法文件（skill-builder 的 ARD-M）。
+它也查 `SKILL.md` 旁边的方法文件（PRD-J、skill-builder 的 ARD-M）。
 它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。
 运行结果：26 个 skill，0 处问题。
 
@@ -178,7 +180,7 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 | MUST 质量门挡住提交（DSGN-V） | 门只写在文字里 | 15 个 skill 有这一节，但没有程序检查 | 第 0096、0105 条；`skills/skill-builder/SKILL.md` |
 | 合并前跑格式校验（PRD-J） | `check_skills.py` 在本机、提交钩子和 CI 里都跑 | 不查字段是否齐全，也不查必备章节 | DSGN-W、DSGN-X |
 | 改 skill 同时写测试、跑到通过（DSGN-R） | `spec-*` 有测试和评测 | 其余 skill 没有行为测试 | 2891600e；DSGN-X、DSGN-Y |
-| 导入时审查内容安全（PRD-M） | 导入补格式、记出处、查依赖 | 没有内容审查 | [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
+| 导入时审查内容安全（PRD-M） | 导入前 agent 先读一遍内容，再补格式、记出处、查依赖 | 没有脚本查内容 | [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) |
 | 装进 Claude Code、OpenCode、Cursor（DSGN-T） | Claude Code 用 plugin，另外两个用脚本 | 符合 | ef7cf4dd；DSGN-AA |
 | 改名或删除后不留旧副本 | 脚本每次重建自己的链接 | 部分：Claude Code 更新以后旧版本怎么处理没有验证；旧安装留下的副本要另外删 | DSGN-AB |
 | 升级由一个 skill 全包（DSGN-U） | 那个 skill 已删除，改成每个工具一条命令 | 已改 | DSGN-AC；`b40eaa4` |
@@ -205,3 +207,4 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 | 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
 | 2026-12-25 | DSGN-V：质量门只当清单、去掉 150 行限制（agent 定，入口的 QUES-D） |
 | 2026-12-26 | 数目重数：加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
+| 2026-12-26 | DSGN-W 补上 `Spec:` 一行和插件路径两项检查（PRD-J、PRD-W）；对照表的 PRD-M 一行按现状改 |

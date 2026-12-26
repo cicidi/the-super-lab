@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # A commit that changes spec docs needs a `Tracker:` line (ARD-CT) and a `Spec-Review:` line
-# (ARD-CQ, PIPE-A-D) in its message.
+# (ARD-CQ, PIPE-A-D) in its message. Decisions that rest on a changed decision are named as a
+# warning that never stops the commit (ARD-DO).
 # Enable once per clone: git config core.hooksPath tools/git-hooks
+# In another repository: tools/enable_commit_hook.sh (ARD-DU). The gates come from the copy this hook sits in.
 # Bypass, only when the user says so: git commit --no-verify
 set -euo pipefail
-gates="$(git rev-parse --show-toplevel)/tools/check_commit_gates.py"
+gates="$(dirname "$(readlink -f "$0")")/../check_commit_gates.py"
 status=0
 python3 "$gates" tracker "$1" || status=1
 python3 "$gates" review "$1" || status=1
+python3 "$gates" deps "$1" || true
 exit $status

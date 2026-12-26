@@ -43,6 +43,8 @@ from checks.research import check_research_feature  # noqa: E402
 from checks.runners import run_file  # noqa: E402
 from checks.size import check_size  # noqa: E402
 from checks.struck_links import check_struck_links  # noqa: E402
+from checks.decision_deps import check_decision_deps  # noqa: E402
+from checks.wording import check_wording  # noqa: E402
 from run_spec_checks import _filter_collision  # noqa: E402
 
 REGISTRY = TESTS / "must_registry.yaml"
@@ -81,6 +83,8 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
         findings += check_struck_links(feature)
         findings += check_registry_provenance(ROOT)
         findings += check_figure_tree(ROOT)
+        findings += check_wording(ROOT)
+        findings += check_decision_deps(ROOT)
     findings += check_parent_complete(feature)  # skips sub-features (DSGN-E)
     findings += check_research_feature(feature)  # no-op for a software feature
     for path in md_files(feature):

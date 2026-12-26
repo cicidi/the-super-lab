@@ -40,6 +40,7 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 机械闸门是一个 shell 脚本：`skills/spec-organize/tests/run_mechanical.sh`。
 `tools/run_sdd_mechanical.sh` 是放在 `tools/` 下的一层包装，只负责启动它。
 不调用模型的检查只有这一张名单，CI 跑的也是这同一个脚本；这就是 PRD-H：在开发者机器上通过，就能预计在 CI 里通过。
+检查每个顶层 feature 目录、跑全部测试、看已提交的 MUST 结论，这三件是 PRD-U。
 
 | 方面 | 行为 |
 |---|---|
@@ -63,22 +64,22 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 
 表里文件名中的 reader，指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页。
 
-三个 pytest 文件是 `test_checks.py`（检查模块）、`test_commit_gates.py`（提交闸门，以及钩子怎么处理 git 的环境变量）和 `test_judge_freshness.py`（结论的指纹）。
+机械闸门跑两个测试目录的全部测试（QUES-C）：`skills/spec-organize/tests` 和仓库根目录的 `tests`。
 最常失败的是新鲜度测试：只要改了 SDD 的文档、`docs/INDEX.md` 里讲 SDD 的行、skill 正文、检查模块或者列在工具索引里的工具，结论文件就过期，要重新判分（评测分篇的 DSGN-M）。
 SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了这个测试以外全部通过的运行。
 
 闸门没有覆盖所有东西：
 
-- 它只检查 SDD 这一个 feature 目录，别的 feature 目录不检查（QUES-B）。反过来，别的 feature 的改动却可能让它失败，原因在 spec 检查分篇的 DSGN-D 和 DSGN-G。
-- `skills/spec-organize/tests/` 下有 30 个测试文件，它跑其中 3 个；仓库根目录 `tests/` 下的 5 个，它一个都不跑（QUES-C）。
+- 基线只记 SDD 一个目录（QUES-B）。别的 feature 的改动也可能让 SDD 的检查失败，原因在 spec 检查分篇的 DSGN-D 和 DSGN-G。
 - 它不跑 L1 内容检查，也不跑可读性运行（QUES-E）。
-- 它不算分数，所以发现不了一份新鲜但记着「不通过」的结论文件（QUES-H）。
-- `verify_sdd_tools_manifest.py` 确认的是「列出来的工具都存在」，不是「每个工具都列出来了」。2026-12-25 它打印 `ok: 28 tools from README-SDD + harness entrypoints`；`tools/` 下另有 11 个 Python 文件不在索引里：`build_sdd_site.py`、`build_version.py`、`check_skills.py`、`check_spec_ticket_fixture.py`、`claude_cli.py`、`judge_claude.py`、`render_eval_report.py`、`run_gold_eval.py`、`score_eval.py`、`score_run.py` 和 `verify_gates.py`。索引的开头说明了其中几个是有意不列的，因为列进去就会进判分的语料。
+- 它跑 `score_eval.py`，MUST 规则有没通过的结论就失败；10 条标注的结论没通过时不失败（QUES-H；2026-12-26 在临时副本里各试过一次）。
+- `verify_sdd_tools_manifest.py` 确认的是「列出来的工具都存在」，不是「每个工具都列出来了」。2026-12-25 它打印 `ok: 28 tools from README-SDD + harness entrypoints`（harness 在这里指跑测试的外壳脚本）；`tools/` 下另有 11 个 Python 文件不在索引里：`build_sdd_site.py`、`build_version.py`、`check_skills.py`、`check_spec_ticket_fixture.py`、`claude_cli.py`、`judge_claude.py`、`render_eval_report.py`、`run_gold_eval.py`、`score_eval.py`、`score_run.py` 和 `verify_gates.py`。索引的开头说明了其中几个是有意不列的，因为列进去就会进判分的语料。
 
 ### DSGN-S — 提交时的两个钩子
 
 钩子是 `tools/git-hooks/` 下的文件。
 刚克隆下来的仓库里它们不生效。每个克隆要由人运行一次 `git config core.hooksPath tools/git-hooks`，三个钩子才一起打开（`README.md`）。
+别的仓库没有 `tools/git-hooks/`，由用户在那里运行一次随 plugin 安装的 `tools/enable_commit_hook.sh`，只打开 `commit-msg` 这一个钩子（[SDD 的 ARD-DU](../../../decision-history/spec-driven-development-decision-history.md#ard-du)）。
 没有任何东西检查一个克隆做没做这一步，服务器上也不重复提交时的这两项检查；所以没设这一项的克隆，提交和 push 都不经过它们（QUES-L）。
 
 **`pre-commit` 钩子。** 它列出暂存区里新增、复制、修改或改名的文件中，匹配 `skills/*/*.md`、`import-skills/*/*.md` 或 `personal-skills/*/*.md` 的那些，再留下所在目录里有 `SKILL.md` 的。
@@ -86,18 +87,19 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 否则它对这些目录运行 skill 检查脚本（DSGN-W）；脚本报出问题时，钩子打印 `check_skills found problems in a staged skill file (bypass once: git commit --no-verify)`，拦下这次提交。
 它执行的规则属于 skill-factory 的子 feature skill-builder（那里的 [ARD-L](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-l) 和 [ARD-M](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m)）。
 
-**`commit-msg` 钩子。** 它对提交说明文件运行两次 `tools/check_commit_gates.py`，一次是 `tracker`，一次是 `review`。
-第一次失败了它也照样跑第二次，两次里有一次失败就拦下提交。
+**`commit-msg` 钩子。** 它对提交说明文件运行三次和自己装在一起的 `tools/check_commit_gates.py`，依次是 `tracker`、`review` 和 `deps`。
+第一次失败了它也照样跑后面的，前两次里有一次失败就拦下提交；`deps` 只打印警告，从不拦。
 哪些提交要查、两行必须写什么、谁可以绕过钩子，是 SDD 的规则：[pipeline design](../../../features/pipeline/design/pipeline-design.md) 的 PIPE-A-D，决定 [ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)，以及 SDD 的 test-plan 的 TST-AE。
-一句话概括：提交里有 `docs/features/` 下的 spec 文档时，提交说明要有 `Tracker:` 一行，写这件工作属于 tracker（记工单和进度的地方）里的哪一条；还要有 `Spec-Review:` 一行，写审查报告的路径或者 `skipped by user`。只改任务状态和测试结果的提交不用第二行。
+一句话概括：提交里有 `docs/features/` 下的 spec 文档时，提交说明要有 `Tracker:` 一行，写这件工作属于 tracker（记工单和进度的地方）里的哪一条；还要有 `Spec-Review:` 一行，写审查报告的路径或者 `skipped by user`；报告要在本仓库的 `raw/review/` 目录下，指到仓库外的不接受。只改任务状态和测试结果的提交不用第二行。
+`deps` 在暂存区里有 decision-history 时，点名那些依赖了变过的决定、又没有记处理结果的决定（[SDD 的 ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)，规则在 document-standard 的 DSGN-J）。它比较的是暂存区和 `HEAD`，不是磁盘上的文件。
 本条只补上这个工具的运行约定：
 
 | 方面 | 行为 |
 |---|---|
-| 对什么运行 | `check_commit_gates.py tracker <提交说明文件>` 或 `check_commit_gates.py review <提交说明文件>`，在仓库里运行。它向 git 读暂存区的改动。 |
+| 对什么运行 | `check_commit_gates.py tracker <提交说明文件>`、`check_commit_gates.py review <提交说明文件>` 或 `check_commit_gates.py deps <提交说明文件>`，在仓库里运行。它向 git 读暂存区的改动。 |
 | 需要什么 | Python 3 和 git。不需要网络：它不去问 tracker 这一条存不存在。 |
-| 打印什么 | 失败时，第一行以 `commit gate (ARD-CQ, ARD-CT):` 开头，接着是缩进的几行，给出能被接受的写法，最后是怎么绕过。全部打印在标准错误里。通过时什么都不打印。 |
-| 退出码 | 通过是 0，有问题是 1，命令行写错是 2（这时打印用法；2026-12-25 运行验证）。 |
+| 打印什么 | 失败时，第一行以 `commit gate (ARD-CQ, ARD-CT):` 开头，接着是缩进的几行，给出能被接受的写法，最后是怎么绕过。全部打印在标准错误里。通过时什么都不打印。`deps` 的第一行以 `commit warning (ARD-DO):` 开头。 |
+| 退出码 | 通过是 0，有问题是 1，命令行写错是 2（这时打印用法；2026-12-25 运行验证）。`deps` 有没有警告都是 0。 |
 | 写什么 | 不写。 |
 
 提交说明里以 `#` 开头的行不看，因为 git 把自己的注释放在那里。
@@ -122,7 +124,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 5. PATH 里没有 `claude` CLI 时，告诉用户自己对两个目标各跑一遍判分脚本，并拦下 push。
 6. 否则在临时 worktree 里先对 `must` 目标、再对 `gold` 目标运行判分脚本。这就是调用模型的地方：按钩子自己的注释，一共 10 次调用，每次大约 75 万个字符。
 7. 判完再跑一遍新鲜度测试。还是失败，说明判分没有跑完：钩子说明这一点，什么都不留，拦下 push。
-8. 有条目没通过时，钩子把两个新鲜的结论文件复制到用户的工作目录里，但不提交；它请用户给每条没通过的条目填 `claude_audit`（SDD 的 ARD-CJ），提交这两个文件，再 push。这次 push 被拦下。
+8. 有条目没通过时，钩子把两个新鲜的结论文件复制到用户的工作目录里，但不提交（PRD-O）；它请用户给每条没通过的条目填 `claude_audit`（SDD 的 ARD-CJ），提交这两个文件，再 push。这次 push 被拦下。
 9. 全部通过时，钩子在临时 worktree 里跑整个机械闸门。闸门还是失败，就说明这一点，什么都不提交，拦下 push。闸门通过，就把两个结论文件复制到用户的检出里，只提交这两个文件，提交说明是 `chore(sdd): refresh judgments (pre-push hook)`，打印新的 commit 和 `Push again.`，并拦下这次 push。
 
 所以发现结论过期的那次 push 永远过不去；下一次 push 带着新的提交，就能通过。
@@ -146,8 +148,8 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 一件失败了它也把四件都跑完，最后打印 `ALL GATES PASS` 或 `GATE FAILURE`，只有四件都通过时才以 0 退出。
 它需要 Python 3、PyYAML 和 pytest，不写被跟踪的文件，不调用模型：分数是用已提交的结论文件算的。
 
-它在两个方面比机械闸门宽：跑全部 30 个测试文件，还算两个分数。
-它在一个方面更窄：不调用反例和正例的运行器、目录核对工具、基线工具和网站命令，不过有些测试文件覆盖了同样的内容。
+它和机械闸门有重叠：全部测试文件里它只跑 `skills/spec-organize/tests/` 下的，不跑仓库根目录的 `tests/`；打分两边都跑。它比机械闸门多的只有一点：一件失败了，后面的也跑完。
+它更窄的地方：不调用反例和正例的运行器、目录核对工具、基线工具和网站命令，不过有些测试文件覆盖了同样的内容。
 没有钩子或 workflow 调用它。
 它的第四步 `score_eval.py` 不比结论的指纹（评测分篇的 DSGN-N）；结论过期是由第一步里的新鲜度测试发现的。
 
@@ -205,9 +207,8 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 它是对名字、链接和路径的静态检查，不运行任何 skill。
 本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（QUES-K）。
 
-仓库根目录的 `tests/` 下有四个测试文件：`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
+仓库根目录的 `tests/` 下有六个测试文件：`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_run_judged_cases.py`、`test_compare_review_report.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
 机械闸门用 pytest 运行它们，所以 CI 也运行（QUES-C；它们留在这个目录，见 QUES-O）。
-2026-12-25 运行，34 个测试通过。
 
 ## Change Log
 
@@ -217,3 +218,7 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 | 0.2 | 2026-12-25 | `tests/` 下是四个测试文件、34 个测试：`test_spec_publish.py` 随旧脚本删除（spec-publish 的 ARD-D） |
 | 0.3 | 2026-12-25 | DSGN-S、DSGN-W 跟上 QUES-J、QUES-K、QUES-O 的回答（agent 定的） |
 | 0.4 | 2026-12-25 | DSGN-R、DSGN-V、DSGN-W 跟上改过的闸门：查每个 feature、跑全部测试、看已提交的结论（IMPL-K、IMPL-L、IMPL-O） |
+| 0.5.0 | 2026-12-26 | DSGN-S：别的仓库怎么打开 `commit-msg` 钩子（SDD 的 ARD-DU） |
+| 0.5.1 | 2026-12-26 | DSGN-R、DSGN-S、DSGN-T 写明对应的 PRD-U、PRD-B、PRD-O；改掉「只检查 SDD、只跑三个测试文件、不看结论」三处过时的话 |
+| 0.6.0 | 2026-12-26 | DSGN-S：`commit-msg` 钩子多跑一次 `deps`，只警告，不拦提交（SDD 的 ARD-DO） |
+| 0.6.1 | 2026-12-26 | DSGN-W：`tests/` 下是六个测试文件；去掉会过时的测试个数 |

@@ -10,7 +10,7 @@ last_verified: 2026-11-20
 
 # Document Standard — 给人读的 HTML 页面（Design）
 
-本篇是 [document-standard-design.md](document-standard-design.md) 的分篇，规则编号 DSGN-N。需求见 [reader PRD](../prd/document-standard-prd-spec-reader-html.md)（PRD-A 到 PRD-P）。路径规则和 DSGN-B 一致，内容优先级和 DSGN-I 一致，编号和 DSGN-F 一致。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
+本篇是 [document-standard-design.md](document-standard-design.md) 的分篇，规则编号 DSGN-N。需求见 [reader PRD](../prd/document-standard-prd-spec-reader-html.md)（PRD-A 到 PRD-T）。路径规则和 DSGN-B 一致，内容优先级和 DSGN-I 一致，编号和 DSGN-F 一致。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
 
 生成网页时要遵守的规则摘要在 `SPEC-HTML-STANDARD.md` 和 `SPEC-PRESENTATION.md`，它们是 spec-write、spec-review 要读的三份标准文件中的两份（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BX）。markdown 是全文，HTML 只是方便阅读的视图。spec-write 只改 markdown；spec-review 检查 HTML 有没有丢内容（[ARD-AJ](../../../decision-history/spec-driven-development-decision-history.md#ard-aj)）。
 
@@ -101,7 +101,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 #### DSGN-N-K — 正文里的链接
 
-来源：reader PRD 的 PRD-D、PRD-H。
+来源：reader PRD 的 PRD-D、PRD-H、PRD-S。
 
 - 正文里出现的编号（`PRD-`、`DSGN-`、`ARD-`、`IMPL-`、`TST-`、`PIPE-`、`QUES-`）要链到它的定义。编号前面写明了出处（例如「parent design 的 DSGN-A」或 `<feature>/<编号>`），就链到那个 feature。没写出处，才先找本 feature；本 feature 里没有，再链到 parent。
 - 指向 `docs/features/` 下 `.md` 的链接，改成指向 `docs/book/html/` 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 DSGN-N-L），链到汇编页里对应的那一节。
@@ -109,7 +109,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 #### DSGN-N-L — 左侧目录的序号和层级
 
-来源：reader PRD 的 PRD-C。
+来源：reader PRD 的 PRD-C、PRD-T。
 
 左侧目录显示层级和序号：1 prd、2 decision-history、3 design、4 impl plan、5 test plan、6 how to、10 sub-feature。design 的分篇和汇编页放在 3 下面。sub-feature 单独成一组，在 10 下面逐个展开。pipeline 在左侧目录里没有单独的页面，它的内容收在汇编页里（[ARD-BI](../../../decision-history/spec-driven-development-decision-history.md#ard-bi)）。打开页面时目录全部收起（[ARD-DM](../../../decision-history/spec-driven-development-decision-history.md#ard-dm)）。
 
@@ -140,13 +140,13 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 
 #### DSGN-N-F — 什么时候重新生成
 
-来源：reader PRD 的 PRD-M。
+来源：reader PRD 的 PRD-M、PRD-Q（给别的项目生成）、PRD-R（build 号）。
 
 - parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。
 - 用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。
 - 只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。
 - 每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。
-- 没有建站脚本的项目，用本仓库的 `python3 tools/build_sdd_site.py --root <项目目录>` 生成网站，默认写到那个项目的 `docs/book/html/`；加 `--out <目录>` 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD spec 的项目才生成汇编页。
+- 没有建站脚本的项目，在那个项目里运行随 plugin 安装的 `tools/build_sdd_site.py`（parent ARD-DU），或者用 `--root <项目目录>` 指定项目；网站默认写到那个项目的 `docs/book/html/`；加 `--out <目录>` 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD spec 的项目才生成汇编页。
 - spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。
 
 #### DSGN-N-G — 以后的 markdown 转 HTML
@@ -249,3 +249,5 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 2026-12-13 | 网站部署到本机，不用 GitHub Pages（ARD-DA） |
 | 2026-12-26 | DSGN-N-F：建站脚本加 `--root` 和 `--out`，可以给别的项目生成网站 |
 | 2026-12-26 | 左侧目录默认全部收起（ARD-DM） |
+| 2026-12-26 | DSGN-N-F：建站脚本默认给当前目录所在的仓库建站（ARD-DU） |
+| 2026-12-26 | DSGN-N-F、DSGN-N-K、DSGN-N-L 写明对应的 PRD-Q 到 PRD-T |

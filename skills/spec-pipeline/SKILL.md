@@ -19,6 +19,8 @@ metadata:
 
 `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
 
+`tools/run_spec_checks.py` and `tools/build_sdd_site.py` ship with the plugin and work on the repository of the current folder: run them from the repository you work on, as `python3 "${CLAUDE_PLUGIN_ROOT}/tools/<name>"` (ARD-DU). In a the-super-lab checkout, run its own `tools/`.
+
 **Not an entry skill (ARD-AJ).** Create, map, converge, and downstream steps live in the standards and in **spec-write**. Review is **spec-review**. The notes below are reference, not an entry point.
 
 Design: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (**PIPE-***). Ops index: **`INDEX.md`**; routing: **`INTEGRATIONS.md`**; commands: **`PIPE-OPERATIONS.md`**; external SDD map: **`EXTERNAL-SDD-MAP.md`**; flows: **`SEQUENCE.md`**; checklists: **`PHASE-CHECKLISTS.md`** (this directory). Registry coverage: `python3 tools/must_registry_coverage.py`.
@@ -80,7 +82,7 @@ Ask: run **spec-review** on changed spec? Record if user declines.
 
 ### Recap (on request)
 
-List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Run `python3 tools/run_spec_checks.py docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
+List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
 
 ### Step 6: Human-readable HTML reader (optional)
 

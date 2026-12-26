@@ -77,10 +77,13 @@ agent 把它登记为该 initiative 的推荐 skill，skill 文件本身留在 s
 用户随后回了一个"B"，B 选项的内容没有保存，属于 UNKNOWN。
 合并 commit 6086424 只记下了 `youtube-research-pipeline` 加 `youtube-summarize` 合成 `/youtube`，推迟到下一轮，至今没做。
 
+**PRD-K 太长的视频先问用户。** 视频超过 2 小时，用户确认后才继续；超过 1 小时，先提醒用户。
+这是 agent 定的，用户没有逐条确认（design 的 QUES-F、QUES-H）。
+
 ## Out of Scope
 
 SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开视频。
-超过 2 小时的视频要用户先确认（design 的 QUES-H）。
+超过 2 小时的视频不在这里，用户确认后可以处理，见 PRD-K。
 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
@@ -95,3 +98,4 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 youtube-summarize 的 PRD |
 | 2026-12-25 | PRD-G 改成文字稿必须保存；Out of Scope 和 Resources Needed 改成超过 2 小时要用户确认。由 agent 按用户「别再问我了」定（design 的 QUES-C、QUES-F、QUES-H） |
+| 2026-12-26 | 加 PRD-K：超过 2 小时要用户确认，原来只写在 Out of Scope（tracker #156） |

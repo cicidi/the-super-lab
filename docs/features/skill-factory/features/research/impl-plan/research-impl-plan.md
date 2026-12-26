@@ -65,7 +65,7 @@ last_verified: 2026-12-12
 四条分支的正文搬走以后从这里删掉。
 删掉两句和新决定矛盾的话：第 48 行“已在实现阶段时改用 /bug hunt”，第 49 到 51 行“查 bug 是另一个独立的 skill”。
 `docs/features/skill-factory/test-plan/skill-factory-test-plan.md` 里描述 research 旧分支的三行跟着改：第 378、379、436 行。
-触发词 prototype 归谁还没有定（QUES-H），这次先不动它。
+触发词 prototype 归谁，做这个任务时先不动；后来由 agent 定为归 prototype skill（design 的 QUES-H）。
 
 **依赖：** IMPL-A。**挡住：** IMPL-C、IMPL-D、IMPL-E。
 
@@ -192,3 +192,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 2026-12-13 | IMPL-G：不再建议把 `THE_SUPER_LAB_DIR` 指到工作目录，写明原因和合并前的做法 |
 | 2026-12-14 | IMPL-H 完成 |
 | 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
+| 2026-12-26 | IMPL-B：QUES-H 已定，正文跟上 |

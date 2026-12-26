@@ -33,7 +33,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 
 理由：用户要求所有调研类的 skill 只留 research 一个入口；访谈类的三处内容合成 research 的 `INTERVIEW.md`（find-unknowns 的 ARD-O、ARD-Q）。
 上游的出处写在 `INTERVIEW.md` 第一行的注释里。两个 skill 目录在合并实现时删除，触发词移到 research。
-本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，用户还没有定，见 design 的 QUES-E。
+本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，写这条时还没有定；后来由 agent 定为留作历史、不删，见 design 的 QUES-E。
 被否决的方案：三个访谈类的 skill 都保留，由入口分流。
 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#23。
 
@@ -103,3 +103,4 @@ docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 68354
 | 2026-11-24 | 加 ARD-H：disable-model-invocation |
 | 2026-12-12 | 加 ARD-I：并入 research 的访谈方法；ARD-H 加一行后来的修改 |
 | 2026-12-12 | spec-review 后：ARD-G 加一行后来的修改 |
+| 2026-12-26 | ARD-I：QUES-E 已定，说明跟上 |

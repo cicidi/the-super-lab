@@ -18,7 +18,7 @@ Normative rules: `pipeline-design.md` (**PIPE-***). Routing: **`INTEGRATIONS.md`
 
 - [ ] PRD ↔ design ↔ decision-history loop until PIPE-E satisfied
 - [ ] **spec-write** for prose; **spec-organize** after moves/INDEX
-- [ ] `python3 tools/run_spec_checks.py docs/features/<f>/` before review prompt (or full `./tools/run_sdd_mechanical.sh` on SDD initiative), or **spec-organize** Lint: required after a document was created, moved or merged (PIPE-G), optional otherwise
+- [ ] `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` before review prompt (or full `./tools/run_sdd_mechanical.sh` on SDD initiative), or **spec-organize** Lint: required after a document was created, moved or merged (PIPE-G), optional otherwise
 
 ## Downstream
 

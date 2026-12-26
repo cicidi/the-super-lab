@@ -9,10 +9,10 @@ last_verified: 2026-11-24
 
 # spec-ticket — 决策记录
 
-本篇按时间倒序记录 `spec-ticket` 这个新 skill 的关键决策；skill 还没有实现。
+本篇按时间倒序记录 `spec-ticket` 这个 skill 的关键决策。
 需求见 [PRD](../prd/spec-ticket-prd.md)，设计见 [design](../design/spec-ticket-design.md)。
 skill-factory 层面的旧决策在 [parent decision history](../../../decision-history/skill-factory-decision-history.md)。
-所有决策出自用户 2026-11-24（会话 80291c19）的问答，Q 编号是那次问答的题号。
+ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答的题号；后来的决策各自写明出处。
 审查报告指 `docs/features/skill-factory/raw/review/2026-11-24-spec-review-spec-ingest-spec-ticket-gaps.md`，R 编号是协调者转来的条目号。
 
 ## Decision Log
@@ -211,3 +211,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 2026-12-25 | 新增 ARD-U：阻塞问题闸也读子 feature 的未决问题清单，不读父 feature 的 |
 | 2026-12-25 | 新增 ARD-V：SDD 仓库里结果是 local 时报告最上面都写警告 |
 | 2026-12-25 | 新增 ARD-W：jira 上的五个操作补全，不测 |
+| 2026-12-26 | 开头改成现状：skill 已经实现；2026-11-24 以后的决策各有出处（tracker #156） |

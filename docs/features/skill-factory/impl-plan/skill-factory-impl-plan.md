@@ -145,12 +145,10 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## 还不能开工的需求
 
-下面三条要先由用户决定，定下来以后再写成任务。
+下面这条要先由用户决定，定下来以后再写成任务。PRD-U（调用超过 10 次就收进来）已定不做，见 design 的 QUES-E。
 
 | 需求 | 等什么 |
 |---|---|
-| PRD-M 导入内容的安全检查 | [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
-| PRD-U 调用超过 10 次就收进来 | design 的 QUES-E |
 | PRD-D 移除 skill 要不要一个命令 | 现在靠人做三步（DSGN-AY）。用户没有提过要命令 |
 
 ## 已完成的阶段
@@ -196,3 +194,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
 | 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改 spec（ARD-J） |
 | 2026-12-26 | 新增 IMPL-I：重新整理 spec 目录（ARD-M） |
+| 2026-12-26 | PRD-M 从「还不能开工」里去掉：skill-builder 的 import 已经先读一遍内容（它的 DSGN-C） |

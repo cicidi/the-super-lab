@@ -90,7 +90,7 @@ PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 s
 2. AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。
 3. 给出 Map 的结论回顾：判断的要点、建议的拆法、还没定的事项。
 4. 可选：调用一个可替换的访谈辅助工具（例如 research 的访谈方法），但它不能代替访谈。
-5. 人确认拆法和名字之后，才用 walter-worker 的 feature create 命令建 `docs/features/<f>/` 目录；要不要放进 parent 的 `features/` 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
+5. 人确认拆法和名字之后（PRD-U），才用 walter-worker 的 feature create 命令建 `docs/features/<f>/` 目录；要不要放进 parent 的 `features/` 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
 6. 拆分标准（暂行）：AI 先给出几种拆法。一个人 20 小时以内能搞清楚的，算一个 feature spec；AI 估算超过 20 小时的，拆成 peer feature 或 sub-feature。估算和判断都由 AI 做（[ARD-Y](../../../decision-history/spec-driven-development-decision-history.md#ard-y)）。
 7. 子问题（PRD-L）：每个子问题标明「AI 查」「人决定」或「AI 查完人决定」。人没问到的盲区和风险，AI 必须主动提出来。
 
@@ -138,7 +138,7 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 
 - 读上游文档，不悄悄改；有分歧就报告并问人（document-standard 的 DSGN-G）。
 - 多人的决定冲突时，以 decision-history 里时间较晚的为准；看不出先后就问用户；AI 不猜（PRD-F）。
-- 决定变了，要点名哪些下游文档需要复查：PRD、design、impl-plan、test-plan。
+- 决定变了，要点名哪些下游文档需要复查：PRD、design、impl-plan、test-plan。改了外部能看到的行为、决定、任务或测试，就在同一个 PR 里改后三篇里说到它的地方（PRD-R、ARD-CZ）。
 - parent 和 sub-feature 的齐备要求见 parent design 的 DSGN-E：parent 五篇都要有，sub-feature 不要求。这件事由 spec-review 检查，本篇只转交，不重复规则。
 
 ### PIPE-J — 本篇管什么、不管什么
@@ -492,7 +492,7 @@ flowchart TD
 flowchart TD
   start(["开始：需要做一项检查，在任何阶段"])
   which{"哪一项？"}
-  gate[["./tools/run_sdd_mechanical.sh<br/>（通过：pytest 和 catalog 全绿）"]]
+  gate[["./tools/run_sdd_mechanical.sh<br/>（通过：每一步检查和测试都没有失败）"]]
   tree[["python3 tools/tst_g_real_tree.py<br/>（通过：基线和 --summary 的计数一致）"]]
   reg[["python3 tools/must_registry_coverage.py<br/>（通过：没有未映射的 python MUST）"]]
   must[["python3 tools/run_spec_checks.py docs/features/F/<br/>（目录树：collision、INDEX、no_commit）"]]
@@ -681,3 +681,5 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：进度读写都在 tracker（PIPE-H）；机械检查何时必须（PIPE-G）；改 spec 从 spec-write 开始（PIPE-A-A） |
 | 2026-12-25 | 同一处改动的补充（tracker #94）：Map 图里建目录的是 walter-worker 的 feature create（PIPE-D 第 5 步）；recap 的 lint 和 Step 5 的机械检查写成「脚本或 spec-organize 的 Lint」，条件同 PIPE-G。skill 文件：`SKILL.md` 的 When to Use 改成参考用途、删掉把 pipeline 当成 spec-write 前一道闸的 anti-pattern，`INDEX.md` 不再叫它 Agent entry；`INTEGRATIONS.md`、`RECAP-TEMPLATE.md`、`PIPE-OPERATIONS.md` 的机械检查不再只写 optional；`PHASE-CHECKLISTS.md` 的建目录改成 feature create；`TST-C-RUNBOOK.md:16` 的访谈改成 pipeline 的 Map 步骤（没有工具读它的正文：`tools/check_gold_run_scaffold.py:13` 只查文件在不在） |
 | 2026-12-25 | QUES-B、C、D 由 agent 定下；Create 的图改成只起暂定名、不建目录；补上检查没通过时的两个分支；PIPE-E-A 写明也读子 feature 的清单 |
+| 2026-12-26 | PIPE-D、PIPE-I 写明对应的 PRD-U、PRD-R；PIPE-I 加上「design、impl-plan、test-plan 在同一个 PR 里一起改」（ARD-CZ） |
+| 2026-12-26 | 提交前的 Flow：闸门通过的条件写成完整的话 |

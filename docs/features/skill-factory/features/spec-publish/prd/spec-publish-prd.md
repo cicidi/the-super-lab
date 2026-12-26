@@ -84,7 +84,7 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 主检出里有没提交的改动，或者它不在默认分支上时，agent 停下并告诉用户（design 的 QUES-I）。
 SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"这一句只在 SKILL.md 里，用户有没有单独要求过，属于 UNKNOWN。
 
-**PRD-F 发布前问页面是否要重建。** 在有 `tools/build_sdd_site.py` 的仓库里，如果 `docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新，agent 先问用户要不要重建（SKILL.md:46-48）。
+**PRD-F 发布前问页面是否要重建。** 在有 `docs/features/` 的仓库里，如果那里的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面，agent 先问用户要不要重建（SKILL.md:46-48）。
 这一步出自 SKILL.md；用户有没有单独要求过，属于 UNKNOWN。
 
 **PRD-G 在 linked worktree 里只重建那里的页面。** 在 linked worktree 里运行本 skill 时，`/specs/` 不参与（SKILL.md:50）。
@@ -111,7 +111,7 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 ## Out of Scope
 
 写或改 spec 的 markdown 不归本 skill，那是 spec-write 的事（SKILL.md:37）。
-生成 spec 站点的建站脚本不归本 skill：站点由各仓库自己的 `tools/build_sdd_site.py` 生成，本 skill 只在页面过期时问用户要不要运行它（PRD-F、PRD-G）。
+生成 spec 站点的建站脚本不归本 skill：站点由随 the-super-lab 安装的 `tools/build_sdd_site.py` 生成（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)），本 skill 只在页面过期时问用户要不要运行它（PRD-F、PRD-G）。
 `/specs/` 这个网站和链接脚本都属于 walter-worker 项目，不在本仓库里（SKILL.md:54-61）。
 本 skill 不部署到 GitHub Pages（PRD-C），也不替用户决定把站点公开（PRD-L）。
 网站不显示 linked worktree 里的站点（PRD-D）。
@@ -137,3 +137,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |
 | 2026-12-25 | PRD-B、PRD-E、PRD-L、开机自启和发现新项目几处按 design 的 QUES-A、C、H、I、J 改写；这些答案由 agent 按用户「别再问我了」定 |
 | 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |
+| 2026-12-26 | PRD-F：有 `docs/features/` 的仓库都问，不再要求仓库自己有建站脚本（SDD 的 ARD-DU，agent 定的） |

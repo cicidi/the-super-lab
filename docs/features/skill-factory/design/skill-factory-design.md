@@ -85,7 +85,7 @@ flowchart LR
 
 | 顺序 | 检查 | 什么时候跑 | 查什么 |
 |---|---|---|---|
-| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径 |
+| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径、`Spec:` 一行；旁边的方法文件也查（PRD-J） |
 | 2 | `tools/git-hooks/pre-commit` | 提交时；每个克隆要先启用一次 | 同上，只查这次改到的 skill |
 | 3 | `.github/workflows/skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 同上，查全部 skill |
 | 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
@@ -96,6 +96,7 @@ GitHub 上的 master 分支没有开启保护，所以“检查通过才能合�
 **DSGN-BA spec 放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
 每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
+图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（PRD-X、QUES-K）。现在已经没有这个标记，由 test-plan 的 TST-Y 查。
 `spec-write` 和 `spec-review` 也在这里各有 spec，它们守的标准和决定归 SDD（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的 spec 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
@@ -114,13 +115,13 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-D 退役 | DSGN-AY | 部分：没有命令，靠人做三步；没有 `archived/` 文件夹 |
 | PRD-E 格式 | DSGN-I、DSGN-J | 部分：9 个 skill 缺必备章节 |
 | PRD-F 命名 | DSGN-L | 做到 |
-| PRD-G 配置和隐私 | DSGN-BC | 部分：靠人看，没有脚本查 |
+| PRD-G 配置和隐私 | DSGN-BC | 部分：`check_skills.py` 查写死的用户目录；密钥和个人信息靠人看 |
 | PRD-H 可以整个搬走 | DSGN-K | 做到：`check_skills.py` 会报写死的本机路径 |
 | PRD-I 从纠正中学习 | DSGN-AM | 部分：疑似的纠正会自动记下来，但 `bug` 读的是另一个位置，两边没有接上 |
 | PRD-J 自动检查 | DSGN-AZ、DSGN-W、DSGN-X | 部分：不查五个字段是否齐全，也不查必备章节 |
 | PRD-K 帮助测试的 skill | DSGN-AF | 做到：`auto-tdd` |
 | PRD-L 合并要批准 | DSGN-AZ | 靠约定 |
-| PRD-M 导入内容的安全 | 没有设计 | 没做，见 [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
+| PRD-M 导入内容的安全 | [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) | 部分（2026-12-25）：agent 导入前先读一遍，有危险的指令就问用户；没有脚本查 |
 | PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写；README 和实际目录不一致时 `check_skills.py` 会报 |
 | PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
 | PRD-P 决策有记录 | DSGN-BA | 做到 |
@@ -130,12 +131,15 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
 | PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
+| PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹 |
+| PRD-X 每个分支都写明怎么走 | DSGN-BA | 做到（2026-12-26 查过）：图里没有「没有写」的标记 |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
 
 **DSGN-BC 个人信息。**
 仓库是公开的，`personal-skills/` 也在里面，所以任何人都读得到。
 个人资料（姓名、联系方式）放在本机的 `~/.person_info.md`，现在只有 `luma-event-scout` 会读它。密钥用环境变量。
+只在某一台机器上成立的路径也不写进 skill（PRD-G）。例如 `import-media` 的照片盘位置，放在环境变量或 `~/.config/import-media/env` 里。
 现在没有脚本检查 skill 里有没有混进个人信息。
 
 ## Testing Decisions
@@ -176,7 +180,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 | 风险 | 缓解 |
 |---|---|
-| 导入的 skill 带有恶意指令 | 合并前由人读一遍。脚本只查格式；要不要加内容审查见 [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
+| 导入的 skill 带有恶意指令 | agent 导入前先读一遍，有危险的指令就问用户（[skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md)）；合并前由人再读一遍。脚本只查格式 |
 | 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | plugin 和脚本都只取 GitHub 上的 master，不看本机检出的分支（分篇的 DSGN-AA） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
@@ -243,3 +247,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-25 | QUES-C、D、E、F 由 agent 定下；QUES-K 改为全部补上（用户的话） |
 | 2026-12-26 | 加两个分篇：写 spec 之前和从 spec 到代码的 skill 链；加 QUES-L 到 QUES-N；DSGN-BA 写明 spec-write 和 spec-review 的 spec 在这里（ARD-M） |
 | 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |
+| 2026-12-26 | 对照表加 PRD-W、PRD-X，PRD-G 和 PRD-M 两行按现状改；DSGN-AZ、BA、BC 写明 PRD-J、PRD-X、PRD-G（tracker #156） |

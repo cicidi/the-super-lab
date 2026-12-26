@@ -36,7 +36,7 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经
 
 ## Design
 
-**DSGN-A 选分支。** 开头只问一句"What do you need?"，在 Report、Heal 中二选一。要找根因时不在这里做，改用 research（PRD-K）。
+**DSGN-A 选分支。** 开头只问一句"What do you need?"，在 Report、Heal 中二选一（PRD-A）。要找根因时不在这里做，改用 research（PRD-K）。
 
 **DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 DSGN-Q。
 
@@ -46,7 +46,7 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经
 
 **DSGN-E Hunt 深挖模式。** 已搬到 research：见 research design 的 DSGN-Q。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
 
-**DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E）。
+**DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E、PRD-L）。
 `/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
 Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 `walter-worker-fix`（QUES-F）。
 先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。
@@ -59,7 +59,7 @@ Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，�
 **DSGN-G Heal 记录纠正。** 用户纠正 AI 时，写一条 trace（PRD-G）。
 识别纠正靠关键词，如 no、don't、stop、wrong、never、"I told you"。
 trace 追加到当前项目的 `.self-healing/traces/YYYY-MM-DD.yaml`，每天一个文件。
-里面有用户的原话，不能提交：写之前先确认 `.self-healing/` 被 git 忽略，没有就加进 `git rev-parse --git-path info/exclude` 打印出的文件。
+里面有用户的原话，不能提交（PRD-M）：写之前先确认 `.self-healing/` 被 git 忽略，没有就加进 `git rev-parse --git-path info/exclude` 打印出的文件。
 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。
 category 五选一：code-conventions、workflow、security、architecture、tool-use。
 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（PRD-H）。
@@ -304,3 +304,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 2026-12-25 | 新增 QUES-G：Report 管不管功能请求，SKILL.md 第 40 行和 Report 一节说法相反（tracker #94），先不改 |
 | 2026-12-25 | Flow 补上 1 个「没有写」的分支：用户明确要求注册 hook（DSGN-G）。QUES-E、QUES-F、QUES-G 已定；已有答案的 QUES-A 到 QUES-D 标成已定。都是 agent 的选择，不是用户定的 |
 | 2026-12-26 | DSGN-F：去掉不存在的标签，先查再带；DSGN-G：写 trace 前确认被 git 忽略（skill-factory 的 ARD-O） |
+| 2026-12-26 | DSGN-F、DSGN-G 引用新的 PRD-L、PRD-M，DSGN-A 引用 PRD-A |

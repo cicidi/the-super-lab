@@ -48,7 +48,7 @@ agent 先确认主检出和页面是最新的，再运行 walter-worker 的链�
 
 skill 的目录里只有一个被 git 跟踪的文件：SKILL.md（旧脚本已按 ARD-D 删除）。
 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。
-五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、`python3 tools/build_sdd_site.py`（SKILL.md:48）、`coworker.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
+五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、plugin 里的 `build_sdd_site.py`（第二步）、`coworker.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
 链接脚本的路径写在 SKILL.md 里：先用 dashboard 运行所在的那个 walter-worker 克隆，它不存在时用 dashboard 安装来源的 walter-worker 检出（SKILL.md:54-61）。
 部署目标由 SDD 的 ARD-DA 决定，本 skill 只照着做。
 
@@ -82,8 +82,8 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 `--ff-only` 让 git 只做快进：本地分支没有自己的新提交时才把它移到远端的位置，否则命令失败；这是 git 的一般行为。
 主检出里有没提交的改动，或者它不在仓库的默认分支上时，agent 停下并告诉用户（QUES-I）。
 
-**DSGN-E 第二步：页面是不是最新。** 这一步只对 SDD 仓库写了做法；SDD 仓库指有 `tools/build_sdd_site.py` 这个建站脚本的仓库（SKILL.md:46）。
-`docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新时，agent 问用户要不要先重建，命令是 `python3 tools/build_sdd_site.py`（SKILL.md:46-48；PRD-F）。
+**DSGN-E 第二步：页面是不是最新。** 这一步只对有 `docs/features/` 的仓库写了做法。建站脚本用随 plugin 安装的 `tools/build_sdd_site.py`，仓库自己不用有（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。
+`docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面时，agent 问用户要不要先重建，然后在那个检出里运行建站脚本（PRD-F）。
 已经链接上的项目重建之后，网站立刻显示新内容，不用重启任何东西（SKILL.md:49）。
 用户不要重建时，agent 用旧页面继续，并在第五步说明页面是旧的。
 agent 用什么办法比较新旧，SKILL.md 没有规定。
@@ -173,11 +173,11 @@ flowchart TD
   s2["2. 页面是最新的吗？"]
   wt{"是在 linked worktree 里工作吗？"}
   toWt(["转到：第 2 步，在 linked worktree 里"])
-  sdd{"是 SDD 仓库吗<br/>（它有 tools/build_sdd_site.py）？"}
-  newer{"docs/features/ 下的 markdown 是否比<br/>docs/book/html/index.html 新？"}
+  sdd{"仓库里有 docs/features/ 吗？"}
+  newer{"docs/features/ 下的 markdown 是否比<br/>docs/book/html/index.html 新，<br/>或者还没有这个页面？"}
   askRb[/"问要不要先重建"/]
   rbOk{"用户要重建吗？"}
-  build[["运行 python3 tools/build_sdd_site.py<br/>（已链接的项目重建后马上能看到，<br/>不需要重启）"]]
+  build[["在这个检出里运行 plugin 的<br/>tools/build_sdd_site.py<br/>（已链接的项目重建后马上能看到，<br/>不需要重启）"]]
   oldPages["用旧页面继续；<br/>第 5 步说明页面是旧的"]
   to3(["转到：第 3 到 5 步"])
   start --> s1
@@ -211,7 +211,7 @@ flowchart TD
   wtOld{"dashboard 是否显示 pages out of date<br/>（页面比 markdown 旧）？"}
   wtAsk[/"问要不要重建"/]
   wtOk{"用户同意吗？"}
-  wtBuild[["在那里用同一条命令重建：<br/>python3 tools/build_sdd_site.py"]]
+  wtBuild[["在那里用同一条命令重建"]]
   wtStop(["停止：告诉用户重建了哪个页面，<br/>到这里为止"])
   wtCurrent(["结束：告诉用户页面是最新的"])
   wtKeep(["停止：什么都不重建，<br/>告诉用户页面仍然是旧的"])
@@ -350,7 +350,7 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 第一步的 `git pull --ff-only` 会把主检出移到新的提交；要退回，得用 git 把它移回原来的提交，SKILL.md 没有写这一步。
 第二步的重建只在用户同意之后做，它重新生成 `docs/book/html` 下的页面（DSGN-E）。
 在本仓库，这些页面被 git 跟踪（commit `98ae80f` 的 `docs/book/html/`），要退回可以用 git 恢复这个目录。
-别的仓库是否也跟踪这些页面、建站脚本会不会写这个目录以外的文件，SKILL.md 没有写，属于 UNKNOWN；要读各仓库的 `tools/build_sdd_site.py`。
+建站脚本只写 `docs/book/html/`，不写这个目录以外的文件。别的仓库是否也跟踪这些页面，要看那个仓库。
 第三步的链接脚本再运行一次，会去掉已经不存在的项目（SKILL.md:59）；只想去掉一个项目，删掉 `web/specs/` 里的那个链接没有用：项目还在，下次运行又会链接上（QUES-A）。
 回到 8098 端口上单独主页的做法已经被 SDD 的 ARD-DA 否决；旧脚本已删除（ARD-D），它在本机留下的文件怎么处理见 QUES-B。
 
@@ -366,3 +366,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | 2026-12-25 | 旧脚本和它的测试已删除（ARD-D）：DSGN-J 改写，DSGN-K 的描述删去，测试、风险和未决问题跟着改 |
 | 2026-12-25 | 补上 Flow 里没有写的分支；QUES-A、C、D、G、H、I、J 和 QUES-F 剩下的两件由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-B 剩两个本机文件，留给用户 |
 | 2026-12-26 | DSGN-G、DSGN-H 和 Flow：改用随 dashboard 安装的 `coworker.dashboard.link_specs`；旧 clone 里的脚本写到没有人读的目录（skill-factory 的 ARD-O） |
+| 2026-12-26 | DSGN-E 和 Flow：建站脚本用 plugin 里的那一份，有 `docs/features/` 的仓库都能重建（SDD 的 ARD-DU） |

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -255,6 +256,68 @@ class TestBuildAnotherProject(unittest.TestCase):
             page = (self._build(project) / "demo/prd/demo-prd.html").read_text(encoding="utf-8")
             self.assertNotIn('href="#PRD-Q"', page)
             self.assertIn('href="#PRD-R"', page)
+
+
+    def test_an_id_links_to_the_feature_named_before_it(self) -> None:
+        """document-standard DSGN-N-K: a named feature wins over the page's own id of that name."""
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "docs/features/demo"
+            for folder, name in ((base, "demo"), (base / "features/sub-a", "sub-a"), (base / "features/sub-b", "sub-b")):
+                (folder / "design").mkdir(parents=True)
+                body = f"# {name}\n\n## Design\n\n### DSGN-A — x\n\n### DSGN-B — y\n"
+                if name == "sub-a":
+                    body += ("\nOwn DSGN-A. 见 design 的 DSGN-B。 parent design 的 DSGN-A。 sub-b 的 DSGN-A、DSGN-B。 "
+                             "sub-b/DSGN-A. other-repo 的 DSGN-A。 QUES-E 的 DSGN-A。\n")
+                (folder / f"design/{name}-design.md").write_text(body, encoding="utf-8")
+            page = (self._build(Path(tmp)) / "demo/features/sub-a/design/sub-a-design.html").read_text(encoding="utf-8")
+            line = next(x for x in page.splitlines() if "Own " in x)
+            self.assertEqual(re.findall(r'href="([^"]+)"', line), [
+                "#DSGN-A", "#DSGN-B", "../../../design/demo-design.html#DSGN-A",
+                "../../sub-b/design/sub-b-design.html#DSGN-A", "../../sub-b/design/sub-b-design.html#DSGN-B",
+                "../../sub-b/design/sub-b-design.html#DSGN-A", "#DSGN-A"])
+
+    def test_the_evidence_page_lists_the_judgments_that_cite_each_row(self) -> None:
+        """research-standard DSGN-F: made from the 依据 of every KJ-*, in every part of the log."""
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "docs/features/demo/judgment-log"
+            log.mkdir(parents=True)
+            (log / "evidence-filings.md").write_text(
+                "# Evidence\n\n| ID | 来源级别 | 摘要 |\n|---|---|---|\n"
+                "| EV-A | 原文 | ~~Sales rose.~~ 已被 EV-B 取代 |\n"
+                + "".join(f"| EV-{x} | 原文 | Fact {x}. |\n" for x in ("B", "Y", "Z", "AA", "AB", "NV-A"))
+                + "\n| Topic | Note |\n|---|---|\n| Sales | EV-B |\n",
+                encoding="utf-8",
+            )
+            (log / "demo-judgment-log.md").write_text(
+                "# Log\n\n## Judgment Log\n\n| ID | Date | Judgment |\n|---|---|---|\n"
+                "| KJ-C | 2026-11-28 | Now |\n| KJ-A | 2026-11-26 | ~~Then~~ 已被 KJ-C 取代 |\n\n## Evidence Appendix\n\n"
+                "### KJ-C — Now\n\n- 依据：EV-B（the filing）和 [EV-NV-A](evidence-filings.md)\n  - 另见 EV-Y\n- 反面证据：EV-Z\n\n"
+                "### KJ-A — Then\n\n**依据：** 见下\n\n- 确认：是\n- 依据：\n\n  EV-A\n",
+                encoding="utf-8",
+            )
+            (log / "demo-judgment-log-01-2025.md").write_text(
+                "# Part\n\n### KJ-B — Before\n\n- 依据：EV-Z 到 EV-AA\n", encoding="utf-8"
+            )
+            page = (self._build(Path(tmp)) / "demo/judgment-log/evidence-filings.html").read_text(encoding="utf-8")
+            cells = {}
+            for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+                tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+                if tds:
+                    cells[re.sub(r"<[^>]+>", "", tds[0])] = tds[-1]
+            self.assertIn("<th>引用它的判断</th>", page)
+            self.assertEqual(page.count("引用它的判断"), 1)
+            link = '<a class="id-ref" href="demo-judgment-log.html#KJ-%s">KJ-%s</a>'
+            self.assertEqual(cells["EV-A"], link % ("A", "A") + "（已被取代）")  # a struck row still says who cites it
+            self.assertEqual(cells["EV-B"], link % ("C", "C"))
+            self.assertEqual(cells["EV-NV-A"], link % ("C", "C"))
+            self.assertEqual(cells["EV-Y"], link % ("C", "C"))
+            part = link.replace("demo-judgment-log", "demo-judgment-log-01-2025") % ("B", "B")
+            self.assertEqual([cells["EV-Z"], cells["EV-AA"]], [part, part])  # a range; counter-evidence is no basis
+            self.assertEqual(cells["EV-AB"], "—")
+            self.assertEqual(cells["Sales"], '<a class="id-ref" href="#EV-B">EV-B</a>')  # another table stays as it is
+            target = (Path(tmp) / "docs/book/html/demo/judgment-log/demo-judgment-log.html").read_text(encoding="utf-8")
+            self.assertIn('id="KJ-A"', target)
+            self.assertNotIn("引用它的判断", target)
 
 
 if __name__ == "__main__":

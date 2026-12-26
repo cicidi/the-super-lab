@@ -61,9 +61,9 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 **DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
 prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
-点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（用户 2026-12-25 定，原 QUES-I）。
+点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
 选择记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；有这一行就不再问（agent 定，原 QUES-C）。
-不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 `gh` 做法，别的系统停下问用户（用户 2026-12-25 定，原 QUES-H）。
+不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 `gh` 做法，别的系统停下问用户（PRD-O；用户 2026-12-25 定，原 QUES-H）。
 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
@@ -73,7 +73,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
 
 **DSGN-H 走地图（第二种调用）。** 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（PRD-J）。
-没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（用户 2026-12-25 定，原 QUES-J）。
+没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（PRD-M；用户 2026-12-25 定，原 QUES-J）。
 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。
 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。
 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。
@@ -958,3 +958,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-25 | QUES-A、C、D、F、G 由 agent 定下：接口选择记在 `CLAUDE.local.md`；没有地图的小任务也给回顾、也问审查；阻塞问题检查也读子 feature 的清单 |
 | 2026-12-25 | DSGN-L 和 Flow：流水线最后一步改成 implement，它把写代码转给 auto-tdd（agent 定，downstream-delivery 的 QUES-A） |
 | 2026-12-26 | DSGN-L 的出处改指 skill-factory design 的 QUES-M（ARD-M） |
+| 2026-12-26 | DSGN-F、DSGN-H 引用新的 PRD-M、PRD-N、PRD-O |

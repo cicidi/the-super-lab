@@ -218,6 +218,28 @@ def _lookup_id(page_file: str, token: str) -> str | None:
     return None
 
 
+# `document-standard 的 DSGN-B`, `parent design 的 DSGN-A`, `spec-ticket/ARD-U`: the feature an id belongs to (DSGN-N-K).
+_NAMED = re.compile(r"(?<![\w/-])([A-Za-z][\w-]*)(?: (?:PRD|prd|design|decision-history|impl-plan|test-plan))?(?: ?的 ?|/)$")
+_JOINS = re.compile(r"\s*(?:[、,，/和与到至]|and|or|to)\s*")
+_DOC_WORDS = {"prd", "design", "decision-history", "impl-plan", "test-plan", "how-to"}
+
+
+def _home_named(before: str, page_file: str) -> tuple[str, str] | None:
+    """The scope named right before an id; None when none is named, ("", "") when it is none of this site."""
+    named = _NAMED.search(before)
+    if not named or named[1].lower() in _DOC_WORDS or re.fullmatch(r"[A-Z]+(?:-[A-Z]+)+", named[1]):  # `IMPL-E 的 TST-E`
+        return None
+    name = named[1]
+    if name == "parent":
+        return _scope(page_file)[0], ""
+    if name == "SDD":
+        name = "spec-driven-development"
+    homes = {(p, s) for p, s, _ in ID_INDEX if (s or p) == name}
+    if homes:
+        return min(homes)
+    return ("", "") if "-" in name else None  # a hyphenated name is a feature elsewhere; another word says nothing
+
+
 _NAME_INDEX: dict[str, list[Path]] | None = None
 
 
@@ -364,9 +386,15 @@ def _linkify(body: str, md_path: Path, page_file: str) -> str:
             out.append(part)
             continue
 
+        home, last = None, None
+
         def repl(match: re.Match) -> str:
+            nonlocal home, last
             token = match.group(1)
-            dest = _lookup_id(page_file, token)
+            if last is None or not _JOINS.fullmatch(part, last, match.start()):  # `other 的 DSGN-B、DSGN-C`: both
+                home = _home_named(part[: match.start()], page_file)
+            last = match.end()
+            dest = ID_INDEX.get((*home, token)) if home else _lookup_id(page_file, token)
             if not dest:
                 return token
             href = f"#{token}" if dest == page_file else rel_href(page_file, dest) + f"#{token}"
@@ -757,8 +785,54 @@ def _badge_levels(body: str) -> str:
     return "".join(out)
 
 
+_KJ_HEAD = re.compile(r"(?m)^### (KJ-[A-Z]+(?:-[A-Z]+)*)\b")
+_BASIS = re.compile(r"(?m)^(?:[-*] *)?(?:\*\*)?依据.*(?:\n(?:[ \t]*\n)*[ \t]+\S.*)*")  # the line and what is indented under it
+_EV = r"EV-[A-Z]+(?:-[A-Z]+)*"
+_EV_CITED = re.compile(rf"({_EV})(?:`|\]\([^)]*\))?(?:\s*(?:到|至|to|[~–—-])\s*[`\[]?({_EV}))?")
+
+
+def _ev_order(ident: str) -> tuple[str, int, str]:
+    head, last = ident.rsplit("-", 1)
+    return head, len(last), last  # EV-Z comes before EV-AA
+
+
+def _cited_by(log_dir: Path) -> list[tuple[str, bool, list[tuple]]]:
+    """(judgment, superseded, the evidence ranges its 依据 cites) for every KJ-* of the judgment-log (DSGN-F)."""
+    out = []
+    for path in sorted(log_dir.glob("*-judgment-log*.md")):
+        if path.name.startswith("._") or _is_local(path):
+            continue
+        text = path.read_text(encoding="utf-8")
+        parts = _KJ_HEAD.split(text)
+        for ident, entry in zip(parts[1::2], parts[2::2]):
+            basis = "\n".join(_BASIS.findall(re.split(r"(?m)^#{1,3} ", entry)[0]))
+            cited = [(_ev_order(m[1]), _ev_order(m[2] or m[1])) for m in _EV_CITED.finditer(basis)]
+            struck = re.search(rf"(?m)^\|\s*(?:~~)?{ident}(?:~~)?\s*\|.*~~|^\|\s*~~{ident}~~", text)
+            out.append((ident, bool(struck), cited))
+    return out
+
+
+def _add_citing_judgments(body: str, log_dir: Path) -> str:
+    """A last column on the evidence table: the judgments whose 依据 cites the row. _linkify links them."""
+    judgments = _cited_by(log_dir)
+
+    def row(match: re.Match) -> str:
+        at = _ev_order(match[2])
+        names = [f"{kj}（已被取代）" if struck else kj for kj, struck, cited in judgments
+                 if any(low <= at <= high for low, high in cited)]
+        return f"{match[1]}<td>{'、'.join(names) or '—'}</td></tr>"
+
+    def table(match: re.Match) -> str:
+        new, rows = re.subn(rf"(<tr>\s*<td>(?:<del>)?({_EV})(?:</del>)?</td>(?:(?!</tr>).)*)</tr>", row, match[0], flags=re.S)
+        return new.replace("</tr></thead>", "<th>引用它的判断</th></tr></thead>", 1) if rows else new
+
+    return re.sub(r"<table>.*?</table>", table, body, flags=re.S)
+
+
 def apply_doc_transforms(doc: dict, body: str) -> str:
-    rel = doc["source"][0]
+    rel, path = doc["source"]
+    if path.parent.name == "judgment-log" and path.name.startswith("evidence-"):
+        body = _add_citing_judgments(body, path.parent)
 
     def callout(match: re.Match) -> str:
         inner = match.group(1)
@@ -1372,7 +1446,7 @@ def main() -> None:
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
     parser.add_argument("--report", type=Path, metavar="FILE",
                         help="only turn one local report into <name>.page.html beside it; the site is not touched")
-    parser.add_argument("--root", help="build the specs of this project (default: the repo this script is in)")
+    parser.add_argument("--root", help="build the specs of this project (default: the repo of the current folder)")
     parser.add_argument("--out", help="write the pages here (default: <root>/docs/book/html)")
     args = parser.parse_args()
     if args.report and (args.root or args.out):
@@ -1397,6 +1471,8 @@ def main() -> None:
             env["SDD_SITE_OUT"] = str(Path(args.out).resolve())
         cmd = [sys.executable, __file__] + (["--no-bump"] if args.no_bump else [])
         sys.exit(subprocess.run(cmd, env=env).returncode)
+    if not FEATURES.is_dir():
+        parser.error(f"no docs/features under {ROOT}")
     # Every build adds 1 to the repo's build number, printed on the home page only (ARD-CN, ARD-CX).
     if not args.no_bump:
         build_version.bump()

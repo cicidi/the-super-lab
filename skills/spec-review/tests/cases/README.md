@@ -1,4 +1,4 @@
-# spec-review mechanical cases (TST-H scaffold)
+# spec-review cases (TST-H, TST-I)
 
 | Case | Intent |
 |---|---|
@@ -14,7 +14,12 @@
 | `mechanical-impl-task-no-done` | `IMPL-*` task without a done line |
 | `mechanical-bad-size` | Document over its hard line cap |
 | `mechanical-bad-frontmatter-key` | Frontmatter key the standard does not allow |
+| `semantic-documents-disagree` | PRD and design give different numbers for the same fact |
+| `semantic-code-disagrees` | The design says the code already does something it does not do |
+| `semantic-old-decision-in-body` | The design still follows a superseded decision |
+| `semantic-step-order` | A task removes what the next task has to read |
+| `semantic-unreadable-section` | A clause made of arrows and unexplained abbreviations |
 
-Run: `python3 skills/spec-review/tests/run_case_checks.py` (expect **12**: 11 planted-defect cases + `mechanical-clean-pos`; TST-H).
+Run: `python3 skills/spec-review/tests/run_case_checks.py` (expect **17**: 11 planted-defect cases, `mechanical-clean-pos`, and the 5 semantic cases, whose input must be mechanically clean). CI runs this.
 
-Semantic / severity cases (TST-H full, 5 planned): **`../EXPECTED-YAML.md`** (`semantic:` block); not written yet — they need a judge runner that runs spec-review on the input.
+The planted problem of a `semantic-*` case can only be found by reading. `python3 skills/spec-review/tests/run_semantic_cases.py` runs spec-review on them and has a model judge the report. A person starts it; CI only checks that the `semantic:` blocks are well formed (`tools/check_review_case_catalog.py`). Fields: **`../EXPECTED-YAML.md`**.

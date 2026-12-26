@@ -38,7 +38,7 @@ opencode 会话按 id 前缀引用；Claude 会话按 `~/.claude/history.jsonl` 
 ### ARD-N
 
 理由：Strategy 1 的 Python 代码块没有结束标记，后面的 Preference Learning 标题被当成代码显示。
-被否决的方案：同时删掉这段 Playwright 代码，或改 WINDOW_DAYS；这两件事还没定（QUES-A、QUES-C）。
+被否决的方案：同时删掉这段 Playwright 代码，或改 WINDOW_DAYS；这两件事当时没有定，后来由 agent 定下：代码删掉，WINDOW_DAYS 改成 30（QUES-C、QUES-A）。
 出处：用户 2026-11-24 审阅回复。
 
 ### ARD-A
@@ -126,3 +126,4 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 luma-event-scout 的决策 |
 | 2026-11-24 | 新增 ARD-N：补上代码块结束标记 |
+| 2026-12-26 | ARD-N：QUES-A、QUES-C 已定，说明跟上 |

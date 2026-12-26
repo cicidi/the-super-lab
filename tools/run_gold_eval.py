@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -72,7 +73,9 @@ def call(prompt: str) -> dict:
     return claude_cli.ask(prompt, SYSTEM, MODEL, max_output=64000)
 
 
-def build_prompt(grill: list[str] | None = None) -> str:
+def build_prompt(grill: list[str] | None = None, context: str | None = None) -> str:
+    if context is None:
+        context = (GOLD / "context.md").read_text(encoding="utf-8")
     extra = ""
     for name in grill or []:
         # `research/INTERVIEW` reads one method file; a bare name reads the skill's SKILL.md.
@@ -85,7 +88,7 @@ def build_prompt(grill: list[str] | None = None) -> str:
         f"{INSTRUCTIONS}\n\nSPEC-STANDARD:\n{STANDARD.read_text(encoding='utf-8')}\n\n"
         f"SKILL `spec-write` (the skill under test):\n{SKILL.read_text(encoding='utf-8')}\n\n"
         f"REQUIREMENT:\n{(GOLD / 'requirement.md').read_text(encoding='utf-8')}\n\n"
-        f"CONTEXT (interview answers):\n{(GOLD / 'context.md').read_text(encoding='utf-8')}\n"
+        f"CONTEXT (interview answers):\n{context}\n"
         f"{extra}"
     )
 
@@ -102,16 +105,20 @@ def write_run(base: Path, payload: dict) -> list[str]:
 
 
 def findings(run: Path) -> list[str]:
-    """What the score-1 checkers find in one written run, one line each."""
+    """What the scripts find in one written run, one line each: the score-1 checks, and a PRD id the design never cites."""
     sys.path.insert(0, str(ROOT / "tools"))
     from score_run import CHECKS
 
-    return [
+    out = [
         f"{doc.relative_to(run)}: {f.check}: {f.message}"
         for doc in sorted(run.rglob("*.md"))
         for fn in CHECKS.values()
         for f in fn(doc)
     ]
+    prd, design = (set(re.findall(r"PRD-[A-Z]+", (run / DOCS[k]).read_text(encoding="utf-8"))) for k in ("prd", "design"))
+    if prd - design:
+        out.append(f"{DOCS['design']}: prd_anchor: no design clause cites {', '.join(sorted(prd - design))}")
+    return out
 
 
 def repair_prompt(prompt: str, payload: dict, found: list[str]) -> str:

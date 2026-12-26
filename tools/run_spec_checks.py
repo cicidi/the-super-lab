@@ -7,10 +7,10 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-TESTS = ROOT / "skills/spec-organize/tests"
-sys.path.insert(0, str(TESTS))
+TOOLS = Path(__file__).resolve().parent
+sys.path[:0] = [str(TOOLS.parent / "skills/spec-organize/tests"), str(TOOLS)]
 
+from build_version import current_repo  # noqa: E402
 from checks.book import check_book  # noqa: E402
 from checks.build_version import check_build_version  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
@@ -26,6 +26,8 @@ from checks.paired_html import check_paired_html  # noqa: E402
 from checks.research import check_research_feature, is_research_feature  # noqa: E402
 from checks.runners import run_file  # noqa: E402
 from checks.struck_links import check_struck_links  # noqa: E402
+from checks.decision_deps import check_decision_deps  # noqa: E402
+from checks.wording import check_wording  # noqa: E402
 
 # No grandfathered paths: the standard applies to every committed document (IMPL-M).
 EXEMPT: set[Path] = set()
@@ -46,35 +48,47 @@ def _filter_collision(findings: list) -> list:
         out.append(f)
     return out
 
+
+def _repo_of(target: Path) -> Path:
+    """The folder that holds the target's `docs/features`; the tree checks look at that repository (ARD-DU)."""
+    path = target.resolve()
+    return next((p for p in path.parents if path.is_relative_to(p / "docs/features")), current_repo())
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     flags = {a for a in sys.argv[1:] if a.startswith("-")}
     if "--help" in flags or "-h" in flags:
         print("usage: run_spec_checks.py [--summary] [docs/features/path]")
+        print("  Without a path: docs/features of the repository of the current folder")
         print("  Per-file: frontmatter, paths, sections, decision_log, change_log, ids, size")
         print("  Tree (under docs/features/): collision, index_book, no_commit; parent five-doc when linting a feature root")
         print("  Research features (proposal/synthesis/judgment-log/...): evidence ids, RQ coverage, no mixed type names")
         sys.exit(0)
     summary_only = "--summary" in flags
-    target = Path(args[0]) if args else ROOT / "docs/features"
+    target = Path(args[0]) if args else current_repo() / "docs/features"
     if not target.exists():
         print(f"missing: {target}", file=sys.stderr)
         sys.exit(1)
     findings = []
-    features_root = ROOT / "docs/features"
+    root = _repo_of(target)
+    features_root = root / "docs/features"
     if "docs/features" in target.as_posix():
         if features_root.is_dir():
             findings.extend(_filter_collision(check_collision(features_root)))
             findings.extend(check_no_commit_tree(features_root))
-        findings.extend(check_index_book(ROOT))
-        findings.extend(check_book(ROOT))
-        findings.extend(check_build_version(ROOT))
-        findings.extend(check_publish_nav(ROOT))
-        findings.extend(check_paired_html(ROOT))
-        findings.extend(check_test_trace(ROOT / "docs/features/spec-driven-development"))
-        findings.extend(check_struck_links(ROOT / "docs/features/spec-driven-development"))
-        findings.extend(check_registry_provenance(ROOT))
-        findings.extend(check_figure_tree(ROOT))
+        if root == TOOLS.parent or (root / "docs/INDEX.md").is_file():  # another repository may keep no index
+            findings.extend(check_index_book(root))
+        findings.extend(check_book(root))
+        findings.extend(check_build_version(root))
+        findings.extend(check_publish_nav(root))
+        findings.extend(check_paired_html(root))
+        findings.extend(check_test_trace(root / "docs/features/spec-driven-development"))
+        findings.extend(check_struck_links(root / "docs/features/spec-driven-development"))
+        findings.extend(check_registry_provenance(root))
+        findings.extend(check_figure_tree(root))
+        findings.extend(check_wording(root))
+        findings.extend(check_decision_deps(root))
     findings.extend(check_parent_complete(target))  # parent only; relative paths ok
     # Research features under the target, the target itself included (research-standard design).
     for feature in [target, *sorted(p for p in target.rglob("*") if p.is_dir())] if target.is_dir() else []:

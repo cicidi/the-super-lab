@@ -91,6 +91,18 @@ git config core.hooksPath tools/git-hooks
 
 The same `core.hooksPath` setting also enables `tools/git-hooks/pre-push`. Before a push, it checks that the judgments under `skills/spec-organize/tests/judgments/` match the commit being pushed. The judged corpus includes the checkers, so even a one-line checker edit makes them stale, and SDD mechanical then fails in CI. When they are stale, the hook re-runs `tools/judge_claude.py` (needs the `claude` CLI, signed in), runs the full gate, commits the refreshed verdicts and stops the push; push again. When an item does not pass, it leaves the fresh verdicts uncommitted in the working tree for Claude's audit instead. Bypass once: `git push --no-verify`.
 
+### In another repository
+
+The scripts ship with the plugin and work on the repository you run them in. `<plugin>` is the plugin's folder, or a clone of this repository:
+
+```bash
+python3 <plugin>/tools/run_spec_checks.py      # check docs/features
+python3 <plugin>/tools/build_sdd_site.py       # build docs/book/html
+bash <plugin>/tools/enable_commit_hook.sh      # check spec commits; keeps the hooks you have
+```
+
+The last command prints the file it wrote; delete that file to switch the check off.
+
 ## Conventions
 
 The rules for writing a skill are in [CONVENTIONS.md](CONVENTIONS.md).

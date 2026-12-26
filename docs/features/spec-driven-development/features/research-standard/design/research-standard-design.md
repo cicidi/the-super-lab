@@ -211,7 +211,9 @@ evidence 辅助文件是一张表，每条证据一行：
 
 **哪条判断用了哪条证据，以 judgment-log 为准（ARD-CO）。** 每条 `KJ-*` 的「依据」列出它用到的 `EV-*`，这是唯一作数的地方。evidence 表的「支持的判断」一列可以不写；一条判断被取代以后，这一列不用跟着改。
 
-spec 网站以后会在证据页上列出引用每条证据的判断，这张反过来查的表由脚本生成（parent impl-plan 的 IMPL-AE，还没做）。
+spec 网站的证据页在证据表最后加一列「引用它的判断」，由 `tools/build_sdd_site.py` 建站时从每条 `KJ-*` 的「依据」算出来，每个编号都链到那条判断；没有判断引用时写「—」。
+
+「依据」写范围时（例如「EV-C 到 EV-F」），中间的每条证据都算被引用，两头都要写完整编号。划掉的证据照样列出引用它的判断；已经划掉的判断也列出，后面注明「已被取代」。markdown 原文不改。
 
 **证据错了怎么改（MUST，PRD-J，ARD-CO）。** 发现一条证据和原文不一致时，不改写它的摘要。用删除线把这一行的摘要划掉，在同一格写「已被 `EV-*` 取代」，再加一行新证据。错别字和失效的网址可以直接改。
 
@@ -268,7 +270,7 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 ## Testing Decisions
 
-本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查研究类文档的测试用例是 parent test-plan 的 TST-AB 和 TST-AD。
+本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查研究类文档的测试用例是 parent test-plan 的 TST-AB 和 TST-AD；证据页的「引用它的判断」一列由 TST-AX 测。
 
 | 规则 | 怎么检查 |
 |---|---|
@@ -342,3 +344,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 2026-11-27 | 审查后：写清六项各占一行、脚本怎么认出预测、来源级别的定义、sub-feature 预测的关联写法；改正过期的 IMPL、TST 指向和撤回办法 |
 | 2026-12-05 | Testing Decisions 加一行：Judgment Log 的顺序和附录条目由脚本检查（parent IMPL-AI） |
 | 2026-12-12 | 分工表后加一句：academic-research-skills 只用于个人课题（parent ARD-CV） |
+| 2026-12-26 | DSGN-F：网站的证据页列出引用每条证据的判断（parent IMPL-AE） |

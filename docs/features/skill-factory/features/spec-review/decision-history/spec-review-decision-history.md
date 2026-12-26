@@ -40,9 +40,12 @@ last_verified: 2026-12-26
 | 审查记录写在提交说明里 | [SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq) |
 | 验收什么时候算通过 | [SDD 的 ARD-DK](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dk) |
 | 只改进度标记的提交要不要审查 | [SDD 的 ARD-DE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-de) |
+| Change Log 的三段版本号 | [SDD 的 ARD-DN](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dn) |
+| 决定之间的依赖和依赖复核 | [SDD 的 ARD-DO](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-do) |
 
 ## Change Log
 
 | Date | Change |
 |------|--------|
 | 2026-12-26 | 初版 |
+| 2026-12-26 | 「别处定下的决定」加两行：SDD 的 ARD-DN、ARD-DO |

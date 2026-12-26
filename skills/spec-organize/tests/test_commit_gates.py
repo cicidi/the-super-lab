@@ -118,8 +118,6 @@ def test_a_local_map_file_alone_no_longer_passes(repo):
 def test_commit_msg_hook_runs_both_gates(repo):
     _stage(repo, DOC)
     hook = SCRIPT.parent / "git-hooks/commit-msg"
-    (repo / "tools").mkdir(exist_ok=True)
-    (repo / "tools/check_commit_gates.py").write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
     msg = repo / "MSG"
     for text, code in [(OK, 0), ("docs: change\n\nSpec-Review: skipped by user\n", 1),
                        ("docs: change\n\nTracker: cicidi/agent-job-tracker#1\n", 1)]:

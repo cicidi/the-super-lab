@@ -44,6 +44,10 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 **DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。提交说明里的 `Tracker:` 和 `Spec-Review:` 两行由 git 钩子查（PRD-B）。单次修改的大小没有自动检查（PRD-C），SDD 按它的 PRD-I 标为 `Unverified`。
 
+**DSGN-D 脚本从哪里运行。** 检查脚本和建站脚本用 plugin 目录 `tools/` 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 `tools/`（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。仓库没有提交钩子、用户想要时，skill 告诉用户 `enable_commit_hook.sh` 这条命令，不自己运行。
+
+**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 DSGN-E、DSGN-J；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行「依赖」；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。
+
 ## Flow
 
 本节画出这个 skill 从开始到结束的每一步和每一个分支。
@@ -77,6 +81,7 @@ flowchart TD
   readmap["读 CLAUDE 层指明的 map issue<br/>和它最新的 Handoff 评论"]
   s4q{"4. 是修改吗？"}
   s4["列出写了同一个事实的每一篇文档；<br/>改权威的那一篇；<br/>其余各处换成链接"]
+  s4c["4（续）. 两份输入对同一件事说得不一样时，写下谁在什么时候<br/>说了什么；有先后就用较晚的，记成 ARD；看不出先后、<br/>或者几个人仍不一致，就开一条 blocking 的 QUES 问用户；<br/>某个人「已确认」只是这个人的意见，不等于用户已经决定"]
   s5["5. 把每处修改归为 prose、format、style、<br/>table 或 icon，再按 SPEC-PRESENTATION 处理"]
   next(["转到：Process：第 6 到 9 步"])
   start --> s1
@@ -103,8 +108,9 @@ flowchart TD
   resume -->|"否"| s4q
   readmap --> s4q
   s4q -->|"是"| s4
-  s4q -->|"否"| s5
-  s4 --> s5
+  s4q -->|"否"| s4c
+  s4 --> s4c
+  s4c --> s5
   s5 --> next
 ```
 
@@ -131,6 +137,9 @@ flowchart TD
   s8{"8. 新建或移动之后：<br/>目录树变了吗？"}
   idx["重新生成 INDEX"]
   s9["9. 收尾前交叉核对：每个 PRD id 都出现在<br/>design 里；每个 TST 用例写明它覆盖的需求；<br/>来自别的 feature 的 ID 写明是哪个 feature"]
+  ver{"Change Log 有 Version 一列吗？"}
+  ver3["新的一行写三段版本号，比上一行高，<br/>按改动的性质升哪一段"]
+  ver0["补上这一列，旧的行写「—」"]
   next(["转到：Process：第 10 到 13 步"])
   start --> s6
   s6 -->|"新文件"| moved
@@ -156,7 +165,11 @@ flowchart TD
   s8 -->|"是"| idx
   s8 -->|"否"| s9
   idx --> s9
-  s9 --> next
+  s9 --> ver
+  ver -->|"有"| ver3
+  ver -->|"没有"| ver0
+  ver3 --> next
+  ver0 --> ver3
 ```
 
 ### Process：第 10 到 13 步
@@ -225,9 +238,9 @@ flowchart TD
   start(["开始：Process：第 14 到 16 步"])
   s14["14. 名字检查在新建之前做（第 1 到 5 步）；<br/>提交的规则在「提交之前」一节"]
   s15["15. 改了 markdown 之后：告诉用户<br/>哪些 HTML 页面已经过期"]
-  askB[/"问要不要现在用<br/>python3 tools/build_sdd_site.py 重建"/]
+  askB[/"问要不要现在用<br/>build_sdd_site.py 重建"/]
   now{"现在重建吗？"}
-  build[["运行 python3 tools/build_sdd_site.py<br/>（它重建站点和 reader）"]]
+  build[["运行 build_sdd_site.py（DSGN-D）<br/>（它重建站点；SDD 自己还有 reader）"]]
   site["每个页面是目录里的一行；feature 页面<br/>左边是这个 feature 的目录，<br/>右边是页面"]
   hand{"有手工维护的 HTML 文件吗？"}
   sha["它保留 spec-source-sha256"]
@@ -276,7 +289,7 @@ flowchart TD
   path["commit message 里的 Spec-Review 行：<br/>审查报告的路径"]
   skipped["commit message 里的 Spec-Review 行：<br/>skipped by user（用户没有这样说，<br/>就绝不这样写）"]
   trk["再加一行 Tracker：写明第 1 步的<br/>map issue 或 ticket"]
-  reb[["15. 用 python3 tools/build_sdd_site.py 重建，<br/>让提交的 HTML 和 markdown 一致"]]
+  reb[["15. 用 build_sdd_site.py 重建，<br/>让提交的 HTML 和 markdown 一致"]]
   hooks{"这个 repo 装了 SDD 的 git hook 吗？"}
   both{"这次 spec 提交带齐了该有的行吗<br/>（Spec-Review、Tracker）？"}
   byp{"用户说了要绕过吗？"}
@@ -324,10 +337,14 @@ flowchart TD
   noard["不加 ARD"]
   askh[/"问人"/]
   told(["结束：按人说的继续"])
-  row["在 Log 的最上面加一行新的 ARD，并在<br/>Evidence Appendix 里加一条，<br/>写明理由和被否决的选项"]
+  row["在 Log 的最上面加一行新的 ARD，并在<br/>Evidence Appendix 里加一条，<br/>写明理由、被否决的选项<br/>和一行「依赖」"]
   rel{"新的 ARD 改动了旧的某一条吗？"}
   strike["Supersede（取代）：划掉旧的那一行，链接到<br/>新的（划线只用在这里，以及研究类的<br/>judgment-log 和 evidence 文件里）"]
   sent["不划掉：新的 ARD 指明是哪一句，<br/>旧的 appendix 条目加一行<br/>「后来的修改」"]
+  runc[["run_spec_checks.py：看 decision_deps<br/>点名了哪些决定"]]
+  dep{"点名了依赖它的决定吗？"}
+  askd[/"逐条问人：保留、改还是作废"/]
+  recd["在那一条的附录里记一行「依赖复核」"]
   other(["转到：By type：impl-plan、test-plan 和 any"])
   done(["结束"])
   start --> type
@@ -353,8 +370,13 @@ flowchart TD
   rel -->|"整条取代它"| strike
   rel -->|"只改一两句"| sent
   rel -->|"否"| done
-  strike --> done
-  sent --> done
+  strike --> runc
+  sent --> runc
+  runc --> dep
+  dep -->|"是"| askd
+  dep -->|"否"| done
+  askd --> recd
+  recd --> done
 ```
 
 ### By type（按类型）：impl-plan、test-plan 和 any
@@ -649,3 +671,7 @@ flowchart TD
 | Date | Change |
 |------|--------|
 | 2026-12-26 | 初版：契约和流程图从 SDD 的 skill 契约搬来，流程图没有改 |
+| 2026-12-26 | 新增 DSGN-D：脚本用 plugin 里的那一份，在当前仓库里运行；Flow 里的命令跟着改（SDD 的 ARD-DU） |
+| 2026-12-26 | 新增 DSGN-E：三段版本号、决定的依赖行和依赖复核（SDD 的 ARD-DN、ARD-DO）；流程图加上这几步 |
+| 2026-12-26 | 第 4 步写明输入互相冲突时怎么做（SDD 的 PRD-F）；起因是 SDD 的 TST-F 有两种输入没通过 |
+| 2026-12-26 | 第 4 步补一句：几个人仍不一致时，某个人的确认不等于用户的决定；TST-F 的「家人意见不一」重跑三次都在 ARD 里替用户选了 |

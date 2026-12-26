@@ -92,7 +92,7 @@ OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有�
 
 Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到另一个包的文件。
 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“`spec-organize` 的 `SPEC-STANDARD.md`”。
-同一个包里跨 skill 的路径写成 `${CLAUDE_PLUGIN_ROOT}/<从包的根算起的路径>`，这是本仓库 pull request 30 的做法。
+同一个包里跨 skill 的路径写成 `${CLAUDE_PLUGIN_ROOT}/<从包的根算起的路径>`，这是本仓库 pull request 30 的做法（PRD-W）。`check_skills.py` 查这样的路径存不存在，也查相对链接有没有指到 skill 文件夹外面。
 
 **DSGN-BH 加一个包要改三处。**
 
@@ -140,3 +140,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 2026-12-25 | 初版：三个包和它们的前缀，每个工具怎么体现，互相引用用裸名、不用路径跨包，加一个包要改哪里（ARD-I） |
 | 2026-12-25 | DSGN-BF：OpenCode 里不按包分目录，QUES-H 已定 |
 | 2026-12-25 | “现在做到哪里”一表更新到三处改动合并以后 |
+| 2026-12-26 | DSGN-BG 引用新的 PRD-W，写明由哪个脚本查 |

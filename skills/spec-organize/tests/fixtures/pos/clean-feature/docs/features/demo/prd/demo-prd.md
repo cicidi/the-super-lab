@@ -33,6 +33,7 @@ One command, one output line.
 
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-11-05 | Initial |
+| Version | Date | Description |
+|---|---|---|
+| 0.1 | 2026-11-05 | Initial |
+| 0.2.0 | 2026-12-27 | Added PRD-B |

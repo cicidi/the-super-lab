@@ -31,6 +31,8 @@ spec-write 和 spec-review 各有自己的 spec，它们的契约和流程图在
 - [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)：新建和修改 spec 文档。
 - [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)：审查 spec，验收做完的工作。
 
+skill 里点名的检查脚本和建站脚本，用 plugin 目录 `tools/` 下的那一份，在要检查的仓库里运行（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
+
 几项能力落在哪里：
 
 | 能力 | 落点 |
@@ -85,7 +87,7 @@ flowchart TD
   start(["开始：Mode A：Organize"])
   a1{"1. 从上下文能看出是哪个 feature 吗？"}
   askF[/"问是哪个 feature"/]
-  a2["2. 从六种提交类型里认出文档类型<br/>（研究题目：五种研究类型）"]
+  a2["2. 从七种类型里认出文档类型<br/>（研究题目：五种研究类型）"]
   span{"内容跨了类型吗：产品意图<br/>和技术细节写在一起？"}
   splitT["拆开：意图放进 prd，<br/>技术细节放进 design"]
   a3["3. 把 feature 名字和打算用的文件名<br/>同已有的对一遍<br/>（NAMING.md 列出了撞名信号）"]
@@ -176,7 +178,7 @@ flowchart TD
   start(["开始：Mode B：Lint，第 2 步，<br/>一个文件或目录"])
   k1{"根目录不对：有文档树在 docs/initiatives<br/>或 docs/FEATURE 下面，<br/>不在 docs/features 里吗？"}
   f1["问题：根目录不对"]
-  k2{"类型目录不对：有一个提交的目录既不是<br/>六种类型，也不是五种研究类型吗？<br/>（raw 和 .scratch 只在本地，不算错）"}
+  k2{"类型目录不对：有一个提交的目录既不是<br/>七种类型，也不是五种研究类型吗？<br/>（raw 和 .scratch 只在本地，不算错）"}
   f2["问题：类型目录不对，例如 plan、reference、<br/>mockups、work-review、issues-found、<br/>devil-advocate（绝不移动或改名<br/>研究类型的目录）"]
   k3{"文件名不对：它既不是入口文件<br/>FEATURE-TYPE.md，也不是分篇，<br/>也不是辅助文件吗？"}
   f3["问题：文件名不对"]
@@ -419,7 +421,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：任何模式要改一个文件之前"])
-  prot{"内容在 PROTECTED 和 END PROTECTED<br/>（或 PROTECTED START 和 PROTECTED END）<br/>两个标记之间吗？"}
+  prot{"内容在 PROTECTED 和 END PROTECTED<br/>（或 PROTECTED START 和 PROTECTED END）<br/>两个标记之间吗？（标记之间的内容 AI 不能改）"}
   stop(["停止：任何模式都不改它"])
   exm{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、CONTEXT.md、README.md）？"}
   nofm["它不是有类型的文档：不加 frontmatter、<br/>type 或 Change Log"]
@@ -1218,3 +1220,5 @@ flowchart TD
 | 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |
 | 2026-12-25 | 补上三个「没有写」的分支（没有契约、冲突有答案、feature 名太笼统），死链接改为只报告（parent 的 QUES-G）；都是 agent 定的 |
 | 2026-12-26 | spec-write、spec-review 的契约和流程图搬到各自的 spec，本篇只留链接（ARD-DL） |
+| 2026-12-26 | 写明 skill 点名的脚本从哪里运行（ARD-DU） |
+| 2026-12-26 | Mode A、Mode B 的 Flow 改成七种文档类型（ARD-CU 加了 `report`）；写明保护标记的意思 |

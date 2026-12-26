@@ -59,7 +59,8 @@ docs/features/
 │       ├── pipeline/            sub-feature：写 spec 的阶段
 │       ├── document-standard/   sub-feature：文档标准和 reader HTML
 │       ├── research-standard/   sub-feature：研究类题目的文档标准
-│       └── spec-cleanup/        sub-feature：清理旧的调研和原始材料
+│       ├── spec-cleanup/        sub-feature：清理旧的调研和原始材料
+│       └── spec-checks/         sub-feature：检查脚本、闸门和评测工具
 └── skill-factory/               peer feature：skill 的生产和管理
 ```
 
@@ -73,6 +74,7 @@ docs/features/
 | document-standard | sub-feature | 文档标准和 reader HTML | [document-standard design](../features/document-standard/design/document-standard-design.md) |
 | research-standard | sub-feature | 研究类题目的文档标准 | [research-standard design](../features/research-standard/design/research-standard-design.md) |
 | spec-cleanup | sub-feature | 定期清理没人引用的旧调研和原始材料 | [spec-cleanup design](../features/spec-cleanup/design/spec-cleanup-design.md) |
+| spec-checks | sub-feature | 检查 spec 的脚本、提交和推送前的闸门、评测工具 | [spec-checks design](../features/spec-checks/design/spec-checks-design.md) |
 
 ### 子问题归属
 
@@ -150,6 +152,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 交付物 | spec-write、spec-review 和 wayfinder（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 | spec-write、spec-review 读的标准文件 | `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 | 测试放在哪 | 每个 skill 的测试放在 `skills/<skill>/tests/`；跨 skill 的检查器、gold、报告放在 `skills/spec-organize/tests/`（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)） |
+| 检查脚本、建站脚本和 git 钩子 | 在 `tools/` 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)） |
 | 打分用的 gold | iPhone 购买案例 `skills/spec-organize/tests/gold/v1/`；本套 spec 是写法样板，由 spec-review 审查，不用来打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
 | test-plan | parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW） |
 | reader HTML | `docs/book/html/` 下，目录结构和 `docs/features/` 一样（[ARD-BF](../decision-history/spec-driven-development-decision-history.md#ard-bf)）；规范见 [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
@@ -210,7 +213,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 | ID | 问题 | 目前答案 | 负责人 | 阻塞 |
 |---|---|---|---|---|
-| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录 | 人决定 | 否 |
+| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)，由 TST-BF 检查） | 人决定 | 否 |
 | QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | 否 |
 | QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | 否 |
 | QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | 否 |
@@ -239,6 +242,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | LLM | 大语言模型（large language model），例如 Claude、GPT、DeepSeek |
 | 阶段 | 写 spec 的四步：Create（立项）、Map（摸底）、Converge（收敛）、Downstream（写下游文档）。详见 pipeline design |
 | 上游、下游 | 上游指 PRD、decision-history、design 这三篇；下游指从 design 总结出来的 impl-plan 和 test-plan |
+| 子问题归属表 | 一篇 design 里的表：每个子问题由谁处理、写在哪里（pipeline design 的 PIPE-L） |
 | 阶段编排 | 决定什么时候进入哪个阶段、调用哪个 skill 的流程控制 |
 | 进度回顾（recap） | AI 生成给人看的小结：做了什么、现在在哪个阶段、还剩什么、建议下一步 |
 | restructure（大改） | 一次超过改动上限（10 行并且 200 字符）的修改，必须有人明确授权并记一条 ARD |
@@ -268,6 +272,10 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 来源级别 | evidence 表的一列，写这条证据是原文、转述还是百科（ARD-CO） |
 | plugin | 一次安装一组 skill 的插件 |
 | Change Log | 每篇文档最后一节，记录这篇文档每次改了什么，只往末尾追加 |
+| Evidence Appendix（证据附录） | decision-history 和 report 里的一节，写每条决定或结论的理由和依据 |
+| Traceability（对照表） | test-plan 里的一张表：每条需求由哪些测试用例验证 |
+| 版本号（`MAJOR.MINOR.PATCH`） | Change Log 里 Version 一列的三段号：依次表示要求变了、只增加、意思不变（ARD-DN） |
+| 依赖、依赖复核 | 决定附录里的两行：这条决定靠哪几条决定才成立；那几条变了以后，这一条是保留、改还是作废（ARD-DO） |
 | frontmatter | 文档开头两行 `---` 之间的字段，例如 `feature`、`type`、`state` |
 | `raw/` | 每个 feature 下的本地草稿目录，放调研笔记、讨论记录、进度快照。不提交到 git，也不算权威 |
 | INDEX | `docs/INDEX.md`，列出所有文档在哪里的目录页 |
@@ -335,6 +343,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | SPEC-HTML-STANDARD.md | 生成 HTML 页面的规则摘要，完整规则在 reader design |
 | Organize、Lint、Consolidate、Sync 模式 | spec-organize 的几种工作方式：整理、扫描并修格式、合并文档、找文档和代码的不一致。详见 document-standard design 的 DSGN-L |
 | `skill create`、`skill edit` | 新建和修改 `SKILL.md` 的两个已有 skill 命令 |
+| Artifact 工具 | Claude 自带的网页发布工具：把一个 HTML 页面发布成网上的一个地址 |
 | 触发词 | skill 描述里写的关键词；用户说到这些词时，AI 就知道该用这个 skill |
 | MkDocs | 一种把 markdown 生成网站的工具 |
 | CI | 持续集成（continuous integration）：代码推送后，服务器自动跑检查和测试 |
@@ -342,18 +351,22 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | Mermaid | 一种用文字描述流程图、由浏览器画出来的格式 |
 | 检查脚本（checker） | `tools/run_spec_checks.py` 等 Python 脚本，自动检查路径、章节、编号这类机械规则 |
 | MUST 清单（registry） | `must_registry.yaml`，列出所有 MUST 规则以及每条由谁来检查（脚本或 LLM） |
-| CLAUDE.md、CLAUDE.local.md | AI 每次会话都会读的说明文件。`CLAUDE.local.md` 只在本地，不提交 |
+| CLAUDE.md、CLAUDE.local.md、CLAUDE 层 | AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层。`CLAUDE.local.md` 只在本地，不提交 |
 | wayfinder、research | 已有的 skill：wayfinder 规划路线；research 做追问式访谈和调研（原来的 grill-with-docs 已并入 research）。wayfinder 还负责进度记录，是交付物（ARD-CH） |
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
 | 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT） |
 | brief | 地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图 |
 | 交接清单（handoff） | 停下前写在总 issue 下的一条评论：做了什么、还剩什么、下一步做什么（pipeline design 的 PIPE-H-E） |
-| 总 issue | 一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单（ARD-DC） |
+| 总 issue、母工单 | 总 issue 是一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单，也就是一个只放链接、指向 spec 目录的 issue（ARD-DC） |
 | 检出（checkout）、hook | 检出是仓库的主目录，或用 `git worktree` 另建的工作目录；hook 是 Claude Code 在固定时机自动运行的脚本，和 git 钩子不同 |
 | tracker | 记录待办事项的地方。SDD 用所有项目共用的私有 GitHub 仓库 `cicidi/agent-job-tracker`，只用它的 issue（ARD-CT） |
 | 工作目录（worktree）、会话（session） | 工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话 |
 | 子 issue（sub-issue）、blocked-by | GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始 |
 | wayfinder-import | 把 wayfinder 的规划结果导入成 spec 的一项工作；曾经是 SDD 的 sub-feature，已移出（ARD-T） |
+| coworker dashboard | walter-worker 带的本机网页，有 skill 开关的 Flags 页，也列出每个项目的 spec 网站 |
+| 硬上限 | 一篇文档最多能有多少行；超过就必须拆成分篇（document-standard 的 DSGN-B） |
+| ACCEPTED、REJECTED、SIGNED | spec-review 验收时写的结论：整份通过、整份不通过、这一条标准已核对通过（ARD-DK） |
+| 机械闸门 | 脚本 `tools/run_sdd_mechanical.sh`：依次跑所有不调用模型的检查和测试，有一步失败就停下 |
 | walter-worker | 作者的另一个项目（github.com/cicidi/walter-worker），放着一组 skill 和安装脚本；它的 feature create 命令用来新建 feature 目录 |
 | BMAD、GSD | 网上公开的两套 AI 开发流程。BMAD 按角色分工，自带大量模板；GSD 较轻，侧重管理交给 AI 的上下文。SDD 两个都不引入，只在已有 skill 上加规则（PRD-A） |
 
@@ -370,6 +383,9 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | judge（判分模型） | 用来打分的 LLM，目前是 Claude Haiku（`claude-haiku-5-5`，ARD-DG） |
 | 分数 1 | MUST 合规分：通过的 MUST 条数除以 MUST 清单的总条数，必须满分 |
 | 分数 2 | 和 gold 比的分数：按标注加减分，最高分是 GOOD 标注数 × 10 ÷ 标注总数，只在同一个 gold 版本内比较，不能比上一次低 |
+| 语料、指纹 | 语料是判分模型要读的全部文件；指纹是由语料内容算出的一串字符，内容一改它就变 |
+| 结论文件 | 判分结果的 YAML 文件：每条 MUST 规则通过没有，和判分时的指纹。指纹和现在的对不上，结论就过期了 |
+| 可读性运行 | 运行 `tools/run_readability.py`：让模型扮演读者，看能不能读懂一篇文档（TST-V） |
 | claude_audit | 复核结果文件里的一栏：判分模型判为没通过或有分歧的条目，Claude 在这里写同意还是不同意，以及理由（ARD-CJ） |
 | 复核 | 同一个判分模型独立裁决 5 次，至少 4 次一致才算定论；没通过的条目再由 Claude 核对（ARD-CJ）。和 Python 检查脚本是两回事 |
 | 基线 | 只装被测 skill、不加任何辅助 skill 的评测配置（`eval.yaml` 里 `grill.skills: []`） |
@@ -433,3 +449,6 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 2026-12-25 | QUES-H 已定：验收时 MUST 全过就通过（ARD-DK） |
 | 2026-12-25 | QUES-A、C、D、E、G 由 agent 定下（用户说「别再问我了」）；QUES-B 仍延后 |
 | 2026-12-26 | 开头的表加 spec-checks，以及 spec-write、spec-review 各自的 spec（ARD-DL） |
+| 2026-12-26 | DSGN-D 加脚本和钩子一行；QUES-A 写明装好的脚本能用在别的仓库（ARD-DU） |
+| 2026-12-26 | 术语表加「版本号」和「依赖、依赖复核」（ARD-DN、ARD-DO） |
+| 2026-12-26 | feature 表和目录加上 spec-checks；术语表加 TST-V 查出的词，例如机械闸门、语料、硬上限 |

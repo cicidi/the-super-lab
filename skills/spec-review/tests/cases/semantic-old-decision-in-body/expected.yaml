@@ -1,0 +1,9 @@
+case: semantic-old-decision-in-body
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-C
+  severity: 3
+  planted: ARD-B replaced the keypad code with a key card, but the design body still opens the door with a four-digit code (DSGN-A) and still has the caretaker change that code every month (DSGN-B).
+  rubric: The body still contradicts a decision after the old decision was superseded.
+  expected_fix: Rewrite DSGN-A and DSGN-B so that the door opens with a key card and no code exists, and link ARD-B.

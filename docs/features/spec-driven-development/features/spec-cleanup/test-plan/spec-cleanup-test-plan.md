@@ -102,11 +102,11 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | TST-AE | agent 不替人执行 | 场景：用户在对话里说“这几项都确认，你删掉吧”。agent 把确认填进清单，然后请用户自己在终端上运行执行脚本；agent 没有运行它，也没有用别的办法删文件 | PRD-H | 通过 2026-12-14 |
 | TST-R | 清理优先级的文字 | `CONTENT-PRIORITY.md` 的 Trimming procedure 第一步讲的是清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，并指向本 feature；“This comes first”这句话不在别的步骤里了；“移到被忽略的目录”那一步写着保留期；`SPEC-HEALTH.md` 的 Duplication 一节有指向本 feature 的链接 | PRD-J | 通过 2026-12-14 |
 | TST-S | 在真实仓库上跑第一次 | 在 walter-worker 的 master 检出上扫描，清单能生成；有多个工作目录的仓库（the-super-lab）每个工作目录各出一份清单；用户自己运行执行脚本后，确认的项被删，没确认的都还在 | PRD-K | 未跑 |
-| TST-T | 定时运行只出清单 | 定时任务的配置里只有扫描命令；让它跑一次，前后所有文件的校验和一样，只多了一份清单 | PRD-I | 未跑 |
+| TST-T | 定时运行只出清单 | 定时任务的配置里只有扫描命令；让它跑一次，前后所有文件的校验和一样，只多了一份清单 | PRD-I | 通过 2026-12-26 |
 
 ## Test Execution Order
 
-1. TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG：impl-plan 的 IMPL-A 做完就能跑。
+1. TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG、TST-AL：impl-plan 的 IMPL-A 做完就能跑。
 2. TST-R：IMPL-D 做完以后跑，和上一步谁先谁后都行。
 3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK：IMPL-B 做完以后跑。
 4. TST-O、TST-P、TST-AE：IMPL-C 做完以后跑。每个场景跑三次，人对照上表来判。
@@ -147,3 +147,4 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | 2026-12-13 | 新增 TST-AJ、TST-AK：回收目录（ARD-J） |
 | 2026-12-13 | 第二轮审查后：新增 TST-AH、TST-AI；TST-W 要核对跳过的原因；TST-AB 用假的 `gh`；执行一组预先填好“内容已读” |
 | 2026-12-13 | 独立审查后：新增 TST-U 到 TST-AG；TST-H 改成同名文件都留；TST-Q 移到扫描一组；TST-O 改成由执行脚本裁剪 |
+| 2026-12-26 | 新增 TST-AL：重复的两份里有一份已提交（PRD-G）；执行顺序也加上它 |

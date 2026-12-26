@@ -8,6 +8,8 @@ Per run: one question per numbered item (headings, bold `**PRD-A**：` paragraph
 may carry sub-clauses like DSGN-N-F; max 20, sampled evenly across the doc); a doc with no numbered
 item uses its `##` sections as items; a doc with neither fails; drop questions the model
 answers without the doc; answer the rest with only the doc and the glossary; grade; list unexplained terms.
+A listed word does not count when it is an id, a file or a command, when its quoted sentence is not in the
+doc, or when the doc or the glossary explains it in a simple form (TST-V).
 A run passes at >= 80% correct and 0 unexplained terms. A doc passes when 2 of 3 runs pass.
 --dry-run swaps the model for a deterministic fake one (no network).
 """
@@ -31,6 +33,9 @@ ID_HEAD = re.compile(rf"^(#{{2,4}})\s+{_ID}.*$", re.M)
 ID_BOLD = re.compile(rf"^\*\*{_ID}\*\*", re.M)  # PRDs: **PRD-A**：…
 ID_ROW = re.compile(rf"^\|\s*{_ID}\s*\|.*$", re.M)  # | PRD-A | … |
 H2 = re.compile(r"^##\s+(.+)$", re.M)
+TERM_ID = re.compile(r"(?:PRD|DSGN|PIPE|IMPL|TST|ARD|QUES|RQ|SYN|KJ|MON|VER|EV)(?:-[A-Z]+)+")
+FILE_OR_COMMAND = re.compile(r"[/_$]|^-|\(\)|\.(?:md|py|sh|ya?ml|json|html|svg|css|js|txt|toml|log)$")
+TERM_TABLE = re.compile(r"^\|\s*(?:术语|前缀|Term)\s*\|.*\n\|[-| :]+\|\n((?:\|.*(?:\n|$))+)", re.M)
 PASS_ACCURACY = 0.8
 MAX_ITEM_CHARS = 1500
 
@@ -47,7 +52,7 @@ def glossary_text() -> str:
     start = text.find('<a id="glossary">')
     if start < 0:
         return ""
-    end = text.find("\n## ", start + 1)
+    end = text.find("\n## ", text.index("\n## ", start) + 1)  # the section's own heading follows the anchor
     return text[start : end if end > 0 else len(text)]
 
 
@@ -138,16 +143,67 @@ def grade(questions: list[dict[str, str]], answers: dict[str, str], ask: Ask) ->
     return {g["id"]: bool(g.get("correct")) for g in out.get("grades", []) if g.get("id")}
 
 
-def unexplained_terms(doc: str, glossary: str, ask: Ask) -> list[str]:
+def _plain(text: str) -> str:
+    """Text without link targets, markdown marks and white space, so that a quote can be found."""
+    return re.sub(r"[\s`*_]|\[|\]\([^)]*\)|\]", "", text)
+
+
+def explained(term: str, text: str) -> bool:
+    """The simple forms only: a glossary row, `term（…）`, `term 是指 …`, `…，叫 term`, `…（term）`."""
+    names = {
+        name.strip(" `*").casefold()
+        for table in TERM_TABLE.findall(text)
+        for row in table.splitlines()
+        for name in re.split(r"[、，/（）()]", row.split("|")[1])
+    }
+    if term.casefold() in names:
+        return True
+    word = rf"(?<![A-Za-z]){re.escape(term)}(?![A-Za-z])[`*」”]*\s*"
+    after = r"(?:[（(](?!见|see\b|每|\[|[A-Z]+-[A-Z]|\d)[^（）()]{4,}|是一|是指|指的是|指(?!出|定|向|标)|，也就是|，即|is an? |means )"
+    before = r"(?<!不)(?:叫作|叫做|叫|称为|简称)\s*[「“`*]*"
+    return bool(re.search(rf"{word}{after}|{before}{word}|(?<=\w)[（(]{word}[）)]", text, re.I))
+
+
+def drop_reason(term: str, sentence: str, doc: str, glossary: str) -> str:
+    """Why a listed word does not count (TST-V); empty when it does count."""
+    if TERM_ID.fullmatch(term):
+        return "id"
+    if FILE_OR_COMMAND.search(term):
+        return "file or command"
+    if not sentence.strip() or _plain(term) not in _plain(sentence) or _plain(sentence) not in _plain(doc):
+        return "not quoted from the document"
+    if explained(term, doc) or explained(term, glossary):
+        return "explained"
+    return ""
+
+
+def unexplained_terms(doc: str, glossary: str, ask: Ask) -> tuple[list[str], dict[str, str]]:
+    """The terms that count, and the listed words that were dropped with the reason."""
     out = ask(
         _prompt(
             "TERMS",
-            PERSONA + " List terms used in the document that are neither explained where they first "
-            'appear nor in the glossary. Return {"terms":[...]}.',
+            PERSONA + " List the words this reader needs in order to follow the document but cannot learn from the "
+            "document (anywhere in it), the glossary or general knowledge. Do not list: ids such as ARD-A; names of "
+            "files, commands, options, fields or skills; well-known products, companies and brands; general "
+            "programming words an undergraduate knows; ordinary words of the language; anything the document says "
+            "the meaning of, even in passing. Most documents have none or a few: leave out every word you are unsure "
+            "about. For each word copy, character for character, the sentence it stands in. "
+            'Return {"terms":[{"term","sentence"}]}; an empty list when there are none.',
             {"document": doc, "glossary": glossary},
         )
     )
-    return [t for t in out.get("terms", []) if isinstance(t, str) and t.strip()]
+    kept, dropped = [], {}
+    for t in out.get("terms", []):
+        t = t if isinstance(t, dict) else {"term": t}  # a bare word has no quote, so it is dropped
+        term = str(t.get("term") or "").strip()
+        if not term:
+            continue
+        reason = drop_reason(term, str(t.get("sentence") or ""), doc, glossary)
+        if reason:
+            dropped[term] = reason
+        elif term not in kept:
+            kept.append(term)
+    return kept, dropped
 
 
 def run_once(doc: str, glossary: str, ask: Ask, max_q: int) -> dict:
@@ -164,7 +220,7 @@ def run_once(doc: str, glossary: str, ask: Ask, max_q: int) -> dict:
     grades = grade(kept, answer(kept, ask, doc, glossary), ask) if kept else {}
     correct = sum(1 for q in kept if grades.get(q["id"], False))
     accuracy = correct / len(kept) if kept else 1.0
-    terms = unexplained_terms(doc, glossary, ask)
+    terms, dropped = unexplained_terms(doc, glossary, ask)
     return {
         "questions": len(questions),
         "dropped_by_control": len(questions) - len(kept),
@@ -172,6 +228,7 @@ def run_once(doc: str, glossary: str, ask: Ask, max_q: int) -> dict:
         "correct": correct,
         "accuracy": round(accuracy, 3),
         "unexplained_terms": terms,
+        "dropped_terms": dropped,
         "passed": accuracy >= PASS_ACCURACY and not terms,
     }
 
@@ -196,7 +253,7 @@ def evaluate(doc_path: Path, ask: Ask, runs: int, max_q: int) -> dict:
 class FakeModel:
     """Deterministic stand-in: answers with the reference, knows nothing without the doc."""
 
-    def __init__(self, known_without_doc: set[str] | None = None, terms: list[str] | None = None):
+    def __init__(self, known_without_doc: set[str] | None = None, terms: list[dict[str, str]] | None = None):
         self.known = known_without_doc or set()
         self.terms = terms or []
         self.refs: dict[str, str] = {}

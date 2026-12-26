@@ -31,6 +31,8 @@ metadata:
 
 `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
 
+`tools/run_spec_checks.py` and `tools/build_sdd_site.py` ship with the plugin and work on the repository of the current folder: run them from the repository you work on, as `python3 "${CLAUDE_PLUGIN_ROOT}/tools/<name>"` (ARD-DU). In a the-super-lab checkout, run its own `tools/`.
+
 Two-branch review skill. Design review stress-tests a spec/design/proposal
 before implementation. Work completion review verifies finished work against
 acceptance criteria. Every finding in design review gets a severity rating;
@@ -73,7 +75,7 @@ Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an o
 
 **Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix. A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 
-**Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row most of whose text was overturned but is not struck, an old ARD amended by a later one with no `**后来的修改。**` line in its appendix (ARD-CR; applies to decisions from ARD-CM on), an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3.
+**Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a Change Log version that raises a lower part than the change calls for (a removed requirement as PATCH, ARD-DN), a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row most of whose text was overturned but is not struck, an old ARD amended by a later one with no `**后来的修改。**` line in its appendix (ARD-CR; applies to decisions from ARD-CM on), an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3. A decision that `decision_deps` names has no recorded outcome after something it rests on was struck or changed (ARD-DO): severity 3, and the fix is a question to the human — keep, change or drop. A missing `**依赖：**` line alone is NICE.
 
 **Parent initiative** (`docs/features/<parent>/` root, not `features/<sub>/`):
 missing any of prd, design, decision-history, impl-plan, test-plan → severity **≥3**
@@ -81,7 +83,7 @@ missing any of prd, design, decision-history, impl-plan, test-plan → severity 
 
 **Research features** (`proposal`, `synthesis`, `judgment-log`, `monitoring-plan`, `verification`; `SPEC-STANDARD.md` §Research topics): review format, consistency, and whether each conclusion has evidence. Do not judge whether a research conclusion is right; challenging conclusions belongs to the research skill. Severity **≥3**: a `KJ-*` with no `EV-*` and no `UNKNOWN`; an `EV-*` row with no URL or `raw/` path, or a pasted full article; an `EV-*` summary that states a judgment instead of a fact; an `RQ-*` missing from Conclusions; synthesis and judgment-log stating a judgment differently; a prediction past its due date with no `VER-*`; a failed prediction whose `KJ-*` is not superseded; a feature mixing research and software type names; a `KJ-*` with no `- 确认：` line, or a judgment-log or synthesis marked `state: final` while one is `待确认`; a prediction without `- 到期日：` as a full date, without `- 什么结果算错：`, with a failure condition nobody could check objectively on the due date (「偏软」, 「明显加大」) or one dated after the due date, or with no `MON-*` naming it; an evidence table without `来源级别` (`原文`/`转述`/`百科`); a struck `EV-*` that names no replacement or is still cited as basis; body text carrying dated review notes (「2026-11-26 核对：」) instead of the current position; a committed review report (it belongs in `raw/review/`). A research feature root needs proposal, synthesis and judgment-log only.
 
-**Mechanical pass:** run `python3 tools/run_spec_checks.py docs/features/<f>/` (or review tree); cite each finding with `check` id + path — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`.
+**Mechanical pass:** run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` (or review tree), also when the repository under review has no `tools/` of its own; cite each finding with its `check` id in backticks and the full file name in the same table row or line, copied from the output (`` `ids` docs/features/<f>/prd/<f>-prd.md ``) — **suggest fixes only**. Harness cases: `python3 skills/spec-review/tests/run_case_checks.py` (`cases/README.md`). SDD map: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`.
 
 **Contract authority:** `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-review/design/spec-review-design.md`
 (DSGN-A) defines this skill's inputs, outputs, and boundary; `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md`
@@ -130,6 +132,8 @@ Rate every finding on a 5-point scale:
 | 3 — Worth discussing | Real concern but not blocking | Discuss, decide |
 | 2 — Minor | Nice-to-have, stylistic preference | Skip |
 | 1 — Nitpick | Typo, formatting, wording preference | Skip |
+
+A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding.
 
 ### Choose Intensity
 

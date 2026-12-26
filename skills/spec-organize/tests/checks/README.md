@@ -28,6 +28,8 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 | `resolved_refs.py` | `resolved_refs` |
 | `diagram_steps.py` | `diagram_steps` |
 | `struck_links.py` | `struck_ard_link` |
+| `wording.py` | `wording` |
+| `decision_deps.py` | `decision_deps` |
 | `runners.py` | shared per-file list |
 
 Registry mapping: `../must_registry.yaml` · coverage: `tools/must_registry_coverage.py`.

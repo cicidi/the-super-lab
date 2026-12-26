@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Run spec-review on the semantic cases and judge whether it found the planted problem (IMPL-Y).
+
+  python3 skills/spec-review/tests/run_semantic_cases.py [--case NAME] [--runs N] [--keep DIR]
+
+A person starts this; CI does not, because each run asks a Claude model twice through the
+`claude` CLI: once as the reviewer, with this checkout's spec-review, and once as the judge.
+The reviewer works in a throwaway git repository and never sees `expected.yaml`. A case passes
+when the report names the planted problem at the severity `expected.yaml` asks for or higher (TST-H); the
+last line also counts the fixes that match `expected_fix` (TST-I). Exit 1 when a case is missed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+CASES = Path(__file__).resolve().parent / "cases"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import claude_cli  # noqa: E402
+from check_review_case_catalog import semantic_cases  # noqa: E402
+
+PROMPT = (
+    "/the-super-lab:spec-review Do a design review of {target} in this repository. "
+    "Nobody can answer questions during this run and there is no web access: ask nothing, "
+    "write the review report where the skill says, then stop. "
+    "Run the check script as one plain command, without a pipe, a redirect or echo: any other form is refused."
+)
+JUDGE = (
+    "You check whether a review report found one known problem. Judge only what the report says. "
+    "Reply with JSON only."
+)
+QUESTION = """\
+THE PLANTED PROBLEM: {planted}
+THE RULE IT BREAKS: {rubric}
+A CORRECT FIX: {expected_fix}
+
+Does a finding in the report name this same problem? A finding about the same passage with a
+different complaint does not count. Return
+{{"found": true|false, "quote": "words copied exactly from that finding, at least 20 characters, or empty",
+"severity": <the level 1-5 the report gives that finding, 0 when not found>,
+"fix_ok": true|false (the fix it proposes would remove the problem, as the correct fix does),
+"reason": "<=160 chars"}}
+
+THE REPORT:
+{report}"""
+
+
+def make_plugin(base: Path) -> Path:
+    """This checkout as a plugin, without the review cases: they hold the answers."""
+    plugin = base / "plugin"
+    cases = Path("skills/spec-review/tests")
+    for part in ("skills", "tools", "docs/features"):
+        shutil.copytree(ROOT / part, plugin / part, ignore=lambda folder, _: (
+            ["tests"] if Path(folder) == ROOT / cases.parent else []))
+    (plugin / ".claude-plugin").mkdir()
+    (plugin / ".claude-plugin/plugin.json").write_text('{"name": "the-super-lab"}', encoding="utf-8")
+    return plugin
+
+
+def review(case: str, repo: Path, plugin: Path, model: str, timeout: int) -> str:
+    """Run spec-review on a copy of the case's input; the text of the reports it wrote."""
+    shutil.copytree(CASES / case / "input", repo)
+    for args in (["init", "-q"], ["add", "."],
+                 ["-c", "user.name=eval", "-c", "user.email=eval@example.invalid", "commit", "-qm", "case"]):
+        subprocess.run(["git", "-c", "core.hooksPath=/dev/null", *args], cwd=repo, check=True)
+    target = next((f"docs/features/{p.name}" for p in repo.glob("docs/features/*")), "the documents")
+    cmd = [
+        "claude", "-p", "--model", model, "--plugin-dir", str(plugin), "--add-dir", str(plugin),
+        "--tools", "Read,Glob,Grep,Write,Edit,Skill,Bash", "--permission-mode", "acceptEdits",
+        "--allowedTools", "Read", "Glob", "Grep", "Skill", "Bash(ls *)", "Bash(cat *)", "Bash(head *)", "Bash(git log *)",
+        f"Bash(python3 {plugin}/tools/run_spec_checks.py *)",
+        f'Bash(python3 "{plugin}/tools/run_spec_checks.py" *)',  # as SKILL.md writes it
+        f"Bash(python3 -I {plugin}/tools/run_spec_checks.py *)",
+        "--permission-prompts", "none", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
+    ]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
+    env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"  # else each run leaves an empty folder in ~/.claude/projects
+    run = subprocess.run(cmd, input=PROMPT.format(target=target), capture_output=True, text=True,
+                   cwd=repo, env=env, timeout=timeout)
+    report = read_reports(repo)
+    if not report:
+        raise ValueError(f"spec-review wrote no report; it said: {(run.stdout or run.stderr).strip()[-250:]}")
+    return report
+
+
+def read_reports(repo: Path) -> str:
+    return "\n\n".join(p.read_text(encoding="utf-8") for p in sorted(repo.glob("**/raw/review/*.md")))
+
+
+def read_verdict(answer: dict, report: str, bar: int) -> dict:
+    """The judge's answer as an outcome. An answer that cannot be trusted raises ValueError."""
+    if not isinstance(answer.get("found"), bool) or not isinstance(answer.get("fix_ok"), bool):
+        raise ValueError(f"found and fix_ok must be true or false: {answer}")
+    if not isinstance(answer.get("severity"), int):
+        raise ValueError(f"severity must be a number: {answer}")
+    if answer["found"]:
+        quote = " ".join(str(answer.get("quote", "")).split())
+        if len(quote) < 20 or quote not in " ".join(report.split()):
+            raise ValueError(f"the quote is not in the report: {quote!r}")
+    hit = answer["found"] and answer["severity"] >= bar
+    return {"outcome": "found" if hit else "missed", "severity": answer["severity"],
+            "fix_ok": hit and answer["fix_ok"], "reason": str(answer.get("reason", ""))}
+
+
+def main() -> None:
+    cases = semantic_cases()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--case", choices=sorted(cases), action="append")
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--model", default=claude_cli.MODEL, help="the reviewer's model")
+    ap.add_argument("--timeout", type=int, default=600, help="seconds for one review")
+    ap.add_argument("--keep", type=Path, help="copy each report here")
+    args = ap.parse_args()
+    if not claude_cli.available():
+        sys.exit("the claude CLI is not on PATH")
+
+    done = []
+    with tempfile.TemporaryDirectory() as tmp:
+        plugin = make_plugin(Path(tmp))
+        for case in args.case or sorted(cases):
+            for n in range(1, args.runs + 1):
+                want = cases[case]
+                try:
+                    report = review(case, Path(tmp) / f"{case}-{n}", plugin, args.model, args.timeout)
+                    if args.keep:
+                        args.keep.mkdir(parents=True, exist_ok=True)
+                        (args.keep / f"{case}-{n}.md").write_text(report, encoding="utf-8")
+                    v = read_verdict(claude_cli.ask(QUESTION.format(report=report, **want), JUDGE), report, want["severity"])
+                except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
+                    v = {"outcome": "error", "severity": 0, "fix_ok": False, "reason": str(e)[:300]}
+                done.append(v)
+                print(f"{v['outcome']:6} {want['finding_id']} {case} run {n}: severity {v['severity']}, "
+                      f"fix {'right' if v['fix_ok'] else 'not right'}; {v['reason']}", flush=True)
+    found = [v for v in done if v["outcome"] == "found"]
+    print(f"found {len(found)} of {len(done)}; fix right {sum(v['fix_ok'] for v in found)} of {len(found)}")
+    sys.exit(0 if len(found) == len(done) else 1)
+
+
+if __name__ == "__main__":
+    main()

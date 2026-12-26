@@ -66,9 +66,9 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 反例和正例、两个运行器、三个目录核对工具，以及 spec-review 案例的检查（design spec 检查分篇的 DSGN-F 和 DSGN-H）。
 反例是一个检查必须报出来的坏样本，正例是任何检查都不能报的好样本。
-这一块是在 SDD 的 IMPL-K 下做的。那个任务在 SDD 那边还是进行中，因为审查案例里语义的那一半没有执行器（SDD 的 IMPL-Y）；本任务只算机械的那一半。
+这一块是在 SDD 的 IMPL-K 下做的。审查案例里语义的那一半和它的执行器是 SDD 的 IMPL-Y 做的；本任务只算机械的那一半。
 
-**Verify:** `python3 tools/run_neg_fixtures.py`、`python3 tools/run_pos_fixtures.py`、`python3 tools/check_neg_fixture_catalog.py`、`python3 tools/check_pos_fixture_catalog.py`、`python3 tools/check_review_case_catalog.py` 和 `python3 skills/spec-review/tests/run_case_checks.py` 都以 0 退出。2026-12-25 运行，依次打印 33 个反例、16 个正例文件、30 个反例目录、5 个正例目录、12 个审查案例和 `all 12 cases ok`。
+**Verify:** `python3 tools/run_neg_fixtures.py`、`python3 tools/run_pos_fixtures.py`、`python3 tools/check_neg_fixture_catalog.py`、`python3 tools/check_pos_fixture_catalog.py`、`python3 tools/check_review_case_catalog.py` 和 `python3 skills/spec-review/tests/run_case_checks.py` 都以 0 退出。2026-12-26 运行，依次打印 37 个反例、16 个正例文件、34 个反例目录、5 个正例目录、17 个审查案例和 `all 17 cases ok`。
 
 ## IMPL-C — MUST 清单的工具
 
@@ -98,8 +98,9 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** IMPL-A、IMPL-C
 **挡住：** IMPL-F、IMPL-G、IMPL-H、IMPL-O、IMPL-P
 
-生成 gold 的脚本、外部参照的检查、判分脚本和它的两个结论文件、两个打分工具、可读性运行、报告，以及五个准备检查（design 评测分篇的 DSGN-J 到 DSGN-Q）。gold 是打分用的参照案例。
+生成 gold 的脚本、外部参照（同一台机器上另一个仓库里一份 spec 的快照）的检查、判分脚本和它的两个结论文件、两个打分工具、可读性运行、报告，以及五个准备检查（design 评测分篇的 DSGN-J 到 DSGN-Q）。gold 是打分用的参照案例。
 这一块是在 SDD 的 IMPL-J、IMPL-L、IMPL-Q、IMPL-X、IMPL-AA 和 IMPL-AT 下做的。
+SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review_report.py`（DSGN-Y），由 test-plan 的 TST-AM 测。可读性运行怎么去掉不算的词，由 TST-AN 测。
 
 **Verify:** `python3 tools/score_eval.py` 打印 `score1 = 66/66  gate=PASS`，退出码 0；`python3 tools/eval_preflight.py`、`python3 tools/check_eval_config.py`、`python3 tools/check_gold_run_scaffold.py`、`python3 tools/check_eval_reports.py` 和 `python3 tools/test_gold_annotations.py` 都以 0 退出。2026-12-25 运行，都成立。调用模型的三个工具当天没有带模型运行过，只验证了找不到 `claude` 命令行时它们报一句话就停。
 
@@ -123,7 +124,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 提交说明的两行、判分用的模型这些规则是 SDD 定的，见决策记录最后一节的表。
 提交时的钩子是在 SDD 的 IMPL-AG 和 IMPL-AL 下做的；`pre-push` 钩子来自 commit `d7211bf`，SDD 的 impl-plan 里没有对应的任务。
 
-**Verify:** `python3 -m pytest -q skills/spec-organize/tests/test_commit_gates.py` 全部通过，其中有两个测试重放「从 linked worktree 里 push」的场景。2026-12-25 运行通过。`pre-push` 钩子发现结论过期以后的那条路只能手工试，当天没有试（test-plan 工具分篇的 TST-O）。
+**Verify:** `python3 -m pytest -q skills/spec-organize/tests/test_commit_gates.py` 全部通过，其中有两个测试重放「从 linked worktree（用 `git worktree` 另建的工作目录）里 push」的场景。2026-12-25 运行通过。`pre-push` 钩子发现结论过期以后的那条路只能手工试，当天没有试（test-plan 工具分篇的 TST-O）。
 
 ## IMPL-H — 全量检查命令
 
@@ -163,7 +164,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** IMPL-F
 **挡住：** 无
 
-机械闸门和基线现在只检查 SDD 一个目录。
+做这个任务之前，机械闸门和基线只检查 SDD 一个目录。
 这个任务让机械闸门对每个顶层 feature 目录各运行一次检查器，这样也会看文档类型齐不齐；基线不变（QUES-B）。
 2026-12-25 用 `run_spec_checks.py --summary` 对五个顶层 feature 目录逐个运行，每个都是 0 个问题，所以这个任务不用先补任何文档。
 
@@ -175,9 +176,9 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** IMPL-F
 **挡住：** 无
 
-CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个，仓库根目录 `tests/` 下的 5 个一个不跑。
+做这个任务之前，CI 只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个，仓库根目录 `tests/` 下的 5 个一个不跑。
 这个任务让 CI 把它们都跑上，或者把有意不跑的写成一张名单并说明原因。
-两个 workflow 的路径条件现在都不含 `tests/`，只改这个目录的提交不会启动 CI；所以还要把 `tests/**` 加进路径条件。
+两个 workflow 的路径条件当时都不含 `tests/`，只改这个目录的提交不会启动 CI；所以还要把 `tests/**` 加进路径条件。
 
 **Verify:** 在 `tests/` 下一个现在不进 CI 的测试文件里加一个必然失败的测试，只提交这一个文件，CI 被启动并且检查变红；拿掉以后变绿。
 
@@ -212,7 +213,7 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 **依赖：** IMPL-E、IMPL-F
 **挡住：** 无
 
-机械闸门现在只比结论文件的指纹。一份新鲜但记着「不通过」的结论文件，CI 仍然是绿的。
+做这个任务之前，机械闸门只比结论文件的指纹。一份新鲜但记着「不通过」的结论文件，CI 仍然是绿的。
 这个任务把 `tools/score_eval.py` 或者等价的检查加进机械闸门。
 
 **Verify:** 在临时副本里把结论文件中一条规则改成不通过、指纹不动，`./tools/run_sdd_mechanical.sh` 以非 0 退出。
@@ -236,3 +237,8 @@ CI 现在只跑 `skills/spec-organize/tests/` 下 30 个测试文件里的 3 个
 | 0.2 | 2026-12-25 | 按 design 里 agent 定的回答：IMPL-K、IMPL-L、IMPL-O、IMPL-P 不再等回答，IMPL-M、IMPL-N 不做 |
 | 0.3 | 2026-12-25 | IMPL-K、IMPL-L、IMPL-O、IMPL-P 已完成（PR #42） |
 | 0.4 | 2026-12-26 | 随 feature 移到 SDD 下并改名；IMPL-K 等处说的「顶层 feature」以当时的目录为准（SDD 的 ARD-DL） |
+| 0.4.1 | 2026-12-26 | IMPL-K、IMPL-L、IMPL-O 做完以后，把「现在」改成「做这个任务之前」 |
+| 0.4.2 | 2026-12-26 | IMPL-E 写明后来加的两个评测工具 |
+| 0.4.3 | 2026-12-26 | 解释审查案例、外部参照和 linked worktree；写明 TST-AN 测可读性运行 |
+| 0.4.4 | 2026-12-26 | IMPL-B：语义案例的执行器已写好（SDD 的 IMPL-Y） |
+| 0.4.5 | 2026-12-26 | IMPL-A：检查另一个仓库时读那个仓库的树（design 的 DSGN-C） |

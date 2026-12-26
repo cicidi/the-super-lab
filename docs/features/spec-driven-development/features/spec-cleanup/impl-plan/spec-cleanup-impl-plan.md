@@ -28,14 +28,14 @@ last_verified: 2026-12-14
 **状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
 
 **目标：** 写扫描脚本 `skills/spec-organize/spec_cleanup_scan.py`，只读。
-它接收仓库路径，按 design 的 DSGN-B 找文件，按 DSGN-C 算多旧，按 DSGN-D 在三处查引用（包括同名文件、目录和网页目录的规则），按 DSGN-E 和 DSGN-H 分类，按 DSGN-I 写出清单。
+它接收仓库路径，按 design 的 DSGN-B 找文件，按 DSGN-C 算多旧，按 DSGN-D 在三处查引用（包括同名文件、目录和网页目录的规则；网页目录是装着导出的网页和它的样式、图片的目录），按 DSGN-E 和 DSGN-H 分类，按 DSGN-I 写出清单。
 查 tracker 用 `gh`，仓库由参数给出，要把没关闭的 issue 读完；查不到时在清单开头写明。
 查引用的那部分写成执行脚本也能调用的函数，IMPL-B 要用它重新查。
 动手前确认一件事：安装脚本会把 skill 目录顶层的 `.py` 文件一起复制过去。
 
 **依赖：** 无。**挡住：** IMPL-B、IMPL-C、IMPL-E、IMPL-F。
 
-**Verify:** test-plan 的 TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG 通过。
+**Verify:** test-plan 的 TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG、TST-AL 通过。
 
 ## IMPL-B — 执行命令
 
@@ -91,7 +91,7 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 
 ## IMPL-F — 定时扫描
 
-**状态：** 进行中
+**状态：** 已完成 2026-12-26（cron 已挂上，TST-T 通过）
 
 **目标：** 把扫描命令挂到定时任务上。本机 cron，每月 1 日上午 9 点（design 的 DSGN-K）。合并、装好之后再挂上并跑 TST-T。
 定时任务里只能出现扫描命令。
@@ -105,7 +105,7 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 1. IMPL-A、IMPL-D（互不依赖，可以同时做）
 2. IMPL-B、IMPL-C（都等 IMPL-A，可以同时做）
 3. IMPL-E（等 IMPL-A、IMPL-B、IMPL-C）
-4. IMPL-F（等 IMPL-A；还要先答 QUES-E）
+4. IMPL-F（等 IMPL-A）
 
 ## Acceptance Criteria
 
@@ -122,3 +122,4 @@ the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有
 | 2026-12-12 | 初版：IMPL-A 到 IMPL-F（ARD-A 到 ARD-I） |
 | 2026-12-13 | 独立审查后：扫描和执行分成两个文件；IMPL-B 加终端确认、复查和裁剪；IMPL-E 由用户运行执行脚本；QUES-G 阻塞 IMPL-B |
 | 2026-12-13 | QUES-G 已定：IMPL-B 加回收目录和到期清空（ARD-J），不再阻塞 |
+| 2026-12-26 | IMPL-A 的 Verify 加上 TST-AL；执行顺序去掉已经定了的 QUES-E；解释网页目录 |

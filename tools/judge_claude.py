@@ -63,6 +63,15 @@ INDEX = ROOT / "docs/INDEX.md"
 _SDD_LINE = re.compile(r"spec-driven[- ]development|/spec-(?:write|review)-design\.md", re.IGNORECASE)
 
 
+# Without this the judge counts a row it cannot see as a missing one (BAD-A).
+INDEX_NOTE = (
+    "(EXCERPT: only the title, the rows about spec-driven-development and the rows of the spec-write and "
+    "spec-review designs are shown, and the line count is of these. Rows of its spec-checks sub-feature and "
+    "of every other feature exist but are left out: for those documents, a row you do not see here is "
+    "not evidence that a document is unlisted.)\n"
+)
+
+
 def index_sdd_lines(text: str) -> str:
     """Only the INDEX lines about SDD (plus the title), so another feature's row
     does not make SDD judgments stale. spec-checks is not in the corpus (ARD-DL)."""
@@ -79,6 +88,7 @@ def corpus() -> str:
         if p == INDEX:
             text = index_sdd_lines(text)
             lines = len(text.splitlines())  # only the kept lines, or another feature's row changes the header
+            text = INDEX_NOTE + text
         parts.append(f"\n===== FILE: {p.relative_to(ROOT)} ({lines} lines) =====\n{text}")
         if p.suffix == ".md":
             parts.append(figure_text(p, text))

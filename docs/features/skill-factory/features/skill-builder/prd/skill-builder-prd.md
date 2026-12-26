@@ -77,10 +77,15 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 **PRD-J 先改 spec。** 新建和修改 skill 都先写或先改它的 SDD spec，再动 SKILL.md；SKILL.md 里写明 spec 在哪。
 用户 2026-12-25 要求（会话 3614a260；[skill-factory 的 ARD-J](../../../decision-history/skill-factory-decision-history.md#ard-j)）。
 
+**PRD-K 导入前先读一遍。** 保存之前读完 `SKILL.md` 和随附的文件。发现往外发数据、运行下载来的代码、删文件或索要密钥的指令，就给用户看，问还要不要导入。
+用户不同意，什么都不存。用户没有提过这一条，是 agent 定的（design 的 QUES-B）。
+
+**PRD-L 导入时不写 spec。** 第一次用 edit 修改导入的 skill 时，再补上它的 spec。
+用户 2026-12-25：「skillBuilder import 的时候不用重新写spec 直接import 就行」（会话 3614a260，skill-factory 的 ARD-J）。
+
 ## Out of Scope
 
 运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。
-导入时是否审查 skill 内容的安全性，用户没有提过；agent 定为导入前先读一遍，有危险的指令就问用户（design 的 QUES-B）。
 
 ## Resources Needed
 
@@ -98,3 +103,4 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | 2026-12-25 | 新增 PRD-J：新建和修改 skill 先改 spec（skill-factory 的 ARD-J） |
 | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；PRD-A 的入口是 `/skill-builder` |
 | 2026-12-25 | Out of Scope：导入前先读一遍内容（design 的 QUES-B，agent 按用户「别再问我了」定） |
+| 2026-12-26 | 加 PRD-K（导入前先读一遍，原来写在 Out of Scope）和 PRD-L（导入时不写 spec）（tracker #156） |

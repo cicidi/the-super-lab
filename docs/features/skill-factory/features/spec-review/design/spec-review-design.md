@@ -40,9 +40,13 @@ last_verified: 2026-12-26
 | 产出 | 一张问题表，每个问题有严重度和修改建议，写成 `raw/review/` 下的一份报告（文档通过时也写）；一次只问用户一个问题 |
 | 不能做的事 | 直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题 |
 
-**DSGN-B 审查时读什么。** 除三份标准文件外，还读 `CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md` 和 `SPEC-SCOPE.md`（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)）。脚本能查的规则先跑 `tools/run_spec_checks.py`（PRD-A、PRD-B）。
+**DSGN-B 审查时读什么。** 除三份标准文件外，还读 `CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md` 和 `SPEC-SCOPE.md`（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)）。脚本能查的规则先跑 `run_spec_checks.py`（PRD-A、PRD-B），用 plugin 目录 `tools/` 下的那一份，在被审查的仓库里运行；那个仓库自己没有 `tools/` 时也用这一份（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。
 
-**DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。`skills/spec-review/tests/run_case_checks.py` 只查审查案例里脚本能查的那一半；读懂内容的那一半没有执行器（SDD 的 IMPL-Y），所以 PRD-B、PRD-D 和 PRD-F 的效果靠人看。提交说明里有没有审查一行由 git 钩子查（PRD-C）。
+**DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。`skills/spec-review/tests/run_case_checks.py` 只查审查案例里脚本能查的那一半；要读懂内容的那一半由人启动 `run_semantic_cases.py`，它跑本 skill 再判报告（SDD 的 IMPL-Y）。PRD-B、PRD-D 和 PRD-F 里案例没有覆盖的部分靠人看。提交说明里有没有审查一行由 git 钩子查（PRD-C）。
+
+**DSGN-D 版本号和决定之间的依赖。** 规则归 SDD（它的 ARD-DN、ARD-DO）。脚本查得出的（号的写法、有没有升高、哪些决定被点名）先由脚本查；审查的人再看两件事：升的那一段和改动的性质对不对得上；被点名的决定有没有人定过保留、改还是作废。两件都记为严重度 3。只是漏写一行「依赖」，算 NICE，严重度 2。严重度是 agent 定的。
+
+**DSGN-E 严重度 3 的门槛。** 一个问题至少要满足一条才算 3 级：违反 MUST 规则；两处说法不同；照着文档做的人会做错或做不下去。文档已经写明决定和理由，或已列为未决问题的，不再当作问题报；只是希望多写理由或细节的，算 2 级。
 
 ## Flow
 
@@ -128,6 +132,7 @@ flowchart TD
   read["严重度 3：引用原句，<br/>给出直白的改写"]
   mech["引用时带上检查 id 和路径"]
   l1["记为一个问题"]
+  deps["严重度 3：请人定<br/>保留、改还是作废"]
   done(["结束：只提修改建议；不悄悄改写 spec<br/>或代码；不动手改"])
   start --> research
   research -->|"是"| rNote
@@ -136,11 +141,12 @@ flowchart TD
   what -->|"违反了 SPEC-STANDARD 的一条 MUST 规则<br/>（reader HTML：没有划线开关，或者章、<br/>小节、条款用同一个字号）"| sevMust
   what -->|"违反了一条 NICE 规则"| nice
   what -->|"可读性：一个术语没有解释、术语表里<br/>也没有，或者有一节本科程序员读不懂"| read
-  what -->|"自洽：spec 违反了<br/>它自己的一条规则"| sevSelf
+  what -->|"自洽：spec 违反了它自己的一条规则，<br/>包括版本号升错了段"| sevSelf
   what -->|"parent initiative 的根目录缺 prd、design、<br/>decision-history、impl-plan、test-plan<br/>中的任何一篇"| sevParent
   what -->|"研究类 feature 违反了格式、<br/>一致性或证据的规则"| sevRes
   what -->|"缺 L1 内容，有不该出现的实现细节，<br/>或者关于当前实现的说法<br/>在代码里找不到依据"| l1
   what -->|"机械检查查出的<br/>一个问题"| mech
+  what -->|"decision_deps 点名的一条决定，<br/>还没有记处理结果"| deps
   sevMust --> done
   sevSelf --> done
   sevParent --> done
@@ -149,6 +155,7 @@ flowchart TD
   read --> done
   mech --> done
   l1 --> done
+  deps --> done
 ```
 
 ### Branch A：设计审查
@@ -210,7 +217,7 @@ flowchart TD
 flowchart TD
   start(["开始：Quick Scan：快速扫描"])
   q1["1. 读目标文档"]
-  mech[["运行机械检查：<br/>python3 tools/run_spec_checks.py<br/>对象是 docs/features/F/ 或被审查的文档树"]]
+  mech[["运行机械检查：<br/>run_spec_checks.py（DSGN-B）<br/>对象是 docs/features/F/ 或被审查的文档树"]]
   q2["2. 质疑每一个说法：假设成立吗？<br/>边界情况有没有覆盖？有没有忽略业界的<br/>其他做法？spec 守不守自己的规则？<br/>本科生能读懂每一节吗？"]
   q3["3. 上网找相反的证据或更好的做法<br/>（每个主要说法至少搜一次）"]
   q4["4. 按严重度标度给每个问题评 1 到 5 级<br/>（见 Branch A：Severity Gate 和提问一节）"]
@@ -404,6 +411,7 @@ flowchart TD
 
 - `skills/spec-organize/tests/test_skill_examples.py`：正文有四个例子，并引用 skill 契约（SDD 的 TST-S）。
 - `python3 skills/spec-review/tests/run_case_checks.py`：审查案例里机械的那一半（SDD 的 TST-H）。
+- `python3 skills/spec-review/tests/run_semantic_cases.py`：五个语义案例，要调用模型，由人启动（SDD 的 TST-H、TST-I）。
 - `python3 tools/check_skills.py skills/spec-review`：格式和 `Spec:` 一行。
 
 ## Out of Scope
@@ -443,3 +451,7 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 |------|--------|
 | 2026-12-26 | 初版：契约和流程图从 SDD 的 skill 契约搬来，流程图没有改 |
 | 2026-12-26 | 唱反调和挑战结论转给 devil-advocate，触发词跟着去掉（skill-factory 的 ARD-N） |
+| 2026-12-26 | DSGN-B：检查脚本用 plugin 里的那一份，在被审查的仓库里运行（SDD 的 ARD-DU） |
+| 2026-12-26 | 新增 DSGN-D：审查版本号升得对不对、被点名的决定有没有处理结果（SDD 的 ARD-DN、ARD-DO）；流程图加上这两种情况 |
+| 2026-12-26 | DSGN-B 写明被审查的仓库没有 `tools/` 时也用 plugin 里的那一份；DSGN-C 加上语义案例的执行器（SDD 的 IMPL-Y） |
+| 2026-12-26 | 新增 DSGN-E：严重度 3 的门槛；干净的范例上曾把已经写明的决定报成 3 级（SDD 的 TST-H） |

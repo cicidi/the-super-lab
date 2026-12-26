@@ -19,9 +19,15 @@ the results of tests (DSGN-E) needs no `Spec-Review:` line (ARD-DE); it still
 needs the `Tracker:` line. The gates check that the record exists, not
 that it is good.
 
+A third check only warns, its exit code is always 0 (ARD-DO):
+
+  deps     when a decision-history is staged, name the decisions that rest on one that
+           was struck or changed and whose appendix entry does not say what was decided
+
 Usage (called by tools/git-hooks/commit-msg):
   check_commit_gates.py tracker <commit-message-file>
   check_commit_gates.py review <commit-message-file>
+  check_commit_gates.py deps <commit-message-file>
 Bypass, only when the user says so: git commit --no-verify
 """
 
@@ -137,6 +143,15 @@ def check_review(root: Path, message: str) -> list[str]:
     return []
 
 
+def dependency_warnings(root: Path) -> list[str]:
+    if not any("decision-history" in doc.parts for doc in staged_spec_docs()):
+        return []
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/spec-organize/tests"))
+    from checks.decision_deps import check_staged_decision_deps
+
+    return [f"{f.path}: {f.message}" for f in check_staged_decision_deps(root)]
+
+
 def main(argv: list[str]) -> int:
     root = Path(_git("rev-parse", "--show-toplevel"))
     # A merge, cherry-pick or rebase in progress replays commits that already passed.
@@ -144,6 +159,13 @@ def main(argv: list[str]) -> int:
     for replay in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "rebase-merge", "rebase-apply"):
         if Path(_git("rev-parse", "--git-path", replay)).exists():
             return 0
+    if len(argv) == 3 and argv[1] == "deps":
+        warnings = dependency_warnings(root)
+        if warnings:
+            print("commit warning (ARD-DO): decisions to look at again; the commit goes through.", file=sys.stderr)
+        for line in warnings:
+            print(f"  {line}", file=sys.stderr)
+        return 0
     checks = {"tracker": check_tracker, "review": check_review}
     if len(argv) == 3 and argv[1] in checks:
         problems = checks[argv[1]](root, Path(argv[2]).read_text(encoding="utf-8"))

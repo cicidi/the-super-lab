@@ -31,7 +31,7 @@ The decisions are DSGN-A and DSGN-B under Design. 后来的决定和理由见[�
 细节在四个分篇里：
 
 - [spec 检查和 MUST 清单](spec-checks-design-rules.md)，DSGN-C 到 DSGN-I
-- [评测](spec-checks-design-evaluation.md)，DSGN-J 到 DSGN-Q
+- [评测](spec-checks-design-evaluation.md)，DSGN-J 到 DSGN-Q、DSGN-Y
 - [闸门和 CI](spec-checks-design-gates.md)，DSGN-R 到 DSGN-W
 - [范围、共同做法和风险](spec-checks-design-scope-and-risks.md)，DSGN-X
 
@@ -42,7 +42,7 @@ The decisions are DSGN-A and DSGN-B under Design. 后来的决定和理由见[�
 ### DSGN-B — Human+agent review
 
 A review record on every spec commit (PRD-B).
-`commit-msg` 钩子（git 在提交时自己运行的脚本）要求每个改 spec 的提交带一行 `Spec-Review:`，可以写 `skipped by user`。
+`commit-msg` 钩子（git 在提交时自己运行的脚本）要求每个改 spec 的提交带一行 `Spec-Review:`，写本仓库里审查报告的路径，或者 `skipped by user`；只改任务状态和测试结果的提交不用这一行。
 细节见[闸门分篇](spec-checks-design-gates.md)的 DSGN-S；PRD-B 按 QUES-J 改写过。
 
 ## Testing Decisions
@@ -82,7 +82,7 @@ Full mkdocs build in check runner
 | QUES-F | `eval.yaml` 的大多数键，以及环境变量 `SDD_EVAL_REPO`，没有任何干活的工具读（评测分篇的 DSGN-J）。是让工具去读这个文件，还是把文件减到只剩被读的部分？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：文件保持现状，它是印在报告里的说明，不驱动工具。只改掉说 `SDD_EVAL_REPO` 能覆盖 `target.repo` 的那句注释 | cicidi | no |
 | QUES-G | SDD 的 test-plan 说生成的 spec 放在以运行命名的分支上，报告放在 `reports/<run_id>.html`，`run_id` 是日期加分支名。工具把两样都写到 `skills/spec-organize/tests/runs/` 下，`run_id` 是 UTC 时间；手册又写了第三个目录。哪个对？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：以工具现在写的位置和 `run_id` 为准。SDD 的 test-plan 和手册在那边改。依据：默认路径上的报告，`check_eval_reports.py` 看不到 | cicidi | no |
 | QUES-H | CI 检查结论文件新不新鲜，不检查结论是不是通过。`score_eval.py` 要不要进机械闸门？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要进。闸门在最后加一条 `score_eval.py`，2026-12-25 运行它的退出码是 0。依据：按 commit `660a6b1`，所有结论都是通过 | cicidi | no |
-| QUES-I | SDD 的 test-plan 写的评测里，有几部分没有工具：四种有坑的输入（那里的 TST-F）、外部参照里有问题的那个快照（那里的 TST-T）、对照 `gold/v1/annotations.yaml` 打分、建评测分支。这些是要补的缺口，还是本来就留给人做？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：留给人做，不补工具。SDD 的 test-plan 在那边写明。依据：手册为第一项写了手工流程 | cicidi | no |
+| QUES-I | SDD 的 test-plan 写的评测里，有几部分没有工具：四种有坑的输入（那里的 TST-F）、外部参照里有问题的那个快照（那里的 TST-T）、对照 `gold/v1/annotations.yaml` 打分、建评测分支。这些是要补的缺口，还是本来就留给人做？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：后三项留给人做，不补工具；SDD 的 test-plan 在那边写明。第一项 2026-12-26 补了工具（agent 定，评测分篇的 DSGN-Y），因为 SDD 的 IMPL-E 要跑它 | cicidi | no |
 | QUES-J | PRD-B 要求文档标成 `final` 之前过一遍 spec-review。没有任何东西盯着这个变化；钩子要求的是每次改 spec 的提交带一条审查记录，而记录可以是 `skipped by user`。PRD-B 要不要改写成实际执行的那条规则？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：改写。PRD-B 写成钩子实际执行的规则 | cicidi | no |
 | QUES-K | test-plan 入口的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现。是写一个，还是把这个用例搬到 skill-factory？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：都不做。这两个 skill 归 skill-factory 规定，TST-C 标成不适用。依据：`check_skills.py` 只查格式 | cicidi | no |
 | QUES-L | 2026-12-25 用 GitHub 的 API 查到 `master` 没有分支保护，仓库也没有 ruleset，所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？ | 现状已查到（闸门分篇的 DSGN-V）；是不是有意的：UNKNOWN，要问 cicidi。留着：开分支保护要用仓库主人的账号改 GitHub 设置 | cicidi | no |
@@ -107,3 +107,5 @@ Full mkdocs build in check runner
 | 0.5 | 2026-12-25 | QUES-O：`tests/` 下是四个测试文件（`test_spec_publish.py` 已删除） |
 | 0.6 | 2026-12-25 | QUES-A 到 QUES-K 和 QUES-O 已定，QUES-L、QUES-M、QUES-N 写明为什么留着；DSGN-B 跟着 PRD-B 改。都是 agent 的选择，不是用户定的 |
 | 0.7 | 2026-12-26 | 从顶层 feature quality-automation 移到 SDD 下，改名 spec-checks；QUES-A 由用户重新定下（SDD 的 ARD-DL） |
+| 0.7.1 | 2026-12-26 | DSGN-B 跟上改过的 PRD-B |
+| 0.7.2 | 2026-12-26 | QUES-I：四种有坑的输入现在有工具（评测分篇的 DSGN-Y，agent 定）；目录加上 DSGN-Y |

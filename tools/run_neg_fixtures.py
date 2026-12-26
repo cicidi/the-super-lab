@@ -35,6 +35,8 @@ from checks.resolved_refs import check_resolved_refs  # noqa: E402
 from checks.diagram_steps import check_diagram_steps  # noqa: E402
 from checks.figures import check_figures  # noqa: E402
 from checks.figure_tree import check_figure_tree  # noqa: E402
+from checks.decision_deps import check_decision_deps  # noqa: E402
+from checks.wording import check_wording  # noqa: E402
 
 # neg folder name → (expected check id, runner)
 CASES: list[tuple[str, str, object]] = [
@@ -66,11 +68,15 @@ CASES: list[tuple[str, str, object]] = [
     ("stale-section-ref", "section_refs", check_section_refs),
     ("bad-tracker-counts", "counts", check_counts),
     ("stale-question-status", "resolved_refs", check_resolved_refs),
+    ("stale-question-status-table", "resolved_refs", check_resolved_refs),
     ("diagram-step-mismatch", "diagram_steps", check_diagram_steps),
     ("figures/missing", "figures", check_figures),
     ("figures/badname", "figures", check_figures),
     ("figures/script", "figures", check_figures),
     ("figures/orphan", "figure_tree", check_figure_tree),
+    ("bad-change-log-version", "change_log", check_change_log),
+    ("bad-wording", "wording", check_wording),
+    ("decision-deps", "decision_deps", check_decision_deps),
 ]
 
 
@@ -78,7 +84,7 @@ def _run_case(name: str, check: str, fn) -> list:
     base = FIX / name
     if not base.is_dir():
         return [f"missing fixture dir {name}"]
-    if fn is check_paired_html or fn is check_figure_tree:
+    if fn in (check_paired_html, check_figure_tree, check_wording, check_decision_deps):
         findings = fn(base)
         return [] if any(f.check == check for f in findings) else [f"{name}: no {check} finding"]
     if fn is check_index_book:

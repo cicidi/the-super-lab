@@ -71,6 +71,7 @@ README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
+SKILL.md 里给出做完时状态行的原样写法：缺日期，或者把日期写进括号里，检查脚本 `marks.py` 会报错。
 
 ## Flow
 
@@ -389,3 +390,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-25 | QUES-F 已定：Jira 上也用 spec-ticket 的操作，不再手工做；Flow 三张图照改（spec-ticket 的 ARD-W） |
 | 2026-12-25 | QUES-A 到 QUES-D 早已回答，答案前标上「已定」；QUES-E 按 walter-worker 的 commit `9261347` 重新核对，仍留着；分篇里 Jira 一行按 QUES-F 改（agent 核对，没有新的决定） |
 | 2026-12-25 | QUES-E 已定：hook 改读本机 tracker 目录，改动在 cicidi/walter-worker#167 |
+| 2026-12-26 | DSGN-K：SKILL.md 给出状态行的原样写法（skill-factory 的 TST-X 第一次跑，写出的格式不对） |

@@ -65,7 +65,7 @@ Phase 1 遇到音频时，用 `transcribe-audio` 转文字（ARD-P）。
 对 Goal 没有帮助的单元在这里标出来，由用户决定留还是删；语气或覆盖不合格时改好再展示一次。
 
 **DSGN-E Phase 4 资源生成，检查点 3。** 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（PRD-E）。
-这些脚本不读 `spec.json`，只读自己的 `metadata.json`。所以先把视频单元写成一段 idea 交给 `gen_narrative.py` 和 `gen_scenes.py`，再逐个场景和 spec 核对，改对以后才生成图片。
+这些脚本不读 `spec.json`，只读自己的 `metadata.json`。所以先把视频单元写成一段 idea 交给 `gen_narrative.py` 和 `gen_scenes.py`，再逐个场景和 spec 核对，改对以后才生成图片（PRD-O）。
 模板的场景数是固定的（现有两个模板都是 6 个），和视频单元数对不上时，由用户定哪些单元合并、哪些场景跳过。
 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（PRD-G、ARD-Q）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。
 能并行的都并行（PRD-F）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（PRD-L）。
@@ -690,3 +690,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 2026-12-25 | agent-job-tracker#94：DSGN-G 和 Phase 6 的图改为只记下该回的阶段，回不回在检查点 4 定（ARD-E）；`SKILL.md` 的 Quality Gates 按 DSGN-I 改成每个阶段一条；新增 QUES-H、QUES-I |
 | 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-C、E、F、G、H、I 已定；DSGN-A 到 H、J 和 `SKILL.md` 同步改，PRD-N 加注 |
 | 2026-12-25 | DSGN-E 和 Phase 4 的图写明 hvg 脚本不读 `spec.json`，怎么把视频单元交给它们、生成图片前怎么核对；单张图只有属于已有场景时才跑脚本。对着 hvg 的 `scripts/` 读出来的，没有付费跑过；`SKILL.md` 同步改（agent 定） |
+| 2026-12-26 | DSGN-E 引用新的 PRD-O |

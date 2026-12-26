@@ -60,7 +60,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | P0 | PRD-A、PRD-B、PRD-E、PRD-G、PRD-J、PRD-L、PRD-O |
 | P1 | PRD-C、PRD-F、PRD-I、PRD-K、PRD-N、PRD-P |
 | P2 | PRD-D |
-| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U、PRD-V |
+| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U、PRD-V、PRD-W、PRD-X |
 
 ### skill 的一生
 
@@ -79,7 +79,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 
 **PRD-F 命名。** 名字全小写、用连字符连接，说明做什么事，不用笼统的词。`name` 字段和文件夹名一致。导入的 skill 保留原名。
 
-**PRD-G 配置和隐私。** 密钥和个人信息不写进 skill 文件夹，放在 `~/.person_info.md` 或环境变量里。
+**PRD-G 配置和隐私。** 密钥和个人信息不写进 skill 文件夹，放在 `~/.person_info.md` 或环境变量里。只在某一台机器上成立的路径也不写进去，放在本机的配置文件或环境变量里，运行时再读。
 
 **PRD-H 可以整个搬走。** 除了一个读得懂 `SKILL.md` 的 agent，skill 不要求别的运行环境。确实需要外部工具（例如 Playwright、Whisper）时，在 `SKILL.md` 里写明。
 
@@ -88,6 +88,8 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 **PRD-I 从纠正中学习。** 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 `CLAUDE.md` 的预防规则。
 
 **PRD-J 自动检查。** 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。改到 skill 的 pull request 都自动跑。
+`SKILL.md` 旁边的方法文件（把一种做法单独写成的 `.md` 文件）也要查。
+每个 skill 还要查：有没有写明 spec 在哪，那个文件存不存在，里面有没有流程图一节。导入的 skill 还没有 spec 时例外。
 
 **PRD-K 帮助测试的 skill。** 工厂里有帮助别的工作做测试的 skill，供其他 skill 调用。
 
@@ -114,6 +116,12 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 **PRD-U 收进常用的本地 skill。** 一个只在本机的 skill 被调用超过 10 次，就收进 `personal-skills/`（用户 2026-07-24，会话 71979623）。
 
 **PRD-V 名字带出处。** 在支持的工具里，skill 的名字前面带着它所属的包名，看得出是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。
+
+**PRD-W 装成插件后仍找得到文件。** 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。
+skill 引用自己文件夹以外的文件时，从插件的根目录写起（`${CLAUDE_PLUGIN_ROOT}/…`），不用 `../` 这样的相对路径。
+
+**PRD-X 每个分支都写明怎么走。** skill 里每个判断的每个分支，都要写明接下来做什么。
+画流程图时发现没写的，先标「没有写」，不猜；规则补进 skill 以后，图里不再留这个标记（design 的 QUES-K）。
 
 ## Out of Scope
 
@@ -153,6 +161,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | F11 格式校验 | PRD-J | N6 每个 skill 的 CHANGELOG | 划掉 |
 
 PRD-Q、PRD-R、PRD-S、PRD-U、PRD-V 是用户后来提出的，旧版没有。
+PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有。
 
 ## Change Log
 
@@ -165,3 +174,4 @@ PRD-Q、PRD-R、PRD-S、PRD-U、PRD-V 是用户后来提出的，旧版没有。
 | 2026-12-13 | 按现在的实现重写：改用 PRD-A 到 PRD-U，加 4 条用户后来提出的需求，划掉不再成立的几条（ARD-F） |
 | 2026-12-14 | PRD-C：导入的放在 `import-skills/`，没有许可证的不导入（ARD-G） |
 | 2026-12-25 | 新增 PRD-V：名字带出处（ARD-I） |
+| 2026-12-26 | 加 PRD-W（装成插件后仍找得到文件）、PRD-X（每个分支都写明怎么走）；PRD-G 加上本机路径；PRD-J 加上方法文件、spec 位置和流程图（tracker #156） |

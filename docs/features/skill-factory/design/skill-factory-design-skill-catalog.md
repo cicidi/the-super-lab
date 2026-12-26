@@ -152,7 +152,7 @@ create-video-workflow 把研究文档变成演示、视频或网站，分 7 个�
 youtube-summarize 自带一套 Whisper 转写和 easyocr 截图识别，不调用 transcribe-audio 和 pic-to-txt，所以功能重复（DSGN-AS）。
 youtube-research-pipeline 的第 0 步调用 pic-to-txt 的 `ocr.py`。它的第 1 步派 3 个子 agent 查资料，这些是它自己的，不是 research。
 video-production-pip-style 是一份手工指南，只在配套资源里列出 youtube-research-pipeline 和 pic-to-txt。
-create-video-workflow 用的脚本在另一个仓库里，怎么接到新的项目目录还没有定，这是一个阻塞问题（create-video-workflow 的 QUES-G）。
+create-video-workflow 用的脚本在另一个仓库里，接到新的项目目录时用一个运行文件夹，两个仓库都不改（create-video-workflow 的 QUES-G 已定）。
 把 youtube-summarize 和 youtube-research-pipeline 合成一个 `/youtube` 的提议，2026-08-02 被推迟（youtube-summarize 的 QUES-B）。
 
 ```mermaid
@@ -239,3 +239,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 2026-12-25 | 几处「还没有定」的说法跟上各 skill 已定的回答（agent 定） |
 | 2026-12-26 | spec-write、spec-review 链到各自的 spec；DSGN-AH、DSGN-AI 链到两条 skill 链；research 的 spec 目录改名（ARD-M） |
 | 2026-12-26 | 目录加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O），仍是 26 个 |
+| 2026-12-26 | create-video-workflow 的 QUES-G 已定，正文跟上 |

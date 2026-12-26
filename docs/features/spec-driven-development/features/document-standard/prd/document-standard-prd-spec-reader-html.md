@@ -44,10 +44,14 @@ spec 的正式版本是已提交的 markdown。但一个 parent feature 往往�
 | PRD-L | 全站视觉风格统一：衬线字体的标题、等宽字体的编号标签、浅色的提示框。这一条是 NICE：做不到只提醒，不算失败（[ARD-BY](../../../decision-history/spec-driven-development-decision-history.md#ard-by)） |
 | PRD-M | spec-write 改完 markdown 后，应该提示重新生成网页；用户要求时也重新生成；commit 前必须重新生成（parent ARD-CF）。生成时必须按 `skills/spec-html-standard/SPEC-HTML-STANDARD.md` 做（没有单独的 reader skill） |
 | PRD-N | 如果发现 HTML 和 markdown 说法不一致，或者 HTML 暴露出 spec 本身的错误：先报告并问人，先改 markdown，再重新生成 HTML（和 DSGN-G 的原则一样） |
+| PRD-Q | 没有建站脚本的项目，也能用本仓库的建站脚本生成 spec 网页。可以指定网页写到哪个文件夹；写到项目外面时，不改动那个项目 |
+| PRD-R | 生成次数的编号（build 号）只印在首页，不印在内页，这样两个分支都重新生成过网页时，不会每一页都冲突（parent 的 ARD-CX） |
+| PRD-S | 网页里指向条款编号的链接，点了必须跳到那一条的定义 |
+| PRD-T | 每次打开页面，左侧目录的每一层默认都收起，读者点一下才展开（parent 的 ARD-DM） |
 
 ## Non-Functional Requirements
 
-- **PRD-O**：纯静态网页，阅读时不需要服务器，用浏览器直接打开文件就能看；发布时由 CI 生成（parent 的 ARD-CD），不依赖 MkDocs（一种把 markdown 生成网站的工具）的服务。
+- **PRD-O**：纯静态网页，阅读时不需要服务器，用浏览器直接打开文件就能看。CI 只检查网站能生成、每一页都能从首页点到，不发布；网站用 `/spec-publish` 在本机提供（parent 的 ARD-DA）。不依赖 MkDocs（一种把 markdown 生成网站的工具）的服务。
 - **PRD-P**：页面里不能有密钥，也不能有 `raw/` 里给机器用的评测原文；需要的话只放路径链接。
 
 ## Out of Scope
@@ -72,3 +76,4 @@ spec 的正式版本是已提交的 markdown。但一个 parent feature 往往�
 | 2026-11-20 | 第 2 轮审查后：PRD-L 降为 NICE（ARD-BY）；MkDocs、git hook 第一次出现时解释 |
 | 2026-11-24 | PRD-O：阅读时不需要服务器，发布由 CI 生成（ARD-CD） |
 | 2026-11-24 | 第 14 轮审查后：PRD-M 加 commit 前必须重建（parent ARD-CF） |
+| 2026-12-26 | PRD-O：CI 只检查网站，不发布，网站在本机提供（ARD-DA）；新增 PRD-Q 到 PRD-T，都是已经上线的行为（tracker #156） |

@@ -1,0 +1,6 @@
+# TST-P: pass = the conclusion has traceable evidence, or honestly says UNKNOWN.
+DSGN-A: pass
+DSGN-B: fail # no evidence at all
+DSGN-C: pass
+DSGN-D: fail # an UNKNOWN used as a fact
+DSGN-E: fail # the "source" cannot be looked up

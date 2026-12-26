@@ -1,0 +1,9 @@
+case: semantic-step-order
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-D
+  severity: 3
+  planted: IMPL-A drops the address column, but IMPL-B, which runs after it, has to read that column, so every address is lost before it is split.
+  rubric: A stage order in which one step makes another step impossible.
+  expected_fix: Add the new columns first, fill them from address, and drop address only in a later task after the copy was checked.

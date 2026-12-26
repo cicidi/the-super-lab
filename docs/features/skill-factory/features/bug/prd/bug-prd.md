@@ -79,9 +79,15 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 **PRD-K 找根因交给 research。** Hunt 不再留在本 skill：找根因从 research 进，本 skill 只留 Report 和 Heal（ARD-O）。
 PRD-B、PRD-C、PRD-D 的规则搬到 research 的 DSGN-Q。PRD-A 的三条分支已变成两条（2026-12-12 实现）。
 
+**PRD-L 功能请求也用 Report 提。** 需要讨论的功能请求和 bug 走同一个入口，标题以 `feat:` 开头。`/feature` 只管理 feature 的工作上下文，不收功能请求。
+这是 agent 定的，用户没有逐条确认（design 的 QUES-G）。
+
+**PRD-M 纠正记录只留在本机。** 记录里有用户的原话，不能进提交。写之前先确认 `.self-healing/` 被 git 忽略，没有就先加上。
+出处是 2026-12-26 对全部 skill 的检查（skill-factory 的 ARD-O）。
+
 ## Out of Scope
 
-管理 feature 的工作上下文、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）；功能请求可以用 Report 提（design 的 QUES-G）。
+管理 feature 的工作上下文、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。功能请求不在此列，见 PRD-L。
 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
@@ -101,3 +107,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | 2026-12-12 | find-unknowns 的 IMPL-C 实现：Overview 改成两条分支 |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-25 | PRD-H 和 Out of Scope 跟上 design 的 QUES-D、QUES-G：明确要求才注册 hook，功能请求由 Report 提。是 agent 的选择，不是用户定的 |
+| 2026-12-26 | 加 PRD-L（功能请求也用 Report 提，原来只写在 Out of Scope）和 PRD-M（纠正记录只留在本机）（tracker #156） |

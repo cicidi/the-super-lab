@@ -80,6 +80,15 @@ MkDocs 是把一组 markdown 生成静态网站的工具，生成的网站可放
 commit 43cb1ef（18:39）给 SKILL.md 加了流水线图，最后一步是 auto-tdd。
 详见 [implement 的 ARD-B](../../implement/decision-history/implement-decision-history.md#ard-b)。
 
+**PRD-M 没有思路时再访谈一轮。** 没有打开着的 brief、路线还不清楚、也说不出下一个问题时，再和用户做一轮大范围的访谈。
+用户 2026-12-25：「再做一轮大范围的访谈」（design 的 QUES-J）。访谈也没找出新的事，就停下问用户，这半句是 agent 补的。
+
+**PRD-N 点名的 skill 不存在时要说明。** 用户点名用某个 skill 来替代，而项目里没有它时，说明没有，再问一次，不自己改用默认的。
+用户 2026-12-25：「告诉我没有这个 skill，再问一次」（design 的 QUES-I）。
+
+**PRD-O 不认识的工单系统停下问。** 仓库没有写明工单系统怎么操作时，GitHub 照已有的做法，别的系统停下问用户。
+用户 2026-12-25：「GitHub 就照已有的做法，别的系统停下问我」（design 的 QUES-H）。本地文件也照已有的写法，这是 agent 补的。
+
 ## Out of Scope
 
 wayfinder 不做执行。用户问"so wayfinder is just assign the work , but not do the work?"（14:46）；SKILL.md 的 Plan, don't do 一节确认这点。
@@ -97,3 +106,4 @@ to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入�
 |------|--------|
 | 2026-11-24 | 初版：从过去的对话和提交记录反推 wayfinder 的 PRD |
 | 2026-11-24 | PRD-G 补一句现状：母工单由 spec-ticket 建（ARD-L） |
+| 2026-12-26 | 加 PRD-M、PRD-N、PRD-O：用户 2026-12-25 定下的三个分支（tracker #156） |
