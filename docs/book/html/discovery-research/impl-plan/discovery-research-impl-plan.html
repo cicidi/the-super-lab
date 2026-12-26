@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery &amp; Research Skills — 实现计划 · impl-plan · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/discovery-research-prd.html"><span class="tree-ord">1</span>Discovery &amp; Research Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/discovery-research-decision-history.html"><span class="tree-ord">2</span>Discovery &amp; Research Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../design/discovery-research-design.html"><span class="tree-ord">3</span>Discovery &amp; Research Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/discovery-research-design-skill-chain.html">Discovery &amp; Research Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="discovery-research-impl-plan.html" aria-current="page"><span class="tree-ord">4</span>Discovery &amp; Research Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/discovery-research-test-plan.html"><span class="tree-ord">5</span>Discovery &amp; Research — Test Plan</a></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>discovery-research</span> / <span>impl-plan</span> / <span>Discovery &amp; Research Skills — 实现计划</span></nav>
+    <article class="doc" data-doc="discovery-research/impl-plan/discovery-research-impl-plan">
+      <header class="doc-head">
+        <p class="eyebrow">discovery-research</p>
+        <h1>Discovery &amp; Research Skills — 实现计划</h1>
+        <p class="source">Canonical: docs/features/discovery-research/impl-plan/discovery-research-impl-plan.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="discovery--research-skills--实现计划">Discovery &amp; Research Skills — 实现计划</h2>
+<p>本计划是 skill 上线以后补写的。 <a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-D">IMPL-D</a> 各记一个已经存在的 skill：它依赖谁，挡住谁，用什么检查证明它在。<a class="id-ref" href="#IMPL-E">IMPL-E</a> 和 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 是 2026-12-25 核对时发现还没做的事。 skill 之间按什么顺序交接，见 design 的分篇 <a href="../design/discovery-research-design-skill-chain.html">skill 链</a>；需求见 <a href="../prd/discovery-research-prd.html">PRD</a>。</p>
+<p>skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。 tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就是一条带编号、可以评论和关闭的记录。 已完成的任务，状态一行写的日期和提交，是这个 skill 最近一次改变它在链上的做法的那次提交；更早的提交写在任务的正文里。 状态是已完成的任务，spec-ticket 这个 skill 不为它开工单（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的第 4 步）。</p>
+<h3 id="global-constraints">Global Constraints</h3>
+<ul>
+<li>本 feature 没有自己的代码。每个单元是一个 skill 目录。一个 skill 内部怎么工作，规格在 <code>docs/features/skill-factory/features/</code> 下它自己的子 feature 里。</li>
+<li>改一个 skill，先改那里的 design 和它的 Flow 一节，再改 <code>SKILL.md</code>（<a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-j">skill-factory 的 ARD-J</a>）。这样的改动不写进本计划。</li>
+<li>改完 skill 运行 <code>python3 tools/check_skills.py</code>，报告 0 处问题才提交（<a href="../../../../../README.md"><code>README.md</code></a> 的 Testing 一节）。</li>
+<li>仓库是公开的，skill 和规格里都不写个人数据（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Prohibited 一节）。</li>
+</ul>
+<h3 id="acceptance-criteria">Acceptance Criteria</h3>
+<ul>
+<li>每个已完成任务的 Verify 仍然成立。<a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-D">IMPL-D</a> 的 Verify 在 2026-12-25、提交 <code>660a6b1</code> 上都运行过，结果写在各任务里。</li>
+<li><a class="id-ref" href="#IMPL-E">IMPL-E</a> 和 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 各自做完，或者由用户决定不做。</li>
+<li>本 feature 的<a href="../design/discovery-research-design-skill-chain.html#open-questions">未决问题清单</a>里没有 Blocking 写 yes 的问题。2026-12-25 时没有。</li>
+</ul>
+<h3 id="execution-order">Execution order</h3>
+<p><a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-D">IMPL-D</a> 已经完成。没做的两项里先做 <a class="id-ref" href="#IMPL-E">IMPL-E</a>，因为 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 要给需求补测试用例，而 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 可能改这些需求和它们的编号。</p>
+<h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — research：查清楚一件事的唯一入口</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（提交 <code>d7093e0</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-D">IMPL-D</a></p>
+<p>research 是一份 <code>SKILL.md</code> 加六份方法文件，它自己判断用户要什么，再选一种方法（design 的 <a class="id-ref" href="../design/discovery-research-design-skill-chain.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#DSGN-E">DSGN-E</a>）。 六份方法文件和入口是 2026-12-12 写成的（提交 <code>5111f0c</code>、<code>cd25591</code>）；同一天删掉了 grilling 和 grill-with-docs 两个 skill，它们的内容并进访谈方法（提交 <code>a202117</code>）。 2026-12-14 起，找根因的报告存到 feature 的 <code>report/</code> 目录（提交 <code>d7093e0</code>）。 它的规格在子 feature <a href="../../skill-factory/features/find-unknowns/design/find-unknowns-design.html">find-unknowns</a> 里。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/check_skills.py skills/research</code> 报告 0 处问题；<code>skills/research/</code> 下有 <a href="../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>、<a href="../../../../../skills/research/COMPARE.md"><code>COMPARE.md</code></a>、<a href="../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>、<a href="../../../../../skills/research/LOOKUP.md"><code>LOOKUP.md</code></a>、<a href="../../../../../skills/research/QUIZ.md"><code>QUIZ.md</code></a>、<a href="../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a> 六份方法文件；<code>skills/</code> 下没有 <code>grilling</code> 和 <code>grill-with-docs</code> 两个目录。2026-12-25 三项都成立。</p>
+<h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — domain-modeling：把定下来的术语写进术语表</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（提交 <code>4311c42</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-D">IMPL-D</a></p>
+<p>访谈时在旁边运行，把定下来的术语当场写进 <code>CONTEXT.md</code>（design 的 <a class="id-ref" href="../design/discovery-research-design-skill-chain.html#DSGN-D">DSGN-D</a> 第 2 步）。 它在 2026-08-02 从 mattpocock/skills 导入（提交 <code>f6255af</code>），2026-12-14 搬到 <code>import-skills/</code>，带上原作者的许可文件（提交 <code>4311c42</code>）。 它的规格在子 feature <a href="../../skill-factory/features/domain-modeling/design/domain-modeling-design.html">domain-modeling</a> 里。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/check_skills.py import-skills/domain-modeling</code> 报告 0 处问题；这项检查包括它链接的 <a href="../../../../../import-skills/domain-modeling/CONTEXT-FORMAT.md"><code>CONTEXT-FORMAT.md</code></a> 和 <a href="../../../../../import-skills/domain-modeling/ADR-FORMAT.md"><code>ADR-FORMAT.md</code></a> 两份格式文件存在，以及目录里有 <code>LICENSE</code>。2026-12-25 成立。</p>
+<h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — prototype：用完就丢的原型</h3>
+<p><strong>状态：</strong> 已完成 2026-12-14（提交 <code>4311c42</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-D">IMPL-D</a></p>
+<p>写一段用完就丢的代码，回答一个设计问题（design 的 <a class="id-ref" href="../design/discovery-research-design-skill-chain.html#DSGN-D">DSGN-D</a> 第 5 步）。 它在 2026-08-02 导入（提交 <code>78242fa</code>）；它链接的两份说明 <a href="../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 在 2026-11-24 补导（提交 <code>85604c5</code>）；2026-12-14 搬到 <code>import-skills/</code>（提交 <code>4311c42</code>）。 它的规格在子 feature <a href="../../skill-factory/features/prototype/design/prototype-design.html">prototype</a> 里。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/check_skills.py import-skills/prototype</code> 报告 0 处问题；这项检查包括 <a href="../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 存在。2026-12-25 成立。</p>
+<h3 id="IMPL-D"><a id="impl-d"></a><a class="id-ref" href="#IMPL-D">IMPL-D</a> — wayfinder：画地图，把 brief 分给别的 skill</h3>
+<p><strong>状态：</strong> 已完成 2026-12-25（提交 <code>18ba336</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> <strong>挡住：</strong> 无</p>
+<p>wayfinder 把大任务画成 tracker 上的一张地图，把一个个要定的问题（brief）分给 research、domain-modeling 和 prototype 去解决，最后把结论交给 spec-ingest（design 的 <a class="id-ref" href="../design/discovery-research-design-skill-chain.html#DSGN-D">DSGN-D</a>、<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#DSGN-G">DSGN-G</a>）。 它在 2026-08-02 导入并改写（提交 <code>7c11a7b</code>）。之后和这条链有关的改动有五次。 2026-12-07，地图和 brief 搬到私有 tracker（提交 <code>4d23576</code>）。 2026-12-12，访谈和查资料两个接口改用 research（提交 <code>7d6b846</code>）。 2026-12-14，搬到 <code>import-skills/</code>（提交 <code>4311c42</code>）。 2026-12-16，tracker 先问 <code>coworker tracker resolve</code>，issue 带 host 标签，本地 tracker 搬到仓库外（提交 <code>49686d9</code>）。 2026-12-25，它成为单独的包 <code>mattpocock-skills</code> 里的 skill，提到别的包的文件时不再用路径（提交 <code>18ba336</code>）。 它的规格在子 feature <a href="../../skill-factory/features/wayfinder/design/wayfinder-design.html">wayfinder</a> 里。</p>
+<p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/check_skills.py import-skills/wayfinder</code> 报告 0 处问题；<code>python3 -m pytest -q skills/spec-organize/tests/test_tst_aa_wayfinder.py skills/spec-organize/tests/test_tst_af_tracker.py</code> 全部通过。2026-12-25 成立：0 处问题，10 个测试通过。</p>
+<h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 补齐 PRD 和 skill 之间的差距</h3>
+<p><strong>状态：</strong> 未开始 <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a></p>
+<p>核对时发现 PRD 和 skill 有三处对不上，各记成一个未决问题：<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#QUES-A">QUES-A</a>（PRD-F1 写的事 wayfinder 不做），<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#QUES-B">QUES-B</a>（PRD 写的目录过时了，也没有提 prototype），<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#QUES-C">QUES-C</a>（PRD-N1 现在指什么不清楚）。 用户回答这三个问题以后，用 spec-write 把 PRD 改成和回答一致。 PRD 里还有一处不符合标准：<code>PRD-F1</code> 到 <code>PRD-F4</code> 和 <code>PRD-N1</code> 这五个编号带数字，而标准要求编号只用字母（<a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 的 IDs 一节）。改编号时留一张旧编号对新编号的表。</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../design/discovery-research-design-skill-chain.html#QUES-A">QUES-A</a>、<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#QUES-B">QUES-B</a>、<a class="id-ref" href="../design/discovery-research-design-skill-chain.html#QUES-C">QUES-C</a> 在未决问题清单里都有用户的回答；PRD 里它们点到的行和回答一致；PRD 的编号都只用字母，并有旧编号对新编号的表。</p>
+<h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 把 test plan 补到标准要求</h3>
+<p><strong>状态：</strong> 未开始 <strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a> <strong>挡住：</strong> 无</p>
+<p><a href="../test-plan/discovery-research-test-plan.html">test plan</a> 现在有四处不够。 第一，它没有 <code>## Traceability</code> 一节，三个用例也没有写各自覆盖哪条需求。 第二，用例没有 <code>结果</code> 一列。 第三，按 design 的「需求对照」，<a class="id-ref" href="../prd/discovery-research-prd.html#PRD-B">PRD-B</a>、PRD-F1、PRD-F2、PRD-F4、PRD-N1 五条需求没有用例。 第四，有两处写的是旧的情况：<a class="id-ref" href="../test-plan/discovery-research-test-plan.html#TST-B">TST-B</a> 还提到 grill，它已经并入 research；通过标准一节说的安装位置，现在由 skill-factory 的 test plan 检查。 这个任务补上 Traceability 表和结果一列，让每个用例写明覆盖的需求和跑它的自动测试（或者手工步骤），给没有用例的需求各补一个用例或写明理由，并改掉那两处旧的说法。</p>
+<p class="impl-verify"><strong>Verify:</strong> test plan 有 <code>## Traceability</code> 一节，列出 PRD 的全部需求编号；每个用例写明覆盖的需求和怎么跑，并有 <code>结果</code>；<code>python3 tools/run_spec_checks.py docs/features/discovery-research</code> 报告 0 处问题。</p>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-12</td>
+<td>初版草稿（没有提交）：按提交 <code>6fd1f3c</code> 记下六个已上线的 skill 和三项没做的任务</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>按提交 <code>660a6b1</code> 核对后改写：grilling 和 grill-with-docs 两项去掉，因为这两个 skill 已并入 research；已完成的任务写上日期、提交和当天运行 Verify 的结果；去掉「research 重新设计合并后再核对」一项，这次核对已经做了</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../design/discovery-research-design-skill-chain.html"><span class="label">Previous</span>Discovery &amp; Research Skills — skill 链（Design 分篇）</a><a class="next" href="../test-plan/discovery-research-test-plan.html"><span class="label">Next</span>Discovery &amp; Research — Test Plan</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

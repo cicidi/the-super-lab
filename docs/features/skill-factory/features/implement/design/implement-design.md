@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-25
 ---
 
 # implement — 按 spec 和 ticket 实现
@@ -33,6 +33,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 触发词是 implement、build、implement tickets；`compatibility` 写的是 claude-code 和 opencode。
 正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`，审查先交给 `/matt-code-review`；分类规则交给 spec-organize 的两份参考文件。
 仓库版改过以后，要等合并进 master、再更新安装，装出去的副本才同步。
+在 Claude Code 里它属于 `mattpocock-skills` 这个 plugin，和 the-super-lab 自己的 skill 不在一个 plugin 里（skill-factory 的 ARD-I，见[分篇](../../../design/skill-factory-design-namespace.md)）。
 
 ## Design
 
@@ -41,7 +42,7 @@ spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket �
 
 **DSGN-B 动手前先分类。** 先判断这次改动是行为改动还是只改实现（PRD-F）。
 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。
-SKILL.md 指向 `skills/spec-organize/` 下的 `CONTENT-PRIORITY.md` 和 `AUTHORITY-BY-CONCERN.md`（QUES-A）。
+SKILL.md 按 skill 名和文件名指向 spec-organize 的 `CONTENT-PRIORITY.md` 和 `AUTHORITY-BY-CONCERN.md`，不写路径，因为两个 skill 不在一个 plugin 里（commit 18ba336，QUES-A）。
 要改 spec 时，用 `/spec-write` 去改。
 
 **DSGN-C 在约定的接入点做 TDD。** TDD 指先写一个会失败的测试，再写刚好让它通过的代码（PRD-C）。
@@ -67,6 +68,7 @@ implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 a
 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
 **DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领，做完关闭；停下前、PR 合并后、放弃分支时用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
+两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
 
@@ -316,7 +318,8 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集，`import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
+本 skill 没有评测集。自动测试只有一个查文字的：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的五句话（见分篇 ticket 状态的 DSGN-J-C）。
+`import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。
 
 ## Out of Scope
@@ -344,7 +347,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 
 | 风险 | 缓解 |
 |---|---|
-| 分类规则的两个路径失效，agent 读不到规则就跳过分类 | 已改成 `skills/spec-organize/` 下的现有路径（QUES-A） |
+| 分类规则的两个路径失效，agent 读不到规则就跳过分类 | 已改成按 skill 名和文件名引用 spec-organize 的两份文件（QUES-A） |
 | 调用 `/tdd` 找不到 skill，TDD 一步被省掉 | 已改为转调 auto-tdd（ARD-F） |
 | 审查用的不是用户首选的 `matt-code-review` | 已写明先用 matt-code-review，没有再用通用的（ARD-G） |
 
@@ -352,10 +355,11 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | Skill Dependencies 里的 `doc-organize/` 路径要改成 `spec-organize/` 吗（PRD-F）？ | 已改为 `skills/spec-organize/` 下的路径；改 spec 用 spec-write | cicidi | no |
+| QUES-A | Skill Dependencies 里的 `doc-organize/` 路径要改成 `spec-organize/` 吗（PRD-F）？ | 已改为 spec-organize；现在按 skill 名和文件名引用，不写路径（commit 18ba336）；改 spec 用 spec-write | cicidi | no |
 | QUES-B | `/tdd` 要改成 auto-tdd 吗（PRD-C、PRD-D）？ | 是，已改为 `/auto-tdd`（ARD-F） | cicidi | no |
 | QUES-C | `/code-review` 指哪一个（PRD-E）？ | 先用 matt-code-review，没装再用通用的 `/code-review`（ARD-G） | cicidi | no |
 | QUES-D | 用户说替代是 auto-tdd 后，implement 该删除、改成转调 auto-tdd，还是加一个可替换的 build 接口（PRD-D）？ | 改成转调 auto-tdd，implement 保留（ARD-F） | cicidi | no |
+| QUES-E | walter-worker 会话开始时的 hook 还在旧目录 `raw/state/spec-ticket/issues/` 下数本机工单，要不要改到 `~/.coworker/tracker/`（PRD-H）？ | 未定；walter-worker 的 commit f4fde25 仍是旧目录 | cicidi | no |
 
 ## Reversibility
 
@@ -377,3 +381,5 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | 2026-12-25 | Flow 一节按新的 SKILL.md 重画：找 tracker 先问 `coworker tracker resolve`，没有它才看 `tracker:` 一行；分类规则的文件写明属于 spec-organize |
+| 2026-12-25 | DSGN-J 链接新分篇 ticket 状态，引用 PRD-H、ARD-H；加 QUES-E；Testing Decisions 写上 TST-AF |
+| 2026-12-25 | DSGN-B、QUES-A 和风险表：两份分类文件按 skill 名引用，不写路径；写明属于 `mattpocock-skills` plugin（skill-factory 的 ARD-I） |

@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/discovery-research-prd.html"><span class="tree-ord">1</span>Discovery &amp; Research Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="discovery-research-design.html" aria-current="page"><span class="tree-ord">3</span>Discovery &amp; Research Skills — Design</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/discovery-research-test-plan.html"><span class="tree-ord">5</span>Discovery &amp; Research — Test Plan</a></li></ul>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/discovery-research-prd.html"><span class="tree-ord">1</span>Discovery &amp; Research Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/discovery-research-decision-history.html"><span class="tree-ord">2</span>Discovery &amp; Research Skills — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="discovery-research-design.html" aria-current="page"><span class="tree-ord">3</span>Discovery &amp; Research Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="discovery-research-design-skill-chain.html">Discovery &amp; Research Skills — skill 链（Design 分篇）</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/discovery-research-impl-plan.html"><span class="tree-ord">4</span>Discovery &amp; Research Skills — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/discovery-research-test-plan.html"><span class="tree-ord">5</span>Discovery &amp; Research — Test Plan</a></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -35,14 +35,14 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>Specs fail when problems and vocabulary are undefined.</p>
 <h3 id="solution">Solution</h3>
-<p>Skill bundle under <code>skills/{wayfinder,research,domain-modeling}/SKILL.md</code>. The interview that was grill-with-docs is <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>.</p>
+<p>Skill bundle: <a href="../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> and <code>import-skills/{wayfinder,domain-modeling}/SKILL.md</code> (<a href="discovery-research-design-skill-chain.html">skill chain</a>, <a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-C">DSGN-C</a>; the directory split is <a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-g">skill-factory ARD-G</a>). The interview that was grill-with-docs is <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>.</p>
 <h3 id="user-stories">User Stories</h3>
 <p>See <code>## User Stories</code> in the <a href="../prd/discovery-research-prd.html">PRD</a>.</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>See <code>## Design</code> below: <a class="id-ref" href="#DSGN-A">DSGN-A</a> fixes the pipeline position and <a class="id-ref" href="#DSGN-B">DSGN-B</a> the pairing with spec-organize.</p>
 <h3 id="design">Design</h3>
 <h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — Pipeline position</h4>
-<p>Create / Map phases of <strong>spec-pipeline</strong>; outputs land in <code>raw/</code> or CONTEXT.</p>
+<p>These skills serve the first two phases of the SDD pipeline: Create names the feature and collects background; Map finds what is known and what is still undecided. Research notes land in the feature&#x27;s <code>raw/</code> and terms in <code>CONTEXT.md</code>; the map and its briefs (wayfinder&#x27;s planning issues) are kept in the tracker (<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD ARD-CT</a>). Each handoff is <a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-D">DSGN-D</a> and <a class="id-ref" href="discovery-research-design-skill-chain.html#DSGN-E">DSGN-E</a> of the <a href="discovery-research-design-skill-chain.html">skill chain</a>.</p>
 <h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Dependencies</h4>
 <p>Pairs with <strong>spec-organize</strong> for placement after synthesis.</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
@@ -50,9 +50,9 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>Automated web crawling infrastructure</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>Not applicable: this feature&#x27;s docs record no further notes.</p>
+<p>The shipped skills and the open work are in the <a href="../impl-plan/discovery-research-impl-plan.html">implementation plan</a>.</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>UNKNOWN: this feature&#x27;s docs record no rejected options.</p>
+<p>Rejected options are recorded with each decision in the feature that owns it; the table that links them closes the <a href="../decision-history/discovery-research-decision-history.html">decision history</a>.</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>UNKNOWN: this feature&#x27;s docs record no drawbacks of the chosen design.</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -66,7 +66,7 @@
 <th>Blocking</th>
 </tr></thead><tbody>
 </tbody></table></div>
-<p>No open questions are recorded for this feature.</p>
+<p>The tracker is the <a href="discovery-research-design-skill-chain.html#open-questions">Open Questions</a> table of the skill-chain part.</p>
 <h3 id="reversibility">Reversibility</h3>
 <p>UNKNOWN: this feature&#x27;s docs record no undo or rollback path.</p>
 <h3 id="change-log">Change Log</h3>
@@ -90,10 +90,15 @@
 <td>2026-12-12</td>
 <td>grill-with-docs merged into research: sentences that described it as current are updated</td>
 </tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-25</td>
+<td>Checked against <code>660a6b1</code>: Solution paths follow skill-factory ARD-G; <a class="id-ref" href="#DSGN-A">DSGN-A</a> says what the two phases are and where outputs land (SDD ARD-CT); Further Notes, Alternatives Considered and Open Questions link the new impl-plan, decision history and skill-chain part</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/discovery-research-prd.html"><span class="label">Previous</span>Discovery &amp; Research Skills — PRD</a><a class="next" href="../test-plan/discovery-research-test-plan.html"><span class="label">Next</span>Discovery &amp; Research — Test Plan</a></nav>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/discovery-research-decision-history.html"><span class="label">Previous</span>Discovery &amp; Research Skills — 决策记录</a><a class="next" href="discovery-research-design-skill-chain.html"><span class="label">Next</span>Discovery &amp; Research Skills — skill 链（Design 分篇）</a></nav>
   </main>
 </div>
 <footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>

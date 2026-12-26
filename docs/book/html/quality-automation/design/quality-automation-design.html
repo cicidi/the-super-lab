@@ -18,7 +18,7 @@
   <aside class="sidebar">
   <nav aria-label="Directory">
     <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
-    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/quality-automation-prd.html"><span class="tree-ord">1</span>Quality Automation Skills — PRD</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design.html" aria-current="page"><span class="tree-ord">3</span>Quality Automation Skills — Design</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/quality-automation-test-plan.html"><span class="tree-ord">5</span>Quality Automation — Test Plan</a></li></ul>
+    <ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../prd/quality-automation-prd.html"><span class="tree-ord">1</span>Quality Automation Skills — PRD</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/quality-automation-prd-tooling.html">Quality Automation — PRD 分篇：检查、评测和闸门</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/quality-automation-decision-history.html"><span class="tree-ord">2</span>Quality Automation — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="quality-automation-design.html" aria-current="page"><span class="tree-ord">3</span>Quality Automation Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-checks.html">Quality Automation — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-evaluation.html">Quality Automation — 设计分篇：评测</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-gates.html">Quality Automation — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-scope-and-risks.html">Quality Automation — 设计分篇：范围、共同做法和风险</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/quality-automation-impl-plan.html"><span class="tree-ord">4</span>Quality Automation — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../test-plan/quality-automation-test-plan.html"><span class="tree-ord">5</span>Quality Automation — Test Plan</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../test-plan/quality-automation-test-plan-tooling.html">Quality Automation — 测试计划分篇：检查、评测和闸门</a></li></ul></details></li></ul>
   </nav>
 </aside>
   <main class="content">
@@ -39,24 +39,31 @@
 <h3 id="user-stories">User Stories</h3>
 <p>See the User Stories in the <a href="../prd/quality-automation-prd.html">PRD</a>. This design adds none.</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>The decisions are <a class="id-ref" href="#DSGN-A">DSGN-A</a> and <a class="id-ref" href="#DSGN-B">DSGN-B</a> under Design. This feature has no decision-history, so their reasons are <code>UNKNOWN</code>.</p>
+<p>The decisions are <a class="id-ref" href="#DSGN-A">DSGN-A</a> and <a class="id-ref" href="#DSGN-B">DSGN-B</a> under Design. 后来的决定和理由见<a href="../decision-history/quality-automation-decision-history.html">决策记录</a>；各工具共同的做法见<a href="quality-automation-design-scope-and-risks.html#implementation-decisions">范围分篇</a>。</p>
 <h3 id="design">Design</h3>
+<p>细节在四个分篇里：</p>
+<ul>
+<li><a href="quality-automation-design-checks.html">规格检查和 MUST 清单</a>，<a class="id-ref" href="quality-automation-design-checks.html#DSGN-C">DSGN-C</a> 到 <a class="id-ref" href="quality-automation-design-checks.html#DSGN-I">DSGN-I</a></li>
+<li><a href="quality-automation-design-evaluation.html">评测</a>，<a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-J">DSGN-J</a> 到 <a class="id-ref" href="quality-automation-design-evaluation.html#DSGN-Q">DSGN-Q</a></li>
+<li><a href="quality-automation-design-gates.html">闸门和 CI</a>，<a class="id-ref" href="quality-automation-design-gates.html#DSGN-R">DSGN-R</a> 到 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-W">DSGN-W</a></li>
+<li><a href="quality-automation-design-scope-and-risks.html">范围、共同做法和风险</a>，<a class="id-ref" href="quality-automation-design-scope-and-risks.html#DSGN-X">DSGN-X</a></li>
+</ul>
 <h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — spec checks</h4>
 <p><a href="../../../../../tools/run_spec_checks.py"><code>tools/run_spec_checks.py</code></a> loads checks from <code>skills/spec-organize/tests/checks/</code>.</p>
 <h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — Human+agent review</h4>
-<p>spec-review before marking docs <code>final</code>; auto-tdd during implement phase.</p>
+<p>spec-review before marking docs <code>final</code>; auto-tdd during implement phase. 现在执行的规则不同：<code>commit-msg</code> 钩子（git 在提交时自己运行的脚本）要求每个改 spec 的提交带一行 <code>Spec-Review:</code>，可以写 <code>skipped by user</code>。 没有东西检查「标成 <code>final</code> 之前」这一步，见<a href="quality-automation-design-gates.html">闸门分篇</a>的 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-S">DSGN-S</a> 和 <a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-J">QUES-J</a>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>See the <a href="../test-plan/quality-automation-test-plan.html">test-plan</a>.</p>
+<p>See the <a href="../test-plan/quality-automation-test-plan.html">test-plan</a>. 这些工具自己怎么被测试，见<a href="quality-automation-design-scope-and-risks.html#testing-decisions">范围分篇</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>Full mkdocs build in check runner</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>None.</p>
+<p>见<a href="quality-automation-design-scope-and-risks.html#further-notes">范围分篇</a>。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p><code>UNKNOWN</code>: none were recorded.</p>
+<p>见<a href="quality-automation-design-scope-and-risks.html#alternatives-considered">范围分篇</a>。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p><code>UNKNOWN</code>: none were recorded.</p>
+<p>见<a href="quality-automation-design-scope-and-risks.html#drawbacks">范围分篇</a>。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
-<p><code>UNKNOWN</code>: none were recorded.</p>
+<p>见<a href="quality-automation-design-scope-and-risks.html#risks-and-mitigations">范围分篇</a>。</p>
 <h3 id="open-questions">Open Questions</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -73,8 +80,9 @@
 <td>no</td>
 </tr>
 </tbody></table></div>
+<p><a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-B">QUES-B</a> 到 <a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-O">QUES-O</a> 在<a href="quality-automation-design-scope-and-risks.html#open-questions">范围分篇</a>里，和 <a class="id-ref" href="#QUES-A">QUES-A</a> 是同一张清单。</p>
 <h3 id="reversibility">Reversibility</h3>
-<p><code>UNKNOWN</code>: not recorded.</p>
+<p>见<a href="quality-automation-design-scope-and-risks.html#reversibility">范围分篇</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -91,10 +99,15 @@
 <td>2026-12-12</td>
 <td>Added the sections the standard requires; they point to existing content or say <code>UNKNOWN</code>, no new facts. <a class="id-ref" href="#QUES-A">QUES-A</a> added</td>
 </tr>
+<tr>
+<td>0.3</td>
+<td>2026-12-25</td>
+<td>链到四个分篇和新的决策记录；原来写 <code>UNKNOWN</code> 的几节改为指向范围分篇；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 下加了现在实际执行的规则</td>
+</tr>
 </tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/quality-automation-prd.html"><span class="label">Previous</span>Quality Automation Skills — PRD</a><a class="next" href="../test-plan/quality-automation-test-plan.html"><span class="label">Next</span>Quality Automation — Test Plan</a></nav>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../decision-history/quality-automation-decision-history.html"><span class="label">Previous</span>Quality Automation — 决策记录</a><a class="next" href="quality-automation-design-checks.html"><span class="label">Next</span>Quality Automation — 设计分篇：规格检查和 MUST 清单</a></nav>
   </main>
 </div>
 <footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>

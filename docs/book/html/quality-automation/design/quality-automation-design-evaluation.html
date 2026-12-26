@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Automation — 设计分篇：评测 · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../prd/quality-automation-prd.html"><span class="tree-ord">1</span>Quality Automation Skills — PRD</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/quality-automation-prd-tooling.html">Quality Automation — PRD 分篇：检查、评测和闸门</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/quality-automation-decision-history.html"><span class="tree-ord">2</span>Quality Automation — 决策记录</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="quality-automation-design.html"><span class="tree-ord">3</span>Quality Automation Skills — Design</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-checks.html">Quality Automation — 设计分篇：规格检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-evaluation.html" aria-current="page">Quality Automation — 设计分篇：评测</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-gates.html">Quality Automation — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="quality-automation-design-scope-and-risks.html">Quality Automation — 设计分篇：范围、共同做法和风险</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/quality-automation-impl-plan.html"><span class="tree-ord">4</span>Quality Automation — 实现计划</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../test-plan/quality-automation-test-plan.html"><span class="tree-ord">5</span>Quality Automation — Test Plan</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../test-plan/quality-automation-test-plan-tooling.html">Quality Automation — 测试计划分篇：检查、评测和闸门</a></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>quality-automation</span> / <span>design</span> / <span>Quality Automation — 设计分篇：评测</span></nav>
+    <article class="doc" data-doc="quality-automation/design/quality-automation-design-evaluation">
+      <header class="doc-head">
+        <p class="eyebrow">quality-automation</p>
+        <h1>Quality Automation — 设计分篇：评测</h1>
+        <p class="source">Canonical: docs/features/quality-automation/design/quality-automation-design-evaluation.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="quality-automation--设计分篇评测">Quality Automation — 设计分篇：评测</h2>
+<p>本篇是<a href="quality-automation-design.html">设计入口</a>的一个分篇。 它讲评测 spec skill 的那些工具：用语言模型生成样例 spec、给它们打分、请模型判断脚本查不了的规则、测可读性，再生成一份报告。 另外三个分篇是<a href="quality-automation-design-checks.html">规格检查</a>、<a href="quality-automation-design-gates.html">闸门</a>和<a href="quality-automation-design-scope-and-risks.html">范围和风险</a>。</p>
+<p>本篇每一句讲行为的话，都是 2026-12-25 按 commit <code>660a6b1</code> 的代码核对的；写着「2026-12-25 运行」的输出是当天实际跑出来的。 评测什么、怎么打分，spec-driven-development 这个 feature（下面叫 SDD）已经规定了：评测用的文件、<code>eval.yaml</code> 每个键的含义、两个分数，以及用例 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-C">TST-C</a> 到 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-L">TST-L</a>、<a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-T">TST-T</a> 到 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-V">TST-V</a>，都在 <a href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a> 里；gold（打分用的参照案例）、范例、标注这些词在 <a href="../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 的术语表</a>里。 这些本篇都不重复，只写每个工具怎么运行、把什么发给模型、写什么文件、怎么结束。</p>
+<p>本篇用到四个词：</p>
+<ul>
+<li><strong>判分模型</strong>：给出结论的语言模型。现在是 Claude Haiku，模型名 <code>claude-haiku-5-5</code>，写在 <a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 里（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dg">SDD 的 ARD-DG</a>）。</li>
+<li><strong><code>claude</code> 命令行</strong>（下面叫 CLI）：Claude Code 的命令行程序。工具不直接连网络，而是启动 <code>claude -p</code>。工具自己不读任何 API 密钥，只把运行时的环境变量原样交给这个命令行；命令行用哪个凭据，见 <a class="id-ref" href="#DSGN-Q">DSGN-Q</a>。</li>
+<li><strong>复核结论文件</strong>：一个已提交的 YAML 文件，记着判分模型对每条规则的结论，以及它看到的那份文字的指纹。</li>
+<li><strong>语料和指纹</strong>：语料是发给判分模型看的全部文字；指纹（代码里叫 <code>corpus_sha</code>）是这份文字的 SHA-256 摘要的前 16 个字符，文字变一个字它就变。</li>
+</ul>
+<h3 id="design">Design</h3>
+<h4 id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> — 评测用的文件，以及谁读配置</h4>
+<p>评测用的文件在 <code>skills/spec-organize/tests/</code> 下，SDD 的 test-plan 在 Test Assets 一节列了它们。 有三件事别处没有写。</p>
+<p>第一件：<code>eval.yaml</code> 描述了评测，但真正由它决定的很少。下表是哪个工具读哪个键。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>工具</th>
+<th>从 <code>eval.yaml</code> 读什么</th>
+<th>别的从哪里来</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a></td>
+<td>不读</td>
+<td>模型名写死在 <a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a>；跑几次来自 <code>--runs</code>（默认 3），附加的 skill 来自 <code>--grill</code>，修几轮来自 <code>--repairs</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a></td>
+<td>不读；它把这个文件当作语料的一部分发给判分模型</td>
+<td>模型名同上；默认跑 5 次，写死在工具里，<code>--runs</code> 可以改</td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/run_readability.py"><code>tools/run_readability.py</code></a></td>
+<td><code>judge.model</code></td>
+<td>跑几次来自 <code>--runs</code>（默认 3）</td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a></td>
+<td><code>gold.version</code>、<code>gold.models</code>、<code>gold.repeats</code>、<code>grill.skills</code>、<code>checkers.models</code>、<code>checkers.repeats</code>、<code>target.feature</code>，只是为了印在报告里</td>
+<td>分数来自打分工具</td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/check_eval_config.py"><code>tools/check_eval_config.py</code></a> 和 <code>test_eval_config.py</code></td>
+<td>整个文件，确认键和值都在</td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<p>所以改文件里的 <code>gold.repeats</code>、<code>grill.skills</code> 或 <code>checkers.repeats</code>，变的是报告上印的字和配置测试接受的值，不是工具做的事。 文件里一句注释说环境变量 <code>SDD_EVAL_REPO</code> 可以覆盖 <code>target.repo</code>，但没有任何工具读这个变量（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-F">QUES-F</a>）。</p>
+<p>第二件：有两个标注文件。 <a href="../../../../../skills/spec-organize/tests/annotations.yaml"><code>skills/spec-organize/tests/annotations.yaml</code></a> 有 10 条行为规则，6 条好的、4 条坏的；打分工具和判分脚本用的是这一个。 <a href="../../../../../skills/spec-organize/tests/gold/v1/annotations.yaml"><code>skills/spec-organize/tests/gold/v1/annotations.yaml</code></a> 有 6 条关于 iPhone 案例的标注；读它的只有检查它格式的 <a href="../../../../../tools/test_gold_annotations.py"><code>tools/test_gold_annotations.py</code></a>、确认它存在的 <a href="../../../../../tools/eval_preflight.py"><code>tools/eval_preflight.py</code></a>，和确认每条标注字段齐全的测试 <code>test_tst_d_exemplar.py</code>。没有工具拿它打分（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-I">QUES-I</a>）。</p>
+<p>第三件：生成的 spec 有两个去处。 <a class="id-ref" href="#DSGN-K">DSGN-K</a> 的工具写到 <code>skills/spec-organize/tests/runs/&lt;run_id&gt;/gold/run&lt;N&gt;/</code>，打分和报告工具从那里读。 手册 <code>gold/v1/TST-C-RUNBOOK.md</code> 讲的是一套手工流程：由 agent（照说明做事的 AI 编程助手）走完访谈，产出留在 <code>gold/v1/runs/&lt;模型&gt;/</code> 下；没有工具读那个目录（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-G">QUES-G</a>）。 两个目录都被 <code>.gitignore</code> 忽略（2026-12-25 用 <code>git check-ignore</code> 验证），<a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-L">PRD-L</a> 说的「生成的产出不提交」就是这样做到的。</p>
+<h4 id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> — 生成 gold 运行</h4>
+<p><a href="../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 请模型为 iPhone 购买案例写一套完整的五篇 spec。它调用模型。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>方面</th>
+<th>行为</th>
+</tr></thead><tbody>
+<tr>
+<td>对什么运行</td>
+<td>没有路径参数。<code>--runs N</code> 是生成几套，<code>--run-id</code> 是输出目录的名字，<code>--grill a,b</code> 把点名的 skill 的正文加进提示；写 <code>名字/方法</code> 时只加那一个方法文件。<code>--repairs N</code> 是把检查结果交回模型改几轮。</td>
+</tr>
+<tr>
+<td>需要什么</td>
+<td>Python 3、PyYAML，以及 PATH 里有已登录的 <code>claude</code> CLI。PyYAML 是间接需要的：工具在第一次模型调用之后才导入 <code>score_run</code>，后者又导入 <code>score_eval</code>，所以缺这个包时，它发出一次调用以后才报错。</td>
+</tr>
+<tr>
+<td>发出什么</td>
+<td>每套一次调用，另加最多 <code>--repairs</code> 次修改调用。每次带着：一段固定的指示、整份 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>、整份 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a>、<code>gold/v1/requirement.md</code>、<code>gold/v1/context.md</code>，以及每个 <code>--grill</code> 的正文。修改调用还带上一轮的回答和检查发现的问题。</td>
+</tr>
+<tr>
+<td>没有 CLI 时</td>
+<td>打印 <code>the claude CLI is not on PATH</code>，退出码 1，什么都不写（2026-12-25 在临时副本里验证）。</td>
+</tr>
+<tr>
+<td>写什么</td>
+<td>每套五个 markdown 文件，在 <code>skills/spec-organize/tests/runs/&lt;run_id&gt;/gold/run&lt;N&gt;/</code> 下。不给 <code>--run-id</code> 时，目录名是当时的 UTC 时间。</td>
+</tr>
+<tr>
+<td>打印什么</td>
+<td>每套一行：<code>run i/N: ok, R repair round(s)</code>，或者 <code>run i/N: missing [...], K finding(s), R repair round(s)</code>，写明模型漏了哪几篇、还剩几个问题。最后是 <code>wrote &lt;目录&gt;</code>。</td>
+</tr>
+<tr>
+<td>退出码</td>
+<td>每次调用都返回时是 0，即使漏了文档或还有问题。CLI 出错、超时或回答里没有 JSON 时，工具以 Python 报错结束，退出码不是 0；这是从代码推断的，工具里没有处理这些情况。</td>
+</tr>
+<tr>
+<td>挡住什么</td>
+<td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它。</td>
+</tr>
+</tbody></table></div>
+<p><code>--repairs</code> 的默认值是 2；本机功能开关 <code>gold-eval-repair</code> 关掉时是 0。 功能开关存在 <code>~/.coworker/flags.json</code>，由 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-df">SDD 的 ARD-DF</a> 规定；文件不在或没写这一项时算开着。 每轮修改用的是 <a href="../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 的六个逐文件检查（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。</p>
+<p>这个工具不建 SDD 的 test-plan 说的那条 git 分支 <code>eval/&lt;gold 版本&gt;/&lt;run_id&gt;</code>，也不跑 SDD 的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-F">TST-F</a> 那四种有坑的输入；手册把这两件事留给人做（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-I">QUES-I</a>）。 <code>--grill</code> 怎么拼进提示，有测试 <a href="../../../../../tests/test_run_gold_eval_grill.py"><code>tests/test_run_gold_eval_grill.py</code></a>，3 个测试 2026-12-25 运行通过；CI 不跑这个文件（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-C">QUES-C</a>）。</p>
+<h4 id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> — 外部参照的检查</h4>
+<p><a href="../../../../../tools/run_gold_ref.py"><code>tools/run_gold_ref.py</code></a> 检查同一台机器上另一个仓库里某份 spec 的一个快照。 SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着那个仓库的位置和两个 commit（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-bd">SDD 的 ARD-BD</a>）。清单在 <code>skills/spec-organize/tests/gold/refs/&lt;名字&gt;/manifest.yaml</code>。</p>
+<p>工具的参数是清单的名字，不给时用工具里写的默认名字。 清单里 <code>source</code> 这个键指的目录不存在时，它打印一行以 <code>skip TST-T: source not on this machine</code> 开头的话，退出码 0；CI 里永远是这种情况，因为 CI 的机器上没有那个仓库。 目录存在时，它用 <code>git archive</code> 把 <code>gold_commit</code> 指的那个 commit 解到临时目录，对每个 markdown 文件运行<a href="quality-automation-design-checks.html">规格检查分篇</a>里的逐文件检查，打印 <code>&lt;名字&gt; &lt;commit&gt;: N outside allow</code>，后面跟着检查编号不在清单 <code>allow</code> 名单里的问题。 有这样的问题时退出码是 1。 它需要 PyYAML、git 和 tar，不调用模型，不留下任何文件。</p>
+<p>清单里还有 <code>defect_commit</code> 和 <code>expect</code> 两个键，描述一个应该查出问题的快照。工具不读这两个键，所以 SDD 的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-T">TST-T</a> 里关于有问题快照的那一半没有被执行（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-I">QUES-I</a>）。</p>
+<h4 id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> — 判分脚本</h4>
+<p><a href="../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a> 问判分模型：对每一条脚本查不了的规则，这个仓库有没有做到。 投票规则（跑 5 次，至少 4 次一致才算定论）和 Claude 对每条没通过的结论的核对，属于 SDD（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cj">SDD 的 ARD-CJ</a>，以及那里 test-plan 的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-L">TST-L</a>）。 本条写其余的部分，它实现 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-K">PRD-K</a>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>方面</th>
+<th>行为</th>
+</tr></thead><tbody>
+<tr>
+<td>对什么运行</td>
+<td><code>--target must</code> 判 <span class="lvl lvl--must">MUST</span> 清单里 <code>method: llm</code> 的 46 条规则。<code>--target gold</code> 判 <a href="../../../../../skills/spec-organize/tests/annotations.yaml"><code>skills/spec-organize/tests/annotations.yaml</code></a> 里的 10 条标注。<code>--runs N</code> 是独立调用几次，默认 5。</td>
+</tr>
+<tr>
+<td>需要什么</td>
+<td>Python 3、PyYAML，以及 PATH 里有已登录的 <code>claude</code> CLI。</td>
+</tr>
+<tr>
+<td>发出什么</td>
+<td>每次一个调用，带着要判的条目和下面说的整份语料。工具开头的说明写着一次大约 75 万个字符，所以两个目标都判一遍是 10 次这样的调用。</td>
+</tr>
+<tr>
+<td>没有 CLI 时</td>
+<td>打印 <code>the claude CLI is not on PATH</code>，退出码 1，什么都不写（2026-12-25 在临时副本里验证，两个结论文件没有变）。</td>
+</tr>
+<tr>
+<td>写什么</td>
+<td><code>must</code> 目标写 <a href="../../../../../skills/spec-organize/tests/judgments/v1-claude-haiku.yaml"><code>skills/spec-organize/tests/judgments/v1-claude-haiku.yaml</code></a>，<code>gold</code> 目标写同目录的 <code>annotations-v1-claude-haiku.yaml</code>。文件记着模型名、次数、目标、语料指纹，以及每一条的结论、每次的票、模型引的证据和它的把握。</td>
+</tr>
+<tr>
+<td>打印什么</td>
+<td>每次调用后在标准错误里打印 <code>run i/N done</code>；然后每条一行，有结论、编号、票和证据；最后是 <code>wrote &lt;文件&gt;  (P pass / Q not pass)</code>。</td>
+</tr>
+<tr>
+<td>退出码</td>
+<td>每条都通过时是 0；有任何一条不通过或有分歧时是 1。某次回答里没有条目列表时，工具报一句话就退出，不写文件。任何一次调用出错，工具在写文件之前就结束，所以不会存下半份结果；后一句是从代码的先后顺序推断的。</td>
+</tr>
+<tr>
+<td>挡住什么</td>
+<td>push，当 pre-push 钩子运行它时（闸门分篇的 <a class="id-ref" href="quality-automation-design-gates.html#DSGN-T">DSGN-T</a>）。没有 workflow 调用它。</td>
+</tr>
+</tbody></table></div>
+<p>每次调用都从一个空的临时目录启动，不带工具、设置、插件和 MCP 服务器，所以运行者自己的 CLAUDE.md、钩子和 skill 改变不了结论（<a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 开头的说明）。一次调用最多等 900 秒。</p>
+<p>只统计问到的编号：模型自己多答的编号丢掉，问了却没答的编号按不通过计票（commit <code>a20cb99</code>）。</p>
+<p>语料由运行工具的那个工作目录里、磁盘上的文件拼成：</p>
+<ul>
+<li><code>docs/features/spec-driven-development/</code> 下的每个 markdown 文件，<code>raw/</code> 和 <code>site/</code> 下的除外，再加上这些文件引用的每张插图里看得见的字；</li>
+<li><a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a> 里提到 SDD 的行，和这个文件的一级标题行；</li>
+<li><a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>、<a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a>，以及 spec-pipeline、spec-organize、spec-review、spec-ticket、spec-write 和 <code>import-skills/wayfinder</code> 的 <code>SKILL.md</code>；</li>
+<li><a href="../../../../../tools/README-SDD.md"><code>tools/README-SDD.md</code></a> 列出的 Python 工具，但不包括生成网站的脚本和评测脚本自己（判分脚本里有一张八个文件名的排除名单）；</li>
+<li>每个检查模块，以及 <code>skills/spec-organize/tests/</code> 下每个 <code>test_*.py</code>，<code>test_judge_freshness.py</code> 和 <code>test_tst_e_gold.py</code> 除外；</li>
+<li><code>must_registry.yaml</code>、<code>eval.yaml</code> 和 <code>annotations.yaml</code>。</li>
+</ul>
+<p>每个文件前面有一行文件头，写着路径和行数，这样判分模型能判断行数上限。 <a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a> 的文件头里写的是留下的那几行的行数，不是整个文件的行数。在 commit <code>660a6b1</code> 和更早的版本里这个数是整个文件的行数，那时 INDEX 加任何一行都会让结论过期；测试 <code>test_another_features_index_row_does_not_change_the_corpus</code> 守着现在的做法。</p>
+<p>这些文件里任何一个有任何改动，哪怕只是检查模块里的一句注释，指纹都会变。 测试 <code>test_judge_freshness.py</code> 重新算一遍指纹，只要任何一个结论文件里记的指纹不一样就失败；过期的结论就是这样被发现的（<a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-K">PRD-K</a>）。 这个测试只比指纹，不看结论本身，所以一份新鲜但记着「不通过」的文件也能让它通过（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-H">QUES-H</a>）。 别的 feature 的文档，包括本 feature 的，不在语料里，改它们不会让结论过期。 <a href="../../../../INDEX.md"><code>docs/INDEX.md</code></a> 也是这样分的：讲 SDD 的行和一级标题行在语料里，改它们指纹会变；加、删、改别的 feature 的行，指纹不变。测试 <code>test_judge_aggregate.py</code> 的 <code>test_another_features_index_row_does_not_change_the_corpus</code> 守着这一点。 <a href="../../../../../tools/README-SDD.md"><code>tools/README-SDD.md</code></a> 因此不只是一张索引：在那张表里加一行或删一行，语料就变了。</p>
+<p>有一个本机开关会改提示，却不进指纹：<code>judge-strict</code>（存在 <code>~/.coworker/flags.json</code>，默认关）。 关着时，提示要求「规则写在标准里，并且在相关的 skill 正文或 design 里有体现」就算通过；打开时，还要求有让 agent 真的去做的步骤、检查或测试，并且没有文档违反它。 结论文件不记录判分时开关是开还是关（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-M">QUES-M</a>）。</p>
+<p>工具重写结论文件时，一条的 <code>claude_audit</code>（Claude 的核对意见）只有在语料指纹、结论和票数分布都没变时才保留，否则清空。 按 commit <code>660a6b1</code>，两个文件都是 5 次调用的结果，模型名是 <code>claude-haiku-5-5</code>，指纹是 <code>7fb8e23c0fef5481</code>，46 条规则和 10 条标注全部记为通过。</p>
+<p>因为工具读的是工作目录，没提交的文件会改变被判的内容。pre-push 钩子避开了这一点：它在被 push 的那个 commit 的一份干净检出里运行工具。</p>
+<h4 id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> — 打分</h4>
+<p>两个工具算 SDD 的 test-plan（Scoring 一节）规定的两个分数。它们都不调用模型。</p>
+<p><a href="../../../../../tools/score_eval.py"><code>tools/score_eval.py</code></a> 给本仓库的一个 feature 打分，默认是 <code>docs/features/spec-driven-development</code>。 分数 1：标为 <code>python</code> 的规则，它运行和规格检查器一样的检查；标为 <code>llm</code> 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 <code>unjudged</code>。 分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。 它每条规则打印一行（<code>PASS</code> 或 <code>FAIL</code>、编号、细节），然后是 <code>score1 = P/T  gate=PASS</code> 或 <code>gate=FAIL</code>，再每条标注一行，最后是 <code>score2 = S/10</code>。 只有分数 1 满分时退出码才是 0。 6 条好的加 4 条坏的标注，公式能给出的最高分数 2 是 6.0。 <code>python</code> 规则查的是磁盘上的文件，不是某个 commit，所以分数 1 会随没提交的改动变。 它读结论文件时不比指纹，所以结论已经过期时，它照样按文件里记的结论打印 <code>gate=PASS</code>；结论新不新鲜只由测试 <code>test_judge_freshness.py</code> 管。 分数 2 只有给了 <code>--min-score2</code> 才影响退出码，仓库里没有任何地方传这个选项。 它需要 PyYAML，什么都不写。</p>
+<p><a href="../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 给一个生成出来的运行目录打分，目录是它唯一的参数。 生成的 spec 是独立的一套，所以它只用六个逐文件检查（<code>frontmatter</code>、<code>sections</code>、<code>change_log</code>、<code>decision_log</code>、<code>ids</code>、<code>size</code>）和 10 条标注里的 7 条。 它打印同样形式的行，只有六个检查都没有问题时退出码才是 0。 不给参数，或者给的目录里没有 markdown 时，它打印一行用法或错误，退出码 1。 它导入 <code>score_eval</code>，所以也需要 PyYAML。</p>
+<p>机械闸门不调用这两个工具。 调用 <code>score_eval.py</code> 的是 <a href="../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 和测试 <code>test_score_eval.py</code>。 调用 <code>score_run.py</code> 的是 <a href="../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a>（用它的检查做修改轮）、<a href="../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a>、测试 <code>test_tst_d_exemplar.py</code>，以及测试 <code>test_tst_e_gold.py</code>；最后这个测试给最新的一批生成结果打分，没有任何生成结果时跳过自己。</p>
+<h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — 可读性运行</h4>
+<p><a href="../../../../../tools/run_readability.py"><code>tools/run_readability.py</code></a> 测的是：一个只拿到这一篇文档的读者，能不能回答关于它的问题。 方法和通过条件是 SDD 的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-V">TST-V</a>；本条只写运行约定。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>方面</th>
+<th>行为</th>
+</tr></thead><tbody>
+<tr>
+<td>对什么运行</td>
+<td>一个或多个 markdown 文件的路径。选项有 <code>--runs</code>（默认 3）、<code>--max-q</code>（默认 20）、<code>--out FILE.json</code>、<code>--dry-run</code>。</td>
+</tr>
+<tr>
+<td>需要什么</td>
+<td>Python 3 和 PyYAML。不加 <code>--dry-run</code> 时还需要已登录的 <code>claude</code> CLI。</td>
+</tr>
+<tr>
+<td>发出什么</td>
+<td>每次运行最多六个调用，所以默认设置下每篇文档最多 18 个。调用里有文档的带编号条目、由它们出的题，并且有两次带着整篇文档和 SDD design 的术语表一节。</td>
+</tr>
+<tr>
+<td>没有 CLI 时</td>
+<td>打印 <code>the claude CLI is not on PATH (use --dry-run to test without a model)</code>，退出码 1（2026-12-25 在临时副本里验证）。</td>
+</tr>
+<tr>
+<td>写什么</td>
+<td>不写；给了 <code>--out</code> 时写一个 JSON 文件，里面是每次运行的数字。</td>
+</tr>
+<tr>
+<td>打印什么</td>
+<td>每篇文档一行：<code>PASS</code> 或 <code>FAIL</code>、路径、每次运行的答对比例、没解释的词。</td>
+</tr>
+<tr>
+<td>退出码</td>
+<td>每篇文档都通过时才是 0。</td>
+</tr>
+<tr>
+<td>挡住什么</td>
+<td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-E">QUES-E</a>）。</td>
+</tr>
+</tbody></table></div>
+<p>模型名从 <code>eval.yaml</code> 的 <code>judge.model</code> 读，调用走的是判分脚本的同一条路。</p>
+<p>加 <code>--dry-run</code> 时，模型换成一个固定的替身：它总是答对，也不报没解释的词。 所以对一篇有带编号条目或有 <code>##</code> 小节的文档，试运行永远打印 <code>PASS</code>（2026-12-25 对本 feature 的 PRD 入口运行，打印 <code>PASS</code> 和三次 100%）。 它证明工具能跑，对文档本身什么都没说。</p>
+<p>发出去的术语表永远是 SDD design 里的那一份。别的 feature 的文档如果用自己的术语表解释词，判的时候也只对照 SDD 的术语表。 给它什么文件它就发什么文件，没有任何检查确认这个文件适合发给模型服务。</p>
+<h4 id="DSGN-P"><a id="dsgn-p"></a><a class="id-ref" href="#DSGN-P">DSGN-P</a> — 报告和准备检查</h4>
+<p><a href="../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a> 写一个 HTML 页面，把结果汇在一起。 它重新算 SDD 这个 feature 的两个分数，再加上 git 的分支和 commit、<code>eval.yaml</code> 里的配置、最新六批生成结果的分数、复核结论文件和里面的核对意见；文件存在时，还加上可读性结果（<code>readability.json</code>）和四种有坑输入的结果（<code>tstf.json</code>）。 它打印 <code>wrote &lt;路径&gt;</code>，退出码 0，不调用模型，需要 PyYAML；分支和 commit 是向 git 问来的，问不到时印 <code>unknown</code>。</p>
+<p>页面默认写到 <code>skills/spec-organize/tests/runs/&lt;run_id&gt;/report.html</code>，<code>run_id</code> 是当时的 UTC 时间；<code>--out</code> 和 <code>--run-id</code> 可以改。 没有工具写 <code>tstf.json</code>，要人提供。 SDD 的 test-plan 给报告写的是另一个位置和另一种 <code>run_id</code>（<a class="id-ref" href="quality-automation-design-scope-and-risks.html#QUES-G">QUES-G</a>）。</p>
+<p>有五个小工具确认评测可以开始。它们不调用模型，只读，五个都在机械闸门里跑；这是 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-L">PRD-L</a> 的后半句。下表的输出是 2026-12-25 运行的。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>工具</th>
+<th>确认什么</th>
+<th>通过时打印</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../../../../../tools/eval_preflight.py"><code>tools/eval_preflight.py</code></a></td>
+<td><code>eval.yaml</code>、SDD 的五篇 parent 文档和 <code>gold/v1/annotations.yaml</code> 都在</td>
+<td><code>ok: gold spec is spec-driven-development</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/check_eval_config.py"><code>tools/check_eval_config.py</code></a></td>
+<td><code>eval.yaml</code> 有五个顶层小节和预期的键名</td>
+<td><code>ok: eval.yaml schema</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/check_gold_run_scaffold.py"><code>tools/check_gold_run_scaffold.py</code></a></td>
+<td><code>gold/v1/</code> 下的手册、运行模板和另外三个骨架文件都在</td>
+<td><code>ok: gold v1 run scaffold</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/check_eval_reports.py"><code>tools/check_eval_reports.py</code></a></td>
+<td><code>reports/REPORT-SCHEMA.md</code> 在；<a href="../../../../../tools/eval_report_template.html"><code>tools/eval_report_template.html</code></a> 和 <code>skills/spec-organize/tests/reports/</code> 下每个 HTML 文件都有八个 <code>eval-report:</code> 标记</td>
+<td><code>ok: eval report template (N local report html checked)</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/test_gold_annotations.py"><code>tools/test_gold_annotations.py</code></a></td>
+<td><code>gold/v1/annotations.yaml</code> 有预期的条目；spec-write、spec-review 和 reader 页面里有 SDD 的 <a class="id-ref" href="../test-plan/quality-automation-test-plan-tooling.html#TST-U">TST-U</a> 要求的文字。reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页</td>
+<td><code>ok: 6 annotation(s); TST-U skill and reader</code></td>
+</tr>
+</tbody></table></div>
+<p>条件不成立时，每个工具都以 1 退出，并说出缺的是什么。 第六个工具 <a href="../../../../../tools/eval_next_steps.py"><code>tools/eval_next_steps.py</code></a> 先跑上面的 preflight，再给人打印一张清单；它不在闸门里。 有两处文字讲的是以前的做法：preflight 通过时说 gold 是 SDD 这套 spec，清单的第一步要求设三个模型。SDD 后来已经把 gold 定回 iPhone 案例（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-bl">SDD 的 ARD-BL</a>），<code>eval.yaml</code> 的 <code>gold.models</code> 现在也只列一个模型。</p>
+<h4 id="DSGN-Q"><a id="dsgn-q"></a><a class="id-ref" href="#DSGN-Q">DSGN-Q</a> — 每一处调用模型的地方</h4>
+<p>下表是 <a class="id-ref" href="../prd/quality-automation-prd-tooling.html#PRD-J">PRD-J</a> 的完整名单。它是 2026-12-25 在工具、钩子和 workflow 里搜 <code>claude_cli</code> 和 <code>judge_claude</code> 得出的；同一次搜索确认没有任何工具自己读 API 密钥或自己发 HTTP 请求。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>谁调用</th>
+<th>什么时候</th>
+<th>发出什么</th>
+<th>没有 CLI 时</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a></td>
+<td>人运行它时；或者 pre-push 钩子发现被 push 的 commit 的结论过期时</td>
+<td><a class="id-ref" href="#DSGN-M">DSGN-M</a> 的语料：SDD 的文档、六个 skill 的正文、两份标准、工具和测试的源码、<span class="lvl lvl--must">MUST</span> 清单</td>
+<td>报一句话退出，不写文件</td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a></td>
+<td>人运行它时</td>
+<td>标准、spec-write 的正文、iPhone 案例的需求和背景资料、可选的 skill 正文</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/run_readability.py"><code>tools/run_readability.py</code></a>，不加 <code>--dry-run</code></td>
+<td>人运行它时</td>
+<td>命令行上点名的文档和 SDD 的术语表</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><a href="../../../../../tools/git-hooks/pre-push"><code>tools/git-hooks/pre-push</code></a></td>
+<td>push 之前，并且只在结论过期、被 push 的 commit 是当前检出的那个、PATH 里有 CLI 时</td>
+<td>和判分脚本一样，两个目标各一遍</td>
+<td>拦下 push，告诉用户自己跑判分脚本</td>
+</tr>
+</tbody></table></div>
+<p>三个工具都经过 <a href="../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 这一个文件启动 <code>claude -p</code>。 这个文件把运行时的全部环境变量原样交给命令行，自己只可能多设一个限制输出长度的变量。 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 <code>claude</code> 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。</p>
+<p>发出去的内容适不适合发，没有工具检查。判分脚本发的内容是固定的，全部来自本仓库。可读性运行发的是用户点名的任何文件。</p>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>0.1</td>
+<td>2026-12-25</td>
+<td>新建，<a class="id-ref" href="#DSGN-J">DSGN-J</a> 到 <a class="id-ref" href="#DSGN-Q">DSGN-Q</a></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="quality-automation-design-checks.html"><span class="label">Previous</span>Quality Automation — 设计分篇：规格检查和 MUST 清单</a><a class="next" href="quality-automation-design-gates.html"><span class="label">Next</span>Quality Automation — 设计分篇：闸门和 CI</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

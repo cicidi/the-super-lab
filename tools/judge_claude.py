@@ -73,9 +73,10 @@ def corpus() -> str:
     parts = []
     for p in corpus_files():
         text = p.read_text(encoding="utf-8")
+        lines = len(text.splitlines())  # the whole file, so a size cap can be judged
         if p == INDEX:
             text = index_sdd_lines(text)
-        lines = len(p.read_text(encoding="utf-8").splitlines())  # the whole file, so a size cap can be judged
+            lines = len(text.splitlines())  # only the kept lines, or another feature's row changes the header
         parts.append(f"\n===== FILE: {p.relative_to(ROOT)} ({lines} lines) =====\n{text}")
         if p.suffix == ".md":
             parts.append(figure_text(p, text))
