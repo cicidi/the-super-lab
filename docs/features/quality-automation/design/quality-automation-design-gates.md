@@ -205,12 +205,13 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 它是对名字、链接和路径的静态检查，不运行任何 skill。
 本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现（QUES-K）。
 
-仓库根目录的 `tests/` 下有五个测试文件：`test_check_skills.py`（这个检查脚本的 16 个测试）、`test_run_gold_eval_grill.py`、`test_sdd_site_render.py`、`test_spec_publish.py` 和 `test_import_media.py`。
+仓库根目录的 `tests/` 下有四个测试文件：`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
 没有钩子、脚本或 workflow 运行它们，包括 `Skills check` 这个 workflow；人用 `python3 -m pytest tests` 运行（QUES-C；它们为什么放在这个目录是 QUES-O）。
-2026-12-25 运行，37 个测试通过。
+2026-12-25 运行，34 个测试通过。
 
 ## Change Log
 
 | Version | Date | Description |
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建，DSGN-R 到 DSGN-W |
+| 0.2 | 2026-12-25 | `tests/` 下是四个测试文件、34 个测试：`test_spec_publish.py` 随旧脚本删除（spec-publish 的 ARD-D） |

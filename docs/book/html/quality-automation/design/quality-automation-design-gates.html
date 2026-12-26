@@ -332,7 +332,7 @@
 </tr>
 </tbody></table></div>
 <p>它是对名字、链接和路径的静态检查，不运行任何 skill。 本 feature 的 test-plan 入口里的 <a class="id-ref" href="../test-plan/quality-automation-test-plan.html#TST-C">TST-C</a>，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现（<a class="id-ref" href="quality-automation-design.html#QUES-K">QUES-K</a>）。</p>
-<p>仓库根目录的 <code>tests/</code> 下有五个测试文件：<code>test_check_skills.py</code>（这个检查脚本的 16 个测试）、<code>test_run_gold_eval_grill.py</code>、<code>test_sdd_site_render.py</code>、<code>test_spec_publish.py</code> 和 <code>test_import_media.py</code>。 没有钩子、脚本或 workflow 运行它们，包括 <code>Skills check</code> 这个 workflow；人用 <code>python3 -m pytest tests</code> 运行（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>；它们为什么放在这个目录是 <a class="id-ref" href="quality-automation-design.html#QUES-O">QUES-O</a>）。 2026-12-25 运行，37 个测试通过。</p>
+<p>仓库根目录的 <code>tests/</code> 下有四个测试文件：<code>test_check_skills.py</code>（这个检查脚本的 17 个测试）、<code>test_run_gold_eval_grill.py</code>、<code>test_sdd_site_render.py</code> 和 <code>test_import_media.py</code>。 没有钩子、脚本或 workflow 运行它们，包括 <code>Skills check</code> 这个 workflow；人用 <code>python3 -m pytest tests</code> 运行（<a class="id-ref" href="quality-automation-design.html#QUES-C">QUES-C</a>；它们为什么放在这个目录是 <a class="id-ref" href="quality-automation-design.html#QUES-O">QUES-O</a>）。 2026-12-25 运行，34 个测试通过。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -343,6 +343,11 @@
 <td>0.1</td>
 <td>2026-12-25</td>
 <td>新建，<a class="id-ref" href="#DSGN-R">DSGN-R</a> 到 <a class="id-ref" href="#DSGN-W">DSGN-W</a></td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2026-12-25</td>
+<td><code>tests/</code> 下是四个测试文件、34 个测试：<code>test_spec_publish.py</code> 随旧脚本删除（spec-publish 的 <a class="id-ref" href="../decision-history/quality-automation-decision-history.html#ARD-D">ARD-D</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

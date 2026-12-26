@@ -73,8 +73,7 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
 - MUST: deploy spec sites to `localhost:8099/specs/`, never to GitHub Pages
 - MUST: never move, copy or edit a project's spec files
 - MUST: never print or ask for the dashboard password
-- MUST: do not start another server for spec sites. `spec_publish.py` in this folder
-  and its page on port 8098 are the earlier way, now turned off
+- MUST: do not start another server for spec sites
 
 ## Test Scenarios
 

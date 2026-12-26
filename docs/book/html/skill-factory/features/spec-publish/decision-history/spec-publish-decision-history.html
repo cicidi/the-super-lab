@@ -32,13 +32,18 @@
       
       <div class="doc-body">
         <h2 id="spec-publish--决策记录">spec-publish — 决策记录</h2>
-<p>本篇按时间倒序记录 <code>spec-publish</code> 这个 skill 现在还生效的决策。 需求见 <a href="../prd/spec-publish-prd.html">PRD</a>，设计见 <a href="../design/spec-publish-design.html">design</a>。 写本篇时（2026-12-25）按 commit <code>98ae80f</code> 核对了 <a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a>（下称 SKILL.md）；下表三条决策都写了出处。 <a class="id-ref" href="#ARD-A">ARD-A</a> 和 <a class="id-ref" href="#ARD-B">ARD-B</a> 能在 SKILL.md 里找到对应的规则。 <a class="id-ref" href="#ARD-C">ARD-C</a> 只有一部分能找到：SKILL.md 写了只部署到本机的网站、公开到互联网前先问用户，没有提 artifact；用户那句话也没有点名 spec-publish（见 <a class="id-ref" href="#ARD-C">ARD-C</a> 的证据）。 下文写 <code>SKILL.md:行号</code> 时，行号都按 commit <code>98ae80f</code>。 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 <code>Spec:</code> 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行（commit <code>98ae80f</code> 是 81 行）。 部署到哪里这一条不记在本篇：它是 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>（2026-12-13），本篇只链接，不重复。 SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。 术语 skill、SDD 等见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 设计的术语表</a>，其余的在第一次出现时解释。 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站；SDD 的 ARD-DA 把 spec 站点放到了这个网站上。 本篇说网站在&quot;本机&quot;，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 design 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-L">DSGN-L</a>。 2026-12-06 建 skill 时还定过三件事：主页用 8098 端口，旧脚本 <code>spec_publish.py</code> 的三条保护，用 systemd 用户服务开机自启（systemd 是 Linux 上管理后台服务的程序）。 三条保护是：不覆盖不是它自己写的 <code>index.html</code>（<code>spec_publish.py:101-102</code>）；端口被别的程序占着时不抢，提示换端口并退出（<code>spec_publish.py:121-123</code>）；服务器只绑定 <code>127.0.0.1</code>，也就是只有这台机器自己能连上的地址（<code>spec_publish.py:128</code>）。 这三条是写本篇的 agent（读说明并照着做事的 AI 编程助手）对照旧脚本和 design 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-K">DSGN-K</a> 列出的，行号按 commit <code>98ae80f</code>。 SDD 的 ARD-DA 把 8098 端口上单独的主页列为放弃的方案，SKILL.md 说那套做法已经停用（SKILL.md:74-75），所以这三件事不在下表里；当时的代码见 commit <code>545f6f8</code>。 &quot;会话 27f2734d&quot;指建这个 skill 的会话；会话记录的时间戳是 UTC（建 skill 的那一段是 2026-12-07T07:27Z 到 07:42Z），本篇按 commit <code>545f6f8</code> 的本地日期写 2026-12-06。 &quot;提问记录&quot;指同一会话里 agent 用选择题问用户、用户选了其中一项的那次问答（2026-12-07T07:27Z 提问，07:29Z 回答）。 证据里没有出现的事写 UNKNOWN，不补。</p>
+<p>本篇按时间倒序记录 <code>spec-publish</code> 这个 skill 现在还生效的决策。 需求见 <a href="../prd/spec-publish-prd.html">PRD</a>，设计见 <a href="../design/spec-publish-design.html">design</a>。 写本篇时（2026-12-25）按 commit <code>98ae80f</code> 核对了 <a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a>（下称 SKILL.md）；下表的决策都写了出处。 <a class="id-ref" href="#ARD-A">ARD-A</a> 和 <a class="id-ref" href="#ARD-B">ARD-B</a> 能在 SKILL.md 里找到对应的规则。 <a class="id-ref" href="#ARD-C">ARD-C</a> 只有一部分能找到：SKILL.md 写了只部署到本机的网站、公开到互联网前先问用户，没有提 artifact；用户那句话也没有点名 spec-publish（见 <a class="id-ref" href="#ARD-C">ARD-C</a> 的证据）。 下文写 <code>SKILL.md:行号</code> 时，行号都按 commit <code>98ae80f</code>。 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 <code>Spec:</code> 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行（commit <code>98ae80f</code> 是 81 行）。 部署到哪里这一条不记在本篇：它是 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>（2026-12-13），本篇只链接，不重复。 SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。 术语 skill、SDD 等见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 设计的术语表</a>，其余的在第一次出现时解释。 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站；SDD 的 ARD-DA 把 spec 站点放到了这个网站上。 本篇说网站在&quot;本机&quot;，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 design 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-L">DSGN-L</a>。 2026-12-06 建 skill 时还定过三件事：主页用 8098 端口，旧脚本 <code>spec_publish.py</code> 的三条保护，用 systemd 用户服务开机自启（systemd 是 Linux 上管理后台服务的程序）。 三条保护是：不覆盖不是它自己写的 <code>index.html</code>（<code>spec_publish.py:101-102</code>）；端口被别的程序占着时不抢，提示换端口并退出（<code>spec_publish.py:121-123</code>）；服务器只绑定 <code>127.0.0.1</code>，也就是只有这台机器自己能连上的地址（<code>spec_publish.py:128</code>）。 这三条是写本篇的 agent（读说明并照着做事的 AI 编程助手）对照旧脚本和 design 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-K">DSGN-K</a> 列出的，行号按 commit <code>98ae80f</code>。 SDD 的 ARD-DA 把 8098 端口上单独的主页列为放弃的方案，SKILL.md 说那套做法已经停用（SKILL.md:74-75），所以这三件事不在下表里；当时的代码见 commit <code>545f6f8</code>。 &quot;会话 27f2734d&quot;指建这个 skill 的会话；会话记录的时间戳是 UTC（建 skill 的那一段是 2026-12-07T07:27Z 到 07:42Z），本篇按 commit <code>545f6f8</code> 的本地日期写 2026-12-06。 &quot;提问记录&quot;指同一会话里 agent 用选择题问用户、用户选了其中一项的那次问答（2026-12-07T07:27Z 提问，07:29Z 回答）。 证据里没有出现的事写 UNKNOWN，不补。</p>
 <h3 id="decision-log">Decision Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td><a class="id-ref" href="#ARD-D">ARD-D</a></td>
+<td>2026-12-25</td>
+<td>删掉第一版的脚本 <code>spec_publish.py</code> 和它的四个测试</td>
+</tr>
 <tr>
 <td><a class="id-ref" href="#ARD-C">ARD-C</a></td>
 <td>2026-12-12</td>
@@ -56,6 +61,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
+<p>理由：这个脚本是 2026-12-06 第一版的做法，在 8098 端口上另起一个服务器；SDD 的 ARD-DA（2026-12-13）把 spec 站点放到 coworker dashboard 的网站上以后，它不再被任何一步运行。留着它，一运行就会起一个规则禁止的服务器（SKILL.md 的 Rules 一节）。 删掉的是 <code>skills/spec-publish/spec_publish.py</code> 和 <code>tests/test_spec_publish.py</code>；design 里描述它的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-K">DSGN-K</a> 一并删去，SKILL.md 那条规则里提到这个文件的半句也删去。 被否决的方案：留着脚本，只在规格里说明它已停用（2026-12-25 以前的做法）。 出处：用户 2026-12-25（会话 3614a260）。agent 问&quot;删掉旧的 8098 脚本和它的测试，另开一个小 PR&quot;，用户回答&quot;ok&quot;；design 的 <a class="id-ref" href="../design/spec-publish-design.html#QUES-B">QUES-B</a> 记了同一个回答。 要看当时的代码：commit <code>98ae80f</code> 里的这两个文件。 脚本在本机留下的 <code>~/project/index.html</code> 和 <code>spec-home</code> 服务文件不在这条决策里，见 design 的 <a class="id-ref" href="../design/spec-publish-design.html#QUES-B">QUES-B</a>。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：用户说发布只发在本机，对外分享是另一步，由用户明说。 按下面这句原话，&quot;本机&quot;说的是发布到哪里，和建 artifact 相对；原话没有说谁能访问这个网站。用户 2026-12-25 说明，网站有意对本机以外开放，靠密码保护（design 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-L">DSGN-L</a>）。 用户原话：&quot;对 publish 的话是 publish 在 local， 我只 publish 在 local。然后还有一个就是，当然我也可以说那个 create artifact， 那时候就是 create artifact 了。然后artifact 我会具体说要 publish 到什么地方的。&quot; artifact 指 Claude 发布到网上、可以把链接发给别人的页面。 被否决的方案：agent 不等用户说就把 spec 发成 artifact。 出处：用户 2026-12-12（会话 8f2adb13，2026-12-12T21:18Z）。 用户这句话说的是每个 feature 的 HTML，没有点名 spec-publish。 现在在代码里的位置：spec 站点只部署在本机（SKILL.md:23-27、SKILL.md:71）；要公开到互联网上时先问用户，agent 不自己加 GitHub Pages 的 workflow（SKILL.md:38-39）。 SKILL.md 的这几句由 commit <code>e36934e</code>（2026-12-13）写入；它们是不是因为这次决策才写的，属于 UNKNOWN，那个 commit 的说明只提了 SDD 的 ARD-DA。 SKILL.md 没有提 artifact，见 design 的 <a class="id-ref" href="../design/spec-publish-design.html#QUES-H">QUES-H</a>。 一天后的 SDD 的 ARD-DA 把&quot;本机&quot;定成了 <code>http://localhost:8099/specs/</code>。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -78,6 +85,10 @@
 <tr>
 <td>2026-12-25</td>
 <td>审查后修改：收窄开头关于 SKILL.md 的说法，写出三条保护，说明&quot;本机&quot;的含义，补术语和行号说明</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 <a class="id-ref" href="#ARD-D">ARD-D</a>：删掉旧脚本和它的测试</td>
 </tr>
 </tbody></table></div>
       </div>

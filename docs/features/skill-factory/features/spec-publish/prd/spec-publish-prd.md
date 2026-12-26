@@ -36,7 +36,7 @@ walter-worker 是作者的另一个项目，不在本仓库；第 3 步用的链
 2026-12-06 的第一版做法不同：旧脚本在 `~/project/index.html` 写一个主页，再由 `127.0.0.1:8098` 上单独的服务器提供（commit `545f6f8`）。
 2026-12-13 起改成现在的地址，原因记在 [SDD 的 ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)。
 SDD 是 spec-driven development 的缩写，指本仓库从规格驱动开发的那套做法。
-旧脚本还留在 skill 的目录里，SKILL.md 说它和 8098 上的页面是以前的做法，已经停用（SKILL.md:74-75）。
+旧脚本在 2026-12-25 删除（decision-history 的 ARD-D）；在那以前 SKILL.md 说它和 8098 上的页面是以前的做法，已经停用（SKILL.md:74-75）。
 
 ## Goals and Success Metrics
 
@@ -134,3 +134,4 @@ SKILL.md 没有提 artifact，见 design 的 QUES-H。
 | 2026-12-12 | 初版草稿（没有提交）：按 commit `6fd1f3c` 的代码和会话 27f2734d、8f2adb13 的用户原话补写 spec-publish 的 PRD |
 | 2026-12-25 | 按 master 98ae80f 的代码核对后提交 |
 | 2026-12-25 | 审查后修改：说明"本机"和"spec 文件"规则的含义，补术语解释和行号说明 |
+| 2026-12-25 | 旧脚本已删除（ARD-D），改掉"还留在目录里"一句 |

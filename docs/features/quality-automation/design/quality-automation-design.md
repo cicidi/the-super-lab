@@ -88,7 +88,7 @@ Full mkdocs build in check runner
 | QUES-L | 2026-12-25 用 GitHub 的 API 查到 `master` 没有分支保护，仓库也没有 ruleset，所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？ | 现状已查到（闸门分篇的 DSGN-V）；是不是有意的：UNKNOWN，要问 cicidi | cicidi | no |
 | QUES-M | 判分的宽严由本机开关 `judge-strict` 决定，结论文件和指纹都不记录用的是哪一种（评测分篇的 DSGN-M）。要不要把开关的状态写进结论文件？ | 未定。这是核对代码时发现的，没有人提过 | cicidi | no |
 | QUES-N | 本 feature 的文档只写「怎么运行、挡住什么」，规则留在 SDD；PRD 工具分篇的 PRD-C 到 PRD-M 是按代码倒推写下的。这样分工、这些需求，用户确认过吗？ | UNKNOWN：没有找到会话或提交记着用户对这件事的决定。要问 cicidi；它和QUES-A（这个 feature 要不要保留）是连着的。在 cicidi 确认之前，本 feature 的这些文档保持 `draft` | cicidi | no |
-| QUES-O | 仓库根目录的 `tests/` 下有五个测试文件，不在 SDD 的 ARD-Q 定的位置（`skills/<skill>/tests/`）。是有意放在那里，还是该搬？ | 未定。在 `docs/features/` 下搜这五个文件名，只找到用到它们的测试用例，没有找到解释这个位置的决定 | cicidi | no |
+| QUES-O | 仓库根目录的 `tests/` 下有四个测试文件，不在 SDD 的 ARD-Q 定的位置（`skills/<skill>/tests/`）。是有意放在那里，还是该搬？ | 未定。在 `docs/features/` 下搜这四个文件名，只找到用到它们的测试用例，没有找到解释这个位置的决定 | cicidi | no |
 
 这张表是 quality-automation 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 [ARD-DJ](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dj)）。Blocking 一栏写 no，意思是这个问题不挡住本 feature 这些文档的提交，也不挡住已经做完的任务（impl-plan 的 IMPL-A 到 IMPL-J）。格子里点了名的任务是 impl-plan 里的缺口任务，它要等这个问题有了回答才开始。
 
@@ -104,3 +104,4 @@ Full mkdocs build in check runner
 | 0.2 | 2026-12-12 | Added the sections the standard requires; they point to existing content or say `UNKNOWN`, no new facts. QUES-A added |
 | 0.3 | 2026-12-25 | 链到四个分篇和新的决策记录；原来写 `UNKNOWN` 的几节改为指向范围分篇；DSGN-B 下加了现在实际执行的规则 |
 | 0.4 | 2026-12-25 | 未决问题清单从 scope-and-risks 分篇搬到本篇（SDD 的 ARD-DJ：清单放入口 design） |
+| 0.5 | 2026-12-25 | QUES-O：`tests/` 下是四个测试文件（`test_spec_publish.py` 已删除） |
