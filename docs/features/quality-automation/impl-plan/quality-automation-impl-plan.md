@@ -111,7 +111,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 脚本 `skills/spec-organize/tests/run_mechanical.sh`、包装 `tools/run_sdd_mechanical.sh`，和 workflow `sdd-mechanical.yml`（design 闸门分篇的 DSGN-R 和 DSGN-V，决策记录的 ARD-A 和 ARD-C）。
 
-**Verify:** `./tools/run_sdd_mechanical.sh` 以 0 退出；`.github/workflows/sdd-mechanical.yml` 里除了准备环境，只有运行这个脚本的一步。未跑。
+**Verify:** `./tools/run_sdd_mechanical.sh` 以 0 退出；`.github/workflows/sdd-mechanical.yml` 里除了准备环境，只有运行这个脚本的一步。2026-12-25 运行，成立。
 
 ## IMPL-G — git 钩子
 
@@ -133,7 +133,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 `tools/verify_gates.py`（design 闸门分篇的 DSGN-U）。SDD 的 impl-plan 里没有单独给它的任务。
 
-**Verify:** `python3 tools/verify_gates.py` 打印 `ALL GATES PASS`，退出码 0。未跑。
+**Verify:** `python3 tools/verify_gates.py` 打印 `ALL GATES PASS`，退出码 0。2026-12-25 运行，成立。
 
 ## IMPL-I — L1 内容检查
 
@@ -153,7 +153,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **挡住：** IMPL-G
 
 `tools/check_skills.py` 和 workflow `skills-check.yml`（design 闸门分篇的 DSGN-W 和 DSGN-V）。它进 CI 和 `pre-commit` 钩子是 skill-factory 的子 feature skill 定的，见决策记录最后一节的表。
-它查什么，由 skill-factory 和它的子 feature skill 规定，那边的计划记着每次加检查项的任务；本任务只记这个脚本作为一道闸门存在。
+它查什么，由 skill-factory 和它的子 feature skill-builder 规定，那边的计划记着每次加检查项的任务；本任务只记这个脚本作为一道闸门存在。
 
 **Verify:** `python3 tools/check_skills.py` 打印 `findings: 0`，退出码 0；`python3 -m pytest -q tests/test_check_skills.py` 全部通过。2026-12-25 运行，第一条打印 `# skills: 27  findings: 0`，第二条 16 个测试通过。
 

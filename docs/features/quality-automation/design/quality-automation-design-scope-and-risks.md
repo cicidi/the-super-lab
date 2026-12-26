@@ -36,7 +36,7 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | 生成和发布 spec 网站：`build_sdd_site.py`、`build_sdd_reader.py`、`build_version.py`、`validate_sdd_reader.py`、`check_site_reachable.py`、`spec-site.yml` | SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），ARD-DA、ARD-CN | 只写机械闸门和网站 workflow 调用了它们（闸门分篇的 DSGN-R、DSGN-V） |
 | 给 skill 盖版本戳：`build_spec_skills.py`、`verify_sdd_skills_map.py` | SDD：ARD-CK | 只写机械闸门调用它们的只读模式 |
 | 清理旧 spec 文件的脚本和它的测试 `test_spec_cleanup.py` | SDD 的子 feature spec-cleanup | 不补；这个测试文件只是放在同一个目录里 |
-| skill 文件的格式规则 | skill-factory 和它的子 feature skill（ARD-K 到 ARD-N；skill-factory 的 ARD-I、ARD-J） | `check_skills.py` 的运行约定（闸门分篇的 DSGN-W） |
+| skill 文件的格式规则 | skill-factory 和它的子 feature skill-builder（ARD-K 到 ARD-N；skill-factory 的 ARD-I、ARD-J） | `check_skills.py` 的运行约定（闸门分篇的 DSGN-W） |
 | auto-tdd 这个 skill | skill-factory 的子 feature [auto-tdd](../../skill-factory/features/auto-tdd/design/auto-tdd-design.md) | 不补 |
 | bug 这个 skill | skill-factory 的子 feature [bug](../../skill-factory/features/bug/design/bug-design.md) | 不补 |
 | spec-review 这个 skill | SDD 的 [skill 契约](../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md) | 它的机械测试案例（规格检查分篇的 DSGN-H），和提交上的审查记录（闸门分篇的 DSGN-S） |
@@ -117,7 +117,7 @@ PRD 入口有五个以数字结尾的编号：PRD-F1 到 PRD-F4 和 PRD-N1。
 - 判分跑 3 次。同样的内容出现过一次结论翻转，SDD 改成 5 次；它放弃的方案是 5 次都一致才算通过，以及换更贵的模型（SDD 的 ARD-CJ）。
 - 判分换成别家的模型，或者去掉判分。SDD 选了经 `claude` CLI 调用 Claude Haiku（SDD 的 ARD-DG）。
 - 每个用到检查脚本和建站脚本的仓库各复制一份。SDD 放弃了它（SDD 的 ARD-CP）；替代的做法还没做。
-- 沿用旧的 skill 测试 shell 脚本。skill-factory 的子 feature skill 放弃了它，因为它指向一个已经不存在的目录（那里的 ARD-K）。
+- 沿用旧的 skill 测试 shell 脚本。skill-factory 的子 feature skill-builder 放弃了它，因为它指向一个已经不存在的目录（那里的 ARD-K）。
 - 继续用 GitHub Pages 发布网站。SDD 放弃了它（SDD 的 ARD-DA）。
 
 有三个做法是这一块自己的：CI 和开发者共用一个闸门脚本、用问题个数做基线、在 pre-push 钩子里刷新结论。引入它们的提交都没有写放弃了什么方案：UNKNOWN，要问 cicidi 当时比较过哪些做法。

@@ -1,5 +1,5 @@
 ---
-name: skill
+name: skill-builder
 description: |
   Use when creating, editing, importing, or listing skills in the-super-lab.
   Use when the user wants to capture a workflow as a skill, modify an existing
@@ -8,7 +8,7 @@ license: MIT
 compatibility: claude-code,opencode
 metadata:
   triggers:
-    - skill
+    - skill-builder
     - create skill
     - edit skill
     - import skill
@@ -17,13 +17,13 @@ metadata:
     - make a skill
 ---
 
-# skill
+# skill-builder
 
 Manage skills in the-super-lab. Create self-contained SKILL.md files from
 workflows, edit existing skills, import from external sources, and list what's
 available.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill/design/skill-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill-builder/design/skill-builder-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 

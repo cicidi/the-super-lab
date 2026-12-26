@@ -80,12 +80,12 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 
 **DSGN-V 质量门只写在文字里，没有程序去执行。**
 早期决策定过两级门：MUST 门不满足就挡住提交，NICE 门只给警告（第 0096、0105、0112 条）。
-现在 `/skill` 的创建、修改和导入流程在保存以后只跑 `check_skills.py`，不检查 `## Quality Gates` 里写的条目。
+现在 `/skill-builder` 的创建、修改和导入流程在保存以后只跑 `check_skills.py`，不检查 `## Quality Gates` 里写的条目。
 26 个 skill 里，14 个有 `## Quality Gates` 一节，14 个文件超过 150 行。
 所以这些门没有挡住过提交。要不要恢复或者去掉，见入口的 [QUES-D](skill-factory-design.md#open-questions)。
 
 **DSGN-W 通用的检查脚本是 `tools/check_skills.py`。**
-它取代了过时的 `tests/test_skills.sh`（[skill 的 ARD-K](../features/skill/decision-history/skill-decision-history.md#ard-k)，2026-11-24），查这些：
+它取代了过时的 `tests/test_skills.sh`（[skill-builder 的 ARD-K](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k)，2026-11-24），查这些：
 
 - 元数据能解析，`name` 等于文件夹名，`description` 不为空；
 - 反引号里的 `/名字` 都指向存在的 skill，包括从 git 历史里找出已经移除的旧名字；
@@ -95,7 +95,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 - 没有只在一台机器上有的 `/home/<用户>/` 路径；
 - 没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。
 
-它也查 `SKILL.md` 旁边的方法文件（skill 的 ARD-M）。
+它也查 `SKILL.md` 旁边的方法文件（skill-builder 的 ARD-M）。
 它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。
 运行结果：26 个 skill，0 处问题。
 
@@ -162,7 +162,7 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 它只修 walter-worker。本仓库的 skill 出错时，就按普通改动处理：改源文件、检查、合并、重装。
 要把纠正变成规则，用 [bug](../features/bug/design/bug-design.md) 的 Heal。
 
-**DSGN-AE `/skill list` 看不到工厂里的 skill。**
+**DSGN-AE `/skill-builder list` 看不到工厂里的 skill。**
 它运行 `coworker skill list`，列出的是 walter-worker 配置里登记的 skill。
 运行结果：列出 13 个，没有一个来自本仓库。
 要看本仓库有哪些 skill，看 README 或者[目录分篇](skill-factory-design-skill-catalog.md)。
@@ -175,10 +175,10 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 | 用户要什么 | 现在有什么 | 差距 | 证据 |
 |---|---|---|---|
 | 多 agent 评审、反复迭代 skill-create（DSGN-P） | 2026-06-10 做过一轮，记录已移出 git | 只做过一次，没有可重复的流程 | ses_14aa890f；`d9baa43`；`add4f31` |
-| MUST 质量门挡住提交（DSGN-V） | 门只写在文字里 | 14 个 skill 有这一节，但没有程序检查 | 第 0096、0105 条；`skills/skill/SKILL.md` |
+| MUST 质量门挡住提交（DSGN-V） | 门只写在文字里 | 14 个 skill 有这一节，但没有程序检查 | 第 0096、0105 条；`skills/skill-builder/SKILL.md` |
 | 合并前跑格式校验（PRD-J） | `check_skills.py` 在本机、提交钩子和 CI 里都跑 | 不查字段是否齐全，也不查必备章节 | DSGN-W、DSGN-X |
 | 改 skill 同时写测试、跑到通过（DSGN-R） | `spec-*` 有测试和评测 | 其余 skill 没有行为测试 | 2891600e；DSGN-X、DSGN-Y |
-| 导入时审查内容安全（PRD-M） | 导入补格式、记出处、查依赖 | 没有内容审查 | [skill 的 QUES-B](../features/skill/design/skill-design.md) |
+| 导入时审查内容安全（PRD-M） | 导入补格式、记出处、查依赖 | 没有内容审查 | [skill-builder 的 QUES-B](../features/skill-builder/design/skill-builder-design.md) |
 | 装进 Claude Code、OpenCode、Cursor（DSGN-T） | Claude Code 用 plugin，另外两个用脚本 | 符合 | ef7cf4dd；DSGN-AA |
 | 改名或删除后不留旧副本 | 脚本每次重建自己的链接 | 部分：Claude Code 更新以后旧版本怎么处理没有验证；旧安装留下的副本要另外删 | DSGN-AB |
 | 升级由一个 skill 全包（DSGN-U） | 那个 skill 已删除，改成每个工具一条命令 | 已改 | DSGN-AC；`b40eaa4` |
@@ -202,3 +202,4 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 | 2026-12-13 | CI 表：网站 workflow 只检查、不部署（ARD-DA） |
 | 2026-12-14 | DSGN-AA：也部署 `import-skills/`；DSGN-W 列全检查项；安装用例 51 个（ARD-G） |
 | 2026-12-25 | DSGN-AA、DSGN-AB、DSGN-AC 和对照表改到 plugin 和新脚本的安装方式（ARD-I） |
+| 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |

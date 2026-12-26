@@ -14,8 +14,8 @@ last_verified: 2026-12-25
 
 | ID | Case | Oracle | 结果 |
 |---|---|---|---|
-| **TST-A** | `run_spec_checks.py` exit 0 on docs/features | 手工运行；CI 只检查 SDD 一个目录（QUES-B）。覆盖 PRD-N1 | 未跑 |
-| **TST-B** | spec-organize test_checks pytest | `skills/spec-organize/tests/test_checks.py`。覆盖 PRD-F4 | 未跑 |
+| **TST-A** | `run_spec_checks.py` exit 0 on docs/features | 手工运行；CI 只检查 SDD 一个目录（QUES-B）。覆盖 PRD-N1 | 通过 2026-12-25 |
+| **TST-B** | spec-organize test_checks pytest | `skills/spec-organize/tests/test_checks.py`。覆盖 PRD-F4 | 通过 2026-12-25 |
 | **TST-C** | auto-tdd + bug SKILL smoke | 还没有这个测试（QUES-K）。覆盖 PRD-F1、PRD-F2 | 未跑 |
 
 TST-D 到 TST-V 和需求对照表在[工具分篇](quality-automation-test-plan-tooling.md)里；QUES 在 design 里。

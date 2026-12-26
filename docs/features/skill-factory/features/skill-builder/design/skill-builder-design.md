@@ -1,5 +1,5 @@
 ---
-feature: skill
+feature: skill-builder
 type: design
 state: draft
 health: active
@@ -7,10 +7,10 @@ owner: cicidi
 last_verified: 2026-12-25
 ---
 
-# skill — Skill 管理入口
+# skill-builder — Skill 管理入口
 
-本篇说明 `skill` 这个 skill 做什么：创建、修改、导入、列出 the-super-lab 里的 skill。
-源文件：`skills/skill/SKILL.md`。DSGN-A、DSGN-B、DSGN-C 和 Flow 一节写的是 2026-12-25 改成先改规格以后的版本，它和本篇在同一次提交里。
+本篇说明 `skill-builder` 这个 skill 做什么（它原名 `skill`，2026-12-25 改名，skill-factory 的 ARD-K）：创建、修改、导入、列出 the-super-lab 里的 skill。
+源文件：`skills/skill-builder/SKILL.md`。DSGN-A、DSGN-B、DSGN-C 和 Flow 一节写的是 2026-12-25 改成先改规格以后的版本，它和本篇在同一次提交里。
 
 ## Problem Statement
 
@@ -62,7 +62,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill/SKILL.md` 画成（2026-12-25 改成先改规格以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill-builder/SKILL.md` 画成（2026-12-25 改成先改规格以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -288,7 +288,7 @@ flowchart TD
 ## Further Notes
 
 skill-factory 整体怎么设计，见 [parent design](../../../design/skill-factory-design.md)。
-需求见 [PRD](../prd/skill-prd.md)，决策见 [decision-history](../decision-history/skill-decision-history.md)。
+需求见 [PRD](../prd/skill-builder-prd.md)，决策见 [decision-history](../decision-history/skill-builder-decision-history.md)。
 
 ## Alternatives Considered
 
@@ -336,3 +336,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | 2026-12-25 | DSGN-A、DSGN-B：先起草规格，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写规格；新增 Flow 一节 |
+| 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；源文件夹是 `skills/skill-builder/` |

@@ -107,7 +107,7 @@ Hunt 分支换成一句话，指向 research。描述、触发词、开头的三
 
 其余要改的位置：
 
-- skill 正文：`import-skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill/SKILL.md` 第 90 行。
+- skill 正文：`import-skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill-builder/SKILL.md` 第 90 行。
 - `skills/spec-pipeline/` 下四份文件：`PIPE-OPERATIONS.md`、`SEQUENCE.md`、`INTEGRATIONS.md`、`EXTERNAL-SDD-MAP.md`。
 - 评测工具：`tools/run_gold_eval.py` 第 94 到 95 行按名字读 `skills/<name>/SKILL.md`，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。
 - 评测矩阵 `skills/spec-organize/tests/eval/TST-J-MATRIX.md` 第 9、10 行：改成注入 `skills/research/INTERVIEW.md`。`tools/render_eval_report.py` 第 246 行的说明文字跟着改。

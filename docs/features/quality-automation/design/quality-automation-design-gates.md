@@ -84,7 +84,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 **`pre-commit` 钩子。** 它列出暂存区里新增、复制、修改或改名的文件中，匹配 `skills/*/*.md`、`import-skills/*/*.md` 或 `personal-skills/*/*.md` 的那些，再留下所在目录里有 `SKILL.md` 的。
 一个都没有时，它直接以 0 退出。
 否则它对这些目录运行 skill 检查脚本（DSGN-W）；脚本报出问题时，钩子打印 `check_skills found problems in a staged skill file (bypass once: git commit --no-verify)`，拦下这次提交。
-它执行的规则属于 skill-factory 的子 feature skill（那里的 [ARD-L](../../skill-factory/features/skill/decision-history/skill-decision-history.md#ard-l) 和 [ARD-M](../../skill-factory/features/skill/decision-history/skill-decision-history.md#ard-m)）。
+它执行的规则属于 skill-factory 的子 feature skill-builder（那里的 [ARD-L](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-l) 和 [ARD-M](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m)）。
 
 **`commit-msg` 钩子。** 它对提交说明文件运行两次 `tools/check_commit_gates.py`，一次是 `tracker`，一次是 `review`。
 第一次失败了它也照样跑第二次，两次里有一次失败就拦下提交。
@@ -175,7 +175,7 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 ### DSGN-W — skill 检查脚本和仓库根目录的测试
 
 `tools/check_skills.py` 检查 skill 文件的格式。
-查什么由别的 feature 规定：skill-factory 的子 feature skill（那里的 [ARD-K](../../skill-factory/features/skill/decision-history/skill-decision-history.md#ard-k)、[ARD-M](../../skill-factory/features/skill/decision-history/skill-decision-history.md#ard-m) 和 [ARD-N](../../skill-factory/features/skill/decision-history/skill-decision-history.md#ard-n)），以及 skill-factory 自己的 ARD-I（插件里的路径）和 [ARD-J](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)（`Spec:` 一行）。
+查什么由别的 feature 规定：skill-factory 的子 feature skill-builder（那里的 [ARD-K](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k)、[ARD-M](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m) 和 [ARD-N](../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)），以及 skill-factory 自己的 ARD-I（插件里的路径）和 [ARD-J](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)（`Spec:` 一行）。
 按 commit `660a6b1`，脚本开头的说明和代码里一共有这些检查项：
 
 | 检查项 | 报什么 |
