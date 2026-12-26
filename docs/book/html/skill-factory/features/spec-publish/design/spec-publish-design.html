@@ -32,15 +32,15 @@
       
       <div class="doc-body">
         <h2 id="spec-publish--把各项目的-spec-站点部署到本机的-dashboard-网站">spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</h2>
-<p>本篇说明 <code>spec-publish</code> 这个 skill 现在怎么工作。它是事后补写的规格，写的是代码今天的行为。 需求见 <a href="../prd/spec-publish-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-publish-decision-history.html">decision-history</a>。 写本篇时（2026-12-25），源文件都按 commit <code>98ae80f</code> 核对：<a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a>（下称 SKILL.md，在 commit <code>98ae80f</code> 是 81 行）、<a href="../../../../../../../skills/spec-publish/spec_publish.py"><code>skills/spec-publish/spec_publish.py</code></a>（下称旧脚本，182 行）和 <a href="../../../../../../../tests/test_spec_publish.py"><code>tests/test_spec_publish.py</code></a>（下称测试）。 下文写 <code>SKILL.md:行号</code>、<code>spec_publish.py:行号</code> 和 <code>test_spec_publish.py:行号</code> 时，行号都按 commit <code>98ae80f</code>。 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 <code>Spec:</code> 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行。 SKILL.md 由 commit <code>545f6f8</code>（2026-12-06）加入，2026-12-13 改过三次：<code>3da0c77</code> 加了 linked worktree 一段，<code>e36934e</code> 把部署目标改成 <code>localhost:8099/specs/</code>，合并提交 <code>4f0a8ea</code> 把两处合在一起。 加入本篇的这次改动再给它加上 <code>Spec:</code> 一行，指向本篇。 旧脚本和测试自 <code>545f6f8</code> 以来没有改过。 本篇没有运行 SKILL.md 的五步，也没有运行旧脚本的主流程；2026-12-25 只跑了测试和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>。 SKILL.md 第 3 步用的链接脚本 <code>web/link_specs.py</code> 属于 walter-worker 项目，不在本仓库，本篇没有读它的代码。 源文件没有说的事写 UNKNOWN，并写明要去问什么；标&quot;推断&quot;的句子是写本篇的 agent 的结论，没有实测。 术语 skill、SDD 等见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 设计的术语表</a>，其余的在第一次出现时解释。 本篇说网站在&quot;本机&quot;，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 <a class="id-ref" href="#DSGN-L">DSGN-L</a>。</p>
+<p>本篇说明 <code>spec-publish</code> 这个 skill 现在怎么工作。它是事后补写的规格，写的是代码今天的行为。 需求见 <a href="../prd/spec-publish-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-publish-decision-history.html">decision-history</a>。 写本篇时（2026-12-25），源文件都按 commit <code>98ae80f</code> 核对：<a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a>（下称 SKILL.md，在 commit <code>98ae80f</code> 是 81 行）、<code>skills/spec-publish/spec_publish.py</code>（下称旧脚本，182 行）和 <code>tests/test_spec_publish.py</code>（下称测试）。 下文写 <code>SKILL.md:行号</code>、<code>spec_publish.py:行号</code> 和 <code>test_spec_publish.py:行号</code> 时，行号都按 commit <code>98ae80f</code>。 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 <code>Spec:</code> 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行。 SKILL.md 由 commit <code>545f6f8</code>（2026-12-06）加入，2026-12-13 改过三次：<code>3da0c77</code> 加了 linked worktree 一段，<code>e36934e</code> 把部署目标改成 <code>localhost:8099/specs/</code>，合并提交 <code>4f0a8ea</code> 把两处合在一起。 加入本篇的这次改动再给它加上 <code>Spec:</code> 一行，指向本篇。 旧脚本和测试自 <code>545f6f8</code> 以来没有改过，2026-12-25 按 <a href="../decision-history/spec-publish-decision-history.html#ard-d">ARD-D</a> 删除；下文引用它们的行号时，指 commit <code>98ae80f</code> 里的文件。 本篇没有运行 SKILL.md 的五步，也没有运行旧脚本的主流程；2026-12-25 只跑了测试和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>。 SKILL.md 第 3 步用的链接脚本 <code>web/link_specs.py</code> 属于 walter-worker 项目，不在本仓库，本篇没有读它的代码。 源文件没有说的事写 UNKNOWN，并写明要去问什么；标&quot;推断&quot;的句子是写本篇的 agent 的结论，没有实测。 术语 skill、SDD 等见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 设计的术语表</a>，其余的在第一次出现时解释。 本篇说网站在&quot;本机&quot;，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 <a class="id-ref" href="#DSGN-L">DSGN-L</a>。</p>
 <h3 id="problem-statement">Problem Statement</h3>
-<p>每个项目的 spec 站点都在自己的 <code>docs/book/html</code> 目录里（SKILL.md:26-27）。 SKILL.md 用其中的 <code>index.html</code> 判断一个项目有没有站点、页面是不是最新（SKILL.md:33、SKILL.md:47）；旧脚本的卡片链接也指向这个文件（<code>spec_publish.py:23</code>、<code>spec_publish.py:48</code>）。 用户想要一个固定的网址，网站由本机提供，打开就能进到任何一个项目的站点，并且不想为此搬动任何 spec 文件（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 用户原话见 PRD 的 Overview。 2026-12-06 的第一版为此另写了一个主页、另起了一个服务器；2026-12-13 改成和 coworker dashboard 同一个网站，原因记在 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>。 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站。</p>
+<p>每个项目的 spec 站点都在自己的 <code>docs/book/html</code> 目录里（SKILL.md:26-27）。 SKILL.md 用其中的 <code>index.html</code> 判断一个项目有没有站点、页面是不是最新（SKILL.md:33、SKILL.md:47）。 用户想要一个固定的网址，网站由本机提供，打开就能进到任何一个项目的站点，并且不想为此搬动任何 spec 文件（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 用户原话见 PRD 的 Overview。 2026-12-06 的第一版为此另写了一个主页、另起了一个服务器；2026-12-13 改成和 coworker dashboard 同一个网站，原因记在 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>。 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站。</p>
 <h3 id="solution">Solution</h3>
-<p>现在的 skill 是一份 SKILL.md，它让 agent 按顺序做五步（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 skill 自己不提供网站，也不启动服务器：网站是 coworker dashboard 的，地址是 <code>http://localhost:8099/specs/</code>（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a>）。 agent 先确认主检出和页面是最新的，再运行 walter-worker 的链接脚本刷新项目列表，然后检查结果，把网址告诉用户。 网站只链接到各项目自己的 <code>docs/book/html</code>，什么都不复制（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 目录里还留着第一版的脚本 <code>spec_publish.py</code>，这五步不再运行它（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
+<p>现在的 skill 是一份 SKILL.md，它让 agent 按顺序做五步（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 skill 自己不提供网站，也不启动服务器：网站是 coworker dashboard 的，地址是 <code>http://localhost:8099/specs/</code>（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a>）。 agent 先确认主检出和页面是最新的，再运行 walter-worker 的链接脚本刷新项目列表，然后检查结果，把网址告诉用户。 网站只链接到各项目自己的 <code>docs/book/html</code>，什么都不复制（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 第一版的脚本 <code>spec_publish.py</code> 已经删掉（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <p>用户故事见 <a href="../prd/spec-publish-prd.html#user-stories">PRD</a>，本篇不重复。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 的目录里有两个被 git 跟踪的文件：SKILL.md 和旧脚本（commit <code>98ae80f</code> 的 <code>skills/spec-publish/</code>）。 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。 五步里写明的命令有四条：<code>git pull --ff-only</code>（SKILL.md:44）、<code>python3 tools/build_sdd_site.py</code>（SKILL.md:48）、<code>python3 ~/.coworker/deploy/walter-worker/web/link_specs.py</code>（SKILL.md:57）和一条 <code>curl</code>（SKILL.md:64）。 链接脚本的路径写在 SKILL.md 里：先用 dashboard 运行所在的那个 walter-worker 克隆，它不存在时用 dashboard 安装来源的 walter-worker 检出（SKILL.md:54-61）。 部署目标由 SDD 的 ARD-DA 决定，本 skill 只照着做。</p>
+<p>skill 的目录里只有一个被 git 跟踪的文件：SKILL.md（旧脚本已按 <a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a> 删除）。 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。 五步里写明的命令有四条：<code>git pull --ff-only</code>（SKILL.md:44）、<code>python3 tools/build_sdd_site.py</code>（SKILL.md:48）、<code>python3 ~/.coworker/deploy/walter-worker/web/link_specs.py</code>（SKILL.md:57）和一条 <code>curl</code>（SKILL.md:64）。 链接脚本的路径写在 SKILL.md 里：先用 dashboard 运行所在的那个 walter-worker 克隆，它不存在时用 dashboard 安装来源的 walter-worker 检出（SKILL.md:54-61）。 部署目标由 SDD 的 ARD-DA 决定，本 skill 只照着做。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> 用户要部署、发布、刷新或打开 spec 网站时用（SKILL.md:31；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>）。 某个项目的站点刚建好、它的分支刚合并，或者一个新项目第一次有了 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a> 时也用（SKILL.md:32-33）。 触发词有八个：publish spec、spec home、spec publish、deploy spec、deploy the spec site、发布 spec、spec 主页、部署 spec（SKILL.md:10-18，在 frontmatter 里，即文件开头两条 <code>---</code> 之间的元数据）。 SKILL.md 规定，说&quot;deploy&quot;、&quot;publish&quot;或&quot;release&quot;一个 spec 站点，指的都是本机网站的这个地址（SKILL.md:25-26）。 写或改 spec 的 markdown 用 spec-write（SKILL.md:37）。 要把站点公开到互联网上时，agent 先问用户，不自己加 GitHub Pages 的 workflow（SKILL.md:38-39；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-L">PRD-L</a>）。 GitHub Pages 是 GitHub 提供的静态网站托管，workflow 指 GitHub Actions 的自动化脚本。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 地址和归属。</strong> 列表页是 <code>http://localhost:8099/specs/</code>，它列出每个项目；项目页是 <code>http://localhost:8099/specs/&lt;project&gt;/</code>（SKILL.md:24-25；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>）。 这个网站和 coworker dashboard 是同一个（SKILL.md:23-24；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a>）。 网站链接到每个项目自己的 <code>docs/book/html</code>，不复制任何文件（SKILL.md:26-27；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 skill 不为 spec 站点另起服务器（SKILL.md:74）。 &quot;链接&quot;在磁盘上具体是什么、链接放在哪里，SKILL.md 没有写，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
@@ -72,43 +72,16 @@
 <td><a class="id-ref" href="../prd/spec-publish-prd.html#PRD-J">PRD-J</a></td>
 </tr>
 <tr>
-<td>不为 spec 站点另起服务器；<code>spec_publish.py</code> 和它在 8098 端口上的页面是以前的做法，已经停用</td>
-<td>SKILL.md:74-75</td>
+<td>不为 spec 站点另起服务器</td>
+<td>SKILL.md:74</td>
 <td><a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a></td>
 </tr>
 </tbody></table></div>
-<p>这四条靠 agent 读 SKILL.md 来遵守；SKILL.md 和旧脚本里都没有检查它们的代码。</p>
+<p>这四条靠 agent 读 SKILL.md 来遵守；本仓库没有检查它们的代码。</p>
 <p>第二条的原文是&quot;<span class="lvl lvl--must">MUST</span>: never move, copy or edit a project&#x27;s spec files&quot;（SKILL.md:72）。 SKILL.md 没有定义&quot;spec files&quot;指哪些文件。 它在别处说了三件相关的事。 第一件，什么都不复制，网站链接到每个项目自己的 <code>docs/book/html</code>（SKILL.md:26-27）。 第二件，写或改 spec 的 markdown 用 spec-write（SKILL.md:37）。 第三件，第一步在主检出里运行 <code>git pull --ff-only</code>，第二步问过用户之后运行建站脚本（SKILL.md:44、SKILL.md:46-48）。 这两条命令都会改动项目目录里的文件：pull 把主检出更新到合并后的提交；重建重新生成 <code>docs/book/html</code> 下的 HTML 页面，并且只在用户同意之后才做（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 所以这条规则说的不可能是&quot;项目目录里什么都不变&quot;。 推断：它指 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown；SKILL.md 自己规定的 pull 和重建不算&quot;edit&quot;。 用户的原话只说了位置（&quot;不要改他们的文件位置&quot;，<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）；&quot;copy&quot;和&quot;edit&quot;两个词出自 SKILL.md。 规则的原意要问用户，见 <a class="id-ref" href="#QUES-J">QUES-J</a>。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 留在目录里的旧脚本。</strong> <code>spec_publish.py</code> 是 2026-12-06 第一版的做法（commit <code>545f6f8</code>）。 SKILL.md 说它和它在 8098 端口上的页面是&quot;the earlier way, now turned off&quot;（SKILL.md:74-75），五步里没有一步运行它。 脚本文件和它的四个测试仍然在仓库里（Testing Decisions）。 &quot;turned off&quot;具体做了什么、停用后为什么没有删掉脚本和测试，SKILL.md 没有写，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 旧脚本被运行时会做什么。</strong> 这一条只描述留在仓库里的代码，好让人知道这个文件的作用；它不是现在的发布流程。 脚本有四个选项，都可以不写（<code>spec_publish.py:162-166</code>）。</p>
-<div class="table-wrap"><table><thead><tr>
-<th>选项</th>
-<th>默认值</th>
-<th>作用</th>
-</tr></thead><tbody>
-<tr>
-<td><code>--root DIR</code></td>
-<td><code>~/project</code></td>
-<td>项目总目录</td>
-</tr>
-<tr>
-<td><code>--port N</code></td>
-<td>8098</td>
-<td>服务器的端口</td>
-</tr>
-<tr>
-<td><code>--no-serve</code></td>
-<td>不带</td>
-<td>只写主页，不检查也不启动服务器</td>
-</tr>
-<tr>
-<td><code>--install-service</code></td>
-<td>不带</td>
-<td>另外安装一个开机自启的服务</td>
-</tr>
-</tbody></table></div>
-<p>一次运行按固定顺序做四件事：扫描项目，写主页，带了 <code>--install-service</code> 时安装服务，没带 <code>--no-serve</code> 时确保服务器在运行（<code>spec_publish.py:169-178</code>）。 扫描只看两层：<code>&lt;总目录&gt;/&lt;仓库&gt;</code> 和 <code>&lt;总目录&gt;/&lt;分组&gt;/&lt;仓库&gt;</code>，目录下有 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a> 才算一个项目（<code>spec_publish.py:40</code>）。 <code>.git</code> 是一个普通文件的目录被跳过，这是 git 给 linked worktree 的记号；没有 <code>.git</code> 的目录保留（<code>spec_publish.py:27-28</code>、<code>spec_publish.py:42-43</code>；<code>test_spec_publish.py:29-41</code>）。 主页写到 <code>&lt;总目录&gt;/index.html</code>，每个项目一张卡片，卡片是指向那个项目站点的相对链接（<code>spec_publish.py:48</code>、<code>spec_publish.py:57-66</code>、<code>spec_publish.py:99-104</code>）。 主页的第二行是一句注释 <code>&lt;!-- generated by spec-publish --&gt;</code>，下称标记（<code>spec_publish.py:24</code>、<code>spec_publish.py:68-69</code>）。 <code>index.html</code> 已经存在而里面没有标记时，脚本不覆盖它，打印&quot;refusing to overwrite&quot;并以退出码 1 结束（<code>spec_publish.py:101-102</code>；<code>test_spec_publish.py:54-60</code>）。 端口上已经有程序在监听时，脚本请求 <code>/index.html</code>：返回内容里有标记就复用这个服务器，没有就提示换 <code>--port</code> 并退出（<code>spec_publish.py:120-124</code>）。 端口上没有程序时，脚本启动 Python 自带的静态文件服务器 <code>http.server</code>，它只绑定 <code>127.0.0.1</code>，提供的是整个总目录（<code>spec_publish.py:125-130</code>）。 <code>127.0.0.1</code> 是只有这台机器自己能连上的回环地址；静态文件服务器指只把磁盘上的文件原样发给浏览器的程序。 <code>--install-service</code> 写文件 <code>~/.config/systemd/user/spec-home.service</code>，再运行 <code>systemctl --user daemon-reload</code> 和 <code>systemctl --user enable --now spec-home.service</code>（<code>spec_publish.py:151-157</code>）。 systemd 是 Linux 上管理后台服务的程序，这里用的是属于单个用户的&quot;用户服务&quot;。 所以不带 <code>--no-serve</code> 运行旧脚本，就会在 8098 端口上启动一个服务器，这正是 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 第四条禁止的事。</p>
-<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 谁能打开网站，靠什么保护。</strong> 用户 2026-12-25 回答 <a class="id-ref" href="#QUES-F">QUES-F</a> 时说：网站不只对本机开放，这是有意的，它靠密码保护。 所以本篇说的&quot;本机&quot;只表示网站放在这台机器上，不表示只有这台机器能访问。 SKILL.md 还没有写这条规则。 它提到密码的地方只有两处，说的都是 dashboard 的密码：第四步说 dashboard 设了密码时 <code>curl</code> 得到 401（SKILL.md:65），Quality Gates 说不打印也不索要密码（SKILL.md:73）。 SKILL.md 把密码写成有条件的（&quot;when the dashboard has a password&quot;）：它没有要求密码一定设着，也没有检查这一点的步骤，第四步把没有密码时的 200 算作通过（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本机以外的哪些机器能连上、它们用什么地址（SKILL.md 里的地址都写作 <code>localhost</code>）、密码在哪里设、由谁保证它一直设着，源文件都没有写，属于 UNKNOWN；这些事归 walter-worker 的 dashboard，要查 walter-worker 或问用户（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 旧脚本的做法不同：它的服务器只绑定 <code>127.0.0.1</code>（<a class="id-ref" href="#DSGN-K">DSGN-K</a>），那套做法已经停用（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 旧脚本已经删除。</strong> <code>spec_publish.py</code> 是 2026-12-06 第一版的做法（commit <code>545f6f8</code>）。 它在 8098 端口上另起一个服务器，SDD 的 ARD-DA 停用了这套做法，五步里没有一步运行它。 脚本和它的四个测试在 2026-12-25 删除（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a>）；当时的代码见 commit <code>98ae80f</code> 的 <code>skills/spec-publish/spec_publish.py</code>。 停用时具体做了什么，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 旧脚本被运行时会做什么（已删除）。</strong> 这一条原来描述旧脚本的选项和四步；脚本已经删掉（<a href="../decision-history/spec-publish-decision-history.html#ard-d">ARD-D</a>），描述留在本篇 commit <code>660a6b1</code> 的版本里。</p>
+<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 谁能打开网站，靠什么保护。</strong> 用户 2026-12-25 回答 <a class="id-ref" href="#QUES-F">QUES-F</a> 时说：网站不只对本机开放，这是有意的，它靠密码保护。 所以本篇说的&quot;本机&quot;只表示网站放在这台机器上，不表示只有这台机器能访问。 SKILL.md 还没有写这条规则。 它提到密码的地方只有两处，说的都是 dashboard 的密码：第四步说 dashboard 设了密码时 <code>curl</code> 得到 401（SKILL.md:65），Quality Gates 说不打印也不索要密码（SKILL.md:73）。 SKILL.md 把密码写成有条件的（&quot;when the dashboard has a password&quot;）：它没有要求密码一定设着，也没有检查这一点的步骤，第四步把没有密码时的 200 算作通过（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本机以外的哪些机器能连上、它们用什么地址（SKILL.md 里的地址都写作 <code>localhost</code>）、密码在哪里设、由谁保证它一直设着，源文件都没有写，属于 UNKNOWN；这些事归 walter-worker 的 dashboard，要查 walter-worker 或问用户（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 旧脚本的做法不同：它的服务器只绑定 <code>127.0.0.1</code>（commit <code>98ae80f</code> 的 <code>spec_publish.py:128</code>），那套做法已经停用，脚本也已删除（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -214,7 +187,7 @@ flowchart TD
   write --&gt; done
   askPub --&gt; open</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>现在的五步在本仓库没有自动测试。 <a href="../../../../../../../tests/test_spec_publish.py"><code>tests/test_spec_publish.py</code></a> 的四个测试只测旧脚本的三个函数 <code>discover</code>、<code>render</code> 和 <code>write_home</code>（<code>test_spec_publish.py:14</code>）。 它们用临时目录，覆盖四件事：只保留主检出，分组目录下的仓库也能找到，没有 <code>.git</code> 的目录保留（<code>test_spec_publish.py:29-41</code>）；主页里有标记、有项目的链接和 feature 数（<code>test_spec_publish.py:43-50</code>）；不带标记的 <code>index.html</code> 不被覆盖并且内容不变（<code>test_spec_publish.py:54-60</code>）；带标记的可以重写（<code>test_spec_publish.py:62-67</code>）。 2026-12-25 在 commit <code>98ae80f</code> 上运行 <code>python3 -B -m unittest tests.test_spec_publish</code>，4 个全过；运行 <code>python3 -B tools/check_skills.py skills/spec-publish</code>，报告 0 个问题。 旧脚本的服务器启动和复用、端口被占、<code>--install-service</code> 没有自动测试。 PR #10 记录了第一版合并时的检查：<code>python3 -m unittest discover -s tests</code> 12 个全过，其中 4 个是本 skill 的；<code>tools/check_skills.py skills/spec-publish</code> 0 个问题。 SKILL.md 的三个 Test Scenarios 见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>。它们有没有被实际跑过，walter-worker 那边有没有 <code>link_specs.py</code> 的自动测试，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<p>现在的五步在本仓库没有自动测试。 旧脚本的四个测试（<code>tests/test_spec_publish.py</code>）随脚本一起删掉了（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a>）。 2026-12-25 运行 <code>python3 -B tools/check_skills.py skills/spec-publish</code>，报告 0 个问题。 PR #10 记录了第一版合并时的检查：<code>python3 -m unittest discover -s tests</code> 12 个全过，其中 4 个是本 skill 的；<code>tools/check_skills.py skills/spec-publish</code> 0 个问题。 SKILL.md 的三个 Test Scenarios 见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>。它们有没有被实际跑过，walter-worker 那边有没有 <code>link_specs.py</code> 的自动测试，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>写 spec 的 markdown、建站脚本本身、发布到 GitHub Pages、显示 worktree 里的站点，都不在本 skill 里，理由见 <a href="../prd/spec-publish-prd.html#out-of-scope">PRD 的 Out of Scope</a>。 提供 <code>/specs/</code> 网站、链接脚本、dashboard 的密码和启动方式，都属于 walter-worker 项目，本篇不描述它们的实现。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -222,7 +195,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>继续用 GitHub Pages，或者继续用 8098 端口上单独的主页：都被否决，理由在 SDD 的 ARD-DA，本篇不重复。 把 spec 放到 8099、让 coworker dashboard 换端口：2026-12-06 提问记录里的一个选项，用户没有选（会话 27f2734d）。 把 spec 挂在 dashboard 的 <code>/specs/</code> 路径下：2026-12-06 提问记录里的另一个选项，当时的说明是要改 walter-worker 的代码，用户没有选；2026-12-13 SDD 的 ARD-DA 改成了这个做法。 每个 worktree 都列出来：用户没有选，选了只列主检出（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-B">ARD-B</a>）。 把各项目的站点搬到一个目录：用户明确说不要改文件位置（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-A">ARD-A</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>coworker dashboard 没开着时看不到网站（SDD 的 ARD-DA 的代价一段）。 skill 依赖另一个项目的脚本和 SKILL.md 里写死的路径 <code>~/.coworker/deploy/walter-worker/</code>；那边改了，SKILL.md 要跟着改。 五步没有自动测试，做得对不对全靠 agent 照着 SKILL.md 做（Testing Decisions）。 按 SKILL.md，新项目有了第一个站点后运行本 skill，链接脚本就把它链接上（SKILL.md:33、SKILL.md:59）；网站会不会自己发现新项目属于 UNKNOWN，见 <a href="../prd/spec-publish-prd.html#out-of-scope">PRD 的 Out of Scope</a>。 目录里留着一个已经停用、但一运行就会起服务器的脚本（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。</p>
+<p>coworker dashboard 没开着时看不到网站（SDD 的 ARD-DA 的代价一段）。 skill 依赖另一个项目的脚本和 SKILL.md 里写死的路径 <code>~/.coworker/deploy/walter-worker/</code>；那边改了，SKILL.md 要跟着改。 五步没有自动测试，做得对不对全靠 agent 照着 SKILL.md 做（Testing Decisions）。 按 SKILL.md，新项目有了第一个站点后运行本 skill，链接脚本就把它链接上（SKILL.md:33、SKILL.md:59）；网站会不会自己发现新项目属于 UNKNOWN，见 <a href="../prd/spec-publish-prd.html#out-of-scope">PRD 的 Out of Scope</a>。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -249,10 +222,6 @@ flowchart TD
 <td>网站只显示主检出（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）</td>
 </tr>
 <tr>
-<td>有人照旧的描述运行 <code>spec_publish.py</code>，8098 上又多出一个服务器</td>
-<td>规则禁止另起服务器（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）；旧描述见 <a class="id-ref" href="#QUES-E">QUES-E</a></td>
-</tr>
-<tr>
 <td>网站能从本机以外访问（<a class="id-ref" href="#DSGN-L">DSGN-L</a>），而 dashboard 没有设密码；第四步把这时的 200 算作通过，发现不了</td>
 <td>UNKNOWN：SKILL.md 没有要求先确认设了密码，也没有检查它的步骤。用户 2026-12-25 说网站靠密码保护；谁保证密码一直设着，要查 walter-worker 或问用户（<a class="id-ref" href="#QUES-F">QUES-F</a>）</td>
 </tr>
@@ -275,7 +244,7 @@ flowchart TD
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>&quot;now turned off&quot;（SKILL.md:75）具体做了什么？旧脚本、它的测试、<code>~/project/index.html</code> 和 <code>spec-home</code> 的服务文件，是留着还是删掉？</td>
-<td>用户 2026-12-25 回答：旧脚本和它的测试删掉，另开一个 PR 做。&quot;turned off&quot;当时具体做了什么、另外两个文件怎么处理，仍是 UNKNOWN</td>
+<td>用户 2026-12-25 回答：旧脚本和它的测试删掉，另开一个 PR 做；已删（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a>）。&quot;turned off&quot;当时具体做了什么、另外两个文件怎么处理，仍是 UNKNOWN</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -289,7 +258,7 @@ flowchart TD
 <tr>
 <td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
 <td>五步和 SKILL.md 的三个 Test Scenarios 在本仓库没有自动测试。walter-worker 有没有测 <code>link_specs.py</code>？三个场景实际跑过吗？要不要在本仓库补测试？</td>
-<td>UNKNOWN：本仓库只有旧脚本的四个测试</td>
+<td>UNKNOWN：本仓库没有这五步的测试</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -337,7 +306,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>skill 本身的改动都在 git 里，用 <code>git revert</code> 撤回。 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown（<a class="id-ref" href="#DSGN-I">DSGN-I</a> 第二条和表下的说明）。 它会改动项目目录的地方有两处：第一步的 pull 和第二步的重建。下面两句说怎么退回。 第一步的 <code>git pull --ff-only</code> 会把主检出移到新的提交；要退回，得用 git 把它移回原来的提交，SKILL.md 没有写这一步。 第二步的重建只在用户同意之后做，它重新生成 <code>docs/book/html</code> 下的页面（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 在本仓库，这些页面被 git 跟踪（commit <code>98ae80f</code> 的 <code>docs/book/html/</code>），要退回可以用 git 恢复这个目录。 别的仓库是否也跟踪这些页面、建站脚本会不会写这个目录以外的文件，SKILL.md 没有写，属于 UNKNOWN；要读各仓库的 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>。 第三步的链接脚本再运行一次，会去掉已经不存在的项目（SKILL.md:59）；手动去掉某一个项目的链接要怎么做，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 回到 8098 端口上单独主页的做法已经被 SDD 的 ARD-DA 否决；旧脚本还在，它留下的文件怎么处理见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
+<p>skill 本身的改动都在 git 里，用 <code>git revert</code> 撤回。 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown（<a class="id-ref" href="#DSGN-I">DSGN-I</a> 第二条和表下的说明）。 它会改动项目目录的地方有两处：第一步的 pull 和第二步的重建。下面两句说怎么退回。 第一步的 <code>git pull --ff-only</code> 会把主检出移到新的提交；要退回，得用 git 把它移回原来的提交，SKILL.md 没有写这一步。 第二步的重建只在用户同意之后做，它重新生成 <code>docs/book/html</code> 下的页面（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 在本仓库，这些页面被 git 跟踪（commit <code>98ae80f</code> 的 <code>docs/book/html/</code>），要退回可以用 git 恢复这个目录。 别的仓库是否也跟踪这些页面、建站脚本会不会写这个目录以外的文件，SKILL.md 没有写，属于 UNKNOWN；要读各仓库的 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>。 第三步的链接脚本再运行一次，会去掉已经不存在的项目（SKILL.md:59）；手动去掉某一个项目的链接要怎么做，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 回到 8098 端口上单独主页的做法已经被 SDD 的 ARD-DA 否决；旧脚本已删除（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a>），它在本机留下的文件怎么处理见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Date</th>
@@ -362,6 +331,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>审查后修改：新增 <a class="id-ref" href="#DSGN-L">DSGN-L</a>（访问范围和密码）和 <a class="id-ref" href="#QUES-J">QUES-J</a>，说明&quot;spec 文件&quot;规则的范围，改正行号说明和几处引用</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>旧脚本和它的测试已删除（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a>）：<a class="id-ref" href="#DSGN-J">DSGN-J</a> 改写，<a class="id-ref" href="#DSGN-K">DSGN-K</a> 的描述删去，测试、风险和未决问题跟着改</td>
 </tr>
 </tbody></table></div>
       </div>
