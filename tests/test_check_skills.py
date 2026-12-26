@@ -102,6 +102,9 @@ def test_readme_and_the_folders_must_agree(tmp_path, capsys, monkeypatch):
     out = capsys.readouterr().out
     assert "skills/demo is not listed" in out and "personal-skills/gone is listed but does not exist" in out
     (tmp_path / "README.md").write_text("| [demo](skills/demo/) | x |\n", encoding="utf-8")
+    # A skill written here also names its spec (skill-factory ARD-J).
+    (tmp_path / "demo-design.md").write_text("# demo\n\n## Flow\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `demo-design.md` in this repository.\n", encoding="utf-8")
     assert check_skills.main([]) == 0
 
 
@@ -113,7 +116,9 @@ def _plugin_repo(tmp_path, monkeypatch, root, method_text):
     (tmp_path / "personal-skills/tool/run.py").write_text("x\n", encoding="utf-8")
     d = tmp_path / root / "demo"
     d.mkdir(parents=True, exist_ok=True)
-    (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+    # A skill written here names its spec (skill-factory ARD-J).
+    (tmp_path / "demo-design.md").write_text("# demo\n\n## Flow\n", encoding="utf-8")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `demo-design.md` in this repository.\n", encoding="utf-8")
     (d / "METHOD.md").write_text(method_text, encoding="utf-8")
     monkeypatch.setattr(check_skills, "ROOT", tmp_path)
     return d
@@ -150,3 +155,42 @@ def test_a_relative_link_out_of_the_skill_folder_is_reported(tmp_path, capsys, m
     d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nSee [the standard](../other/STANDARD.md).\n")
     assert check_skills.main([str(d)]) == 1
     assert "METHOD.md:3 escape: ../other/STANDARD.md leaves the skill folder" in capsys.readouterr().out
+
+
+SPEC_LINE = "Spec: `{}` in the the-super-lab repository (flow diagrams: its `Flow` section).\n"
+
+
+def test_spec_line_must_name_a_design_that_has_a_flow_section(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    skill = d / "SKILL.md"
+    cases = {
+        "docs/features/no-such/design/no-such-design.md": "spec: docs/features/no-such/design/no-such-design.md does not exist",
+        "docs/features/skill-factory/features/bug/prd/bug-prd.md": "has no `## Flow` section",
+    }
+    for target, message in cases.items():
+        skill.write_text(SKILL + "\n" + SPEC_LINE.format(target), encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1
+        assert message in capsys.readouterr().out
+    skill.write_text(SKILL + "\n" + SPEC_LINE.format("docs/features/skill-factory/features/bug/design/bug-design.md"),
+                     encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_spec_line_may_give_the_path_from_the_plugin_root(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n")
+    (d / "SKILL.md").write_text(SKILL + "\nSpec: `${CLAUDE_PLUGIN_ROOT}/demo-design.md` (flow diagrams).\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+    (tmp_path / "demo-design.md").write_text("# demo\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "spec: demo-design.md has no `## Flow` section" in capsys.readouterr().out
+
+
+def test_a_skill_written_here_needs_a_spec_line_and_an_imported_one_does_not(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(check_skills, "ROOT", tmp_path)
+    for root in ("skills", "personal-skills", "import-skills"):
+        d = tmp_path / root / f"demo-{root}"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
+        check_skills.main([str(d)])
+        out = capsys.readouterr().out
+        assert ("spec: no `Spec:` line" in out) == (root != "import-skills"), (root, out)

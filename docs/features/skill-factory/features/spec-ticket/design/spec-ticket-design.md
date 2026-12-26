@@ -122,6 +122,735 @@ JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个
 **DSGN-O 认领和交接。** 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（PIPE-H-D 到 PIPE-H-F）和「每个会话都有 feature」（PIPE-H-L），这里不重复（PRD-K、ARD-T）。
 spec-ticket 提供五个操作：`ticket`（为清楚的小改动开一张工单）、`claim`（认领）、`done`（完成）、`handoff`（写交接）、`resume`（接手）。地图和 brief 由 wayfinder 自己写。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-ticket/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：调用这个 skill，带上一个<br/>feature 名字或一个 impl-plan 路径"])
+  which{"要做的是什么？"}
+  toPlan(["转到：第 1 到第 3 步"])
+  rd["按第 3 步的办法读出 tracker"]
+  trk{"是哪个 tracker？"}
+  toLocal(["转到：local tracker"])
+  open(["SKILL.md 没有写"])
+  op{"哪个操作？"}
+  toTicket(["转到：ticket"])
+  toClaim(["转到：claim"])
+  toDone(["转到：done"])
+  toHandoff(["转到：handoff"])
+  toResume(["转到：resume"])
+  start --> which
+  which -->|"impl-plan 里的 IMPL 步骤<br/>要变成工单"| toPlan
+  which -->|"claim、done、handoff、resume<br/>或单独一张工单"| rd
+  rd --> trk
+  trk -->|"local"| toLocal
+  trk -->|"github 或<br/>github:OWNER/REPO"| op
+  trk -->|"jira（没有写）"| open
+  op -->|"给清楚的小工作<br/>建一张工单"| toTicket
+  op -->|"在 brief 或工单上<br/>第一次修改之前"| toClaim
+  op -->|"这项工作的测试通过，<br/>审查也做完了"| toDone
+  op -->|"会话停下之前、工作暂停时、<br/>PR 合并之后、<br/>放弃一个分支时"| toHandoff
+  op -->|"新的分支、worktree 或<br/>会话接手这个 feature"| toResume
+```
+
+### 第 1 到第 3 步
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：从 impl-plan 生成工单"])
+  s1["1. Locate：在 FEATURE DIR/impl-plan/<br/>里找 impl-plan 文件"]
+  has{"有文件带着 IMPL-X 加标题的<br/>标题行（2 级或 3 级）吗？"}
+  stopPlan(["停止：先用 spec-write<br/>写出 impl-plan"])
+  s2["2. Blocking-question gate：读 design 的<br/>Open Questions 表（阻塞那一列的<br/>表头是 Blocking 或 阻塞）"]
+  tbl{"有带 Open Questions 表的<br/>design 文件吗？"}
+  none["没有东西挡路；在报告里说明"]
+  blk{"有 QUES 行在阻塞列里写着 yes 或 是 吗<br/>（不分大小写）？"}
+  stopQ(["停止：列出这些行；不要评判<br/>答案那一格；什么都不创建"])
+  s3[["3. Tracker：先问 walter-worker：<br/>coworker tracker resolve --project，<br/>带上 git rev-parse --show-toplevel 的结果"]]
+  okJson{"coworker 在 PATH 上、有 tracker 命令、退出码是 0，<br/>并且打印出一个 JSON 对象（kind、repo、path、<br/>host_label、source、message）吗？"}
+  toFb(["转到：第 3 步的 Fallback"])
+  msg{"message 不是空的吗？"}
+  tell["告诉用户，并把它一字不差地<br/>写在报告的最上面"]
+  hl["host_label（host: 加机器名）就是<br/>github 适配器的 host 标签"]
+  kind{"kind 是哪一个？"}
+  kGh["用 repo（OWNER/REPO）的 GitHub issues；<br/>repo 是空的就用当前仓库"]
+  kLoc["用 path 下的本地 tracker<br/>（通常是 ~/.coworker/tracker）"]
+  open(["SKILL.md 没有写"])
+  env{"JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN<br/>和 JIRA_PROJECT_KEY 都设置了吗？"}
+  stopEnv(["停止：什么都不创建"])
+  to4(["转到：第 4 和第 5 步"])
+  start --> s1
+  s1 --> has
+  has -->|"否"| stopPlan
+  has -->|"是"| s2
+  s2 --> tbl
+  tbl -->|"否"| none
+  tbl -->|"是"| blk
+  none --> s3
+  blk -->|"是"| stopQ
+  blk -->|"否"| s3
+  s3 --> okJson
+  okJson -->|"否，有任何一条不满足"| toFb
+  okJson -->|"是"| msg
+  msg -->|"是"| tell
+  msg -->|"否"| hl
+  tell --> hl
+  hl --> kind
+  kind -->|"github"| kGh
+  kind -->|"jira"| env
+  kind -->|"local"| kLoc
+  kind -->|"其他值（没有写）"| open
+  kGh --> to4
+  kLoc --> to4
+  env -->|"是"| to4
+  env -->|"否，缺了任何一个"| stopEnv
+```
+
+### 第 3 步的 Fallback
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：第 3 步的 Fallback：coworker 不在 PATH 上、<br/>没有 tracker 命令、退出码不是 0，<br/>或者没有打印出一个 JSON 对象"])
+  fb["找写着 tracker: VALUE 的一行；<br/>先找到的那一行算数"]
+  inProj{"这一行在项目的<br/>CLAUDE.local.md 里吗？"}
+  inUser{"这一行在 ~/.claude/CLAUDE.md 里吗？"}
+  fall["用 local，本地 tracker 在<br/>~/.coworker/tracker 下"]
+  sdd{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
+  top["这次退回不能悄悄做：<br/>把它写在报告的最上面"]
+  mach{"有 ~/.coworker/machine.yaml 这个文件吗？"}
+  hostY["host 标签是 host: 加上<br/>这个文件里 name: 的值"]
+  hostN["创建 issue 时不带 host 标签，<br/>并在报告里说明"]
+  val{"值是哪一个？"}
+  stopVal(["停止，并报错"])
+  env{"JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN<br/>和 JIRA_PROJECT_KEY 都设置了吗？"}
+  stopEnv(["停止：什么都不创建"])
+  to4(["转到：第 4 和第 5 步"])
+  start --> fb
+  fb --> inProj
+  inProj -->|"是"| mach
+  inProj -->|"否"| inUser
+  inUser -->|"是"| mach
+  inUser -->|"否"| fall
+  fall --> sdd
+  sdd -->|"是"| top
+  sdd -->|"否"| mach
+  top --> mach
+  mach -->|"是"| hostY
+  mach -->|"否"| hostN
+  hostY --> val
+  hostN --> val
+  val -->|"github、github:OWNER/REPO<br/>或 local"| to4
+  val -->|"jira"| env
+  val -->|"其他任何值"| stopVal
+  env -->|"是"| to4
+  env -->|"否，缺了任何一个"| stopEnv
+```
+
+### 第 4 和第 5 步
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：4. Parse every IMPL（解析每个 IMPL）"])
+  s4["4. 对每个 IMPL 小节，一直读到下一个<br/>同级或更高级的标题"]
+  deps["deps：依赖 或 Depends on 标签之后的每个<br/>IMPL id，在小节的任何位置，到下一个标签<br/>或行尾为止；带条件的依赖也算"]
+  blocks["blocks：挡住 或 Blocks 标签<br/>之后的每个 IMPL id"]
+  frag{"依赖或 blocks 里有一段文字，<br/>既不是 IMPL id，也不是 无 或 none 吗？"}
+  qual{"它只是引出另一个标签的限定语，<br/>或者是跟在某个 id 后面的限定语吗？"}
+  notItem["不算一项；跟在 id 后面的限定语<br/>是一条指向那个 id 的边"]
+  keep["留着写进报告；<br/>绝不悄悄丢掉"]
+  fin{"有一句讲这一项本身或它的状态的话，<br/>说它已经完成、不做 或 dropped 吗？"}
+  noTicket["不建工单：把它列在报告里；状态那一行<br/>不抄进工单"]
+  s5["5. Edges and order（边和顺序）：如果 B 的 deps<br/>提到 A，或 A 的 blocks 提到 B，<br/>那么 A 挡住 B（取并集）"]
+  one{"有一条边只在一边写了吗？"}
+  repOne["报告它"]
+  bad{"有一条边指向未知的 id，<br/>或者它的某一端已经完成吗？"}
+  skipE["跳过这条边，并报告它"]
+  sort["对剩下的 IMPL 做拓扑排序：挡路的<br/>排在前面，并列时按 IMPL id 的顺序"]
+  cyc{"有环吗？"}
+  stopCyc(["停止：报告环上的那些 IMPL；<br/>什么都不创建"])
+  to6(["转到：第 6 步"])
+  start --> s4
+  s4 --> deps
+  deps --> blocks
+  blocks --> frag
+  frag -->|"是"| qual
+  frag -->|"否"| fin
+  qual -->|"是"| notItem
+  qual -->|"否"| keep
+  notItem --> fin
+  keep --> fin
+  fin -->|"是"| noTicket
+  fin -->|"否（一个说另一项完成了的<br/>条件，不算已完成）"| s5
+  noTicket --> s5
+  s5 --> one
+  one -->|"是"| repOne
+  one -->|"否"| bad
+  repOne --> bad
+  bad -->|"是"| skipE
+  bad -->|"否"| sort
+  skipE --> sort
+  sort --> cyc
+  cyc -->|"是"| stopCyc
+  cyc -->|"否"| to6
+```
+
+### 第 6 步
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：6. Confirm（只用于 github 和 jira）"])
+  trk{"是哪个 tracker？"}
+  any{"有新的工单，<br/>或者有要加的边吗？"}
+  s6[/"6. 列出将要创建的东西（母工单，如果是新的；<br/>然后是每个新 IMPL 和挡住它的项），以及要加到<br/>已有工单上的每条阻塞边；<br/>只问用户一次"/]
+  ok{"用户确认了吗？"}
+  open(["SKILL.md 没有写"])
+  to7(["转到：第 7 和第 8 步"])
+  start --> trk
+  trk -->|"local（不问）"| to7
+  trk -->|"github 或 jira"| any
+  any -->|"是"| s6
+  any -->|"否（不要问）"| to7
+  s6 --> ok
+  ok -->|"是"| to7
+  ok -->|"否（没有写）"| open
+```
+
+### 第 7 和第 8 步
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：7. Publish（发布）"])
+  p1["7.1 先处理母工单"]
+  map{"这个 feature 有<br/>开着的 map issue 吗？"}
+  useMap["把这个 map 当作母工单"]
+  findP["找母工单：先查对应表文件，再按标题找<br/>（方括号里的 F，后面是 feature）"]
+  fp{"母工单是在哪里找到的？"}
+  rowP["现在就补上它在对应表里的那一行<br/>（found DATE）"]
+  mkP["创建母工单，<br/>并立刻记下来"]
+  p2["7.2 按顺序处理子工单：对每个 IMPL，先找它<br/>（先查对应表文件，再按完全相同的标题找）"]
+  fc{"这个 IMPL 的工单是在哪里找到的？"}
+  rowC["补上它在对应表里的那一行（found DATE）"]
+  rec["记下来，接着做下一个；绝不修改<br/>已有的工单（只有一个例外：7.4）"]
+  mkC["创建它，带上它的母工单和挡住它的项"]
+  p3["7.3 立刻记下这次创建：写对应表的一行，<br/>local 模式下文件本身就是记录"]
+  blocksOld{"这个新 IMPL 挡住一个<br/>已经有工单的 IMPL 吗？"}
+  p4["7.4 创建新工单之后，马上把这一条阻塞边<br/>加到旧工单上；<br/>旧工单的其他内容一概不动"]
+  more{"顺序里还有下一个 IMPL 吗？"}
+  old{"有一条新边，它两端的 IMPL<br/>都早就有工单了吗？"}
+  repOld["v1 不加这条边：报告它"]
+  gone{"有 IMPL 从 plan 里消失了吗？"}
+  p5["7.5 只报告；绝不关闭或修改<br/>（v1 检测不出 IMPL 文字的改动）"]
+  s8(["结束：8. Report，写在对话里，绝不写进<br/>spec 文档：tracker、新建的、已存在的、跳过的<br/>已完成项、边的问题、未知的 id、不是 IMPL 的<br/>文字、消失的 IMPL、没打上的标签"])
+  start --> p1
+  p1 --> map
+  map -->|"是"| useMap
+  map -->|"否"| findP
+  findP --> fp
+  fp -->|"在对应表文件里"| p2
+  fp -->|"按标题找到，<br/>但对应表里没有"| rowP
+  fp -->|"没有"| mkP
+  useMap --> p2
+  rowP --> p2
+  mkP --> p2
+  p2 --> fc
+  fc -->|"在对应表文件里"| rec
+  fc -->|"只按标题找到"| rowC
+  fc -->|"没找到"| mkC
+  rowC --> rec
+  rec --> more
+  mkC --> p3
+  p3 --> blocksOld
+  blocksOld -->|"是"| p4
+  blocksOld -->|"否"| more
+  p4 --> more
+  more -->|"是"| p2
+  more -->|"否"| old
+  old -->|"是"| repOld
+  old -->|"否"| gone
+  repOld --> gone
+  gone -->|"是"| p5
+  gone -->|"否"| s8
+  p5 --> s8
+```
+
+### Ticket content：标题、正文和链接
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：写一张工单的内容"])
+  kind{"母工单还是子工单？"}
+  pBody["母工单：标题是方括号里的 F，后面是 feature；<br/>正文只放链接，不抄内容；<br/>只列出存在的文档"]
+  cBody["子工单：标题是方括号里的 F，后面是 IMPL-X<br/>和 IMPL 的标题；正文是 IMPL 小节的原文<br/>（不带标题行），然后是 Source 行<br/>和 Generated by 行"]
+  noBlk["挡住它的项不写进正文：<br/>每个适配器用自己的办法记录"]
+  src["Source 的锚点 = GitHub 给 IMPL 标题<br/>生成的 slug：转成小写；去掉字母、数字、<br/>空格、连字符、下划线以外的每个字符；<br/>每个空格变成一个连字符"]
+  link{"IMPL 的文字里有<br/>markdown 链接吗？"}
+  rel["以 impl-plan 文件为基准解析它，<br/>改写成从仓库根开始的路径"]
+  anc["它变成 impl-plan 文件从仓库根开始的路径<br/>加上那个锚点"]
+  trk{"是哪个 tracker？"}
+  url["这些路径（子工单：Source 的路径和<br/>那些链接）变成默认分支上的<br/>完整 GitHub URL"]
+  remote{"这个仓库有 GitHub remote 吗？"}
+  open(["SKILL.md 没有写"])
+  done(["结束：内容准备好了"])
+  start --> kind
+  kind -->|"母工单"| pBody
+  kind -->|"子工单"| cBody
+  pBody --> trk
+  cBody --> noBlk
+  noBlk --> src
+  src --> link
+  link -->|"相对链接"| rel
+  link -->|"只有锚点的链接"| anc
+  link -->|"否"| trk
+  rel --> trk
+  anc --> trk
+  trk -->|"github"| url
+  trk -->|"jira"| remote
+  trk -->|"local"| done
+  remote -->|"是"| url
+  remote -->|"否（没有写）"| open
+  url --> done
+```
+
+### Ticket content：标签
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：给一张工单设置标签"])
+  trk{"是哪个 tracker？"}
+  lk{"母工单还是子工单？"}
+  lNo["不加标签：母工单不是<br/>给 agent 做的工作"]
+  lYes["文件里带着这一行：<br/>Labels: ready-for-agent"]
+  jAll["每个 issue 都加 spec-ticket-F（F 里 a-z、<br/>0-9 和连字符以外的每个字符<br/>都变成连字符）"]
+  jk{"Epic 还是子 Task？"}
+  jT["再加 ready-for-agent"]
+  jE["不加 ready-for-agent"]
+  gAll["每个 issue 都加 feature:F 和第 3 步得到的 host 标签<br/>HOST（第 3 步没有得到 host 标签时不加）；子工单<br/>还要加 project:CODE REPO（标签名<br/>最多 50 个字符）"]
+  miss{"仓库里缺 feature:F、HOST 或<br/>project:CODE REPO 吗？"}
+  mk[["创建它：<br/>gh label create NAME --force"]]
+  gk{"母工单还是子工单？"}
+  gP["不加 ready-for-agent"]
+  has{"仓库里有 ready-for-agent 吗<br/>（gh label list --json name）？"}
+  apply["加上 ready-for-agent"]
+  skipL["跳过它，并报告：<br/>label not applied"]
+  done(["结束：标签设置好了"])
+  start --> trk
+  trk -->|"local"| lk
+  trk -->|"jira"| jAll
+  trk -->|"github"| gAll
+  lk -->|"母工单"| lNo
+  lk -->|"子工单"| lYes
+  lNo --> done
+  lYes --> done
+  jAll --> jk
+  jk -->|"子 Task"| jT
+  jk -->|"Epic"| jE
+  jT --> done
+  jE --> done
+  gAll --> miss
+  miss -->|"是"| mk
+  miss -->|"否"| gk
+  mk --> gk
+  gk -->|"母工单"| gP
+  gk -->|"子工单"| has
+  gP --> done
+  has -->|"是"| apply
+  has -->|"否"| skipL
+  apply --> done
+  skipL --> done
+```
+
+### Adapter：local（本地适配器）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：local 适配器"])
+  dir["目录：PATH/F/issues/，PATH 是第 3 步得到的本地<br/>tracker 根目录（通常是 ~/.coworker/tracker），在所有<br/>仓库之外，只留在这台机器上；wayfinder 的本地 map<br/>和 brief 也在这个文件夹里；没有对应表文件：<br/>文件名本身就是对应关系"]
+  op{"哪个操作？"}
+  find{"有以 IMPL-X 开头、后面跟着<br/>连字符或 .md 的文件吗？"}
+  found(["结束：找到了"])
+  notFound(["结束：没找到"])
+  ck{"母工单还是子工单？"}
+  pFile["写 _feature.md：标题行、一个空行、<br/>母工单的正文（不加标签）"]
+  slug["Slug：把 IMPL 的标题转成小写，把每一串<br/>a-z 和 0-9 以外的字符换成一个连字符，<br/>去掉两头的连字符"]
+  empty{"slug 是空的吗？"}
+  f1["文件名：IMPL-X.md"]
+  f2["文件名：IMPL-X-SLUG.md"]
+  head["文件开头是标题行、Parent: _feature、<br/>Blocked by:（id 和它们的文件，或 none）<br/>和 Labels: ready-for-agent；然后是<br/>子工单的正文"]
+  isNone{"旧工单的 Blocked by: 那一行<br/>写的是 none 吗？"}
+  repl["把 none 换成 IMPL-X (FILE.md)"]
+  app["在那一行后面加上一个逗号<br/>和 IMPL-X (FILE.md)"]
+  done(["结束"])
+  start --> dir
+  dir --> op
+  op -->|"find（查找）"| find
+  op -->|"create（创建）"| ck
+  op -->|"add edge（加边）"| isNone
+  find -->|"是"| found
+  find -->|"否"| notFound
+  ck -->|"母工单"| pFile
+  ck -->|"子工单"| slug
+  pFile --> done
+  slug --> empty
+  empty -->|"是"| f1
+  empty -->|"否"| f2
+  f1 --> head
+  f2 --> head
+  head --> done
+  isNone -->|"是"| repl
+  isNone -->|"否"| app
+  repl --> done
+  app --> done
+```
+
+### Adapter：github
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：github 适配器"])
+  ok{"gh 的版本至少是 2.94，<br/>并且 gh auth status 正常吗？"}
+  stop(["停止：不退回到 local"])
+  repo{"tracker 的值是<br/>github:OWNER/REPO 吗？"}
+  addRepo["给每个 gh issue 和 gh label 调用加上<br/>--repo OWNER/REPO；Source 和文档链接<br/>仍然指向代码仓库"]
+  host{"第 3 步得到 host 标签 HOST<br/>（比如 host:laptop）了吗？"}
+  hostOn[["第一次创建之前：gh label create HOST --force；<br/>这个 skill 创建的每个 issue 都带 --label HOST，<br/>这样每台机器在一个 feature 下有自己的 issue"]]
+  hostOff["创建 issue 时不带 host 标签"]
+  op{"哪个操作？"}
+  find[["find：gh issue list --state all，带标签 feature:F，<br/>--json number,title,labels --limit 1000；<br/>绝不把 --label HOST 传给 gh issue list"]]
+  filt["host 过滤（每次查询都做）：只留下标签里有 HOST 的<br/>issue，和没有任何以 host: 开头的标签的 issue<br/>（有 host 标签之前建的）；没有 host 标签时<br/>每个 issue 都留下"]
+  match["标题要完全相同"]
+  lag{"刚 create 完就 find，<br/>结果什么都没返回吗？"}
+  wait["等 5 秒再试一次，然后才创建，<br/>这样不会建出重复的工单"]
+  parent[["母工单：gh issue create，带标题、正文文件<br/>和标签 feature:F、HOST<br/>（不加 ready-for-agent）"]]
+  child[["子工单：gh issue create，带 --parent、标签，<br/>有挡住它的项时再带 --blocked-by"]]
+  oldGh{"旧版的自托管 GitHub 拒绝<br/>--blocked-by 或 --parent 吗？"}
+  body["不带这两个参数创建，改为把 Blocked by:<br/>和 Parent: 两行写进正文"]
+  edge[["add edge：gh issue edit OLD<br/>--add-blocked-by NEW"]]
+  done(["结束"])
+  start --> ok
+  ok -->|"否"| stop
+  ok -->|"是"| repo
+  repo -->|"是"| addRepo
+  repo -->|"否"| host
+  addRepo --> host
+  host -->|"是"| hostOn
+  host -->|"否（Fallback，<br/>没有 machine.yaml）"| hostOff
+  hostOn --> op
+  hostOff --> op
+  op -->|"find（查找）"| find
+  op -->|"创建母工单"| parent
+  op -->|"创建子工单"| child
+  op -->|"add edge（加边）"| edge
+  find --> filt
+  filt --> match
+  match --> lag
+  lag -->|"是"| wait
+  lag -->|"否"| done
+  wait --> done
+  parent --> done
+  child --> oldGh
+  oldGh -->|"是"| body
+  oldGh -->|"否"| done
+  body --> done
+  edge --> done
+```
+
+### Adapter：jira
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：jira 适配器（环境变量在第 3 步查过；<br/>只对着 Cloud v3 API 的 mock 测试过）"])
+  dc{"是 Jira Cloud 还是 Data Center？"}
+  stopDc(["停止：不支持 Data Center"])
+  miss{"有 IMPL 或母工单<br/>不在对应表里吗？"}
+  srch[["在第一次创建之前搜索一次：POST search/jql，<br/>按标签 spec-ticket-F 搜，跟着 nextPageToken<br/>翻页直到 isLast，再找 summary 完全相同的<br/>（对应表文件仍然是最先查的地方）"]]
+  mk[["创建：母工单建成 Epic；子工单建成 Task，<br/>parent 是那个 Epic，description 用 ADF"]]
+  edge[["加边，在创建被挡住的 issue 之后马上做<br/>（7.4 的边：在新建挡路的工单之后马上做）：<br/>POST issueLink，type 是 Blocks，outwardIssue =<br/>挡路的，inwardIssue = 被挡住的"]]
+  first{"这是这次运行的第一条边吗？"}
+  get[["核对方向：GET 挡路那个 issue 的 issuelinks"]]
+  how{"新的链接是怎么显示的？"}
+  fix["这个 Jira 上方向是反的：DELETE 这个链接，<br/>对这条边和之后的每条边交换 outwardIssue<br/>和 inwardIssue，并在报告里<br/>说明这件事"]
+  get2[["再 GET 一次，确认重新发出的链接"]]
+  conf{"现在它是怎么显示的？"}
+  stopLink(["停止并报告"])
+  open(["SKILL.md 没有写"])
+  done(["结束"])
+  start --> dc
+  dc -->|"Data Center"| stopDc
+  dc -->|"Cloud"| miss
+  miss -->|"是"| srch
+  miss -->|"否"| mk
+  srch --> mk
+  mk --> edge
+  edge --> first
+  first -->|"是"| get
+  first -->|"否"| done
+  get --> how
+  how -->|"outwardIssue.key<br/>= 被挡住的 issue"| done
+  how -->|"反而是 inwardIssue.key<br/>= 被挡住的 issue"| fix
+  how -->|"两种形式都不是<br/>（没有写）"| open
+  fix --> get2
+  get2 --> conf
+  conf -->|"确认了"| done
+  conf -->|"两种形式都不是"| stopLink
+```
+
+### Anchor issue（总 issue）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：找出这个 feature 唯一的总 issue<br/>（工单挂在它下面；交接是<br/>它上面的评论）"])
+  slug{"F 能从用户说的话、CLAUDE.local.md 里的<br/>active feature 或 spec 路径得到吗？"}
+  askF[/"问是哪个 feature"/]
+  line{"这个 checkout 的 CLAUDE.local.md 里<br/>有 Tracker issue: 这一行吗？"}
+  useLine["那个 issue 就是总 issue"]
+  map{"有开着的 map issue，带着标签 wayfinder:map<br/>和 feature:F，并且通过了 host 过滤吗？"}
+  useMap["这个 map issue 就是总 issue"]
+  par{"有母工单吗<br/>（方括号里的 F，后面是 feature）？"}
+  usePar["母工单就是总 issue"]
+  op{"正在运行的是哪个操作？"}
+  mkPar["先创建母工单<br/>（第 7.1 步，只放链接）"]
+  stopRes(["停止：resume 什么都不创建，并报告<br/>这个 feature 在 tracker 里还没有记录"])
+  rec[["记下它：coworker feature edit F<br/>--tracker-issue，带上 OWNER/REPO 和 issue 编号，<br/>然后运行 coworker feature activate F<br/>-p CHECKOUT"]]
+  done(["结束：总 issue 已经确定；总 issue 永远<br/>不换（wayfinder 之后会把 map 的标签<br/>和正文加到同一个 issue 上）"])
+  start --> slug
+  slug -->|"是"| line
+  slug -->|"否"| askF
+  askF --> line
+  line -->|"是"| useLine
+  line -->|"否"| map
+  map -->|"是"| useMap
+  map -->|"否"| par
+  par -->|"是"| usePar
+  par -->|"否"| op
+  op -->|"handoff 或 ticket"| mkPar
+  op -->|"resume"| stopRes
+  useLine --> rec
+  useMap --> rec
+  usePar --> rec
+  mkPar --> rec
+  rec --> done
+```
+
+### ticket：单独一张工单
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：ticket"])
+  cond{"这项工作没有未定的决定，<br/>也没有 impl-plan 吗？"}
+  open(["SKILL.md 没有写"])
+  anchor["母工单就是总 issue，map 也算<br/>（见 Anchor issue 一节；只有两者都没有的<br/>feature 才先建一个母工单）"]
+  body["正文：要做什么、一行 Verify:，以及<br/>Generated by spec-ticket."]
+  mk[["gh issue create：标题是方括号里的 F，<br/>后面是要做的事；标签 feature:F、HOST 和<br/>project:CODE REPO；--parent PARENT"]]
+  done(["结束：建好了一张工单"])
+  start --> cond
+  cond -->|"是"| anchor
+  cond -->|"否（没有写）"| open
+  anchor --> body
+  body --> mk
+  mk --> done
+```
+
+### claim：认领
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：claim"])
+  c1[["1. 读这个 issue：<br/>gh issue view N --json labels,comments"]]
+  has{"它有 claimed 标签吗？"}
+  c2["2. 找出以 claimed-by: 开头的<br/>最新一条评论"]
+  live{"那次认领还不到 24 小时，并且它之后<br/>没有以 handed-off: 开头的评论吗？"}
+  stopHeld(["停止：报告是谁占着它"])
+  take["它已经被交出，或者已经过期：接手它，<br/>并在报告里说明"]
+  c3[["3. gh issue edit N --add-label claimed，再用<br/>gh issue comment N 写评论，正文是<br/>claimed-by: BRANCH @ WORKTREE TIME"]]
+  c4["4. 再读一遍评论"]
+  race{"在你的评论之前，有另一条有效的 claimed-by:<br/>（比最后一条 handed-off: 新）吗？"}
+  lost(["停止：你没抢到；写评论<br/>released: BRANCH @ WORKTREE；<br/>最早的有效认领算数"])
+  done(["结束：认领成功"])
+  start --> c1
+  c1 --> has
+  has -->|"是"| c2
+  has -->|"否"| c3
+  c2 --> live
+  live -->|"是"| stopHeld
+  live -->|"否"| take
+  take --> c3
+  c3 --> c4
+  c4 --> race
+  race -->|"是"| lost
+  race -->|"否"| done
+```
+
+### done：完成
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：done"])
+  close[["gh issue close N，带评论<br/>done: CODE REPO@SHORT SHA"]]
+  rm[["gh issue edit N --remove-label claimed"]]
+  fin(["结束"])
+  start --> close
+  close --> rm
+  rm --> fin
+```
+
+### handoff：交接
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：handoff"])
+  anchor["找出总 issue<br/>（见 Anchor issue 一节）"]
+  rules["把 Handoff 块的每一行都填上（空的写<br/>无 或 none）：还剩什么、下一步是什么；<br/>命令写完整，路径写绝对路径；<br/>绝不写 key、token 或密码"]
+  sess["块的最后写上 session id 注释；<br/>没有它，hook 会再加一条自动交接"]
+  write[["在总 issue 上写评论；评论<br/>只追加，绝不修改"]]
+  unf{"这次交接列出了<br/>没做完的 issue 吗？"}
+  rel[["在每一个上面写评论 handed-off: BRANCH @<br/>WORKTREE TIME，后面写 see 和总 issue 的编号：<br/>这样就释放了认领；claimed 标签留在上面"]]
+  map{"总 issue 是 map issue 吗？"}
+  la[["再改写它的 last_action: 那一行（gh issue view<br/>N --json body，编辑，gh issue edit N<br/>--body-file TMP）"]]
+  done(["结束：交接写好了"])
+  start --> anchor
+  anchor --> rules
+  rules --> sess
+  sess --> write
+  write --> unf
+  unf -->|"是"| rel
+  unf -->|"否"| map
+  rel --> map
+  map -->|"是"| la
+  map -->|"否"| done
+  la --> done
+```
+
+### resume：接手
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：resume"])
+  r1[["1. 找出总 issue；用<br/>gh issue view N --comments 读它"]]
+  found{"有总 issue 吗？"}
+  stopRes(["停止：什么都不创建；报告这个 feature<br/>在 tracker 里还没有记录"])
+  r2["2. 取以 Handoff 标题开头的最新一条评论；<br/>列出这个 feature 带着 claimed 的<br/>开着的 issue，再做 host 过滤"]
+  auto{"那条交接的标题写着是自动生成的<br/>（自动生成）吗？"}
+  chk["先对照 git 核实，再依靠它；<br/>同时读最新的一条手写交接"]
+  others["再列出比那条交接新的 branch: 登记<br/>和其他分支的交接：那些 worktree 可能<br/>还在工作，所以不要接手<br/>它们有效的认领"]
+  r3[["3. 登记这个分支：gh issue comment ANCHOR，<br/>正文是 branch: BRANCH @ WORKTREE<br/>加上这次会话的目标"]]
+  r4["4. 根据交接、开着的 issue 和<br/>已提交的文档给出 recap"]
+  done(["结束"])
+  start --> r1
+  r1 --> found
+  found -->|"否"| stopRes
+  found -->|"是"| r2
+  r2 --> auto
+  auto -->|"是"| chk
+  auto -->|"否"| others
+  chk --> others
+  others --> r3
+  r3 --> r4
+  r4 --> done
+```
+
+### local tracker（本地 tracker）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：local tracker（离线和测试用）；<br/>这里的东西都不提交"])
+  anchor["总 issue 是 PATH/F/map.md（wayfinder）或<br/>PATH/F/issues/_feature.md；PATH 是第 3 步得到的<br/>本地 tracker 根目录（通常是 ~/.coworker/tracker）"]
+  op{"哪个操作？"}
+  claim["设置 Status: claimed，并在 Status: 那一行<br/>下面加一行<br/>Claimed-by: BRANCH @ WORKTREE TIME"]
+  dn["设置 Status: done"]
+  ho["把 Handoff 块追加到<br/>总 issue 的那个文件里"]
+  rs["读最后一个 Handoff 块"]
+  open(["SKILL.md 没有写"])
+  done(["结束"])
+  start --> anchor
+  anchor --> op
+  op -->|"claim"| claim
+  op -->|"done"| dn
+  op -->|"handoff"| ho
+  op -->|"resume"| rs
+  op -->|"ticket（没有写）"| open
+  claim --> done
+  dn --> done
+  ho --> done
+  rs --> done
+```
+
+### 附带规则
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：任何时候"])
+  what{"遇到了什么？"}
+  design["以 design 为准"]
+  person[["只在 feature 记录里写一次，不写进交接：<br/>coworker feature edit F --add-person<br/>或 --add-dependency"]]
+  label[["用之前先创建：<br/>gh label create NAME --force"]]
+  done(["结束"])
+  start --> what
+  what -->|"这份 SKILL.md 和<br/>design 说法不一致"| design
+  what -->|"你得知了一个人<br/>或一个依赖"| person
+  what -->|"缺一个标签（feature:F、project:REPO、<br/>HOST、claimed、wayfinder:TYPE）"| label
+  design --> done
+  person --> done
+  label --> done
+```
+
+### 什么时候不用这个 skill
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：来了一个请求"])
+  what{"是哪种情况？"}
+  noPlan[["先用 spec-write<br/>写出 impl-plan"]]
+  slice["怎么切分归 impl-plan 管"]
+  done(["结束：不归这个 skill 管"])
+  endQues(["结束：不归这个 skill 管"])
+  endDocs(["结束：永远不归这个 skill 管"])
+  start --> what
+  what -->|"要从 impl-plan 生成工单，<br/>但还没有 impl-plan"| noPlan
+  what -->|"要从 impl-plan 生成工单，但有一个<br/>阻塞的 QUES 还开着"| endQues
+  what -->|"你想把工作重新切分"| slice
+  what -->|"要写或更新 spec 文档"| endDocs
+  noPlan --> done
+  slice --> done
+```
+
+### Checking a local run：检查一次本地运行
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：检查一次本地运行"])
+  run[["运行 python3 tools/check_spec_ticket_fixture.py<br/>ISSUES DIR EXPECTED.txt"]]
+  done(["结束：把 IMPL 文件以及它们的 Parent: 和<br/>Blocked by: 两行，和预期清单<br/>做比较"])
+  start --> run
+  run --> done
+```
+
 ## Testing Decisions
 
 2026-11-24 实测：agent 照 SKILL.md 手写跑完本地 6 个夹具，全过；GitHub 沙盒仓库 cicidi/spec-ticket-sandbox 开真 issue，全过；Jira 只对照模拟服务器跑过，两种链接方向都通过（ARD-R、ARD-S）。
@@ -214,3 +943,5 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 2026-12-14 | DSGN-N、DSGN-O：一个 feature 一个总 issue，交接时机见 PIPE-H-L（spec-driven-development 的 ARD-DC） |
 | 2026-12-14 | DSGN-O：交接里命令写完整、路径写绝对路径；人和依赖写进 feature 记录（spec-driven-development 的 ARD-DD） |
 | 2026-12-16 | DSGN-C 先问 `coworker tracker resolve`；DSGN-I 加 `host:` 标签和过滤；DSGN-J 本地目录搬到 `~/.coworker/tracker/<f>/issues/`（walter-worker install-and-uninstall 的 ARD-G、DSGN-E；本篇 ARD-J、ARD-T 加「后来的修改」） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：第 3 步先问 `coworker tracker resolve`，Fallback 另画一图；github 加 host 标签和 host 过滤；本地目录和本地总 issue 改到 `~/.coworker/tracker/<f>/` 下 |

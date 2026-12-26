@@ -160,6 +160,956 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 答案直接回复，每条说法带出处，查不到的标 `UNKNOWN`。用户要文件，或内容很长时，按 DSGN-K 的格式和路径写成文件。
 这一条是 spec-review 指出缺口后 agent 写的，用户没有逐条确认（ARD-W）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/research/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：skill 被调用"])
+  s1["Step 1：弄清用户想要什么；看目的，<br/>不看字面；顺着清单往下看，<br/>停在第一条符合的"]
+  named{"1. 调用方或用户点名了一个方法吗？<br/>（单独一个 research 不算<br/>点名任何方法）"}
+  whichNamed{"点名的是哪个方法？<br/>不再判断目的"}
+  several{"这个请求有几个目的吗？"}
+  toSeveral(["转到：分流：有几个目的"])
+  quiz{"2. 用户想被考一考吗？<br/>（quiz me）"}
+  root{"3. 用户想找根因吗？<br/>（失败的测试、报错、stack trace、<br/>线上问题、investigate）"}
+  choose{"4. 用户想在几个方案里选一个吗？<br/>（A or B、which approach、<br/>fix or rewrite、write a design doc）"}
+  fact{"5. 用户想让一个事实问题得到回答吗？<br/>（what is the limit of X、<br/>how does Y work、find out about Z）"}
+  idea{"6. 用户想把一个想法理清楚吗？<br/>（what am I missing、brainstorm、grill me、<br/>interview me、stress-test this plan）"}
+  mQuiz["方法 quiz：QUIZ.md"]
+  mDebug["方法 debug：DEBUG.md"]
+  mCompare["方法 compare：COMPARE.md"]
+  mLookup["方法 lookup：LOOKUP.md"]
+  mInterview["方法 interview：INTERVIEW.md"]
+  toUnclear(["转到：分流：目的不清楚"])
+  toRead(["转到：分流：读方法文件<br/>并开始"])
+  start --> s1
+  s1 --> named
+  named -->|"是"| whichNamed
+  named -->|"否"| several
+  whichNamed -->|"interview，或 wayfinder 的<br/>grilling brief"| mInterview
+  whichNamed -->|"compare"| mCompare
+  whichNamed -->|"debug"| mDebug
+  whichNamed -->|"lookup，或 wayfinder 的<br/>research brief"| mLookup
+  whichNamed -->|"quiz"| mQuiz
+  several -->|"是"| toSeveral
+  several -->|"否"| quiz
+  quiz -->|"是"| mQuiz
+  quiz -->|"否"| root
+  root -->|"是"| mDebug
+  root -->|"否"| choose
+  choose -->|"是"| mCompare
+  choose -->|"否"| fact
+  fact -->|"是"| mLookup
+  fact -->|"否"| idea
+  idea -->|"是"| mInterview
+  idea -->|"否"| toUnclear
+  mQuiz --> toRead
+  mDebug --> toRead
+  mCompare --> toRead
+  mLookup --> toRead
+  mInterview --> toRead
+```
+
+### 分流：目的不清楚
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：分流：目的不清楚"])
+  unatt{"你是无人值守吗？（作为 subagent 运行、<br/>拿到的是 wayfinder brief，<br/>或会话是非交互的）"}
+  likely["什么都不问：取最可能的理解，<br/>写在交回的结果的<br/>最上面"]
+  ctx["先看你已经有的上下文"]
+  still{"还是不清楚吗？"}
+  q1[/"第一个选择题：<br/>问目的"/]
+  key{"还缺一条<br/>关键信息吗？"}
+  q2[/"第二个选择题<br/>（总共最多两个）"/]
+  still2{"问完还是不清楚吗？"}
+  assume["按最可能的理解开始，并说明<br/>你做了哪个假设"]
+  back(["转到：分流，目的已经确定"])
+  start --> unatt
+  unatt -->|"是"| likely
+  unatt -->|"否"| ctx
+  likely --> back
+  ctx --> still
+  still -->|"是"| q1
+  still -->|"否"| back
+  q1 --> key
+  key -->|"是"| q2
+  key -->|"否"| still2
+  q2 --> still2
+  still2 -->|"是"| assume
+  still2 -->|"否"| back
+  assume --> back
+```
+
+### 分流：有几个目的
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：分流：有几个目的"])
+  order["按依赖关系排顺序：后面的目的需要的<br/>东西先做（事实或根因排在<br/>依靠它的比较之前）"]
+  take["取下一个目的，为它<br/>读一个方法文件"]
+  rc{"它是后面跟着一次比较的<br/>根因吗？"}
+  stopRc["停在根因：在比较做出之前<br/>什么都不修"]
+  finish["做完这个目的"]
+  more{"还有别的目的吗？"}
+  say["用一行说明接下来做什么，<br/>不等回答就继续"]
+  done(["结束"])
+  start --> order
+  order --> take
+  take --> rc
+  rc -->|"是"| stopRc
+  rc -->|"否"| finish
+  stopRc --> more
+  finish --> more
+  more -->|"是"| say
+  more -->|"否"| done
+  say --> take
+```
+
+### 分流：读方法文件并开始
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：分流：读方法文件<br/>并开始"])
+  subj{"缺少对象吗？（上下文里没有东西<br/>说明是哪一个）"}
+  toSubj(["转到：分流：缺少对象"])
+  s2["Step 2：只读 Step 1 选出的文件<br/>（每个目的一个）"]
+  facts{"这个方法需要查事实吗？"}
+  src["同时读 SOURCES.md"]
+  unatt{"Step 3：你是无人值守吗？"}
+  line["读完方法文件之后、下一次工具调用之前，<br/>用用户的语言一行告诉用户：<br/>用哪个方法（和模式）、为什么、<br/>先去哪里找"]
+  first["第一条回复也要点出方法和模式，<br/>用几个词写在靠前的位置"]
+  top["整行写在交回的结果的<br/>最上面"]
+  go["然后开始；不等确认"]
+  which{"选的是哪个方法文件？"}
+  toInterview(["转到：Interview（访谈）"])
+  toCompare(["转到：Compare（比较方案）"])
+  toDebug(["转到：Debug（找根因）"])
+  toLookup(["转到：Lookup（查资料）"])
+  toQuiz(["转到：Quiz（小测验）"])
+  start --> subj
+  subj -->|"是"| toSubj
+  subj -->|"否"| s2
+  s2 --> facts
+  facts -->|"是"| src
+  facts -->|"否"| unatt
+  src --> unatt
+  unatt -->|"否"| line
+  unatt -->|"是"| top
+  line --> first
+  first --> go
+  top --> go
+  go --> which
+  which -->|"INTERVIEW.md"| toInterview
+  which -->|"COMPARE.md"| toCompare
+  which -->|"DEBUG.md"| toDebug
+  which -->|"LOOKUP.md"| toLookup
+  which -->|"QUIZ.md"| toQuiz
+```
+
+### 分流：缺少对象
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：分流：缺少对象"])
+  look["先自己找：对话、<br/>未提交的改动、一次测试运行"]
+  tell{"现在能确定对象了吗？"}
+  unatt{"你是无人值守吗？"}
+  ask[/"用一个直白的问题问它；它算作<br/>两个问题里的一个"/]
+  never["什么都不问"]
+  open(["SKILL.md 没有写"])
+  back(["转到：分流：读方法文件<br/>并开始"])
+  start --> look
+  look --> tell
+  tell -->|"是"| back
+  tell -->|"否"| unatt
+  unatt -->|"否"| ask
+  unatt -->|"是"| never
+  ask --> back
+  never --> open
+```
+
+### Rules for gathering facts：查事实的规则（所有方法）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：任何一个方法在工作中<br/>有了一个问题"])
+  own{"这是关于用户自己的决定的问题吗？<br/>（访谈的问题、<br/>compare 的 Phase B2）"}
+  method(["结束：按方法文件来"])
+  r1["1. 先查再问：先自己<br/>把问题缩小"]
+  crit{"2. 它是关键的是或否问题，或是会<br/>强烈影响后面决定的一点吗？"}
+  unatt{"你是无人值守吗？"}
+  ask[/"停下来问"/]
+  blocker["你不能问：把问题作为 blocker 交回<br/>（方法文件的 Unattended<br/>一节）"]
+  guess{"3. 你手里有猜测或假设吗？"}
+  narrow["只用它来决定下一步查什么，或给人<br/>一个提示；标明它是假设；<br/>绝不把它写成结论"]
+  done(["结束"])
+  start --> own
+  own -->|"是"| method
+  own -->|"否"| r1
+  r1 --> crit
+  crit -->|"是"| unatt
+  crit -->|"否：不停下来问"| guess
+  unatt -->|"否"| ask
+  unatt -->|"是"| blocker
+  ask --> guess
+  blocker --> guess
+  guess -->|"是"| narrow
+  guess -->|"否"| done
+  narrow --> done
+```
+
+### Interview：访谈
+
+按 `INTERVIEW.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Interview（访谈）"])
+  unatt{"Unattended（无人值守）：没有人在场吗？"}
+  hb(["结束：不访谈，也不自己回答这些问题；<br/>交回 needs a human present，并按优先级<br/>列出你的问题，每个附上<br/>你推荐的答案"])
+  a1a["Phase A1: Scan and Prepare（静默准备）<br/>1. 读相关的代码和项目的规则文件<br/>（CLAUDE.md、CONVENTIONS.md）"]
+  a1b["2. 摸清现状：已经有什么，<br/>有哪些约束在起作用"]
+  a1c["3. 找出缺口：哪些决定还没有做"]
+  unf{"4. 对这块地方不熟悉吗？"}
+  bss["用 Blind Spot Scan（盲区扫描）"]
+  depth{"提第一个问题之前先选深度：用户说了 grill、<br/>grill me、stress-test this plan 或<br/>interview me，或者 wayfinder 的<br/>grilling brief 调用了这个方法吗？"}
+  toAgree(["转到：Interview：Until you agree<br/>（直到双方一致）"])
+  toCost(["转到：Interview：By cost of error<br/>（按改错的代价）"])
+  start --> unatt
+  unatt -->|"是"| hb
+  unatt -->|"否"| a1a
+  a1a --> a1b
+  a1b --> a1c
+  a1c --> unf
+  unf -->|"是"| bss
+  unf -->|"否"| depth
+  bss --> depth
+  depth -->|"是"| toAgree
+  depth -->|"否：其他情况都走这里（默认）"| toCost
+```
+
+### Interview：By cost of error（按改错的代价）
+
+按 `INTERVIEW.md` 的 Phase A2 和 Phase A3 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Interview：By cost of error<br/>（按改错的代价）"])
+  pick["Phase A2：按优先级取下一个没定的点：<br/>1 改变架构的，2 范围，3 惯例，<br/>4 优化，5 访谈中<br/>冒出来的未知"]
+  factq{"能靠查代码库或别的来源找到吗？<br/>（是事实，不是决定）"}
+  look["去查（见 SOURCES.md）"]
+  cost{"Litmus（试金石）：如果这一点弄错了，<br/>改起来贵吗？"}
+  deep["Go DEEP（深问），2-3 轮（后端架构、<br/>API 设计、数据模型、auth）"]
+  shallow["Go SHALLOW（浅问），1 轮（选库、<br/>LLM provider、有默认值的配置、<br/>UI 样式）"]
+  ask[/"只问一个问题，带上你推荐的答案；<br/>等用户回答"/]
+  ans{"用户怎么回答？"}
+  idk[/"提出可以解释各个选项、选一个默认值，<br/>或者去查"/]
+  proto["做 2-3 个 HTML 原型<br/>让用户看了再说"]
+  ref["读 X，提取它的语义"]
+  best{"连续 2 个以上的问题都这样说吗？<br/>（停止条件）"}
+  unaware{"用户好像不知道<br/>代码库里的约束吗？"}
+  bss["Blind Spot Scan（盲区扫描）：先不出声地查，<br/>再作为一个问题提出来"]
+  rounds{"这个话题的轮数用完了吗？<br/>（每个话题最多 2-3 轮）"}
+  pivot["小结，换下一个话题"]
+  more{"还有没定的点吗？"}
+  a3["Phase A3：总结所有决定，标出<br/>还没解决的问题"]
+  offer[/"提出可以接着做 design spec<br/>或实现"/]
+  conf{"用户确认你们已经<br/>达成共同的理解了吗？"}
+  noAct(["停止：不要按这个计划动手"])
+  open(["INTERVIEW.md 没有写"])
+  start --> pick
+  pick --> factq
+  factq -->|"是"| look
+  factq -->|"否：决定要由用户来做"| cost
+  look --> more
+  cost -->|"是"| deep
+  cost -->|"否"| shallow
+  deep --> ask
+  shallow --> ask
+  ask --> ans
+  ans -->|"I don't know"| idk
+  ans -->|"I'll know it when I see it"| proto
+  ans -->|"make it like X"| ref
+  ans -->|"whatever you think is best"| best
+  ans -->|"其他回答"| unaware
+  idk --> rounds
+  proto --> rounds
+  ref --> rounds
+  best -->|"是"| a3
+  best -->|"否"| rounds
+  unaware -->|"是"| bss
+  unaware -->|"否"| rounds
+  bss --> rounds
+  rounds -->|"否"| ask
+  rounds -->|"是"| pivot
+  pivot --> more
+  more -->|"是"| pick
+  more -->|"否"| a3
+  a3 --> offer
+  offer --> conf
+  conf -->|"否"| noAct
+  conf -->|"是（没有写）"| open
+```
+
+### Interview：Until you agree（直到双方一致）
+
+按 `INTERVIEW.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Interview：Until you agree<br/>（按 Phase A1 做好准备）"])
+  walk["沿着设计树的每个分支往下走，<br/>一个一个地理清各个决定之间<br/>的依赖"]
+  factq{"这个事实能靠查代码库<br/>找到吗？"}
+  look["去查，不要问"]
+  ask[/"把这个决定交给用户：一次一个问题，<br/>带上你推荐的答案；<br/>等用户回答"/]
+  agreed{"用户确认达成共同的理解了吗？<br/>（Phase A2 的轮数上限和停止条件<br/>在这里不适用）"}
+  a3["用 Phase A3 的总结收尾"]
+  done(["结束：在得到这个确认之前<br/>不要执行计划"])
+  start --> walk
+  walk --> factq
+  factq -->|"是"| look
+  factq -->|"否：是一个决定"| ask
+  look --> agreed
+  ask --> agreed
+  agreed -->|"否：继续"| walk
+  agreed -->|"是"| a3
+  a3 --> done
+```
+
+### Interview：可选的 domain modeling
+
+按 `INTERVIEW.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一场访谈正在进行"])
+  asked{"用户或调用方要求这样做吗？<br/>（grill with docs、sharpen this plan、<br/>domain interview，或 wayfinder 在调用里<br/>点名 domain-modeling）"}
+  run[["和 domain-modeling skill 一起做访谈：<br/>术语定下来时，它当场写术语表<br/>（CONTEXT.md）和决定记录（ADR）"]]
+  settle{"访谈过程中术语<br/>明显在定下来吗？"}
+  offer[/"提出这一步，等用户回答"/]
+  wait(["结束：不要自己动手<br/>写这些文件"])
+  none(["结束：不做 domain modeling"])
+  done(["结束"])
+  start --> asked
+  asked -->|"是"| run
+  asked -->|"否"| settle
+  run --> done
+  settle -->|"是"| offer
+  settle -->|"否"| none
+  offer --> wait
+```
+
+### Compare：比较方案
+
+按 `COMPARE.md` 画成：The light part（轻的部分）。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Compare（比较方案）"])
+  src["查事实之前：读 SOURCES.md，并遵守<br/>SKILL.md 里查事实的<br/>三条规则"]
+  b1["Phase B1: Explore Context（了解现状）：<br/>看文件、文档、最近的提交；<br/>弄清项目现在的状态"]
+  unatt{"Unattended（无人值守）：没有人在场吗？"}
+  b2[/"Phase B2: Clarify（问清楚）：一次问一个问题，<br/>只问 B1 没有告诉你的（目的、约束、<br/>成功标准）；能用选择题就用，<br/>需要时用开放题"/]
+  chg{"不问 B2 的问题：答案会<br/>改变推荐吗？"}
+  assume["说明你做的假设"]
+  openq["不替用户选：把这个问题作为没解决的问题<br/>交回，并对每种可能的回答<br/>给出推荐"]
+  namedOpt{"Phase B3：用户已经<br/>点名了几个选项吗？"}
+  cmp["比较这几个"]
+  better{"有另一个选项明显比<br/>它们都好吗？"}
+  add["把它加进来"]
+  gen["提出 2-3 个方案和各自的取舍"]
+  b3["先讲推荐的方案；YAGNI：<br/>从每个方案里去掉<br/>不需要的功能"]
+  un2{"没有人在场吗？"}
+  hb(["结束：交回推荐和取舍；<br/>不写设计文档"])
+  doc{"用户要设计文档吗？<br/>（在这次请求里，或看了<br/>推荐之后）"}
+  chat(["结束：做完 Phase B3 就停：在对话里<br/>回复推荐的方案和取舍；<br/>不写文档"])
+  toHeavy(["转到：Compare：The heavy part（重的部分）"])
+  start --> src
+  src --> b1
+  b1 --> unatt
+  unatt -->|"否"| b2
+  unatt -->|"是"| chg
+  b2 --> namedOpt
+  chg -->|"否"| assume
+  chg -->|"是"| openq
+  assume --> namedOpt
+  openq --> namedOpt
+  namedOpt -->|"是"| cmp
+  namedOpt -->|"否"| gen
+  cmp --> better
+  better -->|"是"| add
+  better -->|"否"| b3
+  add --> b3
+  gen --> b3
+  b3 --> un2
+  un2 -->|"是"| hb
+  un2 -->|"否"| doc
+  doc -->|"否"| chat
+  doc -->|"是"| toHeavy
+```
+
+### Compare：The heavy part（重的部分）
+
+按 `COMPARE.md` 画成：只在用户要设计文档时才做。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Compare：The heavy part（重的部分）"])
+  b4[/"Phase B4: Present Design（讲设计）：讲一节，<br/>详细程度看它有多复杂（架构、组件、<br/>数据流、错误处理、测试），<br/>并请用户批准这一节"/]
+  ap{"用户批准这一节吗？"}
+  sec{"还有下一节吗？"}
+  b5{"Phase B5: Write Spec（写 spec）：仓库里有<br/>docs/features/spec-driven-development/ 吗？"}
+  sw[["通过 spec-write skill 写设计；<br/>把 B4 批准的设计交给它"]]
+  own["写 docs/features/FEATURE/design/<br/>TOPIC-design.md：目的、设计决定、<br/>架构图、接口定义、<br/>错误处理、测试策略"]
+  b6["Phase B6: Spec Self-Review（自查）：检查<br/>占位符（TBD、TODO）、前后是否一致、<br/>范围是否变大、有没有歧义"]
+  b7{"Phase B7: Transition（交接）：用户<br/>批准写好的 spec 吗？"}
+  offer[/"提出可以接着写实现计划"/]
+  want{"用户想要吗？"}
+  plan[["交给 spec-write skill<br/>来写（impl-plan）"]]
+  done(["结束"])
+  open(["COMPARE.md 没有写"])
+  start --> b4
+  b4 --> ap
+  ap -->|"是"| sec
+  ap -->|"否（没有写）"| open
+  sec -->|"是"| b4
+  sec -->|"否"| b5
+  b5 -->|"是"| sw
+  b5 -->|"否"| own
+  sw --> b6
+  own --> b6
+  b6 --> b7
+  b7 -->|"是"| offer
+  b7 -->|"否（没有写）"| open
+  offer --> want
+  want -->|"是"| plan
+  want -->|"否"| done
+  plan --> done
+```
+
+### Debug：找根因
+
+按 `DEBUG.md` 画成：Choose the mode（选模式）。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Debug（找根因）"])
+  src["收集之前：读 SOURCES.md，并遵守<br/>SKILL.md 里查事实的三条规则"]
+  kind{"是哪一种？"}
+  unatt{"你是无人值守吗？"}
+  ask[/"就问这一个问题"/]
+  treat["当作线上问题处理，<br/>因为那个模式什么都不改"]
+  prod["线上问题：一律 deep investigation，<br/>即使只有一条 stack trace<br/>指向一个地方"]
+  places{"开发中的代码里的 bug：它涉及<br/>代码里的好几个地方吗？"}
+  toQuick(["转到：Debug：Quick debug<br/>（快速调试，默认）"])
+  toDeep(["转到：Debug：Deep investigation<br/>（深入调查）"])
+  start --> src
+  src --> kind
+  kind -->|"失败的测试，或在你自己的<br/>机器或分支上的失败"| places
+  kind -->|"已部署的环境里报出来的，<br/>或真实用户报告的失败"| prod
+  kind -->|"请求里没说，<br/>上下文里也看不出"| unatt
+  unatt -->|"否"| ask
+  unatt -->|"是"| treat
+  ask --> kind
+  treat --> prod
+  prod --> toDeep
+  places -->|"是"| toDeep
+  places -->|"否"| toQuick
+```
+
+### Debug：Quick debug（快速调试）
+
+按 `DEBUG.md` 的 Phase 1 到 Phase 5 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Debug：Quick debug（快速调试）"])
+  p1["Phase 1: Collect（收集）所有可能相关的信息：<br/>报错和完整的 stack trace、失败的测试或<br/>复现步骤、出错处周围的代码、git log、<br/>日志、配置、用户报告；先不要筛选"]
+  p2["Phase 2: Reason（推理）：列出每一条证据；<br/>3-5 个可能的根因，按可能性排序；<br/>每个假设都连到具体的证据"]
+  gate{"MUST 的几条都满足吗？先收集并列出证据，<br/>再提假设；每个假设都连到具体的证据；<br/>先有假设，再动手修"}
+  open(["DEBUG.md 没有写"])
+  nextH{"Phase 3: Test Hypotheses（验证假设），<br/>按顺序：还有没验证的假设吗？"}
+  t1["1. 定一个只针对这个假设的<br/>最小测试"]
+  t2["2. 跑这个测试"]
+  t3["3. 记下预期结果和实际结果"]
+  res{"CONFIRMED 还是 REJECTED？"}
+  two{"两轮假设<br/>都被否定了吗？"}
+  toDeep(["转到：Debug：Deep investigation<br/>（深入调查）"])
+  skip{"Phase 4：用户只要原因，<br/>或者接下来要做 fix or rewrite<br/>这样的比较吗？"}
+  rcEnd(["结束：跳过 Phase 4 和 Phase 5；<br/>交回根因，然后停止"])
+  f1["Phase 4: Fix（修）<br/>1. 找到确切的根因（file:line）"]
+  f2["2. 做最小的修改：只处理<br/>根因"]
+  f3["3. 加一个本来能抓住这个 bug 的<br/>回归测试"]
+  f4[["4. 跑完整的测试套件：确认<br/>没有回归"]]
+  commit{"Phase 5: Document（记录）：用户或<br/>调用方要求提交了吗？"}
+  doCommit["按 conventional 格式提交：<br/>fix: DESC - root cause: CAUSE"]
+  noCommit["不提交这个修改，并说明没有提交"]
+  gen{"这个模式能推广到别处吗？"}
+  heal["建议用户运行 bug skill<br/>的 Heal 分支"]
+  un{"你是无人值守吗？"}
+  hb(["结束：交回你发现了什么<br/>和改了什么"])
+  done(["结束"])
+  start --> p1
+  p1 --> p2
+  p2 --> gate
+  gate -->|"是"| nextH
+  gate -->|"否（没有写）"| open
+  nextH -->|"是"| t1
+  nextH -->|"否"| two
+  t1 --> t2
+  t2 --> t3
+  t3 --> res
+  res -->|"CONFIRMED：第一个被确认<br/>就停"| skip
+  res -->|"REJECTED"| nextH
+  two -->|"是"| toDeep
+  two -->|"否（没有写）"| open
+  skip -->|"是"| rcEnd
+  skip -->|"否"| f1
+  f1 --> f2
+  f2 --> f3
+  f3 --> f4
+  f4 --> commit
+  commit -->|"是"| doCommit
+  commit -->|"否"| noCommit
+  doCommit --> gen
+  noCommit --> gen
+  gen -->|"是"| heal
+  gen -->|"否"| un
+  heal --> un
+  un -->|"是"| hb
+  un -->|"否"| done
+```
+
+### Debug：Deep investigation（深入调查）
+
+按 `DEBUG.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Debug：Deep investigation（深入调查）"])
+  n1["先缩小范围：用拿到的 ID 和一个<br/>时间窗口，减少<br/>要搜的东西"]
+  tw{"你能自己推出时间窗口吗？<br/>（一条消息发出的时间、<br/>一条记录上的时间戳）"}
+  un{"你是无人值守吗？"}
+  askTw[/"问时间窗口"/]
+  open(["DEBUG.md 没有写"])
+  n2["并行查各个来源，<br/>不要一个接一个地查"]
+  s1["1. Collect（收集）：形成看法之前把所有数据<br/>来源查尽（日志、git log、PR、部署、指标、<br/>告警、消息、配置、环境和基础设施的<br/>改动）；先不要筛选"]
+  hyp{"调用方交给你<br/>要验证的假设了吗？"}
+  table["先把它们放进假设表"]
+  s2["2. Reason（推理）：列出每一条发现，标出<br/>异常，排出事件的时间线，<br/>提出连到证据的假设"]
+  s3["3. Investigate（调查）：顺着线索查，<br/>确认根因"]
+  rec["记录：每个假设标为 confirmed、rejected 或<br/>not verified；证据标为 found 或 inferred；<br/>读代码得出的结论要说是 must 还是 may"]
+  det{"根因能确定吗？"}
+  cnd["Could not determine 也是有效的结果：<br/>列出你查过的每一个来源"]
+  kind{"是线上问题，还是转成 deep investigation<br/>的开发 bug？"}
+  noCh["不改代码，不提交，本地也不行；<br/>线上什么都不改；修法作为建议<br/>写进报告；由用户决定"]
+  may["可以在本地修；<br/>仍然要出报告"]
+  issue{"Deep investigation 不会自己提 issue：<br/>用户要求提吗？"}
+  bug[["用 bug skill 的 Report 分支；线上的 ID、<br/>日志和客户数据不写进去，<br/>除非用户说要写"]]
+  s4(["转到：Debug：The report（4. Report）"])
+  start --> n1
+  n1 --> tw
+  tw -->|"是"| n2
+  tw -->|"否"| un
+  un -->|"否"| askTw
+  un -->|"是（什么都不问，<br/>其余没有写）"| open
+  askTw --> n2
+  n2 --> s1
+  s1 --> hyp
+  hyp -->|"是"| table
+  hyp -->|"否"| s2
+  table --> s2
+  s2 --> s3
+  s3 --> rec
+  rec --> det
+  det -->|"是"| kind
+  det -->|"否"| cnd
+  cnd --> kind
+  kind -->|"线上问题"| noCh
+  kind -->|"开发 bug"| may
+  noCh --> issue
+  may --> issue
+  issue -->|"是"| bug
+  issue -->|"否"| s4
+  bug --> s4
+```
+
+### Debug：When to stop and ask（什么时候停下来问）
+
+按 `DEBUG.md` 画成：只用于 deep investigation。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一次 deep investigation 正在进行"])
+  keep{"用户说过一直跑下去吗？"}
+  noLimit(["结束：没有上限"])
+  lim{"到上限了吗？大约 15 到 20 分钟，或大约<br/>十美元的花费（你看不到花费：<br/>大约十轮查询<br/>就算到上限）"}
+  cont(["结束：继续"])
+  un{"没有人在场吗？"}
+  stopHb(["转到：Debug：The report；到上限就停，<br/>并交回（见 Unattended）"])
+  info{"这时你手里有什么？"}
+  askU[/"停下来问用户；附上<br/>你查过的所有东西"/]
+  once["报告一次，然后继续"]
+  open(["DEBUG.md 没有写"])
+  start --> keep
+  keep -->|"是"| noLimit
+  keep -->|"否"| lim
+  lim -->|"否"| cont
+  lim -->|"是"| un
+  un -->|"是"| stopHb
+  un -->|"否"| info
+  info -->|"完全没有信息"| askU
+  info -->|"有进展但没有结论"| once
+  askU --> open
+  once --> cont
+```
+
+### Debug：The report（报告）
+
+按 `DEBUG.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Debug：The report（报告）"])
+  w["一次事故一个文件；八节，按这个顺序：<br/>Summary、Timeline、Hypotheses、<br/>Root Cause、Fix、Prevention、Unknowns、<br/>Evidence Appendix"]
+  gate{"MUST gate：报告里有<br/>证据和时间线吗？"}
+  open(["DEBUG.md 没有写"])
+  where{"调用方指定了位置吗？"}
+  there["存到那里"]
+  feat{"能看出这个问题<br/>属于哪个 feature 吗？"}
+  state["存到 docs/state/research/，<br/>并说明"]
+  sub{"它是 sub-feature 吗？"}
+  subP["存到 docs/features/PARENT/features/<br/>SUB/report/，用 sub-feature 的名字当 F"]
+  featP["存为 docs/features/F/report/<br/>F-report-YYYY-MM-DD-SHORT-NAME.md；<br/>frontmatter：feature F、type report、<br/>state draft"]
+  ign[["报告必须只留在本地：写之前<br/>运行 git check-ignore PATH"]]
+  ignored{"git 忽略这个路径吗？"}
+  app[["把路径追加到 git rev-parse --git-path<br/>info/exclude 打印出的那个文件（绝不直接写<br/>.git/info/exclude）；再运行一次<br/>git check-ignore 确认；并说明"]]
+  write["写报告"]
+  site{"仓库里有 tools/build_sdd_site.py 吗？"}
+  page[["它的选项 --report PATH 会在报告旁边<br/>生成一个把图画出来的页面；<br/>页面也只留在本地"]]
+  commitQ{"用户要求提交这一个文件吗？"}
+  add[["git add -f PATH"]]
+  un{"你是无人值守吗？"}
+  tell(["结束：把路径告诉用户"])
+  found{"找到根因了吗？"}
+  hb1(["结束：交回报告的路径<br/>和一句话的结论"])
+  hb2(["结束：到了停止上限：Summary 写<br/>not determined；交回路径、<br/>查过什么、有哪些 blocker"])
+  start --> w
+  w --> gate
+  gate -->|"是"| where
+  gate -->|"否（没有写）"| open
+  where -->|"是"| there
+  where -->|"否"| feat
+  feat -->|"否"| state
+  feat -->|"是"| sub
+  sub -->|"是"| subP
+  sub -->|"否"| featP
+  there --> ign
+  state --> ign
+  subP --> ign
+  featP --> ign
+  ign --> ignored
+  ignored -->|"否"| app
+  ignored -->|"是"| write
+  app --> write
+  write --> site
+  site -->|"是"| page
+  site -->|"否"| commitQ
+  page --> commitQ
+  commitQ -->|"是"| add
+  commitQ -->|"否：保持不提交"| un
+  add --> un
+  un -->|"否"| tell
+  un -->|"是"| found
+  found -->|"是"| hb1
+  found -->|"否"| hb2
+```
+
+### Debug：规则和质量 gate
+
+按 `DEBUG.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：任何一次 debug"])
+  always["始终：不猜；先收集并列出证据，再提假设；<br/>每个假设都连到具体的证据；<br/>先有假设，再动手修"]
+  fix{"做了修改吗？（quick debug，或 deep<br/>investigation 里的开发 bug；<br/>线上问题不做修改）"}
+  fixRules["关于修改的规则和 gate 适用：每个修改都有<br/>证据支持；修根因，不修表面现象；不给<br/>看不懂的代码加 workaround；一定加<br/>回归测试；修改要最小"]
+  noFix["关于修改和回归测试的规则<br/>不适用；其余的适用"]
+  gen{"这个模式能推广到别处吗？"}
+  heal["建议用户运行 bug skill<br/>的 Heal 分支"]
+  cx{"这次调查复杂吗？"}
+  strong["用最强的模型"]
+  done(["结束"])
+  start --> always
+  always --> fix
+  fix -->|"是"| fixRules
+  fix -->|"否"| noFix
+  fixRules --> gen
+  noFix --> gen
+  gen -->|"是"| heal
+  gen -->|"否"| cx
+  heal --> cx
+  cx -->|"是"| strong
+  cx -->|"否"| done
+  strong --> done
+```
+
+### Lookup：查资料
+
+按 `LOOKUP.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Lookup（查资料）"])
+  src["现在就读 SOURCES.md，在查别的东西之前<br/>先定 exploratory 还是 targeted；然后遵守<br/>SKILL.md 里查事实的<br/>三条规则"]
+  unatt{"Unattended（无人值守）：没有人参与吗？<br/>（wayfinder 为一个 research brief 把 research<br/>作为 subagent 启动，或某个调用方需要<br/>无人值守地查事实）"}
+  h1["1. 定 exploratory 还是 targeted<br/>（SOURCES.md）"]
+  h2["2. 查。优先用第一手来源"]
+  long{"4. 用户要一个文件，<br/>或者答案很长吗？"}
+  h3(["结束：3. 在回复里回答：每个说法都带出处；<br/>没能核实的标 UNKNOWN，并写明试过什么；<br/>假设要标明是假设"])
+  u1["1. 读问题：从 brief 或调用方的提示里取；<br/>绝不问用户"]
+  unclear{"问题不清楚吗？"}
+  reading["把你对它的理解写在输出的<br/>最上面，然后继续"]
+  crit{"有关键的是或否问题，或会强烈<br/>影响后面决定的问题吗？"}
+  blk["不要选一个答案：把它记为 blocker<br/>（第 3 步），并做完所有<br/>不依赖它的事"]
+  u2["2. 查：文档、第三方 API、本地来源<br/>（代码、文档、git 历史、知识库）；<br/>优先用第一手来源"]
+  toFile(["转到：Lookup：写文件"])
+  start --> src
+  src --> unatt
+  unatt -->|"否：有人在场"| h1
+  unatt -->|"是"| u1
+  h1 --> h2
+  h2 --> long
+  long -->|"否"| h3
+  long -->|"是：写一个文件，<br/>不写长回复"| toFile
+  u1 --> unclear
+  unclear -->|"是"| reading
+  unclear -->|"否"| crit
+  reading --> crit
+  crit -->|"是"| blk
+  crit -->|"否"| u2
+  blk --> u2
+  u2 --> toFile
+```
+
+### Lookup：写文件
+
+按 `LOOKUP.md` 的 Unattended 第 3 步和第 4 步画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Lookup：写文件"])
+  u3["3. 写一个 markdown 文件：Question、Answer<br/>（短）、Findings、Unknowns；每个说法都带<br/>出处；没核实的标 UNKNOWN；假设要标明，<br/>绝不写成发现"]
+  blocked{"有 blocker 吗？"}
+  addB["加一节 Blocked：每一条写明问题、<br/>它为什么决定方向、<br/>你已经试过什么"]
+  where{"调用方说了写到哪里吗？"}
+  there["把文件写到那里（wayfinder 会指定<br/>它的 map 所属 feature 的<br/>raw/research 文件夹）"]
+  feat{"能看出这个问题<br/>属于哪个 feature 吗？"}
+  state["路径 docs/state/research/NAME.md；<br/>在最后一条消息里说明"]
+  sub{"它是 sub-feature 吗？"}
+  subP["路径 docs/features/PARENT/features/SUB/<br/>raw/research/NAME.md"]
+  featP["路径 docs/features/FEATURE/raw/research/<br/>NAME.md；不在工作目录里<br/>另建 research 文件夹"]
+  ign[["写之前：运行 git check-ignore PATH"]]
+  ignored{"git 忽略这个路径吗？"}
+  app[["把路径追加到 git rev-parse --git-path<br/>info/exclude 打印出的那个文件（绝不直接写<br/>.git/info/exclude）；再运行一次 git<br/>check-ignore；在最后一条消息里说明"]]
+  write["写文件"]
+  un{"你是无人值守吗？"}
+  u4(["结束：4. 把文件路径作为最后一条消息<br/>交回，加上一行答案<br/>和所有 blocker"])
+  human(["结束：这个文件代替长回复"])
+  start --> u3
+  u3 --> blocked
+  blocked -->|"是"| addB
+  blocked -->|"否"| where
+  addB --> where
+  where -->|"是"| there
+  where -->|"否"| feat
+  feat -->|"否"| state
+  feat -->|"是"| sub
+  sub -->|"是"| subP
+  sub -->|"否"| featP
+  there --> ign
+  state --> ign
+  subP --> ign
+  featP --> ign
+  ign --> ignored
+  ignored -->|"否"| app
+  ignored -->|"是"| write
+  app --> write
+  write --> un
+  un -->|"是"| u4
+  un -->|"否"| human
+```
+
+### Quiz：小测验
+
+按 `QUIZ.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Quiz（小测验）"])
+  unatt{"Unattended（无人值守）：没有人在场吗？"}
+  hb(["结束：不生成小测验；交回<br/>needs a human present，并说出小测验<br/>本来要考的改动或话题"])
+  subj{"刚做了一处改动吗？"}
+  sChange["对象是刚做的改动"]
+  sTopic["对象是刚讨论的话题"]
+  gen["生成一份 HTML 报告：Context（为什么做这个<br/>改动，它解决什么问题）、Intuition（为什么<br/>用这个办法而不用别的）、Quiz（3-5 个<br/>考理解的问题）"]
+  code{"是代码改动吗？"}
+  walk["What changed：逐个文件讲解，<br/>并说明理由"]
+  key["改为讲这个话题的要点"]
+  merge(["结束：用户应当先通过小测验<br/>再合并"])
+  done(["结束"])
+  start --> unatt
+  unatt -->|"是"| hb
+  unatt -->|"否"| subj
+  subj -->|"是"| sChange
+  subj -->|"否"| sTopic
+  sChange --> gen
+  sTopic --> gen
+  gen --> code
+  code -->|"是"| walk
+  code -->|"否"| key
+  walk --> merge
+  key --> done
+```
+
+### Sources：资料来源
+
+按 `SOURCES.md` 画成：exploratory 还是 targeted。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：任何方法里<br/>查事实之前"])
+  broad{"用户说了要广泛地搜吗？"}
+  doBroad["照做，即使你手里有材料"]
+  pub{"问题明显是关于公开的东西，而项目里<br/>一点相关材料都没有吗？（第三方 API 的<br/>限制、某个行业的<br/>新闻）"}
+  check["决定之前先核对：在仓库里快速看一眼，<br/>再搜一次过去的会话"]
+  have{"你已经有关于这个对象的材料吗？<br/>（仓库里的文档或代码、过去的<br/>会话、以前的报告）"}
+  expl["Exploratory（探索式）：先去公开网络，<br/>摸清大致情况"]
+  targ["Targeted（定向式）：先读这些材料，<br/>然后只查剩下的<br/>具体小问题"]
+  toEach(["转到：Sources：每一种来源"])
+  start --> broad
+  broad -->|"是"| doBroad
+  broad -->|"否"| pub
+  pub -->|"是：跳过核对"| expl
+  pub -->|"否"| check
+  check --> have
+  have -->|"否"| expl
+  have -->|"是"| targ
+  doBroad --> toEach
+  expl --> toEach
+  targ --> toEach
+```
+
+### Sources：Nothing internal leaves this machine（内部信息不出这台机器）
+
+按 `SOURCES.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一条查询即将发出"])
+  out{"它会发到外面吗？（公开网络或第三方<br/>服务：web search、<br/>last30days、任何第三方插件）"}
+  general["不要放进内部的 ID、主机名、客户数据<br/>或代码；改用一般的说法<br/>描述问题"]
+  inside["不算外面（你所在组织自己的日志、指标、<br/>tracker 和聊天；这台机器上的<br/>coworker 命令）：用拿到的<br/>ID 去搜"]
+  done(["结束"])
+  start --> out
+  out -->|"是"| general
+  out -->|"否"| inside
+  general --> done
+  inside --> done
+```
+
+### Sources：每一种来源
+
+按 `SOURCES.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Sources：每一种来源"])
+  which{"哪一种来源？"}
+  cw{"过去的会话：这台机器上有<br/>coworker 命令吗？"}
+  skipCw["跳过这个来源，并说明<br/>你跳过了"]
+  runCw[["运行 coworker memory search QUESTION<br/>--project FOLDER --limit 10 和<br/>coworker memory query QUESTION"]]
+  err{"有命令报错吗？"}
+  sayErr["说明这一点；报错不等于<br/>没有笔记"]
+  spec{"仓库（文档、代码、git<br/>历史）：这个 feature 有 spec 吗？"}
+  prd["先读它的 PRD 和 design，<br/>再看别的"]
+  web{"公开网络：是哪一类问题？"}
+  l30{"装了 last30days skill 吗？"}
+  runL30[["用 last30days skill"]]
+  plain["用普通的 web search，<br/>并说明你这样做了"]
+  official["读官方文档，或用普通的 web search；<br/>不要用 last30days，即使这次查找<br/>整体上是 exploratory"]
+  pers{"academic-research-skills 插件：<br/>话题是个人的吗？（用户这样说了，或<br/>CLAUDE.local.md 明明白白这样写了；<br/>不要问用户）"}
+  inst{"装了这个插件吗？"}
+  useAc[["用这个插件"]]
+  never["不要用；工作话题绝不用"]
+  un{"无人值守，而且上面有规则<br/>要你说明某件事吗？"}
+  hand["把它写进交回的结果"]
+  done(["结束"])
+  start --> which
+  which -->|"过去的会话"| cw
+  which -->|"仓库"| spec
+  which -->|"公开网络"| web
+  which -->|"academic 插件"| pers
+  cw -->|"否"| skipCw
+  cw -->|"是"| runCw
+  runCw --> err
+  err -->|"是"| sayErr
+  err -->|"否"| un
+  skipCw --> un
+  sayErr --> un
+  spec -->|"是"| prd
+  spec -->|"否"| un
+  prd --> un
+  web -->|"宽泛的、探索式的：有些什么，<br/>最近有什么进展"| l30
+  web -->|"一个具体的、稳定的事实"| official
+  l30 -->|"是"| runL30
+  l30 -->|"否"| plain
+  runL30 --> un
+  plain --> un
+  official --> un
+  pers -->|"是"| inst
+  pers -->|"否：是工作话题"| never
+  inst -->|"是"| useAc
+  inst -->|"否"| never
+  useAc --> un
+  never --> un
+  un -->|"是"| hand
+  un -->|"否"| done
+  hand --> done
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/research/` 下只有 SKILL.md 一个文件。
@@ -249,3 +1199,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-14 | DSGN-Q：报告存到 `report/`（IMPL-H） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

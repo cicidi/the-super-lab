@@ -22,6 +22,8 @@ agent before going live. Existing Python tools under `scripts/` (see Paths) hand
 video/image generation; new phases add channel-aware planning, flexible
 transcript generation, multi-format output, and CI/CD deploy.
 
+Spec: `docs/features/skill-factory/features/create-video-workflow/design/create-video-workflow-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - The user has research docs, notes, papers, or reference materials

@@ -70,6 +70,174 @@ wayfinder 在定目的地和处理 grilling 类 brief 时调用它。
 原来的 grill-with-docs 正文只有一句：用 domain-modeling 跑一次 grilling。这句现在在 `skills/research/INTERVIEW.md`。
 用户也可以直接输入 `/domain-modeling`，例如 2026-10-09 在另一个项目里用过一次（会话 26017f7a）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/domain-modeling/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 用哪些 context 文件
+
+按 `SKILL.md`（File structure）和 `CONTEXT-FORMAT.md`（Single vs multi-context repos）画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：做设计时用到这个 skill"])
+  map{"仓库根目录下有<br/>CONTEXT-MAP.md 吗？"}
+  multi["仓库有多个 context：读这张 map，<br/>找到每个 context 放在哪里"]
+  clear{"当前话题属于哪个 context，<br/>清楚吗？"}
+  infer["用你推断出的那个 context"]
+  ask[/"问用户是哪个 context"/]
+  root{"根目录下有 CONTEXT.md 吗？"}
+  single["只有一个 context：用根目录的 CONTEXT.md"]
+  lazy["还没有文件：等第一个术语定下来时，<br/>再创建根目录的 CONTEXT.md"]
+  session(["转到：During the session（会话进行中）"])
+  start --> map
+  map -->|"是"| multi
+  map -->|"否"| root
+  multi --> clear
+  clear -->|"是"| infer
+  clear -->|"否"| ask
+  infer --> session
+  ask --> session
+  root -->|"是"| single
+  root -->|"否"| lazy
+  single --> session
+  lazy --> session
+```
+
+### During the session：会话进行中
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：During the session（会话进行中）"])
+  what{"对话里发生了什么？"}
+  callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？"/]
+  propose[/"提出一个准确的标准术语：<br/>你指的是这个还是那个？"/]
+  scenario["用具体场景做压力测试：编出能探到<br/>边界情况的场景，逼出概念之间<br/>准确的界线"]
+  check["核对代码是不是一致"]
+  contra{"有矛盾吗？"}
+  surface[/"把它摆出来：代码做的是 X，<br/>你说的是 Y；哪个对？"/]
+  toContext(["转到：Update CONTEXT.md inline<br/>（当场更新 CONTEXT.md）"])
+  toAdr(["转到：Offer ADRs sparingly（少量提议 ADR）"])
+  on(["结束：会话继续"])
+  open(["SKILL.md 没有写"])
+  start --> what
+  what -->|"用户用的术语和 CONTEXT.md<br/>里的说法冲突"| callOut
+  what -->|"用户用了含糊<br/>或一词多义的术语"| propose
+  what -->|"正在讨论领域里<br/>各概念的关系"| scenario
+  what -->|"用户说明某件事<br/>是怎么运作的"| check
+  what -->|"一个术语定下来了"| toContext
+  what -->|"做出了一个决定"| toAdr
+  callOut --> on
+  propose --> on
+  scenario --> on
+  check --> contra
+  contra -->|"是"| surface
+  contra -->|"否（没有写）"| open
+  surface --> on
+```
+
+### Update CONTEXT.md inline：当场更新 CONTEXT.md
+
+按 `SKILL.md` 和 `CONTEXT-FORMAT.md` 里的规则画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：一个术语定下来了"])
+  kind{"它是实现细节、spec、<br/>草稿笔记或<br/>实现上的决定吗？"}
+  out(["停止：不要写进 CONTEXT.md；<br/>它只是术语表，不放别的"])
+  own{"这个概念是这个 context 特有的，<br/>还是通用的编程概念？"}
+  skip(["停止：通用的编程概念<br/>不属于 CONTEXT.md"])
+  exists{"CONTEXT.md 存在吗？"}
+  create["现在就创建，写进第一个术语"]
+  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么"]
+  many{"同一个概念<br/>有多个词吗？"}
+  avoid["选最好的一个，<br/>其余的列在 Avoid 下面"]
+  cluster{"术语自然地分成几组了吗？"}
+  group["把术语分到各个小标题下面"]
+  flat["平铺成一个列表就可以"]
+  done(["结束：回到 During the session"])
+  start --> kind
+  kind -->|"是"| out
+  kind -->|"否"| own
+  own -->|"通用的"| skip
+  own -->|"这个 context 特有的"| exists
+  exists -->|"否"| create
+  exists -->|"是"| write
+  create --> write
+  write --> many
+  many -->|"是"| avoid
+  many -->|"否"| cluster
+  avoid --> cluster
+  cluster -->|"是"| group
+  cluster -->|"否"| flat
+  group --> done
+  flat --> done
+```
+
+### Offer ADRs sparingly：少量提议 ADR
+
+按 `SKILL.md` 和 `ADR-FORMAT.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：做出了一个决定"])
+  hard{"1. 难以撤回：以后改主意的<br/>代价大吗？"}
+  surprise{"2. 不知道背景会觉得意外：以后的读者<br/>会奇怪为什么这样做吗？"}
+  trade{"3. 是真实取舍的结果：<br/>当时确实有别的方案吗？"}
+  skip(["停止：不写 ADR"])
+  offer[/"提议创建一份 ADR"/]
+  taken{"用户接受这个提议吗？"}
+  open(["SKILL.md 没有写"])
+  where{"有多个 context：这个决定<br/>只属于其中一个 context 吗？"}
+  local["用那个 context 里面的 docs/adr"]
+  system["用根目录下的 docs/adr"]
+  dir{"那个 docs/adr 目录存在吗？"}
+  mkdir["现在就创建，放第一份 ADR"]
+  number["在目录里找到现有的最大编号，<br/>加一"]
+  write["写 NNNN-slug.md：一个短标题，再用<br/>1 到 3 句写明背景、<br/>决定了什么、为什么"]
+  revisit{"这个决定以后会被重新讨论吗？"}
+  status["加上 Status frontmatter"]
+  options{"被否决的方案<br/>值得记下来吗？"}
+  considered["加上 Considered Options"]
+  effects{"有不明显的后续影响<br/>需要点明吗？"}
+  conseq["加上 Consequences"]
+  done(["结束：回到 During the session"])
+  start --> hard
+  hard -->|"否"| skip
+  hard -->|"是"| surprise
+  surprise -->|"否"| skip
+  surprise -->|"是"| trade
+  trade -->|"否"| skip
+  trade -->|"是"| offer
+  offer --> taken
+  taken -->|"是"| where
+  taken -->|"否（没有写）"| open
+  where -->|"是"| local
+  where -->|"否"| system
+  local --> dir
+  system --> dir
+  dir -->|"否"| mkdir
+  dir -->|"是"| number
+  mkdir --> number
+  number --> write
+  write --> revisit
+  revisit -->|"是"| status
+  revisit -->|"否"| options
+  status --> options
+  options -->|"是"| considered
+  options -->|"否"| effects
+  considered --> effects
+  effects -->|"是"| conseq
+  effects -->|"否"| done
+  conseq --> done
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，目录下只有三个 markdown 文件。
@@ -133,3 +301,4 @@ ADR 的写入位置 `docs/adr/` 与本仓库的 spec 标准不一致，见 QUES-
 | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
 | 2026-12-14 | 源文件搬到 `import-skills/`，加原作者的 LICENSE（skill-factory 的 ARD-G） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

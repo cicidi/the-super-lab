@@ -112,7 +112,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 前六种都要提交到 git，都可以拆分篇；`report` 见 DSGN-O。有分篇时，必须有入口文件 `<f>-<type>.md`，入口文件链到各分篇（MUST，[ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（[ARD-G](../../../decision-history/spec-driven-development-decision-history.md#ard-g)）。
 
-**行数（MUST）。** parent PRD 的 PRD-D 规定，除 decision-history 外，任何文档不超过 1,000 行。各类型的具体数字：
+**行数（MUST）。** parent PRD 的 PRD-D 规定，除 decision-history 外，任何文档不超过 1,000 行；流程图代码不计入，见表下面。各类型的具体数字：
 
 | 类型 | 建议行数 | 上限（MUST） |
 |---|---|---|
@@ -125,7 +125,10 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `report` | 100–400 | 800 |
 | `raw/` 下的文件 | 最好不超过 2,000 | 不设 |
 
-上限包括 frontmatter 和 Change Log。超过上限就算失败，处理方法是：
+上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（[ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh)）。超过上限就算失败，处理方法是：
+
+流程图代码块这样认：开头一行正好是三个反引号加 `mermaid`，结尾一行是三个反引号；块里第一条既不是空行、也不以 `%%` 开头的行，以 `flowchart` 或 `graph` 开头。以 `%%` 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。
+
 
 1. 先按 DSGN-I 删减：从 L4 开始删，L1 永远不删。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。
 2. 删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。
@@ -260,6 +263,8 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 - 必需章节的标题和编号用英文。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
+
+design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（[ARD-DI](../../../decision-history/spec-driven-development-decision-history.md#ard-di)）。
 
 **Decision Log（MUST）。** 表头是 `ID | Date | Decision`，可以加第四列 `Ready`；不能有 Status 列和 Supersedes 列（[ARD-AX](../../../decision-history/spec-driven-development-decision-history.md#ard-ax)）。最新的决定写在表的最上面。
 
@@ -488,10 +493,12 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | QUES-B | 行数上限要不要按 feature 的规模分档 | 未定 | 人决定 | 否 |
 | QUES-C | DSGN-B 的具体数字（800、1,000、600）是否合适 | 沿用现值 | 人决定 | 否 |
 | QUES-D | `raw/` 的六个子目录够不够用 | 目前够用 | 人决定 | 否 |
-| QUES-E | 图（Mermaid）在 reader 里怎么渲染，要不要统一 | 用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，`report` 先照做。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改 | 人决定 | 否 |
+| QUES-E | 图（Mermaid）在 reader 里怎么渲染，要不要统一 | 用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，`report` 先照做；2026-12-25 起 design 的 `## Flow` 一节也用 Mermaid 流程图（ARD-DH、ARD-DI）。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改 | 人决定 | 否 |
 | QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | 先按 agent 的建议做：建议 100–400，上限 800，和 test-plan 一样。用户可以改 | 人决定 | 否 |
 | QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | agent 的建议：`.gitignore` 忽略 `report/`，要提交的那一份用 `git add -f`，网站跳过被忽略的文件。2026-12-14 已照做（DSGN-O），用户可以改 | AI 查完人决定 | 否 |
 | QUES-H | `report` 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？ | 推迟：等用户的报告样例到了再定（spec-review 2026-12-12） | 人决定 | 否 |
+| QUES-I | 流程图代码不计入行数上限（ARD-DH）以后，一篇文档里的流程图行数要不要另设上限？ | 没有设：用户的原话没有给上限。现在最长的一篇全文 2,122 行，计入 334 行 | 人决定 | 否 |
+| QUES-J | 每次改动不超过 10 行、200 字符的上限（parent DSGN-A），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符 | 没有定，现在照样适用。agent 的建议：改一张流程图算一次改动 | 人决定 | 否 |
 
 ## Reversibility
 
@@ -562,3 +569,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 2026-12-13 | DSGN-E 加任务状态和测试结果（parent ARD-CY、ARD-CZ） |
 | 2026-12-14 | `report` 能用了：行数、忽略规则、网页和检查都写进 DSGN-B、DSGN-C、DSGN-O；QUES-F、QUES-G 按 agent 的建议先做，不再阻塞 |
 | 2026-12-16 | DSGN-B、DSGN-C：本地工单从 `.scratch/` 搬到仓库外的 `~/.coworker/tracker/`（walter-worker install-and-uninstall 的 DSGN-E） |
+| 2026-12-25 | DSGN-B：Mermaid 流程图代码块不计入行数上限（parent ARD-DH）；插图规则加 Flow 一节的例外（parent ARD-DI）；新增 QUES-I、QUES-J |

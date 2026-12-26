@@ -40,6 +40,8 @@ acceptance criteria. Every finding in design review gets a severity rating;
 only level 3+ issues are discussed — nitpicks and minor preferences are skipped
 to avoid over-engineering.
 
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-review`). To change this skill, change the spec first, then this file.
+
 ## When to Use
 
 - Spec, design doc, or proposal needs adversarial scrutiny before implementation
@@ -69,7 +71,7 @@ Also load `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md` for **me
 (**ARD-P**: format rules are checked by script, not by judgment): path/filename, frontmatter, letter IDs, decision-log shape, size caps,
 INDEX/dead links, and name collisions (two features, files, or IDs with the same name). `reference/` is not a committed type; `raw/` may exist locally and must not be committed — **suggest fixes only**, never apply edits.
 
-Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
+Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file; a Mermaid flowchart in a design's `## Flow` section is the text and may state what prose does not (ARD-DI), so report it only when it contradicts prose. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
 
 **Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix. A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 

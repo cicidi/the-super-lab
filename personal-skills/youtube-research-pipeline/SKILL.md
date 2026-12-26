@@ -37,6 +37,8 @@ findings with advocate debate, then produces a single self-contained HTML
 page that embeds the conversational transcript, Chart.js data animations,
 and embedded research screenshots.
 
+Spec: `docs/features/skill-factory/features/youtube-research/design/youtube-research-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - You have a topic and want a complete YouTube video package from scratch

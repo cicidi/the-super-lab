@@ -76,6 +76,233 @@ contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL
 
 **DSGN-K 测试计划。** feature 有 test-plan 时，每个要测的行为先有一个写明测试的 `TST-*`，最后一次跑完写结果（spec-driven-development 的 ARD-CY、ARD-CZ）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/auto-tdd/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：skill 被调用"])
+  s0[/"Step 0：只问用户一个问题：用 Basic TDD<br/>（red-green-refactor，一次一个测试），<br/>还是 auto TDD（多个 agent 连续循环，<br/>带质量评判）？"/]
+  which{"哪种模式？"}
+  toBasic(["转到：Basic TDD"])
+  toAuto(["转到：Auto TDD"])
+  start --> s0
+  s0 --> which
+  which -->|"basic"| toBasic
+  which -->|"auto"| toAuto
+```
+
+### Basic TDD（基本模式）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Basic TDD"])
+  p1a["Phase 1: Plan（计划）<br/>1. 确认需要改哪些接口"]
+  p1b["2. 给要测的行为排优先级"]
+  p1c["3. 把接口设计得便于测试"]
+  p1d[/"4. 请用户批准"/]
+  ok{"用户批准了吗？"}
+  open(["SKILL.md 没有写"])
+  p2a["Phase 2: Tracer Bullet（先打通一条路）<br/>1. 只为一个行为写一个测试：<br/>RED，测试失败"]
+  p2b["2. 写刚好能通过的最少代码：GREEN"]
+  p2c["3. 这证明从头到尾的路径是通的"]
+  more{"还有没测的行为吗？"}
+  p3a["Phase 3: Incremental Loop（逐步循环）<br/>1. RED：写下一个测试，<br/>确认它失败"]
+  p3b["2. GREEN：写刚好能通过的最少代码，<br/>一次只过一个测试"]
+  gate{"MUST 的几条都满足吗？测试描述的是行为，<br/>不是实现；测试只用公开接口；<br/>代码对这个测试来说是最少的"}
+  p3c["3. COMMIT：现在就提交这个绿步<br/>（不攒在一起提交）"]
+  p3d["4. 不为以后的测试提前写代码<br/>5. 测试只盯看得见的行为"]
+  all{"所有测试都通过了吗？"}
+  p4a["Phase 4: Refactor（重构）<br/>1. 提取重复的代码"]
+  p4b["2. 把模块做深（SOLID）"]
+  p4c["3. 每重构一步就跑一次测试"]
+  p4d["4. 测试是 RED 时不重构"]
+  done(["结束"])
+  start --> p1a
+  p1a --> p1b
+  p1b --> p1c
+  p1c --> p1d
+  p1d --> ok
+  ok -->|"是"| p2a
+  ok -->|"否（没有写）"| open
+  p2a --> p2b
+  p2b --> p2c
+  p2c --> more
+  more -->|"是"| p3a
+  more -->|"否"| all
+  p3a --> p3b
+  p3b --> gate
+  gate -->|"是"| p3c
+  gate -->|"否（没有写）"| open
+  p3c --> p3d
+  p3d --> more
+  all -->|"是"| p4a
+  all -->|"否（没有写）"| open
+  p4a --> p4b
+  p4b --> p4c
+  p4c --> p4d
+  p4d --> done
+```
+
+### Auto TDD（自动模式）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Auto TDD，或循环继续"])
+  a["Agent A（Implementation，写实现）：写代码或<br/>改进代码（遵守框架惯例，每个文件最多<br/>1000 行，每个方法最多 50 行）"]
+  pre{"碰到原来就有的 bug 了吗？"}
+  preTask["Anti-stall（防卡住）：马上把它记成一个任务"]
+  t1["Agent B，Tier 1 Deterministic（确定性测试）：<br/>用 MockGateway 跑固定场景的测试；每个测试<br/>再写 2-3 个变体，每个只改一个维度"]
+  asked{"Tier 2 要调用真实模型，要花钱：<br/>问过用户了吗？"}
+  ask[/"在第一次跑 Tier 2 之前，<br/>问用户一次"/]
+  decl{"用户拒绝吗？"}
+  skip["跳过 Tier 2，并在报告里说明"]
+  t2["Tier 2 Simulated LLM（模拟用户）：由真实的<br/>LLM 扮演用户；至少用 2 个不同的模型；<br/>变体的做法和 Tier 1 相同"]
+  t3["Tier 3 Quality Judge（质量评判）：逐轮分析<br/>回答质量、错误检测、多轮连贯性；<br/>打分 1-10"]
+  fail{"有失败吗？"}
+  task["每个失败都记成一个要跟踪的任务"]
+  dis{"A 和 B 对根因的看法不一致吗？"}
+  c["Agent C（Arbitration Judge，仲裁）：读失败的<br/>测试、实现和 spec；优先级：先 spec，<br/>再框架惯例，最后风格；<br/>裁决要引用 spec 的章节"]
+  closed["Closed-loop rule（闭环规则）：修代码时，<br/>也要修放过这个 bug 的 spec 和 skill"]
+  d["Agent D（Quality Judge，质量评判）：每次<br/>测试通过后都运行；出一份质量报告，<br/>带分数和具体建议"]
+  toDone(["转到：Auto TDD：完成标准"])
+  start --> a
+  a --> pre
+  pre -->|"是"| preTask
+  pre -->|"否"| t1
+  preTask --> t1
+  t1 --> asked
+  asked -->|"还没有"| ask
+  asked -->|"问过，用户同意"| t2
+  asked -->|"问过，用户拒绝"| skip
+  ask --> decl
+  decl -->|"是"| skip
+  decl -->|"否"| t2
+  skip --> t3
+  t2 --> t3
+  t3 --> fail
+  fail -->|"是"| task
+  fail -->|"否"| d
+  task --> dis
+  dis -->|"是"| c
+  dis -->|"否"| closed
+  c --> closed
+  closed --> a
+  d --> toDone
+```
+
+### Auto TDD：完成标准
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Auto TDD：完成标准"])
+  todo{"todo 列表空了吗？"}
+  tiers{"三层测试都通过了吗？"}
+  sign{"质量评判 Agent D 签字了吗？"}
+  rev[["Contrarian review（反方审查）：运行<br/>spec-review 的 Quick Scan"]]
+  gaps{"有 level 5（Critical）或 level 4（Important）<br/>的问题吗？它们算作 CRITICAL<br/>和 HIGH 缺口"}
+  newTask["每一个都记成新任务"]
+  back(["转到：Auto TDD；循环继续，<br/>没完成就不停"])
+  done(["结束：完成"])
+  start --> todo
+  todo -->|"是"| tiers
+  todo -->|"否"| back
+  tiers -->|"是"| sign
+  tiers -->|"否"| back
+  sign -->|"是"| rev
+  sign -->|"否"| back
+  rev --> gaps
+  gaps -->|"是"| newTask
+  gaps -->|"否"| done
+  newTask --> back
+```
+
+### Auto TDD：自查
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：在 Auto TDD 循环里<br/>每 30 分钟一次"])
+  audit["Self-audit（自查）：检查工作做完了没有"]
+  isDone{"工作做完了吗？"}
+  prog{"上一个间隔里有进展吗？"}
+  fix["分析原因并加上纠正任务（agent 可以<br/>给自己的 todo 列表加任务）"]
+  keep(["结束：继续做"])
+  open(["SKILL.md 没有写"])
+  start --> audit
+  audit --> isDone
+  isDone -->|"是（没有写）"| open
+  isDone -->|"否"| prog
+  prog -->|"是"| keep
+  prog -->|"否"| fix
+  fix --> keep
+```
+
+### Incremental Commits：逐步提交（两种模式）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：做了一处有意义的改动<br/>（一个绿步、一次 bug 修复、加了一个测试、<br/>一次重构）"])
+  commit["现在就提交；不要把不相关的改动<br/>攒进一次提交"]
+  mode{"哪种模式？"}
+  basic["提交信息里写上<br/>通过的测试数"]
+  auto["提交信息里写上通过的测试数<br/>和当前的 tier"]
+  done(["结束：PR 可以在最后<br/>把所有提交合在一起"])
+  start --> commit
+  commit --> mode
+  mode -->|"basic"| basic
+  mode -->|"auto"| auto
+  basic --> done
+  auto --> done
+```
+
+### The test-plan：测试计划（两种模式）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：两种模式都适用"])
+  has{"这个 feature 在 docs/features 下<br/>有 test-plan 吗？"}
+  open(["SKILL.md 没有写"])
+  plan["Plan（计划）：每个要测的行为都有一条<br/>TST 用例，用例里写明它的测试"]
+  miss{"缺用例吗？"}
+  add[["用 spec-write 补上缺的用例"]]
+  after["最后一次运行之后，对每条用例<br/>（计划中的 RED 不写）"]
+  ran{"这条用例跑过吗？"}
+  none["绝不给它写结果"]
+  pass{"它的测试全部通过了吗？"}
+  w1["把结果和日期写进用例：<br/>pass DATE"]
+  w2["把结果和日期写进用例：<br/>fail DATE: REASON"]
+  commit["结果在最后一起提交，<br/>不跟着每个绿步提交"]
+  done(["结束"])
+  start --> has
+  has -->|"是"| plan
+  has -->|"否（没有写）"| open
+  plan --> miss
+  miss -->|"是"| add
+  miss -->|"否"| after
+  add --> after
+  after --> ran
+  ran -->|"否"| none
+  ran -->|"是"| pass
+  pass -->|"是"| w1
+  pass -->|"否"| w2
+  none --> commit
+  w1 --> commit
+  w2 --> commit
+  commit --> done
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/auto-tdd/` 下只有 SKILL.md 一个文件。
@@ -140,3 +367,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
 | 2026-12-14 | QUES-F 已答：补上出处和原作者的版权声明 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

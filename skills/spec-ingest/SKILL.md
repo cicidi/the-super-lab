@@ -42,7 +42,7 @@ The **spec-write** skill is the only writer of committed spec docs; spec-ingest 
 table to spec-write and never edits a file under `docs/features/` outside `raw/`.
 Do not interview the user for new content — sort only what the input already says.
 
-Rationale and decisions: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md`.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
 
 ## 1. Check the input (DSGN-A)
 

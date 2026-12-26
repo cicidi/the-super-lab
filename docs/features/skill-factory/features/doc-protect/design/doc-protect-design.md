@@ -61,6 +61,119 @@ SKILL.md 也写了带名字的写法，如 `<!-- PROTECTED:CRITICAL-RULES -->`�
 **DSGN-H 内容来源。** 现在的规则和流程与 c3f771f 原版一致，只改成了 skill 的固定章节格式（PRD-G）。
 用户要的是"通过 skill create 新建"，这次迁移更像搬运，见 QUES-D。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/doc-protect/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：skill 被调用"])
+  which{"用户要做什么？"}
+  toAdd(["转到：Adding Protection"])
+  toRemove(["转到：Removing Protection"])
+  start --> which
+  which -->|"保护或锁定一个章节"| toAdd
+  which -->|"取消一个章节的保护"| toRemove
+```
+
+### Adding Protection：加保护
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Adding Protection"])
+  a1[/"1. 问：Which section should be protected?"/]
+  several{"这个文件里有好几个保护块吗？"}
+  a2["2. 在章节前加 PROTECTED 标记，<br/>在章节后加 END PROTECTED 标记"]
+  a2n["2. 用带名字的标记：前面加 PROTECTED:NAME，<br/>后面加 END PROTECTED:NAME；<br/>结束标记一定用同一个名字"]
+  paired{"MUST：标记成对（有开有关），<br/>而且被保护的内容没有被改动？"}
+  a3[/"3. 给用户看 diff，并问：Commit this as<br/>docs: protect SECTION NAME?"/]
+  yes{"4. 用户说 yes 了吗？"}
+  commit["提交"]
+  leave["不提交，改动留在工作区"]
+  done(["结束"])
+  open(["SKILL.md 没有写"])
+  start --> a1
+  a1 --> several
+  several -->|"否"| a2
+  several -->|"是"| a2n
+  a2 --> paired
+  a2n --> paired
+  paired -->|"是"| a3
+  paired -->|"否（没有写）"| open
+  a3 --> yes
+  yes -->|"是"| commit
+  yes -->|"其他情况"| leave
+  commit --> done
+  leave --> done
+```
+
+### Removing Protection：取消保护
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Removing Protection"])
+  r1{"1. 用户明确说了<br/>unprotect this section 吗？"}
+  stop(["停止：保留标记；<br/>只有人可以取消保护"])
+  r2["2. 去掉标记<br/>（内容保持不变）"]
+  r3[/"3. 给用户看 diff，并问：Commit this as<br/>docs: unprotect SECTION NAME?"/]
+  yes{"4. 用户说 yes 了吗？"}
+  commit["提交"]
+  leave["不提交，改动留在工作区"]
+  done(["结束"])
+  start --> r1
+  r1 -->|"否"| stop
+  r1 -->|"是"| r2
+  r2 --> r3
+  r3 --> yes
+  yes -->|"是"| commit
+  yes -->|"其他情况"| leave
+  commit --> done
+  leave --> done
+```
+
+### 编辑带有保护块的文件
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：AI 编辑一个<br/>带有 PROTECTED 块的文件"])
+  inside{"要改的内容在 PROTECTED 和<br/>END PROTECTED 两个标记之间吗？"}
+  stop(["停止：不改动、不移动、不删除、不重排格式，<br/>只为调整格式也不行；<br/>可以读它来了解上下文"])
+  edit["只在保护块之外<br/>修改或添加内容"]
+  same{"MUST：编辑之后<br/>保护块没有被改动？"}
+  done(["结束"])
+  open(["SKILL.md 没有写"])
+  start --> inside
+  inside -->|"是"| stop
+  inside -->|"否"| edit
+  edit --> same
+  same -->|"是"| done
+  same -->|"否（没有写）"| open
+```
+
+### 建议加保护
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：文档里加进了关键内容，<br/>比如业务规则"])
+  suggest["AI 可以建议保护这个章节。<br/>适合保护的内容：PRD 需求、<br/>架构决策、法律条文、<br/>安全策略"]
+  asked{"用户要求加保护了吗？"}
+  toAdd(["转到：Adding Protection"])
+  stop(["停止：用户没有要求的内容，<br/>不要加保护"])
+  start --> suggest
+  suggest --> asked
+  asked -->|"是"| toAdd
+  asked -->|"否"| stop
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集。SKILL.md 列了 4 个文字场景：加保护、编辑含受保护块的文件、解除保护、建议保护。
@@ -119,3 +232,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | 2026-11-24 | 初版：按 SKILL.md 写出 doc-protect 的 design，引用 PRD-A 到 PRD-H |
 | 2026-11-24 | 按 ARD-G、ARD-H 改写 DSGN-B、C、F，Drawbacks，QUES-A、C |
 | 2026-12-13 | 合并表移到 skill-factory 的 ARD-A，这里的指向跟着改 |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

@@ -82,6 +82,325 @@ SKILL.md 要求文件位置符合 spec-organize 的约定，即 SPEC-STANDARD.md
 两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 撞车（document-standard 的 DSGN-K 命名规则）。
 skill 名没有改，已安装的副本和触发词都不受影响。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/youtube-research-pipeline/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Phase 0：图片转文字
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户给出一个题目<br/>或一个图片文件夹"])
+  imgs{"用户有没有给图片文件夹<br/>（截图、扫描的幻灯片）？"}
+  inst{"CLAUDE_PLUGIN_ROOT 这个变量<br/>被 Claude Code 填上了吗？"}
+  ocrInst[["运行 CLAUDE_PLUGIN_ROOT 下<br/>pic-to-txt/ocr.py，<br/>对 FOLDER 加 --lang auto"]]
+  ocrRepo[["用 skill 被复制到的文件夹<br/>（例如 ~/.claude/skills/）下的<br/>pic-to-txt/ocr.py"]]
+  first["Phase 0 必须（MUST）在 Phase 1 之前完成"]
+  txt{"是否已经有文字<br/>（调研文档、笔记）？"}
+  skip["整个 Phase 0 跳过"]
+  toP1(["转到：Phase 1"])
+  open(["SKILL.md 没有写"])
+  start --> imgs
+  imgs -->|"是"| inst
+  imgs -->|"否"| txt
+  inst -->|"是"| ocrInst
+  inst -->|"否（复制安装）"| ocrRepo
+  ocrInst --> first
+  ocrRepo --> first
+  first --> toP1
+  txt -->|"是"| skip
+  txt -->|"否（没有写）"| open
+  skip --> toP1
+```
+
+### Phase 1：深度调研
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 1"])
+  launch["同时派出 3 个 agent，不是一个接一个；<br/>每个拿到相同的题目和已有的调研材料，<br/>但看的方向不同"]
+  rules["3 个 agent 都必须（MUST）：每个数据都附<br/>URL 出处，用 Playwright MCP 给关键图表<br/>截图，交回有结构的发现"]
+  agA["Agent A，学术和研究论文：搜索，<br/>找 2024 到 2026 年的论文，记录要点，<br/>截图存到 screenshots/；<br/>写 raw/agent-academic-output.md"]
+  agB["Agent B，行业和市场数据：搜索，<br/>找统计数字和预测，记录要点，<br/>截图存到 screenshots/；<br/>写 raw/agent-industry-output.md"]
+  agC["Agent C，新闻、政策和趋势：搜索，<br/>找最近的事件和案例，记录要点，<br/>截图存到 screenshots/；<br/>写 raw/agent-news-output.md"]
+  allDone{"3 个 agent 都做完了吗？"}
+  waitAll["等 3 个 agent 都做完，<br/>再开始汇总"]
+  shots{"关键的数据图表是否都截了图，<br/>而不只是给了链接？"}
+  toP1b(["转到：Phase 1b"])
+  open(["SKILL.md 没有写"])
+  start --> launch
+  launch --> rules
+  rules --> agA
+  rules --> agB
+  rules --> agC
+  agA --> allDone
+  agB --> allDone
+  agC --> allDone
+  allDone -->|"否"| waitAll
+  waitAll --> allDone
+  allDone -->|"是"| shots
+  shots -->|"是"| toP1b
+  shots -->|"否（没有写）"| open
+```
+
+### Phase 1b：汇总调研
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 1b，<br/>3 个 agent 都已做完"])
+  run["运行第 4 个 agent"]
+  b1["1. 读全部 3 份原始结果"]
+  b2["2. 合并发现<br/>（重复的数据只留一份）"]
+  b3["3. 交叉核对出处"]
+  same{"是否有两个 agent 找到了同一个数字？"}
+  higher["这个数字的可信度更高"]
+  b4["4. 标出各出处之间互相矛盾的地方"]
+  b5["5. 写 research/DATE-TOPIC-research.md<br/>（干净、有结构的调研文档）和<br/>research/DATE-TOPIC-research.evidence.md<br/>（全部出处 URL，带注解）"]
+  cited{"调研里的每个数据<br/>是否都有出处 URL？"}
+  toP2(["转到：Phase 2"])
+  open(["SKILL.md 没有写"])
+  start --> run
+  run --> b1
+  b1 --> b2
+  b2 --> b3
+  b3 --> same
+  same -->|"是"| higher
+  same -->|"否"| b4
+  higher --> b4
+  b4 --> b5
+  b5 --> cited
+  cited -->|"是"| toP2
+  cited -->|"否（没有写）"| open
+```
+
+### Phase 2：反方辩论
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 2"])
+  launch["派出一个 agent，给它 devil's advocate<br/>（反方）的指令；不要跳过这场辩论"]
+  d1["1. 读合并后的调研文档"]
+  d2["2. 对每个主要论断或结论试着反驳：<br/>数据是不是挑过的？方法上的假设可疑吗？<br/>怀疑者会怎么说？有没有别的解释？"]
+  d3["3. 找具体的反面证据<br/>（上网搜索相反的观点）"]
+  counter{"每个主要论断是否至少<br/>有一条反方意见？"}
+  d4["4. 写 raw/advocate-discussion/<br/>DATE-advocate-debate.md"]
+  toP34(["转到：Phase 3+4"])
+  open(["SKILL.md 没有写"])
+  start --> launch
+  launch --> d1
+  d1 --> d2
+  d2 --> d3
+  d3 --> counter
+  counter -->|"是"| d4
+  counter -->|"否（没有写）"| open
+  d4 --> toP34
+```
+
+### Phase 3+4：制作 HTML
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3+4"])
+  launch["派出一个 agent 制作最终的 HTML"]
+  tone["用聊天、口语的语气写（像讲给朋友听）；<br/>把原始调研重写一遍，<br/>不要直接拿它当正文"]
+  len["阅读时间 10 到 20 分钟<br/>（大约 2500 到 5000 词）"]
+  struct["结构：开场钩子、背景、主要发现<br/>（带数据和图）、反方观点、结论、出处"]
+  jargon{"学术术语是否用<br/>平常的话解释了？"}
+  keep["这个术语可以用"]
+  drop["不用学术术语"]
+  cite["每个数据都有看得见的出处标注<br/>（小字或上标）"]
+  inHtml["文字稿就放在 HTML 里面：不要另外<br/>生成分开的 HTML 文件和文字稿文件"]
+  toImg(["转到：Phase 3+4 找配图"])
+  start --> launch
+  launch --> tone
+  tone --> len
+  len --> struct
+  struct --> jargon
+  jargon -->|"是"| keep
+  jargon -->|"否"| drop
+  keep --> cite
+  drop --> cite
+  cite --> inHtml
+  inHtml --> toImg
+```
+
+### Phase 3+4：找配图
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3+4 找配图"])
+  each["给文章的每个主要段落找一张配图：<br/>有感染力的真实照片，<br/>不是插画，也不是 logo"]
+  i1["1. 用 WebSearch 搜图片<br/>（从示例的搜索词开始）"]
+  i2[["2. 对找到的每张图片用 Playwright：<br/>打开这一张图片自己的 URL，<br/>再只截图片元素"]]
+  i3["3. 存为<br/>screenshots/video-SECTION-NAME.png"]
+  i4["4. 记下出处 URL，用来署名"]
+  i5["5. 作为相框嵌进 HTML，<br/>出处写在图注里"]
+  more{"还有下一个主要段落吗？"}
+  toGate(["转到：Phase 3+4 审图关"])
+  start --> each
+  each --> i1
+  i1 --> i2
+  i2 --> i3
+  i3 --> i4
+  i4 --> i5
+  i5 --> more
+  more -->|"是"| i1
+  more -->|"否"| toGate
+```
+
+### Phase 3+4：审图关
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3+4 审图关<br/>（截完图之后必须运行，MUST）"])
+  launch["另派一个 subagent，审查全部（ALL）<br/>截下来的图片是否切题"]
+  r1["1. 这张图是否用画面表达了<br/>它那一段的核心意思？"]
+  r2["2. 这张图够具体吗？"]
+  generic{"它是一张通用的图库照片吗？"}
+  exists{"这个题目有没有<br/>更具体的图片？"}
+  genOk["这张通用图库照片可以接受"]
+  genNo["这张通用图库照片<br/>不可以接受"]
+  r3["3. 这张图可信吗？不要用 AI 生成的<br/>或明显摆拍的照片"]
+  r4["4. 它能当 YouTube 视频的 b-roll 吗？<br/>（画面有看头，文字不多）"]
+  verdict{"对这张图交回的是什么？"}
+  fail["建议一个别的搜索词，<br/>然后重新截图"]
+  more{"还有下一张图要审吗？"}
+  min{"全文是否至少有<br/>5 到 7 张配图？"}
+  toChart(["转到：Phase 3+4 选图表"])
+  open(["SKILL.md 没有写"])
+  start --> launch
+  launch --> r1
+  r1 --> r2
+  r2 --> generic
+  generic -->|"是"| exists
+  generic -->|"否"| r3
+  exists -->|"否"| genOk
+  exists -->|"是"| genNo
+  genOk --> r3
+  genNo --> r3
+  r3 --> r4
+  r4 --> verdict
+  verdict -->|"PASS 和理由"| more
+  verdict -->|"FAIL 和理由"| fail
+  fail --> r1
+  more -->|"是"| r1
+  more -->|"否"| min
+  min -->|"是"| toChart
+  min -->|"否（没有写）"| open
+```
+
+### Phase 3+4：选图表
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3+4 选图表"])
+  exam["查看调研数据；由 agent 自己选图表，<br/>不要把图表类型写死"]
+  shape{"数据是什么形状？"}
+  line["line chart（折线图）：随时间的趋势"]
+  bar["bar chart（柱状图）：比较大小"]
+  dough["doughnut 或 polarArea chart<br/>（环形图或极区图）：构成"]
+  grouped["grouped bar chart（分组柱状图）：<br/>并排比较"]
+  horiz["horizontal bar chart（横向柱状图）：<br/>容易读"]
+  table["带色条的格式化表格"]
+  anim["所有图表都用 Chart.js，并带动画<br/>（duration 1000 毫秒，<br/>easing easeOutQuart）"]
+  toDesign(["转到：Phase 3+4 设计系统和输出"])
+  open(["SKILL.md 没有写"])
+  start --> exam
+  exam --> shape
+  shape -->|"时间序列<br/>（日期和数值）"| line
+  shape -->|"分类排名"| bar
+  shape -->|"加起来等于 100<br/>的百分比"| dough
+  shape -->|"多组数据<br/>的比较"| grouped
+  shape -->|"大的单个数值<br/>的比较"| horiz
+  shape -->|"地区数据<br/>（MSA、州）"| table
+  shape -->|"其他（没有写）"| open
+  line --> anim
+  bar --> anim
+  dough --> anim
+  grouped --> anim
+  horiz --> anim
+  anim --> toDesign
+  table --> toDesign
+```
+
+### Phase 3+4：设计系统和输出
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 3+4 设计系统和输出"])
+  theme["用 Scatterbrain 设计系统（默认）：<br/>配色表、字体、软木板背景、<br/>便利贴组件"]
+  fonts["加上必需的 Google Fonts 链接：Shrikhand、<br/>Zilla Slab、Caveat、ZCOOL KuaiLe"]
+  labels["所有 Chart.js 图表的标签<br/>都用 Zilla Slab 字体"]
+  out["写出输出文件 prd/presentation.html"]
+  valid{"HTML 是否有效<br/>（没有坏标签，没有 404 的图片）？"}
+  chartjs{"HTML 是否用 Chart.js<br/>做数据动画？"}
+  spoken{"文字稿是不是口语？<br/>（读出声来检查）"}
+  mobile{"HTML 在手机上能读吗<br/>（响应式 CSS）？"}
+  dark["有更好（Nice to have）：<br/>加上深色模式的 CSS 偏好设置"]
+  toP5(["转到：Phase 5"])
+  open(["SKILL.md 没有写"])
+  start --> theme
+  theme --> fonts
+  fonts --> labels
+  labels --> out
+  out --> valid
+  valid -->|"是"| chartjs
+  valid -->|"否（没有写）"| open
+  chartjs -->|"是"| spoken
+  chartjs -->|"否（没有写）"| open
+  spoken -->|"是"| mobile
+  spoken -->|"否（没有写）"| open
+  mobile -->|"是"| dark
+  mobile -->|"否（没有写）"| open
+  dark --> toP5
+```
+
+### Phase 5：整理产出
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Phase 5"])
+  idx["在 INDEX.md 里新建一条"]
+  tree["确保所有文件都按 docs/features/TOPIC<br/>下的结构放：raw/、research/、<br/>prd/presentation.html、screenshots/"]
+  ocr{"用过 OCR 吗？"}
+  slides["slides/ 放原始图片；<br/>_raw_ocr_output.txt 放 OCR 的原始输出"]
+  paths{"所有文件是否都符合 spec-organize<br/>（SPEC-STANDARD.md）的路径约定？"}
+  x1{"1. prd/presentation.html<br/>是否存在，并且有效？"}
+  x2{"2. 所有调研文档是否<br/>都连同出处存好了？"}
+  x3{"3. 反方辩论是否有记录？"}
+  x4{"4. INDEX.md 是否已经<br/>写进全部产出？"}
+  done(["结束：整条流水线完成"])
+  open(["SKILL.md 没有写"])
+  start --> idx
+  idx --> tree
+  tree --> ocr
+  ocr -->|"是"| slides
+  ocr -->|"否"| paths
+  slides --> paths
+  paths -->|"是"| x1
+  paths -->|"否（没有写）"| open
+  x1 -->|"是"| x2
+  x1 -->|"否（没有写）"| open
+  x2 -->|"是"| x3
+  x2 -->|"否（没有写）"| open
+  x3 -->|"是"| x4
+  x3 -->|"否（没有写）"| open
+  x4 -->|"是"| done
+  x4 -->|"否（没有写）"| open
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，目录下只有 SKILL.md 一个文件。
@@ -140,3 +459,5 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 |------|--------|
 | 2026-11-24 | 初版：按 SKILL.md 写出 youtube-research 的 design，含 ARD-B、ARD-C 的修复 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
+| 2026-12-25 | Flow 一节按新的 SKILL.md 重画：Phase 0 的 ocr.py 从 plugin 的文件夹里运行 |

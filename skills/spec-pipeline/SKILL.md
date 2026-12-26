@@ -23,6 +23,8 @@ metadata:
 
 Design: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (**PIPE-***). Ops index: **`INDEX.md`**; routing: **`INTEGRATIONS.md`**; commands: **`PIPE-OPERATIONS.md`**; external SDD map: **`EXTERNAL-SDD-MAP.md`**; flows: **`SEQUENCE.md`**; checklists: **`PHASE-CHECKLISTS.md`** (this directory). Registry coverage: `python3 tools/must_registry_coverage.py`.
 
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
+
 ## When to Use
 
 - Any task that creates or changes feature spec under `docs/features/`

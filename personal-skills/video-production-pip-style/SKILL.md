@@ -47,6 +47,8 @@ while the main screen shows external content:
 > disappears — it stays visible reacting to content, which creates a
 > personal connection even during heavy citation segments.
 
+Spec: `docs/features/skill-factory/features/video-production-pip-style/design/video-production-pip-style-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## Analysis Source
 
 This skill is based on frame-by-frame analysis (185 frames @ 1/10s) of:

@@ -4,13 +4,13 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-25
 ---
 
 # skill — Skill 管理入口
 
 本篇说明 `skill` 这个 skill 做什么：创建、修改、导入、列出 the-super-lab 里的 skill。
-源文件：`skills/skill/SKILL.md`（commit 8ba542e）。
+源文件：`skills/skill/SKILL.md`。DSGN-A、DSGN-B、DSGN-C 和 Flow 一节写的是 2026-12-25 改成先改规格以后的版本，它和本篇在同一次提交里。
 
 ## Problem Statement
 
@@ -37,9 +37,14 @@ last_verified: 2026-11-24
 
 **DSGN-A create。** 先问名字（kebab-case，即小写加连字符，如 `fix-bug`）。
 再在本地、GitHub 和网上搜相似 skill，避免重复（PRD-B）。
-然后按 `CONVENTIONS.md` 起草，给用户审阅；批准后才写入 `skills/<name>/SKILL.md`（PRD-G、PRD-H）。
+然后先起草规格：按 spec-write 的规则，起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），流程图画在 design 的 Flow 一节（PRD-J）。
+属于共用一套规格的 feature 的 skill，把它那一部分连同流程图起草进那套规格的 design。
+SKILL.md 照规格、按 `CONVENTIONS.md` 起草，并用一行 `Spec:` 写明规格在哪。
+规格和 SKILL.md 的草稿一起给用户审阅。批准后才写文件：先存规格，再存 `skills/<name>/SKILL.md`；没批准，两样都不存（PRD-G、PRD-H）。
 
-**DSGN-B edit。** 先读现有 SKILL.md，问清改什么，改后展示 diff，确认才保存（PRD-D）。
+**DSGN-B edit。** 先读现有 SKILL.md 和它 `Spec:` 一行指的规格。没有这一行，就到 `docs/features/` 下找；找不到，先起草一份（同 DSGN-A）。再问清改什么。
+先起草规格的改动：改 design；步骤、条件或分支变了，Flow 一节的图也要改（PRD-J）。只改措辞、不改行为时不用改规格。
+再照规格起草 SKILL.md 的改动，缺 `Spec:` 一行就补上。展示规格和 SKILL.md 的 diff，用户确认后两样才保存，不确认就都不保存（PRD-D、PRD-H）。报告里说明规格改了什么。
 改动必须守住三条：没有 TBD/TODO；正文不用装饰性 emoji；
 description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use when" 开头且不超过 1024 字符。
 
@@ -50,9 +55,224 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 缺 When to Use / When NOT to Use 两节就补上。
 `metadata` 里记下 `source_author`、`source_url`（有 commit sha 就带上）和 `imported` 日期（PRD-F、ARD-J）。
 再检查依赖：列出原文引用的每个 skill 和文件（如 `/domain-modeling`、`LOGIC.md`），缺的一并导入或在报告里标出（ARD-J）。
+导入时不写规格（skill-factory 的 ARD-J）；导入的 skill 以后要改时，按 DSGN-B 先补规格。
 最后报告哪些改了、哪些原样保留、出处和依赖情况。
 
 **DSGN-D list。** 运行 `coworker skill list`，显示每个 skill 的名字、路径和是否启用。
+
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill/SKILL.md` 画成（2026-12-25 改成先改规格以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 分流
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：调用这个 skill"])
+  which{"带了哪个子命令？"}
+  listNow["列出现有的 skill"]
+  askWhat[/"问用户想做什么"/]
+  toCreate(["转到：create"])
+  toEdit(["转到：edit"])
+  toImport(["转到：import"])
+  toList(["转到：list"])
+  picked(["结束：按用户选的继续"])
+  start --> which
+  which -->|"没有带"| listNow
+  which -->|"create NAME"| toCreate
+  which -->|"edit NAME"| toEdit
+  which -->|"import URL"| toImport
+  which -->|"list"| toList
+  listNow --> askWhat
+  askWhat --> picked
+```
+
+### create：新建一个 skill
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：create NAME"])
+  c1[/"1. 问 skill 的名字<br/>（kebab-case，动词-对象）"/]
+  c2["2. 找类似的 skill<br/>（本地、GitHub、网上）"]
+  c3["3. 读 CONVENTIONS.md"]
+  shared{"4. 这个 skill 属于一个<br/>共用一套规格的 feature 吗？"}
+  c4a[["按 spec-write 的规则先起草规格：<br/>prd、design 和 decision-history，<br/>流程图画在 design 的 Flow 一节；<br/>先不写文件"]]
+  c4b[["按 spec-write 的规则，把它那一部分<br/>连同流程图起草进那套<br/>共用规格的 design；先不写文件"]]
+  c5["5. 照规格起草 SKILL.md<br/>（frontmatter、正文各节、Spec: 一行）"]
+  c6[/"6. 把规格和 SKILL.md 的草稿<br/>给用户审阅"/]
+  ok{"用户批准了吗？"}
+  c7["7. 先保存规格，<br/>再保存 skills/NAME/SKILL.md"]
+  c8[["8. 对 skills/NAME 运行<br/>tools/check_skills.py"]]
+  found{"查出问题了吗？"}
+  fix["把每个问题都修掉"]
+  done(["结束：报告完成"])
+  none(["结束：规格和 SKILL.md<br/>都不保存"])
+  start --> c1
+  c1 --> c2
+  c2 --> c3
+  c3 --> shared
+  shared -->|"否"| c4a
+  shared -->|"是"| c4b
+  c4a --> c5
+  c4b --> c5
+  c5 --> c6
+  c6 --> ok
+  ok -->|"是"| c7
+  ok -->|"否"| none
+  c7 --> c8
+  c8 --> found
+  found -->|"是"| fix
+  fix --> c8
+  found -->|"否"| done
+```
+
+### edit：修改一个 skill
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：edit NAME"])
+  e1["1. 读现有的 SKILL.md"]
+  hasLine{"SKILL.md 里有<br/>Spec: 这一行吗？"}
+  look["到 docs/features/ 下找它的规格"]
+  exists{"找到规格了吗？"}
+  mk[["先起草一份规格<br/>（同 create 的第 4 步）"]]
+  readSpec["读它的规格"]
+  e2[/"2. 问用户要改什么"/]
+  beh{"3. 这次改动会改变行为吗？"}
+  e3[["按 spec-write 的规则，<br/>先起草规格 design 的改动"]]
+  flowch{"步骤、条件或分支变了吗？"}
+  e3b[["同时起草 Flow 一节的图的改动"]]
+  e4["4. 起草 SKILL.md 的同样改动，<br/>缺 Spec: 一行就补上；守住：<br/>没有 TBD 或 TODO，正文不用 emoji，<br/>description 不超过 1024 字符<br/>并以 Use when 开头"]
+  e5[/"5. 展示规格和 SKILL.md 的 diff，<br/>请用户确认"/]
+  ok{"用户确认了吗？"}
+  save["保存规格和 SKILL.md"]
+  e6[["6. 对这个 skill 的目录运行<br/>tools/check_skills.py"]]
+  found{"查出问题了吗？"}
+  fix["把每个问题都修掉"]
+  done(["结束：报告完成，<br/>并说明规格改了什么"])
+  none(["结束：规格和 SKILL.md<br/>都不保存"])
+  start --> e1
+  e1 --> hasLine
+  hasLine -->|"有"| readSpec
+  hasLine -->|"没有"| look
+  look --> exists
+  exists -->|"找到了"| readSpec
+  exists -->|"没找到"| mk
+  mk --> e2
+  readSpec --> e2
+  e2 --> beh
+  beh -->|"会"| e3
+  beh -->|"不会，只改措辞"| e4
+  e3 --> flowch
+  flowch -->|"是"| e3b
+  flowch -->|"否"| e4
+  e3b --> e4
+  e4 --> e5
+  e5 --> ok
+  ok -->|"是"| save
+  ok -->|"否"| none
+  save --> e6
+  e6 --> found
+  found -->|"是"| fix
+  fix --> e6
+  found -->|"否"| done
+```
+
+### import：导入别人的 skill
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：import URL"])
+  i1["1. 读 URL 上的 SKILL.md 和原仓库的许可证；<br/>这时什么都不保存"]
+  lic{"原仓库有许可证吗？"}
+  stop(["停止：没有许可就不能复制；<br/>告诉用户"])
+  i2a["2. license 写成原仓库的许可证"]
+  comp{"缺 compatibility 吗？"}
+  addComp["补上 compatibility：<br/>claude-code,opencode"]
+  i2c["确认 description 以 Use when 开头"]
+  sect{"缺 When to Use 或<br/>When NOT to Use 这两节吗？"}
+  addSect["把缺的那一节补上"]
+  i3["3. 在 metadata 里记下出处：<br/>source_author、source_url、imported"]
+  sha{"拿得到 commit sha 吗？"}
+  pin["把 source_url 固定到那个 commit"]
+  i4["4. 列出这份 SKILL.md 引用的<br/>每个 skill 和文件"]
+  dep{"有引用的东西缺失吗？"}
+  can{"能从同一个来源导入它吗？"}
+  impDep["把这个依赖也导入"]
+  flag["在报告里标出来"]
+  i5["5. 用原名保存到<br/>import-skills/NAME/SKILL.md，<br/>绝不放进 skills/"]
+  i6["6. 把原仓库的许可证文件原样复制成<br/>import-skills/NAME/LICENSE"]
+  i7["7. 把它加进 README.md 的<br/>Imported Skills 表"]
+  i9[["8. 对 import-skills/NAME 运行<br/>tools/check_skills.py"]]
+  found{"查出问题了吗？"}
+  fix["把每个问题都修掉"]
+  i10(["结束：9. 报告哪些改了、哪些原样保留、<br/>出处，以及每个依赖的情况"])
+  start --> i1
+  i1 --> lic
+  lic -->|"没有"| stop
+  lic -->|"有"| i2a
+  i2a --> comp
+  comp -->|"是"| addComp
+  comp -->|"否"| i2c
+  addComp --> i2c
+  i2c --> sect
+  sect -->|"是"| addSect
+  sect -->|"否"| i3
+  addSect --> i3
+  i3 --> sha
+  sha -->|"是"| pin
+  sha -->|"否"| i4
+  pin --> i4
+  i4 --> dep
+  dep -->|"是"| can
+  dep -->|"否"| i5
+  can -->|"能"| impDep
+  can -->|"不能"| flag
+  impDep --> dep
+  flag --> dep
+  i5 --> i6
+  i6 --> i7
+  i7 --> i9
+  i9 --> found
+  found -->|"是"| fix
+  fix --> i9
+  found -->|"否"| i10
+```
+
+### list：列出 skill
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：list"])
+  run[["运行 coworker skill list"]]
+  done(["结束：显示每个已配置的 skill 的<br/>名字、路径和是否启用"])
+  start --> run
+  run --> done
+```
+
+### 在这里写的 skill 用了别人的作品
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：在这里写的 skill<br/>用到了另一位作者的东西"])
+  what{"用了什么？"}
+  text["skill 留在 skills/；把作者的版权和许可证<br/>文字放进用到它的那个文件，<br/>写在 Upstream notice 标题下"]
+  idea["写出来源的名字就够了"]
+  done(["结束"])
+  start --> what
+  what -->|"一段文字，<br/>照抄或改写"| text
+  what -->|"只是一个想法"| idea
+  text --> done
+  idea --> done
+```
 
 ## Testing Decisions
 
@@ -97,7 +317,7 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/` 和 `import-skills/` 下，用 `git revert` 即可撤回。
+所有改动都落在 git 跟踪的 `skills/`、`import-skills/` 和 `docs/features/` 下，用 `git revert` 即可撤回。
 已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
@@ -115,3 +335,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 2026-12-13 | 残留副本一行更新到现状 |
 | 2026-12-14 | DSGN-C：导入存到 `import-skills/`，带上原仓库的许可证；check_skills.py 查这两点（ARD-N） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | DSGN-A、DSGN-B：先起草规格，再起草 SKILL.md，用户确认后两样才保存（PRD-J、PRD-H）；DSGN-C：导入时不写规格；新增 Flow 一节 |

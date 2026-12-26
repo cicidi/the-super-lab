@@ -38,6 +38,8 @@ pipeline has three data tiers plus a transcript refinement step that
 uses video metadata and comments to correct Whisper/OCR errors before
 producing the final document and summary.
 
+Spec: `docs/features/skill-factory/features/youtube-summarize/design/youtube-summarize-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - User provides a YouTube URL and asks "what is this video about?"

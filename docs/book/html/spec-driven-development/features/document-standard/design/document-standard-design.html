@@ -225,7 +225,7 @@
 </tr>
 </tbody></table></div>
 <p>前六种都要提交到 git，都可以拆分篇；<code>report</code> 见 <a class="id-ref" href="#DSGN-O">DSGN-O</a>。有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇（<span class="lvl lvl--must">MUST</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
-<p><strong>行数（<span class="lvl lvl--must">MUST</span>）。</strong> parent PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a> 规定，除 decision-history 外，任何文档不超过 1,000 行。各类型的具体数字：</p>
+<p><strong>行数（<span class="lvl lvl--must">MUST</span>）。</strong> parent PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a> 规定，除 decision-history 外，任何文档不超过 1,000 行；流程图代码不计入，见表下面。各类型的具体数字：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
 <th>建议行数</th>
@@ -272,7 +272,8 @@
 <td>不设</td>
 </tr>
 </tbody></table></div>
-<p>上限包括 frontmatter 和 Change Log。超过上限就算失败，处理方法是：</p>
+<p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。超过上限就算失败，处理方法是：</p>
+<p>流程图代码块这样认：开头一行正好是三个反引号加 <code>mermaid</code>，结尾一行是三个反引号；块里第一条既不是空行、也不以 <code>%%</code> 开头的行，以 <code>flowchart</code> 或 <code>graph</code> 开头。以 <code>%%</code> 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。</p>
 <ol>
 <li>先按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减：从 L4 开始删，L1 永远不删。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
 <li>删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。</li>
@@ -482,6 +483,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>必需章节的标题和编号用英文。</li>
 </ul>
 <p><strong>插图（<span class="lvl lvl--must">MUST</span>）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
+<p>design 的 <code>## Flow</code> 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-di">ARD-DI</a>）。</p>
 <p><strong>Decision Log（<span class="lvl lvl--must">MUST</span>）。</strong> 表头是 <code>ID | Date | Decision</code>，可以加第四列 <code>Ready</code>；不能有 Status 列和 Supersedes 列（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ax">ARD-AX</a>）。最新的决定写在表的最上面。</p>
 <p><strong>Change Log（<span class="lvl lvl--must">MUST</span>）。</strong> 每篇文档的最后一节，只往末尾追加，不改旧行。</p>
 <p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。</p>
@@ -785,7 +787,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
 <td>图（Mermaid）在 reader 里怎么渲染，要不要统一</td>
-<td>用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，<code>report</code> 先照做。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改</td>
+<td>用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，<code>report</code> 先照做；2026-12-25 起 design 的 <code>## Flow</code> 一节也用 Mermaid 流程图（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>、<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -807,6 +809,20 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td><code>report</code> 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）？</td>
 <td>推迟：等用户的报告样例到了再定（spec-review 2026-12-12）</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>流程图代码不计入行数上限（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>）以后，一篇文档里的流程图行数要不要另设上限？</td>
+<td>没有设：用户的原话没有给上限。现在最长的一篇全文 2,122 行，计入 334 行</td>
+<td>人决定</td>
+<td>否</td>
+</tr>
+<tr>
+<td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
+<td>每次改动不超过 10 行、200 字符的上限（parent <a class="id-ref" href="#DSGN-A">DSGN-A</a>），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符</td>
+<td>没有定，现在照样适用。agent 的建议：改一张流程图算一次改动</td>
 <td>人决定</td>
 <td>否</td>
 </tr>
@@ -1057,6 +1073,10 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>2026-12-16</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>：本地工单从 <code>.scratch/</code> 搬到仓库外的 <code>~/.coworker/tracker/</code>（walter-worker install-and-uninstall 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>：Mermaid 流程图代码块不计入行数上限（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>）；插图规则加 Flow 一节的例外（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）；新增 <a class="id-ref" href="#QUES-I">QUES-I</a>、<a class="id-ref" href="#QUES-J">QUES-J</a></td>
 </tr>
 </tbody></table></div>
       </div>

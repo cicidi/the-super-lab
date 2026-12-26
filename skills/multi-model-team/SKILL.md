@@ -35,6 +35,8 @@ decomposes tasks and dispatches implementation to worker subagents (DeepSeek v4
 Pro), then reviews and integrates results. Workers self-correct up to 3 times
 before escalating to the architect.
 
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/multi-model-team/design/multi-model-team-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+
 ## When to Use
 
 - Task touches 3+ files or spans multiple concerns

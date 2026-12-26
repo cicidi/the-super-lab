@@ -96,6 +96,210 @@ to-spec 第 2 步的"测试接缝确认"去掉（ARD-G）：设计接缝是新�
 `skills/to-spec/` 已在 commit `5370f61` 删掉；同一个改动里改指了 `grep -rln 'to-spec\|to-tickets'` 找到的每个文件，改前改后各查一次（PRD-F、ARD-K）。
 顺序：本 spec、spec-review、用户审阅、SKILL.md、删旧并改指（ARD-E）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-ingest/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### 1. 检查输入
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：这个 skill 被调用；<br/>每个输入都走一遍第 1 步"])
+  s1["1. 检查输入"]
+  kind{"输入是什么？"}
+  chatFrom{"用户说了从哪里开始吗？"}
+  chatPart["从那个起点开始读对话"]
+  chatAll["读整段对话"]
+  scan{"它是没有文字层的 pdf<br/>（扫描件）吗？"}
+  stopScan(["停止：报告这件事；<br/>不要猜它的内容"])
+  url{"文件里写着 URL 吗？"}
+  urlRej["不要打开它：把它列在 Rejected inputs 下，<br/>这一行不生成条目"]
+  reject(["停止：这个输入到此为止；说明 v1 不支持它，<br/>并把它列在 Rejected inputs 下"])
+  to2(["转到：2. 拆成条目"])
+  start --> s1
+  s1 --> kind
+  kind -->|"当前的对话"| chatFrom
+  kind -->|"以 .md、.pdf 或 .txt<br/>结尾的本地文件"| scan
+  kind -->|"其他任何东西：URL、音频或视频、<br/>代码目录、转写服务"| reject
+  chatFrom -->|"是"| chatPart
+  chatFrom -->|"否"| chatAll
+  chatPart --> to2
+  chatAll --> to2
+  scan -->|"是"| stopScan
+  scan -->|"否"| url
+  url -->|"是"| urlRej
+  url -->|"否"| to2
+  urlRej --> to2
+```
+
+### 2. 拆成条目
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：2. 拆成条目，<br/>每个条目都带来源"])
+  s2["2. 一个条目只写一个事实；输入没说的不加；<br/>你自己的推断不算条目；<br/>不为了新内容去访谈"]
+  both{"一句话里同时有需求<br/>和它的理由吗？"}
+  two["拆成两个条目：需求（prd），<br/>以及作为背后决定的理由<br/>（decision-history）"]
+  num["给每个条目一个临时编号<br/>I-1、I-2，依此类推（不是永久 ID）"]
+  src{"这个条目是从哪里来的？"}
+  sChat["来源：用户、日期<br/>和 session id 的前缀"]
+  sAttr["来源：那个署名或引用，再加上路径和行号<br/>（pdf：路径和页码）"]
+  sUnk["来源：UNKNOWN，加上路径和行号；条目<br/>留在表里；绝不编造来源"]
+  sQues["来源：路径和行号<br/>（未解决的问题不需要证据）"]
+  to3(["转到：3. 分类"])
+  start --> s2
+  s2 --> both
+  both -->|"是"| two
+  both -->|"否"| num
+  two --> num
+  num --> src
+  src -->|"一条对话消息"| sChat
+  src -->|"文件里的一行，写了是谁说的<br/>或谁决定的，或引用了出处"| sAttr
+  src -->|"文件里的一行，讲了一个事实，<br/>但没有署名，也没有出处"| sUnk
+  src -->|"一个未解决的问题"| sQues
+  sChat --> to3
+  sAttr --> to3
+  sUnk --> to3
+  sQues --> to3
+```
+
+### 3. 分类
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：3. 分类，每个条目做一次"])
+  s3["3. 有一行明显更合适时，选最自然的那一行；<br/>类型和 ID 前缀按 SPEC-STANDARD.md"]
+  what{"这个条目是……？"}
+  prd["prd"]
+  dh["decision-history"]
+  dhU["decision-history，<br/>理由写 UNKNOWN"]
+  design["design"]
+  designQ["design<br/>（Open Questions，QUES）"]
+  designF["design"]
+  impl["impl-plan"]
+  test["test-plan"]
+  seam["design（Testing Decisions）或 test-plan；<br/>不要自己设计 test seam"]
+  tbd["未定（写作 待定）：<br/>用户在第 6 步选"]
+  research{"它是一个 research 题目吗？"}
+  rtype["用规则相同的 research 类型：prd 对 proposal，<br/>design 对 synthesis，decision-history 对<br/>judgment-log，impl-plan 对 monitoring-plan，<br/>test-plan 对 verification"]
+  to4(["转到：4 和 5. 目标 feature 和分拣表"])
+  start --> s3
+  s3 --> what
+  what -->|"一条需求：系统必须做或不能做<br/>什么，包括约束"| prd
+  what -->|"一个带理由的决定：选了什么、<br/>为什么、否决了什么"| dh
+  what -->|"一个没有给出<br/>理由的决定"| dhU
+  what -->|"行为或契约：系统怎么表现，<br/>接口是什么样子"| design
+  what -->|"一个实现步骤：工作的顺序，<br/>谁依赖谁"| impl
+  what -->|"一个测试用例：给定一个输入，<br/>预期一个结果"| test
+  what -->|"一个没有答案的问题"| designQ
+  what -->|"关于工具或环境的背景事实<br/>（速度、限制、版本）"| designF
+  what -->|"输入里已经有的<br/>seam 或测试方面的说法"| seam
+  what -->|"哪一行都不合适，或两行同样合适<br/>（只用于真正分不出高下时）"| tbd
+  prd --> research
+  dh --> research
+  dhU --> research
+  design --> research
+  designQ --> research
+  designF --> research
+  impl --> research
+  test --> research
+  seam --> research
+  tbd --> research
+  research -->|"是"| rtype
+  research -->|"否"| to4
+  rtype --> to4
+```
+
+### 4 和 5. 目标 feature 和分拣表
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：4. 选目标 feature"])
+  s4["4. 找出每个条目所属的、<br/>已经存在的 docs/features/F/"]
+  fits{"有合适的现有 feature 吗？"}
+  propose[/"不要建目录：提出一个暂定名，<br/>等人来确认"/]
+  ans{"人怎么回答？"}
+  stopNo(["停止：不要改成把 spec<br/>发成 tracker issue"])
+  open(["SKILL.md 没有写"])
+  leave["不要决定是新建文档还是改现有文档、<br/>哪个文档说了算、冲突怎么解决：<br/>这些由 spec-write 在它自己的步骤里做"]
+  s5["5. 写分拣表（被 gitignore 忽略）：没有<br/>目标文件列和动作列；<br/>永久 ID 由 spec-write 分配"]
+  conf{"feature 已经确认了吗？"}
+  pathF["路径：docs/features/F/raw/state/<br/>spec-ingest/DATE-sort.md"]
+  pathW["路径：docs/state/<br/>spec-ingest-WORKING-NAME/DATE-sort.md"]
+  to6(["转到：6 到 8. 确认、交接、报告"])
+  start --> s4
+  s4 --> fits
+  fits -->|"是"| leave
+  fits -->|"否，或者仓库里根本<br/>没有 docs/features/"| propose
+  propose --> ans
+  ans -->|"确认这个名字（没有 docs/features/ 时，<br/>之后由 spec-write 创建<br/>第一个 feature 目录）"| leave
+  ans -->|"不想在这个仓库里<br/>放 spec 文档"| stopNo
+  ans -->|"其他回答（没有写）"| open
+  leave --> s5
+  s5 --> conf
+  conf -->|"是"| pathF
+  conf -->|"否（feature 还<br/>没有确认）"| pathW
+  pathF --> to6
+  pathW --> to6
+```
+
+### 6 到 8. 确认、交接、报告
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：6. 确认一次"])
+  s6[/"6. 把表给用户看，只问一个问题：<br/>分拣对吗？不要索取新的事实"/]
+  ok{"用户确认了吗？"}
+  apply["按用户的改动来改：某一行的类型<br/>或 feature、删掉的行、<br/>定下来的未定行"]
+  stop(["停止：不写任何 spec 文档；分拣表<br/>作为本地草稿留着"])
+  s7[["7. 调用 spec-write，带上分拣表的路径、<br/>目标 feature 或已确认的名字、<br/>输入清单和 UNKNOWN 清单"]]
+  s8["8. 报告：每种文档类型有几个条目、spec-write<br/>新建或改了哪些文档、UNKNOWN 清单、新的 QUES、<br/>被拒绝的输入和原因；<br/>不开 tracker issue"]
+  tick{"需要 ticket 吗？"}
+  runTicket[["运行 spec-ticket"]]
+  done(["结束"])
+  start --> s6
+  s6 --> ok
+  ok -->|"是"| s7
+  ok -->|"是，但改了<br/>一些行"| apply
+  ok -->|"没有确认"| stop
+  apply --> s7
+  s7 --> s8
+  s8 --> tick
+  tick -->|"是"| runTicket
+  tick -->|"否"| done
+  runTicket --> done
+```
+
+### 什么时候不用这个 skill
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：来了一个请求"])
+  what{"是哪种情况？"}
+  research[["用 research，它会自己<br/>选访谈方法"]]
+  write[["直接用 spec-write"]]
+  unsup["v1 不支持"]
+  ticket[["在 spec-write 之后用 spec-ticket"]]
+  done(["结束：不归这个 skill 管"])
+  start --> what
+  what -->|"内容还很模糊，<br/>需要访谈"| research
+  what -->|"你已经清楚要写什么、<br/>写在哪里"| write
+  what -->|"输入是 URL、会议录音<br/>或源代码"| unsup
+  what -->|"你想要 tracker ticket"| ticket
+  research --> done
+  write --> done
+  unsup --> done
+  ticket --> done
+```
+
 ## Testing Decisions
 
 用一个固定的测试 feature 做夹具（fixture，即内容已知、每次都一样的测试输入）。
@@ -165,3 +369,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 2026-11-24 | Testing Decisions 记下盲测结果 |
 | 2026-12-07 | 名字没定时分拣表的位置改到 `docs/state/spec-ingest-<暂定名>/`（SDD 的 ARD-CT） |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

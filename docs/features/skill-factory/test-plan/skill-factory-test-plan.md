@@ -20,13 +20,13 @@ last_verified: 2026-12-13
 
 | ID | 查什么 | 怎么跑 | 预期 | 结果 |
 |---|---|---|---|---|
-| TST-A | skill 的名字、描述、引用、链接和路径 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-14，26 个 skill |
-| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-14，8 个 |
+| TST-A | skill 的名字、描述、引用、链接、路径和 `Spec:` 一行 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-25，27 个 skill |
+| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-25，16 个 |
 | TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 2026-12-14 |
 | TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | 通过 2026-12-14 |
 | TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | 通过 2026-12-14 |
 | TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
-| TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-14 |
+| TST-G | 规格文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-25 |
 | TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
 | TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 通过 2026-12-25（用户的机器，提交 `36cdd05`） |
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
@@ -124,7 +124,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | PRD-N | TST-F |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |
-| PRD-Q | TST-G |
+| PRD-Q | TST-A、TST-B、TST-G |
 | PRD-R | TST-H、TST-I、TST-R |
 | PRD-S | TST-Q |
 | PRD-T | TST-J、TST-K、TST-L |
@@ -148,3 +148,4 @@ diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-p
 | 2026-12-14 | 脚本覆盖 `import-skills/`，TST-L 查位置和许可证（ARD-G）；重跑 TST-A 到 TST-H，结果按标准的写法记 |
 | 2026-12-25 | 新增 TST-S：Claude Code 里 skill 带包名前缀（ARD-I） |
 | 2026-12-25 | TST-H、TST-I、TST-R 和脚本四改到 plugin 和新脚本的安装方式；TST-S 写上结果 |
+| 2026-12-25 | TST-A、TST-B 加查 `Spec:` 一行（ARD-J）；重跑 TST-A、TST-B、TST-G |

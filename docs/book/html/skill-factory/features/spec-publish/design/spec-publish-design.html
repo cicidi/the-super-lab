@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站 · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/skill-factory-prd.html"><span class="tree-ord">1</span>skill-factory — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/skill-factory-decision-history.html"><span class="tree-ord">2</span>skill-factory — Decision History</a></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../../design/skill-factory-design.html"><span class="tree-ord">3</span>skill-factory — 设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-namespace.html">skill-factory — skill 的命名空间：包和前缀</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-skill-catalog.html">skill-factory — skill 目录、调用关系与共性问题</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-verify-upgrade.html">skill-factory — 怎么验证 skill，怎么装进 AI 工具并升级</a></li><li class="tree-leaf"><a class="tree-link" href="../../../design/skill-factory-design-why-and-anatomy.html">skill-factory — 为什么要做，一个 skill 怎么搭</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/skill-factory-impl-plan.html"><span class="tree-ord">4</span>skill-factory — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/skill-factory-test-plan.html"><span class="tree-ord">5</span>skill-factory — 测试计划</a></li><li class="tree-branch"><details open><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details open><summary><a class="tree-link" href="../../auto-tdd/design/auto-tdd-design.html">auto-tdd</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/prd/auto-tdd-prd.html"><span class="tree-ord">1</span>auto-tdd — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/decision-history/auto-tdd-decision-history.html"><span class="tree-ord">2</span>auto-tdd — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../auto-tdd/design/auto-tdd-design.html"><span class="tree-ord">3</span>auto-tdd — 测试驱动开发循环</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../bug/design/bug-design.html">bug</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../bug/prd/bug-prd.html"><span class="tree-ord">1</span>bug — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../bug/decision-history/bug-decision-history.html"><span class="tree-ord">2</span>bug — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../bug/design/bug-design.html"><span class="tree-ord">3</span>bug — 调试、报告与自愈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/prd/create-video-workflow-prd.html"><span class="tree-ord">1</span>create-video-workflow — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html"><span class="tree-ord">2</span>create-video-workflow — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../create-video-workflow/design/create-video-workflow-design.html"><span class="tree-ord">3</span>create-video-workflow — 研究文档变内容</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../doc-protect/design/doc-protect-design.html">doc-protect</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/prd/doc-protect-prd.html"><span class="tree-ord">1</span>doc-protect — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/decision-history/doc-protect-decision-history.html"><span class="tree-ord">2</span>doc-protect — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../doc-protect/design/doc-protect-design.html"><span class="tree-ord">3</span>doc-protect — 锁住文档段落</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../domain-modeling/design/domain-modeling-design.html">domain-modeling</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/prd/domain-modeling-prd.html"><span class="tree-ord">1</span>domain-modeling — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/decision-history/domain-modeling-decision-history.html"><span class="tree-ord">2</span>domain-modeling — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../domain-modeling/design/domain-modeling-design.html"><span class="tree-ord">3</span>domain-modeling — 领域模型与术语表</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../english-grammar-fix/design/english-grammar-fix-design.html">english-grammar-fix</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/prd/english-grammar-fix-prd.html"><span class="tree-ord">1</span>english-grammar-fix — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/decision-history/english-grammar-fix-decision-history.html"><span class="tree-ord">2</span>english-grammar-fix — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../english-grammar-fix/design/english-grammar-fix-design.html"><span class="tree-ord">3</span>english-grammar-fix — 英文语法修正</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../find-unknowns/design/find-unknowns-design.html">find-unknowns</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../find-unknowns/prd/find-unknowns-prd.html"><span class="tree-ord">1</span>research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../find-unknowns/decision-history/find-unknowns-decision-history.html"><span class="tree-ord">2</span>research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../find-unknowns/design/find-unknowns-design.html"><span class="tree-ord">3</span>research — 动手前找出未知</a></li><li class="tree-leaf"><a class="tree-link" href="../../find-unknowns/impl-plan/find-unknowns-impl-plan.html"><span class="tree-ord">4</span>research — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../find-unknowns/test-plan/find-unknowns-test-plan.html"><span class="tree-ord">5</span>research — 测试计划</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../grill-with-docs/design/grill-with-docs-design.html">grill-with-docs</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/prd/grill-with-docs-prd.html"><span class="tree-ord">1</span>grill-with-docs — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/decision-history/grill-with-docs-decision-history.html"><span class="tree-ord">2</span>grill-with-docs — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../grill-with-docs/design/grill-with-docs-design.html"><span class="tree-ord">3</span>grill-with-docs — 带文档的拷问式访谈</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../implement/design/implement-design.html">implement</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../implement/prd/implement-prd.html"><span class="tree-ord">1</span>implement — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../implement/decision-history/implement-decision-history.html"><span class="tree-ord">2</span>implement — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../implement/design/implement-design.html"><span class="tree-ord">3</span>implement — 按 spec 和 ticket 实现</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../luma-event-scout/design/luma-event-scout-design.html">luma-event-scout</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/prd/luma-event-scout-prd.html"><span class="tree-ord">1</span>luma-event-scout — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/decision-history/luma-event-scout-decision-history.html"><span class="tree-ord">2</span>luma-event-scout — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../luma-event-scout/design/luma-event-scout-design.html"><span class="tree-ord">3</span>luma-event-scout — Luma 湾区活动筛选</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../multi-model-team/design/multi-model-team-design.html">multi-model-team</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/prd/multi-model-team-prd.html"><span class="tree-ord">1</span>multi-model-team — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/decision-history/multi-model-team-decision-history.html"><span class="tree-ord">2</span>multi-model-team — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../multi-model-team/design/multi-model-team-design.html"><span class="tree-ord">3</span>multi-model-team — 多模型团队编排</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/prd/pic-to-txt-prd.html"><span class="tree-ord">1</span>pic-to-txt — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/decision-history/pic-to-txt-decision-history.html"><span class="tree-ord">2</span>pic-to-txt — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../pic-to-txt/design/pic-to-txt-design.html"><span class="tree-ord">3</span>pic-to-txt — 截图转文字文档</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../prototype/design/prototype-design.html">prototype</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../prototype/prd/prototype-prd.html"><span class="tree-ord">1</span>prototype — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../prototype/decision-history/prototype-decision-history.html"><span class="tree-ord">2</span>prototype — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../prototype/design/prototype-design.html"><span class="tree-ord">3</span>prototype — 用完就扔的原型</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../skill/design/skill-design.html">skill</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../skill/prd/skill-prd.html"><span class="tree-ord">1</span>skill — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../skill/decision-history/skill-decision-history.html"><span class="tree-ord">2</span>skill — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../skill/design/skill-design.html"><span class="tree-ord">3</span>skill — Skill 管理入口</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-ingest/design/spec-ingest-design.html">spec-ingest</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/prd/spec-ingest-prd.html"><span class="tree-ord">1</span>spec-ingest — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/decision-history/spec-ingest-decision-history.html"><span class="tree-ord">2</span>spec-ingest — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ingest/design/spec-ingest-design.html"><span class="tree-ord">3</span>spec-ingest — 把已有信息分拣进 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="spec-publish-design.html">spec-publish</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-publish-prd.html"><span class="tree-ord">1</span>spec-publish — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../decision-history/spec-publish-decision-history.html"><span class="tree-ord">2</span>spec-publish — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="spec-publish-design.html" aria-current="page"><span class="tree-ord">3</span>spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/prd/spec-ticket-prd.html"><span class="tree-ord">1</span>spec-ticket — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/decision-history/spec-ticket-decision-history.html"><span class="tree-ord">2</span>spec-ticket — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-ticket/design/spec-ticket-design.html"><span class="tree-ord">3</span>spec-ticket — 把 impl-plan 的每一步发成工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../tmux-status-bar/design/tmux-status-bar-design.html">tmux-status-bar</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/prd/tmux-status-bar-prd.html"><span class="tree-ord">1</span>tmux-status-bar — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/decision-history/tmux-status-bar-decision-history.html"><span class="tree-ord">2</span>tmux-status-bar — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../tmux-status-bar/design/tmux-status-bar-design.html"><span class="tree-ord">3</span>tmux-status-bar — tmux 状态栏显示项目上下文</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../to-spec/design/to-spec-design.html">to-spec</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../to-spec/prd/to-spec-prd.html"><span class="tree-ord">1</span>to-spec — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-spec/decision-history/to-spec-decision-history.html"><span class="tree-ord">2</span>to-spec — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-spec/design/to-spec-design.html"><span class="tree-ord">3</span>to-spec — 把对话整理成 spec</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../to-tickets/design/to-tickets-design.html">to-tickets</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/prd/to-tickets-prd.html"><span class="tree-ord">1</span>to-tickets — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/decision-history/to-tickets-decision-history.html"><span class="tree-ord">2</span>to-tickets — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../to-tickets/design/to-tickets-design.html"><span class="tree-ord">3</span>to-tickets — 把 spec 拆成执行工单</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/prd/transcribe-audio-prd.html"><span class="tree-ord">1</span>transcribe-audio — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/decision-history/transcribe-audio-decision-history.html"><span class="tree-ord">2</span>transcribe-audio — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../transcribe-audio/design/transcribe-audio-design.html"><span class="tree-ord">3</span>transcribe-audio — 本地显卡音频转文字</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../video-production-pip-style/design/video-production-pip-style-design.html">video-production-pip-style</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/prd/video-production-pip-style-prd.html"><span class="tree-ord">1</span>video-production-pip-style — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/decision-history/video-production-pip-style-decision-history.html"><span class="tree-ord">2</span>video-production-pip-style — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../video-production-pip-style/design/video-production-pip-style-design.html"><span class="tree-ord">3</span>video-production-pip-style — 画中画引用式视频制作指南</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../wayfinder/design/wayfinder-design.html">wayfinder</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/prd/wayfinder-prd.html"><span class="tree-ord">1</span>wayfinder — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/decision-history/wayfinder-decision-history.html"><span class="tree-ord">2</span>wayfinder — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../wayfinder/design/wayfinder-design.html"><span class="tree-ord">3</span>wayfinder — 规划大任务的决策地图</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../youtube-research/design/youtube-research-design.html">youtube-research</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/prd/youtube-research-prd.html"><span class="tree-ord">1</span>youtube-research — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/decision-history/youtube-research-decision-history.html"><span class="tree-ord">2</span>youtube-research — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-research/design/youtube-research-design.html"><span class="tree-ord">3</span>youtube-research — 从题目到视频稿 HTML</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../youtube-summarize/design/youtube-summarize-design.html">youtube-summarize</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/prd/youtube-summarize-prd.html"><span class="tree-ord">1</span>youtube-summarize — 需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/decision-history/youtube-summarize-decision-history.html"><span class="tree-ord">2</span>youtube-summarize — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../youtube-summarize/design/youtube-summarize-design.html"><span class="tree-ord">3</span>youtube-summarize — YouTube 视频转写与总结</a></li></ul></details></li><li class="tree-branch"><details open><summary><a class="tree-link" href="../../import-media/design/import-media-design.html">import-media</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../import-media/design/import-media-design.html"><span class="tree-ord">3</span>import-media — 把 GoPro 和 Google Takeout 的照片视频导入照片盘</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>skill-factory</span> / <span>features</span> / <span>spec-publish</span> / <span>design</span> / <span>spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</span></nav>
+    <article class="doc" data-doc="skill-factory/features/spec-publish/design/spec-publish-design">
+      <header class="doc-head">
+        <p class="eyebrow">skill-factory</p>
+        <h1>spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</h1>
+        <p class="source">Canonical: docs/features/skill-factory/features/spec-publish/design/spec-publish-design.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-publish--把各项目的-spec-站点部署到本机的-dashboard-网站">spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站</h2>
+<p>本篇说明 <code>spec-publish</code> 这个 skill 现在怎么工作。它是事后补写的规格，写的是代码今天的行为。 需求见 <a href="../prd/spec-publish-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-publish-decision-history.html">decision-history</a>。 写本篇时（2026-12-25），源文件都按 commit <code>98ae80f</code> 核对：<a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a>（下称 SKILL.md，在 commit <code>98ae80f</code> 是 81 行）、<a href="../../../../../../../skills/spec-publish/spec_publish.py"><code>skills/spec-publish/spec_publish.py</code></a>（下称旧脚本，182 行）和 <a href="../../../../../../../tests/test_spec_publish.py"><code>tests/test_spec_publish.py</code></a>（下称测试）。 下文写 <code>SKILL.md:行号</code>、<code>spec_publish.py:行号</code> 和 <code>test_spec_publish.py:行号</code> 时，行号都按 commit <code>98ae80f</code>。 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 <code>Spec:</code> 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行。 SKILL.md 由 commit <code>545f6f8</code>（2026-12-06）加入，2026-12-13 改过三次：<code>3da0c77</code> 加了 linked worktree 一段，<code>e36934e</code> 把部署目标改成 <code>localhost:8099/specs/</code>，合并提交 <code>4f0a8ea</code> 把两处合在一起。 加入本篇的这次改动再给它加上 <code>Spec:</code> 一行，指向本篇。 旧脚本和测试自 <code>545f6f8</code> 以来没有改过。 本篇没有运行 SKILL.md 的五步，也没有运行旧脚本的主流程；2026-12-25 只跑了测试和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>。 SKILL.md 第 3 步用的链接脚本 <code>web/link_specs.py</code> 属于 walter-worker 项目，不在本仓库，本篇没有读它的代码。 源文件没有说的事写 UNKNOWN，并写明要去问什么；标&quot;推断&quot;的句子是写本篇的 agent 的结论，没有实测。 术语 skill、SDD 等见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 设计的术语表</a>，其余的在第一次出现时解释。 本篇说网站在&quot;本机&quot;，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 <a class="id-ref" href="#DSGN-L">DSGN-L</a>。</p>
+<h3 id="problem-statement">Problem Statement</h3>
+<p>每个项目的 spec 站点都在自己的 <code>docs/book/html</code> 目录里（SKILL.md:26-27）。 SKILL.md 用其中的 <code>index.html</code> 判断一个项目有没有站点、页面是不是最新（SKILL.md:33、SKILL.md:47）；旧脚本的卡片链接也指向这个文件（<code>spec_publish.py:23</code>、<code>spec_publish.py:48</code>）。 用户想要一个固定的网址，网站由本机提供，打开就能进到任何一个项目的站点，并且不想为此搬动任何 spec 文件（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 用户原话见 PRD 的 Overview。 2026-12-06 的第一版为此另写了一个主页、另起了一个服务器；2026-12-13 改成和 coworker dashboard 同一个网站，原因记在 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>。 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站。</p>
+<h3 id="solution">Solution</h3>
+<p>现在的 skill 是一份 SKILL.md，它让 agent 按顺序做五步（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 skill 自己不提供网站，也不启动服务器：网站是 coworker dashboard 的，地址是 <code>http://localhost:8099/specs/</code>（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a>）。 agent 先确认主检出和页面是最新的，再运行 walter-worker 的链接脚本刷新项目列表，然后检查结果，把网址告诉用户。 网站只链接到各项目自己的 <code>docs/book/html</code>，什么都不复制（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 目录里还留着第一版的脚本 <code>spec_publish.py</code>，这五步不再运行它（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
+<h3 id="user-stories">User Stories</h3>
+<p>用户故事见 <a href="../prd/spec-publish-prd.html#user-stories">PRD</a>，本篇不重复。</p>
+<h3 id="implementation-decisions">Implementation Decisions</h3>
+<p>skill 的目录里有两个被 git 跟踪的文件：SKILL.md 和旧脚本（commit <code>98ae80f</code> 的 <code>skills/spec-publish/</code>）。 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。 五步里写明的命令有四条：<code>git pull --ff-only</code>（SKILL.md:44）、<code>python3 tools/build_sdd_site.py</code>（SKILL.md:48）、<code>python3 ~/.coworker/deploy/walter-worker/web/link_specs.py</code>（SKILL.md:57）和一条 <code>curl</code>（SKILL.md:64）。 链接脚本的路径写在 SKILL.md 里：先用 dashboard 运行所在的那个 walter-worker 克隆，它不存在时用 dashboard 安装来源的 walter-worker 检出（SKILL.md:54-61）。 部署目标由 SDD 的 ARD-DA 决定，本 skill 只照着做。</p>
+<h3 id="design">Design</h3>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> 用户要部署、发布、刷新或打开 spec 网站时用（SKILL.md:31；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>）。 某个项目的站点刚建好、它的分支刚合并，或者一个新项目第一次有了 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a> 时也用（SKILL.md:32-33）。 触发词有八个：publish spec、spec home、spec publish、deploy spec、deploy the spec site、发布 spec、spec 主页、部署 spec（SKILL.md:10-18，在 frontmatter 里，即文件开头两条 <code>---</code> 之间的元数据）。 SKILL.md 规定，说&quot;deploy&quot;、&quot;publish&quot;或&quot;release&quot;一个 spec 站点，指的都是本机网站的这个地址（SKILL.md:25-26）。 写或改 spec 的 markdown 用 spec-write（SKILL.md:37）。 要把站点公开到互联网上时，agent 先问用户，不自己加 GitHub Pages 的 workflow（SKILL.md:38-39；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-L">PRD-L</a>）。 GitHub Pages 是 GitHub 提供的静态网站托管，workflow 指 GitHub Actions 的自动化脚本。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 地址和归属。</strong> 列表页是 <code>http://localhost:8099/specs/</code>，它列出每个项目；项目页是 <code>http://localhost:8099/specs/&lt;project&gt;/</code>（SKILL.md:24-25；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-A">PRD-A</a>）。 这个网站和 coworker dashboard 是同一个（SKILL.md:23-24；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a>）。 网站链接到每个项目自己的 <code>docs/book/html</code>，不复制任何文件（SKILL.md:26-27；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）。 skill 不为 spec 站点另起服务器（SKILL.md:74）。 &quot;链接&quot;在磁盘上具体是什么、链接放在哪里，SKILL.md 没有写，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> agent 的五步。</strong> 这五步写在 SKILL.md 的 Process 一节（SKILL.md:41-67），按顺序执行。 第一步，确认主检出是最新的（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。 第二步，确认页面是最新的（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）；在 linked worktree 里，做完这一步就结束（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）。 第三步，运行链接脚本，刷新项目列表（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 第四步，检查结果（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 第五步，把这个项目的站点网址告诉用户（SKILL.md:67）。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一步：主检出是不是最新。</strong> 主检出（main checkout）指 <code>git clone</code> 得到的那个目录。 linked worktree 指用 <code>git worktree add</code> 给同一个仓库另开的工作目录，通常对应一个还没合并的分支。 网站显示每个仓库的主检出，不显示它的 linked worktree（SKILL.md:43-44；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-D">PRD-D</a>）。 所以分支合并之后，agent 先在主检出里运行 <code>git pull --ff-only</code>（SKILL.md:44；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-E">PRD-E</a>）。 <code>--ff-only</code> 让 git 只做快进：本地分支没有自己的新提交时才把它移到远端的位置，否则命令失败；这是 git 的一般行为。 主检出里有没提交的改动，或者它在别的分支上时，agent 停下并告诉用户（SKILL.md:44-45）。 &quot;别的分支&quot;是相对哪个分支说的，SKILL.md 没有写，见 <a class="id-ref" href="#QUES-I">QUES-I</a>。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 第二步：页面是不是最新。</strong> 这一步只对 SDD 仓库写了做法；SDD 仓库指有 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 这个建站脚本的仓库（SKILL.md:46）。 <code>docs/features/</code> 下的 markdown 比 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a> 新时，agent 问用户要不要先重建，命令是 <code>python3 tools/build_sdd_site.py</code>（SKILL.md:46-48；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-F">PRD-F</a>）。 已经链接上的项目重建之后，网站立刻显示新内容，不用重启任何东西（SKILL.md:49）。 agent 用什么办法比较新旧，SKILL.md 没有规定。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> linked worktree 里的做法。</strong> 在 linked worktree 里，<code>/specs/</code> 不参与（SKILL.md:50；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-G">PRD-G</a>）。 SKILL.md 说 coworker dashboard 自己提供那个 worktree 的页面，页面比 markdown 旧时它会显示&quot;pages out of date&quot;（SKILL.md:50-52）。 这时 agent 问用户，在那个 worktree 里用同一条命令重建，告诉用户重建了哪个页面，然后停在这里，不做后面三步（SKILL.md:52-53）。 这一段由 commit <code>3da0c77</code>（2026-12-13）加入。 为什么加这一段、dashboard 在哪个地址提供 worktree 的页面，源文件没有写，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-G">QUES-G</a>。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 第三步：刷新项目列表。</strong> agent 运行 <code>python3 ~/.coworker/deploy/walter-worker/web/link_specs.py</code>（SKILL.md:56-58；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-H">PRD-H</a>）。 SKILL.md 对这个脚本只有一句话：它把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。 它扫描哪些目录、怎么认出主检出、会不会改项目目录里的文件，本仓库看不到，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 SKILL.md 的 Test Scenarios 给了三个预期结果。 第一个：只有 worktree 里有站点、主检出里没有站点的项目，不被列出（SKILL.md:79；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-D">PRD-D</a>）。 第二个：markdown 比页面新的项目，在输出里标着 <code>(pages out of date)</code>（SKILL.md:80）。 第三个：连跑两次，第二次给出同样的链接（SKILL.md:81；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-K">PRD-K</a>）。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 第四步：检查。</strong> 检查有两项（SKILL.md:62-65；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-I">PRD-I</a>）。 第一项，链接脚本的输出里，这个项目标着 <code>linked</code>，后面没有 <code>(pages out of date)</code>。 第二项，运行 <code>curl -s -o /dev/null -w &quot;%{http_code}&quot; http://localhost:8099/specs/&lt;project&gt;/</code>，得到 200；dashboard 设了密码时得到 401。 200 和 401 是 HTTP 状态码，分别表示&quot;成功&quot;和&quot;需要登录&quot;。 401 只证明服务器在运行，不证明页面是对的：这时 agent 请用户自己打开页面，或者如实说没有看到页面（SKILL.md:65-66）。 agent 不打印 dashboard 的密码，也不向用户索要（SKILL.md:73；<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-J">PRD-J</a>）。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 四条必须遵守的规则。</strong> 它们写在 SKILL.md 的 Quality Gates 一节。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>规则</th>
+<th>出处</th>
+<th>需求</th>
+</tr></thead><tbody>
+<tr>
+<td>spec 站点只部署到 <code>localhost:8099/specs/</code>，不部署到 GitHub Pages</td>
+<td>SKILL.md:71</td>
+<td><a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a></td>
+</tr>
+<tr>
+<td>不移动、不复制、不编辑任何项目的 spec 文件</td>
+<td>SKILL.md:72</td>
+<td><a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a></td>
+</tr>
+<tr>
+<td>不打印也不索要 dashboard 的密码</td>
+<td>SKILL.md:73</td>
+<td><a class="id-ref" href="../prd/spec-publish-prd.html#PRD-J">PRD-J</a></td>
+</tr>
+<tr>
+<td>不为 spec 站点另起服务器；<code>spec_publish.py</code> 和它在 8098 端口上的页面是以前的做法，已经停用</td>
+<td>SKILL.md:74-75</td>
+<td><a class="id-ref" href="../prd/spec-publish-prd.html#PRD-C">PRD-C</a></td>
+</tr>
+</tbody></table></div>
+<p>这四条靠 agent 读 SKILL.md 来遵守；SKILL.md 和旧脚本里都没有检查它们的代码。</p>
+<p>第二条的原文是&quot;<span class="lvl lvl--must">MUST</span>: never move, copy or edit a project&#x27;s spec files&quot;（SKILL.md:72）。 SKILL.md 没有定义&quot;spec files&quot;指哪些文件。 它在别处说了三件相关的事。 第一件，什么都不复制，网站链接到每个项目自己的 <code>docs/book/html</code>（SKILL.md:26-27）。 第二件，写或改 spec 的 markdown 用 spec-write（SKILL.md:37）。 第三件，第一步在主检出里运行 <code>git pull --ff-only</code>，第二步问过用户之后运行建站脚本（SKILL.md:44、SKILL.md:46-48）。 这两条命令都会改动项目目录里的文件：pull 把主检出更新到合并后的提交；重建重新生成 <code>docs/book/html</code> 下的 HTML 页面，并且只在用户同意之后才做（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 所以这条规则说的不可能是&quot;项目目录里什么都不变&quot;。 推断：它指 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown；SKILL.md 自己规定的 pull 和重建不算&quot;edit&quot;。 用户的原话只说了位置（&quot;不要改他们的文件位置&quot;，<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）；&quot;copy&quot;和&quot;edit&quot;两个词出自 SKILL.md。 规则的原意要问用户，见 <a class="id-ref" href="#QUES-J">QUES-J</a>。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 留在目录里的旧脚本。</strong> <code>spec_publish.py</code> 是 2026-12-06 第一版的做法（commit <code>545f6f8</code>）。 SKILL.md 说它和它在 8098 端口上的页面是&quot;the earlier way, now turned off&quot;（SKILL.md:74-75），五步里没有一步运行它。 脚本文件和它的四个测试仍然在仓库里（Testing Decisions）。 &quot;turned off&quot;具体做了什么、停用后为什么没有删掉脚本和测试，SKILL.md 没有写，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 旧脚本被运行时会做什么。</strong> 这一条只描述留在仓库里的代码，好让人知道这个文件的作用；它不是现在的发布流程。 脚本有四个选项，都可以不写（<code>spec_publish.py:162-166</code>）。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>选项</th>
+<th>默认值</th>
+<th>作用</th>
+</tr></thead><tbody>
+<tr>
+<td><code>--root DIR</code></td>
+<td><code>~/project</code></td>
+<td>项目总目录</td>
+</tr>
+<tr>
+<td><code>--port N</code></td>
+<td>8098</td>
+<td>服务器的端口</td>
+</tr>
+<tr>
+<td><code>--no-serve</code></td>
+<td>不带</td>
+<td>只写主页，不检查也不启动服务器</td>
+</tr>
+<tr>
+<td><code>--install-service</code></td>
+<td>不带</td>
+<td>另外安装一个开机自启的服务</td>
+</tr>
+</tbody></table></div>
+<p>一次运行按固定顺序做四件事：扫描项目，写主页，带了 <code>--install-service</code> 时安装服务，没带 <code>--no-serve</code> 时确保服务器在运行（<code>spec_publish.py:169-178</code>）。 扫描只看两层：<code>&lt;总目录&gt;/&lt;仓库&gt;</code> 和 <code>&lt;总目录&gt;/&lt;分组&gt;/&lt;仓库&gt;</code>，目录下有 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a> 才算一个项目（<code>spec_publish.py:40</code>）。 <code>.git</code> 是一个普通文件的目录被跳过，这是 git 给 linked worktree 的记号；没有 <code>.git</code> 的目录保留（<code>spec_publish.py:27-28</code>、<code>spec_publish.py:42-43</code>；<code>test_spec_publish.py:29-41</code>）。 主页写到 <code>&lt;总目录&gt;/index.html</code>，每个项目一张卡片，卡片是指向那个项目站点的相对链接（<code>spec_publish.py:48</code>、<code>spec_publish.py:57-66</code>、<code>spec_publish.py:99-104</code>）。 主页的第二行是一句注释 <code>&lt;!-- generated by spec-publish --&gt;</code>，下称标记（<code>spec_publish.py:24</code>、<code>spec_publish.py:68-69</code>）。 <code>index.html</code> 已经存在而里面没有标记时，脚本不覆盖它，打印&quot;refusing to overwrite&quot;并以退出码 1 结束（<code>spec_publish.py:101-102</code>；<code>test_spec_publish.py:54-60</code>）。 端口上已经有程序在监听时，脚本请求 <code>/index.html</code>：返回内容里有标记就复用这个服务器，没有就提示换 <code>--port</code> 并退出（<code>spec_publish.py:120-124</code>）。 端口上没有程序时，脚本启动 Python 自带的静态文件服务器 <code>http.server</code>，它只绑定 <code>127.0.0.1</code>，提供的是整个总目录（<code>spec_publish.py:125-130</code>）。 <code>127.0.0.1</code> 是只有这台机器自己能连上的回环地址；静态文件服务器指只把磁盘上的文件原样发给浏览器的程序。 <code>--install-service</code> 写文件 <code>~/.config/systemd/user/spec-home.service</code>，再运行 <code>systemctl --user daemon-reload</code> 和 <code>systemctl --user enable --now spec-home.service</code>（<code>spec_publish.py:151-157</code>）。 systemd 是 Linux 上管理后台服务的程序，这里用的是属于单个用户的&quot;用户服务&quot;。 所以不带 <code>--no-serve</code> 运行旧脚本，就会在 8098 端口上启动一个服务器，这正是 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 第四条禁止的事。</p>
+<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 谁能打开网站，靠什么保护。</strong> 用户 2026-12-25 回答 <a class="id-ref" href="#QUES-F">QUES-F</a> 时说：网站不只对本机开放，这是有意的，它靠密码保护。 所以本篇说的&quot;本机&quot;只表示网站放在这台机器上，不表示只有这台机器能访问。 SKILL.md 还没有写这条规则。 它提到密码的地方只有两处，说的都是 dashboard 的密码：第四步说 dashboard 设了密码时 <code>curl</code> 得到 401（SKILL.md:65），Quality Gates 说不打印也不索要密码（SKILL.md:73）。 SKILL.md 把密码写成有条件的（&quot;when the dashboard has a password&quot;）：它没有要求密码一定设着，也没有检查这一点的步骤，第四步把没有密码时的 200 算作通过（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本机以外的哪些机器能连上、它们用什么地址（SKILL.md 里的地址都写作 <code>localhost</code>）、密码在哪里设、由谁保证它一直设着，源文件都没有写，属于 UNKNOWN；这些事归 walter-worker 的 dashboard，要查 walter-worker 或问用户（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 旧脚本的做法不同：它的服务器只绑定 <code>127.0.0.1</code>（<a class="id-ref" href="#DSGN-K">DSGN-K</a>），那套做法已经停用（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
+<h3 id="flow">Flow</h3>
+<p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
+<h4 id="第-1-步和第-2-步">第 1 步和第 2 步</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：这个 skill 被调用&quot;])
+  s1[&quot;1. 主 checkout 是最新的吗？&lt;br/&gt;网站显示的是每个仓库的主 checkout，&lt;br/&gt;不是它的 linked worktree&quot;]
+  merged{&quot;刚刚合并了一个分支吗？&quot;}
+  dirty{&quot;主 checkout 里有没有未提交的改动，&lt;br/&gt;或者它在别的分支上？&quot;}
+  stopDirty([&quot;停止：告诉用户&quot;])
+  pull[[&quot;在主 checkout 里运行&lt;br/&gt;git pull --ff-only&quot;]]
+  s2[&quot;2. 页面是最新的吗？&quot;]
+  wt{&quot;是在 linked worktree 里工作吗？&quot;}
+  toWt([&quot;转到：第 2 步，在 linked worktree 里&quot;])
+  sdd{&quot;是 SDD 仓库吗&lt;br/&gt;（它有 tools/build_sdd_site.py）？&quot;}
+  newer{&quot;docs/features/ 下的 markdown 是否比&lt;br/&gt;docs/book/html/index.html 新？&quot;}
+  askRb[/&quot;问要不要先重建&quot;/]
+  rbOk{&quot;用户要重建吗？&quot;}
+  build[[&quot;运行 python3 tools/build_sdd_site.py&lt;br/&gt;（已链接的项目重建后马上能看到，&lt;br/&gt;不需要重启）&quot;]]
+  open([&quot;SKILL.md 没有写&quot;])
+  to3([&quot;转到：第 3 到 5 步&quot;])
+  start --&gt; s1
+  s1 --&gt; merged
+  merged --&gt;|&quot;是&quot;| dirty
+  merged --&gt;|&quot;否&quot;| s2
+  dirty --&gt;|&quot;是&quot;| stopDirty
+  dirty --&gt;|&quot;否&quot;| pull
+  pull --&gt; s2
+  s2 --&gt; wt
+  wt --&gt;|&quot;是&quot;| toWt
+  wt --&gt;|&quot;否&quot;| sdd
+  sdd --&gt;|&quot;是&quot;| newer
+  sdd --&gt;|&quot;否&quot;| to3
+  newer --&gt;|&quot;是&quot;| askRb
+  newer --&gt;|&quot;否&quot;| to3
+  askRb --&gt; rbOk
+  rbOk --&gt;|&quot;是&quot;| build
+  rbOk --&gt;|&quot;否（没有写）&quot;| open
+  build --&gt; to3</pre>
+<h4 id="第-2-步在-linked-worktree-里">第 2 步，在 linked worktree 里</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：第 2 步，在 linked worktree 里&quot;])
+  wtNote[&quot;这里不涉及 specs 网站：&lt;br/&gt;coworker dashboard 提供的是&lt;br/&gt;这个 worktree 自己的页面&quot;]
+  wtOld{&quot;dashboard 是否显示 pages out of date&lt;br/&gt;（页面比 markdown 旧）？&quot;}
+  wtAsk[/&quot;问要不要重建&quot;/]
+  wtOk{&quot;用户同意吗？&quot;}
+  wtBuild[[&quot;在那里用同一条命令重建：&lt;br/&gt;python3 tools/build_sdd_site.py&quot;]]
+  wtStop([&quot;停止：告诉用户重建了哪个页面，&lt;br/&gt;到这里为止&quot;])
+  openOld([&quot;SKILL.md 没有写&quot;])
+  openOk([&quot;SKILL.md 没有写&quot;])
+  start --&gt; wtNote
+  wtNote --&gt; wtOld
+  wtOld --&gt;|&quot;是&quot;| wtAsk
+  wtOld --&gt;|&quot;否（没有写）&quot;| openOld
+  wtAsk --&gt; wtOk
+  wtOk --&gt;|&quot;是&quot;| wtBuild
+  wtOk --&gt;|&quot;否（没有写）&quot;| openOk
+  wtBuild --&gt; wtStop</pre>
+<h4 id="第-3-到-5-步">第 3 到 5 步</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：3. 刷新项目列表&quot;])
+  s3[&quot;3. 运行 dashboard 所用的那个 walter-worker&lt;br/&gt;clone 里的 link 脚本；不移动、不复制、&lt;br/&gt;不修改任何东西，也不启动别的服务器&quot;]
+  clone{&quot;~/.coworker/deploy/ 下的&lt;br/&gt;walter-worker clone 存在吗？&quot;}
+  link1[[&quot;运行 python3 ~/.coworker/deploy/&lt;br/&gt;walter-worker/web/link_specs.py&quot;]]
+  link2[[&quot;运行安装 dashboard 所用的那个&lt;br/&gt;walter-worker checkout 里的&lt;br/&gt;web/link_specs.py&quot;]]
+  s4[&quot;4. 检查 link 脚本的输出&quot;]
+  linked{&quot;项目是否显示为 linked，&lt;br/&gt;并且没有 pages out of date？&quot;}
+  curl[[&quot;运行 curl，取&lt;br/&gt;http://localhost:8099/specs/PROJECT/&lt;br/&gt;的 HTTP 状态码&quot;]]
+  code{&quot;HTTP 状态码是多少？&quot;}
+  ask401[/&quot;401 只说明服务器在运行：请用户打开页面，&lt;br/&gt;或者说明没有看到页面；绝不打印&lt;br/&gt;也不询问 dashboard 的密码&quot;/]
+  s5([&quot;结束：5. 把项目网站的 URL 告诉用户，&lt;br/&gt;它在 localhost:8099/specs/ 下，&lt;br/&gt;绝不是 GitHub Pages&quot;])
+  openLinked([&quot;SKILL.md 没有写&quot;])
+  openCode([&quot;SKILL.md 没有写&quot;])
+  start --&gt; s3
+  s3 --&gt; clone
+  clone --&gt;|&quot;是&quot;| link1
+  clone --&gt;|&quot;否&quot;| link2
+  link1 --&gt; s4
+  link2 --&gt; s4
+  s4 --&gt; linked
+  linked --&gt;|&quot;是&quot;| curl
+  linked --&gt;|&quot;否（没有写）&quot;| openLinked
+  curl --&gt; code
+  code --&gt;|&quot;200&quot;| s5
+  code --&gt;|&quot;401（dashboard&lt;br/&gt;设了密码）&quot;| ask401
+  code --&gt;|&quot;其他（没有写）&quot;| openCode
+  ask401 --&gt; s5</pre>
+<h4 id="什么时候不用">什么时候不用</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：来了一个请求&quot;])
+  what{&quot;请求的是什么？&quot;}
+  write[[&quot;用 spec-write&quot;]]
+  askPub[/&quot;先问用户；不要自己加&lt;br/&gt;GitHub Pages 的 workflow&quot;/]
+  done([&quot;结束：不用这个 skill&quot;])
+  open([&quot;SKILL.md 没有写&quot;])
+  start --&gt; what
+  what --&gt;|&quot;写或改&lt;br/&gt;spec 的 markdown&quot;| write
+  what --&gt;|&quot;把网站公开&lt;br/&gt;到互联网上&quot;| askPub
+  write --&gt; done
+  askPub --&gt; open</pre>
+<h3 id="testing-decisions">Testing Decisions</h3>
+<p>现在的五步在本仓库没有自动测试。 <a href="../../../../../../../tests/test_spec_publish.py"><code>tests/test_spec_publish.py</code></a> 的四个测试只测旧脚本的三个函数 <code>discover</code>、<code>render</code> 和 <code>write_home</code>（<code>test_spec_publish.py:14</code>）。 它们用临时目录，覆盖四件事：只保留主检出，分组目录下的仓库也能找到，没有 <code>.git</code> 的目录保留（<code>test_spec_publish.py:29-41</code>）；主页里有标记、有项目的链接和 feature 数（<code>test_spec_publish.py:43-50</code>）；不带标记的 <code>index.html</code> 不被覆盖并且内容不变（<code>test_spec_publish.py:54-60</code>）；带标记的可以重写（<code>test_spec_publish.py:62-67</code>）。 2026-12-25 在 commit <code>98ae80f</code> 上运行 <code>python3 -B -m unittest tests.test_spec_publish</code>，4 个全过；运行 <code>python3 -B tools/check_skills.py skills/spec-publish</code>，报告 0 个问题。 旧脚本的服务器启动和复用、端口被占、<code>--install-service</code> 没有自动测试。 PR #10 记录了第一版合并时的检查：<code>python3 -m unittest discover -s tests</code> 12 个全过，其中 4 个是本 skill 的；<code>tools/check_skills.py skills/spec-publish</code> 0 个问题。 SKILL.md 的三个 Test Scenarios 见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>。它们有没有被实际跑过，walter-worker 那边有没有 <code>link_specs.py</code> 的自动测试，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<h3 id="out-of-scope">Out of Scope</h3>
+<p>写 spec 的 markdown、建站脚本本身、发布到 GitHub Pages、显示 worktree 里的站点，都不在本 skill 里，理由见 <a href="../prd/spec-publish-prd.html#out-of-scope">PRD 的 Out of Scope</a>。 提供 <code>/specs/</code> 网站、链接脚本、dashboard 的密码和启动方式，都属于 walter-worker 项目，本篇不描述它们的实现。</p>
+<h3 id="further-notes">Further Notes</h3>
+<p>本仓库的 CI 只生成和检查网站，不部署：<code>.github/workflows/spec-site.yml:3-5</code>（commit <code>98ae80f</code>）写明部署由 <code>/spec-publish</code> 放到 <code>localhost:8099/specs</code>。CI 指每次推送后自动运行的检查。 <a href="../../../../../../../README.md"><code>README.md</code></a> 和 <a href="../../../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 里对本 skill 的一句描述，在 commit <code>98ae80f</code> 还是旧做法（&quot;one local home page&quot;），2026-12-25 已改成现在的做法（<a class="id-ref" href="#QUES-E">QUES-E</a>）。 skill 怎么安装到本机、整个 skill 工厂怎么组织，见 <a href="../../../design/skill-factory-design.html">parent design</a>。</p>
+<h3 id="alternatives-considered">Alternatives Considered</h3>
+<p>继续用 GitHub Pages，或者继续用 8098 端口上单独的主页：都被否决，理由在 SDD 的 ARD-DA，本篇不重复。 把 spec 放到 8099、让 coworker dashboard 换端口：2026-12-06 提问记录里的一个选项，用户没有选（会话 27f2734d）。 把 spec 挂在 dashboard 的 <code>/specs/</code> 路径下：2026-12-06 提问记录里的另一个选项，当时的说明是要改 walter-worker 的代码，用户没有选；2026-12-13 SDD 的 ARD-DA 改成了这个做法。 每个 worktree 都列出来：用户没有选，选了只列主检出（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-B">ARD-B</a>）。 把各项目的站点搬到一个目录：用户明确说不要改文件位置（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-A">ARD-A</a>）。</p>
+<h3 id="drawbacks">Drawbacks</h3>
+<p>coworker dashboard 没开着时看不到网站（SDD 的 ARD-DA 的代价一段）。 skill 依赖另一个项目的脚本和 SKILL.md 里写死的路径 <code>~/.coworker/deploy/walter-worker/</code>；那边改了，SKILL.md 要跟着改。 五步没有自动测试，做得对不对全靠 agent 照着 SKILL.md 做（Testing Decisions）。 按 SKILL.md，新项目有了第一个站点后运行本 skill，链接脚本就把它链接上（SKILL.md:33、SKILL.md:59）；网站会不会自己发现新项目属于 UNKNOWN，见 <a href="../prd/spec-publish-prd.html#out-of-scope">PRD 的 Out of Scope</a>。 目录里留着一个已经停用、但一运行就会起服务器的脚本（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。</p>
+<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>风险</th>
+<th>缓解</th>
+</tr></thead><tbody>
+<tr>
+<td>主检出里有用户没提交的改动，或者它在别的分支上，更新它会打乱用户的工作</td>
+<td>agent 停下并告诉用户；<code>git pull</code> 带 <code>--ff-only</code>（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）</td>
+</tr>
+<tr>
+<td>页面比 markdown 旧，用户在网站上看到过期内容</td>
+<td>第二步先问要不要重建；第四步要求输出里没有 <code>(pages out of date)</code>（<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
+</tr>
+<tr>
+<td>dashboard 设了密码，<code>curl</code> 得到 401，agent 把它当成&quot;页面正常&quot;</td>
+<td>401 只算服务器在运行；agent 请用户打开页面，或者如实说没有看到（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）</td>
+</tr>
+<tr>
+<td>agent 在输出里带出 dashboard 的密码</td>
+<td>规则禁止打印或索要密码（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）</td>
+</tr>
+<tr>
+<td>网站列出没合并的草稿，被当成定稿</td>
+<td>网站只显示主检出（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）</td>
+</tr>
+<tr>
+<td>有人照旧的描述运行 <code>spec_publish.py</code>，8098 上又多出一个服务器</td>
+<td>规则禁止另起服务器（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）；旧描述见 <a class="id-ref" href="#QUES-E">QUES-E</a></td>
+</tr>
+<tr>
+<td>网站能从本机以外访问（<a class="id-ref" href="#DSGN-L">DSGN-L</a>），而 dashboard 没有设密码；第四步把这时的 200 算作通过，发现不了</td>
+<td>UNKNOWN：SKILL.md 没有要求先确认设了密码，也没有检查它的步骤。用户 2026-12-25 说网站靠密码保护；谁保证密码一直设着，要查 walter-worker 或问用户（<a class="id-ref" href="#QUES-F">QUES-F</a>）</td>
+</tr>
+</tbody></table></div>
+<h3 id="open-questions">Open Questions</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>问题</th>
+<th>目前答案</th>
+<th>Owner</th>
+<th>Blocking</th>
+</tr></thead><tbody>
+<tr>
+<td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
+<td><code>link_specs.py</code> 扫描哪些目录、怎么认出主检出、链接是什么形式、放在哪里、会不会改项目目录里的文件？</td>
+<td>UNKNOWN：SKILL.md 只有一句话（SKILL.md:59），脚本不在本仓库。要读 walter-worker 的 <code>web/link_specs.py</code> 和 <code>web/README.md</code></td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
+<td>&quot;now turned off&quot;（SKILL.md:75）具体做了什么？旧脚本、它的测试、<code>~/project/index.html</code> 和 <code>spec-home</code> 的服务文件，是留着还是删掉？</td>
+<td>用户 2026-12-25 回答：旧脚本和它的测试删掉，另开一个 PR 做。&quot;turned off&quot;当时具体做了什么、另外两个文件怎么处理，仍是 UNKNOWN</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-C"><a id="ques-c"></a><a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td>用户 2026-12-06 要过开机自启（&quot;加开机自启&quot;，会话 27f2734d）。现在网站由 coworker dashboard 提供，电脑重启后它会不会自己起来？</td>
+<td>UNKNOWN：SKILL.md 和旧脚本都没有说。要查 walter-worker 怎么启动 dashboard</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-D"><a id="ques-d"></a><a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>五步和 SKILL.md 的三个 Test Scenarios 在本仓库没有自动测试。walter-worker 有没有测 <code>link_specs.py</code>？三个场景实际跑过吗？要不要在本仓库补测试？</td>
+<td>UNKNOWN：本仓库只有旧脚本的四个测试</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td><a href="../../../../../../../README.md"><code>README.md</code></a> 第 28 行和 <a href="../../../../../../../skills/SDD-DELIVERABLES.md"><code>skills/SDD-DELIVERABLES.md</code></a> 第 15 行（commit <code>98ae80f</code>）还写着&quot;one local home page&quot;。要不要改成现在的做法？</td>
+<td>已改：2026-12-25 两处都改成部署到 <code>localhost:8099/specs/</code></td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
+<td>旧脚本只绑定 <code>127.0.0.1</code>（<code>spec_publish.py:128</code>）。现在的网站谁能访问，SKILL.md 没有规定。要不要规定？</td>
+<td>用户 2026-12-25 回答：网站不只对本机开放，是有意的，靠密码保护；规则写在 <a class="id-ref" href="#DSGN-L">DSGN-L</a>。还没定的有两件：SKILL.md 现在没有这条规则，要不要写进去；没设密码时第四步照样通过，要不要加检查（Risks and Mitigations 最后一行）</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
+<td>linked worktree 一段（SKILL.md:50-53）为什么加？dashboard 在哪个地址提供 worktree 的页面？</td>
+<td>UNKNOWN：commit <code>3da0c77</code> 的说明只说 spec-publish 跟随 SDD 的 ARD-CY 和 ARD-CZ。要问用户，或查 walter-worker</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
+<td>&quot;artifact 只在用户明说时才建&quot;（<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-C">ARD-C</a>）要不要写进 SKILL.md？</td>
+<td>SKILL.md 现在只有&quot;公开到互联网前先问用户&quot;（SKILL.md:38-39），没有提 artifact</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
+<td>第一步里主检出&quot;在别的分支上&quot;就停下（SKILL.md:44-45），是相对哪个分支？</td>
+<td>SKILL.md 没有写。推断是仓库的默认分支，本仓库是 master；要问用户</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+<tr>
+<td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
+<td>&quot;never move, copy or edit a project&#x27;s spec files&quot;（SKILL.md:72）里的 spec files 指哪些文件？包括生成的 HTML 吗？第一步的 <code>git pull</code> 和第二步的重建算不算 edit？</td>
+<td>SKILL.md 没有定义。推断：规则不包括 SKILL.md 自己规定的 pull 和重建，理由见 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 表下的说明；要问用户</td>
+<td>cicidi</td>
+<td>no</td>
+</tr>
+</tbody></table></div>
+<h3 id="reversibility">Reversibility</h3>
+<p>skill 本身的改动都在 git 里，用 <code>git revert</code> 撤回。 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown（<a class="id-ref" href="#DSGN-I">DSGN-I</a> 第二条和表下的说明）。 它会改动项目目录的地方有两处：第一步的 pull 和第二步的重建。下面两句说怎么退回。 第一步的 <code>git pull --ff-only</code> 会把主检出移到新的提交；要退回，得用 git 把它移回原来的提交，SKILL.md 没有写这一步。 第二步的重建只在用户同意之后做，它重新生成 <code>docs/book/html</code> 下的页面（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 在本仓库，这些页面被 git 跟踪（commit <code>98ae80f</code> 的 <code>docs/book/html/</code>），要退回可以用 git 恢复这个目录。 别的仓库是否也跟踪这些页面、建站脚本会不会写这个目录以外的文件，SKILL.md 没有写，属于 UNKNOWN；要读各仓库的 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>。 第三步的链接脚本再运行一次，会去掉已经不存在的项目（SKILL.md:59）；手动去掉某一个项目的链接要怎么做，属于 UNKNOWN，见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 回到 8098 端口上单独主页的做法已经被 SDD 的 ARD-DA 否决；旧脚本还在，它留下的文件怎么处理见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-12</td>
+<td>初版草稿（没有提交）：按 commit <code>6fd1f3c</code> 的 SKILL.md、脚本和测试补写 spec-publish 的 design</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>按 master 98ae80f 的代码核对后提交</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>新增 Flow 一节，画出每一步和每个分支</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-B">QUES-B</a>、<a class="id-ref" href="#QUES-E">QUES-E</a>、<a class="id-ref" href="#QUES-F">QUES-F</a> 记下用户的回答</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>审查后修改：新增 <a class="id-ref" href="#DSGN-L">DSGN-L</a>（访问范围和密码）和 <a class="id-ref" href="#QUES-J">QUES-J</a>，说明&quot;spec 文件&quot;规则的范围，改正行号说明和几处引用</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/spec-publish-prd.html"><span class="label">Previous</span>spec-publish — 需求</a><a class="next" href="../decision-history/spec-publish-decision-history.html"><span class="label">Next</span>spec-publish — 决策记录</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

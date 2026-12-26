@@ -18,6 +18,8 @@ metadata:
 Manage PROTECTED blocks in documents. AI must never modify content inside
 blocks marked with PROTECTED and END PROTECTED tags.
 
+Spec: `docs/features/skill-factory/features/doc-protect/design/doc-protect-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 ## When to Use
 
 - User wants to protect a section of a document from AI edits

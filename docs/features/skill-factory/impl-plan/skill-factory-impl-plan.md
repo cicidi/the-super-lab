@@ -113,6 +113,21 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-S 通过。
 
+## IMPL-H — 每个 skill 的 design 画出流程，改 skill 先改规格
+
+**状态：** 进行中
+**依赖：** 无
+**挡住：** 无
+
+落实 PRD-Q 和 ARD-J，规则见 design 的 DSGN-BA。要做四件事：
+
+- 每个 skill 的 design 加 `## Flow` 一节，画出每一步和每个分支。
+- 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill` 的 create、edit 改成先改规格。
+- `tools/check_skills.py` 检查 `Spec:` 一行和它指的 Flow 一节。
+- 给还没有规格的 spec-publish 和 import-media 写规格。
+
+**Verify:** test-plan 的 TST-A、TST-B、TST-G 通过。
+
 ## 还不能开工的需求
 
 下面三条要先由用户决定，定下来以后再写成任务。
@@ -164,3 +179,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 2026-12-14 | IMPL-A 完成（ARD-H） |
 | 2026-12-25 | 新增 IMPL-G：按包分开安装，名字带前缀（ARD-I） |
 | 2026-12-25 | IMPL-G 完成：三处改动已合并，用户的机器已迁移 |
+| 2026-12-25 | 新增 IMPL-H：每个 skill 的 design 画出流程，改 skill 先改规格（ARD-J） |

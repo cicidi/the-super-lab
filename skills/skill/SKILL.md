@@ -23,6 +23,8 @@ Manage skills in the-super-lab. Create self-contained SKILL.md files from
 workflows, edit existing skills, import from external sources, and list what's
 available.
 
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill/design/skill-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+
 ## When to Use
 
 - Capturing a reusable workflow as a new skill
@@ -56,23 +58,37 @@ List current skills and ask what the user wants to do.
 1. Ask for the skill name (kebab-case, `{verb}-{object}` format)
 2. Search for existing similar skills (locally, GitHub, web) — avoid duplicates
 3. Read CONVENTIONS.md for frontmatter and body structure rules
-4. Draft the SKILL.md with:
+4. Draft the spec first, by the rules of spec-write: a prd, a design and a
+   decision-history for `docs/features/skill-factory/features/<name>/`, with
+   the flow diagrams in the design's `Flow` section (CONVENTIONS.md, Spec). A
+   skill that belongs to a feature with one shared spec gets its part, flow
+   diagrams included, in that spec's design instead. Write no file yet
+5. Draft the SKILL.md from the spec, with:
    - Frontmatter: name, description ("Use when...", third person), license, compatibility
-   - Body: # heading + overview, When to Use, When NOT to Use, Process, Quality Gates
-5. Present the draft for review
-6. On approval: save to `skills/<name>/SKILL.md`
-7. Run `python3 tools/check_skills.py skills/<name>`; fix every finding
+   - Body: # heading + overview, the `Spec:` line, When to Use, When NOT to Use,
+     Process, Quality Gates
+6. Present the spec and the SKILL.md draft for review
+7. On approval: save the spec, then `skills/<name>/SKILL.md`. Not approved:
+   save neither
+8. Run `python3 tools/check_skills.py skills/<name>`; fix every finding
    before reporting done
 
 ### edit workflow
 
-1. Read the current SKILL.md
+1. Read the current SKILL.md and the spec its `Spec:` line names. No `Spec:`
+   line: look for the spec under `docs/features/`. No spec there: draft one
+   first, as in step 4 of the create workflow
 2. Ask what to change (frontmatter fields, process steps, quality gates, triggers)
-3. Apply changes while preserving: no TBD/TODO, no emoji in body, description
-   must stay ≤1024 chars and start with "Use when"
-4. Show diff and confirm before saving
-5. After saving, run `python3 tools/check_skills.py <skill dir>`; fix every
-   finding before reporting done
+3. Draft the change to the spec first, by the rules of spec-write: the design,
+   and its `Flow` section when a step, a condition or a branch changes. A change of wording that changes no
+   behavior needs no spec change
+4. Draft the same change to SKILL.md, and add the `Spec:` line when it is
+   missing, while preserving: no TBD/TODO, no emoji in body, description must
+   stay ≤1024 chars and start with "Use when"
+5. Show the diff of the spec and of SKILL.md, and confirm before saving
+   either. Not confirmed: save neither
+6. After saving, run `python3 tools/check_skills.py <skill dir>`; fix every
+   finding before reporting done. Say in the report what changed in the spec
 
 ### import workflow
 

@@ -63,6 +63,203 @@ HEIC/HEIF 照片先转成临时 JPEG：依次试 pillow-heif、`heif-convert`、
 **DSGN-H 存放位置。** skill 在本仓库的 `personal-skills/pic-to-txt/`（PRD-E）。
 它在个人包里：Claude Code 里要另外装 `the-super-lab-personal` 这个 plugin，另外两个工具的脚本加 `--personal` 才链接它。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/pic-to-txt/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Step 0 和 Step 1：检查依赖，扫描文件夹
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户给出一个放图片的文件夹"])
+  s0[["Step 0：检查依赖：用 python3<br/>试着 import paddleocr 和 easyocr"]]
+  miss{"缺少某个 OCR 库吗？"}
+  docs{"要处理哪种文档？<br/>（Prerequisites）"}
+  pipZh[["pip install paddlepaddle paddleocr"]]
+  pipEn[["pip install easyocr"]]
+  pipAll[["pip install paddlepaddle paddleocr easyocr"]]
+  one{"至少有一个引擎可用吗？"}
+  s1[["Step 1：扫描目标文件夹：用 ls -1v 列出<br/>所有图片文件，按文件名排序<br/>（自然排序：01 在 02 前，10 在 100 前）"]]
+  bad{"有图片路径缺失或无效吗？"}
+  grace["妥善处理，不要直接出错"]
+  ask[/"请用户确认图片数量和顺序；<br/>核实文件夹里的所有图片<br/>都属于同一份文档"/]
+  ok{"用户确认了吗？"}
+  toS2(["转到：Step 2"])
+  open(["SKILL.md 没有写"])
+  start --> s0
+  s0 --> miss
+  miss -->|"是"| docs
+  miss -->|"否"| s1
+  docs -->|"中文"| pipZh
+  docs -->|"英文"| pipEn
+  docs -->|"两种都有"| pipAll
+  pipZh --> one
+  pipEn --> one
+  pipAll --> one
+  one -->|"是"| s1
+  one -->|"否（没有写）"| open
+  s1 --> bad
+  bad -->|"是"| grace
+  bad -->|"否"| ask
+  grace --> open
+  ask --> ok
+  ok -->|"是"| toS2
+  ok -->|"否（没有写）"| open
+```
+
+### Step 2：运行 OCR
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 2，顺序已经确认"])
+  rules["不要跳过语言检测，不要打乱排序<br/>来处理图片，OCR 之前不要<br/>缩小图片或降低分辨率"]
+  amb{"语言说不清吗<br/>（从文件夹名看两种都有可能）？"}
+  askLang[/"先问用户，再往下走"/]
+  preview["最好做到：完整运行之前，<br/>先给用户看第一张图的 OCR 结果"]
+  heic{"有 HEIC 或 HEIF 照片吗？"}
+  lang{"用户怎么说，<br/>或者内容是什么语言？"}
+  easy[["英文：对排好序的图片运行<br/>内联的 EasyOCR 代码（en，gpu）"]]
+  paddle[["中文：运行内联的 PaddleOCR 代码<br/>（lang ch）；第一次运行会下载<br/>约 15 MB 的模型文件"]]
+  mixed{"中英文混合：<br/>走哪一种？"}
+  both["两个引擎都跑，再合并结果：<br/>中文用 PaddleOCR 的，<br/>英文缺的部分用 EasyOCR 补上"]
+  cnName{"文字是中文，但文件名和文件夹名里<br/>都没有汉字吗<br/>（照片名像 IMG_1234.HEIC）？"}
+  sZh[["运行 ocr.py FOLDER --lang zh<br/>（或者问用户）"]]
+  sAuto[["运行 ocr.py FOLDER，--lang 用 zh、en<br/>或 auto（默认是 auto）"]]
+  toScript(["转到：ocr.py"])
+  save["把原始 OCR 输出保存到<br/>FOLDER/_raw_ocr_output.txt 留作参考"]
+  toS3(["转到：Step 3 到 Step 5"])
+  start --> rules
+  rules --> amb
+  amb -->|"是"| askLang
+  amb -->|"否"| preview
+  askLang --> preview
+  preview --> heic
+  heic -->|"是：ocr.py 会先转换它们"| cnName
+  heic -->|"否"| lang
+  lang -->|"英文"| easy
+  lang -->|"中文"| paddle
+  lang -->|"混合"| mixed
+  lang -->|"auto"| cnName
+  mixed -->|"PaddleOCR 加 lang ch<br/>（拿不准时优先用）"| paddle
+  mixed -->|"两个引擎都跑"| both
+  cnName -->|"是"| sZh
+  cnName -->|"否"| sAuto
+  sZh --> toScript
+  sAuto --> toScript
+  easy --> save
+  paddle --> save
+  both --> save
+  save --> toS3
+```
+
+### ocr.py
+
+按 SKILL.md 旁边的配套脚本 ocr.py 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：ocr.py FOLDER<br/>加 --lang zh、en 或 auto"])
+  isDir{"FOLDER 是一个目录吗？"}
+  stopDir(["停止：报错，找不到文件夹"])
+  find["找出图片文件（png、jpg、jpeg、gif、bmp、<br/>tiff、webp、heic、heif），按自然顺序排序"]
+  any{"找到图片文件了吗？"}
+  stopNone(["停止：报错，没有找到图片文件"])
+  auto{"--lang 是 auto（默认值）吗？"}
+  cn{"图片文件名或文件夹名里<br/>有汉字吗？"}
+  setZh["语言定为 zh"]
+  setEn["语言定为 en"]
+  heic{"这张图是 HEIC 或 HEIF 吗？"}
+  asIs["直接用原图"]
+  pillow{"装了 pillow-heif 吗？"}
+  conv["用 pillow-heif<br/>转成一个临时 JPEG"]
+  tool{"heif-convert、magick 或 convert<br/>（按这个顺序试）能转换它吗？"}
+  stopHeic(["停止：报错，<br/>并列出可以安装的工具"])
+  more{"还有下一张图吗？"}
+  engine{"是哪种语言？"}
+  runP["对所有图片运行 PaddleOCR（lang ch）；<br/>没有文字的图片得到空文本"]
+  runE["对所有图片运行 EasyOCR（en，gpu）"]
+  tidy["删掉放临时 JPEG 的<br/>临时文件夹"]
+  write["把原始 OCR 文本写到<br/>FOLDER/_raw_ocr_output.txt"]
+  print["把文本打印到 stdout"]
+  toS3(["转到：Step 3 到 Step 5"])
+  start --> isDir
+  isDir -->|"否"| stopDir
+  isDir -->|"是"| find
+  find --> any
+  any -->|"否"| stopNone
+  any -->|"是"| auto
+  auto -->|"是"| cn
+  auto -->|"否：给了 zh 或 en"| heic
+  cn -->|"是"| setZh
+  cn -->|"否"| setEn
+  setZh --> heic
+  setEn --> heic
+  heic -->|"是"| pillow
+  heic -->|"否"| asIs
+  pillow -->|"是"| conv
+  pillow -->|"否"| tool
+  tool -->|"是"| more
+  tool -->|"否"| stopHeic
+  conv --> more
+  asIs --> more
+  more -->|"是"| heic
+  more -->|"否"| engine
+  engine -->|"zh"| runP
+  engine -->|"en"| runE
+  runP --> tidy
+  runE --> tidy
+  tidy --> write
+  write --> print
+  print --> toS3
+```
+
+### Step 3 到 Step 5：润色，保存，报告
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 3 到 Step 5，<br/>原始 OCR 输出已经保存"])
+  s3["Step 3：LLM 润色（必须做）：原始 OCR 输出<br/>不能当作最终结果；<br/>让一个 LLM 充当文档编辑"]
+  rules["规则：改正 OCR 错误，恢复标点和分段，<br/>保持原来的内容和意思，<br/>不要添加、不要总结，<br/>保留标题、列表和章节"]
+  unsure{"有拿不准的词或句子吗？"}
+  flag["用 sic? 或 unclear 标出来"]
+  title{"文档有清楚的<br/>题目或标题吗？"}
+  keepTitle["保留它"]
+  lowc["最好做到：把 OCR 把握不大的<br/>区域标出来，留给人工复查"]
+  s4["Step 4：把润色后的文本保存在图片旁边；<br/>文件名用文件夹的名字"]
+  fmt{"存成哪种文件？"}
+  md["保存为 FOLDER/FOLDER_NAME.md"]
+  txt["保存为 FOLDER/FOLDER_NAME.txt"]
+  tmp{"过程中建了临时文件吗？"}
+  clean["把它们清理掉"]
+  s5["Step 5：向用户报告：1. 输出文件，<br/>2. 图片数量，3. 用的 OCR 引擎，4. 原始和<br/>润色后的字数，5. 值得一提的改正"]
+  done(["结束"])
+  start --> s3
+  s3 --> rules
+  rules --> unsure
+  unsure -->|"是"| flag
+  unsure -->|"否"| title
+  flag --> title
+  title -->|"是"| keepTitle
+  title -->|"否"| lowc
+  keepTitle --> lowc
+  lowc --> s4
+  s4 --> fmt
+  fmt -->|"markdown，便于阅读"| md
+  fmt -->|"纯文本"| txt
+  md --> tmp
+  txt --> tmp
+  tmp -->|"是"| clean
+  tmp -->|"否"| s5
+  clean --> s5
+  s5 --> done
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集。
@@ -124,3 +321,4 @@ SKILL.md 第 2 步的内联命令只匹配 `*.png`，HEIC 照片要改用 `ocr.p
 | 2026-11-24 | 按 ARD-F、G、H 改写 DSGN-A、E，Drawbacks，QUES-A、B、C |
 | 2026-12-13 | QUES-F 的答案更新到现状 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

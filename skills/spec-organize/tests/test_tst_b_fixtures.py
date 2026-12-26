@@ -57,6 +57,68 @@ def test_neg_size_overflow_by_type():
     assert any(f.check == "size" for f in findings)
 
 
+_HEAD = "---\nfeature: demo\ntype: design\nstate: draft\n---\n\n"
+_FLOW = "```mermaid\nflowchart TD\n" + "\n".join(f"    n{i}[\"step\"]" for i in range(600)) + "\n```\n"
+
+
+def test_pos_size_does_not_count_flowchart_blocks():
+    # ARD-DH: the lines of a Mermaid flowchart block are not counted towards the cap.
+    text = _HEAD + "\n".join(f"line {i}" for i in range(900)) + "\n" + _FLOW
+    assert len(text.splitlines()) > 1000
+    assert check_size(Path("flow-design.md"), text) == []
+
+
+def test_neg_size_counts_everything_outside_flowchart_blocks():
+    # Other code blocks still count, and so does prose beside a flowchart block.
+    code = "```python\n" + "x = 1\n" * 600 + "```\n"
+    text = _HEAD + "\n".join(f"line {i}" for i in range(500)) + "\n" + code
+    assert any(f.check == "size" for f in check_size(Path("code-design.md"), text))
+    text = _HEAD + "\n".join(f"line {i}" for i in range(1005)) + "\n" + _FLOW
+    messages = [f.message for f in check_size(Path("long-design.md"), text)]
+    assert messages and "1011 lines" in messages[0], messages
+
+
+def test_neg_size_counts_mermaid_blocks_that_are_not_flowcharts():
+    # ARD-DH covers flowcharts only: a sequence diagram counts like any other code.
+    seq = "```mermaid\nsequenceDiagram\n" + "    A->>B: hi\n" * 600 + "```\n"
+    text = _HEAD + "\n".join(f"line {i}" for i in range(500)) + "\n" + seq
+    assert any(f.check == "size" for f in check_size(Path("seq-design.md"), text))
+
+
+def test_pos_size_flowchart_after_init_line_and_graph_keyword():
+    body = "\n".join(f"    n{i} --> n{i + 1}" for i in range(600))
+    init = '%%{init: {"flowchart": {"wrappingWidth": 400}}}%%\n'
+    for first in (init + "flowchart TD", "%% a comment\ngraph LR", "  flowchart LR"):
+        text = _HEAD + "\n".join(f"line {i}" for i in range(900)) + f"\n```mermaid\n{first}\n{body}\n```\n"
+        assert check_size(Path("flow-design.md"), text) == [], first
+
+
+def _prose(n):
+    return "\n".join(f"line {i}" for i in range(n)) + "\n"
+
+
+def test_neg_size_unclosed_flowchart_fence_exempts_nothing():
+    # A lost closing fence must not hide the prose after it.
+    text = _HEAD + "```mermaid\nflowchart TD\n    a --> b\n" + _prose(1100)
+    assert any(f.check == "size" for f in check_size(Path("open-design.md"), text))
+
+
+def test_neg_size_flowchart_shown_inside_another_code_block_counts():
+    # A Mermaid example quoted in a longer fence is a code sample, not a figure.
+    text = _HEAD + _prose(500) + "````markdown\n" + _FLOW + "````\n"
+    assert any(f.check == "size" for f in check_size(Path("sample-design.md"), text))
+
+
+def test_neg_size_only_the_exact_mermaid_fence_is_a_figure():
+    text = _HEAD + _prose(500) + _FLOW.replace("```mermaid", "```mermaid-example", 1)
+    assert any(f.check == "size" for f in check_size(Path("example-design.md"), text))
+
+
+def test_pos_size_exemption_holds_for_other_types_and_two_blocks():
+    text = _HEAD.replace("type: design", "type: prd") + _prose(700) + _FLOW + _prose(50) + _FLOW
+    assert check_size(Path("flow-prd.md"), text) == []
+
+
 def test_pos_clean_feature_passes_every_check():
     root = FIX / "pos/clean-feature"
     features = root / "docs/features"

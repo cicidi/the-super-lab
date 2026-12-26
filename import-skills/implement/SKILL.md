@@ -27,6 +27,8 @@ metadata:
 
 Implement the work described by the user in the spec or tickets.
 
+Spec: `docs/features/skill-factory/features/implement/design/implement-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
 Delegate the test-driven work to /auto-tdd at pre-agreed seams. auto-tdd is
 the user's replacement for the upstream /tdd skill; let it ask basic or auto mode.
 

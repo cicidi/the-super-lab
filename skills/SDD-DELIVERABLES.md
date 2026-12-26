@@ -12,7 +12,7 @@ Initiative spec: `docs/features/spec-driven-development/`. Deliverable skills ar
 | [wayfinder](../import-skills/wayfinder/SKILL.md) | Progress record = map issue in the private tracker, only when there are decisions (ARD-CT); recap on resume; review gate before commit; Downstream blocked by open blocking QUES |
 | [spec-ticket](spec-ticket/SKILL.md) | One parent ticket per feature and one per `IMPL-*`; claim, done, handoff and resume in the tracker (ARD-CT) |
 | [implement](../import-skills/implement/SKILL.md) | Builds from the tickets and keeps their status in step |
-| [spec-publish](spec-publish/SKILL.md) | One local home page for the spec HTML sites of every project |
+| [spec-publish](spec-publish/SKILL.md) | Deploy each project's spec HTML site to `localhost:8099/specs/` on this machine |
 | [spec-html-standard](spec-html-standard/SPEC-HTML-STANDARD.md) | Human reader HTML rules (**DSGN-N** summary); Mermaid: [MERMAID-PATTERNS.md](spec-html-standard/MERMAID-PATTERNS.md) |
 
 **Harness:** `./tools/run_sdd_mechanical.sh` · **Tools:** `tools/README-SDD.md` · **Spec bundle:** parent PRD `version` → `python3 tools/build_spec_skills.py` · **Pipeline ops:** `spec-pipeline/INDEX.md` · **Eval matrix:** `spec-organize/tests/eval/TST-J-MATRIX.md`.

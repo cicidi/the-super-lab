@@ -548,11 +548,23 @@ last_verified: 2026-12-12
 
 **Verify:** TST-E、TST-L、TST-AK 通过；walter-worker 的测试通过。
 
+## IMPL-AU — 流程图代码不计入行数上限
+
+**状态：** 进行中
+
+**目标：** `skills/spec-organize/tests/checks/size.py` 数行数时跳过 Mermaid 流程图代码块（ARD-DH，认法见 document-standard 的 DSGN-B）；`SPEC-STANDARD.md` 的 Size 和 Figures 两节写上这条和 Flow 一节的例外（ARD-DI）。
+
+**依赖：** 无。
+
+**挡住：** 无。
+
+**Verify:** TST-B 通过。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU（互不依赖，可以同时做）
 2. IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
@@ -624,3 +636,4 @@ last_verified: 2026-12-12
 | 2026-12-14 | IMPL-AA 完成：范例经 Walter Chen 认可（TST-D） |
 | 2026-12-16 | 新增 IMPL-AT：交接加载、评测和判分的修复，加功能开关（ARD-DF） |
 | 2026-12-16 | 评测和判分的模型改为 `claude-haiku-5-5`，脚本改名 `judge_claude.py`（ARD-DG） |
+| 2026-12-25 | 新增 IMPL-AU：流程图代码不计入行数上限（ARD-DH、ARD-DI） |

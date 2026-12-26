@@ -102,7 +102,7 @@ Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersed
 
 ## Size (MUST)
 
-Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
+Hard caps per **DSGN-B** table (prd 800, design 1000, impl-plan 1000, test-plan 800, how-to 600, report 800); never delete **L1** to fit. `decision-history` has no hard cap. A Mermaid flowchart block is not counted, fences included (ARD-DH): it opens with exactly ```` ```mermaid ````, closes with ```` ``` ````, and its first line that is neither blank nor starts with `%%` begins with `flowchart` or `graph`. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. Struck decision-log rows are kept; when a document must shrink, compress struck content first (ARD-CL).
 
 ## INDEX / book (MUST)
 
@@ -119,7 +119,7 @@ Detect, then report, then ask; never silently pick the spec side or the code sid
 
 ## Figures (MUST, ARD-CA)
 
-A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename. A `report` draws its sequence diagram in a Mermaid block instead (ARD-CU).
+A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file. The SVG is static (no script); its file name and place are in Path & filename. A `report` draws its sequence diagram in a Mermaid block instead (ARD-CU). In a design's `## Flow` section the Mermaid flowchart is the text: the section may hold figures only, and they may state steps and branches that prose does not repeat (ARD-DI).
 
 ## Research topics (MUST, ARD-CM, ARD-CO)
 

@@ -64,6 +64,172 @@ m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash �
 **DSGN-G 与 create-video-workflow 的衔接。** 在 hvg 里，create-video-workflow 的 Phase 1 把音频，以及抽出音轨的视频，交给本 skill（hvg commit ca6bb23；PRD-D）。
 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（[create-video-workflow 的 ARD-P](../../create-video-workflow/decision-history/create-video-workflow-decision-history.md#ard-p)）。
 
+## Flow
+
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `personal-skills/transcribe-audio/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+
+### Step 0 和 Step 1：检查显卡，处理输入
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：用户给出音频或视频"])
+  s0[["Step 0：用 nvidia-smi 检查显卡（GPU）"]]
+  gpu{"检测到 GPU 了吗？"}
+  warn["提醒：没有检测到 GPU，会很慢<br/>（Whisper 在 CPU 上慢 5 到 10 倍）；<br/>改用 --model tiny 或 base"]
+  s1["Step 1：处理输入"]
+  batch{"3. 是批量（多个文件）吗？"}
+  loop["用一个简单的 bash 脚本<br/>逐个处理这些文件"]
+  kind{"输入是什么？"}
+  ff{"有 ffmpeg 可用吗？"}
+  manual(["结束：告诉用户<br/>自己手动提取音频"])
+  extract[["1. 先用 ffmpeg 把音频提取成<br/>临时文件夹里的一个 mp3；<br/>然后转写提取出来的音频"]]
+  direct["2. 把文件直接交给 Whisper"]
+  exists{"音频文件存在，<br/>而且可以读取吗？"}
+  toS2(["转到：Step 2"])
+  open(["SKILL.md 没有写"])
+  start --> s0
+  s0 --> gpu
+  gpu -->|"是"| s1
+  gpu -->|"否"| warn
+  warn --> s1
+  s1 --> batch
+  batch -->|"是"| loop
+  batch -->|"否"| kind
+  loop --> kind
+  kind -->|"视频文件<br/>（mp4、webm、mkv）"| ff
+  kind -->|"m4a、mp3 或 wav"| direct
+  kind -->|"其他（没有写）"| open
+  ff -->|"是"| extract
+  ff -->|"否"| manual
+  extract --> exists
+  direct --> exists
+  exists -->|"是"| toS2
+  exists -->|"否（没有写）"| open
+```
+
+### Step 2：转写
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 2，一个确认过的<br/>音频文件可以转写了"])
+  over{"用户指定了别的模型吗？"}
+  userModel["用用户说的那个模型"]
+  gpu{"有 GPU 可用吗？"}
+  small["用小一些的模型：tiny 或 base"]
+  audio{"音频是什么语言？"}
+  medium["默认：medium"]
+  large["默认：large"]
+  lang{"语言给出了吗？"}
+  setLang["加上 --language LANG"]
+  autoLang["不加 --language：Whisper 自动识别"]
+  fmt{"需要哪种输出？"}
+  txt["--output_format txt"]
+  srt["--output_format srt"]
+  tsv["--output_format tsv"]
+  allF["--output_format all"]
+  run[["运行本地的 Whisper 命令：whisper AUDIO-FILE<br/>--model MODEL --output_format FORMAT<br/>--output_dir OUTPUT-DIR"]]
+  toS3(["转到：Step 3 和 Step 4"])
+  open(["SKILL.md 没有写"])
+  start --> over
+  over -->|"是"| userModel
+  over -->|"否"| gpu
+  gpu -->|"否"| small
+  gpu -->|"是"| audio
+  audio -->|"英文"| medium
+  audio -->|"中文，或<br/>多种语言混合"| large
+  audio -->|"其他（没有写）"| open
+  userModel --> lang
+  small --> lang
+  medium --> lang
+  large --> lang
+  lang -->|"是"| setLang
+  lang -->|"否"| autoLang
+  setLang --> fmt
+  autoLang --> fmt
+  fmt -->|"纯文本：<br/>阅读、搜索"| txt
+  fmt -->|"带时间戳的字幕：<br/>视频字幕"| srt
+  fmt -->|"带时间戳、用 tab 分隔：<br/>给程序处理"| tsv
+  fmt -->|"所有格式：<br/>全部都要"| allF
+  txt --> run
+  srt --> run
+  tsv --> run
+  allF --> run
+  run --> toS3
+```
+
+### Step 2：选模型的表
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：按表选一个模型"])
+  when{"什么情况？"}
+  tiny(["结束：tiny（约 1 GB 显存，最快，<br/>准确度低）"])
+  base(["结束：base（约 1 GB 显存，快，<br/>准确度一般）"])
+  small(["结束：small（约 2 GB 显存，速度中等，<br/>准确度还可以）"])
+  medium(["结束：medium（约 5 GB 显存，较慢，<br/>准确度好）"])
+  large(["结束：large（约 10 GB 显存，最慢，<br/>准确度最好）"])
+  inst{"装了 turbo 吗？"}
+  turbo(["结束：turbo（约 6 GB 显存，快，<br/>准确度接近 large）"])
+  open(["SKILL.md 没有写"])
+  start --> when
+  when -->|"快速预览，<br/>看音频能不能用"| tiny
+  when -->|"音频清楚，<br/>内容简单"| base
+  when -->|"播客、会议"| small
+  when -->|"大多数转写<br/>的默认选择"| medium
+  when -->|"口音重、多种语言<br/>混合、音频嘈杂"| large
+  when -->|"速度和准确度<br/>最平衡"| inst
+  inst -->|"是"| turbo
+  inst -->|"否（没有写）"| open
+```
+
+### Step 3 和 Step 4：清理，交给用户
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Step 3 和 Step 4，<br/>Whisper 已经写出原始输出"])
+  s3["Step 3：清理转写稿"]
+  c1["1. 去掉结尾的静音标记和<br/>重复的句子（Whisper 有时会<br/>在静音处循环）"]
+  block{"2. 转写稿读起来<br/>是一整块长文字吗？"}
+  para["在自然停顿处分段<br/>（TSV 里时间戳的间隔，<br/>或句子结尾）"]
+  halluc{"3. 有编出来的字幕吗？比如<br/>Subtitles by... 或 Thanks for watching"}
+  remove["删掉它们"]
+  s4["Step 4：把转写稿写到输出文件"]
+  filled{"输出文件不是空的，<br/>而且里面是通顺的文字吗？"}
+  present["告诉用户：字数、估计的阅读时间、<br/>识别出的语言、前 10 行作为预览"]
+  wrong{"转写稿看起来不对吗（语言错了、<br/>文字乱码）？抽查<br/>开头几行"}
+  rerun["明确加上 --language 再跑一次"]
+  offer[/"提出可以换一个模型<br/>或语言参数再跑一次"/]
+  again{"用户要再跑一次吗？"}
+  toS2(["转到：Step 2"])
+  done(["结束"])
+  open(["SKILL.md 没有写"])
+  start --> s3
+  s3 --> c1
+  c1 --> block
+  block -->|"是"| para
+  block -->|"否"| halluc
+  para --> halluc
+  halluc -->|"是"| remove
+  halluc -->|"否"| s4
+  remove --> s4
+  s4 --> filled
+  filled -->|"是"| present
+  filled -->|"否（没有写）"| open
+  present --> wrong
+  wrong -->|"是"| rerun
+  wrong -->|"否"| offer
+  rerun --> toS2
+  offer --> again
+  again -->|"是"| toS2
+  again -->|"否"| done
+```
+
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`personal-skills/transcribe-audio/` 下只有 SKILL.md 一个文件。
@@ -124,3 +290,4 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本�
 | 2026-11-24 | DSGN-G 和 QUES-C：本仓库 create-video-workflow 已补上 Phase 1 分流 |
 | 2026-12-13 | 跟着 skill-factory 总文档的更新，改一处过时的指向 |
 | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
+| 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |

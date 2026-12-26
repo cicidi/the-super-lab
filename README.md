@@ -25,7 +25,7 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
 | [spec-organize](skills/spec-organize/) | Not an entry skill: holds the spec standard (`SPEC-STANDARD.md`), the checks, and the organize modes as reference |
 | [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: holds the phase notes and checklists as reference |
-| [spec-publish](skills/spec-publish/) | Make the spec HTML sites of every project reachable from one local home page |
+| [spec-publish](skills/spec-publish/) | Deploy each project's spec HTML site to the coworker dashboard website on this machine (`localhost:8099/specs/`) |
 | [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |
 | [spec-write](skills/spec-write/) | Draft or edit committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
@@ -47,6 +47,7 @@ Written by other people and kept apart from our own for their copyright. Each fo
 |-------|-------------|
 | [create-video-workflow](personal-skills/create-video-workflow/) | Convert research documents into audience-tailored content — presentations, videos, websites |
 | [doc-protect](personal-skills/doc-protect/) | Protect sections of documents from AI edits |
+| [import-media](personal-skills/import-media/) | Copy new photos and videos from a GoPro and from Google Takeout packages onto the photo disk, checked and recorded |
 | [luma-event-scout](personal-skills/luma-event-scout/) | Scout AI/tech events on Luma in the Bay Area with advanced filtering |
 | [pic-to-txt](personal-skills/pic-to-txt/) | Convert a folder of screenshot images into a clean text document via OCR |
 | [tmux-status-bar](personal-skills/tmux-status-bar/) | Set up tmux status bar with session, git, and feature info |

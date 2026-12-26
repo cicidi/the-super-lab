@@ -26,6 +26,8 @@ and analyze patterns for prevention).
 Finding and fixing the root cause (formerly Branch A, Hunt) moved to the
 `research` skill: tell it what is failing and it picks the debug method.
 
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/bug/design/bug-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+
 ## When to Use
 
 - Wanting to file a GitHub issue — on the current repo or another repo the user picks
