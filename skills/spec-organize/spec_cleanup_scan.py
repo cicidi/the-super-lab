@@ -615,7 +615,8 @@ def classify(co: Checkout, refs: Refs, now: datetime) -> tuple[list[dict], list[
         if len(same) < 2:
             continue
         cited = [r for r in same if refs.sure.get(r) or refs.maybe.get(r)]
-        keep = max(cited or same, key=lambda r: (co.time(r), r))
+        # What git does not hold as it is now, is on this machine only.
+        keep = max(cited or same, key=lambda r: (r in co.tracked and r not in co.changed, co.time(r), r))
         settled.add(keep)
         for rel in sorted(set(same) - set(cited) - {keep}):
             if co.mine(rel):
