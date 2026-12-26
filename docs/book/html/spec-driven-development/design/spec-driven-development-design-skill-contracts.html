@@ -175,7 +175,6 @@ flowchart TD
   askR[/&quot;申请做一次 restructure（重组）&quot;/]
   auth{&quot;得到授权了吗？&quot;}
   recARD[&quot;把这次授权记成一条 ARD&quot;]
-  open([&quot;SKILL.md 没有写&quot;])
   s7[&quot;7. 只用字母前缀的 ID：PRD-A、DSGN-B、&lt;br/&gt;ARD-C、IMPL-A、TST-A、QUES-A&quot;]
   rs{&quot;是研究类 feature 吗？&quot;}
   rids[&quot;用 RQ-A、SYN-A、KJ-A、&lt;br/&gt;MON-A、VER-A、EV-A&quot;]
@@ -195,7 +194,7 @@ flowchart TD
   how --&gt;|&quot;restructure&quot;| askR
   askR --&gt; auth
   auth --&gt;|&quot;是&quot;| recARD
-  auth --&gt;|&quot;否（没有写）&quot;| open
+  auth --&gt;|&quot;否&quot;| split
   onego --&gt; s7
   doEdit --&gt; s7
   split --&gt; s7
@@ -321,7 +320,7 @@ flowchart TD
   both{&quot;这次 spec 提交带齐了该有的行吗&lt;br/&gt;（Spec-Review、Tracker）？&quot;}
   byp{&quot;用户说了要绕过吗？&quot;}
   nov[&quot;用 --no-verify 提交&quot;]
-  stopped([&quot;停止：hook 拦下了这次提交&quot;])
+  stopped{&quot;hook 拦下了这次提交：&lt;br/&gt;缺的是哪一行？&quot;}
   done([&quot;结束：提交继续进行&quot;])
   start --&gt; only
   only --&gt;|&quot;是&quot;| skipQ
@@ -341,6 +340,8 @@ flowchart TD
   both --&gt;|&quot;否&quot;| byp
   byp --&gt;|&quot;是&quot;| nov
   byp --&gt;|&quot;否&quot;| stopped
+  stopped --&gt;|&quot;Spec-Review&quot;| ask
+  stopped --&gt;|&quot;Tracker&quot;| trk
   nov --&gt; done</pre>
 <h5 id="by-type按类型prddesign-和-decision-history">By type（按类型）：prd、design 和 decision-history</h5>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -569,13 +570,14 @@ flowchart TD
   acc{&quot;人对每条提议&lt;br/&gt;是怎么处理的？&quot;}
   write[&quot;写进那个判断的反面证据和局限里，&lt;br/&gt;不加日期前缀；&lt;br/&gt;日期由 Change Log 记&quot;]
   wait[&quot;还在等的提议，在 synthesis 的&lt;br/&gt;Open Questions 里记一行&quot;]
-  open([&quot;SKILL.md 没有写&quot;])
+  rej[&quot;不写进那个判断，只留在报告里；&lt;br/&gt;它在 Open Questions 里有一行的话，&lt;br/&gt;写明已拒绝并关掉&quot;]
   done([&quot;结束&quot;])
   start --&gt; stay
   stay --&gt; acc
   acc --&gt;|&quot;已接受&quot;| write
   acc --&gt;|&quot;还在等&quot;| wait
-  acc --&gt;|&quot;已拒绝（没有写）&quot;| open
+  acc --&gt;|&quot;已拒绝&quot;| rej
+  rej --&gt; done
   write --&gt; done
   wait --&gt; done</pre>
 <h5 id="research-features收集资料">Research features：收集资料</h5>
@@ -589,7 +591,6 @@ flowchart TD
   wch[&quot;用别的办法质疑结论&quot;]
   inst{&quot;个人题目：装了 academic-research-skills&lt;br/&gt;插件吗？&quot;}
   deep[[&quot;它的 deep-research skill 收集资料并评级；&lt;br/&gt;它的 devil&#x27;s advocate&lt;br/&gt;质疑结论&quot;]]
-  open([&quot;SKILL.md 没有写&quot;])
   write[&quot;所有情况下：把结果写进研究文档，&lt;br/&gt;并在 synthesis 的 Method 里&lt;br/&gt;写明用了什么&quot;]
   done([&quot;结束&quot;])
   start --&gt; note
@@ -600,7 +601,7 @@ flowchart TD
   wsrc --&gt; wch
   wch --&gt; write
   inst --&gt;|&quot;是&quot;| deep
-  inst --&gt;|&quot;否（没有写）&quot;| open
+  inst --&gt;|&quot;否：和工作题目&lt;br/&gt;用同样的办法&quot;| wsrc
   deep --&gt; write
   write --&gt; done</pre>
 <h4 id="spec-review">spec-review</h4>
@@ -2010,6 +2011,10 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>spec-review 的 Flow：只有 <span class="lvl lvl--must">MUST</span> 标准不过才 REJECTED；没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 另列一张表；SIGNED 只加在通过的标准上（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DK">ARD-DK</a>）</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a>。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent</td>
 </tr>
 </tbody></table></div>
       </div>

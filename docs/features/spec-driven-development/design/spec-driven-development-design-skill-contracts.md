@@ -121,7 +121,6 @@ flowchart TD
   askR[/"申请做一次 restructure（重组）"/]
   auth{"得到授权了吗？"}
   recARD["把这次授权记成一条 ARD"]
-  open(["SKILL.md 没有写"])
   s7["7. 只用字母前缀的 ID：PRD-A、DSGN-B、<br/>ARD-C、IMPL-A、TST-A、QUES-A"]
   rs{"是研究类 feature 吗？"}
   rids["用 RQ-A、SYN-A、KJ-A、<br/>MON-A、VER-A、EV-A"]
@@ -141,7 +140,7 @@ flowchart TD
   how -->|"restructure"| askR
   askR --> auth
   auth -->|"是"| recARD
-  auth -->|"否（没有写）"| open
+  auth -->|"否"| split
   onego --> s7
   doEdit --> s7
   split --> s7
@@ -279,7 +278,7 @@ flowchart TD
   both{"这次 spec 提交带齐了该有的行吗<br/>（Spec-Review、Tracker）？"}
   byp{"用户说了要绕过吗？"}
   nov["用 --no-verify 提交"]
-  stopped(["停止：hook 拦下了这次提交"])
+  stopped{"hook 拦下了这次提交：<br/>缺的是哪一行？"}
   done(["结束：提交继续进行"])
   start --> only
   only -->|"是"| skipQ
@@ -299,6 +298,8 @@ flowchart TD
   both -->|"否"| byp
   byp -->|"是"| nov
   byp -->|"否"| stopped
+  stopped -->|"Spec-Review"| ask
+  stopped -->|"Tracker"| trk
   nov --> done
 ```
 
@@ -563,13 +564,14 @@ flowchart TD
   acc{"人对每条提议<br/>是怎么处理的？"}
   write["写进那个判断的反面证据和局限里，<br/>不加日期前缀；<br/>日期由 Change Log 记"]
   wait["还在等的提议，在 synthesis 的<br/>Open Questions 里记一行"]
-  open(["SKILL.md 没有写"])
+  rej["不写进那个判断，只留在报告里；<br/>它在 Open Questions 里有一行的话，<br/>写明已拒绝并关掉"]
   done(["结束"])
   start --> stay
   stay --> acc
   acc -->|"已接受"| write
   acc -->|"还在等"| wait
-  acc -->|"已拒绝（没有写）"| open
+  acc -->|"已拒绝"| rej
+  rej --> done
   write --> done
   wait --> done
 ```
@@ -587,7 +589,6 @@ flowchart TD
   wch["用别的办法质疑结论"]
   inst{"个人题目：装了 academic-research-skills<br/>插件吗？"}
   deep[["它的 deep-research skill 收集资料并评级；<br/>它的 devil's advocate<br/>质疑结论"]]
-  open(["SKILL.md 没有写"])
   write["所有情况下：把结果写进研究文档，<br/>并在 synthesis 的 Method 里<br/>写明用了什么"]
   done(["结束"])
   start --> note
@@ -598,7 +599,7 @@ flowchart TD
   wsrc --> wch
   wch --> write
   inst -->|"是"| deep
-  inst -->|"否（没有写）"| open
+  inst -->|"否：和工作题目<br/>用同样的办法"| wsrc
   deep --> write
   write --> done
 ```
@@ -2120,3 +2121,4 @@ flowchart TD
 | 2026-12-25 | 新增 Flow 一节：spec-write、spec-review、spec-organize 的流程图（ARD-DH）；改 skill 先改 spec |
 | 2026-12-25 | Flow 消除自相矛盾（tracker #94）：Sync 不改文件，也不追加 Change Log（IMPL-AK）；spec-review 先问审查哪棵树。没有改的两处：Lint 修不修死链见 parent 的 QUES-G，REJECTED 和 ACCEPTED 的条件见 QUES-H |
 | 2026-12-25 | spec-review 的 Flow：只有 MUST 标准不过才 REJECTED；没过的 SHOULD、NICE 另列一张表；SIGNED 只加在通过的标准上（ARD-DK） |
+| 2026-12-25 | spec-write 的 Flow 补上 3 个「没有写」的分支（tracker #94）。依据：重组没得到授权就拆开，按 PRD-C；被拒绝的提议不写进判断，按「Write what the human accepted」；个人题目没装插件时按 ARD-CV。提交被 hook 拦下后补上缺的那一行再提交，和 wayfinder 一致（PIPE-A-D）。写成规则的是 agent |

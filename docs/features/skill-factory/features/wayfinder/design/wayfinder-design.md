@@ -258,6 +258,12 @@ flowchart TD
   grill[["用 research 的 interview 方法<br/>和 domain-modeling"]]
   byType["按它的类型规定的方式解决<br/>（见 Brief types 一节）"]
   toRecord(["转到：Work through the map：<br/>4. 记录结果"])
+  left{"还有打开着的 brief 吗？"}
+  halt(["停止：报告哪些 brief 被谁认领、<br/>被什么挡住；不做被认领或被挡住的 brief"])
+  np{"有 brief 的挡路项<br/>已关成 not planned 吗？"}
+  scope["把这个 brief 重新划范围（去掉那个挡路项），<br/>或者也判为 out of scope"]
+  sharp{"Not yet specified 里有<br/>现在能说清楚的内容吗？"}
+  fog["把能说清楚的变成新的 brief"]
   open(["SKILL.md 没有写"])
   start --> join
   join -->|"是"| resume
@@ -270,7 +276,15 @@ flowchart TD
   any -->|"是"| first
   any -->|"否"| clear
   clear -->|"是"| toSpec
-  clear -->|"否（没有写）"| open
+  clear -->|"否"| left
+  left -->|"有"| np
+  np -->|"是"| scope
+  np -->|"否：都被认领，<br/>或被还没做完的挡住"| halt
+  scope --> any
+  left -->|"没有，但路还不清楚"| sharp
+  sharp -->|"是"| fog
+  sharp -->|"否（没有写）"| open
+  fog --> any
   use --> sdd
   first --> sdd
   sdd -->|"是"| claimS
@@ -583,12 +597,13 @@ flowchart TD
   stable{"它们稳定了吗？"}
   gates["通过关口（见「SDD：进入<br/>Downstream 之前的关口」一节）"]
   down(["结束：Downstream：写 test-plan 和 impl-plan<br/>（research feature：monitoring-plan 条目<br/>和 Verification Schedule）"])
-  open(["SKILL.md 没有写"])
+  redo["留在 Map：按人的意见改拆法或名字，<br/>再请人确认；不建目录"]
   start --> create
   create --> map
   map --> confirm
   confirm -->|"是"| dir
-  confirm -->|"否（没有写）"| open
+  confirm -->|"否"| redo
+  redo --> confirm
   dir --> rm
   rm --> conv
   conv --> stable
@@ -777,18 +792,21 @@ flowchart TD
   both{"design 和 decision-history 都存在吗？"}
   ticket[["Downstream 可以开始：spec-ticket 为每个<br/>feature 建一张母工单，为每个<br/>IMPL 条目建一张工单"]]
   done(["结束"])
-  open(["SKILL.md 没有写"])
+  addD[["不开始 Downstream，留在 Converge：<br/>先让 spec-write 把 design 补齐"]]
+  addB[["不开始 Downstream：先让 spec-write<br/>写出缺的那一篇"]]
   start --> ques
   ques -->|"是"| stop
   ques -->|"否"| design
   design -->|"是"| prd
-  design -->|"否（没有写）"| open
+  design -->|"否"| addD
+  addD --> ques
   prd -->|"否"| ask
   prd -->|"是"| both
   ask --> sw
   sw --> prd
   both -->|"是"| ticket
-  both -->|"否（没有写）"| open
+  both -->|"否"| addB
+  addB --> ques
   ticket --> done
 ```
 
@@ -811,7 +829,7 @@ flowchart TD
   bypass{"用户说要绕过吗？"}
   noVerify[["git commit --no-verify"]]
   after(["结束：合并之后，spec-publish 把站点部署到<br/>localhost，不是 GitHub Pages；在地图 issue 上<br/>运行 spec-ticket handoff"])
-  open(["SKILL.md 没有写"])
+  addL{"缺的是哪一行？"}
   start --> site
   site --> only
   only -->|"是：既不用问，也不用加<br/>Spec-Review 一行；Tracker 一行照样要"| tracker
@@ -827,7 +845,9 @@ flowchart TD
   stopped -->|"否"| after
   stopped -->|"是"| bypass
   bypass -->|"是"| noVerify
-  bypass -->|"否（没有写）"| open
+  bypass -->|"否"| addL
+  addL -->|"Spec-Review"| ask
+  addL -->|"Tracker"| tracker
   noVerify --> after
 ```
 
@@ -881,6 +901,9 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；没有地图的 feature 由 spec-ticket 建一张母工单（ARD-L，spec-driven-development 的 ARD-DC） | cicidi | no |
 | QUES-F | 完整生命周期示例要不要放进 SKILL.md（PRD-I）？ | 只在已删除的导入规格第 8 节 | cicidi | no |
 | QUES-G | SDD 里没有地图的小任务，wayfinder 的进度规则（回顾、提交前问审查）还管不管？`import-skills/wayfinder/SKILL.md:4-6` 的 description 写 "for every spec task that has open decisions: it keeps the progress map in the tracker and asks before commit whether to run spec-review"；`:24-25` 的 when_to_use 写 "In an SDD repo, also when the user resumes a conversation, asks for progress or a recap, or is about to commit docs"，不分有没有地图；`:258-259` 的回顾只写 "read the map issue, its latest handoff comment and the committed docs"，没有地图时读什么没有写。 | 没有定。spec-driven-development 的 ARD-CT 只写「wayfinder 仍负责进度规则，但只在有要定的事时才建地图」；spec-ticket `SKILL.md` 的 resume 第 4 步对总 issue（地图或母工单）给回顾。选「都管」：description 去掉 open decisions 的限定，回顾改读总 issue；选「只管有地图的」：when_to_use 加上这个限定，小任务由 spec-write 问审查、spec-ticket 给回顾。问 cicidi（tracker cicidi/agent-job-tracker#94）。 | cicidi | no |
+| QUES-H | 不是 SDD 的仓库配了 tracker，但仓库里没有写着「Wayfinding operations」一节的说明文档时，地图和 brief 的操作照什么做？ | 未定，流程图标「没有写」；`SKILL.md` 只写了「if the repo has one」。SDD 仓库不受影响 | cicidi | no |
+| QUES-I | 第一次安装时用户答「use <name>」，但项目里没有这个 skill，怎么办？ | 未定，流程图标「没有写」；`SKILL.md` 只说它「must exist in the project」。agent 建议：说明没有这个 skill，同一个问题再问一次；另一种做法是改用默认的 | cicidi | no |
+| QUES-J | 没有打开着的 brief、路还不清楚，Not yet specified 里又没有能说清楚的内容，怎么办？ | 未定，流程图标「没有写」。agent 建议：再做一次大范围的访谈，像画地图第 2 步那样 | cicidi | no |
 
 ## Reversibility
 
@@ -910,3 +933,5 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-25 | tracker #94：改标签和建 feature 目录是同一次确认，人确认的是拆法和名字（pipeline design 的 PIPE-D 第 5 步）；Flow「SDD：暂用名」「SDD：phase」两图和 SKILL.md 的 phase 一条写明 |
 | 2026-12-25 | tracker #94：「有要定的事才建地图」是现行规则（spec-driven-development 的 ARD-CT；4d23576d 已改掉旧句）。SKILL.md 剩下一句「a map exists only while there are decisions to make」和 ARD-DC 的「开到 feature 结束」（024e8b67）相反，已改；新增 QUES-G |
 | 2026-12-25 | tracker #94：只改任务状态和测试结果的提交只免 `Spec-Review:` 的询问和那一行，`Tracker:` 一行照样要（spec-driven-development 的 ARD-DE）；SKILL.md 的 Review gate 一条和 Flow「SDD：提交之前的审查关口」的分支写明 |
+| 2026-12-25 | Flow 补上 4 个「没有写」的分支，另一个（第 1 到 3 步）补了一半（tracker #94）。依据：第 1 到 3 步按前沿的定义、Frontier commands 第 3 步，和用户 2026-12-25（会话 3614a260）说 ticket 主要是为了防止 AI 在「dependency 还没有好的情况下」强行去做；phase 按 PIPE-D 第 5 步；Downstream 两处按 PIPE-E，补完回到阻塞问题那一关；提交按 PIPE-A-D。写成规则的是 agent |
+| 2026-12-25 | 新增 QUES-H、QUES-I、QUES-J：还没有写、要用户定的三个分支 |

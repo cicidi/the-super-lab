@@ -209,7 +209,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
 | QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写规格。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写规格，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
-| QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 要。和 skill 里互相矛盾的地方一起修，记在 tracker 的 cicidi/agent-job-tracker#94 | AI 查完人决定 | no |
+| QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 要。用户 2026-12-25 定：先补每天用的 wayfinder、spec-ticket、spec-write、spec-review、implement，别的 skill 等下次要改时再补。记在 tracker 的 cicidi/agent-job-tracker#94 | AI 查完人决定 | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
 
@@ -234,3 +234,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 2026-12-25 | 风险表一行改到新的安装方式（ARD-I） |
 | 2026-12-25 | 每个 skill 的 design 加 Flow 一节（流程图），改 skill 先改规格（ARD-J），写进 DSGN-BA；QUES-I 已定，新增 QUES-J、QUES-K；PRD-Q 做到 |
 | 2026-12-25 | `skill` 改名为 `skill-builder`（ARD-K）；QUES-J 已定 |
+| 2026-12-25 | QUES-K：用户定下先补每天用的五个 skill，其余等要改时再补 |
