@@ -51,9 +51,9 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> brief。</strong> 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 <code>claimed</code> 标签并评论 <code>claimed-by:</code>（spec-driven-development 的 ARD-CT）。 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 四类 brief。</strong> HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 HITL 的 brief 里，agent 不能替人回答自己提的问题。 research（AFK）由 research 子 agent 查资料；prototype（HITL）做一个粗糙的原型给人看； grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 迷雾和范围外。</strong> 能把问题说精确，就建 brief，哪怕它暂时被阻塞；说不精确，就写进 Not yet specified（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-C">PRD-C</a>）。 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换接口。</strong> 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。lookup 这个接口原名 investigate。 prototype 用 prototype，tracker 用 <code>gh</code> 命令行操作 GitHub Issues。 首次安装时每个接口问一句，回答可以是 keep、use &lt;name&gt; 或 skip；skip 表示那类 brief 不可用。 SKILL.md 说选择会被记下，但没写记在哪里，见 <a class="id-ref" href="#QUES-C">QUES-C</a>。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换接口。</strong> 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。lookup 这个接口原名 investigate。 prototype 用 prototype，tracker 用 <code>gh</code> 命令行操作 GitHub Issues。 首次安装时每个接口问一句，回答可以是 keep、use &lt;name&gt; 或 skip；skip 表示那类 brief 不可用。 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-I">QUES-I</a>）。 SKILL.md 说选择会被记下，但没写记在哪里，见 <a class="id-ref" href="#QUES-C">QUES-C</a>。 不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 <code>gh</code> 做法，别的系统停下问用户（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-H">QUES-H</a>）。 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 画地图（第一种调用）。</strong> 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>）。 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。 然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。 最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 <code>raw/research/</code>（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）；原来是放在临时的 <code>research/&lt;name&gt;</code> 分支。 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。到此停止，不亲手解决任何 brief。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 走地图（第二种调用）。</strong> 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-J">PRD-J</a>）。 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 走地图（第二种调用）。</strong> 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-J">PRD-J</a>）。 没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-J">QUES-J</a>）。 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 交付审查关口。</strong> 走地图第 4a 步：task 类 brief 产出了文件、代码或文档时，关闭前必须过审查（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-F">PRD-F</a>）。 <code>.md</code> 文件用 spec-review（688cace 起），代码用 matt-code-review，都没有时用 Claude 默认审查；没通过就修了再审。 其余三类 brief 跳过这一步，因为它们产出的是知识和决策。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> MkDocs-ready。</strong> 每次建或移文档都顺手跑 doc-organize：维护 INDEX.md，文件名用 kebab-case（小写加连字符）（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-H">PRD-H</a>）。 目录结构对应网站导航；加了新栏目就更新 <code>mkdocs.yml</code> 的导航。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> spec 和文档审查关口。</strong> 地图走完后先跑 spec-ingest，把所有 brief 的结论分拣好，交给 spec-write 写进 <code>docs/features/&lt;f&gt;/</code>（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。 接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。 通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 M 张执行工单，挂在地图下；没有地图时才另开 1 张母工单（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>，spec-driven-development 的 ARD-DC）。</p>
@@ -98,7 +98,10 @@ flowchart TD
   named[&quot;tracker 就是这一行写的那个（SDD 里：&lt;br/&gt;所有项目共用的一个私有仓库）&quot;]
   ops([&quot;结束：每个操作都通过 spec-ticket 做；&lt;br/&gt;wayfinder 自己的地图操作用&lt;br/&gt;gh --repo TRACKER REPO 来做&quot;])
   local([&quot;结束：tracker 是 local（离线和测试用）：&lt;br/&gt;PATH/F/map.md 是地图，每个 brief 一个文件&lt;br/&gt;PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的&lt;br/&gt;根目录（resolve 给的 path，通常是 ~/.coworker/tracker），&lt;br/&gt;留在这台机器上；绝不提交它&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  which{&quot;tracker 是哪一种？&quot;}
+  ghSame([&quot;结束：照 SDD 一节里已有的 gh 做法，在配置的&lt;br/&gt;那个 repo 里做；认领用指派给自己&quot;])
+  locSame([&quot;结束：照 SDD 一节里的&lt;br/&gt;本地文件写法&quot;])
+  askT([&quot;停止：告诉用户没有写这个系统的&lt;br/&gt;做法，问用户怎么办&quot;])
   start --&gt; sdd
   sdd --&gt;|&quot;否&quot;| conf
   sdd --&gt;|&quot;是&quot;| res
@@ -106,7 +109,10 @@ flowchart TD
   conf --&gt;|&quot;是&quot;| doc
   dflt --&gt; doc
   doc --&gt;|&quot;是&quot;| consult
-  doc --&gt;|&quot;否（没有写）&quot;| open
+  doc --&gt;|&quot;否&quot;| which
+  which --&gt;|&quot;GitHub&quot;| ghSame
+  which --&gt;|&quot;本地文件&quot;| locSame
+  which --&gt;|&quot;别的系统&quot;| askT
   res --&gt; fail
   fail --&gt;|&quot;是&quot;| hostF
   hostF --&gt; l1
@@ -214,7 +220,9 @@ flowchart TD
   scope[&quot;把这个 brief 重新划范围（去掉那个挡路项），&lt;br/&gt;或者也判为 out of scope&quot;]
   sharp{&quot;Not yet specified 里有&lt;br/&gt;现在能说清楚的内容吗？&quot;}
   fog[&quot;把能说清楚的变成新的 brief&quot;]
-  open([&quot;SKILL.md 没有写&quot;])
+  again[[&quot;再做一轮大范围的访谈，&lt;br/&gt;像画地图第 2 步那样&quot;]]
+  found{&quot;访谈找出还没定的事了吗？&quot;}
+  askU([&quot;停止：问用户接下来怎么做&quot;])
   start --&gt; join
   join --&gt;|&quot;是&quot;| resume
   join --&gt;|&quot;否&quot;| w1
@@ -233,7 +241,10 @@ flowchart TD
   scope --&gt; any
   left --&gt;|&quot;没有，但路还不清楚&quot;| sharp
   sharp --&gt;|&quot;是&quot;| fog
-  sharp --&gt;|&quot;否（没有写）&quot;| open
+  sharp --&gt;|&quot;否&quot;| again
+  again --&gt; found
+  found --&gt;|&quot;是：写进地图，&lt;br/&gt;能说清楚的变成 brief&quot;| fog
+  found --&gt;|&quot;否&quot;| askU
   fog --&gt; any
   use --&gt; sdd
   first --&gt; sdd
@@ -434,7 +445,7 @@ flowchart TD
   skip[&quot;这一类 brief 不可用&quot;]
   rec[&quot;记下这个选择，让 skill&lt;br/&gt;每次调用都能读到&quot;]
   done([&quot;结束&quot;])
-  open([&quot;SKILL.md 没有写&quot;])
+  miss[&quot;告诉用户项目里没有这个 skill&quot;]
   start --&gt; next
   next --&gt;|&quot;是&quot;| ask
   next --&gt;|&quot;否&quot;| done
@@ -447,7 +458,8 @@ flowchart TD
   method --&gt;|&quot;否&quot;| rec
   name --&gt; rec
   exists --&gt;|&quot;是&quot;| useN
-  exists --&gt;|&quot;否（没有写）&quot;| open
+  exists --&gt;|&quot;否&quot;| miss
+  miss --&gt;|&quot;同一个问题再问一次&quot;| ask
   useN --&gt; rec
   skip --&gt; rec
   rec --&gt; next</pre>
@@ -815,21 +827,21 @@ flowchart TD
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
 <td>不是 SDD 的仓库配了 tracker，但仓库里没有写着「Wayfinding operations」一节的说明文档时，地图和 brief 的操作照什么做？</td>
-<td>未定，流程图标「没有写」；<code>SKILL.md</code> 只写了「if the repo has one」。SDD 仓库不受影响</td>
+<td>已定：用户 2026-12-25（会话 3614a260）：「GitHub 就照已有的做法，别的系统停下问我」；见 <a class="id-ref" href="#DSGN-F">DSGN-F</a></td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-I"><a id="ques-i"></a><a class="id-ref" href="#QUES-I">QUES-I</a></td>
 <td>第一次安装时用户答「use &lt;name&gt;」，但项目里没有这个 skill，怎么办？</td>
-<td>未定，流程图标「没有写」；<code>SKILL.md</code> 只说它「must exist in the project」。agent 建议：说明没有这个 skill，同一个问题再问一次；另一种做法是改用默认的</td>
+<td>已定：用户 2026-12-25（会话 3614a260）：「告诉我没有这个 skill，再问一次」；见 <a class="id-ref" href="#DSGN-F">DSGN-F</a></td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-J"><a id="ques-j"></a><a class="id-ref" href="#QUES-J">QUES-J</a></td>
 <td>没有打开着的 brief、路还不清楚，Not yet specified 里又没有能说清楚的内容，怎么办？</td>
-<td>未定，流程图标「没有写」。agent 建议：再做一次大范围的访谈，像画地图第 2 步那样</td>
+<td>已定：用户 2026-12-25（会话 3614a260）：「再做一轮大范围的访谈」；见 <a class="id-ref" href="#DSGN-H">DSGN-H</a></td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -924,6 +936,18 @@ flowchart TD
 <tr>
 <td>2026-12-25</td>
 <td>新增 <a class="id-ref" href="#QUES-H">QUES-H</a>、<a class="id-ref" href="#QUES-I">QUES-I</a>、<a class="id-ref" href="#QUES-J">QUES-J</a>：还没有写、要用户定的三个分支</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-I">QUES-I</a> 已定：点名的 skill 不存在就说明并再问一次；<a class="id-ref" href="#DSGN-F">DSGN-F</a> 和 Flow 照改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-J">QUES-J</a> 已定：说不出下一个决定时再做一轮大范围的访谈；<a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 Flow 照改</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td><a class="id-ref" href="#QUES-H">QUES-H</a> 已定：仓库没有写明地图操作时，GitHub 照已有做法，别的系统停下问用户；<a class="id-ref" href="#DSGN-F">DSGN-F</a> 和 Flow 照改</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -64,7 +64,7 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 **SDD override.** In an SDD repo the committed docs (decision-history, PRD, design) are authoritative; a brief holds working notes only. Before the feature directory exists, the map may also hold the rough PRD and background.
 
-**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `coworker tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section.
+**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `coworker tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section. No such doc → for GitHub, use those same inline `gh` operations against the configured repo, except that you claim by assigning the issue to yourself, so the frontier also leaves out assigned briefs; for the local-markdown tracker, use the layout under `tracker: local` there; for any other tracker, stop, say its operations are not written, and ask the user.
 
 ### The map body
 
@@ -154,7 +154,7 @@ On first install, the user is asked one question per interface:
 
 Answers can be:
 - **"keep" / "default"** — use the default implementation
-- **"use <name>"** — use a named skill (must exist in the project)
+- **"use <name>"** — use a named skill (must exist in the project; if it does not, say so and ask the same question again, never fall back to the default silently)
 - **"skip"** — that brief type is unavailable
 
 Choices are recorded so the skill reads them on every invocation.
@@ -416,7 +416,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
 
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
-   No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs.
+   No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs. Nothing can be stated precisely → run another breadth-first interview with the user, as in step 2 of Chart the map, and put what it surfaces on the map; if it surfaces nothing, stop and ask the user how they'd like to proceed.
 3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced

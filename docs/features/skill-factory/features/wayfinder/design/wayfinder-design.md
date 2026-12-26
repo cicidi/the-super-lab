@@ -61,7 +61,10 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 **DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
 prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
+点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（用户 2026-12-25 定，原 QUES-I）。
 SKILL.md 说选择会被记下，但没写记在哪里，见 QUES-C。
+不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 `gh` 做法，别的系统停下问用户（用户 2026-12-25 定，原 QUES-H）。
+本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。
@@ -70,6 +73,8 @@ SKILL.md 说选择会被记下，但没写记在哪里，见 QUES-C。
 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
 
 **DSGN-H 走地图（第二种调用）。** 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（PRD-J）。
+没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（用户 2026-12-25 定，原 QUES-J）。
+访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。
 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。
 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。
 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。
@@ -140,7 +145,10 @@ flowchart TD
   named["tracker 就是这一行写的那个（SDD 里：<br/>所有项目共用的一个私有仓库）"]
   ops(["结束：每个操作都通过 spec-ticket 做；<br/>wayfinder 自己的地图操作用<br/>gh --repo TRACKER REPO 来做"])
   local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.coworker/tracker），<br/>留在这台机器上；绝不提交它"])
-  open(["SKILL.md 没有写"])
+  which{"tracker 是哪一种？"}
+  ghSame(["结束：照 SDD 一节里已有的 gh 做法，在配置的<br/>那个 repo 里做；认领用指派给自己"])
+  locSame(["结束：照 SDD 一节里的<br/>本地文件写法"])
+  askT(["停止：告诉用户没有写这个系统的<br/>做法，问用户怎么办"])
   start --> sdd
   sdd -->|"否"| conf
   sdd -->|"是"| res
@@ -148,7 +156,10 @@ flowchart TD
   conf -->|"是"| doc
   dflt --> doc
   doc -->|"是"| consult
-  doc -->|"否（没有写）"| open
+  doc -->|"否"| which
+  which -->|"GitHub"| ghSame
+  which -->|"本地文件"| locSame
+  which -->|"别的系统"| askT
   res --> fail
   fail -->|"是"| hostF
   hostF --> l1
@@ -264,7 +275,9 @@ flowchart TD
   scope["把这个 brief 重新划范围（去掉那个挡路项），<br/>或者也判为 out of scope"]
   sharp{"Not yet specified 里有<br/>现在能说清楚的内容吗？"}
   fog["把能说清楚的变成新的 brief"]
-  open(["SKILL.md 没有写"])
+  again[["再做一轮大范围的访谈，<br/>像画地图第 2 步那样"]]
+  found{"访谈找出还没定的事了吗？"}
+  askU(["停止：问用户接下来怎么做"])
   start --> join
   join -->|"是"| resume
   join -->|"否"| w1
@@ -283,7 +296,10 @@ flowchart TD
   scope --> any
   left -->|"没有，但路还不清楚"| sharp
   sharp -->|"是"| fog
-  sharp -->|"否（没有写）"| open
+  sharp -->|"否"| again
+  again --> found
+  found -->|"是：写进地图，<br/>能说清楚的变成 brief"| fog
+  found -->|"否"| askU
   fog --> any
   use --> sdd
   first --> sdd
@@ -512,7 +528,7 @@ flowchart TD
   skip["这一类 brief 不可用"]
   rec["记下这个选择，让 skill<br/>每次调用都能读到"]
   done(["结束"])
-  open(["SKILL.md 没有写"])
+  miss["告诉用户项目里没有这个 skill"]
   start --> next
   next -->|"是"| ask
   next -->|"否"| done
@@ -525,7 +541,8 @@ flowchart TD
   method -->|"否"| rec
   name --> rec
   exists -->|"是"| useN
-  exists -->|"否（没有写）"| open
+  exists -->|"否"| miss
+  miss -->|"同一个问题再问一次"| ask
   useN --> rec
   skip --> rec
   rec --> next
@@ -901,9 +918,9 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；没有地图的 feature 由 spec-ticket 建一张母工单（ARD-L，spec-driven-development 的 ARD-DC） | cicidi | no |
 | QUES-F | 完整生命周期示例要不要放进 SKILL.md（PRD-I）？ | 只在已删除的导入规格第 8 节 | cicidi | no |
 | QUES-G | SDD 里没有地图的小任务，wayfinder 的进度规则（回顾、提交前问审查）还管不管？`import-skills/wayfinder/SKILL.md:4-6` 的 description 写 "for every spec task that has open decisions: it keeps the progress map in the tracker and asks before commit whether to run spec-review"；`:24-25` 的 when_to_use 写 "In an SDD repo, also when the user resumes a conversation, asks for progress or a recap, or is about to commit docs"，不分有没有地图；`:258-259` 的回顾只写 "read the map issue, its latest handoff comment and the committed docs"，没有地图时读什么没有写。 | 没有定。spec-driven-development 的 ARD-CT 只写「wayfinder 仍负责进度规则，但只在有要定的事时才建地图」；spec-ticket `SKILL.md` 的 resume 第 4 步对总 issue（地图或母工单）给回顾。选「都管」：description 去掉 open decisions 的限定，回顾改读总 issue；选「只管有地图的」：when_to_use 加上这个限定，小任务由 spec-write 问审查、spec-ticket 给回顾。问 cicidi（tracker cicidi/agent-job-tracker#94）。 | cicidi | no |
-| QUES-H | 不是 SDD 的仓库配了 tracker，但仓库里没有写着「Wayfinding operations」一节的说明文档时，地图和 brief 的操作照什么做？ | 未定，流程图标「没有写」；`SKILL.md` 只写了「if the repo has one」。SDD 仓库不受影响 | cicidi | no |
-| QUES-I | 第一次安装时用户答「use <name>」，但项目里没有这个 skill，怎么办？ | 未定，流程图标「没有写」；`SKILL.md` 只说它「must exist in the project」。agent 建议：说明没有这个 skill，同一个问题再问一次；另一种做法是改用默认的 | cicidi | no |
-| QUES-J | 没有打开着的 brief、路还不清楚，Not yet specified 里又没有能说清楚的内容，怎么办？ | 未定，流程图标「没有写」。agent 建议：再做一次大范围的访谈，像画地图第 2 步那样 | cicidi | no |
+| QUES-H | 不是 SDD 的仓库配了 tracker，但仓库里没有写着「Wayfinding operations」一节的说明文档时，地图和 brief 的操作照什么做？ | 已定：用户 2026-12-25（会话 3614a260）：「GitHub 就照已有的做法，别的系统停下问我」；见 DSGN-F | cicidi | no |
+| QUES-I | 第一次安装时用户答「use <name>」，但项目里没有这个 skill，怎么办？ | 已定：用户 2026-12-25（会话 3614a260）：「告诉我没有这个 skill，再问一次」；见 DSGN-F | cicidi | no |
+| QUES-J | 没有打开着的 brief、路还不清楚，Not yet specified 里又没有能说清楚的内容，怎么办？ | 已定：用户 2026-12-25（会话 3614a260）：「再做一轮大范围的访谈」；见 DSGN-H | cicidi | no |
 
 ## Reversibility
 
@@ -935,3 +952,6 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 2026-12-25 | tracker #94：只改任务状态和测试结果的提交只免 `Spec-Review:` 的询问和那一行，`Tracker:` 一行照样要（spec-driven-development 的 ARD-DE）；SKILL.md 的 Review gate 一条和 Flow「SDD：提交之前的审查关口」的分支写明 |
 | 2026-12-25 | Flow 补上 4 个「没有写」的分支，另一个（第 1 到 3 步）补了一半（tracker #94）。依据：第 1 到 3 步按前沿的定义、Frontier commands 第 3 步，和用户 2026-12-25（会话 3614a260）说 ticket 主要是为了防止 AI 在「dependency 还没有好的情况下」强行去做；phase 按 PIPE-D 第 5 步；Downstream 两处按 PIPE-E，补完回到阻塞问题那一关；提交按 PIPE-A-D。写成规则的是 agent |
 | 2026-12-25 | 新增 QUES-H、QUES-I、QUES-J：还没有写、要用户定的三个分支 |
+| 2026-12-25 | QUES-I 已定：点名的 skill 不存在就说明并再问一次；DSGN-F 和 Flow 照改 |
+| 2026-12-25 | QUES-J 已定：说不出下一个决定时再做一轮大范围的访谈；DSGN-H 和 Flow 照改 |
+| 2026-12-25 | QUES-H 已定：仓库没有写明地图操作时，GitHub 照已有做法，别的系统停下问用户；DSGN-F 和 Flow 照改 |
