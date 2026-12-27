@@ -48,10 +48,10 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 只规划，不执行。</strong> 每个 brief 解决一个决定；没有要决定的事了，地图就算走完，交给下游（PRD 的 Out of Scope）。 地图的 Notes 一节可以写明例外，把执行也放进地图。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 地图。</strong> 地图是 tracker 上一个带 <code>wayfinder:map</code> 标签的 issue。它是索引：每个决策只存在它的 brief 里，地图只写一行要点加链接。 正文五节：Destination、Notes、Decisions so far、Not yet specified、Out of scope（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-C">PRD-C</a>）。 打开的 brief 不列在地图上，靠查询找。给人看的地方都用 issue 标题称呼，不用裸编号。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> brief。</strong> 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 <code>claimed</code> 标签并评论 <code>claimed-by:</code>（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）。 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> brief。</strong> 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 <code>claimed</code> 标签并评论 <code>claimed-by:</code>（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）。 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。 工单也挂在地图下（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>），所以只有带 <code>wayfinder:&lt;类型&gt;</code> 标签的子 issue 才算 brief。 本地文件里，工单和 brief 也在同一个文件夹，按文件名区分。交接可能比地图先写进 <code>map.md</code>，建地图时正文写在交接前面，交接都留着。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 四类 brief。</strong> HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-B">PRD-B</a>）。 HITL 的 brief 里，agent 不能替人回答自己提的问题。 research（AFK）由 research 子 agent 查资料；prototype（HITL）做一个粗糙的原型给人看； grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 迷雾和范围外。</strong> 能把问题说精确，就建 brief，哪怕它暂时被阻塞；说不精确，就写进 Not yet specified（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-C">PRD-C</a>）。 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换接口。</strong> 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。lookup 这个接口原名 investigate。 prototype 用 prototype，tracker 用 <code>gh</code> 命令行操作 GitHub Issues。 首次安装时每个接口问一句，回答可以是 keep、use &lt;name&gt; 或 skip；skip 表示那类 brief 不可用。 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-N">PRD-N</a>；用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-I">QUES-I</a>）。 选择记在项目的 <code>CLAUDE.local.md</code>，一行 <code>wayfinder interfaces:</code>；有这一行就不再问（agent 定，原 <a class="id-ref" href="#QUES-C">QUES-C</a>）。 不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 <code>gh</code> 做法，别的系统停下问用户（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-O">PRD-O</a>；用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-H">QUES-H</a>）。 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 可替换接口。</strong> 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。lookup 这个接口原名 investigate。 prototype 用 prototype，tracker 用 <code>gh</code> 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 <code>coworker tracker resolve</code> 给的那个。 首次安装时每个接口问一句，回答可以是 keep、use &lt;name&gt; 或 skip；skip 表示那类 brief 不可用。 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-N">PRD-N</a>；用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-I">QUES-I</a>）。 选择记在项目的 <code>CLAUDE.local.md</code>，一行 <code>wayfinder interfaces:</code>；有这一行就不再问（agent 定，原 <a class="id-ref" href="#QUES-C">QUES-C</a>）。 不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 <code>gh</code> 做法，别的系统停下问用户（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-O">PRD-O</a>；用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-H">QUES-H</a>）。 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 画地图（第一种调用）。</strong> 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>）。 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。 然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。 最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 <code>raw/research/</code>（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）；原来是放在临时的 <code>research/&lt;name&gt;</code> 分支。 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a>）。到此停止，不亲手解决任何 brief。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 走地图（第二种调用）。</strong> 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-J">PRD-J</a>）。 没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-M">PRD-M</a>；用户 2026-12-25 定，原 <a class="id-ref" href="#QUES-J">QUES-J</a>）。 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 交付审查关口。</strong> 走地图第 4a 步：task 类 brief 产出了文件、代码或文档时，关闭前必须过审查（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-F">PRD-F</a>）。 <code>.md</code> 文件用 spec-review（688cace 起），代码用 matt-code-review，都没有时用 Claude 默认审查；没通过就修了再审。 其余三类 brief 跳过这一步，因为它们产出的是知识和决策。</p>
@@ -97,7 +97,7 @@ flowchart TD
   l2{&quot;home 目录下 .claude 文件夹里的&lt;br/&gt;CLAUDE.md 有这一行吗？&quot;}
   named[&quot;tracker 就是这一行写的那个（SDD 里：&lt;br/&gt;所有项目共用的一个私有仓库）&quot;]
   ops([&quot;结束：每个操作都通过 spec-ticket 做；&lt;br/&gt;wayfinder 自己的地图操作用&lt;br/&gt;gh --repo TRACKER REPO 来做&quot;])
-  local([&quot;结束：tracker 是 local（离线和测试用）：&lt;br/&gt;PATH/F/map.md 是地图，每个 brief 一个文件&lt;br/&gt;PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的&lt;br/&gt;根目录（resolve 给的 path，通常是 ~/.coworker/tracker），&lt;br/&gt;留在这台机器上；绝不提交它&quot;])
+  local([&quot;结束：tracker 是 local（离线和测试用）：&lt;br/&gt;PATH/F/map.md 是地图，每个 brief 一个文件&lt;br/&gt;PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的&lt;br/&gt;根目录（resolve 给的 path，通常是 ~/.coworker/tracker），&lt;br/&gt;留在这台机器上；绝不提交它。map.md 里已有的交接都留着&quot;])
   which{&quot;tracker 是哪一种？&quot;}
   ghSame([&quot;结束：照 SDD 一节里已有的 gh 做法，在配置的&lt;br/&gt;那个 repo 里做；认领用指派给自己&quot;])
   locSame([&quot;结束：照 SDD 一节里的&lt;br/&gt;本地文件写法&quot;])
@@ -532,23 +532,26 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：SDD 仓库，找出前沿&quot;])
-  f1[[&quot;1. gh issue view MAP：列出&lt;br/&gt;打开的子 issue 的编号&quot;]]
-  more{&quot;还有下一个打开的子 issue 吗？&quot;}
-  f2[[&quot;2. gh api graphql：读它的标签和阻塞它的&lt;br/&gt;issue（number、state、stateReason）&quot;]]
-  claimed{&quot;3. 它有 claimed 标签吗？&quot;}
+  f1[[&quot;1. gh api graphql：一次读出地图的子 issue、&lt;br/&gt;标签和阻塞它们的 issue；只列出打开的、带&lt;br/&gt;wayfinder:TYPE 标签的（工单不算）&quot;]]
+  page{&quot;读到的数量少于&lt;br/&gt;子 issue 的总数吗？&quot;}
+  next[&quot;读下一页&quot;]
+  more{&quot;还有下一个打开的 brief 吗？&quot;}
+  claimed{&quot;2. 它有 claimed 标签吗？&quot;}
   over{&quot;这个认领可以接手吗：有一条更新的&lt;br/&gt;handed-off 评论，或者&lt;br/&gt;已经过了 24 小时？&quot;}
   drop[&quot;它不在前沿上&quot;]
   blk{&quot;每个阻塞它的 issue 都是 CLOSED，&lt;br/&gt;而且 stateReason 是 COMPLETED 吗？&quot;}
   keep[&quot;留下它&quot;]
   np{&quot;有阻塞它的 issue 是&lt;br/&gt;按 NOT_PLANNED 关闭的吗？&quot;}
-  rescope[&quot;那个阻塞项是范围外，不是已解决：给这个&lt;br/&gt;brief 重新划定范围（gh issue edit N&lt;br/&gt;--remove-blocked-by BLOCKER），&lt;br/&gt;或者也划到范围外&quot;]
+  rescope[&quot;3. 那个阻塞项是范围外，不是已解决：给这个&lt;br/&gt;brief 重新划定范围（gh issue edit N&lt;br/&gt;--remove-blocked-by BLOCKER），&lt;br/&gt;或者也划到范围外&quot;]
   f4[&quot;4. 取编号最小的&quot;]
   done([&quot;结束：这个 brief 就是下一个&quot;])
   start --&gt; f1
-  f1 --&gt; more
-  more --&gt;|&quot;是&quot;| f2
+  f1 --&gt; page
+  page --&gt;|&quot;是&quot;| next
+  next --&gt; page
+  page --&gt;|&quot;否&quot;| more
+  more --&gt;|&quot;是&quot;| claimed
   more --&gt;|&quot;否&quot;| f4
-  f2 --&gt; claimed
   claimed --&gt;|&quot;是&quot;| over
   claimed --&gt;|&quot;否&quot;| blk
   over --&gt;|&quot;是&quot;| blk
@@ -998,6 +1001,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a> 和 Flow：前沿只看 brief，不把挂在地图下的工单当成 brief；本地地图保留先写进去的交接；<a class="id-ref" href="#DSGN-F">DSGN-F</a> 写明 SDD 仓库用哪个 tracker</td>
 </tr>
 </tbody></table></div>
       </div>

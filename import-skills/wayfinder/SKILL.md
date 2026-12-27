@@ -144,7 +144,7 @@ directly and does not judge the purpose again.
 | **interview** | Grill user, one question at a time, write CONTEXT.md + ADRs | the interview method of `research` + `domain-modeling` | (ask on install) |
 | **lookup** | Read docs/APIs/source, produce cited markdown file | the lookup method of `research` | (ask on install) |
 | **prototype** | Build throwaway artifact to answer a design question | `prototype` | (ask on install) |
-| **tracker** | Issue CRUD — create, list, label, assign, close | `gh` CLI (GitHub Issues); in an SDD repo, the local markdown layout under [SDD progress record](#sdd-progress-record-ard-ch) | (ask on install) |
+| **tracker** | Issue CRUD — create, list, label, assign, close | `gh` CLI (GitHub Issues); with no tracker configured, the local markdown layout; in an SDD repo, the tracker of [SDD progress record](#sdd-progress-record-ard-ch) | (ask on install) |
 
 ### Configuration
 
@@ -220,7 +220,8 @@ the feature ends, because its tickets and handoffs hang on it.
   `claimed-by: <branch> @ <worktree> <time>`. All sessions share one account,
   so the assignee cannot tell them apart. A claim may be taken over once a
   newer `handed-off:` comment exists, or after 24 hours.
-- **Frontier:** open sub-issues of the map with no live claim, whose every
+- **Frontier:** open briefs of the map (sub-issues with a `wayfinder:<type>` label, so not its
+  tickets) with no live claim, whose every
   blocker is closed as completed (a blocker closed as not planned still
   blocks); take the lowest number first. Commands: [Frontier commands](#frontier-commands).
 - **Resolve:** comment the answer, close the issue, and append the one-line
@@ -233,11 +234,19 @@ the feature ends, because its tickets and handoffs hang on it.
 
 ### Frontier commands
 
-1. `gh issue view <map> --json subIssues --jq '.subIssues.nodes[]|select(.state=="OPEN")|.number'`.
-2. For each, `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){labels(first:20){nodes{name}} blockedBy(first:20){nodes{number state stateReason}}}}}'`.
-3. Keep the ones without the `claimed` label (or whose claim may be taken over, see spec-ticket `claim`) and
-   whose every blocker is `CLOSED` with `stateReason` `COMPLETED`. A blocker closed as
-   `NOT_PLANNED` is out of scope, not resolved: the brief it blocks must be re-scoped
+Tickets hang under the map too (ARD-DC). Only a sub-issue with a `wayfinder:<type>` label is a
+brief; never claim or resolve a ticket here.
+
+1. List the open briefs, each with `claimed` when it is, and every blocker that is not closed as completed:
+
+   ```bash
+   gh api graphql -f o=<owner> -f r=<name> -F n=<map> -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){issue(number:$n){subIssues(first:100){totalCount nodes{number title state labels(first:20){nodes{name}} blockedBy(first:50){nodes{number state stateReason}}}}}}}' --jq '.data.repository.issue.subIssues|"sub-issues: \(.totalCount), read: \(.nodes|length)",(.nodes[]|select(.state=="OPEN")|[.labels.nodes[].name] as $l|select(any($l[];startswith("wayfinder:")))|"#\(.number)\t\(.title)\t\(if any($l[];.=="claimed") then "claimed" else "free" end)\t\([.blockedBy.nodes[]|select(.stateReason!="COMPLETED")|"waits for #\(.number) \(.stateReason // .state)"]|join(", "))")'
+   ```
+
+   More sub-issues than were read → read the next page (`pageInfo`, `after:`) before you say anything about the frontier.
+2. Keep the ones that are `free` (or whose claim may be taken over, see spec-ticket `claim`) and
+   wait for nothing.
+3. A blocker that is `NOT_PLANNED` is out of scope, not resolved: the brief it blocks must be re-scoped
    (`gh issue edit <n> --remove-blocked-by <blocker>`) or ruled out of scope too.
 4. Take the lowest number. Resolve = comment the answer and `gh issue close <n>`; out of scope =
    comment `out-of-scope: <why>` and `gh issue close <n> --reason "not planned"`.
@@ -253,7 +262,9 @@ moved from the repo's `.scratch/` to the local tracker root (`path` from
 `coworker tracker resolve`, normally `~/.coworker/tracker`), which stays on this
 machine: `<path>/<f>/map.md` plus one file per brief, `<path>/<f>/issues/NN-<slug>.md`,
 with a header of `Status:` (`open`, `claimed`, `resolved`, `out-of-scope`),
-`Type:` and `Blocked by: NN, NN`. Claim: set `Status: claimed`. Resolve:
+`Type:` and `Blocked by: NN, NN`. The folder also holds tickets (`_feature.md`, `IMPL-*.md`,
+`TICKET-*.md`); they are no briefs. `map.md` can be there before the map is, because handoffs
+are written into it: put the map body above the first `## Handoff` and keep every handoff. Claim: set `Status: claimed`. Resolve:
 add a `## Answer` section and set `Status: resolved`. Out of scope: set
 `Status: out-of-scope`, with the same blocking rule as above. Never commit it.
 
