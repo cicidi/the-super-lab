@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # prototype — 用完就扔的原型
@@ -24,22 +24,24 @@ wayfinder 定方向时需要这样一种 brief：能做出具体的东西，让�
 
 ## User Stories
 
-- 作为开发者，验证一个状态模型时，我想得到一个能在终端里一步步推动它的小程序。
+- 作为开发者，验证一个状态模型时，我想得到一个双击就能打开、点按钮就能推动它的网页，也能发给不写代码的人看。
 - 作为开发者，决定页面样式时，我想在同一个页面上切换几种差别很大的方案。
+- 作为维护 Python 这类项目的人，我想要终端版，这样验证过的逻辑能直接搬过去。
 - 作为后来的读者，我想在 issue 或提交里查到原型回答了什么问题、结论是什么。
 
 ## Implementation Decisions
 
 全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-B、PRD-C）。
-SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从上游 fa460cb 原样补导（decision-history 的 ARD-F）。
+SKILL.md 用相对链接指向三份方法文件。`LOGIC.md` 和 `UI.md` 是上游 c00d7366 的原文；`LOGIC-TERMINAL.md` 是上游 fa460cb 的旧 `LOGIC.md`，上游已经删掉，我们留着（ARD-G）。
 
 ## Design
 
 **DSGN-A 选分支。** 从用户的话和周围的代码判断问题类型；用户在场就直接问（PRD-E）。
 问题含糊又问不到人时，后端模块走逻辑分支，页面或组件走 UI 分支，并把这个假设写在原型开头。
 
-**DSGN-B 逻辑分支。** 回答"这个逻辑或状态模型对不对"。做一个很小的交互式终端程序，让状态机走一遍纸上难想清的情况。
-细节写在 `LOGIC.md`（ARD-F，PRD-C）。
+**DSGN-B 逻辑分支。** 回答"这个逻辑或状态模型对不对"。让状态机走一遍纸上难想清的情况。
+默认做一个网页：只有一个 HTML 文件，双击就能打开，有随便点的按钮，也有一步步带着走的场景。细节写在 `LOGIC.md`（ARD-G）。
+验证过的逻辑要搬进不是 JavaScript 或 TypeScript 的项目时，改做终端程序，用那个项目自己的语言，搬过去不用重写。细节写在 `LOGIC-TERMINAL.md`。用户点名要哪一种，就做哪一种。
 
 **DSGN-C UI 分支。** 回答"这个应该长什么样"。在同一个路由上生成几种差别很大的 UI 变体。
 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 `UI.md`（ARD-F）。
@@ -47,7 +49,7 @@ SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从
 **DSGN-D 就近放置，一眼可辨。** 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（PRD-C）。
 UI 路由沿用项目现有的路由约定，不新造顶层目录；`UI.md` 里的 `/prototype/<name>` 只是例子（QUES-E）。
 
-**DSGN-E 一条命令运行。** 用项目已有的任务命令，例如 `pnpm <name>` 或 `python <path>`，用户不用思考就能启动（PRD-E）。
+**DSGN-E 一下就能打开。** 网页版的逻辑原型双击打开；终端版和 UI 原型用项目已有的任务命令，例如 `pnpm <name>` 或 `python <path>`（PRD-E）。
 
 **DSGN-F 默认不持久化。** 状态只放内存。问题本身涉及数据库时，用临时库或本地文件，名字写明"PROTOTYPE — wipe me"。
 持久化正是原型要检验的东西，不该成为它的依赖（PRD-C）。
@@ -104,7 +106,7 @@ flowchart TD
 
 ### Logic 原型
 
-按 `LOGIC.md` 画成。
+按 `SKILL.md` 的 Pick a branch 和 `LOGIC.md` 画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -112,6 +114,67 @@ flowchart TD
   start(["开始：Logic 原型"])
   wrong{"问题是不是<br/>这个东西应该长什么样？"}
   toUi(["转到：UI 原型：选 sub-shape"])
+  named{"用户点名要网页版<br/>或终端版了吗？"}
+  lang{"验证过的逻辑，要搬进不是 JavaScript<br/>或 TypeScript 的项目吗？"}
+  toTerm(["转到：Logic 原型：终端版"])
+  l1["1. 写明问题：用一段话写出状态模型和<br/>要回答的问题，放在网页最上面，<br/>看得见，不只是注释"]
+  shape{"2. 把逻辑单独放进一个 script 块，<br/>写成可搬走的模块：<br/>哪种形状适合这个问题？"}
+  reducer["纯 reducer"]
+  machine["状态机"]
+  funcs["在一个普通数据类型上的<br/>一小组纯函数"]
+  klass["方法接口清楚的<br/>类或模块"]
+  pure["保持纯：不碰页面元素；<br/>页面调用它，没有东西反向流回去"]
+  l3["3. 做成一个 HTML 文件，双击就能打开：<br/>不用框架、不用服务器；<br/>文字用业务的说法，不用代码的说法"]
+  parts["从上到下：标题和一句说明、当前状态、<br/>随便点的按钮、带着走的场景<br/>（每个场景一个标签页，从固定的状态开始）"]
+  l4["4. 交给用户：把文件发过去，<br/>或者替用户打开"]
+  more{"用户想加新的动作或场景吗？"}
+  add["改原型，再交给用户；<br/>原型是会变的"]
+  answered{"原型回答了它的问题吗？"}
+  l5["5. 记下答案；验证过的逻辑搬进<br/>正式模块，网页外壳放到<br/>一次性的分支"]
+  toCapture(["转到：Capture it when done（收尾）"])
+  askNext[/"说清还差什么，问用户：<br/>改原型，还是停下？"/]
+  next{"用户选哪个？"}
+  noAns(["停止：不往正式代码里并东西；<br/>原型按规则 6 留档，记下问题<br/>和「没有结论」"])
+  start --> wrong
+  wrong -->|"是"| toUi
+  wrong -->|"否"| named
+  named -->|"网页版"| l1
+  named -->|"终端版"| toTerm
+  named -->|"没有"| lang
+  lang -->|"是"| toTerm
+  lang -->|"否"| l1
+  l1 --> shape
+  shape -->|"动作是一个个独立的事件，<br/>状态是单个值"| reducer
+  shape -->|"现在哪些动作合法，<br/>正是问题的一部分"| machine
+  shape -->|"没有隐含的当前状态，<br/>只有变换"| funcs
+  shape -->|"逻辑自己持有持续的<br/>内部状态"| klass
+  reducer --> pure
+  machine --> pure
+  funcs --> pure
+  klass --> pure
+  pure --> l3
+  l3 --> parts
+  parts --> l4
+  l4 --> more
+  more -->|"是"| add
+  more -->|"否"| answered
+  add --> more
+  answered -->|"是"| l5
+  answered -->|"否"| askNext
+  askNext --> next
+  next -->|"改原型"| add
+  next -->|"停下"| noAns
+  l5 --> toCapture
+```
+
+### Logic 原型：终端版
+
+按 `LOGIC-TERMINAL.md` 画成。
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：Logic 原型，终端版"])
   l1["1. 写明问题：用一段话写出状态模型和<br/>要回答的问题，放在原型的 README 里<br/>或文件开头的注释里"]
   runtime{"2. 选语言：项目有<br/>明显在用的运行环境吗？"}
   host["用宿主项目在用的那一种；不加<br/>新的包管理器或运行环境"]
@@ -138,9 +201,7 @@ flowchart TD
   askNext[/"说清还差什么，问用户：<br/>改原型，还是停下？"/]
   next{"用户选哪个？"}
   noAns(["停止：不往正式代码里并东西；<br/>原型按规则 6 留档，记下问题<br/>和「没有结论」"])
-  start --> wrong
-  wrong -->|"是"| toUi
-  wrong -->|"否"| l1
+  start --> l1
   l1 --> runtime
   runtime -->|"是"| host
   runtime -->|"否"| askLang
@@ -176,9 +237,9 @@ flowchart TD
   l7 --> toCapture
 ```
 
-### Logic 原型：TUI 怎么运行
+### Logic 原型：终端版怎么运行
 
-按 `LOGIC.md` 的第 4 步画成。
+按 `LOGIC-TERMINAL.md` 的第 4 步画成。TUI 指在终端里运行的界面。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -326,7 +387,7 @@ flowchart TD
   r1["1. 从第一天起就是一次性的：放在靠近<br/>它将被使用的地方，起一个让人<br/>一看就知道是原型的名字"]
   route{"它是一次性的 UI 路由吗？"}
   convention["遵守项目的路由惯例；<br/>不要发明新的顶层结构"]
-  r2["2. 一条命令就能跑，用项目现有的<br/>task runner 支持的方式"]
+  r2["2. 一下就能打开：网页版双击；终端版<br/>和 UI 用项目现有的 task runner，<br/>一条命令就能跑"]
   db{"3. 问题明确<br/>涉及数据库吗？"}
   scratch["用一个临时数据库或本地文件，<br/>名字写明 PROTOTYPE, wipe me"]
   memory["不做持久化：状态放在内存里"]
@@ -400,7 +461,7 @@ flowchart TD
 
 ## Drawbacks
 
-补导的细节文件停在 fa460cb，上游之后的改动（如 6bcbcb0 改用 HTML 演示）不会自动跟进（ARD-F）。
+网页版的逻辑是 JavaScript，搬进别的语言要重写，所以留着终端版，多一份文件要维护（ARD-G）。
 用户说不提交时，原型只留在本地，没有分支可以找回，例如 2026-11-05 的原型页（QUES-C）。
 
 ## Risks and Mitigations
@@ -409,7 +470,7 @@ flowchart TD
 |---|---|
 | 原型代码被当成正式代码合进主分支 | 名字标明是原型；收尾时只把结论并入主分支（DSGN-D、DSGN-I） |
 | 原型用的临时数据被当真 | 默认不持久化；必须用数据库时，名字写明 wipe me（DSGN-F） |
-| 上游更新了 LOGIC.md、UI.md，本地不知道 | 文件头注明来源 commit fa460cb；仍没有同步机制（ARD-F） |
+| 上游更新了 LOGIC.md、UI.md，本地不知道 | 每周的检查会提醒（skill-builder 的 DSGN-F）；`LOGIC-TERMINAL.md` 上游已经没有，由我们自己维护 |
 
 ## Open Questions
 
@@ -440,3 +501,4 @@ flowchart TD
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | 开头的「内容没有改过」更正为：2026-12-25 加过本仓库自己的规则；Alternatives 写明只改 frontmatter 说的是导入时 |
+| 0.2.0 | 2026-12-27 | 逻辑原型默认做网页，终端版留给非 JavaScript 的项目：DSGN-B、DSGN-E 和 Flow（ARD-G） |

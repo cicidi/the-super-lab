@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # domain-modeling — 决策记录
@@ -18,12 +18,23 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-E | 2026-12-27 | 跟进原仓库：采用「泛词带上归属」和「定义里的术语加粗」；不改名 `GLOSSARY.md`，不删旧决定 |
 | ARD-A | 2026-08-02 | 和其他 skill 一起从 `import-skills/` 移到 `skills/domain-modeling/` |
 | ARD-B | 2026-08-02 | 正文和两个模板原样导入，只改 frontmatter，并写上原作者和原文链接 |
 | ARD-C | 2026-08-02 | 作为 wayfinder 的 interview 接口默认实现，和 grill-with-docs 搭配；用户可换成自己的实现 |
 | ARD-D | 2026-08-02 | 直接导入 Matt Pocock 的版本，不自己从头写 |
 
 ## Evidence Appendix
+
+### ARD-E
+
+**看过的版本。** mattpocock/skills 的 c00d7366。用户 2026-12-27 在会话 c6dbb676 里看过对比表后同意（「按建议改吧」）。
+
+**不改名。** 原仓库把 `CONTEXT.md` 改名 `GLOSSARY.md`。本仓库有 19 个文件用旧名，别的项目里也有已经写好的 `CONTEXT.md`，改名只带来搬迁，没有新的好处。
+
+**不删旧决定。** 原仓库改成决定变了就删掉旧的 ADR，靠 git 找回。SDD 要求旧决定划掉但留着，读的人才看得到为什么改。
+
+**Depends on:** ARD-B
 
 ### ARD-A
 
@@ -57,3 +68,4 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 |------|------|--------|
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的决策 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 ARD-E：跟进原仓库到 c00d7366 |

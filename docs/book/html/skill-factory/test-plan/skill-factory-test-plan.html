@@ -290,11 +290,26 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 </tr>
 </tbody></table></div>
 <p>这一次由 agent 用 <code>claude -p</code> 在一次性的仓库里跑，也由 agent 看结果。措辞检查只删了一句铺垫「值得注意的是」。</p>
+<p>逻辑原型选网页还是终端（prototype 的 <a class="id-ref" href="../features/prototype/design/prototype-design.html#DSGN-B">DSGN-B</a>），也由人看：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>场景</th>
+<th>预期</th>
+<th>结果</th>
+</tr></thead><tbody>
+<tr>
+<td id="TST-AD"><a id="tst-ad"></a><a class="id-ref" href="#TST-AD">TST-AD</a></td>
+<td>在一个 JavaScript 仓库和一个 Python 仓库里，各让 prototype 试同一个订单状态问题</td>
+<td>前者得到一个双击就能打开的网页，后者得到 Python 的终端程序</td>
+<td>通过 2026-12-27</td>
+</tr>
+</tbody></table></div>
+<p>由 agent 用 <code>claude -p</code> 跑。网页的 15 个按钮用 Playwright 都点过，没有报错；终端程序只确认了能启动、能响应付款键。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>先跑 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-G">TST-G</a> 和 <a class="id-ref" href="#TST-Y">TST-Y</a>，它们在本仓库里，几秒钟就能跑完。</li>
 <li>安装方式变了，或者移除、改名过 skill 时，更新安装前跑 <a class="id-ref" href="#TST-H">TST-H</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>，更新后跑 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-S">TST-S</a>。</li>
-<li>动过 <code>skill</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。</li>
+<li>动过 <code>skill</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。动过 prototype 时，跑 <a class="id-ref" href="#TST-AD">TST-AD</a>。</li>
 <li>合并之前看 <a class="id-ref" href="#TST-P">TST-P</a>；新增 skill 时看 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
@@ -363,7 +378,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a></td>
-<td><a class="id-ref" href="#TST-F">TST-F</a>；链上的交接：<a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a>；spec-write 的措辞检查：<a class="id-ref" href="#TST-AC">TST-AC</a></td>
+<td><a class="id-ref" href="#TST-F">TST-F</a>；链上的交接：<a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a>；spec-write 的措辞检查：<a class="id-ref" href="#TST-AC">TST-AC</a>；prototype：<a class="id-ref" href="#TST-AD">TST-AD</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-O">PRD-O</a></td>
@@ -498,6 +513,11 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#TST-AC">TST-AC</a>：spec-write 的措辞检查，跑过一次</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#TST-AD">TST-AD</a>：prototype 选网页还是终端，跑过一次</td>
 </tr>
 </tbody></table></div>
       </div>

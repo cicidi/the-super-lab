@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-27
 ---
 
 # wayfinder — 决策记录
@@ -18,6 +18,7 @@ skill-factory 层面的决策在 [parent decision history](../../../decision-his
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-N | 2026-12-27 | 跟进原仓库的四处：调研结论再和人讨论、按标签认类型、第二遍才写引用、结论写在指定标题下 |
 | ARD-M | 2026-12-12 | interview 默认改用 research 的访谈方法；investigate 接口改名 lookup；brief 类型 grilling 不改名；调研结果默认写到 feature 的 `raw/research/` |
 | ARD-L | 2026-11-24 | 流水线改指 spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd；spec 是文档，母工单由 spec-ticket 建 |
 | ARD-A | 2026-11-03 | wayfinder 导入不再是 spec-driven-development 的 sub-feature，归属 skill-factory |
@@ -33,6 +34,16 @@ skill-factory 层面的决策在 [parent decision history](../../../decision-his
 | ~~ARD-K~~ | ~~2026-08-02~~ | ~~把 wayfinder 的术语整体换成《绝命毒师》的词~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+### ARD-N
+
+**看过的版本。** mattpocock/skills 的 c00d7366。用户 2026-12-27 在会话 c6dbb676 里看过对比表后同意（「按建议改吧」）。
+
+**为什么讨论调研结论。** 调研由 agent 独自完成，没有人看过就当成决定，错了没人发现。
+
+**不采用。** 「工单只准带 `wayfinder:` 标签」：我们靠 `feature:` 和 `host:` 标签区分项目和机器。「调研结果放临时分支」：ARD-M 已定放在 `raw/research/`，结论写进评论。
+
+**Depends on:** ARD-J, ARD-M
 
 ### ARD-M
 
@@ -129,3 +140,4 @@ agent 为什么推荐 brief，会话记录已不在本机，属于 UNKNOWN。
 | — | 2026-12-12 | spec-review 后：ARD-M 补一句调研结论写进 brief；ARD-H 加一行后来的修改 |
 | — | 2026-12-14 | ARD-L 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 ARD-N：跟进原仓库到 c00d7366 |

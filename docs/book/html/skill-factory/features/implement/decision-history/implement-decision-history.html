@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-I">ARD-I</a></td>
+<td>2026-12-27</td>
+<td>跟进原仓库：给了工单引用就先读工单、报标题；不采用「先提交再审查」</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-H">ARD-H</a></td>
 <td>2026-12-05</td>
 <td>加一节 Ticket status，让 ticket 的状态跟着工作走：开工前认领，测试和审查过后标成完成，提前停下留交接</td>
@@ -81,6 +86,13 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-i"></a>
+<h4 id="ARD-I"><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
+<p><strong>看过的版本。</strong> mattpocock/skills 的 c00d7366。用户 2026-12-27 在会话 c6dbb676 里看过对比表后同意（「按建议改吧」）。</p>
+<p><strong>采用。</strong> 先读工单、报出标题，这样做错工单时用户一眼就能看出来。</p>
+<p><strong>不采用。</strong> 原仓库改成先提交、再审查、再补提交。用户要求交付前先审查（<a class="id-ref" href="#ARD-E">ARD-E</a>），而且工单的「完成」要写上审查过的 commit，所以保持先审查后提交。</p>
+<p><strong>同一天的后一版（a4351dd7）也不采用。</strong> 它只改了怎么调用原仓库自己的 <code>tdd</code>；我们已经换成 <code>auto-tdd</code>（<a class="id-ref" href="#ARD-F">ARD-F</a>），用不上。用户同意跳过。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-C">ARD-C</a>, <a class="id-ref" href="#ARD-E">ARD-E</a>, <a class="id-ref" href="#ARD-F">ARD-F</a></p>
 <a id="ard-h"></a>
 <h4 id="ARD-H"><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：spec-ticket 建好 ticket 之后，没有东西去更新这些 ticket，新会话看不出哪些已经做完（PR #7 的 Why 一段；需求是 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>）。 被否决的方案：UNKNOWN，PR #7 和提交说明都没有写。出处：commit f1ceaf5（PR #7，2026-12-05 合并）。 <strong>后来的修改。</strong> 第一版由 implement 自己按 tracker 的种类写状态；commit 4d23576 起改为调用 spec-ticket 的操作，并且开工前先接手（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）。现在的做法见 design 的 <a class="id-ref" href="../design/implement-design.html#DSGN-J">DSGN-J</a>。</p>
@@ -128,6 +140,16 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#ARD-I">ARD-I</a>：跟进原仓库到 c00d7366</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-I">ARD-I</a>：原仓库的 a4351dd7 看过，不采用</td>
 </tr>
 </tbody></table></div>
       </div>
