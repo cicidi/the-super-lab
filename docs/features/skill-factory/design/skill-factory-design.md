@@ -33,7 +33,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 ## Solution
 
 用一个 git 仓库做唯一的源头。
-创建、修改、导入都走同一个 `skill`。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
+创建、修改、导入都走同一个 `skill-builder`。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。
 
 ## User Stories
@@ -65,7 +65,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 
 ```mermaid
 flowchart LR
-  A["写或改 skill<br/>（用 skill 这个 skill）"] --> B["源仓库<br/>skills/、import-skills/ 和 personal-skills/"]
+  A["写或改 skill<br/>（用 skill-builder）"] --> B["源仓库<br/>skills/、import-skills/ 和 personal-skills/"]
   B --> C["检查<br/>check_skills.py"]
   C --> D["pull request<br/>合并进 master"]
   D --> E["walter-worker<br/>plugin 和脚本"]
@@ -110,11 +110,11 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 | 需求 | 设计条款 | 2026-12-13 做到了吗 |
 |---|---|---|
-| PRD-A 创建 | DSGN-AY、DSGN-M | 部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 `CONVENTIONS.md` 不在仓库里（QUES-A） |
+| PRD-A 创建 | DSGN-AY、DSGN-M | 部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 `CONVENTIONS.md` 已放回仓库（ARD-H） |
 | PRD-B 修改 | DSGN-AY、DSGN-M | 部分：会先看差异；不检查目标是否存在，接近重写时也不转去创建 |
 | PRD-C 导入 | DSGN-AY、DSGN-BB | 做到 |
 | PRD-D 退役 | DSGN-AY | 部分：没有命令，靠人做三步；没有 `archived/` 文件夹 |
-| PRD-E 格式 | DSGN-I、DSGN-J | 部分：9 个 skill 缺必备章节 |
+| PRD-E 格式 | DSGN-I、DSGN-J | 部分：11 个 skill 缺必备章节 |
 | PRD-F 命名 | DSGN-L | 做到 |
 | PRD-G 配置和隐私 | DSGN-BC | 部分：`check_skills.py` 查写死的用户目录；密钥和个人信息靠人看 |
 | PRD-H 可以整个搬走 | DSGN-K | 做到：`check_skills.py` 会报写死的本机路径 |
@@ -129,7 +129,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-Q 每个 skill 有 spec | DSGN-BA | 做到；每个 `SKILL.md` 用 `Spec:` 一行写明 spec 在哪（ARD-J） |
 | PRD-R 装进三个工具 | DSGN-AA | 做到；副本和源文件是否一致没有自动检查 |
 | PRD-S 归属边界 | DSGN-F | 做到 |
-| PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill` |
+| PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill-builder` |
 | PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
 | PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹 |
@@ -255,3 +255,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.2.1 | 2026-12-27 | DSGN-BB：每周检查导入的 skill 的来源 |
 | 0.3.0 | 2026-12-27 | Flow 一节恢复成每个 skill 都画全（SDD 的 ARD-EE） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.2 | 2026-12-27 | 用 `skill-builder` 现在的名字；PRD-A、PRD-E 两行更新到现状 |

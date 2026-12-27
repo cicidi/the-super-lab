@@ -1101,6 +1101,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>没有划掉、也没有定的。</strong> “质量门不过就挡住提交”和“正文不超过 150 行”（第 0093、0096、0105、0107、0108、0126 条）现在没有程序执行，但也没有人决定取消，见 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-D">QUES-D</a>。</p>
+<p><strong>后来的修改。</strong> 2026-12-25 由 agent 定：去掉 150 行限制，质量门是给 AI 看的清单（<a class="id-ref" href="../design/skill-factory-design.html#QUES-D">QUES-D</a>）。</p>
 <p><strong>旧全文在哪里。</strong> 重写前的最后一版在提交 <code>58d6a97</code>（它随 pull request 13 进入 master），例如 <code>git show 58d6a97:docs/features/skill-factory/design/skill-factory-design.md</code>。 devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计划和测试脚本，都只留在那里。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
 <p><strong>决策。</strong> 安装由 walter-worker 的安装脚本完成，取代插件市场和 git 插件。</p>
@@ -1115,7 +1116,7 @@
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p><strong>决策。</strong> doc-review 改名 spec-review，doc-organize 改名 spec-organize。</p>
 <p><strong>原因。</strong> 提交 <code>c44e983</code>（2026-11-04）把 SDD 相关的 skill 整理到一起。 从这时起，写文档的规则以 <a href="../../spec-driven-development/features/document-standard/design/document-standard-design.html">document-standard</a> 为准，不再由本 feature 规定。</p>
-<p><strong>后果。</strong> 早期决策里关于文档类型、文件命名和 state 文件的几条（第 0049 到 0055 条、第 0057 条、第 0068 条）现在归 SDD 管。其中明确不再成立的，在下面的表里划掉。</p>
+<p><strong>后果。</strong> 早期决策里关于文档类型、文件命名和 state 文件的几条（第 0049 到 0055 条、第 0057 条、第 0068 条）现在归 SDD 管。其中明确不再成立的，在上面的表里划掉。</p>
 <p><strong>否决的方案。</strong> UNKNOWN。提交里没有写。</p>
 <p>本条由 agent 于 2026-12-13 根据提交补记。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
@@ -1126,6 +1127,7 @@
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
 <p><strong>决策。</strong> 只留 skills/ 和 personal-skills/ 两个目录，名字不加前缀。</p>
 <p><strong>原因。</strong> 提交 <code>8d451059</code> 取消了单独的导入目录，提交 <code>93d4a4a</code>（2026-08-02）把其余 skill 都放进 <code>skills/</code>。 这个做法和用户当时的话不一致。用户 2026-08-02 说：&quot;the lab skill 都放到skills folder 里面 ， person-skills 单独放在root folder 下面， import-skills 也在root&quot;（会话 b682481a）。 <code>93d4a4a</code> 在一分钟以后提交，却把导入的 skill 也放进了 <code>skills/</code>，这是 agent 的做法，没有找到用户同意的记录。现状要不要接受，见 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-G">QUES-G</a>。</p>
+<p><strong>后来的修改。</strong> 用户 2026-12-13 确认要单独的目录，已经搬过去（<a href="#ard-g">ARD-G</a>）。</p>
 <p>前缀在 2026-07-02 的提交 <code>bc4d6cc</code> 里先从四个 skill 的名字里去掉，2026-08-02 合并以后全部去掉。</p>
 <p><strong>仍然成立的旧规则。</strong> 导入的 skill 保留原名（第 0011 条的后半句），并保留原作者和出处（第 0023 条的前半句）。现在靠 frontmatter 里的 <code>source_author</code> 和 <code>source_url</code> 区分导入的 skill（<a href="../features/skill-builder/decision-history/skill-builder-decision-history.html">skill-builder 的 ARD-B、ARD-J</a>）。</p>
 <p><strong>否决的方案。</strong> 三个平级目录加名字前缀（第 0022、0081、0082 条）。</p>
@@ -2762,6 +2764,11 @@
 <td>0.3.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-B">ARD-B</a>、<a class="id-ref" href="#ARD-F">ARD-F</a>：写明当时未定的两个问题后来怎么定的；<a class="id-ref" href="#ARD-E">ARD-E</a> 的“下面的表”改为“上面的表”</td>
 </tr>
 </tbody></table></div>
       </div>

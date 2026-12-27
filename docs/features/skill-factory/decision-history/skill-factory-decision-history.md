@@ -377,6 +377,8 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 
 **没有划掉、也没有定的。** “质量门不过就挡住提交”和“正文不超过 150 行”（第 0093、0096、0105、0107、0108、0126 条）现在没有程序执行，但也没有人决定取消，见 design 的 QUES-D。
 
+**后来的修改。** 2026-12-25 由 agent 定：去掉 150 行限制，质量门是给 AI 看的清单（QUES-D）。
+
 **旧全文在哪里。** 重写前的最后一版在提交 `58d6a97`（它随 pull request 13 进入 master），例如 `git show 58d6a97:docs/features/skill-factory/design/skill-factory-design.md`。
 devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计划和测试脚本，都只留在那里。
 
@@ -403,7 +405,7 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 **原因。** 提交 `c44e983`（2026-11-04）把 SDD 相关的 skill 整理到一起。
 从这时起，写文档的规则以 [document-standard](../../spec-driven-development/features/document-standard/design/document-standard-design.md) 为准，不再由本 feature 规定。
 
-**后果。** 早期决策里关于文档类型、文件命名和 state 文件的几条（第 0049 到 0055 条、第 0057 条、第 0068 条）现在归 SDD 管。其中明确不再成立的，在下面的表里划掉。
+**后果。** 早期决策里关于文档类型、文件命名和 state 文件的几条（第 0049 到 0055 条、第 0057 条、第 0068 条）现在归 SDD 管。其中明确不再成立的，在上面的表里划掉。
 
 **否决的方案。** UNKNOWN。提交里没有写。
 
@@ -427,6 +429,8 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 **原因。** 提交 `8d451059` 取消了单独的导入目录，提交 `93d4a4a`（2026-08-02）把其余 skill 都放进 `skills/`。
 这个做法和用户当时的话不一致。用户 2026-08-02 说："the lab skill 都放到skills folder 里面 ， person-skills 单独放在root folder 下面， import-skills 也在root"（会话 b682481a）。
 `93d4a4a` 在一分钟以后提交，却把导入的 skill 也放进了 `skills/`，这是 agent 的做法，没有找到用户同意的记录。现状要不要接受，见 design 的 QUES-G。
+
+**后来的修改。** 用户 2026-12-13 确认要单独的目录，已经搬过去（[ARD-G](#ard-g)）。
 
 前缀在 2026-07-02 的提交 `bc4d6cc` 里先从四个 skill 的名字里去掉，2026-08-02 合并以后全部去掉。
 
@@ -1728,3 +1732,4 @@ Date: 2026-09-25
 | 0.2.0 | 2026-12-26 | ARD-J 加一行后来的修改（SDD 的 ARD-DY） |
 | 0.3.0 | 2026-12-27 | ARD-J：流程图的规则照旧（SDD 的 ARD-EE） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.2 | 2026-12-27 | ARD-B、ARD-F：写明当时未定的两个问题后来怎么定的；ARD-E 的“下面的表”改为“上面的表” |

@@ -46,7 +46,7 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>好用的做法散落在各个项目和对话里，每次都要重新解释给 AI 听。 用户想把它们收成一份份 skill，放在一个地方：自己写的、从别人那里导入的、只给自己用的（2026-06-10，会话 ses_14b5b4b7）。 只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复，彼此的引用会指向不存在的名字，装好的副本也会和源文件不一样。</p>
 <h3 id="solution">Solution</h3>
-<p>用一个 git 仓库做唯一的源头。 创建、修改、导入都走同一个 <code>skill</code>。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。</p>
+<p>用一个 git 仓库做唯一的源头。 创建、修改、导入都走同一个 <code>skill-builder</code>。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。</p>
 <h3 id="user-stories">User Stories</h3>
 <p>见 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## User Stories</code> 一节。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
@@ -115,7 +115,7 @@
 </tr>
 </tbody></table></div>
 <pre class="mermaid">flowchart LR
-  A[&quot;写或改 skill&lt;br/&gt;（用 skill 这个 skill）&quot;] --&gt; B[&quot;源仓库&lt;br/&gt;skills/、import-skills/ 和 personal-skills/&quot;]
+  A[&quot;写或改 skill&lt;br/&gt;（用 skill-builder）&quot;] --&gt; B[&quot;源仓库&lt;br/&gt;skills/、import-skills/ 和 personal-skills/&quot;]
   B --&gt; C[&quot;检查&lt;br/&gt;check_skills.py&quot;]
   C --&gt; D[&quot;pull request&lt;br/&gt;合并进 master&quot;]
   D --&gt; E[&quot;walter-worker&lt;br/&gt;plugin 和脚本&quot;]
@@ -168,7 +168,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a> 创建</td>
 <td><a class="id-ref" href="#DSGN-AY">DSGN-AY</a>、<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-M">DSGN-M</a></td>
-<td>部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 不在仓库里（<a class="id-ref" href="#QUES-A">QUES-A</a>）</td>
+<td>部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 已放回仓库（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-B">PRD-B</a> 修改</td>
@@ -188,7 +188,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-E">PRD-E</a> 格式</td>
 <td><a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-I">DSGN-I</a>、<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a></td>
-<td>部分：9 个 skill 缺必备章节</td>
+<td>部分：11 个 skill 缺必备章节</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a> 命名</td>
@@ -263,7 +263,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-T">PRD-T</a> 自己造自己</td>
 <td><a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-C">DSGN-C</a></td>
-<td>做到：创建、修改、导入的流程就是 <code>skill</code></td>
+<td>做到：创建、修改、导入的流程就是 <code>skill-builder</code></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 收进常用的本地 skill</td>
@@ -655,6 +655,11 @@
 <td>0.3.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.2</td>
+<td>2026-12-27</td>
+<td>用 <code>skill-builder</code> 现在的名字；<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-E">PRD-E</a> 两行更新到现状</td>
 </tr>
 </tbody></table></div>
       </div>
