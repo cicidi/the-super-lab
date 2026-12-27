@@ -73,6 +73,8 @@ Create files lazily -- only when you have something to write. If no `CONTEXT.md`
 
 When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y -- which is it?"
 
+Until the user has answered, leave the definition in `CONTEXT.md` as it is, and add no term that rests on the new meaning. A word used differently is a question to settle, not the settled answer.
+
 ### Sharpen fuzzy language
 
 When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' -- do you mean the Customer or the User? Those are different things."
