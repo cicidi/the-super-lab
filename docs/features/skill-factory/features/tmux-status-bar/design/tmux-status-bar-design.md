@@ -19,7 +19,7 @@ last_verified: 2026-11-24
 
 ## Solution
 
-一个 personal skill，分四步：备份，在临时目录生成新文件，给用户看 diff，确认后写入并重新加载（PRD-H、ARD-M）。
+一个 personal skill，分四步：在临时目录生成新文件，备份，给用户看 diff，确认后写入并重新加载（PRD-H、ARD-M）。
 脚本每次刷新时输出当前窗格的路径，tmux 把它放在状态栏右侧。
 
 ## User Stories
@@ -29,15 +29,15 @@ last_verified: 2026-11-24
 
 ## Implementation Decisions
 
-skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐字照抄本机现行文件（ARD-M）。
-本仓库没有单独的脚本文件，也没有安装步骤；脚本只在 agent 执行 skill 时生成。
-脚本只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（ARD-M）。
+skill 有 SKILL.md 和 `propose.sh`。后者把两个拟用的文件写到临时目录，样式照本机现行文件（ARD-M）；没有安装步骤。
+以前由 agent 按文字描述手工替换旧段落；2026-12-26 用本机的配置一试，会删掉别的程序写在段落里的行，所以改成脚本。
+`status_info.sh` 只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（ARD-M）。
 
 ## Design
 
 **DSGN-A 触发。** 用户说"customize tmux""tmux bar""tmux status"等短语时使用（PRD-H）。zsh 提示符和 tmux 插件安装不用本 skill。
 
-**DSGN-B 右侧路径脚本。** tmux 把当前窗格路径作为参数传给 `status_info.sh`（PRD-K）。脚本不自己问 tmux：同时连着两个会话时，`tmux display-message` 给的是最近用过的那个，另一条状态栏就显示错的路径。家目录开头换成 `~`；取不到路径时输出 `~`（ARD-M）。
+**DSGN-B 右侧路径脚本。** tmux 把当前窗格路径作为参数传给 `status_info.sh`（PRD-K）。脚本不自己问 tmux：同时连着两个会话时，`tmux display-message` 给的是最近用过的那个，另一条状态栏就显示错的路径。家目录本身显示成 `~`，家目录开头换成 `~`；取不到路径时输出 `~`（ARD-M）。
 
 **DSGN-C 状态栏样式。** 单行，底色 `#102D46`（Benjamin Blue 的 Deep Ocean），文字 `#EAE7DD`（ARD-M）。
 右侧是黄色 📂 加白色路径，长度上限 200。
@@ -49,11 +49,15 @@ skill 只有一个 SKILL.md，脚本和状态栏段落全文写在文中，逐�
 副本名形如 `~/.tmux.conf.bak-YYYYmmdd-HHMMSS`（PRD-L、ARD-M）。
 
 **DSGN-F 先给用户看 diff。** 新文件先写到临时目录，再用 `diff -u` 和现有文件对比（PRD-L）。
-conf 的 diff 碰到状态栏以外的行时，什么都不写，告诉用户是哪些行，然后停下。
+conf 的 diff 去掉了状态栏设置以外的行、后面又没有再出现时，什么都不写，告诉用户是哪些行，然后停下。
 用户说"是"才写入；两份 diff 都为空就说明已是最新，直接结束（ARD-M）。
 
-**DSGN-G 只替换状态栏那一段。** 从 `# --- Status Bar` 起到最后一条状态栏设置为止，整段替换（ARD-M）。
+**DSGN-G 只替换状态栏的设置。** `propose.sh` 只换掉设置了新段落里那些选项的行，不管它们在哪里（ARD-M）。
+别的程序写在中间的行、加在状态栏后面的内容（`set -ag status-right`），以及 tmux-continuum 自动保存会话的调用都留着；`status-keys`、`status-position` 这类新段落不设的选项也不动。
+没有旧设置时，放在第一行加载插件的命令之前，没有插件就放在末尾。再跑一次结果不变。
 真彩色、鼠标、插件等其他行一律不动；写完用 `tmux source-file` 重新加载。
+
+**DSGN-I 让位给 walter-worker。** `~/.tmux.conf` 里有 walter-worker 的段落时，状态栏由它设置，样式相同；本 skill 什么都不写，告诉用户后停下。否则两份设置并存，后读的会盖掉 walter-worker 的。
 
 **DSGN-H 不再显示的字段。** 项目名（PRD-A）、分支（PRD-B）、git 状态（PRD-C）、feature（PRD-D）、创建时间（PRD-E）、字段名（PRD-F）、深灰底（PRD-G）都已去掉。
 worktree（PRD-I）和 AI 会话信息（PRD-J）也不加。依据是用户最新的要求 PRD-K（ARD-C、ARD-M）。
@@ -64,54 +68,41 @@ worktree（PRD-I）和 AI 会话信息（PRD-J）也不加。依据是用户最�
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
-### Step 1 和 Step 2：备份，写出拟用的文件
+### Step 1 和 Step 2：写出拟用的文件，备份
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：设置或恢复状态栏"])
-  hasConf{"Step 1：~/.tmux.conf 存在吗？"}
-  bakConf["把它复制为 ~/.tmux.conf.bak-TS<br/>（TS 是日期和时间）"]
-  hasScr{"~/.tmux/scripts/status_info.sh 存在吗？"}
-  bakScr["把它复制为同一文件夹里的<br/>status_info.sh.bak-TS"]
-  tell["把备份的路径告诉用户"]
-  tmp["Step 2：把拟用的文件写到临时目录<br/>（mktemp -d），不写到真实路径"]
-  scr["拟用的 status_info.sh：<br/>和 SKILL.md 里的脚本一字不差"]
-  conf{"~/.tmux.conf 存在吗？"}
+  tmp[["Step 1：运行 propose.sh，<br/>输出到临时目录（mktemp -d），<br/>不写到真实路径"]]
+  hasConf{"~/.tmux.conf 存在吗？"}
   alone["拟用的文件里<br/>只有状态栏这一段"]
-  marker{"文件里有一行<br/>Status Bar 注释吗？"}
-  range["替换从这一行开始，到它后面最后一行<br/>status、message-style、pane border style<br/>或 window-status 设置为止的范围"]
-  strip["删掉现有的每一行<br/>设置这些选项的内容"]
-  removed{"有删掉任何一行吗？"}
-  atFirst["把这一段插到<br/>第一个被删的行原来的位置"]
-  runShell{"文件里有 run-shell 行吗？"}
-  beforeRun["把这一段插到第一行 run-shell 之前<br/>（插件必须留在最后）"]
-  atEnd["把这一段插到文件末尾"]
+  ww{"文件里有 walter-worker<br/>的段落吗？"}
+  leave(["停止：什么都不写；告诉用户<br/>状态栏由 walter-worker 设置，<br/>用 ww setup 更新"])
+  old{"有哪一行设置了<br/>新段落里的选项吗？"}
+  swap["去掉这些行，把新段落放在第一行原来的位置；<br/>其他行原样保留，continuum 的<br/>自动保存调用搬进新段落"]
+  plugin{"有加载插件的行吗？"}
+  before["把新段落放在第一行加载插件的命令之前"]
+  atEnd["把新段落放到文件末尾"]
+  bak["Step 2：把两个现有的文件各复制一份，<br/>名字后面加 .bak-TS（TS 是日期和时间）"]
+  tell["把备份的路径告诉用户"]
   next(["转到：Step 3 和 Step 4"])
-  start --> hasConf
-  hasConf -->|"是"| bakConf
-  hasConf -->|"否"| hasScr
-  bakConf --> hasScr
-  hasScr -->|"是"| bakScr
-  hasScr -->|"否"| tell
-  bakScr --> tell
-  tell --> tmp
-  tmp --> scr
-  scr --> conf
-  conf -->|"否"| alone
-  conf -->|"是"| marker
-  marker -->|"是"| range
-  marker -->|"其他情况"| strip
-  strip --> removed
-  removed -->|"是"| atFirst
-  removed -->|"否"| runShell
-  runShell -->|"是"| beforeRun
-  runShell -->|"否"| atEnd
-  alone --> next
-  range --> next
-  atFirst --> next
-  beforeRun --> next
-  atEnd --> next
+  start --> tmp
+  tmp --> hasConf
+  hasConf -->|"否"| alone
+  hasConf -->|"是"| ww
+  ww -->|"是"| leave
+  ww -->|"否"| old
+  old -->|"是"| swap
+  old -->|"否"| plugin
+  plugin -->|"是"| before
+  plugin -->|"否"| atEnd
+  alone --> bak
+  swap --> bak
+  before --> bak
+  atEnd --> bak
+  bak --> tell
+  tell --> next
 ```
 
 ### Step 3 和 Step 4：给用户看 diff，写入并重新加载
@@ -121,7 +112,7 @@ flowchart TD
 flowchart TD
   start(["开始：Step 3 和 Step 4"])
   show["Step 3：对两个文件各运行 diff -u，<br/>把两份 diff（或新文件）给用户看"]
-  only{"conf 的 diff 里<br/>只有状态栏相关的行吗？"}
+  only{"conf 的 diff 里去掉的行，<br/>都是状态栏的设置，<br/>或者在后面又出现吗？"}
   empty{"两份 diff 都是空的吗？"}
   upToDate(["停止：告诉用户状态栏已经是最新的"])
   ask[/"问：Apply these changes?"/]
@@ -199,20 +190,23 @@ flowchart TD
   get["读第一个参数：tmux 传来的<br/>pane_current_path"]
   none{"路径是空的吗？"}
   tilde(["结束：打印 ~"])
+  isHome{"路径就是 home 目录吗？"}
   home{"路径是以 home 目录<br/>开头的吗？"}
   short(["结束：打印 ~/ 加上路径的其余部分"])
   full(["结束：原样打印路径"])
   start --> get
   get --> none
   none -->|"是"| tilde
-  none -->|"否"| home
+  none -->|"否"| isHome
+  isHome -->|"是"| tilde
+  isHome -->|"否"| home
   home -->|"是"| short
   home -->|"否"| full
 ```
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集，`personal-skills/tmux-status-bar/` 下只有 SKILL.md 一个文件。
+`tests/test_tmux_status_bar.py` 测 `propose.sh`：换掉哪些行、留下哪些行、再跑一次不变、路径怎么显示，有 tmux 时还让它读一遍。agent 怎么照 SKILL.md 做没有自动测试。
 2026-11-24 核对过：SKILL.md 里的脚本和状态栏段落与本机文件逐字一致，`diff` 没有输出（ARD-M）。
 验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度，再按不对的那一项处理。
 
@@ -274,3 +268,4 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | — | 2026-12-25 | 补上 Flow 里没有写的分支：diff 碰到别的行就停下，Fallback 三项检查之后怎么做；由 agent 按用户「别再问我了」定，SKILL.md 跟着改。六个问题早已由 ARD-M 回答，答案前标上「已定」 |
 | — | 2026-12-26 | DSGN-B：路径改由 tmux 传参（skill-factory 的 ARD-O） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | DSGN-G、新的 DSGN-I 和图：旧段落由 `propose.sh` 替换，不再删掉别的程序的行；有 walter-worker 的段落时让位。DSGN-B：家目录显示成 `~` |

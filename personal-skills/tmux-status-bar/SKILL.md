@@ -57,7 +57,28 @@ Spec: `docs/features/skill-factory/features/tmux-status-bar/design/tmux-status-b
 
 ## Process
 
-### Step 1: Back up
+### Step 1: Build the new files in a temp directory
+
+```sh
+TMP=$(mktemp -d)
+sh "${CLAUDE_PLUGIN_ROOT}/tmux-status-bar/propose.sh" "$TMP"
+```
+
+`${CLAUDE_PLUGIN_ROOT}` is the root of the personal skills plugin; when it is not
+filled in, use `propose.sh` next to this file. The script writes `tmux.conf` and
+`status_info.sh` to `$TMP` and changes nothing else.
+
+- It replaces only the lines that set an option of its block, wherever they stand.
+  All other lines stay in their order, also those that other programs put between
+  them or add to the bar (`set -ag status-right`), and the call of tmux-continuum
+  that saves the sessions.
+- Without old lines, the block goes before the first line that loads a plugin,
+  else to the end.
+- Exit code 3: walter-worker sets the bar on this machine, with the same look. Tell
+  the user so, and that `ww setup` renews it and own settings go below its block in
+  `~/.tmux.conf`. Write nothing and stop.
+
+### Step 2: Back up
 
 ```sh
 TS=$(date +%Y%m%d-%H%M%S)
@@ -68,66 +89,6 @@ TS=$(date +%Y%m%d-%H%M%S)
 
 Tell the user the backup paths.
 
-### Step 2: Build the new files in a temp directory
-
-Write the proposed files to a temp directory (`mktemp -d`), not to their
-real paths yet.
-
-**Proposed `status_info.sh`** — exactly this:
-
-```sh
-#!/bin/sh
-# Simple status: current folder path only
-
-# tmux passes the path of the pane this bar belongs to
-PANE_PATH=$1
-
-if [ -z "$PANE_PATH" ]; then
-  echo "~"
-  exit 0
-fi
-
-HOME_PFX="$HOME/"
-case "$PANE_PATH" in
-  "$HOME_PFX"*) echo "~/${PANE_PATH#$HOME_PFX}" ;;
-  *) echo "$PANE_PATH" ;;
-esac
-```
-
-**Proposed `~/.tmux.conf`** — a copy of the current file where only the
-status-bar block is swapped for this block:
-
-```
-# --- Status Bar (single-line, folder path only) ---
-set -g status on
-set -g status-style 'bg=#102D46,fg=#EAE7DD'
-set -g message-style 'bg=#F2C94C,fg=#102D46'
-set -g pane-border-style 'fg=#30506B'
-set -g pane-active-border-style 'fg=#F2C94C'
-
-set -g status-left-length 40
-set -g status-left "#[fg=#F2C94C]#{session_name} #[fg=#5F8D4E]● "
-
-set -g status-right-length 200
-set -g status-right "#[fg=#F2C94C]📂 #[fg=brightwhite]#(~/.tmux/scripts/status_info.sh #{q:pane_current_path}) "
-
-setw -g window-status-current-style 'fg=#102D46,bg=#F2C94C,bold'
-setw -g window-status-current-format ' #I:#W#F '
-setw -g window-status-style 'fg=#8EA2AF,bg=#102D46'
-setw -g window-status-format ' #I:#W#F '
-```
-
-How to find the old block:
-
-- If the file has a `# --- Status Bar` line, the old block runs from that
-  line through the last `status*`, `message-style`, `pane-*border-style`
-  or `window-status*` line that follows it. Replace that range.
-- Otherwise, remove each existing line that sets one of those options, and
-  insert the block where the first removed line was. If there was none,
-  insert it before the first `run-shell` line (plugins must stay last), or
-  at the end of the file.
-- If `~/.tmux.conf` does not exist, the proposed file is the block alone.
-
 ### Step 3: Show the diff and ask
 
 ```sh
@@ -135,8 +96,9 @@ diff -u ~/.tmux.conf "$TMP/tmux.conf"
 diff -u ~/.tmux/scripts/status_info.sh "$TMP/status_info.sh"
 ```
 
-Show both diffs (or "new file") to the user. Check that the conf diff only
-touches status-bar lines. If it touches any other line, write nothing, tell the
+Show both diffs (or "new file") to the user. Check that every line
+the conf diff takes out sets a status-bar option, or comes back further down. If
+another line is lost, write nothing, tell the
 user which lines those are, and stop. If both diffs are empty, say the bar is already
 up to date and stop. Otherwise ask: "Apply these changes?" Stop here and
 change nothing if the user does not say yes.
@@ -150,6 +112,9 @@ chmod +x ~/.tmux/scripts/status_info.sh
 cp "$TMP/tmux.conf" ~/.tmux.conf
 tmux source-file ~/.tmux.conf
 ```
+
+When no tmux server runs, `source-file` fails; tell the user that the bar appears at
+the next start of tmux.
 
 To undo, copy the `.bak-$TS` files back and run `tmux source-file` again.
 
