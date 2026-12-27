@@ -70,8 +70,12 @@ The following tools are used and should be available:
 
 ### Step 1: Extract video ID
 
-Parse the YouTube URL to get the video ID (the `v=` parameter or
-the path in shortened URLs like `youtu.be/VIDEO_ID`).
+Parse the YouTube URL to get the video ID: the `v=` parameter, or the path after
+`youtu.be/`, `/live/`, `/shorts/` or `/embed/`. A link to a playlist without a video
+ID: ask the user which video.
+
+Use `https://www.youtube.com/watch?v=<video_id>` in every command below, never the
+user's link: with a `list=` in it, yt-dlp downloads the whole playlist.
 
 ### Step 2: Extract metadata and comments
 
@@ -81,6 +85,15 @@ Use the Playwright browser to open the video page and extract:
 - View count and upload date
 - Full video description (including timestamps)
 - Top comments (sorted by relevance, top 20-30)
+
+Get the length, in seconds, and apply the 1-hour and 2-hour rules of the Quality Gates
+before Step 3:
+
+```bash
+yt-dlp --skip-download --print "%(duration)s %(live_status)s" "https://www.youtube.com/watch?v=<video_id>"
+```
+
+`is_live` or `is_upcoming`: stop, and tell the user to come back when the stream has ended.
 
 This data is used in two ways:
 - **Tier 3 fallback**: if all transcription fails, summarize from
@@ -115,7 +128,7 @@ If no captions available, download audio and transcribe:
 
 1. Download audio using yt-dlp:
    ```
-   yt-dlp -x --audio-format mp3 -o "/tmp/yt_audio_%(id)s.%(ext)s" <URL>
+   yt-dlp -x --audio-format mp3 -o "/tmp/yt_audio_%(id)s.%(ext)s" "https://www.youtube.com/watch?v=<video_id>"
    ```
 
 2. Transcribe with Whisper (uses GPU if available):
@@ -123,6 +136,8 @@ If no captions available, download audio and transcribe:
    import whisper
    model = whisper.load_model("base")
    result = model.transcribe(f"/tmp/yt_audio_{video_id}.mp3")
+   transcript = "\n".join(f"[{int(s['start']) // 60}:{int(s['start']) % 60:02d}] {s['text'].strip()}"
+                          for s in result["segments"])
    ```
 
 #### Tier 2b — Screenshots + OCR (burned-in subtitles)
@@ -131,19 +146,23 @@ Some videos have hardcoded subtitles or important on-screen text:
 
 1. Download the video (720p is enough for OCR) and extract frames at intervals:
    ```
-   yt-dlp -f "bv*[height<=720][ext=mp4]/b[ext=mp4]" -o "/tmp/yt_video_%(id)s.mp4" <URL>
+   yt-dlp -f "bv*[height<=720][ext=mp4]/b[ext=mp4]" -o "/tmp/yt_video_%(id)s.mp4" "https://www.youtube.com/watch?v=<video_id>"
    mkdir -p /tmp/yt_frames_<video_id>
-   ffmpeg -i /tmp/yt_video_<video_id>.mp4 -vf "fps=1/10" -q:v 2 \
+   ffmpeg -nostdin -i /tmp/yt_video_<video_id>.mp4 -vf "fps=1/10" -q:v 2 \
      /tmp/yt_frames_<video_id>/frame_%04d.jpg
    ```
 
 2. Run OCR on each frame:
    ```python
+   import glob
    import easyocr
-   reader = easyocr.Reader(['ch_sim', 'en'], gpu=True)
-   for img in sorted(frames):
-       result = reader.readtext(img)
-       text = " ".join([item[1] for item in result])
+   reader = easyocr.Reader(['ch_sim', 'en'])  # uses the GPU when PyTorch can
+   lines, last = [], ""
+   for n, img in enumerate(sorted(glob.glob(f"/tmp/yt_frames_{video_id}/*.jpg"))):
+       text = " ".join(item[1] for item in reader.readtext(img))
+       if text and text != last:  # one frame every 10 seconds
+           lines.append(f"[{n * 10 // 60}:{n * 10 % 60:02d}] {text}")
+       last = text
    ```
 
 3. Merge with Whisper output when both available.
@@ -245,7 +264,7 @@ step (Step 4) always runs after Tier 1, 2a or 2b to clean up errors.
 - MUST run transcript refinement after Tier 1 or any Tier 2 transcription
 - MUST report which tier(s) were used in the output
 - MUST handle Chinese and English content
-- MUST clean up temp files (audio, frames) after processing, but never the saved transcript
+- MUST clean up temp files (audio, video, frames) after processing, but never the saved transcript
 - MUST warn user before processing videos over 1 hour, and wait for the user to confirm
   when the video is over 2 hours
 - MUST save the corrected transcript to a file and give the user its full path
@@ -258,6 +277,6 @@ step (Step 4) always runs after Tier 1, 2a or 2b to clean up errors.
 - Do NOT run OCR on every frame — sample at reasonable intervals
 - Do NOT process videos over 2 hours without user confirmation
 - Do NOT fabricate information in the transcript during refinement
-- Do NOT keep downloaded audio or frame files after processing
+- Do NOT keep downloaded audio, video or frame files after processing
 - Do NOT attempt Tier 2b unless one of its conditions under Tier Selection
   Heuristic is true

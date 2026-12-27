@@ -41,18 +41,21 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。
 超过 2 小时的视频，用户确认后才处理（PRD-K、QUES-H）。
 
-**DSGN-B 取视频 id。** 从链接的 `v=` 参数或 `youtu.be/` 短链路径里取出视频 id（Step 1）。
+**DSGN-B 取视频 id。** 从链接的 `v=` 参数，或 `youtu.be/`、`/live/`、`/shorts/`、`/embed/` 后面的路径里取出视频 id（Step 1）。
+之后的命令都用 `https://www.youtube.com/watch?v=<id>`，不用原链接：带 `list=` 的链接会让 yt-dlp 下载整个播放列表（2026-12-26 实测一条是 182 个视频）。
+只有播放列表、没有视频 id 时，问用户要哪一个。
 
 **DSGN-C 抓元数据和评论。** 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。
+时长用 yt-dlp 取，1 小时和 2 小时两条线按它判断（DSGN-K）；还在直播的视频没有时长，告诉用户等直播结束。
 这些信息有两个用途：第三层兜底，以及精校时的上下文（PRD-E、PRD-F）。
 
 **DSGN-D 第一层：字幕接口。** 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（PRD-C）。先列出这条视频有哪些语言的字幕，把原声语言排在最前再取：有自动生成的字幕时以它的语言为准，没有时按第 2 步的标题和描述判断；不给语言时接口只找英文，中文视频会被误判成没有字幕。
 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（QUES-I）。
 
-**DSGN-E 第二层 a：音频加 Whisper。** 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 `base` 模型转写，有显卡就用显卡（PRD-C、PRD-D）。
+**DSGN-E 第二层 a：音频加 Whisper。** 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 `base` 模型转写，有显卡就用显卡（PRD-C、PRD-D）。文字稿逐段带上时间戳。
 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（PRD-H）。
 
-**DSGN-F 第二层 b：截图加 OCR。** 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（PRD-D、PRD-H）。
+**DSGN-F 第二层 b：截图加 OCR。** 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（PRD-D、PRD-H）。每一帧的文字都留下，带上时间；和上一帧相同的不重复记。
 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（QUES-J）。
 
 **DSGN-G 第三层：只用元数据。** 前面都失败时，只用 DSGN-C 抓到的信息写总结，不出文字稿（PRD-E）。
@@ -92,6 +95,8 @@ flowchart TD
   form{"URL 是哪种形式？"}
   vParam["取 v= 参数"]
   short["取路径部分"]
+  askWhich[/"没有视频 ID：问用户<br/>要列表里的哪一个"/]
+  dur[["用 yt-dlp 取时长，<br/>按「视频时长规则」判断"]]
   s2[["Step 2：用 Playwright 浏览器打开视频页面；<br/>取出标题、频道名、订阅数、播放量、<br/>上传日期、完整描述，以及按相关度<br/>排在最前的 20-30 条评论"]]
   use["这些数据供 Tier 3 退路和文字稿精校使用；<br/>MUST 在精校这一步之前取到"]
   t1[["Step 3，Tier 1：用 youtube-transcript-api<br/>取字幕；MUST 先试这一步，<br/>再试任何下载的办法"]]
@@ -103,10 +108,13 @@ flowchart TD
   start --> s1
   s1 --> form
   form -->|"带 v= 参数"| vParam
-  form -->|"短链接，例如<br/>youtu.be/VIDEO_ID"| short
+  form -->|"路径里带 ID：youtu.be、<br/>live、shorts、embed"| short
+  form -->|"只有播放列表"| askWhich
+  askWhich --> s1
   vParam --> s2
   short --> s2
-  s2 --> use
+  s2 --> dur
+  dur --> use
   use --> t1
   t1 --> ok
   ok -->|"是"| join
@@ -208,7 +216,9 @@ flowchart TD
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：处理一个视频之前"])
+  start(["开始：Step 2 取到时长之后"])
+  live{"还在直播，<br/>没有时长吗？"}
+  wait(["停止：告诉用户等直播结束"])
   h1{"视频超过 1 小时吗？"}
   warn[/"处理之前先提醒用户"/]
   h2{"视频超过 2 小时吗？"}
@@ -216,7 +226,9 @@ flowchart TD
   conf{"用户确认了吗？"}
   go(["结束：处理这个视频"])
   stop(["停止：不要处理这个视频"])
-  start --> h1
+  start --> live
+  live -->|"是"| wait
+  live -->|"否"| h1
   h1 -->|"是"| warn
   h1 -->|"否"| go
   warn --> h2
@@ -296,3 +308,4 @@ Whisper 的 `base` 模型固定写死，中文准确率有限；兄弟 skill tra
 | — | 2026-12-26 | DSGN-D：先列语言再取字幕（skill-factory 的 ARD-O） |
 | — | 2026-12-26 | DSGN-A、DSGN-K 引用新的 PRD-K |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | DSGN-B、C、E、F 和图：只下载这一个视频；先取时长；Whisper 和 OCR 的文字带时间戳，OCR 不再只留最后一帧 |

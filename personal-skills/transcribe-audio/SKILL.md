@@ -39,9 +39,9 @@ Spec: `docs/features/skill-factory/features/transcribe-audio/design/transcribe-a
 
 ## Example Spectrum
 
-- **Lite:** `whisper recording.m4a --model tiny --output_format txt --output_dir .` → quick rough transcript, under 1 minute on GPU
-- **Standard:** `whisper podcast.m4a --model medium --language en --output_format txt --output_dir ./transcripts/` → accurate transcript for clear English audio
-- **Full:** extract audio from `interview.mp4` via ffmpeg → `whisper audio.mp3 --model large --language zh --output_format srt --output_dir ./output/` → Chinese subtitles with timestamps
+- **Lite:** `recording.m4a` with `--model tiny` → quick rough transcript, under 1 minute on GPU
+- **Standard:** `podcast.m4a` with `--model medium --language en` → accurate transcript for clear English audio
+- **Full:** extract audio from `interview.mp4` via ffmpeg → `--model large --language zh`, give the user the srt file → Chinese subtitles with timestamps
 
 ---
 
@@ -49,11 +49,17 @@ Spec: `docs/features/skill-factory/features/transcribe-audio/design/transcribe-a
 
 ### Step 0: GPU check
 
-Confirm GPU is available before running. Whisper on CPU is 5-10× slower.
+Whisper on CPU is 5-10× slower. Ask the PyTorch that Whisper runs with, not only the driver:
 
 ```bash
-nvidia-smi 2>/dev/null | grep "Driver Version" || echo "No GPU detected — will be slow, use --model base (or tiny for a quick preview)"
+sh -c "$(head -1 "$(command -v whisper)" | cut -c3-) -c 'import torch; print(torch.cuda.is_available())'"
+nvidia-smi --query-gpu=name,memory.free --format=csv,noheader
 ```
+
+- `True`: use the GPU, with a model that fits in the free memory (table in Step 2).
+- `False`: warn that it will be slow, and use `--model base` (or `tiny` for a quick preview).
+  When `nvidia-smi` does show a card, say that PyTorch is a build without GPU support;
+  installing another build needs the user's consent.
 
 ### Step 1: Handle input
 
@@ -61,11 +67,11 @@ nvidia-smi 2>/dev/null | grep "Driver Version" || echo "No GPU detected — will
 1. If input is a video file (mp4, mkv), a webm file (with or without video), or any format not listed in item 2, extract audio first. Name the temporary file after the full input name, so that files in a batch do not overwrite each other:
    ```bash
    tmp=$(mktemp -d)   # once per run
-   ffmpeg -i "$input" -vn -acodec libmp3lame -q:a 2 "$tmp/$(basename "$input").mp3"
+   ffmpeg -nostdin -i "$input" -vn -acodec libmp3lame -q:a 2 "$tmp/$(basename "$input").mp3"
    ```
    Then transcribe the extracted audio.
 2. If input is m4a/mp3/wav, pass directly to Whisper.
-3. For batch (multiple files), loop with a simple bash script. If two inputs would produce the same transcript name (`a.m4a` and `a.mp3` both give `a.txt`), give each its own output folder.
+3. For batch (multiple files), loop with a simple bash script. Keep `-nostdin`: without it ffmpeg eats the list of files that a `while read` loop reads, and files are skipped.
 
 **Output:** confirmed audio file ready for transcription.
 
@@ -76,12 +82,16 @@ nvidia-smi 2>/dev/null | grep "Driver Version" || echo "No GPU detected — will
 Run local Whisper CLI:
 
 ```bash
-whisper <audio-file> \
+whisper "$audio" \
   --model <model> \
-  --output_format txt \
-  --output_dir <output-dir> \
+  --output_format all \
+  --output_dir "$tmp/out/$(basename "$input")" \
   --language <lang>          # optional, auto-detect if omitted
 ```
+
+Never point `--output_dir` at the user's folder: Whisper overwrites a file of the same
+name there without a word. Judge success by the files in that folder, not by the exit
+code, which is 0 even when Whisper printed `Skipping ...` for a file it could not read.
 
 **Model selection:**
 
@@ -98,14 +108,14 @@ Default with a GPU, by language: `large` for Chinese or mixed-language audio; `m
 
 The table is a reference. Choose from it instead of the default only when the user states a speed or accuracy need. If `turbo` is not installed, use `medium`.
 
-**Output formats:**
+**What to give the user** (Step 4), `txt` unless they need another:
 
-| Flag | Output | Use case |
+| File | Output | Use case |
 |------|--------|----------|
-| `--output_format txt` | Plain text | Reading, searching |
-| `--output_format srt` | Subtitles with timestamps | Video captions |
-| `--output_format tsv` | Tab-separated with timestamps | Programmatic processing |
-| `--output_format all` | All formats | Full coverage |
+| `.txt` | Plain text | Reading, searching |
+| `.srt` | Subtitles with timestamps | Video captions |
+| `.tsv` | Tab-separated with timestamps | Programmatic processing |
+| all of them | All formats | Full coverage |
 
 ### Step 3: Clean up transcript
 
@@ -116,7 +126,10 @@ Whisper's raw output may have artifacts:
 
 ### Step 4: Present
 
-Write transcript to output. Present:
+Save the cleaned transcript in the output folder, by default the folder of the input
+file, under the name of the input file (`talk.m4a` gives `talk.txt`). If a file of that name exists, add a number to the name; never overwrite it.
+Remove `$tmp` when all is saved. Present:
+- Full path of each saved file
 - Word count, estimated reading time
 - Language detected
 - First 10 lines as preview

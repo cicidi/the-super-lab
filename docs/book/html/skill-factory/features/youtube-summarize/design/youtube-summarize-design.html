@@ -46,11 +46,11 @@
 <p>整个流程写在一份 SKILL.md 里，没有附带脚本；代码片段由运行 skill 的 agent 照着执行。 Whisper 是 OpenAI 开源的语音识别模型；OCR（光学字符识别）指从图片里认出文字。 EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音视频的命令行工具。 兄弟 skill <a href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a> 创建时，agent 读过本 skill 的结构作为参考（会话 b1cdd2d6，2026-07-18）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发和范围。</strong> 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。 超过 2 小时的视频，用户确认后才处理（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="#QUES-H">QUES-H</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 取视频 id。</strong> 从链接的 <code>v=</code> 参数或 <code>youtu.be/</code> 短链路径里取出视频 id（Step 1）。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 取视频 id。</strong> 从链接的 <code>v=</code> 参数，或 <code>youtu.be/</code>、<code>/live/</code>、<code>/shorts/</code>、<code>/embed/</code> 后面的路径里取出视频 id（Step 1）。 之后的命令都用 <code>https://www.youtube.com/watch?v=&lt;id&gt;</code>，不用原链接：带 <code>list=</code> 的链接会让 yt-dlp 下载整个播放列表（2026-12-26 实测一条是 182 个视频）。 只有播放列表、没有视频 id 时，问用户要哪一个。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 时长用 yt-dlp 取，1 小时和 2 小时两条线按它判断（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）；还在直播的视频没有时长，告诉用户等直播结束。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一层：字幕接口。</strong> 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>）。先列出这条视频有哪些语言的字幕，把原声语言排在最前再取：有自动生成的字幕时以它的语言为准，没有时按第 2 步的标题和描述判断；不给语言时接口只找英文，中文视频会被误判成没有字幕。 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 第二层 a：音频加 Whisper。</strong> 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 <code>base</code> 模型转写，有显卡就用显卡（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 第二层 a：音频加 Whisper。</strong> 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 <code>base</code> 模型转写，有显卡就用显卡（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。文字稿逐段带上时间戳。 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。每一帧的文字都留下，带上时间；和上一帧相同的不重复记。 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 第三层：只用元数据。</strong> 前面都失败时，只用 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓到的信息写总结，不出文字稿（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 精校。</strong> 把原始转写、标题、描述、评论、频道主题一起交给 LLM，要求按上下文改正听错的术语（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 规则：不改说话人的观点；不加原文没有的内容；拿不准的改动用方括号标出；保留时间戳；输出纯文本。 第一层和第二层的结果都必须经过这一步，原始输出不能当最终文字稿（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 结构化总结。</strong> 从精校后的文字稿（第三层时从元数据）写出五块：一句话核心观点、3 到 7 条要点、目标观众、可操作建议、值得引用的话或数据（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。</p>
@@ -69,6 +69,8 @@ flowchart TD
   form{&quot;URL 是哪种形式？&quot;}
   vParam[&quot;取 v= 参数&quot;]
   short[&quot;取路径部分&quot;]
+  askWhich[/&quot;没有视频 ID：问用户&lt;br/&gt;要列表里的哪一个&quot;/]
+  dur[[&quot;用 yt-dlp 取时长，&lt;br/&gt;按「视频时长规则」判断&quot;]]
   s2[[&quot;Step 2：用 Playwright 浏览器打开视频页面；&lt;br/&gt;取出标题、频道名、订阅数、播放量、&lt;br/&gt;上传日期、完整描述，以及按相关度&lt;br/&gt;排在最前的 20-30 条评论&quot;]]
   use[&quot;这些数据供 Tier 3 退路和文字稿精校使用；&lt;br/&gt;MUST 在精校这一步之前取到&quot;]
   t1[[&quot;Step 3，Tier 1：用 youtube-transcript-api&lt;br/&gt;取字幕；MUST 先试这一步，&lt;br/&gt;再试任何下载的办法&quot;]]
@@ -80,10 +82,13 @@ flowchart TD
   start --&gt; s1
   s1 --&gt; form
   form --&gt;|&quot;带 v= 参数&quot;| vParam
-  form --&gt;|&quot;短链接，例如&lt;br/&gt;youtu.be/VIDEO_ID&quot;| short
+  form --&gt;|&quot;路径里带 ID：youtu.be、&lt;br/&gt;live、shorts、embed&quot;| short
+  form --&gt;|&quot;只有播放列表&quot;| askWhich
+  askWhich --&gt; s1
   vParam --&gt; s2
   short --&gt; s2
-  s2 --&gt; use
+  s2 --&gt; dur
+  dur --&gt; use
   use --&gt; t1
   t1 --&gt; ok
   ok --&gt;|&quot;是&quot;| join
@@ -173,7 +178,9 @@ flowchart TD
 <h4 id="视频时长规则">视频时长规则</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：处理一个视频之前&quot;])
+  start([&quot;开始：Step 2 取到时长之后&quot;])
+  live{&quot;还在直播，&lt;br/&gt;没有时长吗？&quot;}
+  wait([&quot;停止：告诉用户等直播结束&quot;])
   h1{&quot;视频超过 1 小时吗？&quot;}
   warn[/&quot;处理之前先提醒用户&quot;/]
   h2{&quot;视频超过 2 小时吗？&quot;}
@@ -181,7 +188,9 @@ flowchart TD
   conf{&quot;用户确认了吗？&quot;}
   go([&quot;结束：处理这个视频&quot;])
   stop([&quot;停止：不要处理这个视频&quot;])
-  start --&gt; h1
+  start --&gt; live
+  live --&gt;|&quot;是&quot;| wait
+  live --&gt;|&quot;否&quot;| h1
   h1 --&gt;|&quot;是&quot;| warn
   h1 --&gt;|&quot;否&quot;| go
   warn --&gt; h2
@@ -353,6 +362,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、C、E、F 和图：只下载这一个视频；先取时长；Whisper 和 OCR 的文字带时间戳，OCR 不再只留最后一帧</td>
 </tr>
 </tbody></table></div>
       </div>
