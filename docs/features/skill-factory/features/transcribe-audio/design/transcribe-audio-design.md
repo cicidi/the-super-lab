@@ -39,28 +39,30 @@ Whisper 首次运行会把模型下载到本机缓存，之后离线可用（ope
 
 ## Design
 
-**DSGN-A 先查显卡。** 用 `nvidia-smi` 查有没有 NVIDIA 显卡（PRD-C）。
-没有时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 `base`；只想快速看一眼时用 `tiny`（QUES-F）。
+**DSGN-A 先查显卡。** 问 Whisper 自己用的 PyTorch 能不能用显卡，再用 `nvidia-smi` 看显卡和空闲显存（PRD-C）。只看 `nvidia-smi` 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）；这时告诉用户，换成显卡版要用户同意。
+用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 `base`；只想快速看一眼时用 `tiny`（QUES-F）。
 
 **DSGN-B 处理输入。** 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（PRD-A）。
 临时文件用原文件的全名加 `.mp3`，放在每次新建的临时文件夹里，批量时不会互相覆盖（QUES-D）。
-m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理。
+m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理；循环里的 ffmpeg 要带 `-nostdin`，否则它会吃掉文件清单，漏转文件（2026-12-26 实测）。
 没有 ffmpeg 时，请用户自己先把音频抽出来。
 文件不存在、读不了或没有音轨时，说出文件名和原因，不转这个文件；批量时其余文件照常转。
-两个文件会写出同名文字稿时，给它们各用一个输出文件夹。
+每个文件的原始输出放在临时文件夹里各自的子文件夹，同名文件不会混在一起。
 
 **DSGN-C 转写并选模型。** 命令是 `whisper <文件> --model <模型> --output_format <格式> --output_dir <目录>`（PRD-A、PRD-C）。
 `--language` 可选；不写时 Whisper 自动识别语言（PRD-E）。
 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。
 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 ARD-C）。
 按用途的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（QUES-G）。
-输出格式有四种：txt 纯文本、srt 带时间戳的字幕、tsv 带时间戳的表格、all 一次输出全部。
+一律用 `--output_format all` 写进临时文件夹，不重跑也有时间戳可用；给用户的默认是 txt，要别的再给 srt、tsv 或全部。
+文件读不了时 Whisper 只打一行 `Skipping`，exit code 仍是 0，所以要看输出文件在不在，不能看 exit code。
 
 **DSGN-D 清理文字稿。** Whisper 在静音段有时会重复同一句话，要删掉（PRD-A）。
 整段连成一块时，按停顿或句末分段；可以借 tsv 里的时间间隔判断停顿。
 还要删掉模型凭空编出的字幕套话，例如"Thanks for watching"。
 
-**DSGN-E 展示结果。** 告诉用户字数、预计阅读时间、识别出的语言，并预览前 10 行（PRD-A）。
+**DSGN-E 展示结果。** 把清理好的文字稿存到输出文件夹；有同名文件就在名字后面加编号，不覆盖（Whisper 自己会直接覆盖）。
+告诉用户完整路径、字数、预计阅读时间、识别出的语言，并预览前 10 行（PRD-A）。最后删掉临时文件夹。
 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 `--language` 重跑（PRD-E）。
 输出是空的或读不通时，直说没有转出可用的文字，不当成成品，再提供同样的重跑选项。
 
@@ -81,12 +83,12 @@ m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash �
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：用户给出音频或视频"])
-  s0[["Step 0：用 nvidia-smi 检查显卡（GPU）"]]
-  gpu{"检测到 GPU 了吗？"}
-  warn["提醒：没有检测到 GPU，会很慢<br/>（Whisper 在 CPU 上慢 5 到 10 倍）；<br/>改用 --model tiny 或 base"]
+  s0[["Step 0：问 Whisper 的 PyTorch<br/>能不能用显卡，再看 nvidia-smi"]]
+  gpu{"PyTorch 能用 GPU 吗？"}
+  warn["提醒：用不了 GPU，会很慢<br/>（Whisper 在 CPU 上慢 5 到 10 倍）；<br/>改用 --model tiny 或 base；有显卡时<br/>说明是 PyTorch 装成了 CPU 版"]
   s1["Step 1：处理输入"]
   batch{"3. 是批量（多个文件）吗？"}
-  loop["用一个简单的 bash 脚本<br/>逐个处理这些文件；两个输出会同名时，<br/>各用一个输出文件夹"]
+  loop["用一个简单的 bash 脚本<br/>逐个处理这些文件；ffmpeg 带 -nostdin"]
   kind{"输入是什么？"}
   ff{"有 ffmpeg 可用吗？"}
   manual(["结束：告诉用户<br/>自己手动提取音频"])
@@ -131,12 +133,9 @@ flowchart TD
   lang{"语言给出了吗？"}
   setLang["加上 --language LANG"]
   autoLang["不加 --language：Whisper 自动识别"]
-  fmt{"需要哪种输出？"}
-  txt["--output_format txt"]
-  srt["--output_format srt"]
-  tsv["--output_format tsv"]
-  allF["--output_format all"]
-  run[["运行本地的 Whisper 命令：whisper AUDIO-FILE<br/>--model MODEL --output_format FORMAT<br/>--output_dir OUTPUT-DIR"]]
+  run[["运行本地的 Whisper 命令：whisper AUDIO-FILE<br/>--model MODEL --output_format all，<br/>写进临时文件夹里它自己的子文件夹"]]
+  there{"输出文件在吗？<br/>（不看 exit code）"}
+  bad(["停止：说出文件名和原因；<br/>批量时其余文件照常转"])
   toS3(["转到：Step 3 和 Step 4"])
   start --> over
   over -->|"是"| userModel
@@ -151,17 +150,11 @@ flowchart TD
   large --> lang
   lang -->|"是"| setLang
   lang -->|"否"| autoLang
-  setLang --> fmt
-  autoLang --> fmt
-  fmt -->|"纯文本：<br/>阅读、搜索"| txt
-  fmt -->|"带时间戳的字幕：<br/>视频字幕"| srt
-  fmt -->|"带时间戳、用 tab 分隔：<br/>给程序处理"| tsv
-  fmt -->|"所有格式：<br/>全部都要"| allF
-  txt --> run
-  srt --> run
-  tsv --> run
-  allF --> run
-  run --> toS3
+  setLang --> run
+  autoLang --> run
+  run --> there
+  there -->|"是"| toS3
+  there -->|"否"| bad
 ```
 
 ### Step 2：选模型的表
@@ -201,15 +194,16 @@ flowchart TD
   para["在自然停顿处分段<br/>（TSV 里时间戳的间隔，<br/>或句子结尾）"]
   halluc{"3. 有编出来的字幕吗？比如<br/>Subtitles by... 或 Thanks for watching"}
   remove["删掉它们"]
-  s4["Step 4：把转写稿写到输出文件"]
+  s4["Step 4：把转写稿（默认 txt；用户要时<br/>srt、tsv 或全部）存到输出文件夹；<br/>有同名文件就加编号，不覆盖"]
   filled{"输出文件不是空的，<br/>而且里面是通顺的文字吗？"}
-  present["告诉用户：字数、估计的阅读时间、<br/>识别出的语言、前 10 行作为预览"]
+  present["告诉用户：完整路径、字数、估计的阅读时间、<br/>识别出的语言、前 10 行作为预览"]
   wrong{"转写稿看起来不对吗（语言错了、<br/>文字乱码）？抽查<br/>开头几行"}
   rerun["明确加上 --language 再跑一次"]
   offer[/"提出可以换一个模型<br/>或语言参数再跑一次"/]
   again{"用户要再跑一次吗？"}
   toS2(["转到：Step 2"])
   empty["直说没有转出可用的文字，<br/>不当成成品交付"]
+  clean["删掉临时文件夹"]
   done(["结束"])
   start --> s3
   s3 --> c1
@@ -230,7 +224,8 @@ flowchart TD
   rerun --> toS2
   offer --> again
   again -->|"是"| toS2
-  again -->|"否"| done
+  again -->|"否"| clean
+  clean --> done
 ```
 
 ## Testing Decisions
@@ -299,3 +294,4 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本�
 | — | 2026-12-25 | agent-job-tracker#94：新增 QUES-F（没有显卡时的默认模型）和 QUES-G（选模型的两处写法）；skill 没有改 |
 | — | 2026-12-25 | agent 定，用户没有逐条确认：补上图里 5 处没有写的分支，QUES-B、D、E、F、G 已定，QUES-A 留着；DSGN-A、B、C、E 和 `SKILL.md` 同步改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | DSGN-A 到 DSGN-E 和图：显卡以 PyTorch 为准；批量不漏文件；不覆盖用户的文件；读不了的文件不算成功 |

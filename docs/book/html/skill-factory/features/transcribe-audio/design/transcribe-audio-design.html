@@ -46,11 +46,11 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 不写代码，只给出命令和判断规则，由 agent 在终端里执行。 写法改编自 openclaw 项目的 <code>openai-whisper</code> skill（SKILL.md 的 Sources 一节；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 Whisper 首次运行会把模型下载到本机缓存，之后离线可用（openclaw 那份 skill 的说明）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 用 <code>nvidia-smi</code> 查有没有 NVIDIA 显卡（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 没有时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 临时文件用原文件的全名加 <code>.mp3</code>，放在每次新建的临时文件夹里，批量时不会互相覆盖（<a class="id-ref" href="#QUES-D">QUES-D</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理。 没有 ffmpeg 时，请用户自己先把音频抽出来。 文件不存在、读不了或没有音轨时，说出文件名和原因，不转这个文件；批量时其余文件照常转。 两个文件会写出同名文字稿时，给它们各用一个输出文件夹。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 按用途的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 输出格式有四种：txt 纯文本、srt 带时间戳的字幕、tsv 带时间戳的表格、all 一次输出全部。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 问 Whisper 自己用的 PyTorch 能不能用显卡，再用 <code>nvidia-smi</code> 看显卡和空闲显存（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。只看 <code>nvidia-smi</code> 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）；这时告诉用户，换成显卡版要用户同意。 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 临时文件用原文件的全名加 <code>.mp3</code>，放在每次新建的临时文件夹里，批量时不会互相覆盖（<a class="id-ref" href="#QUES-D">QUES-D</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理；循环里的 ffmpeg 要带 <code>-nostdin</code>，否则它会吃掉文件清单，漏转文件（2026-12-26 实测）。 没有 ffmpeg 时，请用户自己先把音频抽出来。 文件不存在、读不了或没有音轨时，说出文件名和原因，不转这个文件；批量时其余文件照常转。 每个文件的原始输出放在临时文件夹里各自的子文件夹，同名文件不会混在一起。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 按用途的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 一律用 <code>--output_format all</code> 写进临时文件夹，不重跑也有时间戳可用；给用户的默认是 txt，要别的再给 srt、tsv 或全部。 文件读不了时 Whisper 只打一行 <code>Skipping</code>，exit code 仍是 0，所以要看输出文件在不在，不能看 exit code。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 清理文字稿。</strong> Whisper 在静音段有时会重复同一句话，要删掉（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 整段连成一块时，按停顿或句末分段；可以借 tsv 里的时间间隔判断停顿。 还要删掉模型凭空编出的字幕套话，例如&quot;Thanks for watching&quot;。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 展示结果。</strong> 告诉用户字数、预计阅读时间、识别出的语言，并预览前 10 行（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 <code>--language</code> 重跑（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 输出是空的或读不通时，直说没有转出可用的文字，不当成成品，再提供同样的重跑选项。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 展示结果。</strong> 把清理好的文字稿存到输出文件夹；有同名文件就在名字后面加编号，不覆盖（Whisper 自己会直接覆盖）。 告诉用户完整路径、字数、预计阅读时间、识别出的语言，并预览前 10 行（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。最后删掉临时文件夹。 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 <code>--language</code> 重跑（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 输出是空的或读不通时，直说没有转出可用的文字，不当成成品，再提供同样的重跑选项。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 质量门。</strong> 四项检查：有显卡或已提醒用户；音频文件存在且可读；输出非空且通顺；语言符合预期（抽查前几行）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 与 create-video-workflow 的衔接。</strong> 在 hvg 里，create-video-workflow 的 Phase 1 把音频，以及抽出音轨的视频，交给本 skill（hvg commit ca6bb23；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-D">PRD-D</a>）。 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（<a href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html#ard-p">create-video-workflow 的 ARD-P</a>）。</p>
 <h3 id="flow">Flow</h3>
@@ -60,12 +60,12 @@
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：用户给出音频或视频&quot;])
-  s0[[&quot;Step 0：用 nvidia-smi 检查显卡（GPU）&quot;]]
-  gpu{&quot;检测到 GPU 了吗？&quot;}
-  warn[&quot;提醒：没有检测到 GPU，会很慢&lt;br/&gt;（Whisper 在 CPU 上慢 5 到 10 倍）；&lt;br/&gt;改用 --model tiny 或 base&quot;]
+  s0[[&quot;Step 0：问 Whisper 的 PyTorch&lt;br/&gt;能不能用显卡，再看 nvidia-smi&quot;]]
+  gpu{&quot;PyTorch 能用 GPU 吗？&quot;}
+  warn[&quot;提醒：用不了 GPU，会很慢&lt;br/&gt;（Whisper 在 CPU 上慢 5 到 10 倍）；&lt;br/&gt;改用 --model tiny 或 base；有显卡时&lt;br/&gt;说明是 PyTorch 装成了 CPU 版&quot;]
   s1[&quot;Step 1：处理输入&quot;]
   batch{&quot;3. 是批量（多个文件）吗？&quot;}
-  loop[&quot;用一个简单的 bash 脚本&lt;br/&gt;逐个处理这些文件；两个输出会同名时，&lt;br/&gt;各用一个输出文件夹&quot;]
+  loop[&quot;用一个简单的 bash 脚本&lt;br/&gt;逐个处理这些文件；ffmpeg 带 -nostdin&quot;]
   kind{&quot;输入是什么？&quot;}
   ff{&quot;有 ffmpeg 可用吗？&quot;}
   manual([&quot;结束：告诉用户&lt;br/&gt;自己手动提取音频&quot;])
@@ -106,12 +106,9 @@ flowchart TD
   lang{&quot;语言给出了吗？&quot;}
   setLang[&quot;加上 --language LANG&quot;]
   autoLang[&quot;不加 --language：Whisper 自动识别&quot;]
-  fmt{&quot;需要哪种输出？&quot;}
-  txt[&quot;--output_format txt&quot;]
-  srt[&quot;--output_format srt&quot;]
-  tsv[&quot;--output_format tsv&quot;]
-  allF[&quot;--output_format all&quot;]
-  run[[&quot;运行本地的 Whisper 命令：whisper AUDIO-FILE&lt;br/&gt;--model MODEL --output_format FORMAT&lt;br/&gt;--output_dir OUTPUT-DIR&quot;]]
+  run[[&quot;运行本地的 Whisper 命令：whisper AUDIO-FILE&lt;br/&gt;--model MODEL --output_format all，&lt;br/&gt;写进临时文件夹里它自己的子文件夹&quot;]]
+  there{&quot;输出文件在吗？&lt;br/&gt;（不看 exit code）&quot;}
+  bad([&quot;停止：说出文件名和原因；&lt;br/&gt;批量时其余文件照常转&quot;])
   toS3([&quot;转到：Step 3 和 Step 4&quot;])
   start --&gt; over
   over --&gt;|&quot;是&quot;| userModel
@@ -126,17 +123,11 @@ flowchart TD
   large --&gt; lang
   lang --&gt;|&quot;是&quot;| setLang
   lang --&gt;|&quot;否&quot;| autoLang
-  setLang --&gt; fmt
-  autoLang --&gt; fmt
-  fmt --&gt;|&quot;纯文本：&lt;br/&gt;阅读、搜索&quot;| txt
-  fmt --&gt;|&quot;带时间戳的字幕：&lt;br/&gt;视频字幕&quot;| srt
-  fmt --&gt;|&quot;带时间戳、用 tab 分隔：&lt;br/&gt;给程序处理&quot;| tsv
-  fmt --&gt;|&quot;所有格式：&lt;br/&gt;全部都要&quot;| allF
-  txt --&gt; run
-  srt --&gt; run
-  tsv --&gt; run
-  allF --&gt; run
-  run --&gt; toS3</pre>
+  setLang --&gt; run
+  autoLang --&gt; run
+  run --&gt; there
+  there --&gt;|&quot;是&quot;| toS3
+  there --&gt;|&quot;否&quot;| bad</pre>
 <h4 id="step-2选模型的表">Step 2：选模型的表</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -168,15 +159,16 @@ flowchart TD
   para[&quot;在自然停顿处分段&lt;br/&gt;（TSV 里时间戳的间隔，&lt;br/&gt;或句子结尾）&quot;]
   halluc{&quot;3. 有编出来的字幕吗？比如&lt;br/&gt;Subtitles by... 或 Thanks for watching&quot;}
   remove[&quot;删掉它们&quot;]
-  s4[&quot;Step 4：把转写稿写到输出文件&quot;]
+  s4[&quot;Step 4：把转写稿（默认 txt；用户要时&lt;br/&gt;srt、tsv 或全部）存到输出文件夹；&lt;br/&gt;有同名文件就加编号，不覆盖&quot;]
   filled{&quot;输出文件不是空的，&lt;br/&gt;而且里面是通顺的文字吗？&quot;}
-  present[&quot;告诉用户：字数、估计的阅读时间、&lt;br/&gt;识别出的语言、前 10 行作为预览&quot;]
+  present[&quot;告诉用户：完整路径、字数、估计的阅读时间、&lt;br/&gt;识别出的语言、前 10 行作为预览&quot;]
   wrong{&quot;转写稿看起来不对吗（语言错了、&lt;br/&gt;文字乱码）？抽查&lt;br/&gt;开头几行&quot;}
   rerun[&quot;明确加上 --language 再跑一次&quot;]
   offer[/&quot;提出可以换一个模型&lt;br/&gt;或语言参数再跑一次&quot;/]
   again{&quot;用户要再跑一次吗？&quot;}
   toS2([&quot;转到：Step 2&quot;])
   empty[&quot;直说没有转出可用的文字，&lt;br/&gt;不当成成品交付&quot;]
+  clean[&quot;删掉临时文件夹&quot;]
   done([&quot;结束&quot;])
   start --&gt; s3
   s3 --&gt; c1
@@ -197,7 +189,8 @@ flowchart TD
   rerun --&gt; toS2
   offer --&gt; again
   again --&gt;|&quot;是&quot;| toS2
-  again --&gt;|&quot;否&quot;| done</pre>
+  again --&gt;|&quot;否&quot;| clean
+  clean --&gt; done</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>personal-skills/transcribe-audio/</code> 下只有 SKILL.md 一个文件。 是否转得准，目前靠 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 的质量门和人工抽查。 1de9cb65 里没有看到用真实录音跑过一次再提交的记录，属于 UNKNOWN。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -331,6 +324,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 和图：显卡以 PyTorch 为准；批量不漏文件；不覆盖用户的文件；读不了的文件不算成功</td>
 </tr>
 </tbody></table></div>
       </div>
