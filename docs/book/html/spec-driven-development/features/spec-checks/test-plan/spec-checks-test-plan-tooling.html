@@ -68,9 +68,9 @@
 <tr>
 <td id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a></td>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-D">PRD-D</a></td>
-<td>十一个机械案例里埋的毛病，检查都能找到；干净的案例和五个语义案例的输入，检查都不报。这是 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 里机械的那一半</td>
+<td>十一个机械案例里埋的毛病，检查都能找到；干净的案例和语义案例的输入，检查都不报。这是 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 里机械的那一半</td>
 <td><a href="../../../../../../../skills/spec-review/tests/run_case_checks.py"><code>skills/spec-review/tests/run_case_checks.py</code></a></td>
-<td>通过 2026-12-26</td>
+<td>通过 2026-12-27</td>
 </tr>
 <tr>
 <td id="TST-AO"><a id="tst-ao"></a><a class="id-ref" href="#TST-AO">TST-AO</a></td>
@@ -261,9 +261,16 @@
 <td><code>test_tst_v_readability.py</code>，用固定的回答，不调用模型</td>
 <td>通过 2026-12-26</td>
 </tr>
+<tr>
+<td id="TST-AS"><a id="tst-as"></a><a class="id-ref" href="#TST-AS">TST-AS</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-P">PRD-P</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a></td>
+<td>没判过的不算通过：一次调用一票，试跑不写结论，别的 feature 不用 SDD 的结论，空目录报错，可读性的回答不全算不通过，删除只由讲它的决定放行</td>
+<td><a href="../../../../../../../tests/test_scoring_tools.py"><code>tests/test_scoring_tools.py</code></a></td>
+<td>通过 2026-12-27</td>
+</tr>
 </tbody></table></div>
 <p>上面引用的未决问题在 <a href="../design/spec-checks-design.html#open-questions">design 的 Open Questions</a> 里。</p>
-<p>没有任何用例覆盖的：<code>score_eval.py</code>、<code>score_run.py</code>、<code>render_eval_report.py</code> 和 <code>check_l1_delta.py</code> 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；<code>run_gold_eval.py</code> 和 <code>judge_claude.py</code> 在命令行出错或超时时的行为；<a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 整条命令；以及 <code>spec-site.yml</code> 这个 workflow 失败时的样子。</p>
+<p>没有任何用例覆盖的：<code>score_run.py</code> 和 <code>render_eval_report.py</code> 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；<code>run_gold_eval.py</code> 和 <code>judge_claude.py</code> 在命令行出错或超时时的行为；<a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 整条命令；以及 <code>spec-site.yml</code> 这个 workflow 失败时的样子。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>运行机械闸门 <code>./tools/run_sdd_mechanical.sh</code>。它覆盖 <a class="id-ref" href="#TST-E">TST-E</a> 到 <a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>，和 <a class="id-ref" href="#TST-W">TST-W</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>。它在第一个失败处停下，所以修掉以后要再跑。</li>
@@ -310,7 +317,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a></td>
-<td><a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>、<a class="id-ref" href="#TST-AO">TST-AO</a></td>
+<td><a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>、<a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AS">TST-AS</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-K">PRD-K</a></td>
@@ -330,7 +337,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-P">PRD-P</a></td>
-<td><a class="id-ref" href="#TST-P">TST-P</a></td>
+<td><a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AS">TST-AS</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-Q">PRD-Q</a></td>
@@ -350,7 +357,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a></td>
-<td><a class="id-ref" href="#TST-V">TST-V</a></td>
+<td><a class="id-ref" href="#TST-V">TST-V</a>、<a class="id-ref" href="#TST-AS">TST-AS</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a></td>
@@ -425,6 +432,16 @@
 <td>0.10.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AR">TST-AR</a>：必过的检查和分支保护（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#TST-AS">TST-AS</a>：打分工具不放过没判过的东西</td>
+</tr>
+<tr>
+<td>0.11.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-G">TST-G</a>：语义案例不再写个数（SDD 加了两个案例，<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BG">IMPL-BG</a>）；重跑，通过</td>
 </tr>
 </tbody></table></div>
       </div>

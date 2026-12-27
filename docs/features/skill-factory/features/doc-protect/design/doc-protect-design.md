@@ -30,7 +30,7 @@ HTML 注释在 Markdown 渲染后看不见，不影响读者阅读。
 ## Implementation Decisions
 
 skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本。
-用代码守住受保护块的只有 spec-cleanup 的两个脚本：有这种块的文件不清理。
+只有 spec-cleanup 的两个脚本用代码守住受保护块：文件里有这种块，就不清理。
 walter-worker 从 2026-12-16（`80e4465`）起不再合并 CLAUDE.md，它的 `semantic_merge.py` 没有命令在用。
 
 ## Design
@@ -50,8 +50,8 @@ walter-worker 从 2026-12-16（`80e4465`）起不再合并 CLAUDE.md，它的 `s
 
 **DSGN-E 质量门。** MUST：任何编辑后受保护块保持原样；开始和结束标记成对出现。
 每次编辑含受保护块的文件之后，agent 把块内文字和编辑前的比一比（QUES-B）。
-块变了，或者标记不成对时，agent 把自己的改动改回去，不提交，并告诉用户。
-改回去不用 `git checkout` 或 `git restore`，因为文件里可能有用户没提交的内容。
+如果块变了，或者标记不成对，agent 就把自己的改动改回去，不提交，并告诉用户。
+改回去时不用 `git checkout` 或 `git restore`，因为文件里可能有用户没提交的内容。
 NICE：找出值得保护的段落，如 PRD 需求、架构决定、法律条款、安全策略（PRD-E）。
 
 **DSGN-F 标记写法与工具。** SKILL.md 教 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 这种基本写法（PRD-A）。
@@ -189,7 +189,7 @@ flowchart TD
 ## Out of Scope
 
 可以自由编辑的内容、临时笔记，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
-合并上游文档时怎么保留受保护块，原来归 doc-organize 的 merge 模式；它现在叫 spec-organize（[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
+合并上游文档时怎么保留受保护块，原来归 doc-organize 的 merge 模式管；doc-organize 现在叫 spec-organize（[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
 
 ## Further Notes
 
@@ -230,7 +230,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用 `git revert` 即可撤回。
-已经加进各文档的标记由那些文档自己的提交管，撤回 skill 不会去掉它们。
+已经加进各文档的标记属于那些文档自己的提交，撤回 skill 不会去掉这些标记。
 
 ## Change Log
 
@@ -244,3 +244,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | — | 2026-12-25 | 补上 Flow 里没有写的两个分支（检查不通过时改回自己的改动，不提交，告诉用户）；QUES-B、QUES-G 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-D、QUES-F 留着 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | 写明现在哪些代码守着受保护块；四个场景跑过一次 |
+| 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

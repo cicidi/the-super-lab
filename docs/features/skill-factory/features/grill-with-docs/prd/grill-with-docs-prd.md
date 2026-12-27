@@ -67,7 +67,7 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 ## Resources Needed
 
 不需要外部服务或 API key。运行时依赖两个 skill：`/grilling` 和 `/domain-modeling`。
-两者现在的位置见 Overview。人力上，访谈必须有真人在场回答问题（import-skills/wayfinder/SKILL.md 的 HITL 定义）。
+`/grilling` 的目录已删除，内容在 `skills/research/INTERVIEW.md`（ARD-I）；`/domain-modeling` 在 `import-skills/domain-modeling/`。人力上，访谈必须有真人在场回答问题（import-skills/wayfinder/SKILL.md 的 HITL 定义）。
 
 ## Change Log
 
@@ -78,3 +78,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 | — | 2026-12-12 | 开头注明并入 research（ARD-I） |
 | — | 2026-12-14 | 去掉一句过时的位置说明（skill-factory 的 ARD-G） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | Resources Needed 直接写出 `/grilling` 和 `/domain-modeling` 现在的位置，不再指向 Overview，那里只写了前者当时的位置 |

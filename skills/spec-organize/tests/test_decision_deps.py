@@ -91,6 +91,14 @@ def test_a_new_decision_and_a_new_dependency_line_change_no_old_decision(repo):
     assert _messages(repo) == []
 
 
+@pytest.mark.parametrize("line", ["**Challenged.** 2026-12-28: the limit is too low. keep: it has held for a year", "**复议。** 2026-12-28：上限太低。保留：一年来够用"])
+def test_a_kept_challenge_does_not_change_the_decision(repo, line):
+    _log(repo, [C, B, ("ARD-A", "**依赖：** 无\n\n原因。")])
+    _commit(repo)
+    _log(repo, [C, B, ("ARD-A", f"**依赖：** 无\n\n原因。\n\n{line}")])
+    assert _messages(repo) == []
+
+
 def test_a_decision_written_together_with_the_change_is_not_named(repo):
     _log(repo, [A])
     _commit(repo)

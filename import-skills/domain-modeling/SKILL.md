@@ -26,7 +26,7 @@ metadata:
     - developers
     - architects
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/domain-modeling/SKILL.md
 ---
 
 # Domain Modeling
@@ -73,9 +73,15 @@ Create files lazily -- only when you have something to write. If no `CONTEXT.md`
 
 When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y -- which is it?"
 
+Until the user has answered, leave the definition in `CONTEXT.md` as it is, and add no term that rests on the new meaning. A word used differently is a question to settle, not the settled answer.
+
 ### Sharpen fuzzy language
 
 When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' -- do you mean the Customer or the User? Those are different things."
+
+### Qualify generic nouns
+
+When a generic noun (action, event, status, type) would mean two things in one context, qualify it with the concept that owns it: **Message Action**, not **Action**. Across contexts, leave it bare: the context already qualifies it.
 
 ### Discuss concrete scenarios
 

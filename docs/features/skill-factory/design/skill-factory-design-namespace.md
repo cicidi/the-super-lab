@@ -47,7 +47,7 @@ walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现�
 `skills/` 里的 `research` 和 `auto-tdd` 也带着 `mattpocock/skills` 的 `source_url`，因为它们合并过别人的内容。它们在 `skills/` 里，所以属于 `the-super-lab` 包。
 这样同一份 `SKILL.md` 不用改，三个工具都能读（PRD-H、PRD-R）。
 
-**DSGN-BE 三个包。**
+**DSGN-BE 五个包。**
 下表是包名的唯一出处。加包、改包名都改这张表。
 
 | 源目录 | 包名 | 里面是什么 | plugin 的根 | 怎么安装 |
@@ -55,6 +55,8 @@ walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现�
 | `skills/` | `the-super-lab` | 用户自己写的 skill | 仓库根 | 随 walter-worker 一起装 |
 | `personal-skills/` | `the-super-lab-personal` | 用户个人用的 skill | `personal-skills/` | 用户要的时候才装 |
 | `import-skills/` 里来自 `mattpocock/skills` 的 | `mattpocock-skills` | 别人写的、导入的 skill | `import-skills/` | 随 walter-worker 一起装（DSGN-BG） |
+| `import-skills/` 里来自 `blader/humanizer` 的 | `blader-humanizer` | `humanizer` | `import-skills/` | 随 walter-worker 一起装 |
+| `import-skills/` 里来自 `op7418/Humanizer-zh` 的 | `op7418-humanizer-zh` | `humanizer-zh` | `import-skills/` | 随 walter-worker 一起装 |
 
 起名的默认办法有两条。
 自己的包用本仓库的名字 `the-super-lab`。其中要单独安装的一部分，在后面加一个说明用途的词，例如 `-personal`。
@@ -67,7 +69,7 @@ walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现�
 本仓库的包和它同名、内容不同。用户 2026-12-25 知道这一点后仍然选了这个名字。后果见入口文件的 Risks and Mitigations。
 
 plugin 的根不能随便选。根是仓库根的 plugin 一定会带上 `skills/` 里的全部 skill，清单里的 `skills` 字段只能再加目录，不能去掉它（研究记录的试验四）。
-所以只有 `the-super-lab` 以仓库根为根，另外两个包各以自己的目录为根。
+所以只有 `the-super-lab` 以仓库根为根，其余的包以自己的目录为根。几个导入的包共用 `import-skills/`，各自列出自己的 skill 文件夹。
 
 **DSGN-BF 每个工具怎么体现包。**
 
@@ -113,6 +115,7 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 |---|---|
 | DSGN-BD 源文件用裸名 | 做到，由 `check_skills.py` 检查 |
 | DSGN-BE、DSGN-BF 在 Claude Code 里带前缀 | 做到：三处改动已合并，用户的机器已从旧安装迁移（test-plan 的 TST-S） |
+| DSGN-BE 两个 humanizer 包 | 做到（2026-12-27）：更新 `walter-worker` 时它们自动装上，新会话里名字正确 |
 | DSGN-BE 个人包单独安装 | 做到：它不是 `walter-worker` 的依赖，要另外运行一次安装 |
 | DSGN-BF OpenCode 和 Cursor 用裸名 | 做到 |
 | DSGN-BG 互相引用用裸名 | 现有的文件都这样写，靠约定，没有脚本挡住带前缀的写法 |
@@ -142,3 +145,5 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | — | 2026-12-25 | “现在做到哪里”一表更新到三处改动合并以后 |
 | — | 2026-12-26 | DSGN-BG 引用新的 PRD-W，写明由哪个脚本查 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-BE 加两个包：`blader-humanizer` 和 `op7418-humanizer-zh` |
+| 0.2.1 | 2026-12-27 | 两个 humanizer 包已经能装 |

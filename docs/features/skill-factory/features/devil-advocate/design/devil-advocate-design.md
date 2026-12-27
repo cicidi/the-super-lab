@@ -28,6 +28,7 @@ last_verified: 2026-12-26
 ## Implementation Decisions
 
 没有脚本，全靠 agent 读 `SKILL.md` 执行。主 agent 数轮次、传递未决的问题、写文件；每一轮的三个 agent 都是新派的，不带上一轮的记忆，这样状态清楚，也好查错（旧决策 0116）。
+用户要求辩论就要辩，主 agent 觉得答案很明显也不能自己代劳（ARD-C）。
 
 ## Design
 
@@ -36,7 +37,7 @@ last_verified: 2026-12-26
 | 项 | 内容 |
 |---|---|
 | 什么时候用 | 用户要求唱反调、devil's advocate、杠精，或要挑战一个计划、推荐或调查结论（PRD-B） |
-| 输入 | 一份文档，或对话里的一个结论，连同它引用的证据 |
+| 输入 | 一份文档，或对话里的一个结论，连同它引用的证据。对话里的结论只按用户说的话来审；仓库里同题的文档是证据，不是对象（ARD-C） |
 | 产出 | 两个文件：辩论全文和报告（PRD-F）；在对话里给出结论和最重要的几条 |
 | 不能做的事 | 改被审的对象、改代码、替用户决定接受哪些意见（PRD-G） |
 
@@ -44,22 +45,25 @@ last_verified: 2026-12-26
 反方从假设、完整、可行、风险、别的做法五个方面攻击，每条写主张、证据、影响（high、medium、low）。对象是调查结论时，还要问证据支不支持结论，有没有别的解释。
 正方对每一条写 ACCEPT 或 REFUTE；反驳要有证据。真有道理的必须接受，这算一个发现，不算输。
 裁判每条裁决一次：反方成立、正方成立，或暂缓。只有两边证据真的相当时才能暂缓。没有具体证据的主张直接驳回。
+暂缓时裁判还要写要什么证据才能定，以及这个证据手边查不查得到。查不到的记为没有定论，不进下一轮（ARD-C）。
 
 **DSGN-C 轮次（PRD-E、PRD-H）。** 第一轮审整个对象，后面几轮只辩暂缓的问题。
 影响是 low 的不交给正方，直接列进报告。反方拿不出 high 或 medium 的意见时，不再往下辩；后面几轮里，反方不再坚持的暂缓问题算正方成立。
-暂缓的问题为零就结束；第五轮后还有，就投票：派三个新的 agent，每个对所有未决的问题投 CON、PRO 或 ABSTAIN，并各写一句理由。得票多的一边算赢；平手写「没有定论」。
+没有暂缓的问题了就结束；第五轮后还有，就投票：派三个新的 agent，每个对所有未决的问题投 CON、PRO 或 ABSTAIN，并各写一句理由。得票多的一边算赢；平手写「没有定论」。
 
 **DSGN-D 输出放哪里（PRD-F）。** 所属 feature 的 `raw/review/` 下，两个文件：
-`YYYY-MM-DD-devil-advocate-<topic>-discussion.md` 是全文，每次裁决后就追加；`YYYY-MM-DD-devil-advocate-<topic>.md` 是报告。
-找不到所属 feature 时写到 `docs/state/review/`。写之前先用 `git check-ignore` 确认路径被忽略；没被忽略时，把它加进 `git rev-parse --git-path info/exclude` 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 `-2`、`-3`，因为以前的辩论不在 git 里，盖掉就没了。
+`YYYY-MM-DD-devil-advocate-<topic>-discussion.md` 是全文：每个 agent 把自己的原话追加进去，下一个 agent 从这里读，主 agent 不转述。`YYYY-MM-DD-devil-advocate-<topic>.md` 是报告，用用户的语言写。交回时两个文件都写绝对路径。
+找不到所属 feature 时写到 `docs/state/review/`。写之前先用 `git check-ignore` 确认路径被忽略；没被忽略时，把它加进 `git rev-parse --git-path info/exclude` 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 `-2`、`-3`，因为以前的辩论不在 git 里，覆盖掉就没了。
 
 **DSGN-E 报告的结论。** 三选一：站得住（没有反对意见成立）；改了才站得住（有意见成立，但主要主张还在）；站不住（有成立的意见推翻了主要主张）。
-由最后一轮的裁判给出；他拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的由主 agent 按票数更新，并写明依据哪几条。
+结论由最后一轮的裁判给出。这个裁判会拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的，由主 agent 按票数更新结论，并写明依据哪几条。
 
-**DSGN-F 出错时。** 某个 agent 的输出缺了证据或漏答，重派一次；还是不行，就在全文里写明缺什么，那一条记为没有定论。
+**DSGN-F 出错时。** 每个 agent 回来后，主 agent 先看全文里有没有它那一节；没有就把它的原话逐字补进去，再派下一个。某个 agent 的输出缺了证据或漏答，重派一次；还是不行，就在全文里写明缺什么，那一条记为没有定论。
 不能派子 agent 时，由主 agent 依次演三个角色，并在报告最上面写明「没有独立的 agent，可信度较低」。
 
 **DSGN-G 证据和保密（PRD-I）。** 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。
+
+**DSGN-H 记下谁反驳谁（PRD-J）。** 对象是文件，并且环境变量 `CLAUDE_CODE_SESSION_ID` 有值时，Step 1 最后跑一次 walter-worker 的命令 `ww session relate "$CLAUDE_CODE_SESSION_ID" --against-writer <文件的绝对路径>`。最后写这个文件的是哪个 session，由命令从数据库里查，agent 不猜；查不到，或者就是自己写的，它什么都不记。没有 `ww`、版本太旧或命令失败时直接往下走，不重试，也不告诉用户（[ARD-D](../decision-history/devil-advocate-decision-history.md#ard-d)）。三个角色是同一个 session 里的子 agent，不算 session，所以它们之间不记。
 
 ## Flow
 
@@ -80,7 +84,7 @@ flowchart TD
   left{"还有暂缓的问题吗？"}
   five{"已经第五轮了吗？"}
   s3["Step 3：投票。派三个新的 agent，<br/>每个对所有未决的问题投票；<br/>多数算赢，平手写「没有定论」"]
-  s4["Step 4：写报告；在对话里给出结论、<br/>最重要的几条和文件路径"]
+  s4["Step 4：先核对全文里每一轮三方都在，<br/>缺的补上；再写报告；在对话里给出结论、<br/>最重要的几条和文件路径"]
   done(["结束：不改被审的对象，<br/>由用户决定接受哪些意见"])
   start --> s1
   s1 --> ready
@@ -109,11 +113,12 @@ flowchart TD
   none(["回到主流程：没有对象"])
   file{"对象是一个文件吗？"}
   read["从头到尾读完，<br/>连同它引用的证据"]
-  write["把结论写成编了号的主张，<br/>放在全文的最上面；<br/>读它引用的证据"]
+  write["把用户说的结论写成编了号的主张，<br/>不加别的，放在全文的最上面；<br/>读它引用的证据"]
   path["选输出位置：所属 feature 的 raw/review/；<br/>没有 feature 就用 docs/state/review/"]
   ignored{"路径被 git 忽略了吗？<br/>（不在 git 仓库里算是）"}
   exclude["加进 git 的 info/exclude，<br/>交回时说明"]
   open["建好全文文件；告诉用户要审什么、<br/>最多五轮、写到哪里；不等确认就开始"]
+  relate["对象是文件时跑一次 ww session relate，<br/>记下谁反驳谁；失败也往下走（DSGN-H）"]
   back(["回到主流程：有对象"])
   start --> look
   look --> clear
@@ -132,12 +137,13 @@ flowchart TD
   ignored -->|"否"| exclude
   ignored -->|"是"| open
   exclude --> open
-  open --> back
+  open --> relate
+  relate --> back
 ```
 
 ### Step 2：一轮辩论
 
-每派出一个 agent，都先看它的输出全不全：缺了就重派一次，还缺就在全文里写明，那一条记为没有定论。不能派子 agent 时，主 agent 依次演三个角色，并在报告最上面写明。
+每个 agent 把自己的原话追加到全文，下一个从全文里读。每派出一个 agent，都先看它的输出全不全、写进去没有：缺了就重派一次，还缺就在全文里写明，那一条记为没有定论。不能派子 agent 时，主 agent 依次演三个角色，并在报告最上面写明。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -151,8 +157,10 @@ flowchart TD
   rule{"怎么裁？"}
   conwin["反方成立：<br/>记为一个发现"]
   prowin["正方成立：<br/>意见不算数"]
-  defer["暂缓：两边证据真的相当，<br/>留给下一轮或投票"]
-  append["把三方的话和裁决<br/>追加到全文"]
+  within{"两边证据相当：要定它的证据<br/>手边查得到吗？"}
+  defer["暂缓：<br/>留给下一轮或投票"]
+  open["记为没有定论，<br/>写明要什么才能定"]
+  append["核对三方的原话<br/>都在全文里，缺的补上"]
   back(["回到主流程：看还有没有<br/>暂缓的问题"])
   start --> con
   con --> low
@@ -163,7 +171,10 @@ flowchart TD
   judge --> rule
   rule -->|"有实证，<br/>正方驳不倒"| conwin
   rule -->|"正方证据更强，<br/>或意见没有证据"| prowin
-  rule -->|"证据相当"| defer
+  rule -->|"证据相当"| within
+  within -->|"查得到"| defer
+  within -->|"查不到"| open
+  open --> append
   conwin --> append
   prowin --> append
   defer --> append
@@ -173,6 +184,8 @@ flowchart TD
 ## Testing Decisions
 
 - `python3 tools/check_skills.py skills/devil-advocate`：格式、`Spec:` 一行和 Flow 一节。
+- 2026-12-27 用小模型在一次性仓库里测过（ARD-C）。多于一轮的辩论和投票还没有测到。
+- 2026-12-27 用两个真实的 session 测过 DSGN-H：一个写方案，另一个用本 skill 反驳它，walter-worker 的数据库里存下了一条对抗关系。
 - 辩论的质量靠人看。每次改动辩论规则后，拿一个真实的结论跑一次，看报告里的每条意见有没有证据、回答和裁决。
 
 ## Out of Scope
@@ -189,7 +202,7 @@ flowchart TD
 
 ## Drawbacks
 
-贵：一轮三个 agent，最多十八个。三个角色通常是同一个模型，可能有同样的盲点。
+贵：一轮要派三个 agent，一次辩论最多十八个。三个角色通常是同一个模型，可能有同样的盲点。
 
 ## Risks and Mitigations
 
@@ -216,3 +229,6 @@ flowchart TD
 |------|------|--------|
 | — | 2026-12-26 | 初版 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-A、DSGN-B、DSGN-D、DSGN-F 和两张图：各 agent 自己写全文、对象只是用户说的话、没有证据能定的不再辩（ARD-C） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.0 | 2026-12-27 | 新增 DSGN-H，Step 1 的图加一步：记下哪个 session 反驳哪个 session（ARD-D） |

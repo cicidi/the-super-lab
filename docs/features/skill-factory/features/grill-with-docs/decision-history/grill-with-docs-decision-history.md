@@ -36,21 +36,22 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，写这条时还没有定；后来由 agent 定为留作历史、不删，见 design 的 QUES-E。
 被否决的方案：三个访谈类的 skill 都保留，由入口分流。
 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#23。
+**后来的修改。** 两个 skill 目录已在 2026-12-12 删除（commit a202117）。
 
 ### ARD-H
 
-理由：与上游一致。上游写明设了这一项后别的 skill 也调不到它，所以 wayfinder 改成和上游一样直接调用两个 skill。
+理由：与上游一致。上游写明，设了这一项以后，别的 skill 也调不到它，所以 wayfinder 改成和上游一样直接调用两个 skill。
 被否决：保持 agent 可自行触发。出处：用户 2026-11-24（会话 80291c19）"其他几个按照你说的修"。
 **后来的修改。** “wayfinder 的 interview 用 grilling 加 domain-modeling”这一句已由 [ARD-I](#ard-i) 和 wayfinder 的 ARD-M 改掉：改用 research 的访谈方法。
 
 ### ARD-A
 
-理由：SDD 的 PRD-H 要求每一步优先用已流行的 skill；其 ARD-L（2026-10-30）定下盲区由现有 skill 发现，点名 grill-with-docs。
+理由：SDD 的 PRD-H 要求每一步优先用已流行的 skill；SDD 的 ARD-L（2026-10-30）定下由现有 skill 来发现盲区，并点名 grill-with-docs。
 SDD（spec-driven development）流程的 Map 阶段指写 spec 前的访谈；grill-with-docs 在这里是可选的压力测试。
 被否决的方案：为发现盲区专门新建一个 skill（SDD ARD-L）。
 出处：commit 7bacc64（skills/spec-pipeline/INTEGRATIONS.md）；commit 2eaa42d（skills/spec-organize/tests/eval/TST-J-MATRIX.md）。
 SDD 决策见 docs/features/spec-driven-development/decision-history/spec-driven-development-decision-history.md。
-**后来的修改。** grill-with-docs 已并入 research 的访谈方法，SDD 流程里做压力测试的改成它（[ARD-I](#ard-i)）。
+**后来的修改。** grill-with-docs 已并入 research 的访谈方法，SDD 流程里的压力测试改由这个访谈方法来做（[ARD-I](#ard-i)）。
 
 ### ARD-B
 
@@ -73,6 +74,7 @@ SDD 决策见 docs/features/spec-driven-development/decision-history/spec-driven
 被否决的方案：像 wayfinder 那样改写正文。
 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 6835420；wayfinder-import-spec（commit 0f3ede7）。
 docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 6835420 的 2026-08-02 不符，以 git 为准。
+**后来的修改。** 那份文件里的导入日期已改成 2026-08-02（commit 91081cf，design 的 QUES-C）。
 
 ### ARD-E
 
@@ -105,3 +107,5 @@ docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 68354
 | — | 2026-12-12 | spec-review 后：ARD-G 加一行后来的修改 |
 | — | 2026-12-26 | ARD-I：QUES-E 已定，说明跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | ARD-I、ARD-D 各加一行后来的修改：两个 skill 目录已删除；imported-skills.md 的导入日期已更正 |

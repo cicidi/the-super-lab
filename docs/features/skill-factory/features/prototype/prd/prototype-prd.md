@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # prototype — 需求
@@ -16,8 +16,8 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 
 ## Overview
 
-prototype（原型）指为回答一个设计问题而写的、用完就扔的代码。
-`prototype` 让 agent 按问题的类型，做一个终端小程序或几种 UI 变体给用户看。
+prototype（原型）指为回答一个设计问题而写的代码，用完就扔。
+`prototype` 让 agent 按问题的类型，做一个能点的网页（或终端小程序），或几种 UI 变体给用户看。
 这个 skill 来自 Matt Pocock 的 mattpocock/skills，于 2026-08-02 导入（commit 78242fa）。
 需求起点是同日的会话 d8d2da7f：用户在学习 wayfinder，问"what about prototype?"（12:12）。
 wayfinder 是一个规划 skill，把大任务拆成多张 brief（待解决的问题卡片）；prototype 负责其中一类 brief。
@@ -47,7 +47,7 @@ commit 78242fa 在 frontmatter 里写了 `source_author` 和 `source_url`，导�
 frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、描述和触发词。
 
 **PRD-D 做成可替换的接口实现。** 用户要求 wayfinder 用到的 skill 都是接口，"我自己要能提供impl 替代"（d8d2da7f，17:22）。
-安装时问用户提供哪些实现，没给就用 matt 的 skill（同一会话 17:27）。本 skill 是 prototype 接口的默认实现。
+安装时问用户要提供哪些实现，用户没给就用 matt 的 skill（同一会话 17:27）。本 skill 是 prototype 接口的默认实现。
 
 **PRD-E 原型要人参与。** HITL（human in the loop）指过程中要有人看、有人判断；AFK（away from keyboard）指 agent 可以独自完成。
 用户复述 wayfinder 的 brief 类型时说"Research AFK, prototype HITL, grilling HITL, task both"（d8d2da7f，17:12）。
@@ -72,3 +72,5 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 |------|------|--------|
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Overview 跟上 ARD-G：逻辑原型默认做网页 |

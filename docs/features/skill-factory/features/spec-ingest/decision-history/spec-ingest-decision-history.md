@@ -18,6 +18,7 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-O | 2026-12-27 | 聊天里只有用户说过或明确同意的才是条目；agent 没被同意的建议只在表下列一行；写分拣表前先确认 git 会忽略它（agent 推荐） |
 | ~~ARD-N~~ | ~~2026-11-24~~ | ~~downstream-delivery 原地改写为 spec-ingest、spec-ticket；discovery-research 的 PRD-B 一并改~~ 已被 [skill-factory 的 ARD-M](../../../decision-history/skill-factory-decision-history.md#ard-m) 取代 |
 | ARD-M | 2026-11-24 | 没有 `docs/features/` 的仓库也走 spec-write：人确认名字后建第一个 feature；不再像 to-spec 那样发 PRD issue |
 | ARD-L | 2026-11-24 | 测试按与期望分拣的一致率打分（≥90%）；只有硬规则做精确检查 |
@@ -34,6 +35,15 @@ last_verified: 2026-11-24
 | ARD-A | 2026-11-24 | 自建 skill 替代 Matt 的 to-spec，产出是用户自己的五类 spec 文档 |
 
 ## Evidence Appendix
+
+### ARD-O
+
+理由：2026-12-27 用小模型试聊天输入，11 条里 7 条是 agent 自己的建议，还多出一条谁都没说过的「恒温控制」，一条决定被配上用户没说过的理由。这违反 PRD-D 和 PRD-G。
+同一次测试里，一个仓库的 `.gitignore` 没有 `raw/`，报告却说分拣表已被忽略。ARD-J 的前提只在忽略了 `raw/` 的仓库里成立。
+被否决的方案：把 agent 的建议标 UNKNOWN 留在表里（用户要逐条删）；改用户提交的 `.gitignore`（没有请求就改了共用文件，写进本机的 `info/exclude` 就够，和 research 的做法一样）。
+出处：定时巡检第 33 轮（2026-12-27）的测试；agent 定的，用户还没有确认。
+
+**Depends on:** ARD-F, ARD-J
 
 ### ARD-N
 
@@ -131,3 +141,4 @@ feature 还没确认时，放在 wayfinder 地图目录下（SDD 的 ARD-CH）�
 | — | 2026-11-24 | 加 ARD-M（无 spec 目录的仓库）、ARD-N（downstream-delivery 改写） |
 | — | 2026-12-26 | ARD-N 被 skill-factory 的 ARD-M 取代：两个 feature 已删除 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 新增 ARD-O：聊天里谁的话算条目；确认分拣表被忽略 |

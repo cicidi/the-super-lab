@@ -11,6 +11,9 @@ counts as fail — the gate is total/total.
 Score 2: each annotation in `skills/spec-organize/tests/annotations.yaml` is a
 behavioral rule over the feature tree. GOOD hit +1, BAD violated -1;
 score = (plus - minus) * 10 / total.
+
+The verdict files judge the spec-driven-development feature only. For another
+feature the llm items are unjudged, and score 2 uses the predicates below.
 """
 
 from __future__ import annotations
@@ -100,6 +103,11 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
     return grouped
 
 
+def is_judged(feature: Path) -> bool:
+    """The verdicts are about this one feature (judge_claude.py, SCOPE)."""
+    return feature.resolve() == DEFAULT_FEATURE.resolve()
+
+
 def parse_registry() -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
     cur: dict[str, str] = {}
@@ -125,7 +133,7 @@ def score1(feature: Path) -> tuple[int, int, list[str]]:
     grouped = collect(feature)
     judgments: dict[str, dict] = {}
     source = JUDGED
-    if source.exists():
+    if source.exists() and is_judged(feature):
         raw = yaml.safe_load(source.read_text(encoding="utf-8")) or {}
         judgments = {j["id"]: j for j in raw.get("items", [])}
     passed, lines = 0, []
@@ -224,8 +232,8 @@ def a_contract_cited(feature: Path) -> bool:
 def a_dh_newest_first(feature: Path) -> bool:
     for p, text in _texts(feature).items():
         if "decision-history" in p.parts:
-            dates = re.findall(r"^\| ARD-[A-Z]+ \| (\d{4}-\d{2}-\d{2})", text, flags=re.M)
-            return dates == sorted(dates, reverse=True)
+            dates = re.findall(r"^\|[ *~]*ARD-[A-Z]+[ *~]*\| (\d{4}-\d{2}-\d{2})", text, flags=re.M)
+            return bool(dates) and dates == sorted(dates, reverse=True)
     return False
 
 
@@ -247,7 +255,7 @@ def score2(feature: Path) -> tuple[float, list[str]]:
     data = yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))
     entries = data["annotations"]
     verdicts: dict[str, str] = {}
-    if ANNOT_VERDICTS.exists():
+    if ANNOT_VERDICTS.exists() and is_judged(feature):
         raw = yaml.safe_load(ANNOT_VERDICTS.read_text(encoding="utf-8")) or {}
         verdicts = {i["id"]: i["verdict"] for i in raw.get("items", [])}
     plus = minus = 0
@@ -283,6 +291,8 @@ def main() -> None:
     feature = Path(args.feature)
     if not feature.is_absolute():
         feature = ROOT / feature
+    if not md_files(feature):  # the checks would find nothing wrong in nothing
+        sys.exit(f"no markdown under {feature}")
 
     passed, total, s1_lines = score1(feature)
     s2, s2_lines = score2(feature)

@@ -14,7 +14,7 @@ last_verified: 2026-11-24
 
 ## Problem Statement
 
-用户 8 月 1 日起只要状态栏显示当前文件夹路径（PRD-K），本机配置已改，旧版 SKILL.md 却仍是五字段版。
+从 8 月 1 日起，用户只要状态栏显示当前文件夹路径（PRD-K）。本机配置已经改了，旧版 SKILL.md 却仍是五字段版。
 照旧版执行会不备份、不询问就覆盖 `~/.tmux.conf`（PRD-L）。本 skill 要能原样重建本机现行的状态栏（ARD-M）。
 
 ## Solution
@@ -30,14 +30,14 @@ last_verified: 2026-11-24
 ## Implementation Decisions
 
 skill 有 SKILL.md 和 `propose.sh`。后者把两个拟用的文件写到临时目录，样式照本机现行文件（ARD-M）；没有安装步骤。
-以前由 agent 按文字描述手工替换旧段落；2026-12-26 用本机的配置一试，会删掉别的程序写在段落里的行，所以改成脚本。
+以前由 agent 按文字描述手工替换旧段落。2026-12-26 用本机的配置试了一次，这样做会删掉别的程序写在段落里的行，所以改成脚本。
 `status_info.sh` 只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（ARD-M）。
 
 ## Design
 
 **DSGN-A 触发。** 用户说"customize tmux""tmux bar""tmux status"等短语时使用（PRD-H）。zsh 提示符和 tmux 插件安装不用本 skill。
 
-**DSGN-B 右侧路径脚本。** tmux 把当前窗格路径作为参数传给 `status_info.sh`（PRD-K）。脚本不自己问 tmux：同时连着两个会话时，`tmux display-message` 给的是最近用过的那个，另一条状态栏就显示错的路径。家目录本身显示成 `~`，家目录开头换成 `~`；取不到路径时输出 `~`（ARD-M）。
+**DSGN-B 右侧路径脚本。** tmux 把当前窗格路径作为参数传给 `status_info.sh`（PRD-K）。脚本不自己去问 tmux，因为同时连着两个会话时，`tmux display-message` 给的是最近用过的那个会话的路径，另一条状态栏就会显示错的路径。家目录本身显示成 `~`；路径以家目录开头时，开头这一段换成 `~`；取不到路径时输出 `~`（ARD-M）。
 
 **DSGN-C 状态栏样式。** 单行，底色 `#102D46`（Benjamin Blue 的 Deep Ocean），文字 `#EAE7DD`（ARD-M）。
 右侧是黄色 📂 加白色路径，长度上限 200。
@@ -49,12 +49,12 @@ skill 有 SKILL.md 和 `propose.sh`。后者把两个拟用的文件写到临时
 副本名形如 `~/.tmux.conf.bak-YYYYmmdd-HHMMSS`（PRD-L、ARD-M）。
 
 **DSGN-F 先给用户看 diff。** 新文件先写到临时目录，再用 `diff -u` 和现有文件对比（PRD-L）。
-conf 的 diff 去掉了状态栏设置以外的行、后面又没有再出现时，什么都不写，告诉用户是哪些行，然后停下。
+如果 conf 的 diff 去掉了状态栏设置以外的行，而这些行在后面又没有再出现，就什么都不写，告诉用户是哪些行，然后停下。
 用户说"是"才写入；两份 diff 都为空就说明已是最新，直接结束（ARD-M）。
 
-**DSGN-G 只替换状态栏的设置。** `propose.sh` 只换掉设置了新段落里那些选项的行，不管它们在哪里（ARD-M）。
+**DSGN-G 只替换状态栏的设置。** 新段落会设置一批选项，`propose.sh` 只换掉旧文件里设置这些选项的行，不管它们在哪里（ARD-M）。
 别的程序写在中间的行、加在状态栏后面的内容（`set -ag status-right`），以及 tmux-continuum 自动保存会话的调用都留着；`status-keys`、`status-position` 这类新段落不设的选项也不动。
-没有旧设置时，放在第一行加载插件的命令之前，没有插件就放在末尾。再跑一次结果不变。
+没有旧设置时，新段落放在第一行加载插件的命令之前；没有插件就放在末尾。再跑一次，结果不变。
 真彩色、鼠标、插件等其他行一律不动；写完用 `tmux source-file` 重新加载。
 
 **DSGN-I 让位给 walter-worker。** `~/.tmux.conf` 里有 walter-worker 的段落时，状态栏由它设置，样式相同；本 skill 什么都不写，告诉用户后停下。否则两份设置并存，后读的会盖掉 walter-worker 的。
@@ -206,7 +206,7 @@ flowchart TD
 
 ## Testing Decisions
 
-`tests/test_tmux_status_bar.py` 测 `propose.sh`：换掉哪些行、留下哪些行、再跑一次不变、路径怎么显示，有 tmux 时还让它读一遍。agent 怎么照 SKILL.md 做没有自动测试。
+`tests/test_tmux_status_bar.py` 测 `propose.sh`：换掉哪些行、留下哪些行、再跑一次不变、路径怎么显示；有 tmux 时，还让 tmux 把配置读一遍。agent 怎么照 SKILL.md 做，没有自动测试。
 2026-11-24 核对过：SKILL.md 里的脚本和状态栏段落与本机文件逐字一致，`diff` 没有输出（ARD-M）。
 验证方式就是看状态栏；没有输出时按 Fallback 一节检查窗格路径、脚本执行权限和右侧长度，再按不对的那一项处理。
 
@@ -231,7 +231,7 @@ walter-worker 曾有带 worktree 和 emoji 的富版脚本，可用 `git show 87
 ## Drawbacks
 
 脚本不读 git，状态栏上看不出分支和未提交的改动（PRD-B、PRD-C 已被 PRD-K 取代）。
-脚本全文嵌在 SKILL.md 里，改字段时说明、脚本和图例要一起改。
+脚本和状态栏段落都由 `propose.sh` 写出，样式表和说明在 SKILL.md 里，改字段时两个文件要一起改。
 执行 skill 仍会换掉用户手改过的状态栏段落；有备份和确认，但要用户自己看懂 diff。
 
 ## Risks and Mitigations
@@ -239,8 +239,8 @@ walter-worker 曾有带 worktree 和 emoji 的富版脚本，可用 `git show 87
 | 风险 | 缓解 |
 |---|---|
 | 用户以后又改了本机状态栏，SKILL.md 再次过时 | 写前看 diff；本机改动后同步更新 SKILL.md（ARD-M） |
-| 找旧状态栏段落时多删或漏删了行 | diff 里只能出现状态栏相关的行，否则不写（DSGN-F、DSGN-G） |
-| `~/.tmux.conf` 里没有 `# --- Status Bar` 标记 | 按选项名找旧行；都没有就插到第一行 `run-shell` 之前（DSGN-G） |
+| 找旧状态栏段落时多删或漏删了行 | conf 的 diff 去掉的每一行，要么是状态栏的设置，要么在后面又出现，否则不写（DSGN-F、DSGN-G） |
+| `~/.tmux.conf` 里没有 `# --- Status Bar` 标记 | 按选项名找旧行；都没有就插到第一行加载插件的命令之前，没有插件就放在末尾（DSGN-G） |
 
 ## Open Questions
 
@@ -269,3 +269,5 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | — | 2026-12-26 | DSGN-B：路径改由 tmux 传参（skill-factory 的 ARD-O） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-G、新的 DSGN-I 和图：旧段落由 `propose.sh` 替换，不再删掉别的程序的行；有 walter-worker 的段落时让位。DSGN-B：家目录显示成 `~` |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 风险表里新段落的插入位置改成和 DSGN-G 一致。Drawbacks 更正：脚本由 `propose.sh` 写出，不在 SKILL.md 里；风险表里检查 diff 的说法改成和 DSGN-F、SKILL.md 的 Step 3 一致 |

@@ -18,6 +18,7 @@ opencode 会话按 id 前缀引用；Claude 会话按 `~/.claude/history.jsonl` 
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-O | 2026-12-27 | 按坐标判断湾区；链式发现做到没有新 calendar 为止；新 calendar 写进 `~/project/luma/calendars.json`，不再写回 SKILL.md（改了 ARD-A 的这一条） |
 | ARD-N | 2026-11-24 | 补上 Strategy 1 代码块缺的结束标记，让 Preference Learning 标题重新显示；代码本身不动 |
 | ARD-A | 2026-08-02 | 从活动详情页挖新 calendar，每次发现都写回 SKILL.md；关键字命中的活动必抓详情 |
 | ARD-B | 2026-07-23 | 报名成功以成功页面加 my-events 页面的状态为准，看不到就重报 |
@@ -34,6 +35,16 @@ opencode 会话按 id 前缀引用；Claude 会话按 `~/.claude/history.jsonl` 
 | ARD-M | 2026-07-10 | 把七条标准写成 personal skill，只搜一个月内，用 preferences.json 记反馈 |
 
 ## Evidence Appendix
+
+### ARD-O
+
+理由：2026-12-27 把 SKILL.md 里的代码原样对公开接口跑了一遍。接口把城市从 `geo_address_json` 移到了 `geo_address_info`，212 场活动的城市全是空的，湾区过滤一场也没有挡住。
+代码只追了一层 calendar；如果追到底，是 38 个 calendar、234 场活动。城市名单里也没有 Stanford。
+这个 skill 随 plugin 安装，安装好的副本一更新，写回 SKILL.md 的内容就丢了（skill-builder 的 DSGN-E）。
+被否决的方案：只换字段名，城市名单继续手工补（名单还漏了 Mill Valley、Pacifica）；让每次运行都去改仓库里的 SKILL.md。
+出处：定时巡检第 31 轮（2026-12-27）的运行结果；这条由 agent 定，用户没有逐条选。
+
+**Depends on:** ARD-A, ARD-D, ARD-H
 
 ### ARD-N
 
@@ -79,11 +90,12 @@ agent 拦截 Luma 网页下拉时调的接口，发现 `api.luma.com/calendar/ge
 理由：用户说"hackathon 也可以取"，但不能是"给小公司做产品试验的"；只给产品 credit 的不去（PRD-L）。
 agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"，随即改为 1K（commit 0308f52、ff935e3）。
 被否决的方案：完全不收 hackathon。出处：1de9cb65（2026-07-23）；commit c629b15、0308f52、ff935e3。
+**后来的修改。** 用户 2026-12-27 确认：1K 美元是加分线，不是门槛；奖金不到 1K 的 hackathon 保留，只是不加分。必须有现金或礼品卡、主办方的要求不变。
 
 ### ARD-G
 
 理由：用户问"luma没有api吗？"和"或者mcp"。agent 查到官方 REST API 要 Luma Plus 订阅（约 59 美元每月）。
-而且它只能查自己 calendar 下的活动，帮不了发现别人的活动。用户回答"不用写， 就抓吧"。
+而且它只能查自己 calendar 下的活动，不能用来发现别人的活动。用户回答"不用写， 就抓吧"。
 被否决的方案：官方 REST API；社区的 Luma MCP server。出处：1de9cb65（2026-07-23）。
 
 ### ARD-H
@@ -93,7 +105,7 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 
 ### ARD-I
 
-理由：用户去过的两场活动产品太小、易被替代；要求每个 speaker 和 host 用 maigret 查，必须牛校或大厂（PRD-E、PRD-K）。
+理由：用户去过两场活动，产品都太小，容易被替代。用户要求用 maigret 查每个 speaker 和 host，他们必须是牛校或大厂的背景（PRD-E、PRD-K）。
 "知名独角兽或大公司的 VP 以上"这第三条路，由 agent 写入，用户没有逐条确认。
 被否决的方案：五项背景过一项即可（ARD-L）。出处：1de9cb65（2026-07-23）；commit 0a50040。
 
@@ -128,3 +140,6 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 | — | 2026-11-24 | 新增 ARD-N：补上代码块结束标记 |
 | — | 2026-12-26 | ARD-N：QUES-A、QUES-C 已定，说明跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 新增 ARD-O：按坐标过滤、追到底、新 calendar 存在本机 |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | ARD-F 加一行后来的修改：1K 美元是加分线，不是门槛（用户确认） |

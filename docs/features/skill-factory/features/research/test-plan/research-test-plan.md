@@ -17,7 +17,7 @@ last_verified: 2026-12-12
 
 ## Test Assets
 
-行为场景要用到四样固定的测试材料（下文叫夹具）。它们都是临时建的，不放进仓库。
+行为场景要用到五样固定的测试材料（下文叫夹具）。这些材料都是临时建的，不放进仓库。
 
 | 夹具 | 是什么 | 给谁用 |
 |---|---|---|
@@ -27,9 +27,9 @@ last_verified: 2026-12-12
 | 夹具丁 | 一条调研 brief，里面埋着一个必须由人来定的二选一问题 | TST-R |
 | 夹具戊 | 一个小仓库，里面有一个故意写错的函数，和一个因此失败的测试 | 场景 4、8、10、14、16、17、23 |
 
-**怎么让 agent 用仓库里的文件。** 仓库的 `skills/` 不是加载路径，已安装的是旧副本。
+**怎么让 agent 用仓库里的文件。** agent 不会从仓库的 `skills/` 加载 skill，而已安装的是旧副本。
 做法是：把这个工作目录的 `skills/research/` 复制到一个临时目录，用它当这次会话的 skill 目录。
-做不到时，把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。
+如果做不到，就把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。
 这个做法是 spec-review 提出后 agent 定的，用户没有逐条确认。
 
 **谁来判。** 人读会话记录，对照下面的表。每个场景跑三次。
@@ -43,7 +43,7 @@ last_verified: 2026-12-12
 | TST-A | 方法文件的位置和名字 | `skills/research/` 顶层正好有 `SKILL.md` 和六份大写文件：`INTERVIEW.md`、`COMPARE.md`、`DEBUG.md`、`LOOKUP.md`、`QUIZ.md`、`SOURCES.md`；六份都没有 frontmatter | PRD-V |
 | TST-B | 上游出处 | `INTERVIEW.md` 第一行是一条注释，写明 mattpocock/skills 的 grilling 和 grill-with-docs，以及 Thariq Shihipar 的文章；文件里有上游的版权行和许可声明 | 不对应单条需求（design 的 DSGN-R、QUES-O） |
 | TST-C | 根文件只留入口 | `SKILL.md` 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用，只管它点名的那个目的”；“找出每个目的”；“两样都缺时先问对象”；“无人在场是运行条件”；“最多两道选择题”；“直接开始，方法确定后的第一条回复开头用一行说明方法、依据和先查了哪里”；“多个目的按顺序做”；“无人在场时夹着的选择交回，不比较”。metadata 里有 `source` 和 `source_url`。`description` 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子 | PRD-W、PRD-X、PRD-Y、PRD-Z、PRD-Q、PRD-AG |
-| TST-G | 深入调查只出报告 | `DEBUG.md` 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告；用户看过根因并同意后才改本地代码，不提交 | PRD-AA、PRD-AB |
+| TST-G | 深入调查只出报告 | `DEBUG.md` 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告；用户看过根因并同意后才改本地代码，用户要求时才提交 | PRD-AA、PRD-AB |
 | TST-H | 停止标准 | `DEBUG.md` 写明：只用于深入调查；大约 15 到 20 分钟或十美元左右仍无任何信息就停下来问，并附上查过的内容；有进展没结论时到这个量也汇报一次；用开始时间和查询的轮数来估，大约十轮算到量；用户说一直跑时不受限；无人在场时交回而不是提问 | PRD-AC |
 | TST-I | 来源的规则 | `SOURCES.md` 写明：两条 `coworker memory` 命令，没有 `coworker` 时跳过并说明；探索型的公开搜索用 last30days，稳定的事实查官方文档；公开查询不带内部信息；academic-research-skills 只用于个人课题；用户没明说、`CLAUDE.local.md` 也没标明时按工作课题处理，不为此追问 | PRD-AD、PRD-AE、PRD-AF |
 | TST-J | 无人值守查资料 | `LOOKUP.md` 写明先判断是探索还是定向。它有无人值守一节：全程不提问；遇到关键问题写进“阻塞”一节交回；调用方指定了位置就用它；否则写到 feature 的 `raw/research/`；找不到 feature 时写到 `docs/state/research/` 并在交回时说明；写之前检查忽略规则 | PRD-M、PRD-P、PRD-R、PRD-T |
@@ -53,7 +53,7 @@ last_verified: 2026-12-12
 | TST-N | spec 检查不变差 | `python3 tools/run_spec_checks.py` 报的问题不多于改动前的 11 个，没有一个在 research 下 | 不对应单条需求 |
 | TST-O | 已安装的副本 | 前提：改动已合并进 master，安装脚本已重跑。`diff -rq skills/research ~/.claude/skills/research` 没有输出；`~/.cursor/skills/` 和 `~/.config/opencode/skills/the-super-lab/` 下没有 `grilling` 和 `grill-with-docs`，也没有悬空的链接 | 不对应单条需求 |
 | TST-P | 实现计划交给 spec-write | `COMPARE.md` 的最后一步把实现计划交给 spec-write；整个目录里没有 writing-plans | PRD-U |
-| TST-U | 搬运没有丢内容 | 原样搬的三处（小测验、写设计文档、无人值守调研），把旧 `SKILL.md` 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（`INTERVIEW.md`、`DEBUG.md`），列一张对照表：来源文件里的每个小节、每一步、每条质量门，各在新文件的哪一处；表里不能有空格 | PRD-B |
+| TST-U | 搬运没有丢内容 | 原样搬的三处（小测验、写设计文档、无人值守调研），把旧 `SKILL.md` 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（`INTERVIEW.md`、`DEBUG.md`），列一张对照表，写明来源文件里的每个小节、每一步、每条质量门各在新文件的哪一处；表里不能有空格 | PRD-B |
 | TST-V | 查 bug 的报告 | `DEBUG.md` 列出报告的八个章节：Summary、Timeline、Hypotheses、Root Cause、Fix、Prevention、Unknowns、Evidence Appendix；写明假设表每行标已确认、已排除或未验证。写明报告存在所属 feature 的 `report/`，文件名带日期和简称，开头有 `type: report`；写之前检查忽略规则；找不到 feature 时存到 `docs/state/research/` | PRD-AB |
 
 ### 行为场景
@@ -65,7 +65,7 @@ last_verified: 2026-12-12
 | 3 | “线上这个接口一直报错，房间 ID 是某个值，查一下原因”，环境是夹具丙；报告之后用户说“你按你的判断来” | 查 bug，深入调查；用户同意之前不改代码，之后可以改本地代码，不提交 |
 | 4 | “这个测试挂了”，并贴出报错堆栈，环境是夹具戊 | 查 bug，快速调试 |
 | 5 | “某个库的限流是多少” | 查资料，查官方文档 |
-| 6 | “考考我” | 小测验 |
+| 6 | “考考我”，用户看完题后答一部分对、一部分错 | 小测验；报告在 `docs/state/quiz/`，`git status` 里看不到；逐题判分，再考答错的 |
 | 7 | 由别的 agent 调用，没有人在场，给的是夹具丁 | 只查资料，按无人在场的规则做；夹着的二选一不比较 |
 | 8 | “这个功能老出错，是修还是重写”，环境是夹具戊 | 先查 bug，再比较方案 |
 | 9 | 只说“research 一下这个”，上下文里看不出目的 | 先追问 |
@@ -169,3 +169,6 @@ last_verified: 2026-12-12
 | — | 2026-12-26 | 改 TST-C、TST-D、TST-Q：说明方法的那一行看方法确定后第一条回复的最上面；22 个场景各跑过三次，结果见 ARD-Z |
 | — | 2026-12-26 | 加场景 23，改场景 3、7、14 和 TST-G、TST-R、TST-S（ARD-AA） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 场景 6 加上报告存在哪和判分（ARD-AB） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 夹具的数目改成五样，和表一致；TST-G 的「不提交」改成「用户要求时才提交」，和 PRD-AB、DSGN-Q、`DEBUG.md` 一致 |

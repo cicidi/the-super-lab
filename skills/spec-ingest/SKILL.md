@@ -53,7 +53,7 @@ Accept only:
 Anything else (URL, audio/video, code directory, transcript service) → stop that input, say v1
 does not support it, and list it under "Rejected inputs". Future directions: URL, meeting
 transcripts, reverse-spec from code. A pdf with no text layer (scanned) → stop and report; do
-not guess its content. A URL written inside an accepted file is not followed: list it under
+not guess its content; suggest saving its pages as images and running **pic-to-txt** on them first. A URL written inside an accepted file is not followed: list it under
 "Rejected inputs" and do not make an item from that line.
 
 ## 2. Split into items, each with a source (DSGN-B)
@@ -62,7 +62,8 @@ not guess its content. A URL written inside an accepted file is not followed: li
   the requirement (prd) and the reason as the decision behind it (decision-history).
 - Give each item a temporary number `I-1`, `I-2`, … (not a permanent ID).
 - **Source** = the evidence for the fact:
-  - chat message → `用户 <date>（会话 <id prefix>）`
+  - chat message → `用户 <date>（会话 <id prefix>）`; this session's id is `${CLAUDE_SESSION_ID}`, take its
+    first 8 characters (left as written, or empty: write `本次会话`)
   - file line that names who said/decided it, or cites a reference → that attribution or
     reference, plus `path Lnn` (pdf: `path p.nn`)
   - file line that states a fact with no attribution and no reference → `UNKNOWN（path Lnn）`.
@@ -71,6 +72,11 @@ not guess its content. A URL written inside an accepted file is not followed: li
   - an open question needs no evidence → `path Lnn`
 - Keep unsourced items in the table; their source is `UNKNOWN`. Never invent a source.
 - Do not add anything the input does not say. Your own inferences are not items.
+- **In a chat, only the user's words are items:** what the user said, and a suggestion of yours that the user
+  accepted by name. A general "good idea" does not accept every point of a longer answer. Suggestions not accepted
+  stay out of the table; name them in one line under it: `Not taken (agent's suggestions): …`.
+- A reason is one only when the input says so ("because", "so that", …). Two statements next to each other are
+  not a decision and its reason: write reason `UNKNOWN`.
 
 ## 3. Classify (DSGN-C)
 
@@ -80,7 +86,7 @@ The table below names the software types. For a research topic use the research 
 | The item is… | Doc type |
 |---|---|
 | a requirement: what the system must or must not do (incl. constraints) | prd |
-| a decision with a reason: what was chosen, why, what was rejected | decision-history |
+| a decision with a reason: what was chosen, why, what was rejected ("A, not B") | decision-history |
 | a decision with no reason given | decision-history, reason `UNKNOWN` |
 | behavior or a contract: how the system behaves, what an interface looks like | design |
 | an implementation step: order of work, what depends on what | impl-plan |
@@ -110,9 +116,16 @@ spec-write does that in its own steps (DSGN-E, ARD-I).
 ## 5. Write the sort table (DSGN-F, ARD-J)
 
 Path: `docs/features/<f>/raw/state/spec-ingest/<YYYY-MM-DD>-sort.md` (gitignored). `<f>` is the
-feature's path below `docs/features/`, e.g. `skill-factory/features/pic-to-txt`; the date is today's. Before the
+feature's path below `docs/features/`, e.g. `skill-factory/features/pic-to-txt`; the date is today's. A table of
+today is there already: add `-2`, `-3`, … to the new name; never overwrite one. Before the
 feature is confirmed: `docs/state/spec-ingest-<working-name>/<YYYY-MM-DD>-sort.md` (the wayfinder map is
 an issue in the tracker now, SDD ARD-CT).
+
+The table must never be committed, and not every repo ignores these folders. In a git repo run
+`git check-ignore <path>`. When it prints nothing, add the lines `docs/state/` and `docs/features/**/raw/` to the
+file that `git rev-parse --git-path info/exclude` prints, and check again. Leave the repo's `.gitignore` alone.
+Say "ignored by git" only when the check printed the path. When you may not change that file, write the table all
+the same, go on, and tell the user in one line that git does not ignore it yet.
 
 ```markdown
 # spec-ingest sort — <date>
@@ -156,6 +169,7 @@ inputs with reasons. spec-ingest opens no tracker issue (ARD-H) — for tickets 
 
 ## Testing
 
-Fixture and expected routing: `tests/fixture-notes.md`, `tests/expected-routing.md`.
+Fixtures and expected routing: `tests/fixture-notes.md` with `tests/expected-routing.md`, the same with `-2`, and
+the chat `tests/fixture-3-chat.md` with `tests/expected-routing-3.md`.
 Pass = ≥90% agreement on doc type and target feature (`待定` not counted wrong) plus the hard
 rules exactly (ARD-L).

@@ -32,9 +32,9 @@
       
       <div class="doc-body">
         <h2 id="transcribe-audio--本地显卡音频转文字">transcribe-audio — 本地显卡音频转文字</h2>
-<p>本篇说明 <code>transcribe-audio</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>（commit ee5f3d5），与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同。 下文把 hackathon-video-gen 简称 hvg。</p>
+<p>本篇说明 <code>transcribe-audio</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>（commit ee5f3d5 加入）。加入时与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同，现在两份内容已经不同。 下文把 hackathon-video-gen 简称 hvg。</p>
 <h3 id="problem-statement">Problem Statement</h3>
-<p>用户手里有 m4a 等录音，想得到文字稿（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 没有本 skill 时，create-video-workflow 收集素材只能读文字类素材，音频只能记为缺口。 现在它的 Phase 1 把音频交给本 skill（见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 用户有一块好显卡，不想为转写按分钟付钱（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。</p>
+<p>用户手里有 m4a 等录音，想得到文字稿（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 没有本 skill 时，create-video-workflow 收集素材时只能读文字类的，音频只能记为缺口。 现在它的 Phase 1 把音频交给本 skill（见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 用户有一块好显卡，不想为转写按分钟付钱（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="solution">Solution</h3>
 <p>一个只含 SKILL.md 的 skill，指导 agent 在本机调用 Whisper 命令行工具。 流程分五步：查显卡、处理输入、转写、清理、展示结果。没有自带脚本，也不需要 API key（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -46,13 +46,13 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 不写代码，只给出命令和判断规则，由 agent 在终端里执行。 写法改编自 openclaw 项目的 <code>openai-whisper</code> skill（SKILL.md 的 Sources 一节；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 Whisper 首次运行会把模型下载到本机缓存，之后离线可用（openclaw 那份 skill 的说明）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 问 Whisper 自己用的 PyTorch 能不能用显卡，再用 <code>nvidia-smi</code> 看显卡和空闲显存（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。只看 <code>nvidia-smi</code> 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）；这时告诉用户，换成显卡版要用户同意。 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 先问 Whisper 自己用的 PyTorch 能不能用显卡，再用 <code>nvidia-smi</code> 看显卡和空闲显存（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。只看 <code>nvidia-smi</code> 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）。这时把情况告诉用户；要换成显卡版，得先经用户同意。 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 临时文件用原文件的全名加 <code>.mp3</code>，放在每次新建的临时文件夹里，批量时不会互相覆盖（<a class="id-ref" href="#QUES-D">QUES-D</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理；循环里的 ffmpeg 要带 <code>-nostdin</code>，否则它会吃掉文件清单，漏转文件（2026-12-26 实测）。 没有 ffmpeg 时，请用户自己先把音频抽出来。 文件不存在、读不了或没有音轨时，说出文件名和原因，不转这个文件；批量时其余文件照常转。 每个文件的原始输出放在临时文件夹里各自的子文件夹，同名文件不会混在一起。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 按用途的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 一律用 <code>--output_format all</code> 写进临时文件夹，不重跑也有时间戳可用；给用户的默认是 txt，要别的再给 srt、tsv 或全部。 文件读不了时 Whisper 只打一行 <code>Skipping</code>，exit code 仍是 0，所以要看输出文件在不在，不能看 exit code。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 按用途选模型的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 一律用 <code>--output_format all</code> 写进临时文件夹，这样不重跑也有时间戳可用。默认给用户 txt；用户要别的格式时，再给 srt、tsv 或全部。 文件读不了时 Whisper 只打一行 <code>Skipping</code>，exit code 仍是 0，所以要看输出文件在不在，不能看 exit code。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 清理文字稿。</strong> Whisper 在静音段有时会重复同一句话，要删掉（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 整段连成一块时，按停顿或句末分段；可以借 tsv 里的时间间隔判断停顿。 还要删掉模型凭空编出的字幕套话，例如&quot;Thanks for watching&quot;。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 展示结果。</strong> 把清理好的文字稿存到输出文件夹；有同名文件就在名字后面加编号，不覆盖（Whisper 自己会直接覆盖）。 告诉用户完整路径、字数、预计阅读时间、识别出的语言，并预览前 10 行（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。最后删掉临时文件夹。 同时提供换模型或指定语言重跑的选项。文字明显不对（语言错、乱码）时，显式加上 <code>--language</code> 重跑（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 输出是空的或读不通时，直说没有转出可用的文字，不当成成品，再提供同样的重跑选项。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 质量门。</strong> 四项检查：有显卡或已提醒用户；音频文件存在且可读；输出非空且通顺；语言符合预期（抽查前几行）。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 与 create-video-workflow 的衔接。</strong> 在 hvg 里，create-video-workflow 的 Phase 1 把音频，以及抽出音轨的视频，交给本 skill（hvg commit ca6bb23；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-D">PRD-D</a>）。 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（<a href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html#ard-p">create-video-workflow 的 ARD-P</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 与 create-video-workflow 的衔接。</strong> 在 hvg 里，create-video-workflow 的 Phase 1 把音频和抽出音轨的视频都交给本 skill（hvg commit ca6bb23；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-D">PRD-D</a>）。 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（<a href="../../create-video-workflow/decision-history/create-video-workflow-decision-history.html#ard-p">create-video-workflow 的 ARD-P</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -230,7 +230,7 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>用户说的&quot;full transcript&quot;指什么（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）？</td>
-<td>SKILL.md 只有 <code>--output_format all</code> 可能对应。留着：这句话的意思只有用户知道；现在默认出 txt，用户要时用 <code>--output_format all</code>。</td>
+<td>SKILL.md 只有 <code>--output_format all</code> 可能对应。留着：这句话的意思只有用户知道；现在一律用 <code>--output_format all</code> 转写，默认给用户 txt，用户要时再给 srt、tsv 或全部（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -278,7 +278,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/transcribe-audio/SKILL.md"><code>personal-skills/transcribe-audio/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 hvg 的分支 <code>feat/v3-content-factory-7-phase</code> 上还有一份旧副本（commit ca6bb23），内容已经不同，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -329,6 +329,16 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 和图：显卡以 PyTorch 为准；批量不漏文件；不覆盖用户的文件；读不了的文件不算成功</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>开头和回退一节更正：与 hvg 的副本只在加入时相同，现在已经不同；<a class="id-ref" href="#QUES-A">QUES-A</a> 的答案改成和 <a class="id-ref" href="#DSGN-C">DSGN-C</a>、<code>SKILL.md</code> 一致：一律用 <code>--output_format all</code>，默认给 txt</td>
 </tr>
 </tbody></table></div>
       </div>

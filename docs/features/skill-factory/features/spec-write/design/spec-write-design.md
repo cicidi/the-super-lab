@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-26
+last_verified: 2026-12-27
 ---
 
 # spec-write — 写和改 spec 文档
@@ -38,7 +38,7 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 | 什么时候用 | 新建或修改 spec 文档 |
 | 输入 | 用户的意图；三份标准文件 |
 | 产出 | 改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（[SDD 的 ARD-CF](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cf)） |
-| 不能做的事 | 没有先找到这件工作的地图或工单就动笔（[SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（SDD design 的 DSGN-A；新建文件不算，挪出内容算修改，[SDD 的 ARD-CE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
+| 不能做的事 | 没有先找到这件工作的地图或工单就动笔（[SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有申请到例外（SDD 的 ARD-ED）（SDD design 的 DSGN-A；新建文件不算，挪出内容算修改，[SDD 的 ARD-CE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
 
 **DSGN-B 标准不写在 skill 里。** 路径、章节、编号和行数的规则在三份标准文件里：`SPEC-STANDARD.md`、`SPEC-PRESENTATION.md` 和 `SPEC-HTML-STANDARD.md`。skill 只说什么时候读、怎么用（PRD-A）。
 
@@ -46,7 +46,15 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 **DSGN-D 脚本从哪里运行。** 检查脚本和建站脚本用 plugin 目录 `tools/` 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 `tools/`（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。仓库没有提交钩子、用户想要时，skill 告诉用户 `enable_commit_hook.sh` 这条命令，不自己运行。
 
-**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 DSGN-E、DSGN-J；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 `Depends on:`；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。
+**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 DSGN-E、DSGN-J；它的 ARD-DN、ARD-DO）。这个 skill 照做四件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 `Depends on:`；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录；spec-review 复议过的决定（SDD 的 ARD-EC），人答保留就在附录加一行 `Challenged`，没有 ARD 的先补一条，人答改就写新决定。不替人选。
+
+**DSGN-F 措辞检查。** 第 13 步的最后一项（PRD-G）。中文句子用 `humanizer-zh`，英文句子用 `humanizer`；这两个 skill 都是从别人的仓库导入的，专门去掉文字里的 AI 味。
+
+- 只管这次写的或改的正文，同一篇里别的旧文字不动。标题、编号、链接、表头、固定取值、代码、流程图、引文和作者原话都不动。
+- 不加事实、数字和例子，`humanizer` 自己允许补充时也不加；理由、出处、`UNKNOWN`、条件和术语的解释不删。
+- 和三份标准文件冲突时，听标准文件的。
+- 改完逐句对照原文，意思变了的退回。
+- 没装对应的 skill 就跳过，并告诉用户。
 
 ## Flow
 
@@ -125,11 +133,11 @@ flowchart TD
   onego["新文件可以一次写完"]
   fits{"这处修改不超过 10 行，也不超过<br/>200 个字符吗（两条都要满足）？"}
   doEdit["做这处修改"]
-  how{"拆开，还是申请 restructure？"}
+  how{"AI 认为需要一次改完吗？<br/>（例如拆开反而看不清）"}
   split["拆成几处修改，每一处<br/>都在两条上限之内"]
-  askR[/"申请做一次 restructure（重组）"/]
+  askR[/"申请例外：说明改哪里、大约多少行、<br/>为什么不拆"/]
   auth{"得到授权了吗？"}
-  recARD["把这次授权记成一条 ARD"]
+  recARD["一次改完，在 Change Log 的那一行<br/>写明是例外"]
   s7["7. 只用字母前缀的 ID：PRD-A、DSGN-B、<br/>ARD-C、IMPL-A、TST-A、QUES-A"]
   rs{"是研究类 feature 吗？"}
   rids["用 RQ-A、SYN-A、KJ-A、<br/>MON-A、VER-A、EV-A"]
@@ -148,8 +156,8 @@ flowchart TD
   moved -->|"否"| onego
   fits -->|"是"| doEdit
   fits -->|"否"| how
-  how -->|"拆开"| split
-  how -->|"restructure"| askR
+  how -->|"否"| split
+  how -->|"是"| askR
   askR --> auth
   auth -->|"是"| recARD
   auth -->|"否"| split
@@ -192,13 +200,20 @@ flowchart TD
   commit["引用里写明是哪个 commit"]
   s12b{"12. 有标题改了名吗？"}
   anchor["在新标题上方保留旧的锚点"]
-  s13["13. 可读性检查：把每个改过的章节重读一遍，<br/>把自己当成手上只有这篇文档和术语表的<br/>本科程序员；新写的内容里，自己起的名字<br/>和照搬的行话，在每篇第一次出现的地方<br/>写出意思"]
+  s13["13. 可读性检查：把每个改过的章节重读一遍，<br/>把自己当成手上只有这篇文档和术语表的<br/>本科程序员；自己起的名字<br/>和照搬的行话，在每篇第一次出现的地方<br/>写出意思"]
   kw{"有关键词罗列或箭头串吗？"}
   sent["改写成句子"]
   term["每个术语第一次出现时解释或加链接"]
   miss{"有术语不在术语表里吗？"}
   addg["把它加进术语表；<br/>没有 parent 的 feature 就地解释"]
-  cut["13. 精简检查：重复的改成链接，<br/>不影响维护者做法的句子删掉；流程图照样画全；<br/>想一遍空输入、全部失败和中途停下；<br/>告诉用户省了哪几个可省的章节"]
+  cut["13. 精简检查：重复的改成链接，<br/>不影响维护者做法的句子删掉；没画流程图时，<br/>想一遍空输入、全部失败和中途停下；<br/>告诉用户省了哪几个可省的章节"]
+  lang{"13. 措辞检查：新写的句子是哪种语言？"}
+  hzh[["humanizer-zh"]]
+  hen[["humanizer"]]
+  inst{"对应的 skill 装了吗？"}
+  nohum["跳过，并告诉用户"]
+  same{"逐句对照原文：<br/>意思变了吗？"}
+  undo["把意思变了的句子退回"]
   next(["转到：Process：第 14 到 16 步"])
   start --> s10
   s10 -->|"是"| s11a
@@ -229,7 +244,17 @@ flowchart TD
   miss -->|"是"| addg
   miss -->|"否"| cut
   addg --> cut
-  cut --> next
+  cut --> inst
+  inst -->|"没装"| nohum
+  inst -->|"装了"| lang
+  nohum --> next
+  lang -->|"中文"| hzh
+  lang -->|"英文"| hen
+  hzh --> same
+  hen --> same
+  same -->|"变了"| undo
+  same -->|"没变"| next
+  undo --> next
 ```
 
 ### Process：第 14 到 16 步
@@ -347,12 +372,16 @@ flowchart TD
   dep{"点名了依赖它的决定吗？"}
   askd[/"逐条问人：保留、改还是作废"/]
   recd["在那一条的附录里记一行 Dependency review"]
+  chk["附录加一行 Challenged，写明 AI 的理由<br/>和人保留的理由；没有 ARD 的先补一条"]
   other(["转到：By type：impl-plan、test-plan 和 any"])
   done(["结束"])
   start --> type
   type -->|"prd"| prd
   type -->|"design"| design
   type -->|"decision-history"| eff
+  type -->|"spec-review 复议过的决定，<br/>人答保留"| chk
+  type -->|"spec-review 复议过的决定，<br/>人答改"| row
+  chk --> done
   type -->|"impl-plan、test-plan<br/>或 any"| other
   prd --> defer
   defer -->|"是"| ard
@@ -640,6 +669,8 @@ flowchart TD
 
 - `skills/spec-organize/tests/test_skill_examples.py`：正文有四个例子（SDD 的 TST-S）。
 - `skills/spec-organize/tests/test_commit_gates.py`：提交说明缺一行就拦下（SDD 的 TST-AE）。
+- `skills/spec-organize/tests/test_skill_examples.py`：第 13 步写明两个 humanizer 和它们不能做的事（PRD-G）。
+- 措辞检查的效果由人看：skill-factory 的 TST-AC。
 - `python3 tools/check_skills.py skills/spec-write`：格式和 `Spec:` 一行。
 
 ## Out of Scope
@@ -689,4 +720,5 @@ flowchart TD
 | 0.2.0 | 2026-12-26 | Flow：按类型那张图里的关键字改用英文（SDD 的 ARD-DX） |
 | 0.3.0 | 2026-12-26 | Flow：第 13 步加精简检查；章节标题一图加可省的章节（SDD 的 ARD-DY） |
 | 0.4.0 | 2026-12-26 | Flow：第 13 步加一句，自己起的名字和照搬的行话，每篇各解释一次（SDD 的 ARD-DZ）；prd：输入没给的限制要列成未决问题（SDD 的 TST-F） |
-| 0.5.0 | 2026-12-26 | Flow 第 13 步：流程图照样画全（SDD 的 ARD-EA） |
+| 0.5.0 | 2026-12-27 | Flow：超过上限时申请例外，记在 Change Log（SDD 的 ARD-ED）；第 13 步不再分新旧（ARD-EB）；DSGN-E 和 By type 的图加复议（ARD-EC） |
+| 0.6.0 | 2026-12-27 | 新增 DSGN-F：第 13 步加措辞检查；Flow 跟着改（ARD-B） |

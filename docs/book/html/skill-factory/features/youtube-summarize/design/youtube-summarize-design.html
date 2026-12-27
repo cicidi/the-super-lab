@@ -32,9 +32,9 @@
       
       <div class="doc-body">
         <h2 id="youtube-summarize--youtube-视频转写与总结">youtube-summarize — YouTube 视频转写与总结</h2>
-<p>本篇说明 <code>youtube-summarize</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>（commit d64e05c 定稿，之后没有再改过）。</p>
+<p>本篇说明 <code>youtube-summarize</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>（2026-07-18 分四次提交写成，最后一次是 commit d64e05c；之后的改动见本篇的 Change Log）。</p>
 <h3 id="problem-statement">Problem Statement</h3>
-<p>做频道调研时，要知道几十个同类频道的视频讲了什么，一条条看完太慢（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 很多视频没有字幕，只有声音或烧进画面的硬字幕（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。 语音识别和文字识别的结果错误很多，尤其是中英混说的专业术语，原样不能用（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
+<p>做频道调研时，要知道几十个同类频道的视频讲了什么，一条条看完太慢（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 很多视频没有字幕，只有声音或烧进画面的硬字幕（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。 语音识别和文字识别的结果错误很多，尤其是中英混说的专业术语，不能原样使用（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
 <h3 id="solution">Solution</h3>
 <p>一个 skill，给一个链接，按六步走：取视频 id、抓元数据、分层转写、精校、总结、交付。 转写分三层，从最快的开始试，失败才往下一层退（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -47,15 +47,15 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发和范围。</strong> 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。 不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。 超过 2 小时的视频，用户确认后才处理（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="#QUES-H">QUES-H</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 取视频 id。</strong> 从链接的 <code>v=</code> 参数，或 <code>youtu.be/</code>、<code>/live/</code>、<code>/shorts/</code>、<code>/embed/</code> 后面的路径里取出视频 id（Step 1）。 之后的命令都用 <code>https://www.youtube.com/watch?v=&lt;id&gt;</code>，不用原链接：带 <code>list=</code> 的链接会让 yt-dlp 下载整个播放列表（2026-12-26 实测一条是 182 个视频）。 只有播放列表、没有视频 id 时，问用户要哪一个。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 时长用 yt-dlp 取，1 小时和 2 小时两条线按它判断（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）；还在直播的视频没有时长，告诉用户等直播结束。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一层：字幕接口。</strong> 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>）。先列出这条视频有哪些语言的字幕，把原声语言排在最前再取：有自动生成的字幕时以它的语言为准，没有时按第 2 步的标题和描述判断；不给语言时接口只找英文，中文视频会被误判成没有字幕。 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓元数据和评论。</strong> 用 Playwright 浏览器打开视频页，取标题、频道和订阅数、播放量、上传日期、完整描述、按相关度排的前 20 到 30 条评论（Step 2）。 时长用 yt-dlp 取，视频有没有超过 1 小时和 2 小时两条线都按它判断（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。还在直播的视频没有时长，这时告诉用户等直播结束。 这些信息有两个用途：第三层兜底，以及精校时的上下文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 第一层：字幕接口。</strong> 用 youtube-transcript-api 取手动或自动生成的字幕，拼成带时间戳的全文（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>）。先列出这条视频有哪些语言的字幕，把原声语言排在最前再取。原声语言这样判断：有自动生成的字幕时，以它的语言为准；没有时，按第 2 步的标题和描述判断。不指定语言时，接口只找英文字幕，中文视频就会被误判成没有字幕。 成功就用它当原始文字稿，跳过第二层；它同样要经过精校（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 第二层 a：音频加 Whisper。</strong> 没有字幕时，用 yt-dlp 下载 mp3，交给 Whisper 的 <code>base</code> 模型转写，有显卡就用显卡（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>）。文字稿逐段带上时间戳。 Whisper 不指定语言时会自动识别，中文、英文和中英混说都能转（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 第二层 b：截图加 OCR。</strong> 针对硬字幕：先用 yt-dlp 下载不高于 720p 的视频，再用 ffmpeg 每 10 秒抽一帧，EasyOCR 以中文简体加英文识别每一帧（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-H">PRD-H</a>）。每一帧的文字都留下，带上时间；和上一帧相同的不重复记。 两层都有结果时合并。有三种情况才跑这一层：Whisper 结果稀疏；从视频页面、描述或评论已经知道画面上有重要文字或硬字幕；用户确认有硬字幕（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 第三层：只用元数据。</strong> 前面都失败时，只用 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 抓到的信息写总结，不出文字稿（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 精校。</strong> 把原始转写、标题、描述、评论、频道主题一起交给 LLM，要求按上下文改正听错的术语（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 规则：不改说话人的观点；不加原文没有的内容；拿不准的改动用方括号标出；保留时间戳；输出纯文本。 第一层和第二层的结果都必须经过这一步，原始输出不能当最终文字稿（<a class="id-ref" href="#QUES-I">QUES-I</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 结构化总结。</strong> 从精校后的文字稿（第三层时从元数据）写出五块：一句话核心观点、3 到 7 条要点、目标观众、可操作建议、值得引用的话或数据（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 交付。</strong> 返回三样东西：存成文本文件的文字稿、内联的 markdown 总结、处理报告（用了哪几层、耗时、置信度说明）（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-G">PRD-G</a>）。 文字稿必须保存，默认存到当前工作目录，文件名是 <code>&lt;视频 id&gt;-transcript.txt</code>，并把完整路径告诉用户。 已有同名文件就在名字后面加编号，不覆盖；清理临时文件时不能碰它（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 必须先试第一层再下载；精校前必须先抓元数据；第一层和第二层之后都必须精校；必须报告用了哪几层。 必须支持中英文；处理完必须删掉音频和截帧等临时文件；视频超过 1 小时前必须提醒用户。 超过 2 小时的视频，没有用户确认不处理（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-K">PRD-K</a>；Anti-Patterns 一节）。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 质量门。</strong> 必须先试第一层再下载；精校前必须先抓元数据；第一层和第二层之后都必须精校；必须报告用了哪几层。 必须支持中英文；处理完必须删掉音频和截帧等临时文件；处理超过 1 小时的视频之前，必须提醒用户。 超过 2 小时的视频，没有用户确认不处理（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-K">PRD-K</a>；Anti-Patterns 一节）。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 存放位置。</strong> skill 文件在本仓库的 <code>personal-skills/youtube-summarize/</code>，业务项目只把它列为推荐 skill（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-I">PRD-I</a>）。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 尚未落地的需求。</strong> 到 GitHub 找现成 skill 的结果从未汇报（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-A">PRD-A</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。 和 <code>youtube-research-pipeline</code> 合成一个、开头先问要做什么的 <code>/youtube</code>，2026-08-02 推迟后没有再做（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-J">PRD-J</a>），见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <h3 id="flow">Flow</h3>
@@ -208,7 +208,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只读网页上的标题、描述和评论：首版这样做，约 5 分钟后被三层转写取代（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 只靠 yt-dlp 下载字幕：agent 实测后发现很多视频没有字幕，改用字幕接口加 Whisper 退路（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 直接用 Whisper 或 OCR 的原始输出：被否决，改为必须精校（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>Whisper 的 <code>base</code> 模型固定写死，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<p>Whisper 固定使用 <code>base</code> 模型，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -311,7 +311,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/youtube-summarize/SKILL.md"><code>personal-skills/youtube-summarize/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本不会马上同步，要等改动合并进 master，再更新安装。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -367,6 +367,16 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、C、E、F 和图：只下载这一个视频；先取时长；Whisper 和 OCR 的文字带时间戳，OCR 不再只留最后一帧</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>更正开头的「之后没有再改过」：2026-12-25 和 2026-12-26 都改过 SKILL.md</td>
 </tr>
 </tbody></table></div>
       </div>

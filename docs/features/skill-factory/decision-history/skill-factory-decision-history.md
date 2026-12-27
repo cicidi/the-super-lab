@@ -290,7 +290,7 @@ last_verified: 2026-12-13
 **决策。** 在这里写的每个 skill 都有一份 SDD spec；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套 spec 的 skill（SDD 那几个）指向那一套，完全没有 spec 的才新建。
 流程图画在 spec 的 design 那一个文件里，放在 Flow 一节，用中文。`SKILL.md` 里写一行说明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`。导入别人的 skill 时不写 spec。
 
-**后来的修改。** spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（[ARD-M](#ard-m)）。SDD 的 ARD-DY 曾让新写的 skill 少画流程图，ARD-EA 已撤回，本条照旧。
+**后来的修改。** spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（[ARD-M](#ard-m)）。2026-12-27 起新写的 skill，流程图只画分支多的步骤（SDD 的 ARD-DY）。
 
 **原因。** 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写 spec、共用 spec 的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。
 导入不写 spec，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。
@@ -1726,4 +1726,3 @@ Date: 2026-09-25
 | — | 2026-12-26 | 新增 ARD-O：检查全部 skill，移除 english-grammar-fix |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | ARD-J 加一行后来的修改（SDD 的 ARD-DY） |
-| 0.3.0 | 2026-12-26 | ARD-J：流程图的规则照旧（SDD 的 ARD-EA） |

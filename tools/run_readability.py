@@ -10,6 +10,7 @@ item uses its `##` sections as items; a doc with neither fails; drop questions t
 answers without the doc; answer the rest with only the doc and the glossary; grade; list unexplained terms.
 A listed word does not count when it is an id, a file or a command, when its quoted sentence is not in the
 doc, or when the doc or the glossary explains it in a simple form (TST-V).
+An answer of the model without the list it was asked for, or without a question for each item, fails the run.
 A run passes at >= 80% correct and 0 unexplained terms. A doc passes when 2 of 3 runs pass.
 --dry-run swaps the model for a deterministic fake one (no network).
 """
@@ -31,7 +32,7 @@ GLOSSARY_DOC = ROOT / "docs/features/spec-driven-development/design/spec-driven-
 _ID = r"((?:PRD|DSGN|PIPE|IMPL|TST|ARD)-[A-Z]+(?:-[A-Z]+)*)(?![A-Z])"  # PRD-A, DSGN-N-F, PIPE-A-D
 ID_HEAD = re.compile(rf"^(#{{2,4}})\s+{_ID}.*$", re.M)
 ID_BOLD = re.compile(rf"^\*\*{_ID}\*\*", re.M)  # PRDs: **PRD-A**：…
-ID_ROW = re.compile(rf"^\|\s*{_ID}\s*\|.*$", re.M)  # | PRD-A | … |
+ID_ROW = re.compile(rf"^\|\s*(?:\*\*)?{_ID}(?:\*\*)?\s*\|.*$", re.M)  # | PRD-A | … | or | **PRD-A** | … |
 H2 = re.compile(r"^##\s+(.+)$", re.M)
 TERM_ID = re.compile(r"(?:PRD|DSGN|PIPE|IMPL|TST|ARD|QUES|RQ|SYN|KJ|MON|VER|EV)(?:-[A-Z]+)+")
 FILE_OR_COMMAND = re.compile(r"[/_$]|^-|\(\)|\.(?:md|py|sh|ya?ml|json|html|svg|css|js|txt|toml|log)$")
@@ -103,6 +104,13 @@ def _prompt(task: str, instructions: str, payload: dict) -> str:
     return f"TASK: {task}\n{instructions}\nReply with JSON only.\nPAYLOAD:\n{json.dumps(payload, ensure_ascii=False)}"
 
 
+def _listed(out: dict, key: str) -> list:
+    """The list under `key`. Without it the answer cannot be read, and an empty list would read as "nothing wrong"."""
+    if not isinstance(out.get(key), list):
+        raise ValueError(f"the answer has no {key} list (keys: {sorted(out)})")
+    return out[key]
+
+
 def make_questions(items: list[dict[str, str]], ask: Ask) -> list[dict[str, str]]:
     out = ask(
         _prompt(
@@ -112,7 +120,10 @@ def make_questions(items: list[dict[str, str]], ask: Ask) -> list[dict[str, str]
             {"items": items},
         )
     )
-    return [q for q in out.get("questions", []) if q.get("id") and q.get("question")]
+    questions = [q for q in _listed(out, "questions") if q.get("id") and q.get("question") and q.get("answer")]
+    if len(questions) < len(items):
+        raise ValueError(f"questions for {len(questions)} of {len(items)} items")
+    return questions
 
 
 def answer(questions: list[dict[str, str]], ask: Ask, doc: str | None, glossary: str) -> dict[str, str]:
@@ -124,7 +135,7 @@ def answer(questions: list[dict[str, str]], ask: Ask, doc: str | None, glossary:
         task, payload = "ANSWER", {"questions": qs, "document": doc, "glossary": glossary}
         how = PERSONA + " Answer using only the document and the glossary."
     out = ask(_prompt(task, how + ' Return {"answers":[{"id","answer"}]}.', payload))
-    return {a["id"]: a.get("answer", "") for a in out.get("answers", []) if a.get("id")}
+    return {a["id"]: a.get("answer", "") for a in _listed(out, "answers") if a.get("id")}
 
 
 def grade(questions: list[dict[str, str]], answers: dict[str, str], ask: Ask) -> dict[str, bool]:
@@ -140,7 +151,7 @@ def grade(questions: list[dict[str, str]], answers: dict[str, str], ask: Ask) ->
             {"pairs": pairs},
         )
     )
-    return {g["id"]: bool(g.get("correct")) for g in out.get("grades", []) if g.get("id")}
+    return {g["id"]: g.get("correct") is True for g in _listed(out, "grades") if g.get("id")}
 
 
 def _plain(text: str) -> str:
@@ -193,7 +204,7 @@ def unexplained_terms(doc: str, glossary: str, ask: Ask) -> tuple[list[str], dic
         )
     )
     kept, dropped = [], {}
-    for t in out.get("terms", []):
+    for t in _listed(out, "terms"):
         t = t if isinstance(t, dict) else {"term": t}  # a bare word has no quote, so it is dropped
         term = str(t.get("term") or "").strip()
         if not term:
@@ -210,10 +221,21 @@ def run_once(doc: str, glossary: str, ask: Ask, max_q: int) -> dict:
     items = extract_items(doc, max_q)
     if not items:
         # Nothing to ask about is a failure to flag, not a perfect score.
-        return {
-            "questions": 0, "dropped_by_control": 0, "kept": 0, "correct": 0, "accuracy": 0.0,
-            "unexplained_terms": [], "passed": False, "flag": "no numbered items or ## sections",
-        }
+        return _failed("no numbered items or ## sections")
+    try:
+        return _ask_all(doc, glossary, ask, items)
+    except ValueError as e:
+        return _failed(str(e))
+
+
+def _failed(why: str) -> dict:
+    return {
+        "questions": 0, "dropped_by_control": 0, "kept": 0, "correct": 0, "accuracy": 0.0,
+        "unexplained_terms": [], "passed": False, "flag": why,
+    }
+
+
+def _ask_all(doc: str, glossary: str, ask: Ask, items: list[dict[str, str]]) -> dict:
     questions = make_questions(items, ask)
     control = grade(questions, answer(questions, ask, None, glossary), ask)
     kept = [q for q in questions if not control.get(q["id"], False)]

@@ -29,7 +29,7 @@ last_verified: 2026-12-25
 | TST-D | PRD-C、PRD-N1 | spec 检查器把每个问题打印成检查编号、路径和说明；违反 MUST 规则时退出码是 1，干净的目录上是 0，路径不存在时是 1 | 检查模块由 `test_checks.py` 和 `test_tst_b_fixtures.py` 测。命令自己的输出和退出码由 SDD 的 TST-BF（`test_tst_bf_installed_tools.py`）在一个临时仓库里测：好目录、坏目录、没有 `docs/features/` 的目录 | 通过 2026-12-26 |
 | TST-E | PRD-D、PRD-F4 | 每个反例都被它的检查报出来，没有正例被报；这是 SDD 的 TST-B | `tools/run_neg_fixtures.py`、`tools/run_pos_fixtures.py`；`test_tst_b_fixtures.py` 的 `test_pos_clean_feature_passes_every_check` | 通过 2026-12-25 |
 | TST-F | PRD-D | 没有被任何运行器列出的样例目录或审查案例，让闸门失败 | `tools/check_neg_fixture_catalog.py`、`tools/check_pos_fixture_catalog.py`、`tools/check_review_case_catalog.py`。这三个工具自己没有测试；手工做：在临时副本里各加一个多余的目录，三个工具都应当以 1 退出并点出它 | 通过 2026-12-25 |
-| TST-G | PRD-D | 十一个机械案例里埋的毛病，检查都能找到；干净的案例和五个语义案例的输入，检查都不报。这是 SDD 的 TST-H 里机械的那一半 | `skills/spec-review/tests/run_case_checks.py` | 通过 2026-12-26 |
+| TST-G | PRD-D | 十一个机械案例里埋的毛病，检查都能找到；干净的案例和语义案例的输入，检查都不报。这是 SDD 的 TST-H 里机械的那一半 | `skills/spec-review/tests/run_case_checks.py` | 通过 2026-12-27 |
 | TST-AO | PRD-D、PRD-J | 语义案例的字段写漏或写错会被报出来；执行器读得懂判断的回答，原话不在报告里的不算；机械闸门不启动它 | `tests/test_semantic_cases.py`，不调用模型 | 通过 2026-12-26 |
 | TST-AP | PRD-C | 检查另一个仓库时，读的是那个仓库的 INDEX；它没有 INDEX 时不报 | `tests/test_run_spec_checks_other_repo.py` | 通过 2026-12-26 |
 | TST-H | PRD-E | 清单里一条规则写了不存在的检查模块，或者它的出处那一行已经不是原文，就失败 | `tools/must_registry_coverage.py`、`tools/tst_a_anchor_check.py`；`test_checks.py` 的 `test_must_registry_coverage_script`；`test_score_eval.py` 的 `test_coverage_every_module_mapped_or_helper`。失败的路径手工做：在临时副本里把一条规则的模块名改成不存在的名字，再把一条规则的出处行号加一，两个工具都应当以 1 退出 | 通过 2026-12-25 |
@@ -57,10 +57,11 @@ last_verified: 2026-12-25
 | TST-AA | PRD-T | 别的 feature 的 INDEX 行变了，指纹不变 | `test_judge_aggregate.py` 的 `test_another_features_index_row_does_not_change_the_corpus` | 通过 2026-12-26 |
 | TST-AM | PRD-J、PRD-L | 输入的预期只发给判的那一方；模型把只点名的文字或没依据的结论判成通过时，用例失败；审查报告漏报或多报一个检查结果时对比失败 | `tests/test_run_judged_cases.py`、`tests/test_compare_review_report.py`，用固定的回答，不调用模型 | 通过 2026-12-26 |
 | TST-AN | PRD-J | 可读性运行去掉编号、文件名、引文对不上的词和解释过的词；对照文字里两个没解释的词都留下；发给模型的术语表有内容 | `test_tst_v_readability.py`，用固定的回答，不调用模型 | 通过 2026-12-26 |
+| TST-AS | PRD-J、PRD-P、PRD-U | 没判过的不算通过：一次调用一票，试跑不写结论，别的 feature 不用 SDD 的结论，空目录报错，可读性的回答不全算不通过，删除只由讲它的决定放行 | `tests/test_scoring_tools.py` | 通过 2026-12-27 |
 
 上面引用的未决问题在 [design 的 Open Questions](../design/spec-checks-design.md#open-questions) 里。
 
-没有任何用例覆盖的：`score_eval.py`、`score_run.py`、`render_eval_report.py` 和 `check_l1_delta.py` 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；`run_gold_eval.py` 和 `judge_claude.py` 在命令行出错或超时时的行为；`tools/verify_gates.py` 整条命令；以及 `spec-site.yml` 这个 workflow 失败时的样子。
+没有任何用例覆盖的：`score_run.py` 和 `render_eval_report.py` 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；`run_gold_eval.py` 和 `judge_claude.py` 在命令行出错或超时时的行为；`tools/verify_gates.py` 整条命令；以及 `spec-site.yml` 这个 workflow 失败时的样子。
 
 ## Test Execution Order
 
@@ -88,17 +89,17 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | PRD-G | TST-J |
 | PRD-H | TST-K、TST-V |
 | PRD-I | TST-L、TST-M、TST-N、TST-O、TST-AQ、TST-AR |
-| PRD-J | TST-Q、TST-R、TST-AI、TST-AM、TST-AN、TST-AO |
+| PRD-J | TST-Q、TST-R、TST-AI、TST-AM、TST-AN、TST-AO、TST-AS |
 | PRD-K | TST-N、TST-O、TST-P |
 | PRD-L | TST-S、TST-AM |
 | PRD-M | TST-T、TST-U |
 | PRD-O | TST-O |
-| PRD-P | TST-P |
+| PRD-P | TST-P、TST-AS |
 | PRD-Q | TST-W |
 | PRD-R | TST-X |
 | PRD-S | TST-Y |
 | PRD-T | TST-AA |
-| PRD-U | TST-V |
+| PRD-U | TST-V、TST-AS |
 | PRD-V | TST-Z |
 | PRD-F4 | TST-B、TST-E |
 | PRD-N1 | TST-A、TST-D |
@@ -118,3 +119,5 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.8.0 | 2026-12-26 | 新增 TST-AO；TST-G 改为 17 个案例并重跑（SDD 的 IMPL-Y、IMPL-K） |
 | 0.9.0 | 2026-12-26 | 新增 TST-AP：检查另一个仓库 |
 | 0.10.0 | 2026-12-26 | 新增 TST-AQ、TST-AR：必过的检查和分支保护（ARD-F） |
+| 0.11.0 | 2026-12-27 | 新增 TST-AS：打分工具不放过没判过的东西 |
+| 0.11.1 | 2026-12-27 | TST-G：语义案例不再写个数（SDD 加了两个案例，IMPL-BG）；重跑，通过 |

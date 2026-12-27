@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-25
+last_verified: 2026-12-27
 ---
 
 # implement — 按 spec 和 ticket 实现
@@ -19,7 +19,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 
 ## Solution
 
-一份 SKILL.md，正文沿用原作者的五句话（PRD-C），TDD 和审查两句改指本仓库的 skill（ARD-F、ARD-G）：照 spec 或 ticket 实现，用 auto-tdd 做 TDD，勤跑类型检查和单个测试，最后跑全量，审查后提交。
+一份 SKILL.md，正文沿用原作者的五句话（PRD-C），其中 TDD 和审查两句改为指向本仓库的 skill（ARD-F、ARD-G）。做法是照 spec 或 ticket 实现，用 auto-tdd 做 TDD，勤跑类型检查和单个测试，最后跑全量，审查后提交。
 后加的 Skill Dependencies 一节管动手前的分类和冲突处理（PRD-F、PRD-G）。
 
 ## User Stories
@@ -40,6 +40,8 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 **DSGN-A 什么时候用。** spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（PRD-A）。
 spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。
 
+**DSGN-L 先认清工单。** 用户给了工单的编号或链接时，先从 tracker 读出工单和它写明的 spec，报出工单标题再动手；说不清是哪一张就问用户（ARD-I）。
+
 **DSGN-B 动手前先分类。** 先判断这次改动是行为改动还是只改实现（PRD-F）。
 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。
 SKILL.md 按 skill 名和文件名指向 spec-organize 的 `CONTENT-PRIORITY.md` 和 `AUTHORITY-BY-CONCERN.md`，不写路径，因为两个 skill 不在一个 plugin 里（commit 18ba336，QUES-A）。
@@ -51,7 +53,7 @@ seam（接入点）指测试能插进去观察行为的位置，例如一个公�
 原版的 `/tdd` 已在 commit 6086424 并入 auto-tdd。
 
 **DSGN-D 测试节奏。** 类型检查和单个测试文件要经常跑；全量测试只在最后跑一次（PRD-C）。
-这样每一步的反馈快，又不在中途反复付出全量测试的时间。
+这样每一步都能很快得到反馈，中途也不用反复花时间跑全量测试。
 
 **DSGN-E 做完先审查。** 全部完成后先用 `/matt-code-review` 审查这次的改动（PRD-E、ARD-G）。
 没装 matt-code-review 时，退回通用的 `/code-review`。
@@ -67,11 +69,11 @@ implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 a
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
-**DSGN-J 认领和交接。** 做 ticket 前用 spec-ticket 的 `claim` 认领；测试通过、审查完成、工作已提交之后用它的 `done` 关闭（`done` 的评论要写 commit，spec-ticket `SKILL.md` 的 done 一节）；停下前、PR 合并后、放弃分支时用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
+**DSGN-J 认领和交接。** 做 ticket 前，用 spec-ticket 的 `claim` 认领。测试通过、审查完成、工作已提交之后，用它的 `done` 关闭 ticket（`done` 的评论要写 commit，spec-ticket `SKILL.md` 的 done 一节）。停下前、PR 合并后、放弃分支时，用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
 两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
-SKILL.md 里给出做完时状态行的原样写法：缺日期，或者把日期写进括号里，检查脚本 `marks.py` 会报错。
+SKILL.md 里给出了任务做完时状态行和测试结果的原样写法，因为缺日期或者把日期写进括号里，检查脚本 `marks.py` 都会报错。
 
 ## Flow
 
@@ -85,6 +87,10 @@ SKILL.md 里给出做完时状态行的原样写法：缺日期，或者把日�
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：实现 spec 或工单里<br/>描述的工作"])
+  ref{"用户给了工单的编号<br/>或链接吗？"}
+  which{"清楚指的是哪一张吗？"}
+  askRef[/"问用户是哪一张工单"/]
+  title["从 tracker 读出这张工单和它<br/>写明的 spec，报出工单标题"]
   tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
   feature{"有 hook 因为 CLAUDE.local.md 没有写 feature<br/>而拒绝编辑吗（有没有工单都会查）？"}
   askWork[/"按它的提示做：<br/>问用户这是什么工作"/]
@@ -101,7 +107,13 @@ flowchart TD
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
   mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>Status: in progress"]
   toBuild(["转到：构建、审查和提交"])
-  start --> feature
+  start --> ref
+  ref -->|"是"| which
+  ref -->|"否"| feature
+  which -->|"清楚"| title
+  which -->|"不清楚"| askRef
+  askRef --> title
+  title --> feature
   feature -->|"是"| askWork
   feature -->|"否"| tickets
   askWork --> activate
@@ -319,7 +331,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有评测集。自动测试只有一个查文字的：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的五句话（见分篇 ticket 状态的 DSGN-J-C）。
+本 skill 没有评测集。自动测试只有一个，查的是文字：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的五句话（见分篇 ticket 状态的 DSGN-J-C）。
 `import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。
 
@@ -393,3 +405,6 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | — | 2026-12-26 | DSGN-K：SKILL.md 给出状态行的原样写法（skill-factory 的 TST-X 第一次跑，写出的格式不对） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | Flow：状态和结果的关键字改用英文（SDD 的 ARD-DX） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | DSGN-K：SKILL.md 也给出测试结果的原样写法（实跑时小模型写的结果都缺日期） |
+| 0.3.0 | 2026-12-27 | 新增 DSGN-L 和 Flow 的一段：给了工单引用时先读工单、报出标题（ARD-I） |

@@ -115,7 +115,8 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 
 `anchors` 查每个写成 `[文字](地址)` 的本地链接（引用式链接和 HTML 标签不查）：文件要存在，带锚点的，锚点也要在那篇文档里。标题的锚点按 GitHub 的规则算，同名的第二个标题是 `#名字-1`。代码块、行内代码和注释里的链接是例子，不查；指向 `raw/` 的链接不算死链（SDD 的 ARD-BW）。2026-12-26 之前，不带锚点的链接完全不查。
 
-`decision_log` 查决策表的行，`impl_tasks` 查 `## IMPL-…` 标题，报同一篇里用了两次的编号，因为编号不能复用（document-standard 的 DSGN-F）。
+`decision_log` 查决策表的行，`impl_tasks` 查 `## IMPL-…` 和 `### IMPL-…` 标题，报同一篇里用了两次的编号，因为编号不能复用（document-standard 的 DSGN-F）。
+`IMPL-N-A` 这样的子编号算另一个任务。一个任务到下一个任务或同级标题为止，后面章节里的完成标准不算它的。
 
 `sections` 和 `change_log` 不把代码块里的标题当成章节。
 
@@ -170,10 +171,10 @@ design 里新加一行 MUST 规则而没有进清单，前三个工具都不会�
 | `tools/run_pos_fixtures.py` | 对 `fixtures/pos/` 下每个 markdown 文件运行全部逐文件检查 | `ok: 16 pos markdown file(s)` | 有问题时是 1，每个问题打印一行 |
 | `tools/check_neg_fixture_catalog.py` | 把 `fixtures/neg/` 下的目录和运行器里的反例名单对一遍 | `ok: 34 neg fixtures synced with runner` | 有目录不在名单里，或者名单里的反例没有目录时是 1 |
 | `tools/check_pos_fixture_catalog.py` | 把 `fixtures/pos/` 下的目录和工具里写死的五个名字对一遍 | `ok: 5 pos fixtures synced with README` | 两边不一样时是 1 |
-| `tools/check_review_case_catalog.py` | 把带 `expected.yaml` 的 spec-review 案例目录和 `cases/README.md` 里的表对一遍；再查每个 `semantic:` 段的字段齐全、编号不重复 | `ok: 17 review cases synced with README, 5 semantic blocks well formed` | 两边不一样，或者有一段写得不对时是 1 |
+| `tools/check_review_case_catalog.py` | 把带 `expected.yaml` 的 spec-review 案例目录和 `cases/README.md` 里的表对一遍；再查每个 `semantic:` 段的字段齐全、编号不重复 | `ok: 19 review cases synced with README, 7 semantic blocks well formed` | 两边不一样，或者有一段写得不对时是 1 |
 
 样例目录在 `skills/spec-organize/tests/fixtures/` 下。
-这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-26 运行的。
+这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-26 运行的，审查案例那一行是 2026-12-27 的。
 37 和 34 两个数字不一样，是因为 37 个反例里有 4 个共用 `figures/` 这一个目录。
 三个核对工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：各加一个没登记的目录，三个工具都以 1 退出并说出多的是哪个目录。
 
@@ -214,8 +215,8 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 `skills/spec-review/tests/cases/` 下每个案例目录有一棵埋了问题的 `input/` 目录和一个 `expected.yaml`。
 工具对输入目录运行 10 个逐文件检查，案例要求时再运行 `parent_complete`，然后拿结果和 `expected.yaml` 里 `mechanical:` 或 `tree:` 一段比：问题个数的下限或上限、必须出现的检查编号、说明里必须包含的文字。
 
-它对每个案例打印 `ok <案例> (N findings)` 或 `FAIL <案例>: <原因>`，最后打印 `all 17 cases ok`（2026-12-26 运行）：11 个埋了机械问题的，1 个干净的，5 个语义案例。语义案例的输入不许有机械问题，不然脚本就能找到埋下的问题。
-有案例失败，或者通过的案例不到 17 个时，退出码是 1。
+它对每个案例打印 `ok <案例> (N findings)` 或 `FAIL <案例>: <原因>`，最后打印 `all 19 cases ok`（2026-12-27 运行）：11 个埋了机械问题的，1 个干净的，7 个语义案例。语义案例的输入不许有机械问题，不然脚本就能找到埋下的问题。
+有案例失败，或者通过的案例少于脚本里 `EXPECTED_MECHANICAL` 的个数（现在是 19）时，退出码是 1。
 它只读，只需要 Python 3，在机械闸门里跑。
 它不启动 spec-review 这个 skill，也不调用模型，所以它证明的是「埋的问题能被检查查出来」，不是「skill 能找到它们」。
 `EXPECTED-YAML.md` 里讲的 `semantic:` 一段它跳过，由下面的 DSGN-H-A 执行。
@@ -251,7 +252,8 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 挡住什么 | 什么都不挡。没有钩子、闸门脚本或 workflow 调用它（QUES-E）。 |
 
 它报两种情况：一个以编号开头的标题（例如 `### DSGN-C`）在旧版本的文件里有、现在没了；一个文件里含 MUST 字样的行比以前少。
-如果两个版本之间，某篇 decision-history 新加的行里提到了这个编号或这个文件，就不算问题。
+如果两个版本之间，某篇 decision-history 新加的行里提到了这个文件，就不算问题；只提到编号时，要写在同一个 feature 或它上级的 decision-history 里，因为同一个编号在别的 feature 里是另一件事。
+名字要整个对上：`DSGN-BA` 不算提到 `DSGN-B`。子编号（例如 `DSGN-N-F`）的标题也看。
 `raw/` 下的文件不看。整篇被删掉的文档，算它的标题全丢了。
 它的测试是 `skills/spec-organize/tests/test_tst_x_l1_delta.py`，5 个测试 2026-12-25 运行通过；机械闸门也跑它们（QUES-C）。
 
@@ -270,3 +272,6 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.8.0 | 2026-12-26 | 新增 DSGN-H-A：语义案例的执行器；DSGN-F、DSGN-H 的案例数改为 17（SDD 的 IMPL-Y、IMPL-K） |
 | 0.9.0 | 2026-12-26 | DSGN-C：检查另一个仓库时，仓库级的检查看那个仓库，不看工具所在的仓库（SDD 的 TST-H 发现） |
 | 0.10.0 | 2026-12-26 | DSGN-H-A：加 `--clean`，审干净的范例（SDD 的 IMPL-BE） |
+| 0.11.0 | 2026-12-27 | DSGN-I：哪些决定能放行删除写清楚；看子编号和中文文件名 |
+| 0.11.1 | 2026-12-27 | `impl_tasks` 也查 `###` 标题和子编号；一个任务到哪里为止写清楚 |
+| 0.11.2 | 2026-12-27 | 审查案例的两处打印结果改成 19 个、7 个语义案例（SDD 的 IMPL-BG） |

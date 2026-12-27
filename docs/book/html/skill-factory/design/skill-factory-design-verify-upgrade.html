@@ -45,7 +45,7 @@
 <p><strong id="DSGN-T"><a id="dsgn-t"></a><a class="id-ref" href="#DSGN-T">DSGN-T</a> 同一份 skill 装进所有 AI 工具。</strong> 2026-07-14 用户说，安装和升级都要覆盖两个 IDE，&quot;script and skill 都要作&quot;（6d322231，2026-07-14）。 2026-07-24 用户要求 skill 同时放进 Claude Code 和 OpenCode 的 skill 目录，并问两者能否共用一个目录（71979623，2026-07-24）。 2026-09-24 用户把规则定下来：the-super-lab 是唯一的源头，每次先改这里，再部署到 Claude Code、OpenCode 和 Cursor（ef7cf4dd，2026-09-24）。 2026-11-23 用户问 Claude Code 和 Cursor 的 skill 地址变没变，walter-worker 的安装还能不能用（00df8b66，2026-11-23）。 这一问直接引出了 walter-worker 的 commit <code>a3d08d7</code>。</p>
 <p><strong id="DSGN-U"><a id="dsgn-u"></a><a class="id-ref" href="#DSGN-U">DSGN-U</a> 升级由一个 skill 全包，修复也走升级。</strong> 用户说 upgrade skill 要&quot;全包&quot;：安装 skill，更新 CLAUDE.md（7b214ca4，2026-07-17）。 用户还要求发现问题时先改 walter-worker 本身，再通过升级把修复带回来（6d322231，2026-07-14；e5b482e3，2026-07-17）。 这就是 <code>walter-worker-fix</code> 和 <code>walter-worker-upgrade</code> 两个 skill 的来历。前一个还在 walter-worker 仓库里，后一个已经删除（<a class="id-ref" href="#DSGN-AC">DSGN-AC</a>）。</p>
 <h3 id="现在怎么验证">现在怎么验证</h3>
-<p><strong id="DSGN-V"><a id="dsgn-v"></a><a class="id-ref" href="#DSGN-V">DSGN-V</a> 质量门只写在文字里，没有程序去执行。</strong> 早期决策定过两级门：<span class="lvl lvl--must">MUST</span> 门不满足就挡住提交，<span class="lvl lvl--nice">NICE</span> 门只给警告（第 0096、0105、0112 条）。 现在 <code>/skill-builder</code> 的创建、修改和导入流程在保存以后只跑 <code>check_skills.py</code>，不检查 <code>## Quality Gates</code> 里写的条目。 26 个 skill 里，15 个有 <code>## Quality Gates</code> 一节，17 个文件超过 150 行。 所以这些门没有挡住过提交。它们只当给 AI 看的清单，150 行限制已去掉，见入口的 <a href="skill-factory-design.html#open-questions">QUES-D</a>。</p>
+<p><strong id="DSGN-V"><a id="dsgn-v"></a><a class="id-ref" href="#DSGN-V">DSGN-V</a> 质量门只写在文字里，没有程序去执行。</strong> 早期决策定过两级门：<span class="lvl lvl--must">MUST</span> 门不满足就挡住提交，<span class="lvl lvl--nice">NICE</span> 门只给警告（第 0096、0105、0112 条）。 现在 <code>/skill-builder</code> 的创建、修改和导入流程在保存以后只跑 <code>check_skills.py</code>，不检查 <code>## Quality Gates</code> 里写的条目。 26 个 skill 里，15 个有 <code>## Quality Gates</code> 一节，17 个文件超过 150 行。 所以这些门没有挡住过提交。它们只当作给 AI 看的清单。150 行的限制已经去掉，见入口的 <a href="skill-factory-design.html#open-questions">QUES-D</a>。</p>
 <p><strong id="DSGN-W"><a id="dsgn-w"></a><a class="id-ref" href="#DSGN-W">DSGN-W</a> 通用的检查脚本是 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>。</strong> 它取代了过时的 <code>tests/test_skills.sh</code>（<a href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ard-k">skill-builder 的 ARD-K</a>，2026-11-24），查这些：</p>
 <ul>
 <li>元数据能解析，<code>name</code> 等于文件夹名，<code>description</code> 不为空；</li>
@@ -53,9 +53,9 @@
 <li>相对链接指向存在的文件；</li>
 <li>反引号里的仓库路径存在；</li>
 <li>别人的 skill 都在 <code>import-skills/</code>，写了原作者和出处，带原作者的 <code>LICENSE</code>；</li>
-<li>有 <code>Spec:</code> 一行，它指的 design 存在并且有 Flow 一节；导入的 skill 可以没有这一行（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）；</li>
+<li>有 <code>Spec:</code> 一行，这一行指向的 design 存在，并且有 Flow 一节；导入的 skill 可以没有这一行（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）；</li>
 <li><code>${CLAUDE_PLUGIN_ROOT}/</code> 开头的路径在它所属的包里存在，相对链接不指到 skill 文件夹外面（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）；</li>
-<li>没有只在一台机器上有的 <code>/home/&lt;用户&gt;/</code> 路径；</li>
+<li>没有只在某一台机器上才存在的 <code>/home/&lt;用户&gt;/</code> 路径；</li>
 <li>没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。</li>
 </ul>
 <p>它也查 <code>SKILL.md</code> 旁边的方法文件（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>、skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-M">ARD-M</a>）。 它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。 运行结果：26 个 skill，0 处问题。</p>
@@ -81,8 +81,8 @@
 <td>把文档构建成网站并检查，不部署</td>
 </tr>
 </tbody></table></div>
-<p>被 git 跟踪的测试都服务于 SDD 的 skill 和仓库工具：<code>skills/</code> 下的 <code>spec-organize</code>、<code>spec-review</code>、<code>spec-ingest</code>、<code>spec-ticket</code> 各有 <code>tests/</code>，根目录的 <code>tests/</code> 查 <code>check_skills.py</code>、<code>spec-publish</code> 和网站。 结论是：其余 skill 有格式检查，没有行为测试。</p>
-<p><strong id="DSGN-Y"><a id="dsgn-y"></a><a class="id-ref" href="#DSGN-Y">DSGN-Y</a> 行为评测也只覆盖 SDD。</strong> SDD 的 skill 有一套评测：用标准答案（gold）和裁判模型（judge）给 skill 的产出打分，配置在 <a href="../../../../../skills/spec-organize/tests/eval.yaml"><code>skills/spec-organize/tests/eval.yaml</code></a>。 最近一次是 commit <code>58d6a97</code>（2026-12-13）：43 条 <span class="lvl lvl--must">MUST</span> 和 10 份标准答案全过。 这套评测的设计见 <a href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a>，本篇不重复。 <code>research</code> 有一份写在测试计划里的行为场景表，由人读会话记录来判，2026-12-12 做过三次只读试跑（<a href="../features/research/test-plan/research-test-plan.html">research 的 test-plan</a>）。 其他 skill 没有类似的评测，也没有标准答案。</p>
+<p>SDD 的 skill 和仓库工具有测试：<code>skills/</code> 下的 <code>spec-organize</code>、<code>spec-review</code>、<code>spec-ingest</code>、<code>spec-ticket</code> 各有 <code>tests/</code>，根目录的 <code>tests/</code> 查 <code>check_skills.py</code>、CI 工作流、评分工具和网站。 根目录的 <code>tests/</code> 还测另外七个 skill 的脚本或 <code>SKILL.md</code> 里的命令：bug、wayfinder、import-media、pic-to-txt、luma-event-scout、tmux-status-bar、youtube-research-pipeline。agent 照不照 <code>SKILL.md</code> 做，这些测试不查。 结论是：其余 skill 有格式检查，没有行为测试。</p>
+<p><strong id="DSGN-Y"><a id="dsgn-y"></a><a class="id-ref" href="#DSGN-Y">DSGN-Y</a> 行为评测也只覆盖 SDD。</strong> SDD 的 skill 有一套评测：用标准答案（gold）和裁判模型（judge）给 skill 的产出打分，配置在 <a href="../../../../../skills/spec-organize/tests/eval.yaml"><code>skills/spec-organize/tests/eval.yaml</code></a>。 最近一次是 commit <code>58d6a97</code>（2026-12-13）：43 条 <span class="lvl lvl--must">MUST</span> 和 10 份标准答案全过。 这套评测的设计见 <a href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a>，本篇不重复。 <code>research</code> 有一份写在测试计划里的行为场景表，由人读会话记录来判断，2026-12-12 做过三次只读试跑（<a href="../features/research/test-plan/research-test-plan.html">research 的 test-plan</a>）。 其他 skill 没有类似的评测，也没有标准答案。</p>
 <p><strong id="DSGN-Z"><a id="dsgn-z"></a><a class="id-ref" href="#DSGN-Z">DSGN-Z</a> walter-worker 那一侧有安装测试。</strong> walter-worker 的 <code>tests/python/test_opencode_cursor_script.py</code> 测 <code>setup/opencode-cursor.sh</code> 的安装、更新和卸载，<code>tests/python/test_plugin_packaging.py</code> 测 marketplace 里的四个包。 旧的 <code>tests/setup/test_install.bats</code> 随 <code>setup/install.sh</code> 一起删除了。 运行结果：2026-12-25 它的 CI 在合并前的提交 <code>45ad64b</code> 上全部通过，Linux 和 macOS 都跑（walter-worker 的 pull request 134）。</p>
 <p><code>tests/python/test_skill_factory_integration.py</code> 检查本仓库的 skill 存在、元数据能解析，walter-worker 自己的 skill 存在并且不是空的，共 11 个用例。 它不看装到机器上的副本。比较副本和源文件要用 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-I">TST-I</a>。 它默认到 <code>~/project/the-super-lab</code> 找本仓库，找不到就全部跳过。现在主工作目录在 <code>~/project/the-super-lab-worktrees/the-super-lab</code>，所以直接运行会全部跳过；用 <code>THE_SUPER_LAB_DIR</code> 指过去以后，11 个全部通过。 它还要求本仓库里有 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>。</p>
 <h3 id="现在怎么安装和升级">现在怎么安装和升级</h3>
@@ -108,17 +108,17 @@
 <td>指回 <code>~/.coworker/src/</code> 的符号链接</td>
 </tr>
 </tbody></table></div>
-<p><strong><a class="id-ref" href="#DSGN-AB">DSGN-AB</a> 更新和卸载只动自己装的东西。</strong> 另外两个工具的脚本每次先删掉自己建的链接，也就是指向 <code>~/.coworker/src/</code> 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。 不是它建的文件和链接不动。Claude Code 里的副本由 <code>claude plugin</code> 命令管，本仓库不管。 有两种情况要手工处理：</p>
+<p><strong><a class="id-ref" href="#DSGN-AB">DSGN-AB</a> 更新和卸载只动自己装的东西。</strong> 另外两个工具的脚本每次先删掉自己建的链接，也就是指向 <code>~/.coworker/src/</code> 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。 不是脚本建的文件和链接，它不动。Claude Code 里的副本由 <code>claude plugin</code> 命令管，本仓库不管。 有两种情况要手工处理：</p>
 <ul>
 <li>目标位置上已经有同名的文件，或者别人建的链接：脚本跳过它，并在结束时列出来。</li>
-<li>旧安装脚本留下的副本：<code>setup/uninstall.sh</code> 只删旧 manifest 里记着的文件。没记的（例如 <code>spec-html-standard/</code> 的副本）和没有 manifest 的机器要手工删。</li>
+<li>旧安装脚本留下的副本：<code>setup/uninstall.sh</code> 只删旧 manifest 里记着的文件。manifest 里没记的文件（例如 <code>spec-html-standard/</code> 的副本）要手工删；没有 manifest 的机器也要手工删。</li>
 </ul>
 <p>2026-11 在 <code>~/.claude/commands/</code> 里残留的两个旧副本，现在已经没有了。</p>
-<p><strong id="DSGN-AC"><a id="dsgn-ac"></a><a class="id-ref" href="#DSGN-AC">DSGN-AC</a> 升级：Claude Code 用 <code>claude plugin update</code>，另外两个工具用脚本的 <code>update</code>。</strong> <code>walter-worker-upgrade</code> 这个 skill 已经删除（walter-worker 提交 <code>b40eaa4</code>）。 Claude Code 里对装着的每个包各运行一次 <code>claude plugin update &lt;包名&gt;@walter-worker</code>，再开新会话。只更新 <code>walter-worker</code> 会不会带上两个依赖包没有验证，UNKNOWN。 另外两个工具运行 <code>sh ~/.coworker/src/walter-worker/setup/opencode-cursor.sh update</code>，它把两个克隆更新到 master 再重建链接。</p>
+<p><strong id="DSGN-AC"><a id="dsgn-ac"></a><a class="id-ref" href="#DSGN-AC">DSGN-AC</a> 升级：Claude Code 用 <code>claude plugin update</code>，另外两个工具用脚本的 <code>update</code>。</strong> <code>walter-worker-upgrade</code> 这个 skill 已经删除（walter-worker 提交 <code>b40eaa4</code>）。 在 Claude Code 里，对装着的每个包各运行一次 <code>claude plugin update &lt;包名&gt;@walter-worker</code>，再开新会话。只更新 <code>walter-worker</code> 会不会带上两个依赖包没有验证，UNKNOWN。 另外两个工具运行 <code>sh ~/.coworker/src/walter-worker/setup/opencode-cursor.sh update</code>，它把两个克隆更新到 master 再重建链接。</p>
 <p><strong id="DSGN-AD"><a id="dsgn-ad"></a><a class="id-ref" href="#DSGN-AD">DSGN-AD</a> 修 walter-worker 自己用 <code>walter-worker-fix</code>。</strong> 它 2026-12-05 改成走分支和 pull request，并去掉了不存在的试运行参数（walter-worker 提交 <code>742985a</code>）。 它只修 walter-worker。本仓库的 skill 出错时，就按普通改动处理：改源文件、检查、合并、重装。 要把纠正变成规则，用 <a href="../features/bug/design/bug-design.html">bug</a> 的 Heal。</p>
-<p><strong id="DSGN-AE"><a id="dsgn-ae"></a><a class="id-ref" href="#DSGN-AE">DSGN-AE</a> <code>/skill-builder list</code> 列出工厂里的 skill。</strong> 它直接读 <code>skills/</code>、<code>import-skills/</code>、<code>personal-skills/</code> 下的 <code>SKILL.md</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>）。 原来运行 <code>coworker skill list</code>，那只列出 walter-worker 自己的 13 个，没有一个来自本仓库。 要看本仓库有哪些 skill，看 README 或者<a href="skill-factory-design-skill-catalog.html">目录分篇</a>。</p>
+<p><strong id="DSGN-AE"><a id="dsgn-ae"></a><a class="id-ref" href="#DSGN-AE">DSGN-AE</a> <code>/skill-builder list</code> 列出工厂里的 skill。</strong> 它直接读 <code>skills/</code>、<code>import-skills/</code>、<code>personal-skills/</code> 下的 <code>SKILL.md</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>）。 它原来运行的是 <code>coworker skill list</code>，那条命令只列出 walter-worker 自己的 13 个 skill，没有一个来自本仓库。 要看本仓库有哪些 skill，看 README 或者<a href="skill-factory-design-skill-catalog.html">目录分篇</a>。</p>
 <h3 id="目标与现状对照">目标与现状对照</h3>
-<p>下表把用户要过的东西和现状并排放。 &quot;差距&quot;一列只陈述事实，要不要改由用户决定。</p>
+<p>下表并排列出用户要过的东西和现状。 &quot;差距&quot;一列只陈述事实，要不要改由用户决定。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>用户要什么</th>
 <th>现在有什么</th>
@@ -145,7 +145,7 @@
 </tr>
 <tr>
 <td>改 skill 同时写测试、跑到通过（<a class="id-ref" href="#DSGN-R">DSGN-R</a>）</td>
-<td><code>spec-*</code> 有测试和评测</td>
+<td><code>spec-*</code> 有测试和评测；另有七个 skill 的脚本或命令有测试</td>
 <td>其余 skill 没有行为测试</td>
 <td>2891600e；<a class="id-ref" href="#DSGN-X">DSGN-X</a>、<a class="id-ref" href="#DSGN-Y">DSGN-Y</a></td>
 </tr>
@@ -263,6 +263,16 @@
 <td>0.1.1</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-X">DSGN-X</a>：前两个工作流在每个 pull request 上都跑（spec-checks 的 <a class="id-ref" href="../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-X">DSGN-X</a> 和对照表的 <a class="id-ref" href="#DSGN-R">DSGN-R</a> 一行更正：根目录的 <code>tests/</code> 还测 <code>spec-*</code> 以外七个 skill 的脚本或命令；那里没有查 <code>spec-publish</code> 的测试</td>
 </tr>
 </tbody></table></div>
       </div>

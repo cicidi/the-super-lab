@@ -433,7 +433,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <ul>
 <li>how-to 暂不做机械检查，其他六种按本表检查。<code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
 <li>design 拆成多篇时，必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
-<li>新文档里，可省的章节没有自己的内容时，连标题一起不写。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。必需章节不适用时，保留标题，写一句原因或一个链接。</li>
+<li>可省的章节没有自己的内容时，连标题一起不写，新旧文档一样（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。必需章节不适用时，保留标题，写一句原因或一个链接。</li>
 <li>Open Questions 没有问题时也保留表头，因为 <code>ww lead</code> 要读这张表；入口 design 没有表时，检查脚本会提醒（<span class="lvl lvl--nice">NICE</span>）。</li>
 </ul>
 <p><strong>几个章节的意思。</strong> 这几个章节借鉴自 Kubernetes 的设计提案模板（KEP）和 Rust 的 RFC 模板：</p>
@@ -471,9 +471,9 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table></div>
 <p>KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 <a href="../../../prd/spec-driven-development-prd.html">PRD-Q</a> 要求方法通用）。</p>
-<p><strong>impl-plan 正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 每个 <code>IMPL-*</code> 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 <code>**Depends on:**</code>、<code>**Blocks:**</code>，没有就写 <code>none</code>；完成标准写在 <code>Verify:</code> 一行（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-at">ARD-AT</a>）。</p>
-<p><strong>任务状态（<span class="lvl lvl--must">MUST</span>，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code>Status: todo</code>、<code>Status: in progress</code>，或 <code>Status: done 2026-12-13 (PR #81)</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>in progress: 还差什么</code>；决定不做，写 <code>dropped 2026-12-13 (ARD-B)</code>。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
-<p><strong>测试结果（<span class="lvl lvl--must">MUST</span>，由 implement 和 auto-tdd 执行）。</strong> 每个新写的或动到的 <code>TST-*</code> 有结果。用例表里，结果是最后一列，列名只能是 <code>Result</code>；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 <code>Result: …</code>。值是 <code>not run</code>、<code>pass 2026-12-13</code>、<code>fail 2026-12-13: 原因</code>，或 <code>n/a: 原因</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 <code>not run</code>；以后跑失败了就写失败，对应的任务改回 <code>in progress</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
+<p><strong>impl-plan 正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 每个 <code>IMPL-*</code> 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 <code>**Depends on:**</code>、<code>**Blocks:**</code>，没有就写 <code>none</code>；完成标准写在 <code>Verify:</code> 一行（中文写法见「可读性」的中英文对照表，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-at">ARD-AT</a>）。</p>
+<p><strong>任务状态（<span class="lvl lvl--must">MUST</span>，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code>Status: todo</code>、<code>Status: in progress</code>，或 <code>Status: done 2026-12-13 (PR #81)</code>（中文写法见「可读性」的中英文对照表，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>in progress: 还差什么</code>；决定不做，写 <code>dropped 2026-12-13 (ARD-B)</code>。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
+<p><strong>测试结果（<span class="lvl lvl--must">MUST</span>，由 implement 和 auto-tdd 执行）。</strong> 每个新写的或动到的 <code>TST-*</code> 有结果。用例表里，结果是最后一列，列名只能是 <code>Result</code> 或「结果」；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 <code>Result: …</code>。值是 <code>not run</code>、<code>pass 2026-12-13</code>、<code>fail 2026-12-13: 原因</code>，或 <code>n/a: 原因</code>（中文写法见「可读性」的中英文对照表，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 <code>not run</code>；以后跑失败了就写失败，对应的任务改回 <code>in progress</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
 <p><strong>引用代码（<span class="lvl lvl--must">MUST</span>）。</strong> 写「某文件第几行」时，同时写明是哪个 commit（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
 <p><strong>未决问题清单（<span class="lvl lvl--must">MUST</span>）。</strong> 每个 feature 只有一份未决问题清单，放在入口 design <code>&lt;f&gt;-design.md</code> 的 <code>## Open Questions</code> 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
 <p>这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有 <code>Blocking</code> 写 <code>yes</code> 的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 <a href="../../../prd/spec-driven-development-prd.html">PRD-T</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>，由 <code>open_questions</code> 检查）。</p>
@@ -481,18 +481,19 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <ul>
 <li>写完整的句子。关键词串、<code>A → B → 失败</code> 这样的箭头链、塞满缩写的表格格子，都不算句子。</li>
 <li>每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 <a href="../../../design/spec-driven-development-design.html#glossary">parent design 的附录</a>；新术语加到那里。没有 parent 的 feature 不必有术语表；也可以在自己的 design 里放一份，链过去就算解释了（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。</li>
-<li>新写的内容里（「新」的意思见下面的「精简」），自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>）。</li>
+<li>自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>；不分新旧，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。</li>
 <li>这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（<span class="lvl lvl--must">MUST</span>，parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AC">PRD-AC</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。检查脚本 <code>wording</code> 查 <code>docs/features/</code> 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。</li>
 <li>正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
 <li>必需章节的标题和编号用英文。</li>
-<li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（<span class="lvl lvl--must">MUST</span>，「新」的意思见下面的「精简」，parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AD">PRD-AD</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。例如 <code>Blocking</code>、<code>Status: todo</code>、<code>Depends on:</code>。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 <code>Blocking</code> 这个表头，旧文档也要改，因为 <code>ww lead</code> 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。</li>
+<li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，中文和英文都算对，新旧文档一样（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AD">PRD-AD</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。spec-write 新写时默认用英文；审查时不因为用了哪种语言报问题。有两处不能换：未决问题表的 <code>Blocking</code> 表头，只能用英文（<span class="lvl lvl--must">MUST</span>），因为 <code>ww lead</code>（walter-worker 的命令，开工前读这张表）只认它。研究类文档的标签、「子问题归属」表和交接模板只用中文，因为读它们的脚本或 skill 还按中文写。</li>
 </ul>
-<p><strong>精简（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：</p>
+<p>  | 用在哪里 | 英文 | 中文 |   |---|---|---|   | 任务和用例的标签 | <code>Status</code>、<code>Depends on</code>、<code>Blocks</code>、<code>Verify</code>、<code>Result</code> | 状态、依赖、挡住、完成标准、结果 |   | 任务的状态 | <code>todo</code>、<code>in progress</code>、<code>done</code>、<code>dropped</code> | 未开始、进行中、已完成、不做 |   | 用例的结果 | <code>not run</code>、<code>pass</code>、<code>fail</code>、<code>n/a</code> | 未跑、通过、失败、不适用 |   | 决定的依赖 | <code>Depends on</code>、<code>Dependency review</code>、<code>keep</code>、<code>change</code>、<code>drop</code> | 依赖、依赖复核、保留、改、作废 |   | 决定的复议 | <code>Challenged</code>、<code>keep</code> | 复议、保留 |   | 其他取值 | <code>none</code>、<code>yes</code>、<code>no</code> | 无、是、否 |   | 未决问题表的表头 | <code>Question</code> | 问题 |</p>
+<p>  冒号写在加粗的星号里面，例如 <code>**依赖：**</code>、<code>**Depends on:**</code>；<code>Verify</code> 后面用半角冒号。完成标准一行也可以写 <code>Done when:</code>。<code>**Challenged.**</code>（<code>**复议。**</code>）后面是句号。</p>
+<p><strong>精简（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。新旧文字都管；已有的 <code>## Flow</code> 不因为这一条删减（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>）：</p>
 <ul>
 <li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
-<li>流程图不算冗余：skill 的 <code>## Flow</code> 照样画出每一步和每个分支，不能为了省字而不画或少画（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。</li>
-<li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
+<li>分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
 <li>不能为了省字而不写：L1 内容（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
 <p><strong>插图（<span class="lvl lvl--must">MUST</span>）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
@@ -604,7 +605,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>测试</td>
 </tr>
 </tbody></table></div>
-<p>design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改，不整篇重写；人明确授权并记成 ARD 的大改除外（例如 2026-11-20 的整理，见 parent decision-history 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BK">ARD-BK</a>）。</p>
+<p>design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；2026-11-20 的整理当时记成了 parent 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BK">ARD-BK</a>）。</p>
 <hr>
 <a id="dsgn-h--design-写什么不写什么"></a><h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — design 写什么、不写什么</h4>
 <p><strong>写：</strong> 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。</p>
@@ -660,6 +661,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>全部只是提醒：<code>run_spec_checks.py</code> 把它们列成 <span class="lvl lvl--nice">NICE</span>；提交里有 decision-history 时，<code>commit-msg</code> 钩子把它们打印成警告，提交照常通过。</li>
 <li>研究类题目的 judgment-log 不写这两行。</li>
 </ul>
+<p><strong>复议（<span class="lvl lvl--must">MUST</span>）。</strong> 复议，就是 AI 认为一条已经带理由定下的事定错了，请人再定一次（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AF">PRD-AF</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>）。AI 要写出哪里错了和证据；只是想换一种做法，不算。</p>
+<p>人答保留时，在那条决定的附录里加一行，写明 AI 的理由和人保留的理由；这件事还没有 ARD 的，先补一条：</p>
+<pre><code>**Challenged.** 2026-12-28: &lt;AI 认为哪里错了&gt;. keep: &lt;人为什么保留&gt;</code></pre>
+<p>中文写成 <code>**复议。**</code> 和「保留：」。记了以后，同一个理由不再提；有新的证据才可以再提。人答改时，照上面「推翻旧决定」的做法写一条新决定，原因里写明是复议提出来的。</p>
+<p>只加了复议这一行，不算改过这条决定。研究类题目的 judgment-log 不写这一行；对判断的异议，照研究类的做法写进那条判断的反证和限制。</p>
 <p><strong>拆分篇。</strong> decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。</p>
 <p><strong>什么时候加一条。</strong> 规则只写在一处：<a href="../../../design/spec-driven-development-design.html#dsgn-b">parent design 的 DSGN-B</a>。另外，改名、撞名这类流程要求记录的事（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）也要加一条。</p>
 <hr>
@@ -1243,8 +1249,13 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 <tr>
 <td>0.5.0</td>
-<td>2026-12-26</td>
-<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>「精简」：流程图照样画全（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>）</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：关键字中英文都算对，加对照表（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：精简和「各解释一次」不分新旧（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）；<a class="id-ref" href="#DSGN-J">DSGN-J</a>：新增复议（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）；<a class="id-ref" href="#DSGN-G">DSGN-G</a>：大改按例外（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

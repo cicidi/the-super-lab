@@ -79,7 +79,7 @@
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：用户合并 skill 时说&quot;youtube skill 也是压缩， 变成一个， 然后每次问你要干什么&quot;（8903e04e，2026-08-02，history.jsonl）（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-J">PRD-J</a>）。 合并 commit 6086424 的设计写明 <code>personal-skills/</code> 的合并另开一轮，两个 YouTube skill 合成 <code>/youtube</code> &quot;noted but not touched&quot;。 被否决的方案：在同一轮里合并。为什么推迟，属于 UNKNOWN；用户随后回的&quot;B&quot;指什么，也没有保存。 出处：commit 6086424；<a href="../../../design/skill-factory-design.html">parent design</a> 的 Out of Scope (personal-skills) 一节。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
-<p>理由：用户说音频和截图转出的文本&quot;本不能直接用&quot;，要结合聊天和 metadata description &quot;review 一下文本，correct 以下文本&quot;（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 agent 回复&quot;Whisper和OCR的识别错误率不低，特别是中英文混着讲房贷术语的时候&quot;，并重写了 skill（ee946b73，2026-07-18）。 为了给精校提供上下文，抓元数据和评论被提到转写之前，成为 Step 2。 精校提示词里的规则（不改说话人的观点、不加原文没有的内容、拿不准的用方括号标出）由 agent 写入，用户没有逐条确认。 被否决的方案：直接用 Whisper 或 OCR 的原始输出。出处：commit d64e05c。 随后的实测里，一条中文视频精校约改了 30 处，例如把&quot;BrayJL&quot;改回社区名&quot;Bridgeland&quot;（同一会话）。</p>
+<p>理由：用户说音频和截图转出的文本&quot;本不能直接用&quot;，要结合聊天和 metadata description &quot;review 一下文本，correct 以下文本&quot;（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-F">PRD-F</a>）。 agent 回复&quot;Whisper和OCR的识别错误率不低，特别是中英文混着讲房贷术语的时候&quot;，并重写了 skill（ee946b73，2026-07-18）。 为了给精校提供上下文，抓元数据和评论这一步被提到转写之前，成为 Step 2。 精校提示词里的规则（不改说话人的观点、不加原文没有的内容、拿不准的用方括号标出）由 agent 写入，用户没有逐条确认。 被否决的方案：直接用 Whisper 或 OCR 的原始输出。出处：commit d64e05c。 随后的实测里，精校一条中文视频时改了约 30 处，例如把&quot;BrayJL&quot;改回社区名&quot;Bridgeland&quot;（同一会话）。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：用户原话&quot;如果在都失败就是tier3&quot;（<a class="id-ref" href="../prd/youtube-summarize-prd.html#PRD-E">PRD-E</a>）。 首版那种&quot;只读网页&quot;的做法被保留下来，改作兜底的第三层。 被否决的方案：转写失败就报错退出。第三层只出总结、不出文字稿，是 agent 的选择。出处：ee946b73（2026-07-18）；commit d64e05c。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
@@ -105,6 +105,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

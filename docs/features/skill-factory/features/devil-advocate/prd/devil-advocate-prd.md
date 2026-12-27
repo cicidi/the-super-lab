@@ -34,19 +34,21 @@ last_verified: 2026-12-26
 
 **PRD-B 对象不只是 spec。** 可以是文档、计划、方案推荐、查资料的结论或根因判断（agent 定，[ARD-B](../decision-history/devil-advocate-decision-history.md#ard-b)）。
 
-**PRD-C 每条意见带证据。** 反方的每一条写明主张、证据和影响大小；没有证据的由裁判驳回。
+**PRD-C 每条意见带证据。** 反方的每一条意见都写明主张、证据和影响大小；没有证据的意见由裁判驳回。
 
 **PRD-D 正方逐条回答。** 每一条要么接受，要么拿证据反驳，不能略过。
 
-**PRD-E 有上限。** 最多五轮；五轮后还没定的，由三个 agent 投票，按多数算（旧决策 0119）。
+**PRD-E 有上限。** 最多五轮。手边没有证据能定的问题不再辩，直接记为没有定论（ARD-C）。五轮后还没定的，由三个 agent 投票，按多数算（旧决策 0119）。
 
-**PRD-F 两份输出。** 一份辩论全文，一份给人读的报告（旧决策 0118：用户问过「有没有discussion.md」）。
+**PRD-F 两份输出。** 一份辩论全文，存三方的原话；一份给人读的报告，用用户的语言写（旧决策 0118：用户问过「有没有discussion.md」；原话和语言是 agent 定的，[ARD-C](../decision-history/devil-advocate-decision-history.md#ard-c)）。
 
 **PRD-G 只报告，不改。** 不改被审的对象，也不改代码；接受哪些意见由用户决定（agent 定，ARD-B）。
 
 **PRD-H 不钻牛角尖。** 影响小的意见只列出来，不辩论（agent 定，ARD-B；依据是用户在合并后的 skill 上提的「不要钻牛角尖」）。
 
 **PRD-I 内部信息不外传。** 上网找证据时，查询里不带内部的 ID、主机名、客户数据和代码。
+
+**PRD-J 记下谁反驳谁。** 被审的文件是另一个 session（Claude Code 的一次会话）写的，就在 walter-worker 的数据库里记一笔：这个 session 反驳那个 session。记不成也照样辩论（tracker cicidi/agent-job-tracker #147，[ARD-D](../decision-history/devil-advocate-decision-history.md#ard-d)）。
 
 ## Out of Scope
 
@@ -68,3 +70,6 @@ last_verified: 2026-12-26
 |------|------|--------|
 | — | 2026-12-26 | 初版：由 2026-08-02 删除前的 `SKILL.md`（`60864247` 的前一个提交）和旧决策 0116 到 0120 整理，加上恢复时改的几处 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | PRD-E、PRD-F：没有证据能定的不再辩；全文存原话，报告用用户的语言（ARD-C） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.0 | 2026-12-27 | 新增 PRD-J：记下哪个 session 反驳哪个 session（ARD-D） |

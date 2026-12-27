@@ -10,13 +10,13 @@ last_verified: 2026-11-24
 # transcribe-audio — 本地显卡音频转文字
 
 本篇说明 `transcribe-audio` 这个 skill 现在怎么工作。
-源文件：`personal-skills/transcribe-audio/SKILL.md`（commit ee5f3d5），与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同。
+源文件：`personal-skills/transcribe-audio/SKILL.md`（commit ee5f3d5 加入）。加入时与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同，现在两份内容已经不同。
 下文把 hackathon-video-gen 简称 hvg。
 
 ## Problem Statement
 
 用户手里有 m4a 等录音，想得到文字稿（PRD-A）。
-没有本 skill 时，create-video-workflow 收集素材只能读文字类素材，音频只能记为缺口。
+没有本 skill 时，create-video-workflow 收集素材时只能读文字类的，音频只能记为缺口。
 现在它的 Phase 1 把音频交给本 skill（见 DSGN-G）。
 用户有一块好显卡，不想为转写按分钟付钱（PRD-C）。
 
@@ -39,7 +39,7 @@ Whisper 首次运行会把模型下载到本机缓存，之后离线可用（ope
 
 ## Design
 
-**DSGN-A 先查显卡。** 问 Whisper 自己用的 PyTorch 能不能用显卡，再用 `nvidia-smi` 看显卡和空闲显存（PRD-C）。只看 `nvidia-smi` 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）；这时告诉用户，换成显卡版要用户同意。
+**DSGN-A 先查显卡。** 先问 Whisper 自己用的 PyTorch 能不能用显卡，再用 `nvidia-smi` 看显卡和空闲显存（PRD-C）。只看 `nvidia-smi` 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）。这时把情况告诉用户；要换成显卡版，得先经用户同意。
 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 `base`；只想快速看一眼时用 `tiny`（QUES-F）。
 
 **DSGN-B 处理输入。** 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（PRD-A）。
@@ -53,8 +53,8 @@ m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash �
 `--language` 可选；不写时 Whisper 自动识别语言（PRD-E）。
 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。
 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 ARD-C）。
-按用途的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（QUES-G）。
-一律用 `--output_format all` 写进临时文件夹，不重跑也有时间戳可用；给用户的默认是 txt，要别的再给 srt、tsv 或全部。
+按用途选模型的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（QUES-G）。
+一律用 `--output_format all` 写进临时文件夹，这样不重跑也有时间戳可用。默认给用户 txt；用户要别的格式时，再给 srt、tsv 或全部。
 文件读不了时 Whisper 只打一行 `Skipping`，exit code 仍是 0，所以要看输出文件在不在，不能看 exit code。
 
 **DSGN-D 清理文字稿。** Whisper 在静音段有时会重复同一句话，要删掉（PRD-A）。
@@ -68,7 +68,7 @@ m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash �
 
 **DSGN-F 质量门。** 四项检查：有显卡或已提醒用户；音频文件存在且可读；输出非空且通顺；语言符合预期（抽查前几行）。
 
-**DSGN-G 与 create-video-workflow 的衔接。** 在 hvg 里，create-video-workflow 的 Phase 1 把音频，以及抽出音轨的视频，交给本 skill（hvg commit ca6bb23；PRD-D）。
+**DSGN-G 与 create-video-workflow 的衔接。** 在 hvg 里，create-video-workflow 的 Phase 1 把音频和抽出音轨的视频都交给本 skill（hvg commit ca6bb23；PRD-D）。
 2026-11-24 起，本仓库的 create-video-workflow 也补上了这段分流（[create-video-workflow 的 ARD-P](../../create-video-workflow/decision-history/create-video-workflow-decision-history.md#ard-p)）。
 
 ## Flow
@@ -269,7 +269,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户说的"full transcript"指什么（PRD-A）？ | SKILL.md 只有 `--output_format all` 可能对应。留着：这句话的意思只有用户知道；现在默认出 txt，用户要时用 `--output_format all`。 | cicidi | no |
+| QUES-A | 用户说的"full transcript"指什么（PRD-A）？ | SKILL.md 只有 `--output_format all` 可能对应。留着：这句话的意思只有用户知道；现在一律用 `--output_format all` 转写，默认给用户 txt，用户要时再给 srt、tsv 或全部（DSGN-C）。 | cicidi | no |
 | QUES-B | 要不要把转写合到用户"已有的那个 skill"里，而不是另起一个（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持独立 skill，和现状、ARD-E 一致；两边的 Whisper 用法重复，先接受。skill 没有因此改动 | cicidi | no |
 | QUES-C | 本仓库的 create-video-workflow 要不要补上 hvg ca6bb23 的 Phase 1 路由（PRD-D）？ | 已补上（create-video-workflow 的 ARD-P） | cicidi | no |
 | QUES-D | 批量处理时，临时音频文件要不要按输入文件命名？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要。临时文件用原文件全名加 `.mp3`，放在 `mktemp -d` 新建的文件夹里；`SKILL.md` 第 1 步和 DSGN-B 已改 | cicidi | no |
@@ -280,7 +280,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/transcribe-audio/SKILL.md`，用 `git revert` 即可撤回。
-hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
+hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commit ca6bb23），内容已经不同，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -295,3 +295,5 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本�
 | — | 2026-12-25 | agent 定，用户没有逐条确认：补上图里 5 处没有写的分支，QUES-B、D、E、F、G 已定，QUES-A 留着；DSGN-A、B、C、E 和 `SKILL.md` 同步改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-A 到 DSGN-E 和图：显卡以 PyTorch 为准；批量不漏文件；不覆盖用户的文件；读不了的文件不算成功 |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 开头和回退一节更正：与 hvg 的副本只在加入时相同，现在已经不同；QUES-A 的答案改成和 DSGN-C、`SKILL.md` 一致：一律用 `--output_format all`，默认给 txt |

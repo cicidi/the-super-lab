@@ -4,18 +4,18 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # domain-modeling — 领域模型与术语表
 
 本篇说明 `domain-modeling` 这个 skill 现在怎么工作。
 源文件：`import-skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
-commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；原版正文没有改写，2026-12-25 加了几句本仓库自己的规则。
+这个 skill 由 commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 又移到 `import-skills/`（skill-factory 的 ARD-G）。原版正文没有改写，2026-12-25 加了几句本仓库自己的规则。
 
 ## Problem Statement
 
-设计讨论里，同一个词常被当成不同的意思，例如 account 可能指客户，也可能指登录用户（SKILL.md 的例子）。
+设计讨论里，同一个词常被用来指不同的意思，例如 account 可能指客户，也可能指登录用户（SKILL.md 的例子）。
 决定做了，几个月后没人记得为什么。
 wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A）。
 
@@ -34,7 +34,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 
 全部行为写在 SKILL.md 里，没有脚本。
 两个模板文件放在同一目录，SKILL.md 用相对链接引用它们（PRD-E）。
-原版正文和两个模板没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。
+原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。原仓库后来的改动只采用了两条（ARD-E）。
 
 ## Design
 
@@ -42,25 +42,28 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 只是读 `CONTEXT.md` 取词汇，不需要调用它（PRD-C）。
 
 **DSGN-B 文件结构。** context（上下文）指一块有自己术语的业务领域。大多数仓库只有一个。
-单个 context 时，根目录一个 `CONTEXT.md`，决策放 `docs/adr/`（PRD-C）。
+只有一个 context 时，根目录放一个 `CONTEXT.md`，决策放 `docs/adr/`（PRD-C）。
 根目录有 `CONTEXT-MAP.md` 时表示有多个 context，它列出每个 context 的位置和相互关系。
-文件懒创建：第一个术语定下来才建 `CONTEXT.md`，第一个 ADR 需要时才建 `docs/adr/`。
+文件到用的时候才创建：第一个术语定下来才建 `CONTEXT.md`，需要写第一个 ADR 时才建 `docs/adr/`。
 
 **DSGN-C 对照术语表挑战。** 用户用的词和 `CONTEXT.md` 的定义冲突时，立刻指出，问到底是哪个意思（PRD-C）。
+用户回答之前，不改原来的定义，也不加建立在新意思上的术语：说法不同是一个要问的问题，不是已经定下来的答案。
 
 **DSGN-D 收紧含糊的词。** 用户用了含糊或一词多义的说法时，提出一个精确的标准叫法（PRD-C）。
+
+**DSGN-K 泛词带上归属。** 「状态」「事件」「动作」「类型」这类泛词，在同一个 context 里会有两个意思时，前面加上它所属的概念，例如写 Message Action，不写 Action。不同 context 之间不用加（ARD-E）。
 
 **DSGN-E 用具体场景压测。** 讨论概念之间的关系时，agent 自己编边界场景，逼用户说清边界在哪里（PRD-C）。
 
 **DSGN-F 与代码对照。** 用户说某件事怎么运作时，查代码是否一致；不一致就当面指出（PRD-C）。一致时不用说什么，会话继续。
 
 **DSGN-G 当场更新 CONTEXT.md。** 术语一定下来就写，不攒着批量写（PRD-C）。
-格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。
+格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。定义里提到另一个术语时，把它加粗（ARD-E）。
 只收本项目特有的概念，不收超时、错误类型这类通用编程概念；文件里不放实现细节。
 
 **DSGN-H ADR 少而精。** 三条同时成立才提议写 ADR（PRD-C）。
-三条是：难以撤回；没有上下文会让后来的人意外；确实在几个方案之间做了取舍。
-格式按 ADR-FORMAT.md：一段话即可；在 `docs/adr/` 里找最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
+三条是：难以撤回；后来的人不知道背景会觉得意外；确实在几个方案之间做了取舍。
+格式按 ADR-FORMAT.md：一段话即可；编号取 `docs/adr/` 里的最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
 用户不接受提议时不写；决定没有变，这次会话里就不再提。
 SDD 仓库（有 `docs/features/spec-driven-development/`）里不建 `docs/adr/`，交给 spec-write 写进 feature 的 decision-history（QUES-A）。
 
@@ -116,8 +119,9 @@ flowchart TD
 flowchart TD
   start(["开始：During the session（会话进行中）"])
   what{"对话里发生了什么？"}
-  callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？"/]
+  callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？<br/>回答之前不改 CONTEXT.md"/]
   propose[/"提出一个准确的标准术语：<br/>你指的是这个还是那个？"/]
+  qualify["加上它所属的概念：<br/>写 Message Action，不写 Action；<br/>不同 context 之间不用加"]
   scenario["用具体场景做压力测试：编出能探到<br/>边界情况的场景，逼出概念之间<br/>准确的界线"]
   check["核对代码是不是一致"]
   contra{"有矛盾吗？"}
@@ -128,12 +132,14 @@ flowchart TD
   start --> what
   what -->|"用户用的术语和 CONTEXT.md<br/>里的说法冲突"| callOut
   what -->|"用户用了含糊<br/>或一词多义的术语"| propose
+  what -->|"一个泛词在同一个 context 里<br/>会有两个意思"| qualify
   what -->|"正在讨论领域里<br/>各概念的关系"| scenario
   what -->|"用户说明某件事<br/>是怎么运作的"| check
   what -->|"一个术语定下来了"| toContext
   what -->|"做出了一个决定"| toAdr
   callOut --> on
   propose --> on
+  qualify --> on
   scenario --> on
   check --> contra
   contra -->|"是"| surface
@@ -155,7 +161,7 @@ flowchart TD
   skip(["停止：通用的编程概念<br/>不属于 CONTEXT.md"])
   exists{"CONTEXT.md 存在吗？"}
   create["现在就创建，写进第一个术语"]
-  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么"]
+  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么；<br/>定义里提到的别的术语加粗"]
   many{"同一个概念<br/>有多个词吗？"}
   avoid["选最好的一个，<br/>其余的列在 Avoid 下面"]
   cluster{"术语自然地分成几组了吗？"}
@@ -279,7 +285,7 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 |---|---|
 | 在本仓库按原样写 `docs/adr/`，与 spec 标准冲突 | SDD 仓库里交给 spec-write 写进 decision-history（DSGN-H、QUES-A） |
 | grill-with-docs 和 wayfinder 引用的 `/grilling` 曾找不到 | 2026-11-24 已补导，见 QUES-C |
-| 上游原版更新后，本地副本落后 | 没有同步机制；`source_url` 至少能找到原文，见 QUES-D |
+| 上游原版更新后，本地副本落后 | 每周的检查会提醒；要不要跟进由用户定（skill-builder 的 DSGN-F、QUES-D） |
 
 ## Open Questions
 
@@ -295,7 +301,7 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 
 所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
 它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -310,3 +316,6 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | — | 2026-12-25 | Flow 补上 2 个「没有写」的分支：代码和说法一致、用户不接受 ADR 提议。QUES-A 到 QUES-E 已定，SDD 仓库的 ADR 改写进 decision-history。规则都加在 `SKILL.md`，两个模板没有改。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | DSGN-C：说法和术语表冲突时，用户回答之前不改术语表。试过：没有这一条时，小模型 7 次里有 6 次直接改了定义 |
+| 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | 新增 DSGN-K：泛词带上归属；DSGN-G：定义里别的术语加粗；Flow 跟着改（ARD-E） |

@@ -11,7 +11,7 @@ last_verified: 2026-12-25
 
 本篇是 [skill-factory 设计](skill-factory-design.md) 的一个分篇（part）。13 个必备章节都在入口文件里，未决问题清单也在那里（[Open Questions](skill-factory-design.md#open-questions)）。
 本篇原来是 discovery-research 这个 feature 的一部分，2026-12-25 搬到这里（[ARD-M](../decision-history/skill-factory-decision-history.md#ard-m)）。后一半的交接见 [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md)。
-本篇只回答一个问题，单个 skill 的 spec 都不回答它：spec（spec）还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。
+本篇只回答一个问题，任何单个 skill 的 spec 都没有回答它：spec 还没有写出来、要先把一件事查清楚的时候，哪个 skill 把什么交给哪个 skill，这次交接写在哪个文件里，哪些地方由人决定。
 
 skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent（读说明并照着做事的 AI 编程助手）怎么做一类事。
 SDD 是 spec-driven development 的缩写，指本仓库先写 spec、再写代码的那套做法。
@@ -24,7 +24,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 本篇的事实读自提交 `660a6b1`（2026-12-25）的 skill 文件。
 链上这几个 skill 的文件，和 master 的合并提交 `3e291d5` 相比，只多了提交 `bba875c` 加的一行 `Spec:`；同一个提交给每个 skill 的 design 加了 `## Flow` 一节。
 引用 skill 文件时写文件名和小节的标题，不写行号。
-一个 skill 内部每一步怎么走，本篇不重复。权威是它自己 design 里的 `## Flow` 一节，那里用流程图画出每一步和每个分支（[ARD-J](../decision-history/skill-factory-decision-history.md#ard-j)）。DSGN-BJ 的表里每一行都链到那一节。
+一个 skill 内部每一步怎么走，本篇不重复，以它自己 design 里的 `## Flow` 一节为准。那里用流程图画出每一步和每个分支（[ARD-J](../decision-history/skill-factory-decision-history.md#ard-j)）。DSGN-BJ 的表里每一行都链到那一节。
 查不到的事写 UNKNOWN，并写明要去问什么。标「推断」的句子是写本篇的 agent 的结论，没有别的出处。
 
 ## 这条链在别处写了什么
@@ -82,7 +82,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 | 7 | wayfinder 交给 spec-write | 一个已经有方向的决策 | feature 的 decision-history、PRD 或 design。地图只链接它，不存它 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Decisions leave the map 一条 |
 | 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本篇的链到这里结束，后面接 [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md) | wayfinder 的 SKILL.md 的 Spec Creation & Spec-Review Checkpoint 一节 |
 
-第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。现在 SDD 仓库里它不写 `docs/adr/`，决定交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A）。
+第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。现在在 SDD 仓库里，domain-modeling 不写 `docs/adr/`，而是把决定交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A）。
 第 4 步的文件在被 git 忽略的目录里，别的工作目录（worktree，同一个仓库的另一份检出）看不到它，所以结论必须写进 brief 的评论（wayfinder design 的 DSGN-G）。
 第 6 步的 matt-code-review 的源文件不在本仓库（skill catalog 的 DSGN-AH）。
 
@@ -116,7 +116,7 @@ SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的�
 | 第二轮提问没有找出待定的决策时怎么办 | 人 | wayfinder 停下来问用户。SDD 仓库里不建地图，由 spec-ticket 为这件事开一张工单 | wayfinder 的 SKILL.md 的 Chart the map 第 2 步 |
 | research 用哪种方法 | research 自己判断，人可以纠正 | 目的不清楚时最多问两道选择题。开始之前用一行话说明用了哪种方法和为什么，用户可以马上纠正。没有人在场时什么都不问 | `skills/research/SKILL.md` 的 Step 1 和 Step 3 |
 | 要不要写设计文档，以及设计是否通过 | 人 | 比较方案默认停在推荐和取舍。用户要文档时才逐节展示设计，每一节都等用户确认 | `COMPARE.md` 的 Light first 一节和 Phase B4、B7 |
-| 要不要记术语和 ADR | 人 | 没有人要求、而术语明显在定下来时，research 只提议这一步并等回答，不自己动手写文件。domain-modeling 也只是提议写 ADR | `INTERVIEW.md` 的 Optional: domain modeling 一节；`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节 |
+| 要不要记术语和 ADR | 人 | 没有人要求，但术语明显正在定下来时，research 只提议这一步并等回答，不自己动手写文件。domain-modeling 也只是提议写 ADR | `INTERVIEW.md` 的 Optional: domain modeling 一节；`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节 |
 | 没有人在场时遇到的关键问题 | 人 | research 的子 agent 不替人选答案。它把问题写进文件的 Blocked 一节，其余部分照常做完，由调用方交给人 | `LOOKUP.md` 的 Unattended 一节 |
 | 线上问题查到原因以后怎么处理 | 人 | 深入调查不改线上的任何东西，修法只作为建议写进报告；用户看过根因并同意后可以改本地代码（research 的 ARD-AA） | `DEBUG.md` 的 Report only 一节 |
 | 新 feature 的名字和怎么拆分 | 人 | 人确认以后才建 feature 目录。确认之前，暂用名和粗略需求写在地图 issue 的 Rough PRD and background 一节 | wayfinder 的 SKILL.md 的 SDD progress record 一节 |
@@ -126,16 +126,16 @@ SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的�
 
 ### DSGN-BN — SDD 仓库里多出来的规则
 
-SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库。在这样的仓库里，wayfinder 多守下面几条。
-规则的权威是 [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md)，这里只写它们怎么改变这条链上的交接。
+SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库。在这样的仓库里，wayfinder 还要遵守下面几条。
+这些规则以 [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 为准，这里只写它们怎么改变这条链上的交接。
 
-- tracker 是哪一个，先问 walter-worker 的命令 `coworker tracker resolve`，它输出一个 JSON 对象。这条命令用不了时，才去读 `tracker:` 一行：先读项目的 `CLAUDE.local.md`，再读 `~/.claude/CLAUDE.md`。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
+- 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `coworker tracker resolve`，它输出一个 JSON 对象。这条命令用不了时，才去读 `tracker:` 一行：先读项目的 `CLAUDE.local.md`，再读 `~/.claude/CLAUDE.md`。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
 - wayfinder 建的每个地图和 brief 都带 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`。每次查询先按 `feature:<f>` 过滤，再从结果里留下两种 issue：带本机 host 标签的，和完全没有 `host:` 标签的。后一种是有 host 标签以前建的。所以每台机器各有自己的地图。
-- 只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 从头到尾只有一个总 issue：它已经有母工单（标题为 `[<f>] feature` 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。
+- 只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）：它已经有母工单（标题为 `[<f>] feature` 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。
 - 认领一个 brief 用 spec-ticket 的 `claim` 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 `handoff` 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 `resume`。spec-ticket 在[后一半的链](skill-factory-design-chain-delivery.md)上。
 - 离线和测试时用本地 tracker：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.coworker/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
 
-出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 `49686d9`（2026-12-16），第 3、4 条来自提交 `4d23576`（2026-12-07）和 `024e8b6`（2026-12-14）；对应的决定是 [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DC](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dc)；提交 `49686d9` 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G，它不在本仓库，SDD 的 ARD-CT 末尾的「后来的修改」记了它改的地方。
+出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 `49686d9`（2026-12-16），第 3、4 条来自提交 `4d23576`（2026-12-07）和 `024e8b6`（2026-12-14）。对应的决定是 [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DC](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dc)。提交 `49686d9` 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 ARD-CT 末尾的「后来的修改」里。
 这些规则有静态测试：`skills/spec-organize/tests/test_tst_aa_wayfinder.py` 和 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 wayfinder、spec-ticket、implement 三个 `SKILL.md` 里写着这些话。2026-12-25 在提交 `660a6b1` 上运行，前者 6 个、后者 4 个测试全部通过。
 
 ## Change Log
@@ -151,3 +151,5 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | — | 2026-12-25 | 从 discovery-research 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
 | — | 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | DSGN-BN 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致 |

@@ -73,8 +73,10 @@ belong to a feature with one shared spec, such as the SDD skills, use that
 spec; only a skill with no spec at all gets a new one.
 
 - **Flow section.** The design of a skill has a `## Flow` section, directly
-  after `## Design`: Mermaid flowcharts, in Chinese, that show every step and
-  every branch of the skill. A branch the skill leaves open is drawn as
+  after `## Design`: Mermaid flowcharts, in Chinese. In a design written from
+  2026-12-27 on they show only the steps whose branches prose cannot carry; with
+  none, the section is one sentence that says so (SDD ARD-DY). An older design
+  shows every step and every branch and is kept that way. A branch the skill leaves open is drawn as
   「没有写」, never guessed. Flowchart code does not count towards the
   design's 1000-line cap (SDD ARD-DH), and the section may hold figures only
   (SDD ARD-DI). For the form, copy the `Flow` section of
@@ -93,6 +95,9 @@ spec; only a skill with no spec at all gets a new one.
   follows. A change of wording that changes no behavior needs no spec change.
 - **Import.** Importing a skill writes no spec. An imported skill without one
   gets its spec before it is first changed here.
+- **Source.** An imported skill's `source_url` names the source file at a full
+  commit sha, never at a branch. `/skill-builder update` compares with it and moves
+  it (skill-builder ARD-O).
 
 ## Source Repo vs Deployed Copies
 
@@ -110,14 +115,14 @@ Deployment is walter-worker's: the Claude Code plugins below, and its
 `setup/opencode-cursor.sh` for the other two tools. Both take this repository's
 `master` from GitHub, not a local checkout.
 
-In Claude Code the repository is also installed as three plugins from walter-worker's
+In Claude Code the repository is also installed as five plugins from walter-worker's
 marketplace. The plugin name is the package name, and Claude Code puts it before the
 skill's name (skill-factory ARD-I):
 
 | Folder | Plugin (prefix) | Plugin root | Installed |
 |---|---|---|---|
 | `skills/` | `the-super-lab` | the repository root | with walter-worker |
-| `import-skills/` | `mattpocock-skills` | `import-skills/` | with walter-worker |
+| `import-skills/` | one for each source repository: `mattpocock-skills`, `blader-humanizer`, `op7418-humanizer-zh` | `import-skills/` | with walter-worker |
 | `personal-skills/` | `the-super-lab-personal` | `personal-skills/` | only on request |
 
 Claude Code copies each plugin into its cache on its own, so:

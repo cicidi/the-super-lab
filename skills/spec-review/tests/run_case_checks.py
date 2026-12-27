@@ -23,7 +23,7 @@ from checks.open_questions import check_open_questions  # noqa: E402
 from checks.code_citation_base import check_code_citation_base  # noqa: E402
 from checks.impl_tasks import check_impl_tasks  # noqa: E402
 
-EXPECTED_MECHANICAL = 17  # TST-H: 11 planted-defect cases, 1 clean, 5 semantic whose input is mechanically clean
+EXPECTED_MECHANICAL = 19  # TST-H: 11 planted-defect cases, 1 clean, 7 semantic whose input is mechanically clean
 
 RUNNERS = [
     check_frontmatter,

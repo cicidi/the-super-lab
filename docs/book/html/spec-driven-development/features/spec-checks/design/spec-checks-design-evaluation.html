@@ -137,7 +137,7 @@
 </tr></thead><tbody>
 <tr>
 <td>对什么运行</td>
-<td><code>--target must</code> 判 <span class="lvl lvl--must">MUST</span> 清单里 <code>method: llm</code> 的 46 条规则。<code>--target gold</code> 判 <a href="../../../../../../../skills/spec-organize/tests/annotations.yaml"><code>skills/spec-organize/tests/annotations.yaml</code></a> 里的 10 条标注。<code>--runs N</code> 是独立调用几次，默认 5。</td>
+<td><code>--target must</code> 判 <span class="lvl lvl--must">MUST</span> 清单里 <code>method: llm</code> 的 46 条规则。<code>--target gold</code> 判 <a href="../../../../../../../skills/spec-organize/tests/annotations.yaml"><code>skills/spec-organize/tests/annotations.yaml</code></a> 里的 10 条标注。<code>--runs N</code> 是独立调用几次，默认 5；少于 5 次是试跑，只打印，不写结论文件。</td>
 </tr>
 <tr>
 <td>需要什么</td>
@@ -169,7 +169,7 @@
 </tr>
 </tbody></table></div>
 <p>每次调用都从一个空的临时目录启动，不带工具、设置、插件和 MCP 服务器，所以运行者自己的 CLAUDE.md、钩子和 skill 改变不了结论（<a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 开头的说明）。一次调用最多等 900 秒。</p>
-<p>只统计问到的编号：模型自己多答的编号丢掉，问了却没答的编号按不通过计票（commit <code>a20cb99</code>，<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-P">PRD-P</a>）。 提示里带着每一条的原文，<span class="lvl lvl--must">MUST</span> 规则还带着出处。回答里没有条目列表时，工具报一句话就停，不写结论文件（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-Q">PRD-Q</a>）。</p>
+<p>只统计问到的编号：模型自己多答的编号丢掉，问了却没答的编号按不通过计票（commit <code>a20cb99</code>，<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-P">PRD-P</a>）。 一次调用对一个编号只有一票：同一次回答里写了两遍而且说法不同，这一票算不通过。 提示里带着每一条的原文，<span class="lvl lvl--must">MUST</span> 规则还带着出处。回答里没有条目列表时，工具报一句话就停，不写结论文件（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-Q">PRD-Q</a>）。</p>
 <p>语料由运行工具的那个工作目录里、磁盘上的文件拼成：</p>
 <ul>
 <li><code>docs/features/spec-driven-development/</code> 下的每个 markdown 文件，<code>raw/</code> 和 <code>site/</code> 下的除外，再加上这些文件引用的每张插图里看得见的字；</li>
@@ -186,7 +186,7 @@
 <p>因为工具读的是工作目录，没提交的文件会改变被判的内容。pre-push 钩子避开了这一点：它在被 push 的那个 commit 的一份干净检出里运行工具。</p>
 <a id="dsgn-n--打分"></a><h4 id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> — 打分</h4>
 <p>两个工具算 SDD 的 test-plan（Scoring 一节）规定的两个分数。它们都不调用模型。</p>
-<p><a href="../../../../../../../tools/score_eval.py"><code>tools/score_eval.py</code></a> 给本仓库的一个 feature 打分，默认是 <code>docs/features/spec-driven-development</code>。 分数 1：标为 <code>python</code> 的规则，它运行和 spec 检查器一样的检查；标为 <code>llm</code> 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 <code>unjudged</code>。 分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。 它每条规则打印一行（<code>PASS</code> 或 <code>FAIL</code>、编号、细节），然后是 <code>score1 = P/T  gate=PASS</code> 或 <code>gate=FAIL</code>，再每条标注一行，最后是 <code>score2 = S/10</code>。 只有分数 1 满分时退出码才是 0。 6 条好的加 4 条坏的标注，公式能给出的最高分数 2 是 6.0。 <code>python</code> 规则查的是磁盘上的文件，不是某个 commit，所以分数 1 会随没提交的改动变。 它读结论文件时不比指纹，所以结论已经过期时，它照样按文件里记的结论打印 <code>gate=PASS</code>；结论新不新鲜只由测试 <code>test_judge_freshness.py</code> 管。 分数 2 只有给了 <code>--min-score2</code> 才影响退出码，仓库里没有任何地方传这个选项。 它需要 PyYAML，什么都不写。</p>
+<p><a href="../../../../../../../tools/score_eval.py"><code>tools/score_eval.py</code></a> 给本仓库的一个 feature 打分，默认是 <code>docs/features/spec-driven-development</code>。 分数 1：标为 <code>python</code> 的规则，它运行和 spec 检查器一样的检查；标为 <code>llm</code> 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 <code>unjudged</code>。 分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。 两个结论文件只判过 SDD，所以给别的 feature 打分时不读它们。给的目录里没有 markdown 时，它报一句话，退出码 1。 它每条规则打印一行（<code>PASS</code> 或 <code>FAIL</code>、编号、细节），然后是 <code>score1 = P/T  gate=PASS</code> 或 <code>gate=FAIL</code>，再每条标注一行，最后是 <code>score2 = S/10</code>。 只有分数 1 满分时退出码才是 0。 6 条好的加 4 条坏的标注，公式能给出的最高分数 2 是 6.0。 <code>python</code> 规则查的是磁盘上的文件，不是某个 commit，所以分数 1 会随没提交的改动变。 它读结论文件时不比指纹，所以结论已经过期时，它照样按文件里记的结论打印 <code>gate=PASS</code>；结论新不新鲜只由测试 <code>test_judge_freshness.py</code> 管。 分数 2 只有给了 <code>--min-score2</code> 才影响退出码，仓库里没有任何地方传这个选项。 它需要 PyYAML，什么都不写。</p>
 <p><a href="../../../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 给一个生成出来的运行目录打分，目录是它唯一的参数。 生成的 spec 是独立的一套，所以它只用六个逐文件检查（<code>frontmatter</code>、<code>sections</code>、<code>change_log</code>、<code>decision_log</code>、<code>ids</code>、<code>size</code>）和 10 条标注里的 7 条。 它打印同样形式的行，只有六个检查都没有问题时退出码才是 0。 不给参数，或者给的目录里没有 markdown 时，它打印一行用法或错误，退出码 1。 它导入 <code>score_eval</code>，所以也需要 PyYAML。</p>
 <p>机械闸门调用 <code>score_eval.py</code>，不调用 <code>score_run.py</code>。 另外调用 <code>score_eval.py</code> 的是 <a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 和测试 <code>test_score_eval.py</code>。 调用 <code>score_run.py</code> 的是 <a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a>（用它的检查做修改轮）、<a href="../../../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a>、测试 <code>test_tst_d_exemplar.py</code>，以及测试 <code>test_tst_e_gold.py</code>；最后这个测试给最新的一批生成结果打分，没有任何生成结果时跳过自己。</p>
 <a id="dsgn-o--可读性运行"></a><h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — 可读性运行</h4>
@@ -229,7 +229,7 @@
 </tr>
 </tbody></table></div>
 <p>模型名从 <code>eval.yaml</code> 的 <code>judge.model</code> 读，调用走的是判分脚本的同一条路。</p>
-<p>模型列出的词，每个都要附上它所在的那句原文。脚本按 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-V">TST-V</a> 的定义去掉不算的词，剩下的写进 <code>unexplained_terms</code>，去掉的连同原因写进 <code>dropped_terms</code>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DV">ARD-DV</a>）。 脚本只认简单的句式，认不出的解释仍会报成没解释，要人看一眼。模型每次列的词不完全一样。</p>
+<p>模型列出的词，每个都要附上它所在的那句原文。脚本按 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-V">TST-V</a> 的定义去掉不算的词，剩下的写进 <code>unexplained_terms</code>，去掉的连同原因写进 <code>dropped_terms</code>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DV">ARD-DV</a>）。 模型的回答里没有要的那份列表，或者题目比条目少时，这一次运行算不通过，原因写进 <code>flag</code>。只有 <code>true</code> 算答对。 脚本只认简单的句式，认不出的解释仍会报成没解释，要人看一眼。模型每次列的词不完全一样。</p>
 <p>加 <code>--dry-run</code> 时，模型换成一个固定的替身：它总是答对，也不报没解释的词。 所以对一篇有带编号条目或有 <code>##</code> 小节的文档，试运行永远打印 <code>PASS</code>（2026-12-25 对本 feature 的 PRD 入口运行，打印 <code>PASS</code> 和三次 100%）。 它证明工具能跑，对文档本身什么都没说。</p>
 <p>发出去的术语表永远是 SDD design 里的那一份。别的 feature 的文档如果用自己的术语表解释词，判的时候也只对照 SDD 的术语表。 给它什么文件它就发什么文件，没有任何检查确认这个文件适合发给模型服务。</p>
 <a id="dsgn-p--报告和准备检查"></a><h4 id="DSGN-P"><a id="dsgn-p"></a><a class="id-ref" href="#DSGN-P">DSGN-P</a> — 报告和准备检查</h4>
@@ -386,6 +386,11 @@
 <td>0.6.1</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-Q">DSGN-Q</a>：名单写明 <code>--clean</code> 发出什么（SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BE">IMPL-BE</a>）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-M">DSGN-M</a>：一次调用一票，少于 5 次不写文件；<a class="id-ref" href="#DSGN-N">DSGN-N</a>：别的 feature 不读 SDD 的结论，空目录报错；<a class="id-ref" href="#DSGN-O">DSGN-O</a>：回答不全时算不通过</td>
 </tr>
 </tbody></table></div>
       </div>

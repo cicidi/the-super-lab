@@ -18,6 +18,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-M | 2026-12-27 | 出处要打开过、亲眼看到那个数才算数；成品把图嵌进 HTML，并在浏览器里真的打开检查 |
 | ARD-A | 2026-11-24 | 子 feature 名用 youtube-research，不用 skill 名 youtube-research-pipeline |
 | ARD-B | 2026-11-24 | 第 0 步改用安装位置的 `~/.claude/skills/pic-to-txt/ocr.py`，没装时用本仓库的 `personal-skills/pic-to-txt/ocr.py` |
 | ARD-C | 2026-11-24 | SKILL.md 里的 doc-organize 改成 spec-organize（SPEC-STANDARD.md），contrarian-review 注明现在是 spec-review |
@@ -33,10 +34,24 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 ## Evidence Appendix
 
+### ARD-M
+
+理由：2026-12-27 让小模型真做了一期（热泵和燃气炉哪个便宜），流程走完，但有四处没有做到：
+- 反方用来反驳的一个数字（COP 3.16），给的出处页面上没有。没有一个 agent 打开过那一页，数字来自搜索摘要，却写进了成品（违反 PRD-B）。
+- HTML 用相对路径引用 `screenshots/`。只拷走 HTML 时，4 张图全都断了，而用户要的是把截图嵌在 HTML 里（PRD-F）。
+- Playwright MCP 不让打开 `file://`，所以没有人看过成品，「HTML 有效」只靠搜文字。
+- 截图的 agent 自己审自己的图（违反 PRD-K）。
+
+agent 定，用户没有确认。嵌图用一个只靠标准库的脚本；可以编辑的那份留在 `raw/`，因为嵌了图的文件有几 MB，agent 读不动。
+Chart.js 和字体仍从网上加载，离线时图表不显示。
+被否决的方案：交付时提醒用户把 `screenshots/` 一起带走（容易忘，也不合 PRD-F）；让 agent 自己写 base64。
+
+**Depends on:** ARD-H, ARD-E, ARD-I
+
 ### ARD-A
 
-理由：SDD 的命名规则（[document-standard 的 DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)）不许新名字和已有 feature 撞车。
-`youtube-research-pipeline` 含有 `pipeline` 这个词，和 SDD 的 `pipeline` 子 feature 撞车（[skill catalog](../../../design/skill-factory-design-skill-catalog.md)）。
+理由：SDD 的命名规则（[document-standard 的 DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)）不许新名字和已有 feature 冲突。
+`youtube-research-pipeline` 含有 `pipeline` 这个词，和 SDD 的 `pipeline` 子 feature 冲突（[skill catalog](../../../design/skill-factory-design-skill-catalog.md)）。
 被否决的方案：沿用 skill 名做子 feature 名；或者给 skill 改名。skill 名保持不变，只有 spec 目录换名。
 出处：用户 2026-11-24 审阅回复（选定 youtube-research）。
 
@@ -46,6 +61,8 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 `install.sh` 会把每个 personal skill 整个目录复制到 `~/.claude/skills/<name>/`（walter-worker 的 `setup/install.sh` 第 556 行），所以 `ocr.py` 装好后就在 `~/.claude/skills/pic-to-txt/`。
 被否决的方案：写死本仓库的绝对路径，换一台机器或换目录就会失效。本仓库路径只作为没装时的退路。
 出处：用户 2026-11-24 审阅回复；`personal-skills/youtube-research-pipeline/SKILL.md` Phase 0。
+
+**后来的修改。** 2026-12-16 的 commit 8bdc564 把路径改成 `${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py`；变量没有被填上时，用 skill 被复制到的文件夹，例如 `~/.claude/skills/`，不再退回本仓库路径（skill-factory 的 PRD-W）。
 
 ### ARD-C
 
@@ -109,3 +126,6 @@ L1333 的版本写作"把这个变成skill"。被否决的方案：每次手动�
 |------|------|--------|
 | — | 2026-11-24 | 初版：反推 youtube-research 的决策，含 2026-11-24 的路径和改名修复（ARD-A 到 ARD-C） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 ARD-M |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | ARD-B 末尾补上后来的修改：路径从 `${CLAUDE_PLUGIN_ROOT}` 写起（commit 8bdc564） |

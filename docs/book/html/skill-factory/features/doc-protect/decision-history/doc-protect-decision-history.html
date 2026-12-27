@@ -84,7 +84,7 @@
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：walter-worker 的 CLAUDE.md 和模板已在用 <code>PROTECTED:CRITICAL-RULES</code>，合并工具也认，SKILL.md 却没写。 工具按先后顺序配对标记，不核对名字，所以结束标记要写同一个名字。 被否决的方案：不写进 SKILL.md。出处：用户 2026-11-24 审阅回复；walter-worker <code>semantic_merge.py</code> 第 175–177 行。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
-<p>理由：旧流程加、减保护后直接提交，不问用户。提交前给用户看 diff，由用户决定。 本条修改了 <a class="id-ref" href="#ARD-F">ARD-F</a> 里&quot;各提交一次&quot;的部分；用标记和只有人能解除这两点不变。 被否决的方案：保持自动提交；完全不提交。出处：用户 2026-11-24 审阅回复；design 的 <a class="id-ref" href="../design/doc-protect-design.html#QUES-A">QUES-A</a>。</p>
+<p>理由：旧流程在加、减保护后直接提交，不问用户。现在提交前给用户看 diff，由用户决定。 本条修改了 <a class="id-ref" href="#ARD-F">ARD-F</a> 里&quot;各提交一次&quot;的部分；“用标记”和“只有人能解除”这两点不变。 被否决的方案：保持自动提交；完全不提交。出处：用户 2026-11-24 审阅回复；design 的 <a class="id-ref" href="../design/doc-protect-design.html#QUES-A">QUES-A</a>。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：本机文件里现行写法出现 181 次，另一种 <code>PROTECTED START</code>/<code>PROTECTED END</code> 只有 2 次（commit 488ef70 的说明）。 旧的合并工具把 <code>PROTECTED END</code> 当成开始标记，保护范围一直延伸到文件末尾，之后的内容再也更新不了。 被否决的方案：改用 <code>PROTECTED START</code>/<code>PROTECTED END</code> 作为标准写法。 出处：本仓库 488ef70（改 doc-organize 的说明）；walter-worker 0936956（修合并工具）；analytics 会话 1293fd4b（2026-09-25）。 doc-protect 本身没改，它一直用现行写法。用户是否亲自提出这次修复，属于 UNKNOWN。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -122,6 +122,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

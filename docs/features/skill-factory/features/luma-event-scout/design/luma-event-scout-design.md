@@ -32,7 +32,7 @@ Luma 网页是 SPA（single-page application，单页应用，内容由浏览器
 
 skill 放在 `personal-skills/`，不在公共的 `skills/` 目录，因为标准是用户个人的（PRD-A）。
 抓取用 Python 标准库 urllib 直接调接口，不需要登录或 API key（commit 24d4264）。
-SKILL.md 里的代码是给 agent 照着写的示例，目录里没有可直接运行的脚本。
+目录里没有单独的脚本；SKILL.md 里 Strategy 0 到 0c 的代码块按顺序拼起来就能运行。
 
 ## Design
 
@@ -40,17 +40,17 @@ SKILL.md 里的代码是给 agent 照着写的示例，目录里没有可直接�
 唯一声明的外部依赖是 maigret，用 `pip install maigret` 安装（PRD-E）。
 
 **DSGN-B 地点、窗口和时段。** SF 与半岛、南湾同等优先；东湾和湾区其他城市只在演讲人特别强时才考虑（PRD-B）。
-湾区以外或只在线上的活动不要；详情页也没写城市的留下，卡片上写明地点未公布。
+湾区以外的活动和只在线上的活动都不要；详情页也没写城市的活动留下，在卡片上写明地点未公布。
 默认搜一个月内，过滤代码是 `WINDOW_DAYS = 30`；用户当次说了更短的窗口，就用用户说的（PRD-D、QUES-A）。
 周末最优先，工作日下午 4 点以后其次；工作日 4 点前的活动，除非演讲人极强，否则跳过（PRD-C）。
 
 **DSGN-C 活动类型和 hackathon。** 要讲座、炉边谈话、demo、论文讨论；不要纯社交活动和入门工作坊（PRD-G）。
 其他类型（例如 meetup）看有没有实质内容的演讲，有就留下，没有就拒绝。
-hackathon 和讲座同一标准，演讲人或评委也要过硬门槛，另加三条（PRD-L）。
+hackathon 和讲座用同一标准，演讲人或评委也要过硬门槛，另外再加三条（PRD-L）。
 奖金必须有现金或礼品卡，只给平台或 API credit 的拒绝。
 主办方须是大厂，或 B 轮以上、有知名产品的 startup。现金奖金池 1K 美元以上算加分信号。
 
-**DSGN-D 演讲人硬门槛。** 每个演讲人和主办方必须满足一项：牛校、大厂，或有真实产品的公司的 VP 以上（PRD-E）。
+**DSGN-D 演讲人硬门槛。** 每个演讲人和主办方必须满足其中一项：牛校、大厂，或者在有真实产品的公司任 VP 以上（PRD-E）。
 有一位不满足，整场就拒绝（QUES-I）。
 背景检查分五步：maigret 用户名搜索、LinkedIn、GitHub、Google Scholar 或 arXiv、公司是否真实。
 除 Luma 主页外查不到任何公开痕迹，或公司只有一个落地页，都直接判不通过。
@@ -72,16 +72,18 @@ Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对�
 
 **DSGN-H calendar 链式发现。** Luma 的 calendar 是组织者或社区的页面，不是话题分类（1de9cb65，2026-07-23）。
 做法是从湾区最大的聚合 calendar（Bond AI）出发，收集它的活动里出现的其他 calendar id（PRD-M）。
-再加上一份手工维护的 EXTRA_CALENDARS 列表（已提交版本有 10 个，第 10 个是 commit be1052f 加的 MongoDB），全部拉取，按活动 URL 去重。
+再加上 EXTRA_CALENDARS 列表（10 个）和本机 `~/project/luma/calendars.json` 里以前找到的 calendar，全部拉取，再按活动 URL 去重。
+拉到的活动又带出新的 calendar，就继续拉，直到没有新的为止（ARD-O）。某个 calendar 拉不到，不影响其他的，最后把它报出来。
 抓活动详情页时，还要从 HTML 里提取新的 calendar id 并拉取（Strategy 0c）。
-每次发现新 calendar，必须写回 SKILL.md 的 EXTRA_CALENDARS，供下次使用（commit e5a4b84）。
+有湾区活动的新 calendar，运行结束时写进 `calendars.json`，供下次使用。不写回 SKILL.md，因为安装好的副本一更新，写回的内容就丢了（ARD-O）。
 
-**DSGN-I 过滤和详情。** 接口数据按湾区城市名单和日期窗口过滤；城市为空的活动也保留（PRD-B、PRD-D）。
+**DSGN-I 过滤和详情。** 接口数据按坐标和日期过滤：坐标要在湾区范围内，日期要在窗口内。没有坐标的线下活动保留，只在线上的活动不要（PRD-B、PRD-D、ARD-O）。
+如果全部活动都没有坐标，说明接口又改了字段。这时停下来告诉用户，不要给一份没过滤的清单。
 接口的 `start_at` 是 UTC，拉取时就换成太平洋时间，否则晚上的活动会算到第二天。顺序是 0a、0b、0c，0c 找到的新活动再过一遍 0b。
-接口不给演讲人信息，所以每个候选都要再抓详情页，拿描述、演讲人和场地（Strategy 1）。
+接口会给出是否免费、主办方的名字和 LinkedIn，但不给描述和演讲人，所以每个候选都要再抓详情页（Strategy 1）。接口已说收费的活动，不抓详情，直接拒绝（PRD-H）。
 命中 agent、MCP、Claude Code 等关键字的活动，不管报名人数都要抓详情（Strategy 0d）。
 原因是需审批的活动，接口里的报名人数显示为 0（commit e5a4b84）。
-名字没命中的活动也抓，排在命中的之后，用描述再对一次话题；还是不符合就放弃，只在摘要里报个数（PRD-M）。
+名字没命中的活动也抓详情，排在命中的之后，再用描述对一次话题。还是不符合就放弃，只在摘要里报个数（PRD-M）。
 
 **DSGN-J 输出。** 清单写到 `~/project/luma/events-{YYYY}-{MM}.md`（PRD-I）。
 每场一张卡片，用两列表格写：时间（含周几）、地点、内容、类型、演讲人和主办方背景、要做什么、报名人数（PRD-J）。
@@ -100,9 +102,9 @@ Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对�
 示例脚本新开一个 Chromium 窗口，没有沿用用户已登录的 Chrome，见 QUES-E。
 
 **DSGN-M 主流程。** Process 一节共 12 步：找候选、抓详情、查背景、过硬门槛、产品分析、其余过滤、分类。
-然后写清单、应用偏好、请用户反馈、记录反馈（PRD-I、PRD-K）。
+然后应用偏好、写清单、请用户反馈、记录反馈（PRD-I、PRD-K）。先应用偏好再写，清单里才看得到加分和减分。
 第 1 步是调接口拉活动（Strategy 0、0a），按 0b 过滤，用 0c 补上新 calendar，再过滤一次，和 DSGN-G 一致（ARD-D）。
-2026-12-25 之前它还写着"先抓 `luma.com/sf/ai` 分类页"，是 commit 24d4264 换方法时漏改的（QUES-B）。
+2026-12-25 之前，这一步还写着"先抓 `luma.com/sf/ai` 分类页"，是 commit 24d4264 换方法时漏改的（QUES-B）。
 
 ## Flow
 
@@ -181,8 +183,11 @@ flowchart TD
   kw2{"描述符合 8 个偏好话题<br/>之一吗？"}
   off(["结束：放弃这个活动，<br/>只在摘要里报个数"])
   start --> p1
-  p1 --> kw
-  nextEv --> kw
+  paid{"接口说这场要收费吗？<br/>（free 是 false）"}
+  p1 --> paid
+  nextEv --> paid
+  paid -->|"是"| rej
+  paid -->|"否，或不知道"| kw
   kw -->|"是"| p2
   kw -->|"否"| look
   look --> kw2
@@ -363,8 +368,8 @@ flowchart TD
   notrec["Strongly NOT Recommended，<br/>写明具体的拒绝理由"]
   more{"还有下一个候选活动吗？"}
   toNext(["转到：Process 第 1 到 5 步<br/>（下一个候选活动）"])
-  p9["9. 把双清单写到<br/>~/project/luma/events-YYYY-MM.md：<br/>每个活动一张卡片，然后是 Recommended 和<br/>Strongly NOT Recommended 两张表"]
-  p10["10. 读取 ~/project/luma/preferences.json，<br/>应用学到的偏好：给和喜欢过的活动相近的<br/>加分，给不喜欢的模式减分"]
+  p9["10. 把双清单写到<br/>~/project/luma/events-YYYY-MM.md：<br/>每个活动一张卡片，然后是 Recommended 和<br/>Strongly NOT Recommended 两张表"]
+  p10["9. 读取 ~/project/luma/preferences.json，<br/>应用学到的偏好：给和喜欢过的活动相近的<br/>加分，给不喜欢的模式减分"]
   p11[/"11. 展示摘要并问：回复 +N<br/>（对第 N 个活动感兴趣）<br/>或 -N（不去第 N 个活动）"/]
   reply{"用户回复了什么？"}
   p12["12. 把反馈记到 preferences.json，<br/>并更新偏好"]
@@ -376,9 +381,9 @@ flowchart TD
   rec --> more
   notrec --> more
   more -->|"是"| toNext
-  more -->|"否"| p9
-  p9 --> p10
-  p10 --> p11
+  more -->|"否"| p10
+  p10 --> p9
+  p9 --> p11
   p11 --> reply
   reply -->|"+N 或 -N"| p12
   reply -->|"+N register"| toReg
@@ -393,7 +398,7 @@ flowchart TD
   start(["开始：按 id 抓一个 calendar<br/>（方法 4，唯一能抓全的办法）"])
   req[["GET api.luma.com/calendar/get-items，带上<br/>calendar id，每页 50 条，加 User-Agent<br/>和 Referer 请求头以免 403"]]
   ent{"这一页有条目吗？"}
-  add["记下每个活动：name、start、city、<br/>calendar id、url、going（guest_count）"]
+  add["记下每个活动：name、start、地点、坐标、<br/>是否线上、是否免费、主办方、<br/>calendar id、url、going（guest_count）"]
   cur{"响应里有 next_cursor 吗？"}
   cap{"已经抓了 20 页吗？"}
   nextPage["把 cursor 加到请求里"]
@@ -418,20 +423,22 @@ flowchart TD
   start(["开始：收集 Bay Area 的活动"])
   a1[["0a Step 1. 抓种子 calendar Bond AI<br/>（Bay Area 最大的聚合 calendar）"]]
   a2["0a Step 2. 收集 Bond AI 的活动里<br/>提到的子 calendar id"]
-  a3["0a Step 3. 加上 EXTRA_CALENDARS 列表里<br/>其他已知的 calendar"]
+  a3["0a Step 3. 加上 EXTRA_CALENDARS 和本机<br/>calendars.json 里已知的 calendar"]
   a4[["0a Step 4. 抓所有 calendar；<br/>按 URL 给活动去重"]]
   newId{"抓到的 calendar 里提到了<br/>新的 calendar id 吗？"}
   inWin{"0b. 活动在今天起<br/>WINDOW_DAYS 天以内开始吗？<br/>（默认 30，用户说了更短的就用用户的）"}
-  inBay{"0b. 城市在 Bay Area 列表里，<br/>或者为空（城市未知）吗？"}
+  inBay{"0b. 坐标在 Bay Area 范围内，<br/>或者是没有坐标的线下活动吗？"}
+  empty{"有任何一场活动带坐标吗？"}
+  broken(["停止：接口又改了字段，<br/>告诉用户"])
   drop["不把这个活动放进 bay_events"]
   keep["把这个活动加进 bay_events"]
-  c1[["0c（MUST）. 对 bay_events 里约 20 个<br/>最符合关键词的活动：抓详情页，<br/>取出每一个 calendar id"]]
+  c1[["0c（MUST）. 对 bay_events 里的每个活动：<br/>抓详情页，取出每一个 calendar id"]]
   err{"有页面抓取失败吗？"}
   pass["跳过那一页"]
-  c2["去掉已知不是 calendar 的 id<br/>（cal-wrapper、cal-upload、cal-first）<br/>和已经抓过的 calendar"]
-  c3[["抓新发现的 calendar 的活动；<br/>按 URL 去重，再过一遍 0b 的过滤"]]
+  c2["去掉已经抓过的 calendar"]
+  c3[["抓新发现的 calendar 的活动，同样追到底；<br/>按 URL 去重，再过一遍 0b 的过滤"]]
   s1[["Strategy 1. 对每个通过日期和 Bay Area<br/>过滤的活动：用 WebFetch 抓活动 URL，<br/>取完整描述、讲者姓名、简介和场地"]]
-  c4["运行结束后（MUST）：把新 calendar 加进<br/>SKILL.md 的 EXTRA_CALENDARS，<br/>以后的搜索才会带上它们"]
+  c4["运行结束后（MUST）：把有湾区活动的新 calendar<br/>写进 ~/project/luma/calendars.json，<br/>以后的搜索才会带上它们"]
   done(["结束"])
   start --> a1
   a1 --> a2
@@ -439,7 +446,9 @@ flowchart TD
   a3 --> a4
   a4 --> newId
   newId -->|"是，继续链式发现"| a4
-  newId -->|"否"| inWin
+  newId -->|"否"| empty
+  empty -->|"有"| inWin
+  empty -->|"没有"| broken
   inWin -->|"是"| inBay
   inWin -->|"否"| drop
   inBay -->|"是"| keep
@@ -544,7 +553,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集；目录下只有 SKILL.md 一个文件。
+抓取部分的代码有离线测试 `tests/test_luma_event_scout.py`：把 SKILL.md 里的代码块原样拼起来，对着假的接口运行。筛选和背景检查没有自动测试。
 SKILL.md 末尾列了 4 个手工测试场景，例如用户说"+1, +3, -5"时要记录反馈。
 实际的验收是用户拿已知的好活动链接，问 skill 有没有搜到（PRD-M）。这组链接没有存成固定的测试集。
 
@@ -556,7 +565,7 @@ SKILL.md 末尾列了 4 个手工测试场景，例如用户说"+1, +3, -5"时�
 ## Further Notes
 
 需求见 [PRD](../prd/luma-event-scout-prd.md)，决策见 [decision-history](../decision-history/luma-event-scout-decision-history.md)。
-EXTRA_CALENDARS 里的 MongoDB calendar 由 commit be1052f（2026-12-05）提交；提交说明写它此前一直在工作区里没有提交，这次按原样提交（QUES-G）。
+EXTRA_CALENDARS 里的 MongoDB calendar 由 commit be1052f（2026-12-05）提交；提交说明里写着，它此前一直留在工作区里没有提交，这次按原样提交（QUES-G）。
 `~/project/luma/docs/` 下有一份 2026-07-26 自动生成的 PRD 和决策时间线，可作旁证；它由 LLM 生成，不是用户原话。
 
 ## Alternatives Considered
@@ -567,15 +576,15 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 
 ## Drawbacks
 
-链式发现靠社交关系：没跟任何已知 calendar 交叉挂载的独立社区仍会漏（1de9cb65，2026-07-23）。
+链式发现靠社交关系：如果一个独立社区没跟任何已知 calendar 交叉挂载，仍会被漏掉（1de9cb65，2026-07-23）。
 公开接口没有文档，Luma 改版就可能失效。
-每次运行都要改写 SKILL.md 自身（写回新 calendar），skill 文件会一直变；commit be1052f 提交的 MongoDB 一行推断就是这种写回，提交说明没有写它的来源。
+新 calendar 只记在本机，别的机器要自己重新发现；链式发现多半能再找到（ARD-O）。
 
 ## Risks and Mitigations
 
 | 风险 | 缓解 |
 |---|---|
-| 公开接口加了鉴权或改了格式 | 没有自动缓解；SKILL.md 保留了方法演进表，可以参考 |
+| 公开接口加了鉴权或改了格式 | 一场带坐标的活动都没有时停下来报告（DSGN-I）；SKILL.md 保留了方法演进表，可以参考 |
 | 代为报名时填错信息或报错活动 | 只在用户逐场同意后报名，并要求看到成功页面（PRD-N、PRD-P） |
 | 个人资料进入仓库 | 资料改放 `~/.person_info.md`（PRD-O）；但首版资料仍在 git 历史里，preferences.json 也还有资料字段，见 QUES-F |
 | 背景检查要搜他人的公开信息 | SKILL.md 只要求在卡片上记职业证据标签；没写其他限制 |
@@ -613,3 +622,5 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | — | 2026-12-25 | Flow 里 9 处「没有写」的分支都定了走法，QUES-A、C、F、H、I 已定，QUES-D、E 写明为什么留着；删掉 Strategy 1 里失效的 Playwright 下拉代码和它的图；DSGN-B 到 DSGN-F、DSGN-I、DSGN-L 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
 | — | 2026-12-26 | DSGN-I 和 Flow：时间换成太平洋时间；0b 在 0c 之前，之后再过滤一次（skill-factory 的 ARD-O） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-H、DSGN-I、DSGN-M 和 Flow：接口的地点字段改了名，改按坐标过滤；calendar 追到底；新 calendar 存在本机；先应用偏好再写清单（ARD-O） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

@@ -20,12 +20,14 @@ metadata:
   audience:
     - developers
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/a4351dd7ce7ab86cc94a183efb05abaccbae2470/skills/engineering/implement/SKILL.md
 ---
 
 # implement
 
 Implement the work described by the user in the spec or tickets.
+
+When the user passes a ticket reference, fetch the ticket, and its spec if it names one, from the tracker and state its title before starting. When it is not clear which ticket is meant, ask.
 
 Spec: `docs/features/skill-factory/features/implement/design/implement-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
@@ -106,7 +108,9 @@ results"). Marks are the one edit of the spec made without /spec-write.
   `Status: done 2026-12-26 (a1b2c3d)`.
   A checker rejects a line where the date is missing or stands inside the brackets.
 - **After the final test run**, write the result of each `TST-*` case the run
-  covered, a failure too. /auto-tdd has written those it ran itself. Never write
+  covered, a failure too, with the date: `pass 2026-12-26`, or
+  `fail 2026-12-26: <reason>`. The checker rejects one without it.
+  /auto-tdd has written those it ran itself. Never write
   a result for a case that was not run. A case whose behavior you changed goes
   back to `not run` until it is run again; a case that now fails sets
   its task back to `in progress`.

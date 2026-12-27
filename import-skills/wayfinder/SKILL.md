@@ -33,13 +33,13 @@ metadata:
     - architects
     - tech leads
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.51"
-  spec_built_at: "2026-12-26"
-  spec_git_sha: "6fd21407"
+  source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
+  spec_bundle_version: "1.0.56"
+  spec_built_at: "2026-12-27"
+  spec_git_sha: "5d94f07e"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.51` · built 2026-12-26 · git `6fd21407`
+> **SDD spec bundle** `1.0.56` · built 2026-12-27 · git `5d94f07e`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -125,7 +125,7 @@ The answer isn't part of the body — it's recorded on resolution (see [Work thr
 
 Every brief is either **HITL** — human in the loop, worked *with* a human who speaks for themselves — or **AFK**, driven by the agent alone. A HITL brief only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
 
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `research` **subagent** that is told to use its lookup method. The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. Use when knowledge outside the current working directory is required.
+- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `research` **subagent** that is told to use its lookup method. The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. It always blocks a grilling brief where the findings are discussed with the human. Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to — an outline, a rough take, a stub, or UI/logic code via the /prototype skill. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation via the interview method of the `research` skill (depth: until you agree) and the /domain-modeling skill, one question at a time. The default case.
 - **Task** (HITL or AFK): Manual work that must happen before a *decision* can be made — nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that *does* rather than decides — and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later briefs depend on.
@@ -144,7 +144,7 @@ directly and does not judge the purpose again.
 | **interview** | Grill user, one question at a time, write CONTEXT.md + ADRs | the interview method of `research` + `domain-modeling` | (ask on install) |
 | **lookup** | Read docs/APIs/source, produce cited markdown file | the lookup method of `research` | (ask on install) |
 | **prototype** | Build throwaway artifact to answer a design question | `prototype` | (ask on install) |
-| **tracker** | Issue CRUD — create, list, label, assign, close | `gh` CLI (GitHub Issues); in an SDD repo, the local markdown layout under [SDD progress record](#sdd-progress-record-ard-ch) | (ask on install) |
+| **tracker** | Issue CRUD — create, list, label, assign, close | `gh` CLI (GitHub Issues); with no tracker configured, the local markdown layout; in an SDD repo, the tracker of [SDD progress record](#sdd-progress-record-ard-ch) | (ask on install) |
 
 ### Configuration
 
@@ -220,11 +220,12 @@ the feature ends, because its tickets and handoffs hang on it.
   `claimed-by: <branch> @ <worktree> <time>`. All sessions share one account,
   so the assignee cannot tell them apart. A claim may be taken over once a
   newer `handed-off:` comment exists, or after 24 hours.
-- **Frontier:** open sub-issues of the map with no live claim, whose every
+- **Frontier:** open briefs of the map (sub-issues with a `wayfinder:<type>` label, so not its
+  tickets) with no live claim, whose every
   blocker is closed as completed (a blocker closed as not planned still
   blocks); take the lowest number first. Commands: [Frontier commands](#frontier-commands).
-- **Resolve:** comment the answer, close the issue, and append the one-line
-  gist to the map body's **Decisions so far**.
+- **Resolve:** comment the answer, close the issue, and add the one-line
+  gist under the map body's `## Decisions so far` heading, not at the end of the body.
 - **Out of scope:** comment `out-of-scope: <why>` and close the issue as not
   planned. It does **not** count as resolved for blocking: every brief it
   blocks must be re-scoped (drop the blocker) or ruled out of scope too.
@@ -233,11 +234,19 @@ the feature ends, because its tickets and handoffs hang on it.
 
 ### Frontier commands
 
-1. `gh issue view <map> --json subIssues --jq '.subIssues.nodes[]|select(.state=="OPEN")|.number'`.
-2. For each, `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){labels(first:20){nodes{name}} blockedBy(first:20){nodes{number state stateReason}}}}}'`.
-3. Keep the ones without the `claimed` label (or whose claim may be taken over, see spec-ticket `claim`) and
-   whose every blocker is `CLOSED` with `stateReason` `COMPLETED`. A blocker closed as
-   `NOT_PLANNED` is out of scope, not resolved: the brief it blocks must be re-scoped
+Tickets hang under the map too (ARD-DC). Only a sub-issue with a `wayfinder:<type>` label is a
+brief; never claim or resolve a ticket here.
+
+1. List the open briefs, each with `claimed` when it is, and every blocker that is not closed as completed:
+
+   ```bash
+   gh api graphql -f o=<owner> -f r=<name> -F n=<map> -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){issue(number:$n){subIssues(first:100){totalCount nodes{number title state labels(first:20){nodes{name}} blockedBy(first:50){nodes{number state stateReason}}}}}}}' --jq '.data.repository.issue.subIssues|"sub-issues: \(.totalCount), read: \(.nodes|length)",(.nodes[]|select(.state=="OPEN")|[.labels.nodes[].name] as $l|select(any($l[];startswith("wayfinder:")))|"#\(.number)\t\(.title)\t\(if any($l[];.=="claimed") then "claimed" else "free" end)\t\([.blockedBy.nodes[]|select(.stateReason!="COMPLETED")|"waits for #\(.number) \(.stateReason // .state)"]|join(", "))")'
+   ```
+
+   More sub-issues than were read → read the next page (`pageInfo`, `after:`) before you say anything about the frontier.
+2. Keep the ones that are `free` (or whose claim may be taken over, see spec-ticket `claim`) and
+   wait for nothing.
+3. A blocker that is `NOT_PLANNED` is out of scope, not resolved: the brief it blocks must be re-scoped
    (`gh issue edit <n> --remove-blocked-by <blocker>`) or ruled out of scope too.
 4. Take the lowest number. Resolve = comment the answer and `gh issue close <n>`; out of scope =
    comment `out-of-scope: <why>` and `gh issue close <n> --reason "not planned"`.
@@ -253,7 +262,9 @@ moved from the repo's `.scratch/` to the local tracker root (`path` from
 `coworker tracker resolve`, normally `~/.coworker/tracker`), which stays on this
 machine: `<path>/<f>/map.md` plus one file per brief, `<path>/<f>/issues/NN-<slug>.md`,
 with a header of `Status:` (`open`, `claimed`, `resolved`, `out-of-scope`),
-`Type:` and `Blocked by: NN, NN`. Claim: set `Status: claimed`. Resolve:
+`Type:` and `Blocked by: NN, NN`. The folder also holds tickets (`_feature.md`, `IMPL-*.md`,
+`TICKET-*.md`); they are no briefs. `map.md` can be there before the map is, because handoffs
+are written into it: put the map body above the first `## Handoff` and keep every handoff. Claim: set `Status: claimed`. Resolve:
 add a `## Answer` section and set `Status: resolved`. Out of scope: set
 `Status: out-of-scope`, with the same blocking rule as above. Never commit it.
 
@@ -409,7 +420,7 @@ User invokes with a loose idea.
 1. **Name the destination.** Run an interview with the `research` skill (name the interview method, depth: until you agree) together with `/domain-modeling` to pin down what this map is finding its way to — the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed. (SDD repo: no map either — spec-ticket opens one ticket for the work; see [SDD progress record](#sdd-progress-record-ard-ch).)
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
+4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` links to an unrelated issue. Give every research brief the grilling brief it blocks. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
 5. **Fire the research subagents.** For each `research` brief you just created, spin up a `research` subagent, told to use the lookup method, to resolve it in parallel. It writes its findings under the `raw/research/` folder of the map's feature (before the feature directory exists: `docs/state/research/`), and the conclusion goes into the brief's resolution comment.
 6. Stop — charting is one session's work; it hand-resolves nothing.
 
@@ -420,7 +431,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
    No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs. Nothing can be stated precisely → run another breadth-first interview with the user, as in step 2 of Chart the map, and put what it surfaces on the map; if it surfaces nothing, stop and ask the user how they'd like to proceed.
-3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
+3. Resolve it as the type its `wayfinder:<type>` label names (see [Brief Types](#brief-types)). Read the label, not only the body: the body never states the type (in the local layout, read the `Type:` line of the header). **Zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced
        deliverables (files, code, documents):
@@ -435,7 +446,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
        Research, grilling, and prototype briefs skip this gate — their output
        is knowledge/decisions, not deliverables.
    
-   Post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far. (SDD: use the resolve operation in [SDD progress record](#sdd-progress-record-ard-ch).)
+   Post the answer as a **resolution comment**, **close** the issue, and **add a context pointer** under the map's `## Decisions so far` heading, not at the end of the body. (SDD: use the resolve operation in [SDD progress record](#sdd-progress-record-ard-ch).)
 5. Add newly-surfaced briefs (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new brief. If the answer reveals a brief — this one or another — sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those briefs.
 
 The user may run unblocked briefs in parallel, so expect other sessions to be editing the tracker concurrently.

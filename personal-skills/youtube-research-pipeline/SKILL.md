@@ -25,7 +25,7 @@ metadata:
   when_not_to_use: |
     For quick one-off research without video output — use inline research
     instead. For pure OCR without video pipeline — use pic-to-txt. For
-    editing an existing video script — edit the HTML directly. For
+    editing an existing video script — edit its HTML in raw/ directly. For
     topics that need zero data visualization.
 ---
 
@@ -51,7 +51,7 @@ Spec: `docs/features/skill-factory/features/youtube-research/design/youtube-rese
 
 - Quick research without video output — just do inline search
 - Only need OCR on images — use pic-to-txt skill instead
-- Editing an existing script — edit the HTML file directly
+- Editing an existing script — edit `raw/presentation.html` directly and run `embed_images.py` again
 - Topic with zero data to visualize — overkill, skip the pipeline
 
 ## Pipeline Overview
@@ -101,6 +101,9 @@ Phase 5: Organize Outputs
 
 ## Process
 
+All files go under `docs/features/<topic>/` in the project; every path below starts there (tree: Phase 5).
+Fix `<topic>` first, make the folder, and give each agent its full path.
+
 ### Phase 0: Pic-to-Txt (Conditional)
 
 If the user provides a folder of images (screenshots, scanned slides):
@@ -148,7 +151,7 @@ home-price topic; for another topic, use the equivalent sources of that field.
 - Output raw findings to `raw/agent-news-output.md`
 
 **All 3 agents MUST:**
-- Cite every data point with a URL source
+- Cite every data point with a URL source. A source counts only when you opened the page and saw the number on it. For a number seen only in a search result, open the page; if it cannot be opened or does not show the number, list it as unsourced
 - Screenshot key visuals via Playwright MCP (`browser_navigate` → `browser_take_screenshot`)
 - Return structured findings, not philosophical musings
 
@@ -180,7 +183,7 @@ Launch an agent with devil's advocate instructions:
    - Are the methodology assumptions questionable?
    - What would a skeptic say about this conclusion?
    - Are there alternative interpretations of the same data?
-3. Find specific counter-evidence (web search for opposing views). If a major claim still has
+3. Find specific counter-evidence (web search for opposing views). The rule for sources of Phase 1 holds here too: open the page and see the number on it. If a major claim still has
    no counter-argument, write one from the limits of its data and say that no outside
    evidence was found.
 4. Write:
@@ -223,10 +226,11 @@ The rows below are examples from a home-price topic; write your own queries for 
    only the image element, no background)
 3. Save to `screenshots/video-{section-name}.png`
 4. Note the source URL for attribution
-5. Embed in HTML as `<div class="photo-frame"><img ...> <div class="caption">Source</div></div>`
+5. Put it in the page as `<div class="photo-frame"><img src="../screenshots/video-{section-name}.png" ...> <div class="caption">Source</div></div>`
 
 **Image Review Gate — MUST run after capturing:**
-Launch a separate subagent to review ALL captured images for relevance:
+The main agent launches a separate subagent to review ALL captured images for relevance. The agent that
+captured them does not review its own:
 
 ```markdown
 Review each image against its intended section. Ask:
@@ -308,7 +312,31 @@ Components:
 
 All data visualizations use Chart.js with the Zilla Slab font family for labels.
 
-**Output file:** `prd/presentation.html`
+**Output file:** write and edit the page as `raw/presentation.html`. Then put the pictures inside it, so that the
+one file `prd/presentation.html` is all the user needs:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/youtube-research-pipeline/embed_images.py" raw/presentation.html prd/presentation.html
+```
+
+It names each picture it cannot find and then writes nothing. Never edit the file in `prd/` by hand: it is
+several MB. Change the one in `raw/` and run the script again.
+
+**Look at the finished page.** Playwright does not open `file://`, so serve the folder on this machine:
+run `python3 -m http.server 8765 --bind 127.0.0.1 --directory prd` in the background (another port if that one is
+taken), open `http://127.0.0.1:8765/presentation.html`, set the width to 390 (`browser_resize`) and run this with
+`browser_evaluate`. Then take a screenshot and look at it. At the end stop the server you
+started, by its own task or process id, and leave no check screenshot in the project.
+
+```js
+async () => { const p = [...document.images]; p.forEach(i => i.loading = "eager");
+  await Promise.all(p.map(i => i.decode().catch(() => 0)));
+  return { pictures: p.length, broken: p.filter(i => !i.naturalWidth).map(i => i.alt),
+    charts: window.Chart ? Object.keys(Chart.instances).length : 0,
+    tooWideForPhone: document.documentElement.scrollWidth > innerWidth }; }
+```
+
+If the page cannot be opened, tell the user that nobody has looked at it.
 
 Check the page against the HTML and transcript items in Quality Gates. Fix what fails and check
 again from the first item. If the same item still fails after 3 fixes, stop and tell the user which
@@ -324,13 +352,14 @@ docs/features/<topic>/
 │   ├── agent-academic-output.md
 │   ├── agent-industry-output.md
 │   ├── agent-news-output.md
+│   ├── presentation.html          ← The page you edit
 │   └── advocate-discussion/
 │       └── YYYY-MM-DD-advocate-debate.md
 ├── research/
 │   ├── YYYY-MM-DD-<topic>-research.md
 │   └── YYYY-MM-DD-<topic>-research.evidence.md
 ├── prd/
-│   └── presentation.html          ← ★ Single deliverable
+│   └── presentation.html          ← ★ Single deliverable, made by embed_images.py
 ├── screenshots/                   ← Research screenshots
 ├── slides/                        ← Original images (if OCR was used)
 └── _raw_ocr_output.txt            ← OCR raw output (if applicable)
@@ -347,10 +376,10 @@ place in the tree. If another file is already there, leave both alone and tell t
 - Phase 0 MUST complete before Phase 1 (if images exist)
 - Phase 1 MUST launch all 3 subagents concurrently (not serial)
 - Phase 1 MUST wait for all 3 agents before running aggregation
-- EVERY data point in research MUST have a source URL
+- EVERY data point in research, debate and page MUST have a source URL that an agent opened
 - Screenshots MUST be taken for key data visuals (not just linked)
 - Advocacy MUST produce at least one counter-argument per major claim
-- HTML MUST be valid (no broken tags, no 404 images)
+- HTML MUST be valid (no broken tags, no broken images), seen in a browser
 - HTML MUST use Chart.js for data animations (if no data fits a chart, tell the user instead)
 - Transcript MUST be conversational (read it aloud to verify)
 - HTML MUST be readable on mobile (responsive CSS)
@@ -369,6 +398,7 @@ place in the tree. If another file is already there, leave both alone and tell t
 ## Companion Scripts
 
 - `pic-to-txt:ocr.py` — OCR image folder to text (used in Phase 0)
+- `embed_images.py` — puts the pictures into the finished page (Phase 3+4)
 
 ## Exit Criteria
 

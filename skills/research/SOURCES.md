@@ -38,8 +38,16 @@ coworker memory search "<question>" --project <project folder name> --limit 10
 coworker memory query "<question>"
 ```
 
-`<project folder name>` is the name of the folder you are working in. In a git
-worktree that is the worktree's folder.
+`<project folder name>` is the name of the repository's main checkout. The notes
+of every worktree are kept under that name, so do not use the worktree's folder.
+In a git repository this prints it:
+
+```bash
+basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+```
+
+When the command says that no notes are kept under the name, search again with
+the fitting name from the list it prints. That answer does not mean "not known".
 
 Both commands run on this machine, so the query may contain internal IDs when
 that helps the search.

@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-O">ARD-O</a></td>
+<td>2026-12-27</td>
+<td>按坐标判断湾区；链式发现做到没有新 calendar 为止；新 calendar 写进 <code>~/project/luma/calendars.json</code>，不再写回 SKILL.md（改了 <a class="id-ref" href="#ARD-A">ARD-A</a> 的这一条）</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-N">ARD-N</a></td>
 <td>2026-11-24</td>
 <td>补上 Strategy 1 代码块缺的结束标记，让 Preference Learning 标题重新显示；代码本身不动</td>
@@ -111,6 +116,9 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-O"><a id="ard-o"></a><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
+<p>理由：2026-12-27 把 SKILL.md 里的代码原样对公开接口跑了一遍。接口把城市从 <code>geo_address_json</code> 移到了 <code>geo_address_info</code>，212 场活动的城市全是空的，湾区过滤一场也没有挡住。 代码只追了一层 calendar；如果追到底，是 38 个 calendar、234 场活动。城市名单里也没有 Stanford。 这个 skill 随 plugin 安装，安装好的副本一更新，写回 SKILL.md 的内容就丢了（skill-builder 的 <a class="id-ref" href="../../skill-builder/design/skill-builder-design.html#DSGN-E">DSGN-E</a>）。 被否决的方案：只换字段名，城市名单继续手工补（名单还漏了 Mill Valley、Pacifica）；让每次运行都去改仓库里的 SKILL.md。 出处：定时巡检第 31 轮（2026-12-27）的运行结果；这条由 agent 定，用户没有逐条选。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-A">ARD-A</a>, <a class="id-ref" href="#ARD-D">ARD-D</a>, <a class="id-ref" href="#ARD-H">ARD-H</a></p>
 <h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：Strategy 1 的 Python 代码块没有结束标记，后面的 Preference Learning 标题被当成代码显示。 被否决的方案：同时删掉这段 Playwright 代码，或改 WINDOW_DAYS；这两件事当时没有定，后来由 agent 定下：代码删掉，WINDOW_DAYS 改成 30（<a class="id-ref" href="../design/luma-event-scout-design.html#QUES-C">QUES-C</a>、<a class="id-ref" href="../design/luma-event-scout-design.html#QUES-A">QUES-A</a>）。 出处：用户 2026-11-24 审阅回复。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -124,13 +132,13 @@
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：Luma 网页是 SPA，日期由浏览器里的 JavaScript 渲染，直接抓网页拿不到；页面内嵌的 <code>__NEXT_DATA__</code> JSON 有日期（commit c4fe0ad）。 它只含首屏约 20 场。用户说页面&quot;要往下拖拽&quot;，要求&quot;用playwright 一直往下load&quot;（1de9cb65，2026-07-23；commit 9e4fb21）。 被取代的原因：下拉后日期标题和活动卡片在不同的 DOM 树里，脚本返回 0 场（SKILL.md 的方法演进表）。同晚被 <a class="id-ref" href="#ARD-D">ARD-D</a> 取代。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
-<p>理由：用户说&quot;hackathon 也可以取&quot;，但不能是&quot;给小公司做产品试验的&quot;；只给产品 credit 的不去（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-L">PRD-L</a>）。 agent 先把加分门槛写成 1 万美元，用户说&quot;奖金超过1k都可以&quot;，随即改为 1K（commit 0308f52、ff935e3）。 被否决的方案：完全不收 hackathon。出处：1de9cb65（2026-07-23）；commit c629b15、0308f52、ff935e3。</p>
+<p>理由：用户说&quot;hackathon 也可以取&quot;，但不能是&quot;给小公司做产品试验的&quot;；只给产品 credit 的不去（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-L">PRD-L</a>）。 agent 先把加分门槛写成 1 万美元，用户说&quot;奖金超过1k都可以&quot;，随即改为 1K（commit 0308f52、ff935e3）。 被否决的方案：完全不收 hackathon。出处：1de9cb65（2026-07-23）；commit c629b15、0308f52、ff935e3。 <strong>后来的修改。</strong> 用户 2026-12-27 确认：1K 美元是加分线，不是门槛；奖金不到 1K 的 hackathon 保留，只是不加分。必须有现金或礼品卡、主办方的要求不变。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
-<p>理由：用户问&quot;luma没有api吗？&quot;和&quot;或者mcp&quot;。agent 查到官方 REST API 要 Luma Plus 订阅（约 59 美元每月）。 而且它只能查自己 calendar 下的活动，帮不了发现别人的活动。用户回答&quot;不用写， 就抓吧&quot;。 被否决的方案：官方 REST API；社区的 Luma MCP server。出处：1de9cb65（2026-07-23）。</p>
+<p>理由：用户问&quot;luma没有api吗？&quot;和&quot;或者mcp&quot;。agent 查到官方 REST API 要 Luma Plus 订阅（约 59 美元每月）。 而且它只能查自己 calendar 下的活动，不能用来发现别人的活动。用户回答&quot;不用写， 就抓吧&quot;。 被否决的方案：官方 REST API；社区的 Luma MCP server。出处：1de9cb65（2026-07-23）。</p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：用户说&quot;search 整个湾区的包括sf 和南湾， 不光是sf&quot;（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-B">PRD-B</a>）。SKILL.md 写的原因是很多 AI 公司总部在半岛和南湾。 被否决的方案：只搜 SF。出处：1de9cb65（2026-07-23）；commit 74e78bc。</p>
 <h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
-<p>理由：用户去过的两场活动产品太小、易被替代；要求每个 speaker 和 host 用 maigret 查，必须牛校或大厂（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-K">PRD-K</a>）。 &quot;知名独角兽或大公司的 VP 以上&quot;这第三条路，由 agent 写入，用户没有逐条确认。 被否决的方案：五项背景过一项即可（<a class="id-ref" href="#ARD-L">ARD-L</a>）。出处：1de9cb65（2026-07-23）；commit 0a50040。</p>
+<p>理由：用户去过两场活动，产品都太小，容易被替代。用户要求用 maigret 查每个 speaker 和 host，他们必须是牛校或大厂的背景（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-K">PRD-K</a>）。 &quot;知名独角兽或大公司的 VP 以上&quot;这第三条路，由 agent 写入，用户没有逐条确认。 被否决的方案：五项背景过一项即可（<a class="id-ref" href="#ARD-L">ARD-L</a>）。出处：1de9cb65（2026-07-23）；commit 0a50040。</p>
 <h4 id="ARD-J"><a id="ard-j"></a><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p>理由：8 列的宽表在终端里&quot;column 有点太窄了&quot;；改成每场一个小标题加一张两列表格，每个字段都能占满宽度（<a class="id-ref" href="../prd/luma-event-scout-prd.html#PRD-J">PRD-J</a>）。 被否决的方案：一张 8 列的宽表。出处：ses_0b3308c4（2026-07-10）。 2026-07-17 用户又说缺字段（ses_08f79638）；那次之后卡片是否补齐，提交记录里看不出来，属于 UNKNOWN。</p>
 <h4 id="ARD-K"><a id="ard-k"></a><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
@@ -164,6 +172,21 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-O">ARD-O</a>：按坐标过滤、追到底、新 calendar 存在本机</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-F">ARD-F</a> 加一行后来的修改：1K 美元是加分线，不是门槛（用户确认）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-R">ARD-R</a></td>
+<td>2026-12-27</td>
+<td>视频脚本漏做的事由 skill 补上：花钱前先免费预览，逐段生成并接上一段的尾帧，拼接前核对每一段都在</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-Q">ARD-Q</a></td>
 <td>2026-11-24</td>
 <td>已不存在的 doc-organize 换成 spec-write</td>
@@ -126,6 +131,18 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-R"><a id="ard-r"></a><a class="id-ref" href="#ARD-R">ARD-R</a></h4>
+<p>理由：2026-12-27 把 hvg 的脚本（commit 2ea5eac）复制出来，换成假网络完整跑了一遍，发现 skill 说会发生的事有几件没有发生：</p>
+<ul>
+<li><code>gen_images.py</code>、<code>gen_videos.py</code>、<code>compose.py</code> 调用没有定义的名字 <code>recipes</code>，一张图、一段视频都生成不了。</li>
+<li>视频 prompt 上限 400 字节，放不下的部分被去掉，不报错。用两个真实项目的场景预览，13 段旁白全部被去掉（违反 <a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-M">PRD-M</a>）。</li>
+<li>屏幕文字不进 prompt；场景图也不传给视频，除非写在 <code>continuity_refs</code> 里。</li>
+<li><code>gen_videos.py</code> 不带参数时同时提交所有场景，不接尾帧（违反 <a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-L">PRD-L</a>）。</li>
+<li>有一段失败时 <code>poll_tasks.py</code> 仍返回 0，<code>concat.sh</code> 拼出缺一段的成片，写在 <code>output/video/</code>。</li>
+</ul>
+<p>同一天让小模型用会议记录做幻灯片，它在第一轮就写好成品，没有先问渠道，也没有停在检查点（违反 <a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>），所以 skill 里写明，小请求也不能省掉这些步骤。</p>
+<p>这条由 agent 定，用户没有确认。hvg 仓库没有动：没有定义的名字在运行文件夹的副本里补上；hvg 修好以后，这个补丁不再起作用，留着也不碍事。 尾帧要有一个 HTTPS 地址才能交给 Seedance，这等于把画面放到公开的地方，所以先问用户；用户不同意时，改用上一段的场景图。 被否决的方案：直接改 hvg（超出本 skill 的范围，由用户决定）；自己写一套提交脚本（<a class="id-ref" href="#ARD-H">ARD-H</a>）。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-O">ARD-O</a>, <a class="id-ref" href="#ARD-J">ARD-J</a>, <a class="id-ref" href="#ARD-L">ARD-L</a></p>
 <h4 id="ARD-Q"><a id="ard-q"></a><a class="id-ref" href="#ARD-Q">ARD-Q</a></h4>
 <p>理由：commit c44e983 把 doc-organize 换成 spec-organize 和 spec-write；spec-organize 不是入口 skill。 本条修改了 <a class="id-ref" href="#ARD-E">ARD-E</a> 里 doc-organize 的部分；检查点的规则不变。 被否决的方案：指向 spec-organize。出处：用户 2026-11-24 审阅回复；commit c44e983。</p>
 <h4 id="ARD-P"><a id="ard-p"></a><a class="id-ref" href="#ARD-P">ARD-P</a></h4>
@@ -135,11 +152,11 @@
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：用户看完 v3 后说&quot;直接改claude.md ， skill 也要放到skill factory&quot;（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-K">PRD-K</a>）。 被否决的方案：只放在 hackathon-video-gen 项目里。 出处：1de9cb65（2026-07-22）；本仓库 commit c4159a9 与 hvg 8a9bc62 的 SKILL.md 内容完全相同。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
-<p>理由：用户说验收成功后&quot;应该有一个cicd pipeline&quot;，部署目标是 YouTube 或抖音的 API（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-J">PRD-J</a>）。 被否决的方案：验收后停下，由用户手动发布。出处：1de9cb65（2026-07-22）。 没有 API 时导出文件加手动上传说明，这条兜底由 agent 写入，用户没有逐条确认。</p>
+<p>理由：用户说验收成功后&quot;应该有一个cicd pipeline&quot;，部署目标是 YouTube 或抖音的 API（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-J">PRD-J</a>）。 被否决的方案：验收后停下，由用户手动发布。出处：1de9cb65（2026-07-22）。 没有 API 时，导出文件并附上手动上传说明。这条兜底做法由 agent 写入，用户没有逐条确认。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
-<p>理由：用户要求&quot;后面还得有一个验收&quot;，模拟第一步的听众写观后感和总结，并和 goal 对照（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 用户同时补充：一开始设计时要有需求文档，里面要有 goal。 被否决的方案：Phase 5 合成完就结束。出处：1de9cb65（2026-07-22）。 偏差时回到哪个阶段的对照表由 agent 写入，用户没有逐条确认。</p>
+<p>理由：用户要求&quot;后面还得有一个验收&quot;，模拟第一步的听众写观后感和总结，并和 goal 对照（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-I">PRD-I</a>）。 用户同时补充：一开始设计时要有需求文档，里面要有 goal。 被否决的方案：Phase 5 合成完就结束。出处：1de9cb65（2026-07-22）。 出现偏差时该回到哪个阶段，有一张对照表；这张表由 agent 写入，用户没有逐条确认。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
-<p>理由：用户先要求核对&quot;前面的生成的spec 文档就是phase 4 的输入&quot;，又把阶段对到需求、design、spec、实施、build（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。 被否决的方案：沿用旧版的 metadata.json，只描述视频场景。 出处：1de9cb65（2026-07-22）。spec.json 的字段名（unit_id、engine 等）由 agent 写入，用户没有逐条确认。</p>
+<p>理由：用户先要求核对&quot;前面的生成的spec 文档就是phase 4 的输入&quot;，又把各个阶段对应到需求、design、spec、实施、build（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。 被否决的方案：沿用旧版的 metadata.json，只描述视频场景。 出处：1de9cb65（2026-07-22）。spec.json 的字段名（unit_id、engine 等）由 agent 写入，用户没有逐条确认。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：用户说生成文档&quot;要使用doc organize skill&quot;，每个文档都要人参与讨论和 review（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-G">PRD-G</a>）。 被否决的方案：一路自动生成，最后一次性交给用户。出处：1de9cb65（2026-07-22）。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
@@ -180,6 +197,16 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>补记：<a class="id-ref" href="#ARD-R">ARD-R</a>（花钱前先预览，逐段生成接尾帧，拼接前核对片段）由 commit 16cbe15 在 2026-12-27 加入，当时漏写了这里的一行</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -45,7 +45,7 @@
 </ul>
 <h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 任意 m4a 转成文字稿。</strong> 用户原话是&quot;convert any m4a file to transcraipt and to a full transacrpit&quot;（1de9cb65，2026-07-22）。 &quot;full transcript&quot;具体指什么（全部格式、带时间戳，还是经过整理的完整稿），对话里没有解释，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/transcribe-audio-design.html#QUES-A">QUES-A</a>。</p>
-<p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 沿用已有的那个 skill。</strong> 用户说要&quot;like the previous video to text script, that extract audio&quot;，并说&quot;I want to use the same skill&quot;。 随后又补一句&quot;我have skill before&quot;（1de9cb65，2026-07-22）。 agent 找到的是 openclaw 项目里的 <code>openai-whisper</code> 和 <code>openai-whisper-api</code> 两个 skill（同一会话）。 用户说的&quot;previous video to text script&quot;是不是这两个，还是 youtube-summarize，没有确认，见 design 的 <a class="id-ref" href="../design/transcribe-audio-design.html#QUES-B">QUES-B</a>。</p>
+<p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 沿用已有的那个 skill。</strong> 用户说要&quot;like the previous video to text script, that extract audio&quot;，并说&quot;I want to use the same skill&quot;。 随后又补一句&quot;我have skill before&quot;（1de9cb65，2026-07-22）。 agent 找到的是 openclaw 项目里的 <code>openai-whisper</code> 和 <code>openai-whisper-api</code> 两个 skill（同一会话）。 用户说的&quot;previous video to text script&quot;指的是这两个，还是 youtube-summarize，没有确认，见 design 的 <a class="id-ref" href="../design/transcribe-audio-design.html#QUES-B">QUES-B</a>。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 用本地显卡，不用云端模型。</strong> 用户先问&quot;does whiper user token ?&quot;，agent 解释了本地免费、云端按分钟计费。 用户随即说&quot;我要用本地gpu 不要用模型&quot;（1de9cb65，2026-07-22，见 history.jsonl）。 这里的&quot;模型&quot;按上下文指 OpenAI 的云端转写接口，因为本地 Whisper 本身也是模型。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 供 create-video-workflow 的 Phase 1 调用。</strong> Phase 1 是那个 skill 收集和整理原始素材的一步。 agent 问用户三选一：新建 skill、只写进 Phase 1、两者都做（1de9cb65，2026-07-22）。 用户选择的原文没有保存；agent 接着复述为&quot;独立 transcribe skill + 集成到 Phase 1&quot;（同一会话），hvg commit ca6bb23 也照此落地。 hvg 是 hackathon-video-gen 仓库的简称。因为只有复述没有原文，置信度不足，列为 UNKNOWN 候选。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 中文和英文都要能转，最好自动识别语言。</strong> 这两条出自更早的一段对话，当时在为 youtube-summarize 设计&quot;没有字幕就下载音频转写&quot;的退路。 用户问&quot;中文英文， 都能转吗？&quot;和&quot;能自动识别语言吗？&quot;，并说&quot;我有好的显卡&quot;（会话 ee946b73 与 history.jsonl，2026-07-18）。 它们是相邻 skill 的需求，用户没有对 transcribe-audio 重说一遍；本篇按背景需求收录。</p>
@@ -68,6 +68,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

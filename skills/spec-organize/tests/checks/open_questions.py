@@ -43,7 +43,7 @@ def _check_table(rel: str, rows: list[list[str]]) -> list[Finding]:
         return findings
     header = [c.strip("* ").lower() for c in rows[0]]
     if header[0] != "id" or header[1] not in ("question", "问题") or header[-1] != "blocking":
-        findings.append(Finding("open_questions", rel, f"the header is `ID | Question | Answer so far | Owner | Blocking`, in English (ARD-DX): {' | '.join(rows[0])}"))
+        findings.append(Finding("open_questions", rel, f"the header is `ID | Question | Answer so far | Owner | Blocking`; `ID` and `Blocking` in English (ARD-EA): {' | '.join(rows[0])}"))
     for cells in rows[1:]:
         if not _ID.fullmatch(cells[0]):
             findings.append(Finding("open_questions", rel, f"tracker row ID must be QUES-<letter>: {cells[0]!r}"))

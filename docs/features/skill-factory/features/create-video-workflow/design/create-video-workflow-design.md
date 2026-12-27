@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # create-video-workflow — 研究文档变内容
 
 本篇说明 `create-video-workflow` 这个 skill 现在怎么工作。
-源文件：`personal-skills/create-video-workflow/SKILL.md`（commit c4159a9），与 hackathon-video-gen 仓库 commit 8a9bc62 的版本完全相同。
+源文件：`personal-skills/create-video-workflow/SKILL.md`（commit c4159a9 加入）。加入时与 hackathon-video-gen 仓库 commit 8a9bc62 的版本完全相同，现在两份内容已经不同（DSGN-J）。
 下文把 hackathon-video-gen 简称 hvg。
 
 ## Problem Statement
@@ -34,23 +34,23 @@ SKILL.md 自称"7-phase"，但实际编号从 0 到 7，共 8 段。
 
 skill 目录下只有 SKILL.md 一个文件，本身不带脚本。生成视频和图片要调用 hvg 仓库 `scripts/` 下的 Python 脚本（ARD-H、ARD-O）。
 所有中间文件都写在 video-gen-initiative 仓库的 `projects/<name>/` 下，一个内容项目一个目录（ARD-K、ARD-O）。
-hvg 脚本按自己所在目录的上一级拼 `projects/` 路径。所以跑脚本用一个单独的运行文件夹：把 hvg 的脚本目录复制进去，再把 `projects` 和 `.env` 链接进去（QUES-G）。
-第一次建它之前先问用户；两个仓库都不改。
-声明了两个依赖。Phase 4 生成文档时，用 `spec-write` 决定路径和文件名（PRD-G、ARD-Q）。
+hvg 脚本用自己所在目录的上一级来拼 `projects/` 路径，所以跑脚本时要用一个单独的运行文件夹：把 hvg 的脚本目录复制进去，补上脚本里没有定义的名字 `recipes`（ARD-R），再把 `projects` 和 `.env` 链接进去（QUES-G）。
+第一次建这个文件夹之前先问用户；两个仓库都不改。
+skill 声明了两个依赖。Phase 4 生成文档时，用 `spec-write` 决定路径和文件名（PRD-G、ARD-Q）。
 Phase 1 遇到音频时，用 `transcribe-audio` 转文字（ARD-P）。
 
 ## Design
 
 **DSGN-A Phase 0 渠道与听众。** 先问用户内容发到哪里：YouTube、抖音或公众号、公司内部文档、会议演讲、GitHub demo、网站，或多个渠道（PRD-C）。
-每个渠道定下听众的专业程度、细节深度、语气和平台格式（PRD-B）。
+再为每个渠道定下听众的专业程度、细节深度、语气和平台格式（PRD-B）。
 和用户一起写一段 Goal 声明，说清核心信息；它是 Phase 6 验收的靶子（PRD-I）。
 产出 `requirements.md`：渠道与听众、Goal、成功标准、范围。用户说不清目标时，用"教程、推介、深度技术、公告"几类例子帮用户收窄。
 收窄时先为一个主要渠道写 Goal，用户提到的其他渠道仍记在 `requirements.md` 里（QUES-H）。Goal 不够明确时，回到起草那一步再改。
 
 **DSGN-B Phase 1 素材摄入和检查点 1。** 输入可以是 markdown、PDF、网页、YouTube 链接、GitHub 仓库或公司内部文档（PRD-A）。
-每种都抽成文字，合并进 `source_material.md`。付费墙、死链、无声视频这类读不了的，记进 gaps 一节，问用户怎么办。
+每种都抽成文字，合并进 `source_material.md`。付费墙、死链、无声视频这类读不了的来源，记进 gaps 一节，再问用户怎么办。
 音频交给 `transcribe-audio`；视频先用 ffmpeg 抽音轨再转；没有字幕的 YouTube 先下载音频（ARD-P）。
-检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。还有没确认的缺口时，列出来再问；用户给了替代来源，就当新来源重新导入。
+检查点 1：列出收了什么、跳过什么，问用户素材够不够撑起 Goal。还有没确认的缺口时，列出来再问；用户给了替代来源，就把它当新来源重新导入。
 
 **DSGN-C Phase 2 内容大纲。** 大纲不套模板，不强制 6 个场景；可以是 2 张幻灯片、1 段视频或 3 节文档（PRD-E）。
 每个内容单元写明类型、主题、要点和大致长度，存为 `content_plan.md`，交给用户确认。
@@ -67,14 +67,16 @@ Phase 1 遇到音频时，用 `transcribe-audio` 转文字（ARD-P）。
 **DSGN-E Phase 4 资源生成，检查点 3。** 按 spec.json 的类型分派：视频走 hvg 的旧脚本链，依次生成叙事、场景、图片、视频，再轮询任务（PRD-E）。
 这些脚本不读 `spec.json`，只读自己的 `metadata.json`。所以先把视频单元写成一段 idea 交给 `gen_narrative.py` 和 `gen_scenes.py`，再逐个场景和 spec 核对，改对以后才生成图片（PRD-O）。
 模板的场景数是固定的（现有两个模板都是 6 个），和视频单元数对不上时，由用户定哪些单元合并、哪些场景跳过。
+生成图片前用 `compose.py` 免费预览每个场景。prompt 上限 400 字节，旁白不在 prompt 里就缩短场景，再预览一次。屏幕文字从不发给引擎，用户想要的话，在 Phase 5 用 ffmpeg 加上。每段视频只有 5 秒或 10 秒（ARD-R）。
+视频一段一段生成：先把场景图写进 `continuity_refs`，提交一段，等它完成，再取尾帧给下一段。尾帧要放到公开的 HTTPS 地址，所以先问用户；用户不同意，就用上一段的场景图。
 幻灯片写成带分隔符的 markdown；文档先用 spec-write 定位置（PRD-G、ARD-Q）；网站生成 HTML、CSS、JS；动画生成给引擎的 prompt。
 能并行的都并行（PRD-F）。图片可以并行，视频按顺序生成，用上一段的尾帧接下一段（PRD-L）。
 产物放在 `output/<type>/`，进度记在 `gen_status.json`。失败时重试、跳过或换简化 prompt。
-检查点 3：用户逐个看视频、图片和文档，可以说"重做第 N 个场景"。既没生成、失败也没记录的素材，先补记再展示。
+检查点 3：用户逐个看视频、图片和文档，可以说"重做第 N 个场景"。如果有素材既没生成，失败也没记录，就先补记再展示。
 
-**DSGN-F Phase 5 合成。** 视频用 `concat.sh` 统一格式后拼接；幻灯片编成一个演示文件（PRD-F）。
+**DSGN-F Phase 5 合成。** 拼接前核对每个没有跳过的场景都有片段，因为 `concat.sh` 只拼它找到的；成片从 `output/video/` 复制到 `output/final/`（ARD-R）。视频用 `concat.sh` 统一格式后拼接；幻灯片编成一个演示文件（PRD-F）。
 markdown 里插入图片和视频的链接或占位符；网站把页面和资源连起来。
-多格式时打成一个目录，放在 `output/final/`，并写一个 README 列出所有产物。核实不通过时，按 DSGN-I 的出错做法停下。
+有多种格式时，把它们打包成一个目录，放在 `output/final/`，并写一个 README 列出所有产物。核实不通过时，按 DSGN-I 的出错做法停下。
 
 **DSGN-G Phase 6 听众 agent 验收，检查点 4。** 听众 agent 是另起的一个 AI 实例，按 Phase 0 的听众画像设定（PRD-I）。
 它要能读文字、看视频、听音频，写出观后感和一句话总结，存为 `audience_review.md`。
@@ -82,13 +84,14 @@ markdown 里插入图片和视频的链接或占位符；网站把页面和资�
 总结和 Goal 不一致时，按原因找出该回哪个阶段：目标不清回 Phase 0，缺例证回 1，结构问题回 2，语气问题回 3，画面不对回 4。
 Phase 6 自己不回退：回不回由用户在检查点 4 决定（ARD-E、ARD-C；PRD 的第三条 User Story）。
 检查点 4：把观后感、总结和 Goal 并排给用户，用户选通过或修改。
-用户选通过、总结却和 Goal 不一致时，说明差距再问一次，用户仍要发布才往下走。
+如果用户选了通过，总结却和 Goal 不一致，就说明差距，再问一次；用户仍要发布才往下走。
 
 **DSGN-H Phase 7 发布。** 按渠道发布：YouTube 和抖音走平台 API，内部文档推到 Confluence 或 Notion，GitHub 推代码并建 release，网站部署到托管平台（PRD-J）。
 写 `release_notes.md` 记录发了什么、发到哪、何时、链接，并逐个确认链接能打开。打不开的记为"未确认上线"，交给用户处理，不自动再发一次。
 没有 API 时导出文件并附手动上传说明；API 失败重试一次，再转人工。
 
 **DSGN-I 检查点、错误和质量门。** 4 个检查点都写着 STOP，用户说 continue 才往下走（PRD-G）。
+小请求只减少每个阶段的内容，不减少阶段和检查点；一次 continue 只放行刚展示的那个检查点（ARD-R）。
 任何阶段出错就停在原地，记进 `errors.md`，让用户选重试、跳过、改需求或放弃。
 每个阶段有一条质量门，例如 Phase 0 的 Goal 必须明确可衡量，Phase 6 的总结必须对上 Goal。
 
@@ -347,8 +350,12 @@ flowchart TD
   vmeta[["把视频单元写成一段 idea，运行<br/>gen_narrative.py、gen_scenes.py，<br/>得到各场景的 metadata.json"]]
   vsame{"各场景的配音、屏幕文字、画面<br/>和 spec.json 一致吗？"}
   vfix["改对场景的 metadata.json"]
-  vid[["gen_images.py、<br/>gen_videos.py、poll_tasks.py"]]
-  vfail{"Seedance 失败了吗？"}
+  vprev{"用 compose.py 免费预览：<br/>旁白在 prompt 里吗？"}
+  vshort["缩短这个场景的动作、地点或旁白；<br/>还放不下就问用户"]
+  vimg[["gen_images.py；把每张图的地址<br/>写进 continuity_refs"]]
+  vhost[/"尾帧要放到公开的 HTTPS 地址，可以吗？<br/>（不同意就用上一段的场景图）"/]
+  vid[["按场景顺序一段一段来：gen_videos.py<br/>--scene N、poll_tasks.py、extract_frame.py"]]
+  vfail{"tasks.json 里这一段<br/>是 done 吗？"}
   vfb["重试、跳过这个场景，<br/>或标记为手动重做"]
   imgHow{"这张图属于已有 metadata.json<br/>的场景吗？"}
   gapI[/"Paths，已知缺口：和 video 一样，<br/>用户同意才建运行文件夹"/]
@@ -381,12 +388,18 @@ flowchart TD
   vcount -->|"否"| vmap
   vmap --> vmeta
   vmeta --> vsame
-  vsame -->|"是"| vid
+  vsame -->|"是"| vprev
   vsame -->|"否"| vfix
-  vfix --> vid
+  vfix --> vprev
+  vprev -->|"是"| vimg
+  vprev -->|"否"| vshort
+  vshort --> vprev
+  vimg --> vhost
+  vhost --> vid
   vid --> vfail
-  vfail -->|"是"| vfb
-  vfail -->|"否"| e2
+  vfail -->|"否"| vfb
+  vfail -->|"是，还有下一段"| vid
+  vfail -->|"是，全部完成"| e2
   vfb --> e2
   imgHow -->|"是"| gapI
   imgHow -->|"否"| imgApi
@@ -444,7 +457,9 @@ flowchart TD
   start(["开始：Phase 5：合成（构建）"])
   f1{"1. 对每种输出类型：<br/>怎么合成？"}
   gap[/"Paths，已知缺口：用 Phase 4 的运行文件夹；<br/>还没有就先问用户，<br/>同意才建"/]
-  vid[["scripts/concat.sh 把所有场景片段<br/>统一格式并拼接起来"]]
+  clips{"每个没有跳过的场景<br/>都有片段吗？"}
+  miss[/"说出缺哪几段，问用户：<br/>补上，还是标记为跳过"/]
+  vid[["scripts/concat.sh 把所有场景片段统一格式<br/>并拼接起来，成片复制到 output/final/"]]
   slide["把幻灯片编成一个<br/>演示文件"]
   md["把生成的图片和视频<br/>以链接或占位符插进去"]
   web["组装页面、链接素材、<br/>确保能导航"]
@@ -462,7 +477,10 @@ flowchart TD
   f1 -->|"markdown 文档"| md
   f1 -->|"网站"| web
   f1 -->|"多种格式混合"| mixed
-  gap --> vid
+  gap --> clips
+  clips -->|"是"| vid
+  clips -->|"否"| miss
+  miss --> clips
   vid --> fail
   slide --> fail
   md --> fail
@@ -692,3 +710,6 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | — | 2026-12-25 | DSGN-E 和 Phase 4 的图写明 hvg 脚本不读 `spec.json`，怎么把视频单元交给它们、生成图片前怎么核对；单张图只有属于已有场景时才跑脚本。对着 hvg 的 `scripts/` 读出来的，没有付费跑过；`SKILL.md` 同步改（agent 定） |
 | — | 2026-12-26 | DSGN-E 引用新的 PRD-O |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-E、DSGN-F 和两张图：花钱前免费预览，逐段生成接尾帧，拼接前核对片段；DSGN-I：小请求也停在每个检查点（ARD-R） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 开头更正：与 hvg 的版本只在加入时相同，现在已经不同，和 DSGN-J 一致 |

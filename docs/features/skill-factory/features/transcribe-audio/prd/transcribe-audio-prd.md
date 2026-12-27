@@ -42,7 +42,7 @@ transcript 指把录音里说的话逐字写成的文字稿。
 **PRD-B 沿用已有的那个 skill。** 用户说要"like the previous video to text script, that extract audio"，并说"I want to use the same skill"。
 随后又补一句"我have skill before"（1de9cb65，2026-07-22）。
 agent 找到的是 openclaw 项目里的 `openai-whisper` 和 `openai-whisper-api` 两个 skill（同一会话）。
-用户说的"previous video to text script"是不是这两个，还是 youtube-summarize，没有确认，见 design 的 QUES-B。
+用户说的"previous video to text script"指的是这两个，还是 youtube-summarize，没有确认，见 design 的 QUES-B。
 
 **PRD-C 用本地显卡，不用云端模型。** 用户先问"does whiper user token ?"，agent 解释了本地免费、云端按分钟计费。
 用户随即说"我要用本地gpu 不要用模型"（1de9cb65，2026-07-22，见 history.jsonl）。
@@ -73,3 +73,4 @@ SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube �
 |------|------|--------|
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 transcribe-audio 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

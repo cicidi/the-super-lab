@@ -11,8 +11,8 @@ last_verified: 2026-11-24
 
 本篇按时间倒序记录 `pic-to-txt` 这个 skill 的关键决策。
 需求见 [PRD](../prd/pic-to-txt-prd.md)，设计见 [design](../design/pic-to-txt-design.md)。
-所有决策都出自 2026-07-18 的会话 b1cdd2d6，同日由 commit 1e029ae 落地。
-此后这个 skill 没有再改过（`git log --follow`）。
+ARD-A 到 ARD-E 出自 2026-07-18 的会话 b1cdd2d6，同日由 commit 1e029ae 落地。
+ARD-F 到 ARD-H 出自用户 2026-11-24 的审阅回复，同日由 commit 23f0dd9 落地。
 
 ## Decision Log
 
@@ -37,8 +37,8 @@ last_verified: 2026-11-24
 
 ### ARD-F
 
-理由：两次实际使用给的都是 iPhone 的 HEIC 照片（a2dcb9ad、78981854），脚本不认，只能先手工转格式。
-转换依次试 pillow-heif、`heif-convert`、ImageMagick；都不行就报错并列出安装方法。
+理由：两次实际使用时，用户给的都是 iPhone 的 HEIC 照片（a2dcb9ad、78981854），脚本不认，只能先手工转格式。
+转换时依次试 pillow-heif、`heif-convert`、ImageMagick；都不行就报错并列出安装方法。
 被否决的方案：要求用户先手工转格式；只支持 pillow-heif 一种。出处：用户 2026-11-24 审阅回复。
 
 ### ARD-G
@@ -49,7 +49,7 @@ last_verified: 2026-11-24
 ### ARD-A
 
 理由：用户要求"再用llm 优化"（PRD-B）。SKILL.md 写明 OCR 有错字，原始结果不能当成品。
-保存原始结果、修正必做这两条由 agent 写入，用户没有逐条确认。
+“保存原始结果”和“修正必做”这两条由 agent 写入，用户没有逐条确认。
 被否决的方案：直接交付原始 OCR 文本。出处：b1cdd2d6（2026-07-18）；commit 1e029ae。
 
 ### ARD-B
@@ -85,3 +85,5 @@ last_verified: 2026-11-24
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 pic-to-txt 的决策 |
 | — | 2026-11-24 | 新增 ARD-F（HEIC）、ARD-G（触发词）、ARD-H（auto 描述） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | 更正开头：ARD-F 到 ARD-H 出自 2026-11-24，去掉「此后没有再改过」 |

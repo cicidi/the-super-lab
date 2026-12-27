@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-G">ARD-G</a></td>
+<td>2026-12-27</td>
+<td>跟进原仓库：逻辑原型默认做一个 HTML 网页；要搬进非 JavaScript 项目的，仍做终端版</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-F">ARD-F</a></td>
 <td>2026-11-24</td>
 <td>补导上游 commit fa460cb 的 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>，原样复制；不导入 <code>agents/</code></td>
@@ -71,6 +76,12 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
+<p><strong>看过的版本。</strong> mattpocock/skills 的 c00d7366，<a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 原样取用。用户 2026-12-27 在会话 c6dbb676 里看过对比表后同意（「按建议改吧」）。</p>
+<p><strong>为什么做网页。</strong> 双击就能打开，不用装东西，能发给不写代码的人；带着走的场景每次都从同一个状态开始。</p>
+<p><strong>为什么留终端版。</strong> 网页里的逻辑是 JavaScript，搬进 Python 这类项目要重写，原型最有用的部分就丢了。所以旧的 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 改名 <a href="../../../../../../../import-skills/prototype/LOGIC-TERMINAL.md"><code>LOGIC-TERMINAL.md</code></a> 留下。</p>
+<p><strong>没有选的做法。</strong> 只留网页版。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-C">ARD-C</a>, <a class="id-ref" href="#ARD-F">ARD-F</a></p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：commit 93d4a4a 把所有 skill 收进同一个 <code>skills/</code> 目录，prototype 只是其中之一。 被否决的方案：保留单独的 <code>import-skills/</code> 目录。这次移动的讨论没有找到，理由属于 UNKNOWN。 出处：commit 8d451059 先把 skill-factory 仓库的 import-skills 并入本仓库根目录，93d4a4a 再移到 <code>skills/</code>。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -78,11 +89,12 @@
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：用户要求注明作者（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>），没有替换的接口&quot;就用matt 的ksill&quot;（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。 被否决的方案：像 wayfinder 那样改写正文。 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 78242fa；wayfinder-import-spec（commit 0f3ede7）。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
-<p>理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，没给替换就用 matt 的（<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。 用户把 prototype 归为 HITL，即要人参与（d8d2da7f，17:12；<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。 &quot;不过交付前审查&quot;由 agent 写进导入 spec；用户原话是每次交付前&quot;所有的代码都需要review&quot;（17:27 第 7 条），见 design 的 <a class="id-ref" href="../design/prototype-design.html#QUES-B">QUES-B</a>。 被否决的方案：在 wayfinder 里写死 skill 名字。出处：wayfinder-import-spec 的接口表；skills/wayfinder/SKILL.md。</p>
+<p>理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，用户没给替换就用 matt 的（<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。 用户把 prototype 归为 HITL，即要人参与（d8d2da7f，17:12；<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。 &quot;不过交付前审查&quot;由 agent 写进导入 spec；用户原话是每次交付前&quot;所有的代码都需要review&quot;（17:27 第 7 条），见 design 的 <a class="id-ref" href="../design/prototype-design.html#QUES-B">QUES-B</a>。 被否决的方案：在 wayfinder 里写死 skill 名字。出处：wayfinder-import-spec 的接口表；skills/wayfinder/SKILL.md。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：用户读完 wayfinder 及其依赖后说&quot;这个wayfind 大部分我是同意的。 我也想使用&quot;（d8d2da7f，17:22）。 导入前用户问过&quot;what about prototype?&quot;（同一会话 12:12），助手当时的回答没有保留。 被否决的方案：自己写一个原型 skill。用户为何认可这个版本，属于 UNKNOWN。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
-<p>理由：本地 SKILL.md 正文与 fa460cb 一致。6bcbcb0 把逻辑分支改成 HTML 演示，取 HEAD 会对不上。 被否决的方案：取 HEAD；连 <code>agents/</code> 一起导入（fa460cb 时还没有）。 出处：用户 2026-11-24 审阅回复（&quot;D2 yes&quot;）；mattpocock/skills 的 fa460cb。</p>
+<p>理由：本地 SKILL.md 正文与 fa460cb 一致。上游的 6bcbcb0 把逻辑分支改成了 HTML 演示，如果取 HEAD，就会和本地正文对不上。 被否决的方案：取 HEAD；连 <code>agents/</code> 一起导入（fa460cb 时还没有）。 出处：用户 2026-11-24 审阅回复（&quot;D2 yes&quot;）；mattpocock/skills 的 fa460cb。</p>
+<p><strong>后来的修改。</strong> 两份文件的版本由 fa460cb 改为 c00d7366，见 <a href="#ard-g">ARD-G</a>；不导入 <code>agents/</code> 没有变。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -103,6 +115,16 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#ARD-G">ARD-G</a>：逻辑原型默认做网页，终端版留着</td>
 </tr>
 </tbody></table></div>
       </div>

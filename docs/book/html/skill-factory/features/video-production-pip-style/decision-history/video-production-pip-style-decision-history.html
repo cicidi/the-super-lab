@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-I">ARD-I</a></td>
+<td>2026-12-27</td>
+<td>画面占比逐帧重数：讲话 50%、PiP 29%、全屏片段 19%；背景是虚化的房间；PiP 用 Resolve 21 自带的效果</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-H">ARD-H</a></td>
 <td>2026-11-24</td>
 <td>PiP 改为实测：圆形，直径约占画面宽 22%，多在左侧居中；取代&quot;97% 在右下角、圆角方框&quot;</td>
@@ -81,8 +86,11 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
+<p>理由：74% 和 6% 来自按颜色猜的程序，它也猜错过 PiP 的位置（<a class="id-ref" href="#ARD-H">ARD-H</a>）。按旧的分镜模板算，30 分钟的视频里讲话占 39%，和旧 SKILL.md 自己写的 6% 对不上。 证据：样例 siazPdsZHuI 的 YouTube 缩略图 186 帧，一个 agent 逐张看，没有第二个人复核。帧数见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#DSGN-B">DSGN-B</a>。背景是真实房间还是后期换的，缩略图看不出；片段有没有留原声也没有查到。 软件步骤的证据是 DaVinci Resolve 21.1 Reference Manual：第 3704 到 3705 页（Picture in Picture、Alpha Output）、第 1445 页（宏在 Fusion 页从节点做）、第 1155 页（Paste Attributes）、第 3968 页（YouTube 的目标是 -14 LUFS）。 agent 定，用户没有确认。它取代 <a class="id-ref" href="#ARD-C">ARD-C</a> 的「样例是浅灰背景布」和 <a class="id-ref" href="#ARD-E">ARD-E</a> 的占比。 被否决的方案：保留 74% 当目标（用户要的是样例那种风格，而样例不是这样）；别人说话的片段上也叠圆形小窗（样例只在 2 帧空镜上叠过，有人说话的片段一帧都没有）。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-H">ARD-H</a>, <a class="id-ref" href="#ARD-E">ARD-E</a>, <a class="id-ref" href="#ARD-C">ARD-C</a>, <a class="id-ref" href="#ARD-F">ARD-F</a></p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
-<p>理由：从样例视频 siazPdsZHuI 的 YouTube 缩略图（186 帧，320x180）量得：50 帧引用画面全是圆形小窗，35 帧在左侧居中。 证据：<code>raw/state/pip-measure/</code>。被否决：沿用原报告的右下角方框。出处：用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;。</p>
+<p>理由：从样例视频 siazPdsZHuI 的 YouTube 缩略图（186 帧，320x180）量得：50 帧引用画面全是圆形小窗，35 帧在左侧居中。 证据：<code>raw/state/pip-measure/</code>。被否决：沿用原报告的右下角方框。出处：用户 2026-11-24（会话 80291c19）说&quot;按照你的建议来吧&quot;。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：commit c44e983 把 doc-organize 换成 spec-organize 和 spec-write，本 skill 还指向旧名字。 spec-organize 不是入口 skill，所以指向 spec-write。 被否决的方案：指向 spec-organize。出处：用户 2026-11-24 审阅回复；commit c44e983。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -90,10 +98,12 @@
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
 <p>理由：UNKNOWN。用户没有指定存放位置，agent 在最后一条回复里列出两个位置。 skill 在 <code>~/project/skill-factory/personal-skills/video-production-pip-style/SKILL.md</code>，分析报告在那个私有视频项目的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>。 agent 同时在那个私有视频项目的 CLAUDE.md 里登记了这个 skill 命令。 被否决的方案：UNKNOWN。出处：548db334（2026-07-18）；那个私有视频项目 的 commit 56b2585；该项目的 memory 文件 <code>video-production-pip-style-skill.md</code>。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
-<p>理由：用户问能否用绿幕再替换（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。分析报告测得绿色占优的像素一直低于 5%，没有抠像痕迹，于是判断样例用的是实体浅灰背景。 agent 的回答是两条路：实体背景布更简单，和样例一样；绿幕更灵活，可换成品牌色渐变。 被否决的方案：只用绿幕。出处：548db334 最后一条回复；那个私有视频项目的分析报告 Background Analysis 一节。</p>
+<p>后来的改动：<a href="#ard-i">ARD-I</a> 看到样例的背景是虚化的房间，浅灰是素材的底板。</p>
+<p>理由：用户问能否用绿幕再替换（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。分析报告测得绿色占优的像素一直低于 5%，没有抠像痕迹，于是判断样例用的是实体浅灰背景。 agent 回答说有两条路：实体背景布更简单，和样例一样；绿幕更灵活，可换成品牌色渐变。 被否决的方案：只用绿幕。出处：548db334 最后一条回复；那个私有视频项目的分析报告 Background Analysis 一节。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
 <p>理由：UNKNOWN。用户说&quot;把我的视频做成他这种类型&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>），没有说是指南还是工具。 agent 写出的是设备清单、剪辑步骤和检查清单，所有剪辑由人在 DaVinci Resolve（一款视频剪辑软件）里完成。 被否决的方案：用脚本自动合成 PiP 画面。对话里没有讨论过这条，是否被有意否决属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#QUES-B">QUES-B</a>。 出处：548db334（2026-07-18）；SKILL.md 的 Production Workflow 一节。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
+<p>后来的改动：<a href="#ard-i">ARD-I</a> 逐帧重数，取代了 74% 等占比。</p>
 <p>理由：用户要求&quot;每10妙做一个截图&quot;后分析整个视频的风格（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 agent 下载样例，每 10 秒抽一帧，共 185 帧，再按颜色和版面逐帧分类，得出 PiP 占 74%、其中 97% 在右下角等数字。 被否决的方案：参考多支视频取平均。对话里没有提到，属于 UNKNOWN，见 design 的 <a class="id-ref" href="../design/video-production-pip-style-design.html#QUES-E">QUES-E</a>。 出处：548db334（2026-07-18）；分析报告的 Frame Type Distribution 一节。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p>理由：分析报告的 Production Implications 一节认为引用密度高，每个引用点必须事先规划，剪辑师才知道哪里要做 PiP。 这一条由 agent 从分析中推出，用户没有提过（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 被否决的方案：UNKNOWN。出处：那个私有视频项目的分析报告；SKILL.md 的 Phase 1 一节。</p>
@@ -122,6 +132,21 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-I">ARD-I</a>：占比、背景和 PiP 步骤更正</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-I">ARD-I</a> 的理由写明 6% 出自旧 SKILL.md，原来只写「它」；决定不变</td>
 </tr>
 </tbody></table></div>
       </div>

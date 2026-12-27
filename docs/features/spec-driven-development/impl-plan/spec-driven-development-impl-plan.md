@@ -76,7 +76,7 @@ last_verified: 2026-12-12
 
 ## IMPL-E — 自己跑一遍评测
 
-**Status:** in progress: 评测已跑完，报告已生成；TST-V 还差 1 篇（15 篇过了 14 篇）
+**Status:** in progress: 评测已跑完，报告已生成；TST-V 还差 1 篇（15 篇过了 14 篇）；TST-F 的中途改主意三次只过一次
 
 **目标：** 跑基线评测：`grill.skills: []`，输入是 iPhone 案例的需求和背景资料（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 
@@ -126,7 +126,7 @@ last_verified: 2026-12-12
 
 ## IMPL-I — spec-review 报告机械 MUST
 
-**Status:** in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上最近三轮 5 条里有 1 条误报
+**Status:** in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上有没有误报还不稳定
 
 **目标：** spec-review 能找出机械 MUST 的违反，并给出修改建议（[ARD-P](../decision-history/spec-driven-development-decision-history.md#ard-p)）。
 
@@ -136,7 +136,7 @@ last_verified: 2026-12-12
 
 IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，不用等它。
 
-**Verify:** TST-H 的 11 个机械案例全部检出；5 个语义案例由 IMPL-Y 的执行器判断，全部找到。
+**Verify:** TST-H 的机械案例全部检出；语义案例由 IMPL-Y 的执行器判断，全部找到。
 
 ## IMPL-J — 评测配置和配置测试
 
@@ -152,11 +152,11 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 每个检查至少一个反例和一个正例；spec-review 的 16 个审查案例（11 个机械，5 个语义）。
+**目标：** 每个检查至少一个反例和一个正例；spec-review 的审查案例（机械的和语义的，清单在 `skills/spec-review/tests/cases/README.md`）。
 
 **依赖：** IMPL-D；语义案例部分还依赖 IMPL-Y。**挡住：** IMPL-I。
 
-**Verify:** TST-B 全部通过；TST-H 的 16 个案例文件都在，5 个语义案例带着 TST-I 要的 `expected_fix`；`python3 tools/check_review_case_catalog.py` 通过。
+**Verify:** TST-B 全部通过；TST-H 的案例文件都在，语义案例带着 TST-I 要的 `expected_fix`；`python3 tools/check_review_case_catalog.py` 通过。
 
 ## IMPL-L — 评测报告脚本
 
@@ -309,11 +309,11 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的 5 个语义案例。它由人启动，CI 只查案例文件写得对不对，不调用模型。做法见 spec-checks 的 [DSGN-H-A](../features/spec-checks/design/spec-checks-design-rules.md)。
+**目标：** 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的语义案例。它由人启动，CI 只查案例文件写得对不对，不调用模型。做法见 spec-checks 的 [DSGN-H-A](../features/spec-checks/design/spec-checks-design-rules.md)。
 
-**依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I、IMPL-BE。
+**依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I、IMPL-BE、IMPL-BG。
 
-**Verify:** `python3 skills/spec-review/tests/run_semantic_cases.py` 对 5 个语义案例能自动判出找没找到；`tests/test_semantic_cases.py` 通过。
+**Verify:** `python3 skills/spec-review/tests/run_semantic_cases.py` 对语义案例能自动判出找没找到；`tests/test_semantic_cases.py` 通过。
 
 ## IMPL-Z — 剩下的检查脚本接进 MUST 清单
 
@@ -608,11 +608,11 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-26 (PR #67)
 
-**目标：** 按 ARD-DX，脚本和 skill 读的关键字改用英文。
+**目标：** 按 ARD-DX，脚本和 skill 读的关键字改用英文（后来被 ARD-EA 取代，见 IMPL-BF）。
 
 **Depends on:** none
 
-**Blocks:** IMPL-BD
+**Blocks:** IMPL-BD、IMPL-BF
 
 **Verify:** TST-BG 通过。
 
@@ -624,7 +624,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Depends on:** IMPL-BC
 
-**Blocks:** IMPL-BF
+**Blocks:** IMPL-BG
 
 **Verify:** TST-BH 通过。
 
@@ -640,25 +640,37 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Verify:** TST-BI 通过；用真实模型跑一次 `--clean`，得到三份报告和一张问题清单。
 
-## IMPL-BF — 流程图照样画全
+## IMPL-BF — 关键字中英文都算对
 
-**Status:** done 2026-12-26 (PR #70)
+**Status:** done 2026-12-27 (12cf5a91)
 
-**目标：** 按 ARD-EA 撤回「分支复杂才画图」。
+**目标：** 按 ARD-EA 改 `SPEC-STANDARD.md`、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。
 
-**Depends on:** IMPL-BD
+**Depends on:** IMPL-BC
 
 **Blocks:** none
 
-**Verify:** 标准、skill 和 `CONVENTIONS.md` 里没有「少画流程图」的说法。
+**Verify:** TST-BG 通过；用范例改成英文关键字之前的版本（29c52248）审三轮，没有一条是关于语言的。
+
+## IMPL-BG — 精简不分新旧、复议、申请例外
+
+**Status:** done 2026-12-27 (4b60d73a)
+
+**目标：** 按 ARD-EB、ARD-EC、ARD-ED 改 `SPEC-STANDARD.md`、spec-write 和 spec-review，并加两个审查案例。
+
+**Depends on:** IMPL-BD、IMPL-Y
+
+**Blocks:** none
+
+**Verify:** TST-BJ 和 TST-BK 通过；TST-H 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（IMPL-R 的步骤）。
 
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
-2. IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
-3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BF（等 IMPL-BD）
+2. IMPL-BD、IMPL-BF（都等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
+3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
@@ -745,4 +757,5 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 | 0.2.0 | 2026-12-26 | 新增 IMPL-BC（ARD-DX）和 IMPL-BD（ARD-DY） |
 | 0.3.0 | 2026-12-26 | 新增 IMPL-BE：审干净范例的脚本 |
 | 0.3.1 | 2026-12-26 | IMPL-AQ、BE 已完成；IMPL-E、IMPL-I 跟上 TST-V、TST-H 的结果 |
-| 0.4.0 | 2026-12-26 | 新增 IMPL-BF（ARD-EA） |
+| 0.4.0 | 2026-12-27 | 新增 IMPL-BF：关键字中英文都算对（ARD-EA） |
+| 0.5.0 | 2026-12-27 | 新增 IMPL-BG（ARD-EB、ARD-EC、ARD-ED）；审查案例不再写个数 |

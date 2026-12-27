@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-N">ARD-N</a></td>
+<td>2026-12-27</td>
+<td>跟进原仓库的四处：调研结论再和人讨论、按标签认类型、第二遍才写引用、结论写在指定标题下</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-M">ARD-M</a></td>
 <td>2026-12-12</td>
 <td>interview 默认改用 research 的访谈方法；investigate 接口改名 lookup；brief 类型 grilling 不改名；调研结果默认写到 feature 的 <code>raw/research/</code></td>
@@ -106,6 +111,11 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
+<p><strong>看过的版本。</strong> mattpocock/skills 的 c00d7366。用户 2026-12-27 在会话 c6dbb676 里看过对比表后同意（「按建议改吧」）。</p>
+<p><strong>为什么讨论调研结论。</strong> 调研由 agent 独自完成，没有人看过就当成决定，错了没人发现。</p>
+<p><strong>不采用。</strong> 「工单只准带 <code>wayfinder:</code> 标签」：我们靠 <code>feature:</code> 和 <code>host:</code> 标签区分项目和机器。「调研结果放临时分支」：<a class="id-ref" href="#ARD-M">ARD-M</a> 已定放在 <code>raw/research/</code>，结论写进评论。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-J">ARD-J</a>, <a class="id-ref" href="#ARD-M">ARD-M</a></p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：grilling 和 grill-with-docs 并入了 research 的访谈方法（find-unknowns 的 ARD-Q），interview 接口的默认实现跟着改。 investigate 一词现在只表示查 bug（find-unknowns 的 PRD-Q），所以查资料的接口改名为 lookup，默认实现仍是 research。 brief 类型 grilling 不改名，是因为 tracker 里已有 issue 带着 <code>wayfinder:grilling</code> 标签，改名要逐个重贴。<a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 的通用词名单要加上这个词。 调研结果默认写到 feature 的 <code>raw/research/</code>，和 find-unknowns 的 PRD-T 一致；地图总带着 feature 标签，所以总能找到所属 feature。 被否决的方案：brief 类型也改名；接口名 investigate 不改。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #23、#24。 spec-review 2026-12-12 补充：调研全文在本地，结论必须写进 brief 的解决评论。进度不能只留在一个工作目录的忽略文件里（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）。这一句是 agent 按审查建议写入的，用户没有逐条确认。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
@@ -168,6 +178,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#ARD-N">ARD-N</a>：跟进原仓库到 c00d7366</td>
 </tr>
 </tbody></table></div>
       </div>
