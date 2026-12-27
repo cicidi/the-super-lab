@@ -1,9 +1,9 @@
 """Decisions that rest on a decision that was struck or changed (ARD-DO).
 
-The appendix entry of an ARD says which decisions it rests on: `**依赖：** ARD-X、other-feature/ARD-Y`,
+The appendix entry of an ARD says which decisions it rests on: `**Depends on:** ARD-X, other-feature/ARD-Y`,
 or 无. When one of those is struck, or differs from the version it is compared with (git HEAD), every
 decision that rests on it, directly or through others, is named until its own entry records what was
-decided: `**依赖复核：** ARD-X 2026-12-28 保留：<reason>`. All findings are reminders (NICE).
+decided: `**Dependency review:** ARD-X 2026-12-28 keep: <reason>`. All findings are reminders (NICE).
 """
 
 from __future__ import annotations
