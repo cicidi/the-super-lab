@@ -34,12 +34,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.59"
+  spec_bundle_version: "1.0.60"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "597c44ce"
+  spec_git_sha: "725e30ec"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.59` · built 2026-12-27 · git `597c44ce`
+> **SDD spec bundle** `1.0.60` · built 2026-12-27 · git `725e30ec`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -125,7 +125,7 @@ The answer isn't part of the body — it's recorded on resolution (see [Work thr
 
 Every brief is either **HITL** — human in the loop, worked *with* a human who speaks for themselves — or **AFK**, driven by the agent alone. A HITL brief only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
 
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `research` **subagent** that is told to use its lookup method. The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. It always blocks a grilling brief where the findings are discussed with the human. Use when knowledge outside the current working directory is required.
+- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a general-purpose **subagent** that is told to load the `research` skill and use its lookup method (`research` is a skill, not an agent type). The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. It always blocks a grilling brief where the findings are discussed with the human. Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to — an outline, a rough take, a stub, or UI/logic code via the /prototype skill. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation via the interview method of the `research` skill (depth: until you agree) and the /domain-modeling skill, one question at a time. The default case.
 - **Task** (HITL or AFK): Manual work that must happen before a *decision* can be made — nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that *does* rather than decides — and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later briefs depend on.
@@ -421,7 +421,7 @@ User invokes with a loose idea.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed. (SDD repo: no map either — spec-ticket opens one ticket for the work; see [SDD progress record](#sdd-progress-record-ard-ch).)
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` links to an unrelated issue. Give every research brief the grilling brief it blocks. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` brief you just created, spin up a `research` subagent, told to use the lookup method, to resolve it in parallel. It writes its findings under the `raw/research/` folder of the map's feature (before the feature directory exists: `docs/state/research/`), and the conclusion goes into the brief's resolution comment.
+5. **Fire the research subagents.** For each `research` brief you just created, spin up a general-purpose subagent, told to load the `research` skill and use its lookup method, to resolve it in parallel. It writes its findings under the `raw/research/` folder of the map's feature (before the feature directory exists: `docs/state/research/`), and the conclusion goes into the brief's resolution comment.
 6. Stop — charting is one session's work; it hand-resolves nothing.
 
 ### Work through the map

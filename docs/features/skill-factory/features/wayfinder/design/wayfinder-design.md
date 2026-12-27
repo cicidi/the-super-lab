@@ -53,7 +53,7 @@ claim（占用）：开工前先把 brief 指派给自己，指派就是占用�
 
 **DSGN-D 四类 brief。** HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（PRD-B）。
 HITL 的 brief 里，agent 不能替人回答自己提的问题。
-research（AFK）由 research 子 agent 查资料，它总是挡住一个 grilling brief，查到的东西在那里和人讨论（ARD-N）；
+research（AFK）由一个通用的子 agent 查资料：它加载 research 这个 skill，用 lookup 方法。没有名叫 research 的 agent 类型（ARD-O）。这类 brief 总是挡住一个 grilling brief，查到的东西在那里和人讨论（ARD-N）；
 prototype（HITL）做一个粗糙的原型给人看；
 grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（ARD-M）。
 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。
@@ -205,7 +205,7 @@ flowchart TD
   nat["用它原生的依赖关系"]
   body["退一步，用正文里的约定：<br/>写一行 Blocked by: NN, NN"]
   resq{"5. 刚才建了 research brief 吗？"}
-  c5[["启动 research 子 agent：每个 brief 一个，<br/>告诉它用 lookup 方法，并行运行"]]
+  c5[["启动通用的子 agent：每个 brief 一个，<br/>告诉它加载 research 这个 skill、<br/>用 lookup 方法，并行运行"]]
   fd{"feature 目录存在吗？"}
   raw["调研结果放在地图所属 feature 的<br/>raw/research 下"]
   state["调研结果放在 docs/state/research 下"]
@@ -413,7 +413,7 @@ flowchart TD
   proto["Prototype（HITL）"]
   task["Task（HITL 或 AFK）：它是去做事，<br/>而不是做决定"]
   grill["Grilling（HITL）"]
-  sub[["由一个 research 子 agent 解决，<br/>告诉它用 lookup 方法"]]
+  sub[["由一个通用的子 agent 解决，告诉它<br/>加载 research 这个 skill、用 lookup 方法"]]
   concl["结论必须写进这个 brief 的解决评论；<br/>子 agent 写的文件<br/>只是佐证的细节"]
   talk["它挡住的 grilling brief 解开了：<br/>在那里和人讨论查到的东西"]
   art[["做一个便宜、粗糙、具体的东西给人回应：<br/>一份提纲、一个草稿、一个桩，或者用<br/>prototype skill 做的界面或逻辑代码"]]
@@ -970,3 +970,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-C 和 Flow：前沿只看 brief，不把挂在地图下的工单当成 brief；本地地图保留先写进去的交接；DSGN-F 写明 SDD 仓库用哪个 tracker |
 | 0.3.0 | 2026-12-27 | DSGN-D、G、H 和 Flow：调研结论要和人讨论、按标签认类型、用真实 id 引用、结论写在指定标题下（ARD-N） |
+| 0.3.1 | 2026-12-27 | DSGN-D 和 Flow：查资料的是通用的子 agent，由它加载 research（ARD-O） |
