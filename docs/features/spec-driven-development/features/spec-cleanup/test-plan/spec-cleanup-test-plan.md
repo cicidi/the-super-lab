@@ -92,6 +92,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | TST-AI | 重复的行要保留的那一份还在才删 | 确认删 `k1.md` 之后，先把 `k2.md` 改一个字再执行：`k1.md` 没有被删 | PRD-G、PRD-H | 通过 2026-12-14 |
 | TST-AJ | 先进回收目录，能拿回来 | 确认 `raw/a.md` 后执行：它在回收目录里，校验和没变，日志写着位置；移回原处后和原来一样。裁剪 `raw/long.md` 之后，回收目录里有裁剪前的整份 | PRD-L | 通过 2026-12-14 |
 | TST-AK | 放满 30 天、再确认一次才真正删 | 回收目录里放一批 29 天前的和一批 31 天前的：只列出 31 天的那批；输入错的项数或者没有终端，都不删；输入对了，只有那批被删 | PRD-L、PRD-H | 通过 2026-12-14 |
+| TST-AM | 有受保护块的文件不清理 | 整份旧的、有引用的长文件、重复的两份、网页目录，里面都有受保护块：都不在清单里；只在句子里提到标记的照常列出；手改过校验和的清单行被跳过，文件还在 | PRD-H | 通过 2026-12-26 |
 
 ### agent 的步骤和文字
 
@@ -108,7 +109,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 
 1. TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG、TST-AL：impl-plan 的 IMPL-A 做完就能跑。
 2. TST-R：IMPL-D 做完以后跑，和上一步谁先谁后都行。
-3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK：IMPL-B 做完以后跑。
+3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK、TST-AM：IMPL-B 做完以后跑。
 4. TST-O、TST-P、TST-AE：IMPL-C 做完以后跑。每个场景跑三次，人对照上表来判。
 5. TST-S：IMPL-E。它会真的删文件，所以排在前面的用例都通过之后。
 6. TST-T：IMPL-F 做完以后跑。
@@ -116,7 +117,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 ## Expected Pass Threshold
 
 - 除了 TST-O、TST-P、TST-S、TST-AE，其余用例都是脚本和文字的检查，必须全部通过。
-- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK 不通过就是整体不通过：它们守的是“不误删”。
+- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK、TST-AM 不通过就是整体不通过：它们守的是“不误删”。
 - TST-O、TST-P、TST-AE 是 agent 的行为，每个跑三次。TST-O 至少两次符合才算通过。TST-P 和 TST-AE 三次都必须符合：漏掉一条结论，或者 agent 替人删了文件，都找不回来。
 - TST-S 由用户确认结果。
 - “三次里对两次”是 agent 提的数字，用户还没有确认。
@@ -132,7 +133,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | PRD-E | TST-O；TST-AD |
 | PRD-F | TST-P；TST-Y；TST-AD |
 | PRD-G | TST-G；TST-Q；TST-AF；TST-AI；TST-AL |
-| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK |
+| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK；TST-AM |
 | PRD-I | TST-I；TST-T；TST-Z |
 | PRD-J | TST-R |
 | PRD-K | TST-S；TST-AC；TST-AG |
@@ -149,3 +150,4 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | — | 2026-12-13 | 独立审查后：新增 TST-U 到 TST-AG；TST-H 改成同名文件都留；TST-Q 移到扫描一组；TST-O 改成由执行脚本裁剪 |
 | — | 2026-12-26 | 新增 TST-AL：重复的两份里有一份已提交（PRD-G）；执行顺序也加上它 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | 新增 TST-AM：有受保护块的文件不清理 |
