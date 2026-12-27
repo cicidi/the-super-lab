@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """IMPL-L / TST-K: render one self-contained HTML report for an eval run.
 
-  python3 tools/render_eval_report.py [--out PATH] [--feature DIR]
+  python3 tools/render_eval_report.py [--out PATH] [--run-id ID] [--readability JSON] [--tstf JSON]
 
 Reports are run artifacts: they are not committed (ARD-AD). Default output is
 skills/spec-organize/tests/runs/<run_id>/report.html, which is gitignored.

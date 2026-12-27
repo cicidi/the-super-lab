@@ -346,9 +346,9 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 **目标：** 改文档时不靠删 L1 内容凑分（document-standard 的 DSGN-I）。**输入：** 两个 git 版本之间的 `docs/features/<f>/`。
 
-**通过条件：** 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新增的 ARD 提到了这个编号或这篇文档。**判定：** Python（`tools/check_l1_delta.py`）。
+**通过条件：** 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新增的 ARD 提到了这篇文档，或者同一个 feature（或它上级）新增的 ARD 提到了这个编号。**判定：** Python（`tools/check_l1_delta.py`）。
 
-结果：通过 2026-12-14
+结果：通过 2026-12-27
 
 ### TST-Y — skill 版本戳和 PRD 一致
 
@@ -683,3 +683,4 @@ document-standard 的 reader PRD：
 | 0.6.0 | 2026-12-26 | 新增 TST-BI |
 | 0.7.0 | 2026-12-26 | TST-BI 通过；TST-H 重跑四次，仍失败；TST-F 重跑，缺信息改好后通过；TST-V 按每篇 3 次重跑，15 篇过了 14 篇，仍失败 |
 | 0.7.1 | 2026-12-26 | 范例又改三处：TST-D 记下用户同意，TST-H 第五次仍失败，TST-F 中途改主意通过 |
+| 0.7.2 | 2026-12-27 | TST-X：别的 feature 提到同名编号不算例外 |

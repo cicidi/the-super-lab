@@ -251,7 +251,8 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 挡住什么 | 什么都不挡。没有钩子、闸门脚本或 workflow 调用它（QUES-E）。 |
 
 它报两种情况：一个以编号开头的标题（例如 `### DSGN-C`）在旧版本的文件里有、现在没了；一个文件里含 MUST 字样的行比以前少。
-如果两个版本之间，某篇 decision-history 新加的行里提到了这个编号或这个文件，就不算问题。
+如果两个版本之间，某篇 decision-history 新加的行里提到了这个文件，就不算问题；只提到编号时，要写在同一个 feature 或它上级的 decision-history 里，因为同一个编号在别的 feature 里是另一件事。
+名字要整个对上：`DSGN-BA` 不算提到 `DSGN-B`。子编号（例如 `DSGN-N-F`）的标题也看。
 `raw/` 下的文件不看。整篇被删掉的文档，算它的标题全丢了。
 它的测试是 `skills/spec-organize/tests/test_tst_x_l1_delta.py`，5 个测试 2026-12-25 运行通过；机械闸门也跑它们（QUES-C）。
 
@@ -270,3 +271,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.8.0 | 2026-12-26 | 新增 DSGN-H-A：语义案例的执行器；DSGN-F、DSGN-H 的案例数改为 17（SDD 的 IMPL-Y、IMPL-K） |
 | 0.9.0 | 2026-12-26 | DSGN-C：检查另一个仓库时，仓库级的检查看那个仓库，不看工具所在的仓库（SDD 的 TST-H 发现） |
 | 0.10.0 | 2026-12-26 | DSGN-H-A：加 `--clean`，审干净的范例（SDD 的 IMPL-BE） |
+| 0.11.0 | 2026-12-27 | DSGN-I：哪些决定能放行删除写清楚；看子编号和中文文件名 |
