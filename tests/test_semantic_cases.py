@@ -109,3 +109,20 @@ def test_a_clean_report_that_cannot_be_read_is_not_a_clean_report(report):
 @pytest.mark.parametrize("body", ["无。", "None.", "(none)", ""])
 def test_a_clean_report_may_say_there_is_nothing(body):
     assert runner.serious_findings(f"## Critical (5)\n{body}\n\n## Important (4)\n{body}\n") == []
+
+
+def test_the_clean_input_holds_the_sample_and_the_two_files_it_cites(tmp_path):
+    runner.make_clean_input(tmp_path / "input")
+    files = {p.relative_to(tmp_path / "input").as_posix() for p in (tmp_path / "input").rglob("*") if p.is_file()}
+    gold = "skills/spec-organize/tests/gold/v1"
+    assert {f for f in files if f.startswith("skills/")} == {f"{gold}/context.md", f"{gold}/requirement.md"}
+    specs = files - {f"{gold}/context.md", f"{gold}/requirement.md"}
+    assert len(specs) == 5 and all(f.startswith("docs/features/iphone-purchase/") for f in specs)
+
+
+def test_the_plugin_for_the_clean_review_has_no_sample(tmp_path):
+    plugin = runner.make_plugin(tmp_path)
+    assert (plugin / "skills/spec-review/SKILL.md").is_file()
+    assert not (plugin / "skills/spec-review/tests").exists()
+    assert not (plugin / "skills/spec-organize/tests/gold").exists()
+    assert not (plugin / "skills/spec-organize/tests/runs").exists()

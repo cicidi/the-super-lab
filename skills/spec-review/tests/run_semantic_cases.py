@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 CASES = Path(__file__).resolve().parent / "cases"
+GOLD = ROOT / "skills/spec-organize/tests/gold/v1"
 sys.path.insert(0, str(ROOT / "tools"))
 
 import claude_cli  # noqa: E402
@@ -57,15 +58,25 @@ NOTHING_MAX = 40  # a findings section without a table: "None." is shorter, a fi
 
 
 def make_plugin(base: Path) -> Path:
-    """This checkout as a plugin, without the review cases: they hold the answers."""
+    """This checkout as a plugin, without what gives the answers away: the review cases, the approved
+    sample with earlier eval runs, and local review reports (raw/)."""
     plugin = base / "plugin"
-    cases = Path("skills/spec-review/tests")
+    answers = {ROOT / "skills/spec-review": ["tests"], ROOT / "skills/spec-organize/tests": ["gold", "runs"]}
     for part in ("skills", "tools", "docs/features"):
-        shutil.copytree(ROOT / part, plugin / part, ignore=lambda folder, _: (
-            ["tests"] if Path(folder) == ROOT / cases.parent else []))
+        shutil.copytree(ROOT / part, plugin / part,
+                        ignore=lambda folder, _: [*answers.get(Path(folder), []), "raw"])
     (plugin / ".claude-plugin").mkdir()
     (plugin / ".claude-plugin/plugin.json").write_text('{"name": "the-super-lab"}', encoding="utf-8")
     return plugin
+
+
+def make_clean_input(dest: Path) -> None:
+    """The approved sample, plus the two files it cites, at the path it cites them by."""
+    shutil.copytree(GOLD / "exemplar/iphone-purchase", dest / "docs/features/iphone-purchase")
+    cited = dest / GOLD.relative_to(ROOT)
+    cited.mkdir(parents=True)
+    for name in ("context.md", "requirement.md"):
+        shutil.copy(GOLD / name, cited)
 
 
 def review(case: str, repo: Path, plugin: Path, model: str, timeout: int) -> str:
