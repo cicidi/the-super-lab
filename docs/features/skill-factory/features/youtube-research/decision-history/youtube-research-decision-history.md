@@ -18,6 +18,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-M | 2026-12-27 | 出处要打开过、亲眼看到那个数才算数；成品把图嵌进 HTML，并在浏览器里真的打开检查 |
 | ARD-A | 2026-11-24 | 子 feature 名用 youtube-research，不用 skill 名 youtube-research-pipeline |
 | ARD-B | 2026-11-24 | 第 0 步改用安装位置的 `~/.claude/skills/pic-to-txt/ocr.py`，没装时用本仓库的 `personal-skills/pic-to-txt/ocr.py` |
 | ARD-C | 2026-11-24 | SKILL.md 里的 doc-organize 改成 spec-organize（SPEC-STANDARD.md），contrarian-review 注明现在是 spec-review |
@@ -32,6 +33,20 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 | ARD-L | 2026-07-18 | 把一次房价调研的步骤做成可复用的 skill，放在 `personal-skills/` |
 
 ## Evidence Appendix
+
+### ARD-M
+
+理由：2026-12-27 让小模型真做了一期（热泵和燃气炉哪个便宜），流程走完，但有四处没有做到：
+- 反方用来反驳的一个数字（COP 3.16），给的出处页面上没有。没有一个 agent 打开过那一页，数字来自搜索摘要，却写进了成品（违反 PRD-B）。
+- HTML 用相对路径引用 `screenshots/`。只拷走 HTML 时 4 张图全断；而用户要截图嵌在 HTML 里（PRD-F）。
+- Playwright MCP 不让打开 `file://`，所以没有人看过成品，「HTML 有效」只靠搜文字。
+- 截图的 agent 自己审自己的图（违反 PRD-K）。
+
+agent 定，用户没有确认。嵌图用一个只靠标准库的脚本；可以编辑的那份留在 `raw/`，因为嵌了图的文件有几 MB，agent 读不动。
+Chart.js 和字体仍从网上加载，离线时图表不显示。
+被否决的方案：交付时提醒用户把 `screenshots/` 一起带走（容易忘，也不合 PRD-F）；让 agent 自己写 base64。
+
+**Depends on:** ARD-H, ARD-E, ARD-I
 
 ### ARD-A
 
@@ -109,3 +124,4 @@ L1333 的版本写作"把这个变成skill"。被否决的方案：每次手动�
 |------|------|--------|
 | — | 2026-11-24 | 初版：反推 youtube-research 的决策，含 2026-11-24 的路径和改名修复（ARD-A 到 ARD-C） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 ARD-M |
