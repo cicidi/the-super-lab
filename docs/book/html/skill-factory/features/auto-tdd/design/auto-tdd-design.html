@@ -46,15 +46,15 @@
 <p>四个&quot;agent&quot;都写在同一份 SKILL.md 里，文中没有调用子 agent 的步骤。 2026-07-13 的一次分析认为，它是同一个 LLM 依次扮演各个角色（ses_0a0d1bce）；这个做法保留，用户要求时才用子 agent（<a class="id-ref" href="#QUES-E">QUES-E</a>）。 写代码的规模上限（每个文件不超过 1000 行，每个方法不超过 50 行）来自用户给自己框架定的代码规范（ses_12801d33，2026-06-17）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选模式。</strong> 开头只问用户一句：基本 TDD 还是自动 TDD（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-A">PRD-A</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 基本模式。</strong> 测试只通过公开接口验证行为，不测内部实现（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-B">PRD-B</a>）。分四个阶段。 计划：确认要改的接口，给要测的行为排优先级，取得用户批准；用户不批准就按意见改计划再问，批准之前不写测试。 tracer bullet（曳光弹）：先为一个行为写一个测试并让它通过，证明从头到尾的路径能走通。 增量循环：每个剩下的行为都先写测试并确认失败，再写最少的代码让它通过，然后立刻提交一次（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 质量门（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）有一条没满足时先不提交，改好并重跑测试再提交。 重构：所有测试通过后才去掉重复、加深模块，每步重构后重跑测试；测试为红时不重构。 还有测试失败时先修到通过；修不好就告诉用户哪些还失败，然后停下。 SKILL.md 把&quot;先写完全部测试再写全部代码&quot;列为反模式，要求一个测试、一段实现地交替推进。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 基本模式。</strong> 测试只通过公开接口验证行为，不测内部实现（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-B">PRD-B</a>）。分四个阶段。 计划：确认要改的接口，给要测的行为排优先级，取得用户批准；用户不批准就按意见改计划再问，批准之前不写测试。 tracer bullet（曳光弹）：先为一个行为写一个测试并让它通过，证明从头到尾的路径能走通。 增量循环：每个剩下的行为都先写测试并确认失败，再写最少的代码让它通过，然后立刻提交一次（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 测试一写就过时，没人见过它失败：临时弄坏它管的那行代码，看它失败一次，再改回来；做不到就在提交信息里写明（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>）。 质量门（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）有一条没满足时先不提交，改好并重跑测试再提交。 重构：所有测试通过后才去掉重复、加深模块，每步重构后重跑测试；测试为红时不重构。 还有测试失败时先修到通过；修不好就告诉用户哪些还失败，然后停下。 开始前就失败的测试不算：基本模式不顺手修它，在计划和报告里写出来，由用户决定（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>）；自动模式把它记成任务（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 SKILL.md 把&quot;先写完全部测试再写全部代码&quot;列为反模式，要求一个测试、一段实现地交替推进。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Agent-A 写代码。</strong> 遵守框架约定和上面的规模上限（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-C">PRD-C</a>）。 防停滞：发现已有的 bug，立即变成任务，不以&quot;不是我的活&quot;跳过（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Agent-B 三层测试。</strong> 三层严格按第一、第二、第三的顺序跑，前一层过了才跑下一层。 第一层是确定性测试：用 MockGateway（按固定规则回答的假 LLM 接口）跑固定场景，同样输入永远得到同样输出（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-F">PRD-F</a>）。 每写一个测试，就只改一个维度再写 2 到 3 个变体，这就是举一反三（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-E">PRD-E</a>）。 第二层由真实 LLM 扮演用户，至少用两个不同的模型，同样写变体（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-G">PRD-G</a>）。 第三层是质量评判，由 Agent-D 执行（<a class="id-ref" href="#DSGN-F">DSGN-F</a>；commit 7bfe010 原文是 &quot;Tier 3: Quality Judge (Agent-D)&quot;）：逐轮分析回复质量、找错误、看多轮对话是否连贯，打 1 到 10 分（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-H">PRD-H</a>）。 被测对象没有对话（例如普通函数或 API）时，第二层跳过并写进报告；第三层照跑，按 spec 评输出和错误处理（<a class="id-ref" href="#QUES-D">QUES-D</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Agent-C 仲裁。</strong> A 和 B 对测试失败的根因有分歧时，C 读失败的测试、实现代码和 spec 后裁定（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-C">PRD-C</a>）。 优先级是 spec 高于框架约定，框架约定高于代码风格；裁定必须引用 spec 的具体章节。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Agent-D 质量裁判。</strong> 每次测试通过后都运行，跑的就是第三层（<a class="id-ref" href="#DSGN-D">DSGN-D</a>），输出带分数和具体建议的质量报告。 没有它的签字，不能算完成（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-H">PRD-H</a>）。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 完成标准。</strong> 四条同时满足才停：todo 清单为空；跑过的测试层都通过（用户拒绝或被测对象没有对话时第二层跳过，不算没通过，<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-M">ARD-M</a>、<a class="id-ref" href="#QUES-D">QUES-D</a>）；Agent-D 签字； contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 HIGH 两个最高级别的问题（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-J">PRD-J</a>）。 contrarian review 现在就是 <code>/spec-review</code> 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-L">ARD-L</a>）。 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-K">PRD-K</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 完成标准。</strong> 最后的报告给四条各写一行证据；哪一条没有证据，就先去做，不能只在报告里说没做（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>）。四条同时满足才停：todo 清单为空；跑过的测试层都通过（用户拒绝或被测对象没有对话时第二层跳过，不算没通过，<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-M">ARD-M</a>、<a class="id-ref" href="#QUES-D">QUES-D</a>）；Agent-D 签字； contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 HIGH 两个最高级别的问题（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-J">PRD-J</a>）。 contrarian review 现在就是 <code>/spec-review</code> 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-L">ARD-L</a>）。 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-K">PRD-K</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 质量门。</strong> 基本模式：测试描述行为而非实现，只用公开接口，代码对当前测试是最少的，红时不重构。 自动模式：不提前停，测试层按序跑，C 的裁定引用 spec，每个失败都变成跟踪的任务，每次通过后都跑 D。 两种模式都要求每个绿步单独提交；自动模式还要求每 30 分钟自查（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 存放位置。</strong> 完整 skill 就在本仓库的 <a href="../../../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a>，业务项目只引用它（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-L">PRD-L</a>）。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 逐次提交与自查。</strong> 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 自动模式每 30 分钟自查做没做完：做完了就去对照完成标准（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）；一段时间没进展，就分析原因并加纠正任务（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 逐次提交与自查。</strong> 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 第一次提交前先看分支：在默认分支上就建一个 <code>&lt;type&gt;/&lt;短名&gt;</code> 分支，除非用户或仓库的规则说直接提交在这里（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>）。 只提交自己改的文件，按路径写出来；要改的文件里有用户没提交的改动时，先问用户。不是 git 仓库就不提交，并在报告里写明。 自动模式每 30 分钟自查做没做完：做完了就去对照完成标准（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）；一段时间没进展，就分析原因并加纠正任务（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 测试计划。</strong> feature 有 test-plan 时，每个要测的行为先有一个写明测试的 <code>TST-*</code>，最后一次跑完写结果（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>、<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）。没有 test-plan 时跳过这一节。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -75,6 +75,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Basic TDD&quot;])
+  base[&quot;先跑一遍现有的测试，记下&lt;br/&gt;开始前就失败的&quot;]
   p1a[&quot;Phase 1: Plan（计划）&lt;br/&gt;1. 确认需要改哪些接口&quot;]
   p1b[&quot;2. 给要测的行为排优先级&quot;]
   p1c[&quot;3. 把接口设计得便于测试&quot;]
@@ -86,12 +87,14 @@ flowchart TD
   p2c[&quot;3. 这证明从头到尾的路径是通的&quot;]
   more{&quot;还有没测的行为吗？&quot;}
   p3a[&quot;Phase 3: Incremental Loop（逐步循环）&lt;br/&gt;1. RED：写下一个测试，&lt;br/&gt;确认它失败&quot;]
+  red{&quot;它失败了吗？&quot;}
+  breakIt[&quot;临时弄坏它管的那行代码，看它失败，&lt;br/&gt;再改回来；做不到就在提交信息里写明&quot;]
   p3b[&quot;2. GREEN：写刚好能通过的最少代码，&lt;br/&gt;一次只过一个测试&quot;]
   gate{&quot;MUST 的几条都满足吗？测试描述的是行为，&lt;br/&gt;不是实现；测试只用公开接口；&lt;br/&gt;代码对这个测试来说是最少的&quot;}
   fixGate[&quot;先不提交：把没满足的那条改好，&lt;br/&gt;再跑一次测试&quot;]
   p3c[&quot;3. COMMIT：现在就提交这个绿步&lt;br/&gt;（不攒在一起提交）&quot;]
   p3d[&quot;4. 不为以后的测试提前写代码&lt;br/&gt;5. 测试只盯看得见的行为&quot;]
-  all{&quot;所有测试都通过了吗？&quot;}
+  all{&quot;除了开始前就失败的，&lt;br/&gt;所有测试都通过了吗？&quot;}
   green[&quot;先不重构：修失败的测试&quot;]
   fixed{&quot;修好了吗？&quot;}
   stuck([&quot;停止：告诉用户&lt;br/&gt;哪些测试还失败&quot;])
@@ -100,7 +103,8 @@ flowchart TD
   p4c[&quot;3. 每重构一步就跑一次测试&quot;]
   p4d[&quot;4. 测试是 RED 时不重构&quot;]
   done([&quot;结束&quot;])
-  start --&gt; p1a
+  start --&gt; base
+  base --&gt; p1a
   p1a --&gt; p1b
   p1b --&gt; p1c
   p1c --&gt; p1d
@@ -113,7 +117,10 @@ flowchart TD
   p2c --&gt; more
   more --&gt;|&quot;是&quot;| p3a
   more --&gt;|&quot;否&quot;| all
-  p3a --&gt; p3b
+  p3a --&gt; red
+  red --&gt;|&quot;是&quot;| p3b
+  red --&gt;|&quot;否，一写就过&quot;| breakIt
+  breakIt --&gt; gate
   p3b --&gt; gate
   gate --&gt;|&quot;是&quot;| p3c
   gate --&gt;|&quot;否&quot;| fixGate
@@ -132,7 +139,7 @@ flowchart TD
 <h4 id="auto-tdd自动模式">Auto TDD（自动模式）</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：Auto TDD，或循环继续&quot;])
+  start([&quot;开始：Auto TDD，或循环继续；&lt;br/&gt;第一次先跑一遍现有的测试&quot;])
   a[&quot;Agent A（Implementation，写实现）：写代码或&lt;br/&gt;改进代码（遵守框架惯例，每个文件最多&lt;br/&gt;1000 行，每个方法最多 50 行）&quot;]
   pre{&quot;碰到原来就有的 bug 了吗？&quot;}
   preTask[&quot;Anti-stall（防卡住）：马上把它记成一个任务&quot;]
@@ -187,6 +194,7 @@ flowchart TD
   gaps{&quot;有 level 5（Critical）或 level 4（Important）&lt;br/&gt;的问题吗？它们算作 CRITICAL&lt;br/&gt;和 HIGH 缺口&quot;}
   newTask[&quot;每一个都记成新任务&quot;]
   back([&quot;转到：Auto TDD；循环继续，&lt;br/&gt;没完成就不停&quot;])
+  proof[&quot;报告给四条标准各写一行证据；&lt;br/&gt;没有证据的一条先去做&quot;]
   done([&quot;结束：完成&quot;])
   start --&gt; todo
   todo --&gt;|&quot;是&quot;| tiers
@@ -197,7 +205,8 @@ flowchart TD
   sign --&gt;|&quot;否&quot;| back
   rev --&gt; gaps
   gaps --&gt;|&quot;是&quot;| newTask
-  gaps --&gt;|&quot;否&quot;| done
+  gaps --&gt;|&quot;否&quot;| proof
+  proof --&gt; done
   newTask --&gt; back</pre>
 <h4 id="auto-tdd自查">Auto TDD：自查</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -220,12 +229,21 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：做了一处有意义的改动&lt;br/&gt;（一个绿步、一次 bug 修复、加了一个测试、&lt;br/&gt;一次重构）&quot;])
-  commit[&quot;现在就提交；不要把不相关的改动&lt;br/&gt;攒进一次提交&quot;]
+  repo{&quot;这里是 git 仓库吗？&quot;}
+  noGit([&quot;结束：不提交，在报告里写明&quot;])
+  branch{&quot;在默认分支上，而且没有人说过&lt;br/&gt;可以直接提交在这里吗？&quot;}
+  newBranch[&quot;建一个 TYPE/短名 分支&quot;]
+  commit[&quot;现在就提交；只提交自己改的文件，&lt;br/&gt;按路径写出来；不要把不相关的改动&lt;br/&gt;攒进一次提交&quot;]
   mode{&quot;哪种模式？&quot;}
   basic[&quot;提交信息里写上&lt;br/&gt;通过的测试数&quot;]
   auto[&quot;提交信息里写上通过的测试数&lt;br/&gt;和当前的 tier&quot;]
   done([&quot;结束：PR 可以在最后&lt;br/&gt;把所有提交合在一起&quot;])
-  start --&gt; commit
+  start --&gt; repo
+  repo --&gt;|&quot;否&quot;| noGit
+  repo --&gt;|&quot;是&quot;| branch
+  branch --&gt;|&quot;是&quot;| newBranch
+  branch --&gt;|&quot;否&quot;| commit
+  newBranch --&gt; commit
   commit --&gt; mode
   mode --&gt;|&quot;basic&quot;| basic
   mode --&gt;|&quot;auto&quot;| auto
@@ -265,7 +283,7 @@ flowchart TD
   w2 --&gt; commit
   commit --&gt; done</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>本 skill 没有自动测试或评测集，<code>skills/auto-tdd/</code> 下只有 SKILL.md 一个文件。 7bfe010 版曾有 5 个 Given/When/Then 形式的测试场景，合并时被删（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-B">ARD-B</a>）。 skill 是否好用，目前只能在真实项目里用一次再人工判断。</p>
+<p>本 skill 没有自动测试或评测集，<code>skills/auto-tdd/</code> 下只有 SKILL.md 一个文件。 7bfe010 版曾有 5 个 Given/When/Then 形式的测试场景，合并时被删（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-B">ARD-B</a>）。 2026-12-27 用小模型在一次性仓库里试过两种模式，结果见 decision-history 的 <a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>一行且不改行为的小改动、纯配置或文档改动、会被丢弃的原型，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -412,6 +430,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、G、J 和 Flow：默认分支上先建分支，开始前先跑测试，一写就过的测试看它失败一次，完成标准逐条写证据（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
