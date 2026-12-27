@@ -210,8 +210,8 @@
 <p>结果：通过 2026-12-16</p>
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
-<p>结果：未跑：范例 2026-12-26 改过，Python 检查通过，还差人工认可</p>
-<p>改之前的版本 2026-12-14 通过，由人认可。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。</p>
+<p>结果：通过 2026-12-26</p>
+<p>用户 2026-12-26 看过改动概要后认可了改过的版本；改之前的版本是 2026-12-14 认可的。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a> — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
 <p>结果：通过 2026-12-26</p>
@@ -228,13 +228,40 @@
 <p>结果：通过 2026-12-26</p>
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a> — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话。</p>
-<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近一轮仍报了 4 个严重度 3 的问题</p>
-<p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 <a class="id-ref" href="../../skill-factory/features/spec-review/design/spec-review-design.html#DSGN-E">DSGN-E</a>。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉，改完没有再审，所以还不能记为通过。每一轮都能挑出新的细节，「一个都不报」可能一直达不到；要不要放宽由用户定。审查时以范例自己的日期 2026-11-01 当作今天。</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例上报的每一条，由人或 agent 和范例、<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 对照。</p>
+<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近三轮的 9 条里有 2 条误报</p>
+<p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 <a class="id-ref" href="../../skill-factory/features/spec-review/design/spec-review-design.html#DSGN-E">DSGN-E</a>。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
+<p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>次</th>
+<th>报了几条</th>
+<th>误报</th>
+<th>误报的是什么，之后怎么改</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>2</td>
+<td>两轮都问这是示例还是真的要买，PRD 已经写明是示例；给 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 加了「先找文档里的答案」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>说 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不在仓库里，其实在；给 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 加了「先按路径打开一次」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>2</td>
+<td>说双卡没有列进子问题表，其实有一行；用 2026-12-27 才起算的版本号规则查旧的 Change Log</td>
+</tr>
+</tbody></table></div>
+<p>其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。范例刚由用户认可，所以没有改，记在 tracker #161。</p>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算 5 个语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 和 <a class="id-ref" href="#TST-H">TST-H</a> 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <p>结果：通过 2026-12-26：5/5，作为之后的对照运行</p>
-<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。</p>
+<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。 改了 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。</p>
 <a id="tst-j--不同评测配置"></a><h4 id="TST-J"><a id="tst-j"></a><a class="id-ref" href="#TST-J">TST-J</a> — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 <a class="id-ref" href="#TST-E">TST-E</a>。</p>
 <p>结果：未跑</p>
@@ -1102,6 +1129,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#TST-H">TST-H</a> 的通过条件放宽成「没有误报」（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>），重跑三次，仍失败；<a class="id-ref" href="#TST-I">TST-I</a> 重跑，通过；<a class="id-ref" href="#TST-D">TST-D</a> 由用户认可，通过</td>
 </tr>
 </tbody></table></div>
       </div>

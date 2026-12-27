@@ -28,6 +28,7 @@ CI 指 push 之后在 GitHub 服务器上自动运行的 workflow。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-F | 2026-12-26 | `master` 有分支保护：`check-skills` 和 `mechanical` 两个检查不过，就不能合并 |
 | ARD-E | 2026-12-05 | `pre-push` 钩子和测试共用的设置文件，在做任何事之前先清掉 git 绑定仓库的环境变量 |
 | ARD-D | 2026-11-24 | 被 push 的 commit 的结论过期时，`pre-push` 钩子重新判分，并拦下这次 push；结论全部通过时，它自己提交两个结论文件 |
 | ARD-C | 2026-11-24 | 结论文件新不新鲜，是机械闸门的一步；判分的语料只收工具索引里列出的工具 |
@@ -35,6 +36,22 @@ CI 指 push 之后在 GitHub 服务器上自动运行的 workflow。
 | ARD-A | 2026-11-04 | 所有不调用模型的检查由一个脚本运行；CI 的 workflow 只调用这个脚本 |
 
 ## Evidence Appendix
+
+<a id="ard-f"></a>
+
+### ARD-F
+
+**依赖：** [ARD-A](#ard-a)
+
+**原因。** `master` 原来没有分支保护，红的检查只是提示，照样能合并（QUES-L）。用户让 agent 自动合并 pull request 以后，要有一道不靠 agent 自觉的关。
+
+**规则。** 两个检查必须通过，对仓库主人也一样。设置写在闸门分篇的 [DSGN-V](../design/spec-checks-design-gates.md#dsgn-v--ci-workflow)。因为一个没有启动的检查会让 pull request 永远不能合并，这两个 workflow 在每个 pull request 上都跑，不再按路径挑。
+
+**代价。** 只改了一行 README 的 pull request 也要等两个检查跑完。不能再直接 push 到 `master`。CI 自己坏了的时候，要由仓库主人先去 GitHub 上关掉保护。
+
+**放弃的方案。** 要求别人审批：仓库只有一个人，没有人能批。要求分支先跟上 `master`：几个 session 同时开 pull request 时，每合并一个，其他的都要重跑。把 `spec-site.yml` 也设成必过：它只在合并以后跑。
+
+**谁定的。** 用户 2026-12-26 同意加保护，条件是「CI 不过就不能合并」。对仓库主人也生效、不要求审批、不要求跟上 `master`、去掉路径条件，是 agent 定的。
 
 <a id="ard-e"></a>
 
@@ -120,3 +137,4 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 |---|---|---|
 | 0.1 | 2026-12-25 | 新建：ARD-A 到 ARD-E，以及一张别处定下的决定的对照表 |
 | 0.2 | 2026-12-25 | 对照表加一行：SDD 的 ARD-DJ |
+| 0.3.0 | 2026-12-26 | 新增 ARD-F：`master` 有分支保护 |

@@ -12,16 +12,8 @@ on:
       - "docs/features/**"
       - "docs/INDEX.md"
       - ".github/workflows/sdd-mechanical.yml"
+  # No path filter: master requires this check, and a check that never starts blocks the merge for good.
   pull_request:
-    paths:
-      - "skills/**"
-      - "import-skills/**"
-      - "personal-skills/**"
-      - "tools/**"
-      - "tests/**"
-      - "docs/features/**"
-      - "docs/INDEX.md"
-      - ".github/workflows/sdd-mechanical.yml"
 
 jobs:
   mechanical:

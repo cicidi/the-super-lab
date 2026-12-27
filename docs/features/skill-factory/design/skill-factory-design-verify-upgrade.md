@@ -105,8 +105,8 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 
 | 工作流 | 什么时候跑 | 做什么 |
 |---|---|---|
-| `skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 对全部 skill 跑 `check_skills.py` |
-| `sdd-mechanical.yml` | 改到 skill、工具或 spec 文档的 pull request，以及推送到 master | 跑 `tools/run_sdd_mechanical.sh`，查 spec 文档和 `spec-*` 系列 skill |
+| `skills-check.yml` | 每个 pull request；推送到 master 时，改到 skill 或检查脚本才跑 | 对全部 skill 跑 `check_skills.py` |
+| `sdd-mechanical.yml` | 每个 pull request；推送到 master 时，改到 skill、工具或 spec 文档才跑 | 跑 `tools/run_sdd_mechanical.sh`，查 spec 文档和 `spec-*` 系列 skill |
 | `spec-site.yml` | 推送到 master 时 | 把文档构建成网站并检查，不部署 |
 
 被 git 跟踪的测试都服务于 SDD 的 skill 和仓库工具：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、`spec-publish` 和网站。
@@ -209,3 +209,4 @@ Claude Code 里对装着的每个包各运行一次 `claude plugin update <包�
 | — | 2026-12-26 | 数目重数：加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
 | — | 2026-12-26 | DSGN-W 补上 `Spec:` 一行和插件路径两项检查（PRD-J、PRD-W）；对照表的 PRD-M 一行按现状改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | DSGN-X：前两个工作流在每个 pull request 上都跑（spec-checks 的 ARD-F） |

@@ -230,8 +230,8 @@
 </tr>
 <tr>
 <td>有人用 <code>--no-verify</code> 绕过闸门</td>
-<td>一个缺那两行的 spec 提交到了服务器，服务器上没有任何东西重查</td>
-<td>CI 里的机械闸门仍然能发现过期的结论和检查问题。提交说明的两行不会被重查（<a class="id-ref" href="spec-checks-design.html#QUES-L">QUES-L</a>）</td>
+<td>一个缺那两行的 spec 提交到了服务器，服务器不重查那两行</td>
+<td>CI 里的机械闸门仍然能发现过期的结论和检查问题，不过就不能合并到 <code>master</code>（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）。提交说明的两行不会被重查</td>
 </tr>
 <tr>
 <td><span class="lvl lvl--must">MUST</span> 清单的工具重写了手工改过的内容</td>
@@ -293,6 +293,11 @@
 <td>0.5.2</td>
 <td>2026-12-26</td>
 <td>会写文件的工具和需要 PyYAML 的工具各加上 <code>run_judged_cases.py</code></td>
+</tr>
+<tr>
+<td>0.5.3</td>
+<td>2026-12-26</td>
+<td>绕过闸门那一条：CI 不过就不能合并（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -115,6 +115,20 @@
 <td>通过 2026-12-25</td>
 </tr>
 <tr>
+<td id="TST-AQ"><a id="tst-aq"></a><a class="id-ref" href="#TST-AQ">TST-AQ</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-I">PRD-I</a></td>
+<td>两个必过的检查在每个 pull request 上都会启动，检查的名字和分支保护里写的一样</td>
+<td><a href="../../../../../../../tests/test_ci_workflows.py"><code>tests/test_ci_workflows.py</code></a></td>
+<td>通过 2026-12-26</td>
+</tr>
+<tr>
+<td id="TST-AR"><a id="tst-ar"></a><a class="id-ref" href="#TST-AR">TST-AR</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-I">PRD-I</a></td>
+<td><code>master</code> 的分支保护开着：要求 <code>check-skills</code> 和 <code>mechanical</code>，对仓库主人也生效</td>
+<td>手工：<code>gh api repos/cicidi/the-super-lab/branches/master/protection</code></td>
+<td>未跑：要等去掉路径条件的 workflow 合并以后才能打开</td>
+</tr>
+<tr>
 <td id="TST-L"><a id="tst-l"></a><a class="id-ref" href="#TST-L">TST-L</a></td>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a></td>
 <td>改了 spec 文档却没有 <code>Tracker:</code> 一行或 <code>Spec-Review:</code> 一行的提交被拦下；不含 spec 文档的提交通过；只改任务状态和测试结果的提交不用第二行；报告路径指到仓库外的也被拦下。这是 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a></td>
@@ -292,7 +306,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-I">PRD-I</a></td>
-<td><a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-O">TST-O</a></td>
+<td><a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AR">TST-AR</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a></td>
@@ -406,6 +420,11 @@
 <td>0.9.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#TST-AP">TST-AP</a>：检查另一个仓库</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AR">TST-AR</a>：必过的检查和分支保护（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
