@@ -108,6 +108,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 四部分：背景（为什么改、解决什么问题）、思路（为什么选这个做法）、改动（逐个文件讲理由）、3 到 5 道考理解而不是考记忆的题。
 考的对象是刚做的代码改动；没有代码改动时，考刚讨论的话题，"改动"一节改为讲这个话题的要点。
 是代码改动时，用户应先答对再合并。
+报告存到 `docs/state/quiz/<日期>-<短名>.html`，写之前照 DSGN-K 确认被 git 忽略；答案折叠起来。题目也写在回复里，用户答完逐题判对错并讲理由，答错的换个问法再考一次（ARD-AB）。
 
 **DSGN-M 两种调研（PRD-P）。** 查资料前先判断属于哪一种。
 自己这边没有相关材料时，是探索型：去公开网络广泛搜，先把范围摸清。
@@ -163,6 +164,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 
 **DSGN-S 来源（PRD-AD、PRD-AE、ARD-S）。** `SOURCES.md` 讲三种来源：以前的会话、仓库里的文档和代码、公开网络。
 以前的会话用 `coworker memory search` 和 `coworker memory query` 两条命令查；机器上没有 `coworker` 时跳过这个来源并说明。
+项目名是主检出的文件夹名，在 worktree 里也一样；命令说这个名字下没有笔记时，换成它列出的名字再搜（ARD-AB）。
 公开网络：探索型的搜索用 last30days，没装时改用普通的网页搜索并说明；稳定的事实查官方文档和普通的网页搜索；发出去的查询不带内部信息（PRD-AF）。academic-research-skills 只在个人课题里用；没有标明是个人课题时一律按工作课题处理，不为此追问。
 
 **DSGN-T 比较方案（ARD-O、ARD-U）。** `COMPARE.md` 来自原来的写设计文档分支（DSGN-G、DSGN-H）：澄清想法，给出两三个方案和取舍，逐节确认，写文档交给 spec-write。
@@ -962,7 +964,12 @@ flowchart TD
   code{"是代码改动吗？"}
   walk["What changed：逐个文件讲解，<br/>并说明理由"]
   key["改为讲这个话题的要点"]
-  merge(["结束：用户应当先通过小测验<br/>再合并"])
+  save["存到 docs/state/quiz/，确认被 git 忽略；<br/>答案折叠；题目也写在回复里，然后等用户回答"]
+  mark["逐题判对错并讲理由"]
+  wrong{"有答错的吗？"}
+  again["换个问法再考答错的那几题"]
+  code2{"考的是代码改动吗？"}
+  merge(["结束：告诉用户通过了，<br/>可以合并"])
   done(["结束"])
   start --> unatt
   unatt -->|"是"| hb
@@ -974,8 +981,15 @@ flowchart TD
   gen --> code
   code -->|"是"| walk
   code -->|"否"| key
-  walk --> merge
-  key --> done
+  walk --> save
+  key --> save
+  save --> mark
+  mark --> wrong
+  wrong -->|"有"| again
+  again --> mark
+  wrong -->|"没有，或用户说不考了"| code2
+  code2 -->|"是"| merge
+  code2 -->|"否"| done
 ```
 
 ### Sources：资料来源
@@ -1037,7 +1051,7 @@ flowchart TD
   which{"哪一种来源？"}
   cw{"过去的会话：这台机器上有<br/>coworker 命令吗？"}
   skipCw["跳过这个来源，并说明<br/>你跳过了"]
-  runCw[["运行 coworker memory search QUESTION<br/>--project FOLDER --limit 10 和<br/>coworker memory query QUESTION"]]
+  runCw[["运行 coworker memory search QUESTION<br/>--project FOLDER --limit 10（FOLDER 是主检出的<br/>文件夹名，不是 worktree 的）和<br/>coworker memory query QUESTION"]]
   err{"有命令报错吗？"}
   sayErr["说明这一点；报错不等于<br/>没有笔记"]
   spec{"仓库（文档、代码、git<br/>历史）：这个 feature 有 spec 吗？"}
@@ -1089,7 +1103,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集，`skills/research/` 下只有 SKILL.md 一个文件。
+本 skill 没有自动测试；场景和通过标准在 [test-plan](../test-plan/research-test-plan.md)，由人或 agent 照着跑。
 2026-07-18 用户让 agent 在空目录 `~/project/ideas` 里试跑 find-my-unknown 的流程（ca8d23f7）。
 合并前的真实使用有：评审文档（30bed348，2026-07-18）、讨论 PRD（71979623，2026-07-24）、设计复杂流程（d6def41e，2026-08-01）。
 合并后只找到一次使用："/research 你来考考我"（d8d2da7f，2026-08-02），它要的就是 Branch D 的小测验。
@@ -1183,3 +1197,4 @@ Branch C 靠 agent 自己判断"是否有人在场"，判断错了会在有人�
 | — | 2026-12-26 | 说明方法的那一行改到第一条回复的开头，两个目的之间不再另说一行（ARD-Z）。改 DSGN-O、分流主图、风险表 |
 | — | 2026-12-26 | DSGN-O：无人在场时夹着的选择交回；DSGN-Q：用户同意后线上问题可以改本地代码（ARD-AA）。改三张图的各一个框 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-S：worktree 里用主检出的名字搜笔记；DSGN-L：小测验存在哪、怎么判分；两张图跟着改（ARD-AB）；测试一节去掉过时的一句 |
