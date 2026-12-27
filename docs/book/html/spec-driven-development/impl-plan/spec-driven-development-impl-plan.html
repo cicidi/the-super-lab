@@ -73,7 +73,7 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>、<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> 有检查模块时 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 能跑；gold 的输入文件都在。</p>
 <a id="impl-e--自己跑一遍评测"></a><h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 自己跑一遍评测</h3>
-<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 还差 1 篇（15 篇过了 14 篇）</p>
+<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 还差 1 篇（15 篇过了 14 篇）；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 的中途改主意三次只过一次</p>
 <p><strong>目标：</strong> 跑基线评测：<code>grill.skills: []</code>，输入是 iPhone 案例的需求和背景资料（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>步骤：</strong> 用 spec-write 写出一套 feature spec；跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>，再对写出的文档跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>，然后 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-K">TST-K</a>；失败时先改 spec。</p>
 <p><strong>怎么跑的：</strong> 2026-12-26 直接在工作目录里跑，没有新开分支 <code>eval/v1/&lt;run_id&gt;</code>，因为产出都在被 git 忽略的 <code>tests/runs/</code> 下。改之前的一批是 <code>20261226-baseline</code>，改之后的是 <code>20261226-after-fix</code>，大约 84 次模型调用。预算冲突的输入改好以后只重跑了这一种，和 <a class="id-ref" href="#IMPL-Q">IMPL-Q</a> 的结果一起放在 <code>20261226-merged</code>。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a> 没有在这里重跑，报告里用的是已提交的结论。</p>
@@ -98,7 +98,7 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-V">IMPL-V</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> 没有链接指向已删除的摘要网页，也没有指向 wayfinder-import 的路径。</p>
 <a id="impl-i--spec-review-报告机械-must"></a><h3 id="IMPL-I"><a id="impl-i"></a><a class="id-ref" href="#IMPL-I">IMPL-I</a> — spec-review 报告机械 <span class="lvl lvl--must">MUST</span></h3>
-<p><strong>Status:</strong> in progress: 代码已完成（PR #57），机械 <span class="lvl lvl--must">MUST</span> 都能找出；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 还没通过，干净的范例上最近三轮 5 条里有 2 条误报</p>
+<p><strong>Status:</strong> in progress: 代码已完成（PR #57），机械 <span class="lvl lvl--must">MUST</span> 都能找出；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 还没通过，干净的范例上有没有误报还不稳定</p>
 <p><strong>目标：</strong> spec-review 能找出机械 <span class="lvl lvl--must">MUST</span> 的违反，并给出修改建议（<a href="../decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>步骤：</strong> document-standard 和 test-plan 里关于 review 的部分稳定后，修改 <a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a>。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>；语义案例部分还依赖 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a>。<strong>挡住：</strong> 无。</p>
@@ -383,9 +383,9 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AQ">TST-AQ</a> 通过；在真实的仓库副本里推翻一条被依赖的决定，提交时能看到依赖它的那几条。</p>
 <a id="impl-bc--关键字用英文"></a><h3 id="IMPL-BC"><a id="impl-bc"></a><a class="id-ref" href="#IMPL-BC">IMPL-BC</a> — 关键字用英文</h3>
 <p><strong>Status:</strong> done 2026-12-26 (PR #67)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>，脚本和 skill 读的关键字改用英文。</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>，脚本和 skill 读的关键字改用英文（后来被 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a> 取代，见 <a class="id-ref" href="#IMPL-BF">IMPL-BF</a>）。</p>
 <p><strong>Depends on:</strong> none</p>
-<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BD">IMPL-BD</a></p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BF">IMPL-BF</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BG">TST-BG</a> 通过。</p>
 <a id="impl-bd--新写的-spec-要精简"></a><h3 id="IMPL-BD"><a id="impl-bd"></a><a class="id-ref" href="#IMPL-BD">IMPL-BD</a> — 新写的 spec 要精简</h3>
 <p><strong>Status:</strong> done 2026-12-26 (e63568a6)</p>
@@ -399,11 +399,17 @@
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-Y">IMPL-Y</a>.</p>
 <p><strong>Blocks:</strong> none.</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BI">TST-BI</a> 通过；用真实模型跑一次 <code>--clean</code>，得到三份报告和一张问题清单。</p>
+<a id="impl-bf--关键字中英文都算对"></a><h3 id="IMPL-BF"><a id="impl-bf"></a><a class="id-ref" href="#IMPL-BF">IMPL-BF</a> — 关键字中英文都算对</h3>
+<p><strong>Status:</strong> in progress</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a> 改 <code>SPEC-STANDARD.md</code>、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BC">IMPL-BC</a></p>
+<p><strong>Blocks:</strong> none</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BG">TST-BG</a> 通过；用范例改成英文关键字之前的版本（29c52248）审三轮，没有一条是关于语言的。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
 <li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>、<a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>、<a class="id-ref" href="#IMPL-AO">IMPL-AO</a>、<a class="id-ref" href="#IMPL-AP">IMPL-AP</a>、<a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a>、<a class="id-ref" href="#IMPL-AR">IMPL-AR</a>、<a class="id-ref" href="#IMPL-AT">IMPL-AT</a>、<a class="id-ref" href="#IMPL-AU">IMPL-AU</a>、<a class="id-ref" href="#IMPL-AV">IMPL-AV</a>、<a class="id-ref" href="#IMPL-BA">IMPL-BA</a>、<a class="id-ref" href="#IMPL-BB">IMPL-BB</a>、<a class="id-ref" href="#IMPL-BC">IMPL-BC</a>（互不依赖，可以同时做）</li>
-<li><a class="id-ref" href="#IMPL-BD">IMPL-BD</a>（它等 <a class="id-ref" href="#IMPL-BC">IMPL-BC</a>）；<a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-AS">IMPL-AS</a>（它等 <a class="id-ref" href="#IMPL-AR">IMPL-AR</a>）；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）；<a class="id-ref" href="#IMPL-AN">IMPL-AN</a>（它等 <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>）</li>
+<li><a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BF">IMPL-BF</a>（都等 <a class="id-ref" href="#IMPL-BC">IMPL-BC</a>）；<a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-AS">IMPL-AS</a>（它等 <a class="id-ref" href="#IMPL-AR">IMPL-AR</a>）；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）；<a class="id-ref" href="#IMPL-AN">IMPL-AN</a>（它等 <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a>、<a class="id-ref" href="#IMPL-BE">IMPL-BE</a>（等 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a>）</li>
 <li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）</li>
 <li><a class="id-ref" href="#IMPL-Q">IMPL-Q</a>；<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>（等 <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>）</li>
@@ -776,6 +782,11 @@
 <td>0.3.1</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a>、BE 已完成；<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-I">IMPL-I</a> 跟上 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的结果</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#IMPL-BF">IMPL-BF</a>：关键字中英文都算对（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
