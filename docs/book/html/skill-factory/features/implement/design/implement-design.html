@@ -46,6 +46,7 @@
 <p>整个 skill 只有 <code>import-skills/implement/</code> 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。 触发词是 implement、build、implement tickets；<code>compatibility</code> 写的是 claude-code 和 opencode。 正文的执行步骤全部委托给别的 skill：TDD 交给 <code>/auto-tdd</code>，审查先交给 <code>/matt-code-review</code>；分类规则交给 spec-organize 的两份参考文件。 仓库版改过以后，要等合并进 master、再更新安装，装出去的副本才同步。 在 Claude Code 里它属于 <code>mattpocock-skills</code> 这个 plugin，和 the-super-lab 自己的 skill 不在一个 plugin 里（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>，见<a href="../../../design/skill-factory-design-namespace.html">分篇</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。</p>
+<p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 先认清工单。</strong> 用户给了工单的编号或链接时，先从 tracker 读出工单和它写明的 spec，报出工单标题再动手；说不清是哪一张就问用户（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-I">ARD-I</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 动手前先分类。</strong> 先判断这次改动是行为改动还是只改实现（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>）。 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。 SKILL.md 按 skill 名和文件名指向 spec-organize 的 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>，不写路径，因为两个 skill 不在一个 plugin 里（commit 18ba336，<a class="id-ref" href="#QUES-A">QUES-A</a>）。 要改 spec 时，用 <code>/spec-write</code> 去改。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 在约定的接入点做 TDD。</strong> TDD 指先写一个会失败的测试，再写刚好让它通过的代码（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 seam（接入点）指测试能插进去观察行为的位置，例如一个公开函数或一个接口；SKILL.md 要求只在事先商量好的接入点上做。 这一步转调 <code>/auto-tdd</code>，由 auto-tdd 问用户用基本模式还是自动模式（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。 原版的 <code>/tdd</code> 已在 commit 6086424 并入 auto-tdd。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 测试节奏。</strong> 类型检查和单个测试文件要经常跑；全量测试只在最后跑一次（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 这样每一步都能很快得到反馈，中途也不用反复花时间跑全量测试。</p>
@@ -63,6 +64,10 @@
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：实现 spec 或工单里&lt;br/&gt;描述的工作&quot;])
+  ref{&quot;用户给了工单的编号&lt;br/&gt;或链接吗？&quot;}
+  which{&quot;清楚指的是哪一张吗？&quot;}
+  askRef[/&quot;问用户是哪一张工单&quot;/]
+  title[&quot;从 tracker 读出这张工单和它&lt;br/&gt;写明的 spec，报出工单标题&quot;]
   tickets{&quot;这项工作来自&lt;br/&gt;spec-ticket 建的工单吗？&quot;}
   feature{&quot;有 hook 因为 CLAUDE.local.md 没有写 feature&lt;br/&gt;而拒绝编辑吗（有没有工单都会查）？&quot;}
   askWork[/&quot;按它的提示做：&lt;br/&gt;问用户这是什么工作&quot;/]
@@ -79,7 +84,13 @@ flowchart TD
   plan{&quot;这个 feature 在 docs/features 下&lt;br/&gt;有 impl-plan 吗？&quot;}
   mark[&quot;一个任务第一次编辑之前：用 Edit 工具&lt;br/&gt;把它的 IMPL 条目的状态行改成&lt;br/&gt;Status: in progress&quot;]
   toBuild([&quot;转到：构建、审查和提交&quot;])
-  start --&gt; feature
+  start --&gt; ref
+  ref --&gt;|&quot;是&quot;| which
+  ref --&gt;|&quot;否&quot;| feature
+  which --&gt;|&quot;清楚&quot;| title
+  which --&gt;|&quot;不清楚&quot;| askRef
+  askRef --&gt; title
+  title --&gt; feature
   feature --&gt;|&quot;是&quot;| askWork
   feature --&gt;|&quot;否&quot;| tickets
   askWork --&gt; activate
@@ -462,6 +473,11 @@ flowchart TD
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-K">DSGN-K</a>：SKILL.md 也给出测试结果的原样写法（实跑时小模型写的结果都缺日期）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#DSGN-L">DSGN-L</a> 和 Flow 的一段：给了工单引用时先读工单、报出标题（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-I">ARD-I</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

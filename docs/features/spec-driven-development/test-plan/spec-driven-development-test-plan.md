@@ -100,7 +100,7 @@ last_verified: 2026-11-24
 
 **目标：** 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些 design。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）；`test_tst_a_registry.py` 把清单和重新扫描的结果逐条比对。
 
-结果：通过 2026-12-14
+结果：通过 2026-12-27
 
 ### TST-B — 检查脚本的反例和正例
 
@@ -525,7 +525,7 @@ Result: pass 2026-12-27
 
 **判定：** `python3 -m pytest skills/spec-organize/tests/test_refs.py tests/test_check_skills.py tests/test_sdd_site_render.py tests/test_run_spec_checks_other_repo.py`，以及 `python3 tools/run_neg_fixtures.py`。
 
-Result: not run
+Result: pass 2026-12-27
 
 ### TST-AQ — 决定之间的依赖
 

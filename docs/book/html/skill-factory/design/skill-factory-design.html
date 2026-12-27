@@ -44,9 +44,9 @@
 </ul>
 <p>harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenCode。其他术语（SDD、ARD 等）见 <a href="../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 设计的术语表</a>。</p>
 <h3 id="problem-statement">Problem Statement</h3>
-<p>好用的做法散落在各个项目和对话里，每次都要重新解释给 AI 听。 用户想把它们收成一份份 skill，放在一个地方：自己写的、从别人那里导入的、只给自己用的（2026-06-10，会话 ses_14b5b4b7）。 只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复、会互相引用到不存在的名字，装好的副本也会和源文件不一样。</p>
+<p>好用的做法散落在各个项目和对话里，每次都要重新解释给 AI 听。 用户想把它们收成一份份 skill，放在一个地方：自己写的、从别人那里导入的、只给自己用的（2026-06-10，会话 ses_14b5b4b7）。 只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复，彼此的引用会指向不存在的名字，装好的副本也会和源文件不一样。</p>
 <h3 id="solution">Solution</h3>
-<p>用一个 git 仓库做唯一的源头。 创建、修改、导入都走同一个 <code>skill</code>；每次改动由脚本检查；walter-worker 再把它们装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。</p>
+<p>用一个 git 仓库做唯一的源头。 创建、修改、导入都走同一个 <code>skill-builder</code>。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。</p>
 <h3 id="user-stories">User Stories</h3>
 <p>见 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## User Stories</code> 一节。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
@@ -115,7 +115,7 @@
 </tr>
 </tbody></table></div>
 <pre class="mermaid">flowchart LR
-  A[&quot;写或改 skill&lt;br/&gt;（用 skill 这个 skill）&quot;] --&gt; B[&quot;源仓库&lt;br/&gt;skills/、import-skills/ 和 personal-skills/&quot;]
+  A[&quot;写或改 skill&lt;br/&gt;（用 skill-builder）&quot;] --&gt; B[&quot;源仓库&lt;br/&gt;skills/、import-skills/ 和 personal-skills/&quot;]
   B --&gt; C[&quot;检查&lt;br/&gt;check_skills.py&quot;]
   C --&gt; D[&quot;pull request&lt;br/&gt;合并进 master&quot;]
   D --&gt; E[&quot;walter-worker&lt;br/&gt;plugin 和脚本&quot;]
@@ -156,9 +156,9 @@
 <td>内容对不对</td>
 </tr>
 </tbody></table></div>
-<p>前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a> 和 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>。 GitHub 上的 master 分支有保护，第 3 道不过就不能合并（<a href="../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.html#ard-f">spec-checks 的 ARD-F</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> spec 放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 每个 skill 的 design 在 <code>## Design</code> 后面有 <code>## Flow</code> 一节，用中文的 Mermaid 流程图画出每一步和每个分支；2026-12-27 起新写的只画分支多的步骤，没有就写一句话说明（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）；<code>SKILL.md</code> 用 <code>Spec:</code> 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>；导入别人的 skill 时不写 spec，第一次在这里修改前补上（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）。<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查这一行在不在、指的文件有没有 Flow 一节。 图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="#QUES-K">QUES-K</a>）。现在已经没有这个标记，由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Y">TST-Y</a> 查。 <code>spec-write</code> 和 <code>spec-review</code> 也在这里各有 spec，它们守的标准和决定归 SDD（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-M">ARD-M</a>）。参考文件 <code>spec-organize</code>、<code>spec-pipeline</code> 和标准文件夹 <code>spec-html-standard</code> 的 spec 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后用 <code>/spec-publish</code> 部署到本机的 <code>http://localhost:8099/specs/</code>。</p>
-<p><strong id="DSGN-BB"><a id="dsgn-bb"></a><a class="id-ref" href="#DSGN-BB">DSGN-BB</a> 出处和许可。</strong> 本仓库用 MIT 许可。导入的 skill 放在 <code>import-skills/</code>，每个带原作者的 <code>LICENSE</code>，在 <code>metadata</code> 里写 <code>source_author</code> 和带提交号的 <code>source_url</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。 每周检查一次原仓库有没有变，怎么更新见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的 DSGN-F</a>。 内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 README 把导入的 skill 列在单独一张表里，<a href="../../../imported-skills.md">导入清单</a>写明每个 skill 的来历。</p>
+<p>前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a> 和 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>。 GitHub 上的 master 分支有保护，第 3 道检查不通过就不能合并（<a href="../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.html#ard-f">spec-checks 的 ARD-F</a>）。</p>
+<p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> spec 放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 每个 skill 的 design 在 <code>## Design</code> 后面有 <code>## Flow</code> 一节，用中文的 Mermaid 流程图画出每一步和每个分支；<code>SKILL.md</code> 用 <code>Spec:</code> 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>；导入别人的 skill 时不写 spec，等到第一次在这里修改之前再补上（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）。<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查这一行在不在，以及它指向的文件有没有 Flow 一节。 图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="#QUES-K">QUES-K</a>）。现在图里已经没有这个标记，这一点由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Y">TST-Y</a> 检查。 <code>spec-write</code> 和 <code>spec-review</code> 也在这里各有 spec，它们遵守的标准和决定归 SDD 管（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-M">ARD-M</a>）。参考文件 <code>spec-organize</code>、<code>spec-pipeline</code> 和标准文件夹 <code>spec-html-standard</code> 的 spec 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后用 <code>/spec-publish</code> 部署到本机的 <code>http://localhost:8099/specs/</code>。</p>
+<p><strong id="DSGN-BB"><a id="dsgn-bb"></a><a class="id-ref" href="#DSGN-BB">DSGN-BB</a> 出处和许可。</strong> 本仓库用 MIT 许可。导入的 skill 放在 <code>import-skills/</code>，每个都带着原作者的 <code>LICENSE</code>，并在 <code>metadata</code> 里写明 <code>source_author</code> 和带提交号的 <code>source_url</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。 每周检查一次原仓库有没有变，怎么更新见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的 DSGN-F</a>。 如果内容经过合并改写，还要在文件里带上原作者的版权行和许可声明，例如 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 README 把导入的 skill 列在单独一张表里，<a href="../../../imported-skills.md">导入清单</a>写明每个 skill 的来历。</p>
 <h4 id="每条需求落在哪里">每条需求落在哪里</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>需求</th>
@@ -168,7 +168,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a> 创建</td>
 <td><a class="id-ref" href="#DSGN-AY">DSGN-AY</a>、<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-M">DSGN-M</a></td>
-<td>部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 不在仓库里（<a class="id-ref" href="#QUES-A">QUES-A</a>）</td>
+<td>部分：流程有；“至少找 10 个仓库，再选导入、借鉴或自己写”和“收紧边界、配例子”两步在 2026-08-02 的合并里丢了；第 3 步要读的 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 已放回仓库（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-B">PRD-B</a> 修改</td>
@@ -188,7 +188,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-E">PRD-E</a> 格式</td>
 <td><a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-I">DSGN-I</a>、<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a></td>
-<td>部分：9 个 skill 缺必备章节</td>
+<td>部分：11 个 skill 缺必备章节</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a> 命名</td>
@@ -263,7 +263,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-T">PRD-T</a> 自己造自己</td>
 <td><a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-C">DSGN-C</a></td>
-<td>做到：创建、修改、导入的流程就是 <code>skill</code></td>
+<td>做到：创建、修改、导入的流程就是 <code>skill-builder</code></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 收进常用的本地 skill</td>
@@ -287,13 +287,13 @@
 </tr>
 </tbody></table></div>
 <p>还没做到的，要做什么写在 <a href="../impl-plan/skill-factory-impl-plan.html">impl-plan</a> 里。</p>
-<p><strong><a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 个人信息。</strong> 仓库是公开的，<code>personal-skills/</code> 也在里面，所以任何人都读得到。 个人资料（姓名、联系方式）放在本机的 <code>~/.person_info.md</code>，现在只有 <code>luma-event-scout</code> 会读它。密钥用环境变量。 只在某一台机器上成立的路径也不写进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-G">PRD-G</a>）。例如 <code>import-media</code> 的照片盘位置，放在环境变量或 <code>~/.config/import-media/env</code> 里。 现在没有脚本检查 skill 里有没有混进个人信息。</p>
+<p><strong><a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 个人信息。</strong> 仓库是公开的，<code>personal-skills/</code> 也在里面，所以任何人都读得到。 个人资料（姓名、联系方式）放在本机的 <code>~/.person_info.md</code>，现在只有 <code>luma-event-scout</code> 会读它。密钥用环境变量。 只在某一台机器上成立的路径也不写进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-G">PRD-G</a>）。例如 <code>import-media</code> 用到的照片盘位置，就放在环境变量或 <code>~/.config/import-media/env</code> 里。 现在没有脚本检查 skill 里有没有混进个人信息。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>检查分三种：脚本查格式和引用（<a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a>）；SDD 的 skill 有自动测试和模型评测（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>）；其余 skill 靠人在真实任务里用。 用例见 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>见 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## Out of Scope</code> 一节。<code>personal-skills/</code> 里各个 skill 的合并不在本篇范围内。</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 <a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 里；devil-advocate 2026-12-26 恢复，有<a href="../features/devil-advocate/design/devil-advocate-design.html">自己的 spec</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-N">ARD-N</a>）。旧全文怎么找见 <a href="../decision-history/skill-factory-decision-history.html#ard-f">ARD-F</a>。 2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 <a href="../decision-history/skill-factory-decision-history.html#ard-a">ARD-A</a>。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。 本仓库以前叫 <code>skill-factory</code>，2026-08-02 改名 <code>the-super-lab</code>（提交 <code>3aa4987</code>），所以 feature 名和仓库名不同。</p>
+<p>旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 <a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 里；devil-advocate 2026-12-26 恢复，有<a href="../features/devil-advocate/design/devil-advocate-design.html">自己的 spec</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-N">ARD-N</a>）。怎么找到旧全文，见 <a href="../decision-history/skill-factory-decision-history.html#ard-f">ARD-F</a>。 2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 <a href="../decision-history/skill-factory-decision-history.html#ard-a">ARD-A</a>。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。 本仓库以前叫 <code>skill-factory</code>，2026-08-02 改名 <code>the-super-lab</code>（提交 <code>3aa4987</code>），所以 feature 名和仓库名不同。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>权衡</th>
@@ -313,7 +313,7 @@
 <tr>
 <td>导入时遇到不清楚的地方</td>
 <td>一次只问一个问题</td>
-<td>用户明确要求，减少打断，又保证关键处问到</td>
+<td>用户明确要求；这样既减少打断，又保证关键的地方会问到</td>
 </tr>
 <tr>
 <td>很多小 skill，还是少数合并的入口</td>
@@ -339,7 +339,7 @@
 <h3 id="drawbacks">Drawbacks</h3>
 <ul>
 <li>改完一个 skill 要经过合并和重装，三个工具才看得到，中间会有一段时间源文件和副本不一样。</li>
-<li>分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，2026-11 到 12 月已经发生过。</li>
+<li>分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，这种情况在 2026-11 到 12 月已经发生过。</li>
 <li>检查只看格式，一个格式正确但没有用的 skill 也能通过。</li>
 <li>反复出现的其他问题见分篇的 <a href="skill-factory-design-skill-catalog.html#共性问题">共性问题</a>。</li>
 </ul>
@@ -366,7 +366,7 @@
 </tr>
 <tr>
 <td>导入的包和原作者自己发布的 plugin 同名，都叫 <code>mattpocock-skills</code></td>
-<td>同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名按分篇的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BI">DSGN-BI</a></td>
+<td>同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名时，按分篇的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BI">DSGN-BI</a> 做</td>
 </tr>
 <tr>
 <td>总文档再次过时</td>
@@ -471,7 +471,7 @@
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>SDD 以外的 skill 要不要有自动测试？</td>
-<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；带脚本的 skill 改脚本时要实际跑一次</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；如果 skill 带脚本，改脚本时要实际跑一次</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -520,7 +520,7 @@
 <tr>
 <td id="QUES-M"><a id="ques-m"></a><a class="id-ref" href="#QUES-M">QUES-M</a></td>
 <td>写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？</td>
-<td>已定（agent 按用户 2026-12-25「别再问我了」定）：走 implement，它把写代码转给 auto-tdd，因为只有 implement 写了认领工单、标完成和改任务状态这几步。原来是 downstream-delivery 的 QUES-A（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-M">ARD-M</a>）</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：走 implement，它把写代码这一步转给 auto-tdd，因为只有 implement 写了认领工单、标完成和改任务状态这几步。原来是 downstream-delivery 的 QUES-A（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-M">ARD-M</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -534,7 +534,7 @@
 </tbody></table></div>
 <p>分篇和子 feature 自己的问题记在它们各自的文档里。</p>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有 skill 和文档都在 git 里，用 <code>git revert</code> 就能撤回。 已经装到本机的副本不会跟着变，要更新安装（分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AC">DSGN-AC</a>）。plugin 和脚本默认都取 GitHub 上的 master。</p>
+<p>所有 skill 和文档都在 git 里，用 <code>git revert</code> 就能撤回。 已经装到本机的副本不会跟着变，要更新安装才会变（分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AC">DSGN-AC</a>）。plugin 和脚本默认都取 GitHub 上的 master。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -645,6 +645,21 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-BB">DSGN-BB</a>：每周检查导入的 skill 的来源</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>Flow 一节恢复成每个 skill 都画全（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.2</td>
+<td>2026-12-27</td>
+<td>用 <code>skill-builder</code> 现在的名字；<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-E">PRD-E</a> 两行更新到现状</td>
 </tr>
 </tbody></table></div>
       </div>

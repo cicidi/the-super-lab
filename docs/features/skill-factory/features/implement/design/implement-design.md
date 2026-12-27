@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-25
+last_verified: 2026-12-27
 ---
 
 # implement — 按 spec 和 ticket 实现
@@ -39,6 +39,8 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 
 **DSGN-A 什么时候用。** spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（PRD-A）。
 spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。
+
+**DSGN-L 先认清工单。** 用户给了工单的编号或链接时，先从 tracker 读出工单和它写明的 spec，报出工单标题再动手；说不清是哪一张就问用户（ARD-I）。
 
 **DSGN-B 动手前先分类。** 先判断这次改动是行为改动还是只改实现（PRD-F）。
 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。
@@ -85,6 +87,10 @@ SKILL.md 里给出了任务做完时状态行和测试结果的原样写法，�
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：实现 spec 或工单里<br/>描述的工作"])
+  ref{"用户给了工单的编号<br/>或链接吗？"}
+  which{"清楚指的是哪一张吗？"}
+  askRef[/"问用户是哪一张工单"/]
+  title["从 tracker 读出这张工单和它<br/>写明的 spec，报出工单标题"]
   tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
   feature{"有 hook 因为 CLAUDE.local.md 没有写 feature<br/>而拒绝编辑吗（有没有工单都会查）？"}
   askWork[/"按它的提示做：<br/>问用户这是什么工作"/]
@@ -101,7 +107,13 @@ flowchart TD
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
   mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>Status: in progress"]
   toBuild(["转到：构建、审查和提交"])
-  start --> feature
+  start --> ref
+  ref -->|"是"| which
+  ref -->|"否"| feature
+  which -->|"清楚"| title
+  which -->|"不清楚"| askRef
+  askRef --> title
+  title --> feature
   feature -->|"是"| askWork
   feature -->|"否"| tickets
   askWork --> activate
@@ -395,3 +407,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.2.0 | 2026-12-26 | Flow：状态和结果的关键字改用英文（SDD 的 ARD-DX） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | DSGN-K：SKILL.md 也给出测试结果的原样写法（实跑时小模型写的结果都缺日期） |
+| 0.3.0 | 2026-12-27 | 新增 DSGN-L 和 Flow 的一段：给了工单引用时先读工单、报出标题（ARD-I） |

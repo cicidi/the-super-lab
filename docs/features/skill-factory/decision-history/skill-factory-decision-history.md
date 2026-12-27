@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-13
+last_verified: 2026-12-27
 ---
 
 # skill-factory — Decision History
@@ -181,9 +181,9 @@ last_verified: 2026-12-13
 
 ### ARD-O
 
-**决策。** 用户 2026-12-26 要求检查每个 skill 有没有价值、能不能合并、有没有旧的或错的内容，并说「致命问题直接改,不致命的,保留」（会话 24324874）。致命指照着做会失败、写错地方、丢失或泄露数据。
+**决策。** 用户 2026-12-26 要求检查每个 skill 有没有价值、能不能合并、有没有旧的或错的内容，并说「致命问题直接改,不致命的,保留」（会话 24324874）。这里的致命问题，是指照着做会失败、会写错地方，或者会丢失、泄露数据。
 
-**改了八处。** 每处的 spec 同时改了。
+**改了八处。** 每一处的 spec 也同时改了。
 
 | skill | 原来的问题 |
 |---|---|
@@ -196,19 +196,19 @@ last_verified: 2026-12-13
 | tmux-status-bar | 同时连着两个会话时，路径会显示成另一个会话的 |
 | luma-event-scout | 示例代码先用后定义，并且把 UTC 当成本地时间 |
 
-**移除 `skills/english-grammar-fix/`。** 用同一段埋了错误的英文各试一次：没有读它的 agent 把语法错误全改对了，也没有动函数名和口语；读了它的 agent 留下一处没改，只列成建议。提交信息的格式另有 commit skill 管。没有别的 skill、工具或测试依赖它，2026-10-30 以来的对话记录里也没有调用过。要找回它，用 `git show f92098be:skills/english-grammar-fix/SKILL.md`。
+**移除 `skills/english-grammar-fix/`。** 拿同一段埋了错误的英文，让读了和没有读这个 skill 的 agent 各试一次：没有读它的 agent 把语法错误全改对了，也没有动函数名和口语；读了它的 agent 留下一处没改，只把这一处列成建议。提交信息的格式另有 commit skill 管。没有别的 skill、工具或测试依赖它，2026-10-30 以来的对话记录里也没有调用过。要找回它，用 `git show f92098be:skills/english-grammar-fix/SKILL.md`。
 
-**合并。** spec-pipeline 可以并进 spec-organize，但有三个工具写死了它的名字，好处不大，这次不做。其余重叠的几对分工清楚，不合并。
+**合并。** spec-pipeline 可以并进 spec-organize，但有三个工具写死了它的名字，合并的好处不大，这次不做。其余重叠的几对分工清楚，不合并。
 
 <a id="ard-n"></a>
 
 ### ARD-N
 
-**决策。** 恢复 `skills/devil-advocate/`，spec 在 [features/devil-advocate/](../features/devil-advocate/design/devil-advocate-design.md)。它改掉 [ARD-A](#ard-a) 合并表里 devil-advocate 那一项；contrarian-review 和 work-review 仍在 spec-review 里。
+**决策。** 恢复 `skills/devil-advocate/`，spec 在 [features/devil-advocate/](../features/devil-advocate/design/devil-advocate-design.md)。本条改掉 [ARD-A](#ard-a) 合并表里 devil-advocate 那一项；contrarian-review 和 work-review 仍在 spec-review 里。
 
 **原因。** 用户 2026-12-26 的原话是「把devil-advoocate 弄回來. 但是一個skill 還有他的spec」（会话 24324874）。合并以后没有专门的正方，也没有 skill 负责挑战调查结论。
 
-**旧决策。** 第 0116、0118、0119 条的内容由本条重新采用；第 0120 条的触发词只有「devil advocate」和「杠精」归它，「adversarial review」仍归 spec-review；第 0117 条（输出位置）没有恢复，见 [devil-advocate 的 ARD-B](../features/devil-advocate/decision-history/devil-advocate-decision-history.md#ard-b)。
+**旧决策。** 第 0116、0118、0119 条的内容由本条重新采用；第 0120 条的触发词里，只有「devil advocate」和「杠精」归它，「adversarial review」仍归 spec-review；第 0117 条（输出位置）没有恢复，见 [devil-advocate 的 ARD-B](../features/devil-advocate/decision-history/devil-advocate-decision-history.md#ard-b)。
 
 <a id="ard-m"></a>
 
@@ -218,7 +218,7 @@ last_verified: 2026-12-13
 
 **原因。** 用户 2026-12-25 在会话 bec6e8cd 里问 discovery-research 是不是一个 skill，并要求「每一个skill单独一个spec」。它不是 skill：它和 downstream-delivery 都只描述一组 skill 怎么交接，那些 skill 在这里已经各有 spec。用户看过整理方案以后说：「可以，按这张表做，两个目录都删掉」。这推翻了 spec-ingest 的 ARD-N（原地改写，不删除），也推翻了 agent 当天定下的「留着」。
 
-**搬走的和没搬的。** 两条链、还有用的已定问题（design 的 QUES-L 到 QUES-N）和没跑过的手工用例（test-plan 的 TST-T 到 TST-X）搬过来了。两份 PRD 和实现计划没有搬：需求由各 skill 自己的 PRD 写着，任务都已完成。
+**搬走的和没搬的。** 两条链、还有用的已定问题（design 的 QUES-L 到 QUES-N）和没跑过的手工用例（test-plan 的 TST-T 到 TST-X）搬过来了。两份 PRD 和实现计划没有搬：需求写在各 skill 自己的 PRD 里，任务都已完成。
 下面这些也没有搬，因为它们只说那两个 feature 自己：两边的 ARD-A（记下缺哪些章节）、DSGN-A 和 DSGN-B（旧入口 design 的位置和依赖）、discovery-research 的 QUES-A 到 QUES-D、downstream-delivery 的 QUES-B 到 QUES-F、QUES-H、QUES-I，以及已经通过的用例（discovery-research 的 TST-A 到 TST-D，downstream-delivery 的 TST-A、TST-B）。
 [ARD-J](#ard-j) 里「共用一套 spec 的 skill 指向那一套」一句，对 spec-write 和 spec-review 不再适用。旧全文用 `git show 06a8bdb4:docs/features/<旧目录>/` 加文件路径来找。
 
@@ -234,7 +234,7 @@ last_verified: 2026-12-13
 | discovery-research 的 TST-E、TST-F | TST-T、TST-U |
 | downstream-delivery 的 TST-C、TST-D、TST-E | TST-V、TST-W、TST-X |
 
-**两条链跟着做的决定。** 它们不是这里定的，各记在下面的地方：
+**两条链跟着做的决定。** 这些决定不是在这里定的，分别记在下面的地方：
 
 | 哪一件事 | 记在哪里 |
 |---|---|
@@ -287,18 +287,18 @@ last_verified: 2026-12-13
 
 ### ARD-J
 
-**决策。** 在这里写的每个 skill 都有一份 SDD spec；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套 spec 的 skill（SDD 那几个）指向那一套，完全没有 spec 的才新建。
+**决策。** 在这里写的每个 skill 都有一份 SDD spec；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套 spec 的 skill（SDD 那几个）都指向那一套，完全没有 spec 的 skill 才新建一份。
 流程图画在 spec 的 design 那一个文件里，放在 Flow 一节，用中文。`SKILL.md` 里写一行说明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`。导入别人的 skill 时不写 spec。
 
-**后来的修改。** spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（[ARD-M](#ard-m)）。2026-12-27 起新写的 skill，流程图只画分支多的步骤（SDD 的 ARD-DY）。
+**后来的修改。** spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（[ARD-M](#ard-m)）。SDD 的 ARD-DY 曾让新写的 skill 少画流程图，SDD 的 ARD-EE 已撤回，本条照旧。
 
-**原因。** 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写 spec、共用 spec 的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。
+**原因。** 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建 skill 也先写 spec，共用 spec 的 skill 指向那一套，这两点来自用户同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。
 导入不写 spec，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。
 
 **否决的方案。** 在每个 skill 目录下放一份 `FLOW.md`：当天先这样做了，用户改了方向。把图放进 `SKILL.md`：agent 每次用这个 skill 都要把整个 `SKILL.md` 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。
-把图单独放一个分篇 `<spec>-design-flow.md`：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 ARD-DH），于是并回 design。
+把图单独放进一个分篇 `<spec>-design-flow.md`：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 ARD-DH），于是图又并回 design。
 
-**代价。** 一个流程现在写在三处：`SKILL.md` 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 QUES-J）。`skills/` 装成 plugin 后带着 `docs/`，它的 `Spec:` 一行写从 plugin 根目录起的路径；另外两个包不带 spec 文档，那里的 `Spec:` 一行写明 spec 在 the-super-lab 仓库里（ARD-I）。Flow 一节可以只有图，见 spec-driven-development 的 ARD-DI。
+**代价。** 一个流程现在写在三处：`SKILL.md` 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 QUES-J）。`skills/` 装成 plugin 后带着 `docs/`，它的 `Spec:` 一行写的是从 plugin 根目录起的路径；另外两个包不带 spec 文档，那里的 `Spec:` 一行写明 spec 在 the-super-lab 仓库里（ARD-I）。Flow 一节可以只有图，见 spec-driven-development 的 ARD-DI。
 
 ### ARD-I
 
@@ -306,7 +306,7 @@ last_verified: 2026-12-13
 OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 
 **原因。** 用户想一眼分清哪些 skill 是自己写的、哪些是 Claude 自带的，并把它当作以后兼容和扩展的问题来定（用户 2026-12-25，会话 8613cccd）。
-只有 Claude Code 有前缀，它来自 plugin 的名字，所以前缀不写进源文件。
+只有 Claude Code 有前缀，而前缀来自 plugin 的名字，所以不写进源文件。
 
 **代价。** 导入的 skill 要拆成单独的包，walter-worker 的清单要跟着改。导入的 skill 有的被改过，前缀只说明它从哪里来。
 原仓库自己发布了一个同名的 plugin `mattpocock-skills`。用户知道后仍然选这个名字（2026-12-25）。导入的 skill 也不能再用路径读 `skills/` 里的文件。
@@ -317,7 +317,7 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 
 **决策。** 三件事一起定：`CONVENTIONS.md`（写 skill 的规矩）放回 git；`personal-skills/` 的 9 个 skill 继续公开；公开的仓库里不放任何个人数据，包括 skill 和 spec 文档。
 
-**原因。** `/skill` 新建 skill 时要读 `CONVENTIONS.md`，不进 git 的话别的检出和别人都没有它（用户 2026-12-14，会话 8f2adb13）。仓库是公开的，个人数据放上去就收不回来。
+**原因。** `/skill` 新建 skill 时要读 `CONVENTIONS.md`，如果它不进 git，别的检出和别人那里都没有它（用户 2026-12-14，会话 8f2adb13）。仓库是公开的，个人数据放上去就收不回来。
 需要个人资料的 skill 在运行时从仓库外的文件读，例如 luma-event-scout 读 `~/.person_info.md`。
 同一天查了一遍：没有密钥、电话和地址；去掉了私有项目的名字、署名和几处个人情况。git 历史没有改写。
 
@@ -325,10 +325,10 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 
 ### ARD-G
 
-**决策。** skill 分三个目录：`skills/` 放自己写的，`import-skills/` 放导入的别人的，`personal-skills/` 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。
+**决策。** skill 分三个目录：`skills/` 放自己写的，`import-skills/` 放从别人那里导入的，`personal-skills/` 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。
 
-**原因。** 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，提交 `93d4a4a` 没有照做（见 ARD-B）。
-搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill-builder 的 ARD-N](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)。
+**原因。** 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，但提交 `93d4a4a` 没有照做（见 ARD-B）。
+搬过去的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 [skill-builder 的 ARD-N](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)。
 
 **否决的方案。** 保持现状，只靠 frontmatter 和 README 的标记区分。
 
@@ -377,6 +377,8 @@ OpenCode 里也不按包分目录（用户 2026-12-25，design 的 QUES-H）。
 
 **没有划掉、也没有定的。** “质量门不过就挡住提交”和“正文不超过 150 行”（第 0093、0096、0105、0107、0108、0126 条）现在没有程序执行，但也没有人决定取消，见 design 的 QUES-D。
 
+**后来的修改。** 2026-12-25 由 agent 定：去掉 150 行限制，质量门是给 AI 看的清单（QUES-D）。
+
 **旧全文在哪里。** 重写前的最后一版在提交 `58d6a97`（它随 pull request 13 进入 master），例如 `git show 58d6a97:docs/features/skill-factory/design/skill-factory-design.md`。
 devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计划和测试脚本，都只留在那里。
 
@@ -403,7 +405,7 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 **原因。** 提交 `c44e983`（2026-11-04）把 SDD 相关的 skill 整理到一起。
 从这时起，写文档的规则以 [document-standard](../../spec-driven-development/features/document-standard/design/document-standard-design.md) 为准，不再由本 feature 规定。
 
-**后果。** 早期决策里关于文档类型、文件命名和 state 文件的几条（第 0049 到 0055 条、第 0057 条、第 0068 条）现在归 SDD 管。其中明确不再成立的，在下面的表里划掉。
+**后果。** 早期决策里关于文档类型、文件命名和 state 文件的几条（第 0049 到 0055 条、第 0057 条、第 0068 条）现在归 SDD 管。其中明确不再成立的，在上面的表里划掉。
 
 **否决的方案。** UNKNOWN。提交里没有写。
 
@@ -425,8 +427,10 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 **决策。** 只留 skills/ 和 personal-skills/ 两个目录，名字不加前缀。
 
 **原因。** 提交 `8d451059` 取消了单独的导入目录，提交 `93d4a4a`（2026-08-02）把其余 skill 都放进 `skills/`。
-这里和用户当时的话不一致。用户 2026-08-02 说："the lab skill 都放到skills folder 里面 ， person-skills 单独放在root folder 下面， import-skills 也在root"（会话 b682481a）。
+这个做法和用户当时的话不一致。用户 2026-08-02 说："the lab skill 都放到skills folder 里面 ， person-skills 单独放在root folder 下面， import-skills 也在root"（会话 b682481a）。
 `93d4a4a` 在一分钟以后提交，却把导入的 skill 也放进了 `skills/`，这是 agent 的做法，没有找到用户同意的记录。现状要不要接受，见 design 的 QUES-G。
+
+**后来的修改。** 用户 2026-12-13 确认要单独的目录，已经搬过去（[ARD-G](#ard-g)）。
 
 前缀在 2026-07-02 的提交 `bc4d6cc` 里先从四个 skill 的名字里去掉，2026-08-02 合并以后全部去掉。
 
@@ -438,7 +442,7 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 
 ### ARD-A
 
-**决策。** 把近似的 skill 合并，一个入口用子命令或提问分支。
+**决策。** 把近似的 skill 合并，一个入口里用子命令或提问来分支。
 
 **原因。** 当时有 38 个 skill，很多是同一件事的增删改查，或者彼此重复。提交 `6086424`（2026-08-02）的标题说合成 11 个；当时的设计写的是 13 个，即下表的 10 个加上没有合并的 3 个。下表以设计为准。
 
@@ -471,11 +475,11 @@ devil-advocate 和 work-review 的完整设计、2026-08-02 合并的逐步计�
 变了的是 devil-advocate 的辩论方式和输出位置（第 0116 到 0119 条、第 0124 条）：现在由两个评审各自独立地看，有分歧才辩论，最多 3 轮；结果写进 feature 的 `raw/review/`。
 **后来的修改。** 2026-12-26 devil-advocate 恢复成单独的 skill（[ARD-N](#ard-n)）；上面这一句仍适用于 spec-review。
 
-**推迟的一件事。** `personal-skills/` 那一轮没有动。把两个 YouTube skill 合成 `/youtube` 的想法只记了下来，见 [youtube-summarize 的 QUES-B](../features/youtube-summarize/design/youtube-summarize-design.md)。
+**推迟的一件事。** 那一轮没有动 `personal-skills/`。把两个 YouTube skill 合成 `/youtube` 的想法只记了下来，见 [youtube-summarize 的 QUES-B](../features/youtube-summarize/design/youtube-summarize-design.md)。
 
 **代价。** 合并时删掉了用户要过的一些功能，后来又逐个恢复，见 design 分篇的 DSGN-AN。
 
-**否决的方案。** 保持 38 个各自独立。
+**否决的方案。** 让 38 个 skill 保持各自独立。
 
 本条由 agent 于 2026-12-13 根据旧 design 的 Skill Consolidation 一节补记。
 
@@ -1726,3 +1730,6 @@ Date: 2026-09-25
 | — | 2026-12-26 | 新增 ARD-O：检查全部 skill，移除 english-grammar-fix |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | ARD-J 加一行后来的修改（SDD 的 ARD-DY） |
+| 0.3.0 | 2026-12-27 | ARD-J：流程图的规则照旧（SDD 的 ARD-EE） |
+| 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.2 | 2026-12-27 | ARD-B、ARD-F：写明当时未定的两个问题后来怎么定的；ARD-E 的“下面的表”改为“上面的表” |

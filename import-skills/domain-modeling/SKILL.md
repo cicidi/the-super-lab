@@ -26,7 +26,7 @@ metadata:
     - developers
     - architects
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/ee8bae40062cd6b435073368ed0c540f48c35862/skills/engineering/domain-modeling/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/domain-modeling/SKILL.md
 ---
 
 # Domain Modeling
@@ -78,6 +78,10 @@ Until the user has answered, leave the definition in `CONTEXT.md` as it is, and 
 ### Sharpen fuzzy language
 
 When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' -- do you mean the Customer or the User? Those are different things."
+
+### Qualify generic nouns
+
+When a generic noun (action, event, status, type) would mean two things in one context, qualify it with the concept that owns it: **Message Action**, not **Action**. Across contexts, leave it bare: the context already qualifies it.
 
 ### Discuss concrete scenarios
 

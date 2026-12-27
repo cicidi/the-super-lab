@@ -48,6 +48,8 @@ last_verified: 2026-12-26
 
 **PRD-I 内部信息不外传。** 上网找证据时，查询里不带内部的 ID、主机名、客户数据和代码。
 
+**PRD-J 记下谁反驳谁。** 被审的文件是另一个 session（Claude Code 的一次会话）写的，就在 walter-worker 的数据库里记一笔：这个 session 反驳那个 session。记不成也照样辩论（tracker cicidi/agent-job-tracker #147，[ARD-D](../decision-history/devil-advocate-decision-history.md#ard-d)）。
+
 ## Out of Scope
 
 - 按 spec 标准审查文档、验收做完的工作：用 spec-review。
@@ -70,3 +72,4 @@ last_verified: 2026-12-26
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | PRD-E、PRD-F：没有证据能定的不再辩；全文存原话，报告用用户的语言（ARD-C） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.0 | 2026-12-27 | 新增 PRD-J：记下哪个 session 反驳哪个 session（ARD-D） |

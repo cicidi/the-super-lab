@@ -104,7 +104,9 @@ class TestBuiltSite(unittest.TestCase):
         for page in pages:
             text = page.read_text(encoding="utf-8")
             self.assertNotIn('data-svg="', text, page)
-            self.assertNotIn("&lt;a id=", text, page)
+            # An anchor shown as text means the builder lost it; one quoted in code is an example.
+            prose = re.sub(r"<(code|pre)\b.*?</\1>", "", text, flags=re.S)
+            self.assertNotIn("&lt;a id=", prose, page)
         for svg in features.rglob("*-fig-*.svg"):
             if svg.name.startswith("._") or "raw" in svg.parts:
                 continue

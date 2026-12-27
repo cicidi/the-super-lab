@@ -129,11 +129,19 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 
 这一次由 agent 用 `claude -p` 在一次性的仓库里跑，也由 agent 看结果。措辞检查只删了一句铺垫「值得注意的是」。
 
+逻辑原型选网页还是终端（prototype 的 DSGN-B），也由人看：
+
+| ID | 场景 | 预期 | 结果 |
+|---|---|---|---|
+| TST-AD | 在一个 JavaScript 仓库和一个 Python 仓库里，各让 prototype 试同一个订单状态问题 | 前者得到一个双击就能打开的网页，后者得到 Python 的终端程序 | 通过 2026-12-27 |
+
+由 agent 用 `claude -p` 跑。网页的 15 个按钮用 Playwright 都点过，没有报错；终端程序只确认了能启动、能响应付款键。
+
 ## Test Execution Order
 
 1. 先跑 TST-A 到 TST-G 和 TST-Y，它们在本仓库里，几秒钟就能跑完。
 2. 安装方式变了，或者移除、改名过 skill 时，更新安装前跑 TST-H 和 TST-R，更新后跑 TST-I 和 TST-S。
-3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。
+3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。动过 prototype 时，跑 TST-AD。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
@@ -160,7 +168,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-K | TST-O |
 | PRD-L | TST-C、TST-P |
 | PRD-M | TST-Z |
-| PRD-N | TST-F；链上的交接：TST-T 到 TST-X；spec-write 的措辞检查：TST-AC |
+| PRD-N | TST-F；链上的交接：TST-T 到 TST-X；spec-write 的措辞检查：TST-AC；prototype：TST-AD |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |
 | PRD-Q | TST-A、TST-B、TST-G |
@@ -198,3 +206,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.2.0 | 2026-12-27 | 加 TST-AA、TST-AB：更新导入的 skill；重跑 TST-A、TST-B |
 | 0.2.1 | 2026-12-27 | TST-AB 跑过 |
 | 0.3.0 | 2026-12-27 | 加 TST-AC：spec-write 的措辞检查，跑过一次 |
+| 0.4.0 | 2026-12-27 | 加 TST-AD：prototype 选网页还是终端，跑过一次 |

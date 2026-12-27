@@ -5,7 +5,7 @@ state: draft
 final_date: 2026-10-30
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-27
 ---
 
 # Document Standard — 文档标准
@@ -280,19 +280,20 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
   冒号写在加粗的星号里面，例如 `**依赖：**`、`**Depends on:**`；`Verify` 后面用半角冒号。完成标准一行也可以写 `Done when:`。`**Challenged.**`（`**复议。**`）后面是句号。
 
-**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管；已有的 `## Flow` 不因为这一条删减（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：
+**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：
 
 - 一个事实只写一次，写在管它的那篇文档里，别处引用它，写法见下面的「引用」。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
 - 一句话去掉以后，维护的人做法不会变，就不写。
-- 分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
+- 流程图不算冗余：skill 的 `## Flow` 画出每一步和每个分支，不为省字而不画或少画（[ARD-EE](../../../decision-history/spec-driven-development-decision-history.md#ard-ee)）。
+- 逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
 - 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
 
 **引用（MUST，由 spec-write 执行，由 spec-review 检查；`REF` 编号、链接和「spec 不链到 skill」由 `refs` 检查）。** 来源：parent PRD 的 PRD-AG（[ARD-EF](../../../decision-history/spec-driven-development-decision-history.md#ard-ef)）。一句话写在它的出处，别处引用它：
 
-- 出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 `[ARD-EB](../decision-history/<f>-decision-history.md#ard-eb)`。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）必须带链接；规则已经写全、后面括号里注明来源的编号，`Depends on`、`Blocks`、`Verify` 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。
+- 出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 `[ARD-EB](../decision-history/<f>-decision-history.md#ard-eb)`。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）要带链接；规则已经写全、后面括号里注明来源的编号，`Depends on`、`Blocks`、`Verify` 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。
 - 出处那段话没有编号的，给它一个 `REF` 编号（DSGN-F）。在这段话上面单独一行写锚点，锚点上下各空一行：`<a id="ref-kqt"></a>`。引用写成 `[REF-KQT](<相对路径>#ref-kqt)`。出处不显示编号。这段话到下一个空行为止。表格的一行、列表的一项、流程图的一个节点上面放不了锚点：引用它外面那个有编号的条目，或者先把这句话挪成单独一段。
 - 引用旁边可以留一句话，说这条规则管什么，方便人读。数值、条件、例外和清单只写在出处。
-- 引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人必须照做的；文档标准的规则不用每篇都引用。
+- 引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人要照着做的；文档标准的规则不用每篇都引用。
 - 只在以后会放在一起的文件之间引用，用相对路径。`docs/features/` 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（`Spec:`、`Authoritative spec:`、`Contract authority:`），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用。写之前先想一下这两个文件以后会不会分开，会分开就不引用。
 - 这几种重复照旧允许：Decision Log 的一行和它的附录，正文和它的 ARD，PRD 的一条需求和落实它的 design 小节（PRD 用一句话说要什么，数值和条件写在 design），每篇各解释一次的名字（见可读性），图和流程图里的字。别的规则要求的重复也允许。
 
@@ -664,4 +665,5 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
 | 0.5.0 | 2026-12-27 | DSGN-E：关键字中英文都算对，加对照表（parent ARD-EA） |
 | 0.6.0 | 2026-12-27 | DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED） |
-| 0.7.0 | 2026-12-27 | DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 `REF` 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED） |
+| 0.7.0 | 2026-12-27 | DSGN-E「精简」：流程图都画全；三个问题每篇都要想（parent ARD-EE） |
+| 0.8.0 | 2026-12-27 | DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 `REF` 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED） |
