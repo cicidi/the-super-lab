@@ -26,7 +26,7 @@ last_verified: 2026-12-25
 用户的话来自 2026-12-25 的会话 8613cccd。
 Claude Code 的行为来自它的官方文档和同一天在本机做的五次试验。
 两者都记在 `raw/research/2026-12-25-skill-namespace.md`，下文叫它“研究记录”。
-walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 这两个都还没有合并。
+walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 时，这两个 pull request 都还没有合并。
 
 ## 用户要什么
 
@@ -59,16 +59,16 @@ walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现�
 | `import-skills/` 里来自 `op7418/Humanizer-zh` 的 | `op7418-humanizer-zh` | `humanizer-zh` | `import-skills/` | 随 walter-worker 一起装 |
 
 起名的默认办法有两条。
-自己的包用本仓库的名字 `the-super-lab`。其中要单独安装的一部分，在后面加一个说明用途的词，例如 `-personal`。
+自己的包用本仓库的名字 `the-super-lab`。其中要单独安装的那部分，在包名后面再加一个说明用途的词，例如 `-personal`。
 导入的包用原仓库的所有者和仓库名，全小写，用连字符连接，所以 `mattpocock/skills` 写成 `mattpocock-skills`。
 默认办法得出的名字不合法、和已有的包相同，或者来源不是 GitHub 仓库时，另起一个名字，以表里写的为准。
 
-导入的 skill 有的被改过，例如 `wayfinder`。前缀说的是它从哪里来，不是说它和原仓库一字不差。改了什么看 git 历史，原作者和出处在 `metadata` 里（[DSGN-BB](skill-factory-design.md)）。
+导入的 skill 有的被改过，例如 `wayfinder`。前缀说明它从哪里来，不表示它和原仓库一字不差。改了什么可以看 git 历史，原作者和出处在 `metadata` 里（[DSGN-BB](skill-factory-design.md)）。
 
 原仓库自己也发布了一个叫 `mattpocock-skills` 的 plugin（它的 `.claude-plugin/plugin.json`，2026-12-25 是 1.3.2 版），里面有这 4 个 skill 的原版。
-本仓库的包和它同名、内容不同。用户 2026-12-25 知道这一点后仍然选了这个名字。后果见入口文件的 Risks and Mitigations。
+本仓库的包和它同名，但内容不同。用户 2026-12-25 知道这一点后，仍然选了这个名字。后果见入口文件的 Risks and Mitigations。
 
-plugin 的根不能随便选。根是仓库根的 plugin 一定会带上 `skills/` 里的全部 skill，清单里的 `skills` 字段只能再加目录，不能去掉它（研究记录的试验四）。
+plugin 的根不能随便选。一个 plugin 如果以仓库根为根，就一定会带上 `skills/` 里的全部 skill；清单里的 `skills` 字段只能再加目录，不能去掉这个目录（研究记录的试验四）。
 所以只有 `the-super-lab` 以仓库根为根，其余的包以自己的目录为根。几个导入的包共用 `import-skills/`，各自列出自己的 skill 文件夹。
 
 **DSGN-BF 每个工具怎么体现包。**
@@ -79,7 +79,7 @@ plugin 的根不能随便选。根是仓库根的 plugin 一定会带上 `skills
 | OpenCode | 不体现，所有 skill 都在 `~/.config/opencode/skills/<裸名>/`（入口文件的 QUES-H 已定） | 裸名 |
 | Cursor | 不体现，所有 skill 都在 `~/.cursor/skills/<裸名>/` | 裸名 |
 
-在 Claude Code 里裸名仍然能用。用户输入 `/spec-write`，或者模型用裸名调用，都会找到带前缀的那个 skill，只要没有别的命令用同一个名字（研究记录的试验二和试验五）。
+在 Claude Code 里裸名仍然能用。只要没有别的命令用同一个名字，用户输入 `/spec-write`，或者模型用裸名调用，都会找到带前缀的那个 skill（研究记录的试验二和试验五）。
 Claude Code 的文档没有说 `name` 字段里可以写冒号，本仓库的命名规则（PRD-F）也只允许小写字母、数字和连字符，所以前缀不写进源文件。
 OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有查。
 
@@ -87,10 +87,10 @@ OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有�
 `SKILL.md` 和文档里提到另一个 skill 时只写裸名，例如 `/spec-write`，不写前缀。带前缀的写法只在 Claude Code 里成立，写进去就破坏了 DSGN-BD。
 现在没有脚本挡住带前缀的写法：`tools/check_skills.py` 的 `skill-ref` 检查只认 `/裸名`。这一条靠约定。
 
-裸名在一台机器上必须只指向一个 skill。`check_skills.py` 的 `duplicate` 检查在查全部 skill 时保证三个目录里没有重名（提交前的钩子只查改到的 skill，不查这一项）。和 walter-worker 不重名由 test-plan 的 TST-Q 看。
+裸名在一台机器上必须只指向一个 skill。`check_skills.py` 的 `duplicate` 检查在查全部 skill 时保证三个目录里没有重名（提交前的钩子只查改到的 skill，不查这一项）。和 walter-worker 不重名这一点，由 test-plan 的 TST-Q 检查。
 
 `the-super-lab` 和 `mattpocock-skills` 两个包互相调用：`spec-write` 调用 `wayfinder`，`wayfinder` 又调用 `research` 和 `spec-ticket`。
-所以这两个包必须同时在，办法是都作为 walter-worker 这个 plugin 的依赖一起安装、一起卸载。个人包可以调用它们，反过来不行，因为个人包不一定装了。
+所以这两个包必须同时装着，办法是把它们都作为 walter-worker 这个 plugin 的依赖，一起安装、一起卸载。个人包可以调用它们，它们不能调用个人包，因为个人包不一定装了。
 
 Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到另一个包的文件。
 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“`spec-organize` 的 `SPEC-STANDARD.md`”。
@@ -107,7 +107,7 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 这套做法只为用户自己设计。别人往里加自己的包、两个人的包名相撞怎么办，都不在范围内（用户 2026-12-25）。
 
 **DSGN-BI 包名定了就不轻易改。**
-包名一旦在用，就会出现在调用记录、笔记和别的仓库的清单里。改包名会让这些地方全部失效，所以改包名要先有一条新的决策，并在同一次改动里找出所有写着旧名字的地方。
+包名一旦用起来，就会出现在调用记录、笔记和别的仓库的清单里。改包名会让这些地方全部失效，所以改包名要先有一条新的决策，并在同一次改动里找出所有写着旧名字的地方。
 
 ## 现在做到哪里
 
@@ -134,7 +134,7 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 导入的叫 `the-super-lab-import:` 或 `the-super-lab-mattpocock:` | 用户 2026-12-25 两次都选了原仓库的名字，来源更直观。后一个名字是为了避开和原作者的 plugin 同名提出的 |
 | 导入的包以仓库根为根，这样它的 skill 还能用路径读到 `skills/` 里的文件 | 自己写的 13 个 skill 会同时出现在 `mattpocock-skills:` 下面（研究记录的试验四） |
 | OpenCode 里按包分目录 | 在 OpenCode 里看不出区别，只改变磁盘上的摆放，还要改安装脚本。用户 2026-12-25 决定不分 |
-| 在本仓库再放一份 marketplace | walter-worker 已经定了只用一个 marketplace（它的 install-and-uninstall ARD-H）。再放一份，两份清单要一直保持一致 |
+| 在本仓库再放一份 marketplace | walter-worker 已经定了只用一个 marketplace（它的 install-and-uninstall ARD-H）。再放一份，就要让两份清单一直保持一致 |
 
 ## Change Log
 
@@ -147,3 +147,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-BE 加两个包：`blader-humanizer` 和 `op7418-humanizer-zh` |
 | 0.2.1 | 2026-12-27 | 两个 humanizer 包已经能装 |
+| 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

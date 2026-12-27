@@ -34,7 +34,7 @@ last_verified: 2026-12-13
 
 **状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
 
-`CONVENTIONS.md` 规定 skill 的格式，`skill` 创建时要读它，但用户 2026-08-02 要求把它加进 `.gitignore`，所以它只在本机的主工作目录里有一份。
+`CONVENTIONS.md` 规定 skill 的格式，`skill` 创建时要读它。但用户 2026-08-02 要求把它加进 `.gitignore`，所以只有本机的主工作目录里有一份。
 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。
 用户 2026-12-14 决定放回（ARD-H）。README 里的链接已加回。
 
@@ -102,14 +102,14 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 **依赖：** 无
 **挡住：** 无
 
-本篇之内没有依赖。它要等 walter-worker 的 install-and-uninstall 把安装做成 plugin（那边的 Plugin packaging 任务）以后才能完成。
+这条任务在本篇之内没有依赖，但它要等 walter-worker 的 install-and-uninstall 把安装做成 plugin（那边的 Plugin packaging 任务）以后才能完成。
 
 落实 PRD-V，规则见 [design 分篇](../design/skill-factory-design-namespace.md)的 DSGN-BE 到 DSGN-BG。要改三处：
 
 - walter-worker 的 marketplace 把导入的 skill 拆成 `mattpocock-skills` 包，并让它随 `the-super-lab` 一起安装。
 - 本仓库的 pull request 30：导入的 skill 里跨包的路径改成写裸名和文件名；`check_skills.py` 把 `import-skills/` 当作这个包的根来查。
 - 本仓库的 `CONVENTIONS.md` 和 README 写明三个包和它们的前缀。
-- 装上以后：旧副本里 manifest 记着的由 walter-worker 的 `setup/uninstall.sh` 清掉，其余手工删；再把 design 的 DSGN-AA、DSGN-AB 和 test-plan 的 TST-I、TST-R 改到新的安装方式。
+- 装上以后：旧副本里，manifest 记着的那些由 walter-worker 的 `setup/uninstall.sh` 清掉，其余的手工删；再把 design 的 DSGN-AA、DSGN-AB 和 test-plan 的 TST-I、TST-R 改到新的安装方式。
 
 **Verify:** test-plan 的 TST-S 通过。
 
@@ -151,7 +151,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 落实 skill-builder 的 PRD-M 和 ARD-O（工单 cicidi/agent-job-tracker#181）：
 
-- 导入 humanizer 和 humanizer-zh，4 个旧的补上提交号。
+- 导入 humanizer 和 humanizer-zh，并给 4 个旧的补上提交号。
 - 更新脚本、`/skill-builder update` 和每周的检查。
 - walter-worker 的 marketplace 加两个包（DSGN-BH），在本仓库的改动合并以后合并。
 
@@ -184,11 +184,11 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 这七条来自 2026-08-02 的合并，以后再合并 skill 时仍然用得上。
 
-1. 每个被合并的 skill，它的核心流程在合并后都找得到。
+1. 合并以后，每个被合并的 skill 的核心流程都还找得到。
 2. 相同的步骤只出现一次，不是把几份文字并排放着。
 3. 合并后的 skill 先弄清用户要什么，再进入一个分支；每个分支单独读得懂。
 4. 不引用已经不存在的旧名字。
-5. 评审类的 skill 写明严重度，低的不讨论。
+5. 评审类的 skill 写明严重度，严重度低的不讨论。
 6. 写明什么时候用、什么时候不用。
 7. 符合 skill 的格式规则。
 
@@ -212,3 +212,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 新增 IMPL-J：导入的 skill 能更新 |
 | 0.2.1 | 2026-12-27 | IMPL-J 完成 |
+| 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

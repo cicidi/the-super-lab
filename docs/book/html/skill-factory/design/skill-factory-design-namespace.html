@@ -42,7 +42,7 @@
 <li><strong>marketplace</strong> 是一份清单文件，列出可以安装的 plugin，以及每个 plugin 从哪里取。</li>
 </ul>
 <h3 id="证据从哪里来">证据从哪里来</h3>
-<p>用户的话来自 2026-12-25 的会话 8613cccd。 Claude Code 的行为来自它的官方文档和同一天在本机做的五次试验。 两者都记在 <code>raw/research/2026-12-25-skill-namespace.md</code>，下文叫它“研究记录”。 walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 这两个都还没有合并。</p>
+<p>用户的话来自 2026-12-25 的会话 8613cccd。 Claude Code 的行为来自它的官方文档和同一天在本机做的五次试验。 两者都记在 <code>raw/research/2026-12-25-skill-namespace.md</code>，下文叫它“研究记录”。 walter-worker 一侧的做法来自它的 install-and-uninstall spec 和实现（walter-worker 的 pull request 129 和 134）。2026-12-25 时，这两个 pull request 都还没有合并。</p>
 <h3 id="用户要什么">用户要什么</h3>
 <p>用户想让 skill 的名字带上出处，原话是“这样的话我好区分哪些 skill 是我 create 的，哪些是 Claude 原生的”，以及“相当于是得有 Java 的那种 package name 一样的”。 这不是第一次提：2026-06 用户就要过“安装后名字带前缀”，后来前缀被去掉了（<a href="skill-factory-design-why-and-anatomy.html">另一个分篇的对照表</a>）。 这一次用户把它归到 skill-factory 的通用性和扩展性里，并定了四点：</p>
 <ul>
@@ -97,10 +97,10 @@
 <td>随 walter-worker 一起装</td>
 </tr>
 </tbody></table></div>
-<p>起名的默认办法有两条。 自己的包用本仓库的名字 <code>the-super-lab</code>。其中要单独安装的一部分，在后面加一个说明用途的词，例如 <code>-personal</code>。 导入的包用原仓库的所有者和仓库名，全小写，用连字符连接，所以 <code>mattpocock/skills</code> 写成 <code>mattpocock-skills</code>。 默认办法得出的名字不合法、和已有的包相同，或者来源不是 GitHub 仓库时，另起一个名字，以表里写的为准。</p>
-<p>导入的 skill 有的被改过，例如 <code>wayfinder</code>。前缀说的是它从哪里来，不是说它和原仓库一字不差。改了什么看 git 历史，原作者和出处在 <code>metadata</code> 里（<a href="skill-factory-design.html">DSGN-BB</a>）。</p>
-<p>原仓库自己也发布了一个叫 <code>mattpocock-skills</code> 的 plugin（它的 <code>.claude-plugin/plugin.json</code>，2026-12-25 是 1.3.2 版），里面有这 4 个 skill 的原版。 本仓库的包和它同名、内容不同。用户 2026-12-25 知道这一点后仍然选了这个名字。后果见入口文件的 Risks and Mitigations。</p>
-<p>plugin 的根不能随便选。根是仓库根的 plugin 一定会带上 <code>skills/</code> 里的全部 skill，清单里的 <code>skills</code> 字段只能再加目录，不能去掉它（研究记录的试验四）。 所以只有 <code>the-super-lab</code> 以仓库根为根，其余的包以自己的目录为根。几个导入的包共用 <code>import-skills/</code>，各自列出自己的 skill 文件夹。</p>
+<p>起名的默认办法有两条。 自己的包用本仓库的名字 <code>the-super-lab</code>。其中要单独安装的那部分，在包名后面再加一个说明用途的词，例如 <code>-personal</code>。 导入的包用原仓库的所有者和仓库名，全小写，用连字符连接，所以 <code>mattpocock/skills</code> 写成 <code>mattpocock-skills</code>。 默认办法得出的名字不合法、和已有的包相同，或者来源不是 GitHub 仓库时，另起一个名字，以表里写的为准。</p>
+<p>导入的 skill 有的被改过，例如 <code>wayfinder</code>。前缀说明它从哪里来，不表示它和原仓库一字不差。改了什么可以看 git 历史，原作者和出处在 <code>metadata</code> 里（<a href="skill-factory-design.html">DSGN-BB</a>）。</p>
+<p>原仓库自己也发布了一个叫 <code>mattpocock-skills</code> 的 plugin（它的 <code>.claude-plugin/plugin.json</code>，2026-12-25 是 1.3.2 版），里面有这 4 个 skill 的原版。 本仓库的包和它同名，但内容不同。用户 2026-12-25 知道这一点后，仍然选了这个名字。后果见入口文件的 Risks and Mitigations。</p>
+<p>plugin 的根不能随便选。一个 plugin 如果以仓库根为根，就一定会带上 <code>skills/</code> 里的全部 skill；清单里的 <code>skills</code> 字段只能再加目录，不能去掉这个目录（研究记录的试验四）。 所以只有 <code>the-super-lab</code> 以仓库根为根，其余的包以自己的目录为根。几个导入的包共用 <code>import-skills/</code>，各自列出自己的 skill 文件夹。</p>
 <p><strong id="DSGN-BF"><a id="dsgn-bf"></a><a class="id-ref" href="#DSGN-BF">DSGN-BF</a> 每个工具怎么体现包。</strong></p>
 <div class="table-wrap"><table><thead><tr>
 <th>工具</th>
@@ -123,10 +123,10 @@
 <td>裸名</td>
 </tr>
 </tbody></table></div>
-<p>在 Claude Code 里裸名仍然能用。用户输入 <code>/spec-write</code>，或者模型用裸名调用，都会找到带前缀的那个 skill，只要没有别的命令用同一个名字（研究记录的试验二和试验五）。 Claude Code 的文档没有说 <code>name</code> 字段里可以写冒号，本仓库的命名规则（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a>）也只允许小写字母、数字和连字符，所以前缀不写进源文件。 OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有查。</p>
+<p>在 Claude Code 里裸名仍然能用。只要没有别的命令用同一个名字，用户输入 <code>/spec-write</code>，或者模型用裸名调用，都会找到带前缀的那个 skill（研究记录的试验二和试验五）。 Claude Code 的文档没有说 <code>name</code> 字段里可以写冒号，本仓库的命名规则（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-F">PRD-F</a>）也只允许小写字母、数字和连字符，所以前缀不写进源文件。 OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有查。</p>
 <p><strong id="DSGN-BG"><a id="dsgn-bg"></a><a class="id-ref" href="#DSGN-BG">DSGN-BG</a> skill 之间用裸名互相引用，不用路径跨包。</strong> <code>SKILL.md</code> 和文档里提到另一个 skill 时只写裸名，例如 <code>/spec-write</code>，不写前缀。带前缀的写法只在 Claude Code 里成立，写进去就破坏了 <a class="id-ref" href="#DSGN-BD">DSGN-BD</a>。 现在没有脚本挡住带前缀的写法：<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 的 <code>skill-ref</code> 检查只认 <code>/裸名</code>。这一条靠约定。</p>
-<p>裸名在一台机器上必须只指向一个 skill。<code>check_skills.py</code> 的 <code>duplicate</code> 检查在查全部 skill 时保证三个目录里没有重名（提交前的钩子只查改到的 skill，不查这一项）。和 walter-worker 不重名由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Q">TST-Q</a> 看。</p>
-<p><code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包互相调用：<code>spec-write</code> 调用 <code>wayfinder</code>，<code>wayfinder</code> 又调用 <code>research</code> 和 <code>spec-ticket</code>。 所以这两个包必须同时在，办法是都作为 walter-worker 这个 plugin 的依赖一起安装、一起卸载。个人包可以调用它们，反过来不行，因为个人包不一定装了。</p>
+<p>裸名在一台机器上必须只指向一个 skill。<code>check_skills.py</code> 的 <code>duplicate</code> 检查在查全部 skill 时保证三个目录里没有重名（提交前的钩子只查改到的 skill，不查这一项）。和 walter-worker 不重名这一点，由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Q">TST-Q</a> 检查。</p>
+<p><code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包互相调用：<code>spec-write</code> 调用 <code>wayfinder</code>，<code>wayfinder</code> 又调用 <code>research</code> 和 <code>spec-ticket</code>。 所以这两个包必须同时装着，办法是把它们都作为 walter-worker 这个 plugin 的依赖，一起安装、一起卸载。个人包可以调用它们，它们不能调用个人包，因为个人包不一定装了。</p>
 <p>Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到另一个包的文件。 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“<code>spec-organize</code> 的 <code>SPEC-STANDARD.md</code>”。 同一个包里跨 skill 的路径写成 <code>${CLAUDE_PLUGIN_ROOT}/&lt;从包的根算起的路径&gt;</code>，这是本仓库 pull request 30 的做法（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。<code>check_skills.py</code> 查这样的路径存不存在，也查相对链接有没有指到 skill 文件夹外面。</p>
 <p><strong id="DSGN-BH"><a id="dsgn-bh"></a><a class="id-ref" href="#DSGN-BH">DSGN-BH</a> 加一个包要改三处。</strong></p>
 <ol>
@@ -135,7 +135,7 @@
 <li>在 walter-worker 的 marketplace 里加一个 plugin，根是 <code>import-skills/</code>，并列出这个包的 skill 文件夹。</li>
 </ol>
 <p>以 <code>import-skills/</code> 为根的 plugin 可以逐个列出自己的 skill 文件夹（研究记录的试验三），所以两个导入包可以共用这一个目录。 两个来源有同名的 skill 时不能都导入，因为裸名只能指向一个。这种情况还没有遇到，遇到时由用户决定导入哪一个。 这套做法只为用户自己设计。别人往里加自己的包、两个人的包名相撞怎么办，都不在范围内（用户 2026-12-25）。</p>
-<p><strong id="DSGN-BI"><a id="dsgn-bi"></a><a class="id-ref" href="#DSGN-BI">DSGN-BI</a> 包名定了就不轻易改。</strong> 包名一旦在用，就会出现在调用记录、笔记和别的仓库的清单里。改包名会让这些地方全部失效，所以改包名要先有一条新的决策，并在同一次改动里找出所有写着旧名字的地方。</p>
+<p><strong id="DSGN-BI"><a id="dsgn-bi"></a><a class="id-ref" href="#DSGN-BI">DSGN-BI</a> 包名定了就不轻易改。</strong> 包名一旦用起来，就会出现在调用记录、笔记和别的仓库的清单里。改包名会让这些地方全部失效，所以改包名要先有一条新的决策，并在同一次改动里找出所有写着旧名字的地方。</p>
 <h3 id="现在做到哪里">现在做到哪里</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>规则</th>
@@ -206,7 +206,7 @@
 </tr>
 <tr>
 <td>在本仓库再放一份 marketplace</td>
-<td>walter-worker 已经定了只用一个 marketplace（它的 install-and-uninstall <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）。再放一份，两份清单要一直保持一致</td>
+<td>walter-worker 已经定了只用一个 marketplace（它的 install-and-uninstall <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）。再放一份，就要让两份清单一直保持一致</td>
 </tr>
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
@@ -249,6 +249,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>两个 humanizer 包已经能装</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

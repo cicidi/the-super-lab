@@ -105,15 +105,15 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 **DSGN-J 正文章节。**
 `CONVENTIONS.md` 的 Body Structure 一节规定了正文章节，必备的是标题加概述、`## When to Use`、`## When NOT to Use`、`## Process`。
 有 9 个 skill 至少缺一个必备章节。
-4 个是导入的（domain-modeling、implement、prototype、wayfinder），它们把什么时候用写进了 `metadata`，而不是正文章节。
+4 个是导入的（domain-modeling、implement、prototype、wayfinder），它们把“什么时候用”写进了 `metadata`，没有写成正文章节。
 [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) 说导入时要补齐，但这 4 个没有补。
 `spec-ingest` 和 `spec-ticket` 也是这样，另外 3 个是 `personal-skills/` 下的 `luma-event-scout`、`video-production-pip-style` 和 `create-video-workflow`。
-禁止的写法（如正文里写 Changelog、TBD 占位）也在 `CONVENTIONS.md` 的 Prohibited 一节。
+禁止的写法（如正文里写 Changelog、TBD 占位）也写在 `CONVENTIONS.md` 的 Prohibited 一节。
 
 **DSGN-K 附属文件。**
 一个 skill 可以在 `SKILL.md` 旁边放别的文件，例如 `import-skills/domain-modeling/ADR-FORMAT.md`、`personal-skills/pic-to-txt/ocr.py`、`skills/spec-review/tests/`。
 一个 skill 有几种做法时，`SKILL.md` 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。`research` 就是这样，有 6 份（[research 的 ARD-O](../features/research/decision-history/research-decision-history.md)）。
-在 Claude Code 里整个包连同子目录一起拷进缓存，附属文件和 `tests/` 都跟着走；另外两个工具链接的是整个文件夹（[DSGN-AA](skill-factory-design-verify-upgrade.md)）。
+Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tests/` 也都在里面；另外两个工具链接的是整个文件夹（[DSGN-AA](skill-factory-design-verify-upgrade.md)）。
 
 **DSGN-L 命名。**
 名字用 kebab-case，即全小写、用连字符连接，格式是"动词-对象"或"领域-动作"（`CONVENTIONS.md` 的 Skill Naming 一节）。
@@ -133,7 +133,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 Claude Code 把每个包拷进自己的 plugin 缓存，名字带包名前缀（[命名空间分篇](skill-factory-design-namespace.md)）。
 OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链接（symlink），用裸名。
 细节见 [DSGN-AA](skill-factory-design-verify-upgrade.md)。旧的 `setup/install.sh` 已在 walter-worker 的合并提交 `a443159` 里删除。
-不要直接改装出去的副本：Claude Code 的缓存更新时会换掉；另外两个工具的链接指向 `~/.coworker/src/` 里的克隆，改了它会挡住下一次更新。
+不要直接改装出去的副本：Claude Code 更新时会换掉缓存里的副本；另外两个工具的链接指向 `~/.coworker/src/` 里的克隆，改了这个克隆会挡住下一次更新。
 改名或删除以后旧副本怎么消失，见 [DSGN-AB](skill-factory-design-verify-upgrade.md)。
 
 **DSGN-O 列出。**
@@ -164,3 +164,4 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 | — | 2026-12-25 | `/skill` 改写成 `/skill-builder`，链接跟着改（ARD-K） |
 | — | 2026-12-26 | 加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
