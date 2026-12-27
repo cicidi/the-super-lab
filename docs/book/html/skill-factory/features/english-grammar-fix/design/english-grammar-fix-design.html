@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="english-grammar-fix--英文语法修正">english-grammar-fix — 英文语法修正</h2>
-<p>本篇说明 <code>english-grammar-fix</code> 这个 skill 现在怎么工作。 源文件：<code>skills/english-grammar-fix/SKILL.md</code>（commit cca25cd 定稿，40a10e4 改了 audience 字段，93d4a4a 移到现在的位置）。 本 skill 已于 2026-12-26 移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>），下文记的是移除前的样子；没有取代者，下面的未决问题不再处理。</p>
+<p>本篇说明 <code>english-grammar-fix</code> 这个 skill 现在怎么工作。 源文件：<code>skills/english-grammar-fix/SKILL.md</code>（commit cca25cd 定稿，40a10e4 改了 audience 字段，93d4a4a 移到现在的位置）。 本 skill 已于 2026-12-26 移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>），下文记的是移除前的样子。没有别的 skill 取代它，下面的未决问题也不再处理。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p>用户英语不是母语。AI 写的英文出现主谓不一致、冠词用错这类小错时，用户不一定看得出来（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-A">PRD-A</a>）。 这些文字会进入 commit 历史、PR 和文档，被别人读到（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-E">PRD-E</a>）。</p>
 <h3 id="solution">Solution</h3>
@@ -45,12 +45,12 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>整个 skill 只有一份 70 行的 SKILL.md，没有脚本、测试或 hook。 frontmatter 的 compatibility 写了 claude-code、opencode、gemini 三个工具。 触发词有三个：english-grammar-fix、fix grammar、correct english（frontmatter 的 triggers）。 audience 字段在 2026-08-02 从 ai-coworker 改为 walter-worker（commit 40a10e4）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 扫描。</strong> 读目标文字，找出语法、风格和措辞问题（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-A">PRD-A</a>）。 目标是 AI 写的英文；用户自己写的，只在用户指明那段文字时才改，规则相同（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 扫描。</strong> 读目标文字，找出语法、风格和措辞问题（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-A">PRD-A</a>）。 目标是 AI 写的英文；用户自己写的英文，只在用户指明那段文字时才改，规则相同（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 分类。</strong> 每个问题归入两类之一：语法类直接改，不提示；风格类用斜体标出，等用户审阅（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 修改。</strong> 修正直接写在原位置；小错的修正版替换原文，不加说明（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-B">PRD-B</a>）。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 审阅。</strong> 风格改动和原文并排显示，用户逐条接受或拒绝（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-B">PRD-B</a>）。 接受的，改动替换原文；拒绝的，或者用户没有回答的，原文不动。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 审阅。</strong> 风格改动和原文并排显示，用户逐条接受或拒绝（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-B">PRD-B</a>）。 用户接受的改动替换原文；用户拒绝或没有回答的，原文不动。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 语法检查项。</strong> 主谓一致、冠词 a 和 an、同一句内时态一致、单复数一致（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-A">PRD-A</a>）。 还查技术写作里常混的词：it&#x27;s 和 its、affect 和 effect、关系从句里的 which 和 that。 Oxford comma 指列举三项以上时 and 前面的逗号，统一加上。 which 和 that、Oxford comma 算风格类，先给用户看，因为原文不算错（<a class="id-ref" href="#QUES-D">QUES-D</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> commit message 规则。</strong> 用祈使语气，用 Conventional Commits 格式，标题不超过 72 个字符（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-D">PRD-D</a>）。 项目或它的 commit skill 另有规定时，以那边为准（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> commit message 规则。</strong> 用祈使语气，用 Conventional Commits 格式，标题不超过 72 个字符（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-D">PRD-D</a>）。 项目或它的 commit skill 另有规定时，以那边的规定为准（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不改的内容。</strong> 技术术语、变量名和函数名、故意简短的注释、正确但口语化的表达（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 触发方式。</strong> 只在用户点名调用或说出触发词时运行；仓库里没有自动调用它的 hook（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-E">PRD-E</a>）。 description 也写明只能手动调用（<a class="id-ref" href="../decision-history/english-grammar-fix-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 名字。</strong> 目录名、name 字段和第一个触发词都是 english-grammar-fix，与用途一致（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-F">PRD-F</a>）。</p>
@@ -157,7 +157,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <code>skills/english-grammar-fix/SKILL.md</code>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>所有改动都落在 git 跟踪的 <code>skills/english-grammar-fix/SKILL.md</code>，用 <code>git revert</code> 即可撤回。 已安装的副本不会马上同步，要等改动合并进 master，再更新安装。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -203,6 +203,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

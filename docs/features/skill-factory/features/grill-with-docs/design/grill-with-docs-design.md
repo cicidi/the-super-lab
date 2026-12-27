@@ -26,7 +26,7 @@ wayfinder 的 interview（访谈）接口需要一个默认实现来做这件事
 ## User Stories
 
 - 作为开发者，我说"grill with docs"或"sharpen plan"，agent 就开始逐个追问我的计划。
-- 作为用 wayfinder 的开发者，定目的地时自动用上这套访谈，不用另外配置。
+- 作为用 wayfinder 的开发者，我定目的地时会自动用上这套访谈，不用另外配置。
 
 ## Implementation Decisions
 
@@ -60,7 +60,7 @@ wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回
 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 ARD-A）。
 
 **DSGN-H 安装目标。** `compatibility` 写的是 `claude-code,opencode`（PRD-E）。
-2026-11-24 那时旧安装脚本的清单记着它装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
+2026-11-24 那时，旧安装脚本的清单里记着本 skill 装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
 那时装好的 `SKILL.md` 与仓库版本逐字相同（2026-11-24 比对）。
 
 **DSGN-I 与上游的差异。** 上游现在的正文是"Call the Skill tool twice, for "grilling" and "domain-modeling"."（2026-11-24 查看）。
@@ -129,3 +129,4 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 | — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | — | 2026-12-25 | QUES-A、QUES-B、QUES-D、QUES-E 已定，QUES-C 留着。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

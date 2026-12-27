@@ -70,7 +70,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 ### ARD-F
 
-理由：agent 分析 self-heal 从没被调用，是因为没有触发机制：Claude Code 不会自己按关键词调用 skill（PRD-H）。
+理由：agent 分析后认为，self-heal 从没被调用，是因为没有触发机制：Claude Code 不会自己按关键词调用 skill（PRD-H）。
 用户随后定下：触发时检查 hook，hook 全局装在两个 IDE，数据存项目级（PRD-G）。
 被否决的方案：在 CLAUDE.md 加规则让 AI 每轮自查有没有被纠正（agent 当时给的第二个方案）。
 出处：ses_1417bab9（2026-06-23）；walter-worker 5138ea3、45e9edf。合并后曾没有检查 hook 的步骤，2026-11-24 加回，见 ARD-M。
@@ -106,7 +106,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 ### ARD-L
 
-理由：写死 `cicidi/walter-worker`，别的仓库的问题会提错地方（PRD-F）。改为先检测当前仓库，再请用户确认。
+理由：原来写死 `cicidi/walter-worker`，别的仓库的问题会提错地方（PRD-F）。改为先检测当前仓库，再请用户确认。
 被否决的方案：继续写死一个仓库；不经确认直接提交。出处：用户 2026-11-24 审阅回复；walter-worker 6511f37。
 
 ### ARD-M
@@ -137,3 +137,4 @@ Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Rep
 | — | 2026-12-12 | 加 ARD-O：Hunt 并进 research |
 | — | 2026-12-12 | spec-review 后：ARD-A、ARD-K 各加一行后来的修改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

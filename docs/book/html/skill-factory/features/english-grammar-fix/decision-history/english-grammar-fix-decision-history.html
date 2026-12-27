@@ -85,7 +85,7 @@
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：UNKNOWN。用户只说了&quot;self-patch 改名english-grammar-fix&quot;（ses_1417bab9，2026-06-23 23:26）。 当时同一会话生成的 README 把 self-patch 写成&quot;Auto-generate patches&quot;，旧名字容易被读错（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-F">PRD-F</a>）。 被否决的方案：保留 self-patch。 出处：skill-factory commit 7226d53、c329159；walter-worker commit be857b4。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
-<p>理由：用户问&quot;这些命名合理吗&quot;，要 agent 给不合理的推荐&quot;好记的&quot;名字（ses_1417bab9，2026-06-23 22:07）。 agent 的方案把 coworker-meta-auto-patches 归入 self-* 一组，叫 self-patch；用户回复&quot;可以&quot;（同一会话 22:08）。 被否决的方案：保留 auto-patches 或带前缀的旧名。出处：commit 3395648。约一小时后被 <a class="id-ref" href="#ARD-C">ARD-C</a> 取代。</p>
+<p>理由：用户问&quot;这些命名合理吗&quot;，要求 agent 给不合理的命名推荐&quot;好记的&quot;名字（ses_1417bab9，2026-06-23 22:07）。 agent 的方案把 coworker-meta-auto-patches 归入 self-* 一组，叫 self-patch；用户回复&quot;可以&quot;（同一会话 22:08）。 被否决的方案：保留 auto-patches 或带前缀的旧名。出处：commit 3395648。约一小时后被 <a class="id-ref" href="#ARD-C">ARD-C</a> 取代。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：UNKNOWN。规则在 2026-03-30 的首版里就有（walter-worker commit c3f771f 的 How It Works 一节）。 被否决的方案：UNKNOWN。同一提交的蓝图写&quot;Minor in italics&quot;，与 SKILL.md 的&quot;语法静默改&quot;不一致（<a class="id-ref" href="../prd/english-grammar-fix-prd.html#PRD-B">PRD-B</a>）。 2026-06-24 的 cca25cd 把这条拆成分类和审阅两步，规则没变（<a class="id-ref" href="#ARD-B">ARD-B</a>）。出处：c3f771f；cca25cd。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
@@ -110,6 +110,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -61,19 +61,19 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 2026-11-24 起，SKILL.md 先用 `/matt-code-review`，没装再用通用的 `/code-review`（ARD-G）。
 
 **PRD-F 先判断改动类型，再决定改不改 spec。** 行为改动指外部能看到的行为变了；实现改动指重构、改名、内部优化、换框架。
-前者要改 spec，后者不用（commit f67df5b，2026-09-25）。
+行为改动要改 spec，实现改动不用（commit f67df5b，2026-09-25）。
 这一节加在会话 631b8662 里：用户用"skill edit doc-organize"贴入一份长文（2026-09-25 08:58）。贴入原文没有保留，用户原话属于 UNKNOWN。
 
 **PRD-G 代码和 spec 冲突时，先报告再问。** 不悄悄改任何一边；先列出两边的证据，再问用户（commit f67df5b）。
 出处同 PRD-F，用户原话属于 UNKNOWN。
 
-**PRD-H ticket 的状态跟着工作走。** 开工前认领 ticket，做完标成完成，提前停下留交接，让下一个会话从 tracker 看出做到哪（commit f1ceaf5、4d23576）。
+**PRD-H ticket 的状态跟着工作走。** 开工前认领 ticket，做完标成完成，提前停下时留下交接，让下一个会话能从 tracker 看出做到了哪里（commit f1ceaf5、4d23576）。
 用户原话属于 UNKNOWN：f1ceaf5 的提交说明只留了一个会话链接，要问 cicidi 当时是怎么提的。设计见 DSGN-J。
 
 ## Out of Scope
 
 spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。
-这条写在 SKILL.md 的 `when_not_to_use` 字段，由导入时写入（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。
+这条范围写在 SKILL.md 的 `when_not_to_use` 字段里，是导入时写入的（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。
 
 ## Resources Needed
 
@@ -90,3 +90,4 @@ spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 res
 | — | 2026-12-12 | grill-with-docs 并入 research 后改掉把它当现状的句子（find-unknowns 的 IMPL-F） |
 | — | 2026-12-25 | 加 PRD-H：ticket 的状态跟着工作走（commit f1ceaf5、4d23576）；资源一节加 spec-ticket 和 tracker |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

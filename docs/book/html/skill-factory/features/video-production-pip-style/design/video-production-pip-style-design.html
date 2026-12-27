@@ -45,8 +45,8 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>本 skill 只有文字指南，没有脚本，也不调用任何工具（decision-history 的 <a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 指南里的比例和位置数字全部来自一支样例视频的分析（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。 详细的逐帧统计不在本仓库，而在一个私有视频项目的 <code>docs/superpowers/specs/2026-07-18-andrei-jikh-style-analysis.md</code>（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 何时使用。</strong> 适合需要大量引用图片、片段、文章和数据，又要讲话人一直在画面里的观点分析类视频（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 纯口播、录屏教程、几乎不剪辑的视频不适用。触发词包括&quot;pip video production&quot;和&quot;视频制作风格&quot;。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 风格基准。</strong> 样例时长 30 分 47 秒。2026-12-27 从它的 YouTube 缩略图逐张看了 186 帧（每 10 秒一帧，320x180，<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 何时使用。</strong> 适合观点分析类视频：需要大量引用图片、片段、文章和数据，又要讲话人一直在画面里（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 纯口播、录屏教程、几乎不剪辑的视频不适用。触发词包括&quot;pip video production&quot;和&quot;视频制作风格&quot;。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 风格基准。</strong> 样例时长 30 分 47 秒。2026-12-27 逐张看了它的 YouTube 缩略图，共 186 帧（每 10 秒一帧，320x180，<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>画面</th>
 <th>帧数</th>
@@ -78,13 +78,13 @@
 <td>1%</td>
 </tr>
 </tbody></table></div>
-<p>一段的长度（中位数）：讲话和 PiP 各约 30 秒，片段约 20 秒。PiP 的位置和大小用 2026-11-24 量的数（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>）。</p>
+<p>一段的长度（中位数）：讲话和 PiP 各约 30 秒，片段约 20 秒。PiP 的位置和大小用 2026-11-24 量出的数字（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 设备与背景。</strong> 设备分最低和推荐两档，最低档是 1080p 摄像头、纯色背景、两盏柔光灯和领夹麦。 背景给三个方案（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。最接近样例的是真实房间：背景虚化，有架子、植物和一盏暖灯（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。 方案 A 是素色背景布，最省事。方案 B 是绿幕，后期换成虚化的房间、浅灰渐变或品牌色。 样例里的浅灰色是文章和图表的底板，不是墙。 如果想以绿色作为品牌色，SKILL.md 建议换成饱和度约 30% 的绿色渐变，而不是直接留着抠像用的绿。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> PiP spec 与用法。</strong> PiP 是圆形，直径约占画面宽 22%，放在引用画面空着的地方，多数在左侧居中，可加细白边（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>）。 一张场景表规定用哪种画面：讲观点、回应素材、解释名词、换段和结尾用全屏讲话；放标题、文章、网站和图表时用 PiP；别人说话的视频片段放全屏，不放讲话人（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 五个制作阶段。</strong> 第一阶段写稿，用 <code>[FULL]</code>（全屏讲话）、<code>[PIP]</code>（画中画）和 <code>[CLIP]</code>（全屏片段）标记每次换画面，三者约占 50%、30%、20%，每 10 到 30 秒换一个新画面（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>，<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 第二阶段先把整篇稿当口播录完。第三阶段按稿件分段收集截图、图表和视频片段。 第四阶段在 DaVinci Resolve 里剪：引用素材放下层轨道，讲话人放上层轨道，用 Resolve 21 自带的 Picture in Picture 效果做成圆形，默认放左侧居中（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。 讲话人缩小时用约半秒的关键帧动画，引用之间直接硬切；下一个片段用 Paste Attributes 复用同一套设置。 第五阶段调音频和画面：人声峰值 -6 到 -3 dBFS，成片约 -14 LUFS，背景音乐比人声低约 25 dB 并在说话时自动压低。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 引用来源标注。</strong> 每个引用都要在素材下方、不碰圆形小窗的地方加一行小字，格式是&quot;Source: 刊物名 — 日期&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 白字配半透明黑底，随引用淡入，显示时长和引用相同。这是本 skill 自己的规则，样例多半只留文章署名或电视台标。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 五个制作阶段。</strong> 第一阶段写稿，用 <code>[FULL]</code>（全屏讲话）、<code>[PIP]</code>（画中画）和 <code>[CLIP]</code>（全屏片段）标出每次换画面的地方，三者约占 50%、30%、20%，每 10 到 30 秒换一个新画面（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>，<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 第二阶段先把整篇稿当口播录完。第三阶段按稿件分段收集截图、图表和视频片段。 第四阶段在 DaVinci Resolve 里剪：引用素材放下层轨道，讲话人放上层轨道，用 Resolve 21 自带的 Picture in Picture 效果做成圆形，默认放左侧居中（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。 讲话人缩小时用约半秒的关键帧动画，引用之间直接硬切；下一个片段用 Paste Attributes 复用同一套设置。 第五阶段调音频和画面：人声峰值 -6 到 -3 dBFS，成片约 -14 LUFS，背景音乐比人声低约 25 dB 并在说话时自动压低。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 引用来源标注。</strong> 每个引用都要在素材下方、不碰圆形小窗的地方加一行小字，格式是&quot;Source: 刊物名 — 日期&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>）。 白字配半透明黑底，随引用淡入，显示时长和引用相同。这是本 skill 自己的规则，样例多半只留下文章署名或电视台标。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 分镜模板。</strong> 开头 1 分 40 秒照样例的顺序：钩子、片段、讲话、片段、讲话、两个标题、讲话。 正文按&quot;讲话、标题或图表、讲话、别人的片段&quot;循环，每段 10 到 40 秒（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。结尾一分钟全部用全屏讲话（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 检查清单与完成标准。</strong> 清单分前期、拍摄、后期三段（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 完成标准有六条：每个 <code>[PIP]</code> 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，导出文件按导出的分辨率（1080p 或 4K）能正常播放，时长和稿件相符。 有一条不满足时，回到做它的那一步改好，重新导出，再从第一条查起；时长不符时由用户决定剪短还是接受。 SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分钟才一个引用。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 检查清单与完成标准。</strong> 清单分前期、拍摄、后期三段（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 完成标准有六条：每个 <code>[PIP]</code> 段都做了 PiP，每个引用都有来源标注，缩放动画平滑，音频干净，导出文件按导出的分辨率（1080p 或 4K）能正常播放，时长和稿件相符。 有一条不满足时，回到对应的那一步改好，重新导出，再从第一条查起；时长不符时，由用户决定剪短还是接受。 SKILL.md 还列了反模式，例如 PiP 框过大、没有来源标注、一分钟才一个引用。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 相关 skill。</strong> 研究和写稿交给 youtube-research-pipeline，图片转文字交给 <a href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt</a>，文档整理交给 spec-write（SKILL.md 的 Companion Resources；<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-G">ARD-G</a>）。 把研究文档做成视频的完整流程见 <a href="../../create-video-workflow/design/create-video-workflow-design.html">create-video-workflow</a>，音频转文字见 <a href="../../transcribe-audio/design/transcribe-audio-design.html">transcribe-audio</a>。 本 skill 没有被这两个兄弟 skill 引用，也不引用它们。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 和用户原意的差距。</strong> 用户要的是&quot;能把我的视频做成他这种类型&quot;（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>），当前 skill 只告诉人怎么做，不处理视频文件，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。 SKILL.md 的 Background Tips 一节直接引用了用户当时的提问，是写给那一次对话的回答（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="flow">Flow</h3>
@@ -433,7 +433,7 @@ flowchart TD
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/video-production-pip-style-prd.html">PRD</a>，决策见 <a href="../decision-history/video-production-pip-style-decision-history.html">decision-history</a>。 skill-factory 整体设计见 <a href="../../../design/skill-factory-design.html">parent design</a>。 逐帧统计、背景色值和转场时间线，见一个私有视频项目里的分析报告（commit 56b2585）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>只用绿幕：没有采用；首推真实房间，素色背景和绿幕备选（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。 用脚本自动合成 PiP：对话里没有讨论，当前是手工指南（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 参考多支视频取平均：对话里没有讨论，当前只用一支样例（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。</p>
+<p>只用绿幕：没有采用；首推真实房间，素色背景和绿幕作为备选（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）。 用脚本自动合成 PiP：对话里没有讨论，当前是手工指南（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-D">ARD-D</a>）。 参考多支视频取平均：对话里没有讨论，当前只用一支样例（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>所有数字来自一支视频，换一位博主或换一期节目，比例可能不同。 SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别人用时会觉得突兀。 指南绑定 DaVinci Resolve，用其他剪辑软件的人要自己换算参数。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -527,7 +527,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/video-production-pip-style/SKILL.md"><code>personal-skills/video-production-pip-style/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../personal-skills/video-production-pip-style/SKILL.md"><code>personal-skills/video-production-pip-style/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 已安装的副本不会马上同步，要等改动合并进 master，再更新安装。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -588,6 +588,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-G">DSGN-G</a> 和五张图：画面占比、背景、分镜按重新数过的样例改；PiP 步骤按官方手册改（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

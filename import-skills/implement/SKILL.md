@@ -106,7 +106,9 @@ results"). Marks are the one edit of the spec made without /spec-write.
   `Status: done 2026-12-26 (a1b2c3d)`.
   A checker rejects a line where the date is missing or stands inside the brackets.
 - **After the final test run**, write the result of each `TST-*` case the run
-  covered, a failure too. /auto-tdd has written those it ran itself. Never write
+  covered, a failure too, with the date: `pass 2026-12-26`, or
+  `fail 2026-12-26: <reason>`. The checker rejects one without it.
+  /auto-tdd has written those it ran itself. Never write
   a result for a case that was not run. A case whose behavior you changed goes
   back to `not run` until it is run again; a case that now fails sets
   its task back to `in progress`.

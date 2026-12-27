@@ -38,9 +38,9 @@ opencode 会话按 ses_ 前缀引用（本机 opencode.db）；Claude Code 会�
 
 理由：8 月 1 日起用户只要显示文件夹路径（ARD-C、PRD-K），SKILL.md 没跟上；照旧版执行会覆盖本机配置（design 的 QUES-C）。
 写入前备份并征得同意，依据是用户 8 月 1 日"需要给用户提示确定才能安装"（PRD-L，QUES-D）。
-被否决的方案：删掉本 skill；把五字段版留作选项；按 7 月 13 日从 CLAUDE.local.md 读 feature（ARD-D，已被 ARD-C 取代）。
+被否决的方案：删掉本 skill；把五字段版留作选项；按 7 月 13 日的要求从 CLAUDE.local.md 读 feature（ARD-D，已被 ARD-C 取代）。
 出处：用户 2026-11-24 审阅回复"update but keep the skill"。状态栏段落和脚本照抄本机 `~/.tmux.conf` 与 `status_info.sh`。
-本机配置同 computer-config commit eeba774 的 tmux-config spec。When NOT to Use 里的 tmux-setup 引用一并删掉（QUES-E）。
+本机配置和 computer-config commit eeba774 的 tmux-config spec 一致。When NOT to Use 里的 tmux-setup 引用一并删掉（QUES-E）。
 
 ### ARD-A
 
@@ -99,7 +99,7 @@ computer-config 的 tmux-config spec（commit eeba774）也写明右侧只显示
 ### ARD-J
 
 理由：用户在 git 项目里却看不到分支，问"为什么不限时master"（ses_1500d37d，2026-06-09）（PRD-B）。
-原因是 tmux 执行状态栏命令时不在窗格目录下。agent 改写成脚本，先读 `pane_current_path` 再进去跑 git。
+原因是 tmux 执行状态栏命令时不在窗格目录下。agent 把它改写成脚本，先读 `pane_current_path`，再进入那个目录跑 git。
 被否决的方案：在 `~/.tmux.conf` 里直接内联 git 命令。出处：同一会话；7 月 1 日的 `status_info.sh` 沿用这个做法（commit 5cc3d4b）。
 
 ### ARD-K
@@ -121,3 +121,4 @@ parent design 的"已不存在"表把 tmux-setup 列为已不存在的 skill，�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 tmux-status-bar 的决策 |
 | — | 2026-11-24 | 加 ARD-M：SKILL.md 照抄本机单行路径状态栏，写前备份并确认；ARD-A、G 到 K 被取代 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

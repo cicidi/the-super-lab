@@ -61,7 +61,7 @@ agent 问放在哪里、用什么触发词，用户选了 personal-skills 和"cu
 
 **PRD-I 在 worktree 里显示 worktree 名。** 用户要求"还要显示 worktree: {name} 放在project 下一个"（ses_0dc6469a，2026-07-02）。
 worktree 指同一个 git 仓库在另一个目录里检出另一个分支。
-这项只写进了 walter-worker 的脚本（commit 579ad50、9edd66d），SKILL.md 没有。
+这项只写进了 walter-worker 的脚本（commit 579ad50、9edd66d），SKILL.md 里没有。
 
 **PRD-J 显示 AI 会话信息，可分两行。** 用户要加上 Build/Plan 模式、模型、effort、ctx 百分比、cost 和当前路径（ses_0a12a0e1，2026-07-13）。
 放不下就"go next line"，所有值动态刷新；随后又要了颜色和 emoji（同一会话；walter-worker commit 87f4413）。
@@ -90,3 +90,4 @@ SKILL.md 没有这些内容。
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 tmux-status-bar 的 PRD |
 | — | 2026-11-24 | 按 ARD-M 更新 Overview、PRD-D、PRD-K、PRD-L 和 Resources Needed 的现状描述 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

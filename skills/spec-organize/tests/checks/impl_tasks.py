@@ -11,7 +11,9 @@ from checks.frontmatter import Finding, _parse_frontmatter, without_fences
 
 _DONE = re.compile(r"Done when|Verify:|完成标准")
 # No `\b`: `IMPL-K的…` (CJK right after the id) must still match.
-_IMPL_ID = re.compile(r"IMPL-[A-Z]+(?![A-Z])")
+_IMPL_ID = re.compile(r"IMPL-[A-Z]+(?:-[A-Z]+)?(?![A-Z])")
+# `###` too: spec-ticket opens a ticket for it, and the dashboard counts it.
+_TASK = re.compile(r"(?m)^(#{2,3}) +\**(IMPL-[A-Z]+(?:-[A-Z]+)?)\b")
 _DEPS_LABEL = r"(?:依赖|Depends on)\s*[：:]"
 _BLOCKS_LABEL = r"(?:挡住|Blocks)\s*[：:]"
 _DEPS = re.compile(rf"{_DEPS_LABEL}(.*?)(?={_BLOCKS_LABEL}|$)", re.MULTILINE)
@@ -45,15 +47,17 @@ def check_impl_tasks(path: Path, text: str | None = None) -> list[Finding]:
     fm = _parse_frontmatter(raw)
     if not fm or fm.get("type") != "impl-plan":
         return []
-    parts = re.split(r"(?m)^## (IMPL-[A-Z]+)\b", without_fences(raw))
+    plan = without_fences(raw)
+    heads = list(_TASK.finditer(plan))
     findings: list[Finding] = []
     tasks: dict[str, str] = {}
-    for i in range(1, len(parts), 2):
-        ident, body = parts[i], parts[i + 1] if i + 1 < len(parts) else ""
+    for head, after in zip(heads, [*heads[1:], None]):
+        ident = head[2]
+        body = plan[head.end():after.start() if after else len(plan)]
         if ident in tasks:
             findings.append(Finding("impl_tasks", str(path), f"{ident} is used for more than one task"))
-        tasks[ident] = re.split(r"(?m)^## ", body, maxsplit=1)[0]
-        if not _DONE.search(body):
+        tasks[ident] = re.split(rf"(?m)^#{{1,{len(head[1])}}} ", body, maxsplit=1)[0]
+        if not _DONE.search(tasks[ident]):
             findings.append(
                 Finding("impl_tasks", str(path), f"{ident} needs a Verify: line")
             )

@@ -138,7 +138,7 @@
 <p><code>change_log</code> 除了查 Change Log 是不是最后一节，还查 Version 列：2026-12-27 起的行和所有三段号的行，写法要对，并且比上一行高；有 2026-12-27 起的行却没有 Version 列，也报错（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dn">SDD 的 ARD-DN</a>）。</p>
 <p><code>decision_deps</code> 只报 <span class="lvl lvl--nice">NICE</span>。它比较磁盘上的文件和 <code>HEAD</code>；工具所在目录不是 git 检出的顶层时，只看被划掉的决定（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-do">SDD 的 ARD-DO</a>）。</p>
 <p><code>anchors</code> 查每个写成 <code>[文字](地址)</code> 的本地链接（引用式链接和 HTML 标签不查）：文件要存在，带锚点的，锚点也要在那篇文档里。标题的锚点按 GitHub 的规则算，同名的第二个标题是 <code>#名字-1</code>。代码块、行内代码和注释里的链接是例子，不查；指向 <code>raw/</code> 的链接不算死链（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BW">ARD-BW</a>）。2026-12-26 之前，不带锚点的链接完全不查。</p>
-<p><code>decision_log</code> 查决策表的行，<code>impl_tasks</code> 查 <code>## IMPL-…</code> 标题，报同一篇里用了两次的编号，因为编号不能复用（document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a>）。</p>
+<p><code>decision_log</code> 查决策表的行，<code>impl_tasks</code> 查 <code>## IMPL-…</code> 和 <code>### IMPL-…</code> 标题，报同一篇里用了两次的编号，因为编号不能复用（document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a>）。 <code>IMPL-N-A</code> 这样的子编号算另一个任务。一个任务到下一个任务或同级标题为止，后面章节里的完成标准不算它的。</p>
 <p><code>sections</code> 和 <code>change_log</code> 不把代码块里的标题当成章节。</p>
 <p><code>ids</code> 只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>，而且只在它加粗写在行首、在表格第一格（加不加粗都算），或者开头一个标题时才报。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。</p>
 <p><a href="../../../../../../../skills/spec-organize/tests/checks/README.md"><code>skills/spec-organize/tests/checks/README.md</code></a> 列了 34 个检查模块里的 26 个。 没列的 8 个是 <code>book</code>、<code>build_version</code>、<code>figures</code>、<code>figure_tree</code>、<code>publish_nav</code>、<code>registry_provenance</code>、<code>research</code> 和 <code>test_trace</code>。以目录里实际有的文件为准。</p>
@@ -374,6 +374,11 @@
 <td>0.11.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-I">DSGN-I</a>：哪些决定能放行删除写清楚；看子编号和中文文件名</td>
+</tr>
+<tr>
+<td>0.11.1</td>
+<td>2026-12-27</td>
+<td><code>impl_tasks</code> 也查 <code>###</code> 标题和子编号；一个任务到哪里为止写清楚</td>
 </tr>
 </tbody></table></div>
       </div>

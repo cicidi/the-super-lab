@@ -15,7 +15,7 @@ commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到
 ## Problem Statement
 
 有些设计问题在纸上想不清，例如状态机遇到少见的情况会怎么走，或者页面该长什么样。
-wayfinder 定方向时，需要一种能做出具体东西、让人看了再判断的 brief（PRD-A、PRD-E）。
+wayfinder 定方向时需要这样一种 brief：能做出具体的东西，让人看了再判断（PRD-A、PRD-E）。
 
 ## Solution
 
@@ -24,8 +24,8 @@ wayfinder 定方向时，需要一种能做出具体东西、让人看了再判�
 
 ## User Stories
 
-- 作为开发者，我想验证一个状态模型时，得到一个能在终端里一步步推动它的小程序。
-- 作为开发者，我想决定页面样式时，在同一个页面上切换几种差别很大的方案。
+- 作为开发者，验证一个状态模型时，我想得到一个能在终端里一步步推动它的小程序。
+- 作为开发者，决定页面样式时，我想在同一个页面上切换几种差别很大的方案。
 - 作为后来的读者，我想在 issue 或提交里查到原型回答了什么问题、结论是什么。
 
 ## Implementation Decisions
@@ -38,7 +38,7 @@ SKILL.md 用相对链接指向 `LOGIC.md` 和 `UI.md`；两者于 2026-11-24 从
 **DSGN-A 选分支。** 从用户的话和周围的代码判断问题类型；用户在场就直接问（PRD-E）。
 问题含糊又问不到人时，后端模块走逻辑分支，页面或组件走 UI 分支，并把这个假设写在原型开头。
 
-**DSGN-B 逻辑分支。** 回答"这个逻辑或状态模型对不对"。做一个很小的交互式终端程序，把状态机推过纸上难想清的情况。
+**DSGN-B 逻辑分支。** 回答"这个逻辑或状态模型对不对"。做一个很小的交互式终端程序，让状态机走一遍纸上难想清的情况。
 细节写在 `LOGIC.md`（ARD-F，PRD-C）。
 
 **DSGN-C UI 分支。** 回答"这个应该长什么样"。在同一个路由上生成几种差别很大的 UI 变体。
@@ -59,10 +59,10 @@ UI 路由沿用项目现有的路由约定，不新造顶层目录；`UI.md` 里
 **DSGN-I 收尾留档。** 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（PRD-C）。
 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。
 并进正式代码的部分照项目平时的做法审查。用户说不提交时，原型留在本地，并说明它在哪里（QUES-C）。
-还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。停下时不往正式代码里并东西，原型照样留档，并记下「没有结论」。
+还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。如果停下，就不往正式代码里并东西，原型照样留档，并记下「没有结论」。
 
 **DSGN-J 在 wayfinder 里的位置。** wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（PRD-A、PRD-D）。
-prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md）；并进正式代码的部分仍要审查（QUES-B）。
+prototype brief 属于 HITL。它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md），但并进正式代码的部分仍要审查（QUES-B）。
 
 **DSGN-K 出处与安装。** frontmatter 写有 `source_author: mattpocock` 和原文链接（PRD-B）。
 `compatibility` 字段声明支持 Claude Code 和 OpenCode（PRD-F）。
@@ -408,7 +408,7 @@ flowchart TD
 | 风险 | 缓解 |
 |---|---|
 | 原型代码被当成正式代码合进主分支 | 名字标明是原型；收尾时只把结论并入主分支（DSGN-D、DSGN-I） |
-| 原型用的临时数据被当真 | 默认不持久化；必须用库时名字写明 wipe me（DSGN-F） |
+| 原型用的临时数据被当真 | 默认不持久化；必须用数据库时，名字写明 wipe me（DSGN-F） |
 | 上游更新了 LOGIC.md、UI.md，本地不知道 | 文件头注明来源 commit fa460cb；仍没有同步机制（ARD-F） |
 
 ## Open Questions
@@ -424,7 +424,7 @@ flowchart TD
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
-原版可从 `source_url` 重新取回。已安装的副本要等改动合并进 master、再更新安装才同步。
+原版可从 `source_url` 重新取回。已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -438,3 +438,4 @@ flowchart TD
 | — | 2026-12-25 | tracker #94：新增 QUES-E，`UI.md:76` 的 `/prototype/<name>` 和 `UI.md:29` 的「不新造顶层结构」对不上；skill 文件没有改 |
 | — | 2026-12-25 | Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（DSGN-I）。QUES-B 到 QUES-E 已定；已有答案的 QUES-A 标成已定。规则都加在 `SKILL.md`，`LOGIC.md`、`UI.md` 没有改。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

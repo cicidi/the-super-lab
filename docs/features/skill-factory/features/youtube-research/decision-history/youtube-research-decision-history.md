@@ -38,7 +38,7 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 理由：2026-12-27 让小模型真做了一期（热泵和燃气炉哪个便宜），流程走完，但有四处没有做到：
 - 反方用来反驳的一个数字（COP 3.16），给的出处页面上没有。没有一个 agent 打开过那一页，数字来自搜索摘要，却写进了成品（违反 PRD-B）。
-- HTML 用相对路径引用 `screenshots/`。只拷走 HTML 时 4 张图全断；而用户要截图嵌在 HTML 里（PRD-F）。
+- HTML 用相对路径引用 `screenshots/`。只拷走 HTML 时，4 张图全都断了，而用户要的是把截图嵌在 HTML 里（PRD-F）。
 - Playwright MCP 不让打开 `file://`，所以没有人看过成品，「HTML 有效」只靠搜文字。
 - 截图的 agent 自己审自己的图（违反 PRD-K）。
 
@@ -50,8 +50,8 @@ Chart.js 和字体仍从网上加载，离线时图表不显示。
 
 ### ARD-A
 
-理由：SDD 的命名规则（[document-standard 的 DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)）不许新名字和已有 feature 撞车。
-`youtube-research-pipeline` 含有 `pipeline` 这个词，和 SDD 的 `pipeline` 子 feature 撞车（[skill catalog](../../../design/skill-factory-design-skill-catalog.md)）。
+理由：SDD 的命名规则（[document-standard 的 DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)）不许新名字和已有 feature 冲突。
+`youtube-research-pipeline` 含有 `pipeline` 这个词，和 SDD 的 `pipeline` 子 feature 冲突（[skill catalog](../../../design/skill-factory-design-skill-catalog.md)）。
 被否决的方案：沿用 skill 名做子 feature 名；或者给 skill 改名。skill 名保持不变，只有 spec 目录换名。
 出处：用户 2026-11-24 审阅回复（选定 youtube-research）。
 
@@ -125,3 +125,4 @@ L1333 的版本写作"把这个变成skill"。被否决的方案：每次手动�
 | — | 2026-11-24 | 初版：反推 youtube-research 的决策，含 2026-11-24 的路径和改名修复（ARD-A 到 ARD-C） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 ARD-M |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

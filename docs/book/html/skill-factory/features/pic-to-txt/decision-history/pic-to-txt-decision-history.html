@@ -84,11 +84,11 @@
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：SKILL.md 说 auto 看 <code>.chs</code> 扩展名和 <code>.zh/</code> 子目录，<code>ocr.py</code> 实际只看文件名和文件夹名里的汉字。 以代码为准，并提醒 <code>IMG_1234.HEIC</code> 这类名字总被判为英文。 被否决的方案：改代码去配合旧描述。出处：用户 2026-11-24 审阅回复；design 的 <a class="id-ref" href="../design/pic-to-txt-design.html#QUES-C">QUES-C</a>。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
-<p>理由：两次实际使用给的都是 iPhone 的 HEIC 照片（a2dcb9ad、78981854），脚本不认，只能先手工转格式。 转换依次试 pillow-heif、<code>heif-convert</code>、ImageMagick；都不行就报错并列出安装方法。 被否决的方案：要求用户先手工转格式；只支持 pillow-heif 一种。出处：用户 2026-11-24 审阅回复。</p>
+<p>理由：两次实际使用时，用户给的都是 iPhone 的 HEIC 照片（a2dcb9ad、78981854），脚本不认，只能先手工转格式。 转换时依次试 pillow-heif、<code>heif-convert</code>、ImageMagick；都不行就报错并列出安装方法。 被否决的方案：要求用户先手工转格式；只支持 pillow-heif 一种。出处：用户 2026-11-24 审阅回复。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：2026-07-26 用户说&quot;导成prd 文档&quot;，又说&quot;我有skill pic 2 txt&quot;，skill 都没被触发（a2dcb9ad）。 被否决的方案：保持原触发词。出处：用户 2026-11-24 审阅回复；<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-F">PRD-F</a>。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
-<p>理由：用户要求&quot;再用llm 优化&quot;（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-B">PRD-B</a>）。SKILL.md 写明 OCR 有错字，原始结果不能当成品。 保存原始结果、修正必做这两条由 agent 写入，用户没有逐条确认。 被否决的方案：直接交付原始 OCR 文本。出处：b1cdd2d6（2026-07-18）；commit 1e029ae。</p>
+<p>理由：用户要求&quot;再用llm 优化&quot;（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-B">PRD-B</a>）。SKILL.md 写明 OCR 有错字，原始结果不能当成品。 “保存原始结果”和“修正必做”这两条由 agent 写入，用户没有逐条确认。 被否决的方案：直接交付原始 OCR 文本。出处：b1cdd2d6（2026-07-18）；commit 1e029ae。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
 <p>理由：用户要求结果放在当前文件夹，一个文件夹一份文档（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）。以文件夹名命名由 agent 定。 被否决的方案：UNKNOWN，对话里没有讨论别的命名方式。 出处：b1cdd2d6（2026-07-18）；当晚的产出 <code>slides/the-impact-of-ai-on-home-prices.md</code> 即按此命名。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
@@ -117,6 +117,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

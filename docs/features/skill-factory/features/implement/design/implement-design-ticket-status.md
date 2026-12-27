@@ -77,7 +77,7 @@ GitHub 上，spec-ticket 只读带本机 `host:` 标签的 issue 和没有这个
 | SKILL.md 里一直写着这些规则 | 程序。测试 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 implement 的 SKILL.md 里有五句话：先接手、用 spec-ticket 认领、停下时写交接、没有 feature 不改文件、读全局的 `tracker:` 一行 | SDD test-plan 的 TST-AF；2026-12-25 运行这个文件，4 个测试全部通过 |
 
 标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 `tools/`、`skills/` 和 `import-skills/` 的 Python 和 shell 脚本里搜 `claimed`，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 `test_tst_aa_wayfinder.py`）。
-walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 `Status: done`，cicidi/walter-worker#167 合并以前，它找的是工单搬家以前的目录，见入口文件 Open Questions 的 QUES-E。
+walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 `Status: done`。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 QUES-E。
 
 ## Change Log
 
@@ -86,3 +86,4 @@ walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张
 | — | 2026-12-25 | 初版：只写入口文件和 Flow 一节没有说的三件事：规则各写在哪里、两份进度记录、哪些规则有程序把关 |
 | — | 2026-12-25 | Jira 一行改成现在的做法：同样用 spec-ticket 的操作（入口文件的 QUES-F） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

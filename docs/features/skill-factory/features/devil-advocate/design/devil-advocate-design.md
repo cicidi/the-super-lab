@@ -49,14 +49,14 @@ last_verified: 2026-12-26
 
 **DSGN-C 轮次（PRD-E、PRD-H）。** 第一轮审整个对象，后面几轮只辩暂缓的问题。
 影响是 low 的不交给正方，直接列进报告。反方拿不出 high 或 medium 的意见时，不再往下辩；后面几轮里，反方不再坚持的暂缓问题算正方成立。
-暂缓的问题为零就结束；第五轮后还有，就投票：派三个新的 agent，每个对所有未决的问题投 CON、PRO 或 ABSTAIN，并各写一句理由。得票多的一边算赢；平手写「没有定论」。
+没有暂缓的问题了就结束；第五轮后还有，就投票：派三个新的 agent，每个对所有未决的问题投 CON、PRO 或 ABSTAIN，并各写一句理由。得票多的一边算赢；平手写「没有定论」。
 
 **DSGN-D 输出放哪里（PRD-F）。** 所属 feature 的 `raw/review/` 下，两个文件：
-`YYYY-MM-DD-devil-advocate-<topic>-discussion.md` 是全文：每个 agent 把自己的原话追加进去，下一个 agent 从这里读，主 agent 不转述；`YYYY-MM-DD-devil-advocate-<topic>.md` 是报告，用用户的语言写；交回时两个文件都写绝对路径。
-找不到所属 feature 时写到 `docs/state/review/`。写之前先用 `git check-ignore` 确认路径被忽略；没被忽略时，把它加进 `git rev-parse --git-path info/exclude` 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 `-2`、`-3`，因为以前的辩论不在 git 里，盖掉就没了。
+`YYYY-MM-DD-devil-advocate-<topic>-discussion.md` 是全文：每个 agent 把自己的原话追加进去，下一个 agent 从这里读，主 agent 不转述。`YYYY-MM-DD-devil-advocate-<topic>.md` 是报告，用用户的语言写。交回时两个文件都写绝对路径。
+找不到所属 feature 时写到 `docs/state/review/`。写之前先用 `git check-ignore` 确认路径被忽略；没被忽略时，把它加进 `git rev-parse --git-path info/exclude` 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 `-2`、`-3`，因为以前的辩论不在 git 里，覆盖掉就没了。
 
 **DSGN-E 报告的结论。** 三选一：站得住（没有反对意见成立）；改了才站得住（有意见成立，但主要主张还在）；站不住（有成立的意见推翻了主要主张）。
-由最后一轮的裁判给出；他拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的由主 agent 按票数更新，并写明依据哪几条。
+结论由最后一轮的裁判给出。这个裁判会拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的，由主 agent 按票数更新结论，并写明依据哪几条。
 
 **DSGN-F 出错时。** 每个 agent 回来后，主 agent 先看全文里有没有它那一节；没有就把它的原话逐字补进去，再派下一个。某个 agent 的输出缺了证据或漏答，重派一次；还是不行，就在全文里写明缺什么，那一条记为没有定论。
 不能派子 agent 时，由主 agent 依次演三个角色，并在报告最上面写明「没有独立的 agent，可信度较低」。
@@ -197,7 +197,7 @@ flowchart TD
 
 ## Drawbacks
 
-贵：一轮三个 agent，最多十八个。三个角色通常是同一个模型，可能有同样的盲点。
+贵：一轮要派三个 agent，一次辩论最多十八个。三个角色通常是同一个模型，可能有同样的盲点。
 
 ## Risks and Mitigations
 
@@ -225,3 +225,4 @@ flowchart TD
 | — | 2026-12-26 | 初版 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-A、DSGN-B、DSGN-D、DSGN-F 和两张图：各 agent 自己写全文、对象只是用户说的话、没有证据能定的不再辩（ARD-C） |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

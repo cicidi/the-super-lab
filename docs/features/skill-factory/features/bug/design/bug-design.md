@@ -15,7 +15,7 @@ last_verified: 2026-12-26
 ## Problem Statement
 
 agent debug 时容易凭猜测改代码，修了症状却没修根因（PRD-B）。
-用户纠正过的错误，下个会话又犯；记录纠正的 self-heal 写好后从没被调用过（ses_1417bab9，2026-06-23；PRD-G）。
+用户纠正过的错误，agent 到下个会话又会犯；用来记录纠正的 self-heal 写好以后，从来没有被调用过（ses_1417bab9，2026-06-23；PRD-G）。
 
 ## Solution
 
@@ -31,12 +31,12 @@ agent debug 时容易凭猜测改代码，修了症状却没修根因（PRD-B）
 ## Implementation Decisions
 
 两条分支写在同一份 SKILL.md 里（149 行），没有脚本，也不调用子 agent。
-Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经没有 `~/.claude/hooks/on-self-heal.sh`；另有 walter-worker 的 `on-correction.py` 在记录纠正，但写在别的位置（[skill-factory 的 DSGN-AM](../../../design/skill-factory-design-skill-catalog.md)）。Heal 每次先检查，并告诉用户（ARD-M）。
-`~/project` 下也找不到任何 `.self-healing/` 目录（2026-11-24 查看），即 Heal 目前没有积累数据。
+Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看时，本机已经没有 `~/.claude/hooks/on-self-heal.sh`；walter-worker 的 `on-correction.py` 也会记录纠正，但写到别的位置（[skill-factory 的 DSGN-AM](../../../design/skill-factory-design-skill-catalog.md)）。Heal 每次先检查，并告诉用户（ARD-M）。
+`~/project` 下也找不到任何 `.self-healing/` 目录（2026-11-24 查看），所以 Heal 目前没有积累数据。
 
 ## Design
 
-**DSGN-A 选分支。** 开头只问一句"What do you need?"，在 Report、Heal 中二选一（PRD-A）。要找根因时不在这里做，改用 research（PRD-K）。
+**DSGN-A 选分支。** 开头只问一句"What do you need?"，让用户在 Report 和 Heal 里选一个（PRD-A）。要找根因就用 research，不在这里做（PRD-K）。
 
 **DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 DSGN-Q。
 
@@ -49,34 +49,34 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看，本机已经
 **DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E、PRD-L）。
 `/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
 Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 `walter-worker-fix`（QUES-F）。
-先写清发生了什么、本该怎样、怎么复现；是 AI 犯错时写明涉及哪个 skill 或规则。
+先写清发生了什么、本该怎样、怎么复现。如果是 AI 犯的错，还要写明涉及哪个 skill 或哪条规则。
 标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[coworker]` 前缀。
 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
-标签和标题按同一个划分：bug 用 `bug`，功能用 `enhancement`。标签不存在时 `gh issue create` 会失败，所以先用 `gh label list` 查，没有的就不带。原来给 walter-worker 用的 `coworker-bug`、`coworker-improvement` 在那个仓库里并不存在，2026-12-26 去掉；是 AI 犯错时同时走 Heal。
+标签和标题用同一种分法：bug 用 `bug`，功能用 `enhancement`。标签不存在时 `gh issue create` 会失败，所以先用 `gh label list` 查，没有的就不带。原来给 walter-worker 用的 `coworker-bug`、`coworker-improvement` 在那个仓库里并不存在，2026-12-26 去掉。如果是 AI 犯的错，同时走 Heal。
 标题和正文先各写进一个文件，再交给 `gh issue create`：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。
-目标仓库默认取当前仓库（`gh repo view`，不行就看 git remote），也可从项目目录里选（PRD-F）。
+目标仓库默认是当前仓库（先用 `gh repo view` 查，不行再看 git remote），也可以从项目目录里选（PRD-F）。
 提交前必须问用户"提到这个仓库吗"，用户确认才提交（ARD-L）。
 
 **DSGN-G Heal 记录纠正。** 用户纠正 AI 时，写一条 trace（PRD-G）。
 识别纠正靠关键词，如 no、don't、stop、wrong、never、"I told you"。
 trace 追加到当前项目的 `.self-healing/traces/YYYY-MM-DD.yaml`，每天一个文件。
-里面有用户的原话，不能提交（PRD-M）：写之前先确认 `.self-healing/` 被 git 忽略，没有就加进 `git rev-parse --git-path info/exclude` 打印出的文件。
+里面有用户的原话，不能提交（PRD-M）：写之前先确认 `.self-healing/` 被 git 忽略；没有的话，把它加进 `git rev-parse --git-path info/exclude` 打印出的那个文件。
 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。
 context 和 correction 用 YAML 的块文本（`|`）写，否则原话里的冒号会让文件读不出来。
 category 五选一：code-conventions、workflow、security、architecture、tool-use。
 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（PRD-H）。
-再数一数 walter-worker 在 `~/.coworker/analytics/traces/` 自动记下的疑似纠正：有就告诉用户有几条、最新一条是哪个文件，并说明 Heal 不读它们。它们会误报，也没写属于哪个项目。
+再数一数 walter-worker 在 `~/.coworker/analytics/traces/` 自动记下的疑似纠正。有的话，告诉用户一共几条、最新一条是哪个文件，并说明 Heal 不读这些记录。这些记录会误报，也没写属于哪个项目。
 两边都没有时，才告诉用户"纠正只在手动跑 Heal 时记录"；用户没明确要求，不安装也不注册（ARD-M）。
-用户明确要求时：脚本在，就先给用户看要加的那一条配置，确认后只加这一条；脚本不在，就说明没有脚本，什么都不装，因为本 skill 不带 hook 脚本。
+用户明确要求时，先看脚本在不在。脚本在，就给用户看要加的那一条配置，确认后只加这一条。脚本不在，就告诉用户没有脚本，什么都不装，因为本 skill 不带 hook 脚本。
 
 **DSGN-H Heal 分析规律。** 读所有 trace，按 category 分组，统计每条纠正出现的次数（PRD-I）。
 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 ARD-H）。
 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。
 最后报告分析了几条 trace、找到几个规律、写入几条规则。
 
-**DSGN-I 质量门。** MUST 会挡住交付：有一条没过，就不创建 issue、不写 trace 或规则，过了才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
-Report 要用户确认过仓库，有复现步骤，指明受影响的组件。
-Heal 要报告 hook 状态，trace 类别合法，只有 2 次以上的规律生成规则。
+**DSGN-I 质量门。** MUST 会挡住交付：只要有一条没过，就不创建 issue，也不写 trace 或规则，全部通过才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
+Report 要求用户确认过仓库，issue 里有复现步骤，也指明了受影响的组件。
+Heal 要求报告 hook 状态，trace 的类别合法，并且只为出现 2 次以上的规律生成规则。
 NICE 只提醒：附上建议修法、提醒积累后跑分析。
 
 **DSGN-J 存放位置。** skill 在本仓库的 `skills/bug/SKILL.md`，不在 personal-skills（PRD-J）。
@@ -243,19 +243,19 @@ flowchart TD
 
 ## Testing Decisions
 
-`tests/test_bug_skill_commands.py` 用假的 `gh` 运行 SKILL.md 里写的命令：issue 的文字不会被执行，trace 读得回来，疑似纠正数得对。两条分支本身没有自动测试或评测集。
+`tests/test_bug_skill_commands.py` 用假的 `gh` 运行 SKILL.md 里写的命令，确认 issue 的文字不会被执行，trace 写完能读回来，疑似纠正的条数也数得对。两条分支本身没有自动测试或评测集。
 旧 bug-report 曾有 4 个测试场景，例如"业务项目的 bug 应转去项目自己的 tracker"，合并时被删（6086424）。
 skill 是否好用，目前只能在真实场景里用一次再人工判断。
 
 ## Out of Scope
 
-管理 feature 的工作上下文用 `/feature`，当场修 walter-worker 自身用 `walter-worker-fix`，代码评审转 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N），一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
+管理 feature 的工作上下文用 `/feature`；当场修 walter-worker 自身用 `walter-worker-fix`；代码评审转到 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N）；一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
 
 ## Further Notes
 
 需求见 [PRD](../prd/bug-prd.md)，决策见 [decision-history](../decision-history/bug-decision-history.md)。
 2026-08-02 的合并表见 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)。
-Hunt 的恢复原文来自 walter-worker 历史，可用 `git show f8b7ffb:skills/bug-hunt/SKILL.md` 查看（ARD-K）。
+恢复 Hunt 时用的原文来自 walter-worker 历史，可用 `git show f8b7ffb:skills/bug-hunt/SKILL.md` 查看（ARD-K）。
 
 ## Alternatives Considered
 
@@ -267,7 +267,7 @@ bug-sleuth 单独保留：被否决，用户要求并入 Hunt（ARD-D）。
 
 没有注册的 hook，Heal 的记录只能靠 agent 自己察觉被纠正；目前没有任何 trace 数据。
 现有 hook 脚本写入的 context 为空，category 固定为 workflow，按类别分组的分析会失真。
-Report 每次都要用户确认仓库，多一步问答，换来不会提错仓库（ARD-L）。
+Report 每次都要用户确认仓库。这样多一步问答，但不会提错仓库（ARD-L）。
 
 ## Risks and Mitigations
 
@@ -292,7 +292,7 @@ Report 每次都要用户确认仓库，多一步问答，换来不会提错仓�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/bug/SKILL.md`，用 `git revert` 即可撤回。
-Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即可撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
+Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即可撤回。已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -315,3 +315,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | — | 2026-12-26 | DSGN-F、DSGN-G 引用新的 PRD-L、PRD-M，DSGN-A 引用 PRD-A |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-F：issue 的文字从文件交给 `gh`；DSGN-G：块文本，并报告 walter-worker 记下的疑似纠正；Flow 和测试一节跟着改 |
+| 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

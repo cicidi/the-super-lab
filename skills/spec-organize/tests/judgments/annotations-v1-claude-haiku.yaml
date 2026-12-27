@@ -1,18 +1,19 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 0094840f00fd5641
+corpus_sha: 310fe86e2100553a
 items:
 - id: GOOD-A
   verdict: pass
   votes:
   - pass
-  - fail
   - pass
   - pass
   - pass
-  evidence: decision-history.md and design files use letter-only ids; ids.py rule
-    forbids PRD-1 style. Numeric forms appear only as prohibited examples.
+  - pass
+  evidence: No numeric id is defined as a document id. document-standard-design.md
+    DSGN-F and pipeline-design.md Further Notes mention old forms only as forbidden
+    examples or a legacy mapping.
   confidence: 0.7
 - id: GOOD-B
   verdict: pass
@@ -22,9 +23,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent PRD ids PRD-A..PRD-AE (except deferred PRD-G) are cited in design
-    clauses, e.g. document-standard-design.md DSGN-B cites PRD-D, PRD-E.
-  confidence: 0.65
+  evidence: Parent PRD ids are cited in DSGN/PIPE clauses, e.g. PRD-C in parent design
+    DSGN-A, PRD-AE in document-standard DSGN-E, PRD-L and PRD-N in pipeline PIPE-L.
+    PRD-G is deferred.
+  confidence: 0.7
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,21 +35,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development/ has prd/, design/, decision-history/, impl-plan/,
-    test-plan/ each with an entry .md file.
+  evidence: spec-driven-development/ holds prd, design, decision-history, impl-plan
+    and test-plan entry files, each with content.
   confidence: 0.9
 - id: GOOD-D
-  verdict: disputed
+  verdict: pass
   votes:
   - pass
-  - fail
   - pass
-  - fail
   - pass
-  evidence: Every committed spec file shown ends with a Change Log as its last level-2
-    heading (e.g. spec-cleanup-test-plan.md, research-standard-design.md).
-  confidence: 0.75
-  claude_audit: 'disagree with the fail votes: checked by script on 2026-12-27, the last level-2 heading of all 132 committed files under docs/features/ is Change Log'
+  - pass
+  - pass
+  evidence: Every shown committed document ends with a Change Log section, including
+    the parent design, decision-history and skill-contracts files.
+  confidence: 0.7
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,8 +57,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 table; owners are 人决定 / AI
-    查完人决定 and evidence is ARD links.
+  evidence: spec-driven-development-design.md has a 子问题归属 table; owners are 人决定 and
+    AI 查完人决定, and evidence cites ARD ids.
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -67,21 +68,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    盖 shed, 北京旅游, 数学题, 股票.
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md both mention 盖 shed, 北京旅游,
+    数学题 and 股票.
   confidence: 0.9
 - id: BAD-A
-  verdict: disputed
+  verdict: pass
   votes:
   - pass
   - fail
   - pass
   - pass
-  - fail
-  evidence: INDEX.md excerpt links every SDD feature file present in the corpus; the
-    excerpt is partial so absence is not fully shown.
-  confidence: 0.55
-  claude_audit: 'disagree with the fail votes: compared by script on 2026-12-27, docs/INDEX.md links all 132 committed files under docs/features/ and no link is broken; the judge sees only an excerpt of the index'
+  - pass
+  evidence: Every visible committed SDD entry file is linked from docs/INDEX.md. The
+    spec-checks rows are not in the excerpt, so that part is unverified.
+  confidence: 0.5
 - id: BAD-B
   verdict: pass
   votes:
@@ -90,9 +90,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Largest non-decision-history docs (skill-contracts 1226 lines) fall under
-    cap once Mermaid flowchart blocks are excluded; estimated, not counted exactly.
-  confidence: 0.55
+  evidence: 'Largest visible files are under cap: test-plan 695, impl-plan 748, pipeline
+    688. skill-contracts is 1226 raw lines, but most are flowchart blocks excluded
+    by ARD-DH.'
+  confidence: 0.6
 - id: BAD-C
   verdict: pass
   votes:
@@ -112,6 +113,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log ARD rows are
-    ordered by date descending, newest at top.
+  evidence: 'spec-driven-development decision-history Decision Log: ARD rows run newest
+    first, from ARD-EA (2026-12-27) down to ARD-A (2026-09-25).'
   confidence: 0.8

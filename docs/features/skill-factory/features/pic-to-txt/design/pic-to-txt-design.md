@@ -29,9 +29,9 @@ OCR 能认出文字，但会有错字、断词和丢标点，不能直接用（P
 
 ## Implementation Decisions
 
-两个引擎都是 Python 库，脚本只在用到时才导入，没装的那个不影响另一个（`ocr.py`）。
+两个引擎都是 Python 库，脚本只在用到时才导入，所以一个没装不影响用另一个（`ocr.py`）。
 EasyOCR 固定 `gpu=True`；PaddleOCR 打开方向分类，能处理旋转的文字（`ocr.py`）。
-`ocr.py` 用 PaddleOCR 3.x 的接口，并关掉 oneDNN：paddlepaddle 3.3.1 在 CPU 上开着它会报错（2026-12-25 实测）。
+`ocr.py` 用 PaddleOCR 3.x 的接口，并关掉 oneDNN，因为 paddlepaddle 3.3.1 在 CPU 上开着它会报错（2026-12-25 实测）。
 LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd2d6 当晚的运行）。
 
 ## Design
@@ -42,36 +42,36 @@ LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd
 **DSGN-B 检查依赖。** 第 0 步分别试着导入 paddleocr 和 easyocr，至少一个可用才继续，否则先安装（PRD-C）。
 装完还是一个都不能用时，停下，把安装报错告诉用户。
 
-**DSGN-C 扫描和排序。** 第 1 步用 `ocr.py <folder> --list` 列出图片：和 OCR 用同一份名单、同一个顺序，按自然顺序排，01 在 02 前，10 在 100 前（PRD-D）。它把每张图打开一遍，说出读不了的图和不收的文件。
+**DSGN-C 扫描和排序。** 第 1 步用 `ocr.py <folder> --list` 列出图片。名单和顺序都与 OCR 用的相同，按自然顺序排，01 在 02 前，10 在 100 前（PRD-D）。这个命令会把每张图打开一遍，说出读不了的图和不收的文件。
 跑 OCR 前，必须让用户确认图片数量和顺序，并确认这些图片属于同一份文档（PRD-A）。
-读不了的图片要在这时逐张说出来。用户说不对时，请用户改文件名、挪走多余的图或换一个文件夹，然后重新列一遍；skill 自己不改名也不删图。
+读不了的图片要在这时逐张说出来。如果用户说不对，就请用户改文件名、挪走多余的图或换一个文件夹，然后重新列一遍；skill 自己不改名也不删图。
 
 **DSGN-D 选引擎。** 中文用 PaddleOCR（`lang='ch'`），英文用 EasyOCR；中英混排优先 PaddleOCR（PRD-C）。
 中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（`ocr.py` 的 `detect_language`）。
 语言说不清时先问用户。
 
 **DSGN-E 脚本 `ocr.py`。** 所有图片都用它做 OCR，`SKILL.md` 不再带内联代码（QUES-H）。用法是 `ocr.py <folder> [--lang zh|en|auto]`，默认 auto（PRD-C）；`--list` 只列图片，不做 OCR。
-收 png、jpg、jpeg、gif、bmp、tif、tiff、webp、heic、heif，不分大小写；以点开头的隐藏文件和文件夹不算。
-脚本自己用 Pillow 读图，按相机记下的方向摆正，再把像素按原尺寸交给引擎。透明处补成白底；看得见的部分偏亮时补成黑底，浅色的字才看得见。TIFF 的每一页都读，GIF 只读第一帧。
-文件末尾缺一截的图，读剩下的部分，并记 `[incomplete]`。
+脚本收 png、jpg、jpeg、gif、bmp、tif、tiff、webp、heic、heif，不分大小写；以点开头的隐藏文件和文件夹不算。
+脚本自己用 Pillow 读图，按相机记下的方向摆正，再把像素按原尺寸交给引擎。透明处补成白底；如果看得见的部分偏亮，就补成黑底，这样浅色的字才看得见。TIFF 的每一页都读，GIF 只读第一帧。
+如果图片文件末尾缺了一截，就读剩下的部分，并记 `[incomplete]`。
 auto 的规则：文件名或文件夹名里有汉字就判为中文，否则判为英文。
 SKILL.md 照此描述，并提醒 `IMG_1234.HEIC` 这类名字总被判为英文，中文要传 `--lang zh`（ARD-H）。
 每张图的结果前加一行 `--- 文件名 ---`，合起来存为 `_raw_ocr_output.txt`，同时打到标准输出（PRD-A）。
-HEIC/HEIF 照片依次试 pillow-heif、`heif-convert`、ImageMagick；后两个先转成临时 JPEG，放在系统临时目录，跑完自动删除。都不行，这张图算读不了，并列出安装方法（ARD-F）。
-一张图或 TIFF 的一页读不了，只算它自己的：别的照样读完并保存，它的位置写 `[this image could not be read]`，标准错误里有 `[failed]` 一行，exit code 是 1。没认出文字的图也会说出来（`[no text]`）。
+HEIC/HEIF 照片依次试 pillow-heif、`heif-convert`、ImageMagick；后两个先转成临时 JPEG，放在系统临时目录，跑完自动删除。如果都不行，这张图算读不了，并列出安装方法（ARD-F）。
+一张图或 TIFF 的一页读不了，不影响其他图：别的照样读完并保存，读不了的位置写 `[this image could not be read]`，标准错误里有 `[failed]` 一行，exit code 是 1。没认出文字的图也会说出来（`[no text]`）。
 每读完一张就写进 `_raw_ocr_output.partial.txt`，全部读完才改名；中途停下时，读过的留在那个文件里，exit code 是 130。
 不收的文件逐个说出来（`[not taken]`）。
 一张都读不了时什么都不写，上次的 `_raw_ocr_output.txt` 留着。
 文件夹不存在、不能写、里面没有图片，或者引擎没装时，报错退出。
 
 **DSGN-F LLM 修正。** 第 3 步把原始 OCR 文本交给 LLM，只修错字、补标点和分段，保留标题和列表（PRD-B）。
-不许增删内容，也不许总结；拿不准处标 `[sic?]` 或 `[unclear]`。
+不许增删内容，也不许总结；拿不准的地方标 `[sic?]` 或 `[unclear]`。
 
 **DSGN-G 保存和报告。** 结果存为 `<文件夹>/<文件夹名>.md` 或 `.txt`，放在图片旁边（PRD-A）。
 最后报告输出路径、图片张数、所用引擎、修正前后字数和主要修正。
 
 **DSGN-H 存放位置。** skill 在本仓库的 `personal-skills/pic-to-txt/`（PRD-E）。
-它在个人包里：Claude Code 里要另外装 `the-super-lab-personal` 这个 plugin，另外两个工具的脚本加 `--personal` 才链接它。
+它在个人包里：在 Claude Code 里要另外装 `the-super-lab-personal` 这个 plugin；另外两个工具的脚本要加 `--personal` 才会链接它。
 
 ## Flow
 
@@ -328,7 +328,7 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-h
 ## Reversibility
 
 所有改动都在 git 跟踪的 `personal-skills/pic-to-txt/` 里，用 `git revert` 即可撤回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -343,3 +343,4 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-h
 | — | 2026-12-25 | agent 定，用户没有逐条确认：补上图里没有写的分支，QUES-D、H 已定，QUES-E、G 留着；`ocr.py` 改用 PaddleOCR 3.x 接口；DSGN-B、C、E 和 `SKILL.md` 同步改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-C、DSGN-E：`--list`；一张图读不了只算它自己的；读一张存一张；脚本自己读图并摆正；收 tif；有了自动测试 |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
