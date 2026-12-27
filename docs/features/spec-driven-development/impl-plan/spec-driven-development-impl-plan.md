@@ -654,7 +654,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BG — 精简不分新旧、复议、申请例外
 
-**Status:** in progress
+**Status:** done 2026-12-27 (4b60d73a)
 
 **目标：** 按 ARD-EB、ARD-EC、ARD-ED 改 `SPEC-STANDARD.md`、spec-write 和 spec-review，并加两个审查案例。
 
