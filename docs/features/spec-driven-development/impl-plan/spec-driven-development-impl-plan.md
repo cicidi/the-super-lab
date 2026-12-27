@@ -616,7 +616,7 @@ last_verified: 2026-12-12
 
 ## IMPL-BD — 新写的 spec 要精简
 
-**Status:** in progress
+**Status:** done 2026-12-26 (e63568a6)
 
 **目标：** 按 ARD-DY 改标准、`sections.py`、`open_questions.py` 和四个 skill。
 
