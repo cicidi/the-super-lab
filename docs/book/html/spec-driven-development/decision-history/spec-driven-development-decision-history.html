@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-EA">ARD-EA</a></td>
+<td>2026-12-27</td>
+<td>脚本或 skill 读取的关键字，中文和英文都算对，新旧文档一样；新写时默认用英文；只有 <code>Blocking</code> 表头仍须用英文</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DZ">ARD-DZ</a></td>
 <td>2026-12-26</td>
 <td>自己起的名字和照搬的行话，在每一篇用到它的文档里各解释一次；没有 parent 的 feature 不必有术语表</td>
@@ -57,9 +62,9 @@
 <td>新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写</td>
 </tr>
 <tr>
-<td><a class="id-ref" href="#ARD-DX">ARD-DX</a></td>
+<td><del><a class="id-ref" href="#ARD-DX">ARD-DX</a></del></td>
 <td>2026-12-26</td>
-<td>脚本或 skill 读取的关键字，新写和改到的一律用英文；旧文档不迁移，只有 <code>Blocking</code> 表头例外</td>
+<td><del>脚本或 skill 读取的关键字，新写和改到的一律用英文；旧文档不迁移，只有 <code>Blocking</code> 表头例外</del> → <a href="#ard-ea">ARD-EA</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="#ARD-DW">ARD-DW</a></td>
@@ -673,6 +678,15 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ea"></a>
+<a id="ard-ea--关键字中英文都算对"></a><h4 id="ARD-EA"><a class="id-ref" href="#ARD-EA">ARD-EA</a> — 关键字中英文都算对</h4>
+<p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
+<p><strong>原因。</strong> 只要求新写的内容用英文，审查的人就得先分清哪一句是新的。spec-review 写明了不要拿这条查旧文档，还是几次查错（test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>）。</p>
+<p>检查脚本本来就两种都认，只差 <code>Blocking</code> 这个表头。</p>
+<p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「可读性」，那里有中英文对照表。</p>
+<p><strong>例外。</strong> <code>ww lead</code>（walter-worker 的命令，开工前读未决问题表）只认 <code>Blocking</code>，写成「阻塞」它就拒绝启动，所以这个表头暂时只能用英文。<code>ww lead</code> 两种都认以后，取消这个例外。</p>
+<p><strong>放弃的方案。</strong> 只提醒 spec-review 不要查旧文档：已经写过，没有用。把旧文档都改成英文：改动大，用户要的是两种都支持。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：以后的文档中英文都要支持。新写时默认用英文、保留 <code>Blocking</code> 这个例外，是 agent 定的。</p>
 <a id="ard-dz"></a>
 <a id="ard-dz--自己起的名字和照搬的行话每篇各解释一次"></a><h4 id="ARD-DZ"><a class="id-ref" href="#ARD-DZ">ARD-DZ</a> — 自己起的名字和照搬的行话，每篇各解释一次</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-dv">ARD-DV</a>, <a href="#ard-dy">ARD-DY</a></p>
@@ -750,7 +764,7 @@
 <p><strong>代价。</strong> 依赖靠写的人填，漏写的依赖提醒不到。「改过」按文字比较，改一个错字也会点名。改过的决定只在提交它的那一次提醒，提交以后就不再提醒；被划掉的决定一直提醒，直到记下处理结果。</p>
 <p><strong>放弃的方案。</strong> 拦住提交：处理结果常常要先问人，拦住会逼写的人随便填一个。给所有旧决定补依赖：旧决定有一百多条，补的时候只能猜。只看被划掉的决定：只改一两句的旧决定不划掉（<a href="#ard-cr">ARD-CR</a>），那样的改动也会动到别的决定的前提。</p>
 <p><strong>谁定的。</strong> 要求是所有者提的。「只提醒，不拦提交」「只管新决定」「跨 feature 的依赖也算」、哪一天起算新决定，以及「依赖复核」一行的写法，是 agent 定的，用户 2026-12-26 看过概要后同意。所有者还要一张决策树图，这次没做，见 PRD 的 Out of Scope。</p>
-<p><strong>后来的修改。</strong> 这两行改写成 <code>Depends on:</code> 和 <code>Dependency review:</code>（<a href="#ard-dx">ARD-DX</a>）。</p>
+<p><strong>后来的修改。</strong> 这两行也可以写成 <code>Depends on:</code> 和 <code>Dependency review:</code>，中文或英文都算对（<a href="#ard-ea">ARD-EA</a>）。</p>
 <a id="ard-dn"></a>
 <a id="ard-dn--三段版本号一律叫-spec"></a><h4 id="ARD-DN"><a class="id-ref" href="#ARD-DN">ARD-DN</a> — 三段版本号；一律叫 spec</h4>
 <p><strong>依赖：</strong> <a href="#ard-ck">ARD-CK</a></p>
@@ -1090,7 +1104,7 @@
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-BK">ARD-BK</a> 要求正文统一为中文。审查时发现 PRD 的 Problem Statement 是作者原话，中英文混写，标题带 1 到 5 的编号。人决定保留原样：读着通顺比形式统一更重要。</p>
 <p><strong>规则。</strong> 正文可以中英文混合，只要读着通顺。英文术语第一次出现时要解释，或者收进术语表。Problem Statement 可以保留作者原话，包括原来的编号标题。推翻 <a class="id-ref" href="#ARD-BK">ARD-BK</a> 里「正文统一为中文」的说法。<a class="id-ref" href="#ARD-BK">ARD-BK</a> 其余部分仍然有效，在此重述：2026-11-20 这次整理是人明确授权的大改，可以大段重写；术语表放在 parent design 附录；单次改动上限在这一批暂停。</p>
 <p>本条也给 <a class="id-ref" href="#ARD-AW">ARD-AW</a> 加了一个例外，<a class="id-ref" href="#ARD-AW">ARD-AW</a> 因此划掉，在此重述：必需章节（<code>##</code> 级）的标题用英文、不编号；其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号。</p>
-<p><strong>后来的修改。</strong> 脚本或 skill 读取的关键字只用英文（<a href="#ard-dx">ARD-DX</a>）。</p>
+<p><strong>后来的修改。</strong> 脚本或 skill 读取的关键字中英文都算对（<a href="#ard-ea">ARD-EA</a>）。</p>
 <a id="ard-br"></a>
 <a id="ard-br--pipeline-子条款改用字母"></a><h4 id="ARD-BR"><a class="id-ref" href="#ARD-BR">ARD-BR</a> — pipeline 子条款改用字母</h4>
 <p><strong>原因。</strong> document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a> 规定编号后面只用字母，但 pipeline design 的子条款用了数字（PIPE-A1、PIPE-E1）。人选择改名，不开例外。</p>
@@ -1270,7 +1284,7 @@
 <a id="ard-ag"></a>
 <a id="ard-ag--收敛由规则判断"></a><h4 id="ARD-AG"><a class="id-ref" href="#ARD-AG">ARD-AG</a> — 收敛由规则判断</h4>
 <p>pipeline design 的 PIPE-E-A 到 PIPE-E-C（收敛条件）自动检查。每个未决事项都要标明是否阻塞（写在问题清单的「阻塞」列）。只要还有阻塞的事项，就不能进入下游。原因：让 AI 自己判断「够稳了」，它总会说够稳了。</p>
-<p><strong>后来的修改。</strong> 这一列现在叫 <code>Blocking</code>（<a href="#ard-dx">ARD-DX</a>）。</p>
+<p><strong>后来的修改。</strong> 这一列现在叫 <code>Blocking</code>（<a href="#ard-ea">ARD-EA</a>）。</p>
 <a id="ard-af"></a>
 <a id="ard-af--故意不定义的事项"></a><h4 id="ARD-AF"><a class="id-ref" href="#ARD-AF">ARD-AF</a> — 故意不定义的事项</h4>
 <p>失败处理、skill 和 spec 的版本管理、信息来源可信度分级、数据清理，都故意不定义。已有的不合规 feature 不迁移，只修 SDD 自己这套文档。原因：先把核心流程做对，这些事项等有真实需求再定。</p>
@@ -1775,6 +1789,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>1.4.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#ARD-DZ">ARD-DZ</a>（agent 定的）</td>
+</tr>
+<tr>
+<td>2.0.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-EA">ARD-EA</a>，取代 <a class="id-ref" href="#ARD-DX">ARD-DX</a>：关键字中英文都算对</td>
 </tr>
 </tbody></table></div>
       </div>

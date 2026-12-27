@@ -19,12 +19,12 @@ metadata:
     - verify work
     - check work
     - accept work
-  spec_bundle_version: "1.0.51"
-  spec_built_at: "2026-12-26"
-  spec_git_sha: "6fd21407"
+  spec_bundle_version: "1.0.52"
+  spec_built_at: "2026-12-27"
+  spec_git_sha: "29c52248"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.51` · built 2026-12-26 · git `6fd21407`
+> **SDD spec bundle** `1.0.52` · built 2026-12-27 · git `29c52248`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -135,7 +135,7 @@ Rate every finding on a 5-point scale:
 | 2 — Minor | Nice-to-have, stylistic preference | Skip |
 | 1 — Nitpick | Typo, formatting, wording preference | Skip |
 
-A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. A rule for new text only is not applied to old text: look up what counts as new (`SPEC-STANDARD.md` §Concise) before you use it; in an older document only the lines the change at hand adds are new, and its old Chinese keywords are fine (§Keywords). Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
+A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. A rule for new text only is not applied to old text: look up what counts as new (`SPEC-STANDARD.md` §Concise) before you use it; in an older document only the lines the change at hand adds are new. Keywords may be English or Chinese in any document, so their language is never a finding (§Keywords, ARD-EA). Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
 
 ### Choose Intensity
 

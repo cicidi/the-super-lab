@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.51"
-  spec_built_at: "2026-12-26"
-  spec_git_sha: "6fd21407"
+  spec_bundle_version: "1.0.52"
+  spec_built_at: "2026-12-27"
+  spec_git_sha: "29c52248"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.51` · built 2026-12-26 · git `6fd21407`
+> **SDD spec bundle** `1.0.52` · built 2026-12-27 · git `29c52248`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -65,7 +65,7 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 4. If editing, list every document that states the same fact. Edit the authority document. Replace the other copies with links. When two inputs disagree on the same thing (two budgets, two people who want different things), never use one and drop the other without a word (SPEC-STANDARD §Conflicts): write down who said what and when. The later one wins, in an ARD that names the value it replaces. With no clear order, or people who still disagree, add a blocking `QUES-*` for the user that keeps every side's choice open. "X confirmed it" is then X's wish, not the user's decision, also when X holds the budget and the other side has no veto. Settle it nowhere else: no ARD, requirement, reason or rejected alternative takes a side. Before you finish, search the documents for each side's option; every hit says who wants it, never that it is chosen or excluded.
 5. Classify each edit as prose, format, style, table, or icon, then apply SPEC-PRESENTATION.
 6. Edit an existing file under `docs/` with **≤10 lines and ≤200 characters per edit** (both limits; Mermaid flowchart code is outside them, one flowchart is one edit); a new file may be written in one go, but content moved out of an existing file counts as an edit (ARD-CE); split, or ask for a `restructure` and record the authorization as an ARD; when the user does not authorize it, split.
-7. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**; in a research feature **RQ-A**, **SYN-A**, **KJ-A**, **MON-A**, **VER-A**, **EV-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no. Table headers, labels and fixed values that a script or skill reads are English (`SPEC-STANDARD.md` §Keywords, ARD-DX).
+7. Use letter-prefix IDs only (**PRD-A**, **DSGN-B**, **ARD-C**, **IMPL-A**, **TST-A**, **QUES-A**; in a research feature **RQ-A**, **SYN-A**, **KJ-A**, **MON-A**, **VER-A**, **EV-A**). An Open Questions entry is `QUES-A`, not `OQ-1` or `QUES-1`, and carries question, answer so far, owner, and blocking yes/no. Table headers, labels and fixed values that a script or skill reads: write English by default; the Chinese forms are as good, so leave them in a document that uses them. Only the header `Blocking` must be English (`SPEC-STANDARD.md` §Keywords, ARD-EA).
 8. After create/move: regenerate INDEX when the tree changes.
 9. Cross-check before finishing: every `PRD-*` id appears in the design; every `TST-*` case names the requirement it covers; an ID from another feature names that feature ("parent test-plan 的 TST-V"). Append the Change Log row (columns Version, Date, Change; add the Version column when it is missing, with `—` in the old rows), and give it a three-part number higher than the row before, raising the part that `SPEC-STANDARD.md` names for this kind of change (ARD-DN).
 10. On a design with sub-problems, write `子问题归属`: `| 子问题 | 归属 | 依据 |`. Owner is `AI 查`, `人决定`, or `AI 查完人决定`. 依据 is a `raw/` path, a URL, or an `ARD-*` id. If the fact was not found, write `UNKNOWN`. Do not guess. Add rows for blind spots and risks the human did not ask about.
