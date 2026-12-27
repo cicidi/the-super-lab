@@ -32,7 +32,7 @@ last_verified: 2026-12-26
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
 | TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出四种前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
-| TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，12 个 |
+| TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 
 TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。
 

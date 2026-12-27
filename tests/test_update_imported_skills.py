@@ -75,7 +75,7 @@ def test_check_names_every_kind_of_change(lab, capsys):
     assert tool.main(["check", "demo"]) == 1
     out = capsys.readouterr().out
     for line in ("changed at the source: SKILL.md", "removed at the source: MORE.md", "new at the source: NEW.md",
-                 "licence: the source's licence file differs"):
+                 "licence: the source's licence file changed"):
         assert line in out
 
 
@@ -119,6 +119,39 @@ def test_pin_takes_no_text(lab):
     assert tool.main(["pin", "demo", new]) == 0
     assert (ours / "SKILL.md").read_text() == before.replace(first, new)
     assert tool.main(["check"]) == 0
+
+
+@pytest.mark.parametrize("licence", ["MIT someone 2027\n", None])
+def test_pin_is_quiet_after_a_licence_change(lab, capsys, licence):
+    source, _, _ = lab
+    new = commit(source, {"LICENSE": licence})
+    assert tool.main(["check"]) == 1
+    assert "licence: " in capsys.readouterr().out
+    assert tool.main(["pin", "demo", new]) == 0
+    assert tool.main(["check"]) == 0
+    # Without a licence, the next change of the text must say again that it cannot be taken.
+    commit(source, {"a/demo/SKILL.md": skill(BODY.replace("Fourth", "Last"))})
+    assert tool.main(["check"]) == 1
+    assert ("no licence file" in capsys.readouterr().out) == (licence is None)
+
+
+@pytest.mark.parametrize("name", ["LICENCE", "COPYING", "license.md", "LICENSE-MIT"])
+def test_other_names_of_a_licence_file(lab, name):
+    source, _, first = lab
+    commit(source, {"LICENSE": None, name: "MIT someone\n"})
+    assert tool.main(["check"]) == 0
+
+
+def test_file_name_that_is_not_ascii(lab, capsys):
+    source, ours, _ = lab
+    first = commit(source, {"a/demo/说明.md": "一\n"})
+    assert tool.main(["diff", "demo"]) == 1
+    assert "new at the source: 说明.md" in capsys.readouterr().out
+    assert tool.main(["pin", "demo", first]) == 0
+    (ours / "说明.md").write_text("一\n", encoding="utf-8")
+    new = commit(source, {"a/demo/说明.md": "二\n"})
+    assert tool.main(["merge", "demo", new]) == 0
+    assert (ours / "说明.md").read_text(encoding="utf-8") == "二\n"
 
 
 def test_skill_removed_at_the_source(lab, capsys):

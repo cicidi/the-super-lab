@@ -25,7 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 IMPORTS = ROOT / "import-skills"
 SOURCE = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/blob/([0-9a-f]{40})/([^\s\"']+)")
-LICENCES = ("LICENSE", "LICENSE.md", "LICENSE.txt")
+LICENCE = re.compile(r"(licen[sc]e|copying)([-.].*)?", re.I)
 
 
 class Failure(Exception):
@@ -84,11 +84,16 @@ class Skill:
     def files(self, sha):
         """Files of the source's skill folder. At the root of a repository, only the top level."""
         if self.folder:
-            out = git("ls-tree", "-r", "--name-only", f"{sha}:{self.folder}", cwd=self.git_dir) \
+            out = git("ls-tree", "-r", "-z", "--name-only", f"{sha}:{self.folder}", cwd=self.git_dir) \
                 if git("ls-tree", sha, self.folder, cwd=self.git_dir) else ""
         else:
-            out = git("ls-tree", "--name-only", sha, cwd=self.git_dir)
-        return set(out.splitlines())
+            out = git("ls-tree", "-z", "--name-only", sha, cwd=self.git_dir)
+        return set(out.split("\0")) - {""}  # -z: git quotes a name that is not ASCII otherwise
+
+    def licence(self, sha):
+        """The text of the source's licence files; empty when it has none."""
+        top = git("ls-tree", "-z", "--name-only", sha, cwd=self.git_dir).split("\0")
+        return "".join(git("show", f"{sha}:{f}", cwd=self.git_dir) for f in sorted(top) if LICENCE.fullmatch(f))
 
     def read(self, sha, file):
         path = f"{self.folder}/{file}" if self.folder else file
@@ -101,13 +106,12 @@ class Skill:
         """What a merge does not do."""
         out = [f"removed at the source: {f}" for f in self.ours if f not in self.new_files]
         out += [f"new at the source: {f}" for f in sorted(self.new_files - self.old_files)]
-        top = git("ls-tree", "--name-only", self.new, cwd=self.git_dir).splitlines()
-        licence = next((f for f in LICENCES if f in top), None)
-        own = self.dir / "LICENSE"
-        if not licence:
-            out.append("licence: the source has no licence file any more")
-        elif not own.is_file() or git("show", f"{self.new}:{licence}", cwd=self.git_dir) != own.read_text(encoding="utf-8"):
-            out.append("licence: the source's licence file differs from our copy")
+        # Compared with our version of the source, so a reviewed change of the licence stays quiet after `pin`.
+        old, new = self.licence(self.pin), self.licence(self.new)
+        if not new and (old or out or self.changed()):
+            out.append("licence: the source has no licence file, so its new text cannot be taken")
+        elif new != old:
+            out.append("licence: the source's licence file changed")
         return out
 
     def set_pin(self):
