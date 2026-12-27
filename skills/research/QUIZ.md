@@ -14,6 +14,24 @@ The subject is the code change just made, or the topic just discussed if there
 is no code change. For a code change, the user should pass the quiz before
 merging.
 
+## Where the report goes
+
+Save it as `docs/state/quiz/<YYYY-MM-DD>-<short-name>.html` in the project. Before
+writing, run `git check-ignore <path>`. When it prints nothing, append the path to
+the file that `git rev-parse --git-path info/exclude` prints and check again; when
+you may not, say that git does not ignore it yet. Put the answers in the report
+behind a fold (`<details>`), closed.
+
+## Ask and mark
+
+1. Give the path of the report and write the questions in the reply too, numbered,
+   without the answers. Then wait.
+2. Mark each answer: right, partly right or wrong, with the reason and where it
+   shows in the code (`path:line`).
+3. Ask again about what was wrong or partly right, with a new question on the same
+   point. Stop when everything is right or the user wants to stop.
+4. For a code change, end by saying whether the user has passed.
+
 ## Unattended
 
 A quiz needs a person to answer it. With no human present, do not generate one:
