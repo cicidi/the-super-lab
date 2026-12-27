@@ -284,7 +284,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 - 升 MAJOR 时后两段归零，升 MINOR 时 PATCH 归零。一次改动占了几类，按最高的一类升。
 - 旧的两段号不改，`0.5` 当作 `0.5.0`；它的下一行就写三段。
 - `0.y.z` 表示还没定稿，这时要求变了也只升 MINOR。`state` 改成 `final` 的那次修改记 `1.0.0`，从此要求变了就升 MAJOR。
-- 这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 `0.1.0`（已定稿的记 `1.0.0`）。frontmatter 的 `version` 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- Change Log 的行全都早于 2026-12-27 时，可以没有这一列，下一次修改时再加。这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 `0.1.0`（已定稿的记 `1.0.0`）。frontmatter 的 `version` 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
 - 检查脚本 `change_log` 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。
 
 **其他：** 夹在 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。
@@ -611,3 +611,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | — | 2026-12-26 | DSGN-E、DSGN-L 写明对应的 parent PRD 条款；Lint 对死链只报告；DSGN-D 改成网站部署到本机（ARD-DA） |
 | — | 2026-12-26 | DSGN-E 加三段版本号和「一律叫 spec」；DSGN-J 加决定之间的依赖和依赖复核（parent ARD-DN、ARD-DO） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | DSGN-E：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做 |

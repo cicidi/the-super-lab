@@ -126,7 +126,7 @@ last_verified: 2026-12-12
 
 ## IMPL-I — spec-review 报告机械 MUST
 
-**状态：** 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 9 条里 2 条）
+**状态：** 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 6 条里 1 条）
 
 **目标：** spec-review 能找出机械 MUST 的违反，并给出修改建议（[ARD-P](../decision-history/spec-driven-development-decision-history.md#ard-p)）。
 
@@ -691,3 +691,4 @@ last_verified: 2026-12-12
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | IMPL-B、K、Q、Y、AE、AF、AJ、BA、BB 已完成（PR #57） |
 | 0.1.2 | 2026-12-26 | IMPL-I 的状态按放宽后的 TST-H 改写（ARD-DW） |
+| 0.1.3 | 2026-12-26 | IMPL-I：跟上 TST-H 最近的结果 |

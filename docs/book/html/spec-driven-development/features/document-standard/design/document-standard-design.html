@@ -514,7 +514,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>升 MAJOR 时后两段归零，升 MINOR 时 PATCH 归零。一次改动占了几类，按最高的一类升。</li>
 <li>旧的两段号不改，<code>0.5</code> 当作 <code>0.5.0</code>；它的下一行就写三段。</li>
 <li><code>0.y.z</code> 表示还没定稿，这时要求变了也只升 MINOR。<code>state</code> 改成 <code>final</code> 的那次修改记 <code>1.0.0</code>，从此要求变了就升 MAJOR。</li>
-<li>这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 <code>0.1.0</code>（已定稿的记 <code>1.0.0</code>）。frontmatter 的 <code>version</code> 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
+<li>Change Log 的行全都早于 2026-12-27 时，可以没有这一列，下一次修改时再加。这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 <code>0.1.0</code>（已定稿的记 <code>1.0.0</code>）。frontmatter 的 <code>version</code> 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
 <li>检查脚本 <code>change_log</code> 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。</li>
 </ul>
 <p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。</p>
@@ -1208,6 +1208,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做</td>
 </tr>
 </tbody></table></div>
       </div>
