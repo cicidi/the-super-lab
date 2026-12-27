@@ -73,7 +73,7 @@ Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
 ## Keywords (MUST, ARD-DX)
 
-A keyword that a script or a skill reads (a table header, a label at the start of a line, one of its fixed values) is English in everything new or touched; the prose around it may be Chinese. The Chinese forms of old documents stay readable and are not migrated, except the header `Blocking`: `ww lead` reads no other word, so old documents need it too. Not yet covered, because the scripts and skills that read them still use Chinese: the labels of **Research topics**, the `子问题归属` table and the handoff template.
+A keyword that a script or a skill reads (a table header, a label at the start of a line, one of its fixed values) is English in everything new or touched (what counts as new: **Concise** below); the prose around it may be Chinese. The Chinese forms of old documents stay readable and are not migrated, except the header `Blocking`: `ww lead` reads no other word, so old documents need it too. Not yet covered, because the scripts and skills that read them still use Chinese: the labels of **Research topics**, the `子问题归属` table and the handoff template.
 
 ## Edits to existing prose (MUST)
 
@@ -95,7 +95,8 @@ New text only: a document whose first Change Log row is dated 2026-12-27 or late
 An undergraduate programmer who reads only this one document must understand it (PRD-M, ARD-BO; tested by TST-V).
 
 - Write complete sentences. A keyword list, a chain of arrows (`A → B → fails`), or a cell full of abbreviations is not a sentence.
-- Explain every term or abbreviation at first use, or link it to the glossary. The glossary lives in one place: the parent design's appendix (`#glossary`). Add new terms there.
+- Explain every term or abbreviation at first use, or link it to the glossary. The glossary lives in one place: the parent design's appendix (`#glossary`). Add new terms there. A feature with no parent needs no glossary; it may keep one in its own design, and a link to that one counts (ARD-DZ).
+- In new text (see **Concise**), a name the author coined (a short name for a rule, a group or a source) and a trade word copied from the input are explained in **every** document that uses them, at the first use there; when that is in a table, a list or a diagram, in a line before it. The parent design's glossary counts; an explanation in any other document does not, and saying it again is not a repeat (ARD-DZ).
 - Body text may mix Chinese and English when it reads smoothly; an author's own words (such as a Problem Statement) keep their voice. Required headings and IDs stay English (ARD-BS).
 - These documents are called "spec", never by the Chinese word for it (ARD-DN; checked by `wording`, in the-super-lab only).
 - NICE (ARD-BN): prefer the plain word over the coined one. If a sentence needs an ID to make sense, say in words what the ID means the first time.
@@ -110,8 +111,10 @@ The tracker table is never in a design part, a supporting file or another docume
 
 A design for a feature with sub-problems carries a `子问题归属` table:
 `| 子问题 | 归属 | 依据 |`. Owner is one of `AI 查`, `人决定`, `AI 查完人决定`;
-evidence is a `raw/` path, a URL, or an `ARD-*` id. Unknowns are written
-`UNKNOWN`, never guessed. A pure standard/orchestration design may state not apply.
+evidence is a `raw/` path, a URL, an `ARD-*` id, or `UNKNOWN` as long as nothing
+was found; never a guess. The answer to the same question in Open Questions may say
+that the user has not given it: that cell holds the answer, this one the evidence,
+so the two do not disagree. A pure standard/orchestration design may state not apply.
 The AI must add rows for blind spots and risks the human did not ask about (PIPE-L).
 If every tracker row has Owner and Evidence, the design may link the tracker instead (ARD-AY).
 

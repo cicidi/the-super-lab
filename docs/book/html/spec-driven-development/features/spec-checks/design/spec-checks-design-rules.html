@@ -276,6 +276,7 @@
 <li>把写出的报告、埋下的问题和正确的改法交给另一次调用，问报告有没有指出同一个问题、严重度多少、建议的改法对不对。</li>
 </ol>
 <p>判断要附上报告里的原话。原话在报告里找不到、回答的格式不对，或者 spec-review 没写报告，这一次记为 <code>error</code>，不算找到。 严重度低于案例要求的，记为 <code>missed</code>。 每次运行打印一行，最后一行是找到几个、改法对几个；有一次没找到，退出码就是 1。</p>
+<p>加 <code>--clean</code> 时审的是认可过的范例（SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-BI">TST-BI</a>），一共三轮，每轮用一个新的临时目录，看不到前一轮的报告。 它列出严重度 3 及以上的问题，不判断是不是误报。报告读不懂时算出错，退出码是 1，不当作没有问题。</p>
 <a id="dsgn-i--l1-内容检查"></a><h4 id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> — L1 内容检查</h4>
 <p><a href="../../../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a> 比较 spec 目录的两个版本，报告消失了的内容。 它服务的规则属于 SDD（那里 test-plan 的 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-X">TST-X</a>）：决定性的内容叫 L1，不能为了让检查通过而删掉。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -363,6 +364,11 @@
 <td>0.9.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：检查另一个仓库时，仓库级的检查看那个仓库，不看工具所在的仓库（SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 发现）</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-H-A">DSGN-H-A</a>：加 <code>--clean</code>，审干净的范例（SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BE">IMPL-BE</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

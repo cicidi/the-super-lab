@@ -198,12 +198,12 @@ flowchart TD
   commit[&quot;引用里写明是哪个 commit&quot;]
   s12b{&quot;12. 有标题改了名吗？&quot;}
   anchor[&quot;在新标题上方保留旧的锚点&quot;]
-  s13[&quot;13. 可读性检查：把每个改过的章节重读一遍，&lt;br/&gt;把自己当成手上只有这篇文档和术语表的&lt;br/&gt;本科程序员&quot;]
+  s13[&quot;13. 可读性检查：把每个改过的章节重读一遍，&lt;br/&gt;把自己当成手上只有这篇文档和术语表的&lt;br/&gt;本科程序员；新写的内容里，自己起的名字&lt;br/&gt;和照搬的行话，在每篇第一次出现的地方&lt;br/&gt;写出意思&quot;]
   kw{&quot;有关键词罗列或箭头串吗？&quot;}
   sent[&quot;改写成句子&quot;]
   term[&quot;每个术语第一次出现时解释或加链接&quot;]
   miss{&quot;有术语不在术语表里吗？&quot;}
-  addg[&quot;把它加进术语表&quot;]
+  addg[&quot;把它加进术语表；&lt;br/&gt;没有 parent 的 feature 就地解释&quot;]
   cut[&quot;13. 精简检查：重复的改成链接，&lt;br/&gt;不影响维护者做法的句子删掉；没画流程图时，&lt;br/&gt;想一遍空输入、全部失败和中途停下；&lt;br/&gt;告诉用户省了哪几个可省的章节&quot;]
   next([&quot;转到：Process：第 14 到 16 步&quot;])
   start --&gt; s10
@@ -325,7 +325,7 @@ flowchart TD
   prd[&quot;prd：问题、目标、&lt;br/&gt;带 PRD id 的需求&quot;]
   defer{&quot;有内容被推迟吗？&quot;}
   ard[&quot;把这次推迟记成 decision-history&lt;br/&gt;里的一条 ARD&quot;]
-  five[&quot;进入 Downstream 之前：Resources Needed&lt;br/&gt;写明五项：限制、偏好、时间、&lt;br/&gt;资源、工具&quot;]
+  five[&quot;进入 Downstream 之前：Resources Needed&lt;br/&gt;写明五项：限制、偏好、时间、&lt;br/&gt;资源、工具；输入没给的预算、期限&lt;br/&gt;和别的限制，加一行 QUES 问知道的人&quot;]
   appl{&quot;五项里有不适用的吗？&quot;}
   na[&quot;那一项写 not apply，不能留空&quot;]
   design[&quot;design：行为、契约、边界、归属表或指向&lt;br/&gt;question tracker 的链接、证据或 UNKNOWN；&lt;br/&gt;每个 feature 只有一个 Open Questions tracker&quot;]
@@ -677,6 +677,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>Flow：第 13 步加精简检查；章节标题一图加可省的章节（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-26</td>
+<td>Flow：第 13 步加一句，自己起的名字和照搬的行话，每篇各解释一次（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>）；prd：输入没给的限制要列成未决问题（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

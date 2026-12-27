@@ -11,7 +11,7 @@ Use prose for a single claim, a reason, or a sequence that is not a procedure. O
 **Readable by an undergraduate (MUST, PRD-M / ARD-BO).** The reader has only this document and the glossary in the parent design's appendix.
 
 - Write complete sentences with a subject and a verb. Not keyword strings, not `A → B → fails` arrow chains, not slash lists like `organize/lint/sync`.
-- Explain a term or an abbreviation where it first appears, or link it to the glossary. If the glossary lacks it, add it there.
+- Explain a term or an abbreviation where it first appears, or link it to the glossary. If the glossary lacks it, add it there; a feature with no parent has none to add to. In new text, a name you coined, or a trade word copied from the input, is explained in every document that uses it, unless that glossary holds it (`SPEC-STANDARD.md` §Readability, ARD-DZ).
 - NICE (ARD-BN): one idea per sentence; split a sentence that needs two semicolons.
 - NICE: use bold only for the label at the start of a list item or a paragraph, not inside sentences for emphasis.
 - NICE: say what an ID means in words the first time it matters ("PRD-F, the rule for conflicting decisions").

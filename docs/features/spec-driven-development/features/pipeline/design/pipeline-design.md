@@ -175,7 +175,7 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 | <问题> | `AI 查`、`人决定` 或 `AI 查完人决定` | `raw/` 路径（其他读者打不开也可以，[ARD-BW](../../../decision-history/spec-driven-development-decision-history.md#ard-bw)）、网址或 `ARD-*` 编号 |
 
 - 归属只能是这三种之一。人没问到的盲区和风险，AI 必须主动加行。
-- 依据必须能追溯；查不到写 `UNKNOWN`，不能写推测。
+- 依据必须能追溯；查不到写 `UNKNOWN`，不能写推测。同一个问题在未决问题表里可以写「用户没有给出」：那一栏写回答，这一栏写依据，两处不矛盾。
 - spec-review 检查两种问题：有结论却没有依据；该写 `UNKNOWN` 的地方写成了事实。
 - 允许：如果每个子问题都已经是问题清单里的一行，并且每行都有负责人和依据，design 可以只放一个链接，不再抄一张表（[ARD-AY](../../../decision-history/spec-driven-development-decision-history.md#ard-ay)）。
 
@@ -685,3 +685,4 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | — | 2026-12-26 | 提交前的 Flow：闸门通过的条件写成完整的话 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | PIPE-E-A 和未决问题表的关键字改用英文（parent ARD-DX） |
+| 0.2.1 | 2026-12-26 | PIPE-L：写明依据一栏和未决问题的回答一栏分别写什么 |
