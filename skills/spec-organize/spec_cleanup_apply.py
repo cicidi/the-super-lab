@@ -114,6 +114,8 @@ def row_problem(root: Path, row: dict, folders: dict, co: scan.Checkout, refs: s
         if scan.is_prose(rel, path) and row["内容已读"] in ("", "不适用"):
             return "“内容已读”栏是空的"
         files = [rel]
+    if any(scan.protected(root / r) for r in files):
+        return "里面有 PROTECTED 块，只有人能解除保护"
     if any(r in co.changed for r in files):
         return "有没提交的改动"
     sure, maybe = ({s for r in files for s in found.get(r, {})} for found in (refs.sure, refs.maybe))

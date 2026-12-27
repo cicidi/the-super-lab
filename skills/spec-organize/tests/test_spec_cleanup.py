@@ -737,6 +737,34 @@ def test_two_rows_cannot_take_both_copies(repo):
     assert here(repo, "raw/k1.md") != here(repo, "raw/k2.md")
 
 
+LOCK = "<!-- PROTECTED:CORE -->\nnever change this\n<!-- END PROTECTED:CORE -->\n"
+
+
+def test_a_file_with_a_protected_block_is_no_candidate(repo):
+    """TST-AM. Not as a whole, not in part, not as a copy, not in a page folder."""
+    put(repo, f"{F}/raw/f.md", LOCK)
+    put(repo, f"{F}/raw/long.md", sections(30) + LOCK)
+    put(repo, f"{F}/raw/g1.md", "same\n" + LOCK, NEW)
+    put(repo, f"{F}/raw/g2.md", "same\n" + LOCK, NEW)
+    put(repo, f"{F}/raw/old-site/start.html", "<link href=look.css>\n" + LOCK)
+    put(repo, f"{F}/raw/b2.md", "It tells how `<!-- PROTECTED -->` is written.\n")
+    listed = rows(scan(repo))
+    assert not {"raw/f.md", "raw/long.md", "raw/g1.md", "raw/g2.md", "raw/old-site"} & set(listed)
+    assert "raw/b2.md" in listed  # it only names the marker
+
+
+def test_a_row_for_a_protected_file_is_skipped(repo):
+    """TST-AM. The list is text anyone can edit, or is older than this check."""
+    put(repo, f"{F}/raw/f.md", "note f\n" + LOCK.replace("PROTECTED", "OPEN"))
+    target = scan(repo)
+    old = hashlib.sha256((repo / F / "raw/f.md").read_bytes()).hexdigest()
+    put(repo, f"{F}/raw/f.md", "note f\n" + LOCK)
+    target.write_text(target.read_text().replace(old, hashlib.sha256((repo / F / "raw/f.md").read_bytes()).hexdigest()))
+    confirm(target, "raw/f.md")
+    assert "PROTECTED" in apply(repo, target)
+    assert here(repo, "raw/f.md")
+
+
 def test_cutting_a_long_file_keeps_the_whole_one_in_the_trash(repo):
     target = scan(repo)
     old = (repo / F / "raw/long.md").read_text()

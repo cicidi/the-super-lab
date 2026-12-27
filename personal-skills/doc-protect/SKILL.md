@@ -74,8 +74,8 @@ Content that AI must never modify, move, remove, or reformat.
 <!-- END PROTECTED:CRITICAL-RULES -->
 ```
 
-The name is a label only. Tools pair blocks by order (open → next close); they do not check
-that the closing name matches, so always close a named block with the same name.
+The name is a label only. No tool checks that the markers pair or that the names match, so
+always close a named block with the same name.
 
 ## Rules
 
