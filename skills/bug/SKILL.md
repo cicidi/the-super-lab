@@ -81,10 +81,12 @@ or feature requests that need discussion.
    `enhancement` for a feature. `gh issue create` fails when a label does not
    exist: check with `gh label list --repo {owner}/{repo} --limit 1000` and leave out a
    missing one.
-6. **Create:**
+6. **Create:** with your file tool, write the title to a file `title` and the body to a
+   file `body` in a temporary folder `{dir}` outside the repo. Never put their text into the
+   command itself: the shell would run what stands in backticks or `$( )`.
    ```bash
-   gh issue create --repo {owner}/{repo} --title "{title}" \
-     --body "{body}" --label "{labels}"
+   gh issue create --repo {owner}/{repo} --title "$(cat "{dir}/title")" \
+     --body-file "{dir}/body" --label "{labels}"
    ```
 7. **Link:** if this was an AI mistake, also run the heal branch to log a trace
 
@@ -106,7 +108,16 @@ ls ~/.config/opencode/hooks/on-self-heal.sh 2>/dev/null       # OpenCode: script
 grep -qs on-self-heal.sh ~/.config/opencode/config.json ~/.config/opencode/opencode.json && echo registered
 ```
 
-If a script is missing or not registered, tell the user:
+walter-worker can record suspected corrections by itself, in another place:
+
+```bash
+find ~/.coworker/analytics/traces -name 'correction-*.md' 2>/dev/null | wc -l            # how many
+find ~/.coworker/analytics/traces -name 'correction-*.md' 2>/dev/null | sort | tail -1   # the newest
+```
+
+If there are any, tell the user how many and which is the newest, and that Heal does not
+read them: some are false alarms, and none says which project it belongs to.
+If there are none and a script is missing or not registered, tell the user:
 "Self-heal hook is not active for {ide} — corrections are only logged when
 you run Heal yourself." Do NOT install or register the hook unless the user
 explicitly asks. When the user does ask:
@@ -129,8 +140,10 @@ When the user corrects the AI:
    ```yaml
    - id: <uuid>
      timestamp: <ISO8601>
-     context: <what the AI did wrong>
-     correction: <what the user said>
+     context: |
+       <what the AI did wrong>
+     correction: |
+       <what the user said>
      category: code-conventions | workflow | security | architecture | tool-use
    ```
 3. Confirm: "Logged. Run /bug → Heal → Analyze Patterns later to generate prevention rules."

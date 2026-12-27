@@ -177,7 +177,7 @@ bug 现在有两条分支：
 Heal 要由用户发起。记录和生成规则现在没有接上：
 
 - 本机注册了 walter-worker 的 `on-correction.py`，它会把疑似的纠正记成草稿，写在 `~/.coworker/analytics/traces/`。它会误报，例如把子 agent 的报告当成用户的纠正。
-- Heal 读的是 `.self-healing/traces/`，检查的是旧的 `on-self-heal.sh`，这个脚本在本机已经不存在。
+- Heal 读的是 `.self-healing/traces/`，检查的是旧的 `on-self-heal.sh`，这个脚本在本机已经不存在。2026-12-26 起，它也数出上面那些草稿有几条并告诉用户，但不读它们（bug 的 DSGN-G）。
 - Heal 只检查并告诉用户，不替用户注册 hook（bug 的 ARD-M）。
 
 
@@ -241,3 +241,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | — | 2026-12-26 | 目录加 devil-advocate（ARD-N），移除 english-grammar-fix（ARD-O），仍是 26 个 |
 | — | 2026-12-26 | create-video-workflow 的 QUES-G 已定，正文跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | DSGN-AM：Heal 会报告 walter-worker 记下的草稿有几条 |
