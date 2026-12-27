@@ -85,7 +85,8 @@ items:
   confidence: 0.4
   claude_audit: 'disagree with the fail votes: compared by script on 2026-12-26, docs/INDEX.md links all
     132 committed documents, none missing and no dead link; the judge sees only an excerpt of the
-    index and says itself that it cannot tell'
+    index and says itself that it cannot tell; the user agreed on 2026-12-26 that
+    the judge is wrong here'
 - id: BAD-B
   verdict: pass
   votes:
