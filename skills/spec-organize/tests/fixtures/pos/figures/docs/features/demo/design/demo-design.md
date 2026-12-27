@@ -61,8 +61,7 @@ Draft notes live in [raw notes](../raw/notes.md#open-points) and are not committ
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-
-- Whether to add a `--quiet` flag.
+| QUES-A | Should there be a `--quiet` flag? | Not decided. | maintainer | no |
 
 ## Reversibility
 

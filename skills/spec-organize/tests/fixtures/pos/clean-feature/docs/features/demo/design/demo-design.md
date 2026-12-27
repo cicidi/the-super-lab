@@ -57,8 +57,7 @@ A single command that runs the thing and prints the result.
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-
-- Whether to add a `--quiet` flag.
+| QUES-A | Should there be a `--quiet` flag? | Not decided. | maintainer | no |
 
 ## Reversibility
 

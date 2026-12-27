@@ -59,6 +59,9 @@ A query that forgets the filter shows deleted notes. All queries go through one 
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 There is no open question.
 
 ## Reversibility
