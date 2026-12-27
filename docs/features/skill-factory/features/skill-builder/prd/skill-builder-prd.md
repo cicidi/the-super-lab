@@ -17,9 +17,9 @@ opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 ## Overview
 
 skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么步骤做。
-`skill` 负责在 the-super-lab 里创建、修改、导入和列出 skill。
+`skill-builder` 负责在 the-super-lab 里创建、修改、导入、更新和列出 skill。
 需求起点是用户的一句话："我要做一个skill factory"。
-里面放自己写的好 skill，也放导入的别人的 skill（会话 ses_14b5b4b7，2026-06-10）。
+这个 factory 里放自己写的好 skill，也放导入的别人的 skill（会话 ses_14b5b4b7，2026-06-10）。
 
 ## Goals and Success Metrics
 
@@ -51,7 +51,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 用户原话是"name 和文件夹必须匹配"（ses_14aa890f，2026-06-11）。
 这些规则统一写在仓库根目录的 `CONVENTIONS.md`，它随第一个提交出现（commit 5d9747e）。
 
-**PRD-D edit 只做小改动。** edit 用于用户"发现问题了"时做"微小的改动"，不另建重复的 skill。
+**PRD-D edit 只做小改动。** 用户"发现问题了"，就用 edit 做"微小的改动"，不另建重复的 skill。
 写法和验证流程照样要走一遍（ses_14aa890f，2026-06-10）。
 目标 skill 不存在，或改动达到重写八成以上时，转去 create（parent decision history 第 0099 条）。
 
@@ -74,11 +74,11 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 **PRD-I 自举并迭代。** 自举指用 create 造出 import 和 edit 这两个工具本身。
 产出的 skill 不好时，先修 create，再重新生成并复审，如此反复（ses_14aa890f，2026-06-10）。
 
-**PRD-J 先改 spec。** 新建和修改 skill 都先写或先改它的 SDD spec，再动 SKILL.md；SKILL.md 里写明 spec 在哪。
+**PRD-J 先改 spec。** 新建和修改 skill 时，都先写或先改它的 SDD spec，再动 SKILL.md；SKILL.md 里写明 spec 在哪。
 用户 2026-12-25 要求（会话 3614a260；[skill-factory 的 ARD-J](../../../decision-history/skill-factory-decision-history.md#ard-j)）。
 
-**PRD-K 导入前先读一遍。** 保存之前读完 `SKILL.md` 和随附的文件。发现往外发数据、运行下载来的代码、删文件或索要密钥的指令，就给用户看，问还要不要导入。
-用户不同意，什么都不存。用户没有提过这一条，是 agent 定的（design 的 QUES-B）。
+**PRD-K 导入前先读一遍。** 保存之前读完 `SKILL.md` 和随附的文件。发现往外发数据、运行下载来的代码、删文件或索要密钥的指令，就给用户看，并问用户还要不要导入。
+用户不同意，就什么都不存。这一条用户没有提过，是 agent 定的（design 的 QUES-B）。
 
 **PRD-L 导入时不写 spec。** 第一次用 edit 修改导入的 skill 时，再补上它的 spec。
 用户 2026-12-25：「skillBuilder import 的时候不用重新写spec 直接import 就行」（会话 3614a260，skill-factory 的 ARD-J）。
@@ -92,7 +92,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 
 ## Resources Needed
 
-需要 GitHub 和网页搜索能力（PRD-B），以及 `coworker` 命令行工具来列出 skill。
+需要 GitHub 和网页搜索能力（PRD-B）。列出 skill 只读本仓库的文件夹，不需要别的工具（design 的 DSGN-D）。
 人力上，每次 create、edit、import 都要用户审阅一次（PRD-H）。
 
 ## Change Log
@@ -109,3 +109,5 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | — | 2026-12-26 | 加 PRD-K（导入前先读一遍，原来写在 Out of Scope）和 PRD-L（导入时不写 spec）（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 新增 PRD-M：导入的 skill 能定期更新；PRD-A 加 update |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 概述用现在的名字并补上“更新”；list 不再需要 `coworker` 命令行工具 |
