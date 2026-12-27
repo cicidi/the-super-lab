@@ -1,5 +1,7 @@
 # Real fixture: docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md
-# Derived by hand from the 依赖/挡住 lines (2026-11-24). Re-derive when that impl-plan changes.
+# as it was in commit 0eb2437 (2026-11-24); most steps are done since. Run on that text:
+#   git show 0eb2437:docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md
+# Derived by hand from the 依赖/挡住 lines.
 # Done (no ticket): IMPL-A ("这一项已经完成"), IMPL-P ("这一项已于 2026-11-24 完成").
 # Edges to done IMPLs are skipped. Report must list P's non-IMPL text "本批 spec 修改完成".
 absent: IMPL-A, IMPL-P

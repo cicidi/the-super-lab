@@ -431,9 +431,10 @@ of that file, in the same words; an issue number becomes the file name without `
   who holds it. Otherwise set `Status: claimed` and one line `Claimed-by: <branch> @ <worktree> <time>`
   under it, replacing an old one. Read the file again: the line is not yours → you lost the race, stop.
 - **done:** `Status: done`, and append `done: <code repo>@<short sha>`.
-- **handoff:** append the `## Handoff` block to the anchor file, then append
-  `handed-off: <branch> @ <worktree> <time> — see <anchor>` to every unfinished ticket it lists.
-- **resume:** read the last `## Handoff` block, list the tickets with `Status: claimed`, append
+- **handoff:** append the `## Handoff` block to `<path>/<f>/map.md`, also when the anchor is `_feature.md`:
+  a new session is shown only what is in `map.md` (ARD-X). No such file → create it with the first line
+  `# <f>`. Then append `handed-off: <branch> @ <worktree> <time> — see map` to every unfinished ticket it lists.
+- **resume:** read the last `## Handoff` block of `map.md` (none there → of `_feature.md`), list the tickets with `Status: claimed`, append
   `branch: <branch> @ <worktree> — <goal of this session>` to the anchor file, give the recap.
 
 Do not run `coworker feature edit --tracker-issue` for a local anchor: it takes a GitHub issue.
