@@ -70,3 +70,4 @@ agent 回复"明白——用本地 GPU 跑 Whisper CLI，不走 API"，并重写
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 transcribe-audio 的决策 |
 | — | 2026-11-24 | ARD-E 的后果补记：本仓库 create-video-workflow 已补上 Phase 1 分流 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 更正 2026-11-24 的第二行：那次补记的后果写在 ARD-A 下，不是 ARD-E |

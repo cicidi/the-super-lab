@@ -55,7 +55,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>需求已经很清楚、或用户只想要一个快速回答时，不用本 skill（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 导入清单只有 wayfinder、grill-with-docs、domain-modeling、prototype 四个，没有 <code>/grilling</code>（wayfinder-import-spec 的 Files to Import）。 2026-11-24 用户同意补导 <code>/grilling</code>（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>不需要外部服务或 API key。运行时依赖两个 skill：<code>/grilling</code> 和 <code>/domain-modeling</code>。 两者现在的位置见 Overview。人力上，访谈必须有真人在场回答问题（import-skills/wayfinder/SKILL.md 的 HITL 定义）。</p>
+<p>不需要外部服务或 API key。运行时依赖两个 skill：<code>/grilling</code> 和 <code>/domain-modeling</code>。 <code>/grilling</code> 的目录已删除，内容在 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>）；<code>/domain-modeling</code> 在 <code>import-skills/domain-modeling/</code>。人力上，访谈必须有真人在场回答问题（import-skills/wayfinder/SKILL.md 的 HITL 定义）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -86,6 +86,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>Resources Needed 直接写出 <code>/grilling</code> 和 <code>/domain-modeling</code> 现在的位置，不再指向 Overview，那里只写了前者当时的位置</td>
 </tr>
 </tbody></table></div>
       </div>

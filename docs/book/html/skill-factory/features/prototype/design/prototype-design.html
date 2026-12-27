@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="prototype--用完就扔的原型">prototype — 用完就扔的原型</h2>
-<p>本篇说明 <code>prototype</code> 这个 skill 现在怎么工作。源文件：<a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a>。 commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 <code>import-skills/</code>（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）；内容没有改过。</p>
+<p>本篇说明 <code>prototype</code> 这个 skill 现在怎么工作。源文件：<a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a>。 commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 <code>import-skills/</code>（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）；2026-12-25 在 <code>SKILL.md</code> 里加了本仓库自己的规则，见 Implementation Decisions。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p>有些设计问题在纸上想不清，例如状态机遇到少见的情况会怎么走，或者页面该长什么样。 wayfinder 定方向时需要这样一种 brief：能做出具体的东西，让人看了再判断（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
 <h3 id="solution">Solution</h3>
@@ -332,7 +332,7 @@ flowchart TD
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/prototype-prd.html">PRD</a>，决策见 <a href="../decision-history/prototype-decision-history.html">decision-history</a>。 2026-11-05 用户说&quot;干净整洁 易读给我整5个styple 选一个&quot;，agent 用本 skill 做了 5 种样式的对比页（1afe4b90）。 用户随后改要 Google Cloud 文档风格；对比页 proto-clean-styles.html 按用户的提交范围留在本地，没有提交（~/.coworker/memory 的 commit scope 一条）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>自己从头写原型 skill：被否决，直接导入 Matt Pocock 的版本（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-E">ARD-E</a>）。 像 wayfinder 那样改写正文：被否决，只改 frontmatter（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-C">ARD-C</a>）。 在 wayfinder 里写死 skill 名字：被否决，做成可替换的接口（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-D">ARD-D</a>）。</p>
+<p>自己从头写原型 skill：被否决，直接导入 Matt Pocock 的版本（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-E">ARD-E</a>）。 像 wayfinder 那样改写正文：被否决，导入时只改 frontmatter（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-C">ARD-C</a>）。 在 wayfinder 里写死 skill 名字：被否决，做成可替换的接口（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-D">ARD-D</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>补导的细节文件停在 fa460cb，上游之后的改动（如 6bcbcb0 改用 HTML 演示）不会自动跟进（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。 用户说不提交时，原型只留在本地，没有分支可以找回，例如 2026-11-05 的原型页（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -449,6 +449,11 @@ flowchart TD
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>开头的「内容没有改过」更正为：2026-12-25 加过本仓库自己的规则；Alternatives 写明只改 frontmatter 说的是导入时</td>
 </tr>
 </tbody></table></div>
       </div>

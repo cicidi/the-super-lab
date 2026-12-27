@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="english-grammar-fix--需求">english-grammar-fix — 需求</h2>
-<p>本篇从过去的对话和提交记录里，整理用户对 <code>english-grammar-fix</code> 这个 skill 的需求。 实现见 <a href="../design/english-grammar-fix-design.html">design</a>。 决策的来由见 <a href="../decision-history/english-grammar-fix-decision-history.html">decision-history</a>。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。 Claude Code 的输入记录在 <code>~/.claude/history.jsonl</code>，按会话 id 前 8 位引用。</p>
+<p>本篇从过去的对话和提交记录里，整理用户对 <code>english-grammar-fix</code> 这个 skill 的需求。 本 skill 已于 2026-12-26 移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>），没有取代者，下文记的是移除前的需求。 实现见 <a href="../design/english-grammar-fix-design.html">design</a>。 决策的来由见 <a href="../decision-history/english-grammar-fix-decision-history.html">decision-history</a>。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。 Claude Code 的输入记录在 <code>~/.claude/history.jsonl</code>，按会话 id 前 8 位引用。</p>
 <h3 id="overview">Overview</h3>
 <p><code>english-grammar-fix</code> 帮英语不是母语的用户，修正 AI 写出的英文里的小语法错误。 适用的文字有代码注释、commit message、PR 描述和文档（SKILL.md 开头一段）。 它最早叫 <code>auto-patches</code>，2026-03-30 随 ai-coworker 的第一个提交出现（walter-worker commit c3f771f）。 当天用户在 Claude Code 里手动调用过一次 <code>/dev-ai-tool-auto-patches</code>（会话 e6c678f2）。 最初提出这个需求的那段对话没有找到，属于 UNKNOWN。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
@@ -78,6 +78,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>写明 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>）；health 改为 stale，和 design 一致</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # youtube-summarize — YouTube 视频转写与总结
 
 本篇说明 `youtube-summarize` 这个 skill 现在怎么工作。
-源文件：`personal-skills/youtube-summarize/SKILL.md`（commit d64e05c 定稿，之后没有再改过）。
+源文件：`personal-skills/youtube-summarize/SKILL.md`（2026-07-18 分四次提交写成，最后一次是 commit d64e05c；之后的改动见本篇的 Change Log）。
 
 ## Problem Statement
 
@@ -310,3 +310,4 @@ Whisper 固定使用 `base` 模型，中文准确率有限；兄弟 skill transc
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-B、C、E、F 和图：只下载这一个视频；先取时长；Whisper 和 OCR 的文字带时间戳，OCR 不再只留最后一帧 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 更正开头的「之后没有再改过」：2026-12-25 和 2026-12-26 都改过 SKILL.md |

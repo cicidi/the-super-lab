@@ -321,7 +321,7 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-h
 | QUES-C | auto 语言检测以哪个为准（PRD-C）？ | 以 `ocr.py` 为准：看名字里的汉字（ARD-H） | cicidi | no |
 | QUES-D | 要不要把 Unlimited-OCR 加为可选引擎（PRD-C）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加。照 agent 2026-07-22 的建议维持现状，两个引擎够用；以后有需要再开 | cicidi | no |
 | QUES-E | 要不要支持 Excel 等输出，或把一个文件夹拆成多份文档（PRD-A）？ | 当前只出一份 md 或 txt。留着：这是新功能，拆分的规则也只有用户知道。 | cicidi | no |
-| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已改为 `~/.claude/skills/pic-to-txt/ocr.py`（commit `de8083a`） | cicidi | no |
+| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已改。现在从 `${CLAUDE_PLUGIN_ROOT}` 写起（commit `8bdc564`）；复制安装时用 skill 被复制到的文件夹 | cicidi | no |
 | QUES-G | 2026-07-18 用户选引擎的原始答案是什么（PRD-C、PRD-D）？ | 只有 agent 的复述，答案没有存档。留着：这是只有用户记得的事实，不影响现在的做法。 | cicidi | no |
 | QUES-H | 不是 HEIC 的图片，什么时候用 `ocr.py`，什么时候用第 2 步的内联代码？`SKILL.md` 第 110 到 112 行说 `ocr.py` "handles the OCR heavy lifting"；第 159 到 160 行只说 HEIC 要用 `ocr.py`；第 162 到 189 行给的是两段内联代码 | 已定（agent 按用户 2026-12-25「别再问我了」定）：所有图片都用 `ocr.py`，`SKILL.md` 第 2 步的两段内联代码删掉；内联的 PaddleOCR 代码用的是旧接口，在 3.x 上跑不通 | cicidi | no |
 
@@ -344,3 +344,4 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-h
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-C、DSGN-E：`--list`；一张图读不了只算它自己的；读一张存一张；脚本自己读图并摆正；收 tif；有了自动测试 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | QUES-F 的答案更新到现在的路径写法 |

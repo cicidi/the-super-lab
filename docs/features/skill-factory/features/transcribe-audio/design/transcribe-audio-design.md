@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # transcribe-audio — 本地显卡音频转文字
 
 本篇说明 `transcribe-audio` 这个 skill 现在怎么工作。
-源文件：`personal-skills/transcribe-audio/SKILL.md`（commit ee5f3d5），与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同。
+源文件：`personal-skills/transcribe-audio/SKILL.md`（commit ee5f3d5 加入）。加入时与 hackathon-video-gen 仓库 commit ca6bb23 的版本完全相同，现在两份内容已经不同。
 下文把 hackathon-video-gen 简称 hvg。
 
 ## Problem Statement
@@ -269,7 +269,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 用户说的"full transcript"指什么（PRD-A）？ | SKILL.md 只有 `--output_format all` 可能对应。留着：这句话的意思只有用户知道；现在默认出 txt，用户要时用 `--output_format all`。 | cicidi | no |
+| QUES-A | 用户说的"full transcript"指什么（PRD-A）？ | SKILL.md 只有 `--output_format all` 可能对应。留着：这句话的意思只有用户知道；现在一律用 `--output_format all` 转写，默认给用户 txt，用户要时再给 srt、tsv 或全部（DSGN-C）。 | cicidi | no |
 | QUES-B | 要不要把转写合到用户"已有的那个 skill"里，而不是另起一个（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持独立 skill，和现状、ARD-E 一致；两边的 Whisper 用法重复，先接受。skill 没有因此改动 | cicidi | no |
 | QUES-C | 本仓库的 create-video-workflow 要不要补上 hvg ca6bb23 的 Phase 1 路由（PRD-D）？ | 已补上（create-video-workflow 的 ARD-P） | cicidi | no |
 | QUES-D | 批量处理时，临时音频文件要不要按输入文件命名？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要。临时文件用原文件全名加 `.mp3`，放在 `mktemp -d` 新建的文件夹里；`SKILL.md` 第 1 步和 DSGN-B 已改 | cicidi | no |
@@ -280,7 +280,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/transcribe-audio/SKILL.md`，用 `git revert` 即可撤回。
-hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
+hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commit ca6bb23），内容已经不同，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
 
@@ -296,3 +296,4 @@ hvg 里还有一份相同的副本，两边要分别撤回。已安装的副本�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-A 到 DSGN-E 和图：显卡以 PyTorch 为准；批量不漏文件；不覆盖用户的文件；读不了的文件不算成功 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 开头和回退一节更正：与 hvg 的副本只在加入时相同，现在已经不同；QUES-A 的答案改成和 DSGN-C、`SKILL.md` 一致：一律用 `--output_format all`，默认给 txt |

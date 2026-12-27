@@ -11,8 +11,8 @@ last_verified: 2026-11-24
 
 本篇按时间倒序记录 `pic-to-txt` 这个 skill 的关键决策。
 需求见 [PRD](../prd/pic-to-txt-prd.md)，设计见 [design](../design/pic-to-txt-design.md)。
-所有决策都出自 2026-07-18 的会话 b1cdd2d6，同日由 commit 1e029ae 落地。
-此后这个 skill 没有再改过（`git log --follow`）。
+ARD-A 到 ARD-E 出自 2026-07-18 的会话 b1cdd2d6，同日由 commit 1e029ae 落地。
+ARD-F 到 ARD-H 出自用户 2026-11-24 的审阅回复，同日由 commit 23f0dd9 落地。
 
 ## Decision Log
 
@@ -86,3 +86,4 @@ last_verified: 2026-11-24
 | — | 2026-11-24 | 新增 ARD-F（HEIC）、ARD-G（触发词）、ARD-H（auto 描述） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | 更正开头：ARD-F 到 ARD-H 出自 2026-11-24，去掉「此后没有再改过」 |

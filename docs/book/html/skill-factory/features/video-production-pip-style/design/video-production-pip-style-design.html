@@ -32,11 +32,11 @@
       
       <div class="doc-body">
         <h2 id="video-production-pip-style--画中画引用式视频制作指南">video-production-pip-style — 画中画引用式视频制作指南</h2>
-<p>本篇说明 <code>video-production-pip-style</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/video-production-pip-style/SKILL.md"><code>personal-skills/video-production-pip-style/SKILL.md</code></a>（commit 9e4fb21 加入本仓库，之后没有改动）。 目录下只有 SKILL.md 一个文件。</p>
+<p>本篇说明 <code>video-production-pip-style</code> 这个 skill 现在怎么工作。 源文件：<a href="../../../../../../../personal-skills/video-production-pip-style/SKILL.md"><code>personal-skills/video-production-pip-style/SKILL.md</code></a>（commit 9e4fb21 加入本仓库，之后的改动见本篇的 Change Log）。 目录下只有 SKILL.md 一个文件。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p>用户在做一个 YouTube 频道，看中一位博主&quot;讲话人加大量引用&quot;的视频形式，想照着做（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-B">PRD-B</a>）。 但这种形式由哪些画面组成、各占多少时间、背景怎么做，用户并不清楚，还问了能不能用绿幕（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="solution">Solution</h3>
-<p>先按用户要求每 10 秒截一帧，量化样例视频的风格（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 再把结果写成一份制作指南：设备、背景、PiP spec、五个制作阶段、分镜模板和检查清单（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。</p>
+<p>先按用户要求每 10 秒截一帧，量化样例视频的风格（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-D">PRD-D</a>）。 再把结果写成一份制作指南：设备、背景、PiP spec、五个制作阶段、分镜模板和检查清单（<a class="id-ref" href="../prd/video-production-pip-style-prd.html#PRD-E">PRD-E</a>）。 PiP 指讲话人缩成一个圆形小窗、主画面放引用素材的画面形式；小窗多数在左侧居中（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为创作者，我写稿时就标出哪里要放引用，剪辑时照着标记做 PiP。</li>
@@ -442,12 +442,12 @@ flowchart TD
 <th>缓解</th>
 </tr></thead><tbody>
 <tr>
-<td>PiP 尺寸的几处数字互相矛盾，照做会得到过大的框</td>
-<td>暂无；见 <a class="id-ref" href="#QUES-C">QUES-C</a></td>
+<td>圆形小窗做得太大，看起来业余</td>
+<td>SKILL.md 的尺寸已统一为实测的约占画面宽 22%，反模式里也写了这一条（<a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="#QUES-C">QUES-C</a>）</td>
 </tr>
 <tr>
-<td>关键帧坐标和 Inspector 位置用的不是同一套坐标，照抄会放错位置</td>
-<td>暂无；见 <a class="id-ref" href="#QUES-D">QUES-D</a></td>
+<td>关键帧的具体数值没有在 Resolve 里实测过，第一次做时要自己调</td>
+<td>SKILL.md 已去掉旧坐标，写明先调好一次再照抄；见 <a class="id-ref" href="#QUES-D">QUES-D</a></td>
 </tr>
 <tr>
 <td>分析报告在另一个项目里，项目删掉后来源就断了</td>
@@ -593,6 +593,11 @@ flowchart TD
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>更正三处过时的说法：skill 加入后改过；PiP 是圆形小窗、多数在左侧居中，不是角落小框；尺寸矛盾已由 <a class="id-ref" href="../decision-history/video-production-pip-style-decision-history.html#ARD-H">ARD-H</a> 解决、旧坐标已去掉，风险表照此改</td>
 </tr>
 </tbody></table></div>
       </div>
