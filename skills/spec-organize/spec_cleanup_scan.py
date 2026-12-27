@@ -114,6 +114,11 @@ def lines_of(path: Path) -> list[str] | None:
     return [line + "\n" for line in lines[:-1]] + ([lines[-1]] if lines[-1] else [])
 
 
+def protected(path: Path) -> bool:
+    """Whether a line of the file opens a PROTECTED block: only a person may change what is in it (DSGN-C)."""
+    return any(re.search(r"(?m)^\s*<!--\s*PROTECTED\b", text) for text in readings(path))
+
+
 def is_prose(rel: str, path: Path) -> bool:
     """A text file an agent can read for conclusions. An exported page is not one (DSGN-G)."""
     suffix = PurePosixPath(rel).suffix.lower()
@@ -146,8 +151,8 @@ class Checkout:
         self._committed: dict[str, int] | None = None
 
     def mine(self, rel: str) -> bool:
-        """A committed file is in every checkout; only the main one lists it (DSGN-B)."""
-        return self.main or rel not in self.tracked
+        """A committed file is in every checkout; only the main one lists it (DSGN-B). None lists a protected one."""
+        return (self.main or rel not in self.tracked) and not protected(self.files[rel])
 
     def time(self, rel: str) -> float:
         """Last change: the commit time of a committed file, else the modification time (DSGN-C)."""

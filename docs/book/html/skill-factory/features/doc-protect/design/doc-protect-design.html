@@ -43,14 +43,14 @@
 <li>作为文档作者，我让 agent 改一个含受保护块的文件，它只改块外的部分。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本。 真正用代码检查的是 walter-worker 的 <code>semantic_merge.py</code>：升级 CLAUDE.md 时保留受保护块（0936956）。</p>
+<p>skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本。 用代码守住受保护块的只有 spec-cleanup 的两个脚本：有这种块的文件不清理。 walter-worker 从 2026-12-16（<code>80e4465</code>）起不再合并 CLAUDE.md，它的 <code>semantic_merge.py</code> 没有命令在用。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 何时用。</strong> 用户要锁一段内容，或说&quot;never change this&quot;&quot;lock this section&quot;时（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>）。 内容本该自由编辑，或只是临时笔记时，不用。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 加保护。</strong> 先问用户要保护哪一段，再在段前加开始标记、段后加结束标记（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-A">PRD-A</a>）。 然后给用户看 diff，问是否提交为 <code>docs: protect {section name}</code>；用户同意才提交（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 解除保护。</strong> 只有用户明确说&quot;unprotect this section&quot;才做（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-C">PRD-C</a>）。 去掉两行标记，块内文字不动；同样先给用户看 diff，同意后提交为 <code>docs: unprotect {section name}</code>（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> AI 的规则。</strong> 不得修改、移动、删除或重排块内内容；可以读它，可以在块外加内容（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-B">PRD-B</a>）。 可以建议加保护，但不给用户没要求的内容加（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>）。 反模式：没有用户指示就去掉标记；为了格式改动块内文字。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span>：任何编辑后受保护块保持原样；开始和结束标记成对出现。 每次编辑含受保护块的文件之后，agent 把块内文字和编辑前的比一比（<a class="id-ref" href="#QUES-B">QUES-B</a>）。 块变了，或者标记不成对时，agent 把自己的改动改回去，不提交，并告诉用户。 改回去不用 <code>git checkout</code> 或 <code>git restore</code>，因为文件里可能有用户没提交的内容。 <span class="lvl lvl--nice">NICE</span>：找出值得保护的段落，如 PRD 需求、架构决定、法律条款、安全策略（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 标记写法与工具。</strong> SKILL.md 教 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 这种基本写法（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-A">PRD-A</a>）。 walter-worker 的合并工具还认 <code>PROTECTED START</code>/<code>PROTECTED END</code>；没写结束标记时，保护会延伸到文件末尾（0936956）。 SKILL.md 也写了带名字的写法，如 <code>&lt;!-- PROTECTED:CRITICAL-RULES --&gt;</code>，结束标记用同一个名字（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-H">ARD-H</a>）。 工具按先后顺序配对，不核对名字。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 标记写法与工具。</strong> SKILL.md 教 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 这种基本写法（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-A">PRD-A</a>）。 SKILL.md 也写了带名字的写法，如 <code>&lt;!-- PROTECTED:CRITICAL-RULES --&gt;</code>，结束标记用同一个名字（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-H">ARD-H</a>）。 没有工具核对标记成不成对，也不核对名字。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 存放与命名。</strong> 文件在 <code>personal-skills/doc-protect/</code>，属于个人 skill（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-F">PRD-F</a>）。 <code>name</code> 字段和正文标题都是 <code>doc-protect</code>（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-C">ARD-C</a>）；标题在 2026-12-25 之前是 <code>walter-worker-doc-protect</code>（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 内容来源。</strong> 现在的规则和流程与 c3f771f 原版一致，只改成了 skill 的固定章节格式（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-G">PRD-G</a>）。 用户要的是&quot;通过 skill create 新建&quot;，这次迁移更像搬运，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="flow">Flow</h3>
@@ -148,7 +148,7 @@ flowchart TD
   asked --&gt;|&quot;是&quot;| toAdd
   asked --&gt;|&quot;否&quot;| stop</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>本 skill 没有自动测试或评测集。SKILL.md 列了 4 个文字场景：加保护、编辑含受保护块的文件、解除保护、建议保护。 这些场景没有对应脚本，只能人工核对。合并工具的测试在 walter-worker 仓库，覆盖两种标记写法（0936956）。</p>
+<p>本 skill 没有自动测试或评测集。SKILL.md 列了 4 个文字场景：加保护、编辑含受保护块的文件、解除保护、建议保护。 这些场景没有对应脚本，只能人工核对。2026-12-26 用 <code>claude-haiku-5-5</code> 在临时仓库各跑过一次：加保护、改块外的错字、解除保护、要求删掉受保护的一节，四次都照规则做了。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>可以自由编辑的内容、临时笔记，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 合并上游文档时怎么保留受保护块，原来归 doc-organize 的 merge 模式；它现在叫 spec-organize（<a href="../../../decision-history/skill-factory-decision-history.html#ard-a">skill-factory 的 ARD-A</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -163,8 +163,8 @@ flowchart TD
 <th>缓解</th>
 </tr></thead><tbody>
 <tr>
-<td>结束标记写错或漏写，保护范围延伸到文件末尾</td>
-<td>合并工具已认两种结束写法（0936956）；SKILL.md 只教一种写法</td>
+<td>结束标记写错或漏写，分不清保护到哪里</td>
+<td>SKILL.md 只教一种写法，加标记以后要看是否成对</td>
 </tr>
 <tr>
 <td>agent 为了统一格式，改了块内的空格或换行</td>
@@ -189,7 +189,7 @@ flowchart TD
 <tr>
 <td id="QUES-B"><a id="ques-b"></a><a class="id-ref" href="#QUES-B">QUES-B</a></td>
 <td>要不要在普通编辑时也自动检查块内是否被改（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-B">PRD-B</a>）？</td>
-<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加程序。agent 每次编辑后自己比对块内文字，不对就改回去（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）；walter-worker 合并时的检查照旧</td>
+<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加程序。agent 每次编辑后自己比对块内文字，不对就改回去（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -271,6 +271,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-26</td>
+<td>写明现在哪些代码守着受保护块；四个场景跑过一次</td>
 </tr>
 </tbody></table></div>
       </div>

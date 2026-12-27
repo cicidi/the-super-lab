@@ -30,7 +30,8 @@ HTML 注释在 Markdown 渲染后看不见，不影响读者阅读。
 ## Implementation Decisions
 
 skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本。
-真正用代码检查的是 walter-worker 的 `semantic_merge.py`：升级 CLAUDE.md 时保留受保护块（0936956）。
+用代码守住受保护块的只有 spec-cleanup 的两个脚本：有这种块的文件不清理。
+walter-worker 从 2026-12-16（`80e4465`）起不再合并 CLAUDE.md，它的 `semantic_merge.py` 没有命令在用。
 
 ## Design
 
@@ -54,9 +55,8 @@ skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本�
 NICE：找出值得保护的段落，如 PRD 需求、架构决定、法律条款、安全策略（PRD-E）。
 
 **DSGN-F 标记写法与工具。** SKILL.md 教 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 这种基本写法（PRD-A）。
-walter-worker 的合并工具还认 `PROTECTED START`/`PROTECTED END`；没写结束标记时，保护会延伸到文件末尾（0936956）。
 SKILL.md 也写了带名字的写法，如 `<!-- PROTECTED:CRITICAL-RULES -->`，结束标记用同一个名字（ARD-H）。
-工具按先后顺序配对，不核对名字。
+没有工具核对标记成不成对，也不核对名字。
 
 **DSGN-G 存放与命名。** 文件在 `personal-skills/doc-protect/`，属于个人 skill（PRD-F）。
 `name` 字段和正文标题都是 `doc-protect`（PRD-H、ARD-C）；标题在 2026-12-25 之前是 `walter-worker-doc-protect`（ARD-B、QUES-E）。
@@ -184,7 +184,7 @@ flowchart TD
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集。SKILL.md 列了 4 个文字场景：加保护、编辑含受保护块的文件、解除保护、建议保护。
-这些场景没有对应脚本，只能人工核对。合并工具的测试在 walter-worker 仓库，覆盖两种标记写法（0936956）。
+这些场景没有对应脚本，只能人工核对。2026-12-26 用 `claude-haiku-5-5` 在临时仓库各跑过一次：加保护、改块外的错字、解除保护、要求删掉受保护的一节，四次都照规则做了。
 
 ## Out of Scope
 
@@ -212,7 +212,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 
 | 风险 | 缓解 |
 |---|---|
-| 结束标记写错或漏写，保护范围延伸到文件末尾 | 合并工具已认两种结束写法（0936956）；SKILL.md 只教一种写法 |
+| 结束标记写错或漏写，分不清保护到哪里 | SKILL.md 只教一种写法，加标记以后要看是否成对 |
 | agent 为了统一格式，改了块内的空格或换行 | SKILL.md 把这列为反模式；普通编辑没有自动检查（QUES-B） |
 
 ## Open Questions
@@ -220,7 +220,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | 加、减保护后要不要自动提交（PRD-D）？ | 已定：先给用户看 diff，用户同意才提交（ARD-G） | cicidi | no |
-| QUES-B | 要不要在普通编辑时也自动检查块内是否被改（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加程序。agent 每次编辑后自己比对块内文字，不对就改回去（DSGN-E）；walter-worker 合并时的检查照旧 | cicidi | no |
+| QUES-B | 要不要在普通编辑时也自动检查块内是否被改（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加程序。agent 每次编辑后自己比对块内文字，不对就改回去（DSGN-E） | cicidi | no |
 | QUES-C | 带名字的标记 `PROTECTED:名字` 要不要写进 SKILL.md（PRD-A）？ | 已定：写进 SKILL.md，结束标记用同一名字（ARD-H） | cicidi | no |
 | QUES-D | 迁移时为什么没按"skill create 新建"重写（PRD-G）？ | UNKNOWN；a5dcc4e 基本是原版。留着：当时的原因只有用户知道，现在的做法不受影响 | cicidi | no |
 | QUES-E | `name` 与正文标题不一致，要不要统一（PRD-H）？ | 已定：已统一成 `doc-protect`（2026-12-25）：名字不加前缀（skill-factory 的 ARD-G；0082 已被划掉），3395648 改了 `name`、漏了标题（ARD-C） | cicidi | no |
@@ -243,3 +243,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | — | 2026-12-25 | agent-job-tracker#94：正文标题改回 `doc-protect`，和 `name` 一致；DSGN-G 和 QUES-E 跟着改 |
 | — | 2026-12-25 | 补上 Flow 里没有写的两个分支（检查不通过时改回自己的改动，不提交，告诉用户）；QUES-B、QUES-G 由 agent 按用户「别再问我了」定，SKILL.md 跟着改；QUES-D、QUES-F 留着 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | 写明现在哪些代码守着受保护块；四个场景跑过一次 |
