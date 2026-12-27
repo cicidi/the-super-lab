@@ -250,3 +250,9 @@ P 说明了引用的弱点：被引用的文件一旦不在，规则就整条没
 | `reference-following-experiment/round3.py` | 第三轮的项目，由上面的脚本调用 |
 | `reference-following-experiment/round1.workflow.js`、`round2.workflow.js`、`round3.workflow.js` | 三轮的任务说明和打分 |
 | `reference-following-experiment/results.json` | 408 次运行的回答（截到 400 字符）和得分 |
+
+## Change Log
+
+| Date | Change |
+|------|--------|
+| 2026-12-27 | 初版 |
