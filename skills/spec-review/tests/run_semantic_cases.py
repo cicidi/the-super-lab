@@ -59,14 +59,16 @@ THE REPORT:
 {report}"""
 
 SAMPLE_DAY = " Take 2026-11-01 as today's date."  # the sample was written that day
-NOTHING_MAX = 40  # a findings section without a table: "None." is shorter, a finding in prose is longer
+LEVEL_NAMES = {"Critical": 5, "Important": 4, "Worth Discussing": 3}
+NOTHING = re.compile(r"\W*(?:(?:无|没有|none|no findings?|nothing|n/a)\W*)?", re.I)  # an empty findings section
 
 
 def make_plugin(base: Path) -> Path:
     """This checkout as a plugin, without what gives the answers away: the review cases, the approved
-    sample with earlier eval runs, and local review reports (raw/)."""
+    sample, earlier runs and reports (runs/, raw/), and the SDD test-plan, which tells what those found."""
     plugin = base / "plugin"
-    answers = {ROOT / "skills/spec-review": ["tests"], ROOT / "skills/spec-organize/tests": ["gold", "runs"]}
+    answers = {ROOT / "skills/spec-review": ["tests"], ROOT / "skills/spec-organize/tests": ["gold", "runs"],
+               ROOT / "docs/features/spec-driven-development": ["test-plan"]}
     for part in ("skills", "tools", "docs/features"):
         shutil.copytree(ROOT / part, plugin / part,
                         ignore=lambda folder, _: [*answers.get(Path(folder), []), "raw"])
@@ -129,30 +131,49 @@ def read_verdict(answer: dict, report: str, bar: int) -> dict:
             "fix_ok": hit and answer["fix_ok"], "reason": str(answer.get("reason", ""))}
 
 
+def section_level(title: str) -> int | None:
+    """The severity a findings heading stands for: 3-5, 0 when its table has a Level column, None for other sections."""
+    if re.match(r"Accepted Findings\b", title):
+        return 0
+    if re.match(r"Deferred\b", title):
+        return 3  # only findings of 3 and up are debated, so only those are deferred
+    number = re.search(r"[(（]([345])[)）]|^(?:Level|Severity) ([345])\b", title)
+    if number:
+        return int(number[1] or number[2])
+    return next((level for name, level in LEVEL_NAMES.items() if title.startswith(name)), None)
+
+
+def table_rows(body: str) -> list[tuple[list[str], str]]:
+    """(header cells, row) for every data row of every table in `body`."""
+    rows = []
+    for table in re.findall(r"(?:^\|.*\n?)+", body, re.M):
+        lines = table.splitlines()
+        if len(lines) < 2 or not re.fullmatch(r"[|:\-\s]+", lines[1]):
+            raise ValueError(f"a table without a header line at {lines[0][:60]!r}: read the report")
+        rows += [([c.strip() for c in lines[0].split("|")], row) for row in lines[2:]]
+    return rows
+
+
 def serious_findings(report: str) -> list[tuple[int, str]]:
     """The findings of severity 3 and up as (severity, table row), from the report forms of spec-review's
     SKILL.md. Any other form raises ValueError: a report nobody could read is not a clean one."""
     found, sections = [], 0
     for title, body in re.findall(r"^## (.+)\n((?:(?!## ).*\n?)*)", report, re.M):
-        level = re.search(r"\(([345])\)|^Level ([345])\b", title)
-        if not level and title.strip() != "Accepted Findings":
+        level = section_level(title)
+        if level is None:
             continue
         sections += 1
-        table = [line for line in body.splitlines() if line.startswith("|")]
-        if not table and len(body.strip()) > NOTHING_MAX:
+        rows = table_rows(body)
+        prose = re.sub(r"^\|.*$", "", body, flags=re.M).strip()
+        if not rows and not NOTHING.fullmatch(prose):
             raise ValueError(f"no table under {title!r}: read the report")
-        header = [c.strip() for c in table[0].split("|")] if table else []
-        for row in table[2:]:
-            if level:
-                severity = int(level[1] or level[2])
-            else:
-                cell = row.split("|")[header.index("Level")] if "Level" in header else ""
-                digit = re.search(r"[1-5]", cell)
-                if not digit:
-                    raise ValueError(f"no level in {row[:60]!r}: read the report")
-                severity = int(digit[0])
-            if severity >= 3:
-                found.append((severity, row))
+        for header, row in rows:
+            cell = row.split("|")[header.index("Level")] if "Level" in header else str(level)
+            digits = re.findall(r"[1-5]", cell)
+            if not digits:
+                raise ValueError(f"no level in {row[:60]!r}: read the report")
+            if int(max(digits)) >= 3:
+                found.append((int(max(digits)), row))
     if not sections:
         raise ValueError("no findings section: read the report")
     return found
@@ -161,15 +182,15 @@ def serious_findings(report: str) -> list[tuple[int, str]]:
 def run_clean(plugin: Path, runs: int, model: str, timeout: int, keep: Path) -> bool:
     """Review the clean sample `runs` times and list the serious findings; True when every report could be
     read. A person or an agent compares each finding with the sample and context.md: only a false one
-    fails TST-H (ARD-DW). Each round gets a folder of its own, so that it cannot read another's report."""
-    keep.mkdir(parents=True, exist_ok=True)
-    total, readable = 0, True
+    fails TST-H (ARD-DW). Each round gets a folder of its own, and the reports are saved after the last
+    round, so that no round can read another's report."""
+    total, readable, reports = 0, True, {}
     for n in range(1, runs + 1):
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 make_clean_input(Path(tmp) / "input")
                 report = review(Path(tmp) / "input", Path(tmp) / "repo", plugin, model, timeout, SAMPLE_DAY)
-            (keep / f"clean-{n}.md").write_text(report, encoding="utf-8")
+            reports[n] = report
             found = serious_findings(report)
         except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
             readable = False
@@ -177,6 +198,9 @@ def run_clean(plugin: Path, runs: int, model: str, timeout: int, keep: Path) -> 
             continue
         total += len(found)
         print(f"round {n}: {len(found)} finding(s)", *(f"  severity {level}: {row}" for level, row in found), sep="\n", flush=True)
+    keep.mkdir(parents=True, exist_ok=True)
+    for n, report in reports.items():
+        (keep / f"clean-{n}.md").write_text(report, encoding="utf-8")
     print(f"{total} finding(s) of severity 3 or higher in {runs} round(s); reports in {keep}")
     print("Compare each one with gold/v1/exemplar and context.md: a false one fails TST-H.")
     return readable
@@ -194,6 +218,8 @@ def main() -> None:
     args = ap.parse_args()
     if args.clean and (args.case or not args.keep):
         ap.error("--clean needs --keep DIR and takes no --case")
+    if args.clean and list(args.keep.glob("clean-*.md")):
+        ap.error(f"{args.keep} holds the reports of an earlier run: name another folder")
     if not claude_cli.available():
         sys.exit("the claude CLI is not on PATH")
     runs = args.runs or (3 if args.clean else 1)

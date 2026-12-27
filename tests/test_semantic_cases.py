@@ -91,7 +91,7 @@ def test_clean_findings_by_level_heading_and_by_level_column():
     assert runner.serious_findings(f"## Level 3 (Worth Discussing)\n{HEAD}{ROW}\n") == [(3, ROW)]
     table = "| # | Level | Section | Finding | Fix |\n|---|---|---|---|---|\n"
     rows = ["| 1 | 4 | PRD-A | Gap | Add |", "| 2 | **3** | PRD-B | Gap | Add |", "| 3 | 2 | PRD-C | Comma | Add |"]
-    report = f"## Accepted Findings\n{table}" + "\n".join(rows) + f"\n\n## Deferred\n{table}{rows[0]}\n"
+    report = f"## Accepted Findings\n{table}" + "\n".join(rows) + f"\n\n## Skipped (1-2)\n{table}{rows[0]}\n"
     assert runner.serious_findings(report) == [(4, rows[0]), (3, rows[1])]
 
 
@@ -120,12 +120,19 @@ def test_the_clean_input_holds_the_sample_and_the_two_files_it_cites(tmp_path):
     assert len(specs) == 5 and all(f.startswith("docs/features/iphone-purchase/") for f in specs)
 
 
-def test_the_plugin_for_the_clean_review_has_no_sample(tmp_path):
+def test_the_plugin_leaves_out_what_gives_the_answers_away(tmp_path, monkeypatch):
+    root = tmp_path / "root"
+    sdd = "docs/features/spec-driven-development"
+    kept = ["skills/spec-review/SKILL.md", "skills/spec-organize/SPEC-STANDARD.md", "tools/a.py", f"{sdd}/design/d.md"]
+    left_out = ["skills/spec-review/tests/cases/x/expected.yaml", "skills/spec-organize/tests/gold/v1/context.md",
+                "skills/spec-organize/tests/runs/1/r.md", f"{sdd}/raw/review/r.md",
+                f"{sdd}/test-plan/results.md"]  # tells what earlier reviews of the sample found
+    for name in kept + left_out:
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text("x", encoding="utf-8")
+    monkeypatch.setattr(runner, "ROOT", root)
     plugin = runner.make_plugin(tmp_path)
-    assert (plugin / "skills/spec-review/SKILL.md").is_file()
-    assert not (plugin / "skills/spec-review/tests").exists()
-    assert not (plugin / "skills/spec-organize/tests/gold").exists()
-    assert not (plugin / "skills/spec-organize/tests/runs").exists()
+    assert [f for f in kept + left_out if (plugin / f).exists()] == kept
 
 
 def fake_review(replies, seen):
@@ -161,3 +168,25 @@ def test_a_clean_round_without_a_readable_report_fails_the_run(monkeypatch, tmp_
     out = capsys.readouterr().out
     assert not ok and "wrote no report" in out
     assert (tmp_path / "keep/clean-3.md").read_text(encoding="utf-8") == "# odd\n"
+
+
+@pytest.mark.parametrize("report", [
+    "## Critical (5)\nNo spending limit.\n",
+    f"## Important (4)\nThe PRD never says how much may be spent, and nobody is asked.\n\n{HEAD}",
+])
+def test_a_clean_report_with_a_finding_in_prose_is_not_read_as_empty(report):
+    with pytest.raises(ValueError, match="read the report"):
+        runner.serious_findings(report)
+
+
+def test_clean_findings_under_other_headings_and_in_a_second_table():
+    assert runner.serious_findings(f"## Critical (5)\nNone.\n\n## Important\n{HEAD}{ROW}\n") == [(4, ROW)]
+    assert runner.serious_findings(f"## Severity 4\n{HEAD}{ROW}\n") == [(4, ROW)]
+    assert runner.serious_findings(f"## Important (4)\n{HEAD}{ROW}\n\nAnd:\n\n{HEAD}{ROW}\n") == [(4, ROW)] * 2
+
+
+def test_a_clean_report_with_a_deferred_finding_lists_it():
+    accepted = "## Accepted Findings\n| # | Level | Section | Finding | Fix |\n|---|---|---|---|---|\n\n"
+    row = "| 1 | The limit is missing | the reviewers disagree |"
+    deferred = f"## Deferred\n| # | Issue | Why deferred |\n|---|---|---|\n{row}\n"
+    assert runner.serious_findings(accepted + deferred) == [(3, row)]
