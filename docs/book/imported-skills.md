@@ -14,6 +14,7 @@ final_date: 2026-08-02
 
 > **Names today (2026-12-12).** This page is the import record and keeps the names of that time.
 > The four that are still here live in `import-skills/` since 2026-12-14, each with the author's `LICENSE`.
+> Since 2026-12-27 each `source_url` names a commit instead of `main`, and two skills from other authors were added (see Import History).
 > `to-spec` was replaced by `spec-ingest`, and `to-tickets` by `spec-ticket` (both 2026-11-24). `doc-review` no longer exists; review is done by `spec-review`.
 
 Seven skills were imported from Matt Pocock's skill collection and adapted for the ai-coworker / the-super-lab ecosystem. They form a decision-to-delivery pipeline: **wayfinder** charts the map, **to-spec** synthesizes decisions into a spec, **to-tickets** decomposes into build tickets, and **implement** executes them. Supporting skills (**domain-modeling**, **grill-with-docs**, **prototype**) provide the interview and exploration capabilities wayfinder depends on.
@@ -179,6 +180,8 @@ When adapting these skills, three principles were followed:
 2026-08-02 · merge into root   (8d451059) — import-skills/ merged into skills/
 2026-08-02 · consolidate       (93d4a4a) — all skills in single skills/ directory
 2026-12-14 · moved back      import-skills/ again, one LICENSE per skill (domain-modeling, implement, prototype, wayfinder)
+2026-12-27 · humanizer         from blader/humanizer at 772ddef — frontmatter converted, When to Use sections added
+2026-12-27 · humanizer-zh      from op7418/Humanizer-zh at f4518a8 — frontmatter converted, When to Use sections added
 ```
 
 ## What Was NOT Imported

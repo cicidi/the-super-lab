@@ -14,7 +14,8 @@ these need no frontmatter), for:
   escape       no relative link leaves the skill's folder: Claude Code copies a plugin into its cache, so a
                path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
                DSGN-A of walter-worker)
-  import       a skill in import-skills/ has `source_author`, `source_url` and the author's LICENSE file;
+  import       a skill in import-skills/ has `source_author`, `source_url` (a GitHub file at a full commit sha,
+               so tools/update_imported_skills.py can compare it) and the author's LICENSE file;
                a skill elsewhere has no `source_author` other than this repo's owner
   home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
   readme       README.md lists every skill and nothing else (only when no SKILL_DIR is given)
@@ -26,6 +27,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from update_imported_skills import SOURCE
 
 ROOT = Path(__file__).resolve().parent.parent
 IMPORT_ROOT = "import-skills"  # skills by other authors (skill ARD-N)
@@ -112,6 +115,8 @@ def check_import(path, folder, text):
         author = meta.get("source_author", OWNER)
         return [] if author == OWNER else [f"{path}:1 import: by {author}, so it belongs in {IMPORT_ROOT}/"]
     out = [f"{path}:1 import: metadata.{key} missing" for key in ("source_author", "source_url") if not meta.get(key)]
+    if meta.get("source_url") and not SOURCE.fullmatch(str(meta["source_url"])):
+        out.append(f"{path}:1 import: metadata.source_url does not name a GitHub file at a full commit sha")
     licence, own = folder / "LICENSE", ROOT / "LICENSE"
     text = licence.read_text(encoding="utf-8") if licence.is_file() else ""
     if not text.strip() or (own.is_file() and text == own.read_text(encoding="utf-8")):

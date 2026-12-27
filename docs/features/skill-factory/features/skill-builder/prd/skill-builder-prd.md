@@ -37,8 +37,8 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 
 ## Functional Requirements
 
-**PRD-A 单一入口。** 创建、修改、导入、列出 skill 都走一个 `/skill-builder`。
-四件事用子命令区分：create、edit、import、list。
+**PRD-A 单一入口。** 创建、修改、导入、更新、列出 skill 都走一个 `/skill-builder`。
+五件事用子命令区分：create、edit、import、update、list。
 证据：2026-08-02 把原来四个独立 skill 合成一个（commit 6086424；
 [skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
 
@@ -83,6 +83,9 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 **PRD-L 导入时不写 spec。** 第一次用 edit 修改导入的 skill 时，再补上它的 spec。
 用户 2026-12-25：「skillBuilder import 的时候不用重新写spec 直接import 就行」（会话 3614a260，skill-factory 的 ARD-J）。
 
+**PRD-M 导入的 skill 能定期更新。** 每个导入的 skill 都记着它来自原仓库的哪个提交。原仓库有了变化，用户会得到提醒，看过以后选择要不要合进来；我们自己改过的地方不丢。
+用户 2026-12-27：「要对import 的skill' 知道出处,能定期update」（会话 c6dbb676）。
+
 ## Out of Scope
 
 运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。
@@ -105,3 +108,4 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | — | 2026-12-25 | Out of Scope：导入前先读一遍内容（design 的 QUES-B，agent 按用户「别再问我了」定） |
 | — | 2026-12-26 | 加 PRD-K（导入前先读一遍，原来写在 Out of Scope）和 PRD-L（导入时不写 spec）（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 新增 PRD-M：导入的 skill 能定期更新；PRD-A 加 update |

@@ -20,7 +20,7 @@ metadata:
   audience:
     - developers
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/386d4ff719a7c420ad1454232d0436b01f1b8c17/skills/engineering/implement/SKILL.md
 ---
 
 # implement

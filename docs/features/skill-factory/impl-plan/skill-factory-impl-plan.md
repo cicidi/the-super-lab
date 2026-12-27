@@ -143,6 +143,20 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-A、TST-B、TST-G 通过；`./tools/run_sdd_mechanical.sh` 以 0 退出。
 
+## IMPL-J — 导入的 skill 知道出处，能定期更新
+
+**状态：** 进行中
+**依赖：** 无
+**挡住：** 无
+
+落实 skill-builder 的 PRD-M 和 ARD-O（工单 cicidi/agent-job-tracker#181）：
+
+- 导入 humanizer 和 humanizer-zh，4 个旧的补上提交号。
+- 更新脚本、`/skill-builder update` 和每周的检查。
+- walter-worker 的 marketplace 加两个包（DSGN-BH），在本仓库的改动合并以后合并。
+
+**Verify:** test-plan 的 TST-A、TST-B、TST-AA、TST-AB 通过。
+
 ## 还不能开工的需求
 
 下面这条要先由用户决定，定下来以后再写成任务。PRD-U（调用超过 10 次就收进来）已定不做，见 design 的 QUES-E。
@@ -196,3 +210,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | — | 2026-12-26 | 新增 IMPL-I：重新整理 spec 目录（ARD-M） |
 | — | 2026-12-26 | PRD-M 从「还不能开工」里去掉：skill-builder 的 import 已经先读一遍内容（它的 DSGN-C） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 新增 IMPL-J：导入的 skill 能更新 |

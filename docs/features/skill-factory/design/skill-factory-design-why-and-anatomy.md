@@ -75,7 +75,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 | 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
 | 安装后名字带前缀 | 2026-12-25 定了规则：Claude Code 里按包加前缀（[分篇](skill-factory-design-namespace.md)），还没有装上 | 部分 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
 | 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill-builder 的 PRD-C](../features/skill-builder/prd/skill-builder-prd.md) |
-| 导入时保留作者和出处 | 现有的 4 个导入的 skill（domain-modeling、implement、prototype、wayfinder）都有 `source_author` 和 `source_url`；`/skill-builder import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j) |
+| 导入时保留作者和出处 | 6 个导入的 skill 都有 `source_author` 和带提交号的 `source_url`；`/skill-builder import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j) |
 | 查重至少搜 10 个 repo（DSGN-E） | `/skill-builder create` 保留了搜索，但没有写下限 | 部分符合 | [skill-builder 的 PRD-B](../features/skill-builder/prd/skill-builder-prd.md) |
 | 修 create 再重新生成，反复迭代（DSGN-C） | 没有自动测试来判断"产品好不好" | 不符 | [skill-builder 的 QUES-A](../features/skill-builder/design/skill-builder-design.md) |
 | 调用超过 10 次就导入 personal 目录（DSGN-G） | 没找到按次数导入的代码；walter-worker 的 pending 队列把批准的 skill 放到 `~/.coworker/skills`，不是本仓库 | 未找到实现 | walter-worker `src/coworker/memory/pending.py`（commit `1096d01`） |
