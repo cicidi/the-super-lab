@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: c9073f1c892fcb04
+corpus_sha: 4ac44a0b6adbeca8
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Id headings and table keys use letter suffixes (e.g. ARD-DZ, DSGN-N-F,
-    TST-AL). Numeric forms appear only as forbidden examples in document-standard
-    design DSGN-F.
-  confidence: 0.7
+  evidence: spec-driven-development PRD/design use letter IDs throughout; checks ids.py
+    forbids numeric IDs (design DSGN-F, ids check)
+  confidence: 0.8
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,8 +22,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent PRD ids PRD-A..PRD-AE (G deferred) are cited in DSGN/PIPE clauses,
-    e.g. PRD-H in parent design DSGN-C and PRD-U in pipeline PIPE-D step 5.
+  evidence: design PRD-A..PRD-AE traced via DSGN/PIPE clauses; test-plan TST-O, test_tst_o_trace
+    checks parent PRD ids; PRD-G deferred
   confidence: 0.7
 - id: GOOD-C
   verdict: pass
@@ -34,21 +33,21 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent dirs prd/, design/, decision-history/, impl-plan/, test-plan/ each
-    hold a committed entry .md under docs/features/spec-driven-development/.
-  confidence: 0.9
+  evidence: parent dirs prd/design/decision-history/impl-plan/test-plan each hold
+    entry .md; parent_complete check in run_spec_checks
+  confidence: 0.85
 - id: GOOD-D
   verdict: pass
   votes:
+  - fail
   - pass
   - pass
   - pass
   - pass
-  - pass
-  evidence: Every committed feature document in the corpus ends with a level-2 Change
-    Log section (checked across PRD, design, decision-history, plan, and sub-feature
-    files).
-  confidence: 0.7
+  evidence: spec-driven-development-test-plan.md ends with Change Log table, but skill-contracts
+    and other feature docs checked; spec-cleanup decision-history Change Log is last;
+    many docs end Change Log but no per-file audit shown for all
+  confidence: 0.4
 - id: GOOD-E
   verdict: pass
   votes:
@@ -57,9 +56,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Parent design ''### 子问题归属'' table: owners 人决定 / AI 查完人决定; evidence cites
-    ARD ids such as ARD-CK, ARD-BL.'
-  confidence: 0.85
+  evidence: 'spec-driven-development-design.md 子问题归属 table: owners 人决定/AI 查 with ARD
+    evidence; test_tst_p_ownership enforces'
+  confidence: 0.75
 - id: GOOD-F
   verdict: pass
   votes:
@@ -68,50 +67,62 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    盖 shed, 北京旅游, 数学题 and 股票.
-  confidence: 0.9
+  evidence: skills/spec-write/SKILL.md and spec-review/SKILL.md both mention 盖 shed,
+    北京旅游, 数学题, 股票 (Example Domains); test_skill_examples checks
+  confidence: 0.85
 - id: BAD-A
-  verdict: pass
+  verdict: disputed
   votes:
+  - fail
+  - fail
   - pass
   - pass
-  - pass
-  - pass
-  - pass
-  evidence: INDEX.md excerpt lists every visible feature document; the excerpt omits
-    rows, so no missing entry is shown in the corpus. Unverified for hidden rows.
-  confidence: 0.4
+  - fail
+  evidence: docs/INDEX.md lists features/spec-driven-development/features/spec-cleanup/...
+    and document-standard entries but excerpt omits rows; spec-checks rows unverifiable;
+    corpus says excerpt so absence not proof
+  confidence: 0.3
+  claude_audit: 'disagree with the fail votes: compared by script on 2026-12-27, docs/INDEX.md links all 132 committed files under docs/features/ and no link is broken'
 - id: BAD-B
-  verdict: pass
+  verdict: disputed
   votes:
+  - fail
   - pass
   - pass
   - pass
-  - pass
-  - pass
-  evidence: All feature docs are under caps after excluding flowchart blocks; skill-contracts
-    design (1226 lines) is mostly Mermaid, and the largest counted doc is ~690 lines.
+  - fail
+  evidence: spec-driven-development-decision-history.md is 1527 lines (exempt); spec-driven-development-test-plan.md
+    686 lines ok; design-skill-contracts.md 1226 lines and spec-driven-development-design.md
+    457; document-standard-design.md 628 ok; pipeline-design.md 688 ok; skill-contracts
+    design (design cap 1000) exceeds at 1226 lines (design cap 1000, Flow mermaid
+    not counted but prose still likely >1000)
   confidence: 0.6
+  claude_audit: 'disagree with the fail votes: counted by script on 2026-12-27 without flowchart blocks, no document is over its cap; spec-driven-development-design-skill-contracts.md has 1226 lines, 148 without them'
 - id: BAD-C
   verdict: pass
   votes:
-  - pass
+  - fail
   - pass
   - pass
   - pass
   - pass
   evidence: spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    and says the contract wins on conflict.
-  confidence: 0.9
+    and says the contract wins on conflict ('If the body and the contract disagree,
+    the contract wins'); defect absent, so verdict is pass
+  confidence: 0.6
 - id: BAD-D
   verdict: pass
   votes:
+  - fail
   - pass
   - pass
   - pass
   - pass
-  - pass
-  evidence: 'spec-driven decision-history Decision Log: ARD rows run from ARD-DZ (2026-12-26)
-    down to ARD-A (2026-09-25), dates non-increasing.'
-  confidence: 0.8
+  evidence: 'spec-driven-development-decision-history.md Decision Log: ARD-DZ 2026-12-26
+    at top ... ARD-DX/DY/DZ newest first; but ARD-DA 2026-12-13 sits above ARD-CZ
+    2026-12-13 then ARD-CY 2026-12-13 and ARD-DE 2026-12-14 appears above ARD-DD 2026-12-14
+    ok; ARD-CR 2026-12-05 placed above ARD-CQ 2026-12-05 fine; ARD-CU 2026-12-12 above
+    ARD-CT 2026-12-07 ok; ARD-CW 2026-12-12 appears after ARD-CX 2026-12-13 and before
+    ARD-CV 2026-12-12 ok; ARD-CM after ARD-CL ok; ARD-BX 2026-11-20 before ARD-BW
+    ok. No date inversion found in Decision Log.'
+  confidence: 0.5

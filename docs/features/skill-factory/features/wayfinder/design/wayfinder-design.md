@@ -48,6 +48,8 @@ SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就
 **DSGN-C brief。** 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（PRD-B）。
 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 `claimed` 标签并评论 `claimed-by:`（spec-driven-development 的 ARD-CT）。
 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。
+工单也挂在地图下（spec-driven-development 的 ARD-DC），所以只有带 `wayfinder:<类型>` 标签的子 issue 才算 brief。
+本地文件里，工单和 brief 也在同一个文件夹，按文件名区分。交接可能比地图先写进 `map.md`，建地图时正文写在交接前面，交接都留着。
 
 **DSGN-D 四类 brief。** HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（PRD-B）。
 HITL 的 brief 里，agent 不能替人回答自己提的问题。
@@ -59,7 +61,7 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。
 
 **DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
-prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues。
+prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 `coworker tracker resolve` 给的那个。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
 选择记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；有这一行就不再问（agent 定，原 QUES-C）。
@@ -144,7 +146,7 @@ flowchart TD
   l2{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
   named["tracker 就是这一行写的那个（SDD 里：<br/>所有项目共用的一个私有仓库）"]
   ops(["结束：每个操作都通过 spec-ticket 做；<br/>wayfinder 自己的地图操作用<br/>gh --repo TRACKER REPO 来做"])
-  local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.coworker/tracker），<br/>留在这台机器上；绝不提交它"])
+  local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.coworker/tracker），<br/>留在这台机器上；绝不提交它。map.md 里已有的交接都留着"])
   which{"tracker 是哪一种？"}
   ghSame(["结束：照 SDD 一节里已有的 gh 做法，在配置的<br/>那个 repo 里做；认领用指派给自己"])
   locSame(["结束：照 SDD 一节里的<br/>本地文件写法"])
@@ -635,23 +637,26 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：SDD 仓库，找出前沿"])
-  f1[["1. gh issue view MAP：列出<br/>打开的子 issue 的编号"]]
-  more{"还有下一个打开的子 issue 吗？"}
-  f2[["2. gh api graphql：读它的标签和阻塞它的<br/>issue（number、state、stateReason）"]]
-  claimed{"3. 它有 claimed 标签吗？"}
+  f1[["1. gh api graphql：一次读出地图的子 issue、<br/>标签和阻塞它们的 issue；只列出打开的、带<br/>wayfinder:TYPE 标签的（工单不算）"]]
+  page{"读到的数量少于<br/>子 issue 的总数吗？"}
+  next["读下一页"]
+  more{"还有下一个打开的 brief 吗？"}
+  claimed{"2. 它有 claimed 标签吗？"}
   over{"这个认领可以接手吗：有一条更新的<br/>handed-off 评论，或者<br/>已经过了 24 小时？"}
   drop["它不在前沿上"]
   blk{"每个阻塞它的 issue 都是 CLOSED，<br/>而且 stateReason 是 COMPLETED 吗？"}
   keep["留下它"]
   np{"有阻塞它的 issue 是<br/>按 NOT_PLANNED 关闭的吗？"}
-  rescope["那个阻塞项是范围外，不是已解决：给这个<br/>brief 重新划定范围（gh issue edit N<br/>--remove-blocked-by BLOCKER），<br/>或者也划到范围外"]
+  rescope["3. 那个阻塞项是范围外，不是已解决：给这个<br/>brief 重新划定范围（gh issue edit N<br/>--remove-blocked-by BLOCKER），<br/>或者也划到范围外"]
   f4["4. 取编号最小的"]
   done(["结束：这个 brief 就是下一个"])
   start --> f1
-  f1 --> more
-  more -->|"是"| f2
+  f1 --> page
+  page -->|"是"| next
+  next --> page
+  page -->|"否"| more
+  more -->|"是"| claimed
   more -->|"否"| f4
-  f2 --> claimed
   claimed -->|"是"| over
   claimed -->|"否"| blk
   over -->|"是"| blk
@@ -960,3 +965,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | — | 2026-12-26 | DSGN-L 的出处改指 skill-factory design 的 QUES-M（ARD-M） |
 | — | 2026-12-26 | DSGN-F、DSGN-H 引用新的 PRD-M、PRD-N、PRD-O |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-C 和 Flow：前沿只看 brief，不把挂在地图下的工单当成 brief；本地地图保留先写进去的交接；DSGN-F 写明 SDD 仓库用哪个 tracker |
