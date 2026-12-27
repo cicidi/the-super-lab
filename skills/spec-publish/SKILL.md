@@ -51,8 +51,8 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
    checkout has uncommitted work or is not on the repo's default branch, stop and
    tell the user.
 2. **Are the pages current?** If the repo has `docs/features/`, and markdown
-   there is newer than `docs/book/html/index.html` or that page does not exist yet, ask
-   whether to rebuild first: from that checkout, `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py"`
+   there is more than 5 seconds newer than `docs/book/html/index.html` or that page does not exist yet, ask
+   whether to rebuild first (a smaller gap is only the order in which git wrote the files): from that checkout, `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py"`
    (in a the-super-lab checkout, its own `tools/build_sdd_site.py`).
    A rebuild of a linked project shows at once; no restart is needed. If the user
    says no, go on with the old pages and say in step 5 that they are out of date.
@@ -63,9 +63,9 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
    say that the pages stay out of date, and stop. If the pages are current, say so
    and stop.
 3. **Refresh the list of projects.** Run the link script that is installed with the
-   dashboard, with the dashboard's own Python (the first line of `coworker` names it):
+   dashboard, with the dashboard's own Python:
    ```bash
-   "$(head -1 ~/.coworker/bin/coworker | cut -c3-)" -m coworker.dashboard.link_specs
+   ~/.coworker/bin/python -m coworker.dashboard.link_specs
    ```
    It links new projects, drops removed ones and rewrites the list page in
    `~/.coworker/web/specs`, the folder the dashboard serves. If the command fails,
