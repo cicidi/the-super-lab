@@ -192,12 +192,12 @@ flowchart TD
   commit["引用里写明是哪个 commit"]
   s12b{"12. 有标题改了名吗？"}
   anchor["在新标题上方保留旧的锚点"]
-  s13["13. 可读性检查：把每个改过的章节重读一遍，<br/>把自己当成手上只有这篇文档和术语表的<br/>本科程序员"]
+  s13["13. 可读性检查：把每个改过的章节重读一遍，<br/>把自己当成手上只有这篇文档和术语表的<br/>本科程序员；新写的内容里，自己起的名字<br/>和照搬的行话，在每篇第一次出现的地方<br/>写出意思"]
   kw{"有关键词罗列或箭头串吗？"}
   sent["改写成句子"]
   term["每个术语第一次出现时解释或加链接"]
   miss{"有术语不在术语表里吗？"}
-  addg["把它加进术语表"]
+  addg["把它加进术语表；<br/>没有 parent 的 feature 就地解释"]
   cut["13. 精简检查：重复的改成链接，<br/>不影响维护者做法的句子删掉；流程图照样画全；<br/>想一遍空输入、全部失败和中途停下；<br/>告诉用户省了哪几个可省的章节"]
   next(["转到：Process：第 14 到 16 步"])
   start --> s10
@@ -331,7 +331,7 @@ flowchart TD
   prd["prd：问题、目标、<br/>带 PRD id 的需求"]
   defer{"有内容被推迟吗？"}
   ard["把这次推迟记成 decision-history<br/>里的一条 ARD"]
-  five["进入 Downstream 之前：Resources Needed<br/>写明五项：限制、偏好、时间、<br/>资源、工具"]
+  five["进入 Downstream 之前：Resources Needed<br/>写明五项：限制、偏好、时间、<br/>资源、工具；输入没给的预算、期限<br/>和别的限制，加一行 QUES 问知道的人"]
   appl{"五项里有不适用的吗？"}
   na["那一项写 not apply，不能留空"]
   design["design：行为、契约、边界、归属表或指向<br/>question tracker 的链接、证据或 UNKNOWN；<br/>每个 feature 只有一个 Open Questions tracker"]
@@ -688,4 +688,5 @@ flowchart TD
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | Flow：按类型那张图里的关键字改用英文（SDD 的 ARD-DX） |
 | 0.3.0 | 2026-12-26 | Flow：第 13 步加精简检查；章节标题一图加可省的章节（SDD 的 ARD-DY） |
-| 0.4.0 | 2026-12-26 | Flow 第 13 步：流程图照样画全（SDD 的 ARD-DZ） |
+| 0.4.0 | 2026-12-26 | Flow：第 13 步加一句，自己起的名字和照搬的行话，每篇各解释一次（SDD 的 ARD-DZ）；prd：输入没给的限制要列成未决问题（SDD 的 TST-F） |
+| 0.5.0 | 2026-12-26 | Flow 第 13 步：流程图照样画全（SDD 的 ARD-EA） |

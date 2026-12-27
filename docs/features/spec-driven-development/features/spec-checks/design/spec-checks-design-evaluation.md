@@ -227,7 +227,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | `tools/run_gold_eval.py` | 人运行它时 | 标准、spec-write 的正文、iPhone 案例的需求和背景资料、可选的 skill 正文 | 同上 |
 | `tools/run_judged_cases.py` | 人运行它时 | DSGN-Y 写的几样：标准、spec-write 和 spec-review 的正文、iPhone 案例的资料和生成的文档、埋了问题的样例、SDD 的归属表和它引用的决定 | 同上 |
 | `tools/run_readability.py`，不加 `--dry-run` | 人运行它时 | 命令行上点名的文档和 SDD 的术语表 | 同上 |
-| `skills/spec-review/tests/run_semantic_cases.py` | 人运行它时 | 一个案例的输入、本检出里 spec-review 要读的文件、写出的报告 | 同上 |
+| `skills/spec-review/tests/run_semantic_cases.py` | 人运行它时 | 一个案例的输入（加 `--clean` 时是范例和它引用的两份资料）、本检出里 spec-review 要读的文件、写出的报告 | 同上 |
 | `tools/git-hooks/pre-push` | push 之前，并且只在结论过期、被 push 的 commit 是当前检出的那个、PATH 里有 CLI 时 | 和判分脚本一样，两个目标各一遍 | 拦下 push，告诉用户自己跑判分脚本 |
 
 表里前四个工具都经过 `tools/claude_cli.py` 这一个文件启动 `claude -p`。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 `claude -p`，并去掉名字以 `CLAUDE` 开头的环境变量。
@@ -266,3 +266,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.4.0 | 2026-12-26 | 新增 DSGN-Y：TST-F、TST-S、TST-P 的执行器和审查报告的对比；DSGN-K 的修改轮多查一条需求编号（SDD 的 IMPL-E） |
 | 0.5.0 | 2026-12-26 | DSGN-O：没解释的词要附原文，脚本去掉不算的词（SDD 的 ARD-DV）；DSGN-Y：写文档的一方看不到输入的标题 |
 | 0.6.0 | 2026-12-26 | DSGN-Q：名单加上语义案例的执行器（SDD 的 IMPL-Y） |
+| 0.6.1 | 2026-12-26 | DSGN-Q：名单写明 `--clean` 发出什么（SDD 的 IMPL-BE） |

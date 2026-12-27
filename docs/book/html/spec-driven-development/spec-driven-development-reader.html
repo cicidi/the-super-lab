@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git b466e706 -->
+<!-- SDD reader · source .md · git 390e3ce9 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -198,7 +198,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-AB</strong>：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。</p>
 <p><strong>PRD-AC</strong>：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。</p>
 <p><strong>PRD-AD</strong>：spec 和 skill 里被脚本或 skill 读取的关键字，新写和改到的都用英文，免得有的工具读不懂；例外见 document-standard 的 DSGN-E（<a href="decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。</p>
-<p><strong>PRD-AE</strong>：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，照样画全每一步和每个分支（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
+<p><strong>PRD-AE</strong>：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，照样画全每一步和每个分支（<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录。</li>
@@ -438,7 +438,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>0.4.0</td>
 <td>2026-12-26</td>
-<td>PRD-AE：去掉「分支复杂才画流程图」（ARD-DZ）</td>
+<td>PRD-AE：去掉「分支复杂才画流程图」（ARD-EA）</td>
 </tr>
 </tbody></table>
 </div>
@@ -2995,12 +2995,12 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-J、IMPL-K、IMPL-L、IMPL-E、IMPL-AA、IMPL-AB。</p>
 <p><strong>Verify:</strong> 有检查模块时 TST-B 能跑；gold 的输入文件都在。</p>
 <a id="impl-e--自己跑一遍评测"></a><h3 id="IMPL-E">IMPL-E — 自己跑一遍评测</h3>
-<p><strong>状态：</strong> 进行中：评测已跑完，报告已生成；TST-V 没通过</p>
+<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；TST-V 还差 1 篇（15 篇过了 14 篇）</p>
 <p><strong>目标：</strong> 跑基线评测：<code>grill.skills: []</code>，输入是 iPhone 案例的需求和背景资料（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>步骤：</strong> 用 spec-write 写出一套 feature spec；跑 TST-E、TST-F，再对写出的文档跑 TST-V，然后 TST-L、TST-K；失败时先改 spec。</p>
 <p><strong>怎么跑的：</strong> 2026-12-26 直接在工作目录里跑，没有新开分支 <code>eval/v1/&lt;run_id&gt;</code>，因为产出都在被 git 忽略的 <code>tests/runs/</code> 下。改之前的一批是 <code>20261226-baseline</code>，改之后的是 <code>20261226-after-fix</code>，大约 84 次模型调用。预算冲突的输入改好以后只重跑了这一种，和 IMPL-Q 的结果一起放在 <code>20261226-merged</code>。TST-L 没有在这里重跑，报告里用的是已提交的结论。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-D、IMPL-J、IMPL-P、IMPL-AA；报告部分还依赖 IMPL-L 和 IMPL-X，可读性部分还依赖 IMPL-Q。<strong>挡住：</strong> IMPL-I。</p>
-<p><strong>Verify:</strong> 生成了 HTML 报告；分数按 test-plan 的 Scoring 计算。</p>
+<p><strong>Verify:</strong> 生成了 HTML 报告；分数按 test-plan 的 Scoring 计算；TST-V 通过。</p>
 <a id="impl-f--给人读的网页"></a><h3 id="IMPL-F">IMPL-F — 给人读的网页</h3>
 <p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> 全站一个网站，入口 <code>docs/book/html/index.html</code>；feature 页左边是目录，右边是正文；parent 的汇编页 <code>spec-driven-development-reader.html</code> 在其中（<a href="decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>、<a href="features/document-standard/design/document-standard-design-spec-reader-html.html">reader design</a>）。</p>
@@ -3020,10 +3020,11 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-O、IMPL-V。</p>
 <p><strong>Verify:</strong> 没有链接指向已删除的摘要网页，也没有指向 wayfinder-import 的路径。</p>
 <a id="impl-i--spec-review-报告机械-must"></a><h3 id="IMPL-I">IMPL-I — spec-review 报告机械 MUST</h3>
-<p><strong>状态：</strong> 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 6 条里 1 条）</p>
+<p><strong>Status:</strong> in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上最近三轮 5 条里有 1 条误报</p>
 <p><strong>目标：</strong> spec-review 能找出机械 MUST 的违反，并给出修改建议（<a href="decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>步骤：</strong> document-standard 和 test-plan 里关于 review 的部分稳定后，修改 <code>skills/spec-review/SKILL.md</code>。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> 无。</p>
+<p>IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，不用等它。</p>
 <p><strong>Verify:</strong> TST-H 的 11 个机械案例全部检出；5 个语义案例由 IMPL-Y 的执行器判断，全部找到。</p>
 <a id="impl-j--评测配置和配置测试"></a><h3 id="IMPL-J">IMPL-J — 评测配置和配置测试</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
@@ -3152,7 +3153,7 @@ flowchart TD
 <a id="impl-y--语义审查案例的执行器"></a><h3 id="IMPL-Y">IMPL-Y — 语义审查案例的执行器</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（PR #57）</p>
 <p><strong>目标：</strong> 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的 5 个语义案例。它由人启动，CI 只查案例文件写得对不对，不调用模型。做法见 spec-checks 的 <a href="features/spec-checks/design/spec-checks-design-rules.html">DSGN-H-A</a>。</p>
-<p><strong>依赖：</strong> IMPL-X。<strong>挡住：</strong> IMPL-K 的语义部分、IMPL-I。</p>
+<p><strong>依赖：</strong> IMPL-X。<strong>挡住：</strong> IMPL-K 的语义部分、IMPL-I、IMPL-BE。</p>
 <p><strong>Verify:</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py</code> 对 5 个语义案例能自动判出找没找到；<code>tests/test_semantic_cases.py</code> 通过。</p>
 <a id="impl-z--剩下的检查脚本接进-must-清单"></a><h3 id="IMPL-Z">IMPL-Z — 剩下的检查脚本接进 MUST 清单</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
@@ -3256,7 +3257,7 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> <code>skills/spec-write/SKILL.md</code> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
 <a id="impl-aq--任务状态测试结果和代码一起交付"></a><h3 id="IMPL-AQ">IMPL-AQ — 任务状态、测试结果，和代码一起交付</h3>
-<p><strong>状态：</strong> 进行中：代码已完成（PR #57）；只差用 implement 做完一个真实任务</p>
+<p><strong>Status:</strong> done 2026-12-26 (PR #57；真实任务是 IMPL-BE)</p>
 <p><strong>目标：</strong> 按 ARD-CY 和 ARD-CZ 改 <code>SPEC-STANDARD.md</code>、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 <code>marks.py</code>。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AG 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；在一个真实任务里用 implement 做完一个 <code>IMPL-*</code>，它的状态变成已完成，对应的 <code>TST-*</code> 有结果。</p>
@@ -3312,11 +3313,17 @@ flowchart TD
 <p><strong>Status:</strong> done 2026-12-26 (e63568a6)</p>
 <p><strong>目标：</strong> 按 ARD-DY 改标准、<code>sections.py</code>、<code>open_questions.py</code> 和四个 skill。</p>
 <p><strong>Depends on:</strong> IMPL-BC</p>
-<p><strong>Blocks:</strong> IMPL-BE</p>
+<p><strong>Blocks:</strong> IMPL-BF</p>
 <p><strong>Verify:</strong> TST-BH 通过。</p>
-<a id="impl-be--流程图照样画全"></a><h3 id="IMPL-BE">IMPL-BE — 流程图照样画全</h3>
-<p><strong>Status:</strong> done 2026-12-26 (b466e706)</p>
-<p><strong>目标：</strong> 按 ARD-DZ 撤回「分支复杂才画图」。</p>
+<a id="impl-be--审干净范例的脚本"></a><h3 id="IMPL-BE">IMPL-BE — 审干净范例的脚本</h3>
+<p><strong>Status:</strong> done 2026-12-26 (6fd21407)</p>
+<p><strong>目标：</strong> TST-H 里「干净的范例审三轮」一直靠没有提交的临时脚本跑，别人没法重跑。给 <code>run_semantic_cases.py</code> 加一个选项 <code>--clean</code>：把范例和它引用的背景资料放进临时仓库，用 spec-review 审三轮，留下三份报告，列出严重度 3 及以上的问题。是不是误报仍由人或 agent 对照（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>），脚本不下结论。</p>
+<p><strong>Depends on:</strong> IMPL-Y.</p>
+<p><strong>Blocks:</strong> none.</p>
+<p><strong>Verify:</strong> TST-BI 通过；用真实模型跑一次 <code>--clean</code>，得到三份报告和一张问题清单。</p>
+<a id="impl-bf--流程图照样画全"></a><h3 id="IMPL-BF">IMPL-BF — 流程图照样画全</h3>
+<p><strong>Status:</strong> done 2026-12-26 (PR #70)</p>
+<p><strong>目标：</strong> 按 ARD-EA 撤回「分支复杂才画图」。</p>
 <p><strong>Depends on:</strong> IMPL-BD</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> 标准、skill 和 <code>CONVENTIONS.md</code> 里没有「少画流程图」的说法。</p>
@@ -3325,7 +3332,7 @@ flowchart TD
 <ol>
 <li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）</li>
 <li>IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
-<li>IMPL-BE（它等 IMPL-BD）；IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
+<li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BF（等 IMPL-BD）</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
 <li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）</li>
 <li>IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）</li>
@@ -3691,7 +3698,17 @@ flowchart TD
 <tr>
 <td>0.3.0</td>
 <td>2026-12-26</td>
-<td>新增 IMPL-BE（ARD-DZ）</td>
+<td>新增 IMPL-BE：审干净范例的脚本</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-26</td>
+<td>IMPL-AQ、BE 已完成；IMPL-E、IMPL-I 跟上 TST-V、TST-H 的结果</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-26</td>
+<td>新增 IMPL-BF（ARD-EA）</td>
 </tr>
 </tbody></table>
 </div>
@@ -3893,13 +3910,14 @@ flowchart TD
 <p>只去掉前一行时，文档完全没提 USD 900，5 票都是不通过。两行都去掉后重跑，文档把 USD 900 定为当前上限，划掉了较早的那条决定，并请用户确认，5 票里 4 票通过。</p>
 <p>家人意见不一也改过 spec-write。最后一次重跑四种时，它连着三次没通过：文档一边请用户选，一边又因为妻子「已确认」就在 ARD 里排除了 Pro。spec-write 写明某个人的确认不等于用户的决定以后，又跑三次，都通过。</p>
 <p>改完以后其余三种也各重跑一次，都通过，每次 3 票都是通过。这几次用的都是改过的范例和同一版 spec-write。</p>
+<p>spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。</p>
 <a id="tst-g--审查真实的文档"></a><h4 id="TST-G">TST-G — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果（<code>tools/compare_review_report.py</code>）。</p>
 <p>结果：通过 2026-12-26</p>
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例上报的每一条，由人或 agent 和范例、<code>context.md</code> 对照。</p>
-<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近三轮的 6 条里有 1 条误报</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<code>context.md</code> 对照。</p>
+<p>Result: fail 2026-12-26: 16 个案例都找到；干净的范例上最近三轮的 5 条里有 1 条误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <code>context.md</code>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 DSGN-E。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
 <p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
 <table><thead><tr>
@@ -3927,7 +3945,22 @@ flowchart TD
 <td>说双卡没有列进子问题表，其实有一行；用 2026-12-27 才起算的版本号规则查旧的 Change Log</td>
 </tr>
 </tbody></table>
-<p>其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。用户随后让 agent 把这些问题改掉。 改的时候又审了六次，每次三轮，每次之后都改范例，依次报 14、10、4、3、6、6 条。前四次没有误报；第五次有 1 条，又是用版本号规则查旧的 Change Log，这次在标准里写明了哪些表不用加这一列；第六次有 1 条，用讲 parent design 的规则要求一个没有子 feature 的 feature 把术语表放进附录。第六次报的真问题也改了，改完由 agent 通读，没有再审。</p>
+<p>其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。用户随后让 agent 把这些问题改掉。 改的时候又审了六次，每次三轮，每次之后都改范例，依次报 14、10、4、5、6、6 条。前四次没有误报；第五次有 1 条，又是用版本号规则查旧的 Change Log，这次在标准里写明了哪些表不用加这一列；第六次有 1 条，用讲 parent design 的规则要求一个没有子 feature 的 feature 把术语表放进附录。第六次报的真问题也改了，改完由 agent 通读，没有再审。</p>
+<p>2026-12-26 对改完的范例又审了几次。第一次用的还是临时脚本，后面用 <code>--clean</code>（TST-BI）：</p>
+<ul>
+<li><strong>第一次：</strong> 报了 13 条，不通过。4 条是误报，拿 ARD-DX 的英文关键字查旧文档；3 条是因为 ARD-DZ 第一版写得太宽，规则已收窄；其余 6 条没有逐条下结论。</li>
+<li><strong>中途停掉的一次：</strong> 只跑完一轮，报了 3 条，2 条还是英文关键字的误报，1 条是标准没写清楚依据一栏能不能写 <code>UNKNOWN</code>。之后标准写明可以，并写明只管新内容的规则不查旧的文字。</li>
+<li><strong>第二次：</strong> 三轮报了 0、2、1 条，agent 逐条对照，都是真问题，没有误报。5 个语义案例重跑，都找到。第一轮的报告写着「None at level 3 or higher」，当时脚本不认得，算成出错；脚本改好后重读同一份报告，是 0 条。</li>
+<li><strong>第三次：</strong> 规则按审查意见改过措辞，重跑。报了 6 条，2 条误报，是同一件事：说依据一栏的 <code>UNKNOWN</code> 和未决问题里的「未提供」矛盾。标准补写了这两栏的区别。</li>
+<li><strong>第四次：</strong> 报了 5 条，1 条误报：说排除 Pro Max 的理由在 <code>context.md</code> 里找不到，其实那里写的范围就是标准版、Plus 和 Pro。其中一轮的报告脚本不认得，由 agent 读。</li>
+</ul>
+<p>四次里只有第二次没有误报，每次的误报都不是同一条。没有再改规则、再重跑；这个通过条件要不要调整，等用户决定。</p>
+<p>真问题里反复报的是下面三条，还没有改进范例，等用户决定：</p>
+<ul>
+<li>子问题表的 Trade-In 一行，依据写了 <code>未提供</code>，应该写 <code>UNKNOWN</code>。</li>
+<li>PRD 说术语都在 design 的术语一节，那里却没有「结账总价」，它写在 DSGN-A。</li>
+<li>design 说未决问题表里 <code>Blocking</code> 写 <code>no</code> 的问题不影响任务开始，但 IMPL-B 要等 QUES-D、QUES-F 有答案才算完成，IMPL-D 又在等 IMPL-B。</li>
+</ul>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算 5 个语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 和 TST-H 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <p>结果：通过 2026-12-26：5/5，作为之后的对照运行</p>
@@ -3971,6 +4004,7 @@ flowchart TD
 <p>结果：通过 2026-12-14</p>
 <a id="tst-v--本科生读得懂"></a><h4 id="TST-V">TST-V — 本科生读得懂</h4>
 <p><strong>目标：</strong> 每篇已提交的文档，本科水平的程序员只读这一篇就能读懂（PRD-M，<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>）。</p>
+<p><strong>还不会的：</strong> 没有 parent 的 feature 可以在自己的 design 里放术语表（ARD-DZ），脚本不会把那一份交给模型，所以报出来的词要人对照那一份。</p>
 <p><strong>输入：</strong> 一篇文档，加上 <a href="design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。被测的有两类：SDD 自己的每篇文档；TST-C、TST-E 里 spec-write 写出的每篇文档。</p>
 <p><strong>做法：</strong></p>
 <ol>
@@ -3984,11 +4018,13 @@ flowchart TD
 <p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。</p>
 <p><strong>判定：</strong> 判分模型 <code>claude-haiku-5-5</code>。实现见 impl-plan 的 IMPL-Q。</p>
 <p>对照文字 <code>fixtures/judged/readability-control.md</code> 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。</p>
-<p>结果：失败 2026-12-26：spec-write 写的三篇文档各有一个没解释的词</p>
-<p>这次每篇只跑了一遍，不是 3 次。</p>
+<p>Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过</p>
+<p>第一次每篇只跑了一遍，不是 3 次：</p>
 <ul>
 <li><strong>对照文字：</strong> 三次都只报出那两个词，其中「灰键」报成了「灰键商品」。</li>
 <li><strong>spec-write 写的五篇：</strong> 每篇查了一遍没解释的词。design 有「白名单渠道」（用户同意去买的几家商店），decision-history 有「访谈上下文包」（用户回答问题的记录），impl-plan 有「25% 规则」（二手机至少便宜 25% 才考虑），另外两篇没有。只有 prd、design、decision-history 测过答对率，都是 100%。</li>
+<li><strong>改了 spec-write 以后（ARD-DZ）：</strong> 重新生成三套共 15 篇，每篇跑 3 次。只管自己起的名字时，过了 10 篇；加上照搬的行话，再重新生成，过了 14 篇。</li>
+<li><strong>没过的一篇：</strong> 是一篇 test-plan，「Requirement anchors」（design 里列出对应需求的那一节）没有解释，三次都报。没有为了凑通过再重跑。</li>
 <li><strong>SDD 自己的 31 篇：</strong> 每篇都查过没解释的词。查出来的已经在原文或术语表里补上解释。最后一遍有 30 篇是 0 个；本篇剩一个「前沿」（没有被挡住、也没有人认领的工单），它在一行旧的 Change Log 里，旧行不改，所以在这里解释。答对率 31 篇都测了，都过 80%，见下表。补测后 17 篇时又报出两个词，「harness」和「提交闸门工具」，已在原文里解释。</li>
 </ul>
 <table><thead><tr>
@@ -4130,6 +4166,10 @@ flowchart TD
 <p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余两条精简规则靠 spec-review 判断，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_a_design_may_leave_out_the_optional_sections</code> 和 <code>test_an_entry_design_without_a_tracker_table_gets_a_reminder</code>）。</p>
 <p>Result: pass 2026-12-26</p>
+<a id="tst-bi--审干净范例的脚本"></a><h4 id="TST-BI">TST-BI — 审干净范例的脚本</h4>
+<p><strong>目标：</strong> <code>run_semantic_cases.py --clean</code> 能让任何人重跑 TST-H 的干净范例部分。审查者拿到范例，以及范例引用的 <code>context.md</code> 和 <code>requirement.md</code>，而且就在它引用的路径上；拿不到别的 gold 文件，也拿不到前几轮的报告。一轮没有写出报告时，算出错，不能算「没有问题」。报告里严重度 3 及以上的问题逐条列出，1 和 2 不列。</p>
+<p><strong>判定：</strong> Python（<code>tests/test_semantic_cases.py</code> 里名字带 <code>clean</code> 的测试，不调用模型）。手工：用真实模型跑一次。</p>
+<p>Result: pass 2026-12-26</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ">TST-AQ — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，PRD-AB）。</p>
 <p><strong>判定：</strong> Python（<code>test_decision_deps.py</code>；反例 <code>decision-deps</code>）。手工：在仓库的一份副本里打开 git 钩子，划掉 ARD-CQ 再提交，应当看到 ARD-DO 被点名、提交成功；给 ARD-DO 记一行「依赖复核」再提交，应当没有警告。</p>
@@ -4140,7 +4180,7 @@ flowchart TD
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -4213,7 +4253,7 @@ flowchart TD
 </tr>
 <tr>
 <td>PRD-B</td>
-<td>TST-E；TST-H；TST-BF（装好的脚本能用在别的仓库）</td>
+<td>TST-E；TST-H；TST-BI；TST-BF（装好的脚本能用在别的仓库）</td>
 </tr>
 <tr>
 <td>PRD-C</td>
@@ -4844,7 +4884,17 @@ flowchart TD
 <tr>
 <td>0.6.0</td>
 <td>2026-12-26</td>
-<td>TST-BH：精简规则少了一条（ARD-DZ）</td>
+<td>新增 TST-BI</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-26</td>
+<td>TST-BI 通过；TST-H 重跑四次，仍失败；TST-F 重跑，缺信息改好后通过；TST-V 按每篇 3 次重跑，15 篇过了 14 篇，仍失败</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-26</td>
+<td>TST-BH：精简规则少了一条（ARD-EA）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4870,9 +4920,14 @@ flowchart TD
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
-<td>ARD-DZ</td>
+<td>ARD-EA</td>
 <td>2026-12-26</td>
 <td>流程图不算冗余：每个 skill 的 design 照样画出每一步和每个分支，撤回 ARD-DY 的「分支复杂才画图」</td>
+</tr>
+<tr>
+<td>ARD-DZ</td>
+<td>2026-12-26</td>
+<td>自己起的名字和照搬的行话，在每一篇用到它的文档里各解释一次；没有 parent 的 feature 不必有术语表</td>
 </tr>
 <tr>
 <td>ARD-DY</td>
@@ -5496,12 +5551,19 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
-<a id="ard-dz"></a>
-<a id="ard-dz--流程图照样画全"></a><h4 id="ARD-DZ">ARD-DZ — 流程图照样画全</h4>
+<a id="ard-ea"></a>
+<a id="ard-ea--流程图照样画全"></a><h4 id="ARD-EA">ARD-EA — 流程图照样画全</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a></p>
 <p><strong>原因。</strong> 用户 2026-12-26 看了精简的结果后说「flow 流程图本来就是要得」（会话 c6dbb676）。<code>pic-to-txt</code> 少掉的字有一半以上是流程图，它们被当成重复删掉了。</p>
 <p><strong>规则。</strong> 新旧 design 一样，<code>## Flow</code> 画全。精简只管文字。</p>
 <p><strong>改了哪几句。</strong> ARD-DY 四条规则里的「分支复杂才画图」作废，其余三条不变。</p>
+<a id="ard-dz"></a>
+<a id="ard-dz--自己起的名字和照搬的行话每篇各解释一次"></a><h4 id="ARD-DZ">ARD-DZ — 自己起的名字和照搬的行话，每篇各解释一次</h4>
+<p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-dv">ARD-DV</a>, <a href="#ard-dy">ARD-DY</a></p>
+<p><strong>原因。</strong> TST-V 2026-12-26 没有通过：spec-write 写的三篇文档各有一个没解释的词。三个词都是写文档的模型自己起的短名，同一个 feature 的另一篇解释过，这一篇没有；读者手上只有这一篇。 只管自己起的名字时重跑，15 篇里过了 10 篇；没过的多数是从用户材料里照搬的行话，第一次就出现在表格里。 另外，TST-H 有一条误报，是因为标准只写了「术语表在 parent design 的附录」，没写没有 parent 的 feature 怎么办。</p>
+<p><strong>规则。</strong> 给一条规则、一组东西或一份材料起的短名，在每一篇用到它的文档里，第一次出现时就写出意思，例如「夜间名单（晚上 10 点以后还能打的电话）」。从用户材料里照搬、只有内行才懂的词也一样。第一次出现在表格、列表或图里时，在它前面写一句解释。parent 术语表里已有的不用再解释；别的文档解释过不算；这样的重复不违反 ARD-DY。 没有 parent 的 feature 不必有术语表，也可以在自己的 design 里放一份，一般的术语链过去就行；有 parent 时，几篇共用的词收进 parent design 的附录。 「各解释一次」只管新写的内容，「新」和 ARD-DY 是同一个意思，旧文档不用改。</p>
+<p><strong>放弃的方案。</strong> 让每个 feature 都建一份术语表：读者还是要翻到另一篇。让 TST-V 把同一个 feature 的几篇一起给读者：就不再是「只读这一篇」（ARD-BO）。</p>
+<p><strong>出处。</strong> agent 2026-12-26 定的，用户还没有看过。</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY">ARD-DY — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -5532,7 +5594,7 @@ flowchart TD
 <p><strong>规则。</strong> 见 document-standard 的 DSGN-E「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> ARD-AV 的「13 个必需章节」改为 5 个；skill-factory 的 ARD-J 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
-<p><strong>后来的修改。</strong> 「分支复杂才画图」作废，skill-factory 的 ARD-J 恢复原样（<a href="#ard-dz">ARD-DZ</a>）。上表的定稿字数是没画流程图时量的。</p>
+<p><strong>后来的修改。</strong> 「分支复杂才画图」作废，skill-factory 的 ARD-J 恢复原样（<a href="#ard-ea">ARD-EA</a>）。上表的定稿字数是没画流程图时量的。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX">ARD-DX — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -6597,7 +6659,12 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>1.4.0</td>
 <td>2026-12-26</td>
-<td>新增 ARD-DZ</td>
+<td>新增 ARD-DZ（agent 定的）</td>
+</tr>
+<tr>
+<td>1.5.0</td>
+<td>2026-12-26</td>
+<td>新增 ARD-EA</td>
 </tr>
 </tbody></table>
 </div>
@@ -6876,7 +6943,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 </tbody></table>
 <ul>
 <li>归属只能是这三种之一。人没问到的盲区和风险，AI 必须主动加行。</li>
-<li>依据必须能追溯；查不到写 <code>UNKNOWN</code>，不能写推测。</li>
+<li>依据必须能追溯；查不到写 <code>UNKNOWN</code>，不能写推测。同一个问题在未决问题表里可以写「用户没有给出」：那一栏写回答，这一栏写依据，两处不矛盾。</li>
 <li>spec-review 检查两种问题：有结论却没有依据；该写 <code>UNKNOWN</code> 的地方写成了事实。</li>
 <li>允许：如果每个子问题都已经是问题清单里的一行，并且每行都有负责人和依据，design 可以只放一个链接，不再抄一张表（<a href="decision-history/spec-driven-development-decision-history.html#ard-ay">ARD-AY</a>）。</li>
 </ul>
@@ -7524,6 +7591,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>PIPE-E-A 和未决问题表的关键字改用英文（parent ARD-DX）</td>
 </tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-26</td>
+<td>PIPE-L：写明依据一栏和未决问题的回答一栏分别写什么</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md</code></p>
@@ -8026,17 +8098,18 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>可读性（MUST）。</strong> 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>，由 parent test-plan 的 TST-V 检查）。具体要求：</p>
 <ul>
 <li>写完整的句子。关键词串、<code>A → B → 失败</code> 这样的箭头链、塞满缩写的表格格子，都不算句子。</li>
-<li>每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 <a href="design/spec-driven-development-design.html#glossary">parent design 的附录</a>；新术语加到那里。</li>
+<li>每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 <a href="design/spec-driven-development-design.html#glossary">parent design 的附录</a>；新术语加到那里。没有 parent 的 feature 不必有术语表；也可以在自己的 design 里放一份，链过去就算解释了（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。</li>
+<li>新写的内容里（「新」的意思见下面的「精简」），自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（ARD-DZ）。</li>
 <li>这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。检查脚本 <code>wording</code> 查 <code>docs/features/</code> 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。</li>
 <li>正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
 <li>必需章节的标题和编号用英文。</li>
-<li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，parent PRD 的 PRD-AD，<a href="decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。例如 <code>Blocking</code>、<code>Status: todo</code>、<code>Depends on:</code>。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 <code>Blocking</code> 这个表头，旧文档也要改，因为 <code>ww lead</code> 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。</li>
+<li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，「新」的意思见下面的「精简」，parent PRD 的 PRD-AD，<a href="decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。例如 <code>Blocking</code>、<code>Status: todo</code>、<code>Depends on:</code>。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 <code>Blocking</code> 这个表头，旧文档也要改，因为 <code>ww lead</code> 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。</li>
 </ul>
 <p><strong>精简（MUST，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 PRD-AE（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：</p>
 <ul>
 <li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
-<li>流程图不算冗余：skill 的 <code>## Flow</code> 照样画出每一步和每个分支，不能为了省字而不画或少画（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。</li>
+<li>流程图不算冗余：skill 的 <code>## Flow</code> 照样画出每一步和每个分支，不能为了省字而不画或少画（<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。</li>
 <li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
 <li>不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
@@ -8784,7 +8857,12 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>0.4.0</td>
 <td>2026-12-26</td>
-<td>DSGN-E「精简」：流程图照样画全（parent ARD-DZ）</td>
+<td>DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-26</td>
+<td>DSGN-E「精简」：流程图照样画全（parent ARD-EA）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

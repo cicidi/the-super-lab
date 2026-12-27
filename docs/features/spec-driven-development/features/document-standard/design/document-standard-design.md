@@ -261,17 +261,18 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 **可读性（MUST）。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。具体要求：
 
 - 写完整的句子。关键词串、`A → B → 失败` 这样的箭头链、塞满缩写的表格格子，都不算句子。
-- 每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 [parent design 的附录](../../../design/spec-driven-development-design.md#glossary)；新术语加到那里。
+- 每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 [parent design 的附录](../../../design/spec-driven-development-design.md#glossary)；新术语加到那里。没有 parent 的 feature 不必有术语表；也可以在自己的 design 里放一份，链过去就算解释了（[ARD-DZ](../../../decision-history/spec-driven-development-decision-history.md#ard-dz)）。
+- 新写的内容里（「新」的意思见下面的「精简」），自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（ARD-DZ）。
 - 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。检查脚本 `wording` 查 `docs/features/` 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。
 - 正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - 必需章节的标题和编号用英文。
-- 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，parent PRD 的 PRD-AD，[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。例如 `Blocking`、`Status: todo`、`Depends on:`。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 `Blocking` 这个表头，旧文档也要改，因为 `ww lead` 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。
+- 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，「新」的意思见下面的「精简」，parent PRD 的 PRD-AD，[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。例如 `Blocking`、`Status: todo`、`Depends on:`。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 `Blocking` 这个表头，旧文档也要改，因为 `ww lead` 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。
 
 **精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：
 
 - 一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
 - 一句话去掉以后，维护的人做法不会变，就不写。
-- 流程图不算冗余：skill 的 `## Flow` 照样画出每一步和每个分支，不能为了省字而不画或少画（[ARD-DZ](../../../decision-history/spec-driven-development-decision-history.md#ard-dz)）。
+- 流程图不算冗余：skill 的 `## Flow` 照样画出每一步和每个分支，不能为了省字而不画或少画（[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。
 - 逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
 - 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
 
@@ -625,4 +626,5 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.1.1 | 2026-12-26 | DSGN-E：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做 |
 | 0.2.0 | 2026-12-26 | DSGN-E：脚本读取的关键字用英文；未决问题表改用英文表头（parent ARD-DX） |
 | 0.3.0 | 2026-12-26 | DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY） |
-| 0.4.0 | 2026-12-26 | DSGN-E「精简」：流程图照样画全（parent ARD-DZ） |
+| 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
+| 0.5.0 | 2026-12-26 | DSGN-E「精简」：流程图照样画全（parent ARD-EA） |
