@@ -132,6 +132,7 @@ tracker 是 jira 时五个操作也有写法，没有测过；步骤见 Flow 的
 
 - 还没有总 issue 时，`handoff` 和 `ticket` 先建母工单，`resume` 什么都不建（PRD-J）。
 - 交接的每一项都写，空的写「无」（PRD-L）；交接列出的每张没做完的工单都放开认领（PRD-P）。
+- 本地的交接一律写进 `map.md`，总 issue 是 `_feature.md` 时也一样（ARD-X）。
 - 已经关闭或完成的工单不能再认领（PRD-Q）；工作提交以后才能 `done`，并写下提交号（PRD-R）。
 
 ## Flow
@@ -805,8 +806,8 @@ flowchart TD
   halt(["停止：报告已完成，或是谁认领的"])
   claim["设置 Status: claimed，Status: 下面只留一行<br/>Claimed-by: BRANCH @ WORKTREE TIME；<br/>重读一遍，不是自己的就停止并报告"]
   dn["设置 Status: done，文件末尾加一行 done:<br/>（仓库和提交号）"]
-  ho["把 Handoff 块追加到总 issue 的文件；在它列出的<br/>每张没做完的工单末尾加一行 handed-off:"]
-  rs["读最后一个 Handoff 块，列出 Status: claimed 的<br/>工单；在总 issue 的文件末尾加一行 branch:；<br/>给出回顾"]
+  ho["把 Handoff 块追加到 map.md，没有就新建；在它列出的<br/>每张没做完的工单末尾加一行 handed-off:"]
+  rs["读 map.md 里最后一个 Handoff 块，没有就看<br/>_feature.md；列出 Status: claimed 的<br/>工单；在总 issue 的文件末尾加一行 branch:；<br/>给出回顾"]
   small{"没有未定的决定，<br/>也没有 impl-plan 吗？"}
   other(["停止：和 GitHub 上的<br/>ticket 操作一样分流"])
   hasA{"总 issue 的文件存在吗？"}
@@ -1059,3 +1060,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | — | 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |
 | — | 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现，to-tickets 已移除，Reversibility 按现状写；DSGN-C、J、O 引用 PRD-D 和新的 PRD-L 到 PRD-R |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | 本地的交接写进 `map.md`（ARD-X） |

@@ -64,6 +64,7 @@
 <ul>
 <li>还没有总 issue 时，<code>handoff</code> 和 <code>ticket</code> 先建母工单，<code>resume</code> 什么都不建（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-J">PRD-J</a>）。</li>
 <li>交接的每一项都写，空的写「无」（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-L">PRD-L</a>）；交接列出的每张没做完的工单都放开认领（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-P">PRD-P</a>）。</li>
+<li>本地的交接一律写进 <code>map.md</code>，总 issue 是 <code>_feature.md</code> 时也一样（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-X">ARD-X</a>）。</li>
 <li>已经关闭或完成的工单不能再认领（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-Q">PRD-Q</a>）；工作提交以后才能 <code>done</code>，并写下提交号（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-R">PRD-R</a>）。</li>
 </ul>
 <h3 id="flow">Flow</h3>
@@ -664,8 +665,8 @@ flowchart TD
   halt([&quot;停止：报告已完成，或是谁认领的&quot;])
   claim[&quot;设置 Status: claimed，Status: 下面只留一行&lt;br/&gt;Claimed-by: BRANCH @ WORKTREE TIME；&lt;br/&gt;重读一遍，不是自己的就停止并报告&quot;]
   dn[&quot;设置 Status: done，文件末尾加一行 done:&lt;br/&gt;（仓库和提交号）&quot;]
-  ho[&quot;把 Handoff 块追加到总 issue 的文件；在它列出的&lt;br/&gt;每张没做完的工单末尾加一行 handed-off:&quot;]
-  rs[&quot;读最后一个 Handoff 块，列出 Status: claimed 的&lt;br/&gt;工单；在总 issue 的文件末尾加一行 branch:；&lt;br/&gt;给出回顾&quot;]
+  ho[&quot;把 Handoff 块追加到 map.md，没有就新建；在它列出的&lt;br/&gt;每张没做完的工单末尾加一行 handed-off:&quot;]
+  rs[&quot;读 map.md 里最后一个 Handoff 块，没有就看&lt;br/&gt;_feature.md；列出 Status: claimed 的&lt;br/&gt;工单；在总 issue 的文件末尾加一行 branch:；&lt;br/&gt;给出回顾&quot;]
   small{&quot;没有未定的决定，&lt;br/&gt;也没有 impl-plan 吗？&quot;}
   other([&quot;停止：和 GitHub 上的&lt;br/&gt;ticket 操作一样分流&quot;])
   hasA{&quot;总 issue 的文件存在吗？&quot;}
@@ -1067,6 +1068,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-26</td>
+<td>本地的交接写进 <code>map.md</code>（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-X">ARD-X</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

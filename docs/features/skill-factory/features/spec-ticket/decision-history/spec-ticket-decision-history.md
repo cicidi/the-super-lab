@@ -19,6 +19,7 @@ ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-X | 2026-12-26 | 本地的交接一律写进 `map.md`，不写进 `_feature.md` |
 | ARD-W | 2026-12-25 | tracker 是 jira 时五个操作的写法补全，照官方接口定义写，不测；出问题再提 issue |
 | ARD-V | 2026-12-25 | SDD 仓库里 tracker 的结果是 local 时，不管是哪条路得到的，报告最上面都写警告 |
 | ARD-U | 2026-12-25 | 阻塞问题闸也读子 feature 的未决问题清单：在哪一级开工单，就读那一级和它下面每一级的；不读父 feature 和同级的 |
@@ -44,6 +45,13 @@ ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答
 | ARD-A | 2026-11-24 | 自己新建拆工单的 skill，灵感来自 Matt Pocock 的 to-tickets，不沿用原版 |
 
 ## Evidence Appendix
+
+### ARD-X
+
+理由：没有地图时，skill 把交接写进 `issues/_feature.md`；walter-worker 只读 `map.md`，新会话看到的是「还没有交接」（2026-12-26 用 `ww handoff show` 试出）。
+被否决：让 walter-worker 两个文件都读。它自动写的交接已经在 `map.md`，读两处还要比先后。
+代价：以前写进 `_feature.md` 的交接，只有 `resume` 找得到。
+出处：agent 2026-12-26 定的，用户没有看过。
 
 ### ARD-W
 
@@ -213,3 +221,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | — | 2026-12-25 | 新增 ARD-W：jira 上的五个操作补全，不测 |
 | — | 2026-12-26 | 开头改成现状：skill 已经实现；2026-11-24 以后的决策各有出处（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | 新增 ARD-X：本地的交接写进 `map.md` |
