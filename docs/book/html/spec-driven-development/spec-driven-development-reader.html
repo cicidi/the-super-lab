@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 045d4a17 -->
+<!-- SDD reader · source .md · git f4f7158a -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -5684,6 +5684,7 @@ flowchart TD
 <p><strong>放弃的方案。</strong> 保留新旧之分，只让审查多报一种：审查的人仍然要分新旧。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：这一句不要。ARD-DZ 也跟着不分新旧，是 agent 定的，因为它的「新」借的是 ARD-DY 的定义。已有的流程图不因此删减，也是 agent 定的：用户 2026-12-27 说过流程图本来就是要的（会话 c6dbb676）。</p>
 <p><strong>后来的修改。</strong> 「分支多才画流程图」那一条已撤回，新写的 <code>## Flow</code> 也要画全（<a href="#ard-ee">ARD-EE</a>）。</p>
+<p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: 精简仍然不分新旧，撤回流程图那一条不影响它。用户 2026-12-27 同意（会话 c6dbb676）。</p>
 <a id="ard-ea"></a>
 <a id="ard-ea--关键字中英文都算对"></a><h4 id="ARD-EA">ARD-EA — 关键字中英文都算对</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -5701,6 +5702,7 @@ flowchart TD
 <p><strong>放弃的方案。</strong> 让每个 feature 都建一份术语表：读者还是要翻到另一篇。让 TST-V 把同一个 feature 的几篇一起给读者：就不再是「只读这一篇」（ARD-BO）。</p>
 <p><strong>出处。</strong> agent 2026-12-26 定的，用户还没有看过。</p>
 <p><strong>后来的修改。</strong> 「只管新写的内容，旧文档不用改」一句已由 <a href="#ard-eb">ARD-EB</a> 去掉：旧文字审查到了也报。</p>
+<p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: 本条只用到「一个事实只写一次」，撤回的是流程图那一条。用户 2026-12-27 同意（会话 c6dbb676）。</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY">ARD-DY — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -6813,6 +6815,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.0.0</td>
 <td>2026-12-27</td>
 <td>新增 ARD-EE：流程图都画全；改了 ARD-DY、ARD-EB 各一句</td>
+</tr>
+<tr>
+<td>4.0.1</td>
+<td>2026-12-27</td>
+<td>ARD-DZ、ARD-EB：ARD-DY 改过，复核后保留</td>
 </tr>
 </tbody></table>
 </div>

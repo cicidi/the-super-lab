@@ -51,7 +51,7 @@
 </tr></thead><tbody>
 <tr>
 <td>增加 skill 的数量</td>
-<td>PRD 通过后 6 个月内有 50 个以上能用的 skill；哪天算通过没有写，属于 UNKNOWN</td>
+<td>PRD 通过后 6 个月内有 50 个以上能用的 skill；没有写明哪天算通过，属于 UNKNOWN</td>
 <td>26 个</td>
 </tr>
 <tr>
@@ -115,9 +115,9 @@
 </tbody></table></div>
 <h4 id="skill-的一生">skill 的一生</h4>
 <p><strong><a class="id-ref" href="#PRD-A">PRD-A</a> 创建。</strong> 提供一个有引导的创建流程：先查有没有类似的，再起草，给用户看过才保存，最后跑检查。 具体步骤归 <a href="../features/skill-builder/prd/skill-builder-prd.html">skill-builder 的 PRD</a>（<a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-H">PRD-H</a>）。</p>
-<p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 修改。</strong> 修改只在源仓库里进行。目标 skill 必须已经存在；保存前给用户看差异。改动接近重写时转去创建。</p>
+<p><strong><a class="id-ref" href="#PRD-B">PRD-B</a> 修改。</strong> 修改只在源仓库里进行。目标 skill 必须已经存在；保存前给用户看差异。如果改动接近重写，就转去走创建流程。</p>
 <p><strong><a class="id-ref" href="#PRD-C">PRD-C</a> 导入。</strong> 可以从别的项目导入 skill。导入时保留原名、原作者、许可和带提交号的出处链接，并检查它依赖的文件和 skill 有没有一起导入。导入的 skill 放在单独的 <code>import-skills/</code>，带上原作者的许可文件；没有许可证的不导入。</p>
-<p><strong><a class="id-ref" href="#PRD-D">PRD-D</a> 退役。</strong> 不再用的 skill 可以移除。移除之前先说明它要废弃、由谁取代；也可以不删，移到 <code>archived/</code> 文件夹。移除时要同时处理三个地方：源仓库里的文件夹、引用它的文档、已经装到各个工具里的副本。它的 spec 留下并标明已废弃。</p>
+<p><strong><a class="id-ref" href="#PRD-D">PRD-D</a> 退役。</strong> 不再用的 skill 可以移除。移除之前先说明它要废弃，以及由谁取代；也可以不删，把它移到 <code>archived/</code> 文件夹。移除时要同时处理三个地方：源仓库里的文件夹、引用它的文档、已经装到各个工具里的副本。它的 spec 保留下来，并标明已废弃。</p>
 <h4 id="skill-的样子">skill 的样子</h4>
 <p><strong><a class="id-ref" href="#PRD-E">PRD-E</a> 格式。</strong> 每个 skill 有一份 <code>SKILL.md</code>。开头的元数据有 <code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code> 五个字段；正文说明什么时候用、什么时候不用、按什么步骤做。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 命名。</strong> 名字全小写、用连字符连接，说明做什么事，不用笼统的词。<code>name</code> 字段和文件夹名一致。导入的 skill 保留原名。</p>
@@ -125,7 +125,7 @@
 <p><strong><a class="id-ref" href="#PRD-H">PRD-H</a> 可以整个搬走。</strong> 除了一个读得懂 <code>SKILL.md</code> 的 agent，skill 不要求别的运行环境。确实需要外部工具（例如 Playwright、Whisper）时，在 <code>SKILL.md</code> 里写明。</p>
 <h4 id="质量">质量</h4>
 <p><strong><a class="id-ref" href="#PRD-I">PRD-I</a> 从纠正中学习。</strong> 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 <code>CLAUDE.md</code> 的预防规则。</p>
-<p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 自动检查。</strong> 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。改到 skill 的 pull request 都自动跑。 <code>SKILL.md</code> 旁边的方法文件（把一种做法单独写成的 <code>.md</code> 文件）也要查。 每个 skill 还要查：有没有写明 spec 在哪，那个文件存不存在，里面有没有流程图一节。导入的 skill 还没有 spec 时例外。</p>
+<p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 自动检查。</strong> 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。凡是改到 skill 的 pull request，都自动跑这个检查。 <code>SKILL.md</code> 旁边的方法文件（把一种做法单独写成的 <code>.md</code> 文件）也要查。 每个 skill 还要查：有没有写明 spec 在哪，那个文件存不存在，文件里有没有流程图一节。导入的 skill 如果还没有 spec，则是例外。</p>
 <p><strong><a class="id-ref" href="#PRD-K">PRD-K</a> 帮助测试的 skill。</strong> 工厂里有帮助别的工作做测试的 skill，供其他 skill 调用。</p>
 <p><strong><a class="id-ref" href="#PRD-L">PRD-L</a> 通过检查并经过批准才合并。</strong> 改动走 pull request，检查通过并且用户同意后，才进入 master 分支。</p>
 <p><strong><a class="id-ref" href="#PRD-M">PRD-M</a> 导入内容的安全。</strong> 导入的 skill 在合并前要查有没有恶意内容，例如注入命令、读取环境变量里的密钥。</p>
@@ -138,9 +138,9 @@
 <p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a> 归属边界。</strong> 和 walter-worker 运行有关的 skill 放在 walter-worker，其余的放在这里（用户 2026-08-02，会话 b682481a）。</p>
 <p><strong><a class="id-ref" href="#PRD-T">PRD-T</a> 自己造自己。</strong> 创建、修改、导入 skill 的流程，本身也是工厂里的 skill。</p>
 <p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 收进常用的本地 skill。</strong> 一个只在本机的 skill 被调用超过 10 次，就收进 <code>personal-skills/</code>（用户 2026-07-24，会话 71979623）。</p>
-<p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> 名字带出处。</strong> 在支持的工具里，skill 的名字前面带着它所属的包名，看得出是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。</p>
+<p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> 名字带出处。</strong> 在支持的工具里，skill 的名字前面带着它所属的包名，让人看得出它是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。</p>
 <p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 装成插件后仍找得到文件。</strong> 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。 skill 引用自己文件夹以外的文件时，从插件的根目录写起（<code>${CLAUDE_PLUGIN_ROOT}/…</code>），不用 <code>../</code> 这样的相对路径。</p>
-<p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 每个分支都写明怎么走。</strong> skill 里每个判断的每个分支，都要写明接下来做什么。 画流程图时发现没写的，先标「没有写」，不猜；规则补进 skill 以后，图里不再留这个标记（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-K">QUES-K</a>）。</p>
+<p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 每个分支都写明怎么走。</strong> skill 里每个判断的每个分支，都要写明接下来做什么。 画流程图时如果发现有分支没写明，先在图里标「没有写」，不猜；等规则补进 skill 以后，图里就不再留这个标记（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-K">QUES-K</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li><strong>规定要有哪些 skill。</strong> 本篇讲平台，不讲某个 skill 的内容。</li>
@@ -295,6 +295,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#PRD-Q">PRD-Q</a>：恢复成每个 skill 都画全（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>
