@@ -195,3 +195,9 @@ def test_a_clean_report_with_a_deferred_finding_lists_it():
 def test_a_table_row_that_says_there_is_nothing_is_no_finding():
     report = "## Critical (5)\nNone.\n\n## Deferred\n| # | Issue | Why deferred |\n|---|---|---|\n| — | None | — |\n"
     assert runner.serious_findings(report) == []
+
+
+def test_a_clean_report_may_say_none_at_level_3_or_higher():
+    assert runner.serious_findings("## Accepted Findings\nNone at level 3 or higher.\n") == []
+    with pytest.raises(ValueError, match="read the report"):
+        runner.serious_findings("## Accepted Findings\nNone at level 5, but PRD-A has no limit.\n")

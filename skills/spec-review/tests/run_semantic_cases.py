@@ -60,7 +60,7 @@ THE REPORT:
 
 SAMPLE_DAY = " Take 2026-11-01 as today's date."  # the sample was written that day
 LEVEL_NAMES = {"Critical": 5, "Important": 4, "Worth Discussing": 3}
-NOTHING = re.compile(r"\W*(?:(?:无|没有|none|no findings?|nothing|n/a)\W*)?", re.I)  # an empty findings section
+NOTHING = re.compile(r"\W*(?:(?:无|没有|none|no findings?|nothing|n/a)(?: at (?:level|severity) 3 (?:or|and) (?:higher|above|up))?\W*)?", re.I)  # an empty findings section
 
 
 def make_plugin(base: Path) -> Path:
