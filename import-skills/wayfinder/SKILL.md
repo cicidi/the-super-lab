@@ -33,7 +33,7 @@ metadata:
     - architects
     - tech leads
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/260225724133c4a204489599f04642aa089259a0/skills/engineering/wayfinder/SKILL.md
   spec_bundle_version: "1.0.52"
   spec_built_at: "2026-12-27"
   spec_git_sha: "29c52248"

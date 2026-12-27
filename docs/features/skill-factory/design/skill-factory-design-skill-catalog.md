@@ -31,10 +31,10 @@ QUES 是 open question（未决问题）的编号前缀。
 ## skill 目录
 
 **DSGN-AF 目录。**
-一共有 26 份 SKILL.md：`skills/` 下 12 份，`import-skills/` 下 4 份，`personal-skills/` 下 10 份。
+一共有 28 份 SKILL.md：`skills/` 下 12 份，`import-skills/` 下 6 份，`personal-skills/` 下 10 份。
 `skills/spec-html-standard/` 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。
 "来源"一列里，"自写"指需求出自用户自己的会话；"导入"指从别人的仓库拿来。
-导入的 4 个都来自 Matt Pocock 的 mattpocock/skills，frontmatter 里都写了 `source_author: mattpocock` 和 `source_url`。
+导入的 6 个里，4 个来自 Matt Pocock 的 mattpocock/skills，另外两个是 humanizer 和 humanizer-zh。每个的 frontmatter 都写了 `source_author` 和带提交号的 `source_url`。
 SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
 下表里写 SDD-owned 的 2 个是参考文件，spec 在那个 feature 里，见 [spec-driven-development 设计](../../spec-driven-development/design/spec-driven-development-design.md)。
 
@@ -44,10 +44,12 @@ SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
 | bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 报 issue、记录纠正并生成预防规则；找根因在 research | [design](../features/bug/design/bug-design.md) |
 | devil-advocate | skills/ | 自写（2026-06-11）；2026-08-02 并进 spec-review，2026-12-26 恢复（ARD-N） | 让反方、正方、裁判三个 agent 辩一个结论、计划或文档 | [design](../features/devil-advocate/design/devil-advocate-design.md) |
 | domain-modeling | import-skills/ | 导入（commit `f6255af`） | 收紧术语，写术语表 CONTEXT.md 和 ADR | [design](../features/domain-modeling/design/domain-modeling-design.md) |
+| humanizer | import-skills/ | 导入（2026-12-27，blader/humanizer） | 去掉英文文字里的 AI 味，不改意思 | 还没有，第一次修改前补（ARD-J） |
+| humanizer-zh | import-skills/ | 导入（2026-12-27，op7418/Humanizer-zh） | 去掉中文文字里的 AI 味，不添加事实 | 还没有，第一次修改前补（ARD-J） |
 | implement | import-skills/ | 导入（commit `12c7dce`） | 按 spec 或 ticket 写代码，测试先行 | [design](../features/implement/design/implement-design.md) |
 | prototype | import-skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
 | research | skills/ | 自写；先由 find-my-unknown 和 brainstorming 合成（commit `6086424`），2026-12-12 又并入导入的 grilling、grill-with-docs 和 bug 的找根因部分 | 查清楚一件事的唯一入口：访谈、比较方案、找根因、查资料、小测验，自己选方法 | [design](../features/research/design/research-design.md) |
-| skill-builder | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`）；2026-12-25 由 `skill` 改名（ARD-K） | 在本仓库创建、修改、导入、列出 skill | [design](../features/skill-builder/design/skill-builder-design.md) |
+| skill-builder | skills/ | 自写（ses_14b5b4b7，2026-06-10）；由四个旧 skill 合成（commit `6086424`）；2026-12-25 由 `skill` 改名（ARD-K） | 在本仓库创建、修改、导入、更新、列出 skill | [design](../features/skill-builder/design/skill-builder-design.md) |
 | spec-ingest | skills/ | 自写（2026-11-24）；取代导入的 to-spec | 把对话或本地文件分拣成各类 spec 条目，交给 spec-write | [design](../features/spec-ingest/design/spec-ingest-design.md) |
 | spec-publish | skills/ | 自写（commit `545f6f8`，2026-12-06） | 把每个项目的 spec 网站部署到本机 `localhost:8099/specs/`（ARD-DA） | [design](../features/spec-publish/design/spec-publish-design.md) |
 | spec-ticket | skills/ | 自写（2026-11-24）；取代导入的 to-tickets | 按 impl-plan 开工单，管认领、完成和交接 | [design](../features/spec-ticket/design/spec-ticket-design.md) |
@@ -242,3 +244,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | — | 2026-12-26 | create-video-workflow 的 QUES-G 已定，正文跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-AM：Heal 会报告 walter-worker 记下的草稿有几条 |
+| 0.2.0 | 2026-12-27 | 目录加 humanizer 和 humanizer-zh，现在是 28 个 |

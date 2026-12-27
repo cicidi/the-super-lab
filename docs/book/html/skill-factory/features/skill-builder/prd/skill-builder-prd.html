@@ -44,7 +44,7 @@
 <li>作为使用者，我想导入别人的 skill，并保留原作者和出处。</li>
 </ul>
 <h3 id="functional-requirements">Functional Requirements</h3>
-<p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 单一入口。</strong> 创建、修改、导入、列出 skill 都走一个 <code>/skill-builder</code>。 四件事用子命令区分：create、edit、import、list。 证据：2026-08-02 把原来四个独立 skill 合成一个（commit 6086424； <a href="../../../decision-history/skill-factory-decision-history.html#ard-a">skill-factory 的 ARD-A</a>）。</p>
+<p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 单一入口。</strong> 创建、修改、导入、更新、列出 skill 都走一个 <code>/skill-builder</code>。 五件事用子命令区分：create、edit、import、update、list。 证据：2026-08-02 把原来四个独立 skill 合成一个（commit 6086424； <a href="../../../decision-history/skill-factory-decision-history.html#ard-a">skill-factory 的 ARD-A</a>）。</p>
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 先查重再创建。</strong> 创建前先在本地、GitHub 和网上找类似的 skill。 用户要求在 GitHub 上&quot;至少找到10个类似的skill&quot;，并对比功能和优缺点（ses_14bdec5d，2026-06-10）。 找到后让用户三选一：导入后再改、只吸收灵感、自己从头写（ses_14aa890f，2026-06-11；commit d30f01c）。 当前 SKILL.md 保留了搜索这一步，但没有写&quot;至少 10 个&quot;的下限。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 格式规则只有一个出处。</strong> 名字用 kebab-case（小写加连字符），name 字段必须和文件夹名一致。 用户原话是&quot;name 和文件夹必须匹配&quot;（ses_14aa890f，2026-06-11）。 这些规则统一写在仓库根目录的 <a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，它随第一个提交出现（commit 5d9747e）。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> edit 只做小改动。</strong> edit 用于用户&quot;发现问题了&quot;时做&quot;微小的改动&quot;，不另建重复的 skill。 写法和验证流程照样要走一遍（ses_14aa890f，2026-06-10）。 目标 skill 不存在，或改动达到重写八成以上时，转去 create（parent decision history 第 0099 条）。</p>
@@ -56,6 +56,7 @@
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 先改 spec。</strong> 新建和修改 skill 都先写或先改它的 SDD spec，再动 SKILL.md；SKILL.md 里写明 spec 在哪。 用户 2026-12-25 要求（会话 3614a260；<a href="../../../decision-history/skill-factory-decision-history.html#ard-j">skill-factory 的 ARD-J</a>）。</p>
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 导入前先读一遍。</strong> 保存之前读完 <code>SKILL.md</code> 和随附的文件。发现往外发数据、运行下载来的代码、删文件或索要密钥的指令，就给用户看，问还要不要导入。 用户不同意，什么都不存。用户没有提过这一条，是 agent 定的（design 的 <a class="id-ref" href="../design/skill-builder-design.html#QUES-B">QUES-B</a>）。</p>
 <p><strong id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a> 导入时不写 spec。</strong> 第一次用 edit 修改导入的 skill 时，再补上它的 spec。 用户 2026-12-25：「skillBuilder import 的时候不用重新写spec 直接import 就行」（会话 3614a260，skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）。</p>
+<p><strong id="PRD-M"><a id="prd-m"></a><a class="id-ref" href="#PRD-M">PRD-M</a> 导入的 skill 能定期更新。</strong> 每个导入的 skill 都记着它来自原仓库的哪个提交。原仓库有了变化，用户会得到提醒，看过以后选择要不要合进来；我们自己改过的地方不丢。 用户 2026-12-27：「要对import 的skill&#x27; 知道出处,能定期update」（会话 c6dbb676）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -110,6 +111,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#PRD-M">PRD-M</a>：导入的 skill 能定期更新；<a class="id-ref" href="#PRD-A">PRD-A</a> 加 update</td>
 </tr>
 </tbody></table></div>
       </div>
