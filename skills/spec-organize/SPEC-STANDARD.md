@@ -95,13 +95,14 @@ Body text states the current rule only. When a sentence no longer holds, rewrite
 
 Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change is split into several edits; when you judge that it is better made in one go, for example because splitting would make it harder to follow, ask for an exception: say what changes, about how many lines, and why not split; make the change only after the human agrees, and say in that document's Change Log row that it was an exception (parent design DSGN-A, ARD-ED). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
 
-## Concise (MUST, ARD-DY, ARD-EB)
+## Concise (MUST, ARD-DY, ARD-EB, ARD-EE)
 
-Text of any age: old text has no exemption (ARD-EB). An existing `## Flow` section is not cut down for this rule.
+Text of any age: old text has no exemption (ARD-EB).
 
 - State a fact once, in the document that has authority over it, and link from the others. A design states a skill's behavior and limits; commands, prompt text and operating detail stay in `SKILL.md`. A repeat that another rule asks for (a figure, a Decision Log row, the body and its ARD, this file's summaries) is fine.
 - Leave out a sentence that would not change what a maintainer does.
-- Draw a flowchart only where branches cannot be followed in prose. Without one, still ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
+- A flowchart is not redundant: a skill's `## Flow` shows every step and every branch, and is never left out or cut down to save words (ARD-EE).
+- Ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
 - Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, or a `not apply` that another rule asks for.
 
 ## Readability (MUST)

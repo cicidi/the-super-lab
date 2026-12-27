@@ -962,7 +962,7 @@
 <a id="ard-j"></a>
 <h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p><strong>决策。</strong> 在这里写的每个 skill 都有一份 SDD spec；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套 spec 的 skill（SDD 那几个）指向那一套，完全没有 spec 的才新建。 流程图画在 spec 的 design 那一个文件里，放在 Flow 一节，用中文。<code>SKILL.md</code> 里写一行说明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>。导入别人的 skill 时不写 spec。</p>
-<p><strong>后来的修改。</strong> spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（<a href="#ard-m">ARD-M</a>）。2026-12-27 起新写的 skill，流程图只画分支多的步骤（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）。</p>
+<p><strong>后来的修改。</strong> spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（<a href="#ard-m">ARD-M</a>）。SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a> 曾让新写的 skill 少画流程图，SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a> 已撤回，本条照旧。</p>
 <p><strong>原因。</strong> 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写 spec、共用 spec 的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。 导入不写 spec，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。</p>
 <p><strong>否决的方案。</strong> 在每个 skill 目录下放一份 <code>FLOW.md</code>：当天先这样做了，用户改了方向。把图放进 <code>SKILL.md</code>：agent 每次用这个 skill 都要把整个 <code>SKILL.md</code> 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。 把图单独放一个分篇 <code>&lt;spec&gt;-design-flow.md</code>：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>），于是并回 design。</p>
 <p><strong>代价。</strong> 一个流程现在写在三处：<code>SKILL.md</code> 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 <a class="id-ref" href="../../spec-driven-development/features/document-standard/design/document-standard-design.html#QUES-J">QUES-J</a>）。<code>skills/</code> 装成 plugin 后带着 <code>docs/</code>，它的 <code>Spec:</code> 一行写从 plugin 根目录起的路径；另外两个包不带 spec 文档，那里的 <code>Spec:</code> 一行写明 spec 在 the-super-lab 仓库里（<a class="id-ref" href="#ARD-I">ARD-I</a>）。Flow 一节可以只有图，见 spec-driven-development 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>。</p>
@@ -2752,6 +2752,11 @@
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#ARD-J">ARD-J</a> 加一行后来的修改（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-J">ARD-J</a>：流程图的规则照旧（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

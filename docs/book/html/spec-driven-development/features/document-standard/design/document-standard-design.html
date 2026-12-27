@@ -489,11 +489,12 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <p>  | 用在哪里 | 英文 | 中文 |   |---|---|---|   | 任务和用例的标签 | <code>Status</code>、<code>Depends on</code>、<code>Blocks</code>、<code>Verify</code>、<code>Result</code> | 状态、依赖、挡住、完成标准、结果 |   | 任务的状态 | <code>todo</code>、<code>in progress</code>、<code>done</code>、<code>dropped</code> | 未开始、进行中、已完成、不做 |   | 用例的结果 | <code>not run</code>、<code>pass</code>、<code>fail</code>、<code>n/a</code> | 未跑、通过、失败、不适用 |   | 决定的依赖 | <code>Depends on</code>、<code>Dependency review</code>、<code>keep</code>、<code>change</code>、<code>drop</code> | 依赖、依赖复核、保留、改、作废 |   | 决定的复议 | <code>Challenged</code>、<code>keep</code> | 复议、保留 |   | 其他取值 | <code>none</code>、<code>yes</code>、<code>no</code> | 无、是、否 |   | 未决问题表的表头 | <code>Question</code> | 问题 |</p>
 <p>  冒号写在加粗的星号里面，例如 <code>**依赖：**</code>、<code>**Depends on:**</code>；<code>Verify</code> 后面用半角冒号。完成标准一行也可以写 <code>Done when:</code>。<code>**Challenged.**</code>（<code>**复议。**</code>）后面是句号。</p>
-<p><strong>精简（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。新旧文字都管；已有的 <code>## Flow</code> 不因为这一条删减（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>）：</p>
+<p><strong>精简（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。新旧文字都管（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>）：</p>
 <ul>
 <li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
-<li>分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
+<li>流程图不算冗余：skill 的 <code>## Flow</code> 画出每一步和每个分支，不为省字而不画或少画（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。</li>
+<li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
 <li>不能为了省字而不写：L1 内容（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
 <p><strong>插图（<span class="lvl lvl--must">MUST</span>）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
@@ -1256,6 +1257,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：精简和「各解释一次」不分新旧（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）；<a class="id-ref" href="#DSGN-J">DSGN-J</a>：新增复议（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）；<a class="id-ref" href="#DSGN-G">DSGN-G</a>：大改按例外（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>「精简」：流程图都画全；三个问题每篇都要想（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
