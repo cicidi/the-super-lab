@@ -642,7 +642,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BF — 关键字中英文都算对
 
-**Status:** in progress
+**Status:** done 2026-12-27 (12cf5a91)
 
 **目标：** 按 ARD-EA 改 `SPEC-STANDARD.md`、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。
 

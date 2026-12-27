@@ -48,7 +48,7 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 主动，不是只读。</strong> 本 skill 用于改动领域模型的时候：挑战术语、编边界场景、当场写下结论。 只是读 <code>CONTEXT.md</code> 取词汇，不需要调用它（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 文件结构。</strong> context（上下文）指一块有自己术语的业务领域。大多数仓库只有一个。 单个 context 时，根目录一个 <code>CONTEXT.md</code>，决策放 <code>docs/adr/</code>（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 根目录有 <code>CONTEXT-MAP.md</code> 时表示有多个 context，它列出每个 context 的位置和相互关系。 文件懒创建：第一个术语定下来才建 <code>CONTEXT.md</code>，第一个 ADR 需要时才建 <code>docs/adr/</code>。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 对照术语表挑战。</strong> 用户用的词和 <code>CONTEXT.md</code> 的定义冲突时，立刻指出，问到底是哪个意思（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 对照术语表挑战。</strong> 用户用的词和 <code>CONTEXT.md</code> 的定义冲突时，立刻指出，问到底是哪个意思（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 用户回答之前，不改原来的定义，也不加建立在新意思上的术语：说法不同是一个要问的问题，不是已经定下来的答案。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 收紧含糊的词。</strong> 用户用了含糊或一词多义的说法时，提出一个精确的标准叫法（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 用具体场景压测。</strong> 讨论概念之间的关系时，agent 自己编边界场景，逼用户说清边界在哪里（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 与代码对照。</strong> 用户说某件事怎么运作时，查代码是否一致；不一致就当面指出（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。一致时不用说什么，会话继续。</p>
@@ -90,7 +90,7 @@ flowchart TD
 flowchart TD
   start([&quot;开始：During the session（会话进行中）&quot;])
   what{&quot;对话里发生了什么？&quot;}
-  callOut[/&quot;马上指出来：术语表把这个词定义为 X，&lt;br/&gt;你说的好像是 Y；&lt;br/&gt;到底是哪个？&quot;/]
+  callOut[/&quot;马上指出来：术语表把这个词定义为 X，&lt;br/&gt;你说的好像是 Y；&lt;br/&gt;到底是哪个？&lt;br/&gt;回答之前不改 CONTEXT.md&quot;/]
   propose[/&quot;提出一个准确的标准术语：&lt;br/&gt;你指的是这个还是那个？&quot;/]
   scenario[&quot;用具体场景做压力测试：编出能探到&lt;br/&gt;边界情况的场景，逼出概念之间&lt;br/&gt;准确的界线&quot;]
   check[&quot;核对代码是不是一致&quot;]
@@ -330,6 +330,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：说法和术语表冲突时，用户回答之前不改术语表。试过：没有这一条时，小模型 7 次里有 6 次直接改了定义</td>
 </tr>
 </tbody></table></div>
       </div>
