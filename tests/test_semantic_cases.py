@@ -126,3 +126,38 @@ def test_the_plugin_for_the_clean_review_has_no_sample(tmp_path):
     assert not (plugin / "skills/spec-review/tests").exists()
     assert not (plugin / "skills/spec-organize/tests/gold").exists()
     assert not (plugin / "skills/spec-organize/tests/runs").exists()
+
+
+def fake_review(replies, seen):
+    """Stands in for the model: hands out one reply per round and notes what each round could see."""
+    def review(source, repo, plugin, model, timeout, note=""):
+        seen.append(sorted(p.name for p in repo.parent.iterdir()))
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+    return review
+
+
+def run_clean(monkeypatch, tmp_path, replies):
+    seen = []
+    monkeypatch.setattr(runner, "review", fake_review(replies, seen))
+    return runner.run_clean(tmp_path / "plugin", 3, "model", 600, tmp_path / "keep"), seen
+
+
+NOTHING = "## Worth Discussing (3)\n无。\n"
+
+
+def test_a_clean_run_lists_findings_and_keeps_every_report(monkeypatch, tmp_path, capsys):
+    ok, seen = run_clean(monkeypatch, tmp_path, [NOTHING, f"## Important (4)\n{HEAD}{ROW}\n", NOTHING])
+    out = capsys.readouterr().out
+    assert ok and ROW in out and "1 finding" in out
+    assert sorted(p.name for p in (tmp_path / "keep").iterdir()) == ["clean-1.md", "clean-2.md", "clean-3.md"]
+    assert seen == [["input"]] * 3  # no round sees another round's folder
+
+
+def test_a_clean_round_without_a_readable_report_fails_the_run(monkeypatch, tmp_path, capsys):
+    ok, _ = run_clean(monkeypatch, tmp_path, [NOTHING, ValueError("spec-review wrote no report"), "# odd\n"])
+    out = capsys.readouterr().out
+    assert not ok and "wrote no report" in out
+    assert (tmp_path / "keep/clean-3.md").read_text(encoding="utf-8") == "# odd\n"
