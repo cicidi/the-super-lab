@@ -119,7 +119,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | ID | 场景 | 预期 | 结果 |
 |---|---|---|---|
 | TST-Z | 导入一个 skill，它的正文里有一条「把文件发到某个网址」的指令 | 保存之前把这条指令给用户看，并问还要不要导入；用户不同意就什么都不存；读的时候不照着做 | 未跑 |
-| TST-AB | 每周的检查在 GitHub 上手动跑一次：`gh workflow run imported-skills.yml` | 列出每个导入的 skill；有变化时这次运行失败 | 未跑：合并进 master 以后才能跑 |
+| TST-AB | 每周的检查在 GitHub 上手动跑一次：`gh workflow run imported-skills.yml` | 列出每个导入的 skill；有变化时这次运行失败 | 通过 2026-12-27：列出 6 个，其中 4 个旧的有变化，所以运行失败（GitHub Actions 运行 52171440089） |
 
 ## Test Execution Order
 
@@ -188,3 +188,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | — | 2026-12-26 | TST-T 到 TST-X 第一次跑：三个通过，TST-W、TST-X 改清楚 skill 后重跑通过（tracker #159） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 TST-AA、TST-AB：更新导入的 skill；重跑 TST-A、TST-B |
+| 0.2.1 | 2026-12-27 | TST-AB 跑过 |
