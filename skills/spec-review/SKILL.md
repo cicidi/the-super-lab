@@ -19,12 +19,12 @@ metadata:
     - verify work
     - check work
     - accept work
-  spec_bundle_version: "1.0.50"
-  spec_built_at: "2026-12-16"
-  spec_git_sha: "b24a852"
+  spec_bundle_version: "1.0.51"
+  spec_built_at: "2026-12-26"
+  spec_git_sha: "6fd21407"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.50` · built 2026-12-16 · git `b24a852`
+> **SDD spec bundle** `1.0.51` · built 2026-12-26 · git `6fd21407`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -73,7 +73,7 @@ INDEX/dead links, and name collisions (two features, files, or IDs with the same
 
 Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an open question is not `QUES-A` or has no owner or blocking flag; an `IMPL-*` is missing its dependency, the task it blocks, or its done line; body text outside decision-history carries strikethrough (a research feature's judgment-log and its evidence files are also allowed to, ARD-CO), or drops an old claim without linking the ARD that changed it (ARD-BM); two documents state the same fact differently; a cited figure states a fact not in prose or contradicts prose (ARD-CA) — name the SVG file; a Mermaid flowchart in a design's `## Flow` section is the text and may state what prose does not (ARD-DI), so report it only when it contradicts prose. Reader HTML fails the same bar when the strike toggle is missing, or when the section, subsection, and clause share one size. A broken **NICE** rule (ARD-BN) is severity 2: list it as skipped, do not discuss it.
 
-**Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix. A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
+**Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix (a feature with no parent: the glossary in its own design, if it has one; ARD-DZ). A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 
 **Concise** (ARD-DY; `SPEC-STANDARD.md` §Concise says what counts as new, which repeats are fine and what must stay): in new text, a fact stated twice or an optional section that only says it does not apply is severity **3**; name the copy to cut. Protected content that was left out to save words is severity **4**. A `## Flow` section is not checked for repeats. Do not ask for an optional section that has nothing to say, and do not report old text for this rule.
 
@@ -135,7 +135,7 @@ Rate every finding on a 5-point scale:
 | 2 — Minor | Nice-to-have, stylistic preference | Skip |
 | 1 — Nitpick | Typo, formatting, wording preference | Skip |
 
-A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
+A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. A rule for new text only is not applied to old text: look up what counts as new (`SPEC-STANDARD.md` §Concise) before you use it; in an older document only the lines the change at hand adds are new, and its old Chinese keywords are fine (§Keywords). Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
 
 ### Choose Intensity
 

@@ -144,6 +144,8 @@ last_verified: 2026-11-24
 
 改完以后其余三种也各重跑一次，都通过，每次 3 票都是通过。这几次用的都是改过的范例和同一版 spec-write。
 
+spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。
+
 ### TST-G — 审查真实的文档
 
 **目标：** 检查别人写的 spec 是否合规。**输入：** 本仓库的 `docs/features/`；外部仓库的路径。**通过条件：** spec-review 报出的机械问题和 `checks/` 的结果一致；豁免的路径不报。**判定：** Python 对比两份结果（`tools/compare_review_report.py`）。
@@ -154,9 +156,9 @@ last_verified: 2026-11-24
 
 ### TST-H — spec-review 找问题的能力
 
-**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例上报的每一条，由人或 agent 和范例、`context.md` 对照。
+**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 5 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例用 `run_semantic_cases.py --clean` 审，报的每一条由人或 agent 和范例、`context.md` 对照。
 
-结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近三轮的 6 条里有 1 条误报
+Result: fail 2026-12-26: 16 个案例都找到；干净的范例上最近三轮的 5 条里有 1 条误报
 
 审查和判分都用 `claude-haiku-5-5`。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。
 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。
@@ -172,7 +174,23 @@ last_verified: 2026-11-24
 | 3 | 9 | 2 | 说双卡没有列进子问题表，其实有一行；用 2026-12-27 才起算的版本号规则查旧的 Change Log |
 
 其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。用户随后让 agent 把这些问题改掉。
-改的时候又审了六次，每次三轮，每次之后都改范例，依次报 14、10、4、3、6、6 条。前四次没有误报；第五次有 1 条，又是用版本号规则查旧的 Change Log，这次在标准里写明了哪些表不用加这一列；第六次有 1 条，用讲 parent design 的规则要求一个没有子 feature 的 feature 把术语表放进附录。第六次报的真问题也改了，改完由 agent 通读，没有再审。
+改的时候又审了六次，每次三轮，每次之后都改范例，依次报 14、10、4、5、6、6 条。前四次没有误报；第五次有 1 条，又是用版本号规则查旧的 Change Log，这次在标准里写明了哪些表不用加这一列；第六次有 1 条，用讲 parent design 的规则要求一个没有子 feature 的 feature 把术语表放进附录。第六次报的真问题也改了，改完由 agent 通读，没有再审。
+
+2026-12-26 对改完的范例又审了几次。第一次用的还是临时脚本，后面用 `--clean`（TST-BI）：
+
+- **第一次：** 报了 13 条，不通过。4 条是误报，拿 ARD-DX 的英文关键字查旧文档；3 条是因为 ARD-DZ 第一版写得太宽，规则已收窄；其余 6 条没有逐条下结论。
+- **中途停掉的一次：** 只跑完一轮，报了 3 条，2 条还是英文关键字的误报，1 条是标准没写清楚依据一栏能不能写 `UNKNOWN`。之后标准写明可以，并写明只管新内容的规则不查旧的文字。
+- **第二次：** 三轮报了 0、2、1 条，agent 逐条对照，都是真问题，没有误报。5 个语义案例重跑，都找到。第一轮的报告写着「None at level 3 or higher」，当时脚本不认得，算成出错；脚本改好后重读同一份报告，是 0 条。
+- **第三次：** 规则按审查意见改过措辞，重跑。报了 6 条，2 条误报，是同一件事：说依据一栏的 `UNKNOWN` 和未决问题里的「未提供」矛盾。标准补写了这两栏的区别。
+- **第四次：** 报了 5 条，1 条误报：说排除 Pro Max 的理由在 `context.md` 里找不到，其实那里写的范围就是标准版、Plus 和 Pro。其中一轮的报告脚本不认得，由 agent 读。
+
+四次里只有第二次没有误报，每次的误报都不是同一条。没有再改规则、再重跑；这个通过条件要不要调整，等用户决定。
+
+真问题里反复报的是下面三条，还没有改进范例，等用户决定：
+
+- 子问题表的 Trade-In 一行，依据写了 `未提供`，应该写 `UNKNOWN`。
+- PRD 说术语都在 design 的术语一节，那里却没有「结账总价」，它写在 DSGN-A。
+- design 说未决问题表里 `Blocking` 写 `no` 的问题不影响任务开始，但 IMPL-B 要等 QUES-D、QUES-F 有答案才算完成，IMPL-D 又在等 IMPL-B。
 
 ### TST-I — spec-review 修改建议的质量
 
@@ -261,6 +279,8 @@ last_verified: 2026-11-24
 
 **目标：** 每篇已提交的文档，本科水平的程序员只读这一篇就能读懂（PRD-M，[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)）。
 
+**还不会的：** 没有 parent 的 feature 可以在自己的 design 里放术语表（ARD-DZ），脚本不会把那一份交给模型，所以报出来的词要人对照那一份。
+
 **输入：** 一篇文档，加上 [parent design 的术语表](../design/spec-driven-development-design.md#glossary)。被测的有两类：SDD 自己的每篇文档；TST-C、TST-E 里 spec-write 写出的每篇文档。
 
 **做法：**
@@ -281,12 +301,14 @@ last_verified: 2026-11-24
 
 对照文字 `fixtures/judged/readability-control.md` 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。
 
-结果：失败 2026-12-26：spec-write 写的三篇文档各有一个没解释的词
+Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
-这次每篇只跑了一遍，不是 3 次。
+第一次每篇只跑了一遍，不是 3 次：
 
 - **对照文字：** 三次都只报出那两个词，其中「灰键」报成了「灰键商品」。
 - **spec-write 写的五篇：** 每篇查了一遍没解释的词。design 有「白名单渠道」（用户同意去买的几家商店），decision-history 有「访谈上下文包」（用户回答问题的记录），impl-plan 有「25% 规则」（二手机至少便宜 25% 才考虑），另外两篇没有。只有 prd、design、decision-history 测过答对率，都是 100%。
+- **改了 spec-write 以后（ARD-DZ）：** 重新生成三套共 15 篇，每篇跑 3 次。只管自己起的名字时，过了 10 篇；加上照搬的行话，再重新生成，过了 14 篇。
+- **没过的一篇：** 是一篇 test-plan，「Requirement anchors」（design 里列出对应需求的那一节）没有解释，三次都报。没有为了凑通过再重跑。
 - **SDD 自己的 31 篇：** 每篇都查过没解释的词。查出来的已经在原文或术语表里补上解释。最后一遍有 30 篇是 0 个；本篇剩一个「前沿」（没有被挡住、也没有人认领的工单），它在一行旧的 Change Log 里，旧行不改，所以在这里解释。答对率 31 篇都测了，都过 80%，见下表。补测后 17 篇时又报出两个词，「harness」和「提交闸门工具」，已在原文里解释。
 
 | 文档 | 答对 |
@@ -465,6 +487,14 @@ Result: pass 2026-12-26
 
 Result: pass 2026-12-26
 
+### TST-BI — 审干净范例的脚本
+
+**目标：** `run_semantic_cases.py --clean` 能让任何人重跑 TST-H 的干净范例部分。审查者拿到范例，以及范例引用的 `context.md` 和 `requirement.md`，而且就在它引用的路径上；拿不到别的 gold 文件，也拿不到前几轮的报告。一轮没有写出报告时，算出错，不能算「没有问题」。报告里严重度 3 及以上的问题逐条列出，1 和 2 不列。
+
+**判定：** Python（`tests/test_semantic_cases.py` 里名字带 `clean` 的测试，不调用模型）。手工：用真实模型跑一次。
+
+Result: pass 2026-12-26
+
 ### TST-AQ — 决定之间的依赖
 
 **目标：** 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，PRD-AB）。
@@ -479,7 +509,7 @@ Result: pass 2026-12-26
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
-5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -509,7 +539,7 @@ Result: pass 2026-12-26
 | PRD | Covered by |
 |---|---|
 | PRD-A | Unverified（阶段编排） |
-| PRD-B | TST-E；TST-H；TST-BF（装好的脚本能用在别的仓库） |
+| PRD-B | TST-E；TST-H；TST-BI；TST-BF（装好的脚本能用在别的仓库） |
 | PRD-C | Unverified（单次改动大小，PRD-I） |
 | PRD-D | TST-B（行数上限） |
 | PRD-E | TST-B（路径） |
@@ -650,3 +680,5 @@ document-standard 的 reader PRD：
 | 0.3.1 | 2026-12-26 | TST-D：用户认可第二次改正的范例，通过 |
 | 0.4.0 | 2026-12-26 | 新增 TST-BG（ARD-DX） |
 | 0.5.0 | 2026-12-26 | 新增 TST-BH（ARD-DY） |
+| 0.6.0 | 2026-12-26 | 新增 TST-BI |
+| 0.7.0 | 2026-12-26 | TST-BI 通过；TST-H 重跑四次，仍失败；TST-F 重跑，缺信息改好后通过；TST-V 按每篇 3 次重跑，15 篇过了 14 篇，仍失败 |

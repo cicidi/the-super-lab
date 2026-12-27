@@ -76,11 +76,11 @@ spec-organize 属于 spec bundle（一起发布、带同一个版本号的一组
 
 ## IMPL-E — 在 walter-worker 上跑第一次
 
-**状态：** 未开始
+**Status:** in progress: 清单已生成（2026-12-26），等用户确认并运行执行脚本
 
 **目标：** 对 walter-worker 的 master 检出运行扫描，agent 按 `CLEANUP.md` 读候选，把清单交给用户确认，然后由用户自己在终端上运行执行脚本。
 只读预览（2026-12-14，没有写清单）：walter-worker 有 60 行候选，59 行在 `raw/html-ppt` 下，都是“可能被引用”；the-super-lab 没有候选。
-清单要等脚本合并、装好之后再生成，因为它只有 7 天有效。
+正式清单 2026-12-26 生成，也是 60 行，agent 读过全部内容。清单 7 天有效，到 2027-01-02；过期要重新扫描。
 2026-12-12 的试算给出 132 个候选，几乎都在 `docs/features/self-evolving-agent/raw/demo-html` 和 `raw/html-ppt`。按本设计算出的数只会更少，因为还要查提交信息和 tracker。
 walter-worker 有 18 个提交到 git 的 `research/` 文件。它们如果成了候选，删除之后的提交由用户决定。
 the-super-lab 自己也扫一遍，包括每个工作目录；试算里它没有超过三个月的文件。

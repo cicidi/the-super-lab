@@ -120,7 +120,7 @@ def test_the_clean_input_holds_the_sample_and_the_two_files_it_cites(tmp_path):
     assert len(specs) == 5 and all(f.startswith("docs/features/iphone-purchase/") for f in specs)
 
 
-def test_the_plugin_leaves_out_what_gives_the_answers_away(tmp_path, monkeypatch):
+def test_the_clean_plugin_leaves_out_what_gives_the_answers_away(tmp_path, monkeypatch):
     root = tmp_path / "root"
     sdd = "docs/features/spec-driven-development"
     kept = ["skills/spec-review/SKILL.md", "skills/spec-organize/SPEC-STANDARD.md", "tools/a.py", f"{sdd}/design/d.md"]

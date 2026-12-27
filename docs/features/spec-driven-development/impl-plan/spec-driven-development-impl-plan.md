@@ -76,7 +76,7 @@ last_verified: 2026-12-12
 
 ## IMPL-E — 自己跑一遍评测
 
-**状态：** 进行中：评测已跑完，报告已生成；TST-V 没通过
+**Status:** in progress: 评测已跑完，报告已生成；TST-V 还差 1 篇（15 篇过了 14 篇）
 
 **目标：** 跑基线评测：`grill.skills: []`，输入是 iPhone 案例的需求和背景资料（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 
@@ -86,7 +86,7 @@ last_verified: 2026-12-12
 
 **依赖：** IMPL-B、IMPL-D、IMPL-J、IMPL-P、IMPL-AA；报告部分还依赖 IMPL-L 和 IMPL-X，可读性部分还依赖 IMPL-Q。**挡住：** IMPL-I。
 
-**Verify:** 生成了 HTML 报告；分数按 test-plan 的 Scoring 计算。
+**Verify:** 生成了 HTML 报告；分数按 test-plan 的 Scoring 计算；TST-V 通过。
 
 ## IMPL-F — 给人读的网页
 
@@ -126,13 +126,15 @@ last_verified: 2026-12-12
 
 ## IMPL-I — spec-review 报告机械 MUST
 
-**状态：** 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 6 条里 1 条）
+**Status:** in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上最近三轮 5 条里有 1 条误报
 
 **目标：** spec-review 能找出机械 MUST 的违反，并给出修改建议（[ARD-P](../decision-history/spec-driven-development-decision-history.md#ard-p)）。
 
 **步骤：** document-standard 和 test-plan 里关于 review 的部分稳定后，修改 `skills/spec-review/SKILL.md`。
 
 **依赖：** IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。**挡住：** 无。
+
+IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，不用等它。
 
 **Verify:** TST-H 的 11 个机械案例全部检出；5 个语义案例由 IMPL-Y 的执行器判断，全部找到。
 
@@ -309,7 +311,7 @@ last_verified: 2026-12-12
 
 **目标：** 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的 5 个语义案例。它由人启动，CI 只查案例文件写得对不对，不调用模型。做法见 spec-checks 的 [DSGN-H-A](../features/spec-checks/design/spec-checks-design-rules.md)。
 
-**依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I。
+**依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I、IMPL-BE。
 
 **Verify:** `python3 skills/spec-review/tests/run_semantic_cases.py` 对 5 个语义案例能自动判出找没找到；`tests/test_semantic_cases.py` 通过。
 
@@ -510,7 +512,7 @@ last_verified: 2026-12-12
 
 ## IMPL-AQ — 任务状态、测试结果，和代码一起交付
 
-**状态：** 进行中：代码已完成（PR #57）；只差用 implement 做完一个真实任务
+**Status:** done 2026-12-26 (PR #57；真实任务是 IMPL-BE)
 
 **目标：** 按 ARD-CY 和 ARD-CZ 改 `SPEC-STANDARD.md`、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 `marks.py`。
 
@@ -626,13 +628,25 @@ last_verified: 2026-12-12
 
 **Verify:** TST-BH 通过。
 
+## IMPL-BE — 审干净范例的脚本
+
+**Status:** done 2026-12-26 (6fd21407)
+
+**目标：** TST-H 里「干净的范例审三轮」一直靠没有提交的临时脚本跑，别人没法重跑。给 `run_semantic_cases.py` 加一个选项 `--clean`：把范例和它引用的背景资料放进临时仓库，用 spec-review 审三轮，留下三份报告，列出严重度 3 及以上的问题。是不是误报仍由人或 agent 对照（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)），脚本不下结论。
+
+**Depends on:** IMPL-Y.
+
+**Blocks:** none.
+
+**Verify:** TST-BI 通过；用真实模型跑一次 `--clean`，得到三份报告和一张问题清单。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
 2. IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
-3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
+3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
@@ -717,3 +731,5 @@ last_verified: 2026-12-12
 | 0.1.2 | 2026-12-26 | IMPL-I 的状态按放宽后的 TST-H 改写（ARD-DW） |
 | 0.1.3 | 2026-12-26 | IMPL-I：跟上 TST-H 最近的结果 |
 | 0.2.0 | 2026-12-26 | 新增 IMPL-BC（ARD-DX）和 IMPL-BD（ARD-DY） |
+| 0.3.0 | 2026-12-26 | 新增 IMPL-BE：审干净范例的脚本 |
+| 0.3.1 | 2026-12-26 | IMPL-AQ、BE 已完成；IMPL-E、IMPL-I 跟上 TST-V、TST-H 的结果 |
