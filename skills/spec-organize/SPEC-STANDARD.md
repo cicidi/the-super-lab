@@ -27,9 +27,9 @@ Research topics use five other types: `proposal` | `synthesis` | `judgment-log` 
 ## Required sections (MUST)
 
 Exact English heading text, unnumbered, `##` level. Never translate or
-rename a heading (`## 1. 概述` is a violation); sections may be added. In a
-new document an optional section with nothing of its own to say is left out,
-heading included (ARD-DY); `Testing Decisions` stays when there is code to test
+rename a heading (`## 1. 概述` is a violation); sections may be added. An
+optional section with nothing of its own to say is left out, heading included,
+in a document of any age (ARD-DY, ARD-EB); `Testing Decisions` stays when there is code to test
 and no test-plan. A required one that does not apply keeps its heading and one
 sentence or a link, except `Open Questions`: it keeps its table header even with
 no row, because `ww lead` reads it.
@@ -81,10 +81,11 @@ A keyword that a script or a skill reads (a label at the start of a line, a tabl
 | Status of a task | `todo`, `in progress`, `done`, `dropped` | 未开始、进行中、已完成、不做 |
 | Result of a case | `not run`, `pass`, `fail`, `n/a` | 未跑、通过、失败、不适用 |
 | Dependencies of a decision | `Depends on`, `Dependency review`, `keep`, `change`, `drop` | 依赖、依赖复核、保留、改、作废 |
+| Challenge of a decision | `Challenged`, `keep` | 复议、保留 |
 | Other values | `none`, `yes`, `no` | 无、是、否 |
 | Header of the open-questions table | `Question` | 问题 |
 
-The colon stands inside the bold marks (`**依赖：**`, `**Depends on:**`), and `Verify` takes a half-width colon. A done line may also read `Done when:`.
+The colon stands inside the bold marks (`**依赖：**`, `**Depends on:**`), and `Verify` takes a half-width colon. A done line may also read `Done when:`. `**Challenged.**` (`**复议。**`) ends with a full stop.
 
 Two things have one form only. The header `Blocking` of the open-questions table is English everywhere, because `ww lead` (the walter-worker command that reads that table before work starts) reads no other word. The labels of **Research topics**, the `子问题归属` table and the handoff template are Chinese, because the scripts and skills that read them are.
 
@@ -92,11 +93,11 @@ Two things have one form only. The header `Blocking` of the open-questions table
 
 Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears **only** in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature's judgment-log and the evidence files in its folder (ARD-CM, ARD-CO). Older body wording lives in git history. A typo is fixed in place (ARD-BM, ARD-AS).
 
-Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change needs explicit human authorization recorded as an ARD (parent design DSGN-A). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
+Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change is split into several edits; when you judge that it is better made in one go, for example because splitting would make it harder to follow, ask for an exception: say what changes, about how many lines, and why not split; make the change only after the human agrees, and say in that document's Change Log row that it was an exception (parent design DSGN-A, ARD-ED). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
 
-## Concise (MUST, ARD-DY)
+## Concise (MUST, ARD-DY, ARD-EB)
 
-New text only: a document whose first Change Log row is dated 2026-12-27 or later, and lines the change at hand adds. When you cannot tell, treat it as old; old text is not rewritten for this rule.
+Text of any age: old text has no exemption (ARD-EB). An existing `## Flow` section is not cut down for this rule.
 
 - State a fact once, in the document that has authority over it, and link from the others. A design states a skill's behavior and limits; commands, prompt text and operating detail stay in `SKILL.md`. A repeat that another rule asks for (a figure, a Decision Log row, the body and its ARD, this file's summaries) is fine.
 - Leave out a sentence that would not change what a maintainer does.
@@ -109,7 +110,7 @@ An undergraduate programmer who reads only this one document must understand it 
 
 - Write complete sentences. A keyword list, a chain of arrows (`A → B → fails`), or a cell full of abbreviations is not a sentence.
 - Explain every term or abbreviation at first use, or link it to the glossary. The glossary lives in one place: the parent design's appendix (`#glossary`). Add new terms there. A feature with no parent needs no glossary; it may keep one in its own design, and a link to that one counts (ARD-DZ).
-- In new text (see **Concise**), a name the author coined (a short name for a rule, a group or a source) and a trade word copied from the input are explained in **every** document that uses them, at the first use there; when that is in a table, a list or a diagram, in a line before it. The parent design's glossary counts; an explanation in any other document does not, and saying it again is not a repeat (ARD-DZ).
+- A name the author coined (a short name for a rule, a group or a source) and a trade word copied from the input are explained in **every** document that uses them, at the first use there; when that is in a table, a list or a diagram, in a line before it. The parent design's glossary counts; an explanation in any other document does not, and saying it again is not a repeat (ARD-DZ; text of any age, ARD-EB).
 - Body text may mix Chinese and English when it reads smoothly; an author's own words (such as a Problem Statement) keep their voice. Required headings and IDs stay English (ARD-BS).
 - These documents are called "spec", never by the Chinese word for it (ARD-DN; checked by `wording`, in the-super-lab only).
 - NICE (ARD-BN): prefer the plain word over the coined one. If a sentence needs an ID to make sense, say in words what the ID means the first time.
@@ -136,6 +137,8 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
 
 Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line `**Depends on:** ARD-X, other-feature/ARD-Y`, or `none`; an older entry may have one. Every id on that line counts as a dependency. When a decision is struck, or its text differs from git HEAD, `decision_deps` names every decision that rests on it, directly or through others, until that decision's own entry records what the human chose: `**Dependency review:** ARD-X <date> keep: <reason>` (or `change`, `drop`). `drop` also means striking the row. It shows as NICE in `run_spec_checks.py` and as a warning from the `commit-msg` hook, which never stops the commit.
+
+Challenge (MUST, document-standard DSGN-J, ARD-EC): when the AI has evidence that a point decided with a reason is wrong, it asks the human once more, keep or change; wanting another way is not evidence. Kept: the decision's appendix entry gets a line `**Challenged.** <date>: <what the AI said is wrong>. keep: <the human's reason>` (`**复议。**`, `保留：`); a point that has no ARD yet gets one first. The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A `Challenged` line alone does not count as a change to the decision. A research feature's judgment-log takes no such line: an objection to a judgment goes into its counter-evidence and limits (§Research topics).
 
 ## Size (MUST)
 

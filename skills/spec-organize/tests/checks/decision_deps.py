@@ -22,6 +22,7 @@ LINE_FROM = "2026-12-27"
 _HEAD = re.compile(r"(?m)^(#{2,4})[ \t]+(?:~~)?(ARD-[A-Z]+)(?![-A-Za-z0-9])(?:~~)?[ \t—-]*(.*)$")
 _DEPS = re.compile(r"(?m)^[ \t*-]*(?:依赖|Depends on)[ \t*]*[：:][ \t*]*(.*)$")
 _OUTCOME = re.compile(r"(?m)^[ \t*-]*(?:依赖复核|Dependency review)[ \t*]*[：:][ \t*]*(.*)$")
+_CHALLENGED = re.compile(r"(?m)^[ \t*-]*(?:复议|Challenged)[。.][ \t*]*.*$")  # a kept challenge is no change (ARD-EC)
 _CHOICE = re.compile(r"(\d{4}-\d{2}-\d{2})[ \t]+(保留|改|作废|keep|change|drop)")
 _REF = re.compile(r"(?:([a-z0-9][a-z0-9-]*)/)?(ARD-[A-Z]+)(?![-A-Za-z0-9])")
 _ANCHOR = re.compile(r"(?m)^<a id=.*$")
@@ -84,7 +85,7 @@ def read_decisions(texts: dict[str, str]) -> dict[Key, Decision]:
                 if said:
                     named = set(_refs(m.group(1)[: said.start()], feature))
                     one.outcomes.append((named, said.group(1), said.group(2), m.group(1).strip()))
-            rest = _ANCHOR.sub("", _OUTCOME.sub("", _DEPS.sub("", body)))
+            rest = _ANCHOR.sub("", _CHALLENGED.sub("", _OUTCOME.sub("", _DEPS.sub("", body))))
             one.content = " ".join(f"{choice} {title} {rest}".split())
             out[(feature, ident)] = one
     return out

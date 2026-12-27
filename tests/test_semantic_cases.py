@@ -57,9 +57,9 @@ def test_the_reports_are_read_from_raw_review(tmp_path):
     assert runner.read_reports(tmp_path) == "# Gap Report"
 
 
-def test_the_five_semantic_cases_are_well_formed():
+def test_the_semantic_cases_are_well_formed():
     cases = catalog.semantic_cases()
-    assert len(cases) == 5
+    assert len(cases) == 7
     assert catalog.semantic_problems(cases) == []
 
 

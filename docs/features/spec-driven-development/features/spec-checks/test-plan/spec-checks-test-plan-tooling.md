@@ -29,7 +29,7 @@ last_verified: 2026-12-25
 | TST-D | PRD-C、PRD-N1 | spec 检查器把每个问题打印成检查编号、路径和说明；违反 MUST 规则时退出码是 1，干净的目录上是 0，路径不存在时是 1 | 检查模块由 `test_checks.py` 和 `test_tst_b_fixtures.py` 测。命令自己的输出和退出码由 SDD 的 TST-BF（`test_tst_bf_installed_tools.py`）在一个临时仓库里测：好目录、坏目录、没有 `docs/features/` 的目录 | 通过 2026-12-26 |
 | TST-E | PRD-D、PRD-F4 | 每个反例都被它的检查报出来，没有正例被报；这是 SDD 的 TST-B | `tools/run_neg_fixtures.py`、`tools/run_pos_fixtures.py`；`test_tst_b_fixtures.py` 的 `test_pos_clean_feature_passes_every_check` | 通过 2026-12-25 |
 | TST-F | PRD-D | 没有被任何运行器列出的样例目录或审查案例，让闸门失败 | `tools/check_neg_fixture_catalog.py`、`tools/check_pos_fixture_catalog.py`、`tools/check_review_case_catalog.py`。这三个工具自己没有测试；手工做：在临时副本里各加一个多余的目录，三个工具都应当以 1 退出并点出它 | 通过 2026-12-25 |
-| TST-G | PRD-D | 十一个机械案例里埋的毛病，检查都能找到；干净的案例和五个语义案例的输入，检查都不报。这是 SDD 的 TST-H 里机械的那一半 | `skills/spec-review/tests/run_case_checks.py` | 通过 2026-12-26 |
+| TST-G | PRD-D | 十一个机械案例里埋的毛病，检查都能找到；干净的案例和语义案例的输入，检查都不报。这是 SDD 的 TST-H 里机械的那一半 | `skills/spec-review/tests/run_case_checks.py` | 通过 2026-12-27 |
 | TST-AO | PRD-D、PRD-J | 语义案例的字段写漏或写错会被报出来；执行器读得懂判断的回答，原话不在报告里的不算；机械闸门不启动它 | `tests/test_semantic_cases.py`，不调用模型 | 通过 2026-12-26 |
 | TST-AP | PRD-C | 检查另一个仓库时，读的是那个仓库的 INDEX；它没有 INDEX 时不报 | `tests/test_run_spec_checks_other_repo.py` | 通过 2026-12-26 |
 | TST-H | PRD-E | 清单里一条规则写了不存在的检查模块，或者它的出处那一行已经不是原文，就失败 | `tools/must_registry_coverage.py`、`tools/tst_a_anchor_check.py`；`test_checks.py` 的 `test_must_registry_coverage_script`；`test_score_eval.py` 的 `test_coverage_every_module_mapped_or_helper`。失败的路径手工做：在临时副本里把一条规则的模块名改成不存在的名字，再把一条规则的出处行号加一，两个工具都应当以 1 退出 | 通过 2026-12-25 |
@@ -120,3 +120,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.9.0 | 2026-12-26 | 新增 TST-AP：检查另一个仓库 |
 | 0.10.0 | 2026-12-26 | 新增 TST-AQ、TST-AR：必过的检查和分支保护（ARD-F） |
 | 0.11.0 | 2026-12-27 | 新增 TST-AS：打分工具不放过没判过的东西 |
+| 0.11.1 | 2026-12-27 | TST-G：语义案例不再写个数（SDD 加了两个案例，IMPL-BG）；重跑，通过 |

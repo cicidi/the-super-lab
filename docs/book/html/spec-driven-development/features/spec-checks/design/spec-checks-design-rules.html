@@ -226,11 +226,11 @@
 <tr>
 <td><a href="../../../../../../../tools/check_review_case_catalog.py"><code>tools/check_review_case_catalog.py</code></a></td>
 <td>把带 <code>expected.yaml</code> 的 spec-review 案例目录和 <code>cases/README.md</code> 里的表对一遍；再查每个 <code>semantic:</code> 段的字段齐全、编号不重复</td>
-<td><code>ok: 17 review cases synced with README, 5 semantic blocks well formed</code></td>
+<td><code>ok: 19 review cases synced with README, 7 semantic blocks well formed</code></td>
 <td>两边不一样，或者有一段写得不对时是 1</td>
 </tr>
 </tbody></table></div>
-<p>样例目录在 <code>skills/spec-organize/tests/fixtures/</code> 下。 这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-26 运行的。 37 和 34 两个数字不一样，是因为 37 个反例里有 4 个共用 <code>figures/</code> 这一个目录。 三个核对工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：各加一个没登记的目录，三个工具都以 1 退出并说出多的是哪个目录。</p>
+<p>样例目录在 <code>skills/spec-organize/tests/fixtures/</code> 下。 这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-26 运行的，审查案例那一行是 2026-12-27 的。 37 和 34 两个数字不一样，是因为 37 个反例里有 4 个共用 <code>figures/</code> 这一个目录。 三个核对工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：各加一个没登记的目录，三个工具都以 1 退出并说出多的是哪个目录。</p>
 <p>有两点容易漏看。 正例的核对工具比的是它自己写死的名单，不是 <code>fixtures/README.md</code> 的文字，所以那个文件写错了也不会失败。 有 8 个检查模块在 <code>fixtures/neg/</code> 下没有目录：<code>book</code>、<code>build_version</code>、<code>marks</code>、<code>publish_nav</code>、<code>registry_provenance</code>、<code>research</code>、<code>struck_links</code> 和 <code>test_trace</code>。 它们的坏样例是在 pytest 文件里现造的：<code>marks</code> 和 <code>registry_provenance</code> 的在 <code>test_checks.py</code>；其余的在 <code>test_gates.py</code>、<code>test_build_version.py</code>、<code>test_research_checks.py</code>、<code>test_report_type.py</code> 和 <code>test_struck_links.py</code>。机械闸门跑全部这些文件（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>）。 SDD 的 test-plan 要求每个检查至少有一个反例目录；没有工具会发现一个检查模块缺反例目录。</p>
 <a id="dsgn-g--真实目录的基线"></a><h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 真实目录的基线</h4>
 <p><a href="../../../../../../../tools/tst_g_real_tree.py"><code>tools/tst_g_real_tree.py</code></a> 守着 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-G">PRD-G</a>。 基线指一份已提交的预期数字。它读 <a href="../../../../../../../skills/spec-organize/tests/tst_g_baselines.txt"><code>skills/spec-organize/tests/tst_g_baselines.txt</code></a>，这个文件每行是一个路径和这个路径预期的 <span class="lvl lvl--must">MUST</span> 问题个数。 对每一行，它用 <code>--summary</code> 对这个路径运行 spec 检查器，再比较个数。</p>
@@ -268,7 +268,7 @@
 <p>SDD 的 test-plan 里的 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-G">TST-G</a> 要的比这个工具做的多：它还要拿 spec-review 报出来的问题和检查的结果对比。这一步没有工具，SDD 的 test-plan 把那个用例的结果写成没跑。</p>
 <a id="dsgn-h--spec-review-案例的检查"></a><h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — spec-review 案例的检查</h4>
 <p><a href="../../../../../../../skills/spec-review/tests/run_case_checks.py"><code>skills/spec-review/tests/run_case_checks.py</code></a> 测的是 spec-review 测试案例的输入，不是这个 skill 本身。 <code>skills/spec-review/tests/cases/</code> 下每个案例目录有一棵埋了问题的 <code>input/</code> 目录和一个 <code>expected.yaml</code>。 工具对输入目录运行 10 个逐文件检查，案例要求时再运行 <code>parent_complete</code>，然后拿结果和 <code>expected.yaml</code> 里 <code>mechanical:</code> 或 <code>tree:</code> 一段比：问题个数的下限或上限、必须出现的检查编号、说明里必须包含的文字。</p>
-<p>它对每个案例打印 <code>ok &lt;案例&gt; (N findings)</code> 或 <code>FAIL &lt;案例&gt;: &lt;原因&gt;</code>，最后打印 <code>all 17 cases ok</code>（2026-12-26 运行）：11 个埋了机械问题的，1 个干净的，5 个语义案例。语义案例的输入不许有机械问题，不然脚本就能找到埋下的问题。 有案例失败，或者通过的案例不到 17 个时，退出码是 1。 它只读，只需要 Python 3，在机械闸门里跑。 它不启动 spec-review 这个 skill，也不调用模型，所以它证明的是「埋的问题能被检查查出来」，不是「skill 能找到它们」。 <a href="../../../../../../../skills/spec-review/tests/EXPECTED-YAML.md"><code>EXPECTED-YAML.md</code></a> 里讲的 <code>semantic:</code> 一段它跳过，由下面的 <a class="id-ref" href="#DSGN-H-A">DSGN-H-A</a> 执行。</p>
+<p>它对每个案例打印 <code>ok &lt;案例&gt; (N findings)</code> 或 <code>FAIL &lt;案例&gt;: &lt;原因&gt;</code>，最后打印 <code>all 19 cases ok</code>（2026-12-27 运行）：11 个埋了机械问题的，1 个干净的，7 个语义案例。语义案例的输入不许有机械问题，不然脚本就能找到埋下的问题。 有案例失败，或者通过的案例少于脚本里 <code>EXPECTED_MECHANICAL</code> 的个数（现在是 19）时，退出码是 1。 它只读，只需要 Python 3，在机械闸门里跑。 它不启动 spec-review 这个 skill，也不调用模型，所以它证明的是「埋的问题能被检查查出来」，不是「skill 能找到它们」。 <a href="../../../../../../../skills/spec-review/tests/EXPECTED-YAML.md"><code>EXPECTED-YAML.md</code></a> 里讲的 <code>semantic:</code> 一段它跳过，由下面的 <a class="id-ref" href="#DSGN-H-A">DSGN-H-A</a> 执行。</p>
 <a id="dsgn-h-a--语义案例的执行器"></a><h5 id="DSGN-H-A"><a id="dsgn-h-a"></a><a class="id-ref" href="#DSGN-H-A">DSGN-H-A</a> — 语义案例的执行器</h5>
 <p><a href="../../../../../../../skills/spec-review/tests/run_semantic_cases.py"><code>skills/spec-review/tests/run_semantic_cases.py</code></a> 测 spec-review 这个 skill 本身：埋下的问题要读懂内容才能发现，看它找不找得到。 它由人启动，CI 和机械闸门都不跑它，因为它要调用模型（评测分篇的 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-Q">DSGN-Q</a>）。 每个案例跑两步：</p>
 <ol>
@@ -379,6 +379,11 @@
 <td>0.11.1</td>
 <td>2026-12-27</td>
 <td><code>impl_tasks</code> 也查 <code>###</code> 标题和子编号；一个任务到哪里为止写清楚</td>
+</tr>
+<tr>
+<td>0.11.2</td>
+<td>2026-12-27</td>
+<td>审查案例的两处打印结果改成 19 个、7 个语义案例（SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BG">IMPL-BG</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

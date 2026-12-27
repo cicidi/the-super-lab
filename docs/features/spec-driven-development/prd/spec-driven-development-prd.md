@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.52"
+version: "1.0.56"
 last_verified: 2026-11-24
 ---
 
@@ -116,7 +116,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-B**：提供一组 skill。skill 本质上是写得好的 prompt，引导 AI 完成 spec 的四件事：书写、命名、检查、更新。
 
-**PRD-C**：AI 每次改 `docs/` 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。更大的改动拆成多次；确实需要一次大改（restructure）时，必须有人明确授权，并记一条 ARD。
+**PRD-C**：AI 每次改 `docs/` 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。更大的改动拆成多次；AI 认为需要一次大改时，说明改哪里、大约多少行、为什么不拆，申请例外，人同意后一次改完，并记在 Change Log 里（[ARD-ED](../decision-history/spec-driven-development-decision-history.md#ard-ed)）。
 
 **PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。Mermaid 流程图代码块里的行不计入（[ARD-DH](../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里那张未决问题表的行也不计入（[ARD-DJ](../decision-history/spec-driven-development-decision-history.md#ard-dj)）。各类文档的具体上限见 document-standard 的 DSGN-B。
 
@@ -164,7 +164,9 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，中文和英文都要支持；例外见 document-standard 的 DSGN-E（[ARD-EA](../decision-history/spec-driven-development-decision-history.md#ard-ea)）。
 
-**PRD-AE**：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
+**PRD-AE**：spec 要精简，新旧文字都管（ARD-EB）：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
+
+**PRD-AF**：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（[ARD-EC](../decision-history/spec-driven-development-decision-history.md#ard-ec)）。
 
 ## Out of Scope
 
@@ -233,3 +235,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.2.0 | 2026-12-26 | 新增 PRD-AD：关键字用英文（ARD-DX） |
 | 0.3.0 | 2026-12-26 | 新增 PRD-AE：新写的 spec 要精简（ARD-DY） |
 | 0.4.0 | 2026-12-27 | PRD-AD：关键字中英文都要支持（ARD-EA） |
+| 0.5.0 | 2026-12-27 | PRD-C：大改可以申请例外（ARD-ED）；PRD-AE：精简不分新旧（ARD-EB）；新增 PRD-AF：复议（ARD-EC） |

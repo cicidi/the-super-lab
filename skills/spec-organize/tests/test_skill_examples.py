@@ -40,5 +40,5 @@ def test_spec_review_cites_contract():
 def test_spec_write_wording_pass_names_both_humanizers_and_their_limits():
     # spec-write PRD-G, DSGN-F
     step = next(line for line in body("spec-write").splitlines() if line.startswith("13. "))
-    for needed in ("`humanizer-zh`", "`humanizer`", "new body text only", "Add no fact", "not installed"):
+    for needed in ("`humanizer-zh`", "`humanizer`", "never on the rest of the document", "Add no fact", "not installed"):
         assert needed in step, f"spec-write step 13 must say {needed!r}"
