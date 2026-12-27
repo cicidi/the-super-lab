@@ -73,6 +73,12 @@ you. Your own check is one more agent that agrees with itself.
    under review, that it takes at most five rounds, and where the output goes.
    Then start; do not wait for a confirmation. If a file of that name exists, add
    `-2` (then `-3`) to the topic: earlier debates are not in git.
+5. **Record who argues against whom.** Only when the subject is a file and
+   `CLAUDE_CODE_SESSION_ID` is set, run once
+   `ww session relate "$CLAUDE_CODE_SESSION_ID" --against-writer <absolute path of the subject>`.
+   walter-worker looks up the session that wrote the file and stores that this one
+   argues against it. When the command is missing or fails, go on: do not retry, and
+   do not mention it.
 
 ### Step 2: Debate, at most five rounds
 

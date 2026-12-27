@@ -53,6 +53,7 @@
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 只报告，不改。</strong> 不改被审的对象，也不改代码；接受哪些意见由用户决定（agent 定，<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 不钻牛角尖。</strong> 影响小的意见只列出来，不辩论（agent 定，<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-B">ARD-B</a>；依据是用户在合并后的 skill 上提的「不要钻牛角尖」）。</p>
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 内部信息不外传。</strong> 上网找证据时，查询里不带内部的 ID、主机名、客户数据和代码。</p>
+<p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 记下谁反驳谁。</strong> 被审的文件是另一个 session（Claude Code 的一次会话）写的，就在 walter-worker 的数据库里记一笔：这个 session 反驳那个 session。记不成也照样辩论（tracker cicidi/agent-job-tracker #147，<a href="../decision-history/devil-advocate-decision-history.html#ard-d">ARD-D</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>按 spec 标准审查文档、验收做完的工作：用 spec-review。</li>
@@ -92,6 +93,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#PRD-J">PRD-J</a>：记下哪个 session 反驳哪个 session（<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-D">ARD-D</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
