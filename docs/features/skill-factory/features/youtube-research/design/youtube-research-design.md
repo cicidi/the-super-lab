@@ -42,6 +42,7 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 
 **DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（PRD-H）。
 命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
+有图片读不了时它的 exit code 是 1，别的图片的文字照样保存；每张读不了、不完整、没认出文字或不收的图都要告诉用户（pic-to-txt 的 DSGN-E）。
 `${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时，改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
@@ -504,3 +505,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | — | 2026-12-25 | agent-job-tracker#94：新增 QUES-D（配图下限）和 QUES-E（审图的 FAIL 条件）；skill 没有改 |
 | — | 2026-12-25 | Flow 里 15 处「没有写」的分支都定了走法，QUES-A 到 QUES-E 已定；DSGN-B 到 DSGN-H、DSGN-J、DSGN-K 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | 第 0 步：`ocr.py` 的 exit code 1 是什么意思，哪些图要告诉用户 |

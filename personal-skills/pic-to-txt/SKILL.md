@@ -96,11 +96,11 @@ pip install paddlepaddle paddleocr easyocr
 
 ### For iPhone photos (HEIC/HEIF):
 
-`ocr.py` converts HEIC/HEIF to temporary JPEGs before OCR. It uses
+`ocr.py` reads HEIC/HEIF with
 `pillow-heif` if installed (`pip install pillow-heif`), else
 `heif-convert` (`apt install libheif-examples`), else ImageMagick
-(`magick` / `convert`) built with HEIC support. If none works, it stops
-with an error that lists these install options.
+(`magick` / `convert`) built with HEIC support. If none works, it reports
+the photo as failed and lists these install options.
 
 The companion script `ocr.py` is bundled with this skill and handles
 both engines — no additional setup needed.
@@ -112,8 +112,17 @@ OCR heavy lifting. It takes a folder path and optional language
 argument, runs the appropriate engine, outputs combined text.
 
 ```bash
+python3 /path/to/ocr.py <folder> --list                 # order and unreadable images, no OCR
 python3 /path/to/ocr.py <folder> [--lang zh|en|auto]
 ```
+
+One image that cannot be read costs only itself: the others are still read and
+saved, the bad one gets `[this image could not be read]` in the raw output and a
+`[failed]` line, and the exit code is 1. `[no text]` names an image in which
+nothing was found, `[incomplete]` one whose file is cut off. Photos are turned the
+way the camera noted, and every page of a multi-page TIFF is read; a bad page costs
+only itself. A run that is stopped leaves what it read in
+`_raw_ocr_output.partial.txt`.
 
 When `--lang auto` (the default), the script looks for Chinese characters
 in the image filenames and in the folder name. Any match → PaddleOCR;
@@ -138,13 +147,15 @@ show the user the install error.
 
 ### Step 1: Scan the target folder
 
-Given a folder path, list all image files sorted by filename:
+Given a folder path, list all image files in the order the OCR reads them:
 
 ```bash
-ls -1v <folder>/*.{png,jpg,jpeg,gif,bmp,tiff,webp,heic,HEIC,heif,HEIF} 2>/dev/null
+python3 /path/to/ocr.py <folder> --list
 ```
 
-`ls -1v` sorts naturally (01 comes before 02, 10 before 100).
+It sorts naturally (01 comes before 02, 10 before 100), opens every image,
+and names those that cannot be read (`[failed]`) and the files it does not
+take (`[not taken]`).
 If images use numbered filenames like `page_01.png`, `page_02.png`,
 this produces the correct page order. Confirm the order with the user
 before proceeding, and name every image that is missing or unreadable.
@@ -169,7 +180,9 @@ python3 /path/to/ocr.py <folder> --lang zh     # Chinese (PaddleOCR)
 ```
 
 It saves the raw OCR output to `<folder>/_raw_ocr_output.txt` and prints it.
-The first PaddleOCR run downloads its model files.
+The first PaddleOCR run downloads its model files. On a CPU it took about 50
+seconds and 11 GB of memory for one 48-megapixel photo (measured 2026-12-26).
+Tell the user every `[failed]`, `[incomplete]` and `[no text]` image; the document lacks their text.
 
 **Mixed Chinese/English:** Use `--lang zh` — PaddleOCR handles both well.
 Or run both engines: run `--lang zh`, rename the raw output to
@@ -222,7 +235,7 @@ The output file name is the folder name. For example, a folder called
 
 Report back:
 1. **Output file** — path to the saved document
-2. **Image count** — how many images were processed
+2. **Image count** — how many images were processed, and which ones could not be read
 3. **OCR engine** — which engine was used (PaddleOCR / EasyOCR)
 4. **Raw word count** vs **Refined word count**
 5. **Notable corrections** — any major fixes the LLM applied
@@ -273,5 +286,5 @@ user before proceeding.
   English) and user preference
 - Process design: confidence high — based on established OCR pipeline
   patterns (extract → combine → refine)
-- Image sorting: confidence high — `ls -1v` natural sort matches common
+- Image sorting: confidence high — natural sort matches common
   file naming conventions
