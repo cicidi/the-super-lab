@@ -62,6 +62,8 @@ Chart.js 和字体仍从网上加载，离线时图表不显示。
 被否决的方案：写死本仓库的绝对路径，换一台机器或换目录就会失效。本仓库路径只作为没装时的退路。
 出处：用户 2026-11-24 审阅回复；`personal-skills/youtube-research-pipeline/SKILL.md` Phase 0。
 
+**后来的修改。** 2026-12-16 的 commit 8bdc564 把路径改成 `${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py`；变量没有被填上时，用 skill 被复制到的文件夹，例如 `~/.claude/skills/`，不再退回本仓库路径（skill-factory 的 PRD-W）。
+
 ### ARD-C
 
 理由：doc-organize 和 doc-review 在 commit c44e983（2026-11-04）改名为 spec-organize 和 spec-review。
@@ -126,3 +128,4 @@ L1333 的版本写作"把这个变成skill"。被否决的方案：每次手动�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 ARD-M |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | ARD-B 末尾补上后来的修改：路径从 `${CLAUDE_PLUGIN_ROOT}` 写起（commit 8bdc564） |

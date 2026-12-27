@@ -2,7 +2,7 @@
 feature: english-grammar-fix
 type: prd
 state: draft
-health: active
+health: stale
 owner: cicidi
 last_verified: 2026-11-24
 ---
@@ -10,6 +10,7 @@ last_verified: 2026-11-24
 # english-grammar-fix — 需求
 
 本篇从过去的对话和提交记录里，整理用户对 `english-grammar-fix` 这个 skill 的需求。
+本 skill 已于 2026-12-26 移除（skill-factory 的 ARD-O），没有取代者，下文记的是移除前的需求。
 实现见 [design](../design/english-grammar-fix-design.md)。
 决策的来由见 [decision-history](../decision-history/english-grammar-fix-decision-history.md)。
 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
@@ -77,3 +78,4 @@ Claude Code 的输入记录在 `~/.claude/history.jsonl`，按会话 id 前 8 �
 | — | 2026-11-24 | PRD-A 补充 description 的改动（ARD-G） |
 | — | 2026-12-25 | PRD-A、PRD-B 按 design 的 QUES-B、QUES-E 补一句现在的做法；由 agent 按用户「别再问我了」定 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 写明 skill 已移除（skill-factory 的 ARD-O）；health 改为 stale，和 design 一致 |

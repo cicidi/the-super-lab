@@ -310,7 +310,7 @@ flowchart TD
 <tr>
 <td id="QUES-F"><a id="ques-f"></a><a class="id-ref" href="#QUES-F">QUES-F</a></td>
 <td>youtube-research-pipeline 里 <code>ocr.py</code> 的旧路径要不要改（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-E">PRD-E</a>）？</td>
-<td>已改为 <code>~/.claude/skills/pic-to-txt/ocr.py</code>（commit <code>de8083a</code>）</td>
+<td>已改。现在从 <code>${CLAUDE_PLUGIN_ROOT}</code> 写起（commit <code>8bdc564</code>）；复制安装时用 skill 被复制到的文件夹</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -386,6 +386,11 @@ flowchart TD
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#QUES-F">QUES-F</a> 的答案更新到现在的路径写法</td>
 </tr>
 </tbody></table></div>
       </div>

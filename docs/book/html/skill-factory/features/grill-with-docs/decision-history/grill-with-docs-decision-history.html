@@ -87,7 +87,7 @@
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
-<p>理由：用户要求所有调研类的 skill 只留 research 一个入口；访谈类的三处内容合成 research 的 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>（find-unknowns 的 ARD-O、ARD-Q）。 上游的出处写在 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a> 第一行的注释里。两个 skill 目录在合并实现时删除，触发词移到 research。 本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，写这条时还没有定；后来由 agent 定为留作历史、不删，见 design 的 <a class="id-ref" href="../design/grill-with-docs-design.html#QUES-E">QUES-E</a>。 被否决的方案：三个访谈类的 skill 都保留，由入口分流。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#23。</p>
+<p>理由：用户要求所有调研类的 skill 只留 research 一个入口；访谈类的三处内容合成 research 的 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>（find-unknowns 的 ARD-O、ARD-Q）。 上游的出处写在 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a> 第一行的注释里。两个 skill 目录在合并实现时删除，触发词移到 research。 本子 feature 的三份文档先留着当历史。要不要删掉这个子 feature 的目录，写这条时还没有定；后来由 agent 定为留作历史、不删，见 design 的 <a class="id-ref" href="../design/grill-with-docs-design.html#QUES-E">QUES-E</a>。 被否决的方案：三个访谈类的 skill 都保留，由入口分流。 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#23。 <strong>后来的修改。</strong> 两个 skill 目录已在 2026-12-12 删除（commit a202117）。</p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p>理由：与上游一致。上游写明，设了这一项以后，别的 skill 也调不到它，所以 wayfinder 改成和上游一样直接调用两个 skill。 被否决：保持 agent 可自行触发。出处：用户 2026-11-24（会话 80291c19）&quot;其他几个按照你说的修&quot;。 <strong>后来的修改。</strong> “wayfinder 的 interview 用 grilling 加 domain-modeling”这一句已由 <a href="#ard-i">ARD-I</a> 和 wayfinder 的 <a class="id-ref" href="../../wayfinder/decision-history/wayfinder-decision-history.html#ARD-M">ARD-M</a> 改掉：改用 research 的访谈方法。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -97,7 +97,7 @@
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：UNKNOWN。导入 spec 的 Files to Import 表只列了四个 skill，没有 <code>/grilling</code>，也没写为什么不列。 结果是正文调用的 <code>/grilling</code> 在 <code>skills/</code> 和 <code>~/.claude/skills/</code> 下都找不到（2026-11-24 核对）。 上游仓库现在有 <code>skills/productivity/grilling/SKILL.md</code>（2026-11-24 查看）；导入当时是否已有，属于 UNKNOWN。 被否决的方案：连同 <code>/grilling</code> 一起导入（未见讨论）。 出处：wayfinder-import-spec（commit 0f3ede7）的 Files to Import 表；commit 6835420。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
-<p>理由：用户要求注明作者（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-B">PRD-B</a>），没有替换的接口&quot;就用matt 的ksill&quot;（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。 导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。 被否决的方案：像 wayfinder 那样改写正文。 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 6835420；wayfinder-import-spec（commit 0f3ede7）。 docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 6835420 的 2026-08-02 不符，以 git 为准。</p>
+<p>理由：用户要求注明作者（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-B">PRD-B</a>），没有替换的接口&quot;就用matt 的ksill&quot;（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。 导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。 被否决的方案：像 wayfinder 那样改写正文。 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit 6835420；wayfinder-import-spec（commit 0f3ede7）。 docs/book/imported-skills.md 把导入日期写成 2026-07-25，与 commit 6835420 的 2026-08-02 不符，以 git 为准。 <strong>后来的修改。</strong> 那份文件里的导入日期已改成 2026-08-02（commit 91081cf，design 的 <a class="id-ref" href="../design/grill-with-docs-design.html#QUES-C">QUES-C</a>）。</p>
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，没给替换就用 matt 的（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-D">PRD-D</a>）。 用户只替换了 research，没有提 interview 的替代，所以默认值是 grill-with-docs 加 domain-modeling。 被否决的方案：在 wayfinder 里写死 skill 名字。 出处：d8d2da7f（17:22 第 4 条，17:27 第 4 条）；skills/wayfinder/SKILL.md 的接口表。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
@@ -149,6 +149,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-I">ARD-I</a>、<a class="id-ref" href="#ARD-D">ARD-D</a> 各加一行后来的修改：两个 skill 目录已删除；imported-skills.md 的导入日期已更正</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -43,7 +43,7 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 **DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（PRD-H）。
 命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
 有图片读不了时，这个脚本的 exit code 是 1，别的图片的文字照样保存。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户（pic-to-txt 的 DSGN-E）。
-`${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时，改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
+`${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时（复制安装），改用 skill 被复制到的文件夹，例如 `~/.claude/skills/`，运行那里的 `pic-to-txt/ocr.py`（ARD-B、skill-factory 的 PRD-W）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字也一并交给它们，作为调研的基础（PRD-L）。
@@ -469,7 +469,7 @@ OCR 的细节见 [pic-to-txt design](../../pic-to-txt/design/pic-to-txt-design.m
 一个 agent 串行调研：被否决，改为三个子 agent 并行再汇总（ARD-I）。
 按题目写死图表：被否决，改为按数据形状选（ARD-J）。
 文字稿和 HTML 分开：被否决，文字稿嵌在 HTML 里（ARD-H）。
-写死 skill 仓库里的 `ocr.py` 路径：被否决，改为安装位置加仓库退路（ARD-B）。
+写死 skill 仓库里的 `ocr.py` 路径：被否决，改为从 plugin 的根写起，复制安装时用 skill 被复制到的文件夹（ARD-B、skill-factory 的 PRD-W）。
 
 ## Drawbacks
 
@@ -481,7 +481,7 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 
 | 风险 | 缓解 |
 |---|---|
-| pic-to-txt 没装，第 0 步找不到 `ocr.py` | SKILL.md 写明退回本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B） |
+| 复制安装时变量没有被填上，第 0 步找不到 `ocr.py` | SKILL.md 写明改用 skill 被复制到的文件夹，例如 `~/.claude/skills/`（DSGN-B） |
 | 三个调研 agent 引用了过时或错误的数据 | 汇总时交叉核对出处，反方辩论再挑一遍（DSGN-D、DSGN-E） |
 | 搜到的图和段落意思不符 | 另派子 agent 审图，不合格就重找（DSGN-G） |
 
@@ -514,3 +514,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 0.2.0 | 2026-12-26 | 第 0 步：`ocr.py` 的 exit code 1 是什么意思，哪些图要告诉用户 |
 | 0.3.0 | 2026-12-27 | 出处要打开过；成品嵌图并在浏览器里检查；审图的不是截图的 agent；三张图同步（ARD-M） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.2 | 2026-12-27 | DSGN-B、Alternatives 和风险表里 `ocr.py` 的备用位置改成 skill 被复制到的文件夹，和 Flow、`SKILL.md` 一致 |

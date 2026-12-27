@@ -2,7 +2,7 @@
 feature: multi-model-team
 type: prd
 state: draft
-health: active
+health: stale
 owner: cicidi
 last_verified: 2026-11-24
 ---
@@ -10,6 +10,7 @@ last_verified: 2026-11-24
 # multi-model-team — 需求
 
 本篇从过去的对话和提交记录里，整理用户对 `multi-model-team` 这个 skill 的需求。
+本 skill 已于 2026-12-25 移除（skill-factory 的 ARD-L），没有取代者，下文记的是移除前的需求。
 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 实现见 [design](../design/multi-model-team-design.md)。
 决策的来由见 [decision-history](../decision-history/multi-model-team-decision-history.md)。
@@ -81,3 +82,4 @@ opencode 的配置里要有 architect 和 worker 两个 agent（PRD-D）。人�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 multi-model-team 的 PRD |
 | — | 2026-11-24 | PRD-A、PRD-C 的模型改为 glm-5.4（ARD-K） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale，和 design 一致 |

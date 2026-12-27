@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # create-video-workflow — 研究文档变内容
 
 本篇说明 `create-video-workflow` 这个 skill 现在怎么工作。
-源文件：`personal-skills/create-video-workflow/SKILL.md`（commit c4159a9），与 hackathon-video-gen 仓库 commit 8a9bc62 的版本完全相同。
+源文件：`personal-skills/create-video-workflow/SKILL.md`（commit c4159a9 加入）。加入时与 hackathon-video-gen 仓库 commit 8a9bc62 的版本完全相同，现在两份内容已经不同（DSGN-J）。
 下文把 hackathon-video-gen 简称 hvg。
 
 ## Problem Statement
@@ -712,3 +712,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-E、DSGN-F 和两张图：花钱前免费预览，逐段生成接尾帧，拼接前核对片段；DSGN-I：小请求也停在每个检查点（ARD-R） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 开头更正：与 hvg 的版本只在加入时相同，现在已经不同，和 DSGN-J 一致 |

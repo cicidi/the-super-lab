@@ -120,6 +120,7 @@
 <p>理由：SDD 的命名规则（<a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html">document-standard 的 DSGN-K</a>）不许新名字和已有 feature 冲突。 <code>youtube-research-pipeline</code> 含有 <code>pipeline</code> 这个词，和 SDD 的 <code>pipeline</code> 子 feature 冲突（<a href="../../../design/skill-factory-design-skill-catalog.html">skill catalog</a>）。 被否决的方案：沿用 skill 名做子 feature 名；或者给 skill 改名。skill 名保持不变，只有 spec 目录换名。 出处：用户 2026-11-24 审阅回复（选定 youtube-research）。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
 <p>理由：旧路径指向 <code>~/project/skill-factory/</code>，这个目录已经不存在（skill catalog 的 <a class="id-ref" href="../../../design/skill-factory-design-skill-catalog.html#DSGN-AJ">DSGN-AJ</a>；pic-to-txt 的 <a class="id-ref" href="../../pic-to-txt/design/pic-to-txt-design.html#QUES-F">QUES-F</a>）。 <code>install.sh</code> 会把每个 personal skill 整个目录复制到 <code>~/.claude/skills/&lt;name&gt;/</code>（walter-worker 的 <code>setup/install.sh</code> 第 556 行），所以 <code>ocr.py</code> 装好后就在 <code>~/.claude/skills/pic-to-txt/</code>。 被否决的方案：写死本仓库的绝对路径，换一台机器或换目录就会失效。本仓库路径只作为没装时的退路。 出处：用户 2026-11-24 审阅回复；<a href="../../../../../../../personal-skills/youtube-research-pipeline/SKILL.md"><code>personal-skills/youtube-research-pipeline/SKILL.md</code></a> Phase 0。</p>
+<p><strong>后来的修改。</strong> 2026-12-16 的 commit 8bdc564 把路径改成 <code>${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py</code>；变量没有被填上时，用 skill 被复制到的文件夹，例如 <code>~/.claude/skills/</code>，不再退回本仓库路径（skill-factory 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：doc-organize 和 doc-review 在 commit c44e983（2026-11-04）改名为 spec-organize 和 spec-review。 contrarian-review 早在 commit 6086424（2026-08-02）并入 doc-review，所以现在是 spec-review。 被否决的方案：删掉这些引用。用户要求按文档约定放文件（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-G">PRD-G</a>），引用要保留，只换成现在的名字。 Sources 一节是历史说明，保留旧名并在括号里注明新名，不改原意。出处：用户 2026-11-24 审阅回复；commit c44e983。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
@@ -165,6 +166,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-B">ARD-B</a> 末尾补上后来的修改：路径从 <code>${CLAUDE_PLUGIN_ROOT}</code> 写起（commit 8bdc564）</td>
 </tr>
 </tbody></table></div>
       </div>

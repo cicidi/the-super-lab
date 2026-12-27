@@ -46,7 +46,7 @@
 <p>本 skill 有一个 SKILL.md 和一个脚本 <code>embed_images.py</code>，后者把图嵌进成品 HTML（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-M">ARD-M</a>）；其余全靠 agent 读文字执行。 外部脚本是 pic-to-txt 的 <code>ocr.py</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 调研、汇总、辩论、出 HTML、审图都交给子 agent 做，主 agent 负责调度（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 五个阶段。</strong> 顺序是：Phase 0 图片转文字、Phase 1 三路调研、Phase 1b 汇总、Phase 2 反方辩论、Phase 3+4 写 HTML、Phase 5 整理文件（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-A">PRD-A</a>）。 题目不限；同一套流程用于任何题目（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py&quot; &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 有图片读不了时，这个脚本的 exit code 是 1，别的图片的文字照样保存。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户（pic-to-txt 的 <a class="id-ref" href="../../pic-to-txt/design/pic-to-txt-design.html#DSGN-E">DSGN-E</a>）。 <code>${CLAUDE_PLUGIN_ROOT}</code> 是个人包的根；它没有被填上时，改用本仓库的 <a href="../../../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py&quot; &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 有图片读不了时，这个脚本的 exit code 是 1，别的图片的文字照样保存。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户（pic-to-txt 的 <a class="id-ref" href="../../pic-to-txt/design/pic-to-txt-design.html#DSGN-E">DSGN-E</a>）。 <code>${CLAUDE_PLUGIN_ROOT}</code> 是个人包的根；它没有被填上时（复制安装），改用 skill 被复制到的文件夹，例如 <code>~/.claude/skills/</code>，运行那里的 <code>pic-to-txt/ocr.py</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>、skill-factory 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 1：三路调研。</strong> 同时派出三个子 agent，题目和已有材料相同，方向不同（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字也一并交给它们，作为调研的基础（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-M">ARD-M</a>）。关键图表用 Playwright 截图存到 <code>screenshots/</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。漏截的图，派回对应的 agent 补截一次；还是截不到，就留下链接，并写明没有截图。 三个 agent 的原始结果分别写到 <code>raw/agent-*-output.md</code>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 1b：汇总。</strong> 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 产出两个文件：<code>research/</code> 下的调研文档，和列出全部出处的 <code>.evidence.md</code>。 没有出处的数据再找一次；还是没有，就不写进调研文档，只在 <code>.evidence.md</code> 里记成没有出处。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 2：反方辩论。</strong> 另派一个 agent 扮演反方，逐条反驳主要结论（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>）。 它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。反例的数字和调研的数字遵守同一条规则：打开过出处才算（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 哪个论断找不到外部反例，就按数据的局限写一条反方意见，并写明没有找到外部证据。 记录写到 <code>raw/advocate-discussion/</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。</p>
@@ -377,7 +377,7 @@ flowchart TD
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/youtube-research-prd.html">PRD</a>，决策见 <a href="../decision-history/youtube-research-decision-history.html">decision-history</a>。 本 skill 在 skill-factory 里的位置见 <a href="../../../design/skill-factory-design-skill-catalog.html">skill catalog</a>。 OCR 的细节见 <a href="../../pic-to-txt/design/pic-to-txt-design.html">pic-to-txt design</a>。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>一个 agent 串行调研：被否决，改为三个子 agent 并行再汇总（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 按题目写死图表：被否决，改为按数据形状选（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。 文字稿和 HTML 分开：被否决，文字稿嵌在 HTML 里（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。 写死 skill 仓库里的 <code>ocr.py</code> 路径：被否决，改为安装位置加仓库退路（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。</p>
+<p>一个 agent 串行调研：被否决，改为三个子 agent 并行再汇总（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 按题目写死图表：被否决，改为按数据形状选（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。 文字稿和 HTML 分开：被否决，文字稿嵌在 HTML 里（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。 写死 skill 仓库里的 <code>ocr.py</code> 路径：被否决，改为从 plugin 的根写起，复制安装时用 skill 被复制到的文件夹（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>、skill-factory 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>图已经嵌在 HTML 里，但 Chart.js 和字体从网上加载，离线打开时图表和字体会缺失（<a class="id-ref" href="#DSGN-H">DSGN-H</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 图片取自网上搜索，版权只靠记下出处，没有检查授权（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent 需要自己改写（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -386,8 +386,8 @@ flowchart TD
 <th>缓解</th>
 </tr></thead><tbody>
 <tr>
-<td>pic-to-txt 没装，第 0 步找不到 <code>ocr.py</code></td>
-<td>SKILL.md 写明退回本仓库的 <a href="../../../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）</td>
+<td>复制安装时变量没有被填上，第 0 步找不到 <code>ocr.py</code></td>
+<td>SKILL.md 写明改用 skill 被复制到的文件夹，例如 <code>~/.claude/skills/</code>（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）</td>
 </tr>
 <tr>
 <td>三个调研 agent 引用了过时或错误的数据</td>
@@ -499,6 +499,11 @@ flowchart TD
 <td>0.3.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、Alternatives 和风险表里 <code>ocr.py</code> 的备用位置改成 skill 被复制到的文件夹，和 Flow、<code>SKILL.md</code> 一致</td>
 </tr>
 </tbody></table></div>
       </div>
