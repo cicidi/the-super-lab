@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-X">ARD-X</a></td>
+<td>2026-12-26</td>
+<td>本地的交接一律写进 <code>map.md</code>，不写进 <code>_feature.md</code></td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-W">ARD-W</a></td>
 <td>2026-12-25</td>
 <td>tracker 是 jira 时五个操作的写法补全，照官方接口定义写，不测；出问题再提 issue</td>
@@ -156,6 +161,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-X"><a id="ard-x"></a><a class="id-ref" href="#ARD-X">ARD-X</a></h4>
+<p>理由：没有地图时，skill 把交接写进 <code>issues/_feature.md</code>；walter-worker 只读 <code>map.md</code>，新会话看到的是「还没有交接」（2026-12-26 用 <code>ww handoff show</code> 试出）。 被否决：让 walter-worker 两个文件都读。它自动写的交接已经在 <code>map.md</code>，读两处还要比先后。 代价：以前写进 <code>_feature.md</code> 的交接，只有 <code>resume</code> 找得到。 出处：agent 2026-12-26 定的，用户没有看过。</p>
 <h4 id="ARD-W"><a id="ard-w"></a><a class="id-ref" href="#ARD-W">ARD-W</a></h4>
 <p>理由：<code>ticket</code>、<code>claim</code>、<code>done</code>、<code>handoff</code>、<code>resume</code> 五个操作只有 GitHub 和本地的写法，tracker 是 jira 时没有写（原 <a class="id-ref" href="../design/spec-ticket-design.html#QUES-G">QUES-G</a>，tracker #94）。 规则：在 Jira 上用标签 <code>claimed</code> 加评论认领，用状态转换关闭，交接是 Epic 上的评论。总 issue 就是那张 Epic；wayfinder 的地图不支持 Jira。 代价：没有对着真的 Jira 或 mock 跑过，可能用不了。<code>SKILL.md</code> 和每次报告都要写明这一点；发现问题就提一个 issue。 被否决：遇到 jira 就停下、说不支持（agent 的建议，用户没有选）。 出处：用户 2026-12-25（会话 3614a260）：「Jira 的就是补全就好了，但是不测。然后呢，也不指望它能用，等到如果以后发现问题了，重新提issue 就好了」。接口照 Atlassian 的定义文件 https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json （2026-12-25 读取）；具体步骤是 agent 照 GitHub 的写法定的。状态类别的两个值 <code>indeterminate</code>、<code>done</code> 是 agent 凭记忆写的，定义文件里没有列出。</p>
 <h4 id="ARD-V"><a id="ard-v"></a><a class="id-ref" href="#ARD-V">ARD-V</a></h4>
@@ -280,6 +287,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#ARD-X">ARD-X</a>：本地的交接写进 <code>map.md</code></td>
 </tr>
 </tbody></table></div>
       </div>
