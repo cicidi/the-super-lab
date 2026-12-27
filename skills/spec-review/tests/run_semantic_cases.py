@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -108,6 +109,17 @@ def read_verdict(answer: dict, report: str, bar: int) -> dict:
     hit = answer["found"] and answer["severity"] >= bar
     return {"outcome": "found" if hit else "missed", "severity": answer["severity"],
             "fix_ok": hit and answer["fix_ok"], "reason": str(answer.get("reason", ""))}
+
+
+def serious_findings(report: str) -> list[tuple[int, str]]:
+    """The findings of severity 3 and up as (severity, table row)."""
+    found = []
+    for title, body in re.findall(r"^## (.+)\n((?:(?!## ).*\n?)*)", report, re.M):
+        level = re.search(r"\(([345])\)", title)
+        if level:
+            rows = [line for line in body.splitlines() if line.startswith("|")][2:]
+            found += [(int(level[1]), row) for row in rows]
+    return found
 
 
 def main() -> None:

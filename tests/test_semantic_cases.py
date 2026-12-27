@@ -75,3 +75,13 @@ def test_a_semantic_block_with_a_gap_is_reported():
 def test_the_gate_does_not_start_the_runner():
     gate = (ROOT / "skills/spec-organize/tests/run_mechanical.sh").read_text(encoding="utf-8")
     assert "run_semantic_cases" not in gate
+
+
+ROW = "| 1 | The limit is missing | PRD-A | prd.md:3 | Add it |"
+HEAD = "| # | Finding | Section | Evidence | Fix |\n|---|---|---|---|---|\n"
+
+
+def test_clean_findings_by_severity_section():
+    report = (f"# Gap\n\n## Summary\n1 finding\n\n## Critical (5)\n无。\n\n## Important (4)\n{HEAD}{ROW}\n\n"
+              f"## Worth Discussing (3)\n{HEAD}\n## Skipped (1-2)\n{HEAD}| 1 | A comma | PRD-B | x | y |\n")
+    assert runner.serious_findings(report) == [(4, ROW)]
