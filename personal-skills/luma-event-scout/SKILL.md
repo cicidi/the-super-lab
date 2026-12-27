@@ -229,7 +229,7 @@ Four approaches were tried. Only #4 works comprehensively.
 | 1 | WebFetch calendar pages | ❌ No dates — Luma is a client-rendered SPA |
 | 2 | `__NEXT_DATA__` JSON extraction | ⚠️ Only first ~20 events (server-rendered). Misses events deeper in the scroll |
 | 3 | Playwright infinite scroll + DOM extraction | ❌ Calendar date headers and event cards live in separate DOM trees — can't reliably associate. Script returned 0 |
-| 4 | **`api.luma.com/calendar/get-items`** | ✅ The endpoint Luma's own frontend calls on scroll. Public (no auth), paginated JSON, all fields included. Combined with calendar chaining (seed → extract sub-calendar IDs → fetch all), finds 150+ events from 39+ calendars |
+| 4 | **`api.luma.com/calendar/get-items`** | ✅ The endpoint Luma's own frontend calls on scroll. Public (no auth), paginated JSON, all fields included. Combined with calendar chaining (seed → extract sub-calendar IDs → fetch all), finds 200+ events from about 40 calendars |
 
 **Lesson**: don't fight the SPA. Find the API the SPA itself calls. Add `User-Agent` + `Referer` headers to avoid 403.
 
@@ -239,18 +239,23 @@ Headers: User-Agent: Mozilla/5.0, Referer: https://luma.com/
 Paginates via next_cursor in response.
 ```
 
-Each event has: `name`, `start_at`, `end_at`, `geo_address_json.city`, `url`, `calendar_api_id`, `guest_count` (on the entry, not the event).
+Each event has: `name`, `start_at`, `end_at`, `coordinate`, `geo_address_info`, `location_type`, `url`, `calendar_api_id`. On the entry, not the event: `guest_count`, `ticket_info`, `hosts`.
 
 ### Strategy 0: Calendar API — comprehensive (MUST)
 
-This is the primary method. It finds ALL events, not just 20.
+This is the primary method. It finds ALL events, not just 20. The code of Strategies 0 to 0c is one script: put the blocks into one file in this order and run it.
 
 ```python
-import urllib.request, json
+import json, re, urllib.request
 from datetime import datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://luma.com/"})
+    return urllib.request.urlopen(req, timeout=15).read().decode()
 
 def to_pacific(start_at):
     """start_at is UTC: 5:30pm in San Francisco is already the next day there."""
@@ -264,20 +269,21 @@ def fetch_calendar(calendar_id):
     for _ in range(20):
         url = f"https://api.luma.com/calendar/get-items?calendar_api_id={calendar_id}&pagination_limit=50"
         if cursor: url += f"&pagination_cursor={cursor}"
-        req = urllib.request.Request(url)
-        req.add_header("User-Agent", "Mozilla/5.0")
-        req.add_header("Referer", "https://luma.com/")
-        data = json.loads(urllib.request.urlopen(req, timeout=15).read())
-        entries = data.get("entries", [])
-        if not entries: break
-        for entry in entries:
-            ev = entry.get("event", {})
+        data = json.loads(fetch(url))
+        for entry in data.get("entries", []):
+            ev = entry.get("event") or {}
+            place = ev.get("geo_address_info") or {}
+            link = ev.get("url") or ""
             events.append({
-                "name": ev.get("name","?"),
+                "name": ev.get("name", "?"),
                 "start": to_pacific(ev.get("start_at")),
-                "city": (ev.get("geo_address_json",{}) or {}).get("city",""),
-                "cal_id": ev.get("calendar_api_id",""),
-                "url": f"https://lu.ma/{ev.get('url','')}",
+                "place": place.get("city_state") or place.get("address") or "",  # "" = not published
+                "at": ev.get("coordinate"),  # {"latitude", "longitude"}, or None
+                "online": ev.get("location_type") not in ("offline", "unknown", None),  # zoom, meet, ...
+                "free": (entry.get("ticket_info") or {}).get("is_free"),  # None = not known
+                "hosts": [(h.get("name"), h.get("linkedin_handle")) for h in entry.get("hosts") or []],
+                "cal_id": ev.get("calendar_api_id", ""),
+                "url": link if link.startswith("http") else f"https://lu.ma/{link}",
                 "going": entry.get("guest_count", 0)
             })
         cursor = data.get("next_cursor")
@@ -287,24 +293,12 @@ def fetch_calendar(calendar_id):
 
 ### Strategy 0a: Calendar discovery (chain from aggregators)
 
-Start with these aggregator calendars, then chain-discover sub-calendars:
+Start with the known calendars, then fetch every calendar that their events name, until no new one appears:
 
 ```python
-# Step 1: Start with Bond AI (largest Bay Area aggregator)
 SEED_CALENDARS = [
-    "cal-JTdFQadEz0AOxyV",  # Bond AI - San Francisco and Bay Area (130k+ members)
+    "cal-JTdFQadEz0AOxyV",  # Bond AI - San Francisco and Bay Area (largest aggregator, 130k+ members)
 ]
-
-# Step 2: Fetch all sub-calendars referenced in Bond AI events
-bond_events = fetch_calendar("cal-JTdFQadEz0AOxyV")
-sub_calendars = set()
-for e in bond_events:
-    if e['cal_id']: sub_calendars.add(e['cal_id'])
-
-# Step 3: Also check these additional known calendars
-# IMPORTANT: maintain this list — add newly discovered calendars every run.
-# Every time you discover a new calendar from an event page URL, add it here
-# so it's included in future scouts.
 EXTRA_CALENDARS = [
     "cal-8lGTG3I2eA8rS2p",  # HackerSquad (SF Builders Collective)
     "cal-EVJ0XV6EJegxAT7",  # tokens& (SwarmHack)
@@ -317,85 +311,78 @@ EXTRA_CALENDARS = [
     "cal-XJxg98XtByKAGjf",  # Qualcomm / Liquid AI (Edge AI Builders Meetups)
     "cal-KNKJBUE9rLs9fIx",  # MongoDB (.local Build Fest / hackathons, global)
 ]
-sub_calendars.update(EXTRA_CALENDARS)
 
-# Step 4: Fetch ALL calendars, deduplicate by URL
-all_events = {}
-for cid in sub_calendars:
-    for e in fetch_calendar(cid):
-        if e['url'] not in all_events:
-            all_events[e['url']] = e
+# Calendars found by earlier runs on this machine
+FOUND_FILE = Path.home() / "project/luma/calendars.json"
+found = json.loads(FOUND_FILE.read_text()) if FOUND_FILE.exists() else []
+
+all_events, fetched, failed = {}, set(), {}
+
+def chain(calendars):
+    """Fetch the calendars, then the ones their events belong to, until no new id appears."""
+    todo = set(calendars) - fetched
+    while todo:
+        cid = todo.pop()
+        fetched.add(cid)
+        try:
+            events = fetch_calendar(cid)
+        except Exception as exc:  # one broken calendar does not end the run
+            failed[cid] = str(exc)
+            continue
+        for e in events:
+            all_events.setdefault(e["url"], e)
+            if e["cal_id"] and e["cal_id"] not in fetched:
+                todo.add(e["cal_id"])
+
+chain(SEED_CALENDARS + EXTRA_CALENDARS + found)
 ```
-
-**Calendar discovery is iterative**: each new calendar you fetch may reference new `calendar_api_id` values. Chain-discover until no new IDs appear.
 
 ### Strategy 0b: Bay Area + date filtering
 
 ```python
 WINDOW_DAYS = 30  # from current date; use the user's shorter window if they gave one
-BAY_AREA_CITIES = ['san francisco','palo alto','mountain view','menlo park',
-    'sunnyvale','santa clara','san jose','cupertino','berkeley','oakland',
-    'redwood city','south san francisco','foster city','los altos','campbell',
-    'milpitas','fremont','san mateo','burlingame']
+
+# Luma's API is not documented and has renamed the place before; every event then passed as "unknown".
+if not any(e["at"] for e in all_events.values()):
+    raise SystemExit("No event has a coordinate: the API changed or cannot be reached. Look at one raw entry.")
 
 window_start = datetime.now(PACIFIC).strftime('%Y-%m-%d')
 window_end = (datetime.now(PACIFIC) + timedelta(days=WINDOW_DAYS)).strftime('%Y-%m-%d')
 
+def in_bay_area(e):
+    if not e["at"]:
+        return not e["online"]  # place not published: keep it, the detail page may tell
+    return 37.0 <= e["at"]["latitude"] <= 38.6 and -123.1 <= e["at"]["longitude"] <= -121.5
+
 def filter_bay_events():
-    kept = []
-    for e in all_events.values():
-        city = e['city'].lower()
-        in_window = window_start <= e['start'][:10] <= window_end
-        in_bay = any(c in city for c in BAY_AREA_CITIES) or city == ''  # include unknown city
-        if in_window and in_bay:
-            kept.append(e)
-    return kept
+    return [e for e in all_events.values() if window_start <= e['start'][:10] <= window_end and in_bay_area(e)]
 
 bay_events = filter_bay_events()
 ```
 
-### Strategy 0c: URL-based calendar discovery (MUST — catches calendars missed by Bond AI chain)
+### Strategy 0c: URL-based calendar discovery (MUST — catches calendars missed by the chain)
 
-**The Bond AI chain misses many quality calendars** (Reboot, OpenAI Codex meetups, WorkOS Builder Nights, Qualcomm events). Every time you fetch a detail page for an event, extract any new calendar IDs and add them to the fetch list.
+**The chain misses calendars that no known calendar shares an event with.** Event pages name more of them:
 
 ```python
-import re
-
-def extract_calendar_ids_from_page(url):
-    """Fetch a Luma event page and extract all calendar_api_id values."""
-    req = urllib.request.Request(url)
-    req.add_header("User-Agent", "Mozilla/5.0")
-    html = urllib.request.urlopen(req, timeout=15).read().decode()
-    return set(re.findall(r'\bcal-[a-zA-Z0-9]{15}\b', html))
-
-# After Strategy 0a/0b, when you have bay_events, ALSO discover new calendars:
-new_calendars = set()
-# Check every event's detail page for new calendar IDs (sample ~20 top keyword-matching events)
-for e in bay_events[:20]:
+page_ids = set()
+for e in bay_events:
     try:
-        ids = extract_calendar_ids_from_page(e['url'])
-        new_calendars.update(ids)
+        page_ids.update(re.findall(r'\bcal-[a-zA-Z0-9]{15}\b', fetch(e['url'])))
     except Exception:
         pass
-
-# Filter out known non-calendar IDs
-NON_CALENDAR_IDS = {'cal-wrapper', 'cal-upload', 'cal-first'}
-new_calendars -= NON_CALENDAR_IDS
-new_calendars -= sub_calendars  # already have these
-
-# Fetch events from newly discovered calendars
-for cid in new_calendars:
-    for e in fetch_calendar(cid):
-        if e['url'] not in all_events:
-            all_events[e['url']] = e
-
+chain(page_ids)
 bay_events = filter_bay_events()  # the new events pass the same filter
 
-# IMPORTANT: after the run, add new_calendars to EXTRA_CALENDARS in this SKILL.md
-# so they persist for future scouts.
+# MUST: keep the calendars that have a Bay Area event, for future scouts
+new = {e["cal_id"] for e in bay_events if e["cal_id"]} - set(SEED_CALENDARS + EXTRA_CALENDARS)
+FOUND_FILE.parent.mkdir(parents=True, exist_ok=True)
+FOUND_FILE.write_text(json.dumps(sorted(new | set(found)), indent=2) + "\n")
+print(json.dumps(bay_events, ensure_ascii=False, indent=2))
+print(f"{len(fetched)} calendars, {len(all_events)} events, {len(bay_events)} in the window; failed: {failed}")
 ```
 
-**Anti-pattern**: discovering a new calendar but NOT adding it to EXTRA_CALENDARS. Every new calendar found during a scout MUST be persisted to the skill file for future runs.
+Name the failed calendars in the summary. Found calendars go into `~/project/luma/calendars.json`, not into this file: an installed copy of the skill loses its changes at the next update.
 
 ### Strategy 0d: Keyword-match events ALWAYS get detail-fetched
 
@@ -405,7 +392,7 @@ Events without a strong match are detail-fetched too (Strategy 1), after the str
 
 ### Strategy 1: Individual event pages (for speaker detail)
 
-The API gives event metadata but NOT speaker/host names. For each event that passes the date + Bay Area filter, use WebFetch on the event URL to get full description, speaker names, bios, and venue.
+The API gives the hosts (`hosts`: name, LinkedIn handle) and whether it is free, but NOT the description or the speakers. For each event that passes the date + Bay Area filter, use WebFetch on the event URL to get full description, speaker names, bios, and venue.
 
 ## Preference Learning
 
@@ -433,15 +420,15 @@ After each list is generated:
 ## Process
 
 1. Fetch events with the calendar API first (Strategy 0, 0a), filter by Bay Area and date (Strategy 0b), then add newly found calendars and filter again (Strategy 0c) — do NOT limit to the calendars already known
-2. Fetch the event detail page of each candidate to confirm the date, starting with the names that match topic keywords. If the name does not match, check the description against the preferred topics; if none fits, drop the event and only count it in the summary
+2. Reject the events with `free: false` right away (reason: paid). Fetch the event detail page of each other candidate to confirm the date, starting with the names that match topic keywords. If the name does not match, check the description against the preferred topics; if none fits, drop the event and only count it in the summary
 3. Extract date, time, location, description, speakers from the detail page
 4. **For every speaker and host**: run maigret username search, then check LinkedIn/GitHub/Google Scholar
 5. **Apply hard speaker gate**: 牛校 or 大厂 or 知名独角兽VP+ → PASS. Every speaker and host must pass; if one does not → REJECT the event immediately
 6. **Product analysis** (only when a company or product is presented): is this company real tech or an AI wrapper? Check for moat
 7. Apply all remaining filters (timing, cost, topic, culture)
 8. **Classify every event**: Recommended (with speaker credential tag) or Strongly NOT Recommended (with specific rejection reason)
-9. Write dual-list output to `~/project/luma/events-{YYYY}-{MM}.md`
-10. Load `~/project/luma/preferences.json` and apply learning
+9. Load `~/project/luma/preferences.json` and apply learning to the order of the list
+10. Write dual-list output to `~/project/luma/events-{YYYY}-{MM}.md`
 11. Present summary to user, ask for feedback
 12. Record feedback and update preferences
 
