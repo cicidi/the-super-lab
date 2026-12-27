@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 57e07741 -->
+<!-- SDD reader · source .md · git 170a6308 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2988,7 +2988,7 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-O、IMPL-V。</p>
 <p><strong>Verify:</strong> 没有链接指向已删除的摘要网页，也没有指向 wayfinder-import 的路径。</p>
 <a id="impl-i--spec-review-报告机械-must"></a><h3 id="IMPL-I">IMPL-I — spec-review 报告机械 MUST</h3>
-<p><strong>状态：</strong> 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 9 条里 2 条）</p>
+<p><strong>状态：</strong> 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 6 条里 1 条）</p>
 <p><strong>目标：</strong> spec-review 能找出机械 MUST 的违反，并给出修改建议（<a href="decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>步骤：</strong> document-standard 和 test-plan 里关于 review 的部分稳定后，修改 <code>skills/spec-review/SKILL.md</code>。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> 无。</p>
@@ -3628,6 +3628,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>IMPL-I 的状态按放宽后的 TST-H 改写（ARD-DW）</td>
 </tr>
+<tr>
+<td>0.1.3</td>
+<td>2026-12-26</td>
+<td>IMPL-I：跟上 TST-H 最近的结果</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -3815,8 +3820,8 @@ flowchart TD
 <p>结果：通过 2026-12-16</p>
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D">TST-D — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> TST-C 的产出。<strong>通过条件：</strong> 范例通过 TST-B，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
-<p>结果：通过 2026-12-26</p>
-<p>用户 2026-12-26 看过改动概要后认可了改过的版本；改之前的版本是 2026-12-14 认可的。改了什么写在范例的 <code>README.md</code> 里（按 TST-H 的发现改的）。</p>
+<p>结果：未跑：范例 2026-12-26 按用户要求又改过，Python 检查通过，还差人工认可</p>
+<p>用户 2026-12-14 认可过最初的版本，2026-12-26 认可过第一次改正的版本。改了什么写在范例的 <code>README.md</code> 里（按 TST-H 的发现改的）。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E">TST-E — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 TST-C。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
 <p>结果：通过 2026-12-26</p>
@@ -3834,7 +3839,7 @@ flowchart TD
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
 <p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例上报的每一条，由人或 agent 和范例、<code>context.md</code> 对照。</p>
-<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近三轮的 9 条里有 2 条误报</p>
+<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近三轮的 6 条里有 1 条误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <code>context.md</code>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 DSGN-E。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
 <p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
 <table><thead><tr>
@@ -3862,7 +3867,7 @@ flowchart TD
 <td>说双卡没有列进子问题表，其实有一行；用 2026-12-27 才起算的版本号规则查旧的 Change Log</td>
 </tr>
 </tbody></table>
-<p>其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。范例刚由用户认可，所以没有改，记在 tracker #161。</p>
+<p>其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。用户随后让 agent 把这些问题改掉。 改的时候又审了六次，每次三轮，每次之后都改范例，依次报 14、10、4、3、6、6 条。前四次没有误报；第五次有 1 条，又是用版本号规则查旧的 Change Log，这次在标准里写明了哪些表不用加这一列；第六次有 1 条，用讲 parent design 的规则要求一个没有子 feature 的 feature 把术语表放进附录。第六次报的真问题也改了，改完由 agent 通读，没有再审。</p>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算 5 个语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 和 TST-H 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <p>结果：通过 2026-12-26：5/5，作为之后的对照运行</p>
@@ -4739,6 +4744,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>TST-H 的通过条件放宽成「没有误报」（ARD-DW），重跑三次，仍失败；TST-I 重跑，通过；TST-D 由用户认可，通过</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>范例又改过：TST-D 等人认可；TST-H 重跑六次，仍失败（最近三轮 1 条误报）</td>
 </tr>
 </tbody></table>
 </div>
@@ -7870,7 +7880,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>升 MAJOR 时后两段归零，升 MINOR 时 PATCH 归零。一次改动占了几类，按最高的一类升。</li>
 <li>旧的两段号不改，<code>0.5</code> 当作 <code>0.5.0</code>；它的下一行就写三段。</li>
 <li><code>0.y.z</code> 表示还没定稿，这时要求变了也只升 MINOR。<code>state</code> 改成 <code>final</code> 的那次修改记 <code>1.0.0</code>，从此要求变了就升 MAJOR。</li>
-<li>这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 <code>0.1.0</code>（已定稿的记 <code>1.0.0</code>）。frontmatter 的 <code>version</code> 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
+<li>Change Log 的行全都早于 2026-12-27 时，可以没有这一列，下一次修改时再加。这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 <code>0.1.0</code>（已定稿的记 <code>1.0.0</code>）。frontmatter 的 <code>version</code> 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
 <li>检查脚本 <code>change_log</code> 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。</li>
 </ul>
 <p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。</p>
@@ -8564,6 +8574,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 ARD-DN）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-26</td>
+<td>DSGN-E：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>
