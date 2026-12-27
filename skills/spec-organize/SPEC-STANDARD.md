@@ -52,13 +52,13 @@ unresolved items with an owner. `Reversibility` covers undo/return/rollback.
 
 ## impl-plan tasks (MUST)
 
-Each `IMPL-*` has a `**依赖：**` line and a `**挡住：**` line (or `Depends on:` / `Blocks:`), writing 无 when there is none, and a done line (`Verify:` or `完成标准`). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it). High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).
+Each `IMPL-*` has a `**Depends on:**` line and a `**Blocks:**` line, writing `none` when there is none, and a done line (`Verify:`). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it). High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).
 
-The first line under the heading of a new or touched `IMPL-*` is its status: `**状态：** 未开始` / `进行中` / `已完成 <date>（<commit or PR>）`, or `Status: todo` / `in progress` / `done <date> (<commit or PR>)`. Partly done is `进行中：<what is left>`; a task given up is `不做 <date>（<ARD>）` / `dropped <date> (<ARD>)`. Replace an old `现状：` sentence that says the same (ARD-CY).
+The first line under the heading of a new or touched `IMPL-*` is its status: `Status: todo` / `in progress` / `done <date> (<commit or PR>)`. Partly done is `in progress: <what is left>`; a task given up is `dropped <date> (<ARD>)`. Replace an old `现状：` sentence that says the same (ARD-CY).
 
 ## test-plan results (MUST)
 
-A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `结果` / `Result` (an expected outcome gets another heading); a case that is a section of its own has a line `结果：` / `Result:`. The value is `未跑` / `not run`, `通过 <date>` / `pass <date>`, `失败 <date>：<原因>` / `fail <date>: <reason>`, or `不适用：<原因>` / `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `未跑` / `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
+A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
 
 Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ).
 
@@ -67,6 +67,10 @@ Each case names the automated test that runs it, or says it is done by hand and 
 Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
 IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence.
 Every `PRD-*` id must be anchored in at least one design clause (TST-O).
+
+## Keywords (MUST, ARD-DX)
+
+A keyword that a script or a skill reads (a table header, a label at the start of a line, one of its fixed values) is English in everything new or touched; the prose around it may be Chinese. The Chinese forms of old documents stay readable and are not migrated, except the header `Blocking`: `ww lead` reads no other word, so old documents need it too. Not yet covered, because the scripts and skills that read them still use Chinese: the labels of **Research topics**, the `子问题归属` table and the handoff template.
 
 ## Edits to existing prose (MUST)
 
@@ -86,7 +90,7 @@ An undergraduate programmer who reads only this one document must understand it 
 
 ## Open questions (MUST)
 
-One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG), under the header `ID | Question | Answer so far | Owner | Blocking` (ARD-DX). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
 
 The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a `QUES-*` row is blocking, and it reads only the entry file (ARD-DJ).
 
@@ -103,7 +107,7 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 
 Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
 
-Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line `**依赖：** ARD-X、other-feature/ARD-Y`, or 无 (`Depends on:` / none); an older entry may have one. Every id on that line counts as a dependency. When a decision is struck, or its text differs from git HEAD, `decision_deps` names every decision that rests on it, directly or through others, until that decision's own entry records what the human chose: `**依赖复核：** ARD-X <date> 保留：<reason>` (or 改, 作废; `Dependency review: ARD-X <date> keep: <reason>`, change, drop). 作废 also means striking the row. It shows as NICE in `run_spec_checks.py` and as a warning from the `commit-msg` hook, which never stops the commit.
+Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line `**Depends on:** ARD-X, other-feature/ARD-Y`, or `none`; an older entry may have one. Every id on that line counts as a dependency. When a decision is struck, or its text differs from git HEAD, `decision_deps` names every decision that rests on it, directly or through others, until that decision's own entry records what the human chose: `**Dependency review:** ARD-X <date> keep: <reason>` (or `change`, `drop`). `drop` also means striking the row. It shows as NICE in `run_spec_checks.py` and as a warning from the `commit-msg` hook, which never stops the commit.
 
 ## Size (MUST)
 

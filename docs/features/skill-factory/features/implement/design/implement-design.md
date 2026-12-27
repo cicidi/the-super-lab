@@ -99,7 +99,7 @@ flowchart TD
   held{"claim 因为另一个会话<br/>占着这张工单而拦住你吗？"}
   jira[["运行 spec-ticket claim<br/>（Jira 上没有测过）"]]
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
-  mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>进行中（Status: in progress）"]
+  mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>Status: in progress"]
   toBuild(["转到：构建、审查和提交"])
   start --> feature
   feature -->|"是"| askWork
@@ -158,14 +158,14 @@ flowchart TD
 flowchart TD
   start(["开始：收尾（测试通过，<br/>审查完成，工作已经提交）"])
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
-  setDone["把这个 IMPL 任务改成已完成（Status: done），<br/>写上日期和那个 commit 或 PR"]
+  setDone["把这个 IMPL 任务改成 Status: done，<br/>写上日期和那个 commit 或 PR"]
   results["最后一次测试运行之后：写下这次运行<br/>覆盖的每个 TST 用例的结果，失败也写；<br/>没有运行的用例绝不写结果<br/>（auto-tdd 自己跑过的，它已经写了）"]
   changed{"有没有哪个用例，你改了它的行为，<br/>但它还没有重新运行？"}
-  notRun["把它改回未跑（not run），<br/>直到它重新运行"]
+  notRun["把它改回 not run，<br/>直到它重新运行"]
   fails{"有用例现在失败了吗？"}
-  back["把它的任务改回进行中"]
-  column{"表格里没有<br/>结果（Result）这一列吗？"}
-  addCol["加上结果（Result），放在最后一列"]
+  back["把它的任务改回 in progress"]
+  column{"表格里没有<br/>Result 这一列吗？"}
+  addCol["加上 Result，放在最后一列"]
   commitMarks["把写好的标记一起提交，放在<br/>它们所指的那次工作提交之后"]
   hooks{"这是一个装了 SDD git hook 的仓库吗？"}
   line["这次提交要有 Tracker 行；只要它<br/>只改了标记，就不需要 Spec-Review 行，<br/>也不用问要不要审查"]
@@ -392,3 +392,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | — | 2026-12-25 | QUES-E 已定：hook 改读本机 tracker 目录，改动在 cicidi/walter-worker#167 |
 | — | 2026-12-26 | DSGN-K：SKILL.md 给出状态行的原样写法（skill-factory 的 TST-X 第一次跑，写出的格式不对） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | Flow：状态和结果的关键字改用英文（SDD 的 ARD-DX） |

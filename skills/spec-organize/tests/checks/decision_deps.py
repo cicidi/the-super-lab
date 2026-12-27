@@ -1,9 +1,9 @@
 """Decisions that rest on a decision that was struck or changed (ARD-DO).
 
-The appendix entry of an ARD says which decisions it rests on: `**依赖：** ARD-X、other-feature/ARD-Y`,
+The appendix entry of an ARD says which decisions it rests on: `**Depends on:** ARD-X, other-feature/ARD-Y`,
 or 无. When one of those is struck, or differs from the version it is compared with (git HEAD), every
 decision that rests on it, directly or through others, is named until its own entry records what was
-decided: `**依赖复核：** ARD-X 2026-12-28 保留：<reason>`. All findings are reminders (NICE).
+decided: `**Dependency review:** ARD-X 2026-12-28 keep: <reason>`. All findings are reminders (NICE).
 """
 
 from __future__ import annotations
@@ -97,10 +97,10 @@ def dependency_findings(now: dict[Key, Decision], before: dict[Key, Decision]) -
         name = _name(key, one)
         if one.deps is None:
             if not one.struck and one.date >= LINE_FROM:
-                findings.append(Finding("decision_deps", one.path, f"{name} has no dependency line; write **依赖：** with the decisions it rests on, or 无", "nice"))
+                findings.append(Finding("decision_deps", one.path, f"{name} has no dependency line; write **Depends on:** with the decisions it rests on, or none", "nice"))
             continue
         if not one.deps and not re.search(r"无|none", one.deps_text, re.I):
-            findings.append(Finding("decision_deps", one.path, f"{name}: the dependency line names no decision and does not say 无", "nice"))
+            findings.append(Finding("decision_deps", one.path, f"{name}: the dependency line names no decision and does not say none", "nice"))
         for dep in dict.fromkeys(one.deps):
             dependents.setdefault(dep, []).append(key)
             if dep not in now:
@@ -138,8 +138,8 @@ def dependency_findings(now: dict[Key, Decision], before: dict[Key, Decision]) -
         named = "、".join(_short(r, key) for r in roots[key])
         findings.append(Finding(
             "decision_deps", now[key].path,
-            f"{_name(key, now[key])} {'; '.join(reasons)}. Decide 保留, 改 or 作废 and write it in its "
-            f"appendix entry: **依赖复核：** {named} <date> 保留：<reason>", "nice"))
+            f"{_name(key, now[key])} {'; '.join(reasons)}. Decide keep, change or drop and write it in its "
+            f"appendix entry: **Dependency review:** {named} <date> keep: <reason>", "nice"))
     return findings
 
 

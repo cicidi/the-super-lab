@@ -209,18 +209,18 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 ## Open Questions
 
-本表是 spec-driven-development 这个 feature（parent 这一层）唯一的未决问题清单，其他文档链到这里（[ARD-AO](../decision-history/spec-driven-development-decision-history.md#ard-ao)）。「阻塞」表示这个问题不解决，就不能进入下游阶段（[ARD-AG](../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
+本表是 spec-driven-development 这个 feature（parent 这一层）唯一的未决问题清单，其他文档链到这里（[ARD-AO](../decision-history/spec-driven-development-decision-history.md#ard-ao)）。`Blocking` 表示这个问题不解决，就不能进入下游阶段（[ARD-AG](../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
 
-| ID | 问题 | 目前答案 | 负责人 | 阻塞 |
+| ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)，由 TST-BF 检查） | 人决定 | 否 |
-| QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | 否 |
-| QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | 否 |
-| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | 否 |
-| QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | 否 |
-| QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | 否 |
-| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417` 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | 否 |
-| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285` "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | 否 |
+| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)，由 TST-BF 检查） | 人决定 | no |
+| QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | no |
+| QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | no |
+| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | no |
+| QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | no |
+| QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | no |
+| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417` 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | no |
+| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285` "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | no |
 
 ## Reversibility
 
@@ -275,7 +275,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | Evidence Appendix（证据附录） | decision-history 和 report 里的一节，写每条决定或结论的理由和依据 |
 | Traceability（对照表） | test-plan 里的一张表：每条需求由哪些测试用例验证 |
 | 版本号（`MAJOR.MINOR.PATCH`） | Change Log 里 Version 一列的三段号：依次表示要求变了、只增加、意思不变（ARD-DN） |
-| 依赖、依赖复核 | 决定附录里的两行：这条决定靠哪几条决定才成立；那几条变了以后，这一条是保留、改还是作废（ARD-DO） |
+| 依赖（`Depends on`）、依赖复核（`Dependency review`） | 决定附录里的两行：这条决定靠哪几条决定才成立；那几条变了以后，这一条是保留、改还是作废（ARD-DO） |
 | frontmatter | 文档开头两行 `---` 之间的字段，例如 `feature`、`type`、`state` |
 | `raw/` | 每个 feature 下的本地草稿目录，放调研笔记、讨论记录、进度快照。不提交到 git，也不算权威 |
 | INDEX | `docs/INDEX.md`，列出所有文档在哪里的目录页 |
@@ -453,3 +453,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | — | 2026-12-26 | 术语表加「版本号」和「依赖、依赖复核」（ARD-DN、ARD-DO） |
 | — | 2026-12-26 | feature 表和目录加上 spec-checks；术语表加 TST-V 查出的词，例如机械闸门、语料、硬上限 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（ARD-DX） |

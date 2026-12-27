@@ -46,7 +46,7 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 **DSGN-D 脚本从哪里运行。** 检查脚本和建站脚本用 plugin 目录 `tools/` 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 `tools/`（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。仓库没有提交钩子、用户想要时，skill 告诉用户 `enable_commit_hook.sh` 这条命令，不自己运行。
 
-**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 DSGN-E、DSGN-J；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行「依赖」；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。
+**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 DSGN-E、DSGN-J；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 `Depends on:`；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。
 
 ## Flow
 
@@ -337,14 +337,14 @@ flowchart TD
   noard["不加 ARD"]
   askh[/"问人"/]
   told(["结束：按人说的继续"])
-  row["在 Log 的最上面加一行新的 ARD，并在<br/>Evidence Appendix 里加一条，<br/>写明理由、被否决的选项<br/>和一行「依赖」"]
+  row["在 Log 的最上面加一行新的 ARD，并在<br/>Evidence Appendix 里加一条，<br/>写明理由、被否决的选项<br/>和一行 Depends on"]
   rel{"新的 ARD 改动了旧的某一条吗？"}
   strike["Supersede（取代）：划掉旧的那一行，链接到<br/>新的（划线只用在这里，以及研究类的<br/>judgment-log 和 evidence 文件里）"]
   sent["不划掉：新的 ARD 指明是哪一句，<br/>旧的 appendix 条目加一行<br/>「后来的修改」"]
   runc[["run_spec_checks.py：看 decision_deps<br/>点名了哪些决定"]]
   dep{"点名了依赖它的决定吗？"}
   askd[/"逐条问人：保留、改还是作废"/]
-  recd["在那一条的附录里记一行「依赖复核」"]
+  recd["在那一条的附录里记一行 Dependency review"]
   other(["转到：By type：impl-plan、test-plan 和 any"])
   done(["结束"])
   start --> type
@@ -386,20 +386,20 @@ flowchart TD
 flowchart TD
   start(["开始：By type：impl-plan、test-plan 和 any"])
   type{"哪一种类型？"}
-  impl["impl-plan：每个 IMPL 有一行「依赖」、<br/>一行「挡住」和一行完成条件；<br/>A 挡住 B，B 就依赖 A"]
+  impl["impl-plan：每个 IMPL 有一行 Depends on、<br/>一行 Blocks 和一行 Verify；<br/>A 挡住 B，B 就依赖 A"]
   nonedep{"它不依赖任何东西，<br/>或者不挡住任何东西吗？"}
-  wu["在那一行写「无」"]
+  wu["在那一行写 none"]
   order["先做读的一侧，再做写的一侧"]
   live{"有另一个团队或服务负责的接口<br/>还没有上线吗？"}
   mock["用 mock 代替它"]
   built{"这个任务已经做完了吗？"}
-  donest["状态行：「已完成」，带上日期<br/>和 commit 或 PR"]
-  todo["任务以这一行开头：<br/>「状态：未开始」（Status: todo）"]
+  donest["状态行：Status: done，带上日期<br/>和 commit 或 PR"]
+  todo["任务以这一行开头：<br/>Status: todo"]
   test["test-plan：TST 用例；执行顺序；通过门槛；<br/>一张列出每个 PRD id 的 Traceability 表；<br/>它和代码在同一个 PR 里改"]
   auto{"有自动化测试跑这个用例吗？"}
   nameT["用例写明是哪个自动化测试"]
   hand["用例写明是手工做（by hand），并给出步骤"]
-  result["它的「结果」（Result）一开始写<br/>「未跑」（not run）"]
+  result["它的 Result 一开始写<br/>not run"]
   any{"any 类型：已有的一句话里<br/>改的是什么？"}
   typo["错别字可以直接改"]
   rule["写现在的规则，并链接到<br/>改动它的那条 ARD"]
@@ -676,3 +676,4 @@ flowchart TD
 | — | 2026-12-26 | 第 4 步写明输入互相冲突时怎么做（SDD 的 PRD-F）；起因是 SDD 的 TST-F 有两种输入没通过 |
 | — | 2026-12-26 | 第 4 步补一句：几个人仍不一致时，某个人的确认不等于用户的决定；TST-F 的「家人意见不一」重跑三次都在 ARD 里替用户选了 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | Flow：按类型那张图里的关键字改用英文（SDD 的 ARD-DX） |

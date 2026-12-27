@@ -115,6 +115,7 @@
 <p><strong id="PRD-AA"><a id="prd-aa"></a><a class="id-ref" href="#PRD-AA">PRD-AA</a></strong>：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 <code>MAJOR.MINOR.PATCH</code>，让人从号码看出：照旧版做出来的东西还符不符合。升号规则见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。</p>
 <p><strong id="PRD-AB"><a id="prd-ab"></a><a class="id-ref" href="#PRD-AB">PRD-AB</a></strong>：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（<a href="../decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。</p>
 <p><strong id="PRD-AC"><a id="prd-ac"></a><a class="id-ref" href="#PRD-AC">PRD-AC</a></strong>：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。</p>
+<p><strong id="PRD-AD"><a id="prd-ad"></a><a class="id-ref" href="#PRD-AD">PRD-AD</a></strong>：spec 和 skill 里被脚本或 skill 读取的关键字，新写和改到的都用英文，免得有的工具读不懂；例外见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录。</li>
@@ -340,6 +341,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#PRD-AD">PRD-AD</a>：关键字用英文（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

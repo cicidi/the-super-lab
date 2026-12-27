@@ -19,8 +19,8 @@ _RESULT_FORM = re.compile(
     rf"(?:未跑|not run)(?:$|[\s：:。,，(（])|(?:通过|pass) {_DATE}"
     rf"|(?:失败|fail) {_DATE}\s*[：:]\s*\S|(?:不适用|n/a)\s*[：:]\s*\S")
 _FENCE = re.compile(r"(?ms)^(```|~~~).*?^\1[^\n]*$")
-_STATUS_HINT = "未开始/todo, 进行中/in progress, 已完成/done <date> (<commit or PR>), 不做/dropped <date> (<ARD>)"
-_RESULT_HINT = "未跑/not run, 通过/pass <date>, 失败/fail <date>: <reason>, 不适用/n/a: <reason>"
+_STATUS_HINT = "todo, in progress, done <date> (<commit or PR>), dropped <date> (<ARD>)"
+_RESULT_HINT = "not run, pass <date>, fail <date>: <reason>, n/a: <reason>"
 
 
 def _sections(text: str, prefix: str):

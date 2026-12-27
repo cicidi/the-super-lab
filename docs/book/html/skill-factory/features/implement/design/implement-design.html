@@ -77,7 +77,7 @@ flowchart TD
   held{&quot;claim 因为另一个会话&lt;br/&gt;占着这张工单而拦住你吗？&quot;}
   jira[[&quot;运行 spec-ticket claim&lt;br/&gt;（Jira 上没有测过）&quot;]]
   plan{&quot;这个 feature 在 docs/features 下&lt;br/&gt;有 impl-plan 吗？&quot;}
-  mark[&quot;一个任务第一次编辑之前：用 Edit 工具&lt;br/&gt;把它的 IMPL 条目的状态行改成&lt;br/&gt;进行中（Status: in progress）&quot;]
+  mark[&quot;一个任务第一次编辑之前：用 Edit 工具&lt;br/&gt;把它的 IMPL 条目的状态行改成&lt;br/&gt;Status: in progress&quot;]
   toBuild([&quot;转到：构建、审查和提交&quot;])
   start --&gt; feature
   feature --&gt;|&quot;是&quot;| askWork
@@ -128,14 +128,14 @@ flowchart TD
 flowchart TD
   start([&quot;开始：收尾（测试通过，&lt;br/&gt;审查完成，工作已经提交）&quot;])
   plan{&quot;这个 feature 在 docs/features 下&lt;br/&gt;有 impl-plan 吗？&quot;}
-  setDone[&quot;把这个 IMPL 任务改成已完成（Status: done），&lt;br/&gt;写上日期和那个 commit 或 PR&quot;]
+  setDone[&quot;把这个 IMPL 任务改成 Status: done，&lt;br/&gt;写上日期和那个 commit 或 PR&quot;]
   results[&quot;最后一次测试运行之后：写下这次运行&lt;br/&gt;覆盖的每个 TST 用例的结果，失败也写；&lt;br/&gt;没有运行的用例绝不写结果&lt;br/&gt;（auto-tdd 自己跑过的，它已经写了）&quot;]
   changed{&quot;有没有哪个用例，你改了它的行为，&lt;br/&gt;但它还没有重新运行？&quot;}
-  notRun[&quot;把它改回未跑（not run），&lt;br/&gt;直到它重新运行&quot;]
+  notRun[&quot;把它改回 not run，&lt;br/&gt;直到它重新运行&quot;]
   fails{&quot;有用例现在失败了吗？&quot;}
-  back[&quot;把它的任务改回进行中&quot;]
-  column{&quot;表格里没有&lt;br/&gt;结果（Result）这一列吗？&quot;}
-  addCol[&quot;加上结果（Result），放在最后一列&quot;]
+  back[&quot;把它的任务改回 in progress&quot;]
+  column{&quot;表格里没有&lt;br/&gt;Result 这一列吗？&quot;}
+  addCol[&quot;加上 Result，放在最后一列&quot;]
   commitMarks[&quot;把写好的标记一起提交，放在&lt;br/&gt;它们所指的那次工作提交之后&quot;]
   hooks{&quot;这是一个装了 SDD git hook 的仓库吗？&quot;}
   line[&quot;这次提交要有 Tracker 行；只要它&lt;br/&gt;只改了标记，就不需要 Spec-Review 行，&lt;br/&gt;也不用问要不要审查&quot;]
@@ -447,6 +447,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>Flow：状态和结果的关键字改用英文（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

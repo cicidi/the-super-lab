@@ -67,7 +67,7 @@
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 标准不写在 skill 里。</strong> 路径、章节、编号和行数的规则在三份标准文件里：<code>SPEC-STANDARD.md</code>、<a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>。skill 只说什么时候读、怎么用（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-E">PRD-E</a>）。提交说明里的 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行由 git 钩子查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-B">PRD-B</a>）。单次修改的大小没有自动检查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-C">PRD-C</a>），SDD 按它的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-I">PRD-I</a> 标为 <code>Unverified</code>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 脚本从哪里运行。</strong> 检查脚本和建站脚本用 plugin 目录 <code>tools/</code> 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 <code>tools/</code>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。仓库没有提交钩子、用户想要时，skill 告诉用户 <code>enable_commit_hook.sh</code> 这条命令，不自己运行。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行「依赖」；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 <code>Depends on:</code>；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -331,14 +331,14 @@ flowchart TD
   noard[&quot;不加 ARD&quot;]
   askh[/&quot;问人&quot;/]
   told([&quot;结束：按人说的继续&quot;])
-  row[&quot;在 Log 的最上面加一行新的 ARD，并在&lt;br/&gt;Evidence Appendix 里加一条，&lt;br/&gt;写明理由、被否决的选项&lt;br/&gt;和一行「依赖」&quot;]
+  row[&quot;在 Log 的最上面加一行新的 ARD，并在&lt;br/&gt;Evidence Appendix 里加一条，&lt;br/&gt;写明理由、被否决的选项&lt;br/&gt;和一行 Depends on&quot;]
   rel{&quot;新的 ARD 改动了旧的某一条吗？&quot;}
   strike[&quot;Supersede（取代）：划掉旧的那一行，链接到&lt;br/&gt;新的（划线只用在这里，以及研究类的&lt;br/&gt;judgment-log 和 evidence 文件里）&quot;]
   sent[&quot;不划掉：新的 ARD 指明是哪一句，&lt;br/&gt;旧的 appendix 条目加一行&lt;br/&gt;「后来的修改」&quot;]
   runc[[&quot;run_spec_checks.py：看 decision_deps&lt;br/&gt;点名了哪些决定&quot;]]
   dep{&quot;点名了依赖它的决定吗？&quot;}
   askd[/&quot;逐条问人：保留、改还是作废&quot;/]
-  recd[&quot;在那一条的附录里记一行「依赖复核」&quot;]
+  recd[&quot;在那一条的附录里记一行 Dependency review&quot;]
   other([&quot;转到：By type：impl-plan、test-plan 和 any&quot;])
   done([&quot;结束&quot;])
   start --&gt; type
@@ -376,20 +376,20 @@ flowchart TD
 flowchart TD
   start([&quot;开始：By type：impl-plan、test-plan 和 any&quot;])
   type{&quot;哪一种类型？&quot;}
-  impl[&quot;impl-plan：每个 IMPL 有一行「依赖」、&lt;br/&gt;一行「挡住」和一行完成条件；&lt;br/&gt;A 挡住 B，B 就依赖 A&quot;]
+  impl[&quot;impl-plan：每个 IMPL 有一行 Depends on、&lt;br/&gt;一行 Blocks 和一行 Verify；&lt;br/&gt;A 挡住 B，B 就依赖 A&quot;]
   nonedep{&quot;它不依赖任何东西，&lt;br/&gt;或者不挡住任何东西吗？&quot;}
-  wu[&quot;在那一行写「无」&quot;]
+  wu[&quot;在那一行写 none&quot;]
   order[&quot;先做读的一侧，再做写的一侧&quot;]
   live{&quot;有另一个团队或服务负责的接口&lt;br/&gt;还没有上线吗？&quot;}
   mock[&quot;用 mock 代替它&quot;]
   built{&quot;这个任务已经做完了吗？&quot;}
-  donest[&quot;状态行：「已完成」，带上日期&lt;br/&gt;和 commit 或 PR&quot;]
-  todo[&quot;任务以这一行开头：&lt;br/&gt;「状态：未开始」（Status: todo）&quot;]
+  donest[&quot;状态行：Status: done，带上日期&lt;br/&gt;和 commit 或 PR&quot;]
+  todo[&quot;任务以这一行开头：&lt;br/&gt;Status: todo&quot;]
   test[&quot;test-plan：TST 用例；执行顺序；通过门槛；&lt;br/&gt;一张列出每个 PRD id 的 Traceability 表；&lt;br/&gt;它和代码在同一个 PR 里改&quot;]
   auto{&quot;有自动化测试跑这个用例吗？&quot;}
   nameT[&quot;用例写明是哪个自动化测试&quot;]
   hand[&quot;用例写明是手工做（by hand），并给出步骤&quot;]
-  result[&quot;它的「结果」（Result）一开始写&lt;br/&gt;「未跑」（not run）&quot;]
+  result[&quot;它的 Result 一开始写&lt;br/&gt;not run&quot;]
   any{&quot;any 类型：已有的一句话里&lt;br/&gt;改的是什么？&quot;}
   typo[&quot;错别字可以直接改&quot;]
   rule[&quot;写现在的规则，并链接到&lt;br/&gt;改动它的那条 ARD&quot;]
@@ -652,6 +652,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>Flow：按类型那张图里的关键字改用英文（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
