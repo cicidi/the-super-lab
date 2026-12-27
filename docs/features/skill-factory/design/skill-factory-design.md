@@ -28,12 +28,12 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 
 好用的做法散落在各个项目和对话里，每次都要重新解释给 AI 听。
 用户想把它们收成一份份 skill，放在一个地方：自己写的、从别人那里导入的、只给自己用的（2026-06-10，会话 ses_14b5b4b7）。
-只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复、会互相引用到不存在的名字，装好的副本也会和源文件不一样。
+只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复，彼此的引用会指向不存在的名字，装好的副本也会和源文件不一样。
 
 ## Solution
 
 用一个 git 仓库做唯一的源头。
-创建、修改、导入都走同一个 `skill`；每次改动由脚本检查；walter-worker 再把它们装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
+创建、修改、导入都走同一个 `skill`。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。
 
 ## User Stories
@@ -91,19 +91,19 @@ flowchart LR
 | 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
 
 前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 DSGN-X 和 DSGN-Y。
-GitHub 上的 master 分支有保护，第 3 道不过就不能合并（[spec-checks 的 ARD-F](../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.md#ard-f)）。
+GitHub 上的 master 分支有保护，第 3 道检查不通过就不能合并（[spec-checks 的 ARD-F](../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.md#ard-f)）。
 
 **DSGN-BA spec 放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
-每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
-图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（PRD-X、QUES-K）。现在已经没有这个标记，由 test-plan 的 TST-Y 查。
-`spec-write` 和 `spec-review` 也在这里各有 spec，它们守的标准和决定归 SDD（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的 spec 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
+每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，等到第一次在这里修改之前再补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在，以及它指向的文件有没有 Flow 一节。
+图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（PRD-X、QUES-K）。现在图里已经没有这个标记，这一点由 test-plan 的 TST-Y 检查。
+`spec-write` 和 `spec-review` 也在这里各有 spec，它们遵守的标准和决定归 SDD 管（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的 spec 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
 **DSGN-BB 出处和许可。**
-本仓库用 MIT 许可。导入的 skill 放在 `import-skills/`，每个带原作者的 `LICENSE`，在 `metadata` 里写 `source_author` 和带提交号的 `source_url`（ARD-G）。
+本仓库用 MIT 许可。导入的 skill 放在 `import-skills/`，每个都带着原作者的 `LICENSE`，并在 `metadata` 里写明 `source_author` 和带提交号的 `source_url`（ARD-G）。
 每周检查一次原仓库有没有变，怎么更新见 [skill-builder 的 DSGN-F](../features/skill-builder/design/skill-builder-design.md)。
-内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 `skills/research/INTERVIEW.md`。
+如果内容经过合并改写，还要在文件里带上原作者的版权行和许可声明，例如 `skills/research/INTERVIEW.md`。
 README 把导入的 skill 列在单独一张表里，[导入清单](../../../book/imported-skills.md)写明每个 skill 的来历。
 
 ### 每条需求落在哪里
@@ -140,7 +140,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 **DSGN-BC 个人信息。**
 仓库是公开的，`personal-skills/` 也在里面，所以任何人都读得到。
 个人资料（姓名、联系方式）放在本机的 `~/.person_info.md`，现在只有 `luma-event-scout` 会读它。密钥用环境变量。
-只在某一台机器上成立的路径也不写进 skill（PRD-G）。例如 `import-media` 的照片盘位置，放在环境变量或 `~/.config/import-media/env` 里。
+只在某一台机器上成立的路径也不写进 skill（PRD-G）。例如 `import-media` 用到的照片盘位置，就放在环境变量或 `~/.config/import-media/env` 里。
 现在没有脚本检查 skill 里有没有混进个人信息。
 
 ## Testing Decisions
@@ -154,7 +154,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Further Notes
 
-旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 `skills/spec-review/SKILL.md` 里；devil-advocate 2026-12-26 恢复，有[自己的 spec](../features/devil-advocate/design/devil-advocate-design.md)（ARD-N）。旧全文怎么找见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
+旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 `skills/spec-review/SKILL.md` 里；devil-advocate 2026-12-26 恢复，有[自己的 spec](../features/devil-advocate/design/devil-advocate-design.md)（ARD-N）。怎么找到旧全文，见 [ARD-F](../decision-history/skill-factory-decision-history.md#ard-f)。
 2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 [ARD-A](../decision-history/skill-factory-decision-history.md#ard-a)。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。
 本仓库以前叫 `skill-factory`，2026-08-02 改名 `the-super-lab`（提交 `3aa4987`），所以 feature 名和仓库名不同。
 
@@ -164,7 +164,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 |---|---|---|
 | 控制长度，还是保证内容完整 | 内容完整优先，长度只作提醒 | 为了压行数删掉必要的说明，会让 skill 变差 |
 | 扁平还是多层目录 | 扁平：`skills/<name>/SKILL.md` | 两种都能用，扁平的路径更短、更不容易乱 |
-| 导入时遇到不清楚的地方 | 一次只问一个问题 | 用户明确要求，减少打断，又保证关键处问到 |
+| 导入时遇到不清楚的地方 | 一次只问一个问题 | 用户明确要求；这样既减少打断，又保证关键的地方会问到 |
 | 很多小 skill，还是少数合并的入口 | 合并（ARD-A） | 入口少，用户和 agent 都更容易选对 |
 | 用插件市场安装，还是用安装脚本 | Claude Code 用 plugin（ARD-I），另外两个工具用脚本（ARD-D） | 只有 plugin 能给名字加前缀；另外两个工具没有 plugin |
 | 单独的导入目录，还是和自写的放一起 | 单独的 `import-skills/`（ARD-G，取代 ARD-B） | 别人的作品单独放，守住版权；在 Claude Code 里它是单独的一个包（ARD-I） |
@@ -173,7 +173,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 ## Drawbacks
 
 - 改完一个 skill 要经过合并和重装，三个工具才看得到，中间会有一段时间源文件和副本不一样。
-- 分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，2026-11 到 12 月已经发生过。
+- 分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，这种情况在 2026-11 到 12 月已经发生过。
 - 检查只看格式，一个格式正确但没有用的 skill 也能通过。
 - 反复出现的其他问题见分篇的 [共性问题](skill-factory-design-skill-catalog.md#共性问题)。
 
@@ -185,7 +185,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
 | 从落后的分支安装，装回旧版本 | plugin 和脚本都只取 GitHub 上的 master，不看本机检出的分支（分篇的 DSGN-AA） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
-| 导入的包和原作者自己发布的 plugin 同名，都叫 `mattpocock-skills` | 同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名按分篇的 DSGN-BI |
+| 导入的包和原作者自己发布的 plugin 同名，都叫 `mattpocock-skills` | 同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名时，按分篇的 DSGN-BI 做 |
 | 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
 
 ## 子问题归属
@@ -211,14 +211,14 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留数字，出处仍是 UNKNOWN；它们是愿望，不当验收条件 | cicidi | no |
 | QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：去掉 150 行限制；skill 里的 Quality Gates 是给 AI 看的清单，能挡住提交的只有 `tools/check_skills.py` 和 CI | cicidi | no |
 | QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不做；需要时由用户说要收哪个 skill | cicidi | no |
-| QUES-F | SDD 以外的 skill 要不要有自动测试？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；带脚本的 skill 改脚本时要实际跑一次 | cicidi | no |
+| QUES-F | SDD 以外的 skill 要不要有自动测试？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；如果 skill 带脚本，改脚本时要实际跑一次 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
 | QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
 | QUES-I | design 的 Flow 一节（ARD-J）的图写的步骤比正文多，一张图的节点也超过 9 个。SDD 的插图规则要求图里的事实正文都要写，这一节要不要照办？ | 已定：不用。用户 2026-12-25：「Flow 只有图就行」。这一节里图就是正文（spec-driven-development 的 ARD-DI） | cicidi | no |
 | QUES-J | 用户说的「spec imprt 不用写spec」，agent 读成：用 `/skill-builder import` 导入别人的 skill 时不写 spec。读得对吗？ | 已定：读得对。用户 2026-12-25 确认：导入时不写 spec，以后用 `/skill-builder edit` 修改时才写（ARD-J） | cicidi | no |
 | QUES-K | Flow 一节的图里标「没有写」的分支，是 skill 没有说明的地方。要不要逐条补上？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：全部补上。用户 2026-12-25 先说只补每天用的几个，后来又说「还有那些没做完的 一口气干完 别再问我了」 | AI 查完人决定 | no |
 | QUES-L | 用户不经 wayfinder、直接用 research 的访谈方法时，访谈得出的结论下一步交给哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`INTERVIEW.md` 不点名下一个 skill；用户选择写进 spec 时，由 spec-ingest 接。原来是 discovery-research 的 QUES-E（ARD-M） | cicidi | no |
-| QUES-M | 写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：走 implement，它把写代码转给 auto-tdd，因为只有 implement 写了认领工单、标完成和改任务状态这几步。原来是 downstream-delivery 的 QUES-A（ARD-M） | cicidi | no |
+| QUES-M | 写代码这最后一步，是从 spec-ticket 进 implement，还是直接进 auto-tdd？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：走 implement，它把写代码这一步转给 auto-tdd，因为只有 implement 写了认领工单、标完成和改任务状态这几步。原来是 downstream-delivery 的 QUES-A（ARD-M） | cicidi | no |
 | QUES-N | 不经 wayfinder 的交付，PR 合并以后由谁运行 spec-publish？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：由做完合并的那个会话运行，用户也可以自己叫。原来是 downstream-delivery 的 QUES-G（ARD-M） | cicidi | no |
 
 分篇和子 feature 自己的问题记在它们各自的文档里。
@@ -226,7 +226,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 ## Reversibility
 
 所有 skill 和文档都在 git 里，用 `git revert` 就能撤回。
-已经装到本机的副本不会跟着变，要更新安装（分篇的 DSGN-AC）。plugin 和脚本默认都取 GitHub 上的 master。
+已经装到本机的副本不会跟着变，要更新安装才会变（分篇的 DSGN-AC）。plugin 和脚本默认都取 GitHub 上的 master。
 
 ## Change Log
 
@@ -254,3 +254,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.2.0 | 2026-12-26 | 新写的 skill，Flow 一节只画分支多的步骤（SDD 的 ARD-DY） |
 | 0.2.1 | 2026-12-27 | DSGN-BB：每周检查导入的 skill 的来源 |
 | 0.3.0 | 2026-12-27 | Flow 一节恢复成每个 skill 都画全（SDD 的 ARD-EE） |
+| 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

@@ -777,8 +777,8 @@
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <a id="ard-o"></a>
 <h4 id="ARD-O"><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
-<p><strong>决策。</strong> 用户 2026-12-26 要求检查每个 skill 有没有价值、能不能合并、有没有旧的或错的内容，并说「致命问题直接改,不致命的,保留」（会话 24324874）。致命指照着做会失败、写错地方、丢失或泄露数据。</p>
-<p><strong>改了八处。</strong> 每处的 spec 同时改了。</p>
+<p><strong>决策。</strong> 用户 2026-12-26 要求检查每个 skill 有没有价值、能不能合并、有没有旧的或错的内容，并说「致命问题直接改,不致命的,保留」（会话 24324874）。这里的致命问题，是指照着做会失败、会写错地方，或者会丢失、泄露数据。</p>
+<p><strong>改了八处。</strong> 每一处的 spec 也同时改了。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>skill</th>
 <th>原来的问题</th>
@@ -816,18 +816,18 @@
 <td>示例代码先用后定义，并且把 UTC 当成本地时间</td>
 </tr>
 </tbody></table></div>
-<p><strong>移除 <code>skills/english-grammar-fix/</code>。</strong> 用同一段埋了错误的英文各试一次：没有读它的 agent 把语法错误全改对了，也没有动函数名和口语；读了它的 agent 留下一处没改，只列成建议。提交信息的格式另有 commit skill 管。没有别的 skill、工具或测试依赖它，2026-10-30 以来的对话记录里也没有调用过。要找回它，用 <code>git show f92098be:skills/english-grammar-fix/SKILL.md</code>。</p>
-<p><strong>合并。</strong> spec-pipeline 可以并进 spec-organize，但有三个工具写死了它的名字，好处不大，这次不做。其余重叠的几对分工清楚，不合并。</p>
+<p><strong>移除 <code>skills/english-grammar-fix/</code>。</strong> 拿同一段埋了错误的英文，让读了和没有读这个 skill 的 agent 各试一次：没有读它的 agent 把语法错误全改对了，也没有动函数名和口语；读了它的 agent 留下一处没改，只把这一处列成建议。提交信息的格式另有 commit skill 管。没有别的 skill、工具或测试依赖它，2026-10-30 以来的对话记录里也没有调用过。要找回它，用 <code>git show f92098be:skills/english-grammar-fix/SKILL.md</code>。</p>
+<p><strong>合并。</strong> spec-pipeline 可以并进 spec-organize，但有三个工具写死了它的名字，合并的好处不大，这次不做。其余重叠的几对分工清楚，不合并。</p>
 <a id="ard-n"></a>
 <h4 id="ARD-N"><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
-<p><strong>决策。</strong> 恢复 <code>skills/devil-advocate/</code>，spec 在 <a href="../features/devil-advocate/design/devil-advocate-design.html">features/devil-advocate/</a>。它改掉 <a href="#ard-a">ARD-A</a> 合并表里 devil-advocate 那一项；contrarian-review 和 work-review 仍在 spec-review 里。</p>
+<p><strong>决策。</strong> 恢复 <code>skills/devil-advocate/</code>，spec 在 <a href="../features/devil-advocate/design/devil-advocate-design.html">features/devil-advocate/</a>。本条改掉 <a href="#ard-a">ARD-A</a> 合并表里 devil-advocate 那一项；contrarian-review 和 work-review 仍在 spec-review 里。</p>
 <p><strong>原因。</strong> 用户 2026-12-26 的原话是「把devil-advoocate 弄回來. 但是一個skill 還有他的spec」（会话 24324874）。合并以后没有专门的正方，也没有 skill 负责挑战调查结论。</p>
-<p><strong>旧决策。</strong> 第 0116、0118、0119 条的内容由本条重新采用；第 0120 条的触发词只有「devil advocate」和「杠精」归它，「adversarial review」仍归 spec-review；第 0117 条（输出位置）没有恢复，见 <a href="../features/devil-advocate/decision-history/devil-advocate-decision-history.html#ard-b">devil-advocate 的 ARD-B</a>。</p>
+<p><strong>旧决策。</strong> 第 0116、0118、0119 条的内容由本条重新采用；第 0120 条的触发词里，只有「devil advocate」和「杠精」归它，「adversarial review」仍归 spec-review；第 0117 条（输出位置）没有恢复，见 <a href="../features/devil-advocate/decision-history/devil-advocate-decision-history.html#ard-b">devil-advocate 的 ARD-B</a>。</p>
 <a id="ard-m"></a>
 <h4 id="ARD-M"><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p><strong>决策。</strong> 删除 <code>docs/features/discovery-research/</code> 和 <code>docs/features/downstream-delivery/</code>。两篇 skill 链搬成本 feature 的分篇：<a href="../design/skill-factory-design-chain-before-spec.html">写 spec 之前</a>和<a href="../design/skill-factory-design-chain-delivery.html">从 spec 到代码</a>。<code>spec-write</code> 和 <code>spec-review</code> 在 <code>features/</code> 下各有一份 spec。quality-automation 的去向见 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dl">SDD 的 ARD-DL</a>。</p>
 <p><strong>原因。</strong> 用户 2026-12-25 在会话 bec6e8cd 里问 discovery-research 是不是一个 skill，并要求「每一个skill单独一个spec」。它不是 skill：它和 downstream-delivery 都只描述一组 skill 怎么交接，那些 skill 在这里已经各有 spec。用户看过整理方案以后说：「可以，按这张表做，两个目录都删掉」。这推翻了 spec-ingest 的 <a class="id-ref" href="../features/spec-ingest/decision-history/spec-ingest-decision-history.html#ARD-N">ARD-N</a>（原地改写，不删除），也推翻了 agent 当天定下的「留着」。</p>
-<p><strong>搬走的和没搬的。</strong> 两条链、还有用的已定问题（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-L">QUES-L</a> 到 <a class="id-ref" href="../design/skill-factory-design.html#QUES-N">QUES-N</a>）和没跑过的手工用例（test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-T">TST-T</a> 到 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-X">TST-X</a>）搬过来了。两份 PRD 和实现计划没有搬：需求由各 skill 自己的 PRD 写着，任务都已完成。 下面这些也没有搬，因为它们只说那两个 feature 自己：两边的 <a class="id-ref" href="#ARD-A">ARD-A</a>（记下缺哪些章节）、<a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a> 和 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-B">DSGN-B</a>（旧入口 design 的位置和依赖）、discovery-research 的 QUES-A 到 QUES-D、downstream-delivery 的 QUES-B 到 QUES-F、QUES-H、QUES-I，以及已经通过的用例（discovery-research 的 TST-A 到 TST-D，downstream-delivery 的 TST-A、TST-B）。 <a href="#ard-j">ARD-J</a> 里「共用一套 spec 的 skill 指向那一套」一句，对 spec-write 和 spec-review 不再适用。旧全文用 <code>git show 06a8bdb4:docs/features/&lt;旧目录&gt;/</code> 加文件路径来找。</p>
+<p><strong>搬走的和没搬的。</strong> 两条链、还有用的已定问题（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-L">QUES-L</a> 到 <a class="id-ref" href="../design/skill-factory-design.html#QUES-N">QUES-N</a>）和没跑过的手工用例（test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-T">TST-T</a> 到 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-X">TST-X</a>）搬过来了。两份 PRD 和实现计划没有搬：需求写在各 skill 自己的 PRD 里，任务都已完成。 下面这些也没有搬，因为它们只说那两个 feature 自己：两边的 <a class="id-ref" href="#ARD-A">ARD-A</a>（记下缺哪些章节）、<a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a> 和 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-B">DSGN-B</a>（旧入口 design 的位置和依赖）、discovery-research 的 QUES-A 到 QUES-D、downstream-delivery 的 QUES-B 到 QUES-F、QUES-H、QUES-I，以及已经通过的用例（discovery-research 的 TST-A 到 TST-D，downstream-delivery 的 TST-A、TST-B）。 <a href="#ard-j">ARD-J</a> 里「共用一套 spec 的 skill 指向那一套」一句，对 spec-write 和 spec-review 不再适用。旧全文用 <code>git show 06a8bdb4:docs/features/&lt;旧目录&gt;/</code> 加文件路径来找。</p>
 <p><strong>编号对照。</strong> 别的文档和旧提交里的旧编号这样对应：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>旧编号</th>
@@ -862,7 +862,7 @@
 <td><a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-V">TST-V</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-W">TST-W</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-X">TST-X</a></td>
 </tr>
 </tbody></table></div>
-<p><strong>两条链跟着做的决定。</strong> 它们不是这里定的，各记在下面的地方：</p>
+<p><strong>两条链跟着做的决定。</strong> 这些决定不是在这里定的，分别记在下面的地方：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>哪一件事</th>
 <th>记在哪里</th>
@@ -961,23 +961,23 @@
 <p><strong>否决的方案。</strong> 拆成 <code>skill-builder-create</code>、<code>skill-builder-edit</code>、<code>skill-builder-import</code>、<code>skill-builder-list</code> 四个 skill：agent 问了用户，用户选了「一个 skill，四种用法」。</p>
 <a id="ard-j"></a>
 <h4 id="ARD-J"><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
-<p><strong>决策。</strong> 在这里写的每个 skill 都有一份 SDD spec；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套 spec 的 skill（SDD 那几个）指向那一套，完全没有 spec 的才新建。 流程图画在 spec 的 design 那一个文件里，放在 Flow 一节，用中文。<code>SKILL.md</code> 里写一行说明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>。导入别人的 skill 时不写 spec。</p>
+<p><strong>决策。</strong> 在这里写的每个 skill 都有一份 SDD spec；导入的 skill 可以先没有，第一次在这里修改前补上。共用一套 spec 的 skill（SDD 那几个）都指向那一套，完全没有 spec 的 skill 才新建一份。 流程图画在 spec 的 design 那一个文件里，放在 Flow 一节，用中文。<code>SKILL.md</code> 里写一行说明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>。导入别人的 skill 时不写 spec。</p>
 <p><strong>后来的修改。</strong> spec-write 和 spec-review 不再共用 SDD 那一套，各有一份 spec（<a href="#ard-m">ARD-M</a>）。SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a> 曾让新写的 skill 少画流程图，SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a> 已撤回，本条照旧。</p>
-<p><strong>原因。</strong> 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建也先写 spec、共用 spec 的 skill 指向那一套，是同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。 导入不写 spec，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。</p>
-<p><strong>否决的方案。</strong> 在每个 skill 目录下放一份 <code>FLOW.md</code>：当天先这样做了，用户改了方向。把图放进 <code>SKILL.md</code>：agent 每次用这个 skill 都要把整个 <code>SKILL.md</code> 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。 把图单独放一个分篇 <code>&lt;spec&gt;-design-flow.md</code>：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>），于是并回 design。</p>
-<p><strong>代价。</strong> 一个流程现在写在三处：<code>SKILL.md</code> 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 <a class="id-ref" href="../../spec-driven-development/features/document-standard/design/document-standard-design.html#QUES-J">QUES-J</a>）。<code>skills/</code> 装成 plugin 后带着 <code>docs/</code>，它的 <code>Spec:</code> 一行写从 plugin 根目录起的路径；另外两个包不带 spec 文档，那里的 <code>Spec:</code> 一行写明 spec 在 the-super-lab 仓库里（<a class="id-ref" href="#ARD-I">ARD-I</a>）。Flow 一节可以只有图，见 spec-driven-development 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>。</p>
+<p><strong>原因。</strong> 用户 2026-12-25 的原话：「每个skill 都应该有一个sdd spec 在spec 的design 文档里面画这个flow diagram 以后skill edit 应该先改sdd」（会话 3614a260）。新建 skill 也先写 spec，共用 spec 的 skill 指向那一套，这两点来自用户同一天的回答：「有些sdd 有一套统一个的spec ， 在skill 里面写上sdd的出处，下次好找，只有压根没有spec 的skill 才要创建spec ， skill edit skill create 都应该走sdd」。图用中文，是用户在同一次提问里选的「中文 (Recommended)」。 导入不写 spec，是用户同一天说的：「spec imprt 不用写spec」，agent 把它读成 skill import。用户当天确认了这个读法：「skillBuilder import 的时候不用重新写spec 直接import 就行， 除非我modify的时候我会开始 用skillBuilder 的 skill-edit 然后这个时候需要写spec」。</p>
+<p><strong>否决的方案。</strong> 在每个 skill 目录下放一份 <code>FLOW.md</code>：当天先这样做了，用户改了方向。把图放进 <code>SKILL.md</code>：agent 每次用这个 skill 都要把整个 <code>SKILL.md</code> 读进去，图会白占它能读的篇幅；而且同一件事会有两种说法。 把图单独放进一个分篇 <code>&lt;spec&gt;-design-flow.md</code>：当天也先这样做了，用户问「为什么不放在design 的md 文件里面」，并定下流程图代码不计入行数上限（spec-driven-development 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>），于是图又并回 design。</p>
+<p><strong>代价。</strong> 一个流程现在写在三处：<code>SKILL.md</code> 的步骤、design 的正文、Flow 一节的图，改一步要改三处。SDD 规定 AI 每次改文档不超过 10 行、200 字符，改图要拆成几次改（document-standard 的 <a class="id-ref" href="../../spec-driven-development/features/document-standard/design/document-standard-design.html#QUES-J">QUES-J</a>）。<code>skills/</code> 装成 plugin 后带着 <code>docs/</code>，它的 <code>Spec:</code> 一行写的是从 plugin 根目录起的路径；另外两个包不带 spec 文档，那里的 <code>Spec:</code> 一行写明 spec 在 the-super-lab 仓库里（<a class="id-ref" href="#ARD-I">ARD-I</a>）。Flow 一节可以只有图，见 spec-driven-development 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>。</p>
 <h4 id="ARD-I"><a id="ard-i"></a><a class="id-ref" href="#ARD-I">ARD-I</a></h4>
 <p><strong>决策。</strong> 每个 skill 属于一个包。Claude Code 把包名加在名字前面，例如 <code>the-super-lab:spec-write</code>。源文件、OpenCode 和 Cursor 里仍然用裸名。三个包和规则见 <a href="../design/skill-factory-design-namespace.html">design 分篇</a>。 OpenCode 里也不按包分目录（用户 2026-12-25，design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-H">QUES-H</a>）。</p>
-<p><strong>原因。</strong> 用户想一眼分清哪些 skill 是自己写的、哪些是 Claude 自带的，并把它当作以后兼容和扩展的问题来定（用户 2026-12-25，会话 8613cccd）。 只有 Claude Code 有前缀，它来自 plugin 的名字，所以前缀不写进源文件。</p>
+<p><strong>原因。</strong> 用户想一眼分清哪些 skill 是自己写的、哪些是 Claude 自带的，并把它当作以后兼容和扩展的问题来定（用户 2026-12-25，会话 8613cccd）。 只有 Claude Code 有前缀，而前缀来自 plugin 的名字，所以不写进源文件。</p>
 <p><strong>代价。</strong> 导入的 skill 要拆成单独的包，walter-worker 的清单要跟着改。导入的 skill 有的被改过，前缀只说明它从哪里来。 原仓库自己发布了一个同名的 plugin <code>mattpocock-skills</code>。用户知道后仍然选这个名字（2026-12-25）。导入的 skill 也不能再用路径读 <code>skills/</code> 里的文件。</p>
 <p><strong>否决的方案。</strong> 在 <code>name</code> 里写冒号；给名字加连字符前缀；三个目录共用一个前缀；导入的叫 <code>the-super-lab-import</code> 或 <code>the-super-lab-mattpocock</code>。理由见 design 分篇的“没有选的做法”一节。</p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
 <p><strong>决策。</strong> 三件事一起定：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>（写 skill 的规矩）放回 git；<code>personal-skills/</code> 的 9 个 skill 继续公开；公开的仓库里不放任何个人数据，包括 skill 和 spec 文档。</p>
-<p><strong>原因。</strong> <code>/skill</code> 新建 skill 时要读 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，不进 git 的话别的检出和别人都没有它（用户 2026-12-14，会话 8f2adb13）。仓库是公开的，个人数据放上去就收不回来。 需要个人资料的 skill 在运行时从仓库外的文件读，例如 luma-event-scout 读 <code>~/.person_info.md</code>。 同一天查了一遍：没有密钥、电话和地址；去掉了私有项目的名字、署名和几处个人情况。git 历史没有改写。</p>
+<p><strong>原因。</strong> <code>/skill</code> 新建 skill 时要读 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，如果它不进 git，别的检出和别人那里都没有它（用户 2026-12-14，会话 8f2adb13）。仓库是公开的，个人数据放上去就收不回来。 需要个人资料的 skill 在运行时从仓库外的文件读，例如 luma-event-scout 读 <code>~/.person_info.md</code>。 同一天查了一遍：没有密钥、电话和地址；去掉了私有项目的名字、署名和几处个人情况。git 历史没有改写。</p>
 <p><strong>否决的方案。</strong> 把 <code>personal-skills/</code> 移出公开仓库（第 0018 条最初的要求）。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
-<p><strong>决策。</strong> skill 分三个目录：<code>skills/</code> 放自己写的，<code>import-skills/</code> 放导入的别人的，<code>personal-skills/</code> 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。</p>
-<p><strong>原因。</strong> 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，提交 <code>93d4a4a</code> 没有照做（见 <a class="id-ref" href="#ARD-B">ARD-B</a>）。 搬的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 <a href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ard-n">skill-builder 的 ARD-N</a>。</p>
+<p><strong>决策。</strong> skill 分三个目录：<code>skills/</code> 放自己写的，<code>import-skills/</code> 放从别人那里导入的，<code>personal-skills/</code> 放个人用的。名字不加前缀。安装时三处的 skill 都装进各个工具自己的 skill 目录。</p>
+<p><strong>原因。</strong> 导入的 skill 是别人的作品，单独放是为了守住版权（用户 2026-12-13，会话 8f2adb13）。用户 2026-08-02 已经这样要求过，但提交 <code>93d4a4a</code> 没有照做（见 <a class="id-ref" href="#ARD-B">ARD-B</a>）。 搬过去的是 domain-modeling、implement、prototype、wayfinder 四个，每个补上原作者的 MIT 许可全文。怎么导入见 <a href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ard-n">skill-builder 的 ARD-N</a>。</p>
 <p><strong>否决的方案。</strong> 保持现状，只靠 frontmatter 和 README 的标记区分。</p>
 <p><strong>后来的修改。</strong> <a href="#ard-i">ARD-I</a> 改了“安装时三处的 skill 都装进各个工具自己的 skill 目录”一句：在 Claude Code 里按包分开安装，名字带包名前缀。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
@@ -1125,13 +1125,13 @@
 <p>本条由 agent 于 2026-12-13 根据会话和提交补记。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
 <p><strong>决策。</strong> 只留 skills/ 和 personal-skills/ 两个目录，名字不加前缀。</p>
-<p><strong>原因。</strong> 提交 <code>8d451059</code> 取消了单独的导入目录，提交 <code>93d4a4a</code>（2026-08-02）把其余 skill 都放进 <code>skills/</code>。 这里和用户当时的话不一致。用户 2026-08-02 说：&quot;the lab skill 都放到skills folder 里面 ， person-skills 单独放在root folder 下面， import-skills 也在root&quot;（会话 b682481a）。 <code>93d4a4a</code> 在一分钟以后提交，却把导入的 skill 也放进了 <code>skills/</code>，这是 agent 的做法，没有找到用户同意的记录。现状要不要接受，见 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-G">QUES-G</a>。</p>
+<p><strong>原因。</strong> 提交 <code>8d451059</code> 取消了单独的导入目录，提交 <code>93d4a4a</code>（2026-08-02）把其余 skill 都放进 <code>skills/</code>。 这个做法和用户当时的话不一致。用户 2026-08-02 说：&quot;the lab skill 都放到skills folder 里面 ， person-skills 单独放在root folder 下面， import-skills 也在root&quot;（会话 b682481a）。 <code>93d4a4a</code> 在一分钟以后提交，却把导入的 skill 也放进了 <code>skills/</code>，这是 agent 的做法，没有找到用户同意的记录。现状要不要接受，见 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-G">QUES-G</a>。</p>
 <p>前缀在 2026-07-02 的提交 <code>bc4d6cc</code> 里先从四个 skill 的名字里去掉，2026-08-02 合并以后全部去掉。</p>
 <p><strong>仍然成立的旧规则。</strong> 导入的 skill 保留原名（第 0011 条的后半句），并保留原作者和出处（第 0023 条的前半句）。现在靠 frontmatter 里的 <code>source_author</code> 和 <code>source_url</code> 区分导入的 skill（<a href="../features/skill-builder/decision-history/skill-builder-decision-history.html">skill-builder 的 ARD-B、ARD-J</a>）。</p>
 <p><strong>否决的方案。</strong> 三个平级目录加名字前缀（第 0022、0081、0082 条）。</p>
 <p>本条由 agent 于 2026-12-13 根据提交补记。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
-<p><strong>决策。</strong> 把近似的 skill 合并，一个入口用子命令或提问分支。</p>
+<p><strong>决策。</strong> 把近似的 skill 合并，一个入口里用子命令或提问来分支。</p>
 <p><strong>原因。</strong> 当时有 38 个 skill，很多是同一件事的增删改查，或者彼此重复。提交 <code>6086424</code>（2026-08-02）的标题说合成 11 个；当时的设计写的是 13 个，即下表的 10 个加上没有合并的 3 个。下表以设计为准。</p>
 <p><strong>当时定的四条原则，现在仍在用。</strong></p>
 <ul>
@@ -1199,9 +1199,9 @@
 </tbody></table></div>
 <p><strong>没有合并的三个。</strong> <code>english-grammar-fix</code> 是独立的小工具，和别的 skill 没有重叠（原文是 &quot;Pure utility, no overlap with anything&quot;）。 <code>multi-model-team</code> 的多模型流程是独有的（原文是 &quot;Unique multi-model architecture&quot;）。<code>status</code> 只是转调一条命令，后来也搬到了 walter-worker。</p>
 <p><strong>评审类 skill 合并以后还留着什么。</strong> work-review 的做法仍在 <code>spec-review</code> 的验收分支里：先由 Collector 写测试计划，再由 Reviewer 执行；触发词也沿用（第 0120 到 0123 条、第 0125 条）。 变了的是 devil-advocate 的辩论方式和输出位置（第 0116 到 0119 条、第 0124 条）：现在由两个评审各自独立地看，有分歧才辩论，最多 3 轮；结果写进 feature 的 <code>raw/review/</code>。 <strong>后来的修改。</strong> 2026-12-26 devil-advocate 恢复成单独的 skill（<a href="#ard-n">ARD-N</a>）；上面这一句仍适用于 spec-review。</p>
-<p><strong>推迟的一件事。</strong> <code>personal-skills/</code> 那一轮没有动。把两个 YouTube skill 合成 <code>/youtube</code> 的想法只记了下来，见 <a href="../features/youtube-summarize/design/youtube-summarize-design.html">youtube-summarize 的 QUES-B</a>。</p>
+<p><strong>推迟的一件事。</strong> 那一轮没有动 <code>personal-skills/</code>。把两个 YouTube skill 合成 <code>/youtube</code> 的想法只记了下来，见 <a href="../features/youtube-summarize/design/youtube-summarize-design.html">youtube-summarize 的 QUES-B</a>。</p>
 <p><strong>代价。</strong> 合并时删掉了用户要过的一些功能，后来又逐个恢复，见 design 分篇的 <a class="id-ref" href="../design/skill-factory-design-skill-catalog.html#DSGN-AN">DSGN-AN</a>。</p>
-<p><strong>否决的方案。</strong> 保持 38 个各自独立。</p>
+<p><strong>否决的方案。</strong> 让 38 个 skill 保持各自独立。</p>
 <p>本条由 agent 于 2026-12-13 根据旧 design 的 Skill Consolidation 一节补记。</p>
 <h4 id="早期决策的附录">早期决策的附录</h4>
 <p>以下每条保留当时记录的原文，包括被否决的方案。</p>
@@ -2757,6 +2757,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#ARD-J">ARD-J</a>：流程图的规则照旧（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>
