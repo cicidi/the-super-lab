@@ -409,8 +409,8 @@
 <p>结果：通过 2026-12-14</p>
 <a id="tst-x--l1-内容不减少"></a><h4 id="TST-X"><a id="tst-x"></a><a class="id-ref" href="#TST-X">TST-X</a> — L1 内容不减少</h4>
 <p><strong>目标：</strong> 改文档时不靠删 L1 内容凑分（document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-I">DSGN-I</a>）。<strong>输入：</strong> 两个 git 版本之间的 <code>docs/features/&lt;f&gt;/</code>。</p>
-<p><strong>通过条件：</strong> 旧版本的每个编号标题在新版本里还在；每篇的 <span class="lvl lvl--must">MUST</span> 句数不减少。例外：decision-history 新增的 ARD 提到了这个编号或这篇文档。<strong>判定：</strong> Python（<a href="../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>）。</p>
-<p>结果：通过 2026-12-14</p>
+<p><strong>通过条件：</strong> 旧版本的每个编号标题在新版本里还在；每篇的 <span class="lvl lvl--must">MUST</span> 句数不减少。例外：decision-history 新增的 ARD 提到了这篇文档，或者同一个 feature（或它上级）新增的 ARD 提到了这个编号。<strong>判定：</strong> Python（<a href="../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>）。</p>
+<p>结果：通过 2026-12-27</p>
 <a id="tst-y--skill-版本戳和-prd-一致"></a><h4 id="TST-Y"><a id="tst-y"></a><a class="id-ref" href="#TST-Y">TST-Y</a> — skill 版本戳和 PRD 一致</h4>
 <p><strong>目标：</strong> 五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）的版本戳等于 parent PRD 的 <code>version</code>，且 frontmatter 里的 <code>spec_*</code> 键各只出现一次；每次 build 版本末位加 1（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。<strong>判定：</strong> Python（<code>build_spec_skills.py --check</code> 查戳；升版本由 <code>test_build_spec_skills.py</code> 查）。</p>
 <p>结果：通过 2026-12-14</p>
@@ -1208,6 +1208,11 @@
 <td>0.7.1</td>
 <td>2026-12-26</td>
 <td>范例又改三处：<a class="id-ref" href="#TST-D">TST-D</a> 记下用户同意，<a class="id-ref" href="#TST-H">TST-H</a> 第五次仍失败，<a class="id-ref" href="#TST-F">TST-F</a> 中途改主意通过</td>
+</tr>
+<tr>
+<td>0.7.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-X">TST-X</a>：别的 feature 提到同名编号不算例外</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -239,13 +239,21 @@ def asked_ids(target: str) -> list[str]:
 
 def aggregate(runs: list[dict], asked: list[str] | None = None) -> list[dict]:
     """One row per id. With `asked`, an id the model made up is dropped and an
-    asked id it left out gets fail votes, so the verdicts cover exactly what was asked."""
+    asked id it left out gets fail votes, so the verdicts cover exactly what was asked.
+    A run has one vote per id: when it answers an id twice and disagrees with itself, that is a fail."""
     need = needed(len(runs))
     by_id: dict[str, list[dict]] = {ident: [] for ident in asked or []}
     for run in runs:
+        answers: dict[str, dict] = {}
         for item in run.get("items", []):
-            if asked is None or item.get("id") in by_id:
-                by_id.setdefault(item["id"], []).append(item)
+            ident = item.get("id") if isinstance(item, dict) else None
+            if not isinstance(ident, str) or (asked is not None and ident not in by_id):
+                continue
+            first = answers.setdefault(ident, item)
+            if first.get("verdict") != item.get("verdict"):
+                answers[ident] = {**first, "verdict": "fail"}
+        for ident, item in answers.items():
+            by_id.setdefault(ident, []).append(item)
     out = []
     for ident, votes in by_id.items():
         verdicts = [v.get("verdict", "fail") for v in votes]
@@ -289,7 +297,7 @@ def keep_audits(old_items: list[dict], new_items: list[dict], old_sha: str | Non
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", choices=["must", "gold"], default="must")
-    ap.add_argument("--runs", type=int, default=RUNS)
+    ap.add_argument("--runs", type=int, default=RUNS, help=f"fewer than {RUNS} is a trial: nothing is written")
     args = ap.parse_args()
     if not claude_cli.available():
         sys.exit("the claude CLI is not on PATH")
@@ -306,6 +314,17 @@ def main() -> None:
         print(f"run {i + 1}/{args.runs} done", file=sys.stderr)
     items = aggregate(runs, asked_ids(args.target))
     out = OUT_MUST if args.target == "must" else OUT_GOLD
+    if args.runs >= RUNS:
+        save(out, args, items, corpus_text)
+    bad = [i for i in items if i["verdict"] != "pass"]
+    for i in items:
+        print(f"{i['verdict'].upper():9} {i['id']:8} votes={','.join(i['votes'])} {i['evidence'][:90]}")
+    done = f"wrote {out.relative_to(ROOT)}" if args.runs >= RUNS else f"trial of {args.runs} run(s), nothing written"
+    print(f"\n{done}  ({len(items) - len(bad)} pass / {len(bad)} not pass)")
+    sys.exit(0 if not bad else 1)
+
+
+def save(out: Path, args: argparse.Namespace, items: list[dict], corpus_text: str) -> None:
     if out.is_file():
         prev = yaml.safe_load(out.read_text(encoding="utf-8")) or {}
         items = keep_audits(prev.get("items", []), items, prev.get("corpus_sha"), corpus_sha(corpus_text))
@@ -324,11 +343,6 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
-    bad = [i for i in items if i["verdict"] != "pass"]
-    for i in items:
-        print(f"{i['verdict'].upper():9} {i['id']:8} votes={','.join(i['votes'])} {i['evidence'][:90]}")
-    print(f"\nwrote {out.relative_to(ROOT)}  ({len(items) - len(bad)} pass / {len(bad)} not pass)")
-    sys.exit(0 if not bad else 1)
 
 
 if __name__ == "__main__":

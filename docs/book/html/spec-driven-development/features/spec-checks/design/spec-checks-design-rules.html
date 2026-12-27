@@ -308,7 +308,7 @@
 <td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它（<a class="id-ref" href="spec-checks-design.html#QUES-E">QUES-E</a>）。</td>
 </tr>
 </tbody></table></div>
-<p>它报两种情况：一个以编号开头的标题（例如 <code>### DSGN-C</code>）在旧版本的文件里有、现在没了；一个文件里含 <span class="lvl lvl--must">MUST</span> 字样的行比以前少。 如果两个版本之间，某篇 decision-history 新加的行里提到了这个编号或这个文件，就不算问题。 <code>raw/</code> 下的文件不看。整篇被删掉的文档，算它的标题全丢了。 它的测试是 <a href="../../../../../../../skills/spec-organize/tests/test_tst_x_l1_delta.py"><code>skills/spec-organize/tests/test_tst_x_l1_delta.py</code></a>，5 个测试 2026-12-25 运行通过；机械闸门也跑它们（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>）。</p>
+<p>它报两种情况：一个以编号开头的标题（例如 <code>### DSGN-C</code>）在旧版本的文件里有、现在没了；一个文件里含 <span class="lvl lvl--must">MUST</span> 字样的行比以前少。 如果两个版本之间，某篇 decision-history 新加的行里提到了这个文件，就不算问题；只提到编号时，要写在同一个 feature 或它上级的 decision-history 里，因为同一个编号在别的 feature 里是另一件事。 名字要整个对上：<code>DSGN-BA</code> 不算提到 <code>DSGN-B</code>。子编号（例如 <code>DSGN-N-F</code>）的标题也看。 <code>raw/</code> 下的文件不看。整篇被删掉的文档，算它的标题全丢了。 它的测试是 <a href="../../../../../../../skills/spec-organize/tests/test_tst_x_l1_delta.py"><code>skills/spec-organize/tests/test_tst_x_l1_delta.py</code></a>，5 个测试 2026-12-25 运行通过；机械闸门也跑它们（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -369,6 +369,11 @@
 <td>0.10.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-H-A">DSGN-H-A</a>：加 <code>--clean</code>，审干净的范例（SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BE">IMPL-BE</a>）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-I">DSGN-I</a>：哪些决定能放行删除写清楚；看子编号和中文文件名</td>
 </tr>
 </tbody></table></div>
       </div>
