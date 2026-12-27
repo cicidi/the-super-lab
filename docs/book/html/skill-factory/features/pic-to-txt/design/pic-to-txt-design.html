@@ -47,9 +47,9 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发。</strong> 触发词有 extract text from images、ocr these images、图片转文字、提取图片文字等（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-F">PRD-F</a>）。 2026-07-26 漏触发过一次（a2dcb9ad）。现在加了照片转文字、OCR these photos、HEIC、pic 2 txt、把图片导成文档（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 检查依赖。</strong> 第 0 步分别试着导入 paddleocr 和 easyocr，至少一个可用才继续，否则先安装（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-C">PRD-C</a>）。 装完还是一个都不能用时，停下，把安装报错告诉用户。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 扫描和排序。</strong> 第 1 步用 <code>ls -1v</code> 列出图片；它按自然顺序排，01 在 02 前，10 在 100 前（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-D">PRD-D</a>）。 跑 OCR 前，必须让用户确认图片数量和顺序，并确认这些图片属于同一份文档（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）。 读不了的图片要在这时逐张说出来。用户说不对时，请用户改文件名、挪走多余的图或换一个文件夹，然后重新列一遍；skill 自己不改名也不删图。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 选引擎。</strong> 中文用 PaddleOCR（<code>lang=&#x27;ch&#x27;</code>），英文用 EasyOCR；中英混排优先 PaddleOCR（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-C">PRD-C</a>）。 中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（<code>ocr.py</code> 的 <code>detect_language</code>，第 50 到 60 行）。 语言说不清时先问用户。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 脚本 <code>ocr.py</code>。</strong> 所有图片都用它做 OCR，<code>SKILL.md</code> 不再带内联代码（<a class="id-ref" href="#QUES-H">QUES-H</a>）。用法是 <code>ocr.py &lt;folder&gt; [--lang zh|en|auto]</code>，默认 auto（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-C">PRD-C</a>）。 auto 的规则：文件名或文件夹名里有汉字就判为中文，否则判为英文。 SKILL.md 照此描述，并提醒 <code>IMG_1234.HEIC</code> 这类名字总被判为英文，中文要传 <code>--lang zh</code>（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-H">ARD-H</a>）。 每张图的结果前加一行 <code>--- 文件名 ---</code>，合起来存为 <code>_raw_ocr_output.txt</code>，同时打到标准输出（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）。 HEIC/HEIF 照片先转成临时 JPEG：依次试 pillow-heif、<code>heif-convert</code>、ImageMagick；都不行就报错并列出安装方法（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-F">ARD-F</a>）。 临时文件放在系统临时目录，跑完自动删除；结果里仍用原文件名。 文件夹不存在或里面没有图片时，报错退出。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 扫描和排序。</strong> 第 1 步用 <code>ocr.py &lt;folder&gt; --list</code> 列出图片：和 OCR 用同一份名单、同一个顺序，按自然顺序排，01 在 02 前，10 在 100 前（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-D">PRD-D</a>）。它把每张图打开一遍，说出读不了的图和不收的文件。 跑 OCR 前，必须让用户确认图片数量和顺序，并确认这些图片属于同一份文档（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）。 读不了的图片要在这时逐张说出来。用户说不对时，请用户改文件名、挪走多余的图或换一个文件夹，然后重新列一遍；skill 自己不改名也不删图。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 选引擎。</strong> 中文用 PaddleOCR（<code>lang=&#x27;ch&#x27;</code>），英文用 EasyOCR；中英混排优先 PaddleOCR（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-C">PRD-C</a>）。 中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（<code>ocr.py</code> 的 <code>detect_language</code>）。 语言说不清时先问用户。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 脚本 <code>ocr.py</code>。</strong> 所有图片都用它做 OCR，<code>SKILL.md</code> 不再带内联代码（<a class="id-ref" href="#QUES-H">QUES-H</a>）。用法是 <code>ocr.py &lt;folder&gt; [--lang zh|en|auto]</code>，默认 auto（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-C">PRD-C</a>）；<code>--list</code> 只列图片，不做 OCR。 收 png、jpg、jpeg、gif、bmp、tif、tiff、webp、heic、heif，不分大小写；以点开头的隐藏文件和文件夹不算。 脚本自己用 Pillow 读图，按相机记下的方向摆正，再把像素按原尺寸交给引擎。透明处补成白底；看得见的部分偏亮时补成黑底，浅色的字才看得见。TIFF 的每一页都读，GIF 只读第一帧。 文件末尾缺一截的图，读剩下的部分，并记 <code>[incomplete]</code>。 auto 的规则：文件名或文件夹名里有汉字就判为中文，否则判为英文。 SKILL.md 照此描述，并提醒 <code>IMG_1234.HEIC</code> 这类名字总被判为英文，中文要传 <code>--lang zh</code>（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-H">ARD-H</a>）。 每张图的结果前加一行 <code>--- 文件名 ---</code>，合起来存为 <code>_raw_ocr_output.txt</code>，同时打到标准输出（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）。 HEIC/HEIF 照片依次试 pillow-heif、<code>heif-convert</code>、ImageMagick；后两个先转成临时 JPEG，放在系统临时目录，跑完自动删除。都不行，这张图算读不了，并列出安装方法（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-F">ARD-F</a>）。 一张图或 TIFF 的一页读不了，只算它自己的：别的照样读完并保存，它的位置写 <code>[this image could not be read]</code>，标准错误里有 <code>[failed]</code> 一行，exit code 是 1。没认出文字的图也会说出来（<code>[no text]</code>）。 每读完一张就写进 <code>_raw_ocr_output.partial.txt</code>，全部读完才改名；中途停下时，读过的留在那个文件里，exit code 是 130。 不收的文件逐个说出来（<code>[not taken]</code>）。 一张都读不了时什么都不写，上次的 <code>_raw_ocr_output.txt</code> 留着。 文件夹不存在、不能写、里面没有图片，或者引擎没装时，报错退出。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> LLM 修正。</strong> 第 3 步把原始 OCR 文本交给 LLM，只修错字、补标点和分段，保留标题和列表（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-B">PRD-B</a>）。 不许增删内容，也不许总结；拿不准处标 <code>[sic?]</code> 或 <code>[unclear]</code>。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 保存和报告。</strong> 结果存为 <code>&lt;文件夹&gt;/&lt;文件夹名&gt;.md</code> 或 <code>.txt</code>，放在图片旁边（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）。 最后报告输出路径、图片张数、所用引擎、修正前后字数和主要修正。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 存放位置。</strong> skill 在本仓库的 <code>personal-skills/pic-to-txt/</code>（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-E">PRD-E</a>）。 它在个人包里：Claude Code 里要另外装 <code>the-super-lab-personal</code> 这个 plugin，另外两个工具的脚本加 <code>--personal</code> 才链接它。</p>
@@ -67,7 +67,7 @@ flowchart TD
   pipEn[[&quot;pip install easyocr&quot;]]
   pipAll[[&quot;pip install paddlepaddle paddleocr easyocr&quot;]]
   one{&quot;至少有一个引擎可用吗？&quot;}
-  s1[[&quot;Step 1：扫描目标文件夹：用 ls -1v 列出&lt;br/&gt;所有图片文件，按文件名排序&lt;br/&gt;（自然排序：01 在 02 前，10 在 100 前）&quot;]]
+  s1[[&quot;Step 1：扫描目标文件夹：用 ocr.py --list 列出&lt;br/&gt;所有图片文件，按文件名排序&lt;br/&gt;（自然排序：01 在 02 前，10 在 100 前）&quot;]]
   bad{&quot;有图片路径缺失或无效吗？&quot;}
   grace[&quot;逐张说出哪些图片读不了，&lt;br/&gt;和下面的确认一起问&quot;]
   noEng([&quot;停止：没有可用的 OCR 引擎；&lt;br/&gt;把安装报错告诉用户&quot;])
@@ -136,57 +136,66 @@ flowchart TD
 <p>按 SKILL.md 旁边的配套脚本 ocr.py 画成。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：ocr.py FOLDER&lt;br/&gt;加 --lang zh、en 或 auto&quot;])
+  start([&quot;开始：ocr.py FOLDER&lt;br/&gt;加 --list，或 --lang zh、en、auto&quot;])
   isDir{&quot;FOLDER 是一个目录吗？&quot;}
   stopDir([&quot;停止：报错，找不到文件夹&quot;])
-  find[&quot;找出图片文件（png、jpg、jpeg、gif、bmp、&lt;br/&gt;tiff、webp、heic、heif），按自然顺序排序&quot;]
+  find[&quot;找出图片文件（png、jpg、jpeg、gif、bmp、&lt;br/&gt;tif、tiff、webp、heic、heif），按自然顺序排序&quot;]
   any{&quot;找到图片文件了吗？&quot;}
   stopNone([&quot;停止：报错，没有找到图片文件&quot;])
   auto{&quot;--lang 是 auto（默认值）吗？&quot;}
   cn{&quot;图片文件名或文件夹名里&lt;br/&gt;有汉字吗？&quot;}
   setZh[&quot;语言定为 zh&quot;]
   setEn[&quot;语言定为 en&quot;]
-  heic{&quot;这张图是 HEIC 或 HEIF 吗？&quot;}
-  asIs[&quot;直接用原图&quot;]
-  pillow{&quot;装了 pillow-heif 吗？&quot;}
-  conv[&quot;用 pillow-heif&lt;br/&gt;转成一个临时 JPEG&quot;]
-  tool{&quot;heif-convert、magick 或 convert&lt;br/&gt;（按这个顺序试）能转换它吗？&quot;}
-  stopHeic([&quot;停止：报错，&lt;br/&gt;并列出可以安装的工具&quot;])
+  list{&quot;给了 --list 吗？&quot;}
+  onlyList([&quot;结束：按顺序列出图片，说出读不了的图&lt;br/&gt;和不收的文件；不做 OCR&quot;])
+  engine[[&quot;装载引擎：zh 用 PaddleOCR（lang ch），&lt;br/&gt;en 用 EasyOCR（en，gpu）&quot;]]
+  loaded{&quot;引擎装好了吗？&quot;}
+  stopEng([&quot;停止：报错，说出 pip install 的命令&quot;])
   more{&quot;还有下一张图吗？&quot;}
-  engine{&quot;是哪种语言？&quot;}
-  runP[&quot;对所有图片运行 PaddleOCR（lang ch）；&lt;br/&gt;没有文字的图片得到空文本&quot;]
-  runE[&quot;对所有图片运行 EasyOCR（en，gpu）&quot;]
+  read{&quot;能打开这张图吗？&lt;br/&gt;（HEIC 依次试 pillow-heif、heif-convert、&lt;br/&gt;magick、convert）&quot;}
+  turn[&quot;按相机的方向摆正，透明处补上底色；&lt;br/&gt;TIFF 的每一页各算一张&quot;]
+  ocr{&quot;引擎读完了吗？&quot;}
+  bad[&quot;日志记 failed；&lt;br/&gt;这张图的位置写 could not be read&quot;]
+  keep[&quot;把文字写进 partial 文件；&lt;br/&gt;没有文字就记 no text&quot;]
+  some{&quot;至少读了一张吗？&quot;}
+  stopAll([&quot;停止：报错，什么都不写&quot;])
   tidy[&quot;删掉放临时 JPEG 的&lt;br/&gt;临时文件夹&quot;]
-  write[&quot;把原始 OCR 文本写到&lt;br/&gt;FOLDER/_raw_ocr_output.txt&quot;]
-  print[&quot;把文本打印到 stdout&quot;]
+  write[&quot;把 partial 文件改名为&lt;br/&gt;FOLDER/_raw_ocr_output.txt&quot;]
+  canWrite{&quot;FOLDER 能写吗？&quot;}
+  stopWrite([&quot;停止：报错，不能写&quot;])
+  print[&quot;把文本打印到 stdout；&lt;br/&gt;有读不了的图时 exit code 是 1&quot;]
   toS3([&quot;转到：Step 3 到 Step 5&quot;])
   start --&gt; isDir
   isDir --&gt;|&quot;否&quot;| stopDir
   isDir --&gt;|&quot;是&quot;| find
   find --&gt; any
   any --&gt;|&quot;否&quot;| stopNone
-  any --&gt;|&quot;是&quot;| auto
+  any --&gt;|&quot;是&quot;| list
+  list --&gt;|&quot;是&quot;| onlyList
+  list --&gt;|&quot;否&quot;| auto
   auto --&gt;|&quot;是&quot;| cn
-  auto --&gt;|&quot;否：给了 zh 或 en&quot;| heic
+  auto --&gt;|&quot;否：给了 zh 或 en&quot;| engine
   cn --&gt;|&quot;是&quot;| setZh
   cn --&gt;|&quot;否&quot;| setEn
-  setZh --&gt; heic
-  setEn --&gt; heic
-  heic --&gt;|&quot;是&quot;| pillow
-  heic --&gt;|&quot;否&quot;| asIs
-  pillow --&gt;|&quot;是&quot;| conv
-  pillow --&gt;|&quot;否&quot;| tool
-  tool --&gt;|&quot;是&quot;| more
-  tool --&gt;|&quot;否&quot;| stopHeic
-  conv --&gt; more
-  asIs --&gt; more
-  more --&gt;|&quot;是&quot;| heic
-  more --&gt;|&quot;否&quot;| engine
-  engine --&gt;|&quot;zh&quot;| runP
-  engine --&gt;|&quot;en&quot;| runE
-  runP --&gt; tidy
-  runE --&gt; tidy
-  tidy --&gt; write
+  setZh --&gt; engine
+  setEn --&gt; engine
+  engine --&gt; loaded
+  loaded --&gt;|&quot;否&quot;| stopEng
+  loaded --&gt;|&quot;是&quot;| canWrite
+  canWrite --&gt;|&quot;否&quot;| stopWrite
+  canWrite --&gt;|&quot;是&quot;| more
+  more --&gt;|&quot;是&quot;| read
+  more --&gt;|&quot;否&quot;| tidy
+  read --&gt;|&quot;是&quot;| turn
+  read --&gt;|&quot;否&quot;| bad
+  turn --&gt; ocr
+  ocr --&gt;|&quot;是&quot;| keep
+  ocr --&gt;|&quot;否&quot;| bad
+  keep --&gt; more
+  bad --&gt; more
+  tidy --&gt; some
+  some --&gt;|&quot;否&quot;| stopAll
+  some --&gt;|&quot;是&quot;| write
   write --&gt; print
   print --&gt; toS3</pre>
 <h4 id="step-3-到-step-5润色保存报告">Step 3 到 Step 5：润色，保存，报告</h4>
@@ -206,7 +215,7 @@ flowchart TD
   txt[&quot;保存为 FOLDER/FOLDER_NAME.txt&quot;]
   tmp{&quot;过程中建了临时文件吗？&quot;}
   clean[&quot;把它们清理掉&quot;]
-  s5[&quot;Step 5：向用户报告：1. 输出文件，&lt;br/&gt;2. 图片数量，3. 用的 OCR 引擎，4. 原始和&lt;br/&gt;润色后的字数，5. 值得一提的改正&quot;]
+  s5[&quot;Step 5：向用户报告：1. 输出文件，&lt;br/&gt;2. 图片数量和&lt;br/&gt;读不了的图，3. 用的 OCR 引擎，4. 原始和&lt;br/&gt;润色后的字数，5. 值得一提的改正&quot;]
   done([&quot;结束&quot;])
   start --&gt; s3
   s3 --&gt; rules
@@ -228,11 +237,11 @@ flowchart TD
   clean --&gt; s5
   s5 --&gt; done</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>本 skill 没有自动测试或评测集。 创建当天，agent 用项目里的英文幻灯片跑过 <code>ocr.py</code>，EasyOCR 正常出字（b1cdd2d6）。 随后完整跑了 26 张幻灯片，原始约 2806 词，修正后约 3065 词（同一会话）。 PaddleOCR 当天还没安装，那条路径创建时没有测过（同一会话）。 2026-12-25 用 PaddleOCR 3.7.0 测出 <code>ocr.py</code> 的中文路径一直报错，改完后中文 PNG、空白图和 HEIC 都能跑通。</p>
+<p><code>ocr.py</code> 的自动测试在 <a href="../../../../../../../tests/test_pic_to_txt_ocr.py"><code>tests/test_pic_to_txt_ocr.py</code></a>，用一个假引擎，不需要装 OCR 库；识别得准不准没有评测集。 2026-12-26 用两个真引擎跑过 11 组生成的图片：各种格式、坏图、隐藏文件、竖拍的照片、空白图、中文路径、多页 TIFF、透明底、缺一截的 JPEG。 创建当天，agent 用项目里的英文幻灯片跑过 <code>ocr.py</code>，EasyOCR 正常出字（b1cdd2d6）。 随后完整跑了 26 张幻灯片，原始约 2806 词，修正后约 3065 词（同一会话）。 PaddleOCR 当天还没安装，那条路径创建时没有测过（同一会话）。 2026-12-25 用 PaddleOCR 3.7.0 测出 <code>ocr.py</code> 的中文路径一直报错，改完后中文 PNG、空白图和 HEIC 都能跑通。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>手写字、单张图片、PDF、讲究版面的表格和表单、重水印或艺术字图片，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>需求见 <a href="../prd/pic-to-txt-prd.html">PRD</a>，决策见 <a href="../decision-history/pic-to-txt-decision-history.html">decision-history</a>。 youtube-research-pipeline 第 0 步调用本 skill 的 <code>ocr.py</code>，但写的是旧路径 <code>~/project/skill-factory/...</code>。 这个目录本机已不存在，见 <a class="id-ref" href="#QUES-F">QUES-F</a>。</p>
+<p>需求见 <a href="../prd/pic-to-txt-prd.html">PRD</a>，决策见 <a href="../decision-history/pic-to-txt-decision-history.html">decision-history</a>。 youtube-research-pipeline 第 0 步调用本 skill 的 <code>ocr.py</code>；旧路径已改（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>Tesseract：中文准确率最低，被否决（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-E">ARD-E</a>）。自定义页序：被否决，改为按文件名排序（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-D">ARD-D</a>）。 Unlimited-OCR（百度的视觉大模型 OCR）：2026-07-22 讨论过，没有接入，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="drawbacks">Drawbacks</h3>
@@ -266,7 +275,7 @@ flowchart TD
 <tr>
 <td id="QUES-A"><a id="ques-a"></a><a class="id-ref" href="#QUES-A">QUES-A</a></td>
 <td>要不要支持 HEIC 照片（<a class="id-ref" href="../prd/pic-to-txt-prd.html#PRD-A">PRD-A</a>）？</td>
-<td>支持，<code>ocr.py</code> 先转成 JPEG（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-F">ARD-F</a>）</td>
+<td>支持，<code>ocr.py</code> 用 pillow-heif 直接读，没有它才先转成 JPEG（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-F">ARD-F</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -367,6 +376,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>：<code>--list</code>；一张图读不了只算它自己的；读一张存一张；脚本自己读图并摆正；收 tif；有了自动测试</td>
 </tr>
 </tbody></table></div>
       </div>

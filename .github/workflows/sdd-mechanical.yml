@@ -6,6 +6,7 @@ on:
     paths:
       - "skills/**"
       - "import-skills/**"
+      - "personal-skills/**"
       - "tools/**"
       - "tests/**"
       - "docs/features/**"
@@ -15,6 +16,7 @@ on:
     paths:
       - "skills/**"
       - "import-skills/**"
+      - "personal-skills/**"
       - "tools/**"
       - "tests/**"
       - "docs/features/**"
@@ -32,6 +34,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pytest and PyYAML
-        run: pip install pytest pyyaml  # tools/run_gold_ref.py imports yaml
+        run: pip install pytest pyyaml pillow numpy  # tools/run_gold_ref.py imports yaml, tests/test_pic_to_txt_ocr.py the others
       - name: SDD mechanical gate
         run: ./tools/run_sdd_mechanical.sh

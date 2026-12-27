@@ -109,6 +109,10 @@ If the user provides a folder of images (screenshots, scanned slides):
 python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto
 ```
 
+Exit code 1 together with a `[save]` line means that some images could not be read
+and the text of the others was saved. Tell the user every `[failed]`,
+`[incomplete]`, `[no text]` and `[not taken]` image.
+
 `${CLAUDE_PLUGIN_ROOT}` is the folder that holds this plugin's skill folders (the-super-lab's
 `personal-skills/`); Claude Code fills it in. Where it is left as written (a copied install),
 use the folder the skills were copied into, such as `~/.claude/skills/`.
