@@ -55,7 +55,9 @@ A single command that runs the thing and prints the result.
 
 ## Open Questions
 
-- Whether to add a `--quiet` flag.
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+| QUES-A | Should there be a `--quiet` flag? | Not decided. | maintainer | no |
 
 ## Reversibility
 

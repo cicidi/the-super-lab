@@ -215,12 +215,12 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 
 可选字段：`spec_id`、`version`、`health`（`active`、`stale` 或 `deprecated`）、`owner`、`last_verified`、`audience`（`internal` 或 `external`，[ARD-AL](../../../decision-history/spec-driven-development-decision-history.md#ard-al)）。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 research-standard design 的 DSGN-B、DSGN-D。
 
-**必需章节（MUST）。** 每种文档必须有下面这些 `##` 章节。标题用英文原文，不翻译、不编号、不改名、不删；可以另外加章节。比如把 Overview 写成 `## 1. 概述` 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
+**必需章节（MUST）。** 每种文档必须有下面这些 `##` 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 `## 1. 概述` 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 
 | 类型 | 必需章节 |
 |---|---|
-| `prd` | Overview, Goals and Success Metrics, User Stories, Functional Requirements, Out of Scope, Resources Needed |
-| `design` | Problem Statement, Solution, User Stories, Implementation Decisions, Design, Testing Decisions, Out of Scope, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Open Questions, Reversibility |
+| `prd` | Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed。可省：User Stories |
+| `design` | Problem Statement, Solution, Design, Out of Scope, Open Questions。可省：User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility |
 | `impl-plan` | Global Constraints, Acceptance Criteria，以及每个任务一节 `## IMPL-*` |
 | `test-plan` | Test Cases, Test Execution Order, Expected Pass Threshold |
 | `decision-history` | Decision Log, Evidence Appendix |
@@ -228,8 +228,9 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 | `report` | Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix |
 
 - how-to 暂不做机械检查，其他六种按本表检查。`report` 可以不写 Change Log，因为它只讲一件事。
-- design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（[ARD-AV](../../../decision-history/spec-driven-development-decision-history.md#ard-av)）。
-- 某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。
+- design 拆成多篇时，必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（[ARD-AV](../../../decision-history/spec-driven-development-decision-history.md#ard-av)）。
+- 新文档里，可省的章节没有自己的内容时，连标题一起不写。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。必需章节不适用时，保留标题，写一句原因或一个链接。
+- Open Questions 没有问题时也保留表头，因为 `ww lead` 要读这张表；入口 design 没有表时，检查脚本会提醒（NICE）。
 
 **几个章节的意思。** 这几个章节借鉴自 Kubernetes 的设计提案模板（KEP）和 Rust 的 RFC 模板：
 
@@ -265,6 +266,13 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 - 正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - 必需章节的标题和编号用英文。
 - 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，parent PRD 的 PRD-AD，[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。例如 `Blocking`、`Status: todo`、`Depends on:`。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 `Blocking` 这个表头，旧文档也要改，因为 `ww lead` 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。
+
+**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：
+
+- 一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
+- 一句话去掉以后，维护的人做法不会变，就不写。
+- 分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
+- 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
 
@@ -509,7 +517,8 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 ## Drawbacks
 
-- 文档类型和必需章节偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 DSGN-E），能缓解一些。
+- 文档类型偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 DSGN-E），能缓解一些。
+- 可省的章节漏写时，脚本分不出是忘了还是没内容。spec-write 会报告省了哪几节，由人看一眼。
 - 机械检查只能检查结构，检查不了内容写得好不好。
 
 ## Risks and Mitigations
@@ -614,3 +623,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-E：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做 |
 | 0.2.0 | 2026-12-26 | DSGN-E：脚本读取的关键字用英文；未决问题表改用英文表头（parent ARD-DX） |
+| 0.3.0 | 2026-12-26 | DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY） |

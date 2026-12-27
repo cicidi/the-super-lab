@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DY">ARD-DY</a></td>
+<td>2026-12-26</td>
+<td>新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DX">ARD-DX</a></td>
 <td>2026-12-26</td>
 <td>脚本或 skill 读取的关键字，新写和改到的一律用英文；旧文档不迁移，只有 <code>Blocking</code> 表头例外</td>
@@ -663,6 +668,36 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dy"></a>
+<a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY"><a class="id-ref" href="#ARD-DY">ARD-DY</a> — 新写的 spec 要精简</h4>
+<p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
+<p><strong>原因。</strong> 用户 2026-12-26 觉得 spec 冗余（会话 c6dbb676）。原来的标准只查漏写，不查多写。同一份材料让 Claude 写 design，每种两份，平均字数（汉字加英文词）：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>材料</th>
+<th>不带标准</th>
+<th>原标准</th>
+<th>规则初稿</th>
+<th>规则定稿</th>
+</tr></thead><tbody>
+<tr>
+<td><code>transcribe-audio</code></td>
+<td>1,284</td>
+<td>2,780</td>
+<td>1,577</td>
+<td>没测</td>
+</tr>
+<tr>
+<td><code>pic-to-txt</code></td>
+<td>没测</td>
+<td>4,010</td>
+<td>1,723</td>
+<td>2,719</td>
+</tr>
+</tbody></table></div>
+<p>初稿那两份 <code>pic-to-txt</code> 都没写要测什么，也没问「没有图片或全部读不出来时怎么办」。定稿补了保护条款，两样都回来了，比原标准少 32%。样本很小，只说明方向。</p>
+<p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」和「必需章节」。</p>
+<p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-AV">ARD-AV</a> 的「13 个必需章节」改为 5 个；skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
+<p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX"><a class="id-ref" href="#ARD-DX">ARD-DX</a> — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -1176,6 +1211,7 @@
 <a id="ard-av"></a>
 <a id="ard-av--必需章节只写在入口文件"></a><h4 id="ARD-AV"><a class="id-ref" href="#ARD-AV">ARD-AV</a> — 必需章节只写在入口文件</h4>
 <p>design 拆成多篇时，13 个必需章节只要求写在入口文件 <code>&lt;f&gt;-design.md</code>。其他分篇在开头链回入口，只写自己负责的那部分。原因：每个分篇都写 13 节，大部分会是空话。</p>
+<p><strong>后来的修改。</strong> 必需章节减到 5 个（<a href="#ard-dy">ARD-DY</a>）。</p>
 <a id="ard-au"></a>
 <a id="ard-au--翻译副本只放本地"></a><h4 id="ARD-AU"><a class="id-ref" href="#ARD-AU">ARD-AU</a> — 翻译副本只放本地</h4>
 <p><code>&lt;name&gt;.&lt;lang&gt;.md</code> 这样的翻译副本不提交。副本开头写明以 <code>&lt;name&gt;.md</code> 为准。副本里的标题可以翻译。原因：提交的翻译副本会和原文慢慢不一致，又没人负责同步。</p>
@@ -1717,6 +1753,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>1.2.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#ARD-DX">ARD-DX</a></td>
+</tr>
+<tr>
+<td>1.3.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#ARD-DY">ARD-DY</a></td>
 </tr>
 </tbody></table></div>
       </div>

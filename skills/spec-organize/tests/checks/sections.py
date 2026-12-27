@@ -1,4 +1,4 @@
-"""Required section headings by type (DSGN-E summary)."""
+"""Required section headings by type (DSGN-E summary). The optional ones may be left out (ARD-DY)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ REQUIRED: dict[str, tuple[str, ...]] = {
     "prd": (
         "Overview",
         "Goals and Success Metrics",
-        "User Stories",
         "Functional Requirements",
         "Out of Scope",
         "Resources Needed",
@@ -20,17 +19,9 @@ REQUIRED: dict[str, tuple[str, ...]] = {
     "design": (
         "Problem Statement",
         "Solution",
-        "User Stories",
-        "Implementation Decisions",
         "Design",
-        "Testing Decisions",
         "Out of Scope",
-        "Further Notes",
-        "Alternatives Considered",
-        "Drawbacks",
-        "Risks and Mitigations",
         "Open Questions",
-        "Reversibility",
     ),
     "impl-plan": ("Global Constraints", "Acceptance Criteria"),
     "test-plan": (

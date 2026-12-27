@@ -164,6 +164,8 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，新写和改到的都用英文，免得有的工具读不懂；例外见 document-standard 的 DSGN-E（[ARD-DX](../decision-history/spec-driven-development-decision-history.md#ard-dx)）。
 
+**PRD-AE**：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
+
 ## Out of Scope
 
 - 真实下单、订票、交易。执行只做到 mock MCP 的调用记录。
@@ -229,3 +231,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | — | 2026-12-26 | 新增 PRD-AA（三段版本号）、PRD-AB（决定之间的依赖）、PRD-AC（一律叫 spec）；Out of Scope 加决策树图（ARD-DN、ARD-DO） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 新增 PRD-AD：关键字用英文（ARD-DX） |
+| 0.3.0 | 2026-12-26 | 新增 PRD-AE：新写的 spec 要精简（ARD-DY） |

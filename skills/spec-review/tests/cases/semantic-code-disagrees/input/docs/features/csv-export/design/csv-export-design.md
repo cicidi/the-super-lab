@@ -59,6 +59,9 @@ The export would be slow with very many orders. The page shows how many orders t
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 There is no open question.
 
 ## Reversibility

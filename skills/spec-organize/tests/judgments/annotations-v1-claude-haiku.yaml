@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 556779c9913a1943
+corpus_sha: 0dac5847ee3a8f7a
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Target docs use letter ids (PRD-A, ARD-CK, TST-O). Numeric forms (PRD-1,
-    QUES-1) appear only as forbidden examples in document-standard design.
-  confidence: 0.75
+  evidence: skill-contracts design and decision-history use letter ids; numeric forms
+    appear only as forbidden examples (document-standard design DSGN-F, skill SKILL.md
+    files).
+  confidence: 0.7
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,10 +23,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent PRD ids are cited in design clauses, e.g. PRD-Q in skill-contracts,
-    PRD-AB/AC/AD in document-standard design, PRD-A/K/O in pipeline design. PRD-G
-    is deferred (ARD-N).
-  confidence: 0.7
+  evidence: parent PRD PRD-A..PRD-AE are cited in DSGN/PIPE clauses of parent design,
+    pipeline design and document-standard design; PRD-G is deferred (ARD-N).
+  confidence: 0.75
 - id: GOOD-C
   verdict: pass
   votes:
@@ -34,8 +34,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent feature has prd/, design/, decision-history/, impl-plan/, test-plan/
-    directories each with a committed entry .md (e.g. spec-driven-development-prd.md).
+  evidence: docs/features/spec-driven-development/ holds prd/, design/, decision-history/,
+    impl-plan/ and test-plan/, each with its committed entry file.
   confidence: 0.95
 - id: GOOD-D
   verdict: pass
@@ -45,9 +45,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Every committed target doc ends with a Change Log section (prd, design,
-    impl-plan, test-plan, decision-history, sub-feature docs checked).
-  confidence: 0.8
+  evidence: Every shown committed document ends with a `## Change Log` section (parent
+    decision-history, design, skill-contracts, impl-plan, test-plan, reader design,
+    research designs).
+  confidence: 0.7
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,8 +57,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md has ### 子问题归属 table; owners are 人决定
-    / AI 查完人决定; evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.'
+  evidence: spec-driven-development-design.md has a `### 子问题归属` table; each owner
+    is 人决定 or AI 查完人决定, with evidence as ARD-id links.
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -67,20 +68,25 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    盖 shed, 北京旅游, 数学题, and 股票.
-  confidence: 0.9
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
+    shed, 北京旅游, 数学题 and 股票 in their Example Domains sections.
+  confidence: 0.95
 - id: BAD-A
-  verdict: pass
+  verdict: disputed
   votes:
   - fail
   - pass
   - pass
   - pass
-  - pass
-  evidence: INDEX.md excerpt omits rows for spec-checks and other entries; corpus
-    cannot confirm every committed entry is linked or every link resolves.
-  confidence: 0.45
+  - fail
+  evidence: docs/INDEX.md is only an excerpt that says absent rows are no evidence;
+    the corpus cannot show that every committed feature document is listed or that
+    all links resolve.
+  confidence: 0.4
+  claude_audit: 'disagree with the fail votes: compared by script on 2026-12-26, docs/INDEX.md links all
+    132 committed documents, none missing and no dead link; the judge sees only an excerpt of the
+    index and says itself that it cannot tell; the user agreed on 2026-12-26 that
+    the judge is wrong here'
 - id: BAD-B
   verdict: pass
   votes:
@@ -89,10 +95,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Raw line counts are under caps (prd 231, design 456-687, impl-plan 694,
-    test-plan 642); skill-contracts 1225 lines is mostly Mermaid flowchart blocks,
-    not counted.
-  confidence: 0.85
+  evidence: Counted lines are under caps for every non-exempt doc; largest is skill-contracts
+    (1226, mostly Mermaid flowcharts, which are not counted per ARD-DH) and impl-plan
+    (719 of 1000).
+  confidence: 0.55
 - id: BAD-C
   verdict: pass
   votes:
@@ -101,9 +107,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md cites skill-factory/features/spec-review/design/spec-review-design.md
-    and states 'the contract wins' on conflict.
-  confidence: 0.9
+  evidence: skills/spec-review/SKILL.md 'Contract authority' cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and says the contract wins on conflict.
+  confidence: 0.95
 - id: BAD-D
   verdict: pass
   votes:
@@ -112,6 +118,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history Decision Log ARD rows run newest first (ARD-DX 2026-12-26
-    at top down to ARD-I 2026-09-25); struck rows keep their date order.
+  evidence: Parent decision-history Decision Log ARD rows run by date descending from
+    ARD-DY (2026-12-26) down to ARD-A (2026-09-25); no inversion found.
   confidence: 0.8

@@ -74,7 +74,11 @@ def check_open_questions(path: Path, text: str | None = None) -> list[Finding]:
     rel = str(path)
     if not fm or fm.get("role") != "open-questions":
         rows = table_rows(raw)
-        return (misplaced_tracker(path, raw) or _check_table(rel, rows)) if rows else []
+        if rows:
+            return misplaced_tracker(path, raw) or _check_table(rel, rows)
+        if path.parent.name == "design" and path.stem == f"{path.parent.parent.name}-design" and _SECTION.search(without_fences(raw)):
+            return [Finding("open_questions", rel, "no table under ## Open Questions: `ww lead` cannot read it; keep the header `ID | Question | Answer so far | Owner | Blocking` even with no row (ARD-DY)", "nice")]
+        return []
     findings: list[Finding] = []
     if "## Open Questions" not in raw:
         findings.append(Finding("open_questions", rel, "tracker requires ## Open Questions"))

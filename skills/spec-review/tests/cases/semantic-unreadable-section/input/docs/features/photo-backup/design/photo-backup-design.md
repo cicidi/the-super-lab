@@ -59,6 +59,9 @@ The second disk can fill up. The Sunday message says how much room is left.
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 There is no open question.
 
 ## Reversibility

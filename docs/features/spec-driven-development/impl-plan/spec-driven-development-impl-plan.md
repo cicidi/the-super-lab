@@ -602,12 +602,36 @@ last_verified: 2026-12-12
 
 **Verify:** TST-AQ 通过；在真实的仓库副本里推翻一条被依赖的决定，提交时能看到依赖它的那几条。
 
+## IMPL-BC — 关键字用英文
+
+**Status:** done 2026-12-26 (PR #67)
+
+**目标：** 按 ARD-DX，脚本和 skill 读的关键字改用英文。
+
+**Depends on:** none
+
+**Blocks:** IMPL-BD
+
+**Verify:** TST-BG 通过。
+
+## IMPL-BD — 新写的 spec 要精简
+
+**Status:** done 2026-12-26 (e63568a6)
+
+**目标：** 按 ARD-DY 改标准、`sections.py`、`open_questions.py` 和四个 skill。
+
+**Depends on:** IMPL-BC
+
+**Blocks:** none
+
+**Verify:** TST-BH 通过。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB（互不依赖，可以同时做）
-2. IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
+2. IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
@@ -692,3 +716,4 @@ last_verified: 2026-12-12
 | 0.1.1 | 2026-12-26 | IMPL-B、K、Q、Y、AE、AF、AJ、BA、BB 已完成（PR #57） |
 | 0.1.2 | 2026-12-26 | IMPL-I 的状态按放宽后的 TST-H 改写（ARD-DW） |
 | 0.1.3 | 2026-12-26 | IMPL-I：跟上 TST-H 最近的结果 |
+| 0.2.0 | 2026-12-26 | 新增 IMPL-BC（ARD-DX）和 IMPL-BD（ARD-DY） |

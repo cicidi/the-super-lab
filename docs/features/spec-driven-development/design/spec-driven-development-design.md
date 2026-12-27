@@ -193,7 +193,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 ## Drawbacks
 
-- 五篇文档加上 design 的 13 个必需章节，对小问题来说太重。sub-feature 可以只写 design（DSGN-E），能缓解一部分。
+- 五篇文档对小问题来说太重。sub-feature 可以只写 design（DSGN-E），能缓解一部分。
 - decision-history 只增不减，越来越长。
 - wayfinder 按 SDD 改写后和上游 mattpocock/skills 分叉，上游更新要手工合并（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 - 审查和可读性判断都依赖 LLM，同样的输入两次结果可能不同。所以生成 gold 跑 3 次，复核跑 5 次（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
@@ -454,3 +454,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | — | 2026-12-26 | feature 表和目录加上 spec-checks；术语表加 TST-V 查出的词，例如机械闸门、语料、硬上限 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（ARD-DX） |
+| 0.3.0 | 2026-12-26 | Drawbacks：design 的必需章节减到 5 个（ARD-DY） |

@@ -68,6 +68,7 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-E">PRD-E</a>）。<a href="../../../../../../../skills/spec-review/tests/run_case_checks.py"><code>skills/spec-review/tests/run_case_checks.py</code></a> 只查审查案例里脚本能查的那一半；要读懂内容的那一半由人启动 <code>run_semantic_cases.py</code>，它跑本 skill 再判报告（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#IMPL-Y">IMPL-Y</a>）。<a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-D">PRD-D</a> 和 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a> 里案例没有覆盖的部分靠人看。提交说明里有没有审查一行由 git 钩子查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（它的 ARD-DN、ARD-DO）。脚本查得出的（号的写法、有没有升高、哪些决定被点名）先由脚本查；审查的人再看两件事：升的那一段和改动的性质对不对得上；被点名的决定有没有人定过保留、改还是作废。两件都记为严重度 3。只是漏写一行「依赖」，算 <span class="lvl lvl--nice">NICE</span>，严重度 2。严重度是 agent 定的。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 严重度 3 的门槛。</strong> 一个问题至少要满足一条才算 3 级：违反 <span class="lvl lvl--must">MUST</span> 规则；两处说法不同；照着文档做的人会做错或做不下去。文档已经写明决定和理由，或已列为未决问题的，不再当作问题报；只是希望多写理由或细节的，算 2 级。报 3 级以上的问题之前，先在这组文档里找最接近答案的那一句：它已经回答了，就不报。文档说明自己是什么，例如示例、草稿、用模拟的数据，就照它说的读，不再问它到底是哪一种。说某个文件、章节或编号不存在之前，先按文档写的路径，在被审查的仓库里打开一次。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 精简。</strong> 规则归 SDD（document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」，它的 ARD-DY）。什么算新、哪些重复可以留、哪些不能省，都看那一节。该删的重复或空章节报严重度 3，为了省字漏掉不能省的内容报严重度 4；Flow 一节不查重复。不要求补写可省的章节。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -135,6 +136,7 @@ flowchart TD
   sevParent[&quot;严重度 3 或以上&quot;]
   sevRes[&quot;严重度 3 或以上&quot;]
   nice[&quot;严重度 2：列为已跳过，&lt;br/&gt;不讨论&quot;]
+  conc[&quot;重复或空章节是严重度 3；&lt;br/&gt;漏了该写的是严重度 4&quot;]
   read[&quot;严重度 3：引用原句，&lt;br/&gt;给出直白的改写&quot;]
   mech[&quot;引用时带上检查 id 和路径&quot;]
   l1[&quot;记为一个问题&quot;]
@@ -148,6 +150,7 @@ flowchart TD
   what --&gt;|&quot;违反了一条 NICE 规则&quot;| nice
   what --&gt;|&quot;可读性：一个术语没有解释、术语表里&lt;br/&gt;也没有，或者有一节本科程序员读不懂&quot;| read
   what --&gt;|&quot;自洽：spec 违反了它自己的一条规则，&lt;br/&gt;包括版本号升错了段&quot;| sevSelf
+  what --&gt;|&quot;精简：新写的内容有重复或空章节；&lt;br/&gt;或者为了省字漏了该写的&quot;| conc
   what --&gt;|&quot;parent initiative 的根目录缺 prd、design、&lt;br/&gt;decision-history、impl-plan、test-plan&lt;br/&gt;中的任何一篇&quot;| sevParent
   what --&gt;|&quot;研究类 feature 违反了格式、&lt;br/&gt;一致性或证据的规则&quot;| sevRes
   what --&gt;|&quot;缺 L1 内容，有不该出现的实现细节，&lt;br/&gt;或者关于当前实现的说法&lt;br/&gt;在代码里找不到依据&quot;| l1
@@ -159,6 +162,7 @@ flowchart TD
   sevRes --&gt; done
   nice --&gt; done
   read --&gt; done
+  conc --&gt; done
   mech --&gt; done
   l1 --&gt; done
   deps --&gt; done</pre>
@@ -409,6 +413,14 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="open-questions">Open Questions</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>Question</th>
+<th>Answer so far</th>
+<th>Owner</th>
+<th>Blocking</th>
+</tr></thead><tbody>
+</tbody></table></div>
 <p>本 skill 现在没有自己的未决问题。SDD 的 skill 怎么带上标准文件，记在 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#open-questions">SDD design 的 Open Questions</a> 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-A">QUES-A</a>。</p>
 <h3 id="reversibility">Reversibility</h3>
 <p>改动都在 git 里，用 <code>git revert</code> 撤回本篇和 <code>SKILL.md</code>。已安装的副本要更新安装才同步。</p>
@@ -457,6 +469,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：报 3 级以上之前先找文档里的答案；文档说明自己是示例时照它说的读；说某样东西不存在之前先按路径打开一次。干净的范例上报过这两种误报（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#DSGN-F">DSGN-F</a>：检查新写的内容够不够精简；流程图加这一支（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

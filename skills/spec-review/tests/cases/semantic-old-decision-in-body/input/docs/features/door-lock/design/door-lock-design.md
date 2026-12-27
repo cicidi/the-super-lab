@@ -59,6 +59,9 @@ An empty battery locks everybody out. The lock beeps for the last ten hours befo
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 There is no open question.
 
 ## Reversibility

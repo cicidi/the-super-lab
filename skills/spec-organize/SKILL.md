@@ -176,17 +176,9 @@ deliberately not called `status`: `state` already tracks the authoring state
 
 ### Required sections
 
-Each type has a fixed section set. Sections may be added, never renamed or
-dropped.
-
-| Type | Required sections |
-|---|---|
-| `prd` | Overview, Goals and Success Metrics, User Stories, Functional Requirements, Out of Scope, Resources Needed |
-| `design` | Problem Statement, Solution, User Stories, Implementation Decisions, Design, Testing Decisions, Out of Scope, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Open Questions, Reversibility |
-| `impl-plan` | Global Constraints, Acceptance Criteria |
-| `test-plan` | Test Cases, Test Execution Order, Expected Pass Threshold |
-| `decision-history` | Decision Log, Evidence Appendix |
-| `how-to` | Overview, Prerequisites, Steps, Verification |
+The list per type is in `SPEC-STANDARD.md` §Required sections. Sections may be
+added, never renamed; a required one is never dropped, and in a new document an
+optional one with nothing to say is left out (ARD-DY).
 
 `prd` carries product intent. `design` carries technical intent.
 `Implementation Decisions` records architecture-level choices and their

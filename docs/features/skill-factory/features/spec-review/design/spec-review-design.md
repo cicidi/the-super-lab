@@ -48,6 +48,8 @@ last_verified: 2026-12-26
 
 **DSGN-E 严重度 3 的门槛。** 一个问题至少要满足一条才算 3 级：违反 MUST 规则；两处说法不同；照着文档做的人会做错或做不下去。文档已经写明决定和理由，或已列为未决问题的，不再当作问题报；只是希望多写理由或细节的，算 2 级。报 3 级以上的问题之前，先在这组文档里找最接近答案的那一句：它已经回答了，就不报。文档说明自己是什么，例如示例、草稿、用模拟的数据，就照它说的读，不再问它到底是哪一种。说某个文件、章节或编号不存在之前，先按文档写的路径，在被审查的仓库里打开一次。
 
+**DSGN-F 精简。** 规则归 SDD（document-standard 的 DSGN-E「精简」，它的 ARD-DY）。什么算新、哪些重复可以留、哪些不能省，都看那一节。该删的重复或空章节报严重度 3，为了省字漏掉不能省的内容报严重度 4；Flow 一节不查重复。不要求补写可省的章节。
+
 ## Flow
 
 本节画出这个 skill 从开始到结束的每一步和每一个分支。
@@ -129,6 +131,7 @@ flowchart TD
   sevParent["严重度 3 或以上"]
   sevRes["严重度 3 或以上"]
   nice["严重度 2：列为已跳过，<br/>不讨论"]
+  conc["重复或空章节是严重度 3；<br/>漏了该写的是严重度 4"]
   read["严重度 3：引用原句，<br/>给出直白的改写"]
   mech["引用时带上检查 id 和路径"]
   l1["记为一个问题"]
@@ -142,6 +145,7 @@ flowchart TD
   what -->|"违反了一条 NICE 规则"| nice
   what -->|"可读性：一个术语没有解释、术语表里<br/>也没有，或者有一节本科程序员读不懂"| read
   what -->|"自洽：spec 违反了它自己的一条规则，<br/>包括版本号升错了段"| sevSelf
+  what -->|"精简：新写的内容有重复或空章节；<br/>或者为了省字漏了该写的"| conc
   what -->|"parent initiative 的根目录缺 prd、design、<br/>decision-history、impl-plan、test-plan<br/>中的任何一篇"| sevParent
   what -->|"研究类 feature 违反了格式、<br/>一致性或证据的规则"| sevRes
   what -->|"缺 L1 内容，有不该出现的实现细节，<br/>或者关于当前实现的说法<br/>在代码里找不到依据"| l1
@@ -153,6 +157,7 @@ flowchart TD
   sevRes --> done
   nice --> done
   read --> done
+  conc --> done
   mech --> done
   l1 --> done
   deps --> done
@@ -439,6 +444,9 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 本 skill 现在没有自己的未决问题。SDD 的 skill 怎么带上标准文件，记在 [SDD design 的 Open Questions](../../../../spec-driven-development/design/spec-driven-development-design.md#open-questions) 的 QUES-A。
 
 ## Reversibility
@@ -457,3 +465,4 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 | — | 2026-12-26 | 新增 DSGN-E：严重度 3 的门槛；干净的范例上曾把已经写明的决定报成 3 级（SDD 的 TST-H） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-E：报 3 级以上之前先找文档里的答案；文档说明自己是示例时照它说的读；说某样东西不存在之前先按路径打开一次。干净的范例上报过这两种误报（SDD 的 TST-H） |
+| 0.3.0 | 2026-12-26 | 新增 DSGN-F：检查新写的内容够不够精简；流程图加这一支（SDD 的 ARD-DY） |
