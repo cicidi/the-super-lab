@@ -17,6 +17,7 @@ last_verified: 2026-11-24
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-R | 2026-12-27 | 视频脚本漏做的事由 skill 补上：花钱前先免费预览，逐段生成并接上一段的尾帧，拼接前核对每一段都在 |
 | ARD-Q | 2026-11-24 | 已不存在的 doc-organize 换成 spec-write |
 | ARD-P | 2026-11-24 | Phase 1 遇到音频或带声音的视频，交给 transcribe-audio 转文字 |
 | ARD-O | 2026-11-24 | 脚本路径改为 hvg 的 `scripts/`，项目目录改为 video-gen-initiative 的 `projects/` |
@@ -36,6 +37,23 @@ last_verified: 2026-11-24
 | ~~ARD-N~~ | ~~2026-04-18~~ | ~~5 步加 3 个检查点，把创业故事想法做成 60 秒短视频~~ 已被 [ARD-G](#ard-g) 取代 |
 
 ## Evidence Appendix
+
+### ARD-R
+
+理由：2026-12-27 把 hvg 的脚本（commit 2ea5eac）复制出来，换成假网络完整跑了一遍，发现 skill 说会发生的事有几件没有发生：
+- `gen_images.py`、`gen_videos.py`、`compose.py` 调用没有定义的名字 `recipes`，一张图、一段视频都生成不了。
+- 视频 prompt 上限 400 字节，放不下的部分被去掉，不报错。用两个真实项目的场景预览，13 段旁白全部被去掉（违反 PRD-M）。
+- 屏幕文字不进 prompt；场景图也不传给视频，除非写在 `continuity_refs` 里。
+- `gen_videos.py` 不带参数时同时提交所有场景，不接尾帧（违反 PRD-L）。
+- 有一段失败时 `poll_tasks.py` 仍返回 0，`concat.sh` 拼出缺一段的成片，写在 `output/video/`。
+
+同一天让小模型用会议记录做幻灯片，它在第一轮就写好成品，没有先问渠道，也没有停在检查点（违反 PRD-G），所以写明小请求也不能省。
+
+agent 定，用户没有确认。hvg 仓库没有动：名字的错在运行文件夹的副本里补上，hvg 修好以后补丁不起作用也不碍事。
+尾帧要有一个 HTTPS 地址才能交给 Seedance，等于把画面放到公开的地方，所以先问用户；用户不同意时用上一段的场景图。
+被否决的方案：直接改 hvg（超出本 skill 的范围，由用户决定）；自己写一套提交脚本（ARD-H）。
+
+**Depends on:** ARD-O, ARD-J, ARD-L
 
 ### ARD-Q
 

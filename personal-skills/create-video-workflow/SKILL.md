@@ -62,10 +62,17 @@ These show the range of what this skill handles — a lite single-format request
   RUN=~/.cache/create-video-workflow/hvg-run
   mkdir -p "$RUN"
   cp -r "$HVG"/{scripts,lib,engines,schemas,templates} "$RUN"/   # copy: concat.sh resolves symlinks
+  sed -i 's/^import engines$/import engines; recipes = engines/' "$RUN"/scripts/*.py   # hvg 2ea5eac calls a name it never defines
   ln -sfn "$INIT/projects" "$RUN/projects"
   ln -sfn "$HVG/.env" "$RUN/.env"
   ```
-  Then run `"$RUN"/scripts/<script>`. Repeat the `cp` line when the hvg scripts change. Keep the folder while video tasks are running: `tasks.json` is stored in it.
+  Then run `"$RUN"/scripts/<script>`. It needs the Python packages in hvg's `requirements.txt`. Repeat the `cp` and `sed` lines when the hvg scripts change. Keep the folder while video tasks are running: `tasks.json` is stored in it.
+
+## Every run, small ones too
+
+- A small request makes each phase short. It does not remove a phase, its output file or a checkpoint.
+- Start with the Phase 0 questions and wait for the answers, unless the user already gave them. Write no slides, page or script before Checkpoint 1 is passed.
+- Show one checkpoint, then end your turn. "continue" or "go on" passes only the checkpoint you showed last; go to the next one and stop again.
 
 ---
 
@@ -198,15 +205,23 @@ Goal: parallel generation of all assets specified in `spec.json`. Existing Pytho
    - `type: markdown` → use `spec-write` to determine path and naming, then write the document
    - `type: website` → generate HTML/CSS/JS files
    - `type: animation` → generate animation prompt for chosen engine
-2. All asset generation runs in parallel where the engine supports it. The existing video toolchain has its own internal parallelism (images can generate in parallel; videos are sequential with last-frame chaining).
+2. All asset generation runs in parallel where the engine supports it. The existing video toolchain has its own internal parallelism (images can generate in parallel; videos go one after the other, each starting from the last frame of the one before, see step 6 below).
 3. Write generated assets to `projects/<name>/output/<type>/`.
 4. Track generation status in `projects/<name>/gen_status.json`.
 
 **From `spec.json` to the video scripts:** the scripts keep their own data in `projects/<name>/metadata.json` and `projects/<name>/scene/scene_<N>/metadata.json`. Carry the approved spec over like this:
-1. Choose the template. Each template in `templates/` has a fixed list of scenes (6 in both templates of 2026-12). When the number of video units differs, agree with the user which units share a scene or which scenes are skipped.
+1. Choose the template. Each template in `templates/` has a fixed list of scenes (6 in both templates of 2026-12). When the number of video units differs, agree with the user which units share a scene or which scenes are skipped. To skip a scene, set `"skipped": true` in its scene file after `gen_scenes.py`.
 2. Write one idea text from the Goal and every video unit, in order: `source_text`, `visual_description`, `on_screen_text`, `voiceover`. Run `gen_narrative.py --project <name> --template <template> --format <format> --idea "<text>"`, then `gen_scenes.py --project <name>`. The format is `vertical_9_16`, `horizontal_16_9` or `square_1_1`.
 3. A model writes the scenes, so they can differ from what the user approved. Before generating any image, compare each scene file with its units: `audio.voiceover.text` with `voiceover`, `on_screen.text` with `on_screen_text`, and the picture with `visual_description`. Correct the scene file where it differs.
-4. Then run `gen_images.py`, `gen_videos.py` and `poll_tasks.py`.
+4. Look at what will really be sent, which costs nothing: `compose.py --project <name> --scene <N> --mode video`, for every scene that is not skipped.
+   - The prompt holds 400 bytes (a Chinese character takes 3). What does not fit is left out without an error, and the narration is one of the first parts to go. If `voiceover` is not in the printed `prompt`, shorten the action, the lighting or the narration in the scene file, or the character's `prompt_phrase` and the location's `specific` in `projects/<name>/metadata.json`, and look again. If it still does not fit, ask the user: a shorter narration, or two scenes.
+   - `duration` is 5 or 10 seconds, whatever the plan says. It follows the scene file's `time_range`, so write `0-10s` there for a scene that needs 10. Tell the user when the narration is longer than the clip.
+   - `on_screen_text` is never sent. Tell the user, and if they want it, draw it on the clip with ffmpeg in Phase 5.
+5. Run `gen_images.py --project <name>`. Then write each scene's `artifacts.image_url` into the same file as `"continuity_refs": {"start_frame_image_path": "<image_url>"}`; without it the video is made without the picture. The address works for 24 hours.
+6. Make the videos one at a time, in scene order. Never run `gen_videos.py` without `--scene`: it submits all scenes at once, with no link between them.
+   - The engine only takes a last frame from an HTTPS address, so it must be put where anybody with the link can open it. Ask the user once whether and where. If not, use `--prev-scene <N-1>`, which sends the picture of the scene before, and say that the clips will not join exactly.
+   - For each scene: `gen_videos.py --project <name> --scene <N>` (from the second scene on with `--prev-frame <HTTPS address>` or `--prev-scene <N-1>`), then `poll_tasks.py --project <name>` in the background, then `extract_frame.py --project <name> --scene <N>` for the next one.
+   - `poll_tasks.py` ends without an error when a video failed. Read the scene's `status` in the run folder's `tasks.json`: only `done` is a clip. Otherwise use the fallback below before the next scene; never submit the next scene in the same command as this check.
 
 **Output:** all generated assets in `projects/<name>/output/`
 
@@ -237,7 +252,7 @@ Goal: assemble all reviewed assets into the final output package.
 
 **MUST:**
 1. For each output type, apply the appropriate composition:
-   - Video: `scripts/concat.sh` normalizes and concatenates all scene clips
+   - Video: first check that every scene that is not skipped has its `output/video/scene_<N>.mp4`; `scripts/concat.sh <name>` joins the clips it finds and does not say that one is missing. If one is missing, name it and ask: make it, or skip the scene. Then run it and copy `output/video/final.mp4` to `output/final/`
    - Slide deck: compile slides into a single presentation file
    - Markdown document: insert generated images/videos as links or placeholders
    - Website: assemble pages, link assets, ensure navigation
