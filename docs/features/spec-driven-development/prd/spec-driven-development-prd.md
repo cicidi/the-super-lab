@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.58"
+version: "1.0.59"
 last_verified: 2026-12-27
 ---
 
