@@ -134,7 +134,7 @@
 <li>在 <a class="id-ref" href="#DSGN-BE">DSGN-BE</a> 的表里加一行，写明包名、它包含哪些 skill 和 plugin 的根。</li>
 <li>在 walter-worker 的 marketplace 里加一个 plugin，根是 <code>import-skills/</code>，并列出这个包的 skill 文件夹。</li>
 </ol>
-<p>以 <code>import-skills/</code> 为根的 plugin 可以逐个列出自己的 skill 文件夹（研究记录的试验三），所以两个导入包可以共用这一个目录。 两个来源有同名的 skill 时不能都导入，因为裸名只能指向一个。这种情况还没有遇到，遇到时由用户决定导入哪一个。 这套做法只为用户自己设计。别人往里加自己的包、两个人的包名相撞怎么办，都不在范围内（用户 2026-12-25）。</p>
+<p>以 <code>import-skills/</code> 为根的 plugin 可以逐个列出自己的 skill 文件夹（研究记录的试验三），所以三个导入包可以共用这一个目录。 两个来源有同名的 skill 时不能都导入，因为裸名只能指向一个。这种情况还没有遇到，遇到时由用户决定导入哪一个。 这套做法只为用户自己设计。别人往里加自己的包、两个人的包名相撞怎么办，都不在范围内（用户 2026-12-25）。</p>
 <p><strong id="DSGN-BI"><a id="dsgn-bi"></a><a class="id-ref" href="#DSGN-BI">DSGN-BI</a> 包名定了就不轻易改。</strong> 包名一旦用起来，就会出现在调用记录、笔记和别的仓库的清单里。改包名会让这些地方全部失效，所以改包名要先有一条新的决策，并在同一次改动里找出所有写着旧名字的地方。</p>
 <h3 id="现在做到哪里">现在做到哪里</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -254,6 +254,11 @@
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.3</td>
+<td>2026-12-27</td>
+<td><code>import-skills/</code> 现在由三个导入包共用</td>
 </tr>
 </tbody></table></div>
       </div>

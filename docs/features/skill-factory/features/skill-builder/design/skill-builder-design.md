@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # skill-builder — Skill 管理入口
 
 本篇说明 `skill-builder` 这个 skill 做什么（它原名 `skill`，2026-12-25 改名，skill-factory 的 ARD-K）：创建、修改、导入、更新、列出 the-super-lab 里的 skill。
-源文件：`skills/skill-builder/SKILL.md`。DSGN-A、DSGN-B、DSGN-C 和 Flow 一节写的是 2026-12-25 改成“先改 spec”以后的版本，这个版本和本篇在同一次提交里。
+源文件：`skills/skill-builder/SKILL.md`。本篇和它一起改（“先改 spec”，PRD-J），每次改动见 Change Log。
 
 ## Problem Statement
 
@@ -86,7 +86,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill-builder/SKILL.md` 画成（2026-12-25 改成先改 spec 以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill-builder/SKILL.md` 画成。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -464,3 +464,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.3.0 | 2026-12-26 | 新增 DSGN-E，分流图跟着改：在 the-super-lab 的检出里动手，不写进别的项目或安装好的副本 |
 | 0.4.0 | 2026-12-27 | 新增 DSGN-F 和 update 的图：更新导入的 skill；DSGN-C 的 `source_url` 必须写死到提交号（ARD-O） |
 | 0.4.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.4.2 | 2026-12-27 | 开头和 Flow 一节不再说正文停在 2026-12-25 的版本 |

@@ -34,7 +34,7 @@
         <h2 id="skill-builder--需求">skill-builder — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>skill-builder</code> 这个 skill 的需求。它原名 <code>skill</code>，2026-12-25 改名（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-K">ARD-K</a>）。 实现见 <a href="../design/skill-builder-design.html">design</a>。 决策的来由见 <a href="../decision-history/skill-builder-decision-history.html">decision-history</a>。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。</p>
 <h3 id="overview">Overview</h3>
-<p>skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么步骤做。 <code>skill</code> 负责在 the-super-lab 里创建、修改、导入和列出 skill。 需求起点是用户的一句话：&quot;我要做一个skill factory&quot;。 这个 factory 里放自己写的好 skill，也放导入的别人的 skill（会话 ses_14b5b4b7，2026-06-10）。</p>
+<p>skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么步骤做。 <code>skill-builder</code> 负责在 the-super-lab 里创建、修改、导入、更新和列出 skill。 需求起点是用户的一句话：&quot;我要做一个skill factory&quot;。 这个 factory 里放自己写的好 skill，也放导入的别人的 skill（会话 ses_14b5b4b7，2026-06-10）。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：新 skill 格式一致，并且不和已有 skill 重复。 目标二：导入别人的 skill 时，版权和出处清楚。 目标三：create 好到能造出 import 和 edit，而它们又能导入、改进别的 skill （会话 ses_14aa890f，2026-06-10）。 成功指标：UNKNOWN。对话里没有给出可量化的指标。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -60,7 +60,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>运行已有 skill、管理 feature、管理项目目录，都不归本 skill 管（见 SKILL.md 的 When NOT to Use 一节）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>需要 GitHub 和网页搜索能力（<a class="id-ref" href="#PRD-B">PRD-B</a>），以及 <code>coworker</code> 命令行工具来列出 skill。 人力上，每次 create、edit、import 都要用户审阅一次（<a class="id-ref" href="#PRD-H">PRD-H</a>）。</p>
+<p>需要 GitHub 和网页搜索能力（<a class="id-ref" href="#PRD-B">PRD-B</a>）。列出 skill 只读本仓库的文件夹，不需要别的工具（design 的 <a class="id-ref" href="../design/skill-builder-design.html#DSGN-D">DSGN-D</a>）。 人力上，每次 create、edit、import 都要用户审阅一次（<a class="id-ref" href="#PRD-H">PRD-H</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -121,6 +121,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>概述用现在的名字并补上“更新”；list 不再需要 <code>coworker</code> 命令行工具</td>
 </tr>
 </tbody></table></div>
       </div>

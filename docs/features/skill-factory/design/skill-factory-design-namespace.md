@@ -102,7 +102,7 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 2. 在 DSGN-BE 的表里加一行，写明包名、它包含哪些 skill 和 plugin 的根。
 3. 在 walter-worker 的 marketplace 里加一个 plugin，根是 `import-skills/`，并列出这个包的 skill 文件夹。
 
-以 `import-skills/` 为根的 plugin 可以逐个列出自己的 skill 文件夹（研究记录的试验三），所以两个导入包可以共用这一个目录。
+以 `import-skills/` 为根的 plugin 可以逐个列出自己的 skill 文件夹（研究记录的试验三），所以三个导入包可以共用这一个目录。
 两个来源有同名的 skill 时不能都导入，因为裸名只能指向一个。这种情况还没有遇到，遇到时由用户决定导入哪一个。
 这套做法只为用户自己设计。别人往里加自己的包、两个人的包名相撞怎么办，都不在范围内（用户 2026-12-25）。
 
@@ -148,3 +148,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 0.2.0 | 2026-12-27 | DSGN-BE 加两个包：`blader-humanizer` 和 `op7418-humanizer-zh` |
 | 0.2.1 | 2026-12-27 | 两个 humanizer 包已经能装 |
 | 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.3 | 2026-12-27 | `import-skills/` 现在由三个导入包共用 |

@@ -17,7 +17,7 @@ opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 ## Overview
 
 skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么步骤做。
-`skill` 负责在 the-super-lab 里创建、修改、导入和列出 skill。
+`skill-builder` 负责在 the-super-lab 里创建、修改、导入、更新和列出 skill。
 需求起点是用户的一句话："我要做一个skill factory"。
 这个 factory 里放自己写的好 skill，也放导入的别人的 skill（会话 ses_14b5b4b7，2026-06-10）。
 
@@ -92,7 +92,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 
 ## Resources Needed
 
-需要 GitHub 和网页搜索能力（PRD-B），以及 `coworker` 命令行工具来列出 skill。
+需要 GitHub 和网页搜索能力（PRD-B）。列出 skill 只读本仓库的文件夹，不需要别的工具（design 的 DSGN-D）。
 人力上，每次 create、edit、import 都要用户审阅一次（PRD-H）。
 
 ## Change Log
@@ -110,3 +110,4 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 新增 PRD-M：导入的 skill 能定期更新；PRD-A 加 update |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 概述用现在的名字并补上“更新”；list 不再需要 `coworker` 命令行工具 |

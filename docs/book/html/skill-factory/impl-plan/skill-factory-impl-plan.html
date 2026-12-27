@@ -46,16 +46,17 @@
 <li><a href="../test-plan/skill-factory-test-plan.html">test-plan</a> 里对应的用例从“现在不通过”变成通过。</li>
 <li>design 的需求对照表里，对应那一行改成“做到”。</li>
 </ul>
-<h3 id="没做完的任务">没做完的任务</h3>
+<a id="没做完的任务"></a>
+<h3 id="任务">任务</h3>
 <a id="impl-a--把格式规则放回仓库"></a><h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 把格式规则放回仓库</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a></p>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
-<p><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 规定 skill 的格式，<code>skill</code> 创建时要读它。但用户 2026-08-02 要求把它加进 <code>.gitignore</code>，所以只有本机的主工作目录里有一份。 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。 用户 2026-12-14 决定放回（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）。README 里的链接已加回。</p>
+<p><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 规定 skill 的格式，<code>skill-builder</code> 创建 skill 时要读它。但用户 2026-08-02 要求把它加进 <code>.gitignore</code>，所以只有本机的主工作目录里有一份。 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。 用户 2026-12-14 决定放回（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a>）。README 里的链接已加回。</p>
 <p class="impl-verify"><strong>Verify:</strong> 新克隆一份仓库，README 里指向 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的链接能打开；<code>python3 tools/check_skills.py</code> 仍是 0 处问题。</p>
 <a id="impl-b--检查五个字段和必备章节"></a><h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 检查五个字段和必备章节</h3>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> 无</p>
-<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：9 个 skill 缺必备章节，名单见 design 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>。缺的字段已经补齐（2026-12-14）。 导入的 4 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
-<p class="impl-verify"><strong>Verify:</strong> 拿掉一个 skill 的 <code>license</code>，检查报错；恢复以后，全部 26 个 skill 通过。</p>
+<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>。缺的字段已经补齐（2026-12-14）。 导入的 6 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
+<p class="impl-verify"><strong>Verify:</strong> 拿掉一个 skill 的 <code>license</code>，检查报错；恢复以后，全部 28 个 skill 通过。</p>
 <a id="impl-c--让-readme-的目录和实际一致"></a><h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — 让 README 的目录和实际一致</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/import-skills）</p>
@@ -82,7 +83,7 @@
 <a id="impl-g--按包分开安装名字带前缀"></a><h3 id="IMPL-G"><a id="impl-g"></a><a class="id-ref" href="#IMPL-G">IMPL-G</a> — 按包分开安装，名字带前缀</h3>
 <p><strong>状态：</strong> 已完成 2026-12-25（walter-worker <code>a443159</code>，本仓库 <code>bb42b06</code> 和 <code>36cdd05</code>；用户的机器已迁移，<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-S">TST-S</a> 通过） <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
 <p>这条任务在本篇之内没有依赖，但它要等 walter-worker 的 install-and-uninstall 把安装做成 plugin（那边的 Plugin packaging 任务）以后才能完成。</p>
-<p>落实 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-V">PRD-V</a>，规则见 <a href="../design/skill-factory-design-namespace.html">design 分篇</a>的 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 到 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>。要改三处：</p>
+<p>落实 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-V">PRD-V</a>，规则见 <a href="../design/skill-factory-design-namespace.html">design 分篇</a>的 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 到 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>。要改三处，装上以后还有一步：</p>
 <ul>
 <li>walter-worker 的 marketplace 把导入的 skill 拆成 <code>mattpocock-skills</code> 包，并让它随 <code>the-super-lab</code> 一起安装。</li>
 <li>本仓库的 pull request 30：导入的 skill 里跨包的路径改成写裸名和文件名；<code>check_skills.py</code> 把 <code>import-skills/</code> 当作这个包的根来查。</li>
@@ -261,6 +262,11 @@
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.3</td>
+<td>2026-12-27</td>
+<td>任务一节改名（其中多数已完成）；<a class="id-ref" href="#IMPL-A">IMPL-A</a> 用现在的名字；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 的数目更新；<a class="id-ref" href="#IMPL-G">IMPL-G</a> 分清三处改动和装上以后的事</td>
 </tr>
 </tbody></table></div>
       </div>

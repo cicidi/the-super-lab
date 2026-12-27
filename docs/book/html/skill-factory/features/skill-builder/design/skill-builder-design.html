@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="skill-builder--skill-管理入口">skill-builder — Skill 管理入口</h2>
-<p>本篇说明 <code>skill-builder</code> 这个 skill 做什么（它原名 <code>skill</code>，2026-12-25 改名，skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-K">ARD-K</a>）：创建、修改、导入、更新、列出 the-super-lab 里的 skill。 源文件：<a href="../../../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a>。<a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a> 和 Flow 一节写的是 2026-12-25 改成“先改 spec”以后的版本，这个版本和本篇在同一次提交里。</p>
+<p>本篇说明 <code>skill-builder</code> 这个 skill 做什么（它原名 <code>skill</code>，2026-12-25 改名，skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-K">ARD-K</a>）：创建、修改、导入、更新、列出 the-super-lab 里的 skill。 源文件：<a href="../../../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a>。本篇和它一起改（“先改 spec”，<a class="id-ref" href="../prd/skill-builder-prd.html#PRD-J">PRD-J</a>），每次改动见 Change Log。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p>一个工作流如果反复手动做，就该收成 skill。没有统一入口时，新 skill 格式不一， 还可能和已有 skill 重复。</p>
 <h3 id="solution">Solution</h3>
@@ -76,7 +76,7 @@
 <p><code>merge</code> 和 <code>pin</code> 必须带上 <code>diff</code> 打印的提交号，所以没有人读过的新内容进不来。 合并只管正文和旁边的文件。frontmatter 是我们转写过的，原仓库改了它的时候，脚本只把改动打印出来，由 agent 照着改。 有冲突时，脚本留下冲突标记，由 agent 解决，并保留我们有意改过的地方。</p>
 <p>合并之前，agent 按 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 的办法把改动读一遍，再问用户：要、不要，还是以后再说。 每周一，GitHub 上的 <code>imported-skills.yml</code> 跑一次 <code>check</code>。有变化时，这次运行就会失败，GitHub 会发邮件提醒；它不改任何文件。</p>
 <h3 id="flow">Flow</h3>
-<p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a> 画成（2026-12-25 改成先改 spec 以后的版本）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a> 画成。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
 <h4 id="分流">分流</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -521,6 +521,11 @@ flowchart TD
 <td>0.4.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.4.2</td>
+<td>2026-12-27</td>
+<td>开头和 Flow 一节不再说正文停在 2026-12-25 的版本</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -25,7 +25,9 @@ last_verified: 2026-12-13
 - [test-plan](../test-plan/skill-factory-test-plan.md) 里对应的用例从“现在不通过”变成通过。
 - design 的需求对照表里，对应那一行改成“做到”。
 
-## 没做完的任务
+<a id="没做完的任务"></a>
+
+## 任务
 
 ## IMPL-A — 把格式规则放回仓库
 
@@ -34,7 +36,7 @@ last_verified: 2026-12-13
 
 **状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
 
-`CONVENTIONS.md` 规定 skill 的格式，`skill` 创建时要读它。但用户 2026-08-02 要求把它加进 `.gitignore`，所以只有本机的主工作目录里有一份。
+`CONVENTIONS.md` 规定 skill 的格式，`skill-builder` 创建 skill 时要读它。但用户 2026-08-02 要求把它加进 `.gitignore`，所以只有本机的主工作目录里有一份。
 把它放回 git，并改掉里面过时的 Cursor 安装位置。放回之前先查一遍，确认没有不该公开的内容。
 用户 2026-12-14 决定放回（ARD-H）。README 里的链接已加回。
 
@@ -47,10 +49,10 @@ last_verified: 2026-12-13
 
 `tools/check_skills.py` 现在只查 `name` 和 `description`。
 让它再查 `license`、`compatibility`、`metadata` 是否齐全，以及必备章节是否都有。
-同时补上缺的部分：9 个 skill 缺必备章节，名单见 design 的 DSGN-J。缺的字段已经补齐（2026-12-14）。
-导入的 4 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。
+同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 的 DSGN-J。缺的字段已经补齐（2026-12-14）。
+导入的 6 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。
 
-**Verify:** 拿掉一个 skill 的 `license`，检查报错；恢复以后，全部 26 个 skill 通过。
+**Verify:** 拿掉一个 skill 的 `license`，检查报错；恢复以后，全部 28 个 skill 通过。
 
 ## IMPL-C — 让 README 的目录和实际一致
 
@@ -104,7 +106,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 这条任务在本篇之内没有依赖，但它要等 walter-worker 的 install-and-uninstall 把安装做成 plugin（那边的 Plugin packaging 任务）以后才能完成。
 
-落实 PRD-V，规则见 [design 分篇](../design/skill-factory-design-namespace.md)的 DSGN-BE 到 DSGN-BG。要改三处：
+落实 PRD-V，规则见 [design 分篇](../design/skill-factory-design-namespace.md)的 DSGN-BE 到 DSGN-BG。要改三处，装上以后还有一步：
 
 - walter-worker 的 marketplace 把导入的 skill 拆成 `mattpocock-skills` 包，并让它随 `the-super-lab` 一起安装。
 - 本仓库的 pull request 30：导入的 skill 里跨包的路径改成写裸名和文件名；`check_skills.py` 把 `import-skills/` 当作这个包的根来查。
@@ -213,3 +215,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.2.0 | 2026-12-27 | 新增 IMPL-J：导入的 skill 能更新 |
 | 0.2.1 | 2026-12-27 | IMPL-J 完成 |
 | 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.3 | 2026-12-27 | 任务一节改名（其中多数已完成）；IMPL-A 用现在的名字；IMPL-B 的数目更新；IMPL-G 分清三处改动和装上以后的事 |
