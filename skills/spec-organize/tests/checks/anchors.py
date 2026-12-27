@@ -27,10 +27,10 @@ def _slug(title: str) -> str:
     return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
 
 
-def _prose(raw: str) -> str:
-    """The text without code and comments."""
+def _prose(raw: str, keep_lines: bool = False) -> str:
+    """The text without code and comments. `keep_lines` leaves every line break, so that line numbers stay right."""
     kept, in_list, code, after_blank = [], False, False, True
-    for line in without_fences(raw).splitlines():
+    for line in without_fences(raw, blank=keep_lines).splitlines():
         blank = not line.strip()
         if not blank:
             if _LIST.match(line):
@@ -40,7 +40,8 @@ def _prose(raw: str) -> str:
             code = not in_list and line.startswith(("    ", "\t")) and (code or after_blank)
         kept.append("" if code else line)
         after_blank = blank
-    return _CODE.sub("", _COMMENT.sub("", "\n".join(kept)))
+    gone = (lambda m: "\n" * m.group(0).count("\n")) if keep_lines else ""
+    return _CODE.sub(gone, _COMMENT.sub(gone, "\n".join(kept)))
 
 
 def _exists(dest: Path) -> bool:
@@ -64,32 +65,32 @@ def _ids(text: str) -> set[str]:
     return found
 
 
+def link_problem(path: Path, target: str, cache: dict[Path, set[str]]) -> str | None:
+    """Why the link `target` in `path` does not open, or None. `cache` holds the anchors of the files read so far."""
+    if not target or _ELSEWHERE.match(target):
+        return None
+    file_part, _, frag = target.partition("#")
+    file_part, frag = unquote(file_part.partition("?")[0]), unquote(frag)
+    if "raw" in Path(file_part).parts or "…" in target or "..." in target:
+        return None
+    dest = path if not file_part else path.parent / file_part
+    if file_part.startswith("/"):  # from the root of the repository
+        root, specs, _ = path.absolute().as_posix().rpartition("/docs/features/")
+        if not specs:
+            return None
+        dest = Path(root + file_part)
+    if file_part and not _exists(dest):
+        return f"missing {'anchor' if frag else 'linked'} file: {file_part}"
+    dest = dest.resolve() if file_part else dest
+    if not frag or dest.suffix != ".md":
+        return None
+    if dest not in cache:
+        cache[dest] = _ids(dest.read_text(encoding="utf-8", errors="replace"))
+    return None if frag in cache[dest] else f"dead anchor: {frag}"
+
+
 def check_anchors(path: Path, text: str | None = None) -> list[Finding]:
     raw = text if text is not None else path.read_text(encoding="utf-8")
-    findings: list[Finding] = []
     cache: dict[Path, set[str]] = {path: _ids(raw)}
-    for m in _LINK.finditer(_prose(raw)):
-        target = m.group(1) or m.group(2) or ""
-        if not target or _ELSEWHERE.match(target):
-            continue
-        file_part, _, frag = target.partition("#")
-        file_part, frag = unquote(file_part.partition("?")[0]), unquote(frag)
-        if "raw" in Path(file_part).parts or "…" in target or "..." in target:
-            continue
-        dest = path if not file_part else path.parent / file_part
-        if file_part.startswith("/"):  # from the root of the repository
-            root, specs, _ = path.absolute().as_posix().rpartition("/docs/features/")
-            if not specs:
-                continue
-            dest = Path(root + file_part)
-        if file_part and not _exists(dest):
-            findings.append(Finding("anchors", str(path), f"missing {'anchor' if frag else 'linked'} file: {file_part}"))
-            continue
-        dest = dest.resolve() if file_part else dest
-        if not frag or dest.suffix != ".md":
-            continue
-        if dest not in cache:
-            cache[dest] = _ids(dest.read_text(encoding="utf-8", errors="replace"))
-        if frag not in cache[dest]:
-            findings.append(Finding("anchors", str(path), f"dead anchor: {frag}"))
-    return findings
+    targets = (m.group(1) or m.group(2) or "" for m in _LINK.finditer(_prose(raw)))
+    return [Finding("anchors", str(path), why) for target in targets if (why := link_problem(path, target, cache))]

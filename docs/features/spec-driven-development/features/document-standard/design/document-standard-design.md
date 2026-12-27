@@ -282,10 +282,19 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 **精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管；已有的 `## Flow` 不因为这一条删减（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：
 
-- 一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
+- 一个事实只写一次，写在管它的那篇文档里，别处引用它，写法见下面的「引用」。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
 - 一句话去掉以后，维护的人做法不会变，就不写。
 - 分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
 - 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
+
+**引用（MUST，由 spec-write 执行，由 spec-review 检查；`REF` 编号、链接和「spec 不链到 skill」由 `refs` 检查）。** 来源：parent PRD 的 PRD-AG（[ARD-EF](../../../decision-history/spec-driven-development-decision-history.md#ard-ef)）。一句话写在它的出处，别处引用它：
+
+- 出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 `[ARD-EB](../decision-history/<f>-decision-history.md#ard-eb)`。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）必须带链接；规则已经写全、后面括号里注明来源的编号，`Depends on`、`Blocks`、`Verify` 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。
+- 出处那段话没有编号的，给它一个 `REF` 编号（DSGN-F）。在这段话上面单独一行写锚点，锚点上下各空一行：`<a id="ref-kqt"></a>`。引用写成 `[REF-KQT](<相对路径>#ref-kqt)`。出处不显示编号。这段话到下一个空行为止。表格的一行、列表的一项、流程图的一个节点上面放不了锚点：引用它外面那个有编号的条目，或者先把这句话挪成单独一段。
+- 引用旁边可以留一句话，说这条规则管什么，方便人读。数值、条件、例外和清单只写在出处。
+- 引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人必须照做的；文档标准的规则不用每篇都引用。
+- 只在以后会放在一起的文件之间引用，用相对路径。`docs/features/` 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（`Spec:`、`Authoritative spec:`、`Contract authority:`），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用。写之前先想一下这两个文件以后会不会分开，会分开就不引用。
+- 这几种重复照旧允许：Decision Log 的一行和它的附录，正文和它的 ARD，PRD 的一条需求和落实它的 design 小节（PRD 用一句话说要什么，数值和条件写在 design），每篇各解释一次的名字（见可读性），图和流程图里的字。别的规则要求的重复也允许。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
 
@@ -323,8 +332,11 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 | `impl-plan` | `IMPL` | `IMPL-A` |
 | `test-plan` | `TST` | `TST-A` |
 | 未决问题 | `QUES` | `QUES-A` |
+| 没有编号、被别处引用的一段话 | `REF` | `REF-KQT` |
 
 研究类题目的前缀见 research-standard design 的 DSGN-E。
+
+`REF` 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 DSGN-E 的「引用」。出处只改措辞、意思没变的，`REF` 编号不变。
 
 **编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。
 
@@ -332,7 +344,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 
 **凡是要被引用的都要编号（MUST）。** 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（`0001`），也不能用 `PRD-1`、`FR-3`、`OQ-1`、`QUES-1`、`D1` 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 `DSGN-N-A`，只在本篇内使用。
 
-**编号的范围（MUST）。** 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 `<feature>/<编号>`，例如 `document-standard/DSGN-B`，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。
+**编号的范围（MUST）。** 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 `<feature>/<编号>`，例如 `document-standard/DSGN-B`，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。`REF` 编号是例外：它在整个 `docs/features/` 里唯一，引用时不带 feature。
 
 **整体设计的例外。** parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要编号（[ARD-AC](../../../decision-history/spec-driven-development-decision-history.md#ard-ac)）。
 
@@ -383,7 +395,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 | L1 决定性内容 | 行为、接口约定、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题 | 永远不删 |
 | L2 理由 | 为什么这样设计 | 可以压缩 |
 | L3 放弃的方案 | 为什么不选另一种做法 | 先删 |
-| L4 参考资料 | 引用、原始输出、例子 | 先删；已经在别处写过的事实，只能放链接 |
+| L4 参考资料 | 摘抄的资料、原始输出、例子 | 先删；已经在别处写过的事实，只能放链接 |
 
 ---
 
@@ -652,3 +664,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
 | 0.5.0 | 2026-12-27 | DSGN-E：关键字中英文都算对，加对照表（parent ARD-EA） |
 | 0.6.0 | 2026-12-27 | DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED） |
+| 0.7.0 | 2026-12-27 | DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 `REF` 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED） |

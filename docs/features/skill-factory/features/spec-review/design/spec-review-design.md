@@ -48,7 +48,7 @@ last_verified: 2026-12-26
 
 **DSGN-E 严重度 3 的门槛。** 一个问题至少要满足一条才算 3 级：违反 MUST 规则；两处说法不同；照着文档做的人会做错或做不下去。文档已经写明决定和理由，或已列为未决问题的，不再当作问题报；但审查的人有证据认为这条决定定错了，就按复议报 3 级，改法是请人答保留还是改，答过的同一个理由不再报；人答保留时，附加题问为什么保留，答案写进报告（SDD 的 ARD-EC）；只是希望多写理由或细节的，算 2 级。精简和可读性的规则不分新旧，旧文字照样查（SDD 的 ARD-EB）。建议该多大就写多大，不按改动上限缩小；超过上限的，写明超过了，由 spec-write 拆开或申请例外（SDD 的 ARD-ED）。关键字用中文还是英文都不算问题（SDD 的 ARD-EA）。报 3 级以上的问题之前，先在这组文档里找最接近答案的那一句：它已经回答了，就不报。文档说明自己是什么，例如示例、草稿、用模拟的数据，就照它说的读，不再问它到底是哪一种。说某个文件、章节或编号不存在之前，先按文档写的路径，在被审查的仓库里打开一次。
 
-**DSGN-F 精简。** 规则归 SDD（document-standard 的 DSGN-E「精简」，它的 ARD-DY）。哪些重复可以留、哪些不能省，都看那一节；新旧文字都查（SDD 的 ARD-EB）。同一个事实的几处重复，或者一篇里同一类的重复，合成一行，列出各处。该删的重复或空章节报严重度 3，为了省字漏掉不能省的内容报严重度 4；Flow 一节不查重复。不要求补写可省的章节。
+**DSGN-F 精简。** 规则归 SDD（document-standard 的 DSGN-E「精简」，它的 ARD-DY）。哪些不能省看那一节，哪些重复可以留看同一条的「引用」；新旧文字都查（SDD 的 ARD-EB）。同一个事实的几处重复，或者一篇里同一类的重复，合成一行，列出各处。该删的重复或空章节报严重度 3，为了省字漏掉不能省的内容报严重度 4；Flow 一节不查重复。不要求补写可省的章节。改法是引用出处，写法见 document-standard 的 [DSGN-E](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md)「引用」（SDD 的 [ARD-EF](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ef)）；spec 和 skill 都要用的规则，两边各写一遍的不报；这一篇用到一条本 feature 或本篇特有的规则，自己没写也没引用的，报严重度 3。
 
 ## Flow
 
@@ -131,7 +131,7 @@ flowchart TD
   sevParent["严重度 3 或以上"]
   sevRes["严重度 3 或以上"]
   nice["严重度 2：列为已跳过，<br/>不讨论"]
-  conc["重复或空章节是严重度 3；<br/>漏了该写的是严重度 4"]
+  conc["重复、空章节、用到的规则没引用是严重度 3；<br/>漏了该写的是严重度 4"]
   read["严重度 3：引用原句，<br/>给出直白的改写"]
   mech["引用时带上检查 id 和路径"]
   l1["记为一个问题"]
@@ -146,7 +146,7 @@ flowchart TD
   what -->|"违反了一条 NICE 规则"| nice
   what -->|"可读性：一个术语没有解释、术语表里<br/>也没有，或者有一节本科程序员读不懂"| read
   what -->|"自洽：spec 违反了它自己的一条规则，<br/>包括版本号升错了段"| sevSelf
-  what -->|"精简：内容有重复或空章节，不分新旧；<br/>或者为了省字漏了该写的"| conc
+  what -->|"精简：内容有重复或空章节，不分新旧；<br/>用到的规则没在这一篇引用；<br/>或者为了省字漏了该写的"| conc
   what -->|"parent initiative 的根目录缺 prd、design、<br/>decision-history、impl-plan、test-plan<br/>中的任何一篇"| sevParent
   what -->|"研究类 feature 违反了格式、<br/>一致性或证据的规则"| sevRes
   what -->|"缺 L1 内容，有不该出现的实现细节，<br/>或者关于当前实现的说法<br/>在代码里找不到依据"| l1
@@ -472,3 +472,4 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 | 0.4.0 | 2026-12-26 | DSGN-E：只管新内容的规则不拿来查旧文档；Testing Decisions：语义案例的执行器加了 `--clean`（SDD 的 IMPL-BE） |
 | 0.5.0 | 2026-12-27 | DSGN-E：不因为关键字用了中文或英文报问题（SDD 的 ARD-EA） |
 | 0.6.0 | 2026-12-27 | DSGN-E：定错的决定按复议报（SDD 的 ARD-EC）；精简不分新旧（ARD-EB）；建议不按改动上限缩小（ARD-ED）；Flow 加复议一支 |
+| 0.7.0 | 2026-12-27 | DSGN-F：重复的改法是引用；spec 和 skill 各写一遍的不报；引用不在用到它的文档里要报；Flow 的精简一支跟着改（SDD 的 ARD-EF） |

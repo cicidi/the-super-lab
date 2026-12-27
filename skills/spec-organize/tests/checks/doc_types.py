@@ -23,7 +23,8 @@ ALL_TYPES = SOFTWARE_TYPES + RESEARCH_TYPES + (REPORT_TYPE,)
 
 SOFTWARE_ID_PREFIXES = ("PRD", "DSGN", "ARD", "IMPL", "TST", "QUES")
 RESEARCH_ID_PREFIXES = ("RQ", "SYN", "KJ", "MON", "VER", "EV")
-ALL_ID_PREFIXES = SOFTWARE_ID_PREFIXES + RESEARCH_ID_PREFIXES + ("HYP",)
+# REF: the id of a passage that has none of its own; it belongs to no document type (ARD-EF, checks/refs.py).
+ALL_ID_PREFIXES = SOFTWARE_ID_PREFIXES + RESEARCH_ID_PREFIXES + ("HYP", "REF")
 
 # Research features need these three; monitoring-plan and verification only
 # when the study makes predictions (research-standard DSGN-I).

@@ -168,6 +168,8 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AF**：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（[ARD-EC](../decision-history/spec-driven-development-decision-history.md#ard-ec)）。
 
+**PRD-AG**：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md)「引用」（[ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)）。
+
 ## Out of Scope
 
 - 真实下单、订票、交易。执行只做到 mock MCP 的调用记录。
@@ -236,3 +238,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.3.0 | 2026-12-26 | 新增 PRD-AE：新写的 spec 要精简（ARD-DY） |
 | 0.4.0 | 2026-12-27 | PRD-AD：关键字中英文都要支持（ARD-EA） |
 | 0.5.0 | 2026-12-27 | PRD-C：大改可以申请例外（ARD-ED）；PRD-AE：精简不分新旧（ARD-EB）；新增 PRD-AF：复议（ARD-EC） |
+| 0.6.0 | 2026-12-27 | 新增 PRD-AG：一句话只写一处，别处引用（ARD-EF） |

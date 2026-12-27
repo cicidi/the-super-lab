@@ -7,7 +7,8 @@ Checks each SKILL.md, and every other top-level `.md` file beside it (method fil
 these need no frontmatter), for:
   frontmatter  YAML parses; `name` equals the directory name; `description` is set (SKILL.md only)
   skill-ref    every `/name` in backticks names a skill that exists
-  link         every relative markdown link resolves to a file
+  link         every relative markdown link resolves to a file; when that file is markdown in the skill's folder,
+               its `#fragment` is a heading or an `<a id>` of the file
   repo-path    every `skills/...`, `import-skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
   plugin-path  every `${CLAUDE_PLUGIN_ROOT}/...` path exists in the plugin the file ships in: the repo root for
                skills/, and their own folder for import-skills/ and personal-skills/ (skill-factory ARD-I)
@@ -26,12 +27,15 @@ Exit 0 when nothing is found.
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 
 from update_imported_skills import SOURCE
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "skills/spec-organize/tests"))
+from checks.anchors import _ids as fragments_of  # noqa: E402  the headings and `<a id>` of a markdown text, as the spec checks read them
 IMPORT_ROOT = "import-skills"  # skills by other authors (skill ARD-N)
 OWNER = "cicidi"
 SKILL_ROOTS = ("skills", IMPORT_ROOT, "personal-skills")
@@ -145,8 +149,18 @@ def check_spec(path, folder, text):
     return []
 
 
+def dead_fragment(dest, frag, seen):
+    """True when `frag` is no heading and no `<a id>` of the markdown file `dest`. `seen` keeps the files read."""
+    if not frag or dest.suffix != ".md":
+        return False
+    if dest not in seen:
+        seen[dest] = fragments_of(dest.read_text(encoding="utf-8", errors="replace"))
+    return unquote(frag) not in seen[dest]
+
+
 def check_body(path, text, known, retired_re):
     out = []
+    seen = {}
     folder = (ROOT / path).parent.resolve()
     skill_dir = folder
     in_skill = folder.parent.name in SKILL_ROOTS and folder.parent.parent == ROOT.resolve()
@@ -173,13 +187,17 @@ def check_body(path, text, known, retired_re):
             for name in sorted(set(retired_re.findall(line))):
                 out.append(f"{path}:{no} retired: {name} was a skill and no longer exists")
         for target in (a or b for a, b in LINK.findall(line)):
-            if re.match(r"^(https?:|mailto:|#|~|/)", target):
+            if re.match(r"^(https?:|mailto:|~|/)", target):
                 continue
-            file = target.split("#", 1)[0]
-            if file and not (ROOT / path.parent / file).exists():
+            file, _, frag = target.partition("#")
+            dest = ROOT / path.parent / file if file else ROOT / path  # `#fragment` alone: this file
+            if not dest.exists():
                 out.append(f"{path}:{no} link: {target} does not resolve")
-            elif file and in_skill and not (ROOT / path.parent / file).resolve().is_relative_to(skill_dir):
-                out.append(f"{path}:{no} escape: {target} leaves the skill folder; write ${{CLAUDE_PLUGIN_ROOT}}/...")
+            elif not dest.resolve().is_relative_to(skill_dir):
+                if in_skill:
+                    out.append(f"{path}:{no} escape: {target} leaves the skill folder; write ${{CLAUDE_PLUGIN_ROOT}}/...")
+            elif dead_fragment(dest, frag, seen):
+                out.append(f"{path}:{no} link: {target} does not resolve: {dest.name} has no heading or anchor `{frag}`")
         for rel in PLUGIN_PATH.findall(line):
             rel = rel.split("#", 1)[0].rstrip(".,;:")
             if not (plugin_root / rel).exists():

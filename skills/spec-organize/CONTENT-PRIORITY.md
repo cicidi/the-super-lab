@@ -64,6 +64,10 @@ Restating a fact is not a level, it is a defect: it creates a second place to
 update and a second place to be wrong. When lint or a reader finds one, replace
 the copy with a link to the document that owns it.
 
+One case is not a duplicate: a rule that a spec and a skill both need. The two
+will not stay in one place, so no link runs between them and the text is
+written out on both sides (`SPEC-STANDARD.md`, Citing instead of repeating).
+
 The link survives trimming as long as something depends on following it. What
 never survives is the copy. This is the same rule as the duplication section of
 `SPEC-HEALTH.md`, seen from the trimming side.

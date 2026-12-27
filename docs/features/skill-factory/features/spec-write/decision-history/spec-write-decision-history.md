@@ -35,6 +35,8 @@ last_verified: 2026-12-27
 
 **Depends on:** spec-driven-development/ARD-DY
 
+**Dependency review:** spec-driven-development/ARD-DY 2026-12-27 keep: ARD-DY 只是把「放链接」改成「引用它」，措辞检查这一条不受影响（agent 判的）
+
 <a id="ard-a"></a>
 
 ### ARD-A

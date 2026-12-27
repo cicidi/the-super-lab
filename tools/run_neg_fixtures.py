@@ -23,6 +23,7 @@ from checks.sections import check_sections  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.size import check_size  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
+from checks.refs import check_refs  # noqa: E402
 from checks.audience_authority import check_audience_authority  # noqa: E402
 from checks.open_questions import check_open_questions  # noqa: E402
 from checks.anchors import check_anchors  # noqa: E402
@@ -77,6 +78,9 @@ CASES: list[tuple[str, str, object]] = [
     ("bad-change-log-version", "change_log", check_change_log),
     ("bad-wording", "wording", check_wording),
     ("decision-deps", "decision_deps", check_decision_deps),
+    ("ref-two-homes", "refs", check_refs),
+    ("ref-bare-id", "refs", check_refs),
+    ("ref-link-into-skill", "refs", check_refs),
 ]
 
 
@@ -97,7 +101,7 @@ def _run_case(name: str, check: str, fn) -> list:
                 if any(f.check == check for f in findings):
                     return []
         return [f"{name}: no {check} finding"]
-    if fn is check_no_commit_tree or fn is check_collision:
+    if fn in (check_no_commit_tree, check_collision, check_refs):
         root = base / "docs" / "features"
         if not root.is_dir():
             return [f"{name}: missing docs/features"]

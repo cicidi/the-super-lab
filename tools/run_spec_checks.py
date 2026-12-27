@@ -24,6 +24,7 @@ from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
+from checks.refs import check_refs  # noqa: E402
 from checks.research import check_research_feature, is_research_feature  # noqa: E402
 from checks.runners import run_file  # noqa: E402
 from checks.struck_links import check_struck_links  # noqa: E402
@@ -69,7 +70,7 @@ def main() -> None:
         print("usage: run_spec_checks.py [--summary] [docs/features/path]")
         print("  Without a path: docs/features of the repository of the current folder")
         print("  Per-file: frontmatter, paths, sections, decision_log, change_log, ids, size")
-        print("  Tree (under docs/features/): collision, index_book, no_commit; parent five-doc when linting a feature root")
+        print("  Tree (under docs/features/): collision, index_book, no_commit, refs; parent five-doc when linting a feature root")
         print("  Research features (proposal/synthesis/judgment-log/...): evidence ids, RQ coverage, no mixed type names")
         sys.exit(0)
     summary_only = "--summary" in flags
@@ -84,6 +85,7 @@ def main() -> None:
         if features_root.is_dir():
             findings.extend(_filter_collision(check_collision(features_root)))
             findings.extend(check_no_commit_tree(features_root))
+            findings.extend(check_refs(features_root))  # the whole tree, whatever the target: a REF id is unique in it
         if root == TOOLS.parent or (root / "docs/INDEX.md").is_file():  # another repository may keep no index
             findings.extend(check_index_book(root))
         findings.extend(check_book(root))

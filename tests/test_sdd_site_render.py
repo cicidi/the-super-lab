@@ -12,10 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "skills/spec-organize/tests"))
 
 from build_sdd_reader import inline_figures, md_to_html  # noqa: E402
 import build_sdd_site  # noqa: E402
 from build_sdd_site import _badge_levels, _callout_label  # noqa: E402
+from checks.refs import check_refs  # noqa: E402
 
 
 class TestClauseAnchors(unittest.TestCase):
@@ -321,6 +323,59 @@ class TestBuildAnotherProject(unittest.TestCase):
             target = (Path(tmp) / "docs/book/html/demo/judgment-log/demo-judgment-log.html").read_text(encoding="utf-8")
             self.assertIn('id="KJ-A"', target)
             self.assertNotIn("引用它的判断", target)
+
+
+class TestRefIds(unittest.TestCase):
+    """A REF id needs no place in the builders' lists of id prefixes (ARD-EF): its home is an anchor line and
+    its citation a link, and both are kept as written. In those lists a bare REF id would become a second home."""
+
+    def test_home_and_citation_are_kept_as_written(self) -> None:
+        body = md_to_html('<a id="ref-kqt"></a>\n\nA limit.\n\nSee [REF-KQT](#ref-kqt) and [REF-KQT](x.md#ref-kqt).\n')
+        self.assertIn('<a id="ref-kqt"></a>\n<p>A limit.</p>', body)
+        self.assertIn('<a href="#ref-kqt">REF-KQT</a> and <a href="x.md#ref-kqt">REF-KQT</a>', body)
+        page = "demo/design/demo-design.html"
+        stamped = build_sdd_site._stamp_ids(body, page)
+        self.assertEqual(build_sdd_site._linkify(stamped, build_sdd_site.FEATURES / "demo/design/demo-design.md", page), body)
+
+    # markdown, the page holds the anchor, the check `refs` passes it
+    PLACEMENTS = [
+        ('<a id="ref-kqt"></a>\n\nA limit.\n', True, True),
+        ('Before.\n\n<a id="ref-kqt"></a>\n\nA limit.\n', True, True),
+        ('<a id="glossary"></a><a id="ref-kqt"></a>\n\nA limit.\n', True, True),
+        ('Before.\n\n<a id="ref-kqt"></a>', True, True),
+        ('Before.\n\n<a id="ref-kqt"></a>\nA limit.\n', True, False),  # the check asks for more than the builder needs
+        ('## Limits\n<a id="ref-kqt"></a>\n\nA limit.\n', True, False),
+        ('- an item\n<a id="ref-kqt"></a>\n\nA limit.\n', True, False),
+        ('Text right above.\n<a id="ref-kqt"></a>\n\nA limit.\n', False, False),
+        ('<!-- a note -->\n<a id="ref-kqt"></a>\n\nA limit.\n', False, False),
+        ('<a id="ref-kqt"></a> A limit.\n', False, False),
+        ('A limit. <a id="ref-kqt"></a>\n\nNext.\n', False, False),
+        ('<a id="ref-kqt"></a> <!-- a note -->\n\nA limit.\n', False, False),
+        ("<a id='ref-kqt'></a>\n\nA limit.\n", False, False),
+        ('<a name="ref-kqt"></a>\n\nA limit.\n', False, False),
+    ]
+
+    def test_refs_passes_no_anchor_that_the_page_shows_as_text(self) -> None:
+        """The check and the builder read the same placements of an anchor line. The check may ask for more than
+        the builder needs; an anchor that the builder prints as text is always a finding."""
+        for md, on_page, passes in self.PLACEMENTS:
+            with self.subTest(md=md), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "docs/features/demo/design/demo-design.md"
+                path.parent.mkdir(parents=True)
+                path.write_text(md, encoding="utf-8")
+                found = [f.message for f in check_refs(Path(tmp) / "docs/features")]
+                kept = '<a id="ref-kqt"></a>' in md_to_html(md)
+                self.assertEqual((kept, not found), (on_page, passes), found)
+                self.assertTrue(kept or found, "the check passes an anchor that the page shows as text")
+
+    def test_a_bare_ref_id_gets_no_anchor_of_its_own(self) -> None:
+        body = md_to_html("## REF-KQT a limit\n\n**REF-KQT** again.\n\n| REF-KQT | x |\n|---|---|\n| REF-KQT | y |\n")
+        self.assertNotIn('id="REF-KQT"', body)
+        lookup, build_sdd_site._lookup_id = build_sdd_site._lookup_id, lambda page, token: page
+        try:
+            self.assertEqual(build_sdd_site._stamp_ids(body, "demo/design/demo-design.html"), body)
+        finally:
+            build_sdd_site._lookup_id = lookup
 
 
 if __name__ == "__main__":

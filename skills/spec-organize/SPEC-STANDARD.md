@@ -67,8 +67,8 @@ Each case names the automated test that runs it, or says it is done by hand and 
 
 ## IDs (MUST)
 
-Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
-IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence.
+Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). A cited passage that has no id of its own gets `REF-` plus three capital letters picked at random (`REF-KQT`; see **Citing instead of repeating**). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
+IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence. A `REF-` id is the exception: it is unique in all of `docs/features/` and is cited without a feature name.
 Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
 ## Keywords (MUST, ARD-EA)
@@ -99,10 +99,24 @@ Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must
 
 Text of any age: old text has no exemption (ARD-EB). An existing `## Flow` section is not cut down for this rule.
 
-- State a fact once, in the document that has authority over it, and link from the others. A design states a skill's behavior and limits; commands, prompt text and operating detail stay in `SKILL.md`. A repeat that another rule asks for (a figure, a Decision Log row, the body and its ARD, this file's summaries) is fine.
+- State a fact once, in the document that has authority over it, and cite it from the others (**Citing instead of repeating**, below). A design states a skill's behavior and limits; commands, prompt text and operating detail stay in `SKILL.md`. A repeat that another rule asks for is fine; the list is under **Citing instead of repeating**.
 - Leave out a sentence that would not change what a maintainer does.
 - Draw a flowchart only where branches cannot be followed in prose. Without one, still ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
 - Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, or a `not apply` that another rule asks for.
+
+## Citing instead of repeating (MUST)
+
+A statement is written once, at its home. Everywhere else it is cited.
+
+- **An item with an id** (a requirement, a design clause, a decision, a task, a test case, an open question): write its id and a relative link beside it, for example `[ARD-EB](../decision-history/<f>-decision-history.md#ard-eb)`. Link to the anchor when the home has one, otherwise to the file. The link is required where the id stands in place of the rule ("see X", "as X says"). An id in brackets after a rule that is written out in full, an id in a `Depends on`, `Blocks` or `Verify` line, and an id in a Change Log row may stay bare; the site adds the link. To cite a whole file, for example a piece of evidence, link to the file; it needs no id.
+- **A passage without an id:** give it a `REF-` id. Above the passage write the anchor on a line of its own, with an empty line above and below it: `<a id="ref-kqt"></a>`. Cite it as `[REF-KQT](<relative path>#ref-kqt)`. The home shows no id. The passage runs to the next empty line. A table row, a list item or a flowchart node cannot carry the anchor: cite the numbered item around it, or first move the sentence into a paragraph of its own. Pick the three letters at random and check that `grep -rn 'id="ref-kqt"' docs/features` finds nothing. Rewording the home without changing its meaning keeps the id.
+- **One short sentence may stay** beside the citation and say what the rule is about, for the human reader. Values, conditions, exceptions and lists stand only at the home.
+- **Cite in the document that relies on the rule.** A citation that stands only in a README, an index or another document is not enough: a reader who opens only this document never sees it. This means a rule that is specific to this feature or this document and that a person who edits the document must follow; the rules of this standard are not cited in every document.
+- **Cite only between files that will stay together**, by relative path. Documents inside `docs/features/` cite each other. A spec never links into a skill's files (a markdown link; a path in backticks that says where something lives is fine), and a skill never cites the spec in place of a rule it needs: the two will not stay in one place, and when the cited file is gone the whole rule is gone. What both sides need is written out on both sides, and that is not a repeat. A line that names a skill file's design for the person who changes it (`Spec:`, `Authoritative spec:`, `Contract authority:`), and a spec id in brackets after a rule that is written out in full, are not citations in this sense. Before you write a citation, ask whether the two files will stay together; if they will not, write the text out.
+- **Inside one skill's folder** the same holds: write a rule once and cite it by a relative link to the file or to its heading. A file in another skill folder of the same plugin is named as `${CLAUDE_PLUGIN_ROOT}/<path from the plugin root>`, never as `../`.
+- Still fine as repeats: a Decision Log row and its appendix entry, the body and its ARD, a PRD requirement and the design clause that carries it out (the PRD says in one sentence what is wanted; values and conditions stand in the design), a name explained once in each document (**Readability**), text inside a figure or a flowchart, and this file's summaries. A repeat that another rule asks for is fine too.
+
+The `refs` check reports a `REF-` id with two homes, an anchor that does not stand on a line of its own with an empty line above and below it, a `REF-` id written without a link, a link whose anchor does not match its id or does not lead to the home, a cited id that has no home, and a link from a spec into a skill's files.
 
 ## Readability (MUST)
 
@@ -186,7 +200,7 @@ Rules this section does not state come from the software type in the second colu
 
 ## Chapter 1 — Path, permission, scope
 
-**spec-write** may create or edit committed spec markdown. **spec-review** reports only. Paths and filenames follow **Path & filename** above. One fact has one home; other docs link to it. Before editing, list every doc that states the same fact and change those to links.
+**spec-write** may create or edit committed spec markdown. **spec-review** reports only. Paths and filenames follow **Path & filename** above. One fact has one home; other docs cite it (**Citing instead of repeating**). Before editing, list every doc that states the same fact and change those to citations.
 
 ## Chapter 2 — What to write, what to skip, how to say it
 

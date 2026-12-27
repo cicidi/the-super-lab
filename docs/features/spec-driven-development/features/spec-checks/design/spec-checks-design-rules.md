@@ -62,7 +62,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 ### DSGN-D — 哪些检查对哪个目标运行
 
 检查模块是 `skills/spec-organize/tests/checks/` 下的 Python 文件，这是入口 PRD 里较早的 PRD-F4。
-这个目录有 37 个 Python 文件：34 个检查模块，加上 `__init__.py`、`runners.py`、`doc_types.py` 三个辅助文件（`tools/must_registry_coverage.py` 把这三个排除在检查模块之外）。
+这个目录有 38 个 Python 文件：35 个检查模块，加上 `__init__.py`、`runners.py`、`doc_types.py` 三个辅助文件（`tools/must_registry_coverage.py` 把这三个排除在检查模块之外）。
 每个模块查什么规则，由 SDD 的文档标准规定，并列在 MUST 清单里（DSGN-E），本篇不重复。
 别的文档都没有写的一点是：检查器不是对每个目标都跑同一组模块。
 这一点对 PRD-C 很要紧，因为「一个目录没有问题」和「整棵树没有问题」说的不是同一件事。
@@ -70,7 +70,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 | 组 | 模块 | 什么时候跑 | 查的是什么 |
 |---|---|---|---|
 | 逐文件 | `checks/runners.py` 列出的 23 个检查函数：19 个模块各一个（其中有 `frontmatter`、`paths`、`sections`、`ids`、`size`、`decision_log`、`open_questions`、`anchors`、`impl_tasks`、`marks`），加上 `research` 模块的 4 个 | 总是跑 | 目标路径下的每个 markdown 文件 |
-| 仓库级 | 十一个模块，查的是要把整个仓库放在一起才看得出的事。`collision` 查 feature 和文件有没有撞名；`no_commit` 查有没有提交了不该提交的路径；`index_book` 查 `docs/INDEX.md` 有没有断掉的链接和漏列的文档；`book` 和 `publish_nav` 查 `docs/book/` 下的摘要页和导航是不是只指向已提交的正式文档；`build_version` 查 build 号是不是只印在首页；`paired_html` 查手工维护的 HTML 和它的 markdown 是否一致；`registry_provenance` 查 MUST 清单每一条的出处找不找得到；`figure_tree` 查有没有没人引用的插图；`wording` 查有没有用 spec 的中文译名，也查各个 skill 目录，只对 the-super-lab 自己跑；`decision_deps` 查决定之间的依赖 | 传进来的路径里含有 `docs/features` 这段文字时 | 目标路径所在的整个仓库，不只是目标目录 |
+| 仓库级 | 十二个模块，查的是要把整个仓库放在一起才看得出的事。`collision` 查 feature 和文件有没有撞名；`no_commit` 查有没有提交了不该提交的路径；`index_book` 查 `docs/INDEX.md` 有没有断掉的链接和漏列的文档；`book` 和 `publish_nav` 查 `docs/book/` 下的摘要页和导航是不是只指向已提交的正式文档；`build_version` 查 build 号是不是只印在首页；`paired_html` 查手工维护的 HTML 和它的 markdown 是否一致；`registry_provenance` 查 MUST 清单每一条的出处找不找得到；`figure_tree` 查有没有没人引用的插图；`wording` 查有没有用 spec 的中文译名，也查各个 skill 目录，只对 the-super-lab 自己跑；`decision_deps` 查决定之间的依赖；`refs` 查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件（SDD 的 ARD-EF） | 传进来的路径里含有 `docs/features` 这段文字时 | 目标路径所在的整个仓库，不只是目标目录 |
 | 只查 SDD | `test_trace`、`struck_links` | 同上 | 永远是 `docs/features/spec-driven-development` 这个目录，不管目标是什么 |
 | 只查目标 | `parent_complete` | 只在目标本身是顶层 feature 目录 `docs/features/<名字>/` 时 | 这一个 feature 的文档类型齐不齐：一般是五种，研究类 feature 是三种，只放 `report` 的 feature 不要求 |
 | 研究类 | `checks/research.py` 里按 feature 查的规则 | 对目标和它下面每个研究类 feature 的目录 | 这个 feature 的证据、判断和预测 |
@@ -124,7 +124,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 「字母后面跟数字」的编号，例如 `PRD-F1`，它不报，虽然标准不允许编号里有数字。
 本 feature 的 PRD 入口里就有这样的编号，检查能通过（QUES-D）。
 
-`skills/spec-organize/tests/checks/README.md` 列了 34 个检查模块里的 26 个。
+`skills/spec-organize/tests/checks/README.md` 列了 35 个检查模块里的 27 个。
 没列的 8 个是 `book`、`build_version`、`figures`、`figure_tree`、`publish_nav`、`registry_provenance`、`research` 和 `test_trace`。以目录里实际有的文件为准。
 
 ### DSGN-E — MUST 清单的工具
@@ -167,15 +167,15 @@ design 里新加一行 MUST 规则而没有进清单，前三个工具都不会�
 
 | 工具 | 做什么 | 通过时打印 | 退出码 |
 |---|---|---|---|
-| `tools/run_neg_fixtures.py` | 对 `fixtures/neg/` 下每个反例的目录运行它对应的检查，要求至少有一个问题带着预期的检查编号 | `ok: 37 neg fixtures` | 有反例没被报出来时是 1，每个这样的反例打印一行 |
+| `tools/run_neg_fixtures.py` | 对 `fixtures/neg/` 下每个反例的目录运行它对应的检查，要求至少有一个问题带着预期的检查编号 | `ok: 40 neg fixtures` | 有反例没被报出来时是 1，每个这样的反例打印一行 |
 | `tools/run_pos_fixtures.py` | 对 `fixtures/pos/` 下每个 markdown 文件运行全部逐文件检查 | `ok: 16 pos markdown file(s)` | 有问题时是 1，每个问题打印一行 |
-| `tools/check_neg_fixture_catalog.py` | 把 `fixtures/neg/` 下的目录和运行器里的反例名单对一遍 | `ok: 34 neg fixtures synced with runner` | 有目录不在名单里，或者名单里的反例没有目录时是 1 |
+| `tools/check_neg_fixture_catalog.py` | 把 `fixtures/neg/` 下的目录和运行器里的反例名单对一遍 | `ok: 37 neg fixtures synced with runner` | 有目录不在名单里，或者名单里的反例没有目录时是 1 |
 | `tools/check_pos_fixture_catalog.py` | 把 `fixtures/pos/` 下的目录和工具里写死的五个名字对一遍 | `ok: 5 pos fixtures synced with README` | 两边不一样时是 1 |
 | `tools/check_review_case_catalog.py` | 把带 `expected.yaml` 的 spec-review 案例目录和 `cases/README.md` 里的表对一遍；再查每个 `semantic:` 段的字段齐全、编号不重复 | `ok: 19 review cases synced with README, 7 semantic blocks well formed` | 两边不一样，或者有一段写得不对时是 1 |
 
 样例目录在 `skills/spec-organize/tests/fixtures/` 下。
-这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-26 运行的，审查案例那一行是 2026-12-27 的。
-37 和 34 两个数字不一样，是因为 37 个反例里有 4 个共用 `figures/` 这一个目录。
+这五个工具都只读，只需要 Python 3，失败信息打印在标准错误里，都在机械闸门里跑。上表的输出是 2026-12-26 运行的，两个反例工具和审查案例那三行是 2026-12-27 的。
+40 和 37 两个数字不一样，是因为 40 个反例里有 4 个共用 `figures/` 这一个目录。
 三个核对工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：各加一个没登记的目录，三个工具都以 1 退出并说出多的是哪个目录。
 
 有两点容易漏看。
@@ -275,3 +275,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.11.0 | 2026-12-27 | DSGN-I：哪些决定能放行删除写清楚；看子编号和中文文件名 |
 | 0.11.1 | 2026-12-27 | `impl_tasks` 也查 `###` 标题和子编号；一个任务到哪里为止写清楚 |
 | 0.11.2 | 2026-12-27 | 审查案例的两处打印结果改成 19 个、7 个语义案例（SDD 的 IMPL-BG） |
+| 0.12.0 | 2026-12-27 | DSGN-D：新增仓库级检查 `refs`（SDD 的 ARD-EF）；模块数、反例数跟着改 |

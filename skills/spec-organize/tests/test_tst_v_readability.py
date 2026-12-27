@@ -123,7 +123,7 @@ def _terms(doc: str, glossary: str = "", *listed: tuple[str, str]) -> list[str]:
     return rr.unexplained_terms(doc, glossary, lambda _prompt: answer)[0]
 
 
-@pytest.mark.parametrize("term", ["ARD-A", "DSGN-N-F", "tools/run_x.py", "eval.yaml", "--dry-run", "judge_claude"])
+@pytest.mark.parametrize("term", ["ARD-A", "DSGN-N-F", "REF-KQT", "tools/run_x.py", "eval.yaml", "--dry-run", "judge_claude"])
 def test_ids_files_and_commands_are_not_terms(term):
     line = f"见 {term} 的规则。"
     assert _terms(line, "", (term, line)) == []

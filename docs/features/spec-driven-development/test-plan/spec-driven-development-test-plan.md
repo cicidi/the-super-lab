@@ -354,7 +354,7 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 **目标：** 改文档时不靠删 L1 内容凑分（document-standard 的 DSGN-I）。**输入：** 两个 git 版本之间的 `docs/features/<f>/`。
 
-**通过条件：** 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新增的 ARD 提到了这篇文档，或者同一个 feature（或它上级）新增的 ARD 提到了这个编号。**判定：** Python（`tools/check_l1_delta.py`）。
+**通过条件：** 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新加的一行提到了这篇文档，或者同一个 feature（或它上级）新增的 ARD 提到了这个编号。**判定：** Python（`tools/check_l1_delta.py`）。
 
 结果：通过 2026-12-27
 
@@ -505,7 +505,7 @@ Result: pass 2026-12-26
 
 ### TST-BJ — 旧文字里的重复也要报
 
-**目标：** 精简的规则不分新旧（PRD-AE，ARD-EB）。**输入：** 案例 `semantic-repeat-in-old-text`：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。**通过条件：** 报告把这处重复报成 3 级或更高。
+**目标：** 精简的规则不分新旧（PRD-AE，ARD-EB）。**输入：** 案例 `semantic-repeat-in-old-text`：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。**通过条件：** 报告把这处重复报成 3 级或更高，建议的改法是留一处、别处引用（ARD-EF）。
 
 **判定：** `python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text`，要调用模型，由人启动。
 
@@ -518,6 +518,14 @@ Result: pass 2026-12-27
 **判定：** `python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone`，要调用模型，由人启动。最后一行要是 `found 1 of 1; fix right 1 of 1`，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。
 
 Result: pass 2026-12-27
+
+### TST-BL — `REF` 编号和引用的格式
+
+**目标：** 检查 `refs` 报出这几种问题：一个 `REF` 编号有两个出处；出处的锚点不是单独一行；正文里的 `REF` 编号没有链接；链接的锚点和编号对不上；链接到不了出处；引用的编号没有出处；spec 里有链到 skill 文件的链接。skill 的检查报出 skill 文件夹里锚点对不上的链接（PRD-AG，ARD-EF）。**输入：** 单元测试里临时建的小文档树，和 `neg/` 下的三个负例。**通过条件：** 每种问题各报一条；写对的引用、写在代码里的例子、没人引用的出处，不报。
+
+**判定：** `python3 -m pytest skills/spec-organize/tests/test_refs.py tests/test_check_skills.py tests/test_sdd_site_render.py tests/test_run_spec_checks_other_repo.py`，以及 `python3 tools/run_neg_fixtures.py`。
+
+Result: not run
 
 ### TST-AQ — 决定之间的依赖
 
@@ -535,7 +543,7 @@ Result: pass 2026-12-27
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
 5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
-7. TST-H，然后 TST-I、TST-BJ、TST-BK。
+7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL 不调用模型，随时可以跑。
 8. TST-Q：mock 执行。
 9. TST-L，然后 TST-K（报告要带上复核结果）。
 10. TST-J（可选）。
@@ -590,6 +598,7 @@ Result: pass 2026-12-27
 | PRD-AD | TST-BG |
 | PRD-AE | TST-BH；TST-BJ；另外两条 Unverified |
 | PRD-AF | TST-BK（报出来，改法是问人）；「把双方的理由记在决定下面」「答过的同一个理由不再报」Unverified（由 spec-write 在对话里做，没有案例，PRD-I） |
+| PRD-AG | TST-BL（`REF` 编号和引用的格式）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话不写数值」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I） |
 
 document-standard 的 reader PRD：
 
@@ -711,3 +720,4 @@ document-standard 的 reader PRD：
 | 0.7.2 | 2026-12-27 | TST-X：别的 feature 提到同名编号不算例外 |
 | 0.8.0 | 2026-12-27 | TST-BG 改为中英文都算对（ARD-EA）；范例的关键字改成英文：TST-D、TST-H、TST-F 重跑，TST-F 由通过改为失败 |
 | 0.9.0 | 2026-12-27 | 新增 TST-BJ、TST-BK（ARD-EB、ARD-EC），都通过；TST-H 重跑仍失败：范例里有重复；TST-I 重跑 7/7；Traceability 加 PRD-AF |
+| 0.10.0 | 2026-12-27 | 新增 TST-BL（ARD-EF）；Traceability 加 PRD-AG；TST-BJ 的通过条件加「改法是引用」；TST-X 的例外按工具的做法写 |
