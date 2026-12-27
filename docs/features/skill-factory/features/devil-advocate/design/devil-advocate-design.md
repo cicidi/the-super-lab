@@ -63,6 +63,8 @@ last_verified: 2026-12-26
 
 **DSGN-G 证据和保密（PRD-I）。** 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。
 
+**DSGN-H 记下谁反驳谁（PRD-J）。** 对象是文件，并且环境变量 `CLAUDE_CODE_SESSION_ID` 有值时，Step 1 最后跑一次 walter-worker 的命令 `ww session relate "$CLAUDE_CODE_SESSION_ID" --against-writer <文件的绝对路径>`。最后写这个文件的是哪个 session，由命令从数据库里查，agent 不猜；查不到，或者就是自己写的，它什么都不记。没有 `ww`、版本太旧或命令失败时直接往下走，不重试，也不告诉用户（[ARD-D](../decision-history/devil-advocate-decision-history.md#ard-d)）。三个角色是同一个 session 里的子 agent，不算 session，所以它们之间不记。
+
 ## Flow
 
 本节画出这个 skill 从开始到结束的每一步和每一个分支。要改流程，先改本节的图，再改 `SKILL.md`。
@@ -116,6 +118,7 @@ flowchart TD
   ignored{"路径被 git 忽略了吗？<br/>（不在 git 仓库里算是）"}
   exclude["加进 git 的 info/exclude，<br/>交回时说明"]
   open["建好全文文件；告诉用户要审什么、<br/>最多五轮、写到哪里；不等确认就开始"]
+  relate["对象是文件时跑一次 ww session relate，<br/>记下谁反驳谁；失败也往下走（DSGN-H）"]
   back(["回到主流程：有对象"])
   start --> look
   look --> clear
@@ -134,7 +137,8 @@ flowchart TD
   ignored -->|"否"| exclude
   ignored -->|"是"| open
   exclude --> open
-  open --> back
+  open --> relate
+  relate --> back
 ```
 
 ### Step 2：一轮辩论
@@ -181,6 +185,7 @@ flowchart TD
 
 - `python3 tools/check_skills.py skills/devil-advocate`：格式、`Spec:` 一行和 Flow 一节。
 - 2026-12-27 用小模型在一次性仓库里测过（ARD-C）。多于一轮的辩论和投票还没有测到。
+- 2026-12-27 用两个真实的 session 测过 DSGN-H：一个写方案，另一个用本 skill 反驳它，walter-worker 的数据库里存下了一条对抗关系。
 - 辩论的质量靠人看。每次改动辩论规则后，拿一个真实的结论跑一次，看报告里的每条意见有没有证据、回答和裁决。
 
 ## Out of Scope
@@ -226,3 +231,4 @@ flowchart TD
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-A、DSGN-B、DSGN-D、DSGN-F 和两张图：各 agent 自己写全文、对象只是用户说的话、没有证据能定的不再辩（ARD-C） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.0 | 2026-12-27 | 新增 DSGN-H，Step 1 的图加一步：记下哪个 session 反驳哪个 session（ARD-D） |
