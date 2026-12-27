@@ -47,7 +47,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 
 ### ARD-D
 
-理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，没给替换就用 matt 的（PRD-D）。
+理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，用户没给替换就用 matt 的（PRD-D）。
 用户把 prototype 归为 HITL，即要人参与（d8d2da7f，17:12；PRD-E）。
 "不过交付前审查"由 agent 写进导入 spec；用户原话是每次交付前"所有的代码都需要review"（17:27 第 7 条），见 design 的 QUES-B。
 被否决的方案：在 wayfinder 里写死 skill 名字。出处：wayfinder-import-spec 的接口表；skills/wayfinder/SKILL.md。
@@ -60,7 +60,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 
 ### ARD-F
 
-理由：本地 SKILL.md 正文与 fa460cb 一致。6bcbcb0 把逻辑分支改成 HTML 演示，取 HEAD 会对不上。
+理由：本地 SKILL.md 正文与 fa460cb 一致。上游的 6bcbcb0 把逻辑分支改成了 HTML 演示，如果取 HEAD，就会和本地正文对不上。
 被否决的方案：取 HEAD；连 `agents/` 一起导入（fa460cb 时还没有）。
 出处：用户 2026-11-24 审阅回复（"D2 yes"）；mattpocock/skills 的 fa460cb。
 
@@ -71,3 +71,4 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的决策 |
 | — | 2026-11-24 | 加 ARD-F：补导 `LOGIC.md`、`UI.md`（fa460cb 版）；划掉 ARD-B |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

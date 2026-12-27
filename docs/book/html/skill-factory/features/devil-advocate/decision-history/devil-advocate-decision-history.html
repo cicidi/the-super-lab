@@ -58,7 +58,7 @@
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <a id="ard-c"></a>
 <h4 id="ARD-C"><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
-<p>理由：2026-12-27 用小模型盲测四次，三次有辩论。一次的全文只有开头，三方的话一句都没有；一次是主 agent 缩写的。裁判拿到的也是主 agent 的转述。 所以改成每个 agent 自己把原话追加到全文，下一个 agent 直接读全文，主 agent 只核对有没有写进去。 同一批测试里，用户在对话里说了一句结论，主 agent 却拿仓库里一份同题的文档当对象，多审了两条用户没说过的主张。 还有一条被暂缓后没有进下一轮，因为仓库里没有能定它的证据。再辩四轮要多开十二个 agent，也不会有新证据，所以直接记为没有定论，写明要什么才能定。 改完后又有一次，主 agent 加载了 skill，却觉得答案明显，自己下了结论，没有派三方。所以写明用户要求了就要辩。 报告用用户的语言写，路径写绝对路径，也是这次加的。 被否决的方案：由主 agent 逐字抄进全文（小模型会缩写，这正是测出来的问题）；没有证据的问题也辩满五轮。 出处：定时巡检第 39 轮（2026-12-27）的测试；agent 定的，用户还没有确认。</p>
+<p>理由：2026-12-27 用小模型盲测四次，其中三次有辩论。一次的全文只有开头，三方的话一句都没有；另一次的全文是主 agent 缩写的。裁判拿到的也是主 agent 的转述。 所以改成每个 agent 自己把原话追加到全文，下一个 agent 直接读全文，主 agent 只核对有没有写进去。 同一批测试里，用户在对话里说了一句结论，主 agent 却拿仓库里一份同题的文档当对象，多审了两条用户没说过的主张。 还有一个问题被暂缓后没有进下一轮，因为仓库里没有能定它的证据。再辩四轮要多开十二个 agent，也不会有新证据，所以直接记为没有定论，写明要什么才能定。 改完后又有一次，主 agent 加载了 skill，却觉得答案明显，自己下了结论，没有派三方。所以写明用户要求了就要辩。 报告用用户的语言写，路径写绝对路径，也是这次加的。 被否决的方案：由主 agent 逐字抄进全文（小模型会缩写，这正是测出来的问题）；没有证据的问题也辩满五轮。 出处：定时巡检第 39 轮（2026-12-27）的测试；agent 定的，用户还没有确认。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-A">ARD-A</a>, <a class="id-ref" href="#ARD-B">ARD-B</a></p>
 <a id="ard-b"></a>
 <h4 id="ARD-B"><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -67,7 +67,7 @@
 <li><strong>对象扩大到计划和结论。</strong> 原版只审 spec、设计和提案。spec-review 写明不判断研究结论对不对，别的 skill 也没有接，这是恢复它最有用的地方。</li>
 <li><strong>输出写到 <code>raw/review/</code>。</strong> 原版写到 <code>docs/devil-advocate/</code>，是用户当时指定的（第 0117 条）。现在的文档标准把审查记录统一放在 feature 的 <code>raw/review/</code>，不提交；<code>spec-organize</code> 会把 <code>docs/devil-advocate/</code> 当成放错的目录。</li>
 <li><strong>影响小的意见不辩。</strong> 依据是用户对合并后的 skill 说的「不要钻牛角尖」（<a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Sources）。</li>
-<li><strong>投票方式写清。</strong> 原版一处写每个问题派一个投票 agent，一处写多数决，对不上。按第 0119 条定为三个 agent，每个都对所有未决的问题投票。</li>
+<li><strong>投票方式写清。</strong> 原版有一处写每个问题派一个投票 agent，另一处写多数决，两处对不上。按第 0119 条定为三个 agent，每个都对所有未决的问题投票。</li>
 <li><strong>只报告不改。</strong> 原版没有写。照 spec-review 的做法。</li>
 <li><strong>无人在场时不提问。</strong> 原版没有写。对象不清楚就交回，不替用户挑；和 research 的规则一致。</li>
 </ul>
@@ -98,6 +98,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-C">ARD-C</a>：全文由各 agent 自己写、对象只是用户说的话、没有证据能定的问题不再辩</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

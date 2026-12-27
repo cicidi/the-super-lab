@@ -46,7 +46,7 @@
 <h3 id="functional-requirements">Functional Requirements</h3>
 <p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 两种模式，先问再分支。</strong> 基本模式是经典 TDD，自动模式是多 agent 持续循环。 开始时只问用户一个问题：选哪种模式。 证据：2026-08-02 把 auto-tdd 和导入的 tdd 合成一个 skill（commit 6086424；<a href="../../../decision-history/skill-factory-decision-history.html#ard-a">skill-factory 的 ARD-A</a> 合并表的 <code>auto-tdd</code> 一行）。 提出这次合并的那段对话没有找到，属于 UNKNOWN。</p>
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 基本模式沿用导入的 tdd。</strong> 用户要求把 mattpocock/skills 的 tdd skill 导入 skill factory（ses_14aa890f，2026-06-10）。 导入见 commit eed365c，随后 d98ed8d 改写了描述。 它的做法叫 red-green-refactor：先写一个失败的测试（红），再写最少的代码让它通过（绿），最后整理代码（重构）。</p>
-<p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 一个写代码，一个写测试，裁判定对错。</strong> 用户原话是&quot;1个agent 干活，一个agent 写test&quot;。 测试不通过时&quot;两边agent 讨论&quot;，讨论不出来就&quot;来一个裁判判断&quot;，错的那个改（ses_122b36d0，2026-06-19）。</p>
+<p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 一个写代码，一个写测试，裁判定对错。</strong> 用户原话是&quot;1个agent 干活，一个agent 写test&quot;。 测试不通过时&quot;两边agent 讨论&quot;，讨论不出来就&quot;来一个裁判判断&quot;，由错的一方来改（ses_122b36d0，2026-06-19）。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 没做完就不停。</strong> 用户发现很多任务没继续做，要求总结原因写进 skill， &quot;保证以后agent 能在&#x27;工作没有真的完整以前&#x27; 一直工作下去&quot;（ses_122b36d0，2026-06-19）。 用户还要求&quot;用一个loop 跑，每30分钟看做没做完&quot;，发现别的必做的事时&quot;可以给自己的loop job 加task&quot;（同一会话）。 2026-11-24 已恢复每 30 分钟自查，见 decision-history 的 <a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 先主流程，再边界，每个都举一反三。</strong> happy path 指一切正常的主流程，edge case 指边界和异常情况。 举一反三指每写一个测试，就只换一个条件再写几个变体。 用户说&quot;happy path 和edge 都要举一反三&quot;（ses_122b36d0，2026-06-19）。 edge case 的例子有客户问问题、给错的值、来回跳转（同一会话）。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 先跑固定场景的确定性测试。</strong> 用户要求先建一组&quot;fix 的场景&quot;：每次语言一样，按顺序来（ses_122b36d0，2026-06-19）。 更早时用户提出用 mock LLM（假的 LLM 替身）来节省测试 token， &quot;只有用户说真的跑llm 才跑&quot;（ses_12801d33，2026-06-17）。</p>
@@ -59,7 +59,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>一行的小改动、纯配置或文档改动、会被丢弃的原型，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>自动模式的第二层测试要调用真实 LLM，需要至少两个模型的 API key（<a class="id-ref" href="#PRD-G">PRD-G</a>）。 人力上，用户开始时选一次模式（<a class="id-ref" href="#PRD-A">PRD-A</a>）；自动模式之后尽量不需要人介入（<a class="id-ref" href="#PRD-D">PRD-D</a>）。</p>
+<p>自动模式的第二层测试要调用真实 LLM，需要至少两个模型的 API key（<a class="id-ref" href="#PRD-G">PRD-G</a>）。 人力上，用户开始时选一次模式（<a class="id-ref" href="#PRD-A">PRD-A</a>）；选了自动模式，之后尽量不需要人介入（<a class="id-ref" href="#PRD-D">PRD-D</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -85,6 +85,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

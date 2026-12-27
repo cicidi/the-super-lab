@@ -127,7 +127,7 @@
 <h4 id="ARD-E"><a id="ard-e"></a><a class="id-ref" href="#ARD-E">ARD-E</a></h4>
 <p>理由：用户说 bug-create 和 bug-report&quot;重复了， merge成一个&quot;，又说要&quot;对于所有github&quot;（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。 被否决的方案：只向 ai-coworker 一个仓库提 issue（旧 bug-report 的做法）。 出处：ses_1417bab9（2026-06-23）；walter-worker 4285718、6511f37。合并后曾回到只写 walter-worker，2026-11-24 改为先确认仓库，见 <a class="id-ref" href="#ARD-L">ARD-L</a>。</p>
 <h4 id="ARD-F"><a id="ard-f"></a><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
-<p>理由：agent 分析 self-heal 从没被调用，是因为没有触发机制：Claude Code 不会自己按关键词调用 skill（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 用户随后定下：触发时检查 hook，hook 全局装在两个 IDE，数据存项目级（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 被否决的方案：在 CLAUDE.md 加规则让 AI 每轮自查有没有被纠正（agent 当时给的第二个方案）。 出处：ses_1417bab9（2026-06-23）；walter-worker 5138ea3、45e9edf。合并后曾没有检查 hook 的步骤，2026-11-24 加回，见 <a class="id-ref" href="#ARD-M">ARD-M</a>。</p>
+<p>理由：agent 分析后认为，self-heal 从没被调用，是因为没有触发机制：Claude Code 不会自己按关键词调用 skill（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 用户随后定下：触发时检查 hook，hook 全局装在两个 IDE，数据存项目级（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 被否决的方案：在 CLAUDE.md 加规则让 AI 每轮自查有没有被纠正（agent 当时给的第二个方案）。 出处：ses_1417bab9（2026-06-23）；walter-worker 5138ea3、45e9edf。合并后曾没有检查 hook 的步骤，2026-11-24 加回，见 <a class="id-ref" href="#ARD-M">ARD-M</a>。</p>
 <h4 id="ARD-G"><a id="ard-g"></a><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
 <p>理由：用户要求 self-analyze 总结后&quot;放到当前project level 的claude.md&quot;（<a class="id-ref" href="../prd/bug-prd.html#PRD-I">PRD-I</a>）。 用 <code>&lt;!-- SELF-ANALYZE --&gt;</code> 注释包住、已有就替换，是 agent 写入的做法，用户没有逐条确认。 被否决的方案：UNKNOWN。出处：ses_1417bab9（2026-06-23）；commit dce0d79。</p>
 <h4 id="ARD-H"><a id="ard-h"></a><a class="id-ref" href="#ARD-H">ARD-H</a></h4>
@@ -139,7 +139,7 @@
 <h4 id="ARD-K"><a id="ard-k"></a><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：用户要求找回 6086424 合并丢掉的功能（<a class="id-ref" href="#ARD-B">ARD-B</a>）。按 f8b7ffb 原文恢复 Collect、Reason 和深挖模式。 被否决的方案：保持合并后的精简版。出处：用户 2026-11-24 审阅回复；walter-worker f8b7ffb、af88df6。 <strong>后来的修改。</strong> 这里恢复的 Hunt 和深挖模式，已由 <a href="#ard-o">ARD-O</a> 原样搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
-<p>理由：写死 <code>cicidi/walter-worker</code>，别的仓库的问题会提错地方（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。改为先检测当前仓库，再请用户确认。 被否决的方案：继续写死一个仓库；不经确认直接提交。出处：用户 2026-11-24 审阅回复；walter-worker 6511f37。</p>
+<p>理由：原来写死 <code>cicidi/walter-worker</code>，别的仓库的问题会提错地方（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。改为先检测当前仓库，再请用户确认。 被否决的方案：继续写死一个仓库；不经确认直接提交。出处：用户 2026-11-24 审阅回复；walter-worker 6511f37。</p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：<code>~/.claude/hooks/on-self-heal.sh</code> 存在，但 settings.json 没注册它；要不要注册，用户还没决定。 所以 Heal 只检查并告诉用户。被否决的方案：照 45e9edf 原文提示安装并注册；假定 hook 已生效。 出处：用户 2026-11-24 审阅回复；walter-worker 45e9edf。</p>
 <h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
@@ -176,6 +176,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -56,7 +56,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 ### ARD-D
 
-理由：用户问"这些命名合理吗"，要 agent 给不合理的推荐"好记的"名字（ses_1417bab9，2026-06-23 22:07）。
+理由：用户问"这些命名合理吗"，要求 agent 给不合理的命名推荐"好记的"名字（ses_1417bab9，2026-06-23 22:07）。
 agent 的方案把 coworker-meta-auto-patches 归入 self-* 一组，叫 self-patch；用户回复"可以"（同一会话 22:08）。
 被否决的方案：保留 auto-patches 或带前缀的旧名。出处：commit 3395648。约一小时后被 ARD-C 取代。
 
@@ -79,3 +79,4 @@ agent 的方案把 coworker-meta-auto-patches 归入 self-* 一组，叫 self-pa
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 english-grammar-fix 的决策 |
 | — | 2026-11-24 | 新增 ARD-G：description 改为只能手动调用 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

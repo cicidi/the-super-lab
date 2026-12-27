@@ -34,28 +34,28 @@
         <h2 id="prototype--用完就扔的原型">prototype — 用完就扔的原型</h2>
 <p>本篇说明 <code>prototype</code> 这个 skill 现在怎么工作。源文件：<a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a>。 commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 <code>import-skills/</code>（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）；内容没有改过。</p>
 <h3 id="problem-statement">Problem Statement</h3>
-<p>有些设计问题在纸上想不清，例如状态机遇到少见的情况会怎么走，或者页面该长什么样。 wayfinder 定方向时，需要一种能做出具体东西、让人看了再判断的 brief（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
+<p>有些设计问题在纸上想不清，例如状态机遇到少见的情况会怎么走，或者页面该长什么样。 wayfinder 定方向时需要这样一种 brief：能做出具体的东西，让人看了再判断（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
 <h3 id="solution">Solution</h3>
 <p>一个只有 SKILL.md 的 skill：先判断问题属于逻辑还是 UI，再按六条共同规则做原型（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 它常由 wayfinder 的 prototype brief 调起，也可以单独使用（<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <ul>
-<li>作为开发者，我想验证一个状态模型时，得到一个能在终端里一步步推动它的小程序。</li>
-<li>作为开发者，我想决定页面样式时，在同一个页面上切换几种差别很大的方案。</li>
+<li>作为开发者，验证一个状态模型时，我想得到一个能在终端里一步步推动它的小程序。</li>
+<li>作为开发者，决定页面样式时，我想在同一个页面上切换几种差别很大的方案。</li>
 <li>作为后来的读者，我想在 issue 或提交里查到原型回答了什么问题、结论是什么。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 <code>SKILL.md</code> 里加了几句自己的规则（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 SKILL.md 用相对链接指向 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>；两者于 2026-11-24 从上游 fa460cb 原样补导（decision-history 的 <a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> 从用户的话和周围的代码判断问题类型；用户在场就直接问（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。 问题含糊又问不到人时，后端模块走逻辑分支，页面或组件走 UI 分支，并把这个假设写在原型开头。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 逻辑分支。</strong> 回答&quot;这个逻辑或状态模型对不对&quot;。做一个很小的交互式终端程序，把状态机推过纸上难想清的情况。 细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>，<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 逻辑分支。</strong> 回答&quot;这个逻辑或状态模型对不对&quot;。做一个很小的交互式终端程序，让状态机走一遍纸上难想清的情况。 细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>，<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> UI 分支。</strong> 回答&quot;这个应该长什么样&quot;。在同一个路由上生成几种差别很大的 UI 变体。 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 就近放置，一眼可辨。</strong> 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 UI 路由沿用项目现有的路由约定，不新造顶层目录；<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 里的 <code>/prototype/&lt;name&gt;</code> 只是例子（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 一条命令运行。</strong> 用项目已有的任务命令，例如 <code>pnpm &lt;name&gt;</code> 或 <code>python &lt;path&gt;</code>，用户不用思考就能启动（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 默认不持久化。</strong> 状态只放内存。问题本身涉及数据库时，用临时库或本地文件，名字写明&quot;PROTOTYPE — wipe me&quot;。 持久化正是原型要检验的东西，不该成为它的依赖（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不打磨。</strong> 不写测试，不做超出&quot;能跑&quot;所需的错误处理，不做抽象。目的是尽快学到东西（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 展示状态。</strong> 逻辑分支每做一步、UI 分支每切一次变体，都打印或渲染全部相关状态，让用户看到变了什么（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
-<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 收尾留档。</strong> 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。 并进正式代码的部分照项目平时的做法审查。用户说不提交时，原型留在本地，并说明它在哪里（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。停下时不往正式代码里并东西，原型照样留档，并记下「没有结论」。</p>
-<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 在 wayfinder 里的位置。</strong> wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。 prototype brief 属于 HITL；它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md）；并进正式代码的部分仍要审查（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 收尾留档。</strong> 把验证过的决定并入正式代码；原型本身提交到一个临时分支，不进主分支（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 在实现 issue 上留一个指向该分支的链接，把结论和它回答的问题写进 issue 或提交。主分支只留结论。 并进正式代码的部分照项目平时的做法审查。用户说不提交时，原型留在本地，并说明它在哪里（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 还没有答案，或没有变体胜出时，说清还差什么，问用户是改原型还是停下。如果停下，就不往正式代码里并东西，原型照样留档，并记下「没有结论」。</p>
+<p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 在 wayfinder 里的位置。</strong> wayfinder 的 prototype 接口默认用本 skill，安装时可换成别的实现（<a class="id-ref" href="../prd/prototype-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-D">PRD-D</a>）。 prototype brief 属于 HITL。它的产出是决定而不是交付物，所以跳过 wayfinder 的交付前审查（import-skills/wayfinder/SKILL.md），但并进正式代码的部分仍要审查（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 出处与安装。</strong> frontmatter 写有 <code>source_author: mattpocock</code> 和原文链接（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>）。 <code>compatibility</code> 字段声明支持 Claude Code 和 OpenCode（<a class="id-ref" href="../prd/prototype-prd.html#PRD-F">PRD-F</a>）。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -346,7 +346,7 @@ flowchart TD
 </tr>
 <tr>
 <td>原型用的临时数据被当真</td>
-<td>默认不持久化；必须用库时名字写明 wipe me（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）</td>
+<td>默认不持久化；必须用数据库时，名字写明 wipe me（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）</td>
 </tr>
 <tr>
 <td>上游更新了 LOGIC.md、UI.md，本地不知道</td>
@@ -398,7 +398,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 原版可从 <code>source_url</code> 重新取回。已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/prototype/SKILL.md"><code>import-skills/prototype/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回。 原版可从 <code>source_url</code> 重新取回。已安装的副本不会马上同步，要等改动合并进 master，再更新安装。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -444,6 +444,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -34,7 +34,7 @@
         <h2 id="bug--需求">bug — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>bug</code> 这个 skill 的需求。 实现见 <a href="../design/bug-design.html">design</a>。 决策的来由见 <a href="../decision-history/bug-decision-history.html">decision-history</a>。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。</p>
 <h3 id="overview">Overview</h3>
-<p><code>bug</code> 管一个 bug 从发现到预防的全过程，现在分两条分支：Report 和 Heal。找根因 2026-12-12 起交给 research，已实现（<a class="id-ref" href="#PRD-K">PRD-K</a>）。 Hunt 是原来的第三条分支，指找出并修好 bug 的根因（root cause，问题最初的源头）。 Report 指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。 它由四个旧 skill 合成：bug-hunt、bug-report、self-heal、self-analyze（commit 6086424，2026-08-02）。 Heal 的起因：用户问 self-heal 和 self-analyze&quot;为什么之前我从来没见claude code 调用过他们&quot;（ses_1417bab9，2026-06-23）。</p>
+<p><code>bug</code> 管一个 bug 从发现到预防的全过程，现在分两条分支：Report 和 Heal。从 2026-12-12 起，找根因交给 research，已实现（<a class="id-ref" href="#PRD-K">PRD-K</a>）。 Hunt 是原来的第三条分支，指找出并修好 bug 的根因（root cause，问题最初的源头）。 Report 指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。 它由四个旧 skill 合成：bug-hunt、bug-report、self-heal、self-analyze（commit 6086424，2026-08-02）。 Heal 的起因：用户问 self-heal 和 self-analyze&quot;为什么之前我从来没见claude code 调用过他们&quot;（ses_1417bab9，2026-06-23）。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：debug 时先收集证据再推理，不靠猜（ses_1417bab9，2026-06-23）。 目标二：同一类错误不再重犯，纠正要被记下并变成规则（同一会话）。 目标三：任何 GitHub 仓库的问题，都能从同一个入口提 issue（同一会话）。 成功指标：UNKNOWN。对话里没有给出可量化的指标。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -112,6 +112,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

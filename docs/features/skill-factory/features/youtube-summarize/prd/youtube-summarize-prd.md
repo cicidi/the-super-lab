@@ -58,8 +58,8 @@ fallback 指主路走不通时的退路。"视频里面有字幕"指烧进画面
 用户没有说第三层具体做什么；"只用标题、描述和评论来总结"是 agent 在 d64e05c 里定的。
 
 **PRD-F 转出来的文字要先修正，不能直接用。** 用户说音频和截图转出的文本"可能还不是很准"，"本不能直接用"。
-要"把视频的聊天， 视频的metadata description 综合， review 一下文本，correct 以下文本"（ee946b73，2026-07-18）。
-metadata 指标题、频道、描述这类视频信息。"聊天"按 agent 的落地理解为评论区（commit d64e05c）。
+用户要求"把视频的聊天， 视频的metadata description 综合， review 一下文本，correct 以下文本"（ee946b73，2026-07-18）。
+metadata 指标题、频道、描述这类视频信息。"聊天"在 agent 的实现里理解为评论区（commit d64e05c）。
 
 **PRD-G 产出一份文字稿文档。** 同一句话的结尾是"然后生成一个文本的文档"（ee946b73，2026-07-18）。
 测试视频的文字稿在清理临时文件时被删，用户追问"刚才转得transcript 呢？"（history.jsonl，同日）。
@@ -90,7 +90,7 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 
 本机要装 youtube-transcript-api、yt-dlp、ffmpeg、openai-whisper 和 easyocr（SKILL.md 的 Prerequisites 一节）。
 最好有 NVIDIA 显卡（PRD-D）。抓元数据和评论要用 Playwright 浏览器。不需要 API key。
-人力上，用户只给链接；视频超过 1 小时时会收到提醒，超过 2 小时时要回答一次是否继续（SKILL.md 的 Quality Gates）。
+人力上，用户只给链接；视频超过 1 小时，用户会收到提醒；超过 2 小时，用户要回答一次是否继续（SKILL.md 的 Quality Gates）。
 
 ## Change Log
 
@@ -100,3 +100,4 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 | — | 2026-12-25 | PRD-G 改成文字稿必须保存；Out of Scope 和 Resources Needed 改成超过 2 小时要用户确认。由 agent 按用户「别再问我了」定（design 的 QUES-C、QUES-F、QUES-H） |
 | — | 2026-12-26 | 加 PRD-K：超过 2 小时要用户确认，原来只写在 Out of Scope（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

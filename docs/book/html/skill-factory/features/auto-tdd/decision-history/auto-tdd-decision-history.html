@@ -112,7 +112,7 @@
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
-<p>理由：2026-12-27 用小模型试了五次，五次都直接提交到 <code>master</code>，也没有告诉用户可以选。<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a> 说最后用 PR 合起来提，这需要一个分支。 三次加新功能里，有两次测试一写就过，没有人见过它失败；skill 没说这时怎么办。 自动模式有一次没跑 <code>/spec-review</code> 就写「已修好」，用户再催一次才跑（违反 <a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="#ARD-E">ARD-E</a>）。 被否决的方案：每次都问用户用哪个分支（多一个问题，违反 <a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-A">PRD-A</a> 的只问一个）；一写就过的测试直接删掉（它仍然能防止以后改坏）。 出处：定时巡检第 35 轮（2026-12-27）的测试；agent 定的，用户还没有确认。</p>
+<p>理由：2026-12-27 用小模型试了五次，五次都直接提交到 <code>master</code>，也没有告诉用户可以选。<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a> 说最后用 PR 合起来提，这需要一个分支。 加新功能的有三次，其中两次测试一写就过，没有人见过它失败；skill 没说这时该怎么办。 自动模式有一次没跑 <code>/spec-review</code> 就写「已修好」，用户再催一次才跑（违反 <a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="#ARD-E">ARD-E</a>）。 被否决的方案：每次都问用户用哪个分支（多一个问题，违反 <a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-A">PRD-A</a> 的只问一个）；一写就过的测试直接删掉（它仍然能防止以后改坏）。 出处：定时巡检第 35 轮（2026-12-27）的测试；这条由 agent 定，用户还没有确认。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-E">ARD-E</a>, <a class="id-ref" href="#ARD-K">ARD-K</a></p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
 <p>理由：第二层至少调用两个真实模型，要花钱。被否决：无条件跑；完全不跑。出处：用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;。</p>
@@ -137,7 +137,7 @@
 <h4 id="ARD-J"><a id="ard-j"></a><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p>理由：用户给 skill factory 选的第一个导入对象就是 mattpocock 的 tdd skill（ses_14aa890f，2026-06-10）。 被否决的方案：自己从头写 TDD skill。出处：commit eed365c（导入）、d98ed8d（改写描述，同时删掉了 <code>source</code> 出处字段）。 独立 skill 的形式被 <a class="id-ref" href="#ARD-A">ARD-A</a> 取代，内容成为基本模式。</p>
 <h4 id="ARD-K"><a id="ard-k"></a><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
-<p>理由：用户原话&quot;工作每做一点，就commit 一下&quot;和&quot;每30分钟看做没做完&quot;（ses_122b36d0）；6086424 合并时删了（<a class="id-ref" href="#ARD-B">ARD-B</a>）。 按 6086424 之前版本的第 7、8、10 条原文恢复，两种模式都要逐次提交。 被否决的方案：保持删减后的版本。出处：用户 2026-11-24 审阅回复；ses_122b36d0；commit 6086424 的父版本。</p>
+<p>理由：用户原话&quot;工作每做一点，就commit 一下&quot;和&quot;每30分钟看做没做完&quot;（ses_122b36d0）；6086424 合并时把这两条删了（<a class="id-ref" href="#ARD-B">ARD-B</a>）。 按 6086424 之前版本的第 7、8、10 条原文恢复，两种模式都要逐次提交。 被否决的方案：保持删减后的版本。出处：用户 2026-11-24 审阅回复；ses_122b36d0；commit 6086424 的父版本。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：contrarian-review 在 6086424 并入 doc-review，c44e983 又改名为 spec-review。 旧版调用它的 Mode 1（轻量验证）写缺口报告；spec-review 里对应的是 Quick Scan，按 1 到 5 级打分。 被否决的方案：用 Work Completion Review，它做验收签字，不按严重度分级。 出处：用户 2026-11-24 审阅回复；commit 6086424、c44e983；<a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Sources 一节。</p>
 <h3 id="change-log">Change Log</h3>
@@ -170,6 +170,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-N">ARD-N</a>：分支、开始前的测试结果、一写就过的测试、完成标准的证据</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

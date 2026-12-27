@@ -13,7 +13,7 @@ last_verified: 2026-12-12
 需求见 [PRD](../prd/research-prd.md)，设计见 [design](../design/research-design.md)，决策见 [decision-history](../decision-history/research-decision-history.md)，验收见 [test-plan](../test-plan/research-test-plan.md)。
 进度记在 tracker 的地图 issue：cicidi/agent-job-tracker#17。
 
-要改的位置最初来自一份只读的盘点 `raw/research/merge-reference-inventory.md`。它只在本地，别的工作目录看不到，所以必须改的位置都抄进了下面各个任务。
+要改的位置最初来自一份只读的盘点 `raw/research/merge-reference-inventory.md`。这份盘点只在本地，别的工作目录看不到，所以必须改的位置都抄进了下面各个任务。
 行号是 2026-12-12 在提交 `6fd1f3c` 上数的，动手前要再看一眼。
 
 ## Global Constraints
@@ -23,7 +23,7 @@ last_verified: 2026-12-12
 - 不改 walter-worker 仓库里的 `memory` skill（ARD-S）。
 - 改 `docs/` 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。
 - 删除或修改本仓库以外的东西之前先问用户。这包括 `~/.claude/skills/` 下已安装的目录、`~/.claude/settings.json` 里的配置，也包括重跑安装脚本，因为它会删东西（见 IMPL-G）。
-- `tools/check_skills.py` 只检查 `SKILL.md`。方法文件里的旧名字它查不到，要靠 IMPL-F 的 grep 来查。
+- `tools/check_skills.py` 只检查 `SKILL.md`。方法文件里的旧名字，这个脚本查不到，要靠 IMPL-F 的 grep 来查。
 - 用户工作电脑上的查 bug skill 和报告样例还没有拿到。拿到以后再补 `DEBUG.md`，不挡住本计划。
 
 ## IMPL-A — 写六份方法文件
@@ -109,7 +109,7 @@ spec 跟着改：
 
 - skill 正文：`import-skills/implement/SKILL.md` 第 19 行、`skills/spec-ingest/SKILL.md` 第 25 行、`skills/skill-builder/SKILL.md` 第 90 行。
 - `skills/spec-pipeline/` 下四份文件：`PIPE-OPERATIONS.md`、`SEQUENCE.md`、`INTEGRATIONS.md`、`EXTERNAL-SDD-MAP.md`。
-- 评测工具：`tools/run_gold_eval.py` 第 94 到 95 行按名字读 `skills/<name>/SKILL.md`，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。
+- 评测工具：`tools/run_gold_eval.py` 第 94 到 95 行按名字读 `skills/<name>/SKILL.md`，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。所以要改成能读指定的方法文件，读不到时报错。
 - 评测矩阵 `skills/spec-organize/tests/eval/TST-J-MATRIX.md` 第 9、10 行：改成注入 `skills/research/INTERVIEW.md`。`tools/render_eval_report.py` 第 246 行的说明文字跟着改。
 - 定义这个矩阵的 spec：spec-driven-development 的 test-plan 第 136 行、design 第 339 行、pipeline design 第 91 和 116 行。
 
@@ -121,7 +121,7 @@ spec 跟着改：
 
 ## IMPL-F — 同步文档和目录页
 
-**目标：** 把仍然把这两个 skill 当作现状来写的文档改掉。记录历史的句子不改。
+**目标：** 有些文档仍然把这两个 skill 当作现状来写，要改掉。记录历史的句子不改。
 
 - `README.md`：删掉 grill-with-docs 一行，改写 bug 和 research 两行的说明。
 - `docs/INDEX.md`、skill-factory design 的两个分篇（skill 目录、why-and-anatomy）、`docs/book/imported-skills.md`。
@@ -140,9 +140,9 @@ spec 跟着改：
 
 - walter-worker 的安装脚本从 master 那份检出部署（`setup/install.sh` 第 20 到 26 行），不是从这个工作目录。所以要等合并进 master、那份检出更新之后再跑。不要用环境变量 `THE_SUPER_LAB_DIR` 指到这个工作目录，原因见下一条。
 - `~/.cursor/skills/` 下的大多数 skill，以及 `~/.claude/skills/` 下的 spec-review 和 spec-write，是指向 master 检出的链接。从别的目录部署时，安装脚本会顺着链接把文件写进 master 检出。
-- 从别的目录部署还会删掉只存在于 master 检出里的 skill 的已安装副本（2026-12-13 时是没提交的 import-media），并把 OpenCode 的链接全部改指到那个目录。
+- 有些 skill 只存在于 master 检出里，从别的目录部署还会删掉它们的已安装副本（2026-12-13 时是没提交的 import-media），并把 OpenCode 的链接全部改指到那个目录。
 - 合并之前只想让 Claude Code 先用上：把这个分支里改过的 skill 文件直接复制到 `~/.claude/skills/` 下不是链接的目录，其余两处等合并后重跑安装脚本。
-- 安装脚本会按安装清单 `~/.coworker/install-manifest.json` 删掉上次装过、这次不再产生的路径（第 941 到 1017 行）。清单里有 `grilling` 和 `grill-with-docs`，重跑就会删掉它们已安装的副本，不询问。所以运行之前先问用户。
+- 安装脚本会按安装清单 `~/.coworker/install-manifest.json` 删掉上次装过、这次不再产生的路径（第 941 到 1017 行）。清单里有 `grilling` 和 `grill-with-docs`，重跑脚本就会直接删掉它们已安装的副本，不会询问。所以运行之前先问用户。
 - Cursor 和 OpenCode 那边是指向仓库目录的链接；目录删掉以后链接会悬空，要确认安装脚本清掉了它们。
 - `~/.claude/settings.json` 的 `skillOverrides`：`research` 一项改成显示描述（PRD-AG）；`grilling` 一项删掉。两处都是问过用户再改。`bug` 一项不动。
 
@@ -194,3 +194,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | — | 2026-12-16 | IMPL-F：复核脚本改名为 `judge_claude.py`（SDD ARD-DG） |
 | — | 2026-12-26 | IMPL-B：QUES-H 已定，正文跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

@@ -33,7 +33,7 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 ### ARD-H
 
-理由：spec-ticket 建了 ticket 之后没有东西去更新它们，新会话看不出哪些已经做完（PR #7 的 Why 一段；需求是 PRD-H）。
+理由：spec-ticket 建好 ticket 之后，没有东西去更新这些 ticket，新会话看不出哪些已经做完（PR #7 的 Why 一段；需求是 PRD-H）。
 被否决的方案：UNKNOWN，PR #7 和提交说明都没有写。出处：commit f1ceaf5（PR #7，2026-12-05 合并）。
 **后来的修改。** 第一版由 implement 自己按 tracker 的种类写状态；commit 4d23576 起改为调用 spec-ticket 的操作，并且开工前先接手（SDD 的 ARD-CT）。现在的做法见 design 的 DSGN-J。
 
@@ -66,7 +66,7 @@ implement 当时没有删，也没有改成转调 auto-tdd；2026-11-24 起改�
 理由：用户要求注明作者（PRD-B），没有替换的接口"就用matt 的ksill"（PRD-C）。
 被否决的方案：像 wayfinder 那样改写正文；wayfinder 改了术语和接口，implement 没有改。
 出处：commit 12c7dce（18:36，加入 `source_author` 和 `source_url`）；d8d2da7f（17:22 第 1 条，17:27 第 4 条）。
-正文后来多了几节：ARD-A、ARD-H 各一节，SDD 的 ARD-CY、ARD-CZ 带来两节；TDD 和审查两句已按 ARD-F、ARD-G 改写（commit 21005c7）。
+正文后来多了几节：ARD-A 和 ARD-H 各加了一节，SDD 的 ARD-CY、ARD-CZ 又带来两节；TDD 和审查两句已按 ARD-F、ARD-G 改写（commit 21005c7）。
 
 ### ARD-D
 
@@ -89,3 +89,4 @@ implement 正文原写 `/code-review`，没有点名 `matt-code-review`；2026-1
 | — | 2026-11-24 | 新增 ARD-F（转调 auto-tdd）和 ARD-G（先用 matt-code-review） |
 | — | 2026-12-25 | 新增 ARD-H（ticket 状态，commit f1ceaf5）；ARD-C 末句按现状改写；ARD-E 里 wayfinder 的路径改为 `import-skills/` |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
