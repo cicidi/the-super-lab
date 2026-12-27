@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-25
+last_verified: 2026-12-26
 ---
 
 # spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站
@@ -83,10 +83,10 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 主检出里有没提交的改动，或者它不在仓库的默认分支上时，agent 停下并告诉用户（QUES-I）。
 
 **DSGN-E 第二步：页面是不是最新。** 这一步只对有 `docs/features/` 的仓库写了做法。建站脚本用随 plugin 安装的 `tools/build_sdd_site.py`，仓库自己不用有（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。
-`docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面时，agent 问用户要不要先重建，然后在那个检出里运行建站脚本（PRD-F）。
+`docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新 5 秒以上，或者还没有这个页面时，agent 问用户要不要先重建，然后在那个检出里运行建站脚本（PRD-F）。
 已经链接上的项目重建之后，网站立刻显示新内容，不用重启任何东西（SKILL.md:49）。
 用户不要重建时，agent 用旧页面继续，并在第五步说明页面是旧的。
-agent 用什么办法比较新旧，SKILL.md 没有规定。
+差得更少只是 git 写文件的先后：它先写 `docs/book`，后写 `docs/features`，所以每次 clone 或 pull 之后 markdown 都新几毫秒。链接脚本和 dashboard 用同一个 5 秒。
 
 **DSGN-F linked worktree 里的做法。** 在 linked worktree 里，`/specs/` 不参与（SKILL.md:50；PRD-G）。
 SKILL.md 说 coworker dashboard 自己提供那个 worktree 的页面，页面比 markdown 旧时它会显示"pages out of date"（SKILL.md:50-52）。
@@ -95,7 +95,8 @@ SKILL.md 说 coworker dashboard 自己提供那个 worktree 的页面，页面�
 这一段由 commit `3da0c77`（2026-12-13）加入。
 worktree 的页面在 dashboard 的 `/checkouts/<名字>/` 下；为什么加这一段是 UNKNOWN（QUES-G）。
 
-**DSGN-G 第三步：刷新项目列表。** agent 用 dashboard 自己的 Python 运行随它安装的模块 `coworker.dashboard.link_specs`（PRD-H）。
+**DSGN-G 第三步：刷新项目列表。** agent 用 dashboard 自己的 Python，也就是 `~/.coworker/bin/python`，运行随它安装的模块 `coworker.dashboard.link_specs`（PRD-H）。
+不从 `coworker` 程序的第一行取 Python：安装路径里有空格时，那一行是 `#!/bin/sh`。
 它默认写到 `~/.coworker/web/specs`，就是 dashboard 提供页面的目录。原来用 `~/.coworker/deploy/` 下那个 clone 里的 `web/link_specs.py`：walter-worker 在 2026-12-25 移走了这个文件，留在旧 clone 里的那份写到没有人读的目录。命令失败就停下，告诉用户输出了什么。
 SKILL.md 对这个脚本只有一句话：它把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。
 它扫描哪些目录、怎么认出主检出，见 QUES-A；它不改项目目录里的文件。
@@ -174,7 +175,7 @@ flowchart TD
   wt{"是在 linked worktree 里工作吗？"}
   toWt(["转到：第 2 步，在 linked worktree 里"])
   sdd{"仓库里有 docs/features/ 吗？"}
-  newer{"docs/features/ 下的 markdown 是否比<br/>docs/book/html/index.html 新，<br/>或者还没有这个页面？"}
+  newer{"docs/features/ 下的 markdown 是否比<br/>docs/book/html/index.html 新 5 秒以上，<br/>或者还没有这个页面？"}
   askRb[/"问要不要先重建"/]
   rbOk{"用户要重建吗？"}
   build[["在这个检出里运行 plugin 的<br/>tools/build_sdd_site.py<br/>（已链接的项目重建后马上能看到，<br/>不需要重启）"]]
@@ -368,3 +369,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | — | 2026-12-26 | DSGN-G、DSGN-H 和 Flow：改用随 dashboard 安装的 `coworker.dashboard.link_specs`；旧 clone 里的脚本写到没有人读的目录（skill-factory 的 ARD-O） |
 | — | 2026-12-26 | DSGN-E 和 Flow：建站脚本用 plugin 里的那一份，有 `docs/features/` 的仓库都能重建（SDD 的 ARD-DU） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | DSGN-E 和 Flow：新 5 秒以上才算过期；DSGN-G：用 `~/.coworker/bin/python` |
