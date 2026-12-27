@@ -42,9 +42,11 @@ ft 指 functional test，即功能测试。
 计划：确认要改的接口，给要测的行为排优先级，取得用户批准；用户不批准就按意见改计划再问，批准之前不写测试。
 tracer bullet（曳光弹）：先为一个行为写一个测试并让它通过，证明从头到尾的路径能走通。
 增量循环：每个剩下的行为都先写测试并确认失败，再写最少的代码让它通过，然后立刻提交一次（ARD-K）。
+测试一写就过时，没人见过它失败：临时弄坏它管的那行代码，看它失败一次，再改回来；做不到就在提交信息里写明（ARD-N）。
 质量门（DSGN-H）有一条没满足时先不提交，改好并重跑测试再提交。
 重构：所有测试通过后才去掉重复、加深模块，每步重构后重跑测试；测试为红时不重构。
 还有测试失败时先修到通过；修不好就告诉用户哪些还失败，然后停下。
+开始前就失败的测试不算：基本模式不顺手修它，在计划和报告里写出来，由用户决定（ARD-N）；自动模式把它记成任务（DSGN-C）。
 SKILL.md 把"先写完全部测试再写全部代码"列为反模式，要求一个测试、一段实现地交替推进。
 
 **DSGN-C Agent-A 写代码。** 遵守框架约定和上面的规模上限（PRD-C）。
@@ -63,7 +65,7 @@ SKILL.md 把"先写完全部测试再写全部代码"列为反模式，要求一
 **DSGN-F Agent-D 质量裁判。** 每次测试通过后都运行，跑的就是第三层（DSGN-D），输出带分数和具体建议的质量报告。
 没有它的签字，不能算完成（PRD-H）。
 
-**DSGN-G 完成标准。** 四条同时满足才停：todo 清单为空；跑过的测试层都通过（用户拒绝或被测对象没有对话时第二层跳过，不算没通过，ARD-M、QUES-D）；Agent-D 签字；
+**DSGN-G 完成标准。** 最后的报告给四条各写一行证据；哪一条没有证据，就先去做，不能只在报告里说没做（ARD-N）。四条同时满足才停：todo 清单为空；跑过的测试层都通过（用户拒绝或被测对象没有对话时第二层跳过，不算没通过，ARD-M、QUES-D）；Agent-D 签字；
 contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 HIGH 两个最高级别的问题（PRD-D、PRD-J）。
 contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（ARD-L）。
 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（PRD-K）。
@@ -75,6 +77,8 @@ contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL
 **DSGN-I 存放位置。** 完整 skill 就在本仓库的 `skills/auto-tdd/SKILL.md`，业务项目只引用它（PRD-L）。
 
 **DSGN-J 逐次提交与自查。** 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（PRD-I、ARD-K）。
+第一次提交前先看分支：在默认分支上就建一个 `<type>/<短名>` 分支，除非用户或仓库的规则说直接提交在这里（ARD-N）。
+只提交自己改的文件，按路径写出来；要改的文件里有用户没提交的改动时，先问用户。不是 git 仓库就不提交，并在报告里写明。
 自动模式每 30 分钟自查做没做完：做完了就去对照完成标准（DSGN-G）；一段时间没进展，就分析原因并加纠正任务（PRD-D、ARD-K）。
 
 **DSGN-K 测试计划。** feature 有 test-plan 时，每个要测的行为先有一个写明测试的 `TST-*`，最后一次跑完写结果（spec-driven-development 的 ARD-CY、ARD-CZ）。没有 test-plan 时跳过这一节。
@@ -107,6 +111,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Basic TDD"])
+  base["先跑一遍现有的测试，记下<br/>开始前就失败的"]
   p1a["Phase 1: Plan（计划）<br/>1. 确认需要改哪些接口"]
   p1b["2. 给要测的行为排优先级"]
   p1c["3. 把接口设计得便于测试"]
@@ -118,12 +123,14 @@ flowchart TD
   p2c["3. 这证明从头到尾的路径是通的"]
   more{"还有没测的行为吗？"}
   p3a["Phase 3: Incremental Loop（逐步循环）<br/>1. RED：写下一个测试，<br/>确认它失败"]
+  red{"它失败了吗？"}
+  breakIt["临时弄坏它管的那行代码，看它失败，<br/>再改回来；做不到就在提交信息里写明"]
   p3b["2. GREEN：写刚好能通过的最少代码，<br/>一次只过一个测试"]
   gate{"MUST 的几条都满足吗？测试描述的是行为，<br/>不是实现；测试只用公开接口；<br/>代码对这个测试来说是最少的"}
   fixGate["先不提交：把没满足的那条改好，<br/>再跑一次测试"]
   p3c["3. COMMIT：现在就提交这个绿步<br/>（不攒在一起提交）"]
   p3d["4. 不为以后的测试提前写代码<br/>5. 测试只盯看得见的行为"]
-  all{"所有测试都通过了吗？"}
+  all{"除了开始前就失败的，<br/>所有测试都通过了吗？"}
   green["先不重构：修失败的测试"]
   fixed{"修好了吗？"}
   stuck(["停止：告诉用户<br/>哪些测试还失败"])
@@ -132,7 +139,8 @@ flowchart TD
   p4c["3. 每重构一步就跑一次测试"]
   p4d["4. 测试是 RED 时不重构"]
   done(["结束"])
-  start --> p1a
+  start --> base
+  base --> p1a
   p1a --> p1b
   p1b --> p1c
   p1c --> p1d
@@ -145,7 +153,10 @@ flowchart TD
   p2c --> more
   more -->|"是"| p3a
   more -->|"否"| all
-  p3a --> p3b
+  p3a --> red
+  red -->|"是"| p3b
+  red -->|"否，一写就过"| breakIt
+  breakIt --> gate
   p3b --> gate
   gate -->|"是"| p3c
   gate -->|"否"| fixGate
@@ -168,7 +179,7 @@ flowchart TD
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：Auto TDD，或循环继续"])
+  start(["开始：Auto TDD，或循环继续；<br/>第一次先跑一遍现有的测试"])
   a["Agent A（Implementation，写实现）：写代码或<br/>改进代码（遵守框架惯例，每个文件最多<br/>1000 行，每个方法最多 50 行）"]
   pre{"碰到原来就有的 bug 了吗？"}
   preTask["Anti-stall（防卡住）：马上把它记成一个任务"]
@@ -227,6 +238,7 @@ flowchart TD
   gaps{"有 level 5（Critical）或 level 4（Important）<br/>的问题吗？它们算作 CRITICAL<br/>和 HIGH 缺口"}
   newTask["每一个都记成新任务"]
   back(["转到：Auto TDD；循环继续，<br/>没完成就不停"])
+  proof["报告给四条标准各写一行证据；<br/>没有证据的一条先去做"]
   done(["结束：完成"])
   start --> todo
   todo -->|"是"| tiers
@@ -237,7 +249,8 @@ flowchart TD
   sign -->|"否"| back
   rev --> gaps
   gaps -->|"是"| newTask
-  gaps -->|"否"| done
+  gaps -->|"否"| proof
+  proof --> done
   newTask --> back
 ```
 
@@ -268,12 +281,21 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：做了一处有意义的改动<br/>（一个绿步、一次 bug 修复、加了一个测试、<br/>一次重构）"])
-  commit["现在就提交；不要把不相关的改动<br/>攒进一次提交"]
+  repo{"这里是 git 仓库吗？"}
+  noGit(["结束：不提交，在报告里写明"])
+  branch{"在默认分支上，而且没有人说过<br/>可以直接提交在这里吗？"}
+  newBranch["建一个 TYPE/短名 分支"]
+  commit["现在就提交；只提交自己改的文件，<br/>按路径写出来；不要把不相关的改动<br/>攒进一次提交"]
   mode{"哪种模式？"}
   basic["提交信息里写上<br/>通过的测试数"]
   auto["提交信息里写上通过的测试数<br/>和当前的 tier"]
   done(["结束：PR 可以在最后<br/>把所有提交合在一起"])
-  start --> commit
+  start --> repo
+  repo -->|"否"| noGit
+  repo -->|"是"| branch
+  branch -->|"是"| newBranch
+  branch -->|"否"| commit
+  newBranch --> commit
   commit --> mode
   mode -->|"basic"| basic
   mode -->|"auto"| auto
@@ -322,7 +344,7 @@ flowchart TD
 
 本 skill 没有自动测试或评测集，`skills/auto-tdd/` 下只有 SKILL.md 一个文件。
 7bfe010 版曾有 5 个 Given/When/Then 形式的测试场景，合并时被删（ARD-B）。
-skill 是否好用，目前只能在真实项目里用一次再人工判断。
+2026-12-27 用小模型在一次性仓库里试过两种模式，结果见 decision-history 的 ARD-N。
 
 ## Out of Scope
 
@@ -386,3 +408,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | — | 2026-12-25 | 消除自相矛盾（tracker #94）：第三层由 Agent-D 执行；第二层被跳过不挡完成（ARD-M）；循环出口指向四条完成标准（DSGN-G）。Flow 里第三层只跑一次（Tier 3 那一框），Agent D 那一框是质量报告和签字；SKILL.md 开头的「never stops until all tiers pass」也改指完成标准 |
 | — | 2026-12-25 | Flow 补上 5 个「没有写」的分支：计划没批准、质量门没过、还有测试失败、自查时已做完、没有 test-plan。QUES-D、QUES-E 已定；已有答案的 QUES-A、B、C、F、G 标成已定。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-B、G、J 和 Flow：默认分支上先建分支，开始前先跑测试，一写就过的测试看它失败一次，完成标准逐条写证据（ARD-N） |

@@ -48,6 +48,16 @@ Ask the user ONE question:
 > "Basic TDD (red-green-refactor, one test at a time) or auto TDD
 > (multi-agent continuous loop with quality judge)?"
 
+### Before the first test (both modes)
+
+1. **Run the existing tests** and note the ones that already fail. Name them in the plan and in the report, and write
+   them in the commit messages as `N passing, M failing before this work`. Basic mode leaves them alone unless the
+   user asks; auto mode makes each one a task.
+2. **Check the branch** (`git branch --show-current`). On the default branch (`main`, `master`) create a branch
+   `<type>/<short-name>` before the first commit, unless the user or the repo's own rules say to commit there.
+3. **Check for the user's unfinished work** (`git status --short`). When a file you have to change holds changes that
+   are not yours, ask the user before you touch it.
+
 ---
 
 ## Branch A: Basic TDD — Red-Green-Refactor
@@ -72,7 +82,9 @@ interfaces, not implementation details.
 ### Phase 3: Incremental Loop
 
 For each remaining behavior:
-1. RED — write the next test, confirm it fails
+1. RED — write the next test, confirm it fails. A test that passes at once has
+   shown nothing yet: break the line it guards, see it fail, put the line back.
+   When you cannot, say in the commit message that it never failed
 2. GREEN — write minimal code to pass, one test at a time
 3. COMMIT — commit this green step now (see Incremental Commits below). When one
    of the Basic TDD MUST gates below about the test or the code is not met, fix
@@ -82,7 +94,7 @@ For each remaining behavior:
 
 ### Phase 4: Refactor
 
-After ALL tests pass:
+After ALL tests pass (those that failed before you began do not count):
 1. Extract duplication
 2. Deepen modules (SOLID)
 3. Run tests after each refactor step
@@ -99,6 +111,9 @@ Always vertical slicing — one test, one implementation, repeat.
 - **Commit incrementally.** Commit after every meaningful change — each green
   step, each bug fix, each test added, each refactor. Do NOT batch unrelated
   changes into one commit. The PR can bundle everything at the end.
+- **Commit only your own files, by path** (`git commit -m … -- <paths>` after
+  `git add <new files>`). Never `git add -A` or `git add .`. In a folder that is
+  no git repository there are no commits; say so in the report.
 - **Commit with proof.** Every commit message includes the number of passing
   tests (and, in auto mode, the current tier).
 
@@ -167,6 +182,11 @@ count level 5 (Critical) and level 4 (Important) findings as CRITICAL + HIGH
 gaps; each one becomes a new task and the loop continues. Closed-loop rule:
 when fixing code, also fix specs and skills that allowed the bug.
 
+The final report has one line of evidence for each of the four criteria: the
+empty list, the result of each tier, the score of Agent D, and the path of the
+`/spec-review` report. A criterion without evidence is the next task, not a line
+that says it was not done.
+
 ### Loop Discipline
 
 - **Commit incrementally** after every green step and every fix (see
@@ -182,11 +202,14 @@ when fixing code, also fix specs and skills that allowed the bug.
 - [ ] Test uses public interface only
 - [ ] Code is minimal for this test
 - [ ] Never refactor while RED
+- [ ] Every new test was seen to fail, or its commit says it never did
+- [ ] No commit on the default branch, unless the user or the repo's rules allow it
 - [ ] Each green step committed (no batched commits)
 - [ ] Each tested behavior has a `TST-*` case with its result, when the feature has a test-plan
 
 ### Auto TDD MUST
-- [ ] Never stop before complete
+- [ ] Never stop before complete; the report shows the evidence for each criterion
+- [ ] No commit on the default branch, unless the user or the repo's rules allow it
 - [ ] Commit after every green step / fix, with passing-test count and tier
 - [ ] Self-audit every 30 minutes; no-progress intervals produce corrective tasks
 - [ ] Tiers run strictly 1 → 2 → 3
