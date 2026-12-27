@@ -85,3 +85,11 @@ def test_clean_findings_by_severity_section():
     report = (f"# Gap\n\n## Summary\n1 finding\n\n## Critical (5)\n无。\n\n## Important (4)\n{HEAD}{ROW}\n\n"
               f"## Worth Discussing (3)\n{HEAD}\n## Skipped (1-2)\n{HEAD}| 1 | A comma | PRD-B | x | y |\n")
     assert runner.serious_findings(report) == [(4, ROW)]
+
+
+def test_clean_findings_by_level_heading_and_by_level_column():
+    assert runner.serious_findings(f"## Level 3 (Worth Discussing)\n{HEAD}{ROW}\n") == [(3, ROW)]
+    table = "| # | Level | Section | Finding | Fix |\n|---|---|---|---|---|\n"
+    rows = ["| 1 | 4 | PRD-A | Gap | Add |", "| 2 | **3** | PRD-B | Gap | Add |", "| 3 | 2 | PRD-C | Comma | Add |"]
+    report = f"## Accepted Findings\n{table}" + "\n".join(rows) + f"\n\n## Deferred\n{table}{rows[0]}\n"
+    assert runner.serious_findings(report) == [(4, rows[0]), (3, rows[1])]

@@ -112,13 +112,21 @@ def read_verdict(answer: dict, report: str, bar: int) -> dict:
 
 
 def serious_findings(report: str) -> list[tuple[int, str]]:
-    """The findings of severity 3 and up as (severity, table row)."""
+    """The findings of severity 3 and up as (severity, table row), from the report forms of spec-review's SKILL.md."""
     found = []
     for title, body in re.findall(r"^## (.+)\n((?:(?!## ).*\n?)*)", report, re.M):
-        level = re.search(r"\(([345])\)", title)
-        if level:
-            rows = [line for line in body.splitlines() if line.startswith("|")][2:]
-            found += [(int(level[1]), row) for row in rows]
+        level = re.search(r"\(([345])\)|^Level ([345])\b", title)
+        if not level and title.strip() != "Accepted Findings":
+            continue
+        table = [line for line in body.splitlines() if line.startswith("|")]
+        for row in table[2:]:
+            if level:
+                severity = int(level[1] or level[2])
+            else:
+                column = [c.strip() for c in table[0].split("|")].index("Level")
+                severity = int(re.search(r"\d", row.split("|")[column])[0])
+            if severity >= 3:
+                found.append((severity, row))
     return found
 
 
