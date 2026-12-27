@@ -221,6 +221,8 @@ last_verified: 2026-12-27
 
 **后来的修改。** 「分支多才画流程图」那一条已撤回，新写的 `## Flow` 也要画全（[ARD-EE](#ard-ee)）。
 
+**Dependency review:** ARD-DY 2026-12-27 keep: 精简仍然不分新旧，撤回流程图那一条不影响它。用户 2026-12-27 同意（会话 c6dbb676）。
+
 <a id="ard-ea"></a>
 
 ### ARD-EA — 关键字中英文都算对
@@ -258,6 +260,8 @@ last_verified: 2026-12-27
 **出处。** agent 2026-12-26 定的，用户还没有看过。
 
 **后来的修改。** 「只管新写的内容，旧文档不用改」一句已由 [ARD-EB](#ard-eb) 去掉：旧文字审查到了也报。
+
+**Dependency review:** ARD-DY 2026-12-27 keep: 本条只用到「一个事实只写一次」，撤回的是流程图那一条。用户 2026-12-27 同意（会话 c6dbb676）。
 
 <a id="ard-dy"></a>
 
@@ -1621,3 +1625,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 2.0.0 | 2026-12-27 | 新增 ARD-EA，取代 ARD-DX：关键字中英文都算对 |
 | 3.0.0 | 2026-12-27 | 新增 ARD-EB（精简不分新旧）、ARD-EC（复议）、ARD-ED（申请例外）；改了 ARD-DY、ARD-DZ、ARD-CE 各一句 |
 | 4.0.0 | 2026-12-27 | 新增 ARD-EE：流程图都画全；改了 ARD-DY、ARD-EB 各一句 |
+| 4.0.1 | 2026-12-27 | ARD-DZ、ARD-EB：ARD-DY 改过，复核后保留 |
