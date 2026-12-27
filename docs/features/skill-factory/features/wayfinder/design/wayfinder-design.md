@@ -48,12 +48,13 @@ SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就
 **DSGN-C brief。** 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（PRD-B）。
 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 `claimed` 标签并评论 `claimed-by:`（spec-driven-development 的 ARD-CT）。
 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。
+地图和 brief 不加 `ready-for-agent` 这类分诊标签，因为它们是决定，不是要写的代码。
 工单也挂在地图下（spec-driven-development 的 ARD-DC），所以只有带 `wayfinder:<类型>` 标签的子 issue 才算 brief。
 本地文件里，工单和 brief 也在同一个文件夹，按文件名区分。交接可能比地图先写进 `map.md`，建地图时正文写在交接前面，交接都留着。
 
 **DSGN-D 四类 brief。** HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（PRD-B）。
 HITL 的 brief 里，agent 不能替人回答自己提的问题。
-research（AFK）由 research 子 agent 查资料；prototype（HITL）做一个粗糙的原型给人看；
+research（AFK）由 research 子 agent 查资料，它总是挡着一条讨论结果的 grilling brief；prototype（HITL）做一个粗糙的原型给人看；
 grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（ARD-M）。
 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。
 
@@ -70,13 +71,14 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。
-然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。
+然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。正文里互相引用也在第二遍写，用真的编号；先写占位编号会链到不相干的 issue。
 最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 `raw/research/`（ARD-M）；原来是放在临时的 `research/<name>` 分支。
 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
 
 **DSGN-H 走地图（第二种调用）。** 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（PRD-J）。
 没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（PRD-M；用户 2026-12-25 定，原 QUES-J）。
 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。
+按标签 `wayfinder:<类型>` 写的类型来解决；正文不写类型，所以要看标签。
 需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。
 记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。
 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。
@@ -89,7 +91,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 目录结构对应网站导航；加了新栏目就更新 `mkdocs.yml` 的导航。
 
 **DSGN-K spec 和文档审查关口。** 地图走完后先跑 spec-ingest，把所有 brief 的结论分拣好，交给 spec-write 写进 `docs/features/<f>/`（ARD-L）。
-接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。
+接着 spec-review 审 spec、所有已关闭的 brief、GLOSSARY.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。
 通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 M 张执行工单，挂在地图下；没有地图时才另开 1 张母工单（PRD-G、ARD-L，spec-driven-development 的 ARD-DC）。
 
 **DSGN-L 流水线。** 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、implement（实现，写代码这一步它转给 auto-tdd）（PRD-L、ARD-L；最后一步由 agent 改，skill-factory design 的 QUES-M）。
@@ -199,7 +201,7 @@ flowchart TD
   hdr["加上标签 feature:F 和头部块<br/>（phase、feature、last_action）；<br/>feature 目录建好之前，还要写<br/>粗略的 PRD 和背景"]
   hostL["SDD：wayfinder 建的每张地图和每个 brief<br/>还要带上 host 标签（见「SDD：host 标签」一节）"]
   c4["4. 把现在能说清的 brief 建成<br/>地图的子 issue；还说不清的<br/>留在 Not yet specified 里"]
-  wire["第二遍：连上阻塞关系；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
+  wire["第二遍：连上阻塞关系，<br/>用真的编号写互相引用；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
   native{"tracker 有原生的阻塞关系吗？"}
   nat["用它原生的依赖关系"]
   body["退一步，用正文里的约定：<br/>写一行 Blocked by: NN, NN"]
@@ -777,7 +779,7 @@ flowchart TD
   ingest[["spec-ingest 把所有 brief 的结论分拣成<br/>prd、design、decision-history、<br/>impl-plan 和 test-plan 的条目"]]
   ingestR[["spec-ingest 把所有 brief 的结论分拣成<br/>proposal、synthesis、judgment-log、<br/>monitoring-plan 和 verification 的条目"]]
   write[["它把这些交给 spec-write，<br/>由 spec-write 写出 docs/features/F"]]
-  review[["spec-review 检查点：spec、所有已关闭的 brief、<br/>CONTEXT.md 和 ADR；一致、完整、<br/>没有矛盾；路径、INDEX.md、命名"]]
+  review[["spec-review 检查点：spec、所有已关闭的 brief、<br/>GLOSSARY.md 和 ADR；一致、完整、<br/>没有矛盾；路径、INDEX.md、命名"]]
   pass{"审查通过了吗？"}
   fix["改文档，再审一次"]
   sdd{"这是 SDD 仓库吗？"}
@@ -966,3 +968,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | — | 2026-12-26 | DSGN-F、DSGN-H 引用新的 PRD-M、PRD-N、PRD-O |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-C 和 Flow：前沿只看 brief，不把挂在地图下的工单当成 brief；本地地图保留先写进去的交接；DSGN-F 写明 SDD 仓库用哪个 tracker |
+| 0.3.0 | 2026-12-27 | 跟上原版 `a4351dd7`：DSGN-C 不加分诊标签，DSGN-D 调研后面总有一条讨论，DSGN-G 引用用真编号，DSGN-H 看标签定类型；术语表改名 `GLOSSARY.md` |

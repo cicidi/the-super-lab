@@ -17,7 +17,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 ## Overview
 
 prototype（原型）指为回答一个设计问题而写的代码，用完就扔。
-`prototype` 让 agent 按问题的类型，做一个终端小程序或几种 UI 变体给用户看。
+`prototype` 让 agent 按问题的类型，做一个能点的 HTML 文件或几种 UI 变体给用户看。
 这个 skill 来自 Matt Pocock 的 mattpocock/skills，于 2026-08-02 导入（commit 78242fa）。
 需求起点是同日的会话 d8d2da7f：用户在学习 wayfinder，问"what about prototype?"（12:12）。
 wayfinder 是一个规划 skill，把大任务拆成多张 brief（待解决的问题卡片）；prototype 负责其中一类 brief。
@@ -31,7 +31,7 @@ wayfinder 是一个规划 skill，把大任务拆成多张 brief（待解决的�
 ## User Stories
 
 - 作为用 wayfinder 规划工作的开发者，遇到"应该长什么样""应该怎么动"的问题时，我想先看到一个粗糙但具体的东西再拍板。
-- 作为开发者，我想一条命令就能跑起原型，看完就能扔，不污染主分支。
+- 作为开发者，我想不用想就能打开原型，看完就能扔，不污染主分支。
 - 作为 skill 仓库的维护者，我想看出这个 skill 来自谁，原文在哪里。
 
 ## Functional Requirements
@@ -73,3 +73,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | 逻辑原型改成 HTML 文件（ARD-G） |

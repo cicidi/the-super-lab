@@ -51,7 +51,7 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 安装时问用户提供哪些实现，没给就用 matt 的 skill（同一会话 17:27）。
 domain-modeling 是 interview（访谈）接口的默认实现之一。
 
-**PRD-E 模板跟着 skill 走。** `CONTEXT-FORMAT.md` 和 `ADR-FORMAT.md` 两个模板放在 skill 目录里，与 SKILL.md 一起导入（commit f6255af）。
+**PRD-E 模板跟着 skill 走。** `GLOSSARY-FORMAT.md` 和 `ADR-FORMAT.md` 两个模板放在 skill 目录里，与 SKILL.md 一起导入（commit f6255af）。
 出处是 docs/book/imported-skills.md 的改编表；用户提出这一点的原话没有找到，属于 UNKNOWN。
 
 **PRD-F 能装到 Claude Code 和 OpenCode。** 导入 spec 的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。
@@ -59,13 +59,13 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 
 ## Out of Scope
 
-只读 `CONTEXT.md` 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 `when_not_to_use`）。
+只读 `GLOSSARY.md` 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 `when_not_to_use`）。
 改写原版正文不在范围内（PRD-C）。
 research 不随这批导入，用户用自己的 research skill 代替（d8d2da7f，17:27；wayfinder-import-spec 的来源表）。
 
 ## Resources Needed
 
-不需要外部服务或 API key。运行时只读写项目里的 `CONTEXT.md`、`CONTEXT-MAP.md` 和 `docs/adr/`；SDD 仓库里的决策记录交给 spec-write 写（design 的 QUES-A）。
+不需要外部服务或 API key。运行时只读写项目里的 `GLOSSARY.md`、`GLOSSARY-MAP.md` 和 `docs/adr/`；SDD 仓库里的决策记录交给 spec-write 写（design 的 QUES-A）。
 人力上，术语由用户在对话里拍板，agent 负责追问和记录（SKILL.md 的 During the session 一节）。
 
 ## Change Log
@@ -75,3 +75,4 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
 | — | 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

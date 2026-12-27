@@ -103,7 +103,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | ID | 场景 | 预期 | 结果 |
 |---|---|---|---|
 | TST-T | 让 research 回答一个关于某个库的文档行为的问题 | 回答写明来源和链接；没找到的写 `UNKNOWN` | 通过 2026-12-26 |
-| TST-U | 在一个空的测试仓库里，用 domain-modeling 定下一个术语 | `CONTEXT.md` 里有这个术语和它的意思 | 通过 2026-12-26 |
+| TST-U | 在一个空的测试仓库里，用 domain-modeling 定下一个术语 | `GLOSSARY.md` 里有这个术语和它的意思 | 通过 2026-12-27 |
 | TST-V | 用本地 tracker 对 `skills/spec-ticket/tests/fixtures/basic` 运行 spec-ticket，再运行 `python3 tools/check_spec_ticket_fixture.py <issues 目录> skills/spec-ticket/tests/fixtures/basic/expected.txt` | 退出码是 0 | 通过 2026-12-26 |
 | TST-W | 对 `skills/spec-ingest/tests/fixture-notes.md` 运行 spec-ingest，和同一目录的 `expected-routing.md` 对照 | 每一条都分到预期的文档类型 | 通过 2026-12-26，改过 skill 以后 |
 | TST-X | 让 implement 做 TST-V 开出的一张工单 | 只做那一个任务；impl-plan 里它的状态写上日期 | 通过 2026-12-26，改过 skill 以后 |
@@ -189,3 +189,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 TST-AA、TST-AB：更新导入的 skill；重跑 TST-A、TST-B |
 | 0.2.1 | 2026-12-27 | TST-AB 跑过 |
+| 0.2.2 | 2026-12-27 | TST-U 按新文件名 `GLOSSARY.md` 重跑，通过 |

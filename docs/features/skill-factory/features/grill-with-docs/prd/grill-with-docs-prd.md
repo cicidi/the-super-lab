@@ -32,8 +32,8 @@ grilling（拷问式访谈）指 agent 一个接一个地追问用户，直到�
 ## User Stories
 
 - 作为用 wayfinder 规划工作的开发者，我想在定方向时被逐个追问，含糊的地方当场说清。
-- 作为开发者，我想让访谈中定下的术语和决策自动落到 `CONTEXT.md` 和 ADR 里。
-  `CONTEXT.md` 是项目的术语表；ADR（architecture decision record）是记下"做了什么决定、为什么"的短文。
+- 作为开发者，我想让访谈中定下的术语和决策自动落到 `GLOSSARY.md` 和 ADR 里。
+  `GLOSSARY.md` 是项目的术语表；ADR（architecture decision record）是记下"做了什么决定、为什么"的短文。
 - 作为 skill 仓库的维护者，我想看出这个 skill 来自谁，原文在哪里。
 
 ## Functional Requirements
@@ -79,3 +79,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 | — | 2026-12-14 | 去掉一句过时的位置说明（skill-factory 的 ARD-G） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Resources Needed 直接写出 `/grilling` 和 `/domain-modeling` 现在的位置，不再指向 Overview，那里只写了前者当时的位置 |
+| 0.1.2 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

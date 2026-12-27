@@ -133,7 +133,7 @@ flowchart TD
 flowchart TD
   start(["开始：Mode B：Lint"])
   b1["1. 走一遍 docs/features，收集<br/>每一个 markdown 文件"]
-  ex{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、CONTEXT.md、README.md）？"}
+  ex{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、GLOSSARY.md、README.md）？"}
   exr["只有它的链接断了，或者它列了一个已经<br/>不存在的文件，才报告；不加 frontmatter"]
   scr{"它在 raw 或 .scratch 下面吗？"}
   noscr["Lint 不报告这两棵目录树"]
@@ -386,7 +386,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Mode D：Sync，第 2 步的检查"])
-  k1{"语气和用词：同一个概念在两处叫法不同，<br/>或者没有用 CONTEXT.md 术语表里的<br/>术语吗？"}
+  k1{"语气和用词：同一个概念在两处叫法不同，<br/>或者没有用 GLOSSARY.md 术语表里的<br/>术语吗？"}
   f1["漂移：语气和用词"]
   k2{"决定冲突：两篇文档<br/>写了不同的决定吗？"}
   f2["漂移：决定冲突"]
@@ -423,7 +423,7 @@ flowchart TD
   start(["开始：任何模式要改一个文件之前"])
   prot{"内容在 PROTECTED 和 END PROTECTED<br/>（或 PROTECTED START 和 PROTECTED END）<br/>两个标记之间吗？（标记之间的内容 AI 不能改）"}
   stop(["停止：任何模式都不改它"])
-  exm{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、CONTEXT.md、README.md）？"}
+  exm{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、GLOSSARY.md、README.md）？"}
   nofm["它不是有类型的文档：不加 frontmatter、<br/>type 或 Change Log"]
   fin{"文档的 state 是 final 吗？"}
   maint["必须有 final_date；维护这篇文档，不重写它；<br/>权威来源按 AUTHORITY-BY-CONCERN.md，<br/>不默认以代码为准"]
@@ -1225,3 +1225,4 @@ flowchart TD
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | spec-organize 的流程图：可省的章节没内容就不写（ARD-DY） |
 | 0.2.1 | 2026-12-27 | spec-organize 的流程图：可省的章节不分新旧文档（ARD-EB） |
+| 0.2.2 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

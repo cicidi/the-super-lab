@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 5d94f07e -->
+<!-- SDD reader · source .md · git 9e2d0d21 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1869,7 +1869,7 @@ flowchart TD
 flowchart TD
   start([&quot;开始：Mode B：Lint&quot;])
   b1[&quot;1. 走一遍 docs/features，收集&lt;br/&gt;每一个 markdown 文件&quot;]
-  ex{&quot;这个文件是豁免的吗（docs/INDEX.md、&lt;br/&gt;docs/book、CONTEXT.md、README.md）？&quot;}
+  ex{&quot;这个文件是豁免的吗（docs/INDEX.md、&lt;br/&gt;docs/book、GLOSSARY.md、README.md）？&quot;}
   exr[&quot;只有它的链接断了，或者它列了一个已经&lt;br/&gt;不存在的文件，才报告；不加 frontmatter&quot;]
   scr{&quot;它在 raw 或 .scratch 下面吗？&quot;}
   noscr[&quot;Lint 不报告这两棵目录树&quot;]
@@ -2101,7 +2101,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Mode D：Sync，第 2 步的检查&quot;])
-  k1{&quot;语气和用词：同一个概念在两处叫法不同，&lt;br/&gt;或者没有用 CONTEXT.md 术语表里的&lt;br/&gt;术语吗？&quot;}
+  k1{&quot;语气和用词：同一个概念在两处叫法不同，&lt;br/&gt;或者没有用 GLOSSARY.md 术语表里的&lt;br/&gt;术语吗？&quot;}
   f1[&quot;漂移：语气和用词&quot;]
   k2{&quot;决定冲突：两篇文档&lt;br/&gt;写了不同的决定吗？&quot;}
   f2[&quot;漂移：决定冲突&quot;]
@@ -2134,7 +2134,7 @@ flowchart TD
   start([&quot;开始：任何模式要改一个文件之前&quot;])
   prot{&quot;内容在 PROTECTED 和 END PROTECTED&lt;br/&gt;（或 PROTECTED START 和 PROTECTED END）&lt;br/&gt;两个标记之间吗？（标记之间的内容 AI 不能改）&quot;}
   stop([&quot;停止：任何模式都不改它&quot;])
-  exm{&quot;这个文件是豁免的吗（docs/INDEX.md、&lt;br/&gt;docs/book、CONTEXT.md、README.md）？&quot;}
+  exm{&quot;这个文件是豁免的吗（docs/INDEX.md、&lt;br/&gt;docs/book、GLOSSARY.md、README.md）？&quot;}
   nofm[&quot;它不是有类型的文档：不加 frontmatter、&lt;br/&gt;type 或 Change Log&quot;]
   fin{&quot;文档的 state 是 final 吗？&quot;}
   maint[&quot;必须有 final_date；维护这篇文档，不重写它；&lt;br/&gt;权威来源按 AUTHORITY-BY-CONCERN.md，&lt;br/&gt;不默认以代码为准&quot;]
@@ -2964,6 +2964,11 @@ flowchart TD
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>spec-organize 的流程图：可省的章节不分新旧文档（ARD-EB）</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>术语表文件改名 <code>GLOSSARY.md</code>（domain-modeling 的 ARD-E）</td>
 </tr>
 </tbody></table>
 </div>
@@ -8119,7 +8124,7 @@ flowchart TD
 <li>HTML 页面在 <code>docs/book/html/</code>，目录结构和 <code>docs/features/</code> 一样。HTML 也不是真相来源（<a href="decision-history/spec-driven-development-decision-history.html#ard-bf">ARD-BF</a>）。</li>
 <li>网站用 <code>/spec-publish</code> 部署到本机，不发布到 GitHub Pages（ARD-DA）。网站的导航怎么排属于实现，但不能和 feature 目录、INDEX 矛盾。</li>
 </ul>
-<p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>CONTEXT.md</code>（领域术语表）和 <code>README.md</code>（仓库说明）。</p>
+<p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>GLOSSARY.md</code>（领域术语表）和 <code>README.md</code>（仓库说明）。</p>
 <a id="document-standard-dsgn-e--格式"></a><h5 id="document-standard-DSGN-E">DSGN-E — 格式</h5>
 <p><strong>frontmatter（MUST）。</strong> 每篇已提交的文档开头都有：</p>
 <pre><code>---
@@ -8486,7 +8491,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <p><strong>NICE，做不到只提醒（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>；下面的 ARD 都在 parent 的 decision-history 里）：</strong></p>
 <ul>
-<li>标题层级不跳级；术语和 <code>CONTEXT.md</code> 一致；<code>last_verified</code> 不要太旧；文档边界划得合理。</li>
+<li>标题层级不跳级；术语和 <code>GLOSSARY.md</code> 一致；<code>last_verified</code> 不要太旧；文档边界划得合理。</li>
 <li>每节写明哪份文档对这些事实有权威（ARD-AL 的后半句）。</li>
 <li>步骤编号只表示位置（ARD-AM）。</li>
 <li>决定的就绪程度可以写在条目里，同一行可以原地修订，未决事项按负责人分组（ARD-AN）。</li>
@@ -8989,6 +8994,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td>DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED）</td>
+</tr>
+<tr>
+<td>0.6.1</td>
+<td>2026-12-27</td>
+<td>术语表文件改名 <code>GLOSSARY.md</code>（domain-modeling 的 ARD-E）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

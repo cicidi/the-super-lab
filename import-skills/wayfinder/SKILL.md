@@ -33,13 +33,13 @@ metadata:
     - architects
     - tech leads
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/260225724133c4a204489599f04642aa089259a0/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.56"
+  source_url: https://github.com/mattpocock/skills/blob/a4351dd7ce7ab86cc94a183efb05abaccbae2470/skills/engineering/wayfinder/SKILL.md
+  spec_bundle_version: "1.0.57"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "5d94f07e"
+  spec_git_sha: "9e2d0d21"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.56` · built 2026-12-27 · git `5d94f07e`
+> **SDD spec bundle** `1.0.57` · built 2026-12-27 · git `9e2d0d21`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -113,7 +113,7 @@ Each brief is a **child issue** of the map; the tracker's issue id is its identi
 <the decision or investigation this brief resolves>
 ```
 
-Each brief carries a `wayfinder:<type>` label — one of `research`, `prototype`, `grilling`, `task` (see [Brief Types](#brief-types)).
+Each brief carries a `wayfinder:<type>` label — one of `research`, `prototype`, `grilling`, `task` (see [Brief Types](#brief-types)). Never put a triage label such as `ready-for-agent` on the map or a brief: they are decisions, not implementation work.
 
 A session **claims** a brief by assigning it to the dev driving the map (SDD: spec-ticket `claim`, a `claimed` label plus a `claimed-by:` comment; see [SDD progress record](#sdd-progress-record-ard-ch)), **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned brief is unclaimed (SDD: the newest live `claimed-by:` comment is the claim).
 
@@ -125,7 +125,7 @@ The answer isn't part of the body — it's recorded on resolution (see [Work thr
 
 Every brief is either **HITL** — human in the loop, worked *with* a human who speaks for themselves — or **AFK**, driven by the agent alone. A HITL brief only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
 
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `research` **subagent** that is told to use its lookup method. The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. Use when knowledge outside the current working directory is required.
+- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `research` **subagent** that is told to use its lookup method. The conclusion must be written into the brief's resolution comment; the file the subagent writes is supporting detail. It always blocks a grilling brief where the findings are discussed. Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to — an outline, a rough take, a stub, or UI/logic code via the /prototype skill. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation via the interview method of the `research` skill (depth: until you agree) and the /domain-modeling skill, one question at a time. The default case.
 - **Task** (HITL or AFK): Manual work that must happen before a *decision* can be made — nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that *does* rather than decides — and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later briefs depend on.
@@ -141,7 +141,7 @@ directly and does not judge the purpose again.
 
 | Interface | Purpose | Default | Your Replacement |
 |---|---|---|---|
-| **interview** | Grill user, one question at a time, write CONTEXT.md + ADRs | the interview method of `research` + `domain-modeling` | (ask on install) |
+| **interview** | Grill user, one question at a time, write the glossary (`GLOSSARY.md`) + ADRs | the interview method of `research` + `domain-modeling` | (ask on install) |
 | **lookup** | Read docs/APIs/source, produce cited markdown file | the lookup method of `research` | (ask on install) |
 | **prototype** | Build throwaway artifact to answer a design question | `prototype` | (ask on install) |
 | **tracker** | Issue CRUD — create, list, label, assign, close | `gh` CLI (GitHub Issues); with no tracker configured, the local markdown layout; in an SDD repo, the tracker of [SDD progress record](#sdd-progress-record-ard-ch) | (ask on install) |
@@ -334,9 +334,9 @@ The map's **Not yet specified** section is where that dim view is written down: 
 
 ## Out of scope
 
-Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope** — it isn't fog, and it doesn't belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
+Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope**: it isn't fog, and it doesn't belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
 
-Out-of-scope work never graduates — the frontier stops at the destination — so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
+Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
 
 Ruling something out of scope is a scoping act, not a step on the route. When a brief that already exists turns out to sit past the destination — mis-scoped in while charting, or exposed by a resolution — **close it** (a closed brief is unambiguously off the frontier; SDD: closing it as out of scope does **not** unblock the briefs it blocks) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed brief (SDD: the out-of-scope operation, then re-scope or rule out every brief it blocks; see [SDD progress record](#sdd-progress-record-ard-ch)). It stays out of **Decisions so far**, which records the route actually walked — a scope boundary isn't a step on it.
 
@@ -367,7 +367,7 @@ Wayfinder map done
        v
     spec-review checkpoint
        |
-       +-- Reviews: spec + all closed briefs + CONTEXT.md + ADRs
+       +-- Reviews: spec + all closed briefs + GLOSSARY.md + ADRs
        +-- Checks: consistency, completeness, no contradictions
        +-- Verifies: SPEC-STANDARD paths, INDEX.md, naming
        |
@@ -420,7 +420,7 @@ User invokes with a loose idea.
 1. **Name the destination.** Run an interview with the `research` skill (name the interview method, depth: until you agree) together with `/domain-modeling` to pin down what this map is finding its way to — the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed. (SDD repo: no map either — spec-ticket opens one ticket for the work; see [SDD progress record](#sdd-progress-record-ard-ch).)
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
+4. **Create the briefs you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
 5. **Fire the research subagents.** For each `research` brief you just created, spin up a `research` subagent, told to use the lookup method, to resolve it in parallel. It writes its findings under the `raw/research/` folder of the map's feature (before the feature directory exists: `docs/state/research/`), and the conclusion goes into the brief's resolution comment.
 6. Stop — charting is one session's work; it hand-resolves nothing.
 
@@ -431,7 +431,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
    No frontier brief, but some are still open → first re-scope, or rule out of scope, every brief whose blocker was closed as not planned, and look again. The rest are claimed or wait for an open blocker: stop and report which are claimed (by whom) and which are blocked (by what); never work on those. No brief is open, but the route is not clear → graduate whatever in **Not yet specified** can now be stated precisely into new briefs. Nothing can be stated precisely → run another breadth-first interview with the user, as in step 2 of Chart the map, and put what it surfaces on the map; if it surfaces nothing, stop and ask the user how they'd like to proceed.
-3. Resolve it — **zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
+3. Resolve it as the type its `wayfinder:<type>` label names (see [Brief Types](#brief-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed brief on demand; invoke the skills the `## Notes` block names. If in doubt, use the interview method of `research` and `/domain-modeling`.
 4. Record the resolution:
    4a. **Delivery Review Gate.** IF the brief type is `task` AND the task produced
        deliverables (files, code, documents):

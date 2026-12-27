@@ -198,7 +198,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 - HTML 页面在 `docs/book/html/`，目录结构和 `docs/features/` 一样。HTML 也不是真相来源（[ARD-BF](../../../decision-history/spec-driven-development-decision-history.md#ard-bf)）。
 - 网站用 `/spec-publish` 部署到本机，不发布到 GitHub Pages（ARD-DA）。网站的导航怎么排属于实现，但不能和 feature 目录、INDEX 矛盾。
 
-另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：`CONTEXT.md`（领域术语表）和 `README.md`（仓库说明）。
+另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：`GLOSSARY.md`（领域术语表）和 `README.md`（仓库说明）。
 
 #### DSGN-E — 格式
 
@@ -489,7 +489,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **NICE，做不到只提醒（[ARD-BN](../../../decision-history/spec-driven-development-decision-history.md#ard-bn)；下面的 ARD 都在 parent 的 decision-history 里）：**
 
-- 标题层级不跳级；术语和 `CONTEXT.md` 一致；`last_verified` 不要太旧；文档边界划得合理。
+- 标题层级不跳级；术语和 `GLOSSARY.md` 一致；`last_verified` 不要太旧；文档边界划得合理。
 - 每节写明哪份文档对这些事实有权威（ARD-AL 的后半句）。
 - 步骤编号只表示位置（ARD-AM）。
 - 决定的就绪程度可以写在条目里，同一行可以原地修订，未决事项按负责人分组（ARD-AN）。
@@ -652,3 +652,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
 | 0.5.0 | 2026-12-27 | DSGN-E：关键字中英文都算对，加对照表（parent ARD-EA） |
 | 0.6.0 | 2026-12-27 | DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED） |
+| 0.6.1 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

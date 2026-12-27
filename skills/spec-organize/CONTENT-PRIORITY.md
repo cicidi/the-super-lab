@@ -51,7 +51,7 @@ wrong in the same way as one that ignores a stated requirement.
 - illustrative example payloads and sample data
 - long logs and unprocessed benchmark output
 - meeting notes
-- a copy of a glossary that already exists in `CONTEXT.md`
+- a copy of a glossary that already exists in `GLOSSARY.md`
 - tutorial-style explanation of background material
 
 ## A duplicated fact is L4

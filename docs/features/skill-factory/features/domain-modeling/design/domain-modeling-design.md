@@ -10,8 +10,8 @@ last_verified: 2026-11-24
 # domain-modeling — 领域模型与术语表
 
 本篇说明 `domain-modeling` 这个 skill 现在怎么工作。
-源文件：`import-skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
-这个 skill 由 commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 又移到 `import-skills/`（skill-factory 的 ARD-G）。原版正文没有改写，2026-12-25 加了几句本仓库自己的规则。
+源文件：`import-skills/domain-modeling/` 下的 SKILL.md、GLOSSARY-FORMAT.md、ADR-FORMAT.md。
+这个 skill 由 commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 又移到 `import-skills/`（skill-factory 的 ARD-G）。2026-12-27 跟上原版 `a4351dd7`（ARD-E）；另有几句本仓库自己的规则。
 
 ## Problem Statement
 
@@ -21,47 +21,50 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 
 ## Solution
 
-一个主动的 skill：讨论中追问术语，当场写进 `CONTEXT.md`；只在三个条件都满足时提议写 ADR（PRD-C）。
+一个主动的 skill：讨论中追问术语，当场写进 `GLOSSARY.md`；只在三个条件都满足时提议写 ADR（PRD-C）。
 它很少单独使用，通常由 wayfinder 或 research 的访谈方法调起（原来是 grill-with-docs，PRD-D）。
 
 ## User Stories
 
 - 作为开发者，我说出一个含糊的词时，agent 提出一个更准的叫法让我选。
 - 作为开发者，我描述的规则和代码不一致时，agent 指出来，问哪个对。
-- 作为后来的读者，我在 `CONTEXT.md` 里查到术语，在 ADR 里查到关键决定的原因。
+- 作为后来的读者，我在 `GLOSSARY.md` 里查到术语，在 ADR 里查到关键决定的原因。
 
 ## Implementation Decisions
 
 全部行为写在 SKILL.md 里，没有脚本。
 两个模板文件放在同一目录，SKILL.md 用相对链接引用它们（PRD-E）。
-原版正文和两个模板没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。
+原版正文和两个模板按原版更新（ARD-E）；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。
 
 ## Design
 
 **DSGN-A 主动，不是只读。** 本 skill 用于改动领域模型的时候：挑战术语、编边界场景、当场写下结论。
-只是读 `CONTEXT.md` 取词汇，不需要调用它（PRD-C）。
+只是读 `GLOSSARY.md` 取词汇，不需要调用它（PRD-C）。
 
 **DSGN-B 文件结构。** context（上下文）指一块有自己术语的业务领域。大多数仓库只有一个。
-只有一个 context 时，根目录放一个 `CONTEXT.md`，决策放 `docs/adr/`（PRD-C）。
-根目录有 `CONTEXT-MAP.md` 时表示有多个 context，它列出每个 context 的位置和相互关系。
-文件到用的时候才创建：第一个术语定下来才建 `CONTEXT.md`，需要写第一个 ADR 时才建 `docs/adr/`。
+只有一个 context 时，根目录放一个 `GLOSSARY.md`，决策放 `docs/adr/`（PRD-C）。
+根目录有 `GLOSSARY-MAP.md` 时表示有多个 context，它列出每个 context 的位置和相互关系。
+文件到用的时候才创建：第一个术语定下来才建 `GLOSSARY.md`，需要写第一个 ADR 时才建 `docs/adr/`。
+仓库里已经有旧名字 `CONTEXT.md` 的术语表、又没有 `GLOSSARY.md` 时，接着用旧文件，不另建一份；用户同意才改名（ARD-E）。
 
-**DSGN-C 对照术语表挑战。** 用户用的词和 `CONTEXT.md` 的定义冲突时，立刻指出，问到底是哪个意思（PRD-C）。
+**DSGN-C 对照术语表挑战。** 用户用的词和 `GLOSSARY.md` 的定义冲突时，立刻指出，问到底是哪个意思（PRD-C）。
 用户回答之前，不改原来的定义，也不加建立在新意思上的术语：说法不同是一个要问的问题，不是已经定下来的答案。
 
 **DSGN-D 收紧含糊的词。** 用户用了含糊或一词多义的说法时，提出一个精确的标准叫法（PRD-C）。
+通用名词（action、event、status、type）在同一个 context 里会有两个意思时，前面加上它所属的概念，例如 Message Action（ARD-E）。
 
 **DSGN-E 用具体场景压测。** 讨论概念之间的关系时，agent 自己编边界场景，逼用户说清边界在哪里（PRD-C）。
 
 **DSGN-F 与代码对照。** 用户说某件事怎么运作时，查代码是否一致；不一致就当面指出（PRD-C）。一致时不用说什么，会话继续。
 
-**DSGN-G 当场更新 CONTEXT.md。** 术语一定下来就写，不攒着批量写（PRD-C）。
-格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。
+**DSGN-G 当场更新 GLOSSARY.md。** 术语一定下来就写，不攒着批量写（PRD-C）。
+格式按 GLOSSARY-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。
 只收本项目特有的概念，不收超时、错误类型这类通用编程概念；文件里不放实现细节。
 
 **DSGN-H ADR 少而精。** 三条同时成立才提议写 ADR（PRD-C）。
 三条是：难以撤回；后来的人不知道背景会觉得意外；确实在几个方案之间做了取舍。
 格式按 ADR-FORMAT.md：一段话即可；编号取 `docs/adr/` 里的最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
+决定变了，就写一份新的 ADR，把旧做法列进 Considered Options，再删掉旧的那份；git 留着它（ARD-E）。SDD 仓库不用 `docs/adr/`，旧决策照 SDD 的规矩划掉，不删。
 用户不接受提议时不写；决定没有变，这次会话里就不再提。
 SDD 仓库（有 `docs/features/spec-driven-development/`）里不建 `docs/adr/`，交给 spec-write 写进 feature 的 decision-history（QUES-A）。
 
@@ -81,20 +84,20 @@ wayfinder 在定目的地和处理 grilling 类 brief 时调用它。
 
 ### 用哪些 context 文件
 
-按 `SKILL.md`（File structure）和 `CONTEXT-FORMAT.md`（Single vs multi-context repos）画成。
+按 `SKILL.md`（File structure）和 `GLOSSARY-FORMAT.md`（Single vs multi-context repos）画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：做设计时用到这个 skill"])
-  map{"仓库根目录下有<br/>CONTEXT-MAP.md 吗？"}
+  map{"仓库根目录下有<br/>GLOSSARY-MAP.md 吗？"}
   multi["仓库有多个 context：读这张 map，<br/>找到每个 context 放在哪里"]
   clear{"当前话题属于哪个 context，<br/>清楚吗？"}
   infer["用你推断出的那个 context"]
   ask[/"问用户是哪个 context"/]
-  root{"根目录下有 CONTEXT.md 吗？"}
-  single["只有一个 context：用根目录的 CONTEXT.md"]
-  lazy["还没有文件：等第一个术语定下来时，<br/>再创建根目录的 CONTEXT.md"]
+  root{"根目录下有 GLOSSARY.md，<br/>或旧名字的 CONTEXT.md 吗？"}
+  single["只有一个 context：用根目录的那一份，<br/>旧名字的也照用"]
+  lazy["还没有文件：等第一个术语定下来时，<br/>再创建根目录的 GLOSSARY.md"]
   session(["转到：During the session（会话进行中）"])
   start --> map
   map -->|"是"| multi
@@ -117,17 +120,17 @@ flowchart TD
 flowchart TD
   start(["开始：During the session（会话进行中）"])
   what{"对话里发生了什么？"}
-  callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？<br/>回答之前不改 CONTEXT.md"/]
+  callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？<br/>回答之前不改 GLOSSARY.md"/]
   propose[/"提出一个准确的标准术语：<br/>你指的是这个还是那个？"/]
   scenario["用具体场景做压力测试：编出能探到<br/>边界情况的场景，逼出概念之间<br/>准确的界线"]
   check["核对代码是不是一致"]
   contra{"有矛盾吗？"}
   surface[/"把它摆出来：代码做的是 X，<br/>你说的是 Y；哪个对？"/]
-  toContext(["转到：Update CONTEXT.md inline<br/>（当场更新 CONTEXT.md）"])
+  toContext(["转到：Update GLOSSARY.md inline<br/>（当场更新 GLOSSARY.md）"])
   toAdr(["转到：Offer ADRs sparingly（少量提议 ADR）"])
   on(["结束：会话继续"])
   start --> what
-  what -->|"用户用的术语和 CONTEXT.md<br/>里的说法冲突"| callOut
+  what -->|"用户用的术语和 GLOSSARY.md<br/>里的说法冲突"| callOut
   what -->|"用户用了含糊<br/>或一词多义的术语"| propose
   what -->|"正在讨论领域里<br/>各概念的关系"| scenario
   what -->|"用户说明某件事<br/>是怎么运作的"| check
@@ -142,21 +145,21 @@ flowchart TD
   surface --> on
 ```
 
-### Update CONTEXT.md inline：当场更新 CONTEXT.md
+### Update GLOSSARY.md inline：当场更新 GLOSSARY.md
 
-按 `SKILL.md` 和 `CONTEXT-FORMAT.md` 里的规则画成。
+按 `SKILL.md` 和 `GLOSSARY-FORMAT.md` 里的规则画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：一个术语定下来了"])
   kind{"它是实现细节、spec、<br/>草稿笔记或<br/>实现上的决定吗？"}
-  out(["停止：不要写进 CONTEXT.md；<br/>它只是术语表，不放别的"])
+  out(["停止：不要写进 GLOSSARY.md；<br/>它只是术语表，不放别的"])
   own{"这个概念是这个 context 特有的，<br/>还是通用的编程概念？"}
-  skip(["停止：通用的编程概念<br/>不属于 CONTEXT.md"])
-  exists{"CONTEXT.md 存在吗？"}
+  skip(["停止：通用的编程概念<br/>不属于 GLOSSARY.md"])
+  exists{"GLOSSARY.md 存在吗？"}
   create["现在就创建，写进第一个术语"]
-  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么"]
+  write["当场更新 GLOSSARY.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么"]
   many{"同一个概念<br/>有多个词吗？"}
   avoid["选最好的一个，<br/>其余的列在 Avoid 下面"]
   cluster{"术语自然地分成几组了吗？"}
@@ -248,18 +251,18 @@ flowchart TD
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，目录下只有三个 markdown 文件。
-效果只能在真实的设计讨论里用一次，再人工看 `CONTEXT.md` 和 ADR 写得对不对。
+效果只能在真实的设计讨论里用一次，再人工看 `GLOSSARY.md` 和 ADR 写得对不对。
 
 ## Out of Scope
 
 只读术语、不改动领域模型的场合不用本 skill（SKILL.md 的 `when_not_to_use`）。
-`CONTEXT.md` 不是 spec，也不是草稿本，不放实现决定（SKILL.md 的 Update CONTEXT.md inline 一节）。
+`GLOSSARY.md` 不是 spec，也不是草稿本，不放实现决定（SKILL.md 的 Update GLOSSARY.md inline 一节）。
 
 ## Further Notes
 
 需求见 [PRD](../prd/domain-modeling-prd.md)，决策见 [decision-history](../decision-history/domain-modeling-decision-history.md)。
 docs/book/imported-skills.md 把导入日期写成 2026-07-25，但 commit f6255af 是 2026-08-02，以 commit 为准。
-本仓库的 spec 标准里，`CONTEXT.md` 不加 frontmatter，归本 skill 管（skills/spec-organize/SKILL.md 的豁免表）。
+本仓库的 spec 标准里，`GLOSSARY.md` 不加 frontmatter，归本 skill 管（skills/spec-organize/SKILL.md 的豁免表）。
 SDD 的 ARD-C 决定把标准细节放在 skill 目录的其他文件里，引的先例就是本 skill 的两个模板。
 
 ## Alternatives Considered
@@ -290,12 +293,12 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | QUES-B | 被动触发不可靠，要不要在 wayfinder 之外加显式的触发点？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不再加。现在除了 wayfinder，research 的 `INTERVIEW.md` 也会在用户要求时调用它，术语明显在定下来时提议用它 | cicidi | no |
 | QUES-C | `/grilling` 指哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`/grilling` 已不是独立的 skill，内容并入 research 的 `INTERVIEW.md`（grill-with-docs 的 ARD-I）；wayfinder 也改成点名访谈方法 | cicidi | no |
 | QUES-D | 要不要跟进上游更新？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不自动跟进。用户要求时，再照 frontmatter 的 `source_url` 和上游比对 | cicidi | no |
-| QUES-E | `CONTEXT.md` 每个项目一份，还是集中一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持现状：每个仓库一份；有 `CONTEXT-MAP.md` 时每个 context 一份。用户当时（d8d2da7f，10:24）的结论仍是 UNKNOWN | cicidi | no |
+| QUES-E | `GLOSSARY.md` 每个项目一份，还是集中一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持现状：每个仓库一份；有 `GLOSSARY-MAP.md` 时每个 context 一份。用户当时（d8d2da7f，10:24）的结论仍是 UNKNOWN | cicidi | no |
 
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
-它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
+它在别的项目写下的 `GLOSSARY.md` 和 ADR 属于那些项目，要在那边撤回。
 已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
@@ -313,3 +316,4 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | DSGN-C：说法和术语表冲突时，用户回答之前不改术语表。试过：没有这一条时，小模型 7 次里有 6 次直接改了定义 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | 跟上原版 `a4351dd7`（ARD-E）：术语表改名 `GLOSSARY.md`；DSGN-G 加「通用名词要加限定」；DSGN-H 加「决定变了怎么办」 |

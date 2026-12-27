@@ -208,5 +208,5 @@ A conclusion is stated in the committed document and cites a `raw/` path, a URL,
 - A hand-maintained HTML changelog has a row for every markdown Change Log date (ARD-BA).
 - Tracker counts match the rows (ARD-BB).
 - ≤9 nodes and ≤12 edges per figure; diagram-design default fonts and skin (ARD-CA).
-- Heading levels do not skip; terms match `CONTEXT.md`; `last_verified` is recent.
+- Heading levels do not skip; terms match `GLOSSARY.md`; `last_verified` is recent.
 - A new decision names the decisions it rests on, and a named dependent records its outcome — see **Decision history** (ARD-DO).

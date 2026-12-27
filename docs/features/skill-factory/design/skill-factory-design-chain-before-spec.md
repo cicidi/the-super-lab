@@ -51,7 +51,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 |---|---|---|---|---|
 | research | `skills/research/` | `the-super-lab` | 查清楚一件事的唯一入口。它自己判断用户要什么，再从访谈、比较方案、找根因、查资料、小测验里选一种方法 | [research design](../features/research/design/research-design.md#flow) |
 | wayfinder | `import-skills/wayfinder/` | `mattpocock-skills` | 规划一个会话做不完的大任务。链上只有它把工作分给别的 skill | [wayfinder design](../features/wayfinder/design/wayfinder-design.md#flow) |
-| domain-modeling | `import-skills/domain-modeling/` | `mattpocock-skills` | 访谈时在旁边运行，把定下来的术语写进术语表 `CONTEXT.md` | [domain-modeling design](../features/domain-modeling/design/domain-modeling-design.md#flow) |
+| domain-modeling | `import-skills/domain-modeling/` | `mattpocock-skills` | 访谈时在旁边运行，把定下来的术语写进术语表 `GLOSSARY.md` | [domain-modeling design](../features/domain-modeling/design/domain-modeling-design.md#flow) |
 | prototype | `import-skills/prototype/` | `mattpocock-skills` | 写一段用完就丢的代码，回答一个设计问题 | [prototype design](../features/prototype/design/prototype-design.md#flow) |
 
 research 的 spec 目录和 skill 同名；2026-12-26 以前叫 find-unknowns（[research 的 ARD-X](../features/research/decision-history/research-decision-history.md#ard-x)）。
@@ -74,7 +74,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 | 步 | 谁交给谁 | 交的是什么 | 结果落在哪里 | 交接写在哪里 |
 |---|---|---|---|---|
 | 1 | 用户交给 wayfinder | 对话里的一个模糊想法 | 还没有落到任何地方 | `import-skills/wayfinder/SKILL.md`（下称 wayfinder 的 SKILL.md）的 Chart the map 一节 |
-| 2 | wayfinder 交给 research 的访谈方法和 domain-modeling | 先问「这张地图的终点是什么」，再广度优先地问第二轮，找出还没定的决策。wayfinder 调用时点名访谈方法，深度是「直到双方一致」 | 回答留在对话里。domain-modeling 把定下来的术语当场写进 `CONTEXT.md` | wayfinder 的 SKILL.md 的 Chart the map 第 1、2 步和 Pluggable Skill Interfaces 一节；`skills/research/SKILL.md` 的 Step 1；`skills/research/INTERVIEW.md` 的 Until you agree 和 Optional: domain modeling 两节 |
+| 2 | wayfinder 交给 research 的访谈方法和 domain-modeling | 先问「这张地图的终点是什么」，再广度优先地问第二轮，找出还没定的决策。wayfinder 调用时点名访谈方法，深度是「直到双方一致」 | 回答留在对话里。domain-modeling 把定下来的术语当场写进 `GLOSSARY.md` | wayfinder 的 SKILL.md 的 Chart the map 第 1、2 步和 Pluggable Skill Interfaces 一节；`skills/research/SKILL.md` 的 Step 1；`skills/research/INTERVIEW.md` 的 Until you agree 和 Optional: domain modeling 两节 |
 | 3 | wayfinder 写进 tracker | 一个地图 issue，以及每个已经能说精确的问题各一个 brief | 地图带标签 `wayfinder:map`，brief 带标签 `wayfinder:<类型>`，类型是 research、prototype、grilling、task 之一。还说不精确的问题写进地图正文的 Not yet specified 一节 | wayfinder 的 SKILL.md 的 The Map 和 Fog of war 两节 |
 | 4 | wayfinder 交给 research 的子 agent，点名查资料方法 | 每个 research 类 brief 的问题 | 一个 markdown 文件，分 Question、Answer、Findings、Unknowns 四节，有答不了的关键问题时加 Blocked 一节，每条说法都带出处。文件写在地图所属 feature 的 `raw/research/` 下，feature 目录还没建时写在 `docs/state/research/` 下，两处都不提交。结论另外写进这个 brief 的解决评论 | wayfinder 的 SKILL.md 的 Chart the map 第 5 步和 Brief Types 一节；`skills/research/LOOKUP.md` 的 Unattended 一节 |
 | 5 | wayfinder 按 brief 的类型交出去 | 一个 brief 的问题。grilling 类交给 research 的访谈方法和 domain-modeling，prototype 类交给 prototype，research 类交给 research 的子 agent。task 类是手工活，由 agent 或人来做 | 答案写成这个 brief 下的一条评论，brief 关闭，地图正文的 Decisions so far 一节追加一行要点。原型提交到一个用完就丢的分支，issue 上留一个指向它的链接 | wayfinder 的 SKILL.md 的 Brief Types 和 Work through the map 两节；`import-skills/prototype/SKILL.md` 的 Rules that apply to both 第 6 条 |
@@ -93,7 +93,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 
 | 方法 | 方法文件 | 做完以后交什么，交给谁 | 结果落在哪里 |
 |---|---|---|---|
-| 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。它不点名下一个 skill；用户选择写进 spec 时，由 spec-ingest 接（入口 design 的 QUES-L）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `CONTEXT.md` |
+| 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。它不点名下一个 skill；用户选择写进 spec 时，由 spec-ingest 接（入口 design 的 QUES-L）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `GLOSSARY.md` |
 | 比较方案 | `COMPARE.md` | 默认只在回复里给出推荐和取舍，不交给谁。用户要设计文档时，在 SDD 仓库里把逐节确认过的设计交给 spec-write 来写；用户批准文档以后还想要实现计划的，也交给 spec-write | 回复里。要文档时是 `docs/features/` 下那个 feature 的 design；不是 SDD 仓库时由 research 自己写这份文件 |
 | 找根因 | `DEBUG.md` | 快速调试修好以后，发现的规律有普遍性时，建议用户运行 `/bug` 的 Heal 分支。深入调查只出一份报告；用户要求提 issue 时，用 `/bug` 的 Report 分支 | 报告存在所属 feature 的 `report/` 目录下，默认只留在本地 |
 | 查资料 | `LOOKUP.md` | 有人在场时直接在回复里回答，每条说法带出处，不交给谁。用户要文件，或者内容很长时，写成文件 | 回复里，或者所属 feature 的 `raw/research/` 下的一个文件 |
@@ -153,3 +153,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | DSGN-BN 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致 |
+| 0.1.3 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

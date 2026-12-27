@@ -39,6 +39,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 
 **DSGN-A 什么时候用。** spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（PRD-A）。
 spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。
+用户给了 ticket 时，先从 tracker 读出它（和它的 spec），说出标题再开始；说的是哪一张不清楚就问（原版 `a4351dd7`）。
 
 **DSGN-B 动手前先分类。** 先判断这次改动是行为改动还是只改实现（PRD-F）。
 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。
@@ -101,7 +102,9 @@ flowchart TD
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
   mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>Status: in progress"]
   toBuild(["转到：构建、审查和提交"])
-  start --> feature
+  readT["用户给了工单：先读出它和它的 spec，<br/>说出标题；是哪一张不清楚就问"]
+  start --> readT
+  readT --> feature
   feature -->|"是"| askWork
   feature -->|"否"| tickets
   askWork --> activate
@@ -395,3 +398,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.2.0 | 2026-12-26 | Flow：状态和结果的关键字改用英文（SDD 的 ARD-DX） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | DSGN-K：SKILL.md 也给出测试结果的原样写法（实跑时小模型写的结果都缺日期） |
+| 0.3.0 | 2026-12-27 | DSGN-A 和 Flow：开工前先读出 ticket 并说出标题（原版 `a4351dd7`）。原版改成先提交再审查，没有跟：本仓库仍是先审查再提交（DSGN-E） |

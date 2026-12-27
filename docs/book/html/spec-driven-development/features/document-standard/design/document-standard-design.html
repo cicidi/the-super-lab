@@ -386,7 +386,7 @@
 <li>HTML 页面在 <code>docs/book/html/</code>，目录结构和 <code>docs/features/</code> 一样。HTML 也不是真相来源（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bf">ARD-BF</a>）。</li>
 <li>网站用 <code>/spec-publish</code> 部署到本机，不发布到 GitHub Pages（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a>）。网站的导航怎么排属于实现，但不能和 feature 目录、INDEX 矛盾。</li>
 </ul>
-<p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>CONTEXT.md</code>（领域术语表）和 <a href="../../../../../../../README.md"><code>README.md</code></a>（仓库说明）。</p>
+<p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>GLOSSARY.md</code>（领域术语表）和 <a href="../../../../../../../README.md"><code>README.md</code></a>（仓库说明）。</p>
 <a id="dsgn-e--格式"></a><h5 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 格式</h5>
 <p><strong>frontmatter（<span class="lvl lvl--must">MUST</span>）。</strong> 每篇已提交的文档开头都有：</p>
 <pre><code>---
@@ -753,7 +753,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <p><strong><span class="lvl lvl--nice">NICE</span>，做不到只提醒（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>；下面的 ARD 都在 parent 的 decision-history 里）：</strong></p>
 <ul>
-<li>标题层级不跳级；术语和 <code>CONTEXT.md</code> 一致；<code>last_verified</code> 不要太旧；文档边界划得合理。</li>
+<li>标题层级不跳级；术语和 <code>GLOSSARY.md</code> 一致；<code>last_verified</code> 不要太旧；文档边界划得合理。</li>
 <li>每节写明哪份文档对这些事实有权威（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AL">ARD-AL</a> 的后半句）。</li>
 <li>步骤编号只表示位置（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AM">ARD-AM</a>）。</li>
 <li>决定的就绪程度可以写在条目里，同一行可以原地修订，未决事项按负责人分组（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AN">ARD-AN</a>）。</li>
@@ -1256,6 +1256,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：精简和「各解释一次」不分新旧（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）；<a class="id-ref" href="#DSGN-J">DSGN-J</a>：新增复议（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）；<a class="id-ref" href="#DSGN-G">DSGN-G</a>：大改按例外（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.6.1</td>
+<td>2026-12-27</td>
+<td>术语表文件改名 <code>GLOSSARY.md</code>（domain-modeling 的 <a class="id-ref" href="../../../../skill-factory/features/domain-modeling/decision-history/domain-modeling-decision-history.html#ARD-E">ARD-E</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

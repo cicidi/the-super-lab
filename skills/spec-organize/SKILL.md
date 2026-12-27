@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.56"
+  spec_bundle_version: "1.0.57"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "5d94f07e"
+  spec_git_sha: "9e2d0d21"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.56` · built 2026-12-27 · git `5d94f07e`
+> **SDD spec bundle** `1.0.57` · built 2026-12-27 · git `9e2d0d21`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -115,7 +115,7 @@ documents and carry no frontmatter, type, or Change Log:
 |---|---|
 | `docs/INDEX.md` | Generated index, rewritten wholesale each time |
 | `docs/book/**` | Assembled output, built from documents that are already `final` |
-| `CONTEXT.md` | Domain glossary, owned by domain-modeling |
+| `GLOSSARY.md` | Domain glossary, owned by domain-modeling |
 | `README.md` | Repository orientation, not a feature document |
 
 Lint reports these only if their links break or they list a file that no longer
@@ -388,7 +388,7 @@ Reconcile documents with each other and with the code.
 1. Read each feature's documents.
 2. Check for drift within and across documents:
    - **Tone and terminology** — the same concept named differently in two places,
-     or a glossary term from CONTEXT.md not used
+     or a glossary term from GLOSSARY.md not used
    - **Decision conflict** — two documents asserting different decisions
    - **Spec drift** — a document and the code disagreeing about the same concern,
      or a document describing behavior the code no longer has
@@ -445,7 +445,7 @@ NICE:
 
 - [ ] Heading hierarchy has no skipped levels
 - [ ] All relative links resolve
-- [ ] Terminology matches CONTEXT.md
+- [ ] Terminology matches GLOSSARY.md
 - [ ] `last_verified` present and current on important specs
 - [ ] Spec stays within a useful context boundary
 

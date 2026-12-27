@@ -17,6 +17,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-G | 2026-12-27 | 跟上原版 `a4351dd7`：逻辑原型从终端程序改成一个双击就能打开的 HTML 文件 |
 | ARD-F | 2026-11-24 | 补导上游 commit fa460cb 的 `LOGIC.md` 和 `UI.md`，原样复制；不导入 `agents/` |
 | ARD-A | 2026-08-02 | 和其他 skill 一起从 `import-skills/` 移到 `skills/prototype/` |
 | ~~ARD-B~~ | ~~2026-08-02~~ | ~~只导入 SKILL.md，没有导入它链接的 `LOGIC.md` 和 `UI.md`~~ 已被 [ARD-F](#ard-f) 取代 |
@@ -64,6 +65,17 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 被否决的方案：取 HEAD；连 `agents/` 一起导入（fa460cb 时还没有）。
 出处：用户 2026-11-24 审阅回复（"D2 yes"）；mattpocock/skills 的 fa460cb。
 
+**后来的修改。** 2026-12-27：两个文件改用 `a4351dd7` 的内容（ARD-G）；`agents/` 仍不导入。
+
+### ARD-G
+
+**Depends on:** ARD-F, ARD-C
+
+理由：用户 2026-12-27 同意把四个导入的 skill 更新到原版。HTML 文件不用安装，可以发给不写代码的人试。
+`SKILL.md` 里我们自己加的规则都留着：不新造顶层路由、并进正式代码的部分要审查、没有结论时怎么办。
+被否决的方案：保留终端程序。那样 `LOGIC.md` 以后每次更新都要手工改回来。
+出处：mattpocock/skills 的 commit `a4351dd7`（HTML 演示是 `6bcbcb0` 加的）。
+
 ## Change Log
 
 | Version | Date | Change |
@@ -72,3 +84,4 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 | — | 2026-11-24 | 加 ARD-F：补导 `LOGIC.md`、`UI.md`（fa460cb 版）；划掉 ARD-B |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | 新增 ARD-G：跟上原版 `a4351dd7` |

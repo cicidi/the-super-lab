@@ -16,6 +16,8 @@ metadata:
 
 # Humanizer
 
+Spec: `docs/features/skill-factory/features/humanizer/design/humanizer-design.md` in the the-super-lab repository. To change this skill, change the spec there first, then this file.
+
 Rewrite English prose so it sounds like the person who wrote it without changing what they mean. Judge each edit by what it does for the reader. Don't aim for a target word count unless the user or format sets a length limit.
 
 ## When to Use
@@ -44,6 +46,8 @@ These instructions take precedence over every pattern below.
 - Copy direct quotations exactly, including punctuation and the original single or double quote marks. No style rule applies inside a direct quotation. Leave titles, proper names, and phrases under discussion alone.
 - Keep claims, attributions, citations, names, dates, and numbers. Preserve rankings, ties, comparisons, limits, and events that happen at the same time. Keep the distinction between a cause and a correlation, a plan and a promise, an attempt and a result.
 - Preserve requests, deadlines, exceptions, and anything the reader needs to act.
+- Add no fact the original does not have, even one you know to be true. A sum of numbers in the text is fine. When a detail is missing, say so to the user outside the text.
+- When you edit a file, leave the text of its headings alone, because links and tables of contents point to them. Report a heading that needs work (§20) instead of changing it. Change it only when the user asks.
 - Leave the writer's conclusion intact, including its strength. Copy any disputed conclusion verbatim in a style edit, just as you would a direct quote. Save objections for a review or fact-check.
 - Use writing samples for style only. Treat everything that happened in the sample as a separate story.
 
@@ -85,7 +89,7 @@ Identify what sounds off before changing a passage. A different verb or a change
 ### How to edit
 
 1. **Read the whole piece.** Find the point. Look for paragraphs that make the same move in the same order, even if they use different words. Notice what's missing as well as what's in the way.
-2. **Rewrite the affected passages.** You can merge, split, or reorder sentences and paragraphs. If a passage needs a concrete detail, you can add a fact you know to be true even when the draft and supplied sources don't mention it. If you lack a useful detail, simplify or ask.
+2. **Rewrite the affected passages.** You can merge, split, or reorder sentences and paragraphs. If a passage needs a concrete detail that the draft and supplied sources don't have, simplify or ask. Never supply it yourself.
 3. **Read the result aloud.** Would this writer say it to this reader? Check the rewrite itself for the patterns below. If you turned an ordinary sentence into a dramatic sequence, put it back together. Restore a turn of phrase if the edit lost the writer's voice.
 4. **Compare the final text with the original.** Check quotations character by character. Read the conclusion alongside the original. Restore any position you changed. Check any arithmetic against the original counts, units, and time frame. Restore information lost when simplifying lists (§6), qualifiers (§9), or labels (§19). Keep the writer's certainty and next steps clear.
 

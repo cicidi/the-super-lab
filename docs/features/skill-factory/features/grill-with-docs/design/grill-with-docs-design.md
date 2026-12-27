@@ -32,12 +32,12 @@ wayfinder 的 interview（访谈）接口需要一个默认实现来做这件事
 
 正文按上游原样保留，只改 frontmatter（decision-history 的 ARD-D）。
 `skills/grill-with-docs/` 下只有 SKILL.md 一个文件，没有模板或脚本。
-模板（`CONTEXT-FORMAT.md`、`ADR-FORMAT.md`）放在被调用的 `import-skills/domain-modeling/` 里。
+模板（`GLOSSARY-FORMAT.md`、`ADR-FORMAT.md`）放在被调用的 `import-skills/domain-modeling/` 里。
 
 ## Design
 
 **DSGN-A 何时触发。** frontmatter 列了四个触发词：grill with docs、sharpen plan、grilling session、domain interview（PRD-A）。
-适用场景是计划含糊、需要把术语写进 `CONTEXT.md` 和 ADR；需求已清楚或只要快速回答时不用。
+适用场景是计划含糊、需要把术语写进 `GLOSSARY.md` 和 ADR；需求已清楚或只要快速回答时不用。
 
 **DSGN-B 正文只有一句。** 原文是"Run a `/grilling` session, using the `/domain-modeling` skill."（PRD-C）。
 agent 读到后，应当用 `/grilling` 的方式追问，再按 `/domain-modeling` 的规则把结论写进文档。
@@ -48,7 +48,7 @@ agent 读到后，应当用 `/grilling` 的方式追问，再按 `/domain-modeli
 wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回答（import-skills/wayfinder/SKILL.md 的 Brief Types）。
 上游 a4b2009（2026-07-16）起改为一轮问多个问题，与 wayfinder 不符，所以没取 HEAD（ARD-G）。
 
-**DSGN-D 由 domain-modeling 负责记录。** `import-skills/domain-modeling/` 存在，负责收紧术语、写 `CONTEXT.md` 和 `docs/adr/`（PRD-A）。
+**DSGN-D 由 domain-modeling 负责记录。** `import-skills/domain-modeling/` 存在，负责收紧术语、写 `GLOSSARY.md` 和 `docs/adr/`（PRD-A）。
 它的行为见 [domain-modeling design](../../domain-modeling/design/domain-modeling-design.md)。
 
 **DSGN-E 注明出处。** frontmatter 写了 `source_author: mattpocock`、`source_url`（上游原文链接）和 `license: MIT`（PRD-B）。
@@ -131,3 +131,4 @@ skill 目录已删除；要找回 `SKILL.md`，用 `git show 3591ea7:skills/gril
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | 开头、DSGN-C 和回退一节写明两个 skill 目录已删除；DSGN-F 和风险表跟上 QUES-D、QUES-C 的答案。更正 2026-12-25 一行：QUES-C 没有留着，同一天已定（commit 91081cf） |
+| 0.1.3 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

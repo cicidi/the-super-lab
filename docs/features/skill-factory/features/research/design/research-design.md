@@ -463,7 +463,7 @@ flowchart TD
 flowchart TD
   start(["开始：一场访谈正在进行"])
   asked{"用户或调用方要求这样做吗？<br/>（grill with docs、sharpen this plan、<br/>domain interview，或 wayfinder 在调用里<br/>点名 domain-modeling）"}
-  run[["和 domain-modeling skill 一起做访谈：<br/>术语定下来时，它当场写术语表<br/>（CONTEXT.md）和决定记录（ADR）"]]
+  run[["和 domain-modeling skill 一起做访谈：<br/>术语定下来时，它当场写术语表<br/>（GLOSSARY.md）和决定记录（ADR）"]]
   settle{"访谈过程中术语<br/>明显在定下来吗？"}
   offer[/"提出这一步，等用户回答"/]
   wait(["结束：不要自己动手<br/>写这些文件"])
@@ -1199,3 +1199,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-S：worktree 里用主检出的名字搜笔记；DSGN-L：小测验存在哪、怎么判分；两张图跟着改（ARD-AB）；测试一节去掉过时的一句 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 术语表文件改名 `GLOSSARY.md`（domain-modeling 的 ARD-E） |

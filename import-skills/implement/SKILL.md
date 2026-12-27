@@ -20,7 +20,7 @@ metadata:
   audience:
     - developers
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/386d4ff719a7c420ad1454232d0436b01f1b8c17/skills/engineering/implement/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/a4351dd7ce7ab86cc94a183efb05abaccbae2470/skills/engineering/implement/SKILL.md
 ---
 
 # implement
@@ -28,6 +28,8 @@ metadata:
 Implement the work described by the user in the spec or tickets.
 
 Spec: `docs/features/skill-factory/features/implement/design/implement-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
+If the user passes a ticket reference, fetch the ticket (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 Delegate the test-driven work to /auto-tdd at pre-agreed seams. auto-tdd is
 the user's replacement for the upstream /tdd skill; let it ask basic or auto mode.

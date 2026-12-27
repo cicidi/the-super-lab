@@ -109,7 +109,7 @@ Do not enact the plan until I confirm we have reached a shared understanding.
 Run the interview together with the separate `domain-modeling` skill when the
 user or the caller asks for it: the user says "grill with docs", "sharpen this
 plan" or "domain interview", or wayfinder names `domain-modeling` in its call.
-It writes the glossary (`CONTEXT.md`) and decision records (ADRs) inline as
+It writes the glossary (`GLOSSARY.md`) and decision records (ADRs) inline as
 terms settle. This is what `grill-with-docs` did before it was merged in: a grilling session using the
 domain-modeling skill.
 
