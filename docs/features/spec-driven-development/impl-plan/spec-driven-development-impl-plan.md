@@ -126,7 +126,7 @@ last_verified: 2026-12-12
 
 ## IMPL-I — spec-review 报告机械 MUST
 
-**Status:** in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上最近三轮 5 条里有 1 条误报
+**Status:** in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上最近三轮 5 条里有 2 条误报
 
 **目标：** spec-review 能找出机械 MUST 的违反，并给出修改建议（[ARD-P](../decision-history/spec-driven-development-decision-history.md#ard-p)）。
 

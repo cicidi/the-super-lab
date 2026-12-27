@@ -65,7 +65,7 @@ state: draft
 | 当期 Apple lineup 与 iPhone 17 系列真实 SKU | AI 查 | UNKNOWN |
 | 各渠道含税总价与促销 | AI 查 | UNKNOWN |
 | 加州湾区销售税与结账总价 | AI 查 | UNKNOWN |
-| Apple Trade-In 对 iPhone 13 的报价 | 人决定 | `未提供`（QUES-B） |
+| Apple Trade-In 对 iPhone 13 的报价 | 人决定 | UNKNOWN |
 | 预算上限冲突 | 人决定 | ARD-A |
 | 是否接受官翻或运营商认证二手 | 人决定 | ARD-C |
 | Costco 会员资格 | 人决定 | UNKNOWN |
@@ -87,7 +87,7 @@ state: draft
 
 ### 术语
 
-USD 指美元。成色指机器的新旧状况：全新、Apple 官翻，或运营商认证二手。首单指买手机的那一次下单；补购指下单以后再单独买。lineup 指 Apple 当期官方在售机型集合。硬上限指结账总价不能超过的金额，数字见 PRD-A。硬条件指不满足就不能下单的条件，见 DSGN-J。SIM 是手机里存放运营商号码的小卡，实体 SIM 是插进机身的那张。eSIM 指嵌入式 SIM，不需要插卡即可使用运营商号码。Marketplace 指平台上的第三方个人卖家。Trade-In 指旧机抵扣回收。Amazon 自营指 Amazon 自己卖的商品，不是平台上别的卖家的。`未提供` 是上下文包的回答，表示用户没有给出这件事。`UNKNOWN` 表示这件事还没有查证，或者还没有人决定。
+USD 指美元。成色指机器的新旧状况：全新、Apple 官翻，或运营商认证二手。首单指买手机的那一次下单；补购指下单以后再单独买。lineup 指 Apple 当期官方在售机型集合。结账总价指为这次购买要付的全部钱，包括哪几项、分期怎么算，见 DSGN-A。硬上限指结账总价不能超过的金额，数字见 PRD-A。硬条件指不满足就不能下单的条件，见 DSGN-J。SIM 是手机里存放运营商号码的小卡，实体 SIM 是插进机身的那张。eSIM 指嵌入式 SIM，不需要插卡即可使用运营商号码。Marketplace 指平台上的第三方个人卖家。Trade-In 指旧机抵扣回收。Amazon 自营指 Amazon 自己卖的商品，不是平台上别的卖家的。`未提供` 是上下文包的回答，表示用户没有给出这件事。`UNKNOWN` 表示这件事还没有查证，或者还没有人决定。
 
 上下文包指事先写好的模拟用户回答，本 feature 的用户事实都出自它。SKU 指商店里可以单独下单的一种具体商品。官翻指 Apple 官方翻新后再出售的机器。运营商认证二手指运营商检查过再出售的二手机。AppleCare+ 是 Apple 的付费保修服务。iCloud 是 Apple 的网上存储空间。Plus、Pro 和 Pro Max 是 iPhone 的型号名；当期有哪些型号、价格多少，见 QUES-A。「17 Duo」是一个还没有核实的传闻机型名。T-Mobile 是美国的手机运营商。T-Mobile 分期指在 T-Mobile 买手机、按月付款。号码保留指换了手机还用原来的号码。Costco 是美国的会员制超市。Face ID 是 iPhone 的人脸解锁，Apple Pay 是 Apple 的手机支付。无锁机指没有绑定某一家运营商、能用别家 SIM 的手机。双卡指一台手机同时用实体 SIM 和 eSIM 两个号码。
 
@@ -124,7 +124,7 @@ USD 指美元。成色指机器的新旧状况：全新、Apple 官翻，或运�
 
 ## Open Questions
 
-Blocking 写 yes 的，没有答案就没有候选可比，不能给出型号或总价。写 no 的，不影响任务开始；由哪个任务回答，写在答案一栏。
+Blocking 写 yes 的，没有答案就没有候选可比，不能给出型号或总价。写 no 的，没有答案也能往下查和比较，暂时怎么做写在答案一栏；到 IMPL-D 和 IMPL-E，要用户选定或确认的，等用户答了才算完成。由哪个任务回答，也写在答案一栏。
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
