@@ -40,7 +40,9 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 **不采用。** 原仓库改成先提交、再审查、再补提交。用户要求交付前先审查（ARD-E），而且工单的「完成」要写上审查过的 commit，所以保持先审查后提交。
 
-**Depends on:** ARD-C, ARD-E
+**同一天的后一版（a4351dd7）也不采用。** 它只改了怎么调用原仓库自己的 `tdd`；我们已经换成 `auto-tdd`（ARD-F），用不上。用户同意跳过。
+
+**Depends on:** ARD-C, ARD-E, ARD-F
 
 <a id="ard-h"></a>
 
@@ -104,3 +106,4 @@ implement 正文原写 `/code-review`，没有点名 `matt-code-review`；2026-1
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.0 | 2026-12-27 | 加 ARD-I：跟进原仓库到 c00d7366 |
+| 0.2.1 | 2026-12-27 | ARD-I：原仓库的 a4351dd7 看过，不采用 |
