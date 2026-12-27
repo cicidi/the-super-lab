@@ -31,8 +31,8 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 
 ## Implementation Decisions
 
-本 skill 只有一个 SKILL.md，没有自己的脚本，全靠 agent 读文字执行。
-唯一的外部脚本是 pic-to-txt 的 `ocr.py`（ARD-B）。
+本 skill 有一个 SKILL.md 和一个脚本 `embed_images.py`，后者把图嵌进成品 HTML（ARD-M）；其余全靠 agent 读文字执行。
+外部脚本是 pic-to-txt 的 `ocr.py`（ARD-B）。
 调研、汇总、辩论、出 HTML、审图都交给子 agent 做，主 agent 负责调度（ARD-I、ARD-E）。
 
 ## Design
@@ -48,7 +48,7 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（PRD-L）。
 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（QUES-C）。
-每个数据都要附 URL 出处，关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。漏截的图派回去补一次，还是截不到就留链接并写明没有截图。
+每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（ARD-M）。关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。漏截的图派回去补一次，还是截不到就留链接并写明没有截图。
 三个 agent 的原始结果分别写到 `raw/agent-*-output.md`。
 
 **DSGN-D Phase 1b：汇总。** 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（PRD-B）。
@@ -56,7 +56,7 @@ SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换�
 没有出处的数据再找一次；还是没有，就不写进调研文档，只在 `.evidence.md` 里记成没有出处。
 
 **DSGN-E Phase 2：反方辩论。** 另派一个 agent 扮演反方，逐条反驳主要结论（PRD-D）。
-它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。
+它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。反例的数字和调研的数字守同一条规则：打开过出处才算（DSGN-C）。
 哪个论断找不到外部反例，就按数据的局限写一条反方意见，并写明没有找到外部证据。
 记录写到 `raw/advocate-discussion/`（ARD-H）。
 
@@ -66,7 +66,7 @@ SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换�
 
 **DSGN-G 配图和审图。** 每个主要段落找一张真实照片当配图，不用插画或 logo（PRD-J、ARD-F）。
 用 Playwright 打开单张图片的地址，只截 `img` 元素，存为 `screenshots/video-<段落名>.png` 并记下出处。
-截完后另派一个子 agent 逐张审核：切不切题、够不够具体、可不可信、能不能当视频画面；四问有一问不过就是不合格，换关键词重找，不合格的图不放进 HTML（PRD-K、ARD-E、QUES-E）。
+截完后由主 agent 另派一个子 agent 逐张审核，截图的 agent 不审自己的图：切不切题、够不够具体、可不可信、能不能当视频画面；四问有一问不过就是不合格，换关键词重找，不合格的图不放进 HTML（PRD-K、ARD-E、QUES-E）。
 每个主要段落一张，全文至少 5 张（QUES-D）。每段最多搜 3 次；还是不够就用现有的图，交付时告诉用户哪些段落没有图。
 
 **DSGN-H 图表。** agent 看数据的形状选图表：时间序列用折线图，排名用柱状图，占比用环形图，地区数据用带色条的表格（PRD-A、ARD-J）。对不上任何一种形状的数据用普通表格，不硬套图表。
@@ -75,11 +75,13 @@ SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换�
 **DSGN-I 主题。** 默认用 scatterbrain 主题：暖色纸张底、软木板背景、便利贴样式的段落、拍立得样式的截图（PRD-I、ARD-G）。
 SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标题。
 
-**DSGN-J Phase 5：整理文件。** 所有产物放在 `docs/features/<topic>/` 下，HTML 存为 `prd/presentation.html`（PRD-F、PRD-G、ARD-D）。
+**DSGN-J Phase 5：整理文件。** 所有产物从 Phase 1 起就放在 `docs/features/<topic>/` 下，HTML 存为 `prd/presentation.html`（PRD-F、PRD-G、ARD-D）。
+可以编辑的那份是 `raw/presentation.html`，`embed_images.py` 从它生成 `prd/` 里的成品；有图找不到时脚本说出是哪张，不写成品（ARD-M）。
 文件位置以 SKILL.md 的 Phase 5 目录树为准，它在 SPEC-STANDARD.md 之外多出几个文件夹（QUES-B、ARD-C）。最后在 INDEX.md 里加一条。
 放错的文件移到目录树的位置；那里已经有别的文件时，两个都不动，把路径告诉用户。
 
 **DSGN-K 质量门。** 三个调研 agent 必须并行，全部完成后才汇总（PRD-C）。
+成品要在浏览器里打开过：断图、图表数和手机宽度都由页面自己报出来，因为 Playwright 不开 `file://`，所以先在本机起一个网页服务（ARD-M）。
 每个数据必须有出处；每个主要结论至少有一条反方意见；HTML 必须有效、手机上能读，文字稿要读出声来检查是否口语（PRD-B、PRD-D、PRD-E）。
 哪一项不过就改哪一项再查；同一项改过 3 次还不过，就停下告诉用户，不说已经完成。
 完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。
@@ -130,7 +132,7 @@ flowchart TD
 flowchart TD
   start(["开始：Phase 1"])
   launch["同时派出 3 个 agent，不是一个接一个；<br/>每个拿到相同的题目和已有的调研材料，<br/>但看的方向不同"]
-  rules["3 个 agent 都必须（MUST）：每个数据都附<br/>URL 出处，用 Playwright MCP 给关键图表<br/>截图，交回有结构的发现"]
+  rules["3 个 agent 都必须（MUST）：每个数据都附<br/>打开过的 URL 出处，用 Playwright MCP 给关键图表<br/>截图，交回有结构的发现"]
   agA["Agent A，学术和研究论文：搜索，<br/>找 2024 到 2026 年的论文，记录要点，<br/>截图存到 screenshots/；<br/>写 raw/agent-academic-output.md"]
   agB["Agent B，行业和市场数据：搜索，<br/>找统计数字和预测，记录要点，<br/>截图存到 screenshots/；<br/>写 raw/agent-industry-output.md"]
   agC["Agent C，新闻、政策和趋势：搜索，<br/>找最近的事件和案例，记录要点，<br/>截图存到 screenshots/；<br/>写 raw/agent-news-output.md"]
@@ -196,7 +198,7 @@ flowchart TD
   launch["派出一个 agent，给它 devil's advocate<br/>（反方）的指令；不要跳过这场辩论"]
   d1["1. 读合并后的调研文档"]
   d2["2. 对每个主要论断或结论试着反驳：<br/>数据是不是挑过的？方法上的假设可疑吗？<br/>怀疑者会怎么说？有没有别的解释？"]
-  d3["3. 找具体的反面证据<br/>（上网搜索相反的观点）"]
+  d3["3. 找具体的反面证据<br/>（上网搜索相反的观点）；<br/>数字也要打开过出处"]
   counter{"每个主要论断是否至少<br/>有一条反方意见？"}
   d4["4. 写 raw/advocate-discussion/<br/>DATE-advocate-debate.md"]
   toP34(["转到：Phase 3+4"])
@@ -272,7 +274,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Phase 3+4 审图关<br/>（截完图之后必须运行，MUST）"])
-  launch["另派一个 subagent，审查全部（ALL）<br/>截下来的图片是否切题"]
+  launch["主 agent 另派一个 subagent（不是截图的那个），<br/>审查全部（ALL）截下来的图片是否切题"]
   r1["1. 这张图是否用画面表达了<br/>它那一段的核心意思？"]
   r2["2. 这张图够具体吗？"]
   generic{"它是一张通用的图库照片吗？"}
@@ -363,21 +365,25 @@ flowchart TD
   theme["用 Scatterbrain 设计系统（默认）：<br/>配色表、字体、软木板背景、<br/>便利贴组件"]
   fonts["加上必需的 Google Fonts 链接：Shrikhand、<br/>Zilla Slab、Caveat、ZCOOL KuaiLe"]
   labels["所有 Chart.js 图表的标签<br/>都用 Zilla Slab 字体"]
-  out["写出输出文件 prd/presentation.html"]
-  valid{"HTML 是否有效<br/>（没有坏标签，没有 404 的图片）？"}
+  out["写出 raw/presentation.html"]
+  emb[["embed_images.py：把图嵌进去，<br/>生成 prd/presentation.html"]]
+  serve["在本机起一个网页服务，<br/>用 Playwright 打开成品"]
+  valid{"HTML 是否有效<br/>（没有坏标签，没有断图）？"}
   chartjs{"HTML 是否用 Chart.js<br/>做数据动画？"}
   spoken{"文字稿是不是口语？<br/>（读出声来检查）"}
   mobile{"HTML 在手机上能读吗<br/>（响应式 CSS）？"}
   dark["有更好（Nice to have）：<br/>加上深色模式的 CSS 偏好设置"]
   toP5(["转到：Phase 5"])
   tries{"同一项已经改过 3 次<br/>还是不过吗？"}
-  fix["改 prd/presentation.html 里<br/>不过的那一项，再从头检查"]
+  fix["改 raw/presentation.html 里<br/>不过的那一项，再从头检查"]
   stop(["停止：告诉用户哪一项不过，<br/>不说已经完成"])
   start --> theme
   theme --> fonts
   fonts --> labels
   labels --> out
-  out --> valid
+  out --> emb
+  emb --> serve
+  serve --> valid
   valid -->|"是"| chartjs
   valid -->|"否"| tries
   chartjs -->|"是"| spoken
@@ -389,7 +395,7 @@ flowchart TD
   mobile -->|"否"| tries
   tries -->|"否"| fix
   tries -->|"是"| stop
-  fix --> valid
+  fix --> emb
   dark --> toP5
 ```
 
@@ -442,7 +448,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集，目录下只有 SKILL.md 一个文件。
+`embed_images.py` 有自动测试（`tests/test_embed_images.py`）。流程本身没有自动测试或评测集；2026-12-27 用小模型真做了一期（ARD-M）。
 首次真实运行就是创建它的那次：2026-07-18 用"The impact of AI on home prices"跑通（b1cdd2d6）。
 opencode 的 skill 使用计数里记了 1 次使用，最后一次在 2026-07-23（`~/.local/share/opencode/opencode.db`，会话 ses_043c755b 读到的计数文件）。
 那次用在哪个题目、效果如何，属于 UNKNOWN。
@@ -467,7 +473,7 @@ OCR 的细节见 [pic-to-txt design](../../pic-to-txt/design/pic-to-txt-design.m
 
 ## Drawbacks
 
-HTML 从网上加载 Chart.js 和字体，离线打开时图表和字体会缺失（DSGN-H、DSGN-I）。
+图已经嵌在 HTML 里，但 Chart.js 和字体从网上加载，离线打开时图表和字体会缺失（DSGN-H、DSGN-I）。
 图片取自网上搜索，版权只靠记下出处，没有检查授权（DSGN-G）。
 SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent 需要自己改写（DSGN-G）。
 
@@ -506,3 +512,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | — | 2026-12-25 | Flow 里 15 处「没有写」的分支都定了走法，QUES-A 到 QUES-E 已定；DSGN-B 到 DSGN-H、DSGN-J、DSGN-K 和 `SKILL.md` 同步改。都是 agent 按用户「别再问我了」定的，不是用户逐条选的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 第 0 步：`ocr.py` 的 exit code 1 是什么意思，哪些图要告诉用户 |
+| 0.3.0 | 2026-12-27 | 出处要打开过；成品嵌图并在浏览器里检查；审图的不是截图的 agent；三张图同步（ARD-M） |
