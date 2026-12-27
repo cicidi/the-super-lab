@@ -4,13 +4,13 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-26
+last_verified: 2026-12-27
 ---
 
 # spec-write — 需求
 
 本篇写 `spec-write` 这个 skill 要做到什么。skill 指一个带 `SKILL.md` 文件的文件夹，它告诉 AI agent 怎么做一类事。
-本篇的内容来自 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)和 SDD 已有的决定，没有新的需求；整理成单独一份 spec 是 2026-12-26 做的（[ARD-A](../decision-history/spec-write-decision-history.md#ard-a)）。
+本篇的内容来自 [SDD 的 skill 契约](../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.md)和 SDD 已有的决定；只有 PRD-G 是后来新加的需求。整理成单独一份 spec 是 2026-12-26 做的（[ARD-A](../decision-history/spec-write-decision-history.md#ard-a)）。
 实现见 [design](../design/spec-write-design.md)，决策见 [decision-history](../decision-history/spec-write-decision-history.md)。
 SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代码的那套做法；术语见 [SDD 的术语表](../../../../spec-driven-development/design/spec-driven-development-design.md#glossary)。
 
@@ -44,6 +44,8 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 
 **PRD-F 研究类题目。** 研究类的题目用研究类的文档类型来写（[SDD 的 ARD-CM](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cm)、[SDD 的 ARD-CO](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-co)）。
 
+**PRD-G 新写的文字读起来自然。** 新写的正文要去掉空话、套话和重复，读起来不像 AI 写的，意思不能变。旧文字不为这一条重写（[ARD-B](../decision-history/spec-write-decision-history.md#ard-b)）。
+
 ## Out of Scope
 
 审查 spec 是 spec-review 的事。拆分已有的材料是 spec-ingest 的事。收集资料和质疑结论是 research 的事。
@@ -62,3 +64,4 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 |------|------|--------|
 | — | 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 PRD-G：新写的文字读起来自然 |

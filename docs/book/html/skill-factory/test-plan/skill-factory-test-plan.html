@@ -275,11 +275,26 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>通过 2026-12-27：列出 6 个，其中 4 个旧的有变化，所以运行失败（GitHub Actions 运行 52171440089）</td>
 </tr>
 </tbody></table></div>
+<p>新写的 spec 文字读起来自不自然（spec-write 的 <a class="id-ref" href="../features/spec-write/prd/spec-write-prd.html#PRD-G">PRD-G</a>），也由人看：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>场景</th>
+<th>预期</th>
+<th>结果</th>
+</tr></thead><tbody>
+<tr>
+<td id="TST-AC"><a id="tst-ac"></a><a class="id-ref" href="#TST-AC">TST-AC</a></td>
+<td>让 spec-write 在一篇带套话的旧文档里加一节中文、一节英文</td>
+<td>中文调用 <code>humanizer-zh</code>，英文调用 <code>humanizer</code>；旧句子不动；「可能」「还没测过」都在，没有新加的事实</td>
+<td>通过 2026-12-27</td>
+</tr>
+</tbody></table></div>
+<p>这一次由 agent 用 <code>claude -p</code> 在一次性的仓库里跑，也由 agent 看结果。措辞检查只删了一句铺垫「值得注意的是」。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li>先跑 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-G">TST-G</a> 和 <a class="id-ref" href="#TST-Y">TST-Y</a>，它们在本仓库里，几秒钟就能跑完。</li>
 <li>安装方式变了，或者移除、改名过 skill 时，更新安装前跑 <a class="id-ref" href="#TST-H">TST-H</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>，更新后跑 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-S">TST-S</a>。</li>
-<li>动过 <code>skill</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。</li>
+<li>动过 <code>skill</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。</li>
 <li>合并之前看 <a class="id-ref" href="#TST-P">TST-P</a>；新增 skill 时看 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
@@ -348,7 +363,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a></td>
-<td><a class="id-ref" href="#TST-F">TST-F</a>；链上的交接：<a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a></td>
+<td><a class="id-ref" href="#TST-F">TST-F</a>；链上的交接：<a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a>；spec-write 的措辞检查：<a class="id-ref" href="#TST-AC">TST-AC</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-O">PRD-O</a></td>
@@ -478,6 +493,11 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#TST-AB">TST-AB</a> 跑过</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#TST-AC">TST-AC</a>：spec-write 的措辞检查，跑过一次</td>
 </tr>
 </tbody></table></div>
       </div>
