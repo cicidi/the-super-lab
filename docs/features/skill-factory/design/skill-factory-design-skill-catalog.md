@@ -44,7 +44,7 @@ SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
 | bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 报 issue、记录纠正并生成预防规则；找根因在 research | [design](../features/bug/design/bug-design.md) |
 | devil-advocate | skills/ | 自写（2026-06-11）；2026-08-02 并进 spec-review，2026-12-26 恢复（ARD-N） | 让反方、正方、裁判三个 agent 辩一个结论、计划或文档 | [design](../features/devil-advocate/design/devil-advocate-design.md) |
 | domain-modeling | import-skills/ | 导入（commit `f6255af`） | 收紧术语，写术语表 CONTEXT.md 和 ADR | [design](../features/domain-modeling/design/domain-modeling-design.md) |
-| humanizer | import-skills/ | 导入（2026-12-27，blader/humanizer） | 去掉英文文字里的 AI 味，不改意思 | 还没有，第一次修改前补（ARD-J） |
+| humanizer | import-skills/ | 导入（2026-12-27，blader/humanizer） | 去掉英文文字里的 AI 味，不改意思 | [design](../features/humanizer/design/humanizer-design.md) |
 | humanizer-zh | import-skills/ | 导入（2026-12-27，op7418/Humanizer-zh） | 去掉中文文字里的 AI 味，不添加事实 | 还没有，第一次修改前补（ARD-J） |
 | implement | import-skills/ | 导入（commit `12c7dce`） | 按 spec 或 ticket 写代码，测试先行 | [design](../features/implement/design/implement-design.md) |
 | prototype | import-skills/ | 导入（commit `78242fa`） | 做一个用完就扔的原型来回答设计问题 | [design](../features/prototype/design/prototype-design.md) |
@@ -245,3 +245,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-AM：Heal 会报告 walter-worker 记下的草稿有几条 |
 | 0.2.0 | 2026-12-27 | 目录加 humanizer 和 humanizer-zh，现在是 28 个 |
+| 0.2.1 | 2026-12-27 | humanizer 有了自己的 spec |
