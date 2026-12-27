@@ -190,3 +190,8 @@ def test_a_clean_report_with_a_deferred_finding_lists_it():
     row = "| 1 | The limit is missing | the reviewers disagree |"
     deferred = f"## Deferred\n| # | Issue | Why deferred |\n|---|---|---|\n{row}\n"
     assert runner.serious_findings(accepted + deferred) == [(3, row)]
+
+
+def test_a_table_row_that_says_there_is_nothing_is_no_finding():
+    report = "## Critical (5)\nNone.\n\n## Deferred\n| # | Issue | Why deferred |\n|---|---|---|\n| — | None | — |\n"
+    assert runner.serious_findings(report) == []

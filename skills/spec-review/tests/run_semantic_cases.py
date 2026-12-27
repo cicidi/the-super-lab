@@ -150,7 +150,8 @@ def table_rows(body: str) -> list[tuple[list[str], str]]:
         lines = table.splitlines()
         if len(lines) < 2 or not re.fullmatch(r"[|:\-\s]+", lines[1]):
             raise ValueError(f"a table without a header line at {lines[0][:60]!r}: read the report")
-        rows += [([c.strip() for c in lines[0].split("|")], row) for row in lines[2:]]
+        rows += [([c.strip() for c in lines[0].split("|")], row) for row in lines[2:]
+                 if not NOTHING.fullmatch(row)]
     return rows
 
 
