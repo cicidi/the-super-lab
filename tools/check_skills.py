@@ -17,6 +17,7 @@ these need no frontmatter), for:
   import       a skill in import-skills/ has `source_author`, `source_url` (a GitHub file at a full commit sha,
                so tools/update_imported_skills.py can compare it) and the author's LICENSE file;
                a skill elsewhere has no `source_author` other than this repo's owner
+  conflict     no conflict mark that `git` or `update_imported_skills.py merge` left
   home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
   readme       README.md lists every skill and nothing else (only when no SKILL_DIR is given)
   duplicate    no two skill folders have the same name (they install to one place)
@@ -47,6 +48,7 @@ REPO_PATH = re.compile(r"`((?:skills|import-skills|personal-skills|tools)/[^`\s*
 PLUGIN_PATH = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^`\s*<>{}\"')]+)")
 HOME_PATH = re.compile(r"/(?:home|Users)/[a-z][\w.-]*/")
 README_ROW = re.compile(r"^\| \[[^\]]+\]\(((?:[a-z]+-)?skills/[a-z0-9-]+)/\)", re.M)
+CONFLICT = re.compile(r"(<{7}|>{7}) ")
 FENCE = re.compile(r"^(`{3,}|~{3,})(.*)")
 # Sections that may name old skills on purpose (where a skill came from).
 HISTORY_SECTIONS = {"sources", "provenance", "change log", "changelog", "history", "upstream notice"}
@@ -153,6 +155,8 @@ def check_body(path, text, known, retired_re):
     for no, line in enumerate(text.splitlines(), 1):
         for found in HOME_PATH.findall(line):
             out.append(f"{path}:{no} home-path: {found} is a path on one machine")
+        if CONFLICT.match(line):
+            out.append(f"{path}:{no} conflict: a merge conflict is not resolved")
     section = ""
     in_front = text.startswith("---\n")
     for no, line in body_lines(text):

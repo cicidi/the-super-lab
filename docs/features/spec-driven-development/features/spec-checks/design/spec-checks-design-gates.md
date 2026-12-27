@@ -181,7 +181,7 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 
 `tools/check_skills.py` 检查 skill 文件的格式。
 查什么由别的 feature 规定：skill-factory 的子 feature skill-builder（那里的 [ARD-K](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k)、[ARD-M](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m) 和 [ARD-N](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)），以及 skill-factory 自己的 ARD-I（插件里的路径）和 [ARD-J](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)（`Spec:` 一行）。
-按 commit `660a6b1`，脚本开头的说明和代码里一共有这些检查项：
+脚本开头的说明和代码里一共有这些检查项：
 
 | 检查项 | 报什么 |
 |---|---|
@@ -191,7 +191,8 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | `escape` | 相对链接走出了这个 skill 自己的目录；这样的路径要写成 `${CLAUDE_PLUGIN_ROOT}/...` |
 | `plugin-path` | `${CLAUDE_PLUGIN_ROOT}/...` 的路径在这个文件所属的插件里不存在 |
 | `repo-path` | 反引号里以 `skills/`、`import-skills/`、`personal-skills/` 或 `tools/` 开头的路径不存在 |
-| `import` | `import-skills/` 下的 skill 缺 `source_author`、`source_url` 或原作者的 LICENSE 文件；别处的 skill 写了别人的 `source_author` |
+| `import` | `import-skills/` 下的 skill 缺 `source_author`、`source_url` 或原作者的 LICENSE 文件，或者 `source_url` 没有写明提交号；别处的 skill 写了别人的 `source_author` |
+| `conflict` | 留有没解决的合并冲突标记，代码块里的也算 |
 | `home-path` | 出现了某台机器上的用户主目录路径 |
 | `readme`、`duplicate` | `README.md` 的表和实际的 skill 目录不一致；两个 skill 目录同名。只在不带参数运行时查 |
 | `spec` | 在本仓库写的 skill 没有 `Spec:` 一行；这一行指的 design 不存在，或者那篇 design 没有 `## Flow` 一节 |
@@ -210,7 +211,7 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 它是对名字、链接和路径的静态检查，不运行任何 skill。
 本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（QUES-K）。
 
-仓库根目录的 `tests/` 下的测试文件包括：`test_ci_workflows.py`（必过的检查在每个 pull request 上都启动，ARD-F）、`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_run_judged_cases.py`、`test_compare_review_report.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
+仓库根目录的 `tests/` 下的测试文件包括：`test_ci_workflows.py`（必过的检查在每个 pull request 上都启动，ARD-F）、`test_check_skills.py`（这个检查脚本的测试）、`test_run_gold_eval_grill.py`、`test_run_judged_cases.py`、`test_compare_review_report.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
 机械闸门用 pytest 运行它们，所以 CI 也运行（QUES-C；它们留在这个目录，见 QUES-O）。
 
 ## Change Log
@@ -226,3 +227,4 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | 0.6.0 | 2026-12-26 | DSGN-S：`commit-msg` 钩子多跑一次 `deps`，只警告，不拦提交（SDD 的 ARD-DO） |
 | 0.6.1 | 2026-12-26 | DSGN-W：`tests/` 下是六个测试文件；去掉会过时的测试个数 |
 | 0.7.0 | 2026-12-26 | DSGN-V：`master` 有分支保护，两个必过的检查在每个 pull request 上都跑（ARD-F）；DSGN-S 跟着改一句；DSGN-W 加上 `test_ci_workflows.py` |
+| 0.7.1 | 2026-12-27 | DSGN-W：新增 `conflict`；`import` 也查提交号；去掉会过时的测试个数和 commit |
