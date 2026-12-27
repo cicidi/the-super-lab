@@ -82,6 +82,22 @@ def test_an_id_that_is_used_twice_is_reported(doc):
     assert ["IMPL-A" in f.message for f in check_impl_tasks(doc, HEAD.format("impl-plan") + task * 2)] == [True]
 
 
+def test_every_task_is_checked_whatever_its_heading_or_id(doc):
+    def said(text):
+        return [f.message for f in check_impl_tasks(doc, HEAD.format("impl-plan") + text)]
+
+    def task(head, deps, blocks):
+        return f"{head} — x\n\n**Depends on:** {deps}\n**Blocks:** {blocks}\n\nVerify: y\n\n"
+    for a, b in (("### IMPL-A", "### IMPL-B"), ("## IMPL-N-A", "## IMPL-N-B"), ("## **IMPL-A**", "## IMPL-B")):
+        first, second = a.strip("#* "), b.strip("#* ")
+        assert said(f"## Phase 1\n\n{task(a, 'none', second)}{task(b, first, 'none')}") == []
+        assert said(task(a, "none", second) + task(b, "none", "none")) == [
+            f"{first} blocks {second}, but {second} Depends on does not name {first}"]
+        assert len(said(f"{a} — x\n\ntext\n")) == 3
+    # The done line of a later section is not the task's.
+    assert said("## IMPL-A — x\n\nDepends on: none\nBlocks: none\n\n## Notes\n\nVerify: all\n") == ["IMPL-A needs a Verify: line"]
+
+
 def test_a_date_is_not_the_commit_of_a_citation(doc):
     said = HEAD.format("design") + "See src/a.py:12, read {}.\n"
     for commit in ("at 1cc5737b", "at 1234567", "on 20261224 at 59ff678b"):
