@@ -15,7 +15,7 @@ last_verified: 2026-11-24
 
 ## Problem Statement
 
-一个大任务若由一个 agent 从头做到尾，拆分、实现、审查都落在同一个模型上。
+一个大任务如果由一个 agent 从头做到尾，拆分、实现、审查都落在同一个模型上。
 用户希望 GLM（现为 glm-5.4，ARD-K）只做分析、拆分和审查，DeepSeek v4 Pro 负责实现（PRD-A、PRD-B、PRD-C）。
 
 SKILL.md 的说法是：架构师负责推理和判断，工人负责机械的实现。用户为何这样分工没有明说（decision-history 的 ARD-I）。
@@ -28,7 +28,7 @@ SKILL.md 的说法是：架构师负责推理和判断，工人负责机械的�
 ## User Stories
 
 - 作为开发者，我说"build a full feature"后，架构师先给我一份拆分方案，我批准后工人才开工。
-- 作为开发者，任务很小时，我希望它不开工人，直接改。
+- 作为开发者，任务很小时，我希望它不派工人，直接改。
 
 ## Implementation Decisions
 
@@ -72,7 +72,7 @@ prompt 还规定：不许改分配范围以外的文件，做完返回改动摘�
 最后向用户报告：做了什么、哪个工人做的、还有什么顾虑。
 
 **DSGN-H 何时触发。** 任务涉及 3 个以上文件、跨多个关注点、或能拆成可并行的子任务时使用（PRD-E）。
-触发语有大任务说法，也有"use the team""orchestrate this""break this down"等显式说法。
+触发语里有描述大任务的说法，也有"use the team""orchestrate this""break this down"等显式说法。
 
 **DSGN-I 质量门。** 必须满足：拆分先批准、工人 prompt 自成一体、工人返回摘要、全量测试、向用户报告（PRD-G）。
 建议满足：工人产出合并无冲突、测试覆盖率不降、lint 和类型检查一次通过。
@@ -287,7 +287,7 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/multi-model-team/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -302,3 +302,4 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | — | 2026-12-25 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale |
 | — | 2026-12-25 | QUES-A 到 QUES-I 都写成不再适用：skill 已移除（skill-factory 的 ARD-L）；Flow 里两个「没有写」的出口改为不再适用。这是 agent 的选择，不是用户逐条定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

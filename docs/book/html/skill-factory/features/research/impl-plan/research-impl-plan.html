@@ -33,7 +33,7 @@
       <div class="doc-body">
         <h2 id="research--实现计划">research — 实现计划</h2>
 <p>本篇讲怎样把 <code>research</code> 做成唯一的调研入口。 需求见 <a href="../prd/research-prd.html">PRD</a>，设计见 <a href="../design/research-design.html">design</a>，决策见 <a href="../decision-history/research-decision-history.html">decision-history</a>，验收见 <a href="../test-plan/research-test-plan.html">test-plan</a>。 进度记在 tracker 的地图 issue：cicidi/agent-job-tracker#17。</p>
-<p>要改的位置最初来自一份只读的盘点 <code>raw/research/merge-reference-inventory.md</code>。它只在本地，别的工作目录看不到，所以必须改的位置都抄进了下面各个任务。 行号是 2026-12-12 在提交 <code>6fd1f3c</code> 上数的，动手前要再看一眼。</p>
+<p>要改的位置最初来自一份只读的盘点 <code>raw/research/merge-reference-inventory.md</code>。这份盘点只在本地，别的工作目录看不到，所以必须改的位置都抄进了下面各个任务。 行号是 2026-12-12 在提交 <code>6fd1f3c</code> 上数的，动手前要再看一眼。</p>
 <h3 id="global-constraints">Global Constraints</h3>
 <ul>
 <li>方法文件放在 <code>skills/research/</code> 顶层，文件名大写，不写 frontmatter（design 的 <a class="id-ref" href="../design/research-design.html#DSGN-P">DSGN-P</a>）。</li>
@@ -41,7 +41,7 @@
 <li>不改 walter-worker 仓库里的 <code>memory</code> skill（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-S">ARD-S</a>）。</li>
 <li>改 <code>docs/</code> 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。</li>
 <li>删除或修改本仓库以外的东西之前先问用户。这包括 <code>~/.claude/skills/</code> 下已安装的目录、<code>~/.claude/settings.json</code> 里的配置，也包括重跑安装脚本，因为它会删东西（见 <a class="id-ref" href="#IMPL-G">IMPL-G</a>）。</li>
-<li><a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 只检查 <code>SKILL.md</code>。方法文件里的旧名字它查不到，要靠 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 的 grep 来查。</li>
+<li><a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 只检查 <code>SKILL.md</code>。方法文件里的旧名字，这个脚本查不到，要靠 <a class="id-ref" href="#IMPL-F">IMPL-F</a> 的 grep 来查。</li>
 <li>用户工作电脑上的查 bug skill 和报告样例还没有拿到。拿到以后再补 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>，不挡住本计划。</li>
 </ul>
 <a id="impl-a--写六份方法文件"></a><h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 写六份方法文件</h3>
@@ -131,7 +131,7 @@
 <ul>
 <li>skill 正文：<a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 第 19 行、<a href="../../../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 第 25 行、<a href="../../../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a> 第 90 行。</li>
 <li><code>skills/spec-pipeline/</code> 下四份文件：<a href="../../../../../../../skills/spec-pipeline/PIPE-OPERATIONS.md"><code>PIPE-OPERATIONS.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/SEQUENCE.md"><code>SEQUENCE.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/INTEGRATIONS.md"><code>INTEGRATIONS.md</code></a>、<a href="../../../../../../../skills/spec-pipeline/EXTERNAL-SDD-MAP.md"><code>EXTERNAL-SDD-MAP.md</code></a>。</li>
-<li>评测工具：<a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 第 94 到 95 行按名字读 <code>skills/&lt;name&gt;/SKILL.md</code>，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。改成能读指定的方法文件，读不到时报错。</li>
+<li>评测工具：<a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 第 94 到 95 行按名字读 <code>skills/&lt;name&gt;/SKILL.md</code>，目录没了也不报错。合并后 research 的根文件只是入口，注入它等于什么都没注入。所以要改成能读指定的方法文件，读不到时报错。</li>
 <li>评测矩阵 <a href="../../../../../../../skills/spec-organize/tests/eval/TST-J-MATRIX.md"><code>skills/spec-organize/tests/eval/TST-J-MATRIX.md</code></a> 第 9、10 行：改成注入 <a href="../../../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。<a href="../../../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a> 第 246 行的说明文字跟着改。</li>
 <li>定义这个矩阵的 spec：spec-driven-development 的 test-plan 第 136 行、design 第 339 行、pipeline design 第 91 和 116 行。</li>
 </ul>
@@ -139,7 +139,7 @@
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/research-test-plan.html#TST-L">TST-L</a> 通过：两个目录不存在，<code>python3 tools/check_skills.py</code> 报 0 个问题；<code>python3 -m pytest -q skills/spec-organize/tests tests</code> 里和评测配置有关的测试通过。</p>
 <a id="impl-f--同步文档和目录页"></a><h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 同步文档和目录页</h3>
-<p><strong>目标：</strong> 把仍然把这两个 skill 当作现状来写的文档改掉。记录历史的句子不改。</p>
+<p><strong>目标：</strong> 有些文档仍然把这两个 skill 当作现状来写，要改掉。记录历史的句子不改。</p>
 <ul>
 <li><a href="../../../../../../../README.md"><code>README.md</code></a>：删掉 grill-with-docs 一行，改写 bug 和 research 两行的说明。</li>
 <li><a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a>、skill-factory design 的两个分篇（skill 目录、why-and-anatomy）、<a href="../../../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a>。</li>
@@ -155,9 +155,9 @@
 <ul>
 <li>walter-worker 的安装脚本从 master 那份检出部署（<code>setup/install.sh</code> 第 20 到 26 行），不是从这个工作目录。所以要等合并进 master、那份检出更新之后再跑。不要用环境变量 <code>THE_SUPER_LAB_DIR</code> 指到这个工作目录，原因见下一条。</li>
 <li><code>~/.cursor/skills/</code> 下的大多数 skill，以及 <code>~/.claude/skills/</code> 下的 spec-review 和 spec-write，是指向 master 检出的链接。从别的目录部署时，安装脚本会顺着链接把文件写进 master 检出。</li>
-<li>从别的目录部署还会删掉只存在于 master 检出里的 skill 的已安装副本（2026-12-13 时是没提交的 import-media），并把 OpenCode 的链接全部改指到那个目录。</li>
+<li>有些 skill 只存在于 master 检出里，从别的目录部署还会删掉它们的已安装副本（2026-12-13 时是没提交的 import-media），并把 OpenCode 的链接全部改指到那个目录。</li>
 <li>合并之前只想让 Claude Code 先用上：把这个分支里改过的 skill 文件直接复制到 <code>~/.claude/skills/</code> 下不是链接的目录，其余两处等合并后重跑安装脚本。</li>
-<li>安装脚本会按安装清单 <code>~/.coworker/install-manifest.json</code> 删掉上次装过、这次不再产生的路径（第 941 到 1017 行）。清单里有 <code>grilling</code> 和 <code>grill-with-docs</code>，重跑就会删掉它们已安装的副本，不询问。所以运行之前先问用户。</li>
+<li>安装脚本会按安装清单 <code>~/.coworker/install-manifest.json</code> 删掉上次装过、这次不再产生的路径（第 941 到 1017 行）。清单里有 <code>grilling</code> 和 <code>grill-with-docs</code>，重跑脚本就会直接删掉它们已安装的副本，不会询问。所以运行之前先问用户。</li>
 <li>Cursor 和 OpenCode 那边是指向仓库目录的链接；目录删掉以后链接会悬空，要确认安装脚本清掉了它们。</li>
 <li><code>~/.claude/settings.json</code> 的 <code>skillOverrides</code>：<code>research</code> 一项改成显示描述（<a class="id-ref" href="../prd/research-prd.html#PRD-AG">PRD-AG</a>）；<code>grilling</code> 一项删掉。两处都是问过用户再改。<code>bug</code> 一项不动。</li>
 </ul>
@@ -237,6 +237,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

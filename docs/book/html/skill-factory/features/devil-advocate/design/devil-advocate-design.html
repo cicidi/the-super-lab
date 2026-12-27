@@ -65,9 +65,9 @@
 </tr>
 </tbody></table></div>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 三个角色（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-D">PRD-D</a>）。</strong> 反方从假设、完整、可行、风险、别的做法五个方面攻击，每条写主张、证据、影响（high、medium、low）。对象是调查结论时，还要问证据支不支持结论，有没有别的解释。 正方对每一条写 ACCEPT 或 REFUTE；反驳要有证据。真有道理的必须接受，这算一个发现，不算输。 裁判每条裁决一次：反方成立、正方成立，或暂缓。只有两边证据真的相当时才能暂缓。没有具体证据的主张直接驳回。 暂缓时裁判还要写要什么证据才能定，以及这个证据手边查不查得到。查不到的记为没有定论，不进下一轮（<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-C">ARD-C</a>）。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 轮次（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-H">PRD-H</a>）。</strong> 第一轮审整个对象，后面几轮只辩暂缓的问题。 影响是 low 的不交给正方，直接列进报告。反方拿不出 high 或 medium 的意见时，不再往下辩；后面几轮里，反方不再坚持的暂缓问题算正方成立。 暂缓的问题为零就结束；第五轮后还有，就投票：派三个新的 agent，每个对所有未决的问题投 CON、PRO 或 ABSTAIN，并各写一句理由。得票多的一边算赢；平手写「没有定论」。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 输出放哪里（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-F">PRD-F</a>）。</strong> 所属 feature 的 <code>raw/review/</code> 下，两个文件： <code>YYYY-MM-DD-devil-advocate-&lt;topic&gt;-discussion.md</code> 是全文：每个 agent 把自己的原话追加进去，下一个 agent 从这里读，主 agent 不转述；<code>YYYY-MM-DD-devil-advocate-&lt;topic&gt;.md</code> 是报告，用用户的语言写；交回时两个文件都写绝对路径。 找不到所属 feature 时写到 <code>docs/state/review/</code>。写之前先用 <code>git check-ignore</code> 确认路径被忽略；没被忽略时，把它加进 <code>git rev-parse --git-path info/exclude</code> 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 <code>-2</code>、<code>-3</code>，因为以前的辩论不在 git 里，盖掉就没了。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 报告的结论。</strong> 三选一：站得住（没有反对意见成立）；改了才站得住（有意见成立，但主要主张还在）；站不住（有成立的意见推翻了主要主张）。 由最后一轮的裁判给出；他拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的由主 agent 按票数更新，并写明依据哪几条。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 轮次（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-H">PRD-H</a>）。</strong> 第一轮审整个对象，后面几轮只辩暂缓的问题。 影响是 low 的不交给正方，直接列进报告。反方拿不出 high 或 medium 的意见时，不再往下辩；后面几轮里，反方不再坚持的暂缓问题算正方成立。 没有暂缓的问题了就结束；第五轮后还有，就投票：派三个新的 agent，每个对所有未决的问题投 CON、PRO 或 ABSTAIN，并各写一句理由。得票多的一边算赢；平手写「没有定论」。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 输出放哪里（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-F">PRD-F</a>）。</strong> 所属 feature 的 <code>raw/review/</code> 下，两个文件： <code>YYYY-MM-DD-devil-advocate-&lt;topic&gt;-discussion.md</code> 是全文：每个 agent 把自己的原话追加进去，下一个 agent 从这里读，主 agent 不转述。<code>YYYY-MM-DD-devil-advocate-&lt;topic&gt;.md</code> 是报告，用用户的语言写。交回时两个文件都写绝对路径。 找不到所属 feature 时写到 <code>docs/state/review/</code>。写之前先用 <code>git check-ignore</code> 确认路径被忽略；没被忽略时，把它加进 <code>git rev-parse --git-path info/exclude</code> 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 <code>-2</code>、<code>-3</code>，因为以前的辩论不在 git 里，覆盖掉就没了。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 报告的结论。</strong> 三选一：站得住（没有反对意见成立）；改了才站得住（有意见成立，但主要主张还在）；站不住（有成立的意见推翻了主要主张）。 结论由最后一轮的裁判给出。这个裁判会拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的，由主 agent 按票数更新结论，并写明依据哪几条。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 出错时。</strong> 每个 agent 回来后，主 agent 先看全文里有没有它那一节；没有就把它的原话逐字补进去，再派下一个。某个 agent 的输出缺了证据或漏答，重派一次；还是不行，就在全文里写明缺什么，那一条记为没有定论。 不能派子 agent 时，由主 agent 依次演三个角色，并在报告最上面写明「没有独立的 agent，可信度较低」。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和保密（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-I">PRD-I</a>）。</strong> 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。</p>
 <h3 id="flow">Flow</h3>
@@ -181,7 +181,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>让 agent 带着记忆跨轮辩论：否决，状态容易跑偏，不好查错（旧决策 0116）。只写一份报告：否决，全文和摘要的读者不同（旧决策 0118）。只改 spec-review 不恢复：用户选了单独的 skill（<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-A">ARD-A</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>贵：一轮三个 agent，最多十八个。三个角色通常是同一个模型，可能有同样的盲点。</p>
+<p>贵：一轮要派三个 agent，一次辩论最多十八个。三个角色通常是同一个模型，可能有同样的盲点。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -242,6 +242,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a> 和两张图：各 agent 自己写全文、对象只是用户说的话、没有证据能定的不再辩（<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-C">ARD-C</a>）</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

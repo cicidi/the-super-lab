@@ -11,11 +11,11 @@ last_verified: 2026-11-24
 
 本篇说明 `domain-modeling` 这个 skill 现在怎么工作。
 源文件：`import-skills/domain-modeling/` 下的 SKILL.md、CONTEXT-FORMAT.md、ADR-FORMAT.md。
-commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；原版正文没有改写，2026-12-25 加了几句本仓库自己的规则。
+这个 skill 由 commit f6255af 导入，93d4a4a 移动过位置，2026-12-14 又移到 `import-skills/`（skill-factory 的 ARD-G）。原版正文没有改写，2026-12-25 加了几句本仓库自己的规则。
 
 ## Problem Statement
 
-设计讨论里，同一个词常被当成不同的意思，例如 account 可能指客户，也可能指登录用户（SKILL.md 的例子）。
+设计讨论里，同一个词常被用来指不同的意思，例如 account 可能指客户，也可能指登录用户（SKILL.md 的例子）。
 决定做了，几个月后没人记得为什么。
 wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A）。
 
@@ -42,9 +42,9 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 只是读 `CONTEXT.md` 取词汇，不需要调用它（PRD-C）。
 
 **DSGN-B 文件结构。** context（上下文）指一块有自己术语的业务领域。大多数仓库只有一个。
-单个 context 时，根目录一个 `CONTEXT.md`，决策放 `docs/adr/`（PRD-C）。
+只有一个 context 时，根目录放一个 `CONTEXT.md`，决策放 `docs/adr/`（PRD-C）。
 根目录有 `CONTEXT-MAP.md` 时表示有多个 context，它列出每个 context 的位置和相互关系。
-文件懒创建：第一个术语定下来才建 `CONTEXT.md`，第一个 ADR 需要时才建 `docs/adr/`。
+文件到用的时候才创建：第一个术语定下来才建 `CONTEXT.md`，需要写第一个 ADR 时才建 `docs/adr/`。
 
 **DSGN-C 对照术语表挑战。** 用户用的词和 `CONTEXT.md` 的定义冲突时，立刻指出，问到底是哪个意思（PRD-C）。
 
@@ -59,8 +59,8 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 只收本项目特有的概念，不收超时、错误类型这类通用编程概念；文件里不放实现细节。
 
 **DSGN-H ADR 少而精。** 三条同时成立才提议写 ADR（PRD-C）。
-三条是：难以撤回；没有上下文会让后来的人意外；确实在几个方案之间做了取舍。
-格式按 ADR-FORMAT.md：一段话即可；在 `docs/adr/` 里找最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
+三条是：难以撤回；后来的人不知道背景会觉得意外；确实在几个方案之间做了取舍。
+格式按 ADR-FORMAT.md：一段话即可；编号取 `docs/adr/` 里的最大编号加一，文件名形如 `0001-slug.md`（PRD-E）。
 用户不接受提议时不写；决定没有变，这次会话里就不再提。
 SDD 仓库（有 `docs/features/spec-driven-development/`）里不建 `docs/adr/`，交给 spec-write 写进 feature 的 decision-history（QUES-A）。
 
@@ -295,7 +295,7 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 
 所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
 它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -310,3 +310,4 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | — | 2026-12-25 | 新增 Flow 一节，画出每一步和每个分支；改 skill 先改 spec |
 | — | 2026-12-25 | Flow 补上 2 个「没有写」的分支：代码和说法一致、用户不接受 ADR 提议。QUES-A 到 QUES-E 已定，SDD 仓库的 ADR 改写进 decision-history。规则都加在 `SKILL.md`，两个模板没有改。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

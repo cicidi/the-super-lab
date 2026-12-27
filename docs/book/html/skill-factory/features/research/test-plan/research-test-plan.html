@@ -35,7 +35,7 @@
 <p>本篇讲怎样验收“research 是唯一的调研入口”这次合并。 需求见 <a href="../prd/research-prd.html">PRD</a>，设计见 <a href="../design/research-design.html">design</a>，任务见 <a href="../impl-plan/research-impl-plan.html">impl-plan</a>。</p>
 <p>用例分两类。<strong>文本检查</strong>看文件在不在、文件里有没有某条规则，可以用命令核对。 <strong>行为场景</strong>给 agent 一句请求，看它选了哪种方法、做了什么。</p>
 <h3 id="test-assets">Test Assets</h3>
-<p>行为场景要用到四样固定的测试材料（下文叫夹具）。它们都是临时建的，不放进仓库。</p>
+<p>行为场景要用到四样固定的测试材料（下文叫夹具）。这些材料都是临时建的，不放进仓库。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>夹具</th>
 <th>是什么</th>
@@ -67,7 +67,7 @@
 <td>场景 4、8、10、14、16、17、23</td>
 </tr>
 </tbody></table></div>
-<p><strong>怎么让 agent 用仓库里的文件。</strong> 仓库的 <code>skills/</code> 不是加载路径，已安装的是旧副本。 做法是：把这个工作目录的 <code>skills/research/</code> 复制到一个临时目录，用它当这次会话的 skill 目录。 做不到时，把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。 这个做法是 spec-review 提出后 agent 定的，用户没有逐条确认。</p>
+<p><strong>怎么让 agent 用仓库里的文件。</strong> agent 不会从仓库的 <code>skills/</code> 加载 skill，而已安装的是旧副本。 做法是：把这个工作目录的 <code>skills/research/</code> 复制到一个临时目录，用它当这次会话的 skill 目录。 如果做不到，就把根文件和被选中的方法文件贴进提示里，并在结果里写明用的是这种做法。 这个做法是 spec-review 提出后 agent 定的，用户没有逐条确认。</p>
 <p><strong>谁来判。</strong> 人读会话记录，对照下面的表。每个场景跑三次。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="文本检查">文本检查</h4>
@@ -158,7 +158,7 @@
 <tr>
 <td id="TST-U"><a id="tst-u"></a><a class="id-ref" href="#TST-U">TST-U</a></td>
 <td>搬运没有丢内容</td>
-<td>原样搬的三处（小测验、写设计文档、无人值守调研），把旧 <code>SKILL.md</code> 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（<a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>、<a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>），列一张对照表：来源文件里的每个小节、每一步、每条质量门，各在新文件的哪一处；表里不能有空格</td>
+<td>原样搬的三处（小测验、写设计文档、无人值守调研），把旧 <code>SKILL.md</code> 的那一节和新文件做 diff，差别只有标题层级和新增的规则。合并而成的两份（<a href="../../../../../../../skills/research/INTERVIEW.md"><code>INTERVIEW.md</code></a>、<a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>），列一张对照表，写明来源文件里的每个小节、每一步、每条质量门各在新文件的哪一处；表里不能有空格</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-B">PRD-B</a></td>
 </tr>
 <tr>
@@ -585,6 +585,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>场景 6 加上报告存在哪和判分（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AB">ARD-AB</a>）</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变</td>
 </tr>
 </tbody></table></div>
       </div>

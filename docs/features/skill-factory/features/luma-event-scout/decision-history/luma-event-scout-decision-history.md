@@ -39,10 +39,10 @@ opencode 会话按 id 前缀引用；Claude 会话按 `~/.claude/history.jsonl` 
 ### ARD-O
 
 理由：2026-12-27 把 SKILL.md 里的代码原样对公开接口跑了一遍。接口把城市从 `geo_address_json` 移到了 `geo_address_info`，212 场活动的城市全是空的，湾区过滤一场也没有挡住。
-代码只追了一层 calendar，追到底是 38 个 calendar、234 场。城市名单也没有 Stanford。
+代码只追了一层 calendar；如果追到底，是 38 个 calendar、234 场活动。城市名单里也没有 Stanford。
 这个 skill 随 plugin 安装，安装好的副本一更新，写回 SKILL.md 的内容就丢了（skill-builder 的 DSGN-E）。
 被否决的方案：只换字段名，城市名单继续手工补（名单还漏了 Mill Valley、Pacifica）；让每次运行都去改仓库里的 SKILL.md。
-出处：定时巡检第 31 轮（2026-12-27）的运行结果；agent 定的，用户没有逐条选。
+出处：定时巡检第 31 轮（2026-12-27）的运行结果；这条由 agent 定，用户没有逐条选。
 
 **Depends on:** ARD-A, ARD-D, ARD-H
 
@@ -94,7 +94,7 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 ### ARD-G
 
 理由：用户问"luma没有api吗？"和"或者mcp"。agent 查到官方 REST API 要 Luma Plus 订阅（约 59 美元每月）。
-而且它只能查自己 calendar 下的活动，帮不了发现别人的活动。用户回答"不用写， 就抓吧"。
+而且它只能查自己 calendar 下的活动，不能用来发现别人的活动。用户回答"不用写， 就抓吧"。
 被否决的方案：官方 REST API；社区的 Luma MCP server。出处：1de9cb65（2026-07-23）。
 
 ### ARD-H
@@ -104,7 +104,7 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 
 ### ARD-I
 
-理由：用户去过的两场活动产品太小、易被替代；要求每个 speaker 和 host 用 maigret 查，必须牛校或大厂（PRD-E、PRD-K）。
+理由：用户去过两场活动，产品都太小，容易被替代。用户要求用 maigret 查每个 speaker 和 host，他们必须是牛校或大厂的背景（PRD-E、PRD-K）。
 "知名独角兽或大公司的 VP 以上"这第三条路，由 agent 写入，用户没有逐条确认。
 被否决的方案：五项背景过一项即可（ARD-L）。出处：1de9cb65（2026-07-23）；commit 0a50040。
 
@@ -140,3 +140,4 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 | — | 2026-12-26 | ARD-N：QUES-A、QUES-C 已定，说明跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 新增 ARD-O：按坐标过滤、追到底、新 calendar 存在本机 |
+| 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

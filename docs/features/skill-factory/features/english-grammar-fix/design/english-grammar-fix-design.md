@@ -11,7 +11,7 @@ last_verified: 2026-11-24
 
 本篇说明 `english-grammar-fix` 这个 skill 现在怎么工作。
 源文件：`skills/english-grammar-fix/SKILL.md`（commit cca25cd 定稿，40a10e4 改了 audience 字段，93d4a4a 移到现在的位置）。
-本 skill 已于 2026-12-26 移除（skill-factory 的 ARD-O），下文记的是移除前的样子；没有取代者，下面的未决问题不再处理。
+本 skill 已于 2026-12-26 移除（skill-factory 的 ARD-O），下文记的是移除前的样子。没有别的 skill 取代它，下面的未决问题也不再处理。
 
 ## Problem Statement
 
@@ -38,14 +38,14 @@ audience 字段在 2026-08-02 从 ai-coworker 改为 walter-worker（commit 40a1
 ## Design
 
 **DSGN-A 扫描。** 读目标文字，找出语法、风格和措辞问题（PRD-A）。
-目标是 AI 写的英文；用户自己写的，只在用户指明那段文字时才改，规则相同（QUES-B）。
+目标是 AI 写的英文；用户自己写的英文，只在用户指明那段文字时才改，规则相同（QUES-B）。
 
 **DSGN-B 分类。** 每个问题归入两类之一：语法类直接改，不提示；风格类用斜体标出，等用户审阅（PRD-B）。
 
 **DSGN-C 修改。** 修正直接写在原位置；小错的修正版替换原文，不加说明（PRD-B）。
 
 **DSGN-D 审阅。** 风格改动和原文并排显示，用户逐条接受或拒绝（PRD-B）。
-接受的，改动替换原文；拒绝的，或者用户没有回答的，原文不动。
+用户接受的改动替换原文；用户拒绝或没有回答的，原文不动。
 
 **DSGN-E 语法检查项。** 主谓一致、冠词 a 和 an、同一句内时态一致、单复数一致（PRD-A）。
 还查技术写作里常混的词：it's 和 its、affect 和 effect、关系从句里的 which 和 that。
@@ -53,7 +53,7 @@ Oxford comma 指列举三项以上时 and 前面的逗号，统一加上。
 which 和 that、Oxford comma 算风格类，先给用户看，因为原文不算错（QUES-D）。
 
 **DSGN-F commit message 规则。** 用祈使语气，用 Conventional Commits 格式，标题不超过 72 个字符（PRD-D）。
-项目或它的 commit skill 另有规定时，以那边为准（QUES-C）。
+项目或它的 commit skill 另有规定时，以那边的规定为准（QUES-C）。
 
 **DSGN-G 不改的内容。** 技术术语、变量名和函数名、故意简短的注释、正确但口语化的表达（PRD-C）。
 
@@ -149,7 +149,7 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处说
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/english-grammar-fix/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -163,3 +163,4 @@ commit message 规则和 commit skill 都写了 Conventional Commits，两处说
 | — | 2026-12-25 | 补上 Flow 里没有写的两个分支（确认就替换原文，拒绝就不动）；QUES-B 到 QUES-E 由 agent 按用户「别再问我了」定，SKILL.md 跟着改 |
 | — | 2026-12-26 | 本 skill 已移除，本篇留作记录（skill-factory 的 ARD-O） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

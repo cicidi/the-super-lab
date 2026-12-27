@@ -16,7 +16,7 @@ opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 
 ## Overview
 
-`bug` 管一个 bug 从发现到预防的全过程，现在分两条分支：Report 和 Heal。找根因 2026-12-12 起交给 research，已实现（PRD-K）。
+`bug` 管一个 bug 从发现到预防的全过程，现在分两条分支：Report 和 Heal。从 2026-12-12 起，找根因交给 research，已实现（PRD-K）。
 Hunt 是原来的第三条分支，指找出并修好 bug 的根因（root cause，问题最初的源头）。
 Report 指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。
 它由四个旧 skill 合成：bug-hunt、bug-report、self-heal、self-analyze（commit 6086424，2026-08-02）。
@@ -109,3 +109,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | — | 2026-12-25 | PRD-H 和 Out of Scope 跟上 design 的 QUES-D、QUES-G：明确要求才注册 hook，功能请求由 Report 提。是 agent 的选择，不是用户定的 |
 | — | 2026-12-26 | 加 PRD-L（功能请求也用 Report 提，原来只写在 Out of Scope）和 PRD-M（纠正记录只留在本机）（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |

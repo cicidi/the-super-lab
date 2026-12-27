@@ -42,13 +42,13 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 
 **DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（PRD-H）。
 命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
-有图片读不了时它的 exit code 是 1，别的图片的文字照样保存；每张读不了、不完整、没认出文字或不收的图都要告诉用户（pic-to-txt 的 DSGN-E）。
+有图片读不了时，这个脚本的 exit code 是 1，别的图片的文字照样保存。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户（pic-to-txt 的 DSGN-E）。
 `${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时，改用本仓库的 `personal-skills/pic-to-txt/ocr.py`（ARD-B）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
-A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字一并交给它们做底（PRD-L）。
+A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字也一并交给它们，作为调研的基础（PRD-L）。
 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（QUES-C）。
-每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（ARD-M）。关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。漏截的图派回去补一次，还是截不到就留链接并写明没有截图。
+每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（ARD-M）。关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。漏截的图，派回对应的 agent 补截一次；还是截不到，就留下链接，并写明没有截图。
 三个 agent 的原始结果分别写到 `raw/agent-*-output.md`。
 
 **DSGN-D Phase 1b：汇总。** 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（PRD-B）。
@@ -56,7 +56,7 @@ SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换�
 没有出处的数据再找一次；还是没有，就不写进调研文档，只在 `.evidence.md` 里记成没有出处。
 
 **DSGN-E Phase 2：反方辩论。** 另派一个 agent 扮演反方，逐条反驳主要结论（PRD-D）。
-它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。反例的数字和调研的数字守同一条规则：打开过出处才算（DSGN-C）。
+它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。反例的数字和调研的数字遵守同一条规则：打开过出处才算（DSGN-C）。
 哪个论断找不到外部反例，就按数据的局限写一条反方意见，并写明没有找到外部证据。
 记录写到 `raw/advocate-discussion/`（ARD-H）。
 
@@ -66,7 +66,7 @@ SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换�
 
 **DSGN-G 配图和审图。** 每个主要段落找一张真实照片当配图，不用插画或 logo（PRD-J、ARD-F）。
 用 Playwright 打开单张图片的地址，只截 `img` 元素，存为 `screenshots/video-<段落名>.png` 并记下出处。
-截完后由主 agent 另派一个子 agent 逐张审核，截图的 agent 不审自己的图：切不切题、够不够具体、可不可信、能不能当视频画面；四问有一问不过就是不合格，换关键词重找，不合格的图不放进 HTML（PRD-K、ARD-E、QUES-E）。
+截完后由主 agent 另派一个子 agent 逐张审核，截图的 agent 不审自己的图。审核问四件事：切不切题、够不够具体、可不可信、能不能当视频画面。四问有一问不过就是不合格，要换关键词重找；不合格的图不放进 HTML（PRD-K、ARD-E、QUES-E）。
 每个主要段落一张，全文至少 5 张（QUES-D）。每段最多搜 3 次；还是不够就用现有的图，交付时告诉用户哪些段落没有图。
 
 **DSGN-H 图表。** agent 看数据的形状选图表：时间序列用折线图，排名用柱状图，占比用环形图，地区数据用带色条的表格（PRD-A、ARD-J）。对不上任何一种形状的数据用普通表格，不硬套图表。
@@ -76,18 +76,18 @@ SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换�
 SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标题。
 
 **DSGN-J Phase 5：整理文件。** 所有产物从 Phase 1 起就放在 `docs/features/<topic>/` 下，HTML 存为 `prd/presentation.html`（PRD-F、PRD-G、ARD-D）。
-可以编辑的那份是 `raw/presentation.html`，`embed_images.py` 从它生成 `prd/` 里的成品；有图找不到时脚本说出是哪张，不写成品（ARD-M）。
+可以编辑的那份是 `raw/presentation.html`，`embed_images.py` 从它生成 `prd/` 里的成品；有图找不到时，脚本会指出是哪一张，并且不写成品（ARD-M）。
 文件位置以 SKILL.md 的 Phase 5 目录树为准，它在 SPEC-STANDARD.md 之外多出几个文件夹（QUES-B、ARD-C）。最后在 INDEX.md 里加一条。
-放错的文件移到目录树的位置；那里已经有别的文件时，两个都不动，把路径告诉用户。
+放错的文件移到目录树里规定的位置；那里已经有别的文件时，两个都不动，把路径告诉用户。
 
 **DSGN-K 质量门。** 三个调研 agent 必须并行，全部完成后才汇总（PRD-C）。
-成品要在浏览器里打开过：断图、图表数和手机宽度都由页面自己报出来，因为 Playwright 不开 `file://`，所以先在本机起一个网页服务（ARD-M）。
+成品要在浏览器里打开过，断图、图表数和手机宽度都由页面自己报出来。Playwright 不开 `file://`，所以要先在本机起一个网页服务（ARD-M）。
 每个数据必须有出处；每个主要结论至少有一条反方意见；HTML 必须有效、手机上能读，文字稿要读出声来检查是否口语（PRD-B、PRD-D、PRD-E）。
 哪一项不过就改哪一项再查；同一项改过 3 次还不过，就停下告诉用户，不说已经完成。
 完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。
 
 **DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，spec 所在的子 feature 名是 `youtube-research`（ARD-A）。
-两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 撞车（document-standard 的 DSGN-K 命名规则）。
+两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 冲突（document-standard 的 DSGN-K 命名规则）。
 skill 名没有改，已安装的副本和触发词都不受影响。
 
 ## Flow
@@ -498,7 +498,7 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/youtube-research-pipeline/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
 
 ## Change Log
 
@@ -513,3 +513,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 第 0 步：`ocr.py` 的 exit code 1 是什么意思，哪些图要告诉用户 |
 | 0.3.0 | 2026-12-27 | 出处要打开过；成品嵌图并在浏览器里检查；审图的不是截图的 agent；三张图同步（ARD-M） |
+| 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
