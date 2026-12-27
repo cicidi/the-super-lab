@@ -22,6 +22,7 @@ HELPER = {
     "figures": "part of the figure MUST; the fact-match half needs the LLM judge",
     "impl_tasks": "part of MUST-K (done line, two-way edges); execution order and read-before-write need the LLM judge",
     "paired_html": "hand-maintained HTML matches its md (ARD-AK); the HTML freshness MUST is llm-scored, TST-R checks the reader",
+    "refs": "the citing MUST (ARD-EF) is not a registry item yet, and only its form can be checked here: REF ids, their homes and citations; whether a repeat should be a citation needs the LLM judge",
     "registry_provenance": "tooling: registry items resolve to their source",
     "research": "research-standard design MUSTs (MON lines, KJ cites EV or UNKNOWN, EV ids, RQ answered, 确认 line, prediction lines, 来源级别, struck evidence); that design is not a registry source yet",
     "section_refs": "NICE: section references resolve",

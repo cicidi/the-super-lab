@@ -30,6 +30,7 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 | `struck_links.py` | `struck_ard_link` |
 | `wording.py` | `wording` |
 | `decision_deps.py` | `decision_deps` |
+| `refs.py` | `refs` |
 | `runners.py` | shared per-file list |
 
 Registry mapping: `../must_registry.yaml` · coverage: `tools/must_registry_coverage.py`.

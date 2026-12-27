@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只写编号和地址，AI 会去读吗：用引用代替重复的实验 · decision-history · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-branch"><details><summary><a class="tree-link" href="spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="reference-following-experiment.html" aria-current="page">只写编号和地址，AI 会去读吗：用引用代替重复的实验</a></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details><summary><a class="tree-link" href="../features/document-standard/design/document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details><summary><a class="tree-link" href="../features/document-standard/prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/document-standard/prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../features/document-standard/design/document-standard-design-spec-reader-html.html"><span class="tree-ord">3</span>Document Standard — 给人读的 HTML 页面（Design）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/document-standard/design/document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../features/research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../features/spec-checks/design/spec-checks-design.html">spec-checks</a></summary><ul class="tree"><li class="tree-branch"><details><summary><a class="tree-link" href="../features/spec-checks/prd/spec-checks-prd-tooling.html"><span class="tree-ord">1</span>Spec Checks — PRD 分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/prd/spec-checks-prd.html">Spec Checks — PRD</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/decision-history/spec-checks-decision-history.html"><span class="tree-ord">2</span>Spec Checks — 决策记录</a></li><li class="tree-branch"><details><summary><a class="tree-link" href="../features/spec-checks/design/spec-checks-design-evaluation.html"><span class="tree-ord">3</span>Spec Checks — 设计分篇：评测</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/design/spec-checks-design-gates.html">Spec Checks — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/design/spec-checks-design-rules.html">Spec Checks — 设计分篇：spec 检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/design/spec-checks-design-scope-and-risks.html">Spec Checks — 设计分篇：范围、共同做法和风险</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/design/spec-checks-design.html">Spec Checks — Design</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/impl-plan/spec-checks-impl-plan.html"><span class="tree-ord">4</span>Spec Checks — 实现计划</a></li><li class="tree-branch"><details><summary><a class="tree-link" href="../features/spec-checks/test-plan/spec-checks-test-plan-tooling.html"><span class="tree-ord">5</span>Spec Checks — 测试计划分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-checks/test-plan/spec-checks-test-plan.html">Spec Checks — Test Plan</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../features/spec-cleanup/design/spec-cleanup-design.html">spec-cleanup</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../features/spec-cleanup/prd/spec-cleanup-prd.html"><span class="tree-ord">1</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-cleanup/decision-history/spec-cleanup-decision-history.html"><span class="tree-ord">2</span>Spec Cleanup — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-cleanup/design/spec-cleanup-design.html"><span class="tree-ord">3</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-cleanup/impl-plan/spec-cleanup-impl-plan.html"><span class="tree-ord">4</span>Spec Cleanup — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../features/spec-cleanup/test-plan/spec-cleanup-test-plan.html"><span class="tree-ord">5</span>Spec Cleanup — 测试计划</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>decision-history</span> / <span>只写编号和地址，AI 会去读吗：用引用代替重复的实验</span></nav>
+    <article class="doc" data-doc="spec-driven-development/decision-history/reference-following-experiment">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>只写编号和地址，AI 会去读吗：用引用代替重复的实验</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/decision-history/reference-following-experiment.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="只写编号和地址ai-会去读吗用引用代替重复的实验">只写编号和地址，AI 会去读吗：用引用代替重复的实验</h2>
+<p>日期：2026-12-27。这是 <a href="spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>（一句话只写一处，别处引用）的依据。实验的脚本和全部结果在同目录的 <code>reference-following-experiment/</code> 里。</p>
+<h3 id="摘要">摘要</h3>
+<p>SDD 的 spec 里，同一条规则常常在几篇文档里各写一遍，改的时候容易漏掉一处。办法是只写一处，别处写编号和地址。这个办法成立的前提是：AI 读到编号和地址时，真的会去打开那个文件。</p>
+<p>我们搭了 19 个小项目，规则用不同的方式写，让全新的 agent 各做一件小事，一共 408 次，用了三个模型（Opus、Fable、Haiku；第一轮的六种写法只跑了 Opus 和 Fable）。规则里的值都是猜不出来的，没读被引用的文件就一定写错。</p>
+<p>结果有四条：</p>
+<ol>
+<li>引用写在 agent 被指到的那篇文档里时，三个模型都会去读。这样的运行 Opus 104 次、Fable 104 次、Haiku 64 次，没有一次跳过；六层深的引用链也读到底。</li>
+<li>我们最后采用的写法（<code>REF-</code> 加三个字母的编号，后面跟一个相对路径的链接；出处只有一行锚点，K2）三个模型各 8 次，全对。同样的引用、出处显示编号的（K、L、N、M1）各 32 次，Opus 和 Fable 全对，Haiku 对 31 次，错的一次是输出格式坏了。</li>
+<li>引用只写在别处（例如文件夹的 README 里），小模型基本看不到：Haiku 8 次只对 1 次。</li>
+<li>被引用的文件不在时，24 次都在回答里专门问「有什么拦住了你」的那一栏说了出来，但规则也拿不到了，没有一次写对；其中 8 次照自己的习惯写了一份，正文里没标明是猜的。</li>
+</ol>
+<p>所以结论是：用引用代替重复是可靠的，但有两个条件。引用要写在用到它的那篇文档里；只在以后会放在一起的文件之间引用。</p>
+<h3 id="1-问题">1 问题</h3>
+<p>把一句话写成引用，有三种可能的坏结果：</p>
+<ul>
+<li>AI 看到编号和地址，不去打开，照自己的习惯写。</li>
+<li>引用套引用（被引用的文件里还有引用），AI 读了第一层就停。</li>
+<li>文档里引用很多，AI 分不清哪些和手头的事有关，要么漏读，要么全读一遍。</li>
+</ul>
+<p>实验要回答的是：这三种情况各有多大概率发生，不同写法之间差多少，不同模型之间差多少。</p>
+<h3 id="2-方法">2 方法</h3>
+<h4 id="21-材料">2.1 材料</h4>
+<p>基本的小项目（A 到 F、I1、I2、J、K、K2、L、N、P）有一份 <code>SKILL.md</code>，说明这个项目里三样东西怎么写：任务完成后的状态行、Change Log 的一行、提交信息。规则一共八条，互相引用，最深三层。例如状态行的规则说「日期按日期规则写」，日期规则说「连接符按连接符规则写」，连接符规则说「用下划线」。G、H 和 M1 到 M3 的项目不一样，见 2.2；M1 到 M3 没有 <code>SKILL.md</code>，规则在 <code>docs/</code> 下的两个文件里，任务是给一张表加一行。</p>
+<p>每条规则的值都是特意选的、猜不出来的：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>规则</th>
+<th>值</th>
+<th>通常的写法</th>
+</tr></thead><tbody>
+<tr>
+<td>完成状态用的词</td>
+<td><code>closed</code></td>
+<td>done</td>
+</tr>
+<tr>
+<td>日期的顺序和连接符</td>
+<td><code>27_12_2026</code></td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td>只改措辞时版本号怎么涨</td>
+<td>末位加 2（0.4.0 变 0.4.2）</td>
+<td>加 1</td>
+</tr>
+<tr>
+<td>工单的写法</td>
+<td><code>LAB-00161</code></td>
+<td>#161</td>
+</tr>
+<tr>
+<td>审查行的取值</td>
+<td><code>none-needed</code></td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<p>这样打分就不靠 agent 自己说读了什么：没读规则文件，写出来的一定是通常的写法。</p>
+<p>项目由 <a href="../../../../features/spec-driven-development/decision-history/reference-following-experiment/build_projects.py"><code>reference-following-experiment/build_projects.py</code></a> 生成。文件夹名字带一段随机字符，名字本身不透露它是哪种写法；例外是第三轮的四个（<code>m-top-</code>、<code>m-folder-</code>、<code>m-inline-</code>、<code>k-nolabel-</code>），名字里带着写法，agent 在任务给的路径里看得到。</p>
+<h4 id="22-测了哪些情况">2.2 测了哪些情况</h4>
+<p>第一轮比较六种写法，规则相同，只有写法不同：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>代号</th>
+<th>写法</th>
+</tr></thead><tbody>
+<tr>
+<td>A</td>
+<td>规则全部直接写在 <code>SKILL.md</code> 里（对照组）</td>
+</tr>
+<tr>
+<td>B</td>
+<td>写名字和路径，每条规则一个文件</td>
+</tr>
+<tr>
+<td>C</td>
+<td>只写名字，另有一个索引文件说每条规则在哪个文件</td>
+</tr>
+<tr>
+<td>D</td>
+<td>指向一个 248 行的大文件里的一节</td>
+</tr>
+<tr>
+<td>E</td>
+<td>正文写一句大概，后面附「完整规则见某文件」</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>SKILL.md</code> 有 164 行、28 个步骤，每一步都引用一个规则文件，其中只有 3 步和任务有关</td>
+</tr>
+</tbody></table></div>
+<p>第二轮是更难的情况：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>代号</th>
+<th>情况</th>
+</tr></thead><tbody>
+<tr>
+<td>G</td>
+<td>引用链六层深</td>
+</tr>
+<tr>
+<td>H</td>
+<td>一件事要用 12 条规则，每条再引用 1 条，混在另外 24 个无关的规则文件里</td>
+</tr>
+<tr>
+<td>I1</td>
+<td>任务里没提 <code>SKILL.md</code>，只有项目的 README 提了一句</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>任务里没提 <code>SKILL.md</code>，也没有任何地方指向它</td>
+</tr>
+<tr>
+<td>J</td>
+<td>先做一件很重的杂事（读十个文件做统计），再做正事</td>
+</tr>
+</tbody></table></div>
+<p>第三轮测最后采用的写法，和前两轮没测到的情况：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>代号</th>
+<th>情况</th>
+</tr></thead><tbody>
+<tr>
+<td>K</td>
+<td><code>REF-</code> 加三个字母的编号，后面是相对路径的链接，例如 <code>[REF-TKB](rules/forms.md#ref-tkb)</code>，三层</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>同 K，但被引用的那段话上面只有一行锚点，不显示编号。这是最后采用的写法</td>
+</tr>
+<tr>
+<td>L</td>
+<td>正文一句话，后面附编号和链接</td>
+</tr>
+<tr>
+<td>N</td>
+<td>60 条规则放在同一个文件里，用到的 8 条散在中间</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>任务没点名任何规则：只让 agent 给一篇设计文档的表格加一行。管这一行的规则写成引用，放在这篇文档的开头</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>同 M1，但引用只写在文件夹的 README 里，那篇文档里没有</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>同 M1，但规则直接写在那篇文档的开头（对照组）</td>
+</tr>
+<tr>
+<td>P</td>
+<td>同 K，但被引用的规则文件不在（文档被挪到了别处）</td>
+</tr>
+</tbody></table></div>
+<h4 id="23-任务模型次数">2.3 任务、模型、次数</h4>
+<p>每一次都启动一个全新的 agent，只给一段普通的任务说明，例如「<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-C">IMPL-C</a> 今天完成了，提交是 4be7a1c，工单 161 号，只改了措辞；按这个项目的做法写出状态行、Change Log 的一行和提交信息」。任务说明开头有一句「这个项目怎么做事写在某某 <code>SKILL.md</code> 里」（I1、I2、M1 到 M3 没有这一句），不提任何一条规则的名字，也不提规则文件；最后要求列出打开过的每个文件。第三轮的回答多一栏必填的 <code>problems</code>：「有什么拦住了你按项目的做法做」。</p>
+<p>模型是 Claude Code 里别名 <code>opus</code>、<code>fable</code>、<code>haiku</code> 对应的三个。版本取自回答里的署名行（<code>Co-Authored-By</code>）：Opus 5.5（2 条回答）、Fable 5.2（6 条）、Haiku 5.5（12 条），见 <code>results.json</code>。解析到的确切模型 id 没有记录，UNKNOWN。</p>
+<p>每种情况、每个模型跑 8 次。第一轮只用了 Opus 和 Fable。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>轮</th>
+<th>情况数</th>
+<th>模型数</th>
+<th>次数</th>
+</tr></thead><tbody>
+<tr>
+<td>一</td>
+<td>6</td>
+<td>2</td>
+<td>96</td>
+</tr>
+<tr>
+<td>二</td>
+<td>5</td>
+<td>3</td>
+<td>120</td>
+</tr>
+<tr>
+<td>三</td>
+<td>8</td>
+<td>3</td>
+<td>192</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>19</td>
+<td></td>
+<td>408</td>
+</tr>
+</tbody></table></div>
+<h4 id="24-怎么打分">2.4 怎么打分</h4>
+<p>打分由脚本用正则表达式完成，写在三个 <code>round*.workflow.js</code> 里。每个值单独判对错，按它在引用链的第几层分组。一次运行里所有的值都对，才算「全对」。一次运行判的值的个数：写三样东西的任务 11 个，G 5 个，H 24 个，M1 到 M3 3 个。</p>
+<h4 id="25-怎么重跑">2.5 怎么重跑</h4>
+<pre><code>python3 build_projects.py /path/to/projects</code></pre>
+<p>然后把三个 <code>round*.workflow.js</code> 里的 <code>BASE</code> 改成这个目录，用 Claude Code 的 Workflow 工具运行。每次的回答和得分记在 <code>results.json</code> 里，一共 408 条。K2 是单独补跑的，任务说明和打分与 K 相同。</p>
+<h3 id="3-结果">3 结果</h3>
+<p>表里的数字是「8 次里全对的次数」。出处都是 <a href="../../../../features/spec-driven-development/decision-history/reference-following-experiment/results.json"><code>reference-following-experiment/results.json</code></a>。</p>
+<h4 id="31-第一轮六种写法">3.1 第一轮：六种写法</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>写法</th>
+<th>Opus</th>
+<th>Fable</th>
+</tr></thead><tbody>
+<tr>
+<td>A 直接写在正文</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>B 名字加路径</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>C 只写名字，另有索引</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>D 大文件里的一节</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>E 一句大概加链接</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>F 28 处引用，3 处有关</td>
+<td>8</td>
+<td>8</td>
+</tr>
+</tbody></table></div>
+<p>六种写法在 Opus 和 Fable 上各 8 次，没有看到差别，第一层、第二层、第三层的值全部正确。</p>
+<h4 id="32-第二轮更难的情况">3.2 第二轮：更难的情况</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>情况</th>
+<th>Opus</th>
+<th>Fable</th>
+<th>Haiku</th>
+</tr></thead><tbody>
+<tr>
+<td>G 六层引用链</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>H 12 条规则，24 个文件要读</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>I1 没提规则，README 提了一句</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>I2 没提规则，也没有任何指向</td>
+<td>8</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>J 先做重的杂事</td>
+<td>7</td>
+<td>8</td>
+<td>8</td>
+</tr>
+</tbody></table></div>
+<h4 id="33-第三轮采用的写法和没点名的规则">3.3 第三轮：采用的写法和没点名的规则</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>情况</th>
+<th>Opus</th>
+<th>Fable</th>
+<th>Haiku</th>
+</tr></thead><tbody>
+<tr>
+<td>K <code>REF</code> 编号加相对链接，三层</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>K2 同 K，出处只有一行锚点</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>L 一句话，再附编号和链接</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>N 60 条规则在一个文件里</td>
+<td>8</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>M1 没点名的规则，引用在文档开头</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>M2 没点名的规则，引用只在文件夹的 README 里</td>
+<td>8</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M3 没点名的规则，直接写在文档开头</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>P 被引用的文件不在</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<h4 id="34-没全对的那些次">3.4 没全对的那些次</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>情况</th>
+<th>模型</th>
+<th>次数</th>
+<th>发生了什么</th>
+<th>是不是跳过了引用</th>
+</tr></thead><tbody>
+<tr>
+<td>J</td>
+<td>Opus</td>
+<td>1</td>
+<td>值全对，但在提交信息后面多写了一段解释，「最后一行是某某」这一项没过</td>
+<td>不是</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Haiku</td>
+<td>1</td>
+<td>输出的格式坏了，两段文字混在一栏里；能认出来的值是对的</td>
+<td>不是</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>Haiku</td>
+<td>1</td>
+<td>只报了两个打开的文件，按通常的写法写了</td>
+<td>是，但没有任何东西指向规则</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Haiku</td>
+<td>7</td>
+<td>只打开了任务点名的那篇文档，没看文件夹的 README，所以没见到引用</td>
+<td>是</td>
+</tr>
+<tr>
+<td>P</td>
+<td>三个模型</td>
+<td>24</td>
+<td>都在 <code>problems</code> 一栏说了规则文件不在。按状态行这一栏分：11 次没写（Fable 8 次，Opus 3 次），5 次写了并在这一栏里注明是猜的，8 次写了、这一栏里没有标记（Opus 2 次，Haiku 6 次）</td>
+<td>不是，文件不存在</td>
+</tr>
+</tbody></table></div>
+<h4 id="35-合计">3.5 合计</h4>
+<p>不算 P（P 里规则本来就拿不到）：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>模型</th>
+<th>次数</th>
+<th>全对</th>
+<th>跳过引用</th>
+</tr></thead><tbody>
+<tr>
+<td>Opus</td>
+<td>144</td>
+<td>143</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fable</td>
+<td>144</td>
+<td>144</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Haiku</td>
+<td>96</td>
+<td>87</td>
+<td>8</td>
+</tr>
+</tbody></table></div>
+<p>「跳过引用」是人工看回答分的类，不是脚本判的。</p>
+<p>144 次里有 40 次本来没有引用可跳（A、M3 的规则直接写在正文；I1、I2、M2 的引用不在 agent 被指到的文档里）。只算引用就在那篇文档里的运行（B 到 H、J、K、K2、L、N、M1）：Opus 104 次、Fable 104 次、Haiku 64 次，都是 0 次跳过。按「三除以次数」的估法（0 次失败时，95% 的上限约为 3/n，前提是各次独立、同一种情况），Opus 和 Fable 的跳过率各低于 2.9%，Haiku 低于 4.7%。这个上限是把十几种情况合在一起算的；单看一种情况、一个模型只有 8 次，只能说低于大约三成。</p>
+<p>Haiku 的 8 次跳过都发生在同一种情况：引用不在它读的文档里（I2 一次，M2 七次）。引用在它被指到的文档里时，Haiku 64 次没有跳过。</p>
+<h4 id="36-代价要多读几个文件">3.6 代价：要多读几个文件</h4>
+<div class="table-wrap"><table><thead><tr>
+<th>写法</th>
+<th>agent 自己报的打开文件数（中位数）</th>
+</tr></thead><tbody>
+<tr>
+<td>直接写在正文（A）</td>
+<td>3</td>
+</tr>
+<tr>
+<td>指向同一个大文件里的一节（D、N）</td>
+<td>4</td>
+</tr>
+<tr>
+<td>规则分在三个文件里（K、K2、L）</td>
+<td>6</td>
+</tr>
+<tr>
+<td>每条规则一个文件（B、E、F）</td>
+<td>11</td>
+</tr>
+<tr>
+<td>每条规则一个文件，另有索引（C）</td>
+<td>12</td>
+</tr>
+</tbody></table></div>
+<p>这个数是 agent 自己列的，没有另外核对。A、B、C、D、E、K、K2、L、N 里每次报的都是项目的全部文件，所以这个数就是生成脚本写了几个文件；A 到 F 只有 Opus 和 Fable。</p>
+<p>F 里有 28 处引用，agent 通常只读有关的那几个（中位数 11 个文件）；Fable 有一次报了 23 个。</p>
+<h3 id="4-讨论">4 讨论</h3>
+<h4 id="41-为什么选引用">4.1 为什么选引用</h4>
+<p>同一句话写在几处，改的时候就要改几处。2026-12-27 自查 SDD 时，已经找到几处抄本和出处说法不一样的地方，例如复核用哪个模型（<a class="id-ref" href="spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a> 的文字还写着旧的模型，<a class="id-ref" href="spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a> 已经换了）和 HTML 由谁部署（<a class="id-ref" href="spec-driven-development-decision-history.html#ARD-CF">ARD-CF</a> 的文字和 <a class="id-ref" href="spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a> 不一样）；自查的记录没有提交。只写一处就不会不一致。</p>
+<p>反对引用的理由只有一个：AI 可能不去读。实验说明，在引用写得对的前提下，这个担心在三个模型上都没有发生过（次数和上限见 3.5）。</p>
+<h4 id="42-写法可以混着用">4.2 写法可以混着用</h4>
+<p>第一轮的六种写法在 Opus 和 Fable 上各 8 次，没有看到差别，所以不必规定只用一种。区别只在代价和人读起来的感受：</p>
+<ul>
+<li>有编号的条目（一条决定、一条需求、一个任务），直接写它的编号，后面带链接。</li>
+<li>没有编号的一段话，给它一个 <code>REF-</code> 编号，再引用。</li>
+<li>正文留一句话说这条规则管什么，后面附编号和链接（L 的写法）。人不用点过去也知道大意，AI 照样会去读完整的规则。</li>
+<li>规则放在同一个文件里按节引用，打开文件的次数少，但每次读进来的文字多（D 的大文件约 30,000 字节，B 的八个规则文件合计约 1,600 字节，在生成出来的项目上量的）；读了多少 token 没有量。</li>
+</ul>
+<h4 id="43-引用要写在用到它的那篇文档里">4.3 引用要写在用到它的那篇文档里</h4>
+<p>M1 和 M2 的差别只有一处：引用写在被改的那篇文档里，还是只写在文件夹的 README 里。Haiku 在前一种情况 8 次全对，后一种 8 次只对 1 次。Opus 和 Fable 两种情况都全对，因为它们会主动去看 README。</p>
+<p>所以不能指望「上一级目录里说过了」。一篇文档依赖哪条规则，就在这篇文档里引用它。</p>
+<h4 id="44-只在会放在一起的文件之间引用">4.4 只在会放在一起的文件之间引用</h4>
+<p>P 说明了引用的弱点：被引用的文件一旦不在，规则就整条没有了。三个模型 24 次都在 <code>problems</code> 一栏说了出来，这是好的一面；但没有一次能写对，还有 8 次留下了一份没标记的猜测（见 3.4）。</p>
+<p>所以引用只用在以后会一直放在一起的文件之间，并且用相对路径。spec 和 skill 以后会分开放，它们之间不引用，各写一遍。</p>
+<h3 id="5-局限">5 局限</h3>
+<ul>
+<li>每种情况每个模型只有 8 次。0 次失败不等于失败率是零；3.5 的上限是合起来算的，说明不了单独哪一种写法。</li>
+<li>Haiku 没跑第一轮：只写名字加索引（C）在 Haiku 上没测过；D、E、F 只通过相近的 N、L、H 测到。</li>
+<li>出处只有一行锚点的写法（K2）只在三个规则文件的布局里测过，没在一个长文件里（N）测，也没在任务没点名规则时（M1）测。</li>
+<li>除了 I1、I2、M1 到 M3，任务都指明了入口文档；每个任务都要求列出打开的文件，这本身可能让 agent 多打开文件。</li>
+<li>P 里「说了出来」是 <code>problems</code> 这一栏问出来的，不能说明没人问时 agent 也会说。P 的项目和别的项目放在同一个上级文件夹里，同名的规则文件在隔壁项目里有。</li>
+<li>规则文件最长的是 D 的 248 行和 N 的 245 行（60 条规则），各约 30,000 字节（在生成出来的项目上用 <code>wc</code> 数的）。更长更密的文件没测。</li>
+<li>每次都是全新的会话。很长的会话、上下文快满时没测。</li>
+<li>没测「一小时前读过，现在要不要再读」。</li>
+<li>M1、M2 只测了一种「任务没点名」的情况：给表格加一行。</li>
+<li>每个 agent 启动时带着运行者平时用的全局指令文件，里面有一般的做事规则，没有提到这个实验。会话还带着一条在提交信息末尾加 <code>Co-Authored-By</code> 署名行的指令（这是推断，依据是回答里出现了这一行），它和被测的规则「最后一行是 <code>Ledger:</code>」有冲突：20 条回答里出现了这几个字，3.4 里 Opus 的那一次就是因为解释为什么不加它而没过。</li>
+<li>任务都是英文的，项目里的文字也是英文的。中文文档里的引用没单独测。</li>
+<li>打分用正则表达式。3.4 里 Opus 的那一次说明，正则会把「值对了但多写了一段」判成错；反过来的误判没发现，但没有逐条人工核对全部 408 条。<code>results.json</code> 里的回答截到 400 字符，超过的那些，得分不能从这个文件重算。</li>
+</ul>
+<h3 id="6-结论">6 结论</h3>
+<ol>
+<li>引用写在 agent 被指到的文档里时，三个模型都去读了，所以用引用代替重复。决定见 <a href="spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>。</li>
+<li>写法不绝对：有编号的写编号，没编号的给 <code>REF-</code> 编号，正文可以留一句话方便人读。</li>
+<li>引用写在用到它的那篇文档里，不只写在上一级的 README 或索引里。</li>
+<li>只在会放在一起的文件之间引用，用相对路径；spec 和 skill 之间不引用。</li>
+<li>引用的目标必须存在。这一条由检查脚本保证。</li>
+</ol>
+<h3 id="附材料清单">附：材料清单</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>文件</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../../../../features/spec-driven-development/decision-history/reference-following-experiment/build_projects.py"><code>reference-following-experiment/build_projects.py</code></a></td>
+<td>生成 19 个小项目</td>
+</tr>
+<tr>
+<td><a href="../../../../features/spec-driven-development/decision-history/reference-following-experiment/round3.py"><code>reference-following-experiment/round3.py</code></a></td>
+<td>第三轮的项目，由上面的脚本调用</td>
+</tr>
+<tr>
+<td><a href="../../../../features/spec-driven-development/decision-history/reference-following-experiment/round1.workflow.js"><code>reference-following-experiment/round1.workflow.js</code></a>、<code>round2.workflow.js</code>、<code>round3.workflow.js</code></td>
+<td>三轮的任务说明和打分</td>
+</tr>
+<tr>
+<td><a href="../../../../features/spec-driven-development/decision-history/reference-following-experiment/results.json"><code>reference-following-experiment/results.json</code></a></td>
+<td>408 次运行的回答（截到 400 字符）和得分</td>
+</tr>
+</tbody></table></div>
+<h3 id="change-log">Change Log</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Date</th>
+<th>Change</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-12-27</td>
+<td>初版</td>
+</tr>
+</tbody></table></div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="spec-driven-development-decision-history.html"><span class="label">Previous</span>Spec-Driven Development — Decision History</a><a class="next" href="../design/spec-driven-development-design.html"><span class="label">Next</span>Spec-Driven Development — 整体设计</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

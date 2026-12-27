@@ -38,6 +38,8 @@ last_verified: 2026-12-27
 
 **Dependency review:** spec-driven-development/ARD-DY 2026-12-27 keep: 措辞检查只管文字，和流程图画不画全无关。用户 2026-12-27 同意（会话 c6dbb676）。
 
+**Dependency review:** spec-driven-development/ARD-DY 2026-12-27 keep: ARD-EF 只是把 ARD-DY 的「放链接」改成「引用它」，措辞检查这一条不受影响（agent 判的）
+
 <a id="ard-a"></a>
 
 ### ARD-A

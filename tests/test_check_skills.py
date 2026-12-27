@@ -256,3 +256,30 @@ def test_a_broken_skill_is_a_finding_and_not_a_crash(tmp_path, capsys):
     (d / "SKILL.md").unlink()
     assert check_skills.main([str(d)]) == 1
     assert "frontmatter: no SKILL.md" in capsys.readouterr().out
+
+
+FRAGMENTS = ('# Method\n\n## Step one\n\n<a id="ref-kqt"></a>\n\nA rule.\n\n'
+             "[a](SKILL.md#demo) [b](#step-one) [c](METHOD.md#ref-kqt) [d](<SKILL.md#demo>) [e](#) [f](run.py#L3) [g](#step%2Done)\n")
+
+
+def test_a_fragment_that_is_a_heading_or_an_anchor_of_the_file_passes(tmp_path, capsys):
+    d = make(tmp_path, FRAGMENTS)
+    (d / "run.py").write_text("x\n", encoding="utf-8")  # only a markdown file is read for its headings
+    assert check_skills.main([str(d)]) == 0, capsys.readouterr().out
+
+
+def test_a_fragment_that_is_no_heading_and_no_anchor_of_the_file_is_reported(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n\n```\n## Only in code\n```\n\n[a](SKILL.md#gone) and [b](#step-two)\n[c](#only-in-code)\n")
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    assert "METHOD.md:7 link: SKILL.md#gone does not resolve: SKILL.md has no heading or anchor `gone`" in out
+    assert "METHOD.md:7 link: #step-two does not resolve: METHOD.md has no heading or anchor `step-two`" in out
+    assert "METHOD.md:8 link: #only-in-code does not resolve" in out
+    assert "findings: 3" in out
+
+
+def test_a_fragment_in_a_file_outside_the_skill_folder_is_not_followed(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", "# Method\n\nSee [the standard](../other/STANDARD.md#gone).\n")
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    assert "METHOD.md:3 escape: ../other/STANDARD.md#gone leaves the skill folder" in out and "findings: 1" in out

@@ -660,7 +660,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Depends on:** IMPL-BD、IMPL-Y
 
-**Blocks:** IMPL-BH
+**Blocks:** IMPL-BH、IMPL-BI
 
 **Verify:** TST-BJ 和 TST-BK 通过；TST-H 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（IMPL-R 的步骤）。
 
@@ -676,6 +676,30 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Verify:** 标准、skill 和 `CONVENTIONS.md` 里没有「少画流程图」的说法。
 
+## IMPL-BI — 一句话只写一处，别处引用
+
+**Status:** done 2026-12-27 (PR #102)
+
+**目标：** 按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)：`SPEC-STANDARD.md`、spec-write 和 spec-review 写上引用的规则；新增检查 `refs`，查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 `REF`；skill 的检查也查链接里的锚点；MUST 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 IMPL-BJ。
+
+**Depends on:** IMPL-BG
+
+**Blocks:** IMPL-BJ
+
+**Verify:** TST-BL 通过；TST-BJ 重跑，仍然找到，改法是引用。
+
+## IMPL-BJ — 已有的重复改成引用
+
+**Status:** todo
+
+**目标：** `docs/features/` 里已有的重复，按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 `REF` 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，`import-skills/` 不改；spec 和 skill 之间的那一份照旧各写一遍。一组是一个 feature 的文档，每组一个 PR。
+
+**Depends on:** IMPL-BI
+
+**Blocks:** none
+
+**Verify:** 清单的每一行都改了，或者标明是允许的重复；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现；每个 PR 的说明里写着：对照这个 PR 的改动，没有一条规则只剩编号而出处里找不到；TST-X 的 MUST 句数减少的那几篇，在 ARD-EF 的附录里点名。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
@@ -683,8 +707,8 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
 2. IMPL-BD、IMPL-BF（都等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）
-4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）
-5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
+4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）、IMPL-BI（等 IMPL-BG）
+5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）；IMPL-BJ（等 IMPL-BI）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
 7. IMPL-I
 
@@ -772,3 +796,4 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 | 0.4.0 | 2026-12-27 | 新增 IMPL-BF：关键字中英文都算对（ARD-EA） |
 | 0.5.0 | 2026-12-27 | 新增 IMPL-BG（ARD-EB、ARD-EC、ARD-ED）；审查案例不再写个数 |
 | 0.6.0 | 2026-12-27 | 新增 IMPL-BH（ARD-EE） |
+| 0.7.0 | 2026-12-27 | 新增 IMPL-BI（引用的规则和检查）、IMPL-BJ（已有的重复改成引用）（ARD-EF） |

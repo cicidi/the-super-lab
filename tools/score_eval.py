@@ -42,6 +42,7 @@ from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
+from checks.refs import check_refs  # noqa: E402
 from checks.research import check_research_feature  # noqa: E402
 from checks.runners import run_file  # noqa: E402
 from checks.size import check_size  # noqa: E402
@@ -77,6 +78,7 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
     if features_root.is_dir():
         findings += _filter_collision(check_collision(features_root))
         findings += check_no_commit_tree(features_root)
+        findings += check_refs(features_root)
         findings += check_index_book(ROOT)
         findings += check_book(ROOT)
         findings += check_build_version(ROOT)

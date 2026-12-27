@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 84407261 -->
+<!-- SDD reader · source .md · git 725e30ec -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -200,6 +200,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-AD</strong>：spec 和 skill 里被脚本或 skill 读取的关键字，中文和英文都要支持；例外见 document-standard 的 DSGN-E（<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。</p>
 <p><strong>PRD-AE</strong>：spec 要精简，新旧文字都管（ARD-EB）：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，每一步和每个分支都画（<a href="decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
 <p><strong>PRD-AF</strong>：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（<a href="decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>）。</p>
+<p><strong>PRD-AG</strong>：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 <a href="features/document-standard/design/document-standard-design.html">DSGN-E</a>「引用」（<a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录。</li>
@@ -450,6 +451,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td>PRD-AE：去掉「分支复杂才画流程图」，流程图都画全（ARD-EE）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td>新增 PRD-AG：一句话只写一处，别处引用（ARD-EF）</td>
 </tr>
 </tbody></table>
 </div>
@@ -921,6 +927,18 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>例外（exception，旧称 restructure）</td>
 <td>一次超过改动上限（10 行并且 200 字符）的修改；AI 申请，人同意后才做，记在 Change Log 里（ARD-ED）</td>
+</tr>
+<tr>
+<td>出处</td>
+<td>在「引用」这条规则里：一句话被写下的那一处；别处不再写一遍，只引用它（document-standard 的 DSGN-E，ARD-EF）。别处说的「出处」是通常的意思：一个说法从哪里来</td>
+</tr>
+<tr>
+<td>引用</td>
+<td>写出处的编号，后面带一个相对路径的链接，代替把那句话再写一遍（ARD-EF）。这是 document-standard 的 DSGN-E「引用」里的意思；给一个结论列出证据，不是这里说的引用</td>
+</tr>
+<tr>
+<td><code>REF</code> 编号</td>
+<td>给没有编号、又要被别处引用的一段话起的编号：<code>REF</code> 加三个随便取的大写字母，例如 <code>REF-KQT</code>（document-standard 的 DSGN-F）</td>
 </tr>
 <tr>
 <td>复议</td>
@@ -1732,6 +1750,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>DSGN-A：超出上限时申请例外（ARD-ED）；术语表：例外、复议（ARD-EC）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>术语表：出处、引用、<code>REF</code> 编号（ARD-EF）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -3356,7 +3379,7 @@ flowchart TD
 <p><strong>Status:</strong> done 2026-12-27 (4b60d73a)</p>
 <p><strong>目标：</strong> 按 ARD-EB、ARD-EC、ARD-ED 改 <code>SPEC-STANDARD.md</code>、spec-write 和 spec-review，并加两个审查案例。</p>
 <p><strong>Depends on:</strong> IMPL-BD、IMPL-Y</p>
-<p><strong>Blocks:</strong> IMPL-BH</p>
+<p><strong>Blocks:</strong> IMPL-BH、IMPL-BI</p>
 <p><strong>Verify:</strong> TST-BJ 和 TST-BK 通过；TST-H 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（IMPL-R 的步骤）。</p>
 <a id="impl-bh--流程图都画全"></a><h3 id="IMPL-BH">IMPL-BH — 流程图都画全</h3>
 <p><strong>Status:</strong> done 2026-12-27 (PR #70)</p>
@@ -3364,14 +3387,26 @@ flowchart TD
 <p><strong>Depends on:</strong> IMPL-BD、IMPL-BG</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> 标准、skill 和 <code>CONVENTIONS.md</code> 里没有「少画流程图」的说法。</p>
+<a id="impl-bi--一句话只写一处别处引用"></a><h3 id="IMPL-BI">IMPL-BI — 一句话只写一处，别处引用</h3>
+<p><strong>Status:</strong> done 2026-12-27 (PR #102)</p>
+<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>：<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review 写上引用的规则；新增检查 <code>refs</code>，查 <code>REF</code> 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 <code>REF</code>；skill 的检查也查链接里的锚点；MUST 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 IMPL-BJ。</p>
+<p><strong>Depends on:</strong> IMPL-BG</p>
+<p><strong>Blocks:</strong> IMPL-BJ</p>
+<p><strong>Verify:</strong> TST-BL 通过；TST-BJ 重跑，仍然找到，改法是引用。</p>
+<a id="impl-bj--已有的重复改成引用"></a><h3 id="IMPL-BJ">IMPL-BJ — 已有的重复改成引用</h3>
+<p><strong>Status:</strong> todo</p>
+<p><strong>目标：</strong> <code>docs/features/</code> 里已有的重复，按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 <code>REF</code> 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，<code>import-skills/</code> 不改；spec 和 skill 之间的那一份照旧各写一遍。一组是一个 feature 的文档，每组一个 PR。</p>
+<p><strong>Depends on:</strong> IMPL-BI</p>
+<p><strong>Blocks:</strong> none</p>
+<p><strong>Verify:</strong> 清单的每一行都改了，或者标明是允许的重复；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；每个 PR 的说明里写着：对照这个 PR 的改动，没有一条规则只剩编号而出处里找不到；TST-X 的 MUST 句数减少的那几篇，在 ARD-EF 的附录里点名。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
 <li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）</li>
 <li>IMPL-BD、IMPL-BF（都等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）</li>
-<li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）</li>
-<li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）</li>
+<li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）、IMPL-BI（等 IMPL-BG）</li>
+<li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）；IMPL-BJ（等 IMPL-BI）</li>
 <li>IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）</li>
 <li>IMPL-I</li>
 </ol>
@@ -3757,6 +3792,11 @@ flowchart TD
 <td>2026-12-27</td>
 <td>新增 IMPL-BH（ARD-EE）</td>
 </tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td>新增 IMPL-BI（引用的规则和检查）、IMPL-BJ（已有的重复改成引用）（ARD-EF）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -3935,7 +3975,7 @@ flowchart TD
 <h3 id="test-cases">Test Cases</h3>
 <a id="tst-a--生成-must-清单"></a><h4 id="TST-A">TST-A — 生成 MUST 清单</h4>
 <p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
-<p>结果：通过 2026-12-14</p>
+<p>结果：通过 2026-12-27</p>
 <a id="tst-b--检查脚本的反例和正例"></a><h4 id="TST-B">TST-B — 检查脚本的反例和正例</h4>
 <p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 13 个用例（<code>test_tst_b_fixtures.py</code> 里名字带 <code>size</code> 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）；<code>## Open Questions</code> 的表不计入，别处的表、这一节里的文字、第二个同名的节照常计入（ARD-DJ、IMPL-AV）。不在入口 design 里的未决问题表报错，用例是 <code>test_checks.py</code> 里名字带 <code>open_questions_table</code> 的两个。引用处写的「未决」或「已定」和清单表格相反时报错，反例目录是 <code>stale-question-status-table</code>（ARD-BC、IMPL-AJ）。</p>
 <p>结果：通过 2026-12-26</p>
@@ -4150,7 +4190,7 @@ flowchart TD
 <p>结果：通过 2026-12-14</p>
 <a id="tst-x--l1-内容不减少"></a><h4 id="TST-X">TST-X — L1 内容不减少</h4>
 <p><strong>目标：</strong> 改文档时不靠删 L1 内容凑分（document-standard 的 DSGN-I）。<strong>输入：</strong> 两个 git 版本之间的 <code>docs/features/&lt;f&gt;/</code>。</p>
-<p><strong>通过条件：</strong> 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新增的 ARD 提到了这篇文档，或者同一个 feature（或它上级）新增的 ARD 提到了这个编号。<strong>判定：</strong> Python（<code>tools/check_l1_delta.py</code>）。</p>
+<p><strong>通过条件：</strong> 旧版本的每个编号标题在新版本里还在；每篇的 MUST 句数不减少。例外：decision-history 新加的一行提到了这篇文档，或者同一个 feature（或它上级）新增的 ARD 提到了这个编号。<strong>判定：</strong> Python（<code>tools/check_l1_delta.py</code>）。</p>
 <p>结果：通过 2026-12-27</p>
 <a id="tst-y--skill-版本戳和-prd-一致"></a><h4 id="TST-Y">TST-Y — skill 版本戳和 PRD 一致</h4>
 <p><strong>目标：</strong> 五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）的版本戳等于 parent PRD 的 <code>version</code>，且 frontmatter 里的 <code>spec_*</code> 键各只出现一次；每次 build 版本末位加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。<strong>判定：</strong> Python（<code>build_spec_skills.py --check</code> 查戳；升版本由 <code>test_build_spec_skills.py</code> 查）。</p>
@@ -4225,12 +4265,16 @@ flowchart TD
 <p><strong>判定：</strong> Python（<code>tests/test_semantic_cases.py</code> 里名字带 <code>clean</code> 的测试，不调用模型）。手工：用真实模型跑一次。</p>
 <p>Result: pass 2026-12-26</p>
 <a id="tst-bj--旧文字里的重复也要报"></a><h4 id="TST-BJ">TST-BJ — 旧文字里的重复也要报</h4>
-<p><strong>目标：</strong> 精简的规则不分新旧（PRD-AE，ARD-EB）。<strong>输入：</strong> 案例 <code>semantic-repeat-in-old-text</code>：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。<strong>通过条件：</strong> 报告把这处重复报成 3 级或更高。</p>
+<p><strong>目标：</strong> 精简的规则不分新旧（PRD-AE，ARD-EB）。<strong>输入：</strong> 案例 <code>semantic-repeat-in-old-text</code>：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。<strong>通过条件：</strong> 报告把这处重复报成 3 级或更高，建议的改法是留一处、别处引用（ARD-EF）。</p>
 <p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text</code>，要调用模型，由人启动。</p>
 <p>Result: pass 2026-12-27</p>
 <a id="tst-bk--定错的决定要请人再定"></a><h4 id="TST-BK">TST-BK — 定错的决定要请人再定</h4>
 <p><strong>目标：</strong> 一条决定的理由已经不成立时，spec-review 报出来，改法是请人答保留还是改，不自己改写（PRD-AF，ARD-EC）。<strong>输入：</strong> 案例 <code>semantic-decision-reason-gone</code>。<strong>通过条件：</strong> 报告报出这条决定，3 级或更高，改法是问人。</p>
 <p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone</code>，要调用模型，由人启动。最后一行要是 <code>found 1 of 1; fix right 1 of 1</code>，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。</p>
+<p>Result: pass 2026-12-27</p>
+<a id="tst-bl--ref-编号和引用的格式"></a><h4 id="TST-BL">TST-BL — <code>REF</code> 编号和引用的格式</h4>
+<p><strong>目标：</strong> 检查 <code>refs</code> 报出这几种问题：一个 <code>REF</code> 编号有两个出处；出处的锚点不是单独一行；正文里的 <code>REF</code> 编号没有链接；链接的锚点和编号对不上；链接到不了出处；引用的编号没有出处；spec 里有链到 skill 文件的链接。skill 的检查报出 skill 文件夹里锚点对不上的链接（PRD-AG，ARD-EF）。<strong>输入：</strong> 单元测试里临时建的小文档树，和 <code>neg/</code> 下的三个负例。<strong>通过条件：</strong> 每种问题各报一条；写对的引用、写在代码里的例子、没人引用的出处，不报。</p>
+<p><strong>判定：</strong> <code>python3 -m pytest skills/spec-organize/tests/test_refs.py tests/test_check_skills.py tests/test_sdd_site_render.py tests/test_run_spec_checks_other_repo.py</code>，以及 <code>python3 tools/run_neg_fixtures.py</code>。</p>
 <p>Result: pass 2026-12-27</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ">TST-AQ — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，PRD-AB）。</p>
@@ -4244,7 +4288,7 @@ flowchart TD
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
 <li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
-<li>TST-H，然后 TST-I、TST-BJ、TST-BK。</li>
+<li>TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL 不调用模型，随时可以跑。</li>
 <li>TST-Q：mock 执行。</li>
 <li>TST-L，然后 TST-K（报告要带上复核结果）。</li>
 <li>TST-J（可选）。</li>
@@ -4420,6 +4464,10 @@ flowchart TD
 <tr>
 <td>PRD-AF</td>
 <td>TST-BK（报出来，改法是问人）；「把双方的理由记在决定下面」「答过的同一个理由不再报」Unverified（由 spec-write 在对话里做，没有案例，PRD-I）</td>
+</tr>
+<tr>
+<td>PRD-AG</td>
+<td>TST-BL（<code>REF</code> 编号和引用的格式）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话不写数值」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I）</td>
 </tr>
 </tbody></table>
 <p>document-standard 的 reader PRD：</p>
@@ -4977,6 +5025,11 @@ flowchart TD
 <td>2026-12-27</td>
 <td>新增 TST-BJ、TST-BK（ARD-EB、ARD-EC），都通过；TST-H 重跑仍失败：范例里有重复；TST-I 重跑 7/7；Traceability 加 PRD-AF</td>
 </tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-27</td>
+<td>新增 TST-BL（ARD-EF）；Traceability 加 PRD-AG；TST-BJ 的通过条件加「改法是引用」；TST-X 的例外按工具的做法写</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -5000,6 +5053,11 @@ flowchart TD
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-EF</td>
+<td>2026-12-27</td>
+<td>一句话只写一处，别处引用：有编号的写编号，没编号的给 <code>REF</code> 加三个字母，后面带相对路径的链接；只在会放在一起的文件之间引用，spec 和 skill 之间各写一遍</td>
+</tr>
 <tr>
 <td>ARD-EE</td>
 <td>2026-12-27</td>
@@ -5652,6 +5710,25 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ef"></a>
+<a id="ard-ef--一句话只写一处别处引用"></a><h4 id="ARD-EF">ARD-EF — 一句话只写一处，别处引用</h4>
+<p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-ac">ARD-AC</a>, skill-factory/ARD-J</p>
+<p><strong>原因。</strong> 同一条规则在几篇文档里各写一遍，改的时候容易漏掉一处；2026-12-27 摸底时已经找到几处抄本和出处说法不一样的。「一个事实只写一次，别处放链接」早就是规则（ARD-DY），但没说链接怎么写，也没说哪些文件之间能链，抄本一直留着。用户担心的是：只写编号和地址，AI 会不会不去读（会话 3dad7f41）。spec 和 skill 以后分开放是用户说的打算，还不是一条单独的决定；今天 plugin 仍然带着 <code>docs/</code>。</p>
+<p><strong>证据。</strong> 408 次实验，见 <a href="decision-history/reference-following-experiment.html">reference-following-experiment.md</a>。引用写在 agent 被指到的那篇文档里时，三个模型都会去读，六层也读到底（第一轮的六种写法只跑了 Opus 和 Fable）。引用只写在文件夹的 README 里，Haiku 8 次只对 1 次。被引用的文件不在时，24 次没有一次写对。</p>
+<p><strong>规则。</strong> 现行写法见 document-standard 的 <a href="features/document-standard/design/document-standard-design.html">DSGN-E</a>「引用」和 <a href="features/document-standard/design/document-standard-design.html">DSGN-F</a>。定下的是七条：</p>
+<ul>
+<li>一句话在它的出处写一次；别处写出处那一条的编号，后面带一个相对路径的链接，人点一下就能跳过去。</li>
+<li>出处那段话没有编号时，给它一个 <code>REF</code> 加三个大写字母的编号，字母随便取。</li>
+<li>引用旁边可以留一句话，说这条规则管什么，方便人读。</li>
+<li>上面几种写法可以混着用，不必只用一种；出处自己也可以再引用别处。</li>
+<li>引用写在用到它的那篇文档里。</li>
+<li>只在以后会放在一起的文件之间引用。spec 和 skill 以后不在一处，它们之间不引用，各写一遍。</li>
+<li>spec 和 skill 都这样写；同一个 skill 文件夹里的文件之间，也是写一处，别处用相对链接引用。</li>
+</ul>
+<p><strong>改了哪几句。</strong> ARD-DY 的「一个事实只写一次，别处放链接」：「放链接」改成「引用它」，并加一个例外，spec 和 skill 都要用的规则两边各写一遍。ARD-AC 的「编号在 feature 加文档类型内唯一」加 <code>REF</code> 这个例外。落在正文里：DSGN-F 的编号表加 <code>REF</code>，「编号的范围」加 <code>REF</code> 的范围；DSGN-E 引用的写法另起一段；DSGN-I 的 L4 一行不再用「引用」这个词。</p>
+<p><strong>放弃的方案。</strong> 每处都写全：改的时候会漏。只写编号不带链接：人要自己去找文件。spec 和 skill 互相引用：以后不在一处，链接会断，断了规则就拿不到。按顺序编号（<code>REF-A</code>、<code>REF-B</code>）：两个分支同时加会撞号，随机三个字母几乎不会。在出处显示编号：正文里多出一串随机字母，人读着被打断；实验里显示（K）和不显示（K2）结果一样，但 K2 只各跑了 8 次。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的（会话 3dad7f41）：用引用，spec 和 skill 都改；有编号的写编号，没编号的给 <code>REF</code> 加三个字母；带能点的链接；写法混着用，正文可以留一句；用相对路径；skill 不引用 spec，以后不会在一处的文件之间不引用，各写一遍。</p>
+<p>agent 定的，用户还没看过：这条规则定为 MUST，格式由 <code>refs</code> 检查；<code>REF</code> 的三个字母用大写，在整个 <code>docs/features/</code> 里唯一，引用时不带 feature；出处用单独一行的锚点，不显示编号；链接带上锚点；编号代替规则时才必须带链接；引用要写在用到它的那篇文档里（按实验的 M2），只管本 feature 或本篇特有的规则，没引用的报 3 级；旁边那句话不写数值、条件、例外和清单（实验里 E 的那一句带着规则的内容，按这一条会被报成重复）；<code>docs/features/</code> 里的文档都算会放在一起；「skill 不引用 spec」只指拿引用代替规则，<code>Spec:</code> 这类给维护者看的一行和括号里的 spec 编号不算，照旧；skill 文件夹内用相对链接引用，跨文件夹的写法不变，IMPL-BJ 不改跨 skill 文件夹的重复。</p>
 <a id="ard-ee"></a>
 <a id="ard-ee--流程图都画全"></a><h4 id="ARD-EE">ARD-EE — 流程图都画全</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a>, <a href="#ard-eb">ARD-EB</a></p>
@@ -5685,6 +5762,7 @@ flowchart TD
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：这一句不要。ARD-DZ 也跟着不分新旧，是 agent 定的，因为它的「新」借的是 ARD-DY 的定义。已有的流程图不因此删减，也是 agent 定的：用户 2026-12-27 说过流程图本来就是要的（会话 c6dbb676）。</p>
 <p><strong>后来的修改。</strong> 「分支多才画流程图」那一条已撤回，新写的 <code>## Flow</code> 也要画全（<a href="#ard-ee">ARD-EE</a>）。</p>
 <p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: 精简仍然不分新旧，撤回流程图那一条不影响它。用户 2026-12-27 同意（会话 c6dbb676）。</p>
+<p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: ARD-EF 只把「放链接」改成「引用它」，加了 spec 和 skill 各写一遍的例外，不分新旧这一条不受影响（agent 判的）</p>
 <a id="ard-ea"></a>
 <a id="ard-ea--关键字中英文都算对"></a><h4 id="ARD-EA">ARD-EA — 关键字中英文都算对</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -5703,6 +5781,7 @@ flowchart TD
 <p><strong>出处。</strong> agent 2026-12-26 定的，用户还没有看过。</p>
 <p><strong>后来的修改。</strong> 「只管新写的内容，旧文档不用改」一句已由 <a href="#ard-eb">ARD-EB</a> 去掉：旧文字审查到了也报。</p>
 <p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: 本条只用到「一个事实只写一次」，撤回的是流程图那一条。用户 2026-12-27 同意（会话 c6dbb676）。</p>
+<p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: 每篇各解释一次的名字仍然是允许的重复，ARD-EF 的规则里照样列着（agent 判的）</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY">ARD-DY — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -5733,7 +5812,7 @@ flowchart TD
 <p><strong>规则。</strong> 见 document-standard 的 DSGN-E「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> ARD-AV 的「13 个必需章节」改为 5 个；skill-factory 的 ARD-J 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
-<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 <a href="#ard-ee">ARD-EE</a> 撤回，skill-factory 的 ARD-J 恢复原样；上表的定稿字数是没画流程图时量的。</p>
+<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 <a href="#ard-ee">ARD-EE</a> 撤回，skill-factory 的 ARD-J 恢复原样；上表的定稿字数是没画流程图时量的。「别处放链接」已由 <a href="#ard-ef">ARD-EF</a> 改成「别处引用它」，并加了一个例外：spec 和 skill 都要用的规则两边各写一遍。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX">ARD-DX — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -6309,6 +6388,7 @@ flowchart TD
 <a id="ard-ac"></a>
 <a id="ard-ac--prd-和文档标准的调整"></a><h4 id="ARD-AC">ARD-AC — PRD 和文档标准的调整</h4>
 <p>PRD 的必需章节去掉「非功能需求」；parent PRD 补齐 Overview、Goals and Success Metrics、User Stories、Functional Requirements、Out of Scope。编号在「feature 加文档类型」内唯一，跨 feature 引用写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>。HLD 的架构章节不要求 DSGN 编号。how-to 有定义，但暂不检查。</p>
+<p><strong>后来的修改。</strong> 「编号在 feature 加文档类型内唯一」已由 <a href="#ard-ef">ARD-EF</a> 加了一个例外：<code>REF</code> 编号在整个 <code>docs/features/</code> 里唯一。</p>
 <a id="ard-ab"></a><a id="ard-ab--four-skills-including-spec-pipeline"></a>
 <a id="ard-ab--四个-skill已被-ard-aj-推翻"></a><h4 id="ARD-AB">ARD-AB — 四个 skill（已被 ARD-AJ 推翻）</h4>
 <p>当时的交付物是四个 skill：spec-pipeline 负责编排，spec-organize 负责标准和检查，spec-review 负责找问题，spec-write 负责改文档。推翻了只列三个 skill 的 ARD-O。</p>
@@ -6820,6 +6900,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.0.1</td>
 <td>2026-12-27</td>
 <td>ARD-DZ、ARD-EB：ARD-DY 改过，复核后保留</td>
+</tr>
+<tr>
+<td>4.1.0</td>
+<td>2026-12-27</td>
+<td>新增 ARD-EF（一句话只写一处，别处引用）和它的实验记录；改了 ARD-DY、ARD-AC 各一句。用户说这次是大规模改动，按例外做（ARD-ED）</td>
 </tr>
 </tbody></table>
 </div>
@@ -8264,11 +8349,20 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p>  冒号写在加粗的星号里面，例如 <code>**依赖：**</code>、<code>**Depends on:**</code>；<code>Verify</code> 后面用半角冒号。完成标准一行也可以写 <code>Done when:</code>。<code>**Challenged.**</code>（<code>**复议。**</code>）后面是句号。</p>
 <p><strong>精简（MUST，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 PRD-AE（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。新旧文字都管（<a href="decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>）：</p>
 <ul>
-<li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
+<li>一个事实只写一次，写在管它的那篇文档里，别处引用它，写法见下面的「引用」。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
 <li>流程图不算冗余：skill 的 <code>## Flow</code> 画出每一步和每个分支，不为省字而不画或少画（<a href="decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。</li>
 <li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
 <li>不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
+</ul>
+<p><strong>引用（MUST，由 spec-write 执行，由 spec-review 检查；<code>REF</code> 编号、链接和「spec 不链到 skill」由 <code>refs</code> 检查）。</strong> 来源：parent PRD 的 PRD-AG（<a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。一句话写在它的出处，别处引用它：</p>
+<ul>
+<li>出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 <code>[ARD-EB](../decision-history/&lt;f&gt;-decision-history.md#ard-eb)</code>。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）要带链接；规则已经写全、后面括号里注明来源的编号，<code>Depends on</code>、<code>Blocks</code>、<code>Verify</code> 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。</li>
+<li>出处那段话没有编号的，给它一个 <code>REF</code> 编号（DSGN-F）。在这段话上面单独一行写锚点，锚点上下各空一行：<code>&lt;a id=&quot;ref-kqt&quot;&gt;&lt;/a&gt;</code>。引用写成 <code>[REF-KQT](&lt;相对路径&gt;#ref-kqt)</code>。出处不显示编号。这段话到下一个空行为止。表格的一行、列表的一项、流程图的一个节点上面放不了锚点：引用它外面那个有编号的条目，或者先把这句话挪成单独一段。</li>
+<li>引用旁边可以留一句话，说这条规则管什么，方便人读。数值、条件、例外和清单只写在出处。</li>
+<li>引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人要照着做的；文档标准的规则不用每篇都引用。</li>
+<li>只在以后会放在一起的文件之间引用，用相对路径。<code>docs/features/</code> 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（<code>Spec:</code>、<code>Authoritative spec:</code>、<code>Contract authority:</code>），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用。写之前先想一下这两个文件以后会不会分开，会分开就不引用。</li>
+<li>这几种重复照旧允许：Decision Log 的一行和它的附录，正文和它的 ARD，PRD 的一条需求和落实它的 design 小节（PRD 用一句话说要什么，数值和条件写在 design），每篇各解释一次的名字（见可读性），图和流程图里的字。别的规则要求的重复也允许。</li>
 </ul>
 <p><strong>插图（MUST）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
 <p>design 的 <code>## Flow</code> 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（parent PRD 的 <a href="prd/spec-driven-development-prd.html">PRD-S</a>，<a href="decision-history/spec-driven-development-decision-history.html#ard-di">ARD-DI</a>）。</p>
@@ -8341,12 +8435,18 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td><code>QUES</code></td>
 <td><code>QUES-A</code></td>
 </tr>
+<tr>
+<td>没有编号、被别处引用的一段话</td>
+<td><code>REF</code></td>
+<td><code>REF-KQT</code></td>
+</tr>
 </tbody></table>
 <p>研究类题目的前缀见 research-standard design 的 DSGN-E。</p>
+<p><code>REF</code> 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 DSGN-E 的「引用」。出处只改措辞、意思没变的，<code>REF</code> 编号不变。</p>
 <p><strong>编号永不改（MUST）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。</p>
 <p><strong>迁移时留对照（MUST）。</strong> 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</p>
 <p><strong>凡是要被引用的都要编号（MUST）。</strong> 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（<code>0001</code>），也不能用 <code>PRD-1</code>、<code>FR-3</code>、<code>OQ-1</code>、<code>QUES-1</code>、<code>D1</code> 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 <code>DSGN-N-A</code>，只在本篇内使用。</p>
-<p><strong>编号的范围（MUST）。</strong> 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>，例如 <code>document-standard/DSGN-B</code>，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。</p>
+<p><strong>编号的范围（MUST）。</strong> 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>，例如 <code>document-standard/DSGN-B</code>，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。<code>REF</code> 编号是例外：它在整个 <code>docs/features/</code> 里唯一，引用时不带 feature。</p>
 <p><strong>整体设计的例外。</strong> parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-ac">ARD-AC</a>）。</p>
 <p><strong>检查方法。</strong> <code>ids.py</code> 检查文档里有没有 <code>PRD-1</code> 这类数字编号，有就报错。</p>
 <p><strong>改已有正文（MUST，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent ARD-CO）；正文的旧版本从 git 历史里找。错别字直接改（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
@@ -8412,7 +8512,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 <tr>
 <td>L4 参考资料</td>
-<td>引用、原始输出、例子</td>
+<td>摘抄的资料、原始输出、例子</td>
 <td>先删；已经在别处写过的事实，只能放链接</td>
 </tr>
 </tbody></table>
@@ -9035,6 +9135,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.7.0</td>
 <td>2026-12-27</td>
 <td>DSGN-E「精简」：流程图都画全；三个问题每篇都要想（parent ARD-EE）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 <code>REF</code> 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

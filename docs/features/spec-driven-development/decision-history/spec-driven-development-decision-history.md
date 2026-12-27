@@ -24,6 +24,7 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-EF | 2026-12-27 | 一句话只写一处，别处引用：有编号的写编号，没编号的给 `REF` 加三个字母，后面带相对路径的链接；只在会放在一起的文件之间引用，spec 和 skill 之间各写一遍 |
 | ARD-EE | 2026-12-27 | 流程图不算冗余：每个 skill 的 design 都画出每一步和每个分支，新旧一样；撤回 ARD-DY 的「分支复杂才画图」 |
 | ARD-ED | 2026-12-27 | AI 认为需要一次超过 10 行或 200 字符的大改时，说明理由，申请例外；人同意后一次改完，记在 Change Log 里，不再为此记 ARD |
 | ARD-EC | 2026-12-27 | 已经带理由定下的事，AI 有证据认为定错了，就请人再定一次（复议）；结果记在那条决定的附录里，同一个理由不问第二次 |
@@ -157,6 +158,34 @@ last_verified: 2026-12-27
 
 ## Evidence Appendix
 
+<a id="ard-ef"></a>
+
+### ARD-EF — 一句话只写一处，别处引用
+
+**Depends on:** [ARD-DY](#ard-dy), [ARD-EB](#ard-eb), [ARD-AC](#ard-ac), skill-factory/ARD-J
+
+**原因。** 同一条规则在几篇文档里各写一遍，改的时候容易漏掉一处；2026-12-27 摸底时已经找到几处抄本和出处说法不一样的。「一个事实只写一次，别处放链接」早就是规则（ARD-DY），但没说链接怎么写，也没说哪些文件之间能链，抄本一直留着。用户担心的是：只写编号和地址，AI 会不会不去读（会话 3dad7f41）。spec 和 skill 以后分开放是用户说的打算，还不是一条单独的决定；今天 plugin 仍然带着 `docs/`。
+
+**证据。** 408 次实验，见 [reference-following-experiment.md](reference-following-experiment.md)。引用写在 agent 被指到的那篇文档里时，三个模型都会去读，六层也读到底（第一轮的六种写法只跑了 Opus 和 Fable）。引用只写在文件夹的 README 里，Haiku 8 次只对 1 次。被引用的文件不在时，24 次没有一次写对。
+
+**规则。** 现行写法见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md)「引用」和 [DSGN-F](../features/document-standard/design/document-standard-design.md)。定下的是七条：
+
+- 一句话在它的出处写一次；别处写出处那一条的编号，后面带一个相对路径的链接，人点一下就能跳过去。
+- 出处那段话没有编号时，给它一个 `REF` 加三个大写字母的编号，字母随便取。
+- 引用旁边可以留一句话，说这条规则管什么，方便人读。
+- 上面几种写法可以混着用，不必只用一种；出处自己也可以再引用别处。
+- 引用写在用到它的那篇文档里。
+- 只在以后会放在一起的文件之间引用。spec 和 skill 以后不在一处，它们之间不引用，各写一遍。
+- spec 和 skill 都这样写；同一个 skill 文件夹里的文件之间，也是写一处，别处用相对链接引用。
+
+**改了哪几句。** ARD-DY 的「一个事实只写一次，别处放链接」：「放链接」改成「引用它」，并加一个例外，spec 和 skill 都要用的规则两边各写一遍。ARD-AC 的「编号在 feature 加文档类型内唯一」加 `REF` 这个例外。落在正文里：DSGN-F 的编号表加 `REF`，「编号的范围」加 `REF` 的范围；DSGN-E 引用的写法另起一段；DSGN-I 的 L4 一行不再用「引用」这个词。
+
+**放弃的方案。** 每处都写全：改的时候会漏。只写编号不带链接：人要自己去找文件。spec 和 skill 互相引用：以后不在一处，链接会断，断了规则就拿不到。按顺序编号（`REF-A`、`REF-B`）：两个分支同时加会撞号，随机三个字母几乎不会。在出处显示编号：正文里多出一串随机字母，人读着被打断；实验里显示（K）和不显示（K2）结果一样，但 K2 只各跑了 8 次。
+
+**谁定的。** 用户 2026-12-27 定的（会话 3dad7f41）：用引用，spec 和 skill 都改；有编号的写编号，没编号的给 `REF` 加三个字母；带能点的链接；写法混着用，正文可以留一句；用相对路径；skill 不引用 spec，以后不会在一处的文件之间不引用，各写一遍。
+
+agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` 检查；`REF` 的三个字母用大写，在整个 `docs/features/` 里唯一，引用时不带 feature；出处用单独一行的锚点，不显示编号；链接带上锚点；编号代替规则时才必须带链接；引用要写在用到它的那篇文档里（按实验的 M2），只管本 feature 或本篇特有的规则，没引用的报 3 级；旁边那句话不写数值、条件、例外和清单（实验里 E 的那一句带着规则的内容，按这一条会被报成重复）；`docs/features/` 里的文档都算会放在一起；「skill 不引用 spec」只指拿引用代替规则，`Spec:` 这类给维护者看的一行和括号里的 spec 编号不算，照旧；skill 文件夹内用相对链接引用，跨文件夹的写法不变，IMPL-BJ 不改跨 skill 文件夹的重复。
+
 <a id="ard-ee"></a>
 
 ### ARD-EE — 流程图都画全
@@ -223,6 +252,8 @@ last_verified: 2026-12-27
 
 **Dependency review:** ARD-DY 2026-12-27 keep: 精简仍然不分新旧，撤回流程图那一条不影响它。用户 2026-12-27 同意（会话 c6dbb676）。
 
+**Dependency review:** ARD-DY 2026-12-27 keep: ARD-EF 只把「放链接」改成「引用它」，加了 spec 和 skill 各写一遍的例外，不分新旧这一条不受影响（agent 判的）
+
 <a id="ard-ea"></a>
 
 ### ARD-EA — 关键字中英文都算对
@@ -263,6 +294,8 @@ last_verified: 2026-12-27
 
 **Dependency review:** ARD-DY 2026-12-27 keep: 本条只用到「一个事实只写一次」，撤回的是流程图那一条。用户 2026-12-27 同意（会话 c6dbb676）。
 
+**Dependency review:** ARD-DY 2026-12-27 keep: 每篇各解释一次的名字仍然是允许的重复，ARD-EF 的规则里照样列着（agent 判的）
+
 <a id="ard-dy"></a>
 
 ### ARD-DY — 新写的 spec 要精简
@@ -284,7 +317,7 @@ last_verified: 2026-12-27
 
 **放弃的方案。** 设字数上限：会逼着人删掉该写的内容。
 
-**后来的修改。** 「新写的」这个范围已由 [ARD-EB](#ard-eb) 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 [ARD-EE](#ard-ee) 撤回，skill-factory 的 ARD-J 恢复原样；上表的定稿字数是没画流程图时量的。
+**后来的修改。** 「新写的」这个范围已由 [ARD-EB](#ard-eb) 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 [ARD-EE](#ard-ee) 撤回，skill-factory 的 ARD-J 恢复原样；上表的定稿字数是没画流程图时量的。「别处放链接」已由 [ARD-EF](#ard-ef) 改成「别处引用它」，并加了一个例外：spec 和 skill 都要用的规则两边各写一遍。
 
 <a id="ard-dx"></a>
 
@@ -1348,6 +1381,8 @@ pipeline design 的 PIPE-E-A 到 PIPE-E-C（收敛条件）自动检查。每个
 
 PRD 的必需章节去掉「非功能需求」；parent PRD 补齐 Overview、Goals and Success Metrics、User Stories、Functional Requirements、Out of Scope。编号在「feature 加文档类型」内唯一，跨 feature 引用写成 `<feature>/<编号>`。HLD 的架构章节不要求 DSGN 编号。how-to 有定义，但暂不检查。
 
+**后来的修改。** 「编号在 feature 加文档类型内唯一」已由 [ARD-EF](#ard-ef) 加了一个例外：`REF` 编号在整个 `docs/features/` 里唯一。
+
 <a id="ard-ab"></a><a id="ard-ab--four-skills-including-spec-pipeline"></a>
 
 ### ARD-AB — 四个 skill（已被 ARD-AJ 推翻）
@@ -1626,3 +1661,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 3.0.0 | 2026-12-27 | 新增 ARD-EB（精简不分新旧）、ARD-EC（复议）、ARD-ED（申请例外）；改了 ARD-DY、ARD-DZ、ARD-CE 各一句 |
 | 4.0.0 | 2026-12-27 | 新增 ARD-EE：流程图都画全；改了 ARD-DY、ARD-EB 各一句 |
 | 4.0.1 | 2026-12-27 | ARD-DZ、ARD-EB：ARD-DY 改过，复核后保留 |
+| 4.1.0 | 2026-12-27 | 新增 ARD-EF（一句话只写一处，别处引用）和它的实验记录；改了 ARD-DY、ARD-AC 各一句。用户说这次是大规模改动，按例外做（ARD-ED） |
