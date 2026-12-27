@@ -628,7 +628,7 @@ last_verified: 2026-12-12
 
 ## IMPL-BE — 流程图照样画全
 
-**Status:** in progress
+**Status:** done 2026-12-26 (b466e706)
 
 **目标：** 按 ARD-DZ 撤回「分支复杂才画图」。
 
