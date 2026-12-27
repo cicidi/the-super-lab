@@ -16,11 +16,26 @@ last_verified: 2026-12-26
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-D | 2026-12-27 | 审一个文件时，用 walter-worker 的命令记下这个 session 反驳写文件的 session；`spec-review` 不记（agent 推荐） |
 | ARD-C | 2026-12-27 | 每个 agent 自己把原话写进全文；对象只是用户说的话；手边没有证据能定的问题不再辩（agent 推荐） |
 | ARD-B | 2026-12-26 | 恢复时改六处：对象扩大、输出位置、影响小的不辩、投票方式写清、只报告不改、无人在场不提问 |
 | ARD-A | 2026-12-26 | 恢复成单独的 skill，有自己的 spec；辩论方式照 2026-06-11 的原版 |
 
 ## Evidence Appendix
+
+<a id="ard-d"></a>
+
+### ARD-D
+
+**原因。** 用户 2026-12-26 要求数据库记下 session 之间的三种关系：父子、兄妹、对抗（tracker cicidi/agent-job-tracker #147）。前两种能从记录里算出来，对抗不能靠猜，要由发起辩论的 skill 写下。
+
+**为什么由命令查作者。** skill 只知道被审的文件，不知道是哪个 session 写的。walter-worker 的数据库记着每次写文件的 session，所以让命令去查。
+
+**为什么 `spec-review` 不记。** 它按标准检查文档，不是反驳另一个 session 的主张。这一条是 agent 定的，用户还没有确认。
+
+**被否决的方案。** 把反方、正方、裁判之间记成对抗：它们是一个 session 里的子 agent，不是 session。
+
+**Depends on:** ARD-A
 
 <a id="ard-c"></a>
 
@@ -73,3 +88,4 @@ last_verified: 2026-12-26
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 新增 ARD-C：全文由各 agent 自己写、对象只是用户说的话、没有证据能定的问题不再辩 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.0 | 2026-12-27 | 新增 ARD-D：记下哪个 session 反驳哪个 session |

@@ -70,6 +70,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 报告的结论。</strong> 三选一：站得住（没有反对意见成立）；改了才站得住（有意见成立，但主要主张还在）；站不住（有成立的意见推翻了主要主张）。 结论由最后一轮的裁判给出。这个裁判会拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的，由主 agent 按票数更新结论，并写明依据哪几条。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 出错时。</strong> 每个 agent 回来后，主 agent 先看全文里有没有它那一节；没有就把它的原话逐字补进去，再派下一个。某个 agent 的输出缺了证据或漏答，重派一次；还是不行，就在全文里写明缺什么，那一条记为没有定论。 不能派子 agent 时，由主 agent 依次演三个角色，并在报告最上面写明「没有独立的 agent，可信度较低」。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和保密（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-I">PRD-I</a>）。</strong> 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 记下谁反驳谁（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-J">PRD-J</a>）。</strong> 对象是文件，并且环境变量 <code>CLAUDE_CODE_SESSION_ID</code> 有值时，Step 1 最后跑一次 walter-worker 的命令 <code>ww session relate &quot;$CLAUDE_CODE_SESSION_ID&quot; --against-writer &lt;文件的绝对路径&gt;</code>。最后写这个文件的是哪个 session，由命令从数据库里查，agent 不猜；查不到，或者就是自己写的，它什么都不记。没有 <code>ww</code>、版本太旧或命令失败时直接往下走，不重试，也不告诉用户（<a href="../decision-history/devil-advocate-decision-history.html#ard-d">ARD-D</a>）。三个角色是同一个 session 里的子 agent，不算 session，所以它们之间不记。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。要改流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话。步骤编号和 <code>SKILL.md</code> 里的一致。</p>
@@ -114,6 +115,7 @@ flowchart TD
   ignored{&quot;路径被 git 忽略了吗？&lt;br/&gt;（不在 git 仓库里算是）&quot;}
   exclude[&quot;加进 git 的 info/exclude，&lt;br/&gt;交回时说明&quot;]
   open[&quot;建好全文文件；告诉用户要审什么、&lt;br/&gt;最多五轮、写到哪里；不等确认就开始&quot;]
+  relate[&quot;对象是文件时跑一次 ww session relate，&lt;br/&gt;记下谁反驳谁；失败也往下走（DSGN-H）&quot;]
   back([&quot;回到主流程：有对象&quot;])
   start --&gt; look
   look --&gt; clear
@@ -132,7 +134,8 @@ flowchart TD
   ignored --&gt;|&quot;否&quot;| exclude
   ignored --&gt;|&quot;是&quot;| open
   exclude --&gt; open
-  open --&gt; back</pre>
+  open --&gt; relate
+  relate --&gt; back</pre>
 <h4 id="step-2一轮辩论">Step 2：一轮辩论</h4>
 <p>每个 agent 把自己的原话追加到全文，下一个从全文里读。每派出一个 agent，都先看它的输出全不全、写进去没有：缺了就重派一次，还缺就在全文里写明，那一条记为没有定论。不能派子 agent 时，主 agent 依次演三个角色，并在报告最上面写明。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -172,6 +175,7 @@ flowchart TD
 <ul>
 <li><code>python3 tools/check_skills.py skills/devil-advocate</code>：格式、<code>Spec:</code> 一行和 Flow 一节。</li>
 <li>2026-12-27 用小模型在一次性仓库里测过（<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-C">ARD-C</a>）。多于一轮的辩论和投票还没有测到。</li>
+<li>2026-12-27 用两个真实的 session 测过 <a class="id-ref" href="#DSGN-H">DSGN-H</a>：一个写方案，另一个用本 skill 反驳它，walter-worker 的数据库里存下了一条对抗关系。</li>
 <li>辩论的质量靠人看。每次改动辩论规则后，拿一个真实的结论跑一次，看报告里的每条意见有没有证据、回答和裁决。</li>
 </ul>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -247,6 +251,11 @@ flowchart TD
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#DSGN-H">DSGN-H</a>，Step 1 的图加一步：记下哪个 session 反驳哪个 session（<a class="id-ref" href="../decision-history/devil-advocate-decision-history.html#ARD-D">ARD-D</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
