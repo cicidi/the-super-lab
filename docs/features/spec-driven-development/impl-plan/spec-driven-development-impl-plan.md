@@ -678,7 +678,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BI — 一句话只写一处，别处引用
 
-**Status:** in progress
+**Status:** done 2026-12-27 (PR #102)
 
 **目标：** 按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)：`SPEC-STANDARD.md`、spec-write 和 spec-review 写上引用的规则；新增检查 `refs`，查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 `REF`；skill 的检查也查链接里的锚点；MUST 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 IMPL-BJ。
 
