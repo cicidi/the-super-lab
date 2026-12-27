@@ -9,7 +9,7 @@ last_verified: 2026-11-24
 
 # spec-ingest — 把已有信息分拣进 spec
 
-本篇说明 `spec-ingest` 打算怎么工作。skill 还不存在，`skills/spec-ingest/SKILL.md` 要等本篇审过后再写（PRD-F）。
+本篇说明 `spec-ingest` 怎么工作。源文件：`skills/spec-ingest/SKILL.md`。
 需求见 [PRD](../prd/spec-ingest-prd.md)，决策见 [decision-history](../decision-history/spec-ingest-decision-history.md)。
 姊妹 skill 见 [spec-ticket design](../../spec-ticket/design/spec-ticket-design.md)。
 
@@ -35,7 +35,7 @@ spec-ingest 自己不改任何提交进仓库的文档。
 
 skill 只有一个 SKILL.md，不带脚本。分类、找出处由 agent 按本篇的规则做。
 pdf 用 agent 的文件读取工具读，不另装解析库（PRD-C）。
-分拣表存为 `docs/features/<f>/raw/state/spec-ingest/<date>-sort.md`；`raw/` 被 `.gitignore` 忽略，不会提交（ARD-J）。
+分拣表存为 `docs/features/<f>/raw/state/spec-ingest/<date>-sort.md`；写之前先确认 git 会忽略它，不会就加进本机的 `info/exclude`；加不了也照样写表，并告诉用户 git 还没有忽略它（ARD-J、ARD-O）。
 
 ## Design
 
@@ -43,7 +43,7 @@ pdf 用 agent 的文件读取工具读，不另装解析库（PRD-C）。
 一是当前聊天的上下文：从用户指定的起点到现在的消息；没指定起点就用整段会话。
 二是本地文件：扩展名为 `.md`、`.pdf`、`.txt` 的路径，可以一次给多个。
 给了网址、音视频、代码目录等其他输入时，spec-ingest 停下，说明第一版不支持，并列出以后的方向。
-pdf 没有文字层（例如扫描件）读不出字时，同样停下报告，不猜内容（QUES-C）。
+pdf 没有文字层（例如扫描件）读不出字时，同样停下报告，不猜内容，并建议把每一页存成图片、先用 pic-to-txt 转成文字（QUES-C）。
 
 **DSGN-B 切条目，带出处。** 每个条目只说一件事。一句话同时含需求和理由时，拆成两条：需求归 PRD，理由作为背后的决定归 decision-history。
 出处的写法：聊天消息写"用户 日期（会话 id 前缀）"；文件写行里点名的人或引用，再加路径和行号（pdf 加页码）。
@@ -51,6 +51,9 @@ pdf 没有文字层（例如扫描件）读不出字时，同样停下报告，�
 只提到一类来源、读者没法去查的说法（如「按国家标准」「业界都这样」，没有文件名、编号或链接），不算引用，出处照样写 UNKNOWN。
 找不到出处的条目，出处写 UNKNOWN，内容照样保留（PRD-G）。
 agent 自己推出来、输入里没有明说的内容，不算条目，不进表。
+聊天里只有用户说过、或者对着 agent 的某条建议明确同意的，才是条目（ARD-O）。笼统的一句「好主意」不算同意其中每一条。
+没被同意的建议不进表，在表下面用一行列出来，用户想要就自己说。
+理由也一样：用户说了它是理由才写；两句话挨在一起不算，写 UNKNOWN。
 
 **DSGN-C 分类规则。** 每个条目按下表归到一种文档类型。类型和 ID 前缀见 `skills/spec-organize/SPEC-STANDARD.md`。
 
@@ -78,6 +81,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 
 **DSGN-F 交给 spec-write 的内容。** 交接物就是分拣表，每行一个条目，列为：
 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（ARD-I）。
+同一天已经有一张表时，新表的文件名后面加 `-2`、`-3`，不盖掉旧的。
 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。
 永久 ID（PRD-A 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。
 spec-write 照常遵守每次编辑不超过 10 行、200 字符的规则；表很长时，它分多次编辑（SDD 的 ARD-CE）。
@@ -116,7 +120,7 @@ flowchart TD
   chatPart["从那个起点开始读对话"]
   chatAll["读整段对话"]
   scan{"它是没有文字层的 pdf<br/>（扫描件）吗？"}
-  stopScan(["停止：报告这件事；<br/>不要猜它的内容"])
+  stopScan(["停止：报告这件事，建议把每页存成图片、<br/>先用 pic-to-txt；不要猜它的内容"])
   url{"文件里写着 URL 吗？"}
   urlRej["不要打开它：把它列在 Rejected inputs 下，<br/>这一行不生成条目"]
   reject(["停止：这个输入到此为止；说明 v1 不支持它，<br/>并把它列在 Rejected inputs 下"])
@@ -148,6 +152,9 @@ flowchart TD
   two["拆成两个条目：需求（prd），<br/>以及作为背后决定的理由<br/>（decision-history）"]
   num["给每个条目一个临时编号<br/>I-1、I-2，依此类推（不是永久 ID）"]
   src{"这个条目是从哪里来的？"}
+  mine["不进表；在表下面用一行列出"]
+  why{"用户说了它的理由吗？"}
+  whyU["理由写 UNKNOWN；<br/>不要用旁边的句子当理由"]
   sChat["来源：用户、日期<br/>和 session id 的前缀"]
   sAttr["来源：那个署名或引用，再加上路径和行号<br/>（pdf：路径和页码）"]
   sUnk["来源：UNKNOWN，加上路径和行号；条目<br/>留在表里；绝不编造来源"]
@@ -159,7 +166,12 @@ flowchart TD
   both -->|"否"| num
   two --> num
   num --> src
-  src -->|"一条对话消息"| sChat
+  src -->|"用户说的，或用户明确<br/>同意的一条建议"| why
+  why -->|"说了，或者它<br/>不是一个决定"| sChat
+  why -->|"没有说"| whyU
+  whyU --> sChat
+  src -->|"agent 自己的建议，<br/>用户没有明确同意"| mine
+  mine --> to3
   src -->|"文件里的一行，写了是谁说的<br/>或谁决定的，或引用了出处"| sAttr
   src -->|"文件里的一行，讲了一个事实，<br/>但没有署名，也没有出处"| sUnk
   src -->|"一个未解决的问题"| sQues
@@ -227,7 +239,9 @@ flowchart TD
   fits{"有合适的现有 feature 吗？"}
   propose["不要建目录：提出一个暂定名，写进分拣表；<br/>到第 6 步和分拣表一起确认"]
   leave["不要决定是新建文档还是改现有文档、<br/>哪个文档说了算、冲突怎么解决：<br/>这些由 spec-write 在它自己的步骤里做"]
-  s5["5. 写分拣表（被 gitignore 忽略）：没有<br/>目标文件列和动作列；<br/>永久 ID 由 spec-write 分配"]
+  s5["5. 写分拣表：没有目标文件列和动作列；<br/>同一天已有一张就加 -2；<br/>永久 ID 由 spec-write 分配"]
+  ign{"git check-ignore 说<br/>这个路径被忽略吗？"}
+  excl["把 docs/state/ 和 docs/features/**/raw/<br/>加进本机的 info/exclude，再查一次；<br/>加不了就照样写表，并告诉用户"]
   conf{"feature 已经确认了吗？"}
   pathF["路径：docs/features/F/raw/state/<br/>spec-ingest/DATE-sort.md"]
   pathW["路径：docs/state/<br/>spec-ingest-WORKING-NAME/DATE-sort.md"]
@@ -241,8 +255,11 @@ flowchart TD
   s5 --> conf
   conf -->|"是"| pathF
   conf -->|"否（feature 还<br/>没有确认）"| pathW
-  pathF --> to6
-  pathW --> to6
+  pathF --> ign
+  pathW --> ign
+  ign -->|"是，或者这里<br/>不是 git 仓库"| to6
+  ign -->|"否"| excl
+  excl --> to6
 ```
 
 ### 6 到 8. 确认、交接、报告
@@ -308,6 +325,7 @@ flowchart TD
 跑完后 `git status` 里没有 spec-ingest 改动的提交文档（PRD-B、ARD-L）。
 评测可以复用 `skills/spec-organize/tests/gold/` 的金标形式，具体放哪里由 SKILL.md 阶段定。
 2026-11-24 第二个夹具由协调者写期望表、另一个 agent 盲跑：一致率 100%，硬规则全过；它报的 6 处歧义已在 SKILL.md 补清（`skills/spec-ingest/tests/expected-routing-2.md`）。
+第三个夹具是一段聊天（`fixture-3-chat.md`，期望在 `expected-routing-3.md`），检查 agent 的建议和用户没说过的理由有没有混进表（ARD-O）。
 
 ## Out of Scope
 
@@ -374,3 +392,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | — | 2026-12-26 | downstream-delivery 已删除，几处说法跟着改（skill-factory 的 ARD-M） |
 | — | 2026-12-26 | DSGN-B 写明只提到一类来源不算引用；DSGN-C 写明需求和行为怎么分（skill-factory 的 TST-W 第一次跑没过） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | DSGN-A、B、F 和 Flow：聊天里谁的话算条目，理由不能猜，分拣表要真的被 git 忽略，同一天第二张不盖旧的，扫描件的建议（ARD-O）；开头不再说 skill 还不存在 |
