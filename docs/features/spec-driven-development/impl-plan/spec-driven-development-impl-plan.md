@@ -5,7 +5,7 @@ state: draft
 final_date: 2026-11-03
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-27
 ---
 
 # Spec-Driven Development — 实现计划
@@ -624,7 +624,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Depends on:** IMPL-BC
 
-**Blocks:** IMPL-BG
+**Blocks:** IMPL-BG、IMPL-BH
 
 **Verify:** TST-BH 通过。
 
@@ -660,9 +660,21 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Depends on:** IMPL-BD、IMPL-Y
 
-**Blocks:** none
+**Blocks:** IMPL-BH
 
 **Verify:** TST-BJ 和 TST-BK 通过；TST-H 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（IMPL-R 的步骤）。
+
+## IMPL-BH — 流程图都画全
+
+**Status:** done 2026-12-27 (PR #70)
+
+**目标：** 按 ARD-EE 撤回「分支复杂才画图」。
+
+**Depends on:** IMPL-BD、IMPL-BG
+
+**Blocks:** none
+
+**Verify:** 标准、skill 和 `CONVENTIONS.md` 里没有「少画流程图」的说法。
 
 ## Execution order
 
@@ -671,7 +683,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
 2. IMPL-BD、IMPL-BF（都等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）
-4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
+4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
 7. IMPL-I
@@ -759,3 +771,4 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 | 0.3.1 | 2026-12-26 | IMPL-AQ、BE 已完成；IMPL-E、IMPL-I 跟上 TST-V、TST-H 的结果 |
 | 0.4.0 | 2026-12-27 | 新增 IMPL-BF：关键字中英文都算对（ARD-EA） |
 | 0.5.0 | 2026-12-27 | 新增 IMPL-BG（ARD-EB、ARD-EC、ARD-ED）；审查案例不再写个数 |
+| 0.6.0 | 2026-12-27 | 新增 IMPL-BH（ARD-EE） |

@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-13
+last_verified: 2026-12-27
 ---
 
 # skill-factory — 设计
@@ -95,7 +95,7 @@ GitHub 上的 master 分支有保护，第 3 道不过就不能合并（[spec-ch
 
 **DSGN-BA spec 放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
-每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；2026-12-27 起新写的只画分支多的步骤，没有就写一句话说明（SDD 的 ARD-DY）；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
+每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，第一次在这里修改前补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在、指的文件有没有 Flow 一节。
 图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（PRD-X、QUES-K）。现在已经没有这个标记，由 test-plan 的 TST-Y 查。
 `spec-write` 和 `spec-review` 也在这里各有 spec，它们守的标准和决定归 SDD（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的 spec 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
@@ -253,3 +253,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.1.1 | 2026-12-26 | DSGN-AZ：master 有分支保护，检查不过不能合并 |
 | 0.2.0 | 2026-12-26 | 新写的 skill，Flow 一节只画分支多的步骤（SDD 的 ARD-DY） |
 | 0.2.1 | 2026-12-27 | DSGN-BB：每周检查导入的 skill 的来源 |
+| 0.3.0 | 2026-12-27 | Flow 一节恢复成每个 skill 都画全（SDD 的 ARD-EE） |
