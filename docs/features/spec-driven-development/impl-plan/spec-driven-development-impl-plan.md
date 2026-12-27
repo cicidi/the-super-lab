@@ -622,9 +622,21 @@ last_verified: 2026-12-12
 
 **Depends on:** IMPL-BC
 
-**Blocks:** none
+**Blocks:** IMPL-BE
 
 **Verify:** TST-BH 通过。
+
+## IMPL-BE — 流程图照样画全
+
+**Status:** in progress
+
+**目标：** 按 ARD-DZ 撤回「分支复杂才画图」。
+
+**Depends on:** IMPL-BD
+
+**Blocks:** none
+
+**Verify:** 标准、skill 和 `CONVENTIONS.md` 里没有「少画流程图」的说法。
 
 ## Execution order
 
@@ -632,7 +644,7 @@ last_verified: 2026-12-12
 
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
 2. IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
-3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
+3. IMPL-BE（它等 IMPL-BD）；IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
@@ -717,3 +729,4 @@ last_verified: 2026-12-12
 | 0.1.2 | 2026-12-26 | IMPL-I 的状态按放宽后的 TST-H 改写（ARD-DW） |
 | 0.1.3 | 2026-12-26 | IMPL-I：跟上 TST-H 最近的结果 |
 | 0.2.0 | 2026-12-26 | 新增 IMPL-BC（ARD-DX）和 IMPL-BD（ARD-DY） |
+| 0.3.0 | 2026-12-26 | 新增 IMPL-BE（ARD-DZ） |

@@ -24,6 +24,7 @@ last_verified: 2026-12-12
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-DZ | 2026-12-26 | 流程图不算冗余：每个 skill 的 design 照样画出每一步和每个分支，撤回 ARD-DY 的「分支复杂才画图」 |
 | ARD-DY | 2026-12-26 | 新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写 |
 | ARD-DX | 2026-12-26 | 脚本或 skill 读取的关键字，新写和改到的一律用英文；旧文档不迁移，只有 `Blocking` 表头例外 |
 | ARD-DW | 2026-12-26 | spec-review 审干净的范例时，报出来的较重问题只要是真的就不算失败，误报才算 |
@@ -151,6 +152,18 @@ last_verified: 2026-12-12
 
 ## Evidence Appendix
 
+<a id="ard-dz"></a>
+
+### ARD-DZ — 流程图照样画全
+
+**Depends on:** [ARD-DY](#ard-dy), [ARD-DI](#ard-di)
+
+**原因。** 用户 2026-12-26 看了精简的结果后说「flow 流程图本来就是要得」（会话 c6dbb676）。`pic-to-txt` 少掉的字有一半以上是流程图，它们被当成重复删掉了。
+
+**规则。** 新旧 design 一样，`## Flow` 画全。精简只管文字。
+
+**改了哪几句。** ARD-DY 四条规则里的「分支复杂才画图」作废，其余三条不变。
+
 <a id="ard-dy"></a>
 
 ### ARD-DY — 新写的 spec 要精简
@@ -171,6 +184,8 @@ last_verified: 2026-12-12
 **改了哪几句。** ARD-AV 的「13 个必需章节」改为 5 个；skill-factory 的 ARD-J 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。
 
 **放弃的方案。** 设字数上限：会逼着人删掉该写的内容。
+
+**后来的修改。** 「分支复杂才画图」作废，skill-factory 的 ARD-J 恢复原样（[ARD-DZ](#ard-dz)）。上表的定稿字数是没画流程图时量的。
 
 <a id="ard-dx"></a>
 
@@ -1505,3 +1520,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 1.1.0 | 2026-12-26 | 新增 ARD-DW（干净的范例上误报才算失败）；ARD-DN、ARD-DO、ARD-DU、ARD-DV 记下用户已同意 |
 | 1.2.0 | 2026-12-26 | 新增 ARD-DX |
 | 1.3.0 | 2026-12-26 | 新增 ARD-DY |
+| 1.4.0 | 2026-12-26 | 新增 ARD-DZ |

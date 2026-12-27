@@ -490,7 +490,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <ul>
 <li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
-<li>分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
+<li>流程图不算冗余：skill 的 <code>## Flow</code> 照样画出每一步和每个分支，不能为了省字而不画或少画（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。</li>
+<li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
 <li>不能为了省字而不写：L1 内容（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
 <p><strong>插图（<span class="lvl lvl--must">MUST</span>）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
@@ -1233,6 +1234,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>「精简」：流程图照样画全（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

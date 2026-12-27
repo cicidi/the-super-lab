@@ -459,7 +459,7 @@ Result: pass 2026-12-26
 
 ### TST-BH — 可省的章节
 
-**目标：** design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余三条精简规则靠 spec-review 判断，是 Unverified。
+**目标：** design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余两条精简规则靠 spec-review 判断，是 Unverified。
 
 **判定：** Python（`test_checks.py` 的 `test_a_design_may_leave_out_the_optional_sections` 和 `test_an_entry_design_without_a_tracker_table_gets_a_reminder`）。
 
@@ -534,7 +534,7 @@ Result: pass 2026-12-26
 | PRD-AB | TST-AQ |
 | PRD-AC | TST-AP |
 | PRD-AD | TST-BG |
-| PRD-AE | TST-BH；另外三条 Unverified |
+| PRD-AE | TST-BH；另外两条 Unverified |
 
 document-standard 的 reader PRD：
 
@@ -650,3 +650,4 @@ document-standard 的 reader PRD：
 | 0.3.1 | 2026-12-26 | TST-D：用户认可第二次改正的范例，通过 |
 | 0.4.0 | 2026-12-26 | 新增 TST-BG（ARD-DX） |
 | 0.5.0 | 2026-12-26 | 新增 TST-BH（ARD-DY） |
+| 0.6.0 | 2026-12-26 | TST-BH：精简规则少了一条（ARD-DZ） |

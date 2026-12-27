@@ -457,7 +457,7 @@
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_neg_tracker_header_is_not_english</code> 和 <code>test_neg_tracker_that_ww_lead_cannot_read</code>）。</p>
 <p>Result: pass 2026-12-26</p>
 <a id="tst-bh--可省的章节"></a><h4 id="TST-BH"><a id="tst-bh"></a><a class="id-ref" href="#TST-BH">TST-BH</a> — 可省的章节</h4>
-<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>）。入口 design 没有未决问题表时要提醒。其余三条精简规则靠 spec-review 判断，是 Unverified。</p>
+<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>）。入口 design 没有未决问题表时要提醒。其余两条精简规则靠 spec-review 判断，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_a_design_may_leave_out_the_optional_sections</code> 和 <code>test_an_entry_design_without_a_tracker_table_gets_a_reminder</code>）。</p>
 <p>Result: pass 2026-12-26</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ"><a id="tst-aq"></a><a class="id-ref" href="#TST-AQ">TST-AQ</a> — 决定之间的依赖</h4>
@@ -643,7 +643,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a></td>
-<td><a class="id-ref" href="#TST-BH">TST-BH</a>；另外三条 Unverified</td>
+<td><a class="id-ref" href="#TST-BH">TST-BH</a>；另外两条 Unverified</td>
 </tr>
 </tbody></table></div>
 <p>document-standard 的 reader PRD：</p>
@@ -1170,6 +1170,11 @@
 <td>0.5.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#TST-BH">TST-BH</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#TST-BH">TST-BH</a>：精简规则少了一条（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -87,7 +87,8 @@ New text only: a document whose first Change Log row is dated 2026-12-27 or late
 
 - State a fact once, in the document that has authority over it, and link from the others. A design states a skill's behavior and limits; commands, prompt text and operating detail stay in `SKILL.md`. A repeat that another rule asks for (a figure, a Decision Log row, the body and its ARD, this file's summaries) is fine.
 - Leave out a sentence that would not change what a maintainer does.
-- Draw a flowchart only where branches cannot be followed in prose. Without one, still ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
+- A flowchart is not redundant: a skill's `## Flow` shows every step and every branch, and is never left out or cut down to save words (ARD-DZ).
+- Ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
 - Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, or a `not apply` that another rule asks for.
 
 ## Readability (MUST)

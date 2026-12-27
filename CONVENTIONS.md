@@ -73,10 +73,8 @@ belong to a feature with one shared spec, such as the SDD skills, use that
 spec; only a skill with no spec at all gets a new one.
 
 - **Flow section.** The design of a skill has a `## Flow` section, directly
-  after `## Design`: Mermaid flowcharts, in Chinese. In a design written from
-  2026-12-27 on they show only the steps whose branches prose cannot carry; with
-  none, the section is one sentence that says so (SDD ARD-DY). An older design
-  shows every step and every branch and is kept that way. A branch the skill leaves open is drawn as
+  after `## Design`: Mermaid flowcharts, in Chinese, that show every step and
+  every branch of the skill. A branch the skill leaves open is drawn as
   「没有写」, never guessed. Flowchart code does not count towards the
   design's 1000-line cap (SDD ARD-DH), and the section may hold figures only
   (SDD ARD-DI). For the form, copy the `Flow` section of

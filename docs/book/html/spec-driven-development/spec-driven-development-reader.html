@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 8e0eddc1 -->
+<!-- SDD reader · source .md · git 2170adbb -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -198,7 +198,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-AB</strong>：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。</p>
 <p><strong>PRD-AC</strong>：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。</p>
 <p><strong>PRD-AD</strong>：spec 和 skill 里被脚本或 skill 读取的关键字，新写和改到的都用英文，免得有的工具读不懂；例外见 document-standard 的 DSGN-E（<a href="decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。</p>
-<p><strong>PRD-AE</strong>：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
+<p><strong>PRD-AE</strong>：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，照样画全每一步和每个分支（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录。</li>
@@ -434,6 +434,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>新增 PRD-AE：新写的 spec 要精简（ARD-DY）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-26</td>
+<td>PRD-AE：去掉「分支复杂才画流程图」（ARD-DZ）</td>
 </tr>
 </tbody></table>
 </div>
@@ -3307,14 +3312,20 @@ flowchart TD
 <p><strong>Status:</strong> done 2026-12-26 (e63568a6)</p>
 <p><strong>目标：</strong> 按 ARD-DY 改标准、<code>sections.py</code>、<code>open_questions.py</code> 和四个 skill。</p>
 <p><strong>Depends on:</strong> IMPL-BC</p>
-<p><strong>Blocks:</strong> none</p>
+<p><strong>Blocks:</strong> IMPL-BE</p>
 <p><strong>Verify:</strong> TST-BH 通过。</p>
+<a id="impl-be--流程图照样画全"></a><h3 id="IMPL-BE">IMPL-BE — 流程图照样画全</h3>
+<p><strong>Status:</strong> in progress</p>
+<p><strong>目标：</strong> 按 ARD-DZ 撤回「分支复杂才画图」。</p>
+<p><strong>Depends on:</strong> IMPL-BD</p>
+<p><strong>Blocks:</strong> none</p>
+<p><strong>Verify:</strong> 标准、skill 和 <code>CONVENTIONS.md</code> 里没有「少画流程图」的说法。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
 <li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）</li>
 <li>IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
-<li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
+<li>IMPL-BE（它等 IMPL-BD）；IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
 <li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）</li>
 <li>IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）</li>
@@ -3676,6 +3687,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>新增 IMPL-BC（ARD-DX）和 IMPL-BD（ARD-DY）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>新增 IMPL-BE（ARD-DZ）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4111,7 +4127,7 @@ flowchart TD
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_neg_tracker_header_is_not_english</code> 和 <code>test_neg_tracker_that_ww_lead_cannot_read</code>）。</p>
 <p>Result: pass 2026-12-26</p>
 <a id="tst-bh--可省的章节"></a><h4 id="TST-BH">TST-BH — 可省的章节</h4>
-<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余三条精简规则靠 spec-review 判断，是 Unverified。</p>
+<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余两条精简规则靠 spec-review 判断，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_a_design_may_leave_out_the_optional_sections</code> 和 <code>test_an_entry_design_without_a_tracker_table_gets_a_reminder</code>）。</p>
 <p>Result: pass 2026-12-26</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ">TST-AQ — 决定之间的依赖</h4>
@@ -4297,7 +4313,7 @@ flowchart TD
 </tr>
 <tr>
 <td>PRD-AE</td>
-<td>TST-BH；另外三条 Unverified</td>
+<td>TST-BH；另外两条 Unverified</td>
 </tr>
 </tbody></table>
 <p>document-standard 的 reader PRD：</p>
@@ -4825,6 +4841,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>新增 TST-BH（ARD-DY）</td>
 </tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-26</td>
+<td>TST-BH：精简规则少了一条（ARD-DZ）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -4848,6 +4869,11 @@ flowchart TD
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-DZ</td>
+<td>2026-12-26</td>
+<td>流程图不算冗余：每个 skill 的 design 照样画出每一步和每个分支，撤回 ARD-DY 的「分支复杂才画图」</td>
+</tr>
 <tr>
 <td>ARD-DY</td>
 <td>2026-12-26</td>
@@ -5470,6 +5496,12 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dz"></a>
+<a id="ard-dz--流程图照样画全"></a><h4 id="ARD-DZ">ARD-DZ — 流程图照样画全</h4>
+<p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a></p>
+<p><strong>原因。</strong> 用户 2026-12-26 看了精简的结果后说「flow 流程图本来就是要得」（会话 c6dbb676）。<code>pic-to-txt</code> 少掉的字有一半以上是流程图，它们被当成重复删掉了。</p>
+<p><strong>规则。</strong> 新旧 design 一样，<code>## Flow</code> 画全。精简只管文字。</p>
+<p><strong>改了哪几句。</strong> ARD-DY 四条规则里的「分支复杂才画图」作废，其余三条不变。</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY">ARD-DY — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -5500,6 +5532,7 @@ flowchart TD
 <p><strong>规则。</strong> 见 document-standard 的 DSGN-E「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> ARD-AV 的「13 个必需章节」改为 5 个；skill-factory 的 ARD-J 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
+<p><strong>后来的修改。</strong> 「分支复杂才画图」作废，skill-factory 的 ARD-J 恢复原样（<a href="#ard-dz">ARD-DZ</a>）。上表的定稿字数是没画流程图时量的。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX">ARD-DX — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -6560,6 +6593,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>1.3.0</td>
 <td>2026-12-26</td>
 <td>新增 ARD-DY</td>
+</tr>
+<tr>
+<td>1.4.0</td>
+<td>2026-12-26</td>
+<td>新增 ARD-DZ</td>
 </tr>
 </tbody></table>
 </div>
@@ -7998,7 +8036,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <ul>
 <li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
-<li>分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
+<li>流程图不算冗余：skill 的 <code>## Flow</code> 照样画出每一步和每个分支，不能为了省字而不画或少画（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。</li>
+<li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
 <li>不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
 <p><strong>插图（MUST）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
@@ -8741,6 +8780,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-26</td>
+<td>DSGN-E「精简」：流程图照样画全（parent ARD-DZ）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

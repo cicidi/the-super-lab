@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-DZ">ARD-DZ</a></td>
+<td>2026-12-26</td>
+<td>流程图不算冗余：每个 skill 的 design 照样画出每一步和每个分支，撤回 <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「分支复杂才画图」</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-DY">ARD-DY</a></td>
 <td>2026-12-26</td>
 <td>新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写</td>
@@ -668,6 +673,12 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dz"></a>
+<a id="ard-dz--流程图照样画全"></a><h4 id="ARD-DZ"><a class="id-ref" href="#ARD-DZ">ARD-DZ</a> — 流程图照样画全</h4>
+<p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a></p>
+<p><strong>原因。</strong> 用户 2026-12-26 看了精简的结果后说「flow 流程图本来就是要得」（会话 c6dbb676）。<code>pic-to-txt</code> 少掉的字有一半以上是流程图，它们被当成重复删掉了。</p>
+<p><strong>规则。</strong> 新旧 design 一样，<code>## Flow</code> 画全。精简只管文字。</p>
+<p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 四条规则里的「分支复杂才画图」作废，其余三条不变。</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY"><a class="id-ref" href="#ARD-DY">ARD-DY</a> — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -698,6 +709,7 @@
 <p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-AV">ARD-AV</a> 的「13 个必需章节」改为 5 个；skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
+<p><strong>后来的修改。</strong> 「分支复杂才画图」作废，skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 恢复原样（<a href="#ard-dz">ARD-DZ</a>）。上表的定稿字数是没画流程图时量的。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX"><a class="id-ref" href="#ARD-DX">ARD-DX</a> — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -1758,6 +1770,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>1.3.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#ARD-DY">ARD-DY</a></td>
+</tr>
+<tr>
+<td>1.4.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#ARD-DZ">ARD-DZ</a></td>
 </tr>
 </tbody></table></div>
       </div>

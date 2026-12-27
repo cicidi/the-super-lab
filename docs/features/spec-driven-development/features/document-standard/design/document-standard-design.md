@@ -271,7 +271,8 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 - 一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
 - 一句话去掉以后，维护的人做法不会变，就不写。
-- 分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
+- 流程图不算冗余：skill 的 `## Flow` 照样画出每一步和每个分支，不能为了省字而不画或少画（[ARD-DZ](../../../decision-history/spec-driven-development-decision-history.md#ard-dz)）。
+- 逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
 - 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
@@ -624,3 +625,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.1.1 | 2026-12-26 | DSGN-E：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做 |
 | 0.2.0 | 2026-12-26 | DSGN-E：脚本读取的关键字用英文；未决问题表改用英文表头（parent ARD-DX） |
 | 0.3.0 | 2026-12-26 | DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY） |
+| 0.4.0 | 2026-12-26 | DSGN-E「精简」：流程图照样画全（parent ARD-DZ） |
