@@ -55,6 +55,9 @@ A single command that runs the thing and prints the result.
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 - Whether to add a `--quiet` flag.
 
 ## Reversibility

@@ -59,6 +59,9 @@ Draft notes live in [raw notes](../raw/notes.md#open-points) and are not committ
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 - Whether to add a `--quiet` flag.
 
 ## Reversibility
