@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git a363052b -->
+<!-- SDD reader · source .md · git 95b81dbc -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -198,6 +198,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <p><strong>PRD-AB</strong>：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。</p>
 <p><strong>PRD-AC</strong>：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。</p>
 <p><strong>PRD-AD</strong>：spec 和 skill 里被脚本或 skill 读取的关键字，新写和改到的都用英文，免得有的工具读不懂；例外见 document-standard 的 DSGN-E（<a href="decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。</p>
+<p><strong>PRD-AE</strong>：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录。</li>
@@ -428,6 +429,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>新增 PRD-AD：关键字用英文（ARD-DX）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>新增 PRD-AE：新写的 spec 要精简（ARD-DY）</td>
 </tr>
 </tbody></table>
 </div>
@@ -756,7 +762,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </ul>
 <h3 id="drawbacks">Drawbacks</h3>
 <ul>
-<li>五篇文档加上 design 的 13 个必需章节，对小问题来说太重。sub-feature 可以只写 design（DSGN-E），能缓解一部分。</li>
+<li>五篇文档对小问题来说太重。sub-feature 可以只写 design（DSGN-E），能缓解一部分。</li>
 <li>decision-history 只增不减，越来越长。</li>
 <li>wayfinder 按 SDD 改写后和上游 mattpocock/skills 分叉，上游更新要手工合并（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li>审查和可读性判断都依赖 LLM，同样的输入两次结果可能不同。所以生成 gold 跑 3 次，复核跑 5 次（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
@@ -1697,6 +1703,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-26</td>
 <td>未决问题表改用英文表头和取值（ARD-DX）</td>
 </tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>Drawbacks：design 的必需章节减到 5 个（ARD-DY）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
@@ -2107,7 +2118,7 @@ flowchart TD
   nofm[&quot;它不是有类型的文档：不加 frontmatter、&lt;br/&gt;type 或 Change Log&quot;]
   fin{&quot;文档的 state 是 final 吗？&quot;}
   maint[&quot;必须有 final_date；维护这篇文档，不重写它；&lt;br/&gt;权威来源按 AUTHORITY-BY-CONCERN.md，&lt;br/&gt;不默认以代码为准&quot;]
-  secs[&quot;章节可以加，绝不改名或删掉；&lt;br/&gt;必备标题不加编号&quot;]
+  secs[&quot;章节可以加，绝不改名；必需的绝不删掉，&lt;br/&gt;新文档里可省的章节没内容就不写；&lt;br/&gt;必备标题不加编号&quot;]
   supd{&quot;有决定被取代了吗？&quot;}
   strike[&quot;它留在 log 里，证据条目也留着：&lt;br/&gt;划掉旧的那一行，链接到取代它的条目；&lt;br/&gt;id 绝不重用&quot;]
   cl[&quot;Change Log 是最后一节：往后面追加，&lt;br/&gt;绝不加在前面，绝不删条目&quot;]
@@ -2924,6 +2935,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 ARD-DN）</td>
 </tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>spec-organize 的流程图：可省的章节没内容就不写（ARD-DY）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/design/spec-driven-development-design.md</code> · <code>docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -3281,11 +3297,23 @@ flowchart TD
 <p><strong>依赖：</strong> 无。</p>
 <p><strong>挡住：</strong> 无。</p>
 <p><strong>Verify:</strong> TST-AQ 通过；在真实的仓库副本里推翻一条被依赖的决定，提交时能看到依赖它的那几条。</p>
+<a id="impl-bc--关键字用英文"></a><h3 id="IMPL-BC">IMPL-BC — 关键字用英文</h3>
+<p><strong>Status:</strong> done 2026-12-26 (PR #67)</p>
+<p><strong>目标：</strong> 按 ARD-DX，脚本和 skill 读的关键字改用英文。</p>
+<p><strong>Depends on:</strong> none</p>
+<p><strong>Blocks:</strong> IMPL-BD</p>
+<p><strong>Verify:</strong> TST-BG 通过。</p>
+<a id="impl-bd--新写的-spec-要精简"></a><h3 id="IMPL-BD">IMPL-BD — 新写的 spec 要精简</h3>
+<p><strong>Status:</strong> in progress</p>
+<p><strong>目标：</strong> 按 ARD-DY 改标准、<code>sections.py</code>、<code>open_questions.py</code> 和四个 skill。</p>
+<p><strong>Depends on:</strong> IMPL-BC</p>
+<p><strong>Blocks:</strong> none</p>
+<p><strong>Verify:</strong> TST-BH 通过。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
-<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB（互不依赖，可以同时做）</li>
-<li>IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
+<li>IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）</li>
+<li>IMPL-BD（它等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）</li>
 <li>IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R</li>
 <li>IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）</li>
 <li>IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）</li>
@@ -3643,6 +3671,11 @@ flowchart TD
 <td>0.1.3</td>
 <td>2026-12-26</td>
 <td>IMPL-I：跟上 TST-H 最近的结果</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>新增 IMPL-BC（ARD-DX）和 IMPL-BD（ARD-DY）</td>
 </tr>
 </tbody></table>
 </div>
@@ -4077,6 +4110,10 @@ flowchart TD
 <p><strong>目标：</strong> 未决问题表的表头或 <code>Blocking</code> 的取值是 <code>ww lead</code> 读不懂的写法时，要报错（ARD-DX，PRD-AD）。其余关键字没有自动检查，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_neg_tracker_header_is_not_english</code> 和 <code>test_neg_tracker_that_ww_lead_cannot_read</code>）。</p>
 <p>Result: pass 2026-12-26</p>
+<a id="tst-bh--可省的章节"></a><h4 id="TST-BH">TST-BH — 可省的章节</h4>
+<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余三条精简规则靠 spec-review 判断，是 Unverified。</p>
+<p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_a_design_may_leave_out_the_optional_sections</code> 和 <code>test_an_entry_design_without_a_tracker_table_gets_a_reminder</code>）。</p>
+<p>Result: pass 2026-12-26</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ">TST-AQ — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，PRD-AB）。</p>
 <p><strong>判定：</strong> Python（<code>test_decision_deps.py</code>；反例 <code>decision-deps</code>）。手工：在仓库的一份副本里打开 git 钩子，划掉 ARD-CQ 再提交，应当看到 ARD-DO 被点名、提交成功；给 ARD-DO 记一行「依赖复核」再提交，应当没有警告。</p>
@@ -4087,7 +4124,7 @@ flowchart TD
 <li>TST-B：检查脚本失效就停。</li>
 <li>TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。</li>
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
-<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG。</li>
+<li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
 <li>TST-H，然后 TST-I。</li>
 <li>TST-Q：mock 执行。</li>
@@ -4257,6 +4294,10 @@ flowchart TD
 <tr>
 <td>PRD-AD</td>
 <td>TST-BG</td>
+</tr>
+<tr>
+<td>PRD-AE</td>
+<td>TST-BH；另外三条 Unverified</td>
 </tr>
 </tbody></table>
 <p>document-standard 的 reader PRD：</p>
@@ -4774,6 +4815,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>新增 TST-BG（ARD-DX）</td>
 </tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-26</td>
+<td>新增 TST-BH（ARD-DY）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -4797,6 +4843,11 @@ flowchart TD
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-DY</td>
+<td>2026-12-26</td>
+<td>新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写</td>
+</tr>
 <tr>
 <td>ARD-DX</td>
 <td>2026-12-26</td>
@@ -5414,6 +5465,36 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dy"></a>
+<a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY">ARD-DY — 新写的 spec 要精简</h4>
+<p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
+<p><strong>原因。</strong> 用户 2026-12-26 觉得 spec 冗余（会话 c6dbb676）。原来的标准只查漏写，不查多写。同一份材料让 Claude 写 design，每种两份，平均字数（汉字加英文词）：</p>
+<table><thead><tr>
+<th>材料</th>
+<th>不带标准</th>
+<th>原标准</th>
+<th>规则初稿</th>
+<th>规则定稿</th>
+</tr></thead><tbody>
+<tr>
+<td><code>transcribe-audio</code></td>
+<td>1,284</td>
+<td>2,780</td>
+<td>1,577</td>
+<td>没测</td>
+</tr>
+<tr>
+<td><code>pic-to-txt</code></td>
+<td>没测</td>
+<td>4,010</td>
+<td>1,723</td>
+<td>2,719</td>
+</tr>
+</tbody></table>
+<p>初稿那两份 <code>pic-to-txt</code> 都没写要测什么，也没问「没有图片或全部读不出来时怎么办」。定稿补了保护条款，两样都回来了，比原标准少 32%。样本很小，只说明方向。</p>
+<p><strong>规则。</strong> 见 document-standard 的 DSGN-E「精简」和「必需章节」。</p>
+<p><strong>改了哪几句。</strong> ARD-AV 的「13 个必需章节」改为 5 个；skill-factory 的 ARD-J 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
+<p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX">ARD-DX — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -5927,6 +6008,7 @@ flowchart TD
 <a id="ard-av"></a>
 <a id="ard-av--必需章节只写在入口文件"></a><h4 id="ARD-AV">ARD-AV — 必需章节只写在入口文件</h4>
 <p>design 拆成多篇时，13 个必需章节只要求写在入口文件 <code>&lt;f&gt;-design.md</code>。其他分篇在开头链回入口，只写自己负责的那部分。原因：每个分篇都写 13 节，大部分会是空话。</p>
+<p><strong>后来的修改。</strong> 必需章节减到 5 个（<a href="#ard-dy">ARD-DY</a>）。</p>
 <a id="ard-au"></a>
 <a id="ard-au--翻译副本只放本地"></a><h4 id="ARD-AU">ARD-AU — 翻译副本只放本地</h4>
 <p><code>&lt;name&gt;.&lt;lang&gt;.md</code> 这样的翻译副本不提交。副本开头写明以 <code>&lt;name&gt;.md</code> 为准。副本里的标题可以翻译。原因：提交的翻译副本会和原文慢慢不一致，又没人负责同步。</p>
@@ -6468,6 +6550,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>1.2.0</td>
 <td>2026-12-26</td>
 <td>新增 ARD-DX</td>
+</tr>
+<tr>
+<td>1.3.0</td>
+<td>2026-12-26</td>
+<td>新增 ARD-DY</td>
 </tr>
 </tbody></table>
 </div>
@@ -7812,18 +7899,18 @@ state: draft | final
 final_date: YYYY-MM-DD   # state 是 final 时必填
 ---</code></pre>
 <p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 DSGN-B、DSGN-D。</p>
-<p><strong>必需章节（MUST）。</strong> 每种文档必须有下面这些 <code>##</code> 章节。标题用英文原文，不翻译、不编号、不改名、不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
+<p><strong>必需章节（MUST）。</strong> 每种文档必须有下面这些 <code>##</code> 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
 <table><thead><tr>
 <th>类型</th>
 <th>必需章节</th>
 </tr></thead><tbody>
 <tr>
 <td><code>prd</code></td>
-<td>Overview, Goals and Success Metrics, User Stories, Functional Requirements, Out of Scope, Resources Needed</td>
+<td>Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed。可省：User Stories</td>
 </tr>
 <tr>
 <td><code>design</code></td>
-<td>Problem Statement, Solution, User Stories, Implementation Decisions, Design, Testing Decisions, Out of Scope, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Open Questions, Reversibility</td>
+<td>Problem Statement, Solution, Design, Out of Scope, Open Questions。可省：User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility</td>
 </tr>
 <tr>
 <td><code>impl-plan</code></td>
@@ -7848,8 +7935,9 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tbody></table>
 <ul>
 <li>how-to 暂不做机械检查，其他六种按本表检查。<code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
-<li>design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
-<li>某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。</li>
+<li>design 拆成多篇时，必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
+<li>新文档里，可省的章节没有自己的内容时，连标题一起不写。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。必需章节不适用时，保留标题，写一句原因或一个链接。</li>
+<li>Open Questions 没有问题时也保留表头，因为 <code>ww lead</code> 要读这张表；入口 design 没有表时，检查脚本会提醒（NICE）。</li>
 </ul>
 <p><strong>几个章节的意思。</strong> 这几个章节借鉴自 Kubernetes 的设计提案模板（KEP）和 Rust 的 RFC 模板：</p>
 <table><thead><tr>
@@ -7900,6 +7988,13 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
 <li>必需章节的标题和编号用英文。</li>
 <li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，parent PRD 的 PRD-AD，<a href="decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。例如 <code>Blocking</code>、<code>Status: todo</code>、<code>Depends on:</code>。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 <code>Blocking</code> 这个表头，旧文档也要改，因为 <code>ww lead</code> 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。</li>
+</ul>
+<p><strong>精简（MUST，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 PRD-AE（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：</p>
+<ul>
+<li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
+<li>一句话去掉以后，维护的人做法不会变，就不写。</li>
+<li>分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
+<li>不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
 <p><strong>插图（MUST）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
 <p>design 的 <code>## Flow</code> 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（parent PRD 的 <a href="prd/spec-driven-development-prd.html">PRD-S</a>，<a href="decision-history/spec-driven-development-decision-history.html#ard-di">ARD-DI</a>）。</p>
@@ -8188,7 +8283,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <h3 id="document-standard-drawbacks">Drawbacks</h3>
 <ul>
-<li>文档类型和必需章节偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 DSGN-E），能缓解一些。</li>
+<li>文档类型偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 DSGN-E），能缓解一些。</li>
+<li>可省的章节漏写时，脚本分不出是忘了还是没内容。spec-write 会报告省了哪几节，由人看一眼。</li>
 <li>机械检查只能检查结构，检查不了内容写得好不好。</li>
 </ul>
 <h3 id="document-standard-risks-and-mitigations">Risks and Mitigations</h3>
@@ -8635,6 +8731,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>DSGN-E：脚本读取的关键字用英文；未决问题表改用英文表头（parent ARD-DX）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

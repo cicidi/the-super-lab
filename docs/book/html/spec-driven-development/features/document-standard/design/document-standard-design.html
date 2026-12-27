@@ -396,18 +396,18 @@ state: draft | final
 final_date: YYYY-MM-DD   # state 是 final 时必填
 ---</code></pre>
 <p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-D">DSGN-D</a>。</p>
-<p><strong>必需章节（<span class="lvl lvl--must">MUST</span>）。</strong> 每种文档必须有下面这些 <code>##</code> 章节。标题用英文原文，不翻译、不编号、不改名、不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
+<p><strong>必需章节（<span class="lvl lvl--must">MUST</span>）。</strong> 每种文档必须有下面这些 <code>##</code> 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
 <th>必需章节</th>
 </tr></thead><tbody>
 <tr>
 <td><code>prd</code></td>
-<td>Overview, Goals and Success Metrics, User Stories, Functional Requirements, Out of Scope, Resources Needed</td>
+<td>Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed。可省：User Stories</td>
 </tr>
 <tr>
 <td><code>design</code></td>
-<td>Problem Statement, Solution, User Stories, Implementation Decisions, Design, Testing Decisions, Out of Scope, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Open Questions, Reversibility</td>
+<td>Problem Statement, Solution, Design, Out of Scope, Open Questions。可省：User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility</td>
 </tr>
 <tr>
 <td><code>impl-plan</code></td>
@@ -432,8 +432,9 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tbody></table></div>
 <ul>
 <li>how-to 暂不做机械检查，其他六种按本表检查。<code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
-<li>design 拆成多篇时，13 个必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
-<li>某个必需章节对这篇确实不适用，就保留标题，正文写一句「不适用」并说明原因，或者链到写着这件事的地方。</li>
+<li>design 拆成多篇时，必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
+<li>新文档里，可省的章节没有自己的内容时，连标题一起不写。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。必需章节不适用时，保留标题，写一句原因或一个链接。</li>
+<li>Open Questions 没有问题时也保留表头，因为 <code>ww lead</code> 要读这张表；入口 design 没有表时，检查脚本会提醒（<span class="lvl lvl--nice">NICE</span>）。</li>
 </ul>
 <p><strong>几个章节的意思。</strong> 这几个章节借鉴自 Kubernetes 的设计提案模板（KEP）和 Rust 的 RFC 模板：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -484,6 +485,13 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
 <li>必需章节的标题和编号用英文。</li>
 <li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（<span class="lvl lvl--must">MUST</span>，parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AD">PRD-AD</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dx">ARD-DX</a>）。例如 <code>Blocking</code>、<code>Status: todo</code>、<code>Depends on:</code>。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 <code>Blocking</code> 这个表头，旧文档也要改，因为 <code>ww lead</code> 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。</li>
+</ul>
+<p><strong>精简（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：</p>
+<ul>
+<li>一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
+<li>一句话去掉以后，维护的人做法不会变，就不写。</li>
+<li>分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
+<li>不能为了省字而不写：L1 内容（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
 </ul>
 <p><strong>插图（<span class="lvl lvl--must">MUST</span>）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
 <p>design 的 <code>## Flow</code> 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（parent PRD 的 <a href="../../../prd/spec-driven-development-prd.html">PRD-S</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-di">ARD-DI</a>）。</p>
@@ -772,7 +780,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </ul>
 <h3 id="drawbacks">Drawbacks</h3>
 <ul>
-<li>文档类型和必需章节偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>），能缓解一些。</li>
+<li>文档类型偏多，小 feature 也要写全。sub-feature 可以不写全五篇（parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>），能缓解一些。</li>
+<li>可省的章节漏写时，脚本分不出是忘了还是没内容。spec-write 会报告省了哪几节，由人看一眼。</li>
 <li>机械检查只能检查结构，检查不了内容写得好不好。</li>
 </ul>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -1219,6 +1228,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：脚本读取的关键字用英文；未决问题表改用英文表头（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

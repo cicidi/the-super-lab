@@ -204,6 +204,7 @@ flowchart TD
   term[&quot;每个术语第一次出现时解释或加链接&quot;]
   miss{&quot;有术语不在术语表里吗？&quot;}
   addg[&quot;把它加进术语表&quot;]
+  cut[&quot;13. 精简检查：重复的改成链接，&lt;br/&gt;不影响维护者做法的句子删掉；没画流程图时，&lt;br/&gt;想一遍空输入、全部失败和中途停下；&lt;br/&gt;告诉用户省了哪几个可省的章节&quot;]
   next([&quot;转到：Process：第 14 到 16 步&quot;])
   start --&gt; s10
   s10 --&gt;|&quot;是&quot;| s11a
@@ -232,8 +233,9 @@ flowchart TD
   sent --&gt; term
   term --&gt; miss
   miss --&gt;|&quot;是&quot;| addg
-  miss --&gt;|&quot;否&quot;| next
-  addg --&gt; next</pre>
+  miss --&gt;|&quot;否&quot;| cut
+  addg --&gt; cut
+  cut --&gt; next</pre>
 <h4 id="process第-14-到-16-步">Process：第 14 到 16 步</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -433,11 +435,16 @@ flowchart TD
   start([&quot;开始：写或改一个章节标题&quot;])
   req{&quot;它是标准要求的&lt;br/&gt;必备标题吗？&quot;}
   exact[&quot;用标准里一字不差的英文，不加编号；&lt;br/&gt;不翻译、不改名、不删掉，&lt;br/&gt;也不在前面加数字&quot;]
-  addok[&quot;可以另外加章节&quot;]
+  opt{&quot;它是可省的章节，&lt;br/&gt;而且没有自己的内容吗？&quot;}
+  skip[&quot;不写，标题也不留&quot;]
+  addok[&quot;照写；也可以另外加章节&quot;]
   done([&quot;结束&quot;])
   start --&gt; req
   req --&gt;|&quot;是&quot;| exact
-  req --&gt;|&quot;否&quot;| addok
+  req --&gt;|&quot;否&quot;| opt
+  opt --&gt;|&quot;是&quot;| skip
+  opt --&gt;|&quot;否&quot;| addok
+  skip --&gt; done
   exact --&gt; done
   addok --&gt; done</pre>
 <h4 id="篇幅上限must">篇幅上限（<span class="lvl lvl--must">MUST</span>）</h4>
@@ -614,6 +621,14 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="open-questions">Open Questions</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>Question</th>
+<th>Answer so far</th>
+<th>Owner</th>
+<th>Blocking</th>
+</tr></thead><tbody>
+</tbody></table></div>
 <p>本 skill 现在没有自己的未决问题。SDD 的 skill 怎么带上标准文件，记在 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#open-questions">SDD design 的 Open Questions</a> 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-A">QUES-A</a>。</p>
 <h3 id="reversibility">Reversibility</h3>
 <p>改动都在 git 里，用 <code>git revert</code> 撤回本篇和 <code>SKILL.md</code>。已安装的副本要更新安装才同步。</p>
@@ -657,6 +672,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>Flow：按类型那张图里的关键字改用英文（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-26</td>
+<td>Flow：第 13 步加精简检查；章节标题一图加可省的章节（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

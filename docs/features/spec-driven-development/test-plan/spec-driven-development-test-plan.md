@@ -457,6 +457,14 @@ last_verified: 2026-11-24
 
 Result: pass 2026-12-26
 
+### TST-BH — 可省的章节
+
+**目标：** design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余三条精简规则靠 spec-review 判断，是 Unverified。
+
+**判定：** Python（`test_checks.py` 的 `test_a_design_may_leave_out_the_optional_sections` 和 `test_an_entry_design_without_a_tracker_table_gets_a_reminder`）。
+
+Result: pass 2026-12-26
+
 ### TST-AQ — 决定之间的依赖
 
 **目标：** 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，PRD-AB）。
@@ -471,7 +479,7 @@ Result: pass 2026-12-26
 2. TST-B：检查脚本失效就停。
 3. TST-O、TST-P、TST-V：design 的覆盖、证据、可读性。这一步的 TST-V 只测 SDD 自己的文档。
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
-5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG。
+5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
 7. TST-H，然后 TST-I。
 8. TST-Q：mock 执行。
@@ -526,6 +534,7 @@ Result: pass 2026-12-26
 | PRD-AB | TST-AQ |
 | PRD-AC | TST-AP |
 | PRD-AD | TST-BG |
+| PRD-AE | TST-BH；另外三条 Unverified |
 
 document-standard 的 reader PRD：
 
@@ -639,3 +648,4 @@ document-standard 的 reader PRD：
 | 0.2.0 | 2026-12-26 | TST-H 的通过条件放宽成「没有误报」（ARD-DW），重跑三次，仍失败；TST-I 重跑，通过；TST-D 由用户认可，通过 |
 | 0.3.0 | 2026-12-26 | 范例又改过：TST-D 等人认可；TST-H 重跑六次，仍失败（最近三轮 1 条误报） |
 | 0.4.0 | 2026-12-26 | 新增 TST-BG（ARD-DX） |
+| 0.5.0 | 2026-12-26 | 新增 TST-BH（ARD-DY） |

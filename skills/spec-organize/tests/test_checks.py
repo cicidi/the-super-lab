@@ -374,6 +374,29 @@ type: design
 """
 
 
+def test_a_design_may_leave_out_the_optional_sections():
+    core = ["Problem Statement", "Solution", "Design", "Out of Scope", "Open Questions"]
+
+    def missing(names):
+        text = "---\nfeature: demo\ntype: design\n---\n" + "".join(f"\n## {n}\n\nx\n" for n in names)
+        return [f.message for f in check_sections(Path("demo-design.md"), text)]
+
+    assert missing(core) == []
+    for one in core:
+        assert missing([n for n in core if n != one]) == [f"missing required section: ## {one}"]
+
+
+def test_an_entry_design_without_a_tracker_table_gets_a_reminder():
+    from checks.open_questions import check_open_questions
+
+    entry = Path("docs/features/demo/design/demo-design.md")
+    part = Path("docs/features/demo/design/demo-design-api.md")
+    none = "---\nfeature: demo\ntype: design\n---\n\n## Open Questions\n\nNone.\n"
+    assert [f.level for f in check_open_questions(entry, none)] == ["nice"]
+    assert not check_open_questions(part, none)
+    assert not check_open_questions(entry, _OQ.format(rows="").replace("\n\n\n", "\n\n"))
+
+
 @pytest.mark.parametrize("old, new", [("| Question |", "| Topic |"), ("| ID |", "| No. |"), ("| no |", "| no: later |")])
 def test_neg_tracker_that_ww_lead_cannot_read(old, new):
     from checks.open_questions import check_open_questions

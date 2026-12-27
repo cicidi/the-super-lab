@@ -26,15 +26,18 @@ Research topics use five other types: `proposal` | `synthesis` | `judgment-log` 
 
 ## Required sections (MUST)
 
-Exact English heading text, unnumbered, `##` level. Add-only: never translate,
-rename, or drop a required heading (`## 1. 概述` is a violation). If a required
-section does not apply, keep the heading and say why in one sentence, or link
-to where the fact lives.
+Exact English heading text, unnumbered, `##` level. Never translate or
+rename a heading (`## 1. 概述` is a violation); sections may be added. In a
+new document an optional section with nothing of its own to say is left out,
+heading included (ARD-DY); `Testing Decisions` stays when there is code to test
+and no test-plan. A required one that does not apply keeps its heading and one
+sentence or a link, except `Open Questions`: it keeps its table header even with
+no row, because `ww lead` reads it.
 
 | Type | Required headings |
 |---|---|
-| `prd` | Overview, Goals and Success Metrics, User Stories, Functional Requirements, Out of Scope, Resources Needed |
-| `design` | Problem Statement, Solution, User Stories, Implementation Decisions, Design, Testing Decisions, Out of Scope, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Open Questions, Reversibility |
+| `prd` | Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed. Optional: User Stories |
+| `design` | Problem Statement, Solution, Design, Out of Scope, Open Questions. Optional: User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility |
 | `impl-plan` | Global Constraints, Acceptance Criteria, plus one `## IMPL-*` section per task |
 | `test-plan` | Test Cases, Test Execution Order, Expected Pass Threshold |
 | `decision-history` | Decision Log, Evidence Appendix |
@@ -42,7 +45,7 @@ to where the fact lives.
 
 `how-to`: Overview, Prerequisites, Steps, Verification (not mechanically checked).
 
-A split design carries the 13 sections in the entry file only; each part links back to the entry (ARD-AV).
+A split design carries its sections in the entry file only; each part links back to the entry (ARD-AV).
 
 `Alternatives Considered` lists rejected options and why. `Drawbacks` and
 `Risks and Mitigations` are separate: the first is what is bad about the chosen
@@ -77,6 +80,15 @@ A keyword that a script or a skill reads (a table header, a label at the start o
 Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears **only** in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature's judgment-log and the evidence files in its folder (ARD-CM, ARD-CO). Older body wording lives in git history. A typo is fixed in place (ARD-BM, ARD-AS).
 
 Edit size (MUST, Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under `docs/`: at most 10 lines **and** at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets **Size** (ARD-CE); a larger change needs explicit human authorization recorded as an ARD (parent design DSGN-A). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV).
+
+## Concise (MUST, ARD-DY)
+
+New text only: a document whose first Change Log row is dated 2026-12-27 or later, and lines the change at hand adds. When you cannot tell, treat it as old; old text is not rewritten for this rule.
+
+- State a fact once, in the document that has authority over it, and link from the others. A design states a skill's behavior and limits; commands, prompt text and operating detail stay in `SKILL.md`. A repeat that another rule asks for (a figure, a Decision Log row, the body and its ARD, this file's summaries) is fine.
+- Leave out a sentence that would not change what a maintainer does.
+- Draw a flowchart only where branches cannot be followed in prose. Without one, still ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
+- Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, or a `not apply` that another rule asks for.
 
 ## Readability (MUST)
 

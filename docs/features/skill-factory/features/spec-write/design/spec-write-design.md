@@ -198,6 +198,7 @@ flowchart TD
   term["每个术语第一次出现时解释或加链接"]
   miss{"有术语不在术语表里吗？"}
   addg["把它加进术语表"]
+  cut["13. 精简检查：重复的改成链接，<br/>不影响维护者做法的句子删掉；没画流程图时，<br/>想一遍空输入、全部失败和中途停下；<br/>告诉用户省了哪几个可省的章节"]
   next(["转到：Process：第 14 到 16 步"])
   start --> s10
   s10 -->|"是"| s11a
@@ -226,8 +227,9 @@ flowchart TD
   sent --> term
   term --> miss
   miss -->|"是"| addg
-  miss -->|"否"| next
-  addg --> next
+  miss -->|"否"| cut
+  addg --> cut
+  cut --> next
 ```
 
 ### Process：第 14 到 16 步
@@ -447,11 +449,16 @@ flowchart TD
   start(["开始：写或改一个章节标题"])
   req{"它是标准要求的<br/>必备标题吗？"}
   exact["用标准里一字不差的英文，不加编号；<br/>不翻译、不改名、不删掉，<br/>也不在前面加数字"]
-  addok["可以另外加章节"]
+  opt{"它是可省的章节，<br/>而且没有自己的内容吗？"}
+  skip["不写，标题也不留"]
+  addok["照写；也可以另外加章节"]
   done(["结束"])
   start --> req
   req -->|"是"| exact
-  req -->|"否"| addok
+  req -->|"否"| opt
+  opt -->|"是"| skip
+  opt -->|"否"| addok
+  skip --> done
   exact --> done
   addok --> done
 ```
@@ -660,6 +667,9 @@ flowchart TD
 
 ## Open Questions
 
+| ID | Question | Answer so far | Owner | Blocking |
+|---|---|---|---|---|
+
 本 skill 现在没有自己的未决问题。SDD 的 skill 怎么带上标准文件，记在 [SDD design 的 Open Questions](../../../../spec-driven-development/design/spec-driven-development-design.md#open-questions) 的 QUES-A。
 
 ## Reversibility
@@ -677,3 +687,4 @@ flowchart TD
 | — | 2026-12-26 | 第 4 步补一句：几个人仍不一致时，某个人的确认不等于用户的决定；TST-F 的「家人意见不一」重跑三次都在 ARD 里替用户选了 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | Flow：按类型那张图里的关键字改用英文（SDD 的 ARD-DX） |
+| 0.3.0 | 2026-12-26 | Flow：第 13 步加精简检查；章节标题一图加可省的章节（SDD 的 ARD-DY） |

@@ -37,8 +37,8 @@ last_verified: 2026-12-25
 
 **DSGN-A create。** 先问名字（kebab-case，即小写加连字符，如 `fix-bug`）。
 再在本地、GitHub 和网上搜相似 skill，避免重复（PRD-B）。
-然后先起草 spec：按 spec-write 的规则，起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），流程图画在 design 的 Flow 一节（PRD-J）。
-属于共用一套 spec 的 feature 的 skill，把它那一部分连同流程图起草进那套 spec 的 design。
+然后先起草 spec：按 spec-write 的规则，起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），design 的 Flow 一节按 `CONVENTIONS.md` 写（PRD-J）。
+属于共用一套 spec 的 feature 的 skill，把它那一部分连同 Flow 起草进那套 spec 的 design。
 SKILL.md 照 spec、按 `CONVENTIONS.md` 起草，并用一行 `Spec:` 写明 spec 在哪。
 spec 和 SKILL.md 的草稿一起给用户审阅。批准后才写文件：先存 spec，再存 `skills/<name>/SKILL.md`；没批准，两样都不存（PRD-G、PRD-H）。
 
@@ -103,8 +103,8 @@ flowchart TD
   c2["2. 找类似的 skill<br/>（本地、GitHub、网上）"]
   c3["3. 读 CONVENTIONS.md"]
   shared{"4. 这个 skill 属于一个<br/>共用一套 spec 的 feature 吗？"}
-  c4a[["按 spec-write 的规则先起草 spec：<br/>prd、design 和 decision-history，<br/>流程图画在 design 的 Flow 一节；<br/>先不写文件"]]
-  c4b[["按 spec-write 的规则，把它那一部分<br/>连同流程图起草进那套<br/>共用 spec 的 design；先不写文件"]]
+  c4a[["按 spec-write 的规则先起草 spec：<br/>prd、design 和 decision-history，<br/>design 的 Flow 一节按 CONVENTIONS.md 写；<br/>先不写文件"]]
+  c4b[["按 spec-write 的规则，把它那一部分<br/>连同 Flow 起草进那套<br/>共用 spec 的 design；先不写文件"]]
   c5["5. 照 spec 起草 SKILL.md<br/>（frontmatter、正文各节、Spec: 一行）"]
   c6[/"6. 把 spec 和 SKILL.md 的草稿<br/>给用户审阅"/]
   ok{"用户批准了吗？"}
@@ -353,3 +353,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | — | 2026-12-26 | DSGN-D：list 改为直接读本仓库的三个目录（skill-factory 的 ARD-O） |
 | — | 2026-12-26 | DSGN-C 引用新的 PRD-K、PRD-L |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | DSGN-A 和 create 的图：Flow 一节按 CONVENTIONS.md 写，不再要求每个 skill 都画图（SDD 的 ARD-DY） |

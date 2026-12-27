@@ -60,9 +60,9 @@ List current skills and ask what the user wants to do.
 3. Read CONVENTIONS.md for frontmatter and body structure rules
 4. Draft the spec first, by the rules of spec-write: a prd, a design and a
    decision-history for `docs/features/skill-factory/features/<name>/`, with
-   the flow diagrams in the design's `Flow` section (CONVENTIONS.md, Spec). A
-   skill that belongs to a feature with one shared spec gets its part, flow
-   diagrams included, in that spec's design instead. Write no file yet
+   the design's `Flow` section as CONVENTIONS.md, Spec says. A
+   skill that belongs to a feature with one shared spec gets its part, `Flow`
+   included, in that spec's design instead. Write no file yet
 5. Draft the SKILL.md from the spec, with:
    - Frontmatter: name, description ("Use when...", third person), license, compatibility
    - Body: # heading + overview, the `Spec:` line, When to Use, When NOT to Use,
