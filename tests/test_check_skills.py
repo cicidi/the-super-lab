@@ -54,8 +54,13 @@ def test_imported_skill_needs_its_source_and_the_authors_licence(tmp_path, capsy
         assert what in out
 
     (d / "SKILL.md").write_text(SKILL.replace(
-        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://example.com\n---"),
+        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://github.com/a/b/blob/main/SKILL.md\n---"),
         encoding="utf-8")
+    (d / "LICENSE").write_text("Copyright (c) someone\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1  # a branch moves; the version must be a commit
+    assert "source_url does not name a GitHub file at a full commit sha" in capsys.readouterr().out
+    text = (d / "SKILL.md").read_text(encoding="utf-8")
+    (d / "SKILL.md").write_text(text.replace("/main/", f"/{'a' * 40}/"), encoding="utf-8")
     for wrong in ("", (check_skills.ROOT / "LICENSE").read_text(encoding="utf-8")):  # empty, or this repo's own
         (d / "LICENSE").write_text(wrong, encoding="utf-8")
         assert check_skills.main([str(d)]) == 1

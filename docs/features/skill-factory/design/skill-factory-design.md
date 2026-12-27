@@ -101,7 +101,8 @@ GitHub 上的 master 分支有保护，第 3 道不过就不能合并（[spec-ch
 所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
 
 **DSGN-BB 出处和许可。**
-本仓库用 MIT 许可。导入的 skill 放在 `import-skills/`，每个带原作者的 `LICENSE`，在 `metadata` 里写 `source_author` 和 `source_url`（ARD-G）。
+本仓库用 MIT 许可。导入的 skill 放在 `import-skills/`，每个带原作者的 `LICENSE`，在 `metadata` 里写 `source_author` 和带提交号的 `source_url`（ARD-G）。
+每周检查一次原仓库有没有变，怎么更新见 [skill-builder 的 DSGN-F](../features/skill-builder/design/skill-builder-design.md)。
 内容经过合并改写的，还要在文件里带上原作者的版权行和许可声明，例如 `skills/research/INTERVIEW.md`。
 README 把导入的 skill 列在单独一张表里，[导入清单](../../../book/imported-skills.md)写明每个 skill 的来历。
 
@@ -251,3 +252,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-AZ：master 有分支保护，检查不过不能合并 |
 | 0.2.0 | 2026-12-26 | 新写的 skill，Flow 一节只画分支多的步骤（SDD 的 ARD-DY） |
+| 0.2.1 | 2026-12-27 | DSGN-BB：每周检查导入的 skill 的来源 |

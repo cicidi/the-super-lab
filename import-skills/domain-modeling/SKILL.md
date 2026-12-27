@@ -26,7 +26,7 @@ metadata:
     - developers
     - architects
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/ee8bae40062cd6b435073368ed0c540f48c35862/skills/engineering/domain-modeling/SKILL.md
 ---
 
 # Domain Modeling

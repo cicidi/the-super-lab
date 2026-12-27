@@ -25,7 +25,7 @@ metadata:
     - developers
     - designers
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/fa460cbf095a893d14bf41d3db7798cada500259/skills/engineering/prototype/SKILL.md
 ---
 
 # Prototype

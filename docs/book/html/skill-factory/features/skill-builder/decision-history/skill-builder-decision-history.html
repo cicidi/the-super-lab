@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-O">ARD-O</a></td>
+<td>2026-12-27</td>
+<td>导入的 skill 的 <code>source_url</code> 写死到提交号；新增 update 和 <a href="../../../../../../../tools/update_imported_skills.py"><code>tools/update_imported_skills.py</code></a>；每周检查只提醒，读过、用户同意才合并</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-N">ARD-N</a></td>
 <td>2026-12-14</td>
 <td>导入的 skill 放在根目录的 <code>import-skills/</code>，每个带原作者的 LICENSE；check_skills.py 检查出处、许可证、重名、本机路径和 README 的表</td>
@@ -111,6 +116,37 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-O"><a id="ard-o"></a><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
+<p><strong>Depends on:</strong> <a href="#ard-j">ARD-J</a>, <a href="#ard-n">ARD-N</a></p>
+<p>理由：用户要导入的 skill「知道出处,能定期update」（2026-12-27，会话 c6dbb676）。原来 4 个导入的 skill 的链接都指向 <code>main</code>，看不出是哪一版，也就比不出落后多少。</p>
+<p>提交号是补的，靠把第一次导入的正文和原仓库的每个历史版本相比：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>skill</th>
+<th>提交</th>
+<th>把握</th>
+</tr></thead><tbody>
+<tr>
+<td>domain-modeling</td>
+<td><code>ee8bae4</code></td>
+<td>正文完全一致</td>
+</tr>
+<tr>
+<td>prototype</td>
+<td><code>fa460cb</code></td>
+<td>正文完全一致</td>
+</tr>
+<tr>
+<td>implement</td>
+<td><code>386d4ff</code></td>
+<td>最接近的一版，相似度 0.91</td>
+</tr>
+<tr>
+<td>wayfinder</td>
+<td><code>2602257</code></td>
+<td>推断：导入时就大改过，最接近的一版只有 0.29</td>
+</tr>
+</tbody></table></div>
+<p>被否决：自动合并，或自动开 pull request。skill 是给 agent 的指令，没人读过的新内容不能进来。 被否决：用 git submodule 直接引用原仓库。那样留不住我们自己的改动。 被否决：另写一份出处清单。出处已经写在 frontmatter 里（<a class="id-ref" href="#ARD-J">ARD-J</a>），两份会不一致。</p>
 <h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：导入的 skill 是别人的作品，单独放才看得清哪些不是自己写的，也守住版权。用户 2026-12-13（会话 8f2adb13）：&quot;因为外部的导入 skill 是外面的人的东西，我为了保持版权，对吧？都叫 import skill&quot;；安装时可以都装到一起。 同一个要求用户 2026-08-02 就提过（会话 b682481a），是 agent 在提交 <code>93d4a4a</code> 里把它们并进了 <code>skills/</code>，随后 import 流程也改成了存到 <code>skills/</code>。 原仓库是 MIT 许可，要求每份副本保留版权声明和许可全文。之前只有出处链接，没有全文，这次给 4 个导入的 skill 都补上了。 安装脚本只认得它知道的目录，所以 walter-worker 的改动要先合并、先安装（walter-worker setup-deploy 的 ARD-F），否则重装会删掉这 4 个已安装的 skill。 只借用了一部分内容的 skill（如 <code>research</code>）留在 <code>skills/</code>，在用到的文件里写明出处和许可全文。 被否决：保持现状，只靠 frontmatter 和 README 的标记区分。</p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
@@ -123,6 +159,7 @@
 <p><strong>后来的修改。</strong> <a class="id-ref" href="#ARD-M">ARD-M</a>（2026-12-13）：检查范围加上 SKILL.md 旁边的顶层 <code>.md</code> 文件。</p>
 <h4 id="ARD-J"><a id="ard-j"></a><a class="id-ref" href="#ARD-J">ARD-J</a></h4>
 <p>理由：用户两次要求导入保留原作者和出处（<a class="id-ref" href="../prd/skill-builder-prd.html#PRD-F">PRD-F</a>）。缺依赖检查，导致 08-02 导入的 grill-with-docs 和 prototype 无法运行。被否决：只补格式。出处：用户 2026-11-24 审阅回复；commit 773594b。</p>
+<p><strong>后来的修改。</strong> <a class="id-ref" href="#ARD-O">ARD-O</a>（2026-12-27）：提交号由「有就带上」改为必须写。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>理由：四个 skill 是同一组增删改查操作，合并后只有一个入口，用子命令分流（<a class="id-ref" href="../prd/skill-builder-prd.html#PRD-A">PRD-A</a>）。 被否决的方案：保留四个独立的 skill。 出处：commit 6086424；parent design 的 Skill Consolidation 一节。 发起这次合并的那段对话没有找到，属于 UNKNOWN。</p>
 <h4 id="ARD-B"><a id="ard-b"></a><a class="id-ref" href="#ARD-B">ARD-B</a></h4>
@@ -186,6 +223,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-O">ARD-O</a>：出处写死到提交号，导入的 skill 能更新</td>
 </tr>
 </tbody></table></div>
       </div>
