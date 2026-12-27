@@ -93,3 +93,19 @@ def test_clean_findings_by_level_heading_and_by_level_column():
     rows = ["| 1 | 4 | PRD-A | Gap | Add |", "| 2 | **3** | PRD-B | Gap | Add |", "| 3 | 2 | PRD-C | Comma | Add |"]
     report = f"## Accepted Findings\n{table}" + "\n".join(rows) + f"\n\n## Deferred\n{table}{rows[0]}\n"
     assert runner.serious_findings(report) == [(4, rows[0]), (3, rows[1])]
+
+
+@pytest.mark.parametrize("report", [
+    "# Gap\n\n## Summary\nLooks fine.\n",
+    "## Worth Discussing (3)\n\n### 1. The limit is missing\nThe PRD never says how much may be spent, and nobody is asked.\n",
+    "## Accepted Findings\n| # | Finding |\n|---|---|\n| 1 | The limit is missing |\n",
+    "## Accepted Findings\n| # | Level |\n|---|---|\n| 1 | Important |\n",
+])
+def test_a_clean_report_that_cannot_be_read_is_not_a_clean_report(report):
+    with pytest.raises(ValueError, match="read the report"):
+        runner.serious_findings(report)
+
+
+@pytest.mark.parametrize("body", ["无。", "None.", "(none)", ""])
+def test_a_clean_report_may_say_there_is_nothing(body):
+    assert runner.serious_findings(f"## Critical (5)\n{body}\n\n## Important (4)\n{body}\n") == []

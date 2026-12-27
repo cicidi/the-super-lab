@@ -53,6 +53,8 @@ different complaint does not count. Return
 THE REPORT:
 {report}"""
 
+NOTHING_MAX = 40  # a findings section without a table: "None." is shorter, a finding in prose is longer
+
 
 def make_plugin(base: Path) -> Path:
     """This checkout as a plugin, without the review cases: they hold the answers."""
@@ -112,21 +114,31 @@ def read_verdict(answer: dict, report: str, bar: int) -> dict:
 
 
 def serious_findings(report: str) -> list[tuple[int, str]]:
-    """The findings of severity 3 and up as (severity, table row), from the report forms of spec-review's SKILL.md."""
-    found = []
+    """The findings of severity 3 and up as (severity, table row), from the report forms of spec-review's
+    SKILL.md. Any other form raises ValueError: a report nobody could read is not a clean one."""
+    found, sections = [], 0
     for title, body in re.findall(r"^## (.+)\n((?:(?!## ).*\n?)*)", report, re.M):
         level = re.search(r"\(([345])\)|^Level ([345])\b", title)
         if not level and title.strip() != "Accepted Findings":
             continue
+        sections += 1
         table = [line for line in body.splitlines() if line.startswith("|")]
+        if not table and len(body.strip()) > NOTHING_MAX:
+            raise ValueError(f"no table under {title!r}: read the report")
+        header = [c.strip() for c in table[0].split("|")] if table else []
         for row in table[2:]:
             if level:
                 severity = int(level[1] or level[2])
             else:
-                column = [c.strip() for c in table[0].split("|")].index("Level")
-                severity = int(re.search(r"\d", row.split("|")[column])[0])
+                cell = row.split("|")[header.index("Level")] if "Level" in header else ""
+                digit = re.search(r"[1-5]", cell)
+                if not digit:
+                    raise ValueError(f"no level in {row[:60]!r}: read the report")
+                severity = int(digit[0])
             if severity >= 3:
                 found.append((severity, row))
+    if not sections:
+        raise ValueError("no findings section: read the report")
     return found
 
 
