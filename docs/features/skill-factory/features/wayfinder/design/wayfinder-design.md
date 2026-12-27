@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-27
 ---
 
 # wayfinder — 规划大任务的决策地图
@@ -53,7 +53,8 @@ claim（占用）：开工前先把 brief 指派给自己，指派就是占用�
 
 **DSGN-D 四类 brief。** HITL（human in the loop）指要人在场回答；AFK 指 agent 单独完成（PRD-B）。
 HITL 的 brief 里，agent 不能替人回答自己提的问题。
-research（AFK）由 research 子 agent 查资料；prototype（HITL）做一个粗糙的原型给人看；
+research（AFK）由 research 子 agent 查资料，它总是挡住一个 grilling brief，查到的东西在那里和人讨论（ARD-N）；
+prototype（HITL）做一个粗糙的原型给人看；
 grilling（HITL）一次问一个问题地追问，是默认类型。这个类型名不改，虽然同名的 skill 已并入 research（ARD-M）。
 task（两种都可）是做决定前必须先完成的手工活，比如注册一个服务才能评估它的 API；它不交付终点本身。
 
@@ -70,15 +71,15 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。
-然后建地图和能说清的 brief，第二遍再连阻塞关系，因为 issue 要先有 id 才能互相引用。
+然后建地图和能说清的 brief，第二遍再连阻塞关系、写互相引用，因为 issue 要先有 id；用占位的 `#编号` 会链到不相干的 issue（ARD-N）。
 最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 `raw/research/`（ARD-M）；原来是放在临时的 `research/<name>` 分支。
 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
 
 **DSGN-H 走地图（第二种调用）。** 用户给出地图的链接或编号，brief 可给可不给；没给就取 frontier 上的第一个，先 claim（PRD-J）。
 没有打开着的 brief、路还不清楚，又没有能说清楚的内容时，再跟用户做一轮大范围的访谈（PRD-M；用户 2026-12-25 定，原 QUES-J）。
 访谈也没找出新的事，就停下问用户，和画地图第 2 步一样（这一条是 agent 照那一步补的）。
-需要时读相关 brief 的全文，调用 Notes 里点名的 skill 来解决。
-记录结果：在 issue 下评论答案，关闭它，在地图的 Decisions so far 追加一行。
+按标签写的类型来解决；类型要看标签，正文里不写（ARD-N）。需要时读相关 brief 的全文，调用 Notes 里点名的 skill。
+记录结果：在 issue 下评论答案，关闭它，在地图的 `## Decisions so far` 标题下加一行，不加在正文末尾（ARD-N）。
 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。
 
 **DSGN-I 交付审查关口。** 走地图第 4a 步：task 类 brief 产出了文件、代码或文档时，关闭前必须过审查（PRD-F）。
@@ -199,7 +200,7 @@ flowchart TD
   hdr["加上标签 feature:F 和头部块<br/>（phase、feature、last_action）；<br/>feature 目录建好之前，还要写<br/>粗略的 PRD 和背景"]
   hostL["SDD：wayfinder 建的每张地图和每个 brief<br/>还要带上 host 标签（见「SDD：host 标签」一节）"]
   c4["4. 把现在能说清的 brief 建成<br/>地图的子 issue；还说不清的<br/>留在 Not yet specified 里"]
-  wire["第二遍：连上阻塞关系；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
+  wire["第二遍：连上阻塞关系，互相引用用真实的 id；<br/>每个 research brief 都挡住一个 grilling brief；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
   native{"tracker 有原生的阻塞关系吗？"}
   nat["用它原生的依赖关系"]
   body["退一步，用正文里的约定：<br/>写一行 Blocked by: NN, NN"]
@@ -269,7 +270,7 @@ flowchart TD
   w3["3. 解决它，需要时放大细看：按需读取任何<br/>相关或已关闭 brief 的全文；<br/>调用 Notes 块里点名的 skill"]
   doubt{"你拿不准吗？"}
   grill[["用 research 的 interview 方法<br/>和 domain-modeling"]]
-  byType["按它的类型规定的方式解决<br/>（见 Brief types 一节）"]
+  byType["按 wayfinder:TYPE 标签写的类型解决<br/>（看标签，正文不写类型；<br/>见 Brief types 一节）"]
   toRecord(["转到：Work through the map：<br/>4. 记录结果"])
   left{"还有打开着的 brief 吗？"}
   halt(["停止：报告哪些 brief 被谁认领、<br/>被什么挡住；不做被认领或被挡住的 brief"])
@@ -331,7 +332,7 @@ flowchart TD
   dflt["用 Claude 默认的审查"]
   pass{"审查通过了吗？"}
   fix["修掉这些问题；再审一次"]
-  post["把答案发成一条解决评论，关闭 issue，<br/>并在 Decisions so far 里追加一行<br/>指向它的记录（SDD：resolve 操作）"]
+  post["把答案发成一条解决评论，关闭 issue，<br/>并在 Decisions so far 标题下加一行<br/>指向它的记录（SDD：resolve 操作）"]
   dir{"SDD 仓库：这是一个带方向的决策吗？"}
   sw[["它通过 spec-write 写进 decision-history、<br/>PRD 或 design；<br/>地图只放链接"]]
   to5(["转到：Work through the map：<br/>5. 更新地图"])
@@ -414,6 +415,7 @@ flowchart TD
   grill["Grilling（HITL）"]
   sub[["由一个 research 子 agent 解决，<br/>告诉它用 lookup 方法"]]
   concl["结论必须写进这个 brief 的解决评论；<br/>子 agent 写的文件<br/>只是佐证的细节"]
+  talk["它挡住的 grilling brief 解开了：<br/>在那里和人讨论查到的东西"]
   art[["做一个便宜、粗糙、具体的东西给人回应：<br/>一份提纲、一个草稿、一个桩，或者用<br/>prototype skill 做的界面或逻辑代码"]]
   link["把原型作为附件（asset）链接上"]
   conv[["对话：用 research 的 interview 方法<br/>（depth: until you agree）和<br/>domain-modeling，一次问一个问题"]]
@@ -430,7 +432,8 @@ flowchart TD
   kind -->|"默认情况"| grill
   research --> sub
   sub --> concl
-  concl --> done
+  concl --> talk
+  talk --> done
   proto --> art
   art --> link
   link --> hitl
@@ -682,7 +685,7 @@ flowchart TD
   claimG[["spec-ticket claim：加上 claimed 标签和<br/>一条 claimed-by 评论，写明分支、<br/>worktree 和时间"]]
   claimL["在这个 brief 的文件里<br/>写 Status: claimed"]
   locR{"tracker 是 local 吗？"}
-  resG[["把答案发成评论，gh issue close N，<br/>并在 Decisions so far 里追加一行要点"]]
+  resG[["把答案发成评论，gh issue close N，<br/>并在 Decisions so far 标题下加一行要点"]]
   resL["加一个 Answer 小节，<br/>并写 Status: resolved"]
   locO{"tracker 是 local 吗？"}
   oosG[["评论 out-of-scope: WHY，并用<br/>gh issue close N 按 not planned 关闭"]]
@@ -966,3 +969,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | — | 2026-12-26 | DSGN-F、DSGN-H 引用新的 PRD-M、PRD-N、PRD-O |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-C 和 Flow：前沿只看 brief，不把挂在地图下的工单当成 brief；本地地图保留先写进去的交接；DSGN-F 写明 SDD 仓库用哪个 tracker |
+| 0.3.0 | 2026-12-27 | DSGN-D、G、H 和 Flow：调研结论要和人讨论、按标签认类型、用真实 id 引用、结论写在指定标题下（ARD-N） |

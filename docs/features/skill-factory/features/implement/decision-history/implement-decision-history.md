@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-25
+last_verified: 2026-12-27
 ---
 
 # implement — 决策记录
@@ -18,6 +18,7 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-I | 2026-12-27 | 跟进原仓库：给了工单引用就先读工单、报标题；不采用「先提交再审查」 |
 | ARD-H | 2026-12-05 | 加一节 Ticket status，让 ticket 的状态跟着工作走：开工前认领，测试和审查过后标成完成，提前停下留交接 |
 | ARD-G | 2026-11-24 | 审查先用 matt-code-review，没装时退回通用的 /code-review |
 | ARD-F | 2026-11-24 | 保留 implement，TDD 一步改为转调 auto-tdd（用户决定 D5 = B） |
@@ -28,6 +29,18 @@ skill-factory 层面的旧决策在 [parent decision history](../../../decision-
 | ARD-E | 2026-08-02 | 交付前所有代码都要审查：优先用 ai-coworker 的 code review，没有就用 Claude 自带的 |
 
 ## Evidence Appendix
+
+<a id="ard-i"></a>
+
+### ARD-I
+
+**看过的版本。** mattpocock/skills 的 c00d7366。用户 2026-12-27 在会话 c6dbb676 里看过对比表后同意（「按建议改吧」）。
+
+**采用。** 先读工单、报出标题，这样做错工单时用户一眼就能看出来。
+
+**不采用。** 原仓库改成先提交、再审查、再补提交。用户要求交付前先审查（ARD-E），而且工单的「完成」要写上审查过的 commit，所以保持先审查后提交。
+
+**Depends on:** ARD-C, ARD-E
 
 <a id="ard-h"></a>
 
@@ -90,3 +103,4 @@ implement 正文原写 `/code-review`，没有点名 `matt-code-review`；2026-1
 | — | 2026-12-25 | 新增 ARD-H（ticket 状态，commit f1ceaf5）；ARD-C 末句按现状改写；ARD-E 里 wayfinder 的路径改为 `import-skills/` |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | 加 ARD-I：跟进原仓库到 c00d7366 |

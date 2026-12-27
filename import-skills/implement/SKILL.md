@@ -20,12 +20,14 @@ metadata:
   audience:
     - developers
   source_author: mattpocock
-  source_url: https://github.com/mattpocock/skills/blob/386d4ff719a7c420ad1454232d0436b01f1b8c17/skills/engineering/implement/SKILL.md
+  source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/implement/SKILL.md
 ---
 
 # implement
 
 Implement the work described by the user in the spec or tickets.
+
+When the user passes a ticket reference, fetch the ticket, and its spec if it names one, from the tracker and state its title before starting. When it is not clear which ticket is meant, ask.
 
 Spec: `docs/features/skill-factory/features/implement/design/implement-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 

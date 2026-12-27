@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # domain-modeling — 领域模型与术语表
@@ -34,7 +34,7 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 
 全部行为写在 SKILL.md 里，没有脚本。
 两个模板文件放在同一目录，SKILL.md 用相对链接引用它们（PRD-E）。
-原版正文和两个模板没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。
+原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-C，decision-history 的 ARD-B）。原仓库后来的改动只采用了两条（ARD-E）。
 
 ## Design
 
@@ -51,12 +51,14 @@ wayfinder 定方向时，需要一个能追问并记录的访谈步骤（PRD-A�
 
 **DSGN-D 收紧含糊的词。** 用户用了含糊或一词多义的说法时，提出一个精确的标准叫法（PRD-C）。
 
+**DSGN-K 泛词带上归属。** 「状态」「事件」「动作」「类型」这类泛词，在同一个 context 里会有两个意思时，前面加上它所属的概念，例如写 Message Action，不写 Action。不同 context 之间不用加（ARD-E）。
+
 **DSGN-E 用具体场景压测。** 讨论概念之间的关系时，agent 自己编边界场景，逼用户说清边界在哪里（PRD-C）。
 
 **DSGN-F 与代码对照。** 用户说某件事怎么运作时，查代码是否一致；不一致就当面指出（PRD-C）。一致时不用说什么，会话继续。
 
 **DSGN-G 当场更新 CONTEXT.md。** 术语一定下来就写，不攒着批量写（PRD-C）。
-格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。
+格式按 CONTEXT-FORMAT.md：每个术语一到两句定义，写它是什么；同义词列在 `_Avoid_` 下（PRD-E）。定义里提到另一个术语时，把它加粗（ARD-E）。
 只收本项目特有的概念，不收超时、错误类型这类通用编程概念；文件里不放实现细节。
 
 **DSGN-H ADR 少而精。** 三条同时成立才提议写 ADR（PRD-C）。
@@ -119,6 +121,7 @@ flowchart TD
   what{"对话里发生了什么？"}
   callOut[/"马上指出来：术语表把这个词定义为 X，<br/>你说的好像是 Y；<br/>到底是哪个？<br/>回答之前不改 CONTEXT.md"/]
   propose[/"提出一个准确的标准术语：<br/>你指的是这个还是那个？"/]
+  qualify["加上它所属的概念：<br/>写 Message Action，不写 Action；<br/>不同 context 之间不用加"]
   scenario["用具体场景做压力测试：编出能探到<br/>边界情况的场景，逼出概念之间<br/>准确的界线"]
   check["核对代码是不是一致"]
   contra{"有矛盾吗？"}
@@ -129,12 +132,14 @@ flowchart TD
   start --> what
   what -->|"用户用的术语和 CONTEXT.md<br/>里的说法冲突"| callOut
   what -->|"用户用了含糊<br/>或一词多义的术语"| propose
+  what -->|"一个泛词在同一个 context 里<br/>会有两个意思"| qualify
   what -->|"正在讨论领域里<br/>各概念的关系"| scenario
   what -->|"用户说明某件事<br/>是怎么运作的"| check
   what -->|"一个术语定下来了"| toContext
   what -->|"做出了一个决定"| toAdr
   callOut --> on
   propose --> on
+  qualify --> on
   scenario --> on
   check --> contra
   contra -->|"是"| surface
@@ -156,7 +161,7 @@ flowchart TD
   skip(["停止：通用的编程概念<br/>不属于 CONTEXT.md"])
   exists{"CONTEXT.md 存在吗？"}
   create["现在就创建，写进第一个术语"]
-  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么"]
+  write["当场更新 CONTEXT.md，不要攒着：<br/>写下术语和一两句定义，<br/>说明它是什么；<br/>定义里提到的别的术语加粗"]
   many{"同一个概念<br/>有多个词吗？"}
   avoid["选最好的一个，<br/>其余的列在 Avoid 下面"]
   cluster{"术语自然地分成几组了吗？"}
@@ -280,7 +285,7 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 |---|---|
 | 在本仓库按原样写 `docs/adr/`，与 spec 标准冲突 | SDD 仓库里交给 spec-write 写进 decision-history（DSGN-H、QUES-A） |
 | grill-with-docs 和 wayfinder 引用的 `/grilling` 曾找不到 | 2026-11-24 已补导，见 QUES-C |
-| 上游原版更新后，本地副本落后 | 没有同步机制；`source_url` 至少能找到原文，见 QUES-D |
+| 上游原版更新后，本地副本落后 | 每周的检查会提醒；要不要跟进由用户定（skill-builder 的 DSGN-F、QUES-D） |
 
 ## Open Questions
 
@@ -313,3 +318,4 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | DSGN-C：说法和术语表冲突时，用户回答之前不改术语表。试过：没有这一条时，小模型 7 次里有 6 次直接改了定义 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | 新增 DSGN-K：泛词带上归属；DSGN-G：定义里别的术语加粗；Flow 跟着改（ARD-E） |
