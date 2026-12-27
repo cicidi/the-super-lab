@@ -87,11 +87,11 @@ flowchart LR
 |---|---|---|---|
 | 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径、`Spec:` 一行；旁边的方法文件也查（PRD-J） |
 | 2 | `tools/git-hooks/pre-commit` | 提交时；每个克隆要先启用一次 | 同上，只查这次改到的 skill |
-| 3 | `.github/workflows/skills-check.yml` | 改到 skill 或检查脚本的 pull request，以及推送到 master | 同上，查全部 skill |
+| 3 | `.github/workflows/skills-check.yml` | 每个 pull request；推送到 master 时，改到 skill 或检查脚本才跑 | 同上，查全部 skill |
 | 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
 
 前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 DSGN-X 和 DSGN-Y。
-GitHub 上的 master 分支没有开启保护，所以“检查通过才能合并”靠约定，不是强制的。
+GitHub 上的 master 分支有保护，第 3 道不过就不能合并（[spec-checks 的 ARD-F](../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.md#ard-f)）。
 
 **DSGN-BA spec 放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
@@ -249,3 +249,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | — | 2026-12-26 | Further Notes：devil-advocate 恢复成单独的 skill（ARD-N） |
 | — | 2026-12-26 | 对照表加 PRD-W、PRD-X，PRD-G 和 PRD-M 两行按现状改；DSGN-AZ、BA、BC 写明 PRD-J、PRD-X、PRD-G（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | DSGN-AZ：master 有分支保护，检查不过不能合并 |

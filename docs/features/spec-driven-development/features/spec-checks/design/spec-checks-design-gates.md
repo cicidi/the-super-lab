@@ -80,7 +80,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 钩子是 `tools/git-hooks/` 下的文件。
 刚克隆下来的仓库里它们不生效。每个克隆要由人运行一次 `git config core.hooksPath tools/git-hooks`，三个钩子才一起打开（`README.md`）。
 别的仓库没有 `tools/git-hooks/`，由用户在那里运行一次随 plugin 安装的 `tools/enable_commit_hook.sh`，只打开 `commit-msg` 这一个钩子（[SDD 的 ARD-DU](../../../decision-history/spec-driven-development-decision-history.md#ard-du)）。
-没有任何东西检查一个克隆做没做这一步，服务器上也不重复提交时的这两项检查；所以没设这一项的克隆，提交和 push 都不经过它们（QUES-L）。
+没有任何东西检查一个克隆做没做这一步，服务器上也不重复提交时的这两项检查；所以没设这一项的克隆，提交和 push 都不经过它们；合并前的那两个检查（DSGN-V）仍然会跑。
 
 **`pre-commit` 钩子。** 它列出暂存区里新增、复制、修改或改名的文件中，匹配 `skills/*/*.md`、`import-skills/*/*.md` 或 `personal-skills/*/*.md` 的那些，再留下所在目录里有 `SKILL.md` 的。
 一个都没有时，它直接以 0 退出。
@@ -160,19 +160,22 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 
 | workflow 文件 | 什么时候开始 | 跑什么 | 失败意味着 |
 |---|---|---|---|
-| `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，以及任何 pull request，条件是改动碰了 `skills/`、`import-skills/`、`tools/`、`tests/`、`docs/features/`、`docs/INDEX.md` 或这个 workflow 文件 | 取完整的 git 历史，安装 pytest 和 PyYAML，然后运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
-| `skills-check.yml` | 同样的分支和 pull request，条件是改动碰了 `skills/`、`import-skills/`、`personal-skills/`、`README.md`、`tools/check_skills.py` 或这个 workflow 文件 | 取完整的 git 历史，安装 PyYAML，然后运行 `python3 tools/check_skills.py` | commit 或 pull request 上出现一个红的检查 |
+| `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，条件是改动碰了 `skills/`、`import-skills/`、`tools/`、`tests/`、`docs/features/`、`docs/INDEX.md` 或这个 workflow 文件；以及每个 pull request，不看改了什么 | 取完整的 git 历史，安装 pytest 和 PyYAML，然后运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
+| `skills-check.yml` | push 到同样的分支时，条件是改动碰了 `skills/`、`import-skills/`、`personal-skills/`、`README.md`、`tools/check_skills.py` 或这个 workflow 文件；以及每个 pull request，不看改了什么 | 取完整的 git 历史，安装 PyYAML，然后运行 `python3 tools/check_skills.py` | commit 或 pull request 上出现一个红的检查 |
 | `spec-site.yml` | push 到 `master`，或者手工启动 | 不升 build 号，从 markdown 重新生成网站和 reader，再运行 `validate_sdd_reader.py` 和 `check_site_reachable.py` | commit 上出现一个红的检查；它不上传也不部署，所以对已经发布的网站没有影响 |
 
 push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。
-只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。
+push 时，只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。
+pull request 不看路径，因为 `master` 要求这两个检查通过：一个没有启动的检查，GitHub 会一直等下去，那个 pull request 就永远不能合并。
 
 第三个 workflow 以前会把网站部署到 GitHub Pages。SDD 后来决定网站只部署到本机，CI 只生成和检查（[SDD 的 ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)，commit `e36934e`）；文件也从 `pages.yml` 改名为 `spec-site.yml`。
 怎么生成网站、每页都要能从首页点到，这些规则归 SDD 管（那里 impl-plan 的 IMPL-V）。
 
 红的检查会不会拦住合并，取决于仓库在 GitHub 上的分支保护设置，这些设置不存在仓库里。
-2026-12-25 用 GitHub 的 API 查询：`master` 没有分支保护（接口返回 `Branch not protected`），仓库也没有 ruleset（另一种保护规则，接口返回空列表）。
-所以按那天的设置，红的检查只是一个提示，不拦合并。这样是不是有意的，见 QUES-L。
+用户 2026-12-26 定：`master` 要有分支保护，CI 不过就不能合并（[ARD-F](../decision-history/spec-checks-decision-history.md#ard-f)）。
+设置是：`check-skills` 和 `mechanical` 两个检查必须通过，对仓库主人也一样；不要求别人审批，也不要求分支先跟上 `master`。
+这些设置下，不能直接 push 到 `master`，除非那个 commit 已经通过这两个检查。
+查现在的设置：`gh api repos/cicidi/the-super-lab/branches/master/protection`。
 
 ### DSGN-W — skill 检查脚本和仓库根目录的测试
 
@@ -207,7 +210,7 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 它是对名字、链接和路径的静态检查，不运行任何 skill。
 本 feature 的 test-plan 入口里的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（QUES-K）。
 
-仓库根目录的 `tests/` 下有六个测试文件：`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_run_judged_cases.py`、`test_compare_review_report.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
+仓库根目录的 `tests/` 下的测试文件包括：`test_ci_workflows.py`（必过的检查在每个 pull request 上都启动，ARD-F）、`test_check_skills.py`（这个检查脚本的 17 个测试）、`test_run_gold_eval_grill.py`、`test_run_judged_cases.py`、`test_compare_review_report.py`、`test_sdd_site_render.py` 和 `test_import_media.py`。
 机械闸门用 pytest 运行它们，所以 CI 也运行（QUES-C；它们留在这个目录，见 QUES-O）。
 
 ## Change Log
@@ -222,3 +225,4 @@ push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不
 | 0.5.1 | 2026-12-26 | DSGN-R、DSGN-S、DSGN-T 写明对应的 PRD-U、PRD-B、PRD-O；改掉「只检查 SDD、只跑三个测试文件、不看结论」三处过时的话 |
 | 0.6.0 | 2026-12-26 | DSGN-S：`commit-msg` 钩子多跑一次 `deps`，只警告，不拦提交（SDD 的 ARD-DO） |
 | 0.6.1 | 2026-12-26 | DSGN-W：`tests/` 下是六个测试文件；去掉会过时的测试个数 |
+| 0.7.0 | 2026-12-26 | DSGN-V：`master` 有分支保护，两个必过的检查在每个 pull request 上都跑（ARD-F）；DSGN-S 跟着改一句；DSGN-W 加上 `test_ci_workflows.py` |

@@ -2,7 +2,7 @@
 
 `iphone-purchase/` started as run 3 of the TST-C trial of 2026-12-14 (`python3 tools/run_gold_eval.py --runs 3`): it was the one run of three with no finding from any TST-B checker. A person approved that text on 2026-12-14.
 
-**Corrected on 2026-12-26**, after spec-review had found real faults in it (TST-H). A person has not approved the corrected text yet. What changed:
+**Corrected on 2026-12-26**, after spec-review had found real faults in it (TST-H). The owner approved the corrected version on 2026-12-26, on the summary of the changes below. What changed:
 
 - The return window follows one rule in all documents: buy where 14 days are possible; if no accepted channel offers that, record it and let the user decide.
 - The hard cap is one number, USD 1,200. The context pack does not explain the 1,000, and the documents say so. That the cap includes tax is marked as an assumption.

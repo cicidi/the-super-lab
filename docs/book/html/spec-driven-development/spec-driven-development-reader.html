@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 26d4d40c -->
+<!-- SDD reader · source .md · git c8bb3ee9 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2988,7 +2988,7 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-O、IMPL-V。</p>
 <p><strong>Verify:</strong> 没有链接指向已删除的摘要网页，也没有指向 wayfinder-import 的路径。</p>
 <a id="impl-i--spec-review-报告机械-must"></a><h3 id="IMPL-I">IMPL-I — spec-review 报告机械 MUST</h3>
-<p><strong>状态：</strong> 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为范例改正后还没有一次审查不报严重度 3 以上的问题</p>
+<p><strong>状态：</strong> 进行中：代码已完成（PR #57）；机械 MUST 都能找出；TST-H 还没通过，因为干净的范例上仍有误报（最近三轮 9 条里 2 条）</p>
 <p><strong>目标：</strong> spec-review 能找出机械 MUST 的违反，并给出修改建议（<a href="decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>步骤：</strong> document-standard 和 test-plan 里关于 review 的部分稳定后，修改 <code>skills/spec-review/SKILL.md</code>。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> 无。</p>
@@ -3623,6 +3623,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>IMPL-B、K、Q、Y、AE、AF、AJ、BA、BB 已完成（PR #57）</td>
 </tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-26</td>
+<td>IMPL-I 的状态按放宽后的 TST-H 改写（ARD-DW）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -3810,8 +3815,8 @@ flowchart TD
 <p>结果：通过 2026-12-16</p>
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D">TST-D — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> TST-C 的产出。<strong>通过条件：</strong> 范例通过 TST-B，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
-<p>结果：未跑：范例 2026-12-26 改过，Python 检查通过，还差人工认可</p>
-<p>改之前的版本 2026-12-14 通过，由人认可。改了什么写在范例的 <code>README.md</code> 里（按 TST-H 的发现改的）。</p>
+<p>结果：通过 2026-12-26</p>
+<p>用户 2026-12-26 看过改动概要后认可了改过的版本；改之前的版本是 2026-12-14 认可的。改了什么写在范例的 <code>README.md</code> 里（按 TST-H 的发现改的）。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E">TST-E — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 TST-C。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
 <p>结果：通过 2026-12-26</p>
@@ -3828,13 +3833,40 @@ flowchart TD
 <p>结果：通过 2026-12-26</p>
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例上没有严重度 3 及以上的问题；严重度 1、2 的问题不拿出来讨论。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话。</p>
-<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近一轮仍报了 4 个严重度 3 的问题</p>
-<p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <code>context.md</code>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 DSGN-E。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉，改完没有再审，所以还不能记为通过。每一轮都能挑出新的细节，「一个都不报」可能一直达不到；要不要放宽由用户定。审查时以范例自己的日期 2026-11-01 当作今天。</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例上报的每一条，由人或 agent 和范例、<code>context.md</code> 对照。</p>
+<p>结果：失败 2026-12-26：16 个案例都找到，但干净的范例上最近三轮的 9 条里有 2 条误报</p>
+<p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <code>context.md</code>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 DSGN-E。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
+<p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
+<table><thead><tr>
+<th>次</th>
+<th>报了几条</th>
+<th>误报</th>
+<th>误报的是什么，之后怎么改</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>2</td>
+<td>两轮都问这是示例还是真的要买，PRD 已经写明是示例；给 DSGN-E 加了「先找文档里的答案」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>说 <code>context.md</code> 不在仓库里，其实在；给 DSGN-E 加了「先按路径打开一次」</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>2</td>
+<td>说双卡没有列进子问题表，其实有一行；用 2026-12-27 才起算的版本号规则查旧的 Change Log</td>
+</tr>
+</tbody></table>
+<p>其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。范例刚由用户认可，所以没有改，记在 tracker #161。</p>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算 5 个语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 和 TST-H 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
 <p>结果：通过 2026-12-26：5/5，作为之后的对照运行</p>
-<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。</p>
+<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。 改了 DSGN-E 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。</p>
 <a id="tst-j--不同评测配置"></a><h4 id="TST-J">TST-J — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（ARD-CH）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 TST-E。</p>
 <p>结果：未跑</p>
@@ -4703,6 +4735,11 @@ flowchart TD
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 ARD-DN）</td>
 </tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-26</td>
+<td>TST-H 的通过条件放宽成「没有误报」（ARD-DW），重跑三次，仍失败；TST-I 重跑，通过；TST-D 由用户认可，通过</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -4726,6 +4763,11 @@ flowchart TD
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-DW</td>
+<td>2026-12-26</td>
+<td>spec-review 审干净的范例时，报出来的较重问题只要是真的就不算失败，误报才算</td>
+</tr>
 <tr>
 <td>ARD-DV</td>
 <td>2026-12-26</td>
@@ -5333,6 +5375,13 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-dw"></a>
+<a id="ard-dw--干净的范例上误报才算失败"></a><h4 id="ARD-DW">ARD-DW — 干净的范例上，误报才算失败</h4>
+<p><strong>原因。</strong> TST-H 原来要求审干净的范例时，一个严重度 3 以上的问题都不报。审了四轮，依次报了 11、7、5、4 个，多数是范例真有的问题。范例由模型写成，总有细节能再挑，这个条件可能一直达不到；而报出真问题正是 spec-review 该做的事。</p>
+<p><strong>规则。</strong> 严重度 3 以上的每一条都和范例原文、<code>context.md</code> 对照，条件写在 test-plan 的 TST-H。真问题记下来，不算失败；误报一条就失败。</p>
+<p><strong>代价。</strong> 是不是误报要有人或 agent 逐条对照，脚本判不了。</p>
+<p><strong>放弃的方案。</strong> 允许每轮有几个：几个误报也会混在里面放过去。一直改范例，改到一个都不报：每改一次又要用户重新认可。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-26 同意放宽成「没有误报」。跑三轮、三轮都算，是 agent 定的。</p>
 <a id="ard-dv"></a>
 <a id="ard-dv--什么算没解释的词"></a><h4 id="ARD-DV">ARD-DV — 什么算没解释的词</h4>
 <p><strong>依赖：</strong> <a href="#ard-bo">ARD-BO</a></p>
@@ -5340,7 +5389,7 @@ flowchart TD
 <p><strong>规则。</strong> 定义写在 test-plan 的 TST-V。词在文档任何地方解释过都算解释过，和 PRD-M 的说法一致；写文档时仍要在第一次出现的地方解释（document-standard 的 DSGN-E）。模型要给每个词附上原句，脚本据此去掉不算的词。</p>
 <p><strong>代价。</strong> 脚本只认几种简单的解释句式，也会认错：括号里写的不是意思，例如「回潮（月底做）」，它也当作解释过。模型每次列的词不完全一样，一遍是 0 个不保证下一遍也是 0 个。</p>
 <p><strong>放弃的方案。</strong> 允许每篇有几个没解释的词：放过的可能正好是要紧的那个。把编号和品牌名都写进术语表：表会变得很长，读者并不需要。</p>
-<p><strong>谁定的。</strong> agent 定的，用户没有确认。</p>
+<p><strong>谁定的。</strong> agent 定的，用户 2026-12-26 看过概要后同意。</p>
 <a id="ard-du"></a>
 <a id="ard-du--别的仓库直接运行安装好的脚本提交钩子由用户打开"></a><h4 id="ARD-DU">ARD-DU — 别的仓库直接运行安装好的脚本，提交钩子由用户打开</h4>
 <p><strong>原因。</strong> <a href="#ard-cp">ARD-CP</a> 定了脚本随 skill 安装、不复制，留下两件事：脚本放在安装目录的哪里，别的仓库怎么启用钩子。2026-12-25 起整个仓库作为一个 Claude Code plugin 安装（skill-factory 的 ARD-I），<code>tools/</code> 已经跟着装了。缺的只有一点：脚本把自己所在的仓库当成检查对象，在别的仓库里运行时，查的是安装目录里的文档，网站也会生成到安装目录里。</p>
@@ -5349,7 +5398,7 @@ flowchart TD
 <p>第三，只打开 <code>commit-msg</code>。<code>pre-commit</code> 查的是本仓库的 skill 文件，<code>pre-push</code> 管的是本仓库的复核结论，都不给别的仓库装。</p>
 <p><strong>代价。</strong> 写进去的钩子每次提交时去找最新装的那一版；the-super-lab 卸载以后，提交照样能过，钩子只打印一行提醒。没有装 the-super-lab 的机器，例如 CI，要先克隆本仓库才能运行这些脚本。</p>
 <p><strong>放弃的方案。</strong> 把脚本搬进某个 skill 的目录：<code>tools/</code> 已经随 plugin 安装，搬动要改所有引用它们的地方，没有好处。让别的仓库把 <code>core.hooksPath</code> 指到安装目录：那个仓库原有的钩子会全部失效；安装目录的名字带版本号，旧版本被删掉以后，git 找不到钩子也不报错。</p>
-<p><strong>出处。</strong> 用户 2026-11-27 确认了 ARD-CP；本条的三点规则是 agent 定的，用户没有逐条确认。</p>
+<p><strong>出处。</strong> 用户 2026-11-27 确认了 ARD-CP；本条的三点规则是 agent 定的，用户 2026-12-26 看过概要后同意。</p>
 <a id="ard-do"></a>
 <a id="ard-do--决定写明依赖被依赖的变了就点名"></a><h4 id="ARD-DO">ARD-DO — 决定写明依赖，被依赖的变了就点名</h4>
 <p><strong>依赖：</strong> <a href="#ard-bn">ARD-BN</a>、<a href="#ard-cq">ARD-CQ</a>、<a href="#ard-cr">ARD-CR</a></p>
@@ -5357,7 +5406,7 @@ flowchart TD
 <p><strong>规则。</strong> 见 document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-j--decision-history-怎么写">DSGN-J</a>。漏写依赖、没有处理结果，都只是提醒（NICE，<a href="#ard-bn">ARD-BN</a>）。提交时由 <a href="#ard-cq">ARD-CQ</a> 的那个 <code>commit-msg</code> 钩子打印警告，提交照常通过。</p>
 <p><strong>代价。</strong> 依赖靠写的人填，漏写的依赖提醒不到。「改过」按文字比较，改一个错字也会点名。改过的决定只在提交它的那一次提醒，提交以后就不再提醒；被划掉的决定一直提醒，直到记下处理结果。</p>
 <p><strong>放弃的方案。</strong> 拦住提交：处理结果常常要先问人，拦住会逼写的人随便填一个。给所有旧决定补依赖：旧决定有一百多条，补的时候只能猜。只看被划掉的决定：只改一两句的旧决定不划掉（<a href="#ard-cr">ARD-CR</a>），那样的改动也会动到别的决定的前提。</p>
-<p><strong>谁定的。</strong> 要求是所有者提的。「只提醒，不拦提交」「只管新决定」「跨 feature 的依赖也算」、哪一天起算新决定，以及「依赖复核」一行的写法，是 agent 定的，所有者还没有逐条确认。所有者还要一张决策树图，这次没做，见 PRD 的 Out of Scope。</p>
+<p><strong>谁定的。</strong> 要求是所有者提的。「只提醒，不拦提交」「只管新决定」「跨 feature 的依赖也算」、哪一天起算新决定，以及「依赖复核」一行的写法，是 agent 定的，用户 2026-12-26 看过概要后同意。所有者还要一张决策树图，这次没做，见 PRD 的 Out of Scope。</p>
 <a id="ard-dn"></a>
 <a id="ard-dn--三段版本号一律叫-spec"></a><h4 id="ARD-DN">ARD-DN — 三段版本号；一律叫 spec</h4>
 <p><strong>依赖：</strong> <a href="#ard-ck">ARD-CK</a></p>
@@ -5365,7 +5414,7 @@ flowchart TD
 <p><strong>规则。</strong> 升号规则见 document-standard 的 DSGN-E 的「版本号」，意思取自语义化版本的规范（semver.org）。这个号和 frontmatter 的 <code>version</code> 无关：parent PRD 的那个 <code>version</code> 是 skill 的版本，由 build 脚本自动加 1（<a href="#ard-ck">ARD-CK</a>）。不用 spec 的中文译名，由检查脚本 <code>wording</code> 查，只查 the-super-lab 自己。</p>
 <p><strong>代价。</strong> 2026-12-26 那时，132 篇文档里只有 11 篇有 Version 列，所以用脚本一次给其余的都加了这一列：旧的行写「—」，末尾加一行 <code>0.1.0</code>（已定稿的加 <code>1.0.0</code>）。用词检查不看场合：在本仓库里写商品参数时也不能用那个词，改写成「参数」。别的仓库可能真的在写商品参数，所以不查。</p>
 <p><strong>放弃的方案。</strong> 一个 feature 的几篇文档共用一个号：改一篇，其他几篇也跟着升，看不出改的是哪一篇。把旧的两段号改写成三段：Change Log 只追加，不改旧行。唯一的例外是 2026-12-26 统一用词的那次提交：它把旧行里的中文译名也换成了 spec，意思没变。</p>
-<p><strong>谁定的。</strong> 要求是所有者提的，升号规则是工单里写着「待所有者确认」的草案。一篇文档一个号、旧号当作 <code>X.Y.0</code>、定稿时记 <code>1.0.0</code>、给没有这一列的 Change Log 一次加齐、从哪一天起查、用词只查本仓库、旧行也统一用词，是 agent 按工单的建议定的，所有者还没有逐条确认。</p>
+<p><strong>谁定的。</strong> 要求是所有者提的，升号规则是工单里写着「待所有者确认」的草案。一篇文档一个号、旧号当作 <code>X.Y.0</code>、定稿时记 <code>1.0.0</code>、给没有这一列的 Change Log 一次加齐、从哪一天起查、用词只查本仓库、旧行也统一用词，是 agent 按工单的建议定的，用户 2026-12-26 看过概要后同意。</p>
 <a id="ard-dm"></a>
 <a id="ard-dm--左侧目录默认全部收起"></a><h4 id="ARD-DM">ARD-DM — 左侧目录默认全部收起</h4>
 <p><strong>原因。</strong> 用户 2026-12-26 在会话 fc763524 里要求：「HTML 的那些 spec 默认全部都是collapsed 的，不要 expand」。原来每一层都展开，文档多的 feature 一打开就是很长的一列。</p>
@@ -6359,6 +6408,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>1.0.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 ARD-DN）</td>
+</tr>
+<tr>
+<td>1.1.0</td>
+<td>2026-12-26</td>
+<td>新增 ARD-DW（干净的范例上误报才算失败）；ARD-DN、ARD-DO、ARD-DU、ARD-DV 记下用户已同意</td>
 </tr>
 </tbody></table>
 </div>

@@ -152,7 +152,7 @@
 <tr>
 <td id="QUES-L"><a id="ques-l"></a><a class="id-ref" href="#QUES-L">QUES-L</a></td>
 <td>2026-12-25 用 GitHub 的 API 查到 <code>master</code> 没有分支保护，仓库也没有 ruleset，所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？</td>
-<td>现状已查到（闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-V">DSGN-V</a>）；是不是有意的：UNKNOWN，要问 cicidi。留着：开分支保护要用仓库主人的账号改 GitHub 设置</td>
+<td>已定（用户 2026-12-26）：加上保护，CI 不过就不能合并（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>，闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-V">DSGN-V</a>）。钩子仍由每个克隆自己打开：git 不会替克隆打开钩子，合并前有 CI 再查一遍（后一句是 agent 定的）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -231,6 +231,11 @@
 <td>0.7.2</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#QUES-I">QUES-I</a>：四种有坑的输入现在有工具（评测分篇的 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-Y">DSGN-Y</a>，agent 定）；目录加上 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-Y">DSGN-Y</a></td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#QUES-L">QUES-L</a> 已定：<code>master</code> 加分支保护（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

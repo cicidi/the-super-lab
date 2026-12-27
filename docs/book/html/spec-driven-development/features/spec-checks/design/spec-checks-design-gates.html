@@ -167,7 +167,7 @@
 <li><code>verify_sdd_tools_manifest.py</code> 确认的是「列出来的工具都存在」，不是「每个工具都列出来了」。2026-12-25 它打印 <code>ok: 28 tools from README-SDD + harness entrypoints</code>（harness 在这里指跑测试的外壳脚本）；<code>tools/</code> 下另有 11 个 Python 文件不在索引里：<code>build_sdd_site.py</code>、<code>build_version.py</code>、<code>check_skills.py</code>、<code>check_spec_ticket_fixture.py</code>、<code>claude_cli.py</code>、<code>judge_claude.py</code>、<code>render_eval_report.py</code>、<code>run_gold_eval.py</code>、<code>score_eval.py</code>、<code>score_run.py</code> 和 <code>verify_gates.py</code>。索引的开头说明了其中几个是有意不列的，因为列进去就会进判分的语料。</li>
 </ul>
 <a id="dsgn-s--提交时的两个钩子"></a><h4 id="DSGN-S"><a id="dsgn-s"></a><a class="id-ref" href="#DSGN-S">DSGN-S</a> — 提交时的两个钩子</h4>
-<p>钩子是 <code>tools/git-hooks/</code> 下的文件。 刚克隆下来的仓库里它们不生效。每个克隆要由人运行一次 <code>git config core.hooksPath tools/git-hooks</code>，三个钩子才一起打开（<a href="../../../../../../../README.md"><code>README.md</code></a>）。 别的仓库没有 <code>tools/git-hooks/</code>，由用户在那里运行一次随 plugin 安装的 <a href="../../../../../../../tools/enable_commit_hook.sh"><code>tools/enable_commit_hook.sh</code></a>，只打开 <code>commit-msg</code> 这一个钩子（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。 没有任何东西检查一个克隆做没做这一步，服务器上也不重复提交时的这两项检查；所以没设这一项的克隆，提交和 push 都不经过它们（<a class="id-ref" href="spec-checks-design.html#QUES-L">QUES-L</a>）。</p>
+<p>钩子是 <code>tools/git-hooks/</code> 下的文件。 刚克隆下来的仓库里它们不生效。每个克隆要由人运行一次 <code>git config core.hooksPath tools/git-hooks</code>，三个钩子才一起打开（<a href="../../../../../../../README.md"><code>README.md</code></a>）。 别的仓库没有 <code>tools/git-hooks/</code>，由用户在那里运行一次随 plugin 安装的 <a href="../../../../../../../tools/enable_commit_hook.sh"><code>tools/enable_commit_hook.sh</code></a>，只打开 <code>commit-msg</code> 这一个钩子（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。 没有任何东西检查一个克隆做没做这一步，服务器上也不重复提交时的这两项检查；所以没设这一项的克隆，提交和 push 都不经过它们；合并前的那两个检查（<a class="id-ref" href="#DSGN-V">DSGN-V</a>）仍然会跑。</p>
 <p><strong><code>pre-commit</code> 钩子。</strong> 它列出暂存区里新增、复制、修改或改名的文件中，匹配 <code>skills/*/*.md</code>、<code>import-skills/*/*.md</code> 或 <code>personal-skills/*/*.md</code> 的那些，再留下所在目录里有 <code>SKILL.md</code> 的。 一个都没有时，它直接以 0 退出。 否则它对这些目录运行 skill 检查脚本（<a class="id-ref" href="#DSGN-W">DSGN-W</a>）；脚本报出问题时，钩子打印 <code>check_skills found problems in a staged skill file (bypass once: git commit --no-verify)</code>，拦下这次提交。 它执行的规则属于 skill-factory 的子 feature skill-builder（那里的 <a href="../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-l">ARD-L</a> 和 <a href="../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-m">ARD-M</a>）。</p>
 <p><strong><code>commit-msg</code> 钩子。</strong> 它对提交说明文件运行三次和自己装在一起的 <a href="../../../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a>，依次是 <code>tracker</code>、<code>review</code> 和 <code>deps</code>。 第一次失败了它也照样跑后面的，前两次里有一次失败就拦下提交；<code>deps</code> 只打印警告，从不拦。 哪些提交要查、两行必须写什么、谁可以绕过钩子，是 SDD 的规则：<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a> 的 PIPE-A-D，决定 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a> 和 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-de">ARD-DE</a>，以及 SDD 的 test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>。 一句话概括：提交里有 <code>docs/features/</code> 下的 spec 文档时，提交说明要有 <code>Tracker:</code> 一行，写这件工作属于 tracker（记工单和进度的地方）里的哪一条；还要有 <code>Spec-Review:</code> 一行，写审查报告的路径或者 <code>skipped by user</code>；报告要在本仓库的 <code>raw/review/</code> 目录下，指到仓库外的不接受。只改任务状态和测试结果的提交不用第二行。 <code>deps</code> 在暂存区里有 decision-history 时，点名那些依赖了变过的决定、又没有记处理结果的决定（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-do">SDD 的 ARD-DO</a>，规则在 document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>）。它比较的是暂存区和 <code>HEAD</code>，不是磁盘上的文件。 本条只补上这个工具的运行约定：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -233,13 +233,13 @@
 </tr></thead><tbody>
 <tr>
 <td><code>sdd-mechanical.yml</code></td>
-<td>push 到 <code>main</code>、<code>master</code> 或 <code>refactor/</code> 下的分支时，以及任何 pull request，条件是改动碰了 <code>skills/</code>、<code>import-skills/</code>、<code>tools/</code>、<code>tests/</code>、<code>docs/features/</code>、<a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 或这个 workflow 文件</td>
+<td>push 到 <code>main</code>、<code>master</code> 或 <code>refactor/</code> 下的分支时，条件是改动碰了 <code>skills/</code>、<code>import-skills/</code>、<code>tools/</code>、<code>tests/</code>、<code>docs/features/</code>、<a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 或这个 workflow 文件；以及每个 pull request，不看改了什么</td>
 <td>取完整的 git 历史，安装 pytest 和 PyYAML，然后运行 <code>./tools/run_sdd_mechanical.sh</code></td>
 <td>commit 或 pull request 上出现一个红的检查</td>
 </tr>
 <tr>
 <td><code>skills-check.yml</code></td>
-<td>同样的分支和 pull request，条件是改动碰了 <code>skills/</code>、<code>import-skills/</code>、<code>personal-skills/</code>、<a href="../../../../../../../README.md"><code>README.md</code></a>、<a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 或这个 workflow 文件</td>
+<td>push 到同样的分支时，条件是改动碰了 <code>skills/</code>、<code>import-skills/</code>、<code>personal-skills/</code>、<a href="../../../../../../../README.md"><code>README.md</code></a>、<a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 或这个 workflow 文件；以及每个 pull request，不看改了什么</td>
 <td>取完整的 git 历史，安装 PyYAML，然后运行 <code>python3 tools/check_skills.py</code></td>
 <td>commit 或 pull request 上出现一个红的检查</td>
 </tr>
@@ -250,9 +250,9 @@
 <td>commit 上出现一个红的检查；它不上传也不部署，所以对已经发布的网站没有影响</td>
 </tr>
 </tbody></table></div>
-<p>push 到不在 <code>refactor/</code> 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。 只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。</p>
+<p>push 到不在 <code>refactor/</code> 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。 push 时，只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。 pull request 不看路径，因为 <code>master</code> 要求这两个检查通过：一个没有启动的检查，GitHub 会一直等下去，那个 pull request 就永远不能合并。</p>
 <p>第三个 workflow 以前会把网站部署到 GitHub Pages。SDD 后来决定网站只部署到本机，CI 只生成和检查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-da">SDD 的 ARD-DA</a>，commit <code>e36934e</code>）；文件也从 <code>pages.yml</code> 改名为 <code>spec-site.yml</code>。 怎么生成网站、每页都要能从首页点到，这些规则归 SDD 管（那里 impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-V">IMPL-V</a>）。</p>
-<p>红的检查会不会拦住合并，取决于仓库在 GitHub 上的分支保护设置，这些设置不存在仓库里。 2026-12-25 用 GitHub 的 API 查询：<code>master</code> 没有分支保护（接口返回 <code>Branch not protected</code>），仓库也没有 ruleset（另一种保护规则，接口返回空列表）。 所以按那天的设置，红的检查只是一个提示，不拦合并。这样是不是有意的，见 <a class="id-ref" href="spec-checks-design.html#QUES-L">QUES-L</a>。</p>
+<p>红的检查会不会拦住合并，取决于仓库在 GitHub 上的分支保护设置，这些设置不存在仓库里。 用户 2026-12-26 定：<code>master</code> 要有分支保护，CI 不过就不能合并（<a href="../decision-history/spec-checks-decision-history.html#ard-f">ARD-F</a>）。 设置是：<code>check-skills</code> 和 <code>mechanical</code> 两个检查必须通过，对仓库主人也一样；不要求别人审批，也不要求分支先跟上 <code>master</code>。 这些设置下，不能直接 push 到 <code>master</code>，除非那个 commit 已经通过这两个检查。 查现在的设置：<code>gh api repos/cicidi/the-super-lab/branches/master/protection</code>。</p>
 <a id="dsgn-w--skill-检查脚本和仓库根目录的测试"></a><h4 id="DSGN-W"><a id="dsgn-w"></a><a class="id-ref" href="#DSGN-W">DSGN-W</a> — skill 检查脚本和仓库根目录的测试</h4>
 <p><a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查 skill 文件的格式。 查什么由别的 feature 规定：skill-factory 的子 feature skill-builder（那里的 <a href="../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-k">ARD-K</a>、<a href="../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-m">ARD-M</a> 和 <a href="../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.html#ard-n">ARD-N</a>），以及 skill-factory 自己的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-I">ARD-I</a>（插件里的路径）和 <a href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ard-j">ARD-J</a>（<code>Spec:</code> 一行）。 按 commit <code>660a6b1</code>，脚本开头的说明和代码里一共有这些检查项：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -331,7 +331,7 @@
 </tr>
 </tbody></table></div>
 <p>它是对名字、链接和路径的静态检查，不运行任何 skill。 本 feature 的 test-plan 入口里的 <a class="id-ref" href="../test-plan/spec-checks-test-plan.html#TST-C">TST-C</a>，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，不在本 feature 做（<a class="id-ref" href="spec-checks-design.html#QUES-K">QUES-K</a>）。</p>
-<p>仓库根目录的 <code>tests/</code> 下有六个测试文件：<code>test_check_skills.py</code>（这个检查脚本的 17 个测试）、<code>test_run_gold_eval_grill.py</code>、<code>test_run_judged_cases.py</code>、<code>test_compare_review_report.py</code>、<code>test_sdd_site_render.py</code> 和 <code>test_import_media.py</code>。 机械闸门用 pytest 运行它们，所以 CI 也运行（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>；它们留在这个目录，见 <a class="id-ref" href="spec-checks-design.html#QUES-O">QUES-O</a>）。</p>
+<p>仓库根目录的 <code>tests/</code> 下的测试文件包括：<code>test_ci_workflows.py</code>（必过的检查在每个 pull request 上都启动，<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）、<code>test_check_skills.py</code>（这个检查脚本的 17 个测试）、<code>test_run_gold_eval_grill.py</code>、<code>test_run_judged_cases.py</code>、<code>test_compare_review_report.py</code>、<code>test_sdd_site_render.py</code> 和 <code>test_import_media.py</code>。 机械闸门用 pytest 运行它们，所以 CI 也运行（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>；它们留在这个目录，见 <a class="id-ref" href="spec-checks-design.html#QUES-O">QUES-O</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -377,6 +377,11 @@
 <td>0.6.1</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-W">DSGN-W</a>：<code>tests/</code> 下是六个测试文件；去掉会过时的测试个数</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-V">DSGN-V</a>：<code>master</code> 有分支保护，两个必过的检查在每个 pull request 上都跑（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）；<a class="id-ref" href="#DSGN-S">DSGN-S</a> 跟着改一句；<a class="id-ref" href="#DSGN-W">DSGN-W</a> 加上 <code>test_ci_workflows.py</code></td>
 </tr>
 </tbody></table></div>
       </div>

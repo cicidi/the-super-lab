@@ -67,12 +67,12 @@
 </tr></thead><tbody>
 <tr>
 <td><code>skills-check.yml</code></td>
-<td>改到 skill 或检查脚本的 pull request，以及推送到 master</td>
+<td>每个 pull request；推送到 master 时，改到 skill 或检查脚本才跑</td>
 <td>对全部 skill 跑 <code>check_skills.py</code></td>
 </tr>
 <tr>
 <td><code>sdd-mechanical.yml</code></td>
-<td>改到 skill、工具或 spec 文档的 pull request，以及推送到 master</td>
+<td>每个 pull request；推送到 master 时，改到 skill、工具或 spec 文档才跑</td>
 <td>跑 <a href="../../../../../tools/run_sdd_mechanical.sh"><code>tools/run_sdd_mechanical.sh</code></a>，查 spec 文档和 <code>spec-*</code> 系列 skill</td>
 </tr>
 <tr>
@@ -258,6 +258,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#DSGN-X">DSGN-X</a>：前两个工作流在每个 pull request 上都跑（spec-checks 的 <a class="id-ref" href="../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

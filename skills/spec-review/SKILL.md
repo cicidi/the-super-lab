@@ -133,7 +133,7 @@ Rate every finding on a 5-point scale:
 | 2 — Minor | Nice-to-have, stylistic preference | Skip |
 | 1 — Nitpick | Typo, formatting, wording preference | Skip |
 
-A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding.
+A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
 
 ### Choose Intensity
 

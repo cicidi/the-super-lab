@@ -36,6 +36,8 @@ last_verified: 2026-12-25
 | TST-I | PRD-E | 扫描到的每一条 MUST 规则都在清单里 | `test_tst_a_registry.py` 的 `test_registry_holds_every_scanned_rule` 和 `test_every_part_of_the_two_designs_is_scanned` | 通过 2026-12-26 |
 | TST-J | PRD-G | 问题个数和基线不一样，多了少了都失败 | `tools/tst_g_real_tree.py`。它没有单元测试；失败的路径手工做：在临时副本里把基线改成别的数字，工具应当以 1 退出 | 通过 2026-12-25 |
 | TST-K | PRD-H | CI 的 workflow 运行闸门脚本，不另加自己的检查 | 没有测试；读 `.github/workflows/sdd-mechanical.yml` | 通过 2026-12-25 |
+| TST-AQ | PRD-I | 两个必过的检查在每个 pull request 上都会启动，检查的名字和分支保护里写的一样 | `tests/test_ci_workflows.py` | 通过 2026-12-26 |
+| TST-AR | PRD-I | `master` 的分支保护开着：要求 `check-skills` 和 `mechanical`，对仓库主人也生效 | 手工：`gh api repos/cicidi/the-super-lab/branches/master/protection` | 未跑：要等去掉路径条件的 workflow 合并以后才能打开 |
 | TST-L | PRD-I、PRD-B | 改了 spec 文档却没有 `Tracker:` 一行或 `Spec-Review:` 一行的提交被拦下；不含 spec 文档的提交通过；只改任务状态和测试结果的提交不用第二行；报告路径指到仓库外的也被拦下。这是 SDD 的 TST-AE | `test_commit_gates.py`，例如 `test_spec_doc_without_tracker_line_is_stopped`、`test_spec_doc_without_review_line_is_stopped`、`test_commit_without_spec_docs_passes_both_gates`、`test_marks_alone_need_a_tracker_line_and_no_review`、`test_review_line_that_names_no_review_report_is_stopped` | 通过 2026-12-26 |
 | TST-M | PRD-I | 暂存了格式不对的 skill 文件的提交，被 `pre-commit` 钩子拦下 | 钩子没有测试，要在一次性的克隆里手工试。检查脚本自己的用例在 skill-factory 的 test-plan 里（那里的 TST-A 到 TST-C） | 未跑 |
 | TST-N | PRD-I、PRD-K | 从 linked worktree 启动的 `pre-push` 钩子和测试，不作用到真的仓库上 | `test_commit_gates.py` 的 `test_pre_push_does_not_pass_git_dir_on` 和 `test_the_tests_leave_alone_the_repository_git_dir_points_at` | 通过 2026-12-25 |
@@ -85,7 +87,7 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | PRD-E | TST-H、TST-I |
 | PRD-G | TST-J |
 | PRD-H | TST-K、TST-V |
-| PRD-I | TST-L、TST-M、TST-N、TST-O |
+| PRD-I | TST-L、TST-M、TST-N、TST-O、TST-AQ、TST-AR |
 | PRD-J | TST-Q、TST-R、TST-AI、TST-AM、TST-AN、TST-AO |
 | PRD-K | TST-N、TST-O、TST-P |
 | PRD-L | TST-S、TST-AM |
@@ -115,3 +117,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.7.0 | 2026-12-26 | 新增 TST-AN：可读性运行怎么去掉不算的词；TST-X 解释严格模式 |
 | 0.8.0 | 2026-12-26 | 新增 TST-AO；TST-G 改为 17 个案例并重跑（SDD 的 IMPL-Y、IMPL-K） |
 | 0.9.0 | 2026-12-26 | 新增 TST-AP：检查另一个仓库 |
+| 0.10.0 | 2026-12-26 | 新增 TST-AQ、TST-AR：必过的检查和分支保护（ARD-F） |
