@@ -40,6 +40,20 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill-builder/
 
 ## Process
 
+### Where to work
+
+Every subcommand works in a checkout of the-super-lab: a git repository with
+`CONVENTIONS.md` and `skills/skill-builder/` in it. The paths below start at its
+root. Take the first that is one:
+
+1. The repository of the current folder
+2. `local_path` of `the-super-lab` in `~/.coworker/project.yaml`
+3. The folder the user names when asked. Without one, save nothing and say so
+
+Never save into another project the user is working in, nor into an installed copy
+under `~/.claude/plugins/` or `~/.coworker/src/`: the next update throws it away.
+Name the full path of every saved file in the report.
+
 ### No subcommand given
 
 List current skills and ask what the user wants to do.

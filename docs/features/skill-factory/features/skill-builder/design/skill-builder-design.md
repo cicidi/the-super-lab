@@ -63,6 +63,10 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 **DSGN-D list。** 在 the-super-lab 的检出里列出三个目录下的 `SKILL.md`，显示每个 skill 的名字、目录和描述。
 原来运行 `coworker skill list`，但它只列 walter-worker 自己的 skill，本仓库的一个也没有。
 
+**DSGN-E 在哪里动手。** 四个子命令都在 the-super-lab 的检出里做，写文件的路径从它的根目录算起。
+当前文件夹在检出里就用它；不在，就用项目目录 `~/.coworker/project.yaml` 里 the-super-lab 的 `local_path`；再没有就问用户。
+不写进用户手上的别的项目，也不写进安装好的副本（`~/.claude/plugins/`、`~/.coworker/src/`）：下次更新会把写进去的东西丢掉（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies）。报告里写明存到了哪里。
+
 ## Flow
 
 本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/skill-builder/SKILL.md` 画成（2026-12-25 改成先改 spec 以后的版本）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
@@ -75,6 +79,13 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：调用这个 skill"])
+  inLab{"当前文件夹在<br/>the-super-lab 的检出里吗？"}
+  here["就在这个检出里做"]
+  listed{"项目目录里有它的 local_path，<br/>而且那里是一个检出吗？"}
+  there["到那个检出里做"]
+  askLab[/"问用户检出在哪里"/]
+  gave{"用户给了一个检出吗？"}
+  noLab(["结束：没有检出，<br/>什么都不存"])
   which{"带了哪个子命令？"}
   listNow["列出现有的 skill"]
   askWhat[/"问用户想做什么"/]
@@ -83,7 +94,16 @@ flowchart TD
   toImport(["转到：import"])
   toList(["转到：list"])
   picked(["结束：按用户选的继续"])
-  start --> which
+  start --> inLab
+  inLab -->|"在"| here
+  inLab -->|"不在"| listed
+  listed -->|"是"| there
+  listed -->|"否"| askLab
+  askLab --> gave
+  gave -->|"给了"| there
+  gave -->|"没有"| noLab
+  here --> which
+  there --> which
   which -->|"没有带"| listNow
   which -->|"create NAME"| toCreate
   which -->|"edit NAME"| toEdit
@@ -354,3 +374,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | — | 2026-12-26 | DSGN-C 引用新的 PRD-K、PRD-L |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-A 和 create 的图：Flow 一节按 CONVENTIONS.md 写，不再要求每个 skill 都画图（SDD 的 ARD-DY） |
+| 0.3.0 | 2026-12-26 | 新增 DSGN-E，分流图跟着改：在 the-super-lab 的检出里动手，不写进别的项目或安装好的副本 |
