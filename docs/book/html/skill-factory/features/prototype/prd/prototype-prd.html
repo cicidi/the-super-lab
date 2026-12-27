@@ -34,7 +34,7 @@
         <h2 id="prototype--需求">prototype — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>prototype</code> 这个 skill 的需求。 实现见 <a href="../design/prototype-design.html">design</a>。 决策的来由见 <a href="../decision-history/prototype-decision-history.html">decision-history</a>。 Claude Code 会话原文没有保留；下文引用 <code>~/.claude/history.jsonl</code> 里用户输入的会话 id 前缀和时间。</p>
 <h3 id="overview">Overview</h3>
-<p>prototype（原型）指为回答一个设计问题而写的代码，用完就扔。 <code>prototype</code> 让 agent 按问题的类型，做一个终端小程序或几种 UI 变体给用户看。 这个 skill 来自 Matt Pocock 的 mattpocock/skills，于 2026-08-02 导入（commit 78242fa）。 需求起点是同日的会话 d8d2da7f：用户在学习 wayfinder，问&quot;what about prototype?&quot;（12:12）。 wayfinder 是一个规划 skill，把大任务拆成多张 brief（待解决的问题卡片）；prototype 负责其中一类 brief。</p>
+<p>prototype（原型）指为回答一个设计问题而写的代码，用完就扔。 <code>prototype</code> 让 agent 按问题的类型，做一个能点的网页（或终端小程序），或几种 UI 变体给用户看。 这个 skill 来自 Matt Pocock 的 mattpocock/skills，于 2026-08-02 导入（commit 78242fa）。 需求起点是同日的会话 d8d2da7f：用户在学习 wayfinder，问&quot;what about prototype?&quot;（12:12）。 wayfinder 是一个规划 skill，把大任务拆成多张 brief（待解决的问题卡片）；prototype 负责其中一类 brief。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：给 wayfinder 的 prototype 类 brief 提供一个能用的实现（d8d2da7f，2026-08-02 17:22 第 6 条）。 目标二：沿用原作者的做法，并注明出处（同一会话 17:22 第 1 条、17:27 第 4 条）。 成功指标：UNKNOWN。对话和提交里都没有可量化的指标。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -74,6 +74,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Overview 跟上 <a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-G">ARD-G</a>：逻辑原型默认做网页</td>
 </tr>
 </tbody></table></div>
       </div>

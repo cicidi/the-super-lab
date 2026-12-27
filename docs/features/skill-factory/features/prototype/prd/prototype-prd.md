@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # prototype — 需求
@@ -17,7 +17,7 @@ Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` �
 ## Overview
 
 prototype（原型）指为回答一个设计问题而写的代码，用完就扔。
-`prototype` 让 agent 按问题的类型，做一个终端小程序或几种 UI 变体给用户看。
+`prototype` 让 agent 按问题的类型，做一个能点的网页（或终端小程序），或几种 UI 变体给用户看。
 这个 skill 来自 Matt Pocock 的 mattpocock/skills，于 2026-08-02 导入（commit 78242fa）。
 需求起点是同日的会话 d8d2da7f：用户在学习 wayfinder，问"what about prototype?"（12:12）。
 wayfinder 是一个规划 skill，把大任务拆成多张 brief（待解决的问题卡片）；prototype 负责其中一类 brief。
@@ -73,3 +73,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 prototype 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Overview 跟上 ARD-G：逻辑原型默认做网页 |

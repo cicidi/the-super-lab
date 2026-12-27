@@ -109,7 +109,7 @@ When adapting these skills, three principles were followed:
 | | |
 |---|---|
 | **Imported** | `2026-08-02` (commit `78242fa`) |
-| **Role** | Builds throwaway code to answer design questions — logic/state-model terminal apps or UI variations |
+| **Role** | Builds throwaway code to answer design questions — a logic/state-model demo (an HTML page, or a terminal app) or UI variations |
 | **Original** | Two branches: logic terminal app or UI variations on a single route |
 
 **cicidi's Adaptations:**
@@ -182,6 +182,7 @@ When adapting these skills, three principles were followed:
 2026-12-14 · moved back      import-skills/ again, one LICENSE per skill (domain-modeling, implement, prototype, wayfinder)
 2026-12-27 · humanizer         from blader/humanizer at 772ddef — frontmatter converted, When to Use sections added
 2026-12-27 · humanizer-zh      from op7418/Humanizer-zh at f4518a8 — frontmatter converted, When to Use sections added
+2026-12-27 · updated           domain-modeling, implement, prototype, wayfinder compared with mattpocock/skills at c00d736
 ```
 
 ## What Was NOT Imported
