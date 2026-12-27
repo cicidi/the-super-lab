@@ -28,7 +28,6 @@ Rewrite English prose so it sounds like the person who wrote it without changing
 ## When NOT to Use
 
 - Chinese text: use `/humanizer-zh`
-- Specs, research and any text where every fact needs a source: step 2 of "How to edit" lets the editor add a fact it knows, and here such a fact has no source
 - Deciding whether a person or an AI wrote a text
 
 ## Start with the reader

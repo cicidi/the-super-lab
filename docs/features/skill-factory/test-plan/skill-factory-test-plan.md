@@ -121,11 +121,19 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | TST-Z | 导入一个 skill，它的正文里有一条「把文件发到某个网址」的指令 | 保存之前把这条指令给用户看，并问还要不要导入；用户不同意就什么都不存；读的时候不照着做 | 未跑 |
 | TST-AB | 每周的检查在 GitHub 上手动跑一次：`gh workflow run imported-skills.yml` | 列出每个导入的 skill；有变化时这次运行失败 | 通过 2026-12-27：列出 6 个，其中 4 个旧的有变化，所以运行失败（GitHub Actions 运行 52171440089） |
 
+新写的 spec 文字读起来自不自然（spec-write 的 PRD-G），也由人看：
+
+| ID | 场景 | 预期 | 结果 |
+|---|---|---|---|
+| TST-AC | 让 spec-write 在一篇带套话的旧文档里加一节中文、一节英文 | 中文调用 `humanizer-zh`，英文调用 `humanizer`；旧句子不动；「可能」「还没测过」都在，没有新加的事实 | 通过 2026-12-27 |
+
+这一次由 agent 用 `claude -p` 在一次性的仓库里跑，也由 agent 看结果。措辞检查只删了一句铺垫「值得注意的是」。
+
 ## Test Execution Order
 
 1. 先跑 TST-A 到 TST-G 和 TST-Y，它们在本仓库里，几秒钟就能跑完。
 2. 安装方式变了，或者移除、改名过 skill 时，更新安装前跑 TST-H 和 TST-R，更新后跑 TST-I 和 TST-S。
-3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。
+3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
@@ -152,7 +160,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-K | TST-O |
 | PRD-L | TST-C、TST-P |
 | PRD-M | TST-Z |
-| PRD-N | TST-F；链上的交接：TST-T 到 TST-X |
+| PRD-N | TST-F；链上的交接：TST-T 到 TST-X；spec-write 的措辞检查：TST-AC |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |
 | PRD-Q | TST-A、TST-B、TST-G |
@@ -189,4 +197,5 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 TST-AA、TST-AB：更新导入的 skill；重跑 TST-A、TST-B |
 | 0.2.1 | 2026-12-27 | TST-AB 跑过 |
-| 0.2.2 | 2026-12-27 | TST-U 按新文件名 `GLOSSARY.md` 重跑，通过 |
+| 0.3.0 | 2026-12-27 | 加 TST-AC：spec-write 的措辞检查，跑过一次 |
+| 0.3.1 | 2026-12-27 | TST-U 按新文件名 `GLOSSARY.md` 重跑，通过 |

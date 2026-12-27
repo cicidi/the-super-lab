@@ -4,7 +4,7 @@ type: decision-history
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-26
+last_verified: 2026-12-27
 ---
 
 # spec-write — 决策记录
@@ -16,9 +16,25 @@ last_verified: 2026-12-26
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-B | 2026-12-27 | 新写的 spec 文字要过一遍 humanizer：中文用 `humanizer-zh`，英文用 `humanizer` |
 | ARD-A | 2026-12-26 | `spec-write` 的 spec 单独成篇，放在 skill-factory 下；SDD 的 skill 契约只留链接 |
 
 ## Evidence Appendix
+
+<a id="ard-b"></a>
+
+### ARD-B
+
+**原因。** 用户先在一篇文档的副本上试过 `humanizer-zh`，2026-12-27 决定两个都要（会话 c6dbb676）：「huamnizer -zh 和humanizer 英文版都要」。
+
+**范围。** 只管新写的文字。用户 2026-12-26 说过「不要大规模改」，所以旧文档不为这条决定重写。
+
+**和 `humanizer` 的冲突。** 它允许编辑的人补上自己知道的事实，而 spec 里每个事实都要有出处。所以由 spec-write 调用时不许加事实，那个 skill 的说明也写了这一点。
+**后来的修改。** 2026-12-27：`humanizer` 自己也不许加事实了（humanizer 的 ARD-A），这个冲突已消失；spec-write 的规则不变。
+
+**没有选的做法。** 只接中文版：spec 里也有英文句子。写成提交前必过的检查：措辞好不好，脚本判断不了。
+
+**Depends on:** spec-driven-development/ARD-DY
 
 <a id="ard-a"></a>
 
@@ -52,3 +68,5 @@ last_verified: 2026-12-26
 | — | 2026-12-26 | 初版 |
 | — | 2026-12-26 | 「别处定下的决定」加两行：SDD 的 ARD-DN、ARD-DO |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 ARD-B：新写的文字过一遍 humanizer |
+| 0.2.1 | 2026-12-27 | 注明和 `humanizer` 的冲突已消失 |
