@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.51"
+version: "1.0.52"
 last_verified: 2026-11-24
 ---
 
@@ -162,7 +162,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AC**：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
 
-**PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，新写和改到的都用英文，免得有的工具读不懂；例外见 document-standard 的 DSGN-E（[ARD-DX](../decision-history/spec-driven-development-decision-history.md#ard-dx)）。
+**PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，中文和英文都要支持；例外见 document-standard 的 DSGN-E（[ARD-EA](../decision-history/spec-driven-development-decision-history.md#ard-ea)）。
 
 **PRD-AE**：新写的 spec 要精简：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
 
@@ -232,3 +232,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 新增 PRD-AD：关键字用英文（ARD-DX） |
 | 0.3.0 | 2026-12-26 | 新增 PRD-AE：新写的 spec 要精简（ARD-DY） |
+| 0.4.0 | 2026-12-27 | PRD-AD：关键字中英文都要支持（ARD-EA） |

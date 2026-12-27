@@ -30,6 +30,8 @@
 - The glossary explains 结账总价 (the checkout total).
 - The Open Questions intro says what a question with `Blocking` `no` does and does not stop, and IMPL-B is done once the user was asked QUES-D and QUES-F, answered or not.
 
+**Keywords changed to English on 2026-12-27**, at the owner's request: reviews kept reporting the Chinese ones (TST-H). The Chinese forms were not a fault: since ARD-EA, of the same day, both languages are right. Only words that a script or a skill reads changed; no requirement, decision or test did. In the impl-plan: `Status: todo`, `Depends on`, `Blocks`, `Verify`. In the test-plan: the column `Result` with `not run`, and `n/a: <reason>`.
+
 Its facts were compared with `../context.md`. One reading goes further than the pack: ARD-F gives up automatic ordering because the requirement leaves payment out. What the pack does not say is written as an open question or `未提供`.
 
 The dates in the documents belong to the example: it is written as of 2026-11-01. So a review takes that date as today, a deadline after it has not passed, and corrections are listed here, not in the Change Logs of the documents.
