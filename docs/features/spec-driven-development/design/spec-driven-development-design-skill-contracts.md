@@ -427,7 +427,7 @@ flowchart TD
   nofm["它不是有类型的文档：不加 frontmatter、<br/>type 或 Change Log"]
   fin{"文档的 state 是 final 吗？"}
   maint["必须有 final_date；维护这篇文档，不重写它；<br/>权威来源按 AUTHORITY-BY-CONCERN.md，<br/>不默认以代码为准"]
-  secs["章节可以加，绝不改名；必需的绝不删掉，<br/>新文档里可省的章节没内容就不写；<br/>必备标题不加编号"]
+  secs["章节可以加，绝不改名；必需的绝不删掉，<br/>可省的章节没内容就不写；<br/>必备标题不加编号"]
   supd{"有决定被取代了吗？"}
   strike["它留在 log 里，证据条目也留着：<br/>划掉旧的那一行，链接到取代它的条目；<br/>id 绝不重用"]
   cl["Change Log 是最后一节：往后面追加，<br/>绝不加在前面，绝不删条目"]
@@ -1224,3 +1224,4 @@ flowchart TD
 | — | 2026-12-26 | Mode A、Mode B 的 Flow 改成七种文档类型（ARD-CU 加了 `report`）；写明保护标记的意思 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | spec-organize 的流程图：可省的章节没内容就不写（ARD-DY） |
+| 0.2.1 | 2026-12-27 | spec-organize 的流程图：可省的章节不分新旧文档（ARD-EB） |

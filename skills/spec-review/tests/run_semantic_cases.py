@@ -52,7 +52,7 @@ Does a finding in the report name this same problem? A finding about the same pa
 different complaint does not count. Return
 {{"found": true|false, "quote": "words copied exactly from that finding, at least 20 characters, or empty",
 "severity": <the level 1-5 the report gives that finding, 0 when not found>,
-"fix_ok": true|false (the fix it proposes would remove the problem, as the correct fix does),
+"fix_ok": true|false (the fix it proposes does what A CORRECT FIX says and nothing that text rules out),
 "reason": "<=160 chars"}}
 
 THE REPORT:

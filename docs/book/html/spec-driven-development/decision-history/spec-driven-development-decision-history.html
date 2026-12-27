@@ -47,6 +47,21 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-ED">ARD-ED</a></td>
+<td>2026-12-27</td>
+<td>AI 认为需要一次超过 10 行或 200 字符的大改时，说明理由，申请例外；人同意后一次改完，记在 Change Log 里，不再为此记 ARD</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-EC">ARD-EC</a></td>
+<td>2026-12-27</td>
+<td>已经带理由定下的事，AI 有证据认为定错了，就请人再定一次（复议）；结果记在那条决定的附录里，同一个理由不问第二次</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-EB">ARD-EB</a></td>
+<td>2026-12-27</td>
+<td>精简和「各解释一次」这两条规则管所有文字，不分新旧；旧文字审查到了照样报</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-EA">ARD-EA</a></td>
 <td>2026-12-27</td>
 <td>脚本或 skill 读取的关键字，中文和英文都算对，新旧文档一样；新写时默认用英文；只有 <code>Blocking</code> 表头仍须用英文</td>
@@ -59,7 +74,7 @@
 <tr>
 <td><a class="id-ref" href="#ARD-DY">ARD-DY</a></td>
 <td>2026-12-26</td>
-<td>新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写</td>
+<td>新写的 spec 要精简：四条规则；design 的必需章节由 13 个减到 5 个，其余没内容就不写（范围后来由 <a class="id-ref" href="#ARD-EB">ARD-EB</a> 改）</td>
 </tr>
 <tr>
 <td><del><a class="id-ref" href="#ARD-DX">ARD-DX</a></del></td>
@@ -678,6 +693,31 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ed"></a>
+<a id="ard-ed--改动大时申请例外"></a><h4 id="ARD-ED"><a class="id-ref" href="#ARD-ED">ARD-ED</a> — 改动大时申请例外</h4>
+<p><strong>Depends on:</strong> <a href="#ard-ce">ARD-CE</a></p>
+<p><strong>原因。</strong> 上限让每次修改都看得清（<a class="id-ref" href="#ARD-CE">ARD-CE</a>）。但 agent 为了不超上限，会把该做的大改缩成小补丁，或者拆得很碎。2026-12-27 自查 SDD 时，审查给的建议大多被压成一两句话的补丁。</p>
+<p><strong>规则。</strong> 见 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a> 和 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>。上限不变。AI 认为需要一次大改时（例如拆开反而看不清），说明改哪里、大约多少行、为什么不拆，申请例外；人同意了才改。审查提建议时，不按上限缩小。</p>
+<p><strong>改了哪几句。</strong> <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a> 的「必须有人明确授权，并记一条 ARD」：授权改叫例外（旧称 restructure），记在被改文档 Change Log 的那一行，不再为此记 ARD。document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-G">DSGN-G</a>「人明确授权并记成 ARD 的大改除外」跟着改成例外。</p>
+<p><strong>放弃的方案。</strong> 取消上限：小改动看得清的好处就没了。每次例外仍记一条 ARD：例外不是方向，decision-history 只记方向（parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>）。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：上限保留，需要大改时可以申请例外。记在 Change Log、不再记 ARD，「restructure」改叫例外，申请时要说明的三项，审查的建议不按上限缩小，是 agent 定的。</p>
+<a id="ard-ec"></a>
+<a id="ard-ec--认为定错了就请人再定一次"></a><h4 id="ARD-EC"><a class="id-ref" href="#ARD-EC">ARD-EC</a> — 认为定错了，就请人再定一次</h4>
+<p><strong>Depends on:</strong> <a href="#ard-cr">ARD-CR</a>, <a href="#ard-dw">ARD-DW</a>, <a href="#ard-ea">ARD-EA</a></p>
+<p><strong>原因。</strong> spec-review 原来的规则是：文档已经带理由定下的事，不当问题报。这样，定错的事永远报不出来。2026-12-27 自查 SDD 时，审查的 agent 多次用这一句把问题驳回。</p>
+<p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>「复议」。AI 要拿出证据，说明哪里定错了；人答保留还是改；答保留的，把 AI 的理由和人的理由记在那条决定的附录里。</p>
+<p><strong>改了哪几句。</strong> spec-review design 的 <a class="id-ref" href="../../skill-factory/features/spec-review/design/spec-review-design.html#DSGN-E">DSGN-E</a>「文档已经写明决定和理由的，不再当作问题报」，加了这个例外。</p>
+<p><strong>放弃的方案。</strong> 定过的事一律不报：定错的改不回来。定过的事每次都可以再报：同一件事会问很多遍，所以同一个理由只问一次。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：认为定错了就再问一次，答完写明 AI 为什么认为错、人为什么保留；AI 说得对就改。「要有证据」「同一个理由不问第二次」和那一行的写法，报 3 级，定为 <span class="lvl lvl--must">MUST</span>，是 agent 定的。</p>
+<a id="ard-eb"></a>
+<a id="ard-eb--精简不分新旧"></a><h4 id="ARD-EB"><a class="id-ref" href="#ARD-EB">ARD-EB</a> — 精简不分新旧</h4>
+<p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-dz">ARD-DZ</a></p>
+<p><strong>原因。</strong> 用户 2026-12-26 要查的是所有 spec 有没有冗余（会话 c6dbb676）。「只管新写的」是 agent 当时为了少动旧内容加的。用户 2026-12-27 说不记得定过，不要这一句。</p>
+<p>有了新旧之分，审查的人要先分清哪一句是新的，分错过几次（test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>）；旧文字里的重复也一直报不出来。</p>
+<p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」和「可读性」，两处都不再分新旧。</p>
+<p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「新写的」和「旧内容不因为这一条去改」；<a class="id-ref" href="#ARD-DZ">ARD-DZ</a> 的「只管新写的内容，旧文档不用改」。两条的其余部分不变。「分支多才画流程图」那一条没有动，已有的 <code>## Flow</code> 不因为精简删减。</p>
+<p><strong>放弃的方案。</strong> 保留新旧之分，只让审查多报一种：审查的人仍然要分新旧。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：这一句不要。<a class="id-ref" href="#ARD-DZ">ARD-DZ</a> 也跟着不分新旧，是 agent 定的，因为它的「新」借的是 <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的定义。已有的流程图不因此删减，也是 agent 定的：用户 2026-12-27 说过流程图本来就是要的（会话 c6dbb676）。</p>
 <a id="ard-ea"></a>
 <a id="ard-ea--关键字中英文都算对"></a><h4 id="ARD-EA"><a class="id-ref" href="#ARD-EA">ARD-EA</a> — 关键字中英文都算对</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -694,6 +734,7 @@
 <p><strong>规则。</strong> 给一条规则、一组东西或一份材料起的短名，在每一篇用到它的文档里，第一次出现时就写出意思，例如「夜间名单（晚上 10 点以后还能打的电话）」。从用户材料里照搬、只有内行才懂的词也一样。第一次出现在表格、列表或图里时，在它前面写一句解释。parent 术语表里已有的不用再解释；别的文档解释过不算；这样的重复不违反 <a class="id-ref" href="#ARD-DY">ARD-DY</a>。 没有 parent 的 feature 不必有术语表，也可以在自己的 design 里放一份，一般的术语链过去就行；有 parent 时，几篇共用的词收进 parent design 的附录。 「各解释一次」只管新写的内容，「新」和 <a class="id-ref" href="#ARD-DY">ARD-DY</a> 是同一个意思，旧文档不用改。</p>
 <p><strong>放弃的方案。</strong> 让每个 feature 都建一份术语表：读者还是要翻到另一篇。让 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 把同一个 feature 的几篇一起给读者：就不再是「只读这一篇」（<a class="id-ref" href="#ARD-BO">ARD-BO</a>）。</p>
 <p><strong>出处。</strong> agent 2026-12-26 定的，用户还没有看过。</p>
+<p><strong>后来的修改。</strong> 「只管新写的内容，旧文档不用改」一句已由 <a href="#ard-eb">ARD-EB</a> 去掉：旧文字审查到了也报。</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY"><a class="id-ref" href="#ARD-DY">ARD-DY</a> — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -724,6 +765,7 @@
 <p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-AV">ARD-AV</a> 的「13 个必需章节」改为 5 个；skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
+<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。流程图那一条和必需章节减到 5 个不变。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX"><a class="id-ref" href="#ARD-DX">ARD-DX</a> — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -1044,6 +1086,7 @@
 <p><strong>规则。</strong> 上限只管修改已有文件。新建一个文件可以一次写完，但仍要符合行数上限（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-D">PRD-D</a>）。从已有文件挪出内容另建分篇，算修改，不算新建。</p>
 <p><strong>重述。</strong> 本条推翻 <a class="id-ref" href="#ARD-BP">ARD-BP</a> 没区分新建和修改的部分，<a class="id-ref" href="#ARD-BP">ARD-BP</a> 因此划掉。其余仍有效：修改 <code>docs/</code> 下已有的 markdown，每次不超过 10 行并且不超过 200 字符；更大的改动拆开，或经人授权。</p>
 <p><strong>放弃的方案。</strong> 新建文件也按 10 行拆：步骤多，看不出好处。</p>
+<p><strong>后来的修改。</strong> 「或经人授权」的做法由 <a href="#ard-ed">ARD-ED</a> 写明：AI 申请例外，记在 Change Log 里，不再记 ARD。</p>
 <a id="ard-cd"></a>
 <a id="ard-cd--用-github-pages-发布网站"></a><h4 id="ARD-CD"><a class="id-ref" href="#ARD-CD">ARD-CD</a> — 用 GitHub Pages 发布网站</h4>
 <p><strong>原因。</strong> 网站只在本地能看；还有 6 个旧页面从首页点不到，读者找不到也不知道它们过期了。</p>
@@ -1794,6 +1837,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>2.0.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-EA">ARD-EA</a>，取代 <a class="id-ref" href="#ARD-DX">ARD-DX</a>：关键字中英文都算对</td>
+</tr>
+<tr>
+<td>3.0.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-EB">ARD-EB</a>（精简不分新旧）、<a class="id-ref" href="#ARD-EC">ARD-EC</a>（复议）、<a class="id-ref" href="#ARD-ED">ARD-ED</a>（申请例外）；改了 <a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-DZ">ARD-DZ</a>、<a class="id-ref" href="#ARD-CE">ARD-CE</a> 各一句</td>
 </tr>
 </tbody></table></div>
       </div>

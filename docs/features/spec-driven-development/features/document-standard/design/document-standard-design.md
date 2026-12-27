@@ -229,7 +229,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 
 - how-to 暂不做机械检查，其他六种按本表检查。`report` 可以不写 Change Log，因为它只讲一件事。
 - design 拆成多篇时，必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（[ARD-AV](../../../decision-history/spec-driven-development-decision-history.md#ard-av)）。
-- 新文档里，可省的章节没有自己的内容时，连标题一起不写。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。必需章节不适用时，保留标题，写一句原因或一个链接。
+- 可省的章节没有自己的内容时，连标题一起不写，新旧文档一样（ARD-EB）。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。必需章节不适用时，保留标题，写一句原因或一个链接。
 - Open Questions 没有问题时也保留表头，因为 `ww lead` 要读这张表；入口 design 没有表时，检查脚本会提醒（NICE）。
 
 **几个章节的意思。** 这几个章节借鉴自 Kubernetes 的设计提案模板（KEP）和 Rust 的 RFC 模板：
@@ -262,7 +262,7 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 - 写完整的句子。关键词串、`A → B → 失败` 这样的箭头链、塞满缩写的表格格子，都不算句子。
 - 每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 [parent design 的附录](../../../design/spec-driven-development-design.md#glossary)；新术语加到那里。没有 parent 的 feature 不必有术语表；也可以在自己的 design 里放一份，链过去就算解释了（[ARD-DZ](../../../decision-history/spec-driven-development-decision-history.md#ard-dz)）。
-- 新写的内容里（「新」的意思见下面的「精简」），自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（ARD-DZ）。
+- 自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（ARD-DZ；不分新旧，ARD-EB）。
 - 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。检查脚本 `wording` 查 `docs/features/` 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。
 - 正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - 必需章节的标题和编号用英文。
@@ -274,12 +274,13 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
   | 任务的状态 | `todo`、`in progress`、`done`、`dropped` | 未开始、进行中、已完成、不做 |
   | 用例的结果 | `not run`、`pass`、`fail`、`n/a` | 未跑、通过、失败、不适用 |
   | 决定的依赖 | `Depends on`、`Dependency review`、`keep`、`change`、`drop` | 依赖、依赖复核、保留、改、作废 |
+  | 决定的复议 | `Challenged`、`keep` | 复议、保留 |
   | 其他取值 | `none`、`yes`、`no` | 无、是、否 |
   | 未决问题表的表头 | `Question` | 问题 |
 
-  冒号写在加粗的星号里面，例如 `**依赖：**`、`**Depends on:**`；`Verify` 后面用半角冒号。完成标准一行也可以写 `Done when:`。
+  冒号写在加粗的星号里面，例如 `**依赖：**`、`**Depends on:**`；`Verify` 后面用半角冒号。完成标准一行也可以写 `Done when:`。`**Challenged.**`（`**复议。**`）后面是句号。
 
-**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：
+**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管；已有的 `## Flow` 不因为这一条删减（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：
 
 - 一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
 - 一句话去掉以后，维护的人做法不会变，就不写。
@@ -355,7 +356,7 @@ AI 每次改动的大小上限（不超过 10 行，并且不超过 200 字符�
 | 当前实现 | 代码 |
 | 可执行的验证 | 测试 |
 
-design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 `final` 后只做维护性修改，不整篇重写；人明确授权并记成 ARD 的大改除外（例如 2026-11-20 的整理，见 parent decision-history 的 [ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)，它重述了 ARD-BK）。
+design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 `final` 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 ARD-ED；2026-11-20 的整理当时记成了 parent 的 [ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)，它重述了 ARD-BK）。
 
 ---
 
@@ -414,6 +415,18 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 - 只加了依赖或依赖复核这两种行，不算改过。跟着这次改动一起新写的决定不点名，因为写的时候已经知道改了什么。
 - 全部只是提醒：`run_spec_checks.py` 把它们列成 NICE；提交里有 decision-history 时，`commit-msg` 钩子把它们打印成警告，提交照常通过。
 - 研究类题目的 judgment-log 不写这两行。
+
+**复议（MUST）。** 复议，就是 AI 认为一条已经带理由定下的事定错了，请人再定一次（parent PRD 的 PRD-AF，[ARD-EC](../../../decision-history/spec-driven-development-decision-history.md#ard-ec)）。AI 要写出哪里错了和证据；只是想换一种做法，不算。
+
+人答保留时，在那条决定的附录里加一行，写明 AI 的理由和人保留的理由；这件事还没有 ARD 的，先补一条：
+
+```markdown
+**Challenged.** 2026-12-28: <AI 认为哪里错了>. keep: <人为什么保留>
+```
+
+中文写成 `**复议。**` 和「保留：」。记了以后，同一个理由不再提；有新的证据才可以再提。人答改时，照上面「推翻旧决定」的做法写一条新决定，原因里写明是复议提出来的。
+
+只加了复议这一行，不算改过这条决定。研究类题目的 judgment-log 不写这一行；对判断的异议，照研究类的做法写进那条判断的反证和限制。
 
 **拆分篇。** decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。
 
@@ -638,3 +651,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.3.0 | 2026-12-26 | DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY） |
 | 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
 | 0.5.0 | 2026-12-27 | DSGN-E：关键字中英文都算对，加对照表（parent ARD-EA） |
+| 0.6.0 | 2026-12-27 | DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED） |

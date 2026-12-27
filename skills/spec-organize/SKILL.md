@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.52"
+  spec_bundle_version: "1.0.56"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "29c52248"
+  spec_git_sha: "5d94f07e"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.52` · built 2026-12-27 · git `29c52248`
+> **SDD spec bundle** `1.0.56` · built 2026-12-27 · git `5d94f07e`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -177,8 +177,8 @@ deliberately not called `status`: `state` already tracks the authoring state
 ### Required sections
 
 The list per type is in `SPEC-STANDARD.md` §Required sections. Sections may be
-added, never renamed; a required one is never dropped, and in a new document an
-optional one with nothing to say is left out (ARD-DY).
+added, never renamed; a required one is never dropped, and an
+optional one with nothing to say is left out, in a document of any age (ARD-DY, ARD-EB).
 
 `prd` carries product intent. `design` carries technical intent.
 `Implementation Decisions` records architecture-level choices and their
