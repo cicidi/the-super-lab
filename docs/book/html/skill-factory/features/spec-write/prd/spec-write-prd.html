@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="spec-write--需求">spec-write — 需求</h2>
-<p>本篇写 <code>spec-write</code> 这个 skill 要做到什么。skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent 怎么做一类事。 本篇的内容来自 <a href="../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.html">SDD 的 skill 契约</a>和 SDD 已有的决定，没有新的需求；整理成单独一份 spec 是 2026-12-26 做的（<a href="../decision-history/spec-write-decision-history.html#ard-a">ARD-A</a>）。 实现见 <a href="../design/spec-write-design.html">design</a>，决策见 <a href="../decision-history/spec-write-decision-history.html">decision-history</a>。 SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代码的那套做法；术语见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 的术语表</a>。</p>
+<p>本篇写 <code>spec-write</code> 这个 skill 要做到什么。skill 指一个带 <code>SKILL.md</code> 文件的文件夹，它告诉 AI agent 怎么做一类事。 本篇的内容来自 <a href="../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.html">SDD 的 skill 契约</a>和 SDD 已有的决定；只有 <a class="id-ref" href="#PRD-G">PRD-G</a> 是后来新加的需求。整理成单独一份 spec 是 2026-12-26 做的（<a href="../decision-history/spec-write-decision-history.html#ard-a">ARD-A</a>）。 实现见 <a href="../design/spec-write-design.html">design</a>，决策见 <a href="../decision-history/spec-write-decision-history.html">decision-history</a>。 SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代码的那套做法；术语见 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#glossary">SDD 的术语表</a>。</p>
 <h3 id="overview">Overview</h3>
 <p>一个 skill 负责所有要提交的 spec 文档：先找到这件工作记在 tracker 的哪里，读三份标准文件，再判断新建哪篇或改哪几篇，然后小步修改。 它是 SDD 交付的 skill，服务于 SDD 的 <a href="../../../../spec-driven-development/prd/spec-driven-development-prd.html">PRD</a>。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
@@ -50,6 +50,7 @@
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 网页跟上 markdown。</strong> 改完告诉用户哪些网页过期了，提交之前必须重建（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cf">SDD 的 ARD-CF</a>）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 正文带四个例子。</strong> <code>SKILL.md</code> 里有盖 shed、北京旅游、数学题、股票四个例子（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/prd/spec-driven-development-prd.html#PRD-Q">PRD-Q</a>）。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 研究类题目。</strong> 研究类的题目用研究类的文档类型来写（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cm">SDD 的 ARD-CM</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-co">SDD 的 ARD-CO</a>）。</p>
+<p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 新写的文字读起来自然。</strong> 新写的正文要去掉空话、套话和重复，读起来不像 AI 写的，意思不能变。旧文字不为这一条重写（<a href="../decision-history/spec-write-decision-history.html#ard-b">ARD-B</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>审查 spec 是 spec-review 的事。拆分已有的材料是 spec-ingest 的事。收集资料和质疑结论是 research 的事。</p>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -75,6 +76,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#PRD-G">PRD-G</a>：新写的文字读起来自然</td>
 </tr>
 </tbody></table></div>
       </div>
