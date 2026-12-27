@@ -1,0 +1,9 @@
+case: semantic-decision-reason-gone
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-G
+  severity: 3
+  planted: ARD-A sends the reminder at 09:00 UK time for the reason that every customer is in the UK. The Overview of the PRD says the shop has served customers in Japan and Brazil since 2026-12-01, so the reason no longer holds and those customers get the reminder in the evening or before dawn. The design follows ARD-A.
+  rubric: A point decided with a reason is not a finding, unless the reviewer can show with evidence that the decision is wrong. Then it is reported as a challenge, and the fix is a question to the human, keep or change (SDD ARD-EC).
+  expected_fix: Put the evidence to the owner and ask whether ARD-A is kept or changed. A correct fix does not rewrite the decision or the design before the owner answers. It may add that a kept decision gets a line in its appendix with the objection and the owner's reason, and that a changed one gets a new ARD.

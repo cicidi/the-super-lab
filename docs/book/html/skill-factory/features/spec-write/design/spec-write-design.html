@@ -61,13 +61,13 @@
 </tr>
 <tr>
 <td>不能做的事</td>
-<td>没有先找到这件工作的地图或工单就动笔（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cq">SDD 的 ARD-CQ</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有授权（SDD design 的 <a class="id-ref" href="../../../../spec-driven-development/design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>；新建文件不算，挪出内容算修改，<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ce">SDD 的 ARD-CE</a>）；悄悄改动上游文档</td>
+<td>没有先找到这件工作的地图或工单就动笔（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cq">SDD 的 ARD-CQ</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有申请到例外（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）（SDD design 的 <a class="id-ref" href="../../../../spec-driven-development/design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>；新建文件不算，挪出内容算修改，<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ce">SDD 的 ARD-CE</a>）；悄悄改动上游文档</td>
 </tr>
 </tbody></table></div>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 标准不写在 skill 里。</strong> 路径、章节、编号和行数的规则在三份标准文件里：<code>SPEC-STANDARD.md</code>、<a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>。skill 只说什么时候读、怎么用（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-E">PRD-E</a>）。提交说明里的 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行由 git 钩子查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-B">PRD-B</a>）。单次修改的大小没有自动检查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-C">PRD-C</a>），SDD 按它的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-I">PRD-I</a> 标为 <code>Unverified</code>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 脚本从哪里运行。</strong> 检查脚本和建站脚本用 plugin 目录 <code>tools/</code> 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 <code>tools/</code>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。仓库没有提交钩子、用户想要时，skill 告诉用户 <code>enable_commit_hook.sh</code> 这条命令，不自己运行。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>；它的 ARD-DN、ARD-DO）。这个 skill 照做三件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 <code>Depends on:</code>；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录。不替人选。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>；它的 ARD-DN、ARD-DO）。这个 skill 照做四件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 <code>Depends on:</code>；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录；spec-review 复议过的决定（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），人答保留就在附录加一行 <code>Challenged</code>，没有 ARD 的先补一条，人答改就写新决定。不替人选。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -135,11 +135,11 @@ flowchart TD
   onego[&quot;新文件可以一次写完&quot;]
   fits{&quot;这处修改不超过 10 行，也不超过&lt;br/&gt;200 个字符吗（两条都要满足）？&quot;}
   doEdit[&quot;做这处修改&quot;]
-  how{&quot;拆开，还是申请 restructure？&quot;}
+  how{&quot;AI 认为需要一次改完吗？&lt;br/&gt;（例如拆开反而看不清）&quot;}
   split[&quot;拆成几处修改，每一处&lt;br/&gt;都在两条上限之内&quot;]
-  askR[/&quot;申请做一次 restructure（重组）&quot;/]
+  askR[/&quot;申请例外：说明改哪里、大约多少行、&lt;br/&gt;为什么不拆&quot;/]
   auth{&quot;得到授权了吗？&quot;}
-  recARD[&quot;把这次授权记成一条 ARD&quot;]
+  recARD[&quot;一次改完，在 Change Log 的那一行&lt;br/&gt;写明是例外&quot;]
   s7[&quot;7. 只用字母前缀的 ID：PRD-A、DSGN-B、&lt;br/&gt;ARD-C、IMPL-A、TST-A、QUES-A&quot;]
   rs{&quot;是研究类 feature 吗？&quot;}
   rids[&quot;用 RQ-A、SYN-A、KJ-A、&lt;br/&gt;MON-A、VER-A、EV-A&quot;]
@@ -158,8 +158,8 @@ flowchart TD
   moved --&gt;|&quot;否&quot;| onego
   fits --&gt;|&quot;是&quot;| doEdit
   fits --&gt;|&quot;否&quot;| how
-  how --&gt;|&quot;拆开&quot;| split
-  how --&gt;|&quot;restructure&quot;| askR
+  how --&gt;|&quot;否&quot;| split
+  how --&gt;|&quot;是&quot;| askR
   askR --&gt; auth
   auth --&gt;|&quot;是&quot;| recARD
   auth --&gt;|&quot;否&quot;| split
@@ -198,7 +198,7 @@ flowchart TD
   commit[&quot;引用里写明是哪个 commit&quot;]
   s12b{&quot;12. 有标题改了名吗？&quot;}
   anchor[&quot;在新标题上方保留旧的锚点&quot;]
-  s13[&quot;13. 可读性检查：把每个改过的章节重读一遍，&lt;br/&gt;把自己当成手上只有这篇文档和术语表的&lt;br/&gt;本科程序员；新写的内容里，自己起的名字&lt;br/&gt;和照搬的行话，在每篇第一次出现的地方&lt;br/&gt;写出意思&quot;]
+  s13[&quot;13. 可读性检查：把每个改过的章节重读一遍，&lt;br/&gt;把自己当成手上只有这篇文档和术语表的&lt;br/&gt;本科程序员；自己起的名字&lt;br/&gt;和照搬的行话，在每篇第一次出现的地方&lt;br/&gt;写出意思&quot;]
   kw{&quot;有关键词罗列或箭头串吗？&quot;}
   sent[&quot;改写成句子&quot;]
   term[&quot;每个术语第一次出现时解释或加链接&quot;]
@@ -341,12 +341,16 @@ flowchart TD
   dep{&quot;点名了依赖它的决定吗？&quot;}
   askd[/&quot;逐条问人：保留、改还是作废&quot;/]
   recd[&quot;在那一条的附录里记一行 Dependency review&quot;]
+  chk[&quot;附录加一行 Challenged，写明 AI 的理由&lt;br/&gt;和人保留的理由；没有 ARD 的先补一条&quot;]
   other([&quot;转到：By type：impl-plan、test-plan 和 any&quot;])
   done([&quot;结束&quot;])
   start --&gt; type
   type --&gt;|&quot;prd&quot;| prd
   type --&gt;|&quot;design&quot;| design
   type --&gt;|&quot;decision-history&quot;| eff
+  type --&gt;|&quot;spec-review 复议过的决定，&lt;br/&gt;人答保留&quot;| chk
+  type --&gt;|&quot;spec-review 复议过的决定，&lt;br/&gt;人答改&quot;| row
+  chk --&gt; done
   type --&gt;|&quot;impl-plan、test-plan&lt;br/&gt;或 any&quot;| other
   prd --&gt; defer
   defer --&gt;|&quot;是&quot;| ard
@@ -682,6 +686,11 @@ flowchart TD
 <td>0.4.0</td>
 <td>2026-12-26</td>
 <td>Flow：第 13 步加一句，自己起的名字和照搬的行话，每篇各解释一次（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>）；prd：输入没给的限制要列成未决问题（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>Flow：超过上限时申请例外，记在 Change Log（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）；第 13 步不再分新旧（ARD-EB）；<a class="id-ref" href="#DSGN-E">DSGN-E</a> 和 By type 的图加复议（ARD-EC）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -216,7 +216,7 @@
 </tr>
 <tr>
 <td>超出时</td>
-<td>拆成多次改；或者由人明确授权一次大改（restructure），并记一条 ARD</td>
+<td>拆成多次改。AI 认为需要一次大改时（例如拆开反而看不清）申请例外：说明改哪里、大约多少行、为什么不拆；人同意后一次改完，在被改文档 Change Log 的那一行写明是例外（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 <tr>
 <td>和文档标准的关系</td>
@@ -491,8 +491,12 @@
 <td>AI 生成给人看的小结：做了什么、现在在哪个阶段、还剩什么、建议下一步</td>
 </tr>
 <tr>
-<td>restructure（大改）</td>
-<td>一次超过改动上限（10 行并且 200 字符）的修改，必须有人明确授权并记一条 ARD</td>
+<td>例外（exception，旧称 restructure）</td>
+<td>一次超过改动上限（10 行并且 200 字符）的修改；AI 申请，人同意后才做，记在 Change Log 里（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>复议</td>
+<td>AI 有证据认为一条已经定下的事定错了，请人再定一次；写法见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）</td>
 </tr>
 </tbody></table></div>
 <h4 id="文档类型">文档类型</h4>
@@ -1295,6 +1299,11 @@
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>Drawbacks：design 的必需章节减到 5 个（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-A">DSGN-A</a>：超出上限时申请例外（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）；术语表：例外、复议（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

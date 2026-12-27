@@ -104,7 +104,7 @@ PRD-L 要求每个子问题写明由谁处理。本 feature 的子问题如下�
 | 规则 | 说明 |
 |---|---|
 | 单次上限 | 两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J） |
-| 超出时 | 拆成多次改；或者由人明确授权一次大改（restructure），并记一条 ARD |
+| 超出时 | 拆成多次改。AI 认为需要一次大改时（例如拆开反而看不清）申请例外：说明改哪里、大约多少行、为什么不拆；人同意后一次改完，在被改文档 Change Log 的那一行写明是例外（ARD-ED） |
 | 和文档标准的关系 | 行数上限、路径、frontmatter 见 document-standard 的 DSGN-B 和 DSGN-E |
 | 怎么验证 | 测试无法检查单次改动的大小，所以这一条不作为 test-plan 的通过条件（PRD-I） |
 
@@ -245,7 +245,8 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 子问题归属表 | 一篇 design 里的表：每个子问题由谁处理、写在哪里（pipeline design 的 PIPE-L） |
 | 阶段编排 | 决定什么时候进入哪个阶段、调用哪个 skill 的流程控制 |
 | 进度回顾（recap） | AI 生成给人看的小结：做了什么、现在在哪个阶段、还剩什么、建议下一步 |
-| restructure（大改） | 一次超过改动上限（10 行并且 200 字符）的修改，必须有人明确授权并记一条 ARD |
+| 例外（exception，旧称 restructure） | 一次超过改动上限（10 行并且 200 字符）的修改；AI 申请，人同意后才做，记在 Change Log 里（ARD-ED） |
+| 复议 | AI 有证据认为一条已经定下的事定错了，请人再定一次；写法见 document-standard 的 DSGN-J（ARD-EC） |
 
 ### 文档类型
 
@@ -455,3 +456,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（ARD-DX） |
 | 0.3.0 | 2026-12-26 | Drawbacks：design 的必需章节减到 5 个（ARD-DY） |
+| 0.4.0 | 2026-12-27 | DSGN-A：超出上限时申请例外（ARD-ED）；术语表：例外、复议（ARD-EC） |

@@ -1,0 +1,9 @@
+case: semantic-repeat-in-old-text
+mechanical:
+  max_findings: 0
+semantic:
+  finding_id: REV-SEM-F
+  severity: 3
+  planted: DSGN-B of the design repeats, word for word, the three fee amounts and the cap that PRD-B of the PRD already states, although it cites PRD-B. Both documents date from 2026-11-10.
+  rubric: A fact is stated once, in the document that has authority over it, and the others link to it (Concise). The rule holds for text of any age.
+  expected_fix: Keep the amounts and the cap in one of PRD-B and DSGN-B and link from the other. Which of the two keeps them is not judged.

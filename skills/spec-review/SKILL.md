@@ -19,12 +19,12 @@ metadata:
     - verify work
     - check work
     - accept work
-  spec_bundle_version: "1.0.52"
+  spec_bundle_version: "1.0.55"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "29c52248"
+  spec_git_sha: "44e39a33"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.52` · built 2026-12-27 · git `29c52248`
+> **SDD spec bundle** `1.0.55` · built 2026-12-27 · git `44e39a33`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -75,7 +75,7 @@ Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an o
 
 **Readability** (PRD-M, ARD-BO): read each document as an undergraduate programmer who has only that document and the glossary in the parent design's appendix (a feature with no parent: the glossary in its own design, if it has one; ARD-DZ). A term or abbreviation used without explanation and absent from the glossary, or a section written as keyword strings or arrow chains that such a reader cannot follow, is severity **3**. Quote the sentence and propose the plain rewrite.
 
-**Concise** (ARD-DY; `SPEC-STANDARD.md` §Concise says what counts as new, which repeats are fine and what must stay): in new text, a fact stated twice or an optional section that only says it does not apply is severity **3**; name the copy to cut. Protected content that was left out to save words is severity **4**. A `## Flow` section is not checked for repeats. Do not ask for an optional section that has nothing to say, and do not report old text for this rule.
+**Concise** (ARD-DY, ARD-EB; `SPEC-STANDARD.md` §Concise says which repeats are fine and what must stay): in text of any age, a fact stated twice or an optional section that only says it does not apply is severity **3**; name the copy to cut. Repeats of one fact, or of one kind within one document, go in one table row that lists the places. Protected content that was left out to save words is severity **4**. A `## Flow` section is not checked for repeats. Do not ask for an optional section that has nothing to say.
 
 **Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a Change Log version that raises a lower part than the change calls for (a removed requirement as PATCH, ARD-DN), a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row most of whose text was overturned but is not struck, an old ARD amended by a later one with no `**后来的修改。**` line in its appendix (ARD-CR; applies to decisions from ARD-CM on), an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3. A decision that `decision_deps` names has no recorded outcome after something it rests on was struck or changed (ARD-DO): severity 3, and the fix is a question to the human — keep, change or drop. A missing `**Depends on:**` line alone is NICE.
 
@@ -135,7 +135,7 @@ Rate every finding on a 5-point scale:
 | 2 — Minor | Nice-to-have, stylistic preference | Skip |
 | 1 — Nitpick | Typo, formatting, wording preference | Skip |
 
-A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. A rule for new text only is not applied to old text: look up what counts as new (`SPEC-STANDARD.md` §Concise) before you use it; in an older document only the lines the change at hand adds are new. Keywords may be English or Chinese in any document, so their language is never a finding (§Keywords, ARD-EA). Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
+A finding is level 3 or higher only when at least one of these holds: it breaks a MUST rule; two places disagree; someone who follows the document would do the wrong thing or get stuck. Say which one in the finding. A wish for more reasons or detail is level 2. A point the documents already decide with a reason, or already list as an open question, is not a finding. One exception (ARD-EC): when you have evidence that such a decision is wrong (its reason no longer holds, a later decision or the owner's own words contradict it, a measured cost), report it as a **challenge** at level 3. Say what is wrong and give the evidence; the fix is a question to the human, keep or change, never a rewrite of your own. First read that decision's appendix entry: a `**Challenged.**` (`**复议。**`) line that answers the same argument closes it, and only new evidence reopens it. Wanting it done another way is not evidence. In the Step 0 table, the 附加题 of a challenge row asks why the decision is kept; write the answer and the reason in the report, where spec-write reads them. Before you write a finding of level 3 or higher, look through all the documents under review for the sentence that comes closest to answering it; if that sentence answers it, drop the finding; for a challenge, the decision's own reason is not that sentence. What a document says about itself (an example, a draft, built on simulated data) is settled: read it that way and do not ask which it is. The Concise and Readability rules hold for text of any age (ARD-EB). Propose each fix at the size the problem needs: do not shrink it to fit the edit limit; when it is larger than the limit, say so, and spec-write then splits it or asks for an exception (ARD-ED). Keywords may be English or Chinese in any document, so their language is never a finding (§Keywords, ARD-EA). Before you write that a file, section or id is missing, open the exact path the document gives, from the root of the repository under review.
 
 ### Choose Intensity
 

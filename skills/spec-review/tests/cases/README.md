@@ -19,7 +19,9 @@
 | `semantic-old-decision-in-body` | The design still follows a superseded decision |
 | `semantic-step-order` | A task removes what the next task has to read |
 | `semantic-unreadable-section` | A clause made of arrows and unexplained abbreviations |
+| `semantic-repeat-in-old-text` | An old design copies a requirement word for word instead of linking it (SDD ARD-EB) |
+| `semantic-decision-reason-gone` | The reason of a decision no longer holds; the fix is a question to the human (SDD ARD-EC) |
 
-Run: `python3 skills/spec-review/tests/run_case_checks.py` (expect **17**: 11 planted-defect cases, `mechanical-clean-pos`, and the 5 semantic cases, whose input must be mechanically clean). CI runs this.
+Run: `python3 skills/spec-review/tests/run_case_checks.py` (expect **19**: 11 planted-defect cases, `mechanical-clean-pos`, and the 7 semantic cases, whose input must be mechanically clean). CI runs this.
 
 The planted problem of a `semantic-*` case can only be found by reading. `python3 skills/spec-review/tests/run_semantic_cases.py` runs spec-review on them and has a model judge the report. A person starts it; CI only checks that the `semantic:` blocks are well formed (`tools/check_review_case_catalog.py`). Fields: **`../EXPECTED-YAML.md`**.
