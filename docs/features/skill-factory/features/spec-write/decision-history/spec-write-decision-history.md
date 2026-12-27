@@ -35,6 +35,8 @@ last_verified: 2026-12-27
 
 **Depends on:** spec-driven-development/ARD-DY
 
+**Dependency review:** spec-driven-development/ARD-DY 2026-12-27 keep: 措辞检查只管文字，和流程图画不画全无关。用户 2026-12-27 同意（会话 c6dbb676）。
+
 <a id="ard-a"></a>
 
 ### ARD-A
@@ -68,3 +70,4 @@ last_verified: 2026-12-27
 | — | 2026-12-26 | 「别处定下的决定」加两行：SDD 的 ARD-DN、ARD-DO |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 ARD-B：新写的文字过一遍 humanizer |
+| 0.2.1 | 2026-12-27 | ARD-B：SDD 的 ARD-DY 改过，复核后保留 |
