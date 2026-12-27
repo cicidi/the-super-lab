@@ -110,7 +110,7 @@ under `docs/features/`, skip this section. When it has one:
 - **Plan:** each behavior you are about to test has a `TST-*` case that names its
   test. Add the missing cases with /spec-write.
 - **After the final run:** write the result and the date into each case you ran:
-  `通过 <date>` / `pass <date>`, or `失败 <date>：<原因>` / `fail <date>: <reason>`
+  `pass <date>`, or `fail <date>: <reason>`
   (SDD ARD-CY; the form is in `SPEC-STANDARD.md`, "test-plan results"). A case
   passes when all its tests pass. Do not write the planned RED, and never write
   a result for a case that was not run. Commit the results together at the end,

@@ -98,7 +98,7 @@ PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 s
 
 PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream：
 
-- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在「阻塞」一列标明是或否。检查父 feature 时，每一级子 feature 的清单也要读；检查子 feature 时只读它自己和它下面的（与 spec-ticket 的 ARD-U 相同）。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
+- **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在 `Blocking` 一列写 `yes` 或 `no`。检查父 feature 时，每一级子 feature 的清单也要读；检查子 feature 时只读它自己和它下面的（与 spec-ticket 的 ARD-U 相同）。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
 - **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。
 - **PIPE-E-C**：design 列出了它依赖的决定和还没定的事项，并写清了实现需要的接口和边界。实现任务的细节留到 Downstream 再定。
 
@@ -630,12 +630,12 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 
 本表是 pipeline 这个 feature 唯一的未决问题清单（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)）。
 
-| ID | 问题 | 目前答案 | 负责人 | 阻塞 |
+| ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 阶段编排的执行效果怎么测试？（PRD-I） | 规则写没写由 TST-AA 静态检查；执行效果标为 Unverified。留着：执行效果要真人走一遍才知道，这里测不了 | 人决定 | 否 |
-| QUES-B | 进度回顾的格式是否适用于所有项目 | 已定（agent 按用户 2026-12-25「别再问我了」定）：适用于所有用 SDD 的项目 | 人决定 | 否 |
-| QUES-C | 后期的任务管理接入哪个 skill | 已定（agent 按用户 2026-12-25「别再问我了」定）：开工单用 spec-ticket，写代码用 implement | 人决定 | 否 |
-| QUES-D | PIPE-E 的收敛条件，自动检查怎么实现 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不写脚本，由 AI 对着 PIPE-E 的三条逐条看文档；用户 2026-12-25 说过文档是 Markdown，让 AI 自己走 | AI 查完人决定 | 否 |
+| QUES-A | 阶段编排的执行效果怎么测试？（PRD-I） | 规则写没写由 TST-AA 静态检查；执行效果标为 Unverified。留着：执行效果要真人走一遍才知道，这里测不了 | 人决定 | no |
+| QUES-B | 进度回顾的格式是否适用于所有项目 | 已定（agent 按用户 2026-12-25「别再问我了」定）：适用于所有用 SDD 的项目 | 人决定 | no |
+| QUES-C | 后期的任务管理接入哪个 skill | 已定（agent 按用户 2026-12-25「别再问我了」定）：开工单用 spec-ticket，写代码用 implement | 人决定 | no |
+| QUES-D | PIPE-E 的收敛条件，自动检查怎么实现 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不写脚本，由 AI 对着 PIPE-E 的三条逐条看文档；用户 2026-12-25 说过文档是 Markdown，让 AI 自己走 | AI 查完人决定 | no |
 
 ## Reversibility
 
@@ -684,3 +684,4 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | — | 2026-12-26 | PIPE-D、PIPE-I 写明对应的 PRD-U、PRD-R；PIPE-I 加上「design、impl-plan、test-plan 在同一个 PR 里一起改」（ARD-CZ） |
 | — | 2026-12-26 | 提交前的 Flow：闸门通过的条件写成完整的话 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | PIPE-E-A 和未决问题表的关键字改用英文（parent ARD-DX） |

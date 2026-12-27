@@ -71,7 +71,7 @@ def test_a_struck_decision_names_direct_and_indirect_dependents(repo):
     direct, indirect = _messages(repo)
     assert direct.startswith("demo/ARD-B (title ARD-B) depends on ARD-A, which is struck")
     assert indirect.startswith("demo/ARD-C (title ARD-C) depends through ARD-B on ARD-A, which is struck")
-    assert "保留, 改 or 作废" in direct and "**依赖复核：** ARD-A" in direct
+    assert "keep, change or drop" in direct and "**Dependency review:** ARD-A" in direct
 
 
 def test_a_changed_decision_is_found_against_head(repo):
@@ -161,13 +161,13 @@ def test_a_dependency_on_another_feature_counts(repo):
 
 def test_only_a_new_decision_needs_the_line(repo):
     _log(repo, [("ARD-C", "没有写。", "2026-12-27"), ("ARD-B", "没有写。", "2026-12-26"), ("ARD-A", "没有写。", "2026-01-01")])
-    assert _messages(repo) == ["demo/ARD-C (title ARD-C) has no dependency line; write **依赖：** with the decisions it rests on, or 无"]
+    assert _messages(repo) == ["demo/ARD-C (title ARD-C) has no dependency line; write **Depends on:** with the decisions it rests on, or none"]
 
 
 def test_a_line_that_names_nothing_or_an_unknown_decision_is_reported(repo):
     _log(repo, [("ARD-B", "**依赖：** 上面那条"), ("ARD-A", "**依赖：** ARD-Z")])
     first, second = _messages(repo)
-    assert "names no decision and does not say 无" in first
+    assert "names no decision and does not say none" in first
     assert "depends on ARD-Z, which is in no Decision Log" in second
 
 

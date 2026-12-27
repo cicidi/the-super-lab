@@ -33,10 +33,10 @@ def _edge_findings(path: Path, tasks: dict[str, str]) -> list[Finding]:
     for a in tasks:
         for b in sorted(blocks[a]):
             if b in tasks and a not in deps[b]:
-                out.append(Finding("impl_tasks", str(path), f"{a} blocks {b}, but {b} 依赖 does not name {a}"))
+                out.append(Finding("impl_tasks", str(path), f"{a} blocks {b}, but {b} Depends on does not name {a}"))
         for b in sorted(deps[a]):
             if b in tasks and a not in blocks[b]:
-                out.append(Finding("impl_tasks", str(path), f"{a} depends on {b}, but {b} 挡住 does not name {a}"))
+                out.append(Finding("impl_tasks", str(path), f"{a} depends on {b}, but {b} Blocks does not name {a}"))
     return out
 
 
@@ -55,10 +55,10 @@ def check_impl_tasks(path: Path, text: str | None = None) -> list[Finding]:
         tasks[ident] = re.split(r"(?m)^## ", body, maxsplit=1)[0]
         if not _DONE.search(body):
             findings.append(
-                Finding("impl_tasks", str(path), f"{ident} needs Done when, Verify, or 完成标准")
+                Finding("impl_tasks", str(path), f"{ident} needs a Verify: line")
             )
         if not _DEPS.search(tasks[ident]):
-            findings.append(Finding("impl_tasks", str(path), f"{ident} needs a 依赖/Depends on line (write 无 if none)"))
+            findings.append(Finding("impl_tasks", str(path), f"{ident} needs a **Depends on:** line (write none if there is none)"))
         if not _BLOCKS.search(tasks[ident]):
-            findings.append(Finding("impl_tasks", str(path), f"{ident} needs a 挡住/Blocks line (write 无 if none)"))
+            findings.append(Finding("impl_tasks", str(path), f"{ident} needs a **Blocks:** line (write none if there is none)"))
     return findings + _edge_findings(path, tasks)

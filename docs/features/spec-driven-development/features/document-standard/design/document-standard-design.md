@@ -245,17 +245,17 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 
 KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 [PRD-Q](../../../prd/spec-driven-development-prd.md) 要求方法通用）。
 
-**impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**依赖：**`、`**挡住：**`，没有就写「无」。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。
+**impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**Depends on:**`、`**Blocks:**`，没有就写 `none`；完成标准写在 `Verify:` 一行（[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。
 
-**任务状态（MUST，由 spec-write 和 implement 执行）。** 每个新写的或动到的 `IMPL-*`，标题下第一行是状态：`**状态：** 未开始`、`**状态：** 进行中`，或 `**状态：** 已完成 2026-12-13（PR #81）`。英文文档写 `Status: todo`、`Status: in progress`、`Status: done 2026-12-13 (PR #81)`。完成要写日期，再写 commit 或 PR。只做了一部分，写 `进行中：还差什么`；决定不做，写 `不做 2026-12-13（ARD-B）`（英文 `dropped`）。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
+**任务状态（MUST，由 spec-write 和 implement 执行）。** 每个新写的或动到的 `IMPL-*`，标题下第一行是状态：`Status: todo`、`Status: in progress`，或 `Status: done 2026-12-13 (PR #81)`（[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。完成要写日期，再写 commit 或 PR。只做了一部分，写 `in progress: 还差什么`；决定不做，写 `dropped 2026-12-13 (ARD-B)`。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
 
-**测试结果（MUST，由 implement 和 auto-tdd 执行）。** 每个新写的或动到的 `TST-*` 有结果。用例表里，结果是最后一列，列名只能是「结果」（英文 `Result`）；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 `结果：…`。值是 `未跑`、`通过 2026-12-13`、`失败 2026-12-13：原因`，或 `不适用：原因`；英文写 `not run`、`pass 2026-12-13`、`fail 2026-12-13: reason`、`n/a: reason`。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 `未跑`；以后跑失败了就写失败，对应的任务改回 `进行中`（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
+**测试结果（MUST，由 implement 和 auto-tdd 执行）。** 每个新写的或动到的 `TST-*` 有结果。用例表里，结果是最后一列，列名只能是 `Result`；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 `Result: …`。值是 `not run`、`pass 2026-12-13`、`fail 2026-12-13: 原因`，或 `n/a: 原因`（[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 `not run`；以后跑失败了就写失败，对应的任务改回 `in progress`（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
 
 **引用代码（MUST）。** 写「某文件第几行」时，同时写明是哪个 commit（[ARD-AQ](../../../decision-history/spec-driven-development-decision-history.md#ard-aq)）。
 
 **未决问题清单（MUST）。** 每个 feature 只有一份未决问题清单，放在入口 design `<f>-design.md` 的 `## Open Questions` 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 `QUES-` 加字母，写明问题、目前答案、负责人，以及是否阻塞（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)、[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（[ARD-BC](../../../decision-history/spec-driven-development-decision-history.md#ard-bc)）。
 
-这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有「阻塞」写「是」的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 [PRD-T](../../../prd/spec-driven-development-prd.md)，[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)，由 `open_questions` 检查）。
+这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有 `Blocking` 写 `yes` 的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 [PRD-T](../../../prd/spec-driven-development-prd.md)，[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)，由 `open_questions` 检查）。
 
 **可读性（MUST）。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。具体要求：
 
@@ -264,6 +264,7 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 - 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。检查脚本 `wording` 查 `docs/features/` 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。
 - 正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - 必需章节的标题和编号用英文。
+- 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，parent PRD 的 PRD-AD，[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。例如 `Blocking`、`Status: todo`、`Depends on:`。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 `Blocking` 这个表头，旧文档也要改，因为 `ww lead` 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
 
@@ -377,15 +378,15 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（[ARD-CR](../../../decision-history/spec-driven-development-decision-history.md#ard-cr)）。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）；研究类题目的 judgment-log 相当于 decision-history，也这样用；它目录下的 evidence 文件同样可以用（parent ARD-CO）。
 
-**依赖哪些决定（NICE）。** 2026-12-27 起的新决定，在附录里写一行 `**依赖：** ARD-X、ARD-Y`，列出它靠哪几条决定才成立；一条都没有就写「无」（parent PRD 的 PRD-AB，[ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)）。英文文档写 `Depends on:`。依赖别的 feature 的决定，写成 `<feature>/ARD-X`。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。
+**依赖哪些决定（NICE）。** 2026-12-27 起的新决定，在附录里写一行 `**Depends on:** ARD-X, ARD-Y`，列出它靠哪几条决定才成立；一条都没有就写 `none`（parent PRD 的 PRD-AB，[ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)）。依赖别的 feature 的决定，写成 `<feature>/ARD-X`。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。
 
 **被依赖的决定变了（NICE）。** 检查脚本 `decision_deps` 找出两种决定：被划掉的，和文字跟 git 里上一次提交不同的。它点名依赖它们的每一条决定，隔着几条的间接依赖也算。人对点名的每一条选保留、改或作废，记在那一条的附录里：
 
 ```markdown
-**依赖复核：** ARD-X 2026-12-28 保留：<原因>
+**Dependency review:** ARD-X 2026-12-28 keep: <原因>
 ```
 
-英文写 `Dependency review: ARD-X 2026-12-28 keep: <reason>`，另外两个词是 `change` 和 `drop`。
+`keep` 是保留，另外两个词是 `change`（改）和 `drop`（作废）。
 
 - 记了结果就不再点名。ARD-X 以后又变了，要再记一次。
 - 选作废的，还要照上面的做法划掉整行。
@@ -523,18 +524,18 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 本表是 document-standard 这个 feature 唯一的未决问题清单（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)）。
 
-| ID | 问题 | 目前答案 | 负责人 | 阻塞 |
+| ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 所有工具是否都支持 sub-feature 目录和 sub-feature 下的 `raw/` | 已定（agent 按用户 2026-12-25「别再问我了」定）：本仓库的工具都支持：`tools/run_sdd_mechanical.sh` 每次都在带 sub-feature 的真实目录上跑并通过。仓库以外的工具没有核实，是 UNKNOWN | AI 查完人决定 | 否 |
-| QUES-B | 行数上限要不要按 feature 的规模分档 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不分档，太长就拆篇 | 人决定 | 否 |
-| QUES-C | DSGN-B 的具体数字（800、1,000、600）是否合适 | 已定（agent 按用户 2026-12-25「别再问我了」定）：沿用现值 | 人决定 | 否 |
-| QUES-D | `raw/` 的六个子目录够不够用 | 已定（agent 按用户 2026-12-25「别再问我了」定）：够用，不加 | 人决定 | 否 |
-| QUES-E | 图（Mermaid）在 reader 里怎么渲染，要不要统一 | 用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，`report` 先照做；2026-12-25 起 design 的 `## Flow` 一节也用 Mermaid 流程图（ARD-DH、ARD-DI）。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改 | 人决定 | 否 |
-| QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：建议 100 到 400 行，上限 800 行，照现状 | 人决定 | 否 |
-| QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：照现状，2026-12-14 已做 | AI 查完人决定 | 否 |
-| QUES-H | `report` 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？ | 推迟：等用户的报告样例到了再定（spec-review 2026-12-12）。留着：要用户的报告样例 | 人决定 | 否 |
-| QUES-I | 流程图代码不计入行数上限（ARD-DH）以后，一篇文档里的流程图行数要不要另设上限？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另设上限；图太大时按步骤拆成几张 | 人决定 | 否 |
-| QUES-J | 每次改动不超过 10 行、200 字符的上限（parent DSGN-A），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符 | 已定（agent 按用户 2026-12-25「别再问我了」定）：流程图代码不受这个上限管，改一张流程图算一次改动；parent DSGN-A、`SPEC-STANDARD.md` 和 spec-write 已写明 | 人决定 | 否 |
+| QUES-A | 所有工具是否都支持 sub-feature 目录和 sub-feature 下的 `raw/` | 已定（agent 按用户 2026-12-25「别再问我了」定）：本仓库的工具都支持：`tools/run_sdd_mechanical.sh` 每次都在带 sub-feature 的真实目录上跑并通过。仓库以外的工具没有核实，是 UNKNOWN | AI 查完人决定 | no |
+| QUES-B | 行数上限要不要按 feature 的规模分档 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不分档，太长就拆篇 | 人决定 | no |
+| QUES-C | DSGN-B 的具体数字（800、1,000、600）是否合适 | 已定（agent 按用户 2026-12-25「别再问我了」定）：沿用现值 | 人决定 | no |
+| QUES-D | `raw/` 的六个子目录够不够用 | 已定（agent 按用户 2026-12-25「别再问我了」定）：够用，不加 | 人决定 | no |
+| QUES-E | 图（Mermaid）在 reader 里怎么渲染，要不要统一 | 用户 2026-12-12：尽量都用 Mermaid，HTML 和 artifact 都要能渲染。方向已定，`report` 先照做；2026-12-25 起 design 的 `## Flow` 一节也用 Mermaid 流程图（ARD-DH、ARD-DI）。没定的是：已有的 SVG 图要不要转、什么时候转，“只能用静态 SVG”那条规则的文字何时改 | 人决定 | no |
+| QUES-F | `report` 的建议行数和上限是多少（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：建议 100 到 400 行，上限 800 行，照现状 | 人决定 | no |
+| QUES-G | `report` 默认只留本地，具体怎么做到：忽略规则怎么写，网站怎么跳过，明说要提交的那一份怎么提交（DSGN-O）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：照现状，2026-12-14 已做 | AI 查完人决定 | no |
+| QUES-H | `report` 的章节要不要按常见的事故复盘写法调整，比如单列 Impact、给 Prevention 加负责人（DSGN-O）？ | 推迟：等用户的报告样例到了再定（spec-review 2026-12-12）。留着：要用户的报告样例 | 人决定 | no |
+| QUES-I | 流程图代码不计入行数上限（ARD-DH）以后，一篇文档里的流程图行数要不要另设上限？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另设上限；图太大时按步骤拆成几张 | 人决定 | no |
+| QUES-J | 每次改动不超过 10 行、200 字符的上限（parent DSGN-A），对流程图代码也适用吗？加一步常常要改几行，一行可能超过 200 字符 | 已定（agent 按用户 2026-12-25「别再问我了」定）：流程图代码不受这个上限管，改一张流程图算一次改动；parent DSGN-A、`SPEC-STANDARD.md` 和 spec-write 已写明 | 人决定 | no |
 
 ## Reversibility
 
@@ -612,3 +613,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | — | 2026-12-26 | DSGN-E 加三段版本号和「一律叫 spec」；DSGN-J 加决定之间的依赖和依赖复核（parent ARD-DN、ARD-DO） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-E：写明只有旧行的 Change Log 可以没有 Version 列；检查脚本原来就这样做 |
+| 0.2.0 | 2026-12-26 | DSGN-E：脚本读取的关键字用英文；未决问题表改用英文表头（parent ARD-DX） |

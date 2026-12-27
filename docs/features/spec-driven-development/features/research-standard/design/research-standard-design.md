@@ -322,13 +322,13 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 ## Open Questions
 
-| ID | 问题 | 目前答案 | 负责人 | 是否阻塞 |
+| ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 检查脚本和 build 脚本怎么支持研究类文档？ | 已解决（2026-11-26）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变；见 parent impl-plan 的 IMPL-AC 和 parent test-plan 的 TST-AB | AI 查完人决定 | 否 |
-| QUES-B | 本仓库的 skill 安装脚本运行时，要不要一起装 academic-research-skills plugin？ | 已解决：用户 2026-11-26 决定不一起装，plugin 由使用者自己安装 | 人决定 | 否 |
-| QUES-C | `~/project/stock` 里的英伟达研究要不要改成新名字？ | 已解决：skill 改完后用户 2026-11-26 要求迁移，已迁到新名字（stock 仓库的 `feat/research-names` 分支） | 人决定 | 否 |
-| QUES-D | ARD-AE 要不要因为 ARD-CM 划掉？ | 已解决：用户 2026-11-26 确认不划掉；ARD-CM 里写明对研究类题目改了 ARD-AE 的哪一部分 | 人决定 | 否 |
-| QUES-E | stock 仓库里已有的研究，什么时候补上 ARD-CO 的新字段（确认、来源级别、预测的两行）？ | 还没定。补上之前，检查脚本会对它报问题 | 人决定 | 否 |
+| QUES-A | 检查脚本和 build 脚本怎么支持研究类文档？ | 已解决（2026-11-26）：用一张类型对应表让现有检查认识研究类文档，软件文档的检查结果不变；见 parent impl-plan 的 IMPL-AC 和 parent test-plan 的 TST-AB | AI 查完人决定 | no |
+| QUES-B | 本仓库的 skill 安装脚本运行时，要不要一起装 academic-research-skills plugin？ | 已解决：用户 2026-11-26 决定不一起装，plugin 由使用者自己安装 | 人决定 | no |
+| QUES-C | `~/project/stock` 里的英伟达研究要不要改成新名字？ | 已解决：skill 改完后用户 2026-11-26 要求迁移，已迁到新名字（stock 仓库的 `feat/research-names` 分支） | 人决定 | no |
+| QUES-D | ARD-AE 要不要因为 ARD-CM 划掉？ | 已解决：用户 2026-11-26 确认不划掉；ARD-CM 里写明对研究类题目改了 ARD-AE 的哪一部分 | 人决定 | no |
+| QUES-E | stock 仓库里已有的研究，什么时候补上 ARD-CO 的新字段（确认、来源级别、预测的两行）？ | 还没定。补上之前，检查脚本会对它报问题 | 人决定 | no |
 
 ## Reversibility
 
@@ -346,3 +346,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | — | 2026-12-12 | 分工表后加一句：academic-research-skills 只用于个人课题（parent ARD-CV） |
 | — | 2026-12-26 | DSGN-F：网站的证据页列出引用每条证据的判断（parent IMPL-AE） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（parent ARD-DX） |

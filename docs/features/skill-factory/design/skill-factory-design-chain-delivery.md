@@ -81,7 +81,7 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 | 7 | implement 交给 auto-tdd | 写代码这一步，在事先商量好的测试接入点上做 | 代码和测试。auto-tdd 每通过一步提交一次，并把它跑过的测试用例的结果写进 test-plan | `import-skills/implement/SKILL.md` 的开头一段；`skills/auto-tdd/SKILL.md` 的 Incremental Commits 和 The test-plan 两小节 |
 | 8 | implement 交给审查 | 做完的全部改动。先用 matt-code-review，没有装时用通用的 `/code-review` | 审查通过以后提交到当前分支 | `import-skills/implement/SKILL.md` 的开头一段 |
 | 9 | implement 交给 spec-write | 这次工作改了外部看得到的行为、一个决定、一个任务或一个测试时，要跟着改的 spec | 同一个 PR 里的 design、impl-plan、test-plan。只改实现的重构、改名、内部优化不用改 spec | `import-skills/implement/SKILL.md` 的 The spec is part of the delivery 和 Skill Dependencies 两节 |
-| 10 | implement 直接写进 spec | 两种进度标记：任务的状态一行，和测试用例的结果 | impl-plan 里 `IMPL-*` 的状态改成 `进行中`，做完后改成 `已完成` 加日期和提交；test-plan 里跑过的 `TST-*` 写上结果。这是唯一不经 spec-write 的 spec 修改，标记在它们指的那次工作提交之后一起提交 | `import-skills/implement/SKILL.md` 的 Progress marks 一节 |
+| 10 | implement 直接写进 spec | 两种进度标记：任务的状态一行，和测试用例的结果 | impl-plan 里 `IMPL-*` 的状态改成 `in progress`，做完后改成 `done` 加日期和提交；test-plan 里跑过的 `TST-*` 写上结果。这是唯一不经 spec-write 的 spec 修改，标记在它们指的那次工作提交之后一起提交 | `import-skills/implement/SKILL.md` 的 Progress marks 一节 |
 | 11 | implement 交给 spec-ticket | 一张做完的工单：测试通过，审查结束 | spec-ticket 的 `done` 关闭这张工单，评论里写 `done: <代码仓库>@<提交>`，并去掉 `claimed` 标签 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 done 小节 |
 | 12 | implement 交给下一个会话 | 提前停下、PR 合并以后、会话快结束时，还剩什么没做 | spec-ticket 的 `handoff` 在这个 feature 的总 issue 下写一条交接评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 handoff 小节 |
 | 13 | PR 合并以后交给 spec-publish | 合并进主干的 spec 和它的 HTML 页面 | 本机网站 `http://localhost:8099/specs/` 上这个项目的站点 | wayfinder 的 SKILL.md 的 Spec site 一节；`skills/spec-publish/SKILL.md` 的 Process 一节。详见 DSGN-BT |
@@ -159,3 +159,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | — | 2026-12-25 | 需求对照的「测试用例」一列跟上改写后的 test plan |
 | — | 2026-12-25 | 从 downstream-delivery 搬进 skill-factory，内容不变；编号改成本 feature 的，新旧对照见 ARD-M；「需求对照」一节没有搬，那些需求由各 skill 自己的 PRD 写着 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | 状态的关键字改写成英文（SDD 的 ARD-DX） |

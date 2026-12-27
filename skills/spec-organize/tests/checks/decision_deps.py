@@ -97,10 +97,10 @@ def dependency_findings(now: dict[Key, Decision], before: dict[Key, Decision]) -
         name = _name(key, one)
         if one.deps is None:
             if not one.struck and one.date >= LINE_FROM:
-                findings.append(Finding("decision_deps", one.path, f"{name} has no dependency line; write **依赖：** with the decisions it rests on, or 无", "nice"))
+                findings.append(Finding("decision_deps", one.path, f"{name} has no dependency line; write **Depends on:** with the decisions it rests on, or none", "nice"))
             continue
         if not one.deps and not re.search(r"无|none", one.deps_text, re.I):
-            findings.append(Finding("decision_deps", one.path, f"{name}: the dependency line names no decision and does not say 无", "nice"))
+            findings.append(Finding("decision_deps", one.path, f"{name}: the dependency line names no decision and does not say none", "nice"))
         for dep in dict.fromkeys(one.deps):
             dependents.setdefault(dep, []).append(key)
             if dep not in now:
@@ -138,8 +138,8 @@ def dependency_findings(now: dict[Key, Decision], before: dict[Key, Decision]) -
         named = "、".join(_short(r, key) for r in roots[key])
         findings.append(Finding(
             "decision_deps", now[key].path,
-            f"{_name(key, now[key])} {'; '.join(reasons)}. Decide 保留, 改 or 作废 and write it in its "
-            f"appendix entry: **依赖复核：** {named} <date> 保留：<reason>", "nice"))
+            f"{_name(key, now[key])} {'; '.join(reasons)}. Decide keep, change or drop and write it in its "
+            f"appendix entry: **Dependency review:** {named} <date> keep: <reason>", "nice"))
     return findings
 
 

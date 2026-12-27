@@ -19,8 +19,8 @@ _A = re.compile(r"\*\*Answer(?: so far)?\.\*\*", re.I)
 _O = re.compile(r"\*\*(?:Owner|Who answered)(?: \([^)]*\))?\.\*\*", re.I)
 _SECTION = re.compile(r"^## Open Questions[ \t]*\n(.*?)(?=^## |\Z)", re.S | re.M)
 _ID = re.compile(r"(?:~~)?QUES-[A-Z]+(?:~~)?")
-# yes or no, optionally followed by a reason: "是：定稿前要先决定". "none" and "not sure" do not count.
-_BLOCKING = re.compile(r"(?:~~)?(?:yes|no|是|否)(?![A-Za-z]).*", re.I | re.S)
+# What `ww lead` reads: yes, with a reason or not ("是：定稿前要先决定"), or a bare no.
+_BLOCKING = re.compile(r"(?:yes\b|是).*|no|否", re.I | re.S)
 COLUMNS = 5
 
 
@@ -41,6 +41,9 @@ def _check_table(rel: str, rows: list[list[str]]) -> list[Finding]:
     if len(rows[0]) != COLUMNS:
         findings.append(Finding("open_questions", rel, f"tracker table needs {COLUMNS} columns: ID, question, answer so far, owner, blocking"))
         return findings
+    header = [c.strip("* ").lower() for c in rows[0]]
+    if header[0] != "id" or header[1] not in ("question", "问题") or header[-1] != "blocking":
+        findings.append(Finding("open_questions", rel, f"the header is `ID | Question | Answer so far | Owner | Blocking`, in English (ARD-DX): {' | '.join(rows[0])}"))
     for cells in rows[1:]:
         if not _ID.fullmatch(cells[0]):
             findings.append(Finding("open_questions", rel, f"tracker row ID must be QUES-<letter>: {cells[0]!r}"))
@@ -49,7 +52,7 @@ def _check_table(rel: str, rows: list[list[str]]) -> list[Finding]:
         elif not all(cells):
             findings.append(Finding("open_questions", rel, f"{cells[0]}: a cell is empty; write the question, answer so far, owner and blocking"))
         elif not _BLOCKING.fullmatch(cells[-1]):
-            findings.append(Finding("open_questions", rel, f"{cells[0]}: blocking must start with yes or no (是 / 否): {cells[-1]!r}"))
+            findings.append(Finding("open_questions", rel, f"{cells[0]}: blocking is yes, with a reason or not, or a bare no: {cells[-1]!r}"))
     return findings
 
 

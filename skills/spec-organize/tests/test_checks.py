@@ -268,7 +268,7 @@ def test_impl_blocks_without_depends_flagged(tmp_path):
 
     body = _task("IMPL-A", "无", "IMPL-B") + _task("IMPL-B", "无", "无")
     msgs = [f.message for f in check_impl_tasks(_impl_plan(tmp_path, body))]
-    assert msgs == ["IMPL-A blocks IMPL-B, but IMPL-B 依赖 does not name IMPL-A"]
+    assert msgs == ["IMPL-A blocks IMPL-B, but IMPL-B Depends on does not name IMPL-A"]
 
 
 def test_impl_depends_without_blocks_flagged(tmp_path):
@@ -276,7 +276,7 @@ def test_impl_depends_without_blocks_flagged(tmp_path):
 
     body = _task("IMPL-A", "无", "无") + _task("IMPL-B", "IMPL-A", "无")
     msgs = [f.message for f in check_impl_tasks(_impl_plan(tmp_path, body))]
-    assert msgs == ["IMPL-B depends on IMPL-A, but IMPL-A 挡住 does not name IMPL-B"]
+    assert msgs == ["IMPL-B depends on IMPL-A, but IMPL-A Blocks does not name IMPL-B"]
 
 
 def _task_en(ident, deps, blocks):
@@ -290,7 +290,7 @@ def test_impl_edges_english_labels(tmp_path):
     assert check_impl_tasks(_impl_plan(tmp_path, ok)) == []
     bad = _task_en("IMPL-A", "none", "IMPL-B") + _task_en("IMPL-B", "none", "none")
     msgs = [f.message for f in check_impl_tasks(_impl_plan(tmp_path, bad))]
-    assert msgs == ["IMPL-A blocks IMPL-B, but IMPL-B 依赖 does not name IMPL-A"]
+    assert msgs == ["IMPL-A blocks IMPL-B, but IMPL-B Depends on does not name IMPL-A"]
 
 
 def test_impl_id_followed_by_cjk_matches(tmp_path):
@@ -298,7 +298,7 @@ def test_impl_id_followed_by_cjk_matches(tmp_path):
 
     body = _task("IMPL-A", "无", "IMPL-B的语义部分") + _task("IMPL-B", "无", "无")
     msgs = [f.message for f in check_impl_tasks(_impl_plan(tmp_path, body))]
-    assert msgs == ["IMPL-A blocks IMPL-B, but IMPL-B 依赖 does not name IMPL-A"]
+    assert msgs == ["IMPL-A blocks IMPL-B, but IMPL-B Depends on does not name IMPL-A"]
 
 
 def test_neg_impl_blocks_one_way():
@@ -314,9 +314,9 @@ def test_impl_missing_depends_or_blocks_line_flagged(tmp_path):
 
     body = "## IMPL-A — x\n\n**Verify:** ok.\n\n## IMPL-B — y\n\n**依赖：** 无。\n\n**Verify:** ok.\n"
     msgs = [f.message for f in check_impl_tasks(_impl_plan(tmp_path, body))]
-    assert "IMPL-A needs a 依赖/Depends on line (write 无 if none)" in msgs
-    assert "IMPL-A needs a 挡住/Blocks line (write 无 if none)" in msgs
-    assert "IMPL-B needs a 挡住/Blocks line (write 无 if none)" in msgs
+    assert "IMPL-A needs a **Depends on:** line (write none if there is none)" in msgs
+    assert "IMPL-A needs a **Blocks:** line (write none if there is none)" in msgs
+    assert "IMPL-B needs a **Blocks:** line (write none if there is none)" in msgs
 
 
 def test_registry_provenance_splits_check_lists(tmp_path):
@@ -366,12 +366,29 @@ type: design
 
 ## Open Questions
 
-| ID | 问题 | 目前答案 | Owner | Blocking |
+| ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
 {rows}
 
 ## Reversibility
 """
+
+
+@pytest.mark.parametrize("old, new", [("| Question |", "| Topic |"), ("| ID |", "| No. |"), ("| no |", "| no: later |")])
+def test_neg_tracker_that_ww_lead_cannot_read(old, new):
+    from checks.open_questions import check_open_questions
+
+    text = _OQ.format(rows="| QUES-A | a | b | c | no |")
+    assert not check_open_questions(Path("x.md"), text)
+    assert len(check_open_questions(Path("x.md"), text.replace(old, new))) == 1
+
+
+@pytest.mark.parametrize("column", ["阻塞", "是否阻塞"])
+def test_neg_tracker_header_is_not_english(column):
+    from checks.open_questions import check_open_questions
+
+    text = _OQ.format(rows="| QUES-A | a | b | c | no |").replace("| Blocking |", f"| {column} |")
+    assert ["in English" in f.message for f in check_open_questions(Path("x.md"), text)] == [True]
 
 
 @pytest.mark.parametrize(
@@ -486,8 +503,8 @@ def test_open_question_example_in_a_code_fence_is_not_the_tracker():
 def test_open_question_section_with_two_tables_reads_both():
     from checks.open_questions import check_open_questions
 
-    second = "\n\nResolved:\n\n| ID | 问题 | 目前答案 | Owner | Blocking |\n|---|---|---|---|---|\n{row}"
-    ok = "| QUES-A | a | b | c | no |" + second.format(row="| ~~QUES-B~~ | a | b | c | 否。已解决 |")
+    second = "\n\nResolved:\n\n| ID | Question | Answer so far | Owner | Blocking |\n|---|---|---|---|---|\n{row}"
+    ok = "| QUES-A | a | b | c | no |" + second.format(row="| ~~QUES-B~~ | a | b，已解决 | c | 否 |")
     assert not check_open_questions(Path("x.md"), _OQ.format(rows=ok))
     bad = "| QUES-A | a | b | c | no |" + second.format(row="| OQ-2 | a | b | c | no |")
     assert check_open_questions(Path("x.md"), _OQ.format(rows=bad))

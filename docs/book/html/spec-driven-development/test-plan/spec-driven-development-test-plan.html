@@ -452,6 +452,10 @@
 <p><strong>目标：</strong> Version 列里的新行不是三段号、或没有比上一行高，要报错；2026-12-27 起的行所在的表没有 Version 列，也要报错；旧的两段号不报；文档和 skill 里出现 spec 的中文译名要报错（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AA">PRD-AA</a>、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AC">PRD-AC</a>）。该升哪一段由人判断，不测。</p>
 <p><strong>判定：</strong> Python（<code>test_change_log_version.py</code>；反例 <code>bad-change-log-version</code> 和 <code>bad-wording</code>）。</p>
 <p>结果：通过 2026-12-26</p>
+<a id="tst-bg--关键字用英文"></a><h4 id="TST-BG"><a id="tst-bg"></a><a class="id-ref" href="#TST-BG">TST-BG</a> — 关键字用英文</h4>
+<p><strong>目标：</strong> 未决问题表的表头或 <code>Blocking</code> 的取值是 <code>ww lead</code> 读不懂的写法时，要报错（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AD">PRD-AD</a>）。其余关键字没有自动检查，是 Unverified。</p>
+<p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_neg_tracker_header_is_not_english</code> 和 <code>test_neg_tracker_that_ww_lead_cannot_read</code>）。</p>
+<p>Result: pass 2026-12-26</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ"><a id="tst-aq"></a><a class="id-ref" href="#TST-AQ">TST-AQ</a> — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="../decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AB">PRD-AB</a>）。</p>
 <p><strong>判定：</strong> Python（<code>test_decision_deps.py</code>；反例 <code>decision-deps</code>）。手工：在仓库的一份副本里打开 git 钩子，划掉 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a> 再提交，应当看到 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a> 被点名、提交成功；给 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a> 记一行「依赖复核」再提交，应当没有警告。</p>
@@ -462,7 +466,7 @@
 <li><a class="id-ref" href="#TST-B">TST-B</a>：检查脚本失效就停。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-V">TST-V</a>：design 的覆盖、证据、可读性。这一步的 <a class="id-ref" href="#TST-V">TST-V</a> 只测 SDD 自己的文档。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a>，然后 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 <a class="id-ref" href="#TST-M">TST-M</a>。</li>
-<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AP">TST-AP</a>、<a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AX">TST-AX</a>、<a class="id-ref" href="#TST-BF">TST-BF</a>。</li>
+<li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AP">TST-AP</a>、<a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AX">TST-AX</a>、<a class="id-ref" href="#TST-BF">TST-BF</a>、<a class="id-ref" href="#TST-BG">TST-BG</a>。</li>
 <li><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>，然后对 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-E">TST-E</a> 里 spec-write 写出的文档跑 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
 <li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>。</li>
 <li><a class="id-ref" href="#TST-Q">TST-Q</a>：mock 执行。</li>
@@ -628,6 +632,10 @@
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AC">PRD-AC</a></td>
 <td><a class="id-ref" href="#TST-AP">TST-AP</a></td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AD">PRD-AD</a></td>
+<td><a class="id-ref" href="#TST-BG">TST-BG</a></td>
 </tr>
 </tbody></table></div>
 <p>document-standard 的 reader PRD：</p>
@@ -1139,6 +1147,11 @@
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>范例又改过：<a class="id-ref" href="#TST-D">TST-D</a> 等人认可；<a class="id-ref" href="#TST-H">TST-H</a> 重跑六次，仍失败（最近三轮 1 条误报）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-26</td>
+<td>新增 <a class="id-ref" href="#TST-BG">TST-BG</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
