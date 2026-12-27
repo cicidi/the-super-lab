@@ -272,7 +272,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td id="TST-AB"><a id="tst-ab"></a><a class="id-ref" href="#TST-AB">TST-AB</a></td>
 <td>每周的检查在 GitHub 上手动跑一次：<code>gh workflow run imported-skills.yml</code></td>
 <td>列出每个导入的 skill；有变化时这次运行失败</td>
-<td>未跑：合并进 master 以后才能跑</td>
+<td>通过 2026-12-27：列出 6 个，其中 4 个旧的有变化，所以运行失败（GitHub Actions 运行 52171440089）</td>
 </tr>
 </tbody></table></div>
 <h3 id="test-execution-order">Test Execution Order</h3>
@@ -473,6 +473,11 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>：更新导入的 skill；重跑 <a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a></td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-AB">TST-AB</a> 跑过</td>
 </tr>
 </tbody></table></div>
       </div>

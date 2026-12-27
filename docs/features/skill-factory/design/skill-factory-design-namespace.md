@@ -115,7 +115,7 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 |---|---|
 | DSGN-BD 源文件用裸名 | 做到，由 `check_skills.py` 检查 |
 | DSGN-BE、DSGN-BF 在 Claude Code 里带前缀 | 做到：三处改动已合并，用户的机器已从旧安装迁移（test-plan 的 TST-S） |
-| DSGN-BE 两个 humanizer 包 | 2026-12-27 还没做到：等 walter-worker 的 marketplace 加上它们（IMPL-J）。在那以前，它们会显示在 `mattpocock-skills:` 下面 |
+| DSGN-BE 两个 humanizer 包 | 做到（2026-12-27）：更新 `walter-worker` 时它们自动装上，新会话里名字正确 |
 | DSGN-BE 个人包单独安装 | 做到：它不是 `walter-worker` 的依赖，要另外运行一次安装 |
 | DSGN-BF OpenCode 和 Cursor 用裸名 | 做到 |
 | DSGN-BG 互相引用用裸名 | 现有的文件都这样写，靠约定，没有脚本挡住带前缀的写法 |
@@ -146,3 +146,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | — | 2026-12-26 | DSGN-BG 引用新的 PRD-W，写明由哪个脚本查 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-BE 加两个包：`blader-humanizer` 和 `op7418-humanizer-zh` |
+| 0.2.1 | 2026-12-27 | 两个 humanizer 包已经能装 |
