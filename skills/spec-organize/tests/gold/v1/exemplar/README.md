@@ -24,6 +24,12 @@
 - QUES-J, K and the new R are blocking. Each question names the task that answers it, or says that none does. QUES-A also asks whether 17 is the current generation.
 - The budget number and the list of channels are written once and linked. `未提供` and `UNKNOWN` are told apart in the glossary. The long rules and the purchase path are split into short sentences and steps.
 
+**Corrected a third time on 2026-12-26**, for three faults that TST-H kept reporting. The owner agreed to these three changes on 2026-12-26, before they were made. What changed:
+
+- The evidence cell of the Trade-In row says `UNKNOWN`; "not given" is the answer, and stands in QUES-B.
+- The glossary explains 结账总价 (the checkout total).
+- The Open Questions intro says what a question with `Blocking` `no` does and does not stop, and IMPL-B is done once the user was asked QUES-D and QUES-F, answered or not.
+
 Its facts were compared with `../context.md`. One reading goes further than the pack: ARD-F gives up automatic ordering because the requirement leaves payment out. What the pack does not say is written as an open question or `未提供`.
 
 The dates in the documents belong to the example: it is written as of 2026-11-01. So a review takes that date as today, a deadline after it has not passed, and corrections are listed here, not in the Change Logs of the documents.
