@@ -5,7 +5,7 @@ state: draft
 final_date: 2026-10-30
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-27
 ---
 
 # Document Standard — 文档标准
@@ -280,11 +280,12 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
   冒号写在加粗的星号里面，例如 `**依赖：**`、`**Depends on:**`；`Verify` 后面用半角冒号。完成标准一行也可以写 `Done when:`。`**Challenged.**`（`**复议。**`）后面是句号。
 
-**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管；已有的 `## Flow` 不因为这一条删减（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：
+**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：
 
 - 一个事实只写一次，写在管它的那篇文档里，别处放链接。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 `SKILL.md`。
 - 一句话去掉以后，维护的人做法不会变，就不写。
-- 分支多、文字说不清时才画流程图。不画时，逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
+- 流程图不算冗余：skill 的 `## Flow` 画出每一步和每个分支，不为省字而不画或少画（[ARD-EE](../../../decision-history/spec-driven-development-decision-history.md#ard-ee)）。
+- 逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
 - 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
@@ -652,3 +653,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
 | 0.5.0 | 2026-12-27 | DSGN-E：关键字中英文都算对，加对照表（parent ARD-EA） |
 | 0.6.0 | 2026-12-27 | DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED） |
+| 0.7.0 | 2026-12-27 | DSGN-E「精简」：流程图都画全；三个问题每篇都要想（parent ARD-EE） |

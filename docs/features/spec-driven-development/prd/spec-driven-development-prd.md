@@ -5,7 +5,7 @@ state: draft
 health: active
 owner: cicidi
 version: "1.0.56"
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # Spec-Driven Development — PRD
@@ -164,7 +164,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，中文和英文都要支持；例外见 document-standard 的 DSGN-E（[ARD-EA](../decision-history/spec-driven-development-decision-history.md#ard-ea)）。
 
-**PRD-AE**：spec 要精简，新旧文字都管（ARD-EB）：没有内容的可省章节不写，一个事实只写一次，分支复杂才画流程图，不影响维护者做法的句子不写。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
+**PRD-AE**：spec 要精简，新旧文字都管（ARD-EB）：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，每一步和每个分支都画（[ARD-EE](../decision-history/spec-driven-development-decision-history.md#ard-ee)）。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
 
 **PRD-AF**：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（[ARD-EC](../decision-history/spec-driven-development-decision-history.md#ard-ec)）。
 
@@ -236,3 +236,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.3.0 | 2026-12-26 | 新增 PRD-AE：新写的 spec 要精简（ARD-DY） |
 | 0.4.0 | 2026-12-27 | PRD-AD：关键字中英文都要支持（ARD-EA） |
 | 0.5.0 | 2026-12-27 | PRD-C：大改可以申请例外（ARD-ED）；PRD-AE：精简不分新旧（ARD-EB）；新增 PRD-AF：复议（ARD-EC） |
+| 0.6.0 | 2026-12-27 | PRD-AE：去掉「分支复杂才画流程图」，流程图都画全（ARD-EE） |

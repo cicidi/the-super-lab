@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-EE">ARD-EE</a></td>
+<td>2026-12-27</td>
+<td>流程图不算冗余：每个 skill 的 design 都画出每一步和每个分支，新旧一样；撤回 <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「分支复杂才画图」</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-ED">ARD-ED</a></td>
 <td>2026-12-27</td>
 <td>AI 认为需要一次超过 10 行或 200 字符的大改时，说明理由，申请例外；人同意后一次改完，记在 Change Log 里，不再为此记 ARD</td>
@@ -693,6 +698,12 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ee"></a>
+<a id="ard-ee--流程图都画全"></a><h4 id="ARD-EE"><a class="id-ref" href="#ARD-EE">ARD-EE</a> — 流程图都画全</h4>
+<p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a>, <a href="#ard-eb">ARD-EB</a></p>
+<p><strong>原因。</strong> 用户看了精简的结果后说「flow 流程图本来就是要得」（2026-12-27，会话 c6dbb676）。<code>pic-to-txt</code> 少掉的字有一半以上是流程图，它们被当成重复删掉了。</p>
+<p><strong>规则。</strong> 每个 skill 的 design，<code>## Flow</code> 都画全。精简只管文字。</p>
+<p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「分支复杂才画图」作废，其余不变；<a class="id-ref" href="#ARD-EB">ARD-EB</a> 只保住已有的流程图，现在新写的也要画全。</p>
 <a id="ard-ed"></a>
 <a id="ard-ed--改动大时申请例外"></a><h4 id="ARD-ED"><a class="id-ref" href="#ARD-ED">ARD-ED</a> — 改动大时申请例外</h4>
 <p><strong>Depends on:</strong> <a href="#ard-ce">ARD-CE</a></p>
@@ -718,6 +729,7 @@
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「新写的」和「旧内容不因为这一条去改」；<a class="id-ref" href="#ARD-DZ">ARD-DZ</a> 的「只管新写的内容，旧文档不用改」。两条的其余部分不变。「分支多才画流程图」那一条没有动，已有的 <code>## Flow</code> 不因为精简删减。</p>
 <p><strong>放弃的方案。</strong> 保留新旧之分，只让审查多报一种：审查的人仍然要分新旧。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：这一句不要。<a class="id-ref" href="#ARD-DZ">ARD-DZ</a> 也跟着不分新旧，是 agent 定的，因为它的「新」借的是 <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的定义。已有的流程图不因此删减，也是 agent 定的：用户 2026-12-27 说过流程图本来就是要的（会话 c6dbb676）。</p>
+<p><strong>后来的修改。</strong> 「分支多才画流程图」那一条已撤回，新写的 <code>## Flow</code> 也要画全（<a href="#ard-ee">ARD-EE</a>）。</p>
 <a id="ard-ea"></a>
 <a id="ard-ea--关键字中英文都算对"></a><h4 id="ARD-EA"><a class="id-ref" href="#ARD-EA">ARD-EA</a> — 关键字中英文都算对</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -765,7 +777,7 @@
 <p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-AV">ARD-AV</a> 的「13 个必需章节」改为 5 个；skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
-<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。流程图那一条和必需章节减到 5 个不变。</p>
+<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 <a href="#ard-ee">ARD-EE</a> 撤回，skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 恢复原样；上表的定稿字数是没画流程图时量的。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX"><a class="id-ref" href="#ARD-DX">ARD-DX</a> — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -1842,6 +1854,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>3.0.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-EB">ARD-EB</a>（精简不分新旧）、<a class="id-ref" href="#ARD-EC">ARD-EC</a>（复议）、<a class="id-ref" href="#ARD-ED">ARD-ED</a>（申请例外）；改了 <a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-DZ">ARD-DZ</a>、<a class="id-ref" href="#ARD-CE">ARD-CE</a> 各一句</td>
+</tr>
+<tr>
+<td>4.0.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-EE">ARD-EE</a>：流程图都画全；改了 <a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-EB">ARD-EB</a> 各一句</td>
 </tr>
 </tbody></table></div>
       </div>
