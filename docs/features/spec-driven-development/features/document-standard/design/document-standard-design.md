@@ -246,11 +246,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 
 KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 [PRD-Q](../../../prd/spec-driven-development-prd.md) 要求方法通用）。
 
-**impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**Depends on:**`、`**Blocks:**`，没有就写 `none`；完成标准写在 `Verify:` 一行（[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。
+**impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**Depends on:**`、`**Blocks:**`，没有就写 `none`；完成标准写在 `Verify:` 一行（中文写法见「可读性」的中英文对照表，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。
 
-**任务状态（MUST，由 spec-write 和 implement 执行）。** 每个新写的或动到的 `IMPL-*`，标题下第一行是状态：`Status: todo`、`Status: in progress`，或 `Status: done 2026-12-13 (PR #81)`（[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。完成要写日期，再写 commit 或 PR。只做了一部分，写 `in progress: 还差什么`；决定不做，写 `dropped 2026-12-13 (ARD-B)`。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
+**任务状态（MUST，由 spec-write 和 implement 执行）。** 每个新写的或动到的 `IMPL-*`，标题下第一行是状态：`Status: todo`、`Status: in progress`，或 `Status: done 2026-12-13 (PR #81)`（中文写法见「可读性」的中英文对照表，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。完成要写日期，再写 commit 或 PR。只做了一部分，写 `in progress: 还差什么`；决定不做，写 `dropped 2026-12-13 (ARD-B)`。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
 
-**测试结果（MUST，由 implement 和 auto-tdd 执行）。** 每个新写的或动到的 `TST-*` 有结果。用例表里，结果是最后一列，列名只能是 `Result`；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 `Result: …`。值是 `not run`、`pass 2026-12-13`、`fail 2026-12-13: 原因`，或 `n/a: 原因`（[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 `not run`；以后跑失败了就写失败，对应的任务改回 `in progress`（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
+**测试结果（MUST，由 implement 和 auto-tdd 执行）。** 每个新写的或动到的 `TST-*` 有结果。用例表里，结果是最后一列，列名只能是 `Result` 或「结果」；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 `Result: …`。值是 `not run`、`pass 2026-12-13`、`fail 2026-12-13: 原因`，或 `n/a: 原因`（中文写法见「可读性」的中英文对照表，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 `not run`；以后跑失败了就写失败，对应的任务改回 `in progress`（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。
 
 **引用代码（MUST）。** 写「某文件第几行」时，同时写明是哪个 commit（[ARD-AQ](../../../decision-history/spec-driven-development-decision-history.md#ard-aq)）。
 
@@ -266,7 +266,18 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 - 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。检查脚本 `wording` 查 `docs/features/` 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。
 - 正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - 必需章节的标题和编号用英文。
-- 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，新写和改到的一律用英文（MUST，「新」的意思见下面的「精简」，parent PRD 的 PRD-AD，[ARD-DX](../../../decision-history/spec-driven-development-decision-history.md#ard-dx)）。例如 `Blocking`、`Status: todo`、`Depends on:`。说明文字仍可用中文。旧文档的中文写法不迁移，脚本照样认；只有 `Blocking` 这个表头，旧文档也要改，因为 `ww lead` 只认它。研究类文档的标签、「子问题归属」表和交接模板暂时不变，因为读它们的脚本或 skill 还按中文写。
+- 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，中文和英文都算对，新旧文档一样（parent PRD 的 PRD-AD，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。spec-write 新写时默认用英文；审查时不因为用了哪种语言报问题。有两处不能换：未决问题表的 `Blocking` 表头，只能用英文（MUST），因为 `ww lead`（walter-worker 的命令，开工前读这张表）只认它。研究类文档的标签、「子问题归属」表和交接模板只用中文，因为读它们的脚本或 skill 还按中文写。
+
+  | 用在哪里 | 英文 | 中文 |
+  |---|---|---|
+  | 任务和用例的标签 | `Status`、`Depends on`、`Blocks`、`Verify`、`Result` | 状态、依赖、挡住、完成标准、结果 |
+  | 任务的状态 | `todo`、`in progress`、`done`、`dropped` | 未开始、进行中、已完成、不做 |
+  | 用例的结果 | `not run`、`pass`、`fail`、`n/a` | 未跑、通过、失败、不适用 |
+  | 决定的依赖 | `Depends on`、`Dependency review`、`keep`、`change`、`drop` | 依赖、依赖复核、保留、改、作废 |
+  | 其他取值 | `none`、`yes`、`no` | 无、是、否 |
+  | 未决问题表的表头 | `Question` | 问题 |
+
+  冒号写在加粗的星号里面，例如 `**依赖：**`、`**Depends on:**`；`Verify` 后面用半角冒号。完成标准一行也可以写 `Done when:`。
 
 **精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。「新」指 Change Log 第一行是 2026-12-27 或以后的文档，和这次改动新加的行；分不清就当旧的，旧内容不因为这一条去改：
 
@@ -626,3 +637,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.2.0 | 2026-12-26 | DSGN-E：脚本读取的关键字用英文；未决问题表改用英文表头（parent ARD-DX） |
 | 0.3.0 | 2026-12-26 | DSGN-E：design 的 8 个章节和 prd 的 User Stories 改为可省；新增「精简」（parent ARD-DY） |
 | 0.4.0 | 2026-12-26 | DSGN-E：自己起的名字和照搬的行话，每篇各解释一次；没有 parent 的 feature 不必有术语表（parent ARD-DZ） |
+| 0.5.0 | 2026-12-27 | DSGN-E：关键字中英文都算对，加对照表（parent ARD-EA） |

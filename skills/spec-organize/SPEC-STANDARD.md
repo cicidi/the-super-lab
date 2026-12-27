@@ -55,13 +55,13 @@ unresolved items with an owner. `Reversibility` covers undo/return/rollback.
 
 ## impl-plan tasks (MUST)
 
-Each `IMPL-*` has a `**Depends on:**` line and a `**Blocks:**` line, writing `none` when there is none, and a done line (`Verify:`). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it). High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).
+Each `IMPL-*` has a `**Depends on:**` line and a `**Blocks:**` line, writing `none` when there is none, and a done line (`Verify:`; the Chinese forms: **Keywords** below). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it). High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).
 
 The first line under the heading of a new or touched `IMPL-*` is its status: `Status: todo` / `in progress` / `done <date> (<commit or PR>)`. Partly done is `in progress: <what is left>`; a task given up is `dropped <date> (<ARD>)`. Replace an old `现状：` sentence that says the same (ARD-CY).
 
 ## test-plan results (MUST)
 
-A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
+A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` or `结果` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
 
 Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ).
 
@@ -71,9 +71,22 @@ Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IM
 IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence.
 Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
-## Keywords (MUST, ARD-DX)
+## Keywords (MUST, ARD-EA)
 
-A keyword that a script or a skill reads (a table header, a label at the start of a line, one of its fixed values) is English in everything new or touched (what counts as new: **Concise** below); the prose around it may be Chinese. The Chinese forms of old documents stay readable and are not migrated, except the header `Blocking`: `ww lead` reads no other word, so old documents need it too. Not yet covered, because the scripts and skills that read them still use Chinese: the labels of **Research topics**, the `子问题归属` table and the handoff template.
+A keyword that a script or a skill reads (a label at the start of a line, a table header, one of its fixed values) may be English or Chinese, in old and new documents alike. New text uses English by default, and that is a preference: the language of a keyword is never a finding. The pairs:
+
+| Where | English | Chinese |
+|---|---|---|
+| Labels of tasks and cases | `Status`, `Depends on`, `Blocks`, `Verify`, `Result` | 状态、依赖、挡住、完成标准、结果 |
+| Status of a task | `todo`, `in progress`, `done`, `dropped` | 未开始、进行中、已完成、不做 |
+| Result of a case | `not run`, `pass`, `fail`, `n/a` | 未跑、通过、失败、不适用 |
+| Dependencies of a decision | `Depends on`, `Dependency review`, `keep`, `change`, `drop` | 依赖、依赖复核、保留、改、作废 |
+| Other values | `none`, `yes`, `no` | 无、是、否 |
+| Header of the open-questions table | `Question` | 问题 |
+
+The colon stands inside the bold marks (`**依赖：**`, `**Depends on:**`), and `Verify` takes a half-width colon. A done line may also read `Done when:`.
+
+Two things have one form only. The header `Blocking` of the open-questions table is English everywhere, because `ww lead` (the walter-worker command that reads that table before work starts) reads no other word. The labels of **Research topics**, the `子问题归属` table and the handoff template are Chinese, because the scripts and skills that read them are.
 
 ## Edits to existing prose (MUST)
 
@@ -103,7 +116,7 @@ An undergraduate programmer who reads only this one document must understand it 
 
 ## Open questions (MUST)
 
-One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG), under the header `ID | Question | Answer so far | Owner | Blocking` (ARD-DX). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG), under the header `ID | Question | Answer so far | Owner | Blocking` (ARD-EA). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
 
 The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a `QUES-*` row is blocking, and it reads only the entry file (ARD-DJ).
 
