@@ -18,6 +18,7 @@ skill-factory 层面的决策在 [parent decision history](../../../decision-his
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-O | 2026-12-27 | 查资料的是通用的子 agent，由它加载 research 这个 skill |
 | ARD-N | 2026-12-27 | 跟进原仓库的四处：调研结论再和人讨论、按标签认类型、第二遍才写引用、结论写在指定标题下 |
 | ARD-M | 2026-12-12 | interview 默认改用 research 的访谈方法；investigate 接口改名 lookup；brief 类型 grilling 不改名；调研结果默认写到 feature 的 `raw/research/` |
 | ARD-L | 2026-11-24 | 流水线改指 spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd；spec 是文档，母工单由 spec-ticket 建 |
@@ -34,6 +35,14 @@ skill-factory 层面的决策在 [parent decision history](../../../decision-his
 | ~~ARD-K~~ | ~~2026-08-02~~ | ~~把 wayfinder 的术语整体换成《绝命毒师》的词~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+### ARD-O
+
+**Depends on:** ARD-M
+
+理由：原来写「由 `research` subagent 解决」。2026-12-27 真跑一次，模型去启动名叫 `research` 的 agent 类型，得到「Agent type 'research' not found」，于是没有启动子 agent，自己查了。research 是 skill，不是 agent 类型。
+
+**不采用。** 给仓库加一个名叫 research 的 agent 类型：多一样要维护的东西，没装它的地方照样失败。
 
 ### ARD-N
 
@@ -141,3 +150,4 @@ agent 为什么推荐 brief，会话记录已不在本机，属于 UNKNOWN。
 | — | 2026-12-14 | ARD-L 加「后来的修改」：有地图就不开母工单（spec-driven-development 的 ARD-DC） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 ARD-N：跟进原仓库到 c00d7366 |
+| 0.3.0 | 2026-12-27 | 加 ARD-O：没有名叫 research 的 agent 类型 |

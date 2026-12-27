@@ -56,3 +56,10 @@ def test_wayfinder_no_longer_keeps_the_map_in_the_worktree():
     text = SKILL.read_text(encoding="utf-8")
     for gone in ("raw/state/wayfinder", "docs/state/wayfinder-", "always create the map"):
         assert gone not in text, gone
+
+
+def test_a_research_brief_goes_to_a_subagent_that_exists():
+    """`research` is a skill; an agent type of that name is not there (wayfinder ARD-O)."""
+    text = SKILL.read_text(encoding="utf-8")
+    assert "`research` **subagent**" not in text and "`research` subagent" not in text
+    assert text.count("load the `research` skill and use its lookup method") == 2
