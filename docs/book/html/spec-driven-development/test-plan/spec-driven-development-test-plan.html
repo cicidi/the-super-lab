@@ -211,7 +211,7 @@
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
 <p>结果：通过 2026-12-26</p>
-<p>用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。</p>
+<p>用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a> — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
 <p>结果：通过 2026-12-26</p>
@@ -223,14 +223,14 @@
 <p>只去掉前一行时，文档完全没提 USD 900，5 票都是不通过。两行都去掉后重跑，文档把 USD 900 定为当前上限，划掉了较早的那条决定，并请用户确认，5 票里 4 票通过。</p>
 <p>家人意见不一也改过 spec-write。最后一次重跑四种时，它连着三次没通过：文档一边请用户选，一边又因为妻子「已确认」就在 ARD 里排除了 Pro。spec-write 写明某个人的确认不等于用户的决定以后，又跑三次，都通过。</p>
 <p>改完以后其余三种也各重跑一次，都通过，每次 3 票都是通过。这几次用的都是改过的范例和同一版 spec-write。</p>
-<p>spec-write 加了 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a> 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。</p>
+<p>spec-write 加了 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a> 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。范例又改了三处以后，中途改主意重跑一次，5 票都通过。</p>
 <a id="tst-g--审查真实的文档"></a><h4 id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a> — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果（<a href="../../../../../tools/compare_review_report.py"><code>tools/compare_review_report.py</code></a>）。</p>
 <p>结果：通过 2026-12-26</p>
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a> — spec-review 找问题的能力</h4>
 <p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 5 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 对照。</p>
-<p>Result: fail 2026-12-26: 16 个案例都找到；干净的范例上最近三轮的 5 条里有 1 条误报</p>
+<p>Result: fail 2026-12-26: 16 个案例都找到；干净的范例上最近三轮的 5 条里有 2 条误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 <a class="id-ref" href="../../skill-factory/features/spec-review/design/spec-review-design.html#DSGN-E">DSGN-E</a>。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
 <p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -266,13 +266,13 @@
 <li><strong>第二次：</strong> 三轮报了 0、2、1 条，agent 逐条对照，都是真问题，没有误报。5 个语义案例重跑，都找到。第一轮的报告写着「None at level 3 or higher」，当时脚本不认得，算成出错；脚本改好后重读同一份报告，是 0 条。</li>
 <li><strong>第三次：</strong> 规则按审查意见改过措辞，重跑。报了 6 条，2 条误报，是同一件事：说依据一栏的 <code>UNKNOWN</code> 和未决问题里的「未提供」矛盾。标准补写了这两栏的区别。</li>
 <li><strong>第四次：</strong> 报了 5 条，1 条误报：说排除 Pro Max 的理由在 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 里找不到，其实那里写的范围就是标准版、Plus 和 Pro。其中一轮的报告脚本不认得，由 agent 读。</li>
+<li><strong>第五次：</strong> 用户同意后改了范例里反复报的三处，再审。报了 5 条，2 条误报，又是拿英文关键字的规则查旧文档，虽然 spec-review 已经写明不该查。</li>
 </ul>
-<p>四次里只有第二次没有误报，每次的误报都不是同一条。没有再改规则、再重跑；这个通过条件要不要调整，等用户决定。</p>
-<p>真问题里反复报的是下面三条，还没有改进范例，等用户决定：</p>
+<p>五次里只有第二次没有误报。没有再改规则、再重跑；这个通过条件要不要调整，等用户决定。</p>
+<p>第五次的真问题有三条。一条是改「结账总价」时没写清分期怎么算，已经改好。另外两条还没有改，等用户决定：</p>
 <ul>
-<li>子问题表的 Trade-In 一行，依据写了 <code>未提供</code>，应该写 <code>UNKNOWN</code>。</li>
-<li>PRD 说术语都在 design 的术语一节，那里却没有「结账总价」，它写在 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>。</li>
-<li>design 说未决问题表里 <code>Blocking</code> 写 <code>no</code> 的问题不影响任务开始，但 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-B">IMPL-B</a> 要等 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-D">QUES-D</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#QUES-F">QUES-F</a> 有答案才算完成，<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-D">IMPL-D</a> 又在等 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-B">IMPL-B</a>。</li>
+<li>PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。</li>
+<li>当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。</li>
 </ul>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算 5 个语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 和 <a class="id-ref" href="#TST-H">TST-H</a> 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
@@ -1203,6 +1203,11 @@
 <td>0.7.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#TST-BI">TST-BI</a> 通过；<a class="id-ref" href="#TST-H">TST-H</a> 重跑四次，仍失败；<a class="id-ref" href="#TST-F">TST-F</a> 重跑，缺信息改好后通过；<a class="id-ref" href="#TST-V">TST-V</a> 按每篇 3 次重跑，15 篇过了 14 篇，仍失败</td>
+</tr>
+<tr>
+<td>0.7.1</td>
+<td>2026-12-26</td>
+<td>范例又改三处：<a class="id-ref" href="#TST-D">TST-D</a> 记下用户同意，<a class="id-ref" href="#TST-H">TST-H</a> 第五次仍失败，<a class="id-ref" href="#TST-F">TST-F</a> 中途改主意通过</td>
 </tr>
 </tbody></table></div>
       </div>
