@@ -35,6 +35,16 @@ def test_clean_method_file_passes_and_needs_no_frontmatter(tmp_path, capsys):
     assert "findings: 0" in capsys.readouterr().out
 
 
+def test_a_conflict_left_by_a_merge_is_reported(tmp_path, capsys):
+    # `update_imported_skills.py merge` records the new commit, so its `check` says nothing about the marks.
+    d = make(tmp_path, "# Method\n\n```\n<<<<<<< ours\na\n=======\nb\n>>>>>>> source now\n```\n")
+    assert check_skills.main([str(d)]) == 1
+    out = capsys.readouterr().out
+    assert "METHOD.md:4 conflict:" in out and "METHOD.md:8 conflict:" in out
+    (d / "METHOD.md").write_text("Title\n=======\n\n```\ncat <<<<<<< x\n```\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
 def test_retired_name_is_reported_except_under_a_history_heading(tmp_path, capsys):
     d = make(tmp_path, "# Method\n\nUse `to-spec` first.\n")
     assert check_skills.main([str(d)]) == 1
