@@ -19,6 +19,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-O | 2026-12-27 | 导入的 skill 的 `source_url` 写死到提交号；新增 update 和 `tools/update_imported_skills.py`；每周检查只提醒，读过、用户同意才合并 |
 | ARD-N | 2026-12-14 | 导入的 skill 放在根目录的 `import-skills/`，每个带原作者的 LICENSE；check_skills.py 检查出处、许可证、重名、本机路径和 README 的表 |
 | ARD-M | 2026-12-13 | check_skills.py 也查 SKILL.md 旁边的顶层 `.md` 文件（方法文件）；pre-commit 钩子在提交这些文件时也跑 |
 | ARD-L | 2026-11-24 | check_skills.py 也进 CI（`skills-check.yml`）和 pre-commit 钩子（`tools/git-hooks/pre-commit`，只在提交 SKILL.md 时跑） |
@@ -35,6 +36,25 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 | ARD-I | 2026-06-10 | 用 create 自举出 import 和 edit；产出不好时先修 create 再重做 |
 
 ## Evidence Appendix
+
+### ARD-O
+
+**Depends on:** [ARD-J](#ard-j), [ARD-N](#ard-n)
+
+理由：用户要导入的 skill「知道出处,能定期update」（2026-12-27，会话 c6dbb676）。原来 4 个导入的 skill 的链接都指向 `main`，看不出是哪一版，也就比不出落后多少。
+
+提交号是补的，靠把第一次导入的正文和原仓库的每个历史版本相比：
+
+| skill | 提交 | 把握 |
+|---|---|---|
+| domain-modeling | `ee8bae4` | 正文完全一致 |
+| prototype | `fa460cb` | 正文完全一致 |
+| implement | `386d4ff` | 最接近的一版，相似度 0.91 |
+| wayfinder | `2602257` | 推断：导入时就大改过，最接近的一版只有 0.29 |
+
+被否决：自动合并，或自动开 pull request。skill 是给 agent 的指令，没人读过的新内容不能进来。
+被否决：用 git submodule 直接引用原仓库。那样留不住我们自己的改动。
+被否决：另写一份出处清单。出处已经写在 frontmatter 里（ARD-J），两份会不一致。
 
 ### ARD-N
 
@@ -71,6 +91,8 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 理由：用户两次要求导入保留原作者和出处（PRD-F）。缺依赖检查，导致 08-02 导入的
 grill-with-docs 和 prototype 无法运行。被否决：只补格式。出处：用户 2026-11-24 审阅回复；commit 773594b。
+
+**后来的修改。** ARD-O（2026-12-27）：提交号由「有就带上」改为必须写。
 
 ### ARD-A
 
@@ -142,3 +164,4 @@ ARD-F 里保留原作者的部分仍然有效（PRD-F）。
 | — | 2026-12-14 | 新增 ARD-N，ARD-B 被取代 |
 | — | 2026-12-25 | 本 skill 由 `skill` 改名为 `skill-builder`，本篇跟着改名（skill-factory 的 ARD-K）；旧记录里的 `/skill` 不改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 新增 ARD-O：出处写死到提交号，导入的 skill 能更新 |

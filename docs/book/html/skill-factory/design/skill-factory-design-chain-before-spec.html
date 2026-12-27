@@ -289,7 +289,7 @@
 <ul>
 <li>要知道 tracker 是哪一个，先运行 walter-worker 的命令 <code>coworker tracker resolve</code>，它输出一个 JSON 对象。这条命令用不了时，才去读 <code>tracker:</code> 一行：先读项目的 <code>CLAUDE.local.md</code>，再读 <code>~/.claude/CLAUDE.md</code>。SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用。</li>
 <li>wayfinder 建的每个地图和 brief 都带 <code>feature:&lt;f&gt;</code> 标签和本机的 host 标签 <code>host:&lt;机器名&gt;</code>。每次查询先按 <code>feature:&lt;f&gt;</code> 过滤，再从结果里留下两种 issue：带本机 host 标签的，和完全没有 <code>host:</code> 标签的。后一种是有 host 标签以前建的。所以每台机器各有自己的地图。</li>
-<li>只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 从头到尾只有一个总 issue：它已经有母工单（标题为 <code>[&lt;f&gt;] feature</code> 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。</li>
+<li>只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）：它已经有母工单（标题为 <code>[&lt;f&gt;] feature</code> 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。</li>
 <li>认领一个 brief 用 spec-ticket 的 <code>claim</code> 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 <code>handoff</code> 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 <code>resume</code>。spec-ticket 在<a href="skill-factory-design-chain-delivery.html">后一半的链</a>上。</li>
 <li>离线和测试时用本地 tracker：地图是 <code>map.md</code>，每个 brief 一个文件，放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下，不再放在仓库的 <code>.scratch/</code> 里，也不提交。</li>
 </ul>
@@ -349,6 +349,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-BN">DSGN-BN</a> 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致</td>
 </tr>
 </tbody></table></div>
       </div>

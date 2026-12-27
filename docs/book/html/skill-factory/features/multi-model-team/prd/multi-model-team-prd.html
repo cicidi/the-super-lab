@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="multi-model-team--需求">multi-model-team — 需求</h2>
-<p>本篇从过去的对话和提交记录里，整理用户对 <code>multi-model-team</code> 这个 skill 的需求。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。 实现见 <a href="../design/multi-model-team-design.html">design</a>。 决策的来由见 <a href="../decision-history/multi-model-team-decision-history.html">decision-history</a>。</p>
+<p>本篇从过去的对话和提交记录里，整理用户对 <code>multi-model-team</code> 这个 skill 的需求。 本 skill 已于 2026-12-25 移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>），没有取代者，下文记的是移除前的需求。 opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。 实现见 <a href="../design/multi-model-team-design.html">design</a>。 决策的来由见 <a href="../decision-history/multi-model-team-decision-history.html">decision-history</a>。</p>
 <h3 id="overview">Overview</h3>
 <p>multi-model 指一个团队里不同角色用不同的大模型。 本 skill 让&quot;架构师&quot;模型分析并拆分任务，几个&quot;工人&quot;子 agent 实现，最后架构师审查。 子 agent 指由主 agent 派生、只做一件子任务的 agent。 需求起点是 2026-07-13 的一次 opencode 会话（ses_0a0d1e98）。 用户原话是&quot;create a team&quot;，任务来了先由 glm5.2 当架构师&quot;analyze and split the task&quot;。 子 agent 用 deepseek v4 pro，做完后&quot;glm 5.2 review the worker&quot;，并问能否在 opencode 里跑（同一会话）。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
@@ -76,6 +76,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>写明 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）；health 改为 stale，和 design 一致</td>
 </tr>
 </tbody></table></div>
       </div>

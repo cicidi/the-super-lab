@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # video-production-pip-style — 画中画引用式视频制作指南
 
 本篇说明 `video-production-pip-style` 这个 skill 现在怎么工作。
-源文件：`personal-skills/video-production-pip-style/SKILL.md`（commit 9e4fb21 加入本仓库，之后没有改动）。
+源文件：`personal-skills/video-production-pip-style/SKILL.md`（commit 9e4fb21 加入本仓库，之后的改动见本篇的 Change Log）。
 目录下只有 SKILL.md 一个文件。
 
 ## Problem Statement
@@ -22,7 +22,7 @@ last_verified: 2026-11-24
 
 先按用户要求每 10 秒截一帧，量化样例视频的风格（PRD-D）。
 再把结果写成一份制作指南：设备、背景、PiP spec、五个制作阶段、分镜模板和检查清单（PRD-E）。
-PiP 指讲话人缩成角落小框、主画面放引用素材的画面形式。
+PiP 指讲话人缩成一个圆形小窗、主画面放引用素材的画面形式；小窗多数在左侧居中（DSGN-D）。
 
 ## User Stories
 
@@ -501,8 +501,8 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 
 | 风险 | 缓解 |
 |---|---|
-| PiP 尺寸的几处数字互相矛盾，照做会得到过大的框 | 暂无；见 QUES-C |
-| 关键帧坐标和 Inspector 位置用的不是同一套坐标，照抄会放错位置 | 暂无；见 QUES-D |
+| 圆形小窗做得太大，看起来业余 | SKILL.md 的尺寸已统一为实测的约占画面宽 22%，反模式里也写了这一条（ARD-H、QUES-C） |
+| 关键帧的具体数值没有在 Resolve 里实测过，第一次做时要自己调 | SKILL.md 已去掉旧坐标，写明先调好一次再照抄；见 QUES-D |
 | 分析报告在另一个项目里，项目删掉后来源就断了 | 本篇和 decision-history 已摘录主要数字；是否搬进本仓库见 QUES-F |
 
 ## Open Questions
@@ -540,3 +540,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-B 到 DSGN-G 和五张图：画面占比、背景、分镜按重新数过的样例改；PiP 步骤按官方手册改（ARD-I） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 更正三处过时的说法：skill 加入后改过；PiP 是圆形小窗、多数在左侧居中，不是角落小框；尺寸矛盾已由 ARD-H 解决、旧坐标已去掉，风险表照此改 |

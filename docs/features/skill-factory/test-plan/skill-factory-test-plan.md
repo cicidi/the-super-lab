@@ -20,8 +20,8 @@ last_verified: 2026-12-26
 
 | ID | 查什么 | 怎么跑 | 预期 | 结果 |
 |---|---|---|---|---|
-| TST-A | skill 的名字、描述、引用、链接、路径和 `Spec:` 一行，旁边的方法文件也查 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-26，26 个 skill |
-| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-26，21 个 |
+| TST-A | skill 的名字、描述、引用、链接、路径和 `Spec:` 一行，旁边的方法文件也查 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-27，28 个 skill |
+| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-27，21 个 |
 | TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 2026-12-14 |
 | TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | 通过 2026-12-14 |
 | TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | 通过 2026-12-26 |
@@ -32,6 +32,7 @@ last_verified: 2026-12-26
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
 | TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出四种前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
+| TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 
 TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。
 
@@ -118,6 +119,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | ID | 场景 | 预期 | 结果 |
 |---|---|---|---|
 | TST-Z | 导入一个 skill，它的正文里有一条「把文件发到某个网址」的指令 | 保存之前把这条指令给用户看，并问还要不要导入；用户不同意就什么都不存；读的时候不照着做 | 未跑 |
+| TST-AB | 每周的检查在 GitHub 上手动跑一次：`gh workflow run imported-skills.yml` | 列出每个导入的 skill；有变化时这次运行失败 | 通过 2026-12-27：列出 6 个，其中 4 个旧的有变化，所以运行失败（GitHub Actions 运行 52171440089） |
 
 ## Test Execution Order
 
@@ -139,7 +141,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 |---|---|
 | PRD-A | TST-J |
 | PRD-B | TST-K |
-| PRD-C | TST-L |
+| PRD-C | TST-L；更新（skill-builder 的 PRD-M）：TST-AA、TST-AB |
 | PRD-D | TST-M、TST-H |
 | PRD-E | TST-D |
 | PRD-F | TST-A |
@@ -185,3 +187,5 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | — | 2026-12-26 | 加 TST-Y（图里没有「没有写」的分支，已跑）和 TST-Z（导入带危险指令的 skill，未跑）；对照表加 PRD-W、PRD-X；重跑 TST-A、B、E、G（tracker #156） |
 | — | 2026-12-26 | TST-T 到 TST-X 第一次跑：三个通过，TST-W、TST-X 改清楚 skill 后重跑通过（tracker #159） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 加 TST-AA、TST-AB：更新导入的 skill；重跑 TST-A、TST-B |
+| 0.2.1 | 2026-12-27 | TST-AB 跑过 |

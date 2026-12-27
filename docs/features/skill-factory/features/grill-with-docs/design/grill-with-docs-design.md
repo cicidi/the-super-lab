@@ -9,9 +9,9 @@ last_verified: 2026-12-12
 
 # grill-with-docs — 带文档的拷问式访谈
 
-本篇说明 `grill-with-docs` 这个 skill 现在怎么工作。
-2026-12-12 起本 skill 并入 research 的访谈方法（ARD-I）。合并实现之后 skill 目录会删除，本篇只作历史。
-源文件：`skills/grill-with-docs/SKILL.md`（commit 6835420 导入，93d4a4a 移到现在的位置）。
+本篇说明 `grill-with-docs` 这个 skill 并入 research 之前怎么工作。
+2026-12-12 起本 skill 并入 research 的访谈方法（ARD-I），skill 目录已在同一天删除（commit a202117），本篇只作历史。
+源文件：`skills/grill-with-docs/SKILL.md`（commit 6835420 导入，93d4a4a 移到这个位置）。
 
 ## Problem Statement
 
@@ -43,7 +43,7 @@ wayfinder 的 interview（访谈）接口需要一个默认实现来做这件事
 agent 读到后，应当用 `/grilling` 的方式追问，再按 `/domain-modeling` 的规则把结论写进文档。
 文中没有步骤、轮数或结束条件，这些都交给两个被调用的 skill。
 
-**DSGN-C `/grilling` 的来源。** `skills/grilling/` 是 2026-11-24 补导的上游 fa460cb 版（ARD-G）。
+**DSGN-C `/grilling` 的来源。** `skills/grilling/` 是 2026-11-24 补导的上游 fa460cb 版（ARD-G），2026-12-12 已删除，内容并入 research 的 `INTERVIEW.md`（ARD-I）。
 它要求一次问一个问题，每题附推荐答案，事实自己查，决定交给用户（PRD-A）。
 wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回答（import-skills/wayfinder/SKILL.md 的 Brief Types）。
 上游 a4b2009（2026-07-16）起改为一轮问多个问题，与 wayfinder 不符，所以没取 HEAD（ARD-G）。
@@ -54,7 +54,7 @@ wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回
 **DSGN-E 注明出处。** frontmatter 写了 `source_author: mattpocock`、`source_url`（上游原文链接）和 `license: MIT`（PRD-B）。
 
 **DSGN-F 可替换的接口实现。** wayfinder 的 interview 接口默认是 grill-with-docs 加 domain-modeling（PRD-D）。
-接口表的替换一栏写的是"(ask on install)"，即安装时问用户；这一步是否真的实现，本次没有核实，见 QUES-D。
+接口表的替换一栏写的是"(ask on install)"，即安装时问用户；没有程序会问，要靠 agent 读到 wayfinder 的 SKILL.md 后照做（QUES-D）。
 
 **DSGN-G 其他调用方。** `skills/spec-ingest/` 在内容仍含糊、需要访谈时，让用户改用 grill-with-docs（其 `when_not_to_use`）。
 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 ARD-A）。
@@ -100,7 +100,7 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 |---|---|
 | `/grilling` 曾找不到，访谈没有固定规则 | 2026-11-24 已补导 fa460cb 版（ARD-G） |
 | 与上游渐行渐远 | 调用方式已对齐（ARD-H）；正文没有同步机制，见 QUES-B |
-| docs/book/imported-skills.md 把导入日期写成 2026-07-25 | 以 commit 6835420（2026-08-02）为准，见 QUES-C |
+| docs/book/imported-skills.md 曾把导入日期写成 2026-07-25 | 已照 commit 6835420 改成 2026-08-02（QUES-C） |
 
 ## Open Questions
 
@@ -114,7 +114,7 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `skills/grill-with-docs/SKILL.md`，用 `git revert` 即可撤回。
+skill 目录已删除；要找回 `SKILL.md`，用 `git show 3591ea7:skills/grill-with-docs/SKILL.md`。
 已安装的副本要等改动合并进 master、再更新安装才同步。
 
 ## Change Log
@@ -130,3 +130,4 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 | — | 2026-12-25 | QUES-A、QUES-B、QUES-D、QUES-E 已定，QUES-C 留着。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | 开头、DSGN-C 和回退一节写明两个 skill 目录已删除；DSGN-F 和风险表跟上 QUES-D、QUES-C 的答案。更正 2026-12-25 一行：QUES-C 没有留着，同一天已定（commit 91081cf） |

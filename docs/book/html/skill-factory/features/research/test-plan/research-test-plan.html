@@ -35,7 +35,7 @@
 <p>本篇讲怎样验收“research 是唯一的调研入口”这次合并。 需求见 <a href="../prd/research-prd.html">PRD</a>，设计见 <a href="../design/research-design.html">design</a>，任务见 <a href="../impl-plan/research-impl-plan.html">impl-plan</a>。</p>
 <p>用例分两类。<strong>文本检查</strong>看文件在不在、文件里有没有某条规则，可以用命令核对。 <strong>行为场景</strong>给 agent 一句请求，看它选了哪种方法、做了什么。</p>
 <h3 id="test-assets">Test Assets</h3>
-<p>行为场景要用到四样固定的测试材料（下文叫夹具）。这些材料都是临时建的，不放进仓库。</p>
+<p>行为场景要用到五样固定的测试材料（下文叫夹具）。这些材料都是临时建的，不放进仓库。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>夹具</th>
 <th>是什么</th>
@@ -98,7 +98,7 @@
 <tr>
 <td id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a></td>
 <td>深入调查只出报告</td>
-<td><a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告；用户看过根因并同意后才改本地代码，不提交</td>
+<td><a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告；用户看过根因并同意后才改本地代码，用户要求时才提交</td>
 <td><a class="id-ref" href="../prd/research-prd.html#PRD-AA">PRD-AA</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-AB">PRD-AB</a></td>
 </tr>
 <tr>
@@ -590,6 +590,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>夹具的数目改成五样，和表一致；<a class="id-ref" href="#TST-G">TST-G</a> 的「不提交」改成「用户要求时才提交」，和 <a class="id-ref" href="../prd/research-prd.html#PRD-AB">PRD-AB</a>、<a class="id-ref" href="../design/research-design.html#DSGN-Q">DSGN-Q</a>、<a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a> 一致</td>
 </tr>
 </tbody></table></div>
       </div>

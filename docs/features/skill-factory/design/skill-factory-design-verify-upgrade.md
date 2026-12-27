@@ -109,7 +109,8 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 | `sdd-mechanical.yml` | 每个 pull request；推送到 master 时，改到 skill、工具或 spec 文档才跑 | 跑 `tools/run_sdd_mechanical.sh`，查 spec 文档和 `spec-*` 系列 skill |
 | `spec-site.yml` | 推送到 master 时 | 把文档构建成网站并检查，不部署 |
 
-被 git 跟踪的测试都服务于 SDD 的 skill 和仓库工具：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、`spec-publish` 和网站。
+SDD 的 skill 和仓库工具有测试：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、CI 工作流、评分工具和网站。
+根目录的 `tests/` 还测另外七个 skill 的脚本或 `SKILL.md` 里的命令：bug、wayfinder、import-media、pic-to-txt、luma-event-scout、tmux-status-bar、youtube-research-pipeline。agent 照不照 `SKILL.md` 做，这些测试不查。
 结论是：其余 skill 有格式检查，没有行为测试。
 
 **DSGN-Y 行为评测也只覆盖 SDD。**
@@ -179,7 +180,7 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 多 agent 评审、反复迭代 skill-create（DSGN-P） | 2026-06-10 做过一轮，记录已移出 git | 只做过一次，没有可重复的流程 | ses_14aa890f；`d9baa43`；`add4f31` |
 | MUST 质量门挡住提交（DSGN-V） | 门只写在文字里 | 15 个 skill 有这一节，但没有程序检查 | 第 0096、0105 条；`skills/skill-builder/SKILL.md` |
 | 合并前跑格式校验（PRD-J） | `check_skills.py` 在本机、提交钩子和 CI 里都跑 | 不查字段是否齐全，也不查必备章节 | DSGN-W、DSGN-X |
-| 改 skill 同时写测试、跑到通过（DSGN-R） | `spec-*` 有测试和评测 | 其余 skill 没有行为测试 | 2891600e；DSGN-X、DSGN-Y |
+| 改 skill 同时写测试、跑到通过（DSGN-R） | `spec-*` 有测试和评测；另有七个 skill 的脚本或命令有测试 | 其余 skill 没有行为测试 | 2891600e；DSGN-X、DSGN-Y |
 | 导入时审查内容安全（PRD-M） | 导入前 agent 先读一遍内容，再补格式、记出处、查依赖 | 没有脚本查内容 | [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) |
 | 装进 Claude Code、OpenCode、Cursor（DSGN-T） | Claude Code 用 plugin，另外两个用脚本 | 符合 | ef7cf4dd；DSGN-AA |
 | 改名或删除后不留旧副本 | 脚本每次重建自己的链接 | 部分：Claude Code 更新以后旧版本怎么处理没有验证；旧安装留下的副本要另外删 | DSGN-AB |
@@ -211,3 +212,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-X：前两个工作流在每个 pull request 上都跑（spec-checks 的 ARD-F） |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.3 | 2026-12-27 | DSGN-X 和对照表的 DSGN-R 一行更正：根目录的 `tests/` 还测 `spec-*` 以外七个 skill 的脚本或命令；那里没有查 `spec-publish` 的测试 |

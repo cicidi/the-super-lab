@@ -131,7 +131,7 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 
 - 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `coworker tracker resolve`，它输出一个 JSON 对象。这条命令用不了时，才去读 `tracker:` 一行：先读项目的 `CLAUDE.local.md`，再读 `~/.claude/CLAUDE.md`。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
 - wayfinder 建的每个地图和 brief 都带 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`。每次查询先按 `feature:<f>` 过滤，再从结果里留下两种 issue：带本机 host 标签的，和完全没有 `host:` 标签的。后一种是有 host 标签以前建的。所以每台机器各有自己的地图。
-- 只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 从头到尾只有一个总 issue：它已经有母工单（标题为 `[<f>] feature` 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。
+- 只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）：它已经有母工单（标题为 `[<f>] feature` 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。
 - 认领一个 brief 用 spec-ticket 的 `claim` 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 `handoff` 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 `resume`。spec-ticket 在[后一半的链](skill-factory-design-chain-delivery.md)上。
 - 离线和测试时用本地 tracker：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.coworker/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
 
@@ -152,3 +152,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | — | 2026-12-26 | 线上问题一行跟上 research 的 ARD-AA |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | DSGN-BN 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致 |

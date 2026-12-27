@@ -2,7 +2,7 @@
 feature: english-grammar-fix
 type: decision-history
 state: draft
-health: active
+health: stale
 owner: cicidi
 last_verified: 2026-11-24
 ---
@@ -10,6 +10,7 @@ last_verified: 2026-11-24
 # english-grammar-fix — 决策记录
 
 本篇按时间倒序记录 `english-grammar-fix` 这个 skill 的关键决策。
+本 skill 已于 2026-12-26 移除（skill-factory 的 ARD-O），没有取代者，下文记的是移除前的决策。
 需求见 [PRD](../prd/english-grammar-fix-prd.md)，设计见 [design](../design/english-grammar-fix-design.md)。
 skill-factory 层面的旧决策在 [parent decision history](../../../decision-history/skill-factory-decision-history.md)。
 opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
@@ -80,3 +81,4 @@ agent 的方案把 coworker-meta-auto-patches 归入 self-* 一组，叫 self-pa
 | — | 2026-11-24 | 新增 ARD-G：description 改为只能手动调用 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | 开头写明 skill 已移除（skill-factory 的 ARD-O）；health 改为 stale；决定本身没有改 |

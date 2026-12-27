@@ -1,0 +1,25 @@
+name: Imported skills
+
+# Once a week, compares import-skills/ with the repositories the skills came from (skill-builder DSGN-F).
+# It fails when one of them changed there, and GitHub then mails the owner. It changes nothing here:
+# a skill is a set of instructions for an agent, so somebody reads the change first (`/skill-builder update`).
+on:
+  schedule:
+    - cron: "17 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Compare with the sources
+        run: python3 tools/update_imported_skills.py check

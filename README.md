@@ -31,11 +31,13 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 
 ### Imported Skills (`import-skills/`)
 
-Written by other people and kept apart from our own for their copyright. Each folder has the author's `LICENSE`, and `SKILL.md` names the author and the source. They install to the same place as the rest.
+Written by other people and kept apart from our own for their copyright. Each folder has the author's `LICENSE`, and `SKILL.md` names the author and the source at the commit it was last compared with. `python3 tools/update_imported_skills.py check` lists the skills that changed there since; a GitHub workflow runs it every week, and `/skill-builder update` takes the changes over after you have read them. They install to the same place as the rest.
 
 | Skill | Description | Source |
 |-------|-------------|--------|
 | [domain-modeling](import-skills/domain-modeling/) | Build or sharpen a project's domain model with glossary and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
+| [humanizer](import-skills/humanizer/) | Edit English prose that sounds AI-written, keeping what it says | [blader/humanizer](https://github.com/blader/humanizer), MIT |
+| [humanizer-zh](import-skills/humanizer-zh/) | The same for Chinese prose; adds no facts of its own | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh), MIT |
 | [implement](import-skills/implement/) | Implement work from a spec or tickets with TDD, typechecking, and code review | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
 | [prototype](import-skills/prototype/) | Build throwaway prototypes to answer design questions | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
 | [wayfinder](import-skills/wayfinder/) | Plan work too large for one agent session via decision briefs on the issue tracker | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
@@ -71,7 +73,7 @@ Source Repo (~/project/the-super-lab/) → git push → Deployed Copy → IDE Co
 git clone https://github.com/cicidi/the-super-lab.git ~/project/the-super-lab
 ```
 
-In Claude Code, the skills come as plugins from walter-worker's marketplace: `the-super-lab` (`skills/`) and `mattpocock-skills` (`import-skills/`, the skills imported from mattpocock/skills) are installed with walter-worker, and `the-super-lab-personal` (`personal-skills/`) only when you install it (`claude plugin install the-super-lab-personal@walter-worker`). Plugin skills carry the prefix of their package, for example `/the-super-lab:spec-write` and `/mattpocock-skills:wayfinder`; the bare name still works.
+In Claude Code, the skills come as plugins from walter-worker's marketplace: `the-super-lab` (`skills/`) and one plugin for each repository we imported from (`import-skills/`: `mattpocock-skills`, `blader-humanizer`, `op7418-humanizer-zh`) are installed with walter-worker, and `the-super-lab-personal` (`personal-skills/`) only when you install it (`claude plugin install the-super-lab-personal@walter-worker`). Plugin skills carry the prefix of their package, for example `/the-super-lab:spec-write` and `/mattpocock-skills:wayfinder`; the bare name still works.
 
 To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`. The install script must be from 2026-12-14 or later: an older one does not know `import-skills/` and removes the installed copies of those skills.
 

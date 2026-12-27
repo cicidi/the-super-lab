@@ -2,7 +2,7 @@
 feature: multi-model-team
 type: decision-history
 state: draft
-health: active
+health: stale
 owner: cicidi
 last_verified: 2026-11-24
 ---
@@ -10,6 +10,7 @@ last_verified: 2026-11-24
 # multi-model-team — 决策记录
 
 本篇按时间倒序记录 `multi-model-team` 这个 skill 的关键决策。
+本 skill 已于 2026-12-25 移除（skill-factory 的 ARD-L），没有取代者，下文记的是移除前的决策。
 需求见 [PRD](../prd/multi-model-team-prd.md)，设计见 [design](../design/multi-model-team-design.md)。
 
 skill-factory 层面的旧决策在 [parent decision history](../../../decision-history/skill-factory-decision-history.md)。
@@ -116,3 +117,4 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 | — | 2026-11-24 | 新增 ARD-J：provider 改为 zai-coding-plan，写明 agent 配置 |
 | — | 2026-11-24 | 新增 ARD-K：架构师改用 glm-5.4，ARD-I 划掉 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 开头写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale，和 design 一致；决定本身没有改 |

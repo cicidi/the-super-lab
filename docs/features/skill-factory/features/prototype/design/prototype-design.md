@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # prototype — 用完就扔的原型
 
 本篇说明 `prototype` 这个 skill 现在怎么工作。源文件：`import-skills/prototype/SKILL.md`。
-commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；内容没有改过。
+commit 78242fa 导入，8d451059 和 93d4a4a 移动过位置，2026-12-14 移到 `import-skills/`（skill-factory 的 ARD-G）；2026-12-25 在 `SKILL.md` 里加了本仓库自己的规则，见 Implementation Decisions。
 
 ## Problem Statement
 
@@ -395,7 +395,7 @@ flowchart TD
 ## Alternatives Considered
 
 自己从头写原型 skill：被否决，直接导入 Matt Pocock 的版本（ARD-E）。
-像 wayfinder 那样改写正文：被否决，只改 frontmatter（ARD-C）。
+像 wayfinder 那样改写正文：被否决，导入时只改 frontmatter（ARD-C）。
 在 wayfinder 里写死 skill 名字：被否决，做成可替换的接口（ARD-D）。
 
 ## Drawbacks
@@ -439,3 +439,4 @@ flowchart TD
 | — | 2026-12-25 | Flow 补上 2 个「没有写」的分支：原型没有答出问题、没有变体胜出（DSGN-I）。QUES-B 到 QUES-E 已定；已有答案的 QUES-A 标成已定。规则都加在 `SKILL.md`，`LOGIC.md`、`UI.md` 没有改。都是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | 开头的「内容没有改过」更正为：2026-12-25 加过本仓库自己的规则；Alternatives 写明只改 frontmatter 说的是导入时 |
