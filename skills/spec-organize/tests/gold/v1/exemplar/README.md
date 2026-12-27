@@ -12,7 +12,7 @@
 - The user story about the cap follows DSGN-A, the design links the PRD's Out of Scope list, and SIM is explained.
 - A task whose question is still open is not done, and the AppleCare+ reminder is set after the order.
 
-**Corrected again on 2026-12-26**, at the owner's request, after more reviews. The owner has not approved this version yet. What changed:
+**Corrected again on 2026-12-26**, at the owner's request, after more reviews. The owner approved this version on 2026-12-26, on a summary of the changes below. What changed:
 
 - Storage is "at least 256GB" everywhere; the design said "preferably".
 - New rule for the case that no candidate meets every hard condition: stop, say what each one lacks, the user decides (PRD-J, DSGN-J, TST-L). A missing 14-day return is not a hard condition, because the pack says "if possible".
