@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-12
+last_verified: 2026-12-26
 ---
 
 # bug — 调试、报告与自愈
@@ -53,6 +53,7 @@ Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，�
 标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[coworker]` 前缀。
 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
 标签和标题按同一个划分：bug 用 `bug`，功能用 `enhancement`。标签不存在时 `gh issue create` 会失败，所以先用 `gh label list` 查，没有的就不带。原来给 walter-worker 用的 `coworker-bug`、`coworker-improvement` 在那个仓库里并不存在，2026-12-26 去掉；是 AI 犯错时同时走 Heal。
+标题和正文先各写进一个文件，再交给 `gh issue create`：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。
 目标仓库默认取当前仓库（`gh repo view`，不行就看 git remote），也可从项目目录里选（PRD-F）。
 提交前必须问用户"提到这个仓库吗"，用户确认才提交（ARD-L）。
 
@@ -61,9 +62,11 @@ Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，�
 trace 追加到当前项目的 `.self-healing/traces/YYYY-MM-DD.yaml`，每天一个文件。
 里面有用户的原话，不能提交（PRD-M）：写之前先确认 `.self-healing/` 被 git 忽略，没有就加进 `git rev-parse --git-path info/exclude` 打印出的文件。
 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。
+context 和 correction 用 YAML 的块文本（`|`）写，否则原话里的冒号会让文件读不出来。
 category 五选一：code-conventions、workflow、security、architecture、tool-use。
 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（PRD-H）。
-没生效就告诉用户"纠正只在手动跑 Heal 时记录"；用户没明确要求，不安装也不注册（ARD-M）。
+再数一数 walter-worker 在 `~/.coworker/analytics/traces/` 自动记下的疑似纠正：有就告诉用户有几条、最新一条是哪个文件，并说明 Heal 不读它们。它们会误报，也没写属于哪个项目。
+两边都没有时，才告诉用户"纠正只在手动跑 Heal 时记录"；用户没明确要求，不安装也不注册（ARD-M）。
 用户明确要求时：脚本在，就先给用户看要加的那一条配置，确认后只加这一条；脚本不在，就说明没有脚本，什么都不装，因为本 skill 不带 hook 脚本。
 
 **DSGN-H Heal 分析规律。** 读所有 trace，按 category 分组，统计每条纠正出现的次数（PRD-I）。
@@ -131,7 +134,7 @@ flowchart TD
   noLab["不带标签"]
   gate{"MUST 门槛都满足了吗？写了复现步骤，<br/>指出了受影响的 skill 或组件"}
   blocked(["挡住：有一条 MUST 门槛没有通过，<br/>通过之前不创建 issue"])
-  r6[["6. 创建：运行 gh issue create，带上仓库、<br/>标题、正文和标签"]]
+  r6[["6. 创建：标题和正文先写进文件，再运行<br/>gh issue create，带上仓库和标签"]]
   r7{"7. 关联：这是 AI 犯的错吗？"}
   toHeal(["转到：Heal，记下一条 trace"])
   done(["结束"])
@@ -173,8 +176,10 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Heal"])
-  c0[["Phase C0：检查 hook，不要假定它已经生效：<br/>对 Claude Code 和 OpenCode 各查一次，<br/>on-self-heal.sh 存在吗，注册了吗？"]]
+  c0[["Phase C0：检查 hook，不要假定它已经生效：<br/>对 Claude Code 和 OpenCode 各查一次，<br/>on-self-heal.sh 存在吗，注册了吗？<br/>再数 walter-worker 自动记下的疑似纠正"]]
   miss{"有脚本不存在或没有注册吗？"}
+  ww{"walter-worker 记下过<br/>疑似纠正吗？"}
+  tellWw["告诉用户有几条、最新的是哪个文件，<br/>并说明 Heal 不读它们"]
   tell["告诉用户：Self-heal hook is not active<br/>for IDE；只有你自己运行 Heal 时，<br/>纠正才会被记录"]
   asks{"用户明确要求安装或注册 hook 吗？"}
   noInst["不要安装或注册 hook"]
@@ -201,7 +206,10 @@ flowchart TD
   c2e(["结束：5. 报告：分析了多少条 trace，<br/>找到多少个模式，写进了多少条规则"])
   start --> c0
   c0 --> miss
-  miss -->|"是"| tell
+  miss -->|"是"| ww
+  ww -->|"有"| tellWw
+  ww -->|"没有"| tell
+  tellWw --> asks
   miss -->|"否"| what
   tell --> asks
   asks -->|"是"| has
@@ -235,7 +243,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有自动测试或评测集，`skills/bug/` 下只有 SKILL.md 一个文件。
+`tests/test_bug_skill_commands.py` 用假的 `gh` 运行 SKILL.md 里写的命令：issue 的文字不会被执行，trace 读得回来，疑似纠正数得对。两条分支本身没有自动测试或评测集。
 旧 bug-report 曾有 4 个测试场景，例如"业务项目的 bug 应转去项目自己的 tracker"，合并时被删（6086424）。
 skill 是否好用，目前只能在真实场景里用一次再人工判断。
 
@@ -306,3 +314,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | — | 2026-12-26 | DSGN-F：去掉不存在的标签，先查再带；DSGN-G：写 trace 前确认被 git 忽略（skill-factory 的 ARD-O） |
 | — | 2026-12-26 | DSGN-F、DSGN-G 引用新的 PRD-L、PRD-M，DSGN-A 引用 PRD-A |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-26 | DSGN-F：issue 的文字从文件交给 `gh`；DSGN-G：块文本，并报告 walter-worker 记下的疑似纠正；Flow 和测试一节跟着改 |

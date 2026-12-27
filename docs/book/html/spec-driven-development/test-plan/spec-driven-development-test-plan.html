@@ -210,8 +210,8 @@
 <p>结果：通过 2026-12-16</p>
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
-<p>结果：未跑：范例 2026-12-26 按用户要求又改过，Python 检查通过，还差人工认可</p>
-<p>用户 2026-12-14 认可过最初的版本，2026-12-26 认可过第一次改正的版本。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。</p>
+<p>结果：通过 2026-12-26</p>
+<p>用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a> — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
 <p>结果：通过 2026-12-26</p>
@@ -1147,6 +1147,11 @@
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>范例又改过：<a class="id-ref" href="#TST-D">TST-D</a> 等人认可；<a class="id-ref" href="#TST-H">TST-H</a> 重跑六次，仍失败（最近三轮 1 条误报）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-26</td>
+<td><a class="id-ref" href="#TST-D">TST-D</a>：用户认可第二次改正的范例，通过</td>
 </tr>
 <tr>
 <td>0.4.0</td>
