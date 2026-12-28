@@ -71,7 +71,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 
 | 用户的目标 | 现状 | 符合吗 | 证据 |
 |---|---|---|---|
-| personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：9 个 skill 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
+| personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：`personal-skills/` 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
 | 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
 | 安装后名字带前缀 | 2026-12-25 定了规则：Claude Code 里按包加前缀（[分篇](skill-factory-design-namespace.md)），同一天装上 | 已改 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
 | 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill-builder 的 PRD-C](../features/skill-builder/prd/skill-builder-prd.md) |
@@ -129,7 +129,7 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 **DSGN-M 创建、修改、导入。**
 这三件事都通过一个 `/skill-builder` 命令完成，用子命令区分（commit `6086424` 把原来四个 skill 合成一个）。
 每一步做什么，见 [skill-builder 的 design](../features/skill-builder/design/skill-builder-design.md) 的 DSGN-A 到 DSGN-C，本篇不重复。
-三者共同的规则是：只在源仓库 `~/project/the-super-lab/` 里改，草稿或 diff 给用户确认后才写入文件。
+三者共同的规则是：只在源仓库里改（在哪个文件夹里动手，见 skill-builder 的 [DSGN-E](../features/skill-builder/design/skill-builder-design.md)），草稿或 diff 给用户确认后才写入文件。
 
 **DSGN-N 安装。**
 改动合并进 master 以后，Claude Code、OpenCode 和 Cursor 三个工具才取得到它。每个工具从哪里取、装成副本还是符号链接（symlink），见 [DSGN-AA](skill-factory-design-verify-upgrade.md)；名字带不带包名前缀，见命名空间分篇的 [DSGN-BF](skill-factory-design-namespace.md)。
@@ -145,7 +145,7 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。
 目录是 `docs/features/skill-factory/features/<skill>/`，每个下面有 prd、design、decision-history 三份，`research` 还有 impl-plan 和 test-plan。
 现有 skill 的完整列表和链接见[目录分篇](skill-factory-design-skill-catalog.md)的 DSGN-AF。
-`grill-with-docs`、`to-spec`、`to-tickets` 三个 skill 已经移除，spec 留作记录：它们分别由 `research`、`spec-ingest` 和 `spec-ticket` 取代。
+已经移除的 skill，spec 留作记录；是哪几个、各由谁取代，见目录分篇 [DSGN-AF](skill-factory-design-skill-catalog.md) 里「已经移除」的那张表。
 
 ## 未知项
 
@@ -170,3 +170,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.1.3 | 2026-12-27 | DSGN-H 的数目改成引用 DSGN-AF，DSGN-N 的安装方式改成引用 DSGN-AA 和 DSGN-BF；DSGN-O 的 DSGN-AE、未知项的 QUES-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.1.4 | 2026-12-27 | DSGN-G：按次数导入的目标改成由用户点名（ARD-P） |
 | 0.2.0 | 2026-12-27 | DSGN-I：描述写上用户平时说的话；要先于动手加载的 skill 写明先加载（ARD-Q）；`research` 的例外改指 ARD-AC |
+| 0.3.0 | 2026-12-27 | 订正 各个 skill 的 spec、目标与现状对照、DSGN-M：说法和出处、现在的实现对齐 |

@@ -46,6 +46,8 @@ opencode 会话按 id 前缀引用；Claude 会话按 `~/.claude/history.jsonl` 
 
 **Depends on:** ARD-A, ARD-D, ARD-H
 
+**Dependency review:** ARD-D 2026-12-27 keep: ARD-D 只加了一行「后来的修改」，记下 Playwright 下拉代码已在 2026-12-25 删掉；本条用的公开接口和链式发现没有变。
+
 ### ARD-N
 
 理由：Strategy 1 的 Python 代码块没有结束标记，后面的 Preference Learning 标题被当成代码显示。
@@ -78,6 +80,7 @@ agent 拦截 Luma 网页下拉时调的接口，发现 `api.luma.com/calendar/ge
 被否决的方案：直接抓网页、`__NEXT_DATA__`、Playwright 下拉（见 ARD-E）。
 出处：1de9cb65（2026-07-23）；commit 24d4264。
 24d4264 说已删除 Playwright 下拉，但这段代码仍留在 Strategy 1 里，见 design 的 QUES-C。
+**后来的修改。** 这段代码已在 2026-12-25 删掉（design 的 QUES-C；commit 1a345029）。
 
 ### ARD-E
 
@@ -143,3 +146,4 @@ agent 先把加分门槛写成 1 万美元，用户说"奖金超过1k都可以"�
 | 0.2.0 | 2026-12-27 | 新增 ARD-O：按坐标过滤、追到底、新 calendar 存在本机 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | ARD-F 加一行后来的修改：1K 美元是加分线，不是门槛（用户确认） |
+| 0.3.0 | 2026-12-27 | ARD-D 附录加「后来的修改」一行：Playwright 下拉代码已删；ARD-O 记下对 ARD-D 的依赖复查 |

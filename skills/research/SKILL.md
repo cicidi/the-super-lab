@@ -124,7 +124,7 @@ what is missing and where you looked, leave out that purpose and any that
 depend on it, and carry on with the rest.
 
 **Unattended is a condition of the run, not a purpose.** You are unattended
-when you run as a subagent, were handed a wayfinder brief, or the session is
+when you run as a subagent, were handed a wayfinder `research` brief, or the session is
 non-interactive. Then never ask anything. Still judge each purpose from the
 table, read that method file, and follow its "Unattended" section. One
 exception: a choice that comes along with another purpose is not compared,

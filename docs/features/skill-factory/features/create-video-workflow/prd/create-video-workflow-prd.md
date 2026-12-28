@@ -19,7 +19,7 @@ last_verified: 2026-11-24
 它是个人 skill，放在 `personal-skills/` 下。
 它最早是 hackathon-video-gen 项目里的短视频 skill（commit 35b8eda，2026-04-18）：给它一个创业故事的想法，它生成 60 秒竖屏视频。
 2026-07-22 用户要求做一个 skill 驱动的 workflow：研究做完后，按给的文档做 presentation 或自媒体视频（会话 1de9cb65）。
-同日它被重写成 7 个阶段的 v3 版，并复制到本仓库（commit c4159a9）。
+同日它被重写成 8 个阶段的 v3 版，并复制到本仓库（commit c4159a9）。
 
 ## Goals and Success Metrics
 
@@ -79,7 +79,7 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 **PRD-M 视频要有人声，不做无声视频。** 用户看到旧 skill 里写着做 silence 视频，就要求"生成要背景说话的"（18d4bf16，2026-04-18）。
 
 **PRD-N 模板可选，不绑死。** 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以"问是否要模板"（18d4bf16，2026-04-18）。
-当前 v3 版不再提模板，也不问用户；用户自己带模板来时照用（agent 定，见 design 的 QUES-C）。
+当前 v3 版不再提模板，也不问用户；用户自己带模板来时照用（agent 定，见 design 的 [QUES-C](../design/create-video-workflow-design.md)）。
 
 **PRD-O 花钱生成之前先对照方案。** 视频的场景由模型写出，可能和用户批准的方案不一样，而生成图片和视频要付费。
 所以生成第一张图片之前，每个场景的配音、屏幕文字和画面都要和批准过的 `spec.json` 逐项对照，不一致就先改场景。
@@ -106,3 +106,4 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Resources Needed：没有 API 时手动上传这一句注明出处 design 的 DSGN-H（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 Overview、PRD-N：说法和出处、现在的实现对齐 |

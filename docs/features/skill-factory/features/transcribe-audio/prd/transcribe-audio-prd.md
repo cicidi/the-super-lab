@@ -59,7 +59,7 @@ hvg 是 hackathon-video-gen 仓库的简称。因为只有复述没有原文，�
 
 ## Out of Scope
 
-SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube 已有字幕、需要区分说话人、噪音极大或口音极重、没有显卡。
+SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube 已有字幕、需要区分说话人、噪音极大或口音极重、没有显卡（仍要转时换小模型，见 design 的 [DSGN-A](../design/transcribe-audio-design.md)）。
 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
@@ -74,3 +74,4 @@ SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube �
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 transcribe-audio 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | 订正 Out of Scope：说法和出处、现在的实现对齐 |

@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="skill-factory--设计">skill-factory — 设计</h2>
-<p>本篇是入口，讲 skill-factory 作为一个整体怎么工作。 需求见 <a href="../prd/skill-factory-prd.html">PRD</a>，决策见 <a href="../decision-history/skill-factory-decision-history.html">decision-history</a>。 现状以提交 <code>58d6a97</code>（2026-12-13）为准；walter-worker 的现状以它 master 上的 <code>ede9720</code>（2026-12-13）为准。</p>
+<p>本篇是入口，讲 skill-factory 作为一个整体怎么工作。 需求见 <a href="../prd/skill-factory-prd.html">PRD</a>，决策见 <a href="../decision-history/skill-factory-decision-history.html">decision-history</a>。 现状以提交 <code>58d6a97</code>（2026-12-13）为准；walter-worker 的现状以它 master 上的合并提交 <code>a443159</code>（2026-12-25）为准。</p>
 <p>细节在六个分篇里：</p>
 <ul>
 <li><a href="skill-factory-design-why-and-anatomy.html">为什么要做，一个 skill 怎么搭</a>（<a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-O">DSGN-O</a>）</li>
@@ -120,7 +120,7 @@
   C --&gt; D[&quot;pull request&lt;br/&gt;合并进 master&quot;]
   D --&gt; E[&quot;walter-worker&lt;br/&gt;plugin 和脚本&quot;]
   E --&gt; F[&quot;Claude Code&lt;br/&gt;文件夹副本&quot;]
-  E --&gt; G[&quot;Cursor&lt;br/&gt;文件夹副本&quot;]
+  E --&gt; G[&quot;Cursor&lt;br/&gt;符号链接&quot;]
   E --&gt; H[&quot;OpenCode&lt;br/&gt;符号链接&quot;]</pre>
 <p><strong><a class="id-ref" href="#DSGN-AY">DSGN-AY</a> 一个 skill 的一生。</strong> 创建、修改和导入都通过 <code>/skill-builder</code> 完成，具体步骤见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的设计</a>。 写好以后，先在本机跑 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>，再提交、开 pull request。合并进 master 以后更新安装，三个工具才拿到新版本（分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AC">DSGN-AC</a>）。</p>
 <p>移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-AB</a>）。 它的 spec 不删，把 <code>health</code> 改成 <code>deprecated</code> 或 <code>stale</code>，例如 <code>grill-with-docs</code>、<code>to-spec</code> 和 <code>to-tickets</code>。</p>
@@ -223,7 +223,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-L">PRD-L</a> 合并要批准</td>
 <td id="DSGN-AZ"><a id="dsgn-az"></a><a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a></td>
-<td>靠约定</td>
+<td>部分（2026-12-26）：第 3 道检查不过不能合并，由分支保护挡住；用户同意靠约定</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-M">PRD-M</a> 导入内容的安全</td>
@@ -291,7 +291,7 @@
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>检查分三种：脚本查格式和引用（<a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a>）；SDD 的 skill 有自动测试和模型评测（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>）；其余 skill 靠人在真实任务里用。 用例见 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>见 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## Out of Scope</code> 一节。<code>personal-skills/</code> 里各个 skill 的合并不在本篇范围内。</p>
+<p>见 <a href="../prd/skill-factory-prd.html#out-of-scope">PRD</a> 的 <code>## Out of Scope</code> 一节。<code>personal-skills/</code> 里各个 skill 的合并不在本篇范围内。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>旧版设计里 devil-advocate 和 work-review 两个 skill 的完整设计已经不在本篇。work-review 的做法现在在 <a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 里；devil-advocate 2026-12-26 恢复，有<a href="../features/devil-advocate/design/devil-advocate-design.html">自己的 spec</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-N">ARD-N</a>）。怎么找到旧全文，见 <a href="../decision-history/skill-factory-decision-history.html#ard-f">ARD-F</a>。 2026-08-02 的合并表（旧版的 Skill Consolidation 一节）已移到 <a href="../decision-history/skill-factory-decision-history.html#ard-a">ARD-A</a>。子 feature 里写“见 parent design 的合并表”的地方，现在都指那里。 本仓库以前叫 <code>skill-factory</code>，2026-08-02 改名 <code>the-super-lab</code>（提交 <code>3aa4987</code>），所以 feature 名和仓库名不同。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -670,6 +670,11 @@
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 一行和 <a class="id-ref" href="#QUES-E">QUES-E</a>：用户确认由用户点名才收（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>订正 正文、<a class="id-ref" href="#DSGN-AX">DSGN-AX</a>、每条需求落在哪里、Out of Scope：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

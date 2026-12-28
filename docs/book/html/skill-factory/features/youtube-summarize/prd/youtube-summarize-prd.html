@@ -56,7 +56,7 @@
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 两个 YouTube skill 合成一个，开头先问要做什么。</strong> 2026-08-02 合并 skill 时，用户说&quot;youtube skill 也是压缩， 变成一个， 然后每次问你要干什么&quot;（8903e04e，history.jsonl）。 用户随后回了一个&quot;B&quot;，B 选项的内容没有保存，属于 UNKNOWN。 合并 commit 6086424 只记下了 <code>youtube-research-pipeline</code> 加 <code>youtube-summarize</code> 合成 <code>/youtube</code>，推迟到下一轮，至今没做。</p>
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 太长的视频先问用户。</strong> 视频超过 2 小时，用户确认后才继续；超过 1 小时，先提醒用户。 这是 agent 定的，用户没有逐条确认（design 的 <a class="id-ref" href="../design/youtube-summarize-design.html#QUES-F">QUES-F</a>、<a class="id-ref" href="../design/youtube-summarize-design.html#QUES-H">QUES-H</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开视频。 超过 2 小时的视频不在这里，用户确认后可以处理，见 <a class="id-ref" href="#PRD-K">PRD-K</a>。 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。</p>
+<p>SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开或有年龄限制的视频。 超过 2 小时的视频不在这里，用户确认后可以处理，见 <a class="id-ref" href="#PRD-K">PRD-K</a>。 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>本机要装 youtube-transcript-api、yt-dlp、ffmpeg、openai-whisper 和 easyocr（SKILL.md 的 Prerequisites 一节）。 最好有 NVIDIA 显卡（<a class="id-ref" href="#PRD-D">PRD-D</a>）。抓元数据和评论要用 Playwright 浏览器。不需要 API key。 人力上，用户只给链接；视频太长时，用户会收到提醒，或者要回答一次是否继续，见 <a class="id-ref" href="#PRD-K">PRD-K</a>（SKILL.md 的 Quality Gates）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -94,6 +94,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>Resources Needed 不再抄两条时长线，改成引用 <a class="id-ref" href="#PRD-K">PRD-K</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 Out of Scope：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

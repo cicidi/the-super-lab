@@ -47,7 +47,7 @@ last_verified: 2026-12-13
 **依赖：** IMPL-A
 **挡住：** 无
 
-`tools/check_skills.py` 现在只查 `name` 和 `description`。
+五个字段是否齐全，`tools/check_skills.py` 现在只查 `name` 和 `description`；它查的全部项目见 design 分篇的 [DSGN-W](../design/skill-factory-design-verify-upgrade.md)。
 让它再查 `license`、`compatibility`、`metadata` 是否齐全，以及必备章节是否都有。
 同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 分篇的 [DSGN-J](../design/skill-factory-design-why-and-anatomy.md)。缺的字段已经补齐（2026-12-14）。
 导入的 6 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。
@@ -218,3 +218,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.2.3 | 2026-12-27 | 任务一节改名（其中多数已完成）；IMPL-A 用现在的名字；IMPL-B 的数目更新；IMPL-G 分清三处改动和装上以后的事 |
 | 0.2.4 | 2026-12-27 | IMPL-F 的两步改成引用 skill-builder 的 PRD-B、PRD-D；IMPL-B 的 DSGN-J、IMPL-H 的 DSGN-BA、QUES-E 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.5 | 2026-12-27 | PRD-U 改成由用户点名，不用写任务（ARD-P） |
+| 0.3.0 | 2026-12-27 | 订正 IMPL-B：说法和出处、现在的实现对齐 |

@@ -116,7 +116,7 @@
 <tr>
 <td id="TST-S"><a id="tst-s"></a><a class="id-ref" href="#TST-S">TST-S</a></td>
 <td>Claude Code 里 skill 按包带前缀</td>
-<td>装好以后开一个新会话，让它列出四种前缀下的 skill，以及有没有不带前缀的同名 skill</td>
+<td>装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill</td>
 <td>每个包只有 design 分篇 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 里它自己的 skill；没有不带前缀的重复</td>
 <td>通过 2026-12-25（用户的机器，见表后）</td>
 </tr>
@@ -135,7 +135,7 @@
 <td>通过 2026-12-27，19 个</td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。</p>
+<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
 <pre><code>python3 - &lt;&lt;&#x27;E&#x27;
 import glob, yaml
@@ -528,6 +528,11 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>0.4.2</td>
 <td>2026-12-27</td>
 <td>用 <code>skill-builder</code> 现在的名字</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>订正 能自动跑的：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

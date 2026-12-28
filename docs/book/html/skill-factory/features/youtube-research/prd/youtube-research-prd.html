@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="youtube-research--需求">youtube-research — 需求</h2>
-<p>本篇从过去的对话和提交记录里，整理用户对 <code>youtube-research-pipeline</code> 这个 skill 的需求。 子 feature 叫 youtube-research，和 skill 名不同，原因见 <a href="../decision-history/youtube-research-decision-history.html">decision-history</a> 的 <a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-A">ARD-A</a>。 实现见 <a href="../design/youtube-research-design.html">design</a>。 Claude Code 会话按 <code>~/.claude/history.jsonl</code> 里会话 id 的前八位引用，行号写作 <code>L&lt;行号&gt;</code>。</p>
+<p>本篇从过去的对话和提交记录里，整理用户对 <code>youtube-research-pipeline</code> 这个 skill 的需求。 子 feature 叫 youtube-research，和 skill 名不同，原因见 <a href="../decision-history/youtube-research-decision-history.html#ard-a">decision-history</a> 的 <a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-A">ARD-A</a>。 实现见 <a href="../design/youtube-research-design.html">design</a>。 Claude Code 会话按 <code>~/.claude/history.jsonl</code> 里会话 id 的前八位引用，行号写作 <code>L&lt;行号&gt;</code>。</p>
 <h3 id="overview">Overview</h3>
 <p>用户在做一个 YouTube 频道。 用户这样介绍项目：&quot;do research and convert research to youtube video transcripts&quot;（ee946b73，2026-07-18，L1297）。 第一个题目是&quot;The impact of AI on home prices&quot;（同一会话，L1295）。 2026-07-18 晚上，用户在会话 b1cdd2d6 里用一串步骤做完这个题目，再要求把这串步骤做成 skill。 这串步骤是：补充调研、找带出处的数据、反方辩论、写口语文字稿、输出 HTML（L1334）。 产出的 skill 叫 <code>youtube-research-pipeline</code>，放在 <code>personal-skills/</code>（commit d7723a2）。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
@@ -80,6 +80,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>目标一写明引文里改正了哪两个字，「总成」照原文保留；引文没有改</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>正文 里的编号带上链接或锚点</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -36,7 +36,7 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>旧版只能把一个想法做成 30 到 60 秒的竖屏短视频，写死了 2 个模板和 6 个场景（decision-history 的 <a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-G">ARD-G</a>）。 用户做完研究后，想按听众和传播渠道，把文档变成演示、视频或网站（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-B">PRD-B</a>）。</p>
 <h3 id="solution">Solution</h3>
-<p>一个 8 段的流水线，编号 Phase 0 到 Phase 7，中间有 4 个检查点（checkpoint，必须停下等用户说 continue 的地方）。 阶段对应软件工程：Phase 0-2 是需求和设计，3 是 spec，4 是实施，5 是 build，6 是验收，7 是发布（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。 SKILL.md 自称&quot;7-phase&quot;，但实际编号从 0 到 7，共 8 段。</p>
+<p>一个 8 段的流水线，编号 Phase 0 到 Phase 7，中间有 4 个检查点（checkpoint，必须停下等用户说 continue 的地方）。 阶段对应软件工程：Phase 0-2 是需求和设计，3 是 spec，4 是实施，5 是 build，6 是验收，7 是发布（<a class="id-ref" href="../prd/create-video-workflow-prd.html#PRD-H">PRD-H</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为创作者，我说&quot;把这篇论文做成 YouTube 视频&quot;，走完整流程，最后上传（SKILL.md 的 Standard 例子）。</li>
@@ -711,6 +711,11 @@ flowchart TD
 <td>0.2.3</td>
 <td>2026-12-27</td>
 <td>Drawbacks 里两句注明出处 <a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>订正 Solution：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

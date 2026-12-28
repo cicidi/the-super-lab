@@ -9,7 +9,7 @@ levels, and the level decides what happens when the document needs to shrink.
 |---|---|---|---|
 | **L1 Decisive** | What the system must do and must not do | Remove it and a reader implements something different | **Never deleted** |
 | **L2 Rationale** | Why this design, with evidence | Remove it and the rule still holds, but nobody knows why | Moved out or compressed |
-| **L3 Alternatives** | Why not the other approach | Remove it and the rule still holds, but the road not taken is lost | Deleted first |
+| **L3 Alternatives** | Why not the other approach | Remove it and the rule still holds, but the road not taken is lost | Deleted after L4 |
 | **L4 Support** | References, research, examples, raw output | Remove it and nothing about the behavior is lost | Deleted first |
 
 ## What sits at L1

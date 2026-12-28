@@ -52,7 +52,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span>：任何编辑后受保护块保持原样；开始和结束标记成对出现。 每次编辑含受保护块的文件之后，agent 把块内文字和编辑前的比一比（<a class="id-ref" href="#QUES-B">QUES-B</a>）。 如果块变了，或者标记不成对，agent 就把自己的改动改回去，不提交，并告诉用户。 改回去时不用 <code>git checkout</code> 或 <code>git restore</code>，因为文件里可能有用户没提交的内容。 <span class="lvl lvl--nice">NICE</span>：找出值得保护的段落，如 PRD 需求、架构决定、法律条款、安全策略（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 标记写法与工具。</strong> SKILL.md 教 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 这种基本写法（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-A">PRD-A</a>）。 SKILL.md 也写了带名字的写法，如 <code>&lt;!-- PROTECTED:CRITICAL-RULES --&gt;</code>，结束标记用同一个名字（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-H">ARD-H</a>）。 没有工具核对标记成不成对，也不核对名字。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 存放与命名。</strong> 文件在 <code>personal-skills/doc-protect/</code>，属于个人 skill（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-F">PRD-F</a>）。 <code>name</code> 字段和正文标题都是 <code>doc-protect</code>（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-C">ARD-C</a>）；标题在 2026-12-25 之前是 <code>walter-worker-doc-protect</code>（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 内容来源。</strong> 现在的规则和流程与 c3f771f 原版一致，只改成了 skill 的固定章节格式（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-G">PRD-G</a>）。 用户要的是&quot;通过 skill create 新建&quot;，这次迁移更像搬运，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 内容来源。</strong> a5dcc4e 迁来时，规则和流程与 c3f771f 原版几乎一致：只改成了 skill 的固定章节格式，建议保护的内容少了「团队约定和 SLA」一条（<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/doc-protect-prd.html#PRD-G">PRD-G</a>）。 之后加了提交前询问（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-G">ARD-G</a>）、带名字的标记（<a class="id-ref" href="../decision-history/doc-protect-decision-history.html#ARD-H">ARD-H</a>）和编辑后比对（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 用户要的是&quot;通过 skill create 新建&quot;，这次迁移更像搬运，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../personal-skills/doc-protect/SKILL.md"><code>personal-skills/doc-protect/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -286,6 +286,11 @@ flowchart TD
 <td>0.1.3</td>
 <td>2026-12-27</td>
 <td>Out of Scope 不再抄「什么时候不用」，改成引用 <a class="id-ref" href="#DSGN-A">DSGN-A</a>；Implementation Decisions 里 spec-cleanup 的那一句注明出处 SDD spec-cleanup 的 <a class="id-ref" href="../../../../spec-driven-development/features/spec-cleanup/design/spec-cleanup-design.html#DSGN-E">DSGN-E</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#DSGN-H">DSGN-H</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

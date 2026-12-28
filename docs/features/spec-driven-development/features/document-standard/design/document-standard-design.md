@@ -110,7 +110,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `how-to` | 怎么使用、怎么运维 | `docs/features/<f>/how-to/` | `<f>-how-to.md` | `<f>-how-to-<场景>.md` |
 | `report` | 一件已经发生的事的起因、经过、结果 | `docs/features/<f>/report/` | `<f>-report-<日期>-<简称>.md` | 没有入口文件，一件事一个文件 |
 
-前六种都要提交到 git，都可以拆分篇；`report` 见 DSGN-O。有分篇时，必须有入口文件 `<f>-<type>.md`，入口文件链到各分篇（MUST，[ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（[ARD-G](../../../decision-history/spec-driven-development-decision-history.md#ard-g)）。
+前六种都要提交到 git，都可以拆分篇；`report` 见 [DSGN-O](#dsgn-o--report-怎么写)。有分篇时，必须有入口文件 `<f>-<type>.md`，入口文件链到各分篇（MUST，[ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（[ARD-G](../../../decision-history/spec-driven-development-decision-history.md#ard-g)）。
 
 **行数（MUST）。** parent PRD 的 PRD-D 规定，除 decision-history 外，任何文档不超过 1,000 行；流程图代码不计入，见表下面。各类型的具体数字：
 
@@ -132,7 +132,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 1. 先按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。
 2. 删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。
-3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 DSGN-K。
+3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 [DSGN-K](#dsgn-k--名字撞车时怎么处理)。
 
 **`raw/` 目录。** `raw/` 放本地草稿，在 `.gitignore` 里用 `docs/features/**/raw/` 排除；两个星号表示任意层级，sub-feature 下的 `raw/` 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX（[DSGN-C](#dsgn-c--不能提交的文件)）。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（[ARD-BW](../../../decision-history/spec-driven-development-decision-history.md#ard-bw)）；但它不是权威出处，权威的是写进正式文档的那句结论。
 
@@ -339,7 +339,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 
 `REF` 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 [DSGN-E](#dsgn-e--格式) 的「引用」。出处只改措辞、意思没变的，`REF` 编号不变。
 
-**编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。
+**编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 [DSGN-J](#dsgn-j--decision-history-怎么写) 处理。
 
 **迁移时留对照（MUST）。** 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（[ARD-AP](../../../decision-history/spec-driven-development-decision-history.md#ard-ap)）。
 
@@ -395,7 +395,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 |---|---|---|
 | L1 决定性内容 | 行为、接口约定、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题 | 永远不删 |
 | L2 理由 | 为什么这样设计 | 可以压缩 |
-| L3 放弃的方案 | 为什么不选另一种做法 | 先删 |
+| L3 放弃的方案 | 为什么不选另一种做法 | L4 之后删 |
 | L4 参考资料 | 摘抄的资料、原始输出、例子 | 先删；已经在别处写过的事实，只能放链接 |
 
 ---
@@ -475,7 +475,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 | Organize | spec-organize | 按顺序处理：确定 feature 和类型、检查撞名、路径和文件名、frontmatter 和章节、Change Log、INDEX |
 | Lint | spec-organize | 扫描 `docs/features/`；格式类的 MUST 直接修；内容上的问题只报告；死链也只报告，由 spec-write 改（parent PRD 的 [PRD-V](../../../prd/spec-driven-development-prd.md)） |
 | Consolidate | spec-organize | 先提出合并方案，人批准后再合并；所有决定都保留；`raw/` 里的旧内容要么被引用，要么删除 |
-| Sync | spec-organize | 找出文档和代码不一致的地方，按 DSGN-G 判断以谁为准；内容冲突只报告 |
+| Sync | spec-organize | 找出文档和代码不一致的地方，按 [DSGN-G](#dsgn-g--冲突时以谁为准) 判断以谁为准；内容冲突只报告 |
 | Review | spec-review | 和 Lint 一样找问题（格式 MUST 加内容问题），但不改，只输出带严重度的修改建议 |
 
 设计本身是否合理，由 Review 的内容审查负责，不属于本标准的 MUST。
@@ -669,3 +669,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.8.0 | 2026-12-27 | DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 `REF` 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED） |
 | 0.8.1 | 2026-12-27 | Implementation Decisions、DSGN-B、DSGN-E、DSGN-F、DSGN-J、DSGN-O 里重复写的句子改成引用本篇的 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-I 和 parent design 的 DSGN-A；指向 research-standard 的 DSGN-B、DSGN-D、DSGN-E 的三处加上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.8.2 | 2026-12-27 | DSGN-F、DSGN-H、DSGN-I、DSGN-J 和 Further Notes 里「见某条」「按某条」的编号带上链接；DSGN-B 的 `raw/` 目录一段注明 DSGN-C（SDD 的 ARD-EF） |
+| 0.9.0 | 2026-12-27 | 订正 DSGN-B、DSGN-F、DSGN-L、DSGN-I：说法和出处、现在的实现对齐 |

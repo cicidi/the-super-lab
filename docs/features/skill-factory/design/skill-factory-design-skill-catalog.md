@@ -32,7 +32,7 @@ QUES 是 open question（未决问题）的编号前缀。
 
 **DSGN-AF 目录。**
 一共有 28 份 SKILL.md：`skills/` 下 12 份，`import-skills/` 下 6 份，`personal-skills/` 下 10 份。
-`skills/spec-html-standard/` 只放三份标准文件，没有 SKILL.md，所以不算一个 skill。
+`skills/spec-html-standard/` 只放两份标准文件和一份 Mermaid 写法的参考文件，没有 SKILL.md，所以不算一个 skill。
 "来源"一列里，"自写"指需求出自用户自己的会话；"导入"指从别人的仓库拿来。
 导入的 6 个里，4 个来自 Matt Pocock 的 mattpocock/skills，另外两个是 humanizer 和 humanizer-zh。每个的 frontmatter 都写了 `source_author` 和带提交号的 `source_url`。
 SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
@@ -147,7 +147,7 @@ wayfinder 什么时候建地图、spec-ticket 开的工单挂在地图下还是�
 
 **DSGN-AL 视频流水线。**
 视频相关的 6 个 skill 都在 `personal-skills/`，它们没有一个总入口来串联。
-create-video-workflow 把研究文档变成演示、视频或网站，分 7 个阶段。
+create-video-workflow 把研究文档变成演示、视频或网站，分 8 个阶段。
 素材里有音频时，它在第 1 阶段调用 transcribe-audio。
 youtube-summarize 自带一套 Whisper 转写和 easyocr 截图识别，不调用 transcribe-audio 和 pic-to-txt，所以功能重复（DSGN-AS）。
 youtube-research-pipeline 的第 0 步调用 pic-to-txt 的 `ocr.py`。它的第 1 步派 3 个子 agent 查资料，这些是它自己的，不是 research。
@@ -246,3 +246,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.2.1 | 2026-12-27 | humanizer 有了自己的 spec |
 | 0.2.2 | 2026-12-27 | DSGN-AK 的建地图和挂工单规则改成引用 SDD 的 PIPE-H-B、PIPE-H-C；DSGN-AJ 的检查时机引用 DSGN-X（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.3 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变；已经定下的几处不再写成未决（DSGN-AN、AQ、AR、AS、AV 和建议表） |
+| 0.3.0 | 2026-12-27 | 订正 DSGN-AG、DSGN-AF、DSGN-AL：说法和出处、现在的实现对齐 |

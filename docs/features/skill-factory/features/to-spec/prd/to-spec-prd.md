@@ -51,7 +51,7 @@ commit 212aab5 在 frontmatter 里写了 `source_author` 和 `source_url`。fron
 这几步是原作者的做法，用户没有逐条提出过。
 
 **PRD-D spec 本身也是一个 issue。** 用户说"spec 本身也得有一个ticket"（d8d2da7f，17:55）。
-ticket 在这里指 issue tracker 上的一条工单。wayfinder 据此写明：to-spec 为 spec 建一个 issue（commit 7c11a7b）。
+ticket 在这里指 issue tracker 上的一条工单。用户原话是让 toTicket 建（to-tickets 的 [PRD-E](../../to-tickets/prd/to-tickets-prd.md)）；wayfinder 写成由 to-spec 为 spec 建一个 issue（commit 7c11a7b）。
 
 **PRD-E 发布 spec 后、拆工单前要审查文档。** 用户说"在to ticket 以前，还得有一个 doc-review 的过程"，审查所有文档（d8d2da7f，17:55）。
 这道关口写在 wayfinder 里（commit 7c11a7b），to-spec 的 SKILL.md 本身没有这一步。
@@ -87,3 +87,4 @@ to-spec 模板开头的注释写了这条上限（commit f67df5b）。
 | — | 2026-12-12 | grill-with-docs 并入 research 后补一句现状（find-unknowns 的 IMPL-F） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Out of Scope 里 grill-with-docs 并入 research 的那一句注明出处 grill-with-docs 的 ARD-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 PRD-D：说法和出处、现在的实现对齐 |

@@ -297,7 +297,7 @@
 </tr>
 <tr>
 <td>test-plan</td>
-<td>parent 一份：<a href="../test-plan/spec-driven-development-test-plan.html">test-plan</a>。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CW">ARD-CW</a>）</td>
+<td>parent 一份：<a href="../test-plan/spec-driven-development-test-plan.html">test-plan</a>。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CW">ARD-CW</a>）；spec-checks 是整个目录移进来的，也带着自己的 impl-plan 和 test-plan（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dl">ARD-DL</a>）</td>
 </tr>
 <tr>
 <td>reader HTML</td>
@@ -341,7 +341,7 @@
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a></td>
 </tr>
 </tbody></table></div>
-<p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>」（document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>）。</p>
+<p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-O，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>」（document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
 <li><strong>一个 skill 同时负责写和审</strong>：放弃。自己审自己写的东西，容易看不出问题（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
@@ -369,7 +369,7 @@
 <tr>
 <td>skill 正文和 spec 不一致</td>
 <td>AI 按 skill 做，结果违反 spec</td>
-<td>skill 契约规定：不一致时以 spec 为准，先改 spec 再改 skill（<a href="spec-driven-development-design-skill-contracts.html">skill 契约</a>）</td>
+<td>skill 契约规定：不一致时以 spec 为准，先改 spec 再改 skill（<a href="spec-driven-development-design-skill-contracts.html#ref-apg">REF-APG</a>）</td>
 </tr>
 <tr>
 <td>靠改 gold 来提高分数</td>
@@ -435,14 +435,14 @@
 </tr>
 <tr>
 <td id="QUES-G"><a id="ques-g"></a><a class="id-ref" href="#QUES-G">QUES-G</a></td>
-<td>spec-organize 的 Lint 修不修死链（tracker #94）？<code>skills/spec-organize/SKILL.md:417</code> 在 Sync 里写 &quot;Formatting and dead links are Lint&#x27;s to fix&quot;；<code>:356</code> 到 <code>:358</code> Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾</td>
+<td>spec-organize 的 Lint 修不修死链（tracker #94）？<code>skills/spec-organize/SKILL.md:417</code>（commit <code>d84bb17a</code>，下同） 在 Sync 里写 &quot;Formatting and dead links are Lint&#x27;s to fix&quot;；<code>:356</code> 到 <code>:358</code> Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾</td>
 <td>已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；<a href="../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 已改</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
 <tr>
 <td id="QUES-H"><a id="ques-h"></a><a class="id-ref" href="#QUES-H">QUES-H</a></td>
-<td>spec-review 验收时，SHOULD 或 <span class="lvl lvl--nice">NICE</span> 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？<code>skills/spec-review/SKILL.md:285</code> &quot;REJECTED (any FAIL or MISSING criterion)&quot;；<code>:289</code> &quot;ACCEPTED (all <span class="lvl lvl--must">MUST</span> criteria pass)&quot;</td>
+<td>spec-review 验收时，SHOULD 或 <span class="lvl lvl--nice">NICE</span> 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？<code>skills/spec-review/SKILL.md:285</code>（commit <code>d84bb17a</code>，下同） &quot;REJECTED (any FAIL or MISSING criterion)&quot;；<code>:289</code> &quot;ACCEPTED (all <span class="lvl lvl--must">MUST</span> criteria pass)&quot;</td>
 <td>已定：用户 2026-12-25 选了所有 <span class="lvl lvl--must">MUST</span> 都过就 ACCEPTED，没过的 SHOULD、<span class="lvl lvl--nice">NICE</span> 列在报告里（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dk">ARD-DK</a>）；<code>SKILL.md</code> 已照改</td>
 <td>cicidi</td>
 <td>no</td>
@@ -1326,6 +1326,11 @@
 <td>0.5.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-A">DSGN-A</a>、<a class="id-ref" href="#DSGN-B">DSGN-B</a> 里「见某条」的编号带上链接；旧编号对照注明 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a>；Reversibility 和术语表「编号」下面那一段不再抄规则，改成引用 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>、<a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a>（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-27</td>
+<td>订正 旧编号对照、Open Questions、Risks and Mitigations、<a class="id-ref" href="#DSGN-D">DSGN-D</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

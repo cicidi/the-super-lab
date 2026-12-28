@@ -1,6 +1,6 @@
 # spec-pipeline — pluggable skill interfaces
 
-**Norm (frozen):** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (**PIPE-G**). This file is **operational** — update when repo skills change; do not restate PIPE-* rules here.
+**Norm (frozen):** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (**PIPE-G**). This file is **operational** — update when repo skills change.
 
 ## Phase → skill routing
 
@@ -12,7 +12,7 @@
 | **Map** | Adversarial unknowns | **research** (interview method, until you agree) | optional | When user wants stress-test before Converge |
 | **Converge** | Edit committed prose | **spec-write** | MUST if editing | ≤10 lines / 200 chars per edit (parent HLD §4) |
 | **Converge** | Paths, Lint, INDEX | **spec-organize** | MUST after move/create | Modes A–D; oracle `SPEC-STANDARD.md` |
-| **Any** | Before commit | **spec-review** | ask (PIPE-A4) | Mechanical MUST + semantic; suggest only |
+| **Any** | Before commit | **spec-review** | ask (PIPE-A-D) | Mechanical MUST + semantic; suggest only |
 | **Downstream** | impl-plan / test-plan | **spec-write** + **spec-organize** | MUST | Parallel, both from design 篇 |
 | **Any** | Human reader HTML | **SPEC-HTML-STANDARD** + `tools/build_sdd_reader.py` | optional | No spec edits; derived HTML only |
 | **Any** | Reader smoke test | `tools/validate_sdd_reader.py` | optional | After build; panel ids + Mermaid CDN |
@@ -21,7 +21,7 @@
 | **Downstream** | Gold eval preflight | `python3 tools/eval_preflight.py` | optional | Before TST-C; configure `eval.yaml` locally |
 | **Downstream** | Gold run scaffold | `python3 tools/check_gold_run_scaffold.py` | optional | Runbook + `runs/_template`; see **`gold/v1/TST-C-RUNBOOK.md`** |
 
-## Recap payload (PIPE-A5)
+## Recap payload (PIPE-A-E)
 
 When user asks recap, emit:
 

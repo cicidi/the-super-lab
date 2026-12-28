@@ -75,11 +75,12 @@ issue 模板有四节：Parent（父 issue，没有可省）、What to build、A
 wayfinder 写的顺序是 wayfinder、to-spec、spec-review、to-tickets、auto-tdd（PRD-A、PRD-G）。
 spec-review 关口必须先通过才能运行 to-tickets；它写在 wayfinder 里，不在本 skill 里（PRD-F）。
 spec 自己的 issue 由 to-spec 建，本 skill 不建；这与用户的原话不同，见 QUES-A（PRD-E）。
+本 skill 移除以后的顺序见 wayfinder 的 [DSGN-L](../../wayfinder/design/wayfinder-design.md)，关口见它的 [DSGN-K](../../wayfinder/design/wayfinder-design.md)，spec 不再建 issue 见它的 QUES-E。
 
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/to-tickets/` 下只有 SKILL.md 一个文件。
-downstream-delivery 的 test-plan 列了 TST-C：to-tickets 产出工单大小的块，靠人工审查；没找到运行记录，见 QUES-E。
+downstream-delivery 的 test-plan 当时列了 TST-C（这个 feature 2026-12-26 已删除，见 skill-factory 的 [ARD-M](../../../decision-history/skill-factory-decision-history.md#ard-m)；旧文在 commit 65c2634）：to-tickets 产出工单大小的块，靠人工审查；没找到运行记录，见 QUES-E。
 
 ## Out of Scope
 
@@ -141,3 +142,4 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | Implementation Decisions、Out of Scope、Further Notes 里各有一句重述规则的话，注明出处 DSGN-F、DSGN-G、DSGN-C（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 DSGN-I、Testing Decisions：说法和出处、现在的实现对齐 |

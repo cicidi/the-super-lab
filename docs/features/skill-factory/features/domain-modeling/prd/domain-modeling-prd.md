@@ -43,7 +43,7 @@ wayfinder 的访谈步骤调用 `/domain-modeling`，所以它和 grill-with-doc
 **PRD-B 注明原作者。** 用户要求的第 1 条是"import 这个skill 著名作者"，即注明作者（d8d2da7f，17:22）。
 commit f6255af 在 frontmatter 里写了 `source_author` 和 `source_url` 两个字段。
 
-**PRD-C 沿用原版行为。** 用户说接口没有替换时"就用matt 的skill"，自己只有 research 一个替代（d8d2da7f，17:27）。
+**PRD-C 沿用原版行为。** 用户说接口没有替换时"就用matt 的ksill"，自己只有 research 一个替代（d8d2da7f，17:27）。
 导入 spec 据此要求正文保持原样，只改 frontmatter（wayfinder-import-spec 的 Body preservation 一行）。
 frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、描述和触发词。
 
@@ -75,3 +75,4 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的 PRD |
 | — | 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 订正 PRD-C：说法和出处、现在的实现对齐 |

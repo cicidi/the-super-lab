@@ -32,7 +32,7 @@ brief 全部定完后，交给 spec-ingest、spec-write、spec-review、spec-tic
 
 ## Implementation Decisions
 
-正文在 matt 原版上改写，只有 SKILL.md 一个文件（ARD-J）。兄弟 skill to-spec、to-tickets、implement 只加了 frontmatter。
+正文在 matt 原版上改写，只有 SKILL.md 和原作者的 LICENSE 两个文件（ARD-J）。兄弟 skill to-spec、to-tickets、implement 只加了 frontmatter。
 导入后正文只改过一次：43cb1ef 加了 Pipeline 一节；8d451059、93d4a4a 只搬目录。
 SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就在本仓库 `skills/research/`。
 
@@ -70,7 +70,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
-再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户。
+再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户；SDD 仓库里由 spec-ticket 为这项工作开一张工单（SDD pipeline design 的 [PIPE-H-C](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)）。
 然后建地图和能说清的 brief，第二遍再连阻塞关系、写互相引用，因为 issue 要先有 id；用占位的 `#编号` 会链到不相干的 issue（ARD-N）。
 最后为每个 research brief 并行启动子 agent，结果写到地图所属 feature 的 `raw/research/`（ARD-M）；原来是放在临时的 `research/<name>` 分支。
 本地文件只是全文。调研的结论必须写进那条 brief 的解决评论，因为被 git 忽略的本地文件，别的工作目录看不到（ARD-M）。到此停止，不亲手解决任何 brief。
@@ -83,7 +83,7 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 接着建新浮现的 brief，把变清楚的迷雾升级成 brief。除 research 外，每个会话只解决一个 brief。
 
 **DSGN-I 交付审查关口。** 走地图第 4a 步：task 类 brief 产出了文件、代码或文档时，关闭前必须过审查（PRD-F）。
-`.md` 文件用 spec-review（688cace 起），代码用 matt-code-review，都没有时用 Claude 默认审查；没通过就修了再审。
+`docs/features/` 下的 spec 文档用 spec-review（688cace 起），别的 `.md` 文件用 Claude 默认审查，代码用 matt-code-review；这两个 skill 用不了时也用 Claude 默认审查；没通过就修了再审。
 其余三类 brief 跳过这一步，因为它们产出的是知识和决策。
 
 **DSGN-J MkDocs-ready。** 每次建或移文档都顺手跑 doc-organize：维护 INDEX.md，文件名用 kebab-case（小写加连字符）（PRD-H）。
@@ -904,8 +904,8 @@ spec 写完直接拆工单：被否决，中间加 spec-review 关口（ARD-E）
 
 ## Drawbacks
 
-tracker 的说法不统一：接口表默认 GitHub Issues，没配置时又默认 `.scratch/` 下的本地 markdown，审查关口图和实体关系却写 Jira，见 QUES-B（2026-12-07 已定）。
-SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/grilling/`，见 QUES-D。
+tracker 的说法曾经不统一：接口表默认 GitHub Issues，没配置时又默认 `.scratch/` 下的本地 markdown，审查关口图和实体关系却写 Jira，见 QUES-B（2026-12-07 已定）。现在 SKILL.md 不写 Jira，本地文件在 `~/.coworker/tracker/<f>/`（2026-12-16 起）。
+SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grilling/`；2026-12-12 它并入 research 的访谈方法，这个目录已删除（ARD-M，commit a2021172），见 QUES-D。
 
 ## Risks and Mitigations
 
@@ -973,3 +973,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 0.3.1 | 2026-12-27 | DSGN-D 和 Flow：查资料的是通用的子 agent，由它加载 research（ARD-O） |
 | 0.3.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.3 | 2026-12-27 | DSGN-C：SDD 里认领的写法不再抄，改成引用 SDD 的 PIPE-H-D；DSGN-F：SDD 仓库用哪个 tracker 注明出处 PIPE-H-A（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.4.0 | 2026-12-27 | 订正 DSGN-I、DSGN-G、Drawbacks、Implementation Decisions：说法和出处、现在的实现对齐 |

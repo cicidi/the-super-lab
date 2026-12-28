@@ -65,11 +65,12 @@ User Stories 要写成很长的编号列表；Testing Decisions 要求只测外�
 
 **DSGN-I 在流水线里的位置。** wayfinder 写的顺序是 wayfinder、to-spec、spec-review、to-tickets、auto-tdd（PRD-A）。
 spec-review 是 to-spec 之后、to-tickets 之前的关口，必须通过才能拆工单；它写在 wayfinder 里，不在本 skill 里（PRD-E）。
+本 skill 移除以后的顺序见 wayfinder 的 [DSGN-L](../../wayfinder/design/wayfinder-design.md)，关口见它的 [DSGN-K](../../wayfinder/design/wayfinder-design.md)。
 
 ## Testing Decisions
 
 本 skill 没有自动测试或评测集，`skills/to-spec/` 下只有 SKILL.md 一个文件。
-downstream-delivery 的 test-plan 列了 TST-A：to-spec 的产出要通过 spec-organize 的检查；没找到运行记录，见 QUES-D。
+downstream-delivery 的 test-plan 当时列了 TST-A（这个 feature 2026-12-26 已删除，见 skill-factory 的 [ARD-M](../../../decision-history/skill-factory-decision-history.md#ard-m)；旧文在 commit 65c2634）：to-spec 的产出要通过 spec-organize 的检查；没找到运行记录，见 QUES-D。
 
 ## Out of Scope
 
@@ -134,3 +135,4 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | Further Notes 和 Drawbacks 不再写 SDD 标准的章节数，改成引用 SDD document-standard 的 DSGN-E；Implementation Decisions 的「唯一的提问点」注明 DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 DSGN-I、Testing Decisions：说法和出处、现在的实现对齐 |

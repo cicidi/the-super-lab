@@ -55,7 +55,7 @@ last_verified: 2026-12-12
 
 **目标：** `skills/research/SKILL.md` 只留入口（DSGN-O、DSGN-P）。留下的内容：
 
-- `description`：开头写关键触发词，包括访谈类的（grill me、interview me）和找根因类的（debug、why is this failing），总长不超过 1,024 个字符（PRD-AG）。
+- `description`：开头写关键触发词，包括访谈类的（grill me、interview me）和找根因类的（debug、why is this failing），总长不超过 1,024 个字符（PRD-AG；字符数的上限来自 skill-builder 的 [DSGN-B](../../skill-builder/design/skill-builder-design.md)）。
 - 什么时候用、什么时候不用。
 - 怎么判断目的、追问几题、怎么开始、多个目的怎么排，按 design 的 [DSGN-O](../design/research-design.md)。
 - 查事实的三条规则（DSGN-N）。
@@ -196,3 +196,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Global Constraints 四条改成引用 design 的 DSGN-P、DSGN-R，SDD 的 PRD-C 和 skill-builder 的 ARD-M；IMPL-B 的「怎么判断目的」改成引用 design 的 DSGN-O；IMPL-A 的 DSGN-Q 和 IMPL-D 的 wayfinder ARD-M 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 IMPL-B：说法和出处、现在的实现对齐 |

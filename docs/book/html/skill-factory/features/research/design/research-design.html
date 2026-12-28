@@ -157,7 +157,7 @@ flowchart TD
 <p>wayfinder 的 research brief 只有查资料这一个目的，里面夹带的决定作为阻塞项交回。方法自己要查的事实不算另一个目的。几个目的互不依赖时，按用户说的先后做。最多两题的上限按整个请求算，一题一题问；方法文件里的提问不算在内。</p>
 <p>Step 3 的那一行写在哪里：方法确定之后的第一条回复，放在标题、结论和提问的上面，用用户的语言写。有几个目的时，等每个方法都定了再写，按顺序写出每个方法，结果也按这个顺序给。 模式还没定就写未定；还没查就写打算先查哪里，不需要查就写不需要。无人值守时，写在最后一条消息的第一行，假设紧跟其后；文件仍按方法文件的格式写。 查资料途中也说一遍可以，但不能代替回复里的这一行（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Z">ARD-Z</a>）。</p>
 <h4 id="分流信息不够">分流：信息不够</h4>
-<p>目的或对象看不出来时走这张图。无人值守指：作为 subagent 运行、拿到的是 wayfinder brief，或会话是非交互的。它是运行条件，不是一类目的。</p>
+<p>目的或对象看不出来时走这张图。无人值守指：作为 subagent 运行、拿到的是 wayfinder 的 research brief，或会话是非交互的。它是运行条件，不是一类目的。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：分流：信息不够&quot;])
@@ -917,7 +917,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>五种技巧按情况五选一：被否决，改为访谈做主线、三种技巧做辅助（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-H">ARD-H</a>）。 find-my-unknown 和 brainstorming 各自独立：被否决，2026-08-02 合成一个 skill（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-E">ARD-E</a>）。 所有问题同样深度：被否决，改为按改错代价决定（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-I">ARD-I</a>）。为 SDD 新建盲区 skill：被否决（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-B">ARD-B</a>）。 给 wayfinder 另造一个调研 skill：被否决，改为在本 skill 里加 Branch C（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-M">ARD-M</a>）。 查 bug 另用一个独立的 skill：同一天里先定后改，最后并进本 skill 成为一个方法（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-P">ARD-P</a>）。 research 只当分流器而各 skill 保留、或全部写进一个文件：都被否决（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-O">ARD-O</a>）。方法文件放进 <code>methods/</code> 子目录：被否决，安装脚本只复制顶层文件（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-O">ARD-O</a>）。 七种方法平级选一个、或按关键词触发：被否决，改为先判断目的（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-R">ARD-R</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 B7 依赖 spec-write，没装 spec-write 的环境里最后一步无法执行（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-N">ARD-N</a>）。 Branch C 靠 agent 自己判断&quot;是否有人在场&quot;。判断错了，就会在有人时不问，或在无人时卡住（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）。 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 查不查方法文件，见 skill-builder 的 <a href="../../skill-builder/decision-history/skill-builder-decision-history.html#ard-m">ARD-M</a>。<code>coworker memory</code> 的两条命令在 walter-worker 的 memory skill 和 <a href="../../../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a> 里各写一遍（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-S">ARD-S</a>）。</p>
+<p>深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 B7 依赖 spec-write，没装 spec-write 的环境里最后一步无法执行（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-N">ARD-N</a>）。 Branch C 靠 agent 自己判断&quot;是否有人在场&quot;。判断错了，就会在有人时不问，或在无人时卡住（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）。 <code>coworker memory</code> 的两条命令在 walter-worker 的 memory skill 和 <a href="../../../../../../../skills/research/SOURCES.md"><code>SOURCES.md</code></a> 里各写一遍（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-S">ARD-S</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -1189,6 +1189,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>根 <code>SKILL.md</code> 的描述先写什么时候加载，再写触发词（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AC">ARD-AC</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>订正 分流：信息不够、Drawbacks：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -23,7 +23,7 @@ last_verified: 2026-12-26
 - **MUST 规则和 NICE 规则**：违反 MUST 规则算失败；NICE 规则只是提醒，永远不让运行失败（[SDD 的 ARD-BN](../../../decision-history/spec-driven-development-decision-history.md#ard-bn)）。
 - **退出码**：一个命令结束时交给 shell 的数字。0 表示成功，钩子和 CI 把别的数字都当作失败。
 - **标准输出和标准错误**：程序的两个输出通道，前一个放正常结果，后一个放出错信息。
-- **机械闸门**：一个脚本，把所有不调用模型的检查按固定顺序跑一遍，见闸门分篇的 DSGN-R。
+- **机械闸门**：一个脚本，把所有不调用模型的检查按固定顺序跑一遍，见闸门分篇的 [DSGN-R](spec-checks-design-gates.md#dsgn-r--机械闸门)。
 - **PyYAML**：读写 YAML 文件的 Python 包。**pytest**：Python 的测试运行器。
 
 ## Design
@@ -277,3 +277,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.11.2 | 2026-12-27 | 审查案例的两处打印结果改成 19 个、7 个语义案例（SDD 的 IMPL-BG） |
 | 0.12.0 | 2026-12-27 | DSGN-D：新增仓库级检查 `refs`（SDD 的 ARD-EF）；模块数、反例数跟着改 |
 | 0.12.1 | 2026-12-27 | DSGN-D、DSGN-E、DSGN-F：三处代替规则的编号补上链接，document-standard 的 DSGN-B 和 SDD 的 TST-A、TST-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.12.2 | 2026-12-27 | 正文 里的编号带上链接或锚点 |

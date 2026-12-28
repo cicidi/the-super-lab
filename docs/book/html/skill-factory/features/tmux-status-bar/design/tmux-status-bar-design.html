@@ -45,7 +45,7 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 有 SKILL.md 和 <code>propose.sh</code>。后者把两个拟用的文件写到临时目录，样式照本机现行文件（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）；没有安装步骤。 以前由 agent 按文字描述手工替换旧段落。2026-12-26 用本机的配置试了一次，这样做会删掉别的程序写在段落里的行，所以改成脚本。 <code>status_info.sh</code> 只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发。</strong> 用户说&quot;customize tmux&quot;&quot;tmux bar&quot;&quot;tmux status&quot;等短语时使用（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-H">PRD-H</a>）。zsh 提示符和 tmux 插件安装不用本 skill。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发。</strong> 用户说&quot;customize tmux&quot;&quot;tmux bar&quot;&quot;tmux status&quot;等短语时使用（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-H">PRD-H</a>）。通用 tmux 配置、插件安装和非 tmux 的终端提示符（例如 zsh 提示符）不用本 skill。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 右侧路径脚本。</strong> tmux 把当前窗格路径作为参数传给 <code>status_info.sh</code>（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a>）。脚本不自己去问 tmux，因为同时连着两个会话时，<code>tmux display-message</code> 给的是最近用过的那个会话的路径，另一条状态栏就会显示错的路径。家目录本身显示成 <code>~</code>；路径以家目录开头时，开头这一段换成 <code>~</code>；取不到路径时输出 <code>~</code>（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 状态栏样式。</strong> 单行，底色 <code>#102D46</code>（Benjamin Blue 的 Deep Ocean），文字 <code>#EAE7DD</code>（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 右侧是黄色 📂 加白色路径，长度上限 200。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 左侧和窗口列表。</strong> 左侧是黄色会话名加绿色 <code>●</code>。当前窗口黄底深字加粗，其他窗口灰蓝字（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 消息和活动窗格的边框也用黄色 <code>#F2C94C</code>。</p>
@@ -309,6 +309,11 @@ flowchart TD
 <td>0.2.3</td>
 <td>2026-12-27</td>
 <td>风险表两行不再抄检查 diff 和放新段落的规则，改成引用 <a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#DSGN-A">DSGN-A</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

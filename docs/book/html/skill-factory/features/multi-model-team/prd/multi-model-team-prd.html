@@ -48,7 +48,7 @@
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 多个工人用 DeepSeek v4 Pro。</strong> 用户要&quot;create serveral sub agent to work on the task&quot;。 工人&quot;use deepseek v4 pro&quot;（ses_0a0d1e98，2026-07-13）。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 做完由架构师（GLM）审查。</strong> 用户原话：&quot;once the job done , glm 5.2 review the worker&quot;。 出处：ses_0a0d1e98（2026-07-13）。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 在 opencode 里运行。</strong> 用户问&quot;is that possible run this in the opencode ?&quot;（ses_0a0d1e98，2026-07-13）。 agent 查了 opencode 文档后回答可以：每个 agent 能单独指定模型（同一会话）。</p>
-<p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 大任务才触发。</strong> 访谈问哪些说法该触发本 skill，用户只选了一项（ses_0a0d1e98，2026-07-14）。 那一项是大任务：如&quot;build a full feature&quot;&quot;implement X system&quot;。 当前 SKILL.md 还列了&quot;use the team&quot;&quot;break this down&quot;等用户没选的说法，见 design 的 <a class="id-ref" href="../design/multi-model-team-design.html#QUES-A">QUES-A</a>。</p>
+<p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 大任务才触发。</strong> 访谈问哪些说法该触发本 skill，用户只选了一项（ses_0a0d1e98，2026-07-14）。 那一项是大任务：如&quot;build a full feature&quot;&quot;implement X system&quot;。 当前 SKILL.md 还列了&quot;use the team&quot;&quot;break this down&quot;等用户没选的说法，见 design 的 <a href="../design/multi-model-team-design.html">QUES-A</a>。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 工人自己重试 3 次再上报。</strong> 访谈问失败时怎么办，用户选了&quot;workers retry up to 3 times, then escalate&quot;。 出处：ses_0a0d1e98（2026-07-14）。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 质量优先。</strong> 访谈让用户给五个取舍因素定权重，用户选了 Quality-first（ses_0a0d1e98，2026-07-14）。 权重是：准确 0.50，速度 0.15，边界情况 0.20，可读性 0.05，工具集成 0.10。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 提交并安装到各 AI 工具。</strong> 用户先问&quot;这个skill 在aicowork 了嘛？&quot;，然后说&quot;提交部署，安装&quot;。 出处：ses_0a0d1e98（2026-07-14）；结果是 commit 56f3e00。</p>
@@ -87,6 +87,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>Out of Scope 那一段加锚点 <a href="#ref-qch">REF-QCH</a>，design 引用它；Resources Needed 注明出处 <a class="id-ref" href="../design/multi-model-team-design.html#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#PRD-E">PRD-E</a> 里的编号带上链接或锚点</td>
 </tr>
 </tbody></table></div>
       </div>

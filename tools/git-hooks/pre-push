@@ -11,7 +11,7 @@
 # When an item does not pass, the fresh verdicts are copied into the working
 # tree uncommitted instead, for Claude's audit (ARD-CJ).
 #
-# Needs the claude CLI, signed in (10 runs, about 750k characters each). Enable once per clone:
+# Needs the claude CLI, signed in (10 runs, about 1M characters each). Enable once per clone:
 #   git config core.hooksPath tools/git-hooks
 # Bypass once: git push --no-verify
 set -euo pipefail

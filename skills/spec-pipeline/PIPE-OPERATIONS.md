@@ -12,7 +12,7 @@ Norm: `pipeline-design.md` (**PIPE-***). Routing table: **`INTEGRATIONS.md`**. C
 | **Map** | After the human confirms name and split | walter-worker feature create | Directory exists at the agreed place |
 | **Converge** | Edit prose | **spec-write** | ≤10 lines / 200 chars per edit |
 | **Converge** | Moves / INDEX | **spec-organize** | `run_spec_checks.py` → 0 findings |
-| **Converge** | Before commit | **spec-review** (offer) | User accept or decline recorded |
+| **Any** | Before commit | **spec-review** (offer) | User accept or decline recorded |
 | **Downstream** | Post PIPE-E | **spec-write** impl + test plans | Both from design 篇 |
 | **Any** | Initiative gate | `./tools/run_sdd_mechanical.sh` | pytest + catalogs green |
 | **Any** | Real tree (TST-G) | `python3 tools/tst_g_real_tree.py` | baselines match `--summary` counts |

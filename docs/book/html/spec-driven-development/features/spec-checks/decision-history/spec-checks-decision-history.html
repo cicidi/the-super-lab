@@ -110,7 +110,7 @@
 <h4 id="ARD-A"><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
 <p>脚本 <a href="../../../../../../../skills/spec-organize/tests/run_mechanical.sh"><code>skills/spec-organize/tests/run_mechanical.sh</code></a> 里是检查的名单。 workflow <code>sdd-mechanical.yml</code> 是为了调用它而加的；同一天又在 <code>tools/</code> 下加了一层包装 <a href="../../../../../../../tools/run_sdd_mechanical.sh"><code>tools/run_sdd_mechanical.sh</code></a>。 理由：UNKNOWN，两个提交说明都只说加了什么；要问 cicidi。 被放弃的方案：UNKNOWN，同上。 出处：commit <code>38f4f68</code>（workflow）和 commit <code>145fa8a</code>（包装）。</p>
 <h3 id="别处定下本-feature-跟着做的决定">别处定下、本 feature 跟着做的决定</h3>
-<p>下表每一行是别的 feature 的一条决定，本 feature 的工具照着它做。 这里只给一个标签和链接，规则本身和理由在链接的那一条里；第三栏是本 feature 的 design 里写到它的条款。 「SDD」后面的链接指 <a href="../../../decision-history/spec-driven-development-decision-history.html">SDD 的决策记录</a>；「skill」指 skill-factory 的子 feature skill 的决策记录。</p>
+<p>下表每一行是别的 feature 的一条决定，本 feature 的工具照着它做。 这里只给一个标签和链接，规则本身和理由在链接的那一条里；第三栏是本 feature 的 design 里写到它的条款。 「SDD」后面的链接指 <a href="../../../decision-history/spec-driven-development-decision-history.html">SDD 的决策记录</a>；「skill-builder」指 skill-factory 的子 feature skill-builder 的决策记录。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>主题</th>
 <th>定下它的决定</th>
@@ -212,6 +212,11 @@
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-G">ARD-G</a>：BAD-A 由脚本判</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>来源说明里的「skill」改成「skill-builder」：skill-factory 的那个子 feature 已改名</td>
 </tr>
 </tbody></table></div>
       </div>

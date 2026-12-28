@@ -38,7 +38,7 @@ EasyOCR 是一个支持中英文的开源 OCR 库。yt-dlp 是下载 YouTube 音
 ## Design
 
 **DSGN-A 触发和范围。** 用户给出 YouTube 链接，想知道内容、要 TL;DR 或要一份干净的文字稿时触发（PRD-B）。
-不用于 Shorts、下载视频本身和非公开视频（SKILL.md 的 When NOT to Use 一节）。
+不用于 60 秒以内的 Shorts、下载视频本身、非公开或有年龄限制的视频（SKILL.md 的 `when_not_to_use` 和 When NOT to Use 一节）。
 超过 2 小时的视频，用户确认后才处理（PRD-K、QUES-H）。
 
 **DSGN-B 取视频 id。** 从链接的 `v=` 参数，或 `youtu.be/`、`/live/`、`/shorts/`、`/embed/` 后面的路径里取出视频 id（Step 1）。
@@ -247,7 +247,7 @@ flowchart TD
 
 ## Out of Scope
 
-Shorts、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
+60 秒以内的 Shorts、下载视频本身、非公开或有年龄限制的视频，都不用本 skill（SKILL.md 的 `when_not_to_use` 和 When NOT to Use 一节）。
 批量处理整个频道也不在本 skill 里；当晚的 40 个频道批量转写是 agent 另写脚本完成的（ee946b73，2026-07-18），见 QUES-E。
 
 ## Further Notes
@@ -264,7 +264,7 @@ Shorts、下载视频本身、非公开或有年龄限制的视频，都不用�
 
 ## Drawbacks
 
-Whisper 固定使用 `base` 模型（DSGN-E），中文准确率有限；兄弟 skill transcribe-audio 中文默认用 `large`（transcribe-audio 的 [DSGN-C](../../transcribe-audio/design/transcribe-audio-design.md)），见 QUES-D。
+Whisper 固定使用 `base` 模型（DSGN-E），中文准确率有限；兄弟 skill transcribe-audio 有显卡时中文默认用 `large`（transcribe-audio 的 [DSGN-C](../../transcribe-audio/design/transcribe-audio-design.md)），见 QUES-D。
 
 ## Risks and Mitigations
 
@@ -313,3 +313,4 @@ Whisper 固定使用 `base` 模型（DSGN-E），中文准确率有限；兄弟 
 | 0.2.2 | 2026-12-27 | 更正开头的「之后没有再改过」：2026-12-25 和 2026-12-26 都改过 SKILL.md |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | Drawbacks 里两个模型注明 DSGN-E 和 transcribe-audio 的 DSGN-C（SDD 的 ARD-EF） |
+| 0.3.0 | 2026-12-27 | 订正 Drawbacks、DSGN-A、Out of Scope：说法和出处、现在的实现对齐 |

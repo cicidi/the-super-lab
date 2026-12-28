@@ -60,7 +60,7 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 双向同步指 tracker 上的改动会自动反映回 spec，反之亦然。
 
 **PRD-G 保留 Jira，给其他人用。** 用户说"jira 保留，给其他人用。保留三个选项"（用户 2026-11-24 审阅）。 本机没有 Jira 连接：没有 Jira 的 MCP 服务；GitHub 有 gh 命令行和 GitHub MCP。
-所以 Jira 这一路在本机没法实测；早先"先只留接口"（Q8）的决定已被取代（ARD-I）。只支持云版 Jira，不支持自建版（ARD-P）。
+所以 Jira 这一路在本机没法对着真的 Jira 实测，只对照模拟服务器跑过（design 的 Testing Decisions）；早先"先只留接口"（Q8）的决定已被取代（ARD-I）。只支持云版 Jira，不支持自建版（ARD-P）。
 
 **PRD-H 有阻塞问题时不开工单。** wayfinder 规定：feature design 里有标为 blocking 的 `QUES-*` 还开着时，
 不开始下游工作，包括拆工单（`import-skills/wayfinder/SKILL.md` 的 PIPE-E-A 规则）。spec-ticket 同样遵守。
@@ -70,7 +70,7 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 移除在新 skill 可用之后进行；引用旧 skill 的文件（`grep -rln 'to-spec\|to-tickets'` 找到的每一个），在同一次改动里改指向。
 顺序是：spec、spec-review、用户审阅、写 SKILL.md、最后移除旧 skill 并改指向（用户 2026-11-24，Q9）。
 
-**PRD-J 每个 feature 一个总 issue。** 有地图时是地图，否则是母工单（spec-driven-development 的 ARD-DC）。母工单正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
+**PRD-J 每个 feature 一个总 issue。** 有地图时是地图，否则是母工单（spec-driven-development 的 ARD-DC）。母工单正文只放已存在的 PRD、design 和 impl-plan 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
 用户选了方案 B（用户 2026-11-24 审阅回复"B"），见 decision-history 的 [ARD-O](../decision-history/spec-ticket-decision-history.md#ard-o)。
 feature 还没有总 issue 时，第一次写交接或单独开工单会先开一张母工单；接手时不开，只报告还没有记录。
 会话结束后由脚本自动写的交接也一样，没有总 issue 就先开一个（spec-driven-development 的 ARD-DD）。
@@ -125,3 +125,4 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 | — | 2026-12-26 | 加 PRD-L 到 PRD-R：按已经实现的做法补写（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | PRD-B 里 design 的 DSGN-C、PRD-J 里的 ARD-O 带上链接（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 PRD-G、PRD-J：说法和出处、现在的实现对齐 |

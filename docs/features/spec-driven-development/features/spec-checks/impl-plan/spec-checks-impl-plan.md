@@ -53,7 +53,8 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 **依赖：** 无
 **挡住：** IMPL-B、IMPL-C、IMPL-D、IMPL-E、IMPL-H、IMPL-M
 
-命令 `tools/run_spec_checks.py`，和 `skills/spec-organize/tests/checks/` 下的 32 个检查模块（design spec 检查分篇的 DSGN-C 和 DSGN-D）。
+命令 `tools/run_spec_checks.py`，和 `skills/spec-organize/tests/checks/` 下的检查模块（design spec 检查分篇的 DSGN-C 和 DSGN-D）。
+按 commit `660a6b1` 是 32 个；现在的个数见 [DSGN-D](../design/spec-checks-design-rules.md#dsgn-d--哪些检查对哪个目标运行)。
 检查模块是在 SDD 的 IMPL-D、IMPL-M、IMPL-Z 和 IMPL-AI 下做的；最后两次改动是任务状态和测试结果的写法（SDD 的 IMPL-AQ）和不计流程图行数（SDD 的 IMPL-AU），这两个任务在 SDD 那边还是进行中。
 
 **Verify:** `python3 tools/run_spec_checks.py docs/features/spec-driven-development` 打印 `# findings: 0`，退出码 0；`python3 -m pytest -q skills/spec-organize/tests/test_checks.py` 全部通过。2026-12-25 运行，两条都成立。
@@ -153,7 +154,7 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 **依赖：** 无
 **挡住：** IMPL-G
 
-`tools/check_skills.py` 和 workflow `skills-check.yml`（design 闸门分篇的 DSGN-W 和 DSGN-V）。它进 CI 和 `pre-commit` 钩子是 skill-factory 的子 feature skill 定的，见决策记录最后一节的表。
+`tools/check_skills.py` 和 workflow `skills-check.yml`（design 闸门分篇的 DSGN-W 和 DSGN-V）。它进 CI 和 `pre-commit` 钩子是 skill-factory 的子 feature skill-builder 定的，见决策记录最后一节的表。
 它查什么，由 skill-factory 和它的子 feature skill-builder 规定，那边的计划记着每次加检查项的任务；本任务只记这个脚本作为一道闸门存在。
 
 **Verify:** `python3 tools/check_skills.py` 打印 `findings: 0`，退出码 0；`python3 -m pytest -q tests/test_check_skills.py` 全部通过。2026-12-25 运行，第一条打印 `# skills: 27  findings: 0`，第二条 16 个测试通过。
@@ -256,3 +257,4 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 | 0.4.5 | 2026-12-26 | IMPL-A：检查另一个仓库时读那个仓库的树（design 的 DSGN-C） |
 | 0.4.6 | 2026-12-27 | IMPL-I、IMPL-N：默认比哪两个版本、怎么指定，不再写出，改为引用 design 的 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.5.0 | 2026-12-27 | 新增 IMPL-Q（ARD-G） |
+| 0.6.0 | 2026-12-27 | 订正 IMPL-J、IMPL-A：说法和出处、现在的实现对齐 |

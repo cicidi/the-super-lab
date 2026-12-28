@@ -39,7 +39,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | 降低创建的门槛 | 新贡献者做出第一个 skill 的平均时间少于 30 分钟 | 没有测过 |
 | 有人在用 | 每月 20 个以上的 fork 或 clone | fork 为 0；clone 没有统计 |
 | 从纠正中学习 | 同类纠正重复出现时，能变成一条预防规则 | 有流程，由用户决定何时运行，见 PRD-I |
-| 可以重复使用 | 没有写死的绝对路径；个人信息放在 `~/.person_info.md` 或环境变量里（PRD-G） | 有 1 处写死的路径，见 impl-plan 的 [IMPL-D](../impl-plan/skill-factory-impl-plan.md#impl-d--去掉写死的本机路径) |
+| 可以重复使用 | 没有写死的绝对路径；个人信息放在 `~/.person_info.md` 或环境变量里（PRD-G） | 2026-12-14 起没有写死的本机路径，`check_skills.py` 会查，见 impl-plan 的 [IMPL-D](../impl-plan/skill-factory-impl-plan.md#impl-d--去掉写死的本机路径) |
 
 ## User Stories
 
@@ -181,3 +181,4 @@ PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | 目标表一行注明 PRD-G，QUES-C 和 IMPL-D 带上链接（SDD 的 ARD-EF） |
 | 0.4.0 | 2026-12-27 | PRD-U：由用户点名才收，不再按调用次数（ARD-P） |
+| 0.5.0 | 2026-12-27 | 订正 Goals and Success Metrics：说法和出处、现在的实现对齐 |

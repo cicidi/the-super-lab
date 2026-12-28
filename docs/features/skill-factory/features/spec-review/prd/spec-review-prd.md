@@ -46,7 +46,7 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 
 ## Out of Scope
 
-改文档是 spec-write 的事。代码审查用 matt-code-review。研究类文档只查格式、一致和依据，不判断结论对不对。
+改文档是 spec-write 的事。代码审查用 matt-code-review。唱反调、挑战一个结论用 devil-advocate（skill-factory 的 ARD-N）。研究类文档只查格式、一致和依据，不判断结论对不对。
 
 ## Resources Needed
 
@@ -62,3 +62,4 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 |------|------|--------|
 | — | 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.2.0 | 2026-12-27 | 订正 Out of Scope：说法和出处、现在的实现对齐 |

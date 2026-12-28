@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 # youtube-research — 需求
 
 本篇从过去的对话和提交记录里，整理用户对 `youtube-research-pipeline` 这个 skill 的需求。
-子 feature 叫 youtube-research，和 skill 名不同，原因见 [decision-history](../decision-history/youtube-research-decision-history.md) 的 ARD-A。
+子 feature 叫 youtube-research，和 skill 名不同，原因见 [decision-history](../decision-history/youtube-research-decision-history.md#ard-a) 的 ARD-A。
 实现见 [design](../design/youtube-research-design.md)。
 Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用，行号写作 `L<行号>`。
 
@@ -92,3 +92,4 @@ HTML 运行时要从网上加载 Chart.js 和 Google Fonts（SKILL.md 的 Design
 | — | 2026-11-24 | 初版：从会话 b1cdd2d6 和提交记录反推 youtube-research 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 目标一写明引文里改正了哪两个字，「总成」照原文保留；引文没有改 |
+| 0.1.2 | 2026-12-27 | 正文 里的编号带上链接或锚点 |

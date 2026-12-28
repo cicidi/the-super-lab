@@ -60,7 +60,7 @@ agent 却自己设计了一份 PRD（会话 a2dcb9ad）。
 
 ## Out of Scope
 
-手写字、单张图片、PDF、讲究版面的表格和表单，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
+手写字、单张图片、PDF、讲究版面的表格和表单、重水印或艺术字图片，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
@@ -77,3 +77,4 @@ LLM 修正由运行 skill 的 agent 自己完成，创建当晚就是这样跑�
 | — | 2026-11-24 | PRD-F 记录补上的触发词（ARD-G） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Resources Needed 里用户确认图片数量和顺序一句注明 design 的 DSGN-C（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 Out of Scope：说法和出处、现在的实现对齐 |

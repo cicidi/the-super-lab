@@ -9,7 +9,7 @@ last_verified: 2026-11-24
 
 # spec-ingest — 需求
 
-本篇整理用户对新 skill `spec-ingest` 的需求。这个 skill 还不存在，本篇是先于实现的正向 spec。
+本篇整理用户对新 skill `spec-ingest` 的需求。这个 skill 已经实现，文件是 `skills/spec-ingest/SKILL.md`；本篇是在实现以前写的正向 spec。
 实现方案见 [design](../design/spec-ingest-design.md)。
 决策的来由见 [decision-history](../decision-history/spec-ingest-decision-history.md)。
 同时设计的姊妹 skill 是 spec-ticket，见 [spec-ticket PRD](../../spec-ticket/prd/spec-ticket-prd.md)。
@@ -84,3 +84,4 @@ spec-ingest 只给出条目、出处、文档类型和目标 feature；写进哪
 | — | 2026-11-24 | 按 spec-review：PRD-B 加分工（ARD-I）并定义 SDD；PRD-F 改指清单改为 grep（ARD-K） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Overview 的「只读和分拣」注明 PRD-B（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 正文：说法和出处、现在的实现对齐 |

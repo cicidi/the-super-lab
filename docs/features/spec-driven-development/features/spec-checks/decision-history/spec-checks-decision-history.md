@@ -127,7 +127,7 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 
 下表每一行是别的 feature 的一条决定，本 feature 的工具照着它做。
 这里只给一个标签和链接，规则本身和理由在链接的那一条里；第三栏是本 feature 的 design 里写到它的条款。
-「SDD」后面的链接指 [SDD 的决策记录](../../../decision-history/spec-driven-development-decision-history.md)；「skill」指 skill-factory 的子 feature skill 的决策记录。
+「SDD」后面的链接指 [SDD 的决策记录](../../../decision-history/spec-driven-development-decision-history.md)；「skill-builder」指 skill-factory 的子 feature skill-builder 的决策记录。
 
 | 主题 | 定下它的决定 | 本 feature 写到它的地方 |
 |---|---|---|
@@ -154,3 +154,4 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | 0.2 | 2026-12-25 | 对照表加一行：SDD 的 ARD-DJ |
 | 0.3.0 | 2026-12-26 | 新增 ARD-F：`master` 有分支保护 |
 | 0.4.0 | 2026-12-27 | 新增 ARD-G：BAD-A 由脚本判 |
+| 0.5.0 | 2026-12-27 | 来源说明里的「skill」改成「skill-builder」：skill-factory 的那个子 feature 已改名 |

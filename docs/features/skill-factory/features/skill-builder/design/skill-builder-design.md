@@ -394,8 +394,8 @@ flowchart TD
 ## Testing Decisions
 
 正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）；这个脚本也查 SKILL.md 旁边的方法文件（ARD-M）。
-该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，也查导入的 skill 有没有出处和许可证、有没有重名（ARD-N），不查内容好坏。CI 和 pre-commit 钩子也跑它（ARD-L）。
-它还查 `source_url` 有没有写死到提交号（ARD-O）。更新脚本由 `tests/test_update_imported_skills.py` 测试，测试时用本机上的一个假仓库，不上网。
+该脚本查哪些、不查哪些，见 skill-factory 的 [DSGN-W](../../../design/skill-factory-design-verify-upgrade.md)；导入的 skill 那几项来自 ARD-N、ARD-O。CI 和 pre-commit 钩子也跑它（ARD-L）。
+更新脚本由 `tests/test_update_imported_skills.py` 测试，测试时用本机上的一个假仓库，不上网。
 产出的 skill 不好时，先修 create 再重新生成（PRD-I）。
 
 ## Out of Scope
@@ -468,3 +468,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.4.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.4.4 | 2026-12-27 | DSGN-C 里 skill-factory 的 DSGN-BH 带上链接（SDD 的 ARD-EF） |
 | 0.5.0 | 2026-12-27 | DSGN-B：描述的其余写法引用 skill-factory 的 DSGN-I |
+| 0.6.0 | 2026-12-27 | 订正 Testing Decisions：说法和出处、现在的实现对齐 |

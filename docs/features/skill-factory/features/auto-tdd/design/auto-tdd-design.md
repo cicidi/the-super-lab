@@ -56,6 +56,7 @@ SKILL.md 把"先写完全部测试再写全部代码"列为反模式，要求一
 第一层是确定性测试：用 MockGateway（按固定规则回答的假 LLM 接口）跑固定场景，同样输入永远得到同样输出（PRD-F）。
 每写一个测试，就只改一个维度再写 2 到 3 个变体，这就是举一反三（PRD-E）。
 第二层由真实 LLM 扮演用户，至少用两个不同的模型，同样写变体（PRD-G）。
+第二层要调真实模型，第一次跑之前先问用户一次；用户不同意就跳过并写进报告（ARD-M）。
 第三层是质量评判，由 Agent-D 执行（DSGN-F；commit 7bfe010 原文是 "Tier 3: Quality Judge (Agent-D)"）：逐轮分析回复质量、找错误、看多轮对话是否连贯，打 1 到 10 分（PRD-H）。
 被测对象没有对话（例如普通函数或 API）时，第二层跳过并写进报告；第三层照跑，按 spec 评输出和错误处理（QUES-D）。
 
@@ -412,3 +413,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.3 | 2026-12-27 | DSGN-H 的各条注明出处 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-G、DSGN-J；Testing Decisions 的 ARD-N 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.3.0 | 2026-12-27 | 订正 DSGN-D：说法和出处、现在的实现对齐 |

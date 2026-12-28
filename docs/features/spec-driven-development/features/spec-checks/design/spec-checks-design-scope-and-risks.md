@@ -46,7 +46,7 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 auto-tdd、bug 和 spec-review 三个 skill 的需求原来也写在 PRD 入口里，2026-12-26 删掉了，因为它们自己的 spec 已经写着（SDD 的 ARD-DL）。
 PRD-B（改 spec 的提交带审查记录）的规则由 SDD 规定，本 feature 贡献的是上表里 spec-review 一行点到的那两个机制。
 
-本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 QUES-N。
+本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 [QUES-N](spec-checks-design.md#open-questions)。
 
 ## Implementation Decisions
 
@@ -164,3 +164,4 @@ PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。
 | 0.5.2 | 2026-12-26 | 会写文件的工具和需要 PyYAML 的工具各加上 `run_judged_cases.py` |
 | 0.5.3 | 2026-12-26 | 绕过闸门那一条：CI 不过就不能合并（ARD-F） |
 | 0.5.4 | 2026-12-27 | Drawbacks 第一条不再写出语料的文件和每次调用的字数，改为引用评测分篇的 DSGN-M 和闸门分篇的 DSGN-T；DSGN-X 的表和 Implementation Decisions 里代替规则的编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.5.5 | 2026-12-27 | DSGN-X 里的编号带上链接或锚点 |

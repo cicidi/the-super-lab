@@ -51,7 +51,7 @@
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 作为个人 skill 存放。</strong> agent 问放在 personal-skills 还是项目本地。 最终放进 <code>personal-skills/pic-to-txt/</code>（b1cdd2d6；commit 1e029ae）。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 说&quot;提取图片文字&quot;就该用上。</strong> 2026-07-26 用户让 agent 把一组图片&quot;导成prd 文档&quot;。 agent 却自己设计了一份 PRD（会话 a2dcb9ad）。 用户纠正：&quot;我要你把图片里面的文字写提取出来，我有skill pic 2 txt&quot;（同一会话）。 这条需求由这次纠正推出。2026-11-24 补上了这类触发词（<a class="id-ref" href="../decision-history/pic-to-txt-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>手写字、单张图片、PDF、讲究版面的表格和表单，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
+<p>手写字、单张图片、PDF、讲究版面的表格和表单、重水印或艺术字图片，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>本机至少装好 PaddleOCR 或 EasyOCR 之一；EasyOCR 默认用 GPU（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 LLM 修正由运行 skill 的 agent 自己完成，创建当晚就是这样跑的（b1cdd2d6）。 人力上，用户在 OCR 前确认一次图片数量和顺序（design 的 <a href="../design/pic-to-txt-design.html">DSGN-C</a>；SKILL.md 的 Quality Gates）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -79,6 +79,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>Resources Needed 里用户确认图片数量和顺序一句注明 design 的 <a class="id-ref" href="../design/pic-to-txt-design.html#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 Out of Scope：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

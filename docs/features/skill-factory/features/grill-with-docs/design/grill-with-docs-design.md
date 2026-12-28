@@ -58,6 +58,7 @@ wayfinder 对 grilling 的描述是"one question at a time"、必须有真人回
 
 **DSGN-G 其他调用方。** `skills/spec-ingest/` 在内容仍含糊、需要访谈时，让用户改用 grill-with-docs（其 `when_not_to_use`）。
 SDD 流程在 Map 阶段把它列为可选的压力测试（skills/spec-pipeline/INTEGRATIONS.md；decision-history 的 ARD-A）。
+并入 research 以后，这两处都改指 research 的访谈方法（commit a202117；[ARD-I](../decision-history/grill-with-docs-decision-history.md#ard-i)）。
 
 **DSGN-H 安装目标。** `compatibility` 写的是 `claude-code,opencode`（PRD-E）。
 2026-11-24 那时，旧安装脚本的清单里记着本 skill 装到了 `~/.claude/skills/`、OpenCode 和 Cursor 三处。
@@ -133,3 +134,4 @@ skill 目录已删除；要找回 `SKILL.md`，用 `git show 3591ea7:skills/gril
 | 0.1.2 | 2026-12-27 | 开头、DSGN-C 和回退一节写明两个 skill 目录已删除；DSGN-F 和风险表跟上 QUES-D、QUES-C 的答案。更正 2026-12-25 一行：QUES-C 没有留着，同一天已定（commit 91081cf） |
 | 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.1.4 | 2026-12-27 | Out of Scope 不再抄「什么时候不用」，改成引用 DSGN-A；Further Notes 的 ARD-G 带上链接；Drawbacks 的「没有结束条件」注明 DSGN-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 DSGN-G：说法和出处、现在的实现对齐 |
