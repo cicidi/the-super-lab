@@ -62,7 +62,7 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。
 
 **DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
-prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 `coworker tracker resolve` 给的那个（SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)）。
+prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 `ww tracker resolve` 给的那个（SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)）。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
 选择记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；有这一行就不再问（agent 定，原 QUES-C）。
@@ -133,21 +133,21 @@ flowchart TD
   start(["开始：找出地图、它的 brief、<br/>阻塞关系和前沿查询放在哪里"])
   sdd{"这是 SDD 仓库吗（有<br/>docs/features/spec-driven-development）？"}
   conf{"配置过 issue tracker 吗<br/>（由项目的初始化流程配置）？"}
-  dflt["默认用本地 markdown 的 tracker：issue 是<br/>~/.coworker/tracker/F 下的文件，在仓库之外"]
+  dflt["默认用本地 markdown 的 tracker：issue 是<br/>~/.ww/tracker/F 下的文件，在仓库之外"]
   doc{"仓库里有一份 tracker 文档，里面有<br/>Wayfinding operations 这一节吗？"}
   consult(["结束：查这份文档，看这个仓库<br/>怎么表达这些操作"])
-  res[["按 spec-ticket 第 3 步读 tracker：运行<br/>coworker tracker resolve --project ROOT（ROOT 是<br/>git rev-parse --show-toplevel 的输出）"]]
-  fail{"coworker、它的 tracker 命令或它的 JSON<br/>缺失，或者它以非零退出吗？"}
+  res[["按 spec-ticket 第 3 步读 tracker：运行<br/>ww tracker resolve --project ROOT（ROOT 是<br/>git rev-parse --show-toplevel 的输出）"]]
+  fail{"ww、它的 tracker 命令或它的 JSON<br/>缺失，或者它以非零退出吗？"}
   msg{"JSON 里的 message 非空吗？"}
   tell["把它告诉用户"]
   host["JSON 里的 host_label 就是 host 标签<br/>（见「SDD：host 标签」一节）"]
   kind{"JSON 里的 kind 是什么？"}
-  hostF["退回的路上，host 标签是 host: 加上<br/>~/.coworker/machine.yaml 里 name: 的值；没有<br/>机器名就不加 host 标签，也不按 host 过滤"]
+  hostF["退回的路上，host 标签是 host: 加上<br/>~/.ww/machine.yaml 里 name: 的值；没有<br/>机器名就不加 host 标签，也不按 host 过滤"]
   l1{"退回去看 tracker 这一行：项目的<br/>CLAUDE.local.md 里有这一行吗？"}
   l2{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
   named["tracker 就是这一行写的那个（SDD 里：<br/>所有项目共用的一个私有仓库）"]
   ops(["结束：每个操作都通过 spec-ticket 做；<br/>wayfinder 自己的地图操作用<br/>gh --repo TRACKER REPO 来做"])
-  local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.coworker/tracker），<br/>留在这台机器上；绝不提交它。map.md 里已有的交接都留着"])
+  local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.ww/tracker），<br/>留在这台机器上；绝不提交它。map.md 里已有的交接都留着"])
   which{"tracker 是哪一种？"}
   ghSame(["结束：照 SDD 一节里已有的 gh 做法，在配置的<br/>那个 repo 里做；认领用指派给自己"])
   locSame(["结束：照 SDD 一节里的<br/>本地文件写法"])
@@ -904,7 +904,7 @@ spec 写完直接拆工单：被否决，中间加 spec-review 关口（ARD-E）
 
 ## Drawbacks
 
-tracker 的说法曾经不统一：接口表默认 GitHub Issues，没配置时又默认 `.scratch/` 下的本地 markdown，审查关口图和实体关系却写 Jira，见 QUES-B（2026-12-07 已定）。现在 SKILL.md 不写 Jira，本地文件在 `~/.coworker/tracker/<f>/`（2026-12-16 起）。
+tracker 的说法曾经不统一：接口表默认 GitHub Issues，没配置时又默认 `.scratch/` 下的本地 markdown，审查关口图和实体关系却写 Jira，见 QUES-B（2026-12-07 已定）。现在 SKILL.md 不写 Jira，本地文件在 `~/.ww/tracker/<f>/`（2026-12-16 起）。
 SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grilling/`；2026-12-12 它并入 research 的访谈方法，这个目录已删除（ARD-M，commit a2021172），见 QUES-D。
 
 ## Risks and Mitigations
@@ -920,7 +920,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | 定终点（讨论 PRD）要不要做成地图上的第一个 brief（PRD-D）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不做成 brief，维持画地图的第 1 步 | cicidi | no |
-| QUES-B | 默认 tracker 是 GitHub Issues、本地 `.scratch/` 还是 Jira？ | 已定：读 `tracker:` 一行，SDD 用私有仓库 `cicidi/agent-job-tracker`，读写交给 spec-ticket（spec-driven-development 的 ARD-CT）；2026-12-16 起先运行 `coworker tracker resolve`，它失败才读这一行（pipeline design 的 PIPE-H-A） | cicidi | no |
+| QUES-B | 默认 tracker 是 GitHub Issues、本地 `.scratch/` 还是 Jira？ | 已定：读 `tracker:` 一行，SDD 用私有仓库 `cicidi/agent-job-tracker`，读写交给 spec-ticket（spec-driven-development 的 ARD-CT）；2026-12-16 起先运行 `ww tracker resolve`，它失败才读这一行（pipeline design 的 PIPE-H-A） | cicidi | no |
 | QUES-C | 安装时的四个接口选择记在哪里（PRD-E）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；已有这一行就不再问 | cicidi | no |
 | QUES-D | /grilling 和 doc-review 现在分别指哪个 skill？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：/grilling 指 research 的访谈方法，doc-review 指 spec-review | cicidi | no |
 | QUES-E | spec 的 issue 该由 to-spec 还是 to-tickets 建（PRD-G）？ | 已定：spec 是文档，不建 issue；没有地图的 feature 由 spec-ticket 建一张母工单（ARD-L，spec-driven-development 的 ARD-DC） | cicidi | no |
@@ -976,3 +976,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.4.0 | 2026-12-27 | 订正 DSGN-I、DSGN-G、Drawbacks、Implementation Decisions：说法和出处、现在的实现对齐 |
 | 0.5.0 | 2026-12-27 | 图：旧版 `gh` 去掉阻塞关系的办法，别的仓库怎么重建站点；查询 brief 的命令能一页页读完；正文不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
 | 0.6.0 | 2026-12-27 | Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 `Tracker:` 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
+| 0.7.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

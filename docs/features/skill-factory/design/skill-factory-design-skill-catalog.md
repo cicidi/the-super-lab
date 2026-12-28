@@ -177,7 +177,7 @@ bug 现在有两条分支：
 找根因归 research 的 `DEBUG.md`，修好以后再问用户要不要跑 Heal。
 Heal 要由用户发起。记录和生成规则现在没有接上：
 
-- 本机注册了 walter-worker 的 `on-correction.py`，它会把疑似的纠正记成草稿，写在 `~/.coworker/analytics/traces/`。它会误报，例如把子 agent 的报告当成用户的纠正。
+- 本机注册了 walter-worker 的 `on-correction.py`，它会把疑似的纠正记成草稿，写在 `~/.ww/analytics/traces/`。它会误报，例如把子 agent 的报告当成用户的纠正。
 - Heal 读的是 `.self-healing/traces/`，检查的是旧的 `on-self-heal.sh`，这个脚本在本机已经不存在。2026-12-26 起，它也数出上面那些草稿有几条并告诉用户，但不读它们（bug 的 DSGN-G）。
 - Heal 只检查并告诉用户，不替用户注册 hook（bug 的 ARD-M）。
 
@@ -249,3 +249,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.2.3 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变；已经定下的几处不再写成未决（DSGN-AN、AQ、AR、AS、AV 和建议表） |
 | 0.3.0 | 2026-12-27 | 订正 DSGN-AG、DSGN-AF、DSGN-AL：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | DSGN-AI：spec-write 是起点，它调用 spec-ingest 和 spec-review；图里 spec-ingest 和 spec-write 之间改成双向（SDD 的 ARD-EI） |
+| 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

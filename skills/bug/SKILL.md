@@ -79,7 +79,7 @@ nothing was filed.
    gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null \
      || git remote get-url origin
    ```
-   Also offer repos from the project catalog (`~/.coworker/project.yaml`)
+   Also offer repos from the project catalog (`~/.ww/project.yaml`, or `~/.coworker/project.yaml` when that is not there)
    and "Other (enter owner/repo)".
 2. **Confirm the target with the user** before filing:
    "File this issue on `{owner}/{repo}`?" Never file until the user confirms.
@@ -89,7 +89,7 @@ nothing was filed.
 4. **Draft the issue:** sections for what happened, expected behavior,
    affected component, reproduction steps, suggested fix.
    Title: `fix: {desc}` for bugs, `feat: {desc}` for features;
-   prefix `[coworker]` when the issue is about the walter-worker system itself.
+   prefix `[walter-worker]` when the issue is about the walter-worker system itself.
 5. **Labels:** on the same split as the title: `bug` for a bug,
    `enhancement` for a feature. `gh issue create` fails when a label does not
    exist: check with `gh label list --repo {owner}/{repo} --limit 1000` and leave out a
@@ -124,8 +124,9 @@ grep -qs on-self-heal.sh ~/.config/opencode/config.json ~/.config/opencode/openc
 walter-worker can record suspected corrections by itself, in another place:
 
 ```bash
-find ~/.coworker/analytics/traces -name 'correction-*.md' 2>/dev/null | wc -l            # how many
-find ~/.coworker/analytics/traces -name 'correction-*.md' 2>/dev/null | sort | tail -1   # the newest
+W=~/.ww; [ -e "$W/.walter-worker" ] || W=~/.coworker   # the old name, on a machine that has not moved
+find "$W/analytics/traces" -name 'correction-*.md' 2>/dev/null | wc -l            # how many
+find "$W/analytics/traces" -name 'correction-*.md' 2>/dev/null | sort | tail -1   # the newest
 ```
 
 If there are any, tell the user how many and which is the newest, and that Heal does not

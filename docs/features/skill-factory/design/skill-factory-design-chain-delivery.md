@@ -86,9 +86,9 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 | 12 | implement 交给下一个会话 | 提前停下、PR 合并以后、会话快结束时，还剩什么没做 | spec-ticket 的 `handoff` 在这个 feature 的总 issue 下写一条交接评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 handoff 小节 |
 | 13 | PR 合并以后交给 spec-publish | 合并进主干的 spec 和它的 HTML 页面 | 本机网站 `http://localhost:8099/specs/` 上这个项目的站点 | wayfinder 的 SKILL.md 的 Spec site 一节；`skills/spec-publish/SKILL.md` 的 Process 一节。详见 DSGN-BT |
 
-要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 `coworker tracker resolve`。这条命令用不了时到哪里找，见 SDD pipeline 的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。wayfinder 和 implement 用同一个办法（`skills/spec-ticket/SKILL.md` 的 Process 第 3 步；提交 `49686d9`，2026-12-16）。
+要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 `ww tracker resolve`。这条命令用不了时到哪里找，见 SDD pipeline 的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。wayfinder 和 implement 用同一个办法（`skills/spec-ticket/SKILL.md` 的 Process 第 3 步；提交 `49686d9`，2026-12-16）。
 SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用（[SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）。
-本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 `~/.coworker/tracker/<f>/issues/` 下的 markdown 文件，不再放在 feature 的 `raw/state/` 目录里（`skills/spec-ticket/SKILL.md` 的 Adapters 一节里 local 小节）。
+本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 `~/.ww/tracker/<f>/issues/` 下的 markdown 文件，不再放在 feature 的 `raw/state/` 目录里（`skills/spec-ticket/SKILL.md` 的 Adapters 一节里 local 小节）。
 第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（`import-skills/implement/SKILL.md` 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。
 tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的（同一节的末尾）。
 
@@ -165,3 +165,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 0.2.0 | 2026-12-27 | 订正 DSGN-BP：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | DSGN-BP 第 9 步：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |
 | 0.4.0 | 2026-12-27 | 交接表第 4 行：用户同意审查以后，spec-write 自己调用 spec-review；第 1 行：手里有现成的材料时 spec-write 也调用 spec-ingest（SDD 的 ARD-EI） |
+| 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

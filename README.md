@@ -24,7 +24,7 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
 | [spec-organize](skills/spec-organize/) | Not an entry skill: holds the spec standard (`SPEC-STANDARD.md`), the checks, and the organize modes as reference |
 | [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: holds the phase notes and checklists as reference |
-| [spec-publish](skills/spec-publish/) | Deploy each project's spec HTML site to the coworker dashboard website on this machine (`localhost:8099/specs/`) |
+| [spec-publish](skills/spec-publish/) | Deploy each project's spec HTML site to the walter-worker dashboard website on this machine (`localhost:8099/specs/`) |
 | [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |
 | [spec-write](skills/spec-write/) | Start here for spec work: it says where the work stands and calls the other spec skills when they are needed. Drafts or edits committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
@@ -79,7 +79,7 @@ git clone https://github.com/cicidi/the-super-lab.git ~/project/the-super-lab
 
 In Claude Code, the skills come as plugins from walter-worker's marketplace: `the-super-lab` (`skills/`) and one plugin for each repository we imported from (`import-skills/`: `mattpocock-skills`, `blader-humanizer`, `op7418-humanizer-zh`) are installed with walter-worker, and `the-super-lab-personal` (`personal-skills/`) only when you install it (`claude plugin install the-super-lab-personal@walter-worker`). Plugin skills carry the prefix of their package, for example `/the-super-lab:spec-write` and `/mattpocock-skills:wayfinder`; the bare name still works.
 
-To deploy skills to your IDEs, use the walter-worker install script or `coworker sync`. The install script must be from 2026-12-14 or later: an older one does not know `import-skills/` and removes the installed copies of those skills.
+To deploy skills to your IDEs, use the walter-worker install script or `ww sync`. The install script must be from 2026-12-14 or later: an older one does not know `import-skills/` and removes the installed copies of those skills.
 
 ## Testing
 

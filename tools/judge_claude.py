@@ -24,6 +24,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claude_cli  # noqa: E402
+from ww_folder import flag_on  # noqa: E402
 from verify_sdd_tools_manifest import sdd_tool_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,14 +170,6 @@ def load_annotations() -> list[dict[str, str]]:
     """The annotations the judge decides; a script decides the method: python ones (spec-checks ARD-G)."""
     items = yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]
     return [a for a in items if a.get("method") != "python"]
-
-
-def flag_on(name: str, default: bool = True) -> bool:
-    """A switch on the coworker dashboard's Flags page (~/.coworker/flags.json); `default` when unset."""
-    try:
-        return json.loads((Path.home() / ".coworker" / "flags.json").read_text(encoding="utf-8")).get(name, default) is True
-    except (OSError, ValueError, AttributeError):
-        return default
 
 
 LENIENT = (

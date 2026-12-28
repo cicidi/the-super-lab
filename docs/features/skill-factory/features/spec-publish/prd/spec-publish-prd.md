@@ -26,9 +26,9 @@ agent 指读这份说明并照着做事的 AI 编程助手。
 用户的每个项目都有自己的 spec 站点：一组由 markdown spec 文档生成的 HTML 页面，入口是 `<项目>/docs/book/html/index.html`。
 用户要从一个地方进到所有项目的站点，并且不搬动这些文件。
 用户原话："我的所有spec 显得文档, 都统一发布,在project 下一个主页……每一个project 网页一层 每个project 一个spec , link 到我的spec html 不要改他们的文件位置"（用户 2026-12-06，会话 27f2734d）。
-现在的做法是把 spec 站点部署在本机，和 coworker dashboard 用同一个网站（SKILL.md:23-24）。
+现在的做法是把 spec 站点部署在本机，和 walter-worker dashboard 用同一个网站（SKILL.md:23-24）。
 本篇说网站在"本机"，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 design 的 [DSGN-L](../design/spec-publish-design.md)。
-coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站；端口是同一台机器上区分不同网络服务的编号。
+walter-worker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站；端口是同一台机器上区分不同网络服务的编号。
 walter-worker 是作者的另一个项目，不在本仓库；第 3 步用的链接脚本也属于它（SKILL.md:54-61）。
 `http://localhost:8099/specs/` 列出每个项目，`http://localhost:8099/specs/<项目>/` 显示其中一个（SKILL.md:24-25；PRD-A）。
 网站只链接到各项目自己的 `docs/book/html`，什么都不复制（SKILL.md:26-27；PRD-B）。
@@ -90,7 +90,7 @@ SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"�
 agent 问用户，在那个 worktree 里重建页面，告诉用户重建了哪个页面，然后结束（SKILL.md:51-53）。
 这一段由 commit `3da0c77`（2026-12-13）加入；为什么加，见 design 的 [QUES-G](../design/spec-publish-design.md)。
 
-**PRD-H 刷新项目列表。** agent 运行 随 dashboard 安装的链接脚本 `coworker.dashboard.link_specs`。
+**PRD-H 刷新项目列表。** agent 运行随 dashboard 安装的链接脚本 `ww.dashboard.link_specs`。
 SKILL.md 说这个脚本把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。
 
 **PRD-I 检查结果，401 不算看到页面。** 发布后按 Goals 里的完成标准检查（SKILL.md:62-65）。
@@ -118,7 +118,7 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 
 ## Resources Needed
 
-工具：一个正在运行的 coworker dashboard（8099 端口），以及 walter-worker 的 `coworker.dashboard.link_specs`（SKILL.md:54-61）。
+工具：一个正在运行的 walter-worker dashboard（8099 端口），以及 walter-worker 的 `ww.dashboard.link_specs`（SKILL.md:54-61）。
 工具还包括 `git`、`curl` 和 Python 3，SKILL.md 的步骤用到这三样（SKILL.md:44、SKILL.md:48、SKILL.md:57、SKILL.md:64）。
 资源：各项目要先有自己的站点文件 `docs/book/html/index.html`（SKILL.md:33）。
 限制：不用 GitHub Pages，不另起服务器，不打印密码（PRD-C、PRD-J）。
@@ -141,3 +141,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | 0.1.1 | 2026-12-27 | 开头的行号差和改动历史不再抄一遍，改成引用 design 的 [REF-VXS](../design/spec-publish-design.md#ref-vxs)；Overview 的 DSGN-L 带上链接，两个网址和「只链接」注明 PRD-A、PRD-B；Goals 的完成标准注明 design 的 DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.1.2 | 2026-12-27 | PRD-G 里 design 的 QUES-G 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 PRD-F、PRD-B：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | PRD-H：链接脚本现在是 `ww.dashboard.link_specs`（walter-worker 的 ARD-P）；dashboard 改叫现在的名字 |

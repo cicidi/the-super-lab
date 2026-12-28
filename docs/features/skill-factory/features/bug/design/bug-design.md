@@ -50,7 +50,7 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看时，本机已
 `/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
 Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 `walter-worker-fix`（QUES-F）。
 先写清发生了什么、本该怎样、怎么复现。如果是 AI 犯的错，还要写明涉及哪个 skill 或哪条规则。
-标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[coworker]` 前缀。
+标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[walter-worker]` 前缀。
 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
 标签和标题用同一种分法：bug 用 `bug`，功能用 `enhancement`。标签不存在时 `gh issue create` 会失败，所以先用 `gh label list` 查，没有的就不带。原来给 walter-worker 用的 `coworker-bug`、`coworker-improvement` 在那个仓库里并不存在，2026-12-26 去掉。如果是 AI 犯的错，同时走 Heal。
 标题和正文先各写进一个文件，再交给 `gh issue create`：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。
@@ -66,7 +66,7 @@ trace 追加到当前项目的 `.self-healing/traces/YYYY-MM-DD.yaml`，每天�
 context 和 correction 用 YAML 的块文本（`|`）写，否则原话里的冒号会让文件读不出来。
 category 五选一：code-conventions、workflow、security、architecture、tool-use。
 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（PRD-H）。
-再数一数 walter-worker 在 `~/.coworker/analytics/traces/` 自动记下的疑似纠正。有的话，告诉用户一共几条、最新一条是哪个文件，并说明 Heal 不读这些记录。这些记录会误报，也没写属于哪个项目。
+再数一数 walter-worker 在 `~/.ww/analytics/traces/`（还没有搬家的机器上是 `~/.coworker/`）自动记下的疑似纠正。有的话，告诉用户一共几条、最新一条是哪个文件，并说明 Heal 不读这些记录。这些记录会误报，也没写属于哪个项目。
 两边都没有时，才告诉用户"纠正只在手动跑 Heal 时记录"；用户没明确要求，不安装也不注册（ARD-M）。
 用户明确要求时，先看脚本在不在。脚本在，就给用户看要加的那一条配置，确认后只加这一条。脚本不在，就告诉用户没有脚本，什么都不装，因为本 skill 不带 hook 脚本。
 
@@ -131,7 +131,7 @@ flowchart TD
   tBug["标题：fix: DESC"]
   tFeat["标题：feat: DESC"]
   sys4{"这个 issue 说的是 walter-worker<br/>系统本身吗？"}
-  prefix["在标题前面加上方括号里的 coworker"]
+  prefix["在标题前面加上方括号里的 walter-worker"]
   r5["5. 标签：bug 用 bug，<br/>feature 用 enhancement"]
   lab{"目标仓库里有这个标签吗？<br/>（gh label list）"}
   noLab["不带标签"]
@@ -324,4 +324,5 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉�
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.1.4 | 2026-12-27 | DSGN-B 到 DSGN-E 的 research DSGN-Q 带上链接；DSGN-I、Out of Scope、回退一节注明出处 DSGN-F、DSGN-G、DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
-| 0.2.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |
+| 0.2.0 | 2026-12-27 | 命令改用 `ww`，文件夹先看 `~/.ww` 再看 `~/.coworker`（walter-worker 的 ARD-Q）；标题前缀改成 `[walter-worker]` |
+| 0.3.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |

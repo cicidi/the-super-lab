@@ -36,8 +36,8 @@ Earlier sessions may already have decided or found what you are looking for.
 Two commands search them:
 
 ```bash
-coworker memory search "<question>" --project <project folder name> --limit 10
-coworker memory query "<question>"
+ww memory search "<question>" --project <project folder name> --limit 10
+ww memory query "<question>"
 ```
 
 `<project folder name>` is the name of the repository's main checkout. The notes
@@ -57,7 +57,7 @@ that helps the search.
 `search` looks through notes from past sessions. `query` searches the memory
 graph and the vector memory together.
 
-If the machine has no `coworker` command, skip this source and say that you
+If the machine has no `ww` command, skip this source and say that you
 skipped it. If a command reports an error, say so; an error does not mean there
 are no notes.
 

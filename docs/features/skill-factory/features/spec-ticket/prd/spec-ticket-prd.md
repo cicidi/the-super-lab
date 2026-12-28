@@ -52,7 +52,7 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 
 **PRD-D 记下 IMPL 和工单的对应关系。** 工单开在 GitHub 或 Jira 时，对应表是 `docs/features/<f>/raw/state/spec-ticket-map.md`（用户 2026-11-24，Q8）。
 这个目录被 git 忽略（`.gitignore` 的 `docs/features/**/raw/` 规则），不进提交。
-工单存在本机时，文件放在 `~/.coworker/tracker/<f>/issues/`：每个 feature 一个文件夹，在所有仓库之外。文件名就是对应关系，不另存表（ARD-J）。
+工单存在本机时，文件放在 `~/.ww/tracker/<f>/issues/`：每个 feature 一个文件夹，在所有仓库之外。文件名就是对应关系，不另存表（ARD-J）。
 
 **PRD-E 重跑只加新的，不重复。** 再次运行时只为新出现的 IMPL 开工单，已开过的不再开（用户 2026-11-24，Q8）。
 
@@ -126,3 +126,4 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | PRD-B 里 design 的 DSGN-C、PRD-J 里的 ARD-O 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 PRD-G、PRD-J：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

@@ -113,7 +113,7 @@ push, skills are deployed to:
 | Location | Form |
 |----------|------|
 | `~/.claude/plugins/cache/walter-worker/<plugin>/<version>/` | Claude Code's copy of each plugin |
-| `~/.config/opencode/skills/<name>` | Symlink into the clone at `~/.coworker/src/the-super-lab` |
+| `~/.config/opencode/skills/<name>` | Symlink into the clone at `~/.ww/src/the-super-lab` |
 | `~/.cursor/skills/<name>` | Symlink into the same clone |
 
 Deployment is walter-worker's: the Claude Code plugins below, and its

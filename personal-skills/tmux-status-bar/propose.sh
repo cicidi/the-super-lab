@@ -14,7 +14,7 @@ out=${1:?usage: propose.sh OUTDIR}
 conf=$HOME/.tmux.conf
 
 if [ -f "$conf" ] && grep -q '^# >>> walter-worker tmux >>>' "$conf"; then
-  echo "walter-worker sets the status bar here: its block in ~/.tmux.conf reads ~/.coworker/tmux/tmux.conf." >&2
+  echo "walter-worker sets the status bar here: its block in ~/.tmux.conf reads tmux/tmux.conf in ~/.ww (or ~/.coworker)." >&2
   exit 3
 fi
 mkdir -p "$out"

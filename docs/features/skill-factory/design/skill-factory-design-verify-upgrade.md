@@ -135,7 +135,7 @@ walter-worker 的 `tests/python/test_opencode_cursor_script.py` 测 `setup/openc
 
 **DSGN-AA 安装入口：Claude Code 用 plugin，OpenCode 和 Cursor 用 walter-worker 的 `setup/opencode-cursor.sh`。**
 在 Claude Code 里装 `walter-worker` 这个 plugin，`the-super-lab` 和 `mattpocock-skills` 两个包作为依赖一起装上；个人包要另外装（walter-worker 的 install-and-uninstall DSGN-A）。
-plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工作目录。另外两个工具的脚本把本仓库克隆到 `~/.coworker/src/the-super-lab`，默认也取 master。
+plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工作目录。另外两个工具的脚本把本仓库克隆到 `~/.ww/src/the-super-lab`，默认也取 master。
 所以装到机器上的总是已经合并进 master 的版本，功能分支上的改动要先合并。
 脚本把 `skills/` 和 `import-skills/` 下的目录都链接出去，加 `--personal` 才链接 `personal-skills/`。
 没有 `SKILL.md`、但有 `.md` 文件的目录（例如 `spec-html-standard/`）也一起链接，因为别的 skill 要读它。在 Claude Code 里它随 `the-super-lab` 包一起拷走。
@@ -144,11 +144,11 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 工具 | 装到哪里 | 形式 |
 |---|---|---|
 | Claude Code | `~/.claude/plugins/cache/walter-worker/<包名>/<版本>/` | Claude Code 拷的副本，每个包一份 |
-| Cursor | `~/.cursor/skills/<name>` | 指回 `~/.coworker/src/` 的符号链接 |
-| OpenCode | `~/.config/opencode/skills/<name>`，不按包分目录（入口的 QUES-H） | 指回 `~/.coworker/src/` 的符号链接 |
+| Cursor | `~/.cursor/skills/<name>` | 指回 `~/.ww/src/` 的符号链接 |
+| OpenCode | `~/.config/opencode/skills/<name>`，不按包分目录（入口的 QUES-H） | 指回 `~/.ww/src/` 的符号链接 |
 
 **DSGN-AB 更新和卸载只动自己装的东西。**
-另外两个工具的脚本每次先删掉自己建的链接，也就是指向 `~/.coworker/src/` 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。
+另外两个工具的脚本每次先删掉自己建的链接，也就是指向 `~/.ww/src/` 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。
 不是脚本建的文件和链接，它不动。Claude Code 里的副本由 `claude plugin` 命令管，本仓库不管。
 有两种情况要手工处理：
 
@@ -160,7 +160,7 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 **DSGN-AC 升级：Claude Code 用 `claude plugin update`，另外两个工具用脚本的 `update`。**
 `walter-worker-upgrade` 这个 skill 已经删除（walter-worker 提交 `b40eaa4`）。
 在 Claude Code 里，对装着的每个包各运行一次 `claude plugin update <包名>@walter-worker`，再开新会话。只更新 `walter-worker` 会不会带上两个依赖包没有验证，UNKNOWN。
-另外两个工具运行 `sh ~/.coworker/src/walter-worker/setup/opencode-cursor.sh update`，它把两个克隆更新到 master 再重建链接。
+另外两个工具运行 `sh ~/.ww/src/walter-worker/setup/opencode-cursor.sh update`，它把两个克隆更新到 master 再重建链接。
 
 **DSGN-AD 修 walter-worker 自己用 `walter-worker-fix`。**
 它 2026-12-05 改成走分支和 pull request，并去掉了不存在的试运行参数（walter-worker 提交 `742985a`）。
@@ -218,3 +218,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.1.4 | 2026-12-27 | DSGN-Z 的 TST-I 和未知项的 QUES-F 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-W、DSGN-V：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | DSGN-AA：`CONVENTIONS.md` 随 `the-super-lab` 包部署；DSGN-X：有测试查它在 git 里（ARD-R） |
+| 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

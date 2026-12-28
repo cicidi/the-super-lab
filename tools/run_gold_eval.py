@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claude_cli  # noqa: E402
+from ww_folder import flag_on  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "skills/spec-organize/tests"
@@ -31,12 +32,6 @@ SKILL = ROOT / "skills/spec-write/SKILL.md"
 REPAIRS = 2  # rounds of "here is what the checkers found, fix only that"
 
 
-def flag_on(name: str, default: bool = True) -> bool:
-    """A switch on the coworker dashboard's Flags page (~/.coworker/flags.json); `default` when unset."""
-    try:
-        return json.loads((Path.home() / ".coworker" / "flags.json").read_text(encoding="utf-8")).get(name, default) is True
-    except (OSError, ValueError, AttributeError):
-        return default
 MODEL = claude_cli.MODEL
 DOCS = {
     "prd": "prd/iphone-purchase-prd.md",

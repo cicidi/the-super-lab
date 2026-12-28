@@ -53,11 +53,11 @@ Every subcommand works in a checkout of the-super-lab: a git repository with
 root. Take the first that is one:
 
 1. The repository of the current folder
-2. `local_path` of `the-super-lab` in `~/.coworker/project.yaml`
+2. `local_path` of `the-super-lab` in `~/.ww/project.yaml` (`~/.coworker/project.yaml` when that is not there)
 3. The folder the user names when asked. Without one, save nothing and say so
 
 Never save into another project the user is working in, nor into an installed copy
-under `~/.claude/plugins/` or `~/.coworker/src/`: the next update throws it away.
+under `~/.claude/plugins/` or `~/.ww/src/`: the next update throws it away.
 Name the full path of every saved file in the report.
 
 ### No subcommand given
@@ -198,4 +198,4 @@ source changed; it never changes a skill.
 
 In the the-super-lab checkout, run `ls skills/*/SKILL.md import-skills/*/SKILL.md
 personal-skills/*/SKILL.md` and show each skill's name, folder and description.
-`coworker skill list` shows walter-worker's own skills, none of these.
+`ww skill list` shows walter-worker's own skills, none of these.
