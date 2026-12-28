@@ -33,9 +33,9 @@ implement 自己不直接改 tracker。SKILL.md 的 Ticket status 一节规定�
 | 想知道的事 | 写在哪里 |
 |---|---|
 | implement 在什么时候做哪一步 | 入口文件 Flow 一节的三张图：「第一次编辑之前」「收尾」「提前停下、PR 合并之后，或会话快结束时」 |
-| 用的是哪个 tracker | 入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 `coworker tracker resolve`；它答不了时读哪里，规则在 SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)，spec-ticket 照着做的那一条是它 design 的 [DSGN-C](../../spec-ticket/design/spec-ticket-design.md) |
+| 用的是哪个 tracker | 入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 `ww tracker resolve`；它答不了时读哪里，规则在 SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)，spec-ticket 照着做的那一条是它 design 的 [DSGN-C](../../spec-ticket/design/spec-ticket-design.md) |
 | 认领、完成、交接、接手在 tracker 里各写下什么 | spec-ticket design 的 [DSGN-O](../../spec-ticket/design/spec-ticket-design.md)，和它 Flow 一节的 claim、done、handoff、resume 四张图。格式定在 SDD pipeline design 的分篇 [tracker 和交接](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md)（PIPE-H-D 到 PIPE-H-F） |
-| tracker 是本机文件时，文件在哪里、状态怎么写 | spec-ticket design 的 [DSGN-J](../../spec-ticket/design/spec-ticket-design.md)，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 `~/.coworker/tracker/<f>/` 下，`<f>` 是 feature 的名字 |
+| tracker 是本机文件时，文件在哪里、状态怎么写 | spec-ticket design 的 [DSGN-J](../../spec-ticket/design/spec-ticket-design.md)，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 `~/.ww/tracker/<f>/` 下，`<f>` 是 feature 的名字 |
 | GitHub 上的 issue 为什么分机器 | 分篇「tracker 和交接」的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)：每个 issue 带一个本机的 `host:` 标签 |
 | tracker 是 Jira 时怎么办 | 入口文件 Flow 一节各图里标着 Jira 的分支：同样运行 spec-ticket 的操作，Jira 上没有测过（入口文件的 QUES-F） |
 
@@ -48,7 +48,7 @@ implement 做完一件事，要在两个地方记下来。两处记的东西不�
 | 记的是什么 | 一张工单有没有会话在做、做完没有、停下时还剩什么 | impl-plan 里一个 `IMPL-*` 任务的状态，和 test-plan 里一个 `TST-*` 用例的结果 |
 | 放在哪里 | tracker 里，不进代码仓库 | 代码仓库 `docs/features/` 下的 spec 文档里，随提交一起走 |
 | 谁来写 | implement 调用 spec-ticket 的 `claim`、`done`、`handoff` | implement 自己用 Edit 工具改（入口文件的 DSGN-K） |
-| 给谁看 | 下一个会话。它先运行 spec-ticket 的 `resume`，从 tracker 找到该从哪里接着做 | coworker dashboard（walter-worker 的分析面板），它按这些标记统计进度 |
+| 给谁看 | 下一个会话。它先运行 spec-ticket 的 `resume`，从 tracker 找到该从哪里接着做 | walter-worker dashboard（walter-worker 的分析面板），它按这些标记统计进度 |
 
 这张表的每一格都出自 SKILL.md 的 Ticket status 和 Progress marks 两节。
 SKILL.md 还用三条规则把两份记录连起来：
@@ -89,3 +89,4 @@ walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | 找 tracker 的顺序、按 `host:` 标签读 issue 不再抄，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；DSGN-C、DSGN-O、DSGN-J、PIPE-H-D、QUES-E 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-J-C：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | 命令改用 `ww`，文件夹先看 `~/.ww` 再看 `~/.coworker`（walter-worker 的 ARD-Q） |

@@ -219,7 +219,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：找出 tracker"])
-  res{"按 spec-ticket 第 3 步运行 coworker tracker resolve：<br/>它以 0 退出，并输出一个 JSON 对象吗？"}
+  res{"按 spec-ticket 第 3 步运行 ww tracker resolve：<br/>它以 0 退出，并输出一个 JSON 对象吗？"}
   useRes(["结束：用它找到的 tracker"])
   local{"项目的 CLAUDE.local.md 里<br/>有 tracker 这一行吗？"}
   global{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
@@ -228,7 +228,7 @@ flowchart TD
   none(["结束：tracker 是 local"])
   start --> res
   res -->|"是"| useRes
-  res -->|"否：coworker 不在 PATH 上、没有 tracker 命令、<br/>退出码不是 0，或者没输出一个 JSON 对象"| local
+  res -->|"否：ww 不在 PATH 上、没有 tracker 命令、<br/>退出码不是 0，或者没输出一个 JSON 对象"| local
   local -->|"是"| useLocal
   local -->|"否"| global
   global -->|"是"| useGlobal
@@ -418,3 +418,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.3.2 | 2026-12-27 | DSGN-H 的流水线顺序、DSGN-J 的交接时机不再抄，改成引用 wayfinder 的 DSGN-L 和 SDD 的 PIPE-H-L；Implementation Decisions 注明 DSGN-C、DSGN-E、DSGN-B；Testing Decisions 的 DSGN-J-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.4.0 | 2026-12-27 | 订正 DSGN-H、Alternatives Considered、DSGN-A：说法和出处、现在的实现对齐 |
 | 0.5.0 | 2026-12-27 | DSGN-B 和 Flow：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |
+| 0.6.0 | 2026-12-27 | Flow：找 tracker 改用 `ww tracker resolve`（walter-worker 的 ARD-Q） |

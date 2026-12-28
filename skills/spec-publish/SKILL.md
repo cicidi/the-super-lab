@@ -3,7 +3,7 @@ name: spec-publish
 description: |
   Use when the user wants a project's spec HTML site deployed, published or
   refreshed, or asks where the spec website on localhost is. The target is the
-  coworker dashboard's website on localhost:8099, not GitHub Pages.
+  walter-worker dashboard's website on localhost:8099, not GitHub Pages.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
@@ -20,8 +20,8 @@ metadata:
 
 # spec-publish
 
-Spec sites are deployed to this machine, on the same website as the coworker
-dashboard: `http://localhost:8099/specs/` lists every project and
+Spec sites are deployed to this machine, on the same website as the
+walter-worker dashboard: `http://localhost:8099/specs/` lists every project and
 `http://localhost:8099/specs/<project>/` shows one. "Deploy", "publish" or "release"
 a spec site means this address; GitHub Pages is not used. Nothing is copied: the
 website links to each project's own `docs/book/html`.
@@ -56,7 +56,7 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
    (in a the-super-lab checkout, its own `tools/build_sdd_site.py`).
    A rebuild of a linked project shows at once; no restart is needed. If the user
    says no, go on with the old pages and say in step 5 that they are out of date.
-   **In a linked worktree** `/specs/` is not involved. The coworker dashboard
+   **In a linked worktree** `/specs/` is not involved. The walter-worker dashboard
    serves that worktree's own pages and says "pages out of date" when they are
    older than the markdown: ask, rebuild there with the same command, tell the
    user which page was rebuilt, and stop here. If the user says no, rebuild nothing,
@@ -65,14 +65,16 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/d
 3. **Refresh the list of projects.** Run the link script that is installed with the
    dashboard, with the dashboard's own Python:
    ```bash
-   ~/.coworker/bin/python -m coworker.dashboard.link_specs
+   W=~/.ww; [ -e "$W/.walter-worker" ] || W=~/.coworker   # the old name, on a machine that has not moved
+   "$W/bin/python" -m ww.dashboard.link_specs
    ```
    It links new projects, drops removed ones and rewrites the list page in
-   `~/.coworker/web/specs`, the folder the dashboard serves. If the command fails,
+   `~/.ww/web/specs` (in `~/.coworker` on a machine that has not moved), the folder
+   the dashboard serves. If the command fails,
    stop and tell the user what it printed; do not use the script of an old
    walter-worker clone, which writes to a folder nothing reads.
 4. **Check.** The project shows as `linked` in the output, without
-   `(pages out of date)`, `ls ~/.coworker/web/specs/<project>/index.html` finds the page, and
+   `(pages out of date)`, `index.html` of `<project>` is in that folder, and
    `curl -s -o /dev/null -w "%{http_code}" http://localhost:8099/specs/<project>/`
    gives 200, or 401 when the dashboard has a password. A 401 proves only that the
    server is up: ask the user to open the page, or say it was not seen.

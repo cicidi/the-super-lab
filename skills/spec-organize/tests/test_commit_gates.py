@@ -78,25 +78,26 @@ def test_tracker_line_with_an_existing_local_file_passes(repo):
     assert _tracker(repo, "docs: change\n\nTracker: local:.scratch/sdd/map.md\n").returncode == 0
 
 
-@pytest.mark.parametrize("value", ["~/.coworker/tracker/sdd/map.md", "$HOME_ABS/.coworker/tracker/sdd/map.md"])
+@pytest.mark.parametrize("value", ["~/.ww/tracker/sdd/map.md", "$HOME_ABS/.ww/tracker/sdd/map.md", "~/.coworker/tracker/sdd/map.md"])
 def test_tracker_line_with_a_file_in_the_local_tracker_passes(repo, tmp_path, monkeypatch, value):
-    """The local tracker lives in ~/.coworker/tracker/, outside every repo (walter-worker DSGN-E)."""
+    """The local tracker lives in ~/.ww/tracker/ (or ~/.coworker/tracker/), outside every repo (walter-worker DSGN-E)."""
     home = tmp_path / "home"
     monkeypatch.setenv("HOME", str(home))
-    (home / ".coworker/tracker/sdd").mkdir(parents=True)
-    (home / ".coworker/tracker/sdd/map.md").write_text("x\n", encoding="utf-8")
+    at = home / (".ww" if ".ww/" in value else ".coworker") / "tracker/sdd"
+    at.mkdir(parents=True)
+    (at / "map.md").write_text("x\n", encoding="utf-8")
     _stage(repo, DOC)
     value = value.replace("$HOME_ABS", str(home))
     assert _tracker(repo, f"docs: change\n\nTracker: local:{value}\n").returncode == 0
 
 
-@pytest.mark.parametrize("value", ["~/.coworker/tracker/sdd/none.md", "~/.coworker/other.md", "~/.coworker/tracker/../x.md"])
+@pytest.mark.parametrize("value", ["~/.ww/tracker/sdd/none.md", "~/.ww/other.md", "~/.ww/tracker/../x.md"])
 def test_tracker_line_outside_or_missing_in_the_local_tracker_is_stopped(repo, tmp_path, monkeypatch, value):
     home = tmp_path / "home"
     monkeypatch.setenv("HOME", str(home))
-    (home / ".coworker/tracker").mkdir(parents=True)
-    (home / ".coworker/other.md").write_text("x\n", encoding="utf-8")
-    (home / ".coworker/x.md").write_text("x\n", encoding="utf-8")
+    (home / ".ww/tracker").mkdir(parents=True)
+    (home / ".ww/other.md").write_text("x\n", encoding="utf-8")
+    (home / ".ww/x.md").write_text("x\n", encoding="utf-8")
     _stage(repo, DOC)
     assert _tracker(repo, f"docs: change\n\nTracker: local:{value}\n").returncode == 1
 

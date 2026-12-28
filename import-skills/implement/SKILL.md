@@ -56,8 +56,8 @@ with the work, one ticket at a time. The next session (often on another branch
 or worktree) reads the tracker to find where to continue, so a ticket that is
 finished but not marked is work someone will start again.
 
-The tracker is the one /spec-ticket step 3 finds: `coworker tracker resolve`, or,
-when `coworker` is not on PATH, has no `tracker` command, exits non-zero or does not
+The tracker is the one /spec-ticket step 3 finds: `ww tracker resolve`, or,
+when `ww` is not on PATH, has no `tracker` command, exits non-zero or does not
 print one JSON object, the `tracker:` line: the project's `CLAUDE.local.md` first, then
 `~/.claude/CLAUDE.md` (`local` when neither has one). In SDD it is the private
 repo `github:cicidi/agent-job-tracker`. Every tracker change goes through the
@@ -102,7 +102,7 @@ states that name, in the same PR, with /spec-write.
 ## Progress marks
 
 When the feature has an impl-plan under `docs/features/`, keep its marks in step
-with the work. The coworker dashboard counts them on each session's row; a task
+with the work. The walter-worker dashboard counts them on each session's row; a task
 without a mark is shown as "without a mark" and does not count as done (SDD
 ARD-CY; the forms are in `SPEC-STANDARD.md`, "impl-plan tasks" and "test-plan
 results"). Marks are the one edit of the spec made without /spec-write.
