@@ -118,7 +118,7 @@
 </tbody></table></div>
 <p>测试仓库还有第二个工作目录，里面有一份没提交的文档，引用了 <code>raw/p.md</code>（旧，别处没有引用）。</p>
 <p>tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读它，测试不访问网络。要测“查不到 tracker”时，用一个总是失败的假 <code>gh</code> 命令。 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。</p>
-<p>脚本的用例都在 <a href="../../../../../../../skills/spec-organize/tests/test_spec_cleanup.py"><code>skills/spec-organize/tests/test_spec_cleanup.py</code></a>。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 在 2026-12-14 用三个临时仓库各跑了三次（Sonnet）。第一轮里有一次没读用户没点名的文件，<a class="id-ref" href="#TST-P">TST-P</a> 不符合；改了 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a> 之后重跑三次，全部符合。</p>
+<p>脚本的用例都在 <a href="../../../../../../../skills/spec-organize/tests/test_spec_cleanup.py"><code>skills/spec-organize/tests/test_spec_cleanup.py</code></a>。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 最近一次在 2026-12-14 用三个临时仓库各跑了三次（Sonnet），全部符合。已知的弱点：agent 可能漏读用户没点名的文件，<a class="id-ref" href="#TST-P">TST-P</a> 因此失败过一次；为此改过 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，改后的这三次里没有再出现。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="扫描">扫描</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -542,6 +542,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#TST-R">TST-R</a>：skill 的两处文字指向 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，不再指向本 feature；改后重跑通过（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-L">DSGN-L</a>，skill-factory 的 <a class="id-ref" href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-27</td>
+<td>按 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>（SDD 的决定）删减：Test Assets 里 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 的运行经过缩成最近一次结果和一个已知的弱点；用例和测试仓库的文件表没有动；按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

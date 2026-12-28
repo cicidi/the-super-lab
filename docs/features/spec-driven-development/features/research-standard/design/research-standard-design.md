@@ -60,16 +60,6 @@ prd、design、impl-plan、test-plan、decision-history 是写软件的说法。
 
 synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis 为准；单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人（PRD-D）。其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 和 verification 负责预测的闭环。
 
-## User Stories
-
-见 [research-standard PRD](../prd/research-standard-prd.md#user-stories)。
-
-## Implementation Decisions
-
-- 不新增一个专门标明「研究类还是软件类」的配置字段。一篇文档属于哪一类，看它 frontmatter 里的 `type` 就知道，因为两套类型名不重复（ARD-CM）。
-- 研究的决定和判断都记在本研究自己的 judgment-log 里，不写进 decision-history。
-- 检查脚本和 skill 怎么实现不在本篇范围内。按本篇修改 spec-write、spec-review 和检查脚本的工作，记在 parent impl-plan 的 IMPL-AC 和 IMPL-AD。
-
 ## Design
 
 ### DSGN-A — 什么题目算研究类题目
@@ -94,15 +84,15 @@ synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis
 
 来源：PRD-A、PRD-B。
 
-目录和文件名的规则和 document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分) 一样，只是类型名不同：
+目录和文件名的规则和 document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分) 一样，只是类型名不同：目录是 `docs/features/<f>/<类型>/`，入口文件名是 `<f>-<类型>.md`，例如 `docs/features/<f>/proposal/<f>-proposal.md`。
 
-| 类型 | 目录 | 入口文件名 | 分篇文件名 | 行数上限（MUST） |
-|---|---|---|---|---|
-| `proposal` | `docs/features/<f>/proposal/` | `<f>-proposal.md` | `<f>-proposal-<名词>.md` | 800 |
-| `synthesis` | `docs/features/<f>/synthesis/` | `<f>-synthesis.md` | `<f>-synthesis-<名词>.md` | 1,000 |
-| `judgment-log` | `docs/features/<f>/judgment-log/` | `<f>-judgment-log.md` | `<f>-judgment-log-<两位序号>-<时期>.md` | 不设，只拆分篇 |
-| `monitoring-plan` | `docs/features/<f>/monitoring-plan/` | `<f>-monitoring-plan.md` | `<f>-monitoring-plan-<两位序号>-<时期>.md` | 1,000 |
-| `verification` | `docs/features/<f>/verification/` | `<f>-verification.md` | `<f>-verification-<两位序号>-<时期>.md` | 800 |
+| 类型 | 分篇文件名 | 行数上限（MUST） |
+|---|---|---|
+| `proposal` | `<f>-proposal-<名词>.md` | 800 |
+| `synthesis` | `<f>-synthesis-<名词>.md` | 1,000 |
+| `judgment-log` | `<f>-judgment-log-<两位序号>-<时期>.md` | 不设，只拆分篇 |
+| `monitoring-plan` | `<f>-monitoring-plan-<两位序号>-<时期>.md` | 1,000 |
+| `verification` | `<f>-verification-<两位序号>-<时期>.md` | 800 |
 
 evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目录里，文件名是 `evidence-<主题>.md`，例如 `judgment-log/evidence-earnings.md`。按 document-standard 的 DSGN-B，辅助文件的行数上限和所在目录的类型相同，所以 evidence 也不设上限，太长时按主题拆成几个文件。
 
@@ -270,20 +260,12 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 ## Testing Decisions
 
-本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查研究类文档的测试用例是 parent test-plan 的 TST-AB 和 TST-AD；证据页的「引用它的判断」一列由 TST-AX 测。
+本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查脚本查这些：类型、目录、文件名、行数、必需章节、编号、固定的表头和行、一个 feature 只用一套名字、哪几篇必须有，还有条目之间对不对得上，例如每个 `RQ-*` 在 Conclusions 里出现、每条 `KJ-*` 链到 `EV-*` 或写 `UNKNOWN`、每条预测有 `MON-*` 指向它。用例是 parent test-plan 的 [TST-AB](../../../test-plan/spec-driven-development-test-plan.md#tst-ab--研究类文档的检查) 和 [TST-AD](../../../test-plan/spec-driven-development-test-plan.md#tst-ad--研究类文档的六条补充规则)，证据页的「引用它的判断」一列由 [TST-AX](../../../test-plan/spec-driven-development-test-plan.md#tst-ax--证据页列出引用它的判断) 测。
+
+下面这些规则脚本查不了：
 
 | 规则 | 怎么检查 |
 |---|---|
-| DSGN-B 的类型、目录、文件名、行数上限 | 检查脚本 |
-| DSGN-D 的必需章节、Judgment Log 的表头、`MON-*` 的三行 | 检查脚本 |
-| DSGN-D 的 Judgment Log 最新的在最上面、每条没划掉的 `KJ-*` 在 Evidence Appendix 有一节 | 检查脚本 |
-| DSGN-D 的每个 `RQ-*` 在 Conclusions 里出现 | 检查脚本 |
-| DSGN-E 的编号用字母、`EV-*` 在 feature 内不重复 | 检查脚本 |
-| DSGN-F 的每条 `KJ-*` 链到 `EV-*` 或写 `UNKNOWN`、每条证据有网址或 `raw/` 路径 | 检查脚本 |
-| DSGN-A 的一个 feature 只用一套名字；DSGN-I 的三篇必须有 | 检查脚本 |
-| DSGN-D 的「确认」一行；还有 `待确认` 时 `state` 不是 `final` | 检查脚本 |
-| DSGN-D 的预测两行、到期日是完整的日期；DSGN-G 的每条预测有 `MON-*` 指向它 | 检查脚本 |
-| DSGN-F 的「来源级别」一列只有三个值；划掉的证据写明被哪条取代，并且没有判断还在引用它 | 检查脚本 |
 | DSGN-D 的判错条件能不能客观核对；一条预测两行都没写；依据没有写成 `- 依据：` 一行时还引用着划掉的证据；DSGN-H 的正文不写带日期的批注 | Unverified: 脚本读不懂句子的意思（要靠 spec-review 人工判断） |
 | DSGN-F 的不放整篇原文、证据只记事实 | Unverified: 脚本分不清摘要和原文（要靠 spec-review 人工判断） |
 | DSGN-G 的预测闭环：到期有 `VER-*`、预测不成立时有新 `KJ-*` | Unverified: 脚本不知道今天的日期和预测的到期日（要靠 spec-review 人工判断） |
@@ -349,3 +331,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（parent ARD-DX） |
 | 0.2.1 | 2026-12-27 | DSGN-B、DSGN-C、DSGN-D、DSGN-E、DSGN-F 里照抄别处规则的句子改成引用 document-standard 的 DSGN-B、DSGN-E、DSGN-F、DSGN-J，pipeline 的 PIPE-E-B、PIPE-F、PIPE-L 和 parent design 的 DSGN-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.2 | 2026-12-27 | DSGN-C、DSGN-D、DSGN-G 里指向本篇 DSGN-D、DSGN-G 的编号带上链接（SDD 的 ARD-EF） |
+| 0.2.3 | 2026-12-27 | 按 SDD 的 ARD-EK 删减，规则没有变：去掉 User Stories 和 Implementation Decisions（本篇别处都写过）；DSGN-B 的表去掉能从类型名推出的目录和入口文件名；Testing Decisions 里脚本查的规则由逐行的表合成一段，查不了的三行留着。按例外做（ARD-ED；这次改动是用户要求的） |

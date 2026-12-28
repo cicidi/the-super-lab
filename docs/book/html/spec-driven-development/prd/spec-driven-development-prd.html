@@ -71,8 +71,8 @@
 <p>AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交通），要选的人来选（预算、偏好、风险），人想不到的 AI 主动问。spec 既是学习笔记，也是决策记录，最后交给 AI 执行。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p><strong>目标：</strong> 任何有门槛的难题，都能拆成三类小问题：AI 能查的、人要决定的、可以交给 AI 执行的。拆完写成一套本科生读得懂、前后一致、结论有依据的 spec。</p>
-<p><strong>验收方式：</strong> 看 test-plan 的测试结果，包括机械检查、对 iPhone 案例的评测分数、可读性测试（<a href="../test-plan/spec-driven-development-test-plan.html">test-plan</a>）。这些是评测指标，用来判断 skill 好不好用。</p>
-<p><strong>产品级成功指标：</strong> 例如「用了 SDD 的人，决策是否真的更好」。怎么量、基线是多少，目前还定不下来，延后处理（<a class="id-ref" href="#PRD-G">PRD-G</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
+<p><strong>验收方式：</strong> 看 test-plan 的测试结果，包括机械检查、对 iPhone 案例的评测分数、可读性测试（<a href="../test-plan/spec-driven-development-test-plan.html">test-plan</a>）。</p>
+<p><strong>产品级成功指标：</strong> 例如「用了 SDD 的人，决策是否真的更好」。延后处理，见下面的 <a class="id-ref" href="#PRD-G">PRD-G</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <ul>
 <li>作为写 spec 的人，我希望 AI 先追问我，把我已知的、未知的和没想到的盲区都问出来。</li>
@@ -93,7 +93,7 @@
 <p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a></strong>：写 spec 的流程沿用现有流程并加以改进，不另造一套。流程分哪几个阶段、每个阶段做什么，写在 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a>。</p>
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a></strong>：提供一组 skill。skill 本质上是写得好的 prompt，引导 AI 完成 spec 的四件事：书写、命名、检查、更新。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a></strong>：AI 每次改 <code>docs/</code> 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ce">ARD-CE</a>）。更大的改动拆成多次；AI 认为需要一次大改时，说明改哪里、大约多少行、为什么不拆，申请例外，人同意后一次改完，并记在 Change Log 里（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ed">ARD-ED</a>）。</p>
-<p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a></strong>：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（<a href="../decision-history/spec-driven-development-decision-history.html#ard-e">ARD-E</a>）。Mermaid 流程图代码块里的行不计入（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。<code>## Open Questions</code> 一节里那张未决问题表的行也不计入（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。各类文档的具体上限见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>。</p>
+<p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a></strong>：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（<a href="../decision-history/spec-driven-development-decision-history.html#ard-e">ARD-E</a>）。各类文档的具体上限，以及哪些行不计入，见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a></strong>：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a></strong>：多个人的决定互相冲突时，以 decision-history 里时间较晚的那条为准；看不出先后，就问用户。AI 不猜测谁说了算。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a></strong>（延后）：产品级成功指标和基线，暂时定不下来，见 <a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>。test-plan 里的分数是评测指标，不是产品成功指标。</p>
@@ -106,7 +106,7 @@
 <p><strong id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a></strong>：正式 spec 里的每个结论，都要能追溯到查到的事实，例如法规条文、财报、新闻、定义，不靠猜。查不到的写 <code>UNKNOWN</code>。评测时，AI 回答问题只能用 context 包里给的信息。</p>
 <p><strong id="PRD-O"><a id="prd-o"></a><a class="id-ref" href="#PRD-O">PRD-O</a></strong>：执行阶段不真下单、不真订票。所有例子共用一个 mock MCP 服务器，提供几个固定的工具；客户端调用后打印出调用记录，就算交付成功。</p>
 <p><strong id="PRD-P"><a id="prd-p"></a><a class="id-ref" href="#PRD-P">PRD-P</a></strong>：最终交付物是 spec-write、spec-review，以及负责进度规则的 wayfinder 三个 skill（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。用它们写出来的 spec，要满足 <a class="id-ref" href="#PRD-K">PRD-K</a> 到 <a class="id-ref" href="#PRD-O">PRD-O</a>。</p>
-<p><strong id="PRD-Q"><a id="prd-q"></a><a class="id-ref" href="#PRD-Q">PRD-Q</a></strong>：书写、命名、检查、更新，以及 <a class="id-ref" href="#PRD-K">PRD-K</a> 到 <a class="id-ref" href="#PRD-O">PRD-O</a>，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出四个例子：盖 shed、北京旅游、数学题、股票。skill 好不好用，只看测试结果。</p>
+<p><strong id="PRD-Q"><a id="prd-q"></a><a class="id-ref" href="#PRD-Q">PRD-Q</a></strong>：书写、命名、检查、更新，以及 <a class="id-ref" href="#PRD-K">PRD-K</a> 到 <a class="id-ref" href="#PRD-O">PRD-O</a>，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出 <a class="id-ref" href="#PRD-K">PRD-K</a> 的四个例子。skill 好不好用，只看测试结果。</p>
 <p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a></strong>：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）；design 里写了的名字改了，design 跟着改（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。</p>
 <p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a></strong>：design 的 <code>## Flow</code> 一节里，流程图就是正文。这一节可以只有图；图里画过的步骤和分支，不用再用文字写一遍（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）。</p>
 <p><strong id="PRD-T"><a id="prd-t"></a><a class="id-ref" href="#PRD-T">PRD-T</a></strong>：一个 feature 只有一份未决问题清单，放在入口 design 里（研究类 feature 放在入口 synthesis），不放在分篇或别的文档里。这样开工前检查有没有阻塞的问题时不会漏看（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AO">ARD-AO</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）。</p>
@@ -119,22 +119,18 @@
 <p><strong id="PRD-AE"><a id="prd-ae"></a><a class="id-ref" href="#PRD-AE">PRD-AE</a></strong>：spec 要精简，新旧文字都管（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，每一步和每个分支都画（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
 <p><strong id="PRD-AF"><a id="prd-af"></a><a class="id-ref" href="#PRD-AF">PRD-AF</a></strong>：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>）。</p>
 <p><strong id="PRD-AG"><a id="prd-ag"></a><a class="id-ref" href="#PRD-AG">PRD-AG</a></strong>：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「引用」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。</p>
-<p><strong id="PRD-AH"><a id="prd-ah"></a><a class="id-ref" href="#PRD-AH">PRD-AH</a></strong>：design 里的代码细节，写到不读代码也能看懂这个设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写，再细的不写。分界见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。</p>
-<p><strong id="PRD-AI"><a id="prd-ai"></a><a class="id-ref" href="#PRD-AI">PRD-AI</a></strong>：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。任务、用例、未决问题和决定各用已有的标记，写法见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。</p>
+<p><strong id="PRD-AH"><a id="prd-ah"></a><a class="id-ref" href="#PRD-AH">PRD-AH</a></strong>：design 里的代码细节，写到不读代码也能看懂这个设计为止，再细的不写。哪些可以写、哪些不写，见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。</p>
+<p><strong id="PRD-AI"><a id="prd-ai"></a><a class="id-ref" href="#PRD-AI">PRD-AI</a></strong>：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。管哪几类条目、标记怎么写，见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
-<li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录（<a class="id-ref" href="#PRD-O">PRD-O</a>）。</li>
+<li>真实下单、订票、交易（<a class="id-ref" href="#PRD-O">PRD-O</a>）。</li>
 <li>多人决定的细致仲裁规则，例如两个决定时间相同怎么办。目前互相冲突的决定以哪条为准，见 <a class="id-ref" href="#PRD-F">PRD-F</a>。</li>
-<li>在本仓库为四个非软件例子建 gold。例子写进 skill 正文，gold 放在别处（<a class="id-ref" href="#PRD-K">PRD-K</a>、<a class="id-ref" href="#PRD-Q">PRD-Q</a>）。</li>
+<li>在本仓库为四个非软件例子建 gold；gold 放在别处（<a class="id-ref" href="#PRD-K">PRD-K</a>）。</li>
 <li>把已有的不合规文档批量迁移到新标准。</li>
-<li>skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 <a class="id-ref" href="#PRD-AA">PRD-AA</a> 的文档版本号是两回事：每次 build 把 PRD 的 <code>version</code> 末位加 1 再印进 skill（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
+<li>skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 <a class="id-ref" href="#PRD-AA">PRD-AA</a> 的文档版本号是两回事（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
 <li>把决定之间的依赖画成决策树图。<a class="id-ref" href="#PRD-AB">PRD-AB</a> 先记下依赖、做提醒；图以后再做。</li>
 </ul>
 <h3 id="resources-needed">Resources Needed</h3>
-<ul>
-<li>spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>），和一份 test-plan。不需要数据库。外部服务：评测用的 <code>claude</code> CLI（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>），以及检查网站用的 GitHub Actions；网站部署在本机（<a href="../decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）。</li>
-<li>评测需要登录好的 <code>claude</code> CLI（Claude Haiku，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>），以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 <code>judgments/</code> 要提交（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
-</ul>
 <p>进入下游前，PRD 要写清的五项（pipeline design 的 PIPE-E-B）：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>项</th>
@@ -154,11 +150,11 @@
 </tr>
 <tr>
 <td>资源</td>
-<td>上面列出的 <code>claude</code> CLI 和评测费用</td>
+<td>评测需要登录好的 <code>claude</code> CLI（Claude Haiku，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>），以及生成 gold 和复核的费用，各跑几次见 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>。不需要数据库</td>
 </tr>
 <tr>
 <td>工具</td>
-<td>spec-write、spec-review、<code>run_spec_checks.py</code> 检查脚本、mock MCP 服务器（<a class="id-ref" href="#PRD-O">PRD-O</a>）、检查网站的 GitHub Actions</td>
+<td>spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>），一份 test-plan，<code>run_spec_checks.py</code> 检查脚本，mock MCP 服务器（<a class="id-ref" href="#PRD-O">PRD-O</a>），检查网站用的 GitHub Actions；网站部署在本机（<a href="../decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>）</td>
 </tr>
 </tbody></table></div>
 <h3 id="change-log">Change Log</h3>
@@ -401,6 +397,11 @@
 <td>0.10.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#PRD-J">PRD-J</a>：做 spec 的事从 spec-write 开始，它先说明现在在哪一步；提交前由它询问，用户同意就由它调用 spec-review（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）</td>
+</tr>
+<tr>
+<td>0.10.1</td>
+<td>2026-12-27</td>
+<td>按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a> 删减，要求都没有变：<a class="id-ref" href="#PRD-D">PRD-D</a>、Q、AH、AI 和 Goals、Out of Scope 里，别处已经写全的细节改成引用；Resources Needed 里列表和表格说了两遍，合并成一张表。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

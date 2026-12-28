@@ -51,6 +51,8 @@ skill 先跑 walter-worker 的命令行工具 `ww`：`ww tracker resolve`。它�
 
 每个 issue 都必须带 `feature:<f>` 标签。读 tracker 时一律按这个标签过滤，免得读进别的 feature 的 issue。ticket 另外带 `project:<代码仓库>`，说明代码改在哪个仓库。feature 名字还没定时，标签用暂定名；定了以后把标签改成正式名。
 
+地图 issue 的 `phase:` 写 Create、Map、Converge、Downstream 之一。feature 名字还没定时，正文还记粗略需求、Map 笔记和未定事项；名字定了以后，未关闭的 brief 就是未完成事项。
+
 每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.ww/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再只留带本机标签或没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 
 子 issue（sub-issue）是挂在一个上级 issue 下面的 issue；blocked-by 表示「这个 issue 要等另一个关闭才能开始」，两种关系都是 GitHub 自带的。`<f>` 是 feature 自己的名字（sub-feature 用自己的名字）。GitHub 的标签名最长 50 个字符。
@@ -123,7 +125,7 @@ spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-desi
 
 ## PIPE-H-H — 旧的本地地图
 
-ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/features/<f>/raw/state/wayfinder/`。每一份都搬成 tracker 里的一个地图 issue，brief 搬成子 issue。同一个 feature 在几个工作目录里各有一份时，先合并成一个 issue。搬完以后，本地目录可以删掉。ARD-CT 之前开在别处的工单没有 `feature:` 标签，不搬，留在原来的 tracker。
+ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/features/<f>/raw/state/wayfinder/`。每一份都搬成 tracker 里的一个地图 issue，brief 搬成子 issue。同一个 feature 在几个工作目录里各有一份时，先合并成一个 issue。搬完以后，本地目录可以删掉。ARD-CT 之前开在别处的工单没有 `feature:` 标签，不搬，留在原来的 tracker。本仓库的旧地图已经搬完，见 parent impl-plan 的 [IMPL-AN](../../../impl-plan/spec-driven-development-impl-plan.md#impl-an--旧的本地地图搬进-tracker)。
 
 ## Change Log
 
@@ -138,3 +140,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.1.2 | 2026-12-27 | PIPE-H-D 里的 PIPE-H-E 带上链接；PIPE-H-E 里 PIPE-H-L 的链接带上锚点（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | PIPE-H-G：本地 tracker 的新旧两个文件夹名都认 |
 | 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.3.1 | 2026-12-27 | 按 ARD-EK 删减 pipeline design 时，把它的 PIPE-H 里「地图记什么」那几句移到这里的 PIPE-H-B；PIPE-H-H 写明本仓库的旧地图已经搬完；本篇没有删内容；按例外做（ARD-ED；这次改动是用户要求的） |

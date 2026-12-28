@@ -67,6 +67,7 @@
 <li><a href="../../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a>：审查 spec，验收做完的工作。</li>
 </ul>
 <p>skill 里点名的检查脚本和建站脚本用哪一份、在哪里运行，见 parent design 的 <a href="spec-driven-development-design.html#dsgn-d">DSGN-D</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）。</p>
+<p>新增 skill 时，先在本篇的契约表里加一行，再写它的 <code>SKILL.md</code>；去掉一个 skill，要同一批修改 pipeline design 和 test-plan。契约改了，要同步检查 document-standard 和 pipeline 里相关的 DSGN、PIPE 规则。spec-review 审 skill 时，对照契约所在的那一篇。</p>
 <p>几项能力落在哪里：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>能力</th>
@@ -99,9 +100,9 @@
 </tbody></table></div>
 <h3 id="flow">Flow</h3>
 <p>本节画出 spec-organize 从开始到结束的每一步和每一个分支。spec-write 和 spec-review 的流程图在它们各自的 design 里。</p>
-<p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
+<p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。</p>
 <h4 id="spec-organize">spec-organize</h4>
-<p>图按 <a href="../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>图按 <a href="../../../../../skills/spec-organize/SKILL.md"><code>skills/spec-organize/SKILL.md</code></a> 和它旁边的方法文件画成。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <h5 id="spec-organize分流">spec-organize：分流</h5>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -1058,39 +1059,10 @@ flowchart TD
   num --&gt;|&quot;是&quot;| del
   num --&gt;|&quot;否&quot;| keep
   del --&gt; done</pre>
-<h3 id="user-stories">User Stories</h3>
-<ul>
-<li>作为调用 skill 的人，我想知道每个 skill 什么时候用、要给它什么、它会产出什么。</li>
-<li>作为审查的人，我希望写和审的职责不重叠，每条标准规则只在一个地方有正式说法。</li>
-<li>作为维护 skill 的人，我希望修改 <code>SKILL.md</code> 不会悄悄改变契约；契约要变，先改写着它的那一篇。</li>
-</ul>
-<h3 id="implementation-decisions">Implementation Decisions</h3>
-<ul>
-<li><strong>以谁为准：</strong> 本篇、各 skill 的 design 和 <code>SKILL.md</code> 说法不一样时以谁为准、先改哪一边，见 Solution 的 <a href="#ref-apg">REF-APG</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）。这条沿用「按关注点分权威」的原则（document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-G">DSGN-G</a>）。</li>
-<li><strong>故意不定义：</strong> 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述已划掉的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a>）。</li>
-<li><strong>四个例子：</strong> spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-Q">PRD-Q</a>）。它们只是说明用的例子，不是本仓库的 gold。</li>
-<li><strong>暂时测不了的：</strong> 阶段编排的执行效果（wayfinder 写没写规则由 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a> 检查）、单次改动大小、不同模型之间的偏差，按 <a href="../prd/spec-driven-development-prd.html">PRD-I</a> 标为 <code>Unverified</code>。</li>
-</ul>
-<h3 id="testing-decisions">Testing Decisions</h3>
-<ul>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a>：spec-write、spec-review 的 <code>SKILL.md</code> 都包含四个例子。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-O">TST-O</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a>：PRD 的每条需求都能在 design 里找到对应；归属、证据、<code>UNKNOWN</code> 写得对。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Q">TST-Q</a>：mock MCP 调用打印出记录，并且没有真实副作用。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>：每篇文档本科生读得懂。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a>：wayfinder 的 <code>SKILL.md</code> 写明进度规则。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>：提交说明里缺 <code>Tracker:</code> 一行或 <code>Spec-Review:</code> 一行时，git 钩子拦下提交。</li>
-<li>暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>）、不同模型之间的偏差（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
-</ul>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
-<li>故意不定义的事项，见上面 Implementation Decisions。</li>
-<li>已有不合规文档的迁移。</li>
+<li>失败处理、数据清理这类故意不定义的事项，和旧文档的迁移，见 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>。</li>
 <li>每个 skill 具体的 prompt 措辞，由 <code>SKILL.md</code> 自己决定。</li>
-</ul>
-<h3 id="further-notes">Further Notes</h3>
-<ul>
-<li>新增 skill 时，先在本篇的表里加一行，再写它的 <code>SKILL.md</code>。</li>
-<li>契约改了，要同步检查 document-standard 和 pipeline 里相关的 DSGN、PIPE 规则。</li>
 </ul>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
@@ -1100,17 +1072,6 @@ flowchart TD
 <h3 id="drawbacks">Drawbacks</h3>
 <ul>
 <li>多了一层：改 skill 的行为，要同时改契约所在的那一篇和 <code>SKILL.md</code>。</li>
-</ul>
-<h3 id="risks-and-mitigations">Risks and Mitigations</h3>
-<ul>
-<li><strong><code>SKILL.md</code> 和契约慢慢不一致：</strong> 冲突时以契约为准；spec-review 审 skill 时对照契约所在的那一篇。</li>
-</ul>
-<h3 id="open-questions">Open Questions</h3>
-<p>本 feature 的未决问题统一记在 <a href="spec-driven-development-design.html#open-questions">parent design 的 Open Questions</a>。和本篇有关的是 <a class="id-ref" href="spec-driven-development-design.html#QUES-A">QUES-A</a>（交付的 skill 怎么带上标准文件）和 <a class="id-ref" href="spec-driven-development-design.html#QUES-C">QUES-C</a>（新工具要不要进契约表）。</p>
-<h3 id="reversibility">Reversibility</h3>
-<ul>
-<li>契约修改可以撤回：改回本篇和 <code>SKILL.md</code> 即可，没有数据要迁移。</li>
-<li>新增 skill 只要在表里加一行；去掉一个 skill，要同一批修改 pipeline design 和 test-plan。</li>
 </ul>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -1287,6 +1248,11 @@ flowchart TD
 <td>0.5.0</td>
 <td>2026-12-27</td>
 <td>「精简文档」的流程图第 6 步跟着 skill 改：也不删做完的条目和它的标记（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）</td>
+</tr>
+<tr>
+<td>0.5.1</td>
+<td>2026-12-27</td>
+<td>按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a> 删减，规则没有变，流程图一张没动：User Stories、Implementation Decisions、Testing Decisions、Further Notes、Risks and Mitigations、Open Questions、Reversibility 七节里别处写过的去掉，只写在这里的四句搬进 Design（增减 skill、改契约和审 skill 时要做什么）；Flow 开头去掉画图时对照的提交号，和图里已经不用的「没有写」的说明。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

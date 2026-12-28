@@ -49,10 +49,10 @@ feature 文档一多，如果没有统一标准，会出现四类问题：
 
 ## Solution
 
-用一份契约规定所有文档共同遵守的格式，再用几条补充规则处理语义和流程上的问题：
+用一份契约规定所有文档共同遵守的格式，再用几条补充规则处理语义和流程上的问题。每条讲什么，见开头的编号表：
 
-- **契约（DSGN-A，包含 DSGN-B 到 DSGN-F）**：类型、路径、行数、不能提交的文件、INDEX 和 book、frontmatter、章节、编号。大多数 MUST 规则在这里，脚本可以自动检查。
-- **补充规则（DSGN-G 到 DSGN-L）**：冲突以谁为准、design 写什么、内容优先级、决定怎么记、撞名怎么办、检查模式。这些多数要靠 spec-review 判断。
+- **契约（DSGN-A，包含 DSGN-B 到 DSGN-F）**：大多数 MUST 规则在这里，脚本可以自动检查。
+- **补充规则（DSGN-G 到 DSGN-L）**：这些多数要靠 spec-review 判断。
 - **质量门槛（DSGN-M）**：把上面的规则分成 MUST 和 NICE。
 
 ## User Stories
@@ -65,8 +65,6 @@ feature 文档一多，如果没有统一标准，会出现四类问题：
 
 - 本篇的规则会摘要写进 `SPEC-STANDARD.md` 和 `SPEC-PRESENTATION.md`；reader design 的规则摘要写进 `SPEC-HTML-STANDARD.md`。spec-write 和 spec-review 读的是这三份摘要（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BX）。摘要和本篇不一致时，先改本篇，再改摘要。
 - 格式类的 MUST 由检查脚本执行；内容类的问题由 spec-review 报告。
-- how-to 暂不做机械检查；其他类型按 [DSGN-E](#dsgn-e--格式) 的必需章节表检查。
-- 已有的不合规文档不迁移，只报告（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述 ARD-AF）。
 - 本篇是一份纯标准，「子问题归属表」不适用（pipeline design 的 PIPE-L 允许这样注明）。还没定的事项和它们的负责人见 [Open Questions](#open-questions)。
 
 ## Design
@@ -125,10 +123,9 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `report` | 100–400 | 800 |
 | `raw/` 下的文件 | 最好不超过 2,000 | 不设 |
 
-上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（[ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里表格的行也不计入（[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)）。超过上限就算失败，处理方法是：
+上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（[ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里表格的行也不计入（[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)）。这里的流程图代码块，开头一行正好是三个反引号加 `mermaid`，里面的图以 `flowchart` 或 `graph` 开头，图的前面可以有空行和以 `%%` 开头的注释或配置；整块连同开头和结尾两行都不计入。写在别的代码块里当例子的流程图照常计入，代码块没有写结尾一行的也照常计入。
 
-流程图代码块这样认：开头一行正好是三个反引号加 `mermaid`，结尾一行是三个反引号；块里第一条既不是空行、也不以 `%%` 开头的行，以 `flowchart` 或 `graph` 开头。以 `%%` 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。
-
+超过上限就算失败，处理方法是：
 
 1. 先按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。
 2. 删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。
@@ -153,8 +150,8 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 |---|---|
 | `docs/features/<f>/raw/**` | 整个草稿目录，包括 `raw/state/` |
 | `docs/features/<f>/report/**` | 默认不提交；用户明说要提交的那一份除外（DSGN-O） |
-| `docs/state/` | 名字没定时的草稿；ARD-CT 之前的旧地图搬进 tracker 后可删（parent ARD-CT） |
-| `.scratch/<feature>/` | 旧的工单等临时文件（现在放 `~/.ww/tracker/`）。它不在 `docs/features/` 下，但同样不能提交 |
+| `docs/state/` | 名字没定时的草稿；里面的旧地图怎么处理，见 pipeline design 的 [PIPE-H-H](../../pipeline/design/pipeline-design-tracker.md#pipe-h-h--旧的本地地图) |
+| `.scratch/<feature>/` | 旧的工单等临时文件；现在放在哪，见 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分) |
 
 这些路径必须写进 `.gitignore` 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。
 
@@ -382,7 +379,7 @@ AI 每次改动的大小上限不归本篇管，见 parent design 的 [DSGN-A](.
 | 当前实现 | 代码 |
 | 可执行的验证 | 测试 |
 
-design 管「想要怎样」，写到 [DSGN-H](#dsgn-h--design-写什么不写什么) 那一层；代码管「现在怎样」和内部结构。已有机器可读的接口定义或 schema 文件时，不整份抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 `final` 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 ARD-ED；2026-11-20 的整理当时记成了 parent 的 [ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)，它重述了 ARD-BK）。
+design 管「想要怎样」，写到 [DSGN-H](#dsgn-h--design-写什么不写什么) 那一层；代码管「现在怎样」和内部结构。已有机器可读的接口定义或 schema 文件时怎么写，见 [DSGN-H](#dsgn-h--design-写什么不写什么) 的「已有定义文件时」；也可以从那份文件自动生成。测试是验证手段，不能代替需求。文档变成 `final` 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 ARD-ED）。
 
 ---
 
@@ -558,21 +555,15 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 ## Testing Decisions
 
-测试见 parent 的 [test-plan](../../../test-plan/spec-driven-development-test-plan.md)。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 MUST 和禁止事项，由 parent test-plan 的 TST-A 扫描收进 `must_registry.yaml`：格式类的由 Python 脚本判断，其余由判分模型判断。
+测试见 parent 的 [test-plan](../../../test-plan/spec-driven-development-test-plan.md)。本篇所有的 MUST 和禁止事项，由 parent test-plan 的 TST-A 扫描收进 `must_registry.yaml`：格式类的由 Python 脚本判断，其余由判分模型判断。
 
 ## Out of Scope
 
 - 写 spec 的阶段怎么安排，见 pipeline design。
-- 一次性把所有旧文档迁移到新标准。旧文档逐步改到合规即可。
+- 一次性把所有旧文档迁移到新标准（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述 ARD-AF）。不合规的旧文档只报告，逐步改到合规即可。
 - 把决定之间的依赖画成决策树图。这是以后的一步，要用的数据就是 DSGN-J 的依赖行。
 - 检查规则在 CI 或 skill 里具体怎么实现（拆几个文件、写什么 prompt、用什么 hook）。
 - 把「自动发现文档和代码不一致」做成产品。
-
-## Further Notes
-
-**历史上不合规的例子。** 例如 `skill-factory/design/` 等。将来要迁移时，按 [DSGN-M](#dsgn-m--质量门槛) 逐项处理。
-
-**2026-11-07 加入的规则在哪里。** 这些规则来自 ARD-AM 到 ARD-BE。其中的 MUST 已经写进对应小节的正文：翻译副本在 DSGN-C；引用代码、impl-plan 正文、未决问题清单在 DSGN-E；对照表和旧锚点在 DSGN-F。其余的是 NICE，列在 DSGN-M。
 
 ## Alternatives Considered
 
@@ -703,3 +694,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.12.0 | 2026-12-27 | DSGN-E：新增「做完的留在正文」，四类条目各用已有的标记；Open Questions 一行改成定了的问题也留在表里；「精简」不能省的内容和 DSGN-I 的删减顺序各加一句（parent 的 ARD-EH，用户 2026-12-27）。新写的一段超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.13.0 | 2026-12-27 | DSGN-E「引用」：所有 skill 共用的规则写在 `CONVENTIONS.md`，skill 引用它（skill-factory/ARD-R，用户 2026-12-27） |
 | 0.14.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.14.1 | 2026-12-27 | 按 parent 的 ARD-EK 删减，规则没有变：Solution、Implementation Decisions、DSGN-C、DSGN-G 和 Testing Decisions 里本篇或 decision-history 已经写过的话去掉，或改成引用；DSGN-B 去掉检查脚本逐行认流程图的说法，留下怎样的流程图不计入行数；整节去掉 Further Notes（2026-11-07 那批规则挪到哪里的记录，和一个已经不成立的旧目录例子）。按例外做（ARD-ED；这次改动是用户要求的） |
