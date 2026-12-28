@@ -134,7 +134,8 @@ Claude Code copies each plugin into its cache on its own, so:
 
 - A skill names a file outside its own folder as `${CLAUDE_PLUGIN_ROOT}/<path from the plugin root>`,
   never as `../...`, and says once what the variable means when it is not filled in
-  (a copied install). `tools/check_skills.py` checks that each such path exists.
+  (a copied install). `tools/check_skills.py` checks that each such path exists
+  and does not lead into another plugin.
 - A path never crosses into another plugin. A skill that needs a file of another
   package names the skill and the file ("`SPEC-STANDARD.md` of the `spec-organize` skill").
 - Plugin skills are called with the plugin name as a prefix (`/the-super-lab:spec-write`,
