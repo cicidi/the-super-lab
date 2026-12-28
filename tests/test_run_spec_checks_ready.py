@@ -60,6 +60,12 @@ def test_the_forms_in_which_real_prds_state_the_five_items(tmp_path):
     assert ready(tmp_path, "demo")[0] == 0
 
 
+def test_the_next_label_is_no_text_of_an_empty_item(tmp_path):
+    prd = "## Resources Needed\n\n  - Limits:\n  - **Preferences:**\n  - Time:\n  - Resources:\n  - Tools: git\n"
+    write(tmp_path, "demo", prd=prd, design="x", decision_history="x")
+    assert len(ready(tmp_path, "demo")[1]) == 4
+
+
 def test_an_item_that_is_unknown_is_named_and_does_not_stop(tmp_path):
     write(tmp_path, "demo", prd=FIVE, design="x", decision_history="x")
     out = subprocess.run([sys.executable, str(SCRIPT), "--ready", "docs/features/demo"], cwd=tmp_path, capture_output=True, text=True).stdout

@@ -141,6 +141,22 @@ Status: dropped 2026-12-01 (ARD-B)
     assert "IMPL-B" in run("open", "demo")[1]
 
 
+def test_a_word_done_further_down_does_not_finish_a_task(world, run):
+    world.use_local()
+    world.file(PLAN.format("demo"), "## IMPL-A — a\n\nStatus: todo\n\n- parser\n  - Status: done\n")
+    code, said = run("open", "demo")
+    assert code == 0 and "finished" not in said and (world.local / "issues/IMPL-A-a.md").is_file()
+
+
+def test_a_range_of_dependencies_waits_for_each_task_in_it(world, run):
+    world.use_local()
+    others = "".join(f"## IMPL-{x} — t\n\n**Depends on:** none\n**Blocks:** IMPL-F\n\n" for x in "BCDE")
+    world.file(PLAN.format("demo"), others + "## IMPL-F — f\n\n**Depends on:** IMPL-B to IMPL-D, [IMPL-E](#e)\n**Blocks:** none\n")
+    code, said = run("open", "demo")
+    waits = re.search(r"(?m)^Blocked by:.*$", (world.local / "issues/IMPL-F-f.md").read_text())[0]
+    assert code == 0 and all(f"IMPL-{x}" in waits for x in "BCDE")
+
+
 # ── links ───────────────────────────────────────────────────────────────────
 
 

@@ -10,18 +10,26 @@ from pathlib import Path
 
 from checks.anchors import _CODE, _ELSEWHERE, _LINK, _slug
 from checks.frontmatter import without_fences
+from checks.ids import cited
 from checks.impl_tasks import _BLOCKS, _DEPS, _TASK, _edge_findings, _ids
 from checks.marks import _FENCE, _STATUS, _STATUS_FORM
 from sdd_tracker_docs import blocking, feature_dir, web_base
 from sdd_tracker_issues import main_issue, must_be_open, named, open_parent
 from sdd_tracker_store import checkout, run
 
-_DONE = re.compile(r"(?:这一项|本项)已(?:经|于[^。\n]*?)?完成|(?m:^[\s*-]*)(?:状态|现状|Status)[*\s]*[：:][*\s]*(?:已完成|done|不做|dropped)", re.I)
+_SAID_DONE = re.compile(r"(?:这一项|本项)已(?:经|于[^。\n]*?)?完成")
+_MARK = re.compile(r"(?m)^[\s*-]*(?:状态|现状|Status)[*\s]*[：:][*\s]*(已完成|done|不做|dropped)?", re.I)
 _NOTHING = re.compile(r"(?:无|none)(?!\w)", re.I)
 MAP_HEAD = "| IMPL | tracker | ticket | title | created |\n|---|---|---|---|---|\n"
 
 
 # ── the plan ────────────────────────────────────────────────────────────────
+
+
+def _is_done(body: str) -> bool:
+    """Finished or dropped. The first mark counts, as in checks/marks.py; a later one belongs to something inside the task."""
+    mark = _MARK.search(body)
+    return bool(mark and mark[1] or _SAID_DONE.search(body))
 
 
 def read_plan(folder: Path) -> dict[str, dict]:
@@ -39,17 +47,22 @@ def read_plan(folder: Path) -> dict[str, dict]:
                          "Give one of them a new id, then run it again.")
             heading, body = lines[start].lstrip("# ").strip(), "\n".join(lines[start + 1:end]).strip()
             tasks[head[2]] = {"heading": heading, "title": heading.partition(head[2])[2].strip(" *—–:：-"), "file": path, "text": body,
-                              "plain": without_fences(body), "done": bool(_DONE.search(without_fences(body)))}
+                              "plain": without_fences(body), "done": _is_done(without_fences(body))}
     if not tasks:
         sys.exit(f"There is no `## IMPL-X — <title>` in {folder}/impl-plan. Write the impl-plan with spec-write first.")
     return tasks
 
 
+def _names(pattern: re.Pattern[str], body: str, tasks: dict[str, dict]) -> set[str]:
+    """The tasks a line names. A range such as `IMPL-B to IMPL-E` names each task between its ends."""
+    return _ids(pattern, body) | {i for m in pattern.finditer(body) for i in cited(m[1], tasks) if i in tasks}
+
+
 def arrange(tasks: dict[str, dict], notes: list[str]) -> dict[str, list[str]]:
     """The unfinished tasks, blockers first, each with the tasks it waits for. What is left out goes into `notes`."""
-    waits = {t: _ids(_DEPS, one["plain"]) for t, one in tasks.items()}
+    waits = {t: _names(_DEPS, one["plain"], tasks) - {t} for t, one in tasks.items()}
     for t, one in tasks.items():
-        for other in _ids(_BLOCKS, one["plain"]):
+        for other in _names(_BLOCKS, one["plain"], tasks) - {t}:
             waits.setdefault(other, set()).add(t)
         for said in (m[1] for pattern in (_DEPS, _BLOCKS) for m in pattern.finditer(one["plain"])):
             for part in (p.strip(" *") for p in re.split(r"[。；;，,、]|\.(?:\s|$)", said)):

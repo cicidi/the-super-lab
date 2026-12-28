@@ -107,7 +107,7 @@ def handoff(tracker, args) -> None:
         print(_form(tracker))
         return
     text = written(args.file)
-    place = re.match(r"## Handoff — .+ — (\S+ @ \S+)", text)
+    place = re.match(r"## Handoff — .+ — (\S+ @ [^\n]+?)(?: — [^\n]*)?(?:\n|$)", text)
     if not place:
         sys.exit("The first line must be `## Handoff — <date> — <branch> @ <worktree>`. `handoff --start` prints the form.")
     values = _values(text)

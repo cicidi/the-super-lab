@@ -244,3 +244,11 @@ def test_resume_without_ww_shows_the_newest_handoff_itself(world, run):
     world.issue("[demo] feature", comments=[(ago(5), "## Handoff — old"), (ago(3), "## Handoff — new\n- phase: Map"), (ago(1), "claimed-by: x")])
     said = run("resume")[1]
     assert "## Handoff — new" in said and "## Handoff — old" not in said
+
+
+def test_the_claim_of_a_folder_that_begins_with_the_same_word_is_not_released(world, run, form, monkeypatch):
+    n = world.issue("theirs", "claimed", comments=[(ago(1), "claimed-by: work @ my a x")])
+    mine = world.issue("mine", "claimed", comments=[(ago(1), "claimed-by: work @ my b x")])
+    file = world.file("raw/h.md", FORM.format(claimed=f"#{n}, #{mine}").replace("work @ code", "work @ my b"))
+    code, said = run("handoff", "--file", str(file))
+    assert code == 0 and "Not released" in said and len(world.said(n)) == 1 and len(world.said(mine)) == 2
