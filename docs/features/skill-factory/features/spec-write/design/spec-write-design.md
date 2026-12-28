@@ -90,6 +90,7 @@ flowchart TD
   s4q{"4. 是修改吗？"}
   s4["列出写了同一个事实的每一篇文档；<br/>改权威的那一篇；<br/>其余各处换成引用；<br/>spec 和 skill 之间不引用，各写一遍"]
   s4c["4（续）. 两份输入对同一件事说得不一样时，写下谁在什么时候<br/>说了什么；有先后就用较晚的，记成 ARD；看不出先后、<br/>或者几个人仍不一致，就开一条 blocking 的 QUES 问用户；<br/>某个人「已确认」只是这个人的意见，不等于用户已经决定"]
+  s4n["4（续）. 新文档也一样：别处已经写了的规则不再抄，<br/>再短也不抄；那段话没有编号，就先在原处给它<br/>REF 编号（锚点行和一行 Change Log），再引用"]
   s5["5. 把每处修改归为 prose、format、style、<br/>table 或 icon，再按 SPEC-PRESENTATION 处理"]
   next(["转到：Process：第 6 到 9 步"])
   start --> s1
@@ -116,8 +117,9 @@ flowchart TD
   resume -->|"否"| s4q
   readmap --> s4q
   s4q -->|"是"| s4
-  s4q -->|"否"| s4c
+  s4q -->|"否"| s4n
   s4 --> s4c
+  s4n --> s4c
   s4c --> s5
   s5 --> next
 ```
@@ -725,4 +727,5 @@ flowchart TD
 | 0.7.0 | 2026-12-27 | Flow 第 13 步：流程图照样画全，三个问题每次都问（SDD 的 ARD-EE） |
 | 0.8.0 | 2026-12-27 | Flow 第 4 步和第 13 步：重复的改成引用；spec 和 skill 之间不引用（SDD 的 ARD-EF） |
 | 0.8.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
-| 0.8.2 | 2026-12-27 | DSGN-A 的改动上限不再抄数值，引用 SDD 的 PRD-C、DSGN-A 和 ARD-CE；Out of Scope 引用 PRD 的 [REF-UYE](../prd/spec-write-prd.md#ref-uye)；DSGN-C 里 SDD 的 PRD-I，DSGN-E 里 document-standard 的 DSGN-E、DSGN-J 和 SDD 的 ARD-DN、ARD-DO，都带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.8.2 | 2026-12-27 | Flow 第 4 步：写新文档时也引用，没有编号的先在原处编号（SDD 的 ARD-EF） |
+| 0.8.3 | 2026-12-27 | DSGN-A 的改动上限不再抄数值，引用 SDD 的 PRD-C、DSGN-A 和 ARD-CE；Out of Scope 引用 PRD 的 [REF-UYE](../prd/spec-write-prd.md#ref-uye)；DSGN-C 里 SDD 的 PRD-I，DSGN-E 里 document-standard 的 DSGN-E、DSGN-J 和 SDD 的 ARD-DN、ARD-DO，都带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
