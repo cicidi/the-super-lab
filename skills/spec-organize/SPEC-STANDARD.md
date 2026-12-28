@@ -50,7 +50,7 @@ A split design carries its sections in the entry file only; each part links back
 `Alternatives Considered` lists rejected options and why. `Drawbacks` and
 `Risks and Mitigations` are separate: the first is what is bad about the chosen
 design, the second is what can go wrong in use. `Open Questions` carries
-unresolved items with an owner. `Reversibility` covers undo/return/rollback.
+the feature's questions, each with an owner; an answered one stays, marked (**Finished items stay**). `Reversibility` covers undo/return/rollback.
 `Acceptance Criteria` is the done bar (KEP's Graduation Criteria, generalized).
 
 ## impl-plan tasks (MUST)
@@ -63,7 +63,22 @@ The first line under the heading of a new or touched `IMPL-*` is its status: `St
 
 A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` or `结果` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
 
-Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ).
+Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ). A rename or a change of a name the design states updates the design in the same PR (**Chapter 2**, ARD-EG).
+
+## Finished items stay (MUST, ARD-EH)
+
+An item that is done, decided or given up stays where it is, and the mark after it says that it is finished, so a reader can skip it. It is never deleted or moved away because it is finished. An item is one thing that had to be done or decided; there are four kinds, and each uses the mark it already has:
+
+| Item | Mark when finished | Where |
+|---|---|---|
+| `IMPL-*` task | `Status: done <date> (<commit or PR>)`; given up: `dropped <date> (<ARD>)` | first line under its heading (**impl-plan tasks**) |
+| `TST-*` case | `pass <date>`; does not apply: `n/a: <reason>` | its result (**test-plan results**) |
+| `QUES-*` question | the answer starts with `decided` (`已定`), then, if wanted, who decided and the date in brackets, then the answer: `decided (user 2026-12-25): no tiers` | the `Answer so far` cell |
+| `ARD-*` decision | superseded: struck and linked to the new one; changed in part: a `**后来的修改。**` line | **Decision history** |
+
+- An existing answer that starts with `resolved` (`已解决`) counts as decided and is left as it is.
+- A step, a note or a run record inside a task or a case is not an item and gets no mark of its own.
+- A document over its cap is split (**Size**); it is never shortened by cutting finished items.
 
 ## IDs (MUST)
 
@@ -103,7 +118,7 @@ Text of any age: old text has no exemption (ARD-EB).
 - Leave out a sentence that would not change what a maintainer does.
 - A flowchart is not redundant: a skill's `## Flow` shows every step and every branch, and is never left out or cut down to save words (ARD-EE).
 - Ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
-- Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, or a `not apply` that another rule asks for.
+- Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, a `not apply` that another rule asks for, or a finished item and its mark (**Finished items stay**).
 
 ## Citing instead of repeating (MUST)
 
@@ -111,10 +126,10 @@ A statement is written once, at its home. Everywhere else it is cited.
 
 - **An item with an id** (a requirement, a design clause, a decision, a task, a test case, an open question): write its id and a relative link beside it, for example `[ARD-EB](../decision-history/<f>-decision-history.md#ard-eb)`. Link to the anchor when the home has one, otherwise to the file. The link is required where the id stands in place of the rule ("see X", "as X says"). An id in brackets after a rule that is written out in full, an id in a `Depends on`, `Blocks` or `Verify` line, and an id in a Change Log row may stay bare; the site adds the link. To cite a whole file, for example a piece of evidence, link to the file; it needs no id.
 - **A passage without an id:** give it a `REF-` id. Above the passage write the anchor on a line of its own, with an empty line above and below it: `<a id="ref-kqt"></a>`. Cite it as `[REF-KQT](<relative path>#ref-kqt)`. The home shows no id. The passage runs to the next empty line. A table row, a list item or a flowchart node cannot carry the anchor: cite the numbered item around it, or first move the sentence into a paragraph of its own. Pick the three letters at random and check that `grep -rn 'id="ref-kqt"' docs/features` finds nothing. Rewording the home without changing its meaning keeps the id.
-- **One short sentence may stay** beside the citation and say what the rule is about, for the human reader. Values, conditions, exceptions and lists stand only at the home.
+- **One short sentence may stay** beside the citation and say what the rule is about, for the human reader. Per citation it may carry one value of the home: one number with its unit, one date, one name, or one threshold (a number with a comparison, "more than three months"). Write the value exactly as the home writes it, never as a vague word ("after the period"). A plain-word condition that makes the sentence true may stand with it ("more than three months old and not cited"). A second value, an exception or a list stands only at the home; when the sentence would mislead without them, leave the sentence out and cite only. The reason for this item and for this whole section: accuracy comes before saving words. Whether the reader, a person or an agent, gets the rule right matters more than a shorter text.
 - **Cite in the document that relies on the rule.** A citation that stands only in a README, an index or another document is not enough: a reader who opens only this document never sees it. This means a rule that is specific to this feature or this document and that a person who edits the document must follow; the rules of this standard are not cited in every document.
 - **Cite only between files that will stay together**, by relative path. Documents inside `docs/features/` cite each other. A spec never links into a skill's files (a markdown link; a path in backticks that says where something lives is fine), and a skill never cites the spec in place of a rule it needs: the two will not stay in one place, and when the cited file is gone the whole rule is gone. What both sides need is written out on both sides, and that is not a repeat. A line that names a skill file's design for the person who changes it (`Spec:`, `Authoritative spec:`, `Contract authority:`), and a spec id in brackets after a rule that is written out in full, are not citations in this sense. Before you write a citation, ask whether the two files will stay together; if they will not, write the text out.
-- **Inside one skill's folder** the same holds: write a rule once and cite it by a relative link to the file or to its heading. A file in another skill folder of the same plugin is named as `${CLAUDE_PLUGIN_ROOT}/<path from the plugin root>`, never as `../`.
+- **Inside one skill's folder** the same holds: a rule is written once and cited. How a skill cites, in its own folder and outside it, is written in `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Citing.
 - Still fine as repeats: a Decision Log row and its appendix entry, the body and its ARD, a PRD requirement and the design clause that carries it out (the PRD says in one sentence what is wanted; values and conditions stand in the design), a name explained once in each document (**Readability**), text inside a figure or a flowchart, and this file's summaries. A repeat that another rule asks for is fine too.
 
 The `refs` check reports a `REF-` id with two homes, an anchor that does not stand on a line of its own with an empty line above and below it, a `REF-` id written without a link, a link whose anchor does not match its id or does not lead to the home, a cited id that has no home, and a link from a spec into a skill's files.
@@ -205,7 +220,28 @@ Rules this section does not state come from the software type in the second colu
 
 ## Chapter 2 — What to write, what to skip, how to say it
 
-Write behavior, contracts, invariants, constraints, error semantics, and boundaries. Do not write class hierarchies, private methods, or internal algorithms (`SPEC-SCOPE.md`). Levels L1–L4: never delete L1.
+Write behavior, contracts, invariants, constraints, error semantics, and boundaries. Levels L1–L4: never delete L1.
+
+**How much code detail a design holds (document-standard DSGN-H, ARD-EG).** Write a design or a PRD down to the level at which a reader understands the design without opening the code, and no deeper.
+
+In, six kinds:
+
+- an interface between parts or to the outside: its name, what goes in, what comes out;
+- the data model and its schema: entities, fields and their types, relations, constraints;
+- the names of the methods on an interface (the ones another part calls), with parameters and result;
+- error codes: which exist, when each occurs, what the caller does;
+- an API contract: path or command, request and response fields, status or exit codes;
+- keywords that a script or a skill reads: config keys, labels, fixed values.
+
+Out: class hierarchies, private methods and internal helper functions, local variables, the body of an algorithm (the steps inside a method), pseudocode, code listings, framework internals.
+
+The test: take the sentence out. If a reader still understands how the parts divide the work, how they call each other, what the data looks like and what happens on an error, leave it out. A name that only one part uses and no other part sees is out.
+
+Other types: an impl-plan may name the files and functions to change, and a test-plan names the test function that runs each case (ARD-CZ); neither holds code listings.
+
+Where a machine-readable contract or schema file exists (an OpenAPI file, a migration), it has authority over the field-by-field definition ([AUTHORITY-BY-CONCERN.md](AUTHORITY-BY-CONCERN.md#the-authority-table)): still write the design to this level, link the file, and do not copy it whole.
+
+A name the design states (an interface, a method on it, a field, an error code) is part of the design: when it is renamed or changes meaning, the design changes in the same PR. Renaming anything else needs no spec edit.
 
 A translation copy `<name>.<lang>.md` is local only and names the source (ARD-AU). Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author's own numbered subheadings under Problem Statement (ARD-BS, which restates ARD-AW). Expression form is `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
 

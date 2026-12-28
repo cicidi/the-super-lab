@@ -78,7 +78,7 @@ List current skills and ask what the user wants to do.
 
 1. Ask for the skill name (kebab-case, `{verb}-{object}` format)
 2. Search for existing similar skills (locally, GitHub, web) — avoid duplicates
-3. Read CONVENTIONS.md for frontmatter and body structure rules
+3. Read CONVENTIONS.md for the frontmatter, body structure and citing rules
 4. Draft the spec first, by the rules of spec-write: a prd, a design and a
    decision-history for `docs/features/skill-factory/features/<name>/`, with
    the design's `Flow` section as CONVENTIONS.md, Spec says. A
@@ -88,6 +88,7 @@ List current skills and ask what the user wants to do.
    - Frontmatter: name, description ("Use when...", third person, with the words users really say; when the skill must be read before anything is done, also "Load it first, before you open a file or run a command"), license, compatibility
    - Body: # heading + overview, the `Spec:` line, When to Use, When NOT to Use,
      Process, Quality Gates
+   - A rule that more than one file needs: written once and cited (CONVENTIONS.md, Citing)
 6. Present the spec and the SKILL.md draft for review
 7. On approval: save the spec, then `skills/<name>/SKILL.md`. Not approved:
    save neither
@@ -105,7 +106,8 @@ List current skills and ask what the user wants to do.
    behavior needs no spec change
 4. Draft the same change to SKILL.md, and add the `Spec:` line when it is
    missing, while preserving: no TBD/TODO, no emoji in body, description must
-   stay ≤1024 chars and start with "Use when"
+   stay ≤1024 chars and start with "Use when", and a rule is written once and
+   cited (CONVENTIONS.md, Citing)
 5. Show the diff of the spec and of SKILL.md, and confirm before saving
    either. Not confirmed: save neither
 6. After saving, run `python3 tools/check_skills.py <skill dir>`; fix every
@@ -140,8 +142,12 @@ List current skills and ask what the user wants to do.
 6. Copy the source repository's licence file to
    `import-skills/<original-name>/LICENSE`, unchanged
 7. Add the skill to the Imported Skills table in `README.md`. When it is the first
-   from its repository, it needs a package of its own: say in the report that the
-   two other places of skill-factory DSGN-BH are still to be changed
+   from its repository, it needs a package of its own: say in the report that
+   two more places are still to be changed. The table of packages in the
+   skill-factory design gets a row with the package's name, its skills and its
+   plugin root. walter-worker's marketplace gets a plugin for it, with
+   `import-skills/` as its root and the package's skill folders listed
+   (skill-factory DSGN-BH)
 8. Run `python3 tools/check_skills.py import-skills/<original-name>`; fix every
    finding (a dangling reference from step 4, a missing source or licence)
 9. Report what was converted vs kept as-is, the provenance recorded, and

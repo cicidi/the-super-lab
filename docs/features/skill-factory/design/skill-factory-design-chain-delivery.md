@@ -80,7 +80,7 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 | 6 | tracker 交给 implement | 这个 feature 上一次的交接，以及还开着的工单 | implement 先运行 spec-ticket 的 `resume` 读交接，再挑一张没有被未完成的工单挡住的工单，用 spec-ticket 的 `claim` 认领。认领是工单上的 `claimed` 标签加一条 `claimed-by:` 评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 resume 和 claim 两小节 |
 | 7 | implement 交给 auto-tdd | 写代码这一步，在事先商量好的测试接入点上做 | 代码和测试。auto-tdd 每通过一步提交一次，并把它跑过的测试用例的结果写进 test-plan | `import-skills/implement/SKILL.md` 的开头一段；`skills/auto-tdd/SKILL.md` 的 Incremental Commits 和 The test-plan 两小节 |
 | 8 | implement 交给审查 | 做完的全部改动。先用 matt-code-review，没有装时用通用的 `/code-review` | 审查通过以后提交到当前分支 | `import-skills/implement/SKILL.md` 的开头一段 |
-| 9 | implement 交给 spec-write | 这次工作改了外部看得到的行为、一个决定、一个任务或一个测试时，要跟着改的 spec | 同一个 PR 里的 design、impl-plan、test-plan。只改实现的重构、改名、内部优化不用改 spec | `import-skills/implement/SKILL.md` 的 The spec is part of the delivery 和 Skill Dependencies 两节 |
+| 9 | implement 交给 spec-write | 这次工作改了外部看得到的行为、一个决定、一个任务或一个测试时，要跟着改的 spec | 同一个 PR 里的 design、impl-plan、test-plan。只改实现的重构、改名、内部优化不用改 spec；改的是 design 里写了的名字时，design 跟着改（SDD document-standard 的 [DSGN-H](../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)） | `import-skills/implement/SKILL.md` 的 The spec is part of the delivery 和 Skill Dependencies 两节 |
 | 10 | implement 直接写进 spec | 两种进度标记：任务的状态一行，和测试用例的结果 | impl-plan 里 `IMPL-*` 的状态改成 `in progress`，做完后改成 `done` 加日期和提交；test-plan 里跑过的 `TST-*` 写上结果。这是 implement 唯一不经 spec-write 的 spec 修改（还有谁可以直接改，见 SDD pipeline 的 [PIPE-A-C](../../spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-a--流程必须做到的事)），标记在它们指的那次工作提交之后一起提交 | `import-skills/implement/SKILL.md` 的 Progress marks 一节 |
 | 11 | implement 交给 spec-ticket | 一张做完的工单：测试通过，审查结束 | spec-ticket 的 `done` 关闭这张工单，评论里写 `done: <代码仓库>@<提交>`，并去掉 `claimed` 标签 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 done 小节 |
 | 12 | implement 交给下一个会话 | 提前停下、PR 合并以后、会话快结束时，还剩什么没做 | spec-ticket 的 `handoff` 在这个 feature 的总 issue 下写一条交接评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 handoff 小节 |
@@ -163,3 +163,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | DSGN-BO 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BP 的 tracker 找法引用 SDD 的 PIPE-H-A，DSGN-BT 的步骤引用 spec-publish 的 DSGN-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-BP：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | DSGN-BP 第 9 步：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |

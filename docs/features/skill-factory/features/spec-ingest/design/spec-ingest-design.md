@@ -61,7 +61,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 |---|---|---|
 | 需求：用户要系统做什么、不做什么 | PRD | PRD- |
 | 带理由的决定：选了什么、为什么、否了什么 | decision-history | ARD- |
-| 行为或约定：系统怎么表现、接口长什么样 | design | DSGN- |
+| 行为或约定：系统怎么表现、接口长什么样、数据模型、方法名、错误码 | design | DSGN- |
 | 实现步骤：先做什么后做什么、谁依赖谁 | impl-plan | IMPL- |
 | 测试用例：给定什么输入、期望什么结果 | test-plan | TST- |
 | 还没答案的问题 | design 的 Open Questions | QUES- |
@@ -207,7 +207,7 @@ flowchart TD
   what -->|"一条需求：系统必须做或不能做<br/>什么，包括约束"| prd
   what -->|"一个带理由的决定：选了什么、<br/>为什么、否决了什么"| dh
   what -->|"一个没有给出<br/>理由的决定"| dhU
-  what -->|"行为或契约：系统怎么表现，<br/>接口是什么样子"| design
+  what -->|"行为或契约：系统怎么表现，<br/>接口是什么样子，数据模型、<br/>方法名、错误码"| design
   what -->|"一个实现步骤：工作的顺序，<br/>谁依赖谁"| impl
   what -->|"一个测试用例：给定一个输入，<br/>预期一个结果"| test
   what -->|"一个没有答案的问题"| designQ
@@ -396,3 +396,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.2 | 2026-12-27 | DSGN-F 不再抄每次编辑的上限，改成引用 SDD 的 PRD-C；DSGN-C 的 ID 前缀注明出处 document-standard 的 DSGN-F；回退一节的「不改提交文档」注明 PRD-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 订正 Risks and Mitigations：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | 分类表和 Flow 的「行为或约定」一行：数据模型、方法名、错误码也归 design（SDD 的 ARD-EG） |

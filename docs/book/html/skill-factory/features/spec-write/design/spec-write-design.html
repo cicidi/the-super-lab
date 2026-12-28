@@ -355,7 +355,7 @@ flowchart TD
   five[&quot;进入 Downstream 之前：Resources Needed&lt;br/&gt;写明五项：限制、偏好、时间、&lt;br/&gt;资源、工具；输入没给的预算、期限&lt;br/&gt;和别的限制，加一行 QUES 问知道的人&quot;]
   appl{&quot;五项里有不适用的吗？&quot;}
   na[&quot;那一项写 not apply，不能留空&quot;]
-  design[&quot;design：行为、契约、边界、归属表或指向&lt;br/&gt;question tracker 的链接、证据或 UNKNOWN；&lt;br/&gt;每个 feature 只有一个 Open Questions tracker&quot;]
+  design[&quot;design：行为、契约、边界；接口、数据模型&lt;br/&gt;和 schema、接口上的方法名、错误码、&lt;br/&gt;API 约定，不写更深的代码细节；归属表或指向&lt;br/&gt;question tracker 的链接、证据或 UNKNOWN；&lt;br/&gt;每个 feature 只有一个 Open Questions tracker&quot;]
   eff{&quot;decision-history：这个方向&lt;br/&gt;已经生效了吗？（MUST 门槛）&quot;}
   noard[&quot;不加 ARD&quot;]
   askh[/&quot;问人&quot;/]
@@ -426,6 +426,7 @@ flowchart TD
   any{&quot;any 类型：已有的一句话里&lt;br/&gt;改的是什么？&quot;}
   typo[&quot;错别字可以直接改&quot;]
   rule[&quot;写现在的规则，并链接到&lt;br/&gt;改动它的那条 ARD&quot;]
+  keep[&quot;条目留在原处，带着它这一类的标记；&lt;br/&gt;不因为做完了就删掉或搬走；&lt;br/&gt;定了的问题留着这一行，回答以「已定」开头&quot;]
   strk{&quot;这篇文档在哪里？&quot;}
   ok[&quot;可以用划线&quot;]
   nostrike[&quot;不用划线&quot;]
@@ -454,6 +455,8 @@ flowchart TD
   result --&gt; done
   any --&gt;|&quot;错别字&quot;| typo
   any --&gt;|&quot;其他任何改动&quot;| rule
+  any --&gt;|&quot;一个条目做完了、定了&lt;br/&gt;或者不做了&quot;| keep
+  keep --&gt; done
   typo --&gt; done
   rule --&gt; strk
   strk --&gt;|&quot;decision-history，或研究类的&lt;br/&gt;judgment-log、evidence 文件&quot;| ok
@@ -750,6 +753,16 @@ flowchart TD
 <td>0.8.3</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-A">DSGN-A</a> 的改动上限不再抄数值，引用 SDD 的 <a class="id-ref" href="../../../../spec-driven-development/prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../../../../spec-driven-development/design/spec-driven-development-design.html#DSGN-A">DSGN-A</a> 和 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CE">ARD-CE</a>；Out of Scope 引用 PRD 的 <a href="../prd/spec-write-prd.html#ref-uye">REF-UYE</a>；<a class="id-ref" href="#DSGN-C">DSGN-C</a> 里 SDD 的 <a class="id-ref" href="../../../../spec-driven-development/prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>，<a class="id-ref" href="../../../../spec-driven-development/design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 里 document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a> 和 SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>、<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a>，都带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-27</td>
+<td>Flow 的 design 一格：写上接口、数据模型和 schema、接口上的方法名、错误码、API 约定，不写更深的代码细节（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-27</td>
+<td>Flow 的 any 一格：做完的条目留在原处，带着它这一类的标记；定了的问题回答以「已定」开头（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

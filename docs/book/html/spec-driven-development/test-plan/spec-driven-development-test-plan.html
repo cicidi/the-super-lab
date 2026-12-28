@@ -502,6 +502,14 @@
 <p><strong>目标：</strong> 检查 <code>refs</code> 报出这几种问题：一个 <code>REF</code> 编号有两个出处；出处的锚点不是单独一行；正文里的 <code>REF</code> 编号没有链接；链接的锚点和编号对不上；链接到不了出处；引用的编号没有出处；spec 里有链到 skill 文件的链接。skill 的检查报出 skill 文件夹里锚点对不上的链接（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AG">PRD-AG</a>，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）。<strong>输入：</strong> 单元测试里临时建的小文档树，和 <code>neg/</code> 下的三个负例。<strong>通过条件：</strong> 每种问题各报一条；写对的引用、写在代码里的例子、没人引用的出处，不报。</p>
 <p><strong>判定：</strong> <code>python3 -m pytest skills/spec-organize/tests/test_refs.py tests/test_check_skills.py tests/test_sdd_site_render.py tests/test_run_spec_checks_other_repo.py</code>，以及 <code>python3 tools/run_neg_fixtures.py</code>。</p>
 <p>Result: pass 2026-12-27</p>
+<a id="tst-bm--design-的代码细节写到哪一层"></a><h4 id="TST-BM"><a id="tst-bm"></a><a class="id-ref" href="#TST-BM">TST-BM</a> — design 的代码细节写到哪一层</h4>
+<p><strong>目标：</strong> design 的代码细节写到哪一层，这条规则在 spec 和 skill 两边各写了一遍，说法一样（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AH">PRD-AH</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-H">DSGN-H</a> 和 <code>SPEC-STANDARD.md</code> 的第 2 章都写着：可以写的六样，不写的几样，design 里写了的名字改了 design 跟着改，这条规则管哪几种文档，已有定义文件时怎么办。别的 skill 文件引用第 2 章，不再各列一份。旧的判断方法「实现可以改而外部行为不变就不写」在这些文件里找不到。<strong>通过条件：</strong> 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
+<p><strong>判定：</strong> Python（<a href="../../../../../skills/spec-organize/tests/test_tst_bm_design_detail.py"><code>skills/spec-organize/tests/test_tst_bm_design_detail.py</code></a>，不调用模型）。</p>
+<p>Result: pass 2026-12-27</p>
+<a id="tst-bn--做完的留在正文定了的问题带已定"></a><h4 id="TST-BN"><a id="tst-bn"></a><a class="id-ref" href="#TST-BN">TST-BN</a> — 做完的留在正文，定了的问题带「已定」</h4>
+<p><strong>目标：</strong> 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AI">PRD-AI</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a> 和 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节都列着四类条目（任务、用例、未决问题、决定）和各自的标记；两边都不再写 Open Questions 只放还没解决的问题；精简和删减顺序各有一句指向它；spec-write 和 spec-review 的正文各写着一句。另外查 <code>docs/features/</code> 里每一张未决问题表，没有一行是回答了却不带标记的。脚本分不出一行是回答了还是没回答，所以查的是：每一行要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。<strong>通过条件：</strong> 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
+<p><strong>判定：</strong> Python（<a href="../../../../../skills/spec-organize/tests/test_tst_bn_finished_items.py"><code>skills/spec-organize/tests/test_tst_bn_finished_items.py</code></a>，不调用模型）。</p>
+<p>Result: pass 2026-12-27</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ"><a id="tst-aq"></a><a class="id-ref" href="#TST-AQ">TST-AQ</a> — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="../decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AB">PRD-AB</a>）。</p>
 <p><strong>判定：</strong> Python（<code>test_decision_deps.py</code>；反例 <code>decision-deps</code>）。手工：在仓库的一份副本里打开 git 钩子，划掉 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a> 再提交，应当看到 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a> 被点名、提交成功；给 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a> 记一行「依赖复核」再提交，应当没有警告。</p>
@@ -514,7 +522,7 @@
 <li><a class="id-ref" href="#TST-S">TST-S</a>，然后 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 <a class="id-ref" href="#TST-M">TST-M</a>。</li>
 <li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AP">TST-AP</a>、<a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AX">TST-AX</a>、<a class="id-ref" href="#TST-BF">TST-BF</a>、<a class="id-ref" href="#TST-BG">TST-BG</a>、<a class="id-ref" href="#TST-BH">TST-BH</a>、<a class="id-ref" href="#TST-BI">TST-BI</a>。</li>
 <li><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>，然后对 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-E">TST-E</a> 里 spec-write 写出的文档跑 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
-<li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a>。<a class="id-ref" href="#TST-BL">TST-BL</a> 不调用模型，随时可以跑。</li>
+<li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a>。<a class="id-ref" href="#TST-BL">TST-BL</a>、<a class="id-ref" href="#TST-BM">TST-BM</a>、<a class="id-ref" href="#TST-BN">TST-BN</a> 不调用模型，随时可以跑。</li>
 <li><a class="id-ref" href="#TST-Q">TST-Q</a>：mock 执行。</li>
 <li><a class="id-ref" href="#TST-L">TST-L</a>，然后 <a class="id-ref" href="#TST-K">TST-K</a>（报告要带上复核结果）。</li>
 <li><a class="id-ref" href="#TST-J">TST-J</a>（可选）。</li>
@@ -693,7 +701,15 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AG">PRD-AG</a></td>
-<td><a class="id-ref" href="#TST-BL">TST-BL</a>（<code>REF</code> 编号和引用的格式）；<a class="id-ref" href="#TST-BJ">TST-BJ</a>（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话不写数值」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）</td>
+<td><a class="id-ref" href="#TST-BL">TST-BL</a>（<code>REF</code> 编号和引用的格式）；<a class="id-ref" href="#TST-BJ">TST-BJ</a>（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AH">PRD-AH</a></td>
+<td><a class="id-ref" href="#TST-BM">TST-BM</a>（spec 和 skill 两边都写着这条规则）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AI">PRD-AI</a></td>
+<td><a class="id-ref" href="#TST-BN">TST-BN</a>（两边都写着这条规则；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）</td>
 </tr>
 </tbody></table></div>
 <p>document-standard 的 reader PRD：</p>
@@ -1265,6 +1281,21 @@
 <td>0.10.2</td>
 <td>2026-12-27</td>
 <td>Test Assets 里 mock MCP 一行注明 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-O">PRD-O</a>（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-27</td>
+<td>Traceability 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AG">PRD-AG</a> 一行：「不写数值」改成「最多带一个值，而且和出处一样」，仍是 Unverified（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 的「后来的修改」，用户 2026-12-27）</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#TST-BM">TST-BM</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）；Traceability 加 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AH">PRD-AH</a></td>
+</tr>
+<tr>
+<td>0.13.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#TST-BN">TST-BN</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）；Traceability 加 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AI">PRD-AI</a></td>
 </tr>
 </tbody></table></div>
       </div>

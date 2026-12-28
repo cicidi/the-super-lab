@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.65"
+version: "1.0.67"
 last_verified: 2026-12-27
 ---
 
@@ -146,7 +146,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-Q**：书写、命名、检查、更新，以及 PRD-K 到 PRD-O，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出四个例子：盖 shed、北京旅游、数学题、股票。skill 好不好用，只看测试结果。
 
-**PRD-R**：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（ARD-CZ）。
+**PRD-R**：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（ARD-CZ）；design 里写了的名字改了，design 跟着改（[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。
 
 **PRD-S**：design 的 `## Flow` 一节里，流程图就是正文。这一节可以只有图；图里画过的步骤和分支，不用再用文字写一遍（ARD-DI）。
 
@@ -169,6 +169,10 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 **PRD-AF**：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（[ARD-EC](../decision-history/spec-driven-development-decision-history.md#ard-ec)）。
 
 **PRD-AG**：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「引用」（[ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)）。
+
+**PRD-AH**：design 里的代码细节，写到不读代码也能看懂这个设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写，再细的不写。分界见 document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)（[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。
+
+**PRD-AI**：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。任务、用例、未决问题和决定各用已有的标记，写法见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」（[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。
 
 ## Out of Scope
 
@@ -242,3 +246,5 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.7.0 | 2026-12-27 | 新增 PRD-AG：一句话只写一处，别处引用（ARD-EF） |
 | 0.7.1 | 2026-12-27 | PRD-D、PRD-E、PRD-J、PRD-M、PRD-AA、PRD-AD 里「见某条」的编号带上链接；Out of Scope 和 Resources 的「限制」一格不再抄 PRD-F、PRD-C 的内容，并注明 PRD-K、PRD-O、PRD-Q（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.7.2 | 2026-12-27 | PRD-AG 里的编号带上链接或锚点 |
+| 0.8.0 | 2026-12-27 | 新增 PRD-AH：design 的代码细节写到不读代码也能看懂设计为止；PRD-R：design 里写了的名字改了，design 跟着改（ARD-EG） |
+| 0.9.0 | 2026-12-27 | 新增 PRD-AI：做完的事留在正文，带状态标记（ARD-EH） |

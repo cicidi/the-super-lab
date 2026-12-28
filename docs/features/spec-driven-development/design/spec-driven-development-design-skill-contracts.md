@@ -238,7 +238,7 @@ flowchart TD
   fh["文档仍然合规：按 NICE 报告，<br/>不按 MUST"]
   k11{"核实过期：last_verified 比<br/>大约 90 天之前还早吗？"}
   f11["只报告；绝不为了挪时间戳<br/>去改文件"]
-  k12{"实现细节过多：spec 写的是类结构、<br/>私有方法或内部算法，<br/>而不是行为吗？"}
+  k12{"实现细节过多：spec 里的代码细节，比<br/>不读代码也能看懂设计所需要的更深吗<br/>（类结构、私有方法、算法的正文、<br/>整段代码）？"}
   f12["问题：实现细节过多"]
   k13{"引用漂移：spec 引用了一个已经不存在的<br/>API、组件或文件吗？"}
   f13["报告它；不猜替代它的是什么"]
@@ -475,7 +475,7 @@ flowchart TD
   nospec(["结束：spec 不改"])
   ident["找出相关的 spec"]
   review["把它审阅一遍"]
-  int{"预期行为变了吗？"}
+  int{"预期行为变了，或者 design 里<br/>写了的名字变了吗？"}
   upd["更新 spec"]
   code["更新代码"]
   tests["更新测试"]
@@ -483,7 +483,8 @@ flowchart TD
   done(["结束"])
   start --> beh
   beh -->|"行为"| ident
-  beh -->|"只有代码：重构、改名、<br/>内部优化、调整类结构、<br/>迁移框架、换掉<br/>一个实现细节"| nospec
+  beh -->|"改了 design 里写了的名字：<br/>接口、接口上的方法、<br/>字段、错误码"| ident
+  beh -->|"只有代码：重构、改名、<br/>内部优化、调整类结构、<br/>迁移框架、换掉<br/>一个实现细节，改的名字<br/>design 里没写"| nospec
   ident --> review
   review --> int
   int -->|"是"| upd
@@ -548,7 +549,7 @@ flowchart TD
   q{"我要确定的是哪个关注点？"}
   des["读这个 feature 的 design<br/>（系统应该做什么）"]
   api{"有机器可读的契约吗：OpenAPI、protobuf、<br/>GraphQL、JSON Schema、event schema、<br/>AsyncAPI？"}
-  apir["读契约（它的准确形状）；不要在<br/>Markdown spec 里把它再写一遍"]
+  apir["读契约（它的准确形状）；design 只写到<br/>不读代码也能看懂设计为止，<br/>链到契约，不整份抄"]
   noapi["没有契约：应该是什么样读 design，<br/>现在是什么样读代码；两边不一致按<br/>「权威来源之间有冲突」处理"]
   db["读 migration 和 schema 定义<br/>（数据库实际是什么样）"]
   code["读代码<br/>（系统现在做什么）"]
@@ -696,7 +697,7 @@ flowchart TD
   keep3["留下那个备选方案；<br/>删掉其余的 L3 内容"]
   del3["删掉 L3 内容"]
   t5["5. 压缩 L2：留下理由，<br/>去掉叙述"]
-  t6["6. 绝不删 L1"]
+  t6["6. 绝不删 L1，也不删做完的条目<br/>和它的标记"]
   t7{"7. 文档还超过它这个类型的<br/>DSGN-B 硬上限吗？"}
   wrongb["边界划错了"]
   toSplit(["转到：拆分文档"])
@@ -762,17 +763,17 @@ flowchart TD
 
 #### 什么该写进 spec
 
-按 `SPEC-SCOPE.md` 和 `CONTENT-PRIORITY.md` 画成。
+按 `SPEC-STANDARD.md` 的第 2 章、`SPEC-SCOPE.md` 和 `CONTENT-PRIORITY.md` 画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：一段内容可能要写进 spec"])
-  impl{"实现可以变，而外部看得见的行为<br/>不变吗？"}
-  code["它是实现细节：属于代码，<br/>不属于任何内容级别；<br/>spec 不应该改"]
+  impl{"它比不读代码也能看懂设计<br/>所需要的更深吗：类结构、私有方法、<br/>算法的正文、整段代码？"}
+  code["它是实现细节：属于代码，<br/>不属于任何内容级别"]
   home{"同一个事实已经出现在<br/>另一篇文档里吗？"}
   link["不要再写一遍：放一个链接，指向<br/>拥有它的文档（链接算 L4）"]
-  desc["把它写出来：是什么和为什么、契约、<br/>不变量、约束、预期行为、错误语义、<br/>状态转换、对外交互"]
+  desc["把它写出来：是什么和为什么、契约、<br/>不变量、约束、预期行为、错误语义、<br/>状态转换、对外交互；接口、数据模型<br/>和 schema、接口上的方法名、错误码、<br/>API 约定、关键字"]
   done(["结束"])
   start --> impl
   impl -->|"是"| code
@@ -1229,3 +1230,5 @@ flowchart TD
 | 0.2.1 | 2026-12-27 | spec-organize 的流程图：可省的章节不分新旧文档（ARD-EB） |
 | 0.2.2 | 2026-12-27 | Design：脚本用哪一份、在哪里运行改成引用 parent design 的 DSGN-D，契约表里的 DSGN-A 带上链接；Implementation Decisions：「以谁为准」改成引用 Solution 的 [REF-APG](#ref-apg)，PRD-I 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 订正 内容分级：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | spec-organize 的四张流程图跟着 skill 改：代码细节写到不读代码也能看懂设计为止；design 里写了的名字改了，spec 跟着改；有契约文件时 design 不整份抄（ARD-EG） |
+| 0.5.0 | 2026-12-27 | 「精简文档」的流程图第 6 步跟着 skill 改：也不删做完的条目和它的标记（ARD-EH） |

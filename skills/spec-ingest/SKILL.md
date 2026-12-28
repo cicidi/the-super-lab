@@ -88,7 +88,7 @@ The table below names the software types. For a research topic use the research 
 | a requirement: what the system must or must not do (incl. constraints) | prd |
 | a decision with a reason: what was chosen, why, what was rejected ("A, not B") | decision-history |
 | a decision with no reason given | decision-history, reason `UNKNOWN` |
-| behavior or a contract: how the system behaves, what an interface looks like | design |
+| behavior or a contract: how the system behaves, what an interface looks like, a data model or schema, a method name, an error code | design |
 | an implementation step: order of work, what depends on what | impl-plan |
 | a test case: given an input, expect a result | test-plan |
 | an unanswered question | design (Open Questions, QUES) |

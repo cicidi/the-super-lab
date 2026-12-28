@@ -265,7 +265,7 @@ flowchart TD
   fh[&quot;文档仍然合规：按 NICE 报告，&lt;br/&gt;不按 MUST&quot;]
   k11{&quot;核实过期：last_verified 比&lt;br/&gt;大约 90 天之前还早吗？&quot;}
   f11[&quot;只报告；绝不为了挪时间戳&lt;br/&gt;去改文件&quot;]
-  k12{&quot;实现细节过多：spec 写的是类结构、&lt;br/&gt;私有方法或内部算法，&lt;br/&gt;而不是行为吗？&quot;}
+  k12{&quot;实现细节过多：spec 里的代码细节，比&lt;br/&gt;不读代码也能看懂设计所需要的更深吗&lt;br/&gt;（类结构、私有方法、算法的正文、&lt;br/&gt;整段代码）？&quot;}
   f12[&quot;问题：实现细节过多&quot;]
   k13{&quot;引用漂移：spec 引用了一个已经不存在的&lt;br/&gt;API、组件或文件吗？&quot;}
   f13[&quot;报告它；不猜替代它的是什么&quot;]
@@ -482,7 +482,7 @@ flowchart TD
   nospec([&quot;结束：spec 不改&quot;])
   ident[&quot;找出相关的 spec&quot;]
   review[&quot;把它审阅一遍&quot;]
-  int{&quot;预期行为变了吗？&quot;}
+  int{&quot;预期行为变了，或者 design 里&lt;br/&gt;写了的名字变了吗？&quot;}
   upd[&quot;更新 spec&quot;]
   code[&quot;更新代码&quot;]
   tests[&quot;更新测试&quot;]
@@ -490,7 +490,8 @@ flowchart TD
   done([&quot;结束&quot;])
   start --&gt; beh
   beh --&gt;|&quot;行为&quot;| ident
-  beh --&gt;|&quot;只有代码：重构、改名、&lt;br/&gt;内部优化、调整类结构、&lt;br/&gt;迁移框架、换掉&lt;br/&gt;一个实现细节&quot;| nospec
+  beh --&gt;|&quot;改了 design 里写了的名字：&lt;br/&gt;接口、接口上的方法、&lt;br/&gt;字段、错误码&quot;| ident
+  beh --&gt;|&quot;只有代码：重构、改名、&lt;br/&gt;内部优化、调整类结构、&lt;br/&gt;迁移框架、换掉&lt;br/&gt;一个实现细节，改的名字&lt;br/&gt;design 里没写&quot;| nospec
   ident --&gt; review
   review --&gt; int
   int --&gt;|&quot;是&quot;| upd
@@ -545,7 +546,7 @@ flowchart TD
   q{&quot;我要确定的是哪个关注点？&quot;}
   des[&quot;读这个 feature 的 design&lt;br/&gt;（系统应该做什么）&quot;]
   api{&quot;有机器可读的契约吗：OpenAPI、protobuf、&lt;br/&gt;GraphQL、JSON Schema、event schema、&lt;br/&gt;AsyncAPI？&quot;}
-  apir[&quot;读契约（它的准确形状）；不要在&lt;br/&gt;Markdown spec 里把它再写一遍&quot;]
+  apir[&quot;读契约（它的准确形状）；design 只写到&lt;br/&gt;不读代码也能看懂设计为止，&lt;br/&gt;链到契约，不整份抄&quot;]
   noapi[&quot;没有契约：应该是什么样读 design，&lt;br/&gt;现在是什么样读代码；两边不一致按&lt;br/&gt;「权威来源之间有冲突」处理&quot;]
   db[&quot;读 migration 和 schema 定义&lt;br/&gt;（数据库实际是什么样）&quot;]
   code[&quot;读代码&lt;br/&gt;（系统现在做什么）&quot;]
@@ -673,7 +674,7 @@ flowchart TD
   keep3[&quot;留下那个备选方案；&lt;br/&gt;删掉其余的 L3 内容&quot;]
   del3[&quot;删掉 L3 内容&quot;]
   t5[&quot;5. 压缩 L2：留下理由，&lt;br/&gt;去掉叙述&quot;]
-  t6[&quot;6. 绝不删 L1&quot;]
+  t6[&quot;6. 绝不删 L1，也不删做完的条目&lt;br/&gt;和它的标记&quot;]
   t7{&quot;7. 文档还超过它这个类型的&lt;br/&gt;DSGN-B 硬上限吗？&quot;}
   wrongb[&quot;边界划错了&quot;]
   toSplit([&quot;转到：拆分文档&quot;])
@@ -731,15 +732,15 @@ flowchart TD
   partl --&gt; chk
   chk --&gt; done</pre>
 <h5 id="什么该写进-spec">什么该写进 spec</h5>
-<p>按 <a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a> 和 <a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 画成。</p>
+<p>按 <code>SPEC-STANDARD.md</code> 的第 2 章、<a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a> 和 <a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 画成。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：一段内容可能要写进 spec&quot;])
-  impl{&quot;实现可以变，而外部看得见的行为&lt;br/&gt;不变吗？&quot;}
-  code[&quot;它是实现细节：属于代码，&lt;br/&gt;不属于任何内容级别；&lt;br/&gt;spec 不应该改&quot;]
+  impl{&quot;它比不读代码也能看懂设计&lt;br/&gt;所需要的更深吗：类结构、私有方法、&lt;br/&gt;算法的正文、整段代码？&quot;}
+  code[&quot;它是实现细节：属于代码，&lt;br/&gt;不属于任何内容级别&quot;]
   home{&quot;同一个事实已经出现在&lt;br/&gt;另一篇文档里吗？&quot;}
   link[&quot;不要再写一遍：放一个链接，指向&lt;br/&gt;拥有它的文档（链接算 L4）&quot;]
-  desc[&quot;把它写出来：是什么和为什么、契约、&lt;br/&gt;不变量、约束、预期行为、错误语义、&lt;br/&gt;状态转换、对外交互&quot;]
+  desc[&quot;把它写出来：是什么和为什么、契约、&lt;br/&gt;不变量、约束、预期行为、错误语义、&lt;br/&gt;状态转换、对外交互；接口、数据模型&lt;br/&gt;和 schema、接口上的方法名、错误码、&lt;br/&gt;API 约定、关键字&quot;]
   done([&quot;结束&quot;])
   start --&gt; impl
   impl --&gt;|&quot;是&quot;| code
@@ -1276,6 +1277,16 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>订正 内容分级：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>spec-organize 的四张流程图跟着 skill 改：代码细节写到不读代码也能看懂设计为止；design 里写了的名字改了，spec 跟着改；有契约文件时 design 不整份抄（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>「精简文档」的流程图第 6 步跟着 skill 改：也不删做完的条目和它的标记（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

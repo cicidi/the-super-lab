@@ -44,6 +44,7 @@ spec 还含糊或决定还没做完时先用 wayfinder 或 research 的访谈方
 
 **DSGN-B 动手前先分类。** 先判断这次改动是行为改动还是只改实现（PRD-F）。
 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。
+例外：改的是 design 里写了的名字时，design 跟着改（SDD document-standard 的 [DSGN-H](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)，ARD-EG）。
 SKILL.md 按 skill 名和文件名指向 spec-organize 的 `CONTENT-PRIORITY.md` 和 `AUTHORITY-BY-CONCERN.md`，不写路径，因为两个 skill 不在一个 plugin 里（commit 18ba336，QUES-A）。
 要改 spec 时，用 `/spec-write` 去改。
 
@@ -259,7 +260,9 @@ flowchart TD
   start(["开始：动 spec 之前"])
   classify["给这次改动分类：spec-organize 这个 skill 的<br/>CONTENT-PRIORITY.md 和 AUTHORITY-BY-CONCERN.md<br/>规定了行为改动和只改实现的区别；<br/>加载那个 skill 来找到它的文件夹"]
   outside{"这项工作改了外面的人能看到的行为、<br/>一个决策、一个任务<br/>或一个测试吗？"}
-  none(["结束：不改 spec（重构、改名、<br/>内部优化，或者<br/>框架迁移）"])
+  named{"改的是 design 里写了的名字吗：<br/>接口、接口上的方法、字段、错误码？"}
+  rename[["在同一个 PR 里用 spec-write<br/>改 design 里写它的地方"]]
+  none(["结束：不改 spec（重构、内部优化、<br/>框架迁移，或者改的名字<br/>design 里没写）"])
   write[["在同一个 PR 里用 spec-write 把三份<br/>都更新：design、impl-plan 和 test-plan"]]
   design["design：现在的行为是什么样"]
   impl["impl-plan：做这件事的任务"]
@@ -271,7 +274,10 @@ flowchart TD
   done(["结束：spec 和代码一起交付"])
   start --> classify
   classify --> outside
-  outside -->|"否"| none
+  outside -->|"否"| named
+  named -->|"否"| none
+  named -->|"是"| rename
+  rename --> done
   outside -->|"是"| write
   write --> design
   design --> impl
@@ -411,3 +417,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.3.1 | 2026-12-27 | Implementation Decisions 和回退两处：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.2 | 2026-12-27 | DSGN-H 的流水线顺序、DSGN-J 的交接时机不再抄，改成引用 wayfinder 的 DSGN-L 和 SDD 的 PIPE-H-L；Implementation Decisions 注明 DSGN-C、DSGN-E、DSGN-B；Testing Decisions 的 DSGN-J-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.4.0 | 2026-12-27 | 订正 DSGN-H、Alternatives Considered、DSGN-A：说法和出处、现在的实现对齐 |
+| 0.5.0 | 2026-12-27 | DSGN-B 和 Flow：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |

@@ -682,10 +682,10 @@ skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Pha
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 脚本路径改成 `scripts/` 吗？ | 已改为 hvg 的 `scripts/`（ARD-O） | cicidi | no |
-| QUES-B | 项目文件写在哪个仓库？ | video-gen-initiative 的 `projects/<name>/`（ARD-O） | cicidi | no |
+| QUES-A | 脚本路径改成 `scripts/` 吗？ | 已定：已改为 hvg 的 `scripts/`（ARD-O） | cicidi | no |
+| QUES-B | 项目文件写在哪个仓库？ | 已定：video-gen-initiative 的 `projects/<name>/`（ARD-O） | cicidi | no |
 | QUES-C | 要不要恢复"问是否要模板"（PRD-N）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不恢复，和 v3 现状一致；用户自己带模板来时照用。PRD-N 已注明，skill 没有改 | cicidi | no |
-| QUES-D | Phase 1 遇到音频，要不要调 transcribe-audio？ | 要调用，已照搬 hvg ca6bb23 的分流（ARD-P） | cicidi | no |
+| QUES-D | Phase 1 遇到音频，要不要调 transcribe-audio？ | 已定：要调用，已照搬 hvg ca6bb23 的分流（ARD-P） | cicidi | no |
 | QUES-E | 听众 agent 用什么工具"看"视频、"听"音频（PRD-I）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：用 ffmpeg 每 2 秒抽一帧来看，声音交给 transcribe-audio 转成文字；观后感写明这个限制。`SKILL.md` Phase 6 和 DSGN-G 已改 | cicidi | no |
 | QUES-F | hvg 和 `personal-skills/` 两份，哪份是正本？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：`personal-skills/` 这份是正本，改动只在这里做；hvg 那份没有动，要不要换新由用户决定 | cicidi | no |
 | QUES-G | hvg 脚本按 `<hvg>/projects/` 拼路径，怎么接到 video-gen-initiative？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：用一个运行文件夹：复制 hvg 的脚本目录，链接 `projects` 和 `.env`，两个仓库都不改；第一次建之前仍先问用户（ARD-O）。必须复制，因为 `concat.sh` 会解开软链接。2026-12-25 用假项目跑通 `concat.sh` 和 `extract_frame.py`；要付费的生成脚本只试了 `--help` | cicidi | no |
@@ -714,3 +714,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 0.2.2 | 2026-12-27 | 开头更正：与 hvg 的版本只在加入时相同，现在已经不同，和 DSGN-J 一致 |
 | 0.2.3 | 2026-12-27 | Drawbacks 里两句注明出处 DSGN-I、DSGN-G（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | 订正 Solution：说法和出处、现在的实现对齐 |
+| 0.3.1 | 2026-12-27 | Open Questions：QUES-A、QUES-B、QUES-D 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |

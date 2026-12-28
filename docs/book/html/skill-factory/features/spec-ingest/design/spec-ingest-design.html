@@ -65,7 +65,7 @@
 <td>ARD-</td>
 </tr>
 <tr>
-<td>行为或约定：系统怎么表现、接口长什么样</td>
+<td>行为或约定：系统怎么表现、接口长什么样、数据模型、方法名、错误码</td>
 <td>design</td>
 <td>DSGN-</td>
 </tr>
@@ -185,7 +185,7 @@ flowchart TD
   what --&gt;|&quot;一条需求：系统必须做或不能做&lt;br/&gt;什么，包括约束&quot;| prd
   what --&gt;|&quot;一个带理由的决定：选了什么、&lt;br/&gt;为什么、否决了什么&quot;| dh
   what --&gt;|&quot;一个没有给出&lt;br/&gt;理由的决定&quot;| dhU
-  what --&gt;|&quot;行为或契约：系统怎么表现，&lt;br/&gt;接口是什么样子&quot;| design
+  what --&gt;|&quot;行为或契约：系统怎么表现，&lt;br/&gt;接口是什么样子，数据模型、&lt;br/&gt;方法名、错误码&quot;| design
   what --&gt;|&quot;一个实现步骤：工作的顺序，&lt;br/&gt;谁依赖谁&quot;| impl
   what --&gt;|&quot;一个测试用例：给定一个输入，&lt;br/&gt;预期一个结果&quot;| test
   what --&gt;|&quot;一个没有答案的问题&quot;| designQ
@@ -452,6 +452,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>订正 Risks and Mitigations：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>分类表和 Flow 的「行为或约定」一行：数据模型、方法名、错误码也归 design（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

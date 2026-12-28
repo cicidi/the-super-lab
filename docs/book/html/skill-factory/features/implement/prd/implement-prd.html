@@ -50,7 +50,7 @@
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 沿用原版正文。</strong> 用户说接口没有替换时&quot;就用matt 的ksill&quot;（d8d2da7f，17:27）。 12c7dce 导入的正文只有五句：按 spec 或 ticket 实现，用 /tdd，跑类型检查和测试，用 /code-review 审查，提交。 这五句是原作者的做法，用户没有逐条提出过。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 用户自己的替代是 auto-tdd。</strong> 用户要求 wayfinder 用到的 skill 都是接口，&quot;我自己要能提供impl 替代&quot;（d8d2da7f，17:22）。 对 implement，用户说&quot;implement 我的替代是auto-tdd&quot;（同一会话 18:37）。 两分钟后，commit 43cb1ef 把 wayfinder 流水线的 build 一步写成 auto-tdd。 2026-11-24 起，implement 保留，TDD 一步转调 auto-tdd，见 design 的 <a class="id-ref" href="../design/implement-design.html#DSGN-C">DSGN-C</a> 和 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 交付前所有代码都要审查。</strong> 用户原话：&quot;每次delivery 以前，所有的代码都需要review 以下&quot;（d8d2da7f，17:27 第 7 条）。 代码审查用 ai-coworker 自己的 code review；&quot;如果没有实现， code review 用claude 自带的&quot;（同一条）。 2026-11-24 起，SKILL.md 先用 <code>/matt-code-review</code>，没装再用通用的 <code>/code-review</code>（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）。</p>
-<p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 先判断改动类型，再决定改不改 spec。</strong> 行为改动指外部能看到的行为变了；实现改动指重构、改名、内部优化、换框架。 行为改动要改 spec，实现改动不用（commit f67df5b，2026-09-25）。 这一节加在会话 631b8662 里：用户用&quot;skill edit doc-organize&quot;贴入一份长文（2026-09-25 08:58）。贴入原文没有保留，用户原话属于 UNKNOWN。</p>
+<p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 先判断改动类型，再决定改不改 spec。</strong> 行为改动指外部能看到的行为变了；实现改动指重构、改名、内部优化、换框架。 行为改动要改 spec，实现改动不用（commit f67df5b，2026-09-25）。 2026-12-27 起有一个例外：改的是 design 里写了的名字时，design 跟着改（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>，ARD-EG）。 这一节加在会话 631b8662 里：用户用&quot;skill edit doc-organize&quot;贴入一份长文（2026-09-25 08:58）。贴入原文没有保留，用户原话属于 UNKNOWN。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 代码和 spec 冲突时，先报告再问。</strong> 不悄悄改任何一边；先列出两边的证据，再问用户（commit f67df5b）。 出处同 <a class="id-ref" href="#PRD-F">PRD-F</a>，用户原话属于 UNKNOWN。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> ticket 的状态跟着工作走。</strong> 开工前认领 ticket，做完标成完成，提前停下时留下交接，让下一个会话能从 tracker 看出做到了哪里（commit f1ceaf5、4d23576）。 用户原话属于 UNKNOWN：f1ceaf5 的提交说明只留了一个会话链接，要问 cicidi 当时是怎么提的。设计见 <a class="id-ref" href="../design/implement-design.html#DSGN-J">DSGN-J</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -92,6 +92,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#PRD-F">PRD-F</a> 加一个例外：改的是 design 里写了的名字时，design 跟着改（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

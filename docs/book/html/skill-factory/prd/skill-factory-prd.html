@@ -139,7 +139,7 @@
 <p><strong><a class="id-ref" href="#PRD-T">PRD-T</a> 自己造自己。</strong> 创建、修改、导入 skill 的流程，本身也是工厂里的 skill。</p>
 <p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 收进常用的本地 skill。</strong> 用户点名要收哪个只在本机的 skill，就把它收进 <code>personal-skills/</code>；不按调用次数自动收（<a href="../decision-history/skill-factory-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> 名字带出处。</strong> 在支持的工具里，skill 的名字前面带着它所属的包名，让人看得出它是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。</p>
-<p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 装成插件后仍找得到文件。</strong> 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。 skill 引用自己文件夹以外的文件时，从插件的根目录写起（<code>${CLAUDE_PLUGIN_ROOT}/…</code>），不用 <code>../</code> 这样的相对路径。</p>
+<p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 装成插件后仍找得到文件。</strong> 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。 skill 引用自己文件夹以外的文件时，从插件的根目录写起（<code>${CLAUDE_PLUGIN_ROOT}/…</code>），不用 <code>../</code> 这样的相对路径。 写 skill 的规矩 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署，在 <code>the-super-lab</code> 包的根目录。所有 skill 共用的规则只写在它里面，skill 引用它（<a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>）。</p>
 <p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 每个分支都写明怎么走。</strong> skill 里每个判断的每个分支，都要写明接下来做什么。 画流程图时如果发现有分支没写明，先在图里标「没有写」，不猜；等规则补进 skill 以后，图里就不再留这个标记（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-K">QUES-K</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
@@ -315,6 +315,11 @@
 <td>0.5.0</td>
 <td>2026-12-27</td>
 <td>订正 Goals and Success Metrics：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#PRD-W">PRD-W</a>：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署，共用的规则只写在它里面（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

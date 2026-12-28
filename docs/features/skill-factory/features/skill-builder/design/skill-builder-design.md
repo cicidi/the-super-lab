@@ -32,6 +32,7 @@ last_verified: 2026-12-25
 
 格式规则不写在本 skill 里，统一引用仓库根目录的 `CONVENTIONS.md`（PRD-C）。
 这样规则只有一个出处，改规则时不用同时改多个 skill。
+skill 怎么引用也写在那里（Citing 一节）。`CONVENTIONS.md` 随 `the-super-lab` 包一起部署；本 skill 在检出（仓库在本机的一份工作目录）里做事（DSGN-E），读检出里的那一份（skill-factory 的 [ARD-R](../../../decision-history/skill-factory-decision-history.md#ard-r)）。
 
 ## Design
 
@@ -40,12 +41,13 @@ last_verified: 2026-12-25
 然后先起草 spec：按 spec-write 的规则，起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），design 的 Flow 一节按 `CONVENTIONS.md` 写（PRD-J）。
 如果这个 skill 属于一个共用一套 spec 的 feature，就把它那一部分连同 Flow 起草进那套 spec 的 design。
 SKILL.md 照 spec、按 `CONVENTIONS.md` 起草，并用一行 `Spec:` 写明 spec 在哪。
+几个文件都要用的规则只写一处，别处引用它（`CONVENTIONS.md` 的 Citing 一节）。
 spec 和 SKILL.md 的草稿一起给用户审阅。批准后才写文件：先存 spec，再存 `skills/<name>/SKILL.md`；没批准，两样都不存（PRD-G、PRD-H）。
 
 **DSGN-B edit。** 先读现有 SKILL.md 和它 `Spec:` 一行指的 spec。没有这一行，就到 `docs/features/` 下找；找不到，先起草一份（同 DSGN-A）。再问清改什么。
 先起草 spec 的改动：改 design；步骤、条件或分支变了，Flow 一节的图也要改（PRD-J）。只改措辞、不改行为时不用改 spec。
 再照 spec 起草 SKILL.md 的改动，缺 `Spec:` 一行就补上。然后展示 spec 和 SKILL.md 的 diff，用户确认后才保存这两样，不确认就都不保存（PRD-D、PRD-H）。报告里说明 spec 改了什么。
-改动必须守住三条：没有 TBD/TODO；正文不用装饰性 emoji；
+改动必须守住四条：没有 TBD/TODO；正文不用装饰性 emoji；一条规则只写一处，别处引用它（`CONVENTIONS.md` 的 Citing 一节）；
 description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use when" 开头且不超过 1024 字符；其余写法见 skill-factory 的 [DSGN-I](../../../design/skill-factory-design-why-and-anatomy.md)。
 
 **DSGN-C import。** 先看原仓库有没有许可证，没有就停下来告诉用户，什么都不存。
@@ -140,11 +142,11 @@ flowchart TD
   start(["开始：create NAME"])
   c1[/"1. 问 skill 的名字<br/>（kebab-case，动词-对象）"/]
   c2["2. 找类似的 skill<br/>（本地、GitHub、网上）"]
-  c3["3. 读 CONVENTIONS.md"]
+  c3["3. 读 CONVENTIONS.md<br/>（frontmatter、正文各节、引用）"]
   shared{"4. 这个 skill 属于一个<br/>共用一套 spec 的 feature 吗？"}
   c4a[["按 spec-write 的规则先起草 spec：<br/>prd、design 和 decision-history，<br/>design 的 Flow 一节按 CONVENTIONS.md 写；<br/>先不写文件"]]
   c4b[["按 spec-write 的规则，把它那一部分<br/>连同 Flow 起草进那套<br/>共用 spec 的 design；先不写文件"]]
-  c5["5. 照 spec 起草 SKILL.md<br/>（frontmatter、正文各节、Spec: 一行）"]
+  c5["5. 照 spec 起草 SKILL.md<br/>（frontmatter、正文各节、Spec: 一行；<br/>几个文件都要用的规则只写一处，别处引用）"]
   c6[/"6. 把 spec 和 SKILL.md 的草稿<br/>给用户审阅"/]
   ok{"用户批准了吗？"}
   c7["7. 先保存 spec，<br/>再保存 skills/NAME/SKILL.md"]
@@ -189,7 +191,7 @@ flowchart TD
   e3[["按 spec-write 的规则，<br/>先起草 spec design 的改动"]]
   flowch{"步骤、条件或分支变了吗？"}
   e3b[["同时起草 Flow 一节的图的改动"]]
-  e4["4. 起草 SKILL.md 的同样改动，<br/>缺 Spec: 一行就补上；守住：<br/>没有 TBD 或 TODO，正文不用 emoji，<br/>description 不超过 1024 字符<br/>并以 Use when 开头"]
+  e4["4. 起草 SKILL.md 的同样改动，<br/>缺 Spec: 一行就补上；守住：<br/>没有 TBD 或 TODO，正文不用 emoji，<br/>description 不超过 1024 字符<br/>并以 Use when 开头，<br/>一条规则只写一处、别处引用"]
   e5[/"5. 展示 spec 和 SKILL.md 的 diff，<br/>请用户确认"/]
   ok{"用户确认了吗？"}
   save["保存 spec 和 SKILL.md"]
@@ -469,3 +471,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.4.4 | 2026-12-27 | DSGN-C 里 skill-factory 的 DSGN-BH 带上链接（SDD 的 ARD-EF） |
 | 0.5.0 | 2026-12-27 | DSGN-B：描述的其余写法引用 skill-factory 的 DSGN-I |
 | 0.6.0 | 2026-12-27 | 订正 Testing Decisions：说法和出处、现在的实现对齐 |
+| 0.7.0 | 2026-12-27 | Implementation Decisions、DSGN-A、DSGN-B 和 create、edit 的图：起草和修改都守住 `CONVENTIONS.md` 的 Citing 一节（skill-factory 的 ARD-R） |

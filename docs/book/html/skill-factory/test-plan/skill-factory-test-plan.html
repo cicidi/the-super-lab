@@ -55,7 +55,7 @@
 <td>检查脚本自己查得出坏例子</td>
 <td><code>python3 -m pytest -q tests/test_check_skills.py</code></td>
 <td>全部通过</td>
-<td>通过 2026-12-27，21 个</td>
+<td>通过 2026-12-27，28 个</td>
 </tr>
 <tr>
 <td id="TST-C"><a id="tst-c"></a><a class="id-ref" href="#TST-C">TST-C</a></td>
@@ -104,7 +104,7 @@
 <td>装好的副本和源文件内容一致</td>
 <td>更新以后，在 <code>~/.coworker/src/the-super-lab</code>（和装上的版本同一提交的干净克隆）里跑下面的脚本四</td>
 <td>没有输出</td>
-<td>通过 2026-12-25（用户的机器，提交 <code>36cdd05</code>）</td>
+<td>未跑：脚本四 2026-12-27 加了比 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的一行；上一次通过是 2026-12-25（用户的机器，提交 <code>36cdd05</code>）</td>
 </tr>
 <tr>
 <td id="TST-R"><a id="tst-r"></a><a class="id-ref" href="#TST-R">TST-R</a></td>
@@ -134,6 +134,13 @@
 <td>全部通过</td>
 <td>通过 2026-12-27，19 个</td>
 </tr>
+<tr>
+<td id="TST-AE"><a id="tst-ae"></a><a class="id-ref" href="#TST-AE">TST-AE</a></td>
+<td><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 会随 <code>the-super-lab</code> 包部署：它在 git 里、没有被忽略、有 Citing 一节；<code>skills/</code> 下的 skill 写的路径找得到它，个人包写了会被查出来</td>
+<td><code>python3 -m pytest -q tests/test_check_skills.py -k conventions</code></td>
+<td>全部通过</td>
+<td>通过 2026-12-27，3 个</td>
+</tr>
 </tbody></table></div>
 <p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
@@ -160,7 +167,8 @@ E</code></pre>
 <pre><code>C=~/.claude/plugins/cache/walter-worker
 diff -rq -x .in_use -x __pycache__ skills &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)skills&quot;
 diff -rq -x .in_use -x __pycache__ import-skills &quot;$(ls -d &quot;$C&quot;/mattpocock-skills/*/ | tail -1)&quot;
-diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/the-super-lab-personal/*/ | tail -1)&quot;</code></pre>
+diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/the-super-lab-personal/*/ | tail -1)&quot;
+diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)CONVENTIONS.md&quot;</code></pre>
 <p>脚本五（在 2026-12-25 的旧提交 <code>bba875c0</code> 上，它找得到这种标记）：</p>
 <pre><code>git grep -nE &#x27;（没有写）&quot;\||SKILL\.md 没有写&quot;\]&#x27; -- &#x27;docs/features/**/*design*.md&#x27;</code></pre>
 <h4 id="要人看的场景">要人看的场景</h4>
@@ -414,7 +422,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a></td>
-<td><a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a></td>
+<td><a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>；装好的副本：<a class="id-ref" href="#TST-I">TST-I</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a></td>
@@ -533,6 +541,11 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>0.5.0</td>
 <td>2026-12-27</td>
 <td>订正 能自动跑的：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#TST-AE">TST-AE</a>：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 在 git 里、有 Citing 一节、路径找得到；脚本四也比 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，<a class="id-ref" href="#TST-I">TST-I</a> 改回未跑；追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 一行；重跑 <a class="id-ref" href="#TST-B">TST-B</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

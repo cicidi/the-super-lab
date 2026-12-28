@@ -409,7 +409,7 @@
 <p><strong>Status:</strong> done 2026-12-27 (4b60d73a)</p>
 <p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ed">ARD-ED</a> 改 <code>SPEC-STANDARD.md</code>、spec-write 和 spec-review，并加两个审查案例。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-Y">IMPL-Y</a></p>
-<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BH">IMPL-BH</a>、<a class="id-ref" href="#IMPL-BI">IMPL-BI</a></p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BH">IMPL-BH</a>、<a class="id-ref" href="#IMPL-BI">IMPL-BI</a>、<a class="id-ref" href="#IMPL-BL">IMPL-BL</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a> 和 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BK">TST-BK</a> 通过；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（<a class="id-ref" href="#IMPL-R">IMPL-R</a> 的步骤）。</p>
 <a id="impl-bh--流程图都画全"></a><h3 id="IMPL-BH"><a id="impl-bh"></a><a class="id-ref" href="#IMPL-BH">IMPL-BH</a> — 流程图都画全</h3>
 <p><strong>Status:</strong> done 2026-12-27 (PR #70)</p>
@@ -421,7 +421,7 @@
 <p><strong>Status:</strong> done 2026-12-27 (PR #102)</p>
 <p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>：<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review 写上引用的规则；新增检查 <code>refs</code>，查 <code>REF</code> 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 <code>REF</code>；skill 的检查也查链接里的锚点；<span class="lvl lvl--must">MUST</span> 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 <a href="#impl-bj--已有的重复改成引用">IMPL-BJ</a>。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BG">IMPL-BG</a></p>
-<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a></p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a>、<a class="id-ref" href="#IMPL-BK">IMPL-BK</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BL">TST-BL</a> 通过；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a> 重跑，仍然找到，改法是引用。</p>
 <a id="impl-bj--已有的重复改成引用"></a><h3 id="IMPL-BJ"><a id="impl-bj"></a><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> — 已有的重复改成引用</h3>
 <p><strong>Status:</strong> in progress</p>
@@ -429,14 +429,26 @@
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BI">IMPL-BI</a></p>
 <p><strong>Blocks:</strong> none</p>
 <p class="impl-verify"><strong>Verify:</strong> 清单的每一行都改了，或者标明是允许的重复；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；每个 PR 的说明里写着：对照这个 PR 的改动，没有一条规则只剩编号而出处里找不到；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-X">TST-X</a> 的 <span class="lvl lvl--must">MUST</span> 句数减少的那几篇，在 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 的附录里点名。</p>
+<a id="impl-bk--design-的代码细节写到哪一层"></a><h3 id="IMPL-BK"><a id="impl-bk"></a><a class="id-ref" href="#IMPL-BK">IMPL-BK</a> — design 的代码细节写到哪一层</h3>
+<p><strong>Status:</strong> in progress</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>：document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-H">DSGN-H</a> 写上新的分界；skill 一侧写在 <code>SPEC-STANDARD.md</code> 的第 2 章，<a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a>、<a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>、<a href="../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>，和 spec-write、spec-review、spec-organize、spec-ingest、implement 的正文跟着改，能引用的引用第 2 章；skill 契约和各 skill 的 design 里照这些文件画的流程图跟着改。已有文档里比这一层更深的细节，这个任务不删也不改写。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BI">IMPL-BI</a></p>
+<p><strong>Blocks:</strong> none</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BM">TST-BM</a> 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现。</p>
+<a id="impl-bl--做完的留在正文带状态标记"></a><h3 id="IMPL-BL"><a id="impl-bl"></a><a class="id-ref" href="#IMPL-BL">IMPL-BL</a> — 做完的留在正文，带状态标记</h3>
+<p><strong>Status:</strong> in progress</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>：document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a> 写上「做完的留在正文」；skill 一侧写在 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节，<a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 引用它，spec-write 和 spec-review 的正文各写一句；<span class="lvl lvl--must">MUST</span> 清单加这一条；skill-factory 里回答已经给出、却不以「已定」开头的 12 行问题补上标记。任务和用例里面的记录不删；以前删掉的行不补回来。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BG">IMPL-BG</a></p>
+<p><strong>Blocks:</strong> none</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BN">TST-BN</a> 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现。</p>
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做：</p>
 <ol>
 <li><a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-U">IMPL-U</a>、<a class="id-ref" href="#IMPL-X">IMPL-X</a>、<a class="id-ref" href="#IMPL-AC">IMPL-AC</a>、<a class="id-ref" href="#IMPL-AD">IMPL-AD</a>、<a class="id-ref" href="#IMPL-AE">IMPL-AE</a>、<a class="id-ref" href="#IMPL-AF">IMPL-AF</a>、<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>、<a class="id-ref" href="#IMPL-AH">IMPL-AH</a>、<a class="id-ref" href="#IMPL-AI">IMPL-AI</a>、<a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a>、<a class="id-ref" href="#IMPL-AK">IMPL-AK</a>、<a class="id-ref" href="#IMPL-AL">IMPL-AL</a>、<a class="id-ref" href="#IMPL-AM">IMPL-AM</a>、<a class="id-ref" href="#IMPL-AO">IMPL-AO</a>、<a class="id-ref" href="#IMPL-AP">IMPL-AP</a>、<a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a>、<a class="id-ref" href="#IMPL-AR">IMPL-AR</a>、<a class="id-ref" href="#IMPL-AT">IMPL-AT</a>、<a class="id-ref" href="#IMPL-AU">IMPL-AU</a>、<a class="id-ref" href="#IMPL-AV">IMPL-AV</a>、<a class="id-ref" href="#IMPL-BA">IMPL-BA</a>、<a class="id-ref" href="#IMPL-BB">IMPL-BB</a>、<a class="id-ref" href="#IMPL-BC">IMPL-BC</a>（互不依赖，可以同时做）</li>
 <li><a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BF">IMPL-BF</a>（都等 <a class="id-ref" href="#IMPL-BC">IMPL-BC</a>）；<a class="id-ref" href="#IMPL-C">IMPL-C</a>；<a class="id-ref" href="#IMPL-AS">IMPL-AS</a>（它等 <a class="id-ref" href="#IMPL-AR">IMPL-AR</a>）；<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>（它等 <a class="id-ref" href="#IMPL-X">IMPL-X</a>）；<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>（它等 <a class="id-ref" href="#IMPL-D">IMPL-D</a>）；<a class="id-ref" href="#IMPL-AN">IMPL-AN</a>（它等 <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>）</li>
 <li><a class="id-ref" href="#IMPL-N">IMPL-N</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-M">IMPL-M</a>、<a class="id-ref" href="#IMPL-R">IMPL-R</a>、<a class="id-ref" href="#IMPL-BE">IMPL-BE</a>（等 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a>）、<a class="id-ref" href="#IMPL-BG">IMPL-BG</a>（等 <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>）</li>
-<li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-BH">IMPL-BH</a>（等 <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BG">IMPL-BG</a>）、<a class="id-ref" href="#IMPL-BI">IMPL-BI</a>（等 <a class="id-ref" href="#IMPL-BG">IMPL-BG</a>）</li>
-<li><a class="id-ref" href="#IMPL-Q">IMPL-Q</a>；<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>（等 <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>）；<a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a>（等 <a class="id-ref" href="#IMPL-BI">IMPL-BI</a>）</li>
+<li><a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-W">IMPL-W</a>（都等 <a class="id-ref" href="#IMPL-N">IMPL-N</a>）、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>（等 <a class="id-ref" href="#IMPL-F">IMPL-F</a>）、<a class="id-ref" href="#IMPL-T">IMPL-T</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-V">IMPL-V</a>（等 <a class="id-ref" href="#IMPL-H">IMPL-H</a>）、<a class="id-ref" href="#IMPL-Z">IMPL-Z</a>（等 <a class="id-ref" href="#IMPL-M">IMPL-M</a>）、<a class="id-ref" href="#IMPL-BH">IMPL-BH</a>（等 <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BG">IMPL-BG</a>）、<a class="id-ref" href="#IMPL-BI">IMPL-BI</a>（等 <a class="id-ref" href="#IMPL-BG">IMPL-BG</a>）、<a class="id-ref" href="#IMPL-BL">IMPL-BL</a>（等 <a class="id-ref" href="#IMPL-BG">IMPL-BG</a>）</li>
+<li><a class="id-ref" href="#IMPL-Q">IMPL-Q</a>；<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>（等 <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>）；<a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a>、<a class="id-ref" href="#IMPL-BK">IMPL-BK</a>（都等 <a class="id-ref" href="#IMPL-BI">IMPL-BI</a>）</li>
 <li><a class="id-ref" href="#IMPL-E">IMPL-E</a>（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）</li>
 <li><a class="id-ref" href="#IMPL-I">IMPL-I</a></li>
 </ol>
@@ -831,6 +843,16 @@
 <td>0.7.1</td>
 <td>2026-12-27</td>
 <td>Global Constraints 的「评测」和 <a class="id-ref" href="#IMPL-F">IMPL-F</a>、J、Q、U、X、AB、AN、AP 里抄的规则去掉，改成引用 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CK">ARD-CK</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a>、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-O">PRD-O</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>、document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design-spec-reader-html.html#DSGN-N-I">DSGN-N-I</a> 和 pipeline design 的 PIPE-H-H；任务里「按」「见」「实现」后面代替规则的编号带上链接（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#IMPL-BK">IMPL-BK</a>：design 的代码细节写到哪一层（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）；<a class="id-ref" href="#IMPL-BI">IMPL-BI</a> 的 Blocks 加上它</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#IMPL-BL">IMPL-BL</a>：做完的留在正文，带状态标记（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）；<a class="id-ref" href="#IMPL-BG">IMPL-BG</a> 的 Blocks 加上它</td>
 </tr>
 </tbody></table></div>
       </div>

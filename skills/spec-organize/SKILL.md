@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.65"
+  spec_bundle_version: "1.0.67"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "fb398e8e"
+  spec_git_sha: "ac23a867"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.65` · built 2026-12-27 · git `fb398e8e`
+> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -54,12 +54,15 @@ Sync on change of behavior, not on change of code:
 
 ```
 Behavior changed -> identify the relevant spec -> review it ->
-update it if intended behavior changed -> update code -> update tests -> verify
+update it if intended behavior or a name the design states changed -> update code -> update tests -> verify
 ```
 
 Refactoring, renaming, internal optimization, class restructuring, framework
 migration, and swapping an implementation detail do not change the spec. Update
 the spec because intended behavior changed, not merely because code changed.
+One exception: when the thing renamed or changed is a name the design states (an
+interface, a method on it, a field, an error code), the design changes in the same
+PR ([SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it)).
 
 ## Reference Files
 
@@ -166,7 +169,7 @@ renamed.
 `prd` carries product intent. `design` carries technical intent.
 `Implementation Decisions` records architecture-level choices and their
 rationale — not class structure, private methods, or internal algorithms. See
-`SPEC-SCOPE.md`.
+Chapter 2 of [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it).
 
 On `design`, what `Alternatives Considered`, `Drawbacks`, `Risks and
 Mitigations`, `Open Questions` and `Reversibility` each hold: see the last
@@ -324,8 +327,11 @@ rest.
    - **`docs/adr/`** — legacy layout; fold into the feature's `decision-history`
    - **Stale verification** — `last_verified` older than roughly 90 days; report
      only, never edit a file to move a timestamp
-   - **Excessive implementation detail** — a spec describing class structure,
-     private methods, or internal algorithms rather than behavior
+   - **Excessive implementation detail** — a spec holding code detail deeper than
+     Chapter 2 of [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it)
+     allows (class structure, private methods, the body of an algorithm, code
+     listings); an interface, a data model, a method name on an interface, an error
+     code or an API contract is not a finding
    - **Reference drift** — a spec citing an API, component, or file that no
      longer exists; report it, do not guess the replacement
    - **Oversized document** — a document over its DSGN-B hard cap (SPEC-STANDARD

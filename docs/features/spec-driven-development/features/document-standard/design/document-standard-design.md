@@ -239,7 +239,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 | Alternatives Considered | 考虑过但放弃的方案，以及放弃的原因 |
 | Drawbacks | 选定的方案本身有什么缺点 |
 | Risks and Mitigations | 用起来可能出什么问题，怎么应对。和 Drawbacks 分开写 |
-| Open Questions | 还没解决的问题，每个都有负责人 |
+| Open Questions | 本 feature 的问题，每个都有负责人；定了的也留在表里，见下面的「做完的留在正文」 |
 | Reversibility | 怎么撤回、怎么回到原来的状态（对应 KEP 的升级降级） |
 | Acceptance Criteria | 做到什么程度算完成（对应 KEP 的 Graduation Criteria） |
 | Resources Needed | 需要哪些资源（对应 KEP 的 Infrastructure Needed） |
@@ -257,6 +257,19 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 **未决问题清单（MUST）。** 每个 feature 只有一份未决问题清单，放在入口 design `<f>-design.md` 的 `## Open Questions` 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 `QUES-` 加字母，写明问题、目前答案、负责人，以及是否阻塞（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)、[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（[ARD-BC](../../../decision-history/spec-driven-development-decision-history.md#ard-bc)）。
 
 这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有 `Blocking` 写 `yes` 的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 [PRD-T](../../../prd/spec-driven-development-prd.md)，[ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)，由 `open_questions` 检查）。
+
+**做完的留在正文（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AI（[ARD-EH](../../../decision-history/spec-driven-development-decision-history.md#ard-eh)）。一个条目做完了、定了或者决定不做了，它留在原处，后面的状态标记说明它已经完成，读的人看到标记就可以跳过。它不因为做完了就被删掉或搬走。条目是当初要做或要定的一件事，一共四类。每一类用它已有的标记，不另造一套：
+
+| 条目 | 做完以后的标记 | 写在哪里 |
+|---|---|---|
+| `IMPL-*` 任务 | `Status: done 2026-12-13 (PR #81)`；不做的写 `dropped 2026-12-13 (ARD-B)` | 标题下第一行，见上面的「任务状态」 |
+| `TST-*` 用例 | `pass 2026-12-13`；不适用的写 `n/a: 原因` | 它的结果，见上面的「测试结果」 |
+| `QUES-*` 问题 | 回答以「已定」（英文 `decided`）开头，后面可以在括号里写谁定的和日期，再写答案：`已定（用户 2026-12-25）：不分档` | Answer so far 一格 |
+| `ARD-*` 决定 | 被推翻的划掉并链到新决定；只改了一两句的加「后来的修改」一行 | 见 [DSGN-J](#dsgn-j--decision-history-怎么写) |
+
+- 已有的以「已解决」开头的回答照旧算已定，不用改。
+- 任务或用例里面的步骤、做法记录和运行记录不是条目，不另加标记。
+- 文档超过行数上限时按 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分) 拆分篇，不靠删掉做完的条目来缩短。
 
 **可读性（MUST）。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。具体要求：
 
@@ -286,15 +299,15 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 - 一句话去掉以后，维护的人做法不会变，就不写。
 - 流程图不算冗余：skill 的 `## Flow` 画出每一步和每个分支，不为省字而不画或少画（[ARD-EE](../../../decision-history/spec-driven-development-decision-history.md#ard-ee)）。
 - 逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。
-- 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」。
+- 不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 `UNKNOWN`、术语的解释、别的规则要求写的「不适用」、做完的条目和它的标记（见上面的「做完的留在正文」）。
 
 **引用（MUST，由 spec-write 执行，由 spec-review 检查；`REF` 编号、链接和「spec 不链到 skill」由 `refs` 检查）。** 来源：parent PRD 的 PRD-AG（[ARD-EF](../../../decision-history/spec-driven-development-decision-history.md#ard-ef)）。一句话写在它的出处，别处引用它：
 
 - 出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 `[ARD-EB](../decision-history/<f>-decision-history.md#ard-eb)`。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）要带链接；规则已经写全、后面括号里注明来源的编号，`Depends on`、`Blocks`、`Verify` 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。
 - 出处那段话没有编号的，给它一个 `REF` 编号（DSGN-F）。在这段话上面单独一行写锚点，锚点上下各空一行：`<a id="ref-kqt"></a>`。引用写成 `[REF-KQT](<相对路径>#ref-kqt)`。出处不显示编号。这段话到下一个空行为止。表格的一行、列表的一项、流程图的一个节点上面放不了锚点：引用它外面那个有编号的条目，或者先把这句话挪成单独一段。
-- 引用旁边可以留一句话，说这条规则管什么，方便人读。数值、条件、例外和清单只写在出处。
+- 引用旁边可以留一句话，说这条规则管什么，方便人读。每处引用的这句话最多带出处的一个值：一个数连同单位、一个日期、一个名字，或者一个门槛（带比较的数，例如「超过三个月」）。值写得和出处一样，不换成含糊的词（例如「过了期限」）。让这句话成立的条件可以用白话一起写，例如「超过三个月、又没有被引用的内容，定期清掉」。第二个值、例外和清单只写在出处；少了它们这句话会让人读错时，不留这句话，只引用。这一条和整条「引用」规则按一个原则定：准确比省字重要。读的人或 AI 会不会弄错，比少写几个字要紧。
 - 引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人要照着做的；文档标准的规则不用每篇都引用。
-- 只在以后会放在一起的文件之间引用，用相对路径。`docs/features/` 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（`Spec:`、`Authoritative spec:`、`Contract authority:`），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用。写之前先想一下这两个文件以后会不会分开，会分开就不引用。
+- 只在以后会放在一起的文件之间引用，用相对路径。`docs/features/` 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（`Spec:`、`Authoritative spec:`、`Contract authority:`），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用；所有 skill 共用的规则写在 `CONVENTIONS.md`，skill 引用它（skill-factory/ARD-R）。写之前先想一下这两个文件以后会不会分开，会分开就不引用。
 - 这几种重复照旧允许：Decision Log 的一行和它的附录，正文和它的 ARD，PRD 的一条需求和落实它的 design 小节（PRD 用一句话说要什么，数值和条件写在 design），每篇各解释一次的名字（见可读性），图和流程图里的字。别的规则要求的重复也允许。
 
 **插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
@@ -369,7 +382,7 @@ AI 每次改动的大小上限不归本篇管，见 parent design 的 [DSGN-A](.
 | 当前实现 | 代码 |
 | 可执行的验证 | 测试 |
 
-design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 `final` 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 ARD-ED；2026-11-20 的整理当时记成了 parent 的 [ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)，它重述了 ARD-BK）。
+design 管「想要怎样」，写到 [DSGN-H](#dsgn-h--design-写什么不写什么) 那一层；代码管「现在怎样」和内部结构。已有机器可读的接口定义或 schema 文件时，不整份抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 `final` 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 ARD-ED；2026-11-20 的整理当时记成了 parent 的 [ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)，它重述了 ARD-BK）。
 
 ---
 
@@ -377,9 +390,24 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **写：** 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。
 
-**不写：** 类的层级结构、私有方法、框架内部的细节。按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减时，这些本来就不该出现。
+**代码细节写到哪一层。** design 写到不读代码也能看懂这个设计为止，再细的留给代码（parent PRD 的 PRD-AH，[ARD-EG](../../../decision-history/spec-driven-development-decision-history.md#ard-eg)）。下面六样可以写：
 
-**判断方法：** 如果实现可以改、而外部看到的行为不变，那这部分就不该写进 design。
+- 接口（interface）：各部分之间的接口和对外的接口，写名字、输入和输出。
+- 数据模型和 schema（数据的结构定义）：有哪些实体和字段，字段的类型，实体之间的关系，要守的约束。
+- 方法名：只写接口上的方法，也就是别的部分会调用的那些，写名字、参数和返回什么。
+- 错误码：有哪些，各在什么情况下出现，调用的一方怎么办。
+- API 约定（API contract）：路径或命令，请求和响应的字段，状态码或退出码。
+- 关键字：脚本或 skill 会读取的配置项的键、标签和固定取值。
+
+**不写：** 类的层级结构、私有方法和内部辅助函数、局部变量、算法的正文（方法里面一步步怎么算）、伪代码、整段的代码、框架内部的细节。按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减时，这些本来就不该出现。
+
+**判断方法：** 把这一句去掉，读的人还能看懂各部分怎么分工、怎么互相调用、数据长什么样、出错时怎样，这一句就不写。只在一个部分里面用、别的部分看不到的名字，不写。
+
+**管哪几种文档。** 这条规则管 design 和 PRD。impl-plan 可以点名要改的文件和函数，test-plan 写跑每个用例的测试函数名（parent 的 [ARD-CZ](../../../decision-history/spec-driven-development-decision-history.md#ard-cz)）；这两种也不贴整段代码。
+
+**已有定义文件时。** 仓库里已经有机器可读的接口定义或 schema 文件时（例如 OpenAPI 文件、migration），每个字段的完整定义以那份文件为准（[DSGN-G](#dsgn-g--冲突时以谁为准)）。design 仍然写到上面这一层，链到那份文件，不整份抄。
+
+**写了就跟着改。** design 里写了的名字（接口、接口上的方法、字段、错误码）是设计的一部分。它改了名字或意思，design 在同一个 PR 里改（parent PRD 的 PRD-R）。别的名字改了，不用改 spec。
 
 **AI 读文档的顺序：** 全局规则、领域 design、架构、接口约定、例子和测试、代码。如果回答一个很窄的问题也要读完整篇 design，说明 design 的边界划得不对，应该重新拆分。
 
@@ -389,11 +417,11 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 ### DSGN-I — 内容的四个优先级
 
-文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分) 拆分篇（[ARD-H](../../../decision-history/spec-driven-development-decision-history.md#ard-h)）。
+文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分) 拆分篇（[ARD-H](../../../decision-history/spec-driven-development-decision-history.md#ard-h)）。做完的条目和它的标记不在删减之列，见 [DSGN-E](#dsgn-e--格式) 的「做完的留在正文」。
 
 | 级别 | 包括什么 | 删减时 |
 |---|---|---|
-| L1 决定性内容 | 行为、接口约定、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题 | 永远不删 |
+| L1 决定性内容 | 行为、接口约定、数据模型、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题 | 永远不删 |
 | L2 理由 | 为什么这样设计 | 可以压缩 |
 | L3 放弃的方案 | 为什么不选另一种做法 | L4 之后删 |
 | L4 参考资料 | 摘抄的资料、原始输出、例子 | 先删；已经在别处写过的事实，只能放链接 |
@@ -670,3 +698,7 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.8.1 | 2026-12-27 | Implementation Decisions、DSGN-B、DSGN-E、DSGN-F、DSGN-J、DSGN-O 里重复写的句子改成引用本篇的 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-I 和 parent design 的 DSGN-A；指向 research-standard 的 DSGN-B、DSGN-D、DSGN-E 的三处加上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.8.2 | 2026-12-27 | DSGN-F、DSGN-H、DSGN-I、DSGN-J 和 Further Notes 里「见某条」「按某条」的编号带上链接；DSGN-B 的 `raw/` 目录一段注明 DSGN-C（SDD 的 ARD-EF） |
 | 0.9.0 | 2026-12-27 | 订正 DSGN-B、DSGN-F、DSGN-L、DSGN-I：说法和出处、现在的实现对齐 |
+| 0.10.0 | 2026-12-27 | DSGN-E「引用」：旁边那句话可以带出处的一个值，写得和出处一样；原则是准确比省字重要（用户 2026-12-27，parent ARD-EF 的「后来的修改」） |
+| 0.11.0 | 2026-12-27 | DSGN-H：代码细节写到不读代码也能看懂设计为止，可以写六样，判断方法换了，写了的名字改了 design 跟着改；DSGN-G 跟着改一句；DSGN-I 的 L1 加数据模型（parent 的 ARD-EG，用户 2026-12-27）。新写的几段超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.12.0 | 2026-12-27 | DSGN-E：新增「做完的留在正文」，四类条目各用已有的标记；Open Questions 一行改成定了的问题也留在表里；「精简」不能省的内容和 DSGN-I 的删减顺序各加一句（parent 的 ARD-EH，用户 2026-12-27）。新写的一段超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.13.0 | 2026-12-27 | DSGN-E「引用」：所有 skill 共用的规则写在 `CONVENTIONS.md`，skill 引用它（skill-factory/ARD-R，用户 2026-12-27） |

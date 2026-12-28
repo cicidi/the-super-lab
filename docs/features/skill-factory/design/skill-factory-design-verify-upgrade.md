@@ -110,7 +110,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 | `sdd-mechanical.yml` | 每个 pull request；推送到 master 时，改到 skill、工具或 spec 文档才跑 | 跑 `tools/run_sdd_mechanical.sh`，查 spec 文档和 `spec-*` 系列 skill |
 | `spec-site.yml` | 推送到 master 时 | 把文档构建成网站并检查，不部署 |
 
-SDD 的 skill 和仓库工具有测试：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、CI 工作流、评分工具和网站。
+SDD 的 skill 和仓库工具有测试：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、CI 工作流、评分工具和网站，也查 `CONVENTIONS.md` 在 git 里、没有被忽略（test-plan 的 [TST-AE](../test-plan/skill-factory-test-plan.md)）。
 根目录的 `tests/` 还测另外七个 skill 的脚本或 `SKILL.md` 里的命令：bug、wayfinder、import-media、pic-to-txt、luma-event-scout、tmux-status-bar、youtube-research-pipeline。agent 照不照 `SKILL.md` 做，这些测试不查。
 结论是：其余 skill 有格式检查，没有行为测试。
 
@@ -139,6 +139,7 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 所以装到机器上的总是已经合并进 master 的版本，功能分支上的改动要先合并。
 脚本把 `skills/` 和 `import-skills/` 下的目录都链接出去，加 `--personal` 才链接 `personal-skills/`。
 没有 `SKILL.md`、但有 `.md` 文件的目录（例如 `spec-html-standard/`）也一起链接，因为别的 skill 要读它。在 Claude Code 里它随 `the-super-lab` 包一起拷走。
+`the-super-lab` 包以仓库根为根，所以 `CONVENTIONS.md`、`docs/` 和 `tools/` 也随它一起拷走。另外两个工具只链接 skill 的文件夹，`CONVENTIONS.md` 留在克隆的根目录（[ARD-R](../decision-history/skill-factory-decision-history.md#ard-r)）。
 
 | 工具 | 装到哪里 | 形式 |
 |---|---|---|
@@ -216,3 +217,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.1.3 | 2026-12-27 | DSGN-X 和对照表的 DSGN-R 一行更正：根目录的 `tests/` 还测 `spec-*` 以外七个 skill 的脚本或命令；那里没有查 `spec-publish` 的测试 |
 | 0.1.4 | 2026-12-27 | DSGN-Z 的 TST-I 和未知项的 QUES-F 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-W、DSGN-V：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | DSGN-AA：`CONVENTIONS.md` 随 `the-super-lab` 包部署；DSGN-X：有测试查它在 git 里（ARD-R） |

@@ -47,6 +47,16 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-EH">ARD-EH</a></td>
+<td>2026-12-27</td>
+<td>做完的事留在正文，后面带状态标记；任务、用例、未决问题和决定各用已有的标记，不因为做完了就删掉</td>
+</tr>
+<tr>
+<td><a class="id-ref" href="#ARD-EG">ARD-EG</a></td>
+<td>2026-12-27</td>
+<td>design 的代码细节写到不读代码也能看懂设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写；私有方法、类的层级、算法的正文、整段代码不写</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-EF">ARD-EF</a></td>
 <td>2026-12-27</td>
 <td>一句话只写一处，别处引用：有编号的写编号，没编号的给 <code>REF</code> 加三个字母，后面带相对路径的链接；只在会放在一起的文件之间引用，spec 和 skill 之间各写一遍</td>
@@ -703,6 +713,55 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-eh"></a>
+<a id="ard-eh--做完的事留在正文带状态标记"></a><h4 id="ARD-EH"><a class="id-ref" href="#ARD-EH">ARD-EH</a> — 做完的事留在正文，带状态标记</h4>
+<p><strong>Depends on:</strong> <a href="#ard-cy">ARD-CY</a>, <a href="#ard-ao">ARD-AO</a>, <a href="#ard-bc">ARD-BC</a>, <a href="#ard-cr">ARD-CR</a>, <a href="#ard-ax">ARD-AX</a>, <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-h">ARD-H</a></p>
+<p><strong>原因。</strong> 用户 2026-12-27 说（口述）：「做完的事情要留在正文,后面加上一个状态标签」。转写稿上开头是「昨晚的事情」，按「做完的事情」读。同一天自查 SDD 时，做完的东西留在正文里被报成了问题：parent impl-plan 的任务大多已完成；六张未决问题表 49 行里 42 行已经定了，标准却写着这一节放「还没解决的问题」（<code>raw/review/2026-12-27-sdd-self-review.md</code> 的 T12）。精简的规则（<a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-EB">ARD-EB</a>）没有把做完的条目列进不能省的内容，照着它审查，就会建议删掉或搬走。可是看板数的正是留在文档里的这些标记（<a class="id-ref" href="#ARD-CY">ARD-CY</a>）：删掉一个做完的任务，总数和完成数一起少一个。</p>
+<p><strong>证据。</strong> 调查记录 <code>raw/research/2026-12-27-decisions/done-stays-tagged.md</code>：任务、用例、未决问题、决定这四类条目现在各用什么标记，哪些规则会被读成「做完就删」，看板怎么数，逐处列出。</p>
+<p><strong>规则。</strong> 见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」。</p>
+<p><strong>改了哪几句。</strong> <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>「几个章节的意思」里 Open Questions 一行，原来写「还没解决的问题」，改成定了的问题也留在表里。<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>「精简」不能省的内容加一项：做完的条目和它的标记（<a class="id-ref" href="#ARD-DY">ARD-DY</a>）。DSGN-I 的删减顺序加一句：做完的条目不在删减之列（<a class="id-ref" href="#ARD-H">ARD-H</a>）。问题定了以后回答以「已定」开头，原来只有检查脚本和看板认，现在写进标准。任务状态、测试结果（<a class="id-ref" href="#ARD-CY">ARD-CY</a>）和决定的写法（<a class="id-ref" href="#ARD-CR">ARD-CR</a>、<a class="id-ref" href="#ARD-AX">ARD-AX</a>）都不变。</p>
+<p><strong>代价。</strong> impl-plan 和问题表只会变长。超过行数上限时按 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a> 拆分篇。</p>
+<p><strong>放弃的方案。</strong> 做完就删，要找去翻 git：读的人看不出哪些做过，看板的总数和完成数一起变少。搬进 <code>raw/</code>：<code>raw/</code> 不提交，别人看不到。另造一套标签，例如图标或 frontmatter 的 <code>status</code>：已有的四种写法脚本和看板都认，再加一套就有两个说法。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：做完的事留在正文，后面加状态标签。</p>
+<p>agent 定的，用户还没看过：</p>
+<ul>
+<li>规则只管这四类条目，标记沿用它们已有的写法，不另造一套。impl-plan 以外的待办表（例如一张建议表）里做完的行不归这条规则管，也不另定写法。</li>
+<li>未决问题定了以后，回答以「已定」（<code>decided</code>）开头，后面括号里的谁定的和日期可以不写；已有的以「已解决」开头的行不用改。</li>
+<li>任务或用例里面的做法记录和历次运行的数字不算做完的条目，这次不删也不改。</li>
+<li>以前因为做完而删掉的行不补回来。</li>
+<li>skill-factory 里 12 行已经回答、却没有以「已定」开头的问题，补上「已定」，行里别的字不动。</li>
+<li>这条规则定为 <span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查；检查脚本不改。</li>
+<li>skill 一侧写在 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节，同一个文件夹里的文件引用它，别的 skill 各写一句。</li>
+</ul>
+<a id="ard-eg"></a>
+<a id="ard-eg--design-的代码细节写到哪一层"></a><h4 id="ARD-EG"><a class="id-ref" href="#ARD-EG">ARD-EG</a> — design 的代码细节写到哪一层</h4>
+<p><strong>Depends on:</strong> <a href="#ard-a">ARD-A</a>, <a href="#ard-h">ARD-H</a>, <a href="#ard-ci">ARD-CI</a>, <a href="#ard-cz">ARD-CZ</a>, <a href="#ard-ef">ARD-EF</a></p>
+<p><strong>原因。</strong> 原来的分界是「实现可以改、而外部看到的行为不变，就不写」。照这一条，接口上的方法名和数据模型的字段都不该写。没有它们，读的人看不懂各部分怎么接在一起；这半句是 agent 的推断。用户 2026-12-27 先说：「spec 不应该写太多代码细节，但是可以写一些 design 相关的 data model 这样的东西…或者是一些 keyword 是可以写的」。同一天又说：「spec 代码细节保留到设计能看懂, interface ,datamodel schema , method name error code api contract 这个阶段就可以了」。这两句出自会话 3dad7f41。</p>
+<p><strong>证据。</strong> 调查记录 <code>raw/research/2026-12-27-decisions/design-detail-level.md</code>：改之前有哪些地方说了 design 写什么，逐处列出；已有的 spec 里比这一层写得更深的地方有多少，也数过。</p>
+<p><strong>规则。</strong> 现行写法见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>。定下的是六条：</p>
+<ul>
+<li>design 写到不读代码也能看懂这个设计为止。</li>
+<li>可以写六样：接口、数据模型和 schema、接口上的方法名、错误码、API 约定、脚本或 skill 读取的关键字。</li>
+<li>不写：私有方法、类的层级结构、算法的正文、整段的代码、框架内部的细节。</li>
+<li>design 里写了的名字是设计的一部分：它改了，design 跟着改。别的名字改了，不用改 spec。</li>
+<li>这条规则管 design 和 PRD。impl-plan 可以点名要改的文件和函数，test-plan 写测试函数名；这两种也不贴整段代码。</li>
+<li>已有机器可读的定义文件时，design 仍然写到这一层，链到那份文件，不整份抄。</li>
+</ul>
+<p><strong>改了哪几句。</strong> DSGN-H 的判断方法，从「实现可以改而外部行为不变就不写」改成「去掉以后还看得懂设计就不写」。<a href="#ard-cz">ARD-CZ</a> 的「只重构、改名、内部优化，行为不变的，不用改 spec」加一个例外：design 里写了的名字改了，design 跟着改。<a href="#ard-h">ARD-H</a> 的 L1 加上数据模型。<a href="#ard-a">ARD-A</a> 的分工不变：已有机器可读的定义文件时，每个字段的完整定义仍然以它为准。<a href="#ard-ci">ARD-CI</a> 的三份审查参考照旧；其中 <a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a> 里「design 不写什么」的清单搬到了 <code>SPEC-STANDARD.md</code> 的第 2 章，因为 spec-write 不必读审查参考。</p>
+<p><strong>代价。</strong> design 里写了方法名和字段，改名时要多改一处。</p>
+<p><strong>放弃的方案。</strong> 保持原来的分界：design 讲不清各部分怎么接。写到私有方法：代码一重构，design 就过期。已有定义文件时 design 只放链接（<a href="../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a> 原来的写法）：读的人要打开另一份文件才看得懂设计。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：写到「设计能看懂」这一层；可以写 interface、data model 和 schema、method name、error code、API contract，还有 keyword。</p>
+<p>agent 定的，用户还没看过：</p>
+<ul>
+<li>「方法名」只指接口上的方法，也就是别的部分会调用的那些，连同参数和返回什么。私有方法仍然不写。</li>
+<li>不写的清单，和判断方法的措辞。</li>
+<li>design 里写了的名字改了，要在同一个 PR 里改 design。</li>
+<li>范围是 design 和 PRD；impl-plan 和 test-plan 可以点名文件、函数和测试函数，不贴整段代码。</li>
+<li>已有机器可读的定义文件时，照样写到这一层，链过去，不整份抄。这一条最没有把握，用户还没有确认。</li>
+<li>这条规则不定为 <span class="lvl lvl--must">MUST</span>，由 spec-review 判断，和改之前一样。</li>
+<li>已有的 spec 这次不为这条规则删改。调查记录第 8 节列出的比这一层更深的地方，这次不动。</li>
+<li>skill 一侧写在 <code>SPEC-STANDARD.md</code> 第 2 章，别的 skill 文件引用它。</li>
+</ul>
 <a id="ard-ef"></a>
 <a id="ard-ef--一句话只写一处别处引用"></a><h4 id="ARD-EF"><a class="id-ref" href="#ARD-EF">ARD-EF</a> — 一句话只写一处，别处引用</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-ac">ARD-AC</a>, skill-factory/<a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a></p>
@@ -721,13 +780,18 @@
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「一个事实只写一次，别处放链接」：「放链接」改成「引用它」，并加一个例外，spec 和 skill 都要用的规则两边各写一遍。<a class="id-ref" href="#ARD-AC">ARD-AC</a> 的「编号在 feature 加文档类型内唯一」加 <code>REF</code> 这个例外。落在正文里：DSGN-F 的编号表加 <code>REF</code>，「编号的范围」加 <code>REF</code> 的范围；<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 引用的写法另起一段；DSGN-I 的 L4 一行不再用「引用」这个词。</p>
 <p><strong>放弃的方案。</strong> 每处都写全：改的时候会漏。只写编号不带链接：人要自己去找文件。spec 和 skill 互相引用：以后不在一处，链接会断，断了规则就拿不到。按顺序编号（<code>REF-A</code>、<code>REF-B</code>）：两个分支同时加会撞号，随机三个字母几乎不会。在出处显示编号：正文里多出一串随机字母，人读着被打断；实验里显示（K）和不显示（K2）结果一样，但 K2 只各跑了 8 次。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的（会话 3dad7f41）：用引用，spec 和 skill 都改；有编号的写编号，没编号的给 <code>REF</code> 加三个字母；带能点的链接；写法混着用，正文可以留一句；用相对路径；skill 不引用 spec，以后不会在一处的文件之间不引用，各写一遍。</p>
-<p>agent 定的，用户还没看过：这条规则定为 <span class="lvl lvl--must">MUST</span>，格式由 <code>refs</code> 检查；<code>REF</code> 的三个字母用大写，在整个 <code>docs/features/</code> 里唯一，引用时不带 feature；出处用单独一行的锚点，不显示编号；链接带上锚点；编号代替规则时才必须带链接；引用要写在用到它的那篇文档里（按实验的 M2），只管本 feature 或本篇特有的规则，没引用的报 3 级；旁边那句话不写数值、条件、例外和清单（实验里 E 的那一句带着规则的内容，按这一条会被报成重复）；<code>docs/features/</code> 里的文档都算会放在一起；「skill 不引用 spec」只指拿引用代替规则，<code>Spec:</code> 这类给维护者看的一行和括号里的 spec 编号不算，照旧；skill 文件夹内用相对链接引用，跨文件夹的写法不变，<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-BJ">IMPL-BJ</a> 不改跨 skill 文件夹的重复。</p>
+<p>agent 定的，用户还没看过：这条规则定为 <span class="lvl lvl--must">MUST</span>，格式由 <code>refs</code> 检查；<code>REF</code> 的三个字母用大写，在整个 <code>docs/features/</code> 里唯一，引用时不带 feature；出处用单独一行的锚点，不显示编号；链接带上锚点；编号代替规则时才必须带链接；引用要写在用到它的那篇文档里（按实验的 M2），只管本 feature 或本篇特有的规则，没引用的报 3 级；<code>docs/features/</code> 里的文档都算会放在一起；「skill 不引用 spec」只指拿引用代替规则，<code>Spec:</code> 这类给维护者看的一行和括号里的 spec 编号不算，照旧；skill 文件夹内用相对链接引用，跨文件夹的写法不变，<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-BJ">IMPL-BJ</a> 不改跨 skill 文件夹的重复。</p>
+<p><strong>后来的修改。</strong> 上面这一段原来还有一项，是 agent 定的：「旁边那句话不写数值、条件、例外和清单（实验里 E 的那一句带着规则的内容，按这一条会被报成重复）」。agent 2026-12-27 问：「引用旁边的概括句能不能带一个数值？规则原文说数值只在出处，迁移时我放宽了。」用户 2026-12-27 答：「可以  准确率&gt;效率  按照这个原则」。这一项因此从上面一段拿掉，改为：引用旁边那句话可以带出处的一个值，原则是准确比省字重要。</p>
+<p>这次 agent 定的，用户没有逐条看过：原则写成「准确比省字重要」，只写在「引用」这一条，是它的理由，不扩到「精简」；「一个值」按每处引用算，是一个数连同单位、一个日期、一个名字或一个门槛，写得和出处一样；让句子成立的白话条件可以一起写；第二个值、例外和清单只写在出处，少了它们会让人读错时只引用；<code>refs</code> 检查不改；迁移时留了一个值的句子是对的，不改；记成这一行，不新开 ARD。起因是 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-BJ">IMPL-BJ</a> 的试点：「超过三个月」这类值被换成了「过了期限」，后来又改了回来（提交 <code>6ffb705c</code> 的说明，<code>raw/review/2026-12-27-repeats-pilot.md</code>）。现行写法见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「引用」。</p>
+<p><strong>后来的修改。</strong> 2026-12-27：skill 这一侧的规则现在写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Citing 一节，所有 skill 共用的规则也只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 里，skill 引用它；<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署。用户 2026-12-27 定的，见 skill-factory 的 <a href="../../skill-factory/decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>。「skill 不引用 spec」和文件夹内用相对链接这两条没有变。</p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: <a class="id-ref" href="#ARD-EH">ARD-EH</a> 只给不能省的内容加了一项，做完的条目和它的标记；本条用到的「一个事实只写一次」没有变（agent 判的）</p>
 <a id="ard-ee"></a>
 <a id="ard-ee--流程图都画全"></a><h4 id="ARD-EE"><a class="id-ref" href="#ARD-EE">ARD-EE</a> — 流程图都画全</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a>, <a href="#ard-eb">ARD-EB</a></p>
 <p><strong>原因。</strong> 用户看了精简的结果后说「flow 流程图本来就是要得」（2026-12-27，会话 c6dbb676）。<code>pic-to-txt</code> 少掉的字有一半以上是流程图，它们被当成重复删掉了。</p>
 <p><strong>规则。</strong> 每个 skill 的 design，<code>## Flow</code> 都画全。精简只管文字。</p>
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 的「分支复杂才画图」作废，其余不变；<a class="id-ref" href="#ARD-EB">ARD-EB</a> 只保住已有的流程图，现在新写的也要画全。</p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: <a class="id-ref" href="#ARD-EH">ARD-EH</a> 只给不能省的内容加了一项，流程图都画全这一条不受影响（agent 判的）</p>
 <a id="ard-ed"></a>
 <a id="ard-ed--改动大时申请例外"></a><h4 id="ARD-ED"><a class="id-ref" href="#ARD-ED">ARD-ED</a> — 改动大时申请例外</h4>
 <p><strong>Depends on:</strong> <a href="#ard-ce">ARD-CE</a></p>
@@ -756,6 +820,7 @@
 <p><strong>后来的修改。</strong> 「分支多才画流程图」那一条已撤回，新写的 <code>## Flow</code> 也要画全（<a href="#ard-ee">ARD-EE</a>）。</p>
 <p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: 精简仍然不分新旧，撤回流程图那一条不影响它。用户 2026-12-27 同意（会话 c6dbb676）。</p>
 <p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: <a class="id-ref" href="#ARD-EF">ARD-EF</a> 只把「放链接」改成「引用它」，加了 spec 和 skill 各写一遍的例外，不分新旧这一条不受影响（agent 判的）</p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: <a class="id-ref" href="#ARD-EH">ARD-EH</a> 加的这一项同样不分新旧，本条不受影响（agent 判的）</p>
 <a id="ard-ea"></a>
 <a id="ard-ea--关键字中英文都算对"></a><h4 id="ARD-EA"><a class="id-ref" href="#ARD-EA">ARD-EA</a> — 关键字中英文都算对</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -775,6 +840,7 @@
 <p><strong>后来的修改。</strong> 「只管新写的内容，旧文档不用改」一句已由 <a href="#ard-eb">ARD-EB</a> 去掉：旧文字审查到了也报。</p>
 <p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: 本条只用到「一个事实只写一次」，撤回的是流程图那一条。用户 2026-12-27 同意（会话 c6dbb676）。</p>
 <p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: 每篇各解释一次的名字仍然是允许的重复，<a class="id-ref" href="#ARD-EF">ARD-EF</a> 的规则里照样列着（agent 判的）</p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DY">ARD-DY</a> 2026-12-27 keep: <a class="id-ref" href="#ARD-EH">ARD-EH</a> 只给不能省的内容加了一项，每篇各解释一次的名字照旧是允许的重复（agent 判的）</p>
 <a id="ard-dy"></a>
 <a id="ard-dy--新写的-spec-要精简"></a><h4 id="ARD-DY"><a class="id-ref" href="#ARD-DY">ARD-DY</a> — 新写的 spec 要精简</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bo">ARD-BO</a>, <a href="#ard-di">ARD-DI</a></p>
@@ -805,7 +871,7 @@
 <p><strong>规则。</strong> 见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>「精简」和「必需章节」。</p>
 <p><strong>改了哪几句。</strong> <a class="id-ref" href="#ARD-AV">ARD-AV</a> 的「13 个必需章节」改为 5 个；skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 要流程图画出每一步，新写的 skill 改为只画分支多的步骤。</p>
 <p><strong>放弃的方案。</strong> 设字数上限：会逼着人删掉该写的内容。</p>
-<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 <a href="#ard-ee">ARD-EE</a> 撤回，skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 恢复原样；上表的定稿字数是没画流程图时量的。「别处放链接」已由 <a href="#ard-ef">ARD-EF</a> 改成「别处引用它」，并加了一个例外：spec 和 skill 都要用的规则两边各写一遍。</p>
+<p><strong>后来的修改。</strong> 「新写的」这个范围已由 <a href="#ard-eb">ARD-EB</a> 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 <a href="#ard-ee">ARD-EE</a> 撤回，skill-factory 的 <a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a> 恢复原样；上表的定稿字数是没画流程图时量的。「别处放链接」已由 <a href="#ard-ef">ARD-EF</a> 改成「别处引用它」，并加了一个例外：spec 和 skill 都要用的规则两边各写一遍。2026-12-27：不能省的内容加一项，做完的条目和它的标记；一个条目不因为做完了就被删掉（<a href="#ard-eh">ARD-EH</a>）。</p>
 <a id="ard-dx"></a>
 <a id="ard-dx--关键字用英文"></a><h4 id="ARD-DX"><a class="id-ref" href="#ARD-DX">ARD-DX</a> — 关键字用英文</h4>
 <p><strong>Depends on:</strong> <a href="#ard-bs">ARD-BS</a></p>
@@ -958,6 +1024,7 @@
 <p><strong>代价。</strong> 小的行为改动也要多改三处。</p>
 <p><strong>放弃的方案。</strong> 合并后再补文档：补之前文档是错的，也没有东西提醒去补。每次提交都改三篇：一个任务常有很多小提交，中途的文档没有人看，所以按 PR 算。</p>
 <p><strong>出处。</strong> 用户 2026-12-13 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。</p>
+<p><strong>后来的修改。</strong> 2026-12-27：「只重构、改名、内部优化，行为不变的，不用改 spec」加一个例外：design 里写了的名字改了，design 跟着改，见 <a href="#ard-eg">ARD-EG</a>。</p>
 <a id="ard-cy"></a>
 <a id="ard-cy--任务有状态测试有结果"></a><h4 id="ARD-CY"><a class="id-ref" href="#ARD-CY">ARD-CY</a> — 任务有状态，测试有结果</h4>
 <p><strong>原因。</strong> 用户同时开着很多会话，要在 walter-worker 的看板上看到每个 feature 做到哪一步：多少任务做完，多少测试通过。原来 impl-plan 和 test-plan 都不写这些，看板没有东西可数。</p>
@@ -1097,6 +1164,7 @@
 <p><strong>规则。</strong> spec-review 另读三份审查参考：<a href="../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>（哪些是 L1 必有内容）、<a href="../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>（每件事以哪篇为准）、<a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a>（design 不写实现细节）。</p>
 <p>它们支撑审查里的具体检查，不是写作标准，spec-write 不必读。</p>
 <p><strong>放弃的方案。</strong> 并进 SPEC-STANDARD.md：标准文件变长，写作时又用不到。</p>
+<p><strong>后来的修改。</strong> 2026-12-27：<a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a> 里「design 不写什么」的清单搬到了 <code>SPEC-STANDARD.md</code> 的第 2 章，<a href="../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a> 改成引用它；三份审查参考照旧，见 <a href="#ard-eg">ARD-EG</a>。</p>
 <a id="ard-ch"></a>
 <a id="ard-ch--wayfinder-负责进度规则"></a><h4 id="ARD-CH"><a class="id-ref" href="#ARD-CH">ARD-CH</a> — wayfinder 负责进度规则</h4>
 <p><strong>原因。</strong> spec-pipeline 不再是入口 skill 以后，pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-A-F、PIPE-H、PIPE-E-A 没有 skill 负责。</p>
@@ -1446,6 +1514,7 @@
 <a id="ard-h--内容分四个优先级l1-永远不删"></a><h4 id="ARD-H"><a class="id-ref" href="#ARD-H">ARD-H</a> — 内容分四个优先级，L1 永远不删</h4>
 <p>L1 是决定性内容：行为、接口约定、不变量、约束、错误处理、安全规则、架构边界、不在范围内的事项、前提假设、兼容性约束、未决问题。L2 是理由，L3 是放弃的方案，L4 是参考资料。文档需要瘦身时，先删 L4，再删 L3，再压缩 L2，L1 永远不删。</p>
 <p>「不在范围内」「前提假设」「兼容性约束」「未决问题」归在 L1 而不是 L2，因为丢掉其中任何一项，实现会和丢掉一条需求一样出错。如果一个事实的权威出处在别的文档，这里只能放链接（L4），不能复述一遍。</p>
+<p><strong>后来的修改。</strong> 2026-12-27：L1 加上数据模型，见 <a href="#ard-eg">ARD-EG</a>。2026-12-27：删减顺序加一个例外，做完的条目和它的标记不删，见 <a href="#ard-eh">ARD-EH</a>。</p>
 <a id="ard-g"></a>
 <a id="ard-g--分篇的命名"></a><h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a> — 分篇的命名</h4>
 <pre><code>payment-design-authorization.md        design 分篇：名词，没有顺序
@@ -1898,6 +1967,26 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.1.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-EF">ARD-EF</a>（一句话只写一处，别处引用）和它的实验记录；改了 <a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-AC">ARD-AC</a> 各一句。用户说这次是大规模改动，按例外做（<a class="id-ref" href="#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>4.2.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-EF">ARD-EF</a> 加「后来的修改」：引用旁边那句话可以带出处的一个值，原则是准确比省字重要（用户 2026-12-27）；「用户还没看过」的一段去掉这一项</td>
+</tr>
+<tr>
+<td>4.3.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-EG">ARD-EG</a>：design 的代码细节写到不读代码也能看懂设计为止；<a class="id-ref" href="#ARD-CZ">ARD-CZ</a>、<a class="id-ref" href="#ARD-H">ARD-H</a>、<a class="id-ref" href="#ARD-CI">ARD-CI</a> 各加一行「后来的修改」</td>
+</tr>
+<tr>
+<td>4.4.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-EH">ARD-EH</a>：做完的事留在正文，带状态标记（用户 2026-12-27）；<a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-H">ARD-H</a> 各加一句「后来的修改」；<a class="id-ref" href="#ARD-DZ">ARD-DZ</a>、<a class="id-ref" href="#ARD-EB">ARD-EB</a>、<a class="id-ref" href="#ARD-EE">ARD-EE</a>、<a class="id-ref" href="#ARD-EF">ARD-EF</a> 复核后保留（agent 判的）</td>
+</tr>
+<tr>
+<td>4.5.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#ARD-EF">ARD-EF</a> 加「后来的修改」：skill 这一侧的规则写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Citing 一节，它和 skill 一起部署（skill-factory/<a class="id-ref" href="../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>，用户 2026-12-27）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -159,6 +159,21 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-A、TST-B、TST-AA、TST-AB 通过。
 
+## IMPL-K — skill 怎么引用写进 CONVENTIONS.md，skill 引用它
+
+**Status:** in progress
+**依赖：** 无
+**挡住：** 无
+
+落实 PRD-W 新加的一句和 [ARD-R](../decision-history/skill-factory-decision-history.md#ard-r)。要做四件事：
+
+- `CONVENTIONS.md` 加 Citing 一节；Source Repo vs Deployed Copies 一节写明哪个包带着这份文件；Flow 一节的写法直接写出来，不再让人去照抄一篇 spec。
+- `skill-builder` 的 create 和 edit 引用 Citing 一节；import 第 7 步原来只写 spec 的一个编号，改成把还差的两处写出来。
+- `skills/spec-organize/SPEC-STANDARD.md` 里给 skill 的那一条改成一句话，引用 `CONVENTIONS.md`。
+- `tests/test_check_skills.py` 加三个用例：`CONVENTIONS.md` 在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它；个人包里的 skill 写了这个路径会被查出来。
+
+**Verify:** test-plan 的 TST-AE 通过；TST-A 仍是 0 处问题；合并并更新安装以后，TST-I 的脚本四没有输出。
+
 ## 还不能开工的需求
 
 下面这条要先由用户决定，定下来以后再写成任务。PRD-U 不用写任务：由用户点名才收，不做自动收（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)）。
@@ -219,3 +234,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.2.4 | 2026-12-27 | IMPL-F 的两步改成引用 skill-builder 的 PRD-B、PRD-D；IMPL-B 的 DSGN-J、IMPL-H 的 DSGN-BA、QUES-E 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.5 | 2026-12-27 | PRD-U 改成由用户点名，不用写任务（ARD-P） |
 | 0.3.0 | 2026-12-27 | 订正 IMPL-B：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | 新增 IMPL-K：skill 怎么引用写进 `CONVENTIONS.md`（ARD-R）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |

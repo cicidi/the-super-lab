@@ -1,4 +1,6 @@
 """check_skills.py reads the method files beside a SKILL.md, not only SKILL.md."""
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -283,3 +285,35 @@ def test_a_fragment_in_a_file_outside_the_skill_folder_is_not_followed(tmp_path,
     assert check_skills.main([str(d)]) == 1
     out = capsys.readouterr().out
     assert "METHOD.md:3 escape: ../other/STANDARD.md#gone leaves the skill folder" in out and "findings: 1" in out
+
+
+CITE = "# Method\n\nThe rule: `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Citing.\n"
+
+
+def test_conventions_ships_with_the_plugin():
+    """Skills cite the rules in CONVENTIONS.md (skill-factory ARD-R). The the-super-lab plugin is this
+    repository at master, so the file ships when git tracks it."""
+    root = Path(__file__).resolve().parent.parent
+
+    def git(*args):
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True).returncode
+
+    assert git("ls-files", "--error-unmatch", "CONVENTIONS.md") == 0, "git does not track CONVENTIONS.md"
+    assert git("check-ignore", "-q", "CONVENTIONS.md") == 1, "CONVENTIONS.md is ignored"
+    text = (root / "CONVENTIONS.md").read_text(encoding="utf-8")
+    assert re.search(r"^## Citing$", text, re.M), "skills cite the section `Citing`"
+
+
+def test_a_skill_of_the_root_plugin_can_name_conventions(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", CITE)
+    assert check_skills.main([str(d)]) == 1
+    assert "METHOD.md:3 plugin-path: CONVENTIONS.md does not exist under ./" in capsys.readouterr().out
+    (tmp_path / "CONVENTIONS.md").write_text("## Citing\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 0
+
+
+def test_a_personal_skill_cannot_name_conventions(tmp_path, capsys, monkeypatch):
+    d = _plugin_repo(tmp_path, monkeypatch, "personal-skills", CITE)
+    (tmp_path / "CONVENTIONS.md").write_text("## Citing\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1
+    assert "plugin-path: CONVENTIONS.md does not exist under personal-skills/" in capsys.readouterr().out

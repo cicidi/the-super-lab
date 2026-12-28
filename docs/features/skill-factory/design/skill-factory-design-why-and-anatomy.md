@@ -74,7 +74,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 | personal skill 不进 git（DSGN-A） | 2026-12-14 改主意：`personal-skills/` 继续公开，不放个人数据 | 已改 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
 | 导入的 skill 单独放一个目录 | 放在 `import-skills/`，带原作者的 `LICENSE`。2026-08-02 到 2026-12-14 曾经混在 `skills/` 里 | 符合 | ses_14aa890f；ARD-G |
 | 安装后名字带前缀 | 2026-12-25 定了规则：Claude Code 里按包加前缀（[分篇](skill-factory-design-namespace.md)），同一天装上 | 已改 | ses_14b5b4b7、ses_14aa890f；commit `bc4d6cc`、`6086424` |
-| 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有 | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill-builder 的 PRD-C](../features/skill-builder/prd/skill-builder-prd.md) |
+| 格式规则只有一个出处 `CONVENTIONS.md` | 在仓库根目录，进 git。2026-08-02 到 2026-12-14 曾经被忽略，只在本机有。随 `the-super-lab` 包一起部署，skill 怎么引用也写在里面（[ARD-R](../decision-history/skill-factory-decision-history.md#ard-r)） | 符合 | [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)；[skill-builder 的 PRD-C](../features/skill-builder/prd/skill-builder-prd.md) |
 | 导入时保留作者和出处 | 6 个导入的 skill 都有 `source_author` 和带提交号的 `source_url`；`/skill-builder import` 第 3 步规定要记 | 符合 | 第 0085 条；[skill-builder 的 ARD-J](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-j) |
 | 查重至少搜 10 个 repo（DSGN-E） | `/skill-builder create` 保留了搜索，但没有写下限 | 部分符合 | [skill-builder 的 PRD-B](../features/skill-builder/prd/skill-builder-prd.md) |
 | 修 create 再重新生成，反复迭代（DSGN-C） | 没有自动测试来判断"产品好不好" | 不符 | [skill-builder 的 QUES-A](../features/skill-builder/design/skill-builder-design.md) |
@@ -172,3 +172,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.2.0 | 2026-12-27 | DSGN-I：描述写上用户平时说的话；要先于动手加载的 skill 写明先加载（ARD-Q）；`research` 的例外改指 ARD-AC |
 | 0.3.0 | 2026-12-27 | 订正 各个 skill 的 spec、目标与现状对照、DSGN-M：说法和出处、现在的实现对齐 |
 | 0.3.1 | 2026-12-27 | DSGN-I：描述先概括哪一类请求，再举例（ARD-Q 后来的修改） |
+| 0.4.0 | 2026-12-27 | 对照表 `CONVENTIONS.md` 一行：随包部署，skill 怎么引用写在里面（ARD-R） |

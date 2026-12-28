@@ -271,7 +271,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 |---|---|---|---|---|
 | QUES-A | 用户说的"full transcript"指什么（PRD-A）？ | SKILL.md 只有 `--output_format all` 可能对应。留着：这句话的意思只有用户知道；现在一律用 `--output_format all` 转写，默认给用户 txt，用户要时再给 srt、tsv 或全部（DSGN-C）。 | cicidi | no |
 | QUES-B | 要不要把转写合到用户"已有的那个 skill"里，而不是另起一个（PRD-B）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保持独立 skill，和现状、ARD-E 一致；两边的 Whisper 用法重复，先接受。skill 没有因此改动 | cicidi | no |
-| QUES-C | 本仓库的 create-video-workflow 要不要补上 hvg ca6bb23 的 Phase 1 路由（PRD-D）？ | 已补上（create-video-workflow 的 ARD-P） | cicidi | no |
+| QUES-C | 本仓库的 create-video-workflow 要不要补上 hvg ca6bb23 的 Phase 1 路由（PRD-D）？ | 已定：已补上（create-video-workflow 的 ARD-P） | cicidi | no |
 | QUES-D | 批量处理时，临时音频文件要不要按输入文件命名？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：要。临时文件用原文件全名加 `.mp3`，放在 `mktemp -d` 新建的文件夹里；`SKILL.md` 第 1 步和 DSGN-B 已改 | cicidi | no |
 | QUES-E | webm 算音频还是视频？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：webm 两种都可能，所以一律先用 ffmpeg 抽音轨；只有声音的 webm 也能这样处理（2026-12-25 实测）。`SKILL.md` 第 1 步和 DSGN-B 已改 | cicidi | no |
 | QUES-F | 没有显卡时默认用哪个模型？`SKILL.md` 第 38 行 "use a smaller model (`tiny` or `base`)"，第 55 行 "use --model tiny or base"；第 96 行 "Default: `medium` for English, `large` for Chinese or mixed-language audio"，没有提显卡 | 已定（agent 按用户 2026-12-25「别再问我了」定）：没有显卡时默认 `base`，只想快速看一眼时用 `tiny`，用户可以改；按语言的默认值只在有显卡时用 | cicidi | no |
@@ -299,3 +299,4 @@ hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commi
 | 0.2.2 | 2026-12-27 | 开头和回退一节更正：与 hvg 的副本只在加入时相同，现在已经不同；QUES-A 的答案改成和 DSGN-C、`SKILL.md` 一致：一律用 `--output_format all`，默认给 txt |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | Drawbacks 里两套 Whisper 用法一句注明 QUES-B 和 youtube-summarize 的 DSGN-E（SDD 的 ARD-EF） |
+| 0.2.5 | 2026-12-27 | Open Questions：QUES-C 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |

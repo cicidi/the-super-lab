@@ -47,7 +47,7 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 spec 还含糊或决定还没做完时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 先认清工单。</strong> 用户给了工单的编号或链接时，先从 tracker 读出工单和它写明的 spec，报出工单标题再动手；说不清是哪一张就问用户（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-I">ARD-I</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 动手前先分类。</strong> 先判断这次改动是行为改动还是只改实现（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>）。 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。 SKILL.md 按 skill 名和文件名指向 spec-organize 的 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>，不写路径，因为两个 skill 不在一个 plugin 里（commit 18ba336，<a class="id-ref" href="#QUES-A">QUES-A</a>）。 要改 spec 时，用 <code>/spec-write</code> 去改。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 动手前先分类。</strong> 先判断这次改动是行为改动还是只改实现（<a class="id-ref" href="../prd/implement-prd.html#PRD-F">PRD-F</a>）。 行为改动指外部能观察到的行为变了，要同时改 spec；重构、改名、内部优化、换框架都不用改 spec。 例外：改的是 design 里写了的名字时，design 跟着改（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>，ARD-EG）。 SKILL.md 按 skill 名和文件名指向 spec-organize 的 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a>，不写路径，因为两个 skill 不在一个 plugin 里（commit 18ba336，<a class="id-ref" href="#QUES-A">QUES-A</a>）。 要改 spec 时，用 <code>/spec-write</code> 去改。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 在约定的接入点做 TDD。</strong> TDD 指先写一个会失败的测试，再写刚好让它通过的代码（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 seam（接入点）指测试能插进去观察行为的位置，例如一个公开函数或一个接口；SKILL.md 要求只在事先商量好的接入点上做。 这一步转调 <code>/auto-tdd</code>，由 auto-tdd 问用户用基本模式还是自动模式（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。 原版的 <code>/tdd</code> 已在 commit 6086424 并入 auto-tdd。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 测试节奏。</strong> 类型检查和单个测试文件要经常跑；全量测试只在最后跑一次（<a class="id-ref" href="../prd/implement-prd.html#PRD-C">PRD-C</a>）。 这样每一步都能很快得到反馈，中途也不用反复花时间跑全量测试。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 做完先审查。</strong> 全部完成后先用 <code>/matt-code-review</code> 审查这次的改动（<a class="id-ref" href="../prd/implement-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）。 没装 matt-code-review 时，退回通用的 <code>/code-review</code>。</p>
@@ -216,7 +216,9 @@ flowchart TD
   start([&quot;开始：动 spec 之前&quot;])
   classify[&quot;给这次改动分类：spec-organize 这个 skill 的&lt;br/&gt;CONTENT-PRIORITY.md 和 AUTHORITY-BY-CONCERN.md&lt;br/&gt;规定了行为改动和只改实现的区别；&lt;br/&gt;加载那个 skill 来找到它的文件夹&quot;]
   outside{&quot;这项工作改了外面的人能看到的行为、&lt;br/&gt;一个决策、一个任务&lt;br/&gt;或一个测试吗？&quot;}
-  none([&quot;结束：不改 spec（重构、改名、&lt;br/&gt;内部优化，或者&lt;br/&gt;框架迁移）&quot;])
+  named{&quot;改的是 design 里写了的名字吗：&lt;br/&gt;接口、接口上的方法、字段、错误码？&quot;}
+  rename[[&quot;在同一个 PR 里用 spec-write&lt;br/&gt;改 design 里写它的地方&quot;]]
+  none([&quot;结束：不改 spec（重构、内部优化、&lt;br/&gt;框架迁移，或者改的名字&lt;br/&gt;design 里没写）&quot;])
   write[[&quot;在同一个 PR 里用 spec-write 把三份&lt;br/&gt;都更新：design、impl-plan 和 test-plan&quot;]]
   design[&quot;design：现在的行为是什么样&quot;]
   impl[&quot;impl-plan：做这件事的任务&quot;]
@@ -228,7 +230,10 @@ flowchart TD
   done([&quot;结束：spec 和代码一起交付&quot;])
   start --&gt; classify
   classify --&gt; outside
-  outside --&gt;|&quot;否&quot;| none
+  outside --&gt;|&quot;否&quot;| named
+  named --&gt;|&quot;否&quot;| none
+  named --&gt;|&quot;是&quot;| rename
+  rename --&gt; done
   outside --&gt;|&quot;是&quot;| write
   write --&gt; design
   design --&gt; impl
@@ -493,6 +498,11 @@ flowchart TD
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#DSGN-H">DSGN-H</a>、Alternatives Considered、<a class="id-ref" href="#DSGN-A">DSGN-A</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 和 Flow：改的是 design 里写了的名字时，design 跟着改（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
