@@ -199,7 +199,7 @@ last_verified: 2026-12-27
 
 **代价。** 多了要维护和测试的代码；标准里的格式一改，脚本要在同一个 PR 里改。步骤不在 skill 的文字里了，出错时模型只能靠脚本打印的说明，所以每条拒绝都要写明原因和怎么修。
 
-**还没有做的。** 到 2026-12-28 为止，skill 还没有调用这些脚本，这是 [IMPL-BU](../impl-plan/spec-driven-development-impl-plan.md#impl-bu--skill-改用脚本)。
+**还没有做的。** 2026-12-28 skill 已经改成调用这些脚本（[IMPL-BU](../impl-plan/spec-driven-development-impl-plan.md#impl-bu--skill-改用脚本)）。还差两件：用缩短后的 skill 跑一遍评测，和缩短之前比，分数不低才合并；然后合并。
 
 **谁定的。** 用户 2026-12-27 定的是上面引的两句话；2026-12-28 用户放行了剩下的全部工作，不用再逐项批准。
 
@@ -213,6 +213,16 @@ agent 定的，用户还没看过：
 - `spec.py`：建文档时名字太像就拒绝，要加 `--clash-accepted` 才继续；10 行、200 字符的上限也管 `log`、`mark` 和 `decide`；问题标成已定时，Blocking 一起改成 `no`；INDEX 只更新，不重建；分拣表和审查报告没有被 git 忽略时，写进本机的 `.git/info/exclude`。
 - `sdd_tracker.py` 里 agent 定的，见 spec-ticket 的[决定记录](../../skill-factory/features/spec-ticket/decision-history/spec-ticket-decision-history.md) ARD-Y。
 - 新增 PRD-AJ，把用户的要求写成一条需求。
+
+skill 改用脚本时（IMPL-BU），agent 又定了下面几条，用户也还没看过：
+
+- tracker 的脚本不在或者不能运行时，告诉用户并停下，不手工改 tracker；Jira 没有脚本，照 spec-ticket 的 `JIRA.md` 手工做。`spec.py` 不在时可以照 `SPEC-STANDARD.md` 手工写，因为写错了检查脚本和审查还能发现。
+- spec-write 不再每次把 `SPEC-STANDARD.md` 整份读完，改成按这次的工作查表读几节，拿不准才读整份。
+- wayfinder 删掉安装时四个接口的设置，要换 skill 就写在地图的 Notes 里（wayfinder design 的 QUES-K，等用户确认）。
+- 不是 SDD 的 GitHub 仓库里，wayfinder 认领时也由脚本加标签和评论，不再把 issue 指派给自己。
+- spec-pipeline 只剩一页指路，七个方法文件删掉；它们的内容已经在 pipeline design、wayfinder、spec-write 和 spec-ticket 里。
+- spec-review 的验收部分搬到 `ACCEPTANCE.md`，验收时才读；审一个 parent feature 时总是分几个审查者一起审。
+- gold 评测里的模型不能用工具，所以提示词里附上 `spec.py new` 会写出的模板（spec-checks 的 DSGN-K）。
 
 <a id="ard-el"></a>
 
@@ -2003,3 +2013,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 4.9.0 | 2026-12-27 | 新增 ARD-EK：删减 SDD 的 spec，准确第一，可读第二，字数最后（用户 2026-12-27）；复核后保留 ARD-DY、ARD-EB、ARD-EE、ARD-EF、ARD-EG、ARD-EH、ARD-H（agent 判的）。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 4.10.0 | 2026-12-28 | 新增 ARD-EL：文档标准只写一份；ARD-EF、ARD-EG、ARD-EH、ARD-CI、ARD-AJ、ARD-H 各加「后来的修改」；复核后保留 ARD-EG、ARD-EH、ARD-EI、ARD-EK（agent 判的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的） |
 | 4.11.0 | 2026-12-28 | 新增 ARD-EM：能由脚本做的事由脚本做（用户 2026-12-27；细则是 agent 定的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的） |
+| 4.12.0 | 2026-12-28 | ARD-EM：skill 已经改成调用脚本，还差评测和合并；补上这一步里 agent 定的七条。按例外做（ARD-ED；这次改动是用户要求的） |

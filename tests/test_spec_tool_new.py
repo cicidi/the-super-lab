@@ -50,6 +50,7 @@ def test_a_feature_without_a_folder_waits_for_the_user(repo):  # noqa: F811
     feature(repo, "payments")
     said = spec(repo, "new", "payment", "prd", code=1)
     assert "ww feature create payment" in said and "confirm" in said and "payments" in said
+    assert "mkdir -p docs/features/payment`" in said  # `ww feature create` makes no folder for a name it already knows
     assert not (repo / "docs/features/payment").exists()
 
 
@@ -98,7 +99,7 @@ def test_the_form_of_a_review_follows_what_is_reviewed(repo):  # noqa: F811
     assert "# Gap Report — limits" in quick.read_text() and "## Worth Discussing (3)" in quick.read_text()
     spec(repo, "new", "top", "review", "--topic", "limits")  # a parent
     full = repo / f"docs/features/top/raw/review/{TODAY}-spec-review-limits.md"
-    assert "# Review Report — limits" in full.read_text() and "## Accepted Findings" in full.read_text()
+    assert "# Review Report — limits" in full.read_text() and "| Finding | Evidence | Fix |" in full.read_text()
     spec(repo, "new", "demo", "review", "--topic", "limits", "--full")
     assert (quick.parent / f"{TODAY}-spec-review-limits.md").is_file()
 

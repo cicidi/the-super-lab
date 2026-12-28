@@ -34,7 +34,7 @@
         <h2 id="implement--ticket-状态规则在哪里两份记录谁来把关">implement — ticket 状态：规则在哪里，两份记录，谁来把关</h2>
 <p>本篇是 <a href="implement-design.html">implement design</a> 的分篇（part），补充入口文件里的 <a class="id-ref" href="implement-design.html#DSGN-J">DSGN-J</a>。13 个必备章节只在入口文件里。 需求是 <a href="../prd/implement-prd.html">PRD</a> 的 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>，决策是 <a href="../decision-history/implement-decision-history.html#ard-h">decision-history</a> 的 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-H">ARD-H</a>。</p>
 <p>先说明几个词。 ticket（工单）指 spec-ticket 这个 skill 按 impl-plan 开出的一张张任务单。 tracker 指存放工单的地方，可以是 GitHub 的 issue、Jira，或者本机的 markdown 文件。 认领（claim）指在工单上写明「这一张我在做」，免得两个会话做同一件事。 agent 指读 <code>SKILL.md</code> 并照着做事的 AI 编程助手。 hook 指 Claude Code 在固定时机自动运行的脚本；git 钩子指 git 在提交时自动运行的脚本，两者不是一回事。 检出指 git 仓库的主目录，或者它的一个 worktree（同一个仓库另开的工作目录）。 SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的那套做法。</p>
-<p>implement 每一步怎么走，已经画在入口文件的 <a href="implement-design.html#flow">Flow 一节</a>里：先接手、挑工单、认领、标成完成、写交接，以及用哪个 tracker。本篇不再讲一遍。 本篇只写流程图和 <a class="id-ref" href="implement-design.html#DSGN-J">DSGN-J</a> 没有说的三件事：这些规则各写在哪里（<a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a>），implement 手里的两份进度记录各管什么（<a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a>），哪些规则有程序检查、哪些只靠 agent 照着做（<a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a>）。 本篇按 commit <code>660a6b1</code>（2026-12-25）的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a>（下称 SKILL.md）和 <a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 核对。</p>
+<p>implement 每一步怎么走，已经画在入口文件的 <a href="implement-design.html#flow">Flow 一节</a>里：先接手、挑工单、认领、标成完成、写交接，以及用哪个 tracker。本篇不再讲一遍。 本篇只写流程图和 <a class="id-ref" href="implement-design.html#DSGN-J">DSGN-J</a> 没有说的三件事：这些规则各写在哪里（<a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a>），implement 手里的两份进度记录各管什么（<a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a>），哪些规则有程序检查、哪些只靠 agent 照着做（<a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a>）。 本篇按 2026-12-28 的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a>（下称 SKILL.md）和 <a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 核对。</p>
 <a id="dsgn-j-a--规则各写在哪里"></a><h3 id="DSGN-J-A"><a id="dsgn-j-a"></a><a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a> — 规则各写在哪里</h3>
 <p>implement 自己不直接改 tracker。SKILL.md 的 Ticket status 一节规定，每一次改动都通过 spec-ticket 的操作完成，所以大部分规则不归本 feature 管。 下表说明想查一件事的时候该看哪里。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td>用的是哪个 tracker</td>
-<td>入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 <code>ww tracker resolve</code>；它答不了时读哪里，规则在 SDD pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>，spec-ticket 照着做的那一条是它 design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-C</a></td>
+<td>由 spec-ticket 的脚本找，见入口文件 Flow 一节的「用的是哪个 tracker」。它按什么顺序找，规则在 SDD pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>，spec-ticket 照着做的那一条是它 design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-C</a></td>
 </tr>
 <tr>
 <td>认领、完成、交接、接手在 tracker 里各写下什么</td>
@@ -63,7 +63,7 @@
 </tr>
 <tr>
 <td>tracker 是 Jira 时怎么办</td>
-<td>入口文件 Flow 一节各图里标着 Jira 的分支：同样运行 spec-ticket 的操作，Jira 上没有测过（入口文件的 <a class="id-ref" href="implement-design.html#QUES-F">QUES-F</a>）</td>
+<td>脚本会停下，照 <a href="../../../../../../../skills/spec-ticket/JIRA.md"><code>skills/spec-ticket/JIRA.md</code></a> 手工做同样的操作，Jira 上没有测过（入口文件的 <a class="id-ref" href="implement-design.html#QUES-F">QUES-F</a>）</td>
 </tr>
 </tbody></table></div>
 <a id="dsgn-j-b--两份进度记录"></a><h3 id="DSGN-J-B"><a id="dsgn-j-b"></a><a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a> — 两份进度记录</h3>
@@ -85,8 +85,8 @@
 </tr>
 <tr>
 <td>谁来写</td>
-<td>implement 调用 spec-ticket 的 <code>claim</code>、<code>done</code>、<code>handoff</code></td>
-<td>implement 自己用 Edit 工具改（入口文件的 <a class="id-ref" href="implement-design.html#DSGN-K">DSGN-K</a>）</td>
+<td>implement 运行 spec-ticket 的脚本：<code>claim</code>、<code>done</code>、<code>handoff</code></td>
+<td>implement 运行 <code>spec.py mark</code>，少数情况用 Edit 工具（入口文件的 <a class="id-ref" href="implement-design.html#DSGN-K">DSGN-K</a>）</td>
 </tr>
 <tr>
 <td>给谁看</td>
@@ -115,18 +115,18 @@
 </tr>
 <tr>
 <td>不开工被别的工单挡住的工单</td>
-<td>只靠 agent</td>
-<td>SKILL.md 的 Pick 一条</td>
+<td>一半有程序。脚本的 <code>next</code> 不把它列成能做的，<code>claim</code> 拒绝它；agent 不运行脚本，就没有东西拦住</td>
+<td>SKILL.md 的 Ticket status；spec-ticket 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-P</a></td>
 </tr>
 <tr>
 <td>不开工别的会话占着的工单</td>
-<td>只靠 agent。spec-ticket 的 skill 现在写给 agent 的仍是手工的几步。命令 <code>tools/sdd_tracker.py claim</code>（spec-ticket 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-P</a>）会拒绝认领别人占着的、被挡住的和已关闭的工单，但要 agent 去运行它；到 2026-12-28 skill 还没有调用它</td>
+<td>一半有程序，和上一行一样：<code>claim</code> 拒绝，但要 agent 去运行它</td>
 <td><a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 claim 一节；分篇「tracker 和交接」的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领">PIPE-H-D</a></td>
 </tr>
 <tr>
 <td>做完以后把工单标成完成</td>
 <td>只靠 agent</td>
-<td>SKILL.md 的 Mark it done 一条</td>
+<td>SKILL.md 的 Ticket status</td>
 </tr>
 <tr>
 <td>停下之前写交接</td>
@@ -140,11 +140,11 @@
 </tr>
 <tr>
 <td>SKILL.md 里一直写着这些规则</td>
-<td>程序。测试 <a href="../../../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a> 检查 implement 的 SKILL.md 里有五句话：先接手、用 spec-ticket 认领、停下时写交接、没有 feature 不改文件、读全局的 <code>tracker:</code> 一行</td>
-<td>SDD test-plan 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a>；2026-12-25 运行这个文件，4 个测试全部通过</td>
+<td>程序。测试 <a href="../../../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a> 检查 implement 的 SKILL.md 里有这几条规则：加载 spec-ticket 用它的脚本、先接手、先认领、停下时写交接、没有 feature 不改文件</td>
+<td>SDD test-plan 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a></td>
 </tr>
 </tbody></table></div>
-<p>标着「只靠 agent」的三条，没有程序会自己去查。2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a>，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 2026-12-28 起有了 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a>。agent 运行 <code>claim</code> 时它检查前两条，运行 <code>done</code> 时它把工单标成完成；agent 不运行，还是没有东西拦住。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a href="implement-design.html">QUES-E</a>。</p>
+<p>agent 不运行脚本时，没有程序会自己去查工单的状态：「一半有程序」的那两条和标着「只靠 agent」的那一条都是这样。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a href="implement-design.html">QUES-E</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -190,6 +190,11 @@
 <td>0.4.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a>、<a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a>：<code>claim</code> 和 <code>done</code> 现在有命令，但 skill 还没有调用它（spec-ticket 的 <a class="id-ref" href="../../spec-ticket/decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-28</td>
+<td>skill 改用脚本以后，<a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a>、<a class="id-ref" href="#DSGN-J-B">DSGN-J-B</a>、<a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a> 照改（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

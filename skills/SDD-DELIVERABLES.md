@@ -4,9 +4,9 @@ Initiative spec: `docs/features/spec-driven-development/`. Deliverable skills ar
 
 | Skill | Role |
 |---|---|
-| [spec-pipeline](spec-pipeline/SKILL.md) | Phase orchestration, reader trigger |
+| [spec-pipeline](spec-pipeline/SKILL.md) | Signpost only: which skill to use for what, and other SDD methods; the phases are in its design |
 | [spec-ingest](spec-ingest/SKILL.md) | Sorts existing chat or files into prd / design / decision-history / impl-plan / test-plan items and hands them to spec-write |
-| [spec-organize](spec-organize/SKILL.md) | Standard, placement, lint, INDEX |
+| [spec-organize](spec-organize/SKILL.md) | Standard, placement, lint, consolidate and sync |
 | [spec-write](spec-write/SKILL.md) | The start of any spec work (ARD-EI); committed prose edits; runs spec-review before commit when the user agrees |
 | [spec-review](spec-review/SKILL.md) | Mechanical + semantic review |
 | [wayfinder](../import-skills/wayfinder/SKILL.md) | Progress record = map issue in the private tracker, only when there are decisions (ARD-CT); recap on resume; review gate before commit; Downstream blocked by open blocking QUES |
@@ -15,4 +15,4 @@ Initiative spec: `docs/features/spec-driven-development/`. Deliverable skills ar
 | [spec-publish](spec-publish/SKILL.md) | Deploy each project's spec HTML site to `localhost:8099/specs/` on this machine |
 | [spec-html-standard](spec-html-standard/SPEC-HTML-STANDARD.md) | Human reader HTML rules (**DSGN-N** summary); Mermaid: [MERMAID-PATTERNS.md](spec-html-standard/MERMAID-PATTERNS.md) |
 
-**Harness:** `./tools/run_sdd_mechanical.sh` · **Tools:** `tools/README-SDD.md` · **Spec bundle:** parent PRD `version` → `python3 tools/build_spec_skills.py` · **Pipeline ops:** `spec-pipeline/INDEX.md` · **Eval matrix:** `spec-organize/tests/eval/TST-J-MATRIX.md`.
+**Harness:** `./tools/run_sdd_mechanical.sh` · **Tools:** `tools/README-SDD.md` · **Spec bundle:** parent PRD `version` → `python3 tools/build_spec_skills.py` · **Eval matrix:** `spec-organize/tests/eval/TST-J-MATRIX.md`.

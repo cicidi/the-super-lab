@@ -46,7 +46,7 @@ def compare(report: str, lint: str, known: set[str]) -> tuple[list[Pair], list[P
     nice = {(r[1], _name(r[2])) for r in rows if len(r) == 4 and r[0] == "nice"}
     cited, invented = set(), set()
     for line in report.splitlines():
-        checks = set(re.findall(r"`([a-z_]+)`", line)) & known
+        checks = set(re.findall(r"`([a-z0-9_]+)`", line)) & known
         names = set(re.findall(r"[\w.-]+\.(?:md|html|yaml|svg)\b", line))
         # A finding about a directory has no file to name, so its check id is enough.
         right = {(c, n) for c, n in must if c in checks and (n in names or "." not in n)}
@@ -138,7 +138,8 @@ def finish(path: Path) -> None:
     lint = _lint(repo, feature.relative_to(repo).as_posix())
     missed, invented = compare(report, lint, _known(lint))
     wrong += check_summary(report, levels) + present_after_all(report, repo, feature)
-    wrong += [f"the finding `{check}` {name} of the checker is not in the report; add a row that names both" for check, name in missed]
+    said = {(r[0], _name(r[1])): r[2] for line in lint.splitlines() if len(r := line.split("\t")) == 3}
+    wrong += [f"the finding `{pair[0]}` {pair[1]} of the checker is not in the report ({said[pair]}); add a row that names both" for pair in missed]
     wrong += [f"the report cites `{check}` for {name}, and the checker does not report that; take it out, or write the word without backticks when it is no check id" for check, name in invented]
     for line in wrong:
         print(line)

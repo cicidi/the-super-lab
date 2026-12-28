@@ -1,87 +1,40 @@
-# Spec HTML Standard (enforceable summary)
+# Spec HTML Standard
 
-**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md` (**DSGN-N**). PRD: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md` (**PRD-A–P**). If this file and **DSGN-N** diverge, **fix the design first**, then update this summary.
+**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md` (**DSGN-N**), with its PRD beside it. How the pages look and how the directory is ordered is written there, and the site builder carries it out. If this file and **DSGN-N** differ, fix the design first, then this file.
 
-**Not a skill.** Expression rules: [SPEC-PRESENTATION.md](SPEC-PRESENTATION.md). Agents assemble reader HTML from this standard. spec-write edits markdown; spec-review checks fidelity. No separate `spec-reader` skill.
+Not a skill: the rules for the HTML pages of a spec, read by **spec-write** and **spec-review**. How to express a spec is in [SPEC-PRESENTATION.md](SPEC-PRESENTATION.md).
 
-Hand-maintained HTML (ARD-AK) sets `spec-paired` to `hand-maintained`, `spec-source` to the repo path of the markdown, and `spec-source-sha256` to that file's hash. A mismatch fails `paired_html_stale`. Generated readers omit this meta and are rebuilt. Its changelog has one row for every date in the markdown Change Log (NICE, ARD-BA / ARD-BN). `<!-- html-skip -->` may wrap L4, not L1 or a struck sentence. Struck sentences stay in the HTML. One button switches between showing the strikethrough and hiding it.
+## Site
 
-## Output (MUST)
+- The committed `.md` is the only source; the HTML is derived from it. A script makes every page: never write or edit a generated page by hand. When a page is wrong, correct the markdown, or the script.
+- One website holds the whole project (ARD-BG). Its entry is `docs/book/html/index.html`, and the other pages mirror `docs/features/`. It is deployed to `http://localhost:8099/specs/<project>/` with `/spec-publish`, never to GitHub Pages (ARD-DA).
+- Which pages are out of date: run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py" --check` from the repository whose site it is; in a the-super-lab checkout, run its own `tools/build_sdd_site.py`. The same command without `--check` rebuilds the site.
+- After a spec edit, tell the user which pages are out of date and ask whether to rebuild now. Before any commit that changes markdown, rebuild without asking, so that the committed HTML matches the markdown (ARD-CF).
+- When a page shows that the spec itself is wrong or contradicts itself, ask the human, correct the markdown, and build again.
+- A page shows everything its markdown holds. So put no secret and no raw evaluation text into the markdown; give the path of the raw text instead.
 
-- Path: `docs/book/html/<parent>/<parent>-reader.html`. Other spec HTML mirrors `docs/features/` under `docs/book/html/` (ARD-BF)
-- Source of truth: committed `.md` only; HTML is **derived**
-- Scope: parent types present (`prd`, `design`, `impl-plan`, `test-plan`, `decision-history`; `how-to` optional); each `features/<sub>/` at least **design** (+ other types if committed)
+## Fidelity (MUST)
 
-## Fidelity (MUST — no over-trimming)
+A page loses nothing that decides. The levels are defined in `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`, Levels of content.
 
-Align with document-standard **DSGN-I**:
-
-| Level | In HTML |
+| Level | On the page |
 |---|---|
-| **L1** | Full: MUST/forbidden rows, req/test/impl/decision **table rows**, contract table rows, Out of Scope, IDs — **not** one-paragraph substitutes for whole sections |
-| **L2** | Keep facts; may shorten wording, not drop conclusions |
-| **L3** | May compress + link to canonical md |
-| **L4** | Omit body; **MUST** link to md |
+| **L1** | Complete: every rule, every table row and every id. One paragraph never stands in for a section |
+| **L2** | The facts stay; the wording may be shorter, but no conclusion is dropped |
+| **L3** | May be compressed, with a link to the markdown |
+| **L4** | The body may be left out; the link to the markdown stays |
 
-**IDs (**DSGN-F**):** Every ID is visible in HTML as written in md (for example `PRD-`, `DSGN-`, `ARD-`, `IMPL-`, `TST-`).
+- Every id is visible as written in the markdown.
+- Struck sentences stay on the page. One button switches between showing and hiding them.
+- `<!-- html-skip -->` in the markdown may wrap L4, never L1 and never a struck sentence.
+- Not allowed: a page of summaries only, headings without their sections, or raw markdown shown as the page.
+- The text and the committed SVG figures open offline in the browser. Fonts and Mermaid may load from the network.
 
-**MUST NOT:** executive-summary-only tabs; fetch + raw md in `<pre>` as main UI; drop **DSGN-***/**PIPE-*** section bodies while keeping headers only.
+## Pages the site builder does not make
 
-**MAY:** HTML tables with same row set; callouts; flows; part files as sections/sub-tabs inside one tab.
-
-## Structure (MUST)
-
-- Page header: reading assembly; edit `.md` first; parent slug
-- Tabs: parent (one per type); children (per sub-feature)
-- Per tab footer: `Canonical:` path(s); all parts listed if split
-
-## Site (MUST, ARD-BG)
-
-One website for the whole project. Entry: `docs/book/html/index.html`.
-
-- Each spec HTML page is one line in the directory.
-- The directory opens a feature. It does not dump every feature's pages into one flat list with no feature.
-- Inside a feature, the left column is that feature's directory. The right column is the page.
-- Every page is reachable from the entry. The site is deployed to `http://localhost:8099/specs/<project>/`, beside the walter-worker dashboard, with `/spec-publish`; not to GitHub Pages (ARD-DA).
-- The left directory shows hierarchy and numbers: 1 prd, 2 decision-history, 3 design, 4 impl plan, 5 test plan, 6 how to, 10 sub-feature (ARD-BI). Design parts and the reader expand under 3. Sub-features expand under 10. Pipeline has no HTML page.
-- Every directory line, its number included, uses one font, size and weight. Each line keeps the same left column for the expand mark (empty on a leaf), so one level lines up (ARD-CS).
-- When a page opens, every branch of the directory is closed; a click opens it (ARD-DM).
-- After a spec edit, spec-write tells the user which pages are stale and asks whether to rebuild now; before any commit that changes markdown it rebuilds, so committed HTML matches the markdown (ARD-CF). It does not invent a second layout (DSGN-N-E, reader PRD-M).
-
-Rebuild: `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py"`, run from the repository whose site it is (ARD-DU); in the-super-lab, `python3 tools/build_sdd_site.py`, which rebuilds the reader too
-
-Research features show their own types at the same positions: 1 proposal, 2 judgment-log, 3 synthesis, 4 monitoring-plan, 5 verification (ARD-CM).
-
-## Build version (MUST, ARD-CN, ARD-CX)
-
-- Every build of the site or the reader adds 1 to the repo's build number in `docs/book/html/build-version.txt` and prints `build <N>` on the home page only; on every page it made all pages conflict when two rebuilt branches merged. `tools/build_sdd_site.py` does this; a stand-alone `tools/build_sdd_reader.py` run hands over to it.
-- The build number is separate from the skill bundle version (ARD-CK). A comparison-only check and a CI rebuild pass `--no-bump`.
-- A page generated by spec-to-demo and a page published with the Artifact tool follow the same rule: each generation or republish raises the version shown on the page by 1.
-- The `build_version` check fails when the home page does not show the current number, or when another page prints one.
-
-## Links (MUST, DSGN-N-K)
-
-- An ID (`PRD-`, `DSGN-`, `ARD-`, `IMPL-`, `TST-`, `PIPE-`, `QUES-`) links to its definition. If the text names the owning feature ("parent design 的 DSGN-A", or `<feature>/<id>`), link there. Only an unqualified ID resolves in the same feature first, then the parent.
-- A path written in the body is a link. A `.md` under `docs/features/` links to the same path under `docs/book/html/` with `.html`. A source with no page of its own (pipeline design) links to its section in the reader page. Any other file that exists links to that file, except when the pages are written outside the project (`--out`): then it stays text.
-
-## Visual and technical (DSGN-N-D)
-
-- MUST: body text and committed SVG figures open offline in the browser (reader PRD-O, ARD-CB). Fonts and Mermaid may load from the network.
-- NICE: site skin uses diagram-design default tokens and typography (ARD-CA).
-- MUST: no runtime `.md` fetch for main content; no secrets and no raw eval text in the page.
-- NICE: one site-wide style for layout, ID tags, cards, and callouts (ARD-BY).
-
-## Workflow
-
-- **spec-write:** after the markdown edit, tell the user which HTML pages are stale and ask whether to rebuild the one site now (the Rebuild command above); before any commit that changes markdown, rebuild so the committed HTML matches (ARD-CF)
-- Conflict or spec bug found while assembling → **Ask human** → fix md → regenerate HTML
-- SDD parent: `python3 tools/build_sdd_site.py` (rebuilds the site and the reader) then `python3 tools/validate_sdd_reader.py`
+- **A hand-maintained page (ARD-AK)** sets `spec-paired` to `hand-maintained`, `spec-source` to the path of the markdown in the repository, and `spec-source-sha256` to the hash of that file. After a change of the markdown, bring the page and the hash up to date; until then the check reports `paired_html_stale`. Its changelog has a row for every date in the markdown Change Log (NICE, ARD-BA).
+- **A page made by spec-to-demo or published with the Artifact tool** shows a version, and each new generation or publication raises it by 1 (ARD-CN).
 
 ## Diagrams
 
-- Committed `![alt](<doc-stem>-fig-<slug>.svg)` beside the citing `.md`; build inlines SVG (ARD-CA).
-- Mermaid fenced blocks remain allowed; reader build renders them ([MERMAID-PATTERNS.md](MERMAID-PATTERNS.md) samples). ASCII flows remain allowed; do not drop L1 labels when converting.
-
-## Reference (structure OK, content must meet fidelity)
-
-`docs/book/html/spec-driven-development/spec-driven-development-reader.html` in the the-super-lab repository.
+A figure is an SVG file beside the `.md` that cites it, `![alt](<doc-stem>-fig-<slug>.svg)`; the builder puts it into the page (ARD-CA). Mermaid blocks and diagrams drawn with text characters are allowed too; samples are in [MERMAID-PATTERNS.md](MERMAID-PATTERNS.md). Do not drop an L1 label when you convert one form into another.

@@ -23,7 +23,7 @@ SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的
 
 implement 每一步怎么走，已经画在入口文件的 [Flow 一节](implement-design.md#flow)里：先接手、挑工单、认领、标成完成、写交接，以及用哪个 tracker。本篇不再讲一遍。
 本篇只写流程图和 DSGN-J 没有说的三件事：这些规则各写在哪里（DSGN-J-A），implement 手里的两份进度记录各管什么（DSGN-J-B），哪些规则有程序检查、哪些只靠 agent 照着做（DSGN-J-C）。
-本篇按 commit `660a6b1`（2026-12-25）的 `import-skills/implement/SKILL.md`（下称 SKILL.md）和 `skills/spec-ticket/SKILL.md` 核对。
+本篇按 2026-12-28 的 `import-skills/implement/SKILL.md`（下称 SKILL.md）和 `skills/spec-ticket/SKILL.md` 核对。
 
 ## DSGN-J-A — 规则各写在哪里
 
@@ -33,11 +33,11 @@ implement 自己不直接改 tracker。SKILL.md 的 Ticket status 一节规定�
 | 想知道的事 | 写在哪里 |
 |---|---|
 | implement 在什么时候做哪一步 | 入口文件 Flow 一节的三张图：「第一次编辑之前」「收尾」「提前停下、PR 合并之后，或会话快结束时」 |
-| 用的是哪个 tracker | 入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 `ww tracker resolve`；它答不了时读哪里，规则在 SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)，spec-ticket 照着做的那一条是它 design 的 [DSGN-C](../../spec-ticket/design/spec-ticket-design.md) |
+| 用的是哪个 tracker | 由 spec-ticket 的脚本找，见入口文件 Flow 一节的「用的是哪个 tracker」。它按什么顺序找，规则在 SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)，spec-ticket 照着做的那一条是它 design 的 [DSGN-C](../../spec-ticket/design/spec-ticket-design.md) |
 | 认领、完成、交接、接手在 tracker 里各写下什么 | spec-ticket design 的 [DSGN-O](../../spec-ticket/design/spec-ticket-design.md)，和它 Flow 一节的 claim、done、handoff、resume 四张图；命令写下的每种评论见同一篇的 DSGN-Q。格式定在 SDD pipeline design 的分篇 [tracker 和交接](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md)（PIPE-H-D 到 PIPE-H-F） |
 | tracker 是本机文件时，文件在哪里、状态怎么写 | spec-ticket design 的 [DSGN-J](../../spec-ticket/design/spec-ticket-design.md)，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 `~/.ww/tracker/<f>/` 下，`<f>` 是 feature 的名字 |
 | GitHub 上的 issue 为什么分机器 | 分篇「tracker 和交接」的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)：每个 issue 带一个本机的 `host:` 标签 |
-| tracker 是 Jira 时怎么办 | 入口文件 Flow 一节各图里标着 Jira 的分支：同样运行 spec-ticket 的操作，Jira 上没有测过（入口文件的 QUES-F） |
+| tracker 是 Jira 时怎么办 | 脚本会停下，照 `skills/spec-ticket/JIRA.md` 手工做同样的操作，Jira 上没有测过（入口文件的 QUES-F） |
 
 ## DSGN-J-B — 两份进度记录
 
@@ -47,7 +47,7 @@ implement 做完一件事，要在两个地方记下来。两处记的东西不�
 |---|---|---|
 | 记的是什么 | 一张工单有没有会话在做、做完没有、停下时还剩什么 | impl-plan 里一个 `IMPL-*` 任务的状态，和 test-plan 里一个 `TST-*` 用例的结果 |
 | 放在哪里 | tracker 里，不进代码仓库 | 代码仓库 `docs/features/` 下的 spec 文档里，随提交一起走 |
-| 谁来写 | implement 调用 spec-ticket 的 `claim`、`done`、`handoff` | implement 自己用 Edit 工具改（入口文件的 DSGN-K） |
+| 谁来写 | implement 运行 spec-ticket 的脚本：`claim`、`done`、`handoff` | implement 运行 `spec.py mark`，少数情况用 Edit 工具（入口文件的 DSGN-K） |
 | 给谁看 | 下一个会话。它先运行 spec-ticket 的 `resume`，从 tracker 找到该从哪里接着做 | walter-worker dashboard（walter-worker 的分析面板），它按这些标记统计进度 |
 
 这张表的每一格都出自 SKILL.md 的 Ticket status 和 Progress marks 两节。
@@ -69,15 +69,14 @@ GitHub 上，spec-ticket 按本机的 `host:` 标签挑 issue 来读（[PIPE-H-B
 | 规则 | 靠什么保证 | 出处 |
 |---|---|---|
 | 检出里没有写明 feature 时不能改文件 | 程序。walter-worker 安装的 hook 拒绝这次修改，agent 运行 `git commit` 时再查一次 | SDD pipeline design 的分篇[每个会话都有 feature](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md)（PIPE-H-I） |
-| 不开工被别的工单挡住的工单 | 只靠 agent | SKILL.md 的 Pick 一条 |
-| 不开工别的会话占着的工单 | 只靠 agent。spec-ticket 的 skill 现在写给 agent 的仍是手工的几步。命令 `tools/sdd_tracker.py claim`（spec-ticket 的 [DSGN-P](../../spec-ticket/design/spec-ticket-design.md)）会拒绝认领别人占着的、被挡住的和已关闭的工单，但要 agent 去运行它；到 2026-12-28 skill 还没有调用它 | `skills/spec-ticket/SKILL.md` 的 claim 一节；分篇「tracker 和交接」的 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领) |
-| 做完以后把工单标成完成 | 只靠 agent | SKILL.md 的 Mark it done 一条 |
+| 不开工被别的工单挡住的工单 | 一半有程序。脚本的 `next` 不把它列成能做的，`claim` 拒绝它；agent 不运行脚本，就没有东西拦住 | SKILL.md 的 Ticket status；spec-ticket 的 [DSGN-P](../../spec-ticket/design/spec-ticket-design.md) |
+| 不开工别的会话占着的工单 | 一半有程序，和上一行一样：`claim` 拒绝，但要 agent 去运行它 | `skills/spec-ticket/SKILL.md` 的 claim 一节；分篇「tracker 和交接」的 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领) |
+| 做完以后把工单标成完成 | 只靠 agent | SKILL.md 的 Ticket status |
 | 停下之前写交接 | 一半有程序。agent 没写时，hook 在会话关闭后补一条自动交接。自动交接不释放认领，所以那张工单要等认领满 24 小时，别的会话才能接手；这后半句是本篇的推断，由 PIPE-H-L 和 PIPE-H-D 两条合起来得出 | 分篇「每个会话都有 feature」的 PIPE-H-L；PIPE-H-D |
 | 只改进度标记的提交要有 `Tracker:` 一行，不用 `Spec-Review:` 一行 | 程序。git 钩子 `tools/git-hooks/commit-msg` 调用 `tools/check_commit_gates.py` | SDD 的 ARD-DE；入口文件 Flow 一节的「收尾」 |
-| SKILL.md 里一直写着这些规则 | 程序。测试 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 implement 的 SKILL.md 里有五句话：先接手、用 spec-ticket 认领、停下时写交接、没有 feature 不改文件、读全局的 `tracker:` 一行 | SDD test-plan 的 TST-AF；2026-12-25 运行这个文件，4 个测试全部通过 |
+| SKILL.md 里一直写着这些规则 | 程序。测试 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 implement 的 SKILL.md 里有这几条规则：加载 spec-ticket 用它的脚本、先接手、先认领、停下时写交接、没有 feature 不改文件 | SDD test-plan 的 TST-AF |
 
-标着「只靠 agent」的三条，没有程序会自己去查。2026-12-25 在 `tools/`、`skills/` 和 `import-skills/` 的 Python 和 shell 脚本里搜 `claimed`，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 `test_tst_aa_wayfinder.py`）。
-2026-12-28 起有了 `tools/sdd_tracker.py`。agent 运行 `claim` 时它检查前两条，运行 `done` 时它把工单标成完成；agent 不运行，还是没有东西拦住。
+agent 不运行脚本时，没有程序会自己去查工单的状态：「一半有程序」的那两条和标着「只靠 agent」的那一条都是这样。
 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 `Status: done`。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 [QUES-E](implement-design.md)。
 
 ## Change Log
@@ -92,3 +91,4 @@ walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张
 | 0.2.0 | 2026-12-27 | 订正 DSGN-J-C：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | 命令改用 `ww`，文件夹先看 `~/.ww` 再看 `~/.coworker`（walter-worker 的 ARD-Q） |
 | 0.4.0 | 2026-12-28 | DSGN-J-A、DSGN-J-C：`claim` 和 `done` 现在有命令，但 skill 还没有调用它（spec-ticket 的 ARD-Y）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.0 | 2026-12-28 | skill 改用脚本以后，DSGN-J-A、DSGN-J-B、DSGN-J-C 照改（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

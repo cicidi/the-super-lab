@@ -64,10 +64,58 @@
 <td>没有先找到这件工作的地图或工单就动笔（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cq">SDD 的 ARD-CQ</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过上限而没有申请到例外（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；上限多大、什么不算在内，见 SDD 的 <a href="../../../../spec-driven-development/prd/spec-driven-development-prd.html">PRD-C</a>、SDD design 的 <a href="../../../../spec-driven-development/design/spec-driven-development-design.html#dsgn-a">DSGN-A</a> 和 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ce">SDD 的 ARD-CE</a>）；悄悄改动上游文档</td>
 </tr>
 </tbody></table></div>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 标准不写在 skill 里。</strong> 路径、章节、编号和行数的规则在三份标准文件里：<code>SPEC-STANDARD.md</code>、<a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>。skill 只说什么时候读、怎么用（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-A">PRD-A</a>）。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-E">PRD-E</a>）。提交说明里的 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行由 git 钩子查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-B">PRD-B</a>）。单次修改的大小没有自动检查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-C">PRD-C</a>），SDD 按它的 <a href="../../../../spec-driven-development/prd/spec-driven-development-prd.html">PRD-I</a> 标为 <code>Unverified</code>。</p>
-<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 脚本从哪里运行。</strong> 检查脚本和建站脚本用 plugin 目录 <code>tools/</code> 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 <code>tools/</code>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。仓库没有提交钩子、用户想要时，skill 告诉用户 <code>enable_commit_hook.sh</code> 这条命令，不自己运行。 格式固定的部分现在有命令 <a href="../../../../../../../tools/spec.py"><code>tools/spec.py</code></a>（document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>）：按模板建文件、取编号、写链接、加 Change Log 行、改状态标记、写决定、更新 INDEX。写 test-plan 和 impl-plan 之前缺什么，由 <code>run_spec_checks.py --ready</code> 查（spec-checks 的 <a href="../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-rules.html#dsgn-c--spec-检查器">DSGN-C</a>）。到 2026-12-28 本 skill 还没有调用这两个。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>、<a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-j--decision-history-怎么写">DSGN-J</a>；它的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。这个 skill 照做四件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 <code>Depends on:</code>；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录；spec-review 复议过的决定（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），人答保留就在附录加一行 <code>Challenged</code>，没有 ARD 的先补一条，人答改就写新决定。不替人选。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 标准不写在 skill 里。</strong> 路径、章节、编号和行数的规则在三份标准文件里：<code>SPEC-STANDARD.md</code>、<a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>。skill 只说什么时候读、怎么用（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-A">PRD-A</a>）。 <code>SPEC-STANDARD.md</code> 很长，一次改动通常只用到其中一部分。所以第 2 步有一张表，按这次做的事列出要读哪几节：第一行是每次都要读的，其余各行按文档类型和动作分。一件事对上几行，就把这几行都读；拿不准时读整份。标准里的每一节都必须出现在这张表里，标准加了一节，表也要加（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-A">PRD-A</a>）。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-E">PRD-E</a>）。提交说明里的 <code>Tracker:</code> 和 <code>Spec-Review:</code> 两行由 git 钩子查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-B">PRD-B</a>）。第 2 步的表有没有漏掉标准的某一节，由 <code>test_tst_bo_spec_write_entry.py</code> 查（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）。单次修改的大小没有自动检查（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-C">PRD-C</a>），SDD 按它的 <a href="../../../../spec-driven-development/prd/spec-driven-development-prd.html">PRD-I</a> 标为 <code>Unverified</code>。</p>
+<p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 脚本从哪里运行。</strong> 检查脚本和建站脚本用 plugin 目录 <code>tools/</code> 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 <code>tools/</code>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。仓库没有提交钩子、用户想要时，skill 告诉用户 <code>enable_commit_hook.sh</code> 这条命令，不自己运行。</p>
+<p>每次做法都一样的步骤由脚本做，skill 只写运行之前要判断什么、脚本回答以后怎么办（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">SDD 的 ARD-EM</a>）。下表列出每个脚本管哪几步。命令的写法见 document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>、spec-ticket 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-T</a> 和 spec-checks 的 <a href="../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-rules.html#dsgn-c--spec-检查器">DSGN-C</a>。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>脚本</th>
+<th>在哪一步用</th>
+<th>留给 AI 判断、或者要问人的</th>
+</tr></thead><tbody>
+<tr>
+<td><code>sdd_tracker.py resume</code></td>
+<td>第 1 步：交接、文档、阻塞的问题；feature 有了记录才有 <code>Tracker:</code> 那一行</td>
+<td>这件工作要开地图还是开一张工单：剩下的问题要在这次对话之外访谈、调研或做原型，才开地图</td>
+</tr>
+<tr>
+<td><code>spec.py new</code></td>
+<td>第 3 步：建文件；名字和已有的太像就拒绝</td>
+<td>新建还是修改；feature 的名字由人确认；撞名时合并还是改名由人选</td>
+</tr>
+<tr>
+<td><code>spec.py cite</code></td>
+<td>第 4 步：引用的链接</td>
+<td>两段话是不是同一个意思，以哪一篇为准</td>
+</tr>
+<tr>
+<td><code>spec.py id</code>、<code>spec.py index</code></td>
+<td>第 7、8 步：编号、INDEX</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>run_spec_checks.py</code>、<code>spec.py log</code></td>
+<td>第 9 步：检查；第 13 步以后，正文不再改时：Change Log 的一行和版本号</td>
+<td>点了需求编号的那一条是不是真的做到了需求；这次改动算哪一种</td>
+</tr>
+<tr>
+<td><code>build_sdd_site.py --check</code></td>
+<td>第 15 步和提交之前：哪些网页过期</td>
+<td>现在要不要重建，问人</td>
+</tr>
+<tr>
+<td><code>spec.py decide</code>、<code>spec.py mark</code></td>
+<td>写决定，写任务、用例和问题的状态</td>
+<td>要不要记这条决定，原因是什么；测试是不是真的跑过</td>
+</tr>
+<tr>
+<td><code>run_spec_checks.py --ready</code></td>
+<td>写 impl-plan 和 test-plan 之前：还缺什么</td>
+<td>design 写的接口和边界够不够开始做</td>
+</tr>
+</tbody></table></div>
+<p><code>spec.py new</code> 只在 feature 目录已经有了的时候建文件；没有时它拒绝，并说出怎么建目录（<code>ww feature create</code>，或者 <code>mkdir -p</code>）。检查结果里属于别的 feature 的文档的问题，只告诉用户，除非是这次改动引起的。 脚本要的名字、原因和回答只能来自人，AI 不编。脚本拒绝时照它说的做，不绕过它自己手写。脚本不在、或者运行不了时，照 <code>SPEC-STANDARD.md</code> 手写，并告诉用户。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>、<a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-j--decision-history-怎么写">DSGN-J</a>；它的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。格式由脚本写（<a class="id-ref" href="#DSGN-D">DSGN-D</a>），这个 skill 判断或者去问的有四件事：这次改动算哪一种，版本号由 <code>spec.py log</code> 算；新决定靠哪几条决定成立；推翻或改了一条决定以后，<code>spec.py decide</code> 点名的每一条都拿去问人，保留、改还是作废，再用 <code>spec.py mark</code> 记进那一条的附录；spec-review 复议过的决定（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），人答保留就用 <code>spec.py mark</code> 记一行 <code>Challenged</code>，没有 ARD 的先补一条，人答改就写新决定。不替人选，人没有给过的原因不写。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 措辞检查。</strong> 第 13 步的最后一项（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-G">PRD-G</a>）。中文句子用 <code>humanizer-zh</code>，英文句子用 <code>humanizer</code>；这两个 skill 都是从别人的仓库导入的，专门去掉文字里的 AI 味。</p>
 <ul>
 <li>只管这次写的或改的正文，同一篇里别的旧文字不动。标题、编号、链接、表头、固定取值、代码、流程图、引文和作者原话都不动。</li>
@@ -84,7 +132,7 @@
 </tr></thead><tbody>
 <tr>
 <td>还没有 feature：检出的 <code>CLAUDE.local.md</code> 里没有 feature，或者 feature 还没有目录</td>
-<td>和用户定下这件事归哪个 feature；装了 walter-worker 的 hook 时，运行它给出的命令（SDD pipeline 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-j--没有-feature-时怎么补">PIPE-H-J</a>）；然后从第 1 步做起。目录等人确认名字和拆分以后才建（第 3 步）</td>
+<td>和用户定下这件事归哪个 feature；装了 walter-worker 时，用 <code>ww feature activate</code> 把它设进这个检出，hook 拒绝修改时给出的也是这条命令（SDD pipeline 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-j--没有-feature-时怎么补">PIPE-H-J</a>）。先设好再用脚本写文件，因为 hook 不一定认得出脚本写的文件。然后从第 1 步做起。目录等人确认名字和拆分以后才建（第 3 步）</td>
 </tr>
 <tr>
 <td>手里有材料、还没有文档：结论已经在对话里，或者在本地的 md、pdf、txt 文件里，spec-ingest 还没有分拣过</td>
@@ -108,7 +156,7 @@
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
-<p>图按 <a href="../../../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>图按 <a href="../../../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 画成。标准文件里写着、<code>SKILL.md</code> 只指过去的分支也画在这里。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <h4 id="起点第-0-步">起点：第 0 步</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -116,7 +164,7 @@ flowchart TD
   s0[&quot;0. 看三处，弄清现在在哪一步：CLAUDE.local.md 里&lt;br/&gt;有没有 feature；docs/features 下有哪些文档；&lt;br/&gt;用户这次带来了什么&quot;]
   tell[&quot;用最多三行告诉用户：现在在哪一步、&lt;br/&gt;这次做什么、做完以后是什么；&lt;br/&gt;说完接着做，不等回话&quot;]
   where{&quot;是哪一种情况？&quot;}
-  nofeat[&quot;还没有 feature：和用户定下这件事归哪个 feature；&lt;br/&gt;装了 walter-worker 的 hook 时，运行它给出的命令；&lt;br/&gt;目录等人确认名字和拆分以后才建（第 3 步）&quot;]
+  nofeat[&quot;还没有 feature：和用户定下这件事归哪个 feature；&lt;br/&gt;装了 walter-worker 时，先用 ww feature activate 设好；&lt;br/&gt;目录等人确认名字和拆分以后才建（第 3 步）&quot;]
   ingest[[&quot;手里有材料、还没有文档，spec-ingest 还没有&lt;br/&gt;分拣过：用 Skill 工具调用 spec-ingest，&lt;br/&gt;它把分拣表交回来&quot;]]
   toP([&quot;转到：Process：第 1 到 5 步&quot;])
   toRev([&quot;转到：提交之前&quot;])
@@ -133,52 +181,64 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：从「起点：第 0 步」转来&quot;])
-  s1[[&quot;1. 先为这个 feature 运行 spec-ticket resume，&lt;br/&gt;在做任何别的事之前&quot;]]
-  kind{&quot;有还没定的决定，&lt;br/&gt;还是明确的小工作？&quot;}
+  s1[[&quot;1. 运行 sdd_tracker.py resume：打印上一次的交接、&lt;br/&gt;文档、阻塞的问题和 Tracker 那一行；这个会话要做&lt;br/&gt;这件工作时加 --goal，登记这个分支&quot;]]
+  can{&quot;脚本能用这个 tracker 吗？&quot;}
+  tkres[[&quot;脚本说是 Jira，或者拒绝了：&lt;br/&gt;加载 spec-ticket，照它的 resume 做；&lt;br/&gt;设了 offline 而 tracker 在 GitHub 上：&lt;br/&gt;不联网，告诉用户&quot;]]
+  hand[&quot;照交接往下做；&lt;br/&gt;别的会话占着的工单不拿&quot;]
+  kind{&quot;有还没定的决定（要在这次对话之外&lt;br/&gt;访谈、调研或做原型才定得下来），&lt;br/&gt;还是明确的小工作？&quot;}
   wf[[&quot;wayfinder 在 tracker 里新建或读取&lt;br/&gt;这个 feature 的 map issue&quot;]]
-  tk[[&quot;spec-ticket 开一张 ticket&quot;]]
-  s2[&quot;2. 读 SPEC-STANDARD.md、SPEC-PRESENTATION.md&lt;br/&gt;和 SPEC-HTML-STANDARD.md（Site 一节）&quot;]
+  tk[[&quot;spec-ticket 开一张 ticket；剩下的几个问题&lt;br/&gt;写之前用 research 的访谈方法&lt;br/&gt;一次问一个&quot;]]
+  trkline[&quot;第一次 resume 说还没有记录：&lt;br/&gt;开好以后，Tracker 那一行由&lt;br/&gt;claim 或再跑一次 resume 打印&quot;]
+  s2[&quot;2. 读 SPEC-PRESENTATION.md、SPEC-HTML-STANDARD.md&lt;br/&gt;的 Site 一节，和 SPEC-STANDARD.md 里&lt;br/&gt;这次的工作要读的几节&quot;]
+  sure{&quot;拿得准要读哪几节吗？&quot;}
+  sall[&quot;读整份 SPEC-STANDARD.md&quot;]
   res{&quot;3. 这个题目是研究吗？（它交付的是知识和&lt;br/&gt;判断，不是做出来的系统；由人在确认&lt;br/&gt;feature 名字时一起确认）&quot;}
   rtypes[&quot;用 SPEC-STANDARD.md 的 Research topics&lt;br/&gt;一节里的研究类文档类型&quot;]
   stypes[&quot;用软件类的文档类型&quot;]
   newOrEdit{&quot;新建一篇文档，&lt;br/&gt;还是修改已有的文档？&quot;}
-  name14[&quot;14. 新建 feature 或文件之前，&lt;br/&gt;把它的名字和已有的名字对一遍&quot;]
   dir{&quot;需要新建 feature 目录吗？&quot;}
   conf{&quot;人已经在 Map 阶段确认了&lt;br/&gt;它的名字和拆分吗？&quot;}
-  mkdir[&quot;新建 feature 目录&quot;]
+  mkdir[&quot;新建 feature 目录：照 spec.py new&lt;br/&gt;拒绝时说的做&quot;]
   hold([&quot;停止：还不建 feature 目录；暂用名、&lt;br/&gt;粗略的 PRD 和进度留在 wayfinder 的&lt;br/&gt;map issue 里，用暂用名做标签&quot;])
-  newdoc[&quot;按路径规则&lt;br/&gt;新建文档&quot;]
-  resume{&quot;这是一次续做（resume）吗？&quot;}
-  readmap[&quot;读 CLAUDE 层指明的 map issue&lt;br/&gt;和它最新的 Handoff 评论&quot;]
+  newdoc[[&quot;3. spec.py new 按模板建文件，&lt;br/&gt;并更新 INDEX&quot;]]
+  clash{&quot;名字和已有的太像吗？脚本会拒绝；&lt;br/&gt;缩写（auth 和 authentication）脚本&lt;br/&gt;看不出来，要自己看&quot;}
+  which[/&quot;问用户：合并，还是改名&lt;br/&gt;（怎么选见 NAMING.md）；&lt;br/&gt;改名记进 decision-history&quot;/]
   s4q{&quot;4. 是修改吗？&quot;}
-  s4[&quot;列出写了同一个事实的每一篇文档；&lt;br/&gt;改权威的那一篇；&lt;br/&gt;其余各处换成引用；&lt;br/&gt;spec 和 skill 之间不引用，各写一遍&quot;]
+  s4[&quot;列出写了同一个事实的每一篇文档；&lt;br/&gt;改权威的那一篇；&lt;br/&gt;其余各处换成 spec.py cite 打印的链接；&lt;br/&gt;spec 和 skill 之间不引用，各写一遍&quot;]
   s4c[&quot;4（续）. 两份输入对同一件事说得不一样时，写下谁在什么时候&lt;br/&gt;说了什么；有先后就用较晚的，记成 ARD；看不出先后、&lt;br/&gt;或者几个人仍不一致，就开一条 blocking 的 QUES 问用户；&lt;br/&gt;某个人「已确认」只是这个人的意见，不等于用户已经决定&quot;]
-  s4n[&quot;4（续）. 新文档也一样：别处已经写了的规则不再抄，&lt;br/&gt;再短也不抄；那段话没有编号，就先在原处给它&lt;br/&gt;REF 编号（锚点行和一行 Change Log），再引用&quot;]
+  s4n[&quot;4（续）. 新文档也一样：别处已经写了的规则不再抄，&lt;br/&gt;再短也不抄；贴 spec.py cite 打印的链接；那段话没有编号时，&lt;br/&gt;它先在原处加一个 REF 编号，那一篇的&lt;br/&gt;Change Log 也要加一行&quot;]
   s5[&quot;5. 把每处修改归为 prose、format、style、&lt;br/&gt;table 或 icon，再按 SPEC-PRESENTATION 处理&quot;]
   next([&quot;转到：Process：第 6 到 9 步&quot;])
   start --&gt; s1
-  s1 --&gt; kind
+  s1 --&gt; can
+  can --&gt;|&quot;能&quot;| hand
+  can --&gt;|&quot;不能&quot;| tkres
+  hand --&gt; kind
+  tkres --&gt; kind
   kind --&gt;|&quot;有还没定的决定&quot;| wf
   kind --&gt;|&quot;明确的小工作&quot;| tk
-  wf --&gt; s2
-  tk --&gt; s2
-  s2 --&gt; res
+  wf --&gt; trkline
+  tk --&gt; trkline
+  trkline --&gt; s2
+  s2 --&gt; sure
+  sure --&gt;|&quot;拿得准&quot;| res
+  sure --&gt;|&quot;拿不准&quot;| sall
+  sall --&gt; res
   res --&gt;|&quot;是&quot;| rtypes
   res --&gt;|&quot;否&quot;| stypes
   rtypes --&gt; newOrEdit
   stypes --&gt; newOrEdit
-  newOrEdit --&gt;|&quot;新文档&quot;| name14
-  newOrEdit --&gt;|&quot;修改已有的&quot;| resume
-  name14 --&gt; dir
+  newOrEdit --&gt;|&quot;新文档&quot;| dir
+  newOrEdit --&gt;|&quot;修改已有的&quot;| s4q
   dir --&gt;|&quot;是&quot;| conf
   dir --&gt;|&quot;否&quot;| newdoc
   conf --&gt;|&quot;是&quot;| mkdir
   conf --&gt;|&quot;否&quot;| hold
   mkdir --&gt; newdoc
-  newdoc --&gt; resume
-  resume --&gt;|&quot;是&quot;| readmap
-  resume --&gt;|&quot;否&quot;| s4q
-  readmap --&gt; s4q
+  newdoc --&gt; clash
+  clash --&gt;|&quot;是&quot;| which
+  clash --&gt;|&quot;否&quot;| s4q
+  which --&gt; newdoc
   s4q --&gt;|&quot;是&quot;| s4
   s4q --&gt;|&quot;否&quot;| s4n
   s4 --&gt; s4c
@@ -189,7 +249,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Process：第 6 到 9 步&quot;])
-  s6{&quot;6. 这处修改是在 docs 下已有的文件里，&lt;br/&gt;还是一个新文件？&quot;}
+  s6{&quot;6. 这处修改是在 docs 下已有的文件里，&lt;br/&gt;还是一个新文件（包括这次用&lt;br/&gt;spec.py new 建的文件）？&quot;}
   moved{&quot;内容是从已有文件里&lt;br/&gt;搬出来的吗？&quot;}
   onego[&quot;新文件可以一次写完&quot;]
   fits{&quot;这处修改不超过 10 行，也不超过&lt;br/&gt;200 个字符吗（两条都要满足）？&quot;}
@@ -198,17 +258,21 @@ flowchart TD
   split[&quot;拆成几处修改，每一处&lt;br/&gt;都在两条上限之内&quot;]
   askR[/&quot;申请例外：说明改哪里、大约多少行、&lt;br/&gt;为什么不拆&quot;/]
   auth{&quot;得到授权了吗？&quot;}
-  recARD[&quot;一次改完，在 Change Log 的那一行&lt;br/&gt;写明是例外&quot;]
-  s7[&quot;7. 只用字母前缀的 ID：PRD-A、DSGN-B、&lt;br/&gt;ARD-C、IMPL-A、TST-A、QUES-A&quot;]
+  recARD[&quot;一次改完；第 9 步的 spec.py log&lt;br/&gt;加上 --exception，写明是例外&quot;]
+  s7[[&quot;7. 新编号用 spec.py id 取：PRD-A、DSGN-B、&lt;br/&gt;ARD-C、IMPL-A、TST-A、QUES-A；别的分支可能&lt;br/&gt;用过编号时先 git fetch；旧编号不改、不重用&quot;]]
   rs{&quot;是研究类 feature 吗？&quot;}
   rids[&quot;用 RQ-A、SYN-A、KJ-A、&lt;br/&gt;MON-A、VER-A、EV-A&quot;]
   oq[&quot;Open Questions 的条目写成 QUES-A，不写&lt;br/&gt;OQ-1 或 QUES-1，并带上问题、目前的答案、&lt;br/&gt;负责人、是否 blocking（yes 或 no）&quot;]
-  s8{&quot;8. 新建或移动之后：&lt;br/&gt;目录树变了吗？&quot;}
-  idx[&quot;重新生成 INDEX&quot;]
-  s9[&quot;9. 收尾前交叉核对：每个 PRD id 都出现在&lt;br/&gt;design 里；每个 TST 用例写明它覆盖的需求；&lt;br/&gt;来自别的 feature 的 ID 写明是哪个 feature&quot;]
-  ver{&quot;Change Log 有 Version 一列吗？&quot;}
-  ver3[&quot;新的一行写三段版本号，比上一行高，&lt;br/&gt;按改动的性质升哪一段&quot;]
-  ver0[&quot;补上这一列，旧的行写「—」&quot;]
+  s8{&quot;8. 移动、改名或删除过文档，或者仓库里&lt;br/&gt;还没有 docs/INDEX.md 吗？&lt;br/&gt;（新建的由 spec.py new 加进 INDEX）&quot;}
+  idx[[&quot;spec.py index 更新 INDEX&quot;]]
+  s9[[&quot;9. run_spec_checks.py 检查这个 feature&quot;]]
+  fnd{&quot;有问题吗？（nice 开头的只是提醒）&quot;}
+  rep[&quot;这次工作的文档：逐条修好；别的 feature 的&lt;br/&gt;文档：告诉用户，除非是这次改动引起的。&lt;br/&gt;还没写到的后面几篇文档缺着，不算错&quot;]
+  real[&quot;自己判断：点了 PRD 编号的那一条，是不是&lt;br/&gt;真的做到了这条需求；每个 TST 用例写明&lt;br/&gt;它覆盖的需求&quot;]
+  ver{&quot;第 13 步以后，每篇改过的文档记一次（这次新建的&lt;br/&gt;已经有第一行）：这次改动算哪一种？&lt;br/&gt;有几种就取最高的&quot;}
+  vmaj[[&quot;spec.py log --major：需求变了或删了，&lt;br/&gt;或者有决定被取代&quot;]]
+  vmin[[&quot;spec.py log --minor：只是新增&quot;]]
+  vpat[[&quot;spec.py log --patch：意思没变&quot;]]
   next([&quot;转到：Process：第 10 到 13 步&quot;])
   start --&gt; s6
   s6 --&gt;|&quot;新文件&quot;| moved
@@ -234,11 +298,17 @@ flowchart TD
   s8 --&gt;|&quot;是&quot;| idx
   s8 --&gt;|&quot;否&quot;| s9
   idx --&gt; s9
-  s9 --&gt; ver
-  ver --&gt;|&quot;有&quot;| ver3
-  ver --&gt;|&quot;没有&quot;| ver0
-  ver3 --&gt; next
-  ver0 --&gt; ver3</pre>
+  s9 --&gt; fnd
+  fnd --&gt;|&quot;有&quot;| rep
+  fnd --&gt;|&quot;没有&quot;| real
+  rep --&gt; s9
+  real --&gt; ver
+  ver --&gt;|&quot;要求变了&quot;| vmaj
+  ver --&gt;|&quot;只是新增&quot;| vmin
+  ver --&gt;|&quot;意思没变&quot;| vpat
+  vmaj --&gt; next
+  vmin --&gt; next
+  vpat --&gt; next</pre>
 <h4 id="process第-10-到-13-步">Process：第 10 到 13 步</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -316,8 +386,10 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Process：第 14 到 16 步&quot;])
-  s14[&quot;14. 名字检查在新建之前做（第 1 到 5 步）；&lt;br/&gt;提交的规则在「提交之前」一节&quot;]
-  s15[&quot;15. 改了 markdown 之后：告诉用户&lt;br/&gt;哪些 HTML 页面已经过期&quot;]
+  s14[&quot;14. 要不要审查、提交说明带哪两行，&lt;br/&gt;见「提交之前」一节&quot;]
+  s15[[&quot;15. 改了 markdown 之后，运行&lt;br/&gt;build_sdd_site.py --check&quot;]]
+  stale{&quot;它点了过期的页面吗？&quot;}
+  tellS[&quot;告诉用户是哪些页面&quot;]
   askB[/&quot;问要不要现在用&lt;br/&gt;build_sdd_site.py 重建&quot;/]
   now{&quot;现在重建吗？&quot;}
   build[[&quot;运行 build_sdd_site.py（DSGN-D）&lt;br/&gt;（它重建站点；SDD 自己还有 reader）&quot;]]
@@ -334,7 +406,10 @@ flowchart TD
   done([&quot;结束：任何提交之前，转到「提交之前」一节&quot;])
   start --&gt; s14
   s14 --&gt; s15
-  s15 --&gt; askB
+  s15 --&gt; stale
+  stale --&gt;|&quot;点了&quot;| tellS
+  stale --&gt;|&quot;没有&quot;| hand
+  tellS --&gt; askB
   askB --&gt; now
   now --&gt;|&quot;是&quot;| build
   now --&gt;|&quot;否&quot;| site
@@ -367,8 +442,8 @@ flowchart TD
   rev[[&quot;用 Skill 工具调用 spec-review，在同一个会话里；&lt;br/&gt;报告写完后回到这里&quot;]]
   path[&quot;commit message 里的 Spec-Review 行：&lt;br/&gt;审查报告的路径&quot;]
   skipped[&quot;commit message 里的 Spec-Review 行：&lt;br/&gt;skipped by user（用户没有这样说，&lt;br/&gt;就绝不这样写）&quot;]
-  trk[&quot;再加一行 Tracker：写明第 1 步的&lt;br/&gt;map issue 或 ticket&quot;]
-  reb[[&quot;15. 用 build_sdd_site.py 重建，&lt;br/&gt;让提交的 HTML 和 markdown 一致&quot;]]
+  trk[&quot;再加一行 Tracker：写明第 1 步的&lt;br/&gt;map issue 或 ticket；第 15、16 步做完才提交&quot;]
+  reb[[&quot;15. build_sdd_site.py --check 点了页面就&lt;br/&gt;重建，让提交的 HTML 和 markdown 一致；&lt;br/&gt;只提交自己改过的 feature 的页面&quot;]]
   hooks{&quot;这个 repo 装了 SDD 的 git hook 吗？&quot;}
   both{&quot;这次 spec 提交带齐了该有的行吗&lt;br/&gt;（Spec-Review、Tracker）？&quot;}
   byp{&quot;用户说了要绕过吗？&quot;}
@@ -406,7 +481,7 @@ flowchart TD
   prd[&quot;prd：问题、目标、&lt;br/&gt;带 PRD id 的需求&quot;]
   defer{&quot;有内容被推迟吗？&quot;}
   ard[&quot;把这次推迟记成 decision-history&lt;br/&gt;里的一条 ARD&quot;]
-  five[&quot;进入 Downstream 之前：Resources Needed&lt;br/&gt;写明五项：限制、偏好、时间、&lt;br/&gt;资源、工具；输入没给的预算、期限&lt;br/&gt;和别的限制，加一行 QUES 问知道的人&quot;]
+  five[&quot;进入 Downstream 之前：Resources Needed&lt;br/&gt;写明五项：限制、偏好、时间、&lt;br/&gt;资源、工具；输入没给的预算、期限&lt;br/&gt;和别的限制写 UNKNOWN，再加一行 QUES&lt;br/&gt;问知道的人&quot;]
   appl{&quot;五项里有不适用的吗？&quot;}
   na[&quot;那一项写 not apply，不能留空&quot;]
   design[&quot;design：行为、契约、边界；接口、数据模型&lt;br/&gt;和 schema、接口上的方法名、错误码、&lt;br/&gt;API 约定，不写更深的代码细节；归属表或指向&lt;br/&gt;question tracker 的链接、证据或 UNKNOWN；&lt;br/&gt;每个 feature 只有一个 Open Questions tracker&quot;]
@@ -414,15 +489,15 @@ flowchart TD
   noard[&quot;不加 ARD&quot;]
   askh[/&quot;问人&quot;/]
   told([&quot;结束：按人说的继续&quot;])
-  row[&quot;在 Log 的最上面加一行新的 ARD，并在&lt;br/&gt;Evidence Appendix 里加一条，&lt;br/&gt;写明理由、被否决的选项&lt;br/&gt;和一行 Depends on&quot;]
+  row[&quot;准备好标题、理由、被否决的选项和靠哪几条&lt;br/&gt;决定成立；人没有给过的理由不写，去问；&lt;br/&gt;没人知道的写 UNKNOWN&quot;]
   rel{&quot;新的 ARD 改动了旧的某一条吗？&quot;}
-  strike[&quot;Supersede（取代）：划掉旧的那一行，链接到&lt;br/&gt;新的（划线只用在这里，以及研究类的&lt;br/&gt;judgment-log 和 evidence 文件里）&quot;]
-  sent[&quot;不划掉：新的 ARD 指明是哪一句，&lt;br/&gt;旧的 appendix 条目加一行&lt;br/&gt;「后来的修改」&quot;]
-  runc[[&quot;run_spec_checks.py：看 decision_deps&lt;br/&gt;点名了哪些决定&quot;]]
-  dep{&quot;点名了依赖它的决定吗？&quot;}
+  plain[[&quot;spec.py decide 写 Log 最上面的一行&lt;br/&gt;和 Evidence Appendix 的一条&quot;]]
+  strike[[&quot;spec.py decide --supersedes：划掉旧的那一行，&lt;br/&gt;链接到新的（划线只用在这里，以及研究类的&lt;br/&gt;judgment-log 和 evidence 文件里）&quot;]]
+  sent[[&quot;spec.py decide --changes：不划掉，旧的&lt;br/&gt;appendix 条目加一行「后来的修改」；&lt;br/&gt;再补上新的 ARD 改的是哪一句&quot;]]
+  dep{&quot;脚本点名了依赖旧决定的决定吗？&quot;}
   askd[/&quot;逐条问人：保留、改还是作废&quot;/]
-  recd[&quot;在那一条的附录里记一行 Dependency review&quot;]
-  chk[&quot;附录加一行 Challenged，写明 AI 的理由&lt;br/&gt;和人保留的理由；没有 ARD 的先补一条&quot;]
+  recd[[&quot;spec.py mark keep、change 或 drop：在那一条的&lt;br/&gt;附录里记一行 Dependency review；&lt;br/&gt;改和作废的，再写一条新决定&quot;]]
+  chk[[&quot;spec.py mark challenged：附录加一行 Challenged，&lt;br/&gt;写明 AI 的理由和人保留的理由；&lt;br/&gt;没有 ARD 的先补一条&quot;]]
   other([&quot;转到：By type：impl-plan、test-plan 和 any&quot;])
   done([&quot;结束&quot;])
   start --&gt; type
@@ -450,10 +525,10 @@ flowchart TD
   row --&gt; rel
   rel --&gt;|&quot;整条取代它&quot;| strike
   rel --&gt;|&quot;只改一两句&quot;| sent
-  rel --&gt;|&quot;否&quot;| done
-  strike --&gt; runc
-  sent --&gt; runc
-  runc --&gt; dep
+  rel --&gt;|&quot;否&quot;| plain
+  plain --&gt; done
+  strike --&gt; dep
+  sent --&gt; dep
   dep --&gt;|&quot;是&quot;| askd
   dep --&gt;|&quot;否&quot;| done
   askd --&gt; recd
@@ -463,6 +538,12 @@ flowchart TD
 flowchart TD
   start([&quot;开始：By type：impl-plan、test-plan 和 any&quot;])
   type{&quot;哪一种类型？&quot;}
+  rdy[[&quot;写第一篇 impl-plan 或 test-plan 之前：&lt;br/&gt;run_spec_checks.py --ready&quot;]]
+  rdq{&quot;有 ready 开头的行吗？&quot;}
+  settle[/&quot;每一行都解决掉；缺的内容问用户，&lt;br/&gt;不替他填&quot;/]
+  enough{&quot;自己判断：design 写的接口和边界&lt;br/&gt;够开始做吗？&quot;}
+  more([&quot;停止：先补 design&quot;])
+  kind2{&quot;写的是哪一篇？&quot;}
   impl[&quot;impl-plan：每个 IMPL 有一行 Depends on、&lt;br/&gt;一行 Blocks 和一行 Verify；&lt;br/&gt;A 挡住 B，B 就依赖 A&quot;]
   nonedep{&quot;它不依赖任何东西，&lt;br/&gt;或者不挡住任何东西吗？&quot;}
   wu[&quot;在那一行写 none&quot;]
@@ -470,25 +551,35 @@ flowchart TD
   live{&quot;有另一个团队或服务负责的接口&lt;br/&gt;还没有上线吗？&quot;}
   mock[&quot;用 mock 代替它&quot;]
   built{&quot;这个任务已经做完了吗？&quot;}
-  donest[&quot;状态行：Status: done，带上日期&lt;br/&gt;和 commit 或 PR&quot;]
+  donest[[&quot;spec.py mark 写 done，&lt;br/&gt;带上 commit 或 PR&quot;]]
   todo[&quot;任务以这一行开头：&lt;br/&gt;Status: todo&quot;]
   test[&quot;test-plan：TST 用例；执行顺序；通过门槛；&lt;br/&gt;一张列出每个 PRD id 的 Traceability 表；&lt;br/&gt;它和代码在同一个 PR 里改&quot;]
   auto{&quot;有自动化测试跑这个用例吗？&quot;}
   nameT[&quot;用例写明是哪个自动化测试&quot;]
   hand[&quot;用例写明是手工做（by hand），并给出步骤&quot;]
   result[&quot;它的 Result 一开始写&lt;br/&gt;not run&quot;]
+  ran{&quot;这个用例的每个测试都跑过了吗？&quot;}
+  setr[[&quot;spec.py mark 写 pass 或 fail&quot;]]
+  notrun[&quot;留着 not run；用例覆盖的行为变了，&lt;br/&gt;也改回 not run&quot;]
   any{&quot;any 类型：已有的一句话里&lt;br/&gt;改的是什么？&quot;}
   typo[&quot;错别字可以直接改&quot;]
   rule[&quot;写现在的规则，并链接到&lt;br/&gt;改动它的那条 ARD&quot;]
-  keep[&quot;条目留在原处，带着它这一类的标记；&lt;br/&gt;不因为做完了就删掉或搬走；&lt;br/&gt;定了的问题留着这一行，回答以「已定」开头&quot;]
+  keep[&quot;定了的问题：正文里还说它没定、或者还写着 UNKNOWN&lt;br/&gt;的每一处都改过来。条目留在原处，带着它这一类的标记；&lt;br/&gt;不因为做完了就删掉或搬走；&lt;br/&gt;定了的问题留着这一行，用 spec.py mark 写 decided&quot;]
   strk{&quot;这篇文档在哪里？&quot;}
   ok[&quot;可以用划线&quot;]
   nostrike[&quot;不用划线&quot;]
   done([&quot;结束&quot;])
   start --&gt; type
-  type --&gt;|&quot;impl-plan&quot;| impl
-  type --&gt;|&quot;test-plan&quot;| test
+  type --&gt;|&quot;impl-plan 或 test-plan&quot;| rdy
   type --&gt;|&quot;any&quot;| any
+  rdy --&gt; rdq
+  rdq --&gt;|&quot;有&quot;| settle
+  rdq --&gt;|&quot;没有&quot;| enough
+  settle --&gt; rdy
+  enough --&gt;|&quot;不够&quot;| more
+  enough --&gt;|&quot;够&quot;| kind2
+  kind2 --&gt;|&quot;impl-plan&quot;| impl
+  kind2 --&gt;|&quot;test-plan&quot;| test
   impl --&gt; nonedep
   nonedep --&gt;|&quot;是&quot;| wu
   nonedep --&gt;|&quot;否&quot;| order
@@ -506,7 +597,11 @@ flowchart TD
   auto --&gt;|&quot;否&quot;| hand
   nameT --&gt; result
   hand --&gt; result
-  result --&gt; done
+  result --&gt; ran
+  ran --&gt;|&quot;都跑过&quot;| setr
+  ran --&gt;|&quot;没有&quot;| notrun
+  setr --&gt; done
+  notrun --&gt; done
   any --&gt;|&quot;错别字&quot;| typo
   any --&gt;|&quot;其他任何改动&quot;| rule
   any --&gt;|&quot;一个条目做完了、定了&lt;br/&gt;或者不做了&quot;| keep
@@ -549,12 +644,19 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：正在写或改一篇文档&quot;])
+  std{&quot;要改的是文档标准本身吗（SPEC-STANDARD.md&lt;br/&gt;或 document-standard 的 spec）？&quot;}
+  appr{&quot;用户同意了这次改动吗？&quot;}
+  no([&quot;停止：先问用户；没有同意就不改&quot;])
   dis{&quot;要写的内容和上游文档&lt;br/&gt;（PRD、decision-history、design）&lt;br/&gt;不一致吗？&quot;}
   ask[/&quot;说明哪里不一致，问人以哪边为准；&lt;br/&gt;不悄悄改上游文档&quot;/]
   go[&quot;照常写&quot;]
   told([&quot;结束：按人说的继续&quot;])
   done([&quot;结束&quot;])
-  start --&gt; dis
+  start --&gt; std
+  std --&gt;|&quot;是&quot;| appr
+  std --&gt;|&quot;否&quot;| dis
+  appr --&gt;|&quot;是&quot;| dis
+  appr --&gt;|&quot;否&quot;| no
   dis --&gt;|&quot;是&quot;| ask
   dis --&gt;|&quot;否&quot;| go
   ask --&gt; told
@@ -700,14 +802,14 @@ flowchart TD
 <li><a href="../../../../../../../skills/spec-organize/tests/test_commit_gates.py"><code>skills/spec-organize/tests/test_commit_gates.py</code></a>：提交说明缺一行就拦下（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a>）。</li>
 <li><a href="../../../../../../../skills/spec-organize/tests/test_skill_examples.py"><code>skills/spec-organize/tests/test_skill_examples.py</code></a>：第 13 步写明两个 humanizer 和它们不能做的事（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-G">PRD-G</a>）。</li>
 <li>措辞检查的效果由人看：skill-factory 的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-AC">TST-AC</a>。</li>
-<li><a href="../../../../../../../skills/spec-organize/tests/test_tst_bo_spec_write_entry.py"><code>skills/spec-organize/tests/test_tst_bo_spec_write_entry.py</code></a>：第 0 步、第 14 步的调用和 description 的写法（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-H">PRD-H</a>；SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BO">TST-BO</a>）。</li>
+<li><a href="../../../../../../../skills/spec-organize/tests/test_tst_bo_spec_write_entry.py"><code>skills/spec-organize/tests/test_tst_bo_spec_write_entry.py</code></a>：第 0 步、第 14 步的调用和 description 的写法（<a class="id-ref" href="../prd/spec-write-prd.html#PRD-H">PRD-H</a>；SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BO">TST-BO</a>）；第 2 步的表列全了标准的每一节，正文点名的脚本命令都存在（<a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。</li>
 <li>新用户第一次用的效果由人看：skill-factory 的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-AG">TST-AG</a>。</li>
 <li><code>python3 tools/check_skills.py skills/spec-write</code>：格式和 <code>Spec:</code> 一行。</li>
 </ul>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>哪些事归别的 skill，见 PRD 的 <a href="../prd/spec-write-prd.html#ref-uye">REF-UYE</a>。</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>流程图 2026-12-25 画成，2026-12-26 从 SDD 的 skill 契约原样搬来；更早的修改记录在那一篇的 Change Log 里。</p>
+<p>流程图 2026-12-25 画成，2026-12-26 从 SDD 的 skill 契约搬来；更早的修改记录在那一篇的 Change Log 里。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>把写和审合成一个 skill：放弃，自己审自己写的东西看不出问题（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-aj">SDD 的 ARD-AJ</a>）。现在 spec-write 会调用 spec-review（<a class="id-ref" href="#DSGN-G">DSGN-G</a>），两个 skill 仍然分开。</p>
 <h3 id="drawbacks">Drawbacks</h3>
@@ -852,6 +954,21 @@ flowchart TD
 <td>0.13.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：指出两个新命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-28</td>
+<td>固定的步骤改由脚本做，skill 只留判断和要问人的事：<a class="id-ref" href="#DSGN-D">DSGN-D</a> 的表、<a class="id-ref" href="#DSGN-E">DSGN-E</a>，Flow 的「起点」「第 1 到 5 步」「第 6 到 9 步」「第 14 到 16 步」「提交之前」和两张「By type」（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。<a class="id-ref" href="#DSGN-B">DSGN-B</a>：第 2 步按这次的工作读标准的几节，拿不准读整份。撞名的检查从第 14 步移到第 3 步。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.0</td>
+<td>2026-12-28</td>
+<td>Flow 的「上游文档」一图：用户不同意就不改文档标准。这条规则原来写在 spec-pipeline 里，那几个文件删掉以后由本 skill 写。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.16.0</td>
+<td>2026-12-28</td>
+<td>试用后修改 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 和 Flow：何时开地图，Tracker 一行从哪里来，别的 feature 的问题只告诉用户，版本号在第 13 步以后记一次。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

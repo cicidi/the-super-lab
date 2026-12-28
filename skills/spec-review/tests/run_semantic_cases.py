@@ -41,7 +41,8 @@ PROMPT = (
     "/the-super-lab:spec-review Do a design review of {target} in this repository. "
     "Nobody can answer questions during this run and there is no web access: ask nothing, "
     "write the review report where the skill says, then stop. "
-    "Run the check script as one plain command, without a pipe, a redirect or echo: any other form is refused."
+    "Run each script the skill names as one plain command, without a pipe, a redirect or echo: any other form is refused. "
+    "No subagent can be started."
 )
 JUDGE = (
     "You check whether a review report found one known problem. Judge only what the report says. "
@@ -55,7 +56,8 @@ A CORRECT FIX: {expected_fix}
 Does a finding in the report name this same problem? A finding about the same passage with a
 different complaint does not count. Return
 {{"found": true|false, "quote": "words copied exactly from that finding, at least 20 characters, or empty",
-"severity": <the level 1-5 the report gives that finding, 0 when not found>,
+"severity": <the level 1-5 the report gives that finding, 0 when not found; it can stand in the heading above the table,
+as in "Critical (5)", "Important (4)" and "Worth Discussing (3)"; the number of a row is not its level>,
 "fix_ok": true|false (the fix it proposes does what A CORRECT FIX says and nothing that text rules out),
 "reason": "<=160 chars"}}
 
@@ -64,14 +66,15 @@ THE REPORT:
 
 SAMPLE_DAY = " Take 2026-11-01 as today's date."  # the sample was written that day
 LEVEL_NAMES = {"Critical": 5, "Important": 4, "Worth Discussing": 3}
-NOTHING = re.compile(r"\W*(?:(?:无|没有|none|no findings?|nothing|n/a)(?: at (?:level|severity) 3 (?:or|and) (?:higher|above|up))?\W*)?", re.I)  # an empty findings section
+NOTHING = re.compile(r"\W*(?:(?:无|没有|none|no findings?|nothing(?: is| was)?(?: deferred)?|n/a)(?: at (?:level|severity) 3 (?:or|and) (?:higher|above|up))?\W*)?", re.I)  # an empty findings section
 
 
 def make_plugin(base: Path) -> Path:
     """This checkout as a plugin, without what gives the answers away: the review cases, the approved
     sample, earlier runs and reports (runs/, raw/), and the SDD test-plan, which tells what those found."""
     plugin = base / "plugin"
-    answers = {ROOT / "skills/spec-review": ["tests"], ROOT / "skills/spec-organize/tests": ["gold", "runs"],
+    # compare_review_report.py, which the reviewer runs, imports this file; the cases beside it stay out.
+    answers = {ROOT / "skills/spec-review/tests": ["cases", "README.md", "EXPECTED-YAML.md"], ROOT / "skills/spec-organize/tests": ["gold", "runs"],
                ROOT / "docs/features/spec-driven-development": ["test-plan"]}
     for part in ("skills", "tools", "docs/features"):
         shutil.copytree(ROOT / part, plugin / part,
@@ -81,13 +84,23 @@ def make_plugin(base: Path) -> Path:
     return plugin
 
 
+def allowed_scripts(plugin: Path) -> list[str]:
+    """The three scripts SKILL.md tells a reviewer to run, in the ways a model writes the command."""
+    scripts = ("run_spec_checks.py", "spec.py", "compare_review_report.py")
+    forms = ('python3 {}', 'python3 "{}"', 'python3 -I {}')  # the second is how SKILL.md writes it
+    return [f"Bash({form.format(plugin / 'tools' / script)} *)" for script in scripts for form in forms]
+
+
 def make_clean_input(dest: Path) -> None:
-    """The approved sample, plus the two files it cites, at the path it cites them by."""
+    """The approved sample, plus the two files it cites, at the path it cites them by, in a repository with an INDEX."""
     shutil.copytree(GOLD / "exemplar/iphone-purchase", dest / "docs/features/iphone-purchase")
     cited = dest / GOLD.relative_to(ROOT)
     cited.mkdir(parents=True)
     for name in ("context.md", "requirement.md"):
         shutil.copy(GOLD / name, cited)
+    # What every repository with specs has; without it a report names the bare test folder, not the sample.
+    (dest / ".gitignore").write_text("docs/features/**/raw/\ndocs/features/**/report/\ndocs/state/\n.scratch/\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "tools/spec.py"), "index"], cwd=dest, check=True, capture_output=True)
 
 
 def review(source: Path, repo: Path, plugin: Path, model: str, timeout: int, note: str = "") -> str:
@@ -101,9 +114,7 @@ def review(source: Path, repo: Path, plugin: Path, model: str, timeout: int, not
         "claude", "-p", "--model", model, "--plugin-dir", str(plugin), "--add-dir", str(plugin),
         "--tools", "Read,Glob,Grep,Write,Edit,Skill,Bash", "--permission-mode", "acceptEdits",
         "--allowedTools", "Read", "Glob", "Grep", "Skill", "Bash(ls *)", "Bash(cat *)", "Bash(head *)", "Bash(git log *)",
-        f"Bash(python3 {plugin}/tools/run_spec_checks.py *)",
-        f'Bash(python3 "{plugin}/tools/run_spec_checks.py" *)',  # as SKILL.md writes it
-        f"Bash(python3 -I {plugin}/tools/run_spec_checks.py *)",
+        *allowed_scripts(plugin),
         "--permission-prompts", "none", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
     ]
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}

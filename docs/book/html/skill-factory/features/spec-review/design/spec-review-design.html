@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="spec-review--审查-spec验收做完的工作">spec-review — 审查 spec，验收做完的工作</h2>
-<p>本篇是 <code>spec-review</code> 这个 skill 的权威 spec。源文件是 <a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 和 <code>skills/spec-review/tests/</code>；两边不一致时以本篇为准，先改本篇，再改 <code>SKILL.md</code>。 需求见 <a href="../prd/spec-review-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-review-decision-history.html">decision-history</a>。 它和别的 SDD skill 怎么分工，见 <a href="../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.html">SDD 的 skill 契约</a>；它在整条链上的位置，见 <a href="../../../design/skill-factory-design-chain-delivery.html">从 spec 到代码的 skill 链</a>。</p>
+<p>本篇是 <code>spec-review</code> 这个 skill 的权威 spec。源文件是 <a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a>、<a href="../../../../../../../skills/spec-review/ACCEPTANCE.md"><code>skills/spec-review/ACCEPTANCE.md</code></a>（完成审查的做法）和 <code>skills/spec-review/tests/</code>；两边不一致时以本篇为准，先改本篇，再改 <code>SKILL.md</code>。 需求见 <a href="../prd/spec-review-prd.html">PRD</a>，决策见 <a href="../decision-history/spec-review-decision-history.html">decision-history</a>。 它和别的 SDD skill 怎么分工，见 <a href="../../../../spec-driven-development/design/spec-driven-development-design-skill-contracts.html">SDD 的 skill 契约</a>；它在整条链上的位置，见 <a href="../../../design/skill-factory-design-chain-delivery.html">从 spec 到代码的 skill 链</a>。</p>
 <h3 id="problem-statement">Problem Statement</h3>
 <p>写 spec 的人看不出自己漏了什么。做完的工作没有人对照验收标准逐条核对时，「做完了」只是一句话。</p>
 <h3 id="solution">Solution</h3>
@@ -64,46 +64,70 @@
 <td>直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题</td>
 </tr>
 </tbody></table></div>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 审查时读什么。</strong> 除三份标准文件外，还读 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>、<a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ci">SDD 的 ARD-CI</a>）。脚本能查的规则先跑 <code>run_spec_checks.py</code>（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>），用 plugin 目录 <code>tools/</code> 下的那一份，在被审查的仓库里运行；那个仓库自己没有 <code>tools/</code> 时也用这一份（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。被审查的文档说到另一份文档的规则、数值或日程时，不管有没有链接，都打开那一份，逐个数值和条件对一遍；找不到那条规则也是问题。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-E">PRD-E</a>）。<a href="../../../../../../../skills/spec-review/tests/run_case_checks.py"><code>skills/spec-review/tests/run_case_checks.py</code></a> 只查审查案例里脚本能查的那一半；要读懂内容的那一半由人启动 <code>run_semantic_cases.py</code>，它跑本 skill 再判报告（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#IMPL-Y">IMPL-Y</a>）。<a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-D">PRD-D</a> 和 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a> 里案例没有覆盖的部分靠人看。提交说明里有没有审查一行由 git 钩子查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-C">PRD-C</a>）。 设计审查的报告写完以后，<code>tools/compare_review_report.py --finish &lt;报告&gt;</code> 核对这份报告（spec-checks 的 <a href="../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-evaluation.html#dsgn-y--要靠模型判的三个用例以及审查报告的对比">DSGN-Y</a>）；严重度仍由审查的人定。到 2026-12-28 本 skill 还没有调用它。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 审查时读什么。</strong> 三份标准文件里，<code>SPEC-STANDARD.md</code> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 整份读，<a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 只在审网页时读。除此以外，还读 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>、<a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/SPEC-SCOPE.md"><code>SPEC-SCOPE.md</code></a>（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ci">SDD 的 ARD-CI</a>）。脚本能查的规则先跑 <code>run_spec_checks.py</code>（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>），用 plugin 目录 <code>tools/</code> 下的那一份，在被审查的仓库里运行；那个仓库自己没有 <code>tools/</code> 时也用这一份（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-du">SDD 的 ARD-DU</a>）。被审查的文档说到另一份文档的规则、数值或日程时，不管有没有链接，都打开那一份，逐个数值和条件对一遍；找不到那条规则也是问题。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 谁来检查。</strong> 四个例子由 <code>test_skill_examples.py</code> 查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-E">PRD-E</a>）。<a href="../../../../../../../skills/spec-review/tests/run_case_checks.py"><code>skills/spec-review/tests/run_case_checks.py</code></a> 只查审查案例里脚本能查的那一半；要读懂内容的那一半由人启动 <code>run_semantic_cases.py</code>，它跑本 skill 再判报告（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#IMPL-Y">IMPL-Y</a>）。<a class="id-ref" href="../prd/spec-review-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-review-prd.html#PRD-D">PRD-D</a> 和 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a> 里案例没有覆盖的部分靠人看。提交说明里有没有审查一行由 git 钩子查（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-C">PRD-C</a>）。 设计审查的报告由脚本核对（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。验收报告不经过这个脚本。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 版本号和决定之间的依赖。</strong> 规则归 SDD（它的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>、<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。脚本查得出的（号的写法、有没有升高、哪些决定被点名）先由脚本查；审查的人再看两件事：升的那一段和改动的性质对不对得上；被点名的决定有没有人定过保留、改还是作废。两件都记为严重度 3。只是漏写一行「依赖」，算 <span class="lvl lvl--nice">NICE</span>，严重度 2。严重度是 agent 定的。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 严重度 3 的门槛。</strong> 一个问题至少要满足一条才算 3 级：违反 <span class="lvl lvl--must">MUST</span> 规则；两处说法不同；照着文档做的人会做错或做不下去。文档已经写明决定和理由，或已列为未决问题的，不再当作问题报；但审查的人有证据认为这条决定定错了，就按复议报 3 级，改法是请人答保留还是改，答过的同一个理由不再报；人答保留时，附加题问为什么保留，答案写进报告（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）；只是希望多写理由或细节的，算 2 级。精简和可读性的规则不分新旧，旧文字照样查（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。建议该多大就写多大，不按改动上限缩小；超过上限的，写明超过了，由 spec-write 拆开或申请例外（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）。关键字用中文还是英文都不算问题（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>）。报 3 级以上的问题之前，先在这组文档里找最接近答案的那一句：它已经回答了，就不报。文档说明自己是什么，例如示例、草稿、用模拟的数据，就照它说的读，不再问它到底是哪一种。说某个文件、章节或编号不存在之前，先按文档写的路径，在被审查的仓库里打开一次。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 严重度 3 的门槛。</strong> 一个问题至少要满足一条才算 3 级：违反 <span class="lvl lvl--must">MUST</span> 规则；两处说法不同；照着文档做的人会做错或做不下去。文档已经写明决定和理由，或已列为未决问题的，不再当作问题报；但审查的人有证据认为这条决定定错了，就按复议报 3 级，改法是请人答保留还是改，答过的同一个理由不再报；人答保留时，附加题问为什么保留，答案写进报告（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）；只是希望多写理由或细节的，算 2 级。精简和可读性的规则不分新旧，旧文字照样查（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。建议该多大就写多大，不按改动上限缩小；超过上限的，写明超过了，由 spec-write 拆开或申请例外（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）。关键字用中文还是英文都不算问题（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>）。把 1、2 级的小问题挡在讨论之外，是用户的要求，原话是「不要钻牛角尖」。报 3 级以上的问题之前，先在这组文档里找最接近答案的那一句：它已经回答了，就不报。文档说明自己是什么，例如示例、草稿、用模拟的数据，就照它说的读，不再问它到底是哪一种。说某个文件、章节或编号不存在之前，先按文档写的路径，在被审查的仓库里打开一次。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 精简。</strong> 规则归 SDD（document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「精简」，它的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。哪些不能省看那一节，哪些重复可以留看同一条的「引用」；新旧文字都查（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。同一个事实的几处重复，或者一篇里同一类的重复，合成一行，列出各处。该删的重复或空章节报严重度 3，为了省字漏掉不能省的内容报严重度 4；Flow 一节不查重复。不要求补写可省的章节。改法是引用出处，写法见 document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「引用」（SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）；spec 和 skill 都要用的规则，两边各写一遍的不报；这一篇用到一条本 feature 或本篇特有的规则，自己没写也没引用的，报严重度 3。做完的条目（做完的任务、有结果的用例、定了的问题、被推翻的决定）带着标记时，不算重复，也不算该删的句子：不报，也不建议删掉或搬走；问题已经回答、回答却不以「已定」开头的，报严重度 3，改法是补上标记；已有的以「已解决」开头的回答照旧算已定，不报（document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」，SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 交给脚本的步骤。</strong> 每次做法都一样的步骤由脚本做（SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>），<code>SKILL.md</code> 只写什么时候运行、结果怎么处理。审查的人不再用眼睛查脚本已经查过的格式。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>什么时候</th>
+<th>运行什么</th>
+<th>仍由审查的人定</th>
+</tr></thead><tbody>
+<tr>
+<td>开始设计审查</td>
+<td><code>tools/spec.py new &lt;feature&gt; review --topic &lt;名字&gt;</code>：建好报告文件和表格，并说出用哪一种审查方式。parent spec 和 skill 契约用 Full Adversarial Review，其余用 Quick Scan</td>
+<td>用户要的是对抗审查或签字确认时，加 <code>--full</code></td>
+</tr>
+<tr>
+<td>读目标文档时</td>
+<td><code>tools/run_spec_checks.py docs/features/&lt;f&gt;/</code>：每一行是一个 3 级或以上的问题，<code>nice</code> 开头的一行是 2 级</td>
+<td>脚本看不出的规则。五种 <code>nice</code> 仍算 3 级：回答了却没有标记的问题，被点名却没有处理结果的决定，过了到期日却没有核对的预测，引用了哪里都没有定义的编号，Open Questions 没有表格。脚本看不到的四件事也由审查的人看：how-to 的标题，不是 SDD 写法的编号，没有状态的任务和没有结果的用例，只差一个缩写的名字。研究类里，没写到期日和判错条件的预测，脚本当成普通判断，也由审查的人看</td>
+</tr>
+<tr>
+<td>报告写完</td>
+<td><code>tools/compare_review_report.py --finish &lt;报告&gt;</code>（spec-checks 的 <a href="../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-evaluation.html#dsgn-y--要靠模型判的三个用例以及审查报告的对比">DSGN-Y</a>）：指出漏掉的问题、对不上的条数和结论，全部对了才给出提交说明要用的 <code>Spec-Review:</code> 一行</td>
+<td>每个问题的严重度；Full 的结论：要等用户回答问题、或者等缺的东西到了才能往下做，是 BLOCKED，其余是 NEEDS REVISION（agent 2026-12-28 定的）。不为了让条数对得上而改严重度</td>
+</tr>
+</tbody></table></div>
+<p>脚本不能用时不停下审查，因为审查本身不靠它们：</p>
+<ul>
+<li>建不了报告（目标不是 <code>docs/features/</code> 下的 feature，或者脚本缺了）：自己按上面的条件选审查方式，照同样的格式手写报告。目标不属于任何 feature 时，不为它建 feature，报告写在一个不提交的文件里，把路径告诉用户，条数和结论自己核对。</li>
+<li>脚本点到别的 feature 的文档时，不算这次审查的问题。</li>
+<li>检查脚本不能运行：照标准用眼睛查 <span class="lvl lvl--must">MUST</span> 规则，在报告的 Summary 里写明脚本没有跑。</li>
+<li>核对脚本不能运行：自己对着表格数条数、定结论，也写明。</li>
+</ul>
+<p>Full Adversarial Review 要两个互不相见的 reviewer。启动不了子 agent 时，由主持审查的 agent 自己先后审两遍，并在 Summary 里写明，不写成「两个独立的 reviewer」。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
-<p>图按 <a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>图按 <a href="../../../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 和 <a href="../../../../../../../skills/spec-review/ACCEPTANCE.md"><code>ACCEPTANCE.md</code></a> 画成（2026-12-28 改用脚本的那一版）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <h4 id="spec-review分流">spec-review：分流</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：skill 被调用&quot;])
-  s0[&quot;Step 0：一次只问一个选择&lt;br/&gt;（图在 Step 0 一节）&quot;]
   which{&quot;要做哪一种审查？&quot;}
-  toA([&quot;转到：Branch A：设计审查&quot;])
-  toB([&quot;转到：Branch B：工作完成审查&quot;])
-  start --&gt; s0
-  s0 --&gt; which
-  which --&gt;|&quot;在实现之前，对 spec、设计文档&lt;br/&gt;或提案做压力测试&quot;| toA
+  s0[&quot;审查之前的准备&lt;br/&gt;（图在「审查之前」一节）&quot;]
+  toA([&quot;转到：设计审查&quot;])
+  toB([&quot;转到：工作完成审查&lt;br/&gt;（按 ACCEPTANCE.md 做）&quot;])
+  start --&gt; which
+  which --&gt;|&quot;在实现之前，对 spec、设计文档&lt;br/&gt;或提案做压力测试&quot;| s0
+  s0 --&gt; toA
   which --&gt;|&quot;对照验收标准&lt;br/&gt;核实已完成的工作&quot;| toB</pre>
-<h4 id="step-0一次只问一个选择">Step 0：一次只问一个选择</h4>
+<h4 id="审查之前">审查之前</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：Step 0：一次只问一个选择&quot;])
-  z1[&quot;1. 读 SPEC-STANDARD.md 第 1 到 3 章&lt;br/&gt;和 SPEC-PRESENTATION.md&quot;]
+  start([&quot;开始：审查之前&quot;])
+  z1[&quot;1. 读 SPEC-STANDARD.md 和 SPEC-PRESENTATION.md，&lt;br/&gt;加上三份审查参考（DSGN-B）&quot;]
   html{&quot;审查的是 HTML 吗？&quot;}
   addHtml[&quot;加读 SPEC-HTML-STANDARD.md&quot;]
   z2[&quot;2. 判断这次工作是&lt;br/&gt;新文档还是修改&quot;]
   kind{&quot;新文档还是修改？&quot;}
   same[&quot;列出写了同一个事实的&lt;br/&gt;每一篇文档&quot;]
-  named{&quot;用户点名了要审查的文档吗？&quot;}
-  z5[/&quot;3. 先问第一个选择：&lt;br/&gt;审查哪一棵文档树&quot;/]
-  z3[&quot;3（续）. 把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
-  z4[/&quot;4. 只问第 1 行&quot;/]
-  extra{&quot;这一行的附加题一格&lt;br/&gt;有内容吗？&quot;}
-  askExtra[/&quot;用户回答后，问这一行的&lt;br/&gt;附加题（可选的追问）&quot;/]
-  more{&quot;还有下一行吗？&quot;}
-  next[/&quot;问下一行&quot;/]
-  done([&quot;结束：每一行都问过了&quot;])
+  named{&quot;3. 用户点名了要审查的文档吗？&quot;}
+  z5[/&quot;先问第一个选择：&lt;br/&gt;审查哪一棵文档树&quot;/]
+  done([&quot;转到：做审查&quot;])
   start --&gt; z1
   z1 --&gt; html
   html --&gt;|&quot;是&quot;| addHtml
@@ -114,8 +138,20 @@ flowchart TD
   kind --&gt;|&quot;是新文档&quot;| named
   same --&gt; named
   named --&gt;|&quot;否&quot;| z5
-  named --&gt;|&quot;是&quot;| z3
-  z5 --&gt; z3
+  named --&gt;|&quot;是&quot;| done
+  z5 --&gt; done</pre>
+<h4 id="审查之后一次只问一个选择">审查之后：一次只问一个选择</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：设计审查的报告已经收尾，&lt;br/&gt;有严重度 3 及以上的问题&quot;])
+  z3[&quot;把严重度 3 及以上的问题写进表里&lt;br/&gt;（编号、问题、严重度、选项 A、选项 B、&lt;br/&gt;建议、附加题）；不改 spec&quot;]
+  z4[/&quot;只问第 1 行&quot;/]
+  extra{&quot;这一行的附加题一格&lt;br/&gt;有内容吗？&quot;}
+  askExtra[/&quot;用户回答后，问这一行的&lt;br/&gt;附加题（可选的追问）&quot;/]
+  more{&quot;还有下一行吗？&quot;}
+  next[/&quot;问下一行&quot;/]
+  done([&quot;结束：每一行都问过了&quot;])
+  start --&gt; z3
   z3 --&gt; z4
   z4 --&gt; extra
   extra --&gt;|&quot;是&quot;| askExtra
@@ -138,7 +174,9 @@ flowchart TD
   nice[&quot;严重度 2：列为已跳过，&lt;br/&gt;不讨论&quot;]
   conc[&quot;重复、空章节、用到的规则没引用是严重度 3；&lt;br/&gt;漏了该写的是严重度 4&quot;]
   read[&quot;严重度 3：引用原句，&lt;br/&gt;给出直白的改写&quot;]
-  mech[&quot;引用时带上检查 id 和路径&quot;]
+  mech{&quot;这一行以 nice 开头吗？&quot;}
+  mechNice{&quot;是 DSGN-G 列出的&lt;br/&gt;五种之一吗？&quot;}
+  mechMust[&quot;严重度 3 或以上：同一行里写上&lt;br/&gt;检查 id 和完整的文件名&quot;]
   l1[&quot;记为一个问题&quot;]
   deps[&quot;严重度 3：请人定&lt;br/&gt;保留、改还是作废&quot;]
   chal[&quot;复议，严重度 3：请人答保留还是改；&lt;br/&gt;答过的同一个理由不再报&quot;]
@@ -152,10 +190,14 @@ flowchart TD
   what --&gt;|&quot;可读性：一个术语没有解释、术语表里&lt;br/&gt;也没有，或者有一节本科程序员读不懂&quot;| read
   what --&gt;|&quot;自洽：spec 违反了它自己的一条规则，&lt;br/&gt;包括版本号升错了段&quot;| sevSelf
   what --&gt;|&quot;精简：内容有重复或空章节，不分新旧；&lt;br/&gt;用到的规则没在这一篇引用；&lt;br/&gt;或者为了省字漏了该写的&quot;| conc
-  what --&gt;|&quot;parent initiative 的根目录缺 prd、design、&lt;br/&gt;decision-history、impl-plan、test-plan&lt;br/&gt;中的任何一篇&quot;| sevParent
-  what --&gt;|&quot;研究类 feature 违反了格式、&lt;br/&gt;一致性或证据的规则&quot;| sevRes
+  what --&gt;|&quot;parent initiative 的根目录缺 prd、design、&lt;br/&gt;decision-history、impl-plan、test-plan&lt;br/&gt;中的任何一篇（由检查脚本报出）&quot;| sevParent
+  what --&gt;|&quot;研究类 feature 违反了格式、&lt;br/&gt;一致性或证据的规则（格式由检查脚本报出，&lt;br/&gt;其余由审查的人看）&quot;| sevRes
   what --&gt;|&quot;缺 L1 内容，代码细节比不读代码&lt;br/&gt;也能看懂设计所需要的更深&lt;br/&gt;（类结构、私有方法、算法的正文、&lt;br/&gt;整段代码），或者关于当前实现的说法&lt;br/&gt;在代码里找不到依据&quot;| l1
-  what --&gt;|&quot;机械检查查出的&lt;br/&gt;一个问题&quot;| mech
+  what --&gt;|&quot;检查脚本输出的一行&quot;| mech
+  mech --&gt;|&quot;否&quot;| mechMust
+  mech --&gt;|&quot;是&quot;| mechNice
+  mechNice --&gt;|&quot;是&quot;| mechMust
+  mechNice --&gt;|&quot;否&quot;| nice
   what --&gt;|&quot;decision_deps 点名的一条决定，&lt;br/&gt;还没有记处理结果&quot;| deps
   what --&gt;|&quot;一条带理由的决定，有证据&lt;br/&gt;说明它定错了&quot;| chal
   sevMust --&gt; done
@@ -166,22 +208,36 @@ flowchart TD
   read --&gt; done
   conc --&gt; done
   chal --&gt; done
-  mech --&gt; done
+  mechMust --&gt; done
   l1 --&gt; done
   deps --&gt; done</pre>
-<h4 id="branch-a设计审查">Branch A：设计审查</h4>
+<h4 id="设计审查">设计审查</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：Branch A：设计审查&quot;])
-  pick[&quot;不问用户，自己选模式&quot;]
-  big{&quot;目标是 parent spec 或 skill 契约，&lt;br/&gt;或者用户要的是对抗审查或签字确认吗？&quot;}
-  toFull([&quot;转到：Full Adversarial Review：Phase 1&quot;])
-  toQuick([&quot;转到：Quick Scan：快速扫描&quot;])
-  start --&gt; pick
-  pick --&gt; big
-  big --&gt;|&quot;是&quot;| toFull
-  big --&gt;|&quot;否&quot;| toQuick</pre>
-<h4 id="branch-aseverity-gate严重度门槛和提问">Branch A：Severity Gate（严重度门槛）和提问</h4>
+  start([&quot;开始：设计审查&quot;])
+  want{&quot;用户要的是对抗审查&lt;br/&gt;或签字确认吗？&quot;}
+  newFull[[&quot;1. spec.py new F review --topic 名字 --full&quot;]]
+  newRep[[&quot;1. spec.py new F review --topic 名字&quot;]]
+  made{&quot;脚本建好报告了吗？&quot;}
+  hand[&quot;自己选模式（parent spec、skill 契约，或者用户要的是&lt;br/&gt;对抗审查或签字确认，用 Full；其余用 Quick Scan），&lt;br/&gt;照同样的格式手写报告&quot;]
+  mode{&quot;是哪一种模式？&lt;br/&gt;（不问用户）&quot;}
+  mech[[&quot;2. 运行 run_spec_checks.py（DSGN-B）；&lt;br/&gt;不能运行时，用眼睛查 MUST 规则，&lt;br/&gt;并在 Summary 里写明&quot;]]
+  web[&quot;3. 第一次上网之前，先查离线开关&quot;]
+  toFull([&quot;4. 转到：Full Adversarial Review：Phase 1&quot;])
+  toQuick([&quot;4. 转到：Quick Scan：快速扫描&quot;])
+  start --&gt; want
+  want --&gt;|&quot;是&quot;| newFull
+  want --&gt;|&quot;否&quot;| newRep
+  newFull --&gt; made
+  newRep --&gt; made
+  made --&gt;|&quot;是&quot;| mech
+  made --&gt;|&quot;否，拒绝了&lt;br/&gt;或脚本缺了&quot;| hand
+  hand --&gt; mech
+  mech --&gt; web
+  web --&gt; mode
+  mode --&gt;|&quot;Full Adversarial Review&quot;| toFull
+  mode --&gt;|&quot;Quick Scan&quot;| toQuick</pre>
+<h4 id="严重度门槛和提问">严重度门槛和提问</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：一个问题按 5 级标度&lt;br/&gt;评了严重度&quot;])
@@ -193,10 +249,11 @@ flowchart TD
   skip1[&quot;跳过：过滤掉，不辩论&quot;]
   allLow{&quot;每个问题都在 2 级或以下吗？&quot;}
   pass[&quot;说明这篇文档通过&quot;]
-  write[&quot;仍然把报告写到 raw/review/ 下；&lt;br/&gt;commit 的 Spec-Review: 行引用它&quot;]
+  write[[&quot;仍然把报告收尾（图在「报告收尾」一节）；&lt;br/&gt;commit 的 Spec-Review: 行引用它&quot;]]
   stop([&quot;停止&quot;])
-  ask[&quot;提问只能走 Step 0：一次问表里的一行；&lt;br/&gt;不另加一个菜单，把所有问题一起&lt;br/&gt;归到 quick scan 或 full review&quot;]
-  toS0([&quot;转到：Step 0（表和表里的行）&quot;])
+  fin[[&quot;把报告收尾（图在「报告收尾」一节）&quot;]]
+  ask[&quot;提问只有一种方式：一次问表里的一行；&lt;br/&gt;不另加一个菜单，把所有问题一起&lt;br/&gt;归到 quick scan 或 full review&quot;]
+  toS0([&quot;转到：审查之后：一次只问一个选择&quot;])
   start --&gt; level
   level --&gt;|&quot;5 - Critical（严重）&quot;| l5
   level --&gt;|&quot;4 - Important（重要）&quot;| l4
@@ -209,7 +266,8 @@ flowchart TD
   skip2 --&gt; allLow
   skip1 --&gt; allLow
   allLow --&gt;|&quot;是&quot;| pass
-  allLow --&gt;|&quot;否&quot;| ask
+  allLow --&gt;|&quot;否&quot;| fin
+  fin --&gt; ask
   pass --&gt; write
   write --&gt; stop
   ask --&gt; toS0</pre>
@@ -218,15 +276,13 @@ flowchart TD
 flowchart TD
   start([&quot;开始：Quick Scan：快速扫描&quot;])
   q1[&quot;1. 读目标文档；它说到别的文档的规则时，&lt;br/&gt;打开那一份，逐个数值对一遍（DSGN-B）&quot;]
-  mech[[&quot;运行机械检查：&lt;br/&gt;run_spec_checks.py（DSGN-B）&lt;br/&gt;对象是 docs/features/F/ 或被审查的文档树&quot;]]
   q2[&quot;2. 质疑每一个说法：假设成立吗？&lt;br/&gt;边界情况有没有覆盖？有没有忽略业界的&lt;br/&gt;其他做法？spec 守不守自己的规则？&lt;br/&gt;本科生能读懂每一节吗？&quot;]
   q3[&quot;3. （离线开关打开时跳过，改查仓库，&lt;br/&gt;并在报告里写明）上网找相反的证据或更好的做法&lt;br/&gt;（每个主要说法至少搜一次）&quot;]
-  q4[&quot;4. 按严重度标度给每个问题评 1 到 5 级&lt;br/&gt;（见 Branch A：Severity Gate 和提问一节）&quot;]
-  q5[&quot;5. 把缺口报告（Gap Report）写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
-  done([&quot;结束：缺口报告已写好，&lt;br/&gt;结论是 PASS 或 NEEDS WORK&quot;])
+  q4[&quot;4. 按严重度标度给每个问题评 1 到 5 级&lt;br/&gt;（见「严重度门槛和提问」一节）&quot;]
+  q5[&quot;5. 把问题填进缺口报告（Gap Report），&lt;br/&gt;结论是 PASS 或 NEEDS WORK&lt;br/&gt;（不要提交 raw/）&quot;]
+  done([&quot;转到：报告收尾&quot;])
   start --&gt; q1
-  q1 --&gt; mech
-  mech --&gt; q2
+  q1 --&gt; q2
   q2 --&gt; q3
   q3 --&gt; q4
   q4 --&gt; q5
@@ -235,7 +291,9 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Full Adversarial Review，&lt;br/&gt;Phase 1：独立评审&quot;])
-  launch[&quot;同时启动两个 reviewer&quot;]
+  can{&quot;能启动子 agent 吗？&quot;}
+  launch[&quot;同时启动两个 reviewer；把被审的文档和&lt;br/&gt;本 skill 的问题清单、严重度标度都给他们&quot;]
+  alone[&quot;自己先后审两遍（先 A 后 B），&lt;br/&gt;在 Summary 里写明&quot;]
   a1[&quot;Reviewer A，1. 读目标文档&quot;]
   a2[&quot;Reviewer A，2. 对每一节提出质疑：&lt;br/&gt;假设、可行性、风险、边界情况&quot;]
   a3[&quot;Reviewer A，3. （离线开关打开时跳过，&lt;br/&gt;改查仓库，并在报告里写明）为每个主要说法或决定上网查；&lt;br/&gt;找业界做法、相反的证据或更好的方案；&lt;br/&gt;写出 URL&quot;]
@@ -245,9 +303,13 @@ flowchart TD
   b3[&quot;Reviewer B，3. 核对每一条声称的约束：&lt;br/&gt;是真的，还是假设的？来自别的文档的，&lt;br/&gt;打开那一份对一遍（DSGN-B）&quot;]
   b4[&quot;Reviewer B，4. 输出有结构的问题：&lt;br/&gt;章节、疑点、证据（文档行号或代码引用）、&lt;br/&gt;严重度 1 到 5、建议的改法&quot;]
   to2([&quot;转到：Full Adversarial Review：&lt;br/&gt;Phase 2 和 Phase 3&quot;])
-  start --&gt; launch
+  start --&gt; can
+  can --&gt;|&quot;能&quot;| launch
+  can --&gt;|&quot;不能&quot;| alone
   launch --&gt; a1
   launch --&gt; b1
+  alone --&gt; a1
+  alone --&gt; b1
   a1 --&gt; a2
   a2 --&gt; a3
   a3 --&gt; a4
@@ -277,8 +339,8 @@ flowchart TD
   rule{&quot;裁定是什么？&quot;}
   ruled[&quot;记下裁定&quot;]
   defer[&quot;在报告里标为暂缓；&lt;br/&gt;不再辩论&quot;]
-  rep[&quot;Phase 3：把审查报告写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
-  done([&quot;结束：报告已写好，结论是&lt;br/&gt;APPROVED、NEEDS REVISION 或 BLOCKED&quot;])
+  rep[&quot;Phase 3：把接受的和暂缓的问题填进审查报告，&lt;br/&gt;结论是 APPROVED、NEEDS REVISION 或 BLOCKED&lt;br/&gt;（不要提交 raw/）&quot;]
+  done([&quot;转到：报告收尾&quot;])
   start --&gt; p1
   p1 --&gt; lvl
   lvl --&gt;|&quot;否&quot;| drop
@@ -303,12 +365,35 @@ flowchart TD
   drop --&gt; rep
   skip --&gt; rep
   rep --&gt; done</pre>
-<h4 id="branch-b工作完成审查">Branch B：工作完成审查</h4>
+<h4 id="报告收尾">报告收尾</h4>
+<p>只用于设计审查的两种报告。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：Branch B：工作完成审查&quot;])
+  start([&quot;开始：设计审查的报告填好了&quot;])
+  fin[[&quot;compare_review_report.py --finish 报告&quot;]]
+  ran{&quot;脚本能运行吗？&quot;}
+  byHand[&quot;自己对着表格数条数、定结论，&lt;br/&gt;在 Summary 里写明&quot;]
+  ok{&quot;它还点名要改的地方吗？&quot;}
+  fix[&quot;照它说的改报告；不为了让条数&lt;br/&gt;对得上而改严重度&quot;]
+  line[&quot;把它给出的 Spec-Review: 一行&lt;br/&gt;写进提交说明&quot;]
+  done([&quot;结束&quot;])
+  start --&gt; fin
+  fin --&gt; ran
+  ran --&gt;|&quot;否&quot;| byHand
+  ran --&gt;|&quot;是&quot;| ok
+  ok --&gt;|&quot;是&quot;| fix
+  fix --&gt; fin
+  ok --&gt;|&quot;否&quot;| line
+  byHand --&gt; done
+  line --&gt; done</pre>
+<h4 id="工作完成审查">工作完成审查</h4>
+<pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
+flowchart TD
+  start([&quot;开始：工作完成审查&quot;])
+  c0{&quot;用户说了要验收什么、&lt;br/&gt;对照哪些文档吗？&quot;}
+  c00[/&quot;先问要验收什么、对照哪些文档&quot;/]
   c1[&quot;Phase 1 Collector（收集），1. 读用户给的&lt;br/&gt;PRD、设计文档、spec 和实现计划&quot;]
-  c2[&quot;2. 搜相关的 GitHub issue&lt;br/&gt;（按主题关键词过滤）&quot;]
+  c2[&quot;2. 搜相关的 GitHub issue&lt;br/&gt;（按主题关键词过滤；离线开关打开时跳过）&quot;]
   c3[&quot;3. 读 git log&lt;br/&gt;（从 base 分支以来的 commit）&quot;]
   c4[&quot;4. 扫一遍测试目录&lt;br/&gt;和已有的测试文件&quot;]
   syn[&quot;汇总成 raw/review/ 下的验收文件：&lt;br/&gt;Acceptance Criteria、Test Plan、&lt;br/&gt;Regression Guard&quot;]
@@ -329,7 +414,10 @@ flowchart TD
   sign[&quot;在验收文件里给每条通过的标准&lt;br/&gt;加上 SIGNED 标记&quot;]
   endRej([&quot;结束：不通过&quot;])
   endAcc([&quot;结束：通过&quot;])
-  start --&gt; c1
+  start --&gt; c0
+  c0 --&gt;|&quot;说了&quot;| c1
+  c0 --&gt;|&quot;没有&quot;| c00
+  c00 --&gt; c1
   c1 --&gt; c2
   c2 --&gt; c3
   c3 --&gt; c4
@@ -391,12 +479,14 @@ flowchart TD
 <li><a href="../../../../../../../skills/spec-organize/tests/test_skill_examples.py"><code>skills/spec-organize/tests/test_skill_examples.py</code></a>：正文有四个例子，并引用 skill 契约（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a>）。</li>
 <li><code>python3 skills/spec-review/tests/run_case_checks.py</code>：审查案例里机械的那一半（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>）。</li>
 <li><code>python3 skills/spec-review/tests/run_semantic_cases.py</code>：语义案例，要调用模型，由人启动（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>、<a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-I">TST-I</a>）。加 <code>--clean</code> 时把干净的范例审三轮（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BI">TST-BI</a>）。</li>
+<li><a href="../../../../../../../tests/test_semantic_cases.py"><code>tests/test_semantic_cases.py</code></a>：语义案例的执行器，包括审查时能不能用 <a class="id-ref" href="#DSGN-G">DSGN-G</a> 的三条命令。</li>
 <li><code>python3 tools/check_skills.py skills/spec-review</code>：格式和 <code>Spec:</code> 一行。</li>
 </ul>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>改文档是 spec-write 的事。代码审查用 matt-code-review。唱反调、挑战一个结论用 devil-advocate（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-N">ARD-N</a>）。研究类文档只查格式、一致和依据，不判断结论对不对。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>流程图 2026-12-25 画成，2026-12-26 从 SDD 的 skill 契约原样搬来；更早的修改记录在那一篇的 Change Log 里。</p>
+<p>这个 skill 的做法有三个来源，都是本仓库更早的 skill：devil-advocate 的正反两方加裁判的辩论；contrarian-review 的两种模式和必须上网查；work-review 的收集和审查两步验收。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>把写和审合成一个 skill：放弃（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-aj">SDD 的 ARD-AJ</a>）。任何一条标准不过就拒收：放弃（<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dk">SDD 的 ARD-DK</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
@@ -537,6 +627,16 @@ flowchart TD
 <td>0.13.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：指出核对报告的命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#DSGN-G">DSGN-G</a>：建报告、选审查方式、查格式、核对报告都改用脚本，写明脚本不能用时怎么办；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 写明整份读标准；Flow 跟着改，新增「报告收尾」，Step 0 拆成审查之前和之后两张图；完成审查的做法搬到 <a href="../../../../../../../skills/spec-review/ACCEPTANCE.md"><code>ACCEPTANCE.md</code></a>；来源从 <code>SKILL.md</code> 搬到 Further Notes（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.0</td>
+<td>2026-12-28</td>
+<td>试用后修改 <a class="id-ref" href="#DSGN-G">DSGN-G</a>：五种 nice 算 3 级，脚本看不到的四件事，BLOCKED 的条件，不属于 feature 的文档。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

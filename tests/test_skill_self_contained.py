@@ -23,9 +23,6 @@ MAINTAINER = ("Spec: ", "- Spec: ", "**Authoritative spec:**", "**Contract autho
 WAITING = {
     "skills/spec-write/SKILL.md": ["Contract: `${CLAUDE_PLUGIN_ROOT}/docs/"],
     "skills/spec-review/SKILL.md": ["(DSGN-A) defines this skill's inputs, outputs, and boundary;"],
-    "skills/spec-pipeline/SKILL.md": ["Design: `${CLAUDE_PLUGIN_ROOT}/docs/"],
-    "skills/spec-pipeline/INTEGRATIONS.md": ["**Norm (frozen):**"],
-    "skills/spec-pipeline/SPEC-READER.md": ["**Full spec:**"],
 }
 WRITTEN_OUT = {
     "skills/spec-write/SKILL.md": [
@@ -45,18 +42,23 @@ WRITTEN_OUT = {
     ],
     "skills/spec-review/SKILL.md": ["applies to decisions dated 2026-11-26 or later"],
     "skills/spec-ticket/SKILL.md": [
-        "The formats and the timing are written out in\nthis section",
-        "When the body and the comments disagree, the comments win",
-        "what remains, and the suggested next step (PIPE-A-E)",
+        "When the body of an issue and its comments disagree, the comments win",
+        "what remains, and the suggested next step",
     ],
-    "skills/spec-pipeline/SKILL.md": [
-        "No open question is marked blocking (PIPE-E-A)",
-        "20 hours or less is one feature spec",
+    # The script does not write to Jira, so the forms it knows are written out for a model here.
+    "skills/spec-ticket/JIRA.md": [
+        "`claimed-by: <branch> @ <worktree> <time>`",
+        "`handed-off: <branch> @ <worktree> <time> — see <epic key>`",
+        "`done: <code repo>@<short sha>`",
+        "The form of a handoff:",
+        "What a ticket says",
     ],
+    # A pointer since 2026-12-28 (SDD ARD-EM). The rules it held, the split and the three conditions before
+    # Downstream, are written out in wayfinder (below); here only the way to them has to stay.
+    "skills/spec-pipeline/SKILL.md": ["when to split a feature, what must hold before Downstream", "the **wayfinder** skill"],
     "import-skills/wayfinder/SKILL.md": [
-        "**Next skill (PIPE-A-F).**",
         "20 hours or less is one feature spec",
-        "`Tracker: local:<path>`",
+        "Every spec commit has a `Tracker:` line, which `resume` and `claim` print",
         "the body and the comments disagree, the comments win",
     ],
 }

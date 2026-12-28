@@ -57,7 +57,7 @@ SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
 | spec-write | skills/ | 自写 | 写和改 spec 文档 | [design](../features/spec-write/design/spec-write-design.md) |
 | spec-review | skills/ | 自写 | 审查 spec，或验收做完的工作 | [design](../features/spec-review/design/spec-review-design.md) |
 | spec-organize | skills/ | 自写 | spec 标准的参考文件，不是入口 | SDD-owned |
-| spec-pipeline | skills/ | 自写 | 流水线阶段说明的参考文件，不是入口 | SDD-owned |
+| spec-pipeline | skills/ | 自写 | 一页指路：什么事用哪个 skill；不是入口 | SDD-owned |
 | create-video-workflow | personal-skills/ | 自写；最早来自 hackathon-video-gen 项目 | 把研究文档变成面向某类听众的演示或视频 | [design](../features/create-video-workflow/design/create-video-workflow-design.md) |
 | doc-protect | personal-skills/ | 自写；最早是 walter-worker 的 doc-protection | 给文档段落加上或去掉"AI 不得改动"的标记 | [design](../features/doc-protect/design/doc-protect-design.md) |
 | import-media | personal-skills/ | 自写（2026-12-25 提交进仓库） | 把 GoPro 和 Google Takeout 里的新照片视频复制到照片盘，逐个核对并记清单 | [design](../features/import-media/design/import-media-design.md) |
@@ -250,3 +250,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.3.0 | 2026-12-27 | 订正 DSGN-AG、DSGN-AF、DSGN-AL：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | DSGN-AI：spec-write 是起点，它调用 spec-ingest 和 spec-review；图里 spec-ingest 和 spec-write 之间改成双向（SDD 的 ARD-EI） |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.5.1 | 2026-12-28 | spec-pipeline 只剩一页指路（SDD 的 ARD-EM） |

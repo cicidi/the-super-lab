@@ -55,7 +55,7 @@
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 质量门。</strong> 基本模式：测试描述行为而非实现，只用公开接口，写的是让当前测试通过的最少代码，测试为红时不重构（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）。 自动模式：不提前停（<a class="id-ref" href="#DSGN-G">DSGN-G</a>），测试层按序跑（<a class="id-ref" href="#DSGN-D">DSGN-D</a>），C 的裁定引用 spec（<a class="id-ref" href="#DSGN-E">DSGN-E</a>），每个失败都变成要跟踪的任务，每次测试通过后都运行 Agent-D（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）。 两种模式都要求每个绿步单独提交；自动模式还要求每 30 分钟自查（<a class="id-ref" href="#DSGN-J">DSGN-J</a>，<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 存放位置。</strong> 完整 skill 就在本仓库的 <a href="../../../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a>，业务项目只引用它（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-L">PRD-L</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 逐次提交与自查。</strong> 两种模式每个绿步都提交，提交信息带通过的测试数，自动模式再带层号（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。 第一次提交前先看分支：在默认分支上就建一个 <code>&lt;type&gt;/&lt;短名&gt;</code> 分支，除非用户或仓库的规则说直接提交在这里（<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-N">ARD-N</a>）。 只提交自己改的文件，按路径写出来；要改的文件里有用户没提交的改动时，先问用户。不是 git 仓库就不提交，并在报告里写明。 自动模式每 30 分钟自查做没做完：做完了就去对照完成标准（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）；一段时间没进展，就分析原因并加纠正任务（<a class="id-ref" href="../prd/auto-tdd-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>）。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 测试计划。</strong> feature 有 test-plan 时，每个要测的行为要先有一条 <code>TST-*</code>，里面写明它的测试；最后一次跑完后写上结果（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>、<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）。没有 test-plan 时跳过这一节。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 测试计划。</strong> feature 有 test-plan 时，每个要测的行为要先有一条 <code>TST-*</code>，里面写明它的测试；最后一次跑完后用 <code>spec.py mark</code> 写上结果（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>、<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>、<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。没有 test-plan 时跳过这一节。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/auto-tdd/SKILL.md"><code>skills/auto-tdd/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -262,8 +262,8 @@ flowchart TD
   ran{&quot;这条用例跑过吗？&quot;}
   none[&quot;绝不给它写结果&quot;]
   pass{&quot;它的测试全部通过了吗？&quot;}
-  w1[&quot;把结果和日期写进用例：&lt;br/&gt;pass DATE&quot;]
-  w2[&quot;把结果和日期写进用例：&lt;br/&gt;fail DATE: REASON&quot;]
+  w1[&quot;spec.py mark 把结果和日期写进用例：&lt;br/&gt;pass DATE&quot;]
+  w2[&quot;spec.py mark 把结果和日期写进用例：&lt;br/&gt;fail DATE: REASON&quot;]
   commit[&quot;结果在最后一起提交，&lt;br/&gt;不跟着每个绿步提交&quot;]
   done([&quot;结束&quot;])
   start --&gt; has
@@ -455,6 +455,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#DSGN-D">DSGN-D</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-K">DSGN-K</a> 和 Flow：用例的结果用 <code>spec.py mark</code> 写（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

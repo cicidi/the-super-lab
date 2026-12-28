@@ -52,7 +52,7 @@ last_verified: 2026-12-25
 | TST-V | PRD-U、PRD-H | 每个顶层 feature 目录都被机械闸门检查；MUST 结论里有没通过的条目时闸门失败 | 没有测试。在临时副本里手工做：把 skill-factory 的 PRD 改掉一个必备标题；再把一条 MUST 结论改成 `fail`。两次闸门都应当以非 0 退出 | 通过 2026-12-26 |
 | TST-W | PRD-Q | 判分的提示带着每条规则的原文；没有条目列表的回答被拒绝，不写文件 | `test_judge_aggregate.py` 的 `test_the_prompt_carries_the_text_of_every_rule`、`test_an_answer_without_items_is_refused_and_writes_nothing` | 通过 2026-12-26 |
 | TST-X | PRD-R | 严格模式（判分时用更严的提示，开关是 `judge-strict`）默认关，开关打开后提示才换成严格的 | `test_judge_aggregate.py` 的 `test_the_strict_mode_is_off_until_its_switch_is_on` | 通过 2026-12-26 |
-| TST-Y | PRD-S | 生成样例 spec 的提示带着 spec-write；问题最多交回两轮 | `tests/test_run_gold_eval_grill.py` 的 `test_the_prompt_carries_the_skill_under_test`、`test_findings_go_back_to_the_model_for_two_rounds_at_most` | 通过 2026-12-26 |
+| TST-Y | PRD-S | 生成样例 spec 的提示带着 spec-write，还有 `spec.py new` 的五份模板和「不能运行脚本」的说明，TST-F 的每种输入也一样；问题最多交回两轮 | `tests/test_run_gold_eval_grill.py` 的 `test_the_prompt_carries_the_skill_under_test`、`test_the_prompt_stands_in_for_the_scripts_the_model_cannot_run`、`test_findings_go_back_to_the_model_for_two_rounds_at_most`；`tests/test_run_judged_cases.py` 的 `test_every_writer_gets_the_templates_because_it_has_no_tools` | 通过 2026-12-28 |
 | TST-Z | PRD-V | 状态和结果的写法合规就不报，不合规就报 | `test_checks.py` 的 `test_marks_every_form_of_the_standard_passes`、`test_marks_other_forms_are_flagged` | 通过 2026-12-26 |
 | TST-AA | PRD-T | 别的 feature 的 INDEX 行变了，指纹不变 | `test_judge_aggregate.py` 的 `test_another_features_index_row_does_not_change_the_corpus` | 通过 2026-12-26 |
 | TST-AM | PRD-J、PRD-L | 输入的预期只发给判的那一方；模型把只点名的文字或没依据的结论判成通过时，用例失败；审查报告漏报或多报一个检查结果时对比失败；`f` 的每种输入默认跑 3 次，按 SDD 的 TST-BP 算通过 | `tests/test_run_judged_cases.py`、`tests/test_compare_review_report.py`，用固定的回答，不调用模型 | 通过 2026-12-27 |
@@ -108,3 +108,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.13.0 | 2026-12-27 | TST-AO、TST-AM：两个执行器默认跑 3 次，怎样算通过由 SDD 的 TST-BP 测（SDD 的 ARD-EJ）；重跑，通过 |
 | 0.13.1 | 2026-12-27 | TST-O 去掉以前几次怎么试的经过；需求和用例的对照表和「覆盖」一栏重复，改成一句话。用例、手工步骤和结果都没有动（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.14.0 | 2026-12-28 | 新增 TST-AU 到 TST-AX：`--ready`、新的检查、`build_sdd_site.py --check` 和 `compare_review_report.py --finish`，都跑过，通过；开头不再列用例的编号（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.0 | 2026-12-28 | TST-Y 加上模板和不能运行脚本的说明，重跑，通过（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

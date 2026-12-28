@@ -63,6 +63,11 @@ def test_the_writer_never_sees_that_the_input_is_a_test():
         assert "(TST-F)" not in rjc.writer_prompt(name)
 
 
+def test_every_writer_gets_the_templates_because_it_has_no_tools():
+    for name in rjc.TSTF_INPUTS:
+        assert rjc.gold.NO_TOOLS in rjc.writer_prompt(name) and "\ntype: impl-plan\n" in rjc.writer_prompt(name), name
+
+
 def test_midway_change_fails_without_a_struck_row_even_when_the_judge_passes(monkeypatch, tmp_path):
     canned(monkeypatch)
     results = rjc.tst_f(tmp_path, votes=1, repairs=0)

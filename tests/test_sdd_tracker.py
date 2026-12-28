@@ -161,7 +161,7 @@ def test_out_of_scope_closes_as_not_planned_and_names_what_waited(world, run):
     assert world.said(n) == ["out-of-scope: past the destination"] and world.issues()[n]["reason"] == "NOT_PLANNED"
     assert world.issues()[m]["body"].rstrip().endswith(f"/{n}) — past the destination")
     code, said = run("claim", waits)
-    assert code == 1 and f"--remove-blocked-by {n}" in said
+    assert code == 1 and f"gh issue edit {waits} --remove-blocked-by {n} --repo me/tracker" in said  # the code is in another repository
 
 
 def test_a_brief_that_ended_half_way_is_finished_by_a_second_run_and_nothing_is_said_twice(world, run):
@@ -301,7 +301,7 @@ def test_add_refuses_a_ticket_without_verify_a_second_one_and_no_feature(world, 
     assert code == 1 and f"#{n}" in said
     (world.repo / "CLAUDE.local.md").unlink()
     code, said = run("add", "small", "--type", "ticket", "--body-file", good)
-    assert code == 1 and "--feature" in said
+    assert code == 1 and "--feature" in said and "`ww feature activate <name>`" in said
     assert not world.writes()
 
 
@@ -356,6 +356,17 @@ def test_a_new_map_and_a_brief_under_it(world, run):
     assert brief["labels"] == ["feature:demo", "host:box", "wayfinder:grilling"]
 
 
+def test_a_new_brief_reminds_of_the_fog_it_came_from(world, run):
+    question = str(world.file("q.md", "Which one?\n"))
+    fog = MAP.replace("## Out of scope", "## Not yet specified\n\n<!-- fog -->\n\n## Out of scope")
+    m = world.issue("the map", "wayfinder:map", body=fog)
+    assert "Not yet specified" not in run("add", "One", "--type", "grilling", "--body-file", question)[1]
+    db = world.issues()
+    db[m]["body"] = fog.replace("<!-- fog -->", "- which one, and why")
+    world.set(world.gh_file, issues=db)
+    assert "`## Not yet specified` of the map, take it out there" in run("add", "Two", "--type", "grilling", "--body-file", question)[1]
+
+
 # ── next ────────────────────────────────────────────────────────────────────
 
 
@@ -402,7 +413,8 @@ def test_a_machine_without_a_name_is_said(world, run):
 def test_the_same_in_local_files(world, run):
     world.use_local()
     body = str(world.file("b.md", TICKET))
-    assert run("add", "Small Thing", "--type", "ticket", "--body-file", body)[0] == 0
+    code, said = run("add", "Small Thing", "--type", "ticket", "--body-file", body)
+    assert code == 0 and f"The parent ticket is new: {world.local / 'issues/_feature.md'}" in said
     assert run("add", "小事", "--type", "ticket", "--body-file", body, "--blocked-by", "TICKET-01")[0] == 0
     issues = world.local / "issues"
     first, second = issues / "TICKET-01-small-thing.md", issues / "TICKET-02.md"

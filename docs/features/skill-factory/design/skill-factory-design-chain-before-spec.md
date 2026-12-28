@@ -74,13 +74,13 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 | 步 | 谁交给谁 | 交的是什么 | 结果落在哪里 | 交接写在哪里 |
 |---|---|---|---|---|
 | 1 | 用户交给 wayfinder | 对话里的一个模糊想法 | 还没有落到任何地方 | `import-skills/wayfinder/SKILL.md`（下称 wayfinder 的 SKILL.md）的 Chart the map 一节 |
-| 2 | wayfinder 交给 research 的访谈方法和 domain-modeling | 先问「这张地图的终点是什么」，再广度优先地问第二轮，找出还没定的决策。wayfinder 调用时点名访谈方法，深度是「直到双方一致」 | 回答留在对话里。domain-modeling 把定下来的术语当场写进 `CONTEXT.md` | wayfinder 的 SKILL.md 的 Chart the map 第 1、2 步和 Pluggable Skill Interfaces 一节；`skills/research/SKILL.md` 的 Step 1；`skills/research/INTERVIEW.md` 的 Until you agree 和 Optional: domain modeling 两节 |
+| 2 | wayfinder 交给 research 的访谈方法和 domain-modeling | 先问「这张地图的终点是什么」，再广度优先地问第二轮，找出还没定的决策。wayfinder 调用时点名访谈方法，深度是「直到双方一致」 | 回答留在对话里。domain-modeling 把定下来的术语当场写进 `CONTEXT.md` | wayfinder 的 SKILL.md 的 Chart the map 第 1、2 步和 Brief Types 一节；`skills/research/SKILL.md` 的 Step 1；`skills/research/INTERVIEW.md` 的 Until you agree 和 Optional: domain modeling 两节 |
 | 3 | wayfinder 写进 tracker | 一个地图 issue，以及每个已经能说精确的问题各一个 brief | 地图带标签 `wayfinder:map`，brief 带标签 `wayfinder:<类型>`，类型是 research、prototype、grilling、task 之一。还说不精确的问题写进地图正文的 Not yet specified 一节 | wayfinder 的 SKILL.md 的 The Map 和 Fog of war 两节 |
 | 4 | wayfinder 交给 research 的子 agent，点名查资料方法 | 每个 research 类 brief 的问题 | 一个 markdown 文件，分 Question、Answer、Findings、Unknowns 四节，有答不了的关键问题时加 Blocked 一节，每条说法都带出处。文件写在地图所属 feature 的 `raw/research/` 下，feature 目录还没建时写在 `docs/state/research/` 下，两处都不提交。结论另外写进这个 brief 的解决评论 | wayfinder 的 SKILL.md 的 Chart the map 第 5 步和 Brief Types 一节；`skills/research/LOOKUP.md` 的 Unattended 一节 |
 | 5 | wayfinder 按 brief 的类型交出去 | 一个 brief 的问题。grilling 类交给 research 的访谈方法和 domain-modeling，prototype 类交给 prototype，research 类交给 research 的子 agent。task 类是手工活，由 agent 或人来做 | 答案写成这个 brief 下的一条评论，brief 关闭，地图正文的 Decisions so far 一节追加一行要点。原型提交到一个用完就丢的分支，issue 上留一个指向它的链接 | wayfinder 的 SKILL.md 的 Brief Types 和 Work through the map 两节；`import-skills/prototype/SKILL.md` 的 Rules that apply to both 第 6 条 |
-| 6 | wayfinder 交给审查 | task 类 brief 产出的文件。`docs/features/` 下的 spec 文档交给 spec-review，代码交给 matt-code-review；别的 markdown 文件，以及这两个 skill 用不了的时候，用 Claude 默认的审查 | 审查通过以后，这个 brief 才能关闭 | wayfinder 的 SKILL.md 的 Work through the map 第 4a 步 |
+| 6 | wayfinder 交给审查 | task 类 brief 产出的文件。`docs/features/` 下的 spec 文档交给 spec-review，代码交给 matt-code-review；别的 markdown 文件，以及这两个 skill 用不了的时候，用 Claude 默认的审查 | 审查通过以后，这个 brief 才能关闭 | wayfinder 的 SKILL.md 的 Work through the map 第 4 步里 Delivery Review Gate 一段 |
 | 7 | wayfinder 交给 spec-write | 一个已经有方向的决策 | feature 的 decision-history、PRD 或 design。地图只链接它，不存它 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Decisions leave the map 一条 |
-| 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本篇的链到这里结束，后面接 [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md) | wayfinder 的 SKILL.md 的 Spec Creation & Spec-Review Checkpoint 一节 |
+| 8 | wayfinder 交给 spec-ingest | 全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外 | 本篇的链到这里结束，后面接 [从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md) | wayfinder 的 SKILL.md 的 From the map to the build 一节 |
 
 第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 `docs/adr/`（`import-skills/domain-modeling/SKILL.md` 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 [domain-modeling design 的 QUES-A](../features/domain-modeling/design/domain-modeling-design.md#open-questions)，本篇不另记。现在在 SDD 仓库里，domain-modeling 不写 `docs/adr/`，而是把决定交给 spec-write 写进 decision-history（domain-modeling 的 QUES-A）。
 第 4 步的文件在被 git 忽略的目录里，别的工作目录（worktree，同一个仓库的另一份检出）看不到它，所以结论必须写进 brief 的评论（wayfinder design 的 DSGN-G）。
@@ -120,7 +120,7 @@ research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design
 | 没有人在场时遇到的关键问题 | 人 | research 的子 agent 不替人选答案。它把问题写进文件的 Blocked 一节，其余部分照常做完，由调用方交给人 | `LOOKUP.md` 的 Unattended 一节 |
 | 线上问题查到原因以后怎么处理 | 人 | 深入调查不改线上的任何东西，修法只作为建议写进报告；用户看过根因并同意后可以改本地代码（research 的 ARD-AA） | `DEBUG.md` 的 Report only 一节 |
 | 新 feature 的名字和怎么拆分 | 人 | 人确认以后才建 feature 目录。确认之前，暂用名和粗略需求写在地图 issue 的 Rough PRD and background 一节 | wayfinder 的 SKILL.md 的 SDD progress record 一节 |
-| 提交 spec 文档之前要不要先跑 spec-review | 人 | wayfinder 先问，回答写进提交说明的 `Spec-Review:` 一行。只改任务状态和测试结果的提交不用问 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条 |
+| 提交 spec 文档之前要不要先跑 spec-review | 人 | wayfinder 先问，回答写进提交说明的 `Spec-Review:` 一行。只改任务状态和测试结果的提交不用问 | wayfinder 的 SKILL.md 的 SDD progress record 一节里 Before a commit or push of spec docs 一段 |
 
 其余的事都由 agent 自己做：建 issue 和连接它们，启动 research 的子 agent，用户没有点名时挑下一个 brief（wayfinder 的 SKILL.md 的 Work through the map 第 2 步）。
 
@@ -129,14 +129,14 @@ research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design
 SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库。在这样的仓库里，wayfinder 还要遵守下面几条。
 这些规则以 [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 为准，这里只写它们怎么改变这条链上的交接。
 
-- 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `ww tracker resolve`，它输出一个 JSON 对象。这条命令用不了时到哪里找，见分篇的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
-- wayfinder 建的每个地图和 brief 都带 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`，查询时也按这两个标签过滤，怎么过滤见分篇的 [PIPE-H-B](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。所以每台机器各有自己的地图。
+- 在 tracker 上做的固定步骤都由 spec-ticket 的脚本 `sdd_tracker.py` 做，wayfinder 先加载 spec-ticket，用它给出的命令。用哪个 tracker 也由脚本找，按什么顺序找见分篇的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
+- 每个地图和 brief 都由脚本加上 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`，查询时也按这两个标签过滤，怎么过滤见分篇的 [PIPE-H-B](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。所以每台机器各有自己的地图。
 - 只有工作里还有待定的决策时才建地图；事情清楚的小改动怎么办、feature 已经有母工单（标题为 `[<f>] feature` 的总工单）时怎么办，见分篇的 [PIPE-H-C](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）。
 - 认领一个 brief 用 spec-ticket 的 `claim` 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 `handoff` 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 `resume`。spec-ticket 在[后一半的链](skill-factory-design-chain-delivery.md)上。
 - 离线和测试时用本地 tracker（分篇的 PIPE-H-A）：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.ww/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
 
 出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 `49686d9`（2026-12-16），第 3、4 条来自提交 `4d23576`（2026-12-07）和 `024e8b6`（2026-12-14）。对应的决定是 [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DC](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dc)。提交 `49686d9` 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 ARD-CT 末尾的「后来的修改」里。
-这些规则有静态测试：`skills/spec-organize/tests/test_tst_aa_wayfinder.py` 和 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 wayfinder、spec-ticket、implement 三个 `SKILL.md` 里写着这些话。2026-12-25 在提交 `660a6b1` 上运行，前者 6 个、后者 4 个测试全部通过。
+这些规则有静态测试：`skills/spec-organize/tests/test_tst_aa_wayfinder.py` 和 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 wayfinder、spec-ticket、implement 三个 `SKILL.md` 里写着要判断的话，`tests/test_skill_commands.py` 检查它们点名的命令；结果见 SDD test-plan 的 TST-AA、TST-AF 和 TST-BU。
 
 ## Change Log
 
@@ -155,3 +155,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 0.1.2 | 2026-12-27 | DSGN-BN 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致 |
 | 0.1.3 | 2026-12-27 | DSGN-BJ 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BL 的阶段工具引用 SDD 的 PIPE-G，DSGN-BN 的四条引用 PIPE-H-A、PIPE-H-B、PIPE-H-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.3.0 | 2026-12-28 | wayfinder 改用 spec-ticket 的脚本：DSGN-BK、DSGN-BM 的出处改成现在的小节，DSGN-BN 写明标签和找 tracker 由脚本做（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -38,7 +38,7 @@
 <ol>
 <li>feature spec 有很多篇、好几层，人很难一次读完。</li>
 <li>如果「好读的 HTML」被写成短摘要，审查和新人上手时就会漏掉 <span class="lvl lvl--must">MUST</span> 规则，这违反了 document-standard 的「L1 永远不删」（<a href="document-standard-design.html#dsgn-i--内容的四个优先级">DSGN-I</a>）。</li>
-<li>早期 spec-pipeline 里的 <a href="../../../../../../../skills/spec-pipeline/SPEC-READER.md"><code>SPEC-READER.md</code></a> 写过「概括并改写」，容易被理解成可以大幅删减。这种理解作废，以本篇的 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 为准。</li>
+<li>早期 spec-pipeline 里的 <code>SPEC-READER.md</code> 写过「概括并改写」，容易被理解成可以大幅删减。这种理解作废，以本篇的 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 为准。</li>
 </ol>
 <h3 id="solution">Solution</h3>
 <p>规定一种叫「spec reader」的 HTML 产物：静态网页，排版好读，内容不丢。它从已提交的 markdown 派生出来，正式版本永远是 markdown。</p>
@@ -188,7 +188,7 @@
 <td>负责路径和 INDEX，不负责生成网页</td>
 </tr>
 </tbody></table></div>
-<p>spec-pipeline 里的 <a href="../../../../../../../skills/spec-pipeline/SPEC-READER.md"><code>SPEC-READER.md</code></a> 如果还在，只能是指向本篇和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 的链接，避免出现两份规则。</p>
+<p>网页的规则只写在本篇和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>，别的 skill 只放链接，避免出现两份规则。</p>
 <a id="dsgn-n-f--什么时候重新生成"></a><h5 id="DSGN-N-F"><a id="dsgn-n-f"></a><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a> — 什么时候重新生成</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-Q">PRD-Q</a>（给别的项目生成）、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-R">PRD-R</a>（build 号）。</p>
 <ul>
@@ -472,6 +472,11 @@
 <td>0.1.4</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a>：哪些网页过期了，由 <code>build_sdd_site.py --check</code> 列出（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
+</tr>
+<tr>
+<td>0.1.5</td>
+<td>2026-12-28</td>
+<td>spec-pipeline 的 <code>SPEC-READER.md</code> 已经删掉，改成现在的说法（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

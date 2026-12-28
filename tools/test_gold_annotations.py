@@ -29,8 +29,9 @@ def main() -> None:
         if bad not in text:
             print(f"gold missing {bad}", file=sys.stderr)
             sys.exit(1)
-    write = (ROOT / "skills/spec-write/SKILL.md").read_text(encoding="utf-8")
-    for needle in ("QUES-A", "**Blocks:**", "No strikethrough outside decision-history"):
+    # spec-write has the standard read, so a rule may stand in either file
+    write = "".join((ROOT / "skills" / p).read_text(encoding="utf-8") for p in ("spec-write/SKILL.md", "spec-organize/SPEC-STANDARD.md"))
+    for needle in ("QUES-A", "**Blocks:**", "Strikethrough appears **only** in decision-history"):
         if needle not in write:
             print(f"spec-write missing {needle}", file=sys.stderr)
             sys.exit(1)

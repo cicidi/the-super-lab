@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-28
 ---
 
 # spec-ingest — 把已有信息分拣进 spec
@@ -33,10 +33,10 @@ spec-ingest 自己不改任何提交进仓库的文档。
 
 ## Implementation Decisions
 
-skill 只有一个 SKILL.md，不带脚本。分类、找出处由 agent 按本篇的规则做。
-空的分拣表可以由命令 `tools/spec.py new <feature> sort-table` 建（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)）；到 2026-12-28 本 skill 还没有调用它。
+skill 只有一个 SKILL.md，自己不带脚本。分类、找出处由 agent 按本篇的规则做。
+空的分拣表由命令 `tools/spec.py new <feature> sort-table` 建（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)，[SDD 的 ARD-EM](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-em)）。它定路径和文件名，写表头，并让 git 忽略这个文件；agent 填表里的内容。
 pdf 用 agent 的文件读取工具读，不另装解析库（PRD-C）。
-分拣表存为 `docs/features/<f>/raw/state/spec-ingest/<date>-sort.md`；写之前先确认 git 会忽略它，不会就加进本机的 `info/exclude`；加不了也照样写表，并告诉用户 git 还没有忽略它（ARD-J、ARD-O）。
+分拣表存为 `docs/features/<f>/raw/state/spec-ingest/<date>-sort.md`；git 没有忽略它时，命令把这两个目录加进本机的 `info/exclude`，不动 `.gitignore`；加不了也照样建表，并说明 git 还没有忽略它，agent 把这句话告诉用户（ARD-J、ARD-O）。命令不在时，agent 照同样的规则手写这张表，加进 `info/exclude` 以后再用 `git check-ignore` 查一次；它打印出路径，才算忽略了。
 
 ## Design
 
@@ -77,12 +77,12 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 仓库里还没有 `docs/features/` 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（ARD-M）。
 
 **DSGN-E 新文档还是改旧文档：由 spec-write 定。** spec-ingest 只定文档类型和目标 feature，不定写进哪个文件（ARD-I）。
-新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 2、3 步决定（PRD-B）。
+新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 3、4 步决定（PRD-B）。
 所以 spec-write 的 SKILL.md 不用改。
 
 **DSGN-F 交给 spec-write 的内容。** 交接物就是分拣表，每行一个条目，列为：
 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（ARD-I）。
-同一天已经有一张表时，新表的文件名后面加 `-2`、`-3`，不盖掉旧的。
+同一天已经有一张表时，命令给新表的文件名加 `-2`、`-3`，不盖掉旧的。
 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。
 永久 ID（PRD-A 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。
 spec-write 照常遵守每次编辑的大小上限，见 SDD 的 [PRD-C](../../../../spec-driven-development/prd/spec-driven-development-prd.md)；表很长时，它分多次编辑（SDD 的 ARD-CE）。
@@ -105,7 +105,7 @@ to-spec 第 2 步的"测试接缝确认"去掉（ARD-G）：设计接缝是新�
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-ingest/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-ingest/SKILL.md` 画成。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -240,12 +240,13 @@ flowchart TD
   fits{"有合适的现有 feature 吗？"}
   propose["不要建目录：提出一个暂定名，写进分拣表；<br/>到第 6 步和分拣表一起确认"]
   leave["不要决定是新建文档还是改现有文档、<br/>哪个文档说了算、冲突怎么解决：<br/>这些由 spec-write 在它自己的步骤里做"]
-  s5["5. 写分拣表：没有目标文件列和动作列；<br/>同一天已有一张就加 -2；<br/>永久 ID 由 spec-write 分配"]
-  ign{"git check-ignore 说<br/>这个路径被忽略吗？"}
-  excl["把 docs/state/ 和 docs/features/**/raw/<br/>加进本机的 info/exclude，再查一次；<br/>加不了就照样写表，并告诉用户"]
-  conf{"feature 已经确认了吗？"}
+  s5[["5. spec.py new 加 feature 或暂定名，类型写<br/>sort-table：建一张空的分拣表并打印路径；<br/>同一天已有一张就加 -2"]]
+  conf{"docs/features 里已经有<br/>这个 feature 吗？"}
   pathF["路径：docs/features/F/raw/state/<br/>spec-ingest/DATE-sort.md"]
-  pathW["路径：docs/state/<br/>spec-ingest-WORKING-NAME/DATE-sort.md"]
+  pathW["路径：docs/state/<br/>spec-ingest-WORKING-NAME/DATE-sort.md，<br/>表头写着名字还没有确认"]
+  ign{"命令说 git 忽略不了<br/>这个文件吗？"}
+  excl["告诉用户，而且不提交这个文件；<br/>接着往下做"]
+  fill["填表：每个条目一行，再填输入、<br/>被拒绝的输入和 UNKNOWN 清单；<br/>没有目标文件列和动作列；<br/>永久 ID 由 spec-write 分配"]
   to6(["转到：6 到 8. 确认、交接、报告"])
   start --> s4
   s4 --> fits
@@ -254,13 +255,14 @@ flowchart TD
   propose --> leave
   leave --> s5
   s5 --> conf
-  conf -->|"是"| pathF
-  conf -->|"否（feature 还<br/>没有确认）"| pathW
+  conf -->|"有"| pathF
+  conf -->|"没有"| pathW
   pathF --> ign
   pathW --> ign
-  ign -->|"是，或者这里<br/>不是 git 仓库"| to6
-  ign -->|"否"| excl
-  excl --> to6
+  ign -->|"没有说"| fill
+  ign -->|"说了"| excl
+  excl --> fill
+  fill --> to6
 ```
 
 ### 6 到 8. 确认、交接、报告
@@ -399,3 +401,5 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 0.3.0 | 2026-12-27 | 订正 Risks and Mitigations：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | 分类表和 Flow 的「行为或约定」一行：数据模型、方法名、错误码也归 design（SDD 的 ARD-EG） |
 | 0.5.0 | 2026-12-28 | Implementation Decisions：指出建分拣表的命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.6.0 | 2026-12-28 | 分拣表改由 `spec.py new … sort-table` 建：Implementation Decisions、DSGN-F，Flow 的「4 和 5」一图；DSGN-E 里 spec-write 的步骤号改对。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.7.0 | 2026-12-28 | 手写分拣表时，加进 exclude 以后再查一次 git 有没有忽略它。按例外做（ARD-ED；这次改动是用户要求的） |

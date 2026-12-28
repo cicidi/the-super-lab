@@ -317,7 +317,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | spec-write | 交付的 skill 之一：新建或修改 spec 文档 |
 | spec-review | 交付的 skill 之一：检查 spec 文档，只给修改建议，不直接改 |
 | spec-organize | 早期的主 skill，现在不是交付物；里面放着标准文件、检查脚本和测试 |
-| spec-pipeline | 早期的编排 skill，现在不是入口；它的阶段步骤保留在 pipeline design 里作参考 |
+| spec-pipeline | 早期的编排 skill，现在不是入口，只剩一页指路；阶段的步骤写在 pipeline design，由 wayfinder、spec-write 和 spec-ticket 执行 |
 | SPEC-STANDARD.md | 文档标准的规则：路径、章节、编号、证据等。写在 document-standard 的 `design/` 目录，skill 里的是脚本复制的副本；理由在 document-standard design |
 | SPEC-PRESENTATION.md | 表达规则的摘要：什么时候用表格、怎么排标题、怎么画图 |
 | SPEC-HTML-STANDARD.md | 生成 HTML 页面的规则摘要，完整规则在 reader design |
@@ -444,3 +444,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.8.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变：开头的内容表和目录树并进「目录结构」的一张表；Problem Statement、Solution、User Stories 和「整体结构」里的重复合成一处；旧编号对照去掉旧小节的名字；风险表里一行和术语表里抄的规则改成引用出处，风险表另一行去掉已完成的任务；QUES-A、QUES-F、QUES-G、QUES-H 去掉当时的经过；术语表里 `run_id` 的格式写错了（写成日期加分支名），改成 UTC 时间并引用 test-plan。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.2 | 2026-12-28 | 标准文件一行和术语表：`SPEC-STANDARD.md` 是规则的出处，skill 里的是副本（ARD-EL） |
 | 0.9.0 | 2026-12-28 | DSGN-D 的「脚本和 git 钩子」一行：哪个脚本写在哪一篇（ARD-EM） |
+| 0.9.1 | 2026-12-28 | 术语表：spec-pipeline 现在只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

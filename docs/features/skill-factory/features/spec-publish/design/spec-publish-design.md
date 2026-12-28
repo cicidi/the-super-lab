@@ -4,7 +4,7 @@ type: design
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-26
+last_verified: 2026-12-28
 ---
 
 # spec-publish — 把各项目的 spec 站点部署到本机的 dashboard 网站
@@ -52,7 +52,7 @@ agent 先确认主检出和页面是最新的，再运行 walter-worker 的链�
 
 skill 的目录里只有一个被 git 跟踪的文件：SKILL.md（旧脚本已按 ARD-D 删除）。
 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。
-五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、plugin 里的 `build_sdd_site.py`（第二步）、`ww.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
+五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、plugin 里的 `build_sdd_site.py`（第二步，先带 `--check` 查，要重建时再不带它运行）、`ww.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
 链接脚本从哪里来、用哪个 Python 运行，见 DSGN-G。
 部署目标由 SDD 的 [ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da) 决定，本 skill 只照着做。
 
@@ -87,15 +87,15 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 主检出里有没提交的改动，或者它不在仓库的默认分支上时，agent 停下并告诉用户（QUES-I）。
 
 **DSGN-E 第二步：页面是不是最新。** 这一步只对有 `docs/features/` 的仓库写了做法。建站脚本用随 plugin 安装的 `tools/build_sdd_site.py`，仓库自己不用有（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。
-`docs/features/` 下的 markdown 比 `docs/book/html/index.html` 新 5 秒以上，或者还没有这个页面时，agent 问用户要不要先重建，然后在那个检出里运行建站脚本（PRD-F）。
+agent 在那个检出里运行 `tools/build_sdd_site.py --check`，它列出过期、缺少和多余的网页（spec-checks 的 [DSGN-Z](../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-rules.md#dsgn-z--网页是不是最新)）。它点名了网页时，agent 问用户要不要先重建；用户同意，再运行同一条命令，不带 `--check`（PRD-F）。
+脚本没有点名网页就失败时，agent 停下，把输出告诉用户。
 已经链接上的项目重建之后，网站立刻显示新内容，不用重启任何东西（SKILL.md:49）。
 用户不要重建时，agent 用旧页面继续，并在第五步说明页面是旧的。
-差得更少只是 git 写文件的先后：它先写 `docs/book`，后写 `docs/features`，所以每次 clone 或 pull 之后 markdown 都新几毫秒。链接脚本和 dashboard 用同一个 5 秒。
-建站脚本现在有 `--check`，它比较内容，不看时间（spec-checks 的 [DSGN-Z](../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-rules.md#dsgn-z--网页是不是最新)）。这一步以后改用它；到 2026-12-28 skill 仍按时间判断。
+`--check` 比较内容，不看文件时间，所以刚 clone 或 pull 之后也判断得对。链接脚本和 dashboard 仍按时间判断：markdown 比 `docs/book/html/index.html` 新 5 秒以上，就标 `(pages out of date)`。两边说法不一样时，以 `--check` 为准（DSGN-H）。
 
 **DSGN-F linked worktree 里的做法。** 在 linked worktree 里，`/specs/` 不参与（SKILL.md:50；PRD-G）。
 SKILL.md 说 walter-worker dashboard 自己提供那个 worktree 的页面，页面比 markdown 旧时它会显示"pages out of date"（SKILL.md:50-52）。
-这时 agent 问用户，在那个 worktree 里用同一条命令重建，告诉用户重建了哪个页面，然后停在这里，不做后面三步（SKILL.md:52-53）。
+agent 在那个 worktree 里用同样的 `--check` 查。它点名了网页时，agent 问用户，同意就在那里重建，告诉用户重建了哪些页面，然后停在这里，不做后面三步（SKILL.md:52-53）。
 用户不要重建时，什么都不重建，说明页面仍然是旧的，然后停下。页面本来就是最新的，就告诉用户，然后停下。
 这一段由 commit `3da0c77`（2026-12-13）加入。
 worktree 的页面在 dashboard 的 `/checkouts/<名字>/` 下；为什么加这一段是 UNKNOWN（QUES-G）。
@@ -105,22 +105,22 @@ worktree 的页面在 dashboard 的 `/checkouts/<名字>/` 下；为什么加这
 它默认写到 `~/.ww/web/specs`，就是 dashboard 提供页面的目录。原来用 `~/.coworker/deploy/` 下那个 clone 里的 `web/link_specs.py`：walter-worker 在 2026-12-25 移走了这个文件，留在旧 clone 里的那份写到没有人读的目录。命令失败就停下，告诉用户输出了什么。
 SKILL.md 对这个脚本只有一句话：它把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。
 它扫描哪些目录、怎么认出主检出，见 QUES-A；它不改项目目录里的文件。
-SKILL.md 的 Test Scenarios 给了三个预期结果。
+到 2026-12-28 为止，SKILL.md 的 Test Scenarios 一节给了三个预期结果。这一节已经从 SKILL.md 删掉，因为它不告诉 agent 做什么；预期结果留在本篇。
 第一个：只有 worktree 里有站点、主检出里没有站点的项目，不被列出（SKILL.md:79；PRD-D）。
 第二个：markdown 比页面新的项目，在输出里标着 `(pages out of date)`（SKILL.md:80）。
 第三个：连跑两次，第二次给出同样的链接（SKILL.md:81；PRD-K）。
 
 **DSGN-H 第四步：检查。** 检查有两项（SKILL.md:62-65；PRD-I）。
-第一项，链接脚本的输出里，这个项目标着 `linked`，后面没有 `(pages out of date)`；并且 `~/.ww/web/specs/<project>/index.html` 存在，因为 401 分不出项目在不在。
+第一项，链接脚本的输出里，这个项目标着 `linked`（后面有 `(pages out of date)` 时怎么办，见下面）；并且 `~/.ww/web/specs/<project>/index.html` 存在，因为 401 分不出项目在不在。
 第二项，运行 `curl -s -o /dev/null -w "%{http_code}" http://localhost:8099/specs/<project>/`，得到 200；dashboard 设了密码时得到 401。
 200 和 401 是 HTTP 状态码，分别表示"成功"和"需要登录"。
 401 只证明服务器在运行，不证明页面是对的：这时 agent 请用户自己打开页面，或者如实说没有看到页面（SKILL.md:65-66）。
 项目没有标着 `linked` 时，agent 停下，把输出说的告诉用户。
-标着 `(pages out of date)` 时，只有用户在第二步说过不重建才继续，否则也停下告诉用户。
+这个标记只比较文件时间。第二步的 `--check` 说网页都是最新的，或者用户在第二步说过不重建，就继续；其他情况停下告诉用户。
 得到别的状态码，或者没有回应时，agent 停下，把状态码告诉用户，不说已经发布，也不另起服务器。
 agent 不打印 dashboard 的密码，也不向用户索要（SKILL.md:73；PRD-J）。
 
-**DSGN-I 四条必须遵守的规则。** 它们写在 SKILL.md 的 Quality Gates 一节。
+**DSGN-I 四条必须遵守的规则。** 它们写在 SKILL.md 的 Rules 一节。
 
 | 规则 | 出处 | 需求 |
 |---|---|---|
@@ -161,7 +161,7 @@ SKILL.md 把密码写成有条件的（"when the dashboard has a password"）：
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-publish/SKILL.md` 画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-publish/SKILL.md` 画成（2026-12-28 改用 `--check` 的那一版）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -180,10 +180,12 @@ flowchart TD
   wt{"是在 linked worktree 里工作吗？"}
   toWt(["转到：第 2 步，在 linked worktree 里"])
   sdd{"仓库里有 docs/features/ 吗？"}
-  newer{"docs/features/ 下的 markdown 是否比<br/>docs/book/html/index.html 新 5 秒以上，<br/>或者还没有这个页面？"}
+  chk[["在这个检出里运行 plugin 的<br/>tools/build_sdd_site.py --check"]]
+  newer{"它点名了过期、缺少<br/>或多余的网页吗？"}
+  stopChk(["停止：把输出告诉用户"])
   askRb[/"问要不要先重建"/]
   rbOk{"用户要重建吗？"}
-  build[["在这个检出里运行 plugin 的<br/>tools/build_sdd_site.py<br/>（已链接的项目重建后马上能看到，<br/>不需要重启）"]]
+  build[["运行同一条命令，不带 --check<br/>（已链接的项目重建后马上能看到，<br/>不需要重启）"]]
   oldPages["用旧页面继续；<br/>第 5 步说明页面是旧的"]
   to3(["转到：第 3 到 5 步"])
   start --> s1
@@ -196,10 +198,12 @@ flowchart TD
   s2 --> wt
   wt -->|"是"| toWt
   wt -->|"否"| sdd
-  sdd -->|"是"| newer
+  sdd -->|"是"| chk
+  chk --> newer
+  newer -->|"没有点名就失败了"| stopChk
   sdd -->|"否"| to3
   newer -->|"是"| askRb
-  newer -->|"否"| to3
+  newer -->|"没有，都是最新的"| to3
   askRb --> rbOk
   rbOk -->|"是"| build
   rbOk -->|"否"| oldPages
@@ -214,7 +218,9 @@ flowchart TD
 flowchart TD
   start(["开始：第 2 步，在 linked worktree 里"])
   wtNote["这里不涉及 specs 网站：<br/>walter-worker dashboard 提供的是<br/>这个 worktree 自己的页面"]
-  wtOld{"dashboard 是否显示 pages out of date<br/>（页面比 markdown 旧）？"}
+  wtChk[["在这个 worktree 里运行<br/>build_sdd_site.py --check"]]
+  wtOld{"它点名了网页吗？"}
+  wtStopChk(["停止：把输出告诉用户"])
   wtAsk[/"问要不要重建"/]
   wtOk{"用户同意吗？"}
   wtBuild[["在那里用同一条命令重建"]]
@@ -222,7 +228,9 @@ flowchart TD
   wtCurrent(["结束：告诉用户页面是最新的"])
   wtKeep(["停止：什么都不重建，<br/>告诉用户页面仍然是旧的"])
   start --> wtNote
-  wtNote --> wtOld
+  wtNote --> wtChk
+  wtChk --> wtOld
+  wtOld -->|"没有点名就失败了"| wtStopChk
   wtOld -->|"是"| wtAsk
   wtOld -->|"否"| wtCurrent
   wtAsk --> wtOk
@@ -243,7 +251,7 @@ flowchart TD
   s4["4. 检查 link 脚本的输出，<br/>并确认网站目录里有这个项目的首页"]
   linked{"项目是否显示为 linked？"}
   stale{"它标着 pages out of date 吗？"}
-  declined{"用户在第 2 步<br/>说过不重建吗？"}
+  declined{"第 2 步的 --check 说都是最新的，<br/>或者用户在第 2 步说过不重建吗？"}
   curl[["运行 curl，取<br/>http://localhost:8099/specs/PROJECT/<br/>的 HTTP 状态码"]]
   code{"HTTP 状态码是多少？"}
   ask401[/"401 只说明服务器在运行：请用户打开页面，<br/>或者说明没有看到页面；绝不打印<br/>也不询问 dashboard 的密码"/]
@@ -294,7 +302,7 @@ flowchart TD
 旧脚本的四个测试（`tests/test_spec_publish.py`）随脚本一起删掉了（ARD-D）。
 2026-12-25 运行 `python3 -B tools/check_skills.py skills/spec-publish`，报告 0 个问题。
 PR #10 记录了第一版合并时的检查：`python3 -m unittest discover -s tests` 12 个全过，其中 4 个是本 skill 的；`tools/check_skills.py skills/spec-publish` 0 个问题。
-SKILL.md 的三个 Test Scenarios 见 DSGN-G。`link_specs.py` 的自动测试在 walter-worker 那边，见 QUES-D。
+三个预期结果见 DSGN-G。`--check` 的测试在本仓库，见 spec-checks 的 DSGN-Z。`link_specs.py` 的自动测试在 walter-worker 那边，见 QUES-D。
 
 ## Out of Scope
 
@@ -327,7 +335,7 @@ skill 依赖另一个项目的脚本和 SKILL.md 里写死的模块名 `ww.dashb
 | 风险 | 缓解 |
 |---|---|
 | 主检出里有用户没提交的改动，或者它不在默认分支上，更新它会打乱用户的工作 | agent 停下并告诉用户；`git pull` 带 `--ff-only`（DSGN-D） |
-| 页面比 markdown 旧，用户在网站上看到过期内容 | 第二步先问要不要重建；第四步要求输出里没有 `(pages out of date)`（DSGN-E、DSGN-H） |
+| 页面比 markdown 旧，用户在网站上看到过期内容 | 第二步用 `--check` 比较内容，过期就先问要不要重建；第五步说明页面是旧的（DSGN-E、DSGN-H） |
 | dashboard 设了密码，`curl` 得到 401，agent 把它当成"页面正常" | 401 只算服务器在运行；agent 请用户打开页面，或者如实说没有看到（DSGN-H） |
 | agent 在输出里带出 dashboard 的密码 | 规则禁止打印或索要密码（DSGN-I） |
 | 网站列出没合并的草稿，被当成定稿 | 网站只显示主检出（DSGN-D） |
@@ -379,3 +387,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | 0.2.0 | 2026-12-27 | 订正 Risks and Mitigations、DSGN-I：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | DSGN-A、DSGN-G、DSGN-H 和 Flow：模块改成 `ww.dashboard.link_specs`，文件夹先看 `~/.ww`（walter-worker 的 ARD-Q） |
 | 0.4.0 | 2026-12-28 | DSGN-E：指出建站脚本的 `--check`，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.0 | 2026-12-28 | DSGN-E、DSGN-F、DSGN-H 和 Flow：网页是不是最新改用 `--check` 判断，不再比较文件时间；链接脚本的过期标记和它不一样时，以 `--check` 为准；SKILL.md 删掉 Test Scenarios，规则合成 Rules 一节（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

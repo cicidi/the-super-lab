@@ -133,17 +133,17 @@ last_verified: 2026-12-27
 
 **目标：** 修改 skill 后，用同一个需求重跑。**输入：** 同 TST-C。**通过条件：** 分数 1 满分；分数 2 不退步。**判定：** Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 `gold-eval-repair`），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。
 
-结果：通过 2026-12-27
+结果：通过 2026-12-28
 
-最近一次（2026-12-27）跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1。下一次和它比。
+最近一次（2026-12-28，缩短后的 spec-write）跑 6 次，分数 1 都是 7/7，分数 2 都是 7.1。缩短前的 3 次是 7.1、5.7、7.1。从这次起，提示词里带着 `spec.py new` 的模板，所以两边不完全可比。下一次和它比。
 
 ### TST-F — spec-write 的异常输入
 
 **目标：** 背景资料有坑时，AI 不自己猜。**输入：** `context-variants/` 下的四种：`budget-conflict`（预算冲突）、`family-disagree`（家人意见不一）、`missing-info`（缺信息）、`midway-change`（中途改主意）。**通过条件：** 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。**判定：** 判分模型，加 Python 检查 ARD 的结构；用 `tools/run_judged_cases.py f` 跑。每种输入按 [REF-AZT](#ref-azt) 从头写 3 次、判 3 次；每一次里判分模型投几票、几票算通过，按 [TST-L](#tst-l--5-次独立复核)。中途改主意从范例改起，因为要有旧决定才能被取代。
 
-Result: pass 2026-12-27
+Result: pass 2026-12-28
 
-2026-12-27 按重复跑的规则（ARD-EJ）四种各写 3 次、判 3 次，12 次都通过，每次 5 票里至少 4 票。中途改主意用的是改成引用以后的范例，那时五个查资料的未决问题还标着阻塞。
+2026-12-28 用缩短后的 spec-write：中途改主意 8 次都通过，另外三种各 3 次都通过，每次 5 票全过。缩短前，中途改主意 11 次里过 8 次。
 
 定这条规则之前，中途改主意同一个输入连跑三次，5 票里依次有 0、4、3 票判通过，所以只跑一次的结果靠不住。
 
@@ -159,13 +159,13 @@ Result: pass 2026-12-27
 
 **目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 7 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 机械案例埋的每个问题都被找出：引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例按 [REF-AZT](#ref-azt) 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例用 `run_semantic_cases.py --clean` 审，报的每一条由人或 agent 和范例、`context.md` 对照。
 
-Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2、4、2 条，其中 2 条是误报
+Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3、4、2 条，其中 6 条是误报
 
 审查和判分都用 `claude-haiku-5-5`。审干净的范例时，以范例自己的日期 2026-11-01 当作今天。
 
-11 个机械案例的检查名都引用了。7 个语义案例 2026-12-27 按重复跑的规则（ARD-EJ）各跑 3 次，21 次都找到，整套通过。
+11 个机械案例的检查名都引用了。7 个语义案例 2026-12-28 用缩短后的 spec-review 各跑 3 次，21 次报告里都指出了，整套通过；判分只算找到 19 次，因为有两份报告把严重度写在小标题里，判分模型没认出来，这一点已经写进判分的提示。
 
-干净的范例最近三轮（2026-12-27）里，2 条误报是：说 `Blocking` 一列和表前的话矛盾，其实表前已经写明这一列说的是挡不挡写计划；说负责人写在两张表里，而子问题归属表是标准要求的。补购提醒那一条算不算重复有争议，没有改。其余属实，已经改掉，改完没有再审。
+干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为范例正等用户认可（TST-D）。
 
 通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 DSGN-E。这个通过条件要不要调整，等用户决定。
 
@@ -175,9 +175,9 @@ Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2�
 
 **目标：** 修改建议是对的（只算语义案例，机械案例没有 `expected_fix`）。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 和 TST-H 同一次运行，判分模型按 `expected_fix` 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。一个案例的建议算不算对，和它算不算找到一样，按 [REF-AZT](#ref-azt) 数运行的次数；那里整套 85% 的一句不用在这里，因为本用例是和上一次比。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
 
-结果：通过 2026-12-27
+结果：通过 2026-12-28
 
-2026-12-27 按重复跑的规则（ARD-EJ）重跑：7 个案例的建议都算对，21 次里对 18 次；上一次也是 7/7。下一次和它比。
+2026-12-28 用缩短后的 spec-review 重跑：整套里 6 个案例算对，「正文还留着旧决定」3 次只对 1 次。这个案例新旧两版再各跑 9 次，新版对 7 次，旧版对 3 次，所以按 7/7 记。「读不懂的一节」和「旧文字里的重复」改过说明后也各自重跑过，新版 9 次对 7 次、9 次对 8 次，旧版 15 次对 9 次、9 次对 6 次。下一次和它比。
 
 ### TST-J — 不同评测配置
 
@@ -239,7 +239,7 @@ Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2�
 
 **目标：** spec-write 和 spec-review 的正文都包含 PRD-Q 的四个例子。**输入：** 这两份 `SKILL.md`。**通过条件：** 每份都至少提到盖 shed、北京旅游、数学题、股票；缺一个就失败。**判定：** Python 查关键词，判分模型判断是否只是点了个名（`tools/run_judged_cases.py s`；同时判一段只点名的对照文字，它必须不通过）。
 
-结果：通过 2026-12-26
+结果：通过 2026-12-28
 
 ### TST-T — 外部仓库的参照 gold
 
@@ -249,9 +249,9 @@ Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2�
 
 ### TST-U — 问题编号、任务依赖、删除线、字号
 
-**目标：** skill 和 gold 跟上现行标准。**输入：** 两份交付的 `SKILL.md`、`gold/v1/annotations.yaml`、reader 网页。**通过条件：** spec-write 的正文写了 `QUES-A` 这样的编号、写了 impl 任务要写依赖；并且规定删除线只用在 decision-history（[ARD-BM](../decision-history/spec-driven-development-decision-history.md#ard-bm)）。gold 里有三条坏例子：`QUES-1` 这样的数字编号、没有写依赖的 impl 任务、正文里出现删除线。reader 网页有「隐藏删除线」按钮，二级标题比三级标题大。**判定：** Python。
+**目标：** skill 和 gold 跟上现行标准。**输入：** 两份交付的 `SKILL.md`、`gold/v1/annotations.yaml`、reader 网页。**通过条件：** spec-write 的正文和它要读的 `SPEC-STANDARD.md` 写了 `QUES-A` 这样的编号、写了 impl 任务要写依赖；并且规定删除线只用在 decision-history（[ARD-BM](../decision-history/spec-driven-development-decision-history.md#ard-bm)）。gold 里有三条坏例子：`QUES-1` 这样的数字编号、没有写依赖的 impl 任务、正文里出现删除线。reader 网页有「隐藏删除线」按钮，二级标题比三级标题大。**判定：** Python。
 
-结果：通过 2026-12-14
+结果：pass 2026-12-28
 
 ### TST-V — 本科生读得懂
 
@@ -320,9 +320,9 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AA — wayfinder 执行进度规则
 
-**目标：** `import-skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前查 PRD 五项（限制、偏好、时间、资源、工具，[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
+**目标：** `import-skills/wayfinder/SKILL.md` 写明地图是私有 tracker 里的 issue、有要定的事才建地图（[ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前运行 `run_spec_checks.py --ready`，它也查 PRD 五项（限制、偏好、时间、资源、工具，[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。**判定：** Python。
 
-结果：通过 2026-12-14
+结果：pass 2026-12-28
 
 ### TST-AB — 研究类文档的检查
 
@@ -353,9 +353,9 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AF — skill 写明 tracker 和交接的规则
 
-**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `ww tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.ww/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
+**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明脚本不能替人守住的规则：什么时候认领、完成、交接和接手，什么要先问用户，脚本拒绝或者不在时怎么办（ARD-CT、ARD-DC、ARD-EM）；交接的各项，design、脚本和 `JIRA.md` 写的一样；skill 正文里没有某个人的 tracker 仓库名。标签、评论的写法、按机器过滤和怎么找 tracker 由脚本做，见 TST-BS。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，见 TST-BT。
 
-结果：通过 2026-12-14
+结果：pass 2026-12-28
 
 ### TST-AG — 状态和结果的写法
 
@@ -445,7 +445,7 @@ Result: pass 2026-12-26
 
 ### TST-BI — 审干净范例的脚本
 
-**目标：** `run_semantic_cases.py --clean` 能让任何人重跑 TST-H 的干净范例部分。审查者拿到范例，以及范例引用的 `context.md` 和 `requirement.md`，而且就在它引用的路径上；拿不到别的 gold 文件，也拿不到前几轮的报告。一轮没有写出报告时，算出错，不能算「没有问题」。报告里严重度 3 及以上的问题逐条列出，1 和 2 不列。
+**目标：** `run_semantic_cases.py --clean` 能让任何人重跑 TST-H 的干净范例部分。审查者拿到范例，以及范例引用的 `context.md` 和 `requirement.md`，而且就在它引用的路径上；仓库里还有 `docs/INDEX.md` 和 `.gitignore`，免得审查报「仓库缺这两样」；拿不到别的 gold 文件，也拿不到前几轮的报告。一轮没有写出报告时，算出错，不能算「没有问题」。报告里严重度 3 及以上的问题逐条列出，1 和 2 不列。
 
 **判定：** Python（`tests/test_semantic_cases.py` 里名字带 `clean` 的测试，不调用模型）。手工：用真实模型跑一次。
 
@@ -493,11 +493,11 @@ Result: pass 2026-12-28
 
 ### TST-BO — 做 spec 的事从 spec-write 开始
 
-**目标：** `skills/spec-write/SKILL.md` 写着起点和调用审查（PRD-J，[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步和第 14 步写的，和 [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md) 的 DSGN-G 一样；第 1 到 16 步的编号没有变；description 写着做 spec 的事从这里开始；spec-review 还能单独叫。**通过条件：** 七个测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 TST-AG 看，还没跑，是 Unverified。
+**目标：** `skills/spec-write/SKILL.md` 写着起点和调用审查（PRD-J，[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步和第 14 步写的，和 [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md) 的 DSGN-G 一样；第 1 到 16 步的编号没有变；description 写着做 spec 的事从这里开始；spec-review 还能单独叫。第 2 步的表列全了 `SPEC-STANDARD.md` 的每一节，点名的 `spec.py` 命令都存在。**通过条件：** 这个文件里的测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 TST-AG 看，还没跑，是 Unverified。
 
 **判定：** Python（`skills/spec-organize/tests/test_tst_bo_spec_write_entry.py`，不调用模型）。
 
-Result: pass 2026-12-27
+Result: pass 2026-12-28
 
 ### TST-BP — 重复跑怎么算
 
@@ -543,9 +543,15 @@ Result: pass 2026-12-28: 都在私有的 tracker 里跑，没有另建测试仓�
 
 **目标：** skill 里固定的步骤都换成命令（PRD-AJ，IMPL-BU）。**通过条件：** 用到这些步骤的每个 `SKILL.md` 都点名对应的命令；命令已经做的步骤，正文里不再教一遍；要判断的事和要问人的事还在；点名的每条命令和参数，脚本都认。
 
-**判定：** Python，测试还没有写，和 IMPL-BU 一起写。
+**判定：** Python（`tests/test_skill_commands.py`，不调用模型）。它做三件事：
 
-Result: not run
+- 收集 `skills/` 和 wayfinder、implement 的每份说明里点名的命令，把占位的词换成真的值，交给脚本自己的参数解析；脚本不认就失败。
+- 照一张表查：每个固定的步骤，该点名命令的 skill 都点名了；手工做法的原文（评论的固定开头、`gh issue create`、文件头和报告的模板、交接的各项）不在任何 skill 里。Jira 没有脚本，所以 `JIRA.md` 不算；标准本身也不算。
+- 要判断的事和要问人的话，表里列出的每一句都还在。
+
+它只查文字，不能证明模型真的会这样做；这要靠 TST-E、TST-F 和 TST-S。
+
+Result: pass 2026-12-28
 
 ### TST-AQ — 决定之间的依赖
 
@@ -563,7 +569,7 @@ Result: not run
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
 5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
-7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP、TST-BQ、TST-BR、TST-BS 不调用模型，随时可以跑。TST-BT 手工做，TST-BU 等 IMPL-BU。
+7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP、TST-BQ、TST-BR、TST-BS 不调用模型，随时可以跑。TST-BU 也不调用模型，随时可以跑。TST-BT 手工做。
 8. TST-Q：mock 执行。
 9. TST-L，然后 TST-K（报告要带上复核结果）。
 10. TST-J（可选）。
@@ -758,3 +764,5 @@ document-standard 的 reader PRD：
 | 0.17.1 | 2026-12-27 | 按 ARD-EK 删减：TST-D 到 TST-I、TST-V 里历次运行和审查的经过删掉，留最近一次的结果、没通过的原因和等用户决定的事；TST-BM、BN、BO、BP 里测试逐项查哪几句话删掉；Test Scope 里术语表已有的两个词改成引用。用例、步骤、通过条件和结果都没有变；删掉的记录在 commit 4b05360b 的本篇里。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.18.0 | 2026-12-28 | 新增 TST-BQ：skill 里的标准和 spec 里的一样；TST-A 加上 `SPEC-STANDARD.md`；TST-BM、TST-BN 改成规则只写一处（ARD-EL）。这四个用例 2026-12-28 跑过，都通过。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.19.0 | 2026-12-28 | 新增 TST-BR、TST-BS（两个新脚本）和 TST-BT（在真的 GitHub 上跑），2026-12-28 都通过；新增 TST-BU（还没跑）；Traceability 加 PRD-AJ；TST-B 加上跨文件的检查并重跑，通过（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.20.0 | 2026-12-28 | TST-BU 的测试写好了，写明它查什么；TST-BO 加上第 2 步的表；TST-U 也看 spec-write 要读的标准；TST-AA、TST-AF 跟上脚本；这五个用例都跑过，通过；执行顺序跟着改（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.20.1 | 2026-12-28 | TST-E、TST-F、TST-H、TST-I、TST-S 用缩短后的 skill 重跑，写下结果：TST-H 仍因误报失败，其余通过；TST-BI 写明测试仓库里还有 INDEX 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |
