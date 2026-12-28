@@ -352,7 +352,7 @@
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a>、<a class="id-ref" href="#IMPL-BK">IMPL-BK</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BL">TST-BL</a> 通过；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a> 重跑，仍然找到，改法是引用。</p>
 <a id="impl-bj--已有的重复改成引用"></a><h3 id="IMPL-BJ"><a id="impl-bj"></a><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> — 已有的重复改成引用</h3>
-<p><strong>Status:</strong> in progress: 清单都改完了，范例也改了（a6d8c6ca）；还差用户认可改过的范例（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>）</p>
+<p><strong>Status:</strong> done 2026-12-28 (a6d8c6ca)</p>
 <p><strong>目标：</strong> <code>docs/features/</code> 里已有的重复，按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 改成引用。清单记在这个 feature 的工单里（tracker 的总 issue）。skill 里只改同一个 skill 文件夹内的重复，<code>import-skills/</code> 不改。认可过的范例 <code>gold/v1/exemplar/</code> 也照这条改（用户 2026-12-27 说「可以」，会话 3dad7f41），改完重跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的干净范例和 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 的中途改主意。一组是一个 feature 的文档，每组一个 PR。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BI">IMPL-BI</a></p>
 <p><strong>Blocks:</strong> none</p>
@@ -432,7 +432,7 @@
 <h3 id="execution-order">Execution order</h3>
 <p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的：</p>
 <ol>
-<li><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> 和 <a class="id-ref" href="#IMPL-E">IMPL-E</a>：它们依赖的任务都已完成，互不依赖，可以同时做。</li>
+<li><a class="id-ref" href="#IMPL-E">IMPL-E</a>：依赖的任务都已完成。</li>
 <li><a class="id-ref" href="#IMPL-I">IMPL-I</a>：依赖 <a class="id-ref" href="#IMPL-E">IMPL-E</a>，但要用的评测结果已经有了，不用等它。</li>
 </ol>
 <h3 id="acceptance-criteria">Acceptance Criteria</h3>
@@ -891,6 +891,11 @@
 <td>0.15.4</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#IMPL-E">IMPL-E</a>：<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 的新结果</td>
+</tr>
+<tr>
+<td>0.15.5</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> 完成：范例已认可</td>
 </tr>
 </tbody></table></div>
       </div>
