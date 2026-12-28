@@ -1,10 +1,12 @@
 ---
 name: bug
 description: |
-  Use when reporting a bug or managing the self-healing loop. Use when the
-  user wants to file a GitHub issue, or wants to record a correction pattern
-  for future prevention. Finding the root cause of an error is the `research`
-  skill's job, not this one's.
+  Use when the user wants a bug filed as a GitHub issue, or corrects a habit of
+  yours and wants it to stop: "you keep doing X", "make sure that does not
+  happen again", "never do that again", 怎么又, 以后别再. Load it first, before
+  you answer or run a command: it records the correction as a rule, which a
+  promise in the chat does not. Finding the root cause of an error is the
+  `research` skill's job, not this one's.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

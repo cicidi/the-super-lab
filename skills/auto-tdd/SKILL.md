@@ -1,10 +1,12 @@
 ---
 name: auto-tdd
 description: |
-  Use when developing features or fixing bugs with test-driven methodology.
-  Use when the user wants TDD, test-first development, or a self-correcting
-  multi-agent TDD loop. Two modes: basic red-green-refactor and full
-  multi-agent continuous loop.
+  Use when the tests are to come before the code: "TDD", "test-first", "write
+  the tests first", "red-green-refactor", 先写测试, 测试驱动. For a new feature
+  and for a bug fix. Load it first, before you open a file or run a command,
+  also when the change looks small. It sets the order: agree on what is
+  tested, one failing test, just enough code. Two modes: basic
+  red-green-refactor and a full multi-agent loop that corrects itself.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

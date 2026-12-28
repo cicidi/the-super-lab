@@ -82,7 +82,7 @@ List current skills and ask what the user wants to do.
    skill that belongs to a feature with one shared spec gets its part, `Flow`
    included, in that spec's design instead. Write no file yet
 5. Draft the SKILL.md from the spec, with:
-   - Frontmatter: name, description ("Use when...", third person), license, compatibility
+   - Frontmatter: name, description ("Use when...", third person, with the words users really say; when the skill must be read before anything is done, also "Load it first, before you open a file or run a command"), license, compatibility
    - Body: # heading + overview, the `Spec:` line, When to Use, When NOT to Use,
      Process, Quality Gates
 6. Present the spec and the SKILL.md draft for review
