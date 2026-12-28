@@ -94,7 +94,7 @@ synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis
 
 来源：PRD-A、PRD-B。
 
-目录和文件名的规则和 document-standard 的 DSGN-B 一样，只是类型名不同：
+目录和文件名的规则和 document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分) 一样，只是类型名不同：
 
 | 类型 | 目录 | 入口文件名 | 分篇文件名 | 行数上限（MUST） |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis
 
 evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目录里，文件名是 `evidence-<主题>.md`，例如 `judgment-log/evidence-earnings.md`。按 document-standard 的 DSGN-B，辅助文件的行数上限和所在目录的类型相同，所以 evidence 也不设上限，太长时按主题拆成几个文件。
 
-`raw/` 目录的规则不变：原始资料、草稿、整篇下载的文章都放在 `raw/`，不提交。
+`raw/` 目录的规则不变（document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)）：原始资料、草稿、整篇下载的文章都放在 `raw/`，不提交。
 
 ### DSGN-C — 和软件文档的对应关系
 
@@ -127,9 +127,9 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 
 | 原规则 | 研究类题目怎么做 |
 |---|---|
-| parent design 的 DSGN-B：默认不自动往 decision-history 加条目，拿不准就问人 | 改为 DSGN-D 的「确认」一项：AI 提出的判断可以先记成 `KJ-*`，但要标 `待确认`（ARD-CO） |
-| pipeline design 的 PIPE-E-B：PRD 写清限制、偏好、时间、资源、工具五项 | 照样适用于 proposal |
-| pipeline design：test-plan 和 impl-plan 同时开始写 | 写下预测时，同时写 monitoring-plan 的监测项和 verification 的 Verification Schedule；Verification Log 到期后才写 |
+| parent design 的 [DSGN-B](../../../design/spec-driven-development-design.md#dsgn-b)：AI 补写 spec 时要不要自己往 decision-history 加条目 | 改为 DSGN-D 的「确认」一项：AI 提出的判断可以先记成 `KJ-*`，但要标 `待确认`（ARD-CO） |
+| pipeline design 的 [PIPE-E-B](../../pipeline/design/pipeline-design.md)：PRD 要写清的五项 | 照样适用于 proposal |
+| pipeline design 的 [PIPE-F](../../pipeline/design/pipeline-design.md#pipe-f--downstream下游)：test-plan 和 impl-plan 同时开始写 | 写下预测时，同时写 monitoring-plan 的监测项和 verification 的 Verification Schedule；Verification Log 到期后才写 |
 | document-standard 的 DSGN-E：每个 `IMPL-*` 写依赖和挡住两行 | 不适用于 `MON-*`，见 DSGN-D |
 | parent design 的 DSGN-E：parent 要五篇齐全 | 改为本篇的 DSGN-I |
 | document-standard 的 DSGN-I：内容分 L1 到 L4，L1 不能删 | 研究类的 L1 是：研究问题、约束、结论、`KJ-*` 行，以及被 `KJ-*` 引用的 `EV-*` 行 |
@@ -138,7 +138,7 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 
 来源：PRD-C、PRD-D、PRD-E。
 
-必需章节的标题用下表的英文原文，不翻译、不编号、不能删（MUST）。某一节不适用时，保留标题，用一句话说明原因。每篇最后一节是 Change Log。
+每种文档的必需章节见下表。标题的写法、某一节不适用时怎么办、Change Log 放在哪里，都按 document-standard 的 [DSGN-E](../../document-standard/design/document-standard-design.md#dsgn-e--格式)（MUST）。
 
 | 类型 | 必需章节 |
 |---|---|
@@ -151,8 +151,8 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 各章节写什么：
 
 - **proposal。** Overview 写研究什么、为什么研究。Research Questions 用表格列出研究问题，每个问题一个 `RQ-*` 编号。Goals and Success Metrics 写研究要做到什么程度才算完成。Constraints 写研究必须遵守的约束，例如「不给买卖建议」。Out of Scope 写明哪些问题不研究。
-- **synthesis。** Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 PIPE-L 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 `KJ-*`，用 `SYN-*` 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 `RQ-*`；每个 `RQ-*` 至少在 Conclusions 里出现一次（MUST），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 `RQ-*`。Limitations 主动写出结论在什么情况下不成立。
-- **judgment-log。** Judgment Log 是一张表，列是 `ID | Date | Judgment`，最新的在最上面。Evidence Appendix 给每条 `KJ-*` 写六项：依据（链到 `EV-*`）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 `- 依据：`、`- 确认：`。被推翻的判断按 decision-history 的规则划掉并链到新判断。
+- **synthesis。** Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 [PIPE-L](../../pipeline/design/pipeline-design.md#pipe-l--子问题归属和证据) 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 `KJ-*`，用 `SYN-*` 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 `RQ-*`；每个 `RQ-*` 至少在 Conclusions 里出现一次（MUST），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 `RQ-*`。Limitations 主动写出结论在什么情况下不成立。
+- **judgment-log。** Judgment Log 是一张表，列是 `ID | Date | Judgment`，最新的在最上面。Evidence Appendix 给每条 `KJ-*` 写六项：依据（链到 `EV-*`）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 `- 依据：`、`- 确认：`。被推翻的判断按 decision-history 的规则（document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）划掉并链到新判断。
 - **monitoring-plan。** Schedule 是一张按日期排序的总表。每个 `## MON-*` 小节写三行：`**触发：**` 写日期或事件，`**关联：**` 写对应的 `KJ-*`，`**完成标准：**` 写做完是什么样子。监测项和预测无关时，`**关联：**` 写「无」；盯的是 sub-feature 的预测时，写法见 DSGN-G。`MON-*` 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。
 - **verification。** Verification Schedule 列出什么时候验证哪一条。Verification Log 记录验证结果，每条一个 `VER-*`。Follow-up 写验证之后改了哪条判断、synthesis 的哪一节。
 
@@ -168,7 +168,7 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 
 来源：PRD-A。
 
-研究类文档用下面的编号前缀。编号的其他规则和 document-standard 的 DSGN-F 一样：用字母，不用数字；写下以后不再改，也不给别的条目用；同一个 feature 的同一种文档里不重复。
+研究类文档用下面的编号前缀。编号的其他规则和 document-standard 的 [DSGN-F](../../document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文) 一样。
 
 | 前缀 | 用在哪里 | 例子 |
 |---|---|---|
@@ -217,7 +217,7 @@ spec 网站的证据页在证据表最后加一列「引用它的判断」，由
 
 **证据错了怎么改（MUST，PRD-J，ARD-CO）。** 发现一条证据和原文不一致时，不改写它的摘要。用删除线把这一行的摘要划掉，在同一格写「已被 `EV-*` 取代」，再加一行新证据。错别字和失效的网址可以直接改。
 
-evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用删除线；其他文档仍按 document-standard 的规定不用。划掉的证据不能再写进还有效（没被划掉）的判断的「依据」。
+evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用删除线；其他文档仍按 document-standard 的 [DSGN-F](../../document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)「改已有正文」不用。划掉的证据不能再写进还有效（没被划掉）的判断的「依据」。
 
 ### DSGN-G — 一条预测从写下到验证
 
@@ -347,3 +347,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | — | 2026-12-26 | DSGN-F：网站的证据页列出引用每条证据的判断（parent IMPL-AE） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（parent ARD-DX） |
+| 0.2.1 | 2026-12-27 | DSGN-B、DSGN-C、DSGN-D、DSGN-E、DSGN-F 里照抄别处规则的句子改成引用 document-standard 的 DSGN-B、DSGN-E、DSGN-F、DSGN-J，pipeline 的 PIPE-E-B、PIPE-F、PIPE-L 和 parent design 的 DSGN-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

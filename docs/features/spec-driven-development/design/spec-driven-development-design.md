@@ -105,7 +105,7 @@ PRD-L 要求每个子问题写明由谁处理。本 feature 的子问题如下�
 |---|---|
 | 单次上限 | 两条都要满足：不超过 10 行，并且不超过 200 字符；只管修改已有文件，新建文件不算（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。Mermaid 流程图代码不受这个上限管，改一张图算一次改动（document-standard 的 QUES-J） |
 | 超出时 | 拆成多次改。AI 认为需要一次大改时（例如拆开反而看不清）申请例外：说明改哪里、大约多少行、为什么不拆；人同意后一次改完，在被改文档 Change Log 的那一行写明是例外（ARD-ED） |
-| 和文档标准的关系 | 行数上限、路径、frontmatter 见 document-standard 的 DSGN-B 和 DSGN-E |
+| 和文档标准的关系 | 行数上限、路径、frontmatter 见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分) 和 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式) |
 | 怎么验证 | 测试无法检查单次改动的大小，所以这一条不作为 test-plan 的通过条件（PRD-I） |
 
 这条规则写在 spec-write 的正文里，靠 skill 执行，不靠测试。
@@ -120,7 +120,7 @@ decision-history 只记已经对外生效、或者已经逼着现实改变的方
 |---|---|
 | 别人做的决定（评审、结对、利益相关方的意见），团队需要看到 | 还只在自己脑子里、没写进 design、也没改代码的试探 |
 | 自己的重大转向，并且已经改了、或者必须改已有代码（接口、路径、改名、权威换边、不兼容的行为变化） | 「想过又改主意」的每一步；design 里改一句话就能说清的事 |
-| 流程要求记录的改名、撞名、推翻旧决定（见 document-standard 的 DSGN-J、DSGN-K） | 只是补充 design 正文、还没定下来的理由 |
+| 流程要求记录的改名、撞名、推翻旧决定（见 document-standard 的 [DSGN-J](../features/document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)、[DSGN-K](../features/document-standard/design/document-standard-design.md#dsgn-k--名字撞车时怎么处理)） | 只是补充 design 正文、还没定下来的理由 |
 
 没提交的草稿和 `raw/design/` 不能代替 decision-history。要把草稿里的结论正式写进文档时，按上表判断要不要记。AI 补写 feature spec 时，默认不自动往 decision-history 里加条目；拿不准就问人。
 
@@ -183,7 +183,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | §7 Deliverable 与测试 | DSGN-D |
 | §8 Parent 与 sub-feature 齐备度 | DSGN-E |
 
-本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」。
+本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」（document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。
 
 ## Alternatives Considered
 
@@ -225,7 +225,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 ## Reversibility
 
 - 所有文档都是 git 里的 markdown，任何修改都可以用 git 撤回。
-- 决定不删除。推翻一条决定，就新写一条 ARD，旧的划掉并链到新的，所以随时能看到当初为什么这样定。
+- 决定不删除，所以随时能看到当初为什么这样定。推翻一条决定时怎么记，见 document-standard 的 [DSGN-J](../features/document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)。
 - skill 的修改同样可以用 git 撤回。因为 skill 必须和 spec 一致，撤回 skill 时要一起撤回对应的 spec 修改。
 
 <a id="glossary"></a>
@@ -314,7 +314,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | VER- | verification 里的验证记录 | VER-A |
 | EV- | evidence 文件里的证据条目 | EV-AB |
 
-编号后面一律用字母，不用数字；写下后不改，也不重复使用。编号只在「同一个 feature 的同一类文档」里唯一，所以引用别的 feature 时要写明是哪个，例如「document-standard 的 DSGN-B」。
+编号怎么起、能不能改、在多大范围里唯一，见 document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)。
 
 ### 规则的强弱
 
@@ -461,3 +461,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.3.0 | 2026-12-26 | Drawbacks：design 的必需章节减到 5 个（ARD-DY） |
 | 0.4.0 | 2026-12-27 | DSGN-A：超出上限时申请例外（ARD-ED）；术语表：例外、复议（ARD-EC） |
 | 0.5.0 | 2026-12-27 | 术语表：出处、引用、`REF` 编号（ARD-EF） |
+| 0.5.1 | 2026-12-27 | DSGN-A、DSGN-B 里「见某条」的编号带上链接；旧编号对照注明 document-standard 的 DSGN-F；Reversibility 和术语表「编号」下面那一段不再抄规则，改成引用 document-standard 的 DSGN-J、DSGN-F（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

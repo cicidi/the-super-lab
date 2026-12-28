@@ -17,6 +17,8 @@ last_verified: 2026-11-20
 
 ## Solution
 
+<a id="ref-apg"></a>
+
 本篇规定三个交付 skill 怎么分工，`SKILL.md` 只是实现。spec-write 和 spec-review 的行为以它们各自的 design 为准，其余以本篇为准。和 `SKILL.md` 不一致时，先改 spec，再改 `SKILL.md`。具体的写作规则不在本篇重复，以三份标准文件 `SPEC-STANDARD.md`、`SPEC-PRESENTATION.md`、`SPEC-HTML-STANDARD.md` 为准（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
 ## Design
@@ -24,14 +26,14 @@ last_verified: 2026-11-20
 | Skill | 什么时候用 | 输入 | 产出 | 不能做的事 |
 |---|---|---|---|---|
 | wayfinder | 有要定的事时（ARD-CT）；Map 阶段规划；重新开始时；提交前 | 用户的目标；本 feature 的地图 issue | 更新后的地图、进度回顾、提交说明里的 `Spec-Review:` 一行（ARD-CQ） | design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库 |
-| spec-organize（内部工具，不交付） | 检查或整理路径、格式、INDEX（document-standard 的 DSGN-L） | 文档目录 | 格式问题的修正（受 parent design 的 DSGN-A 改动上限约束，[ARD-BV](../decision-history/spec-driven-development-decision-history.md#ard-bv)），或一份问题清单 | 改动文档的内容；当作交付物或入口（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
+| spec-organize（内部工具，不交付） | 检查或整理路径、格式、INDEX（document-standard 的 DSGN-L） | 文档目录 | 格式问题的修正（受 parent design 的 [DSGN-A](spec-driven-development-design.md#dsgn-a) 改动上限约束，[ARD-BV](../decision-history/spec-driven-development-decision-history.md#ard-bv)），或一份问题清单 | 改动文档的内容；当作交付物或入口（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 
 spec-write 和 spec-review 各有自己的 spec，它们的契约和流程图在那里，本篇不重复（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)）：
 
 - [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)：新建和修改 spec 文档。
 - [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)：审查 spec，验收做完的工作。
 
-skill 里点名的检查脚本和建站脚本，用 plugin 目录 `tools/` 下的那一份，在要检查的仓库里运行（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
+skill 里点名的检查脚本和建站脚本用哪一份、在哪里运行，见 parent design 的 [DSGN-D](spec-driven-development-design.md#dsgn-d)（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
 
 几项能力落在哪里：
 
@@ -1143,10 +1145,10 @@ flowchart TD
 
 ## Implementation Decisions
 
-- **以谁为准：** 分工、wayfinder 和 spec-organize 以本篇为准，spec-write 和 spec-review 以各自的 design 为准（ARD-DL）。`SKILL.md` 和它们冲突时，先改 spec，再改 `SKILL.md`。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。
+- **以谁为准：** 本篇、各 skill 的 design 和 `SKILL.md` 说法不一样时以谁为准、先改哪一边，见 Solution 的 [REF-APG](#ref-apg)（ARD-DL）。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。
 - **故意不定义：** 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述已划掉的 ARD-AF）。
 - **四个例子：** spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（PRD-Q）。它们只是说明用的例子，不是本仓库的 gold。
-- **暂时测不了的：** 阶段编排的执行效果（wayfinder 写没写规则由 TST-AA 检查）、单次改动大小、不同模型之间的偏差，按 PRD-I 标为 `Unverified`。
+- **暂时测不了的：** 阶段编排的执行效果（wayfinder 写没写规则由 TST-AA 检查）、单次改动大小、不同模型之间的偏差，按 [PRD-I](../prd/spec-driven-development-prd.md) 标为 `Unverified`。
 
 ## Testing Decisions
 
@@ -1225,3 +1227,4 @@ flowchart TD
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | spec-organize 的流程图：可省的章节没内容就不写（ARD-DY） |
 | 0.2.1 | 2026-12-27 | spec-organize 的流程图：可省的章节不分新旧文档（ARD-EB） |
+| 0.2.2 | 2026-12-27 | Design：脚本用哪一份、在哪里运行改成引用 parent design 的 DSGN-D，契约表里的 DSGN-A 带上链接；Implementation Decisions：「以谁为准」改成引用 Solution 的 [REF-APG](#ref-apg)，PRD-I 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

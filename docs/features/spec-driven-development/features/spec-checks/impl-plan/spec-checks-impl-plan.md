@@ -142,7 +142,7 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 **依赖：** 无
 **挡住：** IMPL-N
 
-`tools/check_l1_delta.py`（design spec 检查分篇的 DSGN-I）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 MUST 行。较旧的版本默认是 `HEAD~1`，较新的版本默认是磁盘上的文件；`--base` 和 `--head` 可以指定任意两个 commit。
+`tools/check_l1_delta.py`（design spec 检查分篇的 [DSGN-I](../design/spec-checks-design-rules.md#dsgn-i--l1-内容检查)）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 MUST 行；默认比哪两个版本、怎么指定，写在那一条里。
 这一块是在 SDD 的 IMPL-T 下做的。
 
 **Verify:** `python3 -m pytest -q skills/spec-organize/tests/test_tst_x_l1_delta.py` 全部通过；`python3 tools/check_l1_delta.py` 在相对 `HEAD~1` 没有删掉条目的检出里打印 `# findings: 0`。2026-12-25 运行，两条都成立。
@@ -203,7 +203,7 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 
 现在没有闸门运行 `tools/check_l1_delta.py`。
 这个任务原本要把它放进机械闸门或者某个钩子。
-放在哪一道闸门，决定了要给它哪两个版本：它默认拿 `HEAD~1` 和磁盘上的文件比，`--base` 和 `--head` 可以指定两个 commit。
+放在哪一道闸门，决定了要给它哪两个版本；默认比哪两个、怎么指定，见 design spec 检查分篇的 [DSGN-I](../design/spec-checks-design-rules.md#dsgn-i--l1-内容检查)。
 
 **Verify:** 做一个删掉了带编号条目、又没有在 decision-history 里写明原因的 spec 改动，选定的那道闸门拦下它并点出少了的编号。
 
@@ -242,3 +242,4 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 | 0.4.3 | 2026-12-26 | 解释审查案例、外部参照和 linked worktree；写明 TST-AN 测可读性运行 |
 | 0.4.4 | 2026-12-26 | IMPL-B：语义案例的执行器已写好（SDD 的 IMPL-Y） |
 | 0.4.5 | 2026-12-26 | IMPL-A：检查另一个仓库时读那个仓库的树（design 的 DSGN-C） |
+| 0.4.6 | 2026-12-27 | IMPL-I、IMPL-N：默认比哪两个版本、怎么指定，不再写出，改为引用 design 的 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

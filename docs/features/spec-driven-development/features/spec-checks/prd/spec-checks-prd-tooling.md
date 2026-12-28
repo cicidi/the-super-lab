@@ -72,13 +72,13 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | **PRD-U** | 机械闸门对每个顶层 feature 目录都运行 spec 检查器，并运行仓库里两个测试目录的全部测试。已提交的 MUST 结论里有没通过的条目时，它也失败。 |
 | **PRD-V** | spec 检查器检查 impl-plan 里任务状态和 test-plan 里测试结果的写法。没写状态或结果的旧任务和旧用例不报。 |
 
-PRD-J 没有规定命令行用哪个凭据：环境里同时有登录和密钥变量时它用哪一个，是 UNKNOWN，见 design 评测分篇的 DSGN-Q。
+PRD-J 没有规定命令行用哪个凭据：环境里同时有登录和密钥变量时它用哪一个，是 UNKNOWN，见 design 评测分篇的 [DSGN-Q](../design/spec-checks-design-evaluation.md#dsgn-q--每一处调用模型的地方)。
 PRD-M 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，不在这条需求里；另有一个已知的例外，`tools/tst_a_registry_stats.py` 只报告数字，退出码永远是 0。
 
 ## Out of Scope
 
 - spec 文档必须遵守的规则、测试用例和打分公式：归 SDD。
-- 判分用哪个模型、怎么投票：归 SDD（它的 ARD-DG 和 ARD-CJ）。
+- 判分用哪个模型、怎么投票：归 SDD（它的 [ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg) 和 [ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 - 生成和发布 spec 网站，以及给 skill 盖版本戳：归 SDD。
 - auto-tdd、bug、spec-review 这几个 skill 本身，以及 skill 文件的格式规则：归 skill-factory 和 SDD。对照表是 [design 范围和风险分篇](../design/spec-checks-design-scope-and-risks.md)的 DSGN-X。
 - 检查脚本怎么装、怎么用在别的仓库上：归 SDD（[SDD 的 ARD-CP](../../../decision-history/spec-driven-development-decision-history.md#ard-cp) 和 [ARD-DU](../../../decision-history/spec-driven-development-decision-history.md#ard-du)）。
@@ -88,7 +88,7 @@ PRD-M 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，
 
 入口的 [Resources Needed](spec-checks-prd.md#resources-needed) 写了五项，其中三项是 `UNKNOWN`。本篇补上工具这一部分：
 
-- 限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用，按钩子的注释每次大约 75 万个字符。
+- 限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用；每次发多少字符，见 design 闸门分篇的 [DSGN-T](../design/spec-checks-design-gates.md#dsgn-t--pre-push-钩子)。
 - 偏好：判分用 Claude Haiku，经 `claude` 命令行调用，不用 DeepSeek（[SDD 的 ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)）。别的偏好：UNKNOWN，要问 cicidi。
 - 时间：UNKNOWN。要问 cicidi：design 里列为未决问题的那些缺口，有没有要补上的期限。
 - 资源：一个能用的 `claude` 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。工具自己不读 API 密钥。
@@ -104,3 +104,4 @@ PRD-M 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，
 | 0.3.0 | 2026-12-26 | 新增 PRD-O 到 PRD-V；PRD-E 加上「清单要完整」。都是按代码补写的，不是用户逐条定的（tracker #156） |
 | 0.3.1 | 2026-12-26 | 解释审查记录和本机开关 |
 | 0.4.0 | 2026-12-26 | PRD-I：CI 不过就不能合并（ARD-F） |
+| 0.4.1 | 2026-12-27 | Resources Needed：每次调用的字数不再写出，改为引用 design 的 DSGN-T；PRD-J 的说明和 Out of Scope 里三处编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

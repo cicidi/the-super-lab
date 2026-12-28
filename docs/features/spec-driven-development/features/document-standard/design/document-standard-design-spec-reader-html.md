@@ -17,7 +17,7 @@ last_verified: 2026-11-20
 ## Problem Statement
 
 1. feature spec 有很多篇、好几层，人很难一次读完。
-2. 如果「好读的 HTML」被写成短摘要，审查和新人上手时就会漏掉 MUST 规则，这违反了 document-standard 的「L1 永远不删」。
+2. 如果「好读的 HTML」被写成短摘要，审查和新人上手时就会漏掉 MUST 规则，这违反了 document-standard 的「L1 永远不删」（[DSGN-I](document-standard-design.md#dsgn-i--内容的四个优先级)）。
 3. 早期 spec-pipeline 里的 `SPEC-READER.md` 写过「概括并改写」，容易被理解成可以大幅删减。这种理解作废，以本篇的 DSGN-N 为准。
 
 ## Solution
@@ -252,3 +252,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | — | 2026-12-26 | DSGN-N-F：建站脚本默认给当前目录所在的仓库建站（ARD-DU） |
 | — | 2026-12-26 | DSGN-N-F、DSGN-N-K、DSGN-N-L 写明对应的 PRD-Q 到 PRD-T |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | Problem Statement 里的「L1 永远不删」注明出处是入口 design 的 DSGN-I（SDD 的 ARD-EF） |

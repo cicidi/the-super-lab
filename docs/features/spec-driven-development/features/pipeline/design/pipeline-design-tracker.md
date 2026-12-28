@@ -103,7 +103,7 @@ spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-desi
 
 命令写完整，能直接复制运行；路径写绝对路径；引用别处定的清单（例如「五项核对」）时写明在哪个文件（ARD-DD）。
 
-「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时。自动生成的交接不写这条评论。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
+「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时（PIPE-H-D）。自动生成的交接不写这条评论（[PIPE-H-L](pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)）。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
 
 ## PIPE-H-F — 新的分支或工作目录接手
 
@@ -111,7 +111,7 @@ spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-desi
 
 1. 读地图 issue（没有地图时读 parent ticket）和最新的一条交接评论，再找出这个 feature 里还带 `claimed` 标签的 issue；
 2. 写一条评论登记自己：`branch: <分支> @ <工作目录> — <这次要做什么>`；
-3. 按 PIPE-A-E 给用户一份进度回顾，再开始干活。比最新交接还新的、别的分支写的登记或交接，说明那个工作目录可能还在做，不去抢它仍然有效的认领。
+3. 按 [PIPE-A-E](pipeline-design.md) 给用户一份进度回顾，再开始干活。比最新交接还新的、别的分支写的登记或交接，说明那个工作目录可能还在做，不去抢它仍然有效的认领。
 
 这个 feature 在 tracker 里还什么都没有时，接手不建任何东西，只告诉用户；地图由 wayfinder 建，ticket 由 spec-ticket 开。
 
@@ -134,3 +134,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | — | 2026-12-14 | 交接里命令写完整，路径写绝对路径（ARD-DD） |
 | — | 2026-12-16 | PIPE-H-A 先问 `coworker tracker resolve`（写明它的顺序和何时退回 `tracker:` 一行），本地 tracker 在 `~/.coworker/tracker/`；PIPE-H-B 加 `host:` 标签，写明机器名从哪来、为什么分机器；PIPE-H-G 接受本地 tracker 的路径（walter-worker install-and-uninstall 的 ARD-G、DSGN-E） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | PIPE-H-E 两句注明出处 PIPE-H-D、PIPE-H-L；PIPE-H-F 的 PIPE-A-E 加链接（SDD 的 ARD-EF） |

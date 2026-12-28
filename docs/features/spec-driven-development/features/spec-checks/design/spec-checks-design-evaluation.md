@@ -139,7 +139,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 工具重写结论文件时，一条的 `claude_audit`（Claude 的核对意见）只有在语料指纹、结论和票数分布都没变时才保留，否则清空。
 按 commit `660a6b1`，两个文件都是 5 次调用的结果，模型名是 `claude-haiku-5-5`，指纹是 `7fb8e23c0fef5481`，46 条规则和 10 条标注全部记为通过。
 
-因为工具读的是工作目录，没提交的文件会改变被判的内容。pre-push 钩子避开了这一点：它在被 push 的那个 commit 的一份干净检出里运行工具。
+因为工具读的是工作目录，没提交的文件会改变被判的内容。pre-push 钩子避开了这一点：它在被 push 的那个 commit 的一份干净检出里运行工具（闸门分篇的 [DSGN-T](spec-checks-design-gates.md#dsgn-t--pre-push-钩子)）。
 
 ### DSGN-N — 打分
 
@@ -170,7 +170,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 ### DSGN-O — 可读性运行
 
 `tools/run_readability.py` 测的是：一个只拿到这一篇文档的读者，能不能回答关于它的问题。
-方法和通过条件是 SDD 的 TST-V；本条只写运行约定。
+方法和通过条件是 SDD 的 [TST-V](../../../test-plan/spec-driven-development-test-plan.md#tst-v--本科生读得懂)；本条只写运行约定。
 
 | 方面 | 行为 |
 |---|---|
@@ -271,3 +271,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.6.0 | 2026-12-26 | DSGN-Q：名单加上语义案例的执行器（SDD 的 IMPL-Y） |
 | 0.6.1 | 2026-12-26 | DSGN-Q：名单写明 `--clean` 发出什么（SDD 的 IMPL-BE） |
 | 0.7.0 | 2026-12-27 | DSGN-M：一次调用一票，少于 5 次不写文件；DSGN-N：别的 feature 不读 SDD 的结论，空目录报错；DSGN-O：回答不全时算不通过 |
+| 0.7.1 | 2026-12-27 | DSGN-M、DSGN-O：两处补上引用，闸门分篇的 DSGN-T 和 SDD 的 TST-V（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
