@@ -20,7 +20,7 @@ last_verified: 2026-11-24
 spec 指一个 feature 的一组提交进仓库的文档：PRD、design、impl-plan、test-plan、decision-history。
 它们的格式由 `skills/spec-organize/SPEC-STANDARD.md` 规定。
 `spec-ingest` 读取已有的信息，例如聊天内容或本地文件，把其中每一条内容分到对应的文档类型里。
-真正动笔写文档的仍然是 spec-write，spec-ingest 只读和分拣。
+真正动笔写文档的仍然是 spec-write，spec-ingest 只读和分拣（PRD-B）。
 灵感来自 Matt Pocock 的 to-spec（`skills/to-spec/SKILL.md`）。
 用户原话："to-spec to-ticket 我认为我自己应该创建一个 skill 灵感是来此matt pccock 这个"（用户 2026-11-24（会话 80291c19））。
 
@@ -83,3 +83,4 @@ spec-ingest 只给出条目、出处、文档类型和目标 feature；写进哪
 | — | 2026-11-24 | 初版：按会话 80291c19 的用户决定写出 spec-ingest 的正向 PRD |
 | — | 2026-11-24 | 按 spec-review：PRD-B 加分工（ARD-I）并定义 SDD；PRD-F 改指清单改为 grep（ARD-K） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | Overview 的「只读和分拣」注明 PRD-B（SDD 的 ARD-EF） |

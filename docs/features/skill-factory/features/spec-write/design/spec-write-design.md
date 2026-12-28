@@ -38,15 +38,15 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 | 什么时候用 | 新建或修改 spec 文档 |
 | 输入 | 用户的意图；三份标准文件 |
 | 产出 | 改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（[SDD 的 ARD-CF](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cf)） |
-| 不能做的事 | 没有先找到这件工作的地图或工单就动笔（[SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过 10 行或超过 200 字符而没有申请到例外（SDD 的 ARD-ED）（SDD design 的 DSGN-A；新建文件不算，挪出内容算修改，[SDD 的 ARD-CE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
+| 不能做的事 | 没有先找到这件工作的地图或工单就动笔（[SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过上限而没有申请到例外（SDD 的 ARD-ED；上限多大、什么不算在内，见 SDD 的 [PRD-C](../../../../spec-driven-development/prd/spec-driven-development-prd.md)、SDD design 的 [DSGN-A](../../../../spec-driven-development/design/spec-driven-development-design.md#dsgn-a) 和 [SDD 的 ARD-CE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
 
 **DSGN-B 标准不写在 skill 里。** 路径、章节、编号和行数的规则在三份标准文件里：`SPEC-STANDARD.md`、`SPEC-PRESENTATION.md` 和 `SPEC-HTML-STANDARD.md`。skill 只说什么时候读、怎么用（PRD-A）。
 
-**DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。提交说明里的 `Tracker:` 和 `Spec-Review:` 两行由 git 钩子查（PRD-B）。单次修改的大小没有自动检查（PRD-C），SDD 按它的 PRD-I 标为 `Unverified`。
+**DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。提交说明里的 `Tracker:` 和 `Spec-Review:` 两行由 git 钩子查（PRD-B）。单次修改的大小没有自动检查（PRD-C），SDD 按它的 [PRD-I](../../../../spec-driven-development/prd/spec-driven-development-prd.md) 标为 `Unverified`。
 
 **DSGN-D 脚本从哪里运行。** 检查脚本和建站脚本用 plugin 目录 `tools/` 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 `tools/`（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。仓库没有提交钩子、用户想要时，skill 告诉用户 `enable_commit_hook.sh` 这条命令，不自己运行。
 
-**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 DSGN-E、DSGN-J；它的 ARD-DN、ARD-DO）。这个 skill 照做四件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 `Depends on:`；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录；spec-review 复议过的决定（SDD 的 ARD-EC），人答保留就在附录加一行 `Challenged`，没有 ARD 的先补一条，人答改就写新决定。不替人选。
+**DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 [DSGN-E](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-e--格式)、[DSGN-J](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)；它的 [ARD-DN](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dn)、[ARD-DO](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-do)）。这个 skill 照做四件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 `Depends on:`；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录；spec-review 复议过的决定（SDD 的 ARD-EC），人答保留就在附录加一行 `Challenged`，没有 ARD 的先补一条，人答改就写新决定。不替人选。
 
 **DSGN-F 措辞检查。** 第 13 步的最后一项（PRD-G）。中文句子用 `humanizer-zh`，英文句子用 `humanizer`；这两个 skill 都是从别人的仓库导入的，专门去掉文字里的 AI 味。
 
@@ -677,7 +677,7 @@ flowchart TD
 
 ## Out of Scope
 
-审查 spec 是 spec-review 的事。拆分已有的材料是 spec-ingest 的事。收集资料和质疑结论是 research 的事。
+哪些事归别的 skill，见 PRD 的 [REF-UYE](../prd/spec-write-prd.md#ref-uye)。
 
 ## Further Notes
 
@@ -728,3 +728,4 @@ flowchart TD
 | 0.8.0 | 2026-12-27 | Flow 第 4 步和第 13 步：重复的改成引用；spec 和 skill 之间不引用（SDD 的 ARD-EF） |
 | 0.8.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.8.2 | 2026-12-27 | Flow 第 4 步：写新文档时也引用，没有编号的先在原处编号（SDD 的 ARD-EF） |
+| 0.8.3 | 2026-12-27 | DSGN-A 的改动上限不再抄数值，引用 SDD 的 PRD-C、DSGN-A 和 ARD-CE；Out of Scope 引用 PRD 的 [REF-UYE](../prd/spec-write-prd.md#ref-uye)；DSGN-C 里 SDD 的 PRD-I，DSGN-E 里 document-standard 的 DSGN-E、DSGN-J 和 SDD 的 ARD-DN、ARD-DO，都带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

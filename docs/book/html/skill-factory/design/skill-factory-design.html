@@ -46,7 +46,7 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>好用的做法散落在各个项目和对话里，每次都要重新解释给 AI 听。 用户想把它们收成一份份 skill，放在一个地方：自己写的、从别人那里导入的、只给自己用的（2026-06-10，会话 ses_14b5b4b7）。 只有一堆文件还不够。没有统一的格式、检查和安装方法时，skill 会重复，彼此的引用会指向不存在的名字，装好的副本也会和源文件不一样。</p>
 <h3 id="solution">Solution</h3>
-<p>用一个 git 仓库做唯一的源头。 创建、修改、导入都走同一个 <code>skill-builder</code>。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。</p>
+<p>用一个 git 仓库做唯一的源头。 创建、修改、导入都走同一个 <code>skill-builder</code>。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本（分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。</p>
 <h3 id="user-stories">User Stories</h3>
 <p>见 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <code>## User Stories</code> 一节。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
@@ -123,7 +123,7 @@
   E --&gt; G[&quot;Cursor&lt;br/&gt;文件夹副本&quot;]
   E --&gt; H[&quot;OpenCode&lt;br/&gt;符号链接&quot;]</pre>
 <p><strong><a class="id-ref" href="#DSGN-AY">DSGN-AY</a> 一个 skill 的一生。</strong> 创建、修改和导入都通过 <code>/skill-builder</code> 完成，具体步骤见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的设计</a>。 写好以后，先在本机跑 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>，再提交、开 pull request。合并进 master 以后更新安装，三个工具才拿到新版本（分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AC">DSGN-AC</a>）。</p>
-<p>移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AB">DSGN-AB</a>）。 它的 spec 不删，把 <code>health</code> 改成 <code>deprecated</code> 或 <code>stale</code>，例如 <code>grill-with-docs</code>、<code>to-spec</code> 和 <code>to-tickets</code>。</p>
+<p>移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-AB</a>）。 它的 spec 不删，把 <code>health</code> 改成 <code>deprecated</code> 或 <code>stale</code>，例如 <code>grill-with-docs</code>、<code>to-spec</code> 和 <code>to-tickets</code>。</p>
 <p><strong><a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a> 四道检查。</strong></p>
 <div class="table-wrap"><table><thead><tr>
 <th>顺序</th>
@@ -135,7 +135,7 @@
 <td>1</td>
 <td><code>python3 tools/check_skills.py</code></td>
 <td><code>/skill-builder</code> 保存以后</td>
-<td><code>SKILL.md</code> 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径、<code>Spec:</code> 一行；旁边的方法文件也查（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）</td>
+<td>skill 的格式和引用，查哪几项见分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-W</a>（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）</td>
 </tr>
 <tr>
 <td>2</td>
@@ -146,7 +146,7 @@
 <tr>
 <td>3</td>
 <td><code>.github/workflows/skills-check.yml</code></td>
-<td>每个 pull request；推送到 master 时，改到 skill 或检查脚本才跑</td>
+<td>每个 pull request；推送到 master 时哪些改动才跑，见分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-X</a></td>
 <td>同上，查全部 skill</td>
 </tr>
 <tr>
@@ -156,8 +156,8 @@
 <td>内容对不对</td>
 </tr>
 </tbody></table></div>
-<p>前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a> 和 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>。 GitHub 上的 master 分支有保护，第 3 道检查不通过就不能合并（<a href="../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.html#ard-f">spec-checks 的 ARD-F</a>）。</p>
-<p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> spec 放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 每个 skill 的 design 在 <code>## Design</code> 后面有 <code>## Flow</code> 一节，用中文的 Mermaid 流程图画出每一步和每个分支；<code>SKILL.md</code> 用 <code>Spec:</code> 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>；导入别人的 skill 时不写 spec，等到第一次在这里修改之前再补上（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）。<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查这一行在不在，以及它指向的文件有没有 Flow 一节。 图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="#QUES-K">QUES-K</a>）。现在图里已经没有这个标记，这一点由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Y">TST-Y</a> 检查。 <code>spec-write</code> 和 <code>spec-review</code> 也在这里各有 spec，它们遵守的标准和决定归 SDD 管（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-M">ARD-M</a>）。参考文件 <code>spec-organize</code>、<code>spec-pipeline</code> 和标准文件夹 <code>spec-html-standard</code> 的 spec 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后用 <code>/spec-publish</code> 部署到本机的 <code>http://localhost:8099/specs/</code>。</p>
+<p>前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-X</a> 和 <a href="skill-factory-design-verify-upgrade.html">DSGN-Y</a>。 GitHub 上的 master 分支有保护，第 3 道检查不通过就不能合并（<a href="../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.html#ard-f">spec-checks 的 ARD-F</a>）。</p>
+<p><strong><a class="id-ref" href="#DSGN-BA">DSGN-BA</a> spec 放在哪里。</strong> 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>。 每个 skill 的 design 在 <code>## Design</code> 后面有 <code>## Flow</code> 一节，用中文的 Mermaid 流程图画出每一步和每个分支；<code>SKILL.md</code> 用 <code>Spec:</code> 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 <code>SKILL.md</code>；导入别人的 skill 时不写 spec，等到第一次在这里修改之前再补上（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>）。<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查这一行在不在，以及它指向的文件有没有 Flow 一节（分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-W</a>）。 图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a>、<a class="id-ref" href="#QUES-K">QUES-K</a>）。现在图里已经没有这个标记，这一点由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Y">TST-Y</a> 检查。 <code>spec-write</code> 和 <code>spec-review</code> 也在这里各有 spec，它们遵守的标准和决定归 SDD 管（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-M">ARD-M</a>）。参考文件 <code>spec-organize</code>、<code>spec-pipeline</code> 和标准文件夹 <code>spec-html-standard</code> 的 spec 归 <a href="../../spec-driven-development/design/spec-driven-development-design.html">spec-driven-development</a> 管。 所有文档由 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 生成一个网站，合并进 master 后用 <code>/spec-publish</code> 部署到本机的 <code>http://localhost:8099/specs/</code>（spec-publish 的 <a href="../features/spec-publish/design/spec-publish-design.html">DSGN-B</a>）。</p>
 <p><strong id="DSGN-BB"><a id="dsgn-bb"></a><a class="id-ref" href="#DSGN-BB">DSGN-BB</a> 出处和许可。</strong> 本仓库用 MIT 许可。导入的 skill 放在 <code>import-skills/</code>，每个都带着原作者的 <code>LICENSE</code>，并在 <code>metadata</code> 里写明 <code>source_author</code> 和带提交号的 <code>source_url</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-G">ARD-G</a>）。 每周检查一次原仓库有没有变，怎么更新见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的 DSGN-F</a>。 如果内容经过合并改写，还要在文件里带上原作者的版权行和许可声明，例如 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>。 README 把导入的 skill 列在单独一张表里，<a href="../../../imported-skills.md">导入清单</a>写明每个 skill 的来历。</p>
 <h4 id="每条需求落在哪里">每条需求落在哪里</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -338,7 +338,7 @@
 </tbody></table></div>
 <h3 id="drawbacks">Drawbacks</h3>
 <ul>
-<li>改完一个 skill 要经过合并和重装，三个工具才看得到，中间会有一段时间源文件和副本不一样。</li>
+<li>改完一个 skill 要经过合并和重装，三个工具才看得到（分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>），中间会有一段时间源文件和副本不一样。</li>
 <li>分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，这种情况在 2026-11 到 12 月已经发生过。</li>
 <li>检查只看格式，一个格式正确但没有用的 skill 也能通过。</li>
 <li>反复出现的其他问题见分篇的 <a href="skill-factory-design-skill-catalog.html#共性问题">共性问题</a>。</li>
@@ -354,7 +354,7 @@
 </tr>
 <tr>
 <td>个人或公司内部信息进了公开仓库</td>
-<td>合并前由人看差异；规则见 <a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 和 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-H">ARD-H</a></td>
+<td>合并前由人看差异；规则见 <a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 和 <a href="../decision-history/skill-factory-decision-history.html#ard-h">ARD-H</a></td>
 </tr>
 <tr>
 <td>从落后的分支安装，装回旧版本</td>
@@ -366,7 +366,7 @@
 </tr>
 <tr>
 <td>导入的包和原作者自己发布的 plugin 同名，都叫 <code>mattpocock-skills</code></td>
-<td>同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名时，按分篇的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BI">DSGN-BI</a> 做</td>
+<td>同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名时，按分篇的 <a href="skill-factory-design-namespace.html">DSGN-BI</a> 做</td>
 </tr>
 <tr>
 <td>总文档再次过时</td>
@@ -534,7 +534,7 @@
 </tbody></table></div>
 <p>分篇和子 feature 自己的问题记在它们各自的文档里。</p>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有 skill 和文档都在 git 里，用 <code>git revert</code> 就能撤回。 已经装到本机的副本不会跟着变，要更新安装才会变（分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AC">DSGN-AC</a>）。plugin 和脚本默认都取 GitHub 上的 master。</p>
+<p>所有 skill 和文档都在 git 里，用 <code>git revert</code> 就能撤回。 已经装到本机的副本不会跟着变，要更新安装才会变（分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AC">DSGN-AC</a>）。plugin 和脚本默认都取 GitHub 上的 master（分篇的 <a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -660,6 +660,11 @@
 <td>0.3.2</td>
 <td>2026-12-27</td>
 <td>用 <code>skill-builder</code> 现在的名字；<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-E">PRD-E</a> 两行更新到现状</td>
+</tr>
+<tr>
+<td>0.3.3</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a> 的检查项和 CI 触发条件改成引用分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-W">DSGN-W</a>、<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a>；Solution、<a class="id-ref" href="#DSGN-BA">DSGN-BA</a>、Drawbacks、Reversibility 注明 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>、<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-W">DSGN-W</a> 和 spec-publish 的 <a class="id-ref" href="../features/spec-publish/design/spec-publish-design.html#DSGN-B">DSGN-B</a>；四处“见某条”“按某条”带上链接（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

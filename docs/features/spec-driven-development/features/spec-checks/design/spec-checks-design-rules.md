@@ -96,7 +96,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 下面几个模块的行为值得单独说一句。
 
 `size` 数行数时不算 Mermaid 流程图代码块，连同开头和结尾的围栏一起不算；`## Open Questions` 一节里表格的行也不算（SDD 的 ARD-DJ）。Mermaid 是一种用文字画图的写法。
-哪种代码块算流程图，由 [SDD 的 ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh) 和 document-standard 的 DSGN-B 规定；`test_tst_b_fixtures.py` 里有 13 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。
+哪种代码块算流程图，由 [SDD 的 ARD-DH](../../../decision-history/spec-driven-development-decision-history.md#ard-dh) 和 document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分) 规定；`test_tst_b_fixtures.py` 里有 13 个测试覆盖算和不算的各种情况（2026-12-25 运行通过）。
 
 `open_questions` 发现未决问题表不在入口 design 里时报错，比如在 design 的分篇里：清单要放在入口 design（SDD 的 ARD-DJ）。
 
@@ -131,7 +131,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 
 MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_registry.yaml` 这个文件。
 它列出 SDD 六篇 design 里的每一条 MUST 规则（扫描器扫的就是这六篇，research-standard 和 spec-cleanup 等子 feature 不在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（`method: python`）还是语言模型（`method: llm`）。
-它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 TST-A）。
+它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 [TST-A](../../../test-plan/spec-driven-development-test-plan.md#tst-a--生成-must-清单)）。
 2026-12-26 运行 `tools/must_registry_coverage.py`，清单有 68 条：22 条由检查模块判断，46 条由模型判断。
 有五个工具保持它前后一致，这是 PRD-E。
 
@@ -162,7 +162,7 @@ design 里新加一行 MUST 规则而没有进清单，前三个工具都不会�
 
 这里的样例（代码里叫 fixture）指为了测试而保留的一小棵文档目录。
 反例故意违反一条规则，对应的检查必须把它报出来。正例是对的，任何检查都不能报它。
-用例本身由 SDD 的 test-plan 规定（那里的 TST-B）。
+用例本身由 SDD 的 test-plan 规定（那里的 [TST-B](../../../test-plan/spec-driven-development-test-plan.md#tst-b--检查脚本的反例和正例)）。
 下面的工具证明 PRD-D：没有一个它查得出来的样例，就不信任一个检查模块。
 
 | 工具 | 做什么 | 通过时打印 | 退出码 |
@@ -276,3 +276,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.11.1 | 2026-12-27 | `impl_tasks` 也查 `###` 标题和子编号；一个任务到哪里为止写清楚 |
 | 0.11.2 | 2026-12-27 | 审查案例的两处打印结果改成 19 个、7 个语义案例（SDD 的 IMPL-BG） |
 | 0.12.0 | 2026-12-27 | DSGN-D：新增仓库级检查 `refs`（SDD 的 ARD-EF）；模块数、反例数跟着改 |
+| 0.12.1 | 2026-12-27 | DSGN-D、DSGN-E、DSGN-F：三处代替规则的编号补上链接，document-standard 的 DSGN-B 和 SDD 的 TST-A、TST-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

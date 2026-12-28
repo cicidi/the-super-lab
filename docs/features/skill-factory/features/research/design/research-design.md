@@ -10,7 +10,7 @@ last_verified: 2026-12-12
 # research — 动手前找出未知
 
 本篇说明 `research` 这个 skill 现在怎么工作。
-源文件：`skills/research/SKILL.md`（commit 6086424 新建，c127ef7 改输出路径，2026-11-24 加 Branch C 和 Branch D，见 ARD-M；2026-12-12 的修改见 ARD-N）。
+源文件：`skills/research/SKILL.md`（commit 6086424 新建，c127ef7 改输出路径，2026-11-24 加 Branch C 和 Branch D，见 [ARD-M](../decision-history/research-decision-history.md#ard-m)；2026-12-12 的修改见 [ARD-N](../decision-history/research-decision-history.md#ard-n)）。
 
 ## Problem Statement
 
@@ -125,7 +125,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 其余按目的分：理清想法走访谈，选做法走比较方案，找根因走查 bug，回答事实问题走查资料。
 访谈和比较方案这样分：用户手上已经有两个以上候选做法，或要的是一个推荐，走比较方案；用户还没想清楚自己要什么，走访谈；要设计文档时仍走比较方案（ARD-U、ARD-Y）。
 无人在场是运行条件，不是一类目的：先照常判断目的，再按无人在场的规则做（ARD-W）。
-无人在场时，查资料按 DSGN-K。查 bug 时，快速调试可以在本地修好再交回结果；深入调查查到根因就交回报告，到了 PRD-AC 的量还没查到，就交回查过的内容和阻塞项。访谈和小测验交回“需要有人在场”。比较方案只交回推荐和取舍。
+无人在场时，查资料按 DSGN-K。查 bug 时，快速调试可以在本地修好再交回结果；深入调查查到根因就交回报告，到了 [PRD-AC](../prd/research-prd.md) 的量还没查到，就交回查过的内容和阻塞项。访谈和小测验交回“需要有人在场”。比较方案只交回推荐和取舍。
 无人在场时，和别的目的一起出现的选择不走比较方案：做完别的目的，把选择和相关事实作为阻塞项交回，不给推荐。选择是修还是重写时，停在根因，不改代码，报告的 Fix 一节只写最小的修法。请求只有一个选择，或调用方点名了 compare，仍走比较方案（ARD-AA）。
 目的或对象看不出来时先自己找，再问，总共最多两题；两样都缺时先问对象，因为知道了对象，目的常常就清楚了（PRD-X、ARD-Y）。
 问完以后，如果目的仍不清楚，就按最可能的理解开始，并说明假设。如果对象仍然缺，就说明缺什么、找过哪里，不替用户挑；这个目的和依赖它的目的都不做，其余照做（ARD-Y）。
@@ -137,16 +137,16 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 根 `SKILL.md` 只留入口：触发词、何时用、DSGN-O 的判断、DSGN-N 的三条规则，和一张“什么情况读哪份文件”的表。
 每次只读选中的那一份；要查事实时再读 `SOURCES.md`。方法文件不写 frontmatter。
 根 `SKILL.md` 的 `description` 开头写关键触发词，因为 agent 选 skill 时只看得到名字和描述（PRD-AG、ARD-V）。
-`tools/check_skills.py` 只检查 `SKILL.md`（第 119 行），不查方法文件里的引用，所以改动时要人工核对。
+`tools/check_skills.py` 查不查方法文件，见 skill-builder 的 [ARD-M](../../skill-builder/decision-history/skill-builder-decision-history.md#ard-m)。
 
 **DSGN-Q 查 bug（PRD-AA、ARD-P）。** 线上的问题一律用深入调查。开发中的 bug 默认用快速调试：收集、推理、验证假设、修复、记录。
 涉及多处代码、或两轮假设都被排除时，转深入调查：收集、推理、追查、出报告。开发中的 bug 转入深入调查后可以在本地修，但仍要出报告（agent 定，ARD-W）。这是“只出报告”的两个例外之一（来自 ARD-W），另一个是用户同意后的线上问题（ARD-AA）。修放在追查确认根因之后、出报告之前：这个位置是 agent 2026-12-25 定的（推断），因为 skill 原来没有给它写步骤（`skills/research/DEBUG.md` 的 Deep investigation 一节）。两种模式的步骤来自 `bug` skill 原来的 Hunt 分支。
 深入调查先用 ID 和时间窗把范围缩小。时间窗先根据消息的发送时间或记录的时间戳推算，推不出来再问。几个来源同时查。
 假设表的每一行标已确认、已排除或未验证。证据分“查到的”和“推断的”；读代码得出的结论分“必然如此”和“允许如此”。
 “没能确定”是合法的结果，这时要列出查过哪些来源。
-深入调查只出报告，不改线上的东西，也不自动提 issue（PRD-AB）；停止标准见 PRD-AC。
+深入调查只出报告，不改线上的东西，也不自动提 issue（PRD-AB）；停止标准见 [PRD-AC](../prd/research-prd.md)。
 它不做分流和找先例，但接受“待验证的假设”作为输入。报告按 `report` 文档类型的八节来写（spec-driven-development 下 document-standard 的 DSGN-O）。
-报告存到所属 feature 的 `report/` 目录，一件事一个文件，默认只留本地，用户明说要提交的那一份才提交。
+报告存到所属 feature 的 `report/` 目录；一件事几个文件、提不提交，按 SDD document-standard 的 [DSGN-O](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-o--report-怎么写)。
 第一轮假设全被否定时，带着测试结果提第二轮假设。「先列证据、再提假设」这几条没满足时，先补齐，不验证也不修。
 无人在场又推不出时间窗时，只按 ID 查，并把缺的时间窗写进 Unknowns；如果连 ID 也没有，就写「没能确定」的报告，并列为阻塞项。
 到了上限、停下来问以后，如果用户说继续或给了新线索，就从头计上限；如果用户说停，就写「没能确定」的报告。
@@ -1135,7 +1135,7 @@ research 只当分流器而各 skill 保留、或全部写进一个文件：都�
 深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（DSGN-D、DSGN-G）。
 B7 依赖 spec-write，没装 spec-write 的环境里最后一步无法执行（ARD-N）。
 Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在有人时不问，或在无人时卡住（DSGN-A）。
-方法文件不受 `tools/check_skills.py` 检查（DSGN-P）。`coworker memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
+`tools/check_skills.py` 查不查方法文件，见 skill-builder 的 [ARD-M](../../skill-builder/decision-history/skill-builder-decision-history.md#ard-m)。`coworker memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
 
 ## Risks and Mitigations
 
@@ -1200,3 +1200,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.2.0 | 2026-12-27 | DSGN-S：worktree 里用主检出的名字搜笔记；DSGN-L：小测验存在哪、怎么判分；两张图跟着改（ARD-AB）；测试一节去掉过时的一句 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.3 | 2026-12-27 | DSGN-P 和 Drawbacks：`check_skills.py` 查不查方法文件，改成引用 skill-builder 的 ARD-M；DSGN-Q：报告几个文件、提不提交，改成引用 SDD document-standard 的 DSGN-O；开头的 ARD-M、ARD-N 和两处 PRD-AC 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

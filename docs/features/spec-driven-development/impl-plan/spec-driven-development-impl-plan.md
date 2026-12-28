@@ -18,7 +18,7 @@ last_verified: 2026-12-27
 - **skill 的写法：** `SKILL.md` 用 `skill-builder create` 或 `skill-builder edit`（见 `skills/skill-builder/SKILL.md`）来写。本篇只规定顺序。
 - **测试：** 测什么见 [test-plan](../test-plan/spec-driven-development-test-plan.md)，测试文件放在 `skills/spec-organize/tests/`。
 - **不做 wayfinder-import sub-feature**（[ARD-T](../decision-history/spec-driven-development-decision-history.md#ard-t)）。
-- **评测：** 用 `claude-haiku-5-5`（[ARD-DG](../decision-history/spec-driven-development-decision-history.md#ard-dg)）生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。打分用 iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
+- **评测：** 用 `claude-haiku-5-5`（[ARD-DG](../decision-history/spec-driven-development-decision-history.md#ard-dg)）生成 gold 和复核；各跑几次、哪些结果要提交，见 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)。打分用 iPhone 案例（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 - **不迁移旧文档**，只修 SDD 自己这套（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述 ARD-AF）。
 
 ## IMPL-A — skill 目录改名
@@ -68,7 +68,7 @@ last_verified: 2026-12-27
 - `eval.yaml`；`must_registry.yaml`（通过 TST-A 扫描生成）
 - `gold/v1/requirement.md` 和 `gold/v1/context.md`：iPhone 购买案例的输入（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）
 - `fixtures/neg/` 和 `fixtures/pos/`，随 TST-B 增加
-- `checks/` 下的 Python 检查模块，实现 TST-B
+- `checks/` 下的 Python 检查模块，实现 [TST-B](../test-plan/spec-driven-development-test-plan.md#tst-b--检查脚本的反例和正例)
 
 **依赖：** 无。**挡住：** IMPL-J、IMPL-K、IMPL-L、IMPL-E、IMPL-AA、IMPL-AB。
 
@@ -92,7 +92,7 @@ last_verified: 2026-12-27
 
 **状态：** 已完成 2026-11-06（257efe5）
 
-**目标：** 全站一个网站，入口 `docs/book/html/index.html`；feature 页左边是目录，右边是正文；parent 的汇编页 `spec-driven-development-reader.html` 在其中（[ARD-BG](../decision-history/spec-driven-development-decision-history.md#ard-bg)、[reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md)）。
+**目标：** 全站一个网站，parent 的汇编页 `spec-driven-development-reader.html` 在其中；入口在哪、页面怎么排，见 document-standard 的 [DSGN-N-I](../features/document-standard/design/document-standard-design-spec-reader-html.md#dsgn-n-i--全站目录)（[ARD-BG](../decision-history/spec-driven-development-decision-history.md#ard-bg)）。
 
 **步骤：** markdown 改了之后，用 `tools/build_sdd_site.py` 和 `tools/build_sdd_reader.py` 重新生成；每页底部链到原文路径。
 
@@ -142,7 +142,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-11-24（a9ae422）
 
-**目标：** `eval.yaml` 能用 `claude-haiku-5-5` 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；`test_eval_config.py` 在配置缺项时报错。
+**目标：** `eval.yaml` 能用 `claude-haiku-5-5`（[ARD-DG](../decision-history/spec-driven-development-decision-history.md#ard-dg)）生成 gold 和复核，各跑几次按 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)；目标仓库可以用环境变量覆盖；`test_eval_config.py` 在配置缺项时报错。
 
 **依赖：** IMPL-D。**挡住：** IMPL-E、IMPL-Q、IMPL-AA。
 
@@ -223,7 +223,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 实现 TST-V：让一个 LLM 扮演本科程序员，只读一篇文档，回答从这篇的编号条目里抽出的问题；再找出文档里没解释、术语表里也没有的词（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)、[ARD-DV](../decision-history/spec-driven-development-decision-history.md#ard-dv)）。
+**目标：** 实现 [TST-V](../test-plan/spec-driven-development-test-plan.md#tst-v--本科生读得懂)：让一个 LLM 扮演本科程序员读文档，测它读不读得懂；怎么出题、答题和找没解释的词，按 TST-V 的做法（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)、[ARD-DV](../decision-history/spec-driven-development-decision-history.md#ard-dv)）。
 
 **怎么跑的：** 2026-12-26 每篇跑一遍，和 IMPL-E 的预算冲突重跑一起，大约 200 次模型调用。结果写在 test-plan 的 TST-V。查出的词补了解释，只重查改过的文档。
 
@@ -259,7 +259,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-11-20（84002f5）
 
-**目标：** 实现 TST-X：`tools/check_l1_delta.py --base <git ref>`，默认和上一个 commit 比。
+**目标：** 实现 [TST-X](../test-plan/spec-driven-development-test-plan.md#tst-x--l1-内容不减少)：`tools/check_l1_delta.py --base <git ref>`，默认和上一个 commit 比。
 
 **依赖：** IMPL-M。**挡住：** 无。
 
@@ -269,7 +269,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-11-24（1b00051）
 
-**目标：** `tools/build_spec_skills.py` 按 [ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck) 给五个 SDD `SKILL.md`（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）打版本戳；每次 build 版本末位加 1（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+**目标：** `tools/build_spec_skills.py` 给五个 SDD `SKILL.md` 打版本戳，每次 build 升版本号；是哪五个、升哪一位，见 [ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -299,7 +299,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-11-24（de3f8e9）
 
-**目标：** `tools/judge_claude.py` 按 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj) 默认跑 5 次、4 次一致才算定论，输出里留 `claude_audit` 给 Claude 填。
+**目标：** `tools/judge_claude.py` 默认跑几次、几次一致才算定论，按 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)；输出里留 `claude_audit` 给 Claude 填。
 
 **依赖：** 无。**挡住：** IMPL-E 的报告部分、IMPL-Y。
 
@@ -329,7 +329,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-14（PR #27）
 
-**目标：** 按 TST-C 用 iPhone 案例跑 3 次，再按 TST-D 整理出范例和 `gold/v1/annotations.yaml`。spec-write 之后的改动由 IMPL-E 的 TST-E 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 TST-C、TST-D。
+**目标：** 按 [TST-C](../test-plan/spec-driven-development-test-plan.md#tst-c--生成-gold跑-3-次) 用 iPhone 案例跑 3 次，再按 [TST-D](../test-plan/spec-driven-development-test-plan.md#tst-d--提炼-gold) 整理出范例和 `gold/v1/annotations.yaml`。spec-write 之后的改动由 IMPL-E 的 TST-E 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 TST-C、TST-D。
 
 **依赖：** IMPL-B、IMPL-D、IMPL-J。**挡住：** IMPL-E。
 
@@ -339,7 +339,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-11-06（257efe5）
 
-**目标：** 按 PRD-O 和 TST-Q 做一个共用的 mock MCP 服务器，调用后打印记录，不真下单。
+**目标：** 按 [PRD-O](../prd/spec-driven-development-prd.md) 和 [TST-Q](../test-plan/spec-driven-development-test-plan.md#tst-q--mock-mcp-的调用记录) 做一个共用的 mock MCP 服务器。
 
 **依赖：** IMPL-D。**挡住：** 无。
 
@@ -351,7 +351,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-11-26（9095ac4）
 
-**目标：** 按 research-standard design，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。
+**目标：** 按 [research-standard design](../features/research-standard/design/research-standard-design.md)，让检查脚本、MUST 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -381,7 +381,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 按 ARD-CP，检查脚本、建站脚本和它们依赖的文件随 skill 安装，脚本对着运行时所在的仓库工作。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库用 `tools/enable_commit_hook.sh` 启用（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。stock 仓库删掉复制过去的脚本，在那个仓库里做，不算在本任务里。
+**目标：** 按 [ARD-CP](../decision-history/spec-driven-development-decision-history.md#ard-cp)，检查脚本、建站脚本和它们依赖的文件随 skill 安装，脚本对着运行时所在的仓库工作。钩子脚本（IMPL-AG）也随 skill 安装；别的仓库用 `tools/enable_commit_hook.sh` 启用（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。stock 仓库删掉复制过去的脚本，在那个仓库里做，不算在本任务里。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -391,7 +391,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-05（e2b8a83）
 
-**目标：** 按 ARD-CQ，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。查地图一项已由 IMPL-AL 改为查 `Tracker:` 一行。2026-12-14 起，只改进度标记的提交不要 `Spec-Review:` 一行（ARD-DE）。
+**目标：** 按 [ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，`tools/check_commit_gates.py` 检查地图和提交说明里的 `Spec-Review:` 一行。它由 `tools/git-hooks/` 下的 `pre-commit` 和 `commit-msg` 两个钩子调用。查地图一项已由 IMPL-AL 改为查 `Tracker:` 一行。2026-12-14 起，只改进度标记的提交不要 `Spec-Review:` 一行（ARD-DE）。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -431,7 +431,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** `resolved_refs.py` 核对「引用处写的未决或已决」和清单是否一致。它原来只找 `### QUES-X` 标题，而真实文档的清单是表格，所以从不报错；现在表格也认，没有链接的引用（例如 `QUES-A 已定`）也核对。认哪些写法见 spec-checks design 的 DSGN-D。
+**目标：** `resolved_refs.py` 核对「引用处写的未决或已决」和清单是否一致。它原来只找 `### QUES-X` 标题，而真实文档的清单是表格，所以从不报错；现在表格也认，没有链接的引用（例如 `QUES-A 已定`）也核对。认哪些写法见 spec-checks design 的 [DSGN-D](../features/spec-checks/design/spec-checks-design-rules.md#dsgn-d--哪些检查对哪个目标运行)。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -456,7 +456,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-07（4d23576）
 
-**目标：** 按 ARD-CT，`tools/check_commit_gates.py` 不再查本地地图，改查提交说明里的 `Tracker:` 一行；`pre-commit` 不再调用它，`commit-msg` 两行都查。
+**目标：** 按 [ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct)，`tools/check_commit_gates.py` 不再查本地地图，改查提交说明里的 `Tracker:` 一行；`pre-commit` 不再调用它，`commit-msg` 两行都查。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -466,7 +466,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-07（4d23576）
 
-**目标：** 按 ARD-CT 和 pipeline design 的分篇「tracker 和交接」改写 skill（2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。
+**目标：** 按 [ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct) 和 pipeline design 的分篇「[tracker 和交接](../features/pipeline/design/pipeline-design-tracker.md)」改写 skill（2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。
 
 **依赖：** 无。**挡住：** IMPL-AN。
 
@@ -476,7 +476,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（agent-job-tracker#1、#7、#8；本仓库的旧地图目录已移进回收站）
 
-**目标：** 按 pipeline design 的 PIPE-H-H，把 ARD-CT 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。2026-12-07 搬成 agent-job-tracker 的 #1、#7、#8，本地文件开头加了 MOVED 指向。
+**目标：** 按 pipeline design 的 [PIPE-H-H](../features/pipeline/design/pipeline-design-tracker.md#pipe-h-h--旧的本地地图)，把 ARD-CT 之前的本地地图搬进 tracker。2026-12-07 搬成 agent-job-tracker 的 #1、#7、#8，本地文件开头加了 MOVED 指向。
 
 **依赖：** IMPL-AM。**挡住：** 无。
 
@@ -486,13 +486,13 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-14（分支 feat/report-type）
 
-**目标：** 按 ARD-CU 和 document-standard design 的 DSGN-O，让标准和检查认得 `report`。改 `skills/spec-organize/SPEC-STANDARD.md` 的类型、路径和必需章节三处。
+**目标：** 按 [ARD-CU](../decision-history/spec-driven-development-decision-history.md#ard-cu) 和 document-standard design 的 [DSGN-O](../features/document-standard/design/document-standard-design.md#dsgn-o--report-怎么写)，让标准和检查认得 `report`。改 `skills/spec-organize/SPEC-STANDARD.md` 的类型、路径和必需章节三处。
 
 改 `skills/spec-organize/tests/checks/` 下的 `doc_types.py`、`paths.py`、`sections.py`、`size.py`，并补测试。
 
 还要改三处：`checks/parent_complete.py`（只有 report 的 feature 怎么算）；`checks/research.py` 里软件类和研究类不能混用的规则；`must_registry.yaml` 的 MUST-B，它引的那句话已经改写。
 
-行数上限和“默认只留本地”的做法按 document-standard 的 QUES-F、QUES-G 里 agent 的建议。改 `size.py`、忽略规则和 `tools/build_sdd_site.py`。提交到 git 的网站默认不列 report。
+行数上限和“默认只留本地”的做法按 document-standard 的 [QUES-F](../features/document-standard/design/document-standard-design.md)、[QUES-G](../features/document-standard/design/document-standard-design.md) 里 agent 的建议。改 `size.py`、忽略规则和 `tools/build_sdd_site.py`。提交到 git 的网站默认不列 report。
 
 `SPEC-PRESENTATION.md` 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。
 
@@ -504,7 +504,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-13（103731c）
 
-**目标：** 按 ARD-CV 改 `skills/spec-write/SKILL.md` 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。
+**目标：** 按 [ARD-CV](../decision-history/spec-driven-development-decision-history.md#ard-cv) 改 `skills/spec-write/SKILL.md` 的 Research features 一节最后一段：什么课题才用 academic-research-skills。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -514,7 +514,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-26 (PR #57；真实任务是 IMPL-BE)
 
-**目标：** 按 ARD-CY 和 ARD-CZ 改 `SPEC-STANDARD.md`、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 `marks.py`。
+**目标：** 按 [ARD-CY](../decision-history/spec-driven-development-decision-history.md#ard-cy) 和 [ARD-CZ](../decision-history/spec-driven-development-decision-history.md#ard-cz) 改 `SPEC-STANDARD.md`、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 `marks.py`。
 
 **依赖：** 无。**挡住：** 无。
 
@@ -526,7 +526,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-14（分支 feat/feature-context-handoff，walter-worker PR #89）
 
-**目标：** 按 ARD-DB 和 ARD-DC 改 spec-ticket、wayfinder、implement 三个 skill；在 walter-worker 里加检查 feature 的 hook、新 worktree 补 `CLAUDE.local.md`、会话开始读交接、关闭时补写交接。`test_tst_af_tracker.py` 跟上新的交接格式。tracker 里有两个总 issue 的 feature 合并成一个。
+**目标：** 按 [ARD-DB](../decision-history/spec-driven-development-decision-history.md#ard-db) 和 [ARD-DC](../decision-history/spec-driven-development-decision-history.md#ard-dc) 改 spec-ticket、wayfinder、implement 三个 skill；在 walter-worker 里加检查 feature 的 hook、新 worktree 补 `CLAUDE.local.md`、会话开始读交接、关闭时补写交接。`test_tst_af_tracker.py` 跟上新的交接格式。tracker 里有两个总 issue 的 feature 合并成一个。
 
 **依赖：** 无。**挡住：** IMPL-AS。
 
@@ -536,7 +536,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-14（the-super-lab PR #20、#21，walter-worker PR #91、#93）
 
-**目标：** 按 ARD-DD 和 PIPE-H-M 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。
+**目标：** 按 [ARD-DD](../decision-history/spec-driven-development-decision-history.md#ard-dd) 和 pipeline design 的 [PIPE-H-M](../features/pipeline/design/pipeline-design-feature-context.md#pipe-h-m--会话开始时的固定信息) 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。
 
 **依赖：** IMPL-AR。
 
@@ -560,7 +560,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-25（the-super-lab PR #33）
 
-**目标：** `skills/spec-organize/tests/checks/size.py` 数行数时跳过 Mermaid 流程图代码块（ARD-DH，认法见 document-standard 的 DSGN-B）；`SPEC-STANDARD.md` 的 Size 和 Figures 两节写上这条和 Flow 一节的例外（ARD-DI）。
+**目标：** `skills/spec-organize/tests/checks/size.py` 数行数时跳过 Mermaid 流程图代码块（ARD-DH，认法见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)）；`SPEC-STANDARD.md` 的 Size 和 Figures 两节写上这条和 Flow 一节的例外（ARD-DI）。
 
 **依赖：** 无。
 
@@ -584,7 +584,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 按 ARD-DN，`checks/change_log.py` 查 Version 列里新的一行是不是三段号、有没有比上一行高；新的 `checks/wording.py` 查 spec 的中文译名；规则写进 document-standard 的 DSGN-E、`SPEC-STANDARD.md`、spec-write 和 spec-review。
+**目标：** 按 [ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)，`checks/change_log.py` 查 Version 列里新的一行是不是三段号、有没有比上一行高；新的 `checks/wording.py` 查 spec 的中文译名；规则写进 document-standard 的 DSGN-E、`SPEC-STANDARD.md`、spec-write 和 spec-review。
 
 **依赖：** 无。
 
@@ -596,7 +596,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **状态：** 已完成 2026-12-26（PR #57）
 
-**目标：** 按 ARD-DO，新的 `checks/decision_deps.py` 读依赖行，点名依赖了变过的决定、又没有记处理结果的决定；`run_spec_checks.py` 把它们列成 NICE，`commit-msg` 钩子经 `check_commit_gates.py deps` 打印警告；规则写进 document-standard 的 DSGN-J、`SPEC-STANDARD.md`、spec-write 和 spec-review。决策树图不在这个任务里。
+**目标：** 按 [ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，新的 `checks/decision_deps.py` 读依赖行，点名依赖了变过的决定、又没有记处理结果的决定；`run_spec_checks.py` 把它们列成 NICE，`commit-msg` 钩子经 `check_commit_gates.py deps` 打印警告；规则写进 document-standard 的 DSGN-J、`SPEC-STANDARD.md`、spec-write 和 spec-review。决策树图不在这个任务里。
 
 **依赖：** 无。
 
@@ -608,7 +608,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-26 (PR #67)
 
-**目标：** 按 ARD-DX，脚本和 skill 读的关键字改用英文（后来被 ARD-EA 取代，见 IMPL-BF）。
+**目标：** 按 ARD-DX，脚本和 skill 读的关键字改用英文（后来被 ARD-EA 取代，见 [IMPL-BF](#impl-bf--关键字中英文都算对)）。
 
 **Depends on:** none
 
@@ -620,7 +620,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-26 (e63568a6)
 
-**目标：** 按 ARD-DY 改标准、`sections.py`、`open_questions.py` 和四个 skill。
+**目标：** 按 [ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy) 改标准、`sections.py`、`open_questions.py` 和四个 skill。
 
 **Depends on:** IMPL-BC
 
@@ -644,7 +644,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-27 (12cf5a91)
 
-**目标：** 按 ARD-EA 改 `SPEC-STANDARD.md`、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。
+**目标：** 按 [ARD-EA](../decision-history/spec-driven-development-decision-history.md#ard-ea) 改 `SPEC-STANDARD.md`、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。
 
 **Depends on:** IMPL-BC
 
@@ -656,7 +656,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-27 (4b60d73a)
 
-**目标：** 按 ARD-EB、ARD-EC、ARD-ED 改 `SPEC-STANDARD.md`、spec-write 和 spec-review，并加两个审查案例。
+**目标：** 按 [ARD-EB](../decision-history/spec-driven-development-decision-history.md#ard-eb)、[ARD-EC](../decision-history/spec-driven-development-decision-history.md#ard-ec)、[ARD-ED](../decision-history/spec-driven-development-decision-history.md#ard-ed) 改 `SPEC-STANDARD.md`、spec-write 和 spec-review，并加两个审查案例。
 
 **Depends on:** IMPL-BD、IMPL-Y
 
@@ -668,7 +668,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-27 (PR #70)
 
-**目标：** 按 ARD-EE 撤回「分支复杂才画图」。
+**目标：** 按 [ARD-EE](../decision-history/spec-driven-development-decision-history.md#ard-ee) 撤回「分支复杂才画图」。
 
 **Depends on:** IMPL-BD、IMPL-BG
 
@@ -680,7 +680,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** done 2026-12-27 (PR #102)
 
-**目标：** 按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)：`SPEC-STANDARD.md`、spec-write 和 spec-review 写上引用的规则；新增检查 `refs`，查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 `REF`；skill 的检查也查链接里的锚点；MUST 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 IMPL-BJ。
+**目标：** 按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)：`SPEC-STANDARD.md`、spec-write 和 spec-review 写上引用的规则；新增检查 `refs`，查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 `REF`；skill 的检查也查链接里的锚点；MUST 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 [IMPL-BJ](#impl-bj--已有的重复改成引用)。
 
 **Depends on:** IMPL-BG
 
@@ -797,3 +797,4 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 | 0.5.0 | 2026-12-27 | 新增 IMPL-BG（ARD-EB、ARD-EC、ARD-ED）；审查案例不再写个数 |
 | 0.6.0 | 2026-12-27 | 新增 IMPL-BH（ARD-EE） |
 | 0.7.0 | 2026-12-27 | 新增 IMPL-BI（引用的规则和检查）、IMPL-BJ（已有的重复改成引用）（ARD-EF） |
+| 0.7.1 | 2026-12-27 | Global Constraints 的「评测」和 IMPL-F、J、Q、U、X、AB、AN、AP 里抄的规则去掉，改成引用 ARD-CJ、ARD-CK、ARD-CV、PRD-O、TST-V、document-standard 的 DSGN-N-I 和 pipeline design 的 PIPE-H-H；任务里「按」「见」「实现」后面代替规则的编号带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

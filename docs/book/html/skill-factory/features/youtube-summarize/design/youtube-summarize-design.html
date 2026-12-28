@@ -208,7 +208,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只读网页上的标题、描述和评论：首版这样做，约 5 分钟后被三层转写取代（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 只靠 yt-dlp 下载字幕：agent 实测后发现很多视频没有字幕，改用字幕接口加 Whisper 退路（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 直接用 Whisper 或 OCR 的原始输出：被否决，改为必须精校（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>Whisper 固定使用 <code>base</code> 模型，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<p>Whisper 固定使用 <code>base</code> 模型（<a class="id-ref" href="#DSGN-E">DSGN-E</a>），中文准确率有限；兄弟 skill transcribe-audio 中文默认用 <code>large</code>（transcribe-audio 的 <a href="../../transcribe-audio/design/transcribe-audio-design.html">DSGN-C</a>），见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -382,6 +382,11 @@ flowchart TD
 <td>0.2.3</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.4</td>
+<td>2026-12-27</td>
+<td>Drawbacks 里两个模型注明 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 和 transcribe-audio 的 <a class="id-ref" href="../../transcribe-audio/design/transcribe-audio-design.html#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

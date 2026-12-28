@@ -42,7 +42,7 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 
 **DSGN-B Phase 0：图片转文字。** 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（PRD-H）。
 命令是 `python3 "${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py" <folder> --lang auto`（ARD-B）。
-有图片读不了时，这个脚本的 exit code 是 1，别的图片的文字照样保存。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户（pic-to-txt 的 DSGN-E）。
+有图片读不了时，这个脚本怎么退出、留下什么，见 pic-to-txt 的 [DSGN-E](../../pic-to-txt/design/pic-to-txt-design.md)。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户。
 `${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时（复制安装），改用 skill 被复制到的文件夹，例如 `~/.claude/skills/`，运行那里的 `pic-to-txt/ocr.py`（ARD-B、skill-factory 的 PRD-W）。
 
 **DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
@@ -87,7 +87,7 @@ SKILL.md 列出了配色表和四种 Google 字体，其中一种用于中文标
 完成条件缺一项时，只补缺的那一项；补过一次还缺，也停下告诉用户。
 
 **DSGN-L 名字。** skill 名是 `youtube-research-pipeline`，spec 所在的子 feature 名是 `youtube-research`（ARD-A）。
-两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 冲突（document-standard 的 DSGN-K 命名规则）。
+两个名字不同，是因为 skill 名里的 `pipeline` 和 SDD 的 `pipeline` 子 feature 冲突（document-standard 的 [DSGN-K](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-k--名字撞车时怎么处理) 命名规则）。
 skill 名没有改，已安装的副本和触发词都不受影响。
 
 ## Flow
@@ -469,7 +469,7 @@ OCR 的细节见 [pic-to-txt design](../../pic-to-txt/design/pic-to-txt-design.m
 一个 agent 串行调研：被否决，改为三个子 agent 并行再汇总（ARD-I）。
 按题目写死图表：被否决，改为按数据形状选（ARD-J）。
 文字稿和 HTML 分开：被否决，文字稿嵌在 HTML 里（ARD-H）。
-写死 skill 仓库里的 `ocr.py` 路径：被否决，改为从 plugin 的根写起，复制安装时用 skill 被复制到的文件夹（ARD-B、skill-factory 的 PRD-W）。
+写死 skill 仓库里的 `ocr.py` 路径：被否决，现在的写法见 DSGN-B（ARD-B、skill-factory 的 PRD-W）。
 
 ## Drawbacks
 
@@ -516,3 +516,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | DSGN-B、Alternatives 和风险表里 `ocr.py` 的备用位置改成 skill 被复制到的文件夹，和 Flow、`SKILL.md` 一致 |
 | 0.3.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.3.4 | 2026-12-27 | DSGN-B 里 `ocr.py` 读不了图时的行为改成引用 pic-to-txt 的 DSGN-E；Alternatives 里的路径写法引用 DSGN-B；DSGN-L 的 document-standard DSGN-K 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

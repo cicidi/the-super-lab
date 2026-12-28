@@ -88,9 +88,10 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 **DSGN-H 目录。**
 每个 skill 是一个文件夹，里面必须有一份大写的 `SKILL.md`（`CONVENTIONS.md` 的 File Structure 一节）。
 仓库有三个放 skill 的目录（ARD-G）。
-`skills/` 放在本仓库写的 skill，有 12 个。
-`import-skills/` 放导入的别人的 skill，有 6 个，每个带原作者的 `LICENSE`。
-`personal-skills/` 放用户自己用的 skill，有 10 个。
+`skills/` 放在本仓库写的 skill。
+`import-skills/` 放导入的别人的 skill，每个带原作者的 `LICENSE`。
+`personal-skills/` 放用户自己用的 skill。
+每个目录现在有多少个 skill，见目录分篇的 [DSGN-AF](skill-factory-design-skill-catalog.md)。
 `skills/spec-html-standard/` 只放标准文件，没有 `SKILL.md`，不算一个 skill。
 早期的 `walter-worker-skills/` 已经不存在（commit `93d4a4a`）。
 
@@ -129,15 +130,13 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 三者共同的规则是：只在源仓库 `~/project/the-super-lab/` 里改，草稿或 diff 给用户确认后才写入文件。
 
 **DSGN-N 安装。**
-改动合并进 master 以后，Claude Code 通过 plugin 取到它，OpenCode 和 Cursor 通过 walter-worker 的 `setup/opencode-cursor.sh` 取到它。
-Claude Code 把每个包拷进自己的 plugin 缓存，名字带包名前缀（[命名空间分篇](skill-factory-design-namespace.md)）。
-OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链接（symlink），用裸名。
-细节见 [DSGN-AA](skill-factory-design-verify-upgrade.md)。旧的 `setup/install.sh` 已在 walter-worker 的合并提交 `a443159` 里删除。
+改动合并进 master 以后，Claude Code、OpenCode 和 Cursor 三个工具才取得到它。每个工具从哪里取、装成副本还是符号链接（symlink），见 [DSGN-AA](skill-factory-design-verify-upgrade.md)；名字带不带包名前缀，见命名空间分篇的 [DSGN-BF](skill-factory-design-namespace.md)。
+旧的 `setup/install.sh` 已在 walter-worker 的合并提交 `a443159` 里删除。
 不要直接改装出去的副本：Claude Code 更新时会换掉缓存里的副本；另外两个工具的链接指向 `~/.coworker/src/` 里的克隆，改了这个克隆会挡住下一次更新。
 改名或删除以后旧副本怎么消失，见 [DSGN-AB](skill-factory-design-verify-upgrade.md)。
 
 **DSGN-O 列出。**
-`/skill-builder list` 列出本仓库三个目录下的 `SKILL.md`（`skills/skill-builder/SKILL.md`），见 DSGN-AE。
+`/skill-builder list` 列出本仓库三个目录下的 `SKILL.md`（`skills/skill-builder/SKILL.md`），见 [DSGN-AE](skill-factory-design-verify-upgrade.md)。
 
 ## 各个 skill 的 spec
 
@@ -148,7 +147,7 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 
 ## 未知项
 
-- PRD 里的量化目标（50 个 skill、每月 20 个 fork 等）出自哪里：UNKNOWN，见入口的 QUES-C。
+- PRD 里的量化目标（50 个 skill、每月 20 个 fork 等）出自哪里：UNKNOWN，见入口的 [QUES-C](skill-factory-design.md#open-questions)。
 
 ## Change Log
 
@@ -166,3 +165,4 @@ OpenCode 和 Cursor 各得到指回 `~/.coworker/src/the-super-lab` 的符号链
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | skill 的数目、缺章节的名单和“安装后名字带前缀”一行更新到现状 |
+| 0.1.3 | 2026-12-27 | DSGN-H 的数目改成引用 DSGN-AF，DSGN-N 的安装方式改成引用 DSGN-AA 和 DSGN-BF；DSGN-O 的 DSGN-AE、未知项的 QUES-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

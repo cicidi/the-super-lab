@@ -46,7 +46,7 @@ skill 放在 `personal-skills/`，不在公共的 `skills/` 目录，因为标�
 
 **DSGN-C 活动类型和 hackathon。** 要讲座、炉边谈话、demo、论文讨论；不要纯社交活动和入门工作坊（PRD-G）。
 其他类型（例如 meetup）看有没有实质内容的演讲，有就留下，没有就拒绝。
-hackathon 和讲座用同一标准，演讲人或评委也要过硬门槛，另外再加三条（PRD-L）。
+hackathon 和讲座用同一标准，演讲人或评委也要过硬门槛（DSGN-D），另外再加三条（PRD-L）。
 奖金必须有现金或礼品卡，只给平台或 API credit 的拒绝。
 主办方须是大厂，或 B 轮以上、有知名产品的 startup。现金奖金池 1K 美元以上算加分信号。
 
@@ -65,8 +65,7 @@ hackathon 和讲座用同一标准，演讲人或评委也要过硬门槛，另�
 只要免费活动（PRD-H）。标题或描述是中文的活动跳过（PRD-F）；这是否就是用户的原意，见 QUES-D。
 
 **DSGN-G 抓取方法。** SKILL.md 记录了四种方法的演进，只有第四种管用（PRD-M）。
-直接抓网页拿不到日期；页面内嵌的 `__NEXT_DATA__` JSON 只有首屏约 20 场；
-Playwright 下拉后，日期标题和活动卡片在不同的 DOM 树里，对不上。
+前三种是直接抓网页、解析页面内嵌的 `__NEXT_DATA__` JSON 和 Playwright 下拉；它们为什么不行，见 decision-history 的 [ARD-E](../decision-history/luma-event-scout-decision-history.md#ard-e)。
 第四种是调公开接口 `calendar/get-items`，按游标分页拉某个 calendar 的全部活动。
 请求要带 User-Agent 和 Referer 两个请求头，否则返回 403。
 
@@ -624,3 +623,4 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-H、DSGN-I、DSGN-M 和 Flow：接口的地点字段改了名，改按坐标过滤；calendar 追到底；新 calendar 存在本机；先应用偏好再写清单（ARD-O） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | DSGN-G：前三种方法为什么不行不再抄一遍，改成引用 ARD-E；DSGN-C 提到的硬门槛注明 DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

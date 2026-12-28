@@ -60,12 +60,12 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 | MUST 清单 | `must_registry_coverage.py`、`tst_a_anchor_check.py`、`tst_a_registry_stats.py` | spec 检查分篇的 DSGN-E |
 | 评测准备 | `run_gold_ref.py`（带一个清单名字）、`test_gold_annotations.py`、`eval_preflight.py`、`check_gold_run_scaffold.py`、`check_eval_config.py`、`check_eval_reports.py`、`score_eval.py`（只读已提交的结论） | 评测分篇的 DSGN-L 和 DSGN-P |
 | 工具索引 | `verify_sdd_tools_manifest.py`，确认 `tools/README-SDD.md` 点名的每个工具都存在 | 本条 |
-| 网站和 skill 版本戳 | `build_sdd_reader.py --check-sources`、`validate_sdd_reader.py`、`check_site_reachable.py`、`build_spec_skills.py --check`、`verify_sdd_skills_map.py` | 归 SDD 管，见范围和风险分篇的 DSGN-X |
+| 网站和 skill 版本戳 | `build_sdd_reader.py --check-sources`、`validate_sdd_reader.py`、`check_site_reachable.py`、`build_spec_skills.py --check`、`verify_sdd_skills_map.py` | 归 SDD 管，见范围和风险分篇的 [DSGN-X](spec-checks-design-scope-and-risks.md#dsgn-x--哪件事归哪个-feature-管) |
 
 表里文件名中的 reader，指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页。
 
 机械闸门跑两个测试目录的全部测试（QUES-C）：`skills/spec-organize/tests` 和仓库根目录的 `tests`。
-最常失败的是新鲜度测试：只要改了 SDD 的文档、`docs/INDEX.md` 里讲 SDD 的行、skill 正文、检查模块或者列在工具索引里的工具，结论文件就过期，要重新判分（评测分篇的 DSGN-M）。
+最常失败的是新鲜度测试：只要改了判分语料里的文件，结论文件就过期，要重新判分；语料收哪些文件，见评测分篇的 [DSGN-M](spec-checks-design-evaluation.md#dsgn-m--判分脚本)。
 SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了这个测试以外全部通过的运行。
 
 闸门没有覆盖所有东西：
@@ -89,9 +89,9 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 
 **`commit-msg` 钩子。** 它对提交说明文件运行三次和自己装在一起的 `tools/check_commit_gates.py`，依次是 `tracker`、`review` 和 `deps`。
 第一次失败了它也照样跑后面的，前两次里有一次失败就拦下提交；`deps` 只打印警告，从不拦。
-哪些提交要查、两行必须写什么、谁可以绕过钩子，是 SDD 的规则：[pipeline design](../../../features/pipeline/design/pipeline-design.md) 的 PIPE-A-D，决定 [ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)，以及 SDD 的 test-plan 的 TST-AE。
-一句话概括：提交里有 `docs/features/` 下的 spec 文档时，提交说明要有 `Tracker:` 一行，写这件工作属于 tracker（记工单和进度的地方）里的哪一条；还要有 `Spec-Review:` 一行，写审查报告的路径或者 `skipped by user`；报告要在本仓库的 `raw/review/` 目录下，指到仓库外的不接受。只改任务状态和测试结果的提交不用第二行。
-`deps` 在暂存区里有 decision-history 时，点名那些依赖了变过的决定、又没有记处理结果的决定（[SDD 的 ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)，规则在 document-standard 的 DSGN-J）。它比较的是暂存区和 `HEAD`，不是磁盘上的文件。
+哪些提交要查、两行必须写什么、谁可以绕过钩子，是 SDD 的规则：[pipeline design](../../../features/pipeline/design/pipeline-design.md) 的 PIPE-A-D，决定 [ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)，以及 SDD 的 test-plan 的 [TST-AE](../../../test-plan/spec-driven-development-test-plan.md#tst-ae--git-钩子检查-tracker-和审查记录)。
+两行指提交说明里的 `Tracker:` 一行和 `Spec-Review:` 一行；tracker 是记工单和进度的地方。`Spec-Review:` 一行写的报告要在本仓库的 `raw/review/` 目录下，指到仓库外的不接受。只改任务状态和测试结果的提交不用第二行。
+`deps` 在暂存区里有 decision-history 时，点名那些依赖了变过的决定、又没有记处理结果的决定（[SDD 的 ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)，规则在 document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）。它比较的是暂存区和 `HEAD`，不是磁盘上的文件。
 本条只补上这个工具的运行约定：
 
 | 方面 | 行为 |
@@ -169,7 +169,7 @@ push 时，只碰了上面这些路径以外的文件的改动，不会启动前
 pull request 不看路径，因为 `master` 要求这两个检查通过：一个没有启动的检查，GitHub 会一直等下去，那个 pull request 就永远不能合并。
 
 第三个 workflow 以前会把网站部署到 GitHub Pages。SDD 后来决定网站只部署到本机，CI 只生成和检查（[SDD 的 ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)，commit `e36934e`）；文件也从 `pages.yml` 改名为 `spec-site.yml`。
-怎么生成网站、每页都要能从首页点到，这些规则归 SDD 管（那里 impl-plan 的 IMPL-V）。
+怎么生成网站、每页都要能从首页点到，这些规则归 SDD 管（那里 impl-plan 的 [IMPL-V](../../../impl-plan/spec-driven-development-impl-plan.md#impl-v--网站检查和部署)）。
 
 红的检查会不会拦住合并，取决于仓库在 GitHub 上的分支保护设置，这些设置不存在仓库里。
 用户 2026-12-26 定：`master` 要有分支保护，CI 不过就不能合并（[ARD-F](../decision-history/spec-checks-decision-history.md#ard-f)）。
@@ -228,3 +228,4 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | 0.6.1 | 2026-12-26 | DSGN-W：`tests/` 下是六个测试文件；去掉会过时的测试个数 |
 | 0.7.0 | 2026-12-26 | DSGN-V：`master` 有分支保护，两个必过的检查在每个 pull request 上都跑（ARD-F）；DSGN-S 跟着改一句；DSGN-W 加上 `test_ci_workflows.py` |
 | 0.7.1 | 2026-12-27 | DSGN-W：新增 `conflict`；`import` 也查提交号；去掉会过时的测试个数和 commit |
+| 0.7.2 | 2026-12-27 | DSGN-R、DSGN-S：语料收哪些文件、提交说明的两行各写什么，不再写出，改为引用评测分篇的 DSGN-M 和 SDD pipeline 的 PIPE-A-D；另有四处编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

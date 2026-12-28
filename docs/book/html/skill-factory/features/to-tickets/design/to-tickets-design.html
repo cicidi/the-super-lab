@@ -43,7 +43,7 @@
 <li>作为开发者，我在发布前看到拆法清单，可以要求合并或再拆（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p><code>skills/to-tickets/</code> 下只有一个 SKILL.md，没有脚本或其他文件；整个 skill 就是给 agent 读的说明。 frontmatter 保留了原作者的 MIT 许可（<code>license: MIT</code>），<code>compatibility</code> 写的是 claude-code 和 opencode。 发布前必须经用户认可拆法，这是全程唯一的提问点（SKILL.md Process 第 4 步）。</p>
+<p><code>skills/to-tickets/</code> 下只有一个 SKILL.md，没有脚本或其他文件；整个 skill 就是给 agent 读的说明。 frontmatter 保留了原作者的 MIT 许可（<code>license: MIT</code>），<code>compatibility</code> 写的是 claude-code 和 opencode。 发布前必须经用户认可拆法，这是全程唯一的提问点（<a class="id-ref" href="#DSGN-F">DSGN-F</a>；SKILL.md Process 第 4 步）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与出处。</strong> spec 或计划已经可以拆分时触发（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 没有 spec 或计划、一张工单就够、或决策还没定时不用；决策没定先用 wayfinder（<code>when_not_to_use</code> 字段）。 frontmatter 的 <code>source_author: mattpocock</code> 和 <code>source_url</code> 注明原作者和原文地址（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-B">PRD-B</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 收集上下文。</strong> 先用对话里已有的内容；用户给了 spec 路径或 issue 编号时，读全文和评论（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。 可选地读代码库：工单用项目术语表（glossary）里的词，并遵守相关的 ADR（architecture decision record，架构决策记录）。 如果先重构能让实现变简单，就先重构，即&quot;先让改动变容易，再做容易的改动&quot;（<a class="id-ref" href="../prd/to-tickets-prd.html#PRD-C">PRD-C</a>）。</p>
@@ -57,9 +57,9 @@
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，<code>skills/to-tickets/</code> 下只有 SKILL.md 一个文件。 downstream-delivery 的 test-plan 列了 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-C">TST-C</a>：to-tickets 产出工单大小的块，靠人工审查；没找到运行记录，见 <a class="id-ref" href="#QUES-E">QUES-E</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>不做决策（那是 wayfinder 的事）；不写 spec（to-spec）；不写代码（auto-tdd）；不关闭或修改父 issue。</p>
+<p>不做决策（那是 wayfinder 的事）；不写 spec（to-spec）；不写代码（auto-tdd）；不关闭或修改父 issue（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>需求见 <a href="../prd/to-tickets-prd.html">PRD</a>，决策见 <a href="../decision-history/to-tickets-decision-history.html">decision-history</a>。 downstream-delivery 的 PRD-F2 说 to-tickets 把 impl-plan 拆成工单（commit 65c2634）；SKILL.md 的输入是计划、spec 或对话，没有专门提 impl-plan。 导入前用户问过工单大小一般怎么定（d8d2da7f，17:05）；当时的回答没有保留。SKILL.md 的标准是放得进一个新的上下文窗口。</p>
+<p>需求见 <a href="../prd/to-tickets-prd.html">PRD</a>，决策见 <a href="../decision-history/to-tickets-decision-history.html">decision-history</a>。 downstream-delivery 的 PRD-F2 说 to-tickets 把 impl-plan 拆成工单（commit 65c2634）；SKILL.md 的输入是计划、spec 或对话，没有专门提 impl-plan。 导入前用户问过工单大小一般怎么定（d8d2da7f，17:05）；当时的回答没有保留。SKILL.md 的标准是放得进一个新的上下文窗口（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>像 wayfinder 那样改写正文：没有采用，只加 frontmatter 和出处（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-F">ARD-F</a>）。 spec 写完直接拆工单：被否决，先过 spec-review 关口（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-C">ARD-C</a>）。 由 implement 接手工单：被否决，改为 auto-tdd（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-B">ARD-B</a>）。 把本地工单放进 <code>docs/features/</code>：被否决，放在 <code>.scratch/</code>（<a class="id-ref" href="../decision-history/to-tickets-decision-history.html#ARD-A">ARD-A</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
@@ -180,6 +180,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Implementation Decisions、Out of Scope、Further Notes 里各有一句重述规则的话，注明出处 <a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

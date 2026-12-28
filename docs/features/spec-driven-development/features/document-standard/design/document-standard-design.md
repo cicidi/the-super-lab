@@ -65,7 +65,7 @@ feature 文档一多，如果没有统一标准，会出现四类问题：
 
 - 本篇的规则会摘要写进 `SPEC-STANDARD.md` 和 `SPEC-PRESENTATION.md`；reader design 的规则摘要写进 `SPEC-HTML-STANDARD.md`。spec-write 和 spec-review 读的是这三份摘要（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BX）。摘要和本篇不一致时，先改本篇，再改摘要。
 - 格式类的 MUST 由检查脚本执行；内容类的问题由 spec-review 报告。
-- how-to 暂不做机械检查；其他五种文档按 DSGN-E 检查。
+- how-to 暂不做机械检查；其他类型按 [DSGN-E](#dsgn-e--格式) 的必需章节表检查。
 - 已有的不合规文档不迁移，只报告（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述 ARD-AF）。
 - 本篇是一份纯标准，「子问题归属表」不适用（pipeline design 的 PIPE-L 允许这样注明）。还没定的事项和它们的负责人见 [Open Questions](#open-questions)。
 
@@ -130,7 +130,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 流程图代码块这样认：开头一行正好是三个反引号加 `mermaid`，结尾一行是三个反引号；块里第一条既不是空行、也不以 `%%` 开头的行，以 `flowchart` 或 `graph` 开头。以 `%%` 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。
 
 
-1. 先按 DSGN-I 删减：从 L4 开始删，L1 永远不删。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。
+1. 先按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。
 2. 删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。
 3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 DSGN-K。
 
@@ -213,7 +213,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 ---
 ```
 
-可选字段：`spec_id`、`version`、`health`（`active`、`stale` 或 `deprecated`）、`owner`、`last_verified`、`audience`（`internal` 或 `external`，[ARD-AL](../../../decision-history/spec-driven-development-decision-history.md#ard-al)）。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 research-standard design 的 DSGN-B、DSGN-D。
+可选字段：`spec_id`、`version`、`health`（`active`、`stale` 或 `deprecated`）、`owner`、`last_verified`、`audience`（`internal` 或 `external`，[ARD-AL](../../../decision-history/spec-driven-development-decision-history.md#ard-al)）。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 research-standard design 的 [DSGN-B](../../research-standard/design/research-standard-design.md#dsgn-b--文档类型目录文件名行数上限)、[DSGN-D](../../research-standard/design/research-standard-design.md#dsgn-d--每种文档的必需章节)。
 
 **必需章节（MUST）。** 每种文档必须有下面这些 `##` 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 `## 1. 概述` 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 
@@ -319,7 +319,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 - Change Log 的行全都早于 2026-12-27 时，可以没有这一列，下一次修改时再加。这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 `0.1.0`（已定稿的记 `1.0.0`）。frontmatter 的 `version` 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
 - 检查脚本 `change_log` 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。
 
-**其他：** 夹在 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。
+**其他：** 夹在 `<!-- PROTECTED -->` 和 `<!-- END PROTECTED -->` 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。什么时候重新生成 INDEX，见 [DSGN-D](#dsgn-d--index-和-book)。
 
 #### DSGN-F — 编号，以及怎么改已有正文
 
@@ -335,7 +335,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 | 未决问题 | `QUES` | `QUES-A` |
 | 没有编号、被别处引用的一段话 | `REF` | `REF-KQT` |
 
-研究类题目的前缀见 research-standard design 的 DSGN-E。
+研究类题目的前缀见 research-standard design 的 [DSGN-E](../../research-standard/design/research-standard-design.md#dsgn-e--编号规则)。
 
 `REF` 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 DSGN-E 的「引用」。出处只改措辞、意思没变的，`REF` 编号不变。
 
@@ -353,7 +353,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 
 **改已有正文（MUST，由 spec-write 执行）。** 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent ARD-CO）；正文的旧版本从 git 历史里找。错别字直接改（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)、[ARD-AS](../../../decision-history/spec-driven-development-decision-history.md#ard-as)）。
 
-AI 每次改动的大小上限（不超过 10 行，并且不超过 200 字符）不归本篇管，见 parent design 的 DSGN-A。
+AI 每次改动的大小上限不归本篇管，见 parent design 的 [DSGN-A](../../../design/spec-driven-development-design.md#dsgn-a)。
 
 ---
 
@@ -410,7 +410,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **编号。** `ARD-` 加字母（DSGN-F），分配后不能改。表格里的编号和 `### ARD-A — …` 小节标题里的编号一致。
 
-**推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（[ARD-CR](../../../decision-history/spec-driven-development-decision-history.md#ard-cr)）。这是整套 spec 里唯一使用删除线的地方（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）；研究类题目的 judgment-log 相当于 decision-history，也这样用；它目录下的 evidence 文件同样可以用（parent ARD-CO）。
+**推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（[ARD-CR](../../../decision-history/spec-driven-development-decision-history.md#ard-cr)）。哪些文件可以用删除线，见 [DSGN-F](#dsgn-f--编号以及怎么改已有正文) 的「改已有正文」（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）。
 
 **依赖哪些决定（NICE）。** 2026-12-27 起的新决定，在附录里写一行 `**Depends on:** ARD-X, ARD-Y`，列出它靠哪几条决定才成立；一条都没有就写 `none`（parent PRD 的 PRD-AB，[ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)）。依赖别的 feature 的决定，写成 `<feature>/ARD-X`。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。
 
@@ -526,7 +526,7 @@ Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的
 Hypotheses 是一张假设表，假设编号 `HYP-A`，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 `EV-A`，写法和研究类的证据编号一致。
 Unknowns 列出没能确定的事和已经查过的来源。
 值班（on-call）时，每个问题是 `on-call` 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。
-`report` 建议 100 到 400 行，上限 800 行（agent 定，见 QUES-F）。日志原文只摘要用到的几行，全文留在 `raw/evidence/`。
+`report` 的建议行数和上限见 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分) 的行数表（agent 定，见 QUES-F）。日志原文只摘要用到的几行，全文留在 `raw/evidence/`。
 
 ## Testing Decisions
 
@@ -667,3 +667,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.6.0 | 2026-12-27 | DSGN-E：精简和「各解释一次」不分新旧（parent ARD-EB）；DSGN-J：新增复议（parent ARD-EC）；DSGN-G：大改按例外（parent ARD-ED） |
 | 0.7.0 | 2026-12-27 | DSGN-E「精简」：流程图都画全；三个问题每篇都要想（parent ARD-EE） |
 | 0.8.0 | 2026-12-27 | DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 `REF` 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED） |
+| 0.8.1 | 2026-12-27 | Implementation Decisions、DSGN-B、DSGN-E、DSGN-F、DSGN-J、DSGN-O 里重复写的句子改成引用本篇的 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-I 和 parent design 的 DSGN-A；指向 research-standard 的 DSGN-B、DSGN-D、DSGN-E 的三处加上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

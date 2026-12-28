@@ -53,8 +53,8 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 feature 是一棵树：它下面每一级子 feature（`features/<sub>/`）的入口 design 也读，规则相同；父 feature 和同级 feature 的表不读（ARD-U）。
 停下时，每一行 QUES 都写明它在哪个文件里。
 
-**DSGN-C 读 tracker 配置。** 先用 walter-worker 的命令 `coworker tracker resolve` 输出的 JSON（walter-worker install-and-uninstall 的 DSGN-E）：它先看项目 CLAUDE.local.md 的 `tracker:` 一行，再看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行，再看 walter-worker 的 `tracker_repo` 选项，都没有就用本地。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按顺序找 `tracker:` 一行：先找项目的 CLAUDE.local.md，再找全局的 `~/.claude/CLAUDE.md`（PRD-B、ARD-C、ARD-T）。值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
-两处都没有时用 local。值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
+**DSGN-C 读 tracker 配置。** 用哪个 tracker 由 `coworker tracker resolve` 输出的 JSON 和 CLAUDE 文件里的 `tracker:` 一行决定，这一行可以写在项目和全局两处（PRD-B、ARD-C、ARD-T）；先问谁、什么时候改读这一行、两处都没有时用什么，见 SDD 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)（walter-worker install-and-uninstall 的 DSGN-E）。`tracker:` 的值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
+值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
 SDD 仓库（有 `docs/features/spec-driven-development/` 的仓库）里结果是 local 时，报告最上面写一句警告：工单开在本机，不在私有 tracker。
@@ -93,7 +93,7 @@ impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关�
 **DSGN-I GitHub 适配器。** 用 gh 命令行（2.94 以上，本机 2.101）操作 `github:<owner>/<repo>` 指定的仓库，只写 `github` 时操作当前仓库（PRD-B、ARD-K、ARD-T）。
 查找：`gh issue list --state all --label feature:<f> --json number,title --limit 1000`，按标题精确匹配。
 每个 issue 都加 `feature:<f>` 标签，IMPL 工单再加 `project:<代码仓库>`；标签不存在时先建（ARD-T）。
-每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值；查询只留带本机标签或没有 `host:` 标签的 issue，没有机器名时（`host_label` 是空的，或 Fallback 时没有 `machine.yaml`、文件里没有 `name:`）不加标签也不过滤，并在报告里说明（`host_label` 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
+每个 issue 还带本机的 `host:<机器名>` 标签，查询也按它过滤；机器名从哪里来、过滤留下哪些 issue、没有机器名时怎么办，见 SDD 的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。在这里，没有机器名指 `host_label` 是空的，或 Fallback 时没有 `machine.yaml`、文件里没有 `name:`；遇到时在报告里说明（`host_label` 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 创建：`gh issue create --parent <母工单号> --blocked-by <编号>`，创建时直接带上子工单和依赖关系（DSGN-N）。
 只有旧的自建 GitHub（GHES）不认这些参数时，才退回在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q）。
 gh 没装或没登录时，停下并提示，不自动退回本地。
@@ -125,7 +125,7 @@ JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个
 **DSGN-N 母工单。** 没有地图的 feature 各一张；有地图时不开，工单挂在地图下（spec-driven-development 的 ARD-DC）。标题 `[<f>] feature`，正文只放已存在的 PRD、design、impl-plan 的链接（PRD-J、ARD-O、ARD-R）。
 最先建它，之后每张 IMPL 工单建时都挂在它下面。重跑时按对应表或标题找回它，不重建。
 
-**DSGN-O 认领和交接。** 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（PIPE-H-D 到 PIPE-H-F）和「每个会话都有 feature」（PIPE-H-L），这里不重复（PRD-K、ARD-T）。
+**DSGN-O 认领和交接。** 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（[PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领) 到 [PIPE-H-F](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-f--新的分支或工作目录接手)）和「每个会话都有 feature」（[PIPE-H-L](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)），这里不重复（PRD-K、ARD-T）。
 spec-ticket 提供五个操作：`ticket`（为清楚的小改动开一张工单，PRD-O）、`claim`（认领）、`done`（完成）、`handoff`（写交接）、`resume`（接手）。地图和 brief 由 wayfinder 自己写。
 tracker 是 jira 时五个操作也有写法，没有测过；步骤见 Flow 的「jira：五个操作」（PRD-N、ARD-W）。
 三种 tracker 都守下面几条：
@@ -970,7 +970,7 @@ GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自�
 
 双向同步、把工单状态写回 spec（PRD-F）。
 重新切分工作（纵向切片）；写 spec 文档（spec-ingest、spec-write）；写代码（implement）。
-`docs/features/downstream-delivery/` 已原地改写为新 skill（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M。
+`docs/features/downstream-delivery/` 已原地改写为新 skill（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 [ARD-M](../../../decision-history/skill-factory-decision-history.md#ard-m)。
 
 ## Further Notes
 
@@ -1021,7 +1021,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 ## Reversibility
 
 本 spec、`SKILL.md` 和移除 to-tickets 的那次改动都在 git 里，用 `git revert` 可撤回，to-tickets 可从历史取回。
-本地工单在仓库外的 `~/.coworker/tracker/<f>/issues/`，对应表在被 git 忽略的 `raw/state/`，直接删文件即可。
+本地工单在仓库外的 `~/.coworker/tracker/<f>/issues/`（DSGN-J），对应表在被 git 忽略的 `raw/state/`（DSGN-G），直接删文件即可。
 GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权限，这是最难撤回的一步，所以缺省不发到网上（DSGN-C）。
 
 ## Change Log
@@ -1061,3 +1061,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | — | 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现，to-tickets 已移除，Reversibility 按现状写；DSGN-C、J、O 引用 PRD-D 和新的 PRD-L 到 PRD-R |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | 本地的交接写进 `map.md`（ARD-X） |
+| 0.1.2 | 2026-12-27 | DSGN-C 的读取顺序、DSGN-I 的 `host:` 标签不再抄一遍，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；DSGN-O 的 PIPE-H-D、PIPE-H-F、PIPE-H-L 和 Out of Scope 的 ARD-M 带上链接；Reversibility 的两个路径注明 DSGN-J、DSGN-G（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

@@ -53,7 +53,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>手写字、单张图片、PDF、讲究版面的表格和表单，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>本机至少装好 PaddleOCR 或 EasyOCR 之一；EasyOCR 默认用 GPU（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 LLM 修正由运行 skill 的 agent 自己完成，创建当晚就是这样跑的（b1cdd2d6）。 人力上，用户在 OCR 前确认一次图片数量和顺序（SKILL.md 的 Quality Gates）。</p>
+<p>本机至少装好 PaddleOCR 或 EasyOCR 之一；EasyOCR 默认用 GPU（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 LLM 修正由运行 skill 的 agent 自己完成，创建当晚就是这样跑的（b1cdd2d6）。 人力上，用户在 OCR 前确认一次图片数量和顺序（design 的 <a href="../design/pic-to-txt-design.html">DSGN-C</a>；SKILL.md 的 Quality Gates）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -74,6 +74,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>Resources Needed 里用户确认图片数量和顺序一句注明 design 的 <a class="id-ref" href="../design/pic-to-txt-design.html#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

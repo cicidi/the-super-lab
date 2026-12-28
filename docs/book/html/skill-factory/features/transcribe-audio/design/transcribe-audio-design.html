@@ -200,7 +200,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>调用 OpenAI 的云端转写接口：被否决，用户要求本地显卡（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-D">ARD-D</a>）。 只在 Phase 1 里写死转写命令，不单独做 skill：被否决（<a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-E">ARD-E</a>）。 扩展已有的 youtube-summarize：没有被讨论过；它的第二层退路也用 Whisper 转写，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>没有显卡时会很慢，默认换成准确度较低的 <code>base</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 不能区分说话人，多人对话的稿子需要人工标注。 本 skill 与 youtube-summarize 各写了一套 Whisper 用法，一个用命令行，一个用 Python 的 <code>base</code> 模型。</p>
+<p>没有显卡时会很慢，默认换成准确度较低的 <code>base</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 不能区分说话人，多人对话的稿子需要人工标注。 本 skill 与 youtube-summarize 各写了一套 Whisper 用法，一个用命令行，一个用 Python 的 <code>base</code> 模型（<a class="id-ref" href="#QUES-B">QUES-B</a>；youtube-summarize 的 <a href="../../youtube-summarize/design/youtube-summarize-design.html">DSGN-E</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -344,6 +344,11 @@ flowchart TD
 <td>0.2.3</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.4</td>
+<td>2026-12-27</td>
+<td>Drawbacks 里两套 Whisper 用法一句注明 <a class="id-ref" href="#QUES-B">QUES-B</a> 和 youtube-summarize 的 <a class="id-ref" href="../../youtube-summarize/design/youtube-summarize-design.html#DSGN-E">DSGN-E</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

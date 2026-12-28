@@ -239,7 +239,7 @@ opencode.db 和 Claude 会话记录里，只找到创建它的那次会话，没
 
 ## Out of Scope
 
-单文件小改或少于 3 步的小修、没有独立子任务的任务、没配好两个模型时，都不用本 skill（SKILL.md 的 When NOT to Use）。
+哪些任务不用本 skill，见 PRD 的 [REF-QCH](../prd/multi-model-team-prd.md#ref-qch)；没配好两个模型时也不用（DSGN-A）。
 
 ## Further Notes
 
@@ -304,3 +304,4 @@ SKILL.md 只写了 opencode 的配置方法；它也被装进 Claude Code，但�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.1.3 | 2026-12-27 | Out of Scope：哪些任务不用本 skill 不再抄一遍，改成引用 PRD 的 [REF-QCH](../prd/multi-model-team-prd.md#ref-qch) 和 DSGN-A（SDD 的 ARD-EF） |

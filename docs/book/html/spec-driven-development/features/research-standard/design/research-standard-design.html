@@ -178,7 +178,7 @@
 <p>非软件题目不一定是研究类。最后要去执行一件事的题目，例如盖 shed、订行程、买手机，仍然用软件的五个名字；parent 用来打分的 iPhone 购买案例也保持不变。</p>
 <a id="dsgn-b--文档类型目录文件名行数上限"></a><h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 文档类型、目录、文件名、行数上限</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-B">PRD-B</a>。</p>
-<p>目录和文件名的规则和 document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a> 一样，只是类型名不同：</p>
+<p>目录和文件名的规则和 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 一样，只是类型名不同：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
 <th>目录</th>
@@ -223,7 +223,7 @@
 </tr>
 </tbody></table></div>
 <p>evidence 是辅助文件，没有自己的 <code>type</code>。它放在 judgment-log 目录里，文件名是 <code>evidence-&lt;主题&gt;.md</code>，例如 <code>judgment-log/evidence-earnings.md</code>。按 document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>，辅助文件的行数上限和所在目录的类型相同，所以 evidence 也不设上限，太长时按主题拆成几个文件。</p>
-<p><code>raw/</code> 目录的规则不变：原始资料、草稿、整篇下载的文章都放在 <code>raw/</code>，不提交。</p>
+<p><code>raw/</code> 目录的规则不变（document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>）：原始资料、草稿、整篇下载的文章都放在 <code>raw/</code>，不提交。</p>
 <a id="dsgn-c--和软件文档的对应关系"></a><h4 id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 和软件文档的对应关系</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>；<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>。</p>
 <p>本篇没有写到的规则，按下表找到对应的软件类型，执行 document-standard 里那个类型的规则。例如 judgment-log 的删除线规则，就按 decision-history 的规则执行。</p>
@@ -269,15 +269,15 @@
 <th>研究类题目怎么做</th>
 </tr></thead><tbody>
 <tr>
-<td>parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>：默认不自动往 decision-history 加条目，拿不准就问人</td>
+<td>parent design 的 <a href="../../../design/spec-driven-development-design.html#dsgn-b">DSGN-B</a>：AI 补写 spec 时要不要自己往 decision-history 加条目</td>
 <td>改为 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 的「确认」一项：AI 提出的判断可以先记成 <code>KJ-*</code>，但要标 <code>待确认</code>（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）</td>
 </tr>
 <tr>
-<td>pipeline design 的 PIPE-E-B：PRD 写清限制、偏好、时间、资源、工具五项</td>
+<td>pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">PIPE-E-B</a>：PRD 要写清的五项</td>
 <td>照样适用于 proposal</td>
 </tr>
 <tr>
-<td>pipeline design：test-plan 和 impl-plan 同时开始写</td>
+<td>pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-f--downstream下游">PIPE-F</a>：test-plan 和 impl-plan 同时开始写</td>
 <td>写下预测时，同时写 monitoring-plan 的监测项和 verification 的 Verification Schedule；Verification Log 到期后才写</td>
 </tr>
 <tr>
@@ -295,7 +295,7 @@
 </tbody></table></div>
 <a id="dsgn-d--每种文档的必需章节"></a><h4 id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 每种文档的必需章节</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>。</p>
-<p>必需章节的标题用下表的英文原文，不翻译、不编号、不能删（<span class="lvl lvl--must">MUST</span>）。某一节不适用时，保留标题，用一句话说明原因。每篇最后一节是 Change Log。</p>
+<p>每种文档的必需章节见下表。标题的写法、某一节不适用时怎么办、Change Log 放在哪里，都按 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>（<span class="lvl lvl--must">MUST</span>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
 <th>必需章节</th>
@@ -324,8 +324,8 @@
 <p>各章节写什么：</p>
 <ul>
 <li><strong>proposal。</strong> Overview 写研究什么、为什么研究。Research Questions 用表格列出研究问题，每个问题一个 <code>RQ-*</code> 编号。Goals and Success Metrics 写研究要做到什么程度才算完成。Constraints 写研究必须遵守的约束，例如「不给买卖建议」。Out of Scope 写明哪些问题不研究。</li>
-<li><strong>synthesis。</strong> Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 PIPE-L 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 <code>KJ-*</code>，用 <code>SYN-*</code> 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 <code>RQ-*</code>；每个 <code>RQ-*</code> 至少在 Conclusions 里出现一次（<span class="lvl lvl--must">MUST</span>），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 <code>RQ-*</code>。Limitations 主动写出结论在什么情况下不成立。</li>
-<li><strong>judgment-log。</strong> Judgment Log 是一张表，列是 <code>ID | Date | Judgment</code>，最新的在最上面。Evidence Appendix 给每条 <code>KJ-*</code> 写六项：依据（链到 <code>EV-*</code>）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 <code>- 依据：</code>、<code>- 确认：</code>。被推翻的判断按 decision-history 的规则划掉并链到新判断。</li>
+<li><strong>synthesis。</strong> Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-l--子问题归属和证据">PIPE-L</a> 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 <code>KJ-*</code>，用 <code>SYN-*</code> 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 <code>RQ-*</code>；每个 <code>RQ-*</code> 至少在 Conclusions 里出现一次（<span class="lvl lvl--must">MUST</span>），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 <code>RQ-*</code>。Limitations 主动写出结论在什么情况下不成立。</li>
+<li><strong>judgment-log。</strong> Judgment Log 是一张表，列是 <code>ID | Date | Judgment</code>，最新的在最上面。Evidence Appendix 给每条 <code>KJ-*</code> 写六项：依据（链到 <code>EV-*</code>）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 <code>- 依据：</code>、<code>- 确认：</code>。被推翻的判断按 decision-history 的规则（document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-j--decision-history-怎么写">DSGN-J</a>）划掉并链到新判断。</li>
 <li><strong>monitoring-plan。</strong> Schedule 是一张按日期排序的总表。每个 <code>## MON-*</code> 小节写三行：<code>**触发：**</code> 写日期或事件，<code>**关联：**</code> 写对应的 <code>KJ-*</code>，<code>**完成标准：**</code> 写做完是什么样子。监测项和预测无关时，<code>**关联：**</code> 写「无」；盯的是 sub-feature 的预测时，写法见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>。<code>MON-*</code> 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。</li>
 <li><strong>verification。</strong> Verification Schedule 列出什么时候验证哪一条。Verification Log 记录验证结果，每条一个 <code>VER-*</code>。Follow-up 写验证之后改了哪条判断、synthesis 的哪一节。</li>
 </ul>
@@ -335,7 +335,7 @@
 <p>判错条件里提到的日期不能晚于到期日。「需求偏软」「监管压力明显加大」这类到时候还要靠人判断的说法不算，要换成能查到的事实，例如「11 月底的收盘价低于 9 月底」「监管机构正式发出传票」。</p>
 <a id="dsgn-e--编号规则"></a><h4 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 编号规则</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>。</p>
-<p>研究类文档用下面的编号前缀。编号的其他规则和 document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a> 一样：用字母，不用数字；写下以后不再改，也不给别的条目用；同一个 feature 的同一种文档里不重复。</p>
+<p>研究类文档用下面的编号前缀。编号的其他规则和 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-f--编号以及怎么改已有正文">DSGN-F</a> 一样。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>前缀</th>
 <th>用在哪里</th>
@@ -427,7 +427,7 @@
 <p>spec 网站的证据页在证据表最后加一列「引用它的判断」，由 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 建站时从每条 <code>KJ-*</code> 的「依据」算出来，每个编号都链到那条判断；没有判断引用时写「—」。</p>
 <p>「依据」写范围时（例如「EV-C 到 EV-F」），中间的每条证据都算被引用，两头都要写完整编号。划掉的证据照样列出引用它的判断；已经划掉的判断也列出，后面注明「已被取代」。markdown 原文不改。</p>
 <p><strong>证据错了怎么改（<span class="lvl lvl--must">MUST</span>，<a class="id-ref" href="../prd/research-standard-prd.html#PRD-J">PRD-J</a>，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）。</strong> 发现一条证据和原文不一致时，不改写它的摘要。用删除线把这一行的摘要划掉，在同一格写「已被 <code>EV-*</code> 取代」，再加一行新证据。错别字和失效的网址可以直接改。</p>
-<p>evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用删除线；其他文档仍按 document-standard 的规定不用。划掉的证据不能再写进还有效（没被划掉）的判断的「依据」。</p>
+<p>evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用删除线；其他文档仍按 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>「改已有正文」不用。划掉的证据不能再写进还有效（没被划掉）的判断的「依据」。</p>
 <a id="dsgn-g--一条预测从写下到验证"></a><h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 一条预测从写下到验证</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>。</p>
 <p>一条预测只写在一个地方：judgment-log 里的一条 <code>KJ-*</code>。其他文档都链到它，不重复写预测内容。到期日以这条 <code>KJ-*</code> 为准；monitoring-plan 和 verification 里的日期只是方便查找的索引。</p>
@@ -693,6 +693,11 @@
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>未决问题表改用英文表头和取值（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>）</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a> 里照抄别处规则的句子改成引用 document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a>、<a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>，pipeline 的 PIPE-E-B、PIPE-F、PIPE-L 和 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

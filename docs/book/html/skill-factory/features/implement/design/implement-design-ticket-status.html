@@ -47,19 +47,19 @@
 </tr>
 <tr>
 <td>用的是哪个 tracker</td>
-<td>入口文件 Flow 一节的「用的是哪个 tracker」。规则归 <a href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket design</a> 的 <a class="id-ref" href="implement-design.html#DSGN-C">DSGN-C</a> 管：先问命令 <code>coworker tracker resolve</code>，它答不了的时候才读 <code>tracker:</code> 一行</td>
+<td>入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 <code>coworker tracker resolve</code>；它答不了时读哪里，规则在 SDD pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>，spec-ticket 照着做的那一条是它 design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-C</a></td>
 </tr>
 <tr>
 <td>认领、完成、交接、接手在 tracker 里各写下什么</td>
-<td>spec-ticket design 的 <a class="id-ref" href="../../spec-ticket/design/spec-ticket-design.html#DSGN-O">DSGN-O</a>，和它 Flow 一节的 claim、done、handoff、resume 四张图。格式定在 SDD pipeline design 的分篇 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a>（PIPE-H-D 到 PIPE-H-F）</td>
+<td>spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-O</a>，和它 Flow 一节的 claim、done、handoff、resume 四张图。格式定在 SDD pipeline design 的分篇 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a>（PIPE-H-D 到 PIPE-H-F）</td>
 </tr>
 <tr>
 <td>tracker 是本机文件时，文件在哪里、状态怎么写</td>
-<td>spec-ticket design 的 <a class="id-ref" href="../../spec-ticket/design/spec-ticket-design.html#DSGN-J">DSGN-J</a>，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下，<code>&lt;f&gt;</code> 是 feature 的名字</td>
+<td>spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-J</a>，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下，<code>&lt;f&gt;</code> 是 feature 的名字</td>
 </tr>
 <tr>
 <td>GitHub 上的 issue 为什么分机器</td>
-<td>分篇「tracker 和交接」的 PIPE-H-B：每个 issue 带一个本机的 <code>host:</code> 标签</td>
+<td>分篇「tracker 和交接」的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>：每个 issue 带一个本机的 <code>host:</code> 标签</td>
 </tr>
 <tr>
 <td>tracker 是 Jira 时怎么办</td>
@@ -100,7 +100,7 @@
 <li>一张做完了却没有标成完成的工单，会被下一个会话再做一遍，所以做完以后两处都要记。</li>
 <li>两份记录对不上时，先查 commit 和测试，再把两边都改对（入口文件 Flow 一节的「工单和标记对不上时」）。</li>
 </ul>
-<p>两份记录还有一个差别：ticket 的状态是分机器的。 GitHub 上，spec-ticket 只读带本机 <code>host:</code> 标签的 issue 和没有这个标签的旧 issue（PIPE-H-B）；本机文件的 tracker 只在这一台机器上。 进度标记提交并推送以后，每台机器都看得到。 所以换一台机器接着做的时候，能依靠的是进度标记，不是 ticket 的状态。这一句是本篇的推断，SKILL.md 没有写。</p>
+<p>两份记录还有一个差别：ticket 的状态是分机器的。 GitHub 上，spec-ticket 按本机的 <code>host:</code> 标签挑 issue 来读（<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>）；本机文件的 tracker 只在这一台机器上。 进度标记提交并推送以后，每台机器都看得到。 所以换一台机器接着做的时候，能依靠的是进度标记，不是 ticket 的状态。这一句是本篇的推断，SKILL.md 没有写。</p>
 <a id="dsgn-j-c--哪些规则有程序把关"></a><h3 id="DSGN-J-C"><a id="dsgn-j-c"></a><a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a> — 哪些规则有程序把关</h3>
 <p>「程序」指有脚本或测试自动检查；「只靠 agent」指规则只写在 SKILL.md 里，agent 不照做也没有东西拦住它。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -121,7 +121,7 @@
 <tr>
 <td>不开工别的会话占着的工单</td>
 <td>只靠 agent。spec-ticket 的 <code>claim</code> 是写给 agent 的几步：读 issue，看 <code>claimed</code> 标签和评论，写一条评论，再读一遍。它不是一个会自己拦人的程序</td>
-<td><a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 claim 一节；PIPE-H-D</td>
+<td><a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 claim 一节；分篇「tracker 和交接」的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领">PIPE-H-D</a></td>
 </tr>
 <tr>
 <td>做完以后把工单标成完成</td>
@@ -144,7 +144,7 @@
 <td>SDD test-plan 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a>；2026-12-25 运行这个文件，4 个测试全部通过</td>
 </tr>
 </tbody></table></div>
-<p>标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a class="id-ref" href="implement-design.html#QUES-E">QUES-E</a>。</p>
+<p>标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 TST-AF，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a href="implement-design.html">QUES-E</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -170,6 +170,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>找 tracker 的顺序、按 <code>host:</code> 标签读 issue 不再抄，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；<a class="id-ref" href="implement-design.html#DSGN-C">DSGN-C</a>、<a class="id-ref" href="../../../design/skill-factory-design-why-and-anatomy.html#DSGN-O">DSGN-O</a>、<a class="id-ref" href="implement-design.html#DSGN-J">DSGN-J</a>、PIPE-H-D、<a class="id-ref" href="implement-design.html#QUES-E">QUES-E</a> 带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

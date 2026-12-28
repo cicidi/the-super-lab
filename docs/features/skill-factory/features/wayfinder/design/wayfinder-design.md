@@ -46,7 +46,7 @@ SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就
 打开的 brief 不列在地图上，靠查询找。给人看的地方都用 issue 标题称呼，不用裸编号。
 
 **DSGN-C brief。** 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（PRD-B）。
-claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加 `claimed` 标签并评论 `claimed-by:`（spec-driven-development 的 ARD-CT）。
+claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加标签并写评论，写法见 SDD pipeline design 的 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领)（spec-driven-development 的 ARD-CT）。
 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。
 工单也挂在地图下（spec-driven-development 的 ARD-DC），所以只有带 `wayfinder:<类型>` 标签的子 issue 才算 brief。
 本地文件里，工单和 brief 也在同一个文件夹，按文件名区分。交接可能比地图先写进 `map.md`，建地图时正文写在交接前面，交接都留着。
@@ -62,7 +62,7 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。
 
 **DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
-prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 `coworker tracker resolve` 给的那个。
+prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 `coworker tracker resolve` 给的那个（SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)）。
 首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
 点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
 选择记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；有这一行就不再问（agent 定，原 QUES-C）。
@@ -972,3 +972,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 已补导到 `skills/gril
 | 0.3.0 | 2026-12-27 | DSGN-D、G、H 和 Flow：调研结论要和人讨论、按标签认类型、用真实 id 引用、结论写在指定标题下（ARD-N） |
 | 0.3.1 | 2026-12-27 | DSGN-D 和 Flow：查资料的是通用的子 agent，由它加载 research（ARD-O） |
 | 0.3.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.3.3 | 2026-12-27 | DSGN-C：SDD 里认领的写法不再抄，改成引用 SDD 的 PIPE-H-D；DSGN-F：SDD 仓库用哪个 tracker 注明出处 PIPE-H-A（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

@@ -36,7 +36,7 @@ tracker 指记录待办事项的地方；本仓库用 GitHub 的 issue，也就�
 | [wayfinder design](../features/wayfinder/design/wayfinder-design.md) 的 DSGN-D、DSGN-F、DSGN-G、DSGN-H | brief 的四种类型，四个可以替换的接口，wayfinder 的两种调用方式。brief 是 wayfinder 用来记一个待定问题的 issue，见 DSGN-BK |
 | [research design](../features/research/design/research-design.md) 的 DSGN-I、DSGN-K、DSGN-O | research 怎么判断用哪种方法，怎么被别的 skill 调用，没有人在场时怎么做 |
 | [skill catalog](skill-factory-design-skill-catalog.md) 的 DSGN-AH | 规划这一侧谁调用谁。2026-12-25 对照 skill 文件核对过，这一条写的调用关系都还成立 |
-| [namespace 分篇](skill-factory-design-namespace.md) 的 DSGN-BE、DSGN-BG | skill 分成哪三个包，skill 之间怎么互相称呼 |
+| [namespace 分篇](skill-factory-design-namespace.md) 的 DSGN-BE、DSGN-BG | skill 分成哪几个包，skill 之间怎么互相称呼 |
 | [SDD pipeline design](../../spec-driven-development/features/pipeline/design/pipeline-design.md) 的 PIPE-G | 写 spec 的四个阶段（Create、Map、Converge、Downstream）各推荐哪个 skill |
 | [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 的 PIPE-H-A 到 PIPE-H-F | tracker 放在哪里，issue 带什么标签，怎么认领，怎么交接 |
 | 本 feature 的 [ARD-M](../decision-history/skill-factory-decision-history.md#ard-m) 末尾的表 | 两条链跟着做的决定，各记在哪个 feature 的哪一条 |
@@ -60,7 +60,7 @@ grilling 和 grill-with-docs 两个 skill 已经不存在。它们在 2026-12-12
 wayfinder 的一种 brief 仍然叫 grilling，这只是类型的名字，不是一个 skill（wayfinder design 的 DSGN-D）。
 
 包（plugin）是 Claude Code 安装 skill 的单位。Claude Code 把包名加在 skill 名字前面，例如 `/the-super-lab:research` 和 `/mattpocock-skills:wayfinder`；不带前缀的名字也能用。
-源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节；[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)）。
+源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（namespace 分篇的 [DSGN-BD](skill-factory-design-namespace.md)、DSGN-BF 和 DSGN-BG；`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节；[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)）。
 源目录分成 `skills/` 和 `import-skills/`，是 [ARD-G](../decision-history/skill-factory-decision-history.md#ard-g) 定的。
 `the-super-lab` 和 `mattpocock-skills` 两个包互相调用，所以一起安装（namespace 分篇的 DSGN-BG）。
 一个包里的 skill 不能用路径读另一个包里的文件。所以 wayfinder 提到 SDD 的规则时，写的是那份文件在 the-super-lab 仓库里的位置（`import-skills/wayfinder/SKILL.md` 的 SDD progress record 一节）。
@@ -106,7 +106,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 用户在请求里说了这是个人课题，或者项目的 `CLAUDE.local.md` 明文写着这个项目是个人项目，才算个人课题；文件标题里有 Personal Working Context 这样的字样不算。其余都按工作课题处理，research 不为这件事问用户（`skills/research/SOURCES.md` 的 The academic-research-skills plugin 一节；[SDD 的 ARD-CV](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cv)）。
 
 domain-modeling 和 prototype 也可以由用户直接叫名字来用，做的事和 DSGN-BK 的第 2 步、第 5 步一样。
-SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的可选工具，把 research 的访谈方法列为 Map 阶段可以替换的访谈辅助工具的例子。
+research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design 的 [PIPE-G](../../spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-g--每个阶段推荐的-skill)。
 
 ### DSGN-BM — 人在哪里做决定
 
@@ -129,11 +129,11 @@ SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的�
 SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库。在这样的仓库里，wayfinder 还要遵守下面几条。
 这些规则以 [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 为准，这里只写它们怎么改变这条链上的交接。
 
-- 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `coworker tracker resolve`，它输出一个 JSON 对象。这条命令用不了时，才去读 `tracker:` 一行：先读项目的 `CLAUDE.local.md`，再读 `~/.claude/CLAUDE.md`。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
-- wayfinder 建的每个地图和 brief 都带 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`。每次查询先按 `feature:<f>` 过滤，再从结果里留下两种 issue：带本机 host 标签的，和完全没有 `host:` 标签的。后一种是有 host 标签以前建的。所以每台机器各有自己的地图。
-- 只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）：它已经有母工单（标题为 `[<f>] feature` 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。
+- 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `coworker tracker resolve`，它输出一个 JSON 对象。这条命令用不了时到哪里找，见分篇的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
+- wayfinder 建的每个地图和 brief 都带 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`，查询时也按这两个标签过滤，怎么过滤见分篇的 [PIPE-H-B](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。所以每台机器各有自己的地图。
+- 只有工作里还有待定的决策时才建地图；事情清楚的小改动怎么办、feature 已经有母工单（标题为 `[<f>] feature` 的总工单）时怎么办，见分篇的 [PIPE-H-C](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）。
 - 认领一个 brief 用 spec-ticket 的 `claim` 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 `handoff` 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 `resume`。spec-ticket 在[后一半的链](skill-factory-design-chain-delivery.md)上。
-- 离线和测试时用本地 tracker：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.coworker/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
+- 离线和测试时用本地 tracker（分篇的 PIPE-H-A）：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.coworker/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
 
 出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 `49686d9`（2026-12-16），第 3、4 条来自提交 `4d23576`（2026-12-07）和 `024e8b6`（2026-12-14）。对应的决定是 [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DC](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dc)。提交 `49686d9` 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 ARD-CT 末尾的「后来的修改」里。
 这些规则有静态测试：`skills/spec-organize/tests/test_tst_aa_wayfinder.py` 和 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 wayfinder、spec-ticket、implement 三个 `SKILL.md` 里写着这些话。2026-12-25 在提交 `660a6b1` 上运行，前者 6 个、后者 4 个测试全部通过。
@@ -153,3 +153,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | DSGN-BN 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致 |
+| 0.1.3 | 2026-12-27 | DSGN-BJ 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BL 的阶段工具引用 SDD 的 PIPE-G，DSGN-BN 的四条引用 PIPE-H-A、PIPE-H-B、PIPE-H-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

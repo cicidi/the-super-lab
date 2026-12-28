@@ -30,18 +30,18 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | 测什么、怎样算通过、两个分数、评测用的文件、`eval.yaml` 的键 | [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) | 每个工具的运行约定：输入、需要什么、输出、退出码、结果写到哪里 |
 | 做出这些工具的任务 | [SDD 的 impl-plan](../../../impl-plan/spec-driven-development-impl-plan.md) | 现在验证每一块用的命令，以及为发现的缺口列的任务 |
 | 测试和工具放在哪 | SDD design 的 [DSGN-D](../../../design/spec-driven-development-design.md#dsgn-d) | 不补 |
-| 改 spec 的提交要带的两行 | SDD：pipeline design 的 PIPE-A-D，ARD-CQ、ARD-CT、ARD-DE | 钩子怎么调用工具，工具的输出和退出码（闸门分篇的 DSGN-S） |
-| 判分用哪个模型、怎么调用、投票规则、Claude 的核对 | SDD：ARD-DG、ARD-CJ | 调用了什么、语料、新鲜度、push 前的刷新（评测分篇的 DSGN-M，闸门分篇的 DSGN-T） |
-| 功能开关 `judge-strict` 和 `gold-eval-repair` | SDD：ARD-DF | 只写它们改了哪个工具的行为（评测分篇的 DSGN-K、DSGN-M） |
-| 生成和发布 spec 网站：`build_sdd_site.py`、`build_sdd_reader.py`、`build_version.py`、`validate_sdd_reader.py`、`check_site_reachable.py`、`spec-site.yml` | SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），ARD-DA、ARD-CN | 只写机械闸门和网站 workflow 调用了它们（闸门分篇的 DSGN-R、DSGN-V） |
-| 给 skill 盖版本戳：`build_spec_skills.py`、`verify_sdd_skills_map.py` | SDD：ARD-CK | 只写机械闸门调用它们的只读模式 |
+| 改 spec 的提交要带的两行 | SDD：pipeline design 的 [PIPE-A-D](../../pipeline/design/pipeline-design.md)，[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)、[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de) | 钩子怎么调用工具，工具的输出和退出码（闸门分篇的 DSGN-S） |
+| 判分用哪个模型、怎么调用、投票规则、Claude 的核对 | SDD：[ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)、[ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj) | 调用了什么、语料、新鲜度、push 前的刷新（评测分篇的 DSGN-M，闸门分篇的 DSGN-T） |
+| 功能开关 `judge-strict` 和 `gold-eval-repair` | SDD：[ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) | 只写它们改了哪个工具的行为（评测分篇的 DSGN-K、DSGN-M） |
+| 生成和发布 spec 网站：`build_sdd_site.py`、`build_sdd_reader.py`、`build_version.py`、`validate_sdd_reader.py`、`check_site_reachable.py`、`spec-site.yml` | SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），[ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)、[ARD-CN](../../../decision-history/spec-driven-development-decision-history.md#ard-cn) | 只写机械闸门和网站 workflow 调用了它们（闸门分篇的 DSGN-R、DSGN-V） |
+| 给 skill 盖版本戳：`build_spec_skills.py`、`verify_sdd_skills_map.py` | SDD：[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck) | 只写机械闸门调用它们的只读模式 |
 | 清理旧 spec 文件的脚本和它的测试 `test_spec_cleanup.py` | SDD 的子 feature spec-cleanup | 不补；这个测试文件只是放在同一个目录里 |
-| skill 文件的格式规则 | skill-factory 和它的子 feature skill-builder（ARD-K 到 ARD-N；skill-factory 的 ARD-I、ARD-J） | `check_skills.py` 的运行约定（闸门分篇的 DSGN-W） |
+| skill 文件的格式规则 | skill-factory 和它的子 feature skill-builder（[ARD-K](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k) 到 [ARD-N](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)；skill-factory 的 [ARD-I](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-i)、[ARD-J](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)） | `check_skills.py` 的运行约定（闸门分篇的 DSGN-W） |
 | auto-tdd 这个 skill | skill-factory 的子 feature [auto-tdd](../../../../skill-factory/features/auto-tdd/design/auto-tdd-design.md) | 不补 |
 | bug 这个 skill | skill-factory 的子 feature [bug](../../../../skill-factory/features/bug/design/bug-design.md) | 不补 |
 | spec-review 这个 skill | skill-factory 的子 feature [spec-review](../../../../skill-factory/features/spec-review/design/spec-review-design.md) | 它的机械测试案例（spec 检查分篇的 DSGN-H），和提交上的审查记录（闸门分篇的 DSGN-S） |
 | `tools/check_spec_ticket_fixture.py` | skill-factory 的子 feature [spec-ticket](../../../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) | 不补 |
-| 评测里用的 mock 工具服务器 | SDD 的 test-plan 的 TST-Q | 不补 |
+| 评测里用的 mock 工具服务器 | SDD 的 test-plan 的 [TST-Q](../../../test-plan/spec-driven-development-test-plan.md#tst-q--mock-mcp-的调用记录) | 不补 |
 
 auto-tdd、bug 和 spec-review 三个 skill 的需求原来也写在 PRD 入口里，2026-12-26 删掉了，因为它们自己的 spec 已经写着（SDD 的 ARD-DL）。
 PRD-B（改 spec 的提交带审查记录）的规则由 SDD 规定，本 feature 贡献的是上表里 spec-review 一行点到的那两个机制。
@@ -68,7 +68,7 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 3 个是间接需要：`score_run.py` 导入 `score_eval`；`run_gold_eval.py` 在第一次模型调用之后导入 `score_run`；`tst_a_registry_stats.py` 会启动扫描器。
 测试需要 pytest（Python 的测试运行器）。
 调用模型都经过 `tools/claude_cli.py` 去启动 `claude` 命令行，不依赖任何厂商的库（SDD 的 ARD-DG）。
-工具自己不读 API 密钥，只把运行时的环境变量原样交给命令行；命令行用哪个凭据是 UNKNOWN，见评测分篇的 DSGN-Q。
+工具自己不读 API 密钥，只把运行时的环境变量原样交给命令行；命令行用哪个凭据是 UNKNOWN，见评测分篇的 [DSGN-Q](spec-checks-design-evaluation.md#dsgn-q--每一处调用模型的地方)。
 
 大多数工具只读。会写文件的名单很短，下表是全部；PRD-M 说的「名单」就是它。
 
@@ -121,7 +121,7 @@ PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。
 
 ## Drawbacks
 
-- 每次改了 SDD 的文档、skill 正文、检查模块或列在索引里的工具，pre-push 钩子都要做 10 次模型调用（按钩子的注释，每次大约 75 万个字符），还会加一个不是作者写的提交。
+- 每次改了判分语料里的文件（哪些文件，见评测分篇的 [DSGN-M](spec-checks-design-evaluation.md#dsgn-m--判分脚本)），pre-push 钩子都要做 10 次模型调用，还会加一个不是作者写的提交（闸门分篇的 [DSGN-T](spec-checks-design-gates.md#dsgn-t--pre-push-钩子)）。
 - 结论的指纹盖住整个文件。检查模块里改一句注释，和改一条规则一样会让结论过期。
 - 写文档的和判分的是同一家的模型，换一家模型来复核的好处没有了（SDD 的 ARD-DG 在「代价」里写的）。
 - 钩子要每个克隆自己打开。从没运行过那条设置命令的克隆，提交和 push 都没有闸门。
@@ -163,3 +163,4 @@ PRD 入口有两个以数字结尾的编号：PRD-F4 和 PRD-N1。
 | 0.5.1 | 2026-12-26 | 机械闸门跑全部测试、看 MUST 结论以后，改掉两处过时的话 |
 | 0.5.2 | 2026-12-26 | 会写文件的工具和需要 PyYAML 的工具各加上 `run_judged_cases.py` |
 | 0.5.3 | 2026-12-26 | 绕过闸门那一条：CI 不过就不能合并（ARD-F） |
+| 0.5.4 | 2026-12-27 | Drawbacks 第一条不再写出语料的文件和每次调用的字数，改为引用评测分篇的 DSGN-M 和闸门分篇的 DSGN-T；DSGN-X 的表和 Implementation Decisions 里代替规则的编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

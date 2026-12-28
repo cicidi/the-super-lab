@@ -11,12 +11,16 @@ last_verified: 2026-12-26
 
 本篇说明 `spec-publish` 这个 skill 现在怎么工作。它是事后补写的 spec，写的是代码今天的行为。
 需求见 [PRD](../prd/spec-publish-prd.md)，决策见 [decision-history](../decision-history/spec-publish-decision-history.md)。
+
+<a id="ref-vxs"></a>
+
 写本篇时（2026-12-25），源文件都按 commit `98ae80f` 核对：`skills/spec-publish/SKILL.md`（下称 SKILL.md，在 commit `98ae80f` 是 81 行）、`skills/spec-publish/spec_publish.py`（下称旧脚本，182 行）和 `tests/test_spec_publish.py`（下称测试）。
 下文写 `SKILL.md:行号`、`spec_publish.py:行号` 和 `test_spec_publish.py:行号` 时，行号都按 commit `98ae80f`。
 加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 `Spec:` 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行。
 SKILL.md 由 commit `545f6f8`（2026-12-06）加入，2026-12-13 改过三次：`3da0c77` 加了 linked worktree 一段，`e36934e` 把部署目标改成 `localhost:8099/specs/`，合并提交 `4f0a8ea` 把两处合在一起。
 加入本篇的这次改动再给它加上 `Spec:` 一行，指向本篇。
 旧脚本和测试自 `545f6f8` 以来没有改过，2026-12-25 按 [ARD-D](../decision-history/spec-publish-decision-history.md#ard-d) 删除；下文引用它们的行号时，指 commit `98ae80f` 里的文件。
+
 本篇没有运行 SKILL.md 的五步，也没有运行旧脚本的主流程；2026-12-25 只跑了测试和 `tools/check_skills.py`。
 SKILL.md 第 3 步用的链接脚本（现在是模块 `coworker.dashboard.link_specs`，2026-12-25 以前是 `web/link_specs.py`） 属于 walter-worker 项目，不在本仓库；2026-12-25 回答 QUES-A 时读过它（walter-worker commit `9261347`）。
 源文件没有说的事写 UNKNOWN，并写明要去问什么；标"推断"的句子是写本篇的 agent 的结论，没有实测。
@@ -49,8 +53,8 @@ agent 先确认主检出和页面是最新的，再运行 walter-worker 的链�
 skill 的目录里只有一个被 git 跟踪的文件：SKILL.md（旧脚本已按 ARD-D 删除）。
 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。
 五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、plugin 里的 `build_sdd_site.py`（第二步）、`coworker.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
-链接脚本的路径写在 SKILL.md 里：先用 dashboard 运行所在的那个 walter-worker 克隆，它不存在时用 dashboard 安装来源的 walter-worker 检出（SKILL.md:54-61）。
-部署目标由 SDD 的 ARD-DA 决定，本 skill 只照着做。
+链接脚本从哪里来、用哪个 Python 运行，见 DSGN-G。
+部署目标由 SDD 的 [ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da) 决定，本 skill 只照着做。
 
 ## Design
 
@@ -65,7 +69,7 @@ GitHub Pages 是 GitHub 提供的静态网站托管，workflow 指 GitHub Action
 **DSGN-B 地址和归属。** 列表页是 `http://localhost:8099/specs/`，它列出每个项目；项目页是 `http://localhost:8099/specs/<project>/`（SKILL.md:24-25；PRD-A）。
 这个网站和 coworker dashboard 是同一个（SKILL.md:23-24；PRD-C）。
 网站链接到每个项目自己的 `docs/book/html`，不复制任何文件（SKILL.md:26-27；PRD-B）。
-skill 不为 spec 站点另起服务器（SKILL.md:74）。
+skill 不为 spec 站点另起服务器（SKILL.md:74；DSGN-I）。
 链接是 walter-worker 的 `web/specs/<项目>`，一个指向那个目录的符号链接（QUES-A）。
 
 **DSGN-C agent 的五步。** 这五步写在 SKILL.md 的 Process 一节（SKILL.md:41-67），按顺序执行。
@@ -304,7 +308,7 @@ skill 怎么安装到本机、整个 skill 工厂怎么组织，见 [parent desi
 
 ## Alternatives Considered
 
-继续用 GitHub Pages，或者继续用 8098 端口上单独的主页：都被否决，理由在 SDD 的 ARD-DA，本篇不重复。
+继续用 GitHub Pages，或者继续用 8098 端口上单独的主页：都被否决，理由在 SDD 的 [ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)，本篇不重复。
 把 spec 放到 8099、让 coworker dashboard 换端口：2026-12-06 提问记录里的一个选项，用户没有选（会话 27f2734d）。
 把 spec 挂在 dashboard 的 `/specs/` 路径下：2026-12-06 提问记录里的另一个选项，当时的说明是要改 walter-worker 的代码，用户没有选；2026-12-13 SDD 的 ARD-DA 改成了这个做法。
 每个 worktree 都列出来：用户没有选，选了只列主检出（ARD-B）。
@@ -370,3 +374,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | — | 2026-12-26 | DSGN-E 和 Flow：建站脚本用 plugin 里的那一份，有 `docs/features/` 的仓库都能重建（SDD 的 ARD-DU） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-E 和 Flow：新 5 秒以上才算过期；DSGN-G：用 `~/.coworker/bin/python` |
+| 0.1.2 | 2026-12-27 | 开头讲源文件和行号的一段加上 `REF` 锚点，供 PRD 引用；Implementation Decisions 里链接脚本的路径不再抄一遍，改成引用 DSGN-G；两处 SDD 的 ARD-DA 带上链接；DSGN-B 的「不另起服务器」注明 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

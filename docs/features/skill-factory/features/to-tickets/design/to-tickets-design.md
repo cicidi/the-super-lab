@@ -32,7 +32,7 @@ spec 定下之后，下游实现需要一组大小合适、能逐张完成的工
 
 `skills/to-tickets/` 下只有一个 SKILL.md，没有脚本或其他文件；整个 skill 就是给 agent 读的说明。
 frontmatter 保留了原作者的 MIT 许可（`license: MIT`），`compatibility` 写的是 claude-code 和 opencode。
-发布前必须经用户认可拆法，这是全程唯一的提问点（SKILL.md Process 第 4 步）。
+发布前必须经用户认可拆法，这是全程唯一的提问点（DSGN-F；SKILL.md Process 第 4 步）。
 
 ## Design
 
@@ -83,13 +83,13 @@ downstream-delivery 的 test-plan 列了 TST-C：to-tickets 产出工单大小�
 
 ## Out of Scope
 
-不做决策（那是 wayfinder 的事）；不写 spec（to-spec）；不写代码（auto-tdd）；不关闭或修改父 issue。
+不做决策（那是 wayfinder 的事）；不写 spec（to-spec）；不写代码（auto-tdd）；不关闭或修改父 issue（DSGN-G）。
 
 ## Further Notes
 
 需求见 [PRD](../prd/to-tickets-prd.md)，决策见 [decision-history](../decision-history/to-tickets-decision-history.md)。
 downstream-delivery 的 PRD-F2 说 to-tickets 把 impl-plan 拆成工单（commit 65c2634）；SKILL.md 的输入是计划、spec 或对话，没有专门提 impl-plan。
-导入前用户问过工单大小一般怎么定（d8d2da7f，17:05）；当时的回答没有保留。SKILL.md 的标准是放得进一个新的上下文窗口。
+导入前用户问过工单大小一般怎么定（d8d2da7f，17:05）；当时的回答没有保留。SKILL.md 的标准是放得进一个新的上下文窗口（DSGN-C）。
 
 ## Alternatives Considered
 
@@ -140,3 +140,4 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 | — | 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-H）。这是 agent 的选择，不是用户逐条定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-27 | Implementation Decisions、Out of Scope、Further Notes 里各有一句重述规则的话，注明出处 DSGN-F、DSGN-G、DSGN-C（SDD 的 ARD-EF） |

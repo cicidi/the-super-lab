@@ -57,13 +57,13 @@
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试。导入时只查 frontmatter 格式、出处字段、正文原样和能否部署（wayfinder-import-spec 的 9.2 节，commit 0f3ede7）。 SDD 评测矩阵 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-J">TST-J</a> 有 grill-docs 一行，用来比较加不加本 skill 的效果；只报分数，不设门槛（TST-J-MATRIX.md）。 没有测试会发现 <code>/grilling</code> 缺失这类断链。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>需求已经很清楚、或用户只想要一个快速回答时，不用本 skill（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。</p>
+<p>什么时候不用本 skill，见 <a class="id-ref" href="#DSGN-A">DSGN-A</a>（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="../prd/grill-with-docs-prd.html#PRD-C">PRD-C</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
-<p>需求见 <a href="../prd/grill-with-docs-prd.html">PRD</a>，决策见 <a href="../decision-history/grill-with-docs-decision-history.html">decision-history</a>。 domain-modeling（其 <a class="id-ref" href="#QUES-C">QUES-C</a>）和 wayfinder 同样调用 <code>/grilling</code>，三者都随 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a> 一起解决。</p>
+<p>需求见 <a href="../prd/grill-with-docs-prd.html">PRD</a>，决策见 <a href="../decision-history/grill-with-docs-decision-history.html">decision-history</a>。 domain-modeling（其 <a class="id-ref" href="#QUES-C">QUES-C</a>）和 wayfinder 同样调用 <code>/grilling</code>，三者都随 <a href="../decision-history/grill-with-docs-decision-history.html#ard-g">ARD-G</a> 一起解决。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>自己从头写一个访谈 skill：被否决，直接导入上游版本（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-F">ARD-F</a>）。 在 wayfinder 里写死访谈 skill 的名字：被否决，改为可替换的接口（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-E">ARD-E</a>）。 导入上游 HEAD 版 <code>/grilling</code>：被否决，它一轮问多个问题；改取 fa460cb 版（<a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>正文只有一句，行为完全取决于两个被调用的 skill；缺一个，本 skill 就只剩一个名字（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 没有结束条件，访谈何时停全凭 agent 和用户判断。</p>
+<p>正文只有一句，行为完全取决于两个被调用的 skill；缺一个，本 skill 就只剩一个名字（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 没有结束条件（<a class="id-ref" href="#DSGN-B">DSGN-B</a>），访谈何时停全凭 agent 和用户判断。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -188,6 +188,11 @@
 <td>0.1.3</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td>2026-12-27</td>
+<td>Out of Scope 不再抄「什么时候不用」，改成引用 <a class="id-ref" href="#DSGN-A">DSGN-A</a>；Further Notes 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a> 带上链接；Drawbacks 的「没有结束条件」注明 <a class="id-ref" href="#DSGN-B">DSGN-B</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

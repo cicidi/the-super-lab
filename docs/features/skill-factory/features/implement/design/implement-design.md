@@ -31,7 +31,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 
 整个 skill 只有 `import-skills/implement/` 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。
 触发词是 implement、build、implement tickets；`compatibility` 写的是 claude-code 和 opencode。
-正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`，审查先交给 `/matt-code-review`；分类规则交给 spec-organize 的两份参考文件。
+正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`（DSGN-C），审查先交给 `/matt-code-review`（DSGN-E）；分类规则交给 spec-organize 的两份参考文件（DSGN-B）。
 仓库版改过以后，装出去的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 在 Claude Code 里它属于 `mattpocock-skills` 这个 plugin，和 the-super-lab 自己的 skill 不在一个 plugin 里（skill-factory 的 ARD-I，见[分篇](../../../design/skill-factory-design-namespace.md)）。
 
@@ -63,13 +63,13 @@ seam（接入点）指测试能插进去观察行为的位置，例如一个公�
 **DSGN-G 冲突先报告。** 代码和 spec 说法不一致时，两边都不悄悄改（PRD-G）。
 agent 报告冲突，列出两边的证据，然后问用户以哪边为准。
 
-**DSGN-H 和 auto-tdd 的关系。** wayfinder 的流水线是 wayfinder、spec-ingest、spec-write、spec-review、spec-ticket、auto-tdd（wayfinder 的 ARD-L），build 一步用的是 auto-tdd（PRD-D）。
+**DSGN-H 和 auto-tdd 的关系。** wayfinder 流水线各步的顺序见 wayfinder design 的 [DSGN-L](../../wayfinder/design/wayfinder-design.md)，build 一步用的是 auto-tdd（PRD-D）。
 implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（ARD-F）。
 
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
-**DSGN-J 认领和交接。** 做 ticket 前，用 spec-ticket 的 `claim` 认领。测试通过、审查完成、工作已提交之后，用它的 `done` 关闭 ticket（`done` 的评论要写 commit，spec-ticket `SKILL.md` 的 done 一节）。停下前、PR 合并后、放弃分支时，用它的 `handoff` 写交接（spec-driven-development 的 ARD-CT、ARD-DC）。
+**DSGN-J 认领和交接。** 做 ticket 前，用 spec-ticket 的 `claim` 认领。测试通过、审查完成、工作已提交之后，用它的 `done` 关闭 ticket（`done` 的评论要写 commit，spec-ticket `SKILL.md` 的 done 一节）。交接用它的 `handoff` 写，什么时候写见 SDD pipeline design 的 [PIPE-H-L](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)（spec-driven-development 的 ARD-CT、ARD-DC）。
 两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
@@ -331,7 +331,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有评测集。自动测试只有一个，查的是文字：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的五句话（见分篇 ticket 状态的 DSGN-J-C）。
+本 skill 没有评测集。自动测试只有一个，查的是文字：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的五句话（见分篇 ticket 状态的 [DSGN-J-C](implement-design-ticket-status.md#dsgn-j-c--哪些规则有程序把关)）。
 `import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。
 
@@ -409,3 +409,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.2.2 | 2026-12-27 | DSGN-K：SKILL.md 也给出测试结果的原样写法（实跑时小模型写的结果都缺日期） |
 | 0.3.0 | 2026-12-27 | 新增 DSGN-L 和 Flow 的一段：给了工单引用时先读工单、报出标题（ARD-I） |
 | 0.3.1 | 2026-12-27 | Implementation Decisions 和回退两处：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.3.2 | 2026-12-27 | DSGN-H 的流水线顺序、DSGN-J 的交接时机不再抄，改成引用 wayfinder 的 DSGN-L 和 SDD 的 PIPE-H-L；Implementation Decisions 注明 DSGN-C、DSGN-E、DSGN-B；Testing Decisions 的 DSGN-J-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

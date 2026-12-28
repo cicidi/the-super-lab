@@ -49,7 +49,7 @@ last_verified: 2026-12-13
 
 `tools/check_skills.py` 现在只查 `name` 和 `description`。
 让它再查 `license`、`compatibility`、`metadata` 是否齐全，以及必备章节是否都有。
-同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 的 DSGN-J。缺的字段已经补齐（2026-12-14）。
+同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 分篇的 [DSGN-J](../design/skill-factory-design-why-and-anatomy.md)。缺的字段已经补齐（2026-12-14）。
 导入的 6 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。
 
 **Verify:** 拿掉一个 skill 的 `license`，检查报错；恢复以后，全部 28 个 skill 通过。
@@ -92,9 +92,9 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 2026-08-02 的合并丢了三步，PRD-A、PRD-B 和 skill-builder 的 PRD-B 仍然要求它们：
 
-- 创建前至少在 GitHub 上看 10 个仓库，再让用户选：导入、借鉴，还是自己写。
+- 创建前至少在 GitHub 上看 10 个仓库，再让用户选走哪条路（skill-builder 的 [PRD-B](../features/skill-builder/prd/skill-builder-prd.md)）。
 - 起草以后收紧边界，把含糊的规则改成“什么情况做什么”，并配两三个短例子。旧文在 `git show a7f57de:ai-coworker-skills/skill-create/SKILL.md`。
-- 修改前确认目标 skill 存在；不存在，或者改动达到八成以上，就转去创建。
+- 修改前确认目标 skill 存在；什么情况转去创建，见 skill-builder 的 [PRD-D](../features/skill-builder/prd/skill-builder-prd.md)。
 
 **Verify:** test-plan 的 TST-J 和 TST-K 在真实会话里走通。
 
@@ -121,7 +121,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 **依赖：** 无
 **挡住：** 无
 
-落实 PRD-Q 和 ARD-J，规则见 design 的 DSGN-BA。要做四件事：
+落实 PRD-Q 和 ARD-J，规则见 design 的 [DSGN-BA](../design/skill-factory-design.md)。要做四件事：
 
 - 每个 skill 的 design 加 `## Flow` 一节，画出每一步和每个分支。
 - 每个 `SKILL.md` 加 `Spec:` 一行；`CONVENTIONS.md` 和 `/skill-builder` 的 create、edit 改成先改 spec。
@@ -161,7 +161,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## 还不能开工的需求
 
-下面这条要先由用户决定，定下来以后再写成任务。PRD-U（调用超过 10 次就收进来）已定不做，见 design 的 QUES-E。
+下面这条要先由用户决定，定下来以后再写成任务。PRD-U（调用超过 10 次就收进来）已定不做，见 design 的 [QUES-E](../design/skill-factory-design.md#open-questions)。
 
 | 需求 | 等什么 |
 |---|---|
@@ -216,3 +216,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.2.1 | 2026-12-27 | IMPL-J 完成 |
 | 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.3 | 2026-12-27 | 任务一节改名（其中多数已完成）；IMPL-A 用现在的名字；IMPL-B 的数目更新；IMPL-G 分清三处改动和装上以后的事 |
+| 0.2.4 | 2026-12-27 | IMPL-F 的两步改成引用 skill-builder 的 PRD-B、PRD-D；IMPL-B 的 DSGN-J、IMPL-H 的 DSGN-BA、QUES-E 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

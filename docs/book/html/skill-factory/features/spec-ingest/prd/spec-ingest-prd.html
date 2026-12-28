@@ -34,7 +34,7 @@
         <h2 id="spec-ingest--需求">spec-ingest — 需求</h2>
 <p>本篇整理用户对新 skill <code>spec-ingest</code> 的需求。这个 skill 还不存在，本篇是先于实现的正向 spec。 实现方案见 <a href="../design/spec-ingest-design.html">design</a>。 决策的来由见 <a href="../decision-history/spec-ingest-decision-history.html">decision-history</a>。 同时设计的姊妹 skill 是 spec-ticket，见 <a href="../../spec-ticket/prd/spec-ticket-prd.html">spec-ticket PRD</a>。 下文&quot;用户 2026-11-24（会话 80291c19）&quot;指本次需求会话。</p>
 <h3 id="overview">Overview</h3>
-<p>spec 指一个 feature 的一组提交进仓库的文档：PRD、design、impl-plan、test-plan、decision-history。 它们的格式由 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 规定。 <code>spec-ingest</code> 读取已有的信息，例如聊天内容或本地文件，把其中每一条内容分到对应的文档类型里。 真正动笔写文档的仍然是 spec-write，spec-ingest 只读和分拣。 灵感来自 Matt Pocock 的 to-spec（<code>skills/to-spec/SKILL.md</code>）。 用户原话：&quot;to-spec to-ticket 我认为我自己应该创建一个 skill 灵感是来此matt pccock 这个&quot;（用户 2026-11-24（会话 80291c19））。</p>
+<p>spec 指一个 feature 的一组提交进仓库的文档：PRD、design、impl-plan、test-plan、decision-history。 它们的格式由 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 规定。 <code>spec-ingest</code> 读取已有的信息，例如聊天内容或本地文件，把其中每一条内容分到对应的文档类型里。 真正动笔写文档的仍然是 spec-write，spec-ingest 只读和分拣（<a class="id-ref" href="#PRD-B">PRD-B</a>）。 灵感来自 Matt Pocock 的 to-spec（<code>skills/to-spec/SKILL.md</code>）。 用户原话：&quot;to-spec to-ticket 我认为我自己应该创建一个 skill 灵感是来此matt pccock 这个&quot;（用户 2026-11-24（会话 80291c19））。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：把聊天内容或任何已有信息，转成用户自己的 spec 文档，不再依赖 Matt 原版的单一 PRD 模板（<a class="id-ref" href="#PRD-A">PRD-A</a>）。 目标二：写 spec 的入口只有一个，即 spec-write，不出现第二条写入路径（<a class="id-ref" href="#PRD-B">PRD-B</a>）。 目标三：新 skill 能用后，删掉 to-spec，仓库里不留两个做同一件事的 skill（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 成功指标：UNKNOWN。用户没有给出可量化的指标。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -76,6 +76,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>Overview 的「只读和分拣」注明 <a class="id-ref" href="#PRD-B">PRD-B</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -257,7 +257,7 @@ flowchart TD
 
 ## Out of Scope
 
-只读术语、不改动领域模型的场合不用本 skill（SKILL.md 的 `when_not_to_use`）。
+只读术语、不改动领域模型的场合不用本 skill（DSGN-A；SKILL.md 的 `when_not_to_use`）。
 `CONTEXT.md` 不是 spec，也不是草稿本，不放实现决定（SKILL.md 的 Update CONTEXT.md inline 一节）。
 
 ## Further Notes
@@ -277,7 +277,7 @@ SDD 的 ARD-C 决定把标准细节放在 skill 目录的其他文件里，引�
 
 是否调用全靠 agent 自己判断。用户当时就说"the passive way is not guaranteed"（d8d2da7f，12:06）。
 用户还指出不同模型调用 skill 的能力不同（同一会话 12:07）；显式的触发点只有 wayfinder 和 research 的访谈方法（QUES-B）。
-ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库写 `docs/adr/`（QUES-A）。
+ADR 写到哪里要看仓库，规则见 DSGN-H（QUES-A）。
 
 ## Risks and Mitigations
 
@@ -320,3 +320,4 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.0 | 2026-12-27 | 新增 DSGN-K：泛词带上归属；DSGN-G：定义里别的术语加粗；Flow 跟着改（ARD-E） |
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.2 | 2026-12-27 | Drawbacks：ADR 写到哪里不再抄一遍，改成引用 DSGN-H；Out of Scope 的第一句注明出处 DSGN-A（SDD 的 ARD-EF） |

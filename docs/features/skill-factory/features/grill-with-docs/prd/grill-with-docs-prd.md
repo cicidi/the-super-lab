@@ -10,7 +10,7 @@ last_verified: 2026-12-12
 # grill-with-docs — 需求
 
 本篇从过去的对话和提交记录里，整理用户对 `grill-with-docs` 这个 skill 的需求。
-2026-12-12 起本 skill 并入 research 的访谈方法，决定见 decision-history 的 ARD-I。
+2026-12-12 起本 skill 并入 research 的访谈方法，决定见 decision-history 的 [ARD-I](../decision-history/grill-with-docs-decision-history.md#ard-i)。
 实现见 [design](../design/grill-with-docs-design.md)。
 决策的来由见 [decision-history](../decision-history/grill-with-docs-decision-history.md)。
 Claude Code 会话原文没有保留；下文引用 `~/.claude/history.jsonl` 里的会话 id 前缀和时间。
@@ -79,3 +79,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 | — | 2026-12-14 | 去掉一句过时的位置说明（skill-factory 的 ARD-G） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Resources Needed 直接写出 `/grilling` 和 `/domain-modeling` 现在的位置，不再指向 Overview，那里只写了前者当时的位置 |
+| 0.1.2 | 2026-12-27 | 开头「决定见 decision-history 的 ARD-I」带上链接（SDD 的 ARD-EF） |

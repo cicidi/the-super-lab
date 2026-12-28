@@ -19,7 +19,7 @@ last_verified: 2026-12-26
 
 ## Solution
 
-三个新的 agent 各演一个角色。反方攻击，正方逐条回答，裁判按证据裁决。没有定论的进下一轮，最多五轮，最后投票。
+三个新的 agent 各演一个角色。反方攻击，正方逐条回答，裁判按证据裁决。没有定论的进下一轮，最多五轮，最后投票（DSGN-C）。
 
 ## User Stories
 
@@ -233,3 +233,4 @@ flowchart TD
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.0 | 2026-12-27 | 新增 DSGN-H，Step 1 的图加一步：记下哪个 session 反驳哪个 session（ARD-D） |
 | 0.3.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.3.2 | 2026-12-27 | Solution 里的「最多五轮」注明出处 DSGN-C（SDD 的 ARD-EF） |

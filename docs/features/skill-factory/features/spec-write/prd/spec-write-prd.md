@@ -48,6 +48,8 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 
 ## Out of Scope
 
+<a id="ref-uye"></a>
+
 审查 spec 是 spec-review 的事。拆分已有的材料是 spec-ingest 的事。收集资料和质疑结论是 research 的事。
 
 ## Resources Needed
@@ -65,3 +67,4 @@ SDD 指 spec-driven-development 这个 feature，本仓库先写 spec 再写代�
 | — | 2026-12-26 | 初版：从 SDD 的 skill 契约和决定整理出来 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 PRD-G：新写的文字读起来自然 |
+| 0.2.1 | 2026-12-27 | Out of Scope 那一段加上锚点 [REF-UYE](#ref-uye)，design 的 Out of Scope 改成引用它（SDD 的 ARD-EF） |

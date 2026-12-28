@@ -74,7 +74,7 @@
 <p><strong id="PRD-Y"><a id="prd-y"></a><a class="id-ref" href="#PRD-Y">PRD-Y</a> 直接开始，回复的开头说明方法。</strong> 选定方法后直接开始，不等确认（8f2adb13，2026-12-12）。 方法确定之后的第一条回复，最上面用一行写三件事：用什么方法、依据是什么、先查了哪里（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Z">ARD-Z</a>）。</p>
 <p><strong id="PRD-Z"><a id="prd-z"></a><a class="id-ref" href="#PRD-Z">PRD-Z</a> 多个目的按顺序做。</strong> 一个请求有多个目的时，做完前一个就继续做下一个，不等确认；<a class="id-ref" href="#PRD-Y">PRD-Y</a> 说的那一行按顺序写出每个方法（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Z">ARD-Z</a>）。 先找出请求里的每个目的，按依赖排顺序：后面的目的需要的东西先做。点名的方法只管它点名的那个目的（agent 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Y">ARD-Y</a>）。 只在必须由用户定的关键问题上停（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-AA"><a id="prd-aa"></a><a class="id-ref" href="#PRD-AA">PRD-AA</a> 查 bug 是 research 的一个方法。</strong> 它分两种模式：快速调试用于开发中的代码 bug，深入调查用于线上问题（8f2adb13，2026-12-12）。开发中的 bug 查两轮仍没有结果时也转深入调查（agent 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。 线上的问题一律用深入调查，哪怕只有一处报错堆栈（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
-<p><strong id="PRD-AB"><a id="prd-ab"></a><a class="id-ref" href="#PRD-AB">PRD-AB</a> 深入调查只出报告。</strong> 它不直接改线上的东西，修法写进报告由用户决定；也不自动提 GitHub issue，用户要求时才提（8f2adb13，2026-12-12）。 用户看过根因以后说「修吧」或「按你的判断来」，就可以改本地代码；用户要求时才提交，不碰线上（用户 2026-12-26 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AA">ARD-AA</a>）。 报告保存成文件，章节按 <code>report</code> 文档类型的八节（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；存在哪里见 <a class="id-ref" href="../design/research-design.html#DSGN-Q">DSGN-Q</a>。</p>
+<p><strong id="PRD-AB"><a id="prd-ab"></a><a class="id-ref" href="#PRD-AB">PRD-AB</a> 深入调查只出报告。</strong> 它不直接改线上的东西，修法写进报告由用户决定；也不自动提 GitHub issue，用户要求时才提（8f2adb13，2026-12-12）。 用户看过根因以后说「修吧」或「按你的判断来」，就可以改本地代码；用户要求时才提交，不碰线上（用户 2026-12-26 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AA">ARD-AA</a>）。 报告保存成文件，章节按 <code>report</code> 文档类型的八节（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；存在哪里见 design 的 <a href="../design/research-design.html">DSGN-Q</a>。</p>
 <p><strong id="PRD-AC"><a id="prd-ac"></a><a class="id-ref" href="#PRD-AC">PRD-AC</a> 查不到就停下来问。</strong> 这一条只用于深入调查。粗略估算，花了大约 15 到 20 分钟或十美元左右，仍然没有任何信息，就停下来问，并附上已经查过的内容。 有进展但没结论时，到这个量也汇报一次；用户说一直跑时不受此限（8f2adb13，2026-12-12）。 agent 看不到花费，所以用开始时间和查询的轮数来估，大约十轮算到量；十轮这个数是 agent 提的，用户没有确认。无人在场时不提问，把查过的内容和阻塞项交回（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
 <p><strong id="PRD-AD"><a id="prd-ad"></a><a class="id-ref" href="#PRD-AD">PRD-AD</a> 第三方 skill。</strong> 公开网络的探索型搜索用 last30days，它是查最近 30 天公开讨论的插件；查稳定的事实用官方文档和普通的网页搜索。academic-research-skills 只用于个人课题，工作里不用（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-AE"><a id="prd-ae"></a><a class="id-ref" href="#PRD-AE">PRD-AE</a> 默认当作工作课题。</strong> 用户明说，或项目的 <code>CLAUDE.local.md</code> 里标明，才算个人课题。 不为这件事追问（8f2adb13，2026-12-12）。</p>
@@ -83,7 +83,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>拼写错误、一行改动这类小任务，以及需求已写得毫无歧义的任务，不用本 skill（SKILL.md 的 When NOT to Use 一节）。 已经在写代码时遇到 bug，走本 skill 查 bug 的方法（<a class="id-ref" href="#PRD-AA">PRD-AA</a>）；合并前 SKILL.md 写的是改用 <code>/bug</code>（同一节）。对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。 prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill，不并进来（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-O">ARD-O</a>）。 值班时的分流和找先例、决策依赖图、三段式版本号，不在这次范围内（tracker 地图 cicidi/agent-job-tracker#17）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>限制：入口最多追问两道选择题（<a class="id-ref" href="#PRD-X">PRD-X</a>）；深入调查不改线上的东西（<a class="id-ref" href="#PRD-AB">PRD-AB</a>）。偏好：有推荐做法的就直接做，只在关键问题上问用户（<a class="id-ref" href="#PRD-R">PRD-R</a>）。时间：not apply，用户没有给期限。 人力：访谈和比较方案要用户回答问题，一次一个（<a class="id-ref" href="#PRD-D">PRD-D</a>）；无人值守调研不需要人（<a class="id-ref" href="#PRD-M">PRD-M</a>）。 工具：Design spec 分支最后交给 spec-write 写实现计划（<a class="id-ref" href="#PRD-U">PRD-U</a>，SKILL.md 的 B7 一节）。 在 SDD 仓库里，B5 还要用到 spec-write（<a class="id-ref" href="#PRD-O">PRD-O</a>）。 资源：搜以前的会话要用 walter-worker 的 <code>coworker</code> 命令行工具，探索型的公开搜索要用 last30days 插件。<code>coworker</code> 没装时跳过那个来源并说明；last30days 没装时改用普通的网页搜索并说明（<a class="id-ref" href="../design/research-design.html#DSGN-S">DSGN-S</a>）。</p>
+<p>限制：入口最多追问两道选择题（<a class="id-ref" href="#PRD-X">PRD-X</a>）；深入调查不改线上的东西（<a class="id-ref" href="#PRD-AB">PRD-AB</a>）。偏好：有推荐做法的就直接做，只在关键问题上问用户（<a class="id-ref" href="#PRD-R">PRD-R</a>）。时间：not apply，用户没有给期限。 人力：访谈和比较方案要用户回答问题，一次一个（<a class="id-ref" href="#PRD-D">PRD-D</a>）；无人值守调研不需要人（<a class="id-ref" href="#PRD-M">PRD-M</a>）。 工具：Design spec 分支最后交给 spec-write 写实现计划（<a class="id-ref" href="#PRD-U">PRD-U</a>，SKILL.md 的 B7 一节）。 在 SDD 仓库里，B5 还要用到 spec-write（<a class="id-ref" href="#PRD-O">PRD-O</a>）。 资源：搜以前的会话要用 walter-worker 的 <code>coworker</code> 命令行工具，探索型的公开搜索要用 last30days 插件。这两样没装时怎么办，见 design 的 <a href="../design/research-design.html">DSGN-S</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -159,6 +159,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Resources Needed：两样工具没装时怎么办，改成引用 design 的 <a class="id-ref" href="../design/research-design.html#DSGN-S">DSGN-S</a>；<a class="id-ref" href="#PRD-AB">PRD-AB</a> 的 <a class="id-ref" href="../design/research-design.html#DSGN-Q">DSGN-Q</a> 加链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

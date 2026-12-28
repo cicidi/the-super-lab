@@ -142,7 +142,7 @@ superpowers 插件已于同日卸载（8f2adb13，2026-12-12）。
 
 **PRD-AB 深入调查只出报告。** 它不直接改线上的东西，修法写进报告由用户决定；也不自动提 GitHub issue，用户要求时才提（8f2adb13，2026-12-12）。
 用户看过根因以后说「修吧」或「按你的判断来」，就可以改本地代码；用户要求时才提交，不碰线上（用户 2026-12-26 定，ARD-AA）。
-报告保存成文件，章节按 `report` 文档类型的八节（spec-driven-development 的 ARD-CU）；存在哪里见 DSGN-Q。
+报告保存成文件，章节按 `report` 文档类型的八节（spec-driven-development 的 ARD-CU）；存在哪里见 design 的 [DSGN-Q](../design/research-design.md)。
 
 **PRD-AC 查不到就停下来问。** 这一条只用于深入调查。粗略估算，花了大约 15 到 20 分钟或十美元左右，仍然没有任何信息，就停下来问，并附上已经查过的内容。
 有进展但没结论时，到这个量也汇报一次；用户说一直跑时不受此限（8f2adb13，2026-12-12）。
@@ -172,7 +172,7 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 人力：访谈和比较方案要用户回答问题，一次一个（PRD-D）；无人值守调研不需要人（PRD-M）。
 工具：Design spec 分支最后交给 spec-write 写实现计划（PRD-U，SKILL.md 的 B7 一节）。
 在 SDD 仓库里，B5 还要用到 spec-write（PRD-O）。
-资源：搜以前的会话要用 walter-worker 的 `coworker` 命令行工具，探索型的公开搜索要用 last30days 插件。`coworker` 没装时跳过那个来源并说明；last30days 没装时改用普通的网页搜索并说明（DSGN-S）。
+资源：搜以前的会话要用 walter-worker 的 `coworker` 命令行工具，探索型的公开搜索要用 last30days 插件。这两样没装时怎么办，见 design 的 [DSGN-S](../design/research-design.md)。
 
 ## Change Log
 
@@ -192,3 +192,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | — | 2026-12-26 | PRD-M、PRD-AB 各补一句：夹着的选择交回；用户同意后可以改本地代码（ARD-AA） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Resources Needed：两样工具没装时怎么办，改成引用 design 的 DSGN-S；PRD-AB 的 DSGN-Q 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

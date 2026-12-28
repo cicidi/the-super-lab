@@ -90,7 +90,7 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 
 本机要装 youtube-transcript-api、yt-dlp、ffmpeg、openai-whisper 和 easyocr（SKILL.md 的 Prerequisites 一节）。
 最好有 NVIDIA 显卡（PRD-D）。抓元数据和评论要用 Playwright 浏览器。不需要 API key。
-人力上，用户只给链接；视频超过 1 小时，用户会收到提醒；超过 2 小时，用户要回答一次是否继续（SKILL.md 的 Quality Gates）。
+人力上，用户只给链接；视频太长时，用户会收到提醒，或者要回答一次是否继续，见 PRD-K（SKILL.md 的 Quality Gates）。
 
 ## Change Log
 
@@ -101,3 +101,4 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 | — | 2026-12-26 | 加 PRD-K：超过 2 小时要用户确认，原来只写在 Out of Scope（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Resources Needed 不再抄两条时长线，改成引用 PRD-K（SDD 的 ARD-EF） |

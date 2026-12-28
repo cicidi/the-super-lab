@@ -55,7 +55,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 没被同意的建议不进表，在表下面用一行列出来，用户想要就自己说。
 理由也一样：用户说了它是理由才写；两句话挨在一起不算，写 UNKNOWN。
 
-**DSGN-C 分类规则。** 每个条目按下表归到一种文档类型。类型和 ID 前缀见 `skills/spec-organize/SPEC-STANDARD.md`。
+**DSGN-C 分类规则。** 每个条目按下表归到一种文档类型。类型和 ID 前缀见 `skills/spec-organize/SPEC-STANDARD.md`；ID 前缀在 spec 里的出处是 SDD document-standard 的 [DSGN-F](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)。
 
 | 条目是什么 | 去向 | ID 前缀 |
 |---|---|---|
@@ -84,7 +84,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 同一天已经有一张表时，新表的文件名后面加 `-2`、`-3`，不盖掉旧的。
 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。
 永久 ID（PRD-A 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。
-spec-write 照常遵守每次编辑不超过 10 行、200 字符的规则；表很长时，它分多次编辑（SDD 的 ARD-CE）。
+spec-write 照常遵守每次编辑的大小上限，见 SDD 的 [PRD-C](../../../../spec-driven-development/prd/spec-driven-development-prd.md)；表很长时，它分多次编辑（SDD 的 ARD-CE）。
 
 **DSGN-G 不访谈，不设计接缝。** spec-ingest 不向用户追问新内容，只整理输入里已有的东西（PRD-D、ARD-F）。
 to-spec 第 2 步的"测试接缝确认"去掉（ARD-G）：设计接缝是新的设计工作，不是分拣。
@@ -370,7 +370,7 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 
 ## Reversibility
 
-本 skill 不改提交文档，分拣表在被忽略的目录里，用户不确认就什么都不发生。
+本 skill 不改提交文档（[PRD-B](../prd/spec-ingest-prd.md)），分拣表在被忽略的目录里，用户不确认就什么都不发生。
 spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回。
 删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
@@ -394,3 +394,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-A、B、F 和 Flow：聊天里谁的话算条目，理由不能猜，分拣表要真的被 git 忽略，同一天第二张不盖旧的，扫描件的建议（ARD-O）；开头不再说 skill 还不存在 |
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.2 | 2026-12-27 | DSGN-F 不再抄每次编辑的上限，改成引用 SDD 的 PRD-C；DSGN-C 的 ID 前缀注明出处 document-standard 的 DSGN-F；回退一节的「不改提交文档」注明 PRD-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.60"
+version: "1.0.61"
 last_verified: 2026-12-27
 ---
 
@@ -118,9 +118,9 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-C**：AI 每次改 `docs/` 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。更大的改动拆成多次；AI 认为需要一次大改时，说明改哪里、大约多少行、为什么不拆，申请例外，人同意后一次改完，并记在 Change Log 里（[ARD-ED](../decision-history/spec-driven-development-decision-history.md#ard-ed)）。
 
-**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。Mermaid 流程图代码块里的行不计入（[ARD-DH](../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里那张未决问题表的行也不计入（[ARD-DJ](../decision-history/spec-driven-development-decision-history.md#ard-dj)）。各类文档的具体上限见 document-standard 的 DSGN-B。
+**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。Mermaid 流程图代码块里的行不计入（[ARD-DH](../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里那张未决问题表的行也不计入（[ARD-DJ](../decision-history/spec-driven-development-decision-history.md#ard-dj)）。各类文档的具体上限见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)。
 
-**PRD-E**：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 DSGN-B。
+**PRD-E**：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)。
 
 **PRD-F**：多个人的决定互相冲突时，以 decision-history 里时间较晚的那条为准；看不出先后，就问用户。AI 不猜测谁说了算。
 
@@ -130,13 +130,13 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-I**：每项改动都要能验证。实在验证不了的，在 spec 里标为 `Unverified` 并写明原因；标了的项不作为 test-plan 的通过条件。
 
-**PRD-J**：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。新会话一开始就拿到交接和固定信息，不用问用户背景（ARD-DD）。细则见 pipeline design 的 PIPE-H（ARD-CT、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+**PRD-J**：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。新会话一开始就拿到交接和固定信息，不用问用户背景（ARD-DD）。细则见 pipeline design 的 [PIPE-H](../features/pipeline/design/pipeline-design.md#pipe-h--进度记录)（ARD-CT、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
 **PRD-K**：适用范围不限于软件，任何有门槛的难题都用同一套 spec。四个例子：盖 shed（合规、成本、施工）、北京旅游（行程、住宿、风险、预算）、看懂一道著名数学题（零基础一步步学）、分析一只股票（基本面、财报、新闻，每个结论有依据）。这四个例子不在本仓库建 gold（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
 **PRD-L**：每个子问题都标明由谁处理：AI 查、人决定、或 AI 查完后人决定。人没有问到的盲区和风险，AI 必须主动提出来。
 
-**PRD-M**：文档要让人读懂，这是硬需求，而且是通过条件。交付前，由一个 LLM（大语言模型）扮演本科水平的程序员，只读这一篇文档和术语表，回答从文档里抽出的问题；答错太多，或者有文档里没解释、术语表里也没有的术语，就不算交付（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)）。具体门槛见 test-plan 的 TST-V。
+**PRD-M**：文档要让人读懂，这是硬需求，而且是通过条件。交付前，由一个 LLM（大语言模型）扮演本科水平的程序员，只读这一篇文档和术语表，回答从文档里抽出的问题；答错太多，或者有文档里没解释、术语表里也没有的术语，就不算交付（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)）。具体门槛见 test-plan 的 [TST-V](../test-plan/spec-driven-development-test-plan.md#tst-v--本科生读得懂)。
 
 **PRD-N**：正式 spec 里的每个结论，都要能追溯到查到的事实，例如法规条文、财报、新闻、定义，不靠猜。查不到的写 `UNKNOWN`。评测时，AI 回答问题只能用 context 包里给的信息。
 
@@ -156,13 +156,13 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-V**：整理 spec（spec-organize）时发现文档里的死链，也就是指向不存在的文件的链接，只报告，不自己改。由 spec-write 来改，因为该指向哪里要由写文档的人判断（design 的 QUES-G）。
 
-**PRD-AA**：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 `MAJOR.MINOR.PATCH`，让人从号码看出：照旧版做出来的东西还符不符合。升号规则见 document-standard 的 DSGN-E（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
+**PRD-AA**：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 `MAJOR.MINOR.PATCH`，让人从号码看出：照旧版做出来的东西还符不符合。升号规则见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
 
 **PRD-AB**：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)）。
 
 **PRD-AC**：这套文档一律叫 spec，不用它的中文译名；检查脚本发现就报错（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
 
-**PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，中文和英文都要支持；例外见 document-standard 的 DSGN-E（[ARD-EA](../decision-history/spec-driven-development-decision-history.md#ard-ea)）。
+**PRD-AD**：spec 和 skill 里被脚本或 skill 读取的关键字，中文和英文都要支持；例外见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)（[ARD-EA](../decision-history/spec-driven-development-decision-history.md#ard-ea)）。
 
 **PRD-AE**：spec 要精简，新旧文字都管（ARD-EB）：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，每一步和每个分支都画（[ARD-EE](../decision-history/spec-driven-development-decision-history.md#ard-ee)）。行为、约束、错误处理、决定和未决问题不能因此丢掉（[ARD-DY](../decision-history/spec-driven-development-decision-history.md#ard-dy)）。
 
@@ -172,9 +172,9 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 ## Out of Scope
 
-- 真实下单、订票、交易。执行只做到 mock MCP 的调用记录。
-- 多人决定的细致仲裁规则，例如两个决定时间相同怎么办。目前只按 decision-history 的先后，看不出就问用户。
-- 在本仓库为四个非软件例子建 gold。例子写进 skill 正文，gold 放在别处。
+- 真实下单、订票、交易。执行只做到 mock MCP 的调用记录（PRD-O）。
+- 多人决定的细致仲裁规则，例如两个决定时间相同怎么办。目前互相冲突的决定以哪条为准，见 PRD-F。
+- 在本仓库为四个非软件例子建 gold。例子写进 skill 正文，gold 放在别处（PRD-K、PRD-Q）。
 - 把已有的不合规文档批量迁移到新标准。
 - skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 PRD-AA 的文档版本号是两回事：每次 build 把 PRD 的 `version` 末位加 1 再印进 skill（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
 - 把决定之间的依赖画成决策树图。PRD-AB 先记下依赖、做提醒；图以后再做。
@@ -188,7 +188,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 | 项 | 本 PRD |
 |---|---|
-| 限制 | 每次改动不超过 10 行并且不超过 200 字符（PRD-C）；文档行数有上限（PRD-D） |
+| 限制 | 每次改动的大小有上限（PRD-C）；文档行数有上限（PRD-D） |
 | 偏好 | not apply |
 | 时间 | not apply |
 | 资源 | 上面列出的 `claude` CLI 和评测费用 |
@@ -240,3 +240,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.5.0 | 2026-12-27 | PRD-C：大改可以申请例外（ARD-ED）；PRD-AE：精简不分新旧（ARD-EB）；新增 PRD-AF：复议（ARD-EC） |
 | 0.6.0 | 2026-12-27 | PRD-AE：去掉「分支复杂才画流程图」，流程图都画全（ARD-EE） |
 | 0.7.0 | 2026-12-27 | 新增 PRD-AG：一句话只写一处，别处引用（ARD-EF） |
+| 0.7.1 | 2026-12-27 | PRD-D、PRD-E、PRD-J、PRD-M、PRD-AA、PRD-AD 里「见某条」的编号带上链接；Out of Scope 和 Resources 的「限制」一格不再抄 PRD-F、PRD-C 的内容，并注明 PRD-K、PRD-O、PRD-Q（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

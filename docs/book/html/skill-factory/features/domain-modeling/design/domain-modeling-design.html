@@ -213,13 +213,13 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集，目录下只有三个 markdown 文件。 效果只能在真实的设计讨论里用一次，再人工看 <code>CONTEXT.md</code> 和 ADR 写得对不对。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>只读术语、不改动领域模型的场合不用本 skill（SKILL.md 的 <code>when_not_to_use</code>）。 <code>CONTEXT.md</code> 不是 spec，也不是草稿本，不放实现决定（SKILL.md 的 Update CONTEXT.md inline 一节）。</p>
+<p>只读术语、不改动领域模型的场合不用本 skill（<a class="id-ref" href="#DSGN-A">DSGN-A</a>；SKILL.md 的 <code>when_not_to_use</code>）。 <code>CONTEXT.md</code> 不是 spec，也不是草稿本，不放实现决定（SKILL.md 的 Update CONTEXT.md inline 一节）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/domain-modeling-prd.html">PRD</a>，决策见 <a href="../decision-history/domain-modeling-decision-history.html">decision-history</a>。 docs/book/imported-skills.md 把导入日期写成 2026-07-25，但 commit f6255af 是 2026-08-02，以 commit 为准。 本仓库的 spec 标准里，<code>CONTEXT.md</code> 不加 frontmatter，归本 skill 管（skills/spec-organize/SKILL.md 的豁免表）。 SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-C">ARD-C</a> 决定把标准细节放在 skill 目录的其他文件里，引的先例就是本 skill 的两个模板。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>自己写一个术语表 skill：被否决，直接导入原版（<a class="id-ref" href="../decision-history/domain-modeling-decision-history.html#ARD-D">ARD-D</a>）。 像 wayfinder 那样改写正文：被否决，只改 frontmatter（<a class="id-ref" href="../decision-history/domain-modeling-decision-history.html#ARD-B">ARD-B</a>）。 在 wayfinder 里写死 skill 名：被否决，改为可替换的接口（<a class="id-ref" href="../decision-history/domain-modeling-decision-history.html#ARD-C">ARD-C</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
-<p>是否调用全靠 agent 自己判断。用户当时就说&quot;the passive way is not guaranteed&quot;（d8d2da7f，12:06）。 用户还指出不同模型调用 skill 的能力不同（同一会话 12:07）；显式的触发点只有 wayfinder 和 research 的访谈方法（<a class="id-ref" href="#QUES-B">QUES-B</a>）。 ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库写 <code>docs/adr/</code>（<a class="id-ref" href="#QUES-A">QUES-A</a>）。</p>
+<p>是否调用全靠 agent 自己判断。用户当时就说&quot;the passive way is not guaranteed&quot;（d8d2da7f，12:06）。 用户还指出不同模型调用 skill 的能力不同（同一会话 12:07）；显式的触发点只有 wayfinder 和 research 的访谈方法（<a class="id-ref" href="#QUES-B">QUES-B</a>）。 ADR 写到哪里要看仓库，规则见 <a class="id-ref" href="#DSGN-H">DSGN-H</a>（<a class="id-ref" href="#QUES-A">QUES-A</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>风险</th>
@@ -354,6 +354,11 @@ flowchart TD
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>Drawbacks：ADR 写到哪里不再抄一遍，改成引用 <a class="id-ref" href="#DSGN-H">DSGN-H</a>；Out of Scope 的第一句注明出处 <a class="id-ref" href="#DSGN-A">DSGN-A</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

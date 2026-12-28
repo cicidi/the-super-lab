@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="spec-driven-development--测试计划">Spec-Driven Development — 测试计划</h2>
-<p>本篇是整个 SDD 唯一的测试计划，sub-feature 不另写。</p>
+<p>本篇是整个 SDD 的测试计划，sub-feature 一般不另写；例外见 parent design 的 <a href="../design/spec-driven-development-design.html#dsgn-d">DSGN-D</a>。</p>
 <ul>
 <li><strong>被测对象：</strong> 交付的三个 skill：spec-write、spec-review，以及只做静态检查（<a class="id-ref" href="#TST-AA">TST-AA</a>）的 wayfinder（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li><strong>判断对错的依据：</strong> 三份标准文件 <code>SPEC-STANDARD.md</code>、<a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a>、<a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>，以及它们摘要的 document-standard design 和 reader design（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
@@ -45,11 +45,11 @@
 <ul>
 <li>skill 正文怎么改。本篇只规定测什么。</li>
 <li>设计本身是否合理；文档合并的策略。</li>
-<li>阶段编排的执行效果（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>，见 pipeline design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#QUES-A">QUES-A</a>）；wayfinder 写没写这些规则由 <a class="id-ref" href="#TST-AA">TST-AA</a> 检查。</li>
+<li>阶段编排的执行效果（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>，见 pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">QUES-A</a>）；wayfinder 写没写这些规则由 <a class="id-ref" href="#TST-AA">TST-AA</a> 检查。</li>
 <li>单次改动的大小（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-C">PRD-C</a>）。</li>
 <li>四个非软件例子的 gold（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a>）。gold 放在别处；例子写进 skill 正文，由 <a class="id-ref" href="#TST-S">TST-S</a> 检查。</li>
 </ul>
-<p><strong>parent 和 sub-feature：</strong> spec-review 审 parent（<code>docs/features/spec-driven-development/</code> 这一层，不含 <code>features/&lt;sub&gt;/</code>）时，要确认五篇都在：prd、design、decision-history、impl-plan、test-plan（parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>）。sub-feature 不要求五篇都有，只审已有的文档。</p>
+<p><strong>parent 和 sub-feature：</strong> spec-review 审 parent 时要确认哪几篇都在、sub-feature 要不要求齐全，见 parent design 的 <a href="../design/spec-driven-development-design.html#dsgn-e">DSGN-E</a>。</p>
 <p><strong>本篇常用的几个词</strong>（复核、基线也在<a href="../design/spec-driven-development-design.html#glossary">术语表</a>里，这里补充它们在本篇的用法）：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>词</th>
@@ -195,7 +195,7 @@
 </tr>
 </tbody></table></div>
 <p>分数 2 =（加分合计 − 减分合计）× 10 ÷ 标注总数。最高分是 GOOD 标注数 × 10 ÷ 标注总数（全是 GOOD 时才是 10），可以是负数。「类似」由判分模型判断。只在同一个 gold 版本内比较。</p>
-<p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核用同一个 <code>claude-haiku-5-5</code> 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
+<p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核跑几次、几次通过才算通过、能不能推翻 Python 检查的结果，见 <a href="#tst-l--5-次独立复核">TST-L</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3 id="test-cases">Test Cases</h3>
@@ -336,7 +336,7 @@
 </ol>
 <p><strong>什么是没解释的词</strong>（agent 2026-12-26 定的，<a href="../decision-history/spec-driven-development-decision-history.html#ard-dv">ARD-DV</a>）：读者要用到，但从这篇文档、术语表和一般常识里都查不到意思的词。 下面几种不算：<code>ARD-A</code> 这样的编号；文件名、命令、选项、字段名和 skill 名；大家都知道的产品和品牌；本科生会的编程词汇。 脚本会去掉的有四种：编号；文件名和命令；附的那句话在文档里找不到的；文档或术语表里用简单的句式解释过的，例如「词（意思）」「词是指……」。</p>
 <p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 <span class="lvl lvl--must">MUST</span> 判断大，所以这里不要求 3 次都通过。</p>
-<p><strong>判定：</strong> 判分模型 <code>claude-haiku-5-5</code>。实现见 impl-plan 的 <a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-Q">IMPL-Q</a>。</p>
+<p><strong>判定：</strong> 判分模型 <code>claude-haiku-5-5</code>。实现见 impl-plan 的 <a href="../impl-plan/spec-driven-development-impl-plan.html#impl-q--可读性测试">IMPL-Q</a>。</p>
 <p>对照文字 <code>fixtures/judged/readability-control.md</code> 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。</p>
 <p>Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过</p>
 <p>第一次每篇只跑了一遍，不是 3 次：</p>
@@ -444,7 +444,7 @@
 <p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ag--状态和结果的写法"></a><h4 id="TST-AG"><a id="tst-ag"></a><a class="id-ref" href="#TST-AG">TST-AG</a> — 状态和结果的写法</h4>
-<p><strong>目标：</strong> 写了状态的 <code>IMPL-*</code> 和写了结果的 <code>TST-*</code> 用的是 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>）。<strong>判定：</strong> Python（<code>test_checks.py</code> 里名字以 <code>test_marks</code> 开头的测试）。</p>
+<p><strong>目标：</strong> 写了状态的 <code>IMPL-*</code> 和写了结果的 <code>TST-*</code> 用的是 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a> 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>）。<strong>判定：</strong> Python（<code>test_checks.py</code> 里名字以 <code>test_marks</code> 开头的测试）。</p>
 <p>结果：通过 2026-12-13</p>
 <a id="tst-ah--feature-检查和交接实际走一遍"></a><h4 id="TST-AH"><a id="tst-ah"></a><a class="id-ref" href="#TST-AH">TST-AH</a> — feature 检查和交接实际走一遍</h4>
 <p><strong>目标：</strong> 在没有 feature 的检出里改文件被拦下，补上 feature 后同一次修改能成功；新 worktree 自动带上会话的 feature；关闭会话后 tracker 里多一条自动交接，下一个会话能读到（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）。</p>
@@ -483,7 +483,7 @@
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_marks_every_form_of_the_standard_passes</code>、<code>test_impl_edges_english_labels</code>、<code>test_neg_tracker_header_is_not_english</code> 和 <code>test_neg_tracker_that_ww_lead_cannot_read</code>）。</p>
 <p>Result: pass 2026-12-27</p>
 <a id="tst-bh--可省的章节"></a><h4 id="TST-BH"><a id="tst-bh"></a><a class="id-ref" href="#TST-BH">TST-BH</a> — 可省的章节</h4>
-<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>）。入口 design 没有未决问题表时要提醒。其余三条靠 spec-review 判断：「一个事实只写一次」见 <a class="id-ref" href="#TST-BJ">TST-BJ</a>，另外两条是 Unverified。</p>
+<p><strong>目标：</strong> design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>）。入口 design 没有未决问题表时要提醒。其余三条靠 spec-review 判断：「一个事实只写一次」见 <a href="#tst-bj--旧文字里的重复也要报">TST-BJ</a>，另外两条是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>test_checks.py</code> 的 <code>test_a_design_may_leave_out_the_optional_sections</code> 和 <code>test_an_entry_design_without_a_tracker_table_gets_a_reminder</code>）。</p>
 <p>Result: pass 2026-12-26</p>
 <a id="tst-bi--审干净范例的脚本"></a><h4 id="TST-BI"><a id="tst-bi"></a><a class="id-ref" href="#TST-BI">TST-BI</a> — 审干净范例的脚本</h4>
@@ -1255,6 +1255,11 @@
 <td>0.10.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#TST-BL">TST-BL</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）；Traceability 加 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AG">PRD-AG</a>；<a class="id-ref" href="#TST-BJ">TST-BJ</a> 的通过条件加「改法是引用」；<a class="id-ref" href="#TST-X">TST-X</a> 的例外按工具的做法写</td>
+</tr>
+<tr>
+<td>0.10.1</td>
+<td>2026-12-27</td>
+<td>开头一句、Test Scope 的「parent 和 sub-feature」和 Scoring 的门槛里抄的规则去掉，改成引用 parent design 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a>、<a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 和 <a class="id-ref" href="#TST-L">TST-L</a>；Test Scope、<a class="id-ref" href="#TST-V">TST-V</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-BH">TST-BH</a> 里代替规则的编号带上链接（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

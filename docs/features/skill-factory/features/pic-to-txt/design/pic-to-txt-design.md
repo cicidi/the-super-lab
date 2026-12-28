@@ -47,7 +47,7 @@ LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd
 读不了的图片要在这时逐张说出来。如果用户说不对，就请用户改文件名、挪走多余的图或换一个文件夹，然后重新列一遍；skill 自己不改名也不删图。
 
 **DSGN-D 选引擎。** 中文用 PaddleOCR（`lang='ch'`），英文用 EasyOCR；中英混排优先 PaddleOCR（PRD-C）。
-中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（`ocr.py` 的 `detect_language`）。
+中英混排不走 auto：auto 只看文件名和文件夹名里有没有汉字，不看图片内容（DSGN-E；`ocr.py` 的 `detect_language`）。
 语言说不清时先问用户。
 
 **DSGN-E 脚本 `ocr.py`。** 所有图片都用它做 OCR，`SKILL.md` 不再带内联代码（QUES-H）。用法是 `ocr.py <folder> [--lang zh|en|auto]`，默认 auto（PRD-C）；`--list` 只列图片，不做 OCR。
@@ -71,7 +71,7 @@ HEIC/HEIF 照片依次试 pillow-heif、`heif-convert`、ImageMagick；后两个
 最后报告输出路径、图片张数、所用引擎、修正前后字数和主要修正。
 
 **DSGN-H 存放位置。** skill 在本仓库的 `personal-skills/pic-to-txt/`（PRD-E）。
-它在个人包里：在 Claude Code 里要另外装 `the-super-lab-personal` 这个 plugin；另外两个工具的脚本要加 `--personal` 才会链接它。
+它在个人包 `the-super-lab-personal` 里，这个包要另外装，怎么装见 skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)。
 
 ## Flow
 
@@ -301,7 +301,7 @@ Unlimited-OCR（百度的视觉大模型 OCR）：2026-07-22 讨论过，没有�
 
 ## Drawbacks
 
-HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-heif、`heif-convert` 或 ImageMagick 之一（ARD-F）。
+HEIC（苹果手机照片格式）只有 `ocr.py` 能读，还要另装一个读它的工具，哪几个可用见 DSGN-E（ARD-F）。
 一个文件夹只出一份 md 或 txt。2026-08-03 用户要过 md 加 Excel，还要按图片拆成多份（会话 8be9c74b），见 QUES-E。
 
 ## Risks and Mitigations
@@ -346,3 +346,4 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读；转换要装 pillow-h
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | QUES-F 的答案更新到现在的路径写法 |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.4 | 2026-12-27 | DSGN-H 里个人包怎么装改成引用 skill-factory 的 DSGN-AA；Drawbacks 里读 HEIC 的工具引用 DSGN-E；DSGN-D 里 auto 的规则注明 DSGN-E（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

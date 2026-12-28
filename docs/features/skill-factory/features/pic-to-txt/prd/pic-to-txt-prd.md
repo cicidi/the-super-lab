@@ -67,7 +67,7 @@ agent 却自己设计了一份 PRD（会话 a2dcb9ad）。
 
 本机至少装好 PaddleOCR 或 EasyOCR 之一；EasyOCR 默认用 GPU（PRD-C）。
 LLM 修正由运行 skill 的 agent 自己完成，创建当晚就是这样跑的（b1cdd2d6）。
-人力上，用户在 OCR 前确认一次图片数量和顺序（SKILL.md 的 Quality Gates）。
+人力上，用户在 OCR 前确认一次图片数量和顺序（design 的 [DSGN-C](../design/pic-to-txt-design.md)；SKILL.md 的 Quality Gates）。
 
 ## Change Log
 
@@ -76,3 +76,4 @@ LLM 修正由运行 skill 的 agent 自己完成，创建当晚就是这样跑�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 pic-to-txt 的 PRD |
 | — | 2026-11-24 | PRD-F 记录补上的触发词（ARD-G） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | Resources Needed 里用户确认图片数量和顺序一句注明 design 的 DSGN-C（SDD 的 ARD-EF） |

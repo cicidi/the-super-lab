@@ -10,7 +10,7 @@ last_verified: 2026-11-24
 
 # Spec-Driven Development — 测试计划
 
-本篇是整个 SDD 唯一的测试计划，sub-feature 不另写。
+本篇是整个 SDD 的测试计划，sub-feature 一般不另写；例外见 parent design 的 [DSGN-D](../design/spec-driven-development-design.md#dsgn-d)。
 
 - **被测对象：** 交付的三个 skill：spec-write、spec-review，以及只做静态检查（TST-AA）的 wayfinder（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 - **判断对错的依据：** 三份标准文件 `SPEC-STANDARD.md`、`SPEC-PRESENTATION.md`、`SPEC-HTML-STANDARD.md`，以及它们摘要的 document-standard design 和 reader design（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
@@ -26,11 +26,11 @@ last_verified: 2026-11-24
 
 - skill 正文怎么改。本篇只规定测什么。
 - 设计本身是否合理；文档合并的策略。
-- 阶段编排的执行效果（PRD-I，见 pipeline design 的 QUES-A）；wayfinder 写没写这些规则由 TST-AA 检查。
+- 阶段编排的执行效果（PRD-I，见 pipeline design 的 [QUES-A](../features/pipeline/design/pipeline-design.md)）；wayfinder 写没写这些规则由 TST-AA 检查。
 - 单次改动的大小（PRD-C）。
 - 四个非软件例子的 gold（PRD-K）。gold 放在别处；例子写进 skill 正文，由 TST-S 检查。
 
-**parent 和 sub-feature：** spec-review 审 parent（`docs/features/spec-driven-development/` 这一层，不含 `features/<sub>/`）时，要确认五篇都在：prd、design、decision-history、impl-plan、test-plan（parent design 的 DSGN-E）。sub-feature 不要求五篇都有，只审已有的文档。
+**parent 和 sub-feature：** spec-review 审 parent 时要确认哪几篇都在、sub-feature 要不要求齐全，见 parent design 的 [DSGN-E](../design/spec-driven-development-design.md#dsgn-e)。
 
 **本篇常用的几个词**（复核、基线也在[术语表](../design/spec-driven-development-design.md#glossary)里，这里补充它们在本篇的用法）：
 
@@ -88,7 +88,7 @@ last_verified: 2026-11-24
 
 分数 2 =（加分合计 − 减分合计）× 10 ÷ 标注总数。最高分是 GOOD 标注数 × 10 ÷ 标注总数（全是 GOOD 时才是 10），可以是负数。「类似」由判分模型判断。只在同一个 gold 版本内比较。
 
-**门槛：** 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。复核用同一个 `claude-haiku-5-5` 独立裁决 5 次，至少 4 次通过才算通过；复核不能推翻 Python 检查的结果（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差暂时测不了，标为 Unverified。
+**门槛：** 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。复核跑几次、几次通过才算通过、能不能推翻 Python 检查的结果，见 [TST-L](#tst-l--5-次独立复核)（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差暂时测不了，标为 Unverified。
 
 **分数的用途：** 分数 1 和分数 2 是评测指标，不是产品的成功指标（PRD-G、[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
 
@@ -305,7 +305,7 @@ Result: fail 2026-12-27: 19 个案例都找到；精简不分新旧（ARD-EB）�
 
 **通过条件：** 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。
 
-**判定：** 判分模型 `claude-haiku-5-5`。实现见 impl-plan 的 IMPL-Q。
+**判定：** 判分模型 `claude-haiku-5-5`。实现见 impl-plan 的 [IMPL-Q](../impl-plan/spec-driven-development-impl-plan.md#impl-q--可读性测试)。
 
 对照文字 `fixtures/judged/readability-control.md` 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。
 
@@ -411,7 +411,7 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AG — 状态和结果的写法
 
-**目标：** 写了状态的 `IMPL-*` 和写了结果的 `TST-*` 用的是 DSGN-E 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（ARD-CY）。**判定：** Python（`test_checks.py` 里名字以 `test_marks` 开头的测试）。
+**目标：** 写了状态的 `IMPL-*` 和写了结果的 `TST-*` 用的是 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式) 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（ARD-CY）。**判定：** Python（`test_checks.py` 里名字以 `test_marks` 开头的测试）。
 
 结果：通过 2026-12-13
 
@@ -489,7 +489,7 @@ Result: pass 2026-12-27
 
 ### TST-BH — 可省的章节
 
-**目标：** design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余三条靠 spec-review 判断：「一个事实只写一次」见 TST-BJ，另外两条是 Unverified。
+**目标：** design 缺了可省的章节不报错，缺了 5 个必需章节里的任何一个要报错（ARD-DY，PRD-AE）。入口 design 没有未决问题表时要提醒。其余三条靠 spec-review 判断：「一个事实只写一次」见 [TST-BJ](#tst-bj--旧文字里的重复也要报)，另外两条是 Unverified。
 
 **判定：** Python（`test_checks.py` 的 `test_a_design_may_leave_out_the_optional_sections` 和 `test_an_entry_design_without_a_tracker_table_gets_a_reminder`）。
 
@@ -721,3 +721,4 @@ document-standard 的 reader PRD：
 | 0.8.0 | 2026-12-27 | TST-BG 改为中英文都算对（ARD-EA）；范例的关键字改成英文：TST-D、TST-H、TST-F 重跑，TST-F 由通过改为失败 |
 | 0.9.0 | 2026-12-27 | 新增 TST-BJ、TST-BK（ARD-EB、ARD-EC），都通过；TST-H 重跑仍失败：范例里有重复；TST-I 重跑 7/7；Traceability 加 PRD-AF |
 | 0.10.0 | 2026-12-27 | 新增 TST-BL（ARD-EF）；Traceability 加 PRD-AG；TST-BJ 的通过条件加「改法是引用」；TST-X 的例外按工具的做法写 |
+| 0.10.1 | 2026-12-27 | 开头一句、Test Scope 的「parent 和 sub-feature」和 Scoring 的门槛里抄的规则去掉，改成引用 parent design 的 DSGN-D、DSGN-E 和 TST-L；Test Scope、TST-V、TST-AG、TST-BH 里代替规则的编号带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

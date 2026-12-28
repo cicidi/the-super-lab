@@ -30,7 +30,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 ## Goals and Success Metrics
 
 下面的数字来自 2026-07-24 的第一版 PRD，那一版是从决策记录自动生成的，会话里找不到用户说这些数字的原话（出处 UNKNOWN）。
-数字要不要保留，记在 design 的 QUES-C。
+数字要不要保留，记在 design 的 [QUES-C](../design/skill-factory-design.md#open-questions)。
 
 | 目标 | 成功指标 | 2026-12-13 的情况 |
 |---|---|---|
@@ -39,7 +39,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | 降低创建的门槛 | 新贡献者做出第一个 skill 的平均时间少于 30 分钟 | 没有测过 |
 | 有人在用 | 每月 20 个以上的 fork 或 clone | fork 为 0；clone 没有统计 |
 | 从纠正中学习 | 同类纠正重复出现时，能变成一条预防规则 | 有流程，由用户决定何时运行，见 PRD-I |
-| 可以重复使用 | 没有写死的绝对路径；个人信息放在 `~/.person_info.md` 或环境变量里 | 有 1 处写死的路径，见 impl-plan 的 IMPL-D |
+| 可以重复使用 | 没有写死的绝对路径；个人信息放在 `~/.person_info.md` 或环境变量里（PRD-G） | 有 1 处写死的路径，见 impl-plan 的 [IMPL-D](../impl-plan/skill-factory-impl-plan.md#impl-d--去掉写死的本机路径) |
 
 ## User Stories
 
@@ -179,3 +179,4 @@ PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有
 | 0.2.0 | 2026-12-26 | PRD-Q：新写的 skill，流程图只画分支多的步骤（SDD 的 ARD-DY） |
 | 0.3.0 | 2026-12-27 | PRD-Q：恢复成每个 skill 都画全（SDD 的 ARD-EE） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.2 | 2026-12-27 | 目标表一行注明 PRD-G，QUES-C 和 IMPL-D 带上链接（SDD 的 ARD-EF） |

@@ -53,9 +53,10 @@
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 质量优先。</strong> 访谈让用户给五个取舍因素定权重，用户选了 Quality-first（ses_0a0d1e98，2026-07-14）。 权重是：准确 0.50，速度 0.15，边界情况 0.20，可读性 0.05，工具集成 0.10。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 提交并安装到各 AI 工具。</strong> 用户先问&quot;这个skill 在aicowork 了嘛？&quot;，然后说&quot;提交部署，安装&quot;。 出处：ses_0a0d1e98（2026-07-14）；结果是 commit 56f3e00。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
+<a id="ref-qch"></a>
 <p>单文件小改、少于 3 步的小修、没有可独立子任务的任务，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>需要 GLM（现为 glm-5.4，<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a>）和 DeepSeek v4 Pro 两个模型的访问权限（<a class="id-ref" href="#PRD-A">PRD-A</a>、<a class="id-ref" href="#PRD-B">PRD-B</a>）。 用户的 GLM 5.2 走 Z.ai 订阅：&quot;change my default model to glm 5.2 use Z.ai&quot;（ses_0d8c6356，2026-07-03）。 opencode 的配置里要有 architect 和 worker 两个 agent（<a class="id-ref" href="#PRD-D">PRD-D</a>）。人力上，用户要批准一次拆分方案（见 design）。</p>
+<p>需要 GLM（现为 glm-5.4，<a class="id-ref" href="../decision-history/multi-model-team-decision-history.html#ARD-K">ARD-K</a>）和 DeepSeek v4 Pro 两个模型的访问权限（<a class="id-ref" href="#PRD-A">PRD-A</a>、<a class="id-ref" href="#PRD-B">PRD-B</a>）。 用户的 GLM 5.2 走 Z.ai 订阅：&quot;change my default model to glm 5.2 use Z.ai&quot;（ses_0d8c6356，2026-07-03）。 opencode 的配置里要有 architect 和 worker 两个 agent（<a class="id-ref" href="#PRD-D">PRD-D</a>）。人力上，用户要批准一次拆分方案（design 的 <a href="../design/multi-model-team-design.html">DSGN-C</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -81,6 +82,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>写明 skill 已移除（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）；health 改为 stale，和 design 一致</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Out of Scope 那一段加锚点 <a href="#ref-qch">REF-QCH</a>，design 引用它；Resources Needed 注明出处 <a class="id-ref" href="../design/multi-model-team-design.html#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
