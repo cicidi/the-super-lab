@@ -8,8 +8,8 @@ from pathlib import Path
 
 STANDARD_REL = "docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md"
 MUST_HEAD = re.compile(r"## .*\(MUST")
-# Sections that repeat a rule of another design: their items come from there, or that design is no source.
-ELSEWHERE = ("## Sub-problem ownership", "## Research topics")
+# Sections that repeat a rule of another design: their items come from there.
+ELSEWHERE = ("## Sub-problem ownership",)
 
 
 @dataclass(frozen=True)

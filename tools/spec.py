@@ -609,9 +609,11 @@ def index(args: argparse.Namespace) -> None:
 
 # new
 
+_OWNERS = "UNKNOWN\n\n### 子问题归属\n\n| 子问题 | 归属 | 依据 |\n|---|---|---|"
 TABLES = {
     "Resources Needed": "\n".join(f"- {item}: UNKNOWN" for item in ("Limits", "Preferences", "Time", "Resources", "Tools")),
-    "Design": "UNKNOWN\n\n### 子问题归属\n\n| 子问题 | 归属 | 依据 |\n|---|---|---|",
+    "Design": _OWNERS,
+    "Method": _OWNERS,
     "Open Questions": "| ID | Question | Answer so far | Owner | Blocking |\n|---|---|---|---|---|",
     "Decision Log": "| ID | Date | Decision |\n|---|---|---|",
     "Judgment Log": "| ID | Date | Judgment |\n|---|---|---|",

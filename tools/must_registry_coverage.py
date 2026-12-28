@@ -24,7 +24,6 @@ HELPER = {
     "paired_html": "hand-maintained HTML matches its md (ARD-AK); the HTML freshness MUST is llm-scored, TST-R checks the reader",
     "refs": "the citing MUST (ARD-EF) is not a registry item yet, and only its form can be checked here: REF ids, their homes and citations; whether a repeat should be a citation needs the LLM judge",
     "registry_provenance": "tooling: registry items resolve to their source",
-    "research": "research-standard design MUSTs (MON lines, KJ cites EV or UNKNOWN, EV ids, RQ answered, 确认 line, prediction lines, 来源级别, struck evidence); that design is not a registry source yet",
     "section_refs": "NICE: section references resolve",
     "struck_links": "part of the ARD-BM edits rule (llm-scored): body links to struck ARDs, strikethrough outside the decision-history",
     "test_trace": "part of the IDs MUST: every PRD id stands in a design (whether in the right clause needs a reader); in the test-plan: a reminder",
