@@ -113,7 +113,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 
 **PRD-T 自己造自己。** 创建、修改、导入 skill 的流程，本身也是工厂里的 skill。
 
-**PRD-U 收进常用的本地 skill。** 一个只在本机的 skill 被调用超过 10 次，就收进 `personal-skills/`（用户 2026-07-24，会话 71979623）。
+**PRD-U 收进常用的本地 skill。** 用户点名要收哪个只在本机的 skill，就把它收进 `personal-skills/`；不按调用次数自动收（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)）。
 
 **PRD-V 名字带出处。** 在支持的工具里，skill 的名字前面带着它所属的包名，让人看得出它是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。
 
@@ -180,3 +180,4 @@ PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有
 | 0.3.0 | 2026-12-27 | PRD-Q：恢复成每个 skill 都画全（SDD 的 ARD-EE） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | 目标表一行注明 PRD-G，QUES-C 和 IMPL-D 带上链接（SDD 的 ARD-EF） |
+| 0.4.0 | 2026-12-27 | PRD-U：由用户点名才收，不再按调用次数（ARD-P） |

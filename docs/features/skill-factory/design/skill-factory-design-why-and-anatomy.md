@@ -61,7 +61,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 2026-07-24 用户提出：一个本地 skill 被调用超过 10 次，就导入 skill-factory 的 personal 目录（71979623，2026-07-24）。
 2026-10-30 用户提出：整个项目要有一个类似 spec 的网站，介绍 skill-factory，spec-driven 是其中一个 feature（d5833bbe，2026-10-30）。
 
-这两个目标写进了 [PRD](../prd/skill-factory-prd.md) 的 PRD-U 和 PRD-Q。
+这两个目标写进了 [PRD](../prd/skill-factory-prd.md) 的 PRD-U 和 PRD-Q。第一个目标 2026-12-27 改成由用户点名才收（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)）。
 
 ## 目标与现状对照
 
@@ -166,3 +166,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | skill 的数目、缺章节的名单和“安装后名字带前缀”一行更新到现状 |
 | 0.1.3 | 2026-12-27 | DSGN-H 的数目改成引用 DSGN-AF，DSGN-N 的安装方式改成引用 DSGN-AA 和 DSGN-BF；DSGN-O 的 DSGN-AE、未知项的 QUES-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.1.4 | 2026-12-27 | DSGN-G：按次数导入的目标改成由用户点名（ARD-P） |

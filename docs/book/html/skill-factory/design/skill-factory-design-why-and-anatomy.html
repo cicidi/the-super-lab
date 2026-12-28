@@ -43,7 +43,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 先查重，再动手。</strong> 用户要求 skill-create 先去 GitHub 搜&quot;至少10个热门的repo&quot;。 然后让用户三选一：导入后再改、只吸收灵感、自己从头写（ses_14aa890f，2026-06-11）。 实现见 commit <code>d30f01c</code>，决策见第 0021、0083 条。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 归属边界。</strong> 2026-08-02 用户划了一条线：和 walter-worker 运行无关的 skill 都搬到 skill-factory，和运行有关的留在 walter-worker（b682481a，2026-08-02）。 walter-worker 是用户的另一个项目，负责安装、记忆和会话分析。 同一场会话里，用户举例说 research skill 应该放在 skill-factory。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 后来加上的两个目标。</strong> 2026-07-24 用户提出：一个本地 skill 被调用超过 10 次，就导入 skill-factory 的 personal 目录（71979623，2026-07-24）。 2026-10-30 用户提出：整个项目要有一个类似 spec 的网站，介绍 skill-factory，spec-driven 是其中一个 feature（d5833bbe，2026-10-30）。</p>
-<p>这两个目标写进了 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 和 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Q">PRD-Q</a>。</p>
+<p>这两个目标写进了 <a href="../prd/skill-factory-prd.html">PRD</a> 的 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 和 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Q">PRD-Q</a>。第一个目标 2026-12-27 改成由用户点名才收（<a href="../decision-history/skill-factory-decision-history.html#ard-p">ARD-P</a>）。</p>
 <h3 id="目标与现状对照">目标与现状对照</h3>
 <p>下表把用户说过的目标和现状并排放。 每条需求做到了没有，见入口的<a href="skill-factory-design.html#每条需求落在哪里">需求对照表</a>。 &quot;不符&quot;一列只陈述事实，要不要改由用户决定。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -188,6 +188,11 @@
 <td>0.1.3</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-H">DSGN-H</a> 的数目改成引用 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AF">DSGN-AF</a>，<a class="id-ref" href="#DSGN-N">DSGN-N</a> 的安装方式改成引用 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a> 和 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BF">DSGN-BF</a>；<a class="id-ref" href="#DSGN-O">DSGN-O</a> 的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AE">DSGN-AE</a>、未知项的 <a class="id-ref" href="skill-factory-design.html#QUES-C">QUES-C</a> 带上链接（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-G">DSGN-G</a>：按次数导入的目标改成由用户点名（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

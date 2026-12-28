@@ -20,6 +20,7 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-P | 2026-12-27 | 本机的 skill 由用户点名才收进 `personal-skills/`，不按调用次数自动收 |
 | ARD-O | 2026-12-26 | 检查全部 skill：致命的问题直接改；移除 `english-grammar-fix`，spec 留作记录；其余不合并 |
 | ARD-N | 2026-12-26 | `devil-advocate` 恢复成单独的 skill，有自己的 spec；spec-review 让出这几个触发词 |
 | ARD-M | 2026-12-26 | 删除 discovery-research 和 downstream-delivery 两个 feature，它们的 skill 链搬进本 feature 的 design；spec-write 和 spec-review 在这里各有一份 spec |
@@ -176,6 +177,18 @@ last_verified: 2026-12-27
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+<a id="ard-p"></a>
+
+### ARD-P
+
+**Depends on:** none
+
+**决策。** PRD-U 改成：用户点名要收哪个只在本机的 skill，才把它收进 `personal-skills/`。原来的要求是调用超过 10 次就收（用户 2026-07-24，会话 71979623）。
+
+**原因。** agent 在 2026-12-25 定了不做自动收（design 的 QUES-E），PRD 却没有跟着改。用户 2026-12-27 说「按你的建议改 PRD-U，PRD-N 保留」（会话 f66ff85c），建议就是由用户点名。
+
+**没有改的。** PRD-N（目录由脚本生成）照旧是要求；现在目录仍是手写的。
 
 <a id="ard-o"></a>
 
@@ -1733,3 +1746,4 @@ Date: 2026-09-25
 | 0.3.0 | 2026-12-27 | ARD-J：流程图的规则照旧（SDD 的 ARD-EE） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | ARD-B、ARD-F：写明当时未定的两个问题后来怎么定的；ARD-E 的“下面的表”改为“上面的表” |
+| 0.4.0 | 2026-12-27 | 新增 ARD-P：PRD-U 由用户点名才收 |

@@ -130,7 +130,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-R 装进三个工具 | DSGN-AA | 做到；副本和源文件是否一致没有自动检查 |
 | PRD-S 归属边界 | DSGN-F | 做到 |
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill-builder` |
-| PRD-U 收进常用的本地 skill | 没有设计 | 没做，见 QUES-E |
+| PRD-U 收进常用的本地 skill | 没有设计 | 靠人：用户点名以后由 agent 收进来，没有专门的步骤（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） |
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
 | PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹 |
 | PRD-X 每个分支都写明怎么走 | DSGN-BA | 做到（2026-12-26 查过）：图里没有「没有写」的标记 |
@@ -197,7 +197,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 个人 skill 要不要公开 | 人决定 | ARD-H |
 | 数量和使用量的目标要不要保留 | 人决定 | QUES-C |
 | 质量门和行数限制要不要恢复 | AI 查完人决定 | QUES-D；DSGN-V |
-| 常用的本地 skill 怎么自动收进来 | 人决定 | QUES-E；会话 71979623 |
+| 常用的本地 skill 怎么收进来 | 人决定 | QUES-E；ARD-P |
 | SDD 以外的 skill 要不要自动测试 | 人决定 | QUES-F；DSGN-R |
 | 导入的 skill 要不要单独一个目录 | 人决定 | QUES-G；ARD-G |
 | skill 的名字怎么带出处 | 人决定 | ARD-I |
@@ -210,7 +210,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | QUES-B | `personal-skills/` 要不要继续放在公开仓库里？ | 已定：继续公开，但不放个人数据（[ARD-H](../decision-history/skill-factory-decision-history.md#ard-h)） | cicidi | no |
 | QUES-C | PRD 目标表里的数字（50 个 skill、每月 20 个 fork 等）要不要保留？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留数字，出处仍是 UNKNOWN；它们是愿望，不当验收条件 | cicidi | no |
 | QUES-D | 质量门（MUST 门挡住提交）和 150 行的限制还算不算规则？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：去掉 150 行限制；skill 里的 Quality Gates 是给 AI 看的清单，能挡住提交的只有 `tools/check_skills.py` 和 CI | cicidi | no |
-| QUES-E | “调用超过 10 次就收进来”（PRD-U）要不要做？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不做；需要时由用户说要收哪个 skill | cicidi | no |
+| QUES-E | “调用超过 10 次就收进来”（PRD-U 原来的要求）要不要做？ | 已定（用户 2026-12-27 确认）：不做；由用户点名要收哪个 skill（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） | cicidi | no |
 | QUES-F | SDD 以外的 skill 要不要有自动测试？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不要求，SDD 以外只做格式检查；如果 skill 带脚本，改脚本时要实际跑一次 | cicidi | no |
 | QUES-G | 导入的 skill 要不要单独放在根目录的 `import-skills/`？你 2026-08-02 这样要求过（会话 b682481a），但 agent 把它们并进了 `skills/` | 已定：要。用户 2026-12-13 确认，已经搬过去（ARD-G） | cicidi | no |
 | QUES-H | OpenCode 里要不要按包分目录？ | 已定：不分，和 Cursor 一样放在 `<裸名>`。分不分在 OpenCode 里看不出来（用户 2026-12-25，[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)） | cicidi | no |
@@ -257,3 +257,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | 用 `skill-builder` 现在的名字；PRD-A、PRD-E 两行更新到现状 |
 | 0.3.3 | 2026-12-27 | DSGN-AZ 的检查项和 CI 触发条件改成引用分篇的 DSGN-W、DSGN-X；Solution、DSGN-BA、Drawbacks、Reversibility 注明 DSGN-AA、DSGN-W 和 spec-publish 的 DSGN-B；四处“见某条”“按某条”带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.4.0 | 2026-12-27 | PRD-U 一行和 QUES-E：用户确认由用户点名才收（ARD-P） |

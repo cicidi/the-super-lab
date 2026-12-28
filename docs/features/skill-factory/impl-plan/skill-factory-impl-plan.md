@@ -161,7 +161,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## 还不能开工的需求
 
-下面这条要先由用户决定，定下来以后再写成任务。PRD-U（调用超过 10 次就收进来）已定不做，见 design 的 [QUES-E](../design/skill-factory-design.md#open-questions)。
+下面这条要先由用户决定，定下来以后再写成任务。PRD-U 不用写任务：由用户点名才收，不做自动收（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)）。
 
 | 需求 | 等什么 |
 |---|---|
@@ -217,3 +217,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.3 | 2026-12-27 | 任务一节改名（其中多数已完成）；IMPL-A 用现在的名字；IMPL-B 的数目更新；IMPL-G 分清三处改动和装上以后的事 |
 | 0.2.4 | 2026-12-27 | IMPL-F 的两步改成引用 skill-builder 的 PRD-B、PRD-D；IMPL-B 的 DSGN-J、IMPL-H 的 DSGN-BA、QUES-E 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.5 | 2026-12-27 | PRD-U 改成由用户点名，不用写任务（ARD-P） |
