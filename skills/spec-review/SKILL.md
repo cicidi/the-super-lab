@@ -145,7 +145,9 @@ Step 0 is the only way to ask. One table row at a time. Do not add a second menu
 
 ### Quick Scan
 
-1. Read the target document. Run the mechanical pass.
+1. Read the target document. Run the mechanical pass. Where the target leans on a rule, value or schedule of
+   another document, linked or only named ("the schedule that billing uses"), open that document and compare every
+   value and condition. A difference, or a rule you cannot find there, is a finding.
 2. Challenge every claim: is this assumption valid? Is this edge case covered?
    Are there industry alternatives the doc ignores? Does the spec obey its own
    rules? Can an undergraduate follow each section?
@@ -196,7 +198,8 @@ Launch two reviewers in parallel:
 1. Read the target document independently (do NOT see Reviewer A's output).
 2. Critique for: correctness (factual errors), completeness (missing content),
    clarity (ambiguous wording), consistency (internal conflicts).
-3. Check every claimed constraint — is it real or assumed?
+3. Check every claimed constraint — is it real or assumed? One that comes from another document: open that document
+   and compare every value and condition.
 4. Output structured findings: `section`, `concern`, `evidence` (doc line
    numbers or code references), `severity` (1-5), `proposed_fix`.
 

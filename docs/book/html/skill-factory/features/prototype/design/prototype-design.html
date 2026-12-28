@@ -48,7 +48,7 @@
 <p>全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 <code>SKILL.md</code> 里加了几句自己的规则（<a class="id-ref" href="../prd/prototype-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 SKILL.md 用相对链接指向三份方法文件。<a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a> 和 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 是上游 c00d7366 的原文；<a href="../../../../../../../import-skills/prototype/LOGIC-TERMINAL.md"><code>LOGIC-TERMINAL.md</code></a> 是上游 fa460cb 的旧 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>，上游已经删掉，我们留着（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> 从用户的话和周围的代码判断问题类型；用户在场就直接问（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。 问题含糊又问不到人时，后端模块走逻辑分支，页面或组件走 UI 分支，并把这个假设写在原型开头。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 逻辑分支。</strong> 回答&quot;这个逻辑或状态模型对不对&quot;。让状态机走一遍纸上难想清的情况。 默认做一个网页：只有一个 HTML 文件，双击就能打开，有随便点的按钮，也有一步步带着走的场景。细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-G">ARD-G</a>）。 验证过的逻辑要搬进不是 JavaScript 或 TypeScript 的项目时，改做终端程序，用那个项目自己的语言，搬过去不用重写。细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC-TERMINAL.md"><code>LOGIC-TERMINAL.md</code></a>。用户点名要哪一种，就做哪一种。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 逻辑分支。</strong> 回答&quot;这个逻辑或状态模型对不对&quot;。让状态机走一遍纸上难想清的情况。 默认做一个网页：只有一个 HTML 文件，双击就能打开，有随便点的按钮，也有一步步带着走的场景。细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-G">ARD-G</a>）。 验证过的逻辑要搬进不是 JavaScript 或 TypeScript 的项目时，改做终端程序，用那个项目自己的语言，搬过去不用重写。细节写在 <a href="../../../../../../../import-skills/prototype/LOGIC-TERMINAL.md"><code>LOGIC-TERMINAL.md</code></a>。用户点名要哪一种，就做哪一种。 选之前先看项目用什么语言，再去读对应的那一份方法文件；原型开头写明选了哪一种、为什么。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> UI 分支。</strong> 回答&quot;这个应该长什么样&quot;。在同一个路由上生成几种差别很大的 UI 变体。 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a>（<a class="id-ref" href="../decision-history/prototype-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 就近放置，一眼可辨。</strong> 原型代码放在它服务的模块或页面旁边，名字要让人看出是原型（<a class="id-ref" href="../prd/prototype-prd.html#PRD-C">PRD-C</a>）。 UI 路由沿用项目现有的路由约定，不新造顶层目录；<a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 里的 <code>/prototype/&lt;name&gt;</code> 只是例子（<a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 一下就能打开。</strong> 网页版的逻辑原型双击打开；终端版和 UI 原型用项目已有的任务命令，例如 <code>pnpm &lt;name&gt;</code> 或 <code>python &lt;path&gt;</code>（<a class="id-ref" href="../prd/prototype-prd.html#PRD-E">PRD-E</a>）。</p>
@@ -94,6 +94,7 @@ flowchart TD
   wrong{&quot;问题是不是&lt;br/&gt;这个东西应该长什么样？&quot;}
   toUi([&quot;转到：UI 原型：选 sub-shape&quot;])
   named{&quot;用户点名要网页版&lt;br/&gt;或终端版了吗？&quot;}
+  look[&quot;先看项目用什么语言：&lt;br/&gt;看构建文件和周围的代码，&lt;br/&gt;这时还不读方法文件&quot;]
   lang{&quot;验证过的逻辑，要搬进不是 JavaScript&lt;br/&gt;或 TypeScript 的项目吗？&quot;}
   toTerm([&quot;转到：Logic 原型：终端版&quot;])
   l1[&quot;1. 写明问题：用一段话写出状态模型和&lt;br/&gt;要回答的问题，放在网页最上面，&lt;br/&gt;看得见，不只是注释&quot;]
@@ -119,7 +120,8 @@ flowchart TD
   wrong --&gt;|&quot;否&quot;| named
   named --&gt;|&quot;网页版&quot;| l1
   named --&gt;|&quot;终端版&quot;| toTerm
-  named --&gt;|&quot;没有&quot;| lang
+  named --&gt;|&quot;没有&quot;| look
+  look --&gt; lang
   lang --&gt;|&quot;是&quot;| toTerm
   lang --&gt;|&quot;否&quot;| l1
   l1 --&gt; shape
@@ -524,6 +526,11 @@ flowchart TD
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td>Out of Scope：什么时候不用本 skill 不再抄一遍，改成引用 PRD 的 <a href="../prd/prototype-prd.html#ref-rwv">REF-RWV</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 和 Flow：先看项目的语言，再选网页版还是终端版。在 Python 项目里真跑一次，agent 先读了 <a href="../../../../../../../import-skills/prototype/LOGIC.md"><code>LOGIC.md</code></a>，做成了网页</td>
 </tr>
 </tbody></table></div>
       </div>
