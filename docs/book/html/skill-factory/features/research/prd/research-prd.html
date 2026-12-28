@@ -79,7 +79,7 @@
 <p><strong id="PRD-AD"><a id="prd-ad"></a><a class="id-ref" href="#PRD-AD">PRD-AD</a> 第三方 skill。</strong> 公开网络的探索型搜索用 last30days，它是查最近 30 天公开讨论的插件；查稳定的事实用官方文档和普通的网页搜索。academic-research-skills 只用于个人课题，工作里不用（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-AE"><a id="prd-ae"></a><a class="id-ref" href="#PRD-AE">PRD-AE</a> 默认当作工作课题。</strong> 用户明说，或项目的 <code>CLAUDE.local.md</code> 里标明，才算个人课题。 不为这件事追问（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-AF"><a id="prd-af"></a><a class="id-ref" href="#PRD-AF">PRD-AF</a> 公开查询不带内部信息。</strong> 发到公开网络或第三方服务的查询里，不写内部的 ID、主机名、客户数据和代码。 这条由 spec-review 提出，agent 判断后写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
-<p><strong id="PRD-AG"><a id="prd-ag"></a><a class="id-ref" href="#PRD-AG">PRD-AG</a> 入口要能被选中。</strong> <code>research</code> 的描述开头写上关键触发词，包括访谈类和找根因类的；用户设置里这个 skill 要显示描述。 否则一句“research 一下 X”会被别的带描述的 skill 接走（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-V">ARD-V</a>；用户 2026-12-12 确认，会话 8f2adb13）。</p>
+<p><strong id="PRD-AG"><a id="prd-ag"></a><a class="id-ref" href="#PRD-AG">PRD-AG</a> 入口要能被选中。</strong> <code>research</code> 的描述开头写清什么时候先加载它，接着写关键触发词，包括访谈类和找根因类的；用户设置里这个 skill 要显示描述。 否则一句“research 一下 X”会被别的带描述的 skill 接走（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-V">ARD-V</a>、<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AC">ARD-AC</a>；用户 2026-12-12 确认，会话 8f2adb13）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>拼写错误、一行改动这类小任务，以及需求已写得毫无歧义的任务，不用本 skill（SKILL.md 的 When NOT to Use 一节）。 已经在写代码时遇到 bug，走本 skill 查 bug 的方法（<a class="id-ref" href="#PRD-AA">PRD-AA</a>）；合并前 SKILL.md 写的是改用 <code>/bug</code>（同一节）。对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。 prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill，不并进来（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-O">ARD-O</a>）。 值班时的分流和找先例、决策依赖图、三段式版本号，不在这次范围内（tracker 地图 cicidi/agent-job-tracker#17）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -164,6 +164,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>Resources Needed：两样工具没装时怎么办，改成引用 design 的 <a class="id-ref" href="../design/research-design.html#DSGN-S">DSGN-S</a>；<a class="id-ref" href="#PRD-AB">PRD-AB</a> 的 <a class="id-ref" href="../design/research-design.html#DSGN-Q">DSGN-Q</a> 加链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#PRD-AG">PRD-AG</a>：描述先写什么时候加载，再写触发词（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AC">ARD-AC</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

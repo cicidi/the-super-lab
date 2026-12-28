@@ -156,8 +156,8 @@ agent 看不到花费，所以用开始时间和查询的轮数来估，大约�
 **PRD-AF 公开查询不带内部信息。** 发到公开网络或第三方服务的查询里，不写内部的 ID、主机名、客户数据和代码。
 这条由 spec-review 提出，agent 判断后写入，用户没有逐条确认（ARD-W）。
 
-**PRD-AG 入口要能被选中。** `research` 的描述开头写上关键触发词，包括访谈类和找根因类的；用户设置里这个 skill 要显示描述。
-否则一句“research 一下 X”会被别的带描述的 skill 接走（ARD-V；用户 2026-12-12 确认，会话 8f2adb13）。
+**PRD-AG 入口要能被选中。** `research` 的描述开头写清什么时候先加载它，接着写关键触发词，包括访谈类和找根因类的；用户设置里这个 skill 要显示描述。
+否则一句“research 一下 X”会被别的带描述的 skill 接走（ARD-V、ARD-AC；用户 2026-12-12 确认，会话 8f2adb13）。
 
 ## Out of Scope
 
@@ -193,3 +193,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Resources Needed：两样工具没装时怎么办，改成引用 design 的 DSGN-S；PRD-AB 的 DSGN-Q 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | PRD-AG：描述先写什么时候加载，再写触发词（ARD-AC） |
