@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git d4b9781e -->
+<!-- SDD reader · source .md · git 0f550b03 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -4095,7 +4095,7 @@ flowchart TD
 <ul>
 <li><strong>复核</strong>（TST-L；push 前自动运行的 git 钩子重跑的也是它）：仍是 5 次里至少 4 次一致，每条 MUST 规则都要通过。当初从 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转（<a href="decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）；分数 1 必须满分（<a href="decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。</li>
 <li><strong>TST-V 的整套条件：</strong> 每篇文档按上面的 3 次里 2 次算，但仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（<a href="prd/spec-driven-development-prd.html">PRD-M</a>）。</li>
-<li><strong>TST-H 的干净范例：</strong> 仍是三轮里没有一条误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）。TST-H 里写着这个条件要不要调整等用户决定，所以这次不动。</li>
+<li><strong>TST-H 的干净范例：</strong> 只有一份，不算 85%；审三轮，至少两轮没有一条误报才算通过（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）。</li>
 <li><strong>机械用例：</strong> 由脚本判，没有模型，同样的输入每次结果一样，所以不重复跑，仍要全部通过。</li>
 </ul>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（PRD-G、<a href="decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
@@ -4128,12 +4128,12 @@ flowchart TD
 <p>结果：通过 2026-12-26</p>
 <p>在临时副本里由 Claude Haiku 用 spec-review 审：本仓库的三处，和本机两个别的项目的真实 spec。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 机械案例埋的每个问题都被找出：引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例按 <a href="#ref-azt">REF-AZT</a> 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<code>context.md</code> 对照。</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 机械案例埋的每个问题都被找出：引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例按 <a href="#ref-azt">REF-AZT</a> 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，至少两轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<code>context.md</code> 对照。</p>
 <p>Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3、4、2 条，其中 6 条是误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。审干净的范例时，以范例自己的日期 2026-11-01 当作今天。</p>
 <p>11 个机械案例的检查名都引用了。7 个语义案例 2026-12-28 用缩短后的 spec-review 各跑 3 次，21 次报告里都指出了，整套通过；判分只算找到 19 次，因为有两份报告把严重度写在小标题里，判分模型没认出来，这一点已经写进判分的提示。</p>
 <p>干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为范例正等用户认可（TST-D）。</p>
-<p>通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 <a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a> 的 DSGN-E。这个通过条件要不要调整，等用户决定。</p>
+<p>通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 <a href="../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a> 的 DSGN-E。2026-12-28 用户定成三轮里至少两轮没有误报（ARD-DW）。按新条件，最近三轮仍不通过：6 条误报至少分在两轮里。</p>
 <p>范例里还有一处等用户决定：当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。已知、还没有改的地方都列在范例的 <code>README.md</code> 里。</p>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 和 TST-H 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。一个案例的建议算不算对，和它算不算找到一样，按 <a href="#ref-azt">REF-AZT</a> 数运行的次数；那里整套 85% 的一句不用在这里，因为本用例是和上一次比。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
@@ -4427,7 +4427,7 @@ flowchart TD
 </tr>
 <tr>
 <td>spec-review 可以发布</td>
-<td>TST-G 没有差异；TST-H：机械案例全部找出，语义案例整套通过（<a href="#ref-azt">REF-AZT</a>），误报 0；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过</td>
+<td>TST-G 没有差异；TST-H：机械案例全部找出，语义案例整套通过（<a href="#ref-azt">REF-AZT</a>），干净的范例三轮里至少两轮没有误报；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过</td>
 </tr>
 <tr>
 <td>wayfinder 可以发布</td>
@@ -5221,6 +5221,11 @@ flowchart TD
 <td>0.21.0</td>
 <td>2026-12-28</td>
 <td>TST-V：2026-12-28 的结果和四组对照（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED)</td>
+</tr>
+<tr>
+<td>0.22.0</td>
+<td>2026-12-28</td>
+<td>TST-H：干净的范例三轮里至少两轮没有误报就算通过（ARD-DW，用户 2026-12-28 定）</td>
 </tr>
 </tbody></table>
 </div>
@@ -6121,7 +6126,7 @@ flowchart TD
 <ul>
 <li>复核（TST-L；push 前自动运行的 git 钩子重跑的也是它）仍是 5 次里至少 4 次一致，每条 MUST 规则都要通过。<a href="#ard-cj">ARD-CJ</a> 把 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转；分数 1 必须满分（<a href="#ard-r">ARD-R</a>）。</li>
 <li>TST-V 仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（PRD-M，<a href="#ard-bo">ARD-BO</a>）。</li>
-<li>TST-H 的干净范例仍是三轮里没有一条误报（<a href="#ard-dw">ARD-DW</a>）。test-plan 写着这个条件要不要调整等用户决定，所以这次不动。</li>
+<li>TST-H 的干净范例当时没有改；2026-12-28 用户定成三轮里至少两轮没有误报（<a href="#ard-dw">ARD-DW</a>）。</li>
 <li>机械用例由脚本判，没有模型，同样的输入每次结果一样，仍要全部通过。</li>
 </ul>
 <p><strong>代价。</strong> 模型调用变多。语义案例有 7 个，从 7 次审查加 7 次判分，变成各 21 次。TST-F 有四种输入，生成从 4 次变成 12 次（每次最多再交回去改两轮），判分从 20 票变成 60 票。一个三次都没过的用例，在整套过了 85% 时挡不住整套，所以规则写明没通过的用例照样写进结果。</p>
@@ -6131,13 +6136,13 @@ flowchart TD
 <ul>
 <li>规则只写一处，在 test-plan 的 Scoring 一节；用它的用例各自写明。</li>
 <li>用它的是上面四个。TST-I 只按它数一条建议对不对，不用 85%，因为 TST-I 是和上一次比。</li>
-<li>不变的四处和各自的理由。TST-S、TST-P 判的是固定的文字，没有重新生成这一步，仍按复核的票数算，每一项都要通过。</li>
+<li>不变的几处和各自的理由（TST-H 的干净范例除外，见上面）。TST-S、TST-P 判的是固定的文字，没有重新生成这一步，仍按复核的票数算，每一项都要通过。</li>
 <li>一次运行出错算这一次没通过；少于 3 次是试跑，不算结果；执行器的次数改成别的数时，要三分之二的运行通过，向上取整。</li>
 <li>少于 7 个用例时 85% 就是全部通过，所以 TST-F 的四种输入仍要全部通过。</li>
 <li>TST-I、TST-BJ、TST-BK 的判法变了，结果改回未跑。</li>
 <li>research 和 spec-cleanup 两份 test-plan 里由人判的「三次里对两次」，这次不改，那里仍写着用户还没有确认。</li>
 </ul>
-<p>留给用户定的：TST-H 的干净范例那个条件要不要调整（test-plan 的 TST-H）。</p>
+<p><strong>Dependency review:</strong> ARD-DW 2026-12-28 change: 「没有变的」里 TST-H 一条改成新条件</p>
 <a id="ard-ei"></a>
 <a id="ard-ei--做-spec-的事从-spec-write-开始"></a><h4 id="ARD-EI">ARD-EI — 做 spec 的事从 spec-write 开始</h4>
 <p><strong>Depends on:</strong> <a href="#ard-aj">ARD-AJ</a>, <a href="#ard-ch">ARD-CH</a>, <a href="#ard-cq">ARD-CQ</a>, <a href="#ard-ct">ARD-CT</a>, <a href="#ard-db">ARD-DB</a>, <a href="#ard-de">ARD-DE</a></p>
@@ -6264,6 +6269,7 @@ flowchart TD
 <p><strong>改了哪几句。</strong> spec-review design 的 DSGN-E「文档已经写明决定和理由的，不再当作问题报」，加了这个例外。</p>
 <p><strong>放弃的方案。</strong> 定过的事一律不报：定错的改不回来。定过的事每次都可以再报：同一件事会问很多遍，所以同一个理由只问一次。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：认为定错了就再问一次，答完写明 AI 为什么认为错、人为什么保留；AI 说得对就改。「要有证据」「同一个理由不问第二次」和那一行的写法，报 3 级，定为 MUST，是 agent 定的。</p>
+<p><strong>Dependency review:</strong> ARD-DW 2026-12-28 keep: 误报的定义没有变，只改了三轮里要几轮没有误报</p>
 <a id="ard-eb"></a>
 <a id="ard-eb--精简不分新旧"></a><h4 id="ARD-EB">ARD-EB — 精简不分新旧</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-dz">ARD-DZ</a></p>
@@ -6343,6 +6349,7 @@ flowchart TD
 <p><strong>代价。</strong> 是不是误报要有人或 agent 逐条对照，脚本判不了。</p>
 <p><strong>放弃的方案。</strong> 允许每轮有几个：几个误报也会混在里面放过去。一直改范例，改到一个都不报：每改一次又要用户重新认可。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-26 同意放宽成「没有误报」。跑三轮、三轮都算，是 agent 定的。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：三轮里至少两轮没有误报就算通过，不再要求三轮都没有。用户同意了 agent 的建议。理由：审查由模型做，每轮结果不一样，和其他由模型判的用例一样按 3 次里 2 次算（<a href="#ard-ej">ARD-EJ</a>）。误报的定义没有变。</p>
 <a id="ard-dv"></a>
 <a id="ard-dv--什么算没解释的词"></a><h4 id="ARD-DV">ARD-DV — 什么算没解释的词</h4>
 <p><strong>依赖：</strong> <a href="#ard-bo">ARD-BO</a></p>
@@ -7493,6 +7500,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.12.2</td>
 <td>2026-12-28</td>
 <td>ARD-EL：研究类的规则也只写一处；ARD-CM、ARD-CO 各加「后来的修改」（IMPL-BP）</td>
+</tr>
+<tr>
+<td>4.13.0</td>
+<td>2026-12-28</td>
+<td>ARD-DW：三轮里至少两轮没有误报就算通过；ARD-EJ 跟上（用户 2026-12-28 定）</td>
 </tr>
 </tbody></table>
 </div>

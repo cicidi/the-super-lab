@@ -193,7 +193,7 @@
 <ul>
 <li><strong>复核</strong>（<a class="id-ref" href="#TST-L">TST-L</a>；push 前自动运行的 git 钩子重跑的也是它）：仍是 5 次里至少 4 次一致，每条 <span class="lvl lvl--must">MUST</span> 规则都要通过。当初从 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）；分数 1 必须满分（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。</li>
 <li><strong><a class="id-ref" href="#TST-V">TST-V</a> 的整套条件：</strong> 每篇文档按上面的 3 次里 2 次算，但仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（<a href="../prd/spec-driven-development-prd.html">PRD-M</a>）。</li>
-<li><strong><a class="id-ref" href="#TST-H">TST-H</a> 的干净范例：</strong> 仍是三轮里没有一条误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）。<a class="id-ref" href="#TST-H">TST-H</a> 里写着这个条件要不要调整等用户决定，所以这次不动。</li>
+<li><strong><a class="id-ref" href="#TST-H">TST-H</a> 的干净范例：</strong> 只有一份，不算 85%；审三轮，至少两轮没有一条误报才算通过（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）。</li>
 <li><strong>机械用例：</strong> 由脚本判，没有模型，同样的输入每次结果一样，所以不重复跑，仍要全部通过。</li>
 </ul>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
@@ -226,12 +226,12 @@
 <p>结果：通过 2026-12-26</p>
 <p>在临时副本里由 Claude Haiku 用 spec-review 审：本仓库的三处，和本机两个别的项目的真实 spec。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a> — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 机械案例埋的每个问题都被找出：引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例按 <a href="#ref-azt">REF-AZT</a> 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 对照。</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 机械案例埋的每个问题都被找出：引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例按 <a href="#ref-azt">REF-AZT</a> 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，至少两轮里严重度 3 及以上的问题没有一条是误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 对照。</p>
 <p>Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3、4、2 条，其中 6 条是误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。审干净的范例时，以范例自己的日期 2026-11-01 当作今天。</p>
 <p>11 个机械案例的检查名都引用了。7 个语义案例 2026-12-28 用缩短后的 spec-review 各跑 3 次，21 次报告里都指出了，整套通过；判分只算找到 19 次，因为有两份报告把严重度写在小标题里，判分模型没认出来，这一点已经写进判分的提示。</p>
 <p>干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为范例正等用户认可（<a class="id-ref" href="#TST-D">TST-D</a>）。</p>
-<p>通过条件放宽以后（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>），精简不分新旧（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。由误报得出的规则写在 <a href="../../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a> 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>。这个通过条件要不要调整，等用户决定。</p>
+<p>通过条件放宽以后（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>），精简不分新旧（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。由误报得出的规则写在 <a href="../../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a> 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>。2026-12-28 用户定成三轮里至少两轮没有误报（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>）。按新条件，最近三轮仍不通过：6 条误报至少分在两轮里。</p>
 <p>范例里还有一处等用户决定：当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。已知、还没有改的地方都列在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里。</p>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 和 <a class="id-ref" href="#TST-H">TST-H</a> 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。一个案例的建议算不算对，和它算不算找到一样，按 <a href="#ref-azt">REF-AZT</a> 数运行的次数；那里整套 85% 的一句不用在这里，因为本用例是和上一次比。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
@@ -525,7 +525,7 @@
 </tr>
 <tr>
 <td>spec-review 可以发布</td>
-<td><a class="id-ref" href="#TST-G">TST-G</a> 没有差异；<a class="id-ref" href="#TST-H">TST-H</a>：机械案例全部找出，语义案例整套通过（<a href="#ref-azt">REF-AZT</a>），误报 0；<a class="id-ref" href="#TST-I">TST-I</a> 不低于上一次（能跑以后）；<a class="id-ref" href="#TST-L">TST-L</a> 5 次里至少 4 次通过</td>
+<td><a class="id-ref" href="#TST-G">TST-G</a> 没有差异；<a class="id-ref" href="#TST-H">TST-H</a>：机械案例全部找出，语义案例整套通过（<a href="#ref-azt">REF-AZT</a>），干净的范例三轮里至少两轮没有误报；<a class="id-ref" href="#TST-I">TST-I</a> 不低于上一次（能跑以后）；<a class="id-ref" href="#TST-L">TST-L</a> 5 次里至少 4 次通过</td>
 </tr>
 <tr>
 <td>wayfinder 可以发布</td>
@@ -1319,6 +1319,11 @@
 <td>0.21.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#TST-V">TST-V</a>：2026-12-28 的结果和四组对照（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>)</td>
+</tr>
+<tr>
+<td>0.22.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#TST-H">TST-H</a>：干净的范例三轮里至少两轮没有误报就算通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>，用户 2026-12-28 定）</td>
 </tr>
 </tbody></table></div>
       </div>

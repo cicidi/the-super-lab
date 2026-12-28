@@ -161,7 +161,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## IMPL-K — skill 怎么引用写进 CONVENTIONS.md，skill 引用它
 
-**Status:** in progress: 已合并（PR #116）；还差更新安装以后跑 TST-I
+**Status:** done 2026-12-28 (PR #116)
 **依赖：** 无
 **挡住：** 无
 
@@ -256,3 +256,4 @@ skill-builder 的两处在 IMPL-K 里已经改好。`Spec:` 这类一行和「�
 | 0.3.0 | 2026-12-27 | 订正 IMPL-B：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | 新增 IMPL-K：skill 怎么引用写进 `CONVENTIONS.md`（ARD-R）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.5.0 | 2026-12-27 | 新增 IMPL-L：skill 要用的 spec 内容写进 skill（ARD-S）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.1 | 2026-12-28 | IMPL-K 完成：更新安装以后 TST-I 通过 |
