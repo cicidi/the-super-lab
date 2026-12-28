@@ -308,3 +308,35 @@ def test_an_anchor_below_a_code_block_stands_on_a_line_of_its_own(repo):  # noqa
     home, design = doc(repo, "prd", "\n```\ncode\n```\nA limit.\n" + LOG), doc(repo, "design", "\nText.\n")
     write_link(design, spec(repo, "cite", str(design), f"{home}:{home.read_text().splitlines().index('A limit.') + 1}").splitlines()[0])
     assert not check_refs(repo / "docs/features") and not check_anchors(design)
+
+
+def test_a_setting_that_colors_the_output_of_git_hides_no_used_id(repo):  # noqa: F811
+    path = doc(repo, "prd", "\n- **PRD-A** one\n- **PRD-B** two\n")
+    git(repo, "add", "."), git(repo, "commit", "-qm", "x")
+    path.write_text(path.read_text().replace("- **PRD-B** two\n", ""))
+    git(repo, "commit", "-qam", "y"), git(repo, "config", "color.ui", "always")
+    assert spec(repo, "id", "demo", "PRD").strip() == "PRD-C"
+
+
+def test_no_id_is_given_when_the_history_cannot_be_read(repo):  # noqa: F811
+    doc(repo, "prd", "\n- **PRD-A** one\n")
+    git(repo, "add", "."), git(repo, "commit", "-qm", "x")
+    for file in (repo / ".git/objects").glob("??/*"):
+        file.unlink()
+    assert "history" in spec(repo, "id", "demo", "PRD", code=1)
+
+
+def test_a_file_in_the_history_that_is_not_utf_8_and_a_numbered_heading(repo):  # noqa: F811
+    path = doc(repo, "prd", "")
+    path.write_bytes("旧的".encode("gbk"))
+    git(repo, "add", "."), git(repo, "commit", "-qm", "x")
+    doc(repo, "prd", "\n### 1. PRD-A — first\n")
+    assert spec(repo, "id", "demo", "PRD").strip() == "PRD-B"
+
+
+def test_an_index_with_other_line_ends_is_refused_and_left_alone(repo):  # noqa: F811
+    feature(repo)
+    path = repo / "docs/INDEX.md"
+    path.write_bytes(b"# Docs Index\r\n")
+    assert "line end" in spec(repo, "index", code=1)
+    assert path.read_bytes() == b"# Docs Index\r\n"

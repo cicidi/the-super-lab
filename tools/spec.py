@@ -41,6 +41,7 @@ import os
 import random
 import re
 import string
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -52,7 +53,7 @@ from build_version import current_repo  # noqa: E402
 from checks.anchors import _LIST, _ids, _slug  # noqa: E402
 from checks.change_log import _THREE_PARTS, _TWO_PARTS  # noqa: E402
 from checks.collision import _collision_reason, _entry_stems, _feature_slugs  # noqa: E402
-from checks.decision_deps import _git, _refs, _short, dependency_findings, read_decisions  # noqa: E402
+from checks.decision_deps import _REF, _git, _refs, _short, dependency_findings, read_decisions  # noqa: E402
 from checks.decision_log import _RULE  # noqa: E402
 from checks.doc_types import ALL_TYPES, feature_dirs  # noqa: E402
 from checks.frontmatter import _parse_frontmatter, without_fences  # noqa: E402
@@ -350,6 +351,7 @@ def known_or_refuse(text: str, feature: str, known: dict) -> list[tuple[str, str
     """The decisions that `text` names, as (feature, id)."""
     found = _refs(text, feature)
     unknown = [_short(key, (feature, "")) for key in found if key not in known]
+    unknown += re.findall(r"[\w./-]*\w[\w./-]*", _REF.sub("", text))  # what is left over names no decision
     if unknown or not found:
         refuse(f"{', '.join(unknown) or repr(text)} is in no Decision Log. Write ARD-A for a decision of {feature}, "
                "other-feature/ARD-A for one of another feature, and none where nothing is meant.")
@@ -449,10 +451,15 @@ def next_id(folder: Path, prefix: str) -> str:
     homes = [folder / kind for kind in HOMES[prefix]]
     text = "\n".join(p.read_text(encoding="utf-8") for home in homes for p in home.glob("*.md"))
     # --diff-merges: an id can enter in the resolution of a merge; **: the feature may have stood below another parent
-    text += "\n" + (_git(ROOT, "log", "--all", "-p", "-U0", "--format=", "--diff-merges=first-parent", "--",
-                         *(f":(glob)docs/features/**/{folder.name}/{home.name}/*.md" for home in homes)) or "")
+    past = subprocess.run(["git", "log", "--all", "-p", "-U0", "--no-color", "--no-ext-diff", "--format=", "--diff-merges=first-parent", "--",
+                           *(f":(glob)docs/features/**/{folder.name}/{home.name}/*.md" for home in homes)],
+                          cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")  # an old file may not be UTF-8
+    if past.returncode and (ROOT / ".git").exists():
+        refuse("git cannot read the history of this repository, so an id that was used before would not be seen. "
+               "Run `git log --all -p --diff-merges=first-parent` to see why; it needs git 2.31 or newer.")
+    text += "\n" + past.stdout
     defined = re.compile(rf'(?m)^[+-]?[ \t]*(?:<a id="{prefix.lower()}-([a-z]{{1,2}})(?![a-z0-9])'
-                         rf"|(?:\|\s*|#{{2,6}}\s+|(?:[-*]\s+|\d+\.\s+)?\*\*)[~*]*{prefix}-([A-Z]{{1,2}})(?![A-Za-z0-9]))")
+                         rf"|(?:\|\s*|#{{2,6}}\s+(?:[\d.]+\s+)?|(?:[-*]\s+|\d+\.\s+)?\*\*)[~*]*{prefix}-([A-Z]{{1,2}})(?![A-Za-z0-9]))")
     used = [a.upper() or b for a, b in defined.findall(text)]
     if not used:
         return f"{prefix}-A"
@@ -598,7 +605,7 @@ def index(args: argparse.Namespace) -> None:
     if not path.is_file() and (args.check or not FEATURES.is_dir()):
         print("this repository keeps no docs/INDEX.md")
         return
-    old = path.read_text(encoding="utf-8") if path.is_file() else "# Docs Index\n"
+    old = "\n".join(read(path)) + "\n" if path.is_file() else "# Docs Index\n"
     new = index_text(old)
     changes = [line for line in difflib.unified_diff(old.splitlines(), new.splitlines(), n=0, lineterm="") if not line.startswith(("---", "+++", "@@"))]
     print("\n".join(changes) or "docs/INDEX.md is up to date")

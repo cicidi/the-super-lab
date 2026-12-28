@@ -92,8 +92,9 @@ ITEMS = {
 def _items(needs: str) -> dict[str, str]:
     """item -> the first word stated for it. The label stands at the start of a line, a cell or a sentence, as in
     `- **Limits.** one`, `| 工具（tools） | git |`; the text follows on that line or indented on the next."""
+    label = rf"[ \t*-]*(?:{'|'.join(ITEMS.values())})(?:[(（][^)）\n]*[)）])?[ \t*]*[：:]"  # the next item is no text of this one
     found = {item: re.search(rf"(?im)(?:^|[|。.;；])[ \t*-]*(?:{words})(?:[(（][^)）\n]*[)）])?[ \t*]*[：:|.。]"
-                             rf"[ \t*]*(?:\n[ \t]+[*-]?[ \t]*)?([^\s*|]+)", needs) for item, words in ITEMS.items()}
+                             rf"[ \t*]*(?:\n(?!{label})[ \t]+[*-]?[ \t]*)?([^\s*|]+)", needs) for item, words in ITEMS.items()}
     return {item: m[1] for item, m in found.items() if m}
 
 

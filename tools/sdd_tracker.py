@@ -75,7 +75,7 @@ def claim(tracker, args) -> None:
 
 def _commit(issue: dict, sha: str) -> str:
     """The `done:` text for a commit of this repository, or for the last one when none is named."""
-    found = git("show", "-s", "--format=%ct %h %s", f"{sha or 'HEAD'}^{{commit}}")
+    found = "" if sha.startswith("-") else git("show", "-s", "--format=%ct %h %s", f"{sha or 'HEAD'}^{{commit}}")
     if not found:
         sys.exit(f"There is no commit {sha or 'HEAD'} in this repository. Name one with --commit <sha>.")
     made, short, subject = (found + " ").split(" ", 2)
@@ -137,7 +137,7 @@ def done(tracker, args) -> None:
 def add(tracker, args) -> None:
     need_feature(tracker)
     body = written(args.body_file)
-    if args.type == "ticket" and not re.search(r"(?m)^\W*Verify:\W*\w", body):
+    if args.type == "ticket" and not re.search(r"(?m)^\W*Verify:(?:(?!\n\s*#)\W)*\w", body):
         sys.exit("A ticket needs a line `Verify: <how to check that it is done>`. Add it to the body file.")
     if args.type == "map" and not re.search(r"(?m)^phase:", body):
         sys.exit("A map starts with the lines `phase: <Create | Map | Converge | Downstream>`, `feature:` and `last_action:`. Add them to the body file.")

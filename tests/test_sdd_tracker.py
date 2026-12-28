@@ -127,6 +127,7 @@ def test_done_takes_another_commit_and_refuses_an_unknown_one(world, run):
     world.git("commit", "-q", "--allow-empty", "-m", "second thing")
     n = world.issue("a")
     assert run("done", n, "--commit", "abcdef1")[0] == 1
+    assert run("done", n, "--commit=--output=made")[0] == 1 and not list(world.repo.glob("made*"))
     code, said = run("done", n, "--commit", first)
     assert code == 0 and "first thing" in said and world.said(n) == [f"done: code@{first}"]
 
@@ -294,6 +295,9 @@ def test_a_ticket_for_another_feature_does_not_switch_the_checkout(world, run):
 def test_add_refuses_a_ticket_without_verify_a_second_one_and_no_feature(world, run):
     bad, good = str(world.file("bad.md", "Do it.\n")), str(world.file("b.md", TICKET))
     code, said = run("add", "small", "--type", "ticket", "--body-file", bad)
+    assert code == 1 and "Verify:" in said and not world.writes()
+    empty = str(world.file("empty.md", "Do it.\n\nVerify:\n\n## Notes\n"))
+    code, said = run("add", "small", "--type", "ticket", "--body-file", empty)
     assert code == 1 and "Verify:" in said and not world.writes()
     world.issue("[demo] feature")
     n = world.issue("[demo] small")
