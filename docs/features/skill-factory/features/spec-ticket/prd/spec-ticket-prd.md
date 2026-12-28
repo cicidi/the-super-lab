@@ -45,7 +45,7 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 用户同意的最小方案是：读 impl-plan 里的每条 `IMPL-*`，每条开一张工单（Q8"按照建议来"）。
 
 **PRD-B 按用户配置选 tracker。** 可选 GitHub issue、Jira 或本地 markdown，"看用户自己的配置"（用户 2026-11-24）。
-配置是 CLAUDE 文件里的一行 `tracker:`，没有配置就写本地；用户 2026-12-07 确认（ARD-C、ARD-T，读取的顺序见 design 的 DSGN-C）。
+配置是 CLAUDE 文件里的一行 `tracker:`，没有配置就写本地；用户 2026-12-07 确认（ARD-C、ARD-T，读取的顺序见 design 的 [DSGN-C](../design/spec-ticket-design.md)）。
 
 **PRD-C 阻塞关系来自 IMPL 自己写的依赖。** 每条 IMPL 写明依赖谁、挡住谁（`skills/spec-organize/SPEC-STANDARD.md`）。
 工单之间的阻塞边（谁必须先完成）照这两项连，不另行推断（用户 2026-11-24，Q8）。
@@ -71,7 +71,7 @@ impl-plan 是 spec 里的实施计划文档，每一步写成一个 `IMPL-*` 小
 顺序是：spec、spec-review、用户审阅、写 SKILL.md、最后移除旧 skill 并改指向（用户 2026-11-24，Q9）。
 
 **PRD-J 每个 feature 一个总 issue。** 有地图时是地图，否则是母工单（spec-driven-development 的 ARD-DC）。母工单正文只放 PRD 和 design 的链接，不抄内容；每张 IMPL 工单都挂在它下面。
-用户选了方案 B（用户 2026-11-24 审阅回复"B"），见 decision-history 的 ARD-O。
+用户选了方案 B（用户 2026-11-24 审阅回复"B"），见 decision-history 的 [ARD-O](../decision-history/spec-ticket-decision-history.md#ard-o)。
 feature 还没有总 issue 时，第一次写交接或单独开工单会先开一张母工单；接手时不开，只报告还没有记录。
 会话结束后由脚本自动写的交接也一样，没有总 issue 就先开一个（spec-driven-development 的 ARD-DD）。
 
@@ -124,3 +124,4 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 | — | 2026-12-26 | 改掉过时的话（tracker #156）：skill 已经实现；PRD-B 的配置和 PRD-G 的云版已定；PRD-D 的本地工单在 `~/.coworker/tracker/` 下。PRD-J 补上何时开总 issue |
 | — | 2026-12-26 | 加 PRD-L 到 PRD-R：按已经实现的做法补写（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | PRD-B 里 design 的 DSGN-C、PRD-J 里的 ARD-O 带上链接（SDD 的 ARD-EF） |

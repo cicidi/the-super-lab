@@ -130,7 +130,7 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 | parent design 的 [DSGN-B](../../../design/spec-driven-development-design.md#dsgn-b)：AI 补写 spec 时要不要自己往 decision-history 加条目 | 改为 DSGN-D 的「确认」一项：AI 提出的判断可以先记成 `KJ-*`，但要标 `待确认`（ARD-CO） |
 | pipeline design 的 [PIPE-E-B](../../pipeline/design/pipeline-design.md)：PRD 要写清的五项 | 照样适用于 proposal |
 | pipeline design 的 [PIPE-F](../../pipeline/design/pipeline-design.md#pipe-f--downstream下游)：test-plan 和 impl-plan 同时开始写 | 写下预测时，同时写 monitoring-plan 的监测项和 verification 的 Verification Schedule；Verification Log 到期后才写 |
-| document-standard 的 DSGN-E：每个 `IMPL-*` 写依赖和挡住两行 | 不适用于 `MON-*`，见 DSGN-D |
+| document-standard 的 DSGN-E：每个 `IMPL-*` 写依赖和挡住两行 | 不适用于 `MON-*`，见 [DSGN-D](#dsgn-d--每种文档的必需章节) |
 | parent design 的 DSGN-E：parent 要五篇齐全 | 改为本篇的 DSGN-I |
 | document-standard 的 DSGN-I：内容分 L1 到 L4，L1 不能删 | 研究类的 L1 是：研究问题、约束、结论、`KJ-*` 行，以及被 `KJ-*` 引用的 `EV-*` 行 |
 
@@ -153,7 +153,7 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 - **proposal。** Overview 写研究什么、为什么研究。Research Questions 用表格列出研究问题，每个问题一个 `RQ-*` 编号。Goals and Success Metrics 写研究要做到什么程度才算完成。Constraints 写研究必须遵守的约束，例如「不给买卖建议」。Out of Scope 写明哪些问题不研究。
 - **synthesis。** Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 [PIPE-L](../../pipeline/design/pipeline-design.md#pipe-l--子问题归属和证据) 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 `KJ-*`，用 `SYN-*` 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 `RQ-*`；每个 `RQ-*` 至少在 Conclusions 里出现一次（MUST），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 `RQ-*`。Limitations 主动写出结论在什么情况下不成立。
 - **judgment-log。** Judgment Log 是一张表，列是 `ID | Date | Judgment`，最新的在最上面。Evidence Appendix 给每条 `KJ-*` 写六项：依据（链到 `EV-*`）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 `- 依据：`、`- 确认：`。被推翻的判断按 decision-history 的规则（document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）划掉并链到新判断。
-- **monitoring-plan。** Schedule 是一张按日期排序的总表。每个 `## MON-*` 小节写三行：`**触发：**` 写日期或事件，`**关联：**` 写对应的 `KJ-*`，`**完成标准：**` 写做完是什么样子。监测项和预测无关时，`**关联：**` 写「无」；盯的是 sub-feature 的预测时，写法见 DSGN-G。`MON-*` 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。
+- **monitoring-plan。** Schedule 是一张按日期排序的总表。每个 `## MON-*` 小节写三行：`**触发：**` 写日期或事件，`**关联：**` 写对应的 `KJ-*`，`**完成标准：**` 写做完是什么样子。监测项和预测无关时，`**关联：**` 写「无」；盯的是 sub-feature 的预测时，写法见 [DSGN-G](#dsgn-g--一条预测从写下到验证)。`MON-*` 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。
 - **verification。** Verification Schedule 列出什么时候验证哪一条。Verification Log 记录验证结果，每条一个 `VER-*`。Follow-up 写验证之后改了哪条判断、synthesis 的哪一节。
 
 **确认这一项怎么写（MUST，PRD-H，ARD-CO）。** 每条 `KJ-*` 的 Evidence Appendix 里有一行 `- 确认：`。人确认过的，写确认的人和日期，例如 `用户 2026-11-27`。AI 写下、人还没确认的，写 `待确认`。
@@ -225,7 +225,7 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 一条预测只写在一个地方：judgment-log 里的一条 `KJ-*`。其他文档都链到它，不重复写预测内容。到期日以这条 `KJ-*` 为准；monitoring-plan 和 verification 里的日期只是方便查找的索引。
 
-1. **写下预测。** 在 judgment-log 加一条 `KJ-*`，写明哪天做的预测、预测什么、到哪天能知道结果、什么结果算预测错了。到期日和判错条件按 DSGN-D 的两行固定写法。Evidence Appendix 照常写依据和反面证据。
+1. **写下预测。** 在 judgment-log 加一条 `KJ-*`，写明哪天做的预测、预测什么、到哪天能知道结果、什么结果算预测错了。到期日和判错条件按 [DSGN-D](#dsgn-d--每种文档的必需章节) 的两行固定写法。Evidence Appendix 照常写依据和反面证据。
 2. **安排监测。** 在 monitoring-plan 加一条 `MON-*`，`**触发：**` 写到期日或触发事件，`**关联：**` 链到那条 `KJ-*`。每条预测都要有一条 `MON-*` 指向它（MUST）。研究作为 sub-feature 放在另一个研究下面时（DSGN-I），它的预测可以由 parent 研究的 monitoring-plan 来盯。这时 `**关联：**` 写 sub-feature 的目录名加编号，例如「demo-study 的 KJ-B」。
 3. **到期验证。** 研究者或 AI 每次继续这个研究时，先看 monitoring-plan 的 Schedule 有没有到期的项。有就做验证：在 verification 加一条 `VER-*`，写验证日期、对照了哪条 `KJ-*`、结果是成立、不成立还是还看不出。结果由人确认。还看不出时，新加一条 `MON-*`，写下一次核对的日期。
 4. **改回结论。** 预测不成立时，在 judgment-log 加一条新的 `KJ-*` 取代旧的，旧行划掉并链到新行；然后改写 synthesis 里受影响的段落，正文只写现在成立的结论。改了什么写进 verification 的 Follow-up。
@@ -348,3 +348,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 未决问题表改用英文表头和取值（parent ARD-DX） |
 | 0.2.1 | 2026-12-27 | DSGN-B、DSGN-C、DSGN-D、DSGN-E、DSGN-F 里照抄别处规则的句子改成引用 document-standard 的 DSGN-B、DSGN-E、DSGN-F、DSGN-J，pipeline 的 PIPE-E-B、PIPE-F、PIPE-L 和 parent design 的 DSGN-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.2 | 2026-12-27 | DSGN-C、DSGN-D、DSGN-G 里指向本篇 DSGN-D、DSGN-G 的编号带上链接（SDD 的 ARD-EF） |

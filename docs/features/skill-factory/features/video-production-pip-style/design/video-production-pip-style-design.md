@@ -476,7 +476,7 @@ flowchart TD
 
 ## Out of Scope
 
-纯口播 vlog、录屏教程、几乎不剪辑的视频（SKILL.md 的 `when_not_to_use`）。
+纯口播 vlog、录屏教程、几乎不剪辑的视频（DSGN-A；SKILL.md 的 `when_not_to_use`）。
 选题研究和写稿（交给 youtube-research-pipeline）。
 
 ## Further Notes
@@ -542,3 +542,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 更正三处过时的说法：skill 加入后改过；PiP 是圆形小窗、多数在左侧居中，不是角落小框；尺寸矛盾已由 ARD-H 解决、旧坐标已去掉，风险表照此改 |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.4 | 2026-12-27 | Out of Scope 第一句注明 DSGN-A（SDD 的 ARD-EF） |

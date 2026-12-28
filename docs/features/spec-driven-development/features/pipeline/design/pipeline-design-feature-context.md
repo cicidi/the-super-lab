@@ -54,7 +54,7 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 
 ## PIPE-H-K — 新的 worktree
 
-`CLAUDE.local.md` 不进 git，所以新建的 worktree 里没有它。会话第一次改新 worktree 里的文件时，如果改动记录里有这个会话在同一个仓库用过的 feature，hook 就替它补上：项目笔记从主检出复制，feature 用最近用过的那一个，不用主检出里写的那个。补完以后告诉 Claude 填的是哪个 feature，不对就换。改动记录里没有时，按 PIPE-H-J 问用户。
+`CLAUDE.local.md` 不进 git，所以新建的 worktree 里没有它。会话第一次改新 worktree 里的文件时，如果改动记录里有这个会话在同一个仓库用过的 feature，hook 就替它补上：项目笔记从主检出复制，feature 用最近用过的那一个，不用主检出里写的那个。补完以后告诉 Claude 填的是哪个 feature，不对就换。改动记录里没有时，按 [PIPE-H-J](#pipe-h-j--没有-feature-时怎么补) 问用户。
 
 这条规则不管 worktree 是怎么建的。以前留下的没有 feature 的检出不批量补，用到时再补。
 
@@ -132,3 +132,4 @@ walter-worker 的 hook 由它自己的 `tests/hooks/` 和 `tests/python/` 测。
 | — | 2026-12-16 | PIPE-H-L：交接没加载要说，自动交接两次失败就发骨架；新增 PIPE-H-N 功能开关（ARD-DF） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | PIPE-H-L 提到交接格式的两处注明并链到 PIPE-H-E（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-27 | PIPE-H-K 里的 PIPE-H-J 带上链接（SDD 的 ARD-EF） |
