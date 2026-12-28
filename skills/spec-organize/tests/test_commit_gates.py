@@ -78,15 +78,16 @@ def test_tracker_line_with_an_existing_local_file_passes(repo):
     assert _tracker(repo, "docs: change\n\nTracker: local:.scratch/sdd/map.md\n").returncode == 0
 
 
-@pytest.mark.parametrize("value", ["~/.coworker/tracker/sdd/map.md", "$HOME_ABS/.coworker/tracker/sdd/map.md"])
-def test_tracker_line_with_a_file_in_the_local_tracker_passes(repo, tmp_path, monkeypatch, value):
-    """The local tracker lives in ~/.coworker/tracker/, outside every repo (walter-worker DSGN-E)."""
+@pytest.mark.parametrize("folder", [".ww", ".coworker"])
+@pytest.mark.parametrize("value", ["~/{}/tracker/sdd/map.md", "$HOME_ABS/{}/tracker/sdd/map.md"])
+def test_tracker_line_with_a_file_in_the_local_tracker_passes(repo, tmp_path, monkeypatch, value, folder):
+    """The local tracker lives in ~/.ww/tracker/, before the renaming ~/.coworker/tracker/ (walter-worker DSGN-E)."""
     home = tmp_path / "home"
     monkeypatch.setenv("HOME", str(home))
-    (home / ".coworker/tracker/sdd").mkdir(parents=True)
-    (home / ".coworker/tracker/sdd/map.md").write_text("x\n", encoding="utf-8")
+    (home / folder / "tracker/sdd").mkdir(parents=True)
+    (home / folder / "tracker/sdd/map.md").write_text("x\n", encoding="utf-8")
     _stage(repo, DOC)
-    value = value.replace("$HOME_ABS", str(home))
+    value = value.format(folder).replace("$HOME_ABS", str(home))
     assert _tracker(repo, f"docs: change\n\nTracker: local:{value}\n").returncode == 0
 
 

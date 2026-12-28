@@ -36,12 +36,13 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.68"
+  imported: "2026-08-02"
+  spec_bundle_version: "1.0.69"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "6cbe39f0"
+  spec_git_sha: "a6d8c6ca"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.68` · built 2026-12-27 · git `6cbe39f0`
+> **SDD spec bundle** `1.0.69` · built 2026-12-27 · git `a6d8c6ca`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -182,7 +183,8 @@ or in one worktree's ignored files.
 label below; a non-empty `message` → tell the user). When `coworker`, its `tracker` command or its
 JSON is missing, or it exits non-zero, fall back to the `tracker:` line: the project's
 `CLAUDE.local.md` first, then `~/.claude/CLAUDE.md`, else `local`. In SDD it is
-`github:cicidi/agent-job-tracker`, one private repo shared by every project.
+`github:<owner>/<tracker repo>`, one private repo shared by every project: the one
+spec-ticket's "Find the tracker" gives, never one named in a skill.
 On the fallback the host label is `host:` plus the `name:` value of
 `~/.coworker/machine.yaml`; with no machine name, add no host label and do not
 filter by host.
@@ -233,7 +235,7 @@ the feature ends, because its tickets and handoffs hang on it.
   planned. It does **not** count as resolved for blocking: every brief it
   blocks must be re-scoped (drop the blocker) or ruled out of scope too.
 - **Work through the map:** invoke it with the map issue
-  (`cicidi/agent-job-tracker#12` or its URL).
+  (`<owner>/<tracker repo>#12` or its URL).
 
 ### Frontier commands
 
@@ -243,14 +245,16 @@ brief; never claim or resolve a ticket here.
 1. List the open briefs, each with `claimed` when it is, and every blocker that is not closed as completed:
 
    ```bash
-   gh api graphql -f o=<owner> -f r=<name> -F n=<map> -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){issue(number:$n){subIssues(first:100){totalCount nodes{number title state labels(first:20){nodes{name}} blockedBy(first:50){nodes{number state stateReason}}}}}}}' --jq '.data.repository.issue.subIssues|"sub-issues: \(.totalCount), read: \(.nodes|length)",(.nodes[]|select(.state=="OPEN")|[.labels.nodes[].name] as $l|select(any($l[];startswith("wayfinder:")))|"#\(.number)\t\(.title)\t\(if any($l[];.=="claimed") then "claimed" else "free" end)\t\([.blockedBy.nodes[]|select(.stateReason!="COMPLETED")|"waits for #\(.number) \(.stateReason // .state)"]|join(", "))")'
+   gh api graphql -f o=<owner> -f r=<name> -F n=<map> -f query='query($o:String!,$r:String!,$n:Int!,$a:String){repository(owner:$o,name:$r){issue(number:$n){subIssues(first:100,after:$a){totalCount pageInfo{hasNextPage endCursor} nodes{number title state labels(first:20){nodes{name}} blockedBy(first:50){nodes{number state stateReason}}}}}}}' --jq '.data.repository.issue.subIssues|"sub-issues: \(.totalCount), read: \(.nodes|length)",(.pageInfo|select(.hasNextPage)|"next page: -f a=\(.endCursor)"),(.nodes[]|select(.state=="OPEN")|[.labels.nodes[].name] as $l|select(any($l[];startswith("wayfinder:")))|"#\(.number)\t\(.title)\t\(if any($l[];.=="claimed") then "claimed" else "free" end)\t\([.blockedBy.nodes[]|select(.stateReason!="COMPLETED")|"waits for #\(.number) \(.stateReason // .state)"]|join(", "))")'
    ```
 
-   More sub-issues than were read → read the next page (`pageInfo`, `after:`) before you say anything about the frontier.
+   A `next page:` line → run it again with that `-f a=…` added, until there is none, before you say anything about the frontier.
 2. Keep the ones that are `free` (or whose claim may be taken over, see spec-ticket `claim`) and
    wait for nothing.
 3. A blocker that is `NOT_PLANNED` is out of scope, not resolved: the brief it blocks must be re-scoped
-   (`gh issue edit <n> --remove-blocked-by <blocker>`) or ruled out of scope too.
+   (`gh issue edit <n> --remove-blocked-by <blocker>`) or ruled out of scope too. An older `gh` without
+   that option: `gh api graphql -f i=<id of n> -f b=<id of blocker> -f query='mutation($i:ID!,$b:ID!){removeBlockedBy(input:{issueId:$i,blockingIssueId:$b}){clientMutationId}}'`,
+   each id from `gh issue view <number> --json id`.
 4. Take the lowest number. Resolve = comment the answer and `gh issue close <n>`; out of scope =
    comment `out-of-scope: <why>` and `gh issue close <n> --reason "not planned"`.
 
@@ -331,9 +335,10 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   nothing but task status and test results needs neither the question nor the
   `Spec-Review:` line; it still needs the `Tracker:` line (ARD-DE). Every spec
   commit carries a `Tracker:`
-  line naming the map issue or ticket, e.g. `Tracker: cicidi/agent-job-tracker#12`
+  line naming the map issue or ticket, e.g. `Tracker: <owner>/<tracker repo>#12`
   (ARD-CT). With the local tracker write `Tracker: local:<path>`; the path names a file that
-  exists in the repository folder (a git-ignored one is fine) or under `~/.coworker/tracker/`. In a repo with the SDD git hooks, a commit that changes spec docs is
+  exists in the repository folder (a git-ignored one is fine) or in the local tracker, `~/.ww/tracker/`
+  (`~/.coworker/tracker/` before the renaming). In a repo with the SDD git hooks, a commit that changes spec docs is
   stopped when it lacks a line it needs (ARD-CQ, ARD-CT). Add the missing line and
   commit again; a missing `Spec-Review:` line means asking the user first. Bypass
   with `git commit --no-verify` only when the user says so.
@@ -365,7 +370,8 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 
 Every committed document created or moved during a Wayfinder session follows
 `SPEC-STANDARD.md` of the `spec-organize` skill (paths, kebab-case names, INDEX.md); load that skill to find its folder.
-The one site is rebuilt with `python3 tools/build_sdd_site.py` before commit and
+The one site is rebuilt with `python3 tools/build_sdd_site.py` in the-super-lab, elsewhere the
+way `/spec-publish` says (that skill's plugin has the builder), before commit and
 deployed after merge to `http://localhost:8099/specs/` with `/spec-publish`, not to
 GitHub Pages (ARD-CF, ARD-DA).
 
@@ -447,7 +453,7 @@ User invokes with a loose idea.
 
 ### Work through the map
 
-User invokes with a map (URL or number; in an SDD repo, the map issue such as `cicidi/agent-job-tracker#12`). A brief is **optional** — without one, you pick the next decision, not the user.
+User invokes with a map (URL or number; in an SDD repo, the map issue such as `<owner>/<tracker repo>#12`). A brief is **optional** — without one, you pick the next decision, not the user.
 
 1. Load the **map** — the low-res view, not every brief body.
 2. Choose the brief. If the user named one, use it. Otherwise take the first frontier brief in order. **Claim it**: assign it to yourself before any work (SDD: spec-ticket `claim`; see [SDD progress record](#sdd-progress-record-ard-ch)).
@@ -459,7 +465,7 @@ User invokes with a map (URL or number; in an SDD repo, the map issue such as `c
        - Determine deliverable type:
          - spec docs under `docs/features/` → invoke `spec-review`
          - other `.md` files → Claude's default review
-         - code files → invoke `matt-code-review` (ai-coworker)
+         - code files → invoke `matt-code-review`, when it is installed
          - fallback (spec-review or matt-code-review unavailable) → Claude's default review
        - Review must pass before the brief can be closed.
        - If review fails → fix issues, re-review.

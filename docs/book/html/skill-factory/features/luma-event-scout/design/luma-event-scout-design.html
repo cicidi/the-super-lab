@@ -465,6 +465,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>直接抓网页、解析 <code>__NEXT_DATA__</code>、Playwright 下拉：都被否决，换成公开接口（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-D">ARD-D</a>、<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-E">ARD-E</a>）。 Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被否决（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-G">ARD-G</a>）。 只从一个聚合 calendar 搜：会漏掉独立社区的活动，被否决（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-A">ARD-A</a>、<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-D">ARD-D</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
+<p>会离开本机的数据（SKILL.md 开头写明）：发给 Luma 的请求；讲者的名字，发给 <code>maigret</code> 搜的那些网站；报名时用户的姓名、邮箱和回答。问用户要报哪几场时，要说明这一点。</p>
 <p>链式发现靠社交关系：如果一个独立社区没跟任何已知 calendar 交叉挂载，仍会被漏掉（1de9cb65，2026-07-23）。 公开接口没有文档，Luma 改版就可能失效。 新 calendar 只记在本机，别的机器要自己重新发现；链式发现多半能再找到（<a class="id-ref" href="../decision-history/luma-event-scout-decision-history.html#ARD-O">ARD-O</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -632,6 +633,11 @@ flowchart TD
 <td>0.2.3</td>
 <td>2026-12-27</td>
 <td>Open Questions：<a class="id-ref" href="#QUES-B">QUES-B</a>、<a class="id-ref" href="#QUES-G">QUES-G</a> 的回答前面加上「已定」，回答本身不变（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>：定了的问题留在表里，带标记）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写</td>
 </tr>
 </tbody></table></div>
       </div>

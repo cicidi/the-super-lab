@@ -544,7 +544,7 @@ flowchart TD
   blk{&quot;每个阻塞它的 issue 都是 CLOSED，&lt;br/&gt;而且 stateReason 是 COMPLETED 吗？&quot;}
   keep[&quot;留下它&quot;]
   np{&quot;有阻塞它的 issue 是&lt;br/&gt;按 NOT_PLANNED 关闭的吗？&quot;}
-  rescope[&quot;3. 那个阻塞项是范围外，不是已解决：给这个&lt;br/&gt;brief 重新划定范围（gh issue edit N&lt;br/&gt;--remove-blocked-by BLOCKER），&lt;br/&gt;或者也划到范围外&quot;]
+  rescope[&quot;3. 那个阻塞项是范围外，不是已解决：给这个&lt;br/&gt;brief 重新划定范围（gh issue edit N&lt;br/&gt;--remove-blocked-by BLOCKER，旧版 gh 用 GraphQL），&lt;br/&gt;或者也划到范围外&quot;]
   f4[&quot;4. 取编号最小的&quot;]
   done([&quot;结束：这个 brief 就是下一个&quot;])
   start --&gt; f1
@@ -711,7 +711,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：SDD 仓库，要提交或推送&lt;br/&gt;一个对已提交文档的改动&quot;])
-  site[[&quot;提交之前重建这一个站点：&lt;br/&gt;python3 tools/build_sdd_site.py&quot;]]
+  site[[&quot;提交之前重建这一个站点：&lt;br/&gt;python3 tools/build_sdd_site.py，&lt;br/&gt;别的仓库按 spec-publish 说的做&quot;]]
   only{&quot;这次提交只改了&lt;br/&gt;任务状态和测试结果吗？&quot;}
   ask[/&quot;问用户要不要先运行 spec-review&quot;/]
   ans{&quot;用户说要吗？&quot;}
@@ -1036,6 +1036,11 @@ flowchart TD
 </tr>
 <tr>
 <td>0.5.0</td>
+<td>2026-12-27</td>
+<td>图：旧版 <code>gh</code> 去掉阻塞关系的办法，别的仓库怎么重建站点；查询 brief 的命令能一页页读完；正文不再写死 tracker 仓库（skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-why-and-anatomy.html#DSGN-B">DSGN-B</a>）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
 <td>2026-12-27</td>
 <td>Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 <code>Tracker:</code> 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
 </tr>

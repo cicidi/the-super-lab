@@ -264,6 +264,8 @@ flowchart TD
 
 ## Drawbacks
 
+会离开本机的数据（SKILL.md 开头写明）：只有对那一个视频的请求；Whisper 和 OCR 都在本机跑。
+
 Whisper 固定使用 `base` 模型（DSGN-E），中文准确率有限；兄弟 skill transcribe-audio 有显卡时中文默认用 `large`（transcribe-audio 的 [DSGN-C](../../transcribe-audio/design/transcribe-audio-design.md)），见 QUES-D。
 
 ## Risks and Mitigations
@@ -314,3 +316,4 @@ Whisper 固定使用 `base` 模型（DSGN-E），中文准确率有限；兄弟 
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | Drawbacks 里两个模型注明 DSGN-E 和 transcribe-audio 的 DSGN-C（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | 订正 Drawbacks、DSGN-A、Out of Scope：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写 |

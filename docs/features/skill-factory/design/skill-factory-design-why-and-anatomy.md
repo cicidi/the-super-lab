@@ -33,6 +33,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 仓库的第一个提交是 `5d9747e`（2026-06-10），内容就是 skill-create。
 
 **DSGN-B 开源。**
+skill 正文里不写某个人自己的 tracker 仓库，只写 `<owner>/<tracker repo>`：照着字面做的人，会把工单开到别人的仓库里。由 `test_tst_af_tracker.py` 检查。
 用户在同一场会话里说"我想做开源"（ses_14b5b4b7，2026-06-10），对应第 0009 条决策。
 
 **DSGN-C 自举并迭代。**
@@ -101,8 +102,8 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 `description` 以 "Use when" 开头，写触发条件，不写流程。
 先概括它管哪一类请求，再写几句用户平时会说的话，中文和英文都写。
 必须赶在 agent 动手之前加载的 skill，再写一句先加载它、再打开文件或运行命令（[ARD-Q](../decision-history/skill-factory-decision-history.md#ard-q)）。
-现在有 4 个不是这样开头的：`research` 按自己的决定先写什么时候加载（[research 的 ARD-AC](../features/research/decision-history/research-decision-history.md#ard-ac)），另外 3 个是 `spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
-`metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `import-skills/wayfinder/SKILL.md`）。
+现在有 3 个不是这样开头的：`research` 按自己的决定先写什么时候加载（[research 的 ARD-AC](../features/research/decision-history/research-decision-history.md#ard-ac)），另外 2 个是 `spec-organize` 和 `spec-pipeline`。
+`metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url` 和 `imported`（导入的日期）（例如 `import-skills/wayfinder/SKILL.md`）。
 28 个 skill 的五个字段都齐全。
 
 **DSGN-J 正文章节。**
@@ -173,3 +174,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.3.0 | 2026-12-27 | 订正 各个 skill 的 spec、目标与现状对照、DSGN-M：说法和出处、现在的实现对齐 |
 | 0.3.1 | 2026-12-27 | DSGN-I：描述先概括哪一类请求，再举例（ARD-Q 后来的修改） |
 | 0.4.0 | 2026-12-27 | 对照表 `CONVENTIONS.md` 一行：随包部署，skill 怎么引用写在里面（ARD-R） |
+| 0.5.0 | 2026-12-27 | DSGN-B：skill 不写某个人的 tracker 仓库；DSGN-I：`video-production-pip-style` 改成以 Use when 开头，导入的 skill 都写日期 |

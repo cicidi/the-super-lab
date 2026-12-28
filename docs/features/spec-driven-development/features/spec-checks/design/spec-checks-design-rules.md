@@ -141,7 +141,7 @@ MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_regis
 | `tools/tst_a_anchor_check.py` | 确认每条规则的出处那一行，开头仍然是规则的原文 | `ok: 66 registry anchors` | 行挪了、改了，或者文件没了时是 1 | 不写 |
 | `tools/tst_a_registry_stats.py` | 比较清单的条数和扫描器找到的候选行数 | 两个数字，清单更少时多一行提示，最后是 `ok` | 永远是 0 | 不写 |
 | `tools/tst_a_scan_must_registry.py` | 扫描六篇 SDD design，把每一行规则打印出来 | 候选行和 `# candidates: N` | 0 | 加 `--write` 时重写清单文件 |
-| `tools/tag_must_registry_checks.py` | 按一张固定的文字模式表，给每条规则设 `method` 和 `check` | `updated <文件>; python-tagged items: N` | 0 | 每次都重写清单文件，没有试运行 |
+| `tools/tag_must_registry_checks.py` | 按一张固定的文字模式表，给每条规则设 `method` 和 `check` | `updated <文件>; python-tagged items: N` | 0 | 重写清单文件；加 `--check` 时不写，再跑会改动文件就是 1 |
 
 前三个在机械闸门里跑。后两个在 design 改了以后由人手工跑，SDD 的 test-plan 把这件事写成那里的 TST-M。
 出处工具和扫描器需要 PyYAML；统计工具会启动扫描器，所以也需要。另外两个只需要 Python 3。
@@ -279,4 +279,5 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.12.0 | 2026-12-27 | DSGN-D：新增仓库级检查 `refs`（SDD 的 ARD-EF）；模块数、反例数跟着改 |
 | 0.12.1 | 2026-12-27 | DSGN-D、DSGN-E、DSGN-F：三处代替规则的编号补上链接，document-standard 的 DSGN-B 和 SDD 的 TST-A、TST-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.12.2 | 2026-12-27 | 正文 里的编号带上链接或锚点 |
-| 0.13.0 | 2026-12-27 | DSGN-H-A：每个案例默认跑 3 次，怎样算通过改为引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；多打印每个案例一行，退出码看整套（SDD 的 ARD-EJ） |
+| 0.13.0 | 2026-12-27 | `tag_must_registry_checks.py` 加 `--check`，再跑一次不改文件；`tools/` 的每个程序都有 `--help`（`tests/test_tool_help.py`） |
+| 0.14.0 | 2026-12-27 | DSGN-H-A：每个案例默认跑 3 次，怎样算通过改为引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；多打印每个案例一行，退出码看整套（SDD 的 ARD-EJ） |

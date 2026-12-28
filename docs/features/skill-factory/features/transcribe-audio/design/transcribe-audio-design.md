@@ -39,7 +39,8 @@ Whisper 首次运行会把模型下载到本机缓存，之后离线可用（ope
 
 ## Design
 
-**DSGN-A 先查显卡。** 先问 Whisper 自己用的 PyTorch 能不能用显卡，再用 `nvidia-smi` 看显卡和空闲显存（PRD-C）。只看 `nvidia-smi` 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）。这时把情况告诉用户；要换成显卡版，得先经用户同意。
+**DSGN-A 先查 Whisper 和显卡。** 没装 Whisper 就告诉用户，提议 `pipx install openai-whisper`，用户同意才装，不同意就停。装了再查显卡；Mac 上总是用 CPU。
+先问 Whisper 自己用的 PyTorch 能不能用显卡，再用 `nvidia-smi` 看显卡和空闲显存（PRD-C）。只看 `nvidia-smi` 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）。这时把情况告诉用户；要换成显卡版，得先经用户同意。
 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 `base`；只想快速看一眼时用 `tiny`（QUES-F）。
 
 **DSGN-B 处理输入。** 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（PRD-A）。
@@ -83,6 +84,10 @@ m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash �
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：用户给出音频或视频"])
+  has{"Step 0：装了 Whisper 吗？"}
+  ask[/"告诉用户没装，问要不要用<br/>pipx install openai-whisper 安装"/]
+  yes{"用户同意吗？"}
+  noW(["停止：没有 Whisper"])
   s0[["Step 0：问 Whisper 的 PyTorch<br/>能不能用显卡，再看 nvidia-smi"]]
   gpu{"PyTorch 能用 GPU 吗？"}
   warn["提醒：用不了 GPU，会很慢<br/>（Whisper 在 CPU 上慢 5 到 10 倍）；<br/>改用 --model tiny 或 base；有显卡时<br/>说明是 PyTorch 装成了 CPU 版"]
@@ -97,7 +102,12 @@ flowchart TD
   exists{"音频文件存在，<br/>而且可以读取吗？"}
   toS2(["转到：Step 2"])
   bad(["停止：不转这个文件；说出文件名和原因，<br/>请用户给对的文件。批量时<br/>其余文件照常转"])
-  start --> s0
+  start --> has
+  has -->|"是"| s0
+  has -->|"否"| ask
+  ask --> yes
+  yes -->|"是"| s0
+  yes -->|"否"| noW
   s0 --> gpu
   gpu -->|"是"| s1
   gpu -->|"否"| warn
@@ -300,3 +310,4 @@ hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commi
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | Drawbacks 里两套 Whisper 用法一句注明 QUES-B 和 youtube-summarize 的 DSGN-E（SDD 的 ARD-EF） |
 | 0.2.5 | 2026-12-27 | Open Questions：QUES-C 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |
+| 0.3.0 | 2026-12-27 | DSGN-A 和图：先查有没有装 Whisper；写明 Mac 上用 CPU |

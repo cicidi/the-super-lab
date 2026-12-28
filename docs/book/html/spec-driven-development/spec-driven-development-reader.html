@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 6cbe39f0 -->
+<!-- SDD reader · source .md · git a6d8c6ca -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -4342,10 +4342,10 @@ flowchart TD
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
 <a id="tst-ae--git-钩子检查-tracker-和审查记录"></a><h4 id="TST-AE">TST-AE — git 钩子检查 Tracker 和审查记录</h4>
-<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker <code>~/.coworker/tracker/</code> 下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker（<code>~/.ww/tracker/</code> 或旧名 <code>~/.coworker/tracker/</code>）下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
 <p>结果：通过 2026-12-16</p>
 <a id="tst-af--skill-写明-tracker-和交接的规则"></a><h4 id="TST-AF">TST-AF — skill 写明 tracker 和交接的规则</h4>
-<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
+<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ag--状态和结果的写法"></a><h4 id="TST-AG">TST-AG — 状态和结果的写法</h4>
 <p><strong>目标：</strong> 写了状态的 <code>IMPL-*</code> 和写了结果的 <code>TST-*</code> 用的是 document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a> 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（ARD-CY）。<strong>判定：</strong> Python（<code>test_checks.py</code> 里名字以 <code>test_marks</code> 开头的测试）。</p>
@@ -5212,15 +5212,20 @@ flowchart TD
 <tr>
 <td>0.14.0</td>
 <td>2026-12-27</td>
-<td>新增 TST-BO（ARD-EI），跑过一次；Traceability 的 PRD-J 加 TST-BO；TST-E 改回未跑，因为它查的流程多了第 0 步。新写的用例超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+<td>TST-AE：本地 tracker 的新旧两个文件夹名都认；TST-AF：skill 不写某个人的 tracker 仓库</td>
 </tr>
 <tr>
 <td>0.15.0</td>
 <td>2026-12-27</td>
+<td>新增 TST-BO（ARD-EI），跑过一次；Traceability 的 PRD-J 加 TST-BO；TST-E 改回未跑，因为它查的流程多了第 0 步。新写的用例超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.16.0</td>
+<td>2026-12-27</td>
 <td>Scoring 新增「模型写的、模型判的用例要重复跑」（<a href="#ref-azt">REF-AZT</a>）和不按它的四处（ARD-EJ，用户 2026-12-27；细则是 agent 定的）；TST-F、TST-H、TST-I、TST-V、TST-BJ、TST-BK 和门槛表改为引用它；新增 TST-BP，跑过，通过；TST-I、TST-BJ、TST-BK 的判法变了，改回未跑；Traceability 的 PRD-I 加 TST-BP。新写的一段和用例超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 <tr>
-<td>0.15.1</td>
+<td>0.16.1</td>
 <td>2026-12-27</td>
 <td>TST-D 改回未跑：范例按 ARD-EF 把写了两遍的规则改成引用，并改了三处真问题（用户 2026-12-27 说「可以」，怎么改是 agent 定的），等用户认可；TST-H 记下 2026-12-27 三轮报的是什么、哪些改了、哪些是允许的重复没有改。TST-D 的说明加的两句超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>

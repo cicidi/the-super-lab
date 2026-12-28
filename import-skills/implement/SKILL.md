@@ -24,6 +24,7 @@ metadata:
     - developers
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/a4351dd7ce7ab86cc94a183efb05abaccbae2470/skills/engineering/implement/SKILL.md
+  imported: "2026-08-02"
 ---
 
 # implement
@@ -59,8 +60,8 @@ finished but not marked is work someone will start again.
 The tracker is the one /spec-ticket step 3 finds: `coworker tracker resolve`, or,
 when `coworker` is not on PATH, has no `tracker` command, exits non-zero or does not
 print one JSON object, the `tracker:` line: the project's `CLAUDE.local.md` first, then
-`~/.claude/CLAUDE.md` (`local` when neither has one). In SDD it is the private
-repo `github:cicidi/agent-job-tracker`. Every tracker change goes through the
+`~/.claude/CLAUDE.md` (`local` when neither has one). In SDD it is a private
+repo, `github:<owner>/<tracker repo>`. Every tracker change goes through the
 operations in /spec-ticket's "Claim, handoff, resume" section (SDD ARD-CT).
 
 - **Resume first.** On a new branch, worktree or session, run spec-ticket

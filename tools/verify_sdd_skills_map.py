@@ -34,4 +34,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import cli_help
+
+    cli_help.show(__doc__)
     main()

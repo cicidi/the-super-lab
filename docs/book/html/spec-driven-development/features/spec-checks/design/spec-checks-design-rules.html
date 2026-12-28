@@ -184,7 +184,7 @@
 <td>按一张固定的文字模式表，给每条规则设 <code>method</code> 和 <code>check</code></td>
 <td><code>updated &lt;文件&gt;; python-tagged items: N</code></td>
 <td>0</td>
-<td>每次都重写清单文件，没有试运行</td>
+<td>重写清单文件；加 <code>--check</code> 时不写，再跑会改动文件就是 1</td>
 </tr>
 </tbody></table></div>
 <p>前三个在机械闸门里跑。后两个在 design 改了以后由人手工跑，SDD 的 test-plan 把这件事写成那里的 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-M">TST-M</a>。 出处工具和扫描器需要 PyYAML；统计工具会启动扫描器，所以也需要。另外两个只需要 Python 3。 前两个工具失败的路径，2026-12-25 在仓库的一份临时副本里试过：把一条规则的模块名改成不存在的名字，覆盖工具打印 <code>unknown check modules:</code> 并以 1 退出；把一条规则的出处行号加一，出处工具打印 <code>drifted</code> 并以 1 退出。</p>
@@ -402,6 +402,11 @@
 </tr>
 <tr>
 <td>0.13.0</td>
+<td>2026-12-27</td>
+<td><code>tag_must_registry_checks.py</code> 加 <code>--check</code>，再跑一次不改文件；<code>tools/</code> 的每个程序都有 <code>--help</code>（<a href="../../../../../../../tests/test_tool_help.py"><code>tests/test_tool_help.py</code></a>）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-H-A">DSGN-H-A</a>：每个案例默认跑 3 次，怎样算通过改为引用 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a>；多打印每个案例一行，退出码看整套（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）</td>
 </tr>

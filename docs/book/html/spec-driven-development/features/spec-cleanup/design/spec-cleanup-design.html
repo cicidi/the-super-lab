@@ -66,7 +66,7 @@
 <li>这个仓库所有分支的提交信息。审查报告就是靠提交信息里的 <code>Spec-Review:</code> 一行被引用的。</li>
 <li>tracker 里没有关闭的 issue 的正文和评论。带 <code>feature:spec-cleanup</code> 标签的不算：清理功能自己的 issue 会列出候选，那不是留下它们的理由。</li>
 </ol>
-<p>   tracker 是哪个仓库由参数给出；没给时读 <code>tracker:</code> 那一行，先找项目的 <code>CLAUDE.local.md</code>，再找 <code>~/.claude/CLAUDE.md</code>。要把没关闭的 issue 全部读完（<code>gh</code> 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。</p>
+<p>   tracker 是哪个仓库由参数给出；没给时读 <code>tracker:</code> 那一行，先找项目的 <code>CLAUDE.local.md</code>，再找 <code>~/.claude/CLAUDE.md</code>；那一行只写 <code>github</code> 时，就是这个仓库自己（看 <code>origin</code> 的地址）。要把没关闭的 issue 全部读完（<code>gh</code> 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。</p>
 <p>匹配时不分大小写，网址编码（<code>%20</code>）、HTML 编码（<code>&amp;amp;</code>）和反斜杠先还原；文本可以是 UTF-8、UTF-16 或 GB18030。 匹配时先找完整的相对路径。只出现文件名、而这个名字在仓库里唯一时，也算引用。 只出现文件名、而同名文件不止一个时（例如 <code>index.html</code>），分不清指的是哪一个。按“拿不准的算被引用”，同名的文件都不进删除候选，清单里单列一节“可能被引用”，写出提到它的那句话，不给删除建议。 提到一个目录，等于引用了这个目录下的所有文件。算数的只有能对上唯一一个目录的路径，而且这个目录在某个 <code>raw</code> 或 <code>research</code> 目录之下（例如 <code>raw/notes/</code>）。只写 <code>raw/</code> 本身不算，否则什么都清不掉。 只写了一个目录名、没有带路径的（例如一句话里出现 <code>html-ppt/</code>），分不清是在引用还是只是提到，这个目录下的文件也进“可能被引用”一节。 写了路径但没写扩展名（<code>raw/2026-note</code>）、写成 <code>[[2026-note]]</code>、用了通配符（<code>raw/shot-*.png</code>）、写的是它发布后的 <code>.html</code> 网页，或者指向一个已经不在的 <code>raw/</code> 目录的，也进这一节。 写了路径、但对不上任何候选的（例如 <code>src/templates/</code>），说的是别的东西，不算引用。 清单里先写确定的引用，再写文档和提交，最后写网页；写不下的注明还有几处。 “可能被引用”一节里的行，人看过那句话之后仍然可以确认删除；脚本只是不替人建议。 导出的网页目录（一个目录里有 <code>.html</code>，还有它用到的样式、脚本或图片）当成一个整体：其中任何一个文件被引用，或者目录被提到，整个目录都留；都没有，整个目录在清单里占一行。只删其中一部分会让留下的网页打不开。 目录占的那一行下面，列出目录里每个文件的路径和校验和。 网页用到的样式、脚本和图片如果在这个目录之外，要留到网页清掉为止。怎么算“用到”：从网页出发，顺着链接一层层追下去；链接对不上文件时，同一个 <code>raw</code> 目录里同名的算用到。 这些文件要等用它的网页清掉之后，下一次扫描才列出来。 <code>raw/</code> 里面如果有另一个 git 仓库，整个跳过。 带锚点或行号的引用，记下它指向文件的哪一部分，给 <a class="id-ref" href="#DSGN-F">DSGN-F</a> 用。 tracker 查不到（没登录或没有网络）时，清单开头写明“没有查 tracker”，执行脚本拒绝按这份清单删除（<a class="id-ref" href="#QUES-D">QUES-D</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 候选分四类（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）。</strong> 扫描把每个旧文件归到下面一类：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -327,6 +327,11 @@
 </tr>
 <tr>
 <td>0.3.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：<code>tracker: github</code> 指这个仓库自己</td>
+</tr>
+<tr>
+<td>0.4.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-L">DSGN-L</a>：skill 的两处文字指向 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，不再指向本 feature；<a class="id-ref" href="#DSGN-M">DSGN-M</a>：类别和「什么算被引用」在 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a> 里也写一遍（skill-factory 的 <a class="id-ref" href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
 </tr>

@@ -94,7 +94,7 @@ then in `~/.claude/CLAUDE.md`; the first one found wins. Neither → `local`, wi
 `~/.coworker/tracker`. The host label is `host:` plus the `name:` value of `~/.coworker/machine.yaml`;
 with no such file, or no `name:` value in it, create issues without a host label and say so in the report.
 Values: `github` (the current repo's issues), `github:<owner>/<repo>` (that repo's issues; SDD uses
-`github:cicidi/agent-job-tracker`, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
+one private repo in this form, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
 In an SDD repo, ending at `local` here is not silent either, whether no line was found or the line
 says `local`: put the same warning at the top of the report (ARD-V).
 

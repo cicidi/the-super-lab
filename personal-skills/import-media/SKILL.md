@@ -75,13 +75,17 @@ left as written (a copied install), use the folder the skills were copied into.
 Run only the source the user names. When the user asks for the regular import and
 names no source, run both: GoPro first, then Takeout.
 
+Finding and reading the camera over USB works on Linux only (`gio`). On another system, such as
+macOS, put the card in a card reader and use `--source <mount point of the card>`; the rest is the same.
+
 When the script stops with `gio is not installed` or `rclone is not installed`, tell the user
 which program is missing and stop.
 
 ### 1. Check the destination
 
 Run `findmnt --target <IMPORT_MEDIA_DATA>`, with the data directory from the
-environment or the config file, and confirm the options start with `rw`.
+environment or the config file, and confirm the options start with `rw`. macOS has no
+`findmnt`: take the disk from `df <IMPORT_MEDIA_DATA>` and see that its line in `mount` does not say `read-only`.
 If the disk is missing or read-only, stop and tell the user.
 
 ### 2. GoPro

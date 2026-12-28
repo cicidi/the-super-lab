@@ -65,7 +65,7 @@ last_verified: 2026-12-14
    符号链接算引用了它指向的文件。
 2. 这个仓库所有分支的提交信息。审查报告就是靠提交信息里的 `Spec-Review:` 一行被引用的。
 3. tracker 里没有关闭的 issue 的正文和评论。带 `feature:spec-cleanup` 标签的不算：清理功能自己的 issue 会列出候选，那不是留下它们的理由。
-   tracker 是哪个仓库由参数给出；没给时读 `tracker:` 那一行，先找项目的 `CLAUDE.local.md`，再找 `~/.claude/CLAUDE.md`。要把没关闭的 issue 全部读完（`gh` 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。
+   tracker 是哪个仓库由参数给出；没给时读 `tracker:` 那一行，先找项目的 `CLAUDE.local.md`，再找 `~/.claude/CLAUDE.md`；那一行只写 `github` 时，就是这个仓库自己（看 `origin` 的地址）。要把没关闭的 issue 全部读完（`gh` 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。
 
 匹配时不分大小写，网址编码（`%20`）、HTML 编码（`&amp;`）和反斜杠先还原；文本可以是 UTF-8、UTF-16 或 GB18030。
 匹配时先找完整的相对路径。只出现文件名、而这个名字在仓库里唯一时，也算引用。
@@ -258,4 +258,5 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | DSGN-E、DSGN-J：有受保护块的文件不清理 |
 | 0.2.1 | 2026-12-27 | Alternatives Considered 里的四个 ARD 和 DSGN-H 里的 PRD-B 带上链接；DSGN-J、Further Notes、Reversibility 提到的数值注明出处 DSGN-I、DSGN-N、ARD-J（SDD 的 ARD-EF） |
-| 0.3.0 | 2026-12-27 | DSGN-L：skill 的两处文字指向 `CLEANUP.md`，不再指向本 feature；DSGN-M：类别和「什么算被引用」在 `CLEANUP.md` 里也写一遍（skill-factory 的 ARD-S） |
+| 0.3.0 | 2026-12-27 | DSGN-D：`tracker: github` 指这个仓库自己 |
+| 0.4.0 | 2026-12-27 | DSGN-L：skill 的两处文字指向 `CLEANUP.md`，不再指向本 feature；DSGN-M：类别和「什么算被引用」在 `CLEANUP.md` 里也写一遍（skill-factory 的 ARD-S） |

@@ -650,7 +650,7 @@ flowchart TD
   blk{"每个阻塞它的 issue 都是 CLOSED，<br/>而且 stateReason 是 COMPLETED 吗？"}
   keep["留下它"]
   np{"有阻塞它的 issue 是<br/>按 NOT_PLANNED 关闭的吗？"}
-  rescope["3. 那个阻塞项是范围外，不是已解决：给这个<br/>brief 重新划定范围（gh issue edit N<br/>--remove-blocked-by BLOCKER），<br/>或者也划到范围外"]
+  rescope["3. 那个阻塞项是范围外，不是已解决：给这个<br/>brief 重新划定范围（gh issue edit N<br/>--remove-blocked-by BLOCKER，旧版 gh 用 GraphQL），<br/>或者也划到范围外"]
   f4["4. 取编号最小的"]
   done(["结束：这个 brief 就是下一个"])
   start --> f1
@@ -841,7 +841,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：SDD 仓库，要提交或推送<br/>一个对已提交文档的改动"])
-  site[["提交之前重建这一个站点：<br/>python3 tools/build_sdd_site.py"]]
+  site[["提交之前重建这一个站点：<br/>python3 tools/build_sdd_site.py，<br/>别的仓库按 spec-publish 说的做"]]
   only{"这次提交只改了<br/>任务状态和测试结果吗？"}
   ask[/"问用户要不要先运行 spec-review"/]
   ans{"用户说要吗？"}
@@ -974,4 +974,5 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.3.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.3 | 2026-12-27 | DSGN-C：SDD 里认领的写法不再抄，改成引用 SDD 的 PIPE-H-D；DSGN-F：SDD 仓库用哪个 tracker 注明出处 PIPE-H-A（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.4.0 | 2026-12-27 | 订正 DSGN-I、DSGN-G、Drawbacks、Implementation Decisions：说法和出处、现在的实现对齐 |
-| 0.5.0 | 2026-12-27 | Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 `Tracker:` 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
+| 0.5.0 | 2026-12-27 | 图：旧版 `gh` 去掉阻塞关系的办法，别的仓库怎么重建站点；查询 brief 的命令能一页页读完；正文不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
+| 0.6.0 | 2026-12-27 | Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 `Tracker:` 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
