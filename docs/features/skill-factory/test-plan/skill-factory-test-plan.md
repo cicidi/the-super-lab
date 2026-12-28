@@ -175,7 +175,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-R | TST-H、TST-I、TST-R |
 | PRD-S | TST-Q |
 | PRD-T | TST-J、TST-K、TST-L |
-| PRD-U | 没有实现，还没有用例（design 的 QUES-E） |
+| PRD-U | 还没有用例：由用户点名、靠人做（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） |
 | PRD-V | TST-S |
 | PRD-W | TST-A、TST-B |
 | PRD-X | TST-Y |
@@ -207,3 +207,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.2.1 | 2026-12-27 | TST-AB 跑过 |
 | 0.3.0 | 2026-12-27 | 加 TST-AC：spec-write 的措辞检查，跑过一次 |
 | 0.4.0 | 2026-12-27 | 加 TST-AD：prototype 选网页还是终端，跑过一次 |
+| 0.4.1 | 2026-12-27 | 追溯表 PRD-U 一行跟上 ARD-P |

@@ -268,7 +268,7 @@
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 收进常用的本地 skill</td>
 <td>没有设计</td>
-<td>没做，见 <a class="id-ref" href="#QUES-E">QUES-E</a></td>
+<td>靠人：用户点名以后由 agent 收进来，没有专门的步骤（<a href="../decision-history/skill-factory-decision-history.html#ard-p">ARD-P</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-V">PRD-V</a> 名字带出处</td>
@@ -405,9 +405,9 @@
 <td><a class="id-ref" href="#QUES-D">QUES-D</a>；<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-V">DSGN-V</a></td>
 </tr>
 <tr>
-<td>常用的本地 skill 怎么自动收进来</td>
+<td>常用的本地 skill 怎么收进来</td>
 <td>人决定</td>
-<td><a class="id-ref" href="#QUES-E">QUES-E</a>；会话 71979623</td>
+<td><a class="id-ref" href="#QUES-E">QUES-E</a>；<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a></td>
 </tr>
 <tr>
 <td>SDD 以外的 skill 要不要自动测试</td>
@@ -463,8 +463,8 @@
 </tr>
 <tr>
 <td id="QUES-E"><a id="ques-e"></a><a class="id-ref" href="#QUES-E">QUES-E</a></td>
-<td>“调用超过 10 次就收进来”（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a>）要不要做？</td>
-<td>已定（agent 按用户 2026-12-25「别再问我了」定）：不做；需要时由用户说要收哪个 skill</td>
+<td>“调用超过 10 次就收进来”（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 原来的要求）要不要做？</td>
+<td>已定（用户 2026-12-27 确认）：不做；由用户点名要收哪个 skill（<a href="../decision-history/skill-factory-decision-history.html#ard-p">ARD-P</a>）</td>
 <td>cicidi</td>
 <td>no</td>
 </tr>
@@ -665,6 +665,11 @@
 <td>0.3.3</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a> 的检查项和 CI 触发条件改成引用分篇的 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-W">DSGN-W</a>、<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a>；Solution、<a class="id-ref" href="#DSGN-BA">DSGN-BA</a>、Drawbacks、Reversibility 注明 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>、<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-W">DSGN-W</a> 和 spec-publish 的 <a class="id-ref" href="../features/spec-publish/design/spec-publish-design.html#DSGN-B">DSGN-B</a>；四处“见某条”“按某条”带上链接（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 一行和 <a class="id-ref" href="#QUES-E">QUES-E</a>：用户确认由用户点名才收（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

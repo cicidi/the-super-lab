@@ -137,7 +137,7 @@
 <p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a> 一处修改，装进三个工具。</strong> 源仓库是唯一的源头。改完以后，同一份 skill 部署到 Claude Code、OpenCode 和 Cursor（用户 2026-09-24，会话 ef7cf4dd）。</p>
 <p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a> 归属边界。</strong> 和 walter-worker 运行有关的 skill 放在 walter-worker，其余的放在这里（用户 2026-08-02，会话 b682481a）。</p>
 <p><strong><a class="id-ref" href="#PRD-T">PRD-T</a> 自己造自己。</strong> 创建、修改、导入 skill 的流程，本身也是工厂里的 skill。</p>
-<p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 收进常用的本地 skill。</strong> 一个只在本机的 skill 被调用超过 10 次，就收进 <code>personal-skills/</code>（用户 2026-07-24，会话 71979623）。</p>
+<p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a> 收进常用的本地 skill。</strong> 用户点名要收哪个只在本机的 skill，就把它收进 <code>personal-skills/</code>；不按调用次数自动收（<a href="../decision-history/skill-factory-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong id="PRD-V"><a id="prd-v"></a><a class="id-ref" href="#PRD-V">PRD-V</a> 名字带出处。</strong> 在支持的工具里，skill 的名字前面带着它所属的包名，让人看得出它是自己写的、个人用的，还是从哪个仓库导入的。源文件里的名字不变（用户 2026-12-25，会话 8613cccd）。</p>
 <p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 装成插件后仍找得到文件。</strong> 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。 skill 引用自己文件夹以外的文件时，从插件的根目录写起（<code>${CLAUDE_PLUGIN_ROOT}/…</code>），不用 <code>../</code> 这样的相对路径。</p>
 <p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 每个分支都写明怎么走。</strong> skill 里每个判断的每个分支，都要写明接下来做什么。 画流程图时如果发现有分支没写明，先在图里标「没有写」，不猜；等规则补进 skill 以后，图里就不再留这个标记（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-K">QUES-K</a>）。</p>
@@ -305,6 +305,11 @@
 <td>0.3.2</td>
 <td>2026-12-27</td>
 <td>目标表一行注明 <a class="id-ref" href="#PRD-G">PRD-G</a>，<a class="id-ref" href="../design/skill-factory-design.html#QUES-C">QUES-C</a> 和 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-D">IMPL-D</a> 带上链接（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#PRD-U">PRD-U</a>：由用户点名才收，不再按调用次数（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

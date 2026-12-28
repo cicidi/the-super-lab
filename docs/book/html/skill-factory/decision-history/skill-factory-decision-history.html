@@ -41,6 +41,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-P">ARD-P</a></td>
+<td>2026-12-27</td>
+<td>本机的 skill 由用户点名才收进 <code>personal-skills/</code>，不按调用次数自动收</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-O">ARD-O</a></td>
 <td>2026-12-26</td>
 <td>检查全部 skill：致命的问题直接改；移除 <code>english-grammar-fix</code>，spec 留作记录；其余不合并</td>
@@ -775,6 +780,12 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-p"></a>
+<h4 id="ARD-P"><a class="id-ref" href="#ARD-P">ARD-P</a></h4>
+<p><strong>Depends on:</strong> none</p>
+<p><strong>决策。</strong> <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 改成：用户点名要收哪个只在本机的 skill，才把它收进 <code>personal-skills/</code>。原来的要求是调用超过 10 次就收（用户 2026-07-24，会话 71979623）。</p>
+<p><strong>原因。</strong> agent 在 2026-12-25 定了不做自动收（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-E">QUES-E</a>），PRD 却没有跟着改。用户 2026-12-27 说「按你的建议改 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a>，<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a> 保留」（会话 f66ff85c），建议就是由用户点名。</p>
+<p><strong>没有改的。</strong> <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a>（目录由脚本生成）照旧是要求；现在目录仍是手写的。</p>
 <a id="ard-o"></a>
 <h4 id="ARD-O"><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
 <p><strong>决策。</strong> 用户 2026-12-26 要求检查每个 skill 有没有价值、能不能合并、有没有旧的或错的内容，并说「致命问题直接改,不致命的,保留」（会话 24324874）。这里的致命问题，是指照着做会失败、会写错地方，或者会丢失、泄露数据。</p>
@@ -2769,6 +2780,11 @@
 <td>0.3.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#ARD-B">ARD-B</a>、<a class="id-ref" href="#ARD-F">ARD-F</a>：写明当时未定的两个问题后来怎么定的；<a class="id-ref" href="#ARD-E">ARD-E</a> 的“下面的表”改为“上面的表”</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-P">ARD-P</a>：<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 由用户点名才收</td>
 </tr>
 </tbody></table></div>
       </div>
