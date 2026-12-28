@@ -76,11 +76,11 @@ skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker res
 
 写完评论后再读一遍：如果有另一条仍然有效的 `claimed-by:` 写在自己的前面，就是两个会话同时认领了，先写的算数，后写的一方评论 `released:` 后停下。
 
-认领在两种情况下可以被接手：一是认领后写过交接，issue 下有一条比它新的 `handed-off:` 评论（见 PIPE-H-E）；二是认领超过 24 小时，算过期。接手时写一条新的 `claimed-by:` 评论。
+认领在两种情况下可以被接手：一是认领后写过交接，issue 下有一条比它新的 `handed-off:` 评论（见 [PIPE-H-E](#pipe-h-e--交接清单)）；二是认领超过 24 小时，算过期。接手时写一条新的 `claimed-by:` 评论。
 
 ## PIPE-H-E — 交接清单
 
-spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-design-feature-context.md)。评论的第一行是 `## Handoff`，格式如下：
+spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)。评论的第一行是 `## Handoff`，格式如下：
 
 ```markdown
 ## Handoff — <日期> — <分支> @ <工作目录>
@@ -135,3 +135,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | — | 2026-12-16 | PIPE-H-A 先问 `coworker tracker resolve`（写明它的顺序和何时退回 `tracker:` 一行），本地 tracker 在 `~/.coworker/tracker/`；PIPE-H-B 加 `host:` 标签，写明机器名从哪来、为什么分机器；PIPE-H-G 接受本地 tracker 的路径（walter-worker install-and-uninstall 的 ARD-G、DSGN-E） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | PIPE-H-E 两句注明出处 PIPE-H-D、PIPE-H-L；PIPE-H-F 的 PIPE-A-E 加链接（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-27 | PIPE-H-D 里的 PIPE-H-E 带上链接；PIPE-H-E 里 PIPE-H-L 的链接带上锚点（SDD 的 ARD-EF） |

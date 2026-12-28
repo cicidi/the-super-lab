@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.61"
+  spec_bundle_version: "1.0.63"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "6337d1f4"
+  spec_git_sha: "12fdf1c8"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.61` · built 2026-12-27 · git `6337d1f4`
+> **SDD spec bundle** `1.0.63` · built 2026-12-27 · git `12fdf1c8`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-pipeline
@@ -82,7 +82,7 @@ Ask: run **spec-review** on changed spec? Record if user declines.
 
 ### Recap (on request)
 
-List: phase, last actions, open items, recommended next skill (**INTEGRATIONS.md** table). Use **`RECAP-TEMPLATE.md`** format. Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
+List what the recap payload names, the recommended next skill included: see [INTEGRATIONS.md](INTEGRATIONS.md#recap-payload-pipe-a5). Use **`RECAP-TEMPLATE.md`** format. Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
 
 ### Step 6: Human-readable HTML reader (optional)
 

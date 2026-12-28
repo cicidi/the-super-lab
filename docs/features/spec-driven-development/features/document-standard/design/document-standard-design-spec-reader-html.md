@@ -104,8 +104,8 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 来源：reader PRD 的 PRD-D、PRD-H、PRD-S。
 
 - 正文里出现的编号（`PRD-`、`DSGN-`、`ARD-`、`IMPL-`、`TST-`、`PIPE-`、`QUES-`）要链到它的定义。编号前面写明了出处（例如「parent design 的 DSGN-A」或 `<feature>/<编号>`），就链到那个 feature。没写出处，才先找本 feature；本 feature 里没有，再链到 parent。
-- 指向 `docs/features/` 下 `.md` 的链接，改成指向 `docs/book/html/` 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 DSGN-N-L），链到汇编页里对应的那一节。
-- 指向其他已存在文件的链接，直接链到那个文件。网页写到项目外面时除外，见 DSGN-N-F。
+- 指向 `docs/features/` 下 `.md` 的链接，改成指向 `docs/book/html/` 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 [DSGN-N-L](#dsgn-n-l--左侧目录的序号和层级)），链到汇编页里对应的那一节。
+- 指向其他已存在文件的链接，直接链到那个文件。网页写到项目外面时除外，见 [DSGN-N-F](#dsgn-n-f--什么时候重新生成)。
 
 #### DSGN-N-L — 左侧目录的序号和层级
 
@@ -253,3 +253,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | — | 2026-12-26 | DSGN-N-F、DSGN-N-K、DSGN-N-L 写明对应的 PRD-Q 到 PRD-T |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Problem Statement 里的「L1 永远不删」注明出处是入口 design 的 DSGN-I（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-27 | DSGN-N-K 里的 DSGN-N-L、DSGN-N-F 带上链接（SDD 的 ARD-EF） |

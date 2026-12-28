@@ -53,7 +53,7 @@
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 每个项目只显示主检出。</strong> 主检出（main checkout）指 <code>git clone</code> 得到的那个目录。 linked worktree 指用 <code>git worktree add</code> 给同一个仓库另开的工作目录，通常对应一个还没合并的分支。 网站显示每个仓库的主检出，不显示它的 linked worktree（SKILL.md:43-44）。 所以只有 worktree 里有站点、主检出里没有站点的项目，不出现在列表里（SKILL.md:79）。 出处：agent 问该链接哪些目录，用户选了&quot;Main checkout only&quot;（用户 2026-12-06，会话 27f2734d 的提问记录）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 合并后先更新主检出。</strong> 分支合并之后，agent 先在主检出里运行 <code>git pull --ff-only</code>（SKILL.md:44）。 主检出里有没提交的改动，或者它不在默认分支上时，agent 停下并告诉用户（design 的 <a class="id-ref" href="../design/spec-publish-design.html#QUES-I">QUES-I</a>）。 SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a> 也写了&quot;合并后先更新主检出&quot;；&quot;停下并告诉用户&quot;这一句只在 SKILL.md 里，用户有没有单独要求过，属于 UNKNOWN。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 发布前问页面是否要重建。</strong> 在有 <code>docs/features/</code> 的仓库里，如果那里的 markdown 比 <a href="../../../../index.html"><code>docs/book/html/index.html</code></a> 新，或者还没有这个页面，agent 先问用户要不要重建（SKILL.md:46-48）。 这一步出自 SKILL.md；用户有没有单独要求过，属于 UNKNOWN。</p>
-<p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 在 linked worktree 里只重建那里的页面。</strong> 在 linked worktree 里运行本 skill 时，<code>/specs/</code> 不参与（SKILL.md:50）。 agent 问用户，在那个 worktree 里重建页面，告诉用户重建了哪个页面，然后结束（SKILL.md:51-53）。 这一段由 commit <code>3da0c77</code>（2026-12-13）加入；为什么加，见 design 的 <a class="id-ref" href="../design/spec-publish-design.html#QUES-G">QUES-G</a>。</p>
+<p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 在 linked worktree 里只重建那里的页面。</strong> 在 linked worktree 里运行本 skill 时，<code>/specs/</code> 不参与（SKILL.md:50）。 agent 问用户，在那个 worktree 里重建页面，告诉用户重建了哪个页面，然后结束（SKILL.md:51-53）。 这一段由 commit <code>3da0c77</code>（2026-12-13）加入；为什么加，见 design 的 <a href="../design/spec-publish-design.html">QUES-G</a>。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 刷新项目列表。</strong> agent 运行 随 dashboard 安装的链接脚本 <code>coworker.dashboard.link_specs</code>。 SKILL.md 说这个脚本把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。</p>
 <p><strong id="PRD-I"><a id="prd-i"></a><a class="id-ref" href="#PRD-I">PRD-I</a> 检查结果，401 不算看到页面。</strong> 发布后按 Goals 里的完成标准检查（SKILL.md:62-65）。 401 是&quot;需要登录&quot;的 HTTP 状态码，它只证明服务器在运行。 得到 401 时，agent 请用户自己打开页面，或者如实说没有看到页面（SKILL.md:65-66）。</p>
 <p><strong id="PRD-J"><a id="prd-j"></a><a class="id-ref" href="#PRD-J">PRD-J</a> 不碰 dashboard 的密码。</strong> agent 不打印 dashboard 的密码，也不向用户索要（SKILL.md:73）。</p>
@@ -113,6 +113,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>开头的行号差和改动历史不再抄一遍，改成引用 design 的 <a href="../design/spec-publish-design.html#ref-vxs">REF-VXS</a>；Overview 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-L">DSGN-L</a> 带上链接，两个网址和「只链接」注明 <a class="id-ref" href="#PRD-A">PRD-A</a>、<a class="id-ref" href="#PRD-B">PRD-B</a>；Goals 的完成标准注明 design 的 <a class="id-ref" href="../design/spec-publish-design.html#DSGN-H">DSGN-H</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#PRD-G">PRD-G</a> 里 design 的 <a class="id-ref" href="../design/spec-publish-design.html#QUES-G">QUES-G</a> 带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

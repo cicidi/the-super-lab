@@ -134,7 +134,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 2. 删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。
 3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 DSGN-K。
 
-**`raw/` 目录。** `raw/` 放本地草稿，在 `.gitignore` 里用 `docs/features/**/raw/` 排除；两个星号表示任意层级，sub-feature 下的 `raw/` 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（[ARD-BW](../../../decision-history/spec-driven-development-decision-history.md#ard-bw)）；但它不是权威出处，权威的是写进正式文档的那句结论。
+**`raw/` 目录。** `raw/` 放本地草稿，在 `.gitignore` 里用 `docs/features/**/raw/` 排除；两个星号表示任意层级，sub-feature 下的 `raw/` 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX（[DSGN-C](#dsgn-c--不能提交的文件)）。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（[ARD-BW](../../../decision-history/spec-driven-development-decision-history.md#ard-bw)）；但它不是权威出处，权威的是写进正式文档的那句结论。
 
 | 子目录 | 放什么 | 文件名 |
 |---|---|---|
@@ -337,7 +337,7 @@ design 的 `## Flow` 一节例外：那里的 Mermaid 流程图就是正文，�
 
 研究类题目的前缀见 research-standard design 的 [DSGN-E](../../research-standard/design/research-standard-design.md#dsgn-e--编号规则)。
 
-`REF` 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 DSGN-E 的「引用」。出处只改措辞、意思没变的，`REF` 编号不变。
+`REF` 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 [DSGN-E](#dsgn-e--格式) 的「引用」。出处只改措辞、意思没变的，`REF` 编号不变。
 
 **编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。
 
@@ -377,19 +377,19 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **写：** 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。
 
-**不写：** 类的层级结构、私有方法、框架内部的细节。按 DSGN-I 删减时，这些本来就不该出现。
+**不写：** 类的层级结构、私有方法、框架内部的细节。按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减时，这些本来就不该出现。
 
 **判断方法：** 如果实现可以改、而外部看到的行为不变，那这部分就不该写进 design。
 
 **AI 读文档的顺序：** 全局规则、领域 design、架构、接口约定、例子和测试、代码。如果回答一个很窄的问题也要读完整篇 design，说明 design 的边界划得不对，应该重新拆分。
 
-行数和拆分见 DSGN-B，编号见 DSGN-F。
+行数和拆分见 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分)，编号见 [DSGN-F](#dsgn-f--编号以及怎么改已有正文)。
 
 ---
 
 ### DSGN-I — 内容的四个优先级
 
-文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 DSGN-B 拆分篇（[ARD-H](../../../decision-history/spec-driven-development-decision-history.md#ard-h)）。
+文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 [DSGN-B](#dsgn-b--文档类型目录文件名行数上限拆分) 拆分篇（[ARD-H](../../../decision-history/spec-driven-development-decision-history.md#ard-h)）。
 
 | 级别 | 包括什么 | 删减时 |
 |---|---|---|
@@ -402,7 +402,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 ### DSGN-J — decision-history 怎么写
 
-**它是什么。** decision-history 是所有决定的索引加正文：Decision Log 一行一条，Evidence Appendix 每条一节（格式见 DSGN-E）。它不是 PRD 或 design 的摘要。
+**它是什么。** decision-history 是所有决定的索引加正文：Decision Log 一行一条，Evidence Appendix 每条一节（格式见 [DSGN-E](#dsgn-e--格式)）。它不是 PRD 或 design 的摘要。
 
 **顺序。** 新决定写在 Decision Log 的最上面，越往下越早。
 
@@ -410,7 +410,7 @@ design 管「想要怎样」，代码管「现在怎样」和内部结构。机�
 
 **编号。** `ARD-` 加字母（DSGN-F），分配后不能改。表格里的编号和 `### ARD-A — …` 小节标题里的编号一致。
 
-**推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（[ARD-CR](../../../decision-history/spec-driven-development-decision-history.md#ard-cr)）。哪些文件可以用删除线，见 [DSGN-F](#dsgn-f--编号以及怎么改已有正文) 的「改已有正文」（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）。
+**推翻旧决定。** 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 [DSGN-I](#dsgn-i--内容的四个优先级) 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 [ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（[ARD-CR](../../../decision-history/spec-driven-development-decision-history.md#ard-cr)）。哪些文件可以用删除线，见 [DSGN-F](#dsgn-f--编号以及怎么改已有正文) 的「改已有正文」（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)）。
 
 **依赖哪些决定（NICE）。** 2026-12-27 起的新决定，在附录里写一行 `**Depends on:** ARD-X, ARD-Y`，列出它靠哪几条决定才成立；一条都没有就写 `none`（parent PRD 的 PRD-AB，[ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)）。依赖别的 feature 的决定，写成 `<feature>/ARD-X`。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。
 
@@ -542,7 +542,7 @@ Unknowns 列出没能确定的事和已经查过的来源。
 
 ## Further Notes
 
-**历史上不合规的例子。** 例如 `skill-factory/design/` 等。将来要迁移时，按 DSGN-M 逐项处理。
+**历史上不合规的例子。** 例如 `skill-factory/design/` 等。将来要迁移时，按 [DSGN-M](#dsgn-m--质量门槛) 逐项处理。
 
 **2026-11-07 加入的规则在哪里。** 这些规则来自 ARD-AM 到 ARD-BE。其中的 MUST 已经写进对应小节的正文：翻译副本在 DSGN-C；引用代码、impl-plan 正文、未决问题清单在 DSGN-E；对照表和旧锚点在 DSGN-F。其余的是 NICE，列在 DSGN-M。
 
@@ -668,3 +668,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.7.0 | 2026-12-27 | DSGN-E「精简」：流程图都画全；三个问题每篇都要想（parent ARD-EE） |
 | 0.8.0 | 2026-12-27 | DSGN-E：新增「引用」，精简一条跟着改；DSGN-F：加 `REF` 编号；DSGN-I：L4 一行的「引用」改成「摘抄的资料」（parent ARD-EF）。用户说这次是大规模改动，按例外做（parent ARD-ED） |
 | 0.8.1 | 2026-12-27 | Implementation Decisions、DSGN-B、DSGN-E、DSGN-F、DSGN-J、DSGN-O 里重复写的句子改成引用本篇的 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-I 和 parent design 的 DSGN-A；指向 research-standard 的 DSGN-B、DSGN-D、DSGN-E 的三处加上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.8.2 | 2026-12-27 | DSGN-F、DSGN-H、DSGN-I、DSGN-J 和 Further Notes 里「见某条」「按某条」的编号带上链接；DSGN-B 的 `raw/` 目录一段注明 DSGN-C（SDD 的 ARD-EF） |

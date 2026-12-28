@@ -92,6 +92,6 @@ if the implementation can change while externally observable behavior does not, 
 6. Never delete L1.
 7. If the document is still over its type's DSGN-B hard cap (SPEC-STANDARD Size), the boundary is wrong. Split it on
    a bounded context, domain, ownership, or lifecycle edge and name the parts by
-   the rules in `SKILL.md`.
+   the rules in [NAMING.md](NAMING.md#splitting-a-spec-or-a-plan).
 
 Deleting L1 to fit a size cap is a defect, not an optimization.

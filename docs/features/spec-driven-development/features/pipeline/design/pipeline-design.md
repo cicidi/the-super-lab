@@ -29,7 +29,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 
 1. **Create（立项）**：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 tracker 里的地图 issue（PIPE-C，[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)）。feature 目录要等 Map 阶段人确认后才建（PIPE-D 第 5 步）。
 2. **Map（摸底）**：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿（PIPE-D）。可以用一个可替换的访谈辅助工具（例如 research 的访谈方法）；进度记在 wayfinder 的地图里（PIPE-H）。
-3. **Converge（收敛）**：PRD、design、decision-history 三篇反复打磨，直到满足 PIPE-E 的收敛条件。
+3. **Converge（收敛）**：PRD、design、decision-history 三篇反复打磨，直到满足 [PIPE-E](#pipe-e--converge收敛) 的收敛条件。
 4. **Downstream（下游）**：从 design 同时写出 test-plan 和 impl-plan，两篇互不依赖（PIPE-F；和 parent PRD 的 Solution 一致）。
 
 ## User Stories
@@ -43,7 +43,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 - **分工：** 标准写在三份标准文件里（parent design 的 [DSGN-D](../../../design/spec-driven-development-design.md#dsgn-d)）；写文档用 spec-write；审文档用 spec-review。进度规则由 wayfinder 执行，认领、交接和工单由 spec-ticket 执行（ARD-CT）。spec-pipeline 和 spec-organize 都不是入口（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 - **Map 以访谈为主：** 由 AI 判断下一步做什么，feature 目录等人确认后才建，见 [PIPE-D](#pipe-d--map摸底) 第 2 步和第 5 步（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
 - **访谈辅助可替换：** Map 阶段的访谈辅助工具通过 PIPE-G 的推荐表使用，随时可以换。wayfinder 另外负责进度规则，是交付物（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
-- **进度记在哪：** 进度和交接记在私有 tracker 的 issue 里，规则见 PIPE-H（ARD-CT、[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+- **进度记在哪：** 进度和交接记在私有 tracker 的 issue 里，规则见 [PIPE-H](#pipe-h--进度记录)（ARD-CT、[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 - **进度回顾不是正式记录：** recap 是生成给人看的，不是真相来源。真相来源是 tracker 里的进度记录（issue 和交接评论）加上已提交的文档。
 - **不引入重框架：** 后期的任务管理接入别的 skill，本篇不引入 BMAD、GSD 这类完整的项目管理框架。
 - **协作：** 读上游文档，不悄悄改。发现冲突时按「发现、报告、问人」处理（document-standard 的 DSGN-G）。
@@ -61,7 +61,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 - **PIPE-A-C**：文档内容的增删改由 spec-write 做。格式类 MUST 的问题（例如标题写法、frontmatter 字段）可以由 spec-organize 的 Lint 模式直接修。任务状态和测试结果这两种标记由 implement 和 auto-tdd 直接写（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。三者都遵守 parent design 的 [DSGN-A](../../../design/spec-driven-development-design.md#dsgn-a)（每次改动的大小上限）（[ARD-BV](../../../decision-history/spec-driven-development-decision-history.md#ard-bv)）。
 - **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。只改任务状态和测试结果的提交不用问，也不用这一行（[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)）。
 - **PIPE-A-E**：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。
-- **PIPE-A-F**：维护和读取 PIPE-H 定义的进度记录；按 PIPE-G 的表推荐 skill。
+- **PIPE-A-F**：维护和读取 [PIPE-H](#pipe-h--进度记录) 定义的进度记录；按 [PIPE-G](#pipe-g--每个阶段推荐的-skill) 的表推荐 skill。
 - **PIPE-A-G**：停下之前写交接清单；新的分支或工作目录接手 feature 时，先读最新的交接再开始（[tracker 和交接](pipeline-design-tracker.md) 的 PIPE-H-E、PIPE-H-F）。
 - **PIPE-A-H**：检出没有 feature 时不改文件，先按 [每个会话都有 feature](pipeline-design-feature-context.md) 的 PIPE-H-J 补上（ARD-DB）。
 
@@ -596,7 +596,7 @@ flowchart TD
 
 ## Further Notes
 
-Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions](#open-questions)。
+Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事项见 [Open Questions](#open-questions)。
 
 **子条款编号对照。** 2026-11-20 起，子条款从数字改成字母，和 document-standard 的 DSGN-F 一致（[ARD-BR](../../../decision-history/spec-driven-development-decision-history.md#ard-br)）：
 
@@ -640,7 +640,7 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 ## Reversibility
 
 - 阶段是叠加的：去掉 Map，不影响 Create、Converge、Downstream。
-- wayfinder 或 spec-ticket 不可用时，人在 tracker 网页上按 PIPE-H 的格式手工维护 issue 和交接评论。
+- wayfinder 或 spec-ticket 不可用时，人在 tracker 网页上按 [PIPE-H](#pipe-h--进度记录) 的格式手工维护 issue 和交接评论。
 
 ## Change Log
 
@@ -687,3 +687,4 @@ Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 [Open Questions]
 | 0.2.0 | 2026-12-26 | PIPE-E-A 和未决问题表的关键字改用英文（parent ARD-DX） |
 | 0.2.1 | 2026-12-26 | PIPE-L：写明依据一栏和未决问题的回答一栏分别写什么 |
 | 0.2.2 | 2026-12-27 | 「分工」「Map 以访谈为主」和 PIPE-I 的齐备一条改成引用 parent design 的 DSGN-D、本篇的 PIPE-D、parent design 的 DSGN-E；PIPE-A-C 的 DSGN-A 带上链接；Solution、PIPE-A、Testing Decisions 的几句注明出处 PIPE-C、PIPE-D、PIPE-F、PIPE-H-G、PIPE-E-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.3 | 2026-12-27 | Solution、Implementation Decisions、PIPE-A、Further Notes 和 Reversibility 里的 PIPE-D、PIPE-E、PIPE-G、PIPE-H 带上链接（SDD 的 ARD-EF） |

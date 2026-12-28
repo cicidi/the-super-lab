@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git ec0c0cb5 -->
+<!-- SDD reader · source .md · git 12fdf1c8 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -3882,7 +3882,7 @@ flowchart TD
 </tr>
 <tr>
 <td><code>skills/spec-organize/tests/mock-mcp/</code></td>
-<td>所有例子共用的 mock MCP 客户端和服务器，提供几个固定的工具；调用时打印调用记录，不真的下单</td>
+<td>所有例子共用的 mock MCP 客户端和服务器，提供几个固定的工具；调用时打印调用记录，不真的下单（<a href="prd/spec-driven-development-prd.html">PRD-O</a>）</td>
 </tr>
 <tr>
 <td><code>skills/spec-organize/tests/fixtures/neg/&lt;check&gt;/</code></td>
@@ -5055,6 +5055,11 @@ flowchart TD
 <td>0.10.1</td>
 <td>2026-12-27</td>
 <td>开头一句、Test Scope 的「parent 和 sub-feature」和 Scoring 的门槛里抄的规则去掉，改成引用 parent design 的 DSGN-D、DSGN-E 和 TST-L；Test Scope、TST-V、TST-AG、TST-BH 里代替规则的编号带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.10.2</td>
+<td>2026-12-27</td>
+<td>Test Assets 里 mock MCP 一行注明 PRD-O（SDD 的 ARD-EF）</td>
 </tr>
 </tbody></table>
 </div>
@@ -6956,7 +6961,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <ol>
 <li><strong>Create（立项）</strong>：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 tracker 里的地图 issue（PIPE-C，<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）。feature 目录要等 Map 阶段人确认后才建（PIPE-D 第 5 步）。</li>
 <li><strong>Map（摸底）</strong>：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿（PIPE-D）。可以用一个可替换的访谈辅助工具（例如 research 的访谈方法）；进度记在 wayfinder 的地图里（PIPE-H）。</li>
-<li><strong>Converge（收敛）</strong>：PRD、design、decision-history 三篇反复打磨，直到满足 PIPE-E 的收敛条件。</li>
+<li><strong>Converge（收敛）</strong>：PRD、design、decision-history 三篇反复打磨，直到满足 <a href="#pipe-e--converge收敛">PIPE-E</a> 的收敛条件。</li>
 <li><strong>Downstream（下游）</strong>：从 design 同时写出 test-plan 和 impl-plan，两篇互不依赖（PIPE-F；和 parent PRD 的 Solution 一致）。</li>
 </ol>
 <h3 id="pipeline-user-stories">User Stories</h3>
@@ -6970,7 +6975,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li><strong>分工：</strong> 标准写在三份标准文件里（parent design 的 <a href="design/spec-driven-development-design.html#dsgn-d">DSGN-D</a>）；写文档用 spec-write；审文档用 spec-review。进度规则由 wayfinder 执行，认领、交接和工单由 spec-ticket 执行（ARD-CT）。spec-pipeline 和 spec-organize 都不是入口（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li><strong>Map 以访谈为主：</strong> 由 AI 判断下一步做什么，feature 目录等人确认后才建，见 <a href="#pipe-d--map摸底">PIPE-D</a> 第 2 步和第 5 步（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BU）。</li>
 <li><strong>访谈辅助可替换：</strong> Map 阶段的访谈辅助工具通过 PIPE-G 的推荐表使用，随时可以换。wayfinder 另外负责进度规则，是交付物（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
-<li><strong>进度记在哪：</strong> 进度和交接记在私有 tracker 的 issue 里，规则见 PIPE-H（ARD-CT、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
+<li><strong>进度记在哪：</strong> 进度和交接记在私有 tracker 的 issue 里，规则见 <a href="#pipe-h--进度记录">PIPE-H</a>（ARD-CT、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li><strong>进度回顾不是正式记录：</strong> recap 是生成给人看的，不是真相来源。真相来源是 tracker 里的进度记录（issue 和交接评论）加上已提交的文档。</li>
 <li><strong>不引入重框架：</strong> 后期的任务管理接入别的 skill，本篇不引入 BMAD、GSD 这类完整的项目管理框架。</li>
 <li><strong>协作：</strong> 读上游文档，不悄悄改。发现冲突时按「发现、报告、问人」处理（document-standard 的 DSGN-G）。</li>
@@ -6986,7 +6991,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <li><strong>PIPE-A-C</strong>：文档内容的增删改由 spec-write 做。格式类 MUST 的问题（例如标题写法、frontmatter 字段）可以由 spec-organize 的 Lint 模式直接修。任务状态和测试结果这两种标记由 implement 和 auto-tdd 直接写（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。三者都遵守 parent design 的 <a href="design/spec-driven-development-design.html#dsgn-a">DSGN-A</a>（每次改动的大小上限）（<a href="decision-history/spec-driven-development-decision-history.html#ard-bv">ARD-BV</a>）。</li>
 <li><strong>PIPE-A-D</strong>：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 <code>Spec-Review: skipped by user</code>，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>）。只改任务状态和测试结果的提交不用问，也不用这一行（<a href="decision-history/spec-driven-development-decision-history.html#ard-de">ARD-DE</a>）。</li>
 <li><strong>PIPE-A-E</strong>：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。</li>
-<li><strong>PIPE-A-F</strong>：维护和读取 PIPE-H 定义的进度记录；按 PIPE-G 的表推荐 skill。</li>
+<li><strong>PIPE-A-F</strong>：维护和读取 <a href="#pipe-h--进度记录">PIPE-H</a> 定义的进度记录；按 <a href="#pipe-g--每个阶段推荐的-skill">PIPE-G</a> 的表推荐 skill。</li>
 <li><strong>PIPE-A-G</strong>：停下之前写交接清单；新的分支或工作目录接手 feature 时，先读最新的交接再开始（<a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a> 的 PIPE-H-E、PIPE-H-F）。</li>
 <li><strong>PIPE-A-H</strong>：检出没有 feature 时不改文件，先按 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md">每个会话都有 feature</a> 的 PIPE-H-J 补上（ARD-DB）。</li>
 </ul>
@@ -7568,7 +7573,7 @@ flowchart TD
 <li>重复写 document-standard 的规则。</li>
 </ul>
 <h3 id="pipeline-further-notes">Further Notes</h3>
-<p>Map 的拆分标准见 PIPE-D 第 6 步。还没定的事项见 <a href="#open-questions">Open Questions</a>。</p>
+<p>Map 的拆分标准见 <a href="#pipe-d--map摸底">PIPE-D</a> 第 6 步。还没定的事项见 <a href="#open-questions">Open Questions</a>。</p>
 <p><strong>子条款编号对照。</strong> 2026-11-20 起，子条款从数字改成字母，和 document-standard 的 DSGN-F 一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-br">ARD-BR</a>）：</p>
 <table><thead><tr>
 <th>旧</th>
@@ -7654,7 +7659,7 @@ flowchart TD
 <h3 id="pipeline-reversibility">Reversibility</h3>
 <ul>
 <li>阶段是叠加的：去掉 Map，不影响 Create、Converge、Downstream。</li>
-<li>wayfinder 或 spec-ticket 不可用时，人在 tracker 网页上按 PIPE-H 的格式手工维护 issue 和交接评论。</li>
+<li>wayfinder 或 spec-ticket 不可用时，人在 tracker 网页上按 <a href="#pipe-h--进度记录">PIPE-H</a> 的格式手工维护 issue 和交接评论。</li>
 </ul>
 <h3 id="pipeline-change-log">Change Log</h3>
 <table><thead><tr>
@@ -7866,6 +7871,11 @@ flowchart TD
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td>「分工」「Map 以访谈为主」和 PIPE-I 的齐备一条改成引用 parent design 的 DSGN-D、本篇的 PIPE-D、parent design 的 DSGN-E；PIPE-A-C 的 DSGN-A 带上链接；Solution、PIPE-A、Testing Decisions 的几句注明出处 PIPE-C、PIPE-D、PIPE-F、PIPE-H-G、PIPE-E-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.3</td>
+<td>2026-12-27</td>
+<td>Solution、Implementation Decisions、PIPE-A、Further Notes 和 Reversibility 里的 PIPE-D、PIPE-E、PIPE-G、PIPE-H 带上链接（SDD 的 ARD-EF）</td>
 </tr>
 </tbody></table>
 </div>
@@ -8168,7 +8178,7 @@ flowchart TD
 <li>删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。</li>
 <li>入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 DSGN-K。</li>
 </ol>
-<p><strong><code>raw/</code> 目录。</strong> <code>raw/</code> 放本地草稿，在 <code>.gitignore</code> 里用 <code>docs/features/**/raw/</code> 排除；两个星号表示任意层级，sub-feature 下的 <code>raw/</code> 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（<a href="decision-history/spec-driven-development-decision-history.html#ard-bw">ARD-BW</a>）；但它不是权威出处，权威的是写进正式文档的那句结论。</p>
+<p><strong><code>raw/</code> 目录。</strong> <code>raw/</code> 放本地草稿，在 <code>.gitignore</code> 里用 <code>docs/features/**/raw/</code> 排除；两个星号表示任意层级，sub-feature 下的 <code>raw/</code> 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX（<a href="#dsgn-c--不能提交的文件">DSGN-C</a>）。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（<a href="decision-history/spec-driven-development-decision-history.html#ard-bw">ARD-BW</a>）；但它不是权威出处，权威的是写进正式文档的那句结论。</p>
 <table><thead><tr>
 <th>子目录</th>
 <th>放什么</th>
@@ -8473,7 +8483,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table>
 <p>研究类题目的前缀见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。</p>
-<p><code>REF</code> 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 DSGN-E 的「引用」。出处只改措辞、意思没变的，<code>REF</code> 编号不变。</p>
+<p><code>REF</code> 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 <a href="#dsgn-e--格式">DSGN-E</a> 的「引用」。出处只改措辞、意思没变的，<code>REF</code> 编号不变。</p>
 <p><strong>编号永不改（MUST）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。</p>
 <p><strong>迁移时留对照（MUST）。</strong> 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</p>
 <p><strong>凡是要被引用的都要编号（MUST）。</strong> 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（<code>0001</code>），也不能用 <code>PRD-1</code>、<code>FR-3</code>、<code>OQ-1</code>、<code>QUES-1</code>、<code>D1</code> 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 <code>DSGN-N-A</code>，只在本篇内使用。</p>
@@ -8514,13 +8524,13 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <hr>
 <a id="document-standard-dsgn-h--design-写什么不写什么"></a><h4 id="document-standard-DSGN-H">DSGN-H — design 写什么、不写什么</h4>
 <p><strong>写：</strong> 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。</p>
-<p><strong>不写：</strong> 类的层级结构、私有方法、框架内部的细节。按 DSGN-I 删减时，这些本来就不该出现。</p>
+<p><strong>不写：</strong> 类的层级结构、私有方法、框架内部的细节。按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减时，这些本来就不该出现。</p>
 <p><strong>判断方法：</strong> 如果实现可以改、而外部看到的行为不变，那这部分就不该写进 design。</p>
 <p><strong>AI 读文档的顺序：</strong> 全局规则、领域 design、架构、接口约定、例子和测试、代码。如果回答一个很窄的问题也要读完整篇 design，说明 design 的边界划得不对，应该重新拆分。</p>
-<p>行数和拆分见 DSGN-B，编号见 DSGN-F。</p>
+<p>行数和拆分见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>，编号见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>。</p>
 <hr>
 <a id="document-standard-dsgn-i--内容的四个优先级"></a><h4 id="document-standard-DSGN-I">DSGN-I — 内容的四个优先级</h4>
-<p>文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 DSGN-B 拆分篇（<a href="decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。</p>
+<p>文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 拆分篇（<a href="decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。</p>
 <table><thead><tr>
 <th>级别</th>
 <th>包括什么</th>
@@ -8549,11 +8559,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tbody></table>
 <hr>
 <a id="document-standard-dsgn-j--decision-history-怎么写"></a><h4 id="document-standard-DSGN-J">DSGN-J — decision-history 怎么写</h4>
-<p><strong>它是什么。</strong> decision-history 是所有决定的索引加正文：Decision Log 一行一条，Evidence Appendix 每条一节（格式见 DSGN-E）。它不是 PRD 或 design 的摘要。</p>
+<p><strong>它是什么。</strong> decision-history 是所有决定的索引加正文：Decision Log 一行一条，Evidence Appendix 每条一节（格式见 <a href="#dsgn-e--格式">DSGN-E</a>）。它不是 PRD 或 design 的摘要。</p>
 <p><strong>顺序。</strong> 新决定写在 Decision Log 的最上面，越往下越早。</p>
 <p><strong>每条都有一节说明（MUST）。</strong> 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。</p>
 <p><strong>编号。</strong> <code>ARD-</code> 加字母（DSGN-F），分配后不能改。表格里的编号和 <code>### ARD-A — …</code> 小节标题里的编号一致。</p>
-<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 DSGN-I 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（<a href="decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。哪些文件可以用删除线，见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a> 的「改已有正文」（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）。</p>
+<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（<a href="decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。哪些文件可以用删除线，见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a> 的「改已有正文」（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）。</p>
 <p><strong>依赖哪些决定（NICE）。</strong> 2026-12-27 起的新决定，在附录里写一行 <code>**Depends on:** ARD-X, ARD-Y</code>，列出它靠哪几条决定才成立；一条都没有就写 <code>none</code>（parent PRD 的 PRD-AB，<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。依赖别的 feature 的决定，写成 <code>&lt;feature&gt;/ARD-X</code>。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。</p>
 <p><strong>被依赖的决定变了（NICE）。</strong> 检查脚本 <code>decision_deps</code> 找出两种决定：被划掉的，和文字跟 git 里上一次提交不同的。它点名依赖它们的每一条决定，隔着几条的间接依赖也算。人对点名的每一条选保留、改或作废，记在那一条的附录里：</p>
 <pre><code>**Dependency review:** ARD-X 2026-12-28 keep: &lt;原因&gt;</code></pre>
@@ -8682,7 +8692,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>把「自动发现文档和代码不一致」做成产品。</li>
 </ul>
 <h3 id="document-standard-further-notes">Further Notes</h3>
-<p><strong>历史上不合规的例子。</strong> 例如 <code>skill-factory/design/</code> 等。将来要迁移时，按 DSGN-M 逐项处理。</p>
+<p><strong>历史上不合规的例子。</strong> 例如 <code>skill-factory/design/</code> 等。将来要迁移时，按 <a href="#dsgn-m--质量门槛">DSGN-M</a> 逐项处理。</p>
 <p><strong>2026-11-07 加入的规则在哪里。</strong> 这些规则来自 ARD-AM 到 ARD-BE。其中的 MUST 已经写进对应小节的正文：翻译副本在 DSGN-C；引用代码、impl-plan 正文、未决问题清单在 DSGN-E；对照表和旧锚点在 DSGN-F。其余的是 NICE，列在 DSGN-M。</p>
 <h3 id="document-standard-alternatives-considered">Alternatives Considered</h3>
 <ul>
@@ -9177,6 +9187,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-12-27</td>
 <td>Implementation Decisions、DSGN-B、DSGN-E、DSGN-F、DSGN-J、DSGN-O 里重复写的句子改成引用本篇的 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-I 和 parent design 的 DSGN-A；指向 research-standard 的 DSGN-B、DSGN-D、DSGN-E 的三处加上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
+<tr>
+<td>0.8.2</td>
+<td>2026-12-27</td>
+<td>DSGN-F、DSGN-H、DSGN-I、DSGN-J 和 Further Notes 里「见某条」「按某条」的编号带上链接；DSGN-B 的 <code>raw/</code> 目录一段注明 DSGN-C（SDD 的 ARD-EF）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>
 <h2 id="document-standard-document-standard--给人读的-html-页面design">Document Standard — 给人读的 HTML 页面（Design）</h2>
@@ -9296,8 +9311,8 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p>来源：reader PRD 的 PRD-D、PRD-H、PRD-S。</p>
 <ul>
 <li>正文里出现的编号（<code>PRD-</code>、<code>DSGN-</code>、<code>ARD-</code>、<code>IMPL-</code>、<code>TST-</code>、<code>PIPE-</code>、<code>QUES-</code>）要链到它的定义。编号前面写明了出处（例如「parent design 的 DSGN-A」或 <code>&lt;feature&gt;/&lt;编号&gt;</code>），就链到那个 feature。没写出处，才先找本 feature；本 feature 里没有，再链到 parent。</li>
-<li>指向 <code>docs/features/</code> 下 <code>.md</code> 的链接，改成指向 <code>docs/book/html/</code> 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 DSGN-N-L），链到汇编页里对应的那一节。</li>
-<li>指向其他已存在文件的链接，直接链到那个文件。网页写到项目外面时除外，见 DSGN-N-F。</li>
+<li>指向 <code>docs/features/</code> 下 <code>.md</code> 的链接，改成指向 <code>docs/book/html/</code> 下同路径的 HTML。没有单独页面的文档（例如 pipeline design，见 <a href="#dsgn-n-l--左侧目录的序号和层级">DSGN-N-L</a>），链到汇编页里对应的那一节。</li>
+<li>指向其他已存在文件的链接，直接链到那个文件。网页写到项目外面时除外，见 <a href="#dsgn-n-f--什么时候重新生成">DSGN-N-F</a>。</li>
 </ul>
 <a id="document-standard-dsgn-n-l--左侧目录的序号和层级"></a><h5 id="document-standard-DSGN-N-L">DSGN-N-L — 左侧目录的序号和层级</h5>
 <p>来源：reader PRD 的 PRD-C、PRD-T。</p>
@@ -9609,6 +9624,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>Problem Statement 里的「L1 永远不删」注明出处是入口 design 的 DSGN-I（SDD 的 ARD-EF）</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>DSGN-N-K 里的 DSGN-N-L、DSGN-N-F 带上链接（SDD 的 ARD-EF）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>

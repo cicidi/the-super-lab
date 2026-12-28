@@ -282,7 +282,7 @@
 </tr>
 <tr>
 <td>document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>：每个 <code>IMPL-*</code> 写依赖和挡住两行</td>
-<td>不适用于 <code>MON-*</code>，见 <a class="id-ref" href="#DSGN-D">DSGN-D</a></td>
+<td>不适用于 <code>MON-*</code>，见 <a href="#dsgn-d--每种文档的必需章节">DSGN-D</a></td>
 </tr>
 <tr>
 <td>parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>：parent 要五篇齐全</td>
@@ -326,7 +326,7 @@
 <li><strong>proposal。</strong> Overview 写研究什么、为什么研究。Research Questions 用表格列出研究问题，每个问题一个 <code>RQ-*</code> 编号。Goals and Success Metrics 写研究要做到什么程度才算完成。Constraints 写研究必须遵守的约束，例如「不给买卖建议」。Out of Scope 写明哪些问题不研究。</li>
 <li><strong>synthesis。</strong> Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-l--子问题归属和证据">PIPE-L</a> 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 <code>KJ-*</code>，用 <code>SYN-*</code> 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 <code>RQ-*</code>；每个 <code>RQ-*</code> 至少在 Conclusions 里出现一次（<span class="lvl lvl--must">MUST</span>），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 <code>RQ-*</code>。Limitations 主动写出结论在什么情况下不成立。</li>
 <li><strong>judgment-log。</strong> Judgment Log 是一张表，列是 <code>ID | Date | Judgment</code>，最新的在最上面。Evidence Appendix 给每条 <code>KJ-*</code> 写六项：依据（链到 <code>EV-*</code>）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 <code>- 依据：</code>、<code>- 确认：</code>。被推翻的判断按 decision-history 的规则（document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-j--decision-history-怎么写">DSGN-J</a>）划掉并链到新判断。</li>
-<li><strong>monitoring-plan。</strong> Schedule 是一张按日期排序的总表。每个 <code>## MON-*</code> 小节写三行：<code>**触发：**</code> 写日期或事件，<code>**关联：**</code> 写对应的 <code>KJ-*</code>，<code>**完成标准：**</code> 写做完是什么样子。监测项和预测无关时，<code>**关联：**</code> 写「无」；盯的是 sub-feature 的预测时，写法见 <a class="id-ref" href="#DSGN-G">DSGN-G</a>。<code>MON-*</code> 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。</li>
+<li><strong>monitoring-plan。</strong> Schedule 是一张按日期排序的总表。每个 <code>## MON-*</code> 小节写三行：<code>**触发：**</code> 写日期或事件，<code>**关联：**</code> 写对应的 <code>KJ-*</code>，<code>**完成标准：**</code> 写做完是什么样子。监测项和预测无关时，<code>**关联：**</code> 写「无」；盯的是 sub-feature 的预测时，写法见 <a href="#dsgn-g--一条预测从写下到验证">DSGN-G</a>。<code>MON-*</code> 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。</li>
 <li><strong>verification。</strong> Verification Schedule 列出什么时候验证哪一条。Verification Log 记录验证结果，每条一个 <code>VER-*</code>。Follow-up 写验证之后改了哪条判断、synthesis 的哪一节。</li>
 </ul>
 <p><strong>确认这一项怎么写（<span class="lvl lvl--must">MUST</span>，<a class="id-ref" href="../prd/research-standard-prd.html#PRD-H">PRD-H</a>，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）。</strong> 每条 <code>KJ-*</code> 的 Evidence Appendix 里有一行 <code>- 确认：</code>。人确认过的，写确认的人和日期，例如 <code>用户 2026-11-27</code>。AI 写下、人还没确认的，写 <code>待确认</code>。</p>
@@ -432,7 +432,7 @@
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-E">PRD-E</a>。</p>
 <p>一条预测只写在一个地方：judgment-log 里的一条 <code>KJ-*</code>。其他文档都链到它，不重复写预测内容。到期日以这条 <code>KJ-*</code> 为准；monitoring-plan 和 verification 里的日期只是方便查找的索引。</p>
 <ol>
-<li><strong>写下预测。</strong> 在 judgment-log 加一条 <code>KJ-*</code>，写明哪天做的预测、预测什么、到哪天能知道结果、什么结果算预测错了。到期日和判错条件按 <a class="id-ref" href="#DSGN-D">DSGN-D</a> 的两行固定写法。Evidence Appendix 照常写依据和反面证据。</li>
+<li><strong>写下预测。</strong> 在 judgment-log 加一条 <code>KJ-*</code>，写明哪天做的预测、预测什么、到哪天能知道结果、什么结果算预测错了。到期日和判错条件按 <a href="#dsgn-d--每种文档的必需章节">DSGN-D</a> 的两行固定写法。Evidence Appendix 照常写依据和反面证据。</li>
 <li><strong>安排监测。</strong> 在 monitoring-plan 加一条 <code>MON-*</code>，<code>**触发：**</code> 写到期日或触发事件，<code>**关联：**</code> 链到那条 <code>KJ-*</code>。每条预测都要有一条 <code>MON-*</code> 指向它（<span class="lvl lvl--must">MUST</span>）。研究作为 sub-feature 放在另一个研究下面时（<a class="id-ref" href="#DSGN-I">DSGN-I</a>），它的预测可以由 parent 研究的 monitoring-plan 来盯。这时 <code>**关联：**</code> 写 sub-feature 的目录名加编号，例如「demo-study 的 KJ-B」。</li>
 <li><strong>到期验证。</strong> 研究者或 AI 每次继续这个研究时，先看 monitoring-plan 的 Schedule 有没有到期的项。有就做验证：在 verification 加一条 <code>VER-*</code>，写验证日期、对照了哪条 <code>KJ-*</code>、结果是成立、不成立还是还看不出。结果由人确认。还看不出时，新加一条 <code>MON-*</code>，写下一次核对的日期。</li>
 <li><strong>改回结论。</strong> 预测不成立时，在 judgment-log 加一条新的 <code>KJ-*</code> 取代旧的，旧行划掉并链到新行；然后改写 synthesis 里受影响的段落，正文只写现在成立的结论。改了什么写进 verification 的 Follow-up。</li>
@@ -698,6 +698,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a> 里照抄别处规则的句子改成引用 document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-F">DSGN-F</a>、<a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>，pipeline 的 PIPE-E-B、PIPE-F、PIPE-L 和 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-B">DSGN-B</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a> 里指向本篇 <a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a> 的编号带上链接（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

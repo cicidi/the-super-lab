@@ -13,16 +13,16 @@ each part (ARD-BQ, document-standard DSGN-B).
 - `<feature>` is kebab-case, lowercase, no spaces or special characters
 - The filename repeats the feature and the type, so a file is identifiable
   outside its directory
-- A supporting file is an .md in any `<type>/` folder of the feature, without
-  a committed `type:` frontmatter, linked from a committed document of that
-  feature (document-standard DSGN-B).
+- What counts as a supporting file: see
+  [SPEC-STANDARD.md](SPEC-STANDARD.md#path--filename-must) (document-standard DSGN-B).
 - A feature has one `decision-history` entry file. It may split into parts and
   is exempt from the size cap: it is append-only history, never trimmed
 
 ## Splitting a spec or a plan
 
-Split when one file would cross its type's DSGN-B hard cap (SPEC-STANDARD Size). Split on a boundary — a bounded
-context, domain, ownership edge, or lifecycle — never to reach a line count.
+Split when one file would cross its type's DSGN-B hard cap (SPEC-STANDARD Size). Split on a boundary, never to
+reach a line count: before you choose where to cut, open the list of boundary kinds in
+[SPEC-SCOPE.md](SPEC-SCOPE.md#size-guidelines).
 
 ```
 docs/features/payment/design/payment-design-authorization.md

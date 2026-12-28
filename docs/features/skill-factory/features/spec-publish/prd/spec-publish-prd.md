@@ -88,7 +88,7 @@ SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"�
 
 **PRD-G 在 linked worktree 里只重建那里的页面。** 在 linked worktree 里运行本 skill 时，`/specs/` 不参与（SKILL.md:50）。
 agent 问用户，在那个 worktree 里重建页面，告诉用户重建了哪个页面，然后结束（SKILL.md:51-53）。
-这一段由 commit `3da0c77`（2026-12-13）加入；为什么加，见 design 的 QUES-G。
+这一段由 commit `3da0c77`（2026-12-13）加入；为什么加，见 design 的 [QUES-G](../design/spec-publish-design.md)。
 
 **PRD-H 刷新项目列表。** agent 运行 随 dashboard 安装的链接脚本 `coworker.dashboard.link_specs`。
 SKILL.md 说这个脚本把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。
@@ -139,3 +139,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | — | 2026-12-26 | PRD-F：有 `docs/features/` 的仓库都问，不再要求仓库自己有建站脚本（SDD 的 ARD-DU，agent 定的） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 开头的行号差和改动历史不再抄一遍，改成引用 design 的 [REF-VXS](../design/spec-publish-design.md#ref-vxs)；Overview 的 DSGN-L 带上链接，两个网址和「只链接」注明 PRD-A、PRD-B；Goals 的完成标准注明 design 的 DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.1.2 | 2026-12-27 | PRD-G 里 design 的 QUES-G 带上链接（SDD 的 ARD-EF） |
