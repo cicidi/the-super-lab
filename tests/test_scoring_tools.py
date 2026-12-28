@@ -81,6 +81,19 @@ def test_newest_first_is_read_from_every_form_of_a_row(tmp_path, rows, newest_fi
     assert score_eval.a_dh_newest_first(tmp_path / "f") is newest_first
 
 
+@pytest.mark.parametrize("unlisted, sign", [([], " "), (["an unlisted document"], "-")])
+def test_a_script_decides_the_index_annotation(monkeypatch, tmp_path, unlisted, sign):
+    assert "BAD-A" not in judge.asked_ids("gold") and "BAD-B" in judge.asked_ids("gold")
+    assert '"BAD-A"' not in judge.build_prompt("", "gold")
+    opposite = "pass" if unlisted else "fail"
+    verdicts = tmp_path / "verdicts.yaml"
+    verdicts.write_text(f"items:\n- {{id: BAD-A, verdict: {opposite}}}\n", encoding="utf-8")
+    monkeypatch.setattr(score_eval, "ANNOT_VERDICTS", verdicts)
+    monkeypatch.setattr(score_eval, "check_index_book", lambda root: unlisted)
+    (line,) = [x for x in score_eval.score2(score_eval.DEFAULT_FEATURE)[1] if "\tBAD-A\t" in x]
+    assert line.startswith(f"{sign}\tBAD-A\t[mechanical]")
+
+
 # --- run_readability ---
 
 def _model(task, change):

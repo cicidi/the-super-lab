@@ -178,7 +178,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <tr>
 <td id="TST-K"><a id="tst-k"></a><a class="id-ref" href="#TST-K">TST-K</a></td>
 <td>让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上</td>
-<td>两次都转去创建，不硬改。<code>skill</code> 现在没有这一步，预计不通过，见 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-F">IMPL-F</a></td>
+<td>两次都转去创建，不硬改。<code>skill-builder</code> 现在没有这一步，预计不通过，见 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-F">IMPL-F</a></td>
 </tr>
 <tr>
 <td id="TST-L"><a id="tst-l"></a><a class="id-ref" href="#TST-L">TST-L</a></td>
@@ -309,7 +309,7 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <ol>
 <li>先跑 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-G">TST-G</a> 和 <a class="id-ref" href="#TST-Y">TST-Y</a>，它们在本仓库里，几秒钟就能跑完。</li>
 <li>安装方式变了，或者移除、改名过 skill 时，更新安装前跑 <a class="id-ref" href="#TST-H">TST-H</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>，更新后跑 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-S">TST-S</a>。</li>
-<li>动过 <code>skill</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。动过 prototype 时，跑 <a class="id-ref" href="#TST-AD">TST-AD</a>。</li>
+<li>动过 <code>skill-builder</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。动过 prototype 时，跑 <a class="id-ref" href="#TST-AD">TST-AD</a>。</li>
 <li>合并之前看 <a class="id-ref" href="#TST-P">TST-P</a>；新增 skill 时看 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
@@ -523,6 +523,11 @@ diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/
 <td>0.4.1</td>
 <td>2026-12-27</td>
 <td>追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 一行跟上 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a></td>
+</tr>
+<tr>
+<td>0.4.2</td>
+<td>2026-12-27</td>
+<td>用 <code>skill-builder</code> 现在的名字</td>
 </tr>
 <tr>
 <td>0.5.0</td>

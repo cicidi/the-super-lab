@@ -19,12 +19,12 @@ metadata:
     - verify work
     - check work
     - accept work
-  spec_bundle_version: "1.0.64"
+  spec_bundle_version: "1.0.65"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "b3514b2f"
+  spec_git_sha: "fb398e8e"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.64` · built 2026-12-27 · git `b3514b2f`
+> **SDD spec bundle** `1.0.65` · built 2026-12-27 · git `fb398e8e`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review

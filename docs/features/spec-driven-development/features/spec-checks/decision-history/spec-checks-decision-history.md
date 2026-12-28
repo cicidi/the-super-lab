@@ -28,6 +28,7 @@ CI 指 push 之后在 GitHub 服务器上自动运行的 workflow。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-G | 2026-12-27 | 标注 BAD-A（文档漏登记进 INDEX）由脚本判，不再问判分模型 |
 | ARD-F | 2026-12-26 | `master` 有分支保护：`check-skills` 和 `mechanical` 两个检查不过，就不能合并 |
 | ARD-E | 2026-12-05 | `pre-push` 钩子和测试共用的设置文件，在做任何事之前先清掉 git 绑定仓库的环境变量 |
 | ARD-D | 2026-11-24 | 被 push 的 commit 的结论过期时，`pre-push` 钩子重新判分，并拦下这次 push；结论全部通过时，它自己提交两个结论文件 |
@@ -36,6 +37,20 @@ CI 指 push 之后在 GitHub 服务器上自动运行的 workflow。
 | ARD-A | 2026-11-04 | 所有不调用模型的检查由一个脚本运行；CI 的 workflow 只调用这个脚本 |
 
 ## Evidence Appendix
+
+<a id="ard-g"></a>
+
+### ARD-G
+
+**Depends on:** none
+
+**原因。** 模型只看到 `docs/INDEX.md` 的节选，答不准这一条：12-26 和 12-27 几次有分歧，每次都由 Claude 用脚本核对出没有漏登记，push 却要为此停一次（tracker #158）。
+
+**规则。** 见评测分篇的 [DSGN-M](../design/spec-checks-design-evaluation.md#dsgn-m--判分脚本) 和 [DSGN-N](../design/spec-checks-design-evaluation.md#dsgn-n--打分)。
+
+**放弃的方案。** 把整份 INDEX 给模型看：别的 feature 加一行，结论就过期。删掉这一条标注：分数 2 的分母会变，和以前的分数比不了。
+
+**谁定的。** 用户 2026-12-27（会话 c6dbb676）：「BAD-A 改成用脚本判断」。
 
 <a id="ard-f"></a>
 
@@ -138,4 +153,5 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | 0.1 | 2026-12-25 | 新建：ARD-A 到 ARD-E，以及一张别处定下的决定的对照表 |
 | 0.2 | 2026-12-25 | 对照表加一行：SDD 的 ARD-DJ |
 | 0.3.0 | 2026-12-26 | 新增 ARD-F：`master` 有分支保护 |
-| 0.4.0 | 2026-12-27 | 来源说明里的「skill」改成「skill-builder」：skill-factory 的那个子 feature 已改名 |
+| 0.4.0 | 2026-12-27 | 新增 ARD-G：BAD-A 由脚本判 |
+| 0.5.0 | 2026-12-27 | 来源说明里的「skill」改成「skill-builder」：skill-factory 的那个子 feature 已改名 |

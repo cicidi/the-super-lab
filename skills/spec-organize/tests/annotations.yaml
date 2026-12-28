@@ -4,6 +4,7 @@
 # With 6 good and 4 bad, a perfect run scores 6/10 — the maximum for this mix,
 # not 60% quality. Rebalance when gold grows (ARD-S).
 # `detail` is the operational definition the judge must apply.
+# `method: python`: a script decides, the judge is not asked (spec-checks ARD-G).
 gold_version: v1
 annotations:
   - id: GOOD-A
@@ -39,6 +40,7 @@ annotations:
   - id: BAD-A
     kind: bad
     check: index_complete
+    method: python
     text: Committed document missing from INDEX.md.
     detail: Every committed feature entry file under docs/features/ appears as a link in docs/INDEX.md, and every INDEX link resolves.
   - id: BAD-B

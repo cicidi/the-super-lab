@@ -119,6 +119,7 @@
 <h4 id="ARD-O"><a id="ard-o"></a><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
 <p>理由：2026-12-27 把 SKILL.md 里的代码原样对公开接口跑了一遍。接口把城市从 <code>geo_address_json</code> 移到了 <code>geo_address_info</code>，212 场活动的城市全是空的，湾区过滤一场也没有挡住。 代码只追了一层 calendar；如果追到底，是 38 个 calendar、234 场活动。城市名单里也没有 Stanford。 这个 skill 随 plugin 安装，安装好的副本一更新，写回 SKILL.md 的内容就丢了（skill-builder 的 <a class="id-ref" href="../../skill-builder/design/skill-builder-design.html#DSGN-E">DSGN-E</a>）。 被否决的方案：只换字段名，城市名单继续手工补（名单还漏了 Mill Valley、Pacifica）；让每次运行都去改仓库里的 SKILL.md。 出处：定时巡检第 31 轮（2026-12-27）的运行结果；这条由 agent 定，用户没有逐条选。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-A">ARD-A</a>, <a class="id-ref" href="#ARD-D">ARD-D</a>, <a class="id-ref" href="#ARD-H">ARD-H</a></p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-D">ARD-D</a> 2026-12-27 keep: <a class="id-ref" href="#ARD-D">ARD-D</a> 只加了一行「后来的修改」，记下 Playwright 下拉代码已在 2026-12-25 删掉；本条用的公开接口和链式发现没有变。</p>
 <h4 id="ARD-N"><a id="ard-n"></a><a class="id-ref" href="#ARD-N">ARD-N</a></h4>
 <p>理由：Strategy 1 的 Python 代码块没有结束标记，后面的 Preference Learning 标题被当成代码显示。 被否决的方案：同时删掉这段 Playwright 代码，或改 WINDOW_DAYS；这两件事当时没有定，后来由 agent 定下：代码删掉，WINDOW_DAYS 改成 30（<a class="id-ref" href="../design/luma-event-scout-design.html#QUES-C">QUES-C</a>、<a class="id-ref" href="../design/luma-event-scout-design.html#QUES-A">QUES-A</a>）。 出处：用户 2026-11-24 审阅回复。</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -191,7 +192,7 @@
 <tr>
 <td>0.3.0</td>
 <td>2026-12-27</td>
-<td>订正 <a class="id-ref" href="#ARD-D">ARD-D</a>：说法和出处、现在的实现对齐</td>
+<td><a class="id-ref" href="#ARD-D">ARD-D</a> 附录加「后来的修改」一行：Playwright 下拉代码已删；<a class="id-ref" href="#ARD-O">ARD-O</a> 记下对 <a class="id-ref" href="#ARD-D">ARD-D</a> 的依赖复查</td>
 </tr>
 </tbody></table></div>
       </div>

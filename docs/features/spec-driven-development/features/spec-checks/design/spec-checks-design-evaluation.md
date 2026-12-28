@@ -97,7 +97,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 
 | 方面 | 行为 |
 |---|---|
-| 对什么运行 | `--target must` 判 MUST 清单里 `method: llm` 的 46 条规则。`--target gold` 判 `skills/spec-organize/tests/annotations.yaml` 里的 10 条标注。`--runs N` 是独立调用几次，默认 5；少于 5 次是试跑，只打印，不写结论文件。 |
+| 对什么运行 | `--target must` 判 MUST 清单里 `method: llm` 的规则。`--target gold` 判 `skills/spec-organize/tests/annotations.yaml` 里的标注，标着 `method: python` 的除外（ARD-G）。`--runs N` 是独立调用几次，默认 5；少于 5 次是试跑，只打印，不写结论文件。 |
 | 需要什么 | Python 3、PyYAML，以及 PATH 里有已登录的 `claude` CLI。 |
 | 发出什么 | 每次一个调用，带着要判的条目和下面说的整份语料。工具开头的说明写着一次大约 100 万个字符（2026-12-27 用 `corpus()` 量到 1,059,151 个），所以两个目标都判一遍是 10 次这样的调用。 |
 | 没有 CLI 时 | 打印 `the claude CLI is not on PATH`，退出码 1，什么都不写（2026-12-25 在临时副本里验证，两个结论文件没有变）。 |
@@ -122,7 +122,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 - `must_registry.yaml`、`eval.yaml` 和 `annotations.yaml`。
 
 每个文件前面有一行文件头，写着路径和行数，这样判分模型能判断行数上限（PRD-P）。
-`docs/INDEX.md` 的文件头下面另有一段说明：这里只是节选，别的 feature 和 spec-checks 的行没有列出，看不到这些文档的行不等于它们没有登记。加它是因为 2026-12-26 判分时，「INDEX 有没有漏登记」这一条有两票不通过，而脚本核对全部登记了（tracker #158）；加了以后还没有重新判分。
+`docs/INDEX.md` 的文件头下面另有一段说明：这里只是节选，别的 feature 和 spec-checks 的行没有列出，看不到这些文档的行不等于它们没有登记。加它是因为 2026-12-26 判分时，「INDEX 有没有漏登记」这一条有两票不通过，而脚本核对全部登记了（tracker #158）。加了以后仍有分歧，所以这一条改由脚本判（[ARD-G](../decision-history/spec-checks-decision-history.md#ard-g)）。
 `docs/INDEX.md` 的文件头里写的是留下的那几行的行数，不是整个文件的行数。在 commit `660a6b1` 和更早的版本里这个数是整个文件的行数，那时 INDEX 加任何一行都会让结论过期；测试 `test_another_features_index_row_does_not_change_the_corpus` 守着现在的做法。
 
 这些文件里任何一个有任何改动，哪怕只是检查模块里的一句注释，指纹都会变。
@@ -147,7 +147,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 
 `tools/score_eval.py` 给本仓库的一个 feature 打分，默认是 `docs/features/spec-driven-development`。
 分数 1：标为 `python` 的规则，它运行和 spec 检查器一样的检查；标为 `llm` 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 `unjudged`。
-分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。
+分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。标着 `method: python` 的标注（现在只有 BAD-A）总是用内置判断，也就是检查 `index_book`，不看结论文件（ARD-G）。
 两个结论文件只判过 SDD，所以给别的 feature 打分时不读它们。给的目录里没有 markdown 时，它报一句话，退出码 1。
 它每条规则打印一行（`PASS` 或 `FAIL`、编号、细节），然后是 `score1 = P/T  gate=PASS` 或 `gate=FAIL`，再每条标注一行，最后是 `score2 = S/10`。
 只有分数 1 满分时退出码才是 0。
@@ -272,4 +272,5 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.6.1 | 2026-12-26 | DSGN-Q：名单写明 `--clean` 发出什么（SDD 的 IMPL-BE） |
 | 0.7.0 | 2026-12-27 | DSGN-M：一次调用一票，少于 5 次不写文件；DSGN-N：别的 feature 不读 SDD 的结论，空目录报错；DSGN-O：回答不全时算不通过 |
 | 0.7.1 | 2026-12-27 | DSGN-M、DSGN-O：两处补上引用，闸门分篇的 DSGN-T 和 SDD 的 TST-V（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
-| 0.8.0 | 2026-12-27 | 订正 DSGN-M、DSGN-K、正文：说法和出处、现在的实现对齐 |
+| 0.8.0 | 2026-12-27 | DSGN-M、DSGN-N：标着 `method: python` 的标注由脚本判，不问模型（ARD-G） |
+| 0.9.0 | 2026-12-27 | 订正 DSGN-M、DSGN-K、正文：说法和出处、现在的实现对齐 |
