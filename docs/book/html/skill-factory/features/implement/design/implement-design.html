@@ -284,7 +284,7 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有评测集。自动测试只有一个，查的是文字：SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a> 检查 SKILL.md 里写着 tracker 和交接的几条规则（见分篇 ticket 状态的 <a href="implement-design-ticket-status.html#dsgn-j-c--哪些规则有程序把关">DSGN-J-C</a>）。 <code>import-skills/implement/</code> 下只有 SKILL.md 和 LICENSE 两个文件。 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>spec 还含糊或决定未做完时不用本 skill；没有 ticket 可依据时也不用（SKILL.md 的 <code>when_not_to_use</code>）。 本 skill 不写 spec、不拆 ticket，这些分别是 spec-ingest / spec-write 和 spec-ticket 的事。</p>
+<p>spec 还含糊或决定未做完时不用本 skill；没有 ticket 可依据时也不用（SKILL.md 的 When NOT to Use 一节）。 本 skill 不写 spec、不拆 ticket，这些分别是 spec-ingest / spec-write 和 spec-ticket 的事。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/implement-prd.html">PRD</a>，决策见 <a href="../decision-history/implement-decision-history.html">decision-history</a>。 用户指定的替代实现见 <a href="../../auto-tdd/design/auto-tdd-design.html">auto-tdd design</a>；skill-factory 整体见 <a href="../../../design/skill-factory-design.html">parent design</a>。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -532,6 +532,11 @@ flowchart TD
 <td>0.10.0</td>
 <td>2026-12-28</td>
 <td>试用后修改 <a class="id-ref" href="#DSGN-K">DSGN-K</a> 和 Flow：只做文档已写好的事时不改 spec，只写标记。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.10.1</td>
+<td>2026-12-28</td>
+<td>Out of Scope：引用的 <code>when_not_to_use</code> 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 <a class="id-ref" href="../../skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

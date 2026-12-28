@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-P">ARD-P</a></td>
+<td>2026-12-28</td>
+<td>导入的 skill 必须有 When to Use 和 When NOT to Use 两节，其余保留原作者的结构，可以没有 Process；<code>check_skills.py</code> 检查这两节</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-O">ARD-O</a></td>
 <td>2026-12-27</td>
 <td>导入的 skill 的 <code>source_url</code> 写死到提交号；新增 update 和 <a href="../../../../../../../tools/update_imported_skills.py"><code>tools/update_imported_skills.py</code></a>；每周检查只提醒，读过、用户同意才合并</td>
@@ -116,6 +121,13 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-P"><a id="ard-p"></a><a class="id-ref" href="#ARD-P">ARD-P</a></h4>
+<p><strong>Depends on:</strong> <a href="#ard-n">ARD-N</a>, <a href="#ard-o">ARD-O</a></p>
+<p>起因：用户的问题清单里有一条（tsl-013）：<a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 写明三节都必须有，4 个导入的 skill 一节也没有，检查脚本也不报。清单给了两个办法：补上三节，或者写明导入的 skill 保留原来的结构。</p>
+<p>选定的做法是 agent 定的：两个办法各取一半。When to Use 和 When NOT to Use 加在正文前面，不动原文，读的人和 agent 马上知道该不该用它。Process 不要求：给原文重排标题，以后每次 update 都会和原仓库冲突（<a class="id-ref" href="#ARD-O">ARD-O</a>）。</p>
+<p>这两节的内容原来写在 frontmatter 的 <code>when_to_use</code> 和 <code>when_not_to_use</code> 里，现在移到正文，字段删掉，免得两份不一致。</p>
+<p>被否决：三节都补，理由同上。 被否决：只改规范，一节也不补。那样检查脚本没有东西可查，清单里说的缺口还在。</p>
+<p>自己写的 skill 里也有几个缺这两节，不在这条清单里，这次没有改。</p>
 <h4 id="ARD-O"><a id="ard-o"></a><a class="id-ref" href="#ARD-O">ARD-O</a></h4>
 <p><strong>Depends on:</strong> <a href="#ard-j">ARD-J</a>, <a href="#ard-n">ARD-N</a></p>
 <p>理由：用户要导入的 skill「知道出处,能定期update」（2026-12-27，会话 c6dbb676）。4 个导入的 skill，链接原来都指向 <code>main</code>，看不出是哪一版，也就比不出落后多少。</p>
@@ -233,6 +245,11 @@
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#ARD-P">ARD-P</a>：导入的 skill 要有哪几节</td>
 </tr>
 </tbody></table></div>
       </div>

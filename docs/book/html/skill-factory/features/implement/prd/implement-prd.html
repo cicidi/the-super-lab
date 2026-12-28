@@ -54,7 +54,7 @@
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 代码和 spec 冲突时，先报告再问。</strong> 不悄悄改任何一边；先列出两边的证据，再问用户（commit f67df5b）。 出处同 <a class="id-ref" href="#PRD-F">PRD-F</a>，用户原话属于 UNKNOWN。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> ticket 的状态跟着工作走。</strong> 开工前认领 ticket，做完标成完成，提前停下时留下交接，让下一个会话能从 tracker 看出做到了哪里（commit f1ceaf5、4d23576）。 用户原话属于 UNKNOWN：f1ceaf5 的提交说明只留了一个会话链接，要问 cicidi 当时是怎么提的。设计见 <a class="id-ref" href="../design/implement-design.html#DSGN-J">DSGN-J</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。 这条范围写在 SKILL.md 的 <code>when_not_to_use</code> 字段里，是导入时写入的（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
+<p>spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。 这条范围写在 SKILL.md 的 When NOT to Use 一节里，是导入时写入的（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>被实现的项目要有类型检查和测试命令，能单独跑一个测试文件，也能跑全量（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 还需要能调用的 TDD skill 和代码审查 skill（<a class="id-ref" href="#PRD-C">PRD-C</a>、<a class="id-ref" href="#PRD-E">PRD-E</a>）：现在是 auto-tdd 和 matt-code-review（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-G">ARD-G</a>）。 按 ticket 做的时候，还要 spec-ticket 这个 skill 和它找到的 tracker（<a class="id-ref" href="#PRD-H">PRD-H</a>）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -97,6 +97,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#PRD-F">PRD-F</a> 加一个例外：改的是 design 里写了的名字时，design 跟着改（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-28</td>
+<td>Out of Scope：引用的 <code>when_not_to_use</code> 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 <a class="id-ref" href="../../skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

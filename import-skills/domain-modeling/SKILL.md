@@ -18,13 +18,6 @@ metadata:
     - terminology
     - ADR
     - architectural decision
-  when_to_use: |
-    When domain terminology is fuzzy or overloaded. When a project glossary
-    needs to be created or maintained. When an architectural decision must
-    be recorded as an ADR.
-  when_not_to_use: |
-    When just reading existing terminology (that's a one-line habit). When
-    no domain changes are being made.
   audience:
     - developers
     - architects
@@ -38,6 +31,17 @@ metadata:
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline -- challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill -- that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 Spec: `docs/features/skill-factory/features/domain-modeling/design/domain-modeling-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
+## When to Use
+
+- A domain term is fuzzy, or one word is used for several things
+- The project's glossary has to be created or kept up to date
+- An architectural decision has to be recorded as an ADR
+
+## When NOT to Use
+
+- Only reading the terms that are there: that is a one-line habit
+- Nothing in the domain model changes
 
 ## File structure
 

@@ -52,14 +52,14 @@
 <li>反引号里的 <code>/名字</code> 都指向存在的 skill，包括从 git 历史里找出已经移除的旧名字；</li>
 <li>相对链接指向存在的文件；</li>
 <li>反引号里的仓库路径存在；</li>
-<li>别人的 skill 都在 <code>import-skills/</code>，写了原作者和出处，出处写到提交号（skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-O">ARD-O</a>），带原作者的 <code>LICENSE</code>；</li>
+<li>别人的 skill 都在 <code>import-skills/</code>，写了原作者和出处，出处写到提交号（skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-O">ARD-O</a>），带原作者的 <code>LICENSE</code>，正文有 When to Use 和 When NOT to Use 两节（skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）；</li>
 <li>没有留下没解决的合并冲突标记，代码块里的也算；</li>
 <li>有 <code>Spec:</code> 一行，这一行指向的 design 存在，并且有 Flow 一节；导入的 skill 可以没有这一行（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）；</li>
 <li><code>${CLAUDE_PLUGIN_ROOT}/</code> 开头的路径在它所属的包里存在，也不从 <code>skills/</code> 指进 <code>import-skills/</code>、<code>personal-skills/</code>（那是别的包，要写 skill 的名字）；相对链接不指到 skill 文件夹外面（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）；</li>
 <li>没有只在某一台机器上才存在的 <code>/home/&lt;用户&gt;/</code> 路径；</li>
 <li>没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。</li>
 </ul>
-<p>它也查 <code>SKILL.md</code> 旁边的方法文件（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>、skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-M">ARD-M</a>）。 它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。 运行结果（2026-12-27）：28 个 skill，0 处问题。</p>
+<p>它也查 <code>SKILL.md</code> 旁边的方法文件（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>、skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-M">ARD-M</a>）。 它不查五个元数据字段是否齐全，也不查内容好坏；自己写的 skill 有没有必备章节，它也不查。 运行结果（2026-12-27）：28 个 skill，0 处问题。</p>
 <p><strong id="DSGN-X"><a id="dsgn-x"></a><a class="id-ref" href="#DSGN-X">DSGN-X</a> 三个 CI 工作流。</strong></p>
 <div class="table-wrap"><table><thead><tr>
 <th>工作流</th>
@@ -141,7 +141,7 @@
 <tr>
 <td>合并前跑格式校验（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）</td>
 <td><code>check_skills.py</code> 在本机、提交钩子和 CI 里都跑</td>
-<td>不查字段是否齐全，也不查必备章节</td>
+<td>不查字段是否齐全；必备章节只查导入的 skill</td>
 <td><a class="id-ref" href="#DSGN-W">DSGN-W</a>、<a class="id-ref" href="#DSGN-X">DSGN-X</a></td>
 </tr>
 <tr>
@@ -299,6 +299,11 @@
 <td>0.5.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-W">DSGN-W</a>：也查从 <code>skills/</code> 指进别的包的路径</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-W">DSGN-W</a>：导入的 skill 要有 When to Use 和 When NOT to Use 两节（skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

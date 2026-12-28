@@ -689,7 +689,7 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p><code>import-skills/wayfinder/</code> 下只有 SKILL.md 和原作者的 LICENSE，没有评测集。 自动测试查两件事：<a href="../../../../../../../skills/spec-organize/tests/test_tst_aa_wayfinder.py"><code>skills/spec-organize/tests/test_tst_aa_wayfinder.py</code></a> 和 <code>test_tst_af_tracker.py</code> 查 SKILL.md 里留着命令代替不了的规则；<a href="../../../../../../../tests/test_wayfinder_frontier.py"><code>tests/test_wayfinder_frontier.py</code></a> 查找前沿的命令只列 brief，不列工单，本地地图留着已有的交接。 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。 SDD 的 <a href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html">TST-J</a> 计划比较追问时加不加 wayfinder 的效果。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>不执行（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）；不写 spec（spec-ingest、spec-write）；不开执行工单（spec-ticket）；不写代码（implement）。 一个会话能做完的工作、需求已完整且有工单的工作，都不用本 skill（<code>when_not_to_use</code> 字段）。</p>
+<p>不执行（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）；不写 spec（spec-ingest、spec-write）；不开执行工单（spec-ticket）；不写代码（implement）。 一个会话能做完的工作、需求已完整且有工单的工作，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/wayfinder-prd.html">PRD</a>，决策见 <a href="../decision-history/wayfinder-decision-history.html">decision-history</a>。 导入 spec、实现计划和测试计划已在 c44e983 删除，可用 <code>git show 0f3ede7</code> 查看。 用户后来真用过它：2026-08-25 规划一份硬件产品的 PRD 和交付合同（会话 09bbe239），2026-09-13 问&quot;当前做到哪里了&quot;（fbb18112）。 2026-09-25 用户发现已安装的 skill 里&quot;wayfinder 有两个&quot;，随后要求给 install.sh 加清理旧目录的 prune（631b8662）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -1017,6 +1017,11 @@ flowchart TD
 <td>0.10.0</td>
 <td>2026-12-28</td>
 <td>试用后修改 <a class="id-ref" href="#DSGN-O">DSGN-O</a> 和 Flow：什么行拦住 Downstream，目录怎么建，谁认领 research brief，决定何时写进 spec，分拣前先存答案。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.10.1</td>
+<td>2026-12-28</td>
+<td>Out of Scope：引用的 <code>when_not_to_use</code> 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 <a class="id-ref" href="../../skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

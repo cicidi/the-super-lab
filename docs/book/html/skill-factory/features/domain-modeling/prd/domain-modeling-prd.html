@@ -51,7 +51,7 @@
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 模板跟着 skill 走。</strong> <a href="../../../../../../../import-skills/domain-modeling/CONTEXT-FORMAT.md"><code>CONTEXT-FORMAT.md</code></a> 和 <a href="../../../../../../../import-skills/domain-modeling/ADR-FORMAT.md"><code>ADR-FORMAT.md</code></a> 两个模板放在 skill 目录里，与 SKILL.md 一起导入（commit f6255af）。 出处是 docs/book/imported-skills.md 的改编表；用户提出这一点的原话没有找到，属于 UNKNOWN。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 能装到 Claude Code 和 OpenCode。</strong> 导入 spec 的验收表要求四个导入的 skill 都能部署到这两个工具（wayfinder-import-spec）。 SKILL.md 的 <code>compatibility</code> 字段写的是 <code>claude-code,opencode</code>。用户的原话没有找到，属于 UNKNOWN。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>只读 <code>CONTEXT.md</code> 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 <code>when_not_to_use</code>）。 改写原版正文不在范围内（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 research 不随这批导入，用户用自己的 research skill 代替（d8d2da7f，17:27；wayfinder-import-spec 的来源表）。</p>
+<p>只读 <code>CONTEXT.md</code> 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 When NOT to Use 一节）。 改写原版正文不在范围内（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 research 不随这批导入，用户用自己的 research skill 代替（d8d2da7f，17:27；wayfinder-import-spec 的来源表）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>不需要外部服务或 API key。运行时只读写项目里的 <code>CONTEXT.md</code>、<code>CONTEXT-MAP.md</code> 和 <code>docs/adr/</code>；SDD 仓库里的决策记录交给 spec-write 写（design 的 <a class="id-ref" href="../design/domain-modeling-design.html#QUES-A">QUES-A</a>）。 人力上，术语由用户在对话里拍板，agent 负责追问和记录（SKILL.md 的 During the session 一节）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -79,6 +79,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#PRD-C">PRD-C</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-28</td>
+<td>Out of Scope：引用的 <code>when_not_to_use</code> 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 <a class="id-ref" href="../../skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
