@@ -1,7 +1,8 @@
 """Decision Log shape (SPEC-STANDARD / DSGN-E).
 
 Header columns, rows newest first, and an Evidence Appendix entry (`### <ID>`)
-for every row that is not struck. A row is reported when its ID cell is not a
+for every row that is not struck. A struck row names the decision that replaces
+it, so that one which still holds is not struck by mistake. A row is reported when its ID cell is not a
 plain ID or its Date cell holds no date, because the two rules above cannot be
 checked on it. A log whose header is already wrong gets that one finding only.
 """
@@ -68,6 +69,7 @@ def check_decision_log(path: Path, text: str | None = None) -> list[Finding]:
 
     rows: list[tuple[bool, str, str | None]] = []  # struck, ID, date
     unreadable: list[str] = []
+    alone: list[str] = []  # struck, and no other decision is named
     for line in lines[lines.index(header) + 1 :]:
         if _RULE.fullmatch(line.strip()) or line == header:
             continue
@@ -77,9 +79,15 @@ def check_decision_log(path: Path, text: str | None = None) -> list[Finding]:
             unreadable.append(repr(row[0]))
             continue
         date = _DATE.search(row[1]) if len(row) > 1 else None
+        rest = re.sub(r"~~.*?~~", "", line)  # a decision of another feature can have the same letters: its link leaves this file
+        if plain.group(1) and not set(re.findall(r"\b[A-Z]+-[A-Z]+\b", rest)) - {plain.group(2)} and not re.search(r"\]\([^)#\s]+\.md", rest):
+            alone.append(plain.group(2))
         rows.append((bool(plain.group(1)), plain.group(2), date.group(0) if date else None))
     if unreadable:
         findings.append(Finding("decision_log", rel, f"{section} row ID must be a plain ID such as ARD-AB, no link or bold: {_some(unreadable)}"))
+    if alone:
+        findings.append(Finding("decision_log", rel, f"{section} strikes a row that names no newer decision; link the one that replaces it, "
+                                                     f"or take the strike off when it still holds: {_some(alone)}"))
     ids = [row_id for _, row_id, _ in rows]
     twice = sorted({i for i in ids if ids.count(i) > 1})
     if twice:

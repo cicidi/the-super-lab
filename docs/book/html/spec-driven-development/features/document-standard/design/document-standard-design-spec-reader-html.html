@@ -159,7 +159,7 @@
 <ul>
 <li>全站用同一套样式：页面布局、编号标签、卡片、提示框（<span class="lvl lvl--nice">NICE</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-by">ARD-BY</a>）。</li>
 <li>浏览器直接打开文件即可阅读正文与已提交的 SVG 插图，不需要服务器（<span class="lvl lvl--must">MUST</span>，<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-O">PRD-O</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cb">ARD-CB</a>）；字体与 Mermaid 可联网。</li>
-<li>插图用 diagram-design 画，SVG 与 citing md 同目录，生成时内嵌；全站配色与 diagram-design 默认一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</li>
+<li>插图用 diagram-design 画，SVG 和引用它的 markdown 放在同一个目录，生成网页时内嵌到页面里；全站配色与 diagram-design 默认一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</li>
 <li>允许内嵌 Mermaid 流程图（Mermaid 是一种用文字描述、由浏览器画成图的格式）；没有先例时用文字画的流程图。</li>
 <li>页面里不能有密钥，也不能有 <code>raw/</code> 里给机器用的评测原文；需要的话只放路径（<span class="lvl lvl--must">MUST</span>）。</li>
 <li>不能在运行时读取 <code>.md</code> 文件来显示主要内容；只有调试时可以（<span class="lvl lvl--must">MUST</span>）。</li>
@@ -177,7 +177,7 @@
 </tr>
 <tr>
 <td>spec-review</td>
-<td>检查网页 L1、编号可见；插图事实与正文一致（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）</td>
+<td>检查网页上能看到 L1 内容，也能看到编号；插图里的事实和正文一致（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）</td>
 </tr>
 <tr>
 <td><a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a></td>
@@ -477,6 +477,11 @@
 <td>0.1.5</td>
 <td>2026-12-28</td>
 <td>spec-pipeline 的 <code>SPEC-READER.md</code> 已经删掉，改成现在的说法（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
+</tr>
+<tr>
+<td>0.1.6</td>
+<td>2026-12-28</td>
+<td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

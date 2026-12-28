@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.86"
+version: "1.0.87"
 last_verified: 2026-12-27
 ---
 
@@ -156,7 +156,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-V**：整理 spec（spec-organize）时发现文档里的死链，也就是指向不存在的文件的链接，只报告，不自己改。由 spec-write 来改，因为该指向哪里要由写文档的人判断（design 的 QUES-G）。
 
-**PRD-AA**：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 `MAJOR.MINOR.PATCH`，让人从号码看出：照旧版做出来的东西还符不符合。升号规则见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
+**PRD-AA**：每份文档的 Change Log 都有 Version 一列，每次修改记一个三段版本号 `MAJOR.MINOR.PATCH`，让人从号码看出：照旧版做出来的东西，还符不符合新版。升号规则见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)（[ARD-DN](../decision-history/spec-driven-development-decision-history.md#ard-dn)）。
 
 **PRD-AB**：每条新决定写明它依赖哪几条决定。被依赖的决定被推翻或改过，提交时就点名依赖它的每一条，由人决定保留、改还是作废；只提醒，不拦提交（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)）。
 
@@ -250,3 +250,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.10.0 | 2026-12-27 | PRD-J：做 spec 的事从 spec-write 开始，它先说明现在在哪一步；提交前由它询问，用户同意就由它调用 spec-review（ARD-EI） |
 | 0.10.1 | 2026-12-27 | 按 ARD-EK 删减，要求都没有变：PRD-D、Q、AH、AI 和 Goals、Out of Scope 里，别处已经写全的细节改成引用；Resources Needed 里列表和表格说了两遍，合并成一张表。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.11.0 | 2026-12-28 | 新增 PRD-AJ：能由脚本做的步骤由脚本做（ARD-EM） |
+| 0.11.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

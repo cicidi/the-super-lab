@@ -87,7 +87,7 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 前两次里有一次失败就拦下提交；`deps` 只打印警告，从不拦。
 哪些提交要查、两行必须写什么、谁可以绕过钩子，是 SDD 的规则：[pipeline design](../../../features/pipeline/design/pipeline-design.md) 的 PIPE-A-D，决定 [ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)，以及 SDD 的 test-plan 的 [TST-AE](../../../test-plan/spec-driven-development-test-plan.md#tst-ae--git-钩子检查-tracker-和审查记录)。
 两行指提交说明里的 `Tracker:` 一行和 `Spec-Review:` 一行；tracker 是记工单和进度的地方。`Spec-Review:` 一行写的报告要在本仓库的 `raw/review/` 目录下，指到仓库外的不接受。
-`deps` 在暂存区里有 decision-history 时，点名那些依赖了变过的决定、又没有记处理结果的决定（[SDD 的 ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)，规则在 document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）。
+暂存区里有 decision-history 时，`deps` 会点名这样的决定：它依赖的某个决定变过，它自己却没有记处理结果（[SDD 的 ARD-DO](../../../decision-history/spec-driven-development-decision-history.md#ard-do)，规则在 document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）。
 本条只补上这个工具的运行约定：
 
 | 方面 | 行为 |
@@ -162,7 +162,7 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 | `imported-skills.yml` | 每周一次，或者手工启动 | 运行 `python3 tools/update_imported_skills.py check`，看引进的 skill 在来源那里改过没有 | 有一个改过，GitHub 会发邮件；它不改东西，也不挡合并 |
 
 push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。
-push 时，只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。
+push 时，如果改动碰到的文件都不在上面这些路径里，前两个 workflow 就不会启动。
 pull request 不看路径，因为 `master` 要求这两个检查通过：一个没有启动的检查，GitHub 会一直等下去，那个 pull request 就永远不能合并。
 
 网站只部署到本机，CI 只生成和检查（[SDD 的 ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)）。
@@ -214,3 +214,4 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | 0.8.1 | 2026-12-27 | 删掉当天运行的记录、会过时的个数和名单、workflow 的安装步骤、网站以前发布到 GitHub Pages 的经过；DSGN-T 的九步改成一张按情况查的表，两个判分目标链到评测分篇的 DSGN-M；DSGN-W 的检查项改为引用 skill-factory 的 DSGN-W，2026-12-05 的事故改为引用 ARD-E；又删掉脚本内部的做法：DSGN-R、DSGN-S、DSGN-U 打印的格式，DSGN-S 怎么读暂存区和提交说明，DSGN-T 清理临时目录和环境变量的细节，DSGN-V 的运行环境，DSGN-W 里 `--help` 没列的两个名字（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.2 | 2026-12-28 | DSGN-V 补上第四个 workflow `imported-skills.yml` |
 | 0.8.3 | 2026-12-28 | DSGN-R 的表：`build_spec_skills.py --check` 也比对标准的副本（SDD 的 ARD-EL） |
+| 0.8.4 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

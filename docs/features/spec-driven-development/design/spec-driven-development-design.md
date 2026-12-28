@@ -95,7 +95,7 @@ decision-history 只记已经对外生效、或者已经逼着现实改变的方
 | 应该记 | 不应该记 |
 |---|---|
 | 别人做的决定（评审、结对、利益相关方的意见），团队需要看到 | 还只在自己脑子里、没写进 design、也没改代码的试探 |
-| 自己的重大转向，并且已经改了、或者必须改已有代码（接口、路径、改名、权威换边、不兼容的行为变化） | 「想过又改主意」的每一步；design 里改一句话就能说清的事 |
+| 自己的重大转向，并且已经改了、或者必须改已有代码（接口、路径、改名、改变以哪一方为准、不兼容的行为变化） | 「想过又改主意」的每一步；design 里改一句话就能说清的事 |
 | 流程要求记录的改名、撞名、推翻旧决定（见 document-standard 的 [DSGN-J](../features/document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)、[DSGN-K](../features/document-standard/design/document-standard-design.md#dsgn-k--名字撞车时怎么处理)） | 只是补充 design 正文、还没定下来的理由 |
 
 没提交的草稿和 `raw/design/` 不能代替 decision-history。要把草稿里的结论正式写进文档时，按上表判断要不要记。AI 补写 feature spec 时，默认不自动往 decision-history 里加条目；拿不准就问人。
@@ -111,7 +111,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | `~/.claude/CLAUDE.md`，以及项目里的 `CLAUDE.md`、`CLAUDE.local.md` | 跨会话、跨 feature 的默认 AI 行为 |
 | spec-write、spec-review、wayfinder 三个 skill | 具体任务的操作步骤；规则来自三份标准文件 |
 
-项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。当前 feature 例外：一律写在 `CLAUDE.local.md`，没有就新建（ARD-DB）。
+项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。记录当前 feature 是哪个时例外：一律写在 `CLAUDE.local.md`，没有就新建（ARD-DB）。
 
 实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。
 
@@ -445,3 +445,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.8.2 | 2026-12-28 | 标准文件一行和术语表：`SPEC-STANDARD.md` 是规则的出处，skill 里的是副本（ARD-EL） |
 | 0.9.0 | 2026-12-28 | DSGN-D 的「脚本和 git 钩子」一行：哪个脚本写在哪一篇（ARD-EM） |
 | 0.9.1 | 2026-12-28 | 术语表：spec-pipeline 现在只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.9.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

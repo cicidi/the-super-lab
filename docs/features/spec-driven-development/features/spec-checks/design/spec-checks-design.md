@@ -89,7 +89,7 @@ Full mkdocs build in check runner
 | QUES-N | 本 feature 的文档只写「怎么运行、挡住什么」，规则留在 SDD；PRD 工具分篇的 PRD-C 到 PRD-M 是按代码倒推写下的。这样分工、这些需求，用户确认过吗？ | UNKNOWN：没有找到会话或提交记着用户对这件事的决定。要问 cicidi；它和QUES-A（这个 feature 要不要保留）是连着的。在 cicidi 确认之前，本 feature 的这些文档保持 `draft`。留着：只有用户能说自己确认过没有 | cicidi | no |
 | QUES-O | 仓库根目录的 `tests/` 下有四个测试文件，不在 SDD 的 ARD-Q 定的位置（`skills/<skill>/tests/`）。是有意放在那里，还是该搬？ | 已定（agent 定）：留在那里。它们测的是 `tools/` 下的脚本和一个 personal skill 的脚本，不属于 `skills/` 下的某一个 skill。没有找到解释这个位置的决定 | cicidi | no |
 
-这张表是 spec-checks 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 [ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)）。Blocking 一栏写 no，意思是这个问题不挡住本 feature 这些文档的提交，也不挡住已经做完的任务（impl-plan 的 IMPL-A 到 IMPL-J）。缺口任务 IMPL-K 到 IMPL-P 等的问题都已有回答。
+这张表是 spec-checks 这个 feature 唯一的未决问题清单，放在入口文件里（SDD 的 [ARD-DJ](../../../decision-history/spec-driven-development-decision-history.md#ard-dj)）。Blocking 一栏写 no，意思是这个问题不挡住本 feature 这些文档的提交，也不挡住已经做完的任务（impl-plan 的 IMPL-A 到 IMPL-J）。缺口任务 IMPL-K 到 IMPL-P 要等的问题，都已经有了回答。
 表里写着「已定（agent 定）」的，是 agent 按用户 2026-12-25 说的「别再问我了」定下的，不是用户逐条定的。
 
 ## Reversibility
@@ -112,3 +112,4 @@ Full mkdocs build in check runner
 | 0.8.0 | 2026-12-26 | QUES-L 已定：`master` 加分支保护（ARD-F） |
 | 0.8.1 | 2026-12-27 | 未决问题的回答去掉当天运行的记录，「别再问我了」改为在表下面说一次，15 行和标记都在；DSGN-B 改为引用 PRD-B 和 DSGN-S（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.2 | 2026-12-28 | 目录加上 DSGN-Z（spec 检查分篇） |
+| 0.8.3 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

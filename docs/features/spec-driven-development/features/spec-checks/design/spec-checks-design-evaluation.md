@@ -71,7 +71,7 @@ DSGN-K 的工具写到 `skills/spec-organize/tests/runs/<run_id>/gold/run<N>/`�
 
 `--repairs` 的默认值是 2；本机功能开关 `gold-eval-repair` 关掉时是 0。
 功能开关存在 `~/.ww/flags.json`（还没有搬家的机器上是 `~/.coworker/flags.json`），由 [SDD 的 ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) 规定；这一项默认开着。
-带上 spec-write 的正文，再交回模型改，这两件是 PRD-S。每轮查哪些问题，写在 `tools/run_gold_eval.py` 里。
+提示里带上 spec-write 的正文，把检查查出的问题交回模型修改，这两件是 PRD-S 要求的。每轮查哪些问题，写在 `tools/run_gold_eval.py` 里。
 
 这个工具不建 SDD 的 test-plan 说的那条 git 分支 `eval/<gold 版本>/<run_id>`，手册把这件事留给人做（QUES-I）；SDD 的 TST-F 那四种有坑的输入由 DSGN-Y 的工具跑。
 
@@ -223,7 +223,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | `tools/git-hooks/pre-push` | push 之前，并且只在结论过期、被 push 的 commit 是当前检出的那个、PATH 里有 CLI 时 | 和判分脚本一样，两个目标各一遍 | 拦下 push，告诉用户自己跑判分脚本 |
 
 表里前四个工具都经过 `tools/claude_cli.py` 这一个文件启动 `claude -p`。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 `claude -p`，并去掉名字以 `CLAUDE` 开头的环境变量。
-这个文件把运行时的全部环境变量原样交给命令行。
+`tools/claude_cli.py` 把运行时的全部环境变量原样交给命令行。
 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 `claude` 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。
 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。
 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。
@@ -288,3 +288,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.14.0 | 2026-12-28 | DSGN-Y：`compare_review_report.py` 新增 `--finish`，核对一份写完的设计审查报告，正确时打印 `Spec-Review:` 一行（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | DSGN-K：提示词附上 `spec.py new` 的模板，并说明不能运行脚本；`test_gold_annotations.py` 也看 spec-write 要读的标准（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.1 | 2026-12-28 | DSGN-Y：漏写的检查结果带上检查脚本的说明；DSGN-Q：`--clean` 的名单加上 `docs/INDEX.md` 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

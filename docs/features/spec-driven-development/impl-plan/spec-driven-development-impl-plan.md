@@ -773,7 +773,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 ## IMPL-BU — skill 改用脚本
 
-**Status:** in progress: 还差合并
+**Status:** done 2026-12-28 (PR #128)
 
 **目标：** 按 ARD-EM，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 `SKILL.md`。做的时候守住四件事：
 
@@ -794,8 +794,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 1. IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。
 2. IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。
-3. IMPL-BO，然后 IMPL-BP。
-4. IMPL-BR，然后 IMPL-BT，然后 IMPL-BU。
+3. IMPL-BP：依赖的 IMPL-BO 已完成。
 
 ## Acceptance Criteria
 
@@ -892,3 +891,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.13.0 | 2026-12-28 | 新增 IMPL-BO（文档标准只写一份）和 IMPL-BP（研究类的规则也只写一份）（ARD-EL）；IMPL-C 的目标和完成标准写明第一份标准后来的出处；IMPL-BK、IMPL-BL 的 Blocks 加上 IMPL-BO。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.14.0 | 2026-12-28 | 新增 IMPL-BQ、IMPL-BR、IMPL-BS（脚本）、IMPL-BT（在真的 GitHub 上跑一遍），都已完成；新增 IMPL-BU（skill 改用脚本），还没做（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | IMPL-BU 做完，还差合并；动手前的四件事改成做的时候守住的四件事（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.1 | 2026-12-28 | IMPL-BU 完成（PR #128）；执行顺序只留还没做完的任务 |

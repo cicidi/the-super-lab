@@ -58,7 +58,7 @@ prd、design、impl-plan、test-plan、decision-history 是写软件的说法。
 | 到期验证 | `verification`（验证记录） | `VER-` | 预测研究的事后验证 |
 | 证据 | evidence 辅助文件 | `EV-` | 学术和情报通用 |
 
-synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis 为准；单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人（PRD-D）。其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 和 verification 负责预测的闭环。
+synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis 为准；单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人（PRD-D）。其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 写预测之后要盯什么、什么时候行动，verification 记录到期验证的结果，以及验证之后改了哪些判断和结论。
 
 ## Design
 
@@ -332,3 +332,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 0.2.1 | 2026-12-27 | DSGN-B、DSGN-C、DSGN-D、DSGN-E、DSGN-F 里照抄别处规则的句子改成引用 document-standard 的 DSGN-B、DSGN-E、DSGN-F、DSGN-J，pipeline 的 PIPE-E-B、PIPE-F、PIPE-L 和 parent design 的 DSGN-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.2 | 2026-12-27 | DSGN-C、DSGN-D、DSGN-G 里指向本篇 DSGN-D、DSGN-G 的编号带上链接（SDD 的 ARD-EF） |
 | 0.2.3 | 2026-12-27 | 按 SDD 的 ARD-EK 删减，规则没有变：去掉 User Stories 和 Implementation Decisions（本篇别处都写过）；DSGN-B 的表去掉能从类型名推出的目录和入口文件名；Testing Decisions 里脚本查的规则由逐行的表合成一段，查不了的三行留着。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.2.4 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

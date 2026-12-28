@@ -64,7 +64,7 @@ PIPE-A-D 由 spec-write 执行：用户说要审查，就由它调用 spec-revie
 ### PIPE-D — Map（摸底）
 
 1. 访谈用户（评测时用 context 包代替用户），由 AI 整理出已知和未知。
-2. AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。
+2. AI 判断下一步：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。这一步没有固定要产出的文件。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。
 3. 给出 Map 的结论回顾：判断的要点、建议的拆法、还没定的事项。
 4. 可选：调用一个可替换的访谈辅助工具（例如 research 的访谈方法），但它不能代替访谈。
 5. 人确认拆法和名字之后（PRD-U），才用 walter-worker 的 feature create 命令建 `docs/features/<f>/` 目录；要不要放进 parent 的 `features/` 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
@@ -114,7 +114,7 @@ feature 名字定下前后，地图 issue 里各记什么、标签怎么写，�
 - 读上游文档，不悄悄改；有分歧就报告并问人（document-standard 的 DSGN-G）。
 - 多人的决定冲突时以哪条为准，见 parent PRD 的 [PRD-F](../../../prd/spec-driven-development-prd.md)。
 - 决定变了，要点名哪些下游文档需要复查：PRD、design、impl-plan、test-plan。哪些改动要在同一个 PR 里连后三篇一起改，见 parent PRD 的 [PRD-R](../../../prd/spec-driven-development-prd.md)（ARD-CZ）。
-- parent 和 sub-feature 的齐备要求见 parent design 的 [DSGN-E](../../../design/spec-driven-development-design.md#dsgn-e)。这件事由 spec-review 检查，本篇只转交，不重复规则。
+- parent 和 sub-feature 的齐备要求见 parent design 的 [DSGN-E](../../../design/spec-driven-development-design.md#dsgn-e)。这件事由 spec-review 检查。
 
 ### PIPE-J — 本篇管什么、不管什么
 
@@ -683,3 +683,4 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | 0.4.1 | 2026-12-27 | 按 ARD-EK 删减重复的话：删掉 User Stories 和 Implementation Decisions 两节，里面只写过一次的几句移到开头、PIPE-H、PIPE-L；Solution、PIPE-H 的表、PIPE-I、PIPE-J、PIPE-K 的重复部分改成引用；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.4.2 | 2026-12-28 | PIPE-E：前两个条件还差什么，由 `run_spec_checks.py --ready` 列出（SDD 的 ARD-EM） |
 | 0.5.0 | 2026-12-28 | Flow：写明每张图由哪个 skill 执行，spec-pipeline 只剩一页指路；tracker、收敛、提交之前、回顾和网页的步骤改成调用脚本；Map 里人没有确认时改了再问，不往下走；PIPE-G 加上 `--ready` 一行；QUES-D 改成前两条由脚本查；开头不再写核对时的提交 `3e291d5`（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

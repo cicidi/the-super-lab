@@ -48,7 +48,7 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 
 ## Out of Scope
 
-- 检查脚本和 skill 怎么实现对这套文档的支持。那是 parent impl-plan 的 IMPL-AC 和 IMPL-AD。
+- 检查脚本和 skill 怎么支持这套文档。那是 parent impl-plan 的 IMPL-AC 和 IMPL-AD。
 - 给 `~/project/stock` 里已有的英伟达研究补上 ARD-CO 的新字段。什么时候补由人决定，见 design 的 [QUES-E](../design/research-standard-design.md#open-questions)。
 - 给出投资建议。这是具体研究自己的约束，写在各研究的 proposal 里。
 
@@ -67,3 +67,4 @@ parent PRD 的 PRD-K 规定，这套 spec 方法不只用于软件，也用于�
 | — | 2026-12-12 | Resources Needed：academic-research-skills 只用于个人课题（parent ARD-CV） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Out of Scope 里「见 design 的 QUES-E」加上链接（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

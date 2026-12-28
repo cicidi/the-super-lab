@@ -119,7 +119,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 
 - 全站用同一套样式：页面布局、编号标签、卡片、提示框（NICE，[ARD-BY](../../../decision-history/spec-driven-development-decision-history.md#ard-by)）。
 - 浏览器直接打开文件即可阅读正文与已提交的 SVG 插图，不需要服务器（MUST，PRD-O、[ARD-CB](../../../decision-history/spec-driven-development-decision-history.md#ard-cb)）；字体与 Mermaid 可联网。
-- 插图用 diagram-design 画，SVG 与 citing md 同目录，生成时内嵌；全站配色与 diagram-design 默认一致（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
+- 插图用 diagram-design 画，SVG 和引用它的 markdown 放在同一个目录，生成网页时内嵌到页面里；全站配色与 diagram-design 默认一致（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。
 - 允许内嵌 Mermaid 流程图（Mermaid 是一种用文字描述、由浏览器画成图的格式）；没有先例时用文字画的流程图。
 - 页面里不能有密钥，也不能有 `raw/` 里给机器用的评测原文；需要的话只放路径（MUST）。
 - 不能在运行时读取 `.md` 文件来显示主要内容；只有调试时可以（MUST）。
@@ -132,7 +132,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 | 角色 | 负责 |
 |---|---|
 | spec-write | 只改 markdown 与同目录插图 SVG；改完后告诉用户网页没更新、问要不要重建，commit 前必须重建（PRD-M、parent ARD-CF） |
-| spec-review | 检查网页 L1、编号可见；插图事实与正文一致（ARD-CA） |
+| spec-review | 检查网页上能看到 L1 内容，也能看到编号；插图里的事实和正文一致（ARD-CA） |
 | `SPEC-HTML-STANDARD.md` | `skills/spec-html-standard/` 下的规则摘要，是 DSGN-N 的可执行版本；没有对应的 SKILL.md |
 | spec-organize | 负责路径和 INDEX，不负责生成网页 |
 
@@ -255,3 +255,4 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 | 0.1.3 | 2026-12-27 | Testing Decisions 里抄的用例内容去掉，改成引用 parent test-plan 的 TST-R、TST-U，并补上 TST-W；spec-review 抽查编号的一条留着（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.1.4 | 2026-12-28 | DSGN-N-F：哪些网页过期了，由 `build_sdd_site.py --check` 列出（SDD 的 ARD-EM） |
 | 0.1.5 | 2026-12-28 | spec-pipeline 的 `SPEC-READER.md` 已经删掉，改成现在的说法（SDD 的 ARD-EM） |
+| 0.1.6 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

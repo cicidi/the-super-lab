@@ -418,7 +418,7 @@
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BU">IMPL-BU</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BT">TST-BT</a> 通过。</p>
 <a id="impl-bu--skill-改用脚本"></a><h3 id="IMPL-BU"><a id="impl-bu"></a><a class="id-ref" href="#IMPL-BU">IMPL-BU</a> — skill 改用脚本</h3>
-<p><strong>Status:</strong> in progress: 还差合并</p>
+<p><strong>Status:</strong> done 2026-12-28 (PR #128)</p>
 <p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 <code>SKILL.md</code>。做的时候守住四件事：</p>
 <ul>
 <li>wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 <code>tools/</code>，所以它们先加载 spec-ticket，用它给出的命令。</li>
@@ -434,8 +434,7 @@
 <ol>
 <li><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> 和 <a class="id-ref" href="#IMPL-E">IMPL-E</a>：它们依赖的任务都已完成，互不依赖，可以同时做。</li>
 <li><a class="id-ref" href="#IMPL-I">IMPL-I</a>：依赖 <a class="id-ref" href="#IMPL-E">IMPL-E</a>，但要用的评测结果已经有了，不用等它。</li>
-<li><a class="id-ref" href="#IMPL-BO">IMPL-BO</a>，然后 <a class="id-ref" href="#IMPL-BP">IMPL-BP</a>。</li>
-<li><a class="id-ref" href="#IMPL-BR">IMPL-BR</a>，然后 <a class="id-ref" href="#IMPL-BT">IMPL-BT</a>，然后 <a class="id-ref" href="#IMPL-BU">IMPL-BU</a>。</li>
+<li><a class="id-ref" href="#IMPL-BP">IMPL-BP</a>：依赖的 <a class="id-ref" href="#IMPL-BO">IMPL-BO</a> 已完成。</li>
 </ol>
 <h3 id="acceptance-criteria">Acceptance Criteria</h3>
 <ul>
@@ -873,6 +872,11 @@
 <td>0.15.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#IMPL-BU">IMPL-BU</a> 做完，还差合并；动手前的四件事改成做的时候守住的四件事（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.1</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#IMPL-BU">IMPL-BU</a> 完成（PR #128）；执行顺序只留还没做完的任务</td>
 </tr>
 </tbody></table></div>
       </div>

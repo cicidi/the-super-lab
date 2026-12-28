@@ -33,7 +33,7 @@
       <div class="doc-body">
         <h2 id="spec-checks--设计分篇范围共同做法和风险">Spec Checks — 设计分篇：范围、共同做法和风险</h2>
 <p>本篇是<a href="spec-checks-design.html">设计入口</a>的一个分篇。 它放的是和整个 feature 有关的内容：哪件事归哪个 feature 管、每个工具共同的做法、这些工具自己怎么被测试、缺点和风险。未决问题清单在<a href="spec-checks-design.html#open-questions">设计入口</a>。 讲具体工具的三个分篇是<a href="spec-checks-design-rules.html">spec 检查</a>、<a href="spec-checks-design-evaluation.html">评测</a>和<a href="spec-checks-design-gates.html">闸门</a>。</p>
-<p>本篇每一句讲行为的话，都是 2026-12-25 按 commit <code>660a6b1</code> 的代码核对的。是推断、不是直接从代码读到的话，句子里会写明「推断」。 SDD 指 spec-driven-development 这个 feature，也就是本仓库先写 spec 再开发的那套做法。 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹。</p>
+<p>本篇每一句讲行为的话，都是 2026-12-25 按 commit <code>660a6b1</code> 的代码核对的。如果一句话是推断出来的，不是直接从代码读到的，句子里会写明「推断」。 SDD 指 spec-driven-development 这个 feature，也就是本仓库先写 spec 再开发的那套做法。 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹。</p>
 <h3 id="design">Design</h3>
 <a id="dsgn-x--哪件事归哪个-feature-管"></a><h4 id="DSGN-X"><a id="dsgn-x"></a><a class="id-ref" href="#DSGN-X">DSGN-X</a> — 哪件事归哪个 feature 管</h4>
 <p>这些工具是作为 SDD 的一部分做出来的，SDD 的文档已经规定了其中的大部分。 一件事只写在一个地方，所以本 feature 只写每个工具和每道闸门怎么运行、挡住什么，其余的都链到归属的 feature。下表是对照。</p>
@@ -321,6 +321,11 @@
 <td>0.6.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-X">DSGN-X</a> 和会写文件的名单加上 <code>spec.py</code>、<code>sdd_tracker.py</code>，<a class="id-ref" href="#DSGN-X">DSGN-X</a> 加上 <code>build_sdd_site.py --check</code>；退出码 2 和「默认作用在当前仓库」的名单补全；Drawbacks 去掉两项：追溯检查和划掉链接的检查现在查每个 feature（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.6.1</td>
+<td>2026-12-28</td>
+<td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

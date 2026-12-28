@@ -53,7 +53,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 地图 issue 的 `phase:` 写 Create、Map、Converge、Downstream 之一。feature 名字还没定时，正文还记粗略需求、Map 笔记和未定事项；名字定了以后，未关闭的 brief 就是未完成事项。
 
-每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.ww/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再只留带本机标签或没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
+每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.ww/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再从里面只留两种：带本机标签的 issue，和没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 
 子 issue（sub-issue）是挂在一个上级 issue 下面的 issue；blocked-by 表示「这个 issue 要等另一个关闭才能开始」，两种关系都是 GitHub 自带的。`<f>` 是 feature 自己的名字（sub-feature 用自己的名字）。GitHub 的标签名最长 50 个字符。
 
@@ -143,3 +143,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.3.1 | 2026-12-27 | 按 ARD-EK 删减 pipeline design 时，把它的 PIPE-H 里「地图记什么」那几句移到这里的 PIPE-H-B；PIPE-H-H 写明本仓库的旧地图已经搬完；本篇没有删内容；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.4.0 | 2026-12-28 | 开头指向做这些步骤的脚本 `sdd_tracker.py`；PIPE-H-E：`handed-off:` 里的「见」也可以写成 `see`，脚本就这样写（SDD 的 ARD-EM） |
 | 0.4.1 | 2026-12-28 | PIPE-H-A：找 tracker 的是脚本，Jira 才由模型自己找（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.4.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
