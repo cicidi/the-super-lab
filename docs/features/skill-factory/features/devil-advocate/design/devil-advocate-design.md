@@ -221,7 +221,7 @@ flowchart TD
 
 ## Reversibility
 
-用 `git revert` 撤回本篇、`SKILL.md` 和 spec-review 的触发词。已安装的副本要更新安装才同步。
+用 `git revert` 撤回本篇、`SKILL.md` 和 spec-review 的触发词。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -232,3 +232,4 @@ flowchart TD
 | 0.2.0 | 2026-12-27 | DSGN-A、DSGN-B、DSGN-D、DSGN-F 和两张图：各 agent 自己写全文、对象只是用户说的话、没有证据能定的不再辩（ARD-C） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.0 | 2026-12-27 | 新增 DSGN-H，Step 1 的图加一步：记下哪个 session 反驳哪个 session（ARD-D） |
+| 0.3.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

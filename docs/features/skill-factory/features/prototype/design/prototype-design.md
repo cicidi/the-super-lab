@@ -485,7 +485,7 @@ flowchart TD
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
-原版可从 `source_url` 重新取回。已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+原版可从 `source_url` 重新取回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -502,3 +502,4 @@ flowchart TD
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | 开头的「内容没有改过」更正为：2026-12-25 加过本仓库自己的规则；Alternatives 写明只改 frontmatter 说的是导入时 |
 | 0.2.0 | 2026-12-27 | 逻辑原型默认做网页，终端版留给非 JavaScript 的项目：DSGN-B、DSGN-E 和 Flow（ARD-G） |
+| 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

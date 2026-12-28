@@ -372,7 +372,7 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 
 本 skill 不改提交文档，分拣表在被忽略的目录里，用户不确认就什么都不发生。
 spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回。
-删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要等改动合并进 master、再更新安装才同步。
+删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -393,3 +393,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | — | 2026-12-26 | DSGN-B 写明只提到一类来源不算引用；DSGN-C 写明需求和行为怎么分（skill-factory 的 TST-W 第一次跑没过） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-A、B、F 和 Flow：聊天里谁的话算条目，理由不能猜，分拣表要真的被 git 忽略，同一天第二张不盖旧的，扫描件的建议（ARD-O）；开头不再说 skill 还不存在 |
+| 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

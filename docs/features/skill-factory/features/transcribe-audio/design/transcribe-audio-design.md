@@ -280,7 +280,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/transcribe-audio/SKILL.md`，用 `git revert` 即可撤回。
-hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commit ca6bb23），内容已经不同，两边要分别撤回。已安装的副本要等改动合并进 master、再更新安装才同步。
+hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commit ca6bb23），内容已经不同，两边要分别撤回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -297,3 +297,4 @@ hvg 的分支 `feat/v3-content-factory-7-phase` 上还有一份旧副本（commi
 | 0.2.0 | 2026-12-26 | DSGN-A 到 DSGN-E 和图：显卡以 PyTorch 为准；批量不漏文件；不覆盖用户的文件；读不了的文件不算成功 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 开头和回退一节更正：与 hvg 的副本只在加入时相同，现在已经不同；QUES-A 的答案改成和 DSGN-C、`SKILL.md` 一致：一律用 `--output_format all`，默认给 txt |
+| 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

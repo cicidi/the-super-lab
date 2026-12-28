@@ -707,7 +707,7 @@ flowchart TD
 
 ## Reversibility
 
-改动都在 git 里，用 `git revert` 撤回本篇和 `SKILL.md`。已安装的副本要更新安装才同步。
+改动都在 git 里，用 `git revert` 撤回本篇和 `SKILL.md`。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -726,4 +726,5 @@ flowchart TD
 | 0.6.0 | 2026-12-27 | 新增 DSGN-F：第 13 步加措辞检查；Flow 跟着改（ARD-B） |
 | 0.7.0 | 2026-12-27 | Flow 第 13 步：流程图照样画全，三个问题每次都问（SDD 的 ARD-EE） |
 | 0.8.0 | 2026-12-27 | Flow 第 4 步和第 13 步：重复的改成引用；spec 和 skill 之间不引用（SDD 的 ARD-EF） |
-| 0.8.1 | 2026-12-27 | Flow 第 4 步：写新文档时也引用，没有编号的先在原处编号（SDD 的 ARD-EF） |
+| 0.8.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.8.2 | 2026-12-27 | Flow 第 4 步：写新文档时也引用，没有编号的先在原处编号（SDD 的 ARD-EF） |

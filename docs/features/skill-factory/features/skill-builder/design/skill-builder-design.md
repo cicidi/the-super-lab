@@ -437,7 +437,7 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/`、`import-skills/` 和 `docs/features/` 下，用 `git revert` 即可撤回。
-已安装的副本要等改动合并进 master，再更新安装以后，才会同步。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -465,3 +465,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.4.0 | 2026-12-27 | 新增 DSGN-F 和 update 的图：更新导入的 skill；DSGN-C 的 `source_url` 必须写死到提交号（ARD-O） |
 | 0.4.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.4.2 | 2026-12-27 | 开头和 Flow 一节不再说正文停在 2026-12-25 的版本 |
+| 0.4.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

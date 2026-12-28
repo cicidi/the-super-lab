@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git fd0bc8bd -->
+<!-- SDD reader · source .md · git 24500417 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -3394,7 +3394,7 @@ flowchart TD
 <p><strong>Blocks:</strong> IMPL-BJ</p>
 <p><strong>Verify:</strong> TST-BL 通过；TST-BJ 重跑，仍然找到，改法是引用。</p>
 <a id="impl-bj--已有的重复改成引用"></a><h3 id="IMPL-BJ">IMPL-BJ — 已有的重复改成引用</h3>
-<p><strong>Status:</strong> todo</p>
+<p><strong>Status:</strong> in progress</p>
 <p><strong>目标：</strong> <code>docs/features/</code> 里已有的重复，按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 <code>REF</code> 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，<code>import-skills/</code> 不改；spec 和 skill 之间的那一份照旧各写一遍。一组是一个 feature 的文档，每组一个 PR。</p>
 <p><strong>Depends on:</strong> IMPL-BI</p>
 <p><strong>Blocks:</strong> none</p>

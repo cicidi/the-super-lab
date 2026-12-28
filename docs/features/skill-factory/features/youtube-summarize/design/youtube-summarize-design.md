@@ -293,7 +293,7 @@ Whisper 固定使用 `base` 模型，中文准确率有限；兄弟 skill transc
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/youtube-summarize/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -311,3 +311,4 @@ Whisper 固定使用 `base` 模型，中文准确率有限；兄弟 skill transc
 | 0.2.0 | 2026-12-26 | DSGN-B、C、E、F 和图：只下载这一个视频；先取时长；Whisper 和 OCR 的文字带时间戳，OCR 不再只留最后一帧 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 更正开头的「之后没有再改过」：2026-12-25 和 2026-12-26 都改过 SKILL.md |
+| 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
