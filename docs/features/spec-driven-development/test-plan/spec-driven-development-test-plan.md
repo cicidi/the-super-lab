@@ -94,7 +94,7 @@ last_verified: 2026-12-27
 
 - **复核**（TST-L；push 前自动运行的 git 钩子重跑的也是它）：仍是 5 次里至少 4 次一致，每条 MUST 规则都要通过。当初从 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）；分数 1 必须满分（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。
 - **TST-V 的整套条件：** 每篇文档按上面的 3 次里 2 次算，但仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（[PRD-M](../prd/spec-driven-development-prd.md)）。
-- **TST-H 的干净范例：** 仍是三轮里没有一条误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）。TST-H 里写着这个条件要不要调整等用户决定，所以这次不动。
+- **TST-H 的干净范例：** 只有一份，不算 85%；审三轮，至少两轮没有一条误报才算通过（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）。
 - **机械用例：** 由脚本判，没有模型，同样的输入每次结果一样，所以不重复跑，仍要全部通过。
 
 **分数的用途：** 分数 1 和分数 2 是评测指标，不是产品的成功指标（PRD-G、[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
@@ -157,7 +157,7 @@ Result: pass 2026-12-28
 
 ### TST-H — spec-review 找问题的能力
 
-**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 7 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 机械案例埋的每个问题都被找出：引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例按 [REF-AZT](#ref-azt) 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例用 `run_semantic_cases.py --clean` 审，报的每一条由人或 agent 和范例、`context.md` 对照。
+**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 7 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 机械案例埋的每个问题都被找出：引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例按 [REF-AZT](#ref-azt) 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，至少两轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例用 `run_semantic_cases.py --clean` 审，报的每一条由人或 agent 和范例、`context.md` 对照。
 
 Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3、4、2 条，其中 6 条是误报
 
@@ -167,7 +167,7 @@ Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3�
 
 干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为范例正等用户认可（TST-D）。
 
-通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 DSGN-E。这个通过条件要不要调整，等用户决定。
+通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 DSGN-E。2026-12-28 用户定成三轮里至少两轮没有误报（ARD-DW）。按新条件，最近三轮仍不通过：6 条误报至少分在两轮里。
 
 范例里还有一处等用户决定：当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。已知、还没有改的地方都列在范例的 `README.md` 里。
 
@@ -602,7 +602,7 @@ Result: pass 2026-12-28
 | 外部 gold | TST-T：有问题的快照上，应该找出的都找出；修好的快照上，除了允许的以外 0 个问题；源仓库不在本机就跳过 |
 | gold v1 定稿 | TST-C 每次运行都写出五篇；TST-D：范例的分数 1 满分；标注经人工认可 |
 | spec-write 可以发布 | TST-E 分数 1 满分、分数 2 不退步；TST-F 四种输入全部通过；TST-L 5 次里至少 4 次通过；TST-K 报告结构齐全 |
-| spec-review 可以发布 | TST-G 没有差异；TST-H：机械案例全部找出，语义案例整套通过（[REF-AZT](#ref-azt)），误报 0；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过 |
+| spec-review 可以发布 | TST-G 没有差异；TST-H：机械案例全部找出，语义案例整套通过（[REF-AZT](#ref-azt)），干净的范例三轮里至少两轮没有误报；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过 |
 | wayfinder 可以发布 | TST-AA 通过 |
 | gold 升版 | TST-M 追加标注后，重跑 TST-E 和 TST-H，作为新版本的对照运行 |
 
@@ -782,3 +782,4 @@ document-standard 的 reader PRD：
 | 0.20.1 | 2026-12-28 | TST-E、TST-F、TST-H、TST-I、TST-S 用缩短后的 skill 重跑，写下结果：TST-H 仍因误报失败，其余通过；TST-BI 写明测试仓库里还有 INDEX 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.20.2 | 2026-12-28 | TST-A：`registry_provenance` 只放过 Sub-problem ownership 一节；TST-AB 链到 `SPEC-STANDARD.md` 的 Research topics（IMPL-BP） |
 | 0.21.0 | 2026-12-28 | TST-V：2026-12-28 的结果和四组对照（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED) |
+| 0.22.0 | 2026-12-28 | TST-H：干净的范例三轮里至少两轮没有误报就算通过（ARD-DW，用户 2026-12-28 定） |

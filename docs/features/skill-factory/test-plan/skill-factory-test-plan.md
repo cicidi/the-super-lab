@@ -28,16 +28,16 @@ last_verified: 2026-12-26
 | TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
 | TST-G | spec 文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-26 |
 | TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
-| TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.ww/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 未跑：脚本四 2026-12-27 加了比 `CONVENTIONS.md` 的一行；上一次通过是 2026-12-25（用户的机器，提交 `36cdd05`） |
+| TST-I | 装好的副本和源文件内容一致 | 更新以后，在本仓库任意一个有那个提交的检出里跑下面的脚本四 | 没有输出 | 通过 2026-12-28（用户的机器，提交 `0f550b03`） |
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
-| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
+| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | fail 2026-12-28: import-media 另有一份不带前缀的 |
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
 | TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 | TST-AE | `CONVENTIONS.md` 会随 `the-super-lab` 包部署：它在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它，个人包写了会被查出来 | `python3 -m pytest -q tests/test_check_skills.py -k conventions` | 全部通过 | 通过 2026-12-27，3 个 |
 | TST-AF | skill 不靠 spec 也完整：skill 的文件里，本仓库 spec 文档或 spec 文件夹的路径只出现在给改 skill 的人看的那一行，和等用户定的五句里；清查找到的缺口都已写进 skill；指向 spec 要规则的旧句子都不在了 | `python3 -m pytest -q tests/test_skill_self_contained.py` | 全部通过 | 通过 2026-12-27，16 个 |
 | TST-AH | 离线开关：`CONVENTIONS.md` 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节 | `python3 -m pytest -q tests/test_offline_setting.py` | 全部通过 | 通过 2026-12-27 |
 
-TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
+TST-S 的结果：2026-12-28 新会话里包的名单都对，但是多了一个不带前缀的 `import-media`，来自 plugin 以外的一份；要不要去掉由用户定。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
 脚本一：
 
@@ -71,14 +71,17 @@ print("README 里漏掉的", real - listed)
 E
 ```
 
-脚本四：
+脚本四。它从 Claude Code 的安装记录里读装的是哪个提交、放在哪里，拿那个提交的源文件来比：
 
 ```bash
-C=~/.claude/plugins/cache/walter-worker
-diff -rq -x .in_use -x __pycache__ skills "$(ls -d "$C"/the-super-lab/*/ | tail -1)skills"
-diff -rq -x .in_use -x __pycache__ import-skills "$(ls -d "$C"/mattpocock-skills/*/ | tail -1)"
-diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-personal/*/ | tail -1)"
-diff -q CONVENTIONS.md "$(ls -d "$C"/the-super-lab/*/ | tail -1)CONVENTIONS.md"
+P=~/.claude/plugins/installed_plugins.json
+at() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["plugins"][sys.argv[2] + "@walter-worker"][0][sys.argv[3]])' "$P" "$1" "$2"; }
+S=$(mktemp -d); git archive "$(at the-super-lab gitCommitSha)" | tar -x -C "$S"
+same() { diff -rq -x .in_use -x __pycache__ "$1" "$2"; }
+same "$S/skills" "$(at the-super-lab installPath)/skills"
+same "$S/import-skills" "$(at mattpocock-skills installPath)"
+same "$S/personal-skills" "$(at the-super-lab-personal installPath)"
+same "$S/CONVENTIONS.md" "$(at the-super-lab installPath)/CONVENTIONS.md"
 ```
 
 脚本五（在 2026-12-25 的旧提交 `bba875c0` 上，它找得到这种标记）：
@@ -229,3 +232,4 @@ TST-AG 的记录：2026-12-27 用 `claude-sonnet-5-5` 跑，spec-write 和 wayfi
 | 0.8.1 | 2026-12-27 | TST-AG 跑过，通过，加一段记录 |
 | 0.9.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.10.0 | 2026-12-27 | 加 TST-AH：离线开关（ARD-T） |
+| 0.11.0 | 2026-12-28 | 脚本四改成比真正装着的那一版；TST-I 通过，TST-S 不通过（多一个不带前缀的 import-media）。按例外做（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED) |

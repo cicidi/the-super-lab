@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.95"
+  spec_bundle_version: "1.0.97"
   spec_built_at: "2026-12-28"
-  spec_git_sha: "d4b9781e"
+  spec_git_sha: "46f2e600"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.95` · built 2026-12-28 · git `d4b9781e`
+> **SDD spec bundle** `1.0.97` · built 2026-12-28 · git `46f2e600`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize

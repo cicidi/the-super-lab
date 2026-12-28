@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 9a255befdd7b66b7
+corpus_sha: 0cf77701d649bead
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,8 +11,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md and test-plan.md use letter
-    ids (ARD-EM, TST-AA); SPEC-STANDARD.md only names QUES-1 as a forbidden example
+  evidence: Defined ids are letter-based (e.g. PRD-A, DSGN-A, ARD-EM, IMPL-BU, TST-AA);
+    numeric forms like PRD-1, IMPL-1 appear only as forbidden examples in SPEC-STANDARD.md
   confidence: 0.7
 - id: GOOD-B
   verdict: pass
@@ -22,9 +22,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Each PRD-A..PRD-AJ is cited in a design clause, e.g. PRD-A in pipeline-design.md
-    PIPE-A and PRD-AJ in design DSGN-D; PRD-G is deferred per TST-O
-  confidence: 0.7
+  evidence: parent design and pipeline/document-standard designs cite PRD-A through
+    PRD-AJ (e.g. DSGN-D cites PRD-P, DSGN-E cites PRD-M); only PRD-G is deferred per
+    ARD-N
+  confidence: 0.6
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,20 +34,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development/ has prd/, design/, decision-history/, impl-plan/
-    and test-plan/ each holding a committed entry .md
-  confidence: 0.95
+  evidence: docs/features/spec-driven-development/ has prd/, design/, impl-plan/,
+    test-plan/, decision-history/, each with a committed entry .md
+  confidence: 0.9
 - id: GOOD-D
   verdict: pass
   votes:
   - pass
+  - fail
   - pass
   - pass
   - pass
-  - pass
-  evidence: Every committed feature document shown ends its last level-2 section with
-    Change Log (e.g. decision-history, skill-contracts, test-plan, spec-review design)
-  confidence: 0.7
+  evidence: Every shown committed feature doc ends with a '## Change Log' section
+    (e.g. spec-review-design.md, pipeline-design.md, spec-cleanup-test-plan.md)
+  confidence: 0.6
 - id: GOOD-E
   verdict: pass
   votes:
@@ -55,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 table; owners are from the
-    three allowed values and evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN
+  evidence: spec-driven-development-design.md has '### 子问题归属' table; owners are 人决定
+    / AI 查完人决定 with ARD-CK, ARD-BL, ARD-AY evidence
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -66,8 +67,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-write/SKILL.md 'Example Domains' names shed, 北京旅游, 数学题, 股票; spec-review/SKILL.md
-    '## Examples' names the same four
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name shed,
+    北京旅游, 数学题 and 股票 in their bodies
   confidence: 0.9
 - id: BAD-B
   verdict: pass
@@ -77,9 +78,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: No committed document shown exceeds its cap; test-plan.md is 784 lines
-    under 800, design files under 1000 after excluding Mermaid flowcharts; decision-history
-    exempt
+  evidence: Longest committed docs under cap after excluding flowchart blocks; test-plan
+    785 < 800, impl-plan 896 < 1000, skill-contracts mostly flowcharts; no overflow
+    shown
   confidence: 0.6
 - id: BAD-C
   verdict: pass
@@ -89,8 +90,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md 'Contract authority' cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    and says the contract wins on conflict
+  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and says 'the contract wins' on conflict
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -100,6 +101,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows run newest
-    first (ARD-EM 2026-12-28 at top, down to ARD-A 2026-09-25), struck rows included
-  confidence: 0.8
+  evidence: spec-driven-development-decision-history.md Decision Log rows read ARD-EM
+    (2026-12-28) down to ARD-A in date-descending order; struck rows keep their date
+    position
+  confidence: 0.7

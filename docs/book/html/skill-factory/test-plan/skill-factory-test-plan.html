@@ -102,9 +102,9 @@
 <tr>
 <td id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a></td>
 <td>装好的副本和源文件内容一致</td>
-<td>更新以后，在 <code>~/.ww/src/the-super-lab</code>（和装上的版本同一提交的干净克隆）里跑下面的脚本四</td>
+<td>更新以后，在本仓库任意一个有那个提交的检出里跑下面的脚本四</td>
 <td>没有输出</td>
-<td>未跑：脚本四 2026-12-27 加了比 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的一行；上一次通过是 2026-12-25（用户的机器，提交 <code>36cdd05</code>）</td>
+<td>通过 2026-12-28（用户的机器，提交 <code>0f550b03</code>）</td>
 </tr>
 <tr>
 <td id="TST-R"><a id="tst-r"></a><a class="id-ref" href="#TST-R">TST-R</a></td>
@@ -118,7 +118,7 @@
 <td>Claude Code 里 skill 按包带前缀</td>
 <td>装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill</td>
 <td>每个包只有 design 分篇 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 里它自己的 skill；没有不带前缀的重复</td>
-<td>通过 2026-12-25（用户的机器，见表后）</td>
+<td>fail 2026-12-28: import-media 另有一份不带前缀的</td>
 </tr>
 <tr>
 <td id="TST-Y"><a id="tst-y"></a><a class="id-ref" href="#TST-Y">TST-Y</a></td>
@@ -156,7 +156,7 @@
 <td>通过 2026-12-27</td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
+<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-28 新会话里包的名单都对，但是多了一个不带前缀的 <code>import-media</code>，来自 plugin 以外的一份；要不要去掉由用户定。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
 <pre><code>python3 - &lt;&lt;&#x27;E&#x27;
 import glob, yaml
@@ -177,12 +177,15 @@ real = {p.split(&quot;/&quot;)[1] for p in glob.glob(&quot;skills/*/SKILL.md&quo
 print(&quot;README 里多出来的&quot;, listed - real)
 print(&quot;README 里漏掉的&quot;, real - listed)
 E</code></pre>
-<p>脚本四：</p>
-<pre><code>C=~/.claude/plugins/cache/walter-worker
-diff -rq -x .in_use -x __pycache__ skills &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)skills&quot;
-diff -rq -x .in_use -x __pycache__ import-skills &quot;$(ls -d &quot;$C&quot;/mattpocock-skills/*/ | tail -1)&quot;
-diff -rq -x .in_use -x __pycache__ personal-skills &quot;$(ls -d &quot;$C&quot;/the-super-lab-personal/*/ | tail -1)&quot;
-diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)CONVENTIONS.md&quot;</code></pre>
+<p>脚本四。它从 Claude Code 的安装记录里读装的是哪个提交、放在哪里，拿那个提交的源文件来比：</p>
+<pre><code>P=~/.claude/plugins/installed_plugins.json
+at() { python3 -c &#x27;import json, sys; print(json.load(open(sys.argv[1]))[&quot;plugins&quot;][sys.argv[2] + &quot;@walter-worker&quot;][0][sys.argv[3]])&#x27; &quot;$P&quot; &quot;$1&quot; &quot;$2&quot;; }
+S=$(mktemp -d); git archive &quot;$(at the-super-lab gitCommitSha)&quot; | tar -x -C &quot;$S&quot;
+same() { diff -rq -x .in_use -x __pycache__ &quot;$1&quot; &quot;$2&quot;; }
+same &quot;$S/skills&quot; &quot;$(at the-super-lab installPath)/skills&quot;
+same &quot;$S/import-skills&quot; &quot;$(at mattpocock-skills installPath)&quot;
+same &quot;$S/personal-skills&quot; &quot;$(at the-super-lab-personal installPath)&quot;
+same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENTIONS.md&quot;</code></pre>
 <p>脚本五（在 2026-12-25 的旧提交 <code>bba875c0</code> 上，它找得到这种标记）：</p>
 <pre><code>git grep -nE &#x27;（没有写）&quot;\||SKILL\.md 没有写&quot;\]&#x27; -- &#x27;docs/features/**/*design*.md&#x27;</code></pre>
 <h4 id="要人看的场景">要人看的场景</h4>
@@ -604,6 +607,11 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <td>0.10.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#TST-AH">TST-AH</a>：离线开关（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-T">ARD-T</a>）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-28</td>
+<td>脚本四改成比真正装着的那一版；<a class="id-ref" href="#TST-I">TST-I</a> 通过，<a class="id-ref" href="#TST-S">TST-S</a> 不通过（多一个不带前缀的 import-media）。按例外做（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED)</td>
 </tr>
 </tbody></table></div>
       </div>
