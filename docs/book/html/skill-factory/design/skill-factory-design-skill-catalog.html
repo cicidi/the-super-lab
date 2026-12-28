@@ -275,7 +275,7 @@
 </tbody></table></div>
 <p>有一份 spec 的目录名和 skill 名不同：<code>youtube-research</code> 是 youtube-research-pipeline 的 spec，因为原名和 SDD 的 <code>pipeline</code> 子 feature 撞车。 research 的 spec 目录以前叫 <code>find-unknowns</code>，2026-12-26 改成和 skill 同名（research 的 <a class="id-ref" href="../features/research/decision-history/research-decision-history.html#ARD-X">ARD-X</a>）。</p>
 <h3 id="调用关系">调用关系</h3>
-<p><strong id="DSGN-AG"><a id="dsgn-ag"></a><a class="id-ref" href="#DSGN-AG">DSGN-AG</a> 怎么数一条调用。</strong> 本篇把&quot;一个 SKILL.md 让 agent 去用另一个 skill&quot;记作一条调用边。 写法有三种：<code>/名字</code> 这样的斜杠命令，正文里点名&quot;调用某 skill&quot;，以及&quot;配套 skill&quot;这类列表。 只在 When NOT to Use 里说&quot;改用某 skill&quot;的，算作转介，不算调用。 被调用的 skill 在本仓库和 <code>~/.claude/skills/</code> 下都找不到，就记为断边。 被调用的名字后来改了，SKILL.md 没跟着改，也记为断边。 以上边是从 26 份 SKILL.md 和 research 的 6 份方法文件里找出来的。</p>
+<p><strong id="DSGN-AG"><a id="dsgn-ag"></a><a class="id-ref" href="#DSGN-AG">DSGN-AG</a> 怎么数一条调用。</strong> 本篇把&quot;一个 SKILL.md 让 agent 去用另一个 skill&quot;记作一条调用边。 写法有三种：<code>/名字</code> 这样的斜杠命令，正文里点名&quot;调用某 skill&quot;，以及&quot;配套 skill&quot;这类列表。 只在 When NOT to Use 里说&quot;改用某 skill&quot;的，算作转介，不算调用。 被调用的 skill 在本仓库和 <code>~/.claude/skills/</code> 下都找不到，就记为断边。 被调用的名字后来改了，SKILL.md 没跟着改，也记为断边。 下面的边是从 26 份 SKILL.md 和 research 的 6 份方法文件里找出来的，后来导入的 humanizer 和 humanizer-zh 还没有数进来。</p>
 <p><strong id="DSGN-AH"><a id="dsgn-ah"></a><a class="id-ref" href="#DSGN-AH">DSGN-AH</a> 规划侧的调用。</strong> 每次交接交什么、落在哪里，见<a href="skill-factory-design-chain-before-spec.html">写 spec 之前的 skill 链</a>。 wayfinder 是调用最多的 skill。 它把待定的问题写成一张张 brief（问题卡片），按类型分给别的 skill 解决：</p>
 <ul>
 <li>查资料的 brief 交给 research 的查资料方法，由子 agent 无人值守地做。</li>
@@ -335,7 +335,7 @@
 <tr>
 <td id="DSGN-AN"><a id="dsgn-an"></a><a class="id-ref" href="#DSGN-AN">DSGN-AN</a></td>
 <td>2026-08-02 的合并（<a href="../decision-history/skill-factory-decision-history.html#ard-a">ARD-A</a>）删掉了用户要过的功能，例如 auto-tdd 的每步提交、bug 的先收集证据、research 的小测验</td>
-<td>大部分已恢复（auto-tdd 的 <a class="id-ref" href="../features/auto-tdd/decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>，bug 的 <a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-K">ARD-K</a>，research 的 <a class="id-ref" href="../features/research/decision-history/research-decision-history.html#ARD-M">ARD-M</a>）。没恢复的：<code>skill</code> 创建时的“至少找 10 个仓库再三选一”和“收紧边界、配例子”，修改时的“目标不存在或接近重写就转去创建”（impl-plan 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-F">IMPL-F</a>）；research 的“实现中再访谈”（research 的 <a class="id-ref" href="../features/research/design/research-design.html#QUES-C">QUES-C</a>）</td>
+<td>大部分已恢复（auto-tdd 的 <a class="id-ref" href="../features/auto-tdd/decision-history/auto-tdd-decision-history.html#ARD-K">ARD-K</a>，bug 的 <a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-K">ARD-K</a>，research 的 <a class="id-ref" href="../features/research/decision-history/research-decision-history.html#ARD-M">ARD-M</a>）。research 的“实现中再访谈”也已恢复（research 的 <a class="id-ref" href="../features/research/design/research-design.html#QUES-C">QUES-C</a>）。没恢复的：<code>skill-builder</code> 创建时的“至少找 10 个仓库再三选一”和“收紧边界、配例子”，修改时的“目标不存在或接近重写就转去创建”（impl-plan 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-F">IMPL-F</a>）</td>
 </tr>
 <tr>
 <td id="DSGN-AO"><a id="dsgn-ao"></a><a class="id-ref" href="#DSGN-AO">DSGN-AO</a></td>
@@ -350,17 +350,17 @@
 <tr>
 <td id="DSGN-AQ"><a id="dsgn-aq"></a><a class="id-ref" href="#DSGN-AQ">DSGN-AQ</a></td>
 <td>skill 写死了别的仓库或旧目录的路径，那边一搬家就跑不起来</td>
-<td>路径已改。没解决的有一处：create-video-workflow 的 <a class="id-ref" href="../features/create-video-workflow/design/create-video-workflow-design.html#QUES-G">QUES-G</a>。另一处随 multi-model-team 一起移除（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）</td>
+<td>路径已改。create-video-workflow 改用一个运行文件夹（它的 <a class="id-ref" href="skill-factory-design.html#QUES-G">QUES-G</a>）；另一处随 multi-model-team 一起移除（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-L">ARD-L</a>）</td>
 </tr>
 <tr>
 <td id="DSGN-AR"><a id="dsgn-ar"></a><a class="id-ref" href="#DSGN-AR">DSGN-AR</a></td>
 <td>用户改了要求，SKILL.md 没跟上</td>
-<td>tmux-status-bar、implement、工单由谁建都已改。没改的有两处：wayfinder 的 <a class="id-ref" href="../features/wayfinder/design/wayfinder-design.html#QUES-A">QUES-A</a>，luma-event-scout 的 <a class="id-ref" href="../features/luma-event-scout/design/luma-event-scout-design.html#QUES-A">QUES-A</a></td>
+<td>tmux-status-bar、implement、工单由谁建都已改。另外两处也已定下：wayfinder 的 <a class="id-ref" href="../features/wayfinder/design/wayfinder-design.html#QUES-A">QUES-A</a>，luma-event-scout 的 <a class="id-ref" href="../features/luma-event-scout/design/luma-event-scout-design.html#QUES-A">QUES-A</a></td>
 </tr>
 <tr>
 <td id="DSGN-AS"><a id="dsgn-as"></a><a class="id-ref" href="#DSGN-AS">DSGN-AS</a></td>
 <td>几对 skill 做同一件事，没有写明分工</td>
-<td>写 spec、写代码、找根因三处已分清。还剩四对，见下面的建议第 2 条</td>
+<td>写 spec、写代码、找根因三处已分清。另外四对也已写明，见下面的建议第 2 条</td>
 </tr>
 <tr>
 <td id="DSGN-AT"><a id="dsgn-at"></a><a class="id-ref" href="#DSGN-AT">DSGN-AT</a></td>
@@ -375,7 +375,7 @@
 <tr>
 <td id="DSGN-AV"><a id="dsgn-av"></a><a class="id-ref" href="#DSGN-AV">DSGN-AV</a></td>
 <td>仓库里的说明和实际不一致</td>
-<td><code>.scratch/</code> 已加进 <code>.gitignore</code>。<a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 的导入日期已照 git 改成 2026-08-02；没改的有：它把已移除的 skill 写成现有的；README 的 skill 表已改对，由脚本比对；domain-modeling 在 SDD 仓库里已改为写进 decision-history（domain-modeling 的 <a class="id-ref" href="../features/domain-modeling/design/domain-modeling-design.html#QUES-A">QUES-A</a>）</td>
+<td><code>.scratch/</code> 已加进 <code>.gitignore</code>。<a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 的导入日期已照 git 改成 2026-08-02；它用的是当时的名字，页首注明了现在的名字。README 的 skill 表已改对，由脚本比对；domain-modeling 在 SDD 仓库里已改为写进 decision-history（domain-modeling 的 <a class="id-ref" href="../features/domain-modeling/design/domain-modeling-design.html#QUES-A">QUES-A</a>）</td>
 </tr>
 <tr>
 <td id="DSGN-AW"><a id="dsgn-aw"></a><a class="id-ref" href="#DSGN-AW">DSGN-AW</a></td>
@@ -384,7 +384,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="建议的修复">建议的修复</h3>
-<p>下表是还没做的建议，等用户决定，不是决策。 2026-11-24 初版有 16 条建议：11 条已经做完；第 10 条（自愈 hook 和选仓库）按 bug 的 <a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-L">ARD-L</a>、<a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-M">ARD-M</a> 换了做法；第 9、13、14、15 条没做完的部分并进下表。</p>
+<p>下表是初版以后留下的建议，不是决策。第 4、5 条还没做，等用户决定；其余四条已经做完或定下。 2026-11-24 初版有 16 条建议：11 条已经做完；第 10 条（自愈 hook 和选仓库）按 bug 的 <a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-L">ARD-L</a>、<a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-M">ARD-M</a> 换了做法；第 9、13、14、15 条没做完的部分并进下表。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>顺序</th>
 <th>建议</th>
@@ -397,7 +397,7 @@
 <td>定下 create-video-workflow 的脚本怎么接到新的项目目录</td>
 <td>这个 skill 跑不通</td>
 <td>中</td>
-<td>create-video-workflow 的 <a class="id-ref" href="../features/create-video-workflow/design/create-video-workflow-design.html#QUES-G">QUES-G</a></td>
+<td>create-video-workflow 的 <a class="id-ref" href="../features/create-video-workflow/design/create-video-workflow-design.html#QUES-G">QUES-G</a>；2026-12-25 已定</td>
 </tr>
 <tr>
 <td>2</td>
@@ -411,11 +411,11 @@
 <td>核对 <a href="../../../imported-skills.md"><code>docs/book/imported-skills.md</code></a> 的导入日期</td>
 <td>日期和 git 记录不一致</td>
 <td>小</td>
-<td><a class="id-ref" href="#DSGN-AV">DSGN-AV</a></td>
+<td><a class="id-ref" href="#DSGN-AV">DSGN-AV</a>；已改</td>
 </tr>
 <tr>
 <td>4</td>
-<td>恢复 <code>skill</code> 在合并时丢掉的几步</td>
+<td>恢复 <code>skill-builder</code> 在合并时丢掉的几步</td>
 <td>创建和修改 skill 时少了查重和把关</td>
 <td>小</td>
 <td>impl-plan 的 <a class="id-ref" href="../impl-plan/skill-factory-impl-plan.html#IMPL-F">IMPL-F</a></td>
@@ -547,6 +547,11 @@
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-AK">DSGN-AK</a> 的建地图和挂工单规则改成引用 SDD 的 PIPE-H-B、PIPE-H-C；<a class="id-ref" href="#DSGN-AJ">DSGN-AJ</a> 的检查时机引用 <a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-X">DSGN-X</a>（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.3</td>
+<td>2026-12-27</td>
+<td>用 humanizer-zh 改顺措辞，意思不变；已经定下的几处不再写成未决（<a class="id-ref" href="#DSGN-AN">DSGN-AN</a>、AQ、AR、AS、AV 和建议表）</td>
 </tr>
 </tbody></table></div>
       </div>
