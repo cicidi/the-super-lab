@@ -11,6 +11,6 @@ Reference: [github/spec-kit](https://github.com/github/spec-kit) (constitution â
 | `/speckit.tasks` | **Downstream** | **impl-plan** + **test-plan** (not standalone `tasks.md`) |
 | `/speckit.implement` | Out of spec harness | Code; **spec-pipeline** does not run implement |
 | `/speckit.checklist` / `analyze` | **spec-review** + TST-B | Mechanical MUST + future semantic judge |
-| `/speckit.converge` | **Converge** loop | **PIPE-E** in pipeline design |
+| `/speckit.converge` | **Converge** loop | The three conditions of [Step 3](SKILL.md#step-3-converge) (**PIPE-E**) |
 
 Quality gates in Spec Kit â‰ˆ **run_spec_checks.py** before **spec-review**. Eval grill matrix: **`${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/tests/eval/TST-J-MATRIX.md`**.

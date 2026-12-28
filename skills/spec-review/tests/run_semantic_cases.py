@@ -6,9 +6,13 @@
 
 A person starts this; CI does not, because each run asks a Claude model twice through the
 `claude` CLI: once as the reviewer, with this checkout's spec-review, and once as the judge.
-The reviewer works in a throwaway git repository and never sees `expected.yaml`. A case passes
-when the report names the planted problem at the severity `expected.yaml` asks for or higher (TST-H); the
-last line also counts the fixes that match `expected_fix` (TST-I). Exit 1 when a case is missed.
+The reviewer works in a throwaway git repository and never sees `expected.yaml`. A run finds the
+planted problem when the report names it at the severity `expected.yaml` asks for or higher (TST-H).
+A model's answers vary, so each case runs 3 times from scratch (--runs) and passes when 2 runs find
+the problem; a run that ends in an error counts as not found. The suite passes when at least 85 percent
+of the cases pass, which below 7 cases is all of them. One line is printed per run, one per case, and the
+last line gives the suite and counts the fixes that match `expected_fix` (TST-I); a fix is right when it
+is right in 2 of the 3 runs. Exit 1 when the suite does not pass. Fewer than 3 runs is a trial, not a result.
 
 --clean reviews the approved sample three times and lists what the reports say at severity 3 or higher.
 It does not say which finding is false: a person or an agent does. Exit 1 when a report cannot be read.
@@ -207,12 +211,30 @@ def run_clean(plugin: Path, runs: int, model: str, timeout: int, keep: Path) -> 
     return readable
 
 
+def summary(done: dict[str, list[dict]]) -> tuple[list[str], bool]:
+    """One line per case and the suite line as the last, from the verdict of every run of every case;
+    True when the suite passes. Counted by claude_cli.repeat_verdict: a case passes when 2 of its 3 runs
+    found the problem, and its fix is right when 2 of its 3 runs proposed the right one (TST-I)."""
+    found = {case: [v["outcome"] == "found" for v in runs] for case, runs in done.items()}
+    fixes = {case: [v["fix_ok"] for v in runs] for case, runs in done.items()}
+    passed, suite = claude_cli.repeat_verdict(found)
+    fix_right = claude_cli.repeat_verdict(fixes)[0]
+    lines = [f"case {case}: {'PASS' if passed[case] else 'FAIL'}, found in {sum(found[case])} of "
+             f"{len(found[case])} run(s), fix right in {sum(fixes[case])}" for case in done]
+    if any(len(runs) < claude_cli.CASE_RUNS for runs in done.values()):
+        lines.append(f"trial: fewer than {claude_cli.CASE_RUNS} runs a case, so this is not a result")
+    lines.append(f"suite {'PASS' if suite else 'FAIL'}: {sum(passed.values())} of {len(passed)} case(s) passed; "
+                 f"fix right {sum(fix_right.values())} of {sum(passed.values())}")
+    return lines, suite
+
+
 def main() -> None:
     cases = semantic_cases()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--case", choices=sorted(cases), action="append")
     ap.add_argument("--clean", action="store_true", help="review the clean sample instead (TST-BI); needs --keep")
-    ap.add_argument("--runs", type=int, help="default 1, with --clean 3")
+    ap.add_argument("--runs", type=int, default=claude_cli.CASE_RUNS,
+                    help="runs of each case, or with --clean rounds; default %(default)s")
     ap.add_argument("--model", default=claude_cli.MODEL, help="the reviewer's model")
     ap.add_argument("--timeout", type=int, default=600, help="seconds for one review")
     ap.add_argument("--keep", type=Path, help="copy each report here")
@@ -223,12 +245,12 @@ def main() -> None:
         ap.error(f"{args.keep} holds the reports of an earlier run: name another folder")
     if not claude_cli.available():
         sys.exit("the claude CLI is not on PATH")
-    runs = args.runs or (3 if args.clean else 1)
+    runs = args.runs
     if args.clean:
         with tempfile.TemporaryDirectory() as tmp:
             sys.exit(0 if run_clean(make_plugin(Path(tmp)), runs, args.model, args.timeout, args.keep) else 1)
 
-    done = []
+    done: dict[str, list[dict]] = {}
     with tempfile.TemporaryDirectory() as tmp:
         plugin = make_plugin(Path(tmp))
         for case in args.case or sorted(cases):
@@ -242,12 +264,12 @@ def main() -> None:
                     v = read_verdict(claude_cli.ask(QUESTION.format(report=report, **want), JUDGE), report, want["severity"])
                 except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
                     v = {"outcome": "error", "severity": 0, "fix_ok": False, "reason": str(e)[:300]}
-                done.append(v)
+                done.setdefault(case, []).append(v)
                 print(f"{v['outcome']:6} {want['finding_id']} {case} run {n}: severity {v['severity']}, "
                       f"fix {'right' if v['fix_ok'] else 'not right'}; {v['reason']}", flush=True)
-    found = [v for v in done if v["outcome"] == "found"]
-    print(f"found {len(found)} of {len(done)}; fix right {sum(v['fix_ok'] for v in found)} of {len(found)}")
-    sys.exit(0 if len(found) == len(done) else 1)
+    lines, suite = summary(done)
+    print(*lines, sep="\n")
+    sys.exit(0 if suite else 1)
 
 
 if __name__ == "__main__":

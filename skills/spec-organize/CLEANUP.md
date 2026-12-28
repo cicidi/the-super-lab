@@ -5,8 +5,25 @@ cleanup list is waiting under `docs/state/spec-cleanup/`.
 
 Files there that are more than 90 days old and that nothing cites are cleaned up
 from time to time. A script makes the list, you read the files on it, and a
-person confirms and runs the second script. Rules and reasons:
-`${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/spec-cleanup/` in the-super-lab.
+person confirms and runs the second script.
+
+## The list
+
+The list has one row for each candidate. Its `类别` cell says why the file is there:
+
+| `类别` | Means | `建议` |
+|---|---|---|
+| `整份可删` | more than 90 days old and cited nowhere | delete |
+| `部分清理` | more than 90 days old, a text file longer than 200 lines, and cited | keep the cited lines, delete the rest |
+| `重复` | the same content as another file, whatever its age | keep one copy |
+| `先搬再清` | you found a conclusion in it that no spec holds yet (step 2) | none: the conclusion is moved first |
+| `可能被引用` | a name matches somewhere, but not clearly this file | none: the person decides |
+
+A file counts as cited when a text file in any worktree of the repository, a
+commit message on any branch, or an open issue in the tracker names it. Files
+under `raw/` and `research/` do not keep each other. A cited text file of 200
+lines or fewer is kept whole and is not on the list. A file that holds a
+PROTECTED block never comes onto the list.
 
 ## Never
 

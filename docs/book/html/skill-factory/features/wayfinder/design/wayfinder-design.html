@@ -509,9 +509,9 @@ flowchart TD
 flowchart TD
   start([&quot;开始：SDD 仓库；工作往前走了，&lt;br/&gt;就更新地图头部的 phase&quot;])
   create[&quot;Create：定一个暂用名，&lt;br/&gt;收集背景&quot;]
-  map[&quot;Map：找出已知和未知，&lt;br/&gt;决定要不要拆分&quot;]
+  map[&quot;Map：找出已知和未知，决定要不要拆分&lt;br/&gt;（一个人 20 小时内能搞清楚的算一个 feature，&lt;br/&gt;超过就拆成 peer feature 或 sub-feature）&quot;]
   confirm{&quot;人确认拆法和名字了吗？&quot;}
-  dir[&quot;建好 feature 目录，&lt;br/&gt;把地图的标签改成正式名&quot;]
+  dir[[&quot;用 walter-worker 的 feature create 建 feature 目录，&lt;br/&gt;把地图的标签改成正式名&quot;]]
   rm[&quot;从地图里去掉&lt;br/&gt;Rough PRD and background 一节&quot;]
   conv[&quot;Converge：打磨 PRD、design 和&lt;br/&gt;decision-history（research feature：&lt;br/&gt;proposal、synthesis 和 judgment-log）&quot;]
   stable{&quot;它们稳定了吗？&quot;}
@@ -575,7 +575,7 @@ flowchart TD
   claimG[[&quot;spec-ticket claim：加上 claimed 标签和&lt;br/&gt;一条 claimed-by 评论，写明分支、&lt;br/&gt;worktree 和时间&quot;]]
   claimL[&quot;在这个 brief 的文件里&lt;br/&gt;写 Status: claimed&quot;]
   locR{&quot;tracker 是 local 吗？&quot;}
-  resG[[&quot;把答案发成评论，gh issue close N，&lt;br/&gt;并在 Decisions so far 标题下加一行要点&quot;]]
+  resG[[&quot;把答案发成评论，gh issue close N；&lt;br/&gt;重新读一遍地图正文，只在 Decisions so far&lt;br/&gt;标题下加一行要点；正文和评论不一致时以评论为准&quot;]]
   resL[&quot;加一个 Answer 小节，&lt;br/&gt;并写 Status: resolved&quot;]
   locO{&quot;tracker 是 local 吗？&quot;}
   oosG[[&quot;评论 out-of-scope: WHY，并用&lt;br/&gt;gh issue close N 按 not planned 关闭&quot;]]
@@ -640,7 +640,7 @@ flowchart TD
   hand[[&quot;在地图 issue 上运行 spec-ticket handoff&quot;]]
   resume[[&quot;先运行 spec-ticket resume：它读地图&lt;br/&gt;和最新的 Handoff 评论，&lt;br/&gt;并登记这个分支&quot;]]
   read[&quot;读地图 issue、它最新的 handoff&lt;br/&gt;评论和已提交的文档&quot;]
-  recap[&quot;给出回顾（recap）：做了什么、现在到哪里、&lt;br/&gt;还剩什么、建议的下一步；&lt;br/&gt;回顾不提交&quot;]
+  recap[&quot;给出回顾（recap）：做了什么、现在到哪里、&lt;br/&gt;还剩什么、建议的下一步（按阶段表&lt;br/&gt;点名下一个 skill）；回顾不提交&quot;]
   done([&quot;结束&quot;])
   start --&gt; what
   what --&gt;|&quot;你要停下了，&lt;br/&gt;或者有 PR 合并了&quot;| hand
@@ -718,7 +718,7 @@ flowchart TD
   run[[&quot;运行 spec-review&quot;]]
   lineR[&quot;在提交信息里写一行&lt;br/&gt;Spec-Review: 加上审查报告的路径&quot;]
   lineS[&quot;在提交信息里写一行&lt;br/&gt;Spec-Review: skipped by user；&lt;br/&gt;绝不悄悄跳过&quot;]
-  tracker[&quot;再加一行 Tracker:，&lt;br/&gt;写明地图 issue 或工单&quot;]
+  tracker[&quot;再加一行 Tracker:，写明地图 issue 或工单；&lt;br/&gt;用本地 tracker 时写 Tracker: local:路径&quot;]
   commit[&quot;提交&quot;]
   stopped{&quot;装了 SDD git hook 的仓库：提交&lt;br/&gt;因为缺一行而被拦下了吗？&quot;}
   bypass{&quot;用户说要绕过吗？&quot;}
@@ -1041,6 +1041,11 @@ flowchart TD
 </tr>
 <tr>
 <td>0.6.0</td>
+<td>2026-12-27</td>
+<td>Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 <code>Tracker:</code> 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>

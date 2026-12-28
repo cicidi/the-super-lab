@@ -27,7 +27,7 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [spec-publish](skills/spec-publish/) | Deploy each project's spec HTML site to the walter-worker dashboard website on this machine (`localhost:8099/specs/`) |
 | [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |
-| [spec-write](skills/spec-write/) | Draft or edit committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
+| [spec-write](skills/spec-write/) | Start here for spec work: it says where the work stands and calls the other spec skills when they are needed. Drafts or edits committed spec markdown (PRD, design, impl-plan, test-plan, decision-history) under `docs/features/` |
 
 ### Imported Skills (`import-skills/`)
 

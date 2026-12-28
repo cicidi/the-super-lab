@@ -121,7 +121,7 @@
 </ul>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-A">TST-A</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-B">TST-B</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AA">TST-AA</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AB">TST-AB</a> 通过。</p>
 <a id="impl-k--skill-怎么引用写进-conventionsmdskill-引用它"></a><h3 id="IMPL-K"><a id="impl-k"></a><a class="id-ref" href="#IMPL-K">IMPL-K</a> — skill 怎么引用写进 CONVENTIONS.md，skill 引用它</h3>
-<p><strong>Status:</strong> in progress <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
+<p><strong>Status:</strong> in progress: 已合并（PR #116）；还差更新安装以后跑 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-I">TST-I</a> <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
 <p>落实 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 新加的一句和 <a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>。要做四件事：</p>
 <ul>
 <li><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 加 Citing 一节；Source Repo vs Deployed Copies 一节写明哪个包带着这份文件；Flow 一节的写法直接写出来，不再让人去照抄一篇 spec。</li>
@@ -130,6 +130,20 @@
 <li><a href="../../../../../tests/test_check_skills.py"><code>tests/test_check_skills.py</code></a> 加三个用例：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 在 git 里、没有被忽略、有 Citing 一节；<code>skills/</code> 下的 skill 写的路径找得到它；个人包里的 skill 写了这个路径会被查出来。</li>
 </ul>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AE">TST-AE</a> 通过；<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-A">TST-A</a> 仍是 0 处问题；合并并更新安装以后，<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-I">TST-I</a> 的脚本四没有输出。</p>
+<a id="impl-l--skill-要用的-spec-内容写进-skill"></a><h3 id="IMPL-L"><a id="impl-l"></a><a class="id-ref" href="#IMPL-L">IMPL-L</a> — skill 要用的 spec 内容写进 skill</h3>
+<p><strong>Status:</strong> done 2026-12-27 (a6d8c6ca) <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
+<p>落实 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 新加的一句和 <a href="../decision-history/skill-factory-decision-history.html#ard-s">ARD-S</a>。三份清查列出了每一处「不打开 spec 就不知道怎么做」的地方，逐处把内容写进 skill：</p>
+<ul>
+<li>spec-write：不悄悄改上游文档；什么算「已经生效的方向」；查重名时看 spec-organize 的 <a href="../../../../../skills/spec-organize/NAMING.md"><code>NAMING.md</code></a>。</li>
+<li>spec-organize：<a href="../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a> 写上清单的五种类别和什么算被引用，另两个文件改成指向它；<code>SPEC-STANDARD.md</code> 补上七处原来只写了编号或术语的内容。</li>
+<li>spec-review：查 <code>**后来的修改。**</code> 一行的范围，由一个编号改成日期。</li>
+<li>wayfinder：按阶段推荐哪个 skill 的表、拆分标准、本地 tracker 的 <code>Tracker:</code> 一行、改地图正文前先重读。只改本仓库加的段落。</li>
+<li>spec-ticket：交接一节不再指向 spec；改 <code>last_action:</code> 一行前先重读；回顾里写什么。</li>
+<li>spec-pipeline：收敛的三个条件、拆分标准；PRD 的五项和六种要提交的文档类型引用 spec-organize 的 <code>SPEC-STANDARD.md</code>。</li>
+<li>spec-organize、spec-pipeline、research 三个文件夹里，拿文件名代替规则或格式的地方改成相对链接。</li>
+</ul>
+<p>skill-builder 的两处在 <a class="id-ref" href="#IMPL-K">IMPL-K</a> 里已经改好。<code>Spec:</code> 这类一行和「以契约或 design 为准」的句子这次不动，等用户定（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）。</p>
+<p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a> 通过；<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-A">TST-A</a> 仍是 0 处问题；SDD 的 <a class="id-ref" href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a>、<a class="id-ref" href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a> 和 spec-cleanup 的 <a class="id-ref" href="../../spec-driven-development/features/spec-cleanup/test-plan/spec-cleanup-test-plan.html#TST-R">TST-R</a> 通过。</p>
 <h3 id="还不能开工的需求">还不能开工的需求</h3>
 <p>下面这条要先由用户决定，定下来以后再写成任务。<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a> 不用写任务：由用户点名才收，不做自动收（<a href="../decision-history/skill-factory-decision-history.html#ard-p">ARD-P</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -297,6 +311,11 @@
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#IMPL-K">IMPL-K</a>：skill 怎么引用写进 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#IMPL-L">IMPL-L</a>：skill 要用的 spec 内容写进 skill（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

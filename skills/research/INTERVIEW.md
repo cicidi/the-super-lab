@@ -12,7 +12,7 @@ at a time. Based on Thariq Shihipar's "Finding Your Unknowns" framework.
 ## Rules for every interview
 
 - **Facts you look up; decisions you ask.** If a fact can be found by exploring
-  the codebase or another source, look it up (see `SOURCES.md`). A decision
+  the codebase or another source, look it up (see [SOURCES.md](SOURCES.md)). A decision
   belongs to the user: put it to them and wait.
 - **One question at a time.** Wait for the answer before the next one.
 - **Every question carries your recommended answer.**
@@ -26,7 +26,7 @@ There are two depths. Pick one before the first question.
 | Depth | When | Where to stop |
 |-------|------|---------------|
 | **By cost of error** (default) | Every other case | Go deep where a wrong answer is expensive to fix, shallow where it is cheap. See the depth heuristic in Phase A2 |
-| **Until you agree** | The user says "grill", "grill me", "stress-test this plan" or "interview me", or a wayfinder `grilling` brief calls this method | Keep going until you and the user reach a shared understanding. See "Until you agree" below |
+| **Until you agree** | The user says "grill", "grill me", "stress-test this plan" or "interview me", or a wayfinder `grilling` brief calls this method | Keep going until you and the user reach a shared understanding. See [Until you agree](#until-you-agree) below |
 
 ## By cost of error
 
@@ -90,8 +90,8 @@ This applies when the implementation follows in the same session.
 
 ## Until you agree
 
-Prepare as in Phase A1 and close with the summary of Phase A3. The limits of
-Phase A2 (two or three rounds per topic, the stop condition) do not apply at
+Prepare as in [Phase A1](#phase-a1-scan--prepare-silent) and close with the summary of [Phase A3](#phase-a3-summarize). The limits of
+[Phase A2](#phase-a2-interview--one-question-at-a-time) (two or three rounds per topic, the stop condition) do not apply at
 this depth: here you stop when the user confirms a shared understanding.
 
 This is the `grilling` interview. Its instructions, in the user's voice:

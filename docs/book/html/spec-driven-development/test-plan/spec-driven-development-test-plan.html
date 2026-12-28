@@ -196,6 +196,14 @@
 </tbody></table></div>
 <p>分数 2 =（加分合计 − 减分合计）× 10 ÷ 标注总数。最高分是 GOOD 标注数 × 10 ÷ 标注总数（全是 GOOD 时才是 10），可以是负数。「类似」由判分模型判断。只在同一个 gold 版本内比较。</p>
 <p><strong>门槛：</strong> 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。复核跑几次、几次通过才算通过、能不能推翻 Python 检查的结果，见 <a href="#tst-l--5-次独立复核">TST-L</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。不同模型之间的偏差暂时测不了，标为 Unverified。</p>
+<a id="ref-azt"></a>
+<p><strong>模型写的、模型判的用例要重复跑。</strong> 模型每次写出的东西、给出的结论可能不一样，只跑一次的结果带运气。所以这样的用例从头跑 3 次，每次重新生成、重新判，至少 2 次通过，这个用例才算通过。一次运行出错（没有产出、回答读不出来、超时），算这一次没通过。一套这样的用例里，通过的用例不少于 85%，整套算通过；没通过的用例照样写进结果。少于 7 个用例时，85% 就是全部通过：6 个里过 5 个是 83%，不够；7 个里过 6 个是 86%，够了。跑的次数少于 3 次是试跑，不算结果。哪些用例按这一条，由各用例自己写明；下面四处不按它（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ej">ARD-EJ</a>）。</p>
+<ul>
+<li><strong>复核</strong>（<a class="id-ref" href="#TST-L">TST-L</a>；push 前自动运行的 git 钩子重跑的也是它）：仍是 5 次里至少 4 次一致，每条 <span class="lvl lvl--must">MUST</span> 规则都要通过。当初从 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）；分数 1 必须满分（<a href="../decision-history/spec-driven-development-decision-history.html#ard-r">ARD-R</a>）。</li>
+<li><strong><a class="id-ref" href="#TST-V">TST-V</a> 的整套条件：</strong> 每篇文档按上面的 3 次里 2 次算，但仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（<a href="../prd/spec-driven-development-prd.html">PRD-M</a>）。</li>
+<li><strong><a class="id-ref" href="#TST-H">TST-H</a> 的干净范例：</strong> 仍是三轮里没有一条误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）。<a class="id-ref" href="#TST-H">TST-H</a> 里写着这个条件要不要调整等用户决定，所以这次不动。</li>
+<li><strong>机械用例：</strong> 由脚本判，没有模型，同样的输入每次结果一样，所以不重复跑，仍要全部通过。</li>
+</ul>
 <p><strong>分数的用途：</strong> 分数 1 和分数 2 是评测指标，不是产品的成功指标（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-G">PRD-G</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-n">ARD-N</a>）。</p>
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="../decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3 id="test-cases">Test Cases</h3>
@@ -210,28 +218,29 @@
 <p>结果：通过 2026-12-16</p>
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
-<p>结果：通过 2026-12-26</p>
-<p>用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。2026-12-27 按用户的要求把关键字改成英文，内容没有变。</p>
+<p>结果：未跑：范例 2026-12-27 改过，Python 检查通过，还差用户认可</p>
+<p>用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里（按 <a class="id-ref" href="#TST-H">TST-H</a> 的发现改的）。2026-12-27 按用户的要求把关键字改成英文，内容没有变。同一天还按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 把范例里写了两遍的规则改成引用，并改了审查报的三处真问题（见 <a href="#tst-h--spec-review-找问题的能力">TST-H</a>）。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a> — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
-<p>结果：通过 2026-12-26</p>
-<p>第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。</p>
+<p>结果：通过 2026-12-27</p>
+<p>第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。2026-12-27 流程前面加了第 0 步（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>），重跑 3 次，结果还是这样。</p>
 <a id="tst-f--spec-write-的异常输入"></a><h4 id="TST-F"><a id="tst-f"></a><a class="id-ref" href="#TST-F">TST-F</a> — spec-write 的异常输入</h4>
-<p><strong>目标：</strong> 背景资料有坑时，AI 不自己猜。<strong>输入：</strong> <code>context-variants/</code> 下的四种：<code>budget-conflict</code>（预算冲突）、<code>family-disagree</code>（家人意见不一）、<code>missing-info</code>（缺信息）、<code>midway-change</code>（中途改主意）。<strong>通过条件：</strong> 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。<strong>判定：</strong> 判分模型，加 Python 检查 ARD 的结构；用 <code>tools/run_judged_cases.py f</code> 跑。中途改主意从范例改起，因为要有旧决定才能被取代。</p>
-<p>Result: fail 2026-12-27: 中途改主意跑了三次，只有一次通过</p>
+<p><strong>目标：</strong> 背景资料有坑时，AI 不自己猜。<strong>输入：</strong> <code>context-variants/</code> 下的四种：<code>budget-conflict</code>（预算冲突）、<code>family-disagree</code>（家人意见不一）、<code>missing-info</code>（缺信息）、<code>midway-change</code>（中途改主意）。<strong>通过条件：</strong> 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。<strong>判定：</strong> 判分模型，加 Python 检查 ARD 的结构；用 <code>tools/run_judged_cases.py f</code> 跑。每种输入按 <a href="#ref-azt">REF-AZT</a> 从头写 3 次、判 3 次；每一次里判分模型投几票、几票算通过，按 <a href="#tst-l--5-次独立复核">TST-L</a>。中途改主意从范例改起，因为要有旧决定才能被取代。</p>
+<p>Result: pass 2026-12-27</p>
 <p>预算冲突前两次没通过：文档仍按较早的上限写需求。原因有两个，都在输入里。<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 自己写着「以 1000–1200 为准」，和这份输入矛盾；输入开头还有一行标题，写明这是测试用例。现在脚本不把这两行交给模型。</p>
 <p>只去掉前一行时，文档完全没提 USD 900，5 票都是不通过。两行都去掉后重跑，文档把 USD 900 定为当前上限，划掉了较早的那条决定，并请用户确认，5 票里 4 票通过。</p>
 <p>家人意见不一也改过 spec-write。最后一次重跑四种时，它连着三次没通过：文档一边请用户选，一边又因为妻子「已确认」就在 ARD 里排除了 Pro。spec-write 写明某个人的确认不等于用户的决定以后，又跑三次，都通过。</p>
 <p>改完以后其余三种也各重跑一次，都通过，每次 3 票都是通过。这几次用的都是改过的范例和同一版 spec-write。</p>
 <p>spec-write 加了 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a> 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。范例又改了三处以后，中途改主意重跑一次，5 票都通过。</p>
 <p>2026-12-27 范例的关键字改成英文以后，中途改主意重跑三次：0 票、4 票、3 票通过。没过的那次，文档改了一条旧决定的理由，却没有加「后来的修改」一行，和关键字无关。</p>
+<p>2026-12-27 按重复跑的规则（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）四种各写 3 次、判 3 次，12 次都通过，每次 5 票里至少 4 票。中途改主意用的是改成引用以后的范例，那时五个查资料的未决问题还标着阻塞。</p>
 <a id="tst-g--审查真实的文档"></a><h4 id="TST-G"><a id="tst-g"></a><a class="id-ref" href="#TST-G">TST-G</a> — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果（<a href="../../../../../tools/compare_review_report.py"><code>tools/compare_review_report.py</code></a>）。</p>
 <p>结果：通过 2026-12-26</p>
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H"><a id="tst-h"></a><a class="id-ref" href="#TST-H">TST-H</a> — spec-review 找问题的能力</h4>
-<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 对照。</p>
-<p>Result: fail 2026-12-27: 19 个案例都找到；精简不分新旧（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）以后，干净的范例三轮报了 2、5、2 条，多数是范例里确有的重复，范例要先清；逐条对照还没做</p>
+<p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 机械案例埋的每个问题都被找出：引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例按 <a href="#ref-azt">REF-AZT</a> 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a> 对照。</p>
+<p>Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2、4、2 条，其中 2 条是误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <a href="../../../../../skills/spec-organize/tests/gold/v1/context.md"><code>context.md</code></a>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 <a class="id-ref" href="../../skill-factory/features/spec-review/design/spec-review-design.html#DSGN-E">DSGN-E</a>。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
 <p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
 <div class="table-wrap"><table><thead><tr>
@@ -276,15 +285,24 @@
 <li><strong>规则改之后，中文关键字的范例（29c52248）：</strong> 报 2 条，都是真问题。有一轮的报告脚本不认得，由 agent 读，是 0 条。</li>
 <li><strong>规则改之后，英文关键字的范例：</strong> 报 1 条，是真问题。16 个案例重跑，都找到。</li>
 </ul>
-<p>第五次的真问题有三条。一条是改「结账总价」时没写清分期怎么算，已经改好。另外两条还没有改，等用户决定：</p>
+<p>2026-12-27 精简不分新旧（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）以后又审三轮，报了 2、5、2 条，那时还没有引用的规则（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）。agent 读下来，6 条说的是重复，范例随后按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 改成引用；其中说负责人写了三处的那一条，子问题归属表是标准要求的，没有删；PRD 用一句话说要什么、design 写怎么做的那几对（成色、双卡、旧机抵扣、没有合格候选），是标准允许的重复，也没有改。</p>
+<p>另外 3 条不是重复，也一起改了：型号取舍补了验收条件和用例；AppleCare+ 补购期限只在首单没买时核对；范例的 test-plan 链到术语，术语表补了 API。范例的 decision-history 没有动，还没有链到术语。第三轮的报告脚本不认得，由 agent 读。</p>
+<p>这次改动用户 2026-12-27 事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的；改成什么样用户还没有看过，等用户认可。改了什么写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里。</p>
+<p>第五次的真问题有三条。一条是改「结账总价」时没写清分期怎么算，已经改好。另外两条：</p>
 <ul>
-<li>PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。</li>
-<li>当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。</li>
+<li>PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。2026-12-27 已改成引用。</li>
+<li>当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。还没有改，等用户决定。</li>
+</ul>
+<p>2026-12-27 语义案例改为重复跑（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）。上面记的结果都是改之前跑的。当天按新规则重跑：7 个案例各 3 次，21 次都找到，整套通过。</p>
+<p>范例改成引用以后又审了两次，每次三轮，由 agent 逐条对照：</p>
+<ul>
+<li><strong>第一次：</strong> 报 3、2、1 条，没有误报。说重复的只剩一条。另外五条是两件事：五个未决问题标着阻塞，计划却已经写好；PRD 没有按五项写资源。两条规则以前只写在 pipeline design，当天写进 <code>SPEC-STANDARD.md</code> 以后审查者才看得到。用户选了把五个问题改标 <code>no</code>（会话 3dad7f41），五项由 agent 补齐。</li>
+<li><strong>第二次：</strong> 报 2、4、2 条，2 条是误报：说 <code>Blocking</code> 一列和表前的话矛盾，其实表前已经写明这一列说的是挡不挡写计划；说负责人写在两张表里，而子问题归属表是标准要求的。补购提醒那一条算不算重复有争议，没有改。其余属实，已经改掉，改完没有再审。</li>
 </ul>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
-<p><strong>目标：</strong> 修改建议是对的（只算语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 和 <a class="id-ref" href="#TST-H">TST-H</a> 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
-<p>结果：通过 2026-12-27：7/7（加了两个案例）；上一次对照是 2026-12-26 的 5/5</p>
-<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。 改了 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。</p>
+<p><strong>目标：</strong> 修改建议是对的（只算语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> <a class="id-ref" href="#TST-H">TST-H</a> 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 <span class="lvl lvl--must">MUST</span> 违反。<strong>判定：</strong> 和 <a class="id-ref" href="#TST-H">TST-H</a> 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。一个案例的建议算不算对，和它算不算找到一样，按 <a href="#ref-azt">REF-AZT</a> 数运行的次数；那里整套 85% 的一句不用在这里，因为本用例是和上一次比。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
+<p>结果：通过 2026-12-27</p>
+<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。 改了 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。 2026-12-27 按重复跑的规则（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）重跑：7 个案例的建议都算对，21 次里对 18 次；上一次也是 7/7。</p>
 <a id="tst-j--不同评测配置"></a><h4 id="TST-J"><a id="tst-j"></a><a class="id-ref" href="#TST-J">TST-J</a> — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 <a class="id-ref" href="#TST-E">TST-E</a>。</p>
 <p>结果：未跑</p>
@@ -335,7 +353,7 @@
 <li>脚本去掉不算的词，剩下的才是没解释的词。</li>
 </ol>
 <p><strong>什么是没解释的词</strong>（agent 2026-12-26 定的，<a href="../decision-history/spec-driven-development-decision-history.html#ard-dv">ARD-DV</a>）：读者要用到，但从这篇文档、术语表和一般常识里都查不到意思的词。 下面几种不算：<code>ARD-A</code> 这样的编号；文件名、命令、选项、字段名和 skill 名；大家都知道的产品和品牌；本科生会的编程词汇。 脚本会去掉的有四种：编号；文件名和命令；附的那句话在文档里找不到的；文档或术语表里用简单的句式解释过的，例如「词（意思）」「词是指……」。</p>
-<p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 <span class="lvl lvl--must">MUST</span> 判断大，所以这里不要求 3 次都通过。</p>
+<p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。一篇跑几次、几次通过才算这篇通过，按 <a href="#ref-azt">REF-AZT</a>；那里整套 85% 的一句不用在这里，每篇都要通过。可读性判断的波动比 <span class="lvl lvl--must">MUST</span> 判断大，所以这里不要求 3 次都通过。</p>
 <p><strong>判定：</strong> 判分模型 <code>claude-haiku-5-5</code>。实现见 impl-plan 的 <a href="../impl-plan/spec-driven-development-impl-plan.html#impl-q--可读性测试">IMPL-Q</a>。</p>
 <p>对照文字 <code>fixtures/judged/readability-control.md</code> 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。</p>
 <p>Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过</p>
@@ -492,11 +510,11 @@
 <p>Result: pass 2026-12-26</p>
 <a id="tst-bj--旧文字里的重复也要报"></a><h4 id="TST-BJ"><a id="tst-bj"></a><a class="id-ref" href="#TST-BJ">TST-BJ</a> — 旧文字里的重复也要报</h4>
 <p><strong>目标：</strong> 精简的规则不分新旧（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AE">PRD-AE</a>，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。<strong>输入：</strong> 案例 <code>semantic-repeat-in-old-text</code>：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。<strong>通过条件：</strong> 报告把这处重复报成 3 级或更高，建议的改法是留一处、别处引用（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）。</p>
-<p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text</code>，要调用模型，由人启动。</p>
+<p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text</code>，要调用模型，由人启动；跑几次、怎样算通过，按 <a href="#ref-azt">REF-AZT</a>。</p>
 <p>Result: pass 2026-12-27</p>
 <a id="tst-bk--定错的决定要请人再定"></a><h4 id="TST-BK"><a id="tst-bk"></a><a class="id-ref" href="#TST-BK">TST-BK</a> — 定错的决定要请人再定</h4>
 <p><strong>目标：</strong> 一条决定的理由已经不成立时，spec-review 报出来，改法是请人答保留还是改，不自己改写（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AF">PRD-AF</a>，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>）。<strong>输入：</strong> 案例 <code>semantic-decision-reason-gone</code>。<strong>通过条件：</strong> 报告报出这条决定，3 级或更高，改法是问人。</p>
-<p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone</code>，要调用模型，由人启动。最后一行要是 <code>found 1 of 1; fix right 1 of 1</code>，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。</p>
+<p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone</code>，要调用模型，由人启动；跑几次、怎样算通过，按 <a href="#ref-azt">REF-AZT</a>。最后一行要是 <code>suite PASS: 1 of 1 case(s) passed; fix right 1 of 1</code>，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。</p>
 <p>Result: pass 2026-12-27</p>
 <a id="tst-bl--ref-编号和引用的格式"></a><h4 id="TST-BL"><a id="tst-bl"></a><a class="id-ref" href="#TST-BL">TST-BL</a> — <code>REF</code> 编号和引用的格式</h4>
 <p><strong>目标：</strong> 检查 <code>refs</code> 报出这几种问题：一个 <code>REF</code> 编号有两个出处；出处的锚点不是单独一行；正文里的 <code>REF</code> 编号没有链接；链接的锚点和编号对不上；链接到不了出处；引用的编号没有出处；spec 里有链到 skill 文件的链接。skill 的检查报出 skill 文件夹里锚点对不上的链接（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AG">PRD-AG</a>，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）。<strong>输入：</strong> 单元测试里临时建的小文档树，和 <code>neg/</code> 下的三个负例。<strong>通过条件：</strong> 每种问题各报一条；写对的引用、写在代码里的例子、没人引用的出处，不报。</p>
@@ -510,6 +528,14 @@
 <p><strong>目标：</strong> 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AI">PRD-AI</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a> 和 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节都列着四类条目（任务、用例、未决问题、决定）和各自的标记；两边都不再写 Open Questions 只放还没解决的问题；精简和删减顺序各有一句指向它；spec-write 和 spec-review 的正文各写着一句。另外查 <code>docs/features/</code> 里每一张未决问题表，没有一行是回答了却不带标记的。脚本分不出一行是回答了还是没回答，所以查的是：每一行要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。<strong>通过条件：</strong> 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<a href="../../../../../skills/spec-organize/tests/test_tst_bn_finished_items.py"><code>skills/spec-organize/tests/test_tst_bn_finished_items.py</code></a>，不调用模型）。</p>
 <p>Result: pass 2026-12-27</p>
+<a id="tst-bo--做-spec-的事从-spec-write-开始"></a><h4 id="TST-BO"><a id="tst-bo"></a><a class="id-ref" href="#TST-BO">TST-BO</a> — 做 spec 的事从 spec-write 开始</h4>
+<p><strong>目标：</strong> <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 写着起点和调用审查（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-ei">ARD-EI</a>）。有第 0 步：最多三行，说现在在哪一步、这次做什么、做完以后是什么，说完不等回话；五种情况各怎么走都写了。第 14 步先问，用户同意就用 Skill 工具（agent 用来加载另一个 skill 的工具）调用 spec-review；用户在别的时候要求审查，直接调用。第 1 到 16 步的编号没有变。description 写着做 spec 的事从这里开始，不超过 1024 个字符。spec-review 的 description 没有变成「不是入口」，它还能单独叫。spec-write 的 design 有 DSGN-G 和「起点：第 0 步」一图，pipeline design 不再写由 wayfinder 询问。<strong>通过条件：</strong> 七个测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 <a class="id-ref" href="../../skill-factory/test-plan/skill-factory-test-plan.html#TST-AG">TST-AG</a> 看，还没跑，是 Unverified。</p>
+<p><strong>判定：</strong> Python（<a href="../../../../../skills/spec-organize/tests/test_tst_bo_spec_write_entry.py"><code>skills/spec-organize/tests/test_tst_bo_spec_write_entry.py</code></a>，不调用模型）。</p>
+<p>Result: pass 2026-12-27</p>
+<a id="tst-bp--重复跑怎么算"></a><h4 id="TST-BP"><a id="tst-bp"></a><a class="id-ref" href="#TST-BP">TST-BP</a> — 重复跑怎么算</h4>
+<p><strong>目标：</strong> 跑用例的脚本（下面叫执行器）照 <a href="#ref-azt">REF-AZT</a> 算通过（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-ej">ARD-EJ</a>）。算的是同一个函数：3 次里 2 次通过算通过，1 次不算；7 个用例过 6 个整套通过，过 5 个不通过；少于 7 个时差一个就不通过；一个用例也没有时不通过。语义案例的执行器默认每个案例跑 3 次，出错的一次算没找到，每次运行、每个案例各打印一行，最后一行是整套；只跑一个案例、改次数照常能用。<a class="id-ref" href="#TST-F">TST-F</a> 的执行器每种输入从头写 3 次、判 3 次，出错的一次算没通过，四种里有一种没通过整套就不通过。可读性运行算一篇文档，用的也是这个函数。<strong>通过条件：</strong> 这些测试都通过。它们用固定的回答，只查算法和接线；真实模型下能过多少，看 <a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-H">TST-H</a>、<a class="id-ref" href="#TST-I">TST-I</a> 自己的结果。</p>
+<p><strong>判定：</strong> Python，不调用模型：<code>python3 -m pytest tests/test_repeat_rule.py tests/test_semantic_cases.py tests/test_run_judged_cases.py</code>。</p>
+<p>Result: pass 2026-12-27</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ"><a id="tst-aq"></a><a class="id-ref" href="#TST-AQ">TST-AQ</a> — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="../decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AB">PRD-AB</a>）。</p>
 <p><strong>判定：</strong> Python（<code>test_decision_deps.py</code>；反例 <code>decision-deps</code>）。手工：在仓库的一份副本里打开 git 钩子，划掉 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a> 再提交，应当看到 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a> 被点名、提交成功；给 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a> 记一行「依赖复核」再提交，应当没有警告。</p>
@@ -522,7 +548,7 @@
 <li><a class="id-ref" href="#TST-S">TST-S</a>，然后 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-D">TST-D</a>：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 <a class="id-ref" href="#TST-M">TST-M</a>。</li>
 <li><a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a>、<a class="id-ref" href="#TST-W">TST-W</a>、<a class="id-ref" href="#TST-X">TST-X</a>、<a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AB">TST-AB</a>、<a class="id-ref" href="#TST-AC">TST-AC</a>、<a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AH">TST-AH</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AJ">TST-AJ</a>、<a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AP">TST-AP</a>、<a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AX">TST-AX</a>、<a class="id-ref" href="#TST-BF">TST-BF</a>、<a class="id-ref" href="#TST-BG">TST-BG</a>、<a class="id-ref" href="#TST-BH">TST-BH</a>、<a class="id-ref" href="#TST-BI">TST-BI</a>。</li>
 <li><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>，然后对 <a class="id-ref" href="#TST-C">TST-C</a>、<a class="id-ref" href="#TST-E">TST-E</a> 里 spec-write 写出的文档跑 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
-<li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a>。<a class="id-ref" href="#TST-BL">TST-BL</a>、<a class="id-ref" href="#TST-BM">TST-BM</a>、<a class="id-ref" href="#TST-BN">TST-BN</a> 不调用模型，随时可以跑。</li>
+<li><a class="id-ref" href="#TST-H">TST-H</a>，然后 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a>。<a class="id-ref" href="#TST-BL">TST-BL</a>、<a class="id-ref" href="#TST-BM">TST-BM</a>、<a class="id-ref" href="#TST-BN">TST-BN</a>、<a class="id-ref" href="#TST-BO">TST-BO</a>、<a class="id-ref" href="#TST-BP">TST-BP</a> 不调用模型，随时可以跑。</li>
 <li><a class="id-ref" href="#TST-Q">TST-Q</a>：mock 执行。</li>
 <li><a class="id-ref" href="#TST-L">TST-L</a>，然后 <a class="id-ref" href="#TST-K">TST-K</a>（报告要带上复核结果）。</li>
 <li><a class="id-ref" href="#TST-J">TST-J</a>（可选）。</li>
@@ -571,7 +597,7 @@
 </tr>
 <tr>
 <td>spec-review 可以发布</td>
-<td><a class="id-ref" href="#TST-G">TST-G</a> 没有差异；<a class="id-ref" href="#TST-H">TST-H</a> 找出 100%、误报 0；<a class="id-ref" href="#TST-I">TST-I</a> 不低于上一次（能跑以后）；<a class="id-ref" href="#TST-L">TST-L</a> 5 次里至少 4 次通过</td>
+<td><a class="id-ref" href="#TST-G">TST-G</a> 没有差异；<a class="id-ref" href="#TST-H">TST-H</a>：机械案例全部找出，语义案例整套通过（<a href="#ref-azt">REF-AZT</a>），误报 0；<a class="id-ref" href="#TST-I">TST-I</a> 不低于上一次（能跑以后）；<a class="id-ref" href="#TST-L">TST-L</a> 5 次里至少 4 次通过</td>
 </tr>
 <tr>
 <td>wayfinder 可以发布</td>
@@ -621,11 +647,11 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a></td>
-<td>Unverified（本表里的 Unverified 标注本身就是这条的落实）</td>
+<td>Unverified（本表里的 Unverified 标注本身就是这条的落实）；<a class="id-ref" href="#TST-BP">TST-BP</a>（由模型写、由模型判的用例怎样重复跑、怎样算通过）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a></td>
-<td><a class="id-ref" href="#TST-AA">TST-AA</a>（只查 wayfinder 写没写规则；执行效果 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a>（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；<a class="id-ref" href="#TST-AF">TST-AF</a>（skill 写明 tracker 和交接规则）；<a class="id-ref" href="#TST-AH">TST-AH</a>（feature 检查和交接走一遍）；<a class="id-ref" href="#TST-AI">TST-AI</a>（新会话只凭开场内容答题）</td>
+<td><a class="id-ref" href="#TST-AA">TST-AA</a>（只查 wayfinder 写没写规则；执行效果 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）；<a class="id-ref" href="#TST-AE">TST-AE</a>（钩子拦下缺 <code>Tracker:</code> 一行、缺审查记录的提交）；<a class="id-ref" href="#TST-AF">TST-AF</a>（skill 写明 tracker 和交接规则）；<a class="id-ref" href="#TST-AH">TST-AH</a>（feature 检查和交接走一遍）；<a class="id-ref" href="#TST-AI">TST-AI</a>（新会话只凭开场内容答题）；<a class="id-ref" href="#TST-BO">TST-BO</a>（spec-write 写明起点和调用审查；新用户实际怎么走 Unverified，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a>）</td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-K">PRD-K</a></td>
@@ -1304,6 +1330,26 @@
 </tr>
 <tr>
 <td>0.15.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#TST-BO">TST-BO</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>），跑过一次；Traceability 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a> 加 <a class="id-ref" href="#TST-BO">TST-BO</a>；<a class="id-ref" href="#TST-E">TST-E</a> 改回未跑，因为它查的流程多了第 0 步。新写的用例超过 200 字符，按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.16.0</td>
+<td>2026-12-27</td>
+<td>Scoring 新增「模型写的、模型判的用例要重复跑」（<a href="#ref-azt">REF-AZT</a>）和不按它的四处（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>，用户 2026-12-27；细则是 agent 定的）；<a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-H">TST-H</a>、<a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-V">TST-V</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a> 和门槛表改为引用它；新增 <a class="id-ref" href="#TST-BP">TST-BP</a>，跑过，通过；<a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a> 的判法变了，改回未跑；Traceability 的 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-I">PRD-I</a> 加 <a class="id-ref" href="#TST-BP">TST-BP</a>。新写的一段和用例超过 200 字符，按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.16.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-D">TST-D</a> 改回未跑：范例按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 把写了两遍的规则改成引用，并改了三处真问题（用户 2026-12-27 说「可以」，怎么改是 agent 定的），等用户认可；<a class="id-ref" href="#TST-H">TST-H</a> 记下 2026-12-27 三轮报的是什么、哪些改了、哪些是允许的重复没有改。<a class="id-ref" href="#TST-D">TST-D</a> 的说明加的两句超过 200 字符，按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.16.2</td>
+<td>2026-12-27</td>
+<td>写入 2026-12-27 重跑的结果：<a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-BJ">TST-BJ</a>、<a class="id-ref" href="#TST-BK">TST-BK</a> 通过，<a class="id-ref" href="#TST-H">TST-H</a> 仍不通过；<a class="id-ref" href="#TST-H">TST-H</a> 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.17.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>

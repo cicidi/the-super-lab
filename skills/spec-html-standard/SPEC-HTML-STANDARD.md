@@ -84,4 +84,4 @@ Research features show their own types at the same positions: 1 proposal, 2 judg
 
 ## Reference (structure OK, content must meet fidelity)
 
-`docs/book/html/spec-driven-development/spec-driven-development-reader.html`
+`docs/book/html/spec-driven-development/spec-driven-development-reader.html` in the the-super-lab repository.

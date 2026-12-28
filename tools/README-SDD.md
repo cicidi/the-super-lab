@@ -38,6 +38,6 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 | `eval_next_steps.py` | Preflight + printed TST-C+ checklist (no API) |
 | `verify_sdd_tools_manifest.py` | README-SDD tool files exist |
 | `skills/spec-review/tests/run_case_checks.py` | TST-H mechanical cases |
-| `skills/spec-review/tests/run_semantic_cases.py` | TST-H and TST-I semantic cases: runs spec-review and judges the report; `--clean` reviews the clean sample three times (TST-BI); started by a person, never by CI |
+| `skills/spec-review/tests/run_semantic_cases.py` | TST-H and TST-I semantic cases: runs spec-review 3 times a case and judges each report (how a case and the suite pass: `skills/spec-review/tests/README.md`); `--clean` reviews the clean sample three times (TST-BI); started by a person, never by CI |
 
 CI: `.github/workflows/sdd-mechanical.yml`.

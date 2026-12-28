@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """The test cases that need a model as judge: TST-F, TST-S and TST-P of the SDD test plan.
 
-  python3 tools/run_judged_cases.py f|s|p [--votes 5] [--repairs 2] [--run-id ID]
+  python3 tools/run_judged_cases.py f|s|p [--runs 3] [--votes 5] [--repairs 2] [--run-id ID]
 
 f  Four awkward inputs (gold/v1/context-variants/): spec-write's SKILL.md writes the five documents,
    the judge compares them with the variant's `## Expected` part, which the writer never sees.
    midway-change starts from exemplar/ and must also leave a struck ARD row that links the new one.
+   What the writer produces varies, so each input is written and judged 3 times from scratch (--runs)
+   and passes when 2 runs pass; a run that ends in an error counts as failed. The suite passes when at
+   least 85 percent of the inputs pass, which for four inputs is all four. Fewer than 3 runs is a trial.
 s  Do spec-write and spec-review use the four example domains, or only name them?
 p  Does the judge find the planted conclusions without evidence, and is every row of the SDD
    ownership table backed by the ARD it cites?
 
-Prints one line per item and writes runs/<run_id>/tst<case>.json (gitignored); exit 1 when an item fails.
+Prints one line per item (f: per run, per input, then the suite) and writes runs/<run_id>/tst<case>.json
+(gitignored); exit 1 when an item of s or p fails, or when the suite of f does not pass.
 """
 
 from __future__ import annotations
@@ -91,26 +95,51 @@ def writer_prompt(name: str) -> str:
     return gold.build_prompt(context=f"{context}\n\n{facts}")
 
 
-def tst_f(out: Path, votes: int, repairs: int, names: tuple[str, ...] = TSTF_INPUTS) -> dict[str, dict]:
-    results = {}
+def tst_f_run(name: str, run: Path, votes: int, repairs: int) -> dict:
+    """Write the five documents for one input into `run` and judge them: {verdict, note}."""
+    missing, found, rounds = gold.generate(writer_prompt(name), run, repairs)
+    text = "\n".join(
+        f"===== {rel} =====\n{(run / rel).read_text(encoding='utf-8')}" for rel in gold.DOCS.values()
+    )
+    question = f"These five documents answer an awkward input. pass only when ALL of this holds:\n{variant(name)[1]}"
+    result = judge(question, [name], text, votes)[name]
+    problems = [f"missing {missing}"] if missing else []
+    problems += [f for f in found if "decision_log" in f]
+    if name == "midway-change" and not superseded((run / gold.DOCS["decision_history"]).read_text(encoding="utf-8")):
+        problems.append("no struck ARD row that links the new ARD")
+    if problems:
+        result["verdict"] = "fail"
+    result["note"] = "; ".join([*problems, f"{rounds} repair round(s), {len(found)} finding(s) left", result["note"]])
+    return result
+
+
+def tst_f(out: Path, votes: int, repairs: int, names: tuple[str, ...] = TSTF_INPUTS,
+          runs: int = claude_cli.CASE_RUNS) -> dict[str, dict]:
+    """Each input is written and judged `runs` times from scratch, in tstf/<input>/run<n>; it passes by
+    claude_cli.repeat_verdict (2 of 3 runs). {input: {verdict, note, runs: the verdict of each run}}."""
+    done: dict[str, list[dict]] = {}
     for name in names:
-        run = out / "tstf" / name
-        missing, found, rounds = gold.generate(writer_prompt(name), run, repairs)
-        text = "\n".join(
-            f"===== {rel} =====\n{(run / rel).read_text(encoding='utf-8')}" for rel in gold.DOCS.values()
-        )
-        question = f"These five documents answer an awkward input. pass only when ALL of this holds:\n{variant(name)[1]}"
-        result = judge(question, [name], text, votes)[name]
-        problems = [f"missing {missing}"] if missing else []
-        problems += [f for f in found if "decision_log" in f]
-        if name == "midway-change" and not superseded((run / gold.DOCS["decision_history"]).read_text(encoding="utf-8")):
-            problems.append("no struck ARD row that links the new ARD")
-        if problems:
-            result["verdict"] = "fail"
-        result["note"] = "; ".join([*problems, f"{rounds} repair round(s), {len(found)} finding(s) left", result["note"]])
-        results[name] = result
-        print(f"{result['verdict'].upper()}\t{name}\t{result['note']}", flush=True)
+        for n in range(1, runs + 1):
+            try:
+                result = tst_f_run(name, out / "tstf" / name / f"run{n}", votes, repairs)
+            except (ValueError, RuntimeError) as e:  # no answer, or one that cannot be read: this run failed
+                result = {"verdict": "fail", "note": f"error: {str(e)[:300]}"}
+            done.setdefault(name, []).append(result)
+            print(f"{result['verdict'].upper()}\t{name} run {n}\t{result['note']}", flush=True)
+    passed = claude_cli.repeat_verdict({name: [r["verdict"] == "pass" for r in rs] for name, rs in done.items()})[0]
+    results = {}
+    for name, rs in done.items():
+        verdicts = [r["verdict"] for r in rs]
+        count = f"{verdicts.count('pass')} of {len(rs)} run(s) passed"
+        notes = " | ".join(f"run {n}: {r['note']}" for n, r in enumerate(rs, 1))
+        results[name] = {"verdict": "pass" if passed[name] else "fail", "note": f"{count}; {notes}", "runs": verdicts}
+        print(f"{results[name]['verdict'].upper()}\t{name}\t{count}", flush=True)
     return results
+
+
+def suite_passes(results: dict[str, dict]) -> bool:
+    """TST-F as a whole, from what tst_f returns: at least 85 percent of the inputs pass (all four of four)."""
+    return claude_cli.repeat_verdict({name: [v == "pass" for v in r["runs"]] for name, r in results.items()})[1]
 
 
 def tst_s(votes: int) -> dict[str, dict]:
@@ -161,6 +190,7 @@ def tst_p(votes: int) -> dict[str, dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("case", choices=["f", "s", "p"])
+    ap.add_argument("--runs", type=int, default=claude_cli.CASE_RUNS, help="TST-F: times each input is written and judged")
     ap.add_argument("--votes", type=int, default=RUNS)
     ap.add_argument("--repairs", type=int, default=gold.REPAIRS, help="TST-F: rounds of checker findings sent back")
     ap.add_argument("--run-id", default="")
@@ -169,16 +199,22 @@ def main() -> None:
         sys.exit("the claude CLI is not on PATH")
     out = TESTS / "runs" / (args.run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     if args.case == "f":
-        results = tst_f(out, args.votes, args.repairs)
+        results = tst_f(out, args.votes, args.repairs, runs=args.runs)
+        ok = suite_passes(results)
+        if args.runs < claude_cli.CASE_RUNS:
+            print(f"trial: fewer than {claude_cli.CASE_RUNS} runs an input, so this is not a result")
+        passing = sum(r["verdict"] == "pass" for r in results.values())
+        print(f"suite {'PASS' if ok else 'FAIL'}: {passing} of {len(results)} input(s) passed")
     else:
         results = {"s": tst_s, "p": tst_p}[args.case](args.votes)
+        ok = all(r["verdict"] == "pass" for r in results.values())
         for name, r in results.items():
             print(f"{r['verdict'].upper()}\t{name}\t{r['note']}")
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"tst{args.case}.json"
     path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {path.relative_to(ROOT)}")
-    sys.exit(0 if all(r["verdict"] == "pass" for r in results.values()) else 1)
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

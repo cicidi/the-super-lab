@@ -22,12 +22,12 @@ Collect first, then reason with evidence. Two modes depending on scope.
 
 | | Quick debug | Deep investigation |
 |---|---|---|
-| Changes things | Fixes the code locally | Changes nothing in production. Code is changed only locally: a development bug, or a production problem after the user agreed (see "Report only") |
-| Result | The fix, committed only when a commit was asked for | A report (see "The report") |
+| Changes things | Fixes the code locally | Changes nothing in production. Code is changed only locally: a development bug, or a production problem after the user agreed (see [Report only](#report-only)) |
+| Result | The fix, committed only when a commit was asked for | A report (see [The report](#the-report)) |
 | Steps | Phases 1 to 5 | Collect, reason, investigate, report |
 
-Before collecting, read `SOURCES.md` and follow the three fact-gathering rules
-in `SKILL.md`.
+Before collecting, read [SOURCES.md](SOURCES.md) and follow the three fact-gathering rules
+in [SKILL.md](SKILL.md#rules-for-gathering-facts-all-methods).
 
 ## Quick debug
 
@@ -53,8 +53,8 @@ List evidence and form hypotheses:
   - H2: ... — evidence: ...
   - H3: ... — evidence: ...
 
-Before Phase 3, check the MUST gates about evidence and hypotheses (see "Quality
-gates"). When one is not met, go back and add what is missing. Test nothing and
+Before Phase 3, check the MUST gates about evidence and hypotheses (see
+[Quality gates](#quality-gates)). When one is not met, go back and add what is missing. Test nothing and
 fix nothing until then.
 
 ### Phase 3: Test Hypotheses
@@ -72,7 +72,7 @@ to deep investigation.
 
 Skip this phase and the next when the user asked only for the cause, or when a
 comparison such as "fix or rewrite" comes next, or, unattended, when that choice
-goes back to the user (see `SKILL.md`): hand back the root cause and stop.
+goes back to the user (see [SKILL.md](SKILL.md#step-1-work-out-what-the-user-wants)): hand back the root cause and stop.
 
 Once a hypothesis is CONFIRMED:
 1. Identify the exact root cause (file:line)
@@ -121,10 +121,10 @@ yet.
    - Build timeline of events
    - Form hypotheses linked to evidence
 3. **Investigate** — follow leads, verify root cause
-4. **Report** — write the report described under "The report" below.
+4. **Report** — write the report described under [The report](#the-report) below.
 
 This method has no separate step for triaging incidents or for finding
-precedents. Searching past sessions as `SOURCES.md` describes is still allowed.
+precedents. Searching past sessions as [SOURCES.md](SOURCES.md#past-sessions) describes is still allowed.
 It does accept "hypotheses to verify" as input: when the caller hands you some,
 put them in the hypothesis table first.
 
@@ -178,7 +178,7 @@ This applies to deep investigation only.
   of rounds of queries: about ten rounds counts as the limit.
 - If the user said to keep running, there is no limit.
 - With no human present you can neither ask nor report and continue: stop at
-  the limit and hand back (see "Unattended").
+  the limit and hand back (see [Unattended](#unattended)).
 
 ## The report
 
@@ -231,7 +231,7 @@ missing; for what cannot be found, write `UNKNOWN` and what you tried.
 ## Unattended
 
 With no human present, never ask. When the request also holds a choice, hand it
-back as a blocker next to the result, in both modes (see `SKILL.md`). When that
+back as a blocker next to the result, in both modes (see [SKILL.md](SKILL.md#step-1-work-out-what-the-user-wants)). When that
 choice is fix or rewrite, change no code.
 
 - **Quick debug:** otherwise you may fix the code locally. Do not commit unless the caller

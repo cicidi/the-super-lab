@@ -750,7 +750,7 @@ flowchart TD
   unf{"这次交接列出了<br/>没做完的 issue 吗？"}
   rel[["在每一个上面写评论 handed-off: BRANCH @<br/>WORKTREE TIME，后面写 see 和总 issue 的编号：<br/>这样就释放了认领；claimed 标签留在上面"]]
   map{"总 issue 是 map issue 吗？"}
-  la[["再改写它的 last_action: 那一行（gh issue view<br/>N --json body，编辑，gh issue edit N<br/>--body-file TMP）"]]
+  la[["重新读一遍正文，只改写 last_action: 那一行<br/>（gh issue view N --json body，编辑，<br/>gh issue edit N --body-file TMP）；<br/>正文和评论不一致时以评论为准"]]
   done(["结束：交接写好了"])
   start --> anchor
   anchor --> rules
@@ -779,7 +779,7 @@ flowchart TD
   chk["先对照 git 核实，再依靠它；<br/>同时读最新的一条手写交接"]
   others["再列出比那条交接新的 branch: 登记<br/>和其他分支的交接：那些 worktree 可能<br/>还在工作，所以不要接手<br/>它们有效的认领"]
   r3[["3. 登记这个分支：gh issue comment ANCHOR，<br/>正文是 branch: BRANCH @ WORKTREE<br/>加上这次会话的目标"]]
-  r4["4. 根据交接、开着的 issue 和<br/>已提交的文档给出 recap"]
+  r4["4. 根据交接、开着的 issue 和已提交的文档<br/>给出 recap：做了什么、现在到哪里、<br/>还剩什么、建议的下一步；recap 不提交"]
   done(["结束"])
   start --> r1
   r1 --> found
@@ -1064,4 +1064,5 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.1.2 | 2026-12-27 | DSGN-C 的读取顺序、DSGN-I 的 `host:` 标签不再抄一遍，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；DSGN-O 的 PIPE-H-D、PIPE-H-F、PIPE-H-L 和 Out of Scope 的 ARD-M 带上链接；Reversibility 的两个路径注明 DSGN-J、DSGN-G（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-K、Risks and Mitigations：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | SKILL.md 不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
-| 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.4.0 | 2026-12-27 | Flow 两个节点：改 `last_action:` 一行前先重读正文，正文和评论不一致时以评论为准；recap 里写哪四项。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
+| 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

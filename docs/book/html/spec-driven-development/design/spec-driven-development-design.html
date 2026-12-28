@@ -346,7 +346,7 @@
 <ul>
 <li><strong>一个 skill 同时负责写和审</strong>：放弃。自己审自己写的东西，容易看不出问题（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
 <li><strong>一篇大文档装下所有内容</strong>：放弃。很快会超过行数上限，而且「要什么」「为什么」「怎么做」混在一起，改一处要翻全篇。</li>
-<li><strong>保留 spec-pipeline 作为统一入口</strong>：放弃。四个入口让使用者不知道该从哪个开始；写、审两个入口加上负责进度的 wayfinder 覆盖全部场景（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
+<li><strong>保留 spec-pipeline 作为统一入口</strong>：放弃。四个入口让使用者不知道该从哪个开始；现在从 spec-write 开始，审查可以单独叫，进度归 wayfinder（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ei">ARD-EI</a>）。</li>
 </ul>
 <h3 id="drawbacks">Drawbacks</h3>
 <ul>
@@ -1334,6 +1334,11 @@
 </tr>
 <tr>
 <td>0.7.0</td>
+<td>2026-12-27</td>
+<td>Alternatives Considered「保留 spec-pipeline 作为统一入口」一条：现在从 spec-write 开始，审查可以单独叫（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>

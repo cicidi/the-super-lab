@@ -1,6 +1,6 @@
 # Spec Scope, Size, and Context
 
-Path, permission, and evidence: `SPEC-STANDARD.md` chapters 1–3. Expression: `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
+Path, permission, and evidence: [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-1--path-permission-scope) chapters 1–3. Expression: `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
 
 ## What a spec is for
 
@@ -50,7 +50,7 @@ ExpirationValidator.validate(), which reads PaymentMethod.expiresAt.
 | A single implementation task | 100-500 lines |
 | Spec context one agent task needs | roughly 5-10k tokens |
 
-Every document stays at or under its type's DSGN-B hard cap (`SPEC-STANDARD.md` Size). `decision-history` is exempt and only splits. Split on boundaries, not on line counts:
+Every document stays at or under its type's DSGN-B hard cap ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)). `decision-history` is exempt and only splits. Split on boundaries, not on line counts:
 
 - bounded context
 - domain boundary
