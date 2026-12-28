@@ -21,17 +21,17 @@ items:
     method: llm
     check: ''
   - id: MUST-AK
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:141
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:142
     text: '有子问题的 feature，它的 design 必须有一张「子问题归属」表。纯标准或纯流程的 design 可以注明不适用。'
     method: llm
     check: ''
   - id: MUST-AL
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:147
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:148
     text: '- 归属只能是这三种之一。人没问到的盲区和风险，AI 必须主动加行。'
     method: llm
     check: ''
   - id: MUST-BX
-    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:148
+    source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:149
     text: '- 依据必须能追溯；查不到写 `UNKNOWN`，不能写推测。同一个问题在未决问题表里可以写「用户没有给出」：那一栏写回答，这一栏写依据，两处不矛盾。'
     method: llm
     check: ''

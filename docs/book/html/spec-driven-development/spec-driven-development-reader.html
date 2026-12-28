@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git cd25d380 -->
+<!-- SDD reader · source .md · git ae1f5516 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -5895,7 +5895,7 @@ flowchart TD
 <li>给 Jira、发布网站和验收报告也各写一个脚本。本机没有 Jira，写了没法测；发布网站的 skill 两周里只用过 5 次；验收报告用得多不多没有数过，先不做。</li>
 </ul>
 <p><strong>代价。</strong> 多了要维护和测试的代码；标准里的格式一改，脚本要在同一个 PR 里改。步骤不在 skill 的文字里了，出错时模型只能靠脚本打印的说明，所以每条拒绝都要写明原因和怎么修。</p>
-<p><strong>还没有做的。</strong> 2026-12-28 skill 已经改成调用这些脚本（<a href="impl-plan/spec-driven-development-impl-plan.html#impl-bu--skill-改用脚本">IMPL-BU</a>）。还差两件：用缩短后的 skill 跑一遍评测，和缩短之前比，分数不低才合并；然后合并。</p>
+<p><strong>还没有做的。</strong> 2026-12-28 skill 已经改成调用这些脚本（<a href="impl-plan/spec-driven-development-impl-plan.html#impl-bu--skill-改用脚本">IMPL-BU</a>）。用缩短后的 skill 跑过评测，每一项都不比缩短之前差（SDD test-plan 的 TST-E、TST-F、TST-H、TST-I）；还差合并。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的是上面引的两句话；2026-12-28 用户放行了剩下的全部工作，不用再逐项批准。</p>
 <p>agent 定的，用户还没看过：</p>
 <ul>
@@ -7401,7 +7401,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <tr>
 <td>4.12.0</td>
 <td>2026-12-28</td>
-<td>ARD-EM：skill 已经改成调用脚本，还差评测和合并；补上这一步里 agent 定的七条。按例外做（ARD-ED；这次改动是用户要求的）</td>
+<td>ARD-EM：skill 已经改成调用脚本，评测不比以前差，还差合并；补上这一步里 agent 定的七条。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table>
 </div>

@@ -199,7 +199,7 @@ last_verified: 2026-12-27
 
 **代价。** 多了要维护和测试的代码；标准里的格式一改，脚本要在同一个 PR 里改。步骤不在 skill 的文字里了，出错时模型只能靠脚本打印的说明，所以每条拒绝都要写明原因和怎么修。
 
-**还没有做的。** 2026-12-28 skill 已经改成调用这些脚本（[IMPL-BU](../impl-plan/spec-driven-development-impl-plan.md#impl-bu--skill-改用脚本)）。还差两件：用缩短后的 skill 跑一遍评测，和缩短之前比，分数不低才合并；然后合并。
+**还没有做的。** 2026-12-28 skill 已经改成调用这些脚本（[IMPL-BU](../impl-plan/spec-driven-development-impl-plan.md#impl-bu--skill-改用脚本)）。用缩短后的 skill 跑过评测，每一项都不比缩短之前差（SDD test-plan 的 TST-E、TST-F、TST-H、TST-I）；还差合并。
 
 **谁定的。** 用户 2026-12-27 定的是上面引的两句话；2026-12-28 用户放行了剩下的全部工作，不用再逐项批准。
 
@@ -2013,4 +2013,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 4.9.0 | 2026-12-27 | 新增 ARD-EK：删减 SDD 的 spec，准确第一，可读第二，字数最后（用户 2026-12-27）；复核后保留 ARD-DY、ARD-EB、ARD-EE、ARD-EF、ARD-EG、ARD-EH、ARD-H（agent 判的）。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 4.10.0 | 2026-12-28 | 新增 ARD-EL：文档标准只写一份；ARD-EF、ARD-EG、ARD-EH、ARD-CI、ARD-AJ、ARD-H 各加「后来的修改」；复核后保留 ARD-EG、ARD-EH、ARD-EI、ARD-EK（agent 判的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的） |
 | 4.11.0 | 2026-12-28 | 新增 ARD-EM：能由脚本做的事由脚本做（用户 2026-12-27；细则是 agent 定的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的） |
-| 4.12.0 | 2026-12-28 | ARD-EM：skill 已经改成调用脚本，还差评测和合并；补上这一步里 agent 定的七条。按例外做（ARD-ED；这次改动是用户要求的） |
+| 4.12.0 | 2026-12-28 | ARD-EM：skill 已经改成调用脚本，评测不比以前差，还差合并；补上这一步里 agent 定的七条。按例外做（ARD-ED；这次改动是用户要求的） |
