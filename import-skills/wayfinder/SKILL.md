@@ -20,16 +20,6 @@ metadata:
     - spec progress
     - spec recap
     - where are we on the spec
-  when_to_use: |
-    When work is too big for one session and the path from here to the
-    destination isn't visible. When decisions need shared, persistent tracking
-    across multiple sessions. In an SDD repo, also when the user resumes a
-    conversation, asks for progress or a recap, or is about to commit docs.
-  when_not_to_use: |
-    When the work fits in one session. When requirements are already fully
-    specified with tickets ready to implement. When you just need a quick
-    spec — use spec-ingest instead. In an SDD repo, clear small work gets one
-    ticket from spec-ticket instead of a map (ARD-CT).
   audience:
     - developers
     - architects
@@ -37,12 +27,12 @@ metadata:
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
   imported: "2026-08-02"
-  spec_bundle_version: "1.0.94"
+  spec_bundle_version: "1.0.95"
   spec_built_at: "2026-12-28"
-  spec_git_sha: "6497bc4e"
+  spec_git_sha: "d4b9781e"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.94` · built 2026-12-28 · git `6497bc4e`
+> **SDD spec bundle** `1.0.95` · built 2026-12-28 · git `d4b9781e`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -50,6 +40,19 @@ A loose idea has arrived — too big for one agent session, and wrapped in fog: 
 Spec: `docs/features/skill-factory/features/wayfinder/design/wayfinder-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
 The destination varies per effort, and naming it is the first act of charting — it shapes every brief. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic — engineering work, course content, whatever fits the shape.
+
+## When to Use
+
+- The work is too big for one session, and the path to the destination is not visible
+- Decisions need one shared record that lasts over several sessions
+- In an SDD repo also when the user resumes a conversation, asks for progress or a recap, or is about to commit docs
+
+## When NOT to Use
+
+- The work fits in one session
+- The requirements are fully specified and their tickets are ready to implement
+- A quick spec is all that is needed: use spec-ingest
+- Clear small work in an SDD repo: it gets one ticket from spec-ticket and no map (ARD-CT)
 
 ## Plan, don't do
 

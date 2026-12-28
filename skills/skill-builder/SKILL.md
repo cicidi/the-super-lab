@@ -130,7 +130,8 @@ List current skills and ask what the user wants to do.
    - Set `license` to the licence of the source repository
    - Add `compatibility: claude-code,opencode` if missing
    - Verify description starts with "Use when..."
-   - Add When to Use / When NOT to Use sections if missing
+   - Add When to Use / When NOT to Use sections if missing. Keep the author's
+     headings and order in the rest of the body; no `## Process` is needed
 3. Record provenance in frontmatter `metadata` (never drop it):
    - `source_author`: original author or organization
    - `source_url`: URL of the source SKILL.md at the full commit sha it was read

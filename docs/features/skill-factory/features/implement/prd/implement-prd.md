@@ -74,7 +74,7 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 ## Out of Scope
 
 spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 research 的访谈方法；没有 ticket 可依据时也不用。
-这条范围写在 SKILL.md 的 `when_not_to_use` 字段里，是导入时写入的（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。
+这条范围写在 SKILL.md 的 When NOT to Use 一节里，是导入时写入的（commit 12c7dce）；用户划这条范围的原话没有找到，属于 UNKNOWN。
 
 ## Resources Needed
 
@@ -93,3 +93,4 @@ spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 res
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.0 | 2026-12-27 | PRD-F 加一个例外：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |
+| 0.2.1 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |

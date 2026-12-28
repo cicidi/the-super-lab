@@ -59,7 +59,7 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 
 ## Out of Scope
 
-只读 `CONTEXT.md` 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 `when_not_to_use`）。
+只读 `CONTEXT.md` 里的术语，不算本 skill；那是任何 skill 都能做的一行习惯（SKILL.md 的 When NOT to Use 一节）。
 改写原版正文不在范围内（PRD-C）。
 research 不随这批导入，用户用自己的 research skill 代替（d8d2da7f，17:27；wayfinder-import-spec 的来源表）。
 
@@ -76,3 +76,4 @@ research 不随这批导入，用户用自己的 research skill 代替（d8d2da7
 | — | 2026-12-25 | Resources Needed：SDD 仓库里决策记录交给 spec-write。是 agent 的选择，不是用户定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 订正 PRD-C：说法和出处、现在的实现对齐 |
+| 0.2.1 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |

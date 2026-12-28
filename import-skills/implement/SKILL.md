@@ -14,12 +14,6 @@ metadata:
     - implement
     - build
     - implement tickets
-  when_to_use: |
-    When a spec and tickets are ready for implementation. When the work has
-    clear acceptance criteria and pre-agreed testing seams.
-  when_not_to_use: |
-    When the spec is still fuzzy or decisions are unmade — use wayfinder or
-    research (its interview method) first. When there are no tickets to work from.
   audience:
     - developers
   source_author: mattpocock
@@ -34,6 +28,18 @@ Implement the work described by the user in the spec or tickets.
 When the user passes a ticket reference, fetch the ticket, and its spec if it names one, from the tracker and state its title before starting. When it is not clear which ticket is meant, ask.
 
 Spec: `docs/features/skill-factory/features/implement/design/implement-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
+## When to Use
+
+- A spec and its tickets are ready to be built
+- The work has clear acceptance criteria, and the testing seams are agreed
+
+## When NOT to Use
+
+- The spec is still fuzzy or decisions are open: use wayfinder first, or research with its interview method
+- There are no tickets to work from
+
+## Process
 
 Delegate the test-driven work to /auto-tdd at pre-agreed seams. auto-tdd is
 the user's replacement for the upstream /tdd skill; let it ask basic or auto mode.

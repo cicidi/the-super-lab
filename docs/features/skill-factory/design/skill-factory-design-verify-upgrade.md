@@ -91,7 +91,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 - 反引号里的 `/名字` 都指向存在的 skill，包括从 git 历史里找出已经移除的旧名字；
 - 相对链接指向存在的文件；
 - 反引号里的仓库路径存在；
-- 别人的 skill 都在 `import-skills/`，写了原作者和出处，出处写到提交号（skill-builder 的 ARD-O），带原作者的 `LICENSE`；
+- 别人的 skill 都在 `import-skills/`，写了原作者和出处，出处写到提交号（skill-builder 的 ARD-O），带原作者的 `LICENSE`，正文有 When to Use 和 When NOT to Use 两节（skill-builder 的 ARD-P）；
 - 没有留下没解决的合并冲突标记，代码块里的也算；
 - 有 `Spec:` 一行，这一行指向的 design 存在，并且有 Flow 一节；导入的 skill 可以没有这一行（PRD-J）；
 - `${CLAUDE_PLUGIN_ROOT}/` 开头的路径在它所属的包里存在，也不从 `skills/` 指进 `import-skills/`、`personal-skills/`（那是别的包，要写 skill 的名字）；相对链接不指到 skill 文件夹外面（PRD-W）；
@@ -99,7 +99,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 - 没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。
 
 它也查 `SKILL.md` 旁边的方法文件（PRD-J、skill-builder 的 ARD-M）。
-它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。
+它不查五个元数据字段是否齐全，也不查内容好坏；自己写的 skill 有没有必备章节，它也不查。
 运行结果（2026-12-27）：28 个 skill，0 处问题。
 
 **DSGN-X 三个 CI 工作流。**
@@ -181,7 +181,7 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 |---|---|---|---|
 | 多 agent 评审、反复迭代 skill-create（DSGN-P） | 2026-06-10 做过一轮，记录已移出 git | 只做过一次，没有可重复的流程 | ses_14aa890f；`d9baa43`；`add4f31` |
 | MUST 质量门挡住提交（DSGN-V） | 门只写在文字里 | 15 个 skill 有这一节，但没有程序检查 | 第 0096、0105 条；`skills/skill-builder/SKILL.md` |
-| 合并前跑格式校验（PRD-J） | `check_skills.py` 在本机、提交钩子和 CI 里都跑 | 不查字段是否齐全，也不查必备章节 | DSGN-W、DSGN-X |
+| 合并前跑格式校验（PRD-J） | `check_skills.py` 在本机、提交钩子和 CI 里都跑 | 不查字段是否齐全；必备章节只查导入的 skill | DSGN-W、DSGN-X |
 | 改 skill 同时写测试、跑到通过（DSGN-R） | `spec-*` 有测试和评测；另有七个 skill 的脚本或命令有测试 | 其余 skill 没有行为测试 | 2891600e；DSGN-X、DSGN-Y |
 | 导入时审查内容安全（PRD-M） | 导入前 agent 先读一遍内容，再补格式、记出处、查依赖 | 没有脚本查内容 | [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) |
 | 装进 Claude Code、OpenCode、Cursor（DSGN-T） | Claude Code 用 plugin，另外两个用脚本 | 符合 | ef7cf4dd；DSGN-AA |
@@ -220,4 +220,5 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.3.0 | 2026-12-27 | DSGN-AA：`CONVENTIONS.md` 随 `the-super-lab` 包部署；DSGN-X：有测试查它在 git 里（ARD-R） |
 | 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.5.0 | 2026-12-28 | DSGN-W：也查从 `skills/` 指进别的包的路径 |
-| 0.5.1 | 2026-12-28 | 有命令测试的 skill 加 github-issue-reporter |
+| 0.6.0 | 2026-12-28 | DSGN-W：导入的 skill 要有 When to Use 和 When NOT to Use 两节（skill-builder 的 ARD-P） |
+| 0.6.1 | 2026-12-28 | 有命令测试的 skill 加 github-issue-reporter |

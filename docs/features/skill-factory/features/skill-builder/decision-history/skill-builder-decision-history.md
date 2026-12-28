@@ -19,6 +19,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-P | 2026-12-28 | 导入的 skill 必须有 When to Use 和 When NOT to Use 两节，其余保留原作者的结构，可以没有 Process；`check_skills.py` 检查这两节 |
 | ARD-O | 2026-12-27 | 导入的 skill 的 `source_url` 写死到提交号；新增 update 和 `tools/update_imported_skills.py`；每周检查只提醒，读过、用户同意才合并 |
 | ARD-N | 2026-12-14 | 导入的 skill 放在根目录的 `import-skills/`，每个带原作者的 LICENSE；check_skills.py 检查出处、许可证、重名、本机路径和 README 的表 |
 | ARD-M | 2026-12-13 | check_skills.py 也查 SKILL.md 旁边的顶层 `.md` 文件（方法文件）；pre-commit 钩子在提交这些文件时也跑 |
@@ -36,6 +37,21 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 | ARD-I | 2026-06-10 | 用 create 自举出 import 和 edit；产出不好时先修 create 再重做 |
 
 ## Evidence Appendix
+
+### ARD-P
+
+**Depends on:** [ARD-N](#ard-n), [ARD-O](#ard-o)
+
+起因：用户的问题清单里有一条（tsl-013）：`CONVENTIONS.md` 写明三节都必须有，4 个导入的 skill 一节也没有，检查脚本也不报。清单给了两个办法：补上三节，或者写明导入的 skill 保留原来的结构。
+
+选定的做法是 agent 定的：两个办法各取一半。When to Use 和 When NOT to Use 加在正文前面，不动原文，读的人和 agent 马上知道该不该用它。Process 不要求：给原文重排标题，以后每次 update 都会和原仓库冲突（ARD-O）。
+
+这两节的内容原来写在 frontmatter 的 `when_to_use` 和 `when_not_to_use` 里，现在移到正文，字段删掉，免得两份不一致。
+
+被否决：三节都补，理由同上。
+被否决：只改规范，一节也不补。那样检查脚本没有东西可查，清单里说的缺口还在。
+
+自己写的 skill 里也有几个缺这两节，不在这条清单里，这次没有改。
 
 ### ARD-O
 
@@ -166,3 +182,4 @@ ARD-F 里保留原作者的部分仍然有效（PRD-F）。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 新增 ARD-O：出处写死到提交号，导入的 skill 能更新 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.3.0 | 2026-12-28 | 新增 ARD-P：导入的 skill 要有哪几节 |
