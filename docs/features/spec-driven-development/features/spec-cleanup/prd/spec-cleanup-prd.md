@@ -14,7 +14,7 @@ last_verified: 2026-12-13
 spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研笔记、审查报告、导出的页面、日志），`research/` 目录放调研结果。
 它们只增不减。时间一长，里面大部分内容没有任何文档再提到，人也看不过来。
 
-本 feature 给这两类材料加一个保留期：超过三个月、又没有被引用的内容，定期清掉；只留下还能当证据的部分。
+本 feature 给这两类材料加一个保留期：超过三个月、又没有被引用的内容，定期清掉（PRD-B）；只留下还能当证据的部分。
 结论和决定不应该只留在这两类目录里，它们应该写在 spec 文档里。
 
 设计见 [design](../design/spec-cleanup-design.md)，决策见 [decision-history](../decision-history/spec-cleanup-decision-history.md)，任务见 [impl-plan](../impl-plan/spec-cleanup-impl-plan.md)，验收见 [test-plan](../test-plan/spec-cleanup-test-plan.md)。
@@ -22,8 +22,8 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 
 ## Goals and Success Metrics
 
-- 目标一：`raw/` 和 `research/` 里只剩下有人引用的材料，和不到三个月的材料。
-- 目标二：不误删证据。被任何 spec、提交信息或未关闭的 issue 引用的内容，一份都不删。
+- 目标一：`raw/` 和 `research/` 里只剩下有人引用的材料，和不到三个月的材料（PRD-B）。
+- 目标二：不误删证据。被引用的内容（PRD-C）一份都不删。
 - 目标三：不丢结论。只存在于 `raw/` 里的结论或决定，先搬进 spec，再清理。
 - 衡量：在 walter-worker 仓库跑第一次之后，2026-12-12 试算出的 132 个候选文件都有了去向：删掉、保留并说明原因，或者内容已搬进 spec。
 
@@ -64,7 +64,7 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 
 - `docs/state/` 目录。用户没有提到它，这次不清（design 的 QUES-C）。清理功能自己的清单和日志放在它下面，但不清它。
 - 提交到 git 的 spec 正文里重复陈述的事实。它已经有规则：换成指向权威文档的链接（`CONTENT-PRIORITY.md` 的 Trimming procedure 里“把重复陈述的事实换成链接”那一步，`SPEC-HEALTH.md` 的 Duplication 一节）。
-- 自动删除。任何情况下都不会没有人确认就删。
+- 自动删除。任何情况下都不会没有人确认就删（PRD-H）。
 - tracker 里的 issue 和评论。
 
 ## Resources Needed
@@ -85,3 +85,4 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 | — | 2026-12-26 | PRD-G 写明完全相同的几份里留哪一份（tracker #156）；design 的 DSGN-H 和脚本已经这样做 |
 | — | 2026-12-26 | PRD-H 写清：agent 只能照用户说过的确认来填，和 DSGN-I 一致 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 目标二不再抄“什么算被引用”，改成引用 PRD-C；Overview、目标一和 Out of Scope 的“自动删除”注明 PRD-B、PRD-H（SDD 的 ARD-EF） |

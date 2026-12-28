@@ -34,12 +34,12 @@
         <h2 id="spec-cleanup--清理旧的调研和原始材料的需求">Spec Cleanup — 清理旧的调研和原始材料的需求</h2>
 <h3 id="overview">Overview</h3>
 <p>spec 文档旁边有两类辅助材料：<code>raw/</code> 目录放原始材料（调研笔记、审查报告、导出的页面、日志），<code>research/</code> 目录放调研结果。 它们只增不减。时间一长，里面大部分内容没有任何文档再提到，人也看不过来。</p>
-<p>本 feature 给这两类材料加一个保留期：超过三个月、又没有被引用的内容，定期清掉；只留下还能当证据的部分。 结论和决定不应该只留在这两类目录里，它们应该写在 spec 文档里。</p>
+<p>本 feature 给这两类材料加一个保留期：超过三个月、又没有被引用的内容，定期清掉（<a class="id-ref" href="#PRD-B">PRD-B</a>）；只留下还能当证据的部分。 结论和决定不应该只留在这两类目录里，它们应该写在 spec 文档里。</p>
 <p>设计见 <a href="../design/spec-cleanup-design.html">design</a>，决策见 <a href="../decision-history/spec-cleanup-decision-history.html">decision-history</a>，任务见 <a href="../impl-plan/spec-cleanup-impl-plan.html">impl-plan</a>，验收见 <a href="../test-plan/spec-cleanup-test-plan.html">test-plan</a>。 进度记在 tracker 的地图 issue：cicidi/agent-job-tracker#32。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <ul>
-<li>目标一：<code>raw/</code> 和 <code>research/</code> 里只剩下有人引用的材料，和不到三个月的材料。</li>
-<li>目标二：不误删证据。被任何 spec、提交信息或未关闭的 issue 引用的内容，一份都不删。</li>
+<li>目标一：<code>raw/</code> 和 <code>research/</code> 里只剩下有人引用的材料，和不到三个月的材料（<a class="id-ref" href="#PRD-B">PRD-B</a>）。</li>
+<li>目标二：不误删证据。被引用的内容（<a class="id-ref" href="#PRD-C">PRD-C</a>）一份都不删。</li>
 <li>目标三：不丢结论。只存在于 <code>raw/</code> 里的结论或决定，先搬进 spec，再清理。</li>
 <li>衡量：在 walter-worker 仓库跑第一次之后，2026-12-12 试算出的 132 个候选文件都有了去向：删掉、保留并说明原因，或者内容已搬进 spec。</li>
 </ul>
@@ -66,7 +66,7 @@
 <ul>
 <li><code>docs/state/</code> 目录。用户没有提到它，这次不清（design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#QUES-C">QUES-C</a>）。清理功能自己的清单和日志放在它下面，但不清它。</li>
 <li>提交到 git 的 spec 正文里重复陈述的事实。它已经有规则：换成指向权威文档的链接（<a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 的 Trimming procedure 里“把重复陈述的事实换成链接”那一步，<a href="../../../../../../../skills/spec-organize/SPEC-HEALTH.md"><code>SPEC-HEALTH.md</code></a> 的 Duplication 一节）。</li>
-<li>自动删除。任何情况下都不会没有人确认就删。</li>
+<li>自动删除。任何情况下都不会没有人确认就删（<a class="id-ref" href="#PRD-H">PRD-H</a>）。</li>
 <li>tracker 里的 issue 和评论。</li>
 </ul>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -112,6 +112,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>目标二不再抄“什么算被引用”，改成引用 <a class="id-ref" href="#PRD-C">PRD-C</a>；Overview、目标一和 Out of Scope 的“自动删除”注明 <a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-H">PRD-H</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

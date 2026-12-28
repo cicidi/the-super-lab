@@ -126,7 +126,7 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/to-tickets/SKILL.md`，用 `git revert` 即可撤回；导入时的原样可从 commit 8730941 取回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -139,3 +139,4 @@ spec 写完直接拆工单：被否决，先过 spec-review 关口（ARD-C）。
 | — | 2026-12-25 | 回退一节：副本靠更新安装同步，不再是重跑 `install.sh`（walter-worker 的 install-and-uninstall） |
 | — | 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-H）。这是 agent 的选择，不是用户逐条定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

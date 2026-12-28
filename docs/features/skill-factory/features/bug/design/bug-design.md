@@ -292,7 +292,7 @@ Report 每次都要用户确认仓库。这样多一步问答，但不会提错�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/bug/SKILL.md`，用 `git revert` 即可撤回。
-Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即可撤回。已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即可撤回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -316,3 +316,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-F：issue 的文字从文件交给 `gh`；DSGN-G：块文本，并报告 walter-worker 记下的疑似纠正；Flow 和测试一节跟着改 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

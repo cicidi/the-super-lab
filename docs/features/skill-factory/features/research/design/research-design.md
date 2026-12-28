@@ -1172,7 +1172,7 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 
 合并之前的改动都在 `skills/research/SKILL.md`。合并还会删两个 skill 目录，改 bug、wayfinder 和 `tools/check_skills.py`；这些都能用 `git revert` 撤回。
 撤不回的有两样：`~/.claude/settings.json` 里改过的配置，和已经更新掉的已安装副本。前者要手工改回；后者要等撤回提交合并后，再更新一次安装。
-被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+被删的 find-my-unknown 完整版可从 commit 9e4fb21 取回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -1199,3 +1199,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-S：worktree 里用主检出的名字搜笔记；DSGN-L：小测验存在哪、怎么判分；两张图跟着改（ARD-AB）；测试一节去掉过时的一句 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

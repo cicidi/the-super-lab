@@ -690,7 +690,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BJ — 已有的重复改成引用
 
-**Status:** todo
+**Status:** in progress
 
 **目标：** `docs/features/` 里已有的重复，按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 `REF` 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，`import-skills/` 不改；spec 和 skill 之间的那一份照旧各写一遍。一组是一个 feature 的文档，每组一个 PR。
 

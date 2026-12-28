@@ -32,7 +32,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 整个 skill 只有 `import-skills/implement/` 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。
 触发词是 implement、build、implement tickets；`compatibility` 写的是 claude-code 和 opencode。
 正文的执行步骤全部委托给别的 skill：TDD 交给 `/auto-tdd`，审查先交给 `/matt-code-review`；分类规则交给 spec-organize 的两份参考文件。
-仓库版改过以后，要等合并进 master、再更新安装，装出去的副本才同步。
+仓库版改过以后，装出去的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 在 Claude Code 里它属于 `mattpocock-skills` 这个 plugin，和 the-super-lab 自己的 skill 不在一个 plugin 里（skill-factory 的 ARD-I，见[分篇](../../../design/skill-factory-design-namespace.md)）。
 
 ## Design
@@ -378,7 +378,7 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `import-skills/implement/SKILL.md`，用 `git revert` 即可撤回；原始导入版可从 commit 12c7dce 取回。
-已安装的副本要等改动合并进 master、再更新安装才同步。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -408,3 +408,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | DSGN-K：SKILL.md 也给出测试结果的原样写法（实跑时小模型写的结果都缺日期） |
 | 0.3.0 | 2026-12-27 | 新增 DSGN-L 和 Flow 的一段：给了工单引用时先读工单、报出标题（ARD-I） |
+| 0.3.1 | 2026-12-27 | Implementation Decisions 和回退两处：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

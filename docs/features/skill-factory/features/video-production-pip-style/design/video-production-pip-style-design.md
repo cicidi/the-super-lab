@@ -522,7 +522,7 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/video-production-pip-style/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -541,3 +541,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 0.2.0 | 2026-12-27 | DSGN-B 到 DSGN-G 和五张图：画面占比、背景、分镜按重新数过的样例改；PiP 步骤按官方手册改（ARD-I） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 更正三处过时的说法：skill 加入后改过；PiP 是圆形小窗、多数在左侧居中，不是角落小框；尺寸矛盾已由 ARD-H 解决、旧坐标已去掉，风险表照此改 |
+| 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

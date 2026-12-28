@@ -356,7 +356,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>本 skill 不改提交文档，分拣表在被忽略的目录里，用户不确认就什么都不发生。 spec-write 写入的改动是普通的 git 改动，可用 <code>git revert</code> 撤回。 删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>本 skill 不改提交文档，分拣表在被忽略的目录里，用户不确认就什么都不发生。 spec-write 写入的改动是普通的 git 改动，可用 <code>git revert</code> 撤回。 删 to-spec 是一个独立的提交，可以单独 revert 恢复；已安装的副本要更新安装才同步（skill-factory 的 <a href="../../../design/skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -437,6 +437,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-A">DSGN-A</a>、B、F 和 Flow：聊天里谁的话算条目，理由不能猜，分拣表要真的被 git 忽略，同一天第二张不盖旧的，扫描件的建议（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）；开头不再说 skill 还不存在</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
