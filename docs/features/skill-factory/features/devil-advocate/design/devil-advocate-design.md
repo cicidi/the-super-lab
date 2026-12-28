@@ -62,6 +62,7 @@ last_verified: 2026-12-26
 不能派子 agent 时，由主 agent 依次演三个角色，并在报告最上面写明「没有独立的 agent，可信度较低」。
 
 **DSGN-G 证据和保密（PRD-I）。** 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。
+离线开关打开时，三个角色只查文件和 git 历史，报告里写明没有上网查（skill-factory 的 [DSGN-BU](../../../design/skill-factory-design.md)）。
 
 **DSGN-H 记下谁反驳谁（PRD-J）。** 对象是文件，并且环境变量 `CLAUDE_CODE_SESSION_ID` 有值时，Step 1 最后跑一次 walter-worker 的命令 `ww session relate "$CLAUDE_CODE_SESSION_ID" --against-writer <文件的绝对路径>`。最后写这个文件的是哪个 session，由命令从数据库里查，agent 不猜；查不到，或者就是自己写的，它什么都不记。没有 `ww`、版本太旧或命令失败时直接往下走，不重试，也不告诉用户（[ARD-D](../decision-history/devil-advocate-decision-history.md#ard-d)）。三个角色是同一个 session 里的子 agent，不算 session，所以它们之间不记。
 
@@ -80,6 +81,8 @@ flowchart TD
   s1["Step 1：准备<br/>（图在「Step 1：准备」）"]
   ready{"有对象可以审吗？"}
   stop(["结束：交回「缺少对象」<br/>和找过哪些地方"])
+  off{"用户打开了离线开关吗？"}
+  local["告诉每个 agent：只查文件和<br/>git 历史；报告里写明没有上网查"]
   s2["Step 2：辩一轮<br/>（图在「Step 2：一轮辩论」）"]
   left{"还有暂缓的问题吗？"}
   five{"已经第五轮了吗？"}
@@ -89,7 +92,10 @@ flowchart TD
   start --> s1
   s1 --> ready
   ready -->|"否"| stop
-  ready -->|"是"| s2
+  ready -->|"是"| off
+  off -->|"是"| local
+  off -->|"否"| s2
+  local --> s2
   s2 --> left
   left -->|"否"| s4
   left -->|"是"| five
@@ -235,3 +241,4 @@ flowchart TD
 | 0.3.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.2 | 2026-12-27 | Solution 里的「最多五轮」注明出处 DSGN-C（SDD 的 ARD-EF） |
 | 0.3.3 | 2026-12-27 | Out of Scope 里的编号带上链接或锚点 |
+| 0.4.0 | 2026-12-27 | DSGN-G 和图：离线开关（skill-factory ARD-S） |

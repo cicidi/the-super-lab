@@ -37,7 +37,7 @@ skill 怎么引用也写在那里（Citing 一节）。`CONVENTIONS.md` 随 `the
 ## Design
 
 **DSGN-A create。** 先问名字（kebab-case，即小写加连字符，如 `fix-bug`）。
-再在本地、GitHub 和网上搜相似 skill，避免重复（PRD-B）。
+再在本地、GitHub 和网上搜相似 skill，避免重复（PRD-B）。离线开关打开时只在本地搜（skill-factory 的 [DSGN-BU](../../../design/skill-factory-design.md)）。
 然后先起草 spec：先加载 spec-write，照它的规则起草这个 skill 的需求、设计和决策三篇（skill-factory 的 PRD-Q），design 的 Flow 一节按 `CONVENTIONS.md` 写（PRD-J）。
 如果这个 skill 属于一个共用一套 spec 的 feature，就把它那一部分连同 Flow 起草进那套 spec 的 design。
 SKILL.md 照 spec、按 `CONVENTIONS.md` 起草，并用一行 `Spec:` 写明 spec 在哪。
@@ -142,7 +142,7 @@ flowchart TD
 flowchart TD
   start(["开始：create NAME"])
   c1[/"1. 问 skill 的名字<br/>（kebab-case，动词-对象）"/]
-  c2["2. 找类似的 skill<br/>（本地、GitHub、网上）"]
+  c2["2. 找类似的 skill<br/>（本地、GitHub、网上；<br/>离线开关打开时只查本地）"]
   c3["3. 读 CONVENTIONS.md<br/>（frontmatter、正文各节、引用）"]
   shared{"4. 这个 skill 属于一个<br/>共用一套 spec 的 feature 吗？"}
   c4a[["加载 spec-write，照它先起草 spec：<br/>prd、design 和 decision-history，<br/>design 的 Flow 一节按 CONVENTIONS.md 写；<br/>先不写文件"]]
@@ -476,3 +476,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.6.0 | 2026-12-27 | 订正 Testing Decisions：说法和出处、现在的实现对齐 |
 | 0.7.0 | 2026-12-27 | Implementation Decisions、DSGN-A、DSGN-B 和 create、edit 的图：起草和修改都守住 `CONVENTIONS.md` 的 Citing 一节（skill-factory 的 ARD-R） |
 | 0.8.0 | 2026-12-27 | DSGN-A、DSGN-B 和 create、edit 的图：先加载 spec-write；存好后登记，并检查整个仓库和 spec |
+| 0.9.0 | 2026-12-27 | create 第 2 步和图：离线开关打开时只在本地搜（skill-factory ARD-S） |

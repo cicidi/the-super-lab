@@ -34,6 +34,7 @@ last_verified: 2026-12-26
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
 | TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 | TST-AE | `CONVENTIONS.md` 会随 `the-super-lab` 包部署：它在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它，个人包写了会被查出来 | `python3 -m pytest -q tests/test_check_skills.py -k conventions` | 全部通过 | 通过 2026-12-27，3 个 |
+| TST-AF | 离线开关：`CONVENTIONS.md` 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节 | `python3 -m pytest -q tests/test_offline_setting.py` | 全部通过 | 通过 2026-12-27 |
 
 TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
@@ -181,6 +182,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-V | TST-S |
 | PRD-W | TST-A、TST-B、TST-AE；装好的副本：TST-I |
 | PRD-X | TST-Y |
+| PRD-Y | TST-AF |
 
 ## 旧编号
 
@@ -213,3 +215,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.4.2 | 2026-12-27 | 用 `skill-builder` 现在的名字 |
 | 0.5.0 | 2026-12-27 | 订正 能自动跑的：说法和出处、现在的实现对齐 |
 | 0.6.0 | 2026-12-27 | 加 TST-AE：`CONVENTIONS.md` 在 git 里、有 Citing 一节、路径找得到；脚本四也比 `CONVENTIONS.md`，TST-I 改回未跑；追溯表 PRD-W 一行；重跑 TST-B（ARD-R） |
+| 0.7.0 | 2026-12-27 | 加 TST-AF：离线开关（ARD-S） |

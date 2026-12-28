@@ -146,6 +146,10 @@ Pick the mode without asking: **Full Adversarial Review** when the target is a p
 
 Step 0 is the only way to ask. One table row at a time. Do not add a second menu that batches every finding into "quick scan or full review". If every finding is level 2 or below, say the doc passes, still write the report, and stop.
 
+### Web Search
+
+Both modes search the web. Before the first search, check whether the user keeps this machine offline (a line `offline:` in `CLAUDE.local.md` or `~/.claude/CLAUDE.md`): `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. Make no web call before you have the answer, not even in the same step. When the setting is on, skip the searches, look for evidence in the repository and its history, and say in the report's Summary that the web was not searched.
+
 ### Quick Scan
 
 1. Read the target document. Run the mechanical pass. Where the target leans on a rule, value or schedule of

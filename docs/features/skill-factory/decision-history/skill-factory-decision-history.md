@@ -20,6 +20,7 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-S | 2026-12-27 | 一行 `offline: true` 让 skill 不上网、不往外发；规则只写在 `CONVENTIONS.md`，五个 skill 引用 |
 | ARD-R | 2026-12-27 | `CONVENTIONS.md` 和 skill 一起部署；所有 skill 共用的规则只写在它里面，skill 引用它；skill 怎么引用，写在它的 Citing 一节 |
 | ARD-Q | 2026-12-27 | 必须赶在动手之前加载的 skill，描述里写上用户平时的说法，再写一句「先加载它」（agent 推荐） |
 | ARD-P | 2026-12-27 | 本机的 skill 由用户点名才收进 `personal-skills/`，不按调用次数自动收 |
@@ -181,6 +182,17 @@ last_verified: 2026-12-27
 ## Evidence Appendix
 
 <a id="ard-r"></a>
+
+### ARD-S
+
+**Depends on:** [ARD-R](#ard-r)
+
+**决策。** 加一个离线开关：`CLAUDE.local.md` 或 `~/.claude/CLAUDE.md` 里的一行 `offline: true`。打开后 skill 不上网搜，issue 写成本地文件，回复里写明跳过了什么。Claude Code 里再用一个 hook 拒绝 `WebSearch` 和 `WebFetch`。
+
+**原因。** 用户 2026-12-27 交来的问题清单（2026-12-23）里有一条：`research`、`devil-advocate`、`bug` 会往外发查询或内容，没有设置能关掉；在数据不许外发的机器上，只能整个不用。用户同意先做这一项（「2 ok」）。
+写法照 `tracker:` 一行，用户只需要记一种写法，不装 walter-worker 也能用。查的时候发现 `spec-review` 和 `skill-builder` 也会自己上网搜，一起管（agent 定）。
+
+**否决的方案。** 环境变量：换一个终端就没了，在文件里也看不见。每个 skill 各写一遍规则：违反 ARD-R。只写规则、不加 hook：2026-12-27 实测，请求里明写「上网查」时，`research` 把查开关和上网搜放在同一步里发出去；改过措辞以后，三次里仍有一次先搜了。
 
 ### ARD-R
 
@@ -1813,3 +1825,4 @@ Date: 2026-09-25
 | 0.6.0 | 2026-12-27 | ARD-Q 加一段后来的修改：又改了八个描述，先概括再举例 |
 | 0.7.0 | 2026-12-27 | 新增 ARD-R：`CONVENTIONS.md` 和 skill 一起部署，skill 怎么引用写在它的 Citing 一节（用户 2026-12-27）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.7.1 | 2026-12-27 | ARD-Q：`auto-tdd` 和 `bug` 用全新说法复测，描述再改一次 |
+| 0.8.0 | 2026-12-27 | 新增 ARD-S：离线开关。新写的一条超过一次改动的上限，按新条目整段写 |

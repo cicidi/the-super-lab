@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: must
-corpus_sha: de033f221b1078f4
+corpus_sha: 32dc2b5a1fca6542
 items:
 - id: MUST-B
   verdict: pass
@@ -11,8 +11,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'skills/spec-organize/SPEC-STANDARD.md Path & filename: committed types,
-    entry and part names, and ARD-G/ARD-BQ split rules match the design.'
+  evidence: document-standard-design.md:113; SPEC-STANDARD.md Path & filename states
+    six types split with entry file linking parts (ARD-BQ)
   confidence: 0.85
 - id: MUST-D
   verdict: pass
@@ -23,8 +23,8 @@ items:
   - pass
   - pass
   evidence: 'SPEC-STANDARD.md Path & filename: entry file must exist and link to each
-    part (ARD-BQ); skills/spec-organize/checks sections enforce entry-only links.'
-  confidence: 0.85
+    part (ARD-BQ); document-standard-design.md:135'
+  confidence: 0.8
 - id: MUST-F
   verdict: pass
   votes:
@@ -33,10 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md DSGN-C states translation copies are local
-    only with a source banner; tests/checks/no_commit.py and translation_banner.py
-    back it.
-  confidence: 0.7
+  evidence: document-standard-design.md:161; checks/translation_banner.py checks source
+    banner; checks/no_commit.py flags tracked copies
+  confidence: 0.88
 - id: MUST-BD
   verdict: pass
   votes:
@@ -45,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md INDEX/book: rebuild before commit so committed book
-    and INDEX match markdown; spec-write step 15 repeats it.'
-  confidence: 0.8
+  evidence: document-standard-design.md:192 and DSGN-D; SPEC-STANDARD.md INDEX/book
+    section requires regeneration before commit; checks/index_book.py and book.py
+  confidence: 0.72
 - id: MUST-CC
   verdict: pass
   votes:
@@ -56,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md impl-plan tasks: Depends on/Blocks lines, two-way edges,
-    Verify line, mock rule; spec-write quick table repeats it.'
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md impl-plan tasks section; checks/impl_tasks.py enforces
+    Depends on, Blocks, Verify and two-way edges
+  confidence: 0.88
 - id: MUST-CL
   verdict: pass
   votes:
@@ -67,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD.md 'Finished items stay (MUST, ARD-EH)' and spec-review
-    Step 0/Flow reflect the rule; spec-write by-type section covers it.
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md 'Finished items stay'; spec-write and spec-review SKILL.md
+    cite it; TST-BN in test_tst_bn_finished_items.py
+  confidence: 0.82
 - id: MUST-N
   verdict: pass
   votes:
@@ -78,8 +77,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Readability (MUST): complete sentences, terms explained
-    at first use, glossary; spec-review Readability check at severity 3.'
+  evidence: document-standard-design.md:274 Readability; spec-write SKILL.md step
+    13 readability pass; TST-V in test-plan
   confidence: 0.85
 - id: MUST-CF
   verdict: pass
@@ -89,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Keywords (MUST, ARD-EA): English or Chinese keywords
-    accepted; only Blocking header fixed in English.'
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Keywords table; checks/open_questions.py requires English
+    Blocking header; spec-write step 7
+  confidence: 0.88
 - id: MUST-CI
   verdict: pass
   votes:
@@ -100,9 +99,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Concise (MUST): state a fact once, cite it, keep finished
-    items; spec-review Concise rule at severity 3.'
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Concise section; spec-write step 13 concise pass; spec-review
+    SKILL.md DSGN-F concise rule
+  confidence: 0.8
 - id: MUST-CJ
   verdict: pass
   votes:
@@ -111,9 +110,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD.md Citing instead of repeating (MUST) with REF ids, no spec-to-skill
-    links; spec-write step 4 and refs check reflect it.
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Citing instead of repeating; checks/refs.py enforces
+    REF ids and link form; spec-write step 4
+  confidence: 0.88
 - id: MUST-BA
   verdict: pass
   votes:
@@ -122,9 +121,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Figures (MUST, ARD-CA): no fact absent from prose, L1
-    not only in figure; spec-review reports severity 3.'
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Figures section; checks/figures.py enforces naming and
+    no script; spec-review reports figure mismatch at severity 3
+  confidence: 0.8
 - id: MUST-Q
   verdict: pass
   votes:
@@ -133,9 +132,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md IDs (MUST): ids immutable and never reused; document-standard
-    DSGN-F states the same.'
-  confidence: 0.85
+  evidence: document-standard-design.md:355 IDs never change; SPEC-STANDARD.md IDs
+    section says immutable and never reused; no mechanical check for changes
+  confidence: 0.7
 - id: MUST-R
   verdict: pass
   votes:
@@ -144,9 +143,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md IDs: keep old-to-new table on renumbering and old anchor
-    above renamed heading (ARD-AP).'
-  confidence: 0.85
+  evidence: document-standard-design.md:357; SPEC-STANDARD.md IDs requires old-to-new
+    table and old anchor kept above renamed heading
+  confidence: 0.75
 - id: MUST-CK
   verdict: pass
   votes:
@@ -155,9 +154,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md IDs: unique per feature and doc type; cross-feature
-    as feature/id; REF exception stated.'
-  confidence: 0.85
+  evidence: 'SPEC-STANDARD.md IDs: unique within one feature and doc type; checks/collision.py
+    and refs.py handle cross-feature citation'
+  confidence: 0.8
 - id: MUST-U
   verdict: pass
   votes:
@@ -166,8 +165,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Edits to existing prose (MUST): current rule only, strikethrough
-    only in decision-history, typo edited in place.'
+  evidence: 'SPEC-STANDARD.md Edits to existing prose: strikethrough only in decision-history;
+    spec-write SKILL.md applies it'
   confidence: 0.85
 - id: MUST-V
   verdict: pass
@@ -177,9 +176,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Decision history: each ARD has an Evidence Appendix
-    entry with reason and rejected options.'
-  confidence: 0.85
+  evidence: document-standard-design.md:437; checks/decision_log.py reports ARD rows
+    lacking Evidence Appendix entry
+  confidence: 0.88
 - id: MUST-CH
   verdict: pass
   votes:
@@ -188,9 +187,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD.md Decision history 'Challenge (MUST, ARD-EC)'; spec-review
-    SKILL.md Severity Gate reports challenge at level 3.
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Challenge section; spec-review SKILL.md severity gate
+    covers challenge at level 3; decision_deps records Challenged line
+  confidence: 0.8
 - id: MUST-X
   verdict: pass
   votes:
@@ -199,9 +198,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD.md IDs and Change Log; spec-organize SKILL.md Quality Gates
-    require contract, immutable IDs, no reuse.
-  confidence: 0.8
+  evidence: document-standard-design.md:517 DSGN-M lists contract MUSTs; enforced
+    by checks run from run_spec_checks.py
+  confidence: 0.6
 - id: MUST-Y
   verdict: pass
   votes:
@@ -210,9 +209,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-organize SKILL.md Conflicts and Mode D: detect, report, ask; SPEC-STANDARD.md
-    Conflicts (MUST) forbids silent resolution.'
-  confidence: 0.85
+  evidence: 'SPEC-STANDARD.md Conflicts: detect, report, ask; spec-organize SKILL.md
+    Mode D reports without silent resolution'
+  confidence: 0.8
 - id: MUST-Z
   verdict: pass
   votes:
@@ -221,9 +220,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-organize SKILL.md Anti-Patterns and Size: never delete L1 to meet
-    cap; SPEC-STANDARD Size states it.'
-  confidence: 0.85
+  evidence: document-standard-design.md:519 and DSGN-I; SPEC-STANDARD.md states never
+    delete L1; spec-organize Anti-Patterns forbid it
+  confidence: 0.8
 - id: MUST-AA
   verdict: pass
   votes:
@@ -232,9 +231,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Name collisions, merging: merging keeps every decision;
-    spec-organize Mode C keeps superseded decisions.'
-  confidence: 0.85
+  evidence: 'spec-organize SKILL.md Mode C: every decision preserved in Evidence Appendix,
+    nothing dropped on consolidation'
+  confidence: 0.8
 - id: MUST-AF
   verdict: pass
   votes:
@@ -243,9 +242,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Edits to existing prose (MUST): body edits follow the
-    current-rule and ARD-link rule.'
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Edits to existing prose; document-standard-design.md:367
+    DSGN-F rule; spec-write SKILL.md applies it
+  confidence: 0.8
 - id: MUST-AG
   verdict: pass
   votes:
@@ -254,9 +253,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Sub-problem ownership and Citing: UNKNOWN written when
-    no evidence; spec-write step 10 repeats it.'
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Chapter 3 evidence and UNKNOWN; spec-write step 10 writes
+    UNKNOWN when not found; pipeline-design PIPE-L
+  confidence: 0.8
 - id: MUST-BJ
   verdict: pass
   votes:
@@ -265,9 +264,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD.md Required sections, impl-plan, IDs, Readability and Citing
-    collectively restate the DSGN-E MUST items named here.
-  confidence: 0.75
+  evidence: document-standard-design.md:527 lists DSGN-E MUST items; checks cover
+    impl deps, done line, single QUES tracker, and readability via TST-V
+  confidence: 0.7
 - id: MUST-AI
   verdict: pass
   votes:
@@ -276,9 +275,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard DSGN-C/F/J state translation copies local, ID table
-    with anchor, and every ARD has an appendix; SPEC-STANDARD mirrors ARD entries.
-  confidence: 0.75
+  evidence: document-standard-design.md:528; no_commit.py for translation copies;
+    translation_banner.py; decision_log.py for ARD explanations
+  confidence: 0.8
 - id: MUST-BB
   verdict: pass
   votes:
@@ -287,9 +286,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Figures (MUST): figure must not contradict or add to
-    prose; spec-review checks it.'
-  confidence: 0.8
+  evidence: document-standard-design.md:529; SPEC-STANDARD.md Figures forbids facts
+    absent from prose; spec-review severity 3 for mismatch
+  confidence: 0.75
 - id: MUST-BE
   verdict: pass
   votes:
@@ -298,9 +297,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-A-D: ask about spec-review, Spec-Review: skipped
-    by user line; spec-write step 14 and wayfinder SKILL.md repeat it.'
-  confidence: 0.85
+  evidence: pipeline-design.md:62 PIPE-A-D; tools/check_commit_gates.py review gate;
+    spec-write step 14 and wayfinder ask before commit
+  confidence: 0.88
 - id: MUST-AJ
   verdict: pass
   votes:
@@ -309,9 +308,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-write SKILL.md step 10 and SPEC-STANDARD sub-problem ownership:
-    owner tags and proactive blind-spot rows.'
-  confidence: 0.85
+  evidence: pipeline-design.md:95 step 7 labels sub-problems; spec-write step 10 requires
+    owner labels and blind-spot rows
+  confidence: 0.8
 - id: MUST-BS
   verdict: pass
   votes:
@@ -320,9 +319,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-E-A and wayfinder SKILL.md: blocking QUES must
-    be resolved before Downstream; spec-ticket gate reads Blocking.'
-  confidence: 0.85
+  evidence: pipeline-design.md:101 PIPE-E-A; wayfinder SKILL.md blocking QUES gate;
+    spec-ticket gate reads Open Questions table
+  confidence: 0.8
 - id: MUST-BG
   verdict: pass
   votes:
@@ -331,9 +330,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design.md PIPE-E-B and wayfinder SKILL.md: five PRD items, not
-    apply not blank, checked before Downstream.'
-  confidence: 0.85
+  evidence: pipeline-design.md:102 PIPE-E-B five items; wayfinder SKILL.md checks
+    PRD five items before Downstream; spec-write Resources step
+  confidence: 0.8
 - id: MUST-AK
   verdict: pass
   votes:
@@ -342,9 +341,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Sub-problem ownership (MUST): design with sub-problems
-    carries ownership table; pure standard may state not apply.'
-  confidence: 0.85
+  evidence: pipeline-design.md:171; spec-write step 10 requires 子问题归属 table or not-applies
+    note; checked only by spec-review, no mechanical check
+  confidence: 0.7
 - id: MUST-AL
   verdict: pass
   votes:
@@ -353,9 +352,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Sub-problem ownership: owner is one of AI 查, 人决定, AI
-    查完人决定; blind spots must be added.'
-  confidence: 0.85
+  evidence: pipeline-design.md:177; spec-write step 10 restricts owner to three values
+    and requires blind-spot rows
+  confidence: 0.8
 - id: MUST-BX
   verdict: pass
   votes:
@@ -364,9 +363,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-STANDARD.md Sub-problem ownership: evidence traceable, UNKNOWN when
-    not found, same question may say user has not given it.'
-  confidence: 0.85
+  evidence: pipeline-design.md:178; spec-write step 10 basis and UNKNOWN rule; Open
+    Questions cell and basis cell separation stated
+  confidence: 0.8
 - id: MUST-AN
   verdict: pass
   votes:
@@ -375,9 +374,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md DSGN-C requires both skill and CLAUDE-layer
-    entries; impl-plan IMPL-R records the sync.
-  confidence: 0.8
+  evidence: spec-driven-development-design.md:140 requires skill and CLAUDE layer
+    entries in plan; DSGN-C in document-standard lists both channels; impl-plan IMPL-R
+  confidence: 0.6
 - id: MUST-BI
   verdict: pass
   votes:
@@ -386,9 +385,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md: html-skip may wrap L4 but not L1 or struck sentence;
-    reader design DSGN-N-A states the same.'
-  confidence: 0.85
+  evidence: document-standard-design-spec-reader-html.md:49; SPEC-HTML-STANDARD.md
+    says html-skip may wrap L4 not L1
+  confidence: 0.8
 - id: MUST-AO
   verdict: pass
   votes:
@@ -397,9 +396,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Fidelity: L1 full, MUST NOT drop DSGN bodies or
-    use summary-only tabs; reader design DSGN-N-B.'
-  confidence: 0.85
+  evidence: reader-html design DSGN-N-B; SPEC-HTML-STANDARD.md Fidelity section requires
+    L1 full and no over-trimming
+  confidence: 0.75
 - id: MUST-AP
   verdict: pass
   votes:
@@ -409,8 +408,8 @@ items:
   - pass
   - pass
   evidence: 'SPEC-HTML-STANDARD.md Fidelity: every ID visible in HTML as written in
-    md.'
-  confidence: 0.85
+    md'
+  confidence: 0.8
 - id: MUST-AQ
   verdict: pass
   votes:
@@ -419,9 +418,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Fidelity MUST NOT: header-only or executive summary
-    dropping DSGN sections.'
-  confidence: 0.85
+  evidence: 'SPEC-HTML-STANDARD.md MUST NOT: executive-summary-only tabs, dropping
+    DSGN section bodies'
+  confidence: 0.8
 - id: MUST-AR
   verdict: pass
   votes:
@@ -430,8 +429,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Fidelity: L3/L4 may point to canonical md; no page
-    replaced by a pointer.'
+  evidence: SPEC-HTML-STANDARD.md MUST NOT list; reader-html design DSGN-N-B forbids
+    replacing a whole page with 见原文
   confidence: 0.75
 - id: MUST-AS
   verdict: pass
@@ -441,9 +440,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Fidelity MUST NOT: raw md in pre or markdown preview
-    as main UI.'
-  confidence: 0.85
+  evidence: 'SPEC-HTML-STANDARD.md MUST NOT: fetch and raw md in pre as main UI; reader-html
+    design DSGN-N-B'
+  confidence: 0.8
 - id: MUST-AT
   verdict: pass
   votes:
@@ -453,8 +452,8 @@ items:
   - pass
   - pass
   evidence: 'SPEC-HTML-STANDARD.md Structure: page header states reading assembly,
-    edit .md first, parent slug.'
-  confidence: 0.85
+    edit .md first, parent slug'
+  confidence: 0.8
 - id: MUST-AU
   verdict: pass
   votes:
@@ -464,8 +463,8 @@ items:
   - pass
   - pass
   evidence: 'SPEC-HTML-STANDARD.md Structure: per tab footer Canonical path, all parts
-    listed if split.'
-  confidence: 0.85
+    listed if split'
+  confidence: 0.8
 - id: MUST-AV
   verdict: pass
   votes:
@@ -474,9 +473,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Visual: body text and committed SVG open offline;
-    fonts and Mermaid may load from network.'
-  confidence: 0.85
+  evidence: 'SPEC-HTML-STANDARD.md Visual: body and committed SVG open offline; fonts
+    and Mermaid may load from network'
+  confidence: 0.8
 - id: MUST-AW
   verdict: pass
   votes:
@@ -485,8 +484,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Visual: no secrets and no raw eval text in page.'
-  confidence: 0.85
+  evidence: 'SPEC-HTML-STANDARD.md Visual: no secrets and no raw eval text in the
+    page'
+  confidence: 0.8
 - id: MUST-AX
   verdict: pass
   votes:
@@ -495,8 +495,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Visual: no runtime .md fetch for main content.'
-  confidence: 0.85
+  evidence: 'SPEC-HTML-STANDARD.md Visual: no runtime .md fetch for main content'
+  confidence: 0.8
 - id: MUST-AY
   verdict: pass
   votes:
@@ -505,9 +505,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'skills/spec-review/SKILL.md Severity: reader fails when section, subsection
-    and clause share one size; SPEC-HTML-STANDARD visual rules.'
-  confidence: 0.7
+  evidence: document-standard-design-spec-reader-html.md DSGN-N-D states the no-numbering
+    MUST; not repeated in SPEC-HTML-STANDARD.md
+  confidence: 0.55
 - id: MUST-BC
   verdict: pass
   votes:
@@ -516,9 +516,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Workflow: spec-write rebuilds before any commit
-    that changes markdown; ARD-CF referenced.'
-  confidence: 0.85
+  evidence: SPEC-HTML-STANDARD.md Build version and Workflow; spec-write SKILL.md
+    step 15 rebuild before commit (ARD-CF)
+  confidence: 0.8
 - id: MUST-BO
   verdict: pass
   votes:
@@ -528,7 +528,7 @@ items:
   - pass
   - pass
   evidence: 'SPEC-HTML-STANDARD.md Build version: spec-to-demo and Artifact pages
-    bump version on each generation or republish.'
+    raise version by 1 on each generation'
   confidence: 0.8
 - id: MUST-AZ
   verdict: pass
@@ -538,9 +538,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD.md Diagrams: converter must not drop L1 labels; reader
-    design DSGN-N-G states the same.'
-  confidence: 0.75
+  evidence: reader-html design DSGN-N-G permits mechanical conversion rule and requires
+    DSGN-N-B fidelity
+  confidence: 0.6
 - id: MUST-BP
   verdict: pass
   votes:
@@ -549,8 +549,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design-tracker.md PIPE-H-B: every issue carries feature:<f>
-    label and project:<repo>; spec-ticket SKILL.md Ticket content repeats it.'
+  evidence: pipeline-design-tracker.md:52 feature label rule; spec-ticket SKILL.md
+    adds feature:<f> to every issue; TST-AF checks
   confidence: 0.85
 - id: MUST-BQ
   verdict: pass
@@ -560,6 +560,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design-tracker.md PIPE-H-G: Tracker: local:<path> must point
-    at existing repo or ~/.ww/tracker file; check_commit_gates.py enforces it.'
-  confidence: 0.85
+  evidence: pipeline-design-tracker.md:122; tools/check_commit_gates.py check_tracker
+    validates local path exists; TST-AE in test-plan
+  confidence: 0.88

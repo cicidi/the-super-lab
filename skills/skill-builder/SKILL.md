@@ -77,7 +77,8 @@ List current skills and ask what the user wants to do.
 ### create workflow
 
 1. Ask for the skill name (kebab-case, `{verb}-{object}` format)
-2. Search for existing similar skills (locally, GitHub, web) — avoid duplicates
+2. Search for existing similar skills (locally, GitHub, web) — avoid duplicates.
+   When the user keeps the machine offline (CONVENTIONS.md, Offline), search only locally and say so
 3. Read CONVENTIONS.md for the frontmatter, body structure and citing rules
 4. Draft the spec first. Load the `spec-write` skill and follow it; a spec
    copied from the look of its neighbours lacks required sections. A prd, a design and a

@@ -57,6 +57,10 @@ Written by other people and kept apart from our own for their copyright. Each fo
 | [youtube-research-pipeline](personal-skills/youtube-research-pipeline/) | Turn any topic into a complete YouTube video package with research and interactive HTML |
 | [youtube-summarize](personal-skills/youtube-summarize/) | Download, transcribe, and summarize YouTube videos |
 
+## Offline
+
+On a machine whose data may not leave, write the line `offline: true` into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project. `research`, `devil-advocate`, `spec-review` and `skill-builder` then do not search the web, `bug` writes the report to a local file instead of filing an issue, and each says what it skipped. In Claude Code a hook also refuses the web search and web page tools in the whole session. What the setting does not cover is in [CONVENTIONS.md](CONVENTIONS.md#offline).
+
 ## Workflow
 
 Skills are created and edited in this source code repo, then deployed to IDE configs:

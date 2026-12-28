@@ -141,6 +141,13 @@
 <td>全部通过</td>
 <td>通过 2026-12-27，3 个</td>
 </tr>
+<tr>
+<td id="TST-AF"><a id="tst-af"></a><a class="id-ref" href="#TST-AF">TST-AF</a></td>
+<td>离线开关：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节</td>
+<td><code>python3 -m pytest -q tests/test_offline_setting.py</code></td>
+<td>全部通过</td>
+<td>通过 2026-12-27</td>
+</tr>
 </tbody></table></div>
 <p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
@@ -428,6 +435,10 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a></td>
 <td><a class="id-ref" href="#TST-Y">TST-Y</a></td>
 </tr>
+<tr>
+<td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a></td>
+<td><a class="id-ref" href="#TST-AF">TST-AF</a></td>
+</tr>
 </tbody></table></div>
 <h3 id="旧编号">旧编号</h3>
 <p>2026-08-02 合并用的 77 个测试（T1.1 到 T5.2）和第一版的场景编号（SC、SE、SI、DA、WR、MT、CR、NC、QG、CI 开头）已经不用，旧文在 <code>git show 58d6a97:docs/features/skill-factory/test-plan/skill-factory-test-plan.md</code>。 别的文档提到 T3.4.1、T3.5.2、T3.5.3 时，指的是那一版里讲 bug 和 research 分支的用例；现在分别由 <a href="../features/research/test-plan/research-test-plan.html">research 的 test-plan</a> 覆盖。</p>
@@ -546,6 +557,11 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#TST-AE">TST-AE</a>：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 在 git 里、有 Citing 一节、路径找得到；脚本四也比 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，<a class="id-ref" href="#TST-I">TST-I</a> 改回未跑；追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 一行；重跑 <a class="id-ref" href="#TST-B">TST-B</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#TST-AF">TST-AF</a>：离线开关（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
