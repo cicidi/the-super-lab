@@ -1,16 +1,15 @@
 ---
 name: research
 description: |
-  research, look up, find out, investigate, debug, a failing test, "this test
-  failed", 测试挂了, 报错, why is this failing, root cause, grill me, interview
-  me, stress-test a plan, compare approaches, which option, design doc,
-  brainstorm, quiz me. Load this BEFORE looking into any failing test, error
-  or production problem, even when the fix looks like one line. The one entry
-  for finding things out: it picks the method itself. Also use when the user
-  is unsure how to start or asks "what am I missing", wants a plan
-  stress-tested, has to choose between approaches or wants a design document,
-  needs a fact from the docs, the code, past sessions or the web, or asks to
-  be quizzed.
+  Load this FIRST, before you open a file or run a command, whenever something
+  has to be found out: a failing test, an error, a customer complaint or a
+  production problem ("why", "find out why", 测试挂了, 报错, root cause,
+  investigate, debug), or a fact from the docs, the code, past sessions or the
+  web ("look up", "how many", "how does it work", "find out"), also when the
+  answer looks easy. It says what may be changed and how the answer is proven.
+  The one entry for research: it picks the method itself. Also for grill me,
+  interview me, stress-test a plan, "what am I missing", brainstorm, compare
+  approaches, which option, design doc, quiz me.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
