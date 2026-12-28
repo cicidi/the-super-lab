@@ -1,12 +1,13 @@
 ---
 name: auto-tdd
 description: |
-  Use when the tests are to come before the code: "TDD", "test-first", "write
-  the tests first", "red-green-refactor", 先写测试, 测试驱动. For a new feature
-  and for a bug fix. Load it first, before you open a file or run a command,
-  also when the change looks small. It sets the order: agree on what is
-  tested, one failing test, just enough code. Two modes: basic
-  red-green-refactor and a full multi-agent loop that corrects itself.
+  Use when a test has to exist before the code does, whatever words the user
+  has for it: "TDD", "test-first", "write the tests first", "no code until a
+  test fails", "red before green", 先写测试, 测试驱动. For a new feature and for
+  a bug fix. Load it first, before you open a file or run a command, also when
+  the change looks small. It sets the order: agree on what is tested, one
+  failing test, just enough code. Two modes: basic red-green-refactor and a
+  full multi-agent loop that corrects itself.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

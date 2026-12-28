@@ -79,7 +79,8 @@ List current skills and ask what the user wants to do.
 1. Ask for the skill name (kebab-case, `{verb}-{object}` format)
 2. Search for existing similar skills (locally, GitHub, web) — avoid duplicates
 3. Read CONVENTIONS.md for the frontmatter, body structure and citing rules
-4. Draft the spec first, by the rules of spec-write: a prd, a design and a
+4. Draft the spec first. Load the `spec-write` skill and follow it; a spec
+   copied from the look of its neighbours lacks required sections. A prd, a design and a
    decision-history for `docs/features/skill-factory/features/<name>/`, with
    the design's `Flow` section as CONVENTIONS.md, Spec says. A
    skill that belongs to a feature with one shared spec gets its part, `Flow`
@@ -92,8 +93,11 @@ List current skills and ask what the user wants to do.
 6. Present the spec and the SKILL.md draft for review
 7. On approval: save the spec, then `skills/<name>/SKILL.md`. Not approved:
    save neither
-8. Run `python3 tools/check_skills.py skills/<name>`; fix every finding
-   before reporting done
+8. Add a row for the skill to its table in `README.md`, and a line for each new
+   spec document to `docs/INDEX.md`
+9. Run `python3 tools/check_skills.py` and `python3 tools/run_spec_checks.py`,
+   both without a path: only the whole repository shows a missing row or section.
+   Fix every finding of this skill before reporting done
 
 ### edit workflow
 
@@ -101,7 +105,7 @@ List current skills and ask what the user wants to do.
    line: look for the spec under `docs/features/`. No spec there: draft one
    first, as in step 4 of the create workflow
 2. Ask what to change (frontmatter fields, process steps, quality gates, triggers)
-3. Draft the change to the spec first, by the rules of spec-write: the design,
+3. Draft the change to the spec first, with the `spec-write` skill loaded: the design,
    and its `Flow` section when a step, a condition or a branch changes. A change of wording that changes no
    behavior needs no spec change
 4. Draft the same change to SKILL.md, and add the `Spec:` line when it is
@@ -110,8 +114,8 @@ List current skills and ask what the user wants to do.
    cited (CONVENTIONS.md, Citing)
 5. Show the diff of the spec and of SKILL.md, and confirm before saving
    either. Not confirmed: save neither
-6. After saving, run `python3 tools/check_skills.py <skill dir>`; fix every
-   finding before reporting done. Say in the report what changed in the spec
+6. After saving, run the two checks of step 9 of the create workflow; fix every
+   finding of this skill before reporting done. Say in the report what changed in the spec
 
 ### import workflow
 
