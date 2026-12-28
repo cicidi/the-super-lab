@@ -17,8 +17,9 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | Skill | Description |
 |-------|-------------|
 | [auto-tdd](skills/auto-tdd/) | Test-driven development with multi-agent TDD loop — red-green-refactor or full continuous loop |
-| [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
+| [bug](skills/bug/) | Record your corrections of the agent and turn repeated ones into rules. Finding a root cause is in `research`, filing an issue in `github-issue-reporter` |
 | [devil-advocate](skills/devil-advocate/) | Have a conclusion, plan or document argued by three agents (con, pro, judge) before acting on it |
+| [github-issue-reporter](skills/github-issue-reporter/) | Turn a dictated bug or idea into a GitHub issue: look for duplicates, talk it through with `wayfinder`, draft the requirements and the implementation, file it after your yes. Never opens a pull request |
 | [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
 | [skill-builder](skills/skill-builder/) | Skill lifecycle — create, edit, import, update, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
@@ -59,7 +60,7 @@ Written by other people and kept apart from our own for their copyright. Each fo
 
 ## Offline
 
-On a machine whose data may not leave, write the line `offline: true` into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project. `research`, `devil-advocate`, `spec-review` and `skill-builder` then do not search the web, `bug` writes the report to a local file instead of filing an issue, and each says what it skipped. In Claude Code a hook also refuses the web search and web page tools in the whole session. What the setting does not cover is in [CONVENTIONS.md](CONVENTIONS.md#offline).
+On a machine whose data may not leave, write the line `offline: true` into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project. `research`, `devil-advocate`, `spec-review` and `skill-builder` then do not search the web, `github-issue-reporter` writes the issue to a local file instead of filing an issue, and each says what it skipped. In Claude Code a hook also refuses the web search and web page tools in the whole session. What the setting does not cover is in [CONVENTIONS.md](CONVENTIONS.md#offline).
 
 ## Workflow
 

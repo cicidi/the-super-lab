@@ -146,7 +146,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 **DSGN-BU 离线开关（PRD-Y、[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。**
 开关是一行 `offline: true`，写在项目的 `CLAUDE.local.md`，或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
-规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`bug` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
+规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`github-issue-reporter` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
 在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
 
 ## Testing Decisions
@@ -268,3 +268,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.6.0 | 2026-12-27 | PRD-W 一行：`CONVENTIONS.md` 随包部署，加 DSGN-AA 和 TST-AE（ARD-R） |
 | 0.7.0 | 2026-12-27 | PRD-W 一行：skill 不靠 spec 也完整，加 TST-AF（ARD-S） |
 | 0.8.0 | 2026-12-27 | 加 DSGN-BU：离线开关（PRD-Y、ARD-T） |
+| 0.8.1 | 2026-12-28 | 离线时写本地文件的 skill 由 bug 改成 github-issue-reporter |

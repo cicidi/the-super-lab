@@ -65,7 +65,7 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/research/desig
 - For the interview method only: the requirements are already fully specified,
   or the user says they have already planned thoroughly
 - Planning work too large for one session: use `wayfinder`
-- Filing an issue, or recording a correction as a rule: use `/bug` (Report, Heal)
+- Filing an issue: use `github-issue-reporter`. Recording a correction as a rule: use `/bug`
 
 ## Process
 

@@ -698,7 +698,7 @@ flowchart TD
   noCh["先不改代码，本地也不改；修法作为建议<br/>写进报告。用户看过根因并同意后，<br/>只改本地，要求时才提交；线上什么都不碰"]
   may["确认了根因的，可以在本地修<br/>（第 3 步之后、第 4 步之前）；<br/>仍然要出报告"]
   issue{"Deep investigation 不会自己提 issue：<br/>用户要求提吗？"}
-  bug[["用 bug skill 的 Report 分支；线上的 ID、<br/>日志和客户数据不写进去，<br/>除非用户说要写"]]
+  bug[["用 github-issue-reporter；线上的 ID、<br/>日志和客户数据不写进去，<br/>除非用户说要写"]]
   s4(["转到：Debug：The report（4. Report）"])
   start --> n1
   n1 --> tw
@@ -1211,3 +1211,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.4.0 | 2026-12-27 | 订正 分流：信息不够、Drawbacks：说法和出处、现在的实现对齐 |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.6.0 | 2026-12-27 | DSGN-S 和图：离线开关（skill-factory ARD-T） |
+| 0.6.1 | 2026-12-28 | Flow：提 issue 改用 github-issue-reporter |

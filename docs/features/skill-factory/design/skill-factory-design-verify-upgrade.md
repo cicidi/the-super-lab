@@ -111,7 +111,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 | `spec-site.yml` | 推送到 master 时 | 把文档构建成网站并检查，不部署 |
 
 SDD 的 skill 和仓库工具有测试：`skills/` 下的 `spec-organize`、`spec-review`、`spec-ingest`、`spec-ticket` 各有 `tests/`，根目录的 `tests/` 查 `check_skills.py`、CI 工作流、评分工具和网站，也查 `CONVENTIONS.md` 在 git 里、没有被忽略（test-plan 的 [TST-AE](../test-plan/skill-factory-test-plan.md)）。
-根目录的 `tests/` 还测另外七个 skill 的脚本或 `SKILL.md` 里的命令：bug、wayfinder、import-media、pic-to-txt、luma-event-scout、tmux-status-bar、youtube-research-pipeline。agent 照不照 `SKILL.md` 做，这些测试不查。
+根目录的 `tests/` 还测另外八个 skill 的脚本或 `SKILL.md` 里的命令：bug、github-issue-reporter、wayfinder、import-media、pic-to-txt、luma-event-scout、tmux-status-bar、youtube-research-pipeline。agent 照不照 `SKILL.md` 做，这些测试不查。
 结论是：其余 skill 有格式检查，没有行为测试。
 
 **DSGN-Y 行为评测也只覆盖 SDD。**
@@ -220,3 +220,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.3.0 | 2026-12-27 | DSGN-AA：`CONVENTIONS.md` 随 `the-super-lab` 包部署；DSGN-X：有测试查它在 git 里（ARD-R） |
 | 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.5.0 | 2026-12-28 | DSGN-W：也查从 `skills/` 指进别的包的路径 |
+| 0.5.1 | 2026-12-28 | 有命令测试的 skill 加 github-issue-reporter |

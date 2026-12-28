@@ -18,6 +18,7 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-P | 2026-12-28 | Report 分支搬到新的 skill github-issue-reporter；本 skill 只留 Heal，不再先问选哪个分支 |
 | ARD-O | 2026-12-12 | Hunt 并进 research，成为查 bug 的方法；本 skill 只留 Report 和 Heal |
 | ARD-N | 2026-11-24 | 改正失效引用：doc-review 改为 spec-review；self-analyze 改为 Heal 的 Analyze Patterns |
 | ARD-M | 2026-11-24 | Heal 先检查 hook 是否存在、是否已注册；没注册就告诉用户，不替用户注册 |
@@ -35,6 +36,18 @@ opencode 会话按会话 id 前缀引用，数据在本机 opencode.db。
 | ~~ARD-J~~ | ~~2026-06-11~~ | ~~self-analyze 和 self-healing-trace 迁到 personal 目录~~ 已被 [ARD-I](#ard-i) 取代 |
 
 ## Evidence Appendix
+
+<a id="ard-p"></a>
+
+### ARD-P — Report 分支搬到新的 skill github-issue-reporter；本 skill 只留 Heal，不再先问选哪个分支
+
+**Changes.** ARD-O, this sentence: “本 skill 只留 Report 和 Heal”。现在只留 Heal。
+
+**Reason.** 用户要一个只讨论和提 issue 的 skill，由另一个任务去实现（用户 2026-12-28）；Heal 记录纠正，和 GitHub issue 无关。全文见 [github-issue-reporter 的 ARD-A](../../github-issue-reporter/decision-history/github-issue-reporter-decision-history.md#ard-a)。
+
+**Rejected.** 把本 skill 整个改名：Heal 会落在名不副实的 skill 里。
+
+**Depends on:** ARD-M, github-issue-reporter/ARD-A
 
 ### ARD-A
 
@@ -128,6 +141,8 @@ Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Rep
 被否决的方案：Report 和 Heal 也并进 research；把它们拆到 spec-ticket 和一个新的小 skill。
 出处：会话 8f2adb13（2026-12-12）；tracker cicidi/agent-job-tracker #17、#20、#23。
 
+**后来的修改。** [ARD-P](#ard-p): Report 分支搬到新的 skill github-issue-reporter；本 skill 只留 Heal，不再先问选哪个分支
+
 ## Change Log
 
 | Version | Date | Change |
@@ -138,3 +153,4 @@ Hunt 里有三处指回本 skill：结尾建议运行 Heal、把报告交给 Rep
 | — | 2026-12-12 | spec-review 后：ARD-A、ARD-K 各加一行后来的修改 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-28 | 加 ARD-P：Report 搬到 github-issue-reporter；ARD-O 加一行后来的修改 |

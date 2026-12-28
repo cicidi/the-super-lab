@@ -5,16 +5,14 @@ description: |
   or it shall not happen again: "again", "how often do I have to say it", "the
   second time today", "you keep doing X", "never do that again", 怎么又, 每次都,
   以后别再. Load it first, before you answer or do better: it records the
-  correction as a rule, which a promise in the chat does not. Also when a bug
-  is to be filed as a GitHub issue. Finding the root cause of an error is the
-  `research` skill's job, not this one's.
+  correction as a rule, which a promise in the chat does not. Not for a GitHub
+  issue (`github-issue-reporter`) and not for the root cause of an error
+  (`research`).
 license: MIT
 compatibility: claude-code,opencode
 metadata:
   triggers:
     - bug
-    - report bug
-    - file issue
     - self heal
     - self analyze
     - record correction
@@ -23,89 +21,29 @@ metadata:
 
 # bug
 
-Two-branch skill: report (file a GitHub issue) and heal (record corrections
-and analyze patterns for prevention).
+Heal: record the user's corrections, and analyze patterns to prevent the same
+mistake.
 
-Finding and fixing the root cause (formerly Branch A, Hunt) moved to the
-`research` skill: tell it what is failing and it picks the debug method.
+Two former branches have their own skills: `research` finds the root cause of
+an error (Hunt), and `github-issue-reporter` files a GitHub issue (Report).
 
 Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/bug/design/bug-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## When to Use
 
-- Wanting to file a GitHub issue — on the current repo or another repo the user picks
 - The AI keeps making the same mistake and needs pattern-based prevention
 - User corrected the AI and wants that correction remembered
 
 ## When NOT to Use
 
 - Finding the root cause of an error, a failing test or a production problem → use `research`
-- Creating, switching or listing feature contexts → use /feature. A feature request goes through Report
-- Fixing walter-worker itself now → use `walter-worker-fix`. Report only files the issue
+- Filing or changing a GitHub issue, for a bug or a feature request → use `github-issue-reporter`
+- Creating, switching or listing feature contexts → use /feature
+- Fixing walter-worker itself now → use `walter-worker-fix`
 - Code review of working code → use /spec-review (design review branch)
 - General questions about how something works → just ask
 
 ## Process
-
-### Step 0: Determine Branch
-
-Ask the user ONE question:
-
-> "What do you need?"
-> - **Report** — file a GitHub issue (default: the current repo)
-> - **Heal** — record a correction and analyze patterns to prevent future mistakes
-
----
-
-## Branch B: Report — File a GitHub Issue
-
-File a structured GitHub issue: project bugs, walter-worker system issues,
-or feature requests that need discussion.
-
-### Steps
-
-First check whether the user keeps this machine offline (a line `offline:` in `CLAUDE.local.md` or `~/.claude/CLAUDE.md`):
-`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. Run no `gh` before you have the answer, not even in the same step.
-When the setting is on, run no `gh` command: take the target repo from
-`git remote get-url origin`, leave out step 2, choose the label by step 5 without looking it
-up, and instead of step 6 write the target repo, the title, the label and the body to
-`docs/state/bug-reports/YYYY-MM-DD-<slug>.md`. In a git repository run `git check-ignore` on
-the path; when it prints nothing, add the path to the file
-`git rev-parse --git-path info/exclude` prints. Give the user the full path and say that
-nothing was filed.
-
-1. **Detect the target repo:** default to the current repo:
-   ```bash
-   gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null \
-     || git remote get-url origin
-   ```
-   Also offer repos from the project catalog (`~/.ww/project.yaml`, or `~/.coworker/project.yaml` when that is not there)
-   and "Other (enter owner/repo)".
-2. **Confirm the target with the user** before filing:
-   "File this issue on `{owner}/{repo}`?" Never file until the user confirms.
-3. **Describe:** what happened vs what was expected, reproduction steps,
-   relevant files and error messages. For an AI mistake: what the AI did
-   wrong and which skill/rule was involved.
-4. **Draft the issue:** sections for what happened, expected behavior,
-   affected component, reproduction steps, suggested fix.
-   Title: `fix: {desc}` for bugs, `feat: {desc}` for features;
-   prefix `[walter-worker]` when the issue is about the walter-worker system itself.
-5. **Labels:** on the same split as the title: `bug` for a bug,
-   `enhancement` for a feature. `gh issue create` fails when a label does not
-   exist: check with `gh label list --repo {owner}/{repo} --limit 1000` and leave out a
-   missing one.
-6. **Create:** with your file tool, write the title to a file `title` and the body to a
-   file `body` in a temporary folder `{dir}` outside the repo. Never put their text into the
-   command itself: the shell would run what stands in backticks or `$( )`.
-   ```bash
-   gh issue create --repo {owner}/{repo} --title "$(cat "{dir}/title")" \
-     --body-file "{dir}/body" --label "{labels}"
-   ```
-7. **Link:** if this was an AI mistake, also run the heal branch to log a trace
-
----
-
-## Branch C: Heal — Self-Healing Loop
 
 Record corrections and generate prevention rules.
 
@@ -177,17 +115,13 @@ A single correction does NOT trigger a rule — only repeated patterns (2+ occur
 
 ### MUST (block)
 
-A line that fails blocks the delivery until it passes: the issue is not
-created, the trace or the rule is not written.
+A line that fails blocks the delivery until it passes: the trace or the rule is
+not written.
 
-- Report: target repo detected and confirmed by the user before filing (offline: nothing is filed)
-- Report: reproduction steps included in issue
-- Report: affected skill/component identified
 - Heal: hook status checked and reported, never assumed
 - Heal: trace written with valid category
 - Heal: only 2+ occurrence patterns generate rules
 
 ### NICE (warn)
 
-- Report: suggested fix included
 - Heal: suggestion to run analyze after accumulating traces
