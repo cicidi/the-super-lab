@@ -30,6 +30,13 @@ def test_the_prompt_carries_the_skill_under_test():
     assert run_gold_eval.SKILL.read_text(encoding="utf-8") in run_gold_eval.build_prompt()
 
 
+def test_the_prompt_stands_in_for_the_scripts_the_model_cannot_run():
+    prompt = run_gold_eval.build_prompt()
+    assert run_gold_eval.NO_TOOLS in prompt
+    for kind in ("prd", "design", "decision-history", "impl-plan", "test-plan"):
+        assert run_gold_eval.spec.template("iphone-purchase", kind, "") in prompt, kind
+
+
 def test_findings_go_back_to_the_model_for_two_rounds_at_most(monkeypatch, tmp_path):
     prompts = []
     monkeypatch.setattr(run_gold_eval, "call", lambda prompt: prompts.append(prompt) or {"prd": "# no frontmatter\n"})

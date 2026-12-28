@@ -167,7 +167,7 @@
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
 <h4 id="ARD-Y"><a id="ard-y"></a><a class="id-ref" href="#ARD-Y">ARD-Y</a></h4>
-<p>理由：用户 2026-12-27 定的方向是能用代码做的都用代码做。方向和原话记在 SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>，本条是它用在 tracker 上。认领、交接这些步骤和格式每次都一样，写成说明让模型照做，既占篇幅又容易漏一步。 被否决的方案：继续写成说明，由模型照着做；连内容也由脚本写（交接写什么、要不要开工单要靠判断）；连 Jira 也做进命令（本机没有 Jira，写了也没法测）。Jira 的五个操作仍照 <a class="id-ref" href="#ARD-W">ARD-W</a> 手工做。 代价：命令在真的 GitHub 上只跑过一遍（2026-12-28，SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BT">TST-BT</a>），少见的情况只用假的 <code>gh</code> 和 <code>ww</code> 测过。<code>SKILL.md</code> 到 2026-12-28 还没有改用它，在那以前手工步骤和命令并存。</p>
+<p>理由：用户 2026-12-27 定的方向是能用代码做的都用代码做。方向和原话记在 SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>，本条是它用在 tracker 上。认领、交接这些步骤和格式每次都一样，写成说明让模型照做，既占篇幅又容易漏一步。 被否决的方案：继续写成说明，由模型照着做；连内容也由脚本写（交接写什么、要不要开工单要靠判断）；连 Jira 也做进命令（本机没有 Jira，写了也没法测）。Jira 的五个操作仍照 <a class="id-ref" href="#ARD-W">ARD-W</a> 手工做。 代价：命令在真的 GitHub 上只跑过一遍（2026-12-28，SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BT">TST-BT</a>），少见的情况只用假的 <code>gh</code> 和 <code>ww</code> 测过。<code>SKILL.md</code> 从 2026-12-28 起改用它，手工步骤只留给 Jira（<a href="../../../../../../../skills/spec-ticket/JIRA.md"><code>JIRA.md</code></a>）。</p>
 <p>用户定的是方向。命令和参数的名字、上面否决的方案（Jira 不做进命令也在内），还有下面几条，都是 agent 定的，用户没有逐条确认：</p>
 <ul>
 <li>最后一个提交比认领还早时，<code>done</code> 拒绝；理由是那个提交不会是这张工单的工作。</li>
@@ -322,6 +322,11 @@
 <td>0.3.0</td>
 <td>2026-12-28</td>
 <td>新增 <a class="id-ref" href="#ARD-Y">ARD-Y</a>：固定的步骤由命令做；<a class="id-ref" href="#ARD-K">ARD-K</a>、<a class="id-ref" href="#ARD-Q">ARD-Q</a> 加「后来的修改」。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#ARD-Y">ARD-Y</a> 的代价一句改成现状：<code>SKILL.md</code> 已经改用脚本（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#IMPL-BU">IMPL-BU</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

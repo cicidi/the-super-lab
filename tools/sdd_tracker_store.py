@@ -22,6 +22,8 @@ from checks.frontmatter import without_fences  # noqa: E402
 
 BRIEFS = ("research", "prototype", "grilling", "task")
 TIME = "%Y-%m-%dT%H:%M:%SZ"
+NO_FEATURE = ("No feature is active in CLAUDE.local.md; a new worktree starts without one. Ask the user which one it is, then run "
+              "`ww feature activate <name>` here (with --create when the name is new), or add --feature <name> to every command.")
 FIELDS = """number title url state stateReason body labels(first:50){nodes{name}} parent{number}
 blockedBy(first:50){nodes{number state stateReason}} blocking(first:50){nodes{number title state}}
 comments(last:50){nodes{createdAt body}}"""
@@ -115,7 +117,7 @@ def open_tracker(feature: str) -> GitHub | Local:
     if (root / "docs/features/spec-driven-development").is_dir():
         print("Warning: the tickets are on this machine, not in the private tracker SDD expects (ARD-V).")
     if not feature:
-        sys.exit("No feature is active in CLAUDE.local.md. Ask the user which one it is and add --feature <name>.")
+        sys.exit(NO_FEATURE)
     return Local(Path(found["path"]) / feature, feature)
 
 

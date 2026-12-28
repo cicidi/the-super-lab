@@ -17,7 +17,7 @@ Usage, in the checkout the work is in:
   sdd_tracker.py handoff --file <file>        check the finished form, send it and release the claims it lists
 
 The feature is the active one in CLAUDE.local.md; --feature <name> takes another. The tracker is the one `ww tracker
-resolve` names: GitHub issues or local files, where a number is a file name such as TICKET-01.
+resolve` names: GitHub issues or local files, where <n> is how the file name starts: TICKET-01, or 01 for a brief.
 Exit code: 0 done, 1 refused (the text says why and what to do), 2 wrong usage.
 """
 from __future__ import annotations
@@ -35,6 +35,7 @@ from sdd_tracker_issues import (HOURS, active_feature, holds, is_brief, is_main,
 from sdd_tracker_open import open_plan
 
 
+A_COMMENT = re.compile(r"<!--.*?-->", re.S)
 A_MAP = re.compile(r"map|(?:.*[#/])?\d+")  # what `next` takes for a map and not for the name of a feature
 
 
@@ -168,6 +169,8 @@ def add(tracker, args) -> None:
                 body = f"## Question\n\n{body}"
         number = tracker.create(args.type, title, body + "\n", main["id"], blockers)
     print(f"Opened: {tracker.issue(number)['url']}" if args.type != "map" else f"The map: {tracker.issue(number)['url']}")
+    if args.type in BRIEFS and re.search(r"(?m)^## Not yet specified[ \t]*\n+(?!## )\S", A_COMMENT.sub("", main["body"])):
+        print("When its question stood under `## Not yet specified` of the map, take it out there.")
 
 
 def next_up(tracker, args) -> None:

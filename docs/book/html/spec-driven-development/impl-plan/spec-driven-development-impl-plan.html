@@ -382,7 +382,7 @@
 <p><strong>Blocks:</strong> none</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BP">TST-BP</a> 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；要调用模型的用例按新规则重跑，结果写回 test-plan：<code>python3 skills/spec-review/tests/run_semantic_cases.py</code>（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的语义案例、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BK">TST-BK</a>）和 <code>python3 tools/run_judged_cases.py f</code>（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>）。</p>
 <a id="impl-bo--文档标准只写一份"></a><h3 id="IMPL-BO"><a id="impl-bo"></a><a class="id-ref" href="#IMPL-BO">IMPL-BO</a> — 文档标准只写一份</h3>
-<p><strong>Status:</strong> in progress: 还差合并</p>
+<p><strong>Status:</strong> done 2026-12-28 (PR #126)</p>
 <p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>，规则写在 document-standard 的 <a href="../features/document-standard/design/SPEC-STANDARD.html">SPEC-STANDARD.md</a>，<a href="../../../../../tools/build_spec_skills.py"><code>tools/build_spec_skills.py</code></a> 把它复制进 spec-organize，<code>--check</code> 比对两份；中文 design 里的条件和取值换成链接；<span class="lvl lvl--must">MUST</span> 清单改从这个文件扫描，编号不变。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BK">IMPL-BK</a>、<a class="id-ref" href="#IMPL-BL">IMPL-BL</a></p>
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BP">IMPL-BP</a></p>
@@ -418,19 +418,19 @@
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BU">IMPL-BU</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BT">TST-BT</a> 通过。</p>
 <a id="impl-bu--skill-改用脚本"></a><h3 id="IMPL-BU"><a id="impl-bu"></a><a class="id-ref" href="#IMPL-BU">IMPL-BU</a> — skill 改用脚本</h3>
-<p><strong>Status:</strong> todo</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 <code>SKILL.md</code>。动手前先处理四件事：</p>
+<p><strong>Status:</strong> in progress: 还差合并</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 <code>SKILL.md</code>。做的时候守住四件事：</p>
 <ul>
-<li>wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 <code>tools/</code>，它们要先加载 spec-ticket 才拿得到脚本的路径。</li>
-<li>gold 评测把 spec-write 的全文交给不能用工具的模型，所以先把模板放进评测的提示词，再删 spec-write 里的模板。</li>
-<li>有的测试查 skill 里的原句，例如 <code>test_tst_af_tracker.py</code> 和 <code>test_tst_aa_wayfinder.py</code>，跟着一起改。</li>
-<li><code>spec.py index</code> 在本仓库第一次运行会改掉很多标题，单独做成一个提交，排在第一次 <code>spec.py new</code> 之前。</li>
+<li>wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 <code>tools/</code>，所以它们先加载 spec-ticket，用它给出的命令。</li>
+<li>gold 评测把 spec-write 的全文交给不能用工具的模型，所以 <code>spec.py new</code> 的模板放进评测的提示词。</li>
+<li>有的测试查 skill 里的原句，跟着一起改，改完还要证明同一条规则。</li>
+<li>流程图跟着新的步骤改，不删也不减。</li>
 </ul>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BQ">IMPL-BQ</a>、<a class="id-ref" href="#IMPL-BR">IMPL-BR</a>、<a class="id-ref" href="#IMPL-BS">IMPL-BS</a>、<a class="id-ref" href="#IMPL-BT">IMPL-BT</a></p>
 <p><strong>Blocks:</strong> none</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BU">TST-BU</a> 通过；<code>python3 tools/check_skills.py</code> 没有发现；<code>SKILL.md</code> 变了，<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 重跑，分数不低于上一次。</p>
 <h3 id="execution-order">Execution order</h3>
-<p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的八个：</p>
+<p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的：</p>
 <ol>
 <li><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> 和 <a class="id-ref" href="#IMPL-E">IMPL-E</a>：它们依赖的任务都已完成，互不依赖，可以同时做。</li>
 <li><a class="id-ref" href="#IMPL-I">IMPL-I</a>：依赖 <a class="id-ref" href="#IMPL-E">IMPL-E</a>，但要用的评测结果已经有了，不用等它。</li>
@@ -868,6 +868,11 @@
 <td>0.14.0</td>
 <td>2026-12-28</td>
 <td>新增 <a class="id-ref" href="#IMPL-BQ">IMPL-BQ</a>、<a class="id-ref" href="#IMPL-BR">IMPL-BR</a>、<a class="id-ref" href="#IMPL-BS">IMPL-BS</a>（脚本）、<a class="id-ref" href="#IMPL-BT">IMPL-BT</a>（在真的 GitHub 上跑一遍），都已完成；新增 <a class="id-ref" href="#IMPL-BU">IMPL-BU</a>（skill 改用脚本），还没做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#IMPL-BU">IMPL-BU</a> 做完，还差合并；动手前的四件事改成做的时候守住的四件事（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

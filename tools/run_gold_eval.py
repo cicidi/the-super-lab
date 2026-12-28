@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claude_cli  # noqa: E402
+import spec  # noqa: E402
 from ww_folder import flag_on  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,12 @@ Rules:
    impl_plan, test_plan. Each value is the full markdown of one document.
 """
 
+NO_TOOLS = """\
+You have no tools here, so you cannot run the scripts the skill names. Write every file directly in your answer,
+with the ids, version numbers, dates and links a script would have written. For a new document `spec.py new`
+writes the template below; replace every UNKNOWN by the rules above.
+"""
+
 
 def call(prompt: str) -> dict:
     return claude_cli.ask(prompt, SYSTEM, MODEL, max_output=64000)
@@ -79,9 +86,12 @@ def build_prompt(grill: list[str] | None = None, context: str | None = None) -> 
         if not body.is_file():
             sys.exit(f"--grill: {body.relative_to(ROOT)} not found")
         extra += f"\n\nADDITIONAL SKILL `{name}`:\n{body.read_text(encoding='utf-8')}"
+    templates = "\n".join(
+        f"===== {rel} =====\n{spec.template('iphone-purchase', key.replace('_', '-'), '')}" for key, rel in DOCS.items())
     return (
         f"{INSTRUCTIONS}\n\nSPEC-STANDARD:\n{STANDARD.read_text(encoding='utf-8')}\n\n"
         f"SKILL `spec-write` (the skill under test):\n{SKILL.read_text(encoding='utf-8')}\n\n"
+        f"{NO_TOOLS}\n{templates}\n"
         f"REQUIREMENT:\n{(GOLD / 'requirement.md').read_text(encoding='utf-8')}\n\n"
         f"CONTEXT (interview answers):\n{context}\n"
         f"{extra}"

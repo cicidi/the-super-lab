@@ -23,7 +23,7 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [skill-builder](skills/skill-builder/) | Skill lifecycle — create, edit, import, update, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
 | [spec-organize](skills/spec-organize/) | Not an entry skill: holds the spec standard (`SPEC-STANDARD.md`), the checks, and the organize modes as reference |
-| [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: holds the phase notes and checklists as reference |
+| [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: a signpost that says which skill does what |
 | [spec-publish](skills/spec-publish/) | Deploy each project's spec HTML site to the walter-worker dashboard website on this machine (`localhost:8099/specs/`) |
 | [spec-review](skills/spec-review/) | Adversarial design/spec review before implementation, or work completion review against acceptance criteria |
 | [spec-ticket](skills/spec-ticket/) | Open one parent ticket per feature and one ticket per IMPL-* in local / GitHub / Jira |

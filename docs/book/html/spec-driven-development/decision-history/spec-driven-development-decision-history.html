@@ -776,7 +776,7 @@
 <li>给 Jira、发布网站和验收报告也各写一个脚本。本机没有 Jira，写了没法测；发布网站的 skill 两周里只用过 5 次；验收报告用得多不多没有数过，先不做。</li>
 </ul>
 <p><strong>代价。</strong> 多了要维护和测试的代码；标准里的格式一改，脚本要在同一个 PR 里改。步骤不在 skill 的文字里了，出错时模型只能靠脚本打印的说明，所以每条拒绝都要写明原因和怎么修。</p>
-<p><strong>还没有做的。</strong> 到 2026-12-28 为止，skill 还没有调用这些脚本，这是 <a href="../impl-plan/spec-driven-development-impl-plan.html#impl-bu--skill-改用脚本">IMPL-BU</a>。</p>
+<p><strong>还没有做的。</strong> 2026-12-28 skill 已经改成调用这些脚本（<a href="../impl-plan/spec-driven-development-impl-plan.html#impl-bu--skill-改用脚本">IMPL-BU</a>）。用缩短后的 skill 跑过评测，每一项都不比缩短之前差（SDD test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-I">TST-I</a>）；还差合并。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的是上面引的两句话；2026-12-28 用户放行了剩下的全部工作，不用再逐项批准。</p>
 <p>agent 定的，用户还没看过：</p>
 <ul>
@@ -788,6 +788,16 @@
 <li><code>spec.py</code>：建文档时名字太像就拒绝，要加 <code>--clash-accepted</code> 才继续；10 行、200 字符的上限也管 <code>log</code>、<code>mark</code> 和 <code>decide</code>；问题标成已定时，Blocking 一起改成 <code>no</code>；INDEX 只更新，不重建；分拣表和审查报告没有被 git 忽略时，写进本机的 <code>.git/info/exclude</code>。</li>
 <li><code>sdd_tracker.py</code> 里 agent 定的，见 spec-ticket 的<a href="../../skill-factory/features/spec-ticket/decision-history/spec-ticket-decision-history.html">决定记录</a> <a class="id-ref" href="#ARD-Y">ARD-Y</a>。</li>
 <li>新增 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AJ">PRD-AJ</a>，把用户的要求写成一条需求。</li>
+</ul>
+<p>skill 改用脚本时（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-BU">IMPL-BU</a>），agent 又定了下面几条，用户也还没看过：</p>
+<ul>
+<li>tracker 的脚本不在或者不能运行时，告诉用户并停下，不手工改 tracker；Jira 没有脚本，照 spec-ticket 的 <a href="../../../../../skills/spec-ticket/JIRA.md"><code>JIRA.md</code></a> 手工做。<code>spec.py</code> 不在时可以照 <code>SPEC-STANDARD.md</code> 手工写，因为写错了检查脚本和审查还能发现。</li>
+<li>spec-write 不再每次把 <code>SPEC-STANDARD.md</code> 整份读完，改成按这次的工作查表读几节，拿不准才读整份。</li>
+<li>wayfinder 删掉安装时四个接口的设置，要换 skill 就写在地图的 Notes 里（wayfinder design 的 <a class="id-ref" href="../../skill-factory/features/wayfinder/design/wayfinder-design.html#QUES-K">QUES-K</a>，等用户确认）。</li>
+<li>不是 SDD 的 GitHub 仓库里，wayfinder 认领时也由脚本加标签和评论，不再把 issue 指派给自己。</li>
+<li>spec-pipeline 只剩一页指路，七个方法文件删掉；它们的内容已经在 pipeline design、wayfinder、spec-write 和 spec-ticket 里。</li>
+<li>spec-review 的验收部分搬到 <a href="../../../../../skills/spec-review/ACCEPTANCE.md"><code>ACCEPTANCE.md</code></a>，验收时才读；审一个 parent feature 时总是分几个审查者一起审。</li>
+<li>gold 评测里的模型不能用工具，所以提示词里附上 <code>spec.py new</code> 会写出的模板（spec-checks 的 <a class="id-ref" href="../features/spec-checks/design/spec-checks-design-evaluation.html#DSGN-K">DSGN-K</a>）。</li>
 </ul>
 <a id="ard-el"></a>
 <a id="ard-el--文档标准只写一份"></a><h4 id="ARD-EL"><a class="id-ref" href="#ARD-EL">ARD-EL</a> — 文档标准只写一份</h4>
@@ -2268,6 +2278,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.11.0</td>
 <td>2026-12-28</td>
 <td>新增 <a class="id-ref" href="#ARD-EM">ARD-EM</a>：能由脚本做的事由脚本做（用户 2026-12-27；细则是 agent 定的）。新写的一条按例外整段写（<a class="id-ref" href="#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>4.12.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#ARD-EM">ARD-EM</a>：skill 已经改成调用脚本，评测不比以前差，还差合并；补上这一步里 agent 定的七条。按例外做（<a class="id-ref" href="#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

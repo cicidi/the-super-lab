@@ -62,7 +62,7 @@ DSGN-K 的工具写到 `skills/spec-organize/tests/runs/<run_id>/gold/run<N>/`�
 |---|---|
 | 对什么运行 | 没有路径参数。`--runs N` 是生成几套，`--run-id` 是输出目录的名字，`--grill a,b` 把点名的 skill 的正文加进提示；写 `名字/方法` 时只加那一个方法文件。`--repairs N` 是把检查结果交回模型改几轮。 |
 | 需要什么 | Python 3、PyYAML，以及 PATH 里有已登录的 `claude` CLI。 |
-| 发出什么 | 每套一次调用，另加最多 `--repairs` 次修改调用。每次带着：一段固定的指示、整份 `skills/spec-organize/SPEC-STANDARD.md`、整份 `skills/spec-write/SKILL.md`、`gold/v1/requirement.md`、`gold/v1/context.md`，以及每个 `--grill` 的正文。修改调用还带上一轮的回答和检查发现的问题。 |
+| 发出什么 | 每套一次调用，另加最多 `--repairs` 次修改调用。每次带着：一段固定的指示、整份 `skills/spec-organize/SPEC-STANDARD.md`、整份 `skills/spec-write/SKILL.md`、五篇文档的模板、`gold/v1/requirement.md`、`gold/v1/context.md`，以及每个 `--grill` 的正文。模板就是 `spec.py new` 会写出的内容：skill 叫模型运行这个脚本，而这里的模型不能用工具，所以提示词说明不能运行脚本、文件直接写在回答里，并附上模板。修改调用还带上一轮的回答和检查发现的问题。 |
 | 没有 CLI 时 | 打印 `the claude CLI is not on PATH`，退出码 1，什么都不写。 |
 | 写什么 | 每套五个 markdown 文件，在 `skills/spec-organize/tests/runs/<run_id>/gold/run<N>/` 下。不给 `--run-id` 时，目录名是当时的 UTC 时间。 |
 | 打印什么 | 每套一行，写明模型漏了哪几篇、还剩几个问题、改了几轮。最后是输出目录。 |
@@ -204,7 +204,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | `tools/check_eval_config.py` | `eval.yaml` 有五个顶层小节和预期的键名 |
 | `tools/check_gold_run_scaffold.py` | `gold/v1/` 下的手册、运行模板和另外三个骨架文件都在 |
 | `tools/check_eval_reports.py` | `reports/REPORT-SCHEMA.md` 在；`tools/eval_report_template.html` 和 `skills/spec-organize/tests/reports/` 下每个 HTML 文件都有八个 `eval-report:` 标记 |
-| `tools/test_gold_annotations.py` | `gold/v1/annotations.yaml` 有预期的条目；spec-write、spec-review 和 reader 页面里有 SDD 的 TST-U 要求的文字。reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页 |
+| `tools/test_gold_annotations.py` | `gold/v1/annotations.yaml` 有预期的条目；spec-write（连同它要读的 `SPEC-STANDARD.md`）、spec-review 和 reader 页面里有 SDD 的 TST-U 要求的文字。reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页 |
 
 通过时，每个工具打印以 `ok:` 开头的一行。条件不成立时，每个工具都以 1 退出，并说出缺的是什么。
 第六个工具 `tools/eval_next_steps.py` 先跑上面的 preflight，再给人打印一张清单；它不在闸门里。
@@ -219,7 +219,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | `tools/run_gold_eval.py` | 人运行它时 | 标准、spec-write 的正文、iPhone 案例的需求和背景资料、可选的 skill 正文 | 同上 |
 | `tools/run_judged_cases.py` | 人运行它时 | DSGN-Y 写的几样：标准、spec-write 和 spec-review 的正文、iPhone 案例的资料和生成的文档、埋了问题的样例、SDD 的归属表和它引用的决定 | 同上 |
 | `tools/run_readability.py`，不加 `--dry-run` | 人运行它时 | 命令行上点名的文档和 SDD 的术语表 | 同上 |
-| `skills/spec-review/tests/run_semantic_cases.py` | 人运行它时 | 一个案例的输入（加 `--clean` 时是范例和它引用的两份资料）、本检出里 spec-review 要读的文件、写出的报告 | 同上 |
+| `skills/spec-review/tests/run_semantic_cases.py` | 人运行它时 | 一个案例的输入（加 `--clean` 时是范例、它引用的两份资料、`docs/INDEX.md` 和 `.gitignore`）、本检出里 spec-review 要读的文件、写出的报告 | 同上 |
 | `tools/git-hooks/pre-push` | push 之前，并且只在结论过期、被 push 的 commit 是当前检出的那个、PATH 里有 CLI 时 | 和判分脚本一样，两个目标各一遍 | 拦下 push，告诉用户自己跑判分脚本 |
 
 表里前四个工具都经过 `tools/claude_cli.py` 这一个文件启动 `claude -p`。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 `claude -p`，并去掉名字以 `CLAUDE` 开头的环境变量。
@@ -248,7 +248,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 加 `--finish` 时，它核对一份刚写完的审查报告：`python3 tools/compare_review_report.py --finish docs/features/<f>/raw/review/<报告>.md`。
 它只用于设计审查的两种报告，也就是开头是 `# Gap Report` 或 `# Review Report` 的；验收报告不用。它自己运行 spec 检查器，再用 `check_l1_delta.py` 查没提交的改动删掉了哪些内容，然后指出：
 
-- 报告漏写的或编造的检查结果；
+- 报告漏写的（带上检查脚本的说明）或编造的检查结果；
 - 没有级别或缺格子的行；表格有 Evidence（依据）一栏时，这一栏空着的行；
 - 和表格的行对不上的个数或结论；
 - 报告说不存在、其实存在的路径或编号。
@@ -286,3 +286,5 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.12.2 | 2026-12-28 | DSGN-P 去掉「两处文字过时」一句：`eval_preflight.py` 和 `eval_next_steps.py` 打印的话已经改对 |
 | 0.13.0 | 2026-12-28 | DSGN-M：语料里不再单独加 skill 的 `SPEC-STANDARD.md`，它是 SDD 文档里那一份的副本（SDD 的 ARD-EL） |
 | 0.14.0 | 2026-12-28 | DSGN-Y：`compare_review_report.py` 新增 `--finish`，核对一份写完的设计审查报告，正确时打印 `Spec-Review:` 一行（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.0 | 2026-12-28 | DSGN-K：提示词附上 `spec.py new` 的模板，并说明不能运行脚本；`test_gold_annotations.py` 也看 spec-write 要读的标准（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.1 | 2026-12-28 | DSGN-Y：漏写的检查结果带上检查脚本的说明；DSGN-Q：`--clean` 的名单加上 `docs/INDEX.md` 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |

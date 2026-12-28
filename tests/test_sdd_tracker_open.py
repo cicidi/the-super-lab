@@ -32,6 +32,7 @@ def test_the_fixtures_give_the_expected_files(world, run, name):
     plan = put(world, name)
     code, said = run("open", name)
     issues = world.local.parent / name / "issues"
+    assert f"The parent ticket is new: {issues / '_feature.md'}" in said
     assert code == 0 and not compare(issues, FIXTURES / name / "expected.txt")
     if name != "links":
         with plan.open("a") as f:

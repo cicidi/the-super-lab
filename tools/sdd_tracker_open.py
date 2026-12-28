@@ -12,8 +12,8 @@ from checks.anchors import _CODE, _ELSEWHERE, _LINK, _slug
 from checks.frontmatter import without_fences
 from checks.impl_tasks import _BLOCKS, _DEPS, _TASK, _edge_findings, _ids
 from checks.marks import _FENCE, _STATUS, _STATUS_FORM
-from sdd_tracker_docs import blocking, feature_dir, parent_body, web_base
-from sdd_tracker_issues import main_issue, must_be_open, named
+from sdd_tracker_docs import blocking, feature_dir, web_base
+from sdd_tracker_issues import main_issue, must_be_open, named, open_parent
 from sdd_tracker_store import checkout, run
 
 _DONE = re.compile(r"(?:这一项|本项)已(?:经|于[^。\n]*?)?完成|(?m:^[\s*-]*)(?:状态|现状|Status)[*\s]*[：:][*\s]*(?:已完成|done|不做|dropped)", re.I)
@@ -155,7 +155,7 @@ def _publish(tracker, folder: Path, tasks: dict, order: dict, old: dict[str, str
             if t not in rows:
                 _keep(folder, t, number, title, "found ")
     elif not (tracker.dir / "issues/_feature.md").is_file():
-        tracker.create("feature", f"[{tracker.feature}] feature", parent_body(root, tracker.feature, ""))
+        open_parent(tracker, "")
     parent = parent if tracker.repo else "_feature"
     now = dict(old)
     for t in (t for t in order if t not in old):

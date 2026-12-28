@@ -27,7 +27,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 用私有仓库，是因为代码仓库可能是公开的：issue 写在公开仓库里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来。
 
-skill 先跑 walter-worker 的命令行工具 `ww`：`ww tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。还没有搬家的机器上，`~/.ww` 仍叫 `~/.coworker`，本篇其他地方也一样。`ww` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
+脚本 `sdd_tracker.py` 先跑 walter-worker 的命令行工具 `ww`（Jira 没有脚本，由模型照 spec-ticket 的 `JIRA.md` 自己跑）：`ww tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。还没有搬家的机器上，`~/.ww` 仍叫 `~/.coworker`，本篇其他地方也一样。`ww` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 1. 项目的 `CLAUDE.local.md`；
 2. 全局的 `~/.claude/CLAUDE.md`；
@@ -142,3 +142,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.3.1 | 2026-12-27 | 按 ARD-EK 删减 pipeline design 时，把它的 PIPE-H 里「地图记什么」那几句移到这里的 PIPE-H-B；PIPE-H-H 写明本仓库的旧地图已经搬完；本篇没有删内容；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.4.0 | 2026-12-28 | 开头指向做这些步骤的脚本 `sdd_tracker.py`；PIPE-H-E：`handed-off:` 里的「见」也可以写成 `see`，脚本就这样写（SDD 的 ARD-EM） |
+| 0.4.1 | 2026-12-28 | PIPE-H-A：找 tracker 的是脚本，Jira 才由模型自己找（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

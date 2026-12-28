@@ -35,57 +35,40 @@ metadata:
 
 # spec-ingest
 
-`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+This skill reads information that is already there and sorts it into spec document types. It never writes a committed spec document: **spec-write** is the only writer, and it gets the sort table. Do not interview the user for new content; sort only what the input says.
 
-Read existing information and sort it into spec doc types. **spec-ingest only reads and sorts.**
-The **spec-write** skill is the only writer of committed spec docs; spec-ingest hands its sort
-table to spec-write and never edits a file under `docs/features/` outside `raw/`.
-Do not interview the user for new content — sort only what the input already says.
-
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
 
 ## 1. Check the input (DSGN-A)
 
-Accept only:
-- **Current chat** — from the start point the user names, else the whole conversation.
-- **Local files** — paths ending in `.md`, `.pdf`, `.txt` (several allowed).
+Accept two kinds:
 
-Anything else (URL, audio/video, code directory, transcript service) → stop that input, say v1
-does not support it, and list it under "Rejected inputs". Future directions: URL, meeting
-transcripts, reverse-spec from code. A pdf with no text layer (scanned) → stop and report; do
-not guess its content; suggest saving its pages as images and running **pic-to-txt** on them first. A URL written inside an accepted file is not followed: list it under
-"Rejected inputs" and do not make an item from that line.
+- **The current chat**, from the start point the user names, else all of it.
+- **Local files** that end in `.md`, `.pdf` or `.txt`.
+
+For anything else (a URL, audio or video, a code directory, a transcript service), say that v1 does not support it, and list it under "Rejected inputs". Do not follow a URL inside an accepted file either: list it there too, and make no item from that line. A scanned pdf has no text to read: stop and report it, never guess its content, and suggest saving its pages as images and running **pic-to-txt** on them first.
 
 ## 2. Split into items, each with a source (DSGN-B)
 
-- One item = one fact. A sentence holding a requirement and its reason becomes two items:
-  the requirement (prd) and the reason as the decision behind it (decision-history).
-- Give each item a temporary number `I-1`, `I-2`, … (not a permanent ID).
-- **Source** = the evidence for the fact:
-  - chat message → `用户 <date>（会话 <id prefix>）`; this session's id is `${CLAUDE_SESSION_ID}`, take its
-    first 8 characters (left as written, or empty: write `本次会话`)
-  - file line that names who said/decided it, or cites a reference → that attribution or
-    reference, plus `path Lnn` (pdf: `path p.nn`)
-  - file line that states a fact with no attribution and no reference → `UNKNOWN（path Lnn）`.
-    A phrase that only points at a kind of source ("by national standard", "everyone in the industry
-    does this"), with no document name, number or link to check, is not a reference: `UNKNOWN` too
-  - an open question needs no evidence → `path Lnn`
-- Keep unsourced items in the table; their source is `UNKNOWN`. Never invent a source.
-- Do not add anything the input does not say. Your own inferences are not items.
-- **In a chat, only the user's words are items:** what the user said, and a suggestion of yours that the user
-  accepted by name. A general "good idea" does not accept every point of a longer answer. Suggestions not accepted
-  stay out of the table; name them in one line under it: `Not taken (agent's suggestions): …`.
-- A reason is one only when the input says so ("because", "so that", …). Two statements next to each other are
-  not a decision and its reason: write reason `UNKNOWN`.
+- One item is one fact, with a temporary number `I-1`, `I-2`, … A sentence with a requirement and its reason becomes two items: the requirement (prd), and the reason as the decision behind it (decision-history).
+- **In a chat, only the user's words are items:** what the user said, and a suggestion of yours that the user accepted by name. A general "good idea" does not accept every point of a longer answer. Name the suggestions that were not accepted in one line under the table: `Not taken (agent's suggestions): …`.
+- Add nothing that the input does not say. Your own inferences are not items.
+- A reason is one only when the input says so ("because", "so that", …). Two statements next to each other are not a decision and its reason: write reason `UNKNOWN`.
+
+Each item has a source, the evidence for the fact. An item without one stays in the table as `UNKNOWN`; never invent a source.
+
+| Where the item comes from | Source |
+|---|---|
+| a chat message | `用户 <date>（会话 <id prefix>）`: the first 8 characters of `${CLAUDE_SESSION_ID}`; when that is empty or left as written, `本次会话` |
+| a file line that names who said or decided it, or cites a reference | that name or reference, plus `path Lnn` (pdf: `path p.nn`) |
+| a file line with neither | `UNKNOWN（path Lnn）`. "By national standard" or "everyone does this", with no name, number or link to check, is no reference |
+| an open question, which needs no evidence | `path Lnn` |
 
 ## 3. Classify (DSGN-C)
 
-Types and ID prefixes follow `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`.
-The table below names the software types. For a research topic use the research type that follows the same rules (its §Research topics, ARD-CM): `proposal` for prd, `synthesis` for design, `judgment-log` for decision-history, `monitoring-plan` for impl-plan, `verification` for test-plan.
-
 | The item is… | Doc type |
 |---|---|
-| a requirement: what the system must or must not do (incl. constraints) | prd |
+| a requirement: what the system must or must not do, constraints included | prd |
 | a decision with a reason: what was chosen, why, what was rejected ("A, not B") | decision-history |
 | a decision with no reason given | decision-history, reason `UNKNOWN` |
 | behavior or a contract: how the system behaves, what an interface looks like, a data model or schema, a method name, an error code | design |
@@ -93,83 +76,43 @@ The table below names the software types. For a research topic use the research 
 | a test case: given an input, expect a result | test-plan |
 | an unanswered question | design (Open Questions, QUES) |
 | a background fact about a tool or environment (speed, limits, versions) | design |
-| fits no row, or two rows equally well | `待定` — the user picks at step 6 |
+| a remark about seams or testing | design (Testing Decisions) or test-plan |
+| fits no row, or two rows equally well | `待定`: the user picks in step 6 |
 
-Pick the most natural row when one is clearly better; use `待定` only for a real tie.
-Requirement or behavior: a need or a limit that holds however the thing is built is prd; how one part
-is made or works (its shape, size, direction) is design.
+Pick the most natural row when one is clearly better; `待定` is only for a real tie. A need or a limit that holds however the thing is built is prd; how one part is made or works (its shape, size, direction) is design. Do not design test seams yourself (ARD-G).
 
-Seams or testing remarks already in the input go to design (Testing Decisions) or test-plan.
-Do not design test seams yourself (ARD-G).
+These are the software types. For a research topic use the research type that follows the same rules: `proposal` for prd, `synthesis` for design, `judgment-log` for decision-history, `monitoring-plan` for impl-plan, `verification` for test-plan.
 
 ## 4. Pick the target feature (DSGN-D)
 
-Find the existing `docs/features/<f>/` each item belongs to. If none fits, do not create a
-directory: propose a working name, write it in the sort table, and have it confirmed in step 6 (SDD ARD-CH).
-A repo with no `docs/features/` at all takes the same path: after step 6 confirms the name,
-spec-write creates the first feature directory. If the human then says they do not want spec docs in this
-repo, stop. Do not publish the spec as a tracker issue instead (ARD-M).
+Find the existing `docs/features/<f>/` each item belongs to. When none fits, or the repository has no `docs/features/` at all, propose a working name and make no directory: the user confirms the name in step 6, and spec-write makes the directory (SDD ARD-CH).
 
-Do **not** decide new doc vs edit, which doc is the authority, or how to resolve a conflict —
-spec-write does that in its own steps (DSGN-E, ARD-I).
+Do not decide between a new document and an edit, which document has authority, or how a conflict is settled: spec-write does that (ARD-I).
 
 ## 5. Write the sort table (DSGN-F, ARD-J)
 
-Path: `docs/features/<f>/raw/state/spec-ingest/<YYYY-MM-DD>-sort.md` (gitignored). `<f>` is the
-feature's path below `docs/features/`, e.g. `skill-factory/features/pic-to-txt`; the date is today's. A table of
-today is there already: add `-2`, `-3`, … to the new name; never overwrite one. Before the
-feature is confirmed: `docs/state/spec-ingest-<working-name>/<YYYY-MM-DD>-sort.md` (the wayfinder map is
-an issue in the tracker now, SDD ARD-CT).
+Run this in the repository of the spec, with the feature or the working name:
 
-The table must never be committed, and not every repo ignores these folders. In a git repo run
-`git check-ignore <path>`. When it prints nothing, add the lines `docs/state/` and `docs/features/**/raw/` to the
-file that `git rev-parse --git-path info/exclude` prints, and check again. Leave the repo's `.gitignore` alone.
-Say "ignored by git" only when the check printed the path. When you may not change that file, write the table all
-the same, go on, and tell the user in one line that git does not ignore it yet.
-
-```markdown
-# spec-ingest sort — <date>
-
-Target feature: <f> | <working-name> (proposed, not confirmed)
-Inputs: <chat range / file paths>
-Rejected inputs: <input — reason> | none
-
-| Item | Text | Source | Doc type | Target feature |
-|---|---|---|---|---|
-| I-1 | … | 用户 2026-11-20（会话 abcd1234） | prd | <f> |
-
-UNKNOWN: I-n, …   ← items whose source is UNKNOWN
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/tools/spec.py" new <feature> sort-table
 ```
 
-No target-file or action column. Permanent IDs (PRD-A …) are assigned by spec-write.
+It makes an empty table that git ignores, and prints its path. Fill in one row per item, the inputs, the rejected inputs with the reason, and the list of `UNKNOWN` items. Add no column for a target file or an action, and no permanent id. When it says that git does not ignore the file, go on, tell the user in one line, and never commit the file.
+
+When the script is missing, write the table by hand as `docs/features/<f>/raw/state/spec-ingest/<YYYY-MM-DD>-sort.md` (before the feature exists: `docs/state/spec-ingest-<working name>/<YYYY-MM-DD>-sort.md`), with the columns `Item | Text | Source | Doc type | Target feature`. Never overwrite a table of the same day, and check with `git check-ignore <path>` whether git ignores it: only a printed path means yes. When it does not, add `docs/state/` and `docs/features/**/raw/` to the file that `git rev-parse --git-path info/exclude` names, not to `.gitignore`, and check again. When that file may not be changed, go on as in the case above: tell the user in one line, and never commit the table.
 
 ## 6. Confirm once (DSGN-H)
 
-Show the table and ask one question: are the sorting and the feature name right? The user may give another
-name, change a row's type or feature, delete rows, and settle `待定` rows. Do not ask for new facts. No confirmation →
-stop; no spec doc is written (the sort table stays as a local draft).
+Show the table and ask one question: are the sorting and the feature name right? The user may give another name, change a row's type or feature, delete rows, and settle `待定` rows. Do not ask for new facts. Without a confirmation, stop: no spec document is written, and the table stays as a local draft. When the user wants no spec documents in this repository, stop too, and do not publish the spec as a tracker issue instead (ARD-M).
 
 ## 7. Hand off to spec-write (DSGN-F)
 
-Invoke the **spec-write** skill with: the sort table path, the target feature (or confirmed
-name), the input list, and the UNKNOWN list. spec-write decides files, new vs edit, authority,
-IDs, and keeps its ≤10 lines / ≤200 characters per edit rule.
+Call the Skill tool with **spec-write**, and give it the path of the sort table, the confirmed feature or name, the list of inputs, and the `UNKNOWN` list.
 
 ## 8. Report (DSGN-I)
 
-Items per doc type; docs spec-write created or changed; the UNKNOWN list; new QUES; rejected
-inputs with reasons. spec-ingest opens no tracker issue (ARD-H) — for tickets run
-**spec-ticket**.
-
-## Hard rules
-
-- Never write or edit a committed spec doc; only the sort table under `raw/` or `docs/state/`.
-- Every item has a source or `UNKNOWN`.
-- No interview, no invented content, no test-seam design.
+Tell the user the number of items per type, the documents spec-write created or changed, the `UNKNOWN` list, the new `QUES-*`, and the rejected inputs with their reasons. This skill opens no tracker issue (ARD-H); for tickets the user runs **spec-ticket**.
 
 ## Testing
 
-Fixtures and expected routing: `tests/fixture-notes.md` with `tests/expected-routing.md`, the same with `-2`, and
-the chat `tests/fixture-3-chat.md` with `tests/expected-routing-3.md`.
-Pass = ≥90% agreement on doc type and target feature (`待定` not counted wrong) plus the hard
-rules exactly (ARD-L).
+Fixtures and expected routing are in `tests/`: `fixture-notes.md` with `expected-routing.md`, the same with `-2`, and the chat `fixture-3-chat.md` with `expected-routing-3.md`. A run passes with at least 90% agreement on type and target feature (`待定` does not count as wrong), and with every hard rule kept: no committed document is written or changed, every item has a source or `UNKNOWN`, and nothing is invented, asked for or designed (ARD-L).

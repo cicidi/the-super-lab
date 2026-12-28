@@ -82,7 +82,7 @@ contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL
 只提交自己改的文件，按路径写出来；要改的文件里有用户没提交的改动时，先问用户。不是 git 仓库就不提交，并在报告里写明。
 自动模式每 30 分钟自查做没做完：做完了就去对照完成标准（DSGN-G）；一段时间没进展，就分析原因并加纠正任务（PRD-D、ARD-K）。
 
-**DSGN-K 测试计划。** feature 有 test-plan 时，每个要测的行为要先有一条 `TST-*`，里面写明它的测试；最后一次跑完后写上结果（spec-driven-development 的 ARD-CY、ARD-CZ）。没有 test-plan 时跳过这一节。
+**DSGN-K 测试计划。** feature 有 test-plan 时，每个要测的行为要先有一条 `TST-*`，里面写明它的测试；最后一次跑完后用 `spec.py mark` 写上结果（spec-driven-development 的 ARD-CY、ARD-CZ、ARD-EM）。没有 test-plan 时跳过这一节。
 
 ## Flow
 
@@ -319,8 +319,8 @@ flowchart TD
   ran{"这条用例跑过吗？"}
   none["绝不给它写结果"]
   pass{"它的测试全部通过了吗？"}
-  w1["把结果和日期写进用例：<br/>pass DATE"]
-  w2["把结果和日期写进用例：<br/>fail DATE: REASON"]
+  w1["spec.py mark 把结果和日期写进用例：<br/>pass DATE"]
+  w2["spec.py mark 把结果和日期写进用例：<br/>fail DATE: REASON"]
   commit["结果在最后一起提交，<br/>不跟着每个绿步提交"]
   done(["结束"])
   start --> has
@@ -414,3 +414,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.3 | 2026-12-27 | DSGN-H 的各条注明出处 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-G、DSGN-J；Testing Decisions 的 ARD-N 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 订正 DSGN-D：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-28 | DSGN-K 和 Flow：用例的结果用 `spec.py mark` 写（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -136,7 +136,7 @@ parent 的汇编页（reader）把 parent 和各个 sub-feature 的文档放在�
 | `SPEC-HTML-STANDARD.md` | `skills/spec-html-standard/` 下的规则摘要，是 DSGN-N 的可执行版本；没有对应的 SKILL.md |
 | spec-organize | 负责路径和 INDEX，不负责生成网页 |
 
-spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `SPEC-HTML-STANDARD.md` 的链接，避免出现两份规则。
+网页的规则只写在本篇和 `SPEC-HTML-STANDARD.md`，别的 skill 只放链接，避免出现两份规则。
 
 #### DSGN-N-F — 什么时候重新生成
 
@@ -254,3 +254,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 0.1.2 | 2026-12-27 | DSGN-N-K 里的 DSGN-N-L、DSGN-N-F 带上链接（SDD 的 ARD-EF） |
 | 0.1.3 | 2026-12-27 | Testing Decisions 里抄的用例内容去掉，改成引用 parent test-plan 的 TST-R、TST-U，并补上 TST-W；spec-review 抽查编号的一条留着（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.1.4 | 2026-12-28 | DSGN-N-F：哪些网页过期了，由 `build_sdd_site.py --check` 列出（SDD 的 ARD-EM） |
+| 0.1.5 | 2026-12-28 | spec-pipeline 的 `SPEC-READER.md` 已经删掉，改成现在的说法（SDD 的 ARD-EM） |

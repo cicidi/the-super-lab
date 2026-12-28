@@ -28,12 +28,14 @@ last_verified: 2026-11-20
 | wayfinder | 有要定的事时（ARD-CT）；Map 阶段规划；重新开始时；提交前 | 用户的目标；本 feature 的地图 issue | 更新后的地图、进度回顾、提交说明里的 `Spec-Review:` 一行（ARD-CQ） | design 问题清单里有标「阻塞」的 QUES 没解决时进入 Downstream；把地图提交进仓库 |
 | spec-organize（内部工具，不交付） | 检查或整理路径、格式、INDEX（document-standard 的 DSGN-L） | 文档目录 | 格式问题的修正（受 parent design 的 [DSGN-A](spec-driven-development-design.md#dsgn-a) 改动上限约束，[ARD-BV](../decision-history/spec-driven-development-decision-history.md#ard-bv)），或一份问题清单 | 改动文档的内容；当作交付物或入口（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 
+spec-pipeline 不在表里：它的 `SKILL.md` 只写每件事去哪个 skill，自己没有步骤。写 spec 的阶段和流程图在 [pipeline design](../features/pipeline/design/pipeline-design.md#flow)，由 wayfinder、spec-write 和 spec-ticket 执行。
+
 spec-write 和 spec-review 各有自己的 spec，它们的契约和流程图在那里，本篇不重复（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)）：
 
 - [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)：新建和修改 spec 文档。
 - [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md)：审查 spec，验收做完的工作。
 
-skill 里点名的检查脚本和建站脚本用哪一份、在哪里运行，见 parent design 的 [DSGN-D](spec-driven-development-design.md#dsgn-d)（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
+每次做法都一样的步骤由脚本做，skill 只写什么时候运行哪条命令、运行之前判断或问什么、结果怎么处理（[ARD-EM](../decision-history/spec-driven-development-decision-history.md#ard-em)）。skill 里点名的脚本用哪一份、在哪里运行，见 parent design 的 [DSGN-D](spec-driven-development-design.md#dsgn-d)（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
 
 新增 skill 时，先在本篇的契约表里加一行，再写它的 `SKILL.md`；去掉一个 skill，要同一批修改 pipeline design 和 test-plan。契约改了，要同步检查 document-standard 和 pipeline 里相关的 DSGN、PIPE 规则。spec-review 审 skill 时，对照契约所在的那一篇。
 
@@ -91,43 +93,41 @@ flowchart TD
   start(["开始：Mode A：Organize"])
   a1{"1. 从上下文能看出是哪个 feature 吗？"}
   askF[/"问是哪个 feature"/]
-  a2["2. 从七种类型里认出文档类型<br/>（研究题目：五种研究类型）"]
-  span{"内容跨了类型吗：产品意图<br/>和技术细节写在一起？"}
-  splitT["拆开：意图放进 prd，<br/>技术细节放进 design"]
-  a3["3. 把 feature 名字和打算用的文件名<br/>同已有的对一遍<br/>（SPEC-STANDARD.md 列出了撞名信号）"]
-  col{"有撞名信号触发吗？"}
-  fixN["合并、改名，或者先和用户确认，<br/>再往下做（见「撞名」一节）"]
-  a4["4. 算出路径<br/>docs/features/FEATURE/TYPE/FEATURE-TYPE.md"]
-  a5{"5. 这个文件已经存在吗？"}
-  cap{"已有的文件到了它这个类型的<br/>DSGN-B 硬上限吗？"}
-  merge["不建第二个文件：优先并进<br/>已有的文件，放在对的章节里"]
-  parts["上限逼着拆分：这个类型有了分篇，<br/>按拆分规则起名<br/>（见「拆分文档」一节）"]
-  a6["6. 写 frontmatter 和这个类型的<br/>必备章节"]
-  a7["7. 在 Change Log 里追加一条"]
-  a8["8. 重新生成 INDEX.md"]
+  type["认出文档类型"]
+  span{"内容跨了类型吗：要做什么、为什么<br/>和怎么做写在一起？"}
+  splitT["拆开：要做什么、为什么放进 prd，<br/>怎么做放进 design"]
+  a2{"2. 这个类型已经有文件了吗？"}
+  cap{"这个文件超过它这个类型的<br/>篇幅上限吗？"}
+  merge["不建第二个文件：放进已有文件里<br/>对的章节"]
+  parts["按边界拆出一个分篇<br/>（见「拆分文档」一节）"]
+  abbr{"3. 自己看：有没有只差一个缩写的名字<br/>（auth 和 authentication）？"}
+  a3[["spec.py new 建文件，分篇加 --part：<br/>写好路径、frontmatter、必备章节<br/>和 Change Log，并更新 INDEX"]]
+  col{"脚本说名字和已有的太像吗？"}
+  askN[/"问用户：合并，还是改名<br/>（见「撞名」一节）"/]
+  log[["spec.py log：给改过的已有文档加一行<br/>Change Log（新文件自己带第一行）"]]
   done(["结束"])
   start --> a1
-  a1 -->|"是"| a2
+  a1 -->|"是"| type
   a1 -->|"否"| askF
-  askF --> a2
-  a2 --> span
+  askF --> type
+  type --> span
   span -->|"是"| splitT
-  span -->|"否"| a3
-  splitT --> a3
-  a3 --> col
-  col -->|"是"| fixN
-  col -->|"否"| a4
-  fixN --> a4
-  a4 --> a5
-  a5 -->|"是"| cap
-  a5 -->|"否"| a6
+  span -->|"否"| a2
+  splitT --> a2
+  a2 -->|"有"| cap
+  a2 -->|"没有"| abbr
   cap -->|"是"| parts
   cap -->|"否"| merge
-  parts --> a6
-  merge --> a7
-  a6 --> a7
-  a7 --> a8
-  a8 --> done
+  parts --> abbr
+  merge --> log
+  abbr -->|"有"| askN
+  abbr -->|"没有"| a3
+  a3 --> col
+  col -->|"是"| askN
+  col -->|"否"| log
+  askN -->|"合并"| merge
+  askN -->|"改名"| a3
+  log --> done
 ```
 
 #### Mode B：Lint（检查格式）
@@ -136,50 +136,41 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Mode B：Lint"])
-  b1["1. 走一遍 docs/features，收集<br/>每一个 markdown 文件"]
-  ex{"这个文件是豁免的吗（docs/INDEX.md、<br/>docs/book、CONTEXT.md、README.md）？"}
-  exr["只有它的链接断了，或者它列了一个已经<br/>不存在的文件，才报告；不加 frontmatter"]
-  scr{"它在 raw 或 .scratch 下面吗？"}
-  noscr["Lint 不报告这两棵目录树"]
-  b2["2. 对照标准检查每个文件<br/>（见 Mode B：Lint，第 1 到 8 项检查<br/>和第 9 到 16 项检查两节）"]
-  kind{"3. 这个问题能机械地改吗：名字不合规、<br/>目录不对、缺 frontmatter、<br/>Change Log 不在末尾？"}
-  valid{"这样会给一个合规的分篇<br/>或辅助文件（supporting file）改名吗？"}
-  never["绝不给它改名"]
-  b3["3. 直接改：改成标准的文件名，移到标准的<br/>目录，补上缺的 frontmatter，<br/>把 Change Log 移到末尾"]
-  capE["文件内部的修改，每一处不超过 10 行，<br/>也不超过 200 个字符"]
-  rest["留给报告：<br/>其余的 Lint 只报告"]
-  b4["4. 报告改了什么、什么要人来决定：<br/>必须拆到几个类型里的内容，<br/>或者在标准里找不到对应的章节"]
-  b5["5. 重新生成 INDEX.md"]
-  b6["6. 给每个动过的文件<br/>追加一条 Change Log"]
+  b1[["1. run_spec_checks.py 检查整棵目录树<br/>或一个 feature；raw 和 .scratch 不查，<br/>豁免的文件（docs/INDEX.md、docs/book、<br/>CONTEXT.md、README.md）只查链接"]]
+  b2["2. 自己看脚本看不出来的几项<br/>（见下面两节检查）"]
+  kind{"3. 这个问题是格式问题吗：名字不合规、<br/>目录不对、缺 frontmatter、<br/>Change Log 不在末尾？"}
+  valid{"这样会给一个合规的分篇或辅助文件改名，<br/>或者移动研究类型的目录吗？"}
+  never["绝不这样改"]
+  b3["直接改；文件内部的修改，每一处不超过<br/>10 行，也不超过 200 个字符"]
+  mv{"移动、改名或删除过文件吗？"}
+  idx[["spec.py index 更新 INDEX"]]
+  log[["spec.py log：给每个改过的文档<br/>加一行 Change Log"]]
+  b4["4. 报告其余的问题，写明什么要人来决定；<br/>旧的 docs/adr 只报告，用户同意后由 Mode C 搬；<br/>死链接只报告，由 spec-write 改；<br/>不猜替代它的是什么"]
   done(["结束"])
   start --> b1
-  b1 --> ex
-  ex -->|"是"| exr
-  ex -->|"否"| scr
-  exr --> b4
-  scr -->|"是"| noscr
-  scr -->|"否"| b2
-  noscr --> b4
+  b1 --> b2
   b2 --> kind
   kind -->|"是"| valid
-  kind -->|"否"| rest
+  kind -->|"否"| b4
   valid -->|"是"| never
   valid -->|"否"| b3
   never --> b4
-  b3 --> capE
-  capE --> b4
-  rest --> b4
-  b4 --> b5
-  b5 --> b6
-  b6 --> done
+  b3 --> mv
+  mv -->|"是"| idx
+  mv -->|"否"| log
+  idx --> log
+  log --> b4
+  b4 --> done
 ```
 
 #### Mode B：Lint，第 1 到 8 项检查
 
+第 2 到 6 项、第 8 到 11 项、第 14 项由 `run_spec_checks.py` 查；第 1 项它只认 `docs/initiatives`，别的位置要自己看；第 15 项它看不出缩写；第 7、12、13、16 项由 AI 读了判断。
+
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：Mode B：Lint，第 2 步，<br/>一个文件或目录"])
+  start(["开始：Mode B：Lint，第 1、2 步，<br/>一个文件或目录"])
   k1{"根目录不对：有文档树在 docs/initiatives<br/>或 docs/FEATURE 下面，<br/>不在 docs/features 里吗？"}
   f1["问题：根目录不对"]
   k2{"类型目录不对：有一个提交的目录既不是<br/>七种类型，也不是五种研究类型吗？<br/>（raw 和 .scratch 只在本地，不算错）"}
@@ -226,7 +217,7 @@ flowchart TD
 
 #### Mode B：Lint，第 9 到 16 项检查
 
-按 `SKILL.md` 画成；health 字段的检查来自 `SPEC-HEALTH.md`。
+按 `SKILL.md` 和 `SPEC-STANDARD.md` 画成；health 字段的检查来自 `SPEC-HEALTH.md`。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -235,7 +226,7 @@ flowchart TD
   k9{"INDEX.md：有文件没被列进去（孤儿），<br/>或者列出的文件不存在（死链接）吗？"}
   f9["问题：INDEX.md 里有孤儿或悬空的条目"]
   k10{"有 docs/adr 目录吗（旧布局）？"}
-  f10["把它并进这个 feature 的 decision-history"]
+  f10["报告它；用户同意后，由 Mode C 把里面的决定<br/>并进各自 feature 的 decision-history"]
   kh{"可选的 health 字段都没有吗？"}
   fh["文档仍然合规：按 NICE 报告，<br/>不按 MUST"]
   k11{"核实过期：last_verified 比<br/>大约 90 天之前还早吗？"}
@@ -304,9 +295,9 @@ flowchart TD
   c3[/"3. 给出计划：每一处移动、合并<br/>和删除，以及各自的目标"/]
   ok{"4. 批准了吗？"}
   stop(["停止：只提议，然后等；没有批准<br/>绝不动手"])
-  c4["4. 动手做，重新生成 INDEX.md，<br/>并追加 Change Log 条目"]
+  c4["4. 动手做，再运行 spec.py index；<br/>每篇改过的文档用 spec.py log 加一行"]
   c5{"5. 合并会盖掉一个决定吗？"}
-  sup["加一条取代它的条目，<br/>不去改原来的那条"]
+  sup["用 spec.py decide 加一条取代它的决定，<br/>不去改原来的那条"]
   done(["结束"])
   start --> c1
   c1 --> c2
@@ -434,9 +425,9 @@ flowchart TD
   secs["章节可以加，绝不改名；必需的绝不删掉，<br/>可省的章节没内容就不写；<br/>必备标题不加编号"]
   supd{"有决定被取代了吗？"}
   strike["它留在 log 里，证据条目也留着：<br/>划掉旧的那一行，链接到取代它的条目；<br/>id 绝不重用"]
-  cl["Change Log 是最后一节：往后面追加，<br/>绝不加在前面，绝不删条目"]
+  cl["Change Log 是最后一节：用 spec.py log 往后面追加，<br/>绝不加在前面，绝不删条目"]
   tree{"有文件被新建、移动、<br/>改名或删除吗？"}
-  idx["重新生成 INDEX.md"]
+  idx["运行 spec.py index"]
   scr{"它是 raw 下面的草稿吗：研究、讨论<br/>或对抗审查的材料？"}
   local["只留在本地：不提交，<br/>也不把 raw 移进 .scratch"]
   std{"SKILL.md 和 SPEC-STANDARD.md 在类型、<br/>路径或名字上不一样吗？"}
@@ -606,7 +597,7 @@ flowchart TD
 
 #### 撞名
 
-撞名信号按 `SPEC-STANDARD.md`，怎么处理按 `NAMING.md` 画成。
+撞名信号按 `SPEC-STANDARD.md`，怎么处理按 `NAMING.md` 画成。`spec.py new` 遇到撞名会拒绝；它看不出缩写，要自己看。合并还是改名由用户选。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -727,7 +718,7 @@ flowchart TD
 
 #### 拆分文档
 
-按 `NAMING.md` 和 `SKILL.md` 的 Splitting and collisions 一节画成。
+按 `NAMING.md` 画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -1194,3 +1185,5 @@ flowchart TD
 | 0.5.0 | 2026-12-27 | 「精简文档」的流程图第 6 步跟着 skill 改：也不删做完的条目和它的标记（ARD-EH） |
 | 0.5.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变，流程图一张没动：User Stories、Implementation Decisions、Testing Decisions、Further Notes、Risks and Mitigations、Open Questions、Reversibility 七节里别处写过的去掉，只写在这里的四句搬进 Design（增减 skill、改契约和审 skill 时要做什么）；Flow 开头去掉画图时对照的提交号，和图里已经不用的「没有写」的说明。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.5.2 | 2026-12-28 | 两张流程图和「撞名」一节的开头：撞名信号现在列在 `SPEC-STANDARD.md`（ARD-EL） |
+| 0.6.0 | 2026-12-28 | spec-organize 改用脚本：Mode A、Mode B 两张图重画，Mode C、每个模式都适用的规则、撞名、拆分文档和两节 Lint 检查的说明跟着改；Design 写明固定的步骤由脚本做，spec-pipeline 只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.7.0 | 2026-12-28 | Mode B 的图：旧的 docs/adr 只报告，用户同意后由 Mode C 搬。按例外做（ARD-ED；这次改动是用户要求的） |

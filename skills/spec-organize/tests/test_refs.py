@@ -412,5 +412,7 @@ def test_ids_reports_a_ref_id_with_a_number_like_any_other_id(tmp_path, line):
 
 def test_spec_write_says_that_a_new_document_cites_too():
     """The step was for edits only, and in two real runs a new document copied the rule or linked to the whole file."""
-    step = next(line for line in (Path(__file__).resolve().parents[3] / "skills/spec-write/SKILL.md").read_text(encoding="utf-8").splitlines() if line.startswith("4. "))
-    assert "**A new document cites too:**" in step and "the label being the id alone" in step
+    text = (Path(__file__).resolve().parents[3] / "skills/spec-write/SKILL.md").read_text(encoding="utf-8")
+    step = text[text.index("\n4. ") : text.index("\n5. ")]
+    assert "**A new document cites too:**" in step and "never written out again, however short it is" in step
+    assert "`spec.py cite <from-file> <id>`" in step and "`spec.py cite <from-file> <file>:<line>`" in step

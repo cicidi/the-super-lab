@@ -72,11 +72,11 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 
 | 步 | 谁交给谁 | 交的是什么 | 结果落在哪里 | 交接写在哪里 |
 |---|---|---|---|---|
-| 1 | wayfinder、spec-write 或用户交给 spec-ingest | 已经有结论的材料：当前对话，或者本地的 `.md`、`.pdf`、`.txt` 文件。别的输入第一版不收 | 还没有落到任何地方 | `import-skills/wayfinder/SKILL.md`（下称 wayfinder 的 SKILL.md）的 Spec Creation & Spec-Review Checkpoint 一节；`skills/spec-write/SKILL.md` 的 Process 第 0 步；`skills/spec-ingest/SKILL.md` 的第 1 节 |
+| 1 | wayfinder、spec-write 或用户交给 spec-ingest | 已经有结论的材料：当前对话，或者本地的 `.md`、`.pdf`、`.txt` 文件。别的输入第一版不收 | 还没有落到任何地方 | `import-skills/wayfinder/SKILL.md`（下称 wayfinder 的 SKILL.md）的 From the map to the build 一节；`skills/spec-write/SKILL.md` 的 Process 第 0 步；`skills/spec-ingest/SKILL.md` 的第 1 节 |
 | 2 | spec-ingest 交给 spec-write | 用户确认过的分拣表：每个条目一行，写着原话、出处、文档类型和目标 feature。另外交出输入清单和出处是 UNKNOWN 的条目清单 | 分拣表在 `docs/features/<f>/raw/state/spec-ingest/<日期>-sort.md`；feature 还没确认时在 `docs/state/spec-ingest-<暂用名>/` 下。两处都不提交 | `skills/spec-ingest/SKILL.md` 的第 5、7 节 |
 | 3 | spec-write 写进仓库 | spec 文档。写进哪个文件、新建还是修改、用什么编号，都由 spec-write 决定 | `docs/features/<f>/` 下的 PRD、design、decision-history、impl-plan、test-plan，随后提交 | `skills/spec-ingest/SKILL.md` 的第 4、7 节；`skills/spec-write/SKILL.md` 的 Process 一节 |
-| 4 | spec-write 或 wayfinder 交给 spec-review | 要提交的 spec 文档。提交之前先问用户要不要审查；用户说要，spec-write 自己调用 spec-review（SDD 的 ARD-EI） | 审查报告在 `docs/features/<f>/raw/review/` 下，不提交。提交说明里写一行 `Spec-Review:`，值是报告的路径，用户不要审查时是 `skipped by user` | `skills/spec-write/SKILL.md` 的 Process 第 14 步；wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条；`skills/spec-review/SKILL.md` 的 Branch A |
-| 5 | impl-plan 交给 spec-ticket | impl-plan 里每个还没完成的 `IMPL-*` 任务，以及任务之间的依赖 | 每个任务一张子工单，挂在这个 feature 的总 issue 下：有地图时是地图，没有时是标题为 `[<f>] feature` 的母工单。工单带 `feature:<f>`、本机的 host 标签、`project:<代码仓库>` 和 `ready-for-agent` 四个标签。状态是已完成或不做的任务不开工单 | `skills/spec-ticket/SKILL.md` 的 Process 第 1 到 8 步和 Ticket content 一节 |
+| 4 | spec-write 或 wayfinder 交给 spec-review | 要提交的 spec 文档。提交之前先问用户要不要审查；用户说要，spec-write 自己调用 spec-review（SDD 的 ARD-EI） | 审查报告在 `docs/features/<f>/raw/review/` 下，不提交。提交说明里写一行 `Spec-Review:`，值是报告的路径，用户不要审查时是 `skipped by user` | `skills/spec-write/SKILL.md` 的 Process 第 14 步；wayfinder 的 SKILL.md 的 SDD progress record 一节里 Before a commit or push of spec docs 一段；`skills/spec-review/SKILL.md` 的 Design review 一节 |
+| 5 | impl-plan 交给 spec-ticket | impl-plan 里每个还没完成的 `IMPL-*` 任务，以及任务之间的依赖 | 每个任务一张子工单，挂在这个 feature 的总 issue 下：有地图时是地图，没有时是标题为 `[<f>] feature` 的母工单。工单带 `feature:<f>`、本机的 host 标签、`project:<代码仓库>` 和 `ready-for-agent` 四个标签。状态是已完成或不做的任务不开工单 | `skills/spec-ticket/SKILL.md` 的 open 小节；工单由脚本 `sdd_tracker.py open` 写 |
 | 6 | tracker 交给 implement | 这个 feature 上一次的交接，以及还开着的工单 | implement 先运行 spec-ticket 的 `resume` 读交接，再挑一张没有被未完成的工单挡住的工单，用 spec-ticket 的 `claim` 认领。认领是工单上的 `claimed` 标签加一条 `claimed-by:` 评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 resume 和 claim 两小节 |
 | 7 | implement 交给 auto-tdd | 写代码这一步，在事先商量好的测试接入点上做 | 代码和测试。auto-tdd 每通过一步提交一次，并把它跑过的测试用例的结果写进 test-plan | `import-skills/implement/SKILL.md` 的开头一段；`skills/auto-tdd/SKILL.md` 的 Incremental Commits 和 The test-plan 两小节 |
 | 8 | implement 交给审查 | 做完的全部改动。先用 matt-code-review，没有装时用通用的 `/code-review` | 审查通过以后提交到当前分支 | `import-skills/implement/SKILL.md` 的开头一段 |
@@ -86,10 +86,10 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 | 12 | implement 交给下一个会话 | 提前停下、PR 合并以后、会话快结束时，还剩什么没做 | spec-ticket 的 `handoff` 在这个 feature 的总 issue 下写一条交接评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 handoff 小节 |
 | 13 | PR 合并以后交给 spec-publish | 合并进主干的 spec 和它的 HTML 页面 | 本机网站 `http://localhost:8099/specs/` 上这个项目的站点 | wayfinder 的 SKILL.md 的 Spec site 一节；`skills/spec-publish/SKILL.md` 的 Process 一节。详见 DSGN-BT |
 
-要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 `ww tracker resolve`。这条命令用不了时到哪里找，见 SDD pipeline 的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。wayfinder 和 implement 用同一个办法（`skills/spec-ticket/SKILL.md` 的 Process 第 3 步；提交 `49686d9`，2026-12-16）。
+第 5、6、11、12 步在 tracker 上的动作都由脚本 `tools/sdd_tracker.py` 做，spec-ticket 的 `SKILL.md` 写什么时候用哪个命令。用哪个 tracker 也由脚本找，按什么顺序找见 SDD pipeline 的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。wayfinder 和 implement 先加载 spec-ticket，用同一个脚本（SDD 的 ARD-EM）。
 SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用（[SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）。
-本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 `~/.ww/tracker/<f>/issues/` 下的 markdown 文件，不再放在 feature 的 `raw/state/` 目录里（`skills/spec-ticket/SKILL.md` 的 Adapters 一节里 local 小节）。
-第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（`import-skills/implement/SKILL.md` 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。
+本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 `~/.ww/tracker/<f>/issues/` 下的 markdown 文件，不再放在 feature 的 `raw/state/` 目录里（spec-ticket design 的 DSGN-Q）。
+第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（`import-skills/implement/SKILL.md` 的 Ticket status 一节）。在 Jira 上脚本会停下，模型照 `skills/spec-ticket/JIRA.md` 手工做，这份说明没有在真的 Jira 上试过。
 tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的（同一节的末尾）。
 
 ### DSGN-BQ — 步骤之间的检查
@@ -103,17 +103,17 @@ tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的
 | 第一次编辑文件 | 这个工作目录的 `CLAUDE.local.md` 写着当前的 feature | 编辑被拒绝，agent 要先问用户这是什么工作，再激活 feature | 程序：walter-worker 装的 hook，也就是每次编辑之前自动运行的一段检查（[SDD 的 ARD-DB](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-db)）；说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节 |
 | 提交 spec 文档 | 提交说明里有 `Tracker:` 一行和 `Spec-Review:` 一行。只改进度标记的提交不用 `Spec-Review:` 一行 | 提交被拒绝 | 程序：`tools/git-hooks/commit-msg` 调用 `tools/check_commit_gates.py`（[SDD 的 ARD-CQ](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-DE](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-de)）。它查这两行在不在，不查审查的质量 |
 | 提交 spec 文档 | HTML 站点已经用 `python3 tools/build_sdd_site.py` 重建，和 markdown 一致 | 提交的页面是旧的 | 说明：`skills/spec-write/SKILL.md` 的 Process 第 15 步（[SDD 的 ARD-CF](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cf)） |
-| 进入 Downstream 阶段 | 没有阻塞的未决问题；PRD 写清了限制、偏好、时间、资源、工具五项；design 写清了接口和边界 | 不开始写 impl-plan、test-plan，也不开工单 | 说明：wayfinder 的 SKILL.md 的 SDD progress record 一节（pipeline design 的 PIPE-E-A、PIPE-E-B、PIPE-E-C） |
-| spec-ticket 开工单 | impl-plan 存在，并且有 `## IMPL-X — <标题>` 这样的小节 | 停下，提示先用 spec-write 写 impl-plan | 说明：`skills/spec-ticket/SKILL.md` 的 Process 第 1 步 |
-| spec-ticket 开工单 | design 的 Open Questions 表里没有 Blocking 写 `yes` 或 `是` 的行 | 停下并列出这些行，一张工单都不开 | 说明：同一文件的 Process 第 2 步。它读本 feature 的入口文件 `<feature 目录>/design/<f>-design.md`，以及下面每一级子 feature 的入口文件；不读分篇，也不读父 feature 的（SDD 的 ARD-DJ；spec-ticket 的 ARD-U） |
-| spec-ticket 开工单 | 任务之间的依赖没有成环 | 停下并报出环上的任务，一张工单都不开 | 说明：同一文件的 Process 第 5 步 |
-| spec-ticket 在 GitHub 或 Jira 上开工单 | 用户看过要建的工单清单并同意 | 不建。本地 tracker 不问 | 说明：同一文件的 Process 第 6 步 |
-| implement 开始做一张工单 | 挡住它的工单都已完成；没有别的会话正认领着它 | 不开始。`claim` 发现 24 小时内有别人认领过、之后又没有交接时会停下 | 说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 claim 小节 |
-| implement 把工单标成完成 | 测试通过，审查结束 | 工单留着不关 | 说明：同上两处 |
+| 进入 Downstream 阶段 | 没有阻塞的未决问题；PRD 写清了限制、偏好、时间、资源、工具五项；design 写清了接口和边界 | 不开始写 impl-plan、test-plan，也不开工单 | 程序：前两项由 `run_spec_checks.py --ready` 列出来；第三项由 AI 看 design。说明：wayfinder 的 SKILL.md 的 SDD progress record 一节（pipeline design 的 PIPE-E-A、PIPE-E-B、PIPE-E-C） |
+| spec-ticket 开工单 | impl-plan 存在，并且有 `## IMPL-X — <标题>` 这样的小节 | 停下，提示先用 spec-write 写 impl-plan | 程序：`sdd_tracker.py open` |
+| spec-ticket 开工单 | design 的 Open Questions 表里没有 Blocking 写 `yes` 或 `是` 的行 | 停下并列出这些行，一张工单都不开 | 程序：`sdd_tracker.py open`。它读本 feature 的入口文件 `<feature 目录>/design/<f>-design.md`，以及下面每一级子 feature 的入口文件；不读分篇，也不读父 feature 的（SDD 的 ARD-DJ；spec-ticket 的 ARD-U） |
+| spec-ticket 开工单 | 任务之间的依赖没有成环 | 停下并报出环上的任务，一张工单都不开 | 程序：`sdd_tracker.py open` |
+| spec-ticket 在 GitHub 或 Jira 上开工单 | 用户看过要建的工单清单并同意 | 不建。本地 tracker 不问 | 说明：`skills/spec-ticket/SKILL.md` 的 open 小节。脚本在 GitHub 上没有 `--yes` 就只列清单，但它不知道有没有问过用户 |
+| implement 开始做一张工单 | 挡住它的工单都已完成；没有别的会话正认领着它 | 不开始。`claim` 发现 24 小时内有别人认领过、之后又没有交接时会停下 | 程序：`sdd_tracker.py claim`；说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节 |
+| implement 把工单标成完成 | 测试通过，审查结束 | 工单留着不关 | 说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节和 `skills/spec-ticket/SKILL.md` 的 done 小节；脚本只看得到提交，看不到测试 |
 
 这些规则里哪些有程序检查，implement design 的分篇 [ticket 状态](../features/implement/design/implement-design-ticket-status.md) 的 DSGN-J-C 有一张更细的表。
-spec-ticket 的几项检查有夹具测试：`skills/spec-ticket/tests/fixtures/` 下有六个夹具目录，其中 `blocking-ques` 和 `cycle` 两个是该停下的反例；本地运行的结果用 `tools/check_spec_ticket_fixture.py` 对照期望清单。
-三个 `SKILL.md` 里写没写这些 tracker 规则，有静态测试：`skills/spec-organize/tests/test_tst_af_tracker.py`，2026-12-25 在提交 `660a6b1` 上运行，4 个测试全部通过。
+spec-ticket 的几项检查有夹具测试：`skills/spec-ticket/tests/fixtures/` 下有七个夹具目录，其中 `blocking-ques` 和 `cycle` 两个是该停下的反例；`tests/test_sdd_tracker_open.py` 运行脚本，再用 `tools/check_spec_ticket_fixture.py` 对照期望清单。
+三个 `SKILL.md` 里写没写这些 tracker 规则，有静态测试：`skills/spec-organize/tests/test_tst_af_tracker.py` 和 `tests/test_skill_commands.py`，结果见 SDD test-plan 的 TST-AF 和 TST-BU。
 
 ### DSGN-BR — 人在哪里做决定
 
@@ -122,7 +122,7 @@ spec-ticket 的几项检查有夹具测试：`skills/spec-ticket/tests/fixtures/
 | 分拣表分得对不对 | spec-ingest 只问这一个问题。用户可以改一行的类型或 feature、删行、定下标着待定的行。它不向用户要新的事实 | `skills/spec-ingest/SKILL.md` 的第 6 节 |
 | 新 feature 的名字，以及这个仓库要不要放 spec 文档 | spec-ingest 提一个暂用名，等人确认。人不想在这个仓库放 spec 文档时就停下，不改成把 spec 发成 issue | `skills/spec-ingest/SKILL.md` 的第 4 节 |
 | 提交 spec 之前要不要先跑 spec-review | 先问用户，回答写进提交说明。用户没有明说不要时，不能写 `skipped by user` | `skills/spec-write/SKILL.md` 的 Process 第 14 步 |
-| 要不要在 GitHub 或 Jira 上真的建工单 | spec-ticket 列出要建的工单和要加的依赖，问一次 | `skills/spec-ticket/SKILL.md` 的 Process 第 6 步 |
+| 要不要在 GitHub 或 Jira 上真的建工单 | spec-ticket 列出要建的工单和要加的依赖，问一次 | `skills/spec-ticket/SKILL.md` 的 open 小节 |
 | 写代码用基本模式还是自动模式 | auto-tdd 开头只问这一个问题 | `skills/auto-tdd/SKILL.md` 的 Step 0 |
 | 要不要跑会花钱的第二层测试，也就是让一个真实的大语言模型扮演用户 | auto-tdd 在第一次跑之前问一次。用户不同意就跳过，并在报告里写明 | `skills/auto-tdd/SKILL.md` 的 Agent B 小节 |
 | 代码和 spec 说法不一致时以哪边为准 | implement 两边都不悄悄改。它列出两边的证据，问用户 | `import-skills/implement/SKILL.md` 的 Skill Dependencies 一节的最后一段 |
@@ -166,3 +166,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 0.3.0 | 2026-12-27 | DSGN-BP 第 9 步：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |
 | 0.4.0 | 2026-12-27 | 交接表第 4 行：用户同意审查以后，spec-write 自己调用 spec-review；第 1 行：手里有现成的材料时 spec-write 也调用 spec-ingest（SDD 的 ARD-EI） |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.6.0 | 2026-12-28 | 交接、检查和人做决定三张表跟上脚本：在 tracker 上的步骤和开工单前的检查由 `sdd_tracker.py` 做，进 Downstream 前由 `--ready` 查；出处改成 skill 现在的小节（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

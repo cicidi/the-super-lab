@@ -229,9 +229,9 @@
 <tr>
 <td id="TST-Y"><a id="tst-y"></a><a class="id-ref" href="#TST-Y">TST-Y</a></td>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-S">PRD-S</a></td>
-<td>生成样例 spec 的提示带着 spec-write；问题最多交回两轮</td>
-<td><a href="../../../../../../../tests/test_run_gold_eval_grill.py"><code>tests/test_run_gold_eval_grill.py</code></a> 的 <code>test_the_prompt_carries_the_skill_under_test</code>、<code>test_findings_go_back_to_the_model_for_two_rounds_at_most</code></td>
-<td>通过 2026-12-26</td>
+<td>生成样例 spec 的提示带着 spec-write，还有 <code>spec.py new</code> 的五份模板和「不能运行脚本」的说明，<a class="id-ref" href="#TST-F">TST-F</a> 的每种输入也一样；问题最多交回两轮</td>
+<td><a href="../../../../../../../tests/test_run_gold_eval_grill.py"><code>tests/test_run_gold_eval_grill.py</code></a> 的 <code>test_the_prompt_carries_the_skill_under_test</code>、<code>test_the_prompt_stands_in_for_the_scripts_the_model_cannot_run</code>、<code>test_findings_go_back_to_the_model_for_two_rounds_at_most</code>；<a href="../../../../../../../tests/test_run_judged_cases.py"><code>tests/test_run_judged_cases.py</code></a> 的 <code>test_every_writer_gets_the_templates_because_it_has_no_tools</code></td>
+<td>通过 2026-12-28</td>
 </tr>
 <tr>
 <td id="TST-Z"><a id="tst-z"></a><a class="id-ref" href="#TST-Z">TST-Z</a></td>
@@ -409,6 +409,11 @@
 <td>0.14.0</td>
 <td>2026-12-28</td>
 <td>新增 <a class="id-ref" href="#TST-AU">TST-AU</a> 到 <a class="id-ref" href="#TST-AX">TST-AX</a>：<code>--ready</code>、新的检查、<code>build_sdd_site.py --check</code> 和 <code>compare_review_report.py --finish</code>，都跑过，通过；开头不再列用例的编号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#TST-Y">TST-Y</a> 加上模板和不能运行脚本的说明，重跑，通过（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

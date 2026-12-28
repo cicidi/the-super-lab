@@ -3,6 +3,9 @@ runner reads the judge's answer right. Canned answers only; no test here calls a
 
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -106,7 +109,7 @@ def test_a_clean_report_that_cannot_be_read_is_not_a_clean_report(report):
         runner.serious_findings(report)
 
 
-@pytest.mark.parametrize("body", ["无。", "None.", "(none)", ""])
+@pytest.mark.parametrize("body", ["无。", "None.", "(none)", "", "Nothing deferred.", "| # | Issue |\n|---|---|\n\nNothing is deferred."])
 def test_a_clean_report_may_say_there_is_nothing(body):
     assert runner.serious_findings(f"## Critical (5)\n{body}\n\n## Important (4)\n{body}\n") == []
 
@@ -116,15 +119,16 @@ def test_the_clean_input_holds_the_sample_and_the_two_files_it_cites(tmp_path):
     files = {p.relative_to(tmp_path / "input").as_posix() for p in (tmp_path / "input").rglob("*") if p.is_file()}
     gold = "skills/spec-organize/tests/gold/v1"
     assert {f for f in files if f.startswith("skills/")} == {f"{gold}/context.md", f"{gold}/requirement.md"}
-    specs = files - {f"{gold}/context.md", f"{gold}/requirement.md"}
+    specs = files - {f"{gold}/context.md", f"{gold}/requirement.md"} - {".gitignore", "docs/INDEX.md"}
+    assert len(files) - len(specs) == 4  # a repository with specs has the last two; without them a report names their absence
     assert len(specs) == 5 and all(f.startswith("docs/features/iphone-purchase/") for f in specs)
 
 
 def test_the_clean_plugin_leaves_out_what_gives_the_answers_away(tmp_path, monkeypatch):
     root = tmp_path / "root"
     sdd = "docs/features/spec-driven-development"
-    kept = ["skills/spec-review/SKILL.md", "skills/spec-organize/SPEC-STANDARD.md", "tools/a.py", f"{sdd}/design/d.md"]
-    left_out = ["skills/spec-review/tests/cases/x/expected.yaml", "skills/spec-organize/tests/gold/v1/context.md",
+    kept = ["skills/spec-review/SKILL.md", "skills/spec-review/tests/run_semantic_cases.py", "skills/spec-organize/SPEC-STANDARD.md", "tools/a.py", f"{sdd}/design/d.md"]
+    left_out = ["skills/spec-review/tests/cases/x/expected.yaml", "skills/spec-review/tests/README.md", "skills/spec-organize/tests/gold/v1/context.md",
                 "skills/spec-organize/tests/runs/1/r.md", f"{sdd}/raw/review/r.md",
                 f"{sdd}/test-plan/results.md"]  # tells what earlier reviews of the sample found
     for name in kept + left_out:
@@ -133,6 +137,34 @@ def test_the_clean_plugin_leaves_out_what_gives_the_answers_away(tmp_path, monke
     monkeypatch.setattr(runner, "ROOT", root)
     plugin = runner.make_plugin(tmp_path)
     assert [f for f in kept + left_out if (plugin / f).exists()] == kept
+
+
+def test_a_reviewer_may_run_each_script_the_skill_names_and_they_work_from_the_plugin(tmp_path):
+    """SKILL.md, the permissions of a run and the files of the throwaway plugin fit together."""
+    plugin, repo = runner.make_plugin(tmp_path), tmp_path / "repo"
+    skill = (ROOT / "skills/spec-review/SKILL.md").read_text(encoding="utf-8").replace("${CLAUDE_PLUGIN_ROOT}", str(plugin))
+    named = re.findall(r'`(python3 "[^`]+)`', skill)
+    allowed = [rule[len("Bash("):-len("*)")] for rule in runner.allowed_scripts(plugin)]
+    assert len(named) == 3 and all(any(command.startswith(rule) for rule in allowed) for command in named), named
+
+    shutil.copytree(runner.CASES / "semantic-documents-disagree/input", repo)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    values = {"<feature>": "note-trash", "<name>": "trash", "<f>": "note-trash"}
+
+    def run(command):
+        for name, value in values.items():
+            command = command.replace(name, value)
+        return subprocess.run(command, shell=True, cwd=repo, capture_output=True, text=True)
+
+    new, checks, finish = (next(c for c in named if script in c) for script in ("/spec.py", "/run_spec_checks.py", "--finish"))
+    made = run(new)
+    assert made.returncode == 0, made.stderr
+    mode, report = made.stdout.splitlines()[:2]
+    assert mode == "Full Adversarial Review" and Path(report).is_file()
+    assert "# findings:" in run(checks).stdout
+    values["<report>"] = report
+    unfilled = run(finish)
+    assert unfilled.returncode == 1 and "Traceback" not in unfilled.stderr and "verdict" in unfilled.stdout, unfilled
 
 
 def fake_review(replies, seen):

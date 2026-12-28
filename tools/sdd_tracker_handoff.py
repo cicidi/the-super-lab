@@ -11,7 +11,7 @@ from pathlib import Path
 import ww_folder
 from sdd_tracker_docs import blocking, feature_dir, standing
 from sdd_tracker_issues import holds, is_brief, is_main, main_issue, named, need_feature, tracker_line
-from sdd_tracker_store import Local, checkout, git, now, run, who, written
+from sdd_tracker_store import NO_FEATURE, Local, checkout, git, now, run, who, written
 
 HINT = "<fill in"  # what a line that nobody filled in still holds
 FIELDS = {"phase": "Create | Map | Converge | Downstream", "本次做了": "3 to 6 items, results not steps",
@@ -21,7 +21,7 @@ FIELDS = {"phase": "Create | Map | Converge | Downstream", "本次做了": "3 to
 SECRET = re.compile(r"\b(?:gh[pousr]_|github_pat_|glpat-|sk-|xox[abeoprs]-|AKIA|AIza)[\w-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY")
 NEXT = {"Create": "research for more background (optional)",
         "Map": "the interview method of research to find unknowns and help with the split (optional); once the user has confirmed name and split, "
-               "`ww feature create` (must)",
+               "make its folder docs/features/<name> (must)",
         "Converge": "spec-write when a document changes (must); run_spec_checks.py after one was created, moved or merged (must)",
         "Downstream": "spec-write for the test-plan and the impl-plan, then run_spec_checks.py (must)"}
 
@@ -149,7 +149,7 @@ def _last_handoff(tracker, main: dict | None) -> str:
 
 def resume(tracker, args) -> None:
     if not tracker.feature:
-        print("No feature is active in CLAUDE.local.md, so there is nothing to resume. Ask the user which one it is and add --feature <name>.")
+        print(NO_FEATURE)
         return
     root, me, main = checkout(), who(), main_issue(tracker)
     print(_last_handoff(tracker, main))
@@ -170,8 +170,11 @@ def resume(tracker, args) -> None:
         print(f"- claimed: {named(one)} — " + (f"held by {holds(one)}" if holds(one) else "handed off or over 24 hours old, may be taken over"))
     said = [text for _, text in main["comments"]]
     last = max((n for n, text in enumerate(said) if text.startswith("## Handoff")), default=-1)
+    # Of local files the handoffs stand in map.md, also when _feature.md is the main issue (ARD-X), and neither line has a time.
+    diary = tracker.dir / "map.md" if not tracker.repo else None
+    gone = re.findall(r"(?m)^## Handoff — .+ — (\S+ @ [^\s（]+)", diary.read_text(encoding="utf-8")) if diary and diary.is_file() else []
     for text in said[last + 1:]:
-        if text.startswith("branch: ") and not text.startswith(f"branch: {me} "):
+        if text.startswith("branch: ") and not text.startswith(tuple(f"branch: {branch} " for branch in (me, *gone))):
             print(f"- may still be active, do not take its claims: {text.splitlines()[0]}")
     phase = _phase(main)
     if phase in NEXT:

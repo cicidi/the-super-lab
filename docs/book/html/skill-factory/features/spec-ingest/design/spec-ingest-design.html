@@ -44,7 +44,7 @@
 <li>作为维护者，我希望写进哪个文件只由 spec-write 一处决定，规则不分叉。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 只有一个 SKILL.md，不带脚本。分类、找出处由 agent 按本篇的规则做。 空的分拣表可以由命令 <code>tools/spec.py new &lt;feature&gt; sort-table</code> 建（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>）；到 2026-12-28 本 skill 还没有调用它。 pdf 用 agent 的文件读取工具读，不另装解析库（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-C">PRD-C</a>）。 分拣表存为 <code>docs/features/&lt;f&gt;/raw/state/spec-ingest/&lt;date&gt;-sort.md</code>；写之前先确认 git 会忽略它，不会就加进本机的 <code>info/exclude</code>；加不了也照样写表，并告诉用户 git 还没有忽略它（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）。</p>
+<p>skill 只有一个 SKILL.md，自己不带脚本。分类、找出处由 agent 按本篇的规则做。 空的分拣表由命令 <code>tools/spec.py new &lt;feature&gt; sort-table</code> 建（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>，<a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">SDD 的 ARD-EM</a>）。它定路径和文件名，写表头，并让 git 忽略这个文件；agent 填表里的内容。 pdf 用 agent 的文件读取工具读，不另装解析库（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-C">PRD-C</a>）。 分拣表存为 <code>docs/features/&lt;f&gt;/raw/state/spec-ingest/&lt;date&gt;-sort.md</code>；git 没有忽略它时，命令把这两个目录加进本机的 <code>info/exclude</code>，不动 <code>.gitignore</code>；加不了也照样建表，并说明 git 还没有忽略它，agent 把这句话告诉用户（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）。命令不在时，agent 照同样的规则手写这张表，加进 <code>info/exclude</code> 以后再用 <code>git check-ignore</code> 查一次；它打印出路径，才算忽略了。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 输入。</strong> 第一版只接受两种输入（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-C">PRD-C</a>）。 一是当前聊天的上下文：从用户指定的起点到现在的消息；没指定起点就用整段会话。 二是本地文件：扩展名为 <code>.md</code>、<code>.pdf</code>、<code>.txt</code> 的路径，可以一次给多个。 给了网址、音视频、代码目录等其他输入时，spec-ingest 停下，说明第一版不支持，并列出以后的方向。 pdf 没有文字层（例如扫描件）读不出字时，同样停下报告，不猜内容，并建议把每一页存成图片、先用 pic-to-txt 转成文字（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 切条目，带出处。</strong> 每个条目只说一件事。一句话同时含需求和理由时，拆成两条：需求归 PRD，理由作为背后的决定归 decision-history。 出处的写法：聊天消息写&quot;用户 日期（会话 id 前缀）&quot;；文件写行里点名的人或引用，再加路径和行号（pdf 加页码）。 文件里既没点名也没引用的事实，出处写 UNKNOWN 并附位置；待定问题不需要依据，只写位置。 只提到一类来源、读者没法去查的说法（如「按国家标准」「业界都这样」，没有文件名、编号或链接），不算引用，出处照样写 UNKNOWN。 找不到出处的条目，出处写 UNKNOWN，内容照样保留（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-G">PRD-G</a>）。 agent 自己推出来、输入里没有明说的内容，不算条目，不进表。 聊天里只有用户说过、或者对着 agent 的某条建议明确同意的，才是条目（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）。笼统的一句「好主意」不算同意其中每一条。 没被同意的建议不进表，在表下面用一行列出来，用户想要就自己说。 理由也一样：用户说了它是理由才写；两句话挨在一起不算，写 UNKNOWN。</p>
@@ -87,14 +87,14 @@
 </tbody></table></div>
 <p>一个决定没有说理由时，仍归 decision-history，理由写 UNKNOWN。 需求和行为难分时这样看：不管怎么做都要满足的需要或限制，归 PRD；某个部件具体做成什么样、怎么动作（形状、尺寸、方向），归 design。 一个条目归不进任何一行，或同时像两行时，标&quot;待定&quot;，在分拣表里请用户选（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 目标 feature。</strong> 先找条目属于哪个已有的 <code>docs/features/&lt;f&gt;/</code>。 没有合适的 feature 时，spec-ingest 不建新目录；它提议一个暂定名，写进分拣表，到 <a class="id-ref" href="#DSGN-H">DSGN-H</a> 一起确认（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。 确认前，分拣表放在 <code>docs/state/spec-ingest-&lt;暂定名&gt;/</code> 下，不提交；地图已搬进 tracker（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>，<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-J">ARD-J</a>）。 仓库里还没有 <code>docs/features/</code> 时走同一条路：人确认名字后，由 spec-write 建第一个 feature 目录；人不想在这个仓库放 spec 就停（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-M">ARD-M</a>）。</p>
-<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 新文档还是改旧文档：由 spec-write 定。</strong> spec-ingest 只定文档类型和目标 feature，不定写进哪个文件（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 2、3 步决定（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-B">PRD-B</a>）。 所以 spec-write 的 SKILL.md 不用改。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 交给 spec-write 的内容。</strong> 交接物就是分拣表，每行一个条目，列为： 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 同一天已经有一张表时，新表的文件名后面加 <code>-2</code>、<code>-3</code>，不盖掉旧的。 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。 永久 ID（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-A">PRD-A</a> 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。 spec-write 照常遵守每次编辑的大小上限，见 SDD 的 <a href="../../../../spec-driven-development/prd/spec-driven-development-prd.html">PRD-C</a>；表很长时，它分多次编辑（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CE">ARD-CE</a>）。</p>
+<p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 新文档还是改旧文档：由 spec-write 定。</strong> spec-ingest 只定文档类型和目标 feature，不定写进哪个文件（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 3、4 步决定（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-B">PRD-B</a>）。 所以 spec-write 的 SKILL.md 不用改。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 交给 spec-write 的内容。</strong> 交接物就是分拣表，每行一个条目，列为： 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-I">ARD-I</a>）。 同一天已经有一张表时，命令给新表的文件名加 <code>-2</code>、<code>-3</code>，不盖掉旧的。 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。 永久 ID（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-A">PRD-A</a> 这类）由 spec-write 按现有文档的下一个空字母分配，spec-ingest 不分配。 spec-write 照常遵守每次编辑的大小上限，见 SDD 的 <a href="../../../../spec-driven-development/prd/spec-driven-development-prd.html">PRD-C</a>；表很长时，它分多次编辑（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CE">ARD-CE</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不访谈，不设计接缝。</strong> spec-ingest 不向用户追问新内容，只整理输入里已有的东西（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-F">ARD-F</a>）。 to-spec 第 2 步的&quot;测试接缝确认&quot;去掉（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-G">ARD-G</a>）：设计接缝是新的设计工作，不是分拣。 输入里已有的接缝或测试说法，按 <a class="id-ref" href="#DSGN-C">DSGN-C</a> 分到 design 的 Testing Decisions 或 test-plan。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 写入前确认一次。</strong> spec-ingest 把分拣表给用户看，只问一次：分得对不对，feature 名字对不对。 用户可以改某行的去向、删行、裁定&quot;待定&quot;的行。确认后才交给 spec-write（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-F">ARD-F</a>）。 用户不确认，spec-ingest 就停在这里，什么都不写。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 报告。</strong> 交接完成后，spec-ingest 向用户报告： 各文档类型分到几条；spec-write 新建和改了哪些文档；UNKNOWN 清单；新开的 QUES；被拒绝的输入及原因。 它不建 tracker 上的 issue（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-H">ARD-H</a>）。要建工单，用户接着跑 <a href="../../spec-ticket/design/spec-ticket-design.html">spec-ticket</a>。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 名字和替换 to-spec。</strong> skill 名为 spec-ingest（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-E">PRD-E</a>）。 <code>skills/to-spec/</code> 已在 commit <code>5370f61</code> 删掉；同一个改动里改指了 <code>grep -rln &#x27;to-spec\|to-tickets&#x27;</code> 找到的每个文件，改前改后各查一次（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-K">ARD-K</a>）。 顺序：本 spec、spec-review、用户审阅、SKILL.md、删旧并改指（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-E">ARD-E</a>）。</p>
 <h3 id="flow">Flow</h3>
-<p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 画成。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
 <h4 id="1-检查输入">1. 检查输入</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -213,12 +213,13 @@ flowchart TD
   fits{&quot;有合适的现有 feature 吗？&quot;}
   propose[&quot;不要建目录：提出一个暂定名，写进分拣表；&lt;br/&gt;到第 6 步和分拣表一起确认&quot;]
   leave[&quot;不要决定是新建文档还是改现有文档、&lt;br/&gt;哪个文档说了算、冲突怎么解决：&lt;br/&gt;这些由 spec-write 在它自己的步骤里做&quot;]
-  s5[&quot;5. 写分拣表：没有目标文件列和动作列；&lt;br/&gt;同一天已有一张就加 -2；&lt;br/&gt;永久 ID 由 spec-write 分配&quot;]
-  ign{&quot;git check-ignore 说&lt;br/&gt;这个路径被忽略吗？&quot;}
-  excl[&quot;把 docs/state/ 和 docs/features/**/raw/&lt;br/&gt;加进本机的 info/exclude，再查一次；&lt;br/&gt;加不了就照样写表，并告诉用户&quot;]
-  conf{&quot;feature 已经确认了吗？&quot;}
+  s5[[&quot;5. spec.py new 加 feature 或暂定名，类型写&lt;br/&gt;sort-table：建一张空的分拣表并打印路径；&lt;br/&gt;同一天已有一张就加 -2&quot;]]
+  conf{&quot;docs/features 里已经有&lt;br/&gt;这个 feature 吗？&quot;}
   pathF[&quot;路径：docs/features/F/raw/state/&lt;br/&gt;spec-ingest/DATE-sort.md&quot;]
-  pathW[&quot;路径：docs/state/&lt;br/&gt;spec-ingest-WORKING-NAME/DATE-sort.md&quot;]
+  pathW[&quot;路径：docs/state/&lt;br/&gt;spec-ingest-WORKING-NAME/DATE-sort.md，&lt;br/&gt;表头写着名字还没有确认&quot;]
+  ign{&quot;命令说 git 忽略不了&lt;br/&gt;这个文件吗？&quot;}
+  excl[&quot;告诉用户，而且不提交这个文件；&lt;br/&gt;接着往下做&quot;]
+  fill[&quot;填表：每个条目一行，再填输入、&lt;br/&gt;被拒绝的输入和 UNKNOWN 清单；&lt;br/&gt;没有目标文件列和动作列；&lt;br/&gt;永久 ID 由 spec-write 分配&quot;]
   to6([&quot;转到：6 到 8. 确认、交接、报告&quot;])
   start --&gt; s4
   s4 --&gt; fits
@@ -227,13 +228,14 @@ flowchart TD
   propose --&gt; leave
   leave --&gt; s5
   s5 --&gt; conf
-  conf --&gt;|&quot;是&quot;| pathF
-  conf --&gt;|&quot;否（feature 还&lt;br/&gt;没有确认）&quot;| pathW
+  conf --&gt;|&quot;有&quot;| pathF
+  conf --&gt;|&quot;没有&quot;| pathW
   pathF --&gt; ign
   pathW --&gt; ign
-  ign --&gt;|&quot;是，或者这里&lt;br/&gt;不是 git 仓库&quot;| to6
-  ign --&gt;|&quot;否&quot;| excl
-  excl --&gt; to6</pre>
+  ign --&gt;|&quot;没有说&quot;| fill
+  ign --&gt;|&quot;说了&quot;| excl
+  excl --&gt; fill
+  fill --&gt; to6</pre>
 <h4 id="6-到-8-确认交接报告">6 到 8. 确认、交接、报告</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -462,6 +464,16 @@ flowchart TD
 <td>0.5.0</td>
 <td>2026-12-28</td>
 <td>Implementation Decisions：指出建分拣表的命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td>分拣表改由 <code>spec.py new … sort-table</code> 建：Implementation Decisions、<a class="id-ref" href="#DSGN-F">DSGN-F</a>，Flow 的「4 和 5」一图；<a class="id-ref" href="#DSGN-E">DSGN-E</a> 里 spec-write 的步骤号改对。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-28</td>
+<td>手写分拣表时，加进 exclude 以后再查一次 git 有没有忽略它。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>
