@@ -100,7 +100,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 **文件名规则。** 提交的文档放在它那种类型的目录里，文件名以 `<f>-<type>` 开头。例外有两种：`raw/` 下的草稿，和辅助文件，也就是被正式文档引用、自己没有 `type` 的 .md 文件。入口文件和分篇怎么命名、辅助文件的准确条件，见 SPEC-STANDARD.md 的 [Path & filename](SPEC-STANDARD.md#path--filename-must)。不单独建 `reference/` 类型，外部资料放在辅助文件或 `raw/` 里。
 
-六种类型各写什么；第七种 `report` 是 2026-12-12 加的（DSGN-O）。研究类题目另有五种类型，见 [research-standard design](../../research-standard/design/research-standard-design.md)：
+六种类型各写什么；第七种 `report` 是 2026-12-12 加的（DSGN-O）。研究类题目另有五种类型，见 SPEC-STANDARD.md 的 [Research topics](SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co)，理由和例子见 [research-standard design](../../research-standard/design/research-standard-design.md)：
 
 | 类型 | 写什么 |
 |---|---|
@@ -166,7 +166,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 #### DSGN-E — 格式
 
-**frontmatter。** 每篇已提交的文档开头都有。每篇都要写的是 `feature`、`type` 和 `state`，例如 `state: draft`；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 [Frontmatter](SPEC-STANDARD.md#frontmatter-must)。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 research-standard design 的 [DSGN-B](../../research-standard/design/research-standard-design.md#dsgn-b--文档类型目录文件名行数上限)、[DSGN-D](../../research-standard/design/research-standard-design.md#dsgn-d--每种文档的必需章节)。
+**frontmatter。** 每篇已提交的文档开头都有。每篇都要写的是 `feature`、`type` 和 `state`，例如 `state: draft`；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 [Frontmatter](SPEC-STANDARD.md#frontmatter-must)。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 SPEC-STANDARD.md 的 [Research topics](SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co)，理由见 research-standard design 的 [DSGN-B](../../research-standard/design/research-standard-design.md#dsgn-b--文档类型目录文件名行数上限)、[DSGN-D](../../research-standard/design/research-standard-design.md#dsgn-d--每种文档的必需章节)。
 
 **必需章节。** 每种文档有固定的 `##` 章节。标题照写英文原文，不翻译、不编号、不改名；可以另外加章节。例如 design 要有 Problem Statement、Solution、Open Questions 这几节，Drawbacks 可省。必需的章节不适用时，保留标题，写一句原因或一个链接。完整的清单见 SPEC-STANDARD.md 的 [Required sections](SPEC-STANDARD.md#required-sections-must)。几条规则的来由：
 
@@ -231,7 +231,7 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 #### DSGN-F — 编号，以及怎么改已有正文
 
-**编号。** 需要被引用的条目都用「前缀加字母」编号，例如需求 `PRD-A`、design 的规则小节 `DSGN-AA`、决定 `ARD-B`、测试用例 `TST-C`。编号只用字母，`PRD-1` 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 `skill-factory/ARD-R`。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 [IDs](SPEC-STANDARD.md#ids-must)。研究类题目的前缀见 research-standard design 的 [DSGN-E](../../research-standard/design/research-standard-design.md#dsgn-e--编号规则)。几条规则的来由：
+**编号。** 需要被引用的条目都用「前缀加字母」编号，例如需求 `PRD-A`、design 的规则小节 `DSGN-AA`、决定 `ARD-B`、测试用例 `TST-C`。编号只用字母，`PRD-1` 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 `skill-factory/ARD-R`。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 [IDs](SPEC-STANDARD.md#ids-must)。研究类题目的前缀见 SPEC-STANDARD.md 的 [Research topics](SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co) 和 research-standard design 的 [DSGN-E](../../research-standard/design/research-standard-design.md#dsgn-e--编号规则)。几条规则的来由：
 
 - 编号一旦写进文档就不变，用过的也不再给别的条目用。只有避不开时才改，例如修正不合规的编号，并且记一条 ARD；这时留新旧编号对照表和旧锚点，旧链接才不会失效（[ARD-AP](../../../decision-history/spec-driven-development-decision-history.md#ard-ap)）。
 - 没有编号、被别处引用的一段话用 `REF` 编号。它在整个 `docs/features/` 里唯一，所以引用时不带 feature（ARD-EF）。
@@ -407,7 +407,7 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 风险 | 应对 |
 |---|---|
 | 规则越来越多，人和 AI 都开始跳过检查 | 规则分 MUST 和 NICE，只有 MUST 算失败（[ARD-BN](../../../decision-history/spec-driven-development-decision-history.md#ard-bn)）；MUST 由 `must_registry.yaml` 和 `run_spec_checks.py` 强制检查 |
-| 标准和检查脚本慢慢对不上 | 出处比对脚本 `registry_provenance` 检查 `SPEC-STANDARD.md` 里每个标了 MUST 的小节都有规则进了 MUST 清单（Sub-problem ownership 和 Research topics 两节除外，它们的出处是别的 design）；`build_spec_skills.py --check` 检查 skill 里的那一份和它一样 |
+| 标准和检查脚本慢慢对不上 | 出处比对脚本 `registry_provenance` 检查 `SPEC-STANDARD.md` 里每个标了 MUST 的小节都有规则进了 MUST 清单（Sub-problem ownership 一节除外，它的出处是 pipeline design）；`build_spec_skills.py --check` 检查 skill 里的那一份和它一样 |
 | 检查脚本有漏洞，不合规的文档也能通过 | 每个检查都配有必须报错的反例（parent test-plan 的 TST-B）；发现漏洞，在 parent impl-plan 里新开一个任务 |
 
 ## Open Questions
@@ -524,3 +524,4 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 0.15.0 | 2026-12-28 | 规则的准确说法改为只写在同目录的 `SPEC-STANDARD.md`，skill 里的那一份由脚本复制（parent 的 ARD-EL）。DSGN-B 到 DSGN-O 里的条件、取值和对照表换成指向它的链接，编号、标题、来源、理由和解释用的表留着；原来只写在本篇的规则先补进了 `SPEC-STANDARD.md`。DSGN-D 的「一起推送」订正为「一起提交」（ARD-CF）。新增 QUES-K、QUES-L。对照审查后，补回漏掉的条件（例如没写 feature 名的编号指本篇所在的 feature），各条加上例子；发现检查脚本的漏洞改为新开任务，因为 IMPL-P 已经做完。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2026-12-28 | 新增 DSGN-P：`tools/spec.py` 的命令、状态的写法、退出码和限制（parent 的 PRD-AJ、ARD-EM）。DSGN-D：INDEX 由 `spec.py index` 更新，不是整个重新生成。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.17.0 | 2026-12-28 | `SPEC-STANDARD.md` 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 `VER-*` 时 Verification Log 写一句说明；`MON-*` 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户 |

@@ -1,8 +1,8 @@
 # Spec Standard
 
-**Authoritative spec:** this text itself. It is written in `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md`; the file in `skills/spec-organize/` is a copy that `tools/build_spec_skills.py` makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of `document-standard-design.md`. The reasons and the rejected options are in `document-standard-design.md` beside it (**DSGN-A–P**).
+**Authoritative spec:** this text itself. It is written in `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md`; the file in `skills/spec-organize/` is a copy that `tools/build_spec_skills.py` makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of `document-standard-design.md`, and one under **Research topics** also in that of `research-standard-design.md`. The reasons and the rejected options are in `document-standard-design.md` beside it (**DSGN-A–P**), and for **Research topics** in the design of the feature research-standard.
 
-Some parts repeat a rule whose home is another design, so change that design first: **Research topics** (research-standard design); **Sub-problem ownership**, the five items of `Resources Needed` and what stops Downstream (pipeline design); the edit size under **Edits to existing prose**, when to add a decision, and what a plan that implements SDD includes (parent design DSGN-A, DSGN-B, DSGN-C).
+Some parts repeat a rule whose home is another design, so change that design first: **Sub-problem ownership**, the five items of `Resources Needed` and what stops Downstream (pipeline design); the edit size under **Edits to existing prose**, when to add a decision, and what a plan that implements SDD includes (parent design DSGN-A, DSGN-B, DSGN-C).
 
 Rules are **MUST** (a violation is a failure) or **NICE** (a reminder, never a failure). The split is ARD-BN. MUST in a heading covers the whole section, except what is marked NICE. A line of text that carries the mark MUST in brackets is one item of `must_registry.yaml`; only MUST rules go into it. A new rule needs that mark on its line, or the registry misses it.
 
@@ -69,7 +69,7 @@ design, the second is what can go wrong in use. `Open Questions` carries
 the feature's questions, each with an owner; an answered one stays, marked (**Finished items stay**). `Reversibility` covers undo/return/rollback.
 `Acceptance Criteria` is the done bar (KEP's Graduation Criteria, generalized).
 
-In a `report`: Summary gives the problem, how long it lasted, the effect, the conclusion and how sure it is. Timeline has a sequence diagram in a Mermaid block, which the local page and an artifact made from it must be able to draw: a solid line was found, a dashed line is inferred, and the number on an arrow is that of the evidence row. Hypotheses is a table with ids `HYP-A` and, per row, confirmed, ruled out or not verified. Evidence rows have ids `EV-A`, written as in **Research topics**. Unknowns lists what could not be established and which sources were already checked (document-standard DSGN-O).
+In a `report`: Summary gives the problem, how long it lasted, the effect, the conclusion and how sure it is. Timeline has a sequence diagram in a Mermaid block, which the local page and an artifact made from it must be able to draw: a solid line was found, a dashed line is inferred, and the number on an arrow is that of the evidence row. Hypotheses is a table with ids `HYP-A` and, per row, confirmed, ruled out or not verified. Evidence rows have ids `EV-A`, written as in **Research topics**, Evidence of a study. Unknowns lists what could not be established and which sources were already checked (document-standard DSGN-O).
 
 ## impl-plan tasks (MUST)
 
@@ -211,7 +211,7 @@ Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a d
 
 Challenge (MUST, document-standard DSGN-J, ARD-EC): when the AI has evidence that a point decided with a reason is wrong, it asks the human once more, keep or change; wanting another way is not evidence. Kept: the decision's appendix entry gets a line `**Challenged.** <date>: <what the AI said is wrong>. keep: <the human's reason>` (`**复议。**`, `保留：`); a point that has no ARD yet gets one first.
 
-The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A `Challenged` line alone does not count as a change to the decision. A research feature's judgment-log takes no such line: an objection to a judgment goes into its counter-evidence and limits (§Research topics).
+The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A `Challenged` line alone does not count as a change to the decision. A research feature's judgment-log takes no such line: an objection that the human accepts goes into the counter-evidence and the limits of the judgment (**Research topics**).
 
 ## Size (MUST)
 
@@ -294,27 +294,144 @@ The SVG is static (no script); its file name and place are in Path & filename. A
 
 ## Research topics (MUST, ARD-CM, ARD-CO)
 
-**Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md` (**DSGN-A–I**). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.
+This section states what is different for a research topic. Every other rule, of this file and of the pipeline and parent designs, applies to a research type as it applies to the software type beside it in the first table below. Where such a rule contradicts this section, this section wins for a research topic. Two exceptions stand with the rule they belong to: a judgment-log takes no `Depends on`, `Dependency review` or `Challenged` line (**Decision history**), and `MON-*` and `VER-*` have no status and no result mark (**test-plan results**).
 
-| Research type | Follows the rules of | ID prefix | Required headings |
+### What counts as research
+
+A topic is research when it delivers knowledge and judgment about a question, not a built system that can be controlled. There are five common kinds: explore (what is there in this field?), explain (why did this happen?), predict (what will happen next?), evaluate (which one is better?) and learn (how can I come to understand this?). Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. The human decides whether a topic is research, when confirming the feature name (in the phase Map, before the folder of the feature is made).
+
+**One set of names (MUST).** Once a topic is research, its documents must use the type names and the id prefixes of this section. A feature uses one set of type names, never both: all of them research types, or all of them software types. A tool written for a study is a feature of its own.
+
+### Types, files and ids
+
+| Research type | Follows the rules of | What it holds | ID prefix, and what has such an id |
 |---|---|---|---|
-| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items, as in a prd: **Required sections**) |
-| `synthesis` | `design` | `SYN-` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
-| `judgment-log` | `decision-history` | `KJ-` | Judgment Log, Evidence Appendix |
-| `monitoring-plan` | `impl-plan` | `MON-` | Schedule, plus one `## MON-*` section per item |
-| `verification` | `test-plan` | `VER-` | Verification Schedule, Verification Log, Follow-up |
+| `proposal` | `prd` | what is studied and why, how far the study goes, and its scope; research questions take the place of requirements | `RQ-`, a research question |
+| `synthesis` | `design` | the reasoning and the conclusions, not how a system is built | `SYN-`, a section of the reasoning |
+| `judgment-log` | `decision-history` | every single judgment and prediction of the study, and the decisions on its direction | `KJ-`, a judgment |
+| `monitoring-plan` | `impl-plan` | what to watch and when to act; a date or an event triggers an item, and an item is not a development task | `MON-`, an item to watch |
+| `verification` | `test-plan` | what came out when a prediction was due, and what was changed after that | `VER-`, one check of a prediction |
 
-- **Paths.** `docs/features/<f>/<type>/<f>-<type>.md`. Parts: `<f>-proposal-<noun>.md`, `<f>-synthesis-<noun>.md`; `judgment-log`, `monitoring-plan` and `verification` parts use `<NN>-<period>`. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.
-- **Evidence.** Committed evidence is a supporting file `judgment-log/evidence-<topic>.md`: one `EV-*` row per item with source, a `来源级别` column, URL or `raw/` path, retrieval date, and a summary in your own words. A row records facts only; a judgment goes to judgment-log. `来源级别` is exactly `原文` (you opened the page published by the party that said it), `转述` (someone else's retelling, including aggregators and search snippets) or `百科` (a many-editor compilation such as Wikipedia). No full copies of articles. `EV-*` ids are unique in the feature. `raw/` stays local. A `支持的判断` column is optional and not authoritative: which judgment uses which evidence is stated only in each `KJ-*` basis.
-- **Correcting evidence.** When a row disagrees with its source, do not rewrite the summary: strike it, write 「已被 `EV-*` 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Strikethrough is allowed in the evidence file as in judgment-log. A struck row is no longer cited as basis.
-- **Judgments.** The Judgment Log table is `ID | Date | Judgment`, newest first. Each `KJ-*` appendix entry gives basis (`EV-*`, or `UNKNOWN`), counter-evidence, limits, confidence, what would overturn it, and a `- 确认：` line (each item on its own line starting with its label, e.g. `- 依据：`): who confirmed it and the date (`用户 2026-11-27`), or `待确认` when the AI wrote it and no human has confirmed it yet (an AI-assigned confidence the human has not seen is also `待确认`). While any judgment is `待确认`, neither the judgment-log nor the synthesis may be `state: final`. Supersede as in decision-history: strike the row and link the new `KJ-*`.
-- **Synthesis.** Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every `RQ-*` appears in Conclusions. Method states this study's sources and standards and carries the ownership table.
-- **Predictions.** A prediction is written once, as a `KJ-*`. Its appendix entry adds two lines: `- 到期日：` with a full date (`2026-12-31`) and `- 什么结果算错：` with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a `MON-*` whose `**关联：**` names it; a sub-study's prediction may be watched by the parent study's monitoring-plan, written as 「<sub-study> 的 KJ-X」. A `MON-*` item has `**触发：**`, `**关联：**` (the `KJ-*`, or 无) and `**完成标准：**`; it has no 依赖/挡住 lines. At the due date a `VER-*` records the date checked, the `KJ-*` checked, and holds, fails, or cannot tell yet; the human confirms the result, and cannot-tell-yet gets a new `MON-*` with the next date. A failed prediction gets a new `KJ-*`, a rewritten synthesis passage, and a Follow-up entry.
-- **Review results.** Devil's-advocate and content-review reports go to `raw/review/` and are not committed. What the human accepts is written straight into the judgment's counter-evidence and limits, and new facts become evidence rows. Body text states the current position only: no dated notes such as 「2026-11-26 核对：」; what changed when goes to the Change Log. Proposals still waiting for a human stay in the report, with one Open Questions row in the synthesis.
-- **Completeness.** A research feature needs proposal, synthesis and judgment-log. monitoring-plan is needed only when there are predictions or dated follow-up work, verification only when there are predictions, and the evidence file as soon as a judgment cites evidence. A research feature below another one is checked only for the documents it has.
-- **Details.** A tool written for a study is a feature of its own. L1 of a study is the research questions, the constraints, the conclusions, the `KJ-*` rows and the `EV-*` rows they cite. Evidence without a URL and without a `raw/` path is no evidence; a short quote is allowed; split a long evidence file by topic. A basis may give a range (`EV-C` to `EV-F`, both ids in full), and every row in it counts as cited. An `RQ-*` without an answer says so in Conclusions, and a conclusion is cited by its `RQ-*`. Analysis links each step to its `KJ-*` and has `SYN-*` sections. When a prediction is written, its `MON-*` and its row in Verification Schedule are written too; the due date in the `KJ-*` has authority, the dates elsewhere are an index. Whoever continues the study first looks for due items in Schedule. When synthesis and judgment-log disagree, report it and ask.
+Evidence has no type of its own: it is in a supporting file, and each piece has an `EV-` id (**Evidence of a study** below). An open question has a `QUES-` id, as in a software feature; the table is in the entry synthesis (**Open questions**). All other rules for ids are in **IDs**.
 
-Where this section contradicts a rule for software types, this section wins for a research topic. Rules this section does not state come from the software type in the second column.
+**Files of a study (MUST).** Folder and entry file are named as for the software types: `docs/features/<f>/<type>/<f>-<type>.md`, for example `docs/features/<f>/proposal/<f>-proposal.md`. This table gives the names of the parts and the most lines a document may have. `<NN>` is a sequence number with two digits.
+
+| Type | Name of a part | Most lines |
+|---|---|---|
+| `proposal` | `<f>-proposal-<noun>.md` | 800 |
+| `synthesis` | `<f>-synthesis-<noun>.md` | 1,000 |
+| `judgment-log` | `<f>-judgment-log-<NN>-<period>.md` | no cap; it is only split into parts |
+| `monitoring-plan` | `<f>-monitoring-plan-<NN>-<period>.md` | 1,000 |
+| `verification` | `<f>-verification-<NN>-<period>.md` | 800 |
+
+**Which documents a study needs (MUST).** This table takes the place of the five types that a top-level software feature needs (parent design DSGN-E). A study below another study is checked only for the documents it has.
+
+| Document | When it is needed |
+|---|---|
+| proposal, synthesis, judgment-log | in every study |
+| evidence file | as soon as a judgment cites evidence |
+| monitoring-plan | only when there are predictions, or follow-up work that is planned by date |
+| verification | only when there are predictions |
+
+L1 of a study, which is never deleted (**Levels of content**), is the research questions, the constraints, the conclusions, the `KJ-*` rows and the `EV-*` rows they cite.
+
+### Sections of a study
+
+**Headings of a study (MUST).** Each type has these headings. How a heading is written and what to do when a section does not apply is in **Required sections**; the place of the Change Log is in **Name collisions, merging, Change Log, plans**. A synthesis that is split carries its headings in the entry file only, as a design does.
+
+| Type | Required headings |
+|---|---|
+| `proposal` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed |
+| `synthesis` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
+| `judgment-log` | Judgment Log, Evidence Appendix |
+| `monitoring-plan` | Schedule, plus one `## MON-*` section per item |
+| `verification` | Verification Schedule, Verification Log, Follow-up |
+
+What the sections say:
+
+- **proposal.** Overview says what is studied and why. Research Questions is a table with one row per question; the first cell is the `RQ-*` id, because the script finds the questions there. Goals and Success Metrics says how far the study must go to count as finished. Constraints says what the study must respect, for example "no advice to buy or sell". Out of Scope names the questions that are not studied. Resources Needed states the five items of a prd (**Required sections**).
+- **synthesis.** Summary gives the conclusion first: a reader of this section alone knows the answer. Background describes the situation when the study began. Method says which sources this study trusts, how evidence is marked, and what is enough to make a judgment; it also carries the `子问题归属` table (**Sub-problem ownership**). Analysis writes the reasoning step by step in `SYN-*` sections and links each step to the `KJ-*` that supports it. Limitations says openly under what circumstances the conclusions do not hold. For Conclusions see the next paragraph.
+- **judgment-log.** See **Judgments** below.
+- **monitoring-plan.** Schedule is one table of all items, sorted by date. Each `## MON-*` section has three lines; each starts with its bold label and is not a list item. `**触发：**` gives a date or an event. `**关联：**` names the `KJ-*`, or says 无 when the item has nothing to do with a prediction. `**完成标准：**` says what it looks like when the item is done. An item has no 依赖 and no 挡住 line.
+- **verification.** Verification Schedule lists when which judgment is checked. Verification Log has one `VER-*` per result. Follow-up says which judgment and which section of the synthesis were changed after a check.
+
+This standard does not fix the columns of the two schedules, whether a `VER-*` is a table row or a heading, or the heading level of a `SYN-*` section inside Analysis.
+
+**Answers to the research questions (MUST).** Conclusions answers the questions of the proposal one by one, and each answer names its `RQ-*`. Every `RQ-*` appears there at least once; one that has no answer yet says 「还没有结论」. A document that points to a conclusion cites its `RQ-*`.
+
+Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. When the two disagree, do not pick one: report it and ask. When a judgment changes, rewrite the passages of the synthesis that rest on it at the same time.
+
+### Judgments
+
+The Judgment Log table is `ID | Date | Judgment`, newest first. Each `KJ-*` has an entry in the Evidence Appendix under a heading with its id (`### KJ-A`). The entry gives six items, each on a line of its own that starts with its label, for example `- 依据：`:
+
+| Item | Label | What it says |
+|---|---|---|
+| basis | `依据` | the `EV-*` that the judgment rests on, or `UNKNOWN` |
+| counter-evidence | `反面证据` | what speaks against it |
+| limits | `局限` | the limits of the judgment and its basis |
+| confidence | `信心高低` | how sure the judgment is |
+| what would overturn it | `什么情况下推翻这条判断` | the circumstances in which the judgment is given up |
+| confirmation | `确认` | who confirmed it and when, or `待确认` |
+
+The script reads the labels `依据` and `确认`, so write these two exactly like this. The other four labels are the usual wording; a clear shorter form such as `信心` or `推翻条件` is fine.
+
+**Basis of a judgment (MUST).** Each `KJ-*` cites at least one `EV-*`. When no evidence was found, write `UNKNOWN`; do not guess. The basis is the only place that says with authority which judgment uses which evidence. A basis may give a range (`EV-C 到 EV-F`, both ids in full), and every row in it counts as cited.
+
+**Confirmed by a human or not (MUST, ARD-CO).** The line `- 确认：` says who confirmed the judgment and the date (`用户 2026-11-27`), or `待确认` when the AI wrote it and no human has confirmed it yet. A judgment whose confidence was set by the AI and not seen by the human is also `待确认`. While any judgment in the judgment-log is `待确认`, neither this judgment-log nor the synthesis of the same feature may be `state: final`.
+
+The AI may write down a judgment that it proposes as a `KJ-*` without asking first, as long as it marks it `待确认`. For a study this takes the place of the rule in **Decision history** that the AI adds no entry by default.
+
+A judgment that is overturned is superseded as in **Decision history**: strike the row and link the new `KJ-*`.
+
+### Evidence of a study
+
+Committed evidence is a supporting file in the folder of the judgment-log, `judgment-log/evidence-<topic>.md`, for example `judgment-log/evidence-earnings.md`. It has no line cap, because a judgment-log has none; split a long one by topic. Original material, drafts and whole downloaded articles go into `raw/`, which is not committed. The file is a table with one row per piece of evidence:
+
+| Column | What it holds |
+|---|---|
+| `ID` | the `EV-*` id. It is unique in the whole feature, whichever evidence file it is in |
+| `来源` | the name of the source, for example a company's financial report or a news medium |
+| `来源级别` | the kind of source: one of the three words below |
+| `网址` | the link to the page on which this evidence stands; a `raw/` path only when there is just a local file |
+| `抓取日期` | the day on which you saw the material |
+| `摘要` | one or two sentences in your own words that say what the evidence proves; add a short quote when the exact words are needed |
+| `支持的判断` | optional. It only helps to find things and has no authority, so it need not be updated when a judgment is superseded |
+
+The script reads the headers `ID` and `来源级别`, so write these two exactly like this.
+
+**What an evidence row may hold (MUST).** Only a summary and a short quote, never the whole original text. Each row has a URL or a `raw/` path; without either it is no evidence. A row records facts only; a judgment goes into the judgment-log.
+
+**Kind of source (MUST, ARD-CO).** `来源级别` is exactly one of these words. It records only what kind of source it is, not whether the content is right.
+
+- `原文`: a first-hand source. You opened and read the page yourself, and it was published by the party that makes the statement, for example a company notice, a government document, a data interface, or a news medium's own report.
+- `转述`: a second-hand source. The page retells what others said; this includes aggregator sites and the snippets in search results.
+- `百科`: a compilation that many people edit, such as Wikipedia.
+
+**Correcting evidence (MUST, ARD-CO).** When a row disagrees with its source, do not rewrite its summary. Strike the summary, write 「已被 `EV-*` 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Struck evidence is not cited in the basis of a judgment that still holds, that is, one that is not struck itself. Strikethrough is allowed in the evidence files as in the judgment-log; the other documents of a study do not use it.
+
+### Predictions
+
+A prediction is written in one place only, as a `KJ-*`; other documents link to it and do not repeat it. Its due date there has authority, and the dates in monitoring-plan and verification are only an index.
+
+**Two more lines for a prediction (MUST, ARD-CO).** The appendix entry of a prediction also has a line `- 到期日：` with a full date (`2026-12-31`) and a line `- 什么结果算错：` with an outcome that can be checked objectively on that date. No date in the second line is later than the due date. The script recognizes a prediction only by these two lines: when both are missing, it takes the prediction for an ordinary judgment and reports nothing.
+
+An outcome can be checked objectively when it is a fact that can be looked up, such as "the closing price at the end of November is lower than at the end of September" or "the regulator has formally issued a subpoena". Words that still need a human's judgment on that day, such as 「需求偏软」 or 「监管压力明显加大」, do not count.
+
+A prediction goes through four steps:
+
+1. **Write it down.** Add the `KJ-*`: the day the prediction was made, what is predicted, the due date, and what counts as wrong. Basis and counter-evidence are written as for any judgment.
+2. **Plan the check (MUST).** Every prediction has a `MON-*` whose `**关联：**` names it and whose `**触发：**` is the due date or the event that triggers the check. Write it together with the prediction, and also the row in Verification Schedule. The prediction of a study below another study may be watched by the monitoring-plan of the parent study; `**关联：**` then gives the folder name of the lower study and the id, for example 「demo-study 的 KJ-B」.
+3. **Check it when it is due.** Whoever continues the study, a person or an AI, first looks in Schedule for items that are due, every time. For each one, add a `VER-*` with the date of the check, the `KJ-*` that was checked, and the result: it holds, it fails, or it cannot be told yet (成立、不成立、还看不出). These results do not count as pass or fail. No `VER-*` is added before the prediction is due; while there is none, Verification Log holds one sentence that says so. The human confirms the result. When it cannot be told yet, add a new `MON-*` with the date of the next check.
+4. **Correct the conclusions.** When the prediction fails, add a new `KJ-*` that supersedes the old one, rewrite the affected passages of the synthesis so that they state only what holds now, and write in Follow-up what was changed.
+
+### Who does what, and where results of a review go
+
+spec-write writes the documents of a study. spec-review checks their format, their consistency and whether each conclusion has evidence; it does not judge whether a conclusion is right.
+
+Collecting material, grading sources, looking for counter-evidence and challenging the conclusions (picking only what fits, other explanations, fallacies) is not the work of these two. For a personal topic it is done with the plugin academic-research-skills: its deep-research skill collects the material, grades the sources and looks for counter-evidence; its devil's advocate, a role that only argues against, challenges the conclusions. A work topic never uses this plugin, and a topic that is not marked as personal is a work topic (ARD-CV). For a work topic, or when the plugin is not installed, people or other tools do all of this, and Method in the synthesis says what was used.
+
+**Results of a review (MUST, ARD-CO).** Reports of a devil's advocate and other reviews of the content go to `raw/review/` and are not committed. What the human accepts is written straight into the counter-evidence and the limits of the judgment, and newly found facts become evidence rows. A proposal that still waits for the human's decision stays in the report, with one row in Open Questions of the synthesis. Body text states the current position only, without dated notes such as 「2026-11-26 核对：」; what was changed on which day goes into the Change Log.
 
 ## Chapter 1 — Path, permission, scope
 

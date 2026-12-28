@@ -170,7 +170,7 @@
 <li>同级的另一个 sub-feature：<code>.../pipeline/design/pipeline-design.md</code></li>
 </ul>
 <p><strong>文件名规则。</strong> 提交的文档放在它那种类型的目录里，文件名以 <code>&lt;f&gt;-&lt;type&gt;</code> 开头。例外有两种：<code>raw/</code> 下的草稿，和辅助文件，也就是被正式文档引用、自己没有 <code>type</code> 的 .md 文件。入口文件和分篇怎么命名、辅助文件的准确条件，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#path--filename-must">Path &amp; filename</a>。不单独建 <code>reference/</code> 类型，外部资料放在辅助文件或 <code>raw/</code> 里。</p>
-<p>六种类型各写什么；第七种 <code>report</code> 是 2026-12-12 加的（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）。研究类题目另有五种类型，见 <a href="../../research-standard/design/research-standard-design.html">research-standard design</a>：</p>
+<p>六种类型各写什么；第七种 <code>report</code> 是 2026-12-12 加的（<a class="id-ref" href="#DSGN-O">DSGN-O</a>）。研究类题目另有五种类型，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a>，理由和例子见 <a href="../../research-standard/design/research-standard-design.html">research-standard design</a>：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
 <th>写什么</th>
@@ -257,7 +257,7 @@
 </ul>
 <p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>CONTEXT.md</code>（领域术语表）和 <a href="../../../../../../../README.md"><code>README.md</code></a>（仓库说明）。</p>
 <a id="dsgn-e--格式"></a><h5 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — 格式</h5>
-<p><strong>frontmatter。</strong> 每篇已提交的文档开头都有。每篇都要写的是 <code>feature</code>、<code>type</code> 和 <code>state</code>，例如 <code>state: draft</code>；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#frontmatter-must">Frontmatter</a>。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="../../research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
+<p><strong>frontmatter。</strong> 每篇已提交的文档开头都有。每篇都要写的是 <code>feature</code>、<code>type</code> 和 <code>state</code>，例如 <code>state: draft</code>；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#frontmatter-must">Frontmatter</a>。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a>，理由见 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="../../research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
 <p><strong>必需章节。</strong> 每种文档有固定的 <code>##</code> 章节。标题照写英文原文，不翻译、不编号、不改名；可以另外加章节。例如 design 要有 Problem Statement、Solution、Open Questions 这几节，Drawbacks 可省。必需的章节不适用时，保留标题，写一句原因或一个链接。完整的清单见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#required-sections-must">Required sections</a>。几条规则的来由：</p>
 <ul>
 <li>Problem Statement 下面作者原话的小标题可以保留编号（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
@@ -328,7 +328,7 @@
 <p><strong>版本号。</strong> 一篇文档一个号，就是 Change Log 最后一行的号，写三段（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AA">PRD-AA</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。升哪一段看改动的性质：要求变了、只增加、还是意思不变。例如删掉一条需求升第一段，新增一条升第二段，改错字升第三段；还没定稿时怎么升，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans</a>。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。parent PRD 的 frontmatter 里的 <code>version</code> 是另一个号，每次 build 自动加 1（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</p>
 <p><strong>受保护的段落。</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的文字，任何工具都不能改，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#edits-to-existing-prose-must">Edits to existing prose</a>。</p>
 <a id="dsgn-f--编号以及怎么改已有正文"></a><h5 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 编号，以及怎么改已有正文</h5>
-<p><strong>编号。</strong> 需要被引用的条目都用「前缀加字母」编号，例如需求 <code>PRD-A</code>、design 的规则小节 <code>DSGN-AA</code>、决定 <code>ARD-B</code>、测试用例 <code>TST-C</code>。编号只用字母，<code>PRD-1</code> 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 <code>skill-factory/ARD-R</code>。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#ids-must">IDs</a>。研究类题目的前缀见 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。几条规则的来由：</p>
+<p><strong>编号。</strong> 需要被引用的条目都用「前缀加字母」编号，例如需求 <code>PRD-A</code>、design 的规则小节 <code>DSGN-AA</code>、决定 <code>ARD-B</code>、测试用例 <code>TST-C</code>。编号只用字母，<code>PRD-1</code> 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 <code>skill-factory/ARD-R</code>。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#ids-must">IDs</a>。研究类题目的前缀见 SPEC-STANDARD.md 的 <a href="SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a> 和 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。几条规则的来由：</p>
 <ul>
 <li>编号一旦写进文档就不变，用过的也不再给别的条目用。只有避不开时才改，例如修正不合规的编号，并且记一条 ARD；这时留新旧编号对照表和旧锚点，旧链接才不会失效（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</li>
 <li>没有编号、被别处引用的一段话用 <code>REF</code> 编号。它在整个 <code>docs/features/</code> 里唯一，所以引用时不带 feature（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）。</li>
@@ -526,7 +526,7 @@
 </tr>
 <tr>
 <td>标准和检查脚本慢慢对不上</td>
-<td>出处比对脚本 <code>registry_provenance</code> 检查 <code>SPEC-STANDARD.md</code> 里每个标了 <span class="lvl lvl--must">MUST</span> 的小节都有规则进了 <span class="lvl lvl--must">MUST</span> 清单（Sub-problem ownership 和 Research topics 两节除外，它们的出处是别的 design）；<code>build_spec_skills.py --check</code> 检查 skill 里的那一份和它一样</td>
+<td>出处比对脚本 <code>registry_provenance</code> 检查 <code>SPEC-STANDARD.md</code> 里每个标了 <span class="lvl lvl--must">MUST</span> 的小节都有规则进了 <span class="lvl lvl--must">MUST</span> 清单（Sub-problem ownership 一节除外，它的出处是 pipeline design）；<code>build_spec_skills.py --check</code> 检查 skill 里的那一份和它一样</td>
 </tr>
 <tr>
 <td>检查脚本有漏洞，不合规的文档也能通过</td>
@@ -1063,6 +1063,11 @@
 <td>0.16.1</td>
 <td>2026-12-28</td>
 <td>改掉读起来别扭或指代不清的句子，意思没有变</td>
+</tr>
+<tr>
+<td>0.17.0</td>
+<td>2026-12-28</td>
+<td><code>SPEC-STANDARD.md</code> 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 <span class="lvl lvl--must">MUST</span> 清单；本篇指向它的几处跟着改（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>、<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BP">IMPL-BP</a>）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 <code>VER-*</code> 时 Verification Log 写一句说明；<code>MON-*</code> 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户</td>
 </tr>
 </tbody></table></div>
       </div>

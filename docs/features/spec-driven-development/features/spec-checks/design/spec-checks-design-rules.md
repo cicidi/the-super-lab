@@ -159,7 +159,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 ### DSGN-E — MUST 清单的工具
 
 MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_registry.yaml` 这个文件。
-它列出 document-standard 的 `SPEC-STANDARD.md` 和 SDD 六篇 design 里的每一条 MUST 规则（扫描器扫的就是这七个文件，research-standard 和 spec-cleanup 等子 feature 不在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（`method: python`）还是语言模型（`method: llm`）。
+它列出 document-standard 的 `SPEC-STANDARD.md` 和 SDD 六篇 design 里的每一条 MUST 规则（扫描器扫的就是这七个文件，research-standard 和 spec-cleanup 等子 feature 的 design 不在内；研究类的规则写在 `SPEC-STANDARD.md` 里，所以在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（`method: python`）还是语言模型（`method: llm`）。
 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 [TST-A](../../../test-plan/spec-driven-development-test-plan.md#tst-a--生成-must-清单)）。
 清单现在有多少条、各由谁判断，运行下表第一个工具就能看到。
 有五个工具保持它前后一致，这是 PRD-E。
@@ -183,7 +183,7 @@ MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_regis
 design 里新加一行 MUST 规则而没有进清单，前三个工具都不会失败：统计工具能看出来，但它的退出码永远是 0。
 能让机械闸门失败的是测试 `skills/spec-organize/tests/test_tst_a_registry.py`：它把清单和一次新的扫描两边对比，多一条少一条都失败，还确认 document-standard 和 pipeline 两个子 feature 的每篇 design 分篇都在扫描范围里。
 机械闸门会跑这个测试，所以清单漏一条规则，闸门就失败（QUES-C、PRD-E）。
-检查模块 `registry_provenance` 另外确认 `SPEC-STANDARD.md` 里每个标了 MUST 的小节都至少有一条进了清单；Sub-problem ownership 和 Research topics 两节除外，它们的出处在别的 design。这样扫描器认不出规则时，不会悄悄漏掉一整节。
+检查模块 `registry_provenance` 另外确认 `SPEC-STANDARD.md` 里每个标了 MUST 的小节都至少有一条进了清单；Sub-problem ownership 一节除外，它的出处在 pipeline design。这样扫描器认不出规则时，不会悄悄漏掉一整节。
 
 ### DSGN-F — 反例、正例和它们的目录核对
 
@@ -326,3 +326,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.16.0 | 2026-12-28 | DSGN-C：新增 `--ready`，说一个 feature 能不能开始写计划。DSGN-D：`test_trace` 和 `struck_links` 改为查每个 feature；列出新增和改过的检查，六种算问题、六种只提醒；写明编号怎么算。新增 DSGN-Z：`build_sdd_site.py --check` 查网页是不是最新（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.17.0 | 2026-12-28 | DSGN-D：划掉的决定没有写被哪条取代时，decision_log 报问题。SDD 的 TST-F 里模型划掉过仍有效的决定 |
+| 0.17.1 | 2026-12-28 | DSGN-E：研究类的规则写在 `SPEC-STANDARD.md` 里，也进 MUST 清单；`registry_provenance` 只放过 Sub-problem ownership 一节（SDD 的 IMPL-BP） |

@@ -325,13 +325,78 @@ items:
     text: '**Nothing only in a figure (MUST).** A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file.'
     method: llm
     check: ''
+  - id: MUST-CM
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:303
+    text: '**One set of names (MUST).** Once a topic is research, its documents must use the type names and the id prefixes of this section. A feature uses one set of type names, never both: all of them research types, or all of them software types. A tool written for a study is a feature of its own.'
+    method: python
+    check: 'research'
+  - id: MUST-CN
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:317
+    text: '**Files of a study (MUST).** Folder and entry file are named as for the software types: `docs/features/<f>/<type>/<f>-<type>.md`, for example `docs/features/<f>/proposal/<f>-proposal.md`. This table gives the names of the parts and the most lines a document may have. `<NN>` is a sequence number with two digits.'
+    method: python
+    check: 'paths,size'
+  - id: MUST-CO
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:327
+    text: '**Which documents a study needs (MUST).** This table takes the place of the five types that a top-level software feature needs (parent design DSGN-E). A study below another study is checked only for the documents it has.'
+    method: python
+    check: 'parent_complete'
+  - id: MUST-CP
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:340
+    text: '**Headings of a study (MUST).** Each type has these headings. How a heading is written and what to do when a section does not apply is in **Required sections**; the place of the Change Log is in **Name collisions, merging, Change Log, plans**. A synthesis that is split carries its headings in the entry file only, as a design does.'
+    method: python
+    check: 'sections'
+  - id: MUST-CQ
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:360
+    text: '**Answers to the research questions (MUST).** Conclusions answers the questions of the proposal one by one, and each answer names its `RQ-*`. Every `RQ-*` appears there at least once; one that has no answer yet says 「还没有结论」. A document that points to a conclusion cites its `RQ-*`.'
+    method: python
+    check: 'research'
+  - id: MUST-CR
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:379
+    text: '**Basis of a judgment (MUST).** Each `KJ-*` cites at least one `EV-*`. When no evidence was found, write `UNKNOWN`; do not guess. The basis is the only place that says with authority which judgment uses which evidence. A basis may give a range (`EV-C 到 EV-F`, both ids in full), and every row in it counts as cited.'
+    method: python
+    check: 'research'
+  - id: MUST-CS
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:381
+    text: '**Confirmed by a human or not (MUST, ARD-CO).** The line `- 确认：` says who confirmed the judgment and the date (`用户 2026-11-27`), or `待确认` when the AI wrote it and no human has confirmed it yet. A judgment whose confidence was set by the AI and not seen by the human is also `待确认`. While any judgment in the judgment-log is `待确认`, neither this judgment-log nor the synthesis of the same feature may be `state: final`.'
+    method: python
+    check: 'research'
+  - id: MUST-CT
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:403
+    text: '**What an evidence row may hold (MUST).** Only a summary and a short quote, never the whole original text. Each row has a URL or a `raw/` path; without either it is no evidence. A row records facts only; a judgment goes into the judgment-log.'
+    method: python
+    check: 'research'
+  - id: MUST-CU
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:405
+    text: '**Kind of source (MUST, ARD-CO).** `来源级别` is exactly one of these words. It records only what kind of source it is, not whether the content is right.'
+    method: python
+    check: 'research'
+  - id: MUST-CV
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:411
+    text: '**Correcting evidence (MUST, ARD-CO).** When a row disagrees with its source, do not rewrite its summary. Strike the summary, write 「已被 `EV-*` 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Struck evidence is not cited in the basis of a judgment that still holds, that is, one that is not struck itself. Strikethrough is allowed in the evidence files as in the judgment-log; the other documents of a study do not use it.'
+    method: python
+    check: 'research'
+  - id: MUST-CW
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:417
+    text: '**Two more lines for a prediction (MUST, ARD-CO).** The appendix entry of a prediction also has a line `- 到期日：` with a full date (`2026-12-31`) and a line `- 什么结果算错：` with an outcome that can be checked objectively on that date. No date in the second line is later than the due date. The script recognizes a prediction only by these two lines: when both are missing, it takes the prediction for an ordinary judgment and reports nothing.'
+    method: python
+    check: 'research'
+  - id: MUST-CX
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:424
+    text: '2. **Plan the check (MUST).** Every prediction has a `MON-*` whose `**关联：**` names it and whose `**触发：**` is the due date or the event that triggers the check. Write it together with the prediction, and also the row in Verification Schedule. The prediction of a study below another study may be watched by the monitoring-plan of the parent study; `**关联：**` then gives the folder name of the lower study and the id, for example 「demo-study 的 KJ-B」.'
+    method: python
+    check: 'research'
+  - id: MUST-CY
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:434
+    text: "**Results of a review (MUST, ARD-CO).** Reports of a devil's advocate and other reviews of the content go to `raw/review/` and are not committed. What the human accepts is written straight into the counter-evidence and the limits of the judgment, and newly found facts become evidence rows. A proposal that still waits for the human's decision stays in the report, with one row in Open Questions of the synthesis. Body text states the current position only, without dated notes such as 「2026-11-26 核对"
+    method: python
+    check: 'no_commit'
   - id: MUST-AG
-    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:352
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:469
     text: '**Evidence (MUST).** A conclusion is stated in the committed document and cites a `raw/` path, a URL, an `ARD-*` id, or a commit. A `raw/` path alone is valid evidence, even though other readers cannot open it (ARD-BW). If the fact was not found, write `UNKNOWN`. Do not guess (pipeline PIPE-L).'
     method: llm
     check: ''
   - id: MUST-L
-    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:354
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:471
     text: '**Lines of code (MUST, ARD-AQ).** A `file:line` citation names the commit.'
     method: python
     check: 'code_citation_base'

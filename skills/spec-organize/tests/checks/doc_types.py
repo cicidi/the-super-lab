@@ -1,7 +1,7 @@
 """Document types and id prefixes: software set, research set (ARD-CM), and `report` (ARD-CU).
 
 A research type follows the rules of the software type it maps to unless
-research-standard design says otherwise (its DSGN-C).
+SPEC-STANDARD.md, Research topics, says otherwise (research-standard DSGN-C).
 """
 
 from __future__ import annotations

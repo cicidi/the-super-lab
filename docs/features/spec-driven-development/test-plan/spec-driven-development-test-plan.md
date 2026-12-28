@@ -105,7 +105,7 @@ last_verified: 2026-12-27
 
 ### TST-A — 生成 MUST 清单
 
-**目标：** 扫描 document-standard 的 `SPEC-STANDARD.md`，和每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些文件。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）：`SPEC-STANDARD.md` 里每个标了 MUST 的小节都至少有一条进了清单，出处在别的 design 的两节除外；`test_tst_a_registry.py` 把清单和重新扫描的结果逐条比对。
+**目标：** 扫描 document-standard 的 `SPEC-STANDARD.md`，和每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些文件。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）：`SPEC-STANDARD.md` 里每个标了 MUST 的小节都至少有一条进了清单，出处在 pipeline design 的 Sub-problem ownership 一节除外；`test_tst_a_registry.py` 把清单和重新扫描的结果逐条比对。
 
 结果：通过 2026-12-28
 
@@ -326,7 +326,7 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AB — 研究类文档的检查
 
-**目标：** 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，[ARD-CM](../decision-history/spec-driven-development-decision-history.md#ard-cm)）。合格样例是 `fixtures/pos/research-feature`，不合格的情况写在测试里。**判定：** Python（`test_research_checks.py`）。
+**目标：** 检查脚本认识研究类的五种类型、编号和 evidence 文件（`SPEC-STANDARD.md` 的 [Research topics](../features/document-standard/design/SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co)，[ARD-CM](../decision-history/spec-driven-development-decision-history.md#ard-cm)）。合格样例是 `fixtures/pos/research-feature`，不合格的情况写在测试里。**判定：** Python（`test_research_checks.py`）。
 
 结果：通过 2026-12-14
 
@@ -766,3 +766,4 @@ document-standard 的 reader PRD：
 | 0.19.0 | 2026-12-28 | 新增 TST-BR、TST-BS（两个新脚本）和 TST-BT（在真的 GitHub 上跑），2026-12-28 都通过；新增 TST-BU（还没跑）；Traceability 加 PRD-AJ；TST-B 加上跨文件的检查并重跑，通过（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.20.0 | 2026-12-28 | TST-BU 的测试写好了，写明它查什么；TST-BO 加上第 2 步的表；TST-U 也看 spec-write 要读的标准；TST-AA、TST-AF 跟上脚本；这五个用例都跑过，通过；执行顺序跟着改（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.20.1 | 2026-12-28 | TST-E、TST-F、TST-H、TST-I、TST-S 用缩短后的 skill 重跑，写下结果：TST-H 仍因误报失败，其余通过；TST-BI 写明测试仓库里还有 INDEX 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.20.2 | 2026-12-28 | TST-A：`registry_provenance` 只放过 Sub-problem ownership 一节；TST-AB 链到 `SPEC-STANDARD.md` 的 Research topics（IMPL-BP） |

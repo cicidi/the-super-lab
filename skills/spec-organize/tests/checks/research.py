@@ -1,4 +1,4 @@
-"""Research-only rules (research-standard design DSGN-A, DSGN-D, DSGN-E, DSGN-F, DSGN-G; ARD-CM, ARD-CO)."""
+"""Research-only rules (SPEC-STANDARD.md, Research topics; research-standard design DSGN-A, DSGN-D, DSGN-E, DSGN-F, DSGN-G; ARD-CM, ARD-CO)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from checks.frontmatter import Finding, _parse_frontmatter
 
 _MON_LINES = ("触发", "关联", "完成标准")
 _EV_ID = re.compile(r"EV-[A-Z]+(?![A-Z])")
+_EV_RANGE = re.compile(r"(EV-[A-Z]+)(?:`|\]\([^)]*\))?\s*(?:到|至|to|[~–—-])\s*[`\[]?(EV-[A-Z]+)")
 _EV_ROW = re.compile(r"^\|\s*(EV-[A-Z]+)\s*\|(.*)$", re.M)
 _RQ_ROW = re.compile(r"^\|\s*(RQ-[A-Z]+)\s*\|", re.M)
 _LOG_ROW = re.compile(r"^\|\s*(KJ-[A-Z]+)\s*\|(?!.*~~)", re.M)
@@ -25,6 +26,17 @@ def _field(body: str, label: str) -> str | None:
     """Value of a `- <label>：` line in an appendix entry; None when the line is absent."""
     m = re.search(rf"(?m)^\s*[-*]\s*(?:\*\*)?{label}(?:\*\*)?\s*[：:]\s*(.*)$", body)
     return m.group(1).strip() if m else None
+
+
+def _basis_ids(basis: str, known: set[str]) -> set[str]:
+    """The EV-* that a 依据 cites; a range stands for every known row between its two ends."""
+    def order(ident: str) -> tuple[int, str]:
+        return len(ident), ident  # EV-Z comes before EV-AA
+
+    cited = set(_EV_ID.findall(basis))
+    for low, high in _EV_RANGE.findall(basis):
+        cited |= {ident for ident in known if order(low) <= order(ident) <= order(high)}
+    return cited
 
 
 def _cells(line: str) -> list[str]:
@@ -155,7 +167,7 @@ def _evidence_findings(feature: Path) -> list[Finding]:
             out.append(Finding("research", str(path), f"{ident} is cited but is in no evidence file"))
         live = {i for i in _LOG_ROW.findall(raw)}
         for kj, body in _kj_entries(raw).items():
-            for ident in sorted(set(_EV_ID.findall(_field(body, "依据") or "")) & set(struck)):
+            for ident in sorted(_basis_ids(_field(body, "依据") or "", set(seen)) & set(struck)):
                 if kj in live:
                     out.append(Finding("research", str(path), f"{kj} still cites struck evidence {ident} as basis"))
     return out
@@ -193,7 +205,7 @@ def _monitor_texts(feature: Path) -> list[tuple[str, bool]]:
         homes.append((feature.parent.parent, True))
     for home, is_parent in homes:
         for path in sorted((home / "monitoring-plan").glob("*.md")):
-            for m in re.finditer(r"(?m)^\*\*关联\s*[：:]\*\*(.*)$", path.read_text(encoding="utf-8")):
+            for m in re.finditer(r"(?m)^(?:[-*] +)?\*\*关联\s*[：:]\*\*(.*)$", path.read_text(encoding="utf-8")):
                 out.append((m.group(1), is_parent))
     return out
 

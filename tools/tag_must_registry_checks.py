@@ -36,6 +36,14 @@ RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^\*\*Compare names first \(MUST"), "python", "collision"),
     (re.compile(r"^\*\*(?:Change Log|Version of a document) \(MUST"), "python", "change_log"),
     (re.compile(r"^\*\*Lines of code \(MUST"), "python", "code_citation_base"),
+    # Research topics.
+    (re.compile(r"^\*\*Files of a study \(MUST"), "python", "paths,size"),
+    (re.compile(r"^\*\*Which documents a study needs \(MUST"), "python", "parent_complete"),
+    (re.compile(r"^\*\*Headings of a study \(MUST"), "python", "sections"),
+    (re.compile(r"^\*\*(?:One set of names|Answers to the research questions|Basis of a judgment|What an evidence row may hold|Confirmed by a human or not) \(MUST"), "python", "research"),
+    (re.compile(r"^\*\*(?:Kind of source|Correcting evidence|Two more lines for a prediction) \(MUST"), "python", "research"),
+    (re.compile(r"^2\. \*\*Plan the check \(MUST"), "python", "research"),
+    (re.compile(r"^\*\*Results of a review \(MUST"), "python", "no_commit"),  # only that the reports stay local
     # The other designs (Chinese).
     (re.compile(r"^- \*\*parent\*\*（`docs/features/spec-driven-development/`"), "python", "parent_complete"),
     (re.compile(r"本仓库的 build 号加 1"), "python", "build_version"),
