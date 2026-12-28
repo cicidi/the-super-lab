@@ -922,7 +922,7 @@
 <ul>
 <li>复核（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a>；push 前自动运行的 git 钩子重跑的也是它）仍是 5 次里至少 4 次一致，每条 <span class="lvl lvl--must">MUST</span> 规则都要通过。<a href="#ard-cj">ARD-CJ</a> 把 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转；分数 1 必须满分（<a href="#ard-r">ARD-R</a>）。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-M">PRD-M</a>，<a href="#ard-bo">ARD-BO</a>）。</li>
-<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的干净范例仍是三轮里没有一条误报（<a href="#ard-dw">ARD-DW</a>）。test-plan 写着这个条件要不要调整等用户决定，所以这次不动。</li>
+<li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的干净范例当时没有改；2026-12-28 用户定成三轮里至少两轮没有误报（<a href="#ard-dw">ARD-DW</a>）。</li>
 <li>机械用例由脚本判，没有模型，同样的输入每次结果一样，仍要全部通过。</li>
 </ul>
 <p><strong>代价。</strong> 模型调用变多。语义案例有 7 个，从 7 次审查加 7 次判分，变成各 21 次。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 有四种输入，生成从 4 次变成 12 次（每次最多再交回去改两轮），判分从 20 票变成 60 票。一个三次都没过的用例，在整套过了 85% 时挡不住整套，所以规则写明没通过的用例照样写进结果。</p>
@@ -932,13 +932,13 @@
 <ul>
 <li>规则只写一处，在 test-plan 的 Scoring 一节；用它的用例各自写明。</li>
 <li>用它的是上面四个。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-I">TST-I</a> 只按它数一条建议对不对，不用 85%，因为 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-I">TST-I</a> 是和上一次比。</li>
-<li>不变的四处和各自的理由。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a> 判的是固定的文字，没有重新生成这一步，仍按复核的票数算，每一项都要通过。</li>
+<li>不变的几处和各自的理由（<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的干净范例除外，见上面）。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a> 判的是固定的文字，没有重新生成这一步，仍按复核的票数算，每一项都要通过。</li>
 <li>一次运行出错算这一次没通过；少于 3 次是试跑，不算结果；执行器的次数改成别的数时，要三分之二的运行通过，向上取整。</li>
 <li>少于 7 个用例时 85% 就是全部通过，所以 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 的四种输入仍要全部通过。</li>
 <li><a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BK">TST-BK</a> 的判法变了，结果改回未跑。</li>
 <li>research 和 spec-cleanup 两份 test-plan 里由人判的「三次里对两次」，这次不改，那里仍写着用户还没有确认。</li>
 </ul>
-<p>留给用户定的：<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的干净范例那个条件要不要调整（test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a>）。</p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DW">ARD-DW</a> 2026-12-28 change: 「没有变的」里 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 一条改成新条件</p>
 <a id="ard-ei"></a>
 <a id="ard-ei--做-spec-的事从-spec-write-开始"></a><h4 id="ARD-EI"><a class="id-ref" href="#ARD-EI">ARD-EI</a> — 做 spec 的事从 spec-write 开始</h4>
 <p><strong>Depends on:</strong> <a href="#ard-aj">ARD-AJ</a>, <a href="#ard-ch">ARD-CH</a>, <a href="#ard-cq">ARD-CQ</a>, <a href="#ard-ct">ARD-CT</a>, <a href="#ard-db">ARD-DB</a>, <a href="#ard-de">ARD-DE</a></p>
@@ -1065,6 +1065,7 @@
 <p><strong>改了哪几句。</strong> spec-review design 的 <a class="id-ref" href="../../skill-factory/features/spec-review/design/spec-review-design.html#DSGN-E">DSGN-E</a>「文档已经写明决定和理由的，不再当作问题报」，加了这个例外。</p>
 <p><strong>放弃的方案。</strong> 定过的事一律不报：定错的改不回来。定过的事每次都可以再报：同一件事会问很多遍，所以同一个理由只问一次。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：认为定错了就再问一次，答完写明 AI 为什么认为错、人为什么保留；AI 说得对就改。「要有证据」「同一个理由不问第二次」和那一行的写法，报 3 级，定为 <span class="lvl lvl--must">MUST</span>，是 agent 定的。</p>
+<p><strong>Dependency review:</strong> <a class="id-ref" href="#ARD-DW">ARD-DW</a> 2026-12-28 keep: 误报的定义没有变，只改了三轮里要几轮没有误报</p>
 <a id="ard-eb"></a>
 <a id="ard-eb--精简不分新旧"></a><h4 id="ARD-EB"><a class="id-ref" href="#ARD-EB">ARD-EB</a> — 精简不分新旧</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-dz">ARD-DZ</a></p>
@@ -1144,6 +1145,7 @@
 <p><strong>代价。</strong> 是不是误报要有人或 agent 逐条对照，脚本判不了。</p>
 <p><strong>放弃的方案。</strong> 允许每轮有几个：几个误报也会混在里面放过去。一直改范例，改到一个都不报：每改一次又要用户重新认可。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-26 同意放宽成「没有误报」。跑三轮、三轮都算，是 agent 定的。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：三轮里至少两轮没有误报就算通过，不再要求三轮都没有。用户同意了 agent 的建议。理由：审查由模型做，每轮结果不一样，和其他由模型判的用例一样按 3 次里 2 次算（<a href="#ard-ej">ARD-EJ</a>）。误报的定义没有变。</p>
 <a id="ard-dv"></a>
 <a id="ard-dv--什么算没解释的词"></a><h4 id="ARD-DV"><a class="id-ref" href="#ARD-DV">ARD-DV</a> — 什么算没解释的词</h4>
 <p><strong>依赖：</strong> <a href="#ard-bo">ARD-BO</a></p>
@@ -2294,6 +2296,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.12.2</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#ARD-EL">ARD-EL</a>：研究类的规则也只写一处；<a class="id-ref" href="#ARD-CM">ARD-CM</a>、<a class="id-ref" href="#ARD-CO">ARD-CO</a> 各加「后来的修改」（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-BP">IMPL-BP</a>）</td>
+</tr>
+<tr>
+<td>4.13.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#ARD-DW">ARD-DW</a>：三轮里至少两轮没有误报就算通过；<a class="id-ref" href="#ARD-EJ">ARD-EJ</a> 跟上（用户 2026-12-28 定）</td>
 </tr>
 </tbody></table></div>
       </div>
