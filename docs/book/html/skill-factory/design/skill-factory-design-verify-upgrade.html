@@ -55,7 +55,7 @@
 <li>别人的 skill 都在 <code>import-skills/</code>，写了原作者和出处，出处写到提交号（skill-builder 的 <a class="id-ref" href="../features/skill-builder/decision-history/skill-builder-decision-history.html#ARD-O">ARD-O</a>），带原作者的 <code>LICENSE</code>；</li>
 <li>没有留下没解决的合并冲突标记，代码块里的也算；</li>
 <li>有 <code>Spec:</code> 一行，这一行指向的 design 存在，并且有 Flow 一节；导入的 skill 可以没有这一行（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-J">PRD-J</a>）；</li>
-<li><code>${CLAUDE_PLUGIN_ROOT}/</code> 开头的路径在它所属的包里存在，相对链接不指到 skill 文件夹外面（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）；</li>
+<li><code>${CLAUDE_PLUGIN_ROOT}/</code> 开头的路径在它所属的包里存在，也不从 <code>skills/</code> 指进 <code>import-skills/</code>、<code>personal-skills/</code>（那是别的包，要写 skill 的名字）；相对链接不指到 skill 文件夹外面（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）；</li>
 <li>没有只在某一台机器上才存在的 <code>/home/&lt;用户&gt;/</code> 路径；</li>
 <li>没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。</li>
 </ul>
@@ -294,6 +294,11 @@
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-W">DSGN-W</a>：也查从 <code>skills/</code> 指进别的包的路径</td>
 </tr>
 </tbody></table></div>
       </div>
