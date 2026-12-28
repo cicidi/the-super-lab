@@ -15,9 +15,10 @@ Then follow the three fact-gathering rules in `SKILL.md`.
 
 1. Start from the decision made above: exploratory or targeted.
 2. Gather. Prefer primary sources.
-3. Answer in the reply. Every claim carries a citation: a URL, `path:line`, or
-   a commit hash. Anything you could not verify is marked `UNKNOWN` with what
-   you tried. An assumption is labelled as an assumption.
+3. Answer in the reply. Every claim carries a citation, and what you could not
+   verify or only assumed is marked. The rules for both are in step 3 of
+   [Unattended](#unattended) below; they hold for the reply as they do for the
+   file.
 4. Write a file instead of a long reply when the user asks for one, or when the
    answer is long. Use the format and the path rules of the unattended section
    below.

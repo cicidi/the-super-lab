@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.61"
+  spec_bundle_version: "1.0.62"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "6337d1f4"
+  spec_git_sha: "ec0c0cb5"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.61` · built 2026-12-27 · git `6337d1f4`
+> **SDD spec bundle** `1.0.62` · built 2026-12-27 · git `ec0c0cb5`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -127,30 +127,19 @@ exists. Do not add frontmatter to them.
 docs/features/<feature>/<type>/<feature>-<type>.md
 ```
 
-One file per type per feature by default. All six types may be split into parts;
-when a type has parts, the entry file `<feature>-<type>.md` must exist and link to
-each part (ARD-BQ, document-standard DSGN-B).
-
-- `<feature>` is kebab-case, lowercase, no spaces or special characters
-- The filename repeats the feature and the type, so a file is identifiable
-  outside its directory
-- A supporting file is an .md in any `<type>/` folder of the feature, without
-  a committed `type:` frontmatter, linked from a committed document of that
-  feature (document-standard DSGN-B).
-- A feature has one `decision-history` entry file. It may split into parts and
-  is exempt from the size cap: it is append-only history, never trimmed
+The rules of this path: see [NAMING.md](NAMING.md#the-path) (one file per type
+by default, the form of `<feature>`, the one `decision-history` entry file) and
+[SPEC-STANDARD.md](SPEC-STANDARD.md#path--filename-must) (entry file, parts,
+supporting files, `report`). Open both before placing or naming a document.
 
 ### Splitting and collisions
 
-Split parts of `prd`, `design`, `test-plan` and `how-to` take an aspect noun
-(`payment-design-authorization.md`); parts of `impl-plan` and `decision-history`
-take a zero-padded sequence plus a phase or period name
-(`payment-impl-plan-01-schema.md`), because they are ordered (ARD-G). Check every new feature and file name against
+How a part is named and when a document is split: see
+[NAMING.md](NAMING.md#splitting-a-spec-or-a-plan); the kinds of boundary to split on:
+[SPEC-SCOPE.md](SPEC-SCOPE.md#size-guidelines). Check every new feature and file name against
 what already exists before creating it, and log a rename rather than performing
-it silently.
-
-See `NAMING.md` for the boundary rules, the collision signals, and how to resolve
-each case.
+it silently: the collision signals and how to resolve each case are in
+[NAMING.md](NAMING.md#name-collisions).
 
 ### Frontmatter
 
@@ -169,27 +158,27 @@ final_date: YYYY-MM-DD
 its content is settled; after that it is maintained rather than rewritten, and
 authority follows `AUTHORITY-BY-CONCERN.md` rather than defaulting to the code.
 
-An important spec may additionally carry `spec_id`, `version`, `health`, `owner`,
-`last_verified`, and `audience`. All six are optional — see `SPEC-HEALTH.md`. `health` is
-deliberately not called `status`: `state` already tracks the authoring state
-(`draft` or `final`), and two fields named for "state" invite confusion.
+An important spec may additionally carry optional fields: the list is in
+[SPEC-STANDARD.md](SPEC-STANDARD.md#frontmatter-must); what each field means, and
+why the field is `health` and not `status`, is in
+[SPEC-HEALTH.md](SPEC-HEALTH.md#metadata).
 
 ### Required sections
 
-The list per type is in `SPEC-STANDARD.md` §Required sections. Sections may be
-added, never renamed; a required one is never dropped, and an
-optional one with nothing to say is left out, in a document of any age (ARD-DY, ARD-EB).
+The headings each type must carry, and when a section is added or left out: see
+[SPEC-STANDARD.md](SPEC-STANDARD.md#required-sections-must). A heading is never
+renamed.
 
 `prd` carries product intent. `design` carries technical intent.
 `Implementation Decisions` records architecture-level choices and their
 rationale — not class structure, private methods, or internal algorithms. See
 `SPEC-SCOPE.md`.
 
-On `design`, `Alternatives Considered` lists rejected approaches and why each
-lost. `Drawbacks` is what is bad about the chosen design. `Risks and
-Mitigations` is what can go wrong in use. `Open Questions` lists unresolved
-items with an owner. Each item is `QUES-A`, not `QUES-1`. An `IMPL-*` names
-what it depends on and what it blocks. `Reversibility` covers undo, return, and rollback.
+On `design`, what `Alternatives Considered`, `Drawbacks`, `Risks and
+Mitigations`, `Open Questions` and `Reversibility` each hold: see the last
+paragraph of that section in [SPEC-STANDARD.md](SPEC-STANDARD.md#required-sections-must).
+An open question is `QUES-A`, not `QUES-1`. An `IMPL-*` names
+what it depends on and what it blocks.
 
 ### Decision history
 
@@ -206,9 +195,11 @@ The Decision Log is a table, newest first:
 | ARD-A | 2026-07-14 | Adopt kebab-case for feature directories |
 ```
 
-A superseded decision stays in the log and keeps its evidence entry: strike the
-old row and link the entry that replaces it. There is no Status or Supersedes
-column, no bare numeric id, and an id is never reused.
+A superseded decision stays in the log and keeps its evidence entry. How its
+row is marked and which columns the log has: see
+[SPEC-STANDARD.md](SPEC-STANDARD.md#decision-history-must). What an id looks
+like, and that it is never reused: see
+[SPEC-STANDARD.md](SPEC-STANDARD.md#ids-must).
 
 The Evidence Appendix holds one numbered entry per decision, preserving the
 original rationale and supporting content:
@@ -223,8 +214,9 @@ output, links to the discussion that produced the decision, quoted constraints.
 
 ### Change Log
 
-Every document ends with a Change Log, as its final section. It is appended to,
-never prepended, and existing entries are never removed.
+Every document ends with a Change Log. Where it stands, how rows are added and
+how each row is versioned: see
+[SPEC-STANDARD.md](SPEC-STANDARD.md#name-collisions-merging-change-log-plans-must).
 
 ```markdown
 ## Change Log

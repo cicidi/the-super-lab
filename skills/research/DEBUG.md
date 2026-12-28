@@ -245,10 +245,10 @@ choice is fix or rewrite, change no code.
 
 ## Rules
 
-The rules about fixes and regression tests apply when a fix is made: in quick
-debug, for a development bug in deep investigation, and for a production
-problem once the user agreed to a local fix. Without a fix they do not apply;
-the rest do.
+The rules about fixes and regression tests apply when a fix is made. When that
+is: see the row "Changes things" of the table under
+[Choose the mode](#choose-the-mode). Without a fix they do not apply; the rest
+do.
 
 - Never guess — every fix backed by evidence
 - Never fix symptoms instead of root cause
