@@ -76,8 +76,8 @@ def test_tagger_maps_index_rules_to_check_lists():
     tag = tag_must_registry_checks._tag
     reg = (TESTS_DIR / "must_registry.yaml").read_text(encoding="utf-8")
     texts = re.findall(r"^    text: (.+)$", reg, flags=re.M)
-    orphan = next(t for t in texts if "INDEX 没有孤立文档" in t)
-    synced = next(t for t in texts if "INDEX 和 book 已经同步" in t)
+    orphan = next(t for t in texts if "**Links open (MUST" in t)
+    synced = next(t for t in texts if "**INDEX, pages and navigation agree (MUST" in t)
     assert tag("", f"text: {orphan}") == ("python", "index_book,anchors")
     assert tag("", f"text: {synced}") == ("python", "index_book,book,publish_nav")
 

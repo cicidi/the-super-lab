@@ -114,7 +114,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 
 - `docs/features/spec-driven-development/` 下的每个 markdown 文件，`raw/` 和 `site/` 下的除外，再加上这些文件引用的每张插图里看得见的字；
 - `docs/INDEX.md` 里提到 SDD 的行（spec-checks 的行除外）、spec-write 和 spec-review 两篇 design 的行，和这个文件的一级标题行；
-- `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-HTML-STANDARD.md`，以及 spec-pipeline、spec-organize、spec-review、spec-ticket、spec-write 和 `import-skills/wayfinder` 的 `SKILL.md`；
+- `skills/spec-html-standard/SPEC-HTML-STANDARD.md`，以及 spec-pipeline、spec-organize、spec-review、spec-ticket、spec-write 和 `import-skills/wayfinder` 的 `SKILL.md`；
 - `tools/README-SDD.md` 列出的 Python 工具，但不包括生成网站的脚本和评测脚本自己（判分脚本里有一张八个文件名的排除名单）；
 - 每个检查模块，以及 `skills/spec-organize/tests/` 下每个 `test_*.py`，`test_judge_freshness.py` 和 `test_tst_e_gold.py` 除外；
 - `must_registry.yaml`、`eval.yaml` 和 `annotations.yaml`。
@@ -208,7 +208,6 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 
 通过时，每个工具打印以 `ok:` 开头的一行。条件不成立时，每个工具都以 1 退出，并说出缺的是什么。
 第六个工具 `tools/eval_next_steps.py` 先跑上面的 preflight，再给人打印一张清单；它不在闸门里。
-有两处文字讲的是以前的做法：preflight 通过时说 gold 是 SDD 这套 spec，清单的第一步要求设三个模型。SDD 后来已经把 gold 定回 iPhone 案例（[SDD 的 ARD-BL](../../../decision-history/spec-driven-development-decision-history.md#ard-bl)），`eval.yaml` 的 `gold.models` 现在也只列一个模型。
 
 ### DSGN-Q — 每一处调用模型的地方
 
@@ -266,3 +265,5 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.11.0 | 2026-12-27 | DSGN-J、DSGN-Y：`run_judged_cases.py f` 的每种输入默认跑 3 次，怎样算通过引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；`tstf.json` 多一个 `runs`（SDD 的 ARD-EJ） |
 | 0.12.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.12.1 | 2026-12-27 | 删掉当天试过的记录、会过时的个数和指纹，以及脚本内部的做法（谁导入谁、函数名、打印的原文、怎么认票、查哪几项、测试的名字、等多久、修改轮和坏输入怎么处理材料），脚本里都有；别处已经写全的 `claude_audit` 保留规则、分数 2 的最高分和 TST-F 的条件也不再重复；语料清单、参数、退出码和发出什么都没有动；DSGN-Y 补一句需要 PyYAML，DSGN-M 补一句结论文件有 `claude_audit` 一栏；DSGN-J 订正 `SDD_EVAL_REPO` 那一句，`eval.yaml` 的注释早已改过（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.12.2 | 2026-12-28 | DSGN-P 去掉「两处文字过时」一句：`eval_preflight.py` 和 `eval_next_steps.py` 打印的话已经改对 |
+| 0.13.0 | 2026-12-28 | DSGN-M：语料里不再单独加 skill 的 `SPEC-STANDARD.md`，它是 SDD 文档里那一份的副本（SDD 的 ARD-EL） |

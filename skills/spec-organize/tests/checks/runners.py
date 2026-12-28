@@ -65,12 +65,12 @@ RUNNERS = [
 
 
 def run_file(path: Path, text: str) -> list:
-    """Translation copies are banner-only (ARD-AU); supporting files get size and tracker placement."""
+    """Translation copies are banner-only (ARD-AU); supporting files get size, tracker placement and links."""
     if _TRANSLATION.match(path.name):
         return check_translation_banner(path, text)
     # Supporting files skip document checks but keep their folder's size cap (DSGN-B).
     if is_supporting_file(path, text):
-        return check_size(path, text) + misplaced_tracker(path, text)
+        return check_size(path, text) + misplaced_tracker(path, text) + check_anchors(path, text)
     findings = []
     for fn in RUNNERS:
         findings.extend(fn(path, text))

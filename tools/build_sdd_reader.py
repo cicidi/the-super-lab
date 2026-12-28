@@ -84,6 +84,10 @@ PANELS: list[tuple[str, str, list[tuple[str, Path]]]] = [
                 SDD / "features/document-standard/design/document-standard-design.md",
             ),
             (
+                "features/document-standard/design/SPEC-STANDARD.md",
+                SDD / "features/document-standard/design/SPEC-STANDARD.md",
+            ),
+            (
                 "features/document-standard/design/document-standard-design-spec-reader-html.md",
                 SDD / "features/document-standard/design/document-standard-design-spec-reader-html.md",
             ),

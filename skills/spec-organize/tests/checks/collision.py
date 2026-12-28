@@ -1,4 +1,4 @@
-"""Feature and filename collision signals (NAMING.md / DSGN-J)."""
+"""Feature and filename collision signals (SPEC-STANDARD.md, Name collisions / DSGN-K)."""
 
 from __future__ import annotations
 

@@ -43,14 +43,8 @@ docs/features/payment/impl-plan/payment-impl-plan-02-api.md
 
 Check a new feature or file name against what already exists, every time a
 document is placed — in Organize before creating, and in Lint across the tree.
-Any one of these is a collision:
-
-| Signal | Example |
-|---|---|
-| Identical after normalization | `Payment` vs `payment` |
-| One name's tokens are a subset of the other's | `auth` within `auth-service` |
-| Singular, plural, or a common abbreviation of the same word | `doc`/`docs`, `auth`/`authentication` |
-| Edit distance at most 2 on the hyphenated name | `payment-api` vs `payments-api` |
+What counts as a collision:
+[SPEC-STANDARD.md](SPEC-STANDARD.md#name-collisions-merging-change-log-plans-must).
 
 Resolve by intent, not by picking a winner:
 

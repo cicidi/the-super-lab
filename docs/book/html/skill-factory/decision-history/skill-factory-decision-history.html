@@ -806,6 +806,7 @@
 <p><strong>决策。</strong> 加一个离线开关：<code>CLAUDE.local.md</code> 或 <code>~/.claude/CLAUDE.md</code> 里的一行 <code>offline: true</code>。打开后 skill 不上网搜，issue 写成本地文件，回复里写明跳过了什么。Claude Code 里再用一个 hook 拒绝 <code>WebSearch</code> 和 <code>WebFetch</code>。</p>
 <p><strong>原因。</strong> 用户 2026-12-27 交来的问题清单（2026-12-23）里有一条：<code>research</code>、<code>devil-advocate</code>、<code>bug</code> 会往外发查询或内容，没有设置能关掉；在数据不许外发的机器上，只能整个不用。用户同意先做这一项（「2 ok」）。 写法照 <code>tracker:</code> 一行，用户只需要记一种写法，不装 walter-worker 也能用。查的时候发现 <code>spec-review</code> 和 <code>skill-builder</code> 也会自己上网搜，一起管（agent 定）。</p>
 <p><strong>否决的方案。</strong> 环境变量：换一个终端就没了，在文件里也看不见。每个 skill 各写一遍规则：违反 <a class="id-ref" href="#ARD-R">ARD-R</a>。只写规则、不加 hook：2026-12-27 实测，请求里明写「上网查」时，<code>research</code> 把查开关和上网搜放在同一步里发出去；改过措辞以后，三次里仍有一次先搜了。</p>
+<p><strong>Dependency review:</strong> spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>、<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-S">ARD-S</a>、<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-R">ARD-R</a> 2026-12-28 keep: 离线开关和规则写在哪一处无关（agent 判的，用户还没看过）。</p>
 <a id="ard-s"></a>
 <h4 id="ARD-S"><a class="id-ref" href="#ARD-S">ARD-S</a></h4>
 <p><strong>Depends on:</strong> <a href="#ard-r">ARD-R</a>, <a href="#ard-j">ARD-J</a>, spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a></p>
@@ -825,6 +826,8 @@
 <li>加一个测试（test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a>）。</li>
 </ul>
 <p><strong>否决的方案。</strong> 趁 plugin 还带着 <code>docs/</code> 继续引用：spec 一搬走，被引用的规则就拿不到了；SDD 的实验里，被引用的文件不在时 24 次没有一次写对（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ef">SDD 的 ARD-EF</a>）。现在就去掉 <code>Spec:</code> 一行：用户 2026-12-25 要过这一行（<a href="#ard-j">ARD-J</a>），「spec 重新写一遍」说的是不是这一行还不清楚，所以先问。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：「写在这个 skill 自己的文件里」也可以由脚本从 spec 原样复制，文件本身仍要完整，不链到 <code>docs/</code>。现在只有 <code>SPEC-STANDARD.md</code> 这样做，见 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-el">SDD 的 ARD-EL</a>。</p>
+<p><strong>Dependency review:</strong> spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 2026-12-28 keep: 复制进来的文件也在 skill 自己的文件夹里，本条的要求仍然满足（agent 判的，用户还没看过）。</p>
 <a id="ard-r"></a>
 <h4 id="ARD-R"><a class="id-ref" href="#ARD-R">ARD-R</a></h4>
 <p><strong>Depends on:</strong> <a href="#ard-h">ARD-H</a>, <a href="#ard-i">ARD-I</a>, <a href="#ard-j">ARD-J</a>, spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a></p>
@@ -851,6 +854,7 @@
 </ul>
 <p><strong>否决的方案。</strong> 在 <code>skill-builder</code> 的 <code>SKILL.md</code> 里把引用的规则再写一遍：两处以后会说得不一样。在 <code>import-skills/</code> 和 <code>personal-skills/</code> 里各放一份 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>：一份规则就有了三处。让 skill 用相对链接指向 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>：链接指到了 skill 文件夹外面，<code>check_skills.py</code> 会报 <code>escape</code>。</p>
 <p><strong>Dependency review:</strong> spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 2026-12-27 keep: ARD-EF 这次只加了一行，说 spec 和 skill 分开放现在是一条决定（<a href="#ard-s">ARD-S</a>）；本条用到的「skill 不拿对 spec 的引用代替规则」没有变（agent 判的，用户还没看过）</p>
+<p><strong>Dependency review:</strong> spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 2026-12-28 keep: ARD-EF 又加了一个例外（由脚本复制整个文件）；本条用到的「skill 不拿对 spec 的引用代替规则」没有变（agent 判的，用户还没看过）。</p>
 <a id="ard-q"></a>
 <h4 id="ARD-Q"><a class="id-ref" href="#ARD-Q">ARD-Q</a></h4>
 <p><strong>Depends on:</strong> none</p>
@@ -2921,6 +2925,11 @@
 <td>0.9.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-T">ARD-T</a>：离线开关。新写的一条超过一次改动的上限，按新条目整段写</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#ARD-S">ARD-S</a> 加一行「后来的修改」：文件也可以由脚本从 spec 复制（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>）；<a class="id-ref" href="#ARD-R">ARD-R</a>、<a class="id-ref" href="#ARD-S">ARD-S</a>、<a class="id-ref" href="#ARD-T">ARD-T</a> 复核后保留（agent 判的）</td>
 </tr>
 </tbody></table></div>
       </div>

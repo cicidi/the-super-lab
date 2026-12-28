@@ -11,7 +11,7 @@ last_verified: 2026-12-25
 
 本篇是[设计入口](spec-checks-design.md)的一个分篇。
 闸门指一个自动检查：它失败时会拦下一个动作，比如一次提交、一次 push 或一次合并。
-本篇讲仓库里的每一道闸门：机械闸门脚本、三个 git 钩子、全量检查命令、三个 CI workflow，以及 skill 检查脚本。
+本篇讲仓库里的每一道闸门：机械闸门脚本、三个 git 钩子、全量检查命令、四个 CI workflow，以及 skill 检查脚本。
 另外三个分篇是[spec 检查](spec-checks-design-rules.md)、[评测](spec-checks-design-evaluation.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
 
 本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的。
@@ -59,7 +59,7 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 | MUST 清单 | `must_registry_coverage.py`、`tst_a_anchor_check.py`、`tst_a_registry_stats.py` | spec 检查分篇的 DSGN-E |
 | 评测准备 | `run_gold_ref.py`（带一个清单名字）、`test_gold_annotations.py`、`eval_preflight.py`、`check_gold_run_scaffold.py`、`check_eval_config.py`、`check_eval_reports.py`、`score_eval.py`（只读已提交的结论） | 评测分篇的 DSGN-L 和 DSGN-P |
 | 工具索引 | `verify_sdd_tools_manifest.py`，确认 `tools/README-SDD.md` 点名的每个工具都存在 | 本条 |
-| 网站和 skill 版本戳 | `build_sdd_reader.py --check-sources`、`validate_sdd_reader.py`、`check_site_reachable.py`、`build_spec_skills.py --check`、`verify_sdd_skills_map.py` | 归 SDD 管，见范围和风险分篇的 [DSGN-X](spec-checks-design-scope-and-risks.md#dsgn-x--哪件事归哪个-feature-管) |
+| 网站、skill 版本戳、标准的副本 | `build_sdd_reader.py --check-sources`、`validate_sdd_reader.py`、`check_site_reachable.py`、`build_spec_skills.py --check`、`verify_sdd_skills_map.py` | 归 SDD 管，见范围和风险分篇的 [DSGN-X](spec-checks-design-scope-and-risks.md#dsgn-x--哪件事归哪个-feature-管) |
 
 表里文件名中的 reader，指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页。
 
@@ -151,7 +151,7 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 
 ### DSGN-V — CI workflow
 
-三个 workflow 是 `.github/workflows/` 下的文件。
+四个 workflow 是 `.github/workflows/` 下的文件。
 没有一个带密钥，没有一个调用模型（PRD-J）。
 
 | workflow 文件 | 什么时候开始 | 跑什么 | 失败意味着 |
@@ -159,6 +159,7 @@ SDD 指 spec-driven-development 这个 feature。本篇用到三个词：
 | `sdd-mechanical.yml` | push 到 `main`、`master` 或 `refactor/` 下的分支时，条件是改动碰了 skill、工具、测试、spec 文档、`docs/INDEX.md` 或这个 workflow 文件（确切的路径写在 workflow 文件里）；以及每个 pull request，不看改了什么 | 运行 `./tools/run_sdd_mechanical.sh` | commit 或 pull request 上出现一个红的检查 |
 | `skills-check.yml` | push 到同样的分支时，条件是改动碰了 skill、`README.md`、`tools/check_skills.py` 或这个 workflow 文件；以及每个 pull request，不看改了什么 | 运行 `python3 tools/check_skills.py` | commit 或 pull request 上出现一个红的检查 |
 | `spec-site.yml` | push 到 `master`，或者手工启动 | 从 markdown 重新生成网站和 reader，再运行 `validate_sdd_reader.py` 和 `check_site_reachable.py` | commit 上出现一个红的检查；它不上传也不部署，所以对已经发布的网站没有影响 |
+| `imported-skills.yml` | 每周一次，或者手工启动 | 运行 `python3 tools/update_imported_skills.py check`，看引进的 skill 在来源那里改过没有 | 有一个改过，GitHub 会发邮件；它不改东西，也不挡合并 |
 
 push 到不在 `refactor/` 下的 feature 分支，在有 pull request 之前不会启动任何 workflow。
 push 时，只碰了上面这些路径以外的文件的改动，不会启动前两个 workflow。
@@ -177,7 +178,7 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 
 `tools/check_skills.py` 检查 skill 文件的格式。
 查什么由别的 feature 规定：skill-factory 的子 feature skill-builder（那里的 [ARD-K](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k)、[ARD-M](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-m) 和 [ARD-N](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)），以及 skill-factory 自己的 ARD-I（插件里的路径）和 [ARD-J](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)（`Spec:` 一行）。
-它一共查哪些项，见 skill-factory 的 [DSGN-W](../../../../skill-factory/design/skill-factory-design-verify-upgrade.md)；打印出来的检查项名字各指什么，见 `tools/check_skills.py`（`--help` 列出大多数）。
+它一共查哪些项，见 skill-factory 的 [DSGN-W](../../../../skill-factory/design/skill-factory-design-verify-upgrade.md)；打印出来的检查项名字各指什么，见 `python3 tools/check_skills.py --help`。
 
 | 方面 | 行为 |
 |---|---|
@@ -211,3 +212,5 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | 0.7.2 | 2026-12-27 | DSGN-R、DSGN-S：语料收哪些文件、提交说明的两行各写什么，不再写出，改为引用评测分篇的 DSGN-M 和 SDD pipeline 的 PIPE-A-D；另有四处编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.8.0 | 2026-12-27 | 订正 DSGN-T：说法和出处、现在的实现对齐 |
 | 0.8.1 | 2026-12-27 | 删掉当天运行的记录、会过时的个数和名单、workflow 的安装步骤、网站以前发布到 GitHub Pages 的经过；DSGN-T 的九步改成一张按情况查的表，两个判分目标链到评测分篇的 DSGN-M；DSGN-W 的检查项改为引用 skill-factory 的 DSGN-W，2026-12-05 的事故改为引用 ARD-E；又删掉脚本内部的做法：DSGN-R、DSGN-S、DSGN-U 打印的格式，DSGN-S 怎么读暂存区和提交说明，DSGN-T 清理临时目录和环境变量的细节，DSGN-V 的运行环境，DSGN-W 里 `--help` 没列的两个名字（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.8.2 | 2026-12-28 | DSGN-V 补上第四个 workflow `imported-skills.yml` |
+| 0.8.3 | 2026-12-28 | DSGN-R 的表：`build_spec_skills.py --check` 也比对标准的副本（SDD 的 ARD-EL） |

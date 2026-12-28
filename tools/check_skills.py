@@ -11,7 +11,8 @@ these need no frontmatter), for:
                its `#fragment` is a heading or an `<a id>` of the file
   repo-path    every `skills/...`, `import-skills/...`, `personal-skills/...`, `tools/...` path in backticks exists
   plugin-path  every `${CLAUDE_PLUGIN_ROOT}/...` path exists in the plugin the file ships in: the repo root for
-               skills/, and their own folder for import-skills/ and personal-skills/ (skill-factory ARD-I)
+               skills/, and their own folder for import-skills/ and personal-skills/ (skill-factory ARD-I).
+               From skills/ no path goes into import-skills/ or personal-skills/: those are other plugins
   escape       no relative link leaves the skill's folder: Claude Code copies a plugin into its cache, so a
                path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
                DSGN-A of walter-worker)
@@ -202,7 +203,9 @@ def check_body(path, text, known, retired_re):
                 out.append(f"{path}:{no} link: {target} does not resolve: {dest.name} has no heading or anchor `{frag}`")
         for rel in PLUGIN_PATH.findall(line):
             rel = rel.split("#", 1)[0].rstrip(".,;:")
-            if not (plugin_root / rel).exists():
+            if plugin_root == ROOT and rel.split("/", 1)[0] in SKILL_ROOTS[1:]:
+                out.append(f"{path}:{no} plugin-path: {rel} is in another plugin; name the skill instead")
+            elif not (plugin_root / rel).exists():
                 out.append(f"{path}:{no} plugin-path: {rel} does not exist under {plugin_root.relative_to(ROOT) or '.'}/")
         for rel in [] if old_names else REPO_PATH.findall(line):
             rel = rel.split("#", 1)[0].split(":", 1)[0].rstrip(".,)")

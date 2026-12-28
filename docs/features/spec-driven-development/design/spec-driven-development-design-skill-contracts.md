@@ -94,7 +94,7 @@ flowchart TD
   a2["2. 从七种类型里认出文档类型<br/>（研究题目：五种研究类型）"]
   span{"内容跨了类型吗：产品意图<br/>和技术细节写在一起？"}
   splitT["拆开：意图放进 prd，<br/>技术细节放进 design"]
-  a3["3. 把 feature 名字和打算用的文件名<br/>同已有的对一遍<br/>（NAMING.md 列出了撞名信号）"]
+  a3["3. 把 feature 名字和打算用的文件名<br/>同已有的对一遍<br/>（SPEC-STANDARD.md 列出了撞名信号）"]
   col{"有撞名信号触发吗？"}
   fixN["合并、改名，或者先和用户确认，<br/>再往下做（见「撞名」一节）"]
   a4["4. 算出路径<br/>docs/features/FEATURE/TYPE/FEATURE-TYPE.md"]
@@ -246,7 +246,7 @@ flowchart TD
   f13["报告它；不猜替代它的是什么"]
   k14{"过大：文档超过了 DSGN-B 硬上限吗？<br/>（decision-history 豁免）"}
   f14["报告它，等待拆分"]
-  k15{"撞名：有两个 feature 或两个文件触发了<br/>NAMING.md 里的撞名信号吗？"}
+  k15{"撞名：有两个 feature 或两个文件触发了<br/>SPEC-STANDARD.md 里的撞名信号吗？"}
   f15["问题：撞名"]
   k16{"重复陈述：同一个事实在两篇文档里<br/>都写了一遍吗？"}
   f16["问题：第二处<br/>应该换成链接"]
@@ -606,7 +606,7 @@ flowchart TD
 
 #### 撞名
 
-按 `NAMING.md` 画成。
+撞名信号按 `SPEC-STANDARD.md`，怎么处理按 `NAMING.md` 画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -1193,3 +1193,4 @@ flowchart TD
 | 0.4.0 | 2026-12-27 | spec-organize 的四张流程图跟着 skill 改：代码细节写到不读代码也能看懂设计为止；design 里写了的名字改了，spec 跟着改；有契约文件时 design 不整份抄（ARD-EG） |
 | 0.5.0 | 2026-12-27 | 「精简文档」的流程图第 6 步跟着 skill 改：也不删做完的条目和它的标记（ARD-EH） |
 | 0.5.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变，流程图一张没动：User Stories、Implementation Decisions、Testing Decisions、Further Notes、Risks and Mitigations、Open Questions、Reversibility 七节里别处写过的去掉，只写在这里的四句搬进 Design（增减 skill、改契约和审 skill 时要做什么）；Flow 开头去掉画图时对照的提交号，和图里已经不用的「没有写」的说明。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.2 | 2026-12-28 | 两张流程图和「撞名」一节的开头：撞名信号现在列在 `SPEC-STANDARD.md`（ARD-EL） |

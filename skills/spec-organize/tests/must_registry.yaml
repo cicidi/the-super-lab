@@ -1,235 +1,5 @@
 version: 1
 items:
-  - id: MUST-A
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:97
-    text: '**文件名规则（MUST）。** 提交的文档必须放在对应类型的目录里，文件名以 `<f>-<type>` 开头。有两种例外：`raw/` 下的文件；被某篇文档引用的辅助文件，它放在 `docs/features/<f>/<type>/<来源名>.md`，行数上限和它所在的类型相同。不允许单独建一个 `reference/` 类型；外部资料放在辅助文件里，或者放进 `raw/`。'
-    method: python
-    check: 'paths'
-  - id: MUST-B
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:111
-    text: '前六种都要提交到 git，都可以拆分篇；`report` 见 [DSGN-O](#dsgn-o--report-怎么写)。有分篇时，必须有入口文件 `<f>-<type>.md`，入口文件链到各分篇（MUST，[ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（[ARD-G](../../../decision-history/spec-driven-development-decision-history.md#ard-g)）。'
-    method: llm
-    check: ''
-  - id: MUST-C
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:113
-    text: '**行数（MUST）。** parent PRD 的 PRD-D 规定，除 decision-history 外，任何文档不超过 1,000 行；流程图代码不计入，见表下面。各类型的具体数字：'
-    method: python
-    check: 'size'
-  - id: MUST-D
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:132
-    text: '3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 [DSGN-K](#dsgn-k--名字撞车时怎么处理)。'
-    method: llm
-    check: ''
-  - id: MUST-E
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:156
-    text: '这些路径必须写进 `.gitignore` 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。'
-    method: python
-    check: 'no_commit'
-  - id: MUST-F
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:158
-    text: '**本地翻译副本（MUST）。** `<name>.<lang>.md` 这样的翻译副本只放在本地，不提交。副本开头写明以 `<name>.md` 为准；副本里的标题可以翻译（[ARD-AU](../../../decision-history/spec-driven-development-decision-history.md#ard-au)）。'
-    method: llm
-    check: ''
-  - id: MUST-G
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:177
-    text: '- 质量要求（MUST）：磁盘上有、INDEX 里没列的，叫孤立文档；INDEX 里列了、磁盘上没有的，叫死链。两种都不允许。'
-    method: python
-    check: 'index_book'
-  - id: MUST-BD
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:189
-    text: '- 改了 `docs/features/` 下已提交的 markdown，commit 前必须重新生成 book（网页）和 INDEX（[ARD-CF](../../../decision-history/spec-driven-development-decision-history.md#ard-cf)）。具体用 pre-push hook、CI 还是手动，属于实现。本标准只要求远端能看到的文档和 book、INDEX 保持同步，避免 AI 在 GitHub 上读到新 spec，摘要却还是旧的。'
-    method: llm
-    check: ''
-  - id: MUST-I
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:202
-    text: '**frontmatter（MUST）。** 每篇已提交的文档开头都有：'
-    method: python
-    check: 'frontmatter'
-  - id: MUST-J
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:215
-    text: '**必需章节（MUST）。** 每种文档必须有下面这些 `##` 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 `## 1. 概述` 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。'
-    method: python
-    check: 'sections'
-  - id: MUST-CC
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:246
-    text: '**impl-plan 正文（MUST，由 spec-write 执行）。** 每个 `IMPL-*` 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 `**Depends on:**`、`**Blocks:**`，没有就写 `none`；完成标准写在 `Verify:` 一行（中文写法见「可读性」的中英文对照表，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（[ARD-AT](../../../decision-history/spec-driven-development-decision-history.md#ard-at)）。'
-    method: llm
-    check: ''
-  - id: MUST-CD
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:248
-    text: '**任务状态（MUST，由 spec-write 和 implement 执行）。** 每个新写的或动到的 `IMPL-*`，标题下第一行是状态：`Status: todo`、`Status: in progress`，或 `Status: done 2026-12-13 (PR #81)`（中文写法见「可读性」的中英文对照表，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。完成要写日期，再写 commit 或 PR。只做了一部分，写 `in progress: 还差什么`；决定不做，写 `dropped 2026-12-13 (ARD-B)`。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。'
-    method: python
-    check: 'marks'
-  - id: MUST-CE
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:250
-    text: '**测试结果（MUST，由 implement 和 auto-tdd 执行）。** 每个新写的或动到的 `TST-*` 有结果。用例表里，结果是最后一列，列名只能是 `Result` 或「结果」；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 `Result: …`。值是 `not run`、`pass 2026-12-13`、`fail 2026-12-13: 原因`，或 `n/a: 原因`（中文写法见「可读性」的中英文对照表，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 `not run`；以后跑失败了就写失败，对应的任务改回 `in progress`（[ARD-CY](../../../decision-history/spec-driven-development-decision-histo'
-    method: python
-    check: 'marks'
-  - id: MUST-L
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:252
-    text: '**引用代码（MUST）。** 写「某文件第几行」时，同时写明是哪个 commit（[ARD-AQ](../../../decision-history/spec-driven-development-decision-history.md#ard-aq)）。'
-    method: python
-    check: 'code_citation_base'
-  - id: MUST-BR
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:254
-    text: '**未决问题清单（MUST）。** 每个 feature 只有一份未决问题清单，放在入口 design `<f>-design.md` 的 `## Open Questions` 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 `QUES-` 加字母，写明问题、目前答案、负责人，以及是否阻塞（[ARD-AO](../../../decision-history/spec-driven-development-decision-history.md#ard-ao)、[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（[ARD-BC](../../../decision-history/spec-driven-development-decision-history.md#ard-bc)）。'
-    method: python
-    check: 'open_questions,resolved_refs'
-  - id: MUST-CL
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:258
-    text: '**做完的留在正文（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AI（[ARD-EH](../../../decision-history/spec-driven-development-decision-history.md#ard-eh)）。一个条目做完了、定了或者决定不做了，它留在原处，后面的状态标记说明它已经完成，读的人看到标记就可以跳过。它不因为做完了就被删掉或搬走。条目是当初要做或要定的一件事，一共四类。每一类用它已有的标记，不另造一套：'
-    method: llm
-    check: ''
-  - id: MUST-N
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:271
-    text: '**可读性（MUST）。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。具体要求：'
-    method: llm
-    check: ''
-  - id: MUST-BT
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:276
-    text: '- 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。检查脚本 `wording` 查 `docs/features/` 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。'
-    method: python
-    check: 'wording'
-  - id: MUST-CF
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:279
-    text: '- 脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，中文和英文都算对，新旧文档一样（parent PRD 的 PRD-AD，[ARD-EA](../../../decision-history/spec-driven-development-decision-history.md#ard-ea)）。spec-write 新写时默认用英文；审查时不因为用了哪种语言报问题。有两处不能换：未决问题表的 `Blocking` 表头，只能用英文（MUST），因为 `ww lead`（walter-worker 的命令，开工前读这张表）只认它。研究类文档的标签、「子问题归属」表和交接模板只用中文，因为读它们的脚本或 skill 还按中文写。'
-    method: llm
-    check: ''
-  - id: MUST-CI
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:293
-    text: '**精简（MUST，由 spec-write 执行，由 spec-review 检查）。** 来源：parent PRD 的 PRD-AE（[ARD-DY](../../../decision-history/spec-driven-development-decision-history.md#ard-dy)）。新旧文字都管（[ARD-EB](../../../decision-history/spec-driven-development-decision-history.md#ard-eb)）：'
-    method: llm
-    check: ''
-  - id: MUST-CJ
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:301
-    text: '**引用（MUST，由 spec-write 执行，由 spec-review 检查；`REF` 编号、链接和「spec 不链到 skill」由 `refs` 检查）。** 来源：parent PRD 的 PRD-AG（[ARD-EF](../../../decision-history/spec-driven-development-decision-history.md#ard-ef)）。一句话写在它的出处，别处引用它：'
-    method: llm
-    check: ''
-  - id: MUST-BA
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:310
-    text: '**插图（MUST）。** 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（[ARD-CA](../../../decision-history/spec-driven-development-decision-history.md#ard-ca)）。'
-    method: llm
-    check: ''
-  - id: MUST-O
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:314
-    text: '**Decision Log（MUST）。** 表头是 `ID | Date | Decision`，可以加第四列 `Ready`；不能有 Status 列和 Supersedes 列（[ARD-AX](../../../decision-history/spec-driven-development-decision-history.md#ard-ax)）。最新的决定写在表的最上面。'
-    method: python
-    check: 'decision_log'
-  - id: MUST-P
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:316
-    text: '**Change Log（MUST）。** 每篇文档的最后一节，只往末尾追加，不改旧行。'
-    method: python
-    check: 'change_log'
-  - id: MUST-BU
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:318
-    text: '**版本号（MUST）。** 每篇文档的 Change Log 都有 Version 一列，新的一行写三段版本号 `MAJOR.MINOR.PATCH`，并且比上一行高（parent PRD 的 PRD-AA，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)）。一篇文档一个号，就是最后一行的号。升哪一段看改动的性质：'
-    method: python
-    check: 'change_log'
-  - id: MUST-Q
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:352
-    text: '**编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 [DSGN-J](#dsgn-j--decision-history-怎么写) 处理。'
-    method: llm
-    check: ''
-  - id: MUST-R
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:354
-    text: '**迁移时留对照（MUST）。** 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（[ARD-AP](../../../decision-history/spec-driven-development-decision-history.md#ard-ap)）。'
-    method: llm
-    check: ''
-  - id: MUST-S
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:356
-    text: '**凡是要被引用的都要编号（MUST）。** 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（`0001`），也不能用 `PRD-1`、`FR-3`、`OQ-1`、`QUES-1`、`D1` 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 `DSGN-N-A`，只在本篇内使用。'
-    method: python
-    check: 'ids'
-  - id: MUST-CK
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:358
-    text: '**编号的范围（MUST）。** 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 `<feature>/<编号>`，例如 `document-standard/DSGN-B`，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。`REF` 编号是例外：它在整个 `docs/features/` 里唯一，引用时不带 feature。'
-    method: llm
-    check: ''
-  - id: MUST-U
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:364
-    text: '**改已有正文（MUST，由 spec-write 执行）。** 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent ARD-CO）；正文的旧版本从 git 历史里找。错别字直接改（[ARD-BM](../../../decision-history/spec-driven-development-decision-history.md#ard-bm)、[ARD-AS](../../../decision-history/spec-driven-development-decision-history.md#ard-as)）。'
-    method: llm
-    check: ''
-  - id: MUST-V
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:434
-    text: '**每条都有一节说明（MUST）。** 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。'
-    method: llm
-    check: ''
-  - id: MUST-CH
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:457
-    text: '**复议（MUST）。** 复议，就是 AI 认为一条已经带理由定下的事定错了，请人再定一次（parent PRD 的 PRD-AF，[ARD-EC](../../../decision-history/spec-driven-development-decision-history.md#ard-ec)）。AI 要写出哪里错了和证据；只是想换一种做法，不算。'
-    method: llm
-    check: ''
-  - id: MUST-W
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:477
-    text: '新建 feature 或文件时，必须和已有的名字比一比。符合下面任何一条，就算撞车：'
-    method: python
-    check: 'collision'
-  - id: MUST-X
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:514
-    text: '- DSGN-A 契约全部满足，包括编号永不改、永不复用（DSGN-F）。'
-    method: llm
-    check: ''
-  - id: MUST-Y
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:515
-    text: '- 冲突不能悄悄处理（DSGN-G）。'
-    method: llm
-    check: ''
-  - id: MUST-Z
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:516
-    text: '- 不删 L1（DSGN-I）。'
-    method: llm
-    check: ''
-  - id: MUST-AA
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:517
-    text: '- 合并文档时不丢任何决定。'
-    method: llm
-    check: ''
-  - id: MUST-AB
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:518
-    text: '- 不能提交的路径没有被提交（DSGN-C）。'
-    method: python
-    check: 'no_commit'
-  - id: MUST-AC
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:519
-    text: '- INDEX 没有孤立文档和死链；文档里的链接和锚点都能打开（[ARD-AP](../../../decision-history/spec-driven-development-decision-history.md#ard-ap)）。指向 `raw/` 的链接不算死链（[ARD-BW](../../../decision-history/spec-driven-development-decision-history.md#ard-bw)）。'
-    method: python
-    check: 'index_book,anchors'
-  - id: MUST-AD
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:520
-    text: '- 推送 `docs/features/` 的改动时，INDEX 和 book 已经同步。'
-    method: python
-    check: 'index_book,book,publish_nav'
-  - id: MUST-AE
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:521
-    text: '- 新名字已经检查过撞车（DSGN-K）。'
-    method: python
-    check: 'collision'
-  - id: MUST-AF
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:522
-    text: '- 正文改动遵守 DSGN-F 的「改已有正文」规则。'
-    method: llm
-    check: ''
-  - id: MUST-AG
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:523
-    text: '- 结论有依据，查不到写 `UNKNOWN`（pipeline design 的 PIPE-L）。'
-    method: llm
-    check: ''
-  - id: MUST-BJ
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:524
-    text: '- DSGN-E 里所有标了 MUST 的条目都满足，例如：impl-plan 的任务写明依赖、挡住和完成标准；引用代码写明 commit；每个 feature 只有一份未决问题清单；文档能让本科程序员读懂。'
-    method: llm
-    check: ''
-  - id: MUST-AI
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:525
-    text: '- 本地翻译副本不提交（DSGN-C）；改编号时留对照表和旧锚点（DSGN-F）；每条 ARD 都有说明（DSGN-J）。'
-    method: llm
-    check: ''
-  - id: MUST-BB
-    source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:526
-    text: '- 图不写正文没有的事实，也不和正文矛盾（DSGN-E 的「插图」）。'
-    method: llm
-    check: ''
   - id: MUST-BE
     source: docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md:39
     text: '- **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。只改任务状态和测试结果的提交不用问，也不用这一行（[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)）。'
@@ -365,3 +135,203 @@ items:
     text: '用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件），或本地 tracker `~/.ww/tracker/`（改名前是 `~/.coworker/tracker/`，两个都认）下存在的文件（写成 `local:~/.ww/tracker/...` 或绝对路径）。'
     method: llm
     check: ''
+  - id: MUST-A
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:26
+    text: '- **File names (MUST).** A committed document is in the folder of its type, and its name starts with `<f>-<type>`. The two exceptions are a file under `raw/` and a supporting file (below). Entry: `<f>-<type>.md` in `<type>/` directory. Parts: `<f>-prd-<noun>.md`, `<f>-design-<noun>.md`, `<f>-test-plan-<noun>.md`, `<f>-how-to-<noun>.md` (aspect noun); `<f>-impl-plan-<NN>-<phase>.md`, `<f>-decision-history-<NN>-<period>.md` (zero-padded sequence, ARD-G).'
+    method: python
+    check: 'paths'
+  - id: MUST-B
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:28
+    text: '- **Entry file (MUST, ARD-BQ).** All six types may split into parts. When a type has parts, the entry file `<f>-<type>.md` must exist and link to each part.'
+    method: llm
+    check: ''
+  - id: MUST-E
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:31
+    text: '- **Ignored paths (MUST).** `.gitignore`, or something equal to it, excludes `docs/features/**/raw/` (at every level, sub-features included), `docs/features/**/report/`, `docs/state/` and `.scratch/`. None of these files is in INDEX, except a `report` that was committed. A draft in `docs/state/` or `.scratch/` needs no frontmatter and no Change Log either; a local `report` has its frontmatter.'
+    method: python
+    check: 'no_commit'
+  - id: MUST-AB
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:32
+    text: '- **Never committed (MUST).** Committing a file from an ignored path is a failure, except a `report` that the user asked to commit.'
+    method: python
+    check: 'no_commit'
+  - id: MUST-F
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:33
+    text: '- **Translation copies (MUST, ARD-AU).** A translation copy `<name>.<lang>.md` is local only, never committed. Its first lines say that `<name>.md` has authority. Its headings may be translated.'
+    method: llm
+    check: ''
+  - id: MUST-I
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:39
+    text: '**Fields (MUST).** Every committed document starts with frontmatter: `feature`, `type` (one of the types above), `state` (`draft`|`final`), `final_date` (`YYYY-MM-DD`) when `final`.'
+    method: python
+    check: 'frontmatter'
+  - id: MUST-J
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:47
+    text: '**Headings (MUST).** Every document has the headings of its type in the table below, except those marked optional: exact English heading text, unnumbered, `##` level. Never translate or rename a heading (`## 1. 概述` is a violation); sections may be added.'
+    method: python
+    check: 'sections'
+  - id: MUST-CC
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:76
+    text: '**Dependencies and order (MUST).** Each `IMPL-*` has a `**Depends on:**` line and a `**Blocks:**` line, writing `none` when there is none, and a done line (`Verify:`; the Chinese forms: **Keywords** below). The two sides agree: if A blocks B, B depends on A. `Execution order` puts blocked work later (change the DB before the API that uses it).'
+    method: llm
+    check: ''
+  - id: MUST-CD
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:80
+    text: '**Status of a task (MUST, ARD-CY).** The first line under the heading of a new or touched `IMPL-*` is its status: `Status: todo` / `in progress` / `done <date> (<commit or PR>)`. Partly done is `in progress: <what is left>`; a task given up is `dropped <date> (<ARD>)`. Replace an old `现状：` sentence that says the same.'
+    method: python
+    check: 'marks'
+  - id: MUST-CE
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:84
+    text: '**Result of a case (MUST, ARD-CY).** A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` or `结果` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed; judge by the pass condition of the case itself.'
+    method: python
+    check: 'marks'
+  - id: MUST-CL
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:92
+    text: '**What stays (MUST).** An item that is done, decided or given up stays where it is, and the mark after it says that it is finished, so a reader can skip it. It is never deleted or moved away because it is finished. An item is one thing that had to be done or decided; there are four kinds, and each uses the mark it already has:'
+    method: llm
+    check: ''
+  - id: MUST-S
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:107
+    text: '**What has an id (MUST).** Each of these has a prefix-letter id: a requirement (`PRD-`), a design clause (`DSGN-`, in the pipeline design `PIPE-`), a decision (`ARD-`), a task (`IMPL-`), a test case (`TST-`), an open or postponed question (`QUES-`), and in a report a hypothesis (`HYP-`) and an evidence row (`EV-`). No bare numeric permanent IDs: `IMPL-1`, `TST-3`, `PRD-2`, `FR-3`, `D1` and `0001` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). `ids` reports only a known prefix with a '
+    method: python
+    check: 'ids'
+  - id: MUST-Q
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:111
+    text: '**An id never changes (MUST).** Once an id is written anywhere, it is immutable and never reused: no other letter, no other prefix, no corrected spelling, no renumbering, no merging of one item into another. The id of a dropped item is not given to another one. When a decision changes, the new one gets a new id, and the old one is treated as in **Decision history**; a requirement, clause, task or case that is rewritten in place keeps its id (**Edits to existing prose**).'
+    method: llm
+    check: ''
+  - id: MUST-R
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:113
+    text: '**Old-to-new table (MUST, ARD-AP).** Ids move only when it cannot be avoided, for example to repair ids that break this rule, and an ARD records it. When ids move, keep an old-to-new table, and keep the old anchor above a renamed heading.'
+    method: llm
+    check: ''
+  - id: MUST-CK
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:115
+    text: "**Scope of an id (MUST).** IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence. An id without a feature name means the feature of the document it stands in. A `REF-` id is the exception: it is unique in all of `docs/features/` and is cited without a feature name."
+    method: llm
+    check: ''
+  - id: MUST-CF
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:121
+    text: '**Either language (MUST).** A keyword that a script or a skill reads (a label at the start of a line, a table header, one of its fixed values) may be English or Chinese, in old and new documents alike. New text uses English by default, and that is a preference: the language of a keyword is never a finding, except for the header `Blocking` (English only) and the Chinese-only labels, both explained below the table. The pairs:'
+    method: llm
+    check: ''
+  - id: MUST-U
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:139
+    text: "**Current rule only (MUST, ARD-BM, ARD-AS).** Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears **only** in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature's judgment-log and the evidence files in its folder (ARD-CM, ARD-CO). Older body wording lives in git history. A typo is fixed in place."
+    method: llm
+    check: ''
+  - id: MUST-CI
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:147
+    text: '**Say it once, and only what matters (MUST).** These points hold for text of any age: old text has no exemption (ARD-EB).'
+    method: llm
+    check: ''
+  - id: MUST-CJ
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:157
+    text: '**Write once, cite elsewhere (MUST, ARD-EF).** A statement is written once, at its home. Everywhere else it is cited. The points below say how.'
+    method: llm
+    check: ''
+  - id: MUST-N
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:171
+    text: '**The reader (MUST, PRD-M).** An undergraduate programmer who reads only this one document and the glossary must understand it (ARD-BO; tested by TST-V).'
+    method: llm
+    check: ''
+  - id: MUST-BT
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:177
+    text: '- **The word spec (MUST, ARD-DN).** These documents are called "spec", never by the Chinese word for it (its first character is 「规」, its second 「格」; checked by `wording`, in the-super-lab only: the markdown under `docs/features/` and in the skill folders).'
+    method: python
+    check: 'wording'
+  - id: MUST-BR
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:182
+    text: '**One tracker (MUST).** One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG), under the header `ID | Question | Answer so far | Owner | Blocking` (ARD-EA).'
+    method: python
+    check: 'open_questions,resolved_refs'
+  - id: MUST-O
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:204
+    text: '**The Log (MUST, ARD-AX).** Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first.'
+    method: python
+    check: 'decision_log'
+  - id: MUST-V
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:206
+    text: '**An entry for each decision (MUST).** Each ARD has an Evidence Appendix entry under a heading with the same id as the row (`### ARD-A`, or `### ARD-A — <title>`). It gives the reason and, when other ways were considered, which ones were rejected and why.'
+    method: llm
+    check: ''
+  - id: MUST-CH
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:212
+    text: "Challenge (MUST, document-standard DSGN-J, ARD-EC): when the AI has evidence that a point decided with a reason is wrong, it asks the human once more, keep or change; wanting another way is not evidence. Kept: the decision's appendix entry gets a line `**Challenged.** <date>: <what the AI said is wrong>. keep: <the human's reason>` (`**复议。**`, `保留：`); a point that has no ARD yet gets one first."
+    method: llm
+    check: ''
+  - id: MUST-C
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:218
+    text: '**Caps (MUST, PRD-D).** The most lines a document may have: `prd` 800, `design` 1,000, `impl-plan` 1,000, `test-plan` 800, `how-to` 600, `report` 800. `decision-history` and files under `raw/` have no cap. Frontmatter and Change Log count. A document over its cap is a failure.'
+    method: python
+    check: 'size'
+  - id: MUST-D
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:224
+    text: '**Over the cap (MUST).** First compress struck content (below), then trim as **Levels of content** says; never delete **L1** to fit. If the document is still over, split it along a boundary (business area, domain, owner, life cycle or period), never by line count, with an entry file that links each part (**Path & filename**). Entries of a `decision-history` are not deleted; it is only split.'
+    method: llm
+    check: ''
+  - id: MUST-Z
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:230
+    text: '**L1 is never deleted (MUST).** L1 is what decides: requirements, business rules, behavior, interface contracts, the data model, invariants, constraints, state transitions, interaction with the outside, error handling, security, authorization and permission rules, performance guarantees that were explicitly specified, architecture boundaries, what is out of scope, assumptions, compatibility and migration constraints, open questions.'
+    method: llm
+    check: ''
+  - id: MUST-G
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:239
+    text: '- **INDEX is complete (MUST).** No orphan and no dead link: a document that INDEX does not list is an orphan, and an entry whose file is gone is a dead link.'
+    method: python
+    check: 'index_book'
+  - id: MUST-AC
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:240
+    text: '- **Links open (MUST, ARD-AP).** No document has a dead link or a dead anchor. A link into `raw/` is not a dead link, even though `raw/` is never committed (ARD-BW).'
+    method: python
+    check: 'index_book,anchors'
+  - id: MUST-BD
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:241
+    text: '- **Rebuild before the commit (MUST, ARD-CF).** Before a commit that changes markdown under `docs/features/`, regenerate INDEX and the pages, for a draft as for a final document, so that committed HTML matches the markdown.'
+    method: llm
+    check: ''
+  - id: MUST-AD
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:242
+    text: '- **INDEX, pages and navigation agree (MUST).** The pages are in `docs/book/html/`, with the same folders as `docs/features/` (ARD-BF). How the site orders its navigation is implementation, but it must not contradict the feature tree or INDEX (**DSGN-D**).'
+    method: python
+    check: 'index_book,book,publish_nav'
+  - id: MUST-W
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:246
+    text: '**Compare names first (MUST).** Before creating a feature or file, compare its name with existing ones. Names clash when they are equal after upper and lower case and signs are unified (`Payment`, `payment`), when all the words of one name, split at the hyphens, are in the other (`auth`, `auth-service`), when they differ only in number (`doc`, `docs`) or by a common abbreviation (`auth`, `authentication`), or when at most two characters differ (`payment-api`, `payments-api`).'
+    method: python
+    check: 'collision'
+  - id: MUST-AA
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:250
+    text: '**Merging (MUST).** Merging documents keeps every decision.'
+    method: llm
+    check: ''
+  - id: MUST-P
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:252
+    text: '**Change Log (MUST).** The Change Log is the last section and is append-only: old rows are not changed.'
+    method: python
+    check: 'change_log'
+  - id: MUST-BU
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:254
+    text: "**Version of a document (MUST, ARD-DN).** The Change Log has a Version column, and a new row is `MAJOR.MINOR.PATCH` and higher than the row before it; the document's version is the last row's. Which part to raise:"
+    method: python
+    check: 'change_log'
+  - id: MUST-Y
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:273
+    text: '**Report, never pick a side (MUST).** When two documents, or a spec and the code, disagree: detect, then report, then ask; never silently change one of them, and never silently pick the spec side or the code side (**DSGN-G**).'
+    method: llm
+    check: ''
+  - id: MUST-BA
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:291
+    text: '**Nothing only in a figure (MUST).** A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file.'
+    method: llm
+    check: ''
+  - id: MUST-AG
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:352
+    text: '**Evidence (MUST).** A conclusion is stated in the committed document and cites a `raw/` path, a URL, an `ARD-*` id, or a commit. A `raw/` path alone is valid evidence, even though other readers cannot open it (ARD-BW). If the fact was not found, write `UNKNOWN`. Do not guess (pipeline PIPE-L).'
+    method: llm
+    check: ''
+  - id: MUST-L
+    source: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md:354
+    text: '**Lines of code (MUST, ARD-AQ).** A `file:line` citation names the commit.'
+    method: python
+    check: 'code_citation_base'
