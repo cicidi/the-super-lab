@@ -352,7 +352,7 @@ flowchart TD
   text --&gt; done
   idea --&gt; done</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>正确性靠 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 的 diff 确认、人工审阅和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-K">ARD-K</a>）；这个脚本也查 SKILL.md 旁边的方法文件（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-M">ARD-M</a>）。 该脚本查 frontmatter、断掉的 skill 引用、链接和仓库路径，也查导入的 skill 有没有出处和许可证、有没有重名（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-N">ARD-N</a>），不查内容好坏。CI 和 pre-commit 钩子也跑它（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-L">ARD-L</a>）。 它还查 <code>source_url</code> 有没有写死到提交号（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-O">ARD-O</a>）。更新脚本由 <a href="../../../../../../../tests/test_update_imported_skills.py"><code>tests/test_update_imported_skills.py</code></a> 测试，测试时用本机上的一个假仓库，不上网。 产出的 skill 不好时，先修 create 再重新生成（<a class="id-ref" href="../prd/skill-builder-prd.html#PRD-I">PRD-I</a>）。</p>
+<p>正确性靠 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 的 diff 确认、人工审阅和 <a href="../../../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a>（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-K">ARD-K</a>）；这个脚本也查 SKILL.md 旁边的方法文件（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-M">ARD-M</a>）。 该脚本查哪些、不查哪些，见 skill-factory 的 <a href="../../../design/skill-factory-design-verify-upgrade.html">DSGN-W</a>；导入的 skill 那几项来自 <a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-N">ARD-N</a>、<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-O">ARD-O</a>。CI 和 pre-commit 钩子也跑它（<a class="id-ref" href="../decision-history/skill-builder-decision-history.html#ARD-L">ARD-L</a>）。 更新脚本由 <a href="../../../../../../../tests/test_update_imported_skills.py"><code>tests/test_update_imported_skills.py</code></a> 测试，测试时用本机上的一个假仓库，不上网。 产出的 skill 不好时，先修 create 再重新生成（<a class="id-ref" href="../prd/skill-builder-prd.html#PRD-I">PRD-I</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>运行已有 skill（直接调用即可）、管理 feature（用 <code>/feature</code>）、 管理项目目录（用 <code>/project</code>）都不归本 skill 管。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -536,6 +536,11 @@ flowchart TD
 <td>0.4.4</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-C">DSGN-C</a> 里 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-namespace.html#DSGN-BH">DSGN-BH</a> 带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>订正 Testing Decisions：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

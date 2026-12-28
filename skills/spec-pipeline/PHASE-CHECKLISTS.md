@@ -5,8 +5,8 @@ Normative rules: `pipeline-design.md` (**PIPE-***). Routing: **`INTEGRATIONS.md`
 ## Create
 
 - [ ] Confirm `<feature-slug>` and nested vs peer placement (parent HLD §3.1)
-- [ ] Rough PRD in the wayfinder map issue (PIPE-C, ARD-CT); a first `prd/` draft only after human OK
-- [ ] No committed tree until Map/Converge confirms structure
+- [ ] Rough PRD in the wayfinder map issue (PIPE-C, ARD-CT); a first `prd/` draft only after the directory exists (PIPE-D step 5)
+- [ ] No committed tree until the human confirms name and split (PIPE-D step 5)
 
 ## Map
 

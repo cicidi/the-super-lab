@@ -111,7 +111,7 @@ JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个
 创建：`POST /rest/api/3/issue`，正文用 ADF（Atlassian 的 JSON 文档格式），标签 `ready-for-agent`。
 每次运行的第一条阻塞链接建好后读回来核对方向，反了就删掉重建并对调后续链接（ARD-S）。
 阻塞边：开完被挡住的工单，立即用 `POST /rest/api/3/issueLink` 建类型为 Blocks 的链接。
-本机没有 Jira，这一路没有实测过，链接方向要先在测试项目里核对（见 Risks）。v3 只适用于云版，自建版见 QUES-B。
+本机没有 Jira，这一路只对照模拟服务器跑过（Testing Decisions），没有对着真的 Jira 测过，链接方向要先在测试项目里核对（见 Risks）。v3 只适用于云版；自建版不支持（ARD-P）。
 
 **DSGN-L 运行报告。** 结束时在对话里报告，不写进任何 spec 文档（PRD-F）。
 内容有：用了哪个 tracker；新开了哪些工单（IMPL 对工单号）；跳过了哪些已有的；
@@ -1001,7 +1001,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | 换机器后对应表丢失，GitHub 上开出重复 issue | 开新工单前按带 feature 和 IMPL ID 的标题查找（DSGN-E、DSGN-H） |
 | 误把工单发到公开仓库 | 缺省写本地（DSGN-C）；发到网上前请用户确认一次（QUES-F） |
 | `docs/features/downstream-delivery/` 还描述 to-spec 和 to-tickets，新 skill 上线后成为过时的重复文档 | 已原地改写（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M |
-| Jira 这一路本机没有实测（没有 Jira），链接方向或字段格式可能不对 | 第一次用真实 Jira 时，先在测试项目开两张票核对（DSGN-K） |
+| Jira 这一路只对照模拟服务器跑过，没有对着真的 Jira 测过（本机没有 Jira），链接方向或字段格式可能不对 | 第一次用真实 Jira 时，先在测试项目开两张票核对（DSGN-K） |
 | 移除 to-tickets 后有残留引用，形成断链 | 改前改后各全仓搜索一次（DSGN-M） |
 
 ## Open Questions
@@ -1062,3 +1062,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | 本地的交接写进 `map.md`（ARD-X） |
 | 0.1.2 | 2026-12-27 | DSGN-C 的读取顺序、DSGN-I 的 `host:` 标签不再抄一遍，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；DSGN-O 的 PIPE-H-D、PIPE-H-F、PIPE-H-L 和 Out of Scope 的 ARD-M 带上链接；Reversibility 的两个路径注明 DSGN-J、DSGN-G（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 DSGN-K、Risks and Mitigations：说法和出处、现在的实现对齐 |

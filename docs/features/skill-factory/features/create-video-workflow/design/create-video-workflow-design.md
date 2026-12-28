@@ -22,7 +22,6 @@ last_verified: 2026-11-24
 
 一个 8 段的流水线，编号 Phase 0 到 Phase 7，中间有 4 个检查点（checkpoint，必须停下等用户说 continue 的地方）。
 阶段对应软件工程：Phase 0-2 是需求和设计，3 是 spec，4 是实施，5 是 build，6 是验收，7 是发布（PRD-H）。
-SKILL.md 自称"7-phase"，但实际编号从 0 到 7，共 8 段。
 
 ## User Stories
 
@@ -714,3 +713,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 开头更正：与 hvg 的版本只在加入时相同，现在已经不同，和 DSGN-J 一致 |
 | 0.2.3 | 2026-12-27 | Drawbacks 里两句注明出处 DSGN-I、DSGN-G（SDD 的 ARD-EF） |
+| 0.3.0 | 2026-12-27 | 订正 Solution：说法和出处、现在的实现对齐 |

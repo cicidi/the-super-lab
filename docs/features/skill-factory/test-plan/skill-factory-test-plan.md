@@ -30,11 +30,11 @@ last_verified: 2026-12-26
 | TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
 | TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 通过 2026-12-25（用户的机器，提交 `36cdd05`） |
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
-| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出四种前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
+| TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
 | TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 
-TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。
+TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
 脚本一：
 
@@ -208,3 +208,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.3.0 | 2026-12-27 | 加 TST-AC：spec-write 的措辞检查，跑过一次 |
 | 0.4.0 | 2026-12-27 | 加 TST-AD：prototype 选网页还是终端，跑过一次 |
 | 0.4.1 | 2026-12-27 | 追溯表 PRD-U 一行跟上 ARD-P |
+| 0.5.0 | 2026-12-27 | 订正 能自动跑的：说法和出处、现在的实现对齐 |

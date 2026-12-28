@@ -25,7 +25,7 @@ The title, a section, a subsection, and a clause each use a different size, weig
 
 ## Style
 
-The markdown source is the authority for wording. The reader HTML may add layout. It may not drop an L1 row or replace a section with a summary. Status words in prose match the tracker row they cite (MUST, ARD-BC). Strikethrough appears only in decision-history (MUST, ARD-BM).
+The markdown source is the authority for wording. The reader HTML may add layout. It may not drop an L1 row or replace a section with a summary. Status words in prose match the tracker row they cite (MUST, ARD-BC). Strikethrough appears only in decision-history, and in a research feature's judgment-log and the evidence files in its folder (MUST, ARD-BM, ARD-CM, ARD-CO).
 
 ## Table
 

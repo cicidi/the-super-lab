@@ -82,7 +82,7 @@ agent 把它登记为该 initiative 的推荐 skill，skill 文件本身留在 s
 
 ## Out of Scope
 
-SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开视频。
+SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开或有年龄限制的视频。
 超过 2 小时的视频不在这里，用户确认后可以处理，见 PRD-K。
 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。
 
@@ -102,3 +102,4 @@ SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Resources Needed 不再抄两条时长线，改成引用 PRD-K（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 Out of Scope：说法和出处、现在的实现对齐 |

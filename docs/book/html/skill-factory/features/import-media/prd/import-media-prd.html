@@ -46,7 +46,7 @@
 <h3 id="functional-requirements">Functional Requirements</h3>
 <p>每一条后面写明出处。没有另外说明的，都是从 SKILL.md 和脚本 <code>import_media.py</code> 现在的做法整理的，用户没有逐条确认。</p>
 <p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 从两个来源导入。</strong> 把 GoPro 相机和 Google Takeout 包里的新照片、视频导入本机的照片盘（SKILL.md 的 description）。</p>
-<p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 来源只读，什么都不删。</strong> 相机上、Drive 上和照片盘上已有的文件，都不删除、不改名、不移动、不覆盖（SKILL.md 的 Quality Gates 一节）。 脚本只会删它自己没有复制完的临时文件。</p>
+<p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 来源只读，什么都不删。</strong> 相机上、Drive 上和照片盘上已有的文件，都不删除、不改名、不移动、不覆盖（SKILL.md 开头和 Quality Gates 一节）。 脚本只会删它自己没有复制完的临时文件。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 先试跑，再真跑。</strong> 真的复制之前先试跑一次：只列出要复制什么、一共多大，并把结果给用户看（SKILL.md 的 Quality Gates 一节）。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 试跑和真跑处理同一批包。</strong> Takeout 的试跑和真跑必须处理同一批 zip 包：Drive 上有、本机还没有的那些。 这是 agent 2026-12-25 定的（<a href="../decision-history/import-media-decision-history.html#ard-f">ARD-F</a>）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 每个副本都核对，并留下记录。</strong> 相机文件核对大小，Takeout 里的文件核对 sha256。sha256 是由文件内容算出的一串校验值，内容不同，值就不同。 每个复制成功的文件在清单里记一行，写明从哪里来、放到哪里和它的 sha256（SKILL.md 开头）。</p>
@@ -89,6 +89,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>Goals、Out of Scope 和 Resources Needed 里的四句注明出处 design 的 <a class="id-ref" href="../design/import-media-design.html#DSGN-A">DSGN-A</a>、<a class="id-ref" href="../design/import-media-design.html#DSGN-D">DSGN-D</a>、<a class="id-ref" href="../design/import-media-design.html#DSGN-E">DSGN-E</a>、<a class="id-ref" href="../design/import-media-design.html#DSGN-F">DSGN-F</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#PRD-B">PRD-B</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -40,7 +40,7 @@
 <li><strong><span class="lvl lvl--must">MUST</span> 规则和 <span class="lvl lvl--nice">NICE</span> 规则</strong>：违反 <span class="lvl lvl--must">MUST</span> 规则算失败；<span class="lvl lvl--nice">NICE</span> 规则只是提醒，永远不让运行失败（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bn">SDD 的 ARD-BN</a>）。</li>
 <li><strong>退出码</strong>：一个命令结束时交给 shell 的数字。0 表示成功，钩子和 CI 把别的数字都当作失败。</li>
 <li><strong>标准输出和标准错误</strong>：程序的两个输出通道，前一个放正常结果，后一个放出错信息。</li>
-<li><strong>机械闸门</strong>：一个脚本，把所有不调用模型的检查按固定顺序跑一遍，见闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-R">DSGN-R</a>。</li>
+<li><strong>机械闸门</strong>：一个脚本，把所有不调用模型的检查按固定顺序跑一遍，见闸门分篇的 <a href="spec-checks-design-gates.html#dsgn-r--机械闸门">DSGN-R</a>。</li>
 <li><strong>PyYAML</strong>：读写 YAML 文件的 Python 包。<strong>pytest</strong>：Python 的测试运行器。</li>
 </ul>
 <h3 id="design">Design</h3>
@@ -394,6 +394,11 @@
 <td>0.12.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a>：三处代替规则的编号补上链接，document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a> 和 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.12.2</td>
+<td>2026-12-27</td>
+<td>正文 里的编号带上链接或锚点</td>
 </tr>
 </tbody></table></div>
       </div>

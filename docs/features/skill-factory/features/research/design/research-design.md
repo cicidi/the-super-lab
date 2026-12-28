@@ -247,7 +247,7 @@ Step 3 的那一行写在哪里：方法确定之后的第一条回复，放在�
 
 ### 分流：信息不够
 
-目的或对象看不出来时走这张图。无人值守指：作为 subagent 运行、拿到的是 wayfinder brief，或会话是非交互的。它是运行条件，不是一类目的。
+目的或对象看不出来时走这张图。无人值守指：作为 subagent 运行、拿到的是 wayfinder 的 research brief，或会话是非交互的。它是运行条件，不是一类目的。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -1135,7 +1135,7 @@ research 只当分流器而各 skill 保留、或全部写进一个文件：都�
 深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（DSGN-D、DSGN-G）。
 B7 依赖 spec-write，没装 spec-write 的环境里最后一步无法执行（ARD-N）。
 Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在有人时不问，或在无人时卡住（DSGN-A）。
-`tools/check_skills.py` 查不查方法文件，见 skill-builder 的 [ARD-M](../../skill-builder/decision-history/skill-builder-decision-history.md#ard-m)。`coworker memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
+`coworker memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
 
 ## Risks and Mitigations
 
@@ -1202,3 +1202,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.3 | 2026-12-27 | DSGN-P 和 Drawbacks：`check_skills.py` 查不查方法文件，改成引用 skill-builder 的 ARD-M；DSGN-Q：报告几个文件、提不提交，改成引用 SDD document-standard 的 DSGN-O；开头的 ARD-M、ARD-N 和两处 PRD-AC 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 根 `SKILL.md` 的描述先写什么时候加载，再写触发词（ARD-AC） |
+| 0.4.0 | 2026-12-27 | 订正 分流：信息不够、Drawbacks：说法和出处、现在的实现对齐 |

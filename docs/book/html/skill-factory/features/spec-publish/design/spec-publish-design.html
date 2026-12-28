@@ -81,7 +81,7 @@
 </tr>
 </tbody></table></div>
 <p>这四条靠 agent 读 SKILL.md 来遵守；本仓库没有检查它们的代码。</p>
-<p>第二条的原文是&quot;<span class="lvl lvl--must">MUST</span>: never move, copy or edit a project&#x27;s spec files&quot;（SKILL.md:72）。 commit <code>98ae80f</code> 的 SKILL.md 没有定义&quot;spec files&quot;指哪些文件。 它在别处说了三件相关的事。 第一件，什么都不复制，网站链接到每个项目自己的 <code>docs/book/html</code>（SKILL.md:26-27）。 第二件，写或改 spec 的 markdown 用 spec-write（SKILL.md:37）。 第三件，第一步在主检出里运行 <code>git pull --ff-only</code>，第二步问过用户之后运行建站脚本（SKILL.md:44、SKILL.md:46-48）。 这两条命令都会改动项目目录里的文件：pull 把主检出更新到合并后的提交；重建重新生成 <code>docs/book/html</code> 下的 HTML 页面，并且只在用户同意之后才做（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 所以这条规则说的不可能是&quot;项目目录里什么都不变&quot;。 推断：它指 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown；SKILL.md 自己规定的 pull 和重建不算&quot;edit&quot;。 用户的原话只说了位置（&quot;不要改他们的文件位置&quot;，<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）；&quot;copy&quot;和&quot;edit&quot;两个词出自 SKILL.md。 这个推断 2026-12-25 写进了 SKILL.md（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
+<p>第二条的原文是&quot;<span class="lvl lvl--must">MUST</span>: never move, copy or edit a project&#x27;s spec files&quot;（SKILL.md:72）。 commit <code>98ae80f</code> 的 SKILL.md 没有定义&quot;spec files&quot;指哪些文件。 它在别处说了三件相关的事。 第一件，什么都不复制，网站链接到每个项目自己的 <code>docs/book/html</code>（SKILL.md:26-27）。 第二件，写或改 spec 的 markdown 用 spec-write（SKILL.md:37）。 第三件，第一步在主检出里运行 <code>git pull --ff-only</code>，第二步问过用户之后运行建站脚本（SKILL.md:44、SKILL.md:46-48）。 这两条命令都会改动项目目录里的文件：pull 把主检出更新到合并后的提交；重建重新生成 <code>docs/book/html</code> 下的 HTML 页面，并且只在用户同意之后才做（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 所以这条规则说的不可能是&quot;项目目录里什么都不变&quot;。 推断：它指 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown；SKILL.md 自己规定的 pull 和重建不算&quot;edit&quot;。 用户的原话只说了位置（&quot;不要改他们的文件位置&quot;，<a class="id-ref" href="../prd/spec-publish-prd.html#PRD-B">PRD-B</a>）；&quot;copy&quot;和&quot;edit&quot;两个词出自 SKILL.md。 SKILL.md 从 2026-12-25 起写明：spec files 指 spec 的 markdown 和生成的 HTML，第一步的 pull 和第二步的重建是仅有的例外（<a class="id-ref" href="#QUES-J">QUES-J</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 旧脚本已经删除。</strong> <code>spec_publish.py</code> 是 2026-12-06 第一版的做法（commit <code>545f6f8</code>）。 它在 8098 端口上另起一个服务器，SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a> 停用了这套做法，五步里没有一步运行它。 脚本和它的四个测试在 2026-12-25 删除（<a class="id-ref" href="../decision-history/spec-publish-decision-history.html#ARD-D">ARD-D</a>）；当时的代码见 commit <code>98ae80f</code> 的 <code>skills/spec-publish/spec_publish.py</code>。 本机上它的服务现在是停用的，见 <a class="id-ref" href="#QUES-B">QUES-B</a>。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 旧脚本被运行时会做什么（已删除）。</strong> 这一条原来描述旧脚本的选项和四步；脚本已经删掉（<a href="../decision-history/spec-publish-decision-history.html#ard-d">ARD-D</a>），描述留在本篇 commit <code>660a6b1</code> 的版本里。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 谁能打开网站，靠什么保护。</strong> 用户 2026-12-25 回答 <a class="id-ref" href="#QUES-F">QUES-F</a> 时说：网站不只对本机开放，这是有意的，它靠密码保护。 所以本篇说的&quot;本机&quot;只表示网站放在这台机器上，不表示只有这台机器能访问。 SKILL.md 开头从 2026-12-25 起写着这条规则。 除此以外，它提到密码的地方只有两处，说的都是 dashboard 的密码：第四步说 dashboard 设了密码时 <code>curl</code> 得到 401（SKILL.md:65），Quality Gates 说不打印也不索要密码（SKILL.md:73）。 SKILL.md 把密码写成有条件的（&quot;when the dashboard has a password&quot;）：它没有要求密码一定设着，也没有检查这一点的步骤，第四步把没有密码时的 200 算作通过（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 密码由 dashboard 自己保证：没有设密码时，它拒绝监听本机以外的地址（walter-worker commit <code>9261347</code> 的 <code>cli_analytics.py</code>）。所以没有密码时的 200 只在本机看得到（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 本机以外的哪些机器能连上、用什么地址，属于 UNKNOWN，这件事归 walter-worker 的 dashboard。 旧脚本的做法不同：它的服务器只绑定 <code>127.0.0.1</code>（commit <code>98ae80f</code> 的 <code>spec_publish.py:128</code>），那套做法已经停用，脚本也已删除（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
@@ -211,7 +211,7 @@ flowchart TD
 <th>缓解</th>
 </tr></thead><tbody>
 <tr>
-<td>主检出里有用户没提交的改动，或者它在别的分支上，更新它会打乱用户的工作</td>
+<td>主检出里有用户没提交的改动，或者它不在默认分支上，更新它会打乱用户的工作</td>
 <td>agent 停下并告诉用户；<code>git pull</code> 带 <code>--ff-only</code>（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）</td>
 </tr>
 <tr>
@@ -381,6 +381,11 @@ flowchart TD
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>开头讲源文件和行号的一段加上 <code>REF</code> 锚点，供 PRD 引用；Implementation Decisions 里链接脚本的路径不再抄一遍，改成引用 <a class="id-ref" href="#DSGN-G">DSGN-G</a>；两处 SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DA">ARD-DA</a> 带上链接；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 的「不另起服务器」注明 <a class="id-ref" href="#DSGN-I">DSGN-I</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 Risks and Mitigations、<a class="id-ref" href="#DSGN-I">DSGN-I</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

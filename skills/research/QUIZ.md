@@ -18,9 +18,10 @@ merging.
 
 Save it as `docs/state/quiz/<YYYY-MM-DD>-<short-name>.html` in the project. Before
 writing, run `git check-ignore <path>`. When it prints nothing, append the path to
-the file that `git rev-parse --git-path info/exclude` prints and check again; when
-you may not, say that git does not ignore it yet. Put the answers in the report
-behind a fold (`<details>`), closed.
+the file that `git rev-parse --git-path info/exclude` prints, check again and say
+so; when you may not, say that git does not ignore it yet. (Do not write to
+`.git/info/exclude` directly: in a git worktree `.git` is a file, not a folder.)
+Put the answers in the report behind a fold (`<details>`), closed.
 
 ## Ask and mark
 

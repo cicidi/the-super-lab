@@ -81,7 +81,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 **DSGN-V 质量门只写在文字里，没有程序去执行。**
 早期决策定过两级门：MUST 门不满足就挡住提交，NICE 门只给警告（第 0096、0105、0112 条）。
 现在 `/skill-builder` 的创建、修改和导入流程在保存以后只跑 `check_skills.py`，不检查 `## Quality Gates` 里写的条目。
-26 个 skill 里，15 个有 `## Quality Gates` 一节，17 个文件超过 150 行。
+28 个 skill 里（2026-12-27 数），15 个有 `## Quality Gates` 一节，21 个文件超过 150 行。
 所以这些门没有挡住过提交。它们只当作给 AI 看的清单。150 行的限制已经去掉，见入口的 [QUES-D](skill-factory-design.md#open-questions)。
 
 **DSGN-W 通用的检查脚本是 `tools/check_skills.py`。**
@@ -91,7 +91,8 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 - 反引号里的 `/名字` 都指向存在的 skill，包括从 git 历史里找出已经移除的旧名字；
 - 相对链接指向存在的文件；
 - 反引号里的仓库路径存在；
-- 别人的 skill 都在 `import-skills/`，写了原作者和出处，带原作者的 `LICENSE`；
+- 别人的 skill 都在 `import-skills/`，写了原作者和出处，出处写到提交号（skill-builder 的 ARD-O），带原作者的 `LICENSE`；
+- 没有留下没解决的合并冲突标记，代码块里的也算；
 - 有 `Spec:` 一行，这一行指向的 design 存在，并且有 Flow 一节；导入的 skill 可以没有这一行（PRD-J）；
 - `${CLAUDE_PLUGIN_ROOT}/` 开头的路径在它所属的包里存在，相对链接不指到 skill 文件夹外面（PRD-W）；
 - 没有只在某一台机器上才存在的 `/home/<用户>/` 路径；
@@ -99,7 +100,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 
 它也查 `SKILL.md` 旁边的方法文件（PRD-J、skill-builder 的 ARD-M）。
 它不查五个元数据字段是否齐全，不查必备章节，也不查内容好坏。
-运行结果：26 个 skill，0 处问题。
+运行结果（2026-12-27）：28 个 skill，0 处问题。
 
 **DSGN-X 三个 CI 工作流。**
 
@@ -214,3 +215,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | DSGN-X 和对照表的 DSGN-R 一行更正：根目录的 `tests/` 还测 `spec-*` 以外七个 skill 的脚本或命令；那里没有查 `spec-publish` 的测试 |
 | 0.1.4 | 2026-12-27 | DSGN-Z 的 TST-I 和未知项的 QUES-F 带上链接（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 DSGN-W、DSGN-V：说法和出处、现在的实现对齐 |

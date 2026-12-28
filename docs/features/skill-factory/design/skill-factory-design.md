@@ -11,7 +11,7 @@ last_verified: 2026-12-27
 
 本篇是入口，讲 skill-factory 作为一个整体怎么工作。
 需求见 [PRD](../prd/skill-factory-prd.md)，决策见 [decision-history](../decision-history/skill-factory-decision-history.md)。
-现状以提交 `58d6a97`（2026-12-13）为准；walter-worker 的现状以它 master 上的 `ede9720`（2026-12-13）为准。
+现状以提交 `58d6a97`（2026-12-13）为准；walter-worker 的现状以它 master 上的合并提交 `a443159`（2026-12-25）为准。
 
 细节在六个分篇里：
 
@@ -70,7 +70,7 @@ flowchart LR
   C --> D["pull request<br/>合并进 master"]
   D --> E["walter-worker<br/>plugin 和脚本"]
   E --> F["Claude Code<br/>文件夹副本"]
-  E --> G["Cursor<br/>文件夹副本"]
+  E --> G["Cursor<br/>符号链接"]
   E --> H["OpenCode<br/>符号链接"]
 ```
 
@@ -121,7 +121,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-I 从纠正中学习 | DSGN-AM | 部分：疑似的纠正会自动记下来，但 `bug` 读的是另一个位置，两边没有接上 |
 | PRD-J 自动检查 | DSGN-AZ、DSGN-W、DSGN-X | 部分：不查五个字段是否齐全，也不查必备章节 |
 | PRD-K 帮助测试的 skill | DSGN-AF | 做到：`auto-tdd` |
-| PRD-L 合并要批准 | DSGN-AZ | 靠约定 |
+| PRD-L 合并要批准 | DSGN-AZ | 部分（2026-12-26）：第 3 道检查不过不能合并，由分支保护挡住；用户同意靠约定 |
 | PRD-M 导入内容的安全 | [skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md) | 部分（2026-12-25）：agent 导入前先读一遍，有危险的指令就问用户；没有脚本查 |
 | PRD-N 目录 | DSGN-AF | 部分：README 和目录分篇都是手写；README 和实际目录不一致时 `check_skills.py` 会报 |
 | PRD-O 贡献说明 | 没有设计 | 没做：README 没有这一节 |
@@ -150,7 +150,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Out of Scope
 
-见 [PRD](../prd/skill-factory-prd.md) 的 `## Out of Scope` 一节。`personal-skills/` 里各个 skill 的合并不在本篇范围内。
+见 [PRD](../prd/skill-factory-prd.md#out-of-scope) 的 `## Out of Scope` 一节。`personal-skills/` 里各个 skill 的合并不在本篇范围内。
 
 ## Further Notes
 
@@ -258,3 +258,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.3.2 | 2026-12-27 | 用 `skill-builder` 现在的名字；PRD-A、PRD-E 两行更新到现状 |
 | 0.3.3 | 2026-12-27 | DSGN-AZ 的检查项和 CI 触发条件改成引用分篇的 DSGN-W、DSGN-X；Solution、DSGN-BA、Drawbacks、Reversibility 注明 DSGN-AA、DSGN-W 和 spec-publish 的 DSGN-B；四处“见某条”“按某条”带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.4.0 | 2026-12-27 | PRD-U 一行和 QUES-E：用户确认由用户点名才收（ARD-P） |
+| 0.5.0 | 2026-12-27 | 订正 正文、DSGN-AX、每条需求落在哪里、Out of Scope：说法和出处、现在的实现对齐 |

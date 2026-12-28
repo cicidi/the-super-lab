@@ -65,7 +65,7 @@ SKILL.md 的 Quality Gates 把它写成一条必须遵守的规则：不移动�
 规则的原文是"MUST: never move, copy or edit a project's spec files"；SKILL.md 没有定义"spec files"指哪些文件。
 同一份 SKILL.md 又规定了两件会改动项目目录的事：合并后在主检出里运行 `git pull --ff-only`（PRD-E），以及用户同意之后重新生成 `docs/book/html` 下的 HTML 页面（PRD-F）。
 所以这条规则说的不可能是"项目目录里什么都不变"。
-推断（写本篇的 agent 的结论）：它指不把项目的站点文件搬到或复制到别处，也不由本 skill 去改 spec 的 markdown。SKILL.md 从 2026-12-25 起按这个推断写明（design 的 QUES-J）。
+推断（写本篇的 agent 的结论）：它指不把项目的站点文件搬到或复制到别处，也不由本 skill 去改 spec 的 markdown。SKILL.md 从 2026-12-25 起写明：spec files 指 spec 的 markdown 和生成的 HTML，pull 和重建是仅有的例外（design 的 QUES-J）。
 
 **PRD-C 部署目标是 dashboard 的网站。** spec 站点只部署到 `localhost:8099/specs/`，不部署到 GitHub Pages，也不为它另起一个服务器（SKILL.md:71、SKILL.md:74-75）。
 GitHub Pages 是 GitHub 提供的静态网站托管。
@@ -83,7 +83,7 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 主检出里有没提交的改动，或者它不在默认分支上时，agent 停下并告诉用户（design 的 QUES-I）。
 SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"这一句只在 SKILL.md 里，用户有没有单独要求过，属于 UNKNOWN。
 
-**PRD-F 发布前问页面是否要重建。** 在有 `docs/features/` 的仓库里，如果那里的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面，agent 先问用户要不要重建（SKILL.md:46-48）。
+**PRD-F 发布前问页面是否要重建。** 在有 `docs/features/` 的仓库里，如果那里的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面，agent 先问用户要不要重建（SKILL.md:46-48；差多少才算新，见 design 的 [DSGN-E](../design/spec-publish-design.md)）。
 这一步出自 SKILL.md；用户有没有单独要求过，属于 UNKNOWN。
 
 **PRD-G 在 linked worktree 里只重建那里的页面。** 在 linked worktree 里运行本 skill 时，`/specs/` 不参与（SKILL.md:50）。
@@ -140,3 +140,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 开头的行号差和改动历史不再抄一遍，改成引用 design 的 [REF-VXS](../design/spec-publish-design.md#ref-vxs)；Overview 的 DSGN-L 带上链接，两个网址和「只链接」注明 PRD-A、PRD-B；Goals 的完成标准注明 design 的 DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.1.2 | 2026-12-27 | PRD-G 里 design 的 QUES-G 带上链接（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 PRD-F、PRD-B：说法和出处、现在的实现对齐 |

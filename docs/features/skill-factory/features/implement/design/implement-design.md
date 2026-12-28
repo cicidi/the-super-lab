@@ -38,7 +38,7 @@ wayfinder、spec-write、spec-ticket 产出的是决策、spec 和工单，还�
 ## Design
 
 **DSGN-A 什么时候用。** spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（PRD-A）。
-spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。
+spec 还含糊或决定还没做完时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。
 
 **DSGN-L 先认清工单。** 用户给了工单的编号或链接时，先从 tracker 读出工单和它写明的 spec，报出工单标题再动手；说不清是哪一张就问用户（ARD-I）。
 
@@ -63,8 +63,8 @@ seam（接入点）指测试能插进去观察行为的位置，例如一个公�
 **DSGN-G 冲突先报告。** 代码和 spec 说法不一致时，两边都不悄悄改（PRD-G）。
 agent 报告冲突，列出两边的证据，然后问用户以哪边为准。
 
-**DSGN-H 和 auto-tdd 的关系。** wayfinder 流水线各步的顺序见 wayfinder design 的 [DSGN-L](../../wayfinder/design/wayfinder-design.md)，build 一步用的是 auto-tdd（PRD-D）。
-implement 保留，但 TDD 一步转调 auto-tdd，所以两条路最终都由 auto-tdd 写代码（ARD-F）。
+**DSGN-H 和 auto-tdd 的关系。** wayfinder 流水线各步的顺序见 wayfinder design 的 [DSGN-L](../../wayfinder/design/wayfinder-design.md)，最后一步是 implement（skill-factory design 的 QUES-M）。
+implement 的 TDD 一步转调 auto-tdd，所以代码最终由 auto-tdd 写（PRD-D、ARD-F）。
 
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
@@ -348,7 +348,7 @@ spec 还含糊或决定未做完时不用本 skill；没有 ticket 可依据时�
 ## Alternatives Considered
 
 改写正文、换成自己的步骤：没有采用，导入时原样保留（ARD-C）。
-流水线的 build 一步用 implement：被否决，用户指定 auto-tdd（ARD-B）。
+流水线的 build 一步用 implement：2026-08-02 被否决，用户指定 auto-tdd（ARD-B）；2026-12-25 起最后一步改走 implement，由它转调 auto-tdd（skill-factory design 的 QUES-M）。
 代码是唯一事实来源、冲突时直接改 spec：被否决，改为按关注点分权威、冲突先问（ARD-A）。
 
 ## Drawbacks
@@ -410,3 +410,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.3.0 | 2026-12-27 | 新增 DSGN-L 和 Flow 的一段：给了工单引用时先读工单、报出标题（ARD-I） |
 | 0.3.1 | 2026-12-27 | Implementation Decisions 和回退两处：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.2 | 2026-12-27 | DSGN-H 的流水线顺序、DSGN-J 的交接时机不再抄，改成引用 wayfinder 的 DSGN-L 和 SDD 的 PIPE-H-L；Implementation Decisions 注明 DSGN-C、DSGN-E、DSGN-B；Testing Decisions 的 DSGN-J-C 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.4.0 | 2026-12-27 | 订正 DSGN-H、Alternatives Considered、DSGN-A：说法和出处、现在的实现对齐 |

@@ -54,7 +54,7 @@
 </tr></thead><tbody>
 <tr>
 <td>personal skill 不进 git（<a class="id-ref" href="#DSGN-A">DSGN-A</a>）</td>
-<td>2026-12-14 改主意：9 个 skill 继续公开，不放个人数据</td>
+<td>2026-12-14 改主意：<code>personal-skills/</code> 继续公开，不放个人数据</td>
 <td>已改</td>
 <td><a href="../decision-history/skill-factory-decision-history.html#ard-h">ARD-H</a></td>
 </tr>
@@ -109,11 +109,11 @@
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 附属文件。</strong> 一个 skill 可以在 <code>SKILL.md</code> 旁边放别的文件，例如 <a href="../../../../../import-skills/domain-modeling/ADR-FORMAT.md"><code>import-skills/domain-modeling/ADR-FORMAT.md</code></a>、<a href="../../../../../personal-skills/pic-to-txt/ocr.py"><code>personal-skills/pic-to-txt/ocr.py</code></a>、<code>skills/spec-review/tests/</code>。 一个 skill 有几种做法时，<code>SKILL.md</code> 只做入口，每种做法写成一份大写名字的方法文件，用到时才读。<code>research</code> 就是这样，有 6 份（<a href="../features/research/decision-history/research-decision-history.html">research 的 ARD-O</a>）。 Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 <code>tests/</code> 也都在里面；另外两个工具链接的是整个文件夹（<a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 命名。</strong> 名字用 kebab-case，即全小写、用连字符连接，格式是&quot;动词-对象&quot;或&quot;领域-动作&quot;（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Skill Naming 一节）。 <code>name</code> 字段必须和文件夹名一致，用户原话是&quot;name 和文件夹必须匹配&quot;（ses_14aa890f，2026-06-11）。 28 个 skill 都满足这一条，由 <a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 检查。 导入的 skill 保留原名，见 <a href="../features/skill-builder/prd/skill-builder-prd.html">skill-builder 的 PRD-E</a>。</p>
 <h3 id="生命周期创建修改导入安装">生命周期：创建、修改、导入、安装</h3>
-<p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 创建、修改、导入。</strong> 这三件事都通过一个 <code>/skill-builder</code> 命令完成，用子命令区分（commit <code>6086424</code> 把原来四个 skill 合成一个）。 每一步做什么，见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的 design</a> 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-C">DSGN-C</a>，本篇不重复。 三者共同的规则是：只在源仓库 <code>~/project/the-super-lab/</code> 里改，草稿或 diff 给用户确认后才写入文件。</p>
+<p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 创建、修改、导入。</strong> 这三件事都通过一个 <code>/skill-builder</code> 命令完成，用子命令区分（commit <code>6086424</code> 把原来四个 skill 合成一个）。 每一步做什么，见 <a href="../features/skill-builder/design/skill-builder-design.html">skill-builder 的 design</a> 的 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 <a class="id-ref" href="#DSGN-C">DSGN-C</a>，本篇不重复。 三者共同的规则是：只在源仓库里改（在哪个文件夹里动手，见 skill-builder 的 <a href="../features/skill-builder/design/skill-builder-design.html">DSGN-E</a>），草稿或 diff 给用户确认后才写入文件。</p>
 <p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 安装。</strong> 改动合并进 master 以后，Claude Code、OpenCode 和 Cursor 三个工具才取得到它。每个工具从哪里取、装成副本还是符号链接（symlink），见 <a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>；名字带不带包名前缀，见命名空间分篇的 <a href="skill-factory-design-namespace.html">DSGN-BF</a>。 旧的 <code>setup/install.sh</code> 已在 walter-worker 的合并提交 <code>a443159</code> 里删除。 不要直接改装出去的副本：Claude Code 更新时会换掉缓存里的副本；另外两个工具的链接指向 <code>~/.coworker/src/</code> 里的克隆，改了这个克隆会挡住下一次更新。 改名或删除以后旧副本怎么消失，见 <a href="skill-factory-design-verify-upgrade.html">DSGN-AB</a>。</p>
 <p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> 列出。</strong> <code>/skill-builder list</code> 列出本仓库三个目录下的 <code>SKILL.md</code>（<a href="../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a>），见 <a href="skill-factory-design-verify-upgrade.html">DSGN-AE</a>。</p>
 <h3 id="各个-skill-的-spec">各个 skill 的 spec</h3>
-<p>每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。 目录是 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>，每个下面有 prd、design、decision-history 三份，<code>research</code> 还有 impl-plan 和 test-plan。 现有 skill 的完整列表和链接见<a href="skill-factory-design-skill-catalog.html">目录分篇</a>的 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AF">DSGN-AF</a>。 <code>grill-with-docs</code>、<code>to-spec</code>、<code>to-tickets</code> 三个 skill 已经移除，spec 留作记录：它们分别由 <code>research</code>、<code>spec-ingest</code> 和 <code>spec-ticket</code> 取代。</p>
+<p>每个 skill 自己的需求、设计和决策写在子 feature 里，本篇只链接。 目录是 <code>docs/features/skill-factory/features/&lt;skill&gt;/</code>，每个下面有 prd、design、decision-history 三份，<code>research</code> 还有 impl-plan 和 test-plan。 现有 skill 的完整列表和链接见<a href="skill-factory-design-skill-catalog.html">目录分篇</a>的 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AF">DSGN-AF</a>。 已经移除的 skill，spec 留作记录；是哪几个、各由谁取代，见目录分篇 <a href="skill-factory-design-skill-catalog.html">DSGN-AF</a> 里「已经移除」的那张表。</p>
 <h3 id="未知项">未知项</h3>
 <ul>
 <li>PRD 里的量化目标（50 个 skill、每月 20 个 fork 等）出自哪里：UNKNOWN，见入口的 <a href="skill-factory-design.html#open-questions">QUES-C</a>。</li>
@@ -193,6 +193,11 @@
 <td>0.1.4</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-G">DSGN-G</a>：按次数导入的目标改成由用户点名（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-P">ARD-P</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 各个 skill 的 spec、目标与现状对照、<a class="id-ref" href="#DSGN-M">DSGN-M</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

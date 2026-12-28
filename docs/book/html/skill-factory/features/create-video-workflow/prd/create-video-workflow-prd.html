@@ -34,7 +34,7 @@
         <h2 id="create-video-workflow--需求">create-video-workflow — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>create-video-workflow</code> 这个 skill 的需求。 实现见 <a href="../design/create-video-workflow-design.html">design</a>，决策见 <a href="../decision-history/create-video-workflow-decision-history.html">decision-history</a>。 会话按 Claude Code 会话 id 前 8 位引用；ai-coworker 项目的会话全文存在本机 analytics.db 的 messages 表。</p>
 <h3 id="overview">Overview</h3>
-<p><code>create-video-workflow</code> 把用户做好的研究文档，变成面向特定听众的内容：演示、自媒体视频、网站或多种格式的组合。 它是个人 skill，放在 <code>personal-skills/</code> 下。 它最早是 hackathon-video-gen 项目里的短视频 skill（commit 35b8eda，2026-04-18）：给它一个创业故事的想法，它生成 60 秒竖屏视频。 2026-07-22 用户要求做一个 skill 驱动的 workflow：研究做完后，按给的文档做 presentation 或自媒体视频（会话 1de9cb65）。 同日它被重写成 7 个阶段的 v3 版，并复制到本仓库（commit c4159a9）。</p>
+<p><code>create-video-workflow</code> 把用户做好的研究文档，变成面向特定听众的内容：演示、自媒体视频、网站或多种格式的组合。 它是个人 skill，放在 <code>personal-skills/</code> 下。 它最早是 hackathon-video-gen 项目里的短视频 skill（commit 35b8eda，2026-04-18）：给它一个创业故事的想法，它生成 60 秒竖屏视频。 2026-07-22 用户要求做一个 skill 驱动的 workflow：研究做完后，按给的文档做 presentation 或自媒体视频（会话 1de9cb65）。 同日它被重写成 8 个阶段的 v3 版，并复制到本仓库（commit c4159a9）。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：同一批研究材料，能按听众和传播渠道产出不同风格的内容（1de9cb65，2026-07-22）。 目标二：流程灵活，&quot;worflow 不要定的太死&quot;（同一会话）。 目标三：发布前先验收，确认听众接收到的信息和最初的 goal 对得上（同一会话）。 成功指标：UNKNOWN。对话里没有可量化的指标；验收方式见 <a class="id-ref" href="#PRD-I">PRD-I</a>。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -57,7 +57,7 @@
 <p><strong id="PRD-K"><a id="prd-k"></a><a class="id-ref" href="#PRD-K">PRD-K</a> 放进视频项目并由它引导，同时进 skill factory。</strong> 用户要求把 skill 放进 hackathon-video-gen 的 skill 目录， 并在那个项目的 CLAUDE.md 里写明&quot;要靠这个skill 引导&quot;（1de9cb65，2026-07-22）。 写完后用户又说&quot;skill 也要放到skill factory&quot;（同一会话；commit c4159a9）。</p>
 <p><strong id="PRD-L"><a id="prd-l"></a><a class="id-ref" href="#PRD-L">PRD-L</a> 视频一段段生成，用上一段的尾帧接下一段。</strong> 用户要求视频逐个生成：前一段最后一个镜头截一张图，作为下一段的开头（会话 5cf6decf，2026-05-01）。 Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和状态记进 task.json，后台轮询更新（会话 18d4bf16，2026-04-19）。</p>
 <p><strong id="PRD-M"><a id="prd-m"></a><a class="id-ref" href="#PRD-M">PRD-M</a> 视频要有人声，不做无声视频。</strong> 用户看到旧 skill 里写着做 silence 视频，就要求&quot;生成要背景说话的&quot;（18d4bf16，2026-04-18）。</p>
-<p><strong id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a> 模板可选，不绑死。</strong> 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以&quot;问是否要模板&quot;（18d4bf16，2026-04-18）。 当前 v3 版不再提模板，也不问用户；用户自己带模板来时照用（agent 定，见 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#QUES-C">QUES-C</a>）。</p>
+<p><strong id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a> 模板可选，不绑死。</strong> 用户说不要绑定在创业者叙事视频上，它只是一个故事模板；workflow 可以&quot;问是否要模板&quot;（18d4bf16，2026-04-18）。 当前 v3 版不再提模板，也不问用户；用户自己带模板来时照用（agent 定，见 design 的 <a href="../design/create-video-workflow-design.html">QUES-C</a>）。</p>
 <p><strong id="PRD-O"><a id="prd-o"></a><a class="id-ref" href="#PRD-O">PRD-O</a> 花钱生成之前先对照方案。</strong> 视频的场景由模型写出，可能和用户批准的方案不一样，而生成图片和视频要付费。 所以生成第一张图片之前，每个场景的配音、屏幕文字和画面都要和批准过的 <code>spec.json</code> 逐项对照，不一致就先改场景。 这是 agent 2026-12-25 定的，用户没有逐条确认（design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#DSGN-E">DSGN-E</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>这三类请求不用本 skill：已有成稿、只需拼一段 30 到 60 秒的短视频；只要一份文字摘要；材料是单个 PDF，而且没有演示意图。 出处是 SKILL.md 的 When NOT to Use 一节；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
@@ -103,6 +103,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>Resources Needed：没有 API 时手动上传这一句注明出处 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#DSGN-H">DSGN-H</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 Overview、<a class="id-ref" href="#PRD-N">PRD-N</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

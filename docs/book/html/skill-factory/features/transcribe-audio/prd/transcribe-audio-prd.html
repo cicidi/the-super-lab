@@ -50,7 +50,7 @@
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 供 create-video-workflow 的 Phase 1 调用。</strong> Phase 1 是那个 skill 收集和整理原始素材的一步。 agent 问用户三选一：新建 skill、只写进 Phase 1、两者都做（1de9cb65，2026-07-22）。 用户选择的原文没有保存；agent 接着复述为&quot;独立 transcribe skill + 集成到 Phase 1&quot;（同一会话），hvg commit ca6bb23 也照此落地。 hvg 是 hackathon-video-gen 仓库的简称。因为只有复述没有原文，置信度不足，列为 UNKNOWN 候选。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 中文和英文都要能转，最好自动识别语言。</strong> 这两条出自更早的一段对话，当时在为 youtube-summarize 设计&quot;没有字幕就下载音频转写&quot;的退路。 用户问&quot;中文英文， 都能转吗？&quot;和&quot;能自动识别语言吗？&quot;，并说&quot;我有好的显卡&quot;（会话 ee946b73 与 history.jsonl，2026-07-18）。 它们是相邻 skill 的需求，用户没有对 transcribe-audio 重说一遍；本篇按背景需求收录。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube 已有字幕、需要区分说话人、噪音极大或口音极重、没有显卡。 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。</p>
+<p>SKILL.md 列出不用本 skill 的情况：内容本来就是文字、YouTube 已有字幕、需要区分说话人、噪音极大或口音极重、没有显卡（仍要转时换小模型，见 design 的 <a href="../design/transcribe-audio-design.html">DSGN-A</a>）。 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
 <p>本机要装 Whisper 命令行工具和 ffmpeg（从视频里抽音频用），最好有 NVIDIA 显卡（<a class="id-ref" href="#PRD-C">PRD-C</a>）。 最大的 <code>large</code> 模型约需 10GB 显存（SKILL.md 的模型表）。不需要任何 API key（<a class="id-ref" href="#PRD-C">PRD-C</a>）。</p>
 <h3 id="change-log">Change Log</h3>
@@ -73,6 +73,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 Out of Scope：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

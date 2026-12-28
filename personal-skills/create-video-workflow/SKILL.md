@@ -5,7 +5,7 @@ description: |
   presentations, social-media videos, websites, or multi-format packages.
   Use when asked to "make a video", "create a presentation from these docs",
   "turn research into a talk", or "build content from this material".
-  A 7-phase, human-in-the-loop pipeline with audience-agent validation
+  An 8-phase, human-in-the-loop pipeline with audience-agent validation
   and CI/CD deploy to distribution channels.
 license: MIT
 compatibility: claude-code,opencode
@@ -16,7 +16,7 @@ metadata:
 
 # create-video-workflow
 
-Converts research documents into audience-tailored content through a 7-phase,
+Converts research documents into audience-tailored content through an 8-phase,
 human-in-the-loop pipeline. Every output is validated by a simulated audience
 agent before going live. Existing Python tools under `scripts/` (see Paths) handle
 video/image generation; new phases add channel-aware planning, flexible
@@ -43,7 +43,7 @@ Spec: `docs/features/skill-factory/features/create-video-workflow/design/create-
 These show the range of what this skill handles — a lite single-format request, a standard video request, and a full multi-format request — so the AI can interpolate between them.
 
 - **Lite (simple):** "Turn these meeting notes into a team slide deck" → Phase 0 channel=internal, audience=team. Phase 1-2 plan a few slides. Phase 3 transcript is professional. Phase 4 generates slides. Phase 6 audience agent only reads the slides. Phase 7 push to internal docs.
-- **Standard (video):** "Make a YouTube video from this research paper" → Phase 0 channel=YouTube, audience=general public, goal=explain the finding. Full 7-phase pipeline with video toolchain, audience agent watches the video, Phase 7 uploads.
+- **Standard (video):** "Make a YouTube video from this research paper" → Phase 0 channel=YouTube, audience=general public, goal=explain the finding. Full 8-phase pipeline with video toolchain, audience agent watches the video, Phase 7 uploads.
 - **Full (multi-format):** "Build everything from this product spec — a launch video, a landing page, and internal docs" → Phase 0 maps three channels. Phase 2 plans video + website + docs as parallel units. Phase 4 parallel generation with different engines per type. Phase 5 assembles a package. Phase 6 validates each channel separately. Phase 7 deploys to all three.
 
 ## Skill Dependencies

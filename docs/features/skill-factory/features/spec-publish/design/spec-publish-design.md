@@ -140,7 +140,7 @@ commit `98ae80f` 的 SKILL.md 没有定义"spec files"指哪些文件。
 所以这条规则说的不可能是"项目目录里什么都不变"。
 推断：它指 skill 不把项目的站点文件搬到或复制到别处，也不自己去改 spec 的 markdown；SKILL.md 自己规定的 pull 和重建不算"edit"。
 用户的原话只说了位置（"不要改他们的文件位置"，PRD-B）；"copy"和"edit"两个词出自 SKILL.md。
-这个推断 2026-12-25 写进了 SKILL.md（QUES-J）。
+SKILL.md 从 2026-12-25 起写明：spec files 指 spec 的 markdown 和生成的 HTML，第一步的 pull 和第二步的重建是仅有的例外（QUES-J）。
 
 **DSGN-J 旧脚本已经删除。** `spec_publish.py` 是 2026-12-06 第一版的做法（commit `545f6f8`）。
 它在 8098 端口上另起一个服务器，SDD 的 ARD-DA 停用了这套做法，五步里没有一步运行它。
@@ -325,7 +325,7 @@ skill 依赖另一个项目的脚本和 SKILL.md 里写死的模块名 `coworker
 
 | 风险 | 缓解 |
 |---|---|
-| 主检出里有用户没提交的改动，或者它在别的分支上，更新它会打乱用户的工作 | agent 停下并告诉用户；`git pull` 带 `--ff-only`（DSGN-D） |
+| 主检出里有用户没提交的改动，或者它不在默认分支上，更新它会打乱用户的工作 | agent 停下并告诉用户；`git pull` 带 `--ff-only`（DSGN-D） |
 | 页面比 markdown 旧，用户在网站上看到过期内容 | 第二步先问要不要重建；第四步要求输出里没有 `(pages out of date)`（DSGN-E、DSGN-H） |
 | dashboard 设了密码，`curl` 得到 401，agent 把它当成"页面正常" | 401 只算服务器在运行；agent 请用户打开页面，或者如实说没有看到（DSGN-H） |
 | agent 在输出里带出 dashboard 的密码 | 规则禁止打印或索要密码（DSGN-I） |
@@ -375,3 +375,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | DSGN-E 和 Flow：新 5 秒以上才算过期；DSGN-G：用 `~/.coworker/bin/python` |
 | 0.1.2 | 2026-12-27 | 开头讲源文件和行号的一段加上 `REF` 锚点，供 PRD 引用；Implementation Decisions 里链接脚本的路径不再抄一遍，改成引用 DSGN-G；两处 SDD 的 ARD-DA 带上链接；DSGN-B 的「不另起服务器」注明 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 Risks and Mitigations、DSGN-I：说法和出处、现在的实现对齐 |

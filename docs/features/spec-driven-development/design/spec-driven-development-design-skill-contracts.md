@@ -658,7 +658,7 @@ flowchart TD
   lost{"把它拿掉：会丢什么？"}
   l1["L1 Decisive（决定性的）：绝不删"]
   l2["L2 Rationale（理由）：移出去或压缩"]
-  l3["L3 Alternatives（备选方案）：最先删"]
+  l3["L3 Alternatives（备选方案）：L4 之后删"]
   l4["L4 Support（支撑材料）：最先删"]
   four{"它是范围之外或非目标、一个假设、<br/>兼容或迁移的约束，<br/>或者一个未决问题吗？"}
   mis["它是 L1，虽然容易被错放成 L2"]
@@ -1228,3 +1228,4 @@ flowchart TD
 | 0.2.0 | 2026-12-26 | spec-organize 的流程图：可省的章节没内容就不写（ARD-DY） |
 | 0.2.1 | 2026-12-27 | spec-organize 的流程图：可省的章节不分新旧文档（ARD-EB） |
 | 0.2.2 | 2026-12-27 | Design：脚本用哪一份、在哪里运行改成引用 parent design 的 DSGN-D，契约表里的 DSGN-A 带上链接；Implementation Decisions：「以谁为准」改成引用 Solution 的 [REF-APG](#ref-apg)，PRD-I 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.3.0 | 2026-12-27 | 订正 内容分级：说法和出处、现在的实现对齐 |

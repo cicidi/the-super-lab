@@ -61,7 +61,8 @@ SKILL.md 也写了带名字的写法，如 `<!-- PROTECTED:CRITICAL-RULES -->`�
 **DSGN-G 存放与命名。** 文件在 `personal-skills/doc-protect/`，属于个人 skill（PRD-F）。
 `name` 字段和正文标题都是 `doc-protect`（PRD-H、ARD-C）；标题在 2026-12-25 之前是 `walter-worker-doc-protect`（ARD-B、QUES-E）。
 
-**DSGN-H 内容来源。** 现在的规则和流程与 c3f771f 原版一致，只改成了 skill 的固定章节格式（PRD-G）。
+**DSGN-H 内容来源。** a5dcc4e 迁来时，规则和流程与 c3f771f 原版几乎一致：只改成了 skill 的固定章节格式，建议保护的内容少了「团队约定和 SLA」一条（PRD-E、PRD-G）。
+之后加了提交前询问（ARD-G）、带名字的标记（ARD-H）和编辑后比对（DSGN-E）。
 用户要的是"通过 skill create 新建"，这次迁移更像搬运，见 QUES-D。
 
 ## Flow
@@ -246,3 +247,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | 0.1.1 | 2026-12-26 | 写明现在哪些代码守着受保护块；四个场景跑过一次 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | Out of Scope 不再抄「什么时候不用」，改成引用 DSGN-A；Implementation Decisions 里 spec-cleanup 的那一句注明出处 SDD spec-cleanup 的 DSGN-E（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 DSGN-H：说法和出处、现在的实现对齐 |

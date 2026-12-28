@@ -224,7 +224,7 @@
 <td>没有入口文件，一件事一个文件</td>
 </tr>
 </tbody></table></div>
-<p>前六种都要提交到 git，都可以拆分篇；<code>report</code> 见 <a class="id-ref" href="#DSGN-O">DSGN-O</a>。有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇（<span class="lvl lvl--must">MUST</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
+<p>前六种都要提交到 git，都可以拆分篇；<code>report</code> 见 <a href="#dsgn-o--report-怎么写">DSGN-O</a>。有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇（<span class="lvl lvl--must">MUST</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
 <p><strong>行数（<span class="lvl lvl--must">MUST</span>）。</strong> parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-D">PRD-D</a> 规定，除 decision-history 外，任何文档不超过 1,000 行；流程图代码不计入，见表下面。各类型的具体数字：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
@@ -277,7 +277,7 @@
 <ol>
 <li>先按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
 <li>删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。</li>
-<li>入口文件必须链到各分篇（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BQ">ARD-BQ</a>）。拆分时如果名字撞车，见 <a class="id-ref" href="#DSGN-K">DSGN-K</a>。</li>
+<li>入口文件必须链到各分篇（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BQ">ARD-BQ</a>）。拆分时如果名字撞车，见 <a href="#dsgn-k--名字撞车时怎么处理">DSGN-K</a>。</li>
 </ol>
 <p><strong><code>raw/</code> 目录。</strong> <code>raw/</code> 放本地草稿，在 <code>.gitignore</code> 里用 <code>docs/features/**/raw/</code> 排除；两个星号表示任意层级，sub-feature 下的 <code>raw/</code> 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX（<a href="#dsgn-c--不能提交的文件">DSGN-C</a>）。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bw">ARD-BW</a>）；但它不是权威出处，权威的是写进正式文档的那句结论。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -585,7 +585,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tbody></table></div>
 <p>研究类题目的前缀见 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。</p>
 <p><code>REF</code> 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 <a href="#dsgn-e--格式">DSGN-E</a> 的「引用」。出处只改措辞、意思没变的，<code>REF</code> 编号不变。</p>
-<p><strong>编号永不改（<span class="lvl lvl--must">MUST</span>）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 <a class="id-ref" href="#DSGN-J">DSGN-J</a> 处理。</p>
+<p><strong>编号永不改（<span class="lvl lvl--must">MUST</span>）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 <a href="#dsgn-j--decision-history-怎么写">DSGN-J</a> 处理。</p>
 <p><strong>迁移时留对照（<span class="lvl lvl--must">MUST</span>）。</strong> 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</p>
 <p><strong>凡是要被引用的都要编号（<span class="lvl lvl--must">MUST</span>）。</strong> 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（<code>0001</code>），也不能用 <code>PRD-1</code>、<code>FR-3</code>、<code>OQ-1</code>、<code>QUES-1</code>、<code>D1</code> 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 <code>DSGN-N-A</code>，只在本篇内使用。</p>
 <p><strong>编号的范围（<span class="lvl lvl--must">MUST</span>）。</strong> 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>，例如 <code>document-standard/DSGN-B</code>，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。<code>REF</code> 编号是例外：它在整个 <code>docs/features/</code> 里唯一，引用时不带 feature。</p>
@@ -650,7 +650,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>L3 放弃的方案</td>
 <td>为什么不选另一种做法</td>
-<td>先删</td>
+<td>L4 之后删</td>
 </tr>
 <tr>
 <td>L4 参考资料</td>
@@ -740,7 +740,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <tr>
 <td>Sync</td>
 <td>spec-organize</td>
-<td>找出文档和代码不一致的地方，按 <a class="id-ref" href="#DSGN-G">DSGN-G</a> 判断以谁为准；内容冲突只报告</td>
+<td>找出文档和代码不一致的地方，按 <a href="#dsgn-g--冲突时以谁为准">DSGN-G</a> 判断以谁为准；内容冲突只报告</td>
 </tr>
 <tr>
 <td>Review</td>
@@ -1292,6 +1292,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.8.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-H">DSGN-H</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a> 和 Further Notes 里「见某条」「按某条」的编号带上链接；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 的 <code>raw/</code> 目录一段注明 <a class="id-ref" href="#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-L">DSGN-L</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -37,7 +37,7 @@
 <p>本篇用到四个词：</p>
 <ul>
 <li><strong>判分模型</strong>：给出结论的语言模型。现在是 Claude Haiku，模型名 <code>claude-haiku-5-5</code>，写在 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 里（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dg">SDD 的 ARD-DG</a>）。</li>
-<li><strong><code>claude</code> 命令行</strong>（下面叫 CLI）：Claude Code 的命令行程序。工具不直接连网络，而是启动 <code>claude -p</code>。工具自己不读任何 API 密钥，只把运行时的环境变量原样交给这个命令行；命令行用哪个凭据，见 <a class="id-ref" href="#DSGN-Q">DSGN-Q</a>。</li>
+<li><strong><code>claude</code> 命令行</strong>（下面叫 CLI）：Claude Code 的命令行程序。工具不直接连网络，而是启动 <code>claude -p</code>。工具自己不读任何 API 密钥，只把运行时的环境变量原样交给这个命令行；命令行用哪个凭据，见 <a href="#dsgn-q--每一处调用模型的地方">DSGN-Q</a>。</li>
 <li><strong>复核结论文件</strong>：一个已提交的 YAML 文件，记着判分模型对每条规则的结论，以及它看到的那份文字的指纹。</li>
 <li><strong>语料和指纹</strong>：语料是发给判分模型看的全部文字；指纹（代码里叫 <code>corpus_sha</code>）是这份文字的 SHA-256 摘要的前 16 个字符，文字变一个字它就变。</li>
 </ul>
@@ -123,7 +123,7 @@
 <td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它。</td>
 </tr>
 </tbody></table></div>
-<p><code>--repairs</code> 的默认值是 2；本机功能开关 <code>gold-eval-repair</code> 关掉时是 0。 功能开关存在 <code>~/.coworker/flags.json</code>，由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-df">SDD 的 ARD-DF</a> 规定；文件不在或没写这一项时算开着。 每轮修改用的是 <a href="../../../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 的六个逐文件检查（<a class="id-ref" href="#DSGN-N">DSGN-N</a>），再加一条：PRD 里有、design 里一次都没提到的需求编号。带上 spec-write 的正文，再交回模型改，这两件是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-S">PRD-S</a>。</p>
+<p><code>--repairs</code> 的默认值是 2；本机功能开关 <code>gold-eval-repair</code> 关掉时是 0。 功能开关存在 <code>~/.coworker/flags.json</code>，由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-df">SDD 的 ARD-DF</a> 规定；文件不在或没写某一项时，按那一项的默认值；这一项默认开着。 每轮修改用的是 <a href="../../../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 的六个逐文件检查（<a class="id-ref" href="#DSGN-N">DSGN-N</a>），再加一条：PRD 里有、design 里一次都没提到的需求编号。带上 spec-write 的正文，再交回模型改，这两件是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-S">PRD-S</a>。</p>
 <p>这个工具不建 SDD 的 test-plan 说的那条 git 分支 <code>eval/&lt;gold 版本&gt;/&lt;run_id&gt;</code>，手册把这件事留给人做（<a class="id-ref" href="spec-checks-design.html#QUES-I">QUES-I</a>）；SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 那四种有坑的输入由 <a class="id-ref" href="#DSGN-Y">DSGN-Y</a> 的工具跑。 <code>--grill</code> 怎么拼进提示，有测试 <a href="../../../../../../../tests/test_run_gold_eval_grill.py"><code>tests/test_run_gold_eval_grill.py</code></a>，修改轮的那一条编号检查也在这个文件里测；机械闸门运行它。</p>
 <a id="dsgn-l--外部参照的检查"></a><h4 id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> — 外部参照的检查</h4>
 <p><a href="../../../../../../../tools/run_gold_ref.py"><code>tools/run_gold_ref.py</code></a> 检查同一台机器上另一个仓库里某份 spec 的一个快照。 SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着那个仓库的位置和两个 commit（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bd">SDD 的 ARD-BD</a>）。清单在 <code>skills/spec-organize/tests/gold/refs/&lt;名字&gt;/manifest.yaml</code>。</p>
@@ -145,7 +145,7 @@
 </tr>
 <tr>
 <td>发出什么</td>
-<td>每次一个调用，带着要判的条目和下面说的整份语料。工具开头的说明写着一次大约 75 万个字符，所以两个目标都判一遍是 10 次这样的调用。</td>
+<td>每次一个调用，带着要判的条目和下面说的整份语料。工具开头的说明写着一次大约 100 万个字符（2026-12-27 用 <code>corpus()</code> 量到 1,059,151 个），所以两个目标都判一遍是 10 次这样的调用。</td>
 </tr>
 <tr>
 <td>没有 CLI 时</td>
@@ -161,7 +161,7 @@
 </tr>
 <tr>
 <td>退出码</td>
-<td>每条都通过时是 0；有任何一条不通过或有分歧时是 1。某次回答里没有条目列表时，工具报一句话就退出，不写文件。任何一次调用出错，工具在写文件之前就结束，所以不会存下半份结果；后一句是从代码的先后顺序推断的。</td>
+<td>每条都通过时是 0；有任何一条不通过或有分歧时是 1。任何一次调用出错，工具在写文件之前就结束，所以不会存下半份结果；后一句是从代码的先后顺序推断的。</td>
 </tr>
 <tr>
 <td>挡住什么</td>
@@ -173,14 +173,14 @@
 <p>语料由运行工具的那个工作目录里、磁盘上的文件拼成：</p>
 <ul>
 <li><code>docs/features/spec-driven-development/</code> 下的每个 markdown 文件，<code>raw/</code> 和 <code>site/</code> 下的除外，再加上这些文件引用的每张插图里看得见的字；</li>
-<li><a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 里提到 SDD 的行、spec-write 和 spec-review 两篇 design 的行，和这个文件的一级标题行；</li>
+<li><a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 里提到 SDD 的行（spec-checks 的行除外）、spec-write 和 spec-review 两篇 design 的行，和这个文件的一级标题行；</li>
 <li><a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>、<a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a>，以及 spec-pipeline、spec-organize、spec-review、spec-ticket、spec-write 和 <code>import-skills/wayfinder</code> 的 <code>SKILL.md</code>；</li>
 <li><a href="../../../../../../../tools/README-SDD.md"><code>tools/README-SDD.md</code></a> 列出的 Python 工具，但不包括生成网站的脚本和评测脚本自己（判分脚本里有一张八个文件名的排除名单）；</li>
 <li>每个检查模块，以及 <code>skills/spec-organize/tests/</code> 下每个 <code>test_*.py</code>，<code>test_judge_freshness.py</code> 和 <code>test_tst_e_gold.py</code> 除外；</li>
 <li><code>must_registry.yaml</code>、<code>eval.yaml</code> 和 <code>annotations.yaml</code>。</li>
 </ul>
 <p>每个文件前面有一行文件头，写着路径和行数，这样判分模型能判断行数上限（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-P">PRD-P</a>）。 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 的文件头下面另有一段说明：这里只是节选，别的 feature 和 spec-checks 的行没有列出，看不到这些文档的行不等于它们没有登记。加它是因为 2026-12-26 判分时，「INDEX 有没有漏登记」这一条有两票不通过，而脚本核对全部登记了（tracker #158）；加了以后还没有重新判分。 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 的文件头里写的是留下的那几行的行数，不是整个文件的行数。在 commit <code>660a6b1</code> 和更早的版本里这个数是整个文件的行数，那时 INDEX 加任何一行都会让结论过期；测试 <code>test_another_features_index_row_does_not_change_the_corpus</code> 守着现在的做法。</p>
-<p>这些文件里任何一个有任何改动，哪怕只是检查模块里的一句注释，指纹都会变。 测试 <code>test_judge_freshness.py</code> 重新算一遍指纹，只要任何一个结论文件里记的指纹不一样就失败；过期的结论就是这样被发现的（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-K">PRD-K</a>）。 这个测试只比指纹，不看结论本身，所以一份新鲜但记着「不通过」的文件也能让它通过；<span class="lvl lvl--must">MUST</span> 规则的「不通过」由机械闸门里的 <code>score_eval.py</code> 拦下（<a class="id-ref" href="spec-checks-design.html#QUES-H">QUES-H</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a>）。 本 feature 在 SDD 目录下，但它的文档特意排除在语料外；skill-factory 下 spec-write 和 spec-review 的两篇 design 特意加进语料（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）。其余 feature 的文档不在语料里，改它们不会让结论过期。 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 也是这样分的：讲 SDD 的行（spec-checks 的行除外）、spec-write 和 spec-review 两篇 design 的行，还有一级标题行，都在语料里，改它们指纹会变；加、删、改别的 feature 的行，指纹不变（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-T">PRD-T</a>）。测试 <code>test_judge_aggregate.py</code> 的 <code>test_another_features_index_row_does_not_change_the_corpus</code> 守着这一点。 <a href="../../../../../../../tools/README-SDD.md"><code>tools/README-SDD.md</code></a> 因此不只是一张索引：在那张表里加一行或删一行，语料就变了。</p>
+<p>这些文件里任何一个有任何改动，哪怕只是检查模块里的一句注释，指纹都会变。 测试 <code>test_judge_freshness.py</code> 重新算一遍指纹，只要任何一个结论文件里记的指纹不一样就失败；过期的结论就是这样被发现的（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-K">PRD-K</a>）。 这个测试只比指纹，不看结论本身，所以一份新鲜但记着「不通过」的文件也能让它通过；<span class="lvl lvl--must">MUST</span> 规则的「不通过」由机械闸门里的 <code>score_eval.py</code> 拦下（<a class="id-ref" href="spec-checks-design.html#QUES-H">QUES-H</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a>）。 本 feature 在 SDD 目录下，但它的文档特意排除在语料外；skill-factory 下 spec-write 和 spec-review 的两篇 design 特意加进语料（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）。其余 feature 的文档不在语料里，改它们不会让结论过期。 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 也是这样分的：上面列的那几行在语料里，改它们指纹会变；加、删、改别的 feature 的行，指纹不变（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-T">PRD-T</a>）。测试 <code>test_judge_aggregate.py</code> 的 <code>test_another_features_index_row_does_not_change_the_corpus</code> 守着这一点。 <a href="../../../../../../../tools/README-SDD.md"><code>tools/README-SDD.md</code></a> 因此不只是一张索引：在那张表里加一行或删一行，语料就变了。</p>
 <p>有一个本机开关会改提示，却不进指纹：<code>judge-strict</code>（存在 <code>~/.coworker/flags.json</code>，默认关，<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-R">PRD-R</a>）。 关着时，提示要求「规则写在标准里，并且在相关的 skill 正文或 design 里有体现」就算通过；打开时，还要求有让 agent 真的去做的步骤、检查或测试，并且没有文档违反它。 结论文件不记录判分时开关是开还是关（<a class="id-ref" href="spec-checks-design.html#QUES-M">QUES-M</a>）。</p>
 <p>工具重写结论文件时，一条的 <code>claude_audit</code>（Claude 的核对意见）只有在语料指纹、结论和票数分布都没变时才保留，否则清空。 按 commit <code>660a6b1</code>，两个文件都是 5 次调用的结果，模型名是 <code>claude-haiku-5-5</code>，指纹是 <code>7fb8e23c0fef5481</code>，46 条规则和 10 条标注全部记为通过。</p>
 <p>因为工具读的是工作目录，没提交的文件会改变被判的内容。pre-push 钩子避开了这一点：它在被 push 的那个 commit 的一份干净检出里运行工具（闸门分篇的 <a href="spec-checks-design-gates.html#dsgn-t--pre-push-钩子">DSGN-T</a>）。</p>
@@ -396,6 +396,11 @@
 <td>0.7.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-M">DSGN-M</a>、<a class="id-ref" href="#DSGN-O">DSGN-O</a>：两处补上引用，闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-T">DSGN-T</a> 和 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#DSGN-M">DSGN-M</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a>、正文：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

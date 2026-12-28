@@ -115,7 +115,7 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 | `judge-strict` | 关 | 判分模型只在规则被执行时判通过（TST-L）。2026-12-16 试跑有 11 条规则没有执行手段，打开后推送会被拦，补齐前先关着 |
 | `skill:<名字>` | 开 | 关掉后，Claude 调用这个 skill 时被 hook 拦下，并告诉它怎么打开 |
 
-开关改了马上生效，不用重启会话。the-super-lab 的工具直接读这个文件，读不到就当作开着。
+开关改了马上生效，不用重启会话。the-super-lab 的工具直接读这个文件，读不到就按上表的默认值。
 
 ## Testing Decisions
 
@@ -133,3 +133,4 @@ walter-worker 的 hook 由它自己的 `tests/hooks/` 和 `tests/python/` 测。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | PIPE-H-L 提到交接格式的两处注明并链到 PIPE-H-E（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | PIPE-H-K 里的 PIPE-H-J 带上链接（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 订正 PIPE-H-N：说法和出处、现在的实现对齐 |

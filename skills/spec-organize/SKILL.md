@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.63"
+  spec_bundle_version: "1.0.64"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "12fdf1c8"
+  spec_git_sha: "b3514b2f"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.63` · built 2026-12-27 · git `12fdf1c8`
+> **SDD spec bundle** `1.0.64` · built 2026-12-27 · git `b3514b2f`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -47,12 +47,6 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-d
 - Resolving git merge conflicts in code — use git, not this skill
 - Deciding which of two conflicting decisions is correct — this skill reports
   the conflict, a human rules on it
-
-## Reference files
-
-Which artifact is authoritative for which concern: `AUTHORITY-BY-CONCERN.md`. What a spec describes and
-when to split it: `SPEC-SCOPE.md`. Content levels L1–L4 and the trim order: `CONTENT-PRIORITY.md`.
-The `health`, `owner` and `last_verified` fields: `SPEC-HEALTH.md`.
 
 ## Change-Driven Sync
 
@@ -143,12 +137,12 @@ it silently: the collision signals and how to resolve each case are in
 
 ### Frontmatter
 
-Every document carries these four fields:
+Every document carries these four fields (a research topic takes its `type` from the five research types above):
 
 ```yaml
 ---
 feature: <feature-name>
-type: prd | design | impl-plan | test-plan | decision-history | how-to
+type: prd | design | impl-plan | test-plan | decision-history | how-to | report
 state: draft | final
 final_date: YYYY-MM-DD
 ---
@@ -201,7 +195,7 @@ row is marked and which columns the log has: see
 like, and that it is never reused: see
 [SPEC-STANDARD.md](SPEC-STANDARD.md#ids-must).
 
-The Evidence Appendix holds one numbered entry per decision, preserving the
+The Evidence Appendix holds one entry per decision, preserving the
 original rationale and supporting content:
 
 ```markdown
@@ -221,10 +215,10 @@ how each row is versioned: see
 ```markdown
 ## Change Log
 
-| Date | Change |
-|------|--------|
-| 2026-08-02 | Initial creation |
-| 2026-08-14 | Moved from docs/initiatives/ to docs/features/ |
+| Version | Date | Change |
+|---------|------|--------|
+| 0.1.0 | 2027-01-02 | Initial creation |
+| 0.1.1 | 2027-01-14 | Moved from docs/initiatives/ to docs/features/ |
 ```
 
 ### Scratch — not committed
@@ -413,7 +407,7 @@ Reconcile documents with each other and with the code.
 
 MUST:
 
-- [ ] Every document is under `docs/features/` with a type from the six, or from
+- [ ] Every document is under `docs/features/` with a type from the seven, or from
       the five research types
 - [ ] Filename is the entry `<feature>-<type>.md`, a part, or a supporting file
       (Mode B, Wrong filename), and matches its directory
@@ -475,7 +469,6 @@ NICE:
   behavior changed, not because code changed.
 - **Maintaining the same fact in two places by hand.** Pick the authoritative
   artifact and generate or delete the copy.
-- **Splitting a spec to satisfy a line count.** Split on bounded context.
 
 ## Sources
 

@@ -5,7 +5,7 @@
   python3 tools/judge_claude.py --target gold   # 10 gold annotations
 
 Corpus: committed SDD markdown + the five SKILL.md + SPEC-STANDARD.md, sent whole
-(about 750k characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
+(about 1M characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
 >=4 fail is fail, else "disputed" (counts as fail). Every item that is not a pass
 gets `claude_audit: null`; Claude fills it with agree/disagree and a reason and
 reports any disagreement to the user. See test-plan TST-D/E/L.

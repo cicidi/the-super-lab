@@ -53,9 +53,9 @@
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 内容级别和篇幅。</strong> 每节标了级别：L1 决定性，从不删；L2 是理由；L3 是被否决的方案；L4 是参考材料（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-F">PRD-F</a>）。 超长时先删 L4，再删 L3，再压缩 L2。全文不超过 1000 行；超出就按 bounded context（业务边界）拆分（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-G">PRD-G</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 不写进 spec 的内容。</strong> 不写文件路径和代码片段，它们很快会过时；类结构、私有方法、内部算法属于代码（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-F">PRD-F</a>）。 例外：原型产出的状态机、schema 这类片段比文字更准时，可摘关键部分并注明来自原型。 重复别的文档里的事实，只放链接（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-H">PRD-H</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 依赖的文档标准。</strong> SDD 仓库里，放在哪、frontmatter、必需章节由 spec-write 按 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 定（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-F">PRD-F</a>）。 内容取舍看 <code>skills/spec-organize/</code> 下的 <a href="../../../../../../../skills/spec-organize/AUTHORITY-BY-CONCERN.md"><code>AUTHORITY-BY-CONCERN.md</code></a> 和 <a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a>（<a class="id-ref" href="#QUES-A">QUES-A</a>）。</p>
-<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 在流水线里的位置。</strong> wayfinder 写的顺序是 wayfinder、to-spec、spec-review、to-tickets、auto-tdd（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-A">PRD-A</a>）。 spec-review 是 to-spec 之后、to-tickets 之前的关口，必须通过才能拆工单；它写在 wayfinder 里，不在本 skill 里（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-E">PRD-E</a>）。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 在流水线里的位置。</strong> wayfinder 写的顺序是 wayfinder、to-spec、spec-review、to-tickets、auto-tdd（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-A">PRD-A</a>）。 spec-review 是 to-spec 之后、to-tickets 之前的关口，必须通过才能拆工单；它写在 wayfinder 里，不在本 skill 里（<a class="id-ref" href="../prd/to-spec-prd.html#PRD-E">PRD-E</a>）。 本 skill 移除以后的顺序见 wayfinder 的 <a href="../../wayfinder/design/wayfinder-design.html">DSGN-L</a>，关口见它的 <a href="../../wayfinder/design/wayfinder-design.html">DSGN-K</a>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>本 skill 没有自动测试或评测集，<code>skills/to-spec/</code> 下只有 SKILL.md 一个文件。 downstream-delivery 的 test-plan 列了 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-A">TST-A</a>：to-spec 的产出要通过 spec-organize 的检查；没找到运行记录，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
+<p>本 skill 没有自动测试或评测集，<code>skills/to-spec/</code> 下只有 SKILL.md 一个文件。 downstream-delivery 的 test-plan 当时列了 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-A">TST-A</a>（这个 feature 2026-12-26 已删除，见 skill-factory 的 <a href="../../../decision-history/skill-factory-decision-history.html#ard-m">ARD-M</a>；旧文在 commit 65c2634）：to-spec 的产出要通过 spec-organize 的检查；没找到运行记录，见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>不访谈用户补齐信息（那是 research 访谈方法的事）；不拆工单（to-tickets）；不写代码（auto-tdd 或 implement）。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -195,6 +195,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>Further Notes 和 Drawbacks 不再写 SDD 标准的章节数，改成引用 SDD document-standard 的 <a class="id-ref" href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>；Implementation Decisions 的「唯一的提问点」注明 <a class="id-ref" href="#DSGN-D">DSGN-D</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#DSGN-I">DSGN-I</a>、Testing Decisions：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

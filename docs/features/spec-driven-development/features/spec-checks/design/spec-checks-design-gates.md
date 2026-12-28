@@ -122,7 +122,7 @@ SDD 的 impl-plan 在它的 IMPL-AH 的 Verify 一行里，就记着一次除了
 3. 测试失败时，打印 `pre-push: the judgments are stale for <commit>.`，接着走第 4 步到第 9 步。
 4. 被 push 的 commit 不是当前检出的那个时，请用户先检出它再 push，并拦下这次 push。
 5. PATH 里没有 `claude` CLI 时，告诉用户自己对两个目标各跑一遍判分脚本，并拦下 push。
-6. 否则在临时 worktree 里先对 `must` 目标、再对 `gold` 目标运行判分脚本。这就是调用模型的地方：按钩子自己的注释，一共 10 次调用，每次大约 75 万个字符。
+6. 否则在临时 worktree 里先对 `must` 目标、再对 `gold` 目标运行判分脚本。这就是调用模型的地方：按钩子自己的注释，一共 10 次调用，每次大约 100 万个字符。
 7. 判完再跑一遍新鲜度测试。还是失败，说明判分没有跑完：钩子说明这一点，什么都不留，拦下 push。
 8. 有条目没通过时，钩子把两个新鲜的结论文件复制到用户的工作目录里，但不提交（PRD-O）；它请用户给每条没通过的条目填 `claude_audit`（SDD 的 ARD-CJ），提交这两个文件，再 push。这次 push 被拦下。
 9. 全部通过时，钩子在临时 worktree 里跑整个机械闸门。闸门还是失败，就说明这一点，什么都不提交，拦下 push。闸门通过，就把两个结论文件复制到用户的检出里，只提交这两个文件，提交说明是 `chore(sdd): refresh judgments (pre-push hook)`，打印新的 commit 和 `Push again.`，并拦下这次 push。
@@ -229,3 +229,4 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | 0.7.0 | 2026-12-26 | DSGN-V：`master` 有分支保护，两个必过的检查在每个 pull request 上都跑（ARD-F）；DSGN-S 跟着改一句；DSGN-W 加上 `test_ci_workflows.py` |
 | 0.7.1 | 2026-12-27 | DSGN-W：新增 `conflict`；`import` 也查提交号；去掉会过时的测试个数和 commit |
 | 0.7.2 | 2026-12-27 | DSGN-R、DSGN-S：语料收哪些文件、提交说明的两行各写什么，不再写出，改为引用评测分篇的 DSGN-M 和 SDD pipeline 的 PIPE-A-D；另有四处编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.8.0 | 2026-12-27 | 订正 DSGN-T：说法和出处、现在的实现对齐 |

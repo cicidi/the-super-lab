@@ -62,7 +62,7 @@ fog of war（战争迷雾）指地图上看得到方向、但还说不清的那�
 **PRD-G spec 也有一个 issue，拆工单前全面审一次文档。** 用户说"spec 本身也得有一个ticket"（17:55）。
 同一句还要求 to-tickets 以前"还得有一个 doc-review 的过程"，审查所有文档。
 落地细节见 [to-spec 的 ARD-B](../../to-spec/decision-history/to-spec-decision-history.md#ard-b)。
-现在 spec 是文档；"spec 的 ticket"由 spec-ticket 为每个 feature 开的母工单满足，审查关口在 spec-ticket 之前（ARD-L）。
+现在 spec 是文档；"spec 的 ticket"由 spec-ticket 开的母工单满足；有地图的 feature 不另开母工单，工单直接挂在地图下（design 的 [DSGN-K](../design/wayfinder-design.md)），审查关口在 spec-ticket 之前（ARD-L）。
 
 **PRD-H 文档能直接发布成网站。** 用户问 doc-organize"还得保证 所有文档 mkdoc ready to deploy as github webpage 这个有吗？"（17:57）。
 MkDocs 是把一组 markdown 生成静态网站的工具，生成的网站可放在 GitHub Pages 上。
@@ -79,6 +79,7 @@ MkDocs 是把一组 markdown 生成静态网站的工具，生成的网站可放
 **PRD-L 下游接到用户自己的 build skill。** 用户说"implement 我的替代是auto-tdd"（18:37）。
 commit 43cb1ef（18:39）给 SKILL.md 加了流水线图，最后一步是 auto-tdd。
 详见 [implement 的 ARD-B](../../implement/decision-history/implement-decision-history.md#ard-b)。
+2026-12-25 起最后一步是 implement，它把写代码转给 auto-tdd（design 的 [DSGN-L](../design/wayfinder-design.md)）。
 
 **PRD-M 没有思路时再访谈一轮。** 没有打开着的 brief、路线还不清楚、也说不出下一个问题时，再和用户做一轮大范围的访谈。
 用户 2026-12-25：「再做一轮大范围的访谈」（design 的 QUES-J）。访谈也没找出新的事，就停下问用户，这半句是 agent 补的。
@@ -109,3 +110,4 @@ to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入�
 | — | 2026-12-26 | 加 PRD-M、PRD-N、PRD-O：用户 2026-12-25 定下的三个分支（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Out of Scope 提到的三个 PRD-A 带上链接；Resources Needed 的两句注明出处 design 的 DSGN-F、DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 PRD-G、PRD-L：说法和出处、现在的实现对齐 |

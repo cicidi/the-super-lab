@@ -77,6 +77,7 @@
 <p>理由：用户要求注明作者（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-B">PRD-B</a>），没有替换的接口&quot;就用matt 的skill&quot;（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-C">PRD-C</a>）。 导入 spec 把这一条写成 Body preservation：grill-with-docs、domain-modeling、prototype 只改 frontmatter。 被否决的方案：像 wayfinder 那样改写正文。wayfinder 改了术语和接口，domain-modeling 没有改。 出处：d8d2da7f（2026-08-02 17:22、17:27）；commit f6255af；wayfinder-import-spec（commit 0f3ede7）。</p>
 <h4 id="ARD-C"><a id="ard-c"></a><a class="id-ref" href="#ARD-C">ARD-C</a></h4>
 <p>理由：用户要求 wayfinder 用到的 skill 都做成接口，安装时问用户，没给替换就用 matt 的（<a class="id-ref" href="../prd/domain-modeling-prd.html#PRD-D">PRD-D</a>）。 用户只说&quot;对于ai -cowork 我有自己的research&quot;，没有提 interview 的替代，所以默认值是 grill-with-docs 加 domain-modeling。 被否决的方案：在 wayfinder 里写死 skill 名字。 出处：d8d2da7f（17:22 第 4 条，17:27 第 4 条）；skills/wayfinder/SKILL.md 的接口表。</p>
+<p><strong>后来的修改。</strong> 「和 grill-with-docs 搭配」这一句已由 wayfinder 的 <a href="../../wayfinder/decision-history/wayfinder-decision-history.html#ard-m">ARD-M</a> 改掉：默认实现改成 research 的访谈方法加 domain-modeling。</p>
 <h4 id="ARD-D"><a id="ard-d"></a><a class="id-ref" href="#ARD-D">ARD-D</a></h4>
 <p>理由：用户读完 wayfinder 及其依赖后说&quot;这个wayfind 大部分我是同意的。 我也想使用&quot;（d8d2da7f，17:22）。 导入前用户问过 domain-modeling 做什么、glossary 怎么维护、定义由谁给（同一会话 10:19 到 10:25）。 被否决的方案：自己写一个术语表 skill。助手当时怎么回答的没有保留，用户为何满意属于 UNKNOWN。</p>
 <h3 id="change-log">Change Log</h3>
@@ -99,6 +100,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#ARD-E">ARD-E</a>：跟进原仓库到 c00d7366</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#ARD-C">ARD-C</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

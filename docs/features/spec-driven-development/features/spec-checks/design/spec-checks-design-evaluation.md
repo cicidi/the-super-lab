@@ -20,7 +20,7 @@ last_verified: 2026-12-25
 本篇用到四个词：
 
 - **判分模型**：给出结论的语言模型。现在是 Claude Haiku，模型名 `claude-haiku-5-5`，写在 `tools/claude_cli.py` 里（[SDD 的 ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)）。
-- **`claude` 命令行**（下面叫 CLI）：Claude Code 的命令行程序。工具不直接连网络，而是启动 `claude -p`。工具自己不读任何 API 密钥，只把运行时的环境变量原样交给这个命令行；命令行用哪个凭据，见 DSGN-Q。
+- **`claude` 命令行**（下面叫 CLI）：Claude Code 的命令行程序。工具不直接连网络，而是启动 `claude -p`。工具自己不读任何 API 密钥，只把运行时的环境变量原样交给这个命令行；命令行用哪个凭据，见 [DSGN-Q](#dsgn-q--每一处调用模型的地方)。
 - **复核结论文件**：一个已提交的 YAML 文件，记着判分模型对每条规则的结论，以及它看到的那份文字的指纹。
 - **语料和指纹**：语料是发给判分模型看的全部文字；指纹（代码里叫 `corpus_sha`）是这份文字的 SHA-256 摘要的前 16 个字符，文字变一个字它就变。
 
@@ -70,7 +70,7 @@ DSGN-K 的工具写到 `skills/spec-organize/tests/runs/<run_id>/gold/run<N>/`�
 | 挡住什么 | 什么都不挡。没有钩子、闸门脚本或 workflow 调用它。 |
 
 `--repairs` 的默认值是 2；本机功能开关 `gold-eval-repair` 关掉时是 0。
-功能开关存在 `~/.coworker/flags.json`，由 [SDD 的 ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) 规定；文件不在或没写这一项时算开着。
+功能开关存在 `~/.coworker/flags.json`，由 [SDD 的 ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) 规定；文件不在或没写某一项时，按那一项的默认值；这一项默认开着。
 每轮修改用的是 `tools/score_run.py` 的六个逐文件检查（DSGN-N），再加一条：PRD 里有、design 里一次都没提到的需求编号。带上 spec-write 的正文，再交回模型改，这两件是 PRD-S。
 
 这个工具不建 SDD 的 test-plan 说的那条 git 分支 `eval/<gold 版本>/<run_id>`，手册把这件事留给人做（QUES-I）；SDD 的 TST-F 那四种有坑的输入由 DSGN-Y 的工具跑。
@@ -99,11 +99,11 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 |---|---|
 | 对什么运行 | `--target must` 判 MUST 清单里 `method: llm` 的 46 条规则。`--target gold` 判 `skills/spec-organize/tests/annotations.yaml` 里的 10 条标注。`--runs N` 是独立调用几次，默认 5；少于 5 次是试跑，只打印，不写结论文件。 |
 | 需要什么 | Python 3、PyYAML，以及 PATH 里有已登录的 `claude` CLI。 |
-| 发出什么 | 每次一个调用，带着要判的条目和下面说的整份语料。工具开头的说明写着一次大约 75 万个字符，所以两个目标都判一遍是 10 次这样的调用。 |
+| 发出什么 | 每次一个调用，带着要判的条目和下面说的整份语料。工具开头的说明写着一次大约 100 万个字符（2026-12-27 用 `corpus()` 量到 1,059,151 个），所以两个目标都判一遍是 10 次这样的调用。 |
 | 没有 CLI 时 | 打印 `the claude CLI is not on PATH`，退出码 1，什么都不写（2026-12-25 在临时副本里验证，两个结论文件没有变）。 |
 | 写什么 | `must` 目标写 `skills/spec-organize/tests/judgments/v1-claude-haiku.yaml`，`gold` 目标写同目录的 `annotations-v1-claude-haiku.yaml`。文件记着模型名、次数、目标、语料指纹，以及每一条的结论、每次的票、模型引的证据和它的把握。 |
 | 打印什么 | 每次调用后在标准错误里打印 `run i/N done`；然后每条一行，有结论、编号、票和证据；最后是 `wrote <文件>  (P pass / Q not pass)`。 |
-| 退出码 | 每条都通过时是 0；有任何一条不通过或有分歧时是 1。某次回答里没有条目列表时，工具报一句话就退出，不写文件。任何一次调用出错，工具在写文件之前就结束，所以不会存下半份结果；后一句是从代码的先后顺序推断的。 |
+| 退出码 | 每条都通过时是 0；有任何一条不通过或有分歧时是 1。任何一次调用出错，工具在写文件之前就结束，所以不会存下半份结果；后一句是从代码的先后顺序推断的。 |
 | 挡住什么 | push，当 pre-push 钩子运行它时（闸门分篇的 DSGN-T）。没有 workflow 调用它。 |
 
 每次调用都从一个空的临时目录启动，不带工具、设置、插件和 MCP 服务器，所以运行者自己的 CLAUDE.md、钩子和 skill 改变不了结论（`tools/claude_cli.py` 开头的说明）。一次调用最多等 900 秒。
@@ -115,7 +115,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 语料由运行工具的那个工作目录里、磁盘上的文件拼成：
 
 - `docs/features/spec-driven-development/` 下的每个 markdown 文件，`raw/` 和 `site/` 下的除外，再加上这些文件引用的每张插图里看得见的字；
-- `docs/INDEX.md` 里提到 SDD 的行、spec-write 和 spec-review 两篇 design 的行，和这个文件的一级标题行；
+- `docs/INDEX.md` 里提到 SDD 的行（spec-checks 的行除外）、spec-write 和 spec-review 两篇 design 的行，和这个文件的一级标题行；
 - `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-HTML-STANDARD.md`，以及 spec-pipeline、spec-organize、spec-review、spec-ticket、spec-write 和 `import-skills/wayfinder` 的 `SKILL.md`；
 - `tools/README-SDD.md` 列出的 Python 工具，但不包括生成网站的脚本和评测脚本自己（判分脚本里有一张八个文件名的排除名单）；
 - 每个检查模块，以及 `skills/spec-organize/tests/` 下每个 `test_*.py`，`test_judge_freshness.py` 和 `test_tst_e_gold.py` 除外；
@@ -129,7 +129,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 测试 `test_judge_freshness.py` 重新算一遍指纹，只要任何一个结论文件里记的指纹不一样就失败；过期的结论就是这样被发现的（PRD-K）。
 这个测试只比指纹，不看结论本身，所以一份新鲜但记着「不通过」的文件也能让它通过；MUST 规则的「不通过」由机械闸门里的 `score_eval.py` 拦下（QUES-H、PRD-U）。
 本 feature 在 SDD 目录下，但它的文档特意排除在语料外；skill-factory 下 spec-write 和 spec-review 的两篇 design 特意加进语料（SDD 的 ARD-DL）。其余 feature 的文档不在语料里，改它们不会让结论过期。
-`docs/INDEX.md` 也是这样分的：讲 SDD 的行（spec-checks 的行除外）、spec-write 和 spec-review 两篇 design 的行，还有一级标题行，都在语料里，改它们指纹会变；加、删、改别的 feature 的行，指纹不变（PRD-T）。测试 `test_judge_aggregate.py` 的 `test_another_features_index_row_does_not_change_the_corpus` 守着这一点。
+`docs/INDEX.md` 也是这样分的：上面列的那几行在语料里，改它们指纹会变；加、删、改别的 feature 的行，指纹不变（PRD-T）。测试 `test_judge_aggregate.py` 的 `test_another_features_index_row_does_not_change_the_corpus` 守着这一点。
 `tools/README-SDD.md` 因此不只是一张索引：在那张表里加一行或删一行，语料就变了。
 
 有一个本机开关会改提示，却不进指纹：`judge-strict`（存在 `~/.coworker/flags.json`，默认关，PRD-R）。
@@ -272,3 +272,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.6.1 | 2026-12-26 | DSGN-Q：名单写明 `--clean` 发出什么（SDD 的 IMPL-BE） |
 | 0.7.0 | 2026-12-27 | DSGN-M：一次调用一票，少于 5 次不写文件；DSGN-N：别的 feature 不读 SDD 的结论，空目录报错；DSGN-O：回答不全时算不通过 |
 | 0.7.1 | 2026-12-27 | DSGN-M、DSGN-O：两处补上引用，闸门分篇的 DSGN-T 和 SDD 的 TST-V（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.8.0 | 2026-12-27 | 订正 DSGN-M、DSGN-K、正文：说法和出处、现在的实现对齐 |

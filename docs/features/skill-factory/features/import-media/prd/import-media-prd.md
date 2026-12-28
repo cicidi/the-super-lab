@@ -39,7 +39,7 @@ Google Takeout 是 Google 的数据导出服务，它把导出的照片打成 zi
 
 **PRD-A 从两个来源导入。** 把 GoPro 相机和 Google Takeout 包里的新照片、视频导入本机的照片盘（SKILL.md 的 description）。
 
-**PRD-B 来源只读，什么都不删。** 相机上、Drive 上和照片盘上已有的文件，都不删除、不改名、不移动、不覆盖（SKILL.md 的 Quality Gates 一节）。
+**PRD-B 来源只读，什么都不删。** 相机上、Drive 上和照片盘上已有的文件，都不删除、不改名、不移动、不覆盖（SKILL.md 开头和 Quality Gates 一节）。
 脚本只会删它自己没有复制完的临时文件。
 
 **PRD-C 先试跑，再真跑。** 真的复制之前先试跑一次：只列出要复制什么、一共多大，并把结果给用户看（SKILL.md 的 Quality Gates 一节）。
@@ -82,3 +82,4 @@ Google Takeout 是 Google 的数据导出服务，它把导出的照片打成 zi
 | — | 2026-12-26 | 初版：从 SKILL.md、脚本和 design 整理出 PRD-A 到 PRD-I（tracker cicidi/agent-job-tracker#156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Goals、Out of Scope 和 Resources Needed 里的四句注明出处 design 的 DSGN-A、DSGN-D、DSGN-E、DSGN-F（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 订正 PRD-B：说法和出处、现在的实现对齐 |

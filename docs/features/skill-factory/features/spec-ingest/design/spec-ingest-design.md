@@ -356,7 +356,7 @@ spec-ingest 自己写文档：被否决，会出现第二条写入路径（ARD-B
 | agent 把自己的推测当成条目写进表 | DSGN-B 规定输入里没明说的不进表；每条必须带出处或 UNKNOWN |
 | 两个 skill 都判断写进哪个文件，规则分叉 | DSGN-E 规定只有 spec-write 判断（ARD-I） |
 | `docs/features/downstream-delivery/` 仍把 to-spec 写成下游 skill，删 to-spec 后它成了过时的重复文档 | 已原地改写，指向新 skill（ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M |
-| 删 to-spec 时漏改某个引用，留下断链 | 删除和改指在同一个改动里做，改完用 `grep -rn to-spec` 查一遍（ARD-E） |
+| 删 to-spec 时漏改某个引用，留下断链 | 删除和改指在同一个改动里做，改前改后各查一次，命令见 DSGN-J（ARD-E、ARD-K） |
 
 ## Open Questions
 
@@ -395,3 +395,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 0.2.0 | 2026-12-27 | DSGN-A、B、F 和 Flow：聊天里谁的话算条目，理由不能猜，分拣表要真的被 git 忽略，同一天第二张不盖旧的，扫描件的建议（ARD-O）；开头不再说 skill 还不存在 |
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.2 | 2026-12-27 | DSGN-F 不再抄每次编辑的上限，改成引用 SDD 的 PRD-C；DSGN-C 的 ID 前缀注明出处 document-standard 的 DSGN-F；回退一节的「不改提交文档」注明 PRD-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.3.0 | 2026-12-27 | 订正 Risks and Mitigations：说法和出处、现在的实现对齐 |

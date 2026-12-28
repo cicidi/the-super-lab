@@ -2,7 +2,7 @@
 
 **Authoritative spec:** `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md` (**DSGN-N**). PRD: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md` (**PRD-A–P**). If this file and **DSGN-N** diverge, **fix the design first**, then update this summary.
 
-**Not a skill.** Expression rules: `SPEC-PRESENTATION.md`. Agents assemble reader HTML from this standard. spec-write edits markdown; spec-review checks fidelity. No separate `spec-reader` skill.
+**Not a skill.** Expression rules: [SPEC-PRESENTATION.md](SPEC-PRESENTATION.md). Agents assemble reader HTML from this standard. spec-write edits markdown; spec-review checks fidelity. No separate `spec-reader` skill.
 
 Hand-maintained HTML (ARD-AK) sets `spec-paired` to `hand-maintained`, `spec-source` to the repo path of the markdown, and `spec-source-sha256` to that file's hash. A mismatch fails `paired_html_stale`. Generated readers omit this meta and are rebuilt. Its changelog has one row for every date in the markdown Change Log (NICE, ARD-BA / ARD-BN). `<!-- html-skip -->` may wrap L4, not L1 or a struck sentence. Struck sentences stay in the HTML. One button switches between showing the strikethrough and hiding it.
 
@@ -23,7 +23,7 @@ Align with document-standard **DSGN-I**:
 | **L3** | May compress + link to canonical md |
 | **L4** | Omit body; **MUST** link to md |
 
-**IDs (**DSGN-F**):** Visible in HTML (`PRD-`, `DSGN-`, `ARD-`, `IMPL-`, `TST-` as in md).
+**IDs (**DSGN-F**):** Every ID is visible in HTML as written in md (for example `PRD-`, `DSGN-`, `ARD-`, `IMPL-`, `TST-`).
 
 **MUST NOT:** executive-summary-only tabs; fetch + raw md in `<pre>` as main UI; drop **DSGN-***/**PIPE-*** section bodies while keeping headers only.
 
@@ -73,14 +73,14 @@ Research features show their own types at the same positions: 1 proposal, 2 judg
 
 ## Workflow
 
-- **spec-write:** after the markdown edit, tell the user the HTML is stale and ask whether to rebuild the one site now (the Rebuild command above); before any commit that changes markdown, rebuild so the committed HTML matches (ARD-CF)
+- **spec-write:** after the markdown edit, tell the user which HTML pages are stale and ask whether to rebuild the one site now (the Rebuild command above); before any commit that changes markdown, rebuild so the committed HTML matches (ARD-CF)
 - Conflict or spec bug found while assembling → **Ask human** → fix md → regenerate HTML
 - SDD parent: `python3 tools/build_sdd_site.py` (rebuilds the site and the reader) then `python3 tools/validate_sdd_reader.py`
 
 ## Diagrams
 
 - Committed `![alt](<doc-stem>-fig-<slug>.svg)` beside the citing `.md`; build inlines SVG (ARD-CA).
-- Mermaid fenced blocks remain allowed; reader build renders them (`MERMAID-PATTERNS.md` samples). ASCII flows remain allowed; do not drop L1 labels when converting.
+- Mermaid fenced blocks remain allowed; reader build renders them ([MERMAID-PATTERNS.md](MERMAID-PATTERNS.md) samples). ASCII flows remain allowed; do not drop L1 labels when converting.
 
 ## Reference (structure OK, content must meet fidelity)
 

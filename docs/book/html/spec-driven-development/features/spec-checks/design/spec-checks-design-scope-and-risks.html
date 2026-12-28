@@ -124,7 +124,7 @@
 </tr>
 </tbody></table></div>
 <p>auto-tdd、bug 和 spec-review 三个 skill 的需求原来也写在 PRD 入口里，2026-12-26 删掉了，因为它们自己的 spec 已经写着（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DL">ARD-DL</a>）。 <a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a>（改 spec 的提交带审查记录）的规则由 SDD 规定，本 feature 贡献的是上表里 spec-review 一行点到的那两个机制。</p>
-<p>本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 <a class="id-ref" href="spec-checks-design.html#QUES-N">QUES-N</a>。</p>
+<p>本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 <a href="spec-checks-design.html#open-questions">QUES-N</a>。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>下面这些做法对三个分篇里的 Python 工具成立，例外在句子里点了名。它们是从代码读出来的；有决策记录的，在<a href="../decision-history/spec-checks-decision-history.html">决策记录</a>里有链接。</p>
 <p>每个工具是一个 Python 文件，放在 <code>tools/</code> 下；spec-review 案例的检查放在 <code>skills/spec-review/tests/</code> 下。 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。 例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、<code>check_site_reachable.py</code>、提交闸门工具（<code>check_commit_gates.py</code>，提交时查提交说明）和钩子，它们默认作用在当前目录所在的仓库上（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）。</p>
@@ -303,6 +303,11 @@
 <td>0.5.4</td>
 <td>2026-12-27</td>
 <td>Drawbacks 第一条不再写出语料的文件和每次调用的字数，改为引用评测分篇的 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-M">DSGN-M</a> 和闸门分篇的 <a class="id-ref" href="spec-checks-design-gates.html#DSGN-T">DSGN-T</a>；<a class="id-ref" href="#DSGN-X">DSGN-X</a> 的表和 Implementation Decisions 里代替规则的编号补上链接（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.5.5</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-X">DSGN-X</a> 里的编号带上链接或锚点</td>
 </tr>
 </tbody></table></div>
       </div>

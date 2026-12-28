@@ -301,7 +301,7 @@ Unlimited-OCR（百度的视觉大模型 OCR）：2026-07-22 讨论过，没有�
 
 ## Drawbacks
 
-HEIC（苹果手机照片格式）只有 `ocr.py` 能读，还要另装一个读它的工具，哪几个可用见 DSGN-E（ARD-F）。
+HEIC（苹果手机照片格式）要另装一个读它的工具，哪几个可用见 DSGN-E（ARD-F）。
 一个文件夹只出一份 md 或 txt。2026-08-03 用户要过 md 加 Excel，还要按图片拆成多份（会话 8be9c74b），见 QUES-E。
 
 ## Risks and Mitigations
@@ -347,3 +347,4 @@ HEIC（苹果手机照片格式）只有 `ocr.py` 能读，还要另装一个读
 | 0.2.2 | 2026-12-27 | QUES-F 的答案更新到现在的路径写法 |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | DSGN-H 里个人包怎么装改成引用 skill-factory 的 DSGN-AA；Drawbacks 里读 HEIC 的工具引用 DSGN-E；DSGN-D 里 auto 的规则注明 DSGN-E（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.3.0 | 2026-12-27 | 订正 Drawbacks：说法和出处、现在的实现对齐 |

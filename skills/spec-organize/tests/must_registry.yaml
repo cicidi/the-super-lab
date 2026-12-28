@@ -7,7 +7,7 @@ items:
     check: 'paths'
   - id: MUST-B
     source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:113
-    text: '前六种都要提交到 git，都可以拆分篇；`report` 见 DSGN-O。有分篇时，必须有入口文件 `<f>-<type>.md`，入口文件链到各分篇（MUST，[ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（[ARD-G](../../../decision-history/spec-driven-development-decision-history.md#ard-g)）。'
+    text: '前六种都要提交到 git，都可以拆分篇；`report` 见 [DSGN-O](#dsgn-o--report-怎么写)。有分篇时，必须有入口文件 `<f>-<type>.md`，入口文件链到各分篇（MUST，[ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（[ARD-G](../../../decision-history/spec-driven-development-decision-history.md#ard-g)）。'
     method: llm
     check: ''
   - id: MUST-C
@@ -17,7 +17,7 @@ items:
     check: 'size'
   - id: MUST-D
     source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:135
-    text: '3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 DSGN-K。'
+    text: '3. 入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 [DSGN-K](#dsgn-k--名字撞车时怎么处理)。'
     method: llm
     check: ''
   - id: MUST-E
@@ -122,7 +122,7 @@ items:
     check: 'change_log'
   - id: MUST-Q
     source: docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md:342
-    text: '**编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 DSGN-J 处理。'
+    text: '**编号永不改（MUST）。** 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 [DSGN-J](#dsgn-j--decision-history-怎么写) 处理。'
     method: llm
     check: ''
   - id: MUST-R

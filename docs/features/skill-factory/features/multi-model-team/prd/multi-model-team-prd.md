@@ -53,7 +53,7 @@ agent 查了 opencode 文档后回答可以：每个 agent 能单独指定模型
 
 **PRD-E 大任务才触发。** 访谈问哪些说法该触发本 skill，用户只选了一项（ses_0a0d1e98，2026-07-14）。
 那一项是大任务：如"build a full feature""implement X system"。
-当前 SKILL.md 还列了"use the team""break this down"等用户没选的说法，见 design 的 QUES-A。
+当前 SKILL.md 还列了"use the team""break this down"等用户没选的说法，见 design 的 [QUES-A](../design/multi-model-team-design.md)。
 
 **PRD-F 工人自己重试 3 次再上报。** 访谈问失败时怎么办，用户选了"workers retry up to 3 times, then escalate"。
 出处：ses_0a0d1e98（2026-07-14）。
@@ -86,3 +86,4 @@ opencode 的配置里要有 architect 和 worker 两个 agent（PRD-D）。人�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale，和 design 一致 |
 | 0.1.2 | 2026-12-27 | Out of Scope 那一段加锚点 [REF-QCH](#ref-qch)，design 引用它；Resources Needed 注明出处 DSGN-C（SDD 的 ARD-EF） |
+| 0.1.3 | 2026-12-27 | PRD-E 里的编号带上链接或锚点 |

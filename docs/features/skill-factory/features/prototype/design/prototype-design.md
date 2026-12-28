@@ -19,7 +19,7 @@ wayfinder 定方向时需要这样一种 brief：能做出具体的东西，让�
 
 ## Solution
 
-一个只有 SKILL.md 的 skill：先判断问题属于逻辑还是 UI，再按六条共同规则做原型（PRD-C）。
+一个由 SKILL.md 和三份方法文件组成的 skill：先判断问题属于逻辑还是 UI，再按六条共同规则做原型（PRD-C）。
 它常由 wayfinder 的 prototype brief 调起，也可以单独使用（PRD-D）。
 
 ## User Stories
@@ -31,7 +31,7 @@ wayfinder 定方向时需要这样一种 brief：能做出具体的东西，让�
 
 ## Implementation Decisions
 
-全部行为写在 SKILL.md 里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-B、PRD-C）。
+全部行为写在 SKILL.md 和三份方法文件里，没有脚本。原版正文没有改写；本仓库改了 frontmatter，并在 `SKILL.md` 里加了几句自己的规则（PRD-B、PRD-C）。
 SKILL.md 用相对链接指向三份方法文件。`LOGIC.md` 和 `UI.md` 是上游 c00d7366 的原文；`LOGIC-TERMINAL.md` 是上游 fa460cb 的旧 `LOGIC.md`，上游已经删掉，我们留着（ARD-G）。
 
 ## Design
@@ -479,7 +479,7 @@ flowchart TD
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要补导上游的 `LOGIC.md`、`UI.md` 和 `agents/` 目录？ | 已定：补导 fa460cb 版 `LOGIC.md`、`UI.md`；`agents/` 不导入（ARD-F） | cicidi | no |
+| QUES-A | 要不要补导上游的 `LOGIC.md`、`UI.md` 和 `agents/` 目录？ | 已定：补导 `LOGIC.md`、`UI.md`，先取 fa460cb 版（ARD-F），2026-12-27 改用 c00d7366 版（ARD-G）；`agents/` 不导入（ARD-F） | cicidi | no |
 | QUES-B | prototype brief 要不要过交付前审查？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：原型本身照旧跳过，因为它用完就扔、不交付；并进正式代码的部分照项目平时的做法审查。用户原话"所有的代码都需要review"（d8d2da7f，17:27）说的是交付的代码，这是 agent 的理解 | cicidi | no |
 | QUES-C | 收尾时原型放临时分支，还是留在本地不提交？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：默认放临时分支；用户说不提交时留在本地，并说明位置。2026-11-05 的原型页属于后一种 | cicidi | no |
 | QUES-D | 支持 OpenCode 是用户的要求吗？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：保留 `compatibility` 字段，不改。是不是用户的要求仍是 UNKNOWN，原话没有找到（PRD-F） | cicidi | no |
@@ -487,7 +487,7 @@ flowchart TD
 
 ## Reversibility
 
-所有改动都落在 git 跟踪的 `import-skills/prototype/SKILL.md`，用 `git revert` 即可撤回。
+所有改动都落在 git 跟踪的 `import-skills/prototype/`，用 `git revert` 即可撤回。
 原版可从 `source_url` 重新取回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
@@ -508,3 +508,4 @@ flowchart TD
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.2 | 2026-12-27 | Out of Scope：什么时候不用本 skill 不再抄一遍，改成引用 PRD 的 [REF-RWV](../prd/prototype-prd.md#ref-rwv)（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | DSGN-B 和 Flow：先看项目的语言，再选网页版还是终端版。在 Python 项目里真跑一次，agent 先读了 `LOGIC.md`，做成了网页 |
+| 0.4.0 | 2026-12-27 | 订正 Open Questions、Solution、Implementation Decisions、Reversibility：说法和出处、现在的实现对齐 |

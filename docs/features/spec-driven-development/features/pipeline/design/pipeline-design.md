@@ -65,7 +65,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 - **PIPE-A-G**：停下之前写交接清单；新的分支或工作目录接手 feature 时，先读最新的交接再开始（[tracker 和交接](pipeline-design-tracker.md) 的 PIPE-H-E、PIPE-H-F）。
 - **PIPE-A-H**：检出没有 feature 时不改文件，先按 [每个会话都有 feature](pipeline-design-feature-context.md) 的 PIPE-H-J 补上（ARD-DB）。
 
-PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 spec-ticket 执行（ARD-CT），PIPE-A-H 由 walter-worker 的 hook 拦，由 Claude 补（ARD-DB）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交，提交说明要有 `Tracker:` 一行（[PIPE-H-G](pipeline-design-tracker.md#pipe-h-g--提交说明里的-tracker-一行)，ARD-CT）和 `Spec-Review:` 一行。只改了文档开头 `version:` 一行的提交不查。缺一件就拦下这次提交；只有用户明确说可以时，才用 `git commit --no-verify` 绕过（ARD-CQ）。
+PIPE-A-D、PIPE-A-E、PIPE-A-F 由 wayfinder 执行（ARD-CH），PIPE-A-G 由 spec-ticket 执行（ARD-CT），PIPE-A-H 由 walter-worker 的 hook 拦，由 Claude 补（ARD-DB）。另外有 git 钩子（git 在提交时自动运行的脚本）检查两件事：改了 spec 文档的提交，提交说明要有 `Tracker:` 一行（[PIPE-H-G](pipeline-design-tracker.md#pipe-h-g--提交说明里的-tracker-一行)，ARD-CT）和 `Spec-Review:` 一行。只改了文档开头 `version:` 一行的提交不查。只改任务状态和测试结果的提交不查 `Spec-Review:` 一行，`Tracker:` 一行照样查（ARD-DE）。缺一件就拦下这次提交；只有用户明确说可以时，才用 `git commit --no-verify` 绕过（ARD-CQ）。
 
 ### PIPE-B — 四个阶段总览
 
@@ -223,7 +223,7 @@ flowchart TD
   rsch[["research skill"]]
   sum["把摘要放进 wayfinder map issue，<br/>不要把原始材料当成 PRD"]
   cap["把粗略的 PRD、搜索结果或背景记在<br/>wayfinder map 里；CLAUDE 这一层<br/>只存 map issue"]
-  notree["检查清单：Map 或 Converge 确认结构之前，<br/>不提交目录树"]
+  notree["检查清单：人确认名字和拆法之前（PIPE-D 第 5 步），<br/>不提交目录树"]
   split{"Step 2 用于拆分或有未知项的情况：<br/>有其中一种吗？"}
   toMap(["转到：Step 2：Map"])
   toConv(["转到：Step 3：Converge"])
@@ -617,7 +617,7 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 
 - 访谈又贵又慢，小改动也要走一遍。
 - Map 阶段的产出没法用脚本检查，只能靠人确认。
-- git 钩子只查 `Tracker:` 一行和审查记录在不在，不查内容，也不联网确认 issue 存在；`git commit --amend` 不带新改动时不会再查（ARD-CQ）。
+- git 钩子只查 `Tracker:` 一行的格式和审查记录在不在，不查内容，也不联网确认 issue 存在；`git commit --amend` 不带新改动时不会再查（ARD-CQ）。
 
 ## Risks and Mitigations
 
@@ -688,3 +688,4 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | 0.2.1 | 2026-12-26 | PIPE-L：写明依据一栏和未决问题的回答一栏分别写什么 |
 | 0.2.2 | 2026-12-27 | 「分工」「Map 以访谈为主」和 PIPE-I 的齐备一条改成引用 parent design 的 DSGN-D、本篇的 PIPE-D、parent design 的 DSGN-E；PIPE-A-C 的 DSGN-A 带上链接；Solution、PIPE-A、Testing Decisions 的几句注明出处 PIPE-C、PIPE-D、PIPE-F、PIPE-H-G、PIPE-E-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.3 | 2026-12-27 | Solution、Implementation Decisions、PIPE-A、Further Notes 和 Reversibility 里的 PIPE-D、PIPE-E、PIPE-G、PIPE-H 带上链接（SDD 的 ARD-EF） |
+| 0.3.0 | 2026-12-27 | 订正 Drawbacks、PIPE-A、Step 1：Create（创建）：说法和出处、现在的实现对齐 |

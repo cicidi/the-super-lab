@@ -35,7 +35,7 @@ skill 有 SKILL.md 和 `propose.sh`。后者把两个拟用的文件写到临时
 
 ## Design
 
-**DSGN-A 触发。** 用户说"customize tmux""tmux bar""tmux status"等短语时使用（PRD-H）。zsh 提示符和 tmux 插件安装不用本 skill。
+**DSGN-A 触发。** 用户说"customize tmux""tmux bar""tmux status"等短语时使用（PRD-H）。通用 tmux 配置、插件安装和非 tmux 的终端提示符（例如 zsh 提示符）不用本 skill。
 
 **DSGN-B 右侧路径脚本。** tmux 把当前窗格路径作为参数传给 `status_info.sh`（PRD-K）。脚本不自己去问 tmux，因为同时连着两个会话时，`tmux display-message` 给的是最近用过的那个会话的路径，另一条状态栏就会显示错的路径。家目录本身显示成 `~`；路径以家目录开头时，开头这一段换成 `~`；取不到路径时输出 `~`（ARD-M）。
 
@@ -272,3 +272,4 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 风险表里新段落的插入位置改成和 DSGN-G 一致。Drawbacks 更正：脚本由 `propose.sh` 写出，不在 SKILL.md 里；风险表里检查 diff 的说法改成和 DSGN-F、SKILL.md 的 Step 3 一致 |
 | 0.2.3 | 2026-12-27 | 风险表两行不再抄检查 diff 和放新段落的规则，改成引用 DSGN-F、DSGN-G（SDD 的 ARD-EF） |
+| 0.3.0 | 2026-12-27 | 订正 DSGN-A：说法和出处、现在的实现对齐 |

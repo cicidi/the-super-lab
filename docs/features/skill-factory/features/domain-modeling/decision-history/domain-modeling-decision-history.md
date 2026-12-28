@@ -56,6 +56,8 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 被否决的方案：在 wayfinder 里写死 skill 名字。
 出处：d8d2da7f（17:22 第 4 条，17:27 第 4 条）；skills/wayfinder/SKILL.md 的接口表。
 
+**后来的修改。** 「和 grill-with-docs 搭配」这一句已由 wayfinder 的 [ARD-M](../../wayfinder/decision-history/wayfinder-decision-history.md#ard-m) 改掉：默认实现改成 research 的访谈方法加 domain-modeling。
+
 ### ARD-D
 
 理由：用户读完 wayfinder 及其依赖后说"这个wayfind 大部分我是同意的。 我也想使用"（d8d2da7f，17:22）。
@@ -69,3 +71,4 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里的会话 id 前缀引用；�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 domain-modeling 的决策 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | 加 ARD-E：跟进原仓库到 c00d7366 |
+| 0.3.0 | 2026-12-27 | ARD-C 附录加「后来的修改」一行：默认实现已改成 research 的访谈方法加 domain-modeling（wayfinder 的 ARD-M） |

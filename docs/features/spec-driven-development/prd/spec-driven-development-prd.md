@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.63"
+version: "1.0.64"
 last_verified: 2026-12-27
 ---
 
@@ -168,7 +168,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AF**：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（[ARD-EC](../decision-history/spec-driven-development-decision-history.md#ard-ec)）。
 
-**PRD-AG**：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md)「引用」（[ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)）。
+**PRD-AG**：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「引用」（[ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)）。
 
 ## Out of Scope
 
@@ -241,3 +241,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.6.0 | 2026-12-27 | PRD-AE：去掉「分支复杂才画流程图」，流程图都画全（ARD-EE） |
 | 0.7.0 | 2026-12-27 | 新增 PRD-AG：一句话只写一处，别处引用（ARD-EF） |
 | 0.7.1 | 2026-12-27 | PRD-D、PRD-E、PRD-J、PRD-M、PRD-AA、PRD-AD 里「见某条」的编号带上链接；Out of Scope 和 Resources 的「限制」一格不再抄 PRD-F、PRD-C 的内容，并注明 PRD-K、PRD-O、PRD-Q（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.7.2 | 2026-12-27 | PRD-AG 里的编号带上链接或锚点 |

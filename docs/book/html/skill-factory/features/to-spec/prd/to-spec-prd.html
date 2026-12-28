@@ -48,7 +48,7 @@
 <p><strong id="PRD-A"><a id="prd-a"></a><a class="id-ref" href="#PRD-A">PRD-A</a> 作为 wayfinder 流水线的一环导入。</strong> wayfinder 的导入 spec 先把 to-spec 列为&quot;future imports&quot;（commit 0f3ede7，18:21）。 13 分钟后用户说&quot;continue importing to-spec&quot;，commit 212aab5 在 18:34 导入（d8d2da7f）。</p>
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 注明原作者。</strong> 用户要求的第 1 条是&quot;import 这个skill 著名作者&quot;，即注明作者（d8d2da7f，17:22）。 commit 212aab5 在 frontmatter 里写了 <code>source_author</code> 和 <code>source_url</code>。frontmatter 是 SKILL.md 开头的元数据块。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 沿用原版做法。</strong> 用户说接口没有替换时&quot;就用matt 的ksill&quot;（d8d2da7f，17:27 第 4 条）。 原版做法是：只整理、不访谈；先读代码库，再和用户确认测试接缝，然后按模板写 spec 并发布。 这几步是原作者的做法，用户没有逐条提出过。</p>
-<p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> spec 本身也是一个 issue。</strong> 用户说&quot;spec 本身也得有一个ticket&quot;（d8d2da7f，17:55）。 ticket 在这里指 issue tracker 上的一条工单。wayfinder 据此写明：to-spec 为 spec 建一个 issue（commit 7c11a7b）。</p>
+<p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> spec 本身也是一个 issue。</strong> 用户说&quot;spec 本身也得有一个ticket&quot;（d8d2da7f，17:55）。 ticket 在这里指 issue tracker 上的一条工单。用户原话是让 toTicket 建（to-tickets 的 <a href="../../to-tickets/prd/to-tickets-prd.html">PRD-E</a>）；wayfinder 写成由 to-spec 为 spec 建一个 issue（commit 7c11a7b）。</p>
 <p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 发布 spec 后、拆工单前要审查文档。</strong> 用户说&quot;在to ticket 以前，还得有一个 doc-review 的过程&quot;，审查所有文档（d8d2da7f，17:55）。 这道关口写在 wayfinder 里（commit 7c11a7b），to-spec 的 SKILL.md 本身没有这一步。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 内容分四级，删减有顺序。</strong> 用户定的四级：一级是决定性内容，没有它实现会出错、方向会偏，不能删（631b8662，09:26）。 二级解释为什么这么做；三级说明为什么不选别的做法；四级是参考、调研和例子（同一条）。 用户要求优先删四级和三级。commit f67df5b 给 to-spec 模板的每一节标了级别（L1 到 L4）。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> 篇幅不超过 1000 行。</strong> 用户要求文档小于 1000 行，超出就拆分（631b8662，09:26）。 to-spec 模板开头的注释写了这条上限（commit f67df5b）。</p>
@@ -92,6 +92,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>Out of Scope 里 grill-with-docs 并入 research 的那一句注明出处 grill-with-docs 的 <a class="id-ref" href="../../grill-with-docs/decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-27</td>
+<td>订正 <a class="id-ref" href="#PRD-D">PRD-D</a>：说法和出处、现在的实现对齐</td>
 </tr>
 </tbody></table></div>
       </div>

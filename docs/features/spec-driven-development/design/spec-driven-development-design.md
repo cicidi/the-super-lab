@@ -154,7 +154,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 测试放在哪 | 每个 skill 的测试放在 `skills/<skill>/tests/`；跨 skill 的检查器、gold、报告放在 `skills/spec-organize/tests/`（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)） |
 | 检查脚本、建站脚本和 git 钩子 | 在 `tools/` 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)） |
 | 打分用的 gold | iPhone 购买案例 `skills/spec-organize/tests/gold/v1/`；本套 spec 是写法样板，由 spec-review 审查，不用来打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
-| test-plan | parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW） |
+| test-plan | parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW）；spec-checks 是整个目录移进来的，也带着自己的 impl-plan 和 test-plan（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)） |
 | reader HTML | `docs/book/html/` 下，目录结构和 `docs/features/` 一样（[ARD-BF](../decision-history/spec-driven-development-decision-history.md#ard-bf)）；规范见 [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
 
 ## Out of Scope
@@ -183,7 +183,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | §7 Deliverable 与测试 | DSGN-D |
 | §8 Parent 与 sub-feature 齐备度 | DSGN-E |
 
-本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-N，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」（document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。
+本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-O，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」（document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。
 
 ## Alternatives Considered
 
@@ -203,7 +203,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 风险 | 后果 | 应对 |
 |---|---|---|
 | 规则越加越多 | 作者把句子压成关键词，文档变得像给机器读的 | 规则分 MUST 和 NICE，只有 MUST 算失败（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）；可读性作为通过条件（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)） |
-| skill 正文和 spec 不一致 | AI 按 skill 做，结果违反 spec | skill 契约规定：不一致时以 spec 为准，先改 spec 再改 skill（[skill 契约](spec-driven-development-design-skill-contracts.md)） |
+| skill 正文和 spec 不一致 | AI 按 skill 做，结果违反 spec | skill 契约规定：不一致时以 spec 为准，先改 spec 再改 skill（[REF-APG](spec-driven-development-design-skill-contracts.md#ref-apg)） |
 | 靠改 gold 来提高分数 | 分数变高，质量没变 | 打分用固定的 iPhone 案例，gold 有版本号，只在同一版本内比较（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)、[ARD-S](../decision-history/spec-driven-development-decision-history.md#ard-s)） |
 | 检查脚本没跟上规则 | 机械检查报 0 个问题，但文档其实不合规 | 规则改动后，同一批更新检查脚本和 MUST 清单（TST-M）；没接进 MUST 清单的检查脚本由 [impl-plan](../impl-plan/spec-driven-development-impl-plan.md) 的 IMPL-Z 处理（已完成）；`must_registry_coverage.py` 会报出新的 |
 
@@ -219,8 +219,8 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | no |
 | QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | no |
 | QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | no |
-| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417` 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | no |
-| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285` "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | no |
+| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417`（commit `d84bb17a`，下同） 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | no |
+| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285`（commit `d84bb17a`，下同） "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | no |
 
 ## Reversibility
 
@@ -462,3 +462,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.4.0 | 2026-12-27 | DSGN-A：超出上限时申请例外（ARD-ED）；术语表：例外、复议（ARD-EC） |
 | 0.5.0 | 2026-12-27 | 术语表：出处、引用、`REF` 编号（ARD-EF） |
 | 0.5.1 | 2026-12-27 | DSGN-A、DSGN-B 里「见某条」的编号带上链接；旧编号对照注明 document-standard 的 DSGN-F；Reversibility 和术语表「编号」下面那一段不再抄规则，改成引用 document-standard 的 DSGN-J、DSGN-F（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.6.0 | 2026-12-27 | 订正 旧编号对照、Open Questions、Risks and Mitigations、DSGN-D：说法和出处、现在的实现对齐 |
