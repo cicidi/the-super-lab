@@ -58,6 +58,7 @@ last_verified: 2026-12-25
 | TST-AM | PRD-J、PRD-L | 输入的预期只发给判的那一方；模型把只点名的文字或没依据的结论判成通过时，用例失败；审查报告漏报或多报一个检查结果时对比失败 | `tests/test_run_judged_cases.py`、`tests/test_compare_review_report.py`，用固定的回答，不调用模型 | 通过 2026-12-26 |
 | TST-AN | PRD-J | 可读性运行去掉编号、文件名、引文对不上的词和解释过的词；对照文字里两个没解释的词都留下；发给模型的术语表有内容 | `test_tst_v_readability.py`，用固定的回答，不调用模型 | 通过 2026-12-26 |
 | TST-AS | PRD-J、PRD-P、PRD-U | 没判过的不算通过：一次调用一票，试跑不写结论，别的 feature 不用 SDD 的结论，空目录报错，可读性的回答不全算不通过，删除只由讲它的决定放行 | `tests/test_scoring_tools.py` | 通过 2026-12-27 |
+| TST-AT | PRD-J | 标着 `method: python` 的标注不发给判分模型；INDEX 漏登记时，结论文件写着通过也照样扣分 | `tests/test_scoring_tools.py` | 通过 2026-12-27 |
 
 上面引用的未决问题在 [design 的 Open Questions](../design/spec-checks-design.md#open-questions) 里。
 
@@ -89,7 +90,7 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | PRD-G | TST-J |
 | PRD-H | TST-K、TST-V |
 | PRD-I | TST-L、TST-M、TST-N、TST-O、TST-AQ、TST-AR |
-| PRD-J | TST-Q、TST-R、TST-AI、TST-AM、TST-AN、TST-AO、TST-AS |
+| PRD-J | TST-Q、TST-R、TST-AI、TST-AM、TST-AN、TST-AO、TST-AS、TST-AT |
 | PRD-K | TST-N、TST-O、TST-P |
 | PRD-L | TST-S、TST-AM |
 | PRD-M | TST-T、TST-U |
@@ -121,3 +122,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.10.0 | 2026-12-26 | 新增 TST-AQ、TST-AR：必过的检查和分支保护（ARD-F） |
 | 0.11.0 | 2026-12-27 | 新增 TST-AS：打分工具不放过没判过的东西 |
 | 0.11.1 | 2026-12-27 | TST-G：语义案例不再写个数（SDD 加了两个案例，IMPL-BG）；重跑，通过 |
+| 0.12.0 | 2026-12-27 | 新增 TST-AT：BAD-A 由脚本判（ARD-G） |

@@ -67,7 +67,7 @@
 <p><a href="../../../../../../../tools/tst_g_real_tree.py"><code>tools/tst_g_real_tree.py</code></a> 和基线文件 <a href="../../../../../../../skills/spec-organize/tests/tst_g_baselines.txt"><code>skills/spec-organize/tests/tst_g_baselines.txt</code></a>（design spec 检查分篇的 <a class="id-ref" href="../design/spec-checks-design-rules.html#DSGN-G">DSGN-G</a>，决策记录的 <a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-B">ARD-B</a>）。 基线记着一个真实的 spec 目录预期报出几个问题。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/tst_g_real_tree.py</code> 打印 <code>ok: 1 TST-G baseline(s)</code>，退出码 0。2026-12-25 运行成立。</p>
 <a id="impl-e--评测工具"></a><h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 评测工具</h3>
-<p><strong>状态：</strong> 已完成 2026-12-16（commit <code>a20cb99</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a></p>
+<p><strong>状态：</strong> 已完成 2026-12-16（commit <code>a20cb99</code>） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a> <strong>挡住：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-G">IMPL-G</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a>、<a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-Q">IMPL-Q</a></p>
 <p>生成 gold 的脚本、外部参照（同一台机器上另一个仓库里一份 spec 的快照）的检查、判分脚本和它的两个结论文件、两个打分工具、可读性运行、报告，以及五个准备检查（design 评测分篇的 <a class="id-ref" href="../design/spec-checks-design-evaluation.html#DSGN-J">DSGN-J</a> 到 <a class="id-ref" href="../design/spec-checks-design-evaluation.html#DSGN-Q">DSGN-Q</a>）。gold 是打分用的参照案例。 这一块是在 SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-J">IMPL-J</a>、<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-L">IMPL-L</a>、<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-Q">IMPL-Q</a>、<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-X">IMPL-X</a>、<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AA">IMPL-AA</a> 和 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AT">IMPL-AT</a> 下做的。 SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-E">IMPL-E</a> 又加了两个工具：<code>run_judged_cases.py</code> 和 <code>compare_review_report.py</code>（<a class="id-ref" href="../design/spec-checks-design-evaluation.html#DSGN-Y">DSGN-Y</a>），由 test-plan 的 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-AM">TST-AM</a> 测。可读性运行怎么去掉不算的词，由 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-AN">TST-AN</a> 测。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/score_eval.py</code> 打印 <code>score1 = 66/66  gate=PASS</code>，退出码 0；<code>python3 tools/eval_preflight.py</code>、<code>python3 tools/check_eval_config.py</code>、<code>python3 tools/check_gold_run_scaffold.py</code>、<code>python3 tools/check_eval_reports.py</code> 和 <code>python3 tools/test_gold_annotations.py</code> 都以 0 退出。2026-12-25 运行，都成立。调用模型的三个工具当天没有带模型运行过，只验证了找不到 <code>claude</code> 命令行时它们报一句话就停。</p>
 <a id="impl-f--机械闸门和它的-ci-workflow"></a><h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 机械闸门和它的 CI workflow</h3>
@@ -114,6 +114,12 @@
 <p><strong>状态：</strong> 已完成 2026-12-25（PR #42） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a> <strong>挡住：</strong> 无</p>
 <p>有三处对不上：<code>eval.yaml</code> 的大多数键没有工具读；生成的 spec 和报告写到的位置、运行的名字，和 SDD 的 test-plan 写的不一样；SDD 的 test-plan 里有几部分评测没有工具。 按 <a class="id-ref" href="../design/spec-checks-design.html#QUES-F">QUES-F</a>、<a class="id-ref" href="../design/spec-checks-design.html#QUES-G">QUES-G</a>、<a class="id-ref" href="../design/spec-checks-design.html#QUES-I">QUES-I</a> 的回答，工具不变：改 <code>eval.yaml</code> 里关于 <code>SDD_EVAL_REPO</code> 的注释，再改 SDD 的 test-plan 和手册。这些文件归 SDD，走那边的流程。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>eval.yaml</code> 不再说 <code>SDD_EVAL_REPO</code> 能覆盖 <code>target.repo</code>；SDD 的 test-plan 写的输出位置，和工具实际写的位置一致，没有工具的几部分写明由人做。</p>
+<a id="impl-q--bad-a-由脚本判"></a><h3 id="IMPL-Q"><a id="impl-q"></a><a class="id-ref" href="#IMPL-Q">IMPL-Q</a> — BAD-A 由脚本判</h3>
+<p><strong>Status:</strong> done 2026-12-27 (bc661a43)</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a></p>
+<p><strong>Blocks:</strong> none</p>
+<p>按 <a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-G">ARD-G</a> 改 <code>annotations.yaml</code>、判分脚本和打分脚本。</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-AT">TST-AT</a> 通过。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -169,6 +175,11 @@
 <td>0.4.6</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#IMPL-I">IMPL-I</a>、<a class="id-ref" href="#IMPL-N">IMPL-N</a>：默认比哪两个版本、怎么指定，不再写出，改为引用 design 的 <a class="id-ref" href="../design/spec-checks-design-rules.html#DSGN-I">DSGN-I</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#IMPL-Q">IMPL-Q</a>（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

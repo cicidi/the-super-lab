@@ -42,6 +42,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-G">ARD-G</a></td>
+<td>2026-12-27</td>
+<td>标注 BAD-A（文档漏登记进 INDEX）由脚本判，不再问判分模型</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-F">ARD-F</a></td>
 <td>2026-12-26</td>
 <td><code>master</code> 有分支保护：<code>check-skills</code> 和 <code>mechanical</code> 两个检查不过，就不能合并</td>
@@ -73,6 +78,13 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-g"></a>
+<h4 id="ARD-G"><a class="id-ref" href="#ARD-G">ARD-G</a></h4>
+<p><strong>Depends on:</strong> none</p>
+<p><strong>原因。</strong> 模型只看到 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 的节选，答不准这一条：12-26 和 12-27 几次有分歧，每次都由 Claude 用脚本核对出没有漏登记，push 却要为此停一次（tracker #158）。</p>
+<p><strong>规则。</strong> 见评测分篇的 <a href="../design/spec-checks-design-evaluation.html#dsgn-m--判分脚本">DSGN-M</a> 和 <a href="../design/spec-checks-design-evaluation.html#dsgn-n--打分">DSGN-N</a>。</p>
+<p><strong>放弃的方案。</strong> 把整份 INDEX 给模型看：别的 feature 加一行，结论就过期。删掉这一条标注：分数 2 的分母会变，和以前的分数比不了。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27（会话 c6dbb676）：「BAD-A 改成用脚本判断」。</p>
 <a id="ard-f"></a>
 <h4 id="ARD-F"><a class="id-ref" href="#ARD-F">ARD-F</a></h4>
 <p><strong>依赖：</strong> <a href="#ard-a">ARD-A</a></p>
@@ -195,6 +207,11 @@
 <td>0.3.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#ARD-F">ARD-F</a>：<code>master</code> 有分支保护</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-G">ARD-G</a>：BAD-A 由脚本判</td>
 </tr>
 </tbody></table></div>
       </div>

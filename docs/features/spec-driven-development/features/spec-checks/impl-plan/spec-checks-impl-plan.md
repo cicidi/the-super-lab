@@ -96,7 +96,7 @@ IMPL-H 需要 IMPL-A、IMPL-C 和 IMPL-E。
 
 **状态：** 已完成 2026-12-16（commit `a20cb99`）
 **依赖：** IMPL-A、IMPL-C
-**挡住：** IMPL-F、IMPL-G、IMPL-H、IMPL-O、IMPL-P
+**挡住：** IMPL-F、IMPL-G、IMPL-H、IMPL-O、IMPL-P、IMPL-Q
 
 生成 gold 的脚本、外部参照（同一台机器上另一个仓库里一份 spec 的快照）的检查、判分脚本和它的两个结论文件、两个打分工具、可读性运行、报告，以及五个准备检查（design 评测分篇的 DSGN-J 到 DSGN-Q）。gold 是打分用的参照案例。
 这一块是在 SDD 的 IMPL-J、IMPL-L、IMPL-Q、IMPL-X、IMPL-AA 和 IMPL-AT 下做的。
@@ -229,6 +229,18 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 
 **Verify:** `eval.yaml` 不再说 `SDD_EVAL_REPO` 能覆盖 `target.repo`；SDD 的 test-plan 写的输出位置，和工具实际写的位置一致，没有工具的几部分写明由人做。
 
+## IMPL-Q — BAD-A 由脚本判
+
+**Status:** done 2026-12-27 (bc661a43)
+
+**Depends on:** IMPL-E
+
+**Blocks:** none
+
+按 ARD-G 改 `annotations.yaml`、判分脚本和打分脚本。
+
+**Verify:** TST-AT 通过。
+
 ## Change Log
 
 | Version | Date | Description |
@@ -243,3 +255,4 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 | 0.4.4 | 2026-12-26 | IMPL-B：语义案例的执行器已写好（SDD 的 IMPL-Y） |
 | 0.4.5 | 2026-12-26 | IMPL-A：检查另一个仓库时读那个仓库的树（design 的 DSGN-C） |
 | 0.4.6 | 2026-12-27 | IMPL-I、IMPL-N：默认比哪两个版本、怎么指定，不再写出，改为引用 design 的 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.5.0 | 2026-12-27 | 新增 IMPL-Q（ARD-G） |
