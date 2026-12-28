@@ -99,7 +99,7 @@ walter-worker 是用户的另一个项目，负责安装、记忆和会话分析
 frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠它决定何时调用这个 skill。
 规定的字段有五个：`name`、`description`、`license`、`compatibility`、`metadata`（`CONVENTIONS.md` 的 Frontmatter 一节）。
 `description` 以 "Use when" 开头，写触发条件，不写流程。
-用户平时会说的话要写进去，中文和英文都写。
+先概括它管哪一类请求，再写几句用户平时会说的话，中文和英文都写。
 必须赶在 agent 动手之前加载的 skill，再写一句先加载它、再打开文件或运行命令（[ARD-Q](../decision-history/skill-factory-decision-history.md#ard-q)）。
 现在有 4 个不是这样开头的：`research` 按自己的决定先写什么时候加载（[research 的 ARD-AC](../features/research/decision-history/research-decision-history.md#ard-ac)），另外 3 个是 `spec-organize`、`spec-pipeline` 和 `video-production-pip-style`。
 `metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `when_to_use`、`source_author`、`source_url`（例如 `import-skills/wayfinder/SKILL.md`）。
@@ -171,4 +171,5 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.1.4 | 2026-12-27 | DSGN-G：按次数导入的目标改成由用户点名（ARD-P） |
 | 0.2.0 | 2026-12-27 | DSGN-I：描述写上用户平时说的话；要先于动手加载的 skill 写明先加载（ARD-Q）；`research` 的例外改指 ARD-AC |
 | 0.3.0 | 2026-12-27 | 订正 各个 skill 的 spec、目标与现状对照、DSGN-M：说法和出处、现在的实现对齐 |
+| 0.3.1 | 2026-12-27 | DSGN-I：描述先概括哪一类请求，再举例（ARD-Q 后来的修改） |
 | 0.4.0 | 2026-12-27 | 对照表 `CONVENTIONS.md` 一行：随包部署，skill 怎么引用写在里面（ARD-R） |

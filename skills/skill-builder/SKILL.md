@@ -1,10 +1,13 @@
 ---
 name: skill-builder
 description: |
-  Use when creating, editing, importing, updating, or listing skills in the-super-lab.
-  Use when the user wants to capture a workflow as a skill, modify an existing
-  skill, import from GitHub, check whether imported skills changed at their source,
-  or see what skills are available.
+  Use when the user wants the agent to know from now on how something is done,
+  so that they need not explain it again: "I do this every week, turn it into
+  something", "remember these steps for next time", "make a skill of this",
+  把这几步变成能重复用的, 以后直接用, 做成 skill. Load it first, before you ask,
+  write a script or save a note. Also to create, edit, import, update or list
+  the skills of the-super-lab, and to see whether imported ones changed at
+  their source.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

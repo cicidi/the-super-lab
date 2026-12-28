@@ -1,11 +1,13 @@
 ---
 name: wayfinder
 description: |
-  Use when planning work too large for one agent session, and in an SDD repo for
-  every spec task: it maps the open decisions in the tracker, gives the recap,
-  and asks before commit whether to run spec-review. Charts a shared map
-  of decision briefs on the issue tracker, resolves them one at a time until
-  the route to the destination is clear.
+  Use when the user faces something big and does not know what to decide or do
+  first: a rebuild, a migration, a new market, weeks of work, "where do we
+  start", 从哪里开始, 不知道先定什么; and in an SDD repo for every spec task, a
+  recap or "where are we". Load it first, before you answer, open a file or
+  run a command: advice in the chat is lost, this charts the open decisions as
+  briefs on the issue tracker and resolves them one at a time. It also asks
+  before a commit whether to run spec-review.
 license: MIT
 compatibility: claude-code,opencode
 metadata:
@@ -34,12 +36,12 @@ metadata:
     - tech leads
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
-  spec_bundle_version: "1.0.66"
+  spec_bundle_version: "1.0.67"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "ed373f56"
+  spec_git_sha: "ac23a867"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.66` · built 2026-12-27 · git `ed373f56`
+> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
