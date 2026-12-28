@@ -94,7 +94,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 - 别人的 skill 都在 `import-skills/`，写了原作者和出处，出处写到提交号（skill-builder 的 ARD-O），带原作者的 `LICENSE`；
 - 没有留下没解决的合并冲突标记，代码块里的也算；
 - 有 `Spec:` 一行，这一行指向的 design 存在，并且有 Flow 一节；导入的 skill 可以没有这一行（PRD-J）；
-- `${CLAUDE_PLUGIN_ROOT}/` 开头的路径在它所属的包里存在，相对链接不指到 skill 文件夹外面（PRD-W）；
+- `${CLAUDE_PLUGIN_ROOT}/` 开头的路径在它所属的包里存在，也不从 `skills/` 指进 `import-skills/`、`personal-skills/`（那是别的包，要写 skill 的名字）；相对链接不指到 skill 文件夹外面（PRD-W）；
 - 没有只在某一台机器上才存在的 `/home/<用户>/` 路径；
 - 没有重名，README 的表和实际文件夹一致（这两项只在查全部时做）。
 
@@ -219,3 +219,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.2.0 | 2026-12-27 | 订正 DSGN-W、DSGN-V：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | DSGN-AA：`CONVENTIONS.md` 随 `the-super-lab` 包部署；DSGN-X：有测试查它在 git 里（ARD-R） |
 | 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.5.0 | 2026-12-28 | DSGN-W：也查从 `skills/` 指进别的包的路径 |
