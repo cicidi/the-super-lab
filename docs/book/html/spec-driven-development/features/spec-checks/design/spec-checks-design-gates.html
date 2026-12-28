@@ -277,7 +277,7 @@
 </tr>
 <tr>
 <td><code>plugin-path</code></td>
-<td><code>${CLAUDE_PLUGIN_ROOT}/...</code> 的路径在这个文件所属的插件里不存在</td>
+<td><code>${CLAUDE_PLUGIN_ROOT}/...</code> 的路径在这个文件所属的插件里不存在，或者从 <code>skills/</code> 指进了 <code>import-skills/</code>、<code>personal-skills/</code>：那是别的插件，要写 skill 的名字</td>
 </tr>
 <tr>
 <td><code>repo-path</code></td>
@@ -401,6 +401,11 @@
 <td>0.8.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#DSGN-T">DSGN-T</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-27</td>
+<td><code>plugin-path</code> 也查指进别的插件的路径</td>
 </tr>
 </tbody></table></div>
       </div>
