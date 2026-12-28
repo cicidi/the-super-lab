@@ -42,6 +42,7 @@ SKILL.md 用相对链接指向三份方法文件。`LOGIC.md` 和 `UI.md` 是上
 **DSGN-B 逻辑分支。** 回答"这个逻辑或状态模型对不对"。让状态机走一遍纸上难想清的情况。
 默认做一个网页：只有一个 HTML 文件，双击就能打开，有随便点的按钮，也有一步步带着走的场景。细节写在 `LOGIC.md`（ARD-G）。
 验证过的逻辑要搬进不是 JavaScript 或 TypeScript 的项目时，改做终端程序，用那个项目自己的语言，搬过去不用重写。细节写在 `LOGIC-TERMINAL.md`。用户点名要哪一种，就做哪一种。
+选之前先看项目用什么语言，再去读对应的那一份方法文件；原型开头写明选了哪一种、为什么。
 
 **DSGN-C UI 分支。** 回答"这个应该长什么样"。在同一个路由上生成几种差别很大的 UI 变体。
 用 URL 查询参数和页面底部的浮动切换条来切换变体。细节写在 `UI.md`（ARD-F）。
@@ -115,6 +116,7 @@ flowchart TD
   wrong{"问题是不是<br/>这个东西应该长什么样？"}
   toUi(["转到：UI 原型：选 sub-shape"])
   named{"用户点名要网页版<br/>或终端版了吗？"}
+  look["先看项目用什么语言：<br/>看构建文件和周围的代码，<br/>这时还不读方法文件"]
   lang{"验证过的逻辑，要搬进不是 JavaScript<br/>或 TypeScript 的项目吗？"}
   toTerm(["转到：Logic 原型：终端版"])
   l1["1. 写明问题：用一段话写出状态模型和<br/>要回答的问题，放在网页最上面，<br/>看得见，不只是注释"]
@@ -140,7 +142,8 @@ flowchart TD
   wrong -->|"否"| named
   named -->|"网页版"| l1
   named -->|"终端版"| toTerm
-  named -->|"没有"| lang
+  named -->|"没有"| look
+  look --> lang
   lang -->|"是"| toTerm
   lang -->|"否"| l1
   l1 --> shape
@@ -504,3 +507,4 @@ flowchart TD
 | 0.2.0 | 2026-12-27 | 逻辑原型默认做网页，终端版留给非 JavaScript 的项目：DSGN-B、DSGN-E 和 Flow（ARD-G） |
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.2 | 2026-12-27 | Out of Scope：什么时候不用本 skill 不再抄一遍，改成引用 PRD 的 [REF-RWV](../prd/prototype-prd.md#ref-rwv)（SDD 的 ARD-EF） |
+| 0.3.0 | 2026-12-27 | DSGN-B 和 Flow：先看项目的语言，再选网页版还是终端版。在 Python 项目里真跑一次，agent 先读了 `LOGIC.md`，做成了网页 |
