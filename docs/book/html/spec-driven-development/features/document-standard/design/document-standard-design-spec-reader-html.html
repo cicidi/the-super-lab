@@ -38,7 +38,7 @@
 <ol>
 <li>feature spec 有很多篇、好几层，人很难一次读完。</li>
 <li>如果「好读的 HTML」被写成短摘要，审查和新人上手时就会漏掉 <span class="lvl lvl--must">MUST</span> 规则，这违反了 document-standard 的「L1 永远不删」（<a href="document-standard-design.html#dsgn-i--内容的四个优先级">DSGN-I</a>）。</li>
-<li>早期 spec-pipeline 里的 <a href="../../../../../../../skills/spec-pipeline/SPEC-READER.md"><code>SPEC-READER.md</code></a> 写过「概括并改写」，容易被理解成可以大幅删减。这种理解作废，以本篇的 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 为准。</li>
+<li>早期 spec-pipeline 里的 <code>SPEC-READER.md</code> 写过「概括并改写」，容易被理解成可以大幅删减。这种理解作废，以本篇的 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 为准。</li>
 </ol>
 <h3 id="solution">Solution</h3>
 <p>规定一种叫「spec reader」的 HTML 产物：静态网页，排版好读，内容不丢。它从已提交的 markdown 派生出来，正式版本永远是 markdown。</p>
@@ -159,7 +159,7 @@
 <ul>
 <li>全站用同一套样式：页面布局、编号标签、卡片、提示框（<span class="lvl lvl--nice">NICE</span>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-by">ARD-BY</a>）。</li>
 <li>浏览器直接打开文件即可阅读正文与已提交的 SVG 插图，不需要服务器（<span class="lvl lvl--must">MUST</span>，<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-O">PRD-O</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cb">ARD-CB</a>）；字体与 Mermaid 可联网。</li>
-<li>插图用 diagram-design 画，SVG 与 citing md 同目录，生成时内嵌；全站配色与 diagram-design 默认一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</li>
+<li>插图用 diagram-design 画，SVG 和引用它的 markdown 放在同一个目录，生成网页时内嵌到页面里；全站配色与 diagram-design 默认一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</li>
 <li>允许内嵌 Mermaid 流程图（Mermaid 是一种用文字描述、由浏览器画成图的格式）；没有先例时用文字画的流程图。</li>
 <li>页面里不能有密钥，也不能有 <code>raw/</code> 里给机器用的评测原文；需要的话只放路径（<span class="lvl lvl--must">MUST</span>）。</li>
 <li>不能在运行时读取 <code>.md</code> 文件来显示主要内容；只有调试时可以（<span class="lvl lvl--must">MUST</span>）。</li>
@@ -177,7 +177,7 @@
 </tr>
 <tr>
 <td>spec-review</td>
-<td>检查网页 L1、编号可见；插图事实与正文一致（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）</td>
+<td>检查网页上能看到 L1 内容，也能看到编号；插图里的事实和正文一致（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）</td>
 </tr>
 <tr>
 <td><a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a></td>
@@ -188,7 +188,7 @@
 <td>负责路径和 INDEX，不负责生成网页</td>
 </tr>
 </tbody></table></div>
-<p>spec-pipeline 里的 <a href="../../../../../../../skills/spec-pipeline/SPEC-READER.md"><code>SPEC-READER.md</code></a> 如果还在，只能是指向本篇和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 的链接，避免出现两份规则。</p>
+<p>网页的规则只写在本篇和 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>，别的 skill 只放链接，避免出现两份规则。</p>
 <a id="dsgn-n-f--什么时候重新生成"></a><h5 id="DSGN-N-F"><a id="dsgn-n-f"></a><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a> — 什么时候重新生成</h5>
 <p>来源：reader PRD 的 <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-Q">PRD-Q</a>（给别的项目生成）、<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-R">PRD-R</a>（build 号）。</p>
 <ul>
@@ -472,6 +472,16 @@
 <td>0.1.4</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a>：哪些网页过期了，由 <code>build_sdd_site.py --check</code> 列出（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
+</tr>
+<tr>
+<td>0.1.5</td>
+<td>2026-12-28</td>
+<td>spec-pipeline 的 <code>SPEC-READER.md</code> 已经删掉，改成现在的说法（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
+</tr>
+<tr>
+<td>0.1.6</td>
+<td>2026-12-28</td>
+<td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

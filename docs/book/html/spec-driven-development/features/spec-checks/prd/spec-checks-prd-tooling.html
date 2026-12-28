@@ -35,7 +35,7 @@
 <p>本篇是 <a href="spec-checks-prd.html">PRD 入口</a>的一个分篇。 入口只点了 spec 检查器的名。本篇补上其余那些自动检查 spec 和 skill 的工具的需求。 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹；spec 指一个 feature 的那组 spec 文档。</p>
 <p>这些需求是按代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。 这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 <a href="../design/spec-checks-design.html#open-questions">design 的未决问题</a>里的 <a class="id-ref" href="../design/spec-checks-design.html#QUES-N">QUES-N</a>。</p>
 <h3 id="overview">Overview</h3>
-<p>这个仓库里有 skill，也有规定它们的 spec 文档。有三类自动化守着它们的质量。</p>
+<p>这个仓库里有 skill，也有规定它们的 spec 文档。有三类自动机制守着它们的质量。</p>
 <ul>
 <li><strong>检查</strong>：读 spec 文档、报告违规的脚本，不调用语言模型。</li>
 <li><strong>评测</strong>：用语言模型生成样例 spec，给它们打分，再请模型判断脚本查不了的规则。</li>
@@ -68,7 +68,7 @@
 <h3 id="user-stories">User Stories</h3>
 <ol>
 <li>作为维护者，我想用一条命令知道我的改动能不能过 CI，这样我不用等 push 以后看到红的检查才知道。</li>
-<li>作为写 spec 的人，我想让忘了 tracker 一行或审查记录（提交信息里写审查结果的那一行 <code>Spec-Review:</code>）的提交当场被拦下，并看到能被接受的写法，这样我能在提交建立之前改好。tracker 指记工单和进度的地方。</li>
+<li>作为写 spec 的人，如果我提交时忘了写 tracker 那一行，或者忘了写审查记录（提交信息里写审查结果的那一行 <code>Spec-Review:</code>），我想让这次提交当场被拦下，并看到能被接受的写法，这样我能在提交建立之前改好。tracker 指记工单和进度的地方。</li>
 <li>作为仓库的主人，我想确切知道哪些命令会把我的文件发给模型、发了什么，这样我能决定什么时候运行它们。</li>
 <li>作为改了一个检查模块的贡献者，我想让过期的模型结论在我的 push 到达服务器之前被刷新，这样 CI 不会因为一个和我的改动无关的原因失败。</li>
 </ol>
@@ -88,7 +88,7 @@
 </tr>
 <tr>
 <td><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a></strong></td>
-<td><span class="lvl lvl--must">MUST</span> 清单保持完整、前后一致：扫描到的每条 <span class="lvl lvl--must">MUST</span> 规则都在清单里，扫描范围是 SDD 的 design 入口、document-standard 和 pipeline 两个子 feature 的 design 和分篇；每条由脚本判断的规则写的检查模块都存在；每条规则的出处那一行仍然是它的原文；其中任何一点不成立，闸门失败。<span class="lvl lvl--must">MUST</span> 清单是列出这些规则的那个文件。</td>
+<td><span class="lvl lvl--must">MUST</span> 清单保持完整、前后一致：扫描到的每条 <span class="lvl lvl--must">MUST</span> 规则都在清单里，扫描范围是 SDD 的 design 入口、document-standard 和 pipeline 两个子 feature 的 design 和分篇；由脚本判断的每条规则，它写明的检查模块都存在；每条规则的出处那一行仍然是它的原文；其中任何一点不成立，闸门失败。<span class="lvl lvl--must">MUST</span> 清单是列出这些规则的那个文件。</td>
 </tr>
 <tr>
 <td><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a></strong></td>
@@ -132,7 +132,7 @@
 </tr>
 <tr>
 <td><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a></strong></td>
-<td>判 <span class="lvl lvl--must">MUST</span> 规则有一个严格模式，由本机开关（只在这台机器上生效的设置）<code>judge-strict</code> 控制，默认关闭。打开以后，只有真的有步骤、检查或测试在执行，并且没有文档违反的规则，才算通过。</td>
+<td>判 <span class="lvl lvl--must">MUST</span> 规则有一个严格模式，由本机开关（只在这台机器上生效的设置）<code>judge-strict</code> 控制，默认关闭。打开以后，一条规则要真的有步骤、检查或测试在执行它，并且没有文档违反它，才算通过。</td>
 </tr>
 <tr>
 <td><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a></strong></td>
@@ -212,6 +212,11 @@
 <td>0.4.2</td>
 <td>2026-12-27</td>
 <td>开头去掉按哪个 commit 写的经过；Goals 的两行、Out of Scope 和 Resources Needed 里重复的话改成引用 <a class="id-ref" href="#PRD-D">PRD-D</a>、<a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-K">PRD-K</a> 和 design 的 <a class="id-ref" href="../design/spec-checks-design-scope-and-risks.html#DSGN-X">DSGN-X</a>，哪个工具需要 PyYAML 改为指向 design 各分篇；需求没有改（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.4.3</td>
+<td>2026-12-28</td>
+<td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

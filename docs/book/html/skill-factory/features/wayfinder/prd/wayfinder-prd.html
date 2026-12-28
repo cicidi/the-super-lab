@@ -48,7 +48,7 @@
 <p><strong id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a> 决策工单改叫 brief。</strong> 用户说 ticket 用得混乱：to-tickets 的 ticket 保留，前面的要换名（17:22 第 2 条）。 用户给的候选是 challenge、question、query，也可由 agent 推荐；17:27 回复&quot;2 ok&quot;，最终用 brief（commit 0f3ede7 术语表）。 经过见 <a href="../../to-tickets/decision-history/to-tickets-decision-history.html#ard-e">to-tickets 的 ARD-E</a>。</p>
 <p><strong id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a> 其他术语不改。</strong> 用户说&quot;map 不改， 还是这个名字&quot;&quot;fog of war 也不该&quot;（17:47）。 fog of war（战争迷雾）指地图上看得到方向、但还说不清的那部分问题。 用户下午曾想把术语全换成美剧《绝命毒师》(Breaking Bad)的词（14:25），17:50 改口&quot;不用非要按照break bad 来&quot;。</p>
 <p><strong id="PRD-D"><a id="prd-d"></a><a class="id-ref" href="#PRD-D">PRD-D</a> 定终点就是讨论 PRD，应当是第一个问题。</strong> destination（终点）指这张地图最后要得到的东西，比如一份 spec。 用户认为设计终点&quot;其实就是讨论一个prd 的过程&quot;，它应是一个 challenge，定下来以前没法拆出别的（17:22 第 3 条）。 17:27 回复&quot;3 yes&quot;。当前 SKILL.md 把它写成一个步骤，不是一个 brief，见 design 的 <a class="id-ref" href="../design/wayfinder-design.html#QUES-A">QUES-A</a>。</p>
-<p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 依赖的 skill 都是可替换的接口。</strong> 用户要求&quot;他用的所有的skill 应该是一个接口，我自己要能提供impl 替代&quot;（17:22 第 4 条）。 17:27 补充：安装时就问用户这四个接口；没给替代就用 matt 的 skill；research 用自己的，其他都用 matt 的。</p>
+<p><strong id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a> 依赖的 skill 都是可替换的接口。</strong> 用户要求&quot;他用的所有的skill 应该是一个接口，我自己要能提供impl 替代&quot;（17:22 第 4 条）。 17:27 补充：安装时就问用户这四个接口；没给替代就用 matt 的 skill；research 用自己的，其他都用 matt 的。 2026-12-28 起安装时不再问，换 skill 写在地图的 Notes 里（agent 按建议改的，等用户确认，见 design 的 <a href="../design/wayfinder-design.html">DSGN-F</a> 和 <a class="id-ref" href="../design/wayfinder-design.html#QUES-K">QUES-K</a>）。</p>
 <p><strong id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a> 每次交付前都要审查。</strong> 用户原话：&quot;每次delivery 以前，所有的代码都需要review 以下&quot;（17:27 第 7 条）。 文档用 ai-coworker 的 doc-review，代码用 ai-coworker 的 code review；没有实现时用 Claude 自带的审查（同一条）。 17:52 用户追问&quot;wayfinder 应该有一个doc review 或者code review 你放了吗？&quot;。</p>
 <p><strong id="PRD-G"><a id="prd-g"></a><a class="id-ref" href="#PRD-G">PRD-G</a> spec 也有一个 issue，拆工单前全面审一次文档。</strong> 用户说&quot;spec 本身也得有一个ticket&quot;（17:55）。 同一句还要求 to-tickets 以前&quot;还得有一个 doc-review 的过程&quot;，审查所有文档。 落地细节见 <a href="../../to-spec/decision-history/to-spec-decision-history.html#ard-b">to-spec 的 ARD-B</a>。 现在 spec 是文档；&quot;spec 的 ticket&quot;由 spec-ticket 开的母工单满足；有地图的 feature 不另开母工单，工单直接挂在地图下（design 的 <a href="../design/wayfinder-design.html">DSGN-K</a>），审查关口在 spec-ticket 之前（<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>）。</p>
 <p><strong id="PRD-H"><a id="prd-h"></a><a class="id-ref" href="#PRD-H">PRD-H</a> 文档能直接发布成网站。</strong> 用户问 doc-organize&quot;还得保证 所有文档 mkdoc ready to deploy as github webpage 这个有吗？&quot;（17:57）。 MkDocs 是把一组 markdown 生成静态网站的工具，生成的网站可放在 GitHub Pages 上。</p>
@@ -62,7 +62,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>wayfinder 不做执行。用户问&quot;so wayfinder is just assign the work , but not do the work?&quot;（14:46）；SKILL.md 的 Plan, don&#x27;t do 一节确认这点。 导入 spec 写明不导入 setup-matt-pocock-skills（改用 ai-coworker 的 init）和 triage（wayfinder 用不到）（commit 0f3ede7 第 11 节）。 to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入了，见 to-spec 的 <a href="../../to-spec/prd/to-spec-prd.html">PRD-A</a>、to-tickets 的 <a href="../../to-tickets/prd/to-tickets-prd.html">PRD-A</a>、implement 的 <a href="../../implement/prd/implement-prd.html">PRD-A</a>。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>需要一个 issue tracker 和能操作它的工具；SKILL.md 的接口表默认用 <code>gh</code> 命令行操作 GitHub Issues（<a class="id-ref" href="#PRD-E">PRD-E</a>；design 的 <a href="../design/wayfinder-design.html">DSGN-F</a>）。 人力上，grilling 和 prototype 两类 brief 必须有人在场回答（design 的 <a href="../design/wayfinder-design.html">DSGN-D</a>；SKILL.md 的 Brief Types 一节）。</p>
+<p>需要一个 issue tracker 和能操作它的工具；它由 spec-ticket 的命令操作，支持 GitHub 和本地文件（design 的 <a href="../design/wayfinder-design.html">DSGN-F</a>）。 人力上，grilling 和 prototype 两类 brief 必须有人在场回答（design 的 <a href="../design/wayfinder-design.html">DSGN-D</a>；SKILL.md 的 Brief Types 一节）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -98,6 +98,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#PRD-G">PRD-G</a>、<a class="id-ref" href="#PRD-L">PRD-L</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#PRD-E">PRD-E</a> 注明换 skill 的新办法，要求本身没有变；Resources Needed 改成现在用的工具。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

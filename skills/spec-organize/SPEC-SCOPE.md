@@ -1,25 +1,9 @@
 # Spec Scope, Size, and Context
 
-Path, permission, and evidence: [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-1--path-permission-scope) chapters 1–3. Expression: `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`.
-
 ## What a spec is for
 
-A healthy spec is not a complete description of the code. It is a precise
-description of the behavior, contracts, constraints, and architecture that
-developers and agents must preserve.
-
-Describe:
-
-- What and Why
-- Contract
-- Invariants
-- Constraints
-- Expected behavior
-- Error semantics
-- State transitions
-- External interactions
-
-How much code detail a design holds (the six kinds that are in, what stays out, and the test) is
+A good spec is not a complete description of the code. It describes precisely the behavior, contracts, constraints
+and architecture that developers and agents must keep. What goes in and how much code detail a design holds is
 written once: [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it).
 
 Prefer:
@@ -43,39 +27,31 @@ ExpirationValidator.validate(), which reads PaymentMethod.expiresAt.
 
 ## Size guidelines
 
-| Document | Typical range |
-|---|---|
-| Feature / change spec | at or under the hard cap |
-| Architecture / design spec | at or under the hard cap (design 1000) |
-| A single implementation task | 100-500 lines |
-| Spec context one agent task needs | roughly 5-10k tokens |
+The limit of each type is in [SPEC-STANDARD.md](SPEC-STANDARD.md#size-must). One implementation task usually takes 100 to 500
+lines, and the spec context that one agent task needs is roughly 5,000 to 10,000 tokens.
 
-Every document stays at or under its type's DSGN-B hard cap ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)). `decision-history` is exempt and only splits. Split on boundaries, not on line counts:
+A spec that describes several independent areas, life cycles or behavior models should be split. Split on one of
+these boundaries, not on a line count:
 
-- bounded context
-- domain boundary
-- ownership boundary
-- independent lifecycle
-- independent change frequency
-- agent context requirements
-
-A spec describing several independent domains, lifecycles, or behavior models
-should be split. Do not split mechanically to satisfy a line count.
+- business area (bounded context) or domain
+- owner
+- independent life cycle
+- how often it changes
+- what an agent needs together for one task
 
 ## Loading spec context
 
-An agent should not load the whole documentation hierarchy. Load in this order
-and stop as soon as the task is answerable:
+An agent should not load every document. Load in this order, and stop as soon as the task can be answered:
 
 1. Global rules
-2. The relevant domain spec
-3. The relevant architecture
-4. The relevant contract
-5. The relevant examples and tests
+2. The spec of the area
+3. The architecture
+4. The contract
+5. The examples and tests
 6. The code
 
-If an agent routinely needs most of a spec to answer a narrow question, the spec
-boundary is wrong. Re-cut it rather than raising the context budget.
+When an agent often needs most of a spec to answer a narrow question, the boundary of the spec is wrong. Cut it
+differently instead of loading more.
 
 ## Invariants as data
 
@@ -83,4 +59,4 @@ Write an invariant as a table: the record that exists after a step, or a state t
 
 ## Diagrams for what prose cannot carry
 
-Use a sequence diagram for an interaction, one flow per diagram. State combinations go in a table. Sample records go in a table. A heading that names steps a–b and contains a sequence diagram has b−a+1 messages. The diagram does not add a fact the prose does not state (ARD-BE).
+Use a sequence diagram for an interaction, one flow per diagram. State combinations and sample records go in a table. A heading that names steps a–b and contains a sequence diagram has b−a+1 messages. The diagram does not add a fact the prose does not state (ARD-BE).

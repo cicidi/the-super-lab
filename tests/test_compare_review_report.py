@@ -169,7 +169,12 @@ def test_removed_content_that_the_report_does_not_name_is_named(tmp_path):
     doc.write_text(doc.read_text(encoding="utf-8") + "\nIt MUST stop.\n", encoding="utf-8")
     for args in (["init", "-q"], ["add", "docs/features/demo/prd"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
         subprocess.run(["git", *args], cwd=tmp_path, check=True)
-    assert "the finding `l1_delta` demo-prd.md of the checker is not in the report" in finish(tmp_path, GAP)[1]
+    out = finish(tmp_path, GAP)[1]
+    assert "the finding `l1_delta` demo-prd.md of the checker is not in the report (MUST sentences 1 -> 0" in out
+    named = GAP.replace("## Worth Discussing (3)", "| 3 | `l1_delta` demo-prd.md lost a rule | prd | the checker | put it back |\n\n## Worth Discussing (3)")
+    named = named.replace("2 findings: 0 critical, 1 important", "3 findings: 0 critical, 2 important").replace("add them |\n\n|", "add them |\n|")
+    code, out = finish(tmp_path, named)
+    assert code == 0, out
 
 
 def test_a_file_outside_raw_review_is_refused(tmp_path):

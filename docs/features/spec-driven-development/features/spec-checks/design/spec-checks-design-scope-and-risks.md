@@ -13,7 +13,7 @@ last_verified: 2026-12-25
 它放的是和整个 feature 有关的内容：哪件事归哪个 feature 管、每个工具共同的做法、这些工具自己怎么被测试、缺点和风险。未决问题清单在[设计入口](spec-checks-design.md#open-questions)。
 讲具体工具的三个分篇是[spec 检查](spec-checks-design-rules.md)、[评测](spec-checks-design-evaluation.md)和[闸门](spec-checks-design-gates.md)。
 
-本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的。是推断、不是直接从代码读到的话，句子里会写明「推断」。
+本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的。如果一句话是推断出来的，不是直接从代码读到的，句子里会写明「推断」。
 SDD 指 spec-driven-development 这个 feature，也就是本仓库先写 spec 再开发的那套做法。
 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹。
 
@@ -164,3 +164,4 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 | 0.5.7 | 2026-12-28 | 会写文件的名单补上 `run_semantic_cases.py --keep` |
 | 0.5.8 | 2026-12-28 | DSGN-X 的表：`build_spec_skills.py` 也复制文档标准（SDD 的 ARD-EL） |
 | 0.6.0 | 2026-12-28 | DSGN-X 和会写文件的名单加上 `spec.py`、`sdd_tracker.py`，DSGN-X 加上 `build_sdd_site.py --check`；退出码 2 和「默认作用在当前仓库」的名单补全；Drawbacks 去掉两项：追溯检查和划掉链接的检查现在查每个 feature（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.6.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

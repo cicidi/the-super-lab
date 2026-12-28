@@ -8,7 +8,7 @@ from pathlib import Path
 
 import ww_folder
 from sdd_tracker_docs import parent_body, web_base
-from sdd_tracker_store import checkout, run
+from sdd_tracker_store import NO_FEATURE, checkout, run
 
 HOURS = 24  # a claim ends after that
 
@@ -51,9 +51,11 @@ def waits_for(issue: dict) -> str:
     said = []
     for ref, state in issue["waits"]:
         if state in ("NOT_PLANNED", "DUPLICATE"):
-            number = issue["ref"].lstrip("#")
-            said.append(f"{ref}, which was closed as not planned: change what {issue['ref']} asks and drop the blocker (gh issue edit {number} "
-                        f"--remove-blocked-by {ref.lstrip('#')}; in a local file, its `Blocked by:` line), or rule it out of scope too")
+            # The tracker is seldom the repository of the code, so the command names it.
+            way = (f"gh issue edit {issue['id']} --remove-blocked-by {ref.lstrip('#')} --repo {'/'.join(issue['url'].split('/')[3:5])}"
+                   if issue["ref"].startswith("#") else "the `Blocked by:` line of its file")
+            said.append(f"{ref}, which was closed as not planned: change what {issue['ref']} asks and drop the blocker ({way}), "
+                        "or rule it out of scope too")
         else:
             said.append(f"{ref}, which is open")
     return "waits for " + "; ".join(said) if said else ""
@@ -72,7 +74,7 @@ def active_feature(root: Path) -> tuple[str, str]:
 
 def need_feature(tracker) -> None:
     if not tracker.feature:
-        sys.exit("No feature is active in CLAUDE.local.md. Ask the user which one it is and add --feature <name>.")
+        sys.exit(NO_FEATURE)
 
 
 def _recorded(root: Path, feature: str) -> str:
@@ -83,6 +85,12 @@ def _recorded(root: Path, feature: str) -> str:
         return issue if active == feature else ""
     found = re.search(r"""(?m)^tracker_issue:[ \t]*["']?([^\s"']+)""", file.read_text(encoding="utf-8"))
     return found[1] if found else ""
+
+
+def open_parent(tracker, base: str) -> dict:
+    main = tracker.issue(tracker.create("feature", f"[{tracker.feature}] feature", parent_body(checkout(), tracker.feature, base)))
+    print(f"The parent ticket is new: {main['url']}")
+    return main
 
 
 def main_issue(tracker, create: bool = False) -> dict | None:
@@ -96,7 +104,7 @@ def main_issue(tracker, create: bool = False) -> dict | None:
         if name == "_feature" and not (tracker.dir / "issues/_feature.md").is_file():
             if not create:
                 return None
-            tracker.create("feature", f"[{tracker.feature}] feature", parent_body(root, tracker.feature, ""))
+            open_parent(tracker, "")
         return tracker.issue(name)
     if recorded := _recorded(root, tracker.feature):
         return tracker.issue(recorded)
@@ -108,7 +116,7 @@ def main_issue(tracker, create: bool = False) -> dict | None:
                  "Ask the user which one stays, and close the other.")
     main = next(iter(picked or found[-1:]), None)
     if create:
-        main = main or tracker.issue(tracker.create("feature", f"[{tracker.feature}] feature", parent_body(root, tracker.feature, web_base(root))))
+        main = main or open_parent(tracker, web_base(root))
         record(tracker, main["id"])
     return main
 

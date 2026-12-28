@@ -185,6 +185,17 @@ def test_a_local_handoff_releases_the_files_it_lists(world, run, form):
     assert (world.local / "issues/_feature.md").read_text().count("branch: work @ code — go on") == 1
 
 
+def test_a_local_branch_that_handed_off_is_not_called_active(world, run):
+    """The branches are registered in _feature.md and the handoffs stand in map.md."""
+    world.use_local()
+    world.file("../home/.ww/tracker/demo/issues/_feature.md",
+               "# [demo] feature\n\nbranch: gone @ tree — a\n\nbranch: auto @ tree — b\n\nbranch: here @ tree — c\n")
+    world.file("../home/.ww/tracker/demo/map.md",
+               "# demo\n\n## Handoff — 2026-12-28 — gone @ tree\n- phase: Map\n\n## Handoff — 2026-12-28 — auto @ tree（自动生成）\n- phase: Map\n")
+    active = [line for line in run("resume")[1].splitlines() if "may still be active" in line]
+    assert len(active) == 1 and "here @ tree" in active[0]
+
+
 # ── resume ──────────────────────────────────────────────────────────────────
 
 

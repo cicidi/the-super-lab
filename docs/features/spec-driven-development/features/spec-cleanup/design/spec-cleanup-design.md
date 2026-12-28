@@ -133,7 +133,7 @@ agent 读完一个文本文件，在清单这一行的“内容已读”栏里�
 到期清空也由执行脚本做：人在终端上运行它时，它另外列出到期的项，要人再输入一次到期的项数，输入对了才删，并写进日志。没有人运行，到期的文件就一直留着。
 
 **DSGN-K 定时运行（PRD-I）。** 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（DSGN-J）。
-它挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 `~/.ww/logs/spec-cleanup.log`（QUES-E）。
+扫描脚本挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 `~/.ww/logs/spec-cleanup.log`（QUES-E）。
 放在本机，因为 `raw/` 不进 git，云端看不到。
 
 **DSGN-L 清理优先级的文字（PRD-J）。** `skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure 最前面的一步是清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，做法见同一个文件夹里的 `CLEANUP.md`，不指向本 feature（skill-factory 的 ARD-S：skill 不靠 spec 也完整）。
@@ -220,3 +220,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.4.0 | 2026-12-27 | DSGN-L：skill 的两处文字指向 `CLEANUP.md`，不再指向本 feature；DSGN-M：类别和「什么算被引用」在 `CLEANUP.md` 里也写一遍（skill-factory 的 ARD-S） |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.5.1 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删减：删掉只是重复的 User Stories、Implementation Decisions、Testing Decisions、Risks and Mitigations 四节；Problem Statement、Solution、Out of Scope 和 DSGN-H 改成引用；DSGN-D 去掉脚本内部的做法，DSGN-J 把讲先后顺序的两处合成一处，并写明过期或没查 tracker 的清单整份拒绝（原来只写在 impl-plan 的 IMPL-B），DSGN-L 去掉当时怎么改的说明；删掉的几节里只写过一次的理由移进 DSGN-A、DSGN-J；按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

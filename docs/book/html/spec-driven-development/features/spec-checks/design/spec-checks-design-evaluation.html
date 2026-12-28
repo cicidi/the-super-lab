@@ -100,7 +100,7 @@
 </tr>
 <tr>
 <td>发出什么</td>
-<td>每套一次调用，另加最多 <code>--repairs</code> 次修改调用。每次带着：一段固定的指示、整份 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>、整份 <a href="../../../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a>、<code>gold/v1/requirement.md</code>、<code>gold/v1/context.md</code>，以及每个 <code>--grill</code> 的正文。修改调用还带上一轮的回答和检查发现的问题。</td>
+<td>每套一次调用，另加最多 <code>--repairs</code> 次修改调用。每次带着：一段固定的指示、整份 <a href="../../../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a>、整份 <a href="../../../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a>、五篇文档的模板、<code>gold/v1/requirement.md</code>、<code>gold/v1/context.md</code>，以及每个 <code>--grill</code> 的正文。模板就是 <code>spec.py new</code> 会写出的内容：skill 叫模型运行这个脚本，而这里的模型不能用工具，所以提示词说明不能运行脚本、文件直接写在回答里，并附上模板。修改调用还带上一轮的回答和检查发现的问题。</td>
 </tr>
 <tr>
 <td>没有 CLI 时</td>
@@ -123,7 +123,7 @@
 <td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它。</td>
 </tr>
 </tbody></table></div>
-<p><code>--repairs</code> 的默认值是 2；本机功能开关 <code>gold-eval-repair</code> 关掉时是 0。 功能开关存在 <code>~/.ww/flags.json</code>（还没有搬家的机器上是 <code>~/.coworker/flags.json</code>），由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-df">SDD 的 ARD-DF</a> 规定；这一项默认开着。 带上 spec-write 的正文，再交回模型改，这两件是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-S">PRD-S</a>。每轮查哪些问题，写在 <a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 里。</p>
+<p><code>--repairs</code> 的默认值是 2；本机功能开关 <code>gold-eval-repair</code> 关掉时是 0。 功能开关存在 <code>~/.ww/flags.json</code>（还没有搬家的机器上是 <code>~/.coworker/flags.json</code>），由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-df">SDD 的 ARD-DF</a> 规定；这一项默认开着。 提示里带上 spec-write 的正文，把检查查出的问题交回模型修改，这两件是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-S">PRD-S</a> 要求的。每轮查哪些问题，写在 <a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a> 里。</p>
 <p>这个工具不建 SDD 的 test-plan 说的那条 git 分支 <code>eval/&lt;gold 版本&gt;/&lt;run_id&gt;</code>，手册把这件事留给人做（<a class="id-ref" href="spec-checks-design.html#QUES-I">QUES-I</a>）；SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 那四种有坑的输入由 <a class="id-ref" href="#DSGN-Y">DSGN-Y</a> 的工具跑。</p>
 <a id="dsgn-l--外部参照的检查"></a><h4 id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> — 外部参照的检查</h4>
 <p><a href="../../../../../../../tools/run_gold_ref.py"><code>tools/run_gold_ref.py</code></a> 检查同一台机器上另一个仓库里某份 spec 的一个快照。 SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着那个仓库的位置和两个 commit（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bd">SDD 的 ARD-BD</a>）。清单在 <code>skills/spec-organize/tests/gold/refs/&lt;名字&gt;/manifest.yaml</code>。</p>
@@ -256,7 +256,7 @@
 </tr>
 <tr>
 <td><a href="../../../../../../../tools/test_gold_annotations.py"><code>tools/test_gold_annotations.py</code></a></td>
-<td><code>gold/v1/annotations.yaml</code> 有预期的条目；spec-write、spec-review 和 reader 页面里有 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-U">TST-U</a> 要求的文字。reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页</td>
+<td><code>gold/v1/annotations.yaml</code> 有预期的条目；spec-write（连同它要读的 <code>SPEC-STANDARD.md</code>）、spec-review 和 reader 页面里有 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-U">TST-U</a> 要求的文字。reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页</td>
 </tr>
 </tbody></table></div>
 <p>通过时，每个工具打印以 <code>ok:</code> 开头的一行。条件不成立时，每个工具都以 1 退出，并说出缺的是什么。 第六个工具 <a href="../../../../../../../tools/eval_next_steps.py"><code>tools/eval_next_steps.py</code></a> 先跑上面的 preflight，再给人打印一张清单；它不在闸门里。</p>
@@ -295,7 +295,7 @@
 <tr>
 <td><a href="../../../../../../../skills/spec-review/tests/run_semantic_cases.py"><code>skills/spec-review/tests/run_semantic_cases.py</code></a></td>
 <td>人运行它时</td>
-<td>一个案例的输入（加 <code>--clean</code> 时是范例和它引用的两份资料）、本检出里 spec-review 要读的文件、写出的报告</td>
+<td>一个案例的输入（加 <code>--clean</code> 时是范例、它引用的两份资料、<a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 和 <code>.gitignore</code>）、本检出里 spec-review 要读的文件、写出的报告</td>
 <td>同上</td>
 </tr>
 <tr>
@@ -305,7 +305,7 @@
 <td>拦下 push，告诉用户自己跑判分脚本</td>
 </tr>
 </tbody></table></div>
-<p>表里前四个工具都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 这一个文件启动 <code>claude -p</code>。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 <code>claude -p</code>，并去掉名字以 <code>CLAUDE</code> 开头的环境变量。 这个文件把运行时的全部环境变量原样交给命令行。 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 <code>claude</code> 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。</p>
+<p>表里前四个工具都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 这一个文件启动 <code>claude -p</code>。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 <code>claude -p</code>，并去掉名字以 <code>CLAUDE</code> 开头的环境变量。 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 把运行时的全部环境变量原样交给命令行。 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 <code>claude</code> 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。</p>
 <p>发出去的内容适不适合发，没有工具检查。判分脚本发的内容是固定的，全部来自本仓库。可读性运行发的是用户点名的任何文件。</p>
 <a id="dsgn-y--要靠模型判的三个用例以及审查报告的对比"></a><h4 id="DSGN-Y"><a id="dsgn-y"></a><a class="id-ref" href="#DSGN-Y">DSGN-Y</a> — 要靠模型判的三个用例，以及审查报告的对比</h4>
 <p><a href="../../../../../../../tools/run_judged_cases.py"><code>tools/run_judged_cases.py</code></a> 跑 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 和 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a> 里要靠模型判的部分，实现 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-L">PRD-L</a>。它调用模型，需要 PyYAML，票数规则和判分脚本一样（<a class="id-ref" href="#DSGN-M">DSGN-M</a>）。 <code>f</code> 的每种输入从头写 3 次、判 3 次，怎样算这种输入通过、怎样算四种整套通过，按 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a>；<code>s</code> 和 <code>p</code> 判的是固定的文字，没有重写这一步，只投票。</p>
@@ -334,7 +334,7 @@
 <p><a href="../../../../../../../tools/compare_review_report.py"><code>tools/compare_review_report.py</code></a> 不调用模型。它把一份 spec-review 的报告和 <code>run_spec_checks.py</code> 的输出对比，印出报告漏掉的和报告多出来的，两样都没有时退出码是 0。提醒（<span class="lvl lvl--nice">NICE</span> 规则）两边都不算。这是 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-G">TST-G</a>。</p>
 <p>加 <code>--finish</code> 时，它核对一份刚写完的审查报告：<code>python3 tools/compare_review_report.py --finish docs/features/&lt;f&gt;/raw/review/&lt;报告&gt;.md</code>。 它只用于设计审查的两种报告，也就是开头是 <code># Gap Report</code> 或 <code># Review Report</code> 的；验收报告不用。它自己运行 spec 检查器，再用 <code>check_l1_delta.py</code> 查没提交的改动删掉了哪些内容，然后指出：</p>
 <ul>
-<li>报告漏写的或编造的检查结果；</li>
+<li>报告漏写的（带上检查脚本的说明）或编造的检查结果；</li>
 <li>没有级别或缺格子的行；表格有 Evidence（依据）一栏时，这一栏空着的行；</li>
 <li>和表格的行对不上的个数或结论；</li>
 <li>报告说不存在、其实存在的路径或编号。</li>
@@ -461,6 +461,21 @@
 <td>0.14.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-Y">DSGN-Y</a>：<code>compare_review_report.py</code> 新增 <code>--finish</code>，核对一份写完的设计审查报告，正确时打印 <code>Spec-Review:</code> 一行（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-K">DSGN-K</a>：提示词附上 <code>spec.py new</code> 的模板，并说明不能运行脚本；<code>test_gold_annotations.py</code> 也看 spec-write 要读的标准（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.1</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-Y">DSGN-Y</a>：漏写的检查结果带上检查脚本的说明；<a class="id-ref" href="#DSGN-Q">DSGN-Q</a>：<code>--clean</code> 的名单加上 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 和 <code>.gitignore</code>。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.15.2</td>
+<td>2026-12-28</td>
+<td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

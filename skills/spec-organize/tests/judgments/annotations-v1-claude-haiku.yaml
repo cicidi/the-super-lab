@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 924d10e29f8acf6a
+corpus_sha: 123c7e844e42cc2a
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,20 +11,21 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md and the design/test-plan files
-    use only letter ids (ARD-EM, IMPL-A, TST-AE); old numeric ids appear only as history.
+  evidence: docs/features/spec-driven-development decision-history, test-plan and
+    impl-plan use letter ids (ARD-A, TST-A, IMPL-A); numeric ids appear only as forbidden
+    examples
   confidence: 0.7
 - id: GOOD-B
   verdict: pass
   votes:
   - pass
-  - fail
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md and document-standard-design.md cite
-    PRD-A through PRD-AJ in DSGN/PIPE clauses; deferred PRD-G is exempt.
-  confidence: 0.7
+  - pass
+  evidence: Parent PRD ids PRD-A..PRD-AJ are cited in design clauses (e.g. document-standard-design
+    DSGN-D '来源：PRD-B', pipeline-design PIPE-K 'PRD-K、PRD-Q'); PRD-G is deferred
+  confidence: 0.6
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,21 +34,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/ holds prd/, design/, decision-history/,
-    impl-plan/ and test-plan/, each with a committed .md entry.
-  confidence: 0.9
+  evidence: docs/features/spec-driven-development has prd/, design/, decision-history/,
+    impl-plan/ and test-plan/ each with a committed .md
+  confidence: 0.95
 - id: GOOD-D
-  verdict: disputed
+  verdict: pass
   votes:
-  - pass
   - fail
   - pass
-  - fail
   - pass
-  evidence: Every committed feature document checked (PRDs, designs, test-plans, decision-histories,
-    impl-plan) ends with a Change Log; SPEC-STANDARD.md is an exempt supporting file.
-  confidence: 0.6
-  claude_audit: 'disagree with the fail votes: read by script on 2026-12-28, every committed document with a type: ends with Change Log. Only SPEC-STANDARD.md has none; it is a supporting file, whose changes are logged in document-standard-design.md. That exemption was written down by the agent in this same change (ARD-EL) and the owner has not confirmed it yet.'
+  - pass
+  - pass
+  evidence: document-standard/design/SPEC-STANDARD.md has no Change Log; its last
+    level-2 heading is '## NICE rules'
+  confidence: 0.5
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has a 子问题归属 table; owners are 人决定 and
-    AI 查完人决定, with evidence ARD-CK, ARD-T, ARD-CJ, ARD-BN.
+  evidence: spec-driven-development-design.md has '### 子问题归属' table; owners 人决定/AI
+    查完人决定 with evidence ARD-CK, ARD-BL, ARD-BN
   confidence: 0.9
 - id: GOOD-F
   verdict: pass
@@ -68,7 +68,7 @@ items:
   - pass
   - pass
   evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    shed, 北京旅游, 数学题 and 股票 in their Example Domains sections.
+    shed, 北京旅游, 数学题 and 股票
   confidence: 0.9
 - id: BAD-B
   verdict: pass
@@ -78,8 +78,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Line counts are within caps (test-plan 760/800, impl-plan 893/1000, skill-contracts
-    1196 but mostly excluded Mermaid flowcharts); decision-history is exempt.
+  evidence: Longest capped docs are test-plan 768/800 and impl-plan 894/1000 lines;
+    skill-contracts 1189 total lines is mostly mermaid flowcharts, so counted lines
+    stay under cap
   confidence: 0.6
 - id: BAD-C
   verdict: pass
@@ -90,7 +91,7 @@ items:
   - pass
   - pass
   evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    and states the contract wins on conflict.
+    and states 'the contract wins'
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -100,6 +101,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: decision-history Decision Log ARD rows run newest first, from ARD-EM (2026-12-28)
-    down through the 2026-09-25 entries.
-  confidence: 0.7
+  evidence: decision-history Decision Log ARD rows run newest first (ARD-EM 2026-12-28
+    at top, descending to ARD-A 2026-09-25)
+  confidence: 0.85

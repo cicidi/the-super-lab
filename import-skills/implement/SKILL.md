@@ -46,101 +46,72 @@ installed, fall back to the generic /code-review.
 Commit your work to the current branch.
 
 **A feature before the first edit.** A hook refuses edits in a checkout whose `CLAUDE.local.md`
-names no feature (SDD ARD-DB). It checks every edit, whether or not the work comes from tickets.
-Follow its message: ask the user what the work is, activate the feature, then go on. Never switch
-the check off to get past it.
+names no feature, whether or not the work comes from tickets. Follow its message: ask the user
+what the work is, activate the feature, then go on. Never switch the check off to get past it.
 
 ## Ticket status
 
-When the work comes from tickets made by /spec-ticket, keep the tracker in step
-with the work, one ticket at a time. The next session (often on another branch
-or worktree) reads the tracker to find where to continue, so a ticket that is
-finished but not marked is work someone will start again.
+When the work comes from tickets made by /spec-ticket, keep the tracker in step with the work, one
+ticket at a time. A finished ticket that is not marked is work somebody will start again.
 
-The tracker is the one /spec-ticket step 3 finds: `ww tracker resolve`, or,
-when `ww` is not on PATH, has no `tracker` command, exits non-zero or does not
-print one JSON object, the `tracker:` line: the project's `CLAUDE.local.md` first, then
-`~/.claude/CLAUDE.md` (`local` when neither has one). In SDD it is a private
-repo, `github:<owner>/<tracker repo>`. Every tracker change goes through the
-operations in /spec-ticket's "Claim, handoff, resume" section (SDD ARD-CT).
+Load the /spec-ticket skill first. Its script does each step; the skill gives the path, and says
+what to do when the script refuses or is missing, or when the tracker is Jira.
 
-- **Resume first.** On a new branch, worktree or session, run spec-ticket
-  `resume` for the feature before anything else.
-- **Pick.** Take a ticket whose blockers are all done. Never start a blocked
-  one, and never one another session holds (spec-ticket `claim` stops you).
-- **Claim it before the first edit:** spec-ticket `claim`.
-- **Mark it done** once its tests pass, the review is finished and the work is
-  committed: spec-ticket `done` (it names the commit).
-- **Stopping early, after a PR merges, or the session is ending.** Run spec-ticket `handoff`: the
-  ticket stays claimed and the handoff says what is left, so the next session
-  does not have to work it out.
+1. On a new branch, worktree or session: `resume --goal "<goal>"`, before anything else.
+2. `next` lists the tickets that may be taken. Never start one that is blocked or that another
+   session holds.
+3. `claim <n>` before the first edit.
+4. `done <n>` when the tests pass, the review is finished and the work is committed. Check that the
+   commit it prints is the right one.
+5. `handoff` when you stop early, after a PR merges, or when the session is ending. It says what is
+   left, so the next session does not have to work it out.
 
-spec-ticket's claim, done, handoff and resume cover GitHub, local and Jira. The
-Jira steps were never tested: when one fails, report it and suggest opening an
-issue (spec-ticket ARD-W).
-
-The tracker never writes back into the spec documents. The marks below are
-written by this skill, not by the tracker.
+The tracker never writes back into the spec documents. You write the marks below.
 
 ## The spec is part of the delivery
 
-The test-plan is delivered with the code, like the tests themselves (SDD ARD-CZ).
-When the work changes behavior someone outside can see, a decision, a task or a
-test, update all three in the same PR, with /spec-write:
+Work that only builds what the documents already say needs no edit of the spec, only the marks below.
+For any other change, classify it first. The test-plan is delivered with the code, like the tests themselves.
+`CONTENT-PRIORITY.md` and `AUTHORITY-BY-CONCERN.md` of the `spec-organize` skill say what a behavior
+change is and what only changes the implementation. That skill is in another plugin; load it to find
+its folder.
 
-- **design**: the behavior as it is now.
-- **impl-plan**: the task that does it.
-- **test-plan**: a case for each new or changed behavior, naming the automated
-  test that runs it. A user interface needs a test in a real browser, not one
-  that reads the page's source. Write "by hand" and the steps only for what
-  cannot be automated.
+- **Someone outside can see the change, or it changes a decision, a task or a test:** update all
+  three in the same PR, with /spec-write.
+  - **design**: the behavior as it is now.
+  - **impl-plan**: the task that does it.
+  - **test-plan**: a case for each new or changed behavior, naming the automated test that runs it.
+    A user interface needs a test in a real browser, not one that reads the page's source. Write
+    "by hand" and the steps only for what cannot be automated.
+- **The design states the name you change** (an interface, a method on it, a field, an error code):
+  update the design where it states that name, in the same PR, with /spec-write.
+- **Any other refactoring, rename, internal optimization or framework migration:** no spec edit.
 
-A refactoring, a rename or an internal optimization changes none of them. One
-exception: when the thing renamed or changed is a name the design states (an
-interface, a method on it, a field, an error code), update the design where it
-states that name, in the same PR, with /spec-write.
+When code and spec disagree, do not silently rewrite either one. Report the conflict, show the
+evidence on both sides, and ask.
 
 ## Progress marks
 
-When the feature has an impl-plan under `docs/features/`, keep its marks in step
-with the work. The walter-worker dashboard counts them on each session's row; a task
-without a mark is shown as "without a mark" and does not count as done (SDD
-ARD-CY; the forms are in `SPEC-STANDARD.md`, "impl-plan tasks" and "test-plan
-results"). Marks are the one edit of the spec made without /spec-write.
+When the feature has an impl-plan under `docs/features/`, keep its marks in step with the work. A
+task without a mark does not count as done. Marks are the one edit of the spec made without /spec-write.
 
-- **Before the first edit of a task**, set the status line of its `IMPL-*` to
-  `Status: in progress`.
-- **When its tests pass, the review is finished and the work is committed**, set
-  it to done with the date and that commit or the PR, in this form:
-  `Status: done 2026-12-26 (a1b2c3d)`.
-  A checker rejects a line where the date is missing or stands inside the brackets.
-- **After the final test run**, write the result of each `TST-*` case the run
-  covered, a failure too, with the date: `pass 2026-12-26`, or
-  `fail 2026-12-26: <reason>`. The checker rejects one without it.
-  /auto-tdd has written those it ran itself. Never write
-  a result for a case that was not run. A case whose behavior you changed goes
-  back to `not run` until it is run again; a case that now fails sets
-  its task back to `in progress`.
-- A task or case without the mark gets one when you touch it. Leave the others.
-  In a table without the column, add `Result` as the last one.
-- Use the Edit tool for these edits, not a shell command: the dashboard learns
-  from it which feature the session works on.
-- Commit the finished marks together, after the commit of the work they name.
-  In a repo with the SDD git hooks that commit needs the `Tracker:` line. It
-  needs no `Spec-Review:` line and no question about a review, as long as it
-  changes nothing but marks (SDD ARD-DE).
-- When the ticket and the mark disagree, check the commits and the tests, then
-  correct both.
+Write them with `spec.py mark <file> <id> <state> [text]`, which fills in the date. It is in the same
+folder as the script of /spec-ticket; load that skill to find the folder:
 
-## Skill Dependencies
+- **Before the first edit of a task:** `IMPL-X "in progress"`.
+- **When its tests pass, the review is finished and the work is committed:** `IMPL-X done <commit or PR>`.
+- **After the final test run:** `TST-X pass` or `TST-X fail "<reason>"` for each case the run covered,
+  a failure too. /auto-tdd has written those it ran itself. Never write a result for a case that was not run.
+- **You changed the behavior of a case:** `TST-X "not run"`, until it is run again. A case that now
+  fails sets its task back to `in progress`.
+- A task or case without a mark gets one when you touch it. Leave the others.
 
-Classify the change before touching the spec. `CONTENT-PRIORITY.md` and `AUTHORITY-BY-CONCERN.md`
-of the `spec-organize` skill define the difference between a
-behavior change and an implementation-only change. Refactoring, renaming, internal
-optimization, and framework migration do not require a spec edit; a change to
-externally observable behavior does, and so does a rename or change of a name the
-design states — make that spec edit with /spec-write.
-The-super-lab's own skills are a different plugin from this one, so their files are named by skill and file, not by path: load that skill to find its folder.
+In a checkout whose `CLAUDE.local.md` names no feature, or without the script, use the Edit tool instead,
+because the dashboard learns the feature from it. The forms are `Status: done 2026-12-26 (a1b2c3d)`,
+`pass 2026-12-26` and `fail 2026-12-26: <reason>`; a checker rejects one without the date. In a table
+without the column, add `Result` as the last one.
 
-When code and spec disagree, do not silently rewrite either one. Report the
-conflict, show the evidence on both sides, and ask.
+Commit the finished marks together, after the commit of the work they name. That commit needs the
+`Tracker:` line, which `claim` and `resume` print, but no `Spec-Review:` line and no question about a review, as long as it changes
+nothing but marks. When the ticket and the mark disagree, check the commits and the tests, then
+correct both.

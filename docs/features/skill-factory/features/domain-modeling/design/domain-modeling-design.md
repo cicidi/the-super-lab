@@ -264,7 +264,7 @@ flowchart TD
 
 需求见 [PRD](../prd/domain-modeling-prd.md)，决策见 [decision-history](../decision-history/domain-modeling-decision-history.md)。
 docs/book/imported-skills.md 曾把导入日期写成 2026-07-25，2026-12-25 已照 commit f6255af 改成 2026-08-02。
-本仓库的 spec 标准里，`CONTEXT.md` 不加 frontmatter，归本 skill 管（skills/spec-organize/SKILL.md 的豁免表）。
+本仓库的 spec 标准里，`CONTEXT.md` 不加 frontmatter，归本 skill 管（`skills/spec-organize/SPEC-STANDARD.md`）。
 SDD 的 ARD-C 决定把标准细节放在 skill 目录的其他文件里，引的先例就是本 skill 的两个模板。
 
 ## Alternatives Considered
@@ -322,3 +322,4 @@ ADR 写到哪里要看仓库，规则见 DSGN-H（QUES-A）。
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.2 | 2026-12-27 | Drawbacks：ADR 写到哪里不再抄一遍，改成引用 DSGN-H；Out of Scope 的第一句注明出处 DSGN-A（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | 订正 Further Notes：说法和出处、现在的实现对齐 |
+| 0.3.1 | 2026-12-28 | Further Notes 里 `CONTEXT.md` 那句的出处改成 `SPEC-STANDARD.md`，规则已经搬到那里（SDD 的 ARD-EL） |

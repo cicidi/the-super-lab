@@ -701,7 +701,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 ## IMPL-BO — 文档标准只写一份
 
-**Status:** in progress: 还差合并
+**Status:** done 2026-12-28 (PR #126)
 
 **目标：** 按 [ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)，规则写在 document-standard 的 [SPEC-STANDARD.md](../features/document-standard/design/SPEC-STANDARD.md)，`tools/build_spec_skills.py` 把它复制进 spec-organize，`--check` 比对两份；中文 design 里的条件和取值换成链接；MUST 清单改从这个文件扫描，编号不变。
 
@@ -773,14 +773,14 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 ## IMPL-BU — skill 改用脚本
 
-**Status:** todo
+**Status:** done 2026-12-28 (PR #128)
 
-**目标：** 按 ARD-EM，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 `SKILL.md`。动手前先处理四件事：
+**目标：** 按 ARD-EM，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 `SKILL.md`。做的时候守住四件事：
 
-- wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 `tools/`，它们要先加载 spec-ticket 才拿得到脚本的路径。
-- gold 评测把 spec-write 的全文交给不能用工具的模型，所以先把模板放进评测的提示词，再删 spec-write 里的模板。
-- 有的测试查 skill 里的原句，例如 `test_tst_af_tracker.py` 和 `test_tst_aa_wayfinder.py`，跟着一起改。
-- `spec.py index` 在本仓库第一次运行会改掉很多标题，单独做成一个提交，排在第一次 `spec.py new` 之前。
+- wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 `tools/`，所以它们先加载 spec-ticket，用它给出的命令。
+- gold 评测把 spec-write 的全文交给不能用工具的模型，所以 `spec.py new` 的模板放进评测的提示词。
+- 有的测试查 skill 里的原句，跟着一起改，改完还要证明同一条规则。
+- 流程图跟着新的步骤改，不删也不减。
 
 **Depends on:** IMPL-BQ、IMPL-BR、IMPL-BS、IMPL-BT
 
@@ -790,12 +790,11 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 ## Execution order
 
-先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的八个：
+先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的：
 
 1. IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。
 2. IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。
-3. IMPL-BO，然后 IMPL-BP。
-4. IMPL-BR，然后 IMPL-BT，然后 IMPL-BU。
+3. IMPL-BP：依赖的 IMPL-BO 已完成。
 
 ## Acceptance Criteria
 
@@ -891,3 +890,5 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.12.1 | 2026-12-27 | 按 ARD-EK 删减：任务里做的时候的步骤、改了哪些文件和运行经过删掉，test-plan 和 design 里已经写全的改成引用；任务、状态、依赖和完成标准都留着，其中 IMPL-R、IMPL-AO 的完成标准有一部分改成引用。Execution order 只列还没做完的任务。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.13.0 | 2026-12-28 | 新增 IMPL-BO（文档标准只写一份）和 IMPL-BP（研究类的规则也只写一份）（ARD-EL）；IMPL-C 的目标和完成标准写明第一份标准后来的出处；IMPL-BK、IMPL-BL 的 Blocks 加上 IMPL-BO。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.14.0 | 2026-12-28 | 新增 IMPL-BQ、IMPL-BR、IMPL-BS（脚本）、IMPL-BT（在真的 GitHub 上跑一遍），都已完成；新增 IMPL-BU（skill 改用脚本），还没做（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.0 | 2026-12-28 | IMPL-BU 做完，还差合并；动手前的四件事改成做的时候守住的四件事（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.15.1 | 2026-12-28 | IMPL-BU 完成（PR #128）；执行顺序只留还没做完的任务 |

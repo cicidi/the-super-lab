@@ -54,6 +54,7 @@ fog of war（战争迷雾）指地图上看得到方向、但还说不清的那�
 
 **PRD-E 依赖的 skill 都是可替换的接口。** 用户要求"他用的所有的skill 应该是一个接口，我自己要能提供impl 替代"（17:22 第 4 条）。
 17:27 补充：安装时就问用户这四个接口；没给替代就用 matt 的 skill；research 用自己的，其他都用 matt 的。
+2026-12-28 起安装时不再问，换 skill 写在地图的 Notes 里（agent 按建议改的，等用户确认，见 design 的 [DSGN-F](../design/wayfinder-design.md) 和 QUES-K）。
 
 **PRD-F 每次交付前都要审查。** 用户原话："每次delivery 以前，所有的代码都需要review 以下"（17:27 第 7 条）。
 文档用 ai-coworker 的 doc-review，代码用 ai-coworker 的 code review；没有实现时用 Claude 自带的审查（同一条）。
@@ -98,7 +99,7 @@ to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入�
 
 ## Resources Needed
 
-需要一个 issue tracker 和能操作它的工具；SKILL.md 的接口表默认用 `gh` 命令行操作 GitHub Issues（PRD-E；design 的 [DSGN-F](../design/wayfinder-design.md)）。
+需要一个 issue tracker 和能操作它的工具；它由 spec-ticket 的命令操作，支持 GitHub 和本地文件（design 的 [DSGN-F](../design/wayfinder-design.md)）。
 人力上，grilling 和 prototype 两类 brief 必须有人在场回答（design 的 [DSGN-D](../design/wayfinder-design.md)；SKILL.md 的 Brief Types 一节）。
 
 ## Change Log
@@ -111,3 +112,4 @@ to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Out of Scope 提到的三个 PRD-A 带上链接；Resources Needed 的两句注明出处 design 的 DSGN-F、DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 PRD-G、PRD-L：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-28 | PRD-E 注明换 skill 的新办法，要求本身没有变；Resources Needed 改成现在用的工具。按例外做（ARD-ED；这次改动是用户要求的） |

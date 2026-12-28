@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # spec-publish — 需求
@@ -83,7 +83,7 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 主检出里有没提交的改动，或者它不在默认分支上时，agent 停下并告诉用户（design 的 QUES-I）。
 SDD 的 ARD-DA 也写了"合并后先更新主检出"；"停下并告诉用户"这一句只在 SKILL.md 里，用户有没有单独要求过，属于 UNKNOWN。
 
-**PRD-F 发布前问页面是否要重建。** 在有 `docs/features/` 的仓库里，如果那里的 markdown 比 `docs/book/html/index.html` 新，或者还没有这个页面，agent 先问用户要不要重建（SKILL.md:46-48；差多少才算新，见 design 的 [DSGN-E](../design/spec-publish-design.md)）。
+**PRD-F 发布前问页面是否要重建。** 在有 `docs/features/` 的仓库里，网页和现在的 markdown 对不上，或者还没有网页时，agent 先问用户要不要重建（SKILL.md:46-48；怎样算对不上，见 design 的 [DSGN-E](../design/spec-publish-design.md)）。
 这一步出自 SKILL.md；用户有没有单独要求过，属于 UNKNOWN。
 
 **PRD-G 在 linked worktree 里只重建那里的页面。** 在 linked worktree 里运行本 skill 时，`/specs/` 不参与（SKILL.md:50）。
@@ -142,3 +142,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | 0.1.2 | 2026-12-27 | PRD-G 里 design 的 QUES-G 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 PRD-F、PRD-B：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | PRD-H：链接脚本现在是 `ww.dashboard.link_specs`（walter-worker 的 ARD-P）；dashboard 改叫现在的名字 |
+| 0.3.1 | 2026-12-28 | PRD-F：换成不提文件时间的说法，意思没有变；怎样算过期由 design 的 DSGN-E 规定（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

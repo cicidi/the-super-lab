@@ -70,15 +70,17 @@ implement 的 TDD 一步转调 auto-tdd，所以代码最终由 auto-tdd 写（P
 **DSGN-I 出处。** frontmatter 的 `source_author` 是 mattpocock，`source_url` 指向原仓库的 engineering/implement/SKILL.md（PRD-B）。
 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 
-**DSGN-J 认领和交接。** 做 ticket 前，用 spec-ticket 的 `claim` 认领。测试通过、审查完成、工作已提交之后，用它的 `done` 关闭 ticket（`done` 的评论要写 commit，spec-ticket `SKILL.md` 的 done 一节）。交接用它的 `handoff` 写，什么时候写见 SDD pipeline design 的 [PIPE-H-L](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)（spec-driven-development 的 ARD-CT、ARD-DC）。
+**DSGN-J 认领和交接。** 做 ticket 前，用 spec-ticket 的 `next` 挑一张，用 `claim` 认领。测试通过、审查完成、工作已提交之后，用它的 `done` 关闭 ticket（`done` 默认写下最后一个提交，要核对是不是这项工作的）。交接用它的 `handoff` 写，什么时候写见 SDD pipeline design 的 [PIPE-H-L](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)（spec-driven-development 的 ARD-CT、ARD-DC）。
 两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
+这些操作都是脚本 `tools/sdd_tracker.py` 的命令。本 skill 装在另一个 plugin 里，那里没有 `tools/`，所以先加载 spec-ticket，由它给出脚本的路径，也由它说明脚本拒绝或不能运行时怎么办。
 
-**DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
-SKILL.md 里给出了任务做完时状态行和测试结果的原样写法，因为缺日期或者把日期写进括号里，检查脚本 `marks.py` 都会报错。这两种标记也可以由命令 `tools/spec.py mark` 写（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)），日期自动填；到 2026-12-28 本 skill 还没有调用它。
+**DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。只做文档里已经写好的事，就不改 spec，只写标记。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
+两种标记用命令 `spec.py mark` 写（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)），日期由它填；它和 spec-ticket 的脚本在同一个文件夹。
+有一种情况仍用 Edit 工具改：检出的 `CLAUDE.local.md` 没有写 feature，或者脚本不在。前一种是因为 dashboard 要从 Edit 调用知道会话在做哪个 feature。SKILL.md 给出用 Edit 时的原样写法，因为缺日期或者把日期写进括号里，检查脚本 `marks.py` 都会报错。
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/implement/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 2026-12-28 的 `import-skills/implement/SKILL.md` 画成。「脚本」指 spec-ticket 的 `tools/sdd_tracker.py`，它里面的步骤画在 spec-ticket design 的 [Flow](../../spec-ticket/design/spec-ticket-design.md#flow) 里。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -95,18 +97,21 @@ flowchart TD
   tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
   feature{"有 hook 因为 CLAUDE.local.md 没有写 feature<br/>而拒绝编辑吗（有没有工单都会查）？"}
   askWork[/"按它的提示做：<br/>问用户这是什么工作"/]
-  activate["激活这个 feature，然后继续；<br/>绝不关掉这项检查"]
+  activate["用 ww feature activate 激活这个 feature，然后继续；<br/>绝不关掉这项检查"]
   fresh{"这是新的分支、<br/>worktree 或会话吗？"}
-  resume[["先对这个 feature 运行<br/>spec-ticket resume，再做别的"]]
-  pick["Pick：选一张工单"]
-  blocked{"挡住它的工单都做完了吗？"}
-  never["绝不开始一张被挡住的工单"]
-  trk{"用的是哪个 tracker？"}
-  claim[["第一次编辑之前先认领：<br/>spec-ticket claim"]]
-  held{"claim 因为另一个会话<br/>占着这张工单而拦住你吗？"}
-  jira[["运行 spec-ticket claim<br/>（Jira 上没有测过）"]]
+  load[["加载 spec-ticket，<br/>用它给出的脚本"]]
+  resume[["先对这个 feature 运行脚本 resume，<br/>带上 --goal，再做别的"]]
+  given{"用户已经说了是哪一张吗？"}
+  pick[["脚本 next FEATURE：<br/>取能做的第一张"]]
+  any{"有能做的吗？"}
+  halt(["停止：把其余的在等什么告诉用户"])
+  claim[["第一次编辑之前先认领：<br/>脚本 claim N"]]
+  held{"它拒绝了吗：已关闭、被挡住，<br/>或者另一个会话占着？"}
+  tell["报告原因，不做这一张"]
+  named{"是用户点名要这一张吗？"}
+  wait(["停止：等用户决定"])
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
-  mark["一个任务第一次编辑之前：用 Edit 工具<br/>把它的 IMPL 条目的状态行改成<br/>Status: in progress"]
+  mark[["一个任务第一次编辑之前：<br/>spec.py mark FILE IMPL-X，<br/>状态是 in progress"]]
   toBuild(["转到：构建、审查和提交"])
   start --> ref
   ref -->|"是"| which
@@ -120,20 +125,22 @@ flowchart TD
   askWork --> activate
   activate --> tickets
   tickets -->|"否"| plan
-  tickets -->|"是"| fresh
+  tickets -->|"是"| load
+  load --> fresh
   fresh -->|"是"| resume
-  fresh -->|"否"| pick
-  resume --> pick
-  pick --> blocked
-  blocked -->|"否"| never
-  blocked -->|"是"| trk
-  never --> pick
-  trk -->|"GitHub 或 local"| claim
-  trk -->|"Jira"| jira
+  fresh -->|"否"| given
+  resume --> given
+  given -->|"是"| claim
+  given -->|"否"| pick
+  pick --> any
+  any -->|"没有"| halt
+  any -->|"有"| claim
   claim --> held
-  held -->|"是"| pick
+  held -->|"是"| tell
+  tell --> named
+  named -->|"是"| wait
+  named -->|"否"| pick
   held -->|"否"| plan
-  jira --> plan
   plan -->|"是"| mark
   plan -->|"否"| toBuild
   mark --> toBuild
@@ -171,21 +178,21 @@ flowchart TD
 flowchart TD
   start(["开始：收尾（测试通过，<br/>审查完成，工作已经提交）"])
   plan{"这个 feature 在 docs/features 下<br/>有 impl-plan 吗？"}
-  setDone["把这个 IMPL 任务改成 Status: done，<br/>写上日期和那个 commit 或 PR"]
-  results["最后一次测试运行之后：写下这次运行<br/>覆盖的每个 TST 用例的结果，失败也写；<br/>没有运行的用例绝不写结果<br/>（auto-tdd 自己跑过的，它已经写了）"]
+  setDone[["spec.py mark FILE IMPL-X done，<br/>写上那个 commit 或 PR；日期由它填"]]
+  results[["最后一次测试运行之后：spec.py mark，写下<br/>这次运行覆盖的每个 TST 用例的结果，失败也写；<br/>没有运行的用例绝不写结果<br/>（auto-tdd 自己跑过的，它已经写了）"]]
   changed{"有没有哪个用例，你改了它的行为，<br/>但它还没有重新运行？"}
   notRun["把它改回 not run，<br/>直到它重新运行"]
   fails{"有用例现在失败了吗？"}
   back["把它的任务改回 in progress"]
   column{"表格里没有<br/>Result 这一列吗？"}
-  addCol["加上 Result，放在最后一列"]
+  addCol["加上 Result，放在最后一列；<br/>脚本会加，用 Edit 时自己加"]
   commitMarks["把写好的标记一起提交，放在<br/>它们所指的那次工作提交之后"]
   hooks{"这是一个装了 SDD git hook 的仓库吗？"}
   line["这次提交要有 Tracker 行；只要它<br/>只改了标记，就不需要 Spec-Review 行，<br/>也不用问要不要审查"]
   tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
-  trk{"用的是哪个 tracker？"}
-  done[["标记为完成：spec-ticket done<br/>（它会写上是哪个 commit）"]]
-  jira[["运行 spec-ticket done<br/>（Jira 上没有测过）"]]
+  done[["标记为完成：脚本 done N"]]
+  right{"它打印的提交是这项工作的吗？"}
+  sha[["done N --commit SHA：<br/>指定正确的提交"]]
   finish(["结束"])
   start --> plan
   plan -->|"否"| tickets
@@ -206,11 +213,11 @@ flowchart TD
   hooks -->|"否"| tickets
   line --> tickets
   tickets -->|"否"| finish
-  tickets -->|"是"| trk
-  trk -->|"GitHub 或 local"| done
-  trk -->|"Jira"| jira
-  done --> finish
-  jira --> finish
+  tickets -->|"是"| done
+  done --> right
+  right -->|"是"| finish
+  right -->|"否"| sha
+  sha --> finish
 ```
 
 ### 用的是哪个 tracker
@@ -219,20 +226,16 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：找出 tracker"])
-  res{"按 spec-ticket 第 3 步运行 ww tracker resolve：<br/>它以 0 退出，并输出一个 JSON 对象吗？"}
-  useRes(["结束：用它找到的 tracker"])
-  local{"项目的 CLAUDE.local.md 里<br/>有 tracker 这一行吗？"}
-  global{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
-  useLocal(["结束：用这一行"])
-  useGlobal(["结束：用这一行"])
-  none(["结束：tracker 是 local"])
-  start --> res
-  res -->|"是"| useRes
-  res -->|"否：ww 不在 PATH 上、没有 tracker 命令、<br/>退出码不是 0，或者没输出一个 JSON 对象"| local
-  local -->|"是"| useLocal
-  local -->|"否"| global
-  global -->|"是"| useGlobal
-  global -->|"否"| none
+  load[["加载 spec-ticket，运行它的脚本；<br/>脚本自己找出 tracker"]]
+  what{"结果是什么？"}
+  use(["结束：用它找到的 GitHub 仓库或本地文件"])
+  jira(["结束：tracker 是 Jira，照 spec-ticket 的<br/>JIRA.md 手工做（没有在真的 Jira 上测过）；<br/>某一步失败就报告，建议开一张 issue"])
+  no(["结束：脚本不在或不能运行，告诉用户，<br/>不在 tracker 上手工写"])
+  start --> load
+  load --> what
+  what -->|"GitHub 或 local"| use
+  what -->|"Jira"| jira
+  what -->|"不能运行"| no
 ```
 
 ### 提前停下、PR 合并之后，或会话快结束时
@@ -241,15 +244,14 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：提前停下、有 PR 合并了，<br/>或会话快结束"])
-  trk{"用的是哪个 tracker？"}
-  handoff[["运行 spec-ticket handoff：工单保持<br/>认领状态，交接里写明还剩什么"]]
-  jira[["运行 spec-ticket handoff<br/>（Jira 上没有测过）"]]
-  done(["结束"])
-  start --> trk
-  trk -->|"GitHub 或 local"| handoff
-  trk -->|"Jira"| jira
-  handoff --> done
-  jira --> done
+  form[["脚本 handoff --start：<br/>打印交接表"]]
+  fill["填好表里剩下的几项：还剩什么、下一步、坑；<br/>没做完的工单写在「已认领没做完」里"]
+  send[["脚本 handoff --file FILE：检查、发出，<br/>放开列出的认领"]]
+  done(["结束：工单还开着，<br/>下一个会话可以接手"])
+  start --> form
+  form --> fill
+  fill --> send
+  send --> done
 ```
 
 ### The spec is part of the delivery：spec 是交付的一部分
@@ -259,6 +261,8 @@ flowchart TD
 flowchart TD
   start(["开始：动 spec 之前"])
   classify["给这次改动分类：spec-organize 这个 skill 的<br/>CONTENT-PRIORITY.md 和 AUTHORITY-BY-CONCERN.md<br/>规定了行为改动和只改实现的区别；<br/>加载那个 skill 来找到它的文件夹"]
+  already{"这项工作只是做出文档里<br/>已经写好的事吗？"}
+  marks(["结束：不改 spec，只写标记"])
   outside{"这项工作改了外面的人能看到的行为、<br/>一个决策、一个任务<br/>或一个测试吗？"}
   named{"改的是 design 里写了的名字吗：<br/>接口、接口上的方法、字段、错误码？"}
   rename[["在同一个 PR 里用 spec-write<br/>改 design 里写它的地方"]]
@@ -272,7 +276,9 @@ flowchart TD
   auto{"这个用例能自动化吗？"}
   byHand["写上 by hand 和操作步骤"]
   done(["结束：spec 和代码一起交付"])
-  start --> classify
+  start --> already
+  already -->|"是"| marks
+  already -->|"否"| classify
   classify --> outside
   outside -->|"否"| named
   named -->|"否"| none
@@ -298,7 +304,7 @@ flowchart TD
 flowchart TD
   start(["开始：impl-plan 的一个任务或 test-plan<br/>的一个用例没有标记"])
   touch{"你动到它了吗？"}
-  give(["结束：给它加上标记"])
+  give(["结束：给它加上标记<br/>（spec.py mark）"])
   leave(["结束：不管它"])
   start --> touch
   touch -->|"是"| give
@@ -337,7 +343,7 @@ flowchart TD
 
 ## Testing Decisions
 
-本 skill 没有评测集。自动测试只有一个，查的是文字：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的五句话（见分篇 ticket 状态的 [DSGN-J-C](implement-design-ticket-status.md#dsgn-j-c--哪些规则有程序把关)）。
+本 skill 没有评测集。自动测试只有一个，查的是文字：SDD 的 TST-AF 检查 SKILL.md 里写着 tracker 和交接的几条规则（见分篇 ticket 状态的 [DSGN-J-C](implement-design-ticket-status.md#dsgn-j-c--哪些规则有程序把关)）。
 `import-skills/implement/` 下只有 SKILL.md 和 LICENSE 两个文件。
 是否好用，目前只能在真实项目里跑一次再人工判断；没找到实际调用过它的会话记录。
 
@@ -421,3 +427,5 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.6.0 | 2026-12-27 | SKILL.md 不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
 | 0.7.0 | 2026-12-27 | Flow：找 tracker 改用 `ww tracker resolve`（walter-worker 的 ARD-Q） |
 | 0.8.0 | 2026-12-28 | DSGN-K：指出两种标记现在有命令可写。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.9.0 | 2026-12-28 | `SKILL.md` 改用脚本（SDD 的 ARD-EM）：DSGN-J 用 spec-ticket 的命令，DSGN-K 用 `spec.py mark`；Flow 里挑工单、认领、收尾、找 tracker、交接几张图照改。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.10.0 | 2026-12-28 | 试用后修改 DSGN-K 和 Flow：只做文档已写好的事时不改 spec，只写标记。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -134,7 +134,7 @@
 <td>wayfinder 交给 research 的访谈方法和 domain-modeling</td>
 <td>先问「这张地图的终点是什么」，再广度优先地问第二轮，找出还没定的决策。wayfinder 调用时点名访谈方法，深度是「直到双方一致」</td>
 <td>回答留在对话里。domain-modeling 把定下来的术语当场写进 <code>CONTEXT.md</code></td>
-<td>wayfinder 的 SKILL.md 的 Chart the map 第 1、2 步和 Pluggable Skill Interfaces 一节；<a href="../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> 的 Step 1；<a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a> 的 Until you agree 和 Optional: domain modeling 两节</td>
+<td>wayfinder 的 SKILL.md 的 Chart the map 第 1、2 步和 Brief Types 一节；<a href="../../../../../skills/research/SKILL.md"><code>skills/research/SKILL.md</code></a> 的 Step 1；<a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a> 的 Until you agree 和 Optional: domain modeling 两节</td>
 </tr>
 <tr>
 <td>3</td>
@@ -162,7 +162,7 @@
 <td>wayfinder 交给审查</td>
 <td>task 类 brief 产出的文件。<code>docs/features/</code> 下的 spec 文档交给 spec-review，代码交给 matt-code-review；别的 markdown 文件，以及这两个 skill 用不了的时候，用 Claude 默认的审查</td>
 <td>审查通过以后，这个 brief 才能关闭</td>
-<td>wayfinder 的 SKILL.md 的 Work through the map 第 4a 步</td>
+<td>wayfinder 的 SKILL.md 的 Work through the map 第 4 步里 Delivery Review Gate 一段</td>
 </tr>
 <tr>
 <td>7</td>
@@ -176,7 +176,7 @@
 <td>wayfinder 交给 spec-ingest</td>
 <td>全部 brief 的结论。条件是每个 brief 都已经解决，或者划到了范围外</td>
 <td>本篇的链到这里结束，后面接 <a href="skill-factory-design-chain-delivery.html">从 spec 到代码的 skill 链</a></td>
-<td>wayfinder 的 SKILL.md 的 Spec Creation &amp; Spec-Review Checkpoint 一节</td>
+<td>wayfinder 的 SKILL.md 的 From the map to the build 一节</td>
 </tr>
 </tbody></table></div>
 <p>第 2 步里，domain-modeling 只在三个条件都成立时才提议写 ADR（架构决策记录），写的位置是 <code>docs/adr/</code>（<a href="../../../../../import-skills/domain-modeling/SKILL.md"><code>import-skills/domain-modeling/SKILL.md</code></a> 的 Offer ADRs sparingly 一节）。SDD 把决策放在 feature 的 decision-history 里，两处不一致。这件事已经记在 <a href="../features/domain-modeling/design/domain-modeling-design.html#open-questions">domain-modeling design 的 QUES-A</a>，本篇不另记。现在在 SDD 仓库里，domain-modeling 不写 <code>docs/adr/</code>，而是把决定交给 spec-write 写进 decision-history（domain-modeling 的 <a class="id-ref" href="../features/domain-modeling/design/domain-modeling-design.html#QUES-A">QUES-A</a>）。 第 4 步的文件在被 git 忽略的目录里，别的工作目录（worktree，同一个仓库的另一份检出）看不到它，所以结论必须写进 brief 的评论（wayfinder design 的 <a class="id-ref" href="../features/wayfinder/design/wayfinder-design.html#DSGN-G">DSGN-G</a>）。 第 6 步的 matt-code-review 的源文件不在本仓库（skill catalog 的 <a class="id-ref" href="skill-factory-design-skill-catalog.html#DSGN-AH">DSGN-AH</a>）。</p>
@@ -280,20 +280,20 @@
 <td>提交 spec 文档之前要不要先跑 spec-review</td>
 <td>人</td>
 <td>wayfinder 先问，回答写进提交说明的 <code>Spec-Review:</code> 一行。只改任务状态和测试结果的提交不用问</td>
-<td>wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条</td>
+<td>wayfinder 的 SKILL.md 的 SDD progress record 一节里 Before a commit or push of spec docs 一段</td>
 </tr>
 </tbody></table></div>
 <p>其余的事都由 agent 自己做：建 issue 和连接它们，启动 research 的子 agent，用户没有点名时挑下一个 brief（wayfinder 的 SKILL.md 的 Work through the map 第 2 步）。</p>
 <a id="dsgn-bn--sdd-仓库里多出来的规则"></a><h4 id="DSGN-BN"><a id="dsgn-bn"></a><a class="id-ref" href="#DSGN-BN">DSGN-BN</a> — SDD 仓库里多出来的规则</h4>
 <p>SDD 仓库指有 <code>docs/features/spec-driven-development/</code> 这个目录的仓库。在这样的仓库里，wayfinder 还要遵守下面几条。 这些规则以 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">pipeline design 的 tracker 分篇</a> 为准，这里只写它们怎么改变这条链上的交接。</p>
 <ul>
-<li>要知道 tracker 是哪一个，先运行 walter-worker 的命令 <code>ww tracker resolve</code>，它输出一个 JSON 对象。这条命令用不了时到哪里找，见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>。SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用。</li>
-<li>wayfinder 建的每个地图和 brief 都带 <code>feature:&lt;f&gt;</code> 标签和本机的 host 标签 <code>host:&lt;机器名&gt;</code>，查询时也按这两个标签过滤，怎么过滤见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>。所以每台机器各有自己的地图。</li>
+<li>在 tracker 上做的固定步骤都由 spec-ticket 的脚本 <code>sdd_tracker.py</code> 做，wayfinder 先加载 spec-ticket，用它给出的命令。用哪个 tracker 也由脚本找，按什么顺序找见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>。SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用。</li>
+<li>每个地图和 brief 都由脚本加上 <code>feature:&lt;f&gt;</code> 标签和本机的 host 标签 <code>host:&lt;机器名&gt;</code>，查询时也按这两个标签过滤，怎么过滤见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>。所以每台机器各有自己的地图。</li>
 <li>只有工作里还有待定的决策时才建地图；事情清楚的小改动怎么办、feature 已经有母工单（标题为 <code>[&lt;f&gt;] feature</code> 的总工单）时怎么办，见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图">PIPE-H-C</a>。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）。</li>
 <li>认领一个 brief 用 spec-ticket 的 <code>claim</code> 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 <code>handoff</code> 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 <code>resume</code>。spec-ticket 在<a href="skill-factory-design-chain-delivery.html">后一半的链</a>上。</li>
 <li>离线和测试时用本地 tracker（分篇的 PIPE-H-A）：地图是 <code>map.md</code>，每个 brief 一个文件，放在仓库外的 <code>~/.ww/tracker/&lt;f&gt;/</code> 下，不再放在仓库的 <code>.scratch/</code> 里，也不提交。</li>
 </ul>
-<p>出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 <code>49686d9</code>（2026-12-16），第 3、4 条来自提交 <code>4d23576</code>（2026-12-07）和 <code>024e8b6</code>（2026-12-14）。对应的决定是 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a> 和 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dc">ARD-DC</a>。提交 <code>49686d9</code> 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 末尾的「后来的修改」里。 这些规则有静态测试：<a href="../../../../../skills/spec-organize/tests/test_tst_aa_wayfinder.py"><code>skills/spec-organize/tests/test_tst_aa_wayfinder.py</code></a> 和 <a href="../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a> 检查 wayfinder、spec-ticket、implement 三个 <code>SKILL.md</code> 里写着这些话。2026-12-25 在提交 <code>660a6b1</code> 上运行，前者 6 个、后者 4 个测试全部通过。</p>
+<p>出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 <code>49686d9</code>（2026-12-16），第 3、4 条来自提交 <code>4d23576</code>（2026-12-07）和 <code>024e8b6</code>（2026-12-14）。对应的决定是 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a> 和 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dc">ARD-DC</a>。提交 <code>49686d9</code> 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 末尾的「后来的修改」里。 这些规则有静态测试：<a href="../../../../../skills/spec-organize/tests/test_tst_aa_wayfinder.py"><code>skills/spec-organize/tests/test_tst_aa_wayfinder.py</code></a> 和 <a href="../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a> 检查 wayfinder、spec-ticket、implement 三个 <code>SKILL.md</code> 里写着要判断的话，<a href="../../../../../tests/test_skill_commands.py"><code>tests/test_skill_commands.py</code></a> 检查它们点名的命令；结果见 SDD test-plan 的 <a class="id-ref" href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a>、<a class="id-ref" href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a> 和 <a class="id-ref" href="../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BU">TST-BU</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -364,6 +364,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-28</td>
+<td>wayfinder 改用 spec-ticket 的脚本：<a class="id-ref" href="#DSGN-BK">DSGN-BK</a>、<a class="id-ref" href="#DSGN-BM">DSGN-BM</a> 的出处改成现在的小节，<a class="id-ref" href="#DSGN-BN">DSGN-BN</a> 写明标签和找 tracker 由脚本做（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

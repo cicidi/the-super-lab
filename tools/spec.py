@@ -113,7 +113,8 @@ def feature_or_refuse(name: str) -> Path:
     clashes = [f" The name is close to `{slug}`: {why}." for slug, _ in _feature_slugs(FEATURES) if (why := _collision_reason(name, slug))]
     return find_feature(name) or refuse(
         f"docs/features has no feature `{name}`.{''.join(clashes)} When it is a new one, let the user confirm its name and place, "
-        f"then run `ww feature create {name}`, or for a sub-feature make docs/features/<parent>/features/{name}/, and run this again.")
+        f"then run `ww feature create {name}`. Without walter-worker, or when it knows the name already, `mkdir -p docs/features/{name}` "
+        f"makes the folder; for a sub-feature it is docs/features/<parent>/features/{name}. Then run this again.")
 
 
 # Lines and tables. A line is found in the text without its code blocks and changed in the text itself.
@@ -651,7 +652,7 @@ QUICK = f"""# Gap Report — {{topic}}
 ## Worth Discussing (3)
 {_LEVEL}
 ## Skipped (1-2)
-{{N}} minor items skipped — see appendix.
+{{N}} minor items skipped.
 """
 FULL = """# Review Report — {topic}
 
@@ -663,15 +664,15 @@ FULL = """# Review Report — {topic}
 - Verdict: APPROVED / NEEDS REVISION / BLOCKED
 
 ## Accepted Findings
-| # | Level | Section | Finding | Fix |
-|---|-------|---------|---------|-----|
+| # | Level | Section | Finding | Evidence | Fix |
+|---|-------|---------|---------|----------|-----|
 
 ## Deferred
 | # | Issue | Why deferred |
 |---|-------|-------------|
 
 ## Skipped (1-2)
-{N} minor items — see appendix for full list.
+{N} minor items skipped.
 """
 
 

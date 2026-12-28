@@ -127,9 +127,10 @@ under `docs/features/`, skip this section. When it has one:
 
 - **Plan:** each behavior you are about to test has a `TST-*` case that names its
   test. Add the missing cases with /spec-write.
-- **After the final run:** write the result and the date into each case you ran:
-  `pass <date>`, or `fail <date>: <reason>`
-  (SDD ARD-CY; the form is in `SPEC-STANDARD.md`, "test-plan results"). A case
+- **After the final run:** write the result of each case you ran, with
+  `python3 "${CLAUDE_PLUGIN_ROOT}/tools/spec.py" mark <test-plan file> TST-X pass`,
+  or `fail "<reason>"`; it adds the date. Without the script, write `pass <date>` or
+  `fail <date>: <reason>` by hand (SDD ARD-CY). A case
   passes when all its tests pass. Do not write the planned RED, and never write
   a result for a case that was not run. Commit the results together at the end,
   not with each green step.

@@ -64,7 +64,7 @@ PIPE-A-D 由 spec-write 执行：用户说要审查，就由它调用 spec-revie
 ### PIPE-D — Map（摸底）
 
 1. 访谈用户（评测时用 context 包代替用户），由 AI 整理出已知和未知。
-2. AI 判断下一步，没有固定要产出的文件：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。
+2. AI 判断下一步：是否建议拆出新 feature、哪些结论以后要记成决定、是否只在草稿里留个线索，还是先不拆，直接进入 Converge。这一步没有固定要产出的文件。要记的决定先列在地图 issue 里，第 5 步建好目录后再写进 decision-history。
 3. 给出 Map 的结论回顾：判断的要点、建议的拆法、还没定的事项。
 4. 可选：调用一个可替换的访谈辅助工具（例如 research 的访谈方法），但它不能代替访谈。
 5. 人确认拆法和名字之后（PRD-U），才用 walter-worker 的 feature create 命令建 `docs/features/<f>/` 目录；要不要放进 parent 的 `features/` 下面，见 parent design 的「目录结构」一节。没有人确认，也不能移动已提交的文档（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
@@ -94,6 +94,7 @@ PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution
 | Map | 摸底、辅助拆分 | 可替换的访谈辅助工具（例如 research 的访谈方法） | 可选 |
 | Converge | 写或改文档 | spec-write | 有改动时必须 |
 | Converge | 检查路径和格式 | `run_spec_checks.py` 或 spec-organize 的 Lint | 新建、移动、合并文档后必须 |
+| Converge 结束 | 看能不能进入 Downstream | `run_spec_checks.py --ready`，再由 AI 看 design 写得够不够（PIPE-E） | 必须 |
 | 任何阶段 | 提交前 | spec-review | spec-write 询问，用户同意就由它调用；结果写进提交说明（PIPE-A-D） |
 | Downstream | 写 test-plan 和 impl-plan | spec-write，加上路径和格式检查 | 必须 |
 
@@ -113,7 +114,7 @@ feature 名字定下前后，地图 issue 里各记什么、标签怎么写，�
 - 读上游文档，不悄悄改；有分歧就报告并问人（document-standard 的 DSGN-G）。
 - 多人的决定冲突时以哪条为准，见 parent PRD 的 [PRD-F](../../../prd/spec-driven-development-prd.md)。
 - 决定变了，要点名哪些下游文档需要复查：PRD、design、impl-plan、test-plan。哪些改动要在同一个 PR 里连后三篇一起改，见 parent PRD 的 [PRD-R](../../../prd/spec-driven-development-prd.md)（ARD-CZ）。
-- parent 和 sub-feature 的齐备要求见 parent design 的 [DSGN-E](../../../design/spec-driven-development-design.md#dsgn-e)。这件事由 spec-review 检查，本篇只转交，不重复规则。
+- parent 和 sub-feature 的齐备要求见 parent design 的 [DSGN-E](../../../design/spec-driven-development-design.md#dsgn-e)。这件事由 spec-review 检查。
 
 ### PIPE-J — 本篇管什么、不管什么
 
@@ -153,18 +154,20 @@ feature 名字定下前后，地图 issue 里各记什么、标签怎么写，�
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/spec-pipeline/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出写 spec 的四个阶段从开始到结束的每一步和每一个分支。`skills/spec-pipeline/SKILL.md` 只剩一页指路，自己没有步骤；图里的步骤由 wayfinder、spec-write 和 spec-ticket 执行，每张图上面写明是谁。这几个 skill 内部怎么走，看它们各自 design 的 Flow。要改流程，先改本节的图，再改执行那一步的 skill。
 
-图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。Step 0 到 Step 6 是本节自己的编号。F 是 feature 的名字。图里的脚本都在 plugin 的 `tools/` 下。
 
 ### 分流
+
+由 wayfinder 执行；用户从 spec-write 开始时，由它的第 0、1 步执行。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：这个 skill 被调用"])
-  z1["Step 0，1. 在 tracker 里找到这个 feature 的<br/>map issue（标签 wayfinder:map 和 feature:F）<br/>或母工单；slug 还没有时，<br/>F 用暂定名"]
-  z2[["Step 0，2. 运行 spec-ticket resume：<br/>先读最新的 Handoff 评论，再做别的事"]]
+  start(["开始：做 spec 的一次会话"])
+  z1["Step 0，1. 弄清是哪个 feature：CLAUDE.local.md<br/>里写着的那个；slug 还没有时，<br/>用 --feature 给出暂定名"]
+  z2[["Step 0，2. sdd_tracker.py resume（spec-ticket）：<br/>找到 map issue 或母工单，打印最新的交接；<br/>读完它再做别的事"]]
   z3{"Step 0，3. 推断阶段：<br/>现在是哪一个？"}
   toCreate(["转到：Step 1：Create"])
   toMap(["转到：Step 2：Map"])
@@ -181,7 +184,7 @@ flowchart TD
 
 ### Step 1：Create（创建）
 
-按 `SKILL.md`、`PHASE-CHECKLISTS.md`、`INTEGRATIONS.md` 和 `PIPE-OPERATIONS.md` 画成。
+由 wayfinder 执行（PIPE-C）。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -190,12 +193,12 @@ flowchart TD
   newf{"F 是一个新的 feature，<br/>还是已经存在？"}
   fc["只起一个暂定名，不建目录；目录在 Map 里<br/>人确认之后才建（PIPE-C、PIPE-D 第 5 步）"]
   conf["确认已经存在的 F"]
-  slug[/"检查清单：确认 feature 的 slug，<br/>以及是嵌套放还是并列放"/]
+  slug["想好放在哪里：并列，还是放在 parent 的<br/>features 下面；到 Map 里和名字一起请人确认"]
   bg{"需要背景资料吗？（可选）"}
   rsch[["research skill"]]
   sum["把摘要放进 wayfinder map issue，<br/>不要把原始材料当成 PRD"]
-  cap["把粗略的 PRD、搜索结果或背景记在<br/>wayfinder map 里；CLAUDE 这一层<br/>只存 map issue"]
-  notree["检查清单：人确认名字和拆法之前（PIPE-D 第 5 步），<br/>不提交目录树"]
+  cap[["有要定的事：sdd_tracker.py add --type map 建地图，<br/>粗略的 PRD、搜索结果和背景写在正文里；<br/>清楚的小工作：add --type ticket；<br/>CLAUDE 这一层只存总 issue"]]
+  notree["人确认名字和拆法之前（PIPE-D 第 5 步），<br/>不提交目录树"]
   split{"Step 2 用于拆分或有未知项的情况：<br/>有其中一种吗？"}
   toMap(["转到：Step 2：Map"])
   toConv(["转到：Step 3：Converge"])
@@ -217,7 +220,7 @@ flowchart TD
 
 ### Step 2：Map（画地图）
 
-按 `SKILL.md`、`PHASE-CHECKLISTS.md`、`INTEGRATIONS.md` 和 `PIPE-OPERATIONS.md` 画成。
+由 wayfinder 执行（PIPE-D）。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -228,11 +231,11 @@ flowchart TD
   wfm[["wayfinder：探索怎么拆分和有哪些未知项"]]
   rsm[["research（访谈方法，直到双方一致）：<br/>用户想在 Converge 之前<br/>做一次压力测试时用"]]
   judge["AI 判断拆分、决定和草稿（一个人 20 小时内<br/>能搞清楚的算一个 feature，超过就拆）"]
-  rec["检查清单：拆分和决定已经记下来<br/>（记在 map issue 里）"]
+  rec["拆分和决定记在 map issue 里"]
   ask[/"创建路径之前先请人确认"/]
   ok{"人确认了吗？"}
   paths[["walter-worker 的 feature create<br/>建 feature 目录（PIPE-D 第 5 步）"]]
-  nop["不创建路径：绝不悄悄创建<br/>docs/features 目录树"]
+  nop["不创建路径：按人说的改拆法或名字，再问一次；<br/>绝不悄悄创建 docs/features 目录树"]
   sum["在 recap 里做总结"]
   toConv(["转到：Step 3：Converge"])
   start --> iv
@@ -248,13 +251,13 @@ flowchart TD
   ok -->|"是"| paths
   ok -->|"否"| nop
   paths --> sum
-  nop --> sum
+  nop --> ask
   sum --> toConv
 ```
 
 ### Step 3：Converge（收敛）
 
-按 `SKILL.md`、`INTEGRATIONS.md` 和 `PIPE-OPERATIONS.md` 画成。
+文档由 spec-write 写；能不能进入 Downstream，由 wayfinder 用 `--ready` 检查（PIPE-E）。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -266,10 +269,13 @@ flowchart TD
   nosilent["不要悄悄重写它（MUST，PIPE-I）"]
   sw[["spec-write（每次修改最多 10 行<br/>并且最多 200 个字符）"]]
   mv{"有文件被新建、移动或改名吗？"}
-  so[["spec-organize：路径、Lint、INDEX（通过的信号：<br/>run_spec_checks.py 给出 0 个问题）"]]
-  conv{"达到 PIPE-E 的收敛了吗？"}
-  blk{"有未解决项标着 blocking true 吗？"}
-  stay["留在 Converge：blocking true 会挡住<br/>Downstream，blocking false 不会"]
+  so[["INDEX：spec.py new 或 spec.py index 更新；<br/>路径和格式：run_spec_checks.py<br/>（通过的信号：0 个问题）"]]
+  conv{"三篇都打磨稳定了吗？"}
+  chk[["run_spec_checks.py --ready docs/features/F/"]]
+  blk{"它列出了东西吗：阻塞的问题、缺的文档、<br/>PRD 五项里缺的项（PIPE-E-A、PIPE-E-B）？"}
+  stay["留在 Converge：阻塞的问题由用户回答，<br/>缺的项向用户要，绝不自己填；<br/>不阻塞的问题不挡路"]
+  enough{"design 写清了它依赖的决定、没定的事、<br/>接口和边界吗？（PIPE-E-C，由 AI 判断）"}
+  addD["留在 Converge：先把 design 补齐"]
   toDown(["转到：Step 4：Downstream"])
   start --> loop
   loop --> ed
@@ -282,26 +288,30 @@ flowchart TD
   mv -->|"是"| so
   mv -->|"否"| conv
   so --> conv
-  conv -->|"是"| blk
+  conv -->|"是"| chk
   conv -->|"否"| loop
+  chk --> blk
   blk -->|"是"| stay
-  blk -->|"否"| toDown
+  blk -->|"否"| enough
+  enough -->|"是"| toDown
+  enough -->|"否"| addD
   stay --> loop
+  addD --> loop
 ```
 
 ### Step 4：Downstream（下游）
 
-按 `SKILL.md`、`PHASE-CHECKLISTS.md`、`INTEGRATIONS.md` 和 `PIPE-OPERATIONS.md` 画成。
+由 spec-write 执行（PIPE-F）。gold 评测的准备只在 the-super-lab 里做，命令见 `tools/README-SDD.md`。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Step 4：Downstream"])
-  conv{"已经收敛，并且没有未解决项<br/>标着 blocking true 吗？"}
+  conv{"Step 3 的三个条件都满足吗？<br/>（--ready 没有列出东西，design 也写够了）"}
   back(["转到：Step 3：Converge"])
-  par[["spec-write 和 spec-organize：test-plan 和<br/>impl-plan 并行写，都从 design 出发"]]
+  par[["spec-write：test-plan 和 impl-plan 并行写，<br/>都从 design 出发；文件用 spec.py new 建"]]
   root{"initiative 的根已经审查过了吗？"}
-  five["检查清单：父级的五份文档齐全"]
+  five["确认父级的五份文档齐全<br/>（run_spec_checks.py 也查）"]
   gold{"准备了 gold eval 运行吗？（可选）"}
   pre[["python3 tools/eval_preflight.py（在 TST-C<br/>之前；在本地配置 eval.yaml）"]]
   scaf[["python3 tools/check_gold_run_scaffold.py"]]
@@ -321,31 +331,33 @@ flowchart TD
 
 ### Step 5：提交之前
 
-按 `SKILL.md`、`PHASE-CHECKLISTS.md`、`INTEGRATIONS.md` 和 `SEQUENCE.md` 画成。
+由 spec-write 执行（它的第 9、14、15 步）；不经 spec-write 提交时由 wayfinder 问（PIPE-A-D）。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Step 5：在 commit 或 push<br/>已提交的 spec 文件之前"])
-  froz{"它会改冻结的<br/>document-standard 或 DSGN-N 吗？"}
-  appr{"用户批准了吗？"}
-  noed(["停止：没有用户批准，不改冻结的<br/>document-standard 或 DSGN-N"])
-  opt{"在问审查之前先跑机械检查（脚本，或<br/>spec-organize 的 Lint）吗？（新建、移动或合并过<br/>文档就必须跑，否则可选，PIPE-G）"}
-  sdd{"这是 SDD initiative 吗？"}
+  froz{"它会改文档标准（document-standard、<br/>SPEC-STANDARD.md 或 DSGN-N）吗？"}
+  appr{"用户同意了吗？"}
+  noed(["停止：没有用户同意，<br/>不改文档标准"])
+  marks{"这次提交只改了任务状态<br/>和测试结果吗？"}
+  sdd{"这是 the-super-lab 里的 SDD feature 吗？"}
   full[["python3 tools/run_spec_checks.py docs/features/F/<br/>或完整的 ./tools/run_sdd_mechanical.sh"]]
-  lint[["python3 tools/run_spec_checks.py docs/features/F/"]]
+  lint[["run_spec_checks.py docs/features/F/"]]
   ask[/"问：要对改过的 spec 运行 spec-review 吗？<br/>（push 或 commit 已提交的 spec 之前 MUST 问）"/]
   ans{"用户怎么回答？"}
-  rev[["spec-review：机械的 MUST 和语义审查；<br/>它只提建议；带上机械检查的 id"]]
-  rec["记下用户拒绝了"]
+  rev[["spec-review：只提建议；报告里带上检查脚本的 id；<br/>compare_review_report.py --finish 核对报告，<br/>打印 Spec-Review 一行"]]
+  rec["提交说明写 Spec-Review: skipped by user；<br/>用户没有说不要时，绝不这样写"]
+  site[["build_sdd_site.py：重建网页，<br/>和 markdown 一起提交"]]
+  trk["提交说明写上 Tracker 一行；<br/>缺了哪一行，git 钩子会拦下"]
   done(["结束"])
   start --> froz
   froz -->|"是"| appr
-  froz -->|"否"| opt
-  appr -->|"是"| opt
+  froz -->|"否"| marks
+  appr -->|"是"| marks
   appr -->|"否"| noed
-  opt -->|"是"| sdd
-  opt -->|"否"| ask
+  marks -->|"是：不用问，也不用<br/>Spec-Review 一行（ARD-DE）"| site
+  marks -->|"否"| sdd
   sdd -->|"是"| full
   sdd -->|"否"| lint
   full --> ask
@@ -353,30 +365,32 @@ flowchart TD
   ask --> ans
   ans -->|"运行"| rev
   ans -->|"拒绝"| rec
-  rev --> done
-  rec --> done
+  rev --> site
+  rec --> site
+  site --> trk
+  trk --> done
 ```
 
 ### Recap（用户要求时）
 
-按 `SKILL.md`、`PIPE-OPERATIONS.md`、`INTEGRATIONS.md` 和 `RECAP-TEMPLATE.md` 画成。
+由 spec-ticket 的 `resume` 执行（PIPE-A-E）。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：用户要一份 recap<br/>（where am I on spec?）"])
-  r1["1. 读 state：tracker 里的 map issue 或母工单，<br/>和它最新的 Handoff 评论"]
-  r2["2. 输出 RECAP-TEMPLATE.md 里的各节"]
+  r1[["1. sdd_tracker.py resume：打印总 issue、最新的交接、<br/>文档、任务和阻塞的问题；只问进度时<br/>不加 --goal，它什么都不写"]]
+  r2["2. 对照已提交的文档，写出回顾：做了什么、<br/>现在在哪、还剩什么、建议的下一步"]
   phase["phase：Create、Map、Converge 或 Downstream；<br/>以及 state 在哪里"]
-  git{"用户允许看最近的 git 或 log 吗？"}
-  la1["last actions：来自 state 和<br/>最近的 git 或 log"]
-  la2["last actions：来自 state"]
+  git{"最新的交接是自动生成的吗？"}
+  la1["last actions：先和 git 对一遍，<br/>也读最新一份手写的交接"]
+  la2["last actions：来自交接"]
   items["open items：挡路的决定"]
   par{"父级已经审查过了吗？"}
   five["再写上：父级五份文档里缺的那一份"]
-  nxt["next skill：INTEGRATIONS.md 的<br/>路由表里的一行"]
+  nxt["next skill：按现在的阶段，<br/>取 PIPE-G 表里的一行"]
   lint{"3. 运行 lint 吗？（新建、移动或合并过文档<br/>就必须跑，否则可选，PIPE-G）"}
-  run[["python3 tools/run_spec_checks.py<br/>docs/features/F/ --summary"]]
+  run[["run_spec_checks.py --summary<br/>docs/features/F/"]]
   keep{"用户要求把 recap<br/>追加到 raw/state 吗？"}
   app["把它追加到 raw/state"]
   nogit["不让 recap 进 git"]
@@ -405,50 +419,50 @@ flowchart TD
 
 ### Step 6：HTML reader（可选）
 
-按 `SKILL.md` 和 `PIPE-OPERATIONS.md` 画成。
+由 spec-write 执行（它的第 15 步）；网页的规则见 reader design 的 [DSGN-N](../../document-standard/design/document-standard-design-spec-reader-html.md)。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：Step 6：给人读的 HTML reader"])
-  trig{"用户想要一份好读的 spec 合集，<br/>或者 spec 有过大的更新吗？"}
-  skip(["结束：不生成 reader"])
-  h1["1. 从 skills/spec-html-standard 读入<br/>SPEC-HTML-STANDARD.md（DSGN-N 的保真要求：<br/>不删减成 executive summary）"]
-  h2["2. 收集正式路径：父级的五种类型；<br/>每个 features/SUB（至少有 design）"]
-  h3["3. 组装内容丰富的 HTML（标签页、卡片、表格、<br/>流程图），不是抓取或预览 md"]
-  err{"组装时暴露出 spec 的错误了吗？"}
+  start(["开始：Step 6：给人读的网页"])
+  trig{"改了 markdown，或者<br/>用户想看网页吗？"}
+  skip(["结束：不生成网页"])
+  h1["1. 规则在 SPEC-HTML-STANDARD.md（DSGN-N 的保真要求：<br/>不删减成 executive summary）"]
+  h2[["2. build_sdd_site.py --check：点名过期、<br/>缺少和多余的网页"]]
+  stale{"它点名了网页吗？"}
+  tell[/"3. 告诉用户哪些网页过期，<br/>问现在要不要重建"/]
+  now{"用户说现在重建，或者<br/>马上要提交吗？"}
+  later(["结束：先不重建；提交之前必须重建"])
+  build[["4. build_sdd_site.py：读每篇文档，写出整个网站；<br/>本仓库再写 SDD 的汇编页 reader"]]
+  err{"网页暴露出 spec 的错误了吗？"}
   askh[/"问人"/]
-  upd["先更新 spec"]
-  regen["重新生成 reader"]
+  upd["先更新 spec，再重新生成网页"]
   sk["然后再改 skill"]
-  h4["4. 写 docs/book/html/PARENT/PARENT-reader.html，<br/>每个标签页带正式路径的页脚（其他 spec HTML：<br/>放在 docs/book/html 下，路径和<br/>它的 markdown 相同）"]
-  sty{"5. 已经有 initiative summary HTML<br/>的样式吗？"}
-  matchs["和它保持一致"]
-  sdd{"6. 这是 SDD 父级，<br/>而且 md 刚更新过吗？"}
-  build[["可以运行 python3 tools/build_sdd_reader.py，<br/>然后运行 python3 tools/validate_sdd_reader.py"]]
+  sdd{"5. 这是 the-super-lab 里 SDD 的网页吗？"}
+  val[["python3 tools/validate_sdd_reader.py"]]
   pass{"validate 的退出码是 0 吗？"}
   fixr["按 validate 报的错改生成脚本或 spec，<br/>再生成一次；改不好就停下报告，<br/>不提交没通过的 reader"]
-  truth["不要把 HTML 当成事实的来源"]
+  truth["不要把 HTML 当成事实的来源；只提交<br/>自己改过的 feature 的网页"]
   done(["结束"])
   start --> trig
   trig -->|"是"| h1
   trig -->|"否"| skip
   h1 --> h2
-  h2 --> h3
-  h3 --> err
+  h2 --> stale
+  stale -->|"是"| tell
+  stale -->|"否：都是最新的"| truth
+  tell --> now
+  now -->|"是"| build
+  now -->|"否"| later
+  build --> err
   err -->|"是"| askh
-  err -->|"否"| h4
+  err -->|"否"| sdd
   askh --> upd
-  upd --> regen
-  regen --> sk
-  sk --> done
-  h4 --> sty
-  sty -->|"是"| matchs
-  sty -->|"否"| sdd
-  matchs --> sdd
-  sdd -->|"是"| build
+  upd --> sk
+  sk --> build
+  sdd -->|"是"| val
   sdd -->|"否"| truth
-  build --> pass
+  val --> pass
   pass -->|"是"| truth
   pass -->|"否"| fixr
   fixr --> build
@@ -457,7 +471,7 @@ flowchart TD
 
 ### 任何阶段都能做的检查
 
-按 `PIPE-OPERATIONS.md` 和 `INTEGRATIONS.md` 画成。
+命令见 `tools/README-SDD.md`；写着 `./tools/` 或 `python3 tools/` 的只在 the-super-lab 里用。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -467,7 +481,8 @@ flowchart TD
   gate[["./tools/run_sdd_mechanical.sh<br/>（通过：每一步检查和测试都没有失败）"]]
   tree[["python3 tools/tst_g_real_tree.py<br/>（通过：基线和 --summary 的计数一致）"]]
   reg[["python3 tools/must_registry_coverage.py<br/>（通过：没有未映射的 python MUST）"]]
-  must[["python3 tools/run_spec_checks.py docs/features/F/<br/>（目录树：collision、INDEX、no_commit）"]]
+  must[["run_spec_checks.py docs/features/F/<br/>（通过：0 个问题）"]]
+  ready[["run_spec_checks.py --ready docs/features/F/<br/>（通过：没有要补的）"]]
   goldp[["eval_preflight.py 和<br/>check_gold_run_scaffold.py（通过：输出 ok 行）"]]
   toReader(["转到：Step 6：HTML reader（可选）"])
   pass{"通过的信号出现了吗？"}
@@ -478,12 +493,14 @@ flowchart TD
   which -->|"真实目录树（TST-G）"| tree
   which -->|"registry 漂移，改了<br/>must_registry.yaml 或检查器之后"| reg
   which -->|"机械的 MUST（TST-B）"| must
+  which -->|"能不能开始写 test-plan<br/>和 impl-plan（PIPE-E）"| ready
   which -->|"gold 的准备"| goldp
   which -->|"reader"| toReader
   gate --> pass
   tree --> pass
   reg --> pass
   must --> pass
+  ready --> pass
   goldp --> pass
   pass -->|"是"| done
   pass -->|"否"| fixc
@@ -496,7 +513,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：docs/features 下的一份 feature spec<br/>将要被修改"])
-  thru["这次修改从 spec-write 开始（PIPE-A-A）；<br/>本 skill 只是参考，不是入口"]
+  thru["这次修改从 spec-write 开始（PIPE-A-A）；<br/>spec-pipeline 只指路，不是入口"]
   who{"这是哪一类工作？"}
   so[["标准归 spec-organize 管"]]
   sw[["正文的修改归 spec-write 管"]]
@@ -528,7 +545,7 @@ flowchart TD
 
 ### 外部的做法
 
-按 `PIPE-OPERATIONS.md`、`INTEGRATIONS.md` 和 `EXTERNAL-SDD-MAP.md` 画成。
+按 `skills/spec-pipeline/EXTERNAL-SDD-MAP.md` 画成。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -536,7 +553,7 @@ flowchart TD
   start(["开始：要采用外部 SDD 样例里的<br/>一种做法"])
   kind{"它会在 docs/features 下增加一种提交的<br/>spec 类型、一种 markdown schema<br/>或一个 Spec Kit 文件名吗？"}
   stop(["停止：不要加；只把阶段<br/>对应到这个仓库"])
-  adopt["只把这种做法采用到<br/>INTEGRATIONS.md 或 skill 里"]
+  adopt["只把这种做法用到 skill 里"]
   done(["结束"])
   start --> kind
   kind -->|"是"| stop
@@ -607,7 +624,7 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | QUES-A | 阶段编排的执行效果怎么测试？（PRD-I） | 规则写没写由 TST-AA 静态检查；执行效果标为 Unverified。留着：执行效果要真人走一遍才知道，这里测不了 | 人决定 | no |
 | QUES-B | 进度回顾的格式是否适用于所有项目 | 已定（agent 按用户 2026-12-25「别再问我了」定）：适用于所有用 SDD 的项目 | 人决定 | no |
 | QUES-C | 后期的任务管理接入哪个 skill | 已定（agent 按用户 2026-12-25「别再问我了」定）：开工单用 spec-ticket，写代码用 implement | 人决定 | no |
-| QUES-D | PIPE-E 的收敛条件，自动检查怎么实现 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不写脚本，由 AI 对着 PIPE-E 的三条逐条看文档；用户 2026-12-25 说过文档是 Markdown，让 AI 自己走 | AI 查完人决定 | no |
+| QUES-D | PIPE-E 的收敛条件，自动检查怎么实现 | 已定（agent 2026-12-28 改，依据 ARD-EM）：前两条由 `run_spec_checks.py --ready` 查，第三条由 AI 看 design。2026-12-25 定的是三条都由 AI 看，因为用户说过文档是 Markdown，让 AI 自己走 | AI 查完人决定 | no |
 
 ## Reversibility
 
@@ -665,3 +682,5 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | 0.4.0 | 2026-12-27 | 开头、PIPE-A-A、PIPE-A 的分工、PIPE-G、Testing Decisions 和 Alternatives Considered 的「每个阶段一个 skill」：从 spec-write 开始，提交前由它询问、用户同意就由它调用 spec-review（ARD-EI）；PIPE-A-D 原文没有改 |
 | 0.4.1 | 2026-12-27 | 按 ARD-EK 删减重复的话：删掉 User Stories 和 Implementation Decisions 两节，里面只写过一次的几句移到开头、PIPE-H、PIPE-L；Solution、PIPE-H 的表、PIPE-I、PIPE-J、PIPE-K 的重复部分改成引用；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.4.2 | 2026-12-28 | PIPE-E：前两个条件还差什么，由 `run_spec_checks.py --ready` 列出（SDD 的 ARD-EM） |
+| 0.5.0 | 2026-12-28 | Flow：写明每张图由哪个 skill 执行，spec-pipeline 只剩一页指路；tracker、收敛、提交之前、回顾和网页的步骤改成调用脚本；Map 里人没有确认时改了再问，不往下走；PIPE-G 加上 `--ready` 一行；QUES-D 改成前两条由脚本查；开头不再写核对时的提交 `3e291d5`（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

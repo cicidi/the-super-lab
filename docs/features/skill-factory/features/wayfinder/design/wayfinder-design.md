@@ -28,7 +28,7 @@ brief 全部定完后，交给 spec-ingest、spec-write、spec-review、spec-tic
 
 - 作为开发者，我带着一个模糊的大想法调用 wayfinder，它和我一起定下终点，画出第一版地图。
 - 作为开发者，我在新会话里给出地图链接，它自己挑下一个能做的 brief。
-- 作为开发者，我在安装时决定四个依赖分别用谁。
+- 作为开发者，我不想用默认的某个 skill 时，在地图的 Notes 里写明换成哪一个。
 
 ## Implementation Decisions
 
@@ -48,7 +48,7 @@ SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就
 **DSGN-C brief。** 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（PRD-B）。
 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加标签并写评论，写法见 SDD pipeline design 的 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领)（spec-driven-development 的 ARD-CT）。
 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。
-SDD 里，建地图和 brief、找前沿、认领、记录答案、划到范围外，都有命令可用：spec-ticket 的 [DSGN-P](../../spec-ticket/design/spec-ticket-design.md)。到 2026-12-28，本 skill 还没有改用它，Flow 里仍是手工步骤。
+建地图和 brief、找前沿、认领、记录答案、划到范围外，都用 spec-ticket 的命令做，见它的 [DSGN-P](../../spec-ticket/design/spec-ticket-design.md)。本 skill 装在另一个 plugin 里，那里没有 `tools/`，所以先加载 spec-ticket，由它给出脚本的路径；脚本拒绝或不能运行时，也照 spec-ticket 写的做。
 工单也挂在地图下（spec-driven-development 的 ARD-DC），所以只有带 `wayfinder:<类型>` 标签的子 issue 才算 brief。
 本地文件里，工单和 brief 也在同一个文件夹，按文件名区分。交接可能比地图先写进 `map.md`，建地图时正文写在交接前面，交接都留着。
 
@@ -62,13 +62,12 @@ task（两种都可）是做决定前必须先完成的手工活，比如注册�
 **DSGN-E 迷雾和范围外。** 能把问题说精确，就建 brief，哪怕它暂时被阻塞；说不精确，就写进 Not yet specified（PRD-C）。
 超出终点的工作写进 Out of scope，永远不会变成 brief。已建的 brief 若超出终点，就关闭它，并在这一节留一行。
 
-**DSGN-F 可替换接口。** 四个接口和默认实现：interview 用 research 的访谈方法加 domain-modeling，lookup 用 research（PRD-E、ARD-M）。lookup 这个接口原名 investigate。
-prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没有配置 tracker 时用本地文件，SDD 仓库用 `ww tracker resolve` 给的那个（SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)）。
-首次安装时每个接口问一句，回答可以是 keep、use <name> 或 skip；skip 表示那类 brief 不可用。
-点名的 skill 在项目里不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
-选择记在项目的 `CLAUDE.local.md`，一行 `wayfinder interfaces:`；有这一行就不再问（agent 定，原 QUES-C）。
-不是 SDD 的仓库没有写明地图操作时：GitHub 照 SDD 一节已有的 `gh` 做法，别的系统停下问用户（PRD-O；用户 2026-12-25 定，原 QUES-H）。
-本地文件照 SDD 一节已有的本地写法；GitHub 上认领仍用指派给自己（这两点是 agent 照原有规则写的）。
+**DSGN-F 默认用哪个 skill，怎么换。** 访谈用 research 的访谈方法加 domain-modeling，查资料用 research 的 lookup 方法，做原型用 prototype（PRD-E、ARD-M）。
+要换掉其中一个，用户在地图的 Notes 里写明换成哪个 skill。写的 skill 不存在时，告诉用户没有这个 skill，再问一次，不自己改用默认的（PRD-N；用户 2026-12-25 定，原 QUES-I）。
+原来有一套安装时的设置：四个接口各问一句，回答记在 `CLAUDE.local.md` 的 `wayfinder interfaces:` 一行。2026-12-28 删掉了，因为在本机没有找到用过它的项目，而它占了约 270 个英文词（agent 按建议做的，等用户确认，见 QUES-K）。
+tracker 用哪个，由 spec-ticket 的命令决定（SDD pipeline design 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)）。
+不是 SDD 的仓库，先看它自己的说明文档有没有写地图操作；没有写时，GitHub 和本地文件也用同一个命令，带上 `--feature <这次工作的短名字>`，别的系统停下问用户（PRD-O；用户 2026-12-25 定，原 QUES-H）。
+原来在这种 GitHub 仓库里认领是指派给自己，现在和 SDD 一样由命令写评论（agent 2026-12-28 改的，为了只有一种做法）。
 
 **DSGN-G 画地图（第一种调用）。** 用户带着模糊的想法调用。先用 research 的访谈方法和 domain-modeling 定下终点（PRD-D）。
 再广度优先地追问一轮，找出所有待定的决策。没有迷雾、一个会话就能做完时，不建地图，停下问用户；SDD 仓库里由 spec-ticket 为这项工作开一张工单（SDD pipeline design 的 [PIPE-H-C](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)）。
@@ -87,11 +86,10 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 `docs/features/` 下的 spec 文档用 spec-review（688cace 起），别的 `.md` 文件用 Claude 默认审查，代码用 matt-code-review；这两个 skill 用不了时也用 Claude 默认审查；没通过就修了再审。
 其余三类 brief 跳过这一步，因为它们产出的是知识和决策。
 
-**DSGN-J MkDocs-ready。** 每次建或移文档都顺手跑 doc-organize：维护 INDEX.md，文件名用 kebab-case（小写加连字符）（PRD-H）。
-目录结构对应网站导航；加了新栏目就更新 `mkdocs.yml` 的导航。
+**DSGN-J 文档能直接上网站。** 会话里建或移的文档都由 spec-write 写，路径、文件名、INDEX.md 和网页照它的规则（PRD-H）。合并以后用 spec-publish 部署。
 
 **DSGN-K spec 和文档审查关口。** 地图走完后先跑 spec-ingest，把所有 brief 的结论分拣好，交给 spec-write 写进 `docs/features/<f>/`（ARD-L）。
-接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾，并确认 MkDocs-ready。
+接着 spec-review 审 spec、所有已关闭的 brief、CONTEXT.md 和 ADR，查一致、完整、无矛盾。
 通过后才能跑 spec-ticket。数量关系是 N 个 brief 合成 1 份 spec，再开 M 张执行工单，挂在地图下；没有地图时才另开 1 张母工单（PRD-G、ARD-L，spec-driven-development 的 ARD-DC）。
 
 **DSGN-L 流水线。** 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、implement（实现，写代码这一步它转给 auto-tdd）（PRD-L、ARD-L；最后一步由 agent 改，skill-factory design 的 QUES-M）。
@@ -102,9 +100,15 @@ prototype 用 prototype，tracker 用 `gh` 命令行操作 GitHub Issues；没�
 "先写测试计划，再写实现计划"只约束当时的导入工作，不是 skill 的行为（PRD-K）。
 "定终点是第一个 challenge"写成了画地图的一步，不是一个 brief（PRD-D），见 QUES-A。
 
+**DSGN-O SDD 一节写什么。** SKILL.md 的 SDD progress record 一节只留下命令代替不了的事：什么时候建地图、每个 phase 是什么意思（Map 里先访谈用户，查资料的 skill 只能帮忙，不能代替访谈）、怎么拆 feature、进入 Downstream 之前判断什么、提交之前问什么。
+建地图、建 brief、认领、关闭这些步骤只写命令的名字。命令没有做的三件事由模型手工做：改地图正文里的 `phase`、迷雾和背景；名字确认以后改标签；给两个已有的 brief 补一条阻塞关系。后两件用 `gh`，要写明 tracker 的仓库，因为它通常不是代码所在的仓库。
+刚画好的地图在 Map；feature 目录建好以后才进入 Converge，决定从这时起写进 spec，在这之前留在它的 brief 里。建目录用 `ww feature create`，没有 walter-worker、或者它已经认识这个名字时用 `mkdir -p`，因为那时它不建文件夹（agent 2026-12-28 核对过）。
+进入 Downstream 之前运行 `run_spec_checks.py --ready`（SDD 的 spec-checks 写了它查什么）；它查阻塞的问题、缺的文档和 PRD 的五项；只有以 `ready` 开头的行才拦住 Downstream，写成 UNKNOWN 的项不拦，没问过用户的才去问。design 够不够开始实现仍由模型判断。
+提交说明要带哪几行，由 git hook 检查并说明写法；要不要审查必须问用户。
+
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `import-skills/wayfinder/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 2026-12-28 的 `import-skills/wayfinder/SKILL.md` 画成。「脚本」指 spec-ticket 的 `tools/sdd_tracker.py`，它里面的步骤画在 spec-ticket design 的 [Flow](../../spec-ticket/design/spec-ticket-design.md#flow) 里。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
 
@@ -133,52 +137,24 @@ flowchart TD
 flowchart TD
   start(["开始：找出地图、它的 brief、<br/>阻塞关系和前沿查询放在哪里"])
   sdd{"这是 SDD 仓库吗（有<br/>docs/features/spec-driven-development）？"}
-  conf{"配置过 issue tracker 吗<br/>（由项目的初始化流程配置）？"}
-  dflt["默认用本地 markdown 的 tracker：issue 是<br/>~/.ww/tracker/F 下的文件，在仓库之外"]
   doc{"仓库里有一份 tracker 文档，里面有<br/>Wayfinding operations 这一节吗？"}
   consult(["结束：查这份文档，看这个仓库<br/>怎么表达这些操作"])
-  res[["按 spec-ticket 第 3 步读 tracker：运行<br/>ww tracker resolve --project ROOT（ROOT 是<br/>git rev-parse --show-toplevel 的输出）"]]
-  fail{"ww、它的 tracker 命令或它的 JSON<br/>缺失，或者它以非零退出吗？"}
-  msg{"JSON 里的 message 非空吗？"}
-  tell["把它告诉用户"]
-  host["JSON 里的 host_label 就是 host 标签<br/>（见「SDD：host 标签」一节）"]
-  kind{"JSON 里的 kind 是什么？"}
-  hostF["退回的路上，host 标签是 host: 加上<br/>~/.ww/machine.yaml 里 name: 的值；没有<br/>机器名就不加 host 标签，也不按 host 过滤"]
-  l1{"退回去看 tracker 这一行：项目的<br/>CLAUDE.local.md 里有这一行吗？"}
-  l2{"home 目录下 .claude 文件夹里的<br/>CLAUDE.md 有这一行吗？"}
-  named["tracker 就是这一行写的那个（SDD 里：<br/>所有项目共用的一个私有仓库）"]
-  ops(["结束：每个操作都通过 spec-ticket 做；<br/>wayfinder 自己的地图操作用<br/>gh --repo TRACKER REPO 来做"])
-  local(["结束：tracker 是 local（离线和测试用）：<br/>PATH/F/map.md 是地图，每个 brief 一个文件<br/>PATH/F/issues/NN-SLUG.md；PATH 是本地 tracker 的<br/>根目录（resolve 给的 path，通常是 ~/.ww/tracker），<br/>留在这台机器上；绝不提交它。map.md 里已有的交接都留着"])
-  which{"tracker 是哪一种？"}
-  ghSame(["结束：照 SDD 一节里已有的 gh 做法，在配置的<br/>那个 repo 里做；认领用指派给自己"])
-  locSame(["结束：照 SDD 一节里的<br/>本地文件写法"])
+  load[["加载 spec-ticket，用它给出的脚本；<br/>不是 SDD 的仓库带上 --feature，<br/>写这次工作的短名字"]]
+  which{"脚本找到的 tracker 是哪一种？"}
+  gh(["结束：GitHub 上那个仓库的 issue"])
+  local(["结束：本地文件，在仓库外的 ~/.ww/tracker/F 下，<br/>绝不提交；没有配置 tracker 时也是这一种。<br/>map.md 里已有的交接都留着"])
   askT(["停止：告诉用户没有写这个系统的<br/>做法，问用户怎么办"])
+  no(["停止：照 spec-ticket 写的，告诉用户；<br/>不在 tracker 上手工写"])
   start --> sdd
-  sdd -->|"否"| conf
-  sdd -->|"是"| res
-  conf -->|"否"| dflt
-  conf -->|"是"| doc
-  dflt --> doc
+  sdd -->|"是"| load
+  sdd -->|"否"| doc
   doc -->|"是"| consult
-  doc -->|"否"| which
-  which -->|"GitHub"| ghSame
-  which -->|"本地文件"| locSame
+  doc -->|"否"| load
+  load --> which
+  which -->|"GitHub"| gh
+  which -->|"本地文件"| local
   which -->|"别的系统"| askT
-  res --> fail
-  fail -->|"是"| hostF
-  hostF --> l1
-  fail -->|"否"| msg
-  msg -->|"是"| tell
-  msg -->|"否"| host
-  tell --> host
-  host --> kind
-  kind -->|"github：tracker 是<br/>repo 的 issue"| ops
-  kind -->|"local：tracker 是<br/>path 下的文件"| local
-  l1 -->|"是"| named
-  l1 -->|"否"| l2
-  l2 -->|"是"| named
-  l2 -->|"否"| local
-  named --> ops
+  which -->|"脚本不在，<br/>或者不能运行"| no
 ```
 
 ### Chart the map：画地图
@@ -195,22 +171,22 @@ flowchart TD
   stopT(["停止：也不建地图；spec-ticket 为<br/>这项工作开一张工单"])
   stopN(["停止：不建地图"])
   parent{"SDD 仓库：这个 feature 已经<br/>有母工单了吗？"}
-  turn["把那个 issue 变成地图：<br/>加上标签和正文"]
-  c3["3. 建地图（标签 wayfinder:map）：填好<br/>Destination 和 Notes，Decisions so far 留空，<br/>迷雾先粗略写进 Not yet specified"]
+  turn["脚本把那个 issue 变成地图，<br/>不另开一个"]
+  c3[["3. 建地图：脚本 add，类型是 map。正文填好<br/>Destination 和 Notes，Decisions so far 留空，<br/>迷雾先粗略写进 Not yet specified"]]
   sddH{"这是 SDD 仓库吗？"}
-  hdr["加上标签 feature:F 和头部块<br/>（phase、feature、last_action）；<br/>feature 目录建好之前，还要写<br/>粗略的 PRD 和背景"]
-  hostL["SDD：wayfinder 建的每张地图和每个 brief<br/>还要带上 host 标签（见「SDD：host 标签」一节）"]
-  c4["4. 把现在能说清的 brief 建成<br/>地图的子 issue；还说不清的<br/>留在 Not yet specified 里"]
-  wire["第二遍：连上阻塞关系，互相引用用真实的 id；<br/>每个 research brief 都挡住一个 grilling brief；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
+  hdr["正文开头有头部块（phase、feature、<br/>last_action），缺了脚本会拒绝；<br/>feature 目录建好之前，还要写<br/>粗略的 PRD 和背景"]
+  hostL["每张地图和每个 brief 的标签<br/>由脚本加（见「标签」一节）"]
+  c4[["4. 把现在能说清的 brief 建成地图的子 issue：<br/>脚本 add，类型是 research、prototype、<br/>grilling 或 task；还说不清的<br/>留在 Not yet specified 里"]]
+  wire["第二遍：连上阻塞关系，互相引用用真实的 id<br/>（用脚本时先建挡路的，再用 --blocked-by）；<br/>每个 research brief 都挡住一个 grilling brief；<br/>这样 brief 就分成了<br/>前沿上的和被阻塞的"]
   native{"tracker 有原生的阻塞关系吗？"}
   nat["用它原生的依赖关系"]
   body["退一步，用正文里的约定：<br/>写一行 Blocked by: NN, NN"]
   resq{"5. 刚才建了 research brief 吗？"}
-  c5[["启动通用的子 agent：每个 brief 一个，<br/>告诉它加载 research 这个 skill、<br/>用 lookup 方法，并行运行"]]
+  c5[["用脚本时，本会话先认领每个 research brief；<br/>再启动通用的子 agent：每个 brief 一个，<br/>告诉它加载 research 这个 skill、<br/>用 lookup 方法，并行运行"]]
   fd{"feature 目录存在吗？"}
   raw["调研结果放在地图所属 feature 的<br/>raw/research 下"]
   state["调研结果放在 docs/state/research 下"]
-  concl["结论写进这个 brief 的<br/>解决评论里"]
+  concl["结论写进这个 brief 的解决评论里<br/>（用脚本时由本会话运行 done，<br/>因为子 agent 不认识 tracker）"]
   sddE{"这是 SDD 仓库吗？"}
   hand[["停下之前：在地图 issue 上<br/>运行 spec-ticket handoff"]]
   c6(["停止：6. 画地图是一个会话的工作；<br/>它不亲手解决任何 brief"])
@@ -218,15 +194,15 @@ flowchart TD
   c1 --> c2
   c2 --> fog
   fog -->|"否"| noMap
-  fog -->|"是"| parent
+  fog -->|"是"| c3
   noMap --> sddA
   sddA -->|"是"| stopT
   sddA -->|"否"| stopN
-  parent -->|"是"| turn
-  parent -->|"否"| c3
-  turn --> hdr
   c3 --> sddH
-  sddH -->|"是"| hdr
+  sddH -->|"是"| parent
+  parent -->|"是"| turn
+  parent -->|"否"| hdr
+  turn --> hdr
   sddH -->|"否"| c4
   hdr --> hostL
   hostL --> c4
@@ -256,17 +232,17 @@ flowchart TD
 flowchart TD
   start(["开始：带着一张地图（URL 或编号）调用；<br/>可以指明一个 brief，也可以不指明"])
   join{"SDD 仓库：这是一个新加入这个 feature 的<br/>分支或 worktree 吗？"}
-  resume[["先运行 spec-ticket resume：它读地图<br/>和最新的 Handoff 评论，<br/>并登记这个分支"]]
+  resume[["先运行 spec-ticket resume，带上 --goal：<br/>它读地图和最新的交接，<br/>并登记这个分支"]]
   recap["给出回顾（recap）"]
   w1["1. 读入地图：只看低分辨率的概览，<br/>不读每个 brief 的正文"]
   named{"2. 选 brief：<br/>用户指明了一个吗？"}
   use["就用它"]
-  any{"有前沿上的 brief 吗<br/>（打开、没被阻塞、没被认领）？"}
-  first["按顺序取前沿上的第一个 brief<br/>（SDD：编号最小的先做）"]
+  any{"脚本 next MAP：有前沿上的 brief 吗<br/>（打开、没被阻塞、没被认领）？"}
+  first["取脚本列在「能做的」里的第一个 brief"]
   clear{"所有 brief 都解决了，而且<br/>通往终点的路清楚了吗？"}
   toSpec(["转到：Spec Creation and<br/>Spec-Review Checkpoint"])
-  sdd{"这是 SDD 仓库吗？"}
-  claimS[["动手之前先认领：<br/>spec-ticket claim"]]
+  sdd{"用的是 spec-ticket 的脚本吗<br/>（见「地图放在哪里」）？"}
+  claimS[["动手之前先认领：脚本 claim N；<br/>它拒绝就不做这一个"]]
   claimA["动手之前先认领：把它指派给自己，<br/>这样同时在跑的会话会跳过它"]
   w3["3. 解决它，需要时放大细看：按需读取任何<br/>相关或已关闭 brief 的全文；<br/>调用 Notes 块里点名的 skill"]
   doubt{"你拿不准吗？"}
@@ -333,8 +309,8 @@ flowchart TD
   dflt["用 Claude 默认的审查"]
   pass{"审查通过了吗？"}
   fix["修掉这些问题；再审一次"]
-  post["把答案发成一条解决评论，关闭 issue，<br/>并在 Decisions so far 标题下加一行<br/>指向它的记录（SDD：resolve 操作）"]
-  dir{"SDD 仓库：这是一个带方向的决策吗？"}
+  post["把答案发成一条解决评论，关闭 issue，<br/>并在 Decisions so far 标题下加一行<br/>指向它的记录（用脚本时：done N，<br/>带上 --answer-file 和 --gist）"]
+  dir{"SDD 仓库：这是一个带方向的决策，<br/>而且 feature 目录已经有了吗？"}
   sw[["它通过 spec-write 写进 decision-history、<br/>PRD 或 design；<br/>地图只放链接"]]
   to5(["转到：Work through the map：<br/>5. 更新地图"])
   start --> gate
@@ -355,7 +331,7 @@ flowchart TD
   fix --> dtype
   post --> dir
   dir -->|"是"| sw
-  dir -->|"否"| to5
+  dir -->|"否（目录还没有时，决定留在 brief 里，<br/>最后由 spec-ingest 分拣）"| to5
   sw --> to5
 ```
 
@@ -485,17 +461,17 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：一个已有的 brief<br/>后来发现落在终点之外"])
-  sdd{"这是 SDD 仓库吗？"}
+  sdd{"用的是 spec-ticket 的脚本吗？"}
   close["关闭它：关闭的 brief<br/>不在前沿上"]
-  closeS["SDD 的 out-of-scope 操作：评论<br/>out-of-scope: WHY，并把 issue<br/>按 not planned 关闭"]
+  closeS[["脚本 done N --out-of-scope WHY：按 not planned<br/>关闭，给地图加上那一行，<br/>说出它挡着哪几个"]]
   blocks{"它阻塞着别的 brief 吗？"}
   rescope["关闭并不会解除阻塞：把每一个<br/>重新划定范围（去掉这个阻塞），<br/>或者也划到范围外"]
-  line["在地图的 Out of scope 一节留一行：<br/>要点加上为什么在范围外，<br/>并链接到这个关闭的 brief"]
+  line["地图的 Out of scope 一节有一行：<br/>要点加上为什么在范围外，<br/>并链接到这个关闭的 brief"]
   done(["结束：它不进 Decisions so far"])
   start --> sdd
   sdd -->|"否"| close
   sdd -->|"是"| closeS
-  close --> line
+  close --> blocks
   closeS --> blocks
   blocks -->|"是"| rescope
   blocks -->|"否"| line
@@ -517,41 +493,27 @@ flowchart TD
   notes -->|"否"| plan
 ```
 
-### Configuration：第一次安装时的配置
+### 换掉一个默认的 skill
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：第一次安装"])
-  next{"还有下一个接口吗（interview、<br/>lookup、prototype、tracker）？"}
-  ask[/"问：For INTERFACE (PURPOSE), default is<br/>DEFAULT. Replace or keep?"/]
-  ans{"回答是什么？"}
-  dflt["用默认的实现"]
-  method{"默认实现是 research 的一个方法吗？"}
-  name["每次调用都点明方法：use the<br/>interview method、use the lookup method"]
-  exists{"点名的 skill 在项目里存在吗？"}
-  useN["用点名的那个 skill"]
-  skip["这一类 brief 不可用"]
-  rec["记进项目的 CLAUDE.local.md，<br/>wayfinder interfaces: 一行"]
-  done(["结束"])
-  miss["告诉用户项目里没有这个 skill"]
-  start --> next
-  next -->|"是"| ask
-  next -->|"否"| done
-  ask --> ans
-  ans -->|"keep 或 default"| dflt
-  ans -->|"use NAME"| exists
-  ans -->|"skip"| skip
+  start(["开始：要用到访谈、查资料<br/>或做原型的 skill"])
+  notes{"地图的 Notes 里写了<br/>换成哪个 skill 吗？"}
+  dflt["用默认的：research 的访谈方法加 domain-modeling、<br/>research 的 lookup 方法、prototype"]
+  method["调用 research 时点明方法，<br/>它就不再判断目的"]
+  exists{"写的 skill 存在吗？"}
+  useN(["结束：用写的那个 skill"])
+  miss[/"告诉用户没有这个 skill，再问一次；<br/>绝不自己改用默认的"/]
+  done(["结束：用默认的"])
+  start --> notes
+  notes -->|"没有"| dflt
+  notes -->|"写了"| exists
   dflt --> method
-  method -->|"是"| name
-  method -->|"否"| rec
-  name --> rec
+  method --> done
   exists -->|"是"| useN
   exists -->|"否"| miss
-  miss -->|"同一个问题再问一次"| ask
-  useN --> rec
-  skip --> rec
-  rec --> next
+  miss --> notes
 ```
 
 ### SDD：什么时候建地图
@@ -561,11 +523,11 @@ flowchart TD
 flowchart TD
   start(["开始：SDD 仓库，来了一项工作"])
   decisions{"这项工作有待定的决策吗：要先做访谈、<br/>调研或原型，才知道<br/>该做什么的那种问题？"}
-  ticket[["不建地图：spec-ticket 为它开一张工单"]]
+  ticket[["不建地图：spec-ticket 的 add<br/>为它开一张工单"]]
   hang(["结束：进度和交接<br/>都挂在这张工单上"])
   parent{"这个 feature 已经<br/>有母工单了吗？"}
-  turn["把那个 issue 变成地图（加上标签<br/>和正文），不另开一个"]
-  create["开一个地图 issue"]
+  turn[["脚本 add，类型是 map：把那个 issue<br/>变成地图，不另开一个"]]
+  create[["脚本 add，类型是 map：<br/>开一个地图 issue"]]
   keep(["结束：地图一直开着，直到 feature 结束；<br/>它的工单和交接都挂在上面"])
   start --> decisions
   decisions -->|"否：清楚的小工作"| ticket
@@ -585,7 +547,7 @@ flowchart TD
   start(["开始：SDD 仓库，地图和它的 brief 上的<br/>标签 feature:F"])
   confirmed{"人确认拆法和名字了吗（和「SDD：phase」<br/>一图里 Map 之后的是同一次确认）？"}
   working(["结束：F 是暂用名；暂用名、粗略的 PRD<br/>和调研背景放在地图的<br/>Rough PRD and background 一节"])
-  change(["结束：改掉标签"])
+  change(["结束：把标签 feature:暂用名 改成正式名：<br/>gh label edit（脚本没有这个命令）；<br/>本地 tracker 改文件夹的名字"])
   start --> confirmed
   confirmed -->|"还没有"| working
   confirmed -->|"是"| change
@@ -612,14 +574,14 @@ flowchart TD
 flowchart TD
   start(["开始：SDD 仓库；工作往前走了，<br/>就更新地图头部的 phase"])
   create["Create：定一个暂用名，<br/>收集背景"]
-  map["Map：找出已知和未知，决定要不要拆分<br/>（一个人 20 小时内能搞清楚的算一个 feature，<br/>超过就拆成 peer feature 或 sub-feature）"]
+  map["Map：先访谈用户，别的 skill 不能代替访谈；<br/>找出已知和未知，决定要不要拆分<br/>（一个人 20 小时内能搞清楚的算一个 feature，<br/>超过就拆成 peer feature 或 sub-feature）"]
   confirm{"人确认拆法和名字了吗？"}
-  dir[["用 walter-worker 的 feature create 建 feature 目录，<br/>把地图的标签改成正式名"]]
+  dir[["用 ww feature create 建 feature 目录（没有 ww，<br/>或者它已经认识这个名字时用 mkdir -p），<br/>用 ww feature activate 激活它，<br/>把地图的标签改成正式名"]]
   rm["从地图里去掉<br/>Rough PRD and background 一节"]
   conv["Converge：打磨 PRD、design 和<br/>decision-history（research feature：<br/>proposal、synthesis 和 judgment-log）"]
   stable{"它们稳定了吗？"}
   gates["通过关口（见「SDD：进入<br/>Downstream 之前的关口」一节）"]
-  down(["结束：Downstream：写 test-plan 和 impl-plan<br/>（research feature：monitoring-plan 条目<br/>和 Verification Schedule）"])
+  down(["结束：Downstream：写 test-plan 和 impl-plan<br/>（research feature：monitoring-plan 条目<br/>和 Verification Schedule），再开工单和实现"])
   redo["留在 Map：按人的意见改拆法或名字，<br/>再请人确认；不建目录"]
   start --> create
   create --> map
@@ -635,118 +597,100 @@ flowchart TD
   gates --> down
 ```
 
-### SDD：Frontier commands（找前沿的命令）
+### 找前沿
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：SDD 仓库，找出前沿"])
-  f1[["1. gh api graphql：一次读出地图的子 issue、<br/>标签和阻塞它们的 issue；只列出打开的、带<br/>wayfinder:TYPE 标签的（工单不算）"]]
-  page{"读到的数量少于<br/>子 issue 的总数吗？"}
-  next["读下一页"]
+  start(["开始：找出前沿"])
+  f1[["脚本 next MAP：一页页读完地图的子 issue，<br/>只看打开的、带 wayfinder:TYPE<br/>标签的（工单不算）"]]
+  found{"有打开的 brief 吗？"}
+  none(["结束：它说没有打开的 brief"])
   more{"还有下一个打开的 brief 吗？"}
-  claimed{"2. 它有 claimed 标签吗？"}
-  over{"这个认领可以接手吗：有一条更新的<br/>handed-off 评论，或者<br/>已经过了 24 小时？"}
-  drop["它不在前沿上"]
-  blk{"每个阻塞它的 issue 都是 CLOSED，<br/>而且 stateReason 是 COMPLETED 吗？"}
-  keep["留下它"]
-  np{"有阻塞它的 issue 是<br/>按 NOT_PLANNED 关闭的吗？"}
-  rescope["3. 那个阻塞项是范围外，不是已解决：给这个<br/>brief 重新划定范围（gh issue edit N<br/>--remove-blocked-by BLOCKER，旧版 gh 用 GraphQL），<br/>或者也划到范围外"]
-  f4["4. 取编号最小的"]
-  done(["结束：这个 brief 就是下一个"])
+  claimed{"它有有效的认领吗：不到 24 小时，<br/>之后没有 handed-off？"}
+  blk{"每个阻塞它的 issue 都按<br/>completed 关闭了吗？"}
+  keep["列在「能做的」里"]
+  wait["列在「在等」里，写明被谁认领、<br/>在等哪一个"]
+  np{"有阻塞它的 issue 是<br/>按 not planned 关闭的吗？"}
+  rescope["那个阻塞项是范围外，不是已解决：<br/>给这个 brief 重新划定范围，用脚本打印的办法<br/>去掉那个阻塞项，或者也划到范围外"]
+  f4(["结束：取「能做的」里的第一个"])
   start --> f1
-  f1 --> page
-  page -->|"是"| next
-  next --> page
-  page -->|"否"| more
+  f1 --> found
+  found -->|"没有"| none
+  found -->|"有"| more
   more -->|"是"| claimed
   more -->|"否"| f4
-  claimed -->|"是"| over
-  claimed -->|"否"| blk
-  over -->|"是"| blk
-  over -->|"否"| drop
+  claimed -->|"有"| wait
+  claimed -->|"没有"| blk
   blk -->|"是"| keep
   blk -->|"否"| np
   np -->|"是"| rescope
-  np -->|"否"| drop
-  drop --> more
+  np -->|"否"| wait
+  wait --> more
   keep --> more
   rescope --> more
-  f4 --> done
 ```
 
-### SDD：tracker 操作
+### 对地图和 brief 的操作
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：SDD 仓库，对一个 brief 做操作；<br/>每个查询都按 feature:F 和 host 过滤<br/>（见「SDD：host 标签」一节）"])
+  start(["开始：对地图或一个 brief 做操作"])
   op{"哪个操作？"}
-  locC{"tracker 是 local 吗？"}
-  claimG[["spec-ticket claim：加上 claimed 标签和<br/>一条 claimed-by 评论，写明分支、<br/>worktree 和时间"]]
-  claimL["在这个 brief 的文件里<br/>写 Status: claimed"]
-  locR{"tracker 是 local 吗？"}
-  resG[["把答案发成评论，gh issue close N；<br/>重新读一遍地图正文，只在 Decisions so far<br/>标题下加一行要点；正文和评论不一致时以评论为准"]]
-  resL["加一个 Answer 小节，<br/>并写 Status: resolved"]
-  locO{"tracker 是 local 吗？"}
-  oosG[["评论 out-of-scope: WHY，并用<br/>gh issue close N 按 not planned 关闭"]]
-  oosL["写 Status: out-of-scope"]
-  rule["在阻塞关系上它不算已解决：<br/>它阻塞的每个 brief 都要重新划定范围，<br/>或者也划到范围外"]
+  addM[["脚本 add，类型是 map"]]
+  addB[["脚本 add，类型是 research、prototype、<br/>grilling 或 task；要等别的 brief<br/>时加 --blocked-by"]]
+  cl[["脚本 claim N：写 claimed 标签和<br/>claimed-by: 评论（本地写在文件头）"]]
+  res[["脚本 done N --answer-file FILE --gist LINE：<br/>写下答案，关闭，在 Decisions so far<br/>标题下加一行"]]
+  oos[["脚本 done N --out-of-scope WHY：<br/>按 not planned 关闭，在 Out of scope<br/>标题下加一行"]]
+  rule["在阻塞关系上它不算已解决：<br/>脚本说出的每个 brief 都要重新划定范围，<br/>或者也划到范围外"]
+  hand["脚本没有的：改地图正文的 phase、迷雾和背景，<br/>给两个已有的 brief 补阻塞关系（gh 命令带上<br/>--repo 和 tracker 的仓库）。手工改：<br/>改之前重新读一遍正文，只改那几行；<br/>正文和评论不一致时以评论为准"]
+  refuse{"脚本拒绝了吗？"}
+  why["照它说的修；不用 gh 绕过去"]
   done(["结束"])
   start --> op
-  op -->|"claim"| locC
-  op -->|"resolve"| locR
-  op -->|"out of scope"| locO
-  locC -->|"否"| claimG
-  locC -->|"是"| claimL
-  locR -->|"否"| resG
-  locR -->|"是"| resL
-  locO -->|"否"| oosG
-  locO -->|"是"| oosL
-  claimG --> done
-  claimL --> done
-  resG --> done
-  resL --> done
-  oosG --> rule
-  oosL --> rule
-  rule --> done
+  op -->|"建地图"| addM
+  op -->|"建 brief"| addB
+  op -->|"claim"| cl
+  op -->|"resolve"| res
+  op -->|"out of scope"| oos
+  op -->|"改正文或补阻塞关系"| hand
+  addM --> refuse
+  addB --> refuse
+  cl --> refuse
+  res --> refuse
+  oos --> rule
+  rule --> refuse
+  refuse -->|"是"| why
+  refuse -->|"否"| done
+  why --> op
+  hand --> done
 ```
 
-### SDD：host 标签
+### 标签
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：SDD 仓库，用到 host 标签 HOST（JSON 里的<br/>host_label；退回的路上是 host: 加 machine.yaml 的<br/>name:；形如 host:机器名）"])
-  has{"有机器名吗？"}
-  noHost(["结束：不加 host 标签，<br/>查询也不按 host 过滤"])
+  start(["开始：地图和 brief 的标签，<br/>都由脚本加和过滤"])
   what{"这时在做什么？"}
-  mk[["先建好这个标签：<br/>gh label create HOST --force"]]
-  put["wayfinder 建的这张地图或这个 brief<br/>也带上 HOST 这个标签"]
-  own(["结束：每台机器有自己的地图"])
-  list[["这次查询按 feature:F 过滤；绝不给 gh issue list<br/>传 --label HOST；在 --json 里加上 labels"]]
-  more{"查到的 issue 里还有下一个吗？"}
-  mine{"它的标签里有 HOST 吗？"}
-  other{"它带着别的 host: 标签吗？"}
-  keep["留下它"]
-  drop["不要它"]
-  done(["结束：留下的就是查询的结果"])
-  start --> has
-  has -->|"有"| what
+  put["脚本加上 feature:F 和 wayfinder:map，<br/>或者 wayfinder:TYPE；缺的标签先建好"]
+  has{"这台机器有名字吗？"}
+  noHost(["结束：不加 host 标签，脚本说出来；<br/>查询也不按 host 过滤"])
+  own(["结束：再加上 host:机器名，<br/>每台机器有自己的地图"])
+  list["脚本按 feature:F 查询"]
+  mine{"issue 的标签里有这台机器的 host 标签，<br/>或者一个 host: 标签都没有<br/>（有这种标签之前建的）吗？"}
+  keep(["结束：留下它"])
+  drop(["结束：不要它"])
+  start --> what
+  what -->|"建一张地图或一个 brief"| put
+  what -->|"按 feature 查询"| list
+  put --> has
   has -->|"没有"| noHost
-  what -->|"建一张地图或一个 brief"| mk
-  what -->|"做一次查询"| list
-  mk --> put
-  put --> own
-  list --> more
-  more -->|"是"| mine
-  more -->|"否"| done
+  has -->|"有"| own
+  list --> mine
   mine -->|"是"| keep
-  mine -->|"否"| other
-  other -->|"否：它是有 host 标签<br/>之前建的"| keep
-  other -->|"是"| drop
-  keep --> more
-  drop --> more
+  mine -->|"否"| drop
 ```
 
 ### SDD：handoff、resume 和 recap
@@ -756,10 +700,10 @@ flowchart TD
 flowchart TD
   start(["开始：SDD 仓库"])
   what{"发生了什么？"}
-  hand[["在地图 issue 上运行 spec-ticket handoff"]]
-  resume[["先运行 spec-ticket resume：它读地图<br/>和最新的 Handoff 评论，<br/>并登记这个分支"]]
-  read["读地图 issue、它最新的 handoff<br/>评论和已提交的文档"]
-  recap["给出回顾（recap）：做了什么、现在到哪里、<br/>还剩什么、建议的下一步（按阶段表<br/>点名下一个 skill）；回顾不提交"]
+  hand[["运行 spec-ticket handoff"]]
+  resume[["先运行 spec-ticket resume，带上 --goal：<br/>同时登记这个分支"]]
+  read[["运行 spec-ticket resume，不带 --goal：<br/>什么都不写；再读已提交的文档"]]
+  recap["给出回顾（recap）：做了什么、现在到哪里、<br/>还剩什么、建议的下一步（脚本按 phase<br/>说出下一个 skill）；回顾不提交"]
   done(["结束"])
   start --> what
   what -->|"你要停下了，<br/>或者有 PR 合并了"| hand
@@ -777,6 +721,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：所有 brief 都解决了（SDD：或按范围外<br/>关闭，而且它们阻塞的每个 brief 都已重新<br/>划定范围或划到范围外），地图走完了"])
+  save["地图在 GitHub 上时：先把已关闭的 brief 的答案<br/>连同各自的链接存进一个本地 .md 文件，不提交，<br/>因为 spec-ingest 只读文件和对话"]
   topic{"这是一个 research 题目吗？"}
   ingest[["spec-ingest 把所有 brief 的结论分拣成<br/>prd、design、decision-history、<br/>impl-plan 和 test-plan 的条目"]]
   ingestR[["spec-ingest 把所有 brief 的结论分拣成<br/>proposal、synthesis、judgment-log、<br/>monitoring-plan 和 verification 的条目"]]
@@ -788,7 +733,8 @@ flowchart TD
   toGates(["转到：SDD：进入 Downstream 之前的关口"])
   ticket[["spec-ticket：每个 feature 一张母工单，<br/>每个 IMPL 条目一张工单"]]
   build(["结束：implement 按工单来构建，<br/>写代码转给 auto-tdd"])
-  start --> topic
+  start --> save
+  save --> topic
   topic -->|"否"| ingest
   topic -->|"是"| ingestR
   ingest --> write
@@ -809,30 +755,29 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：SDD 仓库，进入 Downstream（impl-plan、<br/>test-plan、spec-ticket）之前；research feature<br/>看 synthesis、proposal 和 judgment-log"])
-  ques{"feature 的 design 里 Open Questions 表中，<br/>还有标了 blocking = yes 的 QUES<br/>没有关掉吗？"}
-  stop(["停止：不要开始 Downstream"])
+  chk[["run_spec_checks.py --ready docs/features/F/"]]
+  what{"它以 ready 开头的行报告了什么<br/>（写成 UNKNOWN 的项不拦住工作，<br/>没问过用户的才去问）？"}
+  stop[/"有标了 blocking = yes 的 QUES<br/>（本级或子 feature）：请用户回答"/]
+  ask[/"PRD 的限制、偏好、时间、资源、工具缺一项：<br/>向用户要，绝不自己填；<br/>不适用的写 not apply"/]
+  addB[["design 或 decision-history 不存在：<br/>让 spec-write 写出缺的那一篇"]]
+  sw[["让 spec-write 把它写进去"]]
   design{"design 列出了它依赖的决策和还没定的事，<br/>并写明了需要的<br/>接口和边界吗？"}
-  prd{"PRD 写明了限制、偏好、时间、资源和工具吗<br/>（不适用的写 not apply，<br/>绝不留空）？"}
-  ask[/"向用户要缺的那一项"/]
-  sw[["先让 spec-write 把它补上"]]
-  both{"design 和 decision-history 都存在吗？"}
-  ticket[["Downstream 可以开始：spec-ticket 为每个<br/>feature 建一张母工单，为每个<br/>IMPL 条目建一张工单"]]
-  done(["结束"])
   addD[["不开始 Downstream，留在 Converge：<br/>先让 spec-write 把 design 补齐"]]
-  addB[["不开始 Downstream：先让 spec-write<br/>写出缺的那一篇"]]
-  start --> ques
-  ques -->|"是"| stop
-  ques -->|"否"| design
-  design -->|"是"| prd
-  design -->|"否"| addD
-  addD --> ques
-  prd -->|"否"| ask
-  prd -->|"是"| both
+  ticket[["Downstream 可以开始：写 test-plan 和 impl-plan，<br/>然后 spec-ticket 为每个<br/>IMPL 条目建一张工单"]]
+  done(["结束"])
+  start --> chk
+  chk --> what
+  what -->|"阻塞的问题"| stop
+  what -->|"PRD 缺一项"| ask
+  what -->|"缺一篇文档"| addB
+  what -->|"没有"| design
+  stop --> sw
   ask --> sw
-  sw --> prd
-  both -->|"是"| ticket
-  both -->|"否"| addB
-  addB --> ques
+  sw --> chk
+  addB --> chk
+  design -->|"否"| addD
+  addD --> chk
+  design -->|"是"| ticket
   ticket --> done
 ```
 
@@ -842,20 +787,20 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：SDD 仓库，要提交或推送<br/>一个对已提交文档的改动"])
-  site[["提交之前重建这一个站点：<br/>python3 tools/build_sdd_site.py，<br/>别的仓库按 spec-publish 说的做"]]
+  site[["文档由 spec-write 写；提交之前要不要<br/>重建网页，照它说的做"]]
   only{"这次提交只改了<br/>任务状态和测试结果吗？"}
   ask[/"问用户要不要先运行 spec-review"/]
   ans{"用户说要吗？"}
   run[["运行 spec-review"]]
   lineR["在提交信息里写一行<br/>Spec-Review: 加上审查报告的路径"]
   lineS["在提交信息里写一行<br/>Spec-Review: skipped by user；<br/>绝不悄悄跳过"]
-  tracker["再加一行 Tracker:，写明地图 issue 或工单；<br/>用本地 tracker 时写 Tracker: local:路径"]
+  tracker["再加一行 Tracker:，写明地图 issue 或工单；<br/>脚本的 resume 和 claim 会打印这一行"]
   commit["提交"]
   stopped{"装了 SDD git hook 的仓库：提交<br/>因为缺一行而被拦下了吗？"}
   bypass{"用户说要绕过吗？"}
   noVerify[["git commit --no-verify"]]
   after(["结束：合并之后，spec-publish 把站点部署到<br/>localhost，不是 GitHub Pages；在地图 issue 上<br/>运行 spec-ticket handoff"])
-  addL{"缺的是哪一行？"}
+  addL{"hook 说缺的是哪一行？"}
   start --> site
   site --> only
   only -->|"是：既不用问，也不用加<br/>Spec-Review 一行；Tracker 一行照样要"| tracker
@@ -879,7 +824,8 @@ flowchart TD
 
 ## Testing Decisions
 
-`import-skills/wayfinder/` 下只有 SKILL.md 和原作者的 LICENSE，没有自动测试或评测集。
+`import-skills/wayfinder/` 下只有 SKILL.md 和原作者的 LICENSE，没有评测集。
+自动测试查两件事：`skills/spec-organize/tests/test_tst_aa_wayfinder.py` 和 `test_tst_af_tracker.py` 查 SKILL.md 里留着命令代替不了的规则；`tests/test_wayfinder_frontier.py` 查找前沿的命令只列 brief，不列工单，本地地图留着已有的交接。
 导入时写过 12 条检查用例，覆盖 frontmatter、出处、术语、接口、审查关口和冒烟测试（commit 0f3ede7 的 test plan）。
 这些用例是否逐条跑过，git 里没有记录，属于 UNKNOWN。
 SDD 的 [TST-J](../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.md) 计划比较追问时加不加 wayfinder 的效果。
@@ -900,7 +846,7 @@ SDD 的 [TST-J](../../../../spec-driven-development/test-plan/spec-driven-develo
 
 原样导入 matt 的 wayfinder：被否决，改写了术语、接口和关口（ARD-J）。
 把术语整体换成《绝命毒师》的词：被否决（ARD-F、ARD-K）。
-依赖写死为 matt 的 skill：被否决，改为可替换接口（ARD-H）。
+依赖写死为 matt 的 skill：被否决，改为可替换接口（ARD-H）；现在换 skill 的办法见 DSGN-F。
 spec 写完直接拆工单：被否决，中间加 spec-review 关口（ARD-E）。
 
 ## Drawbacks
@@ -913,8 +859,8 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 风险 | 缓解 |
 |---|---|
 | 引用的 skill 改了名：本仓库的 doc-review 已改名 spec-review（c44e983） | 688cace 已改用新名；见 QUES-D |
-| 安装时的接口选择没处保存，下次调用读不到 | 记在项目的 `CLAUDE.local.md`（QUES-C） |
-| 多个会话同时编辑 tracker，抢同一个 brief | 开工前先 claim，指派即占用（DSGN-C） |
+| 换用的 skill 没处保存，下次调用读不到 | 写在地图的 Notes 里（DSGN-F） |
+| 多个会话同时编辑 tracker，抢同一个 brief | 开工前先 claim；两个会话同时认领，早的算数（DSGN-C） |
 
 ## Open Questions
 
@@ -930,6 +876,7 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | QUES-H | 不是 SDD 的仓库配了 tracker，但仓库里没有写着「Wayfinding operations」一节的说明文档时，地图和 brief 的操作照什么做？ | 已定：用户 2026-12-25（会话 3614a260）：「GitHub 就照已有的做法，别的系统停下问我」；见 DSGN-F | cicidi | no |
 | QUES-I | 第一次安装时用户答「use <name>」，但项目里没有这个 skill，怎么办？ | 已定：用户 2026-12-25（会话 3614a260）：「告诉我没有这个 skill，再问一次」；见 DSGN-F | cicidi | no |
 | QUES-J | 没有打开着的 brief、路还不清楚，Not yet specified 里又没有能说清楚的内容，怎么办？ | 已定：用户 2026-12-25（会话 3614a260）：「再做一轮大范围的访谈」；见 DSGN-H | cicidi | no |
+| QUES-K | 「安装时逐个问四个接口」这段设置删掉，换 skill 改成写在地图的 Notes 里，用户同意吗（PRD-E、DSGN-F）？ | 未定：agent 2026-12-28 按建议先删了，因为没有找到用过它的项目；等用户确认。不同意就从 git 里取回 | cicidi | no |
 
 ## Reversibility
 
@@ -979,3 +926,6 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.6.0 | 2026-12-27 | Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 `Tracker:` 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
 | 0.7.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.8.0 | 2026-12-28 | DSGN-C：指出这些操作现在有命令（spec-ticket 的 ARD-Y）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.9.0 | 2026-12-28 | `SKILL.md` 改用 spec-ticket 的命令（SDD 的 ARD-EM）：DSGN-C、F、J、K 照改，新增 DSGN-O 和 QUES-K；Flow 里找 tracker、前沿、操作、标签、关口几张图改成新的步骤，「第一次安装时的配置」换成「换掉一个默认的 skill」。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.9.1 | 2026-12-28 | DSGN-O：Map 里先访谈用户，别的 skill 不能代替访谈。这条规则原来写在 spec-pipeline 里，那几个文件删掉以后由本 skill 写。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.10.0 | 2026-12-28 | 试用后修改 DSGN-O 和 Flow：什么行拦住 Downstream，目录怎么建，谁认领 research brief，决定何时写进 spec，分拣前先存答案。按例外做（ARD-ED；这次改动是用户要求的） |

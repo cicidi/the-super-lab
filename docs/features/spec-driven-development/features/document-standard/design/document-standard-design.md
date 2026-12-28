@@ -168,7 +168,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 **frontmatter。** 每篇已提交的文档开头都有。每篇都要写的是 `feature`、`type` 和 `state`，例如 `state: draft`；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 [Frontmatter](SPEC-STANDARD.md#frontmatter-must)。表示文档健康状况的字段叫 `health`，不叫 `status`（[ARD-D](../../../decision-history/spec-driven-development-decision-history.md#ard-d)）。研究类题目的 `type` 取值和必需章节见 research-standard design 的 [DSGN-B](../../research-standard/design/research-standard-design.md#dsgn-b--文档类型目录文件名行数上限)、[DSGN-D](../../research-standard/design/research-standard-design.md#dsgn-d--每种文档的必需章节)。
 
-**必需章节。** 每种文档有固定的 `##` 章节。标题照写英文原文，不翻译、不编号、不改名；可以另外加章节。例如 design 要有 Problem Statement、Solution、Open Questions 这几节，Drawbacks 可省。必需的章节不适用时，保留标题，写一句原因或一个链接。完整的清单见 SPEC-STANDARD.md 的 [Required sections](SPEC-STANDARD.md#required-sections-must)。几条的来由：
+**必需章节。** 每种文档有固定的 `##` 章节。标题照写英文原文，不翻译、不编号、不改名；可以另外加章节。例如 design 要有 Problem Statement、Solution、Open Questions 这几节，Drawbacks 可省。必需的章节不适用时，保留标题，写一句原因或一个链接。完整的清单见 SPEC-STANDARD.md 的 [Required sections](SPEC-STANDARD.md#required-sections-must)。几条规则的来由：
 
 - Problem Statement 下面作者原话的小标题可以保留编号（[ARD-BS](../../../decision-history/spec-driven-development-decision-history.md#ard-bs)）。
 - design 拆成多篇时，必需章节只要求写在入口文件（[ARD-AV](../../../decision-history/spec-driven-development-decision-history.md#ard-av)）。
@@ -205,7 +205,7 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 **做完的留在正文。** 来源：parent PRD 的 PRD-AI（[ARD-EH](../../../decision-history/spec-driven-development-decision-history.md#ard-eh)）。一个条目做完了、定了或者决定不做了，它留在原处，后面的状态标记说明它已经完成，读的人看到标记就可以跳过。它不因为做完了就被删掉或搬走。条目有四类：任务、用例、问题和决定。各用已有的标记，不另造一套。例如定了的问题，回答以「已定」开头，像 `已定（用户 2026-12-25）：不分档`；被推翻的决定划掉，并链到新决定。四类的完整写法见 SPEC-STANDARD.md 的 [Finished items stay](SPEC-STANDARD.md#finished-items-stay-must-ard-eh)。由 spec-write 执行，由 spec-review 检查。
 
-**可读性。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。例如：写完整的句子，关键词串和 `A → B → 失败` 这样的箭头链都不算句子；每个术语和缩写第一次出现时解释，或者链到术语表。全部要求见 SPEC-STANDARD.md 的 [Readability](SPEC-STANDARD.md#readability-must)。几条的来由：
+**可读性。** 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（[ARD-BO](../../../decision-history/spec-driven-development-decision-history.md#ard-bo)，由 parent test-plan 的 TST-V 检查）。例如：写完整的句子，关键词串和 `A → B → 失败` 这样的箭头链都不算句子；每个术语和缩写第一次出现时解释，或者链到术语表。全部要求见 SPEC-STANDARD.md 的 [Readability](SPEC-STANDARD.md#readability-must)。几条规则的来由：
 
 - 整套 spec 只有一份术语表，在 [parent design 的附录](../../../design/spec-driven-development-design.md#glossary)；新术语加到那里。没有 parent 的 feature 不必有术语表。自己起的名字和照搬的行话，每一篇各解释一次（[ARD-DZ](../../../decision-history/spec-driven-development-decision-history.md#ard-dz)；不分新旧，ARD-EB）。
 - 这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（parent PRD 的 PRD-AC，[ARD-DN](../../../decision-history/spec-driven-development-decision-history.md#ard-dn)），由检查脚本 `wording` 检查；网页由 markdown 生成，所以只查 markdown。
@@ -231,7 +231,7 @@ KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是�
 
 #### DSGN-F — 编号，以及怎么改已有正文
 
-**编号。** 需要被引用的条目都用「前缀加字母」编号，例如需求 `PRD-A`、design 的规则小节 `DSGN-AA`、决定 `ARD-B`、测试用例 `TST-C`。编号只用字母，`PRD-1` 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 `skill-factory/ARD-R`。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 [IDs](SPEC-STANDARD.md#ids-must)。研究类题目的前缀见 research-standard design 的 [DSGN-E](../../research-standard/design/research-standard-design.md#dsgn-e--编号规则)。几条的来由：
+**编号。** 需要被引用的条目都用「前缀加字母」编号，例如需求 `PRD-A`、design 的规则小节 `DSGN-AA`、决定 `ARD-B`、测试用例 `TST-C`。编号只用字母，`PRD-1` 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 `skill-factory/ARD-R`。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 [IDs](SPEC-STANDARD.md#ids-must)。研究类题目的前缀见 research-standard design 的 [DSGN-E](../../research-standard/design/research-standard-design.md#dsgn-e--编号规则)。几条规则的来由：
 
 - 编号一旦写进文档就不变，用过的也不再给别的条目用。只有避不开时才改，例如修正不合规的编号，并且记一条 ARD；这时留新旧编号对照表和旧锚点，旧链接才不会失效（[ARD-AP](../../../decision-history/spec-driven-development-decision-history.md#ard-ap)）。
 - 没有编号、被别处引用的一段话用 `REF` 编号。它在整个 `docs/features/` 里唯一，所以引用时不带 feature（ARD-EF）。
@@ -325,7 +325,7 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 来源：parent PRD 的 [PRD-AJ](../../../prd/spec-driven-development-prd.md)，决定是 [ARD-EM](../../../decision-history/spec-driven-development-decision-history.md#ard-em)。
 
 `tools/spec.py` 写 spec 里格式固定的部分：文件、编号、链接、版本号、状态标记和决定。写成什么样，由 [SPEC-STANDARD.md](SPEC-STANDARD.md) 规定；那里的格式改了，脚本在同一个 PR 里跟着改。
-它写在本篇，不写在某个 skill 的契约里，因为几个 skill 都要写这些格式，而格式就是本篇定的。
+脚本的用法写在本篇，不写在某个 skill 的契约里，因为几个 skill 都要写这些格式，而格式就是本篇定的。
 检查格式的是另一组脚本，见 spec-checks 的 [DSGN-C](../../spec-checks/design/spec-checks-design-rules.md#dsgn-c--spec-检查器)。
 
 **怎么调用。** 在要写的那个仓库里运行 `python3 ${CLAUDE_PLUGIN_ROOT}/tools/spec.py <命令>`。它处理当前目录所在的仓库，不是脚本自己所在的仓库。它需要 Python 3 和 git，不需要 `gh`、`ww` 或 PyYAML。
@@ -523,3 +523,4 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 0.14.1 | 2026-12-27 | 按 parent 的 ARD-EK 删减，规则没有变：Solution、Implementation Decisions、DSGN-C、DSGN-G 和 Testing Decisions 里本篇或 decision-history 已经写过的话去掉，或改成引用；DSGN-B 去掉检查脚本逐行认流程图的说法，留下怎样的流程图不计入行数；整节去掉 Further Notes（2026-11-07 那批规则挪到哪里的记录，和一个已经不成立的旧目录例子）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | 规则的准确说法改为只写在同目录的 `SPEC-STANDARD.md`，skill 里的那一份由脚本复制（parent 的 ARD-EL）。DSGN-B 到 DSGN-O 里的条件、取值和对照表换成指向它的链接，编号、标题、来源、理由和解释用的表留着；原来只写在本篇的规则先补进了 `SPEC-STANDARD.md`。DSGN-D 的「一起推送」订正为「一起提交」（ARD-CF）。新增 QUES-K、QUES-L。对照审查后，补回漏掉的条件（例如没写 feature 名的编号指本篇所在的 feature），各条加上例子；发现检查脚本的漏洞改为新开任务，因为 IMPL-P 已经做完。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2026-12-28 | 新增 DSGN-P：`tools/spec.py` 的命令、状态的写法、退出码和限制（parent 的 PRD-AJ、ARD-EM）。DSGN-D：INDEX 由 `spec.py index` 更新，不是整个重新生成。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |

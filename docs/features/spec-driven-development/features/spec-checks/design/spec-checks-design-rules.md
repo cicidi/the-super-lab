@@ -106,6 +106,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 | 同一个 feature 的同一类文档里，一个编号定义了两次 | `ids` | 问题 |
 | PRD 的编号没有出现在任何 design 文档里。分篇和下级 feature 的 design 都算；一篇 design 都没有时不查 | `test_trace` | 问题 |
 | 正文链到已划掉的决定 | `struck_ard_link` | 问题 |
+| 决定表里划掉了一行，却没有写被哪条取代 | `decision_log` | 问题 |
 | `decision-history/` 和 `judgment-log/` 目录以外的正文里有删除线 | `strikethrough` | 问题 |
 | 「子问题归属」表里的归属不是规定的三种之一。后面可以加备注，例如 `AI 查（问学校）` | `ownership` | 问题 |
 | markdown 文件不在文档类型的目录里 | `paths` | 问题 |
@@ -189,7 +190,7 @@ design 里新加一行 MUST 规则而没有进清单，前三个工具都不会�
 这里的样例（代码里叫 fixture）指为了测试而保留的一小棵文档目录。
 反例故意违反一条规则，对应的检查必须把它报出来。正例是对的，任何检查都不能报它。
 用例本身由 SDD 的 test-plan 规定（那里的 [TST-B](../../../test-plan/spec-driven-development-test-plan.md#tst-b--检查脚本的反例和正例)）。
-下面的工具证明 PRD-D：没有一个它查得出来的样例，就不信任一个检查模块。
+下面的工具证明 PRD-D：一个检查模块至少要有一个它查得出来的样例，才会被信任。
 
 | 工具 | 做什么 | 通过时打印 | 退出码 |
 |---|---|---|---|
@@ -323,3 +324,5 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.14.2 | 2026-12-28 | DSGN-D：`checks/README.md` 已经列全 |
 | 0.15.0 | 2026-12-28 | DSGN-E：清单也扫描 `SPEC-STANDARD.md`，写明怎样留住编号；`registry_provenance` 改查每个 MUST 小节（SDD 的 ARD-EL） |
 | 0.16.0 | 2026-12-28 | DSGN-C：新增 `--ready`，说一个 feature 能不能开始写计划。DSGN-D：`test_trace` 和 `struck_links` 改为查每个 feature；列出新增和改过的检查，六种算问题、六种只提醒；写明编号怎么算。新增 DSGN-Z：`build_sdd_site.py --check` 查网页是不是最新（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.17.0 | 2026-12-28 | DSGN-D：划掉的决定没有写被哪条取代时，decision_log 报问题。SDD 的 TST-F 里模型划掉过仍有效的决定 |
