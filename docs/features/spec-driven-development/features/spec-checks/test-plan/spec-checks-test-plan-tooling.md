@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # Spec Checks — 测试计划分篇：检查、评测和闸门
 
 本篇是[测试计划入口](spec-checks-test-plan.md)的一个分篇。
-入口有 TST-A 到 TST-C 三个用例；本篇的 TST-D 到 TST-AA、TST-AI、TST-AM 和 TST-AN 对应 [PRD 工具分篇](../prd/spec-checks-prd-tooling.md)的 PRD-C 到 PRD-V，并在最后给出整个 feature 的需求和用例对照表。
+入口有 TST-A 到 TST-C 三个用例；本篇的 TST-D 到 TST-AA、TST-AI、TST-AM 和 TST-AN 对应 [PRD 工具分篇](../prd/spec-checks-prd-tooling.md)的 PRD-C 到 PRD-V。
 被测的行为写在 [design](../design/spec-checks-design.md) 的各个分篇里。
 
 这些工具很多是为了跑 spec-driven-development 这个 feature（下面叫 SDD）的用例而做的。
@@ -41,7 +41,7 @@ last_verified: 2026-12-25
 | TST-L | PRD-I、PRD-B | 改了 spec 文档却没有 `Tracker:` 一行或 `Spec-Review:` 一行的提交被拦下；不含 spec 文档的提交通过；只改任务状态和测试结果的提交不用第二行；报告路径指到仓库外的也被拦下。这是 SDD 的 TST-AE | `test_commit_gates.py`，例如 `test_spec_doc_without_tracker_line_is_stopped`、`test_spec_doc_without_review_line_is_stopped`、`test_commit_without_spec_docs_passes_both_gates`、`test_marks_alone_need_a_tracker_line_and_no_review`、`test_review_line_that_names_no_review_report_is_stopped` | 通过 2026-12-26 |
 | TST-M | PRD-I | 暂存了格式不对的 skill 文件的提交，被 `pre-commit` 钩子拦下 | 钩子没有测试，要在一次性的克隆里手工试。检查脚本自己的用例在 skill-factory 的 test-plan 里（那里的 TST-A 到 TST-C） | 未跑 |
 | TST-N | PRD-I、PRD-K | 从 linked worktree 启动的 `pre-push` 钩子和测试，不作用到真的仓库上 | `test_commit_gates.py` 的 `test_pre_push_does_not_pass_git_dir_on` 和 `test_the_tests_leave_alone_the_repository_git_dir_points_at` | 通过 2026-12-25 |
-| TST-O | PRD-I、PRD-K、PRD-O | 结论过期的 push 被拦下：没有 `claude` 命令行时钩子说出要运行什么；有的时候它重新判分，全部通过就提交两个结论文件并要求再 push 一次，有条目没通过就把文件留在工作目录里不提交 | 没有自动测试。引入钩子的 commit `d7211bf` 说当时在一个沙盒克隆里手工试过；那以后钩子改过（commit `6254d15`、`a20cb99`）。2026-12-26 在临时克隆里用一个假的 `claude` 命令把三条路各走了一遍，没有真的调用模型 | 通过 2026-12-26 |
+| TST-O | PRD-I、PRD-K、PRD-O | 结论过期的 push 被拦下：没有 `claude` 命令行时钩子说出要运行什么；有的时候它重新判分，全部通过就提交两个结论文件并要求再 push 一次，有条目没通过就把文件留在工作目录里不提交 | 没有自动测试。手工做：在临时克隆里用一个假的 `claude` 命令把三条路各走一遍。最近一次就是这样跑的，没有真的调用模型 | 通过 2026-12-26 |
 | TST-P | PRD-K、PRD-P | 结论文件的指纹和现在的内容不一样就失败；票按 5 次里 4 次一致来算；只统计问到的编号；文件头带行数 | `test_judge_freshness.py` 的 `test_judgments_match_current_corpus`；`test_judge_aggregate.py` 的 `test_four_of_five_pass_is_pass`、`test_three_of_five_is_disputed_and_needs_audit`、`test_missing_vote_counts_as_fail`、`test_only_asked_ids_are_kept`、`test_file_headers_carry_line_counts` | 通过 2026-12-25 |
 | TST-Q | PRD-J | 找不到 `claude` 命令行时，判分脚本、生成 gold 的脚本和可读性运行各报一句话就停，什么都不写 | 没有测试。在 PATH 里没有 `claude` 的环境下手工运行 `tools/judge_claude.py`（两个目标）、`tools/run_gold_eval.py` 和 `tools/run_readability.py` | 通过 2026-12-25 |
 | TST-R | PRD-J | 没有任何 workflow、也没有机械闸门的任何一步调用模型；没有工具自己读 API 密钥 | 没有测试；读三个 workflow 和闸门脚本，并在 `tools/`、钩子和 workflow 里搜调用模型的两个模块名和密钥变量名 | 通过 2026-12-25 |
@@ -81,29 +81,7 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 
 ## Traceability
 
-| 需求 | 用例 |
-|---|---|
-| PRD-B | TST-L |
-| PRD-C | TST-A、TST-D、TST-AP |
-| PRD-D | TST-E、TST-F、TST-G、TST-AO |
-| PRD-E | TST-H、TST-I |
-| PRD-G | TST-J |
-| PRD-H | TST-K、TST-V |
-| PRD-I | TST-L、TST-M、TST-N、TST-O、TST-AQ、TST-AR |
-| PRD-J | TST-Q、TST-R、TST-AI、TST-AM、TST-AN、TST-AO、TST-AS、TST-AT |
-| PRD-K | TST-N、TST-O、TST-P |
-| PRD-L | TST-S、TST-AM |
-| PRD-M | TST-T、TST-U |
-| PRD-O | TST-O |
-| PRD-P | TST-P、TST-AS |
-| PRD-Q | TST-W |
-| PRD-R | TST-X |
-| PRD-S | TST-Y |
-| PRD-T | TST-AA |
-| PRD-U | TST-V、TST-AS |
-| PRD-V | TST-Z |
-| PRD-F4 | TST-B、TST-E |
-| PRD-N1 | TST-A、TST-D |
+哪条需求由哪些用例覆盖，写在上面 [Test Cases](#test-cases) 每一行的「覆盖」一栏；[入口](spec-checks-test-plan.md#test-cases)的 TST-A 覆盖 PRD-C 和 PRD-N1，TST-B 覆盖 PRD-F4。
 
 ## Change Log
 
@@ -124,3 +102,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.11.1 | 2026-12-27 | TST-G：语义案例不再写个数（SDD 加了两个案例，IMPL-BG）；重跑，通过 |
 | 0.12.0 | 2026-12-27 | 新增 TST-AT：BAD-A 由脚本判（ARD-G） |
 | 0.13.0 | 2026-12-27 | TST-AO、TST-AM：两个执行器默认跑 3 次，怎样算通过由 SDD 的 TST-BP 测（SDD 的 ARD-EJ）；重跑，通过 |
+| 0.13.1 | 2026-12-27 | TST-O 去掉以前几次怎么试的经过；需求和用例的对照表和「覆盖」一栏重复，改成一句话。用例、手工步骤和结果都没有动（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |

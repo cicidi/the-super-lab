@@ -176,9 +176,7 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 
 ## Testing Decisions
 
-- parent test-plan 的 TST-R：网页不能比 markdown 旧。
-- parent test-plan 的 TST-U：网页有「隐藏删除线」按钮，二级标题比三级标题大。
-- 可选（NICE）：spec-review 抽查网页里是否包含 markdown 中所有的 PRD、DSGN、TST 编号。
+见 parent test-plan 的 [TST-R](../../../test-plan/spec-driven-development-test-plan.md#tst-r--网页不能比-markdown-旧)、[TST-U](../../../test-plan/spec-driven-development-test-plan.md#tst-u--问题编号任务依赖删除线字号) 和 [TST-W](../../../test-plan/spec-driven-development-test-plan.md#tst-w--网页插图与样式)。可选（NICE）：spec-review 抽查网页里是否包含 markdown 中所有的 PRD、DSGN、TST 编号。
 
 ## Out of Scope
 
@@ -254,3 +252,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Problem Statement 里的「L1 永远不删」注明出处是入口 design 的 DSGN-I（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | DSGN-N-K 里的 DSGN-N-L、DSGN-N-F 带上链接（SDD 的 ARD-EF） |
+| 0.1.3 | 2026-12-27 | Testing Decisions 里抄的用例内容去掉，改成引用 parent test-plan 的 TST-R、TST-U，并补上 TST-W；spec-review 抽查编号的一条留着（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |

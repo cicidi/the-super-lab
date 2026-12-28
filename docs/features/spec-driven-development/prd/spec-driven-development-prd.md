@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.72"
+version: "1.0.73"
 last_verified: 2026-12-27
 ---
 
@@ -88,9 +88,9 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **目标：** 任何有门槛的难题，都能拆成三类小问题：AI 能查的、人要决定的、可以交给 AI 执行的。拆完写成一套本科生读得懂、前后一致、结论有依据的 spec。
 
-**验收方式：** 看 test-plan 的测试结果，包括机械检查、对 iPhone 案例的评测分数、可读性测试（[test-plan](../test-plan/spec-driven-development-test-plan.md)）。这些是评测指标，用来判断 skill 好不好用。
+**验收方式：** 看 test-plan 的测试结果，包括机械检查、对 iPhone 案例的评测分数、可读性测试（[test-plan](../test-plan/spec-driven-development-test-plan.md)）。
 
-**产品级成功指标：** 例如「用了 SDD 的人，决策是否真的更好」。怎么量、基线是多少，目前还定不下来，延后处理（PRD-G，[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
+**产品级成功指标：** 例如「用了 SDD 的人，决策是否真的更好」。延后处理，见下面的 PRD-G（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
 
 ## User Stories
 
@@ -118,7 +118,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-C**：AI 每次改 `docs/` 下的文档，必须同时满足两条：不超过 10 行，并且不超过 200 字符；新建一个文件不算在内（[ARD-CE](../decision-history/spec-driven-development-decision-history.md#ard-ce)）。更大的改动拆成多次；AI 认为需要一次大改时，说明改哪里、大约多少行、为什么不拆，申请例外，人同意后一次改完，并记在 Change Log 里（[ARD-ED](../decision-history/spec-driven-development-decision-history.md#ard-ed)）。
 
-**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。Mermaid 流程图代码块里的行不计入（[ARD-DH](../decision-history/spec-driven-development-decision-history.md#ard-dh)）。`## Open Questions` 一节里那张未决问题表的行也不计入（[ARD-DJ](../decision-history/spec-driven-development-decision-history.md#ard-dj)）。各类文档的具体上限见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)。
+**PRD-D**：每篇文档有行数上限，最长不超过 1,000 行，因为太长的文档几乎没法维护。decision-history 例外，不设上限：它只增不减（[ARD-E](../decision-history/spec-driven-development-decision-history.md#ard-e)）。各类文档的具体上限，以及哪些行不计入，见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)。
 
 **PRD-E**：规定文档放在哪个目录、文件叫什么名字、目录之间是什么关系（parent、sub-feature、peer）。具体规则见 document-standard 的 [DSGN-B](../features/document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)。
 
@@ -144,7 +144,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-P**：最终交付物是 spec-write、spec-review，以及负责进度规则的 wayfinder 三个 skill（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。用它们写出来的 spec，要满足 PRD-K 到 PRD-O。
 
-**PRD-Q**：书写、命名、检查、更新，以及 PRD-K 到 PRD-O，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出四个例子：盖 shed、北京旅游、数学题、股票。skill 好不好用，只看测试结果。
+**PRD-Q**：书写、命名、检查、更新，以及 PRD-K 到 PRD-O，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出 PRD-K 的四个例子。skill 好不好用，只看测试结果。
 
 **PRD-R**：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（ARD-CZ）；design 里写了的名字改了，design 跟着改（[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。
 
@@ -170,23 +170,20 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AG**：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「引用」（[ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef)）。
 
-**PRD-AH**：design 里的代码细节，写到不读代码也能看懂这个设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写，再细的不写。分界见 document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)（[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。
+**PRD-AH**：design 里的代码细节，写到不读代码也能看懂这个设计为止，再细的不写。哪些可以写、哪些不写，见 document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)（[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。
 
-**PRD-AI**：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。任务、用例、未决问题和决定各用已有的标记，写法见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」（[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。
+**PRD-AI**：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。管哪几类条目、标记怎么写，见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」（[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。
 
 ## Out of Scope
 
-- 真实下单、订票、交易。执行只做到 mock MCP 的调用记录（PRD-O）。
+- 真实下单、订票、交易（PRD-O）。
 - 多人决定的细致仲裁规则，例如两个决定时间相同怎么办。目前互相冲突的决定以哪条为准，见 PRD-F。
-- 在本仓库为四个非软件例子建 gold。例子写进 skill 正文，gold 放在别处（PRD-K、PRD-Q）。
+- 在本仓库为四个非软件例子建 gold；gold 放在别处（PRD-K）。
 - 把已有的不合规文档批量迁移到新标准。
-- skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 PRD-AA 的文档版本号是两回事：每次 build 把 PRD 的 `version` 末位加 1 再印进 skill（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
+- skill 和 spec 的迁移策略。skill 的版本只做来源标记，和 PRD-AA 的文档版本号是两回事（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)）。
 - 把决定之间的依赖画成决策树图。PRD-AB 先记下依赖、做提醒；图以后再做。
 
 ## Resources Needed
-
-- spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），和一份 test-plan。不需要数据库。外部服务：评测用的 `claude` CLI（ARD-DG），以及检查网站用的 GitHub Actions；网站部署在本机（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)）。
-- 评测需要登录好的 `claude` CLI（Claude Haiku，ARD-DG），以及生成 gold 跑 3 次、复核跑 5 次的费用。跑分结果和报告不提交，复核结论文件 `judgments/` 要提交（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
 进入下游前，PRD 要写清的五项（pipeline design 的 PIPE-E-B）：
 
@@ -195,8 +192,8 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 限制 | 每次改动的大小有上限（PRD-C）；文档行数有上限（PRD-D） |
 | 偏好 | not apply |
 | 时间 | not apply |
-| 资源 | 上面列出的 `claude` CLI 和评测费用 |
-| 工具 | spec-write、spec-review、`run_spec_checks.py` 检查脚本、mock MCP 服务器（PRD-O）、检查网站的 GitHub Actions |
+| 资源 | 评测需要登录好的 `claude` CLI（Claude Haiku，ARD-DG），以及生成 gold 和复核的费用，各跑几次见 [ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)。不需要数据库 |
+| 工具 | spec-write、spec-review、wayfinder 三个 skill，前两个要读的三份标准文件（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)），一份 test-plan，`run_spec_checks.py` 检查脚本，mock MCP 服务器（PRD-O），检查网站用的 GitHub Actions；网站部署在本机（[ARD-DA](../decision-history/spec-driven-development-decision-history.md#ard-da)） |
 
 ## Change Log
 
@@ -249,3 +246,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.8.0 | 2026-12-27 | 新增 PRD-AH：design 的代码细节写到不读代码也能看懂设计为止；PRD-R：design 里写了的名字改了，design 跟着改（ARD-EG） |
 | 0.9.0 | 2026-12-27 | 新增 PRD-AI：做完的事留在正文，带状态标记（ARD-EH） |
 | 0.10.0 | 2026-12-27 | PRD-J：做 spec 的事从 spec-write 开始，它先说明现在在哪一步；提交前由它询问，用户同意就由它调用 spec-review（ARD-EI） |
+| 0.10.1 | 2026-12-27 | 按 ARD-EK 删减，要求都没有变：PRD-D、Q、AH、AI 和 Goals、Out of Scope 里，别处已经写全的细节改成引用；Resources Needed 里列表和表格说了两遍，合并成一张表。按例外做（ARD-ED；这次改动是用户要求的） |

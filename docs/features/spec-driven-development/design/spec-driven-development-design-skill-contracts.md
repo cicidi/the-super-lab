@@ -35,6 +35,8 @@ spec-write 和 spec-review 各有自己的 spec，它们的契约和流程图在
 
 skill 里点名的检查脚本和建站脚本用哪一份、在哪里运行，见 parent design 的 [DSGN-D](spec-driven-development-design.md#dsgn-d)（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。
 
+新增 skill 时，先在本篇的契约表里加一行，再写它的 `SKILL.md`；去掉一个 skill，要同一批修改 pipeline design 和 test-plan。契约改了，要同步检查 document-standard 和 pipeline 里相关的 DSGN、PIPE 规则。spec-review 审 skill 时，对照契约所在的那一篇。
+
 几项能力落在哪里：
 
 | 能力 | 落点 |
@@ -50,11 +52,11 @@ skill 里点名的检查脚本和建站脚本用哪一份、在哪里运行，�
 
 本节画出 spec-organize 从开始到结束的每一步和每一个分支。spec-write 和 spec-review 的流程图在它们各自的 design 里。
 
-图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
+图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。
 
 ### spec-organize
 
-图按 `skills/spec-organize/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+图按 `skills/spec-organize/SKILL.md` 和它旁边的方法文件画成。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 #### spec-organize：分流
 
@@ -1138,39 +1140,10 @@ flowchart TD
   del --> done
 ```
 
-## User Stories
-
-- 作为调用 skill 的人，我想知道每个 skill 什么时候用、要给它什么、它会产出什么。
-- 作为审查的人，我希望写和审的职责不重叠，每条标准规则只在一个地方有正式说法。
-- 作为维护 skill 的人，我希望修改 `SKILL.md` 不会悄悄改变契约；契约要变，先改写着它的那一篇。
-
-## Implementation Decisions
-
-- **以谁为准：** 本篇、各 skill 的 design 和 `SKILL.md` 说法不一样时以谁为准、先改哪一边，见 Solution 的 [REF-APG](#ref-apg)（ARD-DL）。这条沿用「按关注点分权威」的原则（document-standard 的 DSGN-G）。
-- **故意不定义：** 失败处理、迁移、信息来源可信度分级、数据清理；版本只是来源标记，每次 build 末位加 1（[ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)，重述已划掉的 ARD-AF）。
-- **四个例子：** spec-write、spec-review 的正文都要提到盖 shed、北京旅游、数学题、股票（PRD-Q）。它们只是说明用的例子，不是本仓库的 gold。
-- **暂时测不了的：** 阶段编排的执行效果（wayfinder 写没写规则由 TST-AA 检查）、单次改动大小、不同模型之间的偏差，按 [PRD-I](../prd/spec-driven-development-prd.md) 标为 `Unverified`。
-
-## Testing Decisions
-
-- TST-S：spec-write、spec-review 的 `SKILL.md` 都包含四个例子。
-- TST-O、TST-P：PRD 的每条需求都能在 design 里找到对应；归属、证据、`UNKNOWN` 写得对。
-- TST-Q：mock MCP 调用打印出记录，并且没有真实副作用。
-- TST-V：每篇文档本科生读得懂。
-- TST-AA：wayfinder 的 `SKILL.md` 写明进度规则。
-- TST-AE：提交说明里缺 `Tracker:` 一行或 `Spec-Review:` 一行时，git 钩子拦下提交。
-- 暂时测不了：阶段编排的执行效果（pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-H）、单次改动大小（PRD-C）、不同模型之间的偏差（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
-
 ## Out of Scope
 
-- 故意不定义的事项，见上面 Implementation Decisions。
-- 已有不合规文档的迁移。
+- 失败处理、数据清理这类故意不定义的事项，和旧文档的迁移，见 [ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck)。
 - 每个 skill 具体的 prompt 措辞，由 `SKILL.md` 自己决定。
-
-## Further Notes
-
-- 新增 skill 时，先在本篇的表里加一行，再写它的 `SKILL.md`。
-- 契约改了，要同步检查 document-standard 和 pipeline 里相关的 DSGN、PIPE 规则。
 
 ## Alternatives Considered
 
@@ -1180,19 +1153,6 @@ flowchart TD
 ## Drawbacks
 
 - 多了一层：改 skill 的行为，要同时改契约所在的那一篇和 `SKILL.md`。
-
-## Risks and Mitigations
-
-- **`SKILL.md` 和契约慢慢不一致：** 冲突时以契约为准；spec-review 审 skill 时对照契约所在的那一篇。
-
-## Open Questions
-
-本 feature 的未决问题统一记在 [parent design 的 Open Questions](spec-driven-development-design.md#open-questions)。和本篇有关的是 QUES-A（交付的 skill 怎么带上标准文件）和 QUES-C（新工具要不要进契约表）。
-
-## Reversibility
-
-- 契约修改可以撤回：改回本篇和 `SKILL.md` 即可，没有数据要迁移。
-- 新增 skill 只要在表里加一行；去掉一个 skill，要同一批修改 pipeline design 和 test-plan。
 
 ## Change Log
 
@@ -1232,3 +1192,4 @@ flowchart TD
 | 0.3.0 | 2026-12-27 | 订正 内容分级：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | spec-organize 的四张流程图跟着 skill 改：代码细节写到不读代码也能看懂设计为止；design 里写了的名字改了，spec 跟着改；有契约文件时 design 不整份抄（ARD-EG） |
 | 0.5.0 | 2026-12-27 | 「精简文档」的流程图第 6 步跟着 skill 改：也不删做完的条目和它的标记（ARD-EH） |
+| 0.5.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变，流程图一张没动：User Stories、Implementation Decisions、Testing Decisions、Further Notes、Risks and Mitigations、Open Questions、Reversibility 七节里别处写过的去掉，只写在这里的四句搬进 Design（增减 skill、改契约和审 skill 时要做什么）；Flow 开头去掉画图时对照的提交号，和图里已经不用的「没有写」的说明。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="spec-checks--测试计划分篇检查评测和闸门">Spec Checks — 测试计划分篇：检查、评测和闸门</h2>
-<p>本篇是<a href="spec-checks-test-plan.html">测试计划入口</a>的一个分篇。 入口有 <a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="spec-checks-test-plan.html#TST-C">TST-C</a> 三个用例；本篇的 <a class="id-ref" href="#TST-D">TST-D</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 和 <a class="id-ref" href="#TST-AN">TST-AN</a> 对应 <a href="../prd/spec-checks-prd-tooling.html">PRD 工具分篇</a>的 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a>，并在最后给出整个 feature 的需求和用例对照表。 被测的行为写在 <a href="../design/spec-checks-design.html">design</a> 的各个分篇里。</p>
+<p>本篇是<a href="spec-checks-test-plan.html">测试计划入口</a>的一个分篇。 入口有 <a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="spec-checks-test-plan.html#TST-C">TST-C</a> 三个用例；本篇的 <a class="id-ref" href="#TST-D">TST-D</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 和 <a class="id-ref" href="#TST-AN">TST-AN</a> 对应 <a href="../prd/spec-checks-prd-tooling.html">PRD 工具分篇</a>的 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a>。 被测的行为写在 <a href="../design/spec-checks-design.html">design</a> 的各个分篇里。</p>
 <p>这些工具很多是为了跑 spec-driven-development 这个 feature（下面叫 SDD）的用例而做的。 下面的用例和 SDD 的某个用例是同一件事时，会写明「SDD 的 TST-某某」，通过条件在 <a href="../../../test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a> 里，不重复。 没写目录的测试文件都在 <code>skills/spec-organize/tests/</code> 下。</p>
 <p>本篇用到的几个词：机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本；CI 指 push 之后在 GitHub 服务器上自动运行的 workflow；git 钩子是 git 在提交或 push 时自己运行的脚本；反例是一个检查必须报出来的坏样本，正例是任何检查都不能报的好样本；复核结论文件记着模型对每条规则的结论，指纹是它判的那份内容的摘要。</p>
 <h3 id="test-cases">Test Cases</h3>
@@ -153,7 +153,7 @@
 <td id="TST-O"><a id="tst-o"></a><a class="id-ref" href="#TST-O">TST-O</a></td>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-I">PRD-I</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-O">PRD-O</a></td>
 <td>结论过期的 push 被拦下：没有 <code>claude</code> 命令行时钩子说出要运行什么；有的时候它重新判分，全部通过就提交两个结论文件并要求再 push 一次，有条目没通过就把文件留在工作目录里不提交</td>
-<td>没有自动测试。引入钩子的 commit <code>d7211bf</code> 说当时在一个沙盒克隆里手工试过；那以后钩子改过（commit <code>6254d15</code>、<code>a20cb99</code>）。2026-12-26 在临时克隆里用一个假的 <code>claude</code> 命令把三条路各走了一遍，没有真的调用模型</td>
+<td>没有自动测试。手工做：在临时克隆里用一个假的 <code>claude</code> 命令把三条路各走一遍。最近一次就是这样跑的，没有真的调用模型</td>
 <td>通过 2026-12-26</td>
 </tr>
 <tr>
@@ -290,95 +290,7 @@
 <p>有测试或有命令的用例都必须通过，门槛是 100%。 <a class="id-ref" href="#TST-K">TST-K</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-U">TST-U</a> 和 <a class="id-ref" href="#TST-V">TST-V</a> 没有自动测试，所以 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-H">PRD-H</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-M">PRD-M</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-O">PRD-O</a> 和 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a> 只靠读文件和手工运行来验证。</p>
 <p>入口的门槛是「已提交的树上 0 个问题」，由入口的 <a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a> 验证。</p>
 <h3 id="traceability">Traceability</h3>
-<div class="table-wrap"><table><thead><tr>
-<th>需求</th>
-<th>用例</th>
-</tr></thead><tbody>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a></td>
-<td><a class="id-ref" href="#TST-L">TST-L</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a></td>
-<td><a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a>、<a class="id-ref" href="#TST-D">TST-D</a>、<a class="id-ref" href="#TST-AP">TST-AP</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-D">PRD-D</a></td>
-<td><a class="id-ref" href="#TST-E">TST-E</a>、<a class="id-ref" href="#TST-F">TST-F</a>、<a class="id-ref" href="#TST-G">TST-G</a>、<a class="id-ref" href="#TST-AO">TST-AO</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a></td>
-<td><a class="id-ref" href="#TST-H">TST-H</a>、<a class="id-ref" href="#TST-I">TST-I</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-G">PRD-G</a></td>
-<td><a class="id-ref" href="#TST-J">TST-J</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-H">PRD-H</a></td>
-<td><a class="id-ref" href="#TST-K">TST-K</a>、<a class="id-ref" href="#TST-V">TST-V</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-I">PRD-I</a></td>
-<td><a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-AQ">TST-AQ</a>、<a class="id-ref" href="#TST-AR">TST-AR</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a></td>
-<td><a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>、<a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AS">TST-AS</a>、<a class="id-ref" href="#TST-AT">TST-AT</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-K">PRD-K</a></td>
-<td><a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-L">PRD-L</a></td>
-<td><a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-AM">TST-AM</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-M">PRD-M</a></td>
-<td><a class="id-ref" href="#TST-T">TST-T</a>、<a class="id-ref" href="#TST-U">TST-U</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-O">PRD-O</a></td>
-<td><a class="id-ref" href="#TST-O">TST-O</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-P">PRD-P</a></td>
-<td><a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AS">TST-AS</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-Q">PRD-Q</a></td>
-<td><a class="id-ref" href="#TST-W">TST-W</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-R">PRD-R</a></td>
-<td><a class="id-ref" href="#TST-X">TST-X</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-S">PRD-S</a></td>
-<td><a class="id-ref" href="#TST-Y">TST-Y</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-T">PRD-T</a></td>
-<td><a class="id-ref" href="#TST-AA">TST-AA</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a></td>
-<td><a class="id-ref" href="#TST-V">TST-V</a>、<a class="id-ref" href="#TST-AS">TST-AS</a></td>
-</tr>
-<tr>
-<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a></td>
-<td><a class="id-ref" href="#TST-Z">TST-Z</a></td>
-</tr>
-<tr>
-<td>PRD-F4</td>
-<td><a class="id-ref" href="spec-checks-test-plan.html#TST-B">TST-B</a>、<a class="id-ref" href="#TST-E">TST-E</a></td>
-</tr>
-<tr>
-<td>PRD-N1</td>
-<td><a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a>、<a class="id-ref" href="#TST-D">TST-D</a></td>
-</tr>
-</tbody></table></div>
+<p>哪条需求由哪些用例覆盖，写在上面 <a href="#test-cases">Test Cases</a> 每一行的「覆盖」一栏；<a href="spec-checks-test-plan.html#test-cases">入口</a>的 <a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a> 覆盖 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 和 PRD-N1，<a class="id-ref" href="spec-checks-test-plan.html#TST-B">TST-B</a> 覆盖 PRD-F4。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -459,6 +371,11 @@
 <td>0.13.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>：两个执行器默认跑 3 次，怎样算通过由 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-BP">TST-BP</a> 测（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）；重跑，通过</td>
+</tr>
+<tr>
+<td>0.13.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-O">TST-O</a> 去掉以前几次怎么试的经过；需求和用例的对照表和「覆盖」一栏重复，改成一句话。用例、手工步骤和结果都没有动（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

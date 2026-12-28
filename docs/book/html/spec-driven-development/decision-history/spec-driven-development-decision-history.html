@@ -47,6 +47,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-EK">ARD-EK</a></td>
+<td>2026-12-27</td>
+<td>删减 SDD 的 spec：流水账和脚本内部的做法删掉，重复的话改成引用编号；准确第一，可读第二，字数最后</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-EJ">ARD-EJ</a></td>
 <td>2026-12-27</td>
 <td>模型写的、模型判的用例跑 3 次，至少 2 次通过算通过；一套这样的用例通过 85% 算整套通过；复核的 5 次 4 票、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 每篇都要通过、干净范例的条件和机械用例不变</td>
@@ -723,6 +728,40 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-ek"></a>
+<a id="ard-ek--删减-sdd-的-spec"></a><h4 id="ARD-EK"><a class="id-ref" href="#ARD-EK">ARD-EK</a> — 删减 SDD 的 spec</h4>
+<p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-ee">ARD-EE</a>, <a href="#ard-ef">ARD-EF</a>, <a href="#ard-eg">ARD-EG</a>, <a href="#ard-eh">ARD-EH</a>, <a href="#ard-h">ARD-H</a></p>
+<p><strong>原因。</strong> 用户 2026-12-27 说：「sdd 写成这样 人怎么看」。当天不算 decision-history 和 Change Log，SDD 的 spec 约有 105,000 个汉字。查下来，多出来的主要是三种：测试和任务的流水账，脚本内部怎么运作，同一件事在几篇里各说一遍。</p>
+<p><strong>证据。</strong> 逐条清单在 <code>raw/research/2026-12-27-trim/</code>：<code>list.md</code> 是全部提议，<code>approved.json</code> 是用户同意的那些。</p>
+<p><strong>规则。</strong> 准确第一，可读第二，字数最后。为了少写字而变得不准确或不好读，就不删。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>怎么处理</th>
+<th>哪些内容</th>
+</tr></thead><tbody>
+<tr>
+<td>删</td>
+<td>流水账：第几次运行、报了几条、当时改了哪些文件。做完的条目、它的标记和最近一次结果留着（<a href="#ard-eh">ARD-EH</a>）</td>
+</tr>
+<tr>
+<td>删</td>
+<td>脚本内部怎么运作，看代码就知道的。命令、参数、数据格式、错误码和设下的规则留着（<a href="#ard-eg">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>改成引用编号</td>
+<td>同一套 spec 里别处已经写全的话（<a href="#ard-ef">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>不动</td>
+<td>流程图（<a href="#ard-ee">ARD-EE</a>）；帮助理解的例子；理由和放弃的方案；测试用例的步骤，尤其是手工做的；隐私规则和填表要求；写给 AI 读的内容，例如 INDEX 和 book 一节</td>
+</tr>
+<tr>
+<td>不动</td>
+<td>绕口但准确的句子。用户说「改短了不好读」</td>
+</tr>
+</tbody></table></div>
+<p><strong>规则没有少。</strong> 下面两篇里少了几句提到 <span class="lvl lvl--must">MUST</span> 或「必须」的话，都是说明和流水账，不是规则：<a href="../features/document-standard/design/document-standard-design.html"><code>document-standard-design.md</code></a> 和 <a href="../impl-plan/spec-driven-development-impl-plan.html"><code>spec-driven-development-impl-plan.md</code></a>。</p>
+<p><strong>放弃的方案。</strong> 全部按清单删，约剩 47,000 个汉字：会丢掉手工测试的步骤、只在一处写过的理由和一条隐私规则。</p>
+<p><strong>谁定的。</strong> 上表每一行都是用户 2026-12-27 逐项说的。哪一段属于哪一行，是 agent 判的。</p>
 <a id="ard-ej"></a>
 <a id="ard-ej--模型判的用例跑-3-次整套过-85"></a><h4 id="ARD-EJ"><a class="id-ref" href="#ARD-EJ">ARD-EJ</a> — 模型判的用例跑 3 次，整套过 85%</h4>
 <p><strong>Depends on:</strong> <a href="#ard-cj">ARD-CJ</a>, <a href="#ard-r">ARD-R</a>, <a href="#ard-bo">ARD-BO</a>, <a href="#ard-dw">ARD-DW</a></p>
@@ -2066,6 +2105,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.8.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-EJ">ARD-EJ</a>：模型写的、模型判的用例跑 3 次、过 2 次算过，整套过 85% 算过（用户 2026-12-27；谁用它、哪四处不变和细则是 agent 定的）。新写的一条超过 10 行，按例外做（<a class="id-ref" href="#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>4.9.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-EK">ARD-EK</a>：删减 SDD 的 spec，准确第一，可读第二，字数最后（用户 2026-12-27）；复核后保留 <a class="id-ref" href="#ARD-DY">ARD-DY</a>、<a class="id-ref" href="#ARD-EB">ARD-EB</a>、<a class="id-ref" href="#ARD-EE">ARD-EE</a>、<a class="id-ref" href="#ARD-EF">ARD-EF</a>、<a class="id-ref" href="#ARD-EG">ARD-EG</a>、<a class="id-ref" href="#ARD-EH">ARD-EH</a>、<a class="id-ref" href="#ARD-H">ARD-H</a>（agent 判的）。新写的一条超过 10 行，按例外做（<a class="id-ref" href="#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

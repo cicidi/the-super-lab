@@ -42,7 +42,7 @@
 <tr>
 <td><strong id="TST-A"><a id="tst-a"></a><a class="id-ref" href="#TST-A">TST-A</a></strong></td>
 <td><code>run_spec_checks.py</code> exit 0 on docs/features</td>
-<td>手工运行；机械闸门对每个顶层 feature 目录各跑一次（<a class="id-ref" href="../design/spec-checks-design.html#QUES-B">QUES-B</a>）。覆盖 PRD-N1</td>
+<td>手工运行；机械闸门对每个顶层 feature 目录各跑一次（<a class="id-ref" href="../design/spec-checks-design.html#QUES-B">QUES-B</a>）。覆盖 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a>、PRD-N1</td>
 <td>通过 2026-12-25</td>
 </tr>
 <tr>
@@ -58,7 +58,7 @@
 <td>不适用：由 skill-factory 规定</td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-D">TST-D</a> 到 <a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-AA">TST-AA</a>、<a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-AI">TST-AI</a>、<a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-AM">TST-AM</a>、<a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-AN">TST-AN</a> 和需求对照表在<a href="spec-checks-test-plan-tooling.html">工具分篇</a>里；QUES 在 design 里。</p>
+<p><a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-D">TST-D</a> 往后的用例在<a href="spec-checks-test-plan-tooling.html">工具分篇</a>里；QUES 在 design 里。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
 <li><code>python3 tools/run_spec_checks.py</code>  </li>
@@ -96,6 +96,11 @@
 <td>0.3.2</td>
 <td>2026-12-26</td>
 <td>工具分篇的用例加上 <a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-AM">TST-AM</a> 和 <a class="id-ref" href="spec-checks-test-plan-tooling.html#TST-AN">TST-AN</a></td>
+</tr>
+<tr>
+<td>0.3.3</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-A">TST-A</a> 写明也覆盖 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a>，因为工具分篇的需求对照表改成了一句引用（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

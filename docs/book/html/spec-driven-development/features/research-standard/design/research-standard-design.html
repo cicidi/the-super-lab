@@ -131,14 +131,6 @@
 </tr>
 </tbody></table></div>
 <p>synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis 为准；单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人（<a class="id-ref" href="../prd/research-standard-prd.html#PRD-D">PRD-D</a>）。其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 和 verification 负责预测的闭环。</p>
-<h3 id="user-stories">User Stories</h3>
-<p>见 <a href="../prd/research-standard-prd.html#user-stories">research-standard PRD</a>。</p>
-<h3 id="implementation-decisions">Implementation Decisions</h3>
-<ul>
-<li>不新增一个专门标明「研究类还是软件类」的配置字段。一篇文档属于哪一类，看它 frontmatter 里的 <code>type</code> 就知道，因为两套类型名不重复（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>）。</li>
-<li>研究的决定和判断都记在本研究自己的 judgment-log 里，不写进 decision-history。</li>
-<li>检查脚本和 skill 怎么实现不在本篇范围内。按本篇修改 spec-write、spec-review 和检查脚本的工作，记在 parent impl-plan 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AC">IMPL-AC</a> 和 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-AD">IMPL-AD</a>。</li>
-</ul>
 <h3 id="design">Design</h3>
 <a id="dsgn-a--什么题目算研究类题目"></a><h4 id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> — 什么题目算研究类题目</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-G">PRD-G</a>。</p>
@@ -178,46 +170,34 @@
 <p>非软件题目不一定是研究类。最后要去执行一件事的题目，例如盖 shed、订行程、买手机，仍然用软件的五个名字；parent 用来打分的 iPhone 购买案例也保持不变。</p>
 <a id="dsgn-b--文档类型目录文件名行数上限"></a><h4 id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> — 文档类型、目录、文件名、行数上限</h4>
 <p>来源：<a class="id-ref" href="../prd/research-standard-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/research-standard-prd.html#PRD-B">PRD-B</a>。</p>
-<p>目录和文件名的规则和 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 一样，只是类型名不同：</p>
+<p>目录和文件名的规则和 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 一样，只是类型名不同：目录是 <code>docs/features/&lt;f&gt;/&lt;类型&gt;/</code>，入口文件名是 <code>&lt;f&gt;-&lt;类型&gt;.md</code>，例如 <code>docs/features/&lt;f&gt;/proposal/&lt;f&gt;-proposal.md</code>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
-<th>目录</th>
-<th>入口文件名</th>
 <th>分篇文件名</th>
 <th>行数上限（<span class="lvl lvl--must">MUST</span>）</th>
 </tr></thead><tbody>
 <tr>
 <td><code>proposal</code></td>
-<td><code>docs/features/&lt;f&gt;/proposal/</code></td>
-<td><code>&lt;f&gt;-proposal.md</code></td>
 <td><code>&lt;f&gt;-proposal-&lt;名词&gt;.md</code></td>
 <td>800</td>
 </tr>
 <tr>
 <td><code>synthesis</code></td>
-<td><code>docs/features/&lt;f&gt;/synthesis/</code></td>
-<td><code>&lt;f&gt;-synthesis.md</code></td>
 <td><code>&lt;f&gt;-synthesis-&lt;名词&gt;.md</code></td>
 <td>1,000</td>
 </tr>
 <tr>
 <td><code>judgment-log</code></td>
-<td><code>docs/features/&lt;f&gt;/judgment-log/</code></td>
-<td><code>&lt;f&gt;-judgment-log.md</code></td>
 <td><code>&lt;f&gt;-judgment-log-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
 <td>不设，只拆分篇</td>
 </tr>
 <tr>
 <td><code>monitoring-plan</code></td>
-<td><code>docs/features/&lt;f&gt;/monitoring-plan/</code></td>
-<td><code>&lt;f&gt;-monitoring-plan.md</code></td>
 <td><code>&lt;f&gt;-monitoring-plan-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
 <td>1,000</td>
 </tr>
 <tr>
 <td><code>verification</code></td>
-<td><code>docs/features/&lt;f&gt;/verification/</code></td>
-<td><code>&lt;f&gt;-verification.md</code></td>
 <td><code>&lt;f&gt;-verification-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
 <td>800</td>
 </tr>
@@ -499,51 +479,12 @@
 </tbody></table></div>
 <p>顶层的研究类 feature 只按上表检查齐备，不按 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 要求五篇都在。研究作为 sub-feature 放在另一个研究下面时，和 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a> 一样：只检查已有的文档。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>本篇是 sub-feature，按 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a> 不单独写 test-plan。检查研究类文档的测试用例是 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a> 和 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AD">TST-AD</a>；证据页的「引用它的判断」一列由 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-AX">TST-AX</a> 测。</p>
+<p>本篇是 sub-feature，按 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-D">DSGN-D</a> 不单独写 test-plan。检查脚本查这些：类型、目录、文件名、行数、必需章节、编号、固定的表头和行、一个 feature 只用一套名字、哪几篇必须有，还有条目之间对不对得上，例如每个 <code>RQ-*</code> 在 Conclusions 里出现、每条 <code>KJ-*</code> 链到 <code>EV-*</code> 或写 <code>UNKNOWN</code>、每条预测有 <code>MON-*</code> 指向它。用例是 parent test-plan 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-ab--研究类文档的检查">TST-AB</a> 和 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-ad--研究类文档的六条补充规则">TST-AD</a>，证据页的「引用它的判断」一列由 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-ax--证据页列出引用它的判断">TST-AX</a> 测。</p>
+<p>下面这些规则脚本查不了：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>规则</th>
 <th>怎么检查</th>
 </tr></thead><tbody>
-<tr>
-<td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 的类型、目录、文件名、行数上限</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的必需章节、Judgment Log 的表头、<code>MON-*</code> 的三行</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的 Judgment Log 最新的在最上面、每条没划掉的 <code>KJ-*</code> 在 Evidence Appendix 有一节</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的每个 <code>RQ-*</code> 在 Conclusions 里出现</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-E">DSGN-E</a> 的编号用字母、<code>EV-*</code> 在 feature 内不重复</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的每条 <code>KJ-*</code> 链到 <code>EV-*</code> 或写 <code>UNKNOWN</code>、每条证据有网址或 <code>raw/</code> 路径</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-A">DSGN-A</a> 的一个 feature 只用一套名字；<a class="id-ref" href="#DSGN-I">DSGN-I</a> 的三篇必须有</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的「确认」一行；还有 <code>待确认</code> 时 <code>state</code> 不是 <code>final</code></td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的预测两行、到期日是完整的日期；<a class="id-ref" href="#DSGN-G">DSGN-G</a> 的每条预测有 <code>MON-*</code> 指向它</td>
-<td>检查脚本</td>
-</tr>
-<tr>
-<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的「来源级别」一列只有三个值；划掉的证据写明被哪条取代，并且没有判断还在引用它</td>
-<td>检查脚本</td>
-</tr>
 <tr>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的判错条件能不能客观核对；一条预测两行都没写；依据没有写成 <code>- 依据：</code> 一行时还引用着划掉的证据；<a class="id-ref" href="#DSGN-H">DSGN-H</a> 的正文不写带日期的批注</td>
 <td>Unverified: 脚本读不懂句子的意思（要靠 spec-review 人工判断）</td>
@@ -703,6 +644,11 @@
 <td>0.2.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a> 里指向本篇 <a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-G">DSGN-G</a> 的编号带上链接（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.3</td>
+<td>2026-12-27</td>
+<td>按 SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a> 删减，规则没有变：去掉 User Stories 和 Implementation Decisions（本篇别处都写过）；<a class="id-ref" href="#DSGN-B">DSGN-B</a> 的表去掉能从类型名推出的目录和入口文件名；Testing Decisions 里脚本查的规则由逐行的表合成一段，查不了的三行留着。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>
