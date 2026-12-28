@@ -517,6 +517,16 @@ def test_decision_log_newest_first_with_appendix_passes():
     assert not check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix=appendix))
 
 
+def test_a_struck_decision_names_the_one_that_replaces_it():
+    log = ("---\ntype: decision-history\n---\n## Decision Log\n\n| ID | Date | Decision |\n|---|---|---|\n"
+           "| ARD-C | 2026-12-28 | new |\n| ~~ARD-B~~ | 2026-12-27 | {} |\n\n## Evidence Appendix\n\n### ARD-C\n\nx\n")
+    for good in ("~~old~~ replaced by [ARD-C](#ard-c)", "~~old~~ replaced by [other ARD-B](../../other/decision-history/other-decision-history.md#ard-b)"):
+        assert check_decision_log(Path("x-decision-history.md"), log.format(good)) == [], good
+    for bad in ("old, still holds", "~~old, as ARD-A said~~", "~~old~~ see [ARD-B](#ard-b)"):
+        found = check_decision_log(Path("x-decision-history.md"), log.format(bad))
+        assert len(found) == 1 and "ARD-B" in found[0].message, bad
+
+
 def test_decision_log_oldest_first_is_reported():
     rows = "| ARD-A | 2026-11-05 | a |\n| ARD-B | 2026-11-07 | b |"
     findings = check_decision_log(Path("x.md"), _LOG.format(rows=rows, appendix="### ARD-A\n\n### ARD-B"))
