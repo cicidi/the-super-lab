@@ -3,7 +3,7 @@ name: luma-event-scout
 description: |
   Use when the user wants to scout AI/tech events on Luma in the Bay Area that match specific criteria (weekend/weekday-evening timing, advanced topics, notable speakers, free admission). Use when user asks "find me events", "what's happening in SF", "scout Luma", or "search for AI meetups". Handles scraping, filtering by speaker quality (GitHub/LinkedIn check), topic level, cost, and generates a ranked event list in ~/project/luma/ with feedback-based preference learning.
 license: MIT
-compatibility: opencode
+compatibility: claude-code
 metadata:
   triggers:
     - "find events on luma"
@@ -23,6 +23,8 @@ metadata:
 Scout Lu.ma for Bay Area events matching the user's criteria. Output a dual-list (recommended + strongly not recommended) to `~/project/luma/events-{YYYY}-{MM}.md`. Every speaker is background-checked via maigret.
 
 Spec: `docs/features/skill-factory/features/luma-event-scout/design/luma-event-scout-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
+**What leaves this machine.** Requests to Luma, and the names of speakers to the sites `maigret` searches. Registering sends the user's name, email and answers to Luma, and accepts the event's terms and consent boxes: say this when you ask which events to register for. Nothing is submitted without that approval.
 
 ## Skill Dependencies
 

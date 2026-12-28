@@ -25,6 +25,8 @@ transcript generation, multi-format output, and CI/CD deploy.
 
 Spec: `docs/features/skill-factory/features/create-video-workflow/design/create-video-workflow-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
+**What leaves this machine.** Phase 1 fetches the links given as sources. Making pictures and clips sends the prompts, and any reference picture, to the cloud service hvg is set to, which costs money. Phase 7 uploads the finished work. Everything else stays here. When the material must not leave the machine, say so in Phase 0: make no cloud pictures or clips, and end Phase 7 with export-ready files.
+
 ## When to Use
 
 - The user has research docs, notes, papers, or reference materials
@@ -63,11 +65,11 @@ These show the range of what this skill handles — a lite single-format request
   RUN=~/.cache/create-video-workflow/hvg-run
   mkdir -p "$RUN"
   cp -r "$HVG"/{scripts,lib,engines,schemas,templates} "$RUN"/   # copy: concat.sh resolves symlinks
-  sed -i 's/^import engines$/import engines; recipes = engines/' "$RUN"/scripts/*.py   # hvg 2ea5eac calls a name it never defines
+  perl -pi -e 's/^import engines$/import engines; recipes = engines/' "$RUN"/scripts/*.py   # hvg 2ea5eac calls a name it never defines
   ln -sfn "$INIT/projects" "$RUN/projects"
   ln -sfn "$HVG/.env" "$RUN/.env"
   ```
-  Then run `"$RUN"/scripts/<script>`. It needs the Python packages in hvg's `requirements.txt`. Repeat the `cp` and `sed` lines when the hvg scripts change. Keep the folder while video tasks are running: `tasks.json` is stored in it.
+  Then run `"$RUN"/scripts/<script>`. It needs the Python packages in hvg's `requirements.txt`. Repeat the `cp` and `perl` lines when the hvg scripts change. Keep the folder while video tasks are running: `tasks.json` is stored in it.
 
 ## Every run, small ones too
 

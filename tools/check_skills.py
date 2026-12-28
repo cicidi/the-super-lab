@@ -15,7 +15,7 @@ these need no frontmatter), for:
   escape       no relative link leaves the skill's folder: Claude Code copies a plugin into its cache, so a
                path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
                DSGN-A of walter-worker)
-  import       a skill in import-skills/ has `source_author`, `source_url` (a GitHub file at a full commit sha,
+  import       a skill in import-skills/ has `source_author`, `imported` (the date), `source_url` (a GitHub file at a full commit sha,
                so tools/update_imported_skills.py can compare it) and the author's LICENSE file;
                a skill elsewhere has no `source_author` other than this repo's owner
   conflict     no conflict mark that `git` or `update_imported_skills.py merge` left
@@ -120,7 +120,7 @@ def check_import(path, folder, text):
     if folder.parent.name != IMPORT_ROOT:
         author = meta.get("source_author", OWNER)
         return [] if author == OWNER else [f"{path}:1 import: by {author}, so it belongs in {IMPORT_ROOT}/"]
-    out = [f"{path}:1 import: metadata.{key} missing" for key in ("source_author", "source_url") if not meta.get(key)]
+    out = [f"{path}:1 import: metadata.{key} missing" for key in ("source_author", "source_url", "imported") if not meta.get(key)]
     if meta.get("source_url") and not SOURCE.fullmatch(str(meta["source_url"])):
         out.append(f"{path}:1 import: metadata.source_url does not name a GitHub file at a full commit sha")
     licence, own = folder / "LICENSE", ROOT / "LICENSE"
@@ -250,4 +250,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    import cli_help
+
+    cli_help.show(__doc__)
     sys.exit(main(sys.argv[1:]))

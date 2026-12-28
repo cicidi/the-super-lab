@@ -549,6 +549,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>另建一个叫 research-to-content 的编排 skill、旧 skill 当子程序：被否决，直接改写旧的（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-G">ARD-G</a>）。 所有渠道用同一种口语化语气：被否决，改为按渠道定语气（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-F">ARD-F</a>）。 合成完就结束、由用户手动发布：被否决，加了听众验收和发布两个阶段（<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-C">ARD-C</a>、<a class="id-ref" href="../decision-history/create-video-workflow-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
+<p>会离开本机的数据（SKILL.md 开头写明）：Phase 1 抓取给定链接的请求；生成图片和片段时的提示词和参考图，发给 hvg 设定的云服务，要花钱；Phase 7 上传成品。材料不能离开本机时，不做云端图片和片段，Phase 7 停在可导出的文件。</p>
 <p>8 段加 4 个检查点，对&quot;会议记录做几张幻灯片&quot;这类小请求偏重；Lite 例子只减少内容，不省步骤（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 听众 agent 由 AI 扮演，SKILL.md 自评这一步信心为 medium，取决于模拟听众的 prompt 质量。 听众 agent 只看静帧、读转写文字，看不出动作是否流畅，也听不出语气（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 skill 依赖 hvg 仓库的脚本，换到别的项目里用时，Phase 4 和 Phase 5 的视频部分跑不起来。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -721,6 +722,11 @@ flowchart TD
 <td>0.3.1</td>
 <td>2026-12-27</td>
 <td>Open Questions：<a class="id-ref" href="#QUES-A">QUES-A</a>、<a class="id-ref" href="#QUES-B">QUES-B</a>、<a class="id-ref" href="#QUES-D">QUES-D</a> 的回答前面加上「已定」，回答本身不变（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>：定了的问题留在表里，带标记）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写</td>
 </tr>
 </tbody></table></div>
       </div>

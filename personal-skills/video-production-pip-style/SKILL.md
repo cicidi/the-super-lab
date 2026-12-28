@@ -1,7 +1,8 @@
 ---
 name: video-production-pip-style
 description: |
-  Replicate the Andrei Jikh video production style: about half talking head
+  Use when a video shall look like those of Andrei Jikh, or when the user asks for a
+  talking head with Picture-in-Picture citations. The style: about half talking head
   in a real room, about 30% Picture-in-Picture citations (articles, charts)
   and about 20% full-screen video clips. Speaker shrinks to a small circular
   PiP (usually left-middle) when citing an article or a chart. Includes
@@ -130,7 +131,8 @@ The PiP is a **circle placed in the empty part of the citation**, most often at 
 **left-middle** of the screen (35 of 50 measured citation frames). Otherwise it sits
 right, top, or center, wherever the chart or article leaves room.
 
-PiP metrics (measured 2026-11-24 from the video's YouTube storyboard, 186 frames at 320x180;
+PiP metrics (an earlier measurement of the same storyboard, 2026-11-24. It found 50 citation
+frames, the later count in Analysis Source found 54; that later count did not measure position or size;
 this corrects the earlier "97% bottom-right, rounded rectangle" claim):
 - PiP diameter: ~22% of screen width (~39% of screen height)
 - Left-middle placement: circle center ~16-18% from the left edge, vertically centered

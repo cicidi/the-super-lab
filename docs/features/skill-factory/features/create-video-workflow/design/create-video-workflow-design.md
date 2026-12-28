@@ -664,6 +664,8 @@ Phase 1 的音频分流照搬 hvg commit ca6bb23（2026-07-22）里 hvg 那份 S
 
 ## Drawbacks
 
+会离开本机的数据（SKILL.md 开头写明）：Phase 1 抓取给定链接的请求；生成图片和片段时的提示词和参考图，发给 hvg 设定的云服务，要花钱；Phase 7 上传成品。材料不能离开本机时，不做云端图片和片段，Phase 7 停在可导出的文件。
+
 8 段加 4 个检查点，对"会议记录做几张幻灯片"这类小请求偏重；Lite 例子只减少内容，不省步骤（DSGN-I）。
 听众 agent 由 AI 扮演，SKILL.md 自评这一步信心为 medium，取决于模拟听众的 prompt 质量。
 听众 agent 只看静帧、读转写文字，看不出动作是否流畅，也听不出语气（DSGN-G）。
@@ -715,3 +717,4 @@ skill 本身是 git 跟踪的一个文件，用 `git revert` 即可撤回；旧�
 | 0.2.3 | 2026-12-27 | Drawbacks 里两句注明出处 DSGN-I、DSGN-G（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | 订正 Solution：说法和出处、现在的实现对齐 |
 | 0.3.1 | 2026-12-27 | Open Questions：QUES-A、QUES-B、QUES-D 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |
+| 0.4.0 | 2026-12-27 | Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写 |

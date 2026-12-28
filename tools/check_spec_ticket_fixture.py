@@ -85,4 +85,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    import cli_help
+
+    cli_help.show(__doc__)
     sys.exit(main(sys.argv))

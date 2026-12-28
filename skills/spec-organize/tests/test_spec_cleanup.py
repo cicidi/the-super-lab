@@ -279,6 +279,14 @@ def test_a_linked_local_file_is_read(repo):
                            str(repo)], cwd=TOOLS, capture_output=True, text=True).stdout.strip() == "linked/tracker"
 
 
+@pytest.mark.parametrize("url", ["https://github.com/me/app.git", "git@github.com:me/app.git", "ssh://git@github.com/me/app"])
+def test_a_tracker_that_is_only_github_is_this_repo(repo, url):
+    put(repo, "CLAUDE.local.md", "tracker: github\n")
+    subprocess.run(["git", "-C", str(repo), "remote", "add", "origin", url], check=True)
+    assert subprocess.run([sys.executable, "-c", "import sys, pathlib, spec_cleanup_scan as s; print(s.tracker_name(pathlib.Path(sys.argv[1])))",
+                           str(repo)], cwd=TOOLS, capture_output=True, text=True).stdout.strip() == "me/app"
+
+
 def test_ignored_notes_and_links_count(repo):
     put(repo, ".gitignore", "raw/\ndocs/state/\n.scratch/\n")
     put(repo, ".scratch/h.md", f"{F}/raw/a.md\n")

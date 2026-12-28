@@ -544,3 +544,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | Out of Scope 第一句注明 DSGN-A（SDD 的 ARD-EF） |
 | 0.2.5 | 2026-12-27 | Open Questions：QUES-C 开头的「已答」改成「已定」，QUES-E 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |
+| 0.3.0 | 2026-12-27 | SKILL.md 的描述改成以 Use when 开头；写明 PiP 的两次测量各自数了多少帧 |

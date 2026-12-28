@@ -38,6 +38,8 @@ producing the final document and summary.
 
 Spec: `docs/features/skill-factory/features/youtube-summarize/design/youtube-summarize-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
+**What leaves this machine.** Requests to YouTube for the one video. Whisper and OCR run here. For a recording that is already on this machine, use `transcribe-audio`: it sends nothing.
+
 ## When to Use
 
 - User provides a YouTube URL and asks "what is this video about?"

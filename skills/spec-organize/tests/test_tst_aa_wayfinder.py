@@ -17,7 +17,7 @@ REQUIRED = {
     "SDD claim goes through spec-ticket (ARD-CT)": "spec-ticket `claim` adds the `claimed` label",
     "local layout claim sets Status claimed": "set `Status: claimed`",
     "SDD out-of-scope operation": "comment `out-of-scope: <why>`",
-    "commit message names the tracker issue (ARD-CT)": "`Tracker: cicidi/agent-job-tracker#12`",
+    "commit message names the tracker issue (ARD-CT)": "`Tracker: <owner>/<tracker repo>#12`",
     "SDD resolve adds an Answer section": "add a `## Answer` section",
     "SDD committed docs are authoritative": "the committed docs (decision-history, PRD, design) are authoritative",
     "SDD Downstream needs no open blocking QUES": "marked blocking = yes (PIPE-E-A)",
