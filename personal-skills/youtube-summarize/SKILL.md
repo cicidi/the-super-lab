@@ -1,12 +1,11 @@
 ---
 name: youtube-summarize
 description: |
-  Use when a YouTube video URL needs to be downloaded, transcribed, and
-  summarized. Uses a three-tier approach: (1) fetch captions via API
-  (fastest), (2) download audio + Whisper transcription + screenshot OCR
-  for videos without captions, (3) metadata-only fallback. Raw transcripts
-  are refined using video metadata and comments for accuracy, then saved
-  as a clean document.
+  Use when the user gives a YouTube link and wants to know what is in the
+  video: "what does this video say", "summarize this", "get me the transcript",
+  这个视频讲了什么, 帮我总结这个视频. Load it first, also when you believe you know
+  the video: an answer from memory is a guess. It fetches the captions, or
+  transcribes the audio, and saves a clean document.
 license: MIT
 compatibility: claude-code
 metadata:

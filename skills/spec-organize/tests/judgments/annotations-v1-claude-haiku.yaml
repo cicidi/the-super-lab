@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 232b9123101f9e36
+corpus_sha: a915484df5c9acaf
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Target docs use letter ids throughout (ARD-EF, DSGN-A, PIPE-A-D, TST-AQ);
-    numeric forms appear only as forbidden examples, e.g. document-standard-design.md
-    'PRD-1' rule.
-  confidence: 0.7
+  evidence: Ids in docs/features/spec-driven-development use letter prefixes (ARD-EF,
+    PRD-AG, TST-AB, QUES-A); numeric forms appear only as forbidden examples (document-standard-design.md
+    DSGN-F).
+  confidence: 0.6
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,9 +23,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Every parent PRD-A..PRD-AG (except deferred PRD-G) is cited in a design
-    clause, e.g. parent design DSGN-D cites PRD-B/PRD-P and document-standard DSGN-E
-    cites PRD-AA..AG.
+  evidence: Every PRD-A..PRD-AG except deferred PRD-G is realized in a design clause,
+    e.g. PRD-AB/AC/AD in document-standard-design.md DSGN-J/E; PRD-P in spec-driven
+    design DSGN-D.
   confidence: 0.8
 - id: GOOD-C
   verdict: pass
@@ -35,8 +35,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent initiative has prd, design, decision-history, impl-plan and test-plan
-    directories, each holding its spec-driven-development-*.md entry.
+  evidence: docs/features/spec-driven-development has prd/, design/, decision-history/,
+    impl-plan/ and test-plan/ directories, each with a committed entry .md file.
   confidence: 0.9
 - id: GOOD-D
   verdict: pass
@@ -46,8 +46,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Last level-2 heading is '## Change Log' in every committed feature document
-    shown (decision-history, design, skill-contracts, impl-plan, test-plan, prd, sub-features).
+  evidence: Every committed feature document checked ends with a level-2 Change Log
+    section (e.g. spec-driven-development-decision-history.md, reference-following-experiment.md,
+    spec-cleanup-design.md).
   confidence: 0.75
 - id: GOOD-E
   verdict: pass
@@ -57,8 +58,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has '### 子问题归属' table; owners are 人决定
-    / AI 查完人决定 and evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.
+  evidence: spec-driven-development-design.md has '### 子问题归属' with rows using 人决定
+    / AI 查完人决定 and ARD-id evidence (ARD-CK, ARD-T, ARD-CJ).
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -68,9 +69,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-write/SKILL.md and spec-review/SKILL.md both mention shed, 北京旅游,
-    数学题 and 股票 (PRD-Q examples).
-  confidence: 0.9
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both carry
+    an Example Domains section naming 盖 shed, 北京旅游, 数学题, 股票.
+  confidence: 0.92
 - id: BAD-B
   verdict: pass
   votes:
@@ -79,10 +80,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'No committed doc exceeds its cap: largest counted-line docs (test-plan
-    725/800, design 672–691 incl. flowcharts excluded, skill-contracts 1231 total
-    but mostly excluded flowchart blocks).'
-  confidence: 0.6
+  evidence: Line counts are under caps (skill-contracts 1231 lines but its mermaid
+    Flow blocks are excluded; test-plan 725 under 800; impl-plan 800 under 1000);
+    no committed doc over cap.
+  confidence: 0.65
 - id: BAD-C
   verdict: pass
   votes:
@@ -91,8 +92,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    and states 'the contract wins' on conflict.
+  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    under 'Contract authority' and states the contract wins on conflict.
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -102,6 +103,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows are in date-descending
-    order from ARD-EF (2026-12-27) down to ARD-A (2026-09-25).
-  confidence: 0.8
+  evidence: spec-driven-development-decision-history.md Decision Log rows are ordered
+    by date descending, newest at top (ARD-EF 2026-12-27 first, ARD-A 2026-09-25 last).
+  confidence: 0.7

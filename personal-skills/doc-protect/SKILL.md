@@ -1,8 +1,11 @@
 ---
 name: doc-protect
 description: |
-  Use when the user wants to protect a section of a document from AI edits.
-  Use when user says "never change this" or "lock this section".
+  Use when a section of a document must not be changed by an AI any more:
+  "never change this", "lock this section", "nobody may touch this part",
+  这一段不许再改, 锁住这一节. Load it first, before you answer or open the file:
+  it puts markers into the document that tell every later session, which a
+  promise in the chat does not.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

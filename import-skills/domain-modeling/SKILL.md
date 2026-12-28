@@ -1,10 +1,13 @@
 ---
 name: domain-modeling
 description: |
-  Use when building or sharpening a project's domain model. Challenges fuzzy
-  terminology, stress-tests with scenarios, writes CONTEXT.md glossary and
-  ADRs inline. Use when terms need pinning down or another skill needs to
-  maintain the domain model.
+  Use when the question is what a word means in this project, whether two words
+  are the same thing, or which one is right: "we say cart and basket for the
+  same thing", "is X the same as Y here", glossary, domain model, 术语不统一,
+  到底该叫什么. Load it first, before you answer, search the code or propose
+  definitions: it tests the terms with scenarios and writes them into the
+  glossary CONTEXT.md and ADRs, which an answer in the chat does not. Also for
+  another skill that needs the domain model kept.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

@@ -1,12 +1,13 @@
 ---
 name: create-video-workflow
 description: |
-  Use when converting research documents into audience-tailored content —
-  presentations, social-media videos, websites, or multi-format packages.
-  Use when asked to "make a video", "create a presentation from these docs",
-  "turn research into a talk", or "build content from this material".
-  An 8-phase, human-in-the-loop pipeline with audience-agent validation
-  and CI/CD deploy to distribution channels.
+  Use when something is to be shown or presented to people - a video, slides, a
+  talk, a website - and it is made from documents, research or other material:
+  "make a video out of this", "create a presentation from these docs", "turn
+  research into a talk", 把这些文档做成视频, 做个演示, 给客户介绍. Load it first,
+  before you open a file or look for tools, also for a short one. A pipeline
+  with a person in the loop: audience agents check the content, and CI/CD
+  publishes it.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

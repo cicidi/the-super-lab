@@ -197,6 +197,10 @@ last_verified: 2026-12-27
 
 `spec-ticket` 换成没见过的说法，用另一种写法试过，6 次都没加载；现在的写法没有试。不该加载的请求 9 次都没有加载。
 
+**后来的修改。** 2026-12-27 又改了八个：`implement`、`wayfinder`、`domain-modeling`、`doc-protect`、`youtube-summarize`、`create-video-workflow`、`skill-builder` 和 `spec-ticket`。规则多一条：先概括哪一类请求，再举例。只堆例句时，换个说法就不加载：`implement` 和 `domain-modeling` 是 0/6，加上概括以后是 6/9。
+
+常见说法 12 次全部加载。没见过的说法不稳定：`implement` 3/6，`domain-modeling` 3/3，`wayfinder` 3/4，`doc-protect` 3/7，`youtube-summarize` 2/2，`create-video-workflow` 和 `skill-builder` 都是 0/3，`spec-ticket` 的交接是 0/6。旧描述对同一批请求，除了 `youtube-summarize` 2/2，都是 0。不该加载的 10 次都没有加载。
+
 **没有选的做法。** 全部改成以「Load this FIRST」开头：效果差不多，但和 "Use when" 开头的规定不一致。`research` 除外，它用这种开头明显更好（12/12 对 9/12）。
 
 <a id="ard-p"></a>
@@ -1769,3 +1773,4 @@ Date: 2026-09-25
 | 0.3.2 | 2026-12-27 | ARD-B、ARD-F：写明当时未定的两个问题后来怎么定的；ARD-E 的“下面的表”改为“上面的表” |
 | 0.4.0 | 2026-12-27 | 新增 ARD-P：PRD-U 由用户点名才收 |
 | 0.5.0 | 2026-12-27 | 新增 ARD-Q：描述里写用户的说法和「先加载它」 |
+| 0.6.0 | 2026-12-27 | ARD-Q 加一段后来的修改：又改了八个描述，先概括再举例 |
