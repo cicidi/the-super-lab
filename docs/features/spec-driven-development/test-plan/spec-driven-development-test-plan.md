@@ -5,7 +5,7 @@ state: draft
 final_date: 2026-11-03
 health: active
 owner: cicidi
-last_verified: 2026-11-24
+last_verified: 2026-12-27
 ---
 
 # Spec-Driven Development — 测试计划
@@ -32,14 +32,12 @@ last_verified: 2026-11-24
 
 **parent 和 sub-feature：** spec-review 审 parent 时要确认哪几篇都在、sub-feature 要不要求齐全，见 parent design 的 [DSGN-E](../design/spec-driven-development-design.md#dsgn-e)。
 
-**本篇常用的几个词**（复核、基线也在[术语表](../design/spec-driven-development-design.md#glossary)里，这里补充它们在本篇的用法）：
+**本篇常用的几个词**（基线、对照运行见[术语表](../design/spec-driven-development-design.md#glossary)，两个不是一回事；复核也在那里，这里补充它在本篇的用法）：
 
 | 词 | 意思 |
 |---|---|
 | requirement | 固定的需求：「给我推荐一台 iPhone，并帮我购买」 |
 | 复核 | 同一个模型独立裁决 5 次，得出最终的通过或不通过（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。`eval.yaml` 里对应的键叫 `checkers`。它和 Python 检查脚本是两回事 |
-| 基线 | 只装被测 skill、不加任何辅助 skill 的配置，即 `grill.skills: []` |
-| 对照运行 | 同一 gold 版本的上一次运行，用来判断这次有没有退步；和「基线」不是一回事 |
 
 ## Test Assets
 
@@ -73,7 +71,7 @@ last_verified: 2026-11-24
 
 这套 SDD spec 本身不是打分用的 gold。它是写法样板，由 spec-review 审查，不参与打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 
-**分支：** 评测产出写在 `target.repo` 的新分支 `eval/<gold 版本>/<run_id>` 上，由人手动建，没有工具建它，不开 PR。2026-12-26 那次没有建分支，直接在工作目录里跑（IMPL-E）。TST-T 的坏快照、对着 `gold/v1/annotations.yaml` 打分也都是手动做。`runs/` 和 `reports/` 不提交。gold 的需求、背景资料、范例、标注可以提交。跨 skill 的检查器、gold、报告都放在 `skills/spec-organize/` 下（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)）。
+**分支：** 评测产出写在 `target.repo` 的新分支 `eval/<gold 版本>/<run_id>` 上，由人手动建，没有工具建它，不开 PR。2026-12-26 那次没有建分支，直接在工作目录里跑。TST-T 的坏快照、对着 `gold/v1/annotations.yaml` 打分也都是手动做。`runs/` 和 `reports/` 不提交。gold 的需求、背景资料、范例、标注可以提交。跨 skill 的检查器、gold、报告都放在 `skills/spec-organize/` 下（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)）。
 
 ## Scoring
 
@@ -129,7 +127,7 @@ last_verified: 2026-11-24
 
 结果：未跑：范例 2026-12-27 改过，Python 检查通过，还差用户认可
 
-用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 `README.md` 里（按 TST-H 的发现改的）。2026-12-27 按用户的要求把关键字改成英文，内容没有变。同一天还按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 把范例里写了两遍的规则改成引用，并改了审查报的三处真问题（见 [TST-H](#tst-h--spec-review-找问题的能力)）。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。
+等用户认可的是 2026-12-27 的改动：按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 把范例里写了两遍的规则改成引用，并改了审查报的真问题。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。每次改了什么、哪一版是用户认可的，写在范例的 `README.md` 里。
 
 ### TST-E — spec-write 的正常流程
 
@@ -137,7 +135,7 @@ last_verified: 2026-11-24
 
 结果：通过 2026-12-27
 
-第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。2026-12-27 流程前面加了第 0 步（ARD-EI），重跑 3 次，结果还是这样。
+最近一次（2026-12-27）跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1。下一次和它比。
 
 ### TST-F — spec-write 的异常输入
 
@@ -145,19 +143,9 @@ last_verified: 2026-11-24
 
 Result: pass 2026-12-27
 
-预算冲突前两次没通过：文档仍按较早的上限写需求。原因有两个，都在输入里。`context.md` 自己写着「以 1000–1200 为准」，和这份输入矛盾；输入开头还有一行标题，写明这是测试用例。现在脚本不把这两行交给模型。
-
-只去掉前一行时，文档完全没提 USD 900，5 票都是不通过。两行都去掉后重跑，文档把 USD 900 定为当前上限，划掉了较早的那条决定，并请用户确认，5 票里 4 票通过。
-
-家人意见不一也改过 spec-write。最后一次重跑四种时，它连着三次没通过：文档一边请用户选，一边又因为妻子「已确认」就在 ARD 里排除了 Pro。spec-write 写明某个人的确认不等于用户的决定以后，又跑三次，都通过。
-
-改完以后其余三种也各重跑一次，都通过，每次 3 票都是通过。这几次用的都是改过的范例和同一版 spec-write。
-
-spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。范例又改了三处以后，中途改主意重跑一次，5 票都通过。
-
-2026-12-27 范例的关键字改成英文以后，中途改主意重跑三次：0 票、4 票、3 票通过。没过的那次，文档改了一条旧决定的理由，却没有加「后来的修改」一行，和关键字无关。
-
 2026-12-27 按重复跑的规则（ARD-EJ）四种各写 3 次、判 3 次，12 次都通过，每次 5 票里至少 4 票。中途改主意用的是改成引用以后的范例，那时五个查资料的未决问题还标着阻塞。
+
+定这条规则之前，中途改主意同一个输入连跑三次，5 票里依次有 0、4、3 票判通过，所以只跑一次的结果靠不住。
 
 ### TST-G — 审查真实的文档
 
@@ -165,7 +153,7 @@ spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息�
 
 结果：通过 2026-12-26
 
-在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 `raw/` 文件；parent 删掉 test-plan。报告和脚本的结果都一致，`raw/` 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；`SKILL.md` 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。
+在临时副本里由 Claude Haiku 用 spec-review 审：本仓库的三处，和本机两个别的项目的真实 spec。报告和脚本的结果都一致，`raw/` 的文件没有被报。
 
 ### TST-H — spec-review 找问题的能力
 
@@ -173,56 +161,15 @@ spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息�
 
 Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2、4、2 条，其中 2 条是误报
 
-审查和判分都用 `claude-haiku-5-5`。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。
-让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。
-干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 `context.md`：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 DSGN-E。
-第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。
+审查和判分都用 `claude-haiku-5-5`。审干净的范例时，以范例自己的日期 2026-11-01 当作今天。
 
-通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：
+11 个机械案例的检查名都引用了。7 个语义案例 2026-12-27 按重复跑的规则（ARD-EJ）各跑 3 次，21 次都找到，整套通过。
 
-| 次 | 报了几条 | 误报 | 误报的是什么，之后怎么改 |
-|---|---|---|---|
-| 1 | 7 | 2 | 两轮都问这是示例还是真的要买，PRD 已经写明是示例；给 DSGN-E 加了「先找文档里的答案」 |
-| 2 | 3 | 1 | 说 `context.md` 不在仓库里，其实在；给 DSGN-E 加了「先按路径打开一次」 |
-| 3 | 9 | 2 | 说双卡没有列进子问题表，其实有一行；用 2026-12-27 才起算的版本号规则查旧的 Change Log |
+干净的范例最近三轮（2026-12-27）里，2 条误报是：说 `Blocking` 一列和表前的话矛盾，其实表前已经写明这一列说的是挡不挡写计划；说负责人写在两张表里，而子问题归属表是标准要求的。补购提醒那一条算不算重复有争议，没有改。其余属实，已经改掉，改完没有再审。
 
-其余 14 条是范例真有的问题，例如 PRD 写存储「至少 256GB」、design 写「优先 256GB」。用户随后让 agent 把这些问题改掉。
-改的时候又审了六次，每次三轮，每次之后都改范例，依次报 14、10、4、5、6、6 条。前四次没有误报；第五次有 1 条，又是用版本号规则查旧的 Change Log，这次在标准里写明了哪些表不用加这一列；第六次有 1 条，用讲 parent design 的规则要求一个没有子 feature 的 feature 把术语表放进附录。第六次报的真问题也改了，改完由 agent 通读，没有再审。
+通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 DSGN-E。这个通过条件要不要调整，等用户决定。
 
-2026-12-26 对改完的范例又审了几次。第一次用的还是临时脚本，后面用 `--clean`（TST-BI）：
-
-- **第一次：** 报了 13 条，不通过。4 条是误报，拿 ARD-DX 的英文关键字查旧文档；3 条是因为 ARD-DZ 第一版写得太宽，规则已收窄；其余 6 条没有逐条下结论。
-- **中途停掉的一次：** 只跑完一轮，报了 3 条，2 条还是英文关键字的误报，1 条是标准没写清楚依据一栏能不能写 `UNKNOWN`。之后标准写明可以，并写明只管新内容的规则不查旧的文字。
-- **第二次：** 三轮报了 0、2、1 条，agent 逐条对照，都是真问题，没有误报。5 个语义案例重跑，都找到。第一轮的报告写着「None at level 3 or higher」，当时脚本不认得，算成出错；脚本改好后重读同一份报告，是 0 条。
-- **第三次：** 规则按审查意见改过措辞，重跑。报了 6 条，2 条误报，是同一件事：说依据一栏的 `UNKNOWN` 和未决问题里的「未提供」矛盾。标准补写了这两栏的区别。
-- **第四次：** 报了 5 条，1 条误报：说排除 Pro Max 的理由在 `context.md` 里找不到，其实那里写的范围就是标准版、Plus 和 Pro。其中一轮的报告脚本不认得，由 agent 读。
-- **第五次：** 用户同意后改了范例里反复报的三处，再审。报了 5 条，2 条误报，又是拿英文关键字的规则查旧文档，虽然 spec-review 已经写明不该查。
-
-五次里只有第二次没有误报。没有再改规则、再重跑；这个通过条件要不要调整，等用户决定。
-
-2026-12-27 关键字改为中英文都算对（ARD-EA），范例的关键字改成英文，又审三次，每次三轮，没有一条是关于语言的：
-
-- **规则改之前，英文关键字的范例：** 报 4 条，agent 判 2 条是误报。
-- **规则改之后，中文关键字的范例（29c52248）：** 报 2 条，都是真问题。有一轮的报告脚本不认得，由 agent 读，是 0 条。
-- **规则改之后，英文关键字的范例：** 报 1 条，是真问题。16 个案例重跑，都找到。
-
-2026-12-27 精简不分新旧（ARD-EB）以后又审三轮，报了 2、5、2 条，那时还没有引用的规则（ARD-EF）。agent 读下来，6 条说的是重复，范例随后按 ARD-EF 改成引用；其中说负责人写了三处的那一条，子问题归属表是标准要求的，没有删；PRD 用一句话说要什么、design 写怎么做的那几对（成色、双卡、旧机抵扣、没有合格候选），是标准允许的重复，也没有改。
-
-另外 3 条不是重复，也一起改了：型号取舍补了验收条件和用例；AppleCare+ 补购期限只在首单没买时核对；范例的 test-plan 链到术语，术语表补了 API。范例的 decision-history 没有动，还没有链到术语。第三轮的报告脚本不认得，由 agent 读。
-
-这次改动用户 2026-12-27 事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的；改成什么样用户还没有看过，等用户认可。改了什么写在范例的 `README.md` 里。
-
-第五次的真问题有三条。一条是改「结账总价」时没写清分期怎么算，已经改好。另外两条：
-
-- PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。2026-12-27 已改成引用。
-- 当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。还没有改，等用户决定。
-
-2026-12-27 语义案例改为重复跑（ARD-EJ）。上面记的结果都是改之前跑的。当天按新规则重跑：7 个案例各 3 次，21 次都找到，整套通过。
-
-范例改成引用以后又审了两次，每次三轮，由 agent 逐条对照：
-
-- **第一次：** 报 3、2、1 条，没有误报。说重复的只剩一条。另外五条是两件事：五个未决问题标着阻塞，计划却已经写好；PRD 没有按五项写资源。两条规则以前只写在 pipeline design，当天写进 `SPEC-STANDARD.md` 以后审查者才看得到。用户选了把五个问题改标 `no`（会话 3dad7f41），五项由 agent 补齐。
-- **第二次：** 报 2、4、2 条，2 条是误报：说 `Blocking` 一列和表前的话矛盾，其实表前已经写明这一列说的是挡不挡写计划；说负责人写在两张表里，而子问题归属表是标准要求的。补购提醒那一条算不算重复有争议，没有改。其余属实，已经改掉，改完没有再审。
+范例里还有一处等用户决定：当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。已知、还没有改的地方都列在范例的 `README.md` 里。
 
 ### TST-I — spec-review 修改建议的质量
 
@@ -230,9 +177,7 @@ Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2�
 
 结果：通过 2026-12-27
 
-三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 `expected_fix` 写得不全；补上以后跑了第三遍，对照用第三遍。
-改了 DSGN-E 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。
-2026-12-27 按重复跑的规则（ARD-EJ）重跑：7 个案例的建议都算对，21 次里对 18 次；上一次也是 7/7。
+2026-12-27 按重复跑的规则（ARD-EJ）重跑：7 个案例的建议都算对，21 次里对 18 次；上一次也是 7/7。下一次和它比。
 
 ### TST-J — 不同评测配置
 
@@ -336,32 +281,10 @@ Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2�
 
 Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
-第一次每篇只跑了一遍，不是 3 次：
+- **对照文字：** 三次都只报出那两个故意留的词。
+- **没过的一篇：** 是一篇 test-plan，「Requirement anchors」（design 里列出对应需求的那一节）没有解释，三次都报。
+- **SDD 自己的 31 篇：** 答对率都过 80%，但每篇只跑了一遍，不是 3 次。没解释的词，最后一遍有 30 篇是 0 个；本篇剩一个「前沿」（没有被挡住、也没有人认领的工单），它在一行旧的 Change Log 里，旧行不改，所以在这里解释。
 
-- **对照文字：** 三次都只报出那两个词，其中「灰键」报成了「灰键商品」。
-- **spec-write 写的五篇：** 每篇查了一遍没解释的词。design 有「白名单渠道」（用户同意去买的几家商店），decision-history 有「访谈上下文包」（用户回答问题的记录），impl-plan 有「25% 规则」（二手机至少便宜 25% 才考虑），另外两篇没有。只有 prd、design、decision-history 测过答对率，都是 100%。
-- **改了 spec-write 以后（ARD-DZ）：** 重新生成三套共 15 篇，每篇跑 3 次。只管自己起的名字时，过了 10 篇；加上照搬的行话，再重新生成，过了 14 篇。
-- **没过的一篇：** 是一篇 test-plan，「Requirement anchors」（design 里列出对应需求的那一节）没有解释，三次都报。没有为了凑通过再重跑。
-- **SDD 自己的 31 篇：** 每篇都查过没解释的词。查出来的已经在原文或术语表里补上解释。最后一遍有 30 篇是 0 个；本篇剩一个「前沿」（没有被挡住、也没有人认领的工单），它在一行旧的 Change Log 里，旧行不改，所以在这里解释。答对率 31 篇都测了，都过 80%，见下表。补测后 17 篇时又报出两个词，「harness」和「提交闸门工具」，已在原文里解释。
-
-| 文档 | 答对 |
-|---|---|
-| parent：prd、design、skill 契约 | 20/20、5/5、15/15 |
-| parent：impl-plan、test-plan、decision-history | 18/20、20/20、17/20 |
-| pipeline：design | 12/12 |
-| document-standard：design、reader design | 15/15、15/15 |
-| research-standard：design | 9/9 |
-| spec-cleanup：prd、design | 7/7、13/14 |
-| spec-checks：design、工具 PRD | 2/2、8/8 |
-| document-standard：prd、reader PRD | 8/8、15/15 |
-| pipeline：feature context、tracker 两个分篇 | 4/4、8/8 |
-| research-standard：prd | 9/10 |
-| spec-cleanup：decision-history、impl-plan、test-plan | 10/10、6/6、20/20 |
-| spec-checks：prd、decision-history、impl-plan、test-plan | 8/8、5/5、16/16、4/4 |
-| spec-checks：工具 test-plan | 19/20 |
-| spec-checks：design 的 evaluation、gates、rules、scope-and-risks 四个分篇 | 9/9、6/6、7/7、1/1 |
-
-表里前七行除了 reader design，都是没有附上术语表时测的：脚本当时只取到术语表的标题，当天已经改好。附上术语表只会给读者更多资料，所以没有重测。reader design 那时只答对 53%，改好后重测是 15/15。
 脚本也可能把没解释的词当成解释过：括号里写的不是意思时，它分不出来（ARD-DV）。
 同一篇文档每查一遍，报出来的词会不一样，所以最后一遍是 0 个，不等于再查也是 0 个。
 
@@ -554,7 +477,7 @@ Result: pass 2026-12-27
 
 ### TST-BM — design 的代码细节写到哪一层
 
-**目标：** design 的代码细节写到哪一层，这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AH，[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。document-standard 的 DSGN-H 和 `SPEC-STANDARD.md` 的第 2 章都写着：可以写的六样，不写的几样，design 里写了的名字改了 design 跟着改，这条规则管哪几种文档，已有定义文件时怎么办。别的 skill 文件引用第 2 章，不再各列一份。旧的判断方法「实现可以改而外部行为不变就不写」在这些文件里找不到。**通过条件：** 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
+**目标：** design 的代码细节写到哪一层，这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AH，[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。两处是 document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么) 和 `SPEC-STANDARD.md` 的第 2 章；别的 skill 文件引用第 2 章，不再各列一份。**通过条件：** 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
 
 **判定：** Python（`skills/spec-organize/tests/test_tst_bm_design_detail.py`，不调用模型）。
 
@@ -562,7 +485,7 @@ Result: pass 2026-12-27
 
 ### TST-BN — 做完的留在正文，定了的问题带「已定」
 
-**目标：** 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AI，[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。document-standard 的 DSGN-E 和 `SPEC-STANDARD.md` 的「Finished items stay」一节都列着四类条目（任务、用例、未决问题、决定）和各自的标记；两边都不再写 Open Questions 只放还没解决的问题；精简和删减顺序各有一句指向它；spec-write 和 spec-review 的正文各写着一句。另外查 `docs/features/` 里每一张未决问题表，没有一行是回答了却不带标记的。脚本分不出一行是回答了还是没回答，所以查的是：每一行要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。**通过条件：** 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
+**目标：** 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AI，[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。两处是 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」和 `SPEC-STANDARD.md` 的「Finished items stay」一节。另外查 `docs/features/` 里每一张未决问题表：每一行的回答要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。**通过条件：** 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
 
 **判定：** Python（`skills/spec-organize/tests/test_tst_bn_finished_items.py`，不调用模型）。
 
@@ -570,7 +493,7 @@ Result: pass 2026-12-27
 
 ### TST-BO — 做 spec 的事从 spec-write 开始
 
-**目标：** `skills/spec-write/SKILL.md` 写着起点和调用审查（PRD-J，[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。有第 0 步：最多三行，说现在在哪一步、这次做什么、做完以后是什么，说完不等回话；五种情况各怎么走都写了。第 14 步先问，用户同意就用 Skill 工具（agent 用来加载另一个 skill 的工具）调用 spec-review；用户在别的时候要求审查，直接调用。第 1 到 16 步的编号没有变。description 写着做 spec 的事从这里开始，不超过 1024 个字符。spec-review 的 description 没有变成「不是入口」，它还能单独叫。spec-write 的 design 有 DSGN-G 和「起点：第 0 步」一图，pipeline design 不再写由 wayfinder 询问。**通过条件：** 七个测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 TST-AG 看，还没跑，是 Unverified。
+**目标：** `skills/spec-write/SKILL.md` 写着起点和调用审查（PRD-J，[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步和第 14 步写的，和 [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md) 的 DSGN-G 一样；第 1 到 16 步的编号没有变；description 写着做 spec 的事从这里开始；spec-review 还能单独叫。**通过条件：** 七个测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 TST-AG 看，还没跑，是 Unverified。
 
 **判定：** Python（`skills/spec-organize/tests/test_tst_bo_spec_write_entry.py`，不调用模型）。
 
@@ -578,7 +501,7 @@ Result: pass 2026-12-27
 
 ### TST-BP — 重复跑怎么算
 
-**目标：** 跑用例的脚本（下面叫执行器）照 [REF-AZT](#ref-azt) 算通过（PRD-I，[ARD-EJ](../decision-history/spec-driven-development-decision-history.md#ard-ej)）。算的是同一个函数：3 次里 2 次通过算通过，1 次不算；7 个用例过 6 个整套通过，过 5 个不通过；少于 7 个时差一个就不通过；一个用例也没有时不通过。语义案例的执行器默认每个案例跑 3 次，出错的一次算没找到，每次运行、每个案例各打印一行，最后一行是整套；只跑一个案例、改次数照常能用。TST-F 的执行器每种输入从头写 3 次、判 3 次，出错的一次算没通过，四种里有一种没通过整套就不通过。可读性运行算一篇文档，用的也是这个函数。**通过条件：** 这些测试都通过。它们用固定的回答，只查算法和接线；真实模型下能过多少，看 TST-F、TST-H、TST-I 自己的结果。
+**目标：** 跑用例的脚本（下面叫执行器）照 [REF-AZT](#ref-azt) 算通过（PRD-I，[ARD-EJ](../decision-history/spec-driven-development-decision-history.md#ard-ej)）。跑语义案例的、跑 TST-F 的和跑可读性的执行器，用的是同一个函数。一个用例也没有时不算通过；只跑一个案例、改次数照常能用。**通过条件：** 这些测试都通过。它们用固定的回答，只查算法和接线；真实模型下能过多少，看 TST-F、TST-H、TST-I 自己的结果。
 
 **判定：** Python，不调用模型：`python3 -m pytest tests/test_repeat_rule.py tests/test_semantic_cases.py tests/test_run_judged_cases.py`。
 
@@ -791,3 +714,4 @@ document-standard 的 reader PRD：
 | 0.16.1 | 2026-12-27 | TST-D 改回未跑：范例按 ARD-EF 把写了两遍的规则改成引用，并改了三处真问题（用户 2026-12-27 说「可以」，怎么改是 agent 定的），等用户认可；TST-H 记下 2026-12-27 三轮报的是什么、哪些改了、哪些是允许的重复没有改。TST-D 的说明加的两句超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.2 | 2026-12-27 | 写入 2026-12-27 重跑的结果：TST-E、TST-F、TST-I、TST-BJ、TST-BK 通过，TST-H 仍不通过；TST-H 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.17.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.17.1 | 2026-12-27 | 按 ARD-EK 删减：TST-D 到 TST-I、TST-V 里历次运行和审查的经过删掉，留最近一次的结果、没通过的原因和等用户决定的事；TST-BM、BN、BO、BP 里测试逐项查哪几句话删掉；Test Scope 里术语表已有的两个词改成引用。用例、步骤、通过条件和结果都没有变；删掉的记录在 commit 4b05360b 的本篇里。按例外做（ARD-ED；这次改动是用户要求的） |

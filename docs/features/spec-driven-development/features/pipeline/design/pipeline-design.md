@@ -12,7 +12,7 @@ last_verified: 2026-11-20
 
 本篇讲写一套 spec 要经过哪几个阶段、每个阶段做什么、用哪个 skill。它是参考步骤，不是一个要单独调用的 skill：写或改 spec 从 spec-write 开始，提交前由它询问是否跑 spec-review，用户同意就由它调用（PIPE-A-D、[ARD-EI](../../../decision-history/spec-driven-development-decision-history.md#ard-ei)、[ARD-AJ](../../../decision-history/spec-driven-development-decision-history.md#ard-aj)）。
 
-文档的格式、路径、编号、行数见 [document-standard design](../../document-standard/design/document-standard-design.md)，本篇只链过去，不重复。pipeline 没有自己的 PRD 和 test-plan，本篇提到的 `PRD-*`、`TST-*` 都指 parent 的 PRD 和 test-plan。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
+文档的格式、路径、编号、行数见 [document-standard design](../../document-standard/design/document-standard-design.md)，本篇只链过去，不重复。pipeline 没有自己的 PRD 和 test-plan，本篇提到的 `PRD-*`、`TST-*` 都指 parent 的 PRD 和 test-plan。本篇的规则编号用 `PIPE-` 前缀；DSGN 留给 document-standard。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
 
 ## Problem Statement
 
@@ -25,30 +25,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 
 ## Solution
 
-写 spec 分四个阶段，按顺序走：
-
-1. **Create（立项）**：给 feature 起一个暂定名，写一份粗略的 PRD，把调研到的背景写进 tracker 里的地图 issue（PIPE-C，[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)）。feature 目录要等 Map 阶段人确认后才建（PIPE-D 第 5 步）。
-2. **Map（摸底）**：和人访谈，弄清已知、未知和盲区；由 AI 判断要不要拆分、要不要记决定、哪些只留草稿（PIPE-D）。可以用一个可替换的访谈辅助工具（例如 research 的访谈方法）；进度记在 wayfinder 的地图里（PIPE-H）。
-3. **Converge（收敛）**：PRD、design、decision-history 三篇反复打磨，直到满足 [PIPE-E](#pipe-e--converge收敛) 的收敛条件。
-4. **Downstream（下游）**：从 design 同时写出 test-plan 和 impl-plan，两篇互不依赖（PIPE-F；和 parent PRD 的 Solution 一致）。
-
-## User Stories
-
-- **拆分大需求：** 作为不熟悉 spec 的人，我希望经过 Map 阶段的访谈后，能把大需求拆成几个小 feature，再一个个写齐文档。
-- **恢复进度：** 作为中途离开又回来的人，我希望 AI 给我一份进度回顾（recap）：做了什么、现在在哪个阶段、还剩什么、建议下一步做什么。
-- **提交前提醒：** 作为提交改动的人，我希望在准备提交时被问一句：要不要先跑 spec-review。
-
-## Implementation Decisions
-
-- **分工：** 标准写在三份标准文件里（parent design 的 [DSGN-D](../../../design/spec-driven-development-design.md#dsgn-d)）；写文档用 spec-write；审文档用 spec-review。进度规则由 wayfinder 执行，认领、交接和工单由 spec-ticket 执行（ARD-CT）。spec-pipeline 和 spec-organize 都不是入口（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
-- **Map 以访谈为主：** 由 AI 判断下一步做什么，feature 目录等人确认后才建，见 [PIPE-D](#pipe-d--map摸底) 第 2 步和第 5 步（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BU）。
-- **访谈辅助可替换：** Map 阶段的访谈辅助工具通过 PIPE-G 的推荐表使用，随时可以换。wayfinder 另外负责进度规则，是交付物（[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
-- **进度记在哪：** 进度和交接记在私有 tracker 的 issue 里，规则见 [PIPE-H](#pipe-h--进度记录)（ARD-CT、[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
-- **进度回顾不是正式记录：** recap 是生成给人看的，不是真相来源。真相来源是 tracker 里的进度记录（issue 和交接评论）加上已提交的文档。
-- **不引入重框架：** 后期的任务管理接入别的 skill，本篇不引入 BMAD、GSD 这类完整的项目管理框架。
-- **协作：** 读上游文档，不悄悄改。发现冲突时按「发现、报告、问人」处理（document-standard 的 DSGN-G）。
-- **编号：** 本篇的规则编号用 `PIPE-` 前缀；DSGN 留给 document-standard。
-- **子问题归属表不适用：** 本篇是纯流程的 design，PIPE-L 允许这样注明。还没定的事项和它们的负责人见 [Open Questions](#open-questions)。
+写 spec 分四个阶段，按顺序走：Create（立项）、Map（摸底）、Converge（收敛）、Downstream（下游）。每个阶段的目的见 [PIPE-B](#pipe-b--四个阶段总览)，要做的事见 PIPE-C 到 PIPE-F，每一步用哪个 skill 见 [PIPE-G](#pipe-g--每个阶段推荐的-skill)。
 
 ## Design
 
@@ -60,7 +37,7 @@ parent PRD 讲了上游的问题（见 [PRD](../../../prd/spec-driven-developmen
 - **PIPE-A-B**：路径和格式按文档标准检查。检查由检查脚本 `run_spec_checks.py` 或 spec-organize 的 Lint 模式执行。
 - **PIPE-A-C**：文档内容的增删改由 spec-write 做。格式类 MUST 的问题（例如标题写法、frontmatter 字段）可以由 spec-organize 的 Lint 模式直接修。任务状态和测试结果这两种标记由 implement 和 auto-tdd 直接写（[ARD-CY](../../../decision-history/spec-driven-development-decision-history.md#ard-cy)）。三者都遵守 parent design 的 [DSGN-A](../../../design/spec-driven-development-design.md#dsgn-a)（每次改动的大小上限）（[ARD-BV](../../../decision-history/spec-driven-development-decision-history.md#ard-bv)）。
 - **PIPE-A-D**：提交或推送已提交文档的改动之前，询问是否先跑 spec-review。用户说不跑，就在提交说明里写一行 `Spec-Review: skipped by user`，不能悄悄跳过（MUST）。跑了审查，就在这一行写审查报告的路径（[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)）。只改任务状态和测试结果的提交不用问，也不用这一行（[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de)）。
-- **PIPE-A-E**：用户要求，或者对话中断后重新开始时，给出进度回顾：做了什么、现在的进度、还剩什么、建议下一步。
+- **PIPE-A-E**：用户要求，或者对话中断后重新开始时，给出进度回顾（recap）：做了什么、现在的进度、还剩什么、建议下一步。
 - **PIPE-A-F**：维护和读取 [PIPE-H](#pipe-h--进度记录) 定义的进度记录；按 [PIPE-G](#pipe-g--每个阶段推荐的-skill) 的表推荐 skill。
 - **PIPE-A-G**：停下之前写交接清单；新的分支或工作目录接手 feature 时，先读最新的交接再开始（[tracker 和交接](pipeline-design-tracker.md) 的 PIPE-H-E、PIPE-H-F）。
 - **PIPE-A-H**：检出没有 feature 时不改文件，先按 [每个会话都有 feature](pipeline-design-feature-context.md) 的 PIPE-H-J 补上（ARD-DB）。
@@ -126,28 +103,21 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 
 来源：PRD-J、[ARD-CH](../../../decision-history/spec-driven-development-decision-history.md#ard-ch)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)。进度记录是私有 tracker 里带 `feature:<f>` 标签的 issue：总 issue 是地图或母工单，下面挂 brief 和 ticket。细则见 [tracker 和交接](pipeline-design-tracker.md) 和 [每个会话都有 feature](pipeline-design-feature-context.md)。
 
-| 时段 | 记在哪 | 记什么 |
-|---|---|---|
-| feature 名字还没定 | 地图 issue，`feature:` 标签用暂定名 | 阶段、粗略需求、Map 笔记、未定事项 |
-| feature 名字已定 | 同一个地图 issue，标签改成正式名 | 正文开头写 `phase`（Create、Map、Converge、Downstream 之一）、`feature`、`last_action`；未关闭的 brief 就是未完成事项 |
+feature 名字定下前后，地图 issue 里各记什么、标签怎么写，见 [PIPE-H-B](pipeline-design-tracker.md#pipe-h-b--issue-和标签)。
 
-- 进度回顾读取进度记录、最新的交接评论和已提交的文档，发给用户看；回顾本身默认不提交。
+- 进度回顾读取进度记录、最新的交接评论和已提交的文档，发给用户看；回顾本身默认不提交，也不是真相来源，真相来源是它读取的这三样。
 - 有方向性的结论，要正式写进 decision-history、PRD 或 design，不能长期只留在进度记录里。
 
 ### PIPE-I — 协作、来源和齐备
 
 - 读上游文档，不悄悄改；有分歧就报告并问人（document-standard 的 DSGN-G）。
-- 多人的决定冲突时，以 decision-history 里时间较晚的为准；看不出先后就问用户；AI 不猜（PRD-F）。
-- 决定变了，要点名哪些下游文档需要复查：PRD、design、impl-plan、test-plan。改了外部能看到的行为、决定、任务或测试，就在同一个 PR 里改后三篇里说到它的地方（PRD-R、ARD-CZ）。
+- 多人的决定冲突时以哪条为准，见 parent PRD 的 [PRD-F](../../../prd/spec-driven-development-prd.md)。
+- 决定变了，要点名哪些下游文档需要复查：PRD、design、impl-plan、test-plan。哪些改动要在同一个 PR 里连后三篇一起改，见 parent PRD 的 [PRD-R](../../../prd/spec-driven-development-prd.md)（ARD-CZ）。
 - parent 和 sub-feature 的齐备要求见 parent design 的 [DSGN-E](../../../design/spec-driven-development-design.md#dsgn-e)。这件事由 spec-review 检查，本篇只转交，不重复规则。
 
 ### PIPE-J — 本篇管什么、不管什么
 
-| 本篇管 | 本篇不管 |
-|---|---|
-| 阶段、入口、skill 推荐、进度记录、进度回顾、提交前询问 | frontmatter、路径、编号的细则（见 document-standard） |
-| 收敛条件、下游两篇同时写 | 辅助工具和 research 等 skill 的正文 |
-| 轻量的进度记录 | 完整的任务管理框架（BMAD、GSD 这类） |
+本篇管这些事：阶段、入口、skill 推荐、轻量的进度记录、进度回顾、提交前询问；收敛条件；下游两篇同时写。不管哪些事，见 [Out of Scope](#out-of-scope)。
 
 ### PIPE-K — 非软件问题对应到五篇文档
 
@@ -162,7 +132,7 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 
 `raw/` 里的结论要正式写进文档时，在文档里用一句话写出结论，并链到 `raw/` 文件作依据，不把草稿整段搬进来（[ARD-BW](../../../decision-history/spec-driven-development-decision-history.md#ard-bw)）。
 
-执行只做到 mock（PRD-O）：所有例子共用一个 mock MCP 服务器，打印出调用记录就算成功，不真下单、不真订票（[ARD-X](../../../decision-history/spec-driven-development-decision-history.md#ard-x)）。四个例子（盖 shed、北京旅游、数学题、股票）写进 skill 正文，不在本仓库建 gold。
+执行只做到 mock，不真下单、不真订票；怎样算成功，见 parent PRD 的 [PRD-O](../../../prd/spec-driven-development-prd.md)（[ARD-X](../../../decision-history/spec-driven-development-decision-history.md#ard-x)）。四个例子（盖 shed、北京旅游、数学题、股票）写进 skill 正文，不在本仓库建 gold（PRD-K、PRD-Q）。
 
 ### PIPE-L — 子问题归属和证据
 
@@ -178,6 +148,8 @@ Map 阶段的访谈辅助工具随时可以换；wayfinder 负责进度规则，
 - 依据必须能追溯；查不到写 `UNKNOWN`，不能写推测。同一个问题在未决问题表里可以写「用户没有给出」：那一栏写回答，这一栏写依据，两处不矛盾。
 - spec-review 检查两种问题：有结论却没有依据；该写 `UNKNOWN` 的地方写成了事实。
 - 允许：如果每个子问题都已经是问题清单里的一行，并且每行都有负责人和依据，design 可以只放一个链接，不再抄一张表（[ARD-AY](../../../decision-history/spec-driven-development-decision-history.md#ard-ay)）。
+
+本篇是纯流程的 design，「子问题归属」表不适用。还没定的事项和它们的负责人见 [Open Questions](#open-questions)。
 
 ## Flow
 
@@ -588,11 +560,11 @@ flowchart TD
 
 ## Out of Scope
 
-- feature create、research 等 skill 的正文和部署。wayfinder 只改进度规则需要的部分（ARD-CH）。
+- feature create、research 等 skill 和访谈辅助工具的正文和部署。wayfinder 只改进度规则需要的部分（ARD-CH）。
 - BMAD、GSD 这类完整的进度和任务管理框架，以及在仓库里铺满模板文件。
 - 流程编排的具体实现（prompt、代码、hook）。
 - impl-plan 阶段的任务粒度，以及 parent impl-plan 的内容。
-- 重复写 document-standard 的规则。
+- 重复写 document-standard 的规则，例如 frontmatter、路径、编号的细则。
 
 ## Further Notes
 
@@ -691,3 +663,4 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | 0.3.0 | 2026-12-27 | 订正 Drawbacks、PIPE-A、Step 1：Create（创建）：说法和出处、现在的实现对齐 |
 | 0.3.1 | 2026-12-27 | Step 2 的图：判断拆分的节点写上 PIPE-D 第 6 步的标准。spec-pipeline 的 `SKILL.md` 现在也写着这条标准和 PIPE-E 的三个条件（skill-factory 的 ARD-S） |
 | 0.4.0 | 2026-12-27 | 开头、PIPE-A-A、PIPE-A 的分工、PIPE-G、Testing Decisions 和 Alternatives Considered 的「每个阶段一个 skill」：从 spec-write 开始，提交前由它询问、用户同意就由它调用 spec-review（ARD-EI）；PIPE-A-D 原文没有改 |
+| 0.4.1 | 2026-12-27 | 按 ARD-EK 删减重复的话：删掉 User Stories 和 Implementation Decisions 两节，里面只写过一次的几句移到开头、PIPE-H、PIPE-L；Solution、PIPE-H 的表、PIPE-I、PIPE-J、PIPE-K 的重复部分改成引用；按例外做（ARD-ED；这次改动是用户要求的） |

@@ -39,10 +39,10 @@ metadata:
   imported: "2026-08-02"
   spec_bundle_version: "1.0.73"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "df409b60"
+  spec_git_sha: "b9ceb1d1"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.73` · built 2026-12-27 · git `df409b60`
+> **SDD spec bundle** `1.0.73` · built 2026-12-27 · git `b9ceb1d1`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.

@@ -32,10 +32,10 @@
       
       <div class="doc-body">
         <h2 id="document-standard--给人读的-html-页面prd">Document Standard — 给人读的 HTML 页面（PRD）</h2>
-<p>本篇是 document-standard 的一个分篇 PRD（入口是 <a href="document-standard-prd.html">document-standard-prd.md</a>），讲「给人读的 HTML 页面」要什么、不要什么。具体规则写在 <a href="../design/document-standard-design-spec-reader-html.html">reader design</a>（<a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a>）。生成 HTML 时要遵守的规则摘要在 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code></a>，它只是一份规则文件，不是 skill。术语见 <a href="../../../design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
+<p>本篇是 document-standard 的一个分篇 PRD（入口是 <a href="document-standard-prd.html">document-standard-prd.md</a>），讲「给人读的 HTML 页面」要什么、不要什么。具体规则写在 <a href="../design/document-standard-design-spec-reader-html.html">reader design</a>（<a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a>）。术语见 <a href="../../../design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
 <h3 id="overview">Overview</h3>
 <p>spec 的正式版本是已提交的 markdown。但一个 parent feature 往往有很多篇、好几层文档：parent 自己的五篇，加上 <code>features/&lt;sub&gt;/</code> 下各个 sub-feature 的文档。人需要一个能一次浏览全部内容的网页，而且不能为了好读就丢掉 spec 里的 <span class="lvl lvl--must">MUST</span> 规则、表格的行、编号和 L1 内容。</p>
-<p>早期手工写的汇编页删得太多，很多章节只剩几句话，和「spec 要让人读懂」的目标相反。本篇规定要什么、不要什么，细则见 <a class="id-ref" href="../design/document-standard-design-spec-reader-html.html#DSGN-N">DSGN-N</a>。</p>
+<p>早期手工写的汇编页删得太多，很多章节只剩几句话，和「spec 要让人读懂」的目标相反。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -50,7 +50,7 @@
 <tr>
 <td id="PRD-B"><a id="prd-b"></a><a class="id-ref" href="#PRD-B">PRD-B</a></td>
 <td>是排好版的网页，不是 markdown 预览</td>
-<td>有卡片、提示框、表格，可以有流程图。不能只是把 markdown 原文塞进 <code>&lt;pre&gt;</code>，也不能运行时读取 <code>.md</code> 文件来显示</td>
+<td>有卡片、提示框、表格这样的排版。允许什么、不允许什么，见 design 的 <a href="../design/document-standard-design-spec-reader-html.html#dsgn-n-b--内容不丢must">DSGN-N-B</a> 和 <a href="../design/document-standard-design-spec-reader-html.html#dsgn-n-d--视觉和技术要求">DSGN-N-D</a></td>
 </tr>
 <tr>
 <td id="PRD-C"><a id="prd-c"></a><a class="id-ref" href="#PRD-C">PRD-C</a></td>
@@ -65,7 +65,7 @@
 <tr>
 <td id="PRD-E"><a id="prd-e"></a><a class="id-ref" href="#PRD-E">PRD-E</a></td>
 <td>位置和命名固定</td>
-<td>parent 的汇编页是 <code>docs/book/html/&lt;parent&gt;/&lt;parent&gt;-reader.html</code>；其他页面按它在 <code>docs/features/</code> 下的相对路径放在 <code>docs/book/html/</code>，扩展名换成 <code>.html</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bf">ARD-BF</a>）</td>
+<td>网页都放在 <code>docs/book/html/</code> 下，路径和 <code>docs/features/</code> 下的 markdown 对应。目录和文件名的规则见 design 的 <a href="../design/document-standard-design-spec-reader-html.html#dsgn-n-a--产物和路径">DSGN-N-A</a></td>
 </tr>
 <tr>
 <td id="PRD-F"><a id="prd-f"></a><a class="id-ref" href="#PRD-F">PRD-F</a></td>
@@ -191,6 +191,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>按 SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a> 删减，二十条要求都在、意思没有变：开头和 Overview 去掉重复的两句；<a class="id-ref" href="#PRD-B">PRD-B</a>、<a class="id-ref" href="#PRD-E">PRD-E</a> 里 reader design 已经写全的细节改成引用。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

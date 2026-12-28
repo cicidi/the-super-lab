@@ -10,41 +10,24 @@ last_verified: 2026-11-24
 
 # Spec-Driven Development — 整体设计
 
-这是 SDD 的整体设计（也叫 HLD，high-level design，只讲整体结构，不讲细节）。需求写在 [PRD](../prd/spec-driven-development-prd.md)。细节写在下面几篇，这里只放链接：
-
-| 内容 | 写在哪 |
-|---|---|
-| 文档放哪、叫什么、写哪些章节、编号怎么起 | [document-standard design](../features/document-standard/design/document-standard-design.md) |
-| 写 spec 分几个阶段、每个阶段用哪个 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
-| 几个 SDD skill 怎么分工 | [skill 契约](spec-driven-development-design-skill-contracts.md) |
-| spec-write 和 spec-review 各自的输入、输出和流程 | [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)、[spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) |
-| 检查脚本、评测工具、git 钩子和 CI | [spec-checks design](../features/spec-checks/design/spec-checks-design.md) |
-| 给人读的 HTML 页面 | [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
+这是 SDD 的整体设计（也叫 HLD，high-level design，只讲整体结构，不讲细节）。需求写在 [PRD](../prd/spec-driven-development-prd.md)。细节写在哪一篇，见下面的[目录结构](#目录结构)。
 
 本文第一次出现的缩写和术语，都在文末的[附录：术语表](#glossary)里解释。
 
 ## Problem Statement
 
-要解决的问题写在 PRD 的 Problem Statement：问题没定义清楚、需要 AI 帮忙发现未知、决定不断变化、人读不过来、非软件的难题也需要拆解。本文不重复。
+要解决的问题见 PRD 的 [Problem Statement](../prd/spec-driven-development-prd.md#problem-statement)，本文不重复。
 
 ## Solution
 
 用五篇文档加三个 skill 来解决：
 
-- **五篇文档**：PRD、decision-history、design、impl-plan、test-plan。前三篇反复打磨，稳定后再写后两篇。
+- **五篇文档**：PRD 说清楚问题，decision-history 记下方向，design 写技术方案，这三篇反复打磨。稳定之后，impl-plan 和 test-plan 各自从 design 总结出来，两篇互不依赖。
 - **三个 skill**：spec-write 负责写和改文档，spec-review 负责检查文档、给出修改建议，wayfinder 负责进度记录（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
-
-## User Stories
-
-用户故事见 [PRD](../prd/spec-driven-development-prd.md#user-stories)，本文不重复。
 
 ## Design
 
-### 整体结构
-
-SDD 由文档和 skill 两部分组成。PRD 说清楚问题，decision-history 记下方向，design 写技术方案。三篇稳定之后，impl-plan 和 test-plan 各自从 design 总结出来。所有文档放在 `docs/features/` 下面。
-
-文档之间的关系如下。上半部分是三篇文档互相打磨的循环；循环稳定后，从 design 往下各写一篇 impl-plan 和 test-plan，两篇互不依赖：
+文档之间的关系如下。上半部分是三篇文档互相打磨的循环，下半部分是从 design 写出的两篇：
 
 ![SDD 文档循环与下游](spec-driven-development-design-fig-artifact-loop.svg)
 
@@ -52,29 +35,22 @@ SDD 由文档和 skill 两部分组成。PRD 说清楚问题，decision-history 
 
 ### 目录结构
 
-```
-docs/features/
-├── spec-driven-development/     本 feature（parent）：PRD、本文、decision-history、impl-plan、test-plan
-│   └── features/
-│       ├── pipeline/            sub-feature：写 spec 的阶段
-│       ├── document-standard/   sub-feature：文档标准和 reader HTML
-│       ├── research-standard/   sub-feature：研究类题目的文档标准
-│       ├── spec-cleanup/        sub-feature：清理旧的调研和原始材料
-│       └── spec-checks/         sub-feature：检查脚本、闸门和评测工具
-└── skill-factory/               peer feature：skill 的生产和管理
-```
+所有文档放在 `docs/features/` 下面。parent 和 peer feature 各占一个目录；sub-feature 放在它所属的 feature 的 `features/` 下面，例如 `docs/features/spec-driven-development/features/pipeline/`。
 
 **peer 还是 sub-feature：** 一项工作如果可以单独写 PRD、单独交付，就放在 `docs/features/` 下面做 peer feature，不要放进 `spec-driven-development/features/` 里面。
 
-| Feature | 类型 | 一句话职责 | 详细设计 |
+| Feature | 类型 | 写什么 | 详细设计 |
 |---|---|---|---|
-| spec-driven-development | parent | 总体需求、本文、决定记录 | 本文与 [PRD](../prd/spec-driven-development-prd.md) |
+| spec-driven-development | parent | 总体需求、整体设计、决定记录、impl-plan、test-plan | 本文与 [PRD](../prd/spec-driven-development-prd.md) |
+| spec-driven-development 的分篇 | parent | 几个 SDD skill 怎么分工 | [skill 契约](spec-driven-development-design-skill-contracts.md) |
 | skill-factory | peer | 生产和管理 skill | `docs/features/skill-factory/design/` |
-| pipeline | sub-feature | 写 spec 的阶段和每阶段用的 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
-| document-standard | sub-feature | 文档标准和 reader HTML | [document-standard design](../features/document-standard/design/document-standard-design.md) |
+| skill-factory 下的 spec-write、spec-review | skill-factory 的 sub-feature | spec-write 和 spec-review 各自的输入、输出和流程 | [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md)、[spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) |
+| pipeline | sub-feature | 写 spec 分几个阶段、每个阶段用哪个 skill | [pipeline design](../features/pipeline/design/pipeline-design.md) |
+| document-standard | sub-feature | 文档放哪、叫什么、写哪些章节、编号怎么起 | [document-standard design](../features/document-standard/design/document-standard-design.md) |
+| document-standard 的分篇 | sub-feature | 给人读的 HTML 页面 | [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
 | research-standard | sub-feature | 研究类题目的文档标准 | [research-standard design](../features/research-standard/design/research-standard-design.md) |
 | spec-cleanup | sub-feature | 定期清理没人引用的旧调研和原始材料 | [spec-cleanup design](../features/spec-cleanup/design/spec-cleanup-design.md) |
-| spec-checks | sub-feature | 检查 spec 的脚本、提交和推送前的闸门、评测工具 | [spec-checks design](../features/spec-checks/design/spec-checks-design.md) |
+| spec-checks | sub-feature | 检查脚本、提交和推送前的闸门、评测工具、git 钩子和 CI | [spec-checks design](../features/spec-checks/design/spec-checks-design.md) |
 
 ### 子问题归属
 
@@ -177,11 +153,11 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 | 旧 | 新 |
 |---|---|
-| §4 AI 文档编辑约束 | DSGN-A |
-| §5 Decision history 何时写 | DSGN-B |
-| §6 CLAUDE.md 与 skill 双通道 | DSGN-C |
-| §7 Deliverable 与测试 | DSGN-D |
-| §8 Parent 与 sub-feature 齐备度 | DSGN-E |
+| §4 | DSGN-A |
+| §5 | DSGN-B |
+| §6 | DSGN-C |
+| §7 | DSGN-D |
+| §8 | DSGN-E |
 
 本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-O，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」（document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。
 
@@ -203,9 +179,9 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 风险 | 后果 | 应对 |
 |---|---|---|
 | 规则越加越多 | 作者把句子压成关键词，文档变得像给机器读的 | 规则分 MUST 和 NICE，只有 MUST 算失败（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）；可读性作为通过条件（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)） |
-| skill 正文和 spec 不一致 | AI 按 skill 做，结果违反 spec | skill 契约规定：不一致时以 spec 为准，先改 spec 再改 skill（[REF-APG](spec-driven-development-design-skill-contracts.md#ref-apg)） |
+| skill 正文和 spec 不一致 | AI 按 skill 做，结果违反 spec | 先改 spec，再改 skill，见 skill 契约的 [REF-APG](spec-driven-development-design-skill-contracts.md#ref-apg) |
 | 靠改 gold 来提高分数 | 分数变高，质量没变 | 打分用固定的 iPhone 案例，gold 有版本号，只在同一版本内比较（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)、[ARD-S](../decision-history/spec-driven-development-decision-history.md#ard-s)） |
-| 检查脚本没跟上规则 | 机械检查报 0 个问题，但文档其实不合规 | 规则改动后，同一批更新检查脚本和 MUST 清单（TST-M）；没接进 MUST 清单的检查脚本由 [impl-plan](../impl-plan/spec-driven-development-impl-plan.md) 的 IMPL-Z 处理（已完成）；`must_registry_coverage.py` 会报出新的 |
+| 检查脚本没跟上规则 | 机械检查报 0 个问题，但文档其实不合规 | 规则改动后，同一批更新检查脚本和 MUST 清单（TST-M）；没接进 MUST 清单的检查脚本，`must_registry_coverage.py` 会报出来 |
 
 ## Open Questions
 
@@ -213,14 +189,14 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)，由 TST-BF 检查） | 人决定 | no |
+| QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)） | 人决定 | no |
 | QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | no |
 | QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | no |
 | QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | no |
 | QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | no |
-| QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，104 个提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | no |
-| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？`skills/spec-organize/SKILL.md:417`（commit `d84bb17a`，下同） 在 Sync 里写 "Formatting and dead links are Lint's to fix"；`:356` 到 `:358` Lint 直接修的只有四样：改文件名、移目录、补 frontmatter、把 Change Log 移到末尾 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断；`skills/spec-organize/SKILL.md` 已改 | cicidi | no |
-| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？`skills/spec-review/SKILL.md:285`（commit `d84bb17a`，下同） "REJECTED (any FAIL or MISSING criterion)"；`:289` "ACCEPTED (all MUST criteria pass)" | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)）；`SKILL.md` 已照改 | cicidi | no |
+| QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | no |
+| QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？它的 `SKILL.md` 当时有两处说法对不上 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断 | cicidi | no |
+| QUES-H | spec-review 验收时，SHOULD 或 NICE 标准不过算 REJECTED 还是 ACCEPTED（tracker #94）？它的 `SKILL.md` 当时有两处说法对不上 | 已定：用户 2026-12-25 选了所有 MUST 都过就 ACCEPTED，没过的 SHOULD、NICE 列在报告里（[ARD-DK](../decision-history/spec-driven-development-decision-history.md#ard-dk)） | cicidi | no |
 
 ## Reversibility
 
@@ -245,7 +221,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 子问题归属表 | 一篇 design 里的表：每个子问题由谁处理、写在哪里（pipeline design 的 PIPE-L） |
 | 阶段编排 | 决定什么时候进入哪个阶段、调用哪个 skill 的流程控制 |
 | 进度回顾（recap） | AI 生成给人看的小结：做了什么、现在在哪个阶段、还剩什么、建议下一步 |
-| 例外（exception，旧称 restructure） | 一次超过改动上限（10 行并且 200 字符）的修改；AI 申请，人同意后才做，记在 Change Log 里（ARD-ED） |
+| 例外（exception，旧称 restructure） | 一次超过改动上限的修改；AI 申请，人同意后才做，见 [DSGN-A](#dsgn-a) |
 | 出处 | 在「引用」这条规则里：一句话被写下的那一处；别处不再写一遍，只引用它（document-standard 的 DSGN-E，ARD-EF）。别处说的「出处」是通常的意思：一个说法从哪里来 |
 | 引用 | 写出处的编号，后面带一个相对路径的链接，代替把那句话再写一遍（ARD-EF）。这是 document-standard 的 DSGN-E「引用」里的意思；给一个结论列出证据，不是这里说的引用 |
 | `REF` 编号 | 给没有编号、又要被别处引用的一段话起的编号：`REF` 加三个随便取的大写字母，例如 `REF-KQT`（document-standard 的 DSGN-F） |
@@ -323,8 +299,8 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | MUST | 必须做到；做不到就算失败 |
 | NICE | 最好做到；做不到只是提醒，不算失败 |
 | SHOULD、MAY | SHOULD（应该）等同 NICE，做不到不算失败；MAY（可以）表示允许这样做，不是规则 |
-| L1–L4 | 内容的四个优先级。L1 是决定性内容（需求、约束、不在范围内的事项、未决问题等），永远不删；L2 是理由；L3 是放弃的方案；L4 是参考资料。文档需要变短时，从 L4 开始删 |
-| 按关注点分权威 | 不同的事实认不同的文档为准：想要的行为以 design 为准，当前实现以代码为准，接口以接口定义文件为准。冲突时先报告、再问人，不悄悄改一边 |
+| L1–L4 | 内容的四个优先级。L1 是决定性内容，例如需求、约束、未决问题，永远不删；L2 是理由；L3 是放弃的方案；L4 是参考资料。按什么顺序删减，见 document-standard 的 [DSGN-I](../features/document-standard/design/document-standard-design.md#dsgn-i--内容的四个优先级) |
+| 按关注点分权威 | 不同的事实认不同的文档为准，例如想要的行为以 design 为准，当前实现以代码为准。完整的表和冲突时怎么办，见 document-standard 的 [DSGN-G](../features/document-standard/design/document-standard-design.md#dsgn-g--冲突时以谁为准) |
 | UNKNOWN | 查不到的事实这样写，不许猜 |
 | Unverified | 目前无法测试的项，标出原因，不作为通过条件 |
 | 严重度 | spec-review 给每个问题打的分，1 到 5。只讨论 3 及以上的问题 |
@@ -337,7 +313,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | diagram-design | 一个画图的 skill，按固定的配色和字体画出 SVG 插图（ARD-CA）。它不随 SDD 一起交付；没有安装时，spec-write 不新画图，只保留已有插图 |
 | GitHub Pages | GitHub 提供的静态网站托管；本项目不再发布到这里，GitHub Actions（GitHub 上的自动化脚本）只生成和检查网站（ARD-DA） |
 | skill | 一份写给 AI 的操作说明（`SKILL.md`），告诉它遇到某类任务时按什么步骤做 |
-| spec bundle | 整套 SDD spec 作为一个整体；版本号写在 parent PRD 的 `version`，每次 build 末位加 1 再印进 skill，用来看出 skill 出自哪一版 spec（ARD-CK） |
+| spec bundle | 整套 SDD spec 作为一个整体；它的版本号印进 skill，用来看出 skill 出自哪一版 spec，见 [ARD-CK](../decision-history/spec-driven-development-decision-history.md#ard-ck) |
 | spec-write | 交付的 skill 之一：新建或修改 spec 文档 |
 | spec-review | 交付的 skill 之一：检查 spec 文档，只给修改建议，不直接改 |
 | spec-organize | 早期的主 skill，现在不是交付物；里面放着标准文件、检查脚本和测试 |
@@ -358,7 +334,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | CLAUDE.md、CLAUDE.local.md、CLAUDE 层 | AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层。`CLAUDE.local.md` 只在本地，不提交 |
 | wayfinder、research | 已有的 skill：wayfinder 规划路线；research 做追问式访谈和调研（原来的 grill-with-docs 已并入 research）。wayfinder 还负责进度记录，是交付物（ARD-CH） |
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
-| 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。有要定的事才建（ARD-CT） |
+| 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。什么时候建，见 [ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct) |
 | brief | 地图里一个待解决的问题，是地图 issue 的子 issue；解决后关闭，结论的要点记进地图 |
 | 交接清单（handoff） | 停下前写在总 issue 下的一条评论：做了什么、还剩什么、下一步做什么（pipeline design 的 PIPE-H-E） |
 | 总 issue、母工单 | 总 issue 是一个 feature 在 tracker 里的唯一入口：有地图时是地图，否则是母工单，也就是一个只放链接、指向 spec 目录的 issue（ARD-DC） |
@@ -386,7 +362,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | annotations（标注） | 对产出的好坏标注：`GOOD-*` 是应该做到的，`BAD-*` 是不该犯的错 |
 | judge（判分模型） | 用来打分的 LLM，目前是 Claude Haiku（`claude-haiku-5-5`，ARD-DG） |
 | 分数 1 | MUST 合规分：通过的 MUST 条数除以 MUST 清单的总条数，必须满分 |
-| 分数 2 | 和 gold 比的分数：按标注加减分，最高分是 GOOD 标注数 × 10 ÷ 标注总数，只在同一个 gold 版本内比较，不能比上一次低 |
+| 分数 2 | 和 gold 比的分数：按标注加减分，只在同一个 gold 版本内比较，不能比上一次低。算法见 test-plan 的 [Scoring](../test-plan/spec-driven-development-test-plan.md#scoring) |
 | 语料、指纹 | 语料是判分模型要读的全部文件；指纹是由语料内容算出的一串字符，内容一改它就变 |
 | 结论文件 | 判分结果的 YAML 文件：每条 MUST 规则通过没有，和判分时的指纹。指纹和现在的对不上，结论就过期了 |
 | 可读性运行 | 运行 `tools/run_readability.py`：让模型扮演读者，看能不能读懂一篇文档（TST-V） |
@@ -394,7 +370,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 复核 | 同一个判分模型独立裁决 5 次，至少 4 次一致才算定论；没通过的条目再由 Claude 核对（ARD-CJ）。和 Python 检查脚本是两回事 |
 | 基线 | 只装被测 skill、不加任何辅助 skill 的评测配置（`eval.yaml` 里 `grill.skills: []`） |
 | 对照运行 | 同一 gold 版本的上一次评测运行，用来判断这次有没有退步 |
-| run_id | 一次评测运行的名字，格式是「日期加分支名」 |
+| run_id | 一次评测运行的名字，是一个 UTC 时间，见 test-plan 的 [Test Assets](../test-plan/spec-driven-development-test-plan.md#test-assets) |
 | fixture | 测试用的小样例文件。反例（neg）故意违反规则，检查脚本必须报错；正例（pos）合规，检查脚本不能误报 |
 | mock MCP | 假的工具服务器。AI 调用它只会打印调用记录，不会真的下单或订票。MCP（Model Context Protocol）是 AI 调用外部工具的一种协议 |
 | oracle | 判断对错的依据。本套测试的 oracle 是三份标准文件 |
@@ -465,3 +441,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.6.0 | 2026-12-27 | 订正 旧编号对照、Open Questions、Risks and Mitigations、DSGN-D：说法和出处、现在的实现对齐 |
 | 0.7.0 | 2026-12-27 | Alternatives Considered「保留 spec-pipeline 作为统一入口」一条：现在从 spec-write 开始，审查可以单独叫（ARD-EI） |
 | 0.8.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.8.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变：开头的内容表和目录树并进「目录结构」的一张表；Problem Statement、Solution、User Stories 和「整体结构」里的重复合成一处；旧编号对照去掉旧小节的名字；风险表里一行和术语表里抄的规则改成引用出处，风险表另一行去掉已完成的任务；QUES-A、QUES-F、QUES-G、QUES-H 去掉当时的经过；术语表里 `run_id` 的格式写错了（写成日期加分支名），改成 UTC 时间并引用 test-plan。按例外做（ARD-ED；这次改动是用户要求的） |

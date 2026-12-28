@@ -9,10 +9,10 @@ compatibility: claude-code,opencode
 metadata:
   spec_bundle_version: "1.0.73"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "df409b60"
+  spec_git_sha: "b9ceb1d1"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.73` · built 2026-12-27 · git `df409b60`
+> **SDD spec bundle** `1.0.73` · built 2026-12-27 · git `b9ceb1d1`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize

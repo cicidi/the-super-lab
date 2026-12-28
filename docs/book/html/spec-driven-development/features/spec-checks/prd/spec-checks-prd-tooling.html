@@ -33,7 +33,7 @@
       <div class="doc-body">
         <h2 id="spec-checks--prd-分篇检查评测和闸门">Spec Checks — PRD 分篇：检查、评测和闸门</h2>
 <p>本篇是 <a href="spec-checks-prd.html">PRD 入口</a>的一个分篇。 入口只点了 spec 检查器的名。本篇补上其余那些自动检查 spec 和 skill 的工具的需求。 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹；spec 指一个 feature 的那组 spec 文档。</p>
-<p>这些需求是 2026-12-25 按 commit <code>660a6b1</code> 的代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。 2026-12-26 又按 commit <code>ab64b7d</code> 的代码补写了 <a class="id-ref" href="#PRD-O">PRD-O</a> 到 <a class="id-ref" href="#PRD-V">PRD-V</a>，并补全了 <a class="id-ref" href="#PRD-E">PRD-E</a>（tracker #156）。 这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 <a href="../design/spec-checks-design.html#open-questions">design 的未决问题</a>里的 <a class="id-ref" href="../design/spec-checks-design.html#QUES-N">QUES-N</a>。</p>
+<p>这些需求是按代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。 这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 <a href="../design/spec-checks-design.html#open-questions">design 的未决问题</a>里的 <a class="id-ref" href="../design/spec-checks-design.html#QUES-N">QUES-N</a>。</p>
 <h3 id="overview">Overview</h3>
 <p>这个仓库里有 skill，也有规定它们的 spec 文档。有三类自动化守着它们的质量。</p>
 <ul>
@@ -57,11 +57,11 @@
 </tr>
 <tr>
 <td>不会在不知情时调用模型</td>
-<td>只有 design 点名的工具调用模型；它们都经 <code>claude</code> 命令行调用，自己不读密钥；CI 里不调用</td>
+<td>只有 design 点名的工具调用模型，见下面 <a href="#functional-requirements">Functional Requirements</a> 的 <a class="id-ref" href="#PRD-J">PRD-J</a></td>
 </tr>
 <tr>
 <td>一个检查只有被证明过才被信任</td>
-<td>每个检查模块都有一个它必须查出来的样例；仓库里的每条模型结论都对得上它判的那份内容</td>
+<td>每个检查模块都有一个它必须查出来的样例，模型的结论对得上它判的内容，见下面 <a href="#functional-requirements">Functional Requirements</a> 的 <a class="id-ref" href="#PRD-D">PRD-D</a> 和 <a class="id-ref" href="#PRD-K">PRD-K</a></td>
 </tr>
 </tbody></table></div>
 <p>退出码是一个命令结束时交给 shell 的数字，0 表示成功。机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本。</p>
@@ -154,10 +154,7 @@
 <p><a class="id-ref" href="#PRD-J">PRD-J</a> 没有规定命令行用哪个凭据：环境里同时有登录和密钥变量时它用哪一个，是 UNKNOWN，见 design 评测分篇的 <a href="../design/spec-checks-design-evaluation.html#dsgn-q--每一处调用模型的地方">DSGN-Q</a>。 <a class="id-ref" href="#PRD-M">PRD-M</a> 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，不在这条需求里；另有一个已知的例外，<a href="../../../../../../../tools/tst_a_registry_stats.py"><code>tools/tst_a_registry_stats.py</code></a> 只报告数字，退出码永远是 0。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
-<li>spec 文档必须遵守的规则、测试用例和打分公式：归 SDD。</li>
-<li>判分用哪个模型、怎么投票：归 SDD（它的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a> 和 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
-<li>生成和发布 spec 网站，以及给 skill 盖版本戳：归 SDD。</li>
-<li>auto-tdd、bug、spec-review 这几个 skill 本身，以及 skill 文件的格式规则：归 skill-factory 和 SDD。对照表是 <a href="../design/spec-checks-design-scope-and-risks.html">design 范围和风险分篇</a>的 <a class="id-ref" href="../design/spec-checks-design-scope-and-risks.html#DSGN-X">DSGN-X</a>。</li>
+<li>spec 文档必须遵守的规则、测试用例和打分，判分用哪个模型、怎么投票，spec 网站和 skill 的版本戳，各个 skill 本身和 skill 文件的格式规则：都不归本 feature。每一件归谁管，见 design 范围和风险分篇的 <a href="../design/spec-checks-design-scope-and-risks.html#dsgn-x--哪件事归哪个-feature-管">DSGN-X</a>。</li>
 <li>检查脚本怎么装、怎么用在别的仓库上：归 SDD（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cp">SDD 的 ARD-CP</a> 和 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）。</li>
 <li>Cursor 的云端 Bugbot，入口里已经写了。</li>
 </ul>
@@ -167,8 +164,8 @@
 <li>限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用；每次发多少字符，见 design 闸门分篇的 <a href="../design/spec-checks-design-gates.html#dsgn-t--pre-push-钩子">DSGN-T</a>。</li>
 <li>偏好：判分用 Claude Haiku，经 <code>claude</code> 命令行调用，不用 DeepSeek（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dg">SDD 的 ARD-DG</a>）。别的偏好：UNKNOWN，要问 cicidi。</li>
 <li>时间：UNKNOWN。要问 cicidi：design 里列为未决问题的那些缺口，有没有要补上的期限。</li>
-<li>资源：一个能用的 <code>claude</code> 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。工具自己不读 API 密钥。</li>
-<li>工具：Python 3、Bash、git、pytest（Python 的测试运行器）和 PyYAML（读写 YAML 文件的 Python 包）。哪个工具需要哪个包，见 <a href="../design/spec-checks-design-scope-and-risks.html#implementation-decisions">design 范围和风险分篇</a>。</li>
+<li>资源：一个能用的 <code>claude</code> 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。</li>
+<li>工具：Python 3、Bash、git、pytest（Python 的测试运行器）和 PyYAML（读写 YAML 文件的 Python 包）。哪个工具需要 PyYAML，写在 <a href="../design/spec-checks-design.html#design">design</a> 各分篇讲那个工具的条款里。</li>
 </ul>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -210,6 +207,11 @@
 <td>0.4.1</td>
 <td>2026-12-27</td>
 <td>Resources Needed：每次调用的字数不再写出，改为引用 design 的 <a class="id-ref" href="../design/spec-checks-design-gates.html#DSGN-T">DSGN-T</a>；<a class="id-ref" href="#PRD-J">PRD-J</a> 的说明和 Out of Scope 里三处编号补上链接（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.4.2</td>
+<td>2026-12-27</td>
+<td>开头去掉按哪个 commit 写的经过；Goals 的两行、Out of Scope 和 Resources Needed 里重复的话改成引用 <a class="id-ref" href="#PRD-D">PRD-D</a>、<a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-K">PRD-K</a> 和 design 的 <a class="id-ref" href="../design/spec-checks-design-scope-and-risks.html#DSGN-X">DSGN-X</a>，哪个工具需要 PyYAML 改为指向 design 各分篇；需求没有改（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

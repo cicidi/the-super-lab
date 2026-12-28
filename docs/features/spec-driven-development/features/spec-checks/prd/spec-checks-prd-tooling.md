@@ -13,8 +13,7 @@ last_verified: 2026-12-25
 入口只点了 spec 检查器的名。本篇补上其余那些自动检查 spec 和 skill 的工具的需求。
 skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件夹；spec 指一个 feature 的那组 spec 文档。
 
-这些需求是 2026-12-25 按 commit `660a6b1` 的代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。
-2026-12-26 又按 commit `ab64b7d` 的代码补写了 PRD-O 到 PRD-V，并补全了 PRD-E（tracker #156）。
+这些需求是按代码倒推写下的：代码现在这样做，本篇把它写成「应该这样做」。
 这是写本篇的 agent（照说明做事的 AI 编程助手）的推断，没有找到用户逐条确认的记录，见 [design 的未决问题](../design/spec-checks-design.md#open-questions)里的 QUES-N。
 
 ## Overview
@@ -35,8 +34,8 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 |---|---|
 | 违反规则的改动在进 `master` 之前被发现 | 每道闸门在它该失败的情况下以非 0 的退出码结束；碰了 skill、工具或 spec 的每个 pull request 和每次到 `master` 的 push，CI 都运行机械闸门 |
 | 在自己的机器上和在 CI 里得到同一个答案 | CI 运行的就是开发者运行的那个脚本，不另加自己的步骤 |
-| 不会在不知情时调用模型 | 只有 design 点名的工具调用模型；它们都经 `claude` 命令行调用，自己不读密钥；CI 里不调用 |
-| 一个检查只有被证明过才被信任 | 每个检查模块都有一个它必须查出来的样例；仓库里的每条模型结论都对得上它判的那份内容 |
+| 不会在不知情时调用模型 | 只有 design 点名的工具调用模型，见下面 [Functional Requirements](#functional-requirements) 的 PRD-J |
+| 一个检查只有被证明过才被信任 | 每个检查模块都有一个它必须查出来的样例，模型的结论对得上它判的内容，见下面 [Functional Requirements](#functional-requirements) 的 PRD-D 和 PRD-K |
 
 退出码是一个命令结束时交给 shell 的数字，0 表示成功。机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本。
 
@@ -77,10 +76,7 @@ PRD-M 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，
 
 ## Out of Scope
 
-- spec 文档必须遵守的规则、测试用例和打分公式：归 SDD。
-- 判分用哪个模型、怎么投票：归 SDD（它的 [ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg) 和 [ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
-- 生成和发布 spec 网站，以及给 skill 盖版本戳：归 SDD。
-- auto-tdd、bug、spec-review 这几个 skill 本身，以及 skill 文件的格式规则：归 skill-factory 和 SDD。对照表是 [design 范围和风险分篇](../design/spec-checks-design-scope-and-risks.md)的 DSGN-X。
+- spec 文档必须遵守的规则、测试用例和打分，判分用哪个模型、怎么投票，spec 网站和 skill 的版本戳，各个 skill 本身和 skill 文件的格式规则：都不归本 feature。每一件归谁管，见 design 范围和风险分篇的 [DSGN-X](../design/spec-checks-design-scope-and-risks.md#dsgn-x--哪件事归哪个-feature-管)。
 - 检查脚本怎么装、怎么用在别的仓库上：归 SDD（[SDD 的 ARD-CP](../../../decision-history/spec-driven-development-decision-history.md#ard-cp) 和 [ARD-DU](../../../decision-history/spec-driven-development-decision-history.md#ard-du)）。
 - Cursor 的云端 Bugbot，入口里已经写了。
 
@@ -91,8 +87,8 @@ PRD-M 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，
 - 限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用；每次发多少字符，见 design 闸门分篇的 [DSGN-T](../design/spec-checks-design-gates.md#dsgn-t--pre-push-钩子)。
 - 偏好：判分用 Claude Haiku，经 `claude` 命令行调用，不用 DeepSeek（[SDD 的 ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)）。别的偏好：UNKNOWN，要问 cicidi。
 - 时间：UNKNOWN。要问 cicidi：design 里列为未决问题的那些缺口，有没有要补上的期限。
-- 资源：一个能用的 `claude` 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。工具自己不读 API 密钥。
-- 工具：Python 3、Bash、git、pytest（Python 的测试运行器）和 PyYAML（读写 YAML 文件的 Python 包）。哪个工具需要哪个包，见 [design 范围和风险分篇](../design/spec-checks-design-scope-and-risks.md#implementation-decisions)。
+- 资源：一个能用的 `claude` 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。
+- 工具：Python 3、Bash、git、pytest（Python 的测试运行器）和 PyYAML（读写 YAML 文件的 Python 包）。哪个工具需要 PyYAML，写在 [design](../design/spec-checks-design.md#design) 各分篇讲那个工具的条款里。
 
 ## Change Log
 
@@ -105,3 +101,4 @@ PRD-M 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，
 | 0.3.1 | 2026-12-26 | 解释审查记录和本机开关 |
 | 0.4.0 | 2026-12-26 | PRD-I：CI 不过就不能合并（ARD-F） |
 | 0.4.1 | 2026-12-27 | Resources Needed：每次调用的字数不再写出，改为引用 design 的 DSGN-T；PRD-J 的说明和 Out of Scope 里三处编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.4.2 | 2026-12-27 | 开头去掉按哪个 commit 写的经过；Goals 的两行、Out of Scope 和 Resources Needed 里重复的话改成引用 PRD-D、PRD-J、PRD-K 和 design 的 DSGN-X，哪个工具需要 PyYAML 改为指向 design 各分篇；需求没有改（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |

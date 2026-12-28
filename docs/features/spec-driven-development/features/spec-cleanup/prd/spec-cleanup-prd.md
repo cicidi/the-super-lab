@@ -27,12 +27,6 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 - 目标三：不丢结论。只存在于 `raw/` 里的结论或决定，先搬进 spec，再清理。
 - 衡量：在 walter-worker 仓库跑第一次之后，2026-12-12 试算出的 132 个候选文件都有了去向：删掉、保留并说明原因，或者内容已搬进 spec。
 
-## User Stories
-
-- 作为 spec 的作者，我想让旧的、没人用的原始材料定期消失，这样我打开一个 feature 的目录时看得过来。
-- 作为 spec 的作者，我想在删除之前看到清单并亲自确认，因为 `raw/` 不在 git 里，删了找不回来。
-- 作为后来读 spec 的人，我想让每条结论都能在 spec 文档里找到，而不用去翻原始材料。
-
 ## Functional Requirements
 
 **PRD-A 清理对象。** 清理的是 feature 目录下 `raw/` 和 `research/` 两类目录里的文件，以及文件里的内容（用户 2026-12-12，会话 8f2adb13）。
@@ -86,3 +80,4 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 | — | 2026-12-26 | PRD-H 写清：agent 只能照用户说过的确认来填，和 DSGN-I 一致 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 目标二不再抄“什么算被引用”，改成引用 PRD-C；Overview、目标一和 Out of Scope 的“自动删除”注明 PRD-B、PRD-H（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删掉 User Stories：三条说的事在 Overview、PRD-B、PRD-F、PRD-H 和 Resources Needed 里都有；按例外做（ARD-ED；这次改动是用户要求的） |

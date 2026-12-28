@@ -10,23 +10,23 @@ last_verified: 2026-11-24
 
 # Document Standard — 给人读的 HTML 页面（PRD）
 
-本篇是 document-standard 的一个分篇 PRD（入口是 [document-standard-prd.md](document-standard-prd.md)），讲「给人读的 HTML 页面」要什么、不要什么。具体规则写在 [reader design](../design/document-standard-design-spec-reader-html.md)（DSGN-N）。生成 HTML 时要遵守的规则摘要在 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`，它只是一份规则文件，不是 skill。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
+本篇是 document-standard 的一个分篇 PRD（入口是 [document-standard-prd.md](document-standard-prd.md)），讲「给人读的 HTML 页面」要什么、不要什么。具体规则写在 [reader design](../design/document-standard-design-spec-reader-html.md)（DSGN-N）。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
 
 ## Overview
 
 spec 的正式版本是已提交的 markdown。但一个 parent feature 往往有很多篇、好几层文档：parent 自己的五篇，加上 `features/<sub>/` 下各个 sub-feature 的文档。人需要一个能一次浏览全部内容的网页，而且不能为了好读就丢掉 spec 里的 MUST 规则、表格的行、编号和 L1 内容。
 
-早期手工写的汇编页删得太多，很多章节只剩几句话，和「spec 要让人读懂」的目标相反。本篇规定要什么、不要什么，细则见 DSGN-N。
+早期手工写的汇编页删得太多，很多章节只剩几句话，和「spec 要让人读懂」的目标相反。
 
 ## Goals and Success Metrics
 
 | ID | 目标 | 怎么算达到 |
 |---|---|---|
 | PRD-A | 内容不丢 | 读者在 HTML 里看到的 L1 内容和 markdown 一样多：MUST 和禁止事项、表格的每一行、带编号的条目、Out of Scope、关键的流程图。不能做成高管摘要 |
-| PRD-B | 是排好版的网页，不是 markdown 预览 | 有卡片、提示框、表格，可以有流程图。不能只是把 markdown 原文塞进 `<pre>`，也不能运行时读取 `.md` 文件来显示 |
+| PRD-B | 是排好版的网页，不是 markdown 预览 | 有卡片、提示框、表格这样的排版。允许什么、不允许什么，见 design 的 [DSGN-N-B](../design/document-standard-design-spec-reader-html.md#dsgn-n-b--内容不丢must) 和 [DSGN-N-D](../design/document-standard-design-spec-reader-html.md#dsgn-n-d--视觉和技术要求) |
 | PRD-C | parent 和 sub-feature 都覆盖 | parent 的五篇文档，每篇存在的都有一页；每个 `features/<sub>/` 至少收录它的 design，有其他已提交的文档也一并收录。页面都能从左侧目录找到；pipeline 例外，它没有单独的页面，内容收在汇编页里（[ARD-BG](../../../decision-history/spec-driven-development-decision-history.md#ard-bg)、[ARD-BI](../../../decision-history/spec-driven-development-decision-history.md#ard-bi)） |
 | PRD-D | 能追溯到原文 | 每一页（或每个大的部分）底部写明 `Canonical: <markdown 路径>`；页面顶部说明：要改 spec 先改 markdown，再重新生成 HTML |
-| PRD-E | 位置和命名固定 | parent 的汇编页是 `docs/book/html/<parent>/<parent>-reader.html`；其他页面按它在 `docs/features/` 下的相对路径放在 `docs/book/html/`，扩展名换成 `.html`（[ARD-BF](../../../decision-history/spec-driven-development-decision-history.md#ard-bf)） |
+| PRD-E | 位置和命名固定 | 网页都放在 `docs/book/html/` 下，路径和 `docs/features/` 下的 markdown 对应。目录和文件名的规则见 design 的 [DSGN-N-A](../design/document-standard-design-spec-reader-html.md#dsgn-n-a--产物和路径) |
 | PRD-F | 能逐步改进 | 最早可以手工维护；之后改用脚本从 markdown 生成。改用脚本以后，本篇和 DSGN-N 仍然是要遵守的规则 |
 
 ## User Stories
@@ -78,3 +78,4 @@ spec 的正式版本是已提交的 markdown。但一个 parent feature 往往�
 | — | 2026-11-24 | 第 14 轮审查后：PRD-M 加 commit 前必须重建（parent ARD-CF） |
 | — | 2026-12-26 | PRD-O：CI 只检查网站，不发布，网站在本机提供（ARD-DA）；新增 PRD-Q 到 PRD-T，都是已经上线的行为（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 按 SDD 的 ARD-EK 删减，二十条要求都在、意思没有变：开头和 Overview 去掉重复的两句；PRD-B、PRD-E 里 reader design 已经写全的细节改成引用。按例外做（ARD-ED；这次改动是用户要求的） |
