@@ -10,7 +10,8 @@ counts as fail — the gate is total/total.
 
 Score 2: each annotation in `skills/spec-organize/tests/annotations.yaml` is a
 behavioral rule over the feature tree. GOOD hit +1, BAD violated -1;
-score = (plus - minus) * 10 / total.
+score = (plus - minus) * 10 / total. An entry with `method: python` is always
+decided by its predicate below, never by the verdict file (spec-checks ARD-G).
 
 The verdict files judge the spec-driven-development feature only. For another
 feature the llm items are unjudged, and score 2 uses the predicates below.
@@ -265,7 +266,7 @@ def score2(feature: Path) -> tuple[float, list[str]]:
     for entry in entries:
         check = entry["check"]
         assert check in PREDICATES, f"unknown annotation check {check}"
-        if verdicts:
+        if verdicts and entry.get("method") != "python":
             holds = verdicts.get(entry["id"]) == "pass"
             source = "judge"
         else:

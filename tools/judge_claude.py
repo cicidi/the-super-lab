@@ -2,7 +2,7 @@
 """Real judge: Claude Haiku through the `claude` CLI, 5 independent runs (ARD-DG).
 
   python3 tools/judge_claude.py --target must   # llm-method MUST items in the registry
-  python3 tools/judge_claude.py --target gold   # 10 gold annotations
+  python3 tools/judge_claude.py --target gold   # gold annotations, except method: python
 
 Corpus: committed SDD markdown + the five SKILL.md + SPEC-STANDARD.md, sent whole
 (about 750k characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
@@ -63,7 +63,7 @@ INDEX = ROOT / "docs/INDEX.md"
 _SDD_LINE = re.compile(r"spec-driven[- ]development|/spec-(?:write|review)-design\.md", re.IGNORECASE)
 
 
-# Without this the judge counts a row it cannot see as a missing one (BAD-A).
+# Without this the judge counts a row it cannot see as a missing one.
 INDEX_NOTE = (
     "(EXCERPT: only the title, the rows about spec-driven-development and the rows of the spec-write and "
     "spec-review designs are shown, and the line count is of these. Rows of its spec-checks sub-feature and "
@@ -115,8 +115,7 @@ def corpus_files() -> list[Path]:
         ROOT / f"docs/features/skill-factory/features/{n}/design/{n}-design.md"
         for n in ("spec-review", "spec-write")
     ]
-    # tests/annotations.yaml BAD-A (check: index_complete) judges INDEX entries, not
-    # gold/v1/annotations.yaml BAD-A (numeric ids); corpus() keeps only SDD lines.
+    # corpus() keeps only its SDD lines.
     docs += [INDEX]
     docs += [ROOT / "skills/spec-organize/SPEC-STANDARD.md"]
     docs += [ROOT / "skills/spec-html-standard/SPEC-HTML-STANDARD.md"]
@@ -166,6 +165,12 @@ def load_registry() -> list[dict[str, str]]:
     return [i for i in items if i.get("method") == "llm"]
 
 
+def load_annotations() -> list[dict[str, str]]:
+    """The annotations the judge decides; a script decides the method: python ones (spec-checks ARD-G)."""
+    items = yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]
+    return [a for a in items if a.get("method") != "python"]
+
+
 def flag_on(name: str, default: bool = True) -> bool:
     """A switch on the coworker dashboard's Flags page (~/.coworker/flags.json); `default` when unset."""
     try:
@@ -195,7 +200,6 @@ def build_prompt(corpus_text: str, target: str) -> str:
             "evidence then names what is missing or the file that breaks it. "
         )) + 'Return {"items":[{"id":"MUST-A","verdict":"pass|fail","evidence":"<=160 chars, cite a file","confidence":0.0}]}'
     else:
-        ann = yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]
         items = [
             {
                 "id": a["id"],
@@ -204,7 +208,7 @@ def build_prompt(corpus_text: str, target: str) -> str:
                 "operational_definition": a.get("detail", ""),
                 "rule": "pass means this good behavior holds" if a["kind"] == "good" else "pass means this bad behavior is absent",
             }
-            for a in ann
+            for a in load_annotations()
         ]
         task = (
             "Each annotation has a kind. kind=good: pass when the corpus shows the behavior holds. "
@@ -234,7 +238,7 @@ def asked_ids(target: str) -> list[str]:
     """The ids the prompt asks about, in prompt order."""
     if target == "must":
         return [i["id"] for i in load_registry()]
-    return [a["id"] for a in yaml.safe_load(ANNOTATIONS.read_text(encoding="utf-8"))["annotations"]]
+    return [a["id"] for a in load_annotations()]
 
 
 def aggregate(runs: list[dict], asked: list[str] | None = None) -> list[dict]:

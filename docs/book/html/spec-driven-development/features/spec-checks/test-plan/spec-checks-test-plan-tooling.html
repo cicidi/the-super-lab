@@ -268,6 +268,13 @@
 <td><a href="../../../../../../../tests/test_scoring_tools.py"><code>tests/test_scoring_tools.py</code></a></td>
 <td>通过 2026-12-27</td>
 </tr>
+<tr>
+<td id="TST-AT"><a id="tst-at"></a><a class="id-ref" href="#TST-AT">TST-AT</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a></td>
+<td>标着 <code>method: python</code> 的标注不发给判分模型；INDEX 漏登记时，结论文件写着通过也照样扣分</td>
+<td><a href="../../../../../../../tests/test_scoring_tools.py"><code>tests/test_scoring_tools.py</code></a></td>
+<td>通过 2026-12-27</td>
+</tr>
 </tbody></table></div>
 <p>上面引用的未决问题在 <a href="../design/spec-checks-design.html#open-questions">design 的 Open Questions</a> 里。</p>
 <p>没有任何用例覆盖的：<code>score_run.py</code> 和 <code>render_eval_report.py</code> 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；<code>run_gold_eval.py</code> 和 <code>judge_claude.py</code> 在命令行出错或超时时的行为；<a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 整条命令；以及 <code>spec-site.yml</code> 这个 workflow 失败时的样子。</p>
@@ -317,7 +324,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a></td>
-<td><a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>、<a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AS">TST-AS</a></td>
+<td><a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-R">TST-R</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>、<a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AS">TST-AS</a>、<a class="id-ref" href="#TST-AT">TST-AT</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-K">PRD-K</a></td>
@@ -442,6 +449,11 @@
 <td>0.11.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#TST-G">TST-G</a>：语义案例不再写个数（SDD 加了两个案例，<a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BG">IMPL-BG</a>）；重跑，通过</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#TST-AT">TST-AT</a>：BAD-A 由脚本判（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-G">ARD-G</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
