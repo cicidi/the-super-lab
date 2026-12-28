@@ -305,7 +305,7 @@
 <td>拦下 push，告诉用户自己跑判分脚本</td>
 </tr>
 </tbody></table></div>
-<p>表里前四个工具都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 这一个文件启动 <code>claude -p</code>。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 <code>claude -p</code>，并去掉名字以 <code>CLAUDE</code> 开头的环境变量。 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 把运行时的全部环境变量原样交给命令行。 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 <code>claude</code> 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。</p>
+<p>表里前四个工具都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 这一个文件启动 <code>claude -p</code>。测 spec-review 的脚本 <code>run_semantic_cases.py</code> 判报告时也经过它（它跑的是语义案例：文档里埋了只有读懂意思才找得到的问题）；审查那一步要用文件工具，所以自己启动 <code>claude -p</code>，并去掉名字以 <code>CLAUDE</code> 开头的环境变量。 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 把运行时的全部环境变量原样交给命令行。 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 <code>claude</code> 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。</p>
 <p>发出去的内容适不适合发，没有工具检查。判分脚本发的内容是固定的，全部来自本仓库。可读性运行发的是用户点名的任何文件。</p>
 <a id="dsgn-y--要靠模型判的三个用例以及审查报告的对比"></a><h4 id="DSGN-Y"><a id="dsgn-y"></a><a class="id-ref" href="#DSGN-Y">DSGN-Y</a> — 要靠模型判的三个用例，以及审查报告的对比</h4>
 <p><a href="../../../../../../../tools/run_judged_cases.py"><code>tools/run_judged_cases.py</code></a> 跑 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 和 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a> 里要靠模型判的部分，实现 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-L">PRD-L</a>。它调用模型，需要 PyYAML，票数规则和判分脚本一样（<a class="id-ref" href="#DSGN-M">DSGN-M</a>）。 <code>f</code> 的每种输入从头写 3 次、判 3 次，怎样算这种输入通过、怎样算四种整套通过，按 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a>；<code>s</code> 和 <code>p</code> 判的是固定的文字，没有重写这一步，只投票。</p>
@@ -360,7 +360,7 @@
 <td>不写，也不替人改报告。</td>
 </tr>
 </tbody></table></div>
-<p>它按表格的行计数，一行合写几个问题只算一个；推迟的问题（<code>## Deferred</code> 一节）不计入。 一个问题有多严重，以及 BLOCKED 和 NEEDS REVISION 选哪个，由审查的人决定。</p>
+<p>它按表格的行计数，一行合写几个问题只算一个；推迟的问题（<code>## Deferred</code> 一节）不计入。 一个问题有多严重，以及结论写 BLOCKED（要等人回答才能往下做）还是 NEEDS REVISION（按意见改就行），由审查的人决定。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -476,6 +476,11 @@
 <td>0.15.2</td>
 <td>2026-12-28</td>
 <td>改掉读起来别扭或指代不清的句子，意思没有变</td>
+</tr>
+<tr>
+<td>0.15.3</td>
+<td>2026-12-28</td>
+<td>解释 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-V">TST-V</a> 报出来的词，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

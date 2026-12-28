@@ -30,7 +30,7 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | 测什么、怎样算通过、两个分数、评测用的文件、`eval.yaml` 的键 | [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) |
 | 做出这些工具的任务 | [SDD 的 impl-plan](../../../impl-plan/spec-driven-development-impl-plan.md) |
 | 测试和工具放在哪 | SDD design 的 [DSGN-D](../../../design/spec-driven-development-design.md#dsgn-d) |
-| 改 spec 的提交要带的两行 | SDD：pipeline design 的 [PIPE-A-D](../../pipeline/design/pipeline-design.md)，[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)、[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de) |
+| 改 spec 的提交要带的两行：`Tracker:` 写对应的工单，`Spec-Review:` 写审查报告的路径 | SDD：pipeline design 的 [PIPE-A-D](../../pipeline/design/pipeline-design.md)，[ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)、[ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de) |
 | 判分用哪个模型、怎么调用、投票规则、Claude 的核对 | SDD：[ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)、[ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj) |
 | 功能开关 `judge-strict` 和 `gold-eval-repair` | SDD：[ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) |
 | 生成和发布 spec 网站：`build_sdd_site.py`、`build_sdd_reader.py`、`build_version.py`、`validate_sdd_reader.py`、`check_site_reachable.py`、`spec-site.yml` | SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），[ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)、[ARD-CN](../../../decision-history/spec-driven-development-decision-history.md#ard-cn) |
@@ -46,7 +46,7 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | `tools/check_spec_ticket_fixture.py` | skill-factory 的子 feature [spec-ticket](../../../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) |
 | 评测里用的 mock 工具服务器 | SDD 的 test-plan 的 [TST-Q](../../../test-plan/spec-driven-development-test-plan.md#tst-q--mock-mcp-的调用记录) |
 
-PRD-B（改 spec 的提交带审查记录）的规则由 SDD 规定，本 feature 贡献的是检查这条记录的钩子（闸门分篇的 [DSGN-S](spec-checks-design-gates.md#dsgn-s--提交时的两个钩子)）。
+PRD-B（改 spec 的提交带审查记录，也就是提交说明里的 `Spec-Review:` 一行）的规则由 SDD 规定，本 feature 贡献的是检查这条记录的钩子（闸门分篇的 [DSGN-S](spec-checks-design-gates.md#dsgn-s--提交时的两个钩子)）。
 spec-review 的机械测试案例也由本 feature 的工具来跑（spec 检查分篇的 [DSGN-H](spec-checks-design-rules.md#dsgn-h--spec-review-案例的检查)）。
 
 本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 [QUES-N](spec-checks-design.md#open-questions)。
@@ -165,3 +165,4 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 | 0.5.8 | 2026-12-28 | DSGN-X 的表：`build_spec_skills.py` 也复制文档标准（SDD 的 ARD-EL） |
 | 0.6.0 | 2026-12-28 | DSGN-X 和会写文件的名单加上 `spec.py`、`sdd_tracker.py`，DSGN-X 加上 `build_sdd_site.py --check`；退出码 2 和「默认作用在当前仓库」的名单补全；Drawbacks 去掉两项：追溯检查和划掉链接的检查现在查每个 feature（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.6.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.6.2 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |

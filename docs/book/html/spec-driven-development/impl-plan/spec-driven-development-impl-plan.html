@@ -63,7 +63,7 @@
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>、<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> 有检查模块时 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 能跑；gold 的输入文件都在。</p>
 <a id="impl-e--自己跑一遍评测"></a><h3 id="IMPL-E"><a id="impl-e"></a><a class="id-ref" href="#IMPL-E">IMPL-E</a> — 自己跑一遍评测</h3>
-<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 通过（2026-12-27）；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 还差 1 篇（15 篇过了 14 篇）</p>
+<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 通过（2026-12-27）；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 还没过（2026-12-28 30 篇过了 27 篇）</p>
 <p><strong>目标：</strong> 跑基线评测：<code>grill.skills: []</code>，输入是 iPhone 案例的需求和背景资料（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>步骤：</strong> 用 spec-write 写出一套 feature spec；跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>，再对写出的文档跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>，然后 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-K">TST-K</a>；失败时先改 spec。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>、<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>；报告部分还依赖 <a class="id-ref" href="#IMPL-L">IMPL-L</a> 和 <a class="id-ref" href="#IMPL-X">IMPL-X</a>，可读性部分还依赖 <a class="id-ref" href="#IMPL-Q">IMPL-Q</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-I">IMPL-I</a>。</p>
@@ -88,7 +88,7 @@
 <p><strong>Status:</strong> in progress: 代码已完成（PR #57），机械 <span class="lvl lvl--must">MUST</span> 都能找出；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 还没通过，干净的范例上有没有误报还不稳定</p>
 <p><strong>目标：</strong> spec-review 能找出机械 <span class="lvl lvl--must">MUST</span> 的违反，并给出修改建议（<a href="../decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>；语义案例部分还依赖 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a>。<strong>挡住：</strong> 无。</p>
-<p><a class="id-ref" href="#IMPL-E">IMPL-E</a> 只剩 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 一篇没过；本任务要用的评测结果已经有了，不用等它。</p>
+<p><a class="id-ref" href="#IMPL-E">IMPL-E</a> 只剩 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 没过；本任务要用的评测结果已经有了，不用等它。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的机械案例全部检出；语义案例由 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a> 的执行器判断，整套按 test-plan 的 <a href="../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a> 算通过。</p>
 <a id="impl-j--评测配置和配置测试"></a><h3 id="IMPL-J"><a id="impl-j"></a><a class="id-ref" href="#IMPL-J">IMPL-J</a> — 评测配置和配置测试</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
@@ -886,6 +886,11 @@
 <td>0.15.3</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#IMPL-BP">IMPL-BP</a> 完成；执行顺序去掉它</td>
+</tr>
+<tr>
+<td>0.15.4</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#IMPL-E">IMPL-E</a>：<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 的新结果</td>
 </tr>
 </tbody></table></div>
       </div>

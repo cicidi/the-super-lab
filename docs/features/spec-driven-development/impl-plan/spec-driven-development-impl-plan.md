@@ -63,7 +63,7 @@ last_verified: 2026-12-27
 
 ## IMPL-E — 自己跑一遍评测
 
-**Status:** in progress: 评测已跑完，报告已生成；TST-F 通过（2026-12-27）；TST-V 还差 1 篇（15 篇过了 14 篇）
+**Status:** in progress: 评测已跑完，报告已生成；TST-F 通过（2026-12-27）；TST-V 还没过（2026-12-28 30 篇过了 27 篇）
 
 **目标：** 跑基线评测：`grill.skills: []`，输入是 iPhone 案例的需求和背景资料（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 
@@ -113,7 +113,7 @@ last_verified: 2026-12-27
 
 **依赖：** IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。**挡住：** 无。
 
-IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，不用等它。
+IMPL-E 只剩 TST-V 没过；本任务要用的评测结果已经有了，不用等它。
 
 **Verify:** TST-H 的机械案例全部检出；语义案例由 IMPL-Y 的执行器判断，整套按 test-plan 的 [REF-AZT](../test-plan/spec-driven-development-test-plan.md#ref-azt) 算通过。
 
@@ -893,3 +893,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.15.1 | 2026-12-28 | IMPL-BU 完成（PR #128）；执行顺序只留还没做完的任务 |
 | 0.15.2 | 2026-12-28 | IMPL-BP 做完，还差合并 |
 | 0.15.3 | 2026-12-28 | IMPL-BP 完成；执行顺序去掉它 |
+| 0.15.4 | 2026-12-28 | IMPL-E：TST-V 的新结果 |

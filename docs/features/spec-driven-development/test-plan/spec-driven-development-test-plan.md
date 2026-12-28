@@ -279,7 +279,21 @@ Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3�
 
 对照文字 `fixtures/judged/readability-control.md` 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。
 
-Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
+Result: fail 2026-12-28: spec-write 写的 30 篇里有 3 篇没通过
+
+**2026-12-28：** 评测的提示换过（带上了 `spec.py new` 的模板），所以同一天比了四组，每篇跑 3 次：
+
+| 用哪个 spec-write | 评测提示 | 通过 |
+|---|---|---|
+| 缩短之前 | 旧 | 15 篇里 14 篇 |
+| 缩短之前 | 新 | 30 篇里 22 篇 |
+| 缩短之后 | 新 | 30 篇里 22 篇 |
+| 缩短之后，再补回「哪些词要解释」的说明 | 新 | 30 篇里 27 篇 |
+
+- **怎么看：** 缩短没有让结果变差；变差和换提示同时发生，为什么会这样还不知道。
+- **没过的三篇：** 两篇有词没解释，例如「官翻」（官方翻新机）；一篇 decision-history 只出得了一道题，三次里答错两次。
+
+**2026-12-26 的结果：** 15 篇里有 1 篇没通过。
 
 - **对照文字：** 三次都只报出那两个故意留的词。
 - **没过的一篇：** 是一篇 test-plan，「Requirement anchors」（design 里列出对应需求的那一节）没有解释，三次都报。
@@ -767,3 +781,4 @@ document-standard 的 reader PRD：
 | 0.20.0 | 2026-12-28 | TST-BU 的测试写好了，写明它查什么；TST-BO 加上第 2 步的表；TST-U 也看 spec-write 要读的标准；TST-AA、TST-AF 跟上脚本；这五个用例都跑过，通过；执行顺序跟着改（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.20.1 | 2026-12-28 | TST-E、TST-F、TST-H、TST-I、TST-S 用缩短后的 skill 重跑，写下结果：TST-H 仍因误报失败，其余通过；TST-BI 写明测试仓库里还有 INDEX 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.20.2 | 2026-12-28 | TST-A：`registry_provenance` 只放过 Sub-problem ownership 一节；TST-AB 链到 `SPEC-STANDARD.md` 的 Research topics（IMPL-BP） |
+| 0.21.0 | 2026-12-28 | TST-V：2026-12-28 的结果和四组对照（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED) |

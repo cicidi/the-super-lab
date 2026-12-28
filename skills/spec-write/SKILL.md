@@ -26,12 +26,12 @@ metadata:
     - start spec
     - new spec
     - where do I start with a spec
-  spec_bundle_version: "1.0.93"
+  spec_bundle_version: "1.0.94"
   spec_built_at: "2026-12-28"
-  spec_git_sha: "926b54ef"
+  spec_git_sha: "6497bc4e"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.93` · built 2026-12-28 · git `926b54ef`
+> **SDD spec bundle** `1.0.94` · built 2026-12-28 · git `6497bc4e`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -99,7 +99,8 @@ What the other SDD skills do: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`
 11. A pure standard or orchestration design may say that this table does not apply. When every row of the question tracker has an owner and evidence, link there instead.
 12. A `file:line` citation names the commit. A renamed heading keeps its old anchor above the new title.
 13. **Readability pass.** Read each changed section again as an undergraduate programmer who has only this document and the glossary (§Readability). Never compress prose for a format rule until no one can read it.
-    - **Words to explain.** For one document at a time, list the names you coined and the trade words you copied from the input. Say what each means at its first use **in that document**, as `night list (the numbers that may be called after 10 pm)` (ARD-DZ).
+    - **Words to explain.** Go through each document you wrote or changed, one at a time, and list two kinds of words in what you wrote: names you coined (a short name for a rule, a group of things, a source, a step or a test), and words copied from the input that only the user or people of that trade know. Say what each means at its first use **in that document**, as `night list (the numbers that may be called after 10 pm)`. When the first use is in a table, a list or a diagram, put a line of prose before it that explains them. A word in the parent design's glossary needs no second explanation. That any other document explains it does not count, because the reader has only this one (ARD-DZ).
+    - Then rewrite every keyword list and arrow chain as sentences, and explain or link every other term at its first use. Add missing terms to the glossary; a feature with no parent explains them in place, or in a glossary of its own design.
     - **Concise pass.** Apply §Concise to what you wrote, and cut nothing that it protects.
     - **Wording pass.** On the body sentences you wrote or changed in this work, never on the rest of the document, call the Skill tool with `humanizer-zh` for Chinese and with `humanizer` for English. Leave headings, ids, links, table headers, fixed values, code, Mermaid, quotations and an author's own words as they are. Add no fact, number or example, and drop no reason, source, `UNKNOWN`, condition or explained term. The standard files win over its advice. Compare each sentence with the one before, and undo every change of meaning. When a skill is not installed, skip it and tell the user.
 
