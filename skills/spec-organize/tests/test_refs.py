@@ -408,3 +408,9 @@ def test_ids_reports_a_ref_id_with_a_number_like_any_other_id(tmp_path, line):
     path = _tree(tmp_path, {USER_FILE: f"# PRD\n\n{line}\n"}) / USER_FILE
     messages = [f.message for f in check_ids(path)]
     assert len(messages) == 1 and messages[0].startswith("line 3: forbidden ID pattern") and "REF-12" in messages[0]
+
+
+def test_spec_write_says_that_a_new_document_cites_too():
+    """The step was for edits only, and in two real runs a new document copied the rule or linked to the whole file."""
+    step = next(line for line in (Path(__file__).resolve().parents[3] / "skills/spec-write/SKILL.md").read_text(encoding="utf-8").splitlines() if line.startswith("4. "))
+    assert "**A new document cites too:**" in step and "the label being the id alone" in step
