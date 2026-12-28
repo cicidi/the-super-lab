@@ -217,6 +217,7 @@ agent 定的，用户还没看过：
 - 两份说法不一样的几处按哪一份：读者有术语表（[ARD-BO](#ard-bo)）；划掉的内容留着，要压缩时先压它（[ARD-CL](#ard-cl)）；L1 包括约束（[ARD-H](#ard-h)）；提交前重新生成网页（[ARD-CF](#ard-cf)）；只有有预测的研究才要 verification（research-standard 的 DSGN-I）。
 - 停用 6 个重复的 MUST 编号，不把它们挂到别的文字上。
 - 本地的 `report` 照样写 frontmatter；原来 DSGN-C 笼统地说不提交的文件都不需要。
+- 辅助文件（被 feature 文档引用、自己没有 `type:` 的文件）不需要 Change Log，改动记在引用它的文档里。`SPEC-STANDARD.md` 就是这样的文件；原来没有写明这一点。
 - 两个没定的问题记进 document-standard 的 [Open Questions](../features/document-standard/design/document-standard-design.md#open-questions)（QUES-K、QUES-L），不在这里定。
 - 不在任何别处写着的被放弃方案，删减时也留着；L1 加上原来只在 `CONTENT-PRIORITY.md` 里写着的几项：需求、业务规则、状态变化、和外部的交互、授权和权限规则、迁移约束，还有明确写出的性能保证。
 - 「说法变了就起一个新编号」只管决定。需求、规则小节、任务和用例原地改写，编号不变：标准的另外两条（正文直接改写；用例变了就改回 `not run`）本来就这样要求。
