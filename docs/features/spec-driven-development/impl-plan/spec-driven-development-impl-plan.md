@@ -641,7 +641,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 ## IMPL-BJ — 已有的重复改成引用
 
-**Status:** in progress: 清单都改完了，范例也改了（a6d8c6ca）；还差用户认可改过的范例（TST-D）
+**Status:** done 2026-12-28 (a6d8c6ca)
 
 **目标：** `docs/features/` 里已有的重复，按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 改成引用。清单记在这个 feature 的工单里（tracker 的总 issue）。skill 里只改同一个 skill 文件夹内的重复，`import-skills/` 不改。认可过的范例 `gold/v1/exemplar/` 也照这条改（用户 2026-12-27 说「可以」，会话 3dad7f41），改完重跑 TST-D、TST-H 的干净范例和 TST-F 的中途改主意。一组是一个 feature 的文档，每组一个 PR。
 
@@ -792,7 +792,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的：
 
-1. IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。
+1. IMPL-E：依赖的任务都已完成。
 2. IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。
 
 ## Acceptance Criteria
@@ -894,3 +894,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.15.2 | 2026-12-28 | IMPL-BP 做完，还差合并 |
 | 0.15.3 | 2026-12-28 | IMPL-BP 完成；执行顺序去掉它 |
 | 0.15.4 | 2026-12-28 | IMPL-E：TST-V 的新结果 |
+| 0.15.5 | 2026-12-28 | IMPL-BJ 完成：范例已认可 |

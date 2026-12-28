@@ -118,7 +118,7 @@
 <td>Claude Code 里 skill 按包带前缀</td>
 <td>装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill</td>
 <td>每个包只有 design 分篇 <a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a> 里它自己的 skill；没有不带前缀的重复</td>
-<td>fail 2026-12-28: import-media 另有一份不带前缀的</td>
+<td>pass 2026-12-28</td>
 </tr>
 <tr>
 <td id="TST-Y"><a id="tst-y"></a><a class="id-ref" href="#TST-Y">TST-Y</a></td>
@@ -156,7 +156,7 @@
 <td>通过 2026-12-27</td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-28 新会话里包的名单都对，但是多了一个不带前缀的 <code>import-media</code>，来自 plugin 以外的一份；要不要去掉由用户定。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
+<p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-28 第一次不通过：多了一个不带前缀的 <code>import-media</code>，来自 plugin 以外的一份。用户同意去掉以后重跑，包的名单都对，没有不带前缀的重复。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
 <pre><code>python3 - &lt;&lt;&#x27;E&#x27;
 import glob, yaml
@@ -612,6 +612,11 @@ same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENT
 <td>0.11.0</td>
 <td>2026-12-28</td>
 <td>脚本四改成比真正装着的那一版；<a class="id-ref" href="#TST-I">TST-I</a> 通过，<a class="id-ref" href="#TST-S">TST-S</a> 不通过（多一个不带前缀的 import-media）。按例外做（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED)</td>
+</tr>
+<tr>
+<td>0.11.1</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#TST-S">TST-S</a> 去掉重复的一份以后重跑，通过</td>
 </tr>
 </tbody></table></div>
       </div>

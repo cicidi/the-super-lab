@@ -32,7 +32,7 @@
 
 **Keywords changed to English on 2026-12-27**, at the owner's request: reviews kept reporting the Chinese ones (TST-H). The Chinese forms were not a fault: since ARD-EA, of the same day, both languages are right. Only words that a script or a skill reads changed; no requirement, decision or test did. In the impl-plan: `Status: todo`, `Depends on`, `Blocks`, `Verify`. In the test-plan: the column `Result` with `not run`, and `n/a: <reason>`.
 
-**Repeats changed to citations on 2026-12-27. This version waits for the owner's approval.** Asked whether the sample should be changed to citations too, the owner answered 「可以」 on 2026-12-27 (session 3dad7f41). The owner has not seen the result. Why: reviews kept reporting the repeats (TST-H), and since ARD-EF a statement is written once, at its home, and every other place names the home's id with a link. No requirement and no decision changed. What changed:
+**Repeats changed to citations on 2026-12-27. The owner approved this version on 2026-12-28**, after being pointed to this section; the approval covers the corrections made after the reviews of 2026-12-27, listed below. Asked whether the sample should be changed to citations too, the owner answered 「可以」 on 2026-12-27 (session 3dad7f41). Why: reviews kept reporting the repeats (TST-H), and since ARD-EF a statement is written once, at its home, and every other place names the home's id with a link. No requirement and no decision changed. What changed:
 
 - A rule that was written out in a second place now names the id of its home, with a link, and keeps at most one value of the home, written as the home writes it. PRD-B, PRD-C and PRD-G say in one sentence what is wanted and point to DSGN-B, DSGN-C and DSGN-G, which hold the values and conditions; PRD-G also points to DSGN-A for AppleCare+ over the budget. The PRD's user story, Goals and Resources Needed, the design's Problem Statement, Solution, Testing Decisions, Drawbacks, Risks and Reversibility, IMPL-E, TST-C and TST-F point to the item that holds the rule.
 - The design has no `User Stories` section any more: every sentence of it repeated the PRD's user story or a design clause, and an optional section with nothing of its own is left out.
@@ -40,7 +40,7 @@
 - Three true findings of the reviews of 2026-12-27 that were not repeats were corrected. The impl-plan has an acceptance line, and the test-plan a case (TST-M), for the trade-off between 标准版, Plus and Pro that PRD-B asks for. The acceptance line on the AppleCare+ deadline holds only when AppleCare+ is not bought with the first order, as TST-I already said. The test-plan links the glossary, and the glossary explains API.
 - Left as they were: the decision-history, the `子问题归属` table (the standard asks for it), the Open Questions table, the glossary, and a PRD requirement beside the design clause that carries it out when the PRD says it in one sentence. The budget numbers stay in PRD-A and the list of channels in PRD-E, as approved on 2026-12-26; the design cites them.
 
-Decided by the agent, not yet seen by the owner: the design keeps the values and conditions where the PRD and the design held the same rule; the design's `User Stories` section goes; the three findings are corrected in the same change; the decision-history is not touched; the documents get no Change Log row and no English version is made; the wording of every changed sentence.
+Decided by the agent, and part of what the owner approved: the design keeps the values and conditions where the PRD and the design held the same rule; the design's `User Stories` section goes; the three findings are corrected in the same change; the decision-history is not touched; the documents get no Change Log row and no English version is made; the wording of every changed sentence.
 
 **After the first three reviews of the converted version (2026-12-27).** The reviews found two broken rules that no earlier review had reported, because `SPEC-STANDARD.md` had not stated them until that day:
 
@@ -51,7 +51,7 @@ TST-A repeated the AppleCare+ rule of DSGN-A in its expected result; it now cite
 
 **After three more reviews (2026-12-27).** They reported 8 findings. Five places were true and are corrected: "no payment API" stood twice in the design, QUES-E cited DSGN-G for a rule of DSGN-A, and the tax reading, the Trade-In amount and "do not invent" were written out beside their homes. Decided by the agent. No review was run after these five corrections.
 
-Known and not corrected, for the owner to decide:
+Known and not corrected; the approval does not settle them:
 
 - The decision-history has no link to the glossary, and its pointer to DSGN-A has no link.
 - Nothing says whether a current model other than 标准版, Plus, Pro and Pro Max is a candidate.

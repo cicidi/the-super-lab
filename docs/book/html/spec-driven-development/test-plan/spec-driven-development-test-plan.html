@@ -210,8 +210,8 @@
 <p>结果：通过 2026-12-16</p>
 <a id="tst-d--提炼-gold"></a><h4 id="TST-D"><a id="tst-d"></a><a class="id-ref" href="#TST-D">TST-D</a> — 提炼 gold</h4>
 <p><strong>目标：</strong> 从 3 次运行的产出里，整理出范例 <code>exemplar/</code> 和第 1 版标注 <code>annotations.yaml</code>。<strong>输入：</strong> <a class="id-ref" href="#TST-C">TST-C</a> 的产出。<strong>通过条件：</strong> 范例通过 <a class="id-ref" href="#TST-B">TST-B</a>，分数 1 满分；每条标注都有 <code>where</code> 和 <code>text</code>；<code>BAD</code> 都有 <code>expected_fix</code>。<strong>判定：</strong> Python（<code>test_tst_d_exemplar.py</code>），加上人工认可（记在 Change Log）。</p>
-<p>结果：未跑：范例 2026-12-27 改过，Python 检查通过，还差用户认可</p>
-<p>等用户认可的是 2026-12-27 的改动：按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 把范例里写了两遍的规则改成引用，并改了审查报的真问题。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。每次改了什么、哪一版是用户认可的，写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里。</p>
+<p>Result: pass 2026-12-28</p>
+<p>用户 2026-12-28 认可的是 2026-12-27 的改动：按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 把范例里写了两遍的规则改成引用，并改了审查报的真问题。怎么改是 agent 定的。每次改了什么、哪一版是用户认可的，写在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E"><a id="tst-e"></a><a class="id-ref" href="#TST-E">TST-E</a> — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 <a class="id-ref" href="#TST-C">TST-C</a>。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
 <p>结果：通过 2026-12-28</p>
@@ -230,7 +230,7 @@
 <p>Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3、4、2 条，其中 6 条是误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。审干净的范例时，以范例自己的日期 2026-11-01 当作今天。</p>
 <p>11 个机械案例的检查名都引用了。7 个语义案例 2026-12-28 用缩短后的 spec-review 各跑 3 次，21 次报告里都指出了，整套通过；判分只算找到 19 次，因为有两份报告把严重度写在小标题里，判分模型没认出来，这一点已经写进判分的提示。</p>
-<p>干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为范例正等用户认可（<a class="id-ref" href="#TST-D">TST-D</a>）。</p>
+<p>干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为每改一次范例都要用户重新认可（<a class="id-ref" href="#TST-D">TST-D</a>）。</p>
 <p>通过条件放宽以后（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>），精简不分新旧（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）。由误报得出的规则写在 <a href="../../skill-factory/features/spec-review/design/spec-review-design.html">spec-review design</a> 的 <a class="id-ref" href="../design/spec-driven-development-design.html#DSGN-E">DSGN-E</a>。2026-12-28 用户定成三轮里至少两轮没有误报（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>）。按新条件，最近三轮仍不通过：6 条误报至少分在两轮里。</p>
 <p>范例里还有一处等用户决定：当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。已知、还没有改的地方都列在范例的 <a href="../../../../../README.md"><code>README.md</code></a> 里。</p>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I"><a id="tst-i"></a><a class="id-ref" href="#TST-I">TST-I</a> — spec-review 修改建议的质量</h4>
@@ -1324,6 +1324,11 @@
 <td>0.22.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#TST-H">TST-H</a>：干净的范例三轮里至少两轮没有误报就算通过（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DW">ARD-DW</a>，用户 2026-12-28 定）</td>
+</tr>
+<tr>
+<td>0.22.1</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#TST-D">TST-D</a> 通过：用户 2026-12-28 认可 2026-12-27 改过的范例</td>
 </tr>
 </tbody></table></div>
       </div>

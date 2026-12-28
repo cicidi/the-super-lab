@@ -125,9 +125,9 @@ last_verified: 2026-12-27
 
 **目标：** 从 3 次运行的产出里，整理出范例 `exemplar/` 和第 1 版标注 `annotations.yaml`。**输入：** TST-C 的产出。**通过条件：** 范例通过 TST-B，分数 1 满分；每条标注都有 `where` 和 `text`；`BAD` 都有 `expected_fix`。**判定：** Python（`test_tst_d_exemplar.py`），加上人工认可（记在 Change Log）。
 
-结果：未跑：范例 2026-12-27 改过，Python 检查通过，还差用户认可
+Result: pass 2026-12-28
 
-等用户认可的是 2026-12-27 的改动：按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 把范例里写了两遍的规则改成引用，并改了审查报的真问题。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。每次改了什么、哪一版是用户认可的，写在范例的 `README.md` 里。
+用户 2026-12-28 认可的是 2026-12-27 的改动：按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 把范例里写了两遍的规则改成引用，并改了审查报的真问题。怎么改是 agent 定的。每次改了什么、哪一版是用户认可的，写在范例的 `README.md` 里。
 
 ### TST-E — spec-write 的正常流程
 
@@ -165,7 +165,7 @@ Result: fail 2026-12-28: 案例都找到；干净的范例最近三轮报了 3�
 
 11 个机械案例的检查名都引用了。7 个语义案例 2026-12-28 用缩短后的 spec-review 各跑 3 次，21 次报告里都指出了，整套通过；判分只算找到 19 次，因为有两份报告把严重度写在小标题里，判分模型没认出来，这一点已经写进判分的提示。
 
-干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为范例正等用户认可（TST-D）。
+干净的范例上，缩短后的 spec-review 审了 9 轮，报 25 条，误报 12 条；缩短前的审了 6 轮，读得出的 5 轮报 15 条，误报 7 条。是不是误报由两个 agent 分别判，意见不同的由第三个定；前 31 条混在一起判，没有告诉它们出自哪一版。误报最多的一种，是把已经写成暂定做法的未决问题说成已定。属实的几条还没有改进范例，因为每改一次范例都要用户重新认可（TST-D）。
 
 通过条件放宽以后（ARD-DW）反复审过，每次三轮：有的次没有误报，有的次有 1 到 4 条，结果还不稳定。误报里有几次是拿当时只管新内容的规则（英文关键字、版本号）去查旧文字，所以后来关键字中英文都算对（ARD-EA），精简不分新旧（ARD-EB）。由误报得出的规则写在 [spec-review design](../../skill-factory/features/spec-review/design/spec-review-design.md) 的 DSGN-E。2026-12-28 用户定成三轮里至少两轮没有误报（ARD-DW）。按新条件，最近三轮仍不通过：6 条误报至少分在两轮里。
 
@@ -783,3 +783,4 @@ document-standard 的 reader PRD：
 | 0.20.2 | 2026-12-28 | TST-A：`registry_provenance` 只放过 Sub-problem ownership 一节；TST-AB 链到 `SPEC-STANDARD.md` 的 Research topics（IMPL-BP） |
 | 0.21.0 | 2026-12-28 | TST-V：2026-12-28 的结果和四组对照（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED) |
 | 0.22.0 | 2026-12-28 | TST-H：干净的范例三轮里至少两轮没有误报就算通过（ARD-DW，用户 2026-12-28 定） |
+| 0.22.1 | 2026-12-28 | TST-D 通过：用户 2026-12-28 认可 2026-12-27 改过的范例 |
