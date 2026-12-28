@@ -2,13 +2,14 @@
 name: spec-ticket
 description: |
   Use when an impl-plan is ready and its IMPL-* steps should become tickets, or
-  when work on a feature changes hands: "hand this over", "I stop here for
-  today", "pick up where we left off", 交接, 接手. Load it first, before you open
-  a file or run a command. It opens one parent ticket per feature and one child
-  ticket per IMPL in the configured tracker (local markdown, GitHub, or Jira),
-  wires the blocking edges, and on rerun adds only new IMPLs. It owns claim,
-  done, handoff and resume in the tracker, and one ticket for clear small work
-  (SDD ARD-CT).
+  when somebody else goes on with the work: the user stops, leaves or takes
+  over - "hand this over", "write down where things stand", "I stop here for
+  today", "pick up where we left off", 交接, 接手, 接着做昨天的. Load it first,
+  before you open a file or write a note: the tracker is where the next session
+  looks. It opens one parent ticket per feature and one child ticket per IMPL
+  in the configured tracker (local markdown, GitHub, or Jira), wires the
+  blocking edges, and on rerun adds only new IMPLs. It owns claim, done,
+  handoff and resume, and one ticket for clear small work (SDD ARD-CT).
 license: MIT
 compatibility: claude-code,opencode
 metadata:

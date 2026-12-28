@@ -1,9 +1,12 @@
 ---
 name: implement
 description: |
-  Use when implementing work described in a spec or set of tickets. Drives TDD
-  at pre-agreed seams, runs typechecking and tests, and closes out with code
-  review before committing.
+  Use when the user wants any item of a ticket file, a task list, a tracker, a
+  plan or a spec carried out, whatever words they use: "do ticket T-1",
+  "finish the second one", "build what the spec says", 做工单, 完成第一条, 按 spec
+  实现. Load it first, before you open the ticket or run a command, also when
+  the ticket looks small. It drives TDD at the agreed seams, runs typechecking
+  and tests, and closes with a code review before the commit.
 license: MIT
 compatibility: claude-code,opencode
 metadata:

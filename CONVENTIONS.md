@@ -45,7 +45,7 @@ metadata:               # arbitrary string-to-string map for extensions
 ### Description rules (per obra CSO)
 
 - Start with "Use when..." to focus on triggering conditions
-- Quote what users really say, in English and Chinese
+- Say first which kind of request it is for, in general words; then quote what users really say, in English and Chinese
 - When the skill must be read before anything is done, add "Load it first, before you open a file or run a command"
 - Describe the problem, not the solution
 - Do NOT summarize the skill's workflow in the description
