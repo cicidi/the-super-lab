@@ -52,7 +52,7 @@ def test_the_hook_runs_before_the_web_tools():
 
 
 @pytest.mark.parametrize("file", ["research/SKILL.md", "devil-advocate/SKILL.md", "spec-review/SKILL.md",
-                                  "skill-builder/SKILL.md", "bug/SKILL.md"])
+                                  "skill-builder/SKILL.md", "github-issue-reporter/SKILL.md"])
 def test_a_skill_that_goes_outside_cites_the_rule(file):
     text = " ".join((ROOT / "skills" / file).read_text(encoding="utf-8").split())
     assert re.search(r"CONVENTIONS\.md`?, Offline", text)

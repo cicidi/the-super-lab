@@ -104,7 +104,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 必须赶在 agent 动手之前加载的 skill，再写一句先加载它、再打开文件或运行命令（[ARD-Q](../decision-history/skill-factory-decision-history.md#ard-q)）。
 现在有 3 个不是这样开头的：`research` 按自己的决定先写什么时候加载（[research 的 ARD-AC](../features/research/decision-history/research-decision-history.md#ard-ac)），另外 2 个是 `spec-organize` 和 `spec-pipeline`。
 `metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `source_author`、`source_url` 和 `imported`（导入的日期）（例如 `import-skills/wayfinder/SKILL.md`）。
-28 个 skill 的五个字段都齐全。
+29 个 skill 的五个字段都齐全。
 
 **DSGN-J 正文章节。**
 `CONVENTIONS.md` 的 Body Structure 一节规定了正文章节，必备的是标题加概述、`## When to Use`、`## When NOT to Use`、`## Process`。
@@ -122,7 +122,7 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 **DSGN-L 命名。**
 名字用 kebab-case，即全小写、用连字符连接，格式是"动词-对象"或"领域-动作"（`CONVENTIONS.md` 的 Skill Naming 一节）。
 `name` 字段必须和文件夹名一致，用户原话是"name 和文件夹必须匹配"（ses_14aa890f，2026-06-11）。
-28 个 skill 都满足这一条，由 `tools/check_skills.py` 检查。
+29 个 skill 都满足这一条，由 `tools/check_skills.py` 检查。
 导入的 skill 保留原名，见 [skill-builder 的 PRD-E](../features/skill-builder/prd/skill-builder-prd.md)。
 
 ## 生命周期：创建、修改、导入、安装
@@ -177,3 +177,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.5.0 | 2026-12-27 | DSGN-B：skill 不写某个人的 tracker 仓库；DSGN-I：`video-production-pip-style` 改成以 Use when 开头，导入的 skill 都写日期 |
 | 0.6.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.6.1 | 2026-12-28 | DSGN-I：导入的 skill 不再用 `when_to_use` 字段，写成正文的两节（skill-builder 的 ARD-P） |
+| 0.6.2 | 2026-12-28 | skill 现在是 29 个 |

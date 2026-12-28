@@ -16,9 +16,9 @@ opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 
 ## Overview
 
-`bug` 管一个 bug 从发现到预防的全过程，现在分两条分支：Report 和 Heal。从 2026-12-12 起，找根因交给 research，已实现（PRD-K）。
+`bug` 现在只管一件事：记下用户对 AI 的纠正，防止再犯（Heal）。找根因从 2026-12-12 起交给 research（PRD-K），提 issue 从 2026-12-28 起交给 github-issue-reporter（PRD-N）。
 Hunt 是原来的第三条分支，指找出并修好 bug 的根因（root cause，问题最初的源头）。
-Report 指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。
+Report 是原来的另一条分支，指把问题写成 GitHub issue。Heal 指记下用户对 AI 的纠正，再从中总结预防规则。
 它由四个旧 skill 合成：bug-hunt、bug-report、self-heal、self-analyze（commit 6086424，2026-08-02）。
 Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来没见claude code 调用过他们"（ses_1417bab9，2026-06-23）。
 
@@ -38,7 +38,7 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 
 ## Functional Requirements
 
-**PRD-A 一个 skill，两条分支，先问再分。** 开始只问用户一个问题：Report 还是 Heal。原来还有第三条分支 Hunt，见 PRD-K。
+**PRD-A 一个 skill，先问再分。** 原来开始时问用户走 Hunt、Report 还是 Heal。前两条都搬走以后只剩 Heal，不再问（PRD-K、PRD-N）。
 证据：commit 6086424 把四个 skill 合成 `bug`；[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a) 合并表的 `bug` 一行。
 提出这次合并的那段对话没有找到，属于 UNKNOWN。
 
@@ -79,22 +79,23 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 **PRD-K 找根因交给 research。** Hunt 不再留在本 skill：找根因从 research 进，本 skill 只留 Report 和 Heal（ARD-O）。
 PRD-B、PRD-C、PRD-D 的规则搬到 research 的 DSGN-Q。PRD-A 的三条分支已变成两条（2026-12-12 实现）。
 
-**PRD-L 功能请求也用 Report 提。** 需要讨论的功能请求和 bug 走同一个入口，标题以 `feat:` 开头。`/feature` 只管理 feature 的工作上下文，不收功能请求。
+**PRD-L 功能请求也用 Report 提。** 现在由 github-issue-reporter 负责（PRD-N）。 需要讨论的功能请求和 bug 走同一个入口，标题以 `feat:` 开头。`/feature` 只管理 feature 的工作上下文，不收功能请求。
 这是 agent 定的，用户没有逐条确认（design 的 QUES-G）。
 
 **PRD-M 纠正记录只留在本机。** 记录里有用户的原话，不能进提交。写之前先确认 `.self-healing/` 被 git 忽略，没有就先加上。
 出处是 2026-12-26 对全部 skill 的检查（skill-factory 的 ARD-O）。
 
+**PRD-N 提 issue 交给 github-issue-reporter。** Report 不再留在本 skill（[ARD-P](../decision-history/bug-decision-history.md#ard-p)）。PRD-E、PRD-F、PRD-L 的要求由 github-issue-reporter 的 [PRD-G](../../github-issue-reporter/prd/github-issue-reporter-prd.md) 接手。
+
 ## Out of Scope
 
-管理 feature 的工作上下文、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。功能请求不在此列，见 PRD-L。
+管理 feature 的工作上下文、代码评审和一般性提问，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。提 issue，包括功能请求，用 github-issue-reporter（PRD-N）。
 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。
 
 ## Resources Needed
 
-Report 需要已登录的 `gh` 命令行，以及目标仓库的写权限（PRD-F）。
 Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
-人力上，用户开始时选一次分支（PRD-A）。
+人力上没有别的要求。
 
 ## Change Log
 
@@ -111,3 +112,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | PRD-C、PRD-D、PRD-F、PRD-H 里的编号带上链接或锚点 |
+| 0.2.0 | 2026-12-28 | 加 PRD-N：提 issue 交给 github-issue-reporter；PRD-A、PRD-L、Overview、Out of Scope 跟着改（ARD-P） |

@@ -7,56 +7,45 @@ owner: cicidi
 last_verified: 2026-12-26
 ---
 
-# bug — 调试、报告与自愈
+# bug — 记录纠正与自愈
 
 本篇说明 `bug` 这个 skill 现在怎么工作。
 源文件：`skills/bug/SKILL.md`（commit 6086424 定稿，93d4a4a 移到现在的位置）。
 
 ## Problem Statement
 
-agent debug 时容易凭猜测改代码，修了症状却没修根因（PRD-B）。
 用户纠正过的错误，agent 到下个会话又会犯；用来记录纠正的 self-heal 写好以后，从来没有被调用过（ses_1417bab9，2026-06-23；PRD-G）。
 
 ## Solution
 
-一个 skill，两条分支：Report 提 GitHub issue，Heal 记下纠正并生成规则。
-原来的第三条分支 Hunt（找根因并修好）2026-12-12 起搬到 research，已实现（PRD-K、ARD-O）。
+本 skill 只做 Heal：记下纠正，并生成规则。
+原来还有两条分支：Hunt（找根因并修好）2026-12-12 起搬到 research（PRD-K、ARD-O），Report（提 GitHub issue）2026-12-28 起搬到 github-issue-reporter（PRD-N、[ARD-P](../decision-history/bug-decision-history.md#ard-p)）。
 
 ## User Stories
 
 - 作为开发者，遇到报错时用 research 找根因（原来的 Hunt 分支，PRD-K）。
-- 作为开发者，要给当前仓库或自己选定的仓库提 issue 时选 Report。
-- 作为用户，刚纠正过 AI 时选 Heal，让它记下来；攒够了再让它总结规则。
+- 作为开发者，要提 issue 时用 github-issue-reporter（原来的 Report 分支，PRD-N）。
+- 作为用户，刚纠正过 AI 时用本 skill，让它记下来；攒够了再让它总结规则。
 
 ## Implementation Decisions
 
-两条分支写在同一份 SKILL.md 里（149 行），没有脚本，也不调用子 agent。
+全部写在一份 SKILL.md 里，没有脚本，也不调用子 agent。
 Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看时，本机已经没有 `~/.claude/hooks/on-self-heal.sh`；walter-worker 的 `on-correction.py` 也会记录纠正，但写到别的位置（[skill-factory 的 DSGN-AM](../../../design/skill-factory-design-skill-catalog.md)）。Heal 每次先检查，并告诉用户（ARD-M）。
 `~/project` 下也找不到任何 `.self-healing/` 目录（2026-11-24 查看），所以 Heal 目前没有积累数据。
 
 ## Design
 
-**DSGN-A 选分支。** 开头只问一句"What do you need?"，让用户在 Report 和 Heal 里选一个（PRD-A）。要找根因就用 research，不在这里做（PRD-K）。
+**DSGN-A 只有一条分支。** 一开始就是 Heal，不再问用户选哪条分支（PRD-A）。要找根因用 research（PRD-K），要提 issue 用 github-issue-reporter（PRD-N）。
 
 **DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。
 
-**DSGN-C Hunt 假设与验证。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。
+**DSGN-C Hunt 假设与验证（PRD-B）。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。
 
 **DSGN-D Hunt 修复与记录。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。快速调试现在只在被要求时提交（research 的 ARD-W）。
 
-**DSGN-E Hunt 深挖模式。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
+**DSGN-E Hunt 深挖模式。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。深入调查只出报告，用户要求时才提 issue（DSGN-K）。
 
-**DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E、PRD-L）。
-`/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
-Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 `walter-worker-fix`（QUES-F）。
-先写清发生了什么、本该怎样、怎么复现。如果是 AI 犯的错，还要写明涉及哪个 skill 或哪条规则。
-标题用 `fix:` 或 `feat:`，walter-worker 自身的问题再加 `[walter-worker]` 前缀。
-正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。
-标签和标题用同一种分法：bug 用 `bug`，功能用 `enhancement`。标签不存在时 `gh issue create` 会失败，所以先用 `gh label list` 查，没有的就不带。原来给 walter-worker 用的 `coworker-bug`、`coworker-improvement` 在那个仓库里并不存在，2026-12-26 去掉。如果是 AI 犯的错，同时走 Heal。
-标题和正文先各写进一个文件，再交给 `gh issue create`：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。
-目标仓库默认是当前仓库（先用 `gh repo view` 查，不行再看 git remote），也可以从项目目录里选（PRD-F）。
-提交前必须问用户"提到这个仓库吗"，用户确认才提交（ARD-L）。
-离线开关打开时不运行 `gh`，也不提交：目标仓库、标题、标签和正文写进 `docs/state/bug-reports/` 下的一个文件，先确认 git 忽略它，再把完整路径告诉用户（skill-factory 的 [DSGN-BU](../../../design/skill-factory-design.md)）。
+**DSGN-F Report 写 issue（PRD-E、PRD-L）。** 已搬到 github-issue-reporter：见它的 [DSGN-A 到 DSGN-H](../../github-issue-reporter/design/github-issue-reporter-design.md)（ARD-P）。
 
 **DSGN-G Heal 记录纠正。** 用户纠正 AI 时，写一条 trace（PRD-G）。
 识别纠正靠关键词，如 no、don't、stop、wrong、never、"I told you"。
@@ -75,106 +64,21 @@ category 五选一：code-conventions、workflow、security、architecture、too
 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。
 最后报告分析了几条 trace、找到几个规律、写入几条规则。
 
-**DSGN-I 质量门。** MUST 会挡住交付：只要有一条没过，就不创建 issue，也不写 trace 或规则，全部通过才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
-Report 要求用户确认过仓库，issue 里有复现步骤，也指明了受影响的组件（DSGN-F）。
+**DSGN-I 质量门。** MUST 会挡住交付：只要有一条没过，就不写 trace 或规则，全部通过才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
 Heal 要求报告 hook 状态，trace 的类别合法（DSGN-G），并且只为出现 2 次以上的规律生成规则（DSGN-H）。
-NICE 只提醒：附上建议修法、提醒积累后跑分析。
+NICE 只提醒：积累后跑分析。
 
 **DSGN-J 存放位置。** skill 在本仓库的 `skills/bug/SKILL.md`，不在 personal-skills（PRD-J）。
 
 **DSGN-K Hunt 搬到 research。** DSGN-B 到 DSGN-E，以及 DSGN-I 里 Hunt 的质量门，搬到 research 的 `DEBUG.md`（PRD-K、ARD-O）。
 已实现（2026-12-12）：这几条现在只指向 research 的 DSGN-Q。
-DSGN-E 里“走 Report 提 issue”这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（research 的 PRD-AB）。
+DSGN-E 里提 issue 这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（research 的 PRD-AB）。
 
 ## Flow
 
-本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/bug/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
+本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 `skills/bug/SKILL.md` 画成。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。「没有写」表示 `SKILL.md` 没有说这个分支怎么走。
-
-### 分流
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TD
-  start(["开始：这个 skill 被调用"])
-  s0[/"Step 0：只问用户一个问题：<br/>What do you need?"/]
-  which{"走哪个分支？"}
-  toReport(["转到：Report"])
-  toHeal(["转到：Heal"])
-  start --> s0
-  s0 --> which
-  which -->|"Report：提交一个 GitHub issue"| toReport
-  which -->|"Heal：记录一次纠正，<br/>并分析重复出现的模式"| toHeal
-```
-
-### Report：提交 issue
-
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TD
-  start(["开始：Report"])
-  off{"用户打开了离线开关吗？"}
-  offline["不运行 gh：从 git remote 取目标仓库，<br/>照第 3 到 5 步写好，标签不去查；<br/>存成 docs/state/bug-reports/ 下的文件，<br/>确认 git 忽略它，说出完整路径<br/>和「没有提交」"]
-  r1[["1. 找出目标仓库：<br/>运行 gh repo view"]]
-  ghOk{"gh repo view 给出仓库了吗？"}
-  r1b[["运行 git remote get-url origin"]]
-  r1c["默认用当前仓库；同时列出 project catalog<br/>里的仓库和 Other（输入 owner/repo）"]
-  r2[/"2. 请用户确认目标：<br/>File this issue on OWNER/REPO?"/]
-  conf{"用户确认了吗？"}
-  stopNo(["停止：用户确认之前绝不提交"])
-  r3["3. 描述：实际发生了什么、预期是什么，<br/>复现步骤，相关文件和错误信息"]
-  ai{"这是 AI 犯的错吗？"}
-  r3ai["再写上：AI 做错了什么，<br/>涉及哪个 skill 或哪条规则"]
-  r4["4. 起草 issue：发生了什么、预期行为、<br/>受影响的组件、复现步骤、建议的修法"]
-  kind{"是 bug 还是 feature？"}
-  tBug["标题：fix: DESC"]
-  tFeat["标题：feat: DESC"]
-  sys4{"这个 issue 说的是 walter-worker<br/>系统本身吗？"}
-  prefix["在标题前面加上方括号里的 walter-worker"]
-  r5["5. 标签：bug 用 bug，<br/>feature 用 enhancement"]
-  lab{"目标仓库里有这个标签吗？<br/>（gh label list）"}
-  noLab["不带标签"]
-  gate{"MUST 门槛都满足了吗？写了复现步骤，<br/>指出了受影响的 skill 或组件"}
-  blocked(["挡住：有一条 MUST 门槛没有通过，<br/>通过之前不创建 issue"])
-  r6[["6. 创建：标题和正文先写进文件，再运行<br/>gh issue create，带上仓库和标签"]]
-  r7{"7. 关联：这是 AI 犯的错吗？"}
-  toHeal(["转到：Heal，记下一条 trace"])
-  done(["结束"])
-  start --> off
-  off -->|"是"| offline
-  off -->|"否"| r1
-  offline --> r7
-  r1 --> ghOk
-  ghOk -->|"是"| r1c
-  ghOk -->|"否"| r1b
-  r1b --> r1c
-  r1c --> r2
-  r2 --> conf
-  conf -->|"是"| r3
-  conf -->|"否"| stopNo
-  r3 --> ai
-  ai -->|"是"| r3ai
-  ai -->|"否"| r4
-  r3ai --> r4
-  r4 --> kind
-  kind -->|"bug"| tBug
-  kind -->|"feature"| tFeat
-  tBug --> sys4
-  tFeat --> sys4
-  sys4 -->|"是"| prefix
-  sys4 -->|"否"| r5
-  prefix --> r5
-  r5 --> lab
-  lab -->|"没有"| noLab
-  lab -->|"有"| gate
-  noLab --> gate
-  gate -->|"是"| r6
-  gate -->|"否"| blocked
-  r6 --> r7
-  r7 -->|"是"| toHeal
-  r7 -->|"否"| done
-```
 
 ### Heal：记录纠正和分析模式
 
@@ -249,13 +153,13 @@ flowchart TD
 
 ## Testing Decisions
 
-`tests/test_bug_skill_commands.py` 用假的 `gh` 运行 SKILL.md 里写的命令，确认 issue 的文字不会被执行，trace 写完能读回来，疑似纠正的条数也数得对。两条分支本身没有自动测试或评测集。
+`tests/test_bug_skill_commands.py` 运行 SKILL.md 里写的命令，确认 trace 写完能读回来，疑似纠正的条数也数得对。Heal 的步骤本身没有自动测试或评测集。
 旧 bug-report 曾有 4 个测试场景，例如"业务项目的 bug 应转去项目自己的 tracker"，合并时被删（6086424）。
 skill 是否好用，目前只能在真实场景里用一次再人工判断。
 
 ## Out of Scope
 
-管理 feature 的工作上下文用 `/feature`；当场修 walter-worker 自身用 `walter-worker-fix`（DSGN-F）；代码评审转到 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N）；一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
+提 GitHub issue 用 github-issue-reporter（DSGN-F）；管理 feature 的工作上下文用 `/feature`；当场修 walter-worker 自身用 `walter-worker-fix`；代码评审转到 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N）；一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
 
 ## Further Notes
 
@@ -273,7 +177,6 @@ bug-sleuth 单独保留：被否决，用户要求并入 Hunt（ARD-D）。
 
 没有注册的 hook，Heal 的记录只能靠 agent 自己察觉被纠正；目前没有任何 trace 数据。
 现有 hook 脚本写入的 context 为空，category 固定为 workflow，按类别分组的分析会失真。
-Report 每次都要用户确认仓库。这样多一步问答，但不会提错仓库（ARD-L）。
 
 ## Risks and Mitigations
 
@@ -326,3 +229,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉�
 | 0.1.4 | 2026-12-27 | DSGN-B 到 DSGN-E 的 research DSGN-Q 带上链接；DSGN-I、Out of Scope、回退一节注明出处 DSGN-F、DSGN-G、DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 命令改用 `ww`，文件夹先看 `~/.ww` 再看 `~/.coworker`（walter-worker 的 ARD-Q）；标题前缀改成 `[walter-worker]` |
 | 0.3.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |
+| 0.4.0 | 2026-12-28 | Report 搬到 github-issue-reporter：DSGN-A、DSGN-F、DSGN-I、Flow 和测试一节跟着改（ARD-P）。用户同意了拆分方案 (one edit over the limit, agreed by the user: SDD ARD-ED) |

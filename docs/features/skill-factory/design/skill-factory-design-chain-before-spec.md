@@ -95,7 +95,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 |---|---|---|---|
 | 访谈 | `INTERVIEW.md` | 汇总所有决定，标出还没解决的问题，再问用户要不要接着写设计或开始实现。它不点名下一个 skill；用户选择写进 spec 时，由 spec-ingest 接（入口 design 的 QUES-L）。用户或调用方要求时，访谈和 domain-modeling 一起运行 | 对话里。用了 domain-modeling 时还有 `CONTEXT.md` |
 | 比较方案 | `COMPARE.md` | 默认只在回复里给出推荐和取舍，不交给谁。用户要设计文档时，在 SDD 仓库里把逐节确认过的设计交给 spec-write 来写；用户批准文档以后还想要实现计划的，也交给 spec-write | 回复里。要文档时是 `docs/features/` 下那个 feature 的 design；不是 SDD 仓库时由 research 自己写这份文件 |
-| 找根因 | `DEBUG.md` | 快速调试修好以后，发现的规律有普遍性时，建议用户运行 `/bug` 的 Heal 分支。深入调查只出一份报告；用户要求提 issue 时，用 `/bug` 的 Report 分支 | 报告存在所属 feature 的 `report/` 目录下，默认只留在本地 |
+| 找根因 | `DEBUG.md` | 快速调试修好以后，发现的规律有普遍性时，建议用户运行 `/bug` 的 Heal 分支。深入调查只出一份报告；用户要求提 issue 时，用 `github-issue-reporter` | 报告存在所属 feature 的 `report/` 目录下，默认只留在本地 |
 | 查资料 | `LOOKUP.md` | 有人在场时直接在回复里回答，每条说法带出处，不交给谁。用户要文件，或者内容很长时，写成文件 | 回复里，或者所属 feature 的 `raw/research/` 下的一个文件 |
 | 小测验 | `QUIZ.md` | 不交给别的 skill | 一份 HTML 报告。报告存在哪里，没有写 |
 
@@ -156,3 +156,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 0.1.3 | 2026-12-27 | DSGN-BJ 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BL 的阶段工具引用 SDD 的 PIPE-G，DSGN-BN 的四条引用 PIPE-H-A、PIPE-H-B、PIPE-H-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.3.0 | 2026-12-28 | wayfinder 改用 spec-ticket 的脚本：DSGN-BK、DSGN-BM 的出处改成现在的小节，DSGN-BN 写明标签和找 tracker 由脚本做（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.3.1 | 2026-12-28 | 提 issue 改用 github-issue-reporter |
