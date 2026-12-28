@@ -189,7 +189,7 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | `skill-ref`、`retired` | 反引号里的 `/名字` 不是现有的 skill；正文提到了 git 历史里有过、现在没有了的 skill 名 |
 | `link` | 相对链接指向的文件不存在 |
 | `escape` | 相对链接走出了这个 skill 自己的目录；这样的路径要写成 `${CLAUDE_PLUGIN_ROOT}/...` |
-| `plugin-path` | `${CLAUDE_PLUGIN_ROOT}/...` 的路径在这个文件所属的插件里不存在 |
+| `plugin-path` | `${CLAUDE_PLUGIN_ROOT}/...` 的路径在这个文件所属的插件里不存在，或者从 `skills/` 指进了 `import-skills/`、`personal-skills/`：那是别的插件，要写 skill 的名字 |
 | `repo-path` | 反引号里以 `skills/`、`import-skills/`、`personal-skills/` 或 `tools/` 开头的路径不存在 |
 | `import` | `import-skills/` 下的 skill 缺 `source_author`、`source_url` 或原作者的 LICENSE 文件，或者 `source_url` 没有写明提交号；别处的 skill 写了别人的 `source_author` |
 | `conflict` | 留有没解决的合并冲突标记，代码块里的也算 |
@@ -230,3 +230,4 @@ pull request 不看路径，因为 `master` 要求这两个检查通过：一个
 | 0.7.1 | 2026-12-27 | DSGN-W：新增 `conflict`；`import` 也查提交号；去掉会过时的测试个数和 commit |
 | 0.7.2 | 2026-12-27 | DSGN-R、DSGN-S：语料收哪些文件、提交说明的两行各写什么，不再写出，改为引用评测分篇的 DSGN-M 和 SDD pipeline 的 PIPE-A-D；另有四处编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.8.0 | 2026-12-27 | 订正 DSGN-T：说法和出处、现在的实现对齐 |
+| 0.9.0 | 2026-12-27 | `plugin-path` 也查指进别的插件的路径 |

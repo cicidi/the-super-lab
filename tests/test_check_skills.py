@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import check_skills  # noqa: E402
 
@@ -166,6 +168,15 @@ def test_personal_skills_have_personal_skills_as_their_plugin_root(tmp_path, cap
     (d / "METHOD.md").write_text("# Method\n\nRun `${CLAUDE_PLUGIN_ROOT}/personal-skills/tool/run.py`.\n", encoding="utf-8")
     assert check_skills.main([str(d)]) == 1
     assert "plugin-path: personal-skills/tool/run.py does not exist under personal-skills/" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("other", ["import-skills", "personal-skills"])
+def test_a_path_into_another_plugin_is_reported_though_the_file_is_here(tmp_path, capsys, monkeypatch, other):
+    """The copy beside skills/ is not the one Claude Code loads: the skill is in a plugin of its own, or not installed."""
+    d = _plugin_repo(tmp_path, monkeypatch, "skills", f"# Method\n\nUse `${{CLAUDE_PLUGIN_ROOT}}/{other}/wayfinder/`.\n")
+    (tmp_path / other / "wayfinder").mkdir(parents=True)
+    assert check_skills.main([str(d)]) == 1
+    assert f"METHOD.md:3 plugin-path: {other}/wayfinder/ is in another plugin; name the skill instead" in capsys.readouterr().out
 
 
 def test_a_relative_link_out_of_the_skill_folder_is_reported(tmp_path, capsys, monkeypatch):

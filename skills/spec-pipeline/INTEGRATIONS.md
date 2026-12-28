@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **Map** | After the human confirms name and split | walter-worker **feature create** | MUST | Peer or sub-feature: see [SKILL.md](SKILL.md#step-2-map-when-splitting-or-unknowns), the split rule |
 | **Create** | Background context | **research** (`${CLAUDE_PLUGIN_ROOT}/skills/research/`) | optional | Put summaries in the wayfinder map issue, not raw as PRD (PIPE-C) |
-| **Map** | Explore splits / unknowns | **wayfinder** (`${CLAUDE_PLUGIN_ROOT}/import-skills/wayfinder/`) | optional | Interview first; wayfinder **cannot** replace human Map |
+| **Map** | Explore splits / unknowns | the **wayfinder** skill | optional | Interview first; wayfinder **cannot** replace human Map |
 | **Map** | Adversarial unknowns | **research** (interview method, until you agree) | optional | When user wants stress-test before Converge |
 | **Converge** | Edit committed prose | **spec-write** | MUST if editing | ≤10 lines / 200 chars per edit (parent HLD §4) |
 | **Converge** | Paths, Lint, INDEX | **spec-organize** | MUST after move/create | Modes A–D; oracle `SPEC-STANDARD.md` |
