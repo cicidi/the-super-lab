@@ -713,7 +713,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 ## IMPL-BP — 研究类的规则也只写一份
 
-**Status:** done 2026-12-28 (bbe8c974)
+**Status:** done 2026-12-28 (926b54ef)
 
 **目标：** 按 [ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)，把 [research-standard design](../features/research-standard/design/research-standard-design.md) 和 `SPEC-STANDARD.md` 的 Research topics 一节逐条对照，规则只留在后者，design 留理由、例子和对应关系。
 
@@ -892,3 +892,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.15.0 | 2026-12-28 | IMPL-BU 做完，还差合并；动手前的四件事改成做的时候守住的四件事（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.1 | 2026-12-28 | IMPL-BU 完成（PR #128）；执行顺序只留还没做完的任务 |
 | 0.15.2 | 2026-12-28 | IMPL-BP 做完，还差合并 |
+| 0.15.3 | 2026-12-28 | IMPL-BP 完成；执行顺序去掉它 |
