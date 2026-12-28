@@ -20,6 +20,7 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-R | 2026-12-27 | `CONVENTIONS.md` 和 skill 一起部署；所有 skill 共用的规则只写在它里面，skill 引用它；skill 怎么引用，写在它的 Citing 一节 |
 | ARD-Q | 2026-12-27 | 必须赶在动手之前加载的 skill，描述里写上用户平时的说法，再写一句「先加载它」（agent 推荐） |
 | ARD-P | 2026-12-27 | 本机的 skill 由用户点名才收进 `personal-skills/`，不按调用次数自动收 |
 | ARD-O | 2026-12-26 | 检查全部 skill：致命的问题直接改；移除 `english-grammar-fix`，spec 留作记录；其余不合并 |
@@ -178,6 +179,40 @@ last_verified: 2026-12-27
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+<a id="ard-r"></a>
+
+### ARD-R
+
+**Depends on:** [ARD-H](#ard-h), [ARD-I](#ard-i), [ARD-J](#ard-j), spec-driven-development/ARD-EF
+
+**决策。** `CONVENTIONS.md`（写 skill 的规矩）和 skill 一起部署。所有 skill 共用的规则只写在它里面，skill 引用它，不各写一遍。skill 怎么引用，也写在那里，在 Citing 一节。
+
+**原因。** agent 2026-12-27 问：`skill-builder` 的 `SKILL.md` 和 `CONVENTIONS.md` 要不要写上引用的规则。用户 2026-12-27 答：「CONVENTIONS md 是不是会和skill 一起部署 如果是 skill 也是写规则引用 .. 我建议一起部署」。
+同一天查到的情况：`the-super-lab` 包以仓库根为根，所以装好的副本里有 `CONVENTIONS.md`；另外四个包以 `import-skills/` 或 `personal-skills/` 为根，里面没有它（design 分篇的 [DSGN-BE](../design/skill-factory-design-namespace.md)）。在这之前，本仓库没有测试查它在不在 git 里。
+调查记录是 `docs/features/spec-driven-development/raw/research/2026-12-27-decisions/conventions-ships.md`。
+
+**规则。** 现行写法见 `CONVENTIONS.md` 的 Citing 一节。定下的是四条：
+
+- 一个 skill 文件夹里的规则写一处，同一个文件夹里别的文件用相对链接引用它。
+- skill 不拿对 spec 的引用代替它要用的规则，要用的自己写一遍。用户同一天说：「skill 不要引用 spec 里的东西，因为 spec 和 skill 以后会在独立的地方」，又说：「…这个俩文件以后不太可能在一起，所以不要把它们用这个相对路径然后呢就老老实实写一遍吧」。
+- 所有 skill 共用的规则写在 `CONVENTIONS.md`。`skills/` 下的 skill 引用它时写 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`，后面带上那一节的名字。
+- `import-skills/` 和 `personal-skills/` 下的 skill 读不到它，要用的规则自己写一遍。
+
+**谁定的。** 用户 2026-12-27 定的：`CONVENTIONS.md` 和 skill 一起部署；skill 也用引用，规则只写一次。
+
+agent 定的，用户还没看过：
+
+- 用户说的「写规则引用」，agent 读成：规则在 `CONVENTIONS.md` 写一次，skill 引用它。这是 agent 的推断。
+- 另外四个包不带 `CONVENTIONS.md`。这一点没有问用户。
+- skill 这一侧的规则以 `CONVENTIONS.md` 的 Citing 一节为出处。`skills/spec-organize/SPEC-STANDARD.md` 留着 spec 文档的规则，skill 这一侧只用一句话引用 `CONVENTIONS.md`。
+- `skill-builder` 的 create 和 edit 引用这一节，不再写一遍。它在检出（仓库在本机的一份工作目录）里做事，读检出里的那一份，所以只写文件名 `CONVENTIONS.md`。
+- `CONVENTIONS.md` 里原来有一句让人去照抄一篇 spec 的 Flow 一节。按这条规则，这一句改成把写法直接写出来。
+- `skill-builder` 的 import 第 7 步原来只写 spec 的一个编号（DSGN-BH），没写要做什么。按这条规则，改成把还差的两处写出来。
+- `Spec:` 一行、它的两种写法和对它的检查，这次不改，留着问用户。
+- 加三个测试（test-plan 的 TST-AE）；`tools/check_skills.py` 不改。
+
+**否决的方案。** 在 `skill-builder` 的 `SKILL.md` 里把引用的规则再写一遍：两处以后会说得不一样。在 `import-skills/` 和 `personal-skills/` 里各放一份 `CONVENTIONS.md`：一份规则就有了三处。让 skill 用相对链接指向 `CONVENTIONS.md`：链接指到了 skill 文件夹外面，`check_skills.py` 会报 `escape`。
 
 <a id="ard-q"></a>
 
@@ -1769,3 +1804,4 @@ Date: 2026-09-25
 | 0.3.2 | 2026-12-27 | ARD-B、ARD-F：写明当时未定的两个问题后来怎么定的；ARD-E 的“下面的表”改为“上面的表” |
 | 0.4.0 | 2026-12-27 | 新增 ARD-P：PRD-U 由用户点名才收 |
 | 0.5.0 | 2026-12-27 | 新增 ARD-Q：描述里写用户的说法和「先加载它」 |
+| 0.6.0 | 2026-12-27 | 新增 ARD-R：`CONVENTIONS.md` 和 skill 一起部署，skill 怎么引用写在它的 Citing 一节（用户 2026-12-27）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |

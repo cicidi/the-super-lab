@@ -361,7 +361,7 @@ flowchart TD
   five["进入 Downstream 之前：Resources Needed<br/>写明五项：限制、偏好、时间、<br/>资源、工具；输入没给的预算、期限<br/>和别的限制，加一行 QUES 问知道的人"]
   appl{"五项里有不适用的吗？"}
   na["那一项写 not apply，不能留空"]
-  design["design：行为、契约、边界、归属表或指向<br/>question tracker 的链接、证据或 UNKNOWN；<br/>每个 feature 只有一个 Open Questions tracker"]
+  design["design：行为、契约、边界；接口、数据模型<br/>和 schema、接口上的方法名、错误码、<br/>API 约定，不写更深的代码细节；归属表或指向<br/>question tracker 的链接、证据或 UNKNOWN；<br/>每个 feature 只有一个 Open Questions tracker"]
   eff{"decision-history：这个方向<br/>已经生效了吗？（MUST 门槛）"}
   noard["不加 ARD"]
   askh[/"问人"/]
@@ -436,6 +436,7 @@ flowchart TD
   any{"any 类型：已有的一句话里<br/>改的是什么？"}
   typo["错别字可以直接改"]
   rule["写现在的规则，并链接到<br/>改动它的那条 ARD"]
+  keep["条目留在原处，带着它这一类的标记；<br/>不因为做完了就删掉或搬走；<br/>定了的问题留着这一行，回答以「已定」开头"]
   strk{"这篇文档在哪里？"}
   ok["可以用划线"]
   nostrike["不用划线"]
@@ -464,6 +465,8 @@ flowchart TD
   result --> done
   any -->|"错别字"| typo
   any -->|"其他任何改动"| rule
+  any -->|"一个条目做完了、定了<br/>或者不做了"| keep
+  keep --> done
   typo --> done
   rule --> strk
   strk -->|"decision-history，或研究类的<br/>judgment-log、evidence 文件"| ok
@@ -729,3 +732,5 @@ flowchart TD
 | 0.8.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.8.2 | 2026-12-27 | Flow 第 4 步：写新文档时也引用，没有编号的先在原处编号（SDD 的 ARD-EF） |
 | 0.8.3 | 2026-12-27 | DSGN-A 的改动上限不再抄数值，引用 SDD 的 PRD-C、DSGN-A 和 ARD-CE；Out of Scope 引用 PRD 的 [REF-UYE](../prd/spec-write-prd.md#ref-uye)；DSGN-C 里 SDD 的 PRD-I，DSGN-E 里 document-standard 的 DSGN-E、DSGN-J 和 SDD 的 ARD-DN、ARD-DO，都带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.9.0 | 2026-12-27 | Flow 的 design 一格：写上接口、数据模型和 schema、接口上的方法名、错误码、API 约定，不写更深的代码细节（SDD 的 ARD-EG） |
+| 0.10.0 | 2026-12-27 | Flow 的 any 一格：做完的条目留在原处，带着它这一类的标记；定了的问题回答以「已定」开头（SDD 的 ARD-EH） |

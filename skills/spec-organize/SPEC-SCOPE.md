@@ -19,20 +19,19 @@ Describe:
 - State transitions
 - External interactions
 
-Do not describe:
-
-- class hierarchy
-- private methods
-- temporary variables
-- internal helper functions
-- pseudocode
-- framework-specific implementation
-- internal algorithms that are free to be refactored
+How much code detail a design holds (the six kinds that are in, what stays out, and the test) is
+written once: [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it).
 
 Prefer:
 
 ```
 Authorization must reject an expired payment method.
+```
+
+or, where the design names the interface:
+
+```
+authorize(paymentMethod) returns EXPIRED_METHOD for an expired payment method.
 ```
 
 over:
@@ -41,9 +40,6 @@ over:
 PaymentAuthorizationService.validateExpiration() calls
 ExpirationValidator.validate(), which reads PaymentMethod.expiresAt.
 ```
-
-The test: if the implementation can change while externally observable behavior
-does not, the spec SHOULD NOT change.
 
 ## Size guidelines
 

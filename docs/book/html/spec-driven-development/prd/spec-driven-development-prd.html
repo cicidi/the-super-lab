@@ -107,7 +107,7 @@
 <p><strong id="PRD-O"><a id="prd-o"></a><a class="id-ref" href="#PRD-O">PRD-O</a></strong>：执行阶段不真下单、不真订票。所有例子共用一个 mock MCP 服务器，提供几个固定的工具；客户端调用后打印出调用记录，就算交付成功。</p>
 <p><strong id="PRD-P"><a id="prd-p"></a><a class="id-ref" href="#PRD-P">PRD-P</a></strong>：最终交付物是 spec-write、spec-review，以及负责进度规则的 wayfinder 三个 skill（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。用它们写出来的 spec，要满足 <a class="id-ref" href="#PRD-K">PRD-K</a> 到 <a class="id-ref" href="#PRD-O">PRD-O</a>。</p>
 <p><strong id="PRD-Q"><a id="prd-q"></a><a class="id-ref" href="#PRD-Q">PRD-Q</a></strong>：书写、命名、检查、更新，以及 <a class="id-ref" href="#PRD-K">PRD-K</a> 到 <a class="id-ref" href="#PRD-O">PRD-O</a>，都是需求；spec-write 和 spec-review 能做的事不限于这几件。两个 skill 的正文里都要写出四个例子：盖 shed、北京旅游、数学题、股票。skill 好不好用，只看测试结果。</p>
-<p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a></strong>：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）。</p>
+<p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a></strong>：改了外部能看到的行为、一个决定、一个任务或一个测试，就在同一个 PR 里一起改 design、impl-plan 和 test-plan 里说到它的地方。只重构、行为不变的改动不用改 spec（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）；design 里写了的名字改了，design 跟着改（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。</p>
 <p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a></strong>：design 的 <code>## Flow</code> 一节里，流程图就是正文。这一节可以只有图；图里画过的步骤和分支，不用再用文字写一遍（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）。</p>
 <p><strong id="PRD-T"><a id="prd-t"></a><a class="id-ref" href="#PRD-T">PRD-T</a></strong>：一个 feature 只有一份未决问题清单，放在入口 design 里（研究类 feature 放在入口 synthesis），不放在分篇或别的文档里。这样开工前检查有没有阻塞的问题时不会漏看（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AO">ARD-AO</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）。</p>
 <p><strong id="PRD-U"><a id="prd-u"></a><a class="id-ref" href="#PRD-U">PRD-U</a></strong>：新建 feature 目录之前，必须先由用户确认 feature 的名字和拆法。确认之前只用暂定名，不建目录（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CH">ARD-CH</a>）。</p>
@@ -119,6 +119,8 @@
 <p><strong id="PRD-AE"><a id="prd-ae"></a><a class="id-ref" href="#PRD-AE">PRD-AE</a></strong>：spec 要精简，新旧文字都管（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>）：没有内容的可省章节不写，一个事实只写一次，不影响维护者做法的句子不写。skill 的流程图不算冗余，每一步和每个分支都画（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。行为、约束、错误处理、决定和未决问题不能因此丢掉（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</p>
 <p><strong id="PRD-AF"><a id="prd-af"></a><a class="id-ref" href="#PRD-AF">PRD-AF</a></strong>：已经带理由定下的事，AI 有证据认为定错了，要请人再定一次；人答保留的，把双方的理由记在那条决定下面，同一个理由不问第二次；人答改的，写一条新决定（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>）。</p>
 <p><strong id="PRD-AG"><a id="prd-ag"></a><a class="id-ref" href="#PRD-AG">PRD-AG</a></strong>：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「引用」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。</p>
+<p><strong id="PRD-AH"><a id="prd-ah"></a><a class="id-ref" href="#PRD-AH">PRD-AH</a></strong>：design 里的代码细节，写到不读代码也能看懂这个设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写，再细的不写。分界见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。</p>
+<p><strong id="PRD-AI"><a id="prd-ai"></a><a class="id-ref" href="#PRD-AI">PRD-AI</a></strong>：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。任务、用例、未决问题和决定各用已有的标记，写法见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易。执行只做到 mock MCP 的调用记录（<a class="id-ref" href="#PRD-O">PRD-O</a>）。</li>
@@ -384,6 +386,16 @@
 <td>0.7.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#PRD-AG">PRD-AG</a> 里的编号带上链接或锚点</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#PRD-AH">PRD-AH</a>：design 的代码细节写到不读代码也能看懂设计为止；<a class="id-ref" href="#PRD-R">PRD-R</a>：design 里写了的名字改了，design 跟着改（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#PRD-AI">PRD-AI</a>：做完的事留在正文，带状态标记（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

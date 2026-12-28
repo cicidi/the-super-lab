@@ -527,6 +527,22 @@ Result: pass 2026-12-27
 
 Result: pass 2026-12-27
 
+### TST-BM — design 的代码细节写到哪一层
+
+**目标：** design 的代码细节写到哪一层，这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AH，[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。document-standard 的 DSGN-H 和 `SPEC-STANDARD.md` 的第 2 章都写着：可以写的六样，不写的几样，design 里写了的名字改了 design 跟着改，这条规则管哪几种文档，已有定义文件时怎么办。别的 skill 文件引用第 2 章，不再各列一份。旧的判断方法「实现可以改而外部行为不变就不写」在这些文件里找不到。**通过条件：** 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
+
+**判定：** Python（`skills/spec-organize/tests/test_tst_bm_design_detail.py`，不调用模型）。
+
+Result: pass 2026-12-27
+
+### TST-BN — 做完的留在正文，定了的问题带「已定」
+
+**目标：** 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AI，[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。document-standard 的 DSGN-E 和 `SPEC-STANDARD.md` 的「Finished items stay」一节都列着四类条目（任务、用例、未决问题、决定）和各自的标记；两边都不再写 Open Questions 只放还没解决的问题；精简和删减顺序各有一句指向它；spec-write 和 spec-review 的正文各写着一句。另外查 `docs/features/` 里每一张未决问题表，没有一行是回答了却不带标记的。脚本分不出一行是回答了还是没回答，所以查的是：每一行要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。**通过条件：** 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
+
+**判定：** Python（`skills/spec-organize/tests/test_tst_bn_finished_items.py`，不调用模型）。
+
+Result: pass 2026-12-27
+
 ### TST-AQ — 决定之间的依赖
 
 **目标：** 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，PRD-AB）。
@@ -543,7 +559,7 @@ Result: pass 2026-12-27
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
 5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
-7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL 不调用模型，随时可以跑。
+7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN 不调用模型，随时可以跑。
 8. TST-Q：mock 执行。
 9. TST-L，然后 TST-K（报告要带上复核结果）。
 10. TST-J（可选）。
@@ -598,7 +614,9 @@ Result: pass 2026-12-27
 | PRD-AD | TST-BG |
 | PRD-AE | TST-BH；TST-BJ；另外两条 Unverified |
 | PRD-AF | TST-BK（报出来，改法是问人）；「把双方的理由记在决定下面」「答过的同一个理由不再报」Unverified（由 spec-write 在对话里做，没有案例，PRD-I） |
-| PRD-AG | TST-BL（`REF` 编号和引用的格式）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话不写数值」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I） |
+| PRD-AG | TST-BL（`REF` 编号和引用的格式）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I） |
+| PRD-AH | TST-BM（spec 和 skill 两边都写着这条规则）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，PRD-I） |
+| PRD-AI | TST-BN（两边都写着这条规则；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，PRD-I） |
 
 document-standard 的 reader PRD：
 
@@ -723,3 +741,6 @@ document-standard 的 reader PRD：
 | 0.10.0 | 2026-12-27 | 新增 TST-BL（ARD-EF）；Traceability 加 PRD-AG；TST-BJ 的通过条件加「改法是引用」；TST-X 的例外按工具的做法写 |
 | 0.10.1 | 2026-12-27 | 开头一句、Test Scope 的「parent 和 sub-feature」和 Scoring 的门槛里抄的规则去掉，改成引用 parent design 的 DSGN-D、DSGN-E 和 TST-L；Test Scope、TST-V、TST-AG、TST-BH 里代替规则的编号带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.10.2 | 2026-12-27 | Test Assets 里 mock MCP 一行注明 PRD-O（SDD 的 ARD-EF） |
+| 0.11.0 | 2026-12-27 | Traceability 的 PRD-AG 一行：「不写数值」改成「最多带一个值，而且和出处一样」，仍是 Unverified（ARD-EF 的「后来的修改」，用户 2026-12-27） |
+| 0.12.0 | 2026-12-27 | 新增 TST-BM（ARD-EG）；Traceability 加 PRD-AH |
+| 0.13.0 | 2026-12-27 | 新增 TST-BN（ARD-EH）；Traceability 加 PRD-AI |

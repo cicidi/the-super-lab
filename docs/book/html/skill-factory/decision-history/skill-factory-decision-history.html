@@ -41,6 +41,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-R">ARD-R</a></td>
+<td>2026-12-27</td>
+<td><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署；所有 skill 共用的规则只写在它里面，skill 引用它；skill 怎么引用，写在它的 Citing 一节</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-Q">ARD-Q</a></td>
 <td>2026-12-27</td>
 <td>必须赶在动手之前加载的 skill，描述里写上用户平时的说法，再写一句「先加载它」（agent 推荐）</td>
@@ -785,6 +790,31 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-r"></a>
+<h4 id="ARD-R"><a class="id-ref" href="#ARD-R">ARD-R</a></h4>
+<p><strong>Depends on:</strong> <a href="#ard-h">ARD-H</a>, <a href="#ard-i">ARD-I</a>, <a href="#ard-j">ARD-J</a>, spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a></p>
+<p><strong>决策。</strong> <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>（写 skill 的规矩）和 skill 一起部署。所有 skill 共用的规则只写在它里面，skill 引用它，不各写一遍。skill 怎么引用，也写在那里，在 Citing 一节。</p>
+<p><strong>原因。</strong> agent 2026-12-27 问：<code>skill-builder</code> 的 <code>SKILL.md</code> 和 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 要不要写上引用的规则。用户 2026-12-27 答：「CONVENTIONS md 是不是会和skill 一起部署 如果是 skill 也是写规则引用 .. 我建议一起部署」。 同一天查到的情况：<code>the-super-lab</code> 包以仓库根为根，所以装好的副本里有 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>；另外四个包以 <code>import-skills/</code> 或 <code>personal-skills/</code> 为根，里面没有它（design 分篇的 <a href="../design/skill-factory-design-namespace.html">DSGN-BE</a>）。在这之前，本仓库没有测试查它在不在 git 里。 调查记录是 <code>docs/features/spec-driven-development/raw/research/2026-12-27-decisions/conventions-ships.md</code>。</p>
+<p><strong>规则。</strong> 现行写法见 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Citing 一节。定下的是四条：</p>
+<ul>
+<li>一个 skill 文件夹里的规则写一处，同一个文件夹里别的文件用相对链接引用它。</li>
+<li>skill 不拿对 spec 的引用代替它要用的规则，要用的自己写一遍。用户同一天说：「skill 不要引用 spec 里的东西，因为 spec 和 skill 以后会在独立的地方」，又说：「…这个俩文件以后不太可能在一起，所以不要把它们用这个相对路径然后呢就老老实实写一遍吧」。</li>
+<li>所有 skill 共用的规则写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>。<code>skills/</code> 下的 skill 引用它时写 <code>${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md</code>，后面带上那一节的名字。</li>
+<li><code>import-skills/</code> 和 <code>personal-skills/</code> 下的 skill 读不到它，要用的规则自己写一遍。</li>
+</ul>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署；skill 也用引用，规则只写一次。</p>
+<p>agent 定的，用户还没看过：</p>
+<ul>
+<li>用户说的「写规则引用」，agent 读成：规则在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 写一次，skill 引用它。这是 agent 的推断。</li>
+<li>另外四个包不带 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>。这一点没有问用户。</li>
+<li>skill 这一侧的规则以 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Citing 一节为出处。<a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 留着 spec 文档的规则，skill 这一侧只用一句话引用 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>。</li>
+<li><code>skill-builder</code> 的 create 和 edit 引用这一节，不再写一遍。它在检出（仓库在本机的一份工作目录）里做事，读检出里的那一份，所以只写文件名 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>。</li>
+<li><a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 里原来有一句让人去照抄一篇 spec 的 Flow 一节。按这条规则，这一句改成把写法直接写出来。</li>
+<li><code>skill-builder</code> 的 import 第 7 步原来只写 spec 的一个编号（<a class="id-ref" href="../design/skill-factory-design-namespace.html#DSGN-BH">DSGN-BH</a>），没写要做什么。按这条规则，改成把还差的两处写出来。</li>
+<li><code>Spec:</code> 一行、它的两种写法和对它的检查，这次不改，留着问用户。</li>
+<li>加三个测试（test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AE">TST-AE</a>）；<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 不改。</li>
+</ul>
+<p><strong>否决的方案。</strong> 在 <code>skill-builder</code> 的 <code>SKILL.md</code> 里把引用的规则再写一遍：两处以后会说得不一样。在 <code>import-skills/</code> 和 <code>personal-skills/</code> 里各放一份 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>：一份规则就有了三处。让 skill 用相对链接指向 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>：链接指到了 skill 文件夹外面，<code>check_skills.py</code> 会报 <code>escape</code>。</p>
 <a id="ard-q"></a>
 <h4 id="ARD-Q"><a class="id-ref" href="#ARD-Q">ARD-Q</a></h4>
 <p><strong>Depends on:</strong> none</p>
@@ -2827,6 +2857,11 @@
 <td>0.5.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-Q">ARD-Q</a>：描述里写用户的说法和「先加载它」</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-R">ARD-R</a>：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署，skill 怎么引用写在它的 Citing 一节（用户 2026-12-27）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

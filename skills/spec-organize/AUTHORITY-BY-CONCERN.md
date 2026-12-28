@@ -24,9 +24,10 @@ structure, internal algorithms and data structures, framework usage,
 implementation-specific optimizations, and the code paths actually taken.
 
 Spec is not authoritative for current implementation. Code is not authoritative
-for intended behavior. Do not restate a machine-readable contract or a database
-schema in a Markdown spec — read the artifact it already lives in, and generate
-the prose from it.
+for intended behavior. A design states the intended interfaces, data model, method
+names and error codes, to the level in [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it).
+Where a machine-readable contract or a schema file exists, it has authority over the exact
+shape: link it or generate the prose from it, and never copy it whole into a Markdown spec.
 
 ## Deciding what to establish
 

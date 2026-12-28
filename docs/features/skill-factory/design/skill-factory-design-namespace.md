@@ -95,6 +95,7 @@ OpenCode 和 Cursor 有没有别的办法表示前缀是 UNKNOWN，这次没有�
 Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到另一个包的文件。
 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“`spec-organize` 的 `SPEC-STANDARD.md`”。
 同一个包里跨 skill 的路径写成 `${CLAUDE_PLUGIN_ROOT}/<从包的根算起的路径>`，这是本仓库 pull request 30 的做法（PRD-W）。`check_skills.py` 查这样的路径存不存在，也查相对链接有没有指到 skill 文件夹外面（[DSGN-W](skill-factory-design-verify-upgrade.md)）。
+`CONVENTIONS.md` 在仓库根，所以只有 `the-super-lab` 包带着它，这个包里的 skill 把它写成 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`。另外四个包读不到它，要用的规则自己写一遍（[ARD-R](../decision-history/skill-factory-decision-history.md#ard-r)）。
 
 **DSGN-BH 加一个包要改三处。**
 
@@ -150,3 +151,4 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 | 0.2.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.3 | 2026-12-27 | `import-skills/` 现在由三个导入包共用 |
 | 0.2.4 | 2026-12-27 | DSGN-BF 的两个安装位置注明 DSGN-AA，DSGN-BG 的路径检查注明 DSGN-W（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.3.0 | 2026-12-27 | DSGN-BG：只有 `the-super-lab` 包带着 `CONVENTIONS.md`，另外四个包要用的规则自己写一遍（ARD-R） |

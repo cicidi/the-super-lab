@@ -18,12 +18,12 @@ metadata:
     - draft design
     - append decision
     - spec write
-  spec_bundle_version: "1.0.65"
+  spec_bundle_version: "1.0.66"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "fb398e8e"
+  spec_git_sha: "ed373f56"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.65` · built 2026-12-27 · git `fb398e8e`
+> **SDD spec bundle** `1.0.66` · built 2026-12-27 · git `ed373f56`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -81,11 +81,11 @@ Illustrations, not gold. Each edit stays within 10 lines and 200 characters.
 | Type | Focus |
 |---|---|
 | **prd** | Problem, goals, requirements with **PRD-*** IDs; deferrals → **ARD-** in decision-history; before Downstream, `## Resources Needed` states the five items — limits, preferences, time, resources, tools — and writes `not apply` for one that does not apply, never blank (PIPE-E-B). A budget, deadline or other limit the input does not give is written as not given **and** gets a `QUES-*` row whose owner is the person who knows it |
-| **design** | Behavior, contracts, boundaries, ownership table or a link to the question tracker, evidence or `UNKNOWN`. One Open Questions tracker per feature |
+| **design** | Behavior, contracts, boundaries; interfaces, data model and schema, method names on an interface, error codes and API contracts, and no code detail deeper than that (`SPEC-STANDARD.md` Chapter 2); ownership table or a link to the question tracker, evidence or `UNKNOWN`. One Open Questions tracker per feature |
 | **decision-history** | New **ARD-*** row at **top** of Log, plus an Evidence Appendix entry with the reason and rejected options, and a line `**Depends on:**` with the decisions it rests on, or `none` (ARD-DO); supersede = ~~strike~~ the old row + link; a new ARD that changes only a sentence or two of an old one does not strike it — it names the sentence, and the old appendix entry gets a `**后来的修改。**` line (ARD-CR). After striking or changing a decision, run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features` and read its `decision_deps` lines: ask the human whether each named decision is kept, changed or dropped, and write the answer in that decision's entry as `**Dependency review:** ARD-X <date> keep: <reason>` (`change`, `drop`). Never choose for the human; a name left open is a warning, not a stop. A decision that spec-review challenged (ARD-EC): take keep or change and the reason from the review report or the conversation, ask only for what is missing, and never write a reason the human did not give. Kept: add `**Challenged.** <date>: <what was said to be wrong>. keep: <the human's reason>` to its entry, after writing the ARD when the point has none. Changed: a new ARD whose reason names the challenge. The only place strikethrough is used, besides a research feature's judgment-log and evidence files |
 | **impl-plan** | Each **IMPL-*** has a `**Depends on:**` and a `**Blocks:**` line (`none` when there is none) and a done line (`Verify:`); if A blocks B, B depends on A. Read side before write side. Mock an interface owned by another team or service when it is not live yet. Each task starts with a line `Status: todo`; a task already built gets `Status: done <date> (<commit or PR>)` (ARD-CY) |
 | **test-plan** | **TST-*** cases, each naming the automated test that runs it (or "by hand" and the steps) and with a `Result` that starts as `not run` (ARD-CY); part of the delivery: changes in the same PR as the code (ARD-CZ); execution order; pass threshold; a Traceability table listing every `PRD-*` |
-| **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM); a research feature's judgment-log and evidence files may use it (ARD-CO). A typo may be edited in place |
+| **any** | Changing an existing sentence: write the current rule and link the ARD that changed it. No strikethrough outside decision-history (ARD-BM); a research feature's judgment-log and evidence files may use it (ARD-CO). A typo may be edited in place. A finished item (a done task, a case with its result, an answered question, a superseded decision) stays where it is and carries the mark of its kind, an answered question by starting its answer with `decided` or `已定`; never delete it or move it away because it is finished (`SPEC-STANDARD.md` §Finished items stay, ARD-EH) |
 
 ### Research features
 
@@ -133,6 +133,6 @@ nothing to say is left out (ARD-DY).
 ## Anti-Patterns
 
 - Large single edits without an approved exception (ARD-ED)
-- Writing implementation class detail into design (see **SPEC-SCOPE.md**)
+- Writing code detail deeper than `SPEC-STANDARD.md` Chapter 2 allows into a design: class hierarchies, private methods, the body of an algorithm, code listings
 - Telegraphic notes: keyword strings, `A → B` arrow chains, cells packed with abbreviations
 - Satisfying a format rule by compressing prose until no one can read it

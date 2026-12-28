@@ -511,9 +511,9 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 |---|---|---|---|---|
 | QUES-A | 用户说的"望着"指什么（PRD-A）？ | 不确定；SKILL.md 按新闻文章和社交媒体帖子处理。留着：这个词的意思只有用户知道。 | cicidi | no |
 | QUES-B | "把我的视频做成这种类型"是要指南还是自动工具（PRD-E）？ | 当前只有手工指南。留着：做成自动工具是一个新程序，而且只有用户知道原意。 | cicidi | no |
-| QUES-C | PiP 框到底多大？ | 已答：实测为圆形，直径约占画面宽 22%（ARD-H）。原先 SKILL.md 同时写了占宽 25% 到 30%、缩放 50% 到 55%、不超过屏幕 25%，三者不一致。原始分析报告也自相矛盾：占宽 25% 到 30%，又写占面积约 25% | cicidi | no |
+| QUES-C | PiP 框到底多大？ | 已定：实测为圆形，直径约占画面宽 22%（ARD-H）。原先 SKILL.md 同时写了占宽 25% 到 30%、缩放 50% 到 55%、不超过屏幕 25%，三者不一致。原始分析报告也自相矛盾：占宽 25% 到 30%，又写占面积约 25% | cicidi | no |
 | QUES-D | 关键帧和宏的参数在 DaVinci Resolve 里是否可用？ | 一半已答：原来的宏和圆形遮罩步骤照手册做不出来，已换成 Resolve 21.1 手册写的做法（ARD-I）。留着：没有在软件里实测，关键帧的具体数值仍未验证。 | cicidi | no |
-| QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 74% 已被重新数过的数取代（ARD-I）；仍然只看一支视频。已定（agent 按用户 2026-12-25「别再问我了」定）：现在不再分析。`SKILL.md` 的 Analysis Source 一节已写明数字来自一支视频，当参考用 | cicidi | no |
+| QUES-E | 要不要再分析几支视频，校正 74% 等数字？ | 已定：74% 已被重新数过的数取代（ARD-I）；仍然只看一支视频。已定（agent 按用户 2026-12-25「别再问我了」定）：现在不再分析。`SKILL.md` 的 Analysis Source 一节已写明数字来自一支视频，当参考用 | cicidi | no |
 | QUES-F | 分析报告要不要搬进本仓库？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不搬。原项目是私有的，本仓库是公开的；主要数字已摘录在本篇和 decision-history | cicidi | no |
 | QUES-G | 本 skill 要不要留在 git 里？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：留在 git 里。skill-factory 的 ARD-H（2026-12-14）已定 `personal-skills/` 继续公开 | cicidi | no |
 | QUES-H | 导出 4K 时，完成标准第 5 条怎么算？`SKILL.md` 第 242 行 "Export: 1080p or 4K"；第 366 行 "The final export plays correctly at 1080p" | 已定（agent 按用户 2026-12-25「别再问我了」定）：两种都行。完成标准第 5 条改成按导出的分辨率检查，`SKILL.md` 已改 | cicidi | no |
@@ -543,3 +543,4 @@ SKILL.md 里有写给那一次对话的段落（Your Specific Questions），别
 | 0.2.2 | 2026-12-27 | 更正三处过时的说法：skill 加入后改过；PiP 是圆形小窗、多数在左侧居中，不是角落小框；尺寸矛盾已由 ARD-H 解决、旧坐标已去掉，风险表照此改 |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | Out of Scope 第一句注明 DSGN-A（SDD 的 ARD-EF） |
+| 0.2.5 | 2026-12-27 | Open Questions：QUES-C 开头的「已答」改成「已定」，QUES-E 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |

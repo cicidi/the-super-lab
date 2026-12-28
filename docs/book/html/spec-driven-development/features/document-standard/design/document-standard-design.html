@@ -455,7 +455,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 <tr>
 <td>Open Questions</td>
-<td>还没解决的问题，每个都有负责人</td>
+<td>本 feature 的问题，每个都有负责人；定了的也留在表里，见下面的「做完的留在正文」</td>
 </tr>
 <tr>
 <td>Reversibility</td>
@@ -477,6 +477,38 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>引用代码（<span class="lvl lvl--must">MUST</span>）。</strong> 写「某文件第几行」时，同时写明是哪个 commit（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
 <p><strong>未决问题清单（<span class="lvl lvl--must">MUST</span>）。</strong> 每个 feature 只有一份未决问题清单，放在入口 design <code>&lt;f&gt;-design.md</code> 的 <code>## Open Questions</code> 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
 <p>这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有 <code>Blocking</code> 写 <code>yes</code> 的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 <a href="../../../prd/spec-driven-development-prd.html">PRD-T</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>，由 <code>open_questions</code> 检查）。</p>
+<p><strong>做完的留在正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AI">PRD-AI</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。一个条目做完了、定了或者决定不做了，它留在原处，后面的状态标记说明它已经完成，读的人看到标记就可以跳过。它不因为做完了就被删掉或搬走。条目是当初要做或要定的一件事，一共四类。每一类用它已有的标记，不另造一套：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>条目</th>
+<th>做完以后的标记</th>
+<th>写在哪里</th>
+</tr></thead><tbody>
+<tr>
+<td><code>IMPL-*</code> 任务</td>
+<td><code>Status: done 2026-12-13 (PR #81)</code>；不做的写 <code>dropped 2026-12-13 (ARD-B)</code></td>
+<td>标题下第一行，见上面的「任务状态」</td>
+</tr>
+<tr>
+<td><code>TST-*</code> 用例</td>
+<td><code>pass 2026-12-13</code>；不适用的写 <code>n/a: 原因</code></td>
+<td>它的结果，见上面的「测试结果」</td>
+</tr>
+<tr>
+<td><code>QUES-*</code> 问题</td>
+<td>回答以「已定」（英文 <code>decided</code>）开头，后面可以在括号里写谁定的和日期，再写答案：<code>已定（用户 2026-12-25）：不分档</code></td>
+<td>Answer so far 一格</td>
+</tr>
+<tr>
+<td><code>ARD-*</code> 决定</td>
+<td>被推翻的划掉并链到新决定；只改了一两句的加「后来的修改」一行</td>
+<td>见 <a href="#dsgn-j--decision-history-怎么写">DSGN-J</a></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>已有的以「已解决」开头的回答照旧算已定，不用改。</li>
+<li>任务或用例里面的步骤、做法记录和运行记录不是条目，不另加标记。</li>
+<li>文档超过行数上限时按 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 拆分篇，不靠删掉做完的条目来缩短。</li>
+</ul>
 <p><strong>可读性（<span class="lvl lvl--must">MUST</span>）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-M">PRD-M</a>。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 检查）。具体要求：</p>
 <ul>
 <li>写完整的句子。关键词串、<code>A → B → 失败</code> 这样的箭头链、塞满缩写的表格格子，都不算句子。</li>
@@ -495,15 +527,15 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>一句话去掉以后，维护的人做法不会变，就不写。</li>
 <li>流程图不算冗余：skill 的 <code>## Flow</code> 画出每一步和每个分支，不为省字而不画或少画（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。</li>
 <li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
-<li>不能为了省字而不写：L1 内容（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」。</li>
+<li>不能为了省字而不写：L1 内容（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」、做完的条目和它的标记（见上面的「做完的留在正文」）。</li>
 </ul>
 <p><strong>引用（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行，由 spec-review 检查；<code>REF</code> 编号、链接和「spec 不链到 skill」由 <code>refs</code> 检查）。</strong> 来源：parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AG">PRD-AG</a>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。一句话写在它的出处，别处引用它：</p>
 <ul>
 <li>出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 <code>[ARD-EB](../decision-history/&lt;f&gt;-decision-history.md#ard-eb)</code>。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）要带链接；规则已经写全、后面括号里注明来源的编号，<code>Depends on</code>、<code>Blocks</code>、<code>Verify</code> 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。</li>
 <li>出处那段话没有编号的，给它一个 <code>REF</code> 编号（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）。在这段话上面单独一行写锚点，锚点上下各空一行：<code>&lt;a id=&quot;ref-kqt&quot;&gt;&lt;/a&gt;</code>。引用写成 <code>[REF-KQT](&lt;相对路径&gt;#ref-kqt)</code>。出处不显示编号。这段话到下一个空行为止。表格的一行、列表的一项、流程图的一个节点上面放不了锚点：引用它外面那个有编号的条目，或者先把这句话挪成单独一段。</li>
-<li>引用旁边可以留一句话，说这条规则管什么，方便人读。数值、条件、例外和清单只写在出处。</li>
+<li>引用旁边可以留一句话，说这条规则管什么，方便人读。每处引用的这句话最多带出处的一个值：一个数连同单位、一个日期、一个名字，或者一个门槛（带比较的数，例如「超过三个月」）。值写得和出处一样，不换成含糊的词（例如「过了期限」）。让这句话成立的条件可以用白话一起写，例如「超过三个月、又没有被引用的内容，定期清掉」。第二个值、例外和清单只写在出处；少了它们这句话会让人读错时，不留这句话，只引用。这一条和整条「引用」规则按一个原则定：准确比省字重要。读的人或 AI 会不会弄错，比少写几个字要紧。</li>
 <li>引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人要照着做的；文档标准的规则不用每篇都引用。</li>
-<li>只在以后会放在一起的文件之间引用，用相对路径。<code>docs/features/</code> 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（<code>Spec:</code>、<code>Authoritative spec:</code>、<code>Contract authority:</code>），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用。写之前先想一下这两个文件以后会不会分开，会分开就不引用。</li>
+<li>只在以后会放在一起的文件之间引用，用相对路径。<code>docs/features/</code> 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（<code>Spec:</code>、<code>Authoritative spec:</code>、<code>Contract authority:</code>），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用；所有 skill 共用的规则写在 <a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，skill 引用它（skill-factory/<a class="id-ref" href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）。写之前先想一下这两个文件以后会不会分开，会分开就不引用。</li>
 <li>这几种重复照旧允许：Decision Log 的一行和它的附录，正文和它的 ARD，PRD 的一条需求和落实它的 design 小节（PRD 用一句话说要什么，数值和条件写在 design），每篇各解释一次的名字（见可读性），图和流程图里的字。别的规则要求的重复也允许。</li>
 </ul>
 <p><strong>插图（<span class="lvl lvl--must">MUST</span>）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
@@ -621,17 +653,29 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>测试</td>
 </tr>
 </tbody></table></div>
-<p>design 管「想要怎样」，代码管「现在怎样」和内部结构。机器可读的接口定义不要整段抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；2026-11-20 的整理当时记成了 parent 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BK">ARD-BK</a>）。</p>
+<p>design 管「想要怎样」，写到 <a href="#dsgn-h--design-写什么不写什么">DSGN-H</a> 那一层；代码管「现在怎样」和内部结构。已有机器可读的接口定义或 schema 文件时，不整份抄进 markdown，链过去或者自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；2026-11-20 的整理当时记成了 parent 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>，它重述了 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BK">ARD-BK</a>）。</p>
 <hr>
 <a id="dsgn-h--design-写什么不写什么"></a><h4 id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> — design 写什么、不写什么</h4>
 <p><strong>写：</strong> 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。</p>
-<p><strong>不写：</strong> 类的层级结构、私有方法、框架内部的细节。按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减时，这些本来就不该出现。</p>
-<p><strong>判断方法：</strong> 如果实现可以改、而外部看到的行为不变，那这部分就不该写进 design。</p>
+<p><strong>代码细节写到哪一层。</strong> design 写到不读代码也能看懂这个设计为止，再细的留给代码（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AH">PRD-AH</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。下面六样可以写：</p>
+<ul>
+<li>接口（interface）：各部分之间的接口和对外的接口，写名字、输入和输出。</li>
+<li>数据模型和 schema（数据的结构定义）：有哪些实体和字段，字段的类型，实体之间的关系，要守的约束。</li>
+<li>方法名：只写接口上的方法，也就是别的部分会调用的那些，写名字、参数和返回什么。</li>
+<li>错误码：有哪些，各在什么情况下出现，调用的一方怎么办。</li>
+<li>API 约定（API contract）：路径或命令，请求和响应的字段，状态码或退出码。</li>
+<li>关键字：脚本或 skill 会读取的配置项的键、标签和固定取值。</li>
+</ul>
+<p><strong>不写：</strong> 类的层级结构、私有方法和内部辅助函数、局部变量、算法的正文（方法里面一步步怎么算）、伪代码、整段的代码、框架内部的细节。按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减时，这些本来就不该出现。</p>
+<p><strong>判断方法：</strong> 把这一句去掉，读的人还能看懂各部分怎么分工、怎么互相调用、数据长什么样、出错时怎样，这一句就不写。只在一个部分里面用、别的部分看不到的名字，不写。</p>
+<p><strong>管哪几种文档。</strong> 这条规则管 design 和 PRD。impl-plan 可以点名要改的文件和函数，test-plan 写跑每个用例的测试函数名（parent 的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cz">ARD-CZ</a>）；这两种也不贴整段代码。</p>
+<p><strong>已有定义文件时。</strong> 仓库里已经有机器可读的接口定义或 schema 文件时（例如 OpenAPI 文件、migration），每个字段的完整定义以那份文件为准（<a href="#dsgn-g--冲突时以谁为准">DSGN-G</a>）。design 仍然写到上面这一层，链到那份文件，不整份抄。</p>
+<p><strong>写了就跟着改。</strong> design 里写了的名字（接口、接口上的方法、字段、错误码）是设计的一部分。它改了名字或意思，design 在同一个 PR 里改（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-R">PRD-R</a>）。别的名字改了，不用改 spec。</p>
 <p><strong>AI 读文档的顺序：</strong> 全局规则、领域 design、架构、接口约定、例子和测试、代码。如果回答一个很窄的问题也要读完整篇 design，说明 design 的边界划得不对，应该重新拆分。</p>
 <p>行数和拆分见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>，编号见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>。</p>
 <hr>
 <a id="dsgn-i--内容的四个优先级"></a><h4 id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> — 内容的四个优先级</h4>
-<p>文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 拆分篇（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。</p>
+<p>文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 拆分篇（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。做完的条目和它的标记不在删减之列，见 <a href="#dsgn-e--格式">DSGN-E</a> 的「做完的留在正文」。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>级别</th>
 <th>包括什么</th>
@@ -639,7 +683,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr></thead><tbody>
 <tr>
 <td>L1 决定性内容</td>
-<td>行为、接口约定、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题</td>
+<td>行为、接口约定、数据模型、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题</td>
 <td>永远不删</td>
 </tr>
 <tr>
@@ -1297,6 +1341,26 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.9.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-L">DSGN-L</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>「引用」：旁边那句话可以带出处的一个值，写得和出处一样；原则是准确比省字重要（用户 2026-12-27，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a> 的「后来的修改」）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-H">DSGN-H</a>：代码细节写到不读代码也能看懂设计为止，可以写六样，判断方法换了，写了的名字改了 design 跟着改；<a class="id-ref" href="#DSGN-G">DSGN-G</a> 跟着改一句；<a class="id-ref" href="#DSGN-I">DSGN-I</a> 的 L1 加数据模型（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>，用户 2026-12-27）。新写的几段超过一次改动的上限，按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：新增「做完的留在正文」，四类条目各用已有的标记；Open Questions 一行改成定了的问题也留在表里；「精简」不能省的内容和 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 的删减顺序各加一句（parent 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>，用户 2026-12-27）。新写的一段超过一次改动的上限，按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.13.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>「引用」：所有 skill 共用的规则写在 <a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，skill 引用它（skill-factory/<a class="id-ref" href="../../../../skill-factory/decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>，用户 2026-12-27）</td>
 </tr>
 </tbody></table></div>
       </div>

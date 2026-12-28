@@ -50,6 +50,7 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 **PRD-C 格式规则只有一个出处。** 名字用 kebab-case（小写加连字符），name 字段必须和文件夹名一致。
 用户原话是"name 和文件夹必须匹配"（ses_14aa890f，2026-06-11）。
 这些规则统一写在仓库根目录的 `CONVENTIONS.md`，它随第一个提交出现（commit 5d9747e）。
+skill 怎么引用也写在那里（Citing 一节）：一条规则只写一处，别处引用它。`CONVENTIONS.md` 和 skill 一起部署（skill-factory 的 [ARD-R](../../../decision-history/skill-factory-decision-history.md#ard-r)）。
 
 **PRD-D edit 只做小改动。** 用户"发现问题了"，就用 edit 做"微小的改动"，不另建重复的 skill。
 写法和验证流程照样要走一遍（ses_14aa890f，2026-06-10）。
@@ -111,3 +112,4 @@ skill 是一份 SKILL.md 文件，告诉 AI agent 遇到某类任务时按什么
 | 0.2.0 | 2026-12-27 | 新增 PRD-M：导入的 skill 能定期更新；PRD-A 加 update |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 概述用现在的名字并补上“更新”；list 不再需要 `coworker` 命令行工具 |
+| 0.3.0 | 2026-12-27 | PRD-C：skill 怎么引用也写在 `CONVENTIONS.md`，它和 skill 一起部署（skill-factory 的 ARD-R） |

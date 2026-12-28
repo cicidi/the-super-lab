@@ -21,18 +21,19 @@ last_verified: 2026-12-26
 | ID | 查什么 | 怎么跑 | 预期 | 结果 |
 |---|---|---|---|---|
 | TST-A | skill 的名字、描述、引用、链接、路径和 `Spec:` 一行，旁边的方法文件也查 | `python3 tools/check_skills.py` | 0 处问题 | 通过 2026-12-27，28 个 skill |
-| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-27，21 个 |
+| TST-B | 检查脚本自己查得出坏例子 | `python3 -m pytest -q tests/test_check_skills.py` | 全部通过 | 通过 2026-12-27，28 个 |
 | TST-C | pull request 上真的跑了检查 | `gh run list --workflow skills-check.yml --limit 3` | 最近一次是 success | 通过 2026-12-14 |
 | TST-D | 五个元数据字段齐全 | 下面的脚本一 | 没有输出 | 通过 2026-12-14 |
 | TST-E | 没有写死的本机路径 | 下面的脚本二 | 没有输出 | 通过 2026-12-26 |
 | TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
 | TST-G | spec 文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-26 |
 | TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
-| TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 通过 2026-12-25（用户的机器，提交 `36cdd05`） |
+| TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 未跑：脚本四 2026-12-27 加了比 `CONVENTIONS.md` 的一行；上一次通过是 2026-12-25（用户的机器，提交 `36cdd05`） |
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
 | TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
 | TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
+| TST-AE | `CONVENTIONS.md` 会随 `the-super-lab` 包部署：它在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它，个人包写了会被查出来 | `python3 -m pytest -q tests/test_check_skills.py -k conventions` | 全部通过 | 通过 2026-12-27，3 个 |
 
 TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
@@ -75,6 +76,7 @@ C=~/.claude/plugins/cache/walter-worker
 diff -rq -x .in_use -x __pycache__ skills "$(ls -d "$C"/the-super-lab/*/ | tail -1)skills"
 diff -rq -x .in_use -x __pycache__ import-skills "$(ls -d "$C"/mattpocock-skills/*/ | tail -1)"
 diff -rq -x .in_use -x __pycache__ personal-skills "$(ls -d "$C"/the-super-lab-personal/*/ | tail -1)"
+diff -q CONVENTIONS.md "$(ls -d "$C"/the-super-lab/*/ | tail -1)CONVENTIONS.md"
 ```
 
 脚本五（在 2026-12-25 的旧提交 `bba875c0` 上，它找得到这种标记）：
@@ -177,7 +179,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-T | TST-J、TST-K、TST-L |
 | PRD-U | 还没有用例：由用户点名、靠人做（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） |
 | PRD-V | TST-S |
-| PRD-W | TST-A、TST-B |
+| PRD-W | TST-A、TST-B、TST-AE；装好的副本：TST-I |
 | PRD-X | TST-Y |
 
 ## 旧编号
@@ -210,3 +212,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.4.1 | 2026-12-27 | 追溯表 PRD-U 一行跟上 ARD-P |
 | 0.4.2 | 2026-12-27 | 用 `skill-builder` 现在的名字 |
 | 0.5.0 | 2026-12-27 | 订正 能自动跑的：说法和出处、现在的实现对齐 |
+| 0.6.0 | 2026-12-27 | 加 TST-AE：`CONVENTIONS.md` 在 git 里、有 Citing 一节、路径找得到；脚本四也比 `CONVENTIONS.md`，TST-I 改回未跑；追溯表 PRD-W 一行；重跑 TST-B（ARD-R） |

@@ -91,7 +91,10 @@ test, update all three in the same PR, with /spec-write:
   that reads the page's source. Write "by hand" and the steps only for what
   cannot be automated.
 
-A refactoring, a rename or an internal optimization changes none of them.
+A refactoring, a rename or an internal optimization changes none of them. One
+exception: when the thing renamed or changed is a name the design states (an
+interface, a method on it, a field, an error code), update the design where it
+states that name, in the same PR, with /spec-write.
 
 ## Progress marks
 
@@ -131,7 +134,8 @@ Classify the change before touching the spec. `CONTENT-PRIORITY.md` and `AUTHORI
 of the `spec-organize` skill define the difference between a
 behavior change and an implementation-only change. Refactoring, renaming, internal
 optimization, and framework migration do not require a spec edit; a change to
-externally observable behavior does — make that spec edit with /spec-write.
+externally observable behavior does, and so does a rename or change of a name the
+design states — make that spec edit with /spec-write.
 The-super-lab's own skills are a different plugin from this one, so their files are named by skill and file, not by path: load that skill to find its folder.
 
 When code and spec disagree, do not silently rewrite either one. Report the

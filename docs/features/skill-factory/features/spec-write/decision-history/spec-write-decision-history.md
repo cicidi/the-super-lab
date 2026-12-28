@@ -40,6 +40,8 @@ last_verified: 2026-12-27
 
 **Dependency review:** spec-driven-development/ARD-DY 2026-12-27 keep: ARD-EF 只是把 ARD-DY 的「放链接」改成「引用它」，措辞检查这一条不受影响（agent 判的）
 
+**Dependency review:** spec-driven-development/ARD-DY 2026-12-27 keep: SDD 的 ARD-EH 只给不能省的内容加了一项，做完的条目和它的标记；措辞检查这一条不受影响（agent 判的）
+
 <a id="ard-a"></a>
 
 ### ARD-A
@@ -75,3 +77,4 @@ last_verified: 2026-12-27
 | 0.2.0 | 2026-12-27 | 加 ARD-B：新写的文字过一遍 humanizer |
 | 0.2.1 | 2026-12-27 | ARD-B：SDD 的 ARD-DY 改过，复核后保留 |
 | 0.2.2 | 2026-12-27 | 注明和 `humanizer` 的冲突已消失 |
+| 0.2.3 | 2026-12-27 | ARD-B：SDD 的 ARD-DY 加了一句「后来的修改」（SDD 的 ARD-EH），复核后保留（agent 判的） |

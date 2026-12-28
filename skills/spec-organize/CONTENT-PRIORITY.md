@@ -15,7 +15,7 @@ levels, and the level decides what happens when the document needs to shrink.
 ## What sits at L1
 
 - intended behavior, requirements, business rules
-- contracts and the shape of inputs and outputs
+- contracts, the data model and schema, and the shape of inputs and outputs
 - invariants and constraints
 - error semantics
 - state transitions and external interactions
@@ -74,8 +74,8 @@ never survives is the copy. This is the same rule as the duplication section of
 
 ## What belongs at no level
 
-Implementation detail — the list under "Do not describe" in `SPEC-SCOPE.md` — is not L4. It is absent:
-if the implementation can change while externally observable behavior does not, it belongs in the code.
+Code detail deeper than a design holds — the "Out" list in [SPEC-STANDARD.md](SPEC-STANDARD.md#chapter-2--what-to-write-what-to-skip-how-to-say-it) — is not L4.
+It is absent: it belongs in the code.
 
 ## Trimming procedure
 
@@ -89,7 +89,7 @@ if the implementation can change while externally observable behavior does not, 
 4. Delete L3 content, unless a rejected alternative is the only thing preventing
    the decision from being relitigated.
 5. Compress L2 — keep the reason, drop the narration.
-6. Never delete L1.
+6. Never delete L1, nor a finished item and its mark ([SPEC-STANDARD.md](SPEC-STANDARD.md#finished-items-stay-must-ard-eh)).
 7. If the document is still over its type's DSGN-B hard cap (SPEC-STANDARD Size), the boundary is wrong. Split it on
    a bounded context, domain, ownership, or lifecycle edge and name the parts by
    the rules in [NAMING.md](NAMING.md#splitting-a-spec-or-a-plan).

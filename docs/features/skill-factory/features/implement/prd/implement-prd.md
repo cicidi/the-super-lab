@@ -62,6 +62,7 @@ frontmatter 是 SKILL.md 开头两条 `---` 之间的元数据，记录名字、
 
 **PRD-F 先判断改动类型，再决定改不改 spec。** 行为改动指外部能看到的行为变了；实现改动指重构、改名、内部优化、换框架。
 行为改动要改 spec，实现改动不用（commit f67df5b，2026-09-25）。
+2026-12-27 起有一个例外：改的是 design 里写了的名字时，design 跟着改（SDD document-standard 的 [DSGN-H](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)，ARD-EG）。
 这一节加在会话 631b8662 里：用户用"skill edit doc-organize"贴入一份长文（2026-09-25 08:58）。贴入原文没有保留，用户原话属于 UNKNOWN。
 
 **PRD-G 代码和 spec 冲突时，先报告再问。** 不悄悄改任何一边；先列出两边的证据，再问用户（commit f67df5b）。
@@ -91,3 +92,4 @@ spec 还含糊、决定还没做完时不用本 skill，先用 wayfinder 或 res
 | — | 2026-12-25 | 加 PRD-H：ticket 的状态跟着工作走（commit f1ceaf5、4d23576）；资源一节加 spec-ticket 和 tracker |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.0 | 2026-12-27 | PRD-F 加一个例外：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |

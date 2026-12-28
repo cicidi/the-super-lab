@@ -593,12 +593,12 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
 | QUES-A | 搜索窗口是一个月，还是 10 天（PRD-D）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：默认一个月，这是用户的原话（PRD-D）。过滤代码改成 `WINDOW_DAYS = 30`；用户当次说了更短的窗口，就用用户说的（DSGN-B） | cicidi | no |
-| QUES-B | Process 第 1 步要不要改成先调接口（PRD-M）？ | 已改（2026-12-25）：第 1 步先调接口，Anti-Patterns 里"先做大范围分类搜索"那条也改成链式发现（ARD-D、ARD-A；commit 24d4264 漏改） | cicidi | no |
+| QUES-B | Process 第 1 步要不要改成先调接口（PRD-M）？ | 已定：已改（2026-12-25）：第 1 步先调接口，Anti-Patterns 里"先做大范围分类搜索"那条也改成链式发现（ARD-D、ARD-A；commit 24d4264 漏改） | cicidi | no |
 | QUES-C | Strategy 1 里残留的 Playwright 下拉代码要不要删？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：删掉。ARD-D 已经决定删掉失败的方法，这段代码当时就返回 0 场；教训留在方法演进表里，代码可从 git 历史取回。对应的流程图一起删 | cicidi | no |
 | QUES-D | PRD-F 说的是用中文办的活动吗？ | SKILL.md 按中文标题或描述过滤。留着：用户的原意只有用户知道，在那之前继续按标题或描述是中文来过滤 | cicidi | no |
 | QUES-E | 报名要不要用用户已登录的 Chrome（PRD-N）？ | 示例脚本新开 Chromium；当晚用户选了"方案a"，即自己在有显示器的机器上跑。留着：要用户已登录的浏览器才能改和试，这里不能测 | cicidi | no |
 | QUES-F | 偏好学习真的在用吗（PRD-I）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：到 2026-12-25 还没有用过：preferences.json 的反馈列表仍是空的，最后更新仍是 2026-07-10。功能保留，流程不变；文件里的资料字段是用户的数据，没有动 | cicidi | no |
-| QUES-G | 工作区里未提交的 MongoDB calendar 要不要提交（PRD-M）？ | 已提交：commit be1052f（2026-12-05）按原样提交 | cicidi | no |
+| QUES-G | 工作区里未提交的 MongoDB calendar 要不要提交（PRD-M）？ | 已定：已提交：commit be1052f（2026-12-05）按原样提交 | cicidi | no |
 | QUES-H | 话题规则要不要补回小节标题（PRD-G）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：补回，标题是 Topic Requirements，正文不动 | cicidi | no |
 | QUES-I | 硬门槛是每一位讲者和主办方都要过，还是有一位过就行？`SKILL.md` 第 59 行 "For each speaker and host, run this checklist. Events that fail the hard gate are REJECTED."，第 61 行 "Hard gate (one must pass)"，第 66 行 "the speaker carries the event" | 已定（agent 按用户 2026-12-25「别再问我了」定）：每一位都要过。用户的原话是每个 speaker 和 host 都查，而且必须是牛校或大厂（PRD-E）。"the speaker carries the event" 只是说产品小众没关系，不免除其他人的门槛（DSGN-D） | cicidi | no |
 
@@ -624,3 +624,4 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | 0.2.0 | 2026-12-27 | DSGN-H、DSGN-I、DSGN-M 和 Flow：接口的地点字段改了名，改按坐标过滤；calendar 追到底；新 calendar 存在本机；先应用偏好再写清单（ARD-O） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | DSGN-G：前三种方法为什么不行不再抄一遍，改成引用 ARD-E；DSGN-C 提到的硬门槛注明 DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.3 | 2026-12-27 | Open Questions：QUES-B、QUES-G 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |

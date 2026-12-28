@@ -24,6 +24,8 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-EH | 2026-12-27 | 做完的事留在正文，后面带状态标记；任务、用例、未决问题和决定各用已有的标记，不因为做完了就删掉 |
+| ARD-EG | 2026-12-27 | design 的代码细节写到不读代码也能看懂设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写；私有方法、类的层级、算法的正文、整段代码不写 |
 | ARD-EF | 2026-12-27 | 一句话只写一处，别处引用：有编号的写编号，没编号的给 `REF` 加三个字母，后面带相对路径的链接；只在会放在一起的文件之间引用，spec 和 skill 之间各写一遍 |
 | ARD-EE | 2026-12-27 | 流程图不算冗余：每个 skill 的 design 都画出每一步和每个分支，新旧一样；撤回 ARD-DY 的「分支复杂才画图」 |
 | ARD-ED | 2026-12-27 | AI 认为需要一次超过 10 行或 200 字符的大改时，说明理由，申请例外；人同意后一次改完，记在 Change Log 里，不再为此记 ARD |
@@ -158,6 +160,74 @@ last_verified: 2026-12-27
 
 ## Evidence Appendix
 
+<a id="ard-eh"></a>
+
+### ARD-EH — 做完的事留在正文，带状态标记
+
+**Depends on:** [ARD-CY](#ard-cy), [ARD-AO](#ard-ao), [ARD-BC](#ard-bc), [ARD-CR](#ard-cr), [ARD-AX](#ard-ax), [ARD-DY](#ard-dy), [ARD-EB](#ard-eb), [ARD-H](#ard-h)
+
+**原因。** 用户 2026-12-27 说（口述）：「做完的事情要留在正文,后面加上一个状态标签」。转写稿上开头是「昨晚的事情」，按「做完的事情」读。同一天自查 SDD 时，做完的东西留在正文里被报成了问题：parent impl-plan 的任务大多已完成；六张未决问题表 49 行里 42 行已经定了，标准却写着这一节放「还没解决的问题」（`raw/review/2026-12-27-sdd-self-review.md` 的 T12）。精简的规则（ARD-DY、ARD-EB）没有把做完的条目列进不能省的内容，照着它审查，就会建议删掉或搬走。可是看板数的正是留在文档里的这些标记（ARD-CY）：删掉一个做完的任务，总数和完成数一起少一个。
+
+**证据。** 调查记录 `raw/research/2026-12-27-decisions/done-stays-tagged.md`：任务、用例、未决问题、决定这四类条目现在各用什么标记，哪些规则会被读成「做完就删」，看板怎么数，逐处列出。
+
+**规则。** 见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」。
+
+**改了哪几句。** DSGN-E「几个章节的意思」里 Open Questions 一行，原来写「还没解决的问题」，改成定了的问题也留在表里。DSGN-E「精简」不能省的内容加一项：做完的条目和它的标记（ARD-DY）。DSGN-I 的删减顺序加一句：做完的条目不在删减之列（ARD-H）。问题定了以后回答以「已定」开头，原来只有检查脚本和看板认，现在写进标准。任务状态、测试结果（ARD-CY）和决定的写法（ARD-CR、ARD-AX）都不变。
+
+**代价。** impl-plan 和问题表只会变长。超过行数上限时按 document-standard 的 DSGN-B 拆分篇。
+
+**放弃的方案。** 做完就删，要找去翻 git：读的人看不出哪些做过，看板的总数和完成数一起变少。搬进 `raw/`：`raw/` 不提交，别人看不到。另造一套标签，例如图标或 frontmatter 的 `status`：已有的四种写法脚本和看板都认，再加一套就有两个说法。
+
+**谁定的。** 用户 2026-12-27 定的：做完的事留在正文，后面加状态标签。
+
+agent 定的，用户还没看过：
+
+- 规则只管这四类条目，标记沿用它们已有的写法，不另造一套。impl-plan 以外的待办表（例如一张建议表）里做完的行不归这条规则管，也不另定写法。
+- 未决问题定了以后，回答以「已定」（`decided`）开头，后面括号里的谁定的和日期可以不写；已有的以「已解决」开头的行不用改。
+- 任务或用例里面的做法记录和历次运行的数字不算做完的条目，这次不删也不改。
+- 以前因为做完而删掉的行不补回来。
+- skill-factory 里 12 行已经回答、却没有以「已定」开头的问题，补上「已定」，行里别的字不动。
+- 这条规则定为 MUST，由 spec-write 执行，由 spec-review 检查；检查脚本不改。
+- skill 一侧写在 `SPEC-STANDARD.md` 的「Finished items stay」一节，同一个文件夹里的文件引用它，别的 skill 各写一句。
+
+<a id="ard-eg"></a>
+
+### ARD-EG — design 的代码细节写到哪一层
+
+**Depends on:** [ARD-A](#ard-a), [ARD-H](#ard-h), [ARD-CI](#ard-ci), [ARD-CZ](#ard-cz), [ARD-EF](#ard-ef)
+
+**原因。** 原来的分界是「实现可以改、而外部看到的行为不变，就不写」。照这一条，接口上的方法名和数据模型的字段都不该写。没有它们，读的人看不懂各部分怎么接在一起；这半句是 agent 的推断。用户 2026-12-27 先说：「spec 不应该写太多代码细节，但是可以写一些 design 相关的 data model 这样的东西…或者是一些 keyword 是可以写的」。同一天又说：「spec 代码细节保留到设计能看懂, interface ,datamodel schema , method name error code api contract 这个阶段就可以了」。这两句出自会话 3dad7f41。
+
+**证据。** 调查记录 `raw/research/2026-12-27-decisions/design-detail-level.md`：改之前有哪些地方说了 design 写什么，逐处列出；已有的 spec 里比这一层写得更深的地方有多少，也数过。
+
+**规则。** 现行写法见 document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么)。定下的是六条：
+
+- design 写到不读代码也能看懂这个设计为止。
+- 可以写六样：接口、数据模型和 schema、接口上的方法名、错误码、API 约定、脚本或 skill 读取的关键字。
+- 不写：私有方法、类的层级结构、算法的正文、整段的代码、框架内部的细节。
+- design 里写了的名字是设计的一部分：它改了，design 跟着改。别的名字改了，不用改 spec。
+- 这条规则管 design 和 PRD。impl-plan 可以点名要改的文件和函数，test-plan 写测试函数名；这两种也不贴整段代码。
+- 已有机器可读的定义文件时，design 仍然写到这一层，链到那份文件，不整份抄。
+
+**改了哪几句。** DSGN-H 的判断方法，从「实现可以改而外部行为不变就不写」改成「去掉以后还看得懂设计就不写」。[ARD-CZ](#ard-cz) 的「只重构、改名、内部优化，行为不变的，不用改 spec」加一个例外：design 里写了的名字改了，design 跟着改。[ARD-H](#ard-h) 的 L1 加上数据模型。[ARD-A](#ard-a) 的分工不变：已有机器可读的定义文件时，每个字段的完整定义仍然以它为准。[ARD-CI](#ard-ci) 的三份审查参考照旧；其中 `SPEC-SCOPE.md` 里「design 不写什么」的清单搬到了 `SPEC-STANDARD.md` 的第 2 章，因为 spec-write 不必读审查参考。
+
+**代价。** design 里写了方法名和字段，改名时要多改一处。
+
+**放弃的方案。** 保持原来的分界：design 讲不清各部分怎么接。写到私有方法：代码一重构，design 就过期。已有定义文件时 design 只放链接（`AUTHORITY-BY-CONCERN.md` 原来的写法）：读的人要打开另一份文件才看得懂设计。
+
+**谁定的。** 用户 2026-12-27 定的：写到「设计能看懂」这一层；可以写 interface、data model 和 schema、method name、error code、API contract，还有 keyword。
+
+agent 定的，用户还没看过：
+
+- 「方法名」只指接口上的方法，也就是别的部分会调用的那些，连同参数和返回什么。私有方法仍然不写。
+- 不写的清单，和判断方法的措辞。
+- design 里写了的名字改了，要在同一个 PR 里改 design。
+- 范围是 design 和 PRD；impl-plan 和 test-plan 可以点名文件、函数和测试函数，不贴整段代码。
+- 已有机器可读的定义文件时，照样写到这一层，链过去，不整份抄。这一条最没有把握，用户还没有确认。
+- 这条规则不定为 MUST，由 spec-review 判断，和改之前一样。
+- 已有的 spec 这次不为这条规则删改。调查记录第 8 节列出的比这一层更深的地方，这次不动。
+- skill 一侧写在 `SPEC-STANDARD.md` 第 2 章，别的 skill 文件引用它。
+
 <a id="ard-ef"></a>
 
 ### ARD-EF — 一句话只写一处，别处引用
@@ -184,7 +254,15 @@ last_verified: 2026-12-27
 
 **谁定的。** 用户 2026-12-27 定的（会话 3dad7f41）：用引用，spec 和 skill 都改；有编号的写编号，没编号的给 `REF` 加三个字母；带能点的链接；写法混着用，正文可以留一句；用相对路径；skill 不引用 spec，以后不会在一处的文件之间不引用，各写一遍。
 
-agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` 检查；`REF` 的三个字母用大写，在整个 `docs/features/` 里唯一，引用时不带 feature；出处用单独一行的锚点，不显示编号；链接带上锚点；编号代替规则时才必须带链接；引用要写在用到它的那篇文档里（按实验的 M2），只管本 feature 或本篇特有的规则，没引用的报 3 级；旁边那句话不写数值、条件、例外和清单（实验里 E 的那一句带着规则的内容，按这一条会被报成重复）；`docs/features/` 里的文档都算会放在一起；「skill 不引用 spec」只指拿引用代替规则，`Spec:` 这类给维护者看的一行和括号里的 spec 编号不算，照旧；skill 文件夹内用相对链接引用，跨文件夹的写法不变，IMPL-BJ 不改跨 skill 文件夹的重复。
+agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` 检查；`REF` 的三个字母用大写，在整个 `docs/features/` 里唯一，引用时不带 feature；出处用单独一行的锚点，不显示编号；链接带上锚点；编号代替规则时才必须带链接；引用要写在用到它的那篇文档里（按实验的 M2），只管本 feature 或本篇特有的规则，没引用的报 3 级；`docs/features/` 里的文档都算会放在一起；「skill 不引用 spec」只指拿引用代替规则，`Spec:` 这类给维护者看的一行和括号里的 spec 编号不算，照旧；skill 文件夹内用相对链接引用，跨文件夹的写法不变，IMPL-BJ 不改跨 skill 文件夹的重复。
+
+**后来的修改。** 上面这一段原来还有一项，是 agent 定的：「旁边那句话不写数值、条件、例外和清单（实验里 E 的那一句带着规则的内容，按这一条会被报成重复）」。agent 2026-12-27 问：「引用旁边的概括句能不能带一个数值？规则原文说数值只在出处，迁移时我放宽了。」用户 2026-12-27 答：「可以  准确率>效率  按照这个原则」。这一项因此从上面一段拿掉，改为：引用旁边那句话可以带出处的一个值，原则是准确比省字重要。
+
+这次 agent 定的，用户没有逐条看过：原则写成「准确比省字重要」，只写在「引用」这一条，是它的理由，不扩到「精简」；「一个值」按每处引用算，是一个数连同单位、一个日期、一个名字或一个门槛，写得和出处一样；让句子成立的白话条件可以一起写；第二个值、例外和清单只写在出处，少了它们会让人读错时只引用；`refs` 检查不改；迁移时留了一个值的句子是对的，不改；记成这一行，不新开 ARD。起因是 IMPL-BJ 的试点：「超过三个月」这类值被换成了「过了期限」，后来又改了回来（提交 `6ffb705c` 的说明，`raw/review/2026-12-27-repeats-pilot.md`）。现行写法见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「引用」。
+
+**后来的修改。** 2026-12-27：skill 这一侧的规则现在写在 `CONVENTIONS.md` 的 Citing 一节，所有 skill 共用的规则也只写在 `CONVENTIONS.md` 里，skill 引用它；`CONVENTIONS.md` 和 skill 一起部署。用户 2026-12-27 定的，见 skill-factory 的 [ARD-R](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-r)。「skill 不引用 spec」和文件夹内用相对链接这两条没有变。
+
+**Dependency review:** ARD-DY 2026-12-27 keep: ARD-EH 只给不能省的内容加了一项，做完的条目和它的标记；本条用到的「一个事实只写一次」没有变（agent 判的）
 
 <a id="ard-ee"></a>
 
@@ -197,6 +275,8 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 **规则。** 每个 skill 的 design，`## Flow` 都画全。精简只管文字。
 
 **改了哪几句。** ARD-DY 的「分支复杂才画图」作废，其余不变；ARD-EB 只保住已有的流程图，现在新写的也要画全。
+
+**Dependency review:** ARD-DY 2026-12-27 keep: ARD-EH 只给不能省的内容加了一项，流程图都画全这一条不受影响（agent 判的）
 
 <a id="ard-ed"></a>
 
@@ -254,6 +334,8 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 
 **Dependency review:** ARD-DY 2026-12-27 keep: ARD-EF 只把「放链接」改成「引用它」，加了 spec 和 skill 各写一遍的例外，不分新旧这一条不受影响（agent 判的）
 
+**Dependency review:** ARD-DY 2026-12-27 keep: ARD-EH 加的这一项同样不分新旧，本条不受影响（agent 判的）
+
 <a id="ard-ea"></a>
 
 ### ARD-EA — 关键字中英文都算对
@@ -296,6 +378,8 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 
 **Dependency review:** ARD-DY 2026-12-27 keep: 每篇各解释一次的名字仍然是允许的重复，ARD-EF 的规则里照样列着（agent 判的）
 
+**Dependency review:** ARD-DY 2026-12-27 keep: ARD-EH 只给不能省的内容加了一项，每篇各解释一次的名字照旧是允许的重复（agent 判的）
+
 <a id="ard-dy"></a>
 
 ### ARD-DY — 新写的 spec 要精简
@@ -317,7 +401,7 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 
 **放弃的方案。** 设字数上限：会逼着人删掉该写的内容。
 
-**后来的修改。** 「新写的」这个范围已由 [ARD-EB](#ard-eb) 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 [ARD-EE](#ard-ee) 撤回，skill-factory 的 ARD-J 恢复原样；上表的定稿字数是没画流程图时量的。「别处放链接」已由 [ARD-EF](#ard-ef) 改成「别处引用它」，并加了一个例外：spec 和 skill 都要用的规则两边各写一遍。
+**后来的修改。** 「新写的」这个范围已由 [ARD-EB](#ard-eb) 去掉：事实只写一次、没用的句子不写、空的可省章节不写，这三条管所有文字。必需章节减到 5 个不变。流程图那一条已由 [ARD-EE](#ard-ee) 撤回，skill-factory 的 ARD-J 恢复原样；上表的定稿字数是没画流程图时量的。「别处放链接」已由 [ARD-EF](#ard-ef) 改成「别处引用它」，并加了一个例外：spec 和 skill 都要用的规则两边各写一遍。2026-12-27：不能省的内容加一项，做完的条目和它的标记；一个条目不因为做完了就被删掉（[ARD-EH](#ard-eh)）。
 
 <a id="ard-dx"></a>
 
@@ -623,6 +707,8 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 
 **出处。** 用户 2026-12-13 在会话 7e0f5b0a 里要求；tracker cicidi/agent-job-tracker #16。
 
+**后来的修改。** 2026-12-27：「只重构、改名、内部优化，行为不变的，不用改 spec」加一个例外：design 里写了的名字改了，design 跟着改，见 [ARD-EG](#ard-eg)。
+
 <a id="ard-cy"></a>
 
 ### ARD-CY — 任务有状态，测试有结果
@@ -891,6 +977,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 它们支撑审查里的具体检查，不是写作标准，spec-write 不必读。
 
 **放弃的方案。** 并进 SPEC-STANDARD.md：标准文件变长，写作时又用不到。
+
+**后来的修改。** 2026-12-27：`SPEC-SCOPE.md` 里「design 不写什么」的清单搬到了 `SPEC-STANDARD.md` 的第 2 章，`SPEC-SCOPE.md` 改成引用它；三份审查参考照旧，见 [ARD-EG](#ard-eg)。
 
 <a id="ard-ch"></a>
 
@@ -1512,6 +1600,8 @@ L1 是决定性内容：行为、接口约定、不变量、约束、错误处�
 
 「不在范围内」「前提假设」「兼容性约束」「未决问题」归在 L1 而不是 L2，因为丢掉其中任何一项，实现会和丢掉一条需求一样出错。如果一个事实的权威出处在别的文档，这里只能放链接（L4），不能复述一遍。
 
+**后来的修改。** 2026-12-27：L1 加上数据模型，见 [ARD-EG](#ard-eg)。2026-12-27：删减顺序加一个例外，做完的条目和它的标记不删，见 [ARD-EH](#ard-eh)。
+
 <a id="ard-g"></a>
 
 ### ARD-G — 分篇的命名
@@ -1662,3 +1752,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 4.0.0 | 2026-12-27 | 新增 ARD-EE：流程图都画全；改了 ARD-DY、ARD-EB 各一句 |
 | 4.0.1 | 2026-12-27 | ARD-DZ、ARD-EB：ARD-DY 改过，复核后保留 |
 | 4.1.0 | 2026-12-27 | 新增 ARD-EF（一句话只写一处，别处引用）和它的实验记录；改了 ARD-DY、ARD-AC 各一句。用户说这次是大规模改动，按例外做（ARD-ED） |
+| 4.2.0 | 2026-12-27 | ARD-EF 加「后来的修改」：引用旁边那句话可以带出处的一个值，原则是准确比省字重要（用户 2026-12-27）；「用户还没看过」的一段去掉这一项 |
+| 4.3.0 | 2026-12-27 | 新增 ARD-EG：design 的代码细节写到不读代码也能看懂设计为止；ARD-CZ、ARD-H、ARD-CI 各加一行「后来的修改」 |
+| 4.4.0 | 2026-12-27 | 新增 ARD-EH：做完的事留在正文，带状态标记（用户 2026-12-27）；ARD-DY、ARD-H 各加一句「后来的修改」；ARD-DZ、ARD-EB、ARD-EE、ARD-EF 复核后保留（agent 判的） |
+| 4.5.0 | 2026-12-27 | ARD-EF 加「后来的修改」：skill 这一侧的规则写在 `CONVENTIONS.md` 的 Citing 一节，它和 skill 一起部署（skill-factory/ARD-R，用户 2026-12-27） |

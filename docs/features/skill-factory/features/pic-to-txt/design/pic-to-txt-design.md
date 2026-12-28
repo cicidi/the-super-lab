@@ -316,12 +316,12 @@ HEIC（苹果手机照片格式）要另装一个读它的工具，哪几个可�
 
 | ID | 问题 | 目前答案 | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | 要不要支持 HEIC 照片（PRD-A）？ | 支持，`ocr.py` 用 pillow-heif 直接读，没有它才先转成 JPEG（ARD-F） | cicidi | no |
-| QUES-B | 触发词要不要加上"导成文档""转文字稿"等说法（PRD-F）？ | 已加照片转文字、pic 2 txt、把图片导成文档等（ARD-G） | cicidi | no |
-| QUES-C | auto 语言检测以哪个为准（PRD-C）？ | 以 `ocr.py` 为准：看名字里的汉字（ARD-H） | cicidi | no |
+| QUES-A | 要不要支持 HEIC 照片（PRD-A）？ | 已定：支持，`ocr.py` 用 pillow-heif 直接读，没有它才先转成 JPEG（ARD-F） | cicidi | no |
+| QUES-B | 触发词要不要加上"导成文档""转文字稿"等说法（PRD-F）？ | 已定：已加照片转文字、pic 2 txt、把图片导成文档等（ARD-G） | cicidi | no |
+| QUES-C | auto 语言检测以哪个为准（PRD-C）？ | 已定：以 `ocr.py` 为准：看名字里的汉字（ARD-H） | cicidi | no |
 | QUES-D | 要不要把 Unlimited-OCR 加为可选引擎（PRD-C）？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加。照 agent 2026-07-22 的建议维持现状，两个引擎够用；以后有需要再开 | cicidi | no |
 | QUES-E | 要不要支持 Excel 等输出，或把一个文件夹拆成多份文档（PRD-A）？ | 当前只出一份 md 或 txt。留着：这是新功能，拆分的规则也只有用户知道。 | cicidi | no |
-| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已改。现在从 `${CLAUDE_PLUGIN_ROOT}` 写起（commit `8bdc564`）；复制安装时用 skill 被复制到的文件夹 | cicidi | no |
+| QUES-F | youtube-research-pipeline 里 `ocr.py` 的旧路径要不要改（PRD-E）？ | 已定：已改。现在从 `${CLAUDE_PLUGIN_ROOT}` 写起（commit `8bdc564`）；复制安装时用 skill 被复制到的文件夹 | cicidi | no |
 | QUES-G | 2026-07-18 用户选引擎的原始答案是什么（PRD-C、PRD-D）？ | 只有 agent 的复述，答案没有存档。留着：这是只有用户记得的事实，不影响现在的做法。 | cicidi | no |
 | QUES-H | 不是 HEIC 的图片，什么时候用 `ocr.py`，什么时候用第 2 步的内联代码？`SKILL.md` 第 110 到 112 行说 `ocr.py` "handles the OCR heavy lifting"；第 159 到 160 行只说 HEIC 要用 `ocr.py`；第 162 到 189 行给的是两段内联代码 | 已定（agent 按用户 2026-12-25「别再问我了」定）：所有图片都用 `ocr.py`，`SKILL.md` 第 2 步的两段内联代码删掉；内联的 PaddleOCR 代码用的是旧接口，在 3.x 上跑不通 | cicidi | no |
 
@@ -348,3 +348,4 @@ HEIC（苹果手机照片格式）要另装一个读它的工具，哪几个可�
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.2.4 | 2026-12-27 | DSGN-H 里个人包怎么装改成引用 skill-factory 的 DSGN-AA；Drawbacks 里读 HEIC 的工具引用 DSGN-E；DSGN-D 里 auto 的规则注明 DSGN-E（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 订正 Drawbacks：说法和出处、现在的实现对齐 |
+| 0.3.1 | 2026-12-27 | Open Questions：QUES-A、QUES-B、QUES-C、QUES-F 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |

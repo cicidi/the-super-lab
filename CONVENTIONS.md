@@ -79,8 +79,13 @@ spec; only a skill with no spec at all gets a new one.
   every branch of the skill (SDD ARD-EE). A branch the skill leaves open is drawn as
   「没有写」, never guessed. Flowchart code does not count towards the
   design's 1000-line cap (SDD ARD-DH), and the section may hold figures only
-  (SDD ARD-DI). For the form, copy the `Flow` section of
-  `docs/features/skill-factory/features/skill-builder/design/skill-builder-design.md`.
+  (SDD ARD-DI). The form: the section opens with one sentence that says which
+  `SKILL.md` the charts were drawn from, and a legend. Then comes one `###`
+  subsection for each entry or mode of the skill, each with one Mermaid
+  `flowchart TD` block. A rounded node is a start or an end, a box is a step, a
+  diamond is a decision, a slanted box is a question to the user, and a
+  double-bordered box is another skill, a script or a command-line tool. Step
+  numbers are those of `SKILL.md`.
 - **Spec line.** `SKILL.md` names its spec in one line of its own, after the
   overview and before the first `##` heading. A skill in `skills/` ships with
   `docs/`, so it writes the path from the plugin root (Source Repo vs Deployed
@@ -135,9 +140,42 @@ Claude Code copies each plugin into its cache on its own, so:
 - Plugin skills are called with the plugin name as a prefix (`/the-super-lab:spec-write`,
   `/mattpocock-skills:wayfinder`). Skills still name each other by the bare name, which
   Claude Code resolves and which also works in a copied install. Source files never carry the prefix.
+- This file is at the root of the `the-super-lab` plugin and in no other, so it is
+  deployed with the skills in `skills/` only. How a skill names it: Citing.
 
 Never create or edit skills directly in deployed copies — changes will be
 lost on next install/sync.
+
+## Citing
+
+A rule is written once, at its home. Every other place cites it. This section is
+the home of that rule for skills (skill-factory ARD-R).
+
+- **Inside one skill's folder:** write the rule in one file. The other files of
+  the folder cite it by a relative markdown link to that file or to its heading,
+  for example `[the report format](REPORT.md#format)`. `tools/check_skills.py`
+  checks that the file and the heading exist.
+- **A rule in another skill's folder of the same plugin** is cited by that
+  file's path from the plugin root, never by `../` (Source Repo vs Deployed
+  Copies).
+- **A rule for every skill** is written once, in this file. A skill in `skills/`
+  cites it as `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md` and the name of the section,
+  for example "`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Citing", and does not
+  write the rule out again. `skill-builder` works in a checkout, so it reads the
+  checkout's copy and names it `CONVENTIONS.md`.
+- **A skill in `import-skills/` or `personal-skills/`** cannot name this file:
+  its plugin does not carry it, and a path never crosses into another plugin
+  (Source Repo vs Deployed Copies). It writes out what it needs from here.
+- **Never cite the spec in place of a rule the skill needs.** The spec (`docs/`)
+  and the skills will not stay in one place, and when the cited file is gone the
+  whole rule is gone. What a skill needs from the spec it writes out itself; that
+  is not a repeat. The `Spec:` line, and a spec id in brackets after a rule that
+  is written out in full, are not citations in this sense.
+- **One short sentence may stay** beside a citation and say what the rule is
+  about. It may carry one value of the home, written exactly as the home writes
+  it. A second value, an exception or a list stands only at the home.
+- Before writing a citation, ask whether the two files will stay together. If
+  they will not, write the text out.
 
 ## Prohibited
 

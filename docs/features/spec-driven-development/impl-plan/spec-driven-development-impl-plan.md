@@ -660,7 +660,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Depends on:** IMPL-BD、IMPL-Y
 
-**Blocks:** IMPL-BH、IMPL-BI
+**Blocks:** IMPL-BH、IMPL-BI、IMPL-BL
 
 **Verify:** TST-BJ 和 TST-BK 通过；TST-H 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（IMPL-R 的步骤）。
 
@@ -684,7 +684,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Depends on:** IMPL-BG
 
-**Blocks:** IMPL-BJ
+**Blocks:** IMPL-BJ、IMPL-BK
 
 **Verify:** TST-BL 通过；TST-BJ 重跑，仍然找到，改法是引用。
 
@@ -700,6 +700,30 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Verify:** 清单的每一行都改了，或者标明是允许的重复；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现；每个 PR 的说明里写着：对照这个 PR 的改动，没有一条规则只剩编号而出处里找不到；TST-X 的 MUST 句数减少的那几篇，在 ARD-EF 的附录里点名。
 
+## IMPL-BK — design 的代码细节写到哪一层
+
+**Status:** in progress
+
+**目标：** 按 [ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)：document-standard 的 DSGN-H 写上新的分界；skill 一侧写在 `SPEC-STANDARD.md` 的第 2 章，`SPEC-SCOPE.md`、`CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md`，和 spec-write、spec-review、spec-organize、spec-ingest、implement 的正文跟着改，能引用的引用第 2 章；skill 契约和各 skill 的 design 里照这些文件画的流程图跟着改。已有文档里比这一层更深的细节，这个任务不删也不改写。
+
+**Depends on:** IMPL-BI
+
+**Blocks:** none
+
+**Verify:** TST-BM 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现。
+
+## IMPL-BL — 做完的留在正文，带状态标记
+
+**Status:** in progress
+
+**目标：** 按 [ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)：document-standard 的 DSGN-E 写上「做完的留在正文」；skill 一侧写在 `SPEC-STANDARD.md` 的「Finished items stay」一节，`CONTENT-PRIORITY.md` 引用它，spec-write 和 spec-review 的正文各写一句；MUST 清单加这一条；skill-factory 里回答已经给出、却不以「已定」开头的 12 行问题补上标记。任务和用例里面的记录不删；以前删掉的行不补回来。
+
+**Depends on:** IMPL-BG
+
+**Blocks:** none
+
+**Verify:** TST-BN 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
@@ -707,8 +731,8 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
 2. IMPL-BD、IMPL-BF（都等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
 3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）
-4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）、IMPL-BI（等 IMPL-BG）
-5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）；IMPL-BJ（等 IMPL-BI）
+4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）、IMPL-BI（等 IMPL-BG）、IMPL-BL（等 IMPL-BG）
+5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）；IMPL-BJ、IMPL-BK（都等 IMPL-BI）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
 7. IMPL-I
 
@@ -798,3 +822,5 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 | 0.6.0 | 2026-12-27 | 新增 IMPL-BH（ARD-EE） |
 | 0.7.0 | 2026-12-27 | 新增 IMPL-BI（引用的规则和检查）、IMPL-BJ（已有的重复改成引用）（ARD-EF） |
 | 0.7.1 | 2026-12-27 | Global Constraints 的「评测」和 IMPL-F、J、Q、U、X、AB、AN、AP 里抄的规则去掉，改成引用 ARD-CJ、ARD-CK、ARD-CV、PRD-O、TST-V、document-standard 的 DSGN-N-I 和 pipeline design 的 PIPE-H-H；任务里「按」「见」「实现」后面代替规则的编号带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.8.0 | 2026-12-27 | 新增 IMPL-BK：design 的代码细节写到哪一层（ARD-EG）；IMPL-BI 的 Blocks 加上它 |
+| 0.9.0 | 2026-12-27 | 新增 IMPL-BL：做完的留在正文，带状态标记（ARD-EH）；IMPL-BG 的 Blocks 加上它 |
