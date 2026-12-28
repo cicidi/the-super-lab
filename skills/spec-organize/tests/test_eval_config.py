@@ -33,5 +33,5 @@ def test_gold_case_and_repeats():
 def test_baseline_grill_and_target():
     data = config()
     assert data["grill"]["skills"] == []
-    assert data["target"]["repo"], "target.repo required (SDD_EVAL_REPO overrides)"
+    assert data["target"]["repo"], "target.repo required"
     assert data["target"]["feature"]

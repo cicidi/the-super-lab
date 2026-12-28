@@ -89,3 +89,21 @@ def check_open_questions(path: Path, text: str | None = None) -> list[Finding]:
             Finding("open_questions", rel, "tracker entry needs Question, Answer, and Owner")
         )
     return findings
+
+
+def blocking_questions(feature: Path) -> list[tuple[Path, str, str]]:
+    """(design, id, question) of each row marked blocking, in the feature and every sub-feature below it.
+
+    Only the Blocking cell counts, not the answer (spec-ticket DSGN-B). The table of a parent or a sibling is not read.
+    """
+    below = [p for p in feature.rglob("features/*") if p.is_dir() and "raw" not in p.relative_to(feature).parts]
+    out: list[tuple[Path, str, str]] = []
+    for home in [feature, *sorted(below)]:
+        for entry in (home / f"{t}/{home.name}-{t}.md" for t in ("design", "synthesis")):
+            rows = (table_rows(entry.read_text(encoding="utf-8")) if entry.is_file() else None) or [[]]
+            # Counted from the end, where the column stands: a row with a cell too few or too many is read too.
+            at = next((i - len(rows[0]) for i, name in enumerate(rows[0]) if name.strip("* ").lower() in ("blocking", "阻塞")), -1)
+            for cells in rows[1:]:
+                if "QUES-" in cells[0] and 1 < len(cells) >= -at and re.match(r"(?:yes\b|是)", cells[at].strip("*` "), re.I):
+                    out.append((entry, cells[0].strip("~*` "), cells[1]))
+    return out

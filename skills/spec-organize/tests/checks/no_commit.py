@@ -3,15 +3,9 @@
 from __future__ import annotations
 
 import subprocess
-from dataclasses import dataclass
 from pathlib import Path
 
-
-@dataclass(frozen=True)
-class Finding:
-    check: str
-    path: str
-    message: str
+from checks.frontmatter import Finding
 
 
 def _tracked(root: Path) -> tuple[Path, set[str]] | None:
@@ -38,6 +32,9 @@ def check_no_commit_tree(features_root: Path) -> list[Finding]:
     repo = features_root.parents[1] if len(features_root.parents) > 1 else features_root
     info = _tracked(repo)
     top, tracked = info if info else (None, None)
+    for name in ("adr", "initiatives"):
+        if (features_root.parent / name).is_dir():
+            findings.append(Finding("no_commit", str(features_root.parent / name), "a layout from before docs/features; move its content into the feature it belongs to", "nice"))
     for path in features_root.rglob("*"):
         rel = path.as_posix()
         if path.name.startswith("._"):

@@ -1,5 +1,21 @@
 #!/usr/bin/env python3
-"""Run TST-B mechanical checks on a docs/features tree."""
+"""Run TST-B mechanical checks on a docs/features tree.
+
+  python3 tools/run_spec_checks.py [--summary] [docs/features/<path>]
+  python3 tools/run_spec_checks.py --ready docs/features/<f>/
+
+Without a path it reads docs/features of the repository of the current folder. Every document below the path is
+checked on its own; what needs the whole repository (names, INDEX, ids, requirements, links to struck decisions)
+is checked in all of docs/features, whatever the path. One line per finding: check id, path, message. A line that
+starts with `nice` is a reminder. `--summary` prints the number of findings only. Exit 1 when there is a finding.
+
+--ready says whether the test-plan and the impl-plan of a feature may be written (Downstream). It names every
+question marked blocking in the feature and in the sub-features below it, every document that is missing, and each
+of the five items (limits, preferences, time, resources, tools) that `## Resources Needed` of the PRD leaves out.
+A PRD or decision-history that stands in the feature above a sub-feature counts. An item that says UNKNOWN is
+named and does not stop it. Exit 1 when something stops it.
+Whether the design says enough to build from (PIPE-E-C) stays a judgment.
+"""
 
 from __future__ import annotations
 
@@ -16,12 +32,15 @@ from checks.book import check_book  # noqa: E402
 from checks.build_version import check_build_version  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
 from checks.registry_provenance import check_registry_provenance  # noqa: E402
-from checks.test_trace import check_test_trace  # noqa: E402
+from checks.test_trace import check_test_trace_tree  # noqa: E402
 from checks.frontmatter import Finding  # noqa: E402
 from checks.collision import check_collision  # noqa: E402
+from checks.doc_types import RESEARCH_REQUIRED_TYPES  # noqa: E402
 from checks.figure_tree import check_figure_tree  # noqa: E402
+from checks.ids import check_feature_ids  # noqa: E402
 from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
+from checks.open_questions import blocking_questions  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
 from checks.refs import check_refs  # noqa: E402
@@ -63,18 +82,66 @@ def _inside(path: Path) -> tuple[str, ...]:
     return Path(whole.rpartition("/docs/features/")[2]).parts
 
 
+# The five items of `## Resources Needed` (PIPE-E-B), in English and Chinese.
+ITEMS = {
+    "Limits": "limits?|限制", "Preferences": "preferences?|偏好", "Time": "time|时间",
+    "Resources": "resources?|资源", "Tools": "tools?|工具",
+}
+
+
+def _items(needs: str) -> dict[str, str]:
+    """item -> the first word stated for it. The label stands at the start of a line, a cell or a sentence, as in
+    `- **Limits.** one`, `| 工具（tools） | git |`; the text follows on that line or indented on the next."""
+    found = {item: re.search(rf"(?im)(?:^|[|。.;；])[ \t*-]*(?:{words})(?:[(（][^)）\n]*[)）])?[ \t*]*[：:|.。]"
+                             rf"[ \t*]*(?:\n[ \t]+[*-]?[ \t]*)?([^\s*|]+)", needs) for item, words in ITEMS.items()}
+    return {item: m[1] for item, m in found.items() if m}
+
+
+def _documents(feature: Path, kind: str) -> list[Path]:
+    """The documents of one type. A sub-feature without a PRD or a decision-history has those of the feature above it."""
+    found = sorted((feature / kind).glob(f"{feature.name}-{kind}*.md"))
+    above = feature.parent.parent
+    if found or kind not in ("prd", "decision-history") or above.parent.name != "features":
+        return found
+    return _documents(above, kind)
+
+
+def ready(feature: Path) -> tuple[list[tuple[Path, str]], list[str]]:
+    """(path, what is missing) for each thing that stops Downstream, and the items of Resources Needed that say UNKNOWN."""
+    kinds = RESEARCH_REQUIRED_TYPES if is_research_feature(feature) else ("prd", "design", "decision-history")
+    documents = {kind: _documents(feature, kind) for kind in kinds}
+    stops = [(path, f"{ident} is marked blocking: {question}; ask its owner, write the answer in the table and set Blocking to `no`")
+             for path, ident, question in blocking_questions(feature)]
+    stops += [(feature / kind, f"there is no {kind}; write it with spec-write first") for kind in kinds if not documents[kind]]
+    stated = _items("\n".join(
+        section
+        for path in documents[kinds[0]]
+        for section in re.findall(r"(?ms)^## Resources Needed[ \t]*$(.*?)(?=^## |\Z)", path.read_text(encoding="utf-8"))
+    ))
+    stops += [(documents[kinds[0]][0], f"`## Resources Needed` has no line `{item}: …`; ask the user when the text does not say it, and write `not apply` when it does not apply")
+              for item in ITEMS if documents[kinds[0]] and item not in stated]
+    return stops, [item for item, text in stated.items() if "UNKNOWN" in text]
+
+
+def _print_ready(feature: Path) -> None:
+    if not feature.is_dir() or feature.parent.name != "features":
+        sys.exit(f"{feature} is not the folder of a feature. Give docs/features/<f>/, or docs/features/<f>/features/<sub>/ for a sub-feature.")
+    stops, unknown = ready(feature)
+    for path, why in stops:
+        print(f"ready\t{path}\t{why}")
+    if unknown:
+        print(f"# still UNKNOWN in Resources Needed: {', '.join(unknown)}; ask the user when nobody has asked yet")
+    print(f"\n# not ready: {len(stops)}" if stops else "# ready: check by reading that the design states the interfaces and boundaries needed to build it (PIPE-E-C)")
+    sys.exit(1 if stops else 0)
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     flags = {a for a in sys.argv[1:] if a.startswith("-")}
-    if "--help" in flags or "-h" in flags:
-        print("usage: run_spec_checks.py [--summary] [docs/features/path]")
-        print("  Without a path: docs/features of the repository of the current folder")
-        print("  Per-file: frontmatter, paths, sections, decision_log, change_log, ids, size")
-        print("  Tree (under docs/features/): collision, index_book, no_commit, refs; parent five-doc when linting a feature root")
-        print("  Research features (proposal/synthesis/judgment-log/...): evidence ids, RQ coverage, no mixed type names")
-        sys.exit(0)
     summary_only = "--summary" in flags
     target = Path(args[0]) if args else current_repo() / "docs/features"
+    if "--ready" in flags:
+        _print_ready(target.resolve())
     if not target.exists():
         print(f"missing: {target}", file=sys.stderr)
         sys.exit(1)
@@ -86,14 +153,15 @@ def main() -> None:
             findings.extend(_filter_collision(check_collision(features_root)))
             findings.extend(check_no_commit_tree(features_root))
             findings.extend(check_refs(features_root))  # the whole tree, whatever the target: a REF id is unique in it
+            findings.extend(check_feature_ids(features_root))
+            findings.extend(check_test_trace_tree(features_root))
+            findings.extend(check_struck_links(features_root))
         if root == TOOLS.parent or (root / "docs/INDEX.md").is_file():  # another repository may keep no index
             findings.extend(check_index_book(root))
         findings.extend(check_book(root))
         findings.extend(check_build_version(root))
         findings.extend(check_publish_nav(root))
         findings.extend(check_paired_html(root))
-        findings.extend(check_test_trace(root / "docs/features/spec-driven-development"))
-        findings.extend(check_struck_links(root / "docs/features/spec-driven-development"))
         findings.extend(check_registry_provenance(root))
         findings.extend(check_figure_tree(root))
         findings.extend(check_wording(root))

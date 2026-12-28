@@ -1,0 +1,134 @@
+"""What the commands of sdd_tracker.py share: who holds an issue, what it waits for, and the main issue of a feature."""
+from __future__ import annotations
+
+import re
+import sys
+import time
+from pathlib import Path
+
+import ww_folder
+from sdd_tracker_docs import parent_body, web_base
+from sdd_tracker_store import checkout, run
+
+HOURS = 24  # a claim ends after that
+
+
+# ── what an issue is ────────────────────────────────────────────────────────
+
+
+def is_main(issue: dict) -> bool:
+    return "wayfinder:map" in issue["labels"] or bool(re.fullmatch(r"\[[^\]]+\] feature", issue["title"].strip()))
+
+
+def is_brief(issue: dict) -> bool:
+    return not is_main(issue) and any(label.startswith("wayfinder:") for label in issue["labels"])
+
+
+def named(issue: dict) -> str:
+    return f"{issue['ref']} {issue['title']}"
+
+
+def live_claims(issue: dict) -> list[str]:
+    """`<branch> @ <worktree> <time>` of each claim that still counts, the earliest first."""
+    live = []
+    for at, text in issue["comments"]:
+        if re.match(r"\s*(?:handed-off|done):", text):
+            live = []
+        elif gone := re.match(r"\s*released:\s*(.*)", text):
+            live = [c for c in live if not f"{c[1]} ".startswith(f"{gone[1].strip()} ")]
+        elif claim := re.match(r"\s*claimed-by:\s*(.*)", text):
+            live.append((at, claim[1].strip()))
+    return [text for at, text in live if time.time() - at < HOURS * 3600]
+
+
+def holds(issue: dict) -> str:
+    """The claim that keeps others off the issue, or ""."""
+    return next(iter(live_claims(issue)), "")
+
+
+def waits_for(issue: dict) -> str:
+    """Why its blockers hold it up, with the repair for one that will never be done."""
+    said = []
+    for ref, state in issue["waits"]:
+        if state in ("NOT_PLANNED", "DUPLICATE"):
+            number = issue["ref"].lstrip("#")
+            said.append(f"{ref}, which was closed as not planned: change what {issue['ref']} asks and drop the blocker (gh issue edit {number} "
+                        f"--remove-blocked-by {ref.lstrip('#')}; in a local file, its `Blocked by:` line), or rule it out of scope too")
+        else:
+            said.append(f"{ref}, which is open")
+    return "waits for " + "; ".join(said) if said else ""
+
+
+# ── the main issue ──────────────────────────────────────────────────────────
+
+
+def active_feature(root: Path) -> tuple[str, str]:
+    """The active feature in CLAUDE.local.md and its `Tracker issue:`; "" for what it does not say."""
+    path = root / "CLAUDE.local.md"
+    block = re.search(r"(?m)^## Active Feature: *(\S+)[^\n]*\n((?:(?!## ).*\n?)*)", path.read_text(encoding="utf-8")) if path.is_file() else None
+    line = re.search(r"(?m)^Tracker issue:\s*(\S+)", block[2]) if block else None
+    return block[1] if block else "", line[1] if line else ""
+
+
+def need_feature(tracker) -> None:
+    if not tracker.feature:
+        sys.exit("No feature is active in CLAUDE.local.md. Ask the user which one it is and add --feature <name>.")
+
+
+def _recorded(root: Path, feature: str) -> str:
+    """The main issue that the feature's record names: CLAUDE.local.md for the active feature, else walter-worker's own file."""
+    active, issue = active_feature(root)
+    file = ww_folder.folder() / f"features/{feature}.yaml"
+    if active == feature or not file.is_file():
+        return issue if active == feature else ""
+    found = re.search(r"""(?m)^tracker_issue:[ \t]*["']?([^\s"']+)""", file.read_text(encoding="utf-8"))
+    return found[1] if found else ""
+
+
+def main_issue(tracker, create: bool = False) -> dict | None:
+    """The one main issue of the feature (ARD-DC): the recorded one, its open map, else its parent ticket, else a closed one.
+
+    With `create` a parent ticket is opened when there is none, and the one found is recorded in the feature.
+    """
+    root = checkout()
+    if not tracker.repo:
+        name = "map" if tracker.is_map() else "_feature"
+        if name == "_feature" and not (tracker.dir / "issues/_feature.md").is_file():
+            if not create:
+                return None
+            tracker.create("feature", f"[{tracker.feature}] feature", parent_body(root, tracker.feature, ""))
+        return tracker.issue(name)
+    if recorded := _recorded(root, tracker.feature):
+        return tracker.issue(recorded)
+    found = [i for i in tracker.items() if is_main(i)]
+    opened = [i for i in found if i["open"]]
+    picked = [i for i in opened if "wayfinder:map" in i["labels"]] or opened
+    if len(picked) > 1:
+        sys.exit(f"The feature {tracker.feature} has more than one open main issue: {'; '.join(map(named, picked))}. "
+                 "Ask the user which one stays, and close the other.")
+    main = next(iter(picked or found[-1:]), None)
+    if create:
+        main = main or tracker.issue(tracker.create("feature", f"[{tracker.feature}] feature", parent_body(root, tracker.feature, web_base(root))))
+        record(tracker, main["id"])
+    return main
+
+
+def must_be_open(main: dict | None) -> None:
+    """Nothing new goes under a main issue that was closed, and no second one is made for the feature."""
+    if main and not main["open"]:
+        sys.exit(f"The main issue of the feature is closed: {named(main)}. Reopening it is the user's call; ask.")
+
+
+def record(tracker, number: str) -> None:
+    """Keep the main issue in the feature's record: a search for a label misses an issue made a moment ago."""
+    if not tracker.repo:
+        return  # the record takes a GitHub issue only
+    kept = run("ww", "feature", "edit", tracker.feature, "--tracker-issue", f"{tracker.repo}#{number}")
+    if kept.returncode:
+        print(f"The main issue #{number} is not recorded in the feature: {(kept.stderr or kept.stdout).strip()}")
+    elif active_feature(checkout())[0] in ("", tracker.feature):  # never switch the checkout to another feature
+        run("ww", "feature", "activate", tracker.feature, "-p", str(checkout()))
+
+
+def tracker_line(tracker, issue: dict) -> str:
+    return f"Tracker: {tracker.repo}#{issue['id']}" if tracker.repo else f"Tracker: local:{issue['url'].replace(str(Path.home()), '~', 1)}"

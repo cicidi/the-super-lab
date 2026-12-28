@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 from pathlib import Path
 
 from checks.doc_types import RESEARCH_TYPES, SOFTWARE_TYPES
@@ -218,6 +219,21 @@ def _prediction_findings(feature: Path) -> list[Finding]:
     return out
 
 
+def _overdue(feature: Path) -> list[Finding]:
+    """A reminder for each prediction past its due date that no verification document names (DSGN-G)."""
+    homes = [feature, feature.parent.parent] if feature.parent.name == "features" else [feature]
+    checked = "\n".join(p.read_text(encoding="utf-8") for home in homes for p in sorted((home / "verification").glob("*.md")))
+    out: list[Finding] = []
+    for path in sorted((feature / "judgment-log").glob(f"{feature.name}-judgment-log*.md")):
+        raw = path.read_text(encoding="utf-8")
+        live = set(_LOG_ROW.findall(raw))
+        for kj, body in _kj_entries(raw).items():
+            due = _DATE.match(_field(body, "到期日") or "")
+            if due and kj in live and due[0] < str(date.today()) and not re.search(rf"{kj}(?![A-Z])", checked):
+                out.append(Finding("research", str(path), f"prediction {kj} was due on {due[0]} and no VER-* names it; check it and write the result in verification", "nice"))
+    return out
+
+
 def _question_findings(feature: Path) -> list[Finding]:
     proposal = feature / f"proposal/{feature.name}-proposal.md"
     synthesis = feature / f"synthesis/{feature.name}-synthesis.md"
@@ -242,4 +258,4 @@ def check_research_feature(feature: Path) -> list[Finding]:
         for t in SOFTWARE_TYPES
         if t != "how-to" and (feature / t).is_dir()
     ]
-    return out + _evidence_findings(feature) + _question_findings(feature) + _prediction_findings(feature)
+    return out + _evidence_findings(feature) + _question_findings(feature) + _prediction_findings(feature) + _overdue(feature)

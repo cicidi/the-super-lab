@@ -37,8 +37,9 @@ from checks.collision import check_collision  # noqa: E402
 from checks.figure_tree import check_figure_tree  # noqa: E402
 from checks.publish_nav import check_publish_nav  # noqa: E402
 from checks.registry_provenance import check_registry_provenance  # noqa: E402
-from checks.test_trace import check_test_trace  # noqa: E402
+from checks.test_trace import check_test_trace_tree  # noqa: E402
 from checks.frontmatter import Finding  # noqa: E402
+from checks.ids import check_feature_ids  # noqa: E402
 from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
@@ -85,8 +86,9 @@ def collect(feature: Path) -> dict[str, list[Finding]]:
         findings += check_build_version(ROOT)
         findings += check_publish_nav(ROOT)
         findings += check_paired_html(ROOT)
-        findings += check_test_trace(feature)
-        findings += check_struck_links(feature)
+        findings += check_feature_ids(features_root)
+        findings += check_test_trace_tree(features_root)
+        findings += check_struck_links(features_root)
         findings += check_registry_provenance(ROOT)
         findings += check_figure_tree(ROOT)
         findings += check_wording(ROOT)

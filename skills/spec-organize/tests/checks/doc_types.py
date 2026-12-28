@@ -6,6 +6,8 @@ research-standard design says otherwise (its DSGN-C).
 
 from __future__ import annotations
 
+from pathlib import Path
+
 SOFTWARE_TYPES = ("prd", "design", "impl-plan", "test-plan", "decision-history", "how-to")
 
 # research type -> the software type whose rules it inherits
@@ -29,3 +31,12 @@ ALL_ID_PREFIXES = SOFTWARE_ID_PREFIXES + RESEARCH_ID_PREFIXES + ("HYP", "REF")
 # Research features need these three; monitoring-plan and verification only
 # when the study makes predictions (research-standard DSGN-I).
 RESEARCH_REQUIRED_TYPES = ("proposal", "synthesis", "judgment-log")
+
+
+def feature_dirs(features_root: Path) -> list[Path]:
+    """Every feature and sub-feature that holds a document type folder, raw notes left out."""
+    return sorted({
+        p.parent
+        for p in features_root.rglob("*")
+        if p.name in ALL_TYPES and p.is_dir() and p.parent != features_root and not {"raw", ".scratch"} & set(p.relative_to(features_root).parts)
+    })

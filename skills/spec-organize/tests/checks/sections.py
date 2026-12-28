@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
 from pathlib import Path
 
-from checks.frontmatter import _parse_frontmatter, without_fences
+from checks.frontmatter import Finding, _parse_frontmatter, without_fences
 
 REQUIRED: dict[str, tuple[str, ...]] = {
     "prd": (
@@ -67,13 +66,6 @@ REQUIRED: dict[str, tuple[str, ...]] = {
 ENTRY_ONLY = ("design", "synthesis")
 
 
-@dataclass(frozen=True)
-class Finding:
-    check: str
-    path: str
-    message: str
-
-
 RAW_H2 = re.compile(r"^##\s+(.+?)\s*$", re.M)
 _NUM = re.compile(r"^(?:\d+(?:\.\d+)*[.)]?\s+)(.+)$")
 _PART = re.compile(rf"^(.+)-({'|'.join(ENTRY_ONLY)})-.+\.md$")
@@ -118,4 +110,24 @@ def check_sections(path: Path, text: str | None = None) -> list[Finding]:
     for title in need:
         if title not in bare:
             findings.append(Finding("sections", rel, f"missing required section: ## {title}"))
+    return findings
+
+
+OWNERS = ("AI 查", "人决定", "AI 查完人决定")
+_OWNER = re.compile(rf"(?:{'|'.join(OWNERS)})(?![^\s，。；：（,;:(])")  # a remark may follow: `AI 查（问学校）`
+
+
+def check_ownership(path: Path, text: str | None = None) -> list[Finding]:
+    """The owner in a `子问题归属` table is one of three values (PRD-L, PIPE-L)."""
+    raw = text if text is not None else path.read_text(encoding="utf-8")
+    findings: list[Finding] = []
+    inside = False
+    for n, line in enumerate(without_fences(raw, blank=True).splitlines(), 1):
+        cells = [c.strip("`* ") for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if cells[:2] == ["子问题", "归属"]:
+            inside = True
+        elif not cells:
+            inside = False
+        elif inside and len(cells) > 1 and cells[1].strip("-:") and not _OWNER.match(cells[1]) and not cells[0].startswith("<"):  # `<…>` is a template row
+            findings.append(Finding("ownership", f"{path}:{n}", f"owner `{cells[1]}` is none of: {', '.join(OWNERS)}"))
     return findings

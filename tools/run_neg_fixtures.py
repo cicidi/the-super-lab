@@ -15,11 +15,13 @@ from checks.change_log import check_change_log  # noqa: E402
 from checks.collision import check_collision  # noqa: E402
 from checks.decision_log import check_decision_log  # noqa: E402
 from checks.frontmatter import check_frontmatter  # noqa: E402
-from checks.ids import check_ids  # noqa: E402
+from checks.ids import check_feature_ids, check_ids  # noqa: E402
 from checks.index_book import check_index_book  # noqa: E402
 from checks.no_commit import check_no_commit_tree  # noqa: E402
 from checks.paths import check_committed_path  # noqa: E402
-from checks.sections import check_sections  # noqa: E402
+from checks.sections import check_ownership, check_sections  # noqa: E402
+from checks.struck_links import check_strikethrough, check_struck_links  # noqa: E402
+from checks.test_trace import check_test_trace_tree  # noqa: E402
 from checks.parent_complete import check_parent_complete  # noqa: E402
 from checks.size import check_size  # noqa: E402
 from checks.paired_html import check_paired_html  # noqa: E402
@@ -32,7 +34,7 @@ from checks.impl_tasks import check_impl_tasks  # noqa: E402
 from checks.translation_banner import check_translation_banner  # noqa: E402
 from checks.section_refs import check_section_refs  # noqa: E402
 from checks.counts import check_counts  # noqa: E402
-from checks.resolved_refs import check_resolved_refs  # noqa: E402
+from checks.resolved_refs import check_answer_marks, check_resolved_refs  # noqa: E402
 from checks.diagram_steps import check_diagram_steps  # noqa: E402
 from checks.figures import check_figures  # noqa: E402
 from checks.figure_tree import check_figure_tree  # noqa: E402
@@ -81,6 +83,14 @@ CASES: list[tuple[str, str, object]] = [
     ("ref-two-homes", "refs", check_refs),
     ("ref-bare-id", "refs", check_refs),
     ("ref-link-into-skill", "refs", check_refs),
+    ("id-defined-twice", "ids", check_feature_ids),
+    ("id-defined-nowhere", "ids", check_feature_ids),
+    ("requirement-not-in-design", "test_trace", check_test_trace_tree),
+    ("struck-decision-link", "struck_ard_link", check_struck_links),
+    ("struck-body-text", "strikethrough", check_strikethrough),
+    ("unknown-owner", "ownership", check_ownership),
+    ("wrong-type-folder", "paths", check_committed_path),
+    ("answer-without-mark", "answer_mark", check_answer_marks),
 ]
 
 
@@ -101,7 +111,7 @@ def _run_case(name: str, check: str, fn) -> list:
                 if any(f.check == check for f in findings):
                     return []
         return [f"{name}: no {check} finding"]
-    if fn in (check_no_commit_tree, check_collision, check_refs):
+    if fn in (check_no_commit_tree, check_collision, check_refs, check_feature_ids, check_test_trace_tree, check_struck_links):
         root = base / "docs" / "features"
         if not root.is_dir():
             return [f"{name}: missing docs/features"]

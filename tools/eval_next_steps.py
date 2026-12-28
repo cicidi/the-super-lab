@@ -13,12 +13,11 @@ PREFLIGHT = ROOT / "tools/eval_preflight.py"
 STEPS = """
 Runbook: skills/spec-organize/tests/gold/v1/TST-C-RUNBOOK.md
 
-TST-C+ checklist (configure skills/spec-organize/tests/eval.yaml first):
-  1. Set judge.model and three gold.models for parallel iPhone runs.
-  2. Run spec-organize with requirement.md + context.md; grill.skills: [].
-  3. Write outputs under gold/v1/runs/<model>/ + interview.md (see runs/_template/).
-  4. TST-D: distill exemplar/ + extend annotations.yaml; bump gold.version if needed.
-  5. Score with must_registry (python) + judge (llm); report to tests/reports/.
+TST-C+ checklist (steps 1 and 2 call a model and cost money):
+  1. Write the iPhone spec three times: python3 tools/run_gold_eval.py --runs 3
+  2. Score the runs: python3 tools/score_run.py <the run folder that step 1 prints>
+  3. Look at them: python3 tools/render_eval_report.py --run-id <id>
+  4. TST-D: a person approves changes of exemplar/; extend annotations.yaml, bump gold.version if needed.
 Mechanical gate (always): ./tools/run_sdd_mechanical.sh
 """
 
@@ -28,7 +27,7 @@ def main() -> None:
     if proc.returncode != 0:
         sys.exit(proc.returncode)
     print(STEPS.strip())
-    print("ok: preflight passed; complete eval.yaml before TST-C")
+    print("ok: preflight passed; TST-C can start")
 
 
 if __name__ == "__main__":

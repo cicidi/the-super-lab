@@ -5,6 +5,8 @@ Decision Log row is struck (`| ~~ARD-X~~ |`), then report each markdown link
 `...#ard-x` that resolves to that decision-history from any OTHER file in the
 tree. Change Log table rows (in the final `## Change Log` section) are history
 and are ignored.
+
+Struck text itself stands only in a decision-history, a judgment-log and the evidence files beside it (ARD-BM, ARD-CO).
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ import os
 import re
 from pathlib import Path
 
+from checks.anchors import _prose
 from checks.frontmatter import Finding
 
 _STRUCK_ROW = re.compile(r"^\|\s*~~(ARD-[A-Z]+)~~\s*\|")
@@ -76,3 +79,15 @@ def check_struck_links(root: Path) -> list[Finding]:
                         )
                     )
     return findings
+
+
+def check_strikethrough(path: Path, text: str | None = None) -> list[Finding]:
+    if path.parent.name in ("decision-history", "judgment-log"):
+        return []
+    raw = text if text is not None else path.read_text(encoding="utf-8")
+    lines = _prose(raw, keep_lines=True).splitlines()
+    return [
+        Finding("strikethrough", f"{path}:{n}", "strikethrough outside decision-history: write the rule that holds now and link the ARD that changed it")
+        for n, line in enumerate(lines[: _change_log_start(lines)], 1)
+        if re.search(r"~~[^~\s][^~]*~~", line)
+    ]

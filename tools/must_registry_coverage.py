@@ -26,8 +26,8 @@ HELPER = {
     "registry_provenance": "tooling: registry items resolve to their source",
     "research": "research-standard design MUSTs (MON lines, KJ cites EV or UNKNOWN, EV ids, RQ answered, 确认 line, prediction lines, 来源级别, struck evidence); that design is not a registry source yet",
     "section_refs": "NICE: section references resolve",
-    "struck_links": "part of the ARD-BM edits rule (llm-scored): body links to struck ARDs",
-    "test_trace": "tooling: every parent PRD id appears in the test plan's Traceability table",
+    "struck_links": "part of the ARD-BM edits rule (llm-scored): body links to struck ARDs, strikethrough outside the decision-history",
+    "test_trace": "part of the IDs MUST: every PRD id stands in a design (whether in the right clause needs a reader); in the test-plan: a reminder",
     "translation_banner": "part of the translation-copy MUST (llm-scored): the banner half; no_commit catches committed copies",
 }
 

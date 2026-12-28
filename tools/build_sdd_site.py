@@ -1439,11 +1439,45 @@ APP_JS = r"""
 """
 
 
+def site_files() -> dict[Path, str]:
+    """The text of every file of the site; the reader is built by build_sdd_reader."""
+    files = {ASSETS / "styles.css": SITE_CSS, ASSETS / "app.js": APP_JS, OUT / "index.html": index_page()}
+    return files | {OUT / doc["file"]: doc_page(doc) for doc in DOCS}
+
+
+def left_over(files: dict[Path, str]) -> list[Path]:
+    """Pages this script made of a document that is gone. Any other file stays."""
+    return [page for page in sorted(OUT.rglob("*.html"))
+            if page not in files and '<p class="source">Canonical: docs/features/' in page.read_text(encoding="utf-8", errors="replace")]
+
+
+def check() -> list[str]:
+    """One line for each file that a build would write anew or delete. The two marks that say which build wrote a
+    file are left out: the number on the home page, and the git revision in the first line of the reader."""
+    import build_sdd_reader
+
+    files = site_files()
+    if build_sdd_reader.SDD.is_dir():
+        if gone := build_sdd_reader.check_sources():
+            sys.exit(f"The SDD reader is built from documents that are gone: {', '.join(gone)}. Correct the list PANELS in tools/build_sdd_reader.py.")
+        files[build_sdd_reader.OUT] = build_sdd_reader.render()
+    mark = re.compile(r"\A<!-- SDD reader .*|(?<= · )build \d+(?=</div></footer>)")
+    lines = []
+    for page, text in files.items():
+        if not page.is_file():
+            lines.append(f"missing\t{os.path.relpath(page, ROOT)}")
+        elif mark.sub("", page.read_text(encoding="utf-8")) != mark.sub("", text):
+            lines.append(f"stale\t{os.path.relpath(page, ROOT)}")
+    return lines + [f"left over\t{os.path.relpath(page, ROOT)}" for page in left_over(files)]
+
+
 def main() -> None:
     import argparse
 
     parser = argparse.ArgumentParser(description="Build the SDD docs site, then the SDD reader (TST-R).")
     parser.add_argument("--no-bump", action="store_true", help="keep the build number (CI rebuilds, checks)")
+    parser.add_argument("--check", action="store_true",
+                        help="write nothing; name each page that is stale, missing or left over, and exit 1 when there is one")
     parser.add_argument("--report", type=Path, metavar="FILE",
                         help="only turn one local report into <name>.page.html beside it; the site is not touched")
     parser.add_argument("--root", help="build the specs of this project (default: the repo of the current folder)")
@@ -1469,31 +1503,30 @@ def main() -> None:
             env["SDD_SITE_ROOT"] = str(Path(args.root).resolve())
         if args.out:
             env["SDD_SITE_OUT"] = str(Path(args.out).resolve())
-        cmd = [sys.executable, __file__] + (["--no-bump"] if args.no_bump else [])
+        cmd = [sys.executable, __file__] + ["--no-bump"] * args.no_bump + ["--check"] * args.check
         sys.exit(subprocess.run(cmd, env=env).returncode)
     if not FEATURES.is_dir():
         parser.error(f"no docs/features under {ROOT}")
+    if args.check:
+        lines = check()
+        print("\n".join(lines) if lines else f"ok: {os.path.relpath(OUT, ROOT)} is what a build writes now")
+        if lines:
+            print(f"\n# {len(lines)} to rebuild: run build_sdd_site.py without --check")
+        sys.exit(1 if lines else 0)
     # Every build adds 1 to the repo's build number, printed on the home page only (ARD-CN, ARD-CX).
     if not args.no_bump:
         build_version.bump()
-    OUT.mkdir(parents=True, exist_ok=True)
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    (ASSETS / "styles.css").write_text(SITE_CSS, encoding="utf-8")
-    (ASSETS / "app.js").write_text(APP_JS, encoding="utf-8")
-    (OUT / "index.html").write_text(index_page(), encoding="utf-8")
-    for doc in DOCS:
-        dest = OUT / doc["file"]
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(doc_page(doc), encoding="utf-8")
-    pages = {OUT / doc["file"] for doc in DOCS}
-    for page in OUT.rglob("*.html"):  # a page this script made of a document that is gone; any other file stays
-        if page not in pages and '<p class="source">Canonical: docs/features/' in page.read_text(encoding="utf-8", errors="replace"):
-            page.unlink()
-    print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
     import build_sdd_reader  # inside main: build_sdd_reader lazy-imports from this module
 
-    if build_sdd_reader.SDD.is_dir():  # only a project that holds the SDD spec has a reader
+    if build_sdd_reader.SDD.is_dir():  # only a project that holds the SDD spec has a reader; the pages link to it when it is there
         build_sdd_reader.main(bump=False)  # this run already bumped
+    files = site_files()
+    for path, text in files.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    for page in left_over(files):
+        page.unlink()
+    print(f"Wrote {OUT} ({len(DOCS) + 1} pages, {build_version.label()})")
 
 
 if __name__ == "__main__":
