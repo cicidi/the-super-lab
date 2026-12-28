@@ -405,7 +405,7 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AF — skill 写明 tracker 和交接的规则
 
-**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `coworker tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.coworker/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
+**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `ww tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.ww/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
 
 结果：通过 2026-12-14
 
@@ -745,3 +745,4 @@ document-standard 的 reader PRD：
 | 0.12.0 | 2026-12-27 | 新增 TST-BM（ARD-EG）；Traceability 加 PRD-AH |
 | 0.13.0 | 2026-12-27 | 新增 TST-BN（ARD-EH）；Traceability 加 PRD-AI |
 | 0.14.0 | 2026-12-27 | TST-AE：本地 tracker 的新旧两个文件夹名都认；TST-AF：skill 不写某个人的 tracker 仓库 |
+| 0.15.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

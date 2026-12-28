@@ -53,12 +53,12 @@ spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/desig
 feature 是一棵树：它下面每一级子 feature（`features/<sub>/`）的入口 design 也读，规则相同；父 feature 和同级 feature 的表不读（ARD-U）。
 停下时，每一行 QUES 都写明它在哪个文件里。
 
-**DSGN-C 读 tracker 配置。** 用哪个 tracker 由 `coworker tracker resolve` 输出的 JSON 和 CLAUDE 文件里的 `tracker:` 一行决定，这一行可以写在项目和全局两处（PRD-B、ARD-C、ARD-T）；先问谁、什么时候改读这一行、两处都没有时用什么，见 SDD 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)（walter-worker install-and-uninstall 的 DSGN-E）。`tracker:` 的值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
-值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；coworker 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
+**DSGN-C 读 tracker 配置。** 用哪个 tracker 由 `ww tracker resolve` 输出的 JSON 和 CLAUDE 文件里的 `tracker:` 一行决定，这一行可以写在项目和全局两处（PRD-B、ARD-C、ARD-T）；先问谁、什么时候改读这一行、两处都没有时用什么，见 SDD 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)（walter-worker install-and-uninstall 的 DSGN-E）。`tracker:` 的值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
+值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；ww 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
 SDD 仓库（有 `docs/features/spec-driven-development/` 的仓库）里结果是 local 时，报告最上面写一句警告：工单开在本机，不在私有 tracker。
-`coworker` 答的、配置行写的、两处都没有才退回的，三种情况都写（PRD-M、ARD-V）。
+`ww` 答的、配置行写的、两处都没有才退回的，三种情况都写（PRD-M、ARD-V）。
 
 **DSGN-D 解析 IMPL。** impl-plan 里每个 `## IMPL-X — 标题`（或 `###`）小节算一条 IMPL（PRD-A、ARD-R）。
 每条读出：ID、标题、正文、依赖、挡住、完成标准（`Verify:` 或 `完成标准`，见 `skills/spec-organize/SPEC-STANDARD.md`）。
@@ -98,7 +98,7 @@ impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关�
 只有旧的自建 GitHub（GHES）不认这些参数时，才退回在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q）。
 gh 没装或没登录时，停下并提示，不自动退回本地。
 
-**DSGN-J 本地适配器。** 每张工单一个文件：`~/.coworker/tracker/<f>/issues/IMPL-X-<slug>.md`，和 wayfinder 的本地地图同在仓库外的 `~/.coworker/tracker/<f>/` 下（PRD-B、PRD-D、ARD-J；walter-worker install-and-uninstall 的 DSGN-E）。
+**DSGN-J 本地适配器。** 还没有搬家的机器上，`~/.ww` 仍叫 `~/.coworker`，本篇其他地方也一样。每张工单一个文件：`~/.ww/tracker/<f>/issues/IMPL-X-<slug>.md`，和 wayfinder 的本地地图同在仓库外的 `~/.ww/tracker/<f>/` 下（PRD-B、PRD-D、ARD-J；walter-worker install-and-uninstall 的 DSGN-E）。
 slug 是标题转小写后，非 `a-z0-9` 的连续字符换成一个短横线、去掉首尾短横线；结果为空（如纯中文标题）就省略，文件名为 `IMPL-X.md`。文件名带 IMPL ID，所以文件名本身就是对应关系，本地模式不用对应表；"查找"就是看文件在不在。
 母工单是同目录的 `_feature.md`；每个 IMPL 文件带一行 `Parent: _feature`（DSGN-N）。
 "Blocked by"行写被依赖工单的 IMPL ID 和文件名。这个目录在仓库外，不会被提交。
@@ -187,15 +187,15 @@ flowchart TD
   none["没有东西挡路；在报告里说明"]
   blk{"有 QUES 行在阻塞列里写着 yes 或 是 吗<br/>（不分大小写）？"}
   stopQ(["停止：列出这些行和各自所在的文件；<br/>不要评判答案那一格；什么都不创建"])
-  s3[["3. Tracker：先问 walter-worker：<br/>coworker tracker resolve --project，<br/>带上 git rev-parse --show-toplevel 的结果"]]
-  okJson{"coworker 在 PATH 上、有 tracker 命令、退出码是 0，<br/>并且打印出一个 JSON 对象（kind、repo、path、<br/>host_label、source、message）吗？"}
+  s3[["3. Tracker：先问 walter-worker：<br/>ww tracker resolve --project，<br/>带上 git rev-parse --show-toplevel 的结果"]]
+  okJson{"ww 在 PATH 上、有 tracker 命令、退出码是 0，<br/>并且打印出一个 JSON 对象（kind、repo、path、<br/>host_label、source、message）吗？"}
   toFb(["转到：第 3 步的 Fallback"])
   msg{"message 不是空的吗？"}
   tell["告诉用户，并把它一字不差地<br/>写在报告的最上面"]
   hl["host_label（host: 加机器名）就是<br/>github 适配器的 host 标签；是空的就不带<br/>host 标签，并在报告里说明"]
   kind{"kind 是哪一个？"}
   kGh["用 repo（OWNER/REPO）的 GitHub issues；<br/>repo 是空的就用当前仓库"]
-  kLoc["用 path 下的本地 tracker<br/>（通常是 ~/.coworker/tracker）"]
+  kLoc["用 path 下的本地 tracker<br/>（通常是 ~/.ww/tracker）"]
   sddL{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
   topL["在报告的最上面写警告：工单开在本机，<br/>不在私有 tracker；有 message 时<br/>写在 message 后面"]
   stopKind(["停止，并报错"])
@@ -237,14 +237,14 @@ flowchart TD
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：第 3 步的 Fallback：coworker 不在 PATH 上、<br/>没有 tracker 命令、退出码不是 0，<br/>或者没有打印出一个 JSON 对象"])
+  start(["开始：第 3 步的 Fallback：ww 不在 PATH 上、<br/>没有 tracker 命令、退出码不是 0，<br/>或者没有打印出一个 JSON 对象"])
   fb["找写着 tracker: VALUE 的一行；<br/>先找到的那一行算数"]
   inProj{"这一行在项目的<br/>CLAUDE.local.md 里吗？"}
   inUser{"这一行在 ~/.claude/CLAUDE.md 里吗？"}
-  fall["用 local，本地 tracker 在<br/>~/.coworker/tracker 下"]
+  fall["用 local，本地 tracker 在<br/>~/.ww/tracker 下"]
   sdd{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
   top["在报告的最上面写警告：工单开在本机，<br/>不在私有 tracker"]
-  mach{"有 ~/.coworker/machine.yaml 这个文件，<br/>而且里面有 name: 的值吗？"}
+  mach{"有 ~/.ww/machine.yaml 这个文件，<br/>而且里面有 name: 的值吗？"}
   hostY["host 标签是 host: 加上<br/>这个文件里 name: 的值"]
   hostN["创建 issue 时不带 host 标签，<br/>并在报告里说明"]
   val{"值是哪一个？"}
@@ -499,7 +499,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：local 适配器"])
-  dir["目录：PATH/F/issues/，PATH 是第 3 步得到的本地<br/>tracker 根目录（通常是 ~/.coworker/tracker），在所有<br/>仓库之外，只留在这台机器上；wayfinder 的本地 map<br/>和 brief 也在这个文件夹里；没有对应表文件：<br/>文件名本身就是对应关系"]
+  dir["目录：PATH/F/issues/，PATH 是第 3 步得到的本地<br/>tracker 根目录（通常是 ~/.ww/tracker），在所有<br/>仓库之外，只留在这台机器上；wayfinder 的本地 map<br/>和 brief 也在这个文件夹里；没有对应表文件：<br/>文件名本身就是对应关系"]
   op{"哪个操作？"}
   find{"有以 IMPL-X 开头、后面跟着<br/>连字符或 .md 的文件吗？"}
   found(["结束：找到了"])
@@ -647,7 +647,7 @@ flowchart TD
   op{"正在运行的是哪个操作？"}
   mkPar["先创建母工单<br/>（第 7.1 步，只放链接）"]
   stopRes(["停止：resume 什么都不创建，并报告<br/>这个 feature 在 tracker 里还没有记录"])
-  rec[["记下它：coworker feature edit F<br/>--tracker-issue，带上 OWNER/REPO 和 issue 编号，<br/>然后运行 coworker feature activate F<br/>-p CHECKOUT"]]
+  rec[["记下它：ww feature edit F<br/>--tracker-issue，带上 OWNER/REPO 和 issue 编号，<br/>然后运行 ww feature activate F<br/>-p CHECKOUT"]]
   done(["结束：总 issue 已经确定；总 issue 永远<br/>不换（wayfinder 之后会把 map 的标签<br/>和正文加到同一个 issue 上）"])
   start --> slug
   slug -->|"是"| line
@@ -800,7 +800,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：local tracker（离线和测试用）；<br/>这里的东西都不提交"])
-  anchor["总 issue 是 PATH/F/map.md（wayfinder）或<br/>PATH/F/issues/_feature.md；PATH 是第 3 步得到的<br/>本地 tracker 根目录（通常是 ~/.coworker/tracker）"]
+  anchor["总 issue 是 PATH/F/map.md（wayfinder）或<br/>PATH/F/issues/_feature.md；PATH 是第 3 步得到的<br/>本地 tracker 根目录（通常是 ~/.ww/tracker）"]
   op{"哪个操作？"}
   held{"已经 done，或者 Claimed-by: 不到 24 小时、<br/>而且没有时间比它新的 handed-off: 行吗？"}
   halt(["停止：报告已完成，或是谁认领的"])
@@ -903,7 +903,7 @@ flowchart TD
   start(["开始：任何时候"])
   what{"遇到了什么？"}
   design["以 design 为准"]
-  person[["只在 feature 记录里写一次，不写进交接：<br/>coworker feature edit F --add-person<br/>或 --add-dependency"]]
+  person[["只在 feature 记录里写一次，不写进交接：<br/>ww feature edit F --add-person<br/>或 --add-dependency"]]
   label[["用之前先创建：<br/>gh label create NAME --force"]]
   done(["结束"])
   start --> what
@@ -1021,7 +1021,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 ## Reversibility
 
 本 spec、`SKILL.md` 和移除 to-tickets 的那次改动都在 git 里，用 `git revert` 可撤回，to-tickets 可从历史取回。
-本地工单在仓库外的 `~/.coworker/tracker/<f>/issues/`（DSGN-J），对应表在被 git 忽略的 `raw/state/`（DSGN-G），直接删文件即可。
+本地工单在仓库外的 `~/.ww/tracker/<f>/issues/`（DSGN-J），对应表在被 git 忽略的 `raw/state/`（DSGN-G），直接删文件即可。
 GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权限，这是最难撤回的一步，所以缺省不发到网上（DSGN-C）。
 
 ## Change Log
@@ -1064,3 +1064,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.1.2 | 2026-12-27 | DSGN-C 的读取顺序、DSGN-I 的 `host:` 标签不再抄一遍，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；DSGN-O 的 PIPE-H-D、PIPE-H-F、PIPE-H-L 和 Out of Scope 的 ARD-M 带上链接；Reversibility 的两个路径注明 DSGN-J、DSGN-G（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-K、Risks and Mitigations：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | SKILL.md 不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
+| 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

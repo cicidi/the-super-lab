@@ -80,7 +80,7 @@ SKILL.md 没有这些内容。
 
 ## Resources Needed
 
-需要 tmux 3.x 和 POSIX sh，不依赖 git 和 coworker（ARD-M）。
+需要 tmux 3.x 和 POSIX sh，不依赖 git 和 ww（ARD-M）。
 人力上，用户只需说一句触发词（PRD-H）；改完 `~/.tmux.conf` 后要重新加载配置才能看到效果。
 
 ## Change Log
@@ -92,3 +92,4 @@ SKILL.md 没有这些内容。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Overview 里的 design DSGN-H 带上链接（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

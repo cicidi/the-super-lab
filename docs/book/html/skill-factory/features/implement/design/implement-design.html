@@ -183,7 +183,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：找出 tracker&quot;])
-  res{&quot;按 spec-ticket 第 3 步运行 coworker tracker resolve：&lt;br/&gt;它以 0 退出，并输出一个 JSON 对象吗？&quot;}
+  res{&quot;按 spec-ticket 第 3 步运行 ww tracker resolve：&lt;br/&gt;它以 0 退出，并输出一个 JSON 对象吗？&quot;}
   useRes([&quot;结束：用它找到的 tracker&quot;])
   local{&quot;项目的 CLAUDE.local.md 里&lt;br/&gt;有 tracker 这一行吗？&quot;}
   global{&quot;home 目录下 .claude 文件夹里的&lt;br/&gt;CLAUDE.md 有这一行吗？&quot;}
@@ -192,7 +192,7 @@ flowchart TD
   none([&quot;结束：tracker 是 local&quot;])
   start --&gt; res
   res --&gt;|&quot;是&quot;| useRes
-  res --&gt;|&quot;否：coworker 不在 PATH 上、没有 tracker 命令、&lt;br/&gt;退出码不是 0，或者没输出一个 JSON 对象&quot;| local
+  res --&gt;|&quot;否：ww 不在 PATH 上、没有 tracker 命令、&lt;br/&gt;退出码不是 0，或者没输出一个 JSON 对象&quot;| local
   local --&gt;|&quot;是&quot;| useLocal
   local --&gt;|&quot;否&quot;| global
   global --&gt;|&quot;是&quot;| useGlobal
@@ -508,6 +508,11 @@ flowchart TD
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td>SKILL.md 不再写死 tracker 仓库（skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-why-and-anatomy.html#DSGN-B">DSGN-B</a>）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td>Flow：找 tracker 改用 <code>ww tracker resolve</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>

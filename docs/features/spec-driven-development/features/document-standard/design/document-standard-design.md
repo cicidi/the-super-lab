@@ -145,7 +145,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `raw/discussion/` | 讨论记录（可选） | `<主题>.md` |
 | `raw/state/` | 进度快照，用来在长对话被压缩后恢复上下文 | `state-<YYYY-MM-DD>.md`（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT） |
 
-旧项目里直接放在 feature 根目录的 `state/`、`research/`、`discussion/`，挪进 `raw/`。本地的工单放在仓库外的 `~/.coworker/tracker/<feature>/`（walter-worker install-and-uninstall 的 DSGN-E）。
+旧项目里直接放在 feature 根目录的 `state/`、`research/`、`discussion/`，挪进 `raw/`。本地的工单放在仓库外的 `~/.ww/tracker/<feature>/`（walter-worker install-and-uninstall 的 DSGN-E）。
 
 #### DSGN-C — 不能提交的文件
 
@@ -154,7 +154,7 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 | `docs/features/<f>/raw/**` | 整个草稿目录，包括 `raw/state/` |
 | `docs/features/<f>/report/**` | 默认不提交；用户明说要提交的那一份除外（DSGN-O） |
 | `docs/state/` | 名字没定时的草稿；ARD-CT 之前的旧地图搬进 tracker 后可删（parent ARD-CT） |
-| `.scratch/<feature>/` | 旧的工单等临时文件（现在放 `~/.coworker/tracker/`）。它不在 `docs/features/` 下，但同样不能提交 |
+| `.scratch/<feature>/` | 旧的工单等临时文件（现在放 `~/.ww/tracker/`）。它不在 `docs/features/` 下，但同样不能提交 |
 
 这些路径必须写进 `.gitignore` 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。
 
@@ -702,3 +702,4 @@ Unknowns 列出没能确定的事和已经查过的来源。
 | 0.11.0 | 2026-12-27 | DSGN-H：代码细节写到不读代码也能看懂设计为止，可以写六样，判断方法换了，写了的名字改了 design 跟着改；DSGN-G 跟着改一句；DSGN-I 的 L1 加数据模型（parent 的 ARD-EG，用户 2026-12-27）。新写的几段超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.12.0 | 2026-12-27 | DSGN-E：新增「做完的留在正文」，四类条目各用已有的标记；Open Questions 一行改成定了的问题也留在表里；「精简」不能省的内容和 DSGN-I 的删减顺序各加一句（parent 的 ARD-EH，用户 2026-12-27）。新写的一段超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.13.0 | 2026-12-27 | DSGN-E「引用」：所有 skill 共用的规则写在 `CONVENTIONS.md`，skill 引用它（skill-factory/ARD-R，用户 2026-12-27） |
+| 0.14.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

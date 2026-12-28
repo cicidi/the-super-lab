@@ -27,7 +27,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 用私有仓库，是因为代码仓库可能是公开的：issue 写在公开仓库里会公开半成品，陌生人写的评论也会被 AI 当成进度读进来。
 
-skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。`coworker` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
+skill 先跑 walter-worker 的命令行工具 `ww`：`ww tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `CLAUDE.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。还没有搬家的机器上，`~/.ww` 仍叫 `~/.coworker`，本篇其他地方也一样。`ww` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
 1. 项目的 `CLAUDE.local.md`；
 2. 全局的 `~/.claude/CLAUDE.md`；
@@ -38,7 +38,7 @@ skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker res
 | `tracker: github:cicidi/agent-job-tracker` | 用这个 GitHub 仓库的 issue（SDD 的默认写法） |
 | `tracker: github` | 用当前代码仓库自己的 issue（旧写法，仍然支持） |
 | `tracker: jira` | 用 Jira |
-| `tracker: local` | 用本地 markdown 文件，放在仓库外的 `~/.coworker/tracker/<f>/`，只给测试和离线时用 |
+| `tracker: local` | 用本地 markdown 文件，放在仓库外的 `~/.ww/tracker/<f>/`，只给测试和离线时用 |
 
 ## PIPE-H-B — issue 和标签
 
@@ -51,7 +51,7 @@ skill 先跑 walter-worker 的命令行工具 `coworker`：`coworker tracker res
 
 每个 issue 都必须带 `feature:<f>` 标签。读 tracker 时一律按这个标签过滤，免得读进别的 feature 的 issue。ticket 另外带 `project:<代码仓库>`，说明代码改在哪个仓库。feature 名字还没定时，标签用暂定名；定了以后把标签改成正式名。
 
-每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.coworker/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再只留带本机标签或没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
+每个 issue 还带本机的 `host:<机器名>` 标签，机器名是 `~/.ww/machine.yaml` 里 `name:` 的值。这样工作机和个人机共用一个 tracker 仓库时，各自只读到自己的 issue，同一个 feature 在每台机器上各有一个总 issue。读的时候先按 `feature:<f>` 取出 issue，再只留带本机标签或没有任何 `host:` 标签的旧 issue（有这个标签之前建的）；没有机器名时不加标签，也不过滤（walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 
 子 issue（sub-issue）是挂在一个上级 issue 下面的 issue；blocked-by 表示「这个 issue 要等另一个关闭才能开始」，两种关系都是 GitHub 自带的。`<f>` 是 feature 自己的名字（sub-feature 用自己的名字）。GitHub 的标签名最长 50 个字符。
 
@@ -137,3 +137,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.1.1 | 2026-12-27 | PIPE-H-E 两句注明出处 PIPE-H-D、PIPE-H-L；PIPE-H-F 的 PIPE-A-E 加链接（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | PIPE-H-D 里的 PIPE-H-E 带上链接；PIPE-H-E 里 PIPE-H-L 的链接带上锚点（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | PIPE-H-G：本地 tracker 的新旧两个文件夹名都认 |
+| 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

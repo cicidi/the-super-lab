@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td>用的是哪个 tracker</td>
-<td>入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 <code>coworker tracker resolve</code>；它答不了时读哪里，规则在 SDD pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>，spec-ticket 照着做的那一条是它 design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-C</a></td>
+<td>入口文件 Flow 一节的「用的是哪个 tracker」。先问命令 <code>ww tracker resolve</code>；它答不了时读哪里，规则在 SDD pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>，spec-ticket 照着做的那一条是它 design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-C</a></td>
 </tr>
 <tr>
 <td>认领、完成、交接、接手在 tracker 里各写下什么</td>
@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td>tracker 是本机文件时，文件在哪里、状态怎么写</td>
-<td>spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-J</a>，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下，<code>&lt;f&gt;</code> 是 feature 的名字</td>
+<td>spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-J</a>，和它 Flow 一节的「local tracker（本地 tracker）」。文件在仓库外面的 <code>~/.ww/tracker/&lt;f&gt;/</code> 下，<code>&lt;f&gt;</code> 是 feature 的名字</td>
 </tr>
 <tr>
 <td>GitHub 上的 issue 为什么分机器</td>
@@ -91,7 +91,7 @@
 <tr>
 <td>给谁看</td>
 <td>下一个会话。它先运行 spec-ticket 的 <code>resume</code>，从 tracker 找到该从哪里接着做</td>
-<td>coworker dashboard（walter-worker 的分析面板），它按这些标记统计进度</td>
+<td>walter-worker dashboard（walter-worker 的分析面板），它按这些标记统计进度</td>
 </tr>
 </tbody></table></div>
 <p>这张表的每一格都出自 SKILL.md 的 Ticket status 和 Progress marks 两节。 SKILL.md 还用三条规则把两份记录连起来：</p>
@@ -180,6 +180,11 @@
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td>命令改用 <code>ww</code>，文件夹先看 <code>~/.ww</code> 再看 <code>~/.coworker</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>

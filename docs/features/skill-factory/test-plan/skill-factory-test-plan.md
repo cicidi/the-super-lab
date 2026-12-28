@@ -28,7 +28,7 @@ last_verified: 2026-12-26
 | TST-F | README 的表和实际的 skill 一致 | 下面的脚本三 | 两个空集合 | 通过 2026-12-14 |
 | TST-G | spec 文档符合标准 | `python3 tools/run_spec_checks.py docs/features/skill-factory` | 0 处问题 | 通过 2026-12-26 |
 | TST-H | 安装、更新、卸载 | 在 walter-worker 里跑 `python3 -m pytest tests/python/test_opencode_cursor_script.py tests/python/test_plugin_packaging.py` | 全部通过 | 通过 2026-12-25，42 个 |
-| TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.coworker/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 未跑：脚本四 2026-12-27 加了比 `CONVENTIONS.md` 的一行；上一次通过是 2026-12-25（用户的机器，提交 `36cdd05`） |
+| TST-I | 装好的副本和源文件内容一致 | 更新以后，在 `~/.ww/src/the-super-lab`（和装上的版本同一提交的干净克隆）里跑下面的脚本四 | 没有输出 | 未跑：脚本四 2026-12-27 加了比 `CONVENTIONS.md` 的一行；上一次通过是 2026-12-25（用户的机器，提交 `36cdd05`） |
 | TST-R | 源文件的基本检查：skill 存在、不为空、元数据能解析 | 在 walter-worker 里跑 `THE_SUPER_LAB_DIR=<本仓库主工作目录> python3 -m pytest tests/python/test_skill_factory_integration.py` | 全部通过，没有跳过 | 通过 2026-12-25，11 个 |
 | TST-S | Claude Code 里 skill 按包带前缀 | 装好以后开一个新会话，让它列出每个包的前缀下的 skill，以及有没有不带前缀的同名 skill | 每个包只有 design 分篇 DSGN-BE 里它自己的 skill；没有不带前缀的重复 | 通过 2026-12-25（用户的机器，见表后） |
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
@@ -213,3 +213,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.4.2 | 2026-12-27 | 用 `skill-builder` 现在的名字 |
 | 0.5.0 | 2026-12-27 | 订正 能自动跑的：说法和出处、现在的实现对齐 |
 | 0.6.0 | 2026-12-27 | 加 TST-AE：`CONVENTIONS.md` 在 git 里、有 Citing 一节、路径找得到；脚本四也比 `CONVENTIONS.md`，TST-I 改回未跑；追溯表 PRD-W 一行；重跑 TST-B（ARD-R） |
+| 0.7.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

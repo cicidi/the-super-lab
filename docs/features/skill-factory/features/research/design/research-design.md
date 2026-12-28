@@ -163,7 +163,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 出处写在 `INTERVIEW.md` 第一行的注释里：mattpocock/skills 的 grilling 和 grill-with-docs（MIT 许可），以及 Thariq Shihipar 的文章。`INTERVIEW.md` 还要带上游的版权行和许可声明，根 `SKILL.md` 的 metadata 加上 `source` 和 `source_url` 两个出处字段，它们在 ARD-F 合并时被删过（QUES-O、QUES-D）。
 
 **DSGN-S 来源（PRD-AD、PRD-AE、ARD-S）。** `SOURCES.md` 讲三种来源：以前的会话、仓库里的文档和代码、公开网络。
-以前的会话用 `coworker memory search` 和 `coworker memory query` 两条命令查；机器上没有 `coworker` 时跳过这个来源并说明。
+以前的会话用 `ww memory search` 和 `ww memory query` 两条命令查；机器上没有 `ww` 时跳过这个来源并说明。
 项目名是主检出的文件夹名，在 worktree 里也一样；命令说这个名字下没有笔记时，换成它列出的名字再搜（ARD-AB）。
 公开网络：探索型的搜索用 last30days，没装时改用普通的网页搜索并说明；稳定的事实查官方文档和普通的网页搜索；发出去的查询不带内部信息（PRD-AF）。academic-research-skills 只在个人课题里用；没有标明是个人课题时一律按工作课题处理，不为此追问。
 
@@ -1031,7 +1031,7 @@ flowchart TD
   start(["开始：一条查询即将发出"])
   out{"它会发到外面吗？（公开网络或第三方<br/>服务：web search、<br/>last30days、任何第三方插件）"}
   general["不要放进内部的 ID、主机名、客户数据<br/>或代码；改用一般的说法<br/>描述问题"]
-  inside["不算外面（你所在组织自己的日志、指标、<br/>tracker 和聊天；这台机器上的<br/>coworker 命令）：用拿到的<br/>ID 去搜"]
+  inside["不算外面（你所在组织自己的日志、指标、<br/>tracker 和聊天；这台机器上的<br/>ww 命令）：用拿到的<br/>ID 去搜"]
   done(["结束"])
   start --> out
   out -->|"是"| general
@@ -1049,9 +1049,9 @@ flowchart TD
 flowchart TD
   start(["开始：Sources：每一种来源"])
   which{"哪一种来源？"}
-  cw{"过去的会话：这台机器上有<br/>coworker 命令吗？"}
+  cw{"过去的会话：这台机器上有<br/>ww 命令吗？"}
   skipCw["跳过这个来源，并说明<br/>你跳过了"]
-  runCw[["运行 coworker memory search QUESTION<br/>--project FOLDER --limit 10（FOLDER 是主检出的<br/>文件夹名，不是 worktree 的）和<br/>coworker memory query QUESTION"]]
+  runCw[["运行 ww memory search QUESTION<br/>--project FOLDER --limit 10（FOLDER 是主检出的<br/>文件夹名，不是 worktree 的）和<br/>ww memory query QUESTION"]]
   err{"有命令报错吗？"}
   sayErr["说明这一点；报错不等于<br/>没有笔记"]
   spec{"仓库（文档、代码、git<br/>历史）：这个 feature 有 spec 吗？"}
@@ -1135,7 +1135,7 @@ research 只当分流器而各 skill 保留、或全部写进一个文件：都�
 深度控制和轮数上限只写在发现未知分支；写设计文档分支的提问没有上限（DSGN-D、DSGN-G）。
 B7 依赖 spec-write，没装 spec-write 的环境里最后一步无法执行（ARD-N）。
 Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在有人时不问，或在无人时卡住（DSGN-A）。
-`coworker memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
+`ww memory` 的两条命令在 walter-worker 的 memory skill 和 `SOURCES.md` 里各写一遍（ARD-S）。
 
 ## Risks and Mitigations
 
@@ -1203,3 +1203,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.2.3 | 2026-12-27 | DSGN-P 和 Drawbacks：`check_skills.py` 查不查方法文件，改成引用 skill-builder 的 ARD-M；DSGN-Q：报告几个文件、提不提交，改成引用 SDD document-standard 的 DSGN-O；开头的 ARD-M、ARD-N 和两处 PRD-AC 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 根 `SKILL.md` 的描述先写什么时候加载，再写触发词（ARD-AC） |
 | 0.4.0 | 2026-12-27 | 订正 分流：信息不够、Drawbacks：说法和出处、现在的实现对齐 |
+| 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

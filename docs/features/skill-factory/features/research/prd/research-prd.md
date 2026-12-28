@@ -172,7 +172,7 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 人力：访谈和比较方案要用户回答问题，一次一个（PRD-D）；无人值守调研不需要人（PRD-M）。
 工具：Design spec 分支最后交给 spec-write 写实现计划（PRD-U，SKILL.md 的 B7 一节）。
 在 SDD 仓库里，B5 还要用到 spec-write（PRD-O）。
-资源：搜以前的会话要用 walter-worker 的 `coworker` 命令行工具，探索型的公开搜索要用 last30days 插件。这两样没装时怎么办，见 design 的 [DSGN-S](../design/research-design.md)。
+资源：搜以前的会话要用 walter-worker 的 `ww` 命令行工具，探索型的公开搜索要用 last30days 插件。这两样没装时怎么办，见 design 的 [DSGN-S](../design/research-design.md)。
 
 ## Change Log
 
@@ -195,3 +195,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 0.1.2 | 2026-12-27 | Resources Needed：两样工具没装时怎么办，改成引用 design 的 DSGN-S；PRD-AB 的 DSGN-Q 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | PRD-AG：描述先写什么时候加载，再写触发词（ARD-AC） |
 | 0.3.0 | 2026-12-27 | 订正 PRD-AA、PRD-X、Resources Needed：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

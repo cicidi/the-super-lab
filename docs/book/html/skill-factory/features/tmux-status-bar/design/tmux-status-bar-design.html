@@ -43,7 +43,7 @@
 <li>作为开发者，配完后看不到输出时，我按 SKILL.md 的 Fallback 一节逐项检查。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 有 SKILL.md 和 <code>propose.sh</code>。后者把两个拟用的文件写到临时目录，样式照本机现行文件（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）；没有安装步骤。 以前由 agent 按文字描述手工替换旧段落。2026-12-26 用本机的配置试了一次，这样做会删掉别的程序写在段落里的行，所以改成脚本。 <code>status_info.sh</code> 只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
+<p>skill 有 SKILL.md 和 <code>propose.sh</code>。后者把两个拟用的文件写到临时目录，样式照本机现行文件（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）；没有安装步骤。 以前由 agent 按文字描述手工替换旧段落。2026-12-26 用本机的配置试了一次，这样做会删掉别的程序写在段落里的行，所以改成脚本。 <code>status_info.sh</code> 只用 POSIX sh 和 tmux，不调用 git 和 ww 命令，也不读 feature（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发。</strong> 用户说&quot;customize tmux&quot;&quot;tmux bar&quot;&quot;tmux status&quot;等短语时使用（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-H">PRD-H</a>）。通用 tmux 配置、插件安装和非 tmux 的终端提示符（例如 zsh 提示符）不用本 skill。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 右侧路径脚本。</strong> tmux 把当前窗格路径作为参数传给 <code>status_info.sh</code>（<a class="id-ref" href="../prd/tmux-status-bar-prd.html#PRD-K">PRD-K</a>）。脚本不自己去问 tmux，因为同时连着两个会话时，<code>tmux display-message</code> 给的是最近用过的那个会话的路径，另一条状态栏就会显示错的路径。家目录本身显示成 <code>~</code>；路径以家目录开头时，开头这一段换成 <code>~</code>；取不到路径时输出 <code>~</code>（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。</p>
@@ -314,6 +314,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#DSGN-A">DSGN-A</a>：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>

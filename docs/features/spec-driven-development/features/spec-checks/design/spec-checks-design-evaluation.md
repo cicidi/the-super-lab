@@ -70,7 +70,7 @@ DSGN-K 的工具写到 `skills/spec-organize/tests/runs/<run_id>/gold/run<N>/`�
 | 挡住什么 | 什么都不挡。没有钩子、闸门脚本或 workflow 调用它。 |
 
 `--repairs` 的默认值是 2；本机功能开关 `gold-eval-repair` 关掉时是 0。
-功能开关存在 `~/.coworker/flags.json`，由 [SDD 的 ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) 规定；文件不在或没写某一项时，按那一项的默认值；这一项默认开着。
+功能开关存在 `~/.ww/flags.json`（还没有搬家的机器上是 `~/.coworker/flags.json`，由 `tools/ww_folder.py` 判断），由 [SDD 的 ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) 规定；文件不在或没写某一项时，按那一项的默认值；这一项默认开着。
 每轮修改用的是 `tools/score_run.py` 的六个逐文件检查（DSGN-N），再加一条：PRD 里有、design 里一次都没提到的需求编号。带上 spec-write 的正文，再交回模型改，这两件是 PRD-S。
 
 这个工具不建 SDD 的 test-plan 说的那条 git 分支 `eval/<gold 版本>/<run_id>`，手册把这件事留给人做（QUES-I）；SDD 的 TST-F 那四种有坑的输入由 DSGN-Y 的工具跑。
@@ -132,7 +132,7 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 `docs/INDEX.md` 也是这样分的：上面列的那几行在语料里，改它们指纹会变；加、删、改别的 feature 的行，指纹不变（PRD-T）。测试 `test_judge_aggregate.py` 的 `test_another_features_index_row_does_not_change_the_corpus` 守着这一点。
 `tools/README-SDD.md` 因此不只是一张索引：在那张表里加一行或删一行，语料就变了。
 
-有一个本机开关会改提示，却不进指纹：`judge-strict`（存在 `~/.coworker/flags.json`，默认关，PRD-R）。
+有一个本机开关会改提示，却不进指纹：`judge-strict`（存在 `~/.ww/flags.json`，默认关，PRD-R）。
 关着时，提示要求「规则写在标准里，并且在相关的 skill 正文或 design 里有体现」就算通过；打开时，还要求有让 agent 真的去做的步骤、检查或测试，并且没有文档违反它。
 结论文件不记录判分时开关是开还是关（QUES-M）。
 
@@ -276,3 +276,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.8.0 | 2026-12-27 | DSGN-M、DSGN-N：标着 `method: python` 的标注由脚本判，不问模型（ARD-G） |
 | 0.9.0 | 2026-12-27 | 订正 DSGN-M、DSGN-K、正文：说法和出处、现在的实现对齐 |
 | 0.10.0 | 2026-12-27 | DSGN-N：`score_run.py` 多查一项，五种文档是否都在；以前只有一篇 PRD 的目录也得满分 |
+| 0.11.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

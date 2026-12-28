@@ -37,12 +37,12 @@ metadata:
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
   imported: "2026-08-02"
-  spec_bundle_version: "1.0.67"
+  spec_bundle_version: "1.0.68"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "ac23a867"
+  spec_git_sha: "9dce954e"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
+> **SDD spec bundle** `1.0.68` · built 2026-12-27 · git `9dce954e`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -67,7 +67,7 @@ The map is an **index**, not a store. It lists the decisions made and points at 
 
 **SDD override.** In an SDD repo the committed docs (decision-history, PRD, design) are authoritative; a brief holds working notes only. Before the feature directory exists, the map may also hold the rough PRD and background.
 
-**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.coworker/tracker/<f>/`, outside the repo). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `coworker tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section. No such doc → for GitHub, use those same inline `gh` operations against the configured repo, except that you claim by assigning the issue to yourself, so the frontier also leaves out assigned briefs; for the local-markdown tracker, use the layout under `tracker: local` there; for any other tracker, stop, say its operations are not written, and ask the user.
+**Where the map, its child briefs, blocking, and frontier queries physically live is tracker-specific.** The issue tracker configuration should have been provided via the project's init flow. If no tracker has been configured, default to the local-markdown tracker (issues as files under `~/.ww/tracker/<f>/`, outside the repo; on a machine that has not moved, `~/.ww` in this file is `~/.coworker`). In an SDD repo (one with `docs/features/spec-driven-development/`) the tracker is the one `ww tracker resolve` gives, or when that fails the one its `tracker:` line names, and every operation goes through spec-ticket; see [SDD progress record](#sdd-progress-record-ard-ch). Otherwise consult the tracker doc's "Wayfinding operations" section, if the repo has one, for how _this_ repo expresses them; in an SDD repo the operations are defined inline in that section. No such doc → for GitHub, use those same inline `gh` operations against the configured repo, except that you claim by assigning the issue to yourself, so the frontier also leaves out assigned briefs; for the local-markdown tracker, use the layout under `tracker: local` there; for any other tracker, stop, say its operations are not written, and ask the user.
 
 ### The map body
 
@@ -179,15 +179,15 @@ time; a branch has many sessions. Progress and handoff belong to the
 or in one worktree's ignored files.
 
 **The tracker.** Read it as spec-ticket step 3 says: run
-`coworker tracker resolve --project "$(git rev-parse --show-toplevel)"` and use its JSON
+`ww tracker resolve --project "$(git rev-parse --show-toplevel)"` and use its JSON
 (`kind` `github` → the issues of `repo`; `local` → files under `path`; `host_label` → the host
-label below; a non-empty `message` → tell the user). When `coworker`, its `tracker` command or its
+label below; a non-empty `message` → tell the user). When `ww`, its `tracker` command or its
 JSON is missing, or it exits non-zero, fall back to the `tracker:` line: the project's
 `CLAUDE.local.md` first, then `~/.claude/CLAUDE.md`, else `local`. In SDD it is
 `github:<owner>/<tracker repo>`, one private repo shared by every project: the one
 spec-ticket's "Find the tracker" gives, never one named in a skill.
 On the fallback the host label is `host:` plus the `name:` value of
-`~/.coworker/machine.yaml`; with no machine name, add no host label and do not
+`~/.ww/machine.yaml`; with no machine name, add no host label and do not
 filter by host.
 spec-ticket owns the tracker setting and the operations wayfinder shares with
 implement: `claim`, `done`, `handoff`, `resume` and single tickets. wayfinder
@@ -265,7 +265,7 @@ branch, and then you give the recap.
 **Offline and tests (`tracker: local`).** The local-markdown layout of
 upstream (mattpocock/skills `setup-matt-pocock-skills/issue-tracker-local.md`),
 moved from the repo's `.scratch/` to the local tracker root (`path` from
-`coworker tracker resolve`, normally `~/.coworker/tracker`), which stays on this
+`ww tracker resolve`, normally `~/.ww/tracker`), which stays on this
 machine: `<path>/<f>/map.md` plus one file per brief, `<path>/<f>/issues/NN-<slug>.md`,
 with a header of `Status:` (`open`, `claimed`, `resolved`, `out-of-scope`),
 `Type:` and `Blocked by: NN, NN`. The folder also holds tickets (`_feature.md`, `IMPL-*.md`,

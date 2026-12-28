@@ -153,7 +153,7 @@ agent 读完一个文本文件，在清单这一行的“内容已读”栏里�
 到期清空也由执行脚本做：人在终端上运行它时，它另外列出到期的项，要人再输入一次到期的项数，输入对了才删，并写进日志。没有人运行，到期的文件就一直留着。
 
 **DSGN-K 定时运行（PRD-I）。** 挂到定时任务上的只能是扫描脚本。执行脚本就算被误挂上去也删不了东西：定时任务没有终端，它会拒绝（DSGN-J）。
-它挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 `~/.coworker/logs/spec-cleanup.log`（QUES-E）。
+它挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 `~/.ww/logs/spec-cleanup.log`（QUES-E）。
 放在本机，因为 `raw/` 不进 git，云端看不到。
 
 **DSGN-L 清理优先级的文字（PRD-J）。** `skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure 在最前面加一步：先清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，做法见本 feature。
@@ -258,3 +258,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.2.0 | 2026-12-26 | DSGN-E、DSGN-J：有受保护块的文件不清理 |
 | 0.2.1 | 2026-12-27 | Alternatives Considered 里的四个 ARD 和 DSGN-H 里的 PRD-B 带上链接；DSGN-J、Further Notes、Reversibility 提到的数值注明出处 DSGN-I、DSGN-N、ARD-J（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | DSGN-D：`tracker: github` 指这个仓库自己 |
+| 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

@@ -61,7 +61,7 @@ The first line under the heading of a new or touched `IMPL-*` is its status: `St
 
 ## test-plan results (MUST)
 
-A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` or `结果` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `not run`. The coworker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
+A new or touched `TST-*` case has a result. In a table it is the last column, headed exactly `Result` or `结果` (an expected outcome gets another heading); a case that is a section of its own has a line `Result:`. The value is `not run`, `pass <date>`, `fail <date>: <reason>`, or `n/a: <reason>`. Write pass or fail only after the case was run, and pass only when every test of the case passed. When the case or the behavior it covers changes, set it back to `not run`. The walter-worker dashboard counts these marks. `MON-*` and `VER-*` have none (ARD-CY).
 
 Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ). A rename or a change of a name the design states updates the design in the same PR (**Chapter 2**, ARD-EG).
 

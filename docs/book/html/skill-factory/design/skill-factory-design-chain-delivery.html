@@ -234,7 +234,7 @@
 <td>wayfinder 的 SKILL.md 的 Spec site 一节；<a href="../../../../../skills/spec-publish/SKILL.md"><code>skills/spec-publish/SKILL.md</code></a> 的 Process 一节。详见 <a class="id-ref" href="#DSGN-BT">DSGN-BT</a></td>
 </tr>
 </tbody></table></div>
-<p>要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 <code>coworker tracker resolve</code>。这条命令用不了时到哪里找，见 SDD pipeline 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>。wayfinder 和 implement 用同一个办法（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 3 步；提交 <code>49686d9</code>，2026-12-16）。 SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a>）。 本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 <code>~/.coworker/tracker/&lt;f&gt;/issues/</code> 下的 markdown 文件，不再放在 feature 的 <code>raw/state/</code> 目录里（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Adapters 一节里 local 小节）。 第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。 tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的（同一节的末尾）。</p>
+<p>要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 <code>ww tracker resolve</code>。这条命令用不了时到哪里找，见 SDD pipeline 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>。wayfinder 和 implement 用同一个办法（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Process 第 3 步；提交 <code>49686d9</code>，2026-12-16）。 SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用（<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a>）。 本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 <code>~/.ww/tracker/&lt;f&gt;/issues/</code> 下的 markdown 文件，不再放在 feature 的 <code>raw/state/</code> 目录里（<a href="../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 Adapters 一节里 local 小节）。 第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（<a href="../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。 tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的（同一节的末尾）。</p>
 <a id="dsgn-bq--步骤之间的检查"></a><h4 id="DSGN-BQ"><a id="dsgn-bq"></a><a class="id-ref" href="#DSGN-BQ">DSGN-BQ</a> — 步骤之间的检查</h4>
 <p>下表列出一步做完、下一步开始之前要过的检查。「谁把关」一列写的是 skill 的说明，还是一段程序；只写在说明里的规则，靠 agent 照着做。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -440,6 +440,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-BP">DSGN-BP</a> 第 9 步：改的是 design 里写了的名字时，design 跟着改（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>
