@@ -99,9 +99,11 @@ def upsert_metadata(front: str, version: str, built: str, sha: str) -> str:
         f"  spec_built_at: \"{built}\"\n"
         f"  spec_git_sha: \"{sha}\"\n"
     )
-    if not re.search(r"(?m)^metadata:\s*$", front):
+    block = re.search(r"(?m)^metadata:[ \t]*\n(?:[ \t].*\n|\n)*", front)
+    if not block:
         return front.rstrip() + f"\nmetadata:\n{insert}"
-    return front.rstrip() + "\n" + insert
+    # At the end of metadata, which other keys can follow.
+    return front[: block.start()] + block[0].rstrip() + "\n" + insert + front[block.end():]
 
 
 def stamp_skill(path: Path, version: str, built: str, sha: str) -> bool:
@@ -162,22 +164,20 @@ def main() -> None:
         help="Fail if SKILL stamps do not match parent PRD version",
     )
     args = parser.parse_args()
+    # Before anything is written: a build that stops halfway leaves some skills with the new version.
+    wrong = [path for path in SKILLS if not path.is_file() or not re.match(r"^---\n.*?\n---\n", path.read_text(encoding="utf-8"), re.S)]
+    if wrong:
+        sys.exit("\n".join(f"missing, or without frontmatter: {path}" for path in wrong))
     version = read_prd_version() if args.check else bump_prd_version()
     built = date.today().isoformat()
     sha = git_sha()
     if args.check:
         for path in SKILLS:
-            if not path.is_file():
-                print(f"missing: {path}", file=sys.stderr)
-                sys.exit(1)
             check_skill(path, version)
         print(f"ok: spec bundle {version} on {len(SKILLS)} skill(s)")
         return
     changed = 0
     for path in SKILLS:
-        if not path.is_file():
-            print(f"missing: {path}", file=sys.stderr)
-            sys.exit(1)
         if stamp_skill(path, version, built, sha):
             changed += 1
     print(f"spec bundle {version} · sha {sha} · updated {changed}/{len(SKILLS)} skill(s)")

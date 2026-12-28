@@ -187,7 +187,7 @@
 <a id="dsgn-n--打分"></a><h4 id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> — 打分</h4>
 <p>两个工具算 SDD 的 test-plan（Scoring 一节）规定的两个分数。它们都不调用模型。</p>
 <p><a href="../../../../../../../tools/score_eval.py"><code>tools/score_eval.py</code></a> 给本仓库的一个 feature 打分，默认是 <code>docs/features/spec-driven-development</code>。 分数 1：标为 <code>python</code> 的规则，它运行和 spec 检查器一样的检查；标为 <code>llm</code> 的规则，它读已提交的复核结论文件，没有结论的规则算不通过，打印成 <code>unjudged</code>。 分数 2：标注的结论文件存在时读它，不存在时退回到工具内置的 10 个判断。标着 <code>method: python</code> 的标注（现在只有 BAD-A）总是用内置判断，也就是检查 <code>index_book</code>，不看结论文件（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-G">ARD-G</a>）。 两个结论文件只判过 SDD，所以给别的 feature 打分时不读它们。给的目录里没有 markdown 时，它报一句话，退出码 1。 它每条规则打印一行（<code>PASS</code> 或 <code>FAIL</code>、编号、细节），然后是 <code>score1 = P/T  gate=PASS</code> 或 <code>gate=FAIL</code>，再每条标注一行，最后是 <code>score2 = S/10</code>。 只有分数 1 满分时退出码才是 0。 6 条好的加 4 条坏的标注，公式能给出的最高分数 2 是 6.0。 <code>python</code> 规则查的是磁盘上的文件，不是某个 commit，所以分数 1 会随没提交的改动变。 它读结论文件时不比指纹，所以结论已经过期时，它照样按文件里记的结论打印 <code>gate=PASS</code>；结论新不新鲜只由测试 <code>test_judge_freshness.py</code> 管。 分数 2 只有给了 <code>--min-score2</code> 才影响退出码，仓库里没有任何地方传这个选项。 它需要 PyYAML，什么都不写。</p>
-<p><a href="../../../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 给一个生成出来的运行目录打分，目录是它唯一的参数。 生成的 spec 是独立的一套，所以它只用六个逐文件检查（<code>frontmatter</code>、<code>sections</code>、<code>change_log</code>、<code>decision_log</code>、<code>ids</code>、<code>size</code>）和 10 条标注里的 7 条。 它打印同样形式的行，只有六个检查都没有问题时退出码才是 0。 不给参数，或者给的目录里没有 markdown 时，它打印一行用法或错误，退出码 1。 它导入 <code>score_eval</code>，所以也需要 PyYAML。</p>
+<p><a href="../../../../../../../tools/score_run.py"><code>tools/score_run.py</code></a> 给一个生成出来的运行目录打分，目录是它唯一的参数。 生成的 spec 是独立的一套，所以它只用六个逐文件检查（<code>frontmatter</code>、<code>sections</code>、<code>change_log</code>、<code>decision_log</code>、<code>ids</code>、<code>size</code>）和 10 条标注里的 7 条。 六个检查只看有的文件，所以另加一项 <code>documents</code>：五种文档缺几种，就是几个问题。 它打印同样形式的行，只有这七项都没有问题时退出码才是 0。 不给参数，或者给的目录里没有 markdown 时，它打印一行用法或错误，退出码 1。 它导入 <code>score_eval</code>，所以也需要 PyYAML。</p>
 <p>机械闸门调用 <code>score_eval.py</code>，不调用 <code>score_run.py</code>。 另外调用 <code>score_eval.py</code> 的是 <a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 和测试 <code>test_score_eval.py</code>。 调用 <code>score_run.py</code> 的是 <a href="../../../../../../../tools/run_gold_eval.py"><code>tools/run_gold_eval.py</code></a>（用它的检查做修改轮）、<a href="../../../../../../../tools/render_eval_report.py"><code>tools/render_eval_report.py</code></a>、测试 <code>test_tst_d_exemplar.py</code>，以及测试 <code>test_tst_e_gold.py</code>；最后这个测试给最新的一批生成结果打分，没有任何生成结果时跳过自己。</p>
 <a id="dsgn-o--可读性运行"></a><h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — 可读性运行</h4>
 <p><a href="../../../../../../../tools/run_readability.py"><code>tools/run_readability.py</code></a> 测的是：一个只拿到这一篇文档的读者，能不能回答关于它的问题。 方法和通过条件是 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-v--本科生读得懂">TST-V</a>；本条只写运行约定。</p>
@@ -409,6 +409,11 @@
 </tr>
 <tr>
 <td>0.10.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-N">DSGN-N</a>：<code>score_run.py</code> 多查一项，五种文档是否都在；以前只有一篇 PRD 的目录也得满分</td>
+</tr>
+<tr>
+<td>0.11.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-Y">DSGN-Y</a>：<code>run_judged_cases.py f</code> 的每种输入默认跑 3 次，怎样算通过引用 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a>；<code>tstf.json</code> 多一个 <code>runs</code>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）</td>
 </tr>

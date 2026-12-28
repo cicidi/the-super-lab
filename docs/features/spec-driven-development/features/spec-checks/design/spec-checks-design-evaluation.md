@@ -159,7 +159,8 @@ SDD 决定本仓库只存一份清单（manifest）：一个小文件，写着�
 
 `tools/score_run.py` 给一个生成出来的运行目录打分，目录是它唯一的参数。
 生成的 spec 是独立的一套，所以它只用六个逐文件检查（`frontmatter`、`sections`、`change_log`、`decision_log`、`ids`、`size`）和 10 条标注里的 7 条。
-它打印同样形式的行，只有六个检查都没有问题时退出码才是 0。
+六个检查只看有的文件，所以另加一项 `documents`：五种文档缺几种，就是几个问题。
+它打印同样形式的行，只有这七项都没有问题时退出码才是 0。
 不给参数，或者给的目录里没有 markdown 时，它打印一行用法或错误，退出码 1。
 它导入 `score_eval`，所以也需要 PyYAML。
 
@@ -276,4 +277,5 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.7.1 | 2026-12-27 | DSGN-M、DSGN-O：两处补上引用，闸门分篇的 DSGN-T 和 SDD 的 TST-V（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.8.0 | 2026-12-27 | DSGN-M、DSGN-N：标着 `method: python` 的标注由脚本判，不问模型（ARD-G） |
 | 0.9.0 | 2026-12-27 | 订正 DSGN-M、DSGN-K、正文：说法和出处、现在的实现对齐 |
-| 0.10.0 | 2026-12-27 | DSGN-J、DSGN-Y：`run_judged_cases.py f` 的每种输入默认跑 3 次，怎样算通过引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；`tstf.json` 多一个 `runs`（SDD 的 ARD-EJ） |
+| 0.10.0 | 2026-12-27 | DSGN-N：`score_run.py` 多查一项，五种文档是否都在；以前只有一篇 PRD 的目录也得满分 |
+| 0.11.0 | 2026-12-27 | DSGN-J、DSGN-Y：`run_judged_cases.py f` 的每种输入默认跑 3 次，怎样算通过引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；`tstf.json` 多一个 `runs`（SDD 的 ARD-EJ） |
