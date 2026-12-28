@@ -151,11 +151,11 @@
 <td>spec 检查器检查 impl-plan 里任务状态和 test-plan 里测试结果的写法。没写状态或结果的旧任务和旧用例不报。</td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="#PRD-J">PRD-J</a> 没有规定命令行用哪个凭据：环境里同时有登录和密钥变量时它用哪一个，是 UNKNOWN，见 design 评测分篇的 <a class="id-ref" href="../design/spec-checks-design-evaluation.html#DSGN-Q">DSGN-Q</a>。 <a class="id-ref" href="#PRD-M">PRD-M</a> 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，不在这条需求里；另有一个已知的例外，<a href="../../../../../../../tools/tst_a_registry_stats.py"><code>tools/tst_a_registry_stats.py</code></a> 只报告数字，退出码永远是 0。</p>
+<p><a class="id-ref" href="#PRD-J">PRD-J</a> 没有规定命令行用哪个凭据：环境里同时有登录和密钥变量时它用哪一个，是 UNKNOWN，见 design 评测分篇的 <a href="../design/spec-checks-design-evaluation.html#dsgn-q--每一处调用模型的地方">DSGN-Q</a>。 <a class="id-ref" href="#PRD-M">PRD-M</a> 只管 Python 工具。机械闸门和三个 git 钩子是 shell 脚本，不在这条需求里；另有一个已知的例外，<a href="../../../../../../../tools/tst_a_registry_stats.py"><code>tools/tst_a_registry_stats.py</code></a> 只报告数字，退出码永远是 0。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>spec 文档必须遵守的规则、测试用例和打分公式：归 SDD。</li>
-<li>判分用哪个模型、怎么投票：归 SDD（它的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a> 和 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>）。</li>
+<li>判分用哪个模型、怎么投票：归 SDD（它的 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a> 和 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。</li>
 <li>生成和发布 spec 网站，以及给 skill 盖版本戳：归 SDD。</li>
 <li>auto-tdd、bug、spec-review 这几个 skill 本身，以及 skill 文件的格式规则：归 skill-factory 和 SDD。对照表是 <a href="../design/spec-checks-design-scope-and-risks.html">design 范围和风险分篇</a>的 <a class="id-ref" href="../design/spec-checks-design-scope-and-risks.html#DSGN-X">DSGN-X</a>。</li>
 <li>检查脚本怎么装、怎么用在别的仓库上：归 SDD（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cp">SDD 的 ARD-CP</a> 和 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）。</li>
@@ -164,7 +164,7 @@
 <h3 id="resources-needed">Resources Needed</h3>
 <p>入口的 <a href="spec-checks-prd.html#resources-needed">Resources Needed</a> 写了五项，其中三项是 <code>UNKNOWN</code>。本篇补上工具这一部分：</p>
 <ul>
-<li>限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用，按钩子的注释每次大约 75 万个字符。</li>
+<li>限制：UNKNOWN。要问 cicidi：模型调用有没有用量上限。push 前刷新一次结论是 10 次调用；每次发多少字符，见 design 闸门分篇的 <a href="../design/spec-checks-design-gates.html#dsgn-t--pre-push-钩子">DSGN-T</a>。</li>
 <li>偏好：判分用 Claude Haiku，经 <code>claude</code> 命令行调用，不用 DeepSeek（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dg">SDD 的 ARD-DG</a>）。别的偏好：UNKNOWN，要问 cicidi。</li>
 <li>时间：UNKNOWN。要问 cicidi：design 里列为未决问题的那些缺口，有没有要补上的期限。</li>
 <li>资源：一个能用的 <code>claude</code> 命令行，供判分、生成 gold（打分用的参照案例）和可读性运行使用。工具自己不读 API 密钥。</li>
@@ -205,6 +205,11 @@
 <td>0.4.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#PRD-I">PRD-I</a>：CI 不过就不能合并（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-F">ARD-F</a>）</td>
+</tr>
+<tr>
+<td>0.4.1</td>
+<td>2026-12-27</td>
+<td>Resources Needed：每次调用的字数不再写出，改为引用 design 的 <a class="id-ref" href="../design/spec-checks-design-gates.html#DSGN-T">DSGN-T</a>；<a class="id-ref" href="#PRD-J">PRD-J</a> 的说明和 Out of Scope 里三处编号补上链接（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

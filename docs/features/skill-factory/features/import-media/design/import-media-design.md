@@ -543,7 +543,7 @@ flowchart TD
 
 自动测试在 `tests/test_import_media.py`：位置怎么读，Takeout 选哪些包，以及用文件夹代替相机和 Drive 真跑脚本（复制、跳过、清单、坏的 zip）。真的相机和真的 Drive 没有自动测试（QUES-C），也没有评测集；SKILL.md 里没有 Test Scenarios 一节。
 能在真跑之前检查结果的只有脚本的 `--dry-run`，以及 DSGN-L 里那条 NICE：真跑之后再试跑一次。
-两个源文件里有三个测得的数字：USB 2 上约 30 MB/s（SKILL.md），以及 1.7 MB/s 对 34 MB/s（`import_media.py` 的注释）。
+两个源文件里有三个测得的数字：USB 2 上约 30 MB/s（SKILL.md；DSGN-D），以及从挂载路径读和用 `gio copy` 复制的两个速度（`import_media.py` 的注释；decision-history 的 [ARD-B](../decision-history/import-media-decision-history.md#ard-b)）。
 这些数字是哪一天、在哪一次运行里测的：UNKNOWN。
 这个 skill 到写本篇时真实跑过几次、导入了多少文件：UNKNOWN，要看日志目录里的运行日志和清单才知道。
 
@@ -551,7 +551,7 @@ flowchart TD
 
 整理、去重、改名照片库，归照片库项目。
 腾出相机或 Drive 的空间：本 skill 从不删除。
-手机和别的相机：只支持 GoPro 和 Takeout（以上三条见 SKILL.md 的 When NOT to Use 一节）。
+手机和别的相机：只支持 GoPro 和 Takeout（以上三条在 DSGN-A，出自 SKILL.md 的 When NOT to Use 一节）。
 `.tgz` 和 `.tar.gz` 格式的 Takeout 包：脚本只记一条警告，不处理（DSGN-J）。
 
 ## Further Notes
@@ -563,7 +563,7 @@ PRD 和 decision-history 是 2026-12-26 补写的，用户当初的原话和理�
 
 两个源文件只记了下面几个被放弃的做法；其他考虑过什么：UNKNOWN，没有记录。
 
-从挂载路径直接读相机文件：没有采用，测得比 `gio copy` 慢约 20 倍（`import_media.py` 的注释）。
+从挂载路径直接读相机文件：没有采用，测得比 `gio copy` 慢约 20 倍（`import_media.py` 的注释；[ARD-B](../decision-history/import-media-decision-history.md#ard-b)）。
 用 `rclone` 共用的 OAuth client：没有采用，它正在停用，2026-12-12 的一次登录被拒绝（DSGN-E）。
 手工用 `cp`、`rsync`、`unzip`：列为反模式，因为清单和标记会被跳过（DSGN-L）。
 把 GoPro 文件写进已有的 `data/gopro/DCIM`：列为反模式；每次导入用自己的 `import-<日期>` 目录（DSGN-B）。
@@ -624,3 +624,4 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 | — | 2026-12-26 | 补上 PRD 和 decision-history，各条款引用它们的编号；QUES-B 已定（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Testing Decisions 里两个测得的速度不再抄一遍，改成引用 ARD-B，USB 2 的速度注明出处 DSGN-D；Alternatives Considered 和 Out of Scope 各一句注明出处 ARD-B、DSGN-A（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

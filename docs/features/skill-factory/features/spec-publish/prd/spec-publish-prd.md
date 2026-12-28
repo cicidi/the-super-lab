@@ -15,8 +15,7 @@ agent 指读这份说明并照着做事的 AI 编程助手。
 实现见 [design](../design/spec-publish-design.md)，决策的来由见 [decision-history](../decision-history/spec-publish-decision-history.md)。
 写本篇时（2026-12-25），事实按 commit `98ae80f` 的 `skills/spec-publish/SKILL.md`（下称 SKILL.md）和 `skills/spec-publish/spec_publish.py`（下称旧脚本）核对。
 下文写 `SKILL.md:行号` 时，行号都按 commit `98ae80f`。
-加入本篇的这次改动（2026-12-25）在 SKILL.md 的第 29–30 行加了一行 `Spec:` 和一个空行；改动之后，原来第 29 行起的每一行，行号都比文中引用的大 2，文件共 83 行（commit `98ae80f` 是 81 行）。
-SKILL.md 在 2026-12-13 改过三次（commit `3da0c77`、`e36934e` 和合并提交 `4f0a8ea`），加入本篇的这次改动再给它加上 `Spec:` 一行；旧脚本自 commit `545f6f8`（2026-12-06，随 PR #10 合并）以来没有改过。
+加入本篇的那次改动（2026-12-25）之后行号差了多少、SKILL.md 和旧脚本各改过哪几次，见 design 的 [REF-VXS](../design/spec-publish-design.md#ref-vxs)；其中的 commit `545f6f8` 是随 PR #10 合并的。
 这两个文件没有说的事，本篇写 UNKNOWN，并写明要去问什么。
 下文"会话 27f2734d"指 2026-12-06 建这个 skill 的会话。
 会话记录的时间戳是 UTC（2026-12-07T07:27Z 起），本篇按 commit `545f6f8` 的本地日期写 2026-12-06。
@@ -28,11 +27,11 @@ SKILL.md 在 2026-12-13 改过三次（commit `3da0c77`、`e36934e` 和合并提
 用户要从一个地方进到所有项目的站点，并且不搬动这些文件。
 用户原话："我的所有spec 显得文档, 都统一发布,在project 下一个主页……每一个project 网页一层 每个project 一个spec , link 到我的spec html 不要改他们的文件位置"（用户 2026-12-06，会话 27f2734d）。
 现在的做法是把 spec 站点部署在本机，和 coworker dashboard 用同一个网站（SKILL.md:23-24）。
-本篇说网站在"本机"，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 design 的 DSGN-L。
+本篇说网站在"本机"，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 design 的 [DSGN-L](../design/spec-publish-design.md)。
 coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站；端口是同一台机器上区分不同网络服务的编号。
 walter-worker 是作者的另一个项目，不在本仓库；第 3 步用的链接脚本也属于它（SKILL.md:54-61）。
-`http://localhost:8099/specs/` 列出每个项目，`http://localhost:8099/specs/<项目>/` 显示其中一个（SKILL.md:24-25）。
-网站只链接到各项目自己的 `docs/book/html`，什么都不复制（SKILL.md:26-27）。
+`http://localhost:8099/specs/` 列出每个项目，`http://localhost:8099/specs/<项目>/` 显示其中一个（SKILL.md:24-25；PRD-A）。
+网站只链接到各项目自己的 `docs/book/html`，什么都不复制（SKILL.md:26-27；PRD-B）。
 2026-12-06 的第一版做法不同：旧脚本在 `~/project/index.html` 写一个主页，再由 `127.0.0.1:8098` 上单独的服务器提供（commit `545f6f8`）。
 2026-12-13 起改成现在的地址，原因记在 [SDD 的 ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)。
 SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的那套做法。
@@ -44,7 +43,7 @@ SDD 是 spec-driven development 的缩写，指本仓库从 spec 驱动开发的
 目标二：发布不搬动、不复制、不编辑任何项目的 spec 文件（PRD-B）。合并后更新主检出（PRD-E）和用户同意后重建页面（PRD-F）不算在内，理由见 PRD-B。
 目标三：网站上看到的是已经合并、并且已经重建过的内容（PRD-D、PRD-E、PRD-F）。这一条是从 SKILL.md 的步骤读出来的，用户没有单独说过。
 成功指标：用户没有给出可量化的指标，属于 UNKNOWN。
-SKILL.md 的第 4 步给了一个可检查的完成标准（SKILL.md:62-66）：链接脚本的输出里这个项目标着 `linked`，后面没有 `(pages out of date)`；请求 `http://localhost:8099/specs/<项目>/` 得到 HTTP 状态码 200，dashboard 设了密码时得到 401。
+SKILL.md 的第 4 步给了一个可检查的完成标准（SKILL.md:62-66）：链接脚本的输出里这个项目标着 `linked`，后面没有 `(pages out of date)`；请求 `http://localhost:8099/specs/<项目>/` 得到 HTTP 状态码 200，dashboard 设了密码时得到 401。现在检查哪几项，见 design 的 [DSGN-H](../design/spec-publish-design.md)。
 
 ## User Stories
 
@@ -139,3 +138,4 @@ SKILL.md 从 2026-12-25 起也写了 artifact 这一条（design 的 QUES-H）�
 | — | 2026-12-26 | PRD-H：链接脚本改用随 dashboard 安装的模块（skill-factory 的 ARD-O） |
 | — | 2026-12-26 | PRD-F：有 `docs/features/` 的仓库都问，不再要求仓库自己有建站脚本（SDD 的 ARD-DU，agent 定的） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | 开头的行号差和改动历史不再抄一遍，改成引用 design 的 [REF-VXS](../design/spec-publish-design.md#ref-vxs)；Overview 的 DSGN-L 带上链接，两个网址和「只链接」注明 PRD-A、PRD-B；Goals 的完成标准注明 design 的 DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

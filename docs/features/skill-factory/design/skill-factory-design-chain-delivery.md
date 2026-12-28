@@ -40,7 +40,7 @@ impl-plan 是 spec 里的实现计划，它的每个任务有一个 `IMPL-` 开�
 | [SDD pipeline design](../../spec-driven-development/features/pipeline/design/pipeline-design.md) 的 PIPE-E-A、PIPE-E-B、PIPE-E-C、PIPE-G | 进入 Downstream 阶段之前的三项检查，每个阶段推荐哪个 skill。Downstream 指决定做完以后写实现计划、测试计划和开工单的阶段 |
 | [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 的 PIPE-H-A 到 PIPE-H-F | tracker 放在哪里，issue 带什么标签，怎么认领，怎么交接 |
 | 本 feature 的 [ARD-M](../decision-history/skill-factory-decision-history.md#ard-m) 末尾的表 | 两条链跟着做的决定，各记在哪个 feature 的哪一条 |
-| [namespace 分篇](skill-factory-design-namespace.md) 的 DSGN-BE、DSGN-BG | skill 分成哪三个包，skill 之间怎么互相称呼 |
+| [namespace 分篇](skill-factory-design-namespace.md) 的 DSGN-BE、DSGN-BG | skill 分成哪几个包，skill 之间怎么互相称呼 |
 
 ## 链上的 skill 和交接
 
@@ -62,7 +62,7 @@ to-spec 和 to-tickets 两个 skill 已经不存在，它们在 2026-11-24 被 s
 这条链的上游是 wayfinder，它在[写 spec 之前的 skill 链](skill-factory-design-chain-before-spec.md)上。链上的审查用到 matt-code-review，它的源文件不在本仓库（skill catalog 的 DSGN-AH）。
 
 包（plugin）是 Claude Code 安装 skill 的单位。Claude Code 把包名加在 skill 名字前面，例如 `/the-super-lab:spec-ticket` 和 `/mattpocock-skills:implement`；不带前缀的名字也能用。
-源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节；[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)）。
+源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（namespace 分篇的 [DSGN-BD](skill-factory-design-namespace.md)、DSGN-BF 和 DSGN-BG；`CONVENTIONS.md` 的 Source Repo vs Deployed Copies 一节；[ARD-I](../decision-history/skill-factory-decision-history.md#ard-i)）。
 源目录分成 `skills/` 和 `import-skills/`，是 [ARD-G](../decision-history/skill-factory-decision-history.md#ard-g) 定的。
 implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包里。一个包里的 skill 不能用路径读另一个包里的文件，所以 implement 提到 spec-organize 的文件时只写 skill 名和文件名（`import-skills/implement/SKILL.md` 的 Skill Dependencies 一节）。两个包一起安装（namespace 分篇的 DSGN-BG）。
 
@@ -86,9 +86,9 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 | 12 | implement 交给下一个会话 | 提前停下、PR 合并以后、会话快结束时，还剩什么没做 | spec-ticket 的 `handoff` 在这个 feature 的总 issue 下写一条交接评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 handoff 小节 |
 | 13 | PR 合并以后交给 spec-publish | 合并进主干的 spec 和它的 HTML 页面 | 本机网站 `http://localhost:8099/specs/` 上这个项目的站点 | wayfinder 的 SKILL.md 的 Spec site 一节；`skills/spec-publish/SKILL.md` 的 Process 一节。详见 DSGN-BT |
 
-要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 `coworker tracker resolve`。这条命令用不了时才读 `tracker:` 一行，先读项目的 `CLAUDE.local.md`，再读 `~/.claude/CLAUDE.md`；两处都没有时用本地 tracker。wayfinder 和 implement 用同一个办法（`skills/spec-ticket/SKILL.md` 的 Process 第 3 步；提交 `49686d9`，2026-12-16）。
+要知道第 5 步的 tracker 是哪一个，spec-ticket 先运行 walter-worker 的命令 `coworker tracker resolve`。这条命令用不了时到哪里找，见 SDD pipeline 的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。wayfinder 和 implement 用同一个办法（`skills/spec-ticket/SKILL.md` 的 Process 第 3 步；提交 `49686d9`，2026-12-16）。
 SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用（[SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）。
-本地 tracker 用于离线和测试，工单是仓库外 `~/.coworker/tracker/<f>/issues/` 下的 markdown 文件，不再放在 feature 的 `raw/state/` 目录里（`skills/spec-ticket/SKILL.md` 的 Adapters 一节里 local 小节）。
+本地 tracker 用于离线和测试（SDD pipeline 的 PIPE-H-A），工单是仓库外 `~/.coworker/tracker/<f>/issues/` 下的 markdown 文件，不再放在 feature 的 `raw/state/` 目录里（`skills/spec-ticket/SKILL.md` 的 Adapters 一节里 local 小节）。
 第 6、11、12 步里，implement 自己不碰 tracker，每一次改动都通过 spec-ticket 的操作来做（`import-skills/implement/SKILL.md` 的 Ticket status 一节）。在 Jira 上这些操作没有实现，要手工移动 issue 和写交接。
 tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的（同一节的末尾）。
 
@@ -141,7 +141,7 @@ implement 把写代码转给 auto-tdd（implement design 的 DSGN-H；[implement
 
 spec 的 HTML 页面由 `python3 tools/build_sdd_site.py` 生成，生成的页面和 markdown 一起提交（DSGN-BQ）。
 PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 上，这一步用 spec-publish（[SDD 的 ARD-DA](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)）。
-这个网站显示的是每个仓库的主检出，所以 spec-publish 先在主检出里运行 `git pull --ff-only`，必要时问用户要不要重建页面，再运行 walter-worker 的链接脚本，最后检查页面打得开（`skills/spec-publish/SKILL.md` 的 Process 一节）。
+这个网站显示的是每个仓库的主检出。spec-publish 按哪几步更新它，见 spec-publish 的 [DSGN-C](../features/spec-publish/design/spec-publish-design.md)（`skills/spec-publish/SKILL.md` 的 Process 一节）。
 它不搬动、不复制、也不修改项目的 spec 文件。
 
 链上的 skill 里，只有 wayfinder 的 SKILL.md 在 Spec site 一节里点了 spec-publish 的名字。implement 和 spec-write 的 `SKILL.md` 都没有提它；`skills/SDD-DELIVERABLES.md` 只在 skill 清单里列了它。
@@ -161,3 +161,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | 状态的关键字改写成英文（SDD 的 ARD-DX） |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.3 | 2026-12-27 | DSGN-BO 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BP 的 tracker 找法引用 SDD 的 PIPE-H-A，DSGN-BT 的步骤引用 spec-publish 的 DSGN-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

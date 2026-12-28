@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="grill-with-docs--需求">grill-with-docs — 需求</h2>
-<p>本篇从过去的对话和提交记录里，整理用户对 <code>grill-with-docs</code> 这个 skill 的需求。 2026-12-12 起本 skill 并入 research 的访谈方法，决定见 decision-history 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>。 实现见 <a href="../design/grill-with-docs-design.html">design</a>。 决策的来由见 <a href="../decision-history/grill-with-docs-decision-history.html">decision-history</a>。 Claude Code 会话原文没有保留；下文引用 <code>~/.claude/history.jsonl</code> 里的会话 id 前缀和时间。</p>
+<p>本篇从过去的对话和提交记录里，整理用户对 <code>grill-with-docs</code> 这个 skill 的需求。 2026-12-12 起本 skill 并入 research 的访谈方法，决定见 decision-history 的 <a href="../decision-history/grill-with-docs-decision-history.html#ard-i">ARD-I</a>。 实现见 <a href="../design/grill-with-docs-design.html">design</a>。 决策的来由见 <a href="../decision-history/grill-with-docs-decision-history.html">decision-history</a>。 Claude Code 会话原文没有保留；下文引用 <code>~/.claude/history.jsonl</code> 里的会话 id 前缀和时间。</p>
 <h3 id="overview">Overview</h3>
 <p>grilling（拷问式访谈）指 agent 一个接一个地追问用户，直到计划或设计足够清楚。 <code>grill-with-docs</code> 跑一次这种访谈，并借 <code>domain-modeling</code> 把术语和决策当场写进文档。 这个 skill 来自 Matt Pocock 的 mattpocock/skills，于 2026-08-02 导入（commit 6835420）。 需求起点是同日的会话 d8d2da7f：用户在学习 wayfinder，问&quot;grill with docs , what does this do?&quot;（10:15）。 它调用的 <code>/grilling</code> 于 2026-11-24 从上游 commit fa460cb 补导到 <code>skills/grilling/</code>（decision-history 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-G">ARD-G</a>）。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
@@ -91,6 +91,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>Resources Needed 直接写出 <code>/grilling</code> 和 <code>/domain-modeling</code> 现在的位置，不再指向 Overview，那里只写了前者当时的位置</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>开头「决定见 decision-history 的 <a class="id-ref" href="../decision-history/grill-with-docs-decision-history.html#ARD-I">ARD-I</a>」带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -130,7 +130,7 @@
 <ul>
 <li>本篇的规则会摘要写进 <code>SPEC-STANDARD.md</code> 和 <a href="../../../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a>；reader design 的规则摘要写进 <a href="../../../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a>。spec-write 和 spec-review 读的是这三份摘要（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BX">ARD-BX</a>）。摘要和本篇不一致时，先改本篇，再改摘要。</li>
 <li>格式类的 <span class="lvl lvl--must">MUST</span> 由检查脚本执行；内容类的问题由 spec-review 报告。</li>
-<li>how-to 暂不做机械检查；其他五种文档按 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 检查。</li>
+<li>how-to 暂不做机械检查；其他类型按 <a href="#dsgn-e--格式">DSGN-E</a> 的必需章节表检查。</li>
 <li>已有的不合规文档不迁移，只报告（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a>）。</li>
 <li>本篇是一份纯标准，「子问题归属表」不适用（pipeline design 的 PIPE-L 允许这样注明）。还没定的事项和它们的负责人见 <a href="#open-questions">Open Questions</a>。</li>
 </ul>
@@ -275,7 +275,7 @@
 <p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。<code>## Open Questions</code> 一节里表格的行也不计入（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。超过上限就算失败，处理方法是：</p>
 <p>流程图代码块这样认：开头一行正好是三个反引号加 <code>mermaid</code>，结尾一行是三个反引号；块里第一条既不是空行、也不以 <code>%%</code> 开头的行，以 <code>flowchart</code> 或 <code>graph</code> 开头。以 <code>%%</code> 开头的行是 Mermaid 的注释或配置。符合的整块连同开头和结尾两行都不计入。别的写法都照常计入：别的 Mermaid 图，写在别的代码块里当例子的流程图，没有结尾一行的块。</p>
 <ol>
-<li>先按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减：从 L4 开始删，L1 永远不删。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
+<li>先按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
 <li>删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。</li>
 <li>入口文件必须链到各分篇（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BQ">ARD-BQ</a>）。拆分时如果名字撞车，见 <a class="id-ref" href="#DSGN-K">DSGN-K</a>。</li>
 </ol>
@@ -395,7 +395,7 @@ type: prd | design | impl-plan | test-plan | decision-history | how-to | report
 state: draft | final
 final_date: YYYY-MM-DD   # state 是 final 时必填
 ---</code></pre>
-<p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-D">DSGN-D</a>。</p>
+<p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="../../research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
 <p><strong>必需章节（<span class="lvl lvl--must">MUST</span>）。</strong> 每种文档必须有下面这些 <code>##</code> 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>类型</th>
@@ -539,7 +539,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>Change Log 的行全都早于 2026-12-27 时，可以没有这一列，下一次修改时再加。这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 <code>0.1.0</code>（已定稿的记 <code>1.0.0</code>）。frontmatter 的 <code>version</code> 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
 <li>检查脚本 <code>change_log</code> 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。</li>
 </ul>
-<p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。文档新建、删除、移动后，重新生成 INDEX。</p>
+<p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。什么时候重新生成 INDEX，见 <a href="#dsgn-d--index-和-book">DSGN-D</a>。</p>
 <a id="dsgn-f--编号以及怎么改已有正文"></a><h5 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 编号，以及怎么改已有正文</h5>
 <p>需要被引用的条目都用「前缀加字母」编号，字母按 Excel 列号的顺序：<code>A</code> 到 <code>Z</code>，接着 <code>AA</code> 到 <code>AZ</code>，再 <code>BA</code>……可以在已有条目之间插入新编号。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -583,7 +583,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td><code>REF-KQT</code></td>
 </tr>
 </tbody></table></div>
-<p>研究类题目的前缀见 research-standard design 的 <a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-E">DSGN-E</a>。</p>
+<p>研究类题目的前缀见 research-standard design 的 <a href="../../research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。</p>
 <p><code>REF</code> 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 的「引用」。出处只改措辞、意思没变的，<code>REF</code> 编号不变。</p>
 <p><strong>编号永不改（<span class="lvl lvl--must">MUST</span>）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 <a class="id-ref" href="#DSGN-J">DSGN-J</a> 处理。</p>
 <p><strong>迁移时留对照（<span class="lvl lvl--must">MUST</span>）。</strong> 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</p>
@@ -592,7 +592,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>整体设计的例外。</strong> parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要编号（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ac">ARD-AC</a>）。</p>
 <p><strong>检查方法。</strong> <code>ids.py</code> 检查文档里有没有 <code>PRD-1</code> 这类数字编号，有就报错。</p>
 <p><strong>改已有正文（<span class="lvl lvl--must">MUST</span>，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）；正文的旧版本从 git 历史里找。错别字直接改（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
-<p>AI 每次改动的大小上限（不超过 10 行，并且不超过 200 字符）不归本篇管，见 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>。</p>
+<p>AI 每次改动的大小上限不归本篇管，见 parent design 的 <a href="../../../design/spec-driven-development-design.html#dsgn-a">DSGN-A</a>。</p>
 <hr>
 <a id="dsgn-g--冲突时以谁为准"></a><h4 id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> — 冲突时以谁为准</h4>
 <p>不设一个「全局唯一的真相来源」，而是按关注点分：每类事实认一份文档为准。两份文档不一致时，按「发现、报告、问人」处理：不能悄悄改掉其中一份，也不能默认 design 一定比代码对。</p>
@@ -664,7 +664,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p><strong>顺序。</strong> 新决定写在 Decision Log 的最上面，越往下越早。</p>
 <p><strong>每条都有一节说明（<span class="lvl lvl--must">MUST</span>）。</strong> 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。</p>
 <p><strong>编号。</strong> <code>ARD-</code> 加字母（<a class="id-ref" href="#DSGN-F">DSGN-F</a>），分配后不能改。表格里的编号和 <code>### ARD-A — …</code> 小节标题里的编号一致。</p>
-<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。这是整套 spec 里唯一使用删除线的地方（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）；研究类题目的 judgment-log 相当于 decision-history，也这样用；它目录下的 evidence 文件同样可以用（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>）。</p>
+<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。哪些文件可以用删除线，见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a> 的「改已有正文」（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）。</p>
 <p><strong>依赖哪些决定（<span class="lvl lvl--nice">NICE</span>）。</strong> 2026-12-27 起的新决定，在附录里写一行 <code>**Depends on:** ARD-X, ARD-Y</code>，列出它靠哪几条决定才成立；一条都没有就写 <code>none</code>（parent PRD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AB">PRD-AB</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。依赖别的 feature 的决定，写成 <code>&lt;feature&gt;/ARD-X</code>。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。</p>
 <p><strong>被依赖的决定变了（<span class="lvl lvl--nice">NICE</span>）。</strong> 检查脚本 <code>decision_deps</code> 找出两种决定：被划掉的，和文字跟 git 里上一次提交不同的。它点名依赖它们的每一条决定，隔着几条的间接依赖也算。人对点名的每一条选保留、改或作废，记在那一条的附录里：</p>
 <pre><code>**Dependency review:** ARD-X 2026-12-28 keep: &lt;原因&gt;</code></pre>
@@ -781,7 +781,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>）。</li>
 </ul>
 <a id="dsgn-o--report-怎么写"></a><h4 id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> — report 怎么写</h4>
-<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。 做法：<code>.gitignore</code> 忽略 <code>docs/features/**/report/</code>，要提交的那一份用 <code>git add -f</code>；网站和 INDEX 只收提交了的。只有 <code>report</code> 的 feature 不要求有其他类型。 想看本地那一份的网页，运行 <code>python3 tools/build_sdd_site.py --report &lt;文件&gt;</code>，它在旁边生成 <code>&lt;文件名&gt;.page.html</code>，图会画出来；别的仓库里的报告也可以。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 <a class="id-ref" href="#QUES-E">QUES-E</a>。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 建议 100 到 400 行，上限 800 行（agent 定，见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。日志原文只摘要用到的几行，全文留在 <code>raw/evidence/</code>。</p>
+<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。 做法：<code>.gitignore</code> 忽略 <code>docs/features/**/report/</code>，要提交的那一份用 <code>git add -f</code>；网站和 INDEX 只收提交了的。只有 <code>report</code> 的 feature 不要求有其他类型。 想看本地那一份的网页，运行 <code>python3 tools/build_sdd_site.py --report &lt;文件&gt;</code>，它在旁边生成 <code>&lt;文件名&gt;.page.html</code>，图会画出来；别的仓库里的报告也可以。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 <a class="id-ref" href="#QUES-E">QUES-E</a>。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 的建议行数和上限见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 的行数表（agent 定，见 <a class="id-ref" href="#QUES-F">QUES-F</a>）。日志原文只摘要用到的几行，全文留在 <code>raw/evidence/</code>。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>测试见 parent 的 <a href="../../../test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill，不是本篇。本篇所有的 <span class="lvl lvl--must">MUST</span> 和禁止事项，由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -1282,6 +1282,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.8.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：新增「引用」，精简一条跟着改；<a class="id-ref" href="#DSGN-F">DSGN-F</a>：加 <code>REF</code> 编号；<a class="id-ref" href="#DSGN-I">DSGN-I</a>：L4 一行的「引用」改成「摘抄的资料」（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）。用户说这次是大规模改动，按例外做（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
+</tr>
+<tr>
+<td>0.8.1</td>
+<td>2026-12-27</td>
+<td>Implementation Decisions、<a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-O">DSGN-O</a> 里重复写的句子改成引用本篇的 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a>、<a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-F">DSGN-F</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a> 和 parent design 的 <a class="id-ref" href="../../../design/spec-driven-development-design.html#DSGN-A">DSGN-A</a>；指向 research-standard 的 <a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-B">DSGN-B</a>、<a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-D">DSGN-D</a>、<a class="id-ref" href="../../research-standard/design/research-standard-design.html#DSGN-E">DSGN-E</a> 的三处加上链接（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

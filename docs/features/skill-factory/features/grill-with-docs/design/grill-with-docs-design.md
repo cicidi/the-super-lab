@@ -75,13 +75,13 @@ SDD 评测矩阵 TST-J 有 grill-docs 一行，用来比较加不加本 skill �
 
 ## Out of Scope
 
-需求已经很清楚、或用户只想要一个快速回答时，不用本 skill（SKILL.md 的 `when_not_to_use`）。
+什么时候不用本 skill，见 DSGN-A（SKILL.md 的 `when_not_to_use`）。
 改写原版正文不在范围内（PRD-C）。
 
 ## Further Notes
 
 需求见 [PRD](../prd/grill-with-docs-prd.md)，决策见 [decision-history](../decision-history/grill-with-docs-decision-history.md)。
-domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者都随 ARD-G 一起解决。
+domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者都随 [ARD-G](../decision-history/grill-with-docs-decision-history.md#ard-g) 一起解决。
 
 ## Alternatives Considered
 
@@ -92,7 +92,7 @@ domain-modeling（其 QUES-C）和 wayfinder 同样调用 `/grilling`，三者�
 ## Drawbacks
 
 正文只有一句，行为完全取决于两个被调用的 skill；缺一个，本 skill 就只剩一个名字（DSGN-C）。
-没有结束条件，访谈何时停全凭 agent 和用户判断。
+没有结束条件（DSGN-B），访谈何时停全凭 agent 和用户判断。
 
 ## Risks and Mitigations
 
@@ -132,3 +132,4 @@ skill 目录已删除；要找回 `SKILL.md`，用 `git show 3591ea7:skills/gril
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | 开头、DSGN-C 和回退一节写明两个 skill 目录已删除；DSGN-F 和风险表跟上 QUES-D、QUES-C 的答案。更正 2026-12-25 一行：QUES-C 没有留着，同一天已定（commit 91081cf） |
 | 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.1.4 | 2026-12-27 | Out of Scope 不再抄「什么时候不用」，改成引用 DSGN-A；Further Notes 的 ARD-G 带上链接；Drawbacks 的「没有结束条件」注明 DSGN-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

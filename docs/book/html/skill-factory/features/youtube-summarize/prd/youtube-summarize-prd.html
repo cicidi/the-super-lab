@@ -58,7 +58,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>SKILL.md 列出不用本 skill 的情况：60 秒以内的 Shorts、要下载视频本身、非公开视频。 超过 2 小时的视频不在这里，用户确认后可以处理，见 <a class="id-ref" href="#PRD-K">PRD-K</a>。 对话里没有找到用户划这些范围的原话，出处属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>本机要装 youtube-transcript-api、yt-dlp、ffmpeg、openai-whisper 和 easyocr（SKILL.md 的 Prerequisites 一节）。 最好有 NVIDIA 显卡（<a class="id-ref" href="#PRD-D">PRD-D</a>）。抓元数据和评论要用 Playwright 浏览器。不需要 API key。 人力上，用户只给链接；视频超过 1 小时，用户会收到提醒；超过 2 小时，用户要回答一次是否继续（SKILL.md 的 Quality Gates）。</p>
+<p>本机要装 youtube-transcript-api、yt-dlp、ffmpeg、openai-whisper 和 easyocr（SKILL.md 的 Prerequisites 一节）。 最好有 NVIDIA 显卡（<a class="id-ref" href="#PRD-D">PRD-D</a>）。抓元数据和评论要用 Playwright 浏览器。不需要 API key。 人力上，用户只给链接；视频太长时，用户会收到提醒，或者要回答一次是否继续，见 <a class="id-ref" href="#PRD-K">PRD-K</a>（SKILL.md 的 Quality Gates）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -89,6 +89,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Resources Needed 不再抄两条时长线，改成引用 <a class="id-ref" href="#PRD-K">PRD-K</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -62,7 +62,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>这三类请求不用本 skill：已有成稿、只需拼一段 30 到 60 秒的短视频；只要一份文字摘要；材料是单个 PDF，而且没有演示意图。 出处是 SKILL.md 的 When NOT to Use 一节；用户划这条范围的原话没有找到，属于 UNKNOWN。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>生成视频和图片要 Seedance、Gemini 等模型的 API key（<a class="id-ref" href="#PRD-D">PRD-D</a>）；拼接视频要 ffmpeg（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 发布要各平台的 API 权限，没有时手动上传（<a class="id-ref" href="#PRD-J">PRD-J</a>）。人力上，每个检查点都需要用户审阅（<a class="id-ref" href="#PRD-G">PRD-G</a>）。</p>
+<p>生成视频和图片要 Seedance、Gemini 等模型的 API key（<a class="id-ref" href="#PRD-D">PRD-D</a>）；拼接视频要 ffmpeg（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 发布要各平台的 API 权限，没有时手动上传（<a class="id-ref" href="#PRD-J">PRD-J</a>；design 的 <a href="../design/create-video-workflow-design.html">DSGN-H</a>）。人力上，每个检查点都需要用户审阅（<a class="id-ref" href="#PRD-G">PRD-G</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -98,6 +98,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Resources Needed：没有 API 时手动上传这一句注明出处 design 的 <a class="id-ref" href="../design/create-video-workflow-design.html#DSGN-H">DSGN-H</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

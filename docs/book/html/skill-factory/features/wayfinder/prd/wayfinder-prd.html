@@ -60,9 +60,9 @@
 <p><strong id="PRD-N"><a id="prd-n"></a><a class="id-ref" href="#PRD-N">PRD-N</a> 点名的 skill 不存在时要说明。</strong> 用户点名用某个 skill 来替代，而项目里没有它时，说明没有，再问一次，不自己改用默认的。 用户 2026-12-25：「告诉我没有这个 skill，再问一次」（design 的 <a class="id-ref" href="../design/wayfinder-design.html#QUES-I">QUES-I</a>）。</p>
 <p><strong id="PRD-O"><a id="prd-o"></a><a class="id-ref" href="#PRD-O">PRD-O</a> 不认识的工单系统停下问。</strong> 仓库没有写明工单系统怎么操作时，GitHub 照已有的做法，别的系统停下问用户。 用户 2026-12-25：「GitHub 就照已有的做法，别的系统停下问我」（design 的 <a class="id-ref" href="../design/wayfinder-design.html#QUES-H">QUES-H</a>）。本地文件也照已有的写法，这是 agent 补的。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>wayfinder 不做执行。用户问&quot;so wayfinder is just assign the work , but not do the work?&quot;（14:46）；SKILL.md 的 Plan, don&#x27;t do 一节确认这点。 导入 spec 写明不导入 setup-matt-pocock-skills（改用 ai-coworker 的 init）和 triage（wayfinder 用不到）（commit 0f3ede7 第 11 节）。 to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入了，见各自 PRD 的 <a class="id-ref" href="#PRD-A">PRD-A</a>。</p>
+<p>wayfinder 不做执行。用户问&quot;so wayfinder is just assign the work , but not do the work?&quot;（14:46）；SKILL.md 的 Plan, don&#x27;t do 一节确认这点。 导入 spec 写明不导入 setup-matt-pocock-skills（改用 ai-coworker 的 init）和 triage（wayfinder 用不到）（commit 0f3ede7 第 11 节）。 to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入了，见 to-spec 的 <a href="../../to-spec/prd/to-spec-prd.html">PRD-A</a>、to-tickets 的 <a href="../../to-tickets/prd/to-tickets-prd.html">PRD-A</a>、implement 的 <a href="../../implement/prd/implement-prd.html">PRD-A</a>。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>需要一个 issue tracker 和能操作它的工具；SKILL.md 的接口表默认用 <code>gh</code> 命令行操作 GitHub Issues（<a class="id-ref" href="#PRD-E">PRD-E</a>）。 人力上，grilling 和 prototype 两类 brief 必须有人在场回答（SKILL.md 的 Brief Types 一节）。</p>
+<p>需要一个 issue tracker 和能操作它的工具；SKILL.md 的接口表默认用 <code>gh</code> 命令行操作 GitHub Issues（<a class="id-ref" href="#PRD-E">PRD-E</a>；design 的 <a href="../design/wayfinder-design.html">DSGN-F</a>）。 人力上，grilling 和 prototype 两类 brief 必须有人在场回答（design 的 <a href="../design/wayfinder-design.html">DSGN-D</a>；SKILL.md 的 Brief Types 一节）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -88,6 +88,11 @@
 <td>0.1.0</td>
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>）</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-27</td>
+<td>Out of Scope 提到的三个 <a class="id-ref" href="#PRD-A">PRD-A</a> 带上链接；Resources Needed 的两句注明出处 design 的 <a class="id-ref" href="../design/wayfinder-design.html#DSGN-F">DSGN-F</a>、<a class="id-ref" href="../design/wayfinder-design.html#DSGN-D">DSGN-D</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

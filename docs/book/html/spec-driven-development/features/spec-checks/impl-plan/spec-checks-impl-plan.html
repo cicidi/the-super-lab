@@ -84,7 +84,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <code>python3 tools/verify_gates.py</code> 打印 <code>ALL GATES PASS</code>，退出码 0。2026-12-25 运行，成立。</p>
 <a id="impl-i--l1-内容检查"></a><h3 id="IMPL-I"><a id="impl-i"></a><a class="id-ref" href="#IMPL-I">IMPL-I</a> — L1 内容检查</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（commit <code>4426061</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-N">IMPL-N</a></p>
-<p><a href="../../../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>（design spec 检查分篇的 <a class="id-ref" href="../design/spec-checks-design-rules.html#DSGN-I">DSGN-I</a>）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 <span class="lvl lvl--must">MUST</span> 行。较旧的版本默认是 <code>HEAD~1</code>，较新的版本默认是磁盘上的文件；<code>--base</code> 和 <code>--head</code> 可以指定任意两个 commit。 这一块是在 SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-T">IMPL-T</a> 下做的。</p>
+<p><a href="../../../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>（design spec 检查分篇的 <a href="../design/spec-checks-design-rules.html#dsgn-i--l1-内容检查">DSGN-I</a>）。它比较 spec 目录的两个版本，报告消失了的带编号条目和变少了的 <span class="lvl lvl--must">MUST</span> 行；默认比哪两个版本、怎么指定，写在那一条里。 这一块是在 SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-T">IMPL-T</a> 下做的。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>python3 -m pytest -q skills/spec-organize/tests/test_tst_x_l1_delta.py</code> 全部通过；<code>python3 tools/check_l1_delta.py</code> 在相对 <code>HEAD~1</code> 没有删掉条目的检出里打印 <code># findings: 0</code>。2026-12-25 运行，两条都成立。</p>
 <a id="impl-j--skill-检查脚本和它的-workflow"></a><h3 id="IMPL-J"><a id="impl-j"></a><a class="id-ref" href="#IMPL-J">IMPL-J</a> — skill 检查脚本和它的 workflow</h3>
 <p><strong>状态：</strong> 已完成 2026-12-25（commit <code>bba875c</code>） <strong>依赖：</strong> 无 <strong>挡住：</strong> <a class="id-ref" href="#IMPL-G">IMPL-G</a></p>
@@ -104,7 +104,7 @@
 <p class="impl-verify"><strong>Verify:</strong> 给 <code>ids</code> 检查加一个含 <code>PRD-F1</code> 的反例，<code>python3 tools/run_neg_fixtures.py</code> 通过，反例个数比现在多 1；上面说的编号都换掉以后，<code>python3 tools/run_spec_checks.py docs/features</code> 打印 <code># findings: 0</code>。</p>
 <a id="impl-n--在一道闸门里运行-l1-内容检查"></a><h3 id="IMPL-N"><a id="impl-n"></a><a class="id-ref" href="#IMPL-N">IMPL-N</a> — 在一道闸门里运行 L1 内容检查</h3>
 <p><strong>状态：</strong> 不做 2026-12-25（<a class="id-ref" href="../design/spec-checks-design.html#QUES-E">QUES-E</a> 的回答：继续手工运行） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-F">IMPL-F</a>、<a class="id-ref" href="#IMPL-I">IMPL-I</a> <strong>挡住：</strong> 无</p>
-<p>现在没有闸门运行 <a href="../../../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>。 这个任务原本要把它放进机械闸门或者某个钩子。 放在哪一道闸门，决定了要给它哪两个版本：它默认拿 <code>HEAD~1</code> 和磁盘上的文件比，<code>--base</code> 和 <code>--head</code> 可以指定两个 commit。</p>
+<p>现在没有闸门运行 <a href="../../../../../../../tools/check_l1_delta.py"><code>tools/check_l1_delta.py</code></a>。 这个任务原本要把它放进机械闸门或者某个钩子。 放在哪一道闸门，决定了要给它哪两个版本；默认比哪两个、怎么指定，见 design spec 检查分篇的 <a href="../design/spec-checks-design-rules.html#dsgn-i--l1-内容检查">DSGN-I</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> 做一个删掉了带编号条目、又没有在 decision-history 里写明原因的 spec 改动，选定的那道闸门拦下它并点出少了的编号。</p>
 <a id="impl-o--ci-检查结论本身不只是新不新鲜"></a><h3 id="IMPL-O"><a id="impl-o"></a><a class="id-ref" href="#IMPL-O">IMPL-O</a> — CI 检查结论本身，不只是新不新鲜</h3>
 <p><strong>状态：</strong> 已完成 2026-12-25（PR #42） <strong>依赖：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a> <strong>挡住：</strong> 无</p>
@@ -164,6 +164,11 @@
 <td>0.4.5</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#IMPL-A">IMPL-A</a>：检查另一个仓库时读那个仓库的树（design 的 <a class="id-ref" href="../design/spec-checks-design-rules.html#DSGN-C">DSGN-C</a>）</td>
+</tr>
+<tr>
+<td>0.4.6</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#IMPL-I">IMPL-I</a>、<a class="id-ref" href="#IMPL-N">IMPL-N</a>：默认比哪两个版本、怎么指定，不再写出，改为引用 design 的 <a class="id-ref" href="../design/spec-checks-design-rules.html#DSGN-I">DSGN-I</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

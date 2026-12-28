@@ -59,7 +59,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 再检查依赖：列出原文引用的每个 skill 和文件（如 `/domain-modeling`、`LOGIC.md`），缺的一并导入（导入前同样先读一遍），或在报告里标出（ARD-J）。
 导入时不写 spec（PRD-L、skill-factory 的 ARD-J）；导入的 skill 以后要改时，按 DSGN-B 先补 spec。
 最后报告哪些改了、哪些原样保留、出处和依赖情况。
-第一次从某个仓库导入时，这个仓库还需要自己的包（skill-factory 的 DSGN-BH），在报告里写明还差哪两处。
+第一次从某个仓库导入时，这个仓库还需要自己的包（skill-factory 的 [DSGN-BH](../../../design/skill-factory-design-namespace.md)），在报告里写明还差哪两处。
 
 **DSGN-D list。** 在 the-super-lab 的检出里列出三个目录下的 `SKILL.md`，显示每个 skill 的名字、目录和描述。
 原来运行 `coworker skill list`，但它只列 walter-worker 自己的 skill，本仓库的一个也没有。
@@ -466,3 +466,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.4.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.4.2 | 2026-12-27 | 开头和 Flow 一节不再说正文停在 2026-12-25 的版本 |
 | 0.4.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.4.4 | 2026-12-27 | DSGN-C 里 skill-factory 的 DSGN-BH 带上链接（SDD 的 ARD-EF） |

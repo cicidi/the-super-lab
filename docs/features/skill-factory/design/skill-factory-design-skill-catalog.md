@@ -136,15 +136,13 @@ flowchart LR
 
 **DSGN-AJ 断边。**
 现在没有断边。2026-11-24 初版列出的 11 种断掉的引用，都已经修好，或者随 skill 一起移除。
-以后由 `tools/check_skills.py` 在改到 skill 的 pull request 上检查（[verify-upgrade 篇](skill-factory-design-verify-upgrade.md)的 DSGN-W）。
+以后由 `tools/check_skills.py` 在 pull request 上检查（[verify-upgrade 篇](skill-factory-design-verify-upgrade.md)的 DSGN-W；什么时候跑见同一篇的 DSGN-X）。
 
 ## 流水线
 
 **DSGN-AK wayfinder 交付流水线。**
 这是本仓库最完整的一条流水线，从模糊的想法一直走到代码，顺序见 DSGN-AI。
-有不确定的决策时，wayfinder 先建一张地图；事情已经清楚时不建地图，直接由 spec-ticket 开一张工单。
-spec-ticket 为每条 IMPL-* 开一张子工单，挂在 feature 的地图下；没有地图时先开一张母工单。
-规则细节归 SDD 管，见 [pipeline 设计](../../spec-driven-development/features/pipeline/design/pipeline-design.md)。
+wayfinder 什么时候建地图、spec-ticket 开的工单挂在地图下还是母工单下，规则归 SDD 管，见 SDD pipeline 设计的 [PIPE-H-B](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签) 和 [PIPE-H-C](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)。
 用户要求所有代码都要审查；原型本身跳过审查关口，并进正式代码的部分走正常审查（agent 定，prototype 的 QUES-B）。
 
 **DSGN-AL 视频流水线。**
@@ -246,3 +244,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.1.1 | 2026-12-26 | DSGN-AM：Heal 会报告 walter-worker 记下的草稿有几条 |
 | 0.2.0 | 2026-12-27 | 目录加 humanizer 和 humanizer-zh，现在是 28 个 |
 | 0.2.1 | 2026-12-27 | humanizer 有了自己的 spec |
+| 0.2.2 | 2026-12-27 | DSGN-AK 的建地图和挂工单规则改成引用 SDD 的 PIPE-H-B、PIPE-H-C；DSGN-AJ 的检查时机引用 DSGN-X（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

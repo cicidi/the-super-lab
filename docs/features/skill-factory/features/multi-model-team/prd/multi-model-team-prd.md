@@ -66,6 +66,8 @@ agent 查了 opencode 文档后回答可以：每个 agent 能单独指定模型
 
 ## Out of Scope
 
+<a id="ref-qch"></a>
+
 单文件小改、少于 3 步的小修、没有可独立子任务的任务，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
 对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。
 
@@ -73,7 +75,7 @@ agent 查了 opencode 文档后回答可以：每个 agent 能单独指定模型
 
 需要 GLM（现为 glm-5.4，ARD-K）和 DeepSeek v4 Pro 两个模型的访问权限（PRD-A、PRD-B）。
 用户的 GLM 5.2 走 Z.ai 订阅："change my default model to glm 5.2 use Z.ai"（ses_0d8c6356，2026-07-03）。
-opencode 的配置里要有 architect 和 worker 两个 agent（PRD-D）。人力上，用户要批准一次拆分方案（见 design）。
+opencode 的配置里要有 architect 和 worker 两个 agent（PRD-D）。人力上，用户要批准一次拆分方案（design 的 [DSGN-C](../design/multi-model-team-design.md)）。
 
 ## Change Log
 
@@ -83,3 +85,4 @@ opencode 的配置里要有 architect 和 worker 两个 agent（PRD-D）。人�
 | — | 2026-11-24 | PRD-A、PRD-C 的模型改为 glm-5.4（ARD-K） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 写明 skill 已移除（skill-factory 的 ARD-L）；health 改为 stale，和 design 一致 |
+| 0.1.2 | 2026-12-27 | Out of Scope 那一段加锚点 [REF-QCH](#ref-qch)，design 引用它；Resources Needed 注明出处 DSGN-C（SDD 的 ARD-EF） |

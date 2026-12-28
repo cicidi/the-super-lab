@@ -30,7 +30,7 @@ HTML 注释在 Markdown 渲染后看不见，不影响读者阅读。
 ## Implementation Decisions
 
 skill 只有一个 SKILL.md，全是给 agent 读的文字规则，没有脚本。
-只有 spec-cleanup 的两个脚本用代码守住受保护块：文件里有这种块，就不清理。
+只有 spec-cleanup 的两个脚本用代码守住受保护块：文件里有这种块，就不清理（SDD spec-cleanup 的 [DSGN-E](../../../../spec-driven-development/features/spec-cleanup/design/spec-cleanup-design.md)）。
 walter-worker 从 2026-12-16（`80e4465`）起不再合并 CLAUDE.md，它的 `semantic_merge.py` 没有命令在用。
 
 ## Design
@@ -188,7 +188,7 @@ flowchart TD
 
 ## Out of Scope
 
-可以自由编辑的内容、临时笔记，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
+不该用本 skill 的情况见 DSGN-A（SKILL.md 的 When NOT to Use 一节）。
 合并上游文档时怎么保留受保护块，原来归 doc-organize 的 merge 模式管；doc-organize 现在叫 spec-organize（[skill-factory 的 ARD-A](../../../decision-history/skill-factory-decision-history.md#ard-a)）。
 
 ## Further Notes
@@ -245,3 +245,4 @@ skill 的改动都在 git 跟踪的 `personal-skills/doc-protect/SKILL.md`，用
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-26 | 写明现在哪些代码守着受保护块；四个场景跑过一次 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.3 | 2026-12-27 | Out of Scope 不再抄「什么时候不用」，改成引用 DSGN-A；Implementation Decisions 里 spec-cleanup 的那一句注明出处 SDD spec-cleanup 的 DSGN-E（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

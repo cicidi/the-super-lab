@@ -93,7 +93,7 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 ## Resources Needed
 
 生成视频和图片要 Seedance、Gemini 等模型的 API key（PRD-D）；拼接视频要 ffmpeg（PRD-F）。
-发布要各平台的 API 权限，没有时手动上传（PRD-J）。人力上，每个检查点都需要用户审阅（PRD-G）。
+发布要各平台的 API 权限，没有时手动上传（PRD-J；design 的 [DSGN-H](../design/create-video-workflow-design.md)）。人力上，每个检查点都需要用户审阅（PRD-G）。
 
 ## Change Log
 
@@ -105,3 +105,4 @@ Seedance 是离线任务，提交后返回 task id；用户要求把 task id 和
 | — | 2026-12-26 | 加 PRD-O：生成付费的图片和视频之前，逐个场景对照批准过的方案（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Resources Needed：没有 API 时手动上传这一句注明出处 design 的 DSGN-H（SDD 的 ARD-EF） |

@@ -38,13 +38,13 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看时，本机已
 
 **DSGN-A 选分支。** 开头只问一句"What do you need?"，让用户在 Report 和 Heal 里选一个（PRD-A）。要找根因就用 research，不在这里做（PRD-K）。
 
-**DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 DSGN-Q。
+**DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。
 
-**DSGN-C Hunt 假设与验证。** 已搬到 research：见 research design 的 DSGN-Q。
+**DSGN-C Hunt 假设与验证。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。
 
-**DSGN-D Hunt 修复与记录。** 已搬到 research：见 research design 的 DSGN-Q。快速调试现在只在被要求时提交（research 的 ARD-W）。
+**DSGN-D Hunt 修复与记录。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。快速调试现在只在被要求时提交（research 的 ARD-W）。
 
-**DSGN-E Hunt 深挖模式。** 已搬到 research：见 research design 的 DSGN-Q。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
+**DSGN-E Hunt 深挖模式。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。深入调查只出报告，用户要求时才走 Report 提 issue（DSGN-K）。
 
 **DSGN-F Report 写 issue。** 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（PRD-E、PRD-L）。
 `/feature` 只管理 feature 的工作上下文，不收功能请求（QUES-G）。
@@ -75,8 +75,8 @@ category 五选一：code-conventions、workflow、security、architecture、too
 最后报告分析了几条 trace、找到几个规律、写入几条规则。
 
 **DSGN-I 质量门。** MUST 会挡住交付：只要有一条没过，就不创建 issue，也不写 trace 或规则，全部通过才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
-Report 要求用户确认过仓库，issue 里有复现步骤，也指明了受影响的组件。
-Heal 要求报告 hook 状态，trace 的类别合法，并且只为出现 2 次以上的规律生成规则。
+Report 要求用户确认过仓库，issue 里有复现步骤，也指明了受影响的组件（DSGN-F）。
+Heal 要求报告 hook 状态，trace 的类别合法（DSGN-G），并且只为出现 2 次以上的规律生成规则（DSGN-H）。
 NICE 只提醒：附上建议修法、提醒积累后跑分析。
 
 **DSGN-J 存放位置。** skill 在本仓库的 `skills/bug/SKILL.md`，不在 personal-skills（PRD-J）。
@@ -249,7 +249,7 @@ skill 是否好用，目前只能在真实场景里用一次再人工判断。
 
 ## Out of Scope
 
-管理 feature 的工作上下文用 `/feature`；当场修 walter-worker 自身用 `walter-worker-fix`；代码评审转到 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N）；一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
+管理 feature 的工作上下文用 `/feature`；当场修 walter-worker 自身用 `walter-worker-fix`（DSGN-F）；代码评审转到 `/spec-review` 的设计评审分支（由 doc-review 改名而来，ARD-N）；一般性提问直接问（SKILL.md 的 When NOT to Use 一节）。
 
 ## Further Notes
 
@@ -292,7 +292,7 @@ Report 每次都要用户确认仓库。这样多一步问答，但不会提错�
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/bug/SKILL.md`，用 `git revert` 即可撤回。
-Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即可撤回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
+Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉这个块即可撤回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -317,3 +317,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里，删掉这个块即�
 | 0.1.1 | 2026-12-26 | DSGN-F：issue 的文字从文件交给 `gh`；DSGN-G：块文本，并报告 walter-worker 记下的疑似纠正；Flow 和测试一节跟着改 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.1.4 | 2026-12-27 | DSGN-B 到 DSGN-E 的 research DSGN-Q 带上链接；DSGN-I、Out of Scope、回退一节注明出处 DSGN-F、DSGN-G、DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

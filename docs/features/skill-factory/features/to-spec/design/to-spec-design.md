@@ -31,7 +31,7 @@ wayfinder 把大任务拆成多个决策逐个定下来后，结论散在各个 
 ## Implementation Decisions
 
 `skills/to-spec/` 下只有一个 SKILL.md，没有脚本或其他文件；整个 skill 就是给 agent 读的说明。
-"不访谈"和"确认测试接缝"并存：接缝是唯一的提问点（SKILL.md Process 第 2 步）。
+"不访谈"和"确认测试接缝"并存：接缝是唯一的提问点（DSGN-D；SKILL.md Process 第 2 步）。
 frontmatter 保留了原作者的 MIT 许可（`license: MIT`）。
 
 ## Design
@@ -78,7 +78,7 @@ downstream-delivery 的 test-plan 列了 TST-A：to-spec 的产出要通过 spec
 ## Further Notes
 
 需求见 [PRD](../prd/to-spec-prd.md)，决策见 [decision-history](../decision-history/to-spec-decision-history.md)。
-和 SDD 的关系：SDD 的 design 必需章节共 13 节，其中八节来自 to-spec 的模板（`skills/spec-organize/SKILL.md` 的 Sources 一节）。
+和 SDD 的关系：SDD 的 design 章节（清单见 SDD document-standard 的 [DSGN-E](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-e--格式)）里，有八节来自 to-spec 的模板（`skills/spec-organize/SKILL.md` 的 Sources 一节）。
 SDD 指 spec-driven-development，即从 spec 驱动开发；它定下写 spec 的入口只有 spec-write，审 spec 用 spec-review。
 出处是 SDD decision-history 的 ARD-AJ（2026-11-07）和 ARD-BX（2026-11-20）；那份记录没有提到 to-spec。
 导入前用户问过 spec 为什么记作 PRD，"从头到位我没有看到prd 讨论"（d8d2da7f，17:08）；当时的回答没有保留。
@@ -92,7 +92,7 @@ spec 写完直接拆工单：被否决，改为先过 spec-review 关口（ARD-B
 ## Drawbacks
 
 不访谈意味着对话里漏掉的内容会直接漏进 spec，只能靠后面的 spec-review 补。
-模板的八节和现行标准的 prd（6 节）、design（13 节）都对不上，所以 SDD 仓库里不用模板，改交 spec-write（ARD-F）。
+模板的八节和现行标准里 prd、design 的章节（SDD document-standard 的 [DSGN-E](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-e--格式)）都对不上，所以 SDD 仓库里不用模板，改交 spec-write（ARD-F）。
 spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec 可能在两处各存一份。
 
 ## Risks and Mitigations
@@ -133,3 +133,4 @@ spec 发到 tracker，和写进 `docs/features/` 是两条路；同一份 spec �
 | — | 2026-12-25 | QUES-A 到 QUES-F 都写成不再适用：skill 已移除（ARD-G）。这是 agent 的选择，不是用户逐条定的 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.1.2 | 2026-12-27 | Further Notes 和 Drawbacks 不再写 SDD 标准的章节数，改成引用 SDD document-standard 的 DSGN-E；Implementation Decisions 的「唯一的提问点」注明 DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

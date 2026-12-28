@@ -70,9 +70,9 @@ contrarian review（挑毛病的对抗式审查）报告里没有 CRITICAL 和 H
 contrarian review 现在就是 `/spec-review` 的 Quick Scan，5 级算 CRITICAL，4 级算 HIGH（ARD-L）。
 闭环规则：修代码时，也要修当初放过这个 bug 的 spec 和 skill（PRD-K）。
 
-**DSGN-H 质量门。** 基本模式：测试描述行为而非实现，只用公开接口，写的是让当前测试通过的最少代码，测试为红时不重构。
-自动模式：不提前停，测试层按序跑，C 的裁定引用 spec，每个失败都变成要跟踪的任务，每次测试通过后都运行 Agent-D。
-两种模式都要求每个绿步单独提交；自动模式还要求每 30 分钟自查（ARD-K）。
+**DSGN-H 质量门。** 基本模式：测试描述行为而非实现，只用公开接口，写的是让当前测试通过的最少代码，测试为红时不重构（DSGN-B）。
+自动模式：不提前停（DSGN-G），测试层按序跑（DSGN-D），C 的裁定引用 spec（DSGN-E），每个失败都变成要跟踪的任务，每次测试通过后都运行 Agent-D（DSGN-F）。
+两种模式都要求每个绿步单独提交；自动模式还要求每 30 分钟自查（DSGN-J，ARD-K）。
 
 **DSGN-I 存放位置。** 完整 skill 就在本仓库的 `skills/auto-tdd/SKILL.md`，业务项目只引用它（PRD-L）。
 
@@ -344,7 +344,7 @@ flowchart TD
 
 本 skill 没有自动测试或评测集，`skills/auto-tdd/` 下只有 SKILL.md 一个文件。
 7bfe010 版曾有 5 个 Given/When/Then 形式的测试场景，合并时被删（ARD-B）。
-2026-12-27 用小模型在一次性仓库里试过两种模式，结果见 decision-history 的 ARD-N。
+2026-12-27 用小模型在一次性仓库里试过两种模式，结果见 decision-history 的 [ARD-N](../decision-history/auto-tdd-decision-history.md#ard-n)。
 
 ## Out of Scope
 
@@ -411,3 +411,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 0.2.0 | 2026-12-27 | DSGN-B、G、J 和 Flow：默认分支上先建分支，开始前先跑测试，一写就过的测试看它失败一次，完成标准逐条写证据（ARD-N） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.3 | 2026-12-27 | DSGN-H 的各条注明出处 DSGN-B、DSGN-D、DSGN-E、DSGN-F、DSGN-G、DSGN-J；Testing Decisions 的 ARD-N 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

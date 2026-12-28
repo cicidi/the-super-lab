@@ -26,7 +26,7 @@ opencode 会话存在本机 opencode.db，下文按会话 id 前缀引用。
 
 目标一：人写下的关键决定，不被 AI 在编辑或合并时悄悄改掉（c3f771f 原版 skill 的开头）。
 目标二：加保护和解除保护都留下 git 提交，便于追溯（同上）。
-成功指标：UNKNOWN。没有找到量化指标；SKILL.md 的两条 MUST 质量门见 design 的 DSGN-E。
+成功指标：UNKNOWN。没有找到量化指标；SKILL.md 的两条 MUST 质量门见 design 的 [DSGN-E](../design/doc-protect-design.md)。
 
 ## User Stories
 
@@ -75,3 +75,4 @@ commit 3395648 去掉 `ai-coworker-` 前缀，改名为 `doc-protect`。
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 doc-protect 的 PRD |
 | — | 2026-11-24 | PRD-D 补充提交前询问（ARD-G） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | Goals 里「见 design 的 DSGN-E」带上链接（SDD 的 ARD-EF） |

@@ -444,7 +444,7 @@ flowchart TD
 
 ## Out of Scope
 
-答案在文档里已经清楚，或直接写正式代码更快时，不用本 skill（SKILL.md 的 `when_not_to_use`）。
+什么时候不用本 skill，见 PRD 的 [REF-RWV](../prd/prototype-prd.md#ref-rwv)。
 原型不写测试，也不追求能上线（DSGN-G）。
 
 ## Further Notes
@@ -503,3 +503,4 @@ flowchart TD
 | 0.1.2 | 2026-12-27 | 开头的「内容没有改过」更正为：2026-12-25 加过本仓库自己的规则；Alternatives 写明只改 frontmatter 说的是导入时 |
 | 0.2.0 | 2026-12-27 | 逻辑原型默认做网页，终端版留给非 JavaScript 的项目：DSGN-B、DSGN-E 和 Flow（ARD-G） |
 | 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.2 | 2026-12-27 | Out of Scope：什么时候不用本 skill 不再抄一遍，改成引用 PRD 的 [REF-RWV](../prd/prototype-prd.md#ref-rwv)（SDD 的 ARD-EF） |

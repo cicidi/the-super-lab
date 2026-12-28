@@ -55,7 +55,7 @@
 <p class="impl-verify"><strong>Verify:</strong> 新克隆一份仓库，README 里指向 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的链接能打开；<code>python3 tools/check_skills.py</code> 仍是 0 处问题。</p>
 <a id="impl-b--检查五个字段和必备章节"></a><h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 检查五个字段和必备章节</h3>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-A">IMPL-A</a> <strong>挡住：</strong> 无</p>
-<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>。缺的字段已经补齐（2026-12-14）。 导入的 6 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
+<p><a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 现在只查 <code>name</code> 和 <code>description</code>。 让它再查 <code>license</code>、<code>compatibility</code>、<code>metadata</code> 是否齐全，以及必备章节是否都有。 同时补上缺的部分：11 个 skill 缺必备章节，名单见 design 分篇的 <a href="../design/skill-factory-design-why-and-anatomy.html">DSGN-J</a>。缺的字段已经补齐（2026-12-14）。 导入的 6 个 skill 要不要补章节，先问用户：它们有意保留上游的写法。</p>
 <p class="impl-verify"><strong>Verify:</strong> 拿掉一个 skill 的 <code>license</code>，检查报错；恢复以后，全部 28 个 skill 通过。</p>
 <a id="impl-c--让-readme-的目录和实际一致"></a><h3 id="IMPL-C"><a id="impl-c"></a><a class="id-ref" href="#IMPL-C">IMPL-C</a> — 让 README 的目录和实际一致</h3>
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
@@ -75,9 +75,9 @@
 <p><strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
 <p>2026-08-02 的合并丢了三步，<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-B">PRD-B</a> 和 skill-builder 的 <a class="id-ref" href="../features/skill-builder/prd/skill-builder-prd.html#PRD-B">PRD-B</a> 仍然要求它们：</p>
 <ul>
-<li>创建前至少在 GitHub 上看 10 个仓库，再让用户选：导入、借鉴，还是自己写。</li>
+<li>创建前至少在 GitHub 上看 10 个仓库，再让用户选走哪条路（skill-builder 的 <a href="../features/skill-builder/prd/skill-builder-prd.html">PRD-B</a>）。</li>
 <li>起草以后收紧边界，把含糊的规则改成“什么情况做什么”，并配两三个短例子。旧文在 <code>git show a7f57de:ai-coworker-skills/skill-create/SKILL.md</code>。</li>
-<li>修改前确认目标 skill 存在；不存在，或者改动达到八成以上，就转去创建。</li>
+<li>修改前确认目标 skill 存在；什么情况转去创建，见 skill-builder 的 <a href="../features/skill-builder/prd/skill-builder-prd.html">PRD-D</a>。</li>
 </ul>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-J">TST-J</a> 和 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-K">TST-K</a> 在真实会话里走通。</p>
 <a id="impl-g--按包分开安装名字带前缀"></a><h3 id="IMPL-G"><a id="impl-g"></a><a class="id-ref" href="#IMPL-G">IMPL-G</a> — 按包分开安装，名字带前缀</h3>
@@ -93,7 +93,7 @@
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-S">TST-S</a> 通过。</p>
 <a id="impl-h--每个-skill-的-design-画出流程改-skill-先改-spec"></a><h3 id="IMPL-H"><a id="impl-h"></a><a class="id-ref" href="#IMPL-H">IMPL-H</a> — 每个 skill 的 design 画出流程，改 skill 先改 spec</h3>
 <p><strong>状态：</strong> 已完成 2026-12-25（the-super-lab PR #33） <strong>依赖：</strong> 无 <strong>挡住：</strong> 无</p>
-<p>落实 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Q">PRD-Q</a> 和 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>，规则见 design 的 <a class="id-ref" href="../design/skill-factory-design.html#DSGN-BA">DSGN-BA</a>。要做四件事：</p>
+<p>落实 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Q">PRD-Q</a> 和 <a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-J">ARD-J</a>，规则见 design 的 <a href="../design/skill-factory-design.html">DSGN-BA</a>。要做四件事：</p>
 <ul>
 <li>每个 skill 的 design 加 <code>## Flow</code> 一节，画出每一步和每个分支。</li>
 <li>每个 <code>SKILL.md</code> 加 <code>Spec:</code> 一行；<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 <code>/skill-builder</code> 的 create、edit 改成先改 spec。</li>
@@ -121,7 +121,7 @@
 </ul>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-A">TST-A</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-B">TST-B</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AA">TST-AA</a>、<a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AB">TST-AB</a> 通过。</p>
 <h3 id="还不能开工的需求">还不能开工的需求</h3>
-<p>下面这条要先由用户决定，定下来以后再写成任务。<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a>（调用超过 10 次就收进来）已定不做，见 design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-E">QUES-E</a>。</p>
+<p>下面这条要先由用户决定，定下来以后再写成任务。<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-U">PRD-U</a>（调用超过 10 次就收进来）已定不做，见 design 的 <a href="../design/skill-factory-design.html#open-questions">QUES-E</a>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>需求</th>
 <th>等什么</th>
@@ -267,6 +267,11 @@
 <td>0.2.3</td>
 <td>2026-12-27</td>
 <td>任务一节改名（其中多数已完成）；<a class="id-ref" href="#IMPL-A">IMPL-A</a> 用现在的名字；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 的数目更新；<a class="id-ref" href="#IMPL-G">IMPL-G</a> 分清三处改动和装上以后的事</td>
+</tr>
+<tr>
+<td>0.2.4</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#IMPL-F">IMPL-F</a> 的两步改成引用 skill-builder 的 <a class="id-ref" href="../features/skill-builder/prd/skill-builder-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../features/skill-builder/prd/skill-builder-prd.html#PRD-D">PRD-D</a>；<a class="id-ref" href="#IMPL-B">IMPL-B</a> 的 <a class="id-ref" href="../design/skill-factory-design-why-and-anatomy.html#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#IMPL-H">IMPL-H</a> 的 <a class="id-ref" href="../design/skill-factory-design.html#DSGN-BA">DSGN-BA</a>、<a class="id-ref" href="../design/skill-factory-design.html#QUES-E">QUES-E</a> 带上链接（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

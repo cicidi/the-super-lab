@@ -93,12 +93,12 @@ commit 43cb1ef（18:39）给 SKILL.md 加了流水线图，最后一步是 auto-
 
 wayfinder 不做执行。用户问"so wayfinder is just assign the work , but not do the work?"（14:46）；SKILL.md 的 Plan, don't do 一节确认这点。
 导入 spec 写明不导入 setup-matt-pocock-skills（改用 ai-coworker 的 init）和 triage（wayfinder 用不到）（commit 0f3ede7 第 11 节）。
-to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入了，见各自 PRD 的 PRD-A。
+to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入了，见 to-spec 的 [PRD-A](../../to-spec/prd/to-spec-prd.md)、to-tickets 的 [PRD-A](../../to-tickets/prd/to-tickets-prd.md)、implement 的 [PRD-A](../../implement/prd/implement-prd.md)。
 
 ## Resources Needed
 
-需要一个 issue tracker 和能操作它的工具；SKILL.md 的接口表默认用 `gh` 命令行操作 GitHub Issues（PRD-E）。
-人力上，grilling 和 prototype 两类 brief 必须有人在场回答（SKILL.md 的 Brief Types 一节）。
+需要一个 issue tracker 和能操作它的工具；SKILL.md 的接口表默认用 `gh` 命令行操作 GitHub Issues（PRD-E；design 的 [DSGN-F](../design/wayfinder-design.md)）。
+人力上，grilling 和 prototype 两类 brief 必须有人在场回答（design 的 [DSGN-D](../design/wayfinder-design.md)；SKILL.md 的 Brief Types 一节）。
 
 ## Change Log
 
@@ -108,3 +108,4 @@ to-spec、to-tickets、implement 当时列为后续导入，同一晚就导入�
 | — | 2026-11-24 | PRD-G 补一句现状：母工单由 spec-ticket 建（ARD-L） |
 | — | 2026-12-26 | 加 PRD-M、PRD-N、PRD-O：用户 2026-12-25 定下的三个分支（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-27 | Out of Scope 提到的三个 PRD-A 带上链接；Resources Needed 的两句注明出处 design 的 DSGN-F、DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

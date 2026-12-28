@@ -19,7 +19,7 @@ tmux 是终端复用器，一个终端里可以开多个会话（session）和�
 本 skill 把状态栏改成单行：左侧显示会话名，右侧显示当前窗格的文件夹路径（PRD-K、ARD-M）。
 需求最早出现在 2026-06-09：用户要把状态栏改成灰色，并显示项目路径、分支和会话创建时间（ses_15012457）。
 2026-07-01 用户再次提出，并说"把这个做成一个skill 放在coworker 里面"（ses_0e39cb88），当晚提交为 commit 5cc3d4b。
-之后用户的要求又变了三次（PRD-I、PRD-J、PRD-K）；2026-11-24 SKILL.md 按最新的 PRD-K 改写（ARD-M），见 design 的 DSGN-H。
+之后用户的要求又变了三次（PRD-I、PRD-J、PRD-K）；2026-11-24 SKILL.md 按最新的 PRD-K 改写（ARD-M），见 design 的 [DSGN-H](../design/tmux-status-bar-design.md)。
 
 ## Goals and Success Metrics
 
@@ -91,3 +91,4 @@ SKILL.md 没有这些内容。
 | — | 2026-11-24 | 按 ARD-M 更新 Overview、PRD-D、PRD-K、PRD-L 和 Resources Needed 的现状描述 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Overview 里的 design DSGN-H 带上链接（SDD 的 ARD-EF） |

@@ -27,7 +27,7 @@ PiP 是 Picture-in-Picture（画中画）的缩写：主画面放别的内容，
 
 目标一：把样例视频的形式拆清楚，作为用户自己频道的参照（548db334，2026-07-18）。
 目标二：得到一个能复用的 skill，让用户的视频变成同一种风格（同一会话）。
-成功指标：UNKNOWN。对话里没有给出可量化的指标。SKILL.md 自带的完成标准见 design 的 DSGN-H。
+成功指标：UNKNOWN。对话里没有给出可量化的指标。SKILL.md 自带的完成标准见 design 的 [DSGN-H](../design/video-production-pip-style-design.md)。
 
 ## User Stories
 
@@ -71,3 +71,4 @@ agent 照此对 30 分 47 秒的样例抽了 185 帧（同一会话的最后一�
 | — | 2026-11-24 | 初版：从过去的对话和提交记录反推 video-production-pip-style 的 PRD |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Overview 里 PiP 的位置按 ARD-H 更正：圆形，多数在左侧居中，不是角落小框 |
+| 0.1.2 | 2026-12-27 | Goals 里的 design DSGN-H 带上链接（SDD 的 ARD-EF） |

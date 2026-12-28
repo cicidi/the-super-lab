@@ -239,8 +239,8 @@ walter-worker 曾有带 worktree 和 emoji 的富版脚本，可用 `git show 87
 | 风险 | 缓解 |
 |---|---|
 | 用户以后又改了本机状态栏，SKILL.md 再次过时 | 写前看 diff；本机改动后同步更新 SKILL.md（ARD-M） |
-| 找旧状态栏段落时多删或漏删了行 | conf 的 diff 去掉的每一行，要么是状态栏的设置，要么在后面又出现，否则不写（DSGN-F、DSGN-G） |
-| `~/.tmux.conf` 里没有 `# --- Status Bar` 标记 | 按选项名找旧行；都没有就插到第一行加载插件的命令之前，没有插件就放在末尾（DSGN-G） |
+| 找旧状态栏段落时多删或漏删了行 | 写之前检查 conf 的 diff 去掉了哪些行，规则见 DSGN-F；换哪些行见 DSGN-G |
+| `~/.tmux.conf` 里没有 `# --- Status Bar` 标记 | 按选项名找旧行；没有旧行时新段落放哪里，见 DSGN-G |
 
 ## Open Questions
 
@@ -271,3 +271,4 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | 0.2.0 | 2026-12-26 | DSGN-G、新的 DSGN-I 和图：旧段落由 `propose.sh` 替换，不再删掉别的程序的行；有 walter-worker 的段落时让位。DSGN-B：家目录显示成 `~` |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 风险表里新段落的插入位置改成和 DSGN-G 一致。Drawbacks 更正：脚本由 `propose.sh` 写出，不在 SKILL.md 里；风险表里检查 diff 的说法改成和 DSGN-F、SKILL.md 的 Step 3 一致 |
+| 0.2.3 | 2026-12-27 | 风险表两行不再抄检查 diff 和放新段落的规则，改成引用 DSGN-F、DSGN-G（SDD 的 ARD-EF） |

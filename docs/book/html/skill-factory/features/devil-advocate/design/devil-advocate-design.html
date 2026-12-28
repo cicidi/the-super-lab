@@ -36,7 +36,7 @@
 <h3 id="problem-statement">Problem Statement</h3>
 <p>写出一个结论的 agent 很难反对自己。让它自查，它多半会找理由证明自己是对的。 只有人挑错也不够：没有人替原来的做法辩护，不成立的反对意见也会被照单全收。</p>
 <h3 id="solution">Solution</h3>
-<p>三个新的 agent 各演一个角色。反方攻击，正方逐条回答，裁判按证据裁决。没有定论的进下一轮，最多五轮，最后投票。</p>
+<p>三个新的 agent 各演一个角色。反方攻击，正方逐条回答，裁判按证据裁决。没有定论的进下一轮，最多五轮，最后投票（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。</p>
 <h3 id="user-stories">User Stories</h3>
 <p>见 <a href="../prd/devil-advocate-prd.html">PRD</a> 的 <code>## User Stories</code> 一节。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
@@ -261,6 +261,11 @@ flowchart TD
 <td>0.3.1</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.3.2</td>
+<td>2026-12-27</td>
+<td>Solution 里的「最多五轮」注明出处 <a class="id-ref" href="#DSGN-C">DSGN-C</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

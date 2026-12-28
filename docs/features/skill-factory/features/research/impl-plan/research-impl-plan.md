@@ -18,12 +18,12 @@ last_verified: 2026-12-12
 
 ## Global Constraints
 
-- 方法文件放在 `skills/research/` 顶层，文件名大写，不写 frontmatter（design 的 DSGN-P）。
-- 搬过来的内容保持原意。从上游导入的内容，在文件第一行用注释写出处，并带上游的版权行和许可声明（DSGN-R、QUES-O）。
+- 方法文件放在哪、怎么起名、写不写 frontmatter，按 design 的 [DSGN-P](../design/research-design.md)。
+- 搬过来的内容保持原意。从上游导入的内容怎么写出处和许可，按 design 的 [DSGN-R](../design/research-design.md)（QUES-O）。
 - 不改 walter-worker 仓库里的 `memory` skill（ARD-S）。
-- 改 `docs/` 下已有的 markdown 时，每次修改不超过 10 行、200 个字符（SDD 的规定）。
+- 改 `docs/` 下已有的 markdown 时，每次修改的行数和字符数有上限，按 SDD 的 [PRD-C](../../../../spec-driven-development/prd/spec-driven-development-prd.md)。
 - 删除或修改本仓库以外的东西之前先问用户。这包括 `~/.claude/skills/` 下已安装的目录、`~/.claude/settings.json` 里的配置，也包括重跑安装脚本，因为它会删东西（见 IMPL-G）。
-- `tools/check_skills.py` 只检查 `SKILL.md`。方法文件里的旧名字，这个脚本查不到，要靠 IMPL-F 的 grep 来查。
+- `tools/check_skills.py` 查不查方法文件，见 skill-builder 的 [ARD-M](../../skill-builder/decision-history/skill-builder-decision-history.md#ard-m)。方法文件里的旧名字，靠 IMPL-F 的 grep 来查。
 - 用户工作电脑上的查 bug skill 和报告样例还没有拿到。拿到以后再补 `DEBUG.md`，不挡住本计划。
 
 ## IMPL-A — 写六份方法文件
@@ -34,7 +34,7 @@ last_verified: 2026-12-12
 |---|---|---|
 | `INTERVIEW.md` | `skills/research/SKILL.md` 的发现未知分支；`skills/grilling/SKILL.md`；`skills/grill-with-docs/SKILL.md` | 问多深分两档（DSGN-R）；可选的领域建模步骤；第一行的出处注释、版权行和许可声明 |
 | `COMPARE.md` | `skills/research/SKILL.md` 的写设计文档分支 | 先轻后重：默认做到给出推荐和取舍为止（DSGN-T） |
-| `DEBUG.md` | `skills/bug/SKILL.md` 第 58 到 169 行的 Hunt 分支，和第 257 到 262 行、第 272 行的质量门 | DSGN-Q 的规则；报告的八个章节；报告存在哪里，写之前检查忽略规则，找不到 feature 时的兜底位置；停止标准怎么估 |
+| `DEBUG.md` | `skills/bug/SKILL.md` 第 58 到 169 行的 Hunt 分支，和第 257 到 262 行、第 272 行的质量门 | [DSGN-Q](../design/research-design.md) 的规则；报告的八个章节；报告存在哪里，写之前检查忽略规则，找不到 feature 时的兜底位置；停止标准怎么估 |
 | `LOOKUP.md` | `skills/research/SKILL.md` 的无人值守调研分支 | 先判断是探索还是定向（DSGN-M）；有人在场时查资料的步骤（DSGN-U）；写文件前检查忽略规则（DSGN-K） |
 | `QUIZ.md` | `skills/research/SKILL.md` 的小测验分支 | 无 |
 | `SOURCES.md` | 新写 | 探索还是定向的判断表（DSGN-M）；`coworker memory search` 和 `coworker memory query` 两条命令；公开网络的两种用法；公开查询不带内部信息；academic 只用于个人课题（DSGN-S） |
@@ -57,7 +57,7 @@ last_verified: 2026-12-12
 
 - `description`：开头写关键触发词，包括访谈类的（grill me、interview me）和找根因类的（debug、why is this failing），总长不超过 1,024 个字符（PRD-AG）。
 - 什么时候用、什么时候不用。
-- 怎么判断目的：点名的方法直接用；无人在场是运行条件；最多追问两道选择题；选定后说一行就开始（位置后来改了，见 ARD-Z）；多个目的按顺序做（PRD-Z）。
+- 怎么判断目的、追问几题、怎么开始、多个目的怎么排，按 design 的 [DSGN-O](../design/research-design.md)。
 - 查事实的三条规则（DSGN-N）。
 - 一张“什么情况读哪份文件”的表。
 - metadata 里加上 `source` 和 `source_url` 两个出处字段（QUES-O、QUES-D）。
@@ -87,7 +87,7 @@ spec 跟着改：
 
 ## IMPL-D — wayfinder 改接口和引用
 
-**目标：** 按 wayfinder 的 ARD-M 改 `import-skills/wayfinder/SKILL.md`。
+**目标：** 按 wayfinder 的 [ARD-M](../../wayfinder/decision-history/wayfinder-decision-history.md#ard-m) 改 `import-skills/wayfinder/SKILL.md`。
 
 - 接口表：`interview` 的默认实现改成 research 的访谈方法加 domain-modeling；`investigate` 一行改名为 `lookup`。
 - 正文里三处调用 `/grilling` 的地方（第 128、370、383 行）改成 research 的访谈方法。调用时点名方法，research 就不再判断目的（DSGN-O）。
@@ -195,3 +195,4 @@ IMPL-E 内部的顺序要注意：先在通用词名单里加上 `grilling`，�
 | — | 2026-12-26 | IMPL-B：QUES-H 已定，正文跟上 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.1.2 | 2026-12-27 | Global Constraints 四条改成引用 design 的 DSGN-P、DSGN-R，SDD 的 PRD-C 和 skill-builder 的 ARD-M；IMPL-B 的「怎么判断目的」改成引用 design 的 DSGN-O；IMPL-A 的 DSGN-Q 和 IMPL-D 的 wayfinder ARD-M 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

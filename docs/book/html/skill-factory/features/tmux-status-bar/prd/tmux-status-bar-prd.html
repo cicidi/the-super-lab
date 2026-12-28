@@ -34,7 +34,7 @@
         <h2 id="tmux-status-bar--需求">tmux-status-bar — 需求</h2>
 <p>本篇从过去的对话和提交记录里，整理用户对 <code>tmux-status-bar</code> 这个 skill 的需求。 实现见 <a href="../design/tmux-status-bar-design.html">design</a>，决策见 <a href="../decision-history/tmux-status-bar-decision-history.html">decision-history</a>。 opencode 会话按 ses_ 前缀引用（本机 opencode.db）；Claude Code 会话按 id 前 8 位引用（history.jsonl、analytics.db）。</p>
 <h3 id="overview">Overview</h3>
-<p>tmux 是终端复用器，一个终端里可以开多个会话（session）和窗格；底部那一行叫状态栏（status bar）。 本 skill 把状态栏改成单行：左侧显示会话名，右侧显示当前窗格的文件夹路径（<a class="id-ref" href="#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 需求最早出现在 2026-06-09：用户要把状态栏改成灰色，并显示项目路径、分支和会话创建时间（ses_15012457）。 2026-07-01 用户再次提出，并说&quot;把这个做成一个skill 放在coworker 里面&quot;（ses_0e39cb88），当晚提交为 commit 5cc3d4b。 之后用户的要求又变了三次（<a class="id-ref" href="#PRD-I">PRD-I</a>、<a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-K">PRD-K</a>）；2026-11-24 SKILL.md 按最新的 <a class="id-ref" href="#PRD-K">PRD-K</a> 改写（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>），见 design 的 <a class="id-ref" href="../design/tmux-status-bar-design.html#DSGN-H">DSGN-H</a>。</p>
+<p>tmux 是终端复用器，一个终端里可以开多个会话（session）和窗格；底部那一行叫状态栏（status bar）。 本 skill 把状态栏改成单行：左侧显示会话名，右侧显示当前窗格的文件夹路径（<a class="id-ref" href="#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>）。 需求最早出现在 2026-06-09：用户要把状态栏改成灰色，并显示项目路径、分支和会话创建时间（ses_15012457）。 2026-07-01 用户再次提出，并说&quot;把这个做成一个skill 放在coworker 里面&quot;（ses_0e39cb88），当晚提交为 commit 5cc3d4b。 之后用户的要求又变了三次（<a class="id-ref" href="#PRD-I">PRD-I</a>、<a class="id-ref" href="#PRD-J">PRD-J</a>、<a class="id-ref" href="#PRD-K">PRD-K</a>）；2026-11-24 SKILL.md 按最新的 <a class="id-ref" href="#PRD-K">PRD-K</a> 改写（<a class="id-ref" href="../decision-history/tmux-status-bar-decision-history.html#ARD-M">ARD-M</a>），见 design 的 <a href="../design/tmux-status-bar-design.html">DSGN-H</a>。</p>
 <h3 id="goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>目标一：切换窗格时，不用敲命令就能看清自己在哪个项目、哪个分支（ses_1500d37d，2026-06-09）。 目标二：同时看到当前在做哪个 feature（当年叫 initiative）（ses_0e39cb88，2026-07-01）。 目标三：配置可以复用，重装或换机器时让 agent 照着 skill 重做一遍（同一会话，<a class="id-ref" href="#PRD-H">PRD-H</a>）。 成功指标：UNKNOWN。对话里没有给出可量化的指标。</p>
 <h3 id="user-stories">User Stories</h3>
@@ -85,6 +85,11 @@
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Overview 里的 design <a class="id-ref" href="../design/tmux-status-bar-design.html#DSGN-H">DSGN-H</a> 带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

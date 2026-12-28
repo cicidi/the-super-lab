@@ -264,7 +264,7 @@ Shorts、下载视频本身、非公开或有年龄限制的视频，都不用�
 
 ## Drawbacks
 
-Whisper 固定使用 `base` 模型，中文准确率有限；兄弟 skill transcribe-audio 中文默认用 `large`，见 QUES-D。
+Whisper 固定使用 `base` 模型（DSGN-E），中文准确率有限；兄弟 skill transcribe-audio 中文默认用 `large`（transcribe-audio 的 [DSGN-C](../../transcribe-audio/design/transcribe-audio-design.md)），见 QUES-D。
 
 ## Risks and Mitigations
 
@@ -312,3 +312,4 @@ Whisper 固定使用 `base` 模型，中文准确率有限；兄弟 skill transc
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.2 | 2026-12-27 | 更正开头的「之后没有再改过」：2026-12-25 和 2026-12-26 都改过 SKILL.md |
 | 0.2.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
+| 0.2.4 | 2026-12-27 | Drawbacks 里两个模型注明 DSGN-E 和 transcribe-audio 的 DSGN-C（SDD 的 ARD-EF） |

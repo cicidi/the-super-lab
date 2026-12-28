@@ -429,14 +429,14 @@ flowchart TD
   failCp --&gt; more
   keep --&gt; more</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p>自动测试在 <a href="../../../../../../../tests/test_import_media.py"><code>tests/test_import_media.py</code></a>：位置怎么读，Takeout 选哪些包，以及用文件夹代替相机和 Drive 真跑脚本（复制、跳过、清单、坏的 zip）。真的相机和真的 Drive 没有自动测试（<a class="id-ref" href="#QUES-C">QUES-C</a>），也没有评测集；SKILL.md 里没有 Test Scenarios 一节。 能在真跑之前检查结果的只有脚本的 <code>--dry-run</code>，以及 <a class="id-ref" href="#DSGN-L">DSGN-L</a> 里那条 <span class="lvl lvl--nice">NICE</span>：真跑之后再试跑一次。 两个源文件里有三个测得的数字：USB 2 上约 30 MB/s（SKILL.md），以及 1.7 MB/s 对 34 MB/s（<code>import_media.py</code> 的注释）。 这些数字是哪一天、在哪一次运行里测的：UNKNOWN。 这个 skill 到写本篇时真实跑过几次、导入了多少文件：UNKNOWN，要看日志目录里的运行日志和清单才知道。</p>
+<p>自动测试在 <a href="../../../../../../../tests/test_import_media.py"><code>tests/test_import_media.py</code></a>：位置怎么读，Takeout 选哪些包，以及用文件夹代替相机和 Drive 真跑脚本（复制、跳过、清单、坏的 zip）。真的相机和真的 Drive 没有自动测试（<a class="id-ref" href="#QUES-C">QUES-C</a>），也没有评测集；SKILL.md 里没有 Test Scenarios 一节。 能在真跑之前检查结果的只有脚本的 <code>--dry-run</code>，以及 <a class="id-ref" href="#DSGN-L">DSGN-L</a> 里那条 <span class="lvl lvl--nice">NICE</span>：真跑之后再试跑一次。 两个源文件里有三个测得的数字：USB 2 上约 30 MB/s（SKILL.md；<a class="id-ref" href="#DSGN-D">DSGN-D</a>），以及从挂载路径读和用 <code>gio copy</code> 复制的两个速度（<code>import_media.py</code> 的注释；decision-history 的 <a href="../decision-history/import-media-decision-history.html#ard-b">ARD-B</a>）。 这些数字是哪一天、在哪一次运行里测的：UNKNOWN。 这个 skill 到写本篇时真实跑过几次、导入了多少文件：UNKNOWN，要看日志目录里的运行日志和清单才知道。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>整理、去重、改名照片库，归照片库项目。 腾出相机或 Drive 的空间：本 skill 从不删除。 手机和别的相机：只支持 GoPro 和 Takeout（以上三条见 SKILL.md 的 When NOT to Use 一节）。 <code>.tgz</code> 和 <code>.tar.gz</code> 格式的 Takeout 包：脚本只记一条警告，不处理（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
+<p>整理、去重、改名照片库，归照片库项目。 腾出相机或 Drive 的空间：本 skill 从不删除。 手机和别的相机：只支持 GoPro 和 Takeout（以上三条在 <a class="id-ref" href="#DSGN-A">DSGN-A</a>，出自 SKILL.md 的 When NOT to Use 一节）。 <code>.tgz</code> 和 <code>.tar.gz</code> 格式的 Takeout 包：脚本只记一条警告，不处理（<a class="id-ref" href="#DSGN-J">DSGN-J</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>skill-factory 整体的设计见 <a href="../../../design/skill-factory-design.html">parent design</a>。 PRD 和 decision-history 是 2026-12-26 补写的，用户当初的原话和理由没有找到（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>两个源文件只记了下面几个被放弃的做法；其他考虑过什么：UNKNOWN，没有记录。</p>
-<p>从挂载路径直接读相机文件：没有采用，测得比 <code>gio copy</code> 慢约 20 倍（<code>import_media.py</code> 的注释）。 用 <code>rclone</code> 共用的 OAuth client：没有采用，它正在停用，2026-12-12 的一次登录被拒绝（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 手工用 <code>cp</code>、<code>rsync</code>、<code>unzip</code>：列为反模式，因为清单和标记会被跳过（<a class="id-ref" href="#DSGN-L">DSGN-L</a>）。 把 GoPro 文件写进已有的 <code>data/gopro/DCIM</code>：列为反模式；每次导入用自己的 <code>import-&lt;日期&gt;</code> 目录（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）。</p>
+<p>从挂载路径直接读相机文件：没有采用，测得比 <code>gio copy</code> 慢约 20 倍（<code>import_media.py</code> 的注释；<a href="../decision-history/import-media-decision-history.html#ard-b">ARD-B</a>）。 用 <code>rclone</code> 共用的 OAuth client：没有采用，它正在停用，2026-12-12 的一次登录被拒绝（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 手工用 <code>cp</code>、<code>rsync</code>、<code>unzip</code>：列为反模式，因为清单和标记会被跳过（<a class="id-ref" href="#DSGN-L">DSGN-L</a>）。 把 GoPro 文件写进已有的 <code>data/gopro/DCIM</code>：列为反模式；每次导入用自己的 <code>import-&lt;日期&gt;</code> 目录（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>解开之后 zip 还留着，一个 Takeout 包大约占它两倍大小的空间（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）。 相机文件只按大小核对；清单里的 sha256 是副本的，不是从相机上的源文件算出来的（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 判断一个相机文件是否已经导入过，只比较文件名、大小和前 1 MiB，不读完整个文件（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 一个 zip 只要有一个条目失败，就没有 <code>.extracted</code> 标记，以后每次运行都要把它已经解出的文件重读一遍来算 CRC-32（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 2026-12-26 以前写下的 <code>.extracted</code> 标记仍然有效。那时只比大小，所以当时误跳过的文件不会再被发现（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 Takeout 的一次性设置要用户手工做三件事，其中一步要在浏览器里登录（<a class="id-ref" href="#DSGN-E">DSGN-E</a>）。 导入之后，照片库项目的 catalog 要重新扫描，新文件才会出现在照片库里（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 数据目录和日志目录没有默认值，每台机器要先设好环境变量或配置文件，否则脚本不运行（<a class="id-ref" href="#DSGN-B">DSGN-B</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -585,6 +585,11 @@ flowchart TD
 <td>0.1.1</td>
 <td>2026-12-27</td>
 <td>用 humanizer-zh 改顺措辞，意思不变</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>2026-12-27</td>
+<td>Testing Decisions 里两个测得的速度不再抄一遍，改成引用 <a class="id-ref" href="../decision-history/import-media-decision-history.html#ARD-B">ARD-B</a>，USB 2 的速度注明出处 <a class="id-ref" href="#DSGN-D">DSGN-D</a>；Alternatives Considered 和 Out of Scope 各一句注明出处 <a class="id-ref" href="../decision-history/import-media-decision-history.html#ARD-B">ARD-B</a>、<a class="id-ref" href="#DSGN-A">DSGN-A</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

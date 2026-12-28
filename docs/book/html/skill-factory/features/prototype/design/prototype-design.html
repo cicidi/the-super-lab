@@ -383,7 +383,7 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>本 skill 没有自动测试或评测集。 导入时的测试计划只查 frontmatter、出处和正文是否原样（wayfinder-import-test-plan 的 TC-01 到 TC-03、TC-05）。 有记录的真实使用只有一次，在 2026-11-05（会话 1afe4b90）：agent 去读 <a href="../../../../../../../import-skills/prototype/UI.md"><code>UI.md</code></a> 时发现文件不存在，只能按 SKILL.md 的概述做。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
-<p>答案在文档里已经清楚，或直接写正式代码更快时，不用本 skill（SKILL.md 的 <code>when_not_to_use</code>）。 原型不写测试，也不追求能上线（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。</p>
+<p>什么时候不用本 skill，见 PRD 的 <a href="../prd/prototype-prd.html#ref-rwv">REF-RWV</a>。 原型不写测试，也不追求能上线（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>需求见 <a href="../prd/prototype-prd.html">PRD</a>，决策见 <a href="../decision-history/prototype-decision-history.html">decision-history</a>。 2026-11-05 用户说&quot;干净整洁 易读给我整5个styple 选一个&quot;，agent 用本 skill 做了 5 种样式的对比页（1afe4b90）。 用户随后改要 Google Cloud 文档风格；对比页 proto-clean-styles.html 按用户的提交范围留在本地，没有提交（~/.coworker/memory 的 commit scope 一条）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -519,6 +519,11 @@ flowchart TD
 <td>0.2.1</td>
 <td>2026-12-27</td>
 <td>回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.2.2</td>
+<td>2026-12-27</td>
+<td>Out of Scope：什么时候不用本 skill 不再抄一遍，改成引用 PRD 的 <a href="../prd/prototype-prd.html#ref-rwv">REF-RWV</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

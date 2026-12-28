@@ -56,7 +56,7 @@
 </tr>
 <tr>
 <td><a href="skill-factory-design-namespace.html">namespace 分篇</a> 的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BE">DSGN-BE</a>、<a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a></td>
-<td>skill 分成哪三个包，skill 之间怎么互相称呼</td>
+<td>skill 分成哪几个包，skill 之间怎么互相称呼</td>
 </tr>
 <tr>
 <td><a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">SDD pipeline design</a> 的 PIPE-G</td>
@@ -112,7 +112,7 @@
 </tbody></table></div>
 <p>research 的 spec 目录和 skill 同名；2026-12-26 以前叫 find-unknowns（<a href="../features/research/decision-history/research-decision-history.html#ard-x">research 的 ARD-X</a>）。</p>
 <p>grilling 和 grill-with-docs 两个 skill 已经不存在。它们在 2026-12-12 删除（提交 <code>a202117</code>），内容并进了 research 的方法文件 <a href="../../../../../skills/research/INTERVIEW.md"><code>skills/research/INTERVIEW.md</code></a>（<a href="../features/grill-with-docs/decision-history/grill-with-docs-decision-history.html#ard-i">grill-with-docs 的 ARD-I</a>；<a href="../features/research/decision-history/research-decision-history.html#ard-q">research 的 ARD-Q</a>）。 wayfinder 的一种 brief 仍然叫 grilling，这只是类型的名字，不是一个 skill（wayfinder design 的 <a class="id-ref" href="../features/wayfinder/design/wayfinder-design.html#DSGN-D">DSGN-D</a>）。</p>
-<p>包（plugin）是 Claude Code 安装 skill 的单位。Claude Code 把包名加在 skill 名字前面，例如 <code>/the-super-lab:research</code> 和 <code>/mattpocock-skills:wayfinder</code>；不带前缀的名字也能用。 源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节；<a href="../decision-history/skill-factory-decision-history.html#ard-i">ARD-I</a>）。 源目录分成 <code>skills/</code> 和 <code>import-skills/</code>，是 <a href="../decision-history/skill-factory-decision-history.html#ard-g">ARD-G</a> 定的。 <code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包互相调用，所以一起安装（namespace 分篇的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>）。 一个包里的 skill 不能用路径读另一个包里的文件。所以 wayfinder 提到 SDD 的规则时，写的是那份文件在 the-super-lab 仓库里的位置（<a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 的 SDD progress record 一节）。</p>
+<p>包（plugin）是 Claude Code 安装 skill 的单位。Claude Code 把包名加在 skill 名字前面，例如 <code>/the-super-lab:research</code> 和 <code>/mattpocock-skills:wayfinder</code>；不带前缀的名字也能用。 源文件里不写前缀，skill 之间互相提到时也只写不带前缀的名字（namespace 分篇的 <a href="skill-factory-design-namespace.html">DSGN-BD</a>、<a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BF">DSGN-BF</a> 和 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>；<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Source Repo vs Deployed Copies 一节；<a href="../decision-history/skill-factory-decision-history.html#ard-i">ARD-I</a>）。 源目录分成 <code>skills/</code> 和 <code>import-skills/</code>，是 <a href="../decision-history/skill-factory-decision-history.html#ard-g">ARD-G</a> 定的。 <code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包互相调用，所以一起安装（namespace 分篇的 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>）。 一个包里的 skill 不能用路径读另一个包里的文件。所以 wayfinder 提到 SDD 的规则时，写的是那份文件在 the-super-lab 仓库里的位置（<a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 的 SDD progress record 一节）。</p>
 <a id="dsgn-bk--经过-wayfinder-的交接"></a><h4 id="DSGN-BK"><a id="dsgn-bk"></a><a class="id-ref" href="#DSGN-BK">DSGN-BK</a> — 经过 wayfinder 的交接</h4>
 <p>wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief 是地图的子 issue，一个 brief 写一个要定的问题，解决它就得到一个决策。 下表按发生的先后列出每一次交接。第 1 到 4 步在同一个会话里做完，叫画地图（Chart the map）。 之后每个会话只解决一个 brief，research 类的 brief 例外，可以一起解决；第 5 到 7 步就是这样一个会话里的事（<a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 的 Invocation 一节）。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -220,7 +220,7 @@
 </tr>
 </tbody></table></div>
 <p>各种方法在查事实之前都先读 <a href="../../../../../skills/research/SOURCES.md"><code>skills/research/SOURCES.md</code></a>。它定了三件和交接有关的事。 第一，先判断这次查找是探索型还是定向型：自己这边没有材料就先去公开网络，有材料就先读自己的材料。 第二，发到外面的查询不带内部信息。「外面」指公开网络和第三方的服务，例如网页搜索和 <code>last30days</code> 这个 skill；内部信息指内部的编号、主机名、客户数据和代码。 第三，课题分个人课题和工作课题。<code>academic-research-skills</code> 这个 plugin 只在个人课题里用，而且要已经安装；工作课题一律不用。 用户在请求里说了这是个人课题，或者项目的 <code>CLAUDE.local.md</code> 明文写着这个项目是个人项目，才算个人课题；文件标题里有 Personal Working Context 这样的字样不算。其余都按工作课题处理，research 不为这件事问用户（<a href="../../../../../skills/research/SOURCES.md"><code>skills/research/SOURCES.md</code></a> 的 The academic-research-skills plugin 一节；<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cv">SDD 的 ARD-CV</a>）。</p>
-<p>domain-modeling 和 prototype 也可以由用户直接叫名字来用，做的事和 <a class="id-ref" href="#DSGN-BK">DSGN-BK</a> 的第 2 步、第 5 步一样。 SDD pipeline design 的 PIPE-G 把 research 列为 Create 阶段补充背景的可选工具，把 research 的访谈方法列为 Map 阶段可以替换的访谈辅助工具的例子。</p>
+<p>domain-modeling 和 prototype 也可以由用户直接叫名字来用，做的事和 <a class="id-ref" href="#DSGN-BK">DSGN-BK</a> 的第 2 步、第 5 步一样。 research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-g--每个阶段推荐的-skill">PIPE-G</a>。</p>
 <a id="dsgn-bm--人在哪里做决定"></a><h4 id="DSGN-BM"><a id="dsgn-bm"></a><a class="id-ref" href="#DSGN-BM">DSGN-BM</a> — 人在哪里做决定</h4>
 <div class="table-wrap"><table><thead><tr>
 <th>要定的事</th>
@@ -287,11 +287,11 @@
 <a id="dsgn-bn--sdd-仓库里多出来的规则"></a><h4 id="DSGN-BN"><a id="dsgn-bn"></a><a class="id-ref" href="#DSGN-BN">DSGN-BN</a> — SDD 仓库里多出来的规则</h4>
 <p>SDD 仓库指有 <code>docs/features/spec-driven-development/</code> 这个目录的仓库。在这样的仓库里，wayfinder 还要遵守下面几条。 这些规则以 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">pipeline design 的 tracker 分篇</a> 为准，这里只写它们怎么改变这条链上的交接。</p>
 <ul>
-<li>要知道 tracker 是哪一个，先运行 walter-worker 的命令 <code>coworker tracker resolve</code>，它输出一个 JSON 对象。这条命令用不了时，才去读 <code>tracker:</code> 一行：先读项目的 <code>CLAUDE.local.md</code>，再读 <code>~/.claude/CLAUDE.md</code>。SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用。</li>
-<li>wayfinder 建的每个地图和 brief 都带 <code>feature:&lt;f&gt;</code> 标签和本机的 host 标签 <code>host:&lt;机器名&gt;</code>。每次查询先按 <code>feature:&lt;f&gt;</code> 过滤，再从结果里留下两种 issue：带本机 host 标签的，和完全没有 <code>host:</code> 标签的。后一种是有 host 标签以前建的。所以每台机器各有自己的地图。</li>
-<li>只有工作里还有待定的决策时才建地图。事情清楚的小改动不建地图，由 spec-ticket 开一张工单。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）：它已经有母工单（标题为 <code>[&lt;f&gt;] feature</code> 的总工单）时，wayfinder 把那个 issue 改成地图，不另开一个。</li>
+<li>要知道 tracker 是哪一个，先运行 walter-worker 的命令 <code>coworker tracker resolve</code>，它输出一个 JSON 对象。这条命令用不了时到哪里找，见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里">PIPE-H-A</a>。SDD 用的是私有仓库 <code>cicidi/agent-job-tracker</code>，所有项目共用。</li>
+<li>wayfinder 建的每个地图和 brief 都带 <code>feature:&lt;f&gt;</code> 标签和本机的 host 标签 <code>host:&lt;机器名&gt;</code>，查询时也按这两个标签过滤，怎么过滤见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>。所以每台机器各有自己的地图。</li>
+<li>只有工作里还有待定的决策时才建地图；事情清楚的小改动怎么办、feature 已经有母工单（标题为 <code>[&lt;f&gt;] feature</code> 的总工单）时怎么办，见分篇的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图">PIPE-H-C</a>。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）。</li>
 <li>认领一个 brief 用 spec-ticket 的 <code>claim</code> 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 <code>handoff</code> 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 <code>resume</code>。spec-ticket 在<a href="skill-factory-design-chain-delivery.html">后一半的链</a>上。</li>
-<li>离线和测试时用本地 tracker：地图是 <code>map.md</code>，每个 brief 一个文件，放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下，不再放在仓库的 <code>.scratch/</code> 里，也不提交。</li>
+<li>离线和测试时用本地 tracker（分篇的 PIPE-H-A）：地图是 <code>map.md</code>，每个 brief 一个文件，放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/</code> 下，不再放在仓库的 <code>.scratch/</code> 里，也不提交。</li>
 </ul>
 <p>出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 <code>49686d9</code>（2026-12-16），第 3、4 条来自提交 <code>4d23576</code>（2026-12-07）和 <code>024e8b6</code>（2026-12-14）。对应的决定是 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-ct">SDD 的 ARD-CT</a> 和 <a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-dc">ARD-DC</a>。提交 <code>49686d9</code> 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 末尾的「后来的修改」里。 这些规则有静态测试：<a href="../../../../../skills/spec-organize/tests/test_tst_aa_wayfinder.py"><code>skills/spec-organize/tests/test_tst_aa_wayfinder.py</code></a> 和 <a href="../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a> 检查 wayfinder、spec-ticket、implement 三个 <code>SKILL.md</code> 里写着这些话。2026-12-25 在提交 <code>660a6b1</code> 上运行，前者 6 个、后者 4 个测试全部通过。</p>
 <h3 id="change-log">Change Log</h3>
@@ -354,6 +354,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-BN">DSGN-BN</a> 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-BJ">DSGN-BJ</a> 的前缀规则注明 <a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BD">DSGN-BD</a>、<a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BF">DSGN-BF</a>、<a class="id-ref" href="skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a>，<a class="id-ref" href="#DSGN-BL">DSGN-BL</a> 的阶段工具引用 SDD 的 PIPE-G，DSGN-BN 的四条引用 PIPE-H-A、PIPE-H-B、PIPE-H-C；「别处写了什么」一表不再写包的个数（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
 </tr>
 </tbody></table></div>
       </div>

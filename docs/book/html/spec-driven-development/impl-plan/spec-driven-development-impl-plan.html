@@ -39,7 +39,7 @@
 <li><strong>skill 的写法：</strong> <code>SKILL.md</code> 用 <code>skill-builder create</code> 或 <code>skill-builder edit</code>（见 <a href="../../../../../skills/skill-builder/SKILL.md"><code>skills/skill-builder/SKILL.md</code></a>）来写。本篇只规定顺序。</li>
 <li><strong>测试：</strong> 测什么见 <a href="../test-plan/spec-driven-development-test-plan.html">test-plan</a>，测试文件放在 <code>skills/spec-organize/tests/</code>。</li>
 <li><strong>不做 wayfinder-import sub-feature</strong>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-t">ARD-T</a>）。</li>
-<li><strong>评测：</strong> 用 <code>claude-haiku-5-5</code>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a>）生成 gold 跑 3 次、复核跑 5 次；跑分结果和报告不提交，复核结论文件 <code>judgments/</code> 要提交（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>）。打分用 iPhone 案例（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</li>
+<li><strong>评测：</strong> 用 <code>claude-haiku-5-5</code>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a>）生成 gold 和复核；各跑几次、哪些结果要提交，见 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>。打分用 iPhone 案例（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</li>
 <li><strong>不迁移旧文档</strong>，只修 SDD 自己这套（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>，重述 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-AF">ARD-AF</a>）。</li>
 </ul>
 <a id="impl-a--skill-目录改名"></a><h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — skill 目录改名</h3>
@@ -68,7 +68,7 @@
 <li><code>eval.yaml</code>；<code>must_registry.yaml</code>（通过 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 扫描生成）</li>
 <li><code>gold/v1/requirement.md</code> 和 <code>gold/v1/context.md</code>：iPhone 购买案例的输入（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）</li>
 <li><code>fixtures/neg/</code> 和 <code>fixtures/pos/</code>，随 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 增加</li>
-<li><code>checks/</code> 下的 Python 检查模块，实现 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a></li>
+<li><code>checks/</code> 下的 Python 检查模块，实现 <a href="../test-plan/spec-driven-development-test-plan.html#tst-b--检查脚本的反例和正例">TST-B</a></li>
 </ul>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-K">IMPL-K</a>、<a class="id-ref" href="#IMPL-L">IMPL-L</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>、<a class="id-ref" href="#IMPL-AB">IMPL-AB</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> 有检查模块时 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 能跑；gold 的输入文件都在。</p>
@@ -81,7 +81,7 @@
 <p class="impl-verify"><strong>Verify:</strong> 生成了 HTML 报告；分数按 test-plan 的 Scoring 计算；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 通过。</p>
 <a id="impl-f--给人读的网页"></a><h3 id="IMPL-F"><a id="impl-f"></a><a class="id-ref" href="#IMPL-F">IMPL-F</a> — 给人读的网页</h3>
 <p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
-<p><strong>目标：</strong> 全站一个网站，入口 <a href="../../index.html"><code>docs/book/html/index.html</code></a>；feature 页左边是目录，右边是正文；parent 的汇编页 <code>spec-driven-development-reader.html</code> 在其中（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>、<a href="../features/document-standard/design/document-standard-design-spec-reader-html.html">reader design</a>）。</p>
+<p><strong>目标：</strong> 全站一个网站，parent 的汇编页 <code>spec-driven-development-reader.html</code> 在其中；入口在哪、页面怎么排，见 document-standard 的 <a href="../features/document-standard/design/document-standard-design-spec-reader-html.html#dsgn-n-i--全站目录">DSGN-N-I</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bg">ARD-BG</a>）。</p>
 <p><strong>步骤：</strong> markdown 改了之后，用 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a> 和 <a href="../../../../../tools/build_sdd_reader.py"><code>tools/build_sdd_reader.py</code></a> 重新生成；每页底部链到原文路径。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-C">IMPL-C</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-O">IMPL-O</a>、<a class="id-ref" href="#IMPL-S">IMPL-S</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> 用浏览器直接打开页面能看；页面里列出的原文路径都存在。</p>
@@ -106,7 +106,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的机械案例全部检出；语义案例由 <a class="id-ref" href="#IMPL-Y">IMPL-Y</a> 的执行器判断，全部找到。</p>
 <a id="impl-j--评测配置和配置测试"></a><h3 id="IMPL-J"><a id="impl-j"></a><a class="id-ref" href="#IMPL-J">IMPL-J</a> — 评测配置和配置测试</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
-<p><strong>目标：</strong> <code>eval.yaml</code> 能用 <code>claude-haiku-5-5</code> 生成 gold 跑 3 次、复核跑 5 次；目标仓库可以用环境变量覆盖；<code>test_eval_config.py</code> 在配置缺项时报错。</p>
+<p><strong>目标：</strong> <code>eval.yaml</code> 能用 <code>claude-haiku-5-5</code>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-dg">ARD-DG</a>）生成 gold 和复核，各跑几次按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>；目标仓库可以用环境变量覆盖；<code>test_eval_config.py</code> 在配置缺项时报错。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-D">IMPL-D</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-Q">IMPL-Q</a>、<a class="id-ref" href="#IMPL-AA">IMPL-AA</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>pytest test_eval_config.py</code> 通过；<code>eval.yaml</code> 包含所有必需的键。</p>
 <a id="impl-k--反例正例和审查案例"></a><h3 id="IMPL-K"><a id="impl-k"></a><a class="id-ref" href="#IMPL-K">IMPL-K</a> — 反例、正例和审查案例</h3>
@@ -187,7 +187,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <code>run_spec_checks.py</code> 跑 <code>docs/features/spec-driven-development/</code> 报 0 个问题（旧文档不迁移，不检查别的 feature）（包括 <code>registry_provenance</code>）；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 覆盖率 100%；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 通过。</p>
 <a id="impl-q--可读性测试"></a><h3 id="IMPL-Q"><a id="impl-q"></a><a class="id-ref" href="#IMPL-Q">IMPL-Q</a> — 可读性测试</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（PR #57）</p>
-<p><strong>目标：</strong> 实现 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>：让一个 LLM 扮演本科程序员，只读一篇文档，回答从这篇的编号条目里抽出的问题；再找出文档里没解释、术语表里也没有的词（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-dv">ARD-DV</a>）。</p>
+<p><strong>目标：</strong> 实现 <a href="../test-plan/spec-driven-development-test-plan.html#tst-v--本科生读得懂">TST-V</a>：让一个 LLM 扮演本科程序员读文档，测它读不读得懂；怎么出题、答题和找没解释的词，按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 的做法（<a href="../decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-dv">ARD-DV</a>）。</p>
 <p><strong>怎么跑的：</strong> 2026-12-26 每篇跑一遍，和 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的预算冲突重跑一起，大约 200 次模型调用。结果写在 test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>。查出的词补了解释，只重查改过的文档。</p>
 <p><strong>步骤：</strong> 在 <code>skills/spec-organize/tests/</code> 下写出题、答题、判分的脚本；对照题不给文档，答对的题作废；结果写进评测报告。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-J">IMPL-J</a>、<a class="id-ref" href="#IMPL-P">IMPL-P</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的可读性部分。</p>
@@ -205,12 +205,12 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-W">TST-W</a> 通过。</p>
 <a id="impl-t--l1-不减少的检查"></a><h3 id="IMPL-T"><a id="impl-t"></a><a class="id-ref" href="#IMPL-T">IMPL-T</a> — L1 不减少的检查</h3>
 <p><strong>状态：</strong> 已完成 2026-11-20（84002f5）</p>
-<p><strong>目标：</strong> 实现 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-X">TST-X</a>：<code>tools/check_l1_delta.py --base &lt;git ref&gt;</code>，默认和上一个 commit 比。</p>
+<p><strong>目标：</strong> 实现 <a href="../test-plan/spec-driven-development-test-plan.html#tst-x--l1-内容不减少">TST-X</a>：<code>tools/check_l1_delta.py --base &lt;git ref&gt;</code>，默认和上一个 commit 比。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-M">IMPL-M</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>test_tst_x_l1_delta.py</code> 通过；对当前分支运行报 0 个问题。</p>
 <a id="impl-u--spec-bundle-版本戳"></a><h3 id="IMPL-U"><a id="impl-u"></a><a class="id-ref" href="#IMPL-U">IMPL-U</a> — spec bundle 版本戳</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（1b00051）</p>
-<p><strong>目标：</strong> <a href="../../../../../tools/build_spec_skills.py"><code>tools/build_spec_skills.py</code></a> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a> 给五个 SDD <code>SKILL.md</code>（交付的 spec-write、spec-review、wayfinder，以及也引用标准文件的 spec-organize、spec-pipeline）打版本戳；每次 build 版本末位加 1（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</p>
+<p><strong>目标：</strong> <a href="../../../../../tools/build_spec_skills.py"><code>tools/build_spec_skills.py</code></a> 给五个 SDD <code>SKILL.md</code> 打版本戳，每次 build 升版本号；是哪五个、升哪一位，见 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Y">TST-Y</a> 通过。</p>
 <a id="impl-v--网站检查和部署"></a><h3 id="IMPL-V"><a id="impl-v"></a><a class="id-ref" href="#IMPL-V">IMPL-V</a> — 网站检查和部署</h3>
@@ -225,7 +225,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a> 通过。</p>
 <a id="impl-x--复核-5-次加-claude-核对"></a><h3 id="IMPL-X"><a id="impl-x"></a><a class="id-ref" href="#IMPL-X">IMPL-X</a> — 复核 5 次加 Claude 核对</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（de3f8e9）</p>
-<p><strong>目标：</strong> <a href="../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a> 默认跑 5 次、4 次一致才算定论，输出里留 <code>claude_audit</code> 给 Claude 填。</p>
+<p><strong>目标：</strong> <a href="../../../../../tools/judge_claude.py"><code>tools/judge_claude.py</code></a> 默认跑几次、几次一致才算定论，按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cj">ARD-CJ</a>；输出里留 <code>claude_audit</code> 给 Claude 填。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的报告部分、<a class="id-ref" href="#IMPL-Y">IMPL-Y</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a> 按 5 次判定。</p>
 <a id="impl-y--语义审查案例的执行器"></a><h3 id="IMPL-Y"><a id="impl-y"></a><a class="id-ref" href="#IMPL-Y">IMPL-Y</a> — 语义审查案例的执行器</h3>
@@ -240,18 +240,18 @@
 <p class="impl-verify"><strong>Verify:</strong> <code>must_registry_coverage.py</code> 不再列出没对应的检查脚本：每个要么对上 <span class="lvl lvl--must">MUST</span> 条目，要么在 <code>HELPER</code> 表里。</p>
 <a id="impl-aa--生成并整理-gold-v1"></a><h3 id="IMPL-AA"><a id="impl-aa"></a><a class="id-ref" href="#IMPL-AA">IMPL-AA</a> — 生成并整理 gold v1</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（PR #27）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a> 用 iPhone 案例跑 3 次，再按 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a> 整理出范例和 <code>gold/v1/annotations.yaml</code>。spec-write 之后的改动由 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a> 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>。</p>
+<p><strong>目标：</strong> 按 <a href="../test-plan/spec-driven-development-test-plan.html#tst-c--生成-gold跑-3-次">TST-C</a> 用 iPhone 案例跑 3 次，再按 <a href="../test-plan/spec-driven-development-test-plan.html#tst-d--提炼-gold">TST-D</a> 整理出范例和 <code>gold/v1/annotations.yaml</code>。spec-write 之后的改动由 <a class="id-ref" href="#IMPL-E">IMPL-E</a> 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a> 对照 gold v1 检查，不重做 gold；只有需求或背景输入变了才重跑 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a>。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-J">IMPL-J</a>。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-C">TST-C</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-D">TST-D</a> 通过。</p>
 <a id="impl-ab--mock-mcp-服务器"></a><h3 id="IMPL-AB"><a id="impl-ab"></a><a class="id-ref" href="#IMPL-AB">IMPL-AB</a> — mock MCP 服务器</h3>
 <p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-O">PRD-O</a> 和 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Q">TST-Q</a> 做一个共用的 mock MCP 服务器，调用后打印记录，不真下单。</p>
+<p><strong>目标：</strong> 按 <a href="../prd/spec-driven-development-prd.html">PRD-O</a> 和 <a href="../test-plan/spec-driven-development-test-plan.html#tst-q--mock-mcp-的调用记录">TST-Q</a> 做一个共用的 mock MCP 服务器。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-D">IMPL-D</a>。<strong>挡住：</strong> 无。</p>
 <p>评测不用这个 mock，所以它不挡住评测。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-Q">TST-Q</a> 通过。</p>
 <a id="impl-ac--检查脚本和-skill-支持研究类文档"></a><h3 id="IMPL-AC"><a id="impl-ac"></a><a class="id-ref" href="#IMPL-AC">IMPL-AC</a> — 检查脚本和 skill 支持研究类文档</h3>
 <p><strong>状态：</strong> 已完成 2026-11-26（9095ac4）</p>
-<p><strong>目标：</strong> 按 research-standard design，让检查脚本、<span class="lvl lvl--must">MUST</span> 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。</p>
+<p><strong>目标：</strong> 按 <a href="../features/research-standard/design/research-standard-design.html">research-standard design</a>，让检查脚本、<span class="lvl lvl--must">MUST</span> 清单、SPEC-STANDARD.md、spec-write 和 spec-review 认识研究类的五种类型和编号。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a> 通过；软件文档的检查结果和改之前一样。</p>
 <a id="impl-ad--检查脚本和-skill-支持-ard-co-的六条补充规则"></a><h3 id="IMPL-AD"><a id="impl-ad"></a><a class="id-ref" href="#IMPL-AD">IMPL-AD</a> — 检查脚本和 skill 支持 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a> 的六条补充规则</h3>
@@ -266,12 +266,12 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AX">TST-AX</a> 通过：样例研究的 evidence 页上，每条被引用的证据后面都列出了引用它的 <code>KJ-*</code>。</p>
 <a id="impl-af--检查脚本和建站脚本随-skill-安装"></a><h3 id="IMPL-AF"><a id="impl-af"></a><a class="id-ref" href="#IMPL-AF">IMPL-AF</a> — 检查脚本和建站脚本随 skill 安装</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（PR #57）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CP">ARD-CP</a>，检查脚本、建站脚本和它们依赖的文件随 skill 安装，脚本对着运行时所在的仓库工作。钩子脚本（<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>）也随 skill 安装；别的仓库用 <a href="../../../../../tools/enable_commit_hook.sh"><code>tools/enable_commit_hook.sh</code></a> 启用（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）。stock 仓库删掉复制过去的脚本，在那个仓库里做，不算在本任务里。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cp">ARD-CP</a>，检查脚本、建站脚本和它们依赖的文件随 skill 安装，脚本对着运行时所在的仓库工作。钩子脚本（<a class="id-ref" href="#IMPL-AG">IMPL-AG</a>）也随 skill 安装；别的仓库用 <a href="../../../../../tools/enable_commit_hook.sh"><code>tools/enable_commit_hook.sh</code></a> 启用（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）。stock 仓库删掉复制过去的脚本，在那个仓库里做，不算在本任务里。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> 在一个没有 <code>tools/</code> 的仓库里，用安装目录里的脚本能检查文档、生成网站，提交钩子能打开（parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BF">TST-BF</a>）。</p>
 <a id="impl-ag--提交前的两条规则由-git-钩子检查"></a><h3 id="IMPL-AG"><a id="impl-ag"></a><a class="id-ref" href="#IMPL-AG">IMPL-AG</a> — 提交前的两条规则由 git 钩子检查</h3>
 <p><strong>状态：</strong> 已完成 2026-12-05（e2b8a83）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CQ">ARD-CQ</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。查地图一项已由 <a class="id-ref" href="#IMPL-AL">IMPL-AL</a> 改为查 <code>Tracker:</code> 一行。2026-12-14 起，只改进度标记的提交不要 <code>Spec-Review:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 检查地图和提交说明里的 <code>Spec-Review:</code> 一行。它由 <code>tools/git-hooks/</code> 下的 <code>pre-commit</code> 和 <code>commit-msg</code> 两个钩子调用。查地图一项已由 <a class="id-ref" href="#IMPL-AL">IMPL-AL</a> 改为查 <code>Tracker:</code> 一行。2026-12-14 起，只改进度标记的提交不要 <code>Spec-Review:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a> 通过。</p>
 <a id="impl-ah--skill-补两个缺口删掉重复的文字"></a><h3 id="IMPL-AH"><a id="impl-ah"></a><a class="id-ref" href="#IMPL-AH">IMPL-AH</a> — skill 补两个缺口，删掉重复的文字</h3>
@@ -291,7 +291,7 @@
 <p><strong>带出来的结果：</strong> 2026-11-06 生成的 gold 运行结果（不进 git）过不了新检查：没有逐条附录，有的日期写「未提供」。<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a> 要重新生成 gold 才能通过；提交进仓库的范例通过。</p>
 <a id="impl-aj--resolved_refs-认表格写法"></a><h3 id="IMPL-AJ"><a id="impl-aj"></a><a class="id-ref" href="#IMPL-AJ">IMPL-AJ</a> — resolved_refs 认表格写法</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（PR #57）</p>
-<p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它原来只找 <code>### QUES-X</code> 标题，而真实文档的清单是表格，所以从不报错；现在表格也认，没有链接的引用（例如 <code>QUES-A 已定</code>）也核对。认哪些写法见 spec-checks design 的 <a class="id-ref" href="../features/spec-checks/design/spec-checks-design-rules.html#DSGN-D">DSGN-D</a>。</p>
+<p><strong>目标：</strong> <code>resolved_refs.py</code> 核对「引用处写的未决或已决」和清单是否一致。它原来只找 <code>### QUES-X</code> 标题，而真实文档的清单是表格，所以从不报错；现在表格也认，没有链接的引用（例如 <code>QUES-A 已定</code>）也核对。认哪些写法见 spec-checks design 的 <a href="../features/spec-checks/design/spec-checks-design-rules.html#dsgn-d--哪些检查对哪个目标运行">DSGN-D</a>。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 加一个反例：引用处写「未决」，清单表格里这一条已划掉；脚本报错。</p>
 <a id="impl-ak--skill-补四处缺口2026-12-05-审查正反双方都同意的"></a><h3 id="IMPL-AK"><a id="impl-ak"></a><a class="id-ref" href="#IMPL-AK">IMPL-AK</a> — skill 补四处缺口（2026-12-05 审查，正反双方都同意的）</h3>
@@ -307,47 +307,47 @@
 <p class="impl-verify"><strong>Verify:</strong> <code>tools/build_spec_skills.py --check</code>、<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 通过；<code>run_mechanical.sh</code> 除已知失败外通过（评判过期；主目录里另有旧 gold 一项）。</p>
 <a id="impl-al--提交钩子改查-tracker-一行"></a><h3 id="IMPL-AL"><a id="impl-al"></a><a class="id-ref" href="#IMPL-AL">IMPL-AL</a> — 提交钩子改查 <code>Tracker:</code> 一行</h3>
 <p><strong>状态：</strong> 已完成 2026-12-07（4d23576）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 不再查本地地图，改查提交说明里的 <code>Tracker:</code> 一行；<code>pre-commit</code> 不再调用它，<code>commit-msg</code> 两行都查。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>，<a href="../../../../../tools/check_commit_gates.py"><code>tools/check_commit_gates.py</code></a> 不再查本地地图，改查提交说明里的 <code>Tracker:</code> 一行；<code>pre-commit</code> 不再调用它，<code>commit-msg</code> 两行都查。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AE">TST-AE</a> 通过。</p>
 <a id="impl-am--三个-skill-改用私有-tracker"></a><h3 id="IMPL-AM"><a id="impl-am"></a><a class="id-ref" href="#IMPL-AM">IMPL-AM</a> — 三个 skill 改用私有 tracker</h3>
 <p><strong>状态：</strong> 已完成 2026-12-07（4d23576）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 和 pipeline design 的分篇「tracker 和交接」改写 skill（2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a> 和 pipeline design 的分篇「<a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a>」改写 skill（2026-12-07 在真实 tracker 上实跑过）：wayfinder 有要定的事才建地图 issue；spec-ticket 读全局配置、加标签，提供认领、交接、接手三个操作；implement 通过 spec-ticket 认领和交接。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-AN">IMPL-AN</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> parent test-plan 的 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AA">TST-AA</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a> 通过；<a href="../../../../../tools/check_skills.py"><code>tools/check_skills.py</code></a> 通过。</p>
 <a id="impl-an--旧的本地地图搬进-tracker"></a><h3 id="IMPL-AN"><a id="impl-an"></a><a class="id-ref" href="#IMPL-AN">IMPL-AN</a> — 旧的本地地图搬进 tracker</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（agent-job-tracker#1、#7、#8；本仓库的旧地图目录已移进回收站）</p>
-<p><strong>目标：</strong> 按 pipeline design 的 PIPE-H-H，把 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 之前的本地地图各搬成一个地图 issue；同一个 feature 在几个工作目录里各有一份时，先合并。2026-12-07 搬成 agent-job-tracker 的 #1、#7、#8，本地文件开头加了 MOVED 指向。</p>
+<p><strong>目标：</strong> 按 pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-h--旧的本地地图">PIPE-H-H</a>，把 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a> 之前的本地地图搬进 tracker。2026-12-07 搬成 agent-job-tracker 的 #1、#7、#8，本地文件开头加了 MOVED 指向。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-AM">IMPL-AM</a>。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> tracker 里每个 feature 最多一个地图 issue；搬过的本地地图目录已删除。</p>
 <a id="impl-ao--加-report-文档类型"></a><h3 id="IMPL-AO"><a id="impl-ao"></a><a class="id-ref" href="#IMPL-AO">IMPL-AO</a> — 加 <code>report</code> 文档类型</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/report-type）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a> 和 document-standard design 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-O">DSGN-O</a>，让标准和检查认得 <code>report</code>。改 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 的类型、路径和必需章节三处。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a> 和 document-standard design 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-o--report-怎么写">DSGN-O</a>，让标准和检查认得 <code>report</code>。改 <a href="../../../../../skills/spec-organize/SPEC-STANDARD.md"><code>skills/spec-organize/SPEC-STANDARD.md</code></a> 的类型、路径和必需章节三处。</p>
 <p>改 <code>skills/spec-organize/tests/checks/</code> 下的 <code>doc_types.py</code>、<code>paths.py</code>、<code>sections.py</code>、<code>size.py</code>，并补测试。</p>
 <p>还要改三处：<code>checks/parent_complete.py</code>（只有 report 的 feature 怎么算）；<code>checks/research.py</code> 里软件类和研究类不能混用的规则；<code>must_registry.yaml</code> 的 <span class="lvl lvl--must">MUST</span>-B，它引的那句话已经改写。</p>
-<p>行数上限和“默认只留本地”的做法按 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#QUES-F">QUES-F</a>、<a class="id-ref" href="../features/document-standard/design/document-standard-design.html#QUES-G">QUES-G</a> 里 agent 的建议。改 <code>size.py</code>、忽略规则和 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>。提交到 git 的网站默认不列 report。</p>
+<p>行数上限和“默认只留本地”的做法按 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html">QUES-F</a>、<a href="../features/document-standard/design/document-standard-design.html">QUES-G</a> 里 agent 的建议。改 <code>size.py</code>、忽略规则和 <a href="../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>。提交到 git 的网站默认不列 report。</p>
 <p><a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 里“图只能用静态 SVG”一条加上 report 的例外；本地的 HTML 要能渲染 report 里的 Mermaid 图，发布成 artifact 的页面也一样。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。skill-factory 下 research 实现计划的最后一个任务在等它。</p>
 <p class="impl-verify"><strong>Verify:</strong> 在一个子 feature 下放一份八个章节齐全的 report，<code>python3 tools/run_spec_checks.py</code> 不报问题；少一个章节时报出来；这份文件默认不出现在 <code>git status</code> 里。上面列的其余每一处改动，各在 <code>skills/spec-organize/tests/</code> 里补一条测试并通过。</p>
 <a id="impl-ap--spec-write-里-academic-那一句"></a><h3 id="IMPL-AP"><a id="impl-ap"></a><a class="id-ref" href="#IMPL-AP">IMPL-AP</a> — spec-write 里 academic 那一句</h3>
 <p><strong>状态：</strong> 已完成 2026-12-13（103731c）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a> 改 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Research features 一节最后一段：个人课题且装了 academic-research-skills 时才用它，工作课题不用。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cv">ARD-CV</a> 改 <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Research features 一节最后一段：什么课题才用 academic-research-skills。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 里这一段写明“个人课题”这个条件；<code>python3 tools/check_skills.py</code> 通过。</p>
 <a id="impl-aq--任务状态测试结果和代码一起交付"></a><h3 id="IMPL-AQ"><a id="impl-aq"></a><a class="id-ref" href="#IMPL-AQ">IMPL-AQ</a> — 任务状态、测试结果，和代码一起交付</h3>
 <p><strong>Status:</strong> done 2026-12-26 (PR #57；真实任务是 <a class="id-ref" href="#IMPL-BE">IMPL-BE</a>)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a> 和 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a> 改 <code>SPEC-STANDARD.md</code>、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 <code>marks.py</code>。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a> 和 <a href="../decision-history/spec-driven-development-decision-history.html#ard-cz">ARD-CZ</a> 改 <code>SPEC-STANDARD.md</code>、spec-write、implement、auto-tdd、spec-publish、spec-ticket，加检查脚本 <code>marks.py</code>。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AG">TST-AG</a> 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；在一个真实任务里用 implement 做完一个 <code>IMPL-*</code>，它的状态变成已完成，对应的 <code>TST-*</code> 有结果。</p>
 <p>2026-12-26 在一个一次性的测试仓库里跑过（skill-factory 的 <a class="id-ref" href="../../skill-factory/test-plan/skill-factory-test-plan.html#TST-X">TST-X</a>）：implement 做完 <a class="id-ref" href="#IMPL-A">IMPL-A</a>，把状态写成 <code>Status: done 2026-12-26 (e9e7a6b)</code>，给 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-A">TST-A</a> 写上「通过 2026-12-26」，没有动别的任务和用例。</p>
 <a id="impl-ar--没有-feature-不能改文件hook-读写交接"></a><h3 id="IMPL-AR"><a id="impl-ar"></a><a class="id-ref" href="#IMPL-AR">IMPL-AR</a> — 没有 feature 不能改文件，hook 读写交接</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/feature-context-handoff，walter-worker PR #89）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a> 和 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a> 改 spec-ticket、wayfinder、implement 三个 skill；在 walter-worker 里加检查 feature 的 hook、新 worktree 补 <code>CLAUDE.local.md</code>、会话开始读交接、关闭时补写交接。<code>test_tst_af_tracker.py</code> 跟上新的交接格式。tracker 里有两个总 issue 的 feature 合并成一个。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-db">ARD-DB</a> 和 <a href="../decision-history/spec-driven-development-decision-history.html#ard-dc">ARD-DC</a> 改 spec-ticket、wayfinder、implement 三个 skill；在 walter-worker 里加检查 feature 的 hook、新 worktree 补 <code>CLAUDE.local.md</code>、会话开始读交接、关闭时补写交接。<code>test_tst_af_tracker.py</code> 跟上新的交接格式。tracker 里有两个总 issue 的 feature 合并成一个。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-AS">IMPL-AS</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AH">TST-AH</a> 通过；<code>./tools/run_sdd_mechanical.sh</code> 通过；walter-worker 的 <code>bats tests/hooks/</code> 通过。</p>
 <a id="impl-as--新会话一开始就有固定信息"></a><h3 id="IMPL-AS"><a id="impl-as"></a><a class="id-ref" href="#IMPL-AS">IMPL-AS</a> — 新会话一开始就有固定信息</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（the-super-lab PR #20、#21，walter-worker PR #91、#93）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DD">ARD-DD</a> 和 PIPE-H-M 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-dd">ARD-DD</a> 和 pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-m--会话开始时的固定信息">PIPE-H-M</a> 改 walter-worker：feature 记录能存人和依赖，会话开始时给出固定信息，笔记按仓库归类和搜索。spec-ticket 的交接写明命令要完整、路径要绝对。</p>
 <p><strong>依赖：</strong> <a class="id-ref" href="#IMPL-AR">IMPL-AR</a>。</p>
 <p><strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AI">TST-AI</a> 通过；walter-worker 的测试通过。</p>
@@ -359,7 +359,7 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-L">TST-L</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AK">TST-AK</a> 通过；walter-worker 的测试通过。</p>
 <a id="impl-au--流程图代码不计入行数上限"></a><h3 id="IMPL-AU"><a id="impl-au"></a><a class="id-ref" href="#IMPL-AU">IMPL-AU</a> — 流程图代码不计入行数上限</h3>
 <p><strong>状态：</strong> 已完成 2026-12-25（the-super-lab PR #33）</p>
-<p><strong>目标：</strong> <a href="../../../../../skills/spec-organize/tests/checks/size.py"><code>skills/spec-organize/tests/checks/size.py</code></a> 数行数时跳过 Mermaid 流程图代码块（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>，认法见 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>）；<code>SPEC-STANDARD.md</code> 的 Size 和 Figures 两节写上这条和 Flow 一节的例外（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）。</p>
+<p><strong>目标：</strong> <a href="../../../../../skills/spec-organize/tests/checks/size.py"><code>skills/spec-organize/tests/checks/size.py</code></a> 数行数时跳过 Mermaid 流程图代码块（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>，认法见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>）；<code>SPEC-STANDARD.md</code> 的 Size 和 Figures 两节写上这条和 Flow 一节的例外（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>）。</p>
 <p><strong>依赖：</strong> 无。</p>
 <p><strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 通过。</p>
@@ -371,25 +371,25 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-B">TST-B</a> 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 报 0 个问题。</p>
 <a id="impl-ba--三段版本号一律叫-spec"></a><h3 id="IMPL-BA"><a id="impl-ba"></a><a class="id-ref" href="#IMPL-BA">IMPL-BA</a> — 三段版本号，一律叫 spec</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（PR #57）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>，<code>checks/change_log.py</code> 查 Version 列里新的一行是不是三段号、有没有比上一行高；新的 <code>checks/wording.py</code> 查 spec 的中文译名；规则写进 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>，<code>checks/change_log.py</code> 查 Version 列里新的一行是不是三段号、有没有比上一行高；新的 <code>checks/wording.py</code> 查 spec 的中文译名；规则写进 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>、<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review。</p>
 <p><strong>依赖：</strong> 无。</p>
 <p><strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AP">TST-AP</a> 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 报 0 个问题。</p>
 <a id="impl-bb--决定之间的依赖"></a><h3 id="IMPL-BB"><a id="impl-bb"></a><a class="id-ref" href="#IMPL-BB">IMPL-BB</a> — 决定之间的依赖</h3>
 <p><strong>状态：</strong> 已完成 2026-12-26（PR #57）</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a>，新的 <code>checks/decision_deps.py</code> 读依赖行，点名依赖了变过的决定、又没有记处理结果的决定；<code>run_spec_checks.py</code> 把它们列成 <span class="lvl lvl--nice">NICE</span>，<code>commit-msg</code> 钩子经 <code>check_commit_gates.py deps</code> 打印警告；规则写进 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>、<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review。决策树图不在这个任务里。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，新的 <code>checks/decision_deps.py</code> 读依赖行，点名依赖了变过的决定、又没有记处理结果的决定；<code>run_spec_checks.py</code> 把它们列成 <span class="lvl lvl--nice">NICE</span>，<code>commit-msg</code> 钩子经 <code>check_commit_gates.py deps</code> 打印警告；规则写进 document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-J">DSGN-J</a>、<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review。决策树图不在这个任务里。</p>
 <p><strong>依赖：</strong> 无。</p>
 <p><strong>挡住：</strong> 无。</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AQ">TST-AQ</a> 通过；在真实的仓库副本里推翻一条被依赖的决定，提交时能看到依赖它的那几条。</p>
 <a id="impl-bc--关键字用英文"></a><h3 id="IMPL-BC"><a id="impl-bc"></a><a class="id-ref" href="#IMPL-BC">IMPL-BC</a> — 关键字用英文</h3>
 <p><strong>Status:</strong> done 2026-12-26 (PR #67)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>，脚本和 skill 读的关键字改用英文（后来被 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a> 取代，见 <a class="id-ref" href="#IMPL-BF">IMPL-BF</a>）。</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DX">ARD-DX</a>，脚本和 skill 读的关键字改用英文（后来被 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a> 取代，见 <a href="#impl-bf--关键字中英文都算对">IMPL-BF</a>）。</p>
 <p><strong>Depends on:</strong> none</p>
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BF">IMPL-BF</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BG">TST-BG</a> 通过。</p>
 <a id="impl-bd--新写的-spec-要精简"></a><h3 id="IMPL-BD"><a id="impl-bd"></a><a class="id-ref" href="#IMPL-BD">IMPL-BD</a> — 新写的 spec 要精简</h3>
 <p><strong>Status:</strong> done 2026-12-26 (e63568a6)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a> 改标准、<code>sections.py</code>、<code>open_questions.py</code> 和四个 skill。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a> 改标准、<code>sections.py</code>、<code>open_questions.py</code> 和四个 skill。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BC">IMPL-BC</a></p>
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BG">IMPL-BG</a>、<a class="id-ref" href="#IMPL-BH">IMPL-BH</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BH">TST-BH</a> 通过。</p>
@@ -401,25 +401,25 @@
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BI">TST-BI</a> 通过；用真实模型跑一次 <code>--clean</code>，得到三份报告和一张问题清单。</p>
 <a id="impl-bf--关键字中英文都算对"></a><h3 id="IMPL-BF"><a id="impl-bf"></a><a class="id-ref" href="#IMPL-BF">IMPL-BF</a> — 关键字中英文都算对</h3>
 <p><strong>Status:</strong> done 2026-12-27 (12cf5a91)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a> 改 <code>SPEC-STANDARD.md</code>、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a> 改 <code>SPEC-STANDARD.md</code>、spec-write、spec-review 和检查脚本的提示；spec-review 不再因为关键字的语言报问题。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BC">IMPL-BC</a></p>
 <p><strong>Blocks:</strong> none</p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BG">TST-BG</a> 通过；用范例改成英文关键字之前的版本（29c52248）审三轮，没有一条是关于语言的。</p>
 <a id="impl-bg--精简不分新旧复议申请例外"></a><h3 id="IMPL-BG"><a id="impl-bg"></a><a class="id-ref" href="#IMPL-BG">IMPL-BG</a> — 精简不分新旧、复议、申请例外</h3>
 <p><strong>Status:</strong> done 2026-12-27 (4b60d73a)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a> 改 <code>SPEC-STANDARD.md</code>、spec-write 和 spec-review，并加两个审查案例。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>、<a href="../decision-history/spec-driven-development-decision-history.html#ard-ed">ARD-ED</a> 改 <code>SPEC-STANDARD.md</code>、spec-write 和 spec-review，并加两个审查案例。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-Y">IMPL-Y</a></p>
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BH">IMPL-BH</a>、<a class="id-ref" href="#IMPL-BI">IMPL-BI</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a> 和 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BK">TST-BK</a> 通过；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-H">TST-H</a> 的案例重跑，都找到；干净的范例审三轮，没有一条是没有证据就把带理由的决定再报一次；CLAUDE 层的改动上限写着申请例外（<a class="id-ref" href="#IMPL-R">IMPL-R</a> 的步骤）。</p>
 <a id="impl-bh--流程图都画全"></a><h3 id="IMPL-BH"><a id="impl-bh"></a><a class="id-ref" href="#IMPL-BH">IMPL-BH</a> — 流程图都画全</h3>
 <p><strong>Status:</strong> done 2026-12-27 (PR #70)</p>
-<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a> 撤回「分支复杂才画图」。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a> 撤回「分支复杂才画图」。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BD">IMPL-BD</a>、<a class="id-ref" href="#IMPL-BG">IMPL-BG</a></p>
 <p><strong>Blocks:</strong> none</p>
 <p class="impl-verify"><strong>Verify:</strong> 标准、skill 和 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 里没有「少画流程图」的说法。</p>
 <a id="impl-bi--一句话只写一处别处引用"></a><h3 id="IMPL-BI"><a id="impl-bi"></a><a class="id-ref" href="#IMPL-BI">IMPL-BI</a> — 一句话只写一处，别处引用</h3>
 <p><strong>Status:</strong> done 2026-12-27 (PR #102)</p>
-<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>：<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review 写上引用的规则；新增检查 <code>refs</code>，查 <code>REF</code> 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 <code>REF</code>；skill 的检查也查链接里的锚点；<span class="lvl lvl--must">MUST</span> 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 <a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a>。</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>：<code>SPEC-STANDARD.md</code>、spec-write 和 spec-review 写上引用的规则；新增检查 <code>refs</code>，查 <code>REF</code> 编号和引用的格式，也查 spec 有没有链到 skill 的文件；生成网页的脚本认得 <code>REF</code>；skill 的检查也查链接里的锚点；<span class="lvl lvl--must">MUST</span> 清单加「引用」一条，「编号的范围」那一条跟着改。已有文档里的重复不在这个任务里改，见 <a href="#impl-bj--已有的重复改成引用">IMPL-BJ</a>。</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BG">IMPL-BG</a></p>
 <p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a></p>
 <p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BL">TST-BL</a> 通过；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BJ">TST-BJ</a> 重跑，仍然找到，改法是引用。</p>
@@ -826,6 +826,11 @@
 <td>0.7.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#IMPL-BI">IMPL-BI</a>（引用的规则和检查）、<a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a>（已有的重复改成引用）（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+</tr>
+<tr>
+<td>0.7.1</td>
+<td>2026-12-27</td>
+<td>Global Constraints 的「评测」和 <a class="id-ref" href="#IMPL-F">IMPL-F</a>、J、Q、U、X、AB、AN、AP 里抄的规则去掉，改成引用 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CJ">ARD-CJ</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CK">ARD-CK</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CV">ARD-CV</a>、<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-O">PRD-O</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>、document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design-spec-reader-html.html#DSGN-N-I">DSGN-N-I</a> 和 pipeline design 的 PIPE-H-H；任务里「按」「见」「实现」后面代替规则的编号带上链接（SDD 的 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

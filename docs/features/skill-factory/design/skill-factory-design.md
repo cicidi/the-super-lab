@@ -33,7 +33,7 @@ harness 指运行 skill 的 AI 工具，这里是 Claude Code、Cursor 和 OpenC
 ## Solution
 
 用一个 git 仓库做唯一的源头。
-创建、修改、导入都走同一个 `skill-builder`。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本。
+创建、修改、导入都走同一个 `skill-builder`。每次改动由脚本检查，walter-worker 再把这些 skill 装进三个 AI 工具：Claude Code 用 plugin，另外两个用脚本（分篇的 [DSGN-AA](skill-factory-design-verify-upgrade.md)）。
 每个 skill 另有一份自己的 spec，说明为什么要有它、定过哪些决策。
 
 ## User Stories
@@ -78,27 +78,27 @@ flowchart LR
 创建、修改和导入都通过 `/skill-builder` 完成，具体步骤见 [skill-builder 的设计](../features/skill-builder/design/skill-builder-design.md)。
 写好以后，先在本机跑 `tools/check_skills.py`，再提交、开 pull request。合并进 master 以后更新安装，三个工具才拿到新版本（分篇的 DSGN-AC）。
 
-移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见 DSGN-AB）。
+移除一个 skill 没有专门的命令，现在靠人做三步：删掉源文件夹；改掉引用它的文档和 skill；更新安装，让旧副本消失（见分篇的 [DSGN-AB](skill-factory-design-verify-upgrade.md)）。
 它的 spec 不删，把 `health` 改成 `deprecated` 或 `stale`，例如 `grill-with-docs`、`to-spec` 和 `to-tickets`。
 
 **DSGN-AZ 四道检查。**
 
 | 顺序 | 检查 | 什么时候跑 | 查什么 |
 |---|---|---|---|
-| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | `SKILL.md` 的名字和描述、断掉的 skill 引用、失效的链接、不存在的仓库路径、`Spec:` 一行；旁边的方法文件也查（PRD-J） |
+| 1 | `python3 tools/check_skills.py` | `/skill-builder` 保存以后 | skill 的格式和引用，查哪几项见分篇的 [DSGN-W](skill-factory-design-verify-upgrade.md)（PRD-J） |
 | 2 | `tools/git-hooks/pre-commit` | 提交时；每个克隆要先启用一次 | 同上，只查这次改到的 skill |
-| 3 | `.github/workflows/skills-check.yml` | 每个 pull request；推送到 master 时，改到 skill 或检查脚本才跑 | 同上，查全部 skill |
+| 3 | `.github/workflows/skills-check.yml` | 每个 pull request；推送到 master 时哪些改动才跑，见分篇的 [DSGN-X](skill-factory-design-verify-upgrade.md) | 同上，查全部 skill |
 | 4 | 用户看差异并同意合并 | 合并前 | 内容对不对 |
 
-前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见 DSGN-X 和 DSGN-Y。
+前三道查的是格式和引用，查不出内容的好坏。SDD 自己的 skill 另有测试和评测，见分篇的 [DSGN-X](skill-factory-design-verify-upgrade.md) 和 [DSGN-Y](skill-factory-design-verify-upgrade.md)。
 GitHub 上的 master 分支有保护，第 3 道检查不通过就不能合并（[spec-checks 的 ARD-F](../../spec-driven-development/features/spec-checks/decision-history/spec-checks-decision-history.md#ard-f)）。
 
 **DSGN-BA spec 放在哪里。**
 本 feature 的总文档只讲整个工厂。每个 skill 的需求、设计和决策在 `docs/features/skill-factory/features/<skill>/`。
-每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，等到第一次在这里修改之前再补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在，以及它指向的文件有没有 Flow 一节。
+每个 skill 的 design 在 `## Design` 后面有 `## Flow` 一节，用中文的 Mermaid 流程图画出每一步和每个分支；`SKILL.md` 用 `Spec:` 一行写明 spec 在哪。新建和修改 skill 都先改 spec，再改 `SKILL.md`；导入别人的 skill 时不写 spec，等到第一次在这里修改之前再补上（ARD-J）。`tools/check_skills.py` 检查这一行在不在，以及它指向的文件有没有 Flow 一节（分篇的 [DSGN-W](skill-factory-design-verify-upgrade.md)）。
 图里不留「没有写」的分支：画图时发现 skill 没有说明的地方先标出来，再把规则补进 skill（PRD-X、QUES-K）。现在图里已经没有这个标记，这一点由 test-plan 的 TST-Y 检查。
 `spec-write` 和 `spec-review` 也在这里各有 spec，它们遵守的标准和决定归 SDD 管（ARD-M）。参考文件 `spec-organize`、`spec-pipeline` 和标准文件夹 `spec-html-standard` 的 spec 归 [spec-driven-development](../../spec-driven-development/design/spec-driven-development-design.md) 管。
-所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`。
+所有文档由 `tools/build_sdd_site.py` 生成一个网站，合并进 master 后用 `/spec-publish` 部署到本机的 `http://localhost:8099/specs/`（spec-publish 的 [DSGN-B](../features/spec-publish/design/spec-publish-design.md)）。
 
 **DSGN-BB 出处和许可。**
 本仓库用 MIT 许可。导入的 skill 放在 `import-skills/`，每个都带着原作者的 `LICENSE`，并在 `metadata` 里写明 `source_author` 和带提交号的 `source_url`（ARD-G）。
@@ -172,7 +172,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 
 ## Drawbacks
 
-- 改完一个 skill 要经过合并和重装，三个工具才看得到，中间会有一段时间源文件和副本不一样。
+- 改完一个 skill 要经过合并和重装，三个工具才看得到（分篇的 [DSGN-AA](skill-factory-design-verify-upgrade.md)），中间会有一段时间源文件和副本不一样。
 - 分发依赖另一个仓库。walter-worker 的安装脚本变了，本仓库的说明就可能过时，这种情况在 2026-11 到 12 月已经发生过。
 - 检查只看格式，一个格式正确但没有用的 skill 也能通过。
 - 反复出现的其他问题见分篇的 [共性问题](skill-factory-design-skill-catalog.md#共性问题)。
@@ -182,10 +182,10 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 风险 | 缓解 |
 |---|---|
 | 导入的 skill 带有恶意指令 | agent 导入前先读一遍，有危险的指令就问用户（[skill-builder 的 DSGN-C](../features/skill-builder/design/skill-builder-design.md)）；合并前由人再读一遍。脚本只查格式 |
-| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 ARD-H |
+| 个人或公司内部信息进了公开仓库 | 合并前由人看差异；规则见 DSGN-BC 和 [ARD-H](../decision-history/skill-factory-decision-history.md#ard-h) |
 | 从落后的分支安装，装回旧版本 | plugin 和脚本都只取 GitHub 上的 master，不看本机检出的分支（分篇的 DSGN-AA） |
 | 改名或删除以后留下旧引用 | `check_skills.py` 从 git 历史里找出已不存在的名字，引用到就报错 |
-| 导入的包和原作者自己发布的 plugin 同名，都叫 `mattpocock-skills` | 同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名时，按分篇的 DSGN-BI 做 |
+| 导入的包和原作者自己发布的 plugin 同名，都叫 `mattpocock-skills` | 同一台机器上不装原作者的那个；清单的说明写明这是改过的副本；要改名时，按分篇的 [DSGN-BI](skill-factory-design-namespace.md) 做 |
 | 总文档再次过时 | 改动影响到总文档写的事实时，同一个 pull request 里一起改 |
 
 ## 子问题归属
@@ -226,7 +226,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 ## Reversibility
 
 所有 skill 和文档都在 git 里，用 `git revert` 就能撤回。
-已经装到本机的副本不会跟着变，要更新安装才会变（分篇的 DSGN-AC）。plugin 和脚本默认都取 GitHub 上的 master。
+已经装到本机的副本不会跟着变，要更新安装才会变（分篇的 DSGN-AC）。plugin 和脚本默认都取 GitHub 上的 master（分篇的 [DSGN-AA](skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -256,3 +256,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.3.0 | 2026-12-27 | Flow 一节恢复成每个 skill 都画全（SDD 的 ARD-EE） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | 用 `skill-builder` 现在的名字；PRD-A、PRD-E 两行更新到现状 |
+| 0.3.3 | 2026-12-27 | DSGN-AZ 的检查项和 CI 触发条件改成引用分篇的 DSGN-W、DSGN-X；Solution、DSGN-BA、Drawbacks、Reversibility 注明 DSGN-AA、DSGN-W 和 spec-publish 的 DSGN-B；四处“见某条”“按某条”带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |

@@ -126,7 +126,7 @@ walter-worker 的 `tests/python/test_opencode_cursor_script.py` 测 `setup/openc
 运行结果：2026-12-25 它的 CI 在合并前的提交 `45ad64b` 上全部通过，Linux 和 macOS 都跑（walter-worker 的 pull request 134）。
 
 `tests/python/test_skill_factory_integration.py` 检查本仓库的 skill 存在、元数据能解析，walter-worker 自己的 skill 存在并且不是空的，共 11 个用例。
-它不看装到机器上的副本。比较副本和源文件要用 test-plan 的 TST-I。
+它不看装到机器上的副本。比较副本和源文件要用 test-plan 的 [TST-I](../test-plan/skill-factory-test-plan.md)。
 它默认到 `~/project/the-super-lab` 找本仓库，找不到就全部跳过。现在主工作目录在 `~/project/the-super-lab-worktrees/the-super-lab`，所以直接运行会全部跳过；用 `THE_SUPER_LAB_DIR` 指过去以后，11 个全部通过。
 它还要求本仓库里有 `CONVENTIONS.md`。
 
@@ -192,7 +192,7 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 ## 未知项
 
 - 同一台机器上再装原作者自己的 `mattpocock-skills` plugin：两个都能装上（2026-12-25 试过），会话里同名的 skill 用哪一份是 UNKNOWN。
-- 用户要的"写 skill 同时写测试"是否适用于 SDD 以外的 skill：UNKNOWN，见 DSGN-R 和入口的 QUES-F。
+- 用户要的"写 skill 同时写测试"是否适用于 SDD 以外的 skill：UNKNOWN，见 DSGN-R 和入口的 [QUES-F](skill-factory-design.md#open-questions)。
 - 第 0012 条的 marketplace 方案当初是何时、为何放弃的：没有找到记录，UNKNOWN。2026-12-25 它被重新采用（ARD-I）。
 
 ## Change Log
@@ -213,3 +213,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.1.1 | 2026-12-26 | DSGN-X：前两个工作流在每个 pull request 上都跑（spec-checks 的 ARD-F） |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | DSGN-X 和对照表的 DSGN-R 一行更正：根目录的 `tests/` 还测 `spec-*` 以外七个 skill 的脚本或命令；那里没有查 `spec-publish` 的测试 |
+| 0.1.4 | 2026-12-27 | DSGN-Z 的 TST-I 和未知项的 QUES-F 带上链接（SDD 的 ARD-EF） |
