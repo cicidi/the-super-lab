@@ -391,7 +391,7 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/auto-tdd/SKILL.md`，用 `git revert` 即可撤回。
-被删的完整版可从 commit 7bfe010 取回。已安装的副本要等改动合并进 master、再更新安装才同步。
+被删的完整版可从 commit 7bfe010 取回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -410,3 +410,4 @@ skill-factory 整体的设计见 [parent design](../../../design/skill-factory-d
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-27 | DSGN-B、G、J 和 Flow：默认分支上先建分支，开始前先跑测试，一写就过的测试看它失败一次，完成标准逐条写证据（ARD-N） |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
+| 0.2.2 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

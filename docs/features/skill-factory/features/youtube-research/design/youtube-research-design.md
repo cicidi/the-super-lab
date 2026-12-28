@@ -498,7 +498,7 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `personal-skills/youtube-research-pipeline/SKILL.md`，用 `git revert` 即可撤回。
-已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -515,3 +515,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 0.3.0 | 2026-12-27 | 出处要打开过；成品嵌图并在浏览器里检查；审图的不是截图的 agent；三张图同步（ARD-M） |
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | DSGN-B、Alternatives 和风险表里 `ocr.py` 的备用位置改成 skill 被复制到的文件夹，和 Flow、`SKILL.md` 一致 |
+| 0.3.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

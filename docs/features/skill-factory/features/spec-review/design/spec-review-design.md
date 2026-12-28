@@ -454,7 +454,7 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 
 ## Reversibility
 
-改动都在 git 里，用 `git revert` 撤回本篇和 `SKILL.md`。已安装的副本要更新安装才同步。
+改动都在 git 里，用 `git revert` 撤回本篇和 `SKILL.md`。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -473,3 +473,4 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 | 0.5.0 | 2026-12-27 | DSGN-E：不因为关键字用了中文或英文报问题（SDD 的 ARD-EA） |
 | 0.6.0 | 2026-12-27 | DSGN-E：定错的决定按复议报（SDD 的 ARD-EC）；精简不分新旧（ARD-EB）；建议不按改动上限缩小（ARD-ED）；Flow 加复议一支 |
 | 0.7.0 | 2026-12-27 | DSGN-F：重复的改法是引用；spec 和 skill 各写一遍的不报；引用不在用到它的文档里要报；Flow 的精简一支跟着改（SDD 的 ARD-EF） |
+| 0.7.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

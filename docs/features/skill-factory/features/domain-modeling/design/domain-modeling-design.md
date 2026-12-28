@@ -301,7 +301,7 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 
 所有改动都落在 git 跟踪的 `import-skills/domain-modeling/`，用 `git revert` 即可撤回。
 它在别的项目写下的 `CONTEXT.md` 和 ADR 属于那些项目，要在那边撤回。
-已安装的副本不会马上同步，要等改动合并进 master，再更新安装。
+已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -319,3 +319,4 @@ ADR 写到哪里要看仓库：SDD 仓库写进 decision-history，其他仓库�
 | 0.1.1 | 2026-12-27 | DSGN-C：说法和术语表冲突时，用户回答之前不改术语表。试过：没有这一条时，小模型 7 次里有 6 次直接改了定义 |
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.2.0 | 2026-12-27 | 新增 DSGN-K：泛词带上归属；DSGN-G：定义里别的术语加粗；Flow 跟着改（ARD-E） |
+| 0.2.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |

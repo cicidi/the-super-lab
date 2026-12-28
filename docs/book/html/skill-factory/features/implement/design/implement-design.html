@@ -43,7 +43,7 @@
 <li>作为维护者，agent 发现代码和 spec 不一致时，我想先看到两边的证据，再由我决定。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>整个 skill 只有 <code>import-skills/implement/</code> 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。 触发词是 implement、build、implement tickets；<code>compatibility</code> 写的是 claude-code 和 opencode。 正文的执行步骤全部委托给别的 skill：TDD 交给 <code>/auto-tdd</code>，审查先交给 <code>/matt-code-review</code>；分类规则交给 spec-organize 的两份参考文件。 仓库版改过以后，要等合并进 master、再更新安装，装出去的副本才同步。 在 Claude Code 里它属于 <code>mattpocock-skills</code> 这个 plugin，和 the-super-lab 自己的 skill 不在一个 plugin 里（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>，见<a href="../../../design/skill-factory-design-namespace.html">分篇</a>）。</p>
+<p>整个 skill 只有 <code>import-skills/implement/</code> 下的一个 SKILL.md 和原作者的 LICENSE，没有脚本、模板或附属文件。 触发词是 implement、build、implement tickets；<code>compatibility</code> 写的是 claude-code 和 opencode。 正文的执行步骤全部委托给别的 skill：TDD 交给 <code>/auto-tdd</code>，审查先交给 <code>/matt-code-review</code>；分类规则交给 spec-organize 的两份参考文件。 仓库版改过以后，装出去的副本要更新安装才同步（skill-factory 的 <a href="../../../design/skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。 在 Claude Code 里它属于 <code>mattpocock-skills</code> 这个 plugin，和 the-super-lab 自己的 skill 不在一个 plugin 里（skill-factory 的 <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-I">ARD-I</a>，见<a href="../../../design/skill-factory-design-namespace.html">分篇</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 什么时候用。</strong> spec 和 ticket 已经备好，验收标准清楚，测试接入点也事先商量好（<a class="id-ref" href="../prd/implement-prd.html#PRD-A">PRD-A</a>）。 spec 还含糊时先用 wayfinder 或 research 的访谈方法；没有 ticket 时不用。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 先认清工单。</strong> 用户给了工单的编号或链接时，先从 tracker 读出工单和它写明的 spec，报出工单标题再动手；说不清是哪一张就问用户（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-I">ARD-I</a>）。</p>
@@ -352,7 +352,7 @@ flowchart TD
 </tr>
 </tbody></table></div>
 <h3 id="reversibility">Reversibility</h3>
-<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；原始导入版可从 commit 12c7dce 取回。 已安装的副本要等改动合并进 master、再更新安装才同步。</p>
+<p>所有改动都落在 git 跟踪的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a>，用 <code>git revert</code> 即可撤回；原始导入版可从 commit 12c7dce 取回。 已安装的副本要更新安装才同步（skill-factory 的 <a href="../../../design/skill-factory-design-verify-upgrade.html">DSGN-AA</a>）。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -478,6 +478,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#DSGN-L">DSGN-L</a> 和 Flow 的一段：给了工单引用时先读工单、报出标题（<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-I">ARD-I</a>）</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2026-12-27</td>
+<td>Implementation Decisions 和回退两处：副本怎么同步只留一句，规则引用 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-AA">DSGN-AA</a>（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -98,7 +98,7 @@
 <p>不到期限的文件，和整份被引用的文件，不进清单。 里面有受保护块（一行以 <code>&lt;!-- PROTECTED</code> 开头，document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>）的文件也不进清单，不管哪一类：块里的内容只有人能动。网页目录里有一个这样的文件，整个目录都留。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 部分清理（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>）。</strong> 只对超过 200 行的文本文件做（<a class="id-ref" href="#QUES-A">QUES-A</a>）；更短的文件只要有引用就整份保留。 留哪几节由 agent 提出，写进清单：这一行的建议是“保留第几行到第几行”。动手裁剪的是执行脚本，不是 agent；它和整份删除走同一套检查（确认、校验和、有效期、日志）。裁掉的内容同样找不回来。 引用带锚点或行号时，被指向的那几节算被引用。 引用只写了路径、没指明哪一节时，agent 去读引用它的那句话，判断它依据的是哪几节，把结果写进清单，由人确认。 清理一个文件的一部分时，在文件开头加一行，写明哪天清掉了哪些节，免得后来的人以为文件本来就这么短。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和结论（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a>）。</strong> 脚本分不出证据和结论，这一步由 agent 做。 对清单里每个文本文件，agent 读内容，找其中的结论和决定，再到同一个 feature 的 spec 文档里找有没有对应的条款。 找不到对应条款的，这个文件改归“先搬再清”一类，清单里写明是哪一条结论、建议搬到哪份文档。搬的动作走 spec-write，不由清理功能自己写 spec。 图片、导出的网页这类不是文本的文件不做这一步，只看有没有被引用。 agent 读完一个文本文件，在清单这一行的“内容已读”栏里写上结果（没有未进 spec 的结论，或者是哪一条）。这一栏空着的文本文件，执行脚本不删。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 重复（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）。</strong> 两个文件的校验和（对文件内容算出的一串固定长度的数，内容相同它就相同）相同，就是完全重复，不管它们多旧。这是 <a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a>“超过三个月才清”的一个例外：多出来的那份不含任何别处没有的内容。 保留哪一份：有引用的留；都没有引用时留已经提交、之后没有改过的那一份，因为没有提交的内容只在这台机器上；几份都提交了，或者都没有提交，留较新的；两份都有引用时两份都留，不进清单。 只是相近的文件（去掉空白之后相同，或者同名但内容不同），清单里单列一节给人看，不给删除建议。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 重复（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）。</strong> 两个文件的校验和（对文件内容算出的一串固定长度的数，内容相同它就相同）相同，就是完全重复，不管它们多旧。这是 <a href="../prd/spec-cleanup-prd.html">PRD-B</a>“超过三个月才清”的一个例外：多出来的那份不含任何别处没有的内容。 保留哪一份：有引用的留；都没有引用时留已经提交、之后没有改过的那一份，因为没有提交的内容只在这台机器上；几份都提交了，或者都没有提交，留较新的；两份都有引用时两份都留，不进清单。 只是相近的文件（去掉空白之后相同，或者同名但内容不同），清单里单列一节给人看，不给删除建议。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 清单（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a>）。</strong> 清单是一份 markdown 文件，放在 <code>docs/state/spec-cleanup/&lt;日期&gt;-candidates.md</code>，只在本地。 清单开头写明：生成时间、这个工作目录的绝对路径、有没有查 tracker、读了多少个 issue。 每个候选一行：路径、大小、最后改动的日期、类别、为什么是候选、扫描时找到的引用（没有就写“无”）、这些引用的校验和（“引用校验”栏）、建议怎么处理、文件的校验和、“内容已读”栏、“确认”栏。 “重复”一类的行还写上要保留的那一份的路径和校验和。 用户在“确认”栏里写上确认，或者在对话里说确认哪几项，由 agent 照着代填，用户没说到的项不填。代填只是省了打字，它本身不能让任何文件被删：删除还要过 <a class="id-ref" href="#DSGN-J">DSGN-J</a> 的当场确认。 一份清单的有效期是 7 天（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 执行删除（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a>）。</strong> 执行脚本只能由人在终端上运行。它先打印将要删除的每一项，然后要求当场输入将要删除的项数；输入不对就什么都不删。它的输入不是终端时（agent 的会话、定时任务、管道）直接拒绝。脚本没有任何能跳过询问的参数或环境变量。加 <code>--dry-run</code> 时只做检查和打印，不询问也不删。 这道关挡住的是无意的运行和定时运行。它挡不住存心绕过：程序可以伪造一个终端，本 feature 的测试就是这样给输入的。所以另有一条给 agent 的规则：不运行执行脚本，也不用别的办法替人删（<a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AE">TST-AE</a>）。</p>
 <p>顺序是：先做下面的检查，再打印通过检查的项和被跳过的项（带原因），然后要人输入通过检查的项数。</p>
@@ -106,7 +106,7 @@
 <ul>
 <li>把路径里的符号链接全部解开之后，它仍在这个工作目录之内，在 <code>docs/features/</code> 下某个 <code>raw</code> 或 <code>research</code> 目录里；它是普通文件，不是符号链接。</li>
 <li>文件的校验和和清单里记的一样。不一样说明扫描之后有人改过它。</li>
-<li>重新在三处查一遍引用，结果和清单里记的一样：谁引用它、确不确定、指到哪几节，都不能变。清单能用 7 天，这期间可能有人引用了它。这时 tracker 查不到，整份清单拒绝。</li>
+<li>重新在三处查一遍引用，结果和清单里记的一样：谁引用它、确不确定、指到哪几节，都不能变。清单能用 7 天（<a class="id-ref" href="#DSGN-I">DSGN-I</a>），这期间可能有人引用了它。这时 tracker 查不到，整份清单拒绝。</li>
 </ul>
 <p>  “整份可删”和“重复”的行现在必须没有任何引用，“可能被引用”的行现在必须没有确定的引用，不管清单上写的是什么类别。</p>
 <ul>
@@ -142,7 +142,7 @@
 <li><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的同名文件怎么处理、目录内互相引用不算、提到目录等于引用目录下所有文件、网页目录当整体、查不到 tracker 就不许删。</li>
 <li><a class="id-ref" href="#DSGN-F">DSGN-F</a> 的 200 行门槛，和在文件开头留一行说明。</li>
 <li><a class="id-ref" href="#DSGN-I">DSGN-I</a> 的清单放哪里、有哪些栏、7 天有效。</li>
-<li><a class="id-ref" href="#DSGN-N">DSGN-N</a> 的回收目录放在哪里、裁剪前先留一份、到期清空要再确认一次。用户定的只有“先放回收目录，30 天后再删”。</li>
+<li><a class="id-ref" href="#DSGN-N">DSGN-N</a> 的回收目录放在哪里、裁剪前先留一份、到期清空要再确认一次。用户定的只有“先放回收目录，30 天后再删”（<a href="../decision-history/spec-cleanup-decision-history.html#ard-j">ARD-J</a>）。</li>
 <li><a class="id-ref" href="#DSGN-J">DSGN-J</a> 的终端确认、<code>--dry-run</code>、删之前的逐项复查、日志、<code>git rm</code> 之后不提交。</li>
 <li><a class="id-ref" href="#DSGN-A">DSGN-A</a> 的两个脚本分成两个文件。</li>
 <li><a class="id-ref" href="#DSGN-M">DSGN-M</a> 的放置位置。</li>
@@ -151,10 +151,10 @@
 <p>2026-12-12 的试算用的是一个更粗的算法：只查提交了的文本文件里有没有出现路径或文件名，没有查提交信息和 tracker。所以 132 这个数只会比按本设计算出来的多。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
-<li><strong>删之前不确认。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-A">ARD-A</a>。</li>
-<li><strong>确认后直接删，不留副本。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>。</li>
-<li><strong>只看提交了的文档来判断引用。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-B">ARD-B</a>。审查报告会被误删。</li>
-<li><strong>有一处引用就整份保留。</strong> 见 <a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-D">ARD-D</a>。</li>
+<li><strong>删之前不确认。</strong> 见 <a href="../decision-history/spec-cleanup-decision-history.html#ard-a">ARD-A</a>。</li>
+<li><strong>确认后直接删，不留副本。</strong> 见 <a href="../decision-history/spec-cleanup-decision-history.html#ard-j">ARD-J</a>。</li>
+<li><strong>只看提交了的文档来判断引用。</strong> 见 <a href="../decision-history/spec-cleanup-decision-history.html#ard-b">ARD-B</a>。审查报告会被误删。</li>
+<li><strong>有一处引用就整份保留。</strong> 见 <a href="../decision-history/spec-cleanup-decision-history.html#ard-d">ARD-D</a>。</li>
 <li><strong>新建一个专门的 skill。</strong> 没有采用：agent 的步骤只有两步，放在 spec-organize 的一份文件里就够了。</li>
 <li><strong>用一个脚本同时扫描和删除，靠一个参数区分。</strong> 没有采用：定时任务里写错一个参数就会删东西。</li>
 <li><strong>让 agent 在对话里得到确认后自己运行执行脚本。</strong> 没有采用：那样“人确认过”只是 agent 的一句话，没有东西能核对。</li>
@@ -260,7 +260,7 @@
 <h3 id="reversibility">Reversibility</h3>
 <ul>
 <li>扫描只读，随时可以停用，不留痕迹（清单文件除外）。</li>
-<li>被 git 忽略的文件移到回收目录，30 天内可以拿回来。到期清空不可逆，这是本功能唯一不可逆的动作，所以它前面有人的第二次确认。</li>
+<li>被 git 忽略的文件移到回收目录，30 天内可以拿回来（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。到期清空不可逆，这是本功能唯一不可逆的动作，所以它前面有人的第二次确认。</li>
 <li>删除提交到 git 的文件可以从 git 历史里恢复。</li>
 <li><a href="../../../../../../../skills/spec-organize/CONTENT-PRIORITY.md"><code>CONTENT-PRIORITY.md</code></a> 里加的那一步可以直接删掉，不影响别的步骤。</li>
 </ul>
@@ -319,6 +319,11 @@
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>：有受保护块的文件不清理</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>2026-12-27</td>
+<td>Alternatives Considered 里的四个 ARD 和 <a class="id-ref" href="#DSGN-H">DSGN-H</a> 里的 <a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-B">PRD-B</a> 带上链接；<a class="id-ref" href="#DSGN-J">DSGN-J</a>、Further Notes、Reversibility 提到的数值注明出处 <a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-N">DSGN-N</a>、<a class="id-ref" href="../decision-history/spec-cleanup-decision-history.html#ARD-J">ARD-J</a>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
 </tr>
 </tbody></table></div>
       </div>
