@@ -28,6 +28,8 @@ or code into it. Describe the problem in general terms instead.
 own logs, metrics, tracker and chat are not outside: search them with the IDs
 you were given.
 
+When the user keeps this machine offline, no query goes outside: [Step 2](SKILL.md#step-2-read-one-method-file).
+
 ## Past sessions
 
 Earlier sessions may already have decided or found what you are looking for.

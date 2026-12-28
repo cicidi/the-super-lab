@@ -56,6 +56,7 @@ Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，�
 标题和正文先各写进一个文件，再交给 `gh issue create`：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。
 目标仓库默认是当前仓库（先用 `gh repo view` 查，不行再看 git remote），也可以从项目目录里选（PRD-F）。
 提交前必须问用户"提到这个仓库吗"，用户确认才提交（ARD-L）。
+离线开关打开时不运行 `gh`，也不提交：目标仓库、标题、标签和正文写进 `docs/state/bug-reports/` 下的一个文件，先确认 git 忽略它，再把完整路径告诉用户（skill-factory 的 [DSGN-BU](../../../design/skill-factory-design.md)）。
 
 **DSGN-G Heal 记录纠正。** 用户纠正 AI 时，写一条 trace（PRD-G）。
 识别纠正靠关键词，如 no、don't、stop、wrong、never、"I told you"。
@@ -113,6 +114,8 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Report"])
+  off{"用户打开了离线开关吗？"}
+  offline["不运行 gh：从 git remote 取目标仓库，<br/>照第 3 到 5 步写好，标签不去查；<br/>存成 docs/state/bug-reports/ 下的文件，<br/>确认 git 忽略它，说出完整路径<br/>和「没有提交」"]
   r1[["1. 找出目标仓库：<br/>运行 gh repo view"]]
   ghOk{"gh repo view 给出仓库了吗？"}
   r1b[["运行 git remote get-url origin"]]
@@ -138,7 +141,10 @@ flowchart TD
   r7{"7. 关联：这是 AI 犯的错吗？"}
   toHeal(["转到：Heal，记下一条 trace"])
   done(["结束"])
-  start --> r1
+  start --> off
+  off -->|"是"| offline
+  off -->|"否"| r1
+  offline --> r7
   r1 --> ghOk
   ghOk -->|"是"| r1c
   ghOk -->|"否"| r1b
@@ -319,3 +325,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉�
 | 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.1.4 | 2026-12-27 | DSGN-B 到 DSGN-E 的 research DSGN-Q 带上链接；DSGN-I、Out of Scope、回退一节注明出处 DSGN-F、DSGN-G、DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 命令改用 `ww`，文件夹先看 `~/.ww` 再看 `~/.coworker`（walter-worker 的 ARD-Q）；标题前缀改成 `[walter-worker]` |
+| 0.3.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |

@@ -281,6 +281,11 @@
 <td>做到：<code>check_skills.py</code> 查路径存不存在、链接出没出文件夹；<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 在 git 里由 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AE">TST-AE</a> 查（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）；skill 不靠 spec 也完整由 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a> 查（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
 </tr>
 <tr>
+<td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a> 离线开关</td>
+<td id="DSGN-BU"><a id="dsgn-bu"></a><a class="id-ref" href="#DSGN-BU">DSGN-BU</a></td>
+<td>做到（2026-12-27）：五个 skill 引用同一节规则</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a> 每个分支都写明怎么走</td>
 <td><a class="id-ref" href="#DSGN-BA">DSGN-BA</a></td>
 <td>做到（2026-12-26 查过）：图里没有「没有写」的标记</td>
@@ -288,6 +293,7 @@
 </tbody></table></div>
 <p>还没做到的，要做什么写在 <a href="../impl-plan/skill-factory-impl-plan.html">impl-plan</a> 里。</p>
 <p><strong><a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 个人信息。</strong> 仓库是公开的，<code>personal-skills/</code> 也在里面，所以任何人都读得到。 个人资料（姓名、联系方式）放在本机的 <code>~/.person_info.md</code>，现在只有 <code>luma-event-scout</code> 会读它。密钥用环境变量。 只在某一台机器上成立的路径也不写进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-G">PRD-G</a>）。例如 <code>import-media</code> 用到的照片盘位置，就放在环境变量或 <code>~/.config/import-media/env</code> 里。 现在没有脚本检查 skill 里有没有混进个人信息。</p>
+<p><strong><a class="id-ref" href="#DSGN-BU">DSGN-BU</a> 离线开关（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a>、<a href="../decision-history/skill-factory-decision-history.html#ard-t">ARD-T</a>）。</strong> 开关是一行 <code>offline: true</code>，写在项目的 <code>CLAUDE.local.md</code>，或者全局的 <code>~/.claude/CLAUDE.md</code>；两处都有时项目的算。除了 <code>false</code>，写什么值都算打开，写错字也不会悄悄上网。 规则和查开关的命令只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：<code>research</code>、<code>devil-advocate</code>、<code>spec-review</code>、<code>skill-builder</code> 不上网搜，<code>bug</code> 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。 在 Claude Code 里，插件的 hook <a href="../../../../../hooks/offline.sh"><code>hooks/offline.sh</code></a> 会在整个会话里拒绝 <code>WebSearch</code> 和 <code>WebFetch</code>。别的命令（<code>gh</code>、<code>curl</code>、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，<code>tracker: local</code> 才让它留在本机。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>检查分三种：脚本查格式和引用（<a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a>）；SDD 的 skill 有自动测试和模型评测（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>）；其余 skill 靠人在真实任务里用。 用例见 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -685,6 +691,11 @@
 <td>0.7.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 一行：skill 不靠 spec 也完整，加 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#DSGN-BU">DSGN-BU</a>：离线开关（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a>、<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-T">ARD-T</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -85,6 +85,12 @@ you. Your own check is one more agent that agrees with itself.
 Dispatch three new agents one after the other: con, pro, judge. Round 1 covers
 the whole subject. Later rounds cover only the items the judge deferred.
 
+Before round 1, check whether the user keeps this machine offline
+(a line `offline:` in `CLAUDE.local.md` or `~/.claude/CLAUDE.md`):
+`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. When the setting is on, tell every
+agent to use only the files and the git history, and say in the report that the
+web was not searched.
+
 Give every agent the subject, the evidence it cites, the absolute path of the
 discussion file, and these two rules:
 

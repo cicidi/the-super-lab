@@ -64,6 +64,16 @@ or feature requests that need discussion.
 
 ### Steps
 
+First check whether the user keeps this machine offline (a line `offline:` in `CLAUDE.local.md` or `~/.claude/CLAUDE.md`):
+`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. Run no `gh` before you have the answer, not even in the same step.
+When the setting is on, run no `gh` command: take the target repo from
+`git remote get-url origin`, leave out step 2, choose the label by step 5 without looking it
+up, and instead of step 6 write the target repo, the title, the label and the body to
+`docs/state/bug-reports/YYYY-MM-DD-<slug>.md`. In a git repository run `git check-ignore` on
+the path; when it prints nothing, add the path to the file
+`git rev-parse --git-path info/exclude` prints. Give the user the full path and say that
+nothing was filed.
+
 1. **Detect the target repo:** default to the current repo:
    ```bash
    gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null \
@@ -170,7 +180,7 @@ A single correction does NOT trigger a rule — only repeated patterns (2+ occur
 A line that fails blocks the delivery until it passes: the issue is not
 created, the trace or the rule is not written.
 
-- Report: target repo detected and confirmed by the user before filing
+- Report: target repo detected and confirmed by the user before filing (offline: nothing is filed)
 - Report: reproduction steps included in issue
 - Report: affected skill/component identified
 - Heal: hook status checked and reported, never assumed

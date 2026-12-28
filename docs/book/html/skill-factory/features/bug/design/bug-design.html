@@ -51,7 +51,7 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Hunt 假设与验证。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Hunt 修复与记录。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。快速调试现在只在被要求时提交（research 的 <a class="id-ref" href="../../research/decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Hunt 深挖模式。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。深入调查只出报告，用户要求时才走 Report 提 issue（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Report 写 issue。</strong> 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/bug-prd.html#PRD-L">PRD-L</a>）。 <code>/feature</code> 只管理 feature 的工作上下文，不收功能请求（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 <code>walter-worker-fix</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 先写清发生了什么、本该怎样、怎么复现。如果是 AI 犯的错，还要写明涉及哪个 skill 或哪条规则。 标题用 <code>fix:</code> 或 <code>feat:</code>，walter-worker 自身的问题再加 <code>[walter-worker]</code> 前缀。 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。 标签和标题用同一种分法：bug 用 <code>bug</code>，功能用 <code>enhancement</code>。标签不存在时 <code>gh issue create</code> 会失败，所以先用 <code>gh label list</code> 查，没有的就不带。原来给 walter-worker 用的 <code>coworker-bug</code>、<code>coworker-improvement</code> 在那个仓库里并不存在，2026-12-26 去掉。如果是 AI 犯的错，同时走 Heal。 标题和正文先各写进一个文件，再交给 <code>gh issue create</code>：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。 目标仓库默认是当前仓库（先用 <code>gh repo view</code> 查，不行再看 git remote），也可以从项目目录里选（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。 提交前必须问用户&quot;提到这个仓库吗&quot;，用户确认才提交（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Report 写 issue。</strong> 项目 bug、walter-worker 自身的问题、需要讨论的功能请求都可以提（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/bug-prd.html#PRD-L">PRD-L</a>）。 <code>/feature</code> 只管理 feature 的工作上下文，不收功能请求（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 Report 只把问题记成 issue。用户要当场修 walter-worker 自身时，用 <code>walter-worker-fix</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。 先写清发生了什么、本该怎样、怎么复现。如果是 AI 犯的错，还要写明涉及哪个 skill 或哪条规则。 标题用 <code>fix:</code> 或 <code>feat:</code>，walter-worker 自身的问题再加 <code>[walter-worker]</code> 前缀。 正文分五节：发生了什么、预期行为、受影响的组件、复现步骤、建议修法。 标签和标题用同一种分法：bug 用 <code>bug</code>，功能用 <code>enhancement</code>。标签不存在时 <code>gh issue create</code> 会失败，所以先用 <code>gh label list</code> 查，没有的就不带。原来给 walter-worker 用的 <code>coworker-bug</code>、<code>coworker-improvement</code> 在那个仓库里并不存在，2026-12-26 去掉。如果是 AI 犯的错，同时走 Heal。 标题和正文先各写进一个文件，再交给 <code>gh issue create</code>：正文里常有反引号里的代码，直接放进双引号，shell 会把它当命令运行。 目标仓库默认是当前仓库（先用 <code>gh repo view</code> 查，不行再看 git remote），也可以从项目目录里选（<a class="id-ref" href="../prd/bug-prd.html#PRD-F">PRD-F</a>）。 提交前必须问用户&quot;提到这个仓库吗&quot;，用户确认才提交（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-L">ARD-L</a>）。 离线开关打开时不运行 <code>gh</code>，也不提交：目标仓库、标题、标签和正文写进 <code>docs/state/bug-reports/</code> 下的一个文件，先确认 git 忽略它，再把完整路径告诉用户（skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BU</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Heal 记录纠正。</strong> 用户纠正 AI 时，写一条 trace（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 识别纠正靠关键词，如 no、don&#x27;t、stop、wrong、never、&quot;I told you&quot;。 trace 追加到当前项目的 <code>.self-healing/traces/YYYY-MM-DD.yaml</code>，每天一个文件。 里面有用户的原话，不能提交（<a class="id-ref" href="../prd/bug-prd.html#PRD-M">PRD-M</a>）：写之前先确认 <code>.self-healing/</code> 被 git 忽略；没有的话，把它加进 <code>git rev-parse --git-path info/exclude</code> 打印出的那个文件。 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。 context 和 correction 用 YAML 的块文本（<code>|</code>）写，否则原话里的冒号会让文件读不出来。 category 五选一：code-conventions、workflow、security、architecture、tool-use。 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 再数一数 walter-worker 在 <code>~/.ww/analytics/traces/</code>（还没有搬家的机器上是 <code>~/.coworker/</code>）自动记下的疑似纠正。有的话，告诉用户一共几条、最新一条是哪个文件，并说明 Heal 不读这些记录。这些记录会误报，也没写属于哪个项目。 两边都没有时，才告诉用户&quot;纠正只在手动跑 Heal 时记录&quot;；用户没明确要求，不安装也不注册（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。 用户明确要求时，先看脚本在不在。脚本在，就给用户看要加的那一条配置，确认后只加这一条。脚本不在，就告诉用户没有脚本，什么都不装，因为本 skill 不带 hook 脚本。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Heal 分析规律。</strong> 读所有 trace，按 category 分组，统计每条纠正出现的次数（<a class="id-ref" href="../prd/bug-prd.html#PRD-I">PRD-I</a>）。 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-H">ARD-H</a>）。 把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。 最后报告分析了几条 trace、找到几个规律、写入几条规则。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span> 会挡住交付：只要有一条没过，就不创建 issue，也不写 trace 或规则，全部通过才继续（<a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 Report 要求用户确认过仓库，issue 里有复现步骤，也指明了受影响的组件（<a class="id-ref" href="#DSGN-F">DSGN-F</a>）。 Heal 要求报告 hook 状态，trace 的类别合法（<a class="id-ref" href="#DSGN-G">DSGN-G</a>），并且只为出现 2 次以上的规律生成规则（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 <span class="lvl lvl--nice">NICE</span> 只提醒：附上建议修法、提醒积累后跑分析。</p>
@@ -76,6 +76,8 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Report&quot;])
+  off{&quot;用户打开了离线开关吗？&quot;}
+  offline[&quot;不运行 gh：从 git remote 取目标仓库，&lt;br/&gt;照第 3 到 5 步写好，标签不去查；&lt;br/&gt;存成 docs/state/bug-reports/ 下的文件，&lt;br/&gt;确认 git 忽略它，说出完整路径&lt;br/&gt;和「没有提交」&quot;]
   r1[[&quot;1. 找出目标仓库：&lt;br/&gt;运行 gh repo view&quot;]]
   ghOk{&quot;gh repo view 给出仓库了吗？&quot;}
   r1b[[&quot;运行 git remote get-url origin&quot;]]
@@ -101,7 +103,10 @@ flowchart TD
   r7{&quot;7. 关联：这是 AI 犯的错吗？&quot;}
   toHeal([&quot;转到：Heal，记下一条 trace&quot;])
   done([&quot;结束&quot;])
-  start --&gt; r1
+  start --&gt; off
+  off --&gt;|&quot;是&quot;| offline
+  off --&gt;|&quot;否&quot;| r1
+  offline --&gt; r7
   r1 --&gt; ghOk
   ghOk --&gt;|&quot;是&quot;| r1c
   ghOk --&gt;|&quot;否&quot;| r1b
@@ -396,6 +401,11 @@ flowchart TD
 <td>0.2.0</td>
 <td>2026-12-27</td>
 <td>命令改用 <code>ww</code>，文件夹先看 <code>~/.ww</code> 再看 <code>~/.coworker</code>（walter-worker 的 ARD-Q）；标题前缀改成 <code>[walter-worker]</code></td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a> 和图：离线开关打开时写成本地文件（skill-factory <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-T">ARD-T</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

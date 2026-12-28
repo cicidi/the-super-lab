@@ -1,0 +1,17 @@
+{
+  "description": "Refuses the web tools while the user keeps the machine offline (skill-factory DSGN-BU).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/offline.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

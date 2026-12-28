@@ -69,7 +69,7 @@
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 输出放哪里（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-F">PRD-F</a>）。</strong> 所属 feature 的 <code>raw/review/</code> 下，两个文件： <code>YYYY-MM-DD-devil-advocate-&lt;topic&gt;-discussion.md</code> 是全文：每个 agent 把自己的原话追加进去，下一个 agent 从这里读，主 agent 不转述。<code>YYYY-MM-DD-devil-advocate-&lt;topic&gt;.md</code> 是报告，用用户的语言写。交回时两个文件都写绝对路径。 找不到所属 feature 时写到 <code>docs/state/review/</code>。写之前先用 <code>git check-ignore</code> 确认路径被忽略；没被忽略时，把它加进 <code>git rev-parse --git-path info/exclude</code> 打印出的文件，并在交回时说明。不在 git 仓库里就不用查。同名文件已经存在时，在 topic 后加 <code>-2</code>、<code>-3</code>，因为以前的辩论不在 git 里，覆盖掉就没了。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 报告的结论。</strong> 三选一：站得住（没有反对意见成立）；改了才站得住（有意见成立，但主要主张还在）；站不住（有成立的意见推翻了主要主张）。 结论由最后一轮的裁判给出。这个裁判会拿到前面各轮的全部裁决，那些裁决仍然有效。投过票的，由主 agent 按票数更新结论，并写明依据哪几条。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 出错时。</strong> 每个 agent 回来后，主 agent 先看全文里有没有它那一节；没有就把它的原话逐字补进去，再派下一个。某个 agent 的输出缺了证据或漏答，重派一次；还是不行，就在全文里写明缺什么，那一条记为没有定论。 不能派子 agent 时，由主 agent 依次演三个角色，并在报告最上面写明「没有独立的 agent，可信度较低」。</p>
-<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和保密（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-I">PRD-I</a>）。</strong> 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。</p>
+<p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和保密（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-I">PRD-I</a>）。</strong> 三个角色都可以查文件、git 历史和公开网络。发到外网的查询不带内部信息。 离线开关打开时，三个角色只查文件和 git 历史，报告里写明没有上网查（skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BU</a>）。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 记下谁反驳谁（<a class="id-ref" href="../prd/devil-advocate-prd.html#PRD-J">PRD-J</a>）。</strong> 对象是文件，并且环境变量 <code>CLAUDE_CODE_SESSION_ID</code> 有值时，Step 1 最后跑一次 walter-worker 的命令 <code>ww session relate &quot;$CLAUDE_CODE_SESSION_ID&quot; --against-writer &lt;文件的绝对路径&gt;</code>。最后写这个文件的是哪个 session，由命令从数据库里查，agent 不猜；查不到，或者就是自己写的，它什么都不记。没有 <code>ww</code>、版本太旧或命令失败时直接往下走，不重试，也不告诉用户（<a href="../decision-history/devil-advocate-decision-history.html#ard-d">ARD-D</a>）。三个角色是同一个 session 里的子 agent，不算 session，所以它们之间不记。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。要改流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -81,6 +81,8 @@ flowchart TD
   s1[&quot;Step 1：准备&lt;br/&gt;（图在「Step 1：准备」）&quot;]
   ready{&quot;有对象可以审吗？&quot;}
   stop([&quot;结束：交回「缺少对象」&lt;br/&gt;和找过哪些地方&quot;])
+  off{&quot;用户打开了离线开关吗？&quot;}
+  local[&quot;告诉每个 agent：只查文件和&lt;br/&gt;git 历史；报告里写明没有上网查&quot;]
   s2[&quot;Step 2：辩一轮&lt;br/&gt;（图在「Step 2：一轮辩论」）&quot;]
   left{&quot;还有暂缓的问题吗？&quot;}
   five{&quot;已经第五轮了吗？&quot;}
@@ -90,7 +92,10 @@ flowchart TD
   start --&gt; s1
   s1 --&gt; ready
   ready --&gt;|&quot;否&quot;| stop
-  ready --&gt;|&quot;是&quot;| s2
+  ready --&gt;|&quot;是&quot;| off
+  off --&gt;|&quot;是&quot;| local
+  off --&gt;|&quot;否&quot;| s2
+  local --&gt; s2
   s2 --&gt; left
   left --&gt;|&quot;否&quot;| s4
   left --&gt;|&quot;是&quot;| five
@@ -271,6 +276,11 @@ flowchart TD
 <td>0.3.3</td>
 <td>2026-12-27</td>
 <td>Out of Scope 里的编号带上链接或锚点</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-G">DSGN-G</a> 和图：离线开关（skill-factory <a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-T">ARD-T</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

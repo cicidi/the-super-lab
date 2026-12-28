@@ -35,6 +35,7 @@ last_verified: 2026-12-26
 | TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 | TST-AE | `CONVENTIONS.md` 会随 `the-super-lab` 包部署：它在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它，个人包写了会被查出来 | `python3 -m pytest -q tests/test_check_skills.py -k conventions` | 全部通过 | 通过 2026-12-27，3 个 |
 | TST-AF | skill 不靠 spec 也完整：skill 的文件里，本仓库 spec 文档或 spec 文件夹的路径只出现在给改 skill 的人看的那一行，和等用户定的五句里；清查找到的缺口都已写进 skill；指向 spec 要规则的旧句子都不在了 | `python3 -m pytest -q tests/test_skill_self_contained.py` | 全部通过 | 通过 2026-12-27，16 个 |
+| TST-AH | 离线开关：`CONVENTIONS.md` 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节 | `python3 -m pytest -q tests/test_offline_setting.py` | 全部通过 | 通过 2026-12-27 |
 
 TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
@@ -190,6 +191,7 @@ TST-AG 的记录：2026-12-27 用 `claude-sonnet-5-5` 跑，spec-write 和 wayfi
 | PRD-V | TST-S |
 | PRD-W | TST-A、TST-B、TST-AE、TST-AF；装好的副本：TST-I |
 | PRD-X | TST-Y |
+| PRD-Y | TST-AH |
 
 ## 旧编号
 
@@ -226,3 +228,4 @@ TST-AG 的记录：2026-12-27 用 `claude-sonnet-5-5` 跑，spec-write 和 wayfi
 | 0.8.0 | 2026-12-27 | 加 TST-AG：新用户从 spec-write 开始，还没跑；追溯表 PRD-N 一行（SDD 的 ARD-EI）。新写的一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.1 | 2026-12-27 | TST-AG 跑过，通过，加一段记录 |
 | 0.9.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.10.0 | 2026-12-27 | 加 TST-AH：离线开关（ARD-T） |

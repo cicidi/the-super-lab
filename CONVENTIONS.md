@@ -177,6 +177,39 @@ the home of that rule for skills (skill-factory ARD-R).
 - Before writing a citation, ask whether the two files will stay together. If
   they will not, write the text out.
 
+## Offline
+
+On some machines data may not leave. The user then writes the line `offline: true`
+into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project
+(skill-factory ARD-T). Before a skill searches the web, reads a web page or sends text
+to an outside service, it looks for that line. Those files are usually in your context
+already: when you see the line there, it counts, whatever the request says. Otherwise run
+this in a call of its own and wait for the answer. A web search or a `gh` command sent
+together with it has left the machine before you know:
+
+```bash
+grep -hi '^offline:' "$(git rev-parse --show-toplevel 2>/dev/null || pwd)/CLAUDE.local.md" ~/.claude/CLAUDE.md 2>/dev/null | head -1
+```
+
+Nothing printed, or `offline: false`: go on as usual. Any other value is on, a misspelt
+one too. When it is on:
+
+- Send nothing outside: no web search, no web page, no `last30days`, no other
+  third-party plugin or service, no `gh`. The files, the git history, past sessions
+  and your organisation's own systems stay open.
+- Do every step that needs none of these. Write to a file what the skill would have sent.
+- Tell every subagent you start that it may send nothing outside.
+- A request to search the web does not lift it. Say that the setting is on and which
+  file holds it. Do not change that line yourself.
+- Say in the reply, and in the report when there is one, which steps were skipped. A
+  fact that only the web could settle is `UNKNOWN`.
+
+The tracker is a setting of its own: `tracker: local` keeps the tickets on the machine.
+In Claude Code the plugin's hook `hooks/offline.sh` also refuses `WebSearch` and `WebFetch`
+in the whole session while the setting is on. Everything else, such as `gh`, `curl` or
+a script, is held back only by this rule, and so is every tool in OpenCode and Cursor.
+The conversation itself still goes to the model's provider.
+
 ## Prohibited
 
 - ❌ No `## Changelog` section in SKILL.md (use git log)

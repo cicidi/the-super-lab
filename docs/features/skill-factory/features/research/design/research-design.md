@@ -166,6 +166,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 以前的会话用 `ww memory search` 和 `ww memory query` 两条命令查；机器上没有 `ww` 时跳过这个来源并说明。
 项目名是主检出的文件夹名，在 worktree 里也一样；命令说这个名字下没有笔记时，换成它列出的名字再搜（ARD-AB）。
 公开网络：探索型的搜索用 last30days，没装时改用普通的网页搜索并说明；稳定的事实查官方文档和普通的网页搜索；发出去的查询不带内部信息（PRD-AF）。academic-research-skills 只在个人课题里用；没有标明是个人课题时一律按工作课题处理，不为此追问。
+离线开关打开时，公开网络和这个插件都不用，其余来源照查，并说明这一点（skill-factory 的 [DSGN-BU](../../../design/skill-factory-design.md)）。
 
 **DSGN-T 比较方案（ARD-O、ARD-U）。** `COMPARE.md` 来自原来的写设计文档分支（DSGN-G、DSGN-H）：澄清想法，给出两三个方案和取舍，逐节确认，再交给 spec-write 写文档。
 先轻后重：默认做到给出推荐和取舍为止，直接回复；用户要设计文档时，才接着逐节确认，并交给 spec-write 写文档（ARD-U）。
@@ -1030,11 +1031,16 @@ flowchart TD
 flowchart TD
   start(["开始：一条查询即将发出"])
   out{"它会发到外面吗？（公开网络或第三方<br/>服务：web search、<br/>last30days、任何第三方插件）"}
+  off{"用户打开了离线开关吗？<br/>（CONVENTIONS.md 的 Offline 一节）"}
+  none["不发：只用别的来源，<br/>并说明没有上网查"]
   general["不要放进内部的 ID、主机名、客户数据<br/>或代码；改用一般的说法<br/>描述问题"]
   inside["不算外面（你所在组织自己的日志、指标、<br/>tracker 和聊天；这台机器上的<br/>ww 命令）：用拿到的<br/>ID 去搜"]
   done(["结束"])
   start --> out
-  out -->|"是"| general
+  out -->|"是"| off
+  off -->|"是"| none
+  off -->|"否"| general
+  none --> done
   out -->|"否"| inside
   general --> done
   inside --> done
@@ -1204,3 +1210,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.3.0 | 2026-12-27 | 根 `SKILL.md` 的描述先写什么时候加载，再写触发词（ARD-AC） |
 | 0.4.0 | 2026-12-27 | 订正 分流：信息不够、Drawbacks：说法和出处、现在的实现对齐 |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.6.0 | 2026-12-27 | DSGN-S 和图：离线开关（skill-factory ARD-T） |

@@ -133,6 +133,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-U 收进常用的本地 skill | 没有设计 | 靠人：用户点名以后由 agent 收进来，没有专门的步骤（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） |
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
 | PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W、DSGN-AA | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹；`CONVENTIONS.md` 在 git 里由 TST-AE 查（ARD-R）；skill 不靠 spec 也完整由 TST-AF 查（ARD-S） |
+| PRD-Y 离线开关 | DSGN-BU | 做到（2026-12-27）：五个 skill 引用同一节规则 |
 | PRD-X 每个分支都写明怎么走 | DSGN-BA | 做到（2026-12-26 查过）：图里没有「没有写」的标记 |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
@@ -142,6 +143,11 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 个人资料（姓名、联系方式）放在本机的 `~/.person_info.md`，现在只有 `luma-event-scout` 会读它。密钥用环境变量。
 只在某一台机器上成立的路径也不写进 skill（PRD-G）。例如 `import-media` 用到的照片盘位置，就放在环境变量或 `~/.config/import-media/env` 里。
 现在没有脚本检查 skill 里有没有混进个人信息。
+
+**DSGN-BU 离线开关（PRD-Y、[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。**
+开关是一行 `offline: true`，写在项目的 `CLAUDE.local.md`，或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
+规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`bug` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
+在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
 
 ## Testing Decisions
 
@@ -261,3 +267,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.5.0 | 2026-12-27 | 订正 正文、DSGN-AX、每条需求落在哪里、Out of Scope：说法和出处、现在的实现对齐 |
 | 0.6.0 | 2026-12-27 | PRD-W 一行：`CONVENTIONS.md` 随包部署，加 DSGN-AA 和 TST-AE（ARD-R） |
 | 0.7.0 | 2026-12-27 | PRD-W 一行：skill 不靠 spec 也完整，加 TST-AF（ARD-S） |
+| 0.8.0 | 2026-12-27 | 加 DSGN-BU：离线开关（PRD-Y、ARD-T） |

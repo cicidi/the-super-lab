@@ -220,7 +220,7 @@ flowchart TD
   q1[&quot;1. 读目标文档；它说到别的文档的规则时，&lt;br/&gt;打开那一份，逐个数值对一遍（DSGN-B）&quot;]
   mech[[&quot;运行机械检查：&lt;br/&gt;run_spec_checks.py（DSGN-B）&lt;br/&gt;对象是 docs/features/F/ 或被审查的文档树&quot;]]
   q2[&quot;2. 质疑每一个说法：假设成立吗？&lt;br/&gt;边界情况有没有覆盖？有没有忽略业界的&lt;br/&gt;其他做法？spec 守不守自己的规则？&lt;br/&gt;本科生能读懂每一节吗？&quot;]
-  q3[&quot;3. 上网找相反的证据或更好的做法&lt;br/&gt;（每个主要说法至少搜一次）&quot;]
+  q3[&quot;3. （离线开关打开时跳过，改查仓库，&lt;br/&gt;并在报告里写明）上网找相反的证据或更好的做法&lt;br/&gt;（每个主要说法至少搜一次）&quot;]
   q4[&quot;4. 按严重度标度给每个问题评 1 到 5 级&lt;br/&gt;（见 Branch A：Severity Gate 和提问一节）&quot;]
   q5[&quot;5. 把缺口报告（Gap Report）写到&lt;br/&gt;docs/features/F/raw/review/ 下&lt;br/&gt;（不要提交 raw/）&quot;]
   done([&quot;结束：缺口报告已写好，&lt;br/&gt;结论是 PASS 或 NEEDS WORK&quot;])
@@ -238,7 +238,7 @@ flowchart TD
   launch[&quot;同时启动两个 reviewer&quot;]
   a1[&quot;Reviewer A，1. 读目标文档&quot;]
   a2[&quot;Reviewer A，2. 对每一节提出质疑：&lt;br/&gt;假设、可行性、风险、边界情况&quot;]
-  a3[&quot;Reviewer A，3. 为每个主要说法或决定上网查；&lt;br/&gt;找业界做法、相反的证据或更好的方案；&lt;br/&gt;写出 URL&quot;]
+  a3[&quot;Reviewer A，3. （离线开关打开时跳过，&lt;br/&gt;改查仓库，并在报告里写明）为每个主要说法或决定上网查；&lt;br/&gt;找业界做法、相反的证据或更好的方案；&lt;br/&gt;写出 URL&quot;]
   a4[&quot;Reviewer A，4. 输出有结构的问题：&lt;br/&gt;章节、疑点、带 URL 的证据、&lt;br/&gt;严重度 1 到 5、建议的改法&quot;]
   b1[&quot;Reviewer B，1. 独立读目标文档&lt;br/&gt;（不看 Reviewer A 的输出）&quot;]
   b2[&quot;Reviewer B，2. 从正确、完整、清楚、&lt;br/&gt;一致四个方面评审&quot;]
@@ -527,6 +527,11 @@ flowchart TD
 <td>0.11.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-F">DSGN-F</a>：做完的条目带着标记时不报，也不建议删；回答了却不以「已定」开头的问题报 3 级，改法是补标记，已有的「已解决」不报（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-27</td>
+<td>图：离线开关打开时不上网查（skill-factory <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BU">DSGN-BU</a>、<a class="id-ref" href="../../../decision-history/skill-factory-decision-history.html#ARD-T">ARD-T</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

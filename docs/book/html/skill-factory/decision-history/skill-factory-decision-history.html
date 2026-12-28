@@ -41,6 +41,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-T">ARD-T</a></td>
+<td>2026-12-27</td>
+<td>一行 <code>offline: true</code> 让 skill 不上网、不往外发；规则只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，五个 skill 引用</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-S">ARD-S</a></td>
 <td>2026-12-27</td>
 <td>skill 不靠 spec 也完整：照着 skill 做事要用的规则、取值和格式都写在 skill 自己的文件里（这个说法是 agent 对用户原话的理解）</td>
@@ -795,6 +800,12 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-t"></a>
+<h4 id="ARD-T"><a class="id-ref" href="#ARD-T">ARD-T</a></h4>
+<p><strong>Depends on:</strong> <a href="#ard-r">ARD-R</a></p>
+<p><strong>决策。</strong> 加一个离线开关：<code>CLAUDE.local.md</code> 或 <code>~/.claude/CLAUDE.md</code> 里的一行 <code>offline: true</code>。打开后 skill 不上网搜，issue 写成本地文件，回复里写明跳过了什么。Claude Code 里再用一个 hook 拒绝 <code>WebSearch</code> 和 <code>WebFetch</code>。</p>
+<p><strong>原因。</strong> 用户 2026-12-27 交来的问题清单（2026-12-23）里有一条：<code>research</code>、<code>devil-advocate</code>、<code>bug</code> 会往外发查询或内容，没有设置能关掉；在数据不许外发的机器上，只能整个不用。用户同意先做这一项（「2 ok」）。 写法照 <code>tracker:</code> 一行，用户只需要记一种写法，不装 walter-worker 也能用。查的时候发现 <code>spec-review</code> 和 <code>skill-builder</code> 也会自己上网搜，一起管（agent 定）。</p>
+<p><strong>否决的方案。</strong> 环境变量：换一个终端就没了，在文件里也看不见。每个 skill 各写一遍规则：违反 <a class="id-ref" href="#ARD-R">ARD-R</a>。只写规则、不加 hook：2026-12-27 实测，请求里明写「上网查」时，<code>research</code> 把查开关和上网搜放在同一步里发出去；改过措辞以后，三次里仍有一次先搜了。</p>
 <a id="ard-s"></a>
 <h4 id="ARD-S"><a class="id-ref" href="#ARD-S">ARD-S</a></h4>
 <p><strong>Depends on:</strong> <a href="#ard-r">ARD-R</a>, <a href="#ard-j">ARD-J</a>, spec-driven-development/<a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a></p>
@@ -2905,6 +2916,11 @@
 <td>0.8.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#ARD-S">ARD-S</a>：skill 不靠 spec 也完整，要用的规则写在 skill 自己的文件里（用户 2026-12-27；这个说法是 agent 的理解）。<a class="id-ref" href="#ARD-R">ARD-R</a> 复核后保留（agent 判的）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-27</td>
+<td>新增 <a class="id-ref" href="#ARD-T">ARD-T</a>：离线开关。新写的一条超过一次改动的上限，按新条目整段写</td>
 </tr>
 </tbody></table></div>
       </div>
