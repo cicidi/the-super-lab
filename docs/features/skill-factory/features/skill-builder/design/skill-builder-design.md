@@ -50,6 +50,7 @@ spec 和 SKILL.md 的草稿一起给用户审阅。批准后才写文件：先�
 再照 spec 起草 SKILL.md 的改动，缺 `Spec:` 一行就补上。然后展示 spec 和 SKILL.md 的 diff，用户确认后才保存这两样，不确认就都不保存（PRD-D、PRD-H）。保存后运行的检查和 DSGN-A 一样。报告里说明 spec 改了什么。
 改动必须守住四条：没有 TBD/TODO；正文不用装饰性 emoji；一条规则只写一处，别处引用它（`CONVENTIONS.md` 的 Citing 一节）；
 description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use when" 开头且不超过 1024 字符；其余写法见 skill-factory 的 [DSGN-I](../../../design/skill-factory-design-why-and-anatomy.md)。
+什么情况下 edit 要转去 create，见 [PRD-D](../prd/skill-builder-prd.md)。这一步现在还没有，由 skill-factory impl-plan 的 [IMPL-F](../../../impl-plan/skill-factory-impl-plan.md#impl-f--恢复-skill-创建和修改时丢掉的几步) 补上。
 
 **DSGN-C import。** 先看原仓库有没有许可证，没有就停下来告诉用户，什么都不存。
 有许可证，就先把 SKILL.md 和随附的文件读一遍，看有没有往外发数据、运行下载来的代码、删文件或索要密钥的指令（PRD-K、QUES-B）。
@@ -476,3 +477,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.6.0 | 2026-12-27 | 订正 Testing Decisions：说法和出处、现在的实现对齐 |
 | 0.7.0 | 2026-12-27 | Implementation Decisions、DSGN-A、DSGN-B 和 create、edit 的图：起草和修改都守住 `CONVENTIONS.md` 的 Citing 一节（skill-factory 的 ARD-R） |
 | 0.8.0 | 2026-12-27 | DSGN-A、DSGN-B 和 create、edit 的图：先加载 spec-write；存好后登记，并检查整个仓库和 spec |
+| 0.9.0 | 2026-12-27 | DSGN-B 加一句：edit 转去 create 的一步还没有，由 skill-factory 的 IMPL-F 补上；不改 skill 的行为 |

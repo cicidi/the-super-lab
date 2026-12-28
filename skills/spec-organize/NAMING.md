@@ -20,7 +20,7 @@ each part (ARD-BQ, document-standard DSGN-B).
 
 ## Splitting a spec or a plan
 
-Split when one file would cross its type's DSGN-B hard cap (SPEC-STANDARD Size). Split on a boundary, never to
+Split when one file would cross its type's DSGN-B hard cap ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)). Split on a boundary, never to
 reach a line count: before you choose where to cut, open the list of boundary kinds in
 [SPEC-SCOPE.md](SPEC-SCOPE.md#size-guidelines).
 

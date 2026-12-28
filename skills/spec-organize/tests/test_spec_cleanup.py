@@ -813,9 +813,9 @@ def test_the_trash_must_be_ignored_by_git(repo):
 
 def test_the_standard_starts_trimming_with_the_cleanup():
     steps = re.split(r"(?m)^\d\. ", (TOOLS / "CONTENT-PRIORITY.md").read_text(encoding="utf-8").split("## Trimming procedure")[1])
-    assert "`raw/` and `research/`" in steps[1] and "90 days" in steps[1] and "features/spec-cleanup/" in steps[1]
+    assert "`raw/` and `research/`" in steps[1] and "90 days" in steps[1] and "(CLEANUP.md)" in steps[1] and "docs/features" not in steps[1]
     assert not any("comes first" in " ".join(s.split()) for s in steps)
     assert any("gitignored scratch" in " ".join(s.split()) and "90 days" in s for s in steps[2:])
     health = (TOOLS / "SPEC-HEALTH.md").read_text(encoding="utf-8").split("## Duplication")[1].split("\n## ")[0]
-    assert "features/spec-cleanup/" in health  # TST-R
+    assert "(CLEANUP.md#steps)" in health and "docs/features" not in health  # TST-R
     assert "`CLEANUP.md`" in (TOOLS / "SKILL.md").read_text(encoding="utf-8")

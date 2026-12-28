@@ -63,7 +63,7 @@
 <tr>
 <td><a href="../../../../../../../tools/run_judged_cases.py"><code>tools/run_judged_cases.py</code></a></td>
 <td>不读</td>
-<td>模型名同上；投几票来自 <code>--votes</code>（默认 5），修几轮来自 <code>--repairs</code></td>
+<td>模型名同上；投几票来自 <code>--votes</code>（默认 5），修几轮来自 <code>--repairs</code>；<code>f</code> 的每种输入跑几次来自 <code>--runs</code>（默认 3）</td>
 </tr>
 <tr>
 <td><a href="../../../../../../../tools/run_readability.py"><code>tools/run_readability.py</code></a></td>
@@ -316,7 +316,7 @@
 <p>表里前四个工具都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 这一个文件启动 <code>claude -p</code>。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 <code>claude -p</code>，并去掉名字以 <code>CLAUDE</code> 开头的环境变量。 这个文件把运行时的全部环境变量原样交给命令行，自己只可能多设一个限制输出长度的变量。 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 <code>claude</code> 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。 内容经 CLI 发给 Claude 的服务，这一句是从 CLI 的用途推断的，仓库里的代码只负责启动它。</p>
 <p>发出去的内容适不适合发，没有工具检查。判分脚本发的内容是固定的，全部来自本仓库。可读性运行发的是用户点名的任何文件。</p>
 <a id="dsgn-y--要靠模型判的三个用例以及审查报告的对比"></a><h4 id="DSGN-Y"><a id="dsgn-y"></a><a class="id-ref" href="#DSGN-Y">DSGN-Y</a> — 要靠模型判的三个用例，以及审查报告的对比</h4>
-<p><a href="../../../../../../../tools/run_judged_cases.py"><code>tools/run_judged_cases.py</code></a> 跑 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 和 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a> 里要靠模型判的部分，实现 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-L">PRD-L</a>。它调用模型，票数规则和判分脚本一样（<a class="id-ref" href="#DSGN-M">DSGN-M</a>）。</p>
+<p><a href="../../../../../../../tools/run_judged_cases.py"><code>tools/run_judged_cases.py</code></a> 跑 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 和 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-P">TST-P</a> 里要靠模型判的部分，实现 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a> 和 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-L">PRD-L</a>。它调用模型，票数规则和判分脚本一样（<a class="id-ref" href="#DSGN-M">DSGN-M</a>）。 <code>f</code> 的每种输入从头写 3 次、判 3 次，怎样算这种输入通过、怎样算四种整套通过，按 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a>；<code>s</code> 和 <code>p</code> 判的是固定的文字，没有重写这一步，只投票。 算通过的函数是 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 里的 <code>repeat_verdict</code>，语义案例的执行器用的也是它。可读性运行只算一篇文档，用的是它里面算一个用例的 <code>case_passes</code>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>参数</th>
 <th>做什么</th>
@@ -338,7 +338,7 @@
 <td>样例 <code>fixtures/judged/conclusions.md</code> 里五个结论的正确答案写在旁边的 <code>conclusions.expected.yaml</code>；同时判 SDD design 的归属表每一行</td>
 </tr>
 </tbody></table></div>
-<p>中途改主意那一种，从范例 <code>gold/v1/exemplar/</code> 写好的文档改起，因为它测的是已有的决定怎么被取代。 结果写成 <code>runs/&lt;run_id&gt;/tstf.json</code>、<code>tsts.json</code> 或 <code>tstp.json</code>，不提交。每一项都通过时退出码是 0，否则是 1。没有 CLI 时报一句话就停。</p>
+<p>中途改主意那一种，从范例 <code>gold/v1/exemplar/</code> 写好的文档改起，因为它测的是已有的决定怎么被取代。 结果写成 <code>runs/&lt;run_id&gt;/tstf.json</code>、<code>tsts.json</code> 或 <code>tstp.json</code>，不提交。<code>tstf.json</code> 里每种输入多一个 <code>runs</code>，是每次运行的结论。<code>s</code> 和 <code>p</code> 每一项都通过、<code>f</code> 整套通过时，退出码是 0，否则是 1。没有 CLI 时报一句话就停。</p>
 <p><a href="../../../../../../../tools/compare_review_report.py"><code>tools/compare_review_report.py</code></a> 不调用模型。它把一份 spec-review 的报告和 <code>run_spec_checks.py</code> 的输出按「检查编号加文件名」对比，印出报告漏掉的和报告多出来的，两样都没有时退出码是 0。提醒（<span class="lvl lvl--nice">NICE</span> 规则）两边都不算。这是 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-G">TST-G</a>。</p>
 <p>两个工具都由固定的回答来测，不调用模型：<a href="../../../../../../../tests/test_run_judged_cases.py"><code>tests/test_run_judged_cases.py</code></a> 和 <a href="../../../../../../../tests/test_compare_review_report.py"><code>tests/test_compare_review_report.py</code></a>。</p>
 <h3 id="change-log">Change Log</h3>
@@ -411,6 +411,11 @@
 <td>0.10.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-N">DSGN-N</a>：<code>score_run.py</code> 多查一项，五种文档是否都在；以前只有一篇 PRD 的目录也得满分</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-Y">DSGN-Y</a>：<code>run_judged_cases.py f</code> 的每种输入默认跑 3 次，怎样算通过引用 SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a>；<code>tstf.json</code> 多一个 <code>runs</code>（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

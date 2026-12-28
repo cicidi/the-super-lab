@@ -26,6 +26,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claude_cli  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "skills/spec-organize/tests/eval.yaml"
 GLOSSARY_DOC = ROOT / "docs/features/spec-driven-development/design/spec-driven-development-design.md"
@@ -256,9 +259,8 @@ def _ask_all(doc: str, glossary: str, ask: Ask, items: list[dict[str, str]]) -> 
 
 
 def verdict(passes: list[bool]) -> bool:
-    """2 of 3 runs must pass (TST-V)."""
-    need = max(1, (2 * len(passes) + 2) // 3)
-    return sum(passes) >= need
+    """2 of 3 runs must pass (TST-V), by the rule every repeated case uses."""
+    return claude_cli.case_passes(passes)
 
 
 def evaluate(doc_path: Path, ask: Ask, runs: int, max_q: int) -> dict:
@@ -318,9 +320,6 @@ def main() -> None:
     if args.dry_run:
         ask: Ask = FakeModel()
     else:
-        sys.path.insert(0, str(ROOT / "tools"))
-        import claude_cli
-
         if not claude_cli.available():
             sys.exit("the claude CLI is not on PATH (use --dry-run to test without a model)")
         ask = api_model()

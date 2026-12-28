@@ -156,14 +156,15 @@ agent 读完一个文本文件，在清单这一行的“内容已读”栏里�
 它挂在本机的 cron 上（cron 是 Linux 自带的定时任务），每月 1 日上午 9 点扫 walter-worker 和 the-super-lab，输出写进 `~/.coworker/logs/spec-cleanup.log`（QUES-E）。
 放在本机，因为 `raw/` 不进 git，云端看不到。
 
-**DSGN-L 清理优先级的文字（PRD-J）。** `skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure 在最前面加一步：先清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，做法见本 feature。
+**DSGN-L 清理优先级的文字（PRD-J）。** `skills/spec-organize/CONTENT-PRIORITY.md` 的 Trimming procedure 在最前面加一步：先清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，做法见同一个文件夹里的 `CLEANUP.md`，不指向本 feature（skill-factory 的 ARD-S：skill 不靠 spec 也完整）。
 加了这一步，后面各步的编号都会加一，所以本 feature 的文档按内容称呼它们，不写第几步。
 原来排第一的那一步（把重复陈述的事实换成链接）里有一句“This comes first”，要改掉，它不再是第一步。
 “research 和长日志移到 feature 的被忽略的目录”那一步保留，补一句：移过去的材料受本 feature 的保留期约束。
-`SPEC-HEALTH.md` 的 Duplication 一节加一个指向本 feature 的链接。
+`SPEC-HEALTH.md` 的 Duplication 一节指向 `CLEANUP.md`，不指向本 feature。
 
 **DSGN-M 规则和脚本放在哪（PRD-K）。** 脚本放在 `skills/spec-organize/` 的顶层。安装脚本会把 skill 目录顶层的文件复制到已安装的位置，别的仓库才用得到它。
 agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.md`，在 `SKILL.md` 里加一行指向它，需要时才读。不为清理新建一个 skill。
+清单里的五种类别（DSGN-E 的四类，加上「可能被引用」）和「什么算被引用」的要点，在 `CLEANUP.md` 里也写一遍：agent 不打开本篇也能照做（skill-factory 的 ARD-S）。
 
 ## Testing Decisions
 
@@ -258,3 +259,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.2.0 | 2026-12-26 | DSGN-E、DSGN-J：有受保护块的文件不清理 |
 | 0.2.1 | 2026-12-27 | Alternatives Considered 里的四个 ARD 和 DSGN-H 里的 PRD-B 带上链接；DSGN-J、Further Notes、Reversibility 提到的数值注明出处 DSGN-I、DSGN-N、ARD-J（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | DSGN-D：`tracker: github` 指这个仓库自己 |
+| 0.4.0 | 2026-12-27 | DSGN-L：skill 的两处文字指向 `CLEANUP.md`，不再指向本 feature；DSGN-M：类别和「什么算被引用」在 `CLEANUP.md` 里也写一遍（skill-factory 的 ARD-S） |

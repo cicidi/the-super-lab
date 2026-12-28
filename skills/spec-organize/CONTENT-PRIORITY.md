@@ -66,11 +66,11 @@ the copy with a link to the document that owns it.
 
 One case is not a duplicate: a rule that a spec and a skill both need. The two
 will not stay in one place, so no link runs between them and the text is
-written out on both sides (`SPEC-STANDARD.md`, Citing instead of repeating).
+written out on both sides ([SPEC-STANDARD.md](SPEC-STANDARD.md#citing-instead-of-repeating-must)).
 
 The link survives trimming as long as something depends on following it. What
 never survives is the copy. This is the same rule as the duplication section of
-`SPEC-HEALTH.md`, seen from the trimming side.
+[SPEC-HEALTH.md](SPEC-HEALTH.md#duplication), seen from the trimming side.
 
 ## What belongs at no level
 
@@ -80,7 +80,7 @@ It is absent: it belongs in the code.
 ## Trimming procedure
 
 1. Clean up what is more than 90 days old and cited nowhere under the feature's
-   `raw/` and `research/`: `CLEANUP.md` (rules: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/spec-cleanup/`).
+   `raw/` and `research/`: follow [CLEANUP.md](CLEANUP.md).
 2. Replace every restated fact with a link to the document that owns it: a
    duplicate is a defect, and it is not worth trimming around.
 3. Delete the remaining L4 content. Move research and long logs to the feature's
@@ -90,7 +90,7 @@ It is absent: it belongs in the code.
    the decision from being relitigated.
 5. Compress L2 — keep the reason, drop the narration.
 6. Never delete L1, nor a finished item and its mark ([SPEC-STANDARD.md](SPEC-STANDARD.md#finished-items-stay-must-ard-eh)).
-7. If the document is still over its type's DSGN-B hard cap (SPEC-STANDARD Size), the boundary is wrong. Split it on
+7. If the document is still over its type's DSGN-B hard cap ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)), the boundary is wrong. Split it on
    a bounded context, domain, ownership, or lifecycle edge and name the parts by
    the rules in [NAMING.md](NAMING.md#splitting-a-spec-or-a-plan).
 

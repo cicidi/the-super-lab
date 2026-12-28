@@ -24,6 +24,8 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-EJ | 2026-12-27 | 模型写的、模型判的用例跑 3 次，至少 2 次通过算通过；一套这样的用例通过 85% 算整套通过；复核的 5 次 4 票、TST-V 每篇都要通过、干净范例的条件和机械用例不变 |
+| ARD-EI | 2026-12-27 | 做 spec 的事都从 spec-write 开始：它先用最多三行说明现在在哪一步、这次做什么、做完以后是什么；提交前由它问要不要审查，用户同意就由它调用 spec-review |
 | ARD-EH | 2026-12-27 | 做完的事留在正文，后面带状态标记；任务、用例、未决问题和决定各用已有的标记，不因为做完了就删掉 |
 | ARD-EG | 2026-12-27 | design 的代码细节写到不读代码也能看懂设计为止：接口、数据模型和 schema、接口上的方法名、错误码、API 约定可以写；私有方法、类的层级、算法的正文、整段代码不写 |
 | ARD-EF | 2026-12-27 | 一句话只写一处，别处引用：有编号的写编号，没编号的给 `REF` 加三个字母，后面带相对路径的链接；只在会放在一起的文件之间引用，spec 和 skill 之间各写一遍 |
@@ -160,6 +162,78 @@ last_verified: 2026-12-27
 
 ## Evidence Appendix
 
+<a id="ard-ej"></a>
+
+### ARD-EJ — 模型判的用例跑 3 次，整套过 85%
+
+**Depends on:** [ARD-CJ](#ard-cj), [ARD-R](#ard-r), [ARD-BO](#ard-bo), [ARD-DW](#ard-dw)
+
+**原因。** 由 Claude Haiku 写、由它判的用例，结果带运气。TST-F 的「中途改主意」同一个输入生成三次，通过票是 0 票、4 票、3 票（test-plan 的 TST-F）。以前跑用例的各个脚本（执行器）各算各的：语义案例默认只跑一次，有一次没找到整套就失败；TST-F 每种输入只生成一次；只有 TST-V 写了「3 次里 2 次」。用户 2026-12-27 先说（会话 3dad7f41）：Haiku 判的测试靠运气，没过的可以再试，「一般来说，只要通过率90%或者85%，然后比如说3次重试，通过率超过80%就可以」。agent 随后提出：「每个案例跑 3 次，过 2 次算过；整套过 85% 算过」。用户 2026-12-27 答：「可以」。这两段话没有记在仓库的文件里，出处是那次会话。
+
+**证据。** 调查记录 `raw/research/2026-12-27-decisions/retry-rule.md`：哪些执行器调用模型，各自跑几次、怎样算通过，哪些测试钉住了现在的写法，逐处列出。
+
+**规则。** 现行写法见 test-plan 的 [REF-AZT](../test-plan/spec-driven-development-test-plan.md#ref-azt)。定下的是两句：每个用例跑 3 次，过 2 次算过；整套过 85% 算过。
+
+**谁用它。** TST-H 的语义案例，TST-F 的每种输入，TST-I 数一条建议对不对，TST-V 的每篇文档。TST-V 本来就是 3 次里 2 次，现在改成引用这一条。
+
+**没有变的。** 四处，各有一个理由：
+
+- 复核（TST-L；push 前自动运行的 git 钩子重跑的也是它）仍是 5 次里至少 4 次一致，每条 MUST 规则都要通过。[ARD-CJ](#ard-cj) 把 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转；分数 1 必须满分（[ARD-R](#ard-r)）。
+- TST-V 仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（PRD-M，[ARD-BO](#ard-bo)）。
+- TST-H 的干净范例仍是三轮里没有一条误报（[ARD-DW](#ard-dw)）。test-plan 写着这个条件要不要调整等用户决定，所以这次不动。
+- 机械用例由脚本判，没有模型，同样的输入每次结果一样，仍要全部通过。
+
+**代价。** 模型调用变多。语义案例有 7 个，从 7 次审查加 7 次判分，变成各 21 次。TST-F 有四种输入，生成从 4 次变成 12 次（每次最多再交回去改两轮），判分从 20 票变成 60 票。一个三次都没过的用例，在整套过了 85% 时挡不住整套，所以规则写明没通过的用例照样写进结果。
+
+**放弃的方案。** 没过才重跑：通过的那一次也可能是运气，所以每个用例都跑满 3 次。复核也改成 3 次里 2 次、整套 85%：见「没有变的」。TST-V 整套也用 85%：记下的 15 篇里过了 14 篇，会由失败变成通过，而没过的那一篇三次都报同一个词，不是运气（test-plan 的 TST-V）。
+
+**谁定的。** 用户 2026-12-27 同意的是这一句：「每个案例跑 3 次，过 2 次算过；整套过 85% 算过」。
+
+agent 定的，用户还没看过：
+
+- 规则只写一处，在 test-plan 的 Scoring 一节；用它的用例各自写明。
+- 用它的是上面四个。TST-I 只按它数一条建议对不对，不用 85%，因为 TST-I 是和上一次比。
+- 不变的四处和各自的理由。TST-S、TST-P 判的是固定的文字，没有重新生成这一步，仍按复核的票数算，每一项都要通过。
+- 一次运行出错算这一次没通过；少于 3 次是试跑，不算结果；执行器的次数改成别的数时，要三分之二的运行通过，向上取整。
+- 少于 7 个用例时 85% 就是全部通过，所以 TST-F 的四种输入仍要全部通过。
+- TST-I、TST-BJ、TST-BK 的判法变了，结果改回未跑。
+- research 和 spec-cleanup 两份 test-plan 里由人判的「三次里对两次」，这次不改，那里仍写着用户还没有确认。
+
+留给用户定的：TST-H 的干净范例那个条件要不要调整（test-plan 的 TST-H）。
+
+<a id="ard-ei"></a>
+
+### ARD-EI — 做 spec 的事从 spec-write 开始
+
+**Depends on:** [ARD-AJ](#ard-aj), [ARD-CH](#ard-ch), [ARD-CQ](#ard-cq), [ARD-CT](#ard-ct), [ARD-DB](#ard-db), [ARD-DE](#ard-de)
+
+**原因。** 新用户不知道先叫哪一个 skill。SDD 的 skill 表（`skills/SDD-DELIVERABLES.md`）列了十行，README 的 skill 表没有一句说从哪里开始。[ARD-AJ](#ard-aj) 留了两个入口，wayfinder 的 description 又写着每件 spec 的事都用它。用户 2026-12-27 说（会话 3dad7f41）：「新用户上手的skill spec write 自己能不能承担? 就是开始就是spec write . 甚至spec write 可以调用spec review 的skill , 如果已经到了review 的阶段」。
+
+**证据。** 调查记录 `raw/research/2026-12-27-decisions/spec-write-entry.md`：spec-write 一开始做什么，现在谁在提交前问要不要审查，一个 skill 能不能调用另一个，哪些测试钉住了现在的写法，逐处列出。
+
+**规则。** 做 spec 的事从 spec-write 开始，不用先知道别的 skill。它动笔前先用最多三行告诉用户：现在在哪一步，这次它做什么，做完以后是什么。说完就接着做，不等用户回话。几种情况各怎么走，见 [spec-write design](../../skill-factory/features/spec-write/design/spec-write-design.md) 的 DSGN-G。提交前由 spec-write 问要不要跑 spec-review；用户说要，它就在同一个会话里自己调用 spec-review。用户在别的时候要求审查，它直接调用，不再问。spec-review 仍然可以单独叫。
+
+**没有变的。** 提交前仍然先问：pipeline design 的 PIPE-A-D 原文没有改，用户说不跑怎么记、git 钩子怎么查也没有改（[ARD-CQ](#ard-cq)）。只改进度标记的提交仍然不用问（[ARD-DE](#ard-de)）。地图、回顾和交接仍归 wayfinder 和 spec-ticket（[ARD-CT](#ard-ct)）。检出没有 feature 时怎么补，仍按 [ARD-DB](#ard-db)。
+
+**改了哪几句。** [ARD-AJ](#ard-aj) 的「使用者从 spec-write 和 spec-review 进入」：起点只有 spec-write 一个，spec-review 仍可单独叫。[ARD-CH](#ard-ch) 的「提交前问要不要跑 spec-review」：问的人从 wayfinder 改成 spec-write。两条都不划掉，各加一行「后来的修改」（[ARD-CR](#ard-cr)）。PRD-J 和 pipeline design 里写着「由 wayfinder 询问」的句子跟着改。
+
+**代价。** spec-write 的正文多一步。写和审在同一个会话里，审的时候写的想法还在上下文里。spec-review 审母 spec 和 skill 契约时派两个互不通气的审查者，审别的文档时只做快速检查（`skills/spec-review/SKILL.md` 的 Branch A）。
+
+**放弃的方案。** 另写一页起步说明，或者另加一个只管分流的 skill：都多一样东西要维护，用户问的是 spec-write 自己能不能承担。到了审查这一步不问就跑：PIPE-A-D 是一条写着「询问」的 MUST，而且每次改母 spec 都会启动一次两个审查者的完整审查。
+
+**谁定的。** 用户 2026-12-27 定的：新用户从 spec-write 开始；到了审查这一步，spec-write 可以调用 spec-review。
+
+agent 定的，用户还没看过：
+
+- 开头的说明最多三行，分五种情况：还没有 feature；手里有材料、还没有文档；有草稿；要改已有的文档；写完了等审查。说完不等回话。
+- 「调用」是先问、再跑：提交前照 PIPE-A-D 问，用户同意才调用；用户自己要求审查时直接调用。PIPE-A-D 的原文、提交钩子和它们的测试都不改。
+- 手里有材料、还没有文档时，spec-write 也用 Skill 工具调用 spec-ingest 来分拣；用户的话里只说了调用 spec-review。
+- 用 Skill 工具（agent 用来加载另一个 skill 的工具）调用，在同一个会话里，不另开一个没看过写作过程的 agent。
+- spec-write 的 description 写上「做 spec 的事从这里开始」。
+- impl-plan 审查并提交以后，spec-write 只告诉用户下一步是 spec-ticket，不自己运行。
+- wayfinder 的 description 和正文这次不改：description 仍写着每件 spec 的事都用它，正文仍有提交前问审查这一条。改不改留给用户定。
+- 仓库里第一个 feature 目录由谁建（spec-write 自己建，还是 walter-worker 的 feature create 命令），这次不改，留给用户定（`raw/review/2026-12-27-drift-triage.md` 的 D-104）。
+
 <a id="ard-eh"></a>
 
 ### ARD-EH — 做完的事留在正文，带状态标记
@@ -228,6 +302,8 @@ agent 定的，用户还没看过：
 - 已有的 spec 这次不为这条规则删改。调查记录第 8 节列出的比这一层更深的地方，这次不动。
 - skill 一侧写在 `SPEC-STANDARD.md` 第 2 章，别的 skill 文件引用它。
 
+**Dependency review:** ARD-EF 2026-12-27 keep: ARD-EF 这次只加了一行，说 spec 和 skill 分开放现在是一条决定；本条用到的「spec 和 skill 两边各写一遍」没有变（agent 判的，用户还没看过）
+
 <a id="ard-ef"></a>
 
 ### ARD-EF — 一句话只写一处，别处引用
@@ -261,6 +337,8 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 这次 agent 定的，用户没有逐条看过：原则写成「准确比省字重要」，只写在「引用」这一条，是它的理由，不扩到「精简」；「一个值」按每处引用算，是一个数连同单位、一个日期、一个名字或一个门槛，写得和出处一样；让句子成立的白话条件可以一起写；第二个值、例外和清单只写在出处，少了它们会让人读错时只引用；`refs` 检查不改；迁移时留了一个值的句子是对的，不改；记成这一行，不新开 ARD。起因是 IMPL-BJ 的试点：「超过三个月」这类值被换成了「过了期限」，后来又改了回来（提交 `6ffb705c` 的说明，`raw/review/2026-12-27-repeats-pilot.md`）。现行写法见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「引用」。
 
 **后来的修改。** 2026-12-27：skill 这一侧的规则现在写在 `CONVENTIONS.md` 的 Citing 一节，所有 skill 共用的规则也只写在 `CONVENTIONS.md` 里，skill 引用它；`CONVENTIONS.md` 和 skill 一起部署。用户 2026-12-27 定的，见 skill-factory 的 [ARD-R](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-r)。「skill 不引用 spec」和文件夹内用相对链接这两条没有变。
+
+**后来的修改。** 2026-12-27：「原因」里说 spec 和 skill 以后分开放「还不是一条单独的决定」，现在是了：skill 不靠 spec 也完整，要用的规则、取值和格式都写在 skill 自己的文件里。用户 2026-12-27 定的（会话 3dad7f41），见 skill-factory 的 [ARD-S](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-s)；「不靠 spec 也完整」这个说法是 agent 对用户原话的理解。`Spec:` 这类一行怎么办还没定，留着问用户。
 
 **Dependency review:** ARD-DY 2026-12-27 keep: ARD-EH 只给不能省的内容加了一项，做完的条目和它的标记；本条用到的「一个事实只写一次」没有变（agent 判的）
 
@@ -1004,6 +1082,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 
 **后来的修改。** 地图的位置、「任务再小也建地图」和「CLAUDE 层只记地图路径」已由 [ARD-CT](#ard-ct) 改为：地图是私有 tracker 里的 issue，有要定的事才建，CLAUDE 层记 tracker 和地图 issue。
 
+**后来的修改。** 2026-12-27：「提交前问要不要跑 spec-review」由谁来问，已由 [ARD-EI](#ard-ei) 改为 spec-write，用户同意就由它调用 spec-review；wayfinder 的正文仍写着这一条。「放弃的方案」里的「交给 spec-write」只对这一条不再成立，回顾和进度记录仍归 wayfinder。
+
 <a id="ard-cg"></a>
 
 ### ARD-CG — CLAUDE 层写在哪个文件
@@ -1423,6 +1503,8 @@ frontmatter 的 `audience` 可以是 `internal` 或 `external`。不写不算错
 
 **后来的修改。** 标准文件现在是三份：加了讲 HTML 页面的 `SPEC-HTML-STANDARD.md`（见 [ARD-CH](#ard-ch) 的重述）。
 
+**后来的修改。** 2026-12-27：「使用者从 spec-write 和 spec-review 进入」一句已由 [ARD-EI](#ard-ei) 改为：做 spec 的事从 spec-write 开始，提交前由它问要不要审查，用户同意就由它调用 spec-review；spec-review 仍可单独叫。
+
 <a id="ard-ai"></a>
 
 ### ARD-AI — 那一次合并是授权的大改
@@ -1756,3 +1838,6 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 4.3.0 | 2026-12-27 | 新增 ARD-EG：design 的代码细节写到不读代码也能看懂设计为止；ARD-CZ、ARD-H、ARD-CI 各加一行「后来的修改」 |
 | 4.4.0 | 2026-12-27 | 新增 ARD-EH：做完的事留在正文，带状态标记（用户 2026-12-27）；ARD-DY、ARD-H 各加一句「后来的修改」；ARD-DZ、ARD-EB、ARD-EE、ARD-EF 复核后保留（agent 判的） |
 | 4.5.0 | 2026-12-27 | ARD-EF 加「后来的修改」：skill 这一侧的规则写在 `CONVENTIONS.md` 的 Citing 一节，它和 skill 一起部署（skill-factory/ARD-R，用户 2026-12-27） |
+| 4.6.0 | 2026-12-27 | ARD-EF 加「后来的修改」：spec 和 skill 分开放现在是一条决定，skill 不靠 spec 也完整（skill-factory/ARD-S，用户 2026-12-27；说法是 agent 的理解）。ARD-EG 复核后保留（agent 判的）。这一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 4.7.0 | 2026-12-27 | 新增 ARD-EI：做 spec 的事从 spec-write 开始，提交前由它问、用户同意就由它调用 spec-review（用户 2026-12-27；细则是 agent 定的）；ARD-AJ、ARD-CH 各加一行「后来的修改」。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
+| 4.8.0 | 2026-12-27 | 新增 ARD-EJ：模型写的、模型判的用例跑 3 次、过 2 次算过，整套过 85% 算过（用户 2026-12-27；谁用它、哪四处不变和细则是 agent 定的）。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |

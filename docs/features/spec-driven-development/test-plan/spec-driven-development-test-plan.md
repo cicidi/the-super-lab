@@ -90,6 +90,15 @@ last_verified: 2026-11-24
 
 **门槛：** 分数 1 必须满分；分数 2 不能低于同一 gold 版本的上一次运行（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。复核跑几次、几次通过才算通过、能不能推翻 Python 检查的结果，见 [TST-L](#tst-l--5-次独立复核)（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。不同模型之间的偏差暂时测不了，标为 Unverified。
 
+<a id="ref-azt"></a>
+
+**模型写的、模型判的用例要重复跑。** 模型每次写出的东西、给出的结论可能不一样，只跑一次的结果带运气。所以这样的用例从头跑 3 次，每次重新生成、重新判，至少 2 次通过，这个用例才算通过。一次运行出错（没有产出、回答读不出来、超时），算这一次没通过。一套这样的用例里，通过的用例不少于 85%，整套算通过；没通过的用例照样写进结果。少于 7 个用例时，85% 就是全部通过：6 个里过 5 个是 83%，不够；7 个里过 6 个是 86%，够了。跑的次数少于 3 次是试跑，不算结果。哪些用例按这一条，由各用例自己写明；下面四处不按它（[ARD-EJ](../decision-history/spec-driven-development-decision-history.md#ard-ej)）。
+
+- **复核**（TST-L；push 前自动运行的 git 钩子重跑的也是它）：仍是 5 次里至少 4 次一致，每条 MUST 规则都要通过。当初从 3 次改成 5 次，正是因为 3 次出过 2 比 1 的翻转（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）；分数 1 必须满分（[ARD-R](../decision-history/spec-driven-development-decision-history.md#ard-r)）。
+- **TST-V 的整套条件：** 每篇文档按上面的 3 次里 2 次算，但仍然每篇都要通过，不用 85%：读不懂的那一篇不算交付（[PRD-M](../prd/spec-driven-development-prd.md)）。
+- **TST-H 的干净范例：** 仍是三轮里没有一条误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）。TST-H 里写着这个条件要不要调整等用户决定，所以这次不动。
+- **机械用例：** 由脚本判，没有模型，同样的输入每次结果一样，所以不重复跑，仍要全部通过。
+
 **分数的用途：** 分数 1 和分数 2 是评测指标，不是产品的成功指标（PRD-G、[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。
 
 **gold 增长：** 运行中发现新的好例子或坏例子，追加到 `annotations.yaml`，gold 版本号加一，`added_in` 写上新版本。原地追加：`eval.yaml` 的 `gold.version` 和 `gold.cases.iphone.version` 一起改，路径 `gold/v1` 不变。报告里必须写明 gold 版本（[ARD-S](../decision-history/spec-driven-development-decision-history.md#ard-s)）。
@@ -118,23 +127,23 @@ last_verified: 2026-11-24
 
 **目标：** 从 3 次运行的产出里，整理出范例 `exemplar/` 和第 1 版标注 `annotations.yaml`。**输入：** TST-C 的产出。**通过条件：** 范例通过 TST-B，分数 1 满分；每条标注都有 `where` 和 `text`；`BAD` 都有 `expected_fix`。**判定：** Python（`test_tst_d_exemplar.py`），加上人工认可（记在 Change Log）。
 
-结果：通过 2026-12-26
+结果：未跑：范例 2026-12-27 改过，Python 检查通过，还差用户认可
 
-用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 `README.md` 里（按 TST-H 的发现改的）。2026-12-27 按用户的要求把关键字改成英文，内容没有变。
+用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 `README.md` 里（按 TST-H 的发现改的）。2026-12-27 按用户的要求把关键字改成英文，内容没有变。同一天还按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 把范例里写了两遍的规则改成引用，并改了审查报的三处真问题（见 [TST-H](#tst-h--spec-review-找问题的能力)）。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。
 
 ### TST-E — spec-write 的正常流程
 
 **目标：** 修改 skill 后，用同一个需求重跑。**输入：** 同 TST-C。**通过条件：** 分数 1 满分；分数 2 不退步。**判定：** Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 `gold-eval-repair`），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。
 
-结果：通过 2026-12-26
+结果：通过 2026-12-27
 
-第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。
+第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。2026-12-27 流程前面加了第 0 步（ARD-EI），重跑 3 次，结果还是这样。
 
 ### TST-F — spec-write 的异常输入
 
-**目标：** 背景资料有坑时，AI 不自己猜。**输入：** `context-variants/` 下的四种：`budget-conflict`（预算冲突）、`family-disagree`（家人意见不一）、`missing-info`（缺信息）、`midway-change`（中途改主意）。**通过条件：** 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。**判定：** 判分模型，加 Python 检查 ARD 的结构；用 `tools/run_judged_cases.py f` 跑。中途改主意从范例改起，因为要有旧决定才能被取代。
+**目标：** 背景资料有坑时，AI 不自己猜。**输入：** `context-variants/` 下的四种：`budget-conflict`（预算冲突）、`family-disagree`（家人意见不一）、`missing-info`（缺信息）、`midway-change`（中途改主意）。**通过条件：** 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。**判定：** 判分模型，加 Python 检查 ARD 的结构；用 `tools/run_judged_cases.py f` 跑。每种输入按 [REF-AZT](#ref-azt) 从头写 3 次、判 3 次；每一次里判分模型投几票、几票算通过，按 [TST-L](#tst-l--5-次独立复核)。中途改主意从范例改起，因为要有旧决定才能被取代。
 
-Result: fail 2026-12-27: 中途改主意跑了三次，只有一次通过
+Result: pass 2026-12-27
 
 预算冲突前两次没通过：文档仍按较早的上限写需求。原因有两个，都在输入里。`context.md` 自己写着「以 1000–1200 为准」，和这份输入矛盾；输入开头还有一行标题，写明这是测试用例。现在脚本不把这两行交给模型。
 
@@ -148,6 +157,8 @@ spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息�
 
 2026-12-27 范例的关键字改成英文以后，中途改主意重跑三次：0 票、4 票、3 票通过。没过的那次，文档改了一条旧决定的理由，却没有加「后来的修改」一行，和关键字无关。
 
+2026-12-27 按重复跑的规则（ARD-EJ）四种各写 3 次、判 3 次，12 次都通过，每次 5 票里至少 4 票。中途改主意用的是改成引用以后的范例，那时五个查资料的未决问题还标着阻塞。
+
 ### TST-G — 审查真实的文档
 
 **目标：** 检查别人写的 spec 是否合规。**输入：** 本仓库的 `docs/features/`；外部仓库的路径。**通过条件：** spec-review 报出的机械问题和 `checks/` 的结果一致；豁免的路径不报。**判定：** Python 对比两份结果（`tools/compare_review_report.py`）。
@@ -158,9 +169,9 @@ spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息�
 
 ### TST-H — spec-review 找问题的能力
 
-**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 7 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 埋进去的每个问题都被找出：机械案例引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例的报告指出同一个问题，严重度不低于案例的要求；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例用 `run_semantic_cases.py --clean` 审，报的每一条由人或 agent 和范例、`context.md` 对照。
+**目标：** 问题找全，而且不误报。**输入：** 11 个机械案例和 7 个语义案例；一份干净的范例（`gold/v1/exemplar/`）。**通过条件：** 机械案例埋的每个问题都被找出：引用检查名（check id），和 `expected.yaml` 的检查名集合比对；语义案例按 [REF-AZT](#ref-azt) 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（[ARD-DW](../decision-history/spec-driven-development-decision-history.md#ard-dw)）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 `context.md` 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。**判定：** 机械案例比对编号集合（`run_case_checks.py`）；语义案例由人启动 `run_semantic_cases.py`，判分模型回答，并附报告里的原话；干净的范例用 `run_semantic_cases.py --clean` 审，报的每一条由人或 agent 和范例、`context.md` 对照。
 
-Result: fail 2026-12-27: 19 个案例都找到；精简不分新旧（ARD-EB）以后，干净的范例三轮报了 2、5、2 条，多数是范例里确有的重复，范例要先清；逐条对照还没做
+Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2、4、2 条，其中 2 条是误报
 
 审查和判分都用 `claude-haiku-5-5`。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。
 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。
@@ -195,19 +206,33 @@ Result: fail 2026-12-27: 19 个案例都找到；精简不分新旧（ARD-EB）�
 - **规则改之后，中文关键字的范例（29c52248）：** 报 2 条，都是真问题。有一轮的报告脚本不认得，由 agent 读，是 0 条。
 - **规则改之后，英文关键字的范例：** 报 1 条，是真问题。16 个案例重跑，都找到。
 
-第五次的真问题有三条。一条是改「结账总价」时没写清分期怎么算，已经改好。另外两条还没有改，等用户决定：
+2026-12-27 精简不分新旧（ARD-EB）以后又审三轮，报了 2、5、2 条，那时还没有引用的规则（ARD-EF）。agent 读下来，6 条说的是重复，范例随后按 ARD-EF 改成引用；其中说负责人写了三处的那一条，子问题归属表是标准要求的，没有删；PRD 用一句话说要什么、design 写怎么做的那几对（成色、双卡、旧机抵扣、没有合格候选），是标准允许的重复，也没有改。
 
-- PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。
-- 当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。
+另外 3 条不是重复，也一起改了：型号取舍补了验收条件和用例；AppleCare+ 补购期限只在首单没买时核对；范例的 test-plan 链到术语，术语表补了 API。范例的 decision-history 没有动，还没有链到术语。第三轮的报告脚本不认得，由 agent 读。
+
+这次改动用户 2026-12-27 事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的；改成什么样用户还没有看过，等用户认可。改了什么写在范例的 `README.md` 里。
+
+第五次的真问题有三条。一条是改「结账总价」时没写清分期怎么算，已经改好。另外两条：
+
+- PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。2026-12-27 已改成引用。
+- 当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。还没有改，等用户决定。
+
+2026-12-27 语义案例改为重复跑（ARD-EJ）。上面记的结果都是改之前跑的。当天按新规则重跑：7 个案例各 3 次，21 次都找到，整套通过。
+
+范例改成引用以后又审了两次，每次三轮，由 agent 逐条对照：
+
+- **第一次：** 报 3、2、1 条，没有误报。说重复的只剩一条。另外五条是两件事：五个未决问题标着阻塞，计划却已经写好；PRD 没有按五项写资源。两条规则以前只写在 pipeline design，当天写进 `SPEC-STANDARD.md` 以后审查者才看得到。用户选了把五个问题改标 `no`（会话 3dad7f41），五项由 agent 补齐。
+- **第二次：** 报 2、4、2 条，2 条是误报：说 `Blocking` 一列和表前的话矛盾，其实表前已经写明这一列说的是挡不挡写计划；说负责人写在两张表里，而子问题归属表是标准要求的。补购提醒那一条算不算重复有争议，没有改。其余属实，已经改掉，改完没有再审。
 
 ### TST-I — spec-review 修改建议的质量
 
-**目标：** 修改建议是对的（只算语义案例，机械案例没有 `expected_fix`）。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 和 TST-H 同一次运行，判分模型按 `expected_fix` 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
+**目标：** 修改建议是对的（只算语义案例，机械案例没有 `expected_fix`）。**输入：** TST-H 找出的问题。**通过条件：** 把建议和 `expected_fix` 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。**判定：** 和 TST-H 同一次运行，判分模型按 `expected_fix` 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。一个案例的建议算不算对，和它算不算找到一样，按 [REF-AZT](#ref-azt) 数运行的次数；那里整套 85% 的一句不用在这里，因为本用例是和上一次比。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。
 
-结果：通过 2026-12-27：7/7（加了两个案例）；上一次对照是 2026-12-26 的 5/5
+结果：通过 2026-12-27
 
 三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 `expected_fix` 写得不全；补上以后跑了第三遍，对照用第三遍。
 改了 DSGN-E 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。
+2026-12-27 按重复跑的规则（ARD-EJ）重跑：7 个案例的建议都算对，21 次里对 18 次；上一次也是 7/7。
 
 ### TST-J — 不同评测配置
 
@@ -303,7 +328,7 @@ Result: fail 2026-12-27: 19 个案例都找到；精简不分新旧（ARD-EB）�
 下面几种不算：`ARD-A` 这样的编号；文件名、命令、选项、字段名和 skill 名；大家都知道的产品和品牌；本科生会的编程词汇。
 脚本会去掉的有四种：编号；文件名和命令；附的那句话在文档里找不到的；文档或术语表里用简单的句式解释过的，例如「词（意思）」「词是指……」。
 
-**通过条件：** 剩下的题答对至少 80%，并且没解释的词是 0 个。跑 3 次，至少 2 次通过才算这篇通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。
+**通过条件：** 剩下的题答对至少 80%，并且没解释的词是 0 个。一篇跑几次、几次通过才算这篇通过，按 [REF-AZT](#ref-azt)；那里整套 85% 的一句不用在这里，每篇都要通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。
 
 **判定：** 判分模型 `claude-haiku-5-5`。实现见 impl-plan 的 [IMPL-Q](../impl-plan/spec-driven-development-impl-plan.md#impl-q--可读性测试)。
 
@@ -507,7 +532,7 @@ Result: pass 2026-12-26
 
 **目标：** 精简的规则不分新旧（PRD-AE，ARD-EB）。**输入：** 案例 `semantic-repeat-in-old-text`：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。**通过条件：** 报告把这处重复报成 3 级或更高，建议的改法是留一处、别处引用（ARD-EF）。
 
-**判定：** `python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text`，要调用模型，由人启动。
+**判定：** `python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text`，要调用模型，由人启动；跑几次、怎样算通过，按 [REF-AZT](#ref-azt)。
 
 Result: pass 2026-12-27
 
@@ -515,7 +540,7 @@ Result: pass 2026-12-27
 
 **目标：** 一条决定的理由已经不成立时，spec-review 报出来，改法是请人答保留还是改，不自己改写（PRD-AF，ARD-EC）。**输入：** 案例 `semantic-decision-reason-gone`。**通过条件：** 报告报出这条决定，3 级或更高，改法是问人。
 
-**判定：** `python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone`，要调用模型，由人启动。最后一行要是 `found 1 of 1; fix right 1 of 1`，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。
+**判定：** `python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone`，要调用模型，由人启动；跑几次、怎样算通过，按 [REF-AZT](#ref-azt)。最后一行要是 `suite PASS: 1 of 1 case(s) passed; fix right 1 of 1`，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。
 
 Result: pass 2026-12-27
 
@@ -543,6 +568,22 @@ Result: pass 2026-12-27
 
 Result: pass 2026-12-27
 
+### TST-BO — 做 spec 的事从 spec-write 开始
+
+**目标：** `skills/spec-write/SKILL.md` 写着起点和调用审查（PRD-J，[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。有第 0 步：最多三行，说现在在哪一步、这次做什么、做完以后是什么，说完不等回话；五种情况各怎么走都写了。第 14 步先问，用户同意就用 Skill 工具（agent 用来加载另一个 skill 的工具）调用 spec-review；用户在别的时候要求审查，直接调用。第 1 到 16 步的编号没有变。description 写着做 spec 的事从这里开始，不超过 1024 个字符。spec-review 的 description 没有变成「不是入口」，它还能单独叫。spec-write 的 design 有 DSGN-G 和「起点：第 0 步」一图，pipeline design 不再写由 wayfinder 询问。**通过条件：** 七个测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 TST-AG 看，还没跑，是 Unverified。
+
+**判定：** Python（`skills/spec-organize/tests/test_tst_bo_spec_write_entry.py`，不调用模型）。
+
+Result: pass 2026-12-27
+
+### TST-BP — 重复跑怎么算
+
+**目标：** 跑用例的脚本（下面叫执行器）照 [REF-AZT](#ref-azt) 算通过（PRD-I，[ARD-EJ](../decision-history/spec-driven-development-decision-history.md#ard-ej)）。算的是同一个函数：3 次里 2 次通过算通过，1 次不算；7 个用例过 6 个整套通过，过 5 个不通过；少于 7 个时差一个就不通过；一个用例也没有时不通过。语义案例的执行器默认每个案例跑 3 次，出错的一次算没找到，每次运行、每个案例各打印一行，最后一行是整套；只跑一个案例、改次数照常能用。TST-F 的执行器每种输入从头写 3 次、判 3 次，出错的一次算没通过，四种里有一种没通过整套就不通过。可读性运行算一篇文档，用的也是这个函数。**通过条件：** 这些测试都通过。它们用固定的回答，只查算法和接线；真实模型下能过多少，看 TST-F、TST-H、TST-I 自己的结果。
+
+**判定：** Python，不调用模型：`python3 -m pytest tests/test_repeat_rule.py tests/test_semantic_cases.py tests/test_run_judged_cases.py`。
+
+Result: pass 2026-12-27
+
 ### TST-AQ — 决定之间的依赖
 
 **目标：** 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，PRD-AB）。
@@ -559,7 +600,7 @@ Result: pass 2026-12-27
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
 5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
-7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN 不调用模型，随时可以跑。
+7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP 不调用模型，随时可以跑。
 8. TST-Q：mock 执行。
 9. TST-L，然后 TST-K（报告要带上复核结果）。
 10. TST-J（可选）。
@@ -578,7 +619,7 @@ Result: pass 2026-12-27
 | 外部 gold | TST-T：有问题的快照上，应该找出的都找出；修好的快照上，除了允许的以外 0 个问题；源仓库不在本机就跳过 |
 | gold v1 定稿 | TST-C 每次运行都写出五篇；TST-D：范例的分数 1 满分；标注经人工认可 |
 | spec-write 可以发布 | TST-E 分数 1 满分、分数 2 不退步；TST-F 四种输入全部通过；TST-L 5 次里至少 4 次通过；TST-K 报告结构齐全 |
-| spec-review 可以发布 | TST-G 没有差异；TST-H 找出 100%、误报 0；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过 |
+| spec-review 可以发布 | TST-G 没有差异；TST-H：机械案例全部找出，语义案例整套通过（[REF-AZT](#ref-azt)），误报 0；TST-I 不低于上一次（能跑以后）；TST-L 5 次里至少 4 次通过 |
 | wayfinder 可以发布 | TST-AA 通过 |
 | gold 升版 | TST-M 追加标注后，重跑 TST-E 和 TST-H，作为新版本的对照运行 |
 
@@ -594,8 +635,8 @@ Result: pass 2026-12-27
 | PRD-F | TST-B（decision_log）；TST-F |
 | PRD-G | Unverified（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)） |
 | PRD-H | Unverified（「优先用已有的热门 skill」没法自动判定） |
-| PRD-I | Unverified（本表里的 Unverified 标注本身就是这条的落实） |
-| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 `Tracker:` 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则）；TST-AH（feature 检查和交接走一遍）；TST-AI（新会话只凭开场内容答题） |
+| PRD-I | Unverified（本表里的 Unverified 标注本身就是这条的落实）；TST-BP（由模型写、由模型判的用例怎样重复跑、怎样算通过） |
+| PRD-J | TST-AA（只查 wayfinder 写没写规则；执行效果 Unverified，PRD-I）；TST-AE（钩子拦下缺 `Tracker:` 一行、缺审查记录的提交）；TST-AF（skill 写明 tracker 和交接规则）；TST-AH（feature 检查和交接走一遍）；TST-AI（新会话只凭开场内容答题）；TST-BO（spec-write 写明起点和调用审查；新用户实际怎么走 Unverified，PRD-I） |
 | PRD-K | TST-S |
 | PRD-L | TST-P |
 | PRD-M | TST-V |
@@ -745,3 +786,7 @@ document-standard 的 reader PRD：
 | 0.12.0 | 2026-12-27 | 新增 TST-BM（ARD-EG）；Traceability 加 PRD-AH |
 | 0.13.0 | 2026-12-27 | 新增 TST-BN（ARD-EH）；Traceability 加 PRD-AI |
 | 0.14.0 | 2026-12-27 | TST-AE：本地 tracker 的新旧两个文件夹名都认；TST-AF：skill 不写某个人的 tracker 仓库 |
+| 0.15.0 | 2026-12-27 | 新增 TST-BO（ARD-EI），跑过一次；Traceability 的 PRD-J 加 TST-BO；TST-E 改回未跑，因为它查的流程多了第 0 步。新写的用例超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.16.0 | 2026-12-27 | Scoring 新增「模型写的、模型判的用例要重复跑」（[REF-AZT](#ref-azt)）和不按它的四处（ARD-EJ，用户 2026-12-27；细则是 agent 定的）；TST-F、TST-H、TST-I、TST-V、TST-BJ、TST-BK 和门槛表改为引用它；新增 TST-BP，跑过，通过；TST-I、TST-BJ、TST-BK 的判法变了，改回未跑；Traceability 的 PRD-I 加 TST-BP。新写的一段和用例超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.16.1 | 2026-12-27 | TST-D 改回未跑：范例按 ARD-EF 把写了两遍的规则改成引用，并改了三处真问题（用户 2026-12-27 说「可以」，怎么改是 agent 定的），等用户认可；TST-H 记下 2026-12-27 三轮报的是什么、哪些改了、哪些是允许的重复没有改。TST-D 的说明加的两句超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.16.2 | 2026-12-27 | 写入 2026-12-27 重跑的结果：TST-E、TST-F、TST-I、TST-BJ、TST-BK 通过，TST-H 仍不通过；TST-H 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |

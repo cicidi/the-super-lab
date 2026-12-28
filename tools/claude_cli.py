@@ -19,6 +19,21 @@ import subprocess
 import tempfile
 
 MODEL = "claude-haiku-5-5"
+CASE_RUNS = 3  # a test case that a model writes or judges runs this many times (SDD ARD-EJ)
+SUITE_PERCENT = 85  # at least this share of the cases of a suite must pass
+
+
+def case_passes(passes: list[bool]) -> bool:
+    """2 of 3 runs; with another number of runs, two thirds of them, rounded up. No run: no pass."""
+    return bool(passes) and 3 * sum(passes) >= 2 * len(passes)
+
+
+def repeat_verdict(runs: dict[str, list[bool]]) -> tuple[dict[str, bool], bool]:
+    """(the verdict of each case, the verdict of the suite) from the result of every run of every case.
+    The suite passes when at least 85 percent of its cases pass, which below 7 cases is all of them
+    (5 of 6 is 83 percent). A run that ended in an error is a False here. An empty suite does not pass."""
+    cases = {name: case_passes(passes) for name, passes in runs.items()}
+    return cases, bool(cases) and 100 * sum(cases.values()) >= SUITE_PERCENT * len(cases)
 
 
 def available() -> bool:

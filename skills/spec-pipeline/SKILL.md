@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.67"
+  spec_bundle_version: "1.0.71"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "ac23a867"
+  spec_git_sha: "6f04d965"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
+> **SDD spec bundle** `1.0.71` · built 2026-12-27 · git `6f04d965`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-pipeline
@@ -65,11 +65,15 @@ Illustrations, not gold. `blocking: true` stops Downstream. `blocking: false` do
 
 - **Interview** the user; optional pluggable map skill (e.g. wayfinder) — **not required**.
 - AI judges splits/decisions/scratch; **confirm** before creating paths.
+- Split rule (provisional, PIPE-D step 6): offer a few ways to split. What one person can work out in 20 hours or less is one feature spec; what you estimate above 20 hours is split. A part that can have its own PRD and be delivered on its own becomes a peer feature under `docs/features/`; any other part becomes a sub-feature under the parent's `features/`.
 - Summarize in recap; do not silently create `docs/features/` trees.
 
 ### Step 3: Converge
 
-- Loop **PRD ↔ design ↔ decision-history** until **PIPE-E** convergence in pipeline design.
+- Loop **PRD ↔ design ↔ decision-history** until all three conditions hold (**PIPE-E**):
+  - No open question is marked blocking (PIPE-E-A). Every open question stands in the feature's Open Questions table with `yes` or `no` in the `Blocking` column. For a parent feature, read the table of every sub-feature below it too; for a sub-feature, read only its own and those below it.
+  - The PRD's `Resources Needed` states its five items: `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`, Required sections. Design and decision-history both exist (PIPE-E-B).
+  - The design lists the decisions it depends on and what is still undecided, and states the interfaces and boundaries the implementation needs. Task detail waits for Downstream (PIPE-E-C).
 - Call **spec-write** for edits; **spec-organize** after create/move/rename.
 
 ### Step 4: Downstream
@@ -82,7 +86,7 @@ Ask: run **spec-review** on changed spec? Record if user declines.
 
 ### Recap (on request)
 
-List what the recap payload names, the recommended next skill included: see [INTEGRATIONS.md](INTEGRATIONS.md#recap-payload-pipe-a-e). Use **`RECAP-TEMPLATE.md`** format. Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
+List what the recap payload names, the recommended next skill included: see [INTEGRATIONS.md](INTEGRATIONS.md#recap-payload-pipe-a-e). Use the format of [RECAP-TEMPLATE.md](RECAP-TEMPLATE.md). Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` or **spec-organize** Lint before review: required after a document was created, moved or merged (PIPE-G), optional otherwise; registry vs checker coverage: `python3 tools/must_registry_coverage.py`. Tool index: `tools/README-SDD.md`.
 
 ### Step 6: Human-readable HTML reader (optional)
 

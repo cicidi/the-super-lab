@@ -37,12 +37,12 @@ metadata:
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/wayfinder/SKILL.md
   imported: "2026-08-02"
-  spec_bundle_version: "1.0.67"
+  spec_bundle_version: "1.0.71"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "ac23a867"
+  spec_git_sha: "6f04d965"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
+> **SDD spec bundle** `1.0.71` · built 2026-12-27 · git `6f04d965`
 <!-- SPEC-BUNDLE-END -->
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision briefs** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
@@ -168,10 +168,9 @@ Record the choices in the project's `CLAUDE.local.md` as one line,
 
 In the-super-lab's spec-driven development (SDD), wayfinder owns the progress
 rules of the pipeline design (PIPE-A-D, PIPE-A-E, PIPE-A-F, PIPE-H, PIPE-E-A).
-An SDD repo is one with `docs/features/spec-driven-development/`. Where
-progress and handoff live is set by ARD-CT; the full rules are in the pipeline
-design part `pipeline-design-tracker.md`, in `docs/features/spec-driven-development/features/pipeline/design/`
-of the the-super-lab repository. This skill ships in a plugin of its own, so the file is named by where it is in that repository, not by a path from this skill.
+An SDD repo is one with `docs/features/spec-driven-development/`. Progress
+and handoff live in the tracker (ARD-CT). Every rule wayfinder needs for them
+is written out in this section.
 
 **Feature, branch, session.** A feature has many branches and worktrees over
 time; a branch has many sessions. Progress and handoff belong to the
@@ -230,6 +229,8 @@ the feature ends, because its tickets and handoffs hang on it.
   blocks); take the lowest number first. Commands: [Frontier commands](#frontier-commands).
 - **Resolve:** comment the answer, close the issue, and add the one-line
   gist under the map body's `## Decisions so far` heading, not at the end of the body.
+  Read the body again right before you change it and change only that line. When
+  the body and the comments disagree, the comments win.
 - **Out of scope:** comment `out-of-scope: <why>` and close the issue as not
   planned. It does **not** count as resolved for blocking: every brief it
   blocks must be re-scoped (drop the blocker) or ruled out of scope too.
@@ -278,6 +279,18 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   read the feature's main issue (the map, or with no map the parent ticket), its latest handoff comment and the committed docs, then
   report: what was done, where things stand, what remains, and the suggested
   next step. The recap is not committed.
+- **Next skill (PIPE-A-F).** Name the suggested next step in the recap from this table:
+
+  | Phase | Situation | Skill or tool | Needed |
+  |---|---|---|---|
+  | Create | more background | `research` | optional |
+  | Map | find unknowns, help with the split | an interview helper, for example the interview method of `research` | optional |
+  | Map, after the human confirms name and split | make the feature directory | walter-worker's `feature create` | must |
+  | Converge | write or change a document | spec-write | must when something changes |
+  | Converge | check paths and format | `run_spec_checks.py` or the Lint mode of spec-organize | must after a document was created, moved or merged |
+  | Downstream | write test-plan and impl-plan | spec-write, then the same check | must |
+  | Any | before a commit | spec-review | ask; the answer goes into the commit message (PIPE-A-D) |
+
 - **Blocking questions stop Downstream (PIPE-E-A).** The authoritative list of
   blocking questions is the feature design's Open Questions tracker: `QUES-*`
   rows with a blocking yes/no column, one tracker per feature. For a feature with sub-features,
@@ -288,8 +301,13 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   own blocked-by between briefs, which only orders briefs.
 - **What `phase` means (pipeline design PIPE-B to PIPE-F).** Create: fix a
   working name and collect background. Map: find what is known and unknown and
-  decide whether to split; the feature directory is made when the human confirms
-  the split and the name, the same confirmation that changes the map's label.
+  decide whether to split. Split rule (provisional, ARD-Y): offer a few ways to split;
+  what one person can work out in 20 hours or less is one feature spec, and what you
+  estimate above 20 hours is split. A part that can have its own PRD and be delivered
+  on its own becomes a peer feature under `docs/features/`; any other part becomes a
+  sub-feature under the parent's `features/`. The feature directory is made with
+  walter-worker's `feature create` command when the human confirms the split and the
+  name, the same confirmation that changes the map's label.
   Not confirmed → stay in Map: change the split or the name as the human says,
   ask again, and make no directory.
   Converge: the PRD, design and decision-history (a research feature: proposal,
@@ -318,7 +336,9 @@ add a `## Answer` section and set `Status: resolved`. Out of scope: set
   `Spec-Review:` line; it still needs the `Tracker:` line (ARD-DE). Every spec
   commit carries a `Tracker:`
   line naming the map issue or ticket, e.g. `Tracker: <owner>/<tracker repo>#12`
-  (ARD-CT). In a repo with the SDD git hooks, a commit that changes spec docs is
+  (ARD-CT). With the local tracker write `Tracker: local:<path>`; the path names a file that
+  exists in the repository folder (a git-ignored one is fine) or in the local tracker, `~/.ww/tracker/`
+  (`~/.coworker/tracker/` before the renaming). In a repo with the SDD git hooks, a commit that changes spec docs is
   stopped when it lacks a line it needs (ARD-CQ, ARD-CT). Add the missing line and
   commit again; a missing `Spec-Review:` line means asking the user first. Bypass
   with `git commit --no-verify` only when the user says so.

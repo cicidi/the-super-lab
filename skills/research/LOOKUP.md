@@ -5,11 +5,11 @@ X", "how does Y work", "find out about Z".
 
 ## First: exploratory or targeted
 
-Read `SOURCES.md` now. Its first section tells you how to decide whether this
+Read [SOURCES.md](SOURCES.md) now. Its first section tells you how to decide whether this
 lookup is exploratory or targeted, and the rest tells you how to use each
 source. Make that decision before you gather anything else.
 
-Then follow the three fact-gathering rules in `SKILL.md`.
+Then follow the three fact-gathering rules in [SKILL.md](SKILL.md#rules-for-gathering-facts-all-methods).
 
 ## With a human present
 
@@ -20,7 +20,7 @@ Then follow the three fact-gathering rules in `SKILL.md`.
    [Unattended](#unattended) below; they hold for the reply as they do for the
    file.
 4. Write a file instead of a long reply when the user asks for one, or when the
-   answer is long. Use the format and the path rules of the unattended section
+   answer is long. Use the format and the path rules of [Unattended](#unattended)
    below.
 
 ## Unattended

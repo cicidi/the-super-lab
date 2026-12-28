@@ -132,7 +132,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-T 自己造自己 | DSGN-C | 做到：创建、修改、导入的流程就是 `skill-builder` |
 | PRD-U 收进常用的本地 skill | 没有设计 | 靠人：用户点名以后由 agent 收进来，没有专门的步骤（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） |
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
-| PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W、DSGN-AA | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹；`CONVENTIONS.md` 在 git 里由 TST-AE 查（ARD-R） |
+| PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W、DSGN-AA | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹；`CONVENTIONS.md` 在 git 里由 TST-AE 查（ARD-R）；skill 不靠 spec 也完整由 TST-AF 查（ARD-S） |
 | PRD-X 每个分支都写明怎么走 | DSGN-BA | 做到（2026-12-26 查过）：图里没有「没有写」的标记 |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
@@ -260,3 +260,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.4.0 | 2026-12-27 | PRD-U 一行和 QUES-E：用户确认由用户点名才收（ARD-P） |
 | 0.5.0 | 2026-12-27 | 订正 正文、DSGN-AX、每条需求落在哪里、Out of Scope：说法和出处、现在的实现对齐 |
 | 0.6.0 | 2026-12-27 | PRD-W 一行：`CONVENTIONS.md` 随包部署，加 DSGN-AA 和 TST-AE（ARD-R） |
+| 0.7.0 | 2026-12-27 | PRD-W 一行：skill 不靠 spec 也完整，加 TST-AF（ARD-S） |

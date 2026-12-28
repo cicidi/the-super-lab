@@ -141,6 +141,13 @@
 <td>全部通过</td>
 <td>通过 2026-12-27，3 个</td>
 </tr>
+<tr>
+<td id="TST-AF"><a id="tst-af"></a><a class="id-ref" href="#TST-AF">TST-AF</a></td>
+<td>skill 不靠 spec 也完整：skill 的文件里，本仓库 spec 文档或 spec 文件夹的路径只出现在给改 skill 的人看的那一行，和等用户定的五句里；清查找到的缺口都已写进 skill；指向 spec 要规则的旧句子都不在了</td>
+<td><code>python3 -m pytest -q tests/test_skill_self_contained.py</code></td>
+<td>全部通过</td>
+<td>通过 2026-12-27，16 个</td>
+</tr>
 </tbody></table></div>
 <p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
@@ -298,6 +305,21 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 </tr>
 </tbody></table></div>
 <p>这一次由 agent 用 <code>claude -p</code> 在一次性的仓库里跑，也由 agent 看结果。措辞检查只删了一句铺垫「值得注意的是」。</p>
+<p>做 spec 的事从 spec-write 开始（spec-write 的 <a class="id-ref" href="../features/spec-write/prd/spec-write-prd.html#PRD-H">PRD-H</a>），也由人看，或者让模型来判：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>场景</th>
+<th>预期</th>
+<th>结果</th>
+</tr></thead><tbody>
+<tr>
+<td id="TST-AG"><a id="tst-ag"></a><a class="id-ref" href="#TST-AG">TST-AG</a></td>
+<td>在一个没有 feature 的一次性仓库里，新用户只说「我想给 X 写 spec」</td>
+<td>加载的是 spec-write；回答开头最多三行，说了现在在哪一步、这次做什么、做完以后是什么；没有让用户自己去找别的 skill，也没有停下来等回话；提交前问要不要审查，答要以后它自己调用 spec-review，提交说明里有报告的路径</td>
+<td>通过 2026-12-27</td>
+</tr>
+</tbody></table></div>
+<p><a class="id-ref" href="#TST-AG">TST-AG</a> 的记录：2026-12-27 用 <code>claude-sonnet-5-5</code> 跑，spec-write 和 wayfinder 都装着。前三遍的测试环境不许提交，只看到提交之前，都符合；放开以后又跑三遍，三遍都走到提交。三行之后它会问 feature 的名字和范围，因为建目录要先得到确认，这不算停下来等回话。</p>
 <p>逻辑原型选网页还是终端（prototype 的 <a class="id-ref" href="../features/prototype/design/prototype-design.html#DSGN-B">DSGN-B</a>），也由人看：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -317,7 +339,7 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <ol>
 <li>先跑 <a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-G">TST-G</a> 和 <a class="id-ref" href="#TST-Y">TST-Y</a>，它们在本仓库里，几秒钟就能跑完。</li>
 <li>安装方式变了，或者移除、改名过 skill 时，更新安装前跑 <a class="id-ref" href="#TST-H">TST-H</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>，更新后跑 <a class="id-ref" href="#TST-I">TST-I</a> 和 <a class="id-ref" href="#TST-S">TST-S</a>。</li>
-<li>动过 <code>skill-builder</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。动过 prototype 时，跑 <a class="id-ref" href="#TST-AD">TST-AD</a>。</li>
+<li>动过 <code>skill-builder</code>、<code>bug</code> 或 <code>auto-tdd</code> 时，跑对应的场景 <a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-O">TST-O</a>。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 <a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a> 里对应的一个。改过导入的步骤时，跑 <a class="id-ref" href="#TST-Z">TST-Z</a>。动过 spec-write 的措辞检查时，跑 <a class="id-ref" href="#TST-AC">TST-AC</a>。动过 spec-write 的第 0 步或第 14 步时，跑 <a class="id-ref" href="#TST-AG">TST-AG</a>。动过 prototype 时，跑 <a class="id-ref" href="#TST-AD">TST-AD</a>。</li>
 <li>合并之前看 <a class="id-ref" href="#TST-P">TST-P</a>；新增 skill 时看 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 </ol>
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
@@ -386,7 +408,7 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a></td>
-<td><a class="id-ref" href="#TST-F">TST-F</a>；链上的交接：<a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a>；spec-write 的措辞检查：<a class="id-ref" href="#TST-AC">TST-AC</a>；prototype：<a class="id-ref" href="#TST-AD">TST-AD</a></td>
+<td><a class="id-ref" href="#TST-F">TST-F</a>；链上的交接：<a class="id-ref" href="#TST-T">TST-T</a> 到 <a class="id-ref" href="#TST-X">TST-X</a>；spec-write 的措辞检查：<a class="id-ref" href="#TST-AC">TST-AC</a>；spec-write 的起点：<a class="id-ref" href="#TST-AG">TST-AG</a>；prototype：<a class="id-ref" href="#TST-AD">TST-AD</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-O">PRD-O</a></td>
@@ -422,7 +444,7 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a></td>
-<td><a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>；装好的副本：<a class="id-ref" href="#TST-I">TST-I</a></td>
+<td><a class="id-ref" href="#TST-A">TST-A</a>、<a class="id-ref" href="#TST-B">TST-B</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>、<a class="id-ref" href="#TST-AF">TST-AF</a>；装好的副本：<a class="id-ref" href="#TST-I">TST-I</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-X">PRD-X</a></td>
@@ -546,6 +568,21 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <td>0.6.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#TST-AE">TST-AE</a>：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 在 git 里、有 Citing 一节、路径找得到；脚本四也比 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>，<a class="id-ref" href="#TST-I">TST-I</a> 改回未跑；追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 一行；重跑 <a class="id-ref" href="#TST-B">TST-B</a>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#TST-AF">TST-AF</a>：skill 不靠 spec 也完整，跑过一次；追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a> 一行（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-S">ARD-S</a>）。新写的一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>加 <a class="id-ref" href="#TST-AG">TST-AG</a>：新用户从 spec-write 开始，还没跑；追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a> 一行（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）。新写的一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.8.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-AG">TST-AG</a> 跑过，通过，加一段记录</td>
 </tr>
 </tbody></table></div>
       </div>

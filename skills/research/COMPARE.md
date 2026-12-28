@@ -16,8 +16,8 @@ This method has a light part and a heavy part.
   in this request ("write a design doc for X") or after reading the
   recommendation.
 
-Before gathering facts in Phase B1, read `SOURCES.md` and follow the three
-fact-gathering rules in `SKILL.md`.
+Before gathering facts in Phase B1, read [SOURCES.md](SOURCES.md) and follow the three
+fact-gathering rules in [SKILL.md](SKILL.md#rules-for-gathering-facts-all-methods).
 
 ## The light part
 

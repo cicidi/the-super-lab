@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.67"
+version: "1.0.71"
 last_verified: 2026-12-27
 ---
 
@@ -130,7 +130,7 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-I**：每项改动都要能验证。实在验证不了的，在 spec 里标为 `Unverified` 并写明原因；标了的项不作为 test-plan 的通过条件。
 
-**PRD-J**：写或改 feature spec 时，由 spec-write 按标准判断要新建哪篇、或要改哪几篇；提交前，由 wayfinder 询问是否先跑 spec-review（PIPE-A-D）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。新会话一开始就拿到交接和固定信息，不用问用户背景（ARD-DD）。细则见 pipeline design 的 [PIPE-H](../features/pipeline/design/pipeline-design.md#pipe-h--进度记录)（ARD-CT、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+**PRD-J**：写或改 feature spec 时，从 spec-write 开始：它先告诉用户现在在哪一步，再按标准判断要新建哪篇、或要改哪几篇；提交前，由它询问是否先跑 spec-review，用户同意就由它调用（PIPE-A-D、[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。写作进度和交接记在私有 tracker 的 issue 里。没有 feature 的检出不能改文件（ARD-DB）；会话关闭时由 hook 补写交接（ARD-DC）。新会话一开始就拿到交接和固定信息，不用问用户背景（ARD-DD）。细则见 pipeline design 的 [PIPE-H](../features/pipeline/design/pipeline-design.md#pipe-h--进度记录)（ARD-CT、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 
 **PRD-K**：适用范围不限于软件，任何有门槛的难题都用同一套 spec。四个例子：盖 shed（合规、成本、施工）、北京旅游（行程、住宿、风险、预算）、看懂一道著名数学题（零基础一步步学）、分析一只股票（基本面、财报、新闻，每个结论有依据）。这四个例子不在本仓库建 gold（[ARD-CJ](../decision-history/spec-driven-development-decision-history.md#ard-cj)）。
 
@@ -248,3 +248,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.7.2 | 2026-12-27 | PRD-AG 里的编号带上链接或锚点 |
 | 0.8.0 | 2026-12-27 | 新增 PRD-AH：design 的代码细节写到不读代码也能看懂设计为止；PRD-R：design 里写了的名字改了，design 跟着改（ARD-EG） |
 | 0.9.0 | 2026-12-27 | 新增 PRD-AI：做完的事留在正文，带状态标记（ARD-EH） |
+| 0.10.0 | 2026-12-27 | PRD-J：做 spec 的事从 spec-write 开始，它先说明现在在哪一步；提交前由它询问，用户同意就由它调用 spec-review（ARD-EI） |
