@@ -115,7 +115,7 @@
 <p>有三处对不上：<code>eval.yaml</code> 的大多数键没有工具读；生成的 spec 和报告写到的位置、运行的名字，和 SDD 的 test-plan 写的不一样；SDD 的 test-plan 里有几部分评测没有工具。 按 <a class="id-ref" href="../design/spec-checks-design.html#QUES-F">QUES-F</a>、<a class="id-ref" href="../design/spec-checks-design.html#QUES-G">QUES-G</a>、<a class="id-ref" href="../design/spec-checks-design.html#QUES-I">QUES-I</a> 的回答，工具不变：改 <code>eval.yaml</code> 里关于 <code>SDD_EVAL_REPO</code> 的注释，再改 SDD 的 test-plan 和手册。这些文件归 SDD，走那边的流程。</p>
 <p class="impl-verify"><strong>Verify:</strong> <code>eval.yaml</code> 不再说 <code>SDD_EVAL_REPO</code> 能覆盖 <code>target.repo</code>；SDD 的 test-plan 写的输出位置，和工具实际写的位置一致，没有工具的几部分写明由人做。</p>
 <a id="impl-q--bad-a-由脚本判"></a><h3 id="IMPL-Q"><a id="impl-q"></a><a class="id-ref" href="#IMPL-Q">IMPL-Q</a> — BAD-A 由脚本判</h3>
-<p><strong>Status:</strong> in progress</p>
+<p><strong>Status:</strong> done 2026-12-27 (bc661a43)</p>
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-E">IMPL-E</a></p>
 <p><strong>Blocks:</strong> none</p>
 <p>按 <a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-G">ARD-G</a> 改 <code>annotations.yaml</code>、判分脚本和打分脚本。</p>

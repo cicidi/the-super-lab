@@ -231,7 +231,7 @@ SDD 的 IMPL-E 又加了两个工具：`run_judged_cases.py` 和 `compare_review
 
 ## IMPL-Q — BAD-A 由脚本判
 
-**Status:** in progress
+**Status:** done 2026-12-27 (bc661a43)
 
 **Depends on:** IMPL-E
 
