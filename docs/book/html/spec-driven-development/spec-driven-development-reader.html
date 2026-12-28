@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 926b54ef -->
+<!-- SDD reader · source .md · git 6497bc4e -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -819,7 +819,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <tr>
 <td>skill 正文和 spec 不一致</td>
 <td>AI 按 skill 做，结果违反 spec</td>
-<td>先改 spec，再改 skill，见 skill 契约的 <a href="design/spec-driven-development-design-skill-contracts.html#ref-apg">REF-APG</a></td>
+<td>先改 spec，再改 skill，见 skill 契约（规定每个 skill 做什么、不做什么的分篇）的 <a href="design/spec-driven-development-design-skill-contracts.html#ref-apg">REF-APG</a></td>
 </tr>
 <tr>
 <td>靠改 gold 来提高分数</td>
@@ -864,7 +864,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>QUES-D</td>
-<td>用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估</td>
+<td>用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节（讲 AI 怎样反复运行、自己改进的一节），写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估</td>
 <td>已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提</td>
 <td>人决定</td>
 <td>no</td>
@@ -1821,6 +1821,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.9.3</td>
 <td>2026-12-28</td>
 <td>DSGN-E：研究类 feature 的齐备要求链到 <code>SPEC-STANDARD.md</code>（IMPL-BP）</td>
+</tr>
+<tr>
+<td>0.9.4</td>
+<td>2026-12-28</td>
+<td>解释 TST-V 报出来的词，意思没有变</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -3091,7 +3096,7 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-J、IMPL-K、IMPL-L、IMPL-E、IMPL-AA、IMPL-AB。</p>
 <p><strong>Verify:</strong> 有检查模块时 TST-B 能跑；gold 的输入文件都在。</p>
 <a id="impl-e--自己跑一遍评测"></a><h3 id="IMPL-E">IMPL-E — 自己跑一遍评测</h3>
-<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；TST-F 通过（2026-12-27）；TST-V 还差 1 篇（15 篇过了 14 篇）</p>
+<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；TST-F 通过（2026-12-27）；TST-V 还没过（2026-12-28 30 篇过了 27 篇）</p>
 <p><strong>目标：</strong> 跑基线评测：<code>grill.skills: []</code>，输入是 iPhone 案例的需求和背景资料（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>步骤：</strong> 用 spec-write 写出一套 feature spec；跑 TST-E、TST-F，再对写出的文档跑 TST-V，然后 TST-L、TST-K；失败时先改 spec。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-D、IMPL-J、IMPL-P、IMPL-AA；报告部分还依赖 IMPL-L 和 IMPL-X，可读性部分还依赖 IMPL-Q。<strong>挡住：</strong> IMPL-I。</p>
@@ -3116,7 +3121,7 @@ flowchart TD
 <p><strong>Status:</strong> in progress: 代码已完成（PR #57），机械 MUST 都能找出；TST-H 还没通过，干净的范例上有没有误报还不稳定</p>
 <p><strong>目标：</strong> spec-review 能找出机械 MUST 的违反，并给出修改建议（<a href="decision-history/spec-driven-development-decision-history.html#ard-p">ARD-P</a>）。</p>
 <p><strong>依赖：</strong> IMPL-B、IMPL-K、IMPL-E；语义案例部分还依赖 IMPL-Y。<strong>挡住：</strong> 无。</p>
-<p>IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，不用等它。</p>
+<p>IMPL-E 只剩 TST-V 没过；本任务要用的评测结果已经有了，不用等它。</p>
 <p><strong>Verify:</strong> TST-H 的机械案例全部检出；语义案例由 IMPL-Y 的执行器判断，整套按 test-plan 的 <a href="test-plan/spec-driven-development-test-plan.html#ref-azt">REF-AZT</a> 算通过。</p>
 <a id="impl-j--评测配置和配置测试"></a><h3 id="IMPL-J">IMPL-J — 评测配置和配置测试</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
@@ -3915,6 +3920,11 @@ flowchart TD
 <td>2026-12-28</td>
 <td>IMPL-BP 完成；执行顺序去掉它</td>
 </tr>
+<tr>
+<td>0.15.4</td>
+<td>2026-12-28</td>
+<td>IMPL-E：TST-V 的新结果</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -4182,7 +4192,39 @@ flowchart TD
 <p><strong>通过条件：</strong> 剩下的题答对至少 80%，并且没解释的词是 0 个。一篇跑几次、几次通过才算这篇通过，按 <a href="#ref-azt">REF-AZT</a>；那里整套 85% 的一句不用在这里，每篇都要通过。可读性判断的波动比 MUST 判断大，所以这里不要求 3 次都通过。</p>
 <p><strong>判定：</strong> 判分模型 <code>claude-haiku-5-5</code>。实现见 impl-plan 的 <a href="impl-plan/spec-driven-development-impl-plan.html#impl-q--可读性测试">IMPL-Q</a>。</p>
 <p>对照文字 <code>fixtures/judged/readability-control.md</code> 里故意留了两个没解释的词。脚本必须把这两个都报出来，别的一个也不报，免得它放过所有的词。</p>
-<p>Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过</p>
+<p>Result: fail 2026-12-28: spec-write 写的 30 篇里有 3 篇没通过</p>
+<p><strong>2026-12-28：</strong> 评测的提示换过（带上了 <code>spec.py new</code> 的模板），所以同一天比了四组，每篇跑 3 次：</p>
+<table><thead><tr>
+<th>用哪个 spec-write</th>
+<th>评测提示</th>
+<th>通过</th>
+</tr></thead><tbody>
+<tr>
+<td>缩短之前</td>
+<td>旧</td>
+<td>15 篇里 14 篇</td>
+</tr>
+<tr>
+<td>缩短之前</td>
+<td>新</td>
+<td>30 篇里 22 篇</td>
+</tr>
+<tr>
+<td>缩短之后</td>
+<td>新</td>
+<td>30 篇里 22 篇</td>
+</tr>
+<tr>
+<td>缩短之后，再补回「哪些词要解释」的说明</td>
+<td>新</td>
+<td>30 篇里 27 篇</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>怎么看：</strong> 缩短没有让结果变差；变差和换提示同时发生，为什么会这样还不知道。</li>
+<li><strong>没过的三篇：</strong> 两篇有词没解释，例如「官翻」（官方翻新机）；一篇 decision-history 只出得了一道题，三次里答错两次。</li>
+</ul>
+<p><strong>2026-12-26 的结果：</strong> 15 篇里有 1 篇没通过。</p>
 <ul>
 <li><strong>对照文字：</strong> 三次都只报出那两个故意留的词。</li>
 <li><strong>没过的一篇：</strong> 是一篇 test-plan，「Requirement anchors」（design 里列出对应需求的那一节）没有解释，三次都报。</li>
@@ -5174,6 +5216,11 @@ flowchart TD
 <td>0.20.2</td>
 <td>2026-12-28</td>
 <td>TST-A：<code>registry_provenance</code> 只放过 Sub-problem ownership 一节；TST-AB 链到 <code>SPEC-STANDARD.md</code> 的 Research topics（IMPL-BP）</td>
+</tr>
+<tr>
+<td>0.21.0</td>
+<td>2026-12-28</td>
+<td>TST-V：2026-12-28 的结果和四组对照（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED)</td>
 </tr>
 </tbody></table>
 </div>
@@ -8830,7 +8877,7 @@ flowchart TD
 </tr>
 <tr>
 <td><code>new &lt;feature&gt; sort-table</code></td>
-<td>建 spec-ingest 的分拣表</td>
+<td>建 spec-ingest 的分拣表（把材料拆成一条一条，每条标好该写进哪种文档的哪个 feature）</td>
 </tr>
 <tr>
 <td><code>new &lt;feature&gt; review --topic &lt;名字&gt; [--full]</code></td>
@@ -9483,7 +9530,12 @@ flowchart TD
 <tr>
 <td>0.17.0</td>
 <td>2026-12-28</td>
-<td><code>SPEC-STANDARD.md</code> 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 <code>VER-*</code> 时 Verification Log 写一句说明；<code>MON-*</code> 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户</td>
+<td><code>SPEC-STANDARD.md</code> 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 <code>VER-*</code> 时，Verification Log（verification 文档里放验证结果的一节）写一句说明；<code>MON-*</code> 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户</td>
+</tr>
+<tr>
+<td>0.17.1</td>
+<td>2026-12-28</td>
+<td>解释 TST-V 报出来的词，意思没有变</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/SPEC-STANDARD.md</code></p>

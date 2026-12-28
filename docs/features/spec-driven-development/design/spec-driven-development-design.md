@@ -179,7 +179,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 风险 | 后果 | 应对 |
 |---|---|---|
 | 规则越加越多 | 作者把句子压成关键词，文档变得像给机器读的 | 规则分 MUST 和 NICE，只有 MUST 算失败（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）；可读性作为通过条件（[ARD-BO](../decision-history/spec-driven-development-decision-history.md#ard-bo)） |
-| skill 正文和 spec 不一致 | AI 按 skill 做，结果违反 spec | 先改 spec，再改 skill，见 skill 契约的 [REF-APG](spec-driven-development-design-skill-contracts.md#ref-apg) |
+| skill 正文和 spec 不一致 | AI 按 skill 做，结果违反 spec | 先改 spec，再改 skill，见 skill 契约（规定每个 skill 做什么、不做什么的分篇）的 [REF-APG](spec-driven-development-design-skill-contracts.md#ref-apg) |
 | 靠改 gold 来提高分数 | 分数变高，质量没变 | 打分用固定的 iPhone 案例，gold 有版本号，只在同一版本内比较（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)、[ARD-S](../decision-history/spec-driven-development-decision-history.md#ard-s)） |
 | 检查脚本没跟上规则 | 机械检查报 0 个问题，但文档其实不合规 | 规则改动后，同一批更新检查脚本和 MUST 清单（TST-M）；没接进 MUST 清单的检查脚本，`must_registry_coverage.py` 会报出来 |
 
@@ -192,7 +192,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | QUES-A | 交付的 skill 要读的标准文件和检查脚本，放在 spec-organize 和 spec-html-standard 目录，这两个目录不算交付物。只把三个交付的 skill 装进别的项目时，怎么把这些文件一起带过去？（[ARD-C](../decision-history/spec-driven-development-decision-history.md#ard-c) 要求 skill 能独立带走） | 已定（agent 按用户 2026-12-25「别再问我了」定）：整个仓库作为一个 plugin 安装（skill-factory 的 ARD-I），标准文件和检查脚本跟着一起装，不支持单独复制某个 skill 目录。装好的脚本能检查别的仓库、给它建站（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)） | 人决定 | no |
 | QUES-B | 产品级成功指标怎么量、基线是多少（PRD-G） | 延后（[ARD-N](../decision-history/spec-driven-development-decision-history.md#ard-n)）。留着：ARD-N 已写明延后，基线数字没有人统计过 | 人决定 | no |
 | QUES-C | 以后新增的可替换工具，例如 Map 阶段的访谈辅助工具，要不要写进 skill 契约表 | 已定（agent 按用户 2026-12-25「别再问我了」定）：SDD 自己真的调用了某个工具时才写进契约表，不预先列 | 人决定 | no |
-| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节，写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | no |
+| QUES-D | 用 SDD 写出的每份 spec，要不要都带一个「Agent Loop」节（讲 AI 怎样反复运行、自己改进的一节），写明目标与约束、什么事件触发 AI 重跑、用什么指标自动评估 | 已定（agent 按用户 2026-12-25「别再问我了」定）：不加这一节；等有真实需要再提 | 人决定 | no |
 | QUES-E | 有 `CLAUDE.local.md` 就只写它（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)），但它不提交，别人克隆仓库拿不到 DSGN-C 的规则。要不要另外在提交的文件里留一份？ | 已定（agent 按用户 2026-12-25「别再问我了」定）：不另外留一份，沿用 ARD-CG | 人决定 | no |
 | QUES-F | build 号印在每个页面上（ARD-CN），所以重建一次，提交了的网页全部变化；两个都重建过的分支合并时每一页都冲突。要不要改？ | 已定：用户 2026-12-13 选了只留在 `build-version.txt` 和首页（[ARD-CX](../decision-history/spec-driven-development-decision-history.md#ard-cx)） | 人决定 | no |
 | QUES-G | spec-organize 的 Lint 修不修死链（tracker #94）？它的 `SKILL.md` 当时有两处说法对不上 | 已定（agent 按用户 2026-12-25「别再问我了」定）：Lint 只报告死链，由 spec-write 改链接，因为目标要由写文档的人判断 | cicidi | no |
@@ -447,3 +447,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.9.1 | 2026-12-28 | 术语表：spec-pipeline 现在只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.9.3 | 2026-12-28 | DSGN-E：研究类 feature 的齐备要求链到 `SPEC-STANDARD.md`（IMPL-BP） |
+| 0.9.4 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |

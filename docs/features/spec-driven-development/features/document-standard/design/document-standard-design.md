@@ -333,7 +333,7 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 命令 | 做什么 |
 |---|---|
 | `new <feature> <类型> [--part <名词>] [--topic <名字>] [--dry-run] [--clash-accepted]` | 按模板建一篇文档，没填的地方写 `UNKNOWN`；仓库有 `docs/INDEX.md` 时一起更新。建分篇时，打印要放进入口文件的链接。名字和已有的太像就拒绝，用户说两个都要时才加 `--clash-accepted`。`--topic` 是 `report` 文件名里的名字；`--dry-run` 只打印路径 |
-| `new <feature> sort-table` | 建 spec-ingest 的分拣表 |
+| `new <feature> sort-table` | 建 spec-ingest 的分拣表（把材料拆成一条一条，每条标好该写进哪种文档的哪个 feature） |
 | `new <feature> review --topic <名字> [--full]` | 建 spec-review 的报告。parent feature 和 skill 的契约用完整审查的格式，其他的用快速的；`--full` 表示用户要完整审查 |
 | `index [--check]` | 更新 `docs/INDEX.md`，没有这个文件就新建（[DSGN-D](#dsgn-d--index-和-book)）。`--check` 只列出差别，不写文件 |
 | `id <feature> <前缀>` | 打印下一个从没用过的编号。现在的文件、git 历史、本地分支和已经取回的远程分支都算 |
@@ -524,4 +524,5 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 0.15.0 | 2026-12-28 | 规则的准确说法改为只写在同目录的 `SPEC-STANDARD.md`，skill 里的那一份由脚本复制（parent 的 ARD-EL）。DSGN-B 到 DSGN-O 里的条件、取值和对照表换成指向它的链接，编号、标题、来源、理由和解释用的表留着；原来只写在本篇的规则先补进了 `SPEC-STANDARD.md`。DSGN-D 的「一起推送」订正为「一起提交」（ARD-CF）。新增 QUES-K、QUES-L。对照审查后，补回漏掉的条件（例如没写 feature 名的编号指本篇所在的 feature），各条加上例子；发现检查脚本的漏洞改为新开任务，因为 IMPL-P 已经做完。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2026-12-28 | 新增 DSGN-P：`tools/spec.py` 的命令、状态的写法、退出码和限制（parent 的 PRD-AJ、ARD-EM）。DSGN-D：INDEX 由 `spec.py index` 更新，不是整个重新生成。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
-| 0.17.0 | 2026-12-28 | `SPEC-STANDARD.md` 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 `VER-*` 时 Verification Log 写一句说明；`MON-*` 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户 |
+| 0.17.0 | 2026-12-28 | `SPEC-STANDARD.md` 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 `VER-*` 时，Verification Log（verification 文档里放验证结果的一节）写一句说明；`MON-*` 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户 |
+| 0.17.1 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |

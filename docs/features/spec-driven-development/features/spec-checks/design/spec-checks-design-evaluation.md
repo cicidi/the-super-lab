@@ -222,7 +222,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | `skills/spec-review/tests/run_semantic_cases.py` | 人运行它时 | 一个案例的输入（加 `--clean` 时是范例、它引用的两份资料、`docs/INDEX.md` 和 `.gitignore`）、本检出里 spec-review 要读的文件、写出的报告 | 同上 |
 | `tools/git-hooks/pre-push` | push 之前，并且只在结论过期、被 push 的 commit 是当前检出的那个、PATH 里有 CLI 时 | 和判分脚本一样，两个目标各一遍 | 拦下 push，告诉用户自己跑判分脚本 |
 
-表里前四个工具都经过 `tools/claude_cli.py` 这一个文件启动 `claude -p`。语义案例的执行器判报告时也经过它；审查那一步要用文件工具，所以自己启动 `claude -p`，并去掉名字以 `CLAUDE` 开头的环境变量。
+表里前四个工具都经过 `tools/claude_cli.py` 这一个文件启动 `claude -p`。测 spec-review 的脚本 `run_semantic_cases.py` 判报告时也经过它（它跑的是语义案例：文档里埋了只有读懂意思才找得到的问题）；审查那一步要用文件工具，所以自己启动 `claude -p`，并去掉名字以 `CLAUDE` 开头的环境变量。
 `tools/claude_cli.py` 把运行时的全部环境变量原样交给命令行。
 环境里同时有登录和密钥变量时，命令行用哪一个：UNKNOWN。这由 `claude` 命令行自己决定，仓库里的代码不管；要问 cicidi 运行这些工具的环境里有没有设密钥变量，以及希望用哪一个。
 没有任何 CI workflow 调用模型：workflow 里没有密钥，机械闸门、skill 检查和网站检查都不用模型。
@@ -261,7 +261,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 写什么 | 不写，也不替人改报告。 |
 
 它按表格的行计数，一行合写几个问题只算一个；推迟的问题（`## Deferred` 一节）不计入。
-一个问题有多严重，以及 BLOCKED 和 NEEDS REVISION 选哪个，由审查的人决定。
+一个问题有多严重，以及结论写 BLOCKED（要等人回答才能往下做）还是 NEEDS REVISION（按意见改就行），由审查的人决定。
 
 ## Change Log
 
@@ -289,3 +289,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.15.0 | 2026-12-28 | DSGN-K：提示词附上 `spec.py new` 的模板，并说明不能运行脚本；`test_gold_annotations.py` 也看 spec-write 要读的标准（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.1 | 2026-12-28 | DSGN-Y：漏写的检查结果带上检查脚本的说明；DSGN-Q：`--clean` 的名单加上 `docs/INDEX.md` 和 `.gitignore`。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.15.3 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |

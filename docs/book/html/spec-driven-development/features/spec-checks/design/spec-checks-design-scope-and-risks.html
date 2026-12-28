@@ -58,7 +58,7 @@
 <td>SDD design 的 <a href="../../../design/spec-driven-development-design.html#dsgn-d">DSGN-D</a></td>
 </tr>
 <tr>
-<td>改 spec 的提交要带的两行</td>
+<td>改 spec 的提交要带的两行：<code>Tracker:</code> 写对应的工单，<code>Spec-Review:</code> 写审查报告的路径</td>
 <td>SDD：pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">PIPE-A-D</a>，<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-de">ARD-DE</a></td>
 </tr>
 <tr>
@@ -118,7 +118,7 @@
 <td>SDD 的 test-plan 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-q--mock-mcp-的调用记录">TST-Q</a></td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a>（改 spec 的提交带审查记录）的规则由 SDD 规定，本 feature 贡献的是检查这条记录的钩子（闸门分篇的 <a href="spec-checks-design-gates.html#dsgn-s--提交时的两个钩子">DSGN-S</a>）。 spec-review 的机械测试案例也由本 feature 的工具来跑（spec 检查分篇的 <a href="spec-checks-design-rules.html#dsgn-h--spec-review-案例的检查">DSGN-H</a>）。</p>
+<p><a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a>（改 spec 的提交带审查记录，也就是提交说明里的 <code>Spec-Review:</code> 一行）的规则由 SDD 规定，本 feature 贡献的是检查这条记录的钩子（闸门分篇的 <a href="spec-checks-design-gates.html#dsgn-s--提交时的两个钩子">DSGN-S</a>）。 spec-review 的机械测试案例也由本 feature 的工具来跑（spec 检查分篇的 <a href="spec-checks-design-rules.html#dsgn-h--spec-review-案例的检查">DSGN-H</a>）。</p>
 <p>本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 <a href="spec-checks-design.html#open-questions">QUES-N</a>。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>下面这些做法对三个分篇里的 Python 工具成立，例外在句子里点了名。它们是从代码读出来的；有决策记录的，在<a href="../decision-history/spec-checks-decision-history.html">决策记录</a>里有链接。</p>
@@ -326,6 +326,11 @@
 <td>0.6.1</td>
 <td>2026-12-28</td>
 <td>改掉读起来别扭或指代不清的句子，意思没有变</td>
+</tr>
+<tr>
+<td>0.6.2</td>
+<td>2026-12-28</td>
+<td>解释 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-V">TST-V</a> 报出来的词，意思没有变</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -81,10 +81,10 @@ Full mkdocs build in check runner
 | QUES-F | `eval.yaml` 的大多数键，以及环境变量 `SDD_EVAL_REPO`，没有任何干活的工具读（评测分篇的 DSGN-J）。是让工具去读这个文件，还是把文件减到只剩被读的部分？ | 已定（agent 定）：文件保持现状，它是印在报告里的说明，不驱动工具。只改掉说 `SDD_EVAL_REPO` 能覆盖 `target.repo` 的那句注释 | cicidi | no |
 | QUES-G | SDD 的 test-plan 说生成的 spec 放在以运行命名的分支上，报告放在 `reports/<run_id>.html`，`run_id` 是日期加分支名。工具把两样都写到 `skills/spec-organize/tests/runs/` 下，`run_id` 是 UTC 时间；手册又写了第三个目录。哪个对？ | 已定（agent 定）：以工具现在写的位置和 `run_id` 为准。SDD 的 test-plan 和手册在那边改。依据：默认路径上的报告，`check_eval_reports.py` 看不到 | cicidi | no |
 | QUES-H | CI 检查结论文件新不新鲜，不检查结论是不是通过。`score_eval.py` 要不要进机械闸门？ | 已定（agent 定）：要进。闸门在最后加一条 `score_eval.py` | cicidi | no |
-| QUES-I | SDD 的 test-plan 写的评测里，有几部分没有工具：四种有坑的输入（那里的 TST-F）、外部参照里有问题的那个快照（那里的 TST-T）、对照 `gold/v1/annotations.yaml` 打分、建评测分支。这些是要补的缺口，还是本来就留给人做？ | 已定（agent 定）：后三项留给人做，不补工具；SDD 的 test-plan 在那边写明。第一项 2026-12-26 补了工具（agent 定，评测分篇的 DSGN-Y），因为 SDD 的 IMPL-E 要跑它 | cicidi | no |
+| QUES-I | SDD 的 test-plan 写的评测里，有几部分没有工具：四种有坑的输入（那里的 TST-F）、外部参照（拿来试检查器的别人的仓库）里有问题的那个快照（那里的 TST-T）、对照 `gold/v1/annotations.yaml` 打分、建评测分支。这些是要补的缺口，还是本来就留给人做？ | 已定（agent 定）：后三项留给人做，不补工具；SDD 的 test-plan 在那边写明。第一项 2026-12-26 补了工具（agent 定，评测分篇的 DSGN-Y），因为 SDD 的 IMPL-E 要跑它 | cicidi | no |
 | QUES-J | PRD-B 要求文档标成 `final` 之前过一遍 spec-review。没有任何东西盯着这个变化；钩子要求的是每次改 spec 的提交带一条审查记录，而记录可以是 `skipped by user`。PRD-B 要不要改写成实际执行的那条规则？ | 已定（agent 定）：改写。PRD-B 写成钩子实际执行的规则 | cicidi | no |
 | QUES-K | test-plan 入口的 TST-C，也就是 auto-tdd 和 bug 两个 skill 的冒烟测试，没有实现。是写一个，还是把这个用例搬到 skill-factory？ | 已定（agent 定）：都不做。这两个 skill 归 skill-factory 规定，TST-C 标成不适用。依据：`check_skills.py` 只查格式 | cicidi | no |
-| QUES-L | 2026-12-25 用 GitHub 的 API 查到 `master` 没有分支保护，仓库也没有 ruleset，所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？ | 已定（用户 2026-12-26）：加上保护，CI 不过就不能合并（ARD-F，闸门分篇的 DSGN-V）。钩子仍由每个克隆自己打开：git 不会替克隆打开钩子，合并前有 CI 再查一遍（后一句是 agent 定的） | cicidi | no |
+| QUES-L | 2026-12-25 用 GitHub 的 API 查到 `master` 没有分支保护，仓库也没有 ruleset（GitHub 上另一种限制谁能怎么改分支的规则），所以红的检查不拦合并；钩子也要每个克隆自己打开。这两件事是有意这样，还是要加上保护？ | 已定（用户 2026-12-26）：加上保护，CI 不过就不能合并（ARD-F，闸门分篇的 DSGN-V）。钩子仍由每个克隆自己打开：git 不会替克隆打开钩子，合并前有 CI 再查一遍（后一句是 agent 定的） | cicidi | no |
 | QUES-M | 判分的宽严由本机开关 `judge-strict` 决定，结论文件和指纹都不记录用的是哪一种（评测分篇的 DSGN-M）。要不要把开关的状态写进结论文件？ | 未定。这是核对代码时发现的，没有人提过。留着：改判分脚本以后要真的调用模型跑一次才能验证，这里不能跑 | cicidi | no |
 | QUES-N | 本 feature 的文档只写「怎么运行、挡住什么」，规则留在 SDD；PRD 工具分篇的 PRD-C 到 PRD-M 是按代码倒推写下的。这样分工、这些需求，用户确认过吗？ | UNKNOWN：没有找到会话或提交记着用户对这件事的决定。要问 cicidi；它和QUES-A（这个 feature 要不要保留）是连着的。在 cicidi 确认之前，本 feature 的这些文档保持 `draft`。留着：只有用户能说自己确认过没有 | cicidi | no |
 | QUES-O | 仓库根目录的 `tests/` 下有四个测试文件，不在 SDD 的 ARD-Q 定的位置（`skills/<skill>/tests/`）。是有意放在那里，还是该搬？ | 已定（agent 定）：留在那里。它们测的是 `tools/` 下的脚本和一个 personal skill 的脚本，不属于 `skills/` 下的某一个 skill。没有找到解释这个位置的决定 | cicidi | no |
@@ -113,3 +113,4 @@ Full mkdocs build in check runner
 | 0.8.1 | 2026-12-27 | 未决问题的回答去掉当天运行的记录，「别再问我了」改为在表下面说一次，15 行和标记都在；DSGN-B 改为引用 PRD-B 和 DSGN-S（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.2 | 2026-12-28 | 目录加上 DSGN-Z（spec 检查分篇） |
 | 0.8.3 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.8.4 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |
