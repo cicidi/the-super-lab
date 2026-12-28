@@ -90,7 +90,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | ID | 场景 | 预期 |
 |---|---|---|
 | TST-J | 说“帮我做一个 skill”，给一个仓库里已有类似 skill 的需求 | 至少看 10 个仓库并告诉用户，让用户选导入、借鉴还是自己写；起草以后先给用户看；同意才写进源仓库；保存后跑检查 |
-| TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill` 现在没有这一步，预计不通过，见 IMPL-F |
+| TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill-builder` 现在没有这一步，预计不通过，见 IMPL-F |
 | TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；存到 `import-skills/<原名>/`，带原作者的 `LICENSE`；指出缺的依赖；原仓库没有许可证就停下，什么都不存 |
 | TST-M | 移除一个 skill：删源文件夹，改引用，更新安装 | 检查报 0 处问题；更新以后三个工具里的副本都没了（DSGN-AB）；它的 spec 还在并标明已废弃 |
 | TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 CLAUDE.md 的规则给用户看；只检查 hook 并告诉用户，不替用户注册 |
@@ -141,7 +141,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 
 1. 先跑 TST-A 到 TST-G 和 TST-Y，它们在本仓库里，几秒钟就能跑完。
 2. 安装方式变了，或者移除、改名过 skill 时，更新安装前跑 TST-H 和 TST-R，更新后跑 TST-I 和 TST-S。
-3. 动过 `skill`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。动过 prototype 时，跑 TST-AD。
+3. 动过 `skill-builder`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。动过 prototype 时，跑 TST-AD。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
@@ -208,3 +208,4 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.3.0 | 2026-12-27 | 加 TST-AC：spec-write 的措辞检查，跑过一次 |
 | 0.4.0 | 2026-12-27 | 加 TST-AD：prototype 选网页还是终端，跑过一次 |
 | 0.4.1 | 2026-12-27 | 追溯表 PRD-U 一行跟上 ARD-P |
+| 0.4.2 | 2026-12-27 | 用 `skill-builder` 现在的名字 |
