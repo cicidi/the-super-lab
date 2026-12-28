@@ -367,7 +367,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 工作目录（worktree）、会话（session） | 工作目录是检出某个分支的目录；会话是一次和 AI 的对话。一个 feature 有多个分支，一个分支有多个会话 |
 | 子 issue（sub-issue）、blocked-by | GitHub 自带的两种关系：子 issue 挂在一个上级 issue 下面；A blocked-by B 表示 B 关闭前 A 不能开始 |
 | wayfinder-import | 把 wayfinder 的规划结果导入成 spec 的一项工作；曾经是 SDD 的 sub-feature，已移出（ARD-T） |
-| coworker dashboard | walter-worker 带的本机网页，有 skill 开关的 Flags 页，也列出每个项目的 spec 网站 |
+| walter-worker dashboard | walter-worker 带的本机网页，有 skill 开关的 Flags 页，也列出每个项目的 spec 网站 |
 | 硬上限 | 一篇文档最多能有多少行；超过就必须拆成分篇（document-standard 的 DSGN-B） |
 | ACCEPTED、REJECTED、SIGNED | spec-review 验收时写的结论：整份通过、整份不通过、这一条标准已核对通过（ARD-DK） |
 | 机械闸门 | 脚本 `tools/run_sdd_mechanical.sh`：依次跑所有不调用模型的检查和测试，有一步失败就停下 |
@@ -464,3 +464,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.5.1 | 2026-12-27 | DSGN-A、DSGN-B 里「见某条」的编号带上链接；旧编号对照注明 document-standard 的 DSGN-F；Reversibility 和术语表「编号」下面那一段不再抄规则，改成引用 document-standard 的 DSGN-J、DSGN-F（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.6.0 | 2026-12-27 | 订正 旧编号对照、Open Questions、Risks and Mitigations、DSGN-D：说法和出处、现在的实现对齐 |
 | 0.7.0 | 2026-12-27 | Alternatives Considered「保留 spec-pipeline 作为统一入口」一条：现在从 spec-write 开始，审查可以单独叫（ARD-EI） |
+| 0.8.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

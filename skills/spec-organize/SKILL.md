@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.71"
+  spec_bundle_version: "1.0.72"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "6f04d965"
+  spec_git_sha: "38cc478f"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.71` · built 2026-12-27 · git `6f04d965`
+> **SDD spec bundle** `1.0.72` · built 2026-12-27 · git `38cc478f`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -235,7 +235,7 @@ docs/features/<feature>/raw/discussion/<topic>.md
 ```
 
 `raw/**` is local only. Do not commit it. Local tickets and issues live in the
-local tracker `~/.coworker/tracker/<feature-slug>/`, outside the repo, not in spec
+local tracker `~/.ww/tracker/<feature-slug>/`, outside the repo, not in spec
 prose; an old `.scratch/` is local only too. Do not move `raw/` into `.scratch/`.
 Lint does not report either tree.
 

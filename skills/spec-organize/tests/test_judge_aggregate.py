@@ -126,10 +126,11 @@ def test_an_answer_without_items_is_refused_and_writes_nothing(monkeypatch, tmp_
     assert not j.OUT_MUST.exists()
 
 
-def test_the_strict_mode_is_off_until_its_switch_is_on(monkeypatch, tmp_path):
+@pytest.mark.parametrize("folder", [".ww", ".coworker"])
+def test_the_strict_mode_is_off_until_its_switch_is_on(monkeypatch, tmp_path, folder):
     monkeypatch.setattr(j.Path, "home", lambda: tmp_path)
     assert j.LENIENT in j.build_prompt("", "must")
-    (tmp_path / ".coworker").mkdir()
-    (tmp_path / ".coworker/flags.json").write_text('{"judge-strict": true}', encoding="utf-8")
+    (tmp_path / folder).mkdir()
+    (tmp_path / folder / "flags.json").write_text('{"judge-strict": true}', encoding="utf-8")
     prompt = j.build_prompt("", "must")
     assert j.LENIENT not in prompt and "the rule is applied, not merely written down" in prompt

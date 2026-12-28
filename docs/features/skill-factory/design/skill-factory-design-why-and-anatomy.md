@@ -135,7 +135,7 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 **DSGN-N 安装。**
 改动合并进 master 以后，Claude Code、OpenCode 和 Cursor 三个工具才取得到它。每个工具从哪里取、装成副本还是符号链接（symlink），见 [DSGN-AA](skill-factory-design-verify-upgrade.md)；名字带不带包名前缀，见命名空间分篇的 [DSGN-BF](skill-factory-design-namespace.md)。
 旧的 `setup/install.sh` 已在 walter-worker 的合并提交 `a443159` 里删除。
-不要直接改装出去的副本：Claude Code 更新时会换掉缓存里的副本；另外两个工具的链接指向 `~/.coworker/src/` 里的克隆，改了这个克隆会挡住下一次更新。
+不要直接改装出去的副本：Claude Code 更新时会换掉缓存里的副本；另外两个工具的链接指向 `~/.ww/src/` 里的克隆，改了这个克隆会挡住下一次更新。
 改名或删除以后旧副本怎么消失，见 [DSGN-AB](skill-factory-design-verify-upgrade.md)。
 
 **DSGN-O 列出。**
@@ -175,3 +175,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.3.1 | 2026-12-27 | DSGN-I：描述先概括哪一类请求，再举例（ARD-Q 后来的修改） |
 | 0.4.0 | 2026-12-27 | 对照表 `CONVENTIONS.md` 一行：随包部署，skill 怎么引用写在里面（ARD-R） |
 | 0.5.0 | 2026-12-27 | DSGN-B：skill 不写某个人的 tracker 仓库；DSGN-I：`video-production-pip-style` 改成以 Use when 开头，导入的 skill 都写日期 |
+| 0.6.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

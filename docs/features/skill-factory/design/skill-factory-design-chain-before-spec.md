@@ -129,11 +129,11 @@ research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design
 SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库。在这样的仓库里，wayfinder 还要遵守下面几条。
 这些规则以 [pipeline design 的 tracker 分篇](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md) 为准，这里只写它们怎么改变这条链上的交接。
 
-- 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `coworker tracker resolve`，它输出一个 JSON 对象。这条命令用不了时到哪里找，见分篇的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
+- 要知道 tracker 是哪一个，先运行 walter-worker 的命令 `ww tracker resolve`，它输出一个 JSON 对象。这条命令用不了时到哪里找，见分篇的 [PIPE-H-A](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)。SDD 用的是私有仓库 `cicidi/agent-job-tracker`，所有项目共用。
 - wayfinder 建的每个地图和 brief 都带 `feature:<f>` 标签和本机的 host 标签 `host:<机器名>`，查询时也按这两个标签过滤，怎么过滤见分篇的 [PIPE-H-B](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。所以每台机器各有自己的地图。
 - 只有工作里还有待定的决策时才建地图；事情清楚的小改动怎么办、feature 已经有母工单（标题为 `[<f>] feature` 的总工单）时怎么办，见分篇的 [PIPE-H-C](../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)。一个 feature 在一台机器上从头到尾只有一个总 issue（分篇的 PIPE-H-B）。
 - 认领一个 brief 用 spec-ticket 的 `claim` 操作。会话停下之前和 PR 合并以后，用 spec-ticket 的 `handoff` 在地图 issue 下写交接。新的分支或工作目录接手时，先用 spec-ticket 的 `resume`。spec-ticket 在[后一半的链](skill-factory-design-chain-delivery.md)上。
-- 离线和测试时用本地 tracker（分篇的 PIPE-H-A）：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.coworker/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
+- 离线和测试时用本地 tracker（分篇的 PIPE-H-A）：地图是 `map.md`，每个 brief 一个文件，放在仓库外的 `~/.ww/tracker/<f>/` 下，不再放在仓库的 `.scratch/` 里，也不提交。
 
 出处是 wayfinder 的 SKILL.md 的 SDD progress record 一节。第 1、2、5 条来自提交 `49686d9`（2026-12-16），第 3、4 条来自提交 `4d23576`（2026-12-07）和 `024e8b6`（2026-12-14）。对应的决定是 [SDD 的 ARD-CT](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) 和 [ARD-DC](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dc)。提交 `49686d9` 的那三条来自 walter-worker 的 install-and-uninstall 的 ARD-G。这个决定不在本仓库，它改了哪些地方，记在 SDD 的 ARD-CT 末尾的「后来的修改」里。
 这些规则有静态测试：`skills/spec-organize/tests/test_tst_aa_wayfinder.py` 和 `skills/spec-organize/tests/test_tst_af_tracker.py` 检查 wayfinder、spec-ticket、implement 三个 `SKILL.md` 里写着这些话。2026-12-25 在提交 `660a6b1` 上运行，前者 6 个、后者 4 个测试全部通过。
@@ -154,3 +154,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | DSGN-BN 写明「只有一个总 issue」是按机器算的，和 tracker 分篇的 PIPE-H-B 一致 |
 | 0.1.3 | 2026-12-27 | DSGN-BJ 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BL 的阶段工具引用 SDD 的 PIPE-G，DSGN-BN 的四条引用 PIPE-H-A、PIPE-H-B、PIPE-H-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

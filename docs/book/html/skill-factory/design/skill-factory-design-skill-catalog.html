@@ -320,7 +320,7 @@
 </ul>
 <p>找根因归 research 的 <a href="../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>，修好以后再问用户要不要跑 Heal。 Heal 要由用户发起。记录和生成规则现在没有接上：</p>
 <ul>
-<li>本机注册了 walter-worker 的 <code>on-correction.py</code>，它会把疑似的纠正记成草稿，写在 <code>~/.coworker/analytics/traces/</code>。它会误报，例如把子 agent 的报告当成用户的纠正。</li>
+<li>本机注册了 walter-worker 的 <code>on-correction.py</code>，它会把疑似的纠正记成草稿，写在 <code>~/.ww/analytics/traces/</code>。它会误报，例如把子 agent 的报告当成用户的纠正。</li>
 <li>Heal 读的是 <code>.self-healing/traces/</code>，检查的是旧的 <code>on-self-heal.sh</code>，这个脚本在本机已经不存在。2026-12-26 起，它也数出上面那些草稿有几条并告诉用户，但不读它们（bug 的 <a class="id-ref" href="../features/bug/design/bug-design.html#DSGN-G">DSGN-G</a>）。</li>
 <li>Heal 只检查并告诉用户，不替用户注册 hook（bug 的 <a class="id-ref" href="../features/bug/decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。</li>
 </ul>
@@ -562,6 +562,11 @@
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-AI">DSGN-AI</a>：spec-write 是起点，它调用 spec-ingest 和 spec-review；图里 spec-ingest 和 spec-write 之间改成双向（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>

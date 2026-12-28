@@ -69,8 +69,8 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 原来运行 `coworker skill list`，但它只列 walter-worker 自己的 skill，本仓库的一个也没有。
 
 **DSGN-E 在哪里动手。** 五个子命令都在 the-super-lab 的检出里做，写文件的路径从它的根目录算起。
-当前文件夹在检出里就用它；不在，就用项目目录 `~/.coworker/project.yaml` 里 the-super-lab 的 `local_path`；还是没有，就问用户。
-不写进用户手上的别的项目，也不写进安装好的副本（`~/.claude/plugins/`、`~/.coworker/src/`）：下次更新会把写进去的东西丢掉（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies）。报告里写明存到了哪里。
+当前文件夹在检出里就用它；不在，就用项目目录 `~/.ww/project.yaml`（没有时看 `~/.coworker/project.yaml`）里 the-super-lab 的 `local_path`；还是没有，就问用户。
+不写进用户手上的别的项目，也不写进安装好的副本（`~/.claude/plugins/`、`~/.ww/src/`）：下次更新会把写进去的东西丢掉（`CONVENTIONS.md` 的 Source Repo vs Deployed Copies）。报告里写明存到了哪里。
 
 **DSGN-F update。** `source_url` 里的提交号，就是我们上一次和原仓库比到的版本（PRD-M、ARD-O）。`tools/update_imported_skills.py` 拿它和原仓库最新的提交比，有四种用法：
 
@@ -478,3 +478,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.7.0 | 2026-12-27 | Implementation Decisions、DSGN-A、DSGN-B 和 create、edit 的图：起草和修改都守住 `CONVENTIONS.md` 的 Citing 一节（skill-factory 的 ARD-R） |
 | 0.8.0 | 2026-12-27 | DSGN-A、DSGN-B 和 create、edit 的图：先加载 spec-write；存好后登记，并检查整个仓库和 spec |
 | 0.9.0 | 2026-12-27 | DSGN-B 加一句：edit 转去 create 的一步还没有，由 skill-factory 的 IMPL-F 补上；不改 skill 的行为 |
+| 0.10.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

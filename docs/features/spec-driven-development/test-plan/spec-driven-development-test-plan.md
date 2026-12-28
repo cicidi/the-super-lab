@@ -430,7 +430,7 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AF — skill 写明 tracker 和交接的规则
 
-**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `coworker tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.coworker/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
+**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `ww tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.ww/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
 
 结果：通过 2026-12-14
 
@@ -790,3 +790,4 @@ document-standard 的 reader PRD：
 | 0.16.0 | 2026-12-27 | Scoring 新增「模型写的、模型判的用例要重复跑」（[REF-AZT](#ref-azt)）和不按它的四处（ARD-EJ，用户 2026-12-27；细则是 agent 定的）；TST-F、TST-H、TST-I、TST-V、TST-BJ、TST-BK 和门槛表改为引用它；新增 TST-BP，跑过，通过；TST-I、TST-BJ、TST-BK 的判法变了，改回未跑；Traceability 的 PRD-I 加 TST-BP。新写的一段和用例超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.1 | 2026-12-27 | TST-D 改回未跑：范例按 ARD-EF 把写了两遍的规则改成引用，并改了三处真问题（用户 2026-12-27 说「可以」，怎么改是 agent 定的），等用户认可；TST-H 记下 2026-12-27 三轮报的是什么、哪些改了、哪些是允许的重复没有改。TST-D 的说明加的两句超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.2 | 2026-12-27 | 写入 2026-12-27 重跑的结果：TST-E、TST-F、TST-I、TST-BJ、TST-BK 通过，TST-H 仍不通过；TST-H 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.17.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

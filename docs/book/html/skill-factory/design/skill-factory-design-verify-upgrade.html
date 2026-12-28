@@ -87,7 +87,7 @@
 <p><strong id="DSGN-Z"><a id="dsgn-z"></a><a class="id-ref" href="#DSGN-Z">DSGN-Z</a> walter-worker 那一侧有安装测试。</strong> walter-worker 的 <code>tests/python/test_opencode_cursor_script.py</code> 测 <code>setup/opencode-cursor.sh</code> 的安装、更新和卸载，<code>tests/python/test_plugin_packaging.py</code> 测 marketplace 里的四个包。 旧的 <code>tests/setup/test_install.bats</code> 随 <code>setup/install.sh</code> 一起删除了。 运行结果：2026-12-25 它的 CI 在合并前的提交 <code>45ad64b</code> 上全部通过，Linux 和 macOS 都跑（walter-worker 的 pull request 134）。</p>
 <p><code>tests/python/test_skill_factory_integration.py</code> 检查本仓库的 skill 存在、元数据能解析，walter-worker 自己的 skill 存在并且不是空的，共 11 个用例。 它不看装到机器上的副本。比较副本和源文件要用 test-plan 的 <a href="../test-plan/skill-factory-test-plan.html">TST-I</a>。 它默认到 <code>~/project/the-super-lab</code> 找本仓库，找不到就全部跳过。现在主工作目录在 <code>~/project/the-super-lab-worktrees/the-super-lab</code>，所以直接运行会全部跳过；用 <code>THE_SUPER_LAB_DIR</code> 指过去以后，11 个全部通过。 它还要求本仓库里有 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>。</p>
 <h3 id="现在怎么安装和升级">现在怎么安装和升级</h3>
-<p><strong id="DSGN-AA"><a id="dsgn-aa"></a><a class="id-ref" href="#DSGN-AA">DSGN-AA</a> 安装入口：Claude Code 用 plugin，OpenCode 和 Cursor 用 walter-worker 的 <code>setup/opencode-cursor.sh</code>。</strong> 在 Claude Code 里装 <code>walter-worker</code> 这个 plugin，<code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包作为依赖一起装上；个人包要另外装（walter-worker 的 install-and-uninstall <a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a>）。 plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工作目录。另外两个工具的脚本把本仓库克隆到 <code>~/.coworker/src/the-super-lab</code>，默认也取 master。 所以装到机器上的总是已经合并进 master 的版本，功能分支上的改动要先合并。 脚本把 <code>skills/</code> 和 <code>import-skills/</code> 下的目录都链接出去，加 <code>--personal</code> 才链接 <code>personal-skills/</code>。 没有 <code>SKILL.md</code>、但有 <code>.md</code> 文件的目录（例如 <code>spec-html-standard/</code>）也一起链接，因为别的 skill 要读它。在 Claude Code 里它随 <code>the-super-lab</code> 包一起拷走。 <code>the-super-lab</code> 包以仓库根为根，所以 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>、<code>docs/</code> 和 <code>tools/</code> 也随它一起拷走。另外两个工具只链接 skill 的文件夹，<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 留在克隆的根目录（<a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>）。</p>
+<p><strong id="DSGN-AA"><a id="dsgn-aa"></a><a class="id-ref" href="#DSGN-AA">DSGN-AA</a> 安装入口：Claude Code 用 plugin，OpenCode 和 Cursor 用 walter-worker 的 <code>setup/opencode-cursor.sh</code>。</strong> 在 Claude Code 里装 <code>walter-worker</code> 这个 plugin，<code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包作为依赖一起装上；个人包要另外装（walter-worker 的 install-and-uninstall <a class="id-ref" href="skill-factory-design-why-and-anatomy.html#DSGN-A">DSGN-A</a>）。 plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工作目录。另外两个工具的脚本把本仓库克隆到 <code>~/.ww/src/the-super-lab</code>，默认也取 master。 所以装到机器上的总是已经合并进 master 的版本，功能分支上的改动要先合并。 脚本把 <code>skills/</code> 和 <code>import-skills/</code> 下的目录都链接出去，加 <code>--personal</code> 才链接 <code>personal-skills/</code>。 没有 <code>SKILL.md</code>、但有 <code>.md</code> 文件的目录（例如 <code>spec-html-standard/</code>）也一起链接，因为别的 skill 要读它。在 Claude Code 里它随 <code>the-super-lab</code> 包一起拷走。 <code>the-super-lab</code> 包以仓库根为根，所以 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>、<code>docs/</code> 和 <code>tools/</code> 也随它一起拷走。另外两个工具只链接 skill 的文件夹，<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 留在克隆的根目录（<a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>工具</th>
 <th>装到哪里</th>
@@ -101,21 +101,21 @@
 <tr>
 <td>Cursor</td>
 <td><code>~/.cursor/skills/&lt;name&gt;</code></td>
-<td>指回 <code>~/.coworker/src/</code> 的符号链接</td>
+<td>指回 <code>~/.ww/src/</code> 的符号链接</td>
 </tr>
 <tr>
 <td>OpenCode</td>
 <td><code>~/.config/opencode/skills/&lt;name&gt;</code>，不按包分目录（入口的 <a class="id-ref" href="skill-factory-design.html#QUES-H">QUES-H</a>）</td>
-<td>指回 <code>~/.coworker/src/</code> 的符号链接</td>
+<td>指回 <code>~/.ww/src/</code> 的符号链接</td>
 </tr>
 </tbody></table></div>
-<p><strong><a class="id-ref" href="#DSGN-AB">DSGN-AB</a> 更新和卸载只动自己装的东西。</strong> 另外两个工具的脚本每次先删掉自己建的链接，也就是指向 <code>~/.coworker/src/</code> 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。 不是脚本建的文件和链接，它不动。Claude Code 里的副本由 <code>claude plugin</code> 命令管，本仓库不管。 有两种情况要手工处理：</p>
+<p><strong><a class="id-ref" href="#DSGN-AB">DSGN-AB</a> 更新和卸载只动自己装的东西。</strong> 另外两个工具的脚本每次先删掉自己建的链接，也就是指向 <code>~/.ww/src/</code> 的那些，再照现在的目录重建。所以改名或删掉的 skill 不会留下旧链接。 不是脚本建的文件和链接，它不动。Claude Code 里的副本由 <code>claude plugin</code> 命令管，本仓库不管。 有两种情况要手工处理：</p>
 <ul>
 <li>目标位置上已经有同名的文件，或者别人建的链接：脚本跳过它，并在结束时列出来。</li>
 <li>旧安装脚本留下的副本：<code>setup/uninstall.sh</code> 只删旧 manifest 里记着的文件。manifest 里没记的文件（例如 <code>spec-html-standard/</code> 的副本）要手工删；没有 manifest 的机器也要手工删。</li>
 </ul>
 <p>2026-11 在 <code>~/.claude/commands/</code> 里残留的两个旧副本，现在已经没有了。</p>
-<p><strong id="DSGN-AC"><a id="dsgn-ac"></a><a class="id-ref" href="#DSGN-AC">DSGN-AC</a> 升级：Claude Code 用 <code>claude plugin update</code>，另外两个工具用脚本的 <code>update</code>。</strong> <code>walter-worker-upgrade</code> 这个 skill 已经删除（walter-worker 提交 <code>b40eaa4</code>）。 在 Claude Code 里，对装着的每个包各运行一次 <code>claude plugin update &lt;包名&gt;@walter-worker</code>，再开新会话。只更新 <code>walter-worker</code> 会不会带上两个依赖包没有验证，UNKNOWN。 另外两个工具运行 <code>sh ~/.coworker/src/walter-worker/setup/opencode-cursor.sh update</code>，它把两个克隆更新到 master 再重建链接。</p>
+<p><strong id="DSGN-AC"><a id="dsgn-ac"></a><a class="id-ref" href="#DSGN-AC">DSGN-AC</a> 升级：Claude Code 用 <code>claude plugin update</code>，另外两个工具用脚本的 <code>update</code>。</strong> <code>walter-worker-upgrade</code> 这个 skill 已经删除（walter-worker 提交 <code>b40eaa4</code>）。 在 Claude Code 里，对装着的每个包各运行一次 <code>claude plugin update &lt;包名&gt;@walter-worker</code>，再开新会话。只更新 <code>walter-worker</code> 会不会带上两个依赖包没有验证，UNKNOWN。 另外两个工具运行 <code>sh ~/.ww/src/walter-worker/setup/opencode-cursor.sh update</code>，它把两个克隆更新到 master 再重建链接。</p>
 <p><strong id="DSGN-AD"><a id="dsgn-ad"></a><a class="id-ref" href="#DSGN-AD">DSGN-AD</a> 修 walter-worker 自己用 <code>walter-worker-fix</code>。</strong> 它 2026-12-05 改成走分支和 pull request，并去掉了不存在的试运行参数（walter-worker 提交 <code>742985a</code>）。 它只修 walter-worker。本仓库的 skill 出错时，就按普通改动处理：改源文件、检查、合并、重装。 要把纠正变成规则，用 <a href="../features/bug/design/bug-design.html">bug</a> 的 Heal。</p>
 <p><strong id="DSGN-AE"><a id="dsgn-ae"></a><a class="id-ref" href="#DSGN-AE">DSGN-AE</a> <code>/skill-builder list</code> 列出工厂里的 skill。</strong> 它直接读 <code>skills/</code>、<code>import-skills/</code>、<code>personal-skills/</code> 下的 <code>SKILL.md</code>（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-O">ARD-O</a>）。 它原来运行的是 <code>coworker skill list</code>，那条命令只列出 walter-worker 自己的 13 个 skill，没有一个来自本仓库。 要看本仓库有哪些 skill，看 README 或者<a href="skill-factory-design-skill-catalog.html">目录分篇</a>。</p>
 <h3 id="目标与现状对照">目标与现状对照</h3>
@@ -289,6 +289,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-AA">DSGN-AA</a>：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 随 <code>the-super-lab</code> 包部署；<a class="id-ref" href="#DSGN-X">DSGN-X</a>：有测试查它在 git 里（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-R">ARD-R</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>

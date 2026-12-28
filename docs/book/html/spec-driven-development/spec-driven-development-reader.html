@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 6f04d965 -->
+<!-- SDD reader · source .md · git 38cc478f -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1377,7 +1377,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>把 wayfinder 的规划结果导入成 spec 的一项工作；曾经是 SDD 的 sub-feature，已移出（ARD-T）</td>
 </tr>
 <tr>
-<td>coworker dashboard</td>
+<td>walter-worker dashboard</td>
 <td>walter-worker 带的本机网页，有 skill 开关的 Flags 页，也列出每个项目的 spec 网站</td>
 </tr>
 <tr>
@@ -1797,6 +1797,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.7.0</td>
 <td>2026-12-27</td>
 <td>Alternatives Considered「保留 spec-pipeline 作为统一入口」一条：现在从 spec-write 开始，审查可以单独叫（ARD-EI）</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -4351,7 +4356,7 @@ flowchart TD
 <p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（ARD-CT）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，PRD-J）。<code>Tracker:</code> 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker（<code>~/.ww/tracker/</code> 或旧名 <code>~/.coworker/tracker/</code>）下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
 <p>结果：通过 2026-12-16</p>
 <a id="tst-af--skill-写明-tracker-和交接的规则"></a><h4 id="TST-AF">TST-AF — skill 写明 tracker 和交接的规则</h4>
-<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
+<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>ww tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.ww/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ag--状态和结果的写法"></a><h4 id="TST-AG">TST-AG — 状态和结果的写法</h4>
 <p><strong>目标：</strong> 写了状态的 <code>IMPL-*</code> 和写了结果的 <code>TST-*</code> 用的是 document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a> 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（ARD-CY）。<strong>判定：</strong> Python（<code>test_checks.py</code> 里名字以 <code>test_marks</code> 开头的测试）。</p>
@@ -5239,6 +5244,11 @@ flowchart TD
 <td>0.16.2</td>
 <td>2026-12-27</td>
 <td>写入 2026-12-27 重跑的结果：TST-E、TST-F、TST-I、TST-BJ、TST-BK 通过，TST-H 仍不通过；TST-H 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.17.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table>
 </div>
@@ -8577,7 +8587,7 @@ flowchart TD
 <td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT）</td>
 </tr>
 </tbody></table>
-<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。本地的工单放在仓库外的 <code>~/.coworker/tracker/&lt;feature&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）。</p>
+<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。本地的工单放在仓库外的 <code>~/.ww/tracker/&lt;feature&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）。</p>
 <a id="document-standard-dsgn-c--不能提交的文件"></a><h5 id="document-standard-DSGN-C">DSGN-C — 不能提交的文件</h5>
 <table><thead><tr>
 <th>路径</th>
@@ -8597,7 +8607,7 @@ flowchart TD
 </tr>
 <tr>
 <td><code>.scratch/&lt;feature&gt;/</code></td>
-<td>旧的工单等临时文件（现在放 <code>~/.coworker/tracker/</code>）。它不在 <code>docs/features/</code> 下，但同样不能提交</td>
+<td>旧的工单等临时文件（现在放 <code>~/.ww/tracker/</code>）。它不在 <code>docs/features/</code> 下，但同样不能提交</td>
 </tr>
 </tbody></table>
 <p>这些路径必须写进 <code>.gitignore</code> 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。</p>
@@ -9622,6 +9632,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>0.13.0</td>
 <td>2026-12-27</td>
 <td>DSGN-E「引用」：所有 skill 共用的规则写在 <code>CONVENTIONS.md</code>，skill 引用它（skill-factory/ARD-R，用户 2026-12-27）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>

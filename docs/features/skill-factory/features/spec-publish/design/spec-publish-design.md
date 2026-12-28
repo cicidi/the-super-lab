@@ -22,7 +22,7 @@ SKILL.md 由 commit `545f6f8`（2026-12-06）加入，2026-12-13 改过三次：
 旧脚本和测试自 `545f6f8` 以来没有改过，2026-12-25 按 [ARD-D](../decision-history/spec-publish-decision-history.md#ard-d) 删除；下文引用它们的行号时，指 commit `98ae80f` 里的文件。
 
 本篇没有运行 SKILL.md 的五步，也没有运行旧脚本的主流程；2026-12-25 只跑了测试和 `tools/check_skills.py`。
-SKILL.md 第 3 步用的链接脚本（现在是模块 `coworker.dashboard.link_specs`，2026-12-25 以前是 `web/link_specs.py`） 属于 walter-worker 项目，不在本仓库；2026-12-25 回答 QUES-A 时读过它（walter-worker commit `9261347`）。
+SKILL.md 第 3 步用的链接脚本（现在是模块 `ww.dashboard.link_specs`，2026-12-25 以前是 `web/link_specs.py`）属于 walter-worker 项目，不在本仓库；2026-12-25 回答 QUES-A 时读过它（walter-worker commit `9261347`）。
 源文件没有说的事写 UNKNOWN，并写明要去问什么；标"推断"的句子是写本篇的 agent 的结论，没有实测。
 术语 skill、SDD 等见 [SDD 设计的术语表](../../../../spec-driven-development/design/spec-driven-development-design.md#glossary)，其余的在第一次出现时解释。
 本篇说网站在"本机"，指网站由这台机器提供，也就是服务器跑在这台机器上；这不等于只有这台机器能打开它，谁能打开见 DSGN-L。
@@ -33,13 +33,13 @@ SKILL.md 第 3 步用的链接脚本（现在是模块 `coworker.dashboard.link_
 SKILL.md 用其中的 `index.html` 判断一个项目有没有站点、页面是不是最新（SKILL.md:33、SKILL.md:47）。
 用户想要一个固定的网址，网站由本机提供，打开就能进到任何一个项目的站点，并且不想为此搬动任何 spec 文件（PRD-A、PRD-B）。
 用户原话见 PRD 的 Overview。
-2026-12-06 的第一版为此另写了一个主页、另起了一个服务器；2026-12-13 改成和 coworker dashboard 同一个网站，原因记在 [SDD 的 ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)。
-coworker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站。
+2026-12-06 的第一版为此另写了一个主页、另起了一个服务器；2026-12-13 改成和 walter-worker dashboard 同一个网站，原因记在 [SDD 的 ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)。
+walter-worker dashboard 指 walter-worker 项目的分析面板，一个跑在本机 8099 端口上的网站。
 
 ## Solution
 
 现在的 skill 是一份 SKILL.md，它让 agent 按顺序做五步（DSGN-C）。
-skill 自己不提供网站，也不启动服务器：网站是 coworker dashboard 的，地址是 `http://localhost:8099/specs/`（PRD-A、PRD-C）。
+skill 自己不提供网站，也不启动服务器：网站是 walter-worker dashboard 的，地址是 `http://localhost:8099/specs/`（PRD-A、PRD-C）。
 agent 先确认主检出和页面是最新的，再运行 walter-worker 的链接脚本刷新项目列表，然后检查结果，把网址告诉用户。
 网站只链接到各项目自己的 `docs/book/html`，什么都不复制（PRD-B）。
 第一版的脚本 `spec_publish.py` 已经删掉（DSGN-J）。
@@ -52,7 +52,7 @@ agent 先确认主检出和页面是最新的，再运行 walter-worker 的链�
 
 skill 的目录里只有一个被 git 跟踪的文件：SKILL.md（旧脚本已按 ARD-D 删除）。
 五步都由读了 SKILL.md 的 agent 执行，本仓库没有替它执行这五步的代码。
-五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、plugin 里的 `build_sdd_site.py`（第二步）、`coworker.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
+五步里写明的命令有四条：`git pull --ff-only`（SKILL.md:44）、plugin 里的 `build_sdd_site.py`（第二步）、`ww.dashboard.link_specs`（第三步）和一条 `curl`（SKILL.md:64）。
 链接脚本从哪里来、用哪个 Python 运行，见 DSGN-G。
 部署目标由 SDD 的 [ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da) 决定，本 skill 只照着做。
 
@@ -67,7 +67,7 @@ SKILL.md 规定，说"deploy"、"publish"或"release"一个 spec 站点，指的
 GitHub Pages 是 GitHub 提供的静态网站托管，workflow 指 GitHub Actions 的自动化脚本。
 
 **DSGN-B 地址和归属。** 列表页是 `http://localhost:8099/specs/`，它列出每个项目；项目页是 `http://localhost:8099/specs/<project>/`（SKILL.md:24-25；PRD-A）。
-这个网站和 coworker dashboard 是同一个（SKILL.md:23-24；PRD-C）。
+这个网站和 walter-worker dashboard 是同一个（SKILL.md:23-24；PRD-C）。
 网站链接到每个项目自己的 `docs/book/html`，不复制任何文件（SKILL.md:26-27；PRD-B）。
 skill 不为 spec 站点另起服务器（SKILL.md:74；DSGN-I）。
 链接是 walter-worker 的 `web/specs/<项目>`，一个指向那个目录的符号链接（QUES-A）。
@@ -93,15 +93,15 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 差得更少只是 git 写文件的先后：它先写 `docs/book`，后写 `docs/features`，所以每次 clone 或 pull 之后 markdown 都新几毫秒。链接脚本和 dashboard 用同一个 5 秒。
 
 **DSGN-F linked worktree 里的做法。** 在 linked worktree 里，`/specs/` 不参与（SKILL.md:50；PRD-G）。
-SKILL.md 说 coworker dashboard 自己提供那个 worktree 的页面，页面比 markdown 旧时它会显示"pages out of date"（SKILL.md:50-52）。
+SKILL.md 说 walter-worker dashboard 自己提供那个 worktree 的页面，页面比 markdown 旧时它会显示"pages out of date"（SKILL.md:50-52）。
 这时 agent 问用户，在那个 worktree 里用同一条命令重建，告诉用户重建了哪个页面，然后停在这里，不做后面三步（SKILL.md:52-53）。
 用户不要重建时，什么都不重建，说明页面仍然是旧的，然后停下。页面本来就是最新的，就告诉用户，然后停下。
 这一段由 commit `3da0c77`（2026-12-13）加入。
 worktree 的页面在 dashboard 的 `/checkouts/<名字>/` 下；为什么加这一段是 UNKNOWN（QUES-G）。
 
-**DSGN-G 第三步：刷新项目列表。** agent 用 dashboard 自己的 Python，也就是 `~/.coworker/bin/python`，运行随它安装的模块 `coworker.dashboard.link_specs`（PRD-H）。
-不从 `coworker` 程序的第一行取 Python：安装路径里有空格时，那一行是 `#!/bin/sh`。
-它默认写到 `~/.coworker/web/specs`，就是 dashboard 提供页面的目录。原来用 `~/.coworker/deploy/` 下那个 clone 里的 `web/link_specs.py`：walter-worker 在 2026-12-25 移走了这个文件，留在旧 clone 里的那份写到没有人读的目录。命令失败就停下，告诉用户输出了什么。
+**DSGN-G 第三步：刷新项目列表。** agent 用 dashboard 自己的 Python，也就是 `~/.ww/bin/python`，运行随它安装的模块 `ww.dashboard.link_specs`（PRD-H）。`~/.ww` 里没有 `.walter-worker` 这个文件时，机器还没有搬家，改用 `~/.coworker`；下文的 `~/.ww` 都这样看。
+不从 `ww` 程序的第一行取 Python：安装路径里有空格时，那一行是 `#!/bin/sh`。
+它默认写到 `~/.ww/web/specs`，就是 dashboard 提供页面的目录。原来用 `~/.coworker/deploy/` 下那个 clone 里的 `web/link_specs.py`：walter-worker 在 2026-12-25 移走了这个文件，留在旧 clone 里的那份写到没有人读的目录。命令失败就停下，告诉用户输出了什么。
 SKILL.md 对这个脚本只有一句话：它把新项目链接上，去掉已经不存在的项目，并重写列表页（SKILL.md:59）。
 它扫描哪些目录、怎么认出主检出，见 QUES-A；它不改项目目录里的文件。
 SKILL.md 的 Test Scenarios 给了三个预期结果。
@@ -110,7 +110,7 @@ SKILL.md 的 Test Scenarios 给了三个预期结果。
 第三个：连跑两次，第二次给出同样的链接（SKILL.md:81；PRD-K）。
 
 **DSGN-H 第四步：检查。** 检查有两项（SKILL.md:62-65；PRD-I）。
-第一项，链接脚本的输出里，这个项目标着 `linked`，后面没有 `(pages out of date)`；并且 `~/.coworker/web/specs/<project>/index.html` 存在，因为 401 分不出项目在不在。
+第一项，链接脚本的输出里，这个项目标着 `linked`，后面没有 `(pages out of date)`；并且 `~/.ww/web/specs/<project>/index.html` 存在，因为 401 分不出项目在不在。
 第二项，运行 `curl -s -o /dev/null -w "%{http_code}" http://localhost:8099/specs/<project>/`，得到 200；dashboard 设了密码时得到 401。
 200 和 401 是 HTTP 状态码，分别表示"成功"和"需要登录"。
 401 只证明服务器在运行，不证明页面是对的：这时 agent 请用户自己打开页面，或者如实说没有看到页面（SKILL.md:65-66）。
@@ -212,7 +212,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：第 2 步，在 linked worktree 里"])
-  wtNote["这里不涉及 specs 网站：<br/>coworker dashboard 提供的是<br/>这个 worktree 自己的页面"]
+  wtNote["这里不涉及 specs 网站：<br/>walter-worker dashboard 提供的是<br/>这个 worktree 自己的页面"]
   wtOld{"dashboard 是否显示 pages out of date<br/>（页面比 markdown 旧）？"}
   wtAsk[/"问要不要重建"/]
   wtOk{"用户同意吗？"}
@@ -236,7 +236,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：3. 刷新项目列表"])
-  s3[["3. 用 dashboard 自己的 Python 运行<br/>coworker.dashboard.link_specs；不移动、<br/>不复制、不修改任何东西，也不启动别的服务器"]]
+  s3[["3. 用 dashboard 自己的 Python 运行<br/>ww.dashboard.link_specs；不移动、<br/>不复制、不修改任何东西，也不启动别的服务器"]]
   ran{"命令成功了吗？"}
   noRun(["停止：告诉用户命令输出了什么"])
   s4["4. 检查 link 脚本的输出，<br/>并确认网站目录里有这个项目的首页"]
@@ -309,15 +309,15 @@ skill 怎么安装到本机、整个 skill 工厂怎么组织，见 [parent desi
 ## Alternatives Considered
 
 继续用 GitHub Pages，或者继续用 8098 端口上单独的主页：都被否决，理由在 SDD 的 [ARD-DA](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-da)，本篇不重复。
-把 spec 放到 8099、让 coworker dashboard 换端口：2026-12-06 提问记录里的一个选项，用户没有选（会话 27f2734d）。
+把 spec 放到 8099、让 walter-worker dashboard 换端口：2026-12-06 提问记录里的一个选项，用户没有选（会话 27f2734d）。
 把 spec 挂在 dashboard 的 `/specs/` 路径下：2026-12-06 提问记录里的另一个选项，当时的说明是要改 walter-worker 的代码，用户没有选；2026-12-13 SDD 的 ARD-DA 改成了这个做法。
 每个 worktree 都列出来：用户没有选，选了只列主检出（ARD-B）。
 把各项目的站点搬到一个目录：用户明确说不要改文件位置（ARD-A）。
 
 ## Drawbacks
 
-coworker dashboard 没开着时看不到网站（SDD 的 ARD-DA 的代价一段）。
-skill 依赖另一个项目的脚本和 SKILL.md 里写死的模块名 `coworker.dashboard.link_specs`；那边改了，SKILL.md 要跟着改。
+walter-worker dashboard 没开着时看不到网站（SDD 的 ARD-DA 的代价一段）。
+skill 依赖另一个项目的脚本和 SKILL.md 里写死的模块名 `ww.dashboard.link_specs`；那边改了，SKILL.md 要跟着改。
 五步没有自动测试，做得对不对全靠 agent 照着 SKILL.md 做（Testing Decisions）。
 按 SKILL.md，新项目有了第一个站点后运行本 skill，链接脚本就把它链接上（SKILL.md:33、SKILL.md:59）；打开列表页时 dashboard 也会自己运行这个脚本（QUES-A）。
 
@@ -376,3 +376,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | 0.1.1 | 2026-12-26 | DSGN-E 和 Flow：新 5 秒以上才算过期；DSGN-G：用 `~/.coworker/bin/python` |
 | 0.1.2 | 2026-12-27 | 开头讲源文件和行号的一段加上 `REF` 锚点，供 PRD 引用；Implementation Decisions 里链接脚本的路径不再抄一遍，改成引用 DSGN-G；两处 SDD 的 ARD-DA 带上链接；DSGN-B 的「不另起服务器」注明 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 Risks and Mitigations、DSGN-I：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | DSGN-A、DSGN-G、DSGN-H 和 Flow：模块改成 `ww.dashboard.link_specs`，文件夹先看 `~/.ww`（walter-worker 的 ARD-Q） |

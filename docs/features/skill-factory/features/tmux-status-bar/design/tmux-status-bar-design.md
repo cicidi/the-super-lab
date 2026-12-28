@@ -31,7 +31,7 @@ last_verified: 2026-11-24
 
 skill 有 SKILL.md 和 `propose.sh`。后者把两个拟用的文件写到临时目录，样式照本机现行文件（ARD-M）；没有安装步骤。
 以前由 agent 按文字描述手工替换旧段落。2026-12-26 用本机的配置试了一次，这样做会删掉别的程序写在段落里的行，所以改成脚本。
-`status_info.sh` 只用 POSIX sh 和 tmux，不调用 git 和 coworker 命令，也不读 feature（ARD-M）。
+`status_info.sh` 只用 POSIX sh 和 tmux，不调用 git 和 ww 命令，也不读 feature（ARD-M）。
 
 ## Design
 
@@ -273,3 +273,4 @@ skill 本身在 git 跟踪的 `personal-skills/tmux-status-bar/SKILL.md`，用 `
 | 0.2.2 | 2026-12-27 | 风险表里新段落的插入位置改成和 DSGN-G 一致。Drawbacks 更正：脚本由 `propose.sh` 写出，不在 SKILL.md 里；风险表里检查 diff 的说法改成和 DSGN-F、SKILL.md 的 Step 3 一致 |
 | 0.2.3 | 2026-12-27 | 风险表两行不再抄检查 diff 和放新段落的规则，改成引用 DSGN-F、DSGN-G（SDD 的 ARD-EF） |
 | 0.3.0 | 2026-12-27 | 订正 DSGN-A：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

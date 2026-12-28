@@ -36,9 +36,9 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 |---|---|
 | 读文件、搜索、回答问题 | 没有改东西 |
 | `CLAUDE.local.md` 自己 | 不放行就没法补上 feature |
-| 系统临时目录，以及 `~/.claude/`、`~/.coworker/` 下的文件 | 不属于任何项目 |
-| 既不在 git 仓库里，也不在 `~/.coworker/project.yaml` 登记过的目录 | 不是项目。登记过的目录不是 git 仓库时，以登记的路径作根目录 |
-| 启动时设了环境变量 `COWORKER_FEATURE_GATE=off` 的会话 | 没有人在场回答问题的自动任务，由启动它的程序设置。这种会话也不写自动交接 |
+| 系统临时目录，以及 `~/.claude/`、`~/.ww/`（还没有搬家的机器上叫 `~/.coworker/`，下同）下的文件 | 不属于任何项目 |
+| 既不在 git 仓库里，也不在 `~/.ww/project.yaml` 登记过的目录 | 不是项目。登记过的目录不是 git 仓库时，以登记的路径作根目录 |
+| 启动时设了环境变量 `WW_FEATURE_GATE=off` 的会话 | 没有人在场回答问题的自动任务，由启动它的程序设置。这种会话也不写自动交接 |
 
 子 agent 改文件时同样检查。hook 自己出错时放行，不能因为脚本坏了就停掉所有工作。
 
@@ -47,8 +47,8 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 ## PIPE-H-J — 没有 feature 时怎么补
 
 1. 问用户这次要做什么。用户已经说清楚的，不重复问。子 agent 不能问用户，它停下来，把原因报告给主会话。
-2. 用 `coworker feature list` 和 tracker 的 `feature:<f>` 标签找现成的 feature。有合适的就用它；没有就提一个名字，请用户确认。
-3. 运行 hook 给出的命令 `coworker feature activate <f> -p <检出>`。新名字加 `--create`，它只登记名字，不建 `docs/features/<f>/` 目录；目录仍然等 Map 阶段确认后才建（PIPE-D）。
+2. 用 `ww feature list` 和 tracker 的 `feature:<f>` 标签找现成的 feature。有合适的就用它；没有就提一个名字，请用户确认。
+3. 运行 hook 给出的命令 `ww feature activate <f> -p <检出>`。新名字加 `--create`，它只登记名字，不建 `docs/features/<f>/` 目录；目录仍然等 Map 阶段确认后才建（PIPE-D）。
 4. 用 `research` skill 找齐背景：这个 feature 的 spec、最新一条交接、以前会话的笔记。
 5. 继续原来的修改，不用重启会话。
 
@@ -98,7 +98,7 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 
 除了人和依赖，都是当场算出来的，所以不会过时。某一项读不到就不写那一项，不影响其他的。
 
-人和依赖由 Claude 在工作中知道以后写进 feature 记录：`coworker feature edit <f> --add-person "名字|角色"`，`--add-dependency "名称|用来做什么"`。记录只在本机，不进 git，也不发到 tracker。
+人和依赖由 Claude 在工作中知道以后写进 feature 记录：`ww feature edit <f> --add-person "名字|角色"`，`--add-dependency "名称|用来做什么"`。记录只在本机，不进 git，也不发到 tracker。
 
 **以前讨论过的东西。** 会话笔记按仓库归类：同一个仓库的所有 worktree 用主检出的名字。hook 给出的搜索命令用这个名字，所以在哪个 worktree 里都能搜到别处会话的笔记。
 
@@ -106,7 +106,7 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 
 ## PIPE-H-N — 功能开关
 
-新加的行为和装好的每个 skill 都有开关。用户在 coworker dashboard 的 Flags 页，或者用 `coworker flag on|off <名字>` 开关（ARD-DF）。开关存在本机的 `~/.coworker/flags.json`，文件里没写的按默认值。
+新加的行为和装好的每个 skill 都有开关。用户在 walter-worker dashboard 的 Flags 页，或者用 `ww flag on|off <名字>` 开关（ARD-DF）。开关存在本机的 `~/.ww/flags.json`，文件里没写的按默认值。
 
 | 开关 | 默认 | 管什么 |
 |---|---|---|
@@ -134,3 +134,4 @@ walter-worker 的 hook 由它自己的 `tests/hooks/` 和 `tests/python/` 测。
 | 0.1.1 | 2026-12-27 | PIPE-H-L 提到交接格式的两处注明并链到 PIPE-H-E（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | PIPE-H-K 里的 PIPE-H-J 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 PIPE-H-N：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |

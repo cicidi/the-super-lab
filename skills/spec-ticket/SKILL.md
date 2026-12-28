@@ -74,12 +74,13 @@ None of these design files has an Open Questions table → nothing blocks; say s
 ### 3. Tracker (DSGN-C)
 
 Ask walter-worker first (shared with wayfinder and implement):
-`coworker tracker resolve --project "$(git rev-parse --show-toplevel)"`. It applies walter-worker's
+`ww tracker resolve --project "$(git rev-parse --show-toplevel)"`. It applies walter-worker's
 tracker order (install-and-uninstall DSGN-E: the project's own `tracker:` line, then the
 `tracker_repo` option when that repo is private and `gh` is logged in, else the local tracker) and
 prints one JSON object: `{"kind", "repo", "path", "host_label", "source", "message"}`.
 - `kind` `github` → GitHub issues of `repo` (`owner/repo`; empty → the current repo); `jira` → Jira;
-  `local` → the local tracker under `path` (normally `~/.coworker/tracker`). Any other `kind` → stop
+  `local` → the local tracker under `path` (normally `~/.ww/tracker`; on a machine that has not moved,
+  `~/.ww` in this file is `~/.coworker`). Any other `kind` → stop
   with an error.
 - `host_label` (`host:<machine name>`) → the host label of the github adapter. Empty → create issues
   without a host label and say so in the report.
@@ -88,10 +89,10 @@ prints one JSON object: `{"kind", "repo", "path", "host_label", "source", "messa
   warning at the top of the report, after any `message`: the tickets are on this machine, not in the
   private tracker SDD expects (ARD-V).
 
-**Fallback.** When `coworker` is not on PATH, has no `tracker` command, exits non-zero, or does not
+**Fallback.** When `ww` is not on PATH, has no `tracker` command, exits non-zero, or does not
 print one JSON object: look for a line `tracker: <value>` in the project's `CLAUDE.local.md`,
 then in `~/.claude/CLAUDE.md`; the first one found wins. Neither → `local`, with the local tracker under
-`~/.coworker/tracker`. The host label is `host:` plus the `name:` value of `~/.coworker/machine.yaml`;
+`~/.ww/tracker`. The host label is `host:` plus the `name:` value of `~/.ww/machine.yaml`;
 with no such file, or no `name:` value in it, create issues without a host label and say so in the report.
 Values: `github` (the current repo's issues), `github:<owner>/<repo>` (that repo's issues; SDD uses
 one private repo in this form, spec-ticket ARD-T), `jira`, `local`. Any other value → stop with an error.
@@ -204,7 +205,7 @@ All three implement: **find** (by exact title), **create** (with parent and bloc
 ### local (DSGN-J)
 
 Dir: `<path>/<f>/issues/`, where `<path>` is the local tracker root from step 3 (normally
-`~/.coworker/tracker`); it is outside every repository and stays on this machine. wayfinder's
+`~/.ww/tracker`); it is outside every repository and stays on this machine. wayfinder's
 local map and briefs share the folder (`<path>/<f>/map.md`, `issues/NN-<slug>.md`).
 Parent file `_feature.md`; child file `IMPL-X-<slug>.md`, or `IMPL-X.md` when the slug is empty.
 Slug: lowercase the IMPL title (the part after `IMPL-X — `), replace each run of non-`a-z0-9`
@@ -314,7 +315,7 @@ No map → the parent ticket `[<f>] feature`. Neither → `handoff` and `ticket`
 first (step 7.1, links only); `resume` creates nothing and reports that the feature has no tracker
 record yet. The main issue never changes: when a feature with a parent ticket later needs a map, wayfinder
 adds the map labels and body to that same issue. After finding or creating it, record it:
-`coworker feature edit <f> --tracker-issue <owner>/<repo>#<n>`, then `coworker feature activate <f> -p <checkout>`.
+`ww feature edit <f> --tracker-issue <owner>/<repo>#<n>`, then `ww feature activate <f> -p <checkout>`.
 
 `<f>` is the feature's own slug (a sub-feature uses its own name, as in its frontmatter; its document
 paths are the real ones, `docs/features/<parent>/features/<f>/…`). It comes
@@ -377,7 +378,7 @@ The session id is in the session's start message (`Session <id>`). It tells the 
 has written its handoff; without it they add an automatic one.
 Commands are complete and can be copied and run; paths are absolute; a list defined elsewhere is named with its file (SDD ARD-DD).
 People and dependencies do not go in the handoff. Put them in the feature record once, as soon as you learn them:
-`coworker feature edit <f> --add-person "<name>|<role>"` and `--add-dependency "<name>|<what for>"`. New sessions are given them. Never copy a key, token or password into it.
+`ww feature edit <f> --add-person "<name>|<role>"` and `--add-dependency "<name>|<what for>"`. New sessions are given them. Never copy a key, token or password into it.
 A handoff titled `（自动生成）` was written by a script after its session closed: check it against git before
 relying on it, and read the latest hand-written one too.
 
@@ -408,7 +409,7 @@ comment bodies into real newlines and break the JSON (seen 2026-12-07).
 ### local tracker (offline and tests)
 
 The anchor is `<path>/<f>/map.md` (wayfinder) or `<path>/<f>/issues/_feature.md`, with `<path>`
-the local tracker root from step 3 (normally `~/.coworker/tracker`).
+the local tracker root from step 3 (normally `~/.ww/tracker`).
 ticket = same condition as above; no anchor file yet → write `_feature.md` first (links only). Then
 create `<path>/<f>/issues/TICKET-NN-<slug>.md`: `NN` is the next unused two-digit number among the
 `TICKET-` files, `<slug>` is made as in the local adapter (empty → `TICKET-NN.md`). Never overwrite a
@@ -441,7 +442,7 @@ of that file, in the same words; an issue number becomes the file name without `
 - **resume:** read the last `## Handoff` block of `map.md` (none there → of `_feature.md`), list the tickets with `Status: claimed`, append
   `branch: <branch> @ <worktree> — <goal of this session>` to the anchor file, give the recap.
 
-Do not run `coworker feature edit --tracker-issue` for a local anchor: it takes a GitHub issue.
+Do not run `ww feature edit --tracker-issue` for a local anchor: it takes a GitHub issue.
 Nothing here is committed.
 
 ### jira: the five operations (never tested)
@@ -453,7 +454,7 @@ handoff format are the ones above. There is no host label and no wayfinder map o
 
 - **Anchor:** the feature's Epic `[<f>] feature`: map file first, then search by label and exact
   summary. None → `ticket` and `handoff` create it first (step 7.1); `resume` reports there is no
-  record yet. Do not write it to `coworker feature edit --tracker-issue`, which takes a GitHub issue.
+  record yet. Do not write it to `ww feature edit --tracker-issue`, which takes a GitHub issue.
 - **comment:** `POST /rest/api/3/issue/KEY/comment` with `{"body": <ADF>}`.
 - **read comments:** `GET /rest/api/3/issue/KEY/comment?orderBy=-created&maxResults=100`; page with
   `startAt`. The text is in the ADF `text` nodes.

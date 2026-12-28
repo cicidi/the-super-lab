@@ -42,7 +42,7 @@ One website for the whole project. Entry: `docs/book/html/index.html`.
 - Each spec HTML page is one line in the directory.
 - The directory opens a feature. It does not dump every feature's pages into one flat list with no feature.
 - Inside a feature, the left column is that feature's directory. The right column is the page.
-- Every page is reachable from the entry. The site is deployed to `http://localhost:8099/specs/<project>/`, beside the coworker dashboard, with `/spec-publish`; not to GitHub Pages (ARD-DA).
+- Every page is reachable from the entry. The site is deployed to `http://localhost:8099/specs/<project>/`, beside the walter-worker dashboard, with `/spec-publish`; not to GitHub Pages (ARD-DA).
 - The left directory shows hierarchy and numbers: 1 prd, 2 decision-history, 3 design, 4 impl plan, 5 test plan, 6 how to, 10 sub-feature (ARD-BI). Design parts and the reader expand under 3. Sub-features expand under 10. Pipeline has no HTML page.
 - Every directory line, its number included, uses one font, size and weight. Each line keeps the same left column for the expand mark (empty on a leaf), so one level lines up (ARD-CS).
 - When a page opens, every branch of the directory is closed; a click opens it (ARD-DM).

@@ -83,7 +83,7 @@
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>拼写错误、一行改动这类小任务，以及需求已写得毫无歧义的任务，不用本 skill（SKILL.md 的 When NOT to Use 一节）。 已经在写代码时遇到 bug，走本 skill 查 bug 的方法（<a class="id-ref" href="#PRD-AA">PRD-AA</a>）；合并前 SKILL.md 写的是改用 <code>/bug</code>（同一节）。对话里没找到用户划这条范围的原话，出处属于 UNKNOWN。 prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill，不并进来（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-O">ARD-O</a>）。 值班时的分流和找先例、决策依赖图、三段式版本号，不在这次范围内（tracker 地图 cicidi/agent-job-tracker#17）。</p>
 <h3 id="resources-needed">Resources Needed</h3>
-<p>限制：入口最多追问两题（<a class="id-ref" href="#PRD-X">PRD-X</a>）；深入调查不改线上的东西（<a class="id-ref" href="#PRD-AB">PRD-AB</a>）。偏好：有推荐做法的就直接做，只在关键问题上问用户（<a class="id-ref" href="#PRD-R">PRD-R</a>）。时间：not apply，用户没有给期限。 人力：访谈和比较方案要用户回答问题，一次一个（<a class="id-ref" href="#PRD-D">PRD-D</a>）；无人值守调研不需要人（<a class="id-ref" href="#PRD-M">PRD-M</a>）。 工具：Design spec 分支最后交给 spec-write 写实现计划（<a class="id-ref" href="#PRD-U">PRD-U</a>，SKILL.md 的 B7 一节）。 在 SDD 仓库里，B5 还要用到 spec-write（<a class="id-ref" href="#PRD-O">PRD-O</a>）。 资源：搜以前的会话要用 walter-worker 的 <code>coworker</code> 命令行工具，探索型的公开搜索要用 last30days 插件。这两样没装时怎么办，见 design 的 <a href="../design/research-design.html">DSGN-S</a>。</p>
+<p>限制：入口最多追问两题（<a class="id-ref" href="#PRD-X">PRD-X</a>）；深入调查不改线上的东西（<a class="id-ref" href="#PRD-AB">PRD-AB</a>）。偏好：有推荐做法的就直接做，只在关键问题上问用户（<a class="id-ref" href="#PRD-R">PRD-R</a>）。时间：not apply，用户没有给期限。 人力：访谈和比较方案要用户回答问题，一次一个（<a class="id-ref" href="#PRD-D">PRD-D</a>）；无人值守调研不需要人（<a class="id-ref" href="#PRD-M">PRD-M</a>）。 工具：Design spec 分支最后交给 spec-write 写实现计划（<a class="id-ref" href="#PRD-U">PRD-U</a>，SKILL.md 的 B7 一节）。 在 SDD 仓库里，B5 还要用到 spec-write（<a class="id-ref" href="#PRD-O">PRD-O</a>）。 资源：搜以前的会话要用 walter-worker 的 <code>ww</code> 命令行工具，探索型的公开搜索要用 last30days 插件。这两样没装时怎么办，见 design 的 <a href="../design/research-design.html">DSGN-S</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -174,6 +174,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>订正 <a class="id-ref" href="#PRD-AA">PRD-AA</a>、<a class="id-ref" href="#PRD-X">PRD-X</a>、Resources Needed：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
 </tr>
 </tbody></table></div>
       </div>
