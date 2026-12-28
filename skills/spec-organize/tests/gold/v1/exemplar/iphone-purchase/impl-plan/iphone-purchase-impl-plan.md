@@ -6,10 +6,10 @@ state: draft
 
 ## Global Constraints
 
-- 用户事实只来自上下文包；没有的不编造，写法见 design 的[术语](../design/iphone-purchase-design.md#术语)。
+- 用户事实只来自上下文包；没有的怎么写，见 design 的[术语](../design/iphone-purchase-design.md#术语)。
 - 选候选时遵守 design 的 [Implementation Decisions](../design/iphone-purchase-design.md#implementation-decisions)；硬条件有哪些，见 [DSGN-J](../design/iphone-purchase-design.md#implementation-decisions)。
 - 先读后写：先核实，再输出推荐与下单步骤。
-- design 的 [Open Questions](../design/iphone-purchase-design.md#open-questions) 里标为阻塞的问题没有答案前，不得给出最终型号参数或确认总价。
+- design 的 [Open Questions](../design/iphone-purchase-design.md#open-questions) 开头点名的五个问题没有答案前，不得给出最终型号参数或确认总价，也不得下单。
 - 不做 [PRD](../prd/iphone-purchase-prd.md#out-of-scope) 的 Out of Scope 里的事。
 
 ## Acceptance Criteria

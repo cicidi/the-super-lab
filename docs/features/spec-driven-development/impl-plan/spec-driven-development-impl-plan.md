@@ -76,7 +76,7 @@ last_verified: 2026-12-27
 
 ## IMPL-E — 自己跑一遍评测
 
-**Status:** in progress: 评测已跑完，报告已生成；TST-V 还差 1 篇（15 篇过了 14 篇）；TST-F 的中途改主意三次只过一次
+**Status:** in progress: 评测已跑完，报告已生成；TST-F 通过（2026-12-27）；TST-V 还差 1 篇（15 篇过了 14 篇）
 
 **目标：** 跑基线评测：`grill.skills: []`，输入是 iPhone 案例的需求和背景资料（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)）。
 
@@ -690,7 +690,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BJ — 已有的重复改成引用
 
-**Status:** in progress
+**Status:** in progress: 清单都改完了，范例也改了（a6d8c6ca）；还差用户认可改过的范例（TST-D）
 
 **目标：** `docs/features/` 里已有的重复，按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 `REF` 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，`import-skills/` 不改；spec 和 skill 之间的那一份照旧各写一遍。认可过的范例 `gold/v1/exemplar/` 也照这条改（用户 2026-12-27 说「可以」，会话 3dad7f41），改完重跑 TST-D、TST-H 的干净范例和 TST-F 的中途改主意。一组是一个 feature 的文档，每组一个 PR。
 
@@ -702,7 +702,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BK — design 的代码细节写到哪一层
 
-**Status:** in progress
+**Status:** done 2026-12-27 (PR #116)
 
 **目标：** 按 [ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)：document-standard 的 DSGN-H 写上新的分界；skill 一侧写在 `SPEC-STANDARD.md` 的第 2 章，`SPEC-SCOPE.md`、`CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md`，和 spec-write、spec-review、spec-organize、spec-ingest、implement 的正文跟着改，能引用的引用第 2 章；skill 契约和各 skill 的 design 里照这些文件画的流程图跟着改。已有文档里比这一层更深的细节，这个任务不删也不改写。
 
@@ -714,7 +714,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BL — 做完的留在正文，带状态标记
 
-**Status:** in progress
+**Status:** done 2026-12-27 (PR #116)
 
 **目标：** 按 [ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)：document-standard 的 DSGN-E 写上「做完的留在正文」；skill 一侧写在 `SPEC-STANDARD.md` 的「Finished items stay」一节，`CONTENT-PRIORITY.md` 引用它，spec-write 和 spec-review 的正文各写一句；MUST 清单加这一条；skill-factory 里回答已经给出、却不以「已定」开头的 12 行问题补上标记。任务和用例里面的记录不删；以前删掉的行不补回来。
 
@@ -726,7 +726,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BM — 做 spec 的事从 spec-write 开始
 
-**Status:** in progress
+**Status:** done 2026-12-27 (a6d8c6ca)
 
 **目标：** 按 [ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)：spec-write 的 design 加 DSGN-G 和「起点：第 0 步」一图；`skills/spec-write/SKILL.md` 加第 0 步，description 写上做 spec 的事从这里开始，第 14 步写明由它调用 spec-review；README 和 `skills/SDD-DELIVERABLES.md` 写明从 spec-write 开始；加一个测试查这些写法。wayfinder 的 description 和正文、第一个 feature 目录由谁建，这个任务不改。
 
@@ -738,7 +738,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 ## IMPL-BN — 模型判的用例重复跑
 
-**Status:** in progress
+**Status:** done 2026-12-27 (a6d8c6ca)
 
 **目标：** 按 [ARD-EJ](../decision-history/spec-driven-development-decision-history.md#ard-ej)：重复跑的规则写在 test-plan 的 Scoring 一节，TST-F、TST-H、TST-I、TST-V 引用它。`tools/claude_cli.py` 加一个算通过的函数；语义案例的执行器 `skills/spec-review/tests/run_semantic_cases.py` 和 `tools/run_judged_cases.py` 的 `f` 都用它，默认各跑 3 次，`--runs` 可以改；`tools/run_readability.py` 算一篇文档也用它，行为不变。复核的脚本 `tools/judge_claude.py`、push 前的钩子，以及 `run_judged_cases.py` 的 `s` 和 `p`，这个任务不改。
 

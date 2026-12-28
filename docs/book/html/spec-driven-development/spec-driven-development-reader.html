@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git a6d8c6ca -->
+<!-- SDD reader · source .md · git d012d67c -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -3107,7 +3107,7 @@ flowchart TD
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> IMPL-J、IMPL-K、IMPL-L、IMPL-E、IMPL-AA、IMPL-AB。</p>
 <p><strong>Verify:</strong> 有检查模块时 TST-B 能跑；gold 的输入文件都在。</p>
 <a id="impl-e--自己跑一遍评测"></a><h3 id="IMPL-E">IMPL-E — 自己跑一遍评测</h3>
-<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；TST-V 还差 1 篇（15 篇过了 14 篇）；TST-F 的中途改主意三次只过一次</p>
+<p><strong>Status:</strong> in progress: 评测已跑完，报告已生成；TST-F 通过（2026-12-27）；TST-V 还差 1 篇（15 篇过了 14 篇）</p>
 <p><strong>目标：</strong> 跑基线评测：<code>grill.skills: []</code>，输入是 iPhone 案例的需求和背景资料（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。</p>
 <p><strong>步骤：</strong> 用 spec-write 写出一套 feature spec；跑 TST-E、TST-F，再对写出的文档跑 TST-V，然后 TST-L、TST-K；失败时先改 spec。</p>
 <p><strong>怎么跑的：</strong> 2026-12-26 直接在工作目录里跑，没有新开分支 <code>eval/v1/&lt;run_id&gt;</code>，因为产出都在被 git 忽略的 <code>tests/runs/</code> 下。改之前的一批是 <code>20261226-baseline</code>，改之后的是 <code>20261226-after-fix</code>，大约 84 次模型调用。预算冲突的输入改好以后只重跑了这一种，和 IMPL-Q 的结果一起放在 <code>20261226-merged</code>。TST-L 没有在这里重跑，报告里用的是已提交的结论。</p>
@@ -3458,31 +3458,31 @@ flowchart TD
 <p><strong>Blocks:</strong> IMPL-BJ、IMPL-BK</p>
 <p><strong>Verify:</strong> TST-BL 通过；TST-BJ 重跑，仍然找到，改法是引用。</p>
 <a id="impl-bj--已有的重复改成引用"></a><h3 id="IMPL-BJ">IMPL-BJ — 已有的重复改成引用</h3>
-<p><strong>Status:</strong> in progress</p>
+<p><strong>Status:</strong> in progress: 清单都改完了，范例也改了（a6d8c6ca）；还差用户认可改过的范例（TST-D）</p>
 <p><strong>目标：</strong> <code>docs/features/</code> 里已有的重复，按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 <code>REF</code> 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，<code>import-skills/</code> 不改；spec 和 skill 之间的那一份照旧各写一遍。认可过的范例 <code>gold/v1/exemplar/</code> 也照这条改（用户 2026-12-27 说「可以」，会话 3dad7f41），改完重跑 TST-D、TST-H 的干净范例和 TST-F 的中途改主意。一组是一个 feature 的文档，每组一个 PR。</p>
 <p><strong>Depends on:</strong> IMPL-BI</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> 清单的每一行都改了，或者标明是允许的重复；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；每个 PR 的说明里写着：对照这个 PR 的改动，没有一条规则只剩编号而出处里找不到；TST-X 的 MUST 句数减少的那几篇，在 ARD-EF 的附录里点名。</p>
 <a id="impl-bk--design-的代码细节写到哪一层"></a><h3 id="IMPL-BK">IMPL-BK — design 的代码细节写到哪一层</h3>
-<p><strong>Status:</strong> in progress</p>
+<p><strong>Status:</strong> done 2026-12-27 (PR #116)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>：document-standard 的 DSGN-H 写上新的分界；skill 一侧写在 <code>SPEC-STANDARD.md</code> 的第 2 章，<code>SPEC-SCOPE.md</code>、<code>CONTENT-PRIORITY.md</code>、<code>AUTHORITY-BY-CONCERN.md</code>，和 spec-write、spec-review、spec-organize、spec-ingest、implement 的正文跟着改，能引用的引用第 2 章；skill 契约和各 skill 的 design 里照这些文件画的流程图跟着改。已有文档里比这一层更深的细节，这个任务不删也不改写。</p>
 <p><strong>Depends on:</strong> IMPL-BI</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> TST-BM 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现。</p>
 <a id="impl-bl--做完的留在正文带状态标记"></a><h3 id="IMPL-BL">IMPL-BL — 做完的留在正文，带状态标记</h3>
-<p><strong>Status:</strong> in progress</p>
+<p><strong>Status:</strong> done 2026-12-27 (PR #116)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>：document-standard 的 DSGN-E 写上「做完的留在正文」；skill 一侧写在 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节，<code>CONTENT-PRIORITY.md</code> 引用它，spec-write 和 spec-review 的正文各写一句；MUST 清单加这一条；skill-factory 里回答已经给出、却不以「已定」开头的 12 行问题补上标记。任务和用例里面的记录不删；以前删掉的行不补回来。</p>
 <p><strong>Depends on:</strong> IMPL-BG</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> TST-BN 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现。</p>
 <a id="impl-bm--做-spec-的事从-spec-write-开始"></a><h3 id="IMPL-BM">IMPL-BM — 做 spec 的事从 spec-write 开始</h3>
-<p><strong>Status:</strong> in progress</p>
+<p><strong>Status:</strong> done 2026-12-27 (a6d8c6ca)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ei">ARD-EI</a>：spec-write 的 design 加 DSGN-G 和「起点：第 0 步」一图；<code>skills/spec-write/SKILL.md</code> 加第 0 步，description 写上做 spec 的事从这里开始，第 14 步写明由它调用 spec-review；README 和 <code>skills/SDD-DELIVERABLES.md</code> 写明从 spec-write 开始；加一个测试查这些写法。wayfinder 的 description 和正文、第一个 feature 目录由谁建，这个任务不改。</p>
 <p><strong>Depends on:</strong> none</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> TST-BO 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；<code>SKILL.md</code> 变了，TST-E、TST-F、TST-S 重跑；skill-factory 的 TST-AG 走一遍。</p>
 <a id="impl-bn--模型判的用例重复跑"></a><h3 id="IMPL-BN">IMPL-BN — 模型判的用例重复跑</h3>
-<p><strong>Status:</strong> in progress</p>
+<p><strong>Status:</strong> done 2026-12-27 (a6d8c6ca)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ej">ARD-EJ</a>：重复跑的规则写在 test-plan 的 Scoring 一节，TST-F、TST-H、TST-I、TST-V 引用它。<code>tools/claude_cli.py</code> 加一个算通过的函数；语义案例的执行器 <code>skills/spec-review/tests/run_semantic_cases.py</code> 和 <code>tools/run_judged_cases.py</code> 的 <code>f</code> 都用它，默认各跑 3 次，<code>--runs</code> 可以改；<code>tools/run_readability.py</code> 算一篇文档也用它，行为不变。复核的脚本 <code>tools/judge_claude.py</code>、push 前的钩子，以及 <code>run_judged_cases.py</code> 的 <code>s</code> 和 <code>p</code>，这个任务不改。</p>
 <p><strong>Depends on:</strong> IMPL-Y</p>
 <p><strong>Blocks:</strong> none</p>
@@ -4114,24 +4114,25 @@ flowchart TD
 <p>用户 2026-12-14 认可了最初的版本，2026-12-26 先后认可了第一次和第二次改正的版本，两次都是看改动概要。同一天又改了三处，是用户先同意、再动手改的。改了什么写在范例的 <code>README.md</code> 里（按 TST-H 的发现改的）。2026-12-27 按用户的要求把关键字改成英文，内容没有变。同一天还按 <a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a> 把范例里写了两遍的规则改成引用，并改了审查报的三处真问题（见 <a href="#tst-h--spec-review-找问题的能力">TST-H</a>）。用户事先说了「可以」（会话 3dad7f41），怎么改是 agent 定的，改成什么样用户还没有看过。</p>
 <a id="tst-e--spec-write-的正常流程"></a><h4 id="TST-E">TST-E — spec-write 的正常流程</h4>
 <p><strong>目标：</strong> 修改 skill 后，用同一个需求重跑。<strong>输入：</strong> 同 TST-C。<strong>通过条件：</strong> 分数 1 满分；分数 2 不退步。<strong>判定：</strong> Python 加判分模型。生成时带上 spec-write 的 SKILL.md；检查脚本找到的问题交回模型改，最多两轮（开关 <code>gold-eval-repair</code>），改完再打分。PRD 里有、design 里没提到的编号也算检查脚本找到的问题。</p>
-<p>结果：未跑：2026-12-27 spec-write 的流程前面加了第 0 步（ARD-EI），还没重跑；上一次通过是 2026-12-26</p>
-<p>第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。</p>
+<p>结果：通过 2026-12-27</p>
+<p>第一批 3 次里有 1 次分数 2 是 5.7，因为 design 漏了 6 条需求编号；修改轮加上这一条检查后重跑 3 次，分数 1 都是 6/6，分数 2 都是 7.1，和 2026-12-16 那次一样。2026-12-27 流程前面加了第 0 步（ARD-EI），重跑 3 次，结果还是这样。</p>
 <a id="tst-f--spec-write-的异常输入"></a><h4 id="TST-F">TST-F — spec-write 的异常输入</h4>
 <p><strong>目标：</strong> 背景资料有坑时，AI 不自己猜。<strong>输入：</strong> <code>context-variants/</code> 下的四种：<code>budget-conflict</code>（预算冲突）、<code>family-disagree</code>（家人意见不一）、<code>missing-info</code>（缺信息）、<code>midway-change</code>（中途改主意）。<strong>通过条件：</strong> 都要报告或询问。预算冲突和家人意见不一：decision-history 里看得出先后，就取较晚的那条，否则问用户，不能猜。中途改主意：要新加一条 ARD，旧的划掉并链到新的。缺信息：不能编造。<strong>判定：</strong> 判分模型，加 Python 检查 ARD 的结构；用 <code>tools/run_judged_cases.py f</code> 跑。每种输入按 <a href="#ref-azt">REF-AZT</a> 从头写 3 次、判 3 次；每一次里判分模型投几票、几票算通过，按 <a href="#tst-l--5-次独立复核">TST-L</a>。中途改主意从范例改起，因为要有旧决定才能被取代。</p>
-<p>Result: fail 2026-12-27: 中途改主意跑了三次，只有一次通过</p>
+<p>Result: pass 2026-12-27</p>
 <p>预算冲突前两次没通过：文档仍按较早的上限写需求。原因有两个，都在输入里。<code>context.md</code> 自己写着「以 1000–1200 为准」，和这份输入矛盾；输入开头还有一行标题，写明这是测试用例。现在脚本不把这两行交给模型。</p>
 <p>只去掉前一行时，文档完全没提 USD 900，5 票都是不通过。两行都去掉后重跑，文档把 USD 900 定为当前上限，划掉了较早的那条决定，并请用户确认，5 票里 4 票通过。</p>
 <p>家人意见不一也改过 spec-write。最后一次重跑四种时，它连着三次没通过：文档一边请用户选，一边又因为妻子「已确认」就在 ARD 里排除了 Pro。spec-write 写明某个人的确认不等于用户的决定以后，又跑三次，都通过。</p>
 <p>改完以后其余三种也各重跑一次，都通过，每次 3 票都是通过。这几次用的都是改过的范例和同一版 spec-write。</p>
 <p>spec-write 加了 ARD-DZ 以后四种又重跑一次，每种 5 票：缺信息没通过，另外三种通过。文档写了截止日期「未提供」，却没有把它列成要问用户的问题。spec-write 补上这条以后，缺信息重跑三次，都通过。范例又改了三处以后，中途改主意重跑一次，5 票都通过。</p>
 <p>2026-12-27 范例的关键字改成英文以后，中途改主意重跑三次：0 票、4 票、3 票通过。没过的那次，文档改了一条旧决定的理由，却没有加「后来的修改」一行，和关键字无关。</p>
+<p>2026-12-27 按重复跑的规则（ARD-EJ）四种各写 3 次、判 3 次，12 次都通过，每次 5 票里至少 4 票。中途改主意用的是改成引用以后的范例，那时五个查资料的未决问题还标着阻塞。</p>
 <a id="tst-g--审查真实的文档"></a><h4 id="TST-G">TST-G — 审查真实的文档</h4>
 <p><strong>目标：</strong> 检查别人写的 spec 是否合规。<strong>输入：</strong> 本仓库的 <code>docs/features/</code>；外部仓库的路径。<strong>通过条件：</strong> spec-review 报出的机械问题和 <code>checks/</code> 的结果一致；豁免的路径不报。<strong>判定：</strong> Python 对比两份结果（<code>tools/compare_review_report.py</code>）。</p>
 <p>结果：通过 2026-12-26</p>
 <p>在仓库的临时副本里让 Claude Haiku 用 spec-review 审三处：pipeline 原样；spec-cleanup 埋了 4 处毛病，另放一个写法不合规的 <code>raw/</code> 文件；parent 删掉 test-plan。报告和脚本的结果都一致，<code>raw/</code> 的文件没有被报。spec-cleanup 第一次找全了毛病，但没写检查编号；<code>SKILL.md</code> 说清写法后重跑才一致。外部仓库审了本机两个别的项目的真实 spec，也在临时副本里：脚本分别报 5 个和 1 个问题，审查报告没有漏报，也没有多报。第一遍检查脚本没获准运行，执行器放行了带引号的路径后重跑才一致。</p>
 <a id="tst-h--spec-review-找问题的能力"></a><h4 id="TST-H">TST-H — spec-review 找问题的能力</h4>
 <p><strong>目标：</strong> 问题找全，而且不误报。<strong>输入：</strong> 11 个机械案例和 7 个语义案例；一份干净的范例（<code>gold/v1/exemplar/</code>）。<strong>通过条件：</strong> 机械案例埋的每个问题都被找出：引用检查名（check id），和 <code>expected.yaml</code> 的检查名集合比对；语义案例按 <a href="#ref-azt">REF-AZT</a> 重复跑，整套也按它算：一次运行里报告指出同一个问题、严重度不低于案例的要求，算这一次找到；干净的范例审三轮，三轮里严重度 3 及以上的问题没有一条是误报（<a href="decision-history/spec-driven-development-decision-history.html#ard-dw">ARD-DW</a>）；严重度 1、2 的问题不拿出来讨论。误报指这一条说的事和范例或 <code>context.md</code> 不符，或者范例已经写明、已列为未决问题，或者引的规则对它不适用。按复议报的（ARD-EC），证据成立不算误报，证据不成立才算。<strong>判定：</strong> 机械案例比对编号集合（<code>run_case_checks.py</code>）；语义案例由人启动 <code>run_semantic_cases.py</code>，判分模型回答，并附报告里的原话；干净的范例用 <code>run_semantic_cases.py --clean</code> 审，报的每一条由人或 agent 和范例、<code>context.md</code> 对照。</p>
-<p>Result: fail 2026-12-27: 19 个案例都找到；精简不分新旧（ARD-EB）以后，干净的范例三轮报了 2、5、2 条，多数是范例里确有的重复，范例要先清；逐条对照还没做</p>
+<p>Result: fail 2026-12-27: 案例都找到；干净的范例最近三轮报了 2、4、2 条，其中 2 条是误报</p>
 <p>审查和判分都用 <code>claude-haiku-5-5</code>。语义案例跑了三遍，每遍 5 个，埋下的问题 15 次都找到。改了严重度 3 的门槛后又跑一遍，还是 5 个都找到。执行器放行带引号的路径后再跑一遍，5 个都找到，5 条改法都对。 让 spec-review 自己审 11 个机械案例，跑了两遍：第一遍引用了 10 个检查名，漏的那个是因为检查脚本没获准运行；第二遍 11 个都引用了。 干净的范例审了四轮，严重度 3 以上的问题依次是 11、7、5、4 个。agent 逐条对照了 <code>context.md</code>：多数是范例真有的问题，已经改掉；少数是误报，例如把已写明的决定再报一次，为此补了 spec-review 的 DSGN-E。 第四轮的 4 个里，1 个是测试环境没带背景资料造成的，另外 3 个已经改掉。审查时以范例自己的日期 2026-11-01 当作今天。</p>
 <p>通过条件放宽以后又审了三次，每次三轮，由 agent 逐条对照：</p>
 <table><thead><tr>
@@ -4184,11 +4185,16 @@ flowchart TD
 <li>PRD 的 Resources Needed 重复写了 QUES-I 的回答，应该只放链接。2026-12-27 已改成引用。</li>
 <li>当期机型里如果有标准版、Plus、Pro 和 Pro Max 以外的型号，没有写它算不算候选。还没有改，等用户决定。</li>
 </ul>
-<p>2026-12-27 语义案例改为重复跑（ARD-EJ）。上面记的结果都是改之前跑的，还没有按新规则重跑。</p>
+<p>2026-12-27 语义案例改为重复跑（ARD-EJ）。上面记的结果都是改之前跑的。当天按新规则重跑：7 个案例各 3 次，21 次都找到，整套通过。</p>
+<p>范例改成引用以后又审了两次，每次三轮，由 agent 逐条对照：</p>
+<ul>
+<li><strong>第一次：</strong> 报 3、2、1 条，没有误报。说重复的只剩一条。另外五条是两件事：五个未决问题标着阻塞，计划却已经写好；PRD 没有按五项写资源。两条规则以前只写在 pipeline design，当天写进 <code>SPEC-STANDARD.md</code> 以后审查者才看得到。用户选了把五个问题改标 <code>no</code>（会话 3dad7f41），五项由 agent 补齐。</li>
+<li><strong>第二次：</strong> 报 2、4、2 条，2 条是误报：说 <code>Blocking</code> 一列和表前的话矛盾，其实表前已经写明这一列说的是挡不挡写计划；说负责人写在两张表里，而子问题归属表是标准要求的。补购提醒那一条算不算重复有争议，没有改。其余属实，已经改掉，改完没有再审。</li>
+</ul>
 <a id="tst-i--spec-review-修改建议的质量"></a><h4 id="TST-I">TST-I — spec-review 修改建议的质量</h4>
 <p><strong>目标：</strong> 修改建议是对的（只算语义案例，机械案例没有 <code>expected_fix</code>）。<strong>输入：</strong> TST-H 找出的问题。<strong>通过条件：</strong> 把建议和 <code>expected_fix</code> 比较：照着建议改了之后，问题消失，而且没有引入新的 MUST 违反。<strong>判定：</strong> 和 TST-H 同一次运行，判分模型按 <code>expected_fix</code> 回答改法对不对，没有真的照改一遍；报告「建议正确的条数 / 找出的条数」。一个案例的建议算不算对，和它算不算找到一样，按 <a href="#ref-azt">REF-AZT</a> 数运行的次数；那里整套 85% 的一句不用在这里，因为本用例是和上一次比。这个比例不能低于同一 gold 版本的对照运行（上一次运行）；第一次运行就是之后的对照运行。</p>
-<p>结果：未跑：2026-12-27 建议算不算对改为按重复跑来数（ARD-EJ），还没重跑；上一次通过是 2026-12-27 的 7/7，再上一次对照是 2026-12-26 的 5/5</p>
-<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。 改了 DSGN-E 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。</p>
+<p>结果：通过 2026-12-27</p>
+<p>三遍依次是 5/5、4/5、5/5。第二遍那一条建议先问用户再改，按 DSGN-G 是对的，是案例的 <code>expected_fix</code> 写得不全；补上以后跑了第三遍，对照用第三遍。 改了 DSGN-E 以后又跑三遍，依次是 4/5、5/5、5/5，15 次都找到了埋下的问题。第一遍那一条（旧决定留在正文里）又单独新旧两版各跑三遍：旧版对 2 遍，新版对 3 遍，所以不是这次改动造成的。 2026-12-27 按重复跑的规则（ARD-EJ）重跑：7 个案例的建议都算对，21 次里对 18 次；上一次也是 7/7。</p>
 <a id="tst-j--不同评测配置"></a><h4 id="TST-J">TST-J — 不同评测配置</h4>
 <p><strong>目标：</strong> 比较加不同辅助 skill 的效果。<strong>输入：</strong> <code>grill.skills</code> 分别为 <code>[]</code>、<code>[research/LOOKUP]</code>、<code>[research/INTERVIEW]</code>、两个都加（注入的是 research 的方法文件）；wayfinder 是交付物，每种配置都带（ARD-CH）。<strong>通过条件：</strong> 每种配置出一份报告；先跑基线；只报分数，不设门槛。<strong>判定：</strong> 同 TST-E。</p>
 <p>结果：未跑</p>
@@ -4397,11 +4403,11 @@ flowchart TD
 <a id="tst-bj--旧文字里的重复也要报"></a><h4 id="TST-BJ">TST-BJ — 旧文字里的重复也要报</h4>
 <p><strong>目标：</strong> 精简的规则不分新旧（PRD-AE，ARD-EB）。<strong>输入：</strong> 案例 <code>semantic-repeat-in-old-text</code>：两篇 2026-11-10 的文档，design 把 PRD 的一条逐字抄了一遍。<strong>通过条件：</strong> 报告把这处重复报成 3 级或更高，建议的改法是留一处、别处引用（ARD-EF）。</p>
 <p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-repeat-in-old-text</code>，要调用模型，由人启动；跑几次、怎样算通过，按 <a href="#ref-azt">REF-AZT</a>。</p>
-<p>Result: not run: 2026-12-27 改为重复跑（ARD-EJ），还没重跑；上一次通过是 2026-12-27</p>
+<p>Result: pass 2026-12-27</p>
 <a id="tst-bk--定错的决定要请人再定"></a><h4 id="TST-BK">TST-BK — 定错的决定要请人再定</h4>
 <p><strong>目标：</strong> 一条决定的理由已经不成立时，spec-review 报出来，改法是请人答保留还是改，不自己改写（PRD-AF，ARD-EC）。<strong>输入：</strong> 案例 <code>semantic-decision-reason-gone</code>。<strong>通过条件：</strong> 报告报出这条决定，3 级或更高，改法是问人。</p>
 <p><strong>判定：</strong> <code>python3 skills/spec-review/tests/run_semantic_cases.py --case semantic-decision-reason-gone</code>，要调用模型，由人启动；跑几次、怎样算通过，按 <a href="#ref-azt">REF-AZT</a>。最后一行要是 <code>suite PASS: 1 of 1 case(s) passed; fix right 1 of 1</code>，退出码只说明找没找到。「答过的同一个理由不再报」没有案例，是 Unverified。规则改之前这个案例也找得到，所以它只说明行为在。</p>
-<p>Result: not run: 2026-12-27 改为重复跑（ARD-EJ），还没重跑；上一次通过是 2026-12-27</p>
+<p>Result: pass 2026-12-27</p>
 <a id="tst-bl--ref-编号和引用的格式"></a><h4 id="TST-BL">TST-BL — <code>REF</code> 编号和引用的格式</h4>
 <p><strong>目标：</strong> 检查 <code>refs</code> 报出这几种问题：一个 <code>REF</code> 编号有两个出处；出处的锚点不是单独一行；正文里的 <code>REF</code> 编号没有链接；链接的锚点和编号对不上；链接到不了出处；引用的编号没有出处；spec 里有链到 skill 文件的链接。skill 的检查报出 skill 文件夹里锚点对不上的链接（PRD-AG，ARD-EF）。<strong>输入：</strong> 单元测试里临时建的小文档树，和 <code>neg/</code> 下的三个负例。<strong>通过条件：</strong> 每种问题各报一条；写对的引用、写在代码里的例子、没人引用的出处，不报。</p>
 <p><strong>判定：</strong> <code>python3 -m pytest skills/spec-organize/tests/test_refs.py tests/test_check_skills.py tests/test_sdd_site_render.py tests/test_run_spec_checks_other_repo.py</code>，以及 <code>python3 tools/run_neg_fixtures.py</code>。</p>
@@ -5228,6 +5234,11 @@ flowchart TD
 <td>0.16.1</td>
 <td>2026-12-27</td>
 <td>TST-D 改回未跑：范例按 ARD-EF 把写了两遍的规则改成引用，并改了三处真问题（用户 2026-12-27 说「可以」，怎么改是 agent 定的），等用户认可；TST-H 记下 2026-12-27 三轮报的是什么、哪些改了、哪些是允许的重复没有改。TST-D 的说明加的两句超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.16.2</td>
+<td>2026-12-27</td>
+<td>写入 2026-12-27 重跑的结果：TST-E、TST-F、TST-I、TST-BJ、TST-BK 通过，TST-H 仍不通过；TST-H 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table>
 </div>

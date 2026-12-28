@@ -26,7 +26,7 @@ state: draft
 
 | ID | Requirement |
 |---|---|
-| PRD-A | 预算为 USD 1,000–1,200，硬上限是 1,200。1,000 的含义上下文包没有说明，所以判断时只用 1,200。上限按含税算，这是假设，取的是更严的读法（QUES-M）。总价包含哪几项，见 [DSGN-A](../design/iphone-purchase-design.md#implementation-decisions)。 |
+| PRD-A | 预算为 USD 1,000–1,200，硬上限是 1,200。1,000 的含义上下文包没有说明，所以判断时只用 1,200。上限暂按含税算，见 design 的 [QUES-M](../design/iphone-purchase-design.md#open-questions)。总价包含哪几项，见 [DSGN-A](../design/iphone-purchase-design.md#implementation-decisions)。 |
 | PRD-B | 推荐 iPhone 17 系列候选，并在标准版、Plus、Pro 之间给出取舍；Pro Max 不列入候选，因为上下文包的可选范围里没有它，妻子也反对它的溢价；候选先按 Apple 当期官方 lineup 核实，做法见 [DSGN-B](../design/iphone-purchase-design.md#implementation-decisions)。 |
 | PRD-C | 存储至少 256GB；什么时候可以例外、颜色怎么选，见 [DSGN-C](../design/iphone-purchase-design.md#implementation-decisions)。 |
 | PRD-D | 优先全新；只有确认节省至少 25% 时，才考虑 Apple 官翻或运营商认证二手。 |
@@ -43,11 +43,11 @@ state: draft
 
 ## Resources Needed
 
-- 上下文包（用户回答）作为唯一用户事实来源。
-- 妻子 2026-11-01 的预算确认（ARD-A）；父亲建议仅作参考，无否决权。
-- [PRD-E](#functional-requirements) 列出的四个渠道的页面，Apple 当期 lineup 页面，以及 T-Mobile 的 eSIM 支持页面。
-- Apple Trade-In 报价页面（金额当前为 `未提供`）。
-- 用户可用时间和支付方式：见 design 的 [QUES-I](../design/iphone-purchase-design.md#open-questions)。
+- **限制：** 预算见 [PRD-A](#functional-requirements)，不做的事见 [Out of Scope](#out-of-scope)。
+- **偏好：** 见 [PRD-B 到 PRD-H](#functional-requirements)；父亲的建议仅作参考，无否决权。
+- **时间：** 到手最晚 12 月底（[PRD-G](#functional-requirements)）；用户什么时候有空，见 design 的 [QUES-I](../design/iphone-purchase-design.md#open-questions)。
+- **资源：** 上下文包（用户回答），它是唯一的用户事实来源；妻子 2026-11-01 的预算确认（ARD-A）。支付方式见 design 的 [QUES-I](../design/iphone-purchase-design.md#open-questions)。
+- **工具：** [PRD-E](#functional-requirements) 列出的四个渠道的页面，Apple 当期 lineup 页面，T-Mobile 的 eSIM 支持页面，以及 Apple Trade-In 报价页面。
 
 ## Change Log
 

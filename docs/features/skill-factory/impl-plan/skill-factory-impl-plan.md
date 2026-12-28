@@ -161,7 +161,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## IMPL-K — skill 怎么引用写进 CONVENTIONS.md，skill 引用它
 
-**Status:** in progress
+**Status:** in progress: 已合并（PR #116）；还差更新安装以后跑 TST-I
 **依赖：** 无
 **挡住：** 无
 
@@ -176,7 +176,7 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 ## IMPL-L — skill 要用的 spec 内容写进 skill
 
-**Status:** in progress
+**Status:** done 2026-12-27 (a6d8c6ca)
 **依赖：** 无
 **挡住：** 无
 

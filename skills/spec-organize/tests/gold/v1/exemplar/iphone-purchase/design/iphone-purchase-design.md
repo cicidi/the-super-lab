@@ -40,8 +40,6 @@ state: draft
 7. 从剩下的候选里由用户选定一个；一个都不剩时，按 [DSGN-J](#implementation-decisions) 停下。
 8. 用户确认后下单，保存订单确认与到货日期；首单没买 AppleCare+ 的，设置补购提醒。
 
-真实支付 API 不在本设计内。
-
 ## Testing Decisions
 
 本 feature 的验证以手工核对为主，因为没有可自动执行的支付 API。用例、步骤和结果见 test-plan 的 [Test Cases](../test-plan/iphone-purchase-test-plan.md#test-cases)。
@@ -120,28 +118,28 @@ USD 指美元。成色指机器的新旧状况：全新、Apple 官翻，或运�
 
 ## Open Questions
 
-Blocking 写 yes 的，没有答案就没有候选可比，不能给出型号或总价。写 no 的，没有答案也能往下查和比较，暂时怎么做写在答案一栏；到 IMPL-D 和 IMPL-E，要用户选定或确认的，等用户答了才算完成。由哪个任务回答，也写在答案一栏。
+Blocking 说的是挡不挡写计划。下面的问题都不挡：它们由计划里的任务去查、去问，QUES-B 没有任务回答，但不影响选型。QUES-A、QUES-C、QUES-J、QUES-K 和 QUES-R 没有答案时，没有候选可比，不能给出型号或总价，也不能下单。其余的没有答案也能往下查和比较，暂时怎么做写在答案一栏；到 IMPL-D 和 IMPL-E，要用户选定或确认的，等用户答了才算完成。由哪个任务回答，也写在答案一栏。
 
 | ID | Question | Answer so far | Owner | Blocking |
 |---|---|---|---|---|
-| QUES-A | Apple 当期这一代是不是 iPhone 17？官方 lineup 是否包含「17 Duo」，以及 iPhone 17 标准/Plus/Pro 的真实 SKU 与价格是什么？ | UNKNOWN；不得编造型号参数。由 IMPL-A 回答；当期不是 17 时，停下问用户。 | AI 查 | yes |
+| QUES-A | Apple 当期这一代是不是 iPhone 17？官方 lineup 是否包含「17 Duo」，以及 iPhone 17 标准/Plus/Pro 的真实 SKU 与价格是什么？ | UNKNOWN；不得编造型号参数。由 IMPL-A 回答；当期不是 17 时，停下问用户。 | AI 查 | no |
 | QUES-B | Apple Trade-In 对 iPhone 13 的具体报价是多少？ | 未提供具体金额；用户有抵扣意愿。没有任务回答它：报价要看旧机的状况，用户想抵扣时自己到 Apple 的页面查，金额不影响选型。 | 人决定 | no |
-| QUES-C | 各渠道的价格与促销、加州湾区销售税和最终结账总价是多少？ | UNKNOWN。由 IMPL-B 回答。 | AI 查 | yes |
+| QUES-C | 各渠道的价格与促销、加州湾区销售税和最终结账总价是多少？ | UNKNOWN。由 IMPL-B 回答。 | AI 查 | no |
 | QUES-D | 用户是否有 Costco 会员？ | 未提供；没有答案前不把 Costco 的候选列为可下单。由 IMPL-B 问用户。 | 人决定 | no |
-| QUES-E | AppleCare+ 首单购买还是 30 天内补购？ | 倾向要；超预算时可以先不买，以后补购（DSGN-G）。由 IMPL-D 回答。 | 人决定 | no |
+| QUES-E | AppleCare+ 首单购买还是 30 天内补购？ | 倾向要；超预算时怎么办，见 [DSGN-A](#implementation-decisions)。由 IMPL-D 回答。 | 人决定 | no |
 | QUES-F | T-Mobile 分期资格或信用检查结果？ | 未提供；没有答案前不把 T-Mobile 分期的候选列为可下单。由 IMPL-B 问用户。 | 人决定 | no |
 | QUES-G | 标准版、Plus、Pro 选哪一个？ | 用户还没有最终选定；QUES-A 有答案后，由 IMPL-D 回答。 | 人决定 | no |
 | QUES-H | 「30 天内到手」从哪一天算起？ | 未提供；没有答案前按下单日核对，12 月底的期限不变。由 IMPL-D 请用户确认。 | 人决定 | no |
 | QUES-I | 用什么支付方式，用户什么时候有空？ | 未提供；由 IMPL-E 在下单前问用户。 | 人决定 | no |
-| QUES-J | 候选能不能实体 SIM 加 eSIM 双卡，T-Mobile 号码怎样保留并迁移到 eSIM？ | UNKNOWN；由 IMPL-C 回答，未通过则不下单。 | AI 查 | yes |
-| QUES-K | 每个渠道的 14 天退货政策和到货日期是什么？ | UNKNOWN；由 IMPL-B 按 [DSGN-G](#implementation-decisions) 回答。 | AI 查 | yes |
+| QUES-J | 候选能不能实体 SIM 加 eSIM 双卡，T-Mobile 号码怎样保留并迁移到 eSIM？ | UNKNOWN；由 IMPL-C 回答，未通过则不下单。 | AI 查 | no |
+| QUES-K | 每个渠道的 14 天退货政策和到货日期是什么？ | UNKNOWN；由 IMPL-B 按 [DSGN-G](#implementation-decisions) 回答。 | AI 查 | no |
 | QUES-L | iCloud 200GB 的费用算不算进预算？ | 未提供；没有答案前不算进结账总价，在候选表里单独写出这笔费用。由 IMPL-D 请用户确认。 | 人决定 | no |
 | QUES-M | 硬上限含不含税？ | 未提供；没有答案前按含税算，这是更严的读法。由 IMPL-D 请用户确认。 | 人决定 | no |
 | QUES-N | 「节省至少 25%」是和哪个价格比？ | 未提供；没有答案前不把官翻或二手列入候选。由 IMPL-D 请用户确认。 | 人决定 | no |
 | QUES-O | AppleCare+ 的 30 天补购期从哪一天算起？ | 上下文包写了 30 天，没有写起点；没有答案前从下单日算，这是最早的起点。由 IMPL-D 在 Apple 官方页面核实，天数也一起核对。 | AI 查 | no |
 | QUES-P | 以后补购的 AppleCare+ 算不算进硬上限？ | 上下文包只说超预算时可以先不买、以后补购；没有答案前不算进去，但把加上它以后的总数写给用户看。由 IMPL-D 请用户确认。 | 人决定 | no |
 | QUES-Q | 分期付款的候选，用哪个数和硬上限比？ | 未提供；没有答案前按全部付款之和比，这是更严的读法。由 IMPL-D 请用户确认。 | 人决定 | no |
-| QUES-R | 每个候选是不是无锁机，T-Mobile 分期买的什么时候解锁？ | UNKNOWN；没有答案前不列为可下单。由 IMPL-C 回答。 | AI 查 | yes |
+| QUES-R | 每个候选是不是无锁机，T-Mobile 分期买的什么时候解锁？ | UNKNOWN；没有答案前不列为可下单。由 IMPL-C 回答。 | AI 查 | no |
 
 ## Reversibility
 

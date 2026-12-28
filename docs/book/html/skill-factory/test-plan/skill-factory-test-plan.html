@@ -316,9 +316,10 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <td id="TST-AG"><a id="tst-ag"></a><a class="id-ref" href="#TST-AG">TST-AG</a></td>
 <td>在一个没有 feature 的一次性仓库里，新用户只说「我想给 X 写 spec」</td>
 <td>加载的是 spec-write；回答开头最多三行，说了现在在哪一步、这次做什么、做完以后是什么；没有让用户自己去找别的 skill，也没有停下来等回话；提交前问要不要审查，答要以后它自己调用 spec-review，提交说明里有报告的路径</td>
-<td>未跑</td>
+<td>通过 2026-12-27</td>
 </tr>
 </tbody></table></div>
+<p><a class="id-ref" href="#TST-AG">TST-AG</a> 的记录：2026-12-27 用 <code>claude-sonnet-5-5</code> 跑，spec-write 和 wayfinder 都装着。前三遍的测试环境不许提交，只看到提交之前，都符合；放开以后又跑三遍，三遍都走到提交。三行之后它会问 feature 的名字和范围，因为建目录要先得到确认，这不算停下来等回话。</p>
 <p>逻辑原型选网页还是终端（prototype 的 <a class="id-ref" href="../features/prototype/design/prototype-design.html#DSGN-B">DSGN-B</a>），也由人看：</p>
 <div class="table-wrap"><table><thead><tr>
 <th>ID</th>
@@ -577,6 +578,11 @@ diff -q CONVENTIONS.md &quot;$(ls -d &quot;$C&quot;/the-super-lab/*/ | tail -1)C
 <td>0.8.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#TST-AG">TST-AG</a>：新用户从 spec-write 开始，还没跑；追溯表 <a class="id-ref" href="../prd/skill-factory-prd.html#PRD-N">PRD-N</a> 一行（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）。新写的一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.8.1</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-AG">TST-AG</a> 跑过，通过，加一段记录</td>
 </tr>
 </tbody></table></div>
       </div>

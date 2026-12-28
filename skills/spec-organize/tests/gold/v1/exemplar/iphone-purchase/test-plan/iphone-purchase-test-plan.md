@@ -10,7 +10,7 @@ state: draft
 
 | ID | 场景 | 步骤 | 预期 | 执行方式 | Result |
 |---|---|---|---|---|---|
-| TST-A | 预算硬上限 | 在候选表中填入含和不含首单 AppleCare+ 的两个结账总价（包含哪几项见 [DSGN-A](../design/iphone-purchase-design.md#implementation-decisions)），检查是否超过硬上限（PRD-A）。 | 需要时先延后 AppleCare+；之后仍超过硬上限的候选被拒绝，留下的候选都不超过。 | 手工：对照官方结账页与 PRD-A。 | not run |
+| TST-A | 预算硬上限 | 在候选表中填入含和不含首单 AppleCare+ 的两个结账总价（包含哪几项见 [DSGN-A](../design/iphone-purchase-design.md#implementation-decisions)），检查是否超过硬上限（PRD-A）。 | 超过的候选已按 [DSGN-A](../design/iphone-purchase-design.md#implementation-decisions) 处理，留下的候选都不超过硬上限。 | 手工：对照官方结账页与 PRD-A。 | not run |
 | TST-B | lineup 真实性 | 打开 Apple 官方在线商店，核对 iPhone 17 系列 SKU 与「17 Duo」。 | 只使用官方 lineup；「17 Duo」未确认时不写参数。 | 手工：核对 Apple 官方页面与 QUES-A。 | not run |
 | TST-C | 存储与成色 | 检查候选的存储是不是符合 [DSGN-C](../design/iphone-purchase-design.md#implementation-decisions)：至少 256GB，或者属于那一条写的例外。检查候选的成色是不是符合 [DSGN-D](../design/iphone-purchase-design.md#implementation-decisions)：全新，或者属于那一条写的例外。 | 规则逐项满足；不满足的候选被排除。 | 手工：对照上下文包与 DSGN-C、DSGN-D。 | not run |
 | TST-D | 渠道白名单 | 检查候选渠道是否都在 [PRD-E](../prd/iphone-purchase-prd.md#functional-requirements) 的白名单里。 | 只出现白名单渠道；Marketplace 个人卖家被拒绝。 | 手工：核对渠道页面与 PRD-E。 | not run |

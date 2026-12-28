@@ -42,6 +42,15 @@
 
 Decided by the agent, not yet seen by the owner: the design keeps the values and conditions where the PRD and the design held the same rule; the design's `User Stories` section goes; the three findings are corrected in the same change; the decision-history is not touched; the documents get no Change Log row and no English version is made; the wording of every changed sentence.
 
+**After the first three reviews of the converted version (2026-12-27).** The reviews found two broken rules that no earlier review had reported, because `SPEC-STANDARD.md` had not stated them until that day:
+
+- Five questions (QUES-A, C, J, K, R) were marked blocking, and a blocking question stops the impl-plan and the test-plan, which were already written. The owner chose 「A」 (session 3dad7f41): the five are marked `no`, because tasks of the impl-plan answer them. The Open Questions intro and the impl-plan say that without the answers no model, no total and no order is given.
+- `Resources Needed` in the PRD did not state the five items. It now has one line each for limits, preferences, time, resources and tools, with the facts it had before. Decided by the agent.
+
+TST-A repeated the AppleCare+ rule of DSGN-A in its expected result; it now cites it. Decided by the agent.
+
+**After three more reviews (2026-12-27).** They reported 8 findings. Five places were true and are corrected: "no payment API" stood twice in the design, QUES-E cited DSGN-G for a rule of DSGN-A, and the tax reading, the Trade-In amount and "do not invent" were written out beside their homes. Decided by the agent. No review was run after these five corrections.
+
 Known and not corrected, for the owner to decide:
 
 - The decision-history has no link to the glossary, and its pointer to DSGN-A has no link.
