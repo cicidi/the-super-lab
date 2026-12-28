@@ -34,6 +34,7 @@ spec-ingest 自己不改任何提交进仓库的文档。
 ## Implementation Decisions
 
 skill 只有一个 SKILL.md，不带脚本。分类、找出处由 agent 按本篇的规则做。
+空的分拣表可以由命令 `tools/spec.py new <feature> sort-table` 建（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)）；到 2026-12-28 本 skill 还没有调用它。
 pdf 用 agent 的文件读取工具读，不另装解析库（PRD-C）。
 分拣表存为 `docs/features/<f>/raw/state/spec-ingest/<date>-sort.md`；写之前先确认 git 会忽略它，不会就加进本机的 `info/exclude`；加不了也照样写表，并告诉用户 git 还没有忽略它（ARD-J、ARD-O）。
 
@@ -397,3 +398,4 @@ spec-write 写入的改动是普通的 git 改动，可用 `git revert` 撤回�
 | 0.2.2 | 2026-12-27 | DSGN-F 不再抄每次编辑的上限，改成引用 SDD 的 PRD-C；DSGN-C 的 ID 前缀注明出处 document-standard 的 DSGN-F；回退一节的「不改提交文档」注明 PRD-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 订正 Risks and Mitigations：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | 分类表和 Flow 的「行为或约定」一行：数据模型、方法名、错误码也归 design（SDD 的 ARD-EG） |
+| 0.5.0 | 2026-12-28 | Implementation Decisions：指出建分拣表的命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的） |

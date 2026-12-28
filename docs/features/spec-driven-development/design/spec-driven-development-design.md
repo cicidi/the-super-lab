@@ -128,7 +128,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 交付物 | spec-write、spec-review 和 wayfinder（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
 | spec-write、spec-review 读的标准文件 | `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）；第一份是脚本从 spec 复制的（[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)） |
 | 测试放在哪 | 每个 skill 的测试放在 `skills/<skill>/tests/`；跨 skill 的检查器、gold、报告放在 `skills/spec-organize/tests/`（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)） |
-| 检查脚本、建站脚本和 git 钩子 | 在 `tools/` 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)） |
+| 脚本和 git 钩子 | 在 `tools/` 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)）。检查、建站和钩子见 [spec-checks design](../features/spec-checks/design/spec-checks-design.md)；写文件、编号、版本号和状态的 `spec.py` 见 document-standard 的 [DSGN-P](../features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)；认领、开工单和交接的 `sdd_tracker.py` 见 [spec-ticket design](../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-P（PRD-AJ，[ARD-EM](../decision-history/spec-driven-development-decision-history.md#ard-em)） |
 | 打分用的 gold | iPhone 购买案例 `skills/spec-organize/tests/gold/v1/`；本套 spec 是写法样板，由 spec-review 审查，不用来打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
 | test-plan | parent 一份：[test-plan](../test-plan/spec-driven-development-test-plan.md)。sub-feature 一般不另写；spec-cleanup 有自己的脚本，所以有自己的 impl-plan 和 test-plan（ARD-CW）；spec-checks 是整个目录移进来的，也带着自己的 impl-plan 和 test-plan（[ARD-DL](../decision-history/spec-driven-development-decision-history.md#ard-dl)） |
 | reader HTML | `docs/book/html/` 下，目录结构和 `docs/features/` 一样（[ARD-BF](../decision-history/spec-driven-development-decision-history.md#ard-bf)）；规范见 [reader design](../features/document-standard/design/document-standard-design-spec-reader-html.md) |
@@ -159,7 +159,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | §7 | DSGN-D |
 | §8 | DSGN-E |
 
-本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-O，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」（document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。
+本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 DSGN-A 到 DSGN-P，那是另一套；从别的文档引用时，写成「parent design 的 DSGN-E」或「document-standard 的 DSGN-B」（document-standard 的 [DSGN-F](../features/document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。
 
 ## Alternatives Considered
 
@@ -443,3 +443,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.8.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.8.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变：开头的内容表和目录树并进「目录结构」的一张表；Problem Statement、Solution、User Stories 和「整体结构」里的重复合成一处；旧编号对照去掉旧小节的名字；风险表里一行和术语表里抄的规则改成引用出处，风险表另一行去掉已完成的任务；QUES-A、QUES-F、QUES-G、QUES-H 去掉当时的经过；术语表里 `run_id` 的格式写错了（写成日期加分支名），改成 UTC 时间并引用 test-plan。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.2 | 2026-12-28 | 标准文件一行和术语表：`SPEC-STANDARD.md` 是规则的出处，skill 里的是副本（ARD-EL） |
+| 0.9.0 | 2026-12-28 | DSGN-D 的「脚本和 git 钩子」一行：哪个脚本写在哪一篇（ARD-EM） |

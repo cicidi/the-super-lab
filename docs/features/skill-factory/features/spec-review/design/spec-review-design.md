@@ -43,6 +43,7 @@ last_verified: 2026-12-26
 **DSGN-B 审查时读什么。** 除三份标准文件外，还读 `CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md` 和 `SPEC-SCOPE.md`（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)）。脚本能查的规则先跑 `run_spec_checks.py`（PRD-A、PRD-B），用 plugin 目录 `tools/` 下的那一份，在被审查的仓库里运行；那个仓库自己没有 `tools/` 时也用这一份（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。被审查的文档说到另一份文档的规则、数值或日程时，不管有没有链接，都打开那一份，逐个数值和条件对一遍；找不到那条规则也是问题。
 
 **DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。`skills/spec-review/tests/run_case_checks.py` 只查审查案例里脚本能查的那一半；要读懂内容的那一半由人启动 `run_semantic_cases.py`，它跑本 skill 再判报告（SDD 的 IMPL-Y）。PRD-B、PRD-D 和 PRD-F 里案例没有覆盖的部分靠人看。提交说明里有没有审查一行由 git 钩子查（PRD-C）。
+设计审查的报告写完以后，`tools/compare_review_report.py --finish <报告>` 核对这份报告（spec-checks 的 [DSGN-Y](../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-evaluation.md#dsgn-y--要靠模型判的三个用例以及审查报告的对比)）；严重度仍由审查的人定。到 2026-12-28 本 skill 还没有调用它。
 
 **DSGN-D 版本号和决定之间的依赖。** 规则归 SDD（它的 [ARD-DN](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dn)、[ARD-DO](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-do)）。脚本查得出的（号的写法、有没有升高、哪些决定被点名）先由脚本查；审查的人再看两件事：升的那一段和改动的性质对不对得上；被点名的决定有没有人定过保留、改还是作废。两件都记为严重度 3。只是漏写一行「依赖」，算 NICE，严重度 2。严重度是 agent 定的。
 
@@ -480,3 +481,4 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 | 0.10.0 | 2026-12-27 | Flow：「不该出现的实现细节」改成「代码细节比不读代码也能看懂设计所需要的更深」；接口、数据模型、接口上的方法名、错误码、API 约定不算（SDD 的 ARD-EG） |
 | 0.11.0 | 2026-12-27 | DSGN-F：做完的条目带着标记时不报，也不建议删；回答了却不以「已定」开头的问题报 3 级，改法是补标记，已有的「已解决」不报（SDD 的 ARD-EH） |
 | 0.12.0 | 2026-12-27 | 图：离线开关打开时不上网查（skill-factory DSGN-BU、ARD-T） |
+| 0.13.0 | 2026-12-28 | DSGN-C：指出核对报告的命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -392,6 +392,13 @@ def test_next_of_a_map_reads_all_its_briefs_and_no_ticket(world, run):
 # ── the local folder ────────────────────────────────────────────────────────
 
 
+def test_a_machine_without_a_name_is_said(world, run):
+    world.set(world.ww_file, tracker={"kind": "github", "repo": "me/tracker", "path": "", "host_label": "", "message": ""})
+    code, said = run("add", "x", "--type", "ticket", "--body-file", str(world.file("b.md", TICKET)))
+    assert code == 0 and "no `host:` label" in said
+    assert not any(label.startswith("host:") for i in world.issues().values() for label in i["labels"])
+
+
 def test_the_same_in_local_files(world, run):
     world.use_local()
     body = str(world.file("b.md", TICKET))
@@ -408,6 +415,7 @@ def test_the_same_in_local_files(world, run):
     assert run("claim", "TICKET-02")[0] == 1
     assert run("claim", "TICKET-01")[0] == 0 and "Tracker: local:~/.ww/tracker/demo/issues/TICKET-01-" in run("claim", "TICKET-01-small-thing")[1]
     assert re.search(rf"\n\nStatus: claimed\nClaimed-by: {ME} \S+Z\nParent: _feature\n\n", first.read_text())
+    world.git("commit", "-q", "--allow-empty", "-m", "the work")  # after the claim: done compares the two times, in seconds
     assert run("done", "TICKET-01")[0] == 0
     assert "Status: done\n" in first.read_text() and first.read_text().rstrip().splitlines()[-1].startswith("done: code@")
     assert run("claim", "TICKET-01")[0] == 1 and run("claim", "TICKET-02")[0] == 0

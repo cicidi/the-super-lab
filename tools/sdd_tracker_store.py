@@ -206,6 +206,8 @@ class GitHub:
         own = {"feature": [], "map": ["wayfinder:map"], **{b: [f"wayfinder:{b}"] for b in BRIEFS}}.get(kind, [f"project:{code_repo()}"])
         if kind.startswith("IMPL-") and self.has_label("ready-for-agent"):
             own.append("ready-for-agent")
+        if not self.host:
+            print("This machine has no name, so the issue gets no `host:` label.")
         labels = self._labels(f"feature:{self.feature}", *([self.host] if self.host else []), *own)
         url = self._issue("create", "--title", title, "--body-file", "-", *(x for name in labels for x in ("--label", name)),
                           *(["--parent", parent] if parent else []), *(["--blocked-by", ",".join(blockers)] if blockers else []), text=body)

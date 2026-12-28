@@ -13,7 +13,7 @@ last_verified: 2026-12-26
 它讲不调用语言模型就能检查 spec 文档的那些工具：spec 检查器和它的检查模块、围绕 MUST 清单的工具、反例和正例、真实目录的基线、spec-review 案例的检查，以及 L1 内容检查。
 另外三个分篇是[评测](spec-checks-design-evaluation.md)、[闸门](spec-checks-design-gates.md)和[范围和风险](spec-checks-design-scope-and-risks.md)。
 
-本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的。
+本篇每一句讲行为的话，都是 2026-12-25 按 commit `660a6b1` 的代码核对的；2026-12-28 加的内容按 commit `8d2dbbfe` 核对。
 文档必须遵守哪些规则，本篇不重复：它们写在 spec-driven-development 这个 feature（下面叫 SDD，意思是先写 spec 再开发的那套做法）的文档标准里，测试用例写在 [SDD 的 test-plan](../../../test-plan/spec-driven-development-test-plan.md) 里。
 本篇只写每个工具的运行约定：对什么运行、需要什么、打印什么、退出码是多少、写什么文件、挡住什么。
 一个检查怎样认出一种写法、跳过哪些行、怎样解析一个值，写在那个脚本自己的文件里，本篇不写。
@@ -37,7 +37,7 @@ spec 检查器是 `tools/run_spec_checks.py`。它实现 PRD-C，以及入口 PR
 |---|---|
 | 对什么运行 | 一个可选的路径：一个 feature 目录、它下面的子目录，或者整棵 `docs/features/`。不给路径时，检查当前目录所在仓库的 `docs/features/`（[SDD 的 ARD-DU](../../../decision-history/spec-driven-development-decision-history.md#ard-du)）。 |
 | 需要什么 | Python 3。不需要 PyYAML，也不需要网络。`no_commit` 这个检查要问 git 哪些文件已被跟踪；不在 git 检出里时跳过这一问，运行继续。 |
-| 选项 | `--summary` 只打印 MUST 问题的个数。`--help` 或 `-h` 打印用法，退出码 0。 |
+| 选项 | `--summary` 只打印 MUST 问题的个数。`--ready` 不跑检查，只说能不能开始写计划，见本条末尾。`--help` 或 `-h` 打印用法，退出码 0。 |
 | 打印什么 | 每个 MUST 问题一行：检查编号、路径、说明，用制表符隔开。然后每个 NICE 问题一行，以 `nice` 开头。最后是 `# findings: N` 和 `# nice: N` 两行。 |
 | 退出码 | 至少有一个 MUST 问题时是 1，否则是 0。NICE 问题不影响退出码。路径不存在时打印 `missing: <路径>`，退出码 1。 |
 | 写什么 | 什么都不写。 |
@@ -56,6 +56,21 @@ spec 检查器是 `tools/run_spec_checks.py`。它实现 PRD-C，以及入口 PR
 spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec-write 也点名用它。
 本篇其余的 Python 工具大多是同一个样子，见 [PRD-M](../prd/spec-checks-prd-tooling.md#functional-requirements) 和范围分篇的 [Implementation Decisions](spec-checks-design-scope-and-risks.md#implementation-decisions)，例外也写在那里。
 
+**`--ready`：能不能开始写计划。** 写 test-plan 和 impl-plan 之前，运行 `python3 tools/run_spec_checks.py --ready docs/features/<f>/`，看这个 feature 还缺什么。
+什么算缺，由 pipeline design 的 [PIPE-E](../../pipeline/design/pipeline-design.md#pipe-e--converge收敛) 规定。这个选项查那里的 PIPE-E-A 和 PIPE-E-B；PIPE-E-C 问 design 写得够不够，脚本判断不了，只提醒人去读。
+
+| 查什么 | 说明 |
+|---|---|
+| 阻塞的问题 | 这个 feature 和它下面每一级子 feature 的未决问题表里，Blocking 一栏标着阻塞的每一行。上级和平级的不算 |
+| 缺的文档 | PRD、design、decision-history。子 feature 自己没有 PRD 或 decision-history 时，用上一级 feature 的。研究类 feature 看 proposal、synthesis、judgment-log |
+| 五项资源 | PRD 的 `## Resources Needed` 里没写的限制、偏好、时间、资源、工具。标签放在一行、一格或一句的开头，后面跟冒号、句号或表格的竖线，例如 `- **Limits.** …`、`- **限制（limits）**：…`、`| 工具 | … |`；内容可以缩进写在下一行 |
+
+每缺一项打印一行：`ready`、路径、说明，用制表符隔开；最后一行是 `# not ready: N`，退出码 1。
+什么都不缺时打印 `# ready: …`，退出码 0。给的目录不是一个 feature 时报一句话，退出码 1。
+五项里写着 `UNKNOWN` 的，另外列在一行里，提醒去问用户，不算缺：规则只禁止留空，已有的 PRD 也有意写 `UNKNOWN`。
+它不看答案对不对，只看 Blocking 一栏。
+它是单独的选项，不并进平常的检查：不少旧 PRD 的五项不全，并进去以后，和这次改动无关的旧文档也会报错。
+
 ### DSGN-D — 哪些检查对哪个目标运行
 
 检查模块是 `skills/spec-organize/tests/checks/` 下的 Python 文件，这是入口 PRD 里较早的 PRD-F4。
@@ -66,8 +81,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 | 组 | 模块 | 什么时候跑 | 查的是什么 |
 |---|---|---|---|
 | 逐文件 | `checks/runners.py` 列出的检查函数，例如 `frontmatter`、`sections`、`ids`、`size`、`anchors`、`marks` | 总是跑 | 目标路径下的每个 markdown 文件 |
-| 仓库级 | 十二个模块，查的是要把整个仓库放在一起才看得出的事。`collision` 查 feature 和文件有没有撞名；`no_commit` 查有没有提交了不该提交的路径；`index_book` 查 `docs/INDEX.md` 有没有断掉的链接和漏列的文档；`book` 和 `publish_nav` 查 `docs/book/` 下的摘要页和导航是不是只指向已提交的正式文档；`build_version` 查 build 号是不是只印在首页；`paired_html` 查手工维护的 HTML 和它的 markdown 是否一致；`registry_provenance` 查 MUST 清单每一条的出处找不找得到；`figure_tree` 查有没有没人引用的插图；`wording` 查有没有用 spec 的中文译名，也查各个 skill 目录，只对 the-super-lab 自己跑；`decision_deps` 查决定之间的依赖；`refs` 查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件（SDD 的 ARD-EF） | 传进来的路径里含有 `docs/features` 这段文字时 | 目标路径所在的整个仓库，不只是目标目录 |
-| 只查 SDD | `test_trace`、`struck_links` | 同上 | 永远是 `docs/features/spec-driven-development` 这个目录，不管目标是什么 |
+| 仓库级 | 十五个模块，查的是要把整个仓库放在一起才看得出的事。`collision` 查 feature 和文件有没有撞名；`no_commit` 查有没有提交了不该提交的路径；`index_book` 查 `docs/INDEX.md` 有没有断掉的链接和漏列的文档；`book` 和 `publish_nav` 查 `docs/book/` 下的摘要页和导航是不是只指向已提交的正式文档；`build_version` 查 build 号是不是只印在首页；`paired_html` 查手工维护的 HTML 和它的 markdown 是否一致；`registry_provenance` 查 MUST 清单每一条的出处找不找得到；`figure_tree` 查有没有没人引用的插图；`wording` 查有没有用 spec 的中文译名，也查各个 skill 目录，只对 the-super-lab 自己跑；`decision_deps` 查决定之间的依赖；`refs` 查 `REF` 编号和引用的格式，也查 spec 有没有链到 skill 的文件（SDD 的 ARD-EF）；`ids`、`test_trace` 和 `struck_links` 查每个 feature 的编号、需求和失效决定的链接，见下面第三点 | 传进来的路径里含有 `docs/features` 这段文字时 | 目标路径所在的整个仓库，不只是目标目录 |
 | 只查目标 | `parent_complete` | 只在目标本身是顶层 feature 目录 `docs/features/<名字>/` 时 | 这一个 feature 的文档类型齐不齐：一般是五种，研究类 feature 是三种，只放 `report` 的 feature 不要求 |
 | 研究类 | `checks/research.py` 里按 feature 查的规则 | 对目标和它下面每个研究类 feature 的目录 | 这个 feature 的证据、判断和预测 |
 
@@ -79,11 +93,42 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 第二，对整棵树运行时，不检查每个 feature 的文档类型齐不齐，因为这时目标是 `docs/features/`，不是某个 feature 目录。
 一个缺 impl-plan 的 feature，只有单独检查它的目录时才会被报出来；机械闸门就是对每个顶层 feature 目录各跑一次（QUES-B、PRD-U）。
 
-第三，`test_trace`（每条 PRD 需求都出现在 test-plan 的 Traceability 表里）和 `struck_links`（正文不能链到已划掉的决定）只对 SDD 这个 feature 运行。别的 feature 都没有这两项检查，本 feature 也没有。
+第三，编号有没有重复、需求有没有进 design 和 test-plan、正文有没有链到已划掉的决定，不管给的是哪个路径，都查整棵 `docs/features/`，每个 feature 各算各的。
 
 第四，仓库级一组查的是目标路径所在的仓库，也就是放着那个 `docs/features/` 的目录，不是工具所在的仓库。
 所以随 plugin 安装的一份工具可以检查任何一个仓库，两边的问题不会混在一起；SDD 的 TST-BF 拿一个临时仓库测这一点。
 别的仓库不复制工具，直接运行安装好的那一份（[SDD 的 ARD-CP](../../../decision-history/spec-driven-development-decision-history.md#ard-cp)）。
+
+写文档时最容易碰到的是下面这些检查。「问题」会让退出码变成 1，「提醒」以 `nice` 开头，不影响退出码。
+
+| 查出什么 | 检查编号 | 算什么 |
+|---|---|---|
+| 同一个 feature 的同一类文档里，一个编号定义了两次 | `ids` | 问题 |
+| PRD 的编号没有出现在任何 design 文档里。分篇和下级 feature 的 design 都算；一篇 design 都没有时不查 | `test_trace` | 问题 |
+| 正文链到已划掉的决定 | `struck_ard_link` | 问题 |
+| `decision-history/` 和 `judgment-log/` 目录以外的正文里有删除线 | `strikethrough` | 问题 |
+| 「子问题归属」表里的归属不是规定的三种之一。后面可以加备注，例如 `AI 查（问学校）` | `ownership` | 问题 |
+| markdown 文件不在文档类型的目录里 | `paths` | 问题 |
+| 引用的编号，在本 feature 和它的上下级里都没有定义 | `ids` | 提醒 |
+| PRD 的编号没有被 test-plan 覆盖（入口和所有分篇一起算）；有 PRD 的 feature 没有自己的 test-plan | `test_trace` | 提醒 |
+| 未决问题的答案没有写明是已定还是没定 | `answer_mark` | 提醒 |
+| `last_verified` 超过 90 天 | `frontmatter` | 提醒 |
+| 预测过了到期日，还没有 `VER-*` 验证它 | `research` | 提醒 |
+| 仓库里还有旧目录 `docs/adr` 或 `docs/initiatives` | `no_commit` | 提醒 |
+
+为什么后六项只提醒：
+
+- 标准没有规定每条需求都要有测试用例，很多 feature 也没有自己的 test-plan。SDD 自己要求得更严：`test_gates.py` 的 `test_test_trace_is_clean_on_repo` 不许它漏掉任何一条。
+- 正文不一定写明一个编号属于哪个 feature，脚本会猜错。句子里点了别的 feature 的名字时，脚本跳过这一句，所以有些错的编号它也看不到。
+- 其余四项要由人判断该怎么办。
+
+编号怎么算：
+
+- 「从某个编号到某个编号」这样的范围，算提到了两端和中间每一个定义过的编号。
+- 新旧编号对照表里的旧编号、已划掉的行、入口文档里只有标题和一个指向分篇的链接的小节，都不算定义。`decision-history/` 和 `judgment-log/` 里划掉的行除外，仍算定义：作废的编号不能再给别的决定用。
+- 一个编号可以有标题、加粗开头、表格行三种写法。只要其中一种只出现一次，就不算重复，其余的当作对它的说明。`IMPL-*` 在同一个文件里定义两次，由 `impl_tasks` 报。
+
+`test_trace` 只看编号有没有出现。编号写在 design 里，不等于那一条真的实现了它，这要由读的人判断。
 
 本地的翻译副本（文件名是 `<名字>.<语言>.md`）和辅助文件（放在某个类型目录下、自己没有 `type:` 一行、被同一个 feature 的正式文档链接的 markdown 文件）只查一部分，查哪些见 `checks/runners.py`。
 
@@ -104,7 +149,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 
 `anchors` 查写成 `[文字](地址)` 的本地链接，看文件和锚点在不在。引用式链接和 HTML 标签它不查；指向 `raw/` 的链接不算死链（SDD 的 ARD-BW）。
 
-`ids` 只报「前缀加纯数字」的编号，例如 `PRD-1`。
+`ids` 看单个文件时，只报「前缀加纯数字」的编号，例如 `PRD-1`。
 「字母后面跟数字」的编号，例如 `PRD-F1`，它不报，虽然标准不允许编号里有数字。
 本 feature 的 PRD 入口里就有这样的编号，检查能通过（QUES-D）。
 
@@ -233,6 +278,24 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 如果两个版本之间，某篇 decision-history 新加的行里提到了这个文件，就不算问题；只提到编号时，要写在同一个 feature 或它上级的 decision-history 里，因为同一个编号在别的 feature 里是另一件事。
 它的测试是 `skills/spec-organize/tests/test_tst_x_l1_delta.py`，机械闸门也跑它（QUES-C）。
 
+### DSGN-Z — 网页是不是最新
+
+`python3 tools/build_sdd_site.py --check` 查 `docs/book/html/` 是不是由现在的 markdown 生成的。
+什么时候要重新生成网页，见 document-standard 的 reader 分篇的 [DSGN-N-F](../../document-standard/design/document-standard-design-spec-reader-html.md#dsgn-n-f--什么时候重新生成)。怎样建站归 SDD 管（范围分篇的 [DSGN-X](spec-checks-design-scope-and-risks.md#dsgn-x--哪件事归哪个-feature-管)），本条只写这个只读的检查。
+
+| 方面 | 行为 |
+|---|---|
+| 对什么运行 | 当前目录所在的仓库。`--root <项目目录>` 换一个项目，`--out <目录>` 换放网页的目录。 |
+| 需要什么 | Python 3 和 git。 |
+| 打印什么 | 每个不对的文件一行，状态和路径用制表符隔开。文件是网页，和网页共用的 `styles.css`、`app.js`。状态有三种：`stale` 是过期，`missing` 是缺少，`left over` 是文档已经没了、页面还在。最后一行说有几个文件要重建。全部最新时只有一行 `ok: …`。 |
+| 退出码 | 全部最新是 0；有任何一个文件不对，或者汇编页（把 SDD 的全部 spec 拼成的那一页）要用的文档不见了，是 1；仓库里没有 `docs/features/`，或者命令写错，是 2。 |
+| 写什么 | 不写，build 号也不加。 |
+| 挡住什么 | 什么都不挡。没有钩子、闸门脚本或 workflow 调用它。闸门只挡住过期的汇编页（SDD 的 [TST-R](../../../test-plan/spec-driven-development-test-plan.md#tst-r--网页不能比-markdown-旧)），别的网页过期了，要靠运行这条命令才知道。 |
+
+它比较内容，不看文件的修改时间，因为刚克隆下来的仓库里，修改时间没有意义。
+它不比较首页的 build 号，也不比较汇编页第一行的 git 版本。仓库里没有 SDD 的 spec 时，不要求有汇编页。
+已知的一个例外：一个仓库第一次建站以后，链到 `build-version.txt` 的页面会被报成过期，再建一次就好。
+
 ## Change Log
 
 | Version | Date | Description |
@@ -259,3 +322,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.14.1 | 2026-12-27 | 删掉当天运行的输出、会过时的个数和脚本内部的做法（怎样认写法、怎样解析、边缘情况，这些看脚本），PRD-M 的重复改成引用；顺手改正或补上三处：不报的撞名有两对、TST-G 的对比已有工具、核对审查案例的工具和语义案例的执行器需要 PyYAML（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.14.2 | 2026-12-28 | DSGN-D：`checks/README.md` 已经列全 |
 | 0.15.0 | 2026-12-28 | DSGN-E：清单也扫描 `SPEC-STANDARD.md`，写明怎样留住编号；`registry_provenance` 改查每个 MUST 小节（SDD 的 ARD-EL） |
+| 0.16.0 | 2026-12-28 | DSGN-C：新增 `--ready`，说一个 feature 能不能开始写计划。DSGN-D：`test_trace` 和 `struck_links` 改为查每个 feature；列出新增和改过的检查，六种算问题、六种只提醒；写明编号怎么算。新增 DSGN-Z：`build_sdd_site.py --check` 查网页是不是最新（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

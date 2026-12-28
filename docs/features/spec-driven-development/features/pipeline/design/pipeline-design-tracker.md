@@ -9,7 +9,7 @@ last_verified: 2026-12-14
 
 # Pipeline — tracker 和交接（Design）
 
-本篇是 [pipeline design](pipeline-design.md) 的分篇，把 PIPE-H（进度记录）写细：进度和交接放在哪里、怎么写、新的工作目录怎么接手。依据是 [ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
+本篇是 [pipeline design](pipeline-design.md) 的分篇，把 PIPE-H（进度记录）写细：进度和交接放在哪里、怎么写、新的工作目录怎么接手。依据是 [ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct)。认领、完成、交接、接手这些固定步骤有一个脚本 `tools/sdd_tracker.py`，命令见 [spec-ticket design](../../../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-P；规则仍以本篇为准。术语见 [parent design 的术语表](../../../design/spec-driven-development-design.md#glossary)。
 
 ## 三个概念
 
@@ -105,7 +105,7 @@ spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-desi
 
 命令写完整，能直接复制运行；路径写绝对路径；引用别处定的清单（例如「五项核对」）时写明在哪个文件（ARD-DD）。
 
-「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时（PIPE-H-D）。自动生成的交接不写这条评论（[PIPE-H-L](pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)）。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
+「已认领没做完」里的每个 issue，还要各写一条评论 `handed-off: <分支> @ <工作目录> <时间> — 见 #<地图或母工单>`（「见」也可以写成 `see`）。它表示认领已经交出去，下一个会话可以直接接手，不用等 24 小时（PIPE-H-D）。自动生成的交接不写这条评论（[PIPE-H-L](pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写)）。评论只追加，不改旧的，所以几个工作目录同时写也不会互相覆盖，评论列表本身就是交接的历史。地图正文（`last_action:`、Decisions so far）要改写，改之前先重新读一遍，只改要改的那一行；正文和评论不一致时，以评论为准。
 
 ## PIPE-H-F — 新的分支或工作目录接手
 
@@ -141,3 +141,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.2.0 | 2026-12-27 | PIPE-H-G：本地 tracker 的新旧两个文件夹名都认 |
 | 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.3.1 | 2026-12-27 | 按 ARD-EK 删减 pipeline design 时，把它的 PIPE-H 里「地图记什么」那几句移到这里的 PIPE-H-B；PIPE-H-H 写明本仓库的旧地图已经搬完；本篇没有删内容；按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.4.0 | 2026-12-28 | 开头指向做这些步骤的脚本 `sdd_tracker.py`；PIPE-H-E：`handed-off:` 里的「见」也可以写成 `see`，脚本就这样写（SDD 的 ARD-EM） |

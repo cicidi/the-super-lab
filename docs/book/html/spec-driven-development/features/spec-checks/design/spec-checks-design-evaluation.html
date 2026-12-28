@@ -332,6 +332,35 @@
 </tbody></table></div>
 <p>结果写成 <code>runs/&lt;run_id&gt;/tstf.json</code>、<code>tsts.json</code> 或 <code>tstp.json</code>，不提交。<code>tstf.json</code> 里每种输入多一个 <code>runs</code>，是每次运行的结论。<code>s</code> 和 <code>p</code> 每一项都通过、<code>f</code> 整套通过时，退出码是 0，否则是 1。没有 CLI 时报一句话就停。</p>
 <p><a href="../../../../../../../tools/compare_review_report.py"><code>tools/compare_review_report.py</code></a> 不调用模型。它把一份 spec-review 的报告和 <code>run_spec_checks.py</code> 的输出对比，印出报告漏掉的和报告多出来的，两样都没有时退出码是 0。提醒（<span class="lvl lvl--nice">NICE</span> 规则）两边都不算。这是 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-G">TST-G</a>。</p>
+<p>加 <code>--finish</code> 时，它核对一份刚写完的审查报告：<code>python3 tools/compare_review_report.py --finish docs/features/&lt;f&gt;/raw/review/&lt;报告&gt;.md</code>。 它只用于设计审查的两种报告，也就是开头是 <code># Gap Report</code> 或 <code># Review Report</code> 的；验收报告不用。它自己运行 spec 检查器，再用 <code>check_l1_delta.py</code> 查没提交的改动删掉了哪些内容，然后指出：</p>
+<ul>
+<li>报告漏写的或编造的检查结果；</li>
+<li>没有级别或缺格子的行；表格有 Evidence（依据）一栏时，这一栏空着的行；</li>
+<li>和表格的行对不上的个数或结论；</li>
+<li>报告说不存在、其实存在的路径或编号。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr>
+<th>方面</th>
+<th>行为</th>
+</tr></thead><tbody>
+<tr>
+<td>需要什么</td>
+<td>Python 3、git 和 PyYAML。不带 <code>--finish</code> 的对比不需要 PyYAML。</td>
+</tr>
+<tr>
+<td>打印什么</td>
+<td>表格数不了时（例如一行缺格子或没有级别），只说这一处，改好再跑。能数时，每处要改的地方一行，然后是一行：级别 3 到 5 的有几行、要改几处。没有要改的，再打印提交说明要用的 <code>Spec-Review: &lt;路径&gt;</code> 一行。</td>
+</tr>
+<tr>
+<td>退出码</td>
+<td>报告正确是 0；有要改的地方，或者文件不是这两种报告，是 1。</td>
+</tr>
+<tr>
+<td>写什么</td>
+<td>不写，也不替人改报告。</td>
+</tr>
+</tbody></table></div>
+<p>它按表格的行计数，一行合写几个问题只算一个；推迟的问题（<code>## Deferred</code> 一节）不计入。 一个问题有多严重，以及 BLOCKED 和 NEEDS REVISION 选哪个，由审查的人决定。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -427,6 +456,11 @@
 <td>0.13.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-M">DSGN-M</a>：语料里不再单独加 skill 的 <code>SPEC-STANDARD.md</code>，它是 SDD 文档里那一份的副本（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-Y">DSGN-Y</a>：<code>compare_review_report.py</code> 新增 <code>--finish</code>，核对一份写完的设计审查报告，正确时打印 <code>Spec-Review:</code> 一行（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

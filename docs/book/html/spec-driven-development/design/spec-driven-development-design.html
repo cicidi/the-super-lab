@@ -265,8 +265,8 @@
 <td>每个 skill 的测试放在 <code>skills/&lt;skill&gt;/tests/</code>；跨 skill 的检查器、gold、报告放在 <code>skills/spec-organize/tests/</code>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-q">ARD-Q</a>）</td>
 </tr>
 <tr>
-<td>检查脚本、建站脚本和 git 钩子</td>
-<td>在 <code>tools/</code> 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）</td>
+<td>脚本和 git 钩子</td>
+<td>在 <code>tools/</code> 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（<a href="../decision-history/spec-driven-development-decision-history.html#ard-du">ARD-DU</a>）。检查、建站和钩子见 <a href="../features/spec-checks/design/spec-checks-design.html">spec-checks design</a>；写文件、编号、版本号和状态的 <code>spec.py</code> 见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>；认领、开工单和交接的 <code>sdd_tracker.py</code> 见 <a href="../../skill-factory/features/spec-ticket/design/spec-ticket-design.html">spec-ticket design</a> 的 DSGN-P（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AJ">PRD-AJ</a>，<a href="../decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>）</td>
 </tr>
 <tr>
 <td>打分用的 gold</td>
@@ -318,7 +318,7 @@
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a></td>
 </tr>
 </tbody></table></div>
-<p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-O，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>」（document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>）。</p>
+<p>本文的 DSGN 编号只在 spec-driven-development 这个 feature 内有效。document-standard 也有 <a class="id-ref" href="#DSGN-A">DSGN-A</a> 到 DSGN-P，那是另一套；从别的文档引用时，写成「parent design 的 <a class="id-ref" href="#DSGN-E">DSGN-E</a>」或「document-standard 的 <a class="id-ref" href="../features/document-standard/design/document-standard-design.html#DSGN-B">DSGN-B</a>」（document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>）。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <ul>
 <li><strong>一个 skill 同时负责写和审</strong>：放弃。自己审自己写的东西，容易看不出问题（<a href="../decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>）。</li>
@@ -1328,6 +1328,11 @@
 <td>0.8.2</td>
 <td>2026-12-28</td>
 <td>标准文件一行和术语表：<code>SPEC-STANDARD.md</code> 是规则的出处，skill 里的是副本（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a> 的「脚本和 git 钩子」一行：哪个脚本写在哪一篇（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

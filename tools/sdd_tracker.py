@@ -195,7 +195,7 @@ def arguments(argv: list[str] | None) -> argparse.Namespace:
     every = argparse.ArgumentParser(add_help=False)
     every.add_argument("--feature", default="")
     parser = argparse.ArgumentParser(prog="sdd_tracker.py", usage="sdd_tracker.py --help", add_help=False)
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command", required=True, prog="sdd_tracker.py")
 
     def command(name: str, does) -> argparse.ArgumentParser:
         made = commands.add_parser(name, parents=[every], add_help=False)

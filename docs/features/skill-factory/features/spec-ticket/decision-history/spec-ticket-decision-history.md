@@ -19,6 +19,7 @@ ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-Y | 2026-12-28 | tracker 上步骤固定的事由命令 `tools/sdd_tracker.py` 做，模型只写内容和做判断；Jira 除外 |
 | ARD-X | 2026-12-26 | 本地的交接一律写进 `map.md`，不写进 `_feature.md` |
 | ARD-W | 2026-12-25 | tracker 是 jira 时五个操作的写法补全，照官方接口定义写，不测；出问题再提 issue |
 | ARD-V | 2026-12-25 | SDD 仓库里 tracker 的结果是 local 时，不管是哪条路得到的，报告最上面都写警告 |
@@ -45,6 +46,30 @@ ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答
 | ARD-A | 2026-11-24 | 自己新建拆工单的 skill，灵感来自 Matt Pocock 的 to-tickets，不沿用原版 |
 
 ## Evidence Appendix
+
+### ARD-Y
+
+理由：用户 2026-12-27 定的方向是能用代码做的都用代码做。方向和原话记在 SDD 的 [ARD-EM](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-em)，本条是它用在 tracker 上。认领、交接这些步骤和格式每次都一样，写成说明让模型照做，既占篇幅又容易漏一步。
+被否决的方案：继续写成说明，由模型照着做；连内容也由脚本写（交接写什么、要不要开工单要靠判断）；连 Jira 也做进命令（本机没有 Jira，写了也没法测）。Jira 的五个操作仍照 ARD-W 手工做。
+代价：命令在真的 GitHub 上只跑过一遍（2026-12-28，SDD 的 TST-BT），少见的情况只用假的 `gh` 和 `ww` 测过。`SKILL.md` 到 2026-12-28 还没有改用它，在那以前手工步骤和命令并存。
+
+用户定的是方向。命令和参数的名字、上面否决的方案（Jira 不做进命令也在内），还有下面几条，都是 agent 定的，用户没有逐条确认：
+
+- 最后一个提交比认领还早时，`done` 拒绝；理由是那个提交不会是这张工单的工作。
+- 有一张同名的还开着时，`add` 拒绝，免得开重复的。
+- 母工单变成地图时，原来的链接留在正文的 `## Documents` 一节。
+- 总 issue 已关闭时不建新的，也不另开一个，由用户决定要不要重新打开。
+- 交接里列出的工单，已经被别的会话接手的，不放开它的认领。
+- 已经以另一种结果关闭的 issue，`done` 拒绝；重新打开由用户定。
+- 别的会话占着的工单，`done` 照样关闭，只说出是谁占着。
+- 有没有人认领只看评论，不看 `claimed` 标签；GitHub 上用评论自己的时间。
+- 给不是正在做的 feature 开工单时，不把检出切换过去。
+- 按 `[<feature>] IMPL-X —` 找旧工单，不比较整个标题。
+- 不做旧的自建 GitHub 的退路。
+
+出处：用户 2026-12-27 的话（见 ARD-EM）；用户 2026-12-28 放行其余的工作，不用再逐项批准。
+
+**Depends on:** ARD-K, ARD-L, ARD-Q, ARD-R, ARD-T, ARD-U, ARD-V, ARD-W, ARD-X, spec-driven-development/ARD-CT, spec-driven-development/ARD-DC, spec-driven-development/ARD-EM
 
 ### ARD-X
 
@@ -96,6 +121,8 @@ ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答
 
 理由：本地测试发现工单里的相对链接全断，`#impl-x` 也对不上真实标题（标题 `IMPL-B — 读侧` 的锚点是 `#impl-b--读侧`）。
 被否决：去掉锚点；不复制原文只放链接。出处：用户 2026-11-24（会话 80291c19）"验证都做完"。
+
+**后来的修改。** 「GHES 退路也写 Parent 行」一句，命令 `tools/sdd_tracker.py` 没有做，只有手工步骤里有（[ARD-Y](#ard-y)，2026-12-28）。
 
 ### ARD-P
 
@@ -177,6 +204,8 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 被否决的方案：先建后连的两遍做法；经 `gh api` 连依赖。正文 "Blocked by" 行只留给旧的自建 GitHub。
 出处：审查报告第 3 条；本机 `gh --version`。这条来自审查，不是用户提出的。
 
+**后来的修改。** 「按标题精确匹配查找」一句，在命令 `tools/sdd_tracker.py` 里改成只比较标题开头的 `[<feature>] IMPL-X —`；给旧的自建 GitHub 写 "Blocked by" 行，命令没有做（[ARD-Y](#ard-y)，2026-12-28）。
+
 ### ARD-L
 
 理由：SDD impl-plan 里 `**挡住：**` 都在行中间，跟在依赖句后面；IMPL-A 写着"这一项已经完成"（R2）。
@@ -222,3 +251,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | — | 2026-12-26 | 开头改成现状：skill 已经实现；2026-11-24 以后的决策各有出处（tracker #156） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 新增 ARD-X：本地的交接写进 `map.md` |
+| 0.3.0 | 2026-12-28 | 新增 ARD-Y：固定的步骤由命令做；ARD-K、ARD-Q 加「后来的修改」。按例外做（ARD-ED；这次改动是用户要求的） |

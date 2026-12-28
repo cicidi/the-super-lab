@@ -98,6 +98,9 @@ feature 还没有总 issue 时，第一次写交接或单独开工单会先开�
 **PRD-R 工作提交以后才能标完成。** 测试通过、审查做完、改动已经提交，才把工单标成完成，并在工单上写下提交号。
 「已经提交」是 agent 2026-12-25 补的，因为完成的那句话里要写提交号。
 
+**PRD-S 固定的步骤由命令做。** 认领、完成、建工单、找下一张、按计划开工单、交接、接手，凡是步骤固定的部分都由脚本做，模型只写内容和做判断。Jira 除外，仍照 PRD-N 手工做；这个例外是 agent 定的。
+这是用户 2026-12-27 定的方向（SDD 的 [ARD-EM](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-em)），用到 tracker 上是 ARD-Y。做法见 design 的 [DSGN-P](../design/spec-ticket-design.md)。
+
 ## Out of Scope
 
 v1 不做：双向同步、把状态写回 spec（PRD-F）。
@@ -127,3 +130,4 @@ Jira 这一路需要 Jira 网址、账号邮箱、API token 和项目 key（环�
 | 0.1.1 | 2026-12-27 | PRD-B 里 design 的 DSGN-C、PRD-J 里的 ARD-O 带上链接（SDD 的 ARD-EF） |
 | 0.2.0 | 2026-12-27 | 订正 PRD-G、PRD-J：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.4.0 | 2026-12-28 | 加 PRD-S：固定的步骤由命令做（ARD-Y）。按例外做（ARD-ED；这次改动是用户要求的） |

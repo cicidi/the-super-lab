@@ -126,7 +126,8 @@ def handoff(tracker, args) -> None:
             tracker.comment(one["id"], f"handed-off: {me} {now()} — see {seen}")
             print(f"Released for the next session: {named(one)}")
     if main and _phase(main):
-        first = re.sub(r"^[-*\s]+", "", values["本次做了"].splitlines()[0])
+        # On a public tracker no line of the handoff is shown, as its text is not.
+        first = re.sub(r"^[-*\s]+", "", values["本次做了"].splitlines()[0]) if tracker.private else "handoff kept off this public tracker"
         body = tracker.issue(main["id"])["body"]  # read again just before it is changed
         tracker.set_body(main["id"], re.sub(r"(?m)^last_action:.*$", lambda _: f"last_action: {time.strftime('%Y-%m-%d')} — {first}", body, count=1))
 

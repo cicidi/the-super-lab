@@ -111,9 +111,9 @@ last_verified: 2026-12-27
 
 ### TST-B — 检查脚本的反例和正例
 
-**目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 13 个用例（`test_tst_b_fixtures.py` 里名字带 `size` 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）；`## Open Questions` 的表不计入，别处的表、这一节里的文字、第二个同名的节照常计入（ARD-DJ、IMPL-AV）。不在入口 design 里的未决问题表报错，用例是 `test_checks.py` 里名字带 `open_questions_table` 的两个。引用处写的「未决」或「已定」和清单表格相反时报错，反例目录是 `stale-question-status-table`（ARD-BC、IMPL-AJ）。
+**目标：** 证明检查脚本真的有效。**输入：** `fixtures/neg/*` 和 `fixtures/pos/*`。**通过条件：** 每个反例都报错；每个正例都不报错。**判定：** pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 13 个用例（`test_tst_b_fixtures.py` 里名字带 `size` 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）；`## Open Questions` 的表不计入，别处的表、这一节里的文字、第二个同名的节照常计入（ARD-DJ、IMPL-AV）。不在入口 design 里的未决问题表报错，用例是 `test_checks.py` 里名字带 `open_questions_table` 的两个。引用处写的「未决」或「已定」和清单表格相反时报错，反例目录是 `stale-question-status-table`（ARD-BC、IMPL-AJ）。跨文件的检查（编号重复、需求没进 design、失效决定的链接）另有 `test_feature_checks.py`（ARD-EM）。
 
-结果：通过 2026-12-26
+结果：通过 2026-12-28
 
 ### TST-C — 生成 gold（跑 3 次）
 
@@ -515,6 +515,38 @@ Result: pass 2026-12-27
 
 Result: pass 2026-12-28
 
+### TST-BR — 写固定格式的脚本
+
+**目标：** `tools/spec.py` 照 document-standard 的 [DSGN-P](../features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本) 写出文件、编号、链接、版本号、状态和决定，缺了要由人给的内容就拒绝（PRD-AJ，[ARD-EM](../decision-history/spec-driven-development-decision-history.md#ard-em)）。**通过条件：** 下面的测试都通过：按模板建出的每种文档都通过检查脚本；同一条命令跑两次不多写一行；超过上限、缺原因、Windows 换行、四列的问题表都被拒绝，文件不动；推翻一条决定时，旧的一行被划掉，靠它成立的决定被点名；取到的编号在 git 历史和别的分支里也没用过。
+
+**判定：** Python，不调用模型，在临时仓库里跑：`python3 -m pytest tests/test_spec_tool.py tests/test_spec_tool_new.py`。没有测过的有两点：`decide --supersedes` 遇到标题不正好是 `## Decision Log` 的旧文件；运行着的 walter-worker dashboard。
+
+Result: pass 2026-12-28
+
+### TST-BS — tracker 固定步骤的脚本
+
+**目标：** `tools/sdd_tracker.py` 的七个命令照 [spec-ticket design](../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-P 到 DSGN-U 做，GitHub 和本地文件两种都行（PRD-AJ，ARD-EM）。**通过条件：** 下面的测试都通过：两个会话同时认领，早的算数；中途停下，再跑一次就补完，不重复写；交接缺一项就拒绝，写错编号在发出之前就停；重跑 `open` 不开重复的工单；tracker 公开时，交接的正文不发上去。
+
+**判定：** Python，用假的 `gh` 和 `ww`：`python3 -m pytest tests/test_sdd_tracker.py tests/test_sdd_tracker_open.py tests/test_sdd_tracker_handoff.py`。这个用例通过，不说明真的 GitHub 上也行，那由 TST-BT 看。
+
+Result: pass 2026-12-28
+
+### TST-BT — tracker 的脚本在真的 GitHub 上跑
+
+**目标：** 证明 TST-BS 里假的 `gh` 和 `ww` 没有掩盖错误（PRD-AJ，IMPL-BT）。**通过条件：** 七个命令各跑一次，issue 上的标签、评论、上下级和依赖都和 spec-ticket design 写的一样；`claim`、`done` 和 `open --yes` 再跑一次，不多出一张 issue 或一条评论（`handoff --file` 每跑一次就发一份新的，不算）。
+
+**判定：** 手工。第一步，在私有的 tracker 里开一张可以作废的工单，依次跑 `claim`、`handoff --start`、`handoff --file`、`resume`、`done`，每跑一条就打开 issue 看一次。`handoff` 会在 feature 的总 issue（地图或母工单）上写一条，没有就新建，所以用一个试验用的 feature。第二步，在一个私有的测试仓库里放一份有三个任务的 impl-plan，依次跑 `open`、`open --yes`、`open --yes`、`next` 和 `add`。最后关掉这些 issue。
+
+Result: pass 2026-12-28: 都在私有的 tracker 里跑，没有另建测试仓库；试验工单跑完已关闭
+
+### TST-BU — skill 调用脚本，不再教手工步骤
+
+**目标：** skill 里固定的步骤都换成命令（PRD-AJ，IMPL-BU）。**通过条件：** 用到这些步骤的每个 `SKILL.md` 都点名对应的命令；命令已经做的步骤，正文里不再教一遍；要判断的事和要问人的事还在；点名的每条命令和参数，脚本都认。
+
+**判定：** Python，测试还没有写，和 IMPL-BU 一起写。
+
+Result: not run
+
 ### TST-AQ — 决定之间的依赖
 
 **目标：** 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，PRD-AB）。
@@ -531,7 +563,7 @@ Result: pass 2026-12-28
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
 5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
-7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP、TST-BQ 不调用模型，随时可以跑。
+7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP、TST-BQ、TST-BR、TST-BS 不调用模型，随时可以跑。TST-BT 手工做，TST-BU 等 IMPL-BU。
 8. TST-Q：mock 执行。
 9. TST-L，然后 TST-K（报告要带上复核结果）。
 10. TST-J（可选）。
@@ -589,6 +621,7 @@ Result: pass 2026-12-28
 | PRD-AG | TST-BL（`REF` 编号和引用的格式）；TST-BQ（文档标准只写一份，skill 里的是副本）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I） |
 | PRD-AH | TST-BM（规则写在标准里，别处引用它）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，PRD-I） |
 | PRD-AI | TST-BN（规则写在标准里，别处引用它；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，PRD-I） |
+| PRD-AJ | TST-BR；TST-BS；TST-BT；TST-BU；spec-checks 的 TST-AU 到 TST-AX |
 
 document-standard 的 reader PRD：
 
@@ -724,3 +757,4 @@ document-standard 的 reader PRD：
 | 0.17.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.17.1 | 2026-12-27 | 按 ARD-EK 删减：TST-D 到 TST-I、TST-V 里历次运行和审查的经过删掉，留最近一次的结果、没通过的原因和等用户决定的事；TST-BM、BN、BO、BP 里测试逐项查哪几句话删掉；Test Scope 里术语表已有的两个词改成引用。用例、步骤、通过条件和结果都没有变；删掉的记录在 commit 4b05360b 的本篇里。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.18.0 | 2026-12-28 | 新增 TST-BQ：skill 里的标准和 spec 里的一样；TST-A 加上 `SPEC-STANDARD.md`；TST-BM、TST-BN 改成规则只写一处（ARD-EL）。这四个用例 2026-12-28 跑过，都通过。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.19.0 | 2026-12-28 | 新增 TST-BR、TST-BS（两个新脚本）和 TST-BT（在真的 GitHub 上跑），2026-12-28 都通过；新增 TST-BU（还没跑）；Traceability 加 PRD-AJ；TST-B 加上跨文件的检查并重跑，通过（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

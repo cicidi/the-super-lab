@@ -723,13 +723,79 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 **Verify:** 对照表里每条规则在 Research topics 一节都找得到；那一节不再写「先改 research-standard design」；TST-AB 和 TST-AD 通过。
 
+## IMPL-BQ — 写 spec 固定格式的脚本
+
+**Status:** done 2026-12-28 (8d2dbbfe)
+
+**目标：** 按 [ARD-EM](../decision-history/spec-driven-development-decision-history.md#ard-em) 写 `tools/spec.py`，命令是 `new`、`index`、`id`、`cite`、`log`、`mark` 和 `decide`，照 document-standard 的 [DSGN-P](../features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)。
+
+**Depends on:** none
+
+**Blocks:** IMPL-BU
+
+**Verify:** TST-BR 通过。
+
+## IMPL-BR — tracker 固定步骤的脚本
+
+**Status:** done 2026-12-28（8d2dbbfe）
+
+**目标：** 按 ARD-EM 写 `tools/sdd_tracker.py` 和它的五个分文件，命令是 `claim`、`done`、`add`、`next`、`open`、`handoff` 和 `resume`，照 [spec-ticket design](../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-P 到 DSGN-U。这个任务只用假的 `gh` 和 `ww` 测；真的跑一遍是 IMPL-BT。
+
+**Depends on:** none
+
+**Blocks:** IMPL-BT、IMPL-BU
+
+**Verify:** TST-BS 通过。
+
+## IMPL-BS — 检查工具的扩充
+
+**Status:** done 2026-12-28 (8d2dbbfe)
+
+**目标：** 按 ARD-EM，`run_spec_checks.py` 加 `--ready` 和几项新的检查，`test_trace` 和 `struck_links` 改为查每个 feature；`build_sdd_site.py` 加 `--check`；`compare_review_report.py` 加 `--finish`。照 spec-checks 的 [DSGN-C](../features/spec-checks/design/spec-checks-design-rules.md#dsgn-c--spec-检查器)、[DSGN-D](../features/spec-checks/design/spec-checks-design-rules.md#dsgn-d--哪些检查对哪个目标运行)、[DSGN-Z](../features/spec-checks/design/spec-checks-design-rules.md#dsgn-z--网页是不是最新) 和 [DSGN-Y](../features/spec-checks/design/spec-checks-design-evaluation.md#dsgn-y--要靠模型判的三个用例以及审查报告的对比)。
+
+**Depends on:** none
+
+**Blocks:** IMPL-BU
+
+**Verify:** spec-checks 的 TST-AU 到 TST-AX 通过；`python3 tools/run_neg_fixtures.py` 和 `python3 tools/run_pos_fixtures.py` 以 0 退出。
+
+## IMPL-BT — 在真的 GitHub 上跑一遍
+
+**Status:** done 2026-12-28（8d2dbbfe）
+
+**目标：** 用真的 `gh` 和 `ww` 把 `tools/sdd_tracker.py` 的七个命令各跑一次：`claim`、`done`、`handoff` 和 `resume` 用一个试验用的 feature 和一张可以作废的 issue 跑；`open --yes` 在一个私有的测试仓库里跑，因为它一次建很多张。发现的错改在脚本里，并补一个测试。
+
+**Depends on:** IMPL-BR
+
+**Blocks:** IMPL-BU
+
+**Verify:** TST-BT 通过。
+
+## IMPL-BU — skill 改用脚本
+
+**Status:** todo
+
+**目标：** 按 ARD-EM，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 `SKILL.md`。动手前先处理四件事：
+
+- wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 `tools/`，它们要先加载 spec-ticket 才拿得到脚本的路径。
+- gold 评测把 spec-write 的全文交给不能用工具的模型，所以先把模板放进评测的提示词，再删 spec-write 里的模板。
+- 有的测试查 skill 里的原句，例如 `test_tst_af_tracker.py` 和 `test_tst_aa_wayfinder.py`，跟着一起改。
+- `spec.py index` 在本仓库第一次运行会改掉很多标题，单独做成一个提交，排在第一次 `spec.py new` 之前。
+
+**Depends on:** IMPL-BQ、IMPL-BR、IMPL-BS、IMPL-BT
+
+**Blocks:** none
+
+**Verify:** TST-BU 通过；`python3 tools/check_skills.py` 没有发现；`SKILL.md` 变了，TST-E、TST-F、TST-S 重跑，分数不低于上一次。
+
 ## Execution order
 
-先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的五个：
+先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的八个：
 
 1. IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。
 2. IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。
 3. IMPL-BO，然后 IMPL-BP。
+4. IMPL-BR，然后 IMPL-BT，然后 IMPL-BU。
 
 ## Acceptance Criteria
 
@@ -824,3 +890,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.12.0 | 2026-12-27 | IMPL-BJ 的目标加一句：认可过的范例也改成引用（用户 2026-12-27 说「可以」），改完重跑 TST-D、TST-H 和 TST-F |
 | 0.12.1 | 2026-12-27 | 按 ARD-EK 删减：任务里做的时候的步骤、改了哪些文件和运行经过删掉，test-plan 和 design 里已经写全的改成引用；任务、状态、依赖和完成标准都留着，其中 IMPL-R、IMPL-AO 的完成标准有一部分改成引用。Execution order 只列还没做完的任务。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.13.0 | 2026-12-28 | 新增 IMPL-BO（文档标准只写一份）和 IMPL-BP（研究类的规则也只写一份）（ARD-EL）；IMPL-C 的目标和完成标准写明第一份标准后来的出处；IMPL-BK、IMPL-BL 的 Blocks 加上 IMPL-BO。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.14.0 | 2026-12-28 | 新增 IMPL-BQ、IMPL-BR、IMPL-BS（脚本）、IMPL-BT（在真的 GitHub 上跑一遍），都已完成；新增 IMPL-BU（skill 改用脚本），还没做（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

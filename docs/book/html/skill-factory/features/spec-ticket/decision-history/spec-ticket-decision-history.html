@@ -40,6 +40,11 @@
 <th>Decision</th>
 </tr></thead><tbody>
 <tr>
+<td><a class="id-ref" href="#ARD-Y">ARD-Y</a></td>
+<td>2026-12-28</td>
+<td>tracker 上步骤固定的事由命令 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 做，模型只写内容和做判断；Jira 除外</td>
+</tr>
+<tr>
 <td><a class="id-ref" href="#ARD-X">ARD-X</a></td>
 <td>2026-12-26</td>
 <td>本地的交接一律写进 <code>map.md</code>，不写进 <code>_feature.md</code></td>
@@ -161,6 +166,24 @@
 </tr>
 </tbody></table></div>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<h4 id="ARD-Y"><a id="ard-y"></a><a class="id-ref" href="#ARD-Y">ARD-Y</a></h4>
+<p>理由：用户 2026-12-27 定的方向是能用代码做的都用代码做。方向和原话记在 SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>，本条是它用在 tracker 上。认领、交接这些步骤和格式每次都一样，写成说明让模型照做，既占篇幅又容易漏一步。 被否决的方案：继续写成说明，由模型照着做；连内容也由脚本写（交接写什么、要不要开工单要靠判断）；连 Jira 也做进命令（本机没有 Jira，写了也没法测）。Jira 的五个操作仍照 <a class="id-ref" href="#ARD-W">ARD-W</a> 手工做。 代价：命令在真的 GitHub 上只跑过一遍（2026-12-28，SDD 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-BT">TST-BT</a>），少见的情况只用假的 <code>gh</code> 和 <code>ww</code> 测过。<code>SKILL.md</code> 到 2026-12-28 还没有改用它，在那以前手工步骤和命令并存。</p>
+<p>用户定的是方向。命令和参数的名字、上面否决的方案（Jira 不做进命令也在内），还有下面几条，都是 agent 定的，用户没有逐条确认：</p>
+<ul>
+<li>最后一个提交比认领还早时，<code>done</code> 拒绝；理由是那个提交不会是这张工单的工作。</li>
+<li>有一张同名的还开着时，<code>add</code> 拒绝，免得开重复的。</li>
+<li>母工单变成地图时，原来的链接留在正文的 <code>## Documents</code> 一节。</li>
+<li>总 issue 已关闭时不建新的，也不另开一个，由用户决定要不要重新打开。</li>
+<li>交接里列出的工单，已经被别的会话接手的，不放开它的认领。</li>
+<li>已经以另一种结果关闭的 issue，<code>done</code> 拒绝；重新打开由用户定。</li>
+<li>别的会话占着的工单，<code>done</code> 照样关闭，只说出是谁占着。</li>
+<li>有没有人认领只看评论，不看 <code>claimed</code> 标签；GitHub 上用评论自己的时间。</li>
+<li>给不是正在做的 feature 开工单时，不把检出切换过去。</li>
+<li>按 <code>[&lt;feature&gt;] IMPL-X —</code> 找旧工单，不比较整个标题。</li>
+<li>不做旧的自建 GitHub 的退路。</li>
+</ul>
+<p>出处：用户 2026-12-27 的话（见 ARD-EM）；用户 2026-12-28 放行其余的工作，不用再逐项批准。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#ARD-K">ARD-K</a>, <a class="id-ref" href="#ARD-L">ARD-L</a>, <a class="id-ref" href="#ARD-Q">ARD-Q</a>, <a class="id-ref" href="#ARD-R">ARD-R</a>, <a class="id-ref" href="#ARD-T">ARD-T</a>, <a class="id-ref" href="#ARD-U">ARD-U</a>, <a class="id-ref" href="#ARD-V">ARD-V</a>, <a class="id-ref" href="#ARD-W">ARD-W</a>, <a class="id-ref" href="#ARD-X">ARD-X</a>, spec-driven-development/<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>, spec-driven-development/<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>, spec-driven-development/<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a></p>
 <h4 id="ARD-X"><a id="ard-x"></a><a class="id-ref" href="#ARD-X">ARD-X</a></h4>
 <p>理由：没有地图时，skill 把交接写进 <code>issues/_feature.md</code>；walter-worker 只读 <code>map.md</code>，新会话看到的是「还没有交接」（2026-12-26 用 <code>ww handoff show</code> 试出）。 被否决：让 walter-worker 两个文件都读。它自动写的交接已经在 <code>map.md</code>，读两处还要比先后。 代价：以前写进 <code>_feature.md</code> 的交接，只有 <code>resume</code> 找得到。 出处：agent 2026-12-26 定的，用户没有看过。</p>
 <h4 id="ARD-W"><a id="ard-w"></a><a class="id-ref" href="#ARD-W">ARD-W</a></h4>
@@ -178,6 +201,7 @@
 <p>理由：两个 agent 照 SKILL.md 实跑（本地全部夹具、GitHub 沙盒仓库）共报出 14 处歧义，逐条补清。 被否决：只改夹具不改 SKILL.md。出处：用户 2026-11-24（会话 80291c19）&quot;验证都做完&quot;。</p>
 <h4 id="ARD-Q"><a id="ard-q"></a><a class="id-ref" href="#ARD-Q">ARD-Q</a></h4>
 <p>理由：本地测试发现工单里的相对链接全断，<code>#impl-x</code> 也对不上真实标题（标题 <code>IMPL-B — 读侧</code> 的锚点是 <code>#impl-b--读侧</code>）。 被否决：去掉锚点；不复制原文只放链接。出处：用户 2026-11-24（会话 80291c19）&quot;验证都做完&quot;。</p>
+<p><strong>后来的修改。</strong> 「GHES 退路也写 Parent 行」一句，命令 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 没有做，只有手工步骤里有（<a href="#ard-y">ARD-Y</a>，2026-12-28）。</p>
 <h4 id="ARD-P"><a id="ard-p"></a><a class="id-ref" href="#ARD-P">ARD-P</a></h4>
 <p>理由：<a class="id-ref" href="../design/spec-ticket-design.html#DSGN-K">DSGN-K</a> 本来就按 v3 写；自建版用 v2 和别的认证方式，要另写适配器。被否决：两种都做。出处：用户 2026-11-24（会话 80291c19）&quot;按照你的建议来吧&quot;.</p>
 <h4 id="ARD-A"><a id="ard-a"></a><a class="id-ref" href="#ARD-A">ARD-A</a></h4>
@@ -203,6 +227,7 @@
 <p><strong>后来的修改。</strong> 「本地工单放 <code>docs/features/&lt;f&gt;/raw/state/spec-ticket/issues/</code>」一句已由 walter-worker install-and-uninstall 的 ARD-G（<a class="id-ref" href="../design/spec-ticket-design.html#DSGN-E">DSGN-E</a>）改为：放在仓库外的 <code>~/.coworker/tracker/&lt;f&gt;/issues/</code>，和 wayfinder 的本地地图同一个目录；文件名规则不变（2026-12-16）。</p>
 <h4 id="ARD-K"><a id="ard-k"></a><a class="id-ref" href="#ARD-K">ARD-K</a></h4>
 <p>理由：gh 2.94 起 <code>gh issue create</code> 支持 <code>--blocked-by</code>（本机 2.101），被依赖的先建就不用第二遍连边（R3）。 <code>gh issue list --search</code> 默认只列打开的，且走搜索索引；改用 <code>--state all --json</code> 加精确匹配。 被否决的方案：先建后连的两遍做法；经 <code>gh api</code> 连依赖。正文 &quot;Blocked by&quot; 行只留给旧的自建 GitHub。 出处：审查报告第 3 条；本机 <code>gh --version</code>。这条来自审查，不是用户提出的。</p>
+<p><strong>后来的修改。</strong> 「按标题精确匹配查找」一句，在命令 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 里改成只比较标题开头的 <code>[&lt;feature&gt;] IMPL-X —</code>；给旧的自建 GitHub 写 &quot;Blocked by&quot; 行，命令没有做（<a href="#ard-y">ARD-Y</a>，2026-12-28）。</p>
 <h4 id="ARD-L"><a id="ard-l"></a><a class="id-ref" href="#ARD-L">ARD-L</a></h4>
 <p>理由：SDD impl-plan 里 <code>**挡住：**</code> 都在行中间，跟在依赖句后面；<a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-A">IMPL-A</a> 写着&quot;这一项已经完成&quot;（R2）。 被否决的方案：只认行首标签；悄悄丢掉非 IMPL 的依赖；已完成的也开票。 出处：审查报告第 2 条；<a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html"><code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></a>。</p>
 <h4 id="ARD-M"><a id="ard-m"></a><a class="id-ref" href="#ARD-M">ARD-M</a></h4>
@@ -292,6 +317,11 @@
 <td>0.2.0</td>
 <td>2026-12-26</td>
 <td>新增 <a class="id-ref" href="#ARD-X">ARD-X</a>：本地的交接写进 <code>map.md</code></td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#ARD-Y">ARD-Y</a>：固定的步骤由命令做；<a class="id-ref" href="#ARD-K">ARD-K</a>、<a class="id-ref" href="#ARD-Q">ARD-Q</a> 加「后来的修改」。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

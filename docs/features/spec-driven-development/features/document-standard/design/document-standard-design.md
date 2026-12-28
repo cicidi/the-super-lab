@@ -39,6 +39,7 @@ last_verified: 2026-12-27
 | DSGN-M | 质量门槛：哪些是 MUST，哪些是 NICE |
 | DSGN-O | `report` 怎么写。DSGN-N 在分篇「给人读的 HTML 页面」里 |
 | DSGN-N | 给人读的 reader HTML，见[分篇](document-standard-design-spec-reader-html.md) |
+| DSGN-P | 照本篇的格式写文件、编号、链接、版本号、状态和决定的脚本 |
 
 ## Problem Statement
 
@@ -136,8 +137,8 @@ sub-feature 的例子（parent 是 `spec-driven-development`，sub-feature 是 `
 
 **INDEX 怎么维护：**
 
-- 整个文件由脚本重新生成。要改内容就改生成脚本或模板，不要长期手工一行行改。
-- 任何已提交的文档新建、移动、改名、删除之后，都要重新生成 INDEX，并且和那次文档改动一起提交。
+- 由脚本 `spec.py index` 更新（[DSGN-P](#dsgn-p--写固定格式的脚本)）：它补上新文档，去掉已删除的，把标题换成文档自己的一级标题。这三样不要手工改，要改标题就改文档。文档的顺序、分组的标题和另外写的说明，脚本不动，可以手工改。
+- 任何已提交的文档新建、移动、改名、删除之后，都要更新 INDEX，并且和那次文档改动一起提交。
 - 只列已提交的文档，包括 sub-feature 的文档；不列 `raw/` 和 `.scratch/`。
 - 按 feature 分块，块内按类型排序：prd、design、impl-plan、test-plan、decision-history。链接写成相对 `docs/` 的路径。
 - 孤立文档（磁盘上有、INDEX 里没列）和死链都不允许，见 SPEC-STANDARD.md 的 [INDEX / book](SPEC-STANDARD.md#index--book-must)。
@@ -319,6 +320,63 @@ design 写系统的行为、约定、约束和边界，写到不读代码也能�
 Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的。用户定的方向是所有文档的图尽量都用 Mermaid（ARD-CU）；`report` 先照做，已有的 SVG 图怎么迁见 QUES-E。
 建议行数和上限是 agent 定的，见 QUES-F。
 
+### DSGN-P — 写固定格式的脚本
+
+来源：parent PRD 的 [PRD-AJ](../../../prd/spec-driven-development-prd.md)，决定是 [ARD-EM](../../../decision-history/spec-driven-development-decision-history.md#ard-em)。
+
+`tools/spec.py` 写 spec 里格式固定的部分：文件、编号、链接、版本号、状态标记和决定。写成什么样，由 [SPEC-STANDARD.md](SPEC-STANDARD.md) 规定；那里的格式改了，脚本在同一个 PR 里跟着改。
+它写在本篇，不写在某个 skill 的契约里，因为几个 skill 都要写这些格式，而格式就是本篇定的。
+检查格式的是另一组脚本，见 spec-checks 的 [DSGN-C](../../spec-checks/design/spec-checks-design-rules.md#dsgn-c--spec-检查器)。
+
+**怎么调用。** 在要写的那个仓库里运行 `python3 ${CLAUDE_PLUGIN_ROOT}/tools/spec.py <命令>`。它处理当前目录所在的仓库，不是脚本自己所在的仓库。它需要 Python 3 和 git，不需要 `gh`、`ww` 或 PyYAML。
+
+| 命令 | 做什么 |
+|---|---|
+| `new <feature> <类型> [--part <名词>] [--topic <名字>] [--dry-run] [--clash-accepted]` | 按模板建一篇文档，没填的地方写 `UNKNOWN`；仓库有 `docs/INDEX.md` 时一起更新。建分篇时，打印要放进入口文件的链接。名字和已有的太像就拒绝，用户说两个都要时才加 `--clash-accepted`。`--topic` 是 `report` 文件名里的名字；`--dry-run` 只打印路径 |
+| `new <feature> sort-table` | 建 spec-ingest 的分拣表 |
+| `new <feature> review --topic <名字> [--full]` | 建 spec-review 的报告。parent feature 和 skill 的契约用完整审查的格式，其他的用快速的；`--full` 表示用户要完整审查 |
+| `index [--check]` | 更新 `docs/INDEX.md`，没有这个文件就新建（[DSGN-D](#dsgn-d--index-和-book)）。`--check` 只列出差别，不写文件 |
+| `id <feature> <前缀>` | 打印下一个从没用过的编号。现在的文件、git 历史、本地分支和已经取回的远程分支都算 |
+| `cite <来源文件> <编号>` | 打印可以直接粘贴进来源文件的链接。别的 feature 的编号写成 `<feature>/<编号>` |
+| `cite <来源文件> <文件>:<行号>` | 同上，用于没有编号的一段话。它先给那一段加一个 `REF` 编号，并提醒那一篇的 Change Log 要加一行 |
+| `log <文件> --major、--minor 或 --patch "<改了什么>" [--exception]` | 加一行 Change Log，版本号由脚本算，没有 Version 列就补上。`--exception` 表示这次改动超过上限，而且用户同意过 |
+| `mark <文件> <编号> <状态> [文字]` | 写任务的状态、用例的结果、问题的答案，或者一条决定的复核和复议，日期自动填。问题写成已定时，Blocking 同时改成 `no` |
+| `decide <feature> --title … --reason … --rejected … --depends-on … [--supersedes 或 --changes <旧决定>]` | 取下一个编号，写表里的一行和附录的一条。`--supersedes` 划掉旧决定并链到新的；`--changes` 在旧决定末尾加一行「后来的修改」，新决定里「改了哪一句」写成 `UNKNOWN`，要接着补上。最后列出要请用户复核的决定，和还链到旧决定的地方 |
+
+`mark` 认的状态如下。状态里有空格时加引号，例如 `mark <文件> IMPL-A "in progress" <还剩什么>`。
+
+| 条目 | 状态和后面的文字 |
+|---|---|
+| 任务 `IMPL-*` | `todo`；`in progress [还剩什么]`；`done <提交或 PR>`；`dropped <ARD>` |
+| 用例 `TST-*` | `not run [为什么]`；`pass [说明]`；`fail <原因>`；`n/a <原因>` |
+| 问题 `QUES-*` | `decided <答案>` |
+| 决定 `ARD-*` | 复核：`keep`、`change` 或 `drop`，后面写变了的那条决定和用户的原因。复议：`challenged "<被指出的错误>" "<用户保留它的原因>"`，两段都加引号 |
+
+原来的中文标签保留，新写的值用英文。`decide` 在附录里写的标签也是英文（`**Reason.**`、`**Rejected.**`、`**Depends on:**`）。
+
+**它不决定的事。** feature 叫什么名字、要不要记一条决定、原因和放弃的方案是什么、这次改动算哪一种，都由人或模型给出。缺了就拒绝，不代填。
+
+**直接拒绝、文件不动的情况。** 除了上面说的，还有这几种：
+
+- 名字不是一个 feature 的名字，例如空的、含 `*` 或 `..`。
+- feature 的目录还不存在：名字要先由用户确认。例外是分拣表，它先放在 `docs/state/` 下。
+- 文档里有普通换行以外的换行符，例如 Windows 的换行。写回去会改动整个文件，所以先由人换掉。
+- Open Questions 的表不是标准的五列。
+- `--depends-on` 写了已经划掉的决定。
+- `cite` 指的那一段自己有编号，或者在 `raw/` 下面。
+
+**退出码。** 0 是做完了，或者没有要做的；1 是拒绝，并说明原因和怎么修，`index --check` 发现差别时也是 1；2 是命令写错了。
+
+**限制。**
+
+- 交给 `log`、`mark` 和 `decide` 的文字，一次合起来最多 10 行、200 字符，和手工改一样（parent design 的 [DSGN-A](../../../design/spec-driven-development-design.md#dsgn-a)）。原因长时先写短句，再用 Edit 分几次补。
+- 没有取回到本机的分支，`id` 看不到，所以两个分支仍可能取到同一个编号。
+- `mark` 换掉整个旧标记，并把旧的打印出来；决定的复核和复议不换旧的，在那一条末尾加一行。它不检查测试是不是真的跑过，也不检查提交存不存在。
+- 分拣表和审查报告不提交。git 没有忽略它们时，脚本在本机的 `.git/info/exclude` 里加两行，不改 `.gitignore`。
+- walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 `CLAUDE.local.md` 得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。
+
+**为什么 INDEX 只更新、不重建。** 有的仓库按书的顺序手工排过 INDEX，还写了说明，重建会把这些冲掉。代价是手写的标题会换成文档的一级标题，所以一个仓库第一次运行 `index` 时，单独做成一个提交。
+
 ## Testing Decisions
 
 测试见 parent 的 [test-plan](../../../test-plan/spec-driven-development-test-plan.md)。`SPEC-STANDARD.md` 所有的 MUST，由 parent test-plan 的 TST-A 扫描收进 `must_registry.yaml`：格式类的由 Python 脚本判断，其余由判分模型判断。
@@ -464,3 +522,4 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 0.14.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.14.1 | 2026-12-27 | 按 parent 的 ARD-EK 删减，规则没有变：Solution、Implementation Decisions、DSGN-C、DSGN-G 和 Testing Decisions 里本篇或 decision-history 已经写过的话去掉，或改成引用；DSGN-B 去掉检查脚本逐行认流程图的说法，留下怎样的流程图不计入行数；整节去掉 Further Notes（2026-11-07 那批规则挪到哪里的记录，和一个已经不成立的旧目录例子）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | 规则的准确说法改为只写在同目录的 `SPEC-STANDARD.md`，skill 里的那一份由脚本复制（parent 的 ARD-EL）。DSGN-B 到 DSGN-O 里的条件、取值和对照表换成指向它的链接，编号、标题、来源、理由和解释用的表留着；原来只写在本篇的规则先补进了 `SPEC-STANDARD.md`。DSGN-D 的「一起推送」订正为「一起提交」（ARD-CF）。新增 QUES-K、QUES-L。对照审查后，补回漏掉的条件（例如没写 feature 名的编号指本篇所在的 feature），各条加上例子；发现检查脚本的漏洞改为新开任务，因为 IMPL-P 已经做完。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.16.0 | 2026-12-28 | 新增 DSGN-P：`tools/spec.py` 的命令、状态的写法、退出码和限制（parent 的 PRD-AJ、ARD-EM）。DSGN-D：INDEX 由 `spec.py index` 更新，不是整个重新生成。按例外做（ARD-ED；这次改动是用户要求的） |

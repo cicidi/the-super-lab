@@ -34,6 +34,9 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | 判分用哪个模型、怎么调用、投票规则、Claude 的核对 | SDD：[ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)、[ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj) |
 | 功能开关 `judge-strict` 和 `gold-eval-repair` | SDD：[ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) |
 | 生成和发布 spec 网站：`build_sdd_site.py`、`build_sdd_reader.py`、`build_version.py`、`validate_sdd_reader.py`、`check_site_reachable.py`、`spec-site.yml` | SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），[ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)、[ARD-CN](../../../decision-history/spec-driven-development-decision-history.md#ard-cn) |
+| 查网页是不是最新：`build_sdd_site.py --check` | 本 feature：spec 检查分篇的 [DSGN-Z](spec-checks-design-rules.md#dsgn-z--网页是不是最新) |
+| 写 spec 里格式固定的部分：`tools/spec.py` | SDD：document-standard 的 [DSGN-P](../../document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本) |
+| tracker 上的固定步骤：`tools/sdd_tracker.py` | skill-factory 的子 feature [spec-ticket](../../../../skill-factory/features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-P |
 | 给 skill 盖版本戳、复制文档标准：`build_spec_skills.py`、`verify_sdd_skills_map.py` | SDD：[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)、[ARD-EL](../../../decision-history/spec-driven-development-decision-history.md#ard-el) |
 | 清理旧 spec 文件的脚本和它的测试 `test_spec_cleanup.py` | SDD 的子 feature spec-cleanup |
 | skill 文件的格式规则 | skill-factory 和它的子 feature skill-builder（[ARD-K](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k) 到 [ARD-N](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)；skill-factory 的 [ARD-I](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-i)、[ARD-J](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)） |
@@ -55,10 +58,10 @@ spec-review 的机械测试案例也由本 feature 的工具来跑（spec 检查
 每个工具是一个 Python 文件，放在 `tools/` 下；spec-review 案例的检查放在 `skills/spec-review/tests/` 下。
 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。
 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。
-例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、`check_site_reachable.py`、提交闸门工具（`check_commit_gates.py`，提交时查提交说明）和钩子，它们默认作用在当前目录所在的仓库上（SDD 的 ARD-DU）。
+例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、`check_site_reachable.py`、提交闸门工具（`check_commit_gates.py`，提交时查提交说明）和钩子、`compare_review_report.py --finish`、`spec.py` 和 `sdd_tracker.py`，它们默认作用在当前目录所在的仓库上（SDD 的 ARD-DU）。
 
 Python 工具用退出码表示结果：0 是通过，1 是失败。
-有两个例外：`check_commit_gates.py` 还用 2，表示命令行写错；`tst_a_registry_stats.py` 只报告数字，退出码永远是 0。
+有两种例外：一部分工具还用 2，表示命令行写错，例如 `check_commit_gates.py`、`build_sdd_site.py`、`spec.py` 和 `sdd_tracker.py`；`tst_a_registry_stats.py` 只报告数字，退出码永远是 0。
 
 工具依赖的东西很少。
 全部需要 Python 3；CI 用 Python 3.12，没有文件写明最低版本：UNKNOWN，要问 cicidi 最低支持到哪个版本。
@@ -78,6 +81,8 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 | `run_semantic_cases.py --keep` | 审查报告的副本，写进用户给的目录 |
 | `render_eval_report.py` | 一份 HTML 报告，默认在 `skills/spec-organize/tests/runs/` 下，被 git 忽略 |
 | `tst_a_scan_must_registry.py --write` 和 `tag_must_registry_checks.py` | MUST 清单，一个已提交的文件 |
+| `spec.py` | `docs/features/` 下的文档和 `docs/INDEX.md`；git 没有忽略草稿时，还有本机的 `.git/info/exclude`。归 SDD 管 |
+| `sdd_tracker.py` | tracker 里的 issue 或本地文件；`raw/state/` 下的工单对照表；通过 `ww` 写交接，并把总 issue 记进 feature 的记录。归 spec-ticket 管 |
 | `pre-push` 钩子 | 结论全部通过时，一个只含两个结论文件的提交；有条目没通过时，把两个文件放进工作目录，不提交 |
 | 生成网站和给 skill 盖版本戳的脚本 | 归 SDD 管；闸门只调用它们的只读模式 |
 
@@ -115,7 +120,7 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 - 钩子要每个克隆自己打开。没打开的克隆，提交和 push 都没有闸门，见闸门分篇的 [DSGN-S](spec-checks-design-gates.md#dsgn-s--提交时的两个钩子)。
 - 机械闸门一次运行只露出一个失败，见闸门分篇的 [DSGN-R](spec-checks-design-gates.md#dsgn-r--机械闸门)。
 - 基线比的是个数。修掉一个问题、又新出一个问题，个数不变。
-- 有几个工具按名字绑在 SDD 这个 feature 上：打分的默认目标、可读性运行的术语表、追溯检查和划掉链接的检查。不改代码就不能让它们指向别的 feature。
+- 有几个工具按名字绑在 SDD 这个 feature 上：打分的默认目标和可读性运行的术语表。不改代码就不能让它们指向别的 feature。
 
 ## Risks and Mitigations
 
@@ -158,3 +163,4 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 | 0.5.6 | 2026-12-27 | 别处已经写全的话改成引用：DSGN-X 的第三栏、几条缺点、三种风险、测试的做法；去掉过时的 PyYAML 名单、指纹那条缺点（DSGN-M 已写）、「生成的文件可以删」一条，以及 Further Notes 里两段在别处已有的话；又删掉脚本内部的做法：Implementation Decisions 里打印在哪个通道，Testing Decisions 里测试用的替身和什么时候跳过（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.5.7 | 2026-12-28 | 会写文件的名单补上 `run_semantic_cases.py --keep` |
 | 0.5.8 | 2026-12-28 | DSGN-X 的表：`build_spec_skills.py` 也复制文档标准（SDD 的 ARD-EL） |
+| 0.6.0 | 2026-12-28 | DSGN-X 和会写文件的名单加上 `spec.py`、`sdd_tracker.py`，DSGN-X 加上 `build_sdd_site.py --check`；退出码 2 和「默认作用在当前仓库」的名单补全；Drawbacks 去掉两项：追溯检查和划掉链接的检查现在查每个 feature（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -4,7 +4,7 @@ type: prd
 state: draft
 health: active
 owner: cicidi
-version: "1.0.78"
+version: "1.0.79"
 last_verified: 2026-12-27
 ---
 
@@ -174,6 +174,8 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 
 **PRD-AI**：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。管哪几类条目、标记怎么写，见 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」（[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。
 
+**PRD-AJ**：SDD 的 skill 里，每次做法都一样的步骤由脚本做，例如取编号、算版本号、认领工单、查格式；skill 只写什么时候运行哪条命令、结果怎么处理。要判断的事、要问人的事和原因，仍由模型和人来做，脚本缺了这些就停下（[ARD-EM](../decision-history/spec-driven-development-decision-history.md#ard-em)）。
+
 ## Out of Scope
 
 - 真实下单、订票、交易（PRD-O）。
@@ -247,3 +249,4 @@ AI 要把大问题拆成小的：能查的 AI 自己查（合规、财报、交�
 | 0.9.0 | 2026-12-27 | 新增 PRD-AI：做完的事留在正文，带状态标记（ARD-EH） |
 | 0.10.0 | 2026-12-27 | PRD-J：做 spec 的事从 spec-write 开始，它先说明现在在哪一步；提交前由它询问，用户同意就由它调用 spec-review（ARD-EI） |
 | 0.10.1 | 2026-12-27 | 按 ARD-EK 删减，要求都没有变：PRD-D、Q、AH、AI 和 Goals、Out of Scope 里，别处已经写全的细节改成引用；Resources Needed 里列表和表格说了两遍，合并成一张表。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.11.0 | 2026-12-28 | 新增 PRD-AJ：能由脚本做的步骤由脚本做（ARD-EM） |

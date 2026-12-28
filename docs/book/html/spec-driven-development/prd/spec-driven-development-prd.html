@@ -121,6 +121,7 @@
 <p><strong id="PRD-AG"><a id="prd-ag"></a><a class="id-ref" href="#PRD-AG">PRD-AG</a></strong>：一句话只写一处，别处引用它，人点一下就能跳到出处；写法和例外见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「引用」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。</p>
 <p><strong id="PRD-AH"><a id="prd-ah"></a><a class="id-ref" href="#PRD-AH">PRD-AH</a></strong>：design 里的代码细节，写到不读代码也能看懂这个设计为止，再细的不写。哪些可以写、哪些不写，见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a>（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。</p>
 <p><strong id="PRD-AI"><a id="prd-ai"></a><a class="id-ref" href="#PRD-AI">PRD-AI</a></strong>：做完的事留在正文，不因为做完了就删掉；它后面带一个状态标记，读的人看到标记就可以跳过。管哪几类条目、标记怎么写，见 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」（<a href="../decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。</p>
+<p><strong id="PRD-AJ"><a id="prd-aj"></a><a class="id-ref" href="#PRD-AJ">PRD-AJ</a></strong>：SDD 的 skill 里，每次做法都一样的步骤由脚本做，例如取编号、算版本号、认领工单、查格式；skill 只写什么时候运行哪条命令、结果怎么处理。要判断的事、要问人的事和原因，仍由模型和人来做，脚本缺了这些就停下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li>真实下单、订票、交易（<a class="id-ref" href="#PRD-O">PRD-O</a>）。</li>
@@ -402,6 +403,11 @@
 <td>0.10.1</td>
 <td>2026-12-27</td>
 <td>按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a> 删减，要求都没有变：<a class="id-ref" href="#PRD-D">PRD-D</a>、Q、AH、AI 和 Goals、Out of Scope 里，别处已经写全的细节改成引用；Resources Needed 里列表和表格说了两遍，合并成一张表。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#PRD-AJ">PRD-AJ</a>：能由脚本做的步骤由脚本做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

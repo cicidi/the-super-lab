@@ -158,6 +158,16 @@ def test_without_ww_a_public_tracker_gets_nothing_and_a_token_goes_nowhere(world
     assert code == 1 and "secret" in said
 
 
+def test_a_public_map_shows_no_line_of_the_handoff(world, run, form):
+    (world.base / "bin/ww").unlink()
+    world.file("CLAUDE.local.md", "## Active Feature: demo\ntracker: github:me/tracker\n")
+    world.set(world.gh_file, visibility="PUBLIC")
+    m = world.issue("the map", "wayfinder:map", body="phase: Converge\nfeature: demo\nlast_action: x\n")
+    assert run("handoff", "--file", form())[0] == 0
+    body = world.issues()[m]["body"]
+    assert "the reader is written" not in body and "last_action: x" not in body
+
+
 def test_a_local_handoff_releases_the_files_it_lists(world, run, form):
     world.use_local()
     (world.base / "bin/ww").unlink()
