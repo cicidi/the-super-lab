@@ -156,8 +156,8 @@ local fixes: a production problem after the user agreed, and a development bug.
   - Leave it uncommitted unless the user asks for a commit.
   - Touch nothing in production: no data, no config, no deploy, no script run
     against it.
-- It does not file an issue by itself. When the user asks for one, use the
-  Report branch of `/bug`, and leave production IDs, logs and customer data out
+- It does not file an issue by itself. When the user asks for one, use
+  `github-issue-reporter`, and leave production IDs, logs and customer data out
   of the issue unless the user says to include them.
 - A bug in code under development that was switched to deep investigation may
   be fixed locally, after step 3 has verified the root cause and before step 4.

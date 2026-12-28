@@ -41,9 +41,10 @@ SDD 指 spec-driven-development（从 spec 驱动开发）这个 feature。
 | skill | 目录 | 来源 | 一句话用途 | spec |
 |---|---|---|---|---|
 | auto-tdd | skills/ | 自写（ses_122b36d0，2026-06-19）；基本模式源自 mattpocock 的 tdd | 让 agent 按测试驱动开发写功能、修 bug | [design](../features/auto-tdd/design/auto-tdd-design.md) |
-| bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 报 issue、记录纠正并生成预防规则；找根因在 research | [design](../features/bug/design/bug-design.md) |
+| bug | skills/ | 自写；由四个旧 skill 合成（commit `6086424`） | 记录用户对 AI 的纠正并生成预防规则；找根因在 research，提 issue 在 github-issue-reporter | [design](../features/bug/design/bug-design.md) |
 | devil-advocate | skills/ | 自写（2026-06-11）；2026-08-02 并进 spec-review，2026-12-26 恢复（ARD-N） | 让反方、正方、裁判三个 agent 辩一个结论、计划或文档 | [design](../features/devil-advocate/design/devil-advocate-design.md) |
 | domain-modeling | import-skills/ | 导入（commit `f6255af`） | 收紧术语，写术语表 CONTEXT.md 和 ADR | [design](../features/domain-modeling/design/domain-modeling-design.md) |
+| github-issue-reporter | skills/ | 自写（2026-12-28）；接手 bug 的 Report 分支 | 把口述的问题查重、讨论清楚，写成带 PRD 和实现初稿的 GitHub issue | [design](../features/github-issue-reporter/design/github-issue-reporter-design.md) |
 | humanizer | import-skills/ | 导入（2026-12-27，blader/humanizer） | 去掉英文文字里的 AI 味，不改意思 | [design](../features/humanizer/design/humanizer-design.md) |
 | humanizer-zh | import-skills/ | 导入（2026-12-27，op7418/Humanizer-zh） | 去掉中文文字里的 AI 味，不添加事实 | 还没有，第一次修改前补（ARD-J） |
 | implement | import-skills/ | 导入（commit `12c7dce`） | 按 spec 或 ticket 写代码，测试先行 | [design](../features/implement/design/implement-design.md) |
@@ -102,7 +103,8 @@ wayfinder 是调用最多的 skill。
 - 原型的 brief 交给 prototype。
 - 交付前审查时，spec 文档交给 spec-review，代码交给 matt-code-review。
 
-research 自己也会调用别人：访谈时可以加上 domain-modeling；比较完方案，交给 spec-write 写；找到要报告的 bug，转给 bug。
+research 自己也会调用别人：访谈时可以加上 domain-modeling；比较完方案，交给 spec-write 写；找到要报告的 bug，转给 github-issue-reporter。
+github-issue-reporter 用 wayfinder 讨论，AI 犯的错再转给 bug 记录。
 matt-code-review 只在 `~/.claude/skills/` 下有一份部署副本，本仓库和 walter-worker 的 `skills/` 下都没有它的源，出处是 UNKNOWN。
 
 ```mermaid
@@ -114,7 +116,10 @@ flowchart LR
   WF --> MCR["matt-code-review（源不在本仓库）"]
   RS --> DM
   RS --> SW[spec-write]
-  RS <--> BG[bug]
+  RS --> BG[bug]
+  RS --> GI[github-issue-reporter]
+  GI --> WF
+  GI --> BG
 ```
 
 **DSGN-AI 交付侧的调用。**
@@ -169,10 +174,7 @@ flowchart LR
 
 **DSGN-AM 自愈和 bug 循环。**
 自愈（self-heal）指 AI 记下用户对它的纠正，同类纠正重复出现后，自动写成预防规则。
-bug 现在有两条分支：
-
-- **Report** 把 bug 写成 GitHub issue。默认写到当前仓库，也可以另选，提交前请用户确认。
-- **Heal** 把纠正写进 `.self-healing/traces/`，同类纠正出现 2 次以上，就生成规则写进项目的 CLAUDE.md。
+bug 现在只做 Heal：把纠正写进 `.self-healing/traces/`，同类纠正出现 2 次以上，就生成规则写进项目的 CLAUDE.md。
 
 找根因归 research 的 `DEBUG.md`，修好以后再问用户要不要跑 Heal。
 Heal 要由用户发起。记录和生成规则现在没有接上：
@@ -182,7 +184,7 @@ Heal 要由用户发起。记录和生成规则现在没有接上：
 - Heal 只检查并告诉用户，不替用户注册 hook（bug 的 ARD-M）。
 
 
-Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report 只提 issue，walter-worker-fix 现在就修（agent 定，bug 的 QUES-F）。
+github-issue-reporter 和 walter-worker-fix 都处理 walter-worker 自身的问题：github-issue-reporter 只提 issue，walter-worker-fix 现在就修（agent 定，bug 的 QUES-F）。
 
 ## 共性问题
 
@@ -209,7 +211,7 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 顺序 | 建议 | 不修会怎样 | 工作量 | 依据 |
 |---|---|---|---|---|
 | 1 | 定下 create-video-workflow 的脚本怎么接到新的项目目录 | 这个 skill 跑不通 | 中 | create-video-workflow 的 QUES-G；2026-12-25 已定 |
-| 2 | 给四对重叠的 skill 写明分工：transcribe-audio 和 youtube-summarize 的转写；english-grammar-fix 和 commit 的提交信息格式；bug 的 Report 和 walter-worker-fix；research 和 prototype 的触发词 | 选错 skill，或者两处规则不一致 | 中 | transcribe-audio 的 QUES-B；english-grammar-fix 的 QUES-C；bug 的 QUES-F；research 的 QUES-H；2026-12-25 都已写明 |
+| 2 | 给四对重叠的 skill 写明分工：transcribe-audio 和 youtube-summarize 的转写；english-grammar-fix 和 commit 的提交信息格式；github-issue-reporter 和 walter-worker-fix；research 和 prototype 的触发词 | 选错 skill，或者两处规则不一致 | 中 | transcribe-audio 的 QUES-B；english-grammar-fix 的 QUES-C；bug 的 QUES-F；research 的 QUES-H；2026-12-25 都已写明 |
 | 3 | 核对 `docs/book/imported-skills.md` 的导入日期 | 日期和 git 记录不一致 | 小 | DSGN-AV；已改 |
 | 4 | 恢复 `skill-builder` 在合并时丢掉的几步 | 创建和修改 skill 时少了查重和把关 | 小 | impl-plan 的 IMPL-F |
 | 5 | 让 `bug` 的 Heal 读 walter-worker 现在记录纠正的位置 | 记下来的纠正没有人用 | 小 | DSGN-AM |
@@ -251,3 +253,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.4.0 | 2026-12-27 | DSGN-AI：spec-write 是起点，它调用 spec-ingest 和 spec-review；图里 spec-ingest 和 spec-write 之间改成双向（SDD 的 ARD-EI） |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.5.1 | 2026-12-28 | spec-pipeline 只剩一页指路（SDD 的 ARD-EM） |
+| 0.6.0 | 2026-12-28 | 目录加 github-issue-reporter，现在是 29 个；bug 只留 Heal，调用图和 DSGN-AM 跟着改 |
