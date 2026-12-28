@@ -59,7 +59,7 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 
 <a id="ref-rwv"></a>
 
-答案在文档里已经清楚，或者直接写正式代码更快时，不用本 skill（SKILL.md 的 `when_not_to_use`）。
+答案在文档里已经清楚，或者直接写正式代码更快时，不用本 skill（SKILL.md 的 When NOT to Use 一节）。
 原型不写测试，不做多余的错误处理（SKILL.md 规则 4）。改写原版正文不在范围内（PRD-C）。
 前两条来自原作者；用户自己划这些范围的原话没有找到，属于 UNKNOWN。
 
@@ -77,3 +77,4 @@ SKILL.md 的 `compatibility` 字段写的是 `claude-code,opencode`。用户的�
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Overview 跟上 ARD-G：逻辑原型默认做网页 |
 | 0.1.3 | 2026-12-27 | Out of Scope 那一段加锚点 [REF-RWV](#ref-rwv)，design 的 Out of Scope 改成引用它，文字没有改（SDD 的 ARD-EF） |
+| 0.1.4 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |

@@ -61,7 +61,7 @@ metadata:               # arbitrary string-to-string map for extensions
 | `## When to Use` | Required | Bullets with symptoms |
 | `## When NOT to Use` | Required | Anti-triggers |
 | `## Skill Dependencies` | Optional | If the skill calls other skills |
-| `## Process` | Required | Steps, decision points, fallbacks |
+| `## Process` | Required; an imported skill keeps its author's headings | Steps, decision points, fallbacks |
 | `## Quality Gates` | Optional | MUST/NICE checklist |
 | `## Anti-Patterns` | Optional | What to avoid |
 | `## Test Scenarios` | Optional | Manual verification bullets |
@@ -100,6 +100,11 @@ spec; only a skill with no spec at all gets a new one.
   follows. A change of wording that changes no behavior needs no spec change.
 - **Import.** Importing a skill writes no spec. An imported skill without one
   gets its spec before it is first changed here.
+- **Sections.** An imported skill gets `## When to Use` and `## When NOT to Use`
+  like every other. The rest of its body keeps the order and the headings of its
+  author, so it need not have `## Process`: `/skill-builder update` compares the text
+  with the source, and new headings would make each update a conflict
+  (skill-builder ARD-P). `tools/check_skills.py` checks the two sections.
 - **Source.** An imported skill's `source_url` names the source file at a full
   commit sha, never at a branch. `/skill-builder update` compares with it and moves
   it (skill-builder ARD-O).

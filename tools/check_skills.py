@@ -17,7 +17,8 @@ these need no frontmatter), for:
                path to another skill or repo file is written `${CLAUDE_PLUGIN_ROOT}/...` (install-and-uninstall
                DSGN-A of walter-worker)
   import       a skill in import-skills/ has `source_author`, `imported` (the date), `source_url` (a GitHub file at a full commit sha,
-               so tools/update_imported_skills.py can compare it) and the author's LICENSE file;
+               so tools/update_imported_skills.py can compare it), the author's LICENSE file, and the sections
+               `## When to Use` and `## When NOT to Use` (skill-builder ARD-P);
                a skill elsewhere has no `source_author` other than this repo's owner
   conflict     no conflict mark that `git` or `update_imported_skills.py merge` left
   home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
@@ -127,9 +128,12 @@ def check_import(path, folder, text):
     if meta.get("source_url") and not SOURCE.fullmatch(str(meta["source_url"])):
         out.append(f"{path}:1 import: metadata.source_url does not name a GitHub file at a full commit sha")
     licence, own = folder / "LICENSE", ROOT / "LICENSE"
-    text = licence.read_text(encoding="utf-8") if licence.is_file() else ""
+    body, text = text, licence.read_text(encoding="utf-8") if licence.is_file() else ""
     if not text.strip() or (own.is_file() and text == own.read_text(encoding="utf-8")):
         out.append(f"{path}:1 import: LICENSE missing (copy the author's licence file beside SKILL.md)")
+    headings = {line.strip() for _, line in body_lines(body)}
+    out += [f"{path}:1 import: no `{h}` section (CONVENTIONS.md, Body Structure)"
+            for h in ("## When to Use", "## When NOT to Use") if h not in headings]
     return out
 
 

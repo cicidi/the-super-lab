@@ -14,13 +14,6 @@ metadata:
     - state model
     - UI exploration
     - sanity check
-  when_to_use: |
-    When a design question is best answered by a concrete artifact. When
-    "how should it look" or "how should it behave" needs a visual or
-    interactive answer.
-  when_not_to_use: |
-    When the answer is already clear from documentation. When building
-    production code directly is faster than prototyping.
   audience:
     - developers
     - designers
@@ -34,6 +27,16 @@ metadata:
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 
 Spec: `docs/features/skill-factory/features/prototype/design/prototype-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
+
+## When to Use
+
+- A design question is best answered by something concrete
+- "How should it look" or "how should it behave" needs an answer one can see or click
+
+## When NOT to Use
+
+- The documentation already answers the question
+- Writing the production code directly is faster than a prototype
 
 ## Pick a branch
 

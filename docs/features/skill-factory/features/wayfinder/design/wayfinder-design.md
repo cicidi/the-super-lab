@@ -833,7 +833,7 @@ SDD 的 [TST-J](../../../../spec-driven-development/test-plan/spec-driven-develo
 ## Out of Scope
 
 不执行（DSGN-A）；不写 spec（spec-ingest、spec-write）；不开执行工单（spec-ticket）；不写代码（implement）。
-一个会话能做完的工作、需求已完整且有工单的工作，都不用本 skill（`when_not_to_use` 字段）。
+一个会话能做完的工作、需求已完整且有工单的工作，都不用本 skill（SKILL.md 的 When NOT to Use 一节）。
 
 ## Further Notes
 
@@ -929,3 +929,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.9.0 | 2026-12-28 | `SKILL.md` 改用 spec-ticket 的命令（SDD 的 ARD-EM）：DSGN-C、F、J、K 照改，新增 DSGN-O 和 QUES-K；Flow 里找 tracker、前沿、操作、标签、关口几张图改成新的步骤，「第一次安装时的配置」换成「换掉一个默认的 skill」。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.1 | 2026-12-28 | DSGN-O：Map 里先访谈用户，别的 skill 不能代替访谈。这条规则原来写在 spec-pipeline 里，那几个文件删掉以后由本 skill 写。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.10.0 | 2026-12-28 | 试用后修改 DSGN-O 和 Flow：什么行拦住 Downstream，目录怎么建，谁认领 research brief，决定何时写进 spec，分拣前先存答案。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.10.1 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |

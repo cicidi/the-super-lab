@@ -64,12 +64,19 @@ def test_imported_skill_needs_its_source_and_the_authors_licence(tmp_path, capsy
     (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
     assert check_skills.main([str(d)]) == 1
     out = capsys.readouterr().out
-    for what in ("metadata.source_author missing", "metadata.source_url missing", "metadata.imported missing", "LICENSE missing"):
+    for what in ("metadata.source_author missing", "metadata.source_url missing", "metadata.imported missing", "LICENSE missing",
+                 "no `## When to Use` section", "no `## When NOT to Use` section"):
         assert what in out
 
     (d / "SKILL.md").write_text(SKILL.replace(
-        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://github.com/a/b/blob/main/SKILL.md\n  imported: '2026-01-02'\n---"),
-        encoding="utf-8")
+        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://github.com/a/b/blob/main/SKILL.md\n  imported: '2026-01-02'\n---")
+        + "\n## When to Use\n\n```\n## When NOT to Use\n```\n", encoding="utf-8")
+    (d / "LICENSE").write_text("Copyright (c) someone\n", encoding="utf-8")
+    assert check_skills.main([str(d)]) == 1  # a heading in a code block is none
+    out = capsys.readouterr().out
+    assert "no `## When NOT to Use` section" in out and "no `## When to Use` section" not in out
+    with (d / "SKILL.md").open("a", encoding="utf-8") as f:
+        f.write("\n## When NOT to Use\n\n- Never.\n")
     (d / "LICENSE").write_text("Copyright (c) someone\n", encoding="utf-8")
     assert check_skills.main([str(d)]) == 1  # a branch moves; the version must be a commit
     assert "source_url does not name a GitHub file at a full commit sha" in capsys.readouterr().out

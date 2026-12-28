@@ -58,7 +58,7 @@ description（frontmatter 里告诉 agent 何时调用的那段话）以 "Use wh
 然后从 GitHub URL 取 SKILL.md，保留原名存到 `import-skills/<原名>/`，不放进 `skills/`（PRD-E、ARD-N）。
 原仓库的许可证文件原样复制成同一目录下的 `LICENSE`。
 `license` 写原仓库的许可证，缺 `compatibility` 补 `claude-code,opencode`，
-缺 When to Use / When NOT to Use 两节就补上。
+缺 When to Use / When NOT to Use 两节就补上；正文其余部分保留原作者的标题和顺序，不为了凑 Process 一节去改（ARD-P）。
 `metadata` 里记下 `source_author`、`source_url`（写死到读它时的完整提交号，不写分支名）和 `imported` 日期（PRD-F、ARD-J、ARD-O）。
 再检查依赖：列出原文引用的每个 skill 和文件（如 `/domain-modeling`、`LOGIC.md`），缺的一并导入（导入前同样先读一遍），或在报告里标出（ARD-J）。
 导入时不写 spec（PRD-L、skill-factory 的 ARD-J）；导入的 skill 以后要改时，按 DSGN-B 先补 spec。
@@ -400,7 +400,7 @@ flowchart TD
 ## Testing Decisions
 
 正确性靠 DSGN-B 的 diff 确认、人工审阅和 `tools/check_skills.py`（ARD-K）；这个脚本也查 SKILL.md 旁边的方法文件（ARD-M）。
-该脚本查哪些、不查哪些，见 skill-factory 的 [DSGN-W](../../../design/skill-factory-design-verify-upgrade.md)；导入的 skill 那几项来自 ARD-N、ARD-O。CI 和 pre-commit 钩子也跑它（ARD-L）。
+该脚本查哪些、不查哪些，见 skill-factory 的 [DSGN-W](../../../design/skill-factory-design-verify-upgrade.md)；导入的 skill 那几项来自 ARD-N、ARD-O、ARD-P。CI 和 pre-commit 钩子也跑它（ARD-L）。
 更新脚本由 `tests/test_update_imported_skills.py` 测试，测试时用本机上的一个假仓库，不上网。
 产出的 skill 不好时，先修 create 再重新生成（PRD-I）。
 
@@ -480,3 +480,4 @@ create、edit、import 都靠人审，skill 多了以后审阅成本会上升。
 | 0.9.0 | 2026-12-27 | DSGN-B 加一句：edit 转去 create 的一步还没有，由 skill-factory 的 IMPL-F 补上；不改 skill 的行为 |
 | 0.10.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.11.0 | 2026-12-27 | create 第 2 步和图：离线开关打开时只在本地搜（skill-factory ARD-T） |
+| 0.12.0 | 2026-12-28 | DSGN-C：导入的 skill 只补两节，其余保留原作者的结构；检查脚本会查这两节（ARD-P） |

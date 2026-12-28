@@ -349,7 +349,7 @@ flowchart TD
 
 ## Out of Scope
 
-spec 还含糊或决定未做完时不用本 skill；没有 ticket 可依据时也不用（SKILL.md 的 `when_not_to_use`）。
+spec 还含糊或决定未做完时不用本 skill；没有 ticket 可依据时也不用（SKILL.md 的 When NOT to Use 一节）。
 本 skill 不写 spec、不拆 ticket，这些分别是 spec-ingest / spec-write 和 spec-ticket 的事。
 
 ## Further Notes
@@ -429,3 +429,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.8.0 | 2026-12-28 | DSGN-K：指出两种标记现在有命令可写。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.0 | 2026-12-28 | `SKILL.md` 改用脚本（SDD 的 ARD-EM）：DSGN-J 用 spec-ticket 的命令，DSGN-K 用 `spec.py mark`；Flow 里挑工单、认领、收尾、找 tracker、交接几张图照改。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.10.0 | 2026-12-28 | 试用后修改 DSGN-K 和 Flow：只做文档已写好的事时不改 spec，只写标记。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.10.1 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |
