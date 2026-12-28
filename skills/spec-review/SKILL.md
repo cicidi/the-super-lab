@@ -19,12 +19,12 @@ metadata:
     - verify work
     - check work
     - accept work
-  spec_bundle_version: "1.0.67"
+  spec_bundle_version: "1.0.68"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "ac23a867"
+  spec_git_sha: "6cbe39f0"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
+> **SDD spec bundle** `1.0.68` · built 2026-12-27 · git `6cbe39f0`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -80,7 +80,7 @@ Severity **≥3** when a MUST rule in SPEC-STANDARD is broken, for example: an o
 
 **Concise** (ARD-DY, ARD-EB; `SPEC-STANDARD.md` §Concise says what must stay, §Citing instead of repeating which repeats are fine): in text of any age, a fact stated twice or an optional section that only says it does not apply is severity **3**; name the copy to cut. The fix is a citation of the home (`SPEC-STANDARD.md` §Citing instead of repeating), never a second copy; one short sentence beside the citation is fine, and it may carry one value of the home (one number with its unit, one date, one name or one threshold) and a plain-word condition that makes the sentence true; a second value, an exception or a list beside it is a repeat. Open the home and compare that value: when it is the only one and equals the home, it is not a finding; when it differs, report two documents stating the same fact differently. Never ask for a value to be replaced by a vague word. A document that relies on a rule it neither states nor cites is severity **3**, also when a README or another document cites it; this means a rule that is specific to the feature or the document, never the rules of the standard itself. A rule that a spec and a skill both need, written out on both sides, is not a finding: no citation runs between the two. Repeats of one fact, or of one kind within one document, go in one table row that lists the places. Protected content that was left out to save words is severity **4**. A finished item that carries its mark (a done task, a case with its result, an answered question, a superseded decision) is neither a repeat nor a sentence to cut, so never propose to delete it or move it away; an answered question whose answer does not start with `decided` or `已定` is severity **3**, and the fix is the mark, never deleting the row; an existing answer that starts with `resolved` or `已解决` counts as decided and is not a finding (`SPEC-STANDARD.md` §Finished items stay, ARD-EH). A `## Flow` section is not checked for repeats. Do not ask for an optional section that has nothing to say.
 
-**Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a Change Log version that raises a lower part than the change calls for (a removed requirement as PATCH, ARD-DN), a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row most of whose text was overturned but is not struck, an old ARD amended by a later one with no `**后来的修改。**` line in its appendix (ARD-CR; applies to decisions from ARD-CM on), an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3. A decision that `decision_deps` names has no recorded outcome after something it rests on was struck or changed (ARD-DO): severity 3, and the fix is a question to the human — keep, change or drop. A missing `**Depends on:**` line alone is NICE.
+**Self-consistency:** treat the spec's own rules as the standard and check the spec against itself — a rule it states but breaks, a Change Log version that raises a lower part than the change calls for (a removed requirement as PATCH, ARD-DN), a required section it lacks, a decision that the body still contradicts after it was superseded, a decision-log row most of whose text was overturned but is not struck, an old ARD amended by a later one with no `**后来的修改。**` line in its appendix (ARD-CR; applies to decisions dated 2026-11-26 or later), an ID from another feature cited without naming that feature, or a stage order where a later step forbids what an earlier step does. Each is severity ≥3. A decision that `decision_deps` names has no recorded outcome after something it rests on was struck or changed (ARD-DO): severity 3, and the fix is a question to the human — keep, change or drop. A missing `**Depends on:**` line alone is NICE.
 
 **Parent initiative** (`docs/features/<parent>/` root, not `features/<sub>/`):
 missing any of prd, design, decision-history, impl-plan, test-plan → severity **≥3**

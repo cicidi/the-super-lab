@@ -174,6 +174,26 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 
 **Verify:** test-plan 的 TST-AE 通过；TST-A 仍是 0 处问题；合并并更新安装以后，TST-I 的脚本四没有输出。
 
+## IMPL-L — skill 要用的 spec 内容写进 skill
+
+**Status:** in progress
+**依赖：** 无
+**挡住：** 无
+
+落实 PRD-W 新加的一句和 [ARD-S](../decision-history/skill-factory-decision-history.md#ard-s)。三份清查列出了每一处「不打开 spec 就不知道怎么做」的地方，逐处把内容写进 skill：
+
+- spec-write：不悄悄改上游文档；什么算「已经生效的方向」；查重名时看 spec-organize 的 `NAMING.md`。
+- spec-organize：`CLEANUP.md` 写上清单的五种类别和什么算被引用，另两个文件改成指向它；`SPEC-STANDARD.md` 补上七处原来只写了编号或术语的内容。
+- spec-review：查 `**后来的修改。**` 一行的范围，由一个编号改成日期。
+- wayfinder：按阶段推荐哪个 skill 的表、拆分标准、本地 tracker 的 `Tracker:` 一行、改地图正文前先重读。只改本仓库加的段落。
+- spec-ticket：交接一节不再指向 spec；改 `last_action:` 一行前先重读；回顾里写什么。
+- spec-pipeline：收敛的三个条件、拆分标准；PRD 的五项和六种要提交的文档类型引用 spec-organize 的 `SPEC-STANDARD.md`。
+- spec-organize、spec-pipeline、research 三个文件夹里，拿文件名代替规则或格式的地方改成相对链接。
+
+skill-builder 的两处在 IMPL-K 里已经改好。`Spec:` 这类一行和「以契约或 design 为准」的句子这次不动，等用户定（ARD-S）。
+
+**Verify:** test-plan 的 TST-AF 通过；TST-A 仍是 0 处问题；SDD 的 TST-AA、TST-AF 和 spec-cleanup 的 TST-R 通过。
+
 ## 还不能开工的需求
 
 下面这条要先由用户决定，定下来以后再写成任务。PRD-U 不用写任务：由用户点名才收，不做自动收（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)）。
@@ -235,3 +255,4 @@ skill 里不写本机的绝对路径，用项目名加相对路径。`check_skil
 | 0.2.5 | 2026-12-27 | PRD-U 改成由用户点名，不用写任务（ARD-P） |
 | 0.3.0 | 2026-12-27 | 订正 IMPL-B：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | 新增 IMPL-K：skill 怎么引用写进 `CONVENTIONS.md`（ARD-R）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.0 | 2026-12-27 | 新增 IMPL-L：skill 要用的 spec 内容写进 skill（ARD-S）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |

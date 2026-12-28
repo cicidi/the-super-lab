@@ -18,11 +18,12 @@ Research topics use five other types: `proposal` | `synthesis` | `judgment-log` 
 - Entry: `<f>-<type>.md` in `<type>/` directory. Parts: `<f>-prd-<noun>.md`, `<f>-design-<noun>.md`, `<f>-test-plan-<noun>.md`, `<f>-how-to-<noun>.md` (aspect noun); `<f>-impl-plan-<NN>-<phase>.md`, `<f>-decision-history-<NN>-<period>.md` (zero-padded sequence, ARD-G).
 - `report`: `docs/features/<f>/report/<f>-report-<YYYY-MM-DD>-<name>.md`. No entry file and no parts; a feature may hold only reports. `docs/features/**/report/` is git-ignored; commit one with `git add -f`. The site and INDEX leave out the local ones; `build_sdd_site.py --report <file>` makes a page beside one.
 - All six types may split into parts. When a type has parts, the entry file `<f>-<type>.md` must exist and link to each part (ARD-BQ).
+- Local drafts under `docs/features/<f>/raw/` need no frontmatter and no Change Log and are not in INDEX. Their names: `research/<topic>.md`, `review/<YYYY-MM-DD>-<reviewer>-<subject>.md`, `design/<YYYY-MM-DD>-<subject>.md`, `evidence/<YYYY-MM-DD>-<name>.md`, `discussion/<topic>.md` (optional), `state/state-<YYYY-MM-DD>.md` (at most 400 lines; SDD progress is in the tracker, not here) (document-standard DSGN-B).
 - No committed `reference/` type. A supporting file is an .md in any `<type>/` folder of the feature, without a committed `type:` frontmatter, linked from a committed document of that feature (document-standard DSGN-B). Figure SVG: `<doc-stem>-fig-<slug>.svg` next to the citing `.md` (ARD-CA).
 
 ## Frontmatter (MUST)
 
-`feature`, `type`, `state` (`draft`|`final`), `final_date` when `final`. Use **`health`**, not `status`. Optional: `spec_id`, `version`, `health`, `owner`, `last_verified`, and `audience` (`internal` or `external`, ARD-AL); full list in document-standard **DSGN-E**.
+`feature`, `type`, `state` (`draft`|`final`), `final_date` when `final`. Use **`health`**, not `status`. Optional: `spec_id`, `version`, `health`, `owner`, `last_verified`, and `audience` (`internal` or `external`, ARD-AL). These six are all the optional fields (document-standard DSGN-E); the values of `health` are in [SPEC-HEALTH.md](SPEC-HEALTH.md#metadata).
 
 ## Required sections (MUST)
 
@@ -44,6 +45,8 @@ no row, because `ww lead` reads it.
 | `report` | Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix (a Change Log is optional) |
 
 `how-to`: Overview, Prerequisites, Steps, Verification (not mechanically checked).
+
+`Resources Needed` of a `prd` states five items before Downstream starts: limits, preferences, time, resources and tools. An item that does not apply says `not apply`; none is left blank (pipeline PIPE-E-B).
 
 A split design carries its sections in the entry file only; each part links back to the entry (ARD-AV).
 
@@ -82,7 +85,7 @@ An item that is done, decided or given up stays where it is, and the mark after 
 
 ## IDs (MUST)
 
-Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). A cited passage that has no id of its own gets `REF-` plus three capital letters picked at random (`REF-KQT`; see **Citing instead of repeating**). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
+Prefix-letter IDs: `PRD-`, `DSGN-` (`PIPE-` in the pipeline design), `ARD-`, `IMPL-`, `TST-`, `QUES-`; in a report `HYP-` (hypothesis) and `EV-` (evidence). A cited passage that has no id of its own gets `REF-` plus three capital letters picked at random (`REF-KQT`; see **Citing instead of repeating**). Open questions use `QUES-A`, not `OQ-1` or `QUES-1`. No bare numeric permanent IDs — `IMPL-1`, `TST-3`, `PRD-2` are violations; use letters (`IMPL-A`, `TST-C`, `QUES-A`). The letters run `A` to `Z`, then `AA` to `AZ`, then `BA` and so on; a new id may be put between two existing ones (document-standard DSGN-F). A sub-clause may add one more letter (`DSGN-N-A`, `PIPE-E-A`), never a digit (`PIPE-E1` is a violation; ARD-BR). IDs are immutable and never reused; when ids move, keep an old-to-new table, and keep the old anchor above a renamed heading (ARD-AP).
 IDs are unique within one feature and one doc type; cite another feature's id as `<feature>/<id>` or name the feature in the sentence. A `REF-` id is the exception: it is unique in all of `docs/features/` and is cited without a feature name.
 Every `PRD-*` id must be anchored in at least one design clause (TST-O).
 
@@ -118,7 +121,7 @@ Text of any age: old text has no exemption (ARD-EB).
 - Leave out a sentence that would not change what a maintainer does.
 - A flowchart is not redundant: a skill's `## Flow` shows every step and every branch, and is never left out or cut down to save words (ARD-EE).
 - Ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.
-- Never leave out, to save words: L1 content (`CONTENT-PRIORITY.md`), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, a `not apply` that another rule asks for, or a finished item and its mark (**Finished items stay**).
+- Never leave out, to save words: L1 content ([CONTENT-PRIORITY.md](CONTENT-PRIORITY.md#what-sits-at-l1)), a reason or a rejected option, a source or `UNKNOWN`, the explanation of a term, a `not apply` that another rule asks for, or a finished item and its mark (**Finished items stay**).
 
 ## Citing instead of repeating (MUST)
 
@@ -147,7 +150,7 @@ An undergraduate programmer who reads only this one document must understand it 
 
 ## Open questions (MUST)
 
-One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG), under the header `ID | Question | Answer so far | Owner | Blocking` (ARD-EA). A blocking open question stops Downstream (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
+One tracker per feature: the table under `## Open Questions` in the entry design `<f>-design.md` (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: `QUES-` plus a letter, the question, the answer so far, the owner, and **blocking** yes/no (ARD-AG), under the header `ID | Question | Answer so far | Owner | Blocking` (ARD-EA). A blocking open question stops Downstream, the phase that writes the test-plan and the impl-plan from the design (pipeline PIPE-E-A). A citation's open/closed status matches the tracker (ARD-BC).
 
 The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a `QUES-*` row is blocking, and it reads only the entry file (ARD-DJ).
 
@@ -164,7 +167,7 @@ If every tracker row has Owner and Evidence, the design may link the tracker ins
 
 ## Decision history (MUST)
 
-Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR).
+Log: `ID | Date | Decision` (optional 4th column `Ready`; no Status, no Supersedes column), newest first. Each ARD has an Evidence Appendix entry with its reason and rejected options. Supersede: ~~strike~~ the old row + link to the new **ARD**; old rows stay. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD's appendix entry gets a last line `**后来的修改。**` pointing to the new one (document-standard DSGN-J, ARD-CR). When a decision-history is split into parts, ids stay unique in the feature, a new decision goes on top of the Log of the current part, and the older parts stay, linked to each other (document-standard DSGN-J).
 
 Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line `**Depends on:** ARD-X, other-feature/ARD-Y`, or `none`; an older entry may have one. Every id on that line counts as a dependency. When a decision is struck, or its text differs from git HEAD, `decision_deps` names every decision that rests on it, directly or through others, until that decision's own entry records what the human chose: `**Dependency review:** ARD-X <date> keep: <reason>` (or `change`, `drop`). `drop` also means striking the row. It shows as NICE in `run_spec_checks.py` and as a warning from the `commit-msg` hook, which never stops the commit.
 
@@ -181,7 +184,7 @@ Before a commit that changes markdown, rebuild the site so committed HTML matche
 
 ## Name collisions, merging, Change Log, plans (MUST)
 
-Before creating a feature or file, compare its name with existing ones and log a rename rather than doing it silently (document-standard DSGN-K). Merging documents keeps every decision. The Change Log is the last section and is append-only. It has a Version column, and a new row is `MAJOR.MINOR.PATCH` and higher than the row before it; the document's version is the last row's (ARD-DN). MAJOR: a requirement changed or was removed, or a decision was superseded. MINOR: only added, the old still holds. PATCH: same meaning (typo, link, clearer wording, test result). The parts after the raised one go back to 0; a change of several kinds takes the highest. While `0.y.z` (not final) a changed requirement raises MINOR; the edit that sets `state: final` is `1.0.0`. Old two-part rows stay and count as `X.Y.0`. A log whose rows are all older than 2026-12-27 needs no column yet; its next edit adds it. Rows from before this rule have `—`; the row that adds the column is `0.1.0` (`1.0.0` in a final document). The frontmatter `version` of the parent PRD is the skill bundle's build number, not this one. `change_log` checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column; it cannot tell which part should have been raised. A plan that implements SDD or the document standard includes both the skill edits and the CLAUDE-layer entries (parent DSGN-C).
+Before creating a feature or file, compare its name with existing ones and log a rename rather than doing it silently (document-standard DSGN-K). Merging documents keeps every decision. The Change Log is the last section and is append-only. It has a Version column, and a new row is `MAJOR.MINOR.PATCH` and higher than the row before it; the document's version is the last row's (ARD-DN). MAJOR: a requirement changed or was removed, or a decision was superseded. MINOR: only added, the old still holds. PATCH: same meaning (typo, link, clearer wording, test result). The parts after the raised one go back to 0; a change of several kinds takes the highest. While `0.y.z` (not final) a changed requirement raises MINOR; the edit that sets `state: final` is `1.0.0`. Old two-part rows stay and count as `X.Y.0`. A log whose rows are all older than 2026-12-27 needs no column yet; its next edit adds it. Rows from before this rule have `—`; the row that adds the column is `0.1.0` (`1.0.0` in a final document). The frontmatter `version` of the parent PRD is the skill bundle's build number, not this one. `change_log` checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column; it cannot tell which part should have been raised. A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (`~/.claude/CLAUDE.md`, and the project's `CLAUDE.md` and `CLAUDE.local.md`); both carry the same rules (parent DSGN-C).
 
 ## Conflicts (MUST)
 
@@ -197,7 +200,7 @@ A figure states no fact that prose does not state, and never contradicts prose; 
 
 | Research type | Follows the rules of | ID prefix | Required headings |
 |---|---|---|---|
-| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items of PIPE-E-B, as in a prd) |
+| `proposal` | `prd` | `RQ-` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items, as in a prd: **Required sections**) |
 | `synthesis` | `design` | `SYN-` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
 | `judgment-log` | `decision-history` | `KJ-` | Judgment Log, Evidence Appendix |
 | `monitoring-plan` | `impl-plan` | `MON-` | Schedule, plus one `## MON-*` section per item |

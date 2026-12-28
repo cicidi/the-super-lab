@@ -121,12 +121,13 @@ flowchart LR
 每次交接交什么、落在哪里，见[从 spec 到代码的 skill 链](skill-factory-design-chain-delivery.md)。
 地图上的决策定完以后，按这个顺序交付：spec-ingest 分拣，spec-write 写 spec，spec-review 审查，spec-ticket 开工单，implement 按工单实现。
 spec-review 是一道关口，通过了才能开工单。
+spec-write 是起点：手里有现成的材料时它调用 spec-ingest，提交前用户同意就调用 spec-review（SDD 的 ARD-EI）。
 implement 管读工单、写代码、最后审查，写代码这一步转给 auto-tdd（[implement 的 ARD-F](../features/implement/decision-history/implement-decision-history.md)）。
 
 ```mermaid
 flowchart LR
   WF[wayfinder] --> SI[spec-ingest]
-  SI --> SW[spec-write]
+  SI <--> SW[spec-write]
   SW --> SR[spec-review]
   SR --> ST[spec-ticket]
   ST --> IM[implement]
@@ -247,3 +248,4 @@ Report 和 walter-worker-fix 都处理 walter-worker 自身的问题：Report �
 | 0.2.2 | 2026-12-27 | DSGN-AK 的建地图和挂工单规则改成引用 SDD 的 PIPE-H-B、PIPE-H-C；DSGN-AJ 的检查时机引用 DSGN-X（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.3 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变；已经定下的几处不再写成未决（DSGN-AN、AQ、AR、AS、AV 和建议表） |
 | 0.3.0 | 2026-12-27 | 订正 DSGN-AG、DSGN-AF、DSGN-AL：说法和出处、现在的实现对齐 |
+| 0.4.0 | 2026-12-27 | DSGN-AI：spec-write 是起点，它调用 spec-ingest 和 spec-review；图里 spec-ingest 和 spec-write 之间改成双向（SDD 的 ARD-EI） |

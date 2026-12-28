@@ -190,5 +190,5 @@ fine, but it does not replace the line in the reply.
    assumption. Never write it as a conclusion.
 
 These rules cover fact-gathering. Questions about the user's own decisions (the
-interview questions in `INTERVIEW.md`, Phase B2 in `COMPARE.md`) follow the
+interview questions in [INTERVIEW.md](INTERVIEW.md#phase-a2-interview--one-question-at-a-time), Phase B2 in [COMPARE.md](COMPARE.md#phase-b2-clarify)) follow the
 method file.

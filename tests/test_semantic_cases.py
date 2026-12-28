@@ -201,3 +201,98 @@ def test_a_clean_report_may_say_none_at_level_3_or_higher():
     assert runner.serious_findings("## Accepted Findings\nNone at level 3 or higher.\n") == []
     with pytest.raises(ValueError, match="read the report"):
         runner.serious_findings("## Accepted Findings\nNone at level 5, but PRD-A has no limit.\n")
+
+
+# The repeat rule (SDD ARD-EJ, TST-BP): a case runs 3 times and passes at 2; the suite passes at 85 percent.
+
+def verdicts(*outcomes: str) -> list[dict]:
+    return [{"outcome": o, "severity": 4 if o == "found" else 0, "fix_ok": o == "found", "reason": ""} for o in outcomes]
+
+
+def test_a_case_found_in_two_of_three_runs_passes():
+    lines, ok = runner.summary({"a": verdicts("found", "missed", "found")})
+    assert ok
+    assert lines == ["case a: PASS, found in 2 of 3 run(s), fix right in 2",
+                     "suite PASS: 1 of 1 case(s) passed; fix right 1 of 1"]
+
+
+def test_a_case_found_in_one_of_three_runs_fails():
+    lines, ok = runner.summary({"a": verdicts("found", "missed", "missed")})
+    assert not ok
+    assert lines[0].startswith("case a: FAIL, found in 1 of 3") and lines[-1].startswith("suite FAIL: 0 of 1")
+
+
+def test_an_error_run_counts_as_not_found():
+    assert not runner.summary({"a": verdicts("found", "error", "error")})[1]
+    assert runner.summary({"a": verdicts("found", "error", "found")})[1]
+
+
+def test_six_of_seven_cases_pass_the_suite_and_five_do_not():
+    done = {f"c{i}": verdicts("found", "found", "found") for i in range(6)}
+    done["c6"] = verdicts("missed", "missed", "missed")
+    lines, ok = runner.summary(done)
+    assert ok and lines[-1] == "suite PASS: 6 of 7 case(s) passed; fix right 6 of 6"
+    done["c5"] = verdicts("found", "missed", "error")
+    lines, ok = runner.summary(done)
+    assert not ok and lines[-1].startswith("suite FAIL: 5 of 7")
+
+
+def test_a_fix_is_right_when_it_is_right_in_two_of_three_runs():
+    found = verdicts("found", "found", "found")
+    right_once = [found[0], {**found[1], "fix_ok": False}, {**found[2], "fix_ok": False}]
+    lines, ok = runner.summary({"a": found, "b": right_once})
+    assert ok and lines[-1] == "suite PASS: 2 of 2 case(s) passed; fix right 1 of 2"
+
+
+def test_fewer_than_three_runs_is_called_a_trial():
+    lines, ok = runner.summary({"a": verdicts("found")})
+    assert ok and lines[-2].startswith("trial") and lines[-1].startswith("suite PASS")
+    assert not any(line.startswith("trial") for line in runner.summary({"a": verdicts("found", "found", "found")})[0])
+
+
+def run_main(monkeypatch, argv, found=lambda case, n: True):
+    """main() with a fake reviewer and a fake judge: (exit code, the folder of every review, in order)."""
+    reviewed = []
+
+    def review(source, repo, plugin, model, timeout, note=""):
+        reviewed.append(repo.name)
+        return REPORT
+
+    def ask(prompt, system, *a, **k):
+        case, n = reviewed[-1].rsplit("-", 1)
+        return answer(severity=5) if found(case, int(n)) else answer(found=False, quote="", severity=0)
+
+    monkeypatch.setattr(runner, "review", review)
+    monkeypatch.setattr(runner, "make_plugin", lambda base: base)
+    monkeypatch.setattr(runner.claude_cli, "available", lambda: True)
+    monkeypatch.setattr(runner.claude_cli, "ask", ask)
+    monkeypatch.setattr(sys, "argv", ["run_semantic_cases.py", *argv])
+    with pytest.raises(SystemExit) as stop:
+        runner.main()
+    return stop.value.code, reviewed
+
+
+def test_every_case_runs_three_times_by_default(monkeypatch, capsys):
+    cases = sorted(catalog.semantic_cases())
+    code, reviewed = run_main(monkeypatch, [])
+    out = capsys.readouterr().out.splitlines()
+    assert reviewed == [f"{case}-{n}" for case in cases for n in (1, 2, 3)]
+    assert code == 0 and out[-1] == f"suite PASS: {len(cases)} of {len(cases)} case(s) passed; fix right {len(cases)} of {len(cases)}"
+    assert len([line for line in out if line.startswith("found ")]) == 3 * len(cases)  # one line per run
+    assert len([line for line in out if line.startswith("case ")]) == len(cases)  # one line per case
+
+
+def test_one_missed_run_does_not_fail_a_case_and_two_do(monkeypatch, capsys):
+    case = sorted(catalog.semantic_cases())[0]
+    code, reviewed = run_main(monkeypatch, ["--case", case], found=lambda case, n: n != 2)
+    assert (code, reviewed) == (0, [f"{case}-1", f"{case}-2", f"{case}-3"])
+    assert capsys.readouterr().out.splitlines()[-1] == "suite PASS: 1 of 1 case(s) passed; fix right 1 of 1"
+    code, _ = run_main(monkeypatch, ["--case", case], found=lambda case, n: n == 2)
+    assert code == 1 and capsys.readouterr().out.splitlines()[-1].startswith("suite FAIL: 0 of 1")
+
+
+def test_the_number_of_runs_can_be_set(monkeypatch, capsys):
+    case = sorted(catalog.semantic_cases())[0]
+    code, reviewed = run_main(monkeypatch, ["--case", case, "--runs", "1"])
+    assert (code, reviewed) == (0, [f"{case}-1"])
+    assert "trial" in capsys.readouterr().out

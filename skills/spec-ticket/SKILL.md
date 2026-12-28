@@ -294,9 +294,8 @@ A ticket found by search (not created in this run) gets `found <date>` in the `c
 ## Claim, handoff, resume, single ticket (DSGN-O, PRD-K)
 
 A feature spans many branches, worktrees and sessions; its progress and handoff live in the
-tracker so every worktree sees them (SDD ARD-CT). Formats and timing are in the SDD pipeline
-design part `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md`
-(PIPE-H-B to PIPE-H-F); this section is how to run them. wayfinder and implement call these
+tracker so every worktree sees them (SDD ARD-CT). The formats and the timing are written out in
+this section (PIPE-H-B to PIPE-H-F). wayfinder and implement call these
 operations instead of touching the tracker themselves.
 
 Read the tracker as in step 3. `jira` → use [jira](#jira-the-five-operations-never-tested) below in place of the `gh` commands. Below, `R` is the tracker repo (`github:<owner>/<repo>`, or the
@@ -387,8 +386,9 @@ Then, on every unfinished issue the handoff lists, comment
 session can take it over without waiting 24 hours.
 
 On a map issue, also rewrite its `last_action:` line (`gh issue view <n> --json body`, edit,
-`gh issue edit <n> --body-file <tmp>`). Leave `claimed` on unfinished issues: the handoff names
-them, and the next session takes them over.
+`gh issue edit <n> --body-file <tmp>`). Read the body again right before you rewrite it and change
+only that line. When the body and the comments disagree, the comments win. Leave `claimed` on
+unfinished issues: the handoff names them, and the next session takes them over.
 
 ### resume — a new branch, worktree or session picks up the feature
 
@@ -399,7 +399,8 @@ them, and the next session takes them over.
    Also list `branch:` registrations and handoffs from other branches newer than that handoff:
    those worktrees may still be active, so do not take their live claims.
 3. Register this branch: `gh issue comment <anchor> --body "branch: <branch> @ <worktree> — <goal of this session>"`.
-4. Give the recap (wayfinder PIPE-A-E) from the handoff, the open issues and the committed docs.
+4. Give the recap from the handoff, the open issues and the committed docs: what was done, where
+   things stand, what remains, and the suggested next step (PIPE-A-E). The recap is not committed.
 
 Read JSON with `gh ... --jq` rather than piping through `echo`: some shells turn the `\n` in
 comment bodies into real newlines and break the JSON (seen 2026-12-07).

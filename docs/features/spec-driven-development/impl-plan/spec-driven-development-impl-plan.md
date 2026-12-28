@@ -136,7 +136,7 @@ last_verified: 2026-12-27
 
 IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，不用等它。
 
-**Verify:** TST-H 的机械案例全部检出；语义案例由 IMPL-Y 的执行器判断，全部找到。
+**Verify:** TST-H 的机械案例全部检出；语义案例由 IMPL-Y 的执行器判断，整套按 test-plan 的 [REF-AZT](../test-plan/spec-driven-development-test-plan.md#ref-azt) 算通过。
 
 ## IMPL-J — 评测配置和配置测试
 
@@ -311,7 +311,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **目标：** 一个能跑 spec-review、再判它的输出有没有找出埋下的问题的执行器；有了它才能写 IMPL-K 的语义案例。它由人启动，CI 只查案例文件写得对不对，不调用模型。做法见 spec-checks 的 [DSGN-H-A](../features/spec-checks/design/spec-checks-design-rules.md)。
 
-**依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I、IMPL-BE、IMPL-BG。
+**依赖：** IMPL-X。**挡住：** IMPL-K 的语义部分、IMPL-I、IMPL-BE、IMPL-BG、IMPL-BN。
 
 **Verify:** `python3 skills/spec-review/tests/run_semantic_cases.py` 对语义案例能自动判出找没找到；`tests/test_semantic_cases.py` 通过。
 
@@ -692,7 +692,7 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Status:** in progress
 
-**目标：** `docs/features/` 里已有的重复，按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 `REF` 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，`import-skills/` 不改；spec 和 skill 之间的那一份照旧各写一遍。一组是一个 feature 的文档，每组一个 PR。
+**目标：** `docs/features/` 里已有的重复，按 [ARD-EF](../decision-history/spec-driven-development-decision-history.md#ard-ef) 改成引用。第一步是列清单：哪句话在哪几处、出处定在哪一处，记在这个 feature 的工单里（tracker 的总 issue）。然后照清单改：出处没有编号的给 `REF` 编号，别处换成编号加链接，可以留一句话。skill 里只改同一个 skill 文件夹内的重复，`import-skills/` 不改；spec 和 skill 之间的那一份照旧各写一遍。认可过的范例 `gold/v1/exemplar/` 也照这条改（用户 2026-12-27 说「可以」，会话 3dad7f41），改完重跑 TST-D、TST-H 的干净范例和 TST-F 的中途改主意。一组是一个 feature 的文档，每组一个 PR。
 
 **Depends on:** IMPL-BI
 
@@ -724,13 +724,37 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 
 **Verify:** TST-BN 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现。
 
+## IMPL-BM — 做 spec 的事从 spec-write 开始
+
+**Status:** in progress
+
+**目标：** 按 [ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)：spec-write 的 design 加 DSGN-G 和「起点：第 0 步」一图；`skills/spec-write/SKILL.md` 加第 0 步，description 写上做 spec 的事从这里开始，第 14 步写明由它调用 spec-review；README 和 `skills/SDD-DELIVERABLES.md` 写明从 spec-write 开始；加一个测试查这些写法。wayfinder 的 description 和正文、第一个 feature 目录由谁建，这个任务不改。
+
+**Depends on:** none
+
+**Blocks:** none
+
+**Verify:** TST-BO 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现；`SKILL.md` 变了，TST-E、TST-F、TST-S 重跑；skill-factory 的 TST-AG 走一遍。
+
+## IMPL-BN — 模型判的用例重复跑
+
+**Status:** in progress
+
+**目标：** 按 [ARD-EJ](../decision-history/spec-driven-development-decision-history.md#ard-ej)：重复跑的规则写在 test-plan 的 Scoring 一节，TST-F、TST-H、TST-I、TST-V 引用它。`tools/claude_cli.py` 加一个算通过的函数；语义案例的执行器 `skills/spec-review/tests/run_semantic_cases.py` 和 `tools/run_judged_cases.py` 的 `f` 都用它，默认各跑 3 次，`--runs` 可以改；`tools/run_readability.py` 算一篇文档也用它，行为不变。复核的脚本 `tools/judge_claude.py`、push 前的钩子，以及 `run_judged_cases.py` 的 `s` 和 `p`，这个任务不改。
+
+**Depends on:** IMPL-Y
+
+**Blocks:** none
+
+**Verify:** TST-BP 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现；要调用模型的用例按新规则重跑，结果写回 test-plan：`python3 skills/spec-review/tests/run_semantic_cases.py`（TST-H 的语义案例、TST-I、TST-BJ、TST-BK）和 `python3 tools/run_judged_cases.py f`（TST-F）。
+
 ## Execution order
 
 先做不依赖别人的任务，被挡住的后做：
 
-1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC（互不依赖，可以同时做）
+1. IMPL-A、IMPL-D、IMPL-G、IMPL-H、IMPL-U、IMPL-X、IMPL-AC、IMPL-AD、IMPL-AE、IMPL-AF、IMPL-AG、IMPL-AH、IMPL-AI、IMPL-AJ、IMPL-AK、IMPL-AL、IMPL-AM、IMPL-AO、IMPL-AP、IMPL-AQ、IMPL-AR、IMPL-AT、IMPL-AU、IMPL-AV、IMPL-BA、IMPL-BB、IMPL-BC、IMPL-BM（互不依赖，可以同时做）
 2. IMPL-BD、IMPL-BF（都等 IMPL-BC）；IMPL-C；IMPL-AS（它等 IMPL-AR）；IMPL-Y（它等 IMPL-X）；IMPL-AB（它等 IMPL-D）；IMPL-AN（它等 IMPL-AM）
-3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）
+3. IMPL-N、IMPL-F、IMPL-J、IMPL-K、IMPL-L、IMPL-M、IMPL-R、IMPL-BE（等 IMPL-Y）、IMPL-BG（等 IMPL-BD、IMPL-Y）、IMPL-BN（等 IMPL-Y）
 4. IMPL-B、IMPL-W（都等 IMPL-N）、IMPL-O、IMPL-P、IMPL-S（等 IMPL-F）、IMPL-T（等 IMPL-M）、IMPL-V（等 IMPL-H）、IMPL-Z（等 IMPL-M）、IMPL-BH（等 IMPL-BD、IMPL-BG）、IMPL-BI（等 IMPL-BG）、IMPL-BL（等 IMPL-BG）
 5. IMPL-Q；IMPL-AA（等 IMPL-B、IMPL-J）；IMPL-BJ、IMPL-BK（都等 IMPL-BI）
 6. IMPL-E（评测要等 spec 可读、测试骨架齐全、gold 改回 iPhone 之后再跑）
@@ -824,3 +848,6 @@ IMPL-E 只剩 TST-V 一篇没过；本任务要用的评测结果已经有了，
 | 0.7.1 | 2026-12-27 | Global Constraints 的「评测」和 IMPL-F、J、Q、U、X、AB、AN、AP 里抄的规则去掉，改成引用 ARD-CJ、ARD-CK、ARD-CV、PRD-O、TST-V、document-standard 的 DSGN-N-I 和 pipeline design 的 PIPE-H-H；任务里「按」「见」「实现」后面代替规则的编号带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.8.0 | 2026-12-27 | 新增 IMPL-BK：design 的代码细节写到哪一层（ARD-EG）；IMPL-BI 的 Blocks 加上它 |
 | 0.9.0 | 2026-12-27 | 新增 IMPL-BL：做完的留在正文，带状态标记（ARD-EH）；IMPL-BG 的 Blocks 加上它 |
+| 0.10.0 | 2026-12-27 | 新增 IMPL-BM：做 spec 的事从 spec-write 开始（ARD-EI）。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.11.0 | 2026-12-27 | 新增 IMPL-BN：模型判的用例重复跑（ARD-EJ）；IMPL-Y 的「挡住」加上它；IMPL-I 的 Verify 里语义案例由「全部找到」改成按 test-plan 的 [REF-AZT](../test-plan/spec-driven-development-test-plan.md#ref-azt) 算。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.12.0 | 2026-12-27 | IMPL-BJ 的目标加一句：认可过的范例也改成引用（用户 2026-12-27 说「可以」），改完重跑 TST-D、TST-H 和 TST-F |

@@ -57,6 +57,7 @@ last_verified: 2026-12-27
 | 哪一件事 | 记在哪里 |
 |---|---|
 | 入口 skill 有哪几个 | [SDD 的 ARD-AJ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-aj) |
+| 做 spec 的事从哪里开始，提交前谁调用 spec-review | [SDD 的 ARD-EI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ei) |
 | 动笔前先找地图或工单，提交说明要带哪两行 | [SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq) |
 | 进度和交接记在哪里 | [SDD 的 ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct) |
 | 单次修改的上限管什么、不管什么 | [SDD 的 ARD-CE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ce) |
@@ -78,3 +79,4 @@ last_verified: 2026-12-27
 | 0.2.1 | 2026-12-27 | ARD-B：SDD 的 ARD-DY 改过，复核后保留 |
 | 0.2.2 | 2026-12-27 | 注明和 `humanizer` 的冲突已消失 |
 | 0.2.3 | 2026-12-27 | ARD-B：SDD 的 ARD-DY 加了一句「后来的修改」（SDD 的 ARD-EH），复核后保留（agent 判的） |
+| 0.3.0 | 2026-12-27 | 「别处定下的决定」加一行：SDD 的 ARD-EI（做 spec 的事从 spec-write 开始） |

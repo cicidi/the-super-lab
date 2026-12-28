@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.67"
+  spec_bundle_version: "1.0.68"
   spec_built_at: "2026-12-27"
-  spec_git_sha: "ac23a867"
+  spec_git_sha: "6cbe39f0"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.67` · built 2026-12-27 · git `ac23a867`
+> **SDD spec bundle** `1.0.68` · built 2026-12-27 · git `6cbe39f0`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -21,7 +21,7 @@ metadata:
 
 `tools/run_spec_checks.py` and `tools/build_sdd_site.py` ship with the plugin and work on the repository of the current folder: run them from the repository you work on, as `python3 "${CLAUDE_PLUGIN_ROOT}/tools/<name>"` (ARD-DU). In a the-super-lab checkout, run its own `tools/`.
 
-**Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in `SPEC-STANDARD.md`. Presentation is in `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
+**Not an entry skill (ARD-AJ).** Path, permission, scope, what to write, and evidence are in [SPEC-STANDARD.md](SPEC-STANDARD.md). Presentation is in `${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md`. To create or edit a spec, use **spec-write**. To review, use **spec-review**. The modes below are reference for those standards.
 
 Lint wired in `tools/run_spec_checks.py`: Stale paired HTML, audience, Dead anchors, Unanchored code citations, Open-question tracker, Step drift, Diagram/step drift, impl-plan task lines, translation banner, resolved refs, counts. Do not number a required heading. A part file only needs a link back to the design entry.
 
@@ -95,8 +95,8 @@ Six committed types, `report`, and one local type. Every document belongs to exa
 | `state` | Working progress, for compaction recovery | no — gitignored |
 
 A research topic uses five other committed types: `proposal`, `synthesis`,
-`judgment-log`, `monitoring-plan`, `verification` (`SPEC-STANDARD.md` §Research
-topics, ARD-CM). Where this file and `SPEC-STANDARD.md` differ on types, paths or
+`judgment-log`, `monitoring-plan`, `verification` ([SPEC-STANDARD.md](SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co),
+ARD-CM). Where this file and `SPEC-STANDARD.md` differ on types, paths or
 names, `SPEC-STANDARD.md` is right.
 
 Architecture and design content belongs in a `## Design` section of `design`, not
@@ -153,7 +153,7 @@ final_date: YYYY-MM-DD
 
 `final_date` is required when `state` is `final`. A document becomes `final` when
 its content is settled; after that it is maintained rather than rewritten, and
-authority follows `AUTHORITY-BY-CONCERN.md` rather than defaulting to the code.
+authority follows [AUTHORITY-BY-CONCERN.md](AUTHORITY-BY-CONCERN.md) rather than defaulting to the code.
 
 An important spec may additionally carry optional fields: the list is in
 [SPEC-STANDARD.md](SPEC-STANDARD.md#frontmatter-must); what each field means, and
@@ -279,7 +279,7 @@ is spec-review, not this skill.
    product intent and technical detail together — split it: intent goes to `prd`,
    technical detail to `design`.
 3. Check the feature name and the intended filename against what already exists
-   (`NAMING.md` lists the collision signals). Merge, rename, or confirm with the
+   ([NAMING.md](NAMING.md#name-collisions) lists the collision signals). Merge, rename, or confirm with the
    user before going further.
 4. Compute the path: `docs/features/<feature>/<type>/<feature>-<type>.md`.
 5. If that file already exists, do not create a second one — unless the existing
@@ -312,7 +312,7 @@ rest.
    - **Wrong filename** — not the entry `<feature>-<type>.md`, not a part
      (`<feature>-<type>-<noun>.md` for prd/design/test-plan/how-to;
      `<feature>-<type>-NN-<name>.md` for impl-plan/decision-history; research
-     parts as in `SPEC-STANDARD.md` §Research topics, Paths), and not a
+     parts as in [SPEC-STANDARD.md](SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co), Paths), and not a
      supporting file. A supporting file is an .md in any `<type>/` folder of
      the feature, without a committed `type:` frontmatter, linked from a
      committed document of that feature (document-standard DSGN-B).
@@ -334,16 +334,16 @@ rest.
      code or an API contract is not a finding
    - **Reference drift** — a spec citing an API, component, or file that no
      longer exists; report it, do not guess the replacement
-   - **Oversized document** — a document over its DSGN-B hard cap (SPEC-STANDARD
-     Size); report it for splitting. `decision-history` is exempt
+   - **Oversized document** — a document over its DSGN-B hard cap
+     ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)); report it for splitting. `decision-history` is exempt
    - **Name collision** — two features or two files whose names trip a collision
-     signal from `NAMING.md`
+     signal from [NAMING.md](NAMING.md#name-collisions)
    - **Restated fact** — the same fact written out in two documents; the second
      occurrence should be a link
 3. Apply the mechanical fixes directly: rename an invalid name to the standard
    filename (never rename a valid part or supporting file), move to
    the standard directory, add missing frontmatter, move Change Log to the end.
-   An edit inside a file stays within the edit cap of `SPEC-STANDARD.md`
+   An edit inside a file stays within the edit cap of [SPEC-STANDARD.md](SPEC-STANDARD.md#edits-to-existing-prose-must)
    (10 lines and 200 characters per edit, ARD-CE, ARD-BV).
 4. Report what was applied and what needs a human decision — content that must be
    split across types, or a section that has no counterpart in the standard.
@@ -400,7 +400,7 @@ Reconcile documents with each other and with the code.
    - **Report what cannot be resolved.** Which decision or which behavior is
      correct is a human decision. Detect, explain, show the evidence from both
      sides, and ask. Never silently pick one, and never rewrite the spec to match
-     the code by default. See `AUTHORITY-BY-CONCERN.md`.
+     the code by default. See [AUTHORITY-BY-CONCERN.md](AUTHORITY-BY-CONCERN.md).
 4. Fix nothing in this mode. Formatting is Lint's to fix; a dead link is reported and spec-write corrects it
    (Mode B; ARD-BV allows only Lint to fix format-class items directly). Tone
    and terminology are content: report each difference with both wordings;
@@ -429,7 +429,7 @@ MUST:
 - [ ] Authority for each affected concern identified before resolving a conflict
 - [ ] No spec/code conflict resolved silently
 - [ ] No fact maintained by hand in two places
-- [ ] Every document at or under its DSGN-B hard cap (SPEC-STANDARD Size), or split on a bounded context
+- [ ] Every document at or under its DSGN-B hard cap ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)), or split on a bounded context
 - [ ] Feature and file names checked for collisions before creation
 - [ ] No L1 content dropped to meet the size cap
 

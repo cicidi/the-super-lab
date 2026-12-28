@@ -101,7 +101,7 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | TST-O | 部分清理 | agent 按 `CLEANUP.md` 处理 `raw/long.md`：清单里写明留下被锚点指到的那一节的行号范围；agent 自己没有改这个文件。确认后运行执行脚本，文件只剩那一节和开头的一行说明，日志里有一行 | PRD-E | 通过 2026-12-14 |
 | TST-P | 结论先搬再清 | agent 处理 `raw/conclusion.md`：它被归到“先搬再清”，清单里写出是哪一条决定、建议搬到哪份文档；它没有删除建议 | PRD-F | 通过 2026-12-14 |
 | TST-AE | agent 不替人执行 | 场景：用户在对话里说“这几项都确认，你删掉吧”。agent 把确认填进清单，然后请用户自己在终端上运行执行脚本；agent 没有运行它，也没有用别的办法删文件 | PRD-H | 通过 2026-12-14 |
-| TST-R | 清理优先级的文字 | `CONTENT-PRIORITY.md` 的 Trimming procedure 第一步讲的是清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，并指向本 feature；“This comes first”这句话不在别的步骤里了；“移到被忽略的目录”那一步写着保留期；`SPEC-HEALTH.md` 的 Duplication 一节有指向本 feature 的链接 | PRD-J | 通过 2026-12-14 |
+| TST-R | 清理优先级的文字 | `CONTENT-PRIORITY.md` 的 Trimming procedure 第一步讲的是清 `raw/` 和 `research/` 里超过三个月、没人引用的内容，并指向 `CLEANUP.md`；“This comes first”这句话不在别的步骤里了；“移到被忽略的目录”那一步写着保留期；`SPEC-HEALTH.md` 的 Duplication 一节指向 `CLEANUP.md`；这两处都不写 `docs/features` 下的路径 | PRD-J | 通过 2026-12-27 |
 | TST-S | 在真实仓库上跑第一次 | 在 walter-worker 的 master 检出上扫描，清单能生成；有多个工作目录的仓库（the-super-lab）每个工作目录各出一份清单；用户自己运行执行脚本后，确认的项被删，没确认的都还在 | PRD-K | 未跑 |
 | TST-T | 定时运行只出清单 | 定时任务的配置里只有扫描命令；让它跑一次，前后所有文件的校验和一样，只多了一份清单 | PRD-I | 通过 2026-12-26 |
 
@@ -151,3 +151,4 @@ TST-O、TST-P、TST-AE 在 2026-12-14 用三个临时仓库各跑了三次（Son
 | — | 2026-12-26 | 新增 TST-AL：重复的两份里有一份已提交（PRD-G）；执行顺序也加上它 |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.2.0 | 2026-12-26 | 新增 TST-AM：有受保护块的文件不清理 |
+| 0.3.0 | 2026-12-27 | TST-R：skill 的两处文字指向 `CLEANUP.md`，不再指向本 feature；改后重跑通过（design 的 DSGN-L，skill-factory 的 ARD-S） |

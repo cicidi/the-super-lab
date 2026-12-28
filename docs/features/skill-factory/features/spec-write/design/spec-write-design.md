@@ -19,6 +19,7 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 ## Solution
 
+做 spec 的事从这个 skill 开始：它先告诉用户现在在哪一步（DSGN-G）。
 一个 skill 负责所有要提交的 spec 文档：先找到这件工作记在 tracker 的哪里，读三份标准文件，再判断新建哪篇或改哪几篇，然后小步修改。
 
 ## User Stories
@@ -31,11 +32,11 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 ## Design
 
-**DSGN-A 契约。** 下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（PRD-A 到 PRD-F）。
+**DSGN-A 契约。** 下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（PRD-A 到 PRD-F、PRD-H）。
 
 | 项 | 内容 |
 |---|---|
-| 什么时候用 | 新建或修改 spec 文档 |
+| 什么时候用 | 开始做 spec 的事；新建或修改 spec 文档 |
 | 输入 | 用户的意图；三份标准文件 |
 | 产出 | 改好的文档；改完告诉用户网页没更新、问要不要重建，commit 前必须重建（[SDD 的 ARD-CF](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cf)） |
 | 不能做的事 | 没有先找到这件工作的地图或工单就动笔（[SDD 的 ARD-CQ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-CT](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ct)）；动笔前没判断「新建哪篇、还是改哪几篇」；修改已有文件时一次超过上限而没有申请到例外（SDD 的 ARD-ED；上限多大、什么不算在内，见 SDD 的 [PRD-C](../../../../spec-driven-development/prd/spec-driven-development-prd.md)、SDD design 的 [DSGN-A](../../../../spec-driven-development/design/spec-driven-development-design.md#dsgn-a) 和 [SDD 的 ARD-CE](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ce)）；悄悄改动上游文档 |
@@ -56,6 +57,22 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 - 改完逐句对照原文，意思变了的退回。
 - 没装对应的 skill 就跳过，并告诉用户。
 
+**DSGN-G 起点。** 做 spec 的事从这个 skill 开始，用户不用先知道别的 SDD skill（PRD-H，[SDD 的 ARD-EI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步先弄清现在在哪一步，看三处：检出的 `CLAUDE.local.md` 里有没有 feature；`docs/features/<f>/` 下有哪些文档；用户这次带来了什么。然后用最多三行告诉用户：现在在哪一步，这次做什么，做完以后是什么。说完接着往下做，不等用户回话；这三处看得出来的事不问用户。
+
+下表用到四个词。检出是仓库的主目录，或者它的一个 worktree。hook 是 walter-worker 装的脚本，Claude Code 改文件之前自动运行它，检出没有 feature 时它拒绝修改。Skill 工具是 agent 用来加载另一个 skill 的工具。分拣表是 spec-ingest 把材料拆成一条一条、标好各归哪种文档的表。
+
+| 现在的情况 | 怎么走 |
+|---|---|
+| 还没有 feature：检出的 `CLAUDE.local.md` 里没有 feature，或者 feature 还没有目录 | 和用户定下这件事归哪个 feature；装了 walter-worker 的 hook 时，运行它给出的命令（SDD pipeline 的 [PIPE-H-J](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-j--没有-feature-时怎么补)）；然后从第 1 步做起。目录等人确认名字和拆分以后才建（第 3 步） |
+| 手里有材料、还没有文档：结论已经在对话里，或者在本地的 md、pdf、txt 文件里，spec-ingest 还没有分拣过 | 用 Skill 工具调用 spec-ingest；它把分拣表交回来，再从第 1 步做起。带着分拣表回来时不再调用它 |
+| 有草稿要写完 | 从第 1 步做起 |
+| 要改已有的文档 | 从第 1 步做起 |
+| 写完了等审查 | 从第 14 步做起 |
+
+做完以后是什么：前四种情况是审查（第 14 步），审查以后是提交。impl-plan 审查并提交以后是 spec-ticket 开工单；这一步只告诉用户，不自己运行。
+
+审查这一步（第 14 步）：提交前先问要不要跑 spec-review；哪种提交不用问、用户说不跑怎么记，见 SDD pipeline 的 [PIPE-A-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-a--流程必须做到的事)。用户说要，就用 Skill 工具调用 spec-review，在同一个会话里；报告写完以后回到第 14 步。用户在别的时候要求审查，直接调用，不再问。spec-review 仍然可以单独叫。
+
 ## Flow
 
 本节画出这个 skill 从开始到结束的每一步和每一个分支。
@@ -64,12 +81,36 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 图按 `skills/spec-write/SKILL.md` 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 `3e291d5` 核对）。要改这个 skill 的流程，先改本节的图，再改 `SKILL.md`。
 
-### Process：第 1 到 5 步
+### 起点：第 0 步
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：skill 被调用"])
+  s0["0. 看三处，弄清现在在哪一步：CLAUDE.local.md 里<br/>有没有 feature；docs/features 下有哪些文档；<br/>用户这次带来了什么"]
+  tell["用最多三行告诉用户：现在在哪一步、<br/>这次做什么、做完以后是什么；<br/>说完接着做，不等回话"]
+  where{"是哪一种情况？"}
+  nofeat["还没有 feature：和用户定下这件事归哪个 feature；<br/>装了 walter-worker 的 hook 时，运行它给出的命令；<br/>目录等人确认名字和拆分以后才建（第 3 步）"]
+  ingest[["手里有材料、还没有文档，spec-ingest 还没有<br/>分拣过：用 Skill 工具调用 spec-ingest，<br/>它把分拣表交回来"]]
+  toP(["转到：Process：第 1 到 5 步"])
+  toRev(["转到：提交之前"])
+  start --> s0
+  s0 --> tell
+  tell --> where
+  where -->|"还没有 feature"| nofeat
+  where -->|"有材料，还没有文档"| ingest
+  where -->|"有草稿要写完，要改已有的文档，<br/>或者带着分拣表回来"| toP
+  where -->|"写完了等审查，<br/>或者用户要求审查"| toRev
+  nofeat --> toP
+  ingest --> toP
+```
+
+### Process：第 1 到 5 步
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：从「起点：第 0 步」转来"])
   s1[["1. 先为这个 feature 运行 spec-ticket resume，<br/>在做任何别的事之前"]]
   kind{"有还没定的决定，<br/>还是明确的小工作？"}
   wf[["wayfinder 在 tracker 里新建或读取<br/>这个 feature 的 map issue"]]
@@ -310,11 +351,14 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：提交之前（第 1、14、15 步）"])
+  asked(["开始：用户在别的时候要求审查"])
+  revNow[["14. 不再问，直接用 Skill 工具<br/>调用 spec-review"]]
+  back(["结束：回到原来做到的那一步"])
   only{"14. 这次提交只改了任务状态<br/>和测试结果吗？"}
   skipQ["既不用问那个问题，<br/>也不用写 Spec-Review 行"]
   ask[/"14. 问要不要运行 spec-review"/]
   ans{"用户怎么回答？"}
-  rev[["运行 spec-review"]]
+  rev[["用 Skill 工具调用 spec-review，在同一个会话里；<br/>报告写完后回到这里"]]
   path["commit message 里的 Spec-Review 行：<br/>审查报告的路径"]
   skipped["commit message 里的 Spec-Review 行：<br/>skipped by user（用户没有这样说，<br/>就绝不这样写）"]
   trk["再加一行 Tracker：写明第 1 步的<br/>map issue 或 ticket"]
@@ -326,6 +370,8 @@ flowchart TD
   stopped{"hook 拦下了这次提交：<br/>缺的是哪一行？"}
   done(["结束：提交继续进行"])
   start --> only
+  asked --> revNow
+  revNow --> back
   only -->|"是"| skipQ
   only -->|"否"| ask
   skipQ --> trk
@@ -511,6 +557,24 @@ flowchart TD
   l1 -->|"否"| done
 ```
 
+### 上游文档（MUST）
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+  start(["开始：正在写或改一篇文档"])
+  dis{"要写的内容和上游文档<br/>（PRD、decision-history、design）<br/>不一致吗？"}
+  ask[/"说明哪里不一致，问人以哪边为准；<br/>不悄悄改上游文档"/]
+  go["照常写"]
+  told(["结束：按人说的继续"])
+  done(["结束"])
+  start --> dis
+  dis -->|"是"| ask
+  dis -->|"否"| go
+  ask --> told
+  go --> done
+```
+
 ### 本 skill 和 skill 契约不一致时
 
 ```mermaid
@@ -676,6 +740,8 @@ flowchart TD
 - `skills/spec-organize/tests/test_commit_gates.py`：提交说明缺一行就拦下（SDD 的 TST-AE）。
 - `skills/spec-organize/tests/test_skill_examples.py`：第 13 步写明两个 humanizer 和它们不能做的事（PRD-G）。
 - 措辞检查的效果由人看：skill-factory 的 TST-AC。
+- `skills/spec-organize/tests/test_tst_bo_spec_write_entry.py`：第 0 步、第 14 步的调用和 description 的写法（PRD-H；SDD 的 TST-BO）。
+- 新用户第一次用的效果由人看：skill-factory 的 TST-AG。
 - `python3 tools/check_skills.py skills/spec-write`：格式和 `Spec:` 一行。
 
 ## Out of Scope
@@ -688,7 +754,7 @@ flowchart TD
 
 ## Alternatives Considered
 
-把写和审合成一个 skill：放弃，自己审自己写的东西看不出问题（[SDD 的 ARD-AJ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-aj)）。
+把写和审合成一个 skill：放弃，自己审自己写的东西看不出问题（[SDD 的 ARD-AJ](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-aj)）。现在 spec-write 会调用 spec-review（DSGN-G），两个 skill 仍然分开。
 
 ## Drawbacks
 
@@ -700,6 +766,7 @@ flowchart TD
 |---|---|
 | `SKILL.md` 和本篇慢慢不一致 | 以本篇为准，先改本篇，再改 `SKILL.md`（skill-factory 的 ARD-J） |
 | agent 不守单次修改的上限 | 没有自动检查；审查的人看差异 |
+| 写和审在同一个会话里，看不出自己的问题 | spec-review 是单独的 skill，按自己的步骤审；母 spec 和 skill 契约由它派两个互不通气的审查者；它仍然可以单独叫 |
 
 ## Open Questions
 
@@ -734,3 +801,5 @@ flowchart TD
 | 0.8.3 | 2026-12-27 | DSGN-A 的改动上限不再抄数值，引用 SDD 的 PRD-C、DSGN-A 和 ARD-CE；Out of Scope 引用 PRD 的 [REF-UYE](../prd/spec-write-prd.md#ref-uye)；DSGN-C 里 SDD 的 PRD-I，DSGN-E 里 document-standard 的 DSGN-E、DSGN-J 和 SDD 的 ARD-DN、ARD-DO，都带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.9.0 | 2026-12-27 | Flow 的 design 一格：写上接口、数据模型和 schema、接口上的方法名、错误码、API 约定，不写更深的代码细节（SDD 的 ARD-EG） |
 | 0.10.0 | 2026-12-27 | Flow 的 any 一格：做完的条目留在原处，带着它这一类的标记；定了的问题回答以「已定」开头（SDD 的 ARD-EH） |
+| 0.11.0 | 2026-12-27 | Flow 加「上游文档」一图：要写的内容和上游文档不一致时问人，不悄悄改（DSGN-A 的最后一项；`SKILL.md` 原来没有写这一条，skill-factory 的 ARD-S）。新加的一图按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.12.0 | 2026-12-27 | 新增 DSGN-G：第 0 步说明现在在哪一步；第 14 步由它调用 spec-review；Flow 加「起点：第 0 步」一图，「提交之前」一图跟着改（SDD 的 ARD-EI）。新写的一条和一图按例外做（ARD-ED；这次改动是用户要求的） |
