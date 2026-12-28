@@ -7,7 +7,7 @@ description: |
   Triggered by phrases like "tmux bar", "tmux status", "customize tmux",
   "setup tmux display".
 license: MIT
-compatibility: opencode
+compatibility: claude-code
 metadata:
   triggers:
     - customize tmux

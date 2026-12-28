@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Build spec-driven-development-reader.html from committed .md (SPEC-HTML-STANDARD)."""
+"""Build spec-driven-development-reader.html from committed .md (SPEC-HTML-STANDARD).
+
+usage: build_sdd_reader.py [--check-sources | --no-bump]
+
+  (no option)      a new build: builds the whole site, which adds 1 to the build number, and the reader with it
+  --check-sources  only say whether every source file exists; writes nothing
+  --no-bump        build only the reader, the build number stays
+"""
 
 from __future__ import annotations
 
@@ -571,4 +578,7 @@ def main(bump: bool = True) -> None:
 
 
 if __name__ == "__main__":
+    import cli_help
+
+    cli_help.show(__doc__)
     main()

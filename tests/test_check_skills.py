@@ -62,11 +62,11 @@ def test_imported_skill_needs_its_source_and_the_authors_licence(tmp_path, capsy
     (d / "SKILL.md").write_text(SKILL, encoding="utf-8")
     assert check_skills.main([str(d)]) == 1
     out = capsys.readouterr().out
-    for what in ("metadata.source_author missing", "metadata.source_url missing", "LICENSE missing"):
+    for what in ("metadata.source_author missing", "metadata.source_url missing", "metadata.imported missing", "LICENSE missing"):
         assert what in out
 
     (d / "SKILL.md").write_text(SKILL.replace(
-        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://github.com/a/b/blob/main/SKILL.md\n---"),
+        "testing.\n---", "testing.\nmetadata:\n  source_author: someone\n  source_url: https://github.com/a/b/blob/main/SKILL.md\n  imported: '2026-01-02'\n---"),
         encoding="utf-8")
     (d / "LICENSE").write_text("Copyright (c) someone\n", encoding="utf-8")
     assert check_skills.main([str(d)]) == 1  # a branch moves; the version must be a commit

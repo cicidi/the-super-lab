@@ -47,19 +47,23 @@ Spec: `docs/features/skill-factory/features/transcribe-audio/design/transcribe-a
 
 ## Process
 
-### Step 0: GPU check
+### Step 0: Whisper and GPU check
+
+`command -v whisper` prints nothing → Whisper is not installed. Tell the user, propose
+`pipx install openai-whisper` (it also needs `ffmpeg`), and install only with their consent. No → stop.
 
 Whisper on CPU is 5-10× slower. Ask the PyTorch that Whisper runs with, not only the driver:
 
 ```bash
 sh -c "$(head -1 "$(command -v whisper)" | cut -c3-) -c 'import torch; print(torch.cuda.is_available())'"
-nvidia-smi --query-gpu=name,memory.free --format=csv,noheader
+nvidia-smi --query-gpu=name,memory.free --format=csv,noheader   # not there on a Mac
 ```
 
 - `True`: use the GPU, with a model that fits in the free memory (table in Step 2).
 - `False`: warn that it will be slow, and use `--model base` (or `tiny` for a quick preview).
   When `nvidia-smi` does show a card, say that PyTorch is a build without GPU support;
   installing another build needs the user's consent.
+  On a Mac the answer is always `False`: this skill uses the CPU there.
 
 ### Step 1: Handle input
 

@@ -119,7 +119,7 @@ spec-ticket 在总 issue 下写交接评论，时机见 [PIPE-H-L](pipeline-desi
 
 改了 `docs/features/` 下 spec 文档的提交，提交说明要有一行 `Tracker:`，指向这次工作所属的地图 issue 或 ticket，例如 `Tracker: cicidi/agent-job-tracker#12`。git 钩子只检查这一行的格式，不联网（ARD-CT 改 ARD-CQ）。
 
-用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件），或本地 tracker `~/.coworker/tracker/` 下存在的文件（写成 `local:~/.coworker/tracker/...` 或绝对路径）。
+用本地 tracker 时写 `Tracker: local:<路径>`，路径必须指向仓库目录下存在的文件（可以是被 git 忽略的文件），或本地 tracker `~/.ww/tracker/`（改名前是 `~/.coworker/tracker/`，两个都认）下存在的文件（写成 `local:~/.ww/tracker/...` 或绝对路径）。
 
 ## PIPE-H-H — 旧的本地地图
 
@@ -136,3 +136,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | PIPE-H-E 两句注明出处 PIPE-H-D、PIPE-H-L；PIPE-H-F 的 PIPE-A-E 加链接（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | PIPE-H-D 里的 PIPE-H-E 带上链接；PIPE-H-E 里 PIPE-H-L 的链接带上锚点（SDD 的 ARD-EF） |
+| 0.2.0 | 2026-12-27 | PIPE-H-G：本地 tracker 的新旧两个文件夹名都认 |

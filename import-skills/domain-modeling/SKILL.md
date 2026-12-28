@@ -30,6 +30,7 @@ metadata:
     - architects
   source_author: mattpocock
   source_url: https://github.com/mattpocock/skills/blob/c00d7366b32ef2322bdf338c32962d7599c189d9/skills/engineering/domain-modeling/SKILL.md
+  imported: "2026-08-02"
 ---
 
 # Domain Modeling

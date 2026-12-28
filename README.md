@@ -20,7 +20,7 @@ A **skill** is a self-contained directory with a `SKILL.md` file. It packages "h
 | [bug](skills/bug/) | File a GitHub issue for a bug, and manage the self-healing loop. Finding the root cause is in `research` |
 | [devil-advocate](skills/devil-advocate/) | Have a conclusion, plan or document argued by three agents (con, pro, judge) before acting on it |
 | [research](skills/research/) | One entry for finding things out: interview, compare approaches, find a root cause, look something up, quiz. It picks the method itself |
-| [skill-builder](skills/skill-builder/) | Skill lifecycle — create, edit, import, list skills |
+| [skill-builder](skills/skill-builder/) | Skill lifecycle — create, edit, import, update, list skills |
 | [spec-ingest](skills/spec-ingest/) | Sort chat or local files into prd / design / decision-history / impl-plan / test-plan items, then hand off to spec-write |
 | [spec-organize](skills/spec-organize/) | Not an entry skill: holds the spec standard (`SPEC-STANDARD.md`), the checks, and the organize modes as reference |
 | [spec-pipeline](skills/spec-pipeline/) | Not an entry skill: holds the phase notes and checklists as reference |

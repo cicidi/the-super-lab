@@ -98,7 +98,8 @@ pip install paddlepaddle paddleocr easyocr
 
 `ocr.py` reads HEIC/HEIF with
 `pillow-heif` if installed (`pip install pillow-heif`), else
-`heif-convert` (`apt install libheif-examples`), else ImageMagick
+`heif-convert` (`apt install libheif-examples`, `brew install libheif`), else `sips`,
+which is part of macOS, else ImageMagick
 (`magick` / `convert`) built with HEIC support. If none works, it reports
 the photo as failed and lists these install options.
 

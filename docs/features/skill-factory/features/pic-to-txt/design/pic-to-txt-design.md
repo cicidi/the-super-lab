@@ -57,7 +57,7 @@ LLM 修正没有单独的脚本，由运行 skill 的 agent 自己完成（b1cdd
 auto 的规则：文件名或文件夹名里有汉字就判为中文，否则判为英文。
 SKILL.md 照此描述，并提醒 `IMG_1234.HEIC` 这类名字总被判为英文，中文要传 `--lang zh`（ARD-H）。
 每张图的结果前加一行 `--- 文件名 ---`，合起来存为 `_raw_ocr_output.txt`，同时打到标准输出（PRD-A）。
-HEIC/HEIF 照片依次试 pillow-heif、`heif-convert`、ImageMagick；后两个先转成临时 JPEG，放在系统临时目录，跑完自动删除。如果都不行，这张图算读不了，并列出安装方法（ARD-F）。
+HEIC/HEIF 照片依次试 pillow-heif、`heif-convert`、`sips`（macOS 自带）、ImageMagick；后三个先转成临时 JPEG，放在系统临时目录，跑完自动删除。如果都不行，这张图算读不了，并列出安装方法（ARD-F）。
 一张图或 TIFF 的一页读不了，不影响其他图：别的照样读完并保存，读不了的位置写 `[this image could not be read]`，标准错误里有 `[failed]` 一行，exit code 是 1。没认出文字的图也会说出来（`[no text]`）。
 每读完一张就写进 `_raw_ocr_output.partial.txt`，全部读完才改名；中途停下时，读过的留在那个文件里，exit code 是 130。
 不收的文件逐个说出来（`[not taken]`）。
@@ -186,7 +186,7 @@ flowchart TD
   loaded{"引擎装好了吗？"}
   stopEng(["停止：报错，说出 pip install 的命令"])
   more{"还有下一张图吗？"}
-  read{"能打开这张图吗？<br/>（HEIC 依次试 pillow-heif、heif-convert、<br/>magick、convert）"}
+  read{"能打开这张图吗？<br/>（HEIC 依次试 pillow-heif、heif-convert、<br/>sips、magick、convert）"}
   turn["按相机的方向摆正，透明处补上底色；<br/>TIFF 的每一页各算一张"]
   ocr{"引擎读完了吗？"}
   bad["日志记 failed；<br/>这张图的位置写 could not be read"]
@@ -349,3 +349,4 @@ HEIC（苹果手机照片格式）要另装一个读它的工具，哪几个可�
 | 0.2.4 | 2026-12-27 | DSGN-H 里个人包怎么装改成引用 skill-factory 的 DSGN-AA；Drawbacks 里读 HEIC 的工具引用 DSGN-E；DSGN-D 里 auto 的规则注明 DSGN-E（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 订正 Drawbacks：说法和出处、现在的实现对齐 |
 | 0.3.1 | 2026-12-27 | Open Questions：QUES-A、QUES-B、QUES-C、QUES-F 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |
+| 0.4.0 | 2026-12-27 | DSGN-E 和图：HEIC 多试一个 `sips`，macOS 不用另装东西 |

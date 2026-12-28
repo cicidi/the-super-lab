@@ -39,6 +39,8 @@ and embedded research screenshots.
 
 Spec: `docs/features/skill-factory/features/youtube-research/design/youtube-research-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
+**What leaves this machine.** Search words and page requests of the research agents and of the picture search. Give the agents no private names, figures or text from the user's material to search for; when the material is confidential, ask the user before Phase 1. The finished page stays here.
+
 ## When to Use
 
 - You have a topic and want a complete YouTube video package from scratch

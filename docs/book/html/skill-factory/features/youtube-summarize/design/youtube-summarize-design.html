@@ -208,6 +208,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>只读网页上的标题、描述和评论：首版这样做，约 5 分钟后被三层转写取代（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-G">ARD-G</a>、<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 只靠 yt-dlp 下载字幕：agent 实测后发现很多视频没有字幕，改用字幕接口加 Whisper 退路（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-E">ARD-E</a>）。 直接用 Whisper 或 OCR 的原始输出：被否决，改为必须精校（<a class="id-ref" href="../decision-history/youtube-summarize-decision-history.html#ARD-B">ARD-B</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
+<p>会离开本机的数据（SKILL.md 开头写明）：只有对那一个视频的请求；Whisper 和 OCR 都在本机跑。</p>
 <p>Whisper 固定使用 <code>base</code> 模型（<a class="id-ref" href="#DSGN-E">DSGN-E</a>），中文准确率有限；兄弟 skill transcribe-audio 有显卡时中文默认用 <code>large</code>（transcribe-audio 的 <a href="../../transcribe-audio/design/transcribe-audio-design.html">DSGN-C</a>），见 <a class="id-ref" href="#QUES-D">QUES-D</a>。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -392,6 +393,11 @@ flowchart TD
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>订正 Drawbacks、<a class="id-ref" href="#DSGN-A">DSGN-A</a>、Out of Scope：说法和出处、现在的实现对齐</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写</td>
 </tr>
 </tbody></table></div>
       </div>
