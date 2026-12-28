@@ -1,12 +1,14 @@
 ---
 name: spec-ticket
 description: |
-  Use when an impl-plan is ready and its IMPL-* steps should become tickets.
-  Opens one parent ticket per feature and one child ticket per IMPL in the
-  configured tracker (local markdown, GitHub, or Jira), wires blocking edges
-  from each IMPL's dependencies, and on rerun adds only new IMPLs. Also owns
-  the tracker side of a feature's handoff: claim, done, handoff, resume, and
-  one ticket for clear small work (SDD ARD-CT).
+  Use when an impl-plan is ready and its IMPL-* steps should become tickets, or
+  when work on a feature changes hands: "hand this over", "I stop here for
+  today", "pick up where we left off", 交接, 接手. Load it first, before you open
+  a file or run a command. It opens one parent ticket per feature and one child
+  ticket per IMPL in the configured tracker (local markdown, GitHub, or Jira),
+  wires the blocking edges, and on rerun adds only new IMPLs. It owns claim,
+  done, handoff and resume in the tracker, and one ticket for clear small work
+  (SDD ARD-CT).
 license: MIT
 compatibility: claude-code,opencode
 metadata:

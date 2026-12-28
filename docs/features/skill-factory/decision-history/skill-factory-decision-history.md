@@ -20,6 +20,7 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|---|---|
+| ARD-Q | 2026-12-27 | 必须赶在动手之前加载的 skill，描述里写上用户平时的说法，再写一句「先加载它」（agent 推荐） |
 | ARD-P | 2026-12-27 | 本机的 skill 由用户点名才收进 `personal-skills/`，不按调用次数自动收 |
 | ARD-O | 2026-12-26 | 检查全部 skill：致命的问题直接改；移除 `english-grammar-fix`，spec 留作记录；其余不合并 |
 | ARD-N | 2026-12-26 | `devil-advocate` 恢复成单独的 skill，有自己的 spec；spec-review 让出这几个触发词 |
@@ -177,6 +178,26 @@ last_verified: 2026-12-27
 | ~~0130~~ | ~~2026-09-25~~ | ~~Four documents keep their own section shapes instead of the standard template; reported, not forced~~ 已被 [ARD-F](#ard-f) 取代 |
 
 ## Evidence Appendix
+
+<a id="ard-q"></a>
+
+### ARD-Q
+
+**Depends on:** none
+
+**原因。** 描述只写「Use when the user wants TDD」这样的话时，小模型（Haiku 5.5）不加载 skill，直接动手。
+
+**试出来的结果。** 2026-12-27，一次性仓库，只跑开头三步，数加载的次数。「没见过的说法」指描述里没有写进去的说法。
+
+| skill | 请求 | 旧描述 | 新描述 |
+|---|---|---|---|
+| `auto-tdd` | 没见过的说法，中英文 | 0/6 | 8/8 |
+| `bug` | 纠正 agent 的习惯，没见过的说法，中英文 | 0/6 | 7/8 |
+| `spec-ticket` | 交接，写进描述的说法 | 0/2 | 4/4 |
+
+`spec-ticket` 换成没见过的说法，用另一种写法试过，6 次都没加载；现在的写法没有试。不该加载的请求 9 次都没有加载。
+
+**没有选的做法。** 全部改成以「Load this FIRST」开头：效果差不多，但和 "Use when" 开头的规定不一致。`research` 除外，它用这种开头明显更好（12/12 对 9/12）。
 
 <a id="ard-p"></a>
 
@@ -1747,3 +1768,4 @@ Date: 2026-09-25
 | 0.3.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.2 | 2026-12-27 | ARD-B、ARD-F：写明当时未定的两个问题后来怎么定的；ARD-E 的“下面的表”改为“上面的表” |
 | 0.4.0 | 2026-12-27 | 新增 ARD-P：PRD-U 由用户点名才收 |
+| 0.5.0 | 2026-12-27 | 新增 ARD-Q：描述里写用户的说法和「先加载它」 |
