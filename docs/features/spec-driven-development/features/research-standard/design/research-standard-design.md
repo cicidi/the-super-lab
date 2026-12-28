@@ -9,9 +9,11 @@ last_verified: 2026-12-12
 
 # Research Standard — 研究类题目的文档标准
 
-本篇规定研究类题目的 feature 文档怎么写：用哪几种文档、叫什么名字、必须有哪些章节、编号怎么起、证据放在哪里、一条预测怎样从写下到验证。需求见 [research-standard PRD](../prd/research-standard-prd.md)，决定见 parent decision-history 的 [ARD-CM](../../../decision-history/spec-driven-development-decision-history.md#ard-cm)。2026-11-27 的六处补充见同一篇的 [ARD-CO](../../../decision-history/spec-driven-development-decision-history.md#ard-co)。
+本篇讲研究类题目的 feature 文档怎么写、为什么这样定：用哪几种文档、叫什么名字、必须有哪些章节、编号怎么起、证据放在哪里、一条预测怎样从写下到验证。需求见 [research-standard PRD](../prd/research-standard-prd.md)，决定见 parent decision-history 的 [ARD-CM](../../../decision-history/spec-driven-development-decision-history.md#ard-cm)。2026-11-27 的六处补充见同一篇的 [ARD-CO](../../../decision-history/spec-driven-development-decision-history.md#ard-co)。
 
-本篇只写研究类题目和软件题目不同的地方。本篇没有写到的规则，一律按 [document-standard design](../../document-standard/design/document-standard-design.md)、[pipeline design](../../pipeline/design/pipeline-design.md) 和 [parent design](../../../design/spec-driven-development-design.md) 里对应类型的规则执行（对应关系见 DSGN-C）。这三篇和本篇冲突时，研究类题目以本篇为准。本篇不规定检查脚本和 skill 怎么实现。
+规则的准确说法只写一处，在 document-standard 的英文文件 SPEC-STANDARD.md 的 [Research topics](../../document-standard/design/SPEC-STANDARD.md#research-topics-must-ard-cm-ard-co) 一节。本篇讲每一组规则管什么、为什么这样定、放弃了什么，要查准确的条件和取值时点进去看；本篇里「例如」后面的只是例子，不是全部。两边说法不一样时，以那一节为准（[ARD-EL](../../../decision-history/spec-driven-development-decision-history.md#ard-el)）。
+
+那一节和本篇只写研究类题目和软件题目不同的地方。没有写到的规则，一律按 [document-standard design](../../document-standard/design/document-standard-design.md)、[pipeline design](../../pipeline/design/pipeline-design.md) 和 [parent design](../../../design/spec-driven-development-design.md) 里对应类型的规则执行（对应关系见 DSGN-C）。这三篇和研究类的规则冲突时，研究类题目以研究类的规则为准。本篇不规定检查脚本和 skill 怎么实现。
 
 本篇里的 PRD 编号指 research-standard PRD 的需求；ARD 编号都在 parent decision-history 里。
 
@@ -58,7 +60,9 @@ prd、design、impl-plan、test-plan、decision-history 是写软件的说法。
 | 到期验证 | `verification`（验证记录） | `VER-` | 预测研究的事后验证 |
 | 证据 | evidence 辅助文件 | `EV-` | 学术和情报通用 |
 
-synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis 为准；单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人（PRD-D）。其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 写预测之后要盯什么、什么时候行动，verification 记录到期验证的结果，以及验证之后改了哪些判断和结论。
+synthesis 是研究的核心文档，其他文档为它提供材料：proposal 定问题，evidence 提供事实，judgment-log 记录每一步判断，monitoring-plan 写预测之后要盯什么、什么时候行动，verification 记录到期验证的结果，以及验证之后改了哪些判断和结论。
+
+synthesis 和 judgment-log 都会写到结论，所以要分清以谁为准（PRD-D）：按研究问题给出的答案以 synthesis 为准，单条判断和预测以 judgment-log 为准。两处说法不一致时，不自己挑一个，而是报告出来并问人。准确的说法见 SPEC-STANDARD.md 的 [Sections of a study](../../document-standard/design/SPEC-STANDARD.md#sections-of-a-study)。
 
 ## Design
 
@@ -76,33 +80,25 @@ synthesis 是研究的核心文档。按研究问题给出的答案以 synthesis
 | 评估 | 哪个更好？ | 几个开源框架里选哪一个 |
 | 学习 | 怎样弄懂它？ | 看懂一道著名的数学题 |
 
-一个题目算不算研究类，由人在确认 feature 名字的时候决定（pipeline design 的 Map 阶段）。定为研究类以后，必须用本篇的名字和编号（MUST）。一个 feature 只能用一套名字：要么全用研究类的名字，要么全用软件的名字。一个研究里如果还要写一个工具，把工具单独建成另一个 feature。
+一个题目算不算研究类，由人在确认 feature 名字的时候决定（pipeline design 的 Map 阶段）。定下来以后，整个 feature 的名字和编号都用研究类的，不和软件的混用；研究里如果还要写一个工具，工具另建一个 feature。准确的条件见 SPEC-STANDARD.md 的 [What counts as research](../../document-standard/design/SPEC-STANDARD.md#what-counts-as-research)。
 
-非软件题目不一定是研究类。最后要去执行一件事的题目，例如盖 shed、订行程、买手机，仍然用软件的五个名字；parent 用来打分的 iPhone 购买案例也保持不变。
+非软件题目不一定是研究类。最后要去执行一件事的题目，例如盖 shed、订行程、买手机，仍然用软件的名字；parent 用来打分的 iPhone 购买案例也保持不变。
 
 ### DSGN-B — 文档类型、目录、文件名、行数上限
 
 来源：PRD-A、PRD-B。
 
-目录和文件名的规则和 document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分) 一样，只是类型名不同：目录是 `docs/features/<f>/<类型>/`，入口文件名是 `<f>-<类型>.md`，例如 `docs/features/<f>/proposal/<f>-proposal.md`。
+目录和文件名的规则和软件文档一样（document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)），只是类型名不同，例如 `docs/features/<f>/proposal/<f>-proposal.md`。分篇的名字分两种：proposal 和 synthesis 用名词，说明这一篇讲哪个方面；另外三种随时间变长，所以用「序号加时期」。五种文档的分篇文件名和行数上限，见 SPEC-STANDARD.md 的 [Types, files and ids](../../document-standard/design/SPEC-STANDARD.md#types-files-and-ids)。
 
-| 类型 | 分篇文件名 | 行数上限（MUST） |
-|---|---|---|
-| `proposal` | `<f>-proposal-<名词>.md` | 800 |
-| `synthesis` | `<f>-synthesis-<名词>.md` | 1,000 |
-| `judgment-log` | `<f>-judgment-log-<两位序号>-<时期>.md` | 不设，只拆分篇 |
-| `monitoring-plan` | `<f>-monitoring-plan-<两位序号>-<时期>.md` | 1,000 |
-| `verification` | `<f>-verification-<两位序号>-<时期>.md` | 800 |
+证据写在辅助文件里，没有自己的 `type`。它放在 judgment-log 目录下，例如 `judgment-log/evidence-earnings.md`。辅助文件的行数上限和所在目录的类型相同，而 judgment-log 不设上限，所以证据文件也不设；太长时按主题拆开。
 
-evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目录里，文件名是 `evidence-<主题>.md`，例如 `judgment-log/evidence-earnings.md`。按 document-standard 的 DSGN-B，辅助文件的行数上限和所在目录的类型相同，所以 evidence 也不设上限，太长时按主题拆成几个文件。
-
-`raw/` 目录的规则不变（document-standard 的 [DSGN-B](../../document-standard/design/document-standard-design.md#dsgn-b--文档类型目录文件名行数上限拆分)）：原始资料、草稿、整篇下载的文章都放在 `raw/`，不提交。
+`raw/` 目录的规则不变：它放原始资料、草稿和整篇下载的文章，不提交。这两段的准确说法见 SPEC-STANDARD.md 的 [Evidence of a study](../../document-standard/design/SPEC-STANDARD.md#evidence-of-a-study)。
 
 ### DSGN-C — 和软件文档的对应关系
 
 来源：PRD-A；ARD-CM。
 
-本篇没有写到的规则，按下表找到对应的软件类型，执行 document-standard 里那个类型的规则。例如 judgment-log 的删除线规则，就按 decision-history 的规则执行。
+研究类的规则没有写到的，按下表找到对应的软件类型，执行 document-standard 里那个类型的规则。例如 judgment-log 的删除线规则，就按 decision-history 的规则执行。
 
 | 研究类型 | 对应的软件类型 | 内容上的差别 |
 |---|---|---|
@@ -113,114 +109,79 @@ evidence 是辅助文件，没有自己的 `type`。它放在 judgment-log 目�
 | `verification` | `test-plan` | 结果分成立、不成立、还看不出，不算通过或失败 |
 | evidence 辅助文件 | 辅助文件 | 可以提交的证据清单 |
 
-别的文档里点名软件类型的规则，这样套用：
+每种类型写什么，准确的说法在 SPEC-STANDARD.md 的 [Types, files and ids](../../document-standard/design/SPEC-STANDARD.md#types-files-and-ids)。
+
+别处点名软件类型的规则，这样套用。准确的条件在右边链接的那一节：
 
 | 原规则 | 研究类题目怎么做 |
 |---|---|
-| parent design 的 [DSGN-B](../../../design/spec-driven-development-design.md#dsgn-b)：AI 补写 spec 时要不要自己往 decision-history 加条目 | 改为 DSGN-D 的「确认」一项：AI 提出的判断可以先记成 `KJ-*`，但要标 `待确认`（ARD-CO） |
-| pipeline design 的 [PIPE-E-B](../../pipeline/design/pipeline-design.md)：PRD 要写清的五项 | 照样适用于 proposal |
-| pipeline design 的 [PIPE-F](../../pipeline/design/pipeline-design.md#pipe-f--downstream下游)：test-plan 和 impl-plan 同时开始写 | 写下预测时，同时写 monitoring-plan 的监测项和 verification 的 Verification Schedule；Verification Log 到期后才写 |
+| parent design 的 [DSGN-B](../../../design/spec-driven-development-design.md#dsgn-b)：AI 补写 spec 时要不要自己往 decision-history 加条目 | 改为 DSGN-D 的「确认」一项：AI 提出的判断可以先记成 `KJ-*`，不必先问，但要标 `待确认`（ARD-CO），见 [Judgments](../../document-standard/design/SPEC-STANDARD.md#judgments) |
+| pipeline design 的 [PIPE-E-B](../../pipeline/design/pipeline-design.md)：PRD 要写清的五项 | 照样适用于 proposal，见 [Sections of a study](../../document-standard/design/SPEC-STANDARD.md#sections-of-a-study) |
+| pipeline design 的 [PIPE-F](../../pipeline/design/pipeline-design.md#pipe-f--downstream下游)：test-plan 和 impl-plan 同时开始写 | 写下预测时，监测项和 verification 的日程同时写；验证结果到期后才写，见 [Predictions](../../document-standard/design/SPEC-STANDARD.md#predictions) |
 | document-standard 的 DSGN-E：每个 `IMPL-*` 写依赖和挡住两行 | 不适用于 `MON-*`，见 [DSGN-D](#dsgn-d--每种文档的必需章节) |
-| parent design 的 DSGN-E：parent 要五篇齐全 | 改为本篇的 DSGN-I |
-| document-standard 的 DSGN-I：内容分 L1 到 L4，L1 不能删 | 研究类的 L1 是：研究问题、约束、结论、`KJ-*` 行，以及被 `KJ-*` 引用的 `EV-*` 行 |
+| document-standard 的 DSGN-E：任务有状态，用例有结果标记（ARD-CY） | 不适用于 `MON-*` 和 `VER-*`，见 [test-plan results](../../document-standard/design/SPEC-STANDARD.md#test-plan-results-must) |
+| document-standard 的 DSGN-J：决定写明依赖哪几条，被复议过的加一行 | 不适用于 judgment-log；对一条判断的反对意见，人采纳后写进它的反面证据和局限，见 [Decision history](../../document-standard/design/SPEC-STANDARD.md#decision-history-must) |
+| parent design 的 DSGN-E：parent 要五篇齐全 | 改为本篇的 [DSGN-I](#dsgn-i--一个研究至少要有哪几篇) |
+| document-standard 的 DSGN-I：内容分 L1 到 L4，L1 不能删 | 研究类的 L1 另有一份清单，例如研究问题和结论，见 [Types, files and ids](../../document-standard/design/SPEC-STANDARD.md#types-files-and-ids) |
 
 ### DSGN-D — 每种文档的必需章节
 
 来源：PRD-C、PRD-D、PRD-E。
 
-每种文档的必需章节见下表。标题的写法、某一节不适用时怎么办、Change Log 放在哪里，都按 document-standard 的 [DSGN-E](../../document-standard/design/document-standard-design.md#dsgn-e--格式)（MUST）。
+每种文档有固定的章节，例如 synthesis 要有 Method、Conclusions 和 Limitations。标题的写法、某一节不适用时怎么办、Change Log 放在哪里，都和软件文档一样（document-standard 的 [DSGN-E](../../document-standard/design/document-standard-design.md#dsgn-e--格式)）。五种文档各有哪几节、每一节写什么，见 SPEC-STANDARD.md 的 [Sections of a study](../../document-standard/design/SPEC-STANDARD.md#sections-of-a-study)。
 
-| 类型 | 必需章节 |
-|---|---|
-| `proposal` | Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed |
-| `synthesis` | Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions |
-| `judgment-log` | Judgment Log, Evidence Appendix |
-| `monitoring-plan` | Schedule，以及每个监测项一个 `## MON-*` 小节 |
-| `verification` | Verification Schedule, Verification Log, Follow-up |
+- **proposal。** 写清研究什么、为什么、做到什么程度才算完成，以及不研究哪些问题。研究必须遵守的约束也写在这里，例如「不给买卖建议」。
+- **synthesis。** 先写结论，读者只读第一节也知道答案；再写推理过程，每一步链到支持它的 `KJ-*`。结论按研究问题逐条回答，每个 `RQ-*` 都要有交代，还没有答案的也写明。它还写明本研究信哪些来源、怎样才算可以下判断，并主动写出结论在什么情况下不成立。Method 里有 pipeline design 的 [PIPE-L](../../pipeline/design/pipeline-design.md#pipe-l--子问题归属和证据) 规定的子问题归属表。
+- **judgment-log。** 一条判断在表里占一行，另外在 Evidence Appendix 里逐项写清依据、反面证据、局限、信心高低、什么情况下推翻它，以及有没有人确认过。每项单独一行，行首写标签，例如 `- 依据：`。写法见 SPEC-STANDARD.md 的 [Judgments](../../document-standard/design/SPEC-STANDARD.md#judgments)。被推翻的判断和 decision-history 里的旧决定一样处理（document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）：划掉，并链到新判断。
+- **monitoring-plan。** 一张按日期排序的总表，加上每个监测项一节，写明什么时候触发、和哪条判断有关、做完是什么样子。监测项不写 impl-plan 要求的依赖和挡住两行，因为它们按日期或事件触发，互相不挡。盯的是 sub-feature 的预测时，写法见 [DSGN-G](#dsgn-g--一条预测从写下到验证)。
+- **verification。** 写什么时候验证哪一条、验证的结果，以及验证之后改了哪条判断、synthesis 的哪一节。
 
-各章节写什么：
+**确认这一项（PRD-H，ARD-CO）。** 每条判断都写明有没有人确认过：人确认过的写谁和哪一天，例如 `用户 2026-11-27`；AI 写下、人还没确认的写 `待确认`。这样读者一眼就能分清哪些是人认可的，哪些只是 AI 的看法。信心高低是 AI 评的、人没看过的，也算 `待确认`。只要还有没确认的判断，judgment-log 和 synthesis 都不能定稿。准确的条件见 SPEC-STANDARD.md 的 [Judgments](../../document-standard/design/SPEC-STANDARD.md#judgments)。
 
-- **proposal。** Overview 写研究什么、为什么研究。Research Questions 用表格列出研究问题，每个问题一个 `RQ-*` 编号。Goals and Success Metrics 写研究要做到什么程度才算完成。Constraints 写研究必须遵守的约束，例如「不给买卖建议」。Out of Scope 写明哪些问题不研究。
-- **synthesis。** Summary 先写结论，读者只读这一节也知道答案。Background 写研究开始时的情况。Method 写本研究用的方法：信哪些来源、证据怎么标注、怎样才算可以下判断；Method 里还要有 pipeline design 的 [PIPE-L](../../pipeline/design/pipeline-design.md#pipe-l--子问题归属和证据) 规定的子问题归属表。Analysis 一步步写推理过程，每一步链到支持它的 `KJ-*`，用 `SYN-*` 小节编号。Conclusions 按 proposal 的研究问题逐条回答，每条写明对应的 `RQ-*`；每个 `RQ-*` 至少在 Conclusions 里出现一次（MUST），还没有答案的写「还没有结论」。别的文档要指向某条结论时，写它的 `RQ-*`。Limitations 主动写出结论在什么情况下不成立。
-- **judgment-log。** Judgment Log 是一张表，列是 `ID | Date | Judgment`，最新的在最上面。Evidence Appendix 给每条 `KJ-*` 写六项：依据（链到 `EV-*`）、反面证据、局限、信心高低、什么情况下推翻这条判断、确认。每项单独一行，行首写标签，例如 `- 依据：`、`- 确认：`。被推翻的判断按 decision-history 的规则（document-standard 的 [DSGN-J](../../document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)）划掉并链到新判断。
-- **monitoring-plan。** Schedule 是一张按日期排序的总表。每个 `## MON-*` 小节写三行：`**触发：**` 写日期或事件，`**关联：**` 写对应的 `KJ-*`，`**完成标准：**` 写做完是什么样子。监测项和预测无关时，`**关联：**` 写「无」；盯的是 sub-feature 的预测时，写法见 [DSGN-G](#dsgn-g--一条预测从写下到验证)。`MON-*` 不写 impl-plan 要求的依赖和挡住两行，因为监测项按日期或事件触发，互相不挡。
-- **verification。** Verification Schedule 列出什么时候验证哪一条。Verification Log 记录验证结果，每条一个 `VER-*`。Follow-up 写验证之后改了哪条判断、synthesis 的哪一节。
-
-**确认这一项怎么写（MUST，PRD-H，ARD-CO）。** 每条 `KJ-*` 的 Evidence Appendix 里有一行 `- 确认：`。人确认过的，写确认的人和日期，例如 `用户 2026-11-27`。AI 写下、人还没确认的，写 `待确认`。
-
-信心高低如果是 AI 评的，人没看过，这条判断也算 `待确认`。只要 judgment-log 里还有一条判断写着 `待确认`，这篇 judgment-log 和同一个 feature 的 synthesis 都不能把 `state` 写成 `final`（定稿）（MUST）。
-
-**预测多写两行（MUST，PRD-I，ARD-CO）。** 一条 `KJ-*` 是预测时，Evidence Appendix 里另写两行。`- 到期日：` 写完整的日期，例如 `2026-12-31`。`- 什么结果算错：` 写一个到期时能客观核对的结果。检查脚本靠这两行认出一条判断是预测。
-
-判错条件里提到的日期不能晚于到期日。「需求偏软」「监管压力明显加大」这类到时候还要靠人判断的说法不算，要换成能查到的事实，例如「11 月底的收盘价低于 9 月底」「监管机构正式发出传票」。
+**预测多写两行（PRD-I，ARD-CO）。** 一条判断是预测时，另外写两行：`- 到期日：` 写哪天到期，`- 什么结果算错：` 写什么结果算预测错了。判错条件要写成到期时能查到的事实，例如「11 月底的收盘价低于 9 月底」或「监管机构正式发出传票」；「需求偏软」「监管压力明显加大」这类说法，到时候还要靠人判断，写了也没法核对。日期怎么写、判错条件里的日期有什么限制，见 SPEC-STANDARD.md 的 [Predictions](../../document-standard/design/SPEC-STANDARD.md#predictions)。标签要照写，因为检查脚本靠这两行认出一条判断是预测；两行都没写，脚本就把它当成普通判断。
 
 ### DSGN-E — 编号规则
 
 来源：PRD-A。
 
-研究类文档用下面的编号前缀。编号的其他规则和 document-standard 的 [DSGN-F](../../document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文) 一样。
+研究类文档的编号换了前缀，别的规则和软件文档一样（document-standard 的 [DSGN-F](../../document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。例如 `RQ-A` 是 proposal 的一个研究问题，`SYN-B` 是 synthesis 的一个推理小节，`KJ-C` 是一条判断，`MON-A` 是一个监测项，`VER-A` 是一次验证的记录，`EV-AB` 是一条证据；未解决的问题仍用 `QUES-A`。全部前缀见 SPEC-STANDARD.md 的 [Types, files and ids](../../document-standard/design/SPEC-STANDARD.md#types-files-and-ids)。
 
-| 前缀 | 用在哪里 | 例子 |
-|---|---|---|
-| `RQ-` | proposal 的研究问题 | `RQ-A` |
-| `SYN-` | synthesis 的推理小节 | `SYN-B` |
-| `KJ-` | judgment-log 的判断 | `KJ-C` |
-| `MON-` | monitoring-plan 的监测项 | `MON-A` |
-| `VER-` | verification 的验证记录 | `VER-A` |
-| `EV-` | evidence 辅助文件的证据条目 | `EV-AB` |
-| `QUES-` | 未解决的问题，和软件文档相同 | `QUES-A` |
-
-证据条目很多时，字母用完了就用两个字母，例如 `EV-AA`、`EV-AB`。`EV-*` 在整个 feature 内不重复，不论它写在哪个 evidence 文件里。
+证据条目很多时，一个字母用完了就用两个字母，例如 `EV-AA`、`EV-AB`。证据可以分在几个文件里，但 `EV-*` 在整个 feature 内不重复。
 
 ### DSGN-F — 证据怎么记
 
 来源：PRD-B。
 
-evidence 辅助文件是一张表，每条证据一行：
+证据写成一张表，每条证据一行，例如写明出处、网址、哪天看到的，再用自己的话写一两句摘要。有哪几列、各写什么，以及下面几条规则的准确条件，都在 SPEC-STANDARD.md 的 [Evidence of a study](../../document-standard/design/SPEC-STANDARD.md#evidence-of-a-study)。其中三条规则：
 
-| 列 | 写什么 |
-|---|---|
-| ID | `EV-*` |
-| 来源 | 出处的名字，例如公司财报、某家媒体 |
-| 来源级别 | 只写 `原文`、`转述`、`百科` 三个词中的一个，含义见下面的说明 |
-| 网址 | 这条证据所在页面的链接；只有本地文件时写 `raw/` 路径 |
-| 抓取日期 | 哪天看到的这份资料 |
-| 摘要 | 用自己的话写一两句，说明它证明了什么；需要原话时附一句短摘录 |
-| 支持的判断 | 可以不写。写了只是方便查找，不作数，见下面的说明 |
+- 只写摘要和短摘录，不放整篇原文：原文可能有版权，仓库还可能是公开的。
+- 每条证据都要能找到出处，否则不能作为证据；每条判断都要有证据，找不到时写 `UNKNOWN`，不猜（见 [Judgments](../../document-standard/design/SPEC-STANDARD.md#judgments)）。
+- 证据只记事实，判断写在 judgment-log 里。
 
-规则（MUST）：
+**来源级别（PRD-J，ARD-CO）。** 每条证据标明它是第一手的 `原文`、别人复述的 `转述`，还是很多人一起编辑的 `百科`。例如公司公告是原文，搜索结果里的摘要是转述，维基百科是百科；媒体自己的报道也算原文。这一列只记来源属于哪一种，不评价内容对不对。
 
-- 只写摘要和短摘录，不放整篇原文。原文可能有版权，仓库还可能是公开的。
-- 每条证据都有网址或 `raw/` 路径。两者都没有，就不能作为证据。
-- 每条 `KJ-*` 至少链到一条 `EV-*`；找不到证据时写 `UNKNOWN`，不猜。
-- 证据只记事实，不写判断。判断写在 judgment-log 里。
-
-**来源级别（MUST，PRD-J，ARD-CO）。** `原文` 指第一手来源：你亲自打开读过的页面，而且是说这件事的一方自己发布的，例如公司公告、政府文件、数据接口、媒体自己的报道。`转述` 指第二手来源：页面是别人在复述，包括聚合网站和搜索结果里的摘要。
-
-`百科` 指维基百科这类很多人一起编辑的汇编。这一列只记来源属于哪一种，不评价内容对不对。
-
-**哪条判断用了哪条证据，以 judgment-log 为准（ARD-CO）。** 每条 `KJ-*` 的「依据」列出它用到的 `EV-*`，这是唯一作数的地方。evidence 表的「支持的判断」一列可以不写；一条判断被取代以后，这一列不用跟着改。
+**哪条判断用了哪条证据，以 judgment-log 为准（ARD-CO）。** 唯一作数的地方是每条 `KJ-*` 的「依据」。evidence 表里「支持的判断」一列可以不写；写了只是方便查找，一条判断被取代以后，这一列不用跟着改。
 
 spec 网站的证据页在证据表最后加一列「引用它的判断」，由 `tools/build_sdd_site.py` 建站时从每条 `KJ-*` 的「依据」算出来，每个编号都链到那条判断；没有判断引用时写「—」。
 
-「依据」写范围时（例如「EV-C 到 EV-F」），中间的每条证据都算被引用，两头都要写完整编号。划掉的证据照样列出引用它的判断；已经划掉的判断也列出，后面注明「已被取代」。markdown 原文不改。
+「依据」写范围时（例如「EV-C 到 EV-F」），中间的每条证据都算被引用。划掉的证据照样列出引用它的判断；已经划掉的判断也列出，后面注明「已被取代」。markdown 原文不改。
 
-**证据错了怎么改（MUST，PRD-J，ARD-CO）。** 发现一条证据和原文不一致时，不改写它的摘要。用删除线把这一行的摘要划掉，在同一格写「已被 `EV-*` 取代」，再加一行新证据。错别字和失效的网址可以直接改。
-
-evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用删除线；其他文档仍按 document-standard 的 [DSGN-F](../../document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)「改已有正文」不用。划掉的证据不能再写进还有效（没被划掉）的判断的「依据」。
+**证据错了怎么改（PRD-J，ARD-CO）。** 发现一条证据和原文不一致时，不改写它的摘要，而是划掉摘要，写明被哪一条取代，再加一行新证据，这样看得出改过什么。错别字和失效的网址可以直接改。所以 evidence 文件和 judgment-log 一样可以用删除线，研究的其他文档仍然不用（document-standard 的 [DSGN-F](../../document-standard/design/document-standard-design.md#dsgn-f--编号以及怎么改已有正文)）。划掉的证据不能再作还有效的判断的依据，准确的说法见 SPEC-STANDARD.md 的同一节。
 
 ### DSGN-G — 一条预测从写下到验证
 
 来源：PRD-E。
 
-一条预测只写在一个地方：judgment-log 里的一条 `KJ-*`。其他文档都链到它，不重复写预测内容。到期日以这条 `KJ-*` 为准；monitoring-plan 和 verification 里的日期只是方便查找的索引。
+一条预测只写在一个地方：judgment-log 里的一条 `KJ-*`。其他文档都链到它，不重复写预测内容。到期日以这条 `KJ-*` 为准，monitoring-plan 和 verification 里的日期只是方便查找的索引。
 
-1. **写下预测。** 在 judgment-log 加一条 `KJ-*`，写明哪天做的预测、预测什么、到哪天能知道结果、什么结果算预测错了。到期日和判错条件按 [DSGN-D](#dsgn-d--每种文档的必需章节) 的两行固定写法。Evidence Appendix 照常写依据和反面证据。
-2. **安排监测。** 在 monitoring-plan 加一条 `MON-*`，`**触发：**` 写到期日或触发事件，`**关联：**` 链到那条 `KJ-*`。每条预测都要有一条 `MON-*` 指向它（MUST）。研究作为 sub-feature 放在另一个研究下面时（DSGN-I），它的预测可以由 parent 研究的 monitoring-plan 来盯。这时 `**关联：**` 写 sub-feature 的目录名加编号，例如「demo-study 的 KJ-B」。
-3. **到期验证。** 研究者或 AI 每次继续这个研究时，先看 monitoring-plan 的 Schedule 有没有到期的项。有就做验证：在 verification 加一条 `VER-*`，写验证日期、对照了哪条 `KJ-*`、结果是成立、不成立还是还看不出。结果由人确认。还看不出时，新加一条 `MON-*`，写下一次核对的日期。
-4. **改回结论。** 预测不成立时，在 judgment-log 加一条新的 `KJ-*` 取代旧的，旧行划掉并链到新行；然后改写 synthesis 里受影响的段落，正文只写现在成立的结论。改了什么写进 verification 的 Follow-up。
+一条预测走四步，每一步的准确要求见 SPEC-STANDARD.md 的 [Predictions](../../document-standard/design/SPEC-STANDARD.md#predictions)：
 
-例子：9 月写下 `KJ-C`「11 月英伟达股价会跌；如果 11 月底的收盘价高于 9 月底，就算预测错了」，理由写在它的 Evidence Appendix 里。同时加 `MON-A`，触发日期是 12 月 1 日，关联写 `KJ-C`。12 月 1 日写 `VER-A`，结果是不成立。于是写 `KJ-H` 取代 `KJ-C`，把 `KJ-C` 那一行划掉并链到 `KJ-H`，改写 synthesis 的对应段落，并在 Follow-up 里记下改了什么。
+1. **写下预测。** 在 judgment-log 加一条 `KJ-*`，写明预测什么、哪天到期、什么结果算错（[DSGN-D](#dsgn-d--每种文档的必需章节)）。
+2. **安排监测。** 在 monitoring-plan 加一条 `MON-*` 指向它，否则到期时没有人会想起来。研究作为 sub-feature 放在另一个研究下面时，它的预测可以由 parent 研究的 monitoring-plan 来盯，例如写成「demo-study 的 KJ-B」。
+3. **到期验证。** 每次继续这个研究时，先看有没有到期的监测项；有就验证，在 verification 加一条 `VER-*`，结果由人确认。结果可以是「还看不出」，这时再安排下一次核对。
+4. **改回结论。** 预测不成立时，写一条新判断取代旧的，改写 synthesis 里受影响的段落，并记下改了什么。
+
+例子：9 月写下 `KJ-C`「11 月英伟达股价会跌；如果 11 月底的收盘价高于 9 月底，就算预测错了」，到期日写 12 月 1 日，理由写在它的 Evidence Appendix 里。同时加 `MON-A`，触发日期是 12 月 1 日，关联写 `KJ-C`。12 月 1 日写 `VER-A`，结果是不成立。于是写 `KJ-H` 取代 `KJ-C`，把 `KJ-C` 那一行划掉并链到 `KJ-H`，改写 synthesis 的对应段落，并在 Follow-up 里记下改了什么。
 
 ### DSGN-H — 外部 skill 负责什么
 
@@ -230,45 +191,39 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 |---|---|
 | 收集资料、分级来源、找反面证据 | academic-research-skills 这个 plugin（一次安装一组 skill 的插件）里的 deep-research skill |
 | 挑战结论：有没有只挑有利的证据、有没有别的解释、有没有逻辑谬误 | 同一个 plugin 的 devil's advocate（专门唱反调、挑毛病的角色） |
-| 把结果写成本篇规定的文档 | spec-write |
+| 把结果写成研究类的文档 | spec-write |
 | 检查格式、前后是否一致、结论有没有依据 | spec-review；它不判断研究结论对不对 |
 
 这个 plugin 的许可证是 CC BY-NC 4.0：署名后可以非商业使用，禁止商用。它以 plugin 的方式安装，不复制进本仓库（ARD-CM）。
 
-2026-12-12 起，这个 plugin 只用于个人课题；工作课题不用它，没有标明是个人课题时按工作课题处理（parent ARD-CV）。
+2026-12-12 起，这个 plugin 只用于个人课题，因为学术调研和工作里的调研是两回事（parent [ARD-CV](../../../decision-history/spec-driven-development-decision-history.md#ard-cv)）。没有标明是个人课题的，按工作课题处理。不用这个 plugin 时，收集资料和挑战结论由人或别的工具做，并在 synthesis 里写明用了什么。准确的说法见 SPEC-STANDARD.md 的 [Who does what, and where results of a review go](../../document-standard/design/SPEC-STANDARD.md#who-does-what-and-where-results-of-a-review-go)。spec-write 在哪种情况下都照同样的规则写文档。
 
-没有安装这个 plugin 或是工作课题时，spec-write 照样按本篇写文档；收集资料和挑战结论由人或别的工具完成，并在 synthesis 的 Method 里写明用的是什么。
-
-**审查的结果写在哪里（MUST，PRD-J，ARD-CO）。** devil's advocate 挑战结论的报告和其他审查内容的报告，放在 `raw/review/`，不提交。人采纳的内容，直接写进对应判断的「反面证据」和「局限」；新找到的事实加进 evidence 文件。
-
-正文只写现在的说法，不写「2026-11-26 核对：」这样带日期的批注；哪天改了什么，写进 Change Log。还在等人决定的建议留在报告里，同时在 synthesis 的 Open Questions 记一条。
+**审查的结果写在哪里（PRD-J，ARD-CO）。** 审查内容的报告，例如 devil's advocate 挑战结论的报告，只留在本地的 `raw/review/`。人采纳的内容直接写进对应的判断，新找到的事实加进 evidence 文件。这样正文只写现在的说法，不会混进「2026-11-26 核对：」这样带日期的批注；哪天改了什么，看 Change Log。还在等人决定的建议留在报告里，同时在 synthesis 的 Open Questions 记一条。准确的说法见 SPEC-STANDARD.md 的[同一节](../../document-standard/design/SPEC-STANDARD.md#who-does-what-and-where-results-of-a-review-go)。
 
 ### DSGN-I — 一个研究至少要有哪几篇
 
 来源：PRD-D、PRD-E。
 
-| 文档 | 什么时候必须有 |
-|---|---|
-| proposal | 每个研究都要有 |
-| synthesis | 每个研究都要有 |
-| judgment-log | 每个研究都要有 |
-| evidence 辅助文件 | 只要有判断引用证据，就要有 |
-| monitoring-plan | 有预测或有按日期安排的后续工作时才要 |
-| verification | 有预测时才要 |
+每个研究都要有 proposal、synthesis 和 judgment-log。其余的看内容：例如没有预测的研究，不需要 verification。每种文档什么时候必须有，见 SPEC-STANDARD.md 的 [Types, files and ids](../../document-standard/design/SPEC-STANDARD.md#types-files-and-ids)。
 
-顶层的研究类 feature 只按上表检查齐备，不按 parent design 的 DSGN-E 要求五篇都在。研究作为 sub-feature 放在另一个研究下面时，和 parent design 的 DSGN-E 一样：只检查已有的文档。
+顶层的研究类 feature 只按那里的表检查齐备，不按 parent design 的 DSGN-E 要求五篇都在。研究作为 sub-feature 放在另一个研究下面时，和 parent design 的 DSGN-E 一样：只检查已有的文档。
 
 ## Testing Decisions
 
-本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查脚本查这些：类型、目录、文件名、行数、必需章节、编号、固定的表头和行、一个 feature 只用一套名字、哪几篇必须有，还有条目之间对不对得上，例如每个 `RQ-*` 在 Conclusions 里出现、每条 `KJ-*` 链到 `EV-*` 或写 `UNKNOWN`、每条预测有 `MON-*` 指向它。用例是 parent test-plan 的 [TST-AB](../../../test-plan/spec-driven-development-test-plan.md#tst-ab--研究类文档的检查) 和 [TST-AD](../../../test-plan/spec-driven-development-test-plan.md#tst-ad--研究类文档的六条补充规则)，证据页的「引用它的判断」一列由 [TST-AX](../../../test-plan/spec-driven-development-test-plan.md#tst-ax--证据页列出引用它的判断) 测。
+本篇是 sub-feature，按 parent design 的 DSGN-D 不单独写 test-plan。检查脚本查这些：类型、目录、文件名、行数、必需章节、编号、固定的表头和行、一个 feature 只用一套名字、proposal、synthesis 和 judgment-log 在不在，还有条目之间对不对得上，例如每个 `RQ-*` 在 Conclusions 里出现、每条 `KJ-*` 链到 `EV-*` 或写 `UNKNOWN`、每条预测有 `MON-*` 指向它。用例是 parent test-plan 的 [TST-AB](../../../test-plan/spec-driven-development-test-plan.md#tst-ab--研究类文档的检查) 和 [TST-AD](../../../test-plan/spec-driven-development-test-plan.md#tst-ad--研究类文档的六条补充规则)，证据页的「引用它的判断」一列由 [TST-AX](../../../test-plan/spec-driven-development-test-plan.md#tst-ax--证据页列出引用它的判断) 测。规则里标了 MUST 的，和 `SPEC-STANDARD.md` 的其他规则一起收进 MUST 清单（parent test-plan 的 [TST-A](../../../test-plan/spec-driven-development-test-plan.md#tst-a--生成-must-清单)）。其中「审查的结果写在哪里」一条，脚本只查 `raw/` 里的报告有没有被提交。
+
+一条预测过了到期日、verification 里还没有哪一条提到它时，脚本给一个提醒，不算失败。
 
 下面这些规则脚本查不了：
 
 | 规则 | 怎么检查 |
 |---|---|
-| DSGN-D 的判错条件能不能客观核对；一条预测两行都没写；依据没有写成 `- 依据：` 一行时还引用着划掉的证据；DSGN-H 的正文不写带日期的批注 | Unverified: 脚本读不懂句子的意思（要靠 spec-review 人工判断） |
+| DSGN-D 的判错条件能不能客观核对、里面的日期有没有晚于到期日；一条预测两行都没写；依据没有写成 `- 依据：` 一行时还引用着划掉的证据；DSGN-H 的正文不写带日期的批注、人采纳的内容写进对应的判断 | Unverified: 脚本读不懂句子的意思（要靠 spec-review 人工判断） |
+| DSGN-D 的判断六项是不是都写了，`EV-*` 是不是写在「依据」里 | Unverified: 脚本只要求有「确认」一行；`EV-*` 或 `UNKNOWN` 写在别的项里，脚本也算有依据（要靠 spec-review 人工判断） |
+| DSGN-F 的「依据」写成范围时，中间有没有缺了的编号 | Unverified: 脚本只查范围两头的编号在不在，中间已有的证据只查有没有被划掉（要靠 spec-review 人工判断） |
 | DSGN-F 的不放整篇原文、证据只记事实 | Unverified: 脚本分不清摘要和原文（要靠 spec-review 人工判断） |
-| DSGN-G 的预测闭环：到期有 `VER-*`、预测不成立时有新 `KJ-*` | Unverified: 脚本不知道今天的日期和预测的到期日（要靠 spec-review 人工判断） |
+| DSGN-G 的预测闭环：verification 里提到这条预测的地方是不是真的写了验证结果、预测不成立时有没有新 `KJ-*` | Unverified: 脚本只看编号有没有出现，读不出结果（要靠 spec-review 人工判断） |
+| DSGN-I 的 verification 和 evidence 文件：该有的时候有没有 | Unverified: 有预测而没有 verification 时，脚本只在预测过期后提醒；判断引用的 `EV-*` 找不到时会报（其余要靠 spec-review 人工判断） |
 
 ## Out of Scope
 
@@ -292,7 +247,7 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 ## Drawbacks
 
 - 同一套分工有两套名字，第一次读的人要先看 DSGN-C 的对应表。
-- 预测有没有到期验证、证据是不是整篇原文，检查脚本查不了，只能靠人和 spec-review。
+- 预测到期后验证得对不对、证据是不是整篇原文，检查脚本查不了，只能靠人和 spec-review。
 
 ## Risks and Mitigations
 
@@ -300,7 +255,7 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 |---|---|
 | synthesis 和 judgment-log 说法不一致 | 判断改了以后，按 DSGN-G 第 4 步同时改写 synthesis |
 | 预测到期没人回来验证 | monitoring-plan 的 Schedule 按日期排序，到期项写进 verification 的 Verification Schedule |
-| evidence 里混进整篇原文 | DSGN-F 规定只写摘要和短摘录 |
+| evidence 里混进整篇原文 | 只写摘要和短摘录（DSGN-F） |
 
 ## Open Questions
 
@@ -314,7 +269,7 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 
 ## Reversibility
 
-在还没有研究用新名字写文档之前，可以完全撤回。本篇只新增规则，不改软件文档的任何规则。撤回时删除本 sub-feature，在 parent decision-history 写一条新 ARD 划掉 ARD-CM 和 ARD-CO，删掉 parent design 术语表里的「待确认」「来源级别」两行，把 pipeline design 的 PIPE-K 改回原句，并删掉 parent design、document-standard design 和 INDEX 里指向本篇的那几行。已经用新名字写的研究，要另外改回软件的名字。
+在还没有研究用新名字写文档之前，可以完全撤回。本篇只新增规则，不改软件文档的任何规则。撤回时删除本 sub-feature 和 `SPEC-STANDARD.md` 的 Research topics 一节，重新扫描 MUST 清单，在 parent decision-history 写一条新 ARD 划掉 ARD-CM 和 ARD-CO，删掉 parent design 术语表里的「待确认」「来源级别」两行，把 pipeline design 的 PIPE-K 改回原句，并删掉 parent design、document-standard design 和 INDEX 里指向本篇的那几行。已经用新名字写的研究，要另外改回软件的名字。
 
 ## Change Log
 
@@ -333,3 +288,4 @@ evidence 文件放在 judgment-log 目录里，和 judgment-log 一样可以用�
 | 0.2.2 | 2026-12-27 | DSGN-C、DSGN-D、DSGN-G 里指向本篇 DSGN-D、DSGN-G 的编号带上链接（SDD 的 ARD-EF） |
 | 0.2.3 | 2026-12-27 | 按 SDD 的 ARD-EK 删减，规则没有变：去掉 User Stories 和 Implementation Decisions（本篇别处都写过）；DSGN-B 的表去掉能从类型名推出的目录和入口文件名；Testing Decisions 里脚本查的规则由逐行的表合成一段，查不了的三行留着。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.2.4 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.3.0 | 2026-12-28 | 规则的准确说法搬到 `SPEC-STANDARD.md` 的 Research topics 一节，本篇留理由、例子和对应关系（ARD-EL）；DSGN-C 加两行；Testing Decisions 订正脚本查什么、查不了什么。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 `VER-*` 时 Verification Log 写一句说明；`MON-*` 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户 |

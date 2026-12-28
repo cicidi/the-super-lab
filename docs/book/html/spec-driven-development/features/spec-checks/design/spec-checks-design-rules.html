@@ -240,7 +240,7 @@
 <p><code>ids</code> 看单个文件时，只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。</p>
 <p>每个模块报什么编号，列在 <a href="../../../../../../../skills/spec-organize/tests/checks/README.md"><code>skills/spec-organize/tests/checks/README.md</code></a> 里。</p>
 <a id="dsgn-e--must-清单的工具"></a><h4 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — <span class="lvl lvl--must">MUST</span> 清单的工具</h4>
-<p><span class="lvl lvl--must">MUST</span> 清单（代码里叫 registry）是 <a href="../../../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a> 这个文件。 它列出 document-standard 的 <code>SPEC-STANDARD.md</code> 和 SDD 六篇 design 里的每一条 <span class="lvl lvl--must">MUST</span> 规则（扫描器扫的就是这七个文件，research-standard 和 spec-cleanup 等子 feature 不在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（<code>method: python</code>）还是语言模型（<code>method: llm</code>）。 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-a--生成-must-清单">TST-A</a>）。 清单现在有多少条、各由谁判断，运行下表第一个工具就能看到。 有五个工具保持它前后一致，这是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a>。</p>
+<p><span class="lvl lvl--must">MUST</span> 清单（代码里叫 registry）是 <a href="../../../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a> 这个文件。 它列出 document-standard 的 <code>SPEC-STANDARD.md</code> 和 SDD 六篇 design 里的每一条 <span class="lvl lvl--must">MUST</span> 规则（扫描器扫的就是这七个文件，research-standard 和 spec-cleanup 等子 feature 的 design 不在内；研究类的规则写在 <code>SPEC-STANDARD.md</code> 里，所以在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（<code>method: python</code>）还是语言模型（<code>method: llm</code>）。 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-a--生成-must-清单">TST-A</a>）。 清单现在有多少条、各由谁判断，运行下表第一个工具就能看到。 有五个工具保持它前后一致，这是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a>。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>工具</th>
 <th>做什么</th>
@@ -287,7 +287,7 @@
 <p>在 <code>SPEC-STANDARD.md</code> 里，正文中带「(<span class="lvl lvl--must">MUST</span>」标记的一行是一条规则，标题不算。改了一条规则的文字，又要留住它的编号时，先在清单里把那一条的 <code>text</code> 改成新的一行，再运行扫描器。</p>
 <p>前三个在机械闸门里跑。后两个在这七个文件改了以后由人手工跑，SDD 的 test-plan 把这件事写成那里的 <a class="id-ref" href="../test-plan/spec-checks-test-plan-tooling.html#TST-M">TST-M</a>。 出处工具和扫描器需要 PyYAML；统计工具会启动扫描器，所以也需要。另外两个只需要 Python 3。</p>
 <p>打标签的工具会覆盖每条规则的 <code>method</code> 和 <code>check</code>：一个人手工设的、任何模式都产生不了的标签，会被换成 <code>llm</code> 和空的 <code>check</code>。 这两个工具都重写一个已提交的文件，所以提交前要用 <code>git diff</code> 看一遍结果。</p>
-<p>design 里新加一行 <span class="lvl lvl--must">MUST</span> 规则而没有进清单，前三个工具都不会失败：统计工具能看出来，但它的退出码永远是 0。 能让机械闸门失败的是测试 <a href="../../../../../../../skills/spec-organize/tests/test_tst_a_registry.py"><code>skills/spec-organize/tests/test_tst_a_registry.py</code></a>：它把清单和一次新的扫描两边对比，多一条少一条都失败，还确认 document-standard 和 pipeline 两个子 feature 的每篇 design 分篇都在扫描范围里。 机械闸门会跑这个测试，所以清单漏一条规则，闸门就失败（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a>）。 检查模块 <code>registry_provenance</code> 另外确认 <code>SPEC-STANDARD.md</code> 里每个标了 <span class="lvl lvl--must">MUST</span> 的小节都至少有一条进了清单；Sub-problem ownership 和 Research topics 两节除外，它们的出处在别的 design。这样扫描器认不出规则时，不会悄悄漏掉一整节。</p>
+<p>design 里新加一行 <span class="lvl lvl--must">MUST</span> 规则而没有进清单，前三个工具都不会失败：统计工具能看出来，但它的退出码永远是 0。 能让机械闸门失败的是测试 <a href="../../../../../../../skills/spec-organize/tests/test_tst_a_registry.py"><code>skills/spec-organize/tests/test_tst_a_registry.py</code></a>：它把清单和一次新的扫描两边对比，多一条少一条都失败，还确认 document-standard 和 pipeline 两个子 feature 的每篇 design 分篇都在扫描范围里。 机械闸门会跑这个测试，所以清单漏一条规则，闸门就失败（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a>）。 检查模块 <code>registry_provenance</code> 另外确认 <code>SPEC-STANDARD.md</code> 里每个标了 <span class="lvl lvl--must">MUST</span> 的小节都至少有一条进了清单；Sub-problem ownership 一节除外，它的出处在 pipeline design。这样扫描器认不出规则时，不会悄悄漏掉一整节。</p>
 <a id="dsgn-f--反例正例和它们的目录核对"></a><h4 id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> — 反例、正例和它们的目录核对</h4>
 <p>这里的样例（代码里叫 fixture）指为了测试而保留的一小棵文档目录。 反例故意违反一条规则，对应的检查必须把它报出来。正例是对的，任何检查都不能报它。 用例本身由 SDD 的 test-plan 规定（那里的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-b--检查脚本的反例和正例">TST-B</a>）。 下面的工具证明 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-D">PRD-D</a>：一个检查模块至少要有一个它查得出来的样例，才会被信任。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -568,6 +568,11 @@
 <td>0.17.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：划掉的决定没有写被哪条取代时，decision_log 报问题。SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a> 里模型划掉过仍有效的决定</td>
+</tr>
+<tr>
+<td>0.17.1</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：研究类的规则写在 <code>SPEC-STANDARD.md</code> 里，也进 <span class="lvl lvl--must">MUST</span> 清单；<code>registry_provenance</code> 只放过 Sub-problem ownership 一节（SDD 的 <a class="id-ref" href="../../../impl-plan/spec-driven-development-impl-plan.html#IMPL-BP">IMPL-BP</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

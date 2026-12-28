@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 13ad5184 -->
+<!-- SDD reader · source .md · git 926b54ef -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -762,7 +762,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <ul>
 <li><strong>parent</strong>（<code>docs/features/spec-driven-development/</code> 这一层，不含 <code>features/</code> 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（MUST）。</li>
 <li><strong>sub-feature</strong>（<code>features/&lt;sub&gt;/</code>）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。</li>
-<li><strong>研究类 feature</strong>：齐备要求见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a> 的 DSGN-I，不按上面的五篇检查。</li>
+<li><strong>研究类 feature</strong>：齐备要求见 <code>SPEC-STANDARD.md</code> 的 <a href="features/document-standard/design/SPEC-STANDARD.html#types-files-and-ids">Types, files and ids</a>，不按上面的五篇检查；理由见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a> 的 DSGN-I。</li>
 </ul>
 <h4 id="旧编号对照">旧编号对照</h4>
 <p>2026-11-20 起，本文的规则小节从「§数字」改成 DSGN 编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-bz">ARD-BZ</a>）：</p>
@@ -1816,6 +1816,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.9.2</td>
 <td>2026-12-28</td>
 <td>改掉读起来别扭或指代不清的句子，意思没有变</td>
+</tr>
+<tr>
+<td>0.9.3</td>
+<td>2026-12-28</td>
+<td>DSGN-E：研究类 feature 的齐备要求链到 <code>SPEC-STANDARD.md</code>（IMPL-BP）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -3411,7 +3416,7 @@ flowchart TD
 <p><strong>Blocks:</strong> IMPL-BP</p>
 <p><strong>Verify:</strong> TST-BQ、TST-A、TST-BM、TST-BN 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；<code>python3 tools/tag_must_registry_checks.py --check</code> 以 0 退出；TST-L 重跑。</p>
 <a id="impl-bp--研究类的规则也只写一份"></a><h3 id="IMPL-BP">IMPL-BP — 研究类的规则也只写一份</h3>
-<p><strong>Status:</strong> todo</p>
+<p><strong>Status:</strong> done 2026-12-28 (926b54ef)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>，把 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a> 和 <code>SPEC-STANDARD.md</code> 的 Research topics 一节逐条对照，规则只留在后者，design 留理由、例子和对应关系。</p>
 <p><strong>Depends on:</strong> IMPL-BO</p>
 <p><strong>Blocks:</strong> none</p>
@@ -3457,7 +3462,6 @@ flowchart TD
 <ol>
 <li>IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。</li>
 <li>IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。</li>
-<li>IMPL-BP：依赖的 IMPL-BO 已完成。</li>
 </ol>
 <h3 id="acceptance-criteria">Acceptance Criteria</h3>
 <ul>
@@ -3901,6 +3905,16 @@ flowchart TD
 <td>2026-12-28</td>
 <td>IMPL-BU 完成（PR #128）；执行顺序只留还没做完的任务</td>
 </tr>
+<tr>
+<td>0.15.2</td>
+<td>2026-12-28</td>
+<td>IMPL-BP 做完，还差合并</td>
+</tr>
+<tr>
+<td>0.15.3</td>
+<td>2026-12-28</td>
+<td>IMPL-BP 完成；执行顺序去掉它</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -4078,7 +4092,7 @@ flowchart TD
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3 id="test-cases">Test Cases</h3>
 <a id="tst-a--生成-must-清单"></a><h4 id="TST-A">TST-A — 生成 MUST 清单</h4>
-<p><strong>目标：</strong> 扫描 document-standard 的 <code>SPEC-STANDARD.md</code>，和每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些文件。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）：<code>SPEC-STANDARD.md</code> 里每个标了 MUST 的小节都至少有一条进了清单，出处在别的 design 的两节除外；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
+<p><strong>目标：</strong> 扫描 document-standard 的 <code>SPEC-STANDARD.md</code>，和每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些文件。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）：<code>SPEC-STANDARD.md</code> 里每个标了 MUST 的小节都至少有一条进了清单，出处在 pipeline design 的 Sub-problem ownership 一节除外；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
 <p>结果：通过 2026-12-28</p>
 <a id="tst-b--检查脚本的反例和正例"></a><h4 id="TST-B">TST-B — 检查脚本的反例和正例</h4>
 <p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 13 个用例（<code>test_tst_b_fixtures.py</code> 里名字带 <code>size</code> 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）；<code>## Open Questions</code> 的表不计入，别处的表、这一节里的文字、第二个同名的节照常计入（ARD-DJ、IMPL-AV）。不在入口 design 里的未决问题表报错，用例是 <code>test_checks.py</code> 里名字带 <code>open_questions_table</code> 的两个。引用处写的「未决」或「已定」和清单表格相反时报错，反例目录是 <code>stale-question-status-table</code>（ARD-BC、IMPL-AJ）。跨文件的检查（编号重复、需求没进 design、失效决定的链接）另有 <code>test_feature_checks.py</code>（ARD-EM）。</p>
@@ -4194,7 +4208,7 @@ flowchart TD
 <p><strong>目标：</strong> <code>import-skills/wayfinder/SKILL.md</code> 写明地图是私有 tracker 里的 issue、有要定的事才建地图（<a href="decision-history/spec-driven-development-decision-history.html#ard-ct">ARD-CT</a>）、阻塞以 QUES 清单为准、提交前问是否跑 spec-review 并把拒绝写进提交说明、有阻塞问题时不进入 Downstream、进入 Downstream 前运行 <code>run_spec_checks.py --ready</code>，它也查 PRD 五项（限制、偏好、时间、资源、工具，<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。<strong>判定：</strong> Python。</p>
 <p>结果：pass 2026-12-28</p>
 <a id="tst-ab--研究类文档的检查"></a><h4 id="TST-AB">TST-AB — 研究类文档的检查</h4>
-<p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（research-standard design，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
+<p><strong>目标：</strong> 检查脚本认识研究类的五种类型、编号和 evidence 文件（<code>SPEC-STANDARD.md</code> 的 <a href="features/document-standard/design/SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a>，<a href="decision-history/spec-driven-development-decision-history.html#ard-cm">ARD-CM</a>）。合格样例是 <code>fixtures/pos/research-feature</code>，不合格的情况写在测试里。<strong>判定：</strong> Python（<code>test_research_checks.py</code>）。</p>
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ac--页面上的-build-号"></a><h4 id="TST-AC">TST-AC — 页面上的 build 号</h4>
 <p><strong>目标：</strong> 每次生成网站 build 号加 1，首页印着当前的 build 号，其他页面都不印（<a href="decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-cx">ARD-CX</a>）。<strong>判定：</strong> Python（<code>test_build_version.py</code>、检查脚本 <code>build_version</code>）。</p>
@@ -5156,6 +5170,11 @@ flowchart TD
 <td>2026-12-28</td>
 <td>TST-E、TST-F、TST-H、TST-I、TST-S 用缩短后的 skill 重跑，写下结果：TST-H 仍因误报失败，其余通过；TST-BI 写明测试仓库里还有 INDEX 和 <code>.gitignore</code>。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
+<tr>
+<td>0.20.2</td>
+<td>2026-12-28</td>
+<td>TST-A：<code>registry_provenance</code> 只放过 Sub-problem ownership 一节；TST-AB 链到 <code>SPEC-STANDARD.md</code> 的 Research topics（IMPL-BP）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -5992,7 +6011,7 @@ flowchart TD
 </tr>
 </tbody></table>
 <p>document-standard-design 里带 MUST 的句子因此变少，它们搬进了 <code>SPEC-STANDARD.md</code>，不是删掉。</p>
-<p><strong>还有两份的。</strong> 这次只管 document-standard 的规则。<code>SPEC-STANDARD.md</code> 里 Research topics 一节仍是 research-standard design 的摘要，由 <a href="impl-plan/spec-driven-development-impl-plan.html#impl-bp--研究类的规则也只写一份">IMPL-BP</a> 接着做。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。<code>SPEC-PRESENTATION.md</code> 和 <code>SPEC-HTML-STANDARD.md</code> 也仍是手写的摘要。</p>
+<p><strong>还有两份的。</strong> 这次只管 document-standard 的规则。研究类题目的规则由 <a href="impl-plan/spec-driven-development-impl-plan.html#impl-bp--研究类的规则也只写一份">IMPL-BP</a> 照同样的办法做：准确说法只写在 <code>SPEC-STANDARD.md</code> 的 Research topics 一节，<code>research-standard-design.md</code> 留理由、例子和对应关系。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。<code>SPEC-PRESENTATION.md</code> 和 <code>SPEC-HTML-STANDARD.md</code> 也仍是手写的摘要。</p>
 <p><strong>代价。</strong> 规则的准确说法只有英文；读中文 design 的人要多点一次链接。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：标准只维护一份，skill 用的那一份是复制过去的。</p>
 <p>agent 定的，用户还没看过：</p>
@@ -6510,6 +6529,7 @@ flowchart TD
 </ol>
 <p><strong>放弃的方案。</strong> 把没确认的判断全放在不提交的 <code>raw/</code> 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。</p>
 <p><strong>不划掉的决定。</strong> ARD-BM 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。用户 2026-12-05 确认，依据是 <a href="#ard-cr">ARD-CR</a>。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：六条细则的准确说法只写在 <code>SPEC-STANDARD.md</code> 的 Research topics 一节，见 <a href="#ard-el">ARD-EL</a>。规则没有变。</p>
 <a id="ard-cn"></a>
 <a id="ard-cn--每次生成页面都升版本号"></a><h4 id="ARD-CN">ARD-CN — 每次生成页面都升版本号</h4>
 <p><strong>原因。</strong> ARD-CK 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
@@ -6525,7 +6545,7 @@ flowchart TD
 <p>一条预测只写在一条 KJ 里；MON 写触发条件，VER 写验证结果，都链到那条 KJ。synthesis 有一小节写本研究的方法。</p>
 <p>做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature <a href="features/research-standard/design/research-standard-design.html">research-standard</a> 的 design 里。</p>
 <p><strong>不划掉的决定。</strong> ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。</p>
-<p><strong>后来的修改。</strong> “做研究和挑战结论交给 academic-research-skills”这一句已由 <a href="#ard-cv">ARD-CV</a> 改为只适用于个人课题。</p>
+<p><strong>后来的修改。</strong> “做研究和挑战结论交给 academic-research-skills”这一句已由 <a href="#ard-cv">ARD-CV</a> 改为只适用于个人课题。2026-12-28：规则的准确说法只写在 <code>SPEC-STANDARD.md</code> 的 Research topics 一节，<code>research-standard-design.md</code> 留理由和例子，见 <a href="#ard-el">ARD-EL</a>。规则没有变。</p>
 <p><strong>放弃的方案。</strong> 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。</p>
 <a id="ard-cl"></a>
 <a id="ard-cl--划掉的内容保留压缩时先压它"></a><h4 id="ARD-CL">ARD-CL — 划掉的内容保留，压缩时先压它</h4>
@@ -7421,6 +7441,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.12.1</td>
 <td>2026-12-28</td>
 <td>ARD-EM：skill 改用脚本已经合并</td>
+</tr>
+<tr>
+<td>4.12.2</td>
+<td>2026-12-28</td>
+<td>ARD-EL：研究类的规则也只写一处；ARD-CM、ARD-CO 各加「后来的修改」（IMPL-BP）</td>
 </tr>
 </tbody></table>
 </div>
@@ -8561,7 +8586,7 @@ flowchart TD
 <li>同级的另一个 sub-feature：<code>.../pipeline/design/pipeline-design.md</code></li>
 </ul>
 <p><strong>文件名规则。</strong> 提交的文档放在它那种类型的目录里，文件名以 <code>&lt;f&gt;-&lt;type&gt;</code> 开头。例外有两种：<code>raw/</code> 下的草稿，和辅助文件，也就是被正式文档引用、自己没有 <code>type</code> 的 .md 文件。入口文件和分篇怎么命名、辅助文件的准确条件，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#path--filename-must">Path &amp; filename</a>。不单独建 <code>reference/</code> 类型，外部资料放在辅助文件或 <code>raw/</code> 里。</p>
-<p>六种类型各写什么；第七种 <code>report</code> 是 2026-12-12 加的（DSGN-O）。研究类题目另有五种类型，见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a>：</p>
+<p>六种类型各写什么；第七种 <code>report</code> 是 2026-12-12 加的（DSGN-O）。研究类题目另有五种类型，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a>，理由和例子见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a>：</p>
 <table><thead><tr>
 <th>类型</th>
 <th>写什么</th>
@@ -8648,7 +8673,7 @@ flowchart TD
 </ul>
 <p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>CONTEXT.md</code>（领域术语表）和 <code>README.md</code>（仓库说明）。</p>
 <a id="document-standard-dsgn-e--格式"></a><h5 id="document-standard-DSGN-E">DSGN-E — 格式</h5>
-<p><strong>frontmatter。</strong> 每篇已提交的文档开头都有。每篇都要写的是 <code>feature</code>、<code>type</code> 和 <code>state</code>，例如 <code>state: draft</code>；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#frontmatter-must">Frontmatter</a>。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="features/research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
+<p><strong>frontmatter。</strong> 每篇已提交的文档开头都有。每篇都要写的是 <code>feature</code>、<code>type</code> 和 <code>state</code>，例如 <code>state: draft</code>；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#frontmatter-must">Frontmatter</a>。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a>，理由见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="features/research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
 <p><strong>必需章节。</strong> 每种文档有固定的 <code>##</code> 章节。标题照写英文原文，不翻译、不编号、不改名；可以另外加章节。例如 design 要有 Problem Statement、Solution、Open Questions 这几节，Drawbacks 可省。必需的章节不适用时，保留标题，写一句原因或一个链接。完整的清单见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#required-sections-must">Required sections</a>。几条规则的来由：</p>
 <ul>
 <li>Problem Statement 下面作者原话的小标题可以保留编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
@@ -8719,7 +8744,7 @@ flowchart TD
 <p><strong>版本号。</strong> 一篇文档一个号，就是 Change Log 最后一行的号，写三段（parent PRD 的 PRD-AA，<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。升哪一段看改动的性质：要求变了、只增加、还是意思不变。例如删掉一条需求升第一段，新增一条升第二段，改错字升第三段；还没定稿时怎么升，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans</a>。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。parent PRD 的 frontmatter 里的 <code>version</code> 是另一个号，每次 build 自动加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</p>
 <p><strong>受保护的段落。</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的文字，任何工具都不能改，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#edits-to-existing-prose-must">Edits to existing prose</a>。</p>
 <a id="document-standard-dsgn-f--编号以及怎么改已有正文"></a><h5 id="document-standard-DSGN-F">DSGN-F — 编号，以及怎么改已有正文</h5>
-<p><strong>编号。</strong> 需要被引用的条目都用「前缀加字母」编号，例如需求 <code>PRD-A</code>、design 的规则小节 <code>DSGN-AA</code>、决定 <code>ARD-B</code>、测试用例 <code>TST-C</code>。编号只用字母，<code>PRD-1</code> 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 <code>skill-factory/ARD-R</code>。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#ids-must">IDs</a>。研究类题目的前缀见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。几条规则的来由：</p>
+<p><strong>编号。</strong> 需要被引用的条目都用「前缀加字母」编号，例如需求 <code>PRD-A</code>、design 的规则小节 <code>DSGN-AA</code>、决定 <code>ARD-B</code>、测试用例 <code>TST-C</code>。编号只用字母，<code>PRD-1</code> 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 <code>skill-factory/ARD-R</code>。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#ids-must">IDs</a>。研究类题目的前缀见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#research-topics-must-ard-cm-ard-co">Research topics</a> 和 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。几条规则的来由：</p>
 <ul>
 <li>编号一旦写进文档就不变，用过的也不再给别的条目用。只有避不开时才改，例如修正不合规的编号，并且记一条 ARD；这时留新旧编号对照表和旧锚点，旧链接才不会失效（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</li>
 <li>没有编号、被别处引用的一段话用 <code>REF</code> 编号。它在整个 <code>docs/features/</code> 里唯一，所以引用时不带 feature（ARD-EF）。</li>
@@ -8917,7 +8942,7 @@ flowchart TD
 </tr>
 <tr>
 <td>标准和检查脚本慢慢对不上</td>
-<td>出处比对脚本 <code>registry_provenance</code> 检查 <code>SPEC-STANDARD.md</code> 里每个标了 MUST 的小节都有规则进了 MUST 清单（Sub-problem ownership 和 Research topics 两节除外，它们的出处是别的 design）；<code>build_spec_skills.py --check</code> 检查 skill 里的那一份和它一样</td>
+<td>出处比对脚本 <code>registry_provenance</code> 检查 <code>SPEC-STANDARD.md</code> 里每个标了 MUST 的小节都有规则进了 MUST 清单（Sub-problem ownership 一节除外，它的出处是 pipeline design）；<code>build_spec_skills.py --check</code> 检查 skill 里的那一份和它一样</td>
 </tr>
 <tr>
 <td>检查脚本有漏洞，不合规的文档也能通过</td>
@@ -9455,11 +9480,16 @@ flowchart TD
 <td>2026-12-28</td>
 <td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
+<tr>
+<td>0.17.0</td>
+<td>2026-12-28</td>
+<td><code>SPEC-STANDARD.md</code> 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 <code>VER-*</code> 时 Verification Log 写一句说明；<code>MON-*</code> 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/SPEC-STANDARD.md</code></p>
 <h2 id="document-standard-spec-standard">Spec Standard</h2>
-<p><strong>Authoritative spec:</strong> this text itself. It is written in <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md</code>; the file in <code>skills/spec-organize/</code> is a copy that <code>tools/build_spec_skills.py</code> makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of <code>document-standard-design.md</code>. The reasons and the rejected options are in <code>document-standard-design.md</code> beside it (<strong>DSGN-A–P</strong>).</p>
-<p>Some parts repeat a rule whose home is another design, so change that design first: <strong>Research topics</strong> (research-standard design); <strong>Sub-problem ownership</strong>, the five items of <code>Resources Needed</code> and what stops Downstream (pipeline design); the edit size under <strong>Edits to existing prose</strong>, when to add a decision, and what a plan that implements SDD includes (parent design DSGN-A, DSGN-B, DSGN-C).</p>
+<p><strong>Authoritative spec:</strong> this text itself. It is written in <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md</code>; the file in <code>skills/spec-organize/</code> is a copy that <code>tools/build_spec_skills.py</code> makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of <code>document-standard-design.md</code>, and one under <strong>Research topics</strong> also in that of <code>research-standard-design.md</code>. The reasons and the rejected options are in <code>document-standard-design.md</code> beside it (<strong>DSGN-A–P</strong>), and for <strong>Research topics</strong> in the design of the feature research-standard.</p>
+<p>Some parts repeat a rule whose home is another design, so change that design first: <strong>Sub-problem ownership</strong>, the five items of <code>Resources Needed</code> and what stops Downstream (pipeline design); the edit size under <strong>Edits to existing prose</strong>, when to add a decision, and what a plan that implements SDD includes (parent design DSGN-A, DSGN-B, DSGN-C).</p>
 <p>Rules are <strong>MUST</strong> (a violation is a failure) or <strong>NICE</strong> (a reminder, never a failure). The split is ARD-BN. MUST in a heading covers the whole section, except what is marked NICE. A line of text that carries the mark MUST in brackets is one item of <code>must_registry.yaml</code>; only MUST rules go into it. A new rule needs that mark on its line, or the registry misses it.</p>
 <p>In this file, an <code>ARD-</code>, <code>PRD-</code> or <code>TST-</code> id without a feature name belongs to the feature spec-driven-development, and a <code>DSGN-</code> id to document-standard. An old document that breaks a rule is reported and brought into line when it is next worked on; there is no migration of all old documents at once (ARD-CK).</p>
 <h3 id="document-standard-committed-types">Committed types</h3>
@@ -9522,7 +9552,7 @@ flowchart TD
 <p><code>Resources Needed</code> of a <code>prd</code> states five items before Downstream starts: limits, preferences, time, resources and tools. An item that does not apply says <code>not apply</code>; none is left blank (pipeline PIPE-E-B).</p>
 <p>A split design carries its sections in the entry file only; each part links back to the entry at its start and holds only its own piece (ARD-AV).</p>
 <p><code>Alternatives Considered</code> lists rejected options and why. <code>Drawbacks</code> and <code>Risks and Mitigations</code> are separate: the first is what is bad about the chosen design, the second is what can go wrong in use. <code>Open Questions</code> carries the feature&#x27;s questions, each with an owner; an answered one stays, marked (<strong>Finished items stay</strong>). <code>Reversibility</code> covers undo/return/rollback. <code>Acceptance Criteria</code> is the done bar (KEP&#x27;s Graduation Criteria, generalized).</p>
-<p>In a <code>report</code>: Summary gives the problem, how long it lasted, the effect, the conclusion and how sure it is. Timeline has a sequence diagram in a Mermaid block, which the local page and an artifact made from it must be able to draw: a solid line was found, a dashed line is inferred, and the number on an arrow is that of the evidence row. Hypotheses is a table with ids <code>HYP-A</code> and, per row, confirmed, ruled out or not verified. Evidence rows have ids <code>EV-A</code>, written as in <strong>Research topics</strong>. Unknowns lists what could not be established and which sources were already checked (document-standard DSGN-O).</p>
+<p>In a <code>report</code>: Summary gives the problem, how long it lasted, the effect, the conclusion and how sure it is. Timeline has a sequence diagram in a Mermaid block, which the local page and an artifact made from it must be able to draw: a solid line was found, a dashed line is inferred, and the number on an arrow is that of the evidence row. Hypotheses is a table with ids <code>HYP-A</code> and, per row, confirmed, ruled out or not verified. Evidence rows have ids <code>EV-A</code>, written as in <strong>Research topics</strong>, Evidence of a study. Unknowns lists what could not be established and which sources were already checked (document-standard DSGN-O).</p>
 <h3 id="document-standard-impl-plan-tasks-must">impl-plan tasks (MUST)</h3>
 <p><strong>Dependencies and order (MUST).</strong> Each <code>IMPL-*</code> has a <code>**Depends on:**</code> line and a <code>**Blocks:**</code> line, writing <code>none</code> when there is none, and a done line (<code>Verify:</code>; the Chinese forms: <strong>Keywords</strong> below). The two sides agree: if A blocks B, B depends on A. <code>Execution order</code> puts blocked work later (change the DB before the API that uses it).</p>
 <p>High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).</p>
@@ -9664,7 +9694,7 @@ flowchart TD
 <p>Supersede: <del>strike</del> the old row + link to the new <strong>ARD</strong>; old rows stay. The new decision is written out in full under a new id, at the top of the Log. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD&#x27;s appendix entry gets a last line <code>**后来的修改。**</code> pointing to the new one (document-standard DSGN-J, ARD-CR). When a decision-history is split into parts, ids stay unique in the feature, a new decision goes on top of the Log of the current part, and the older parts stay, linked to each other (document-standard DSGN-J).</p>
 <p>Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line <code>**Depends on:** ARD-X, other-feature/ARD-Y</code>, or <code>none</code>; an older entry may have one. Every id on that line counts as a dependency, so write no other id there. When a decision is struck, or its text differs from git HEAD, <code>decision_deps</code> names every decision that rests on it, directly or through others, until that decision&#x27;s own entry records what the human chose: <code>**Dependency review:** ARD-X &lt;date&gt; keep: &lt;reason&gt;</code> (or <code>change</code>, <code>drop</code>). <code>drop</code> also means striking the row. A recorded review ends the reminder; when that decision changes again, a new review is needed. After <code>keep</code> the script does not look at what rests on this decision; after <code>change</code> or <code>drop</code> it names those too. Adding only a <code>Depends on</code> or a <code>Dependency review</code> line does not count as a change, and decisions written in the same change are not named. A research feature&#x27;s judgment-log takes neither line. It shows as NICE in <code>run_spec_checks.py</code> and, when the commit contains a decision-history, as a warning from the <code>commit-msg</code> hook, which never stops the commit.</p>
 <p>Challenge (MUST, document-standard DSGN-J, ARD-EC): when the AI has evidence that a point decided with a reason is wrong, it asks the human once more, keep or change; wanting another way is not evidence. Kept: the decision&#x27;s appendix entry gets a line <code>**Challenged.** &lt;date&gt;: &lt;what the AI said is wrong&gt;. keep: &lt;the human&#x27;s reason&gt;</code> (<code>**复议。**</code>, <code>保留：</code>); a point that has no ARD yet gets one first.</p>
-<p>The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A <code>Challenged</code> line alone does not count as a change to the decision. A research feature&#x27;s judgment-log takes no such line: an objection to a judgment goes into its counter-evidence and limits (§Research topics).</p>
+<p>The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A <code>Challenged</code> line alone does not count as a change to the decision. A research feature&#x27;s judgment-log takes no such line: an objection that the human accepts goes into the counter-evidence and the limits of the judgment (<strong>Research topics</strong>).</p>
 <h3 id="document-standard-size-must">Size (MUST)</h3>
 <p><strong>Caps (MUST, PRD-D).</strong> The most lines a document may have: <code>prd</code> 800, <code>design</code> 1,000, <code>impl-plan</code> 1,000, <code>test-plan</code> 800, <code>how-to</code> 600, <code>report</code> 800. <code>decision-history</code> and files under <code>raw/</code> have no cap. Frontmatter and Change Log count. A document over its cap is a failure.</p>
 <p>NICE, a usual length in lines: <code>prd</code> 150–400, <code>design</code> 200–500 (an overall architecture 500–900), <code>impl-plan</code> 100–500, <code>test-plan</code> 200–600, <code>how-to</code> 100–350, <code>report</code> 100–400, a file under <code>raw/</code> at most 2,000.</p>
@@ -9753,56 +9783,244 @@ flowchart TD
 <p><strong>Nothing only in a figure (MUST).</strong> A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file.</p>
 <p>The SVG is static (no script); its file name and place are in Path &amp; filename. A <code>report</code> draws its sequence diagram in a Mermaid block instead (ARD-CU). In a design&#x27;s <code>## Flow</code> section the Mermaid flowchart is the text: the section may hold figures only, and they may state steps and branches that prose does not repeat; the limits of 9 nodes and 12 edges do not apply there, and a flowchart that contradicts prose elsewhere is still an error (ARD-DI).</p>
 <h3 id="document-standard-research-topics-must-ard-cm-ard-co">Research topics (MUST, ARD-CM, ARD-CO)</h3>
-<p><strong>Authoritative spec:</strong> <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md</code> (<strong>DSGN-A–I</strong>). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.</p>
+<p>This section states what is different for a research topic. Every other rule, of this file and of the pipeline and parent designs, applies to a research type as it applies to the software type beside it in the first table below. Where such a rule contradicts this section, this section wins for a research topic. Two exceptions stand with the rule they belong to: a judgment-log takes no <code>Depends on</code>, <code>Dependency review</code> or <code>Challenged</code> line (<strong>Decision history</strong>), and <code>MON-*</code> and <code>VER-*</code> have no status and no result mark (<strong>test-plan results</strong>).</p>
+<h4 id="document-standard-what-counts-as-research">What counts as research</h4>
+<p>A topic is research when it delivers knowledge and judgment about a question, not a built system that can be controlled. There are five common kinds: explore (what is there in this field?), explain (why did this happen?), predict (what will happen next?), evaluate (which one is better?) and learn (how can I come to understand this?). Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. The human decides whether a topic is research, when confirming the feature name (in the phase Map, before the folder of the feature is made).</p>
+<p><strong>One set of names (MUST).</strong> Once a topic is research, its documents must use the type names and the id prefixes of this section. A feature uses one set of type names, never both: all of them research types, or all of them software types. A tool written for a study is a feature of its own.</p>
+<h4 id="document-standard-types-files-and-ids">Types, files and ids</h4>
 <table><thead><tr>
 <th>Research type</th>
 <th>Follows the rules of</th>
-<th>ID prefix</th>
-<th>Required headings</th>
+<th>What it holds</th>
+<th>ID prefix, and what has such an id</th>
 </tr></thead><tbody>
 <tr>
 <td><code>proposal</code></td>
 <td><code>prd</code></td>
-<td><code>RQ-</code></td>
-<td>Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items, as in a prd: <strong>Required sections</strong>)</td>
+<td>what is studied and why, how far the study goes, and its scope; research questions take the place of requirements</td>
+<td><code>RQ-</code>, a research question</td>
 </tr>
 <tr>
 <td><code>synthesis</code></td>
 <td><code>design</code></td>
-<td><code>SYN-</code></td>
-<td>Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions</td>
+<td>the reasoning and the conclusions, not how a system is built</td>
+<td><code>SYN-</code>, a section of the reasoning</td>
 </tr>
 <tr>
 <td><code>judgment-log</code></td>
 <td><code>decision-history</code></td>
-<td><code>KJ-</code></td>
-<td>Judgment Log, Evidence Appendix</td>
+<td>every single judgment and prediction of the study, and the decisions on its direction</td>
+<td><code>KJ-</code>, a judgment</td>
 </tr>
 <tr>
 <td><code>monitoring-plan</code></td>
 <td><code>impl-plan</code></td>
-<td><code>MON-</code></td>
-<td>Schedule, plus one <code>## MON-*</code> section per item</td>
+<td>what to watch and when to act; a date or an event triggers an item, and an item is not a development task</td>
+<td><code>MON-</code>, an item to watch</td>
 </tr>
 <tr>
 <td><code>verification</code></td>
 <td><code>test-plan</code></td>
-<td><code>VER-</code></td>
+<td>what came out when a prediction was due, and what was changed after that</td>
+<td><code>VER-</code>, one check of a prediction</td>
+</tr>
+</tbody></table>
+<p>Evidence has no type of its own: it is in a supporting file, and each piece has an <code>EV-</code> id (<strong>Evidence of a study</strong> below). An open question has a <code>QUES-</code> id, as in a software feature; the table is in the entry synthesis (<strong>Open questions</strong>). All other rules for ids are in <strong>IDs</strong>.</p>
+<p><strong>Files of a study (MUST).</strong> Folder and entry file are named as for the software types: <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;f&gt;-&lt;type&gt;.md</code>, for example <code>docs/features/&lt;f&gt;/proposal/&lt;f&gt;-proposal.md</code>. This table gives the names of the parts and the most lines a document may have. <code>&lt;NN&gt;</code> is a sequence number with two digits.</p>
+<table><thead><tr>
+<th>Type</th>
+<th>Name of a part</th>
+<th>Most lines</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>&lt;f&gt;-proposal-&lt;noun&gt;.md</code></td>
+<td>800</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td><code>&lt;f&gt;-synthesis-&lt;noun&gt;.md</code></td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td><code>&lt;f&gt;-judgment-log-&lt;NN&gt;-&lt;period&gt;.md</code></td>
+<td>no cap; it is only split into parts</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td><code>&lt;f&gt;-monitoring-plan-&lt;NN&gt;-&lt;period&gt;.md</code></td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>&lt;f&gt;-verification-&lt;NN&gt;-&lt;period&gt;.md</code></td>
+<td>800</td>
+</tr>
+</tbody></table>
+<p><strong>Which documents a study needs (MUST).</strong> This table takes the place of the five types that a top-level software feature needs (parent design DSGN-E). A study below another study is checked only for the documents it has.</p>
+<table><thead><tr>
+<th>Document</th>
+<th>When it is needed</th>
+</tr></thead><tbody>
+<tr>
+<td>proposal, synthesis, judgment-log</td>
+<td>in every study</td>
+</tr>
+<tr>
+<td>evidence file</td>
+<td>as soon as a judgment cites evidence</td>
+</tr>
+<tr>
+<td>monitoring-plan</td>
+<td>only when there are predictions, or follow-up work that is planned by date</td>
+</tr>
+<tr>
+<td>verification</td>
+<td>only when there are predictions</td>
+</tr>
+</tbody></table>
+<p>L1 of a study, which is never deleted (<strong>Levels of content</strong>), is the research questions, the constraints, the conclusions, the <code>KJ-*</code> rows and the <code>EV-*</code> rows they cite.</p>
+<h4 id="document-standard-sections-of-a-study">Sections of a study</h4>
+<p><strong>Headings of a study (MUST).</strong> Each type has these headings. How a heading is written and what to do when a section does not apply is in <strong>Required sections</strong>; the place of the Change Log is in <strong>Name collisions, merging, Change Log, plans</strong>. A synthesis that is split carries its headings in the entry file only, as a design does.</p>
+<table><thead><tr>
+<th>Type</th>
+<th>Required headings</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td>Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td>Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td>Judgment Log, Evidence Appendix</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td>Schedule, plus one <code>## MON-*</code> section per item</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
 <td>Verification Schedule, Verification Log, Follow-up</td>
 </tr>
 </tbody></table>
+<p>What the sections say:</p>
 <ul>
-<li><strong>Paths.</strong> <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;f&gt;-&lt;type&gt;.md</code>. Parts: <code>&lt;f&gt;-proposal-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-synthesis-&lt;noun&gt;.md</code>; <code>judgment-log</code>, <code>monitoring-plan</code> and <code>verification</code> parts use <code>&lt;NN&gt;-&lt;period&gt;</code>. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.</li>
-<li><strong>Evidence.</strong> Committed evidence is a supporting file <code>judgment-log/evidence-&lt;topic&gt;.md</code>: one <code>EV-*</code> row per item with source, a <code>来源级别</code> column, URL or <code>raw/</code> path, retrieval date, and a summary in your own words. A row records facts only; a judgment goes to judgment-log. <code>来源级别</code> is exactly <code>原文</code> (you opened the page published by the party that said it), <code>转述</code> (someone else&#x27;s retelling, including aggregators and search snippets) or <code>百科</code> (a many-editor compilation such as Wikipedia). No full copies of articles. <code>EV-*</code> ids are unique in the feature. <code>raw/</code> stays local. A <code>支持的判断</code> column is optional and not authoritative: which judgment uses which evidence is stated only in each <code>KJ-*</code> basis.</li>
-<li><strong>Correcting evidence.</strong> When a row disagrees with its source, do not rewrite the summary: strike it, write 「已被 <code>EV-*</code> 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Strikethrough is allowed in the evidence file as in judgment-log. A struck row is no longer cited as basis.</li>
-<li><strong>Judgments.</strong> The Judgment Log table is <code>ID | Date | Judgment</code>, newest first. Each <code>KJ-*</code> appendix entry gives basis (<code>EV-*</code>, or <code>UNKNOWN</code>), counter-evidence, limits, confidence, what would overturn it, and a <code>- 确认：</code> line (each item on its own line starting with its label, e.g. <code>- 依据：</code>): who confirmed it and the date (<code>用户 2026-11-27</code>), or <code>待确认</code> when the AI wrote it and no human has confirmed it yet (an AI-assigned confidence the human has not seen is also <code>待确认</code>). While any judgment is <code>待确认</code>, neither the judgment-log nor the synthesis may be <code>state: final</code>. Supersede as in decision-history: strike the row and link the new <code>KJ-*</code>.</li>
-<li><strong>Synthesis.</strong> Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every <code>RQ-*</code> appears in Conclusions. Method states this study&#x27;s sources and standards and carries the ownership table.</li>
-<li><strong>Predictions.</strong> A prediction is written once, as a <code>KJ-*</code>. Its appendix entry adds two lines: <code>- 到期日：</code> with a full date (<code>2026-12-31</code>) and <code>- 什么结果算错：</code> with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a <code>MON-*</code> whose <code>**关联：**</code> names it; a sub-study&#x27;s prediction may be watched by the parent study&#x27;s monitoring-plan, written as 「&lt;sub-study&gt; 的 KJ-X」. A <code>MON-*</code> item has <code>**触发：**</code>, <code>**关联：**</code> (the <code>KJ-*</code>, or 无) and <code>**完成标准：**</code>; it has no 依赖/挡住 lines. At the due date a <code>VER-*</code> records the date checked, the <code>KJ-*</code> checked, and holds, fails, or cannot tell yet; the human confirms the result, and cannot-tell-yet gets a new <code>MON-*</code> with the next date. A failed prediction gets a new <code>KJ-*</code>, a rewritten synthesis passage, and a Follow-up entry.</li>
-<li><strong>Review results.</strong> Devil&#x27;s-advocate and content-review reports go to <code>raw/review/</code> and are not committed. What the human accepts is written straight into the judgment&#x27;s counter-evidence and limits, and new facts become evidence rows. Body text states the current position only: no dated notes such as 「2026-11-26 核对：」; what changed when goes to the Change Log. Proposals still waiting for a human stay in the report, with one Open Questions row in the synthesis.</li>
-<li><strong>Completeness.</strong> A research feature needs proposal, synthesis and judgment-log. monitoring-plan is needed only when there are predictions or dated follow-up work, verification only when there are predictions, and the evidence file as soon as a judgment cites evidence. A research feature below another one is checked only for the documents it has.</li>
-<li><strong>Details.</strong> A tool written for a study is a feature of its own. L1 of a study is the research questions, the constraints, the conclusions, the <code>KJ-*</code> rows and the <code>EV-*</code> rows they cite. Evidence without a URL and without a <code>raw/</code> path is no evidence; a short quote is allowed; split a long evidence file by topic. A basis may give a range (<code>EV-C</code> to <code>EV-F</code>, both ids in full), and every row in it counts as cited. An <code>RQ-*</code> without an answer says so in Conclusions, and a conclusion is cited by its <code>RQ-*</code>. Analysis links each step to its <code>KJ-*</code> and has <code>SYN-*</code> sections. When a prediction is written, its <code>MON-*</code> and its row in Verification Schedule are written too; the due date in the <code>KJ-*</code> has authority, the dates elsewhere are an index. Whoever continues the study first looks for due items in Schedule. When synthesis and judgment-log disagree, report it and ask.</li>
+<li><strong>proposal.</strong> Overview says what is studied and why. Research Questions is a table with one row per question; the first cell is the <code>RQ-*</code> id, because the script finds the questions there. Goals and Success Metrics says how far the study must go to count as finished. Constraints says what the study must respect, for example &quot;no advice to buy or sell&quot;. Out of Scope names the questions that are not studied. Resources Needed states the five items of a prd (<strong>Required sections</strong>).</li>
+<li><strong>synthesis.</strong> Summary gives the conclusion first: a reader of this section alone knows the answer. Background describes the situation when the study began. Method says which sources this study trusts, how evidence is marked, and what is enough to make a judgment; it also carries the <code>子问题归属</code> table (<strong>Sub-problem ownership</strong>). Analysis writes the reasoning step by step in <code>SYN-*</code> sections and links each step to the <code>KJ-*</code> that supports it. Limitations says openly under what circumstances the conclusions do not hold. For Conclusions see the next paragraph.</li>
+<li><strong>judgment-log.</strong> See <strong>Judgments</strong> below.</li>
+<li><strong>monitoring-plan.</strong> Schedule is one table of all items, sorted by date. Each <code>## MON-*</code> section has three lines; each starts with its bold label and is not a list item. <code>**触发：**</code> gives a date or an event. <code>**关联：**</code> names the <code>KJ-*</code>, or says 无 when the item has nothing to do with a prediction. <code>**完成标准：**</code> says what it looks like when the item is done. An item has no 依赖 and no 挡住 line.</li>
+<li><strong>verification.</strong> Verification Schedule lists when which judgment is checked. Verification Log has one <code>VER-*</code> per result. Follow-up says which judgment and which section of the synthesis were changed after a check.</li>
 </ul>
-<p>Where this section contradicts a rule for software types, this section wins for a research topic. Rules this section does not state come from the software type in the second column.</p>
+<p>This standard does not fix the columns of the two schedules, whether a <code>VER-*</code> is a table row or a heading, or the heading level of a <code>SYN-*</code> section inside Analysis.</p>
+<p><strong>Answers to the research questions (MUST).</strong> Conclusions answers the questions of the proposal one by one, and each answer names its <code>RQ-*</code>. Every <code>RQ-*</code> appears there at least once; one that has no answer yet says 「还没有结论」. A document that points to a conclusion cites its <code>RQ-*</code>.</p>
+<p>Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. When the two disagree, do not pick one: report it and ask. When a judgment changes, rewrite the passages of the synthesis that rest on it at the same time.</p>
+<h4 id="document-standard-judgments">Judgments</h4>
+<p>The Judgment Log table is <code>ID | Date | Judgment</code>, newest first. Each <code>KJ-*</code> has an entry in the Evidence Appendix under a heading with its id (<code>### KJ-A</code>). The entry gives six items, each on a line of its own that starts with its label, for example <code>- 依据：</code>:</p>
+<table><thead><tr>
+<th>Item</th>
+<th>Label</th>
+<th>What it says</th>
+</tr></thead><tbody>
+<tr>
+<td>basis</td>
+<td><code>依据</code></td>
+<td>the <code>EV-*</code> that the judgment rests on, or <code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td>counter-evidence</td>
+<td><code>反面证据</code></td>
+<td>what speaks against it</td>
+</tr>
+<tr>
+<td>limits</td>
+<td><code>局限</code></td>
+<td>the limits of the judgment and its basis</td>
+</tr>
+<tr>
+<td>confidence</td>
+<td><code>信心高低</code></td>
+<td>how sure the judgment is</td>
+</tr>
+<tr>
+<td>what would overturn it</td>
+<td><code>什么情况下推翻这条判断</code></td>
+<td>the circumstances in which the judgment is given up</td>
+</tr>
+<tr>
+<td>confirmation</td>
+<td><code>确认</code></td>
+<td>who confirmed it and when, or <code>待确认</code></td>
+</tr>
+</tbody></table>
+<p>The script reads the labels <code>依据</code> and <code>确认</code>, so write these two exactly like this. The other four labels are the usual wording; a clear shorter form such as <code>信心</code> or <code>推翻条件</code> is fine.</p>
+<p><strong>Basis of a judgment (MUST).</strong> Each <code>KJ-*</code> cites at least one <code>EV-*</code>. When no evidence was found, write <code>UNKNOWN</code>; do not guess. The basis is the only place that says with authority which judgment uses which evidence. A basis may give a range (<code>EV-C 到 EV-F</code>, both ids in full), and every row in it counts as cited.</p>
+<p><strong>Confirmed by a human or not (MUST, ARD-CO).</strong> The line <code>- 确认：</code> says who confirmed the judgment and the date (<code>用户 2026-11-27</code>), or <code>待确认</code> when the AI wrote it and no human has confirmed it yet. A judgment whose confidence was set by the AI and not seen by the human is also <code>待确认</code>. While any judgment in the judgment-log is <code>待确认</code>, neither this judgment-log nor the synthesis of the same feature may be <code>state: final</code>.</p>
+<p>The AI may write down a judgment that it proposes as a <code>KJ-*</code> without asking first, as long as it marks it <code>待确认</code>. For a study this takes the place of the rule in <strong>Decision history</strong> that the AI adds no entry by default.</p>
+<p>A judgment that is overturned is superseded as in <strong>Decision history</strong>: strike the row and link the new <code>KJ-*</code>.</p>
+<h4 id="document-standard-evidence-of-a-study">Evidence of a study</h4>
+<p>Committed evidence is a supporting file in the folder of the judgment-log, <code>judgment-log/evidence-&lt;topic&gt;.md</code>, for example <code>judgment-log/evidence-earnings.md</code>. It has no line cap, because a judgment-log has none; split a long one by topic. Original material, drafts and whole downloaded articles go into <code>raw/</code>, which is not committed. The file is a table with one row per piece of evidence:</p>
+<table><thead><tr>
+<th>Column</th>
+<th>What it holds</th>
+</tr></thead><tbody>
+<tr>
+<td><code>ID</code></td>
+<td>the <code>EV-*</code> id. It is unique in the whole feature, whichever evidence file it is in</td>
+</tr>
+<tr>
+<td><code>来源</code></td>
+<td>the name of the source, for example a company&#x27;s financial report or a news medium</td>
+</tr>
+<tr>
+<td><code>来源级别</code></td>
+<td>the kind of source: one of the three words below</td>
+</tr>
+<tr>
+<td><code>网址</code></td>
+<td>the link to the page on which this evidence stands; a <code>raw/</code> path only when there is just a local file</td>
+</tr>
+<tr>
+<td><code>抓取日期</code></td>
+<td>the day on which you saw the material</td>
+</tr>
+<tr>
+<td><code>摘要</code></td>
+<td>one or two sentences in your own words that say what the evidence proves; add a short quote when the exact words are needed</td>
+</tr>
+<tr>
+<td><code>支持的判断</code></td>
+<td>optional. It only helps to find things and has no authority, so it need not be updated when a judgment is superseded</td>
+</tr>
+</tbody></table>
+<p>The script reads the headers <code>ID</code> and <code>来源级别</code>, so write these two exactly like this.</p>
+<p><strong>What an evidence row may hold (MUST).</strong> Only a summary and a short quote, never the whole original text. Each row has a URL or a <code>raw/</code> path; without either it is no evidence. A row records facts only; a judgment goes into the judgment-log.</p>
+<p><strong>Kind of source (MUST, ARD-CO).</strong> <code>来源级别</code> is exactly one of these words. It records only what kind of source it is, not whether the content is right.</p>
+<ul>
+<li><code>原文</code>: a first-hand source. You opened and read the page yourself, and it was published by the party that makes the statement, for example a company notice, a government document, a data interface, or a news medium&#x27;s own report.</li>
+<li><code>转述</code>: a second-hand source. The page retells what others said; this includes aggregator sites and the snippets in search results.</li>
+<li><code>百科</code>: a compilation that many people edit, such as Wikipedia.</li>
+</ul>
+<p><strong>Correcting evidence (MUST, ARD-CO).</strong> When a row disagrees with its source, do not rewrite its summary. Strike the summary, write 「已被 <code>EV-*</code> 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Struck evidence is not cited in the basis of a judgment that still holds, that is, one that is not struck itself. Strikethrough is allowed in the evidence files as in the judgment-log; the other documents of a study do not use it.</p>
+<h4 id="document-standard-predictions">Predictions</h4>
+<p>A prediction is written in one place only, as a <code>KJ-*</code>; other documents link to it and do not repeat it. Its due date there has authority, and the dates in monitoring-plan and verification are only an index.</p>
+<p><strong>Two more lines for a prediction (MUST, ARD-CO).</strong> The appendix entry of a prediction also has a line <code>- 到期日：</code> with a full date (<code>2026-12-31</code>) and a line <code>- 什么结果算错：</code> with an outcome that can be checked objectively on that date. No date in the second line is later than the due date. The script recognizes a prediction only by these two lines: when both are missing, it takes the prediction for an ordinary judgment and reports nothing.</p>
+<p>An outcome can be checked objectively when it is a fact that can be looked up, such as &quot;the closing price at the end of November is lower than at the end of September&quot; or &quot;the regulator has formally issued a subpoena&quot;. Words that still need a human&#x27;s judgment on that day, such as 「需求偏软」 or 「监管压力明显加大」, do not count.</p>
+<p>A prediction goes through four steps:</p>
+<ol>
+<li><strong>Write it down.</strong> Add the <code>KJ-*</code>: the day the prediction was made, what is predicted, the due date, and what counts as wrong. Basis and counter-evidence are written as for any judgment.</li>
+<li><strong>Plan the check (MUST).</strong> Every prediction has a <code>MON-*</code> whose <code>**关联：**</code> names it and whose <code>**触发：**</code> is the due date or the event that triggers the check. Write it together with the prediction, and also the row in Verification Schedule. The prediction of a study below another study may be watched by the monitoring-plan of the parent study; <code>**关联：**</code> then gives the folder name of the lower study and the id, for example 「demo-study 的 KJ-B」.</li>
+<li><strong>Check it when it is due.</strong> Whoever continues the study, a person or an AI, first looks in Schedule for items that are due, every time. For each one, add a <code>VER-*</code> with the date of the check, the <code>KJ-*</code> that was checked, and the result: it holds, it fails, or it cannot be told yet (成立、不成立、还看不出). These results do not count as pass or fail. No <code>VER-*</code> is added before the prediction is due; while there is none, Verification Log holds one sentence that says so. The human confirms the result. When it cannot be told yet, add a new <code>MON-*</code> with the date of the next check.</li>
+<li><strong>Correct the conclusions.</strong> When the prediction fails, add a new <code>KJ-*</code> that supersedes the old one, rewrite the affected passages of the synthesis so that they state only what holds now, and write in Follow-up what was changed.</li>
+</ol>
+<h4 id="document-standard-who-does-what-and-where-results-of-a-review-go">Who does what, and where results of a review go</h4>
+<p>spec-write writes the documents of a study. spec-review checks their format, their consistency and whether each conclusion has evidence; it does not judge whether a conclusion is right.</p>
+<p>Collecting material, grading sources, looking for counter-evidence and challenging the conclusions (picking only what fits, other explanations, fallacies) is not the work of these two. For a personal topic it is done with the plugin academic-research-skills: its deep-research skill collects the material, grades the sources and looks for counter-evidence; its devil&#x27;s advocate, a role that only argues against, challenges the conclusions. A work topic never uses this plugin, and a topic that is not marked as personal is a work topic (ARD-CV). For a work topic, or when the plugin is not installed, people or other tools do all of this, and Method in the synthesis says what was used.</p>
+<p><strong>Results of a review (MUST, ARD-CO).</strong> Reports of a devil&#x27;s advocate and other reviews of the content go to <code>raw/review/</code> and are not committed. What the human accepts is written straight into the counter-evidence and the limits of the judgment, and newly found facts become evidence rows. A proposal that still waits for the human&#x27;s decision stays in the report, with one row in Open Questions of the synthesis. Body text states the current position only, without dated notes such as 「2026-11-26 核对：」; what was changed on which day goes into the Change Log.</p>
 <h3 id="document-standard-chapter-1--path-permission-scope">Chapter 1 — Path, permission, scope</h3>
 <p><strong>spec-write</strong> may create or edit committed spec markdown. <strong>spec-review</strong> reports only. Paths and filenames follow <strong>Path &amp; filename</strong> above. One fact has one home; other docs cite it (<strong>Citing instead of repeating</strong>). Before editing, list every doc that states the same fact and change those to citations.</p>
 <h3 id="document-standard-chapter-2--what-to-write-what-to-skip-how-to-say-it">Chapter 2 — What to write, what to skip, how to say it</h3>

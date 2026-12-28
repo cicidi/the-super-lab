@@ -145,7 +145,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 - **parent**（`docs/features/spec-driven-development/` 这一层，不含 `features/` 下的 sub-feature）：spec-review 要确认五篇都在：prd、design、decision-history、impl-plan、test-plan。how-to 可选。缺任何一篇，记为严重度 3 及以上的问题（MUST）。
 - **sub-feature**（`features/<sub>/`）：不要求五篇都有，可以只有 design。review 只检查已有的文档，不能因为缺了没计划写的类型而判失败。
-- **研究类 feature**：齐备要求见 [research-standard design](../features/research-standard/design/research-standard-design.md) 的 DSGN-I，不按上面的五篇检查。
+- **研究类 feature**：齐备要求见 `SPEC-STANDARD.md` 的 [Types, files and ids](../features/document-standard/design/SPEC-STANDARD.md#types-files-and-ids)，不按上面的五篇检查；理由见 [research-standard design](../features/research-standard/design/research-standard-design.md) 的 DSGN-I。
 
 ### 旧编号对照
 
@@ -446,3 +446,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.9.0 | 2026-12-28 | DSGN-D 的「脚本和 git 钩子」一行：哪个脚本写在哪一篇（ARD-EM） |
 | 0.9.1 | 2026-12-28 | 术语表：spec-pipeline 现在只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.9.3 | 2026-12-28 | DSGN-E：研究类 feature 的齐备要求链到 `SPEC-STANDARD.md`（IMPL-BP） |

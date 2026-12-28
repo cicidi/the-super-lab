@@ -1,4 +1,4 @@
-"""Research-type documents (research-standard design, ARD-CM; parent impl-plan IMPL-AC)."""
+"""Research-type documents (SPEC-STANDARD.md, Research topics; ARD-CM; parent impl-plan IMPL-AC)."""
 
 from pathlib import Path
 
@@ -254,4 +254,21 @@ def test_struck_evidence_names_its_replacement_and_is_not_cited(tmp_path):
     _edit(study, EVID, "~~ |", "~~ 已被 EV-B 取代 |\n| EV-B | Company filing, corrected | 原文 | https://example.com/filing-2 | 2026-11-27 | Revenue rose. |")
     _edit(study, LOG, "- 依据：EV-A\n- 反面证据：UNKNOWN", "- 依据：EV-B\n- 反面证据：UNKNOWN")
     _edit(study, LOG, "- 依据：EV-A\n- 反面证据：none found", "- 依据：EV-B\n- 反面证据：none found")
+    assert not check_research_feature(study), _msgs(check_research_feature(study))
+
+
+def test_struck_evidence_inside_a_range_is_a_basis_too(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, EVID, "| Revenue rose from the prior quarter. |", "| Revenue rose from the prior quarter. |\n"
+          "| EV-B | Company filing | 原文 | https://example.com/b | 2026-11-27 | ~~Margin rose.~~ 已被 EV-C 取代 |\n"
+          "| EV-C | Company filing | 原文 | https://example.com/c | 2026-11-27 | Margin fell. |")
+    _edit(study, LOG, "- 依据：EV-A\n- 反面证据：UNKNOWN", "- 依据：EV-A 到 EV-C\n- 反面证据：UNKNOWN")
+    msgs = _msgs(check_research_feature(study))
+    assert "KJ-B still cites struck evidence EV-B as basis" in msgs
+    assert "KJ-A still cites" not in msgs
+
+
+def test_a_monitoring_line_written_as_a_list_item_names_its_prediction(tmp_path):
+    study = _copy(tmp_path)
+    _edit(study, "monitoring-plan/demo-study-monitoring-plan.md", "**关联：** KJ-B", "- **关联：** KJ-B")
     assert not check_research_feature(study), _msgs(check_research_feature(study))

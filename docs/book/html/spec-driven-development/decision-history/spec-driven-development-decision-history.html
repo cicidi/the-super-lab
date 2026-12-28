@@ -859,7 +859,7 @@
 </tr>
 </tbody></table></div>
 <p>document-standard-design 里带 <span class="lvl lvl--must">MUST</span> 的句子因此变少，它们搬进了 <code>SPEC-STANDARD.md</code>，不是删掉。</p>
-<p><strong>还有两份的。</strong> 这次只管 document-standard 的规则。<code>SPEC-STANDARD.md</code> 里 Research topics 一节仍是 research-standard design 的摘要，由 <a href="../impl-plan/spec-driven-development-impl-plan.html#impl-bp--研究类的规则也只写一份">IMPL-BP</a> 接着做。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。<a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 和 <a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 也仍是手写的摘要。</p>
+<p><strong>还有两份的。</strong> 这次只管 document-standard 的规则。研究类题目的规则由 <a href="../impl-plan/spec-driven-development-impl-plan.html#impl-bp--研究类的规则也只写一份">IMPL-BP</a> 照同样的办法做：准确说法只写在 <code>SPEC-STANDARD.md</code> 的 Research topics 一节，<a href="../features/research-standard/design/research-standard-design.html"><code>research-standard-design.md</code></a> 留理由、例子和对应关系。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。<a href="../../../../../skills/spec-html-standard/SPEC-PRESENTATION.md"><code>SPEC-PRESENTATION.md</code></a> 和 <a href="../../../../../skills/spec-html-standard/SPEC-HTML-STANDARD.md"><code>SPEC-HTML-STANDARD.md</code></a> 也仍是手写的摘要。</p>
 <p><strong>代价。</strong> 规则的准确说法只有英文；读中文 design 的人要多点一次链接。</p>
 <p><strong>谁定的。</strong> 用户 2026-12-27 定的：标准只维护一份，skill 用的那一份是复制过去的。</p>
 <p>agent 定的，用户还没看过：</p>
@@ -1377,6 +1377,7 @@
 </ol>
 <p><strong>放弃的方案。</strong> 把没确认的判断全放在不提交的 <code>raw/</code> 里：换一台机器就丢了，而且已提交的判断里照样混着 AI 评的信心。把「来源级别」交给外部 skill：证据表记哪些信息属于格式，应当由标准规定。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-BM">ARD-BM</a> 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。用户 2026-12-05 确认，依据是 <a href="#ard-cr">ARD-CR</a>。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：六条细则的准确说法只写在 <code>SPEC-STANDARD.md</code> 的 Research topics 一节，见 <a href="#ard-el">ARD-EL</a>。规则没有变。</p>
 <a id="ard-cn"></a>
 <a id="ard-cn--每次生成页面都升版本号"></a><h4 id="ARD-CN"><a class="id-ref" href="#ARD-CN">ARD-CN</a> — 每次生成页面都升版本号</h4>
 <p><strong>原因。</strong> <a class="id-ref" href="#ARD-CK">ARD-CK</a> 只管 skill 的版本。网页只印 git 短 sha，读者看不出手上这份是不是最新生成的。用户 2026-11-26 要求页面也升版本。</p>
@@ -1392,7 +1393,7 @@
 <p>一条预测只写在一条 KJ 里；MON 写触发条件，VER 写验证结果，都链到那条 KJ。synthesis 有一小节写本研究的方法。</p>
 <p>做研究和挑战结论交给 academic-research-skills 这个 plugin（一次安装一组 skill 的插件）。spec-review 对研究类文档不判断结论对不对，其余检查照旧。具体规则写在 sub-feature <a href="../features/research-standard/design/research-standard-design.html">research-standard</a> 的 design 里。</p>
 <p><strong>不划掉的决定。</strong> <a class="id-ref" href="#ARD-AE">ARD-AE</a> 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。</p>
-<p><strong>后来的修改。</strong> “做研究和挑战结论交给 academic-research-skills”这一句已由 <a href="#ard-cv">ARD-CV</a> 改为只适用于个人课题。</p>
+<p><strong>后来的修改。</strong> “做研究和挑战结论交给 academic-research-skills”这一句已由 <a href="#ard-cv">ARD-CV</a> 改为只适用于个人课题。2026-12-28：规则的准确说法只写在 <code>SPEC-STANDARD.md</code> 的 Research topics 一节，<a href="../features/research-standard/design/research-standard-design.html"><code>research-standard-design.md</code></a> 留理由和例子，见 <a href="#ard-el">ARD-EL</a>。规则没有变。</p>
 <p><strong>放弃的方案。</strong> 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。</p>
 <a id="ard-cl"></a>
 <a id="ard-cl--划掉的内容保留压缩时先压它"></a><h4 id="ARD-CL"><a class="id-ref" href="#ARD-CL">ARD-CL</a> — 划掉的内容保留，压缩时先压它</h4>
@@ -2288,6 +2289,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.12.1</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#ARD-EM">ARD-EM</a>：skill 改用脚本已经合并</td>
+</tr>
+<tr>
+<td>4.12.2</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#ARD-EL">ARD-EL</a>：研究类的规则也只写一处；<a class="id-ref" href="#ARD-CM">ARD-CM</a>、<a class="id-ref" href="#ARD-CO">ARD-CO</a> 各加「后来的修改」（<a class="id-ref" href="../impl-plan/spec-driven-development-impl-plan.html#IMPL-BP">IMPL-BP</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

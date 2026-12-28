@@ -347,7 +347,7 @@ def test_registry_provenance_reports_a_must_section_without_an_item(tmp_path):
     standard = tmp_path / STANDARD_REL
     standard.parent.mkdir(parents=True)
     standard.write_text(
-        "## A (MUST)\n\n**One (MUST).** x\n\n## B (MUST, ARD-X)\n\ntext\n\n## Research topics (MUST)\n\n## C\n", encoding="utf-8"
+        "## A (MUST)\n\n**One (MUST).** x\n\n## B (MUST, ARD-X)\n\ntext\n\n## Sub-problem ownership (MUST)\n\n## C\n", encoding="utf-8"
     )
     (tmp_path / "skills/spec-organize/tests/must_registry.yaml").write_text(
         f"items:\n  - id: MUST-A\n    source: {STANDARD_REL}:3\n    method: llm\n    check: ''\n", encoding="utf-8"

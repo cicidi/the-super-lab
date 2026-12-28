@@ -264,7 +264,7 @@ skill 改用脚本时（IMPL-BU），agent 又定了下面几条，用户也还�
 
 document-standard-design 里带 MUST 的句子因此变少，它们搬进了 `SPEC-STANDARD.md`，不是删掉。
 
-**还有两份的。** 这次只管 document-standard 的规则。`SPEC-STANDARD.md` 里 Research topics 一节仍是 research-standard design 的摘要，由 [IMPL-BP](../impl-plan/spec-driven-development-impl-plan.md#impl-bp--研究类的规则也只写一份) 接着做。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。`SPEC-PRESENTATION.md` 和 `SPEC-HTML-STANDARD.md` 也仍是手写的摘要。
+**还有两份的。** 这次只管 document-standard 的规则。研究类题目的规则由 [IMPL-BP](../impl-plan/spec-driven-development-impl-plan.md#impl-bp--研究类的规则也只写一份) 照同样的办法做：准确说法只写在 `SPEC-STANDARD.md` 的 Research topics 一节，`research-standard-design.md` 留理由、例子和对应关系。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。`SPEC-PRESENTATION.md` 和 `SPEC-HTML-STANDARD.md` 也仍是手写的摘要。
 
 **代价。** 规则的准确说法只有英文；读中文 design 的人要多点一次链接。
 
@@ -1133,6 +1133,8 @@ spec-ticket 负责 tracker 配置、认领、交接和工单，地图和 brief �
 
 **不划掉的决定。** ARD-BM 不划掉：它对其他文档仍然有效，本条只给研究类题目的 judgment-log 目录加了例外。用户 2026-12-05 确认，依据是 [ARD-CR](#ard-cr)。
 
+**后来的修改。** 2026-12-28：六条细则的准确说法只写在 `SPEC-STANDARD.md` 的 Research topics 一节，见 [ARD-EL](#ard-el)。规则没有变。
+
 <a id="ard-cn"></a>
 
 ### ARD-CN — 每次生成页面都升版本号
@@ -1163,7 +1165,7 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 
 **不划掉的决定。** ARD-AE 不划掉（用户 2026-11-26 确认）。对研究类题目，它的「决定放 decision-history、调研放 raw/research」改为 judgment-log 和 evidence 文件。pipeline design 的 PIPE-K 链到本条。
 
-**后来的修改。** “做研究和挑战结论交给 academic-research-skills”这一句已由 [ARD-CV](#ard-cv) 改为只适用于个人课题。
+**后来的修改。** “做研究和挑战结论交给 academic-research-skills”这一句已由 [ARD-CV](#ard-cv) 改为只适用于个人课题。2026-12-28：规则的准确说法只写在 `SPEC-STANDARD.md` 的 Research topics 一节，`research-standard-design.md` 留理由和例子，见 [ARD-EL](#ard-el)。规则没有变。
 
 **放弃的方案。** 沿用软件名字：不专业。把 academic-research-skills 复制进本仓库：它禁止商用，而且更新频繁。
 
@@ -2015,3 +2017,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 4.11.0 | 2026-12-28 | 新增 ARD-EM：能由脚本做的事由脚本做（用户 2026-12-27；细则是 agent 定的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的） |
 | 4.12.0 | 2026-12-28 | ARD-EM：skill 已经改成调用脚本，评测不比以前差，还差合并；补上这一步里 agent 定的七条。按例外做（ARD-ED；这次改动是用户要求的） |
 | 4.12.1 | 2026-12-28 | ARD-EM：skill 改用脚本已经合并 |
+| 4.12.2 | 2026-12-28 | ARD-EL：研究类的规则也只写一处；ARD-CM、ARD-CO 各加「后来的修改」（IMPL-BP） |
