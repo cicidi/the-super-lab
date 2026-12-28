@@ -40,7 +40,7 @@ last_verified: 2026-12-26
 | 产出 | 一张问题表，每个问题有严重度和修改建议，写成 `raw/review/` 下的一份报告（文档通过时也写）；一次只问用户一个问题 |
 | 不能做的事 | 直接改文档；改写别人的结论；讨论严重度 1 或 2 的小问题 |
 
-**DSGN-B 审查时读什么。** 除三份标准文件外，还读 `CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md` 和 `SPEC-SCOPE.md`（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)）。脚本能查的规则先跑 `run_spec_checks.py`（PRD-A、PRD-B），用 plugin 目录 `tools/` 下的那一份，在被审查的仓库里运行；那个仓库自己没有 `tools/` 时也用这一份（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。
+**DSGN-B 审查时读什么。** 除三份标准文件外，还读 `CONTENT-PRIORITY.md`、`AUTHORITY-BY-CONCERN.md` 和 `SPEC-SCOPE.md`（[SDD 的 ARD-CI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ci)）。脚本能查的规则先跑 `run_spec_checks.py`（PRD-A、PRD-B），用 plugin 目录 `tools/` 下的那一份，在被审查的仓库里运行；那个仓库自己没有 `tools/` 时也用这一份（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。被审查的文档说到另一份文档的规则、数值或日程时，不管有没有链接，都打开那一份，逐个数值和条件对一遍；找不到那条规则也是问题。
 
 **DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。`skills/spec-review/tests/run_case_checks.py` 只查审查案例里脚本能查的那一半；要读懂内容的那一半由人启动 `run_semantic_cases.py`，它跑本 skill 再判报告（SDD 的 IMPL-Y）。PRD-B、PRD-D 和 PRD-F 里案例没有覆盖的部分靠人看。提交说明里有没有审查一行由 git 钩子查（PRD-C）。
 
@@ -224,7 +224,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Quick Scan：快速扫描"])
-  q1["1. 读目标文档"]
+  q1["1. 读目标文档；它说到别的文档的规则时，<br/>打开那一份，逐个数值对一遍（DSGN-B）"]
   mech[["运行机械检查：<br/>run_spec_checks.py（DSGN-B）<br/>对象是 docs/features/F/ 或被审查的文档树"]]
   q2["2. 质疑每一个说法：假设成立吗？<br/>边界情况有没有覆盖？有没有忽略业界的<br/>其他做法？spec 守不守自己的规则？<br/>本科生能读懂每一节吗？"]
   q3["3. 上网找相反的证据或更好的做法<br/>（每个主要说法至少搜一次）"]
@@ -253,7 +253,7 @@ flowchart TD
   a4["Reviewer A，4. 输出有结构的问题：<br/>章节、疑点、带 URL 的证据、<br/>严重度 1 到 5、建议的改法"]
   b1["Reviewer B，1. 独立读目标文档<br/>（不看 Reviewer A 的输出）"]
   b2["Reviewer B，2. 从正确、完整、清楚、<br/>一致四个方面评审"]
-  b3["Reviewer B，3. 核对每一条声称的约束：<br/>是真的，还是假设的？"]
+  b3["Reviewer B，3. 核对每一条声称的约束：<br/>是真的，还是假设的？来自别的文档的，<br/>打开那一份对一遍（DSGN-B）"]
   b4["Reviewer B，4. 输出有结构的问题：<br/>章节、疑点、证据（文档行号或代码引用）、<br/>严重度 1 到 5、建议的改法"]
   to2(["转到：Full Adversarial Review：<br/>Phase 2 和 Phase 3"])
   start --> launch
@@ -475,3 +475,4 @@ SHOULD 级的标准没有东西强制，可能一直不做。改一次行为要�
 | 0.7.0 | 2026-12-27 | DSGN-F：重复的改法是引用；spec 和 skill 各写一遍的不报；引用不在用到它的文档里要报；Flow 的精简一支跟着改（SDD 的 ARD-EF） |
 | 0.7.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.7.2 | 2026-12-27 | DSGN-D 里 SDD 的 ARD-DN、ARD-DO，DSGN-F 开头 document-standard 的 DSGN-E 和 SDD 的 ARD-DY，都带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.8.0 | 2026-12-27 | DSGN-B 和 Flow：说到别的文档的规则时，打开那一份对数值。同一份有矛盾的 spec 真审两次，只有打开了另一份文档的那次发现 |

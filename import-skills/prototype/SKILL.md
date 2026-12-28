@@ -38,7 +38,7 @@ Spec: `docs/features/skill-factory/features/prototype/design/prototype-design.md
 
 Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:
 
-- **"Does this logic / state model feel right?"** → read [LOGIC.md](LOGIC.md): one HTML page with buttons that anyone can open. When the validated logic will move into a project that is not written in JavaScript or TypeScript, read [LOGIC-TERMINAL.md](LOGIC-TERMINAL.md) instead: a terminal app in that project's own language, so the logic moves over without a rewrite. When the user names one of the two, make that one.
+- **"Does this logic / state model feel right?"** → first look which language the project is written in (its build file, the code around the question); open a method file only after that. Then read [LOGIC.md](LOGIC.md): one HTML page with buttons that anyone can open. When the validated logic will move into a project that is not written in JavaScript or TypeScript, read [LOGIC-TERMINAL.md](LOGIC-TERMINAL.md) instead: a terminal app in that project's own language, so the logic moves over without a rewrite. When the user names one of the two, make that one. Say at the top of the prototype which one you made and why.
 - **"What should this look like?"** → read [UI.md](UI.md): several different designs on one page address, with a bar to switch between them.
 
 The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
