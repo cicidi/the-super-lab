@@ -4,7 +4,8 @@
   python3 tools/score_run.py skills/spec-organize/tests/runs/<id>/gold/run1
 
 Score 1 counts the mechanical MUST checks that apply to a standalone feature
-spec (frontmatter, sections, change log, decision log, ids, size). Repo-level
+spec (frontmatter, sections, change log, decision log, ids, size), and whether
+all five documents are there: the checks look only at what is there. Repo-level
 checks (INDEX, registry provenance, publish nav) do not apply to a run.
 
 Score 2 uses the annotation subset that a run can satisfy, over the same
@@ -37,6 +38,8 @@ CHECKS = {
     "size": check_size,
 }
 
+TYPES = ("prd", "design", "decision-history", "impl-plan", "test-plan")
+
 APPLICABLE_GOOD = {
     "GOOD-A": "letter_ids",
     "GOOD-B": "prd_anchor",
@@ -57,7 +60,8 @@ def score_run(run: Path) -> tuple[int, int, float, dict[str, int], dict[str, boo
     for doc in docs:
         for name, fn in CHECKS.items():
             findings[name] += len(fn(doc))
-    passed = sum(1 for n in CHECKS if findings[n] == 0)
+    findings["documents"] = len(set(TYPES) - {p.parent.name for p in docs})  # the types that are missing
+    passed = sum(1 for count in findings.values() if count == 0)
     total = len(APPLICABLE_GOOD) + len(APPLICABLE_BAD)
     plus = minus = 0
     hits: dict[str, bool] = {}
@@ -67,7 +71,7 @@ def score_run(run: Path) -> tuple[int, int, float, dict[str, int], dict[str, boo
     for ident, check in APPLICABLE_BAD.items():
         hits[ident] = PREDICATES[check](run)
         minus += 0 if hits[ident] else 1
-    return passed, len(CHECKS), (plus - minus) * 10 / total, findings, hits
+    return passed, len(findings), (plus - minus) * 10 / total, findings, hits
 
 
 def main() -> None:
