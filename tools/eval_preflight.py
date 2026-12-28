@@ -31,7 +31,7 @@ def main() -> None:
         for m in missing:
             print(f"missing: {m}", file=sys.stderr)
         sys.exit(1)
-    print("ok: gold spec is spec-driven-development")
+    print("ok: the files of the gold eval are in place")
 
 
 if __name__ == "__main__":

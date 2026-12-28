@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Standard · design · Spec Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="../../../../index.html"><span class="brand-mark">SDD</span><span class="brand-name">Spec Atlas</span></a></div>
+    <button class="strike-btn" type="button" onclick="var r=document.documentElement;var off=r.dataset.strike!=='off';r.dataset.strike=off?'off':'on';this.textContent=off?'显示删除线':'隐藏删除线'">隐藏删除线</button>
+  </div>
+</header>
+<div class="site">
+  <aside class="sidebar">
+  <nav aria-label="Directory">
+    <div class="tree-overview"><a class="tree-link" href="../../../../index.html"><span class="tree-link__num">00</span>All features</a></div>
+    <ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../prd/spec-driven-development-prd.html"><span class="tree-ord">1</span>Spec-Driven Development — PRD</a></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../../decision-history/spec-driven-development-decision-history.html"><span class="tree-ord">2</span>Spec-Driven Development — Decision History</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../decision-history/reference-following-experiment.html">只写编号和地址，AI 会去读吗：用引用代替重复的实验</a></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../../design/spec-driven-development-design.html"><span class="tree-ord">3</span>Spec-Driven Development — 整体设计</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../../design/spec-driven-development-design-skill-contracts.html">Spec-Driven Development — Skill 契约</a></li><li class="tree-leaf"><a class="tree-link" href="../../../spec-driven-development-reader.html">spec-driven-development — Reader</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../../impl-plan/spec-driven-development-impl-plan.html"><span class="tree-ord">4</span>Spec-Driven Development — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../../test-plan/spec-driven-development-test-plan.html"><span class="tree-ord">5</span>Spec-Driven Development — 测试计划</a></li><li class="tree-branch"><details><summary><span class="tree-link"><span class="tree-ord">10</span>sub-feature</span></summary><ul class="tree"><li class="tree-branch"><details><summary><a class="tree-link" href="document-standard-design.html">document-standard</a></summary><ul class="tree"><li class="tree-branch"><details><summary><a class="tree-link" href="../prd/document-standard-prd-spec-reader-html.html"><span class="tree-ord">1</span>Document Standard — 给人读的 HTML 页面（PRD）</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../prd/document-standard-prd.html">Document Standard（PRD 入口）</a></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="SPEC-STANDARD.html" aria-current="page"><span class="tree-ord">3</span>Spec Standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="document-standard-design-spec-reader-html.html">Document Standard — 给人读的 HTML 页面（Design）</a></li><li class="tree-leaf"><a class="tree-link" href="document-standard-design.html">Document Standard — 文档标准</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../research-standard/design/research-standard-design.html">research-standard</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../research-standard/prd/research-standard-prd.html"><span class="tree-ord">1</span>Research Standard — 研究类题目的文档需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../research-standard/design/research-standard-design.html"><span class="tree-ord">3</span>Research Standard — 研究类题目的文档标准</a></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../spec-checks/design/spec-checks-design.html">spec-checks</a></summary><ul class="tree"><li class="tree-branch"><details><summary><a class="tree-link" href="../../spec-checks/prd/spec-checks-prd-tooling.html"><span class="tree-ord">1</span>Spec Checks — PRD 分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/prd/spec-checks-prd.html">Spec Checks — PRD</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/decision-history/spec-checks-decision-history.html"><span class="tree-ord">2</span>Spec Checks — 决策记录</a></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../spec-checks/design/spec-checks-design-evaluation.html"><span class="tree-ord">3</span>Spec Checks — 设计分篇：评测</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-gates.html">Spec Checks — 设计分篇：闸门和 CI</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-rules.html">Spec Checks — 设计分篇：spec 检查和 MUST 清单</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design-scope-and-risks.html">Spec Checks — 设计分篇：范围、共同做法和风险</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/design/spec-checks-design.html">Spec Checks — Design</a></li></ul></details></li><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/impl-plan/spec-checks-impl-plan.html"><span class="tree-ord">4</span>Spec Checks — 实现计划</a></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../spec-checks/test-plan/spec-checks-test-plan-tooling.html"><span class="tree-ord">5</span>Spec Checks — 测试计划分篇：检查、评测和闸门</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-checks/test-plan/spec-checks-test-plan.html">Spec Checks — Test Plan</a></li></ul></details></li></ul></details></li><li class="tree-branch"><details><summary><a class="tree-link" href="../../spec-cleanup/design/spec-cleanup-design.html">spec-cleanup</a></summary><ul class="tree"><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/prd/spec-cleanup-prd.html"><span class="tree-ord">1</span>Spec Cleanup — 清理旧的调研和原始材料的需求</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/decision-history/spec-cleanup-decision-history.html"><span class="tree-ord">2</span>Spec Cleanup — 决策记录</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/design/spec-cleanup-design.html"><span class="tree-ord">3</span>Spec Cleanup — 清理旧的调研和原始材料的设计</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/impl-plan/spec-cleanup-impl-plan.html"><span class="tree-ord">4</span>Spec Cleanup — 实现计划</a></li><li class="tree-leaf"><a class="tree-link" href="../../spec-cleanup/test-plan/spec-cleanup-test-plan.html"><span class="tree-ord">5</span>Spec Cleanup — 测试计划</a></li></ul></details></li></ul></details></li></ul>
+  </nav>
+</aside>
+  <main class="content">
+    <nav class="breadcrumbs"><a href="../../../../index.html">Docs</a> / <span>spec-driven-development</span> / <span>features</span> / <span>document-standard</span> / <span>design</span> / <span>Spec Standard</span></nav>
+    <article class="doc" data-doc="spec-driven-development/features/document-standard/design/SPEC-STANDARD">
+      <header class="doc-head">
+        <p class="eyebrow">spec-driven-development</p>
+        <h1>Spec Standard</h1>
+        <p class="source">Canonical: docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md</p>
+      </header>
+      
+      <div class="doc-body">
+        <h2 id="spec-standard">Spec Standard</h2>
+<p><strong>Authoritative spec:</strong> this text itself. It is written in <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md</code>; the file in <code>skills/spec-organize/</code> is a copy that <a href="../../../../../../../tools/build_spec_skills.py"><code>tools/build_spec_skills.py</code></a> makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of <a href="document-standard-design.html"><code>document-standard-design.md</code></a>. The reasons and the rejected options are in <a href="document-standard-design.html"><code>document-standard-design.md</code></a> beside it (<strong><a class="id-ref" href="document-standard-design.html#DSGN-A">DSGN-A</a>–O</strong>).</p>
+<p>Some parts repeat a rule whose home is another design, so change that design first: <strong>Research topics</strong> (research-standard design); <strong>Sub-problem ownership</strong>, the five items of <code>Resources Needed</code> and what stops Downstream (pipeline design); the edit size under <strong>Edits to existing prose</strong>, when to add a decision, and what a plan that implements SDD includes (parent design <a class="id-ref" href="document-standard-design.html#DSGN-A">DSGN-A</a>, <a class="id-ref" href="document-standard-design.html#DSGN-B">DSGN-B</a>, <a class="id-ref" href="document-standard-design.html#DSGN-C">DSGN-C</a>).</p>
+<p>Rules are <strong><span class="lvl lvl--must">MUST</span></strong> (a violation is a failure) or <strong><span class="lvl lvl--nice">NICE</span></strong> (a reminder, never a failure). The split is <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BN">ARD-BN</a>. <span class="lvl lvl--must">MUST</span> in a heading covers the whole section, except what is marked <span class="lvl lvl--nice">NICE</span>. A line of text that carries the mark <span class="lvl lvl--must">MUST</span> in brackets is one item of <code>must_registry.yaml</code>; only <span class="lvl lvl--must">MUST</span> rules go into it. A new rule needs that mark on its line, or the registry misses it.</p>
+<p>In this file, an <code>ARD-</code>, <code>PRD-</code> or <code>TST-</code> id without a feature name belongs to the feature spec-driven-development, and a <code>DSGN-</code> id to document-standard. An old document that breaks a rule is reported and brought into line when it is next worked on; there is no migration of all old documents at once (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CK">ARD-CK</a>).</p>
+<h3 id="committed-types">Committed types</h3>
+<p><code>prd</code> | <code>design</code> | <code>impl-plan</code> | <code>test-plan</code> | <code>decision-history</code> | <code>how-to</code> — under <code>docs/features/&lt;f&gt;/</code>. Local only: <code>raw/**</code>, <code>.scratch/</code>, <code>docs/state/</code> (drafts before a feature is named). Wayfinder maps, tickets and handoff live in the private tracker, not in the repo (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>).</p>
+<p>What each type holds: <code>prd</code> what to build and why; <code>design</code> how it works; <code>impl-plan</code> the tasks and their order; <code>test-plan</code> how the result is verified; <code>decision-history</code> every decision; <code>how-to</code> how to use and operate the result.</p>
+<p><code>report</code> — one incident (a production problem, a bug that needed an investigation): its cause, course and result, in one file. It stays local unless the user asks for that one to be committed (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>, document-standard <a class="id-ref" href="document-standard-design.html#DSGN-O">DSGN-O</a>).</p>
+<p>A report is complete in one file; the feature needs no PRD and no design. Quote only the log lines that are used; the full log stays in <code>raw/evidence/</code>. On call, each problem is a sub-feature under the feature <code>on-call</code>, with a report of its own; the owner of the repository decides whether that folder is committed at all.</p>
+<p>Research topics use five other types: <code>proposal</code> | <code>synthesis</code> | <code>judgment-log</code> | <code>monitoring-plan</code> | <code>verification</code> — see <strong>Research topics</strong> below (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>).</p>
+<h3 id="path--filename-must">Path &amp; filename (<span class="lvl lvl--must">MUST</span>)</h3>
+<ul>
+<li>Root: <code>docs/features/&lt;f&gt;/</code> (sub: <code>docs/features/&lt;parent&gt;/features/&lt;sub&gt;/</code>, frontmatter <code>feature</code> = <strong>sub</strong> slug). <code>&lt;f&gt;</code> is the feature name in lower case with hyphens, the same as in the filename. So the entry design of a sub-feature is <code>docs/features/&lt;parent&gt;/features/&lt;sub&gt;/design/&lt;sub&gt;-design.md</code>, a part of it is <code>&lt;sub&gt;-design-&lt;noun&gt;.md</code> beside it, and a note is <code>raw/research/&lt;topic&gt;.md</code> under the same root.</li>
+<li><strong>File names (<span class="lvl lvl--must">MUST</span>).</strong> A committed document is in the folder of its type, and its name starts with <code>&lt;f&gt;-&lt;type&gt;</code>. The two exceptions are a file under <code>raw/</code> and a supporting file (below). Entry: <code>&lt;f&gt;-&lt;type&gt;.md</code> in <code>&lt;type&gt;/</code> directory. Parts: <code>&lt;f&gt;-prd-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-design-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-test-plan-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-how-to-&lt;noun&gt;.md</code> (aspect noun); <code>&lt;f&gt;-impl-plan-&lt;NN&gt;-&lt;phase&gt;.md</code>, <code>&lt;f&gt;-decision-history-&lt;NN&gt;-&lt;period&gt;.md</code> (zero-padded sequence, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-G">ARD-G</a>).</li>
+<li><code>report</code>: <code>docs/features/&lt;f&gt;/report/&lt;f&gt;-report-&lt;YYYY-MM-DD&gt;-&lt;name&gt;.md</code>. No entry file and no parts; a feature may hold only reports. <code>docs/features/**/report/</code> is git-ignored; commit one with <code>git add -f</code>. The site and INDEX leave out the local ones; <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py&quot; --report &lt;file&gt;</code> makes a page beside one. That page is <code>&lt;file&gt;.page.html</code>, and it works for a report in another repository too.</li>
+<li><strong>Entry file (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BQ">ARD-BQ</a>).</strong> All six types may split into parts. When a type has parts, the entry file <code>&lt;f&gt;-&lt;type&gt;.md</code> must exist and link to each part.</li>
+<li>Local drafts under <code>docs/features/&lt;f&gt;/raw/</code> need no frontmatter and no Change Log and are not in INDEX. Their names: <code>research/&lt;topic&gt;.md</code>, <code>review/&lt;YYYY-MM-DD&gt;-&lt;reviewer&gt;-&lt;subject&gt;.md</code>, <code>design/&lt;YYYY-MM-DD&gt;-&lt;subject&gt;.md</code>, <code>evidence/&lt;YYYY-MM-DD&gt;-&lt;name&gt;.md</code>, <code>discussion/&lt;topic&gt;.md</code> (optional), <code>state/state-&lt;YYYY-MM-DD&gt;.md</code> (at most 400 lines; SDD progress is in the tracker, not here) (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-B">DSGN-B</a>).</li>
+<li>What each folder of <code>raw/</code> is for: <code>research/</code> raw research output, <code>review/</code> notes of an AI review, <code>design/</code> drafts that are not in the design yet, <code>evidence/</code> evidence and tool output, <code>discussion/</code> discussion notes, <code>state/</code> a snapshot to recover the context after a long conversation was compacted. When a conclusion from a draft goes into a committed document, write the conclusion there and link the draft; the sentence in the committed document has authority, not the draft.</li>
+<li><strong>Ignored paths (<span class="lvl lvl--must">MUST</span>).</strong> <code>.gitignore</code>, or something equal to it, excludes <code>docs/features/**/raw/</code> (at every level, sub-features included), <code>docs/features/**/report/</code>, <code>docs/state/</code> and <code>.scratch/</code>. None of these files is in INDEX, except a <code>report</code> that was committed. A draft in <code>docs/state/</code> or <code>.scratch/</code> needs no frontmatter and no Change Log either; a local <code>report</code> has its frontmatter.</li>
+<li><strong>Never committed (<span class="lvl lvl--must">MUST</span>).</strong> Committing a file from an ignored path is a failure, except a <code>report</code> that the user asked to commit.</li>
+<li><strong>Translation copies (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AU">ARD-AU</a>).</strong> A translation copy <code>&lt;name&gt;.&lt;lang&gt;.md</code> is local only, never committed. Its first lines say that <code>&lt;name&gt;.md</code> has authority. Its headings may be translated.</li>
+<li>In an old project, move <code>state/</code>, <code>research/</code> and <code>discussion/</code> from the feature root into <code>raw/</code>. Local tickets live outside the repository, in <code>~/.ww/tracker/&lt;feature&gt;/</code>.</li>
+<li>No committed <code>reference/</code> type. A supporting file is an .md in any <code>&lt;type&gt;/</code> folder of the feature, without a committed <code>type:</code> frontmatter, linked from a committed document of that feature (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-B">DSGN-B</a>). When its content comes from one source, it is named after it (<code>&lt;source&gt;.md</code>). It has the line cap of the type whose folder it is in. Material from outside goes into a supporting file or into <code>raw/</code>. Figure SVG: <code>&lt;doc-stem&gt;-fig-&lt;slug&gt;.svg</code> next to the citing <code>.md</code> (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>).</li>
+</ul>
+<h3 id="frontmatter-must">Frontmatter (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Fields (<span class="lvl lvl--must">MUST</span>).</strong> Every committed document starts with frontmatter: <code>feature</code>, <code>type</code> (one of the types above), <code>state</code> (<code>draft</code>|<code>final</code>), <code>final_date</code> (<code>YYYY-MM-DD</code>) when <code>final</code>.</p>
+<p>Use <strong><code>health</code></strong>, not <code>status</code>. Optional: <code>spec_id</code>, <code>version</code>, <code>health</code> (<code>active</code>, <code>stale</code> or <code>deprecated</code>), <code>owner</code>, <code>last_verified</code>, and <code>audience</code> (<code>internal</code> or <code>external</code>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AL">ARD-AL</a>). These six are all the optional fields (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-E">DSGN-E</a>).</p>
+<p><a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a>, <code>docs/book/**</code>, <code>CONTEXT.md</code> (the glossary of the domain) and <a href="../../../../../../../README.md"><code>README.md</code></a> are not feature documents: they have no frontmatter and no Change Log, and only their links are checked. A supporting file (<strong>Path &amp; filename</strong>) has no such frontmatter either and needs no Change Log.</p>
+<h3 id="required-sections-must">Required sections (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Headings (<span class="lvl lvl--must">MUST</span>).</strong> Every document has the headings of its type in the table below, except those marked optional: exact English heading text, unnumbered, <code>##</code> level. Never translate or rename a heading (<code>## 1. 概述</code> is a violation); sections may be added.</p>
+<p>An optional section with nothing of its own to say is left out, heading included, in a document of any age (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>); <code>Testing Decisions</code> stays when there is code to test and no test-plan. A required one that does not apply keeps its heading and one sentence that says why, or a link, except <code>Open Questions</code>: it keeps its table header even with no row, because <code>ww lead</code> reads it.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Type</th>
+<th>Required headings</th>
+</tr></thead><tbody>
+<tr>
+<td><code>prd</code></td>
+<td>Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed. Optional: User Stories</td>
+</tr>
+<tr>
+<td><code>design</code></td>
+<td>Problem Statement, Solution, Design, Out of Scope, Open Questions. Optional: User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility</td>
+</tr>
+<tr>
+<td><code>impl-plan</code></td>
+<td>Global Constraints, Acceptance Criteria, plus one <code>## IMPL-*</code> section per task</td>
+</tr>
+<tr>
+<td><code>test-plan</code></td>
+<td>Test Cases, Test Execution Order, Expected Pass Threshold</td>
+</tr>
+<tr>
+<td><code>decision-history</code></td>
+<td>Decision Log, Evidence Appendix</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix (a Change Log is optional)</td>
+</tr>
+</tbody></table></div>
+<p><code>how-to</code>: Overview, Prerequisites, Steps, Verification (not mechanically checked).</p>
+<p><code>Resources Needed</code> of a <code>prd</code> states five items before Downstream starts: limits, preferences, time, resources and tools. An item that does not apply says <code>not apply</code>; none is left blank (pipeline PIPE-E-B).</p>
+<p>A split design carries its sections in the entry file only; each part links back to the entry at its start and holds only its own piece (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AV">ARD-AV</a>).</p>
+<p><code>Alternatives Considered</code> lists rejected options and why. <code>Drawbacks</code> and <code>Risks and Mitigations</code> are separate: the first is what is bad about the chosen design, the second is what can go wrong in use. <code>Open Questions</code> carries the feature&#x27;s questions, each with an owner; an answered one stays, marked (<strong>Finished items stay</strong>). <code>Reversibility</code> covers undo/return/rollback. <code>Acceptance Criteria</code> is the done bar (KEP&#x27;s Graduation Criteria, generalized).</p>
+<p>In a <code>report</code>: Summary gives the problem, how long it lasted, the effect, the conclusion and how sure it is. Timeline has a sequence diagram in a Mermaid block, which the local page and an artifact made from it must be able to draw: a solid line was found, a dashed line is inferred, and the number on an arrow is that of the evidence row. Hypotheses is a table with ids <code>HYP-A</code> and, per row, confirmed, ruled out or not verified. Evidence rows have ids <code>EV-A</code>, written as in <strong>Research topics</strong>. Unknowns lists what could not be established and which sources were already checked (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-O">DSGN-O</a>).</p>
+<h3 id="impl-plan-tasks-must">impl-plan tasks (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Dependencies and order (<span class="lvl lvl--must">MUST</span>).</strong> Each <code>IMPL-*</code> has a <code>**Depends on:**</code> line and a <code>**Blocks:**</code> line, writing <code>none</code> when there is none, and a done line (<code>Verify:</code>; the Chinese forms: <strong>Keywords</strong> below). The two sides agree: if A blocks B, B depends on A. <code>Execution order</code> puts blocked work later (change the DB before the API that uses it).</p>
+<p>High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AT">ARD-AT</a>).</p>
+<p><strong>Status of a task (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>).</strong> The first line under the heading of a new or touched <code>IMPL-*</code> is its status: <code>Status: todo</code> / <code>in progress</code> / <code>done &lt;date&gt; (&lt;commit or PR&gt;)</code>. Partly done is <code>in progress: &lt;what is left&gt;</code>; a task given up is <code>dropped &lt;date&gt; (&lt;ARD&gt;)</code>. Replace an old <code>现状：</code> sentence that says the same.</p>
+<h3 id="test-plan-results-must">test-plan results (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Result of a case (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>).</strong> A new or touched <code>TST-*</code> case has a result. In a table it is the last column, headed exactly <code>Result</code> or <code>结果</code> (an expected outcome gets another heading); a case that is a section of its own has a line <code>Result:</code>. The value is <code>not run</code>, <code>pass &lt;date&gt;</code>, <code>fail &lt;date&gt;: &lt;reason&gt;</code>, or <code>n/a: &lt;reason&gt;</code>. Write pass or fail only after the case was run, and pass only when every test of the case passed; judge by the pass condition of the case itself.</p>
+<p>When the case or the behavior it covers changes, set it back to <code>not run</code>. When a case fails later, write <code>fail</code> and set its task back to <code>in progress</code>. Scores of an evaluation are not written here. The walter-worker dashboard counts these marks. <code>MON-*</code> and <code>VER-*</code> have none.</p>
+<p>Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>). Every new behavior has at least one case. A change that only refactors or optimizes and leaves the behavior as it is needs no spec edit. A rename or a change of a name the design states updates the design in the same PR (<strong>Chapter 2</strong>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>).</p>
+<h3 id="finished-items-stay-must-ard-eh">Finished items stay (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>)</h3>
+<p><strong>What stays (<span class="lvl lvl--must">MUST</span>).</strong> An item that is done, decided or given up stays where it is, and the mark after it says that it is finished, so a reader can skip it. It is never deleted or moved away because it is finished. An item is one thing that had to be done or decided; there are four kinds, and each uses the mark it already has:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Item</th>
+<th>Mark when finished</th>
+<th>Where</th>
+</tr></thead><tbody>
+<tr>
+<td><code>IMPL-*</code> task</td>
+<td><code>Status: done &lt;date&gt; (&lt;commit or PR&gt;)</code>; given up: <code>dropped &lt;date&gt; (&lt;ARD&gt;)</code></td>
+<td>first line under its heading (<strong>impl-plan tasks</strong>)</td>
+</tr>
+<tr>
+<td><code>TST-*</code> case</td>
+<td><code>pass &lt;date&gt;</code>; does not apply: <code>n/a: &lt;reason&gt;</code></td>
+<td>its result (<strong>test-plan results</strong>)</td>
+</tr>
+<tr>
+<td><code>QUES-*</code> question</td>
+<td>the answer starts with <code>decided</code> (<code>已定</code>), then, if wanted, who decided and the date in brackets, then the answer: <code>decided (user 2026-12-25): no tiers</code></td>
+<td>the <code>Answer so far</code> cell</td>
+</tr>
+<tr>
+<td><code>ARD-*</code> decision</td>
+<td>superseded: struck and linked to the new one; changed in part: a <code>**后来的修改。**</code> line</td>
+<td><strong>Decision history</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>An existing answer that starts with <code>resolved</code> (<code>已解决</code>) counts as decided and is left as it is.</li>
+<li>A step, a note or a run record inside a task or a case is not an item and gets no mark of its own.</li>
+<li>A document over its cap is split (<strong>Size</strong>); it is never shortened by cutting finished items.</li>
+</ul>
+<h3 id="ids-must">IDs (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>What has an id (<span class="lvl lvl--must">MUST</span>).</strong> Each of these has a prefix-letter id: a requirement (<code>PRD-</code>), a design clause (<code>DSGN-</code>, in the pipeline design <code>PIPE-</code>), a decision (<code>ARD-</code>), a task (<code>IMPL-</code>), a test case (<code>TST-</code>), an open or postponed question (<code>QUES-</code>), and in a report a hypothesis (<code>HYP-</code>) and an evidence row (<code>EV-</code>). No bare numeric permanent IDs: <code>IMPL-1</code>, <code>TST-3</code>, <code>PRD-2</code>, <code>FR-3</code>, <code>D1</code> and <code>0001</code> are violations; use letters (<code>IMPL-A</code>, <code>TST-C</code>, <code>QUES-A</code>). <code>ids</code> reports only a known prefix with a number, such as <code>PRD-2</code>, not <code>FR-3</code>, <code>D1</code> or <code>0001</code>.</p>
+<p>Open questions use <code>QUES-A</code>, not <code>OQ-1</code> or <code>QUES-1</code>. A cited passage that has no id of its own gets <code>REF-</code> plus three capital letters picked at random (<code>REF-KQT</code>; see <strong>Citing instead of repeating</strong>). The letters run <code>A</code> to <code>Z</code>, then <code>AA</code> to <code>AZ</code>, then <code>BA</code> and so on; a new id may be put between two existing ones (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-F">DSGN-F</a>). A sub-clause may add one more letter (<code>DSGN-N-A</code>, <code>PIPE-E-A</code>), never a digit (<code>PIPE-E1</code> is a violation; <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BR">ARD-BR</a>). The architecture chapters of an overall design need no id; only the clauses that can be cited do (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AC">ARD-AC</a>).</p>
+<p><strong>An id never changes (<span class="lvl lvl--must">MUST</span>).</strong> Once an id is written anywhere, it is immutable and never reused: no other letter, no other prefix, no corrected spelling, no renumbering, no merging of one item into another. The id of a dropped item is not given to another one. When a decision changes, the new one gets a new id, and the old one is treated as in <strong>Decision history</strong>; a requirement, clause, task or case that is rewritten in place keeps its id (<strong>Edits to existing prose</strong>).</p>
+<p><strong>Old-to-new table (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AP">ARD-AP</a>).</strong> Ids move only when it cannot be avoided, for example to repair ids that break this rule, and an ARD records it. When ids move, keep an old-to-new table, and keep the old anchor above a renamed heading.</p>
+<p><strong>Scope of an id (<span class="lvl lvl--must">MUST</span>).</strong> IDs are unique within one feature and one doc type; cite another feature&#x27;s id as <code>&lt;feature&gt;/&lt;id&gt;</code> or name the feature in the sentence. An id without a feature name means the feature of the document it stands in. A <code>REF-</code> id is the exception: it is unique in all of <code>docs/features/</code> and is cited without a feature name.</p>
+<p>Every <code>PRD-*</code> id must be anchored in at least one design clause (<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-O">TST-O</a>).</p>
+<h3 id="keywords-must-ard-ea">Keywords (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>)</h3>
+<p><strong>Either language (<span class="lvl lvl--must">MUST</span>).</strong> A keyword that a script or a skill reads (a label at the start of a line, a table header, one of its fixed values) may be English or Chinese, in old and new documents alike. New text uses English by default, and that is a preference: the language of a keyword is never a finding, except for the header <code>Blocking</code> (English only) and the Chinese-only labels, both explained below the table. The pairs:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Where</th>
+<th>English</th>
+<th>Chinese</th>
+</tr></thead><tbody>
+<tr>
+<td>Labels of tasks and cases</td>
+<td><code>Status</code>, <code>Depends on</code>, <code>Blocks</code>, <code>Verify</code>, <code>Result</code></td>
+<td>状态、依赖、挡住、完成标准、结果</td>
+</tr>
+<tr>
+<td>Status of a task</td>
+<td><code>todo</code>, <code>in progress</code>, <code>done</code>, <code>dropped</code></td>
+<td>未开始、进行中、已完成、不做</td>
+</tr>
+<tr>
+<td>Result of a case</td>
+<td><code>not run</code>, <code>pass</code>, <code>fail</code>, <code>n/a</code></td>
+<td>未跑、通过、失败、不适用</td>
+</tr>
+<tr>
+<td>Dependencies of a decision</td>
+<td><code>Depends on</code>, <code>Dependency review</code>, <code>keep</code>, <code>change</code>, <code>drop</code></td>
+<td>依赖、依赖复核、保留、改、作废</td>
+</tr>
+<tr>
+<td>Challenge of a decision</td>
+<td><code>Challenged</code>, <code>keep</code></td>
+<td>复议、保留</td>
+</tr>
+<tr>
+<td>Other values</td>
+<td><code>none</code>, <code>yes</code>, <code>no</code></td>
+<td>无、是、否</td>
+</tr>
+<tr>
+<td>Header of the open-questions table</td>
+<td><code>Question</code></td>
+<td>问题</td>
+</tr>
+</tbody></table></div>
+<p>The colon stands inside the bold marks (<code>**依赖：**</code>, <code>**Depends on:**</code>), and <code>Verify</code> takes a half-width colon. A done line may also read <code>Done when:</code>. <code>**Challenged.**</code> (<code>**复议。**</code>) ends with a full stop.</p>
+<p>Two things have one form only. The header <code>Blocking</code> of the open-questions table is English everywhere, because <code>ww lead</code> (the walter-worker command that reads that table before work starts) reads no other word. The labels of <strong>Research topics</strong>, the <code>子问题归属</code> table and the handoff template are Chinese, because the scripts and skills that read them are.</p>
+<h3 id="edits-to-existing-prose-must">Edits to existing prose (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Current rule only (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BM">ARD-BM</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AS">ARD-AS</a>).</strong> Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears <strong>only</strong> in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature&#x27;s judgment-log and the evidence files in its folder (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>). Older body wording lives in git history. A typo is fixed in place.</p>
+<p>Text between a line <code>&lt;!-- PROTECTED --&gt;</code> and a line <code>&lt;!-- END PROTECTED --&gt;</code> is never changed, by any tool in any mode.</p>
+<p>Edit size (a <span class="lvl lvl--must">MUST</span>, but Unverified — <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-I">PRD-I</a>: spec-write enforces it, it is not in must_registry) for AI edits under <code>docs/</code>: at most 10 lines <strong>and</strong> at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets <strong>Size</strong> (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CE">ARD-CE</a>); a larger change is split into several edits; when you judge that it is better made in one go, for example because splitting would make it harder to follow, ask for an exception: say what changes, about how many lines, and why not split; make the change only after the human agrees, and say in that document&#x27;s Change Log row that it was an exception (parent design <a class="id-ref" href="document-standard-design.html#DSGN-A">DSGN-A</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>). Content edits go through spec-write; spec-organize Lint may fix format-class <span class="lvl lvl--must">MUST</span> violations directly, under the same cap (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BV">ARD-BV</a>). Lint only reports a dead link; spec-write repairs it (<a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-V">PRD-V</a>).</p>
+<h3 id="concise-must-ard-dy-ard-eb-ard-ee">Concise (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DY">ARD-DY</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>)</h3>
+<p><strong>Say it once, and only what matters (<span class="lvl lvl--must">MUST</span>).</strong> These points hold for text of any age: old text has no exemption (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>).</p>
+<ul>
+<li>State a fact once, in the document that has authority over it, and cite it from the others (<strong>Citing instead of repeating</strong>, below). A design states a skill&#x27;s behavior and limits; commands, prompt text and operating detail stay in <code>SKILL.md</code>. A repeat that another rule asks for is fine; the list is under <strong>Citing instead of repeating</strong>.</li>
+<li>Leave out a sentence that would not change what a maintainer does.</li>
+<li>A flowchart is not redundant: a skill&#x27;s <code>## Flow</code> shows every step and every branch, and is never left out or cut down to save words (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EE">ARD-EE</a>).</li>
+<li>Ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.</li>
+<li>Never leave out, to save words: L1 content (<strong>Levels of content</strong>), a reason or a rejected option, a source or <code>UNKNOWN</code>, the explanation of a term, a <code>not apply</code> that another rule asks for, or a finished item and its mark (<strong>Finished items stay</strong>).</li>
+</ul>
+<h3 id="citing-instead-of-repeating-must">Citing instead of repeating (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Write once, cite elsewhere (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>).</strong> A statement is written once, at its home. Everywhere else it is cited. The points below say how.</p>
+<ul>
+<li><strong>An item with an id</strong> (a requirement, a design clause, a decision, a task, a test case, an open question): write its id and a relative link beside it, for example <code>[ARD-EB](../decision-history/&lt;f&gt;-decision-history.md#ard-eb)</code>. Link to the anchor when the home has one, otherwise to the file. The link is required where the id stands in place of the rule (&quot;see X&quot;, &quot;as X says&quot;). An id in brackets after a rule that is written out in full, an id in a <code>Depends on</code>, <code>Blocks</code> or <code>Verify</code> line, and an id in a Change Log row may stay bare; the site adds the link. To cite a whole file, for example a piece of evidence, link to the file; it needs no id.</li>
+<li><strong>A passage without an id:</strong> give it a <code>REF-</code> id. Above the passage write the anchor on a line of its own, with an empty line above and below it: <code>&lt;a id=&quot;ref-kqt&quot;&gt;&lt;/a&gt;</code>. Cite it as <code>[REF-KQT](&lt;relative path&gt;#ref-kqt)</code>. The home shows no id. The passage runs to the next empty line. A table row, a list item or a flowchart node cannot carry the anchor: cite the numbered item around it, or first move the sentence into a paragraph of its own. Pick the three letters at random and check that <code>grep -rn &#x27;id=&quot;ref-kqt&quot;&#x27; docs/features</code> finds nothing. Rewording the home without changing its meaning keeps the id.</li>
+<li><strong>One short sentence may stay</strong> beside the citation and say what the rule is about, for the human reader. Per citation it may carry one value of the home: one number with its unit, one date, one name, or one threshold (a number with a comparison, &quot;more than three months&quot;). Write the value exactly as the home writes it, never as a vague word (&quot;after the period&quot;). A plain-word condition that makes the sentence true may stand with it (&quot;more than three months old and not cited&quot;). A second value, an exception or a list stands only at the home; when the sentence would mislead without them, leave the sentence out and cite only. The reason for this item and for this whole section: accuracy comes before saving words. Whether the reader, a person or an agent, gets the rule right matters more than a shorter text.</li>
+<li><strong>Cite in the document that relies on the rule.</strong> A citation that stands only in a README, an index or another document is not enough: a reader who opens only this document never sees it. This means a rule that is specific to this feature or this document and that a person who edits the document must follow; the rules of this standard are not cited in every document.</li>
+<li><strong>Cite only between files that will stay together</strong>, by relative path. Documents inside <code>docs/features/</code> cite each other. A spec never links into a skill&#x27;s files (a markdown link; a path in backticks that says where something lives is fine), and a skill never cites the spec in place of a rule it needs: the two will not stay in one place, and when the cited file is gone the whole rule is gone. What both sides need is written out on both sides, and that is not a repeat. Where both sides need a whole file, it is written once in the spec, and a script copies it into the skill: the copy is complete by itself, nobody edits it, and a check fails when the two differ (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>). This file is such a file. A line that names a skill file&#x27;s design for the person who changes it (<code>Spec:</code>, <code>Authoritative spec:</code>, <code>Contract authority:</code>), and a spec id in brackets after a rule that is written out in full, are not citations in this sense. Before you write a citation, ask whether the two files will stay together; if they will not, write the text out.</li>
+<li><strong>Inside one skill&#x27;s folder</strong> the same holds: a rule is written once and cited. How a skill cites, in its own folder and outside it, is written in <code>${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md</code>, Citing.</li>
+<li>Still fine as repeats: a Decision Log row and its appendix entry, the body and its ARD, a PRD requirement and the design clause that carries it out (the PRD says in one sentence what is wanted; values and conditions stand in the design), a name explained once in each document (<strong>Readability</strong>), text inside a figure or a flowchart, a copy that a script makes, and the parts of this file that repeat another design (named at its start). A repeat that another rule asks for is fine too.</li>
+</ul>
+<p>The <code>refs</code> check reports a <code>REF-</code> id with two homes, an anchor that does not stand on a line of its own with an empty line above and below it, a <code>REF-</code> id written without a link, a link whose anchor does not match its id or does not lead to the home, a cited id that has no home, and a link from a spec into a skill&#x27;s files.</p>
+<h3 id="readability-must">Readability (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>The reader (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-M">PRD-M</a>).</strong> An undergraduate programmer who reads only this one document and the glossary must understand it (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BO">ARD-BO</a>; tested by <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a>).</p>
+<ul>
+<li>Write complete sentences. A keyword list, a chain of arrows (<code>A → B → fails</code>), or a cell full of abbreviations is not a sentence.</li>
+<li>Explain every term or abbreviation at first use, or link it to the glossary. The glossary lives in one place: the parent design&#x27;s appendix (<code>#glossary</code>). Add new terms there. A feature with no parent needs no glossary; it may keep one in its own design, and a link to that one counts (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>).</li>
+<li>A name the author coined (a short name for a rule, a group or a source) and a trade word copied from the input are explained in <strong>every</strong> document that uses them, at the first use there; when that is in a table, a list or a diagram, in a line before it. The parent design&#x27;s glossary counts; an explanation in any other document does not, and saying it again is not a repeat (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DZ">ARD-DZ</a>; text of any age, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EB">ARD-EB</a>).</li>
+<li>Body text may mix Chinese and English when it reads smoothly; an author&#x27;s own words (such as a Problem Statement) keep their voice. Required headings and IDs stay English (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BS">ARD-BS</a>).</li>
+<li><strong>The word spec (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>).</strong> These documents are called &quot;spec&quot;, never by the Chinese word for it (its first character is 「规」, its second 「格」; checked by <code>wording</code>, in the-super-lab only: the markdown under <code>docs/features/</code> and in the skill folders).</li>
+<li><span class="lvl lvl--nice">NICE</span> (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BN">ARD-BN</a>): prefer the plain word over the coined one. If a sentence needs an ID to make sense, say in words what the ID means the first time.</li>
+</ul>
+<h3 id="open-questions-must">Open questions (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>One tracker (<span class="lvl lvl--must">MUST</span>).</strong> One tracker per feature: the table under <code>## Open Questions</code> in the entry design <code>&lt;f&gt;-design.md</code> (a research feature: its entry synthesis). Other docs link to it, never copy it (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AO">ARD-AO</a>). Each entry: <code>QUES-</code> plus a letter, the question, the answer so far, the owner, and <strong>blocking</strong> yes/no (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AG">ARD-AG</a>), under the header <code>ID | Question | Answer so far | Owner | Blocking</code> (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EA">ARD-EA</a>).</p>
+<p>A blocking open question stops Downstream, the phase that writes the test-plan and the impl-plan from the design (pipeline PIPE-E-A). A citation&#x27;s open/closed status matches the tracker (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BC">ARD-BC</a>).</p>
+<p>The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a <code>QUES-*</code> row is blocking, and it reads only the entry file (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>).</p>
+<h3 id="sub-problem-ownership-must-prd-l--pipe-l">Sub-problem ownership (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-L">PRD-L</a> / PIPE-L)</h3>
+<p>A design for a feature with sub-problems carries a <code>子问题归属</code> table: <code>| 子问题 | 归属 | 依据 |</code>. Owner is one of <code>AI 查</code>, <code>人决定</code>, <code>AI 查完人决定</code>; evidence is a <code>raw/</code> path, a URL, an <code>ARD-*</code> id, or <code>UNKNOWN</code> as long as nothing was found; never a guess. The answer to the same question in Open Questions may say that the user has not given it: that cell holds the answer, this one the evidence, so the two do not disagree. A pure standard/orchestration design may state not apply. The AI must add rows for blind spots and risks the human did not ask about (PIPE-L). If every tracker row has Owner and Evidence, the design may link the tracker instead (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AY">ARD-AY</a>). spec-review reports a conclusion without evidence, and a guess written as a fact where <code>UNKNOWN</code> belongs.</p>
+<h3 id="decision-history-must">Decision history (<span class="lvl lvl--must">MUST</span>)</h3>
+<p>A decision-history is the index and the text of all decisions. It is not a summary of the PRD or the design. Add an entry only for a direction that already holds or that has changed, or must change, existing work, for a decision made by others that the team needs to see, and for a rename, a clash of names or a superseded decision. The AI adds no entry by default; when unsure, it asks the human (parent design <a class="id-ref" href="document-standard-design.html#DSGN-B">DSGN-B</a>).</p>
+<p><strong>The Log (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AX">ARD-AX</a>).</strong> Log: <code>ID | Date | Decision</code> (optional 4th column <code>Ready</code>; no Status, no Supersedes column), newest first.</p>
+<p><strong>An entry for each decision (<span class="lvl lvl--must">MUST</span>).</strong> Each ARD has an Evidence Appendix entry under a heading with the same id as the row (<code>### ARD-A</code>, or <code>### ARD-A — &lt;title&gt;</code>). It gives the reason and, when other ways were considered, which ones were rejected and why.</p>
+<p>Supersede: <del>strike</del> the old row + link to the new <strong>ARD</strong>; old rows stay. The new decision is written out in full under a new id, at the top of the Log. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD&#x27;s appendix entry gets a last line <code>**后来的修改。**</code> pointing to the new one (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-J">DSGN-J</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CR">ARD-CR</a>). When a decision-history is split into parts, ids stay unique in the feature, a new decision goes on top of the Log of the current part, and the older parts stay, linked to each other (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-J">DSGN-J</a>).</p>
+<p>Dependencies (<span class="lvl lvl--nice">NICE</span>, document-standard <a class="id-ref" href="document-standard-design.html#DSGN-J">DSGN-J</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a>): the appendix entry of a decision dated 2026-12-27 or later has a line <code>**Depends on:** ARD-X, other-feature/ARD-Y</code>, or <code>none</code>; an older entry may have one. Every id on that line counts as a dependency, so write no other id there. When a decision is struck, or its text differs from git HEAD, <code>decision_deps</code> names every decision that rests on it, directly or through others, until that decision&#x27;s own entry records what the human chose: <code>**Dependency review:** ARD-X &lt;date&gt; keep: &lt;reason&gt;</code> (or <code>change</code>, <code>drop</code>). <code>drop</code> also means striking the row. A recorded review ends the reminder; when that decision changes again, a new review is needed. After <code>keep</code> the script does not look at what rests on this decision; after <code>change</code> or <code>drop</code> it names those too. Adding only a <code>Depends on</code> or a <code>Dependency review</code> line does not count as a change, and decisions written in the same change are not named. A research feature&#x27;s judgment-log takes neither line. It shows as <span class="lvl lvl--nice">NICE</span> in <code>run_spec_checks.py</code> and, when the commit contains a decision-history, as a warning from the <code>commit-msg</code> hook, which never stops the commit.</p>
+<p>Challenge (<span class="lvl lvl--must">MUST</span>, document-standard <a class="id-ref" href="document-standard-design.html#DSGN-J">DSGN-J</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EC">ARD-EC</a>): when the AI has evidence that a point decided with a reason is wrong, it asks the human once more, keep or change; wanting another way is not evidence. Kept: the decision&#x27;s appendix entry gets a line <code>**Challenged.** &lt;date&gt;: &lt;what the AI said is wrong&gt;. keep: &lt;the human&#x27;s reason&gt;</code> (<code>**复议。**</code>, <code>保留：</code>); a point that has no ARD yet gets one first.</p>
+<p>The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A <code>Challenged</code> line alone does not count as a change to the decision. A research feature&#x27;s judgment-log takes no such line: an objection to a judgment goes into its counter-evidence and limits (§Research topics).</p>
+<h3 id="size-must">Size (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Caps (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-D">PRD-D</a>).</strong> The most lines a document may have: <code>prd</code> 800, <code>design</code> 1,000, <code>impl-plan</code> 1,000, <code>test-plan</code> 800, <code>how-to</code> 600, <code>report</code> 800. <code>decision-history</code> and files under <code>raw/</code> have no cap. Frontmatter and Change Log count. A document over its cap is a failure.</p>
+<p><span class="lvl lvl--nice">NICE</span>, a usual length in lines: <code>prd</code> 150–400, <code>design</code> 200–500 (an overall architecture 500–900), <code>impl-plan</code> 100–500, <code>test-plan</code> 200–600, <code>how-to</code> 100–350, <code>report</code> 100–400, a file under <code>raw/</code> at most 2,000.</p>
+<p>What does not count: a Mermaid flowchart block, fences included (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DH">ARD-DH</a>). It opens with exactly ```<code> </code>`<code>mermaid </code>``<code>, closes with </code>``<code> </code>`<code> </code>``<code>, and its first line that is neither blank nor starts with </code>%%<code> begins with </code>flowchart<code> or </code>graph<code>. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. The table lines under the first </code>## Open Questions` heading are not counted either (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>).</p>
+<p><strong>Over the cap (<span class="lvl lvl--must">MUST</span>).</strong> First compress struck content (below), then trim as <strong>Levels of content</strong> says; never delete <strong>L1</strong> to fit. If the document is still over, split it along a boundary (business area, domain, owner, life cycle or period), never by line count, with an entry file that links each part (<strong>Path &amp; filename</strong>). Entries of a <code>decision-history</code> are not deleted; it is only split.</p>
+<p>Struck decision-log rows and their appendix entries are kept. When a document must shrink, they are compressed first, for example to one line with a link to the new decision (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CL">ARD-CL</a>).</p>
+<h3 id="levels-of-content-must-ard-h">Levels of content (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-H">ARD-H</a>)</h3>
+<p><strong>L1 is never deleted (<span class="lvl lvl--must">MUST</span>).</strong> L1 is what decides: requirements, business rules, behavior, interface contracts, the data model, invariants, constraints, state transitions, interaction with the outside, error handling, security, authorization and permission rules, performance guarantees that were explicitly specified, architecture boundaries, what is out of scope, assumptions, compatibility and migration constraints, open questions.</p>
+<p>L2 is the reasons. L3 is the rejected options. L4 is excerpts, raw output and examples; a fact that already stands elsewhere is L4 too, and only a link to it stays. A document that is too long loses L4 first, then L3, and then L2 is compressed. A finished item and its mark are not trimmed (<strong>Finished items stay</strong>), and neither is a rejected option that is recorded nowhere else.</p>
+<h3 id="index--book-must">INDEX / book (<span class="lvl lvl--must">MUST</span>)</h3>
+<p>The committed documents are the only source; INDEX and the site are derived from them and hold no decision of their own.</p>
+<ul>
+<li><a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> is brought up to date after a committed document was created, moved, renamed or deleted; it is a generated file, not one that is kept by hand line by line over time. It lists committed documents only, sub-features included, never <code>raw/</code> or <code>.scratch/</code>, grouped by feature and in the order prd, design, impl-plan, test-plan, decision-history, with links relative to <code>docs/</code>.</li>
+<li><strong>INDEX is complete (<span class="lvl lvl--must">MUST</span>).</strong> No orphan and no dead link: a document that INDEX does not list is an orphan, and an entry whose file is gone is a dead link.</li>
+<li><strong>Links open (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AP">ARD-AP</a>).</strong> No document has a dead link or a dead anchor. A link into <code>raw/</code> is not a dead link, even though <code>raw/</code> is never committed (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BW">ARD-BW</a>).</li>
+<li><strong>Rebuild before the commit (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CF">ARD-CF</a>).</strong> Before a commit that changes markdown under <code>docs/features/</code>, regenerate INDEX and the pages, for a draft as for a final document, so that committed HTML matches the markdown.</li>
+<li><strong>INDEX, pages and navigation agree (<span class="lvl lvl--must">MUST</span>).</strong> The pages are in <code>docs/book/html/</code>, with the same folders as <code>docs/features/</code> (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BF">ARD-BF</a>). How the site orders its navigation is implementation, but it must not contradict the feature tree or INDEX (<strong><a class="id-ref" href="document-standard-design.html#DSGN-D">DSGN-D</a></strong>).</li>
+</ul>
+<h3 id="name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Compare names first (<span class="lvl lvl--must">MUST</span>).</strong> Before creating a feature or file, compare its name with existing ones. Names clash when they are equal after upper and lower case and signs are unified (<code>Payment</code>, <code>payment</code>), when all the words of one name, split at the hyphens, are in the other (<code>auth</code>, <code>auth-service</code>), when they differ only in number (<code>doc</code>, <code>docs</code>) or by a common abbreviation (<code>auth</code>, <code>authentication</code>), or when at most two characters differ (<code>payment-api</code>, <code>payments-api</code>).</p>
+<p>Same business area: merge into one feature and split its design by aspect. Different areas that are easy to confuse: rename both and record it in the decision-history. Two files of one feature: give the part a more exact noun, or rename the feature. A rename is a decision: log it, never do it silently, and update every link to the old name (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-K">DSGN-K</a>).</p>
+<p><strong>Merging (<span class="lvl lvl--must">MUST</span>).</strong> Merging documents keeps every decision.</p>
+<p><strong>Change Log (<span class="lvl lvl--must">MUST</span>).</strong> The Change Log is the last section and is append-only: old rows are not changed.</p>
+<p><strong>Version of a document (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DN">ARD-DN</a>).</strong> The Change Log has a Version column, and a new row is <code>MAJOR.MINOR.PATCH</code> and higher than the row before it; the document&#x27;s version is the last row&#x27;s. Which part to raise:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Part</th>
+<th>When</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr>
+<td>MAJOR</td>
+<td>a requirement changed or was removed, so that what was built to the old version no longer conforms, or a decision was superseded</td>
+<td>a requirement is deleted</td>
+</tr>
+<tr>
+<td>MINOR</td>
+<td>only added, the old still holds</td>
+<td>a new requirement, design rule or test case</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>same meaning</td>
+<td>a typo, a link, a clearer sentence, a test result</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>The parts after the raised one go back to 0; a change of several kinds takes the highest.</li>
+<li>While <code>0.y.z</code> (not final) a changed requirement raises MINOR; the edit that sets <code>state: final</code> is <code>1.0.0</code>.</li>
+<li>Old two-part rows stay and count as <code>X.Y.0</code>; the row after one has three parts.</li>
+<li>A log whose rows are all older than 2026-12-27 needs no column yet; its next edit adds it. Rows from before this rule have <code>—</code>; the row that adds the column is <code>0.1.0</code> (<code>1.0.0</code> in a final document).</li>
+<li>The frontmatter <code>version</code> of the parent PRD is the skill bundle&#x27;s build number, not this one.</li>
+<li><code>change_log</code> checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column. It cannot tell which part should have been raised: the writer judges that, and spec-review checks it.</li>
+</ul>
+<p>A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (<code>~/.claude/CLAUDE.md</code>, and the project&#x27;s <code>CLAUDE.md</code> and <code>CLAUDE.local.md</code>); both carry the same rules (parent <a class="id-ref" href="document-standard-design.html#DSGN-C">DSGN-C</a>).</p>
+<h3 id="conflicts-must">Conflicts (<span class="lvl lvl--must">MUST</span>)</h3>
+<p><strong>Report, never pick a side (<span class="lvl lvl--must">MUST</span>).</strong> When two documents, or a spec and the code, disagree: detect, then report, then ask; never silently change one of them, and never silently pick the spec side or the code side (<strong><a class="id-ref" href="document-standard-design.html#DSGN-G">DSGN-G</a></strong>).</p>
+<p>Authority goes by concern, not to one source:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Concern</th>
+<th>Authority</th>
+</tr></thead><tbody>
+<tr>
+<td>intended behavior</td>
+<td>the feature&#x27;s design</td>
+</tr>
+<tr>
+<td>interface contract</td>
+<td>its machine-readable file (OpenAPI, protobuf, GraphQL, JSON Schema)</td>
+</tr>
+<tr>
+<td>database structure</td>
+<td>the migration or schema file</td>
+</tr>
+<tr>
+<td>current implementation</td>
+<td>the code</td>
+</tr>
+<tr>
+<td>executable verification</td>
+<td>the tests</td>
+</tr>
+</tbody></table></div>
+<p>A passing test is no requirement. A document whose <code>state</code> is <code>final</code> is only maintained, not rewritten as a whole, unless a human agreed to an exception (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>).</p>
+<p>Multi-person decisions: the later decision-history entry wins; if the order is unclear, ask the user (<a class="id-ref" href="../prd/document-standard-prd-spec-reader-html.html#PRD-F">PRD-F</a>).</p>
+<h3 id="figures-must-ard-ca">Figures (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>)</h3>
+<p><strong>Nothing only in a figure (<span class="lvl lvl--must">MUST</span>).</strong> A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file.</p>
+<p>The SVG is static (no script); its file name and place are in Path &amp; filename. A <code>report</code> draws its sequence diagram in a Mermaid block instead (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>). In a design&#x27;s <code>## Flow</code> section the Mermaid flowchart is the text: the section may hold figures only, and they may state steps and branches that prose does not repeat; the limits of 9 nodes and 12 edges do not apply there, and a flowchart that contradicts prose elsewhere is still an error (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DI">ARD-DI</a>).</p>
+<h3 id="research-topics-must-ard-cm-ard-co">Research topics (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CM">ARD-CM</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CO">ARD-CO</a>)</h3>
+<p><strong>Authoritative spec:</strong> <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md</code> (<strong><a class="id-ref" href="document-standard-design.html#DSGN-A">DSGN-A</a>–I</strong>). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Research type</th>
+<th>Follows the rules of</th>
+<th>ID prefix</th>
+<th>Required headings</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>prd</code></td>
+<td><code>RQ-</code></td>
+<td>Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items, as in a prd: <strong>Required sections</strong>)</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td><code>design</code></td>
+<td><code>SYN-</code></td>
+<td>Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td><code>decision-history</code></td>
+<td><code>KJ-</code></td>
+<td>Judgment Log, Evidence Appendix</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td><code>impl-plan</code></td>
+<td><code>MON-</code></td>
+<td>Schedule, plus one <code>## MON-*</code> section per item</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>test-plan</code></td>
+<td><code>VER-</code></td>
+<td>Verification Schedule, Verification Log, Follow-up</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Paths.</strong> <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;f&gt;-&lt;type&gt;.md</code>. Parts: <code>&lt;f&gt;-proposal-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-synthesis-&lt;noun&gt;.md</code>; <code>judgment-log</code>, <code>monitoring-plan</code> and <code>verification</code> parts use <code>&lt;NN&gt;-&lt;period&gt;</code>. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.</li>
+<li><strong>Evidence.</strong> Committed evidence is a supporting file <code>judgment-log/evidence-&lt;topic&gt;.md</code>: one <code>EV-*</code> row per item with source, a <code>来源级别</code> column, URL or <code>raw/</code> path, retrieval date, and a summary in your own words. A row records facts only; a judgment goes to judgment-log. <code>来源级别</code> is exactly <code>原文</code> (you opened the page published by the party that said it), <code>转述</code> (someone else&#x27;s retelling, including aggregators and search snippets) or <code>百科</code> (a many-editor compilation such as Wikipedia). No full copies of articles. <code>EV-*</code> ids are unique in the feature. <code>raw/</code> stays local. A <code>支持的判断</code> column is optional and not authoritative: which judgment uses which evidence is stated only in each <code>KJ-*</code> basis.</li>
+<li><strong>Correcting evidence.</strong> When a row disagrees with its source, do not rewrite the summary: strike it, write 「已被 <code>EV-*</code> 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Strikethrough is allowed in the evidence file as in judgment-log. A struck row is no longer cited as basis.</li>
+<li><strong>Judgments.</strong> The Judgment Log table is <code>ID | Date | Judgment</code>, newest first. Each <code>KJ-*</code> appendix entry gives basis (<code>EV-*</code>, or <code>UNKNOWN</code>), counter-evidence, limits, confidence, what would overturn it, and a <code>- 确认：</code> line (each item on its own line starting with its label, e.g. <code>- 依据：</code>): who confirmed it and the date (<code>用户 2026-11-27</code>), or <code>待确认</code> when the AI wrote it and no human has confirmed it yet (an AI-assigned confidence the human has not seen is also <code>待确认</code>). While any judgment is <code>待确认</code>, neither the judgment-log nor the synthesis may be <code>state: final</code>. Supersede as in decision-history: strike the row and link the new <code>KJ-*</code>.</li>
+<li><strong>Synthesis.</strong> Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every <code>RQ-*</code> appears in Conclusions. Method states this study&#x27;s sources and standards and carries the ownership table.</li>
+<li><strong>Predictions.</strong> A prediction is written once, as a <code>KJ-*</code>. Its appendix entry adds two lines: <code>- 到期日：</code> with a full date (<code>2026-12-31</code>) and <code>- 什么结果算错：</code> with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a <code>MON-*</code> whose <code>**关联：**</code> names it; a sub-study&#x27;s prediction may be watched by the parent study&#x27;s monitoring-plan, written as 「&lt;sub-study&gt; 的 KJ-X」. A <code>MON-*</code> item has <code>**触发：**</code>, <code>**关联：**</code> (the <code>KJ-*</code>, or 无) and <code>**完成标准：**</code>; it has no 依赖/挡住 lines. At the due date a <code>VER-*</code> records the date checked, the <code>KJ-*</code> checked, and holds, fails, or cannot tell yet; the human confirms the result, and cannot-tell-yet gets a new <code>MON-*</code> with the next date. A failed prediction gets a new <code>KJ-*</code>, a rewritten synthesis passage, and a Follow-up entry.</li>
+<li><strong>Review results.</strong> Devil&#x27;s-advocate and content-review reports go to <code>raw/review/</code> and are not committed. What the human accepts is written straight into the judgment&#x27;s counter-evidence and limits, and new facts become evidence rows. Body text states the current position only: no dated notes such as 「2026-11-26 核对：」; what changed when goes to the Change Log. Proposals still waiting for a human stay in the report, with one Open Questions row in the synthesis.</li>
+<li><strong>Completeness.</strong> A research feature needs proposal, synthesis and judgment-log. monitoring-plan is needed only when there are predictions or dated follow-up work, verification only when there are predictions, and the evidence file as soon as a judgment cites evidence. A research feature below another one is checked only for the documents it has.</li>
+<li><strong>Details.</strong> A tool written for a study is a feature of its own. L1 of a study is the research questions, the constraints, the conclusions, the <code>KJ-*</code> rows and the <code>EV-*</code> rows they cite. Evidence without a URL and without a <code>raw/</code> path is no evidence; a short quote is allowed; split a long evidence file by topic. A basis may give a range (<code>EV-C</code> to <code>EV-F</code>, both ids in full), and every row in it counts as cited. An <code>RQ-*</code> without an answer says so in Conclusions, and a conclusion is cited by its <code>RQ-*</code>. Analysis links each step to its <code>KJ-*</code> and has <code>SYN-*</code> sections. When a prediction is written, its <code>MON-*</code> and its row in Verification Schedule are written too; the due date in the <code>KJ-*</code> has authority, the dates elsewhere are an index. Whoever continues the study first looks for due items in Schedule. When synthesis and judgment-log disagree, report it and ask.</li>
+</ul>
+<p>Where this section contradicts a rule for software types, this section wins for a research topic. Rules this section does not state come from the software type in the second column.</p>
+<h3 id="chapter-1--path-permission-scope">Chapter 1 — Path, permission, scope</h3>
+<p><strong>spec-write</strong> may create or edit committed spec markdown. <strong>spec-review</strong> reports only. Paths and filenames follow <strong>Path &amp; filename</strong> above. One fact has one home; other docs cite it (<strong>Citing instead of repeating</strong>). Before editing, list every doc that states the same fact and change those to citations.</p>
+<h3 id="chapter-2--what-to-write-what-to-skip-how-to-say-it">Chapter 2 — What to write, what to skip, how to say it</h3>
+<p>Write behavior, contracts, invariants, constraints, error semantics, state transitions, interaction with the outside, and architecture boundaries, diagrams included. Levels L1–L4 are in <strong>Levels of content</strong>: never delete L1.</p>
+<p><strong>How much code detail a design holds (document-standard <a class="id-ref" href="document-standard-design.html#DSGN-H">DSGN-H</a>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>).</strong> Write a design or a PRD down to the level at which a reader understands the design without opening the code, and no deeper.</p>
+<p>In, six kinds:</p>
+<ul>
+<li>an interface between parts or to the outside: its name, what goes in, what comes out;</li>
+<li>the data model and its schema: entities, fields and their types, relations, constraints;</li>
+<li>the names of the methods on an interface (the ones another part calls), with parameters and result;</li>
+<li>error codes: which exist, when each occurs, what the caller does;</li>
+<li>an API contract: path or command, request and response fields, status or exit codes;</li>
+<li>keywords that a script or a skill reads: config keys, labels, fixed values.</li>
+</ul>
+<p>Out: class hierarchies, private methods and internal helper functions, local variables, the body of an algorithm (the steps inside a method), pseudocode, code listings, framework internals.</p>
+<p>The test: take the sentence out. If a reader still understands how the parts divide the work, how they call each other, what the data looks like and what happens on an error, leave it out. A name that only one part uses and no other part sees is out.</p>
+<p>Other types: an impl-plan may name the files and functions to change, and a test-plan names the test function that runs each case (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>); neither holds code listings.</p>
+<p>Where a machine-readable contract or schema file exists (an OpenAPI file, a migration), it has authority over the field-by-field definition (<strong>Conflicts</strong>): still write the design to this level, link the file, and do not copy it whole.</p>
+<p>A name the design states (an interface, a method on it, a field, an error code) is part of the design: when it is renamed or changes meaning, the design changes in the same PR. Renaming anything else needs no spec edit.</p>
+<p>Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author&#x27;s own numbered subheadings under Problem Statement (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BS">ARD-BS</a>, which restates <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AW">ARD-AW</a>). Expression form is <code>${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md</code>.</p>
+<h3 id="chapter-3--evidence-citation-reference-commit">Chapter 3 — Evidence, citation, reference, commit</h3>
+<p><strong>Evidence (<span class="lvl lvl--must">MUST</span>).</strong> A conclusion is stated in the committed document and cites a <code>raw/</code> path, a URL, an <code>ARD-*</code> id, or a commit. A <code>raw/</code> path alone is valid evidence, even though other readers cannot open it (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BW">ARD-BW</a>). If the fact was not found, write <code>UNKNOWN</code>. Do not guess (pipeline PIPE-L).</p>
+<p><strong>Lines of code (<span class="lvl lvl--must">MUST</span>, <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AQ">ARD-AQ</a>).</strong> A <code>file:line</code> citation names the commit.</p>
+<p>An external gold is a manifest only, never a copy of someone else&#x27;s spec (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BD">ARD-BD</a>).</p>
+<h3 id="nice-rules-reminders-not-failures--ard-bn"><span class="lvl lvl--nice">NICE</span> rules (reminders, not failures — <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BN">ARD-BN</a>)</h3>
+<ul>
+<li>Each section may say which artifact is authoritative for its facts (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AL">ARD-AL</a>, second half).</li>
+<li>Step numbers are positions, not permanent ids; a task names the step range it implements (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AM">ARD-AM</a>).</li>
+<li>Readiness may be written in the decision row; rows may be revised in place; group open items by owner (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AN">ARD-AN</a>).</li>
+<li>An invariant is a table, not a slogan (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AR">ARD-AR</a>).</li>
+<li>A §N link lands on N or its parent or child; step ranges do not overlap (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-AZ">ARD-AZ</a>).</li>
+<li>A hand-maintained HTML changelog has a row for every markdown Change Log date (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BA">ARD-BA</a>).</li>
+<li>Tracker counts, the total and the count per status, match the rows (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BB">ARD-BB</a>).</li>
+<li>≤9 nodes and ≤12 edges per figure; diagram-design default fonts and skin; the number of steps in a figure matches the section it stands in (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CA">ARD-CA</a>).</li>
+<li>The boundaries of a document make sense: when a narrow question needs the whole design, cut it differently.</li>
+<li>The script only gives a reminder when an entry design has no open-questions table; the table is still required (<strong>Required sections</strong>).</li>
+<li>Heading levels do not skip; terms match <code>CONTEXT.md</code>; <code>last_verified</code> is recent.</li>
+<li>A new decision names the decisions it rests on, and a named dependent records its outcome — see <strong>Decision history</strong> (<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DO">ARD-DO</a>).</li>
+</ul>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Previous and next"><a class="prev" href="../prd/document-standard-prd.html"><span class="label">Previous</span>Document Standard（PRD 入口）</a><a class="next" href="document-standard-design-spec-reader-html.html"><span class="label">Next</span>Document Standard — 给人读的 HTML 页面（Design）</a></nav>
+  </main>
+</div>
+<footer class="foot"><div class="foot-inner">Assembled from committed <code>.md</code>. The Markdown is authoritative; this page is a reading view.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:false});}</script>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

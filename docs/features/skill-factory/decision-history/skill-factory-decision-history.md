@@ -195,6 +195,8 @@ last_verified: 2026-12-27
 
 **否决的方案。** 环境变量：换一个终端就没了，在文件里也看不见。每个 skill 各写一遍规则：违反 ARD-R。只写规则、不加 hook：2026-12-27 实测，请求里明写「上网查」时，`research` 把查开关和上网搜放在同一步里发出去；改过措辞以后，三次里仍有一次先搜了。
 
+**Dependency review:** spec-driven-development/ARD-EF、ARD-S、ARD-R 2026-12-28 keep: 离线开关和规则写在哪一处无关（agent 判的，用户还没看过）。
+
 <a id="ard-s"></a>
 
 ### ARD-S
@@ -224,6 +226,10 @@ agent 定的，用户还没看过：
 - 加一个测试（test-plan 的 TST-AF）。
 
 **否决的方案。** 趁 plugin 还带着 `docs/` 继续引用：spec 一搬走，被引用的规则就拿不到了；SDD 的实验里，被引用的文件不在时 24 次没有一次写对（[SDD 的 ARD-EF](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ef)）。现在就去掉 `Spec:` 一行：用户 2026-12-25 要过这一行（[ARD-J](#ard-j)），「spec 重新写一遍」说的是不是这一行还不清楚，所以先问。
+
+**后来的修改。** 2026-12-28：「写在这个 skill 自己的文件里」也可以由脚本从 spec 原样复制，文件本身仍要完整，不链到 `docs/`。现在只有 `SPEC-STANDARD.md` 这样做，见 [SDD 的 ARD-EL](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-el)。
+
+**Dependency review:** spec-driven-development/ARD-EF 2026-12-28 keep: 复制进来的文件也在 skill 自己的文件夹里，本条的要求仍然满足（agent 判的，用户还没看过）。
 
 <a id="ard-r"></a>
 
@@ -260,6 +266,8 @@ agent 定的，用户还没看过：
 **否决的方案。** 在 `skill-builder` 的 `SKILL.md` 里把引用的规则再写一遍：两处以后会说得不一样。在 `import-skills/` 和 `personal-skills/` 里各放一份 `CONVENTIONS.md`：一份规则就有了三处。让 skill 用相对链接指向 `CONVENTIONS.md`：链接指到了 skill 文件夹外面，`check_skills.py` 会报 `escape`。
 
 **Dependency review:** spec-driven-development/ARD-EF 2026-12-27 keep: ARD-EF 这次只加了一行，说 spec 和 skill 分开放现在是一条决定（[ARD-S](#ard-s)）；本条用到的「skill 不拿对 spec 的引用代替规则」没有变（agent 判的，用户还没看过）
+
+**Dependency review:** spec-driven-development/ARD-EF 2026-12-28 keep: ARD-EF 又加了一个例外（由脚本复制整个文件）；本条用到的「skill 不拿对 spec 的引用代替规则」没有变（agent 判的，用户还没看过）。
 
 <a id="ard-q"></a>
 
@@ -1862,3 +1870,4 @@ Date: 2026-09-25
 | 0.7.1 | 2026-12-27 | ARD-Q：`auto-tdd` 和 `bug` 用全新说法复测，描述再改一次 |
 | 0.8.0 | 2026-12-27 | 新增 ARD-S：skill 不靠 spec 也完整，要用的规则写在 skill 自己的文件里（用户 2026-12-27；这个说法是 agent 的理解）。ARD-R 复核后保留（agent 判的）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.0 | 2026-12-27 | 新增 ARD-T：离线开关。新写的一条超过一次改动的上限，按新条目整段写 |
+| 0.10.0 | 2026-12-28 | ARD-S 加一行「后来的修改」：文件也可以由脚本从 spec 复制（SDD 的 ARD-EL）；ARD-R、ARD-S、ARD-T 复核后保留（agent 判的） |

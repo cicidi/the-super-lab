@@ -4,8 +4,8 @@
   python3 tools/judge_claude.py --target must   # llm-method MUST items in the registry
   python3 tools/judge_claude.py --target gold   # gold annotations, except method: python
 
-Corpus: committed SDD markdown + the five SKILL.md + SPEC-STANDARD.md, sent whole
-(about 1M characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
+Corpus: committed SDD markdown (the standard is part of it) + SPEC-HTML-STANDARD.md + six
+SKILL.md + the checkers and the registry, sent whole (about 1M characters a run). Verdicts need 4 of 5 runs to agree (ARD-CJ): >=4 pass is pass,
 >=4 fail is fail, else "disputed" (counts as fail). Every item that is not a pass
 gets `claude_audit: null`; Claude fills it with agree/disagree and a reason and
 reports any disagreement to the user. See test-plan TST-D/E/L.
@@ -118,7 +118,6 @@ def corpus_files() -> list[Path]:
     ]
     # corpus() keeps only its SDD lines.
     docs += [INDEX]
-    docs += [ROOT / "skills/spec-organize/SPEC-STANDARD.md"]
     docs += [ROOT / "skills/spec-html-standard/SPEC-HTML-STANDARD.md"]
     docs += [
         ROOT / f"skills/{n}/SKILL.md"

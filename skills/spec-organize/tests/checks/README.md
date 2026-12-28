@@ -31,6 +31,15 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 | `wording.py` | `wording` |
 | `decision_deps.py` | `decision_deps` |
 | `refs.py` | `refs` |
+| `book.py` | `book` |
+| `build_version.py` | `build_version` |
+| `figures.py` | `figures` |
+| `figure_tree.py` | `figure_tree`, `figure_geometry` (reminder only) |
+| `publish_nav.py` | `publish_nav` |
+| `registry_provenance.py` | `registry_provenance` |
+| `research.py` | `research` |
+| `test_trace.py` | `test_trace` |
+| `doc_types.py` | none: the document types and id prefixes the others use |
 | `runners.py` | shared per-file list |
 
 Registry mapping: `../must_registry.yaml` · coverage: `tools/must_registry_coverage.py`.

@@ -45,11 +45,11 @@ last_verified: 2026-12-27
 
 **状态：** 已完成 2026-11-24（a9ae422）
 
-**目标：** `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md` 是可执行的规则摘要；完整规则仍在 document-standard design 和 reader design（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BX）。
+**目标：** `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md` 是两个 skill 读的标准文件。第一份的规则后来改为只写在 spec 里，由脚本复制（[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)）；后两份是摘要，完整规则在 document-standard design 和 reader design（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch) 重述 ARD-BX）。
 
 **依赖：** IMPL-A。**挡住：** IMPL-B、IMPL-F、IMPL-M、IMPL-N、IMPL-R。
 
-**Verify:** 摘要里的每条 MUST 都能在 document-standard design 里找到出处；`must_registry.yaml` 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。
+**Verify:** 这是 2026-11-24 完成时的标准；`SPEC-STANDARD.md` 现在是规则的出处，由 TST-BQ 比对（ARD-EL）。摘要里的每条 MUST 都能在 document-standard design 里找到出处；`must_registry.yaml` 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。
 
 ## IMPL-D — 测试骨架和 iPhone gold 的输入
 
@@ -659,7 +659,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 **Depends on:** IMPL-BI
 
-**Blocks:** none
+**Blocks:** IMPL-BO
 
 **Verify:** TST-BM 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现。
 
@@ -671,7 +671,7 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 **Depends on:** IMPL-BG
 
-**Blocks:** none
+**Blocks:** IMPL-BO
 
 **Verify:** TST-BN 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现。
 
@@ -699,12 +699,37 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 
 **Verify:** TST-BP 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现；要调用模型的用例按新规则重跑，结果写回 test-plan：`python3 skills/spec-review/tests/run_semantic_cases.py`（TST-H 的语义案例、TST-I、TST-BJ、TST-BK）和 `python3 tools/run_judged_cases.py f`（TST-F）。
 
+## IMPL-BO — 文档标准只写一份
+
+**Status:** in progress: 还差合并
+
+**目标：** 按 [ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)，规则写在 document-standard 的 [SPEC-STANDARD.md](../features/document-standard/design/SPEC-STANDARD.md)，`tools/build_spec_skills.py` 把它复制进 spec-organize，`--check` 比对两份；中文 design 里的条件和取值换成链接；MUST 清单改从这个文件扫描，编号不变。
+
+**Depends on:** IMPL-BK、IMPL-BL
+
+**Blocks:** IMPL-BP
+
+**Verify:** TST-BQ、TST-A、TST-BM、TST-BN 通过；`python3 tools/run_spec_checks.py docs/features` 和 `python3 tools/check_skills.py` 没有发现；`python3 tools/tag_must_registry_checks.py --check` 以 0 退出；TST-L 重跑。
+
+## IMPL-BP — 研究类的规则也只写一份
+
+**Status:** todo
+
+**目标：** 按 [ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)，把 [research-standard design](../features/research-standard/design/research-standard-design.md) 和 `SPEC-STANDARD.md` 的 Research topics 一节逐条对照，规则只留在后者，design 留理由、例子和对应关系。
+
+**Depends on:** IMPL-BO
+
+**Blocks:** none
+
+**Verify:** 对照表里每条规则在 Research topics 一节都找得到；那一节不再写「先改 research-standard design」；TST-AB 和 TST-AD 通过。
+
 ## Execution order
 
-先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的三个：
+先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的五个：
 
 1. IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。
 2. IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。
+3. IMPL-BO，然后 IMPL-BP。
 
 ## Acceptance Criteria
 
@@ -798,3 +823,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.11.0 | 2026-12-27 | 新增 IMPL-BN：模型判的用例重复跑（ARD-EJ）；IMPL-Y 的「挡住」加上它；IMPL-I 的 Verify 里语义案例由「全部找到」改成按 test-plan 的 [REF-AZT](../test-plan/spec-driven-development-test-plan.md#ref-azt) 算。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.12.0 | 2026-12-27 | IMPL-BJ 的目标加一句：认可过的范例也改成引用（用户 2026-12-27 说「可以」），改完重跑 TST-D、TST-H 和 TST-F |
 | 0.12.1 | 2026-12-27 | 按 ARD-EK 删减：任务里做的时候的步骤、改了哪些文件和运行经过删掉，test-plan 和 design 里已经写全的改成引用；任务、状态、依赖和完成标准都留着，其中 IMPL-R、IMPL-AO 的完成标准有一部分改成引用。Execution order 只列还没做完的任务。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.13.0 | 2026-12-28 | 新增 IMPL-BO（文档标准只写一份）和 IMPL-BP（研究类的规则也只写一份）（ARD-EL）；IMPL-C 的目标和完成标准写明第一份标准后来的出处；IMPL-BK、IMPL-BL 的 Blocks 加上 IMPL-BO。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |

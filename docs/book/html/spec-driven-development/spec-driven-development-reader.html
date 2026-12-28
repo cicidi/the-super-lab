@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 8b3c161e -->
+<!-- SDD reader · source .md · git 0bab1cae -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -720,7 +720,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>spec-write、spec-review 读的标准文件</td>
-<td><code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）</td>
+<td><code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-aj">ARD-AJ</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）；第一份是脚本从 spec 复制的（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）</td>
 </tr>
 <tr>
 <td>测试放在哪</td>
@@ -1256,7 +1256,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 <tr>
 <td>SPEC-STANDARD.md</td>
-<td>文档标准的摘要：路径、章节、编号、证据等规则。完整规则在 document-standard design</td>
+<td>文档标准的规则：路径、章节、编号、证据等。写在 document-standard 的 <code>design/</code> 目录，skill 里的是脚本复制的副本；理由在 document-standard design</td>
 </tr>
 <tr>
 <td>SPEC-PRESENTATION.md</td>
@@ -1786,6 +1786,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>2026-12-27</td>
 <td>按 ARD-EK 删减，规则没有变：开头的内容表和目录树并进「目录结构」的一张表；Problem Statement、Solution、User Stories 和「整体结构」里的重复合成一处；旧编号对照去掉旧小节的名字；风险表里一行和术语表里抄的规则改成引用出处，风险表另一行去掉已完成的任务；QUES-A、QUES-F、QUES-G、QUES-H 去掉当时的经过；术语表里 <code>run_id</code> 的格式写错了（写成日期加分支名），改成 UTC 时间并引用 test-plan。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
+<tr>
+<td>0.8.2</td>
+<td>2026-12-28</td>
+<td>标准文件一行和术语表：<code>SPEC-STANDARD.md</code> 是规则的出处，skill 里的是副本（ARD-EL）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
 <h2 id="spec-driven-development--skill-契约">Spec-Driven Development — Skill 契约</h2>
@@ -1890,7 +1895,7 @@ flowchart TD
   a2[&quot;2. 从七种类型里认出文档类型&lt;br/&gt;（研究题目：五种研究类型）&quot;]
   span{&quot;内容跨了类型吗：产品意图&lt;br/&gt;和技术细节写在一起？&quot;}
   splitT[&quot;拆开：意图放进 prd，&lt;br/&gt;技术细节放进 design&quot;]
-  a3[&quot;3. 把 feature 名字和打算用的文件名&lt;br/&gt;同已有的对一遍&lt;br/&gt;（NAMING.md 列出了撞名信号）&quot;]
+  a3[&quot;3. 把 feature 名字和打算用的文件名&lt;br/&gt;同已有的对一遍&lt;br/&gt;（SPEC-STANDARD.md 列出了撞名信号）&quot;]
   col{&quot;有撞名信号触发吗？&quot;}
   fixN[&quot;合并、改名，或者先和用户确认，&lt;br/&gt;再往下做（见「撞名」一节）&quot;]
   a4[&quot;4. 算出路径&lt;br/&gt;docs/features/FEATURE/TYPE/FEATURE-TYPE.md&quot;]
@@ -2029,7 +2034,7 @@ flowchart TD
   f13[&quot;报告它；不猜替代它的是什么&quot;]
   k14{&quot;过大：文档超过了 DSGN-B 硬上限吗？&lt;br/&gt;（decision-history 豁免）&quot;}
   f14[&quot;报告它，等待拆分&quot;]
-  k15{&quot;撞名：有两个 feature 或两个文件触发了&lt;br/&gt;NAMING.md 里的撞名信号吗？&quot;}
+  k15{&quot;撞名：有两个 feature 或两个文件触发了&lt;br/&gt;SPEC-STANDARD.md 里的撞名信号吗？&quot;}
   f15[&quot;问题：撞名&quot;]
   k16{&quot;重复陈述：同一个事实在两篇文档里&lt;br/&gt;都写了一遍吗？&quot;}
   f16[&quot;问题：第二处&lt;br/&gt;应该换成链接&quot;]
@@ -2351,7 +2356,7 @@ flowchart TD
   det --&gt;|&quot;是&quot;| fix
   stop --&gt; never</pre>
 <h5 id="撞名">撞名</h5>
-<p>按 <code>NAMING.md</code> 画成。</p>
+<p>撞名信号按 <code>SPEC-STANDARD.md</code>，怎么处理按 <code>NAMING.md</code> 画成。</p>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：给一篇文档定位置（Organize 在新建&lt;br/&gt;之前查，Lint 在整棵树里查）&quot;])
@@ -3011,6 +3016,11 @@ flowchart TD
 <td>2026-12-27</td>
 <td>按 ARD-EK 删减，规则没有变，流程图一张没动：User Stories、Implementation Decisions、Testing Decisions、Further Notes、Risks and Mitigations、Open Questions、Reversibility 七节里别处写过的去掉，只写在这里的四句搬进 Design（增减 skill、改契约和审 skill 时要做什么）；Flow 开头去掉画图时对照的提交号，和图里已经不用的「没有写」的说明。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
+<tr>
+<td>0.5.2</td>
+<td>2026-12-28</td>
+<td>两张流程图和「撞名」一节的开头：撞名信号现在列在 <code>SPEC-STANDARD.md</code>（ARD-EL）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/design/spec-driven-development-design.md</code> · <code>docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -3042,9 +3052,9 @@ flowchart TD
 <p><strong>Verify:</strong> <code>SKILL.md</code> 开头的 description（一句话说明什么时候用这个 skill）以「Use when」开头；<code>SKILL.md</code> 里有 MUST 门槛；职责和各自 design 里的契约一致；两个 skill 的正文都提到盖 shed、北京旅游、数学题、股票（PRD-Q），TST-S 通过。</p>
 <a id="impl-c--三份标准摘要"></a><h3 id="IMPL-C">IMPL-C — 三份标准摘要</h3>
 <p><strong>状态：</strong> 已完成 2026-11-24（a9ae422）</p>
-<p><strong>目标：</strong> <code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code> 是可执行的规则摘要；完整规则仍在 document-standard design 和 reader design（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。</p>
+<p><strong>目标：</strong> <code>skills/spec-organize/SPEC-STANDARD.md</code>、<code>skills/spec-html-standard/SPEC-PRESENTATION.md</code> 和 <code>skills/spec-html-standard/SPEC-HTML-STANDARD.md</code> 是两个 skill 读的标准文件。第一份的规则后来改为只写在 spec 里，由脚本复制（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）；后两份是摘要，完整规则在 document-standard design 和 reader design（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。</p>
 <p><strong>依赖：</strong> IMPL-A。<strong>挡住：</strong> IMPL-B、IMPL-F、IMPL-M、IMPL-N、IMPL-R。</p>
-<p><strong>Verify:</strong> 摘要里的每条 MUST 都能在 document-standard design 里找到出处；<code>must_registry.yaml</code> 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。</p>
+<p><strong>Verify:</strong> 这是 2026-11-24 完成时的标准；<code>SPEC-STANDARD.md</code> 现在是规则的出处，由 TST-BQ 比对（ARD-EL）。摘要里的每条 MUST 都能在 document-standard design 里找到出处；<code>must_registry.yaml</code> 里的每条 MUST 在摘要或写作 skill 里都有对应；没有和 design 矛盾的说法。</p>
 <a id="impl-d--测试骨架和-iphone-gold-的输入"></a><h3 id="IMPL-D">IMPL-D — 测试骨架和 iPhone gold 的输入</h3>
 <p><strong>状态：</strong> 已完成 2026-11-06（257efe5）</p>
 <p><strong>目标：</strong> 按 test-plan 在 <code>skills/spec-organize/tests/</code> 下建好测试骨架，包括 iPhone 购买案例的输入（<a href="decision-history/spec-driven-development-decision-history.html#ard-bl">ARD-BL</a>）。有哪些文件、各放什么，见 test-plan 的 <a href="test-plan/spec-driven-development-test-plan.html#test-assets">Test Assets</a>。</p>
@@ -3349,13 +3359,13 @@ flowchart TD
 <p><strong>Status:</strong> done 2026-12-27 (PR #116)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>，document-standard 的 DSGN-H 和 <code>SPEC-STANDARD.md</code> 的第 2 章写上新的分界，说到它的 skill 和流程图跟着改。已有文档里比这一层更深的细节，这个任务不删也不改写。</p>
 <p><strong>Depends on:</strong> IMPL-BI</p>
-<p><strong>Blocks:</strong> none</p>
+<p><strong>Blocks:</strong> IMPL-BO</p>
 <p><strong>Verify:</strong> TST-BM 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现。</p>
 <a id="impl-bl--做完的留在正文带状态标记"></a><h3 id="IMPL-BL">IMPL-BL — 做完的留在正文，带状态标记</h3>
 <p><strong>Status:</strong> done 2026-12-27 (PR #116)</p>
 <p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>，document-standard 的 DSGN-E 写上「做完的留在正文」，标准、skill 和 MUST 清单跟着改；已经定了、却没有标记的问题补上标记。</p>
 <p><strong>Depends on:</strong> IMPL-BG</p>
-<p><strong>Blocks:</strong> none</p>
+<p><strong>Blocks:</strong> IMPL-BO</p>
 <p><strong>Verify:</strong> TST-BN 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现。</p>
 <a id="impl-bm--做-spec-的事从-spec-write-开始"></a><h3 id="IMPL-BM">IMPL-BM — 做 spec 的事从 spec-write 开始</h3>
 <p><strong>Status:</strong> done 2026-12-27 (a6d8c6ca)</p>
@@ -3369,11 +3379,24 @@ flowchart TD
 <p><strong>Depends on:</strong> IMPL-Y</p>
 <p><strong>Blocks:</strong> none</p>
 <p><strong>Verify:</strong> TST-BP 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；要调用模型的用例按新规则重跑，结果写回 test-plan：<code>python3 skills/spec-review/tests/run_semantic_cases.py</code>（TST-H 的语义案例、TST-I、TST-BJ、TST-BK）和 <code>python3 tools/run_judged_cases.py f</code>（TST-F）。</p>
+<a id="impl-bo--文档标准只写一份"></a><h3 id="IMPL-BO">IMPL-BO — 文档标准只写一份</h3>
+<p><strong>Status:</strong> in progress: 还差合并</p>
+<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>，规则写在 document-standard 的 <a href="features/document-standard/design/SPEC-STANDARD.html">SPEC-STANDARD.md</a>，<code>tools/build_spec_skills.py</code> 把它复制进 spec-organize，<code>--check</code> 比对两份；中文 design 里的条件和取值换成链接；MUST 清单改从这个文件扫描，编号不变。</p>
+<p><strong>Depends on:</strong> IMPL-BK、IMPL-BL</p>
+<p><strong>Blocks:</strong> IMPL-BP</p>
+<p><strong>Verify:</strong> TST-BQ、TST-A、TST-BM、TST-BN 通过；<code>python3 tools/run_spec_checks.py docs/features</code> 和 <code>python3 tools/check_skills.py</code> 没有发现；<code>python3 tools/tag_must_registry_checks.py --check</code> 以 0 退出；TST-L 重跑。</p>
+<a id="impl-bp--研究类的规则也只写一份"></a><h3 id="IMPL-BP">IMPL-BP — 研究类的规则也只写一份</h3>
+<p><strong>Status:</strong> todo</p>
+<p><strong>目标：</strong> 按 <a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>，把 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a> 和 <code>SPEC-STANDARD.md</code> 的 Research topics 一节逐条对照，规则只留在后者，design 留理由、例子和对应关系。</p>
+<p><strong>Depends on:</strong> IMPL-BO</p>
+<p><strong>Blocks:</strong> none</p>
+<p><strong>Verify:</strong> 对照表里每条规则在 Research topics 一节都找得到；那一节不再写「先改 research-standard design」；TST-AB 和 TST-AD 通过。</p>
 <h3 id="execution-order">Execution order</h3>
-<p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的三个：</p>
+<p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的五个：</p>
 <ol>
 <li>IMPL-BJ 和 IMPL-E：它们依赖的任务都已完成，互不依赖，可以同时做。</li>
 <li>IMPL-I：依赖 IMPL-E，但要用的评测结果已经有了，不用等它。</li>
+<li>IMPL-BO，然后 IMPL-BP。</li>
 </ol>
 <h3 id="acceptance-criteria">Acceptance Criteria</h3>
 <ul>
@@ -3797,6 +3820,11 @@ flowchart TD
 <td>2026-12-27</td>
 <td>按 ARD-EK 删减：任务里做的时候的步骤、改了哪些文件和运行经过删掉，test-plan 和 design 里已经写全的改成引用；任务、状态、依赖和完成标准都留着，其中 IMPL-R、IMPL-AO 的完成标准有一部分改成引用。Execution order 只列还没做完的任务。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
+<tr>
+<td>0.13.0</td>
+<td>2026-12-28</td>
+<td>新增 IMPL-BO（文档标准只写一份）和 IMPL-BP（研究类的规则也只写一份）（ARD-EL）；IMPL-C 的目标和完成标准写明第一份标准后来的出处；IMPL-BK、IMPL-BL 的 Blocks 加上 IMPL-BO。新写的任务超过 10 行，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/impl-plan/spec-driven-development-impl-plan.md</code></p>
@@ -3809,7 +3837,7 @@ flowchart TD
 <p>本篇是整个 SDD 的测试计划，sub-feature 一般不另写；例外见 parent design 的 <a href="design/spec-driven-development-design.html#dsgn-d">DSGN-D</a>。</p>
 <ul>
 <li><strong>被测对象：</strong> 交付的三个 skill：spec-write、spec-review，以及只做静态检查（TST-AA）的 wayfinder（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
-<li><strong>判断对错的依据：</strong> 三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code>，以及它们摘要的 document-standard design 和 reader design（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
+<li><strong>判断对错的依据：</strong> 三份标准文件 <code>SPEC-STANDARD.md</code>、<code>SPEC-PRESENTATION.md</code>、<code>SPEC-HTML-STANDARD.md</code>，以及后两份摘要的 document-standard design 和 reader design；第一份就是规则的出处（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。</li>
 <li><strong>验收方式：</strong> 人不读 skill 的正文；skill 好不好用，只看本计划的测试结果。</li>
 </ul>
 <p>术语见 <a href="design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
@@ -3974,8 +4002,8 @@ flowchart TD
 <p><strong>gold 增长：</strong> 运行中发现新的好例子或坏例子，追加到 <code>annotations.yaml</code>，gold 版本号加一，<code>added_in</code> 写上新版本。原地追加：<code>eval.yaml</code> 的 <code>gold.version</code> 和 <code>gold.cases.iphone.version</code> 一起改，路径 <code>gold/v1</code> 不变。报告里必须写明 gold 版本（<a href="decision-history/spec-driven-development-decision-history.html#ard-s">ARD-S</a>）。</p>
 <h3 id="test-cases">Test Cases</h3>
 <a id="tst-a--生成-must-清单"></a><h4 id="TST-A">TST-A — 生成 MUST 清单</h4>
-<p><strong>目标：</strong> 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些 design。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
-<p>结果：通过 2026-12-27</p>
+<p><strong>目标：</strong> 扫描 document-standard 的 <code>SPEC-STANDARD.md</code>，和每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 <code>must_registry.yaml</code>。spec 定稿后重新扫描。<strong>输入：</strong> 上面这些文件。<strong>通过条件：</strong> 覆盖率 100%；每条都标明 <code>python</code> 或 <code>llm</code>；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。<strong>判定：</strong> 出处比对脚本（<code>registry_provenance</code>）：<code>SPEC-STANDARD.md</code> 里每个标了 MUST 的小节都至少有一条进了清单，出处在别的 design 的两节除外；<code>test_tst_a_registry.py</code> 把清单和重新扫描的结果逐条比对。</p>
+<p>结果：通过 2026-12-28</p>
 <a id="tst-b--检查脚本的反例和正例"></a><h4 id="TST-B">TST-B — 检查脚本的反例和正例</h4>
 <p><strong>目标：</strong> 证明检查脚本真的有效。<strong>输入：</strong> <code>fixtures/neg/*</code> 和 <code>fixtures/pos/*</code>。<strong>通过条件：</strong> 每个反例都报错；每个正例都不报错。<strong>判定：</strong> pytest。反例包括真实文档的写法：未决问题的五列表格写错、Decision Log 旧的在上（IMPL-AI）。行数检查另有 13 个用例（<code>test_tst_b_fixtures.py</code> 里名字带 <code>size</code> 的）：流程图代码块不计入，别的 Mermaid 图、别的代码块、没有结尾的块照常计入（ARD-DH、IMPL-AU）；<code>## Open Questions</code> 的表不计入，别处的表、这一节里的文字、第二个同名的节照常计入（ARD-DJ、IMPL-AV）。不在入口 design 里的未决问题表报错，用例是 <code>test_checks.py</code> 里名字带 <code>open_questions_table</code> 的两个。引用处写的「未决」或「已定」和清单表格相反时报错，反例目录是 <code>stale-question-status-table</code>（ARD-BC、IMPL-AJ）。</p>
 <p>结果：通过 2026-12-26</p>
@@ -4165,13 +4193,13 @@ flowchart TD
 <p><strong>判定：</strong> <code>python3 -m pytest skills/spec-organize/tests/test_refs.py tests/test_check_skills.py tests/test_sdd_site_render.py tests/test_run_spec_checks_other_repo.py</code>，以及 <code>python3 tools/run_neg_fixtures.py</code>。</p>
 <p>Result: pass 2026-12-27</p>
 <a id="tst-bm--design-的代码细节写到哪一层"></a><h4 id="TST-BM">TST-BM — design 的代码细节写到哪一层</h4>
-<p><strong>目标：</strong> design 的代码细节写到哪一层，这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AH，<a href="decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。两处是 document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a> 和 <code>SPEC-STANDARD.md</code> 的第 2 章；别的 skill 文件引用第 2 章，不再各列一份。<strong>通过条件：</strong> 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
+<p><strong>目标：</strong> design 的代码细节写到哪一层，这条规则只写一处，别处引用它（PRD-AH，<a href="decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。出处是 <code>SPEC-STANDARD.md</code> 的第 2 章；document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-h--design-写什么不写什么">DSGN-H</a> 和别的 skill 文件引用它，不再各列一份（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）。<strong>通过条件：</strong> 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>skills/spec-organize/tests/test_tst_bm_design_detail.py</code>，不调用模型）。</p>
-<p>Result: pass 2026-12-27</p>
+<p>Result: pass 2026-12-28</p>
 <a id="tst-bn--做完的留在正文定了的问题带已定"></a><h4 id="TST-BN">TST-BN — 做完的留在正文，定了的问题带「已定」</h4>
-<p><strong>目标：</strong> 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AI，<a href="decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。两处是 document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」和 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节。另外查 <code>docs/features/</code> 里每一张未决问题表：每一行的回答要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。<strong>通过条件：</strong> 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
+<p><strong>目标：</strong> 「做完的留在正文」这条规则只写一处，别处引用它（PRD-AI，<a href="decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。出处是 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节；document-standard 的 <a href="features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a>「做完的留在正文」引用它（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）。另外查 <code>docs/features/</code> 里每一张未决问题表：每一行的回答要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。<strong>通过条件：</strong> 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>skills/spec-organize/tests/test_tst_bn_finished_items.py</code>，不调用模型）。</p>
-<p>Result: pass 2026-12-27</p>
+<p>Result: pass 2026-12-28</p>
 <a id="tst-bo--做-spec-的事从-spec-write-开始"></a><h4 id="TST-BO">TST-BO — 做 spec 的事从 spec-write 开始</h4>
 <p><strong>目标：</strong> <code>skills/spec-write/SKILL.md</code> 写着起点和调用审查（PRD-J，<a href="decision-history/spec-driven-development-decision-history.html#ard-ei">ARD-EI</a>）。第 0 步和第 14 步写的，和 <a href="../skill-factory/features/spec-write/design/spec-write-design.html">spec-write design</a> 的 DSGN-G 一样；第 1 到 16 步的编号没有变；description 写着做 spec 的事从这里开始；spec-review 还能单独叫。<strong>通过条件：</strong> 七个测试都通过。它只查文字在不在；新用户第一次用的时候是不是真的这样走，由 skill-factory 的 TST-AG 看，还没跑，是 Unverified。</p>
 <p><strong>判定：</strong> Python（<code>skills/spec-organize/tests/test_tst_bo_spec_write_entry.py</code>，不调用模型）。</p>
@@ -4180,6 +4208,10 @@ flowchart TD
 <p><strong>目标：</strong> 跑用例的脚本（下面叫执行器）照 <a href="#ref-azt">REF-AZT</a> 算通过（PRD-I，<a href="decision-history/spec-driven-development-decision-history.html#ard-ej">ARD-EJ</a>）。跑语义案例的、跑 TST-F 的和跑可读性的执行器，用的是同一个函数。一个用例也没有时不算通过；只跑一个案例、改次数照常能用。<strong>通过条件：</strong> 这些测试都通过。它们用固定的回答，只查算法和接线；真实模型下能过多少，看 TST-F、TST-H、TST-I 自己的结果。</p>
 <p><strong>判定：</strong> Python，不调用模型：<code>python3 -m pytest tests/test_repeat_rule.py tests/test_semantic_cases.py tests/test_run_judged_cases.py</code>。</p>
 <p>Result: pass 2026-12-27</p>
+<a id="tst-bq--skill-里的标准和-spec-里的一样"></a><h4 id="TST-BQ">TST-BQ — skill 里的标准和 spec 里的一样</h4>
+<p><strong>目标：</strong> 文档标准只写一份（PRD-AG，<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）：<code>skills/spec-organize/SPEC-STANDARD.md</code> 是 document-standard 的 <a href="features/document-standard/design/SPEC-STANDARD.html">SPEC-STANDARD.md</a> 的副本。<strong>通过条件：</strong> 真实的两份逐字节一样；提交里只有其中一份改了时，<code>pre-commit</code> 钩子不让提交；build 把原文原样复制过去，再跑一次不再改；副本被手改过、或者不在时，<code>--check</code> 失败，并说出改哪一份、运行什么；原文不链到别的文件，标题里没有条款编号；标准里某个标了 MUST 的小节没有一条进清单时会报出来；辅助文件里的死链会报出来。</p>
+<p><strong>判定：</strong> Python，不调用模型：<code>skills/spec-organize/tests/test_build_spec_skills.py</code>，和 <code>skills/spec-organize/tests/test_checks.py</code> 的 <code>test_registry_provenance_reports_a_must_section_without_an_item</code>、<code>test_a_dead_link_in_a_supporting_file_is_reported</code>。</p>
+<p>Result: pass 2026-12-28</p>
 <a id="tst-aq--决定之间的依赖"></a><h4 id="TST-AQ">TST-AQ — 决定之间的依赖</h4>
 <p><strong>目标：</strong> 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>，PRD-AB）。</p>
 <p><strong>判定：</strong> Python（<code>test_decision_deps.py</code>；反例 <code>decision-deps</code>）。手工：在仓库的一份副本里打开 git 钩子，划掉 ARD-CQ 再提交，应当看到 ARD-DO 被点名、提交成功；给 ARD-DO 记一行「依赖复核」再提交，应当没有警告。</p>
@@ -4192,7 +4224,7 @@ flowchart TD
 <li>TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。</li>
 <li>TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。</li>
 <li>TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。</li>
-<li>TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP 不调用模型，随时可以跑。</li>
+<li>TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP、TST-BQ 不调用模型，随时可以跑。</li>
 <li>TST-Q：mock 执行。</li>
 <li>TST-L，然后 TST-K（报告要带上复核结果）。</li>
 <li>TST-J（可选）。</li>
@@ -4371,15 +4403,15 @@ flowchart TD
 </tr>
 <tr>
 <td>PRD-AG</td>
-<td>TST-BL（<code>REF</code> 编号和引用的格式）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I）</td>
+<td>TST-BL（<code>REF</code> 编号和引用的格式）；TST-BQ（文档标准只写一份，skill 里的是副本）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I）</td>
 </tr>
 <tr>
 <td>PRD-AH</td>
-<td>TST-BM（spec 和 skill 两边都写着这条规则）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，PRD-I）</td>
+<td>TST-BM（规则写在标准里，别处引用它）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，PRD-I）</td>
 </tr>
 <tr>
 <td>PRD-AI</td>
-<td>TST-BN（两边都写着这条规则；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，PRD-I）</td>
+<td>TST-BN（规则写在标准里，别处引用它；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，PRD-I）</td>
 </tr>
 </tbody></table>
 <p>document-standard 的 reader PRD：</p>
@@ -5002,6 +5034,11 @@ flowchart TD
 <td>2026-12-27</td>
 <td>按 ARD-EK 删减：TST-D 到 TST-I、TST-V 里历次运行和审查的经过删掉，留最近一次的结果、没通过的原因和等用户决定的事；TST-BM、BN、BO、BP 里测试逐项查哪几句话删掉；Test Scope 里术语表已有的两个词改成引用。用例、步骤、通过条件和结果都没有变；删掉的记录在 commit 4b05360b 的本篇里。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
+<tr>
+<td>0.18.0</td>
+<td>2026-12-28</td>
+<td>新增 TST-BQ：skill 里的标准和 spec 里的一样；TST-A 加上 <code>SPEC-STANDARD.md</code>；TST-BM、TST-BN 改成规则只写一处（ARD-EL）。这四个用例 2026-12-28 跑过，都通过。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/test-plan/spec-driven-development-test-plan.md</code></p>
@@ -5025,6 +5062,11 @@ flowchart TD
 <th>Date</th>
 <th>Decision</th>
 </tr></thead><tbody>
+<tr>
+<td>ARD-EL</td>
+<td>2026-12-27</td>
+<td>文档标准只写一份：规则写在 document-standard 的 <code>design/SPEC-STANDARD.md</code>，脚本把它原样复制进 skill，没有人改副本；中文 design 留编号、理由和放弃的方案</td>
+</tr>
 <tr>
 <td>ARD-EK</td>
 <td>2026-12-27</td>
@@ -5707,6 +5749,82 @@ flowchart TD
 </tr>
 </tbody></table>
 <h3 id="evidence-appendix">Evidence Appendix</h3>
+<a id="ard-el"></a>
+<a id="ard-el--文档标准只写一份"></a><h4 id="ARD-EL">ARD-EL — 文档标准只写一份</h4>
+<p><strong>Depends on:</strong> <a href="#ard-ef">ARD-EF</a>, <a href="#ard-ek">ARD-EK</a>, <a href="#ard-aj">ARD-AJ</a>, <a href="#ard-bn">ARD-BN</a>, skill-factory/ARD-S</p>
+<p><strong>原因。</strong> 同一套规则原来有两份：document-standard 的 design（中文）和 <code>skills/spec-organize/SPEC-STANDARD.md</code>（英文摘要），两份都靠手改。用户 2026-12-27 说：「SPEC-STANDARD 维护一套」，又说：「spec standard 这个规则其实就一份就够了。然后的话，skill 的话是 copy 这一份过来」。同一天逐条对照，两份大多一样，也找到几处说法不同：可读性的读者有没有术语表，划掉的内容能不能压缩，L1 里有没有「约束」，网页在提交前还是推送前重新生成。</p>
+<p><strong>规则。</strong></p>
+<ul>
+<li>规则的准确说法只写在一个文件里：document-standard 的 <code>design/</code> 目录下的英文 <a href="features/document-standard/design/SPEC-STANDARD.html">SPEC-STANDARD.md</a>。</li>
+<li><code>tools/build_spec_skills.py</code> 把它原样复制成 <code>skills/spec-organize/SPEC-STANDARD.md</code>。两份一个字节都不差。没有人改 skill 里的那一份。</li>
+<li>两份不一样时，<code>build_spec_skills.py --check</code> 失败，机械闸门和 CI 都会跑它。提交前的钩子 <code>pre-commit</code> 另外比对这次要提交的两份，不一样就不让提交。</li>
+<li>改了一条规则，在 <code>document-standard-design.md</code> 的 Change Log 加一行；<code>SPEC-STANDARD.md</code> 自己没有 Change Log。</li>
+<li>这个文件自己就完整：不链到别的文件，所以放在哪个目录里都能用。</li>
+<li><code>document-standard-design.md</code> 留着编号、标题、来源、理由、放弃的方案和帮人看懂的表；准确的条件和取值链到 <code>SPEC-STANDARD.md</code>。两边说法不一样时，以 <code>SPEC-STANDARD.md</code> 为准。</li>
+</ul>
+<p><strong>放弃的方案。</strong></p>
+<ul>
+<li>以中文 design 为准，英文摘要继续手改：就是现在的做法，两份已经说得不一样。</li>
+<li>由脚本或模型把中文翻成英文：每次结果可能不同，没法比对，规则会在翻译里变。</li>
+<li>skill 直接读 <code>docs/</code> 里的那一份：spec 和 skill 以后不在一处，文件一搬走规则就拿不到（skill-factory 的 ARD-S）。</li>
+<li>在复制出来的文件开头加一句「这是副本」：两份就不能逐字节比对。改为在原文开头写明哪一份能改，这句话在两处都成立。</li>
+<li>把整篇中文 design 换成英文文件：会丢掉理由和放弃的方案。</li>
+</ul>
+<p><strong>改了哪几句。</strong> <a href="#ard-ef">ARD-EF</a> 的「spec 和 skill 之间各写一遍」加一个例外：两边都要用整个文件时，写在 spec 里，由脚本复制。<a href="#ard-aj">ARD-AJ</a> 的「写在 <code>skills/spec-organize/SPEC-STANDARD.md</code>」改成写在 spec 里，skill 里的是副本。<a href="#ard-ci">ARD-CI</a> 放弃过「并进 SPEC-STANDARD.md」；现在哪类事实以谁为准的表和 L1 到 L4 的定义写进了标准，三份审查参考照旧。<a href="#ard-eg">ARD-EG</a> 和 <a href="#ard-eh">ARD-EH</a> 说的两处写法，现在是一处。<a href="#ard-h">ARD-H</a> 的 L1 加了几项，放弃的方案在删减时多一个例外，见下面 agent 定的几条。</p>
+<p><strong>MUST 清单的编号对照（<a href="#ard-ap">ARD-AP</a>）。</strong> 清单里有 46 条出自 <code>document-standard-design.md</code>，其中 40 条换了出处和文字，编号不变。另外 6 条是 DSGN-M 里重复别处的一行，规则都还在，编号停用，不再给别的规则用：</p>
+<table><thead><tr>
+<th>停用的编号</th>
+<th>原来的一行</th>
+<th>规则现在在哪一条</th>
+</tr></thead><tbody>
+<tr>
+<td>MUST-X</td>
+<td>DSGN-A 契约全部满足，包括编号永不改</td>
+<td>MUST-Q（编号永不改）和各节自己的条目</td>
+</tr>
+<tr>
+<td>MUST-AE</td>
+<td>新名字已经检查过撞车</td>
+<td>MUST-W</td>
+</tr>
+<tr>
+<td>MUST-AF</td>
+<td>正文改动遵守「改已有正文」</td>
+<td>MUST-U</td>
+</tr>
+<tr>
+<td>MUST-AI</td>
+<td>翻译副本不提交；留对照表和旧锚点；每条 ARD 都有说明</td>
+<td>MUST-F、MUST-R、MUST-V</td>
+</tr>
+<tr>
+<td>MUST-BB</td>
+<td>图不写正文没有的事实</td>
+<td>MUST-BA</td>
+</tr>
+<tr>
+<td>MUST-BJ</td>
+<td>DSGN-E 里标了 MUST 的条目都满足</td>
+<td>MUST-CC、MUST-L、MUST-BR、MUST-N 和 DSGN-E 的其他条目</td>
+</tr>
+</tbody></table>
+<p>document-standard-design 里带 MUST 的句子因此变少，它们搬进了 <code>SPEC-STANDARD.md</code>，不是删掉。</p>
+<p><strong>还有两份的。</strong> 这次只管 document-standard 的规则。<code>SPEC-STANDARD.md</code> 里 Research topics 一节仍是 research-standard design 的摘要，由 <a href="impl-plan/spec-driven-development-impl-plan.html#impl-bp--研究类的规则也只写一份">IMPL-BP</a> 接着做。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。<code>SPEC-PRESENTATION.md</code> 和 <code>SPEC-HTML-STANDARD.md</code> 也仍是手写的摘要。</p>
+<p><strong>代价。</strong> 规则的准确说法只有英文；读中文 design 的人要多点一次链接。</p>
+<p><strong>谁定的。</strong> 用户 2026-12-27 定的：标准只维护一份，skill 用的那一份是复制过去的。</p>
+<p>agent 定的，用户还没看过：</p>
+<ul>
+<li>这一份用英文，放在 document-standard 的 <code>design/</code> 目录，由已有的 build 脚本复制，不另写脚本。</li>
+<li>中文 design 留什么、换成链接的是什么。</li>
+<li>两份说法不一样的几处按哪一份：读者有术语表（<a href="#ard-bo">ARD-BO</a>）；划掉的内容留着，要压缩时先压它（<a href="#ard-cl">ARD-CL</a>）；L1 包括约束（<a href="#ard-h">ARD-H</a>）；提交前重新生成网页（<a href="#ard-cf">ARD-CF</a>）；只有有预测的研究才要 verification（research-standard 的 DSGN-I）。</li>
+<li>停用 6 个重复的 MUST 编号，不把它们挂到别的文字上。</li>
+<li>本地的 <code>report</code> 照样写 frontmatter；原来 DSGN-C 笼统地说不提交的文件都不需要。</li>
+<li>辅助文件（被 feature 文档引用、自己没有 <code>type:</code> 的文件）不需要 Change Log，改动记在引用它的文档里。<code>SPEC-STANDARD.md</code> 就是这样的文件；原来没有写明这一点。</li>
+<li>两个没定的问题记进 document-standard 的 <a href="features/document-standard/design/document-standard-design.html#open-questions">Open Questions</a>（QUES-K、QUES-L），不在这里定。</li>
+<li>不在任何别处写着的被放弃方案，删减时也留着；L1 加上原来只在 <code>CONTENT-PRIORITY.md</code> 里写着的几项：需求、业务规则、状态变化、和外部的交互、授权和权限规则、迁移约束，还有明确写出的性能保证。</li>
+<li>「说法变了就起一个新编号」只管决定。需求、规则小节、任务和用例原地改写，编号不变：标准的另外两条（正文直接改写；用例变了就改回 <code>not run</code>）本来就这样要求。</li>
+<li>去掉「子条款的编号只在本篇内使用」：<code>PIPE-E-A</code> 这样的编号早就被别的文档引用。</li>
+</ul>
 <a id="ard-ek"></a>
 <a id="ard-ek--删减-sdd-的-spec"></a><h4 id="ARD-EK">ARD-EK — 删减 SDD 的 spec</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-ee">ARD-EE</a>, <a href="#ard-ef">ARD-EF</a>, <a href="#ard-eg">ARD-EG</a>, <a href="#ard-eh">ARD-EH</a>, <a href="#ard-h">ARD-H</a></p>
@@ -5741,6 +5859,8 @@ flowchart TD
 <p><strong>规则没有少。</strong> 下面两篇里少了几句提到 MUST 或「必须」的话，都是说明和流水账，不是规则：<code>document-standard-design.md</code> 和 <code>spec-driven-development-impl-plan.md</code>。</p>
 <p><strong>放弃的方案。</strong> 全部按清单删，约剩 47,000 个汉字：会丢掉手工测试的步骤、只在一处写过的理由和一条隐私规则。</p>
 <p><strong>谁定的。</strong> 上表每一行都是用户 2026-12-27 逐项说的。哪一段属于哪一行，是 agent 判的。</p>
+<p><strong>Dependency review:</strong> ARD-EH、ARD-EG、ARD-EF、ARD-CI 2026-12-28 keep: 这四条只改了规则写在哪一处，删减的原则没有变（agent 判的，用户还没看过）。</p>
+<p><strong>Dependency review:</strong> ARD-H 2026-12-28 keep: 这次只给 L1 加了几项、给放弃的方案加了一个删减例外，L1 永远不删和删减的顺序没有变；本条的删减照旧（agent 判的，用户还没看过）。</p>
 <a id="ard-ej"></a>
 <a id="ard-ej--模型判的用例跑-3-次整套过-85"></a><h4 id="ARD-EJ">ARD-EJ — 模型判的用例跑 3 次，整套过 85%</h4>
 <p><strong>Depends on:</strong> <a href="#ard-cj">ARD-CJ</a>, <a href="#ard-r">ARD-R</a>, <a href="#ard-bo">ARD-BO</a>, <a href="#ard-dw">ARD-DW</a></p>
@@ -5791,6 +5911,7 @@ flowchart TD
 <li>wayfinder 的 description 和正文这次不改：description 仍写着每件 spec 的事都用它，正文仍有提交前问审查这一条。改不改留给用户定。</li>
 <li>仓库里第一个 feature 目录由谁建（spec-write 自己建，还是 walter-worker 的 feature create 命令），这次不改，留给用户定（<code>raw/review/2026-12-27-drift-triage.md</code> 的 D-104）。</li>
 </ul>
+<p><strong>Dependency review:</strong> ARD-AJ 2026-12-28 keep: 只改了标准写在哪个目录，spec-write 仍是入口，仍读 skill 里的那一份（agent 判的，用户还没看过）。</p>
 <a id="ard-eh"></a>
 <a id="ard-eh--做完的事留在正文带状态标记"></a><h4 id="ARD-EH">ARD-EH — 做完的事留在正文，带状态标记</h4>
 <p><strong>Depends on:</strong> <a href="#ard-cy">ARD-CY</a>, <a href="#ard-ao">ARD-AO</a>, <a href="#ard-bc">ARD-BC</a>, <a href="#ard-cr">ARD-CR</a>, <a href="#ard-ax">ARD-AX</a>, <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-h">ARD-H</a></p>
@@ -5811,6 +5932,8 @@ flowchart TD
 <li>这条规则定为 MUST，由 spec-write 执行，由 spec-review 检查；检查脚本不改。</li>
 <li>skill 一侧写在 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节，同一个文件夹里的文件引用它，别的 skill 各写一句。</li>
 </ul>
+<p><strong>后来的修改。</strong> 2026-12-28：准确的规则只写在 <code>SPEC-STANDARD.md</code> 的「Finished items stay」一节，DSGN-E 链过去，见 <a href="#ard-el">ARD-EL</a>。规则没有变。</p>
+<p><strong>Dependency review:</strong> ARD-H 2026-12-28 keep: 这次只给 L1 加了几项、给放弃的方案加了一个删减例外，L1 永远不删和删减的顺序没有变；做完的条目照旧不删（agent 判的，用户还没看过）。</p>
 <a id="ard-eg"></a>
 <a id="ard-eg--design-的代码细节写到哪一层"></a><h4 id="ARD-EG">ARD-EG — design 的代码细节写到哪一层</h4>
 <p><strong>Depends on:</strong> <a href="#ard-a">ARD-A</a>, <a href="#ard-h">ARD-H</a>, <a href="#ard-ci">ARD-CI</a>, <a href="#ard-cz">ARD-CZ</a>, <a href="#ard-ef">ARD-EF</a></p>
@@ -5841,6 +5964,9 @@ flowchart TD
 <li>skill 一侧写在 <code>SPEC-STANDARD.md</code> 第 2 章，别的 skill 文件引用它。</li>
 </ul>
 <p><strong>Dependency review:</strong> ARD-EF 2026-12-27 keep: ARD-EF 这次只加了一行，说 spec 和 skill 分开放现在是一条决定；本条用到的「spec 和 skill 两边各写一遍」没有变（agent 判的，用户还没看过）</p>
+<p><strong>后来的修改。</strong> 2026-12-28：准确的规则只写在 <code>SPEC-STANDARD.md</code> 的第 2 章，DSGN-H 链过去，见 <a href="#ard-el">ARD-EL</a>。六条规则没有变。</p>
+<p><strong>Dependency review:</strong> ARD-EF、ARD-CI 2026-12-28 keep: 引用的规则没有变，只加了「由脚本复制」这个例外；design 写到哪一层不受影响（agent 判的，用户还没看过）。</p>
+<p><strong>Dependency review:</strong> ARD-H 2026-12-28 keep: 这次只给 L1 加了几项、给放弃的方案加了一个删减例外，L1 永远不删和删减的顺序没有变；数据模型仍在 L1（agent 判的，用户还没看过）。</p>
 <a id="ard-ef"></a>
 <a id="ard-ef--一句话只写一处别处引用"></a><h4 id="ARD-EF">ARD-EF — 一句话只写一处，别处引用</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-eb">ARD-EB</a>, <a href="#ard-ac">ARD-AC</a>, skill-factory/ARD-J</p>
@@ -5865,6 +5991,7 @@ flowchart TD
 <p><strong>后来的修改。</strong> 2026-12-27：skill 这一侧的规则现在写在 <code>CONVENTIONS.md</code> 的 Citing 一节，所有 skill 共用的规则也只写在 <code>CONVENTIONS.md</code> 里，skill 引用它；<code>CONVENTIONS.md</code> 和 skill 一起部署。用户 2026-12-27 定的，见 skill-factory 的 <a href="../skill-factory/decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>。「skill 不引用 spec」和文件夹内用相对链接这两条没有变。</p>
 <p><strong>后来的修改。</strong> 2026-12-27：「原因」里说 spec 和 skill 以后分开放「还不是一条单独的决定」，现在是了：skill 不靠 spec 也完整，要用的规则、取值和格式都写在 skill 自己的文件里。用户 2026-12-27 定的（会话 3dad7f41），见 skill-factory 的 <a href="../skill-factory/decision-history/skill-factory-decision-history.html#ard-s">ARD-S</a>；「不靠 spec 也完整」这个说法是 agent 对用户原话的理解。<code>Spec:</code> 这类一行怎么办还没定，留着问用户。</p>
 <p><strong>Dependency review:</strong> ARD-DY 2026-12-27 keep: ARD-EH 只给不能省的内容加了一项，做完的条目和它的标记；本条用到的「一个事实只写一次」没有变（agent 判的）</p>
+<p><strong>后来的修改。</strong> 2026-12-28：「spec 和 skill 之间各写一遍」加一个例外：两边都要用整个文件时，写在 spec 里，由脚本原样复制进 skill，见 <a href="#ard-el">ARD-EL</a>。现在只有 <code>SPEC-STANDARD.md</code> 这样做。</p>
 <a id="ard-ee"></a>
 <a id="ard-ee--流程图都画全"></a><h4 id="ARD-EE">ARD-EE — 流程图都画全</h4>
 <p><strong>Depends on:</strong> <a href="#ard-dy">ARD-DY</a>, <a href="#ard-di">ARD-DI</a>, <a href="#ard-eb">ARD-EB</a></p>
@@ -6245,6 +6372,7 @@ flowchart TD
 <p>它们支撑审查里的具体检查，不是写作标准，spec-write 不必读。</p>
 <p><strong>放弃的方案。</strong> 并进 SPEC-STANDARD.md：标准文件变长，写作时又用不到。</p>
 <p><strong>后来的修改。</strong> 2026-12-27：<code>SPEC-SCOPE.md</code> 里「design 不写什么」的清单搬到了 <code>SPEC-STANDARD.md</code> 的第 2 章，<code>SPEC-SCOPE.md</code> 改成引用它；三份审查参考照旧，见 <a href="#ard-eg">ARD-EG</a>。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：哪类事实以谁为准的表和 L1 到 L4 的定义写进了 <code>SPEC-STANDARD.md</code>，写作时也用得到；三份审查参考照旧，和标准不一样时以标准为准，见 <a href="#ard-el">ARD-EL</a>。</p>
 <a id="ard-ch"></a>
 <a id="ard-ch--wayfinder-负责进度规则"></a><h4 id="ARD-CH">ARD-CH — wayfinder 负责进度规则</h4>
 <p><strong>原因。</strong> spec-pipeline 不再是入口 skill 以后，pipeline design 的 PIPE-A-D、PIPE-A-E、PIPE-A-F、PIPE-H、PIPE-E-A 没有 skill 负责。</p>
@@ -6508,6 +6636,7 @@ flowchart TD
 <p>使用者从 spec-write 和 spec-review 进入。路径、权限、写什么、证据这些规则写在 <code>skills/spec-organize/SPEC-STANDARD.md</code>；文字、格式、表格这些表达规则写在 <code>skills/spec-html-standard/SPEC-PRESENTATION.md</code>。spec-organize 和 spec-pipeline 不再是入口。推翻 ARD-AB。原因：四个 skill 让使用者不知道该从哪个开始；写和审两个动作已经覆盖全部场景。</p>
 <p><strong>后来的修改。</strong> 标准文件现在是三份：加了讲 HTML 页面的 <code>SPEC-HTML-STANDARD.md</code>（见 <a href="#ard-ch">ARD-CH</a> 的重述）。</p>
 <p><strong>后来的修改。</strong> 2026-12-27：「使用者从 spec-write 和 spec-review 进入」一句已由 <a href="#ard-ei">ARD-EI</a> 改为：做 spec 的事从 spec-write 开始，提交前由它问要不要审查，用户同意就由它调用 spec-review；spec-review 仍可单独叫。</p>
+<p><strong>后来的修改。</strong> 2026-12-28：<code>SPEC-STANDARD.md</code> 写在 document-standard 的 <code>design/</code> 目录，<code>skills/spec-organize/</code> 下的是脚本复制的副本，见 <a href="#ard-el">ARD-EL</a>。</p>
 <a id="ard-ai"></a>
 <a id="ard-ai--那一次合并是授权的大改"></a><h4 id="ARD-AI">ARD-AI — 那一次合并是授权的大改</h4>
 <p>人明确授权了一次性合并 SDD 的 spec 文档。那一批允许超过 10 行或 200 字符的改动，之后恢复上限。</p>
@@ -6596,7 +6725,7 @@ flowchart TD
 <a id="ard-h--内容分四个优先级l1-永远不删"></a><h4 id="ARD-H">ARD-H — 内容分四个优先级，L1 永远不删</h4>
 <p>L1 是决定性内容：行为、接口约定、不变量、约束、错误处理、安全规则、架构边界、不在范围内的事项、前提假设、兼容性约束、未决问题。L2 是理由，L3 是放弃的方案，L4 是参考资料。文档需要瘦身时，先删 L4，再删 L3，再压缩 L2，L1 永远不删。</p>
 <p>「不在范围内」「前提假设」「兼容性约束」「未决问题」归在 L1 而不是 L2，因为丢掉其中任何一项，实现会和丢掉一条需求一样出错。如果一个事实的权威出处在别的文档，这里只能放链接（L4），不能复述一遍。</p>
-<p><strong>后来的修改。</strong> 2026-12-27：L1 加上数据模型，见 <a href="#ard-eg">ARD-EG</a>。2026-12-27：删减顺序加一个例外，做完的条目和它的标记不删，见 <a href="#ard-eh">ARD-EH</a>。</p>
+<p><strong>后来的修改。</strong> 2026-12-27：L1 加上数据模型，见 <a href="#ard-eg">ARD-EG</a>。2026-12-27：删减顺序加一个例外，做完的条目和它的标记不删，见 <a href="#ard-eh">ARD-EH</a>。2026-12-28：L1 加上原来只在 <code>CONTENT-PRIORITY.md</code> 里写着的几项，例如需求、业务规则和状态变化；没有在别处写着的放弃方案，删减时也留着，见 <a href="#ard-el">ARD-EL</a>。</p>
 <a id="ard-g"></a>
 <a id="ard-g--分篇的命名"></a><h4 id="ARD-G">ARD-G — 分篇的命名</h4>
 <pre><code>payment-design-authorization.md        design 分篇：名词，没有顺序
@@ -7089,6 +7218,11 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <td>4.9.0</td>
 <td>2026-12-27</td>
 <td>新增 ARD-EK：删减 SDD 的 spec，准确第一，可读第二，字数最后（用户 2026-12-27）；复核后保留 ARD-DY、ARD-EB、ARD-EE、ARD-EF、ARD-EG、ARD-EH、ARD-H（agent 判的）。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>4.10.0</td>
+<td>2026-12-28</td>
+<td>新增 ARD-EL：文档标准只写一份；ARD-EF、ARD-EG、ARD-EH、ARD-CI、ARD-AJ、ARD-H 各加「后来的修改」；复核后保留 ARD-EG、ARD-EH、ARD-EI、ARD-EK（agent 判的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table>
 </div>
@@ -8006,7 +8140,7 @@ flowchart TD
 <div class="md-body">
 <h2 id="document-standard-document-standardprd-入口">Document Standard（PRD 入口）</h2>
 <h3 id="document-standard-overview">Overview</h3>
-<p>document-standard 规定 spec 文档怎么写：有哪几种文档、放在哪里、文件怎么命名、编号怎么起、什么内容不能删。这些要求本身已经写在 <a href="prd/spec-driven-development-prd.html">parent PRD</a> 里（PRD-B 到 PRD-F，以及 PRD-M 的可读性要求），具体做法写在 <a href="features/document-standard/design/document-standard-design.html">document-standard design</a>。</p>
+<p>document-standard 规定 spec 文档怎么写：有哪几种文档、放在哪里、文件怎么命名、编号怎么起、什么内容不能删。这些要求本身已经写在 <a href="prd/spec-driven-development-prd.html">parent PRD</a> 里（PRD-B 到 PRD-F，以及 PRD-M 的可读性要求），准确的规则写在 <a href="features/document-standard/design/SPEC-STANDARD.html">SPEC-STANDARD.md</a>，理由写在 <a href="features/document-standard/design/document-standard-design.html">document-standard design</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）。</p>
 <p>本篇是入口文件。按 <a href="decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>，一种文档拆成分篇时，必须有一个入口文件链到各分篇。</p>
 <h3 id="document-standard-goals-and-success-metrics">Goals and Success Metrics</h3>
 <p>本篇没有单独的目标，目标见各分篇和 parent PRD。</p>
@@ -8047,14 +8181,20 @@ flowchart TD
 <td>2026-12-26</td>
 <td>开始用三段版本号（SDD 的 ARD-DN）</td>
 </tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-28</td>
+<td>Overview 写明规则和理由各在哪个文件（ARD-EL）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design.md</code></p>
 <h2 id="document-standard-document-standard--文档标准">Document Standard — 文档标准</h2>
 <p>本篇规定 <code>docs/features/</code> 下的 feature 文档怎么写：有哪几种文档、放在哪、叫什么名字、最长多少行、开头写什么、必须有哪些章节、编号怎么起、出现矛盾以谁为准。本篇不规定 skill 怎么拆文件、怎么加载这些规则，那属于实现。</p>
+<p>规则的准确说法只写一处，在同一个目录的英文文件 <a href="features/document-standard/design/SPEC-STANDARD.html">SPEC-STANDARD.md</a>；skill 用的那一份由脚本从它复制。本篇讲每一组规则管什么、为什么这样定、放弃了什么，要查准确的条件和取值时点进去看；本篇里「例如」后面的只是例子，不是全部。两边说法不一样时，以 <code>SPEC-STANDARD.md</code> 为准（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）。</p>
 <p>相关文档：</p>
 <ul>
 <li>写 spec 分几个阶段，见 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md">pipeline design</a>。</li>
-<li>怎么测试，见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill；本篇的每条 MUST 都收进 MUST 清单，由测试逐条检查。</li>
+<li>怎么测试，见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。被测的是 spec-write、spec-review 和 wayfinder 三个 skill；<code>SPEC-STANDARD.md</code> 的 MUST 收进 MUST 清单，由测试逐条检查。</li>
 <li>术语和缩写，见 <a href="design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</li>
 </ul>
 <p>本篇的规则小节用 DSGN 编号，只在 document-standard 这个 feature 内有效：</p>
@@ -8134,7 +8274,7 @@ flowchart TD
 <h3 id="document-standard-solution">Solution</h3>
 <p>用一份契约规定所有文档共同遵守的格式，再用几条补充规则处理语义和流程上的问题。每条讲什么，见开头的编号表：</p>
 <ul>
-<li><strong>契约（DSGN-A，包含 DSGN-B 到 DSGN-F）</strong>：大多数 MUST 规则在这里，脚本可以自动检查。</li>
+<li><strong>契约（DSGN-A，包含 DSGN-B 到 DSGN-F）</strong>：大多数 MUST 规则属于这一组，准确说法在 <code>SPEC-STANDARD.md</code>；其中格式类的由脚本自动检查。</li>
 <li><strong>补充规则（DSGN-G 到 DSGN-L）</strong>：这些多数要靠 spec-review 判断。</li>
 <li><strong>质量门槛（DSGN-M）</strong>：把上面的规则分成 MUST 和 NICE。</li>
 </ul>
@@ -8146,7 +8286,8 @@ flowchart TD
 </ul>
 <h3 id="document-standard-implementation-decisions">Implementation Decisions</h3>
 <ul>
-<li>本篇的规则会摘要写进 <code>SPEC-STANDARD.md</code> 和 <code>SPEC-PRESENTATION.md</code>；reader design 的规则摘要写进 <code>SPEC-HTML-STANDARD.md</code>。spec-write 和 spec-review 读的是这三份摘要（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。摘要和本篇不一致时，先改本篇，再改摘要。</li>
+<li>规则写在本目录的 <code>SPEC-STANDARD.md</code>，<code>tools/build_spec_skills.py</code> 把它原样复制成 <code>skills/spec-organize/SPEC-STANDARD.md</code>，两份不一样时检查失败（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）。没有人改 skill 里的那一份。改了一条规则，在本篇的 Change Log 加一行，因为 <code>SPEC-STANDARD.md</code> 自己没有 Change Log。</li>
+<li>另外两份标准文件还是手写的摘要：<code>SPEC-PRESENTATION.md</code> 摘要本篇的表达规则（例如可读性和插图），<code>SPEC-HTML-STANDARD.md</code> 摘要 reader design。spec-write 和 spec-review 读这三份（<a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a> 重述 ARD-BX）。这两份和 design 不一致时，先改 design，再改摘要；<code>SPEC-PRESENTATION.md</code> 和 <code>SPEC-STANDARD.md</code> 说法不一样时，以 <code>SPEC-STANDARD.md</code> 为准。</li>
 <li>格式类的 MUST 由检查脚本执行；内容类的问题由 spec-review 报告。</li>
 <li>本篇是一份纯标准，「子问题归属表」不适用（pipeline design 的 PIPE-L 允许这样注明）。还没定的事项和它们的负责人见 <a href="#open-questions">Open Questions</a>。</li>
 </ul>
@@ -8181,182 +8322,47 @@ flowchart TD
 <li>进度快照：<code>.../document-standard/raw/state/state-&lt;YYYY-MM-DD&gt;.md</code></li>
 <li>同级的另一个 sub-feature：<code>.../pipeline/design/pipeline-design.md</code></li>
 </ul>
-<p><strong>文件名规则（MUST）。</strong> 提交的文档必须放在对应类型的目录里，文件名以 <code>&lt;f&gt;-&lt;type&gt;</code> 开头。有两种例外：<code>raw/</code> 下的文件；被某篇文档引用的辅助文件，它放在 <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;来源名&gt;.md</code>，行数上限和它所在的类型相同。不允许单独建一个 <code>reference/</code> 类型；外部资料放在辅助文件里，或者放进 <code>raw/</code>。</p>
-<p>六种类型，每种放在哪、叫什么；第七种 <code>report</code> 是 2026-12-12 加的（DSGN-O）。研究类题目另有五种类型，见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a>：</p>
+<p><strong>文件名规则。</strong> 提交的文档放在它那种类型的目录里，文件名以 <code>&lt;f&gt;-&lt;type&gt;</code> 开头。例外有两种：<code>raw/</code> 下的草稿，和辅助文件，也就是被正式文档引用、自己没有 <code>type</code> 的 .md 文件。入口文件和分篇怎么命名、辅助文件的准确条件，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#path--filename-must">Path &amp; filename</a>。不单独建 <code>reference/</code> 类型，外部资料放在辅助文件或 <code>raw/</code> 里。</p>
+<p>六种类型各写什么；第七种 <code>report</code> 是 2026-12-12 加的（DSGN-O）。研究类题目另有五种类型，见 <a href="features/research-standard/design/research-standard-design.html">research-standard design</a>：</p>
 <table><thead><tr>
 <th>类型</th>
 <th>写什么</th>
-<th>目录</th>
-<th>入口文件名</th>
-<th>分篇文件名</th>
 </tr></thead><tbody>
 <tr>
 <td><code>prd</code></td>
 <td>做什么、为什么</td>
-<td><code>docs/features/&lt;f&gt;/prd/</code></td>
-<td><code>&lt;f&gt;-prd.md</code></td>
-<td><code>&lt;f&gt;-prd-&lt;名词&gt;.md</code></td>
 </tr>
 <tr>
 <td><code>design</code></td>
 <td>怎么做</td>
-<td><code>docs/features/&lt;f&gt;/design/</code></td>
-<td><code>&lt;f&gt;-design.md</code></td>
-<td><code>&lt;f&gt;-design-&lt;名词&gt;.md</code></td>
 </tr>
 <tr>
 <td><code>impl-plan</code></td>
 <td>任务和先后顺序</td>
-<td><code>docs/features/&lt;f&gt;/impl-plan/</code></td>
-<td><code>&lt;f&gt;-impl-plan.md</code></td>
-<td><code>&lt;f&gt;-impl-plan-&lt;两位序号&gt;-&lt;阶段&gt;.md</code></td>
 </tr>
 <tr>
 <td><code>test-plan</code></td>
 <td>怎么验证</td>
-<td><code>docs/features/&lt;f&gt;/test-plan/</code></td>
-<td><code>&lt;f&gt;-test-plan.md</code></td>
-<td><code>&lt;f&gt;-test-plan-&lt;范围&gt;.md</code></td>
 </tr>
 <tr>
 <td><code>decision-history</code></td>
 <td>所有决定</td>
-<td><code>docs/features/&lt;f&gt;/decision-history/</code></td>
-<td><code>&lt;f&gt;-decision-history.md</code></td>
-<td><code>&lt;f&gt;-decision-history-&lt;两位序号&gt;-&lt;时期&gt;.md</code></td>
 </tr>
 <tr>
 <td><code>how-to</code></td>
 <td>怎么使用、怎么运维</td>
-<td><code>docs/features/&lt;f&gt;/how-to/</code></td>
-<td><code>&lt;f&gt;-how-to.md</code></td>
-<td><code>&lt;f&gt;-how-to-&lt;场景&gt;.md</code></td>
 </tr>
 <tr>
 <td><code>report</code></td>
 <td>一件已经发生的事的起因、经过、结果</td>
-<td><code>docs/features/&lt;f&gt;/report/</code></td>
-<td><code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code></td>
-<td>没有入口文件，一件事一个文件</td>
 </tr>
 </tbody></table>
-<p>前六种都要提交到 git，都可以拆分篇；<code>report</code> 见 <a href="#dsgn-o--report-怎么写">DSGN-O</a>。有分篇时，必须有入口文件 <code>&lt;f&gt;-&lt;type&gt;.md</code>，入口文件链到各分篇（MUST，<a href="decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）。分篇的命名规则：prd、design、test-plan、how-to 用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 用「序号加阶段或时期」，因为它们有先后顺序（<a href="decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
-<p><strong>行数（MUST）。</strong> parent PRD 的 PRD-D 规定，除 decision-history 外，任何文档不超过 1,000 行；流程图代码不计入，见表下面。各类型的具体数字：</p>
-<table><thead><tr>
-<th>类型</th>
-<th>建议行数</th>
-<th>上限（MUST）</th>
-</tr></thead><tbody>
-<tr>
-<td><code>prd</code></td>
-<td>150–400</td>
-<td>800</td>
-</tr>
-<tr>
-<td><code>design</code></td>
-<td>200–500；整体架构类 500–900</td>
-<td>1,000</td>
-</tr>
-<tr>
-<td><code>impl-plan</code></td>
-<td>100–500</td>
-<td>1,000</td>
-</tr>
-<tr>
-<td><code>test-plan</code></td>
-<td>200–600</td>
-<td>800</td>
-</tr>
-<tr>
-<td><code>decision-history</code></td>
-<td>不设</td>
-<td>不设（<a href="decision-history/spec-driven-development-decision-history.html#ard-e">ARD-E</a>）</td>
-</tr>
-<tr>
-<td><code>how-to</code></td>
-<td>100–350</td>
-<td>600</td>
-</tr>
-<tr>
-<td><code>report</code></td>
-<td>100–400</td>
-<td>800</td>
-</tr>
-<tr>
-<td><code>raw/</code> 下的文件</td>
-<td>最好不超过 2,000</td>
-<td>不设</td>
-</tr>
-</tbody></table>
-<p>上限包括 frontmatter 和 Change Log。Mermaid 流程图代码块里的行不计入，所以流程图可以直接画在 design 里；别的 Mermaid 图照常计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）。<code>## Open Questions</code> 一节里表格的行也不计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。这里的流程图代码块，开头一行正好是三个反引号加 <code>mermaid</code>，里面的图以 <code>flowchart</code> 或 <code>graph</code> 开头，图的前面可以有空行和以 <code>%%</code> 开头的注释或配置；整块连同开头和结尾两行都不计入。写在别的代码块里当例子的流程图照常计入，代码块没有写结尾一行的也照常计入。</p>
-<p>超过上限就算失败，处理方法是：</p>
-<ol>
-<li>先按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减。为了凑行数删掉 L1，本身就是错误。decision-history 不删条目，只能拆分篇。</li>
-<li>删减后仍然超过，就拆成分篇。按业务边界、领域、负责人、生命周期或时间段来拆，不要按行数机械地切。</li>
-<li>入口文件必须链到各分篇（ARD-BQ）。拆分时如果名字撞车，见 <a href="#dsgn-k--名字撞车时怎么处理">DSGN-K</a>。</li>
-</ol>
-<p><strong><code>raw/</code> 目录。</strong> <code>raw/</code> 放本地草稿，在 <code>.gitignore</code> 里用 <code>docs/features/**/raw/</code> 排除；两个星号表示任意层级，sub-feature 下的 <code>raw/</code> 也被排除。这里的文件不需要 frontmatter、Change Log，也不进 INDEX（<a href="#dsgn-c--不能提交的文件">DSGN-C</a>）。草稿里的结论要正式写进文档时，在正式文档里写结论并链到草稿。草稿可以作为依据，即使其他读者打不开（<a href="decision-history/spec-driven-development-decision-history.html#ard-bw">ARD-BW</a>）；但它不是权威出处，权威的是写进正式文档的那句结论。</p>
-<table><thead><tr>
-<th>子目录</th>
-<th>放什么</th>
-<th>文件名</th>
-</tr></thead><tbody>
-<tr>
-<td><code>raw/research/</code></td>
-<td>调研的原始输出</td>
-<td><code>&lt;主题&gt;.md</code></td>
-</tr>
-<tr>
-<td><code>raw/review/</code></td>
-<td>AI 临时做的审查记录</td>
-<td><code>&lt;YYYY-MM-DD&gt;-&lt;审查者&gt;-&lt;对象&gt;.md</code></td>
-</tr>
-<tr>
-<td><code>raw/design/</code></td>
-<td>还没写进正式 design 的草稿</td>
-<td><code>&lt;YYYY-MM-DD&gt;-&lt;对象&gt;.md</code></td>
-</tr>
-<tr>
-<td><code>raw/evidence/</code></td>
-<td>证据、工具输出</td>
-<td><code>&lt;YYYY-MM-DD&gt;-&lt;简称&gt;.md</code></td>
-</tr>
-<tr>
-<td><code>raw/discussion/</code></td>
-<td>讨论记录（可选）</td>
-<td><code>&lt;主题&gt;.md</code></td>
-</tr>
-<tr>
-<td><code>raw/state/</code></td>
-<td>进度快照，用来在长对话被压缩后恢复上下文</td>
-<td><code>state-&lt;YYYY-MM-DD&gt;.md</code>（最多 400 行）；SDD 的进度放在私有 tracker，不放这里（parent ARD-CT）</td>
-</tr>
-</tbody></table>
-<p>旧项目里直接放在 feature 根目录的 <code>state/</code>、<code>research/</code>、<code>discussion/</code>，挪进 <code>raw/</code>。本地的工单放在仓库外的 <code>~/.ww/tracker/&lt;feature&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）。</p>
+<p>前六种都要提交到 git，都可以拆分篇，有分篇时要有入口文件（<a href="decision-history/spec-driven-development-decision-history.html#ard-bq">ARD-BQ</a>）；<code>report</code> 见 <a href="#dsgn-o--report-怎么写">DSGN-O</a>。prd、design、test-plan、how-to 的分篇用名词，说明这篇讲哪个方面；impl-plan 和 decision-history 的分篇用「序号加阶段或时期」，因为它们有先后顺序（<a href="decision-history/spec-driven-development-decision-history.html#ard-g">ARD-G</a>）。</p>
+<p><strong>行数。</strong> 超过上限就算失败，例如 design 最多 1,000 行。这时先压缩和删减（<a href="#dsgn-i--内容的四个优先级">DSGN-I</a>）；仍然超过，就按业务、领域这样的边界拆成分篇，不按行数切。各类型的上限和建议行数、哪些行不计入，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#size-must">Size</a>。流程图代码不计入，所以流程图可以直接画在 design 里（<a href="decision-history/spec-driven-development-decision-history.html#ard-dh">ARD-DH</a>）；未决问题表的行也不计入（<a href="decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>）。decision-history 不设上限（<a href="decision-history/spec-driven-development-decision-history.html#ard-e">ARD-E</a>），因此不删条目，只能拆分篇。为了凑行数删掉 L1，本身就是错误（<a href="#dsgn-i--内容的四个优先级">DSGN-I</a>）。</p>
+<p><strong><code>raw/</code> 目录。</strong> <code>raw/</code> 放本地草稿，不提交。它有六个子目录，例如 <code>research/</code> 放调研，<code>review/</code> 放审查记录。各放什么、文件怎么命名，旧项目里的草稿和本地工单放在哪，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#path--filename-must">Path &amp; filename</a>。本地工单放在仓库外面，位置是另一个仓库 walter-worker 定的（它的 install-and-uninstall 这个 feature 的 DSGN-E，不是本篇的 DSGN-E）。草稿可以作为依据，即使其他读者打不开（<a href="decision-history/spec-driven-development-decision-history.html#ard-bw">ARD-BW</a>）；但它不是权威出处，权威的是写进正式文档的那句结论。SDD 的进度放在私有 tracker，不放 <code>raw/state/</code>（parent ARD-CT）。</p>
 <a id="document-standard-dsgn-c--不能提交的文件"></a><h5 id="document-standard-DSGN-C">DSGN-C — 不能提交的文件</h5>
-<table><thead><tr>
-<th>路径</th>
-<th>说明</th>
-</tr></thead><tbody>
-<tr>
-<td><code>docs/features/&lt;f&gt;/raw/**</code></td>
-<td>整个草稿目录，包括 <code>raw/state/</code></td>
-</tr>
-<tr>
-<td><code>docs/features/&lt;f&gt;/report/**</code></td>
-<td>默认不提交；用户明说要提交的那一份除外（DSGN-O）</td>
-</tr>
-<tr>
-<td><code>docs/state/</code></td>
-<td>名字没定时的草稿；里面的旧地图怎么处理，见 pipeline design 的 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-h--旧的本地地图">PIPE-H-H</a></td>
-</tr>
-<tr>
-<td><code>.scratch/&lt;feature&gt;/</code></td>
-<td>旧的工单等临时文件；现在放在哪，见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a></td>
-</tr>
-</tbody></table>
-<p>这些路径必须写进 <code>.gitignore</code> 或用等效的办法排除。误提交算违反 DSGN-M 的 MUST。这些文件不需要 frontmatter、Change Log，也不进 INDEX。</p>
-<p><strong>本地翻译副本（MUST）。</strong> <code>&lt;name&gt;.&lt;lang&gt;.md</code> 这样的翻译副本只放在本地，不提交。副本开头写明以 <code>&lt;name&gt;.md</code> 为准；副本里的标题可以翻译（<a href="decision-history/spec-driven-development-decision-history.html#ard-au">ARD-AU</a>）。</p>
+<p>不提交的有四类：<code>raw/</code> 里的草稿；<code>report</code>，用户明说要提交的那一份除外（DSGN-O）；feature 的名字没定时的草稿 <code>docs/state/</code>（里面的旧地图怎么处理，见 pipeline design 的 <a href="../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-h--旧的本地地图">PIPE-H-H</a>）；旧的本地工单 <code>.scratch/</code>。这些路径写进 <code>.gitignore</code>；提交了其中的文件就算失败。准确的路径和例外，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#path--filename-must">Path &amp; filename</a>。</p>
+<p>本地翻译副本，也就是 <code>&lt;name&gt;.&lt;lang&gt;.md</code> 这样的译文，也不提交；它的开头写明以 <code>&lt;name&gt;.md</code> 为准，规则在同一节（<a href="decision-history/spec-driven-development-decision-history.html#ard-au">ARD-AU</a>）。</p>
 <a id="document-standard-dsgn-d--index-和-book"></a><h5 id="document-standard-DSGN-D">DSGN-D — INDEX 和 book</h5>
 <p><code>docs/features/</code> 里已提交的文档是唯一的真相来源。INDEX 和 book 都是从它们派生出来的，不用 DSGN-E 的 frontmatter 和 Change Log，也不能在里面写新的决定。</p>
 <table><thead><tr>
@@ -8379,12 +8385,12 @@ flowchart TD
 <p><strong>INDEX 怎么维护：</strong></p>
 <ul>
 <li>整个文件由脚本重新生成。要改内容就改生成脚本或模板，不要长期手工一行行改。</li>
-<li>任何已提交的文档新建、移动、改名、删除之后，都要重新生成 INDEX，并且和那次文档改动一起推送。</li>
+<li>任何已提交的文档新建、移动、改名、删除之后，都要重新生成 INDEX，并且和那次文档改动一起提交。</li>
 <li>只列已提交的文档，包括 sub-feature 的文档；不列 <code>raw/</code> 和 <code>.scratch/</code>。</li>
 <li>按 feature 分块，块内按类型排序：prd、design、impl-plan、test-plan、decision-history。链接写成相对 <code>docs/</code> 的路径。</li>
-<li>质量要求（MUST）：磁盘上有、INDEX 里没列的，叫孤立文档；INDEX 里列了、磁盘上没有的，叫死链。两种都不允许。</li>
+<li>孤立文档（磁盘上有、INDEX 里没列）和死链都不允许，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#index--book-must">INDEX / book</a>。</li>
 </ul>
-<p><strong><code>docs/book/</code> 是什么。</strong> 它是从 feature 文档组装出来的摘要层，用短说明写清每份 PRD、design、计划覆盖什么、结论是什么、去哪里读全文，主要帮 AI 检索和挑选要读的文档。人和 AI 先扫 book，再打开原文。book 不是真相来源，不是全文拷贝，也不能和原文各自手工维护同一个事实。</p>
+<p><strong><code>docs/book/</code> 是什么。</strong> 它是从 feature 文档组装出来的摘要层，用短说明写清每份 PRD、design、计划覆盖什么、结论是什么、去哪里读全文，主要帮 AI 检索和挑选要读的文档。人和 AI 先扫 book，再打开原文。这一层摘要现在还没有，<code>docs/book/</code> 下的文档页面只有 <code>docs/book/html/</code> 里的网页；还要不要做没有定，见 <a href="#open-questions">QUES-K</a>。book 不是真相来源，不是全文拷贝，也不能和原文各自手工维护同一个事实。</p>
 <p><strong>book 写什么：</strong></p>
 <ul>
 <li>每条摘要都链到对应的原文路径。</li>
@@ -8393,7 +8399,7 @@ flowchart TD
 </ul>
 <p><strong>book 什么时候更新：</strong></p>
 <ul>
-<li>改了 <code>docs/features/</code> 下已提交的 markdown，commit 前必须重新生成 book（网页）和 INDEX（<a href="decision-history/spec-driven-development-decision-history.html#ard-cf">ARD-CF</a>）。具体用 pre-push hook、CI 还是手动，属于实现。本标准只要求远端能看到的文档和 book、INDEX 保持同步，避免 AI 在 GitHub 上读到新 spec，摘要却还是旧的。</li>
+<li>改了 <code>docs/features/</code> 下已提交的 markdown，commit 之前重新生成 book（网页）和 INDEX，规则见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#index--book-must">INDEX / book</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-cf">ARD-CF</a>）。由钩子还是手动去跑，属于实现，但都在 commit 之前做完，让提交的网页和 markdown 一致。这样 AI 在 GitHub 上不会读到新 spec 配旧网页。</li>
 <li>draft 和 final 一样：改了就重新生成，不再有 draft 例外（ARD-CF）。</li>
 </ul>
 <p><strong>其他：</strong></p>
@@ -8404,53 +8410,15 @@ flowchart TD
 </ul>
 <p>另外两个不算 feature 文档的文件，同样不用 frontmatter，检查只看链接：<code>CONTEXT.md</code>（领域术语表）和 <code>README.md</code>（仓库说明）。</p>
 <a id="document-standard-dsgn-e--格式"></a><h5 id="document-standard-DSGN-E">DSGN-E — 格式</h5>
-<p><strong>frontmatter（MUST）。</strong> 每篇已提交的文档开头都有：</p>
-<pre><code>---
-feature: &lt;feature-name&gt;
-type: prd | design | impl-plan | test-plan | decision-history | how-to | report
-state: draft | final
-final_date: YYYY-MM-DD   # state 是 final 时必填
----</code></pre>
-<p>可选字段：<code>spec_id</code>、<code>version</code>、<code>health</code>（<code>active</code>、<code>stale</code> 或 <code>deprecated</code>）、<code>owner</code>、<code>last_verified</code>、<code>audience</code>（<code>internal</code> 或 <code>external</code>，<a href="decision-history/spec-driven-development-decision-history.html#ard-al">ARD-AL</a>）。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="features/research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
-<p><strong>必需章节（MUST）。</strong> 每种文档必须有下面这些 <code>##</code> 章节，标了「可省」的除外。标题用英文原文，不翻译、不编号、不改名；必需的不删；可以另外加章节。比如把 Overview 写成 <code>## 1. 概述</code> 就违反规则。其他章节只有写有序步骤时才编号；例外是 Problem Statement 下面作者原话的小标题可以保留编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</p>
-<table><thead><tr>
-<th>类型</th>
-<th>必需章节</th>
-</tr></thead><tbody>
-<tr>
-<td><code>prd</code></td>
-<td>Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed。可省：User Stories</td>
-</tr>
-<tr>
-<td><code>design</code></td>
-<td>Problem Statement, Solution, Design, Out of Scope, Open Questions。可省：User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility</td>
-</tr>
-<tr>
-<td><code>impl-plan</code></td>
-<td>Global Constraints, Acceptance Criteria，以及每个任务一节 <code>## IMPL-*</code></td>
-</tr>
-<tr>
-<td><code>test-plan</code></td>
-<td>Test Cases, Test Execution Order, Expected Pass Threshold</td>
-</tr>
-<tr>
-<td><code>decision-history</code></td>
-<td>Decision Log, Evidence Appendix</td>
-</tr>
-<tr>
-<td><code>how-to</code></td>
-<td>Overview, Prerequisites, Steps, Verification</td>
-</tr>
-<tr>
-<td><code>report</code></td>
-<td>Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix</td>
-</tr>
-</tbody></table>
+<p><strong>frontmatter。</strong> 每篇已提交的文档开头都有。每篇都要写的是 <code>feature</code>、<code>type</code> 和 <code>state</code>，例如 <code>state: draft</code>；定稿的还要写日期。其余字段可选。全部字段和取值，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#frontmatter-must">Frontmatter</a>。表示文档健康状况的字段叫 <code>health</code>，不叫 <code>status</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-d">ARD-D</a>）。研究类题目的 <code>type</code> 取值和必需章节见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-b--文档类型目录文件名行数上限">DSGN-B</a>、<a href="features/research-standard/design/research-standard-design.html#dsgn-d--每种文档的必需章节">DSGN-D</a>。</p>
+<p><strong>必需章节。</strong> 每种文档有固定的 <code>##</code> 章节。标题照写英文原文，不翻译、不编号、不改名；可以另外加章节。例如 design 要有 Problem Statement、Solution、Open Questions 这几节，Drawbacks 可省。必需的章节不适用时，保留标题，写一句原因或一个链接。完整的清单见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#required-sections-must">Required sections</a>。几条的来由：</p>
 <ul>
-<li>how-to 暂不做机械检查，其他六种按本表检查。<code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
-<li>design 拆成多篇时，必需章节只要求写在入口文件；分篇在开头链回入口，只写自己那部分（<a href="decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
-<li>可省的章节没有自己的内容时，连标题一起不写，新旧文档一样（ARD-EB）。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。必需章节不适用时，保留标题，写一句原因或一个链接。</li>
-<li>Open Questions 没有问题时也保留表头，因为 <code>ww lead</code> 要读这张表；入口 design 没有表时，检查脚本会提醒（NICE）。</li>
+<li>Problem Statement 下面作者原话的小标题可以保留编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
+<li>design 拆成多篇时，必需章节只要求写在入口文件（<a href="decision-history/spec-driven-development-decision-history.html#ard-av">ARD-AV</a>）。</li>
+<li>可省的章节没有自己的内容时，连标题一起不写，新旧文档一样（ARD-EB）。有代码要测、又没有 test-plan 时，Testing Decisions 不能省（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。</li>
+<li>Open Questions 没有问题时也保留表头，因为 <code>ww lead</code>（walter-worker 的命令，开工前读这张表）要读它。</li>
+<li><code>report</code> 可以不写 Change Log，因为它只讲一件事。</li>
+<li>how-to 暂不做机械检查。</li>
 </ul>
 <p><strong>几个章节的意思。</strong> 这几个章节借鉴自 Kubernetes 的设计提案模板（KEP）和 Rust 的 RFC 模板：</p>
 <table><thead><tr>
@@ -8487,294 +8455,65 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table>
 <p>KEP 里的版本偏移、发布签核、运维就绪问卷不采用：它们是为集群运维设计的，不适合非软件问题（parent PRD 的 <a href="prd/spec-driven-development-prd.html">PRD-Q</a> 要求方法通用）。</p>
-<p><strong>impl-plan 正文（MUST，由 spec-write 执行）。</strong> 每个 <code>IMPL-*</code> 写明三件事：依赖哪个任务、挡住了哪个任务、完成标准。依赖和挡住各写一行 <code>**Depends on:**</code>、<code>**Blocks:**</code>，没有就写 <code>none</code>；完成标准写在 <code>Verify:</code> 一行（中文写法见「可读性」的中英文对照表，<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。依赖和挡住要两头对得上：A 写了挡住 B，B 就要写依赖 A。最后的执行顺序把被挡住的任务排在后面，例如先改数据库，再改用到它的接口。优先级高又没被挡住的先做；互不相挡的可以同时做。先做只读的部分，再做会写入的部分；对方的接口还没上线时，写明用什么 mock 代替（<a href="decision-history/spec-driven-development-decision-history.html#ard-at">ARD-AT</a>）。</p>
-<p><strong>任务状态（MUST，由 spec-write 和 implement 执行）。</strong> 每个新写的或动到的 <code>IMPL-*</code>，标题下第一行是状态：<code>Status: todo</code>、<code>Status: in progress</code>，或 <code>Status: done 2026-12-13 (PR #81)</code>（中文写法见「可读性」的中英文对照表，<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。完成要写日期，再写 commit 或 PR。只做了一部分，写 <code>in progress: 还差什么</code>；决定不做，写 <code>dropped 2026-12-13 (ARD-B)</code>。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
-<p><strong>测试结果（MUST，由 implement 和 auto-tdd 执行）。</strong> 每个新写的或动到的 <code>TST-*</code> 有结果。用例表里，结果是最后一列，列名只能是 <code>Result</code> 或「结果」；预期的结果另起列名，例如「预期」。用例各自成节时，写成单独一行 <code>Result: …</code>。值是 <code>not run</code>、<code>pass 2026-12-13</code>、<code>fail 2026-12-13: 原因</code>，或 <code>n/a: 原因</code>（中文写法见「可读性」的中英文对照表，<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。结果按用例自己的通过条件判断，用例的全部测试都过了才写通过；跑分不写在这里。只有真的跑过才写通过或失败。用例的内容或它管的行为变了，结果改回 <code>not run</code>；以后跑失败了就写失败，对应的任务改回 <code>in progress</code>（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。</p>
-<p><strong>引用代码（MUST）。</strong> 写「某文件第几行」时，同时写明是哪个 commit（<a href="decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
-<p><strong>未决问题清单（MUST）。</strong> 每个 feature 只有一份未决问题清单，放在入口 design <code>&lt;f&gt;-design.md</code> 的 <code>## Open Questions</code> 一节（研究类 feature 放在入口 synthesis）；其他文档链过去，不抄一份。每个条目编号是 <code>QUES-</code> 加字母，写明问题、目前答案、负责人，以及是否阻塞（<a href="decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>）。在别处提到某个问题时，写的「未决」或「已决」要和清单一致（<a href="decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。</p>
+<p><strong>impl-plan 正文。</strong> 每个任务写明依赖谁（<code>**Depends on:**</code>）、挡住谁（<code>**Blocks:**</code>）和完成标准（<code>Verify:</code>）。依赖和挡住要对得上：A 写了挡住 B，B 就要写依赖 A。被挡住的任务排在后面，例如先改数据库，再改用到它的接口（<a href="decision-history/spec-driven-development-decision-history.html#ard-at">ARD-AT</a>）。规则见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#impl-plan-tasks-must">impl-plan tasks</a>，由 spec-write 执行。</p>
+<p><strong>任务状态。</strong> 每个新写的或动到的任务，标题下第一行是状态（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。写法见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#impl-plan-tasks-must">impl-plan tasks</a>，例如 <code>Status: done 2026-12-13 (PR #81)</code>，由 spec-write 和 implement（照 spec 写代码的 skill）执行。加了这一行，就把正文里旧的「现状：」改掉，不留两个说法。</p>
+<p><strong>测试结果。</strong> 每个新写的或动到的用例有结果，真的跑过才写通过或失败（<a href="decision-history/spec-driven-development-decision-history.html#ard-cy">ARD-CY</a>）。写法见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#test-plan-results-must">test-plan results</a>，例如 <code>pass 2026-12-13</code>，由 implement 和 auto-tdd（先写测试再写代码的 skill）执行。</p>
+<p><strong>引用代码。</strong> 写「某文件第几行」时，同时写明是哪个 commit，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#chapter-3--evidence-citation-reference-commit">第 3 章</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-aq">ARD-AQ</a>）。</p>
+<p><strong>未决问题清单。</strong> 每个 feature 只有一份，放在入口 design 的 <code>## Open Questions</code> 一节，其他文档链过去，不抄一份（<a href="decision-history/spec-driven-development-decision-history.html#ard-ao">ARD-AO</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-ag">ARD-AG</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-bc">ARD-BC</a>）。写法见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#open-questions-must">Open questions</a>。</p>
 <p>这张表不放在 design 的分篇、同目录的辅助文件或别的类型的文档里。原因：spec-ticket（把 impl-plan 的任务开成 ticket 的 skill）开 ticket 前先看有没有 <code>Blocking</code> 写 <code>yes</code> 的未决问题，它只读入口文件，别处的表它看不到（parent PRD 的 <a href="prd/spec-driven-development-prd.html">PRD-T</a>，<a href="decision-history/spec-driven-development-decision-history.html#ard-dj">ARD-DJ</a>，由 <code>open_questions</code> 检查）。</p>
-<p><strong>做完的留在正文（MUST，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 PRD-AI（<a href="decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。一个条目做完了、定了或者决定不做了，它留在原处，后面的状态标记说明它已经完成，读的人看到标记就可以跳过。它不因为做完了就被删掉或搬走。条目是当初要做或要定的一件事，一共四类。每一类用它已有的标记，不另造一套：</p>
-<table><thead><tr>
-<th>条目</th>
-<th>做完以后的标记</th>
-<th>写在哪里</th>
-</tr></thead><tbody>
-<tr>
-<td><code>IMPL-*</code> 任务</td>
-<td><code>Status: done 2026-12-13 (PR #81)</code>；不做的写 <code>dropped 2026-12-13 (ARD-B)</code></td>
-<td>标题下第一行，见上面的「任务状态」</td>
-</tr>
-<tr>
-<td><code>TST-*</code> 用例</td>
-<td><code>pass 2026-12-13</code>；不适用的写 <code>n/a: 原因</code></td>
-<td>它的结果，见上面的「测试结果」</td>
-</tr>
-<tr>
-<td><code>QUES-*</code> 问题</td>
-<td>回答以「已定」（英文 <code>decided</code>）开头，后面可以在括号里写谁定的和日期，再写答案：<code>已定（用户 2026-12-25）：不分档</code></td>
-<td>Answer so far 一格</td>
-</tr>
-<tr>
-<td><code>ARD-*</code> 决定</td>
-<td>被推翻的划掉并链到新决定；只改了一两句的加「后来的修改」一行</td>
-<td>见 <a href="#dsgn-j--decision-history-怎么写">DSGN-J</a></td>
-</tr>
-</tbody></table>
+<p><strong>做完的留在正文。</strong> 来源：parent PRD 的 PRD-AI（<a href="decision-history/spec-driven-development-decision-history.html#ard-eh">ARD-EH</a>）。一个条目做完了、定了或者决定不做了，它留在原处，后面的状态标记说明它已经完成，读的人看到标记就可以跳过。它不因为做完了就被删掉或搬走。条目有四类：任务、用例、问题和决定。各用已有的标记，不另造一套。例如定了的问题，回答以「已定」开头，像 <code>已定（用户 2026-12-25）：不分档</code>；被推翻的决定划掉，并链到新决定。四类的完整写法见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#finished-items-stay-must-ard-eh">Finished items stay</a>。由 spec-write 执行，由 spec-review 检查。</p>
+<p><strong>可读性。</strong> 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>，由 parent test-plan 的 TST-V 检查）。例如：写完整的句子，关键词串和 <code>A → B → 失败</code> 这样的箭头链都不算句子；每个术语和缩写第一次出现时解释，或者链到术语表。全部要求见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#readability-must">Readability</a>。几条的来由：</p>
 <ul>
-<li>已有的以「已解决」开头的回答照旧算已定，不用改。</li>
-<li>任务或用例里面的步骤、做法记录和运行记录不是条目，不另加标记。</li>
-<li>文档超过行数上限时按 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 拆分篇，不靠删掉做完的条目来缩短。</li>
+<li>整套 spec 只有一份术语表，在 <a href="design/spec-driven-development-design.html#glossary">parent design 的附录</a>；新术语加到那里。没有 parent 的 feature 不必有术语表。自己起的名字和照搬的行话，每一篇各解释一次（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>；不分新旧，ARD-EB）。</li>
+<li>这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（parent PRD 的 PRD-AC，<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>），由检查脚本 <code>wording</code> 检查；网页由 markdown 生成，所以只查 markdown。</li>
+<li>脚本或 skill 会读取的关键字，中文和英文都算对（parent PRD 的 PRD-AD，<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>），对照表见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#keywords-must-ard-ea">Keywords</a>。有两处不能换：未决问题表的 <code>Blocking</code> 表头只能用英文，因为 <code>ww lead</code> 只认它；研究类文档的标签、「子问题归属」表和交接模板只用中文，因为读它们的脚本或 skill 还按中文写。</li>
 </ul>
-<p><strong>可读性（MUST）。</strong> 来源：parent PRD 的 PRD-M。一个本科水平的程序员，只读这一篇和术语表，就要能读懂（<a href="decision-history/spec-driven-development-decision-history.html#ard-bo">ARD-BO</a>，由 parent test-plan 的 TST-V 检查）。具体要求：</p>
+<p><strong>精简。</strong> 来源：parent PRD 的 PRD-AE（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。新旧文字都管（<a href="decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>）。一句话去掉以后，维护的人做法不会变，就不写；流程图不算冗余（<a href="decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。哪些不能为了省字而不写，例如理由、放弃的方案，还有做完的条目和它的标记，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#concise-must-ard-dy-ard-eb-ard-ee">Concise</a>。由 spec-write 执行，由 spec-review 检查。</p>
+<p><strong>引用。</strong> 来源：parent PRD 的 PRD-AG（<a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。一句话写在它的出处，别处用编号和链接引用它。例如 <code>[ARD-EB](../decision-history/&lt;f&gt;-decision-history.md#ard-eb)</code>。怎么写、旁边能留什么、哪些重复照旧允许，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#citing-instead-of-repeating-must">Citing instead of repeating</a>。由 spec-write 执行，由 spec-review 检查；<code>REF</code> 编号、链接和「spec 不链到 skill」由 <code>refs</code> 检查。为什么这样定：</p>
 <ul>
-<li>写完整的句子。关键词串、<code>A → B → 失败</code> 这样的箭头链、塞满缩写的表格格子，都不算句子。</li>
-<li>每个术语和缩写，第一次出现时解释，或者链到术语表。整套 spec 只有一份术语表，在 <a href="design/spec-driven-development-design.html#glossary">parent design 的附录</a>；新术语加到那里。没有 parent 的 feature 不必有术语表；也可以在自己的 design 里放一份，链过去就算解释了（<a href="decision-history/spec-driven-development-decision-history.html#ard-dz">ARD-DZ</a>）。</li>
-<li>自己起的名字，例如给一条规则或一组东西起的短名，和从用户材料里照搬的行话，在每一篇用到它的文档里都要解释；第一次出现在表格、列表或图里时，在它前面写一句。parent 术语表里已有的不用再解释，别的文档解释过不算；这不算重复（ARD-DZ；不分新旧，ARD-EB）。</li>
-<li>这套文档一律叫 spec，不用它的中文译名（第一个字是「规」，第二个字是「格」）（MUST，parent PRD 的 PRD-AC，<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。检查脚本 <code>wording</code> 查 <code>docs/features/</code> 和各个 skill 目录里的 markdown；网页由这些 markdown 生成。</li>
-<li>正文可以中英文混合，只要读着通顺；英文术语同样要解释或收进术语表。Problem Statement 可以保留作者原话（<a href="decision-history/spec-driven-development-decision-history.html#ard-bs">ARD-BS</a>）。</li>
-<li>必需章节的标题和编号用英文。</li>
-<li>脚本或 skill 会读取的关键字，也就是表头、行首标签和它们的固定取值，中文和英文都算对，新旧文档一样（parent PRD 的 PRD-AD，<a href="decision-history/spec-driven-development-decision-history.html#ard-ea">ARD-EA</a>）。spec-write 新写时默认用英文；审查时不因为用了哪种语言报问题。有两处不能换：未决问题表的 <code>Blocking</code> 表头，只能用英文（MUST），因为 <code>ww lead</code>（walter-worker 的命令，开工前读这张表）只认它。研究类文档的标签、「子问题归属」表和交接模板只用中文，因为读它们的脚本或 skill 还按中文写。</li>
+<li>准确比省字重要：读的人或 AI 会不会弄错，比少写几个字要紧。所以引用旁边可以留一句话，说这条规则管什么；这句话最多带出处的一个值，写得和出处一样，例如写「超过三个月」，不写「过了期限」。</li>
+<li>引用写在用到这条规则的那篇文档里，因为只打开这一篇的读者看不到别处的引用。</li>
+<li>spec 和 skill 不互相引用：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用整个文件时，写在 spec 里，由脚本复制进 skill，<code>SPEC-STANDARD.md</code> 就是这样（<a href="decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a>）。所有 skill 共用的规则写在 <code>CONVENTIONS.md</code>（skill-factory/ARD-R）。</li>
 </ul>
-<p>  | 用在哪里 | 英文 | 中文 |   |---|---|---|   | 任务和用例的标签 | <code>Status</code>、<code>Depends on</code>、<code>Blocks</code>、<code>Verify</code>、<code>Result</code> | 状态、依赖、挡住、完成标准、结果 |   | 任务的状态 | <code>todo</code>、<code>in progress</code>、<code>done</code>、<code>dropped</code> | 未开始、进行中、已完成、不做 |   | 用例的结果 | <code>not run</code>、<code>pass</code>、<code>fail</code>、<code>n/a</code> | 未跑、通过、失败、不适用 |   | 决定的依赖 | <code>Depends on</code>、<code>Dependency review</code>、<code>keep</code>、<code>change</code>、<code>drop</code> | 依赖、依赖复核、保留、改、作废 |   | 决定的复议 | <code>Challenged</code>、<code>keep</code> | 复议、保留 |   | 其他取值 | <code>none</code>、<code>yes</code>、<code>no</code> | 无、是、否 |   | 未决问题表的表头 | <code>Question</code> | 问题 |</p>
-<p>  冒号写在加粗的星号里面，例如 <code>**依赖：**</code>、<code>**Depends on:**</code>；<code>Verify</code> 后面用半角冒号。完成标准一行也可以写 <code>Done when:</code>。<code>**Challenged.**</code>（<code>**复议。**</code>）后面是句号。</p>
-<p><strong>精简（MUST，由 spec-write 执行，由 spec-review 检查）。</strong> 来源：parent PRD 的 PRD-AE（<a href="decision-history/spec-driven-development-decision-history.html#ard-dy">ARD-DY</a>）。新旧文字都管（<a href="decision-history/spec-driven-development-decision-history.html#ard-eb">ARD-EB</a>）：</p>
-<ul>
-<li>一个事实只写一次，写在管它的那篇文档里，别处引用它，写法见下面的「引用」。design 写 skill 的行为和限制；命令、提示词原文和操作细节写在 <code>SKILL.md</code>。</li>
-<li>一句话去掉以后，维护的人做法不会变，就不写。</li>
-<li>流程图不算冗余：skill 的 <code>## Flow</code> 画出每一步和每个分支，不为省字而不画或少画（<a href="decision-history/spec-driven-development-decision-history.html#ard-ee">ARD-EE</a>）。</li>
-<li>逐个想一遍：输入为空、全部失败、中途停下会怎样；没有规定的，写进 Open Questions。</li>
-<li>不能为了省字而不写：L1 内容（DSGN-I）、理由和放弃的方案、出处和 <code>UNKNOWN</code>、术语的解释、别的规则要求写的「不适用」、做完的条目和它的标记（见上面的「做完的留在正文」）。</li>
-</ul>
-<p><strong>引用（MUST，由 spec-write 执行，由 spec-review 检查；<code>REF</code> 编号、链接和「spec 不链到 skill」由 <code>refs</code> 检查）。</strong> 来源：parent PRD 的 PRD-AG（<a href="decision-history/spec-driven-development-decision-history.html#ard-ef">ARD-EF</a>）。一句话写在它的出处，别处引用它：</p>
-<ul>
-<li>出处那一条有编号的（需求、规则小节、决定、任务、用例、未决问题），写它的编号，后面带相对路径的链接，例如 <code>[ARD-EB](../decision-history/&lt;f&gt;-decision-history.md#ard-eb)</code>。出处有锚点的，链接带上锚点；没有的，链到文件。编号代替规则时（「见某条」「按某条」）要带链接；规则已经写全、后面括号里注明来源的编号，<code>Depends on</code>、<code>Blocks</code>、<code>Verify</code> 几行和 Change Log 里的编号，可以不带，网页会给它加链接。引用整个文件（例如一份证据）时直接链到文件，不用编号。</li>
-<li>出处那段话没有编号的，给它一个 <code>REF</code> 编号（DSGN-F）。在这段话上面单独一行写锚点，锚点上下各空一行：<code>&lt;a id=&quot;ref-kqt&quot;&gt;&lt;/a&gt;</code>。引用写成 <code>[REF-KQT](&lt;相对路径&gt;#ref-kqt)</code>。出处不显示编号。这段话到下一个空行为止。表格的一行、列表的一项、流程图的一个节点上面放不了锚点：引用它外面那个有编号的条目，或者先把这句话挪成单独一段。</li>
-<li>引用旁边可以留一句话，说这条规则管什么，方便人读。每处引用的这句话最多带出处的一个值：一个数连同单位、一个日期、一个名字，或者一个门槛（带比较的数，例如「超过三个月」）。值写得和出处一样，不换成含糊的词（例如「过了期限」）。让这句话成立的条件可以用白话一起写，例如「超过三个月、又没有被引用的内容，定期清掉」。第二个值、例外和清单只写在出处；少了它们这句话会让人读错时，不留这句话，只引用。这一条和整条「引用」规则按一个原则定：准确比省字重要。读的人或 AI 会不会弄错，比少写几个字要紧。</li>
-<li>引用写在用到这条规则的那篇文档里。只写在上一级的 README、INDEX 或别的文档里不算：只打开这一篇的读者看不到。这里说的规则，是这个 feature 或这篇文档特有的、改这篇文档的人要照着做的；文档标准的规则不用每篇都引用。</li>
-<li>只在以后会放在一起的文件之间引用，用相对路径。<code>docs/features/</code> 里面的文档可以互相引用。spec 不链到 skill 的文件（指手写的 markdown 链接；用反引号写 skill 文件的路径、说明东西在哪，不算），skill 也不拿对 spec 的引用代替它要用的规则：两边以后不在一处，被引用的文件不在了，整条规则就拿不到。两边都要用的规则各写一遍，这不算重复。skill 里告诉维护的人 design 在哪的一行（<code>Spec:</code>、<code>Authoritative spec:</code>、<code>Contract authority:</code>），和写全了的规则后面括号里的 spec 编号，不算引用。同一个 skill 文件夹里的文件之间也是写一处，别处用相对链接引用；所有 skill 共用的规则写在 <code>CONVENTIONS.md</code>，skill 引用它（skill-factory/ARD-R）。写之前先想一下这两个文件以后会不会分开，会分开就不引用。</li>
-<li>这几种重复照旧允许：Decision Log 的一行和它的附录，正文和它的 ARD，PRD 的一条需求和落实它的 design 小节（PRD 用一句话说要什么，数值和条件写在 design），每篇各解释一次的名字（见可读性），图和流程图里的字。别的规则要求的重复也允许。</li>
-</ul>
-<p><strong>插图（MUST）。</strong> 图里不写正文没有的事实，也不和正文矛盾；L1 内容不能只出现在图里。spec-review 发现时报严重度 3，并写出 SVG 文件名（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。</p>
-<p>design 的 <code>## Flow</code> 一节例外：那里的 Mermaid 流程图就是正文，可以只有图，图可以写正文没有重复的步骤和分支（parent PRD 的 <a href="prd/spec-driven-development-prd.html">PRD-S</a>，<a href="decision-history/spec-driven-development-decision-history.html#ard-di">ARD-DI</a>）。</p>
-<p><strong>Decision Log（MUST）。</strong> 表头是 <code>ID | Date | Decision</code>，可以加第四列 <code>Ready</code>；不能有 Status 列和 Supersedes 列（<a href="decision-history/spec-driven-development-decision-history.html#ard-ax">ARD-AX</a>）。最新的决定写在表的最上面。</p>
-<p><strong>Change Log（MUST）。</strong> 每篇文档的最后一节，只往末尾追加，不改旧行。</p>
-<p><strong>版本号（MUST）。</strong> 每篇文档的 Change Log 都有 Version 一列，新的一行写三段版本号 <code>MAJOR.MINOR.PATCH</code>，并且比上一行高（parent PRD 的 PRD-AA，<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。一篇文档一个号，就是最后一行的号。升哪一段看改动的性质：</p>
-<table><thead><tr>
-<th>升哪一段</th>
-<th>什么时候</th>
-<th>例子</th>
-</tr></thead><tbody>
-<tr>
-<td>MAJOR</td>
-<td>已有的要求变了或没了，照旧版做出来的东西不再符合</td>
-<td>改掉或删除一条需求；推翻一条决定</td>
-</tr>
-<tr>
-<td>MINOR</td>
-<td>只增加，旧的仍然成立</td>
-<td>新增一条需求、一条 design 规则或一个测试用例</td>
-</tr>
-<tr>
-<td>PATCH</td>
-<td>意思不变</td>
-<td>改错字和链接，把话说清楚，填测试结果</td>
-</tr>
-</tbody></table>
-<ul>
-<li>升 MAJOR 时后两段归零，升 MINOR 时 PATCH 归零。一次改动占了几类，按最高的一类升。</li>
-<li>旧的两段号不改，<code>0.5</code> 当作 <code>0.5.0</code>；它的下一行就写三段。</li>
-<li><code>0.y.z</code> 表示还没定稿，这时要求变了也只升 MINOR。<code>state</code> 改成 <code>final</code> 的那次修改记 <code>1.0.0</code>，从此要求变了就升 MAJOR。</li>
-<li>Change Log 的行全都早于 2026-12-27 时，可以没有这一列，下一次修改时再加。这条规则之前的行没有号，Version 一格写「—」；加上这一列的那次修改记 <code>0.1.0</code>（已定稿的记 <code>1.0.0</code>）。frontmatter 的 <code>version</code> 不是这个号：parent PRD 的那个是 skill 的版本，每次 build 自动加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</li>
-<li>检查脚本 <code>change_log</code> 查 2026-12-27 起的行，和所有写了三段号的行：写法对不对，有没有比上一行高；有这样的新行而没有 Version 列，也报错。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。</li>
-</ul>
-<p><strong>其他：</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的段落是受保护的，任何工具在任何模式下都不能改。什么时候重新生成 INDEX，见 <a href="#dsgn-d--index-和-book">DSGN-D</a>。</p>
+<p><strong>插图。</strong> 图里不写正文没有的事实，也不和正文矛盾，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#figures-must-ard-ca">Figures</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-ca">ARD-CA</a>）。design 的 <code>## Flow</code> 一节例外：那里的 Mermaid 流程图就是正文（parent PRD 的 <a href="prd/spec-driven-development-prd.html">PRD-S</a>，<a href="decision-history/spec-driven-development-decision-history.html#ard-di">ARD-DI</a>）。</p>
+<p><strong>Decision Log。</strong> decision-history 里的决定表，表头是 <code>ID | Date | Decision</code>，最新的决定写在最上面；不设 Status 和 Supersedes 两列。可以另加的一列，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#decision-history-must">Decision history</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-ax">ARD-AX</a>）。</p>
+<p><strong>Change Log。</strong> 每篇文档的最后一节，只往末尾追加，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans</a>。</p>
+<p><strong>版本号。</strong> 一篇文档一个号，就是 Change Log 最后一行的号，写三段（parent PRD 的 PRD-AA，<a href="decision-history/spec-driven-development-decision-history.html#ard-dn">ARD-DN</a>）。升哪一段看改动的性质：要求变了、只增加、还是意思不变。例如删掉一条需求升第一段，新增一条升第二段，改错字升第三段；还没定稿时怎么升，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans</a>。该升哪一段，脚本判断不了，由写的人判断，spec-review 复查。parent PRD 的 frontmatter 里的 <code>version</code> 是另一个号，每次 build 自动加 1（<a href="decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>）。</p>
+<p><strong>受保护的段落。</strong> 夹在 <code>&lt;!-- PROTECTED --&gt;</code> 和 <code>&lt;!-- END PROTECTED --&gt;</code> 两行注释之间的文字，任何工具都不能改，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#edits-to-existing-prose-must">Edits to existing prose</a>。</p>
 <a id="document-standard-dsgn-f--编号以及怎么改已有正文"></a><h5 id="document-standard-DSGN-F">DSGN-F — 编号，以及怎么改已有正文</h5>
-<p>需要被引用的条目都用「前缀加字母」编号，字母按 Excel 列号的顺序：<code>A</code> 到 <code>Z</code>，接着 <code>AA</code> 到 <code>AZ</code>，再 <code>BA</code>……可以在已有条目之间插入新编号。</p>
-<table><thead><tr>
-<th>文档类型</th>
-<th>前缀</th>
-<th>例子</th>
-</tr></thead><tbody>
-<tr>
-<td><code>prd</code></td>
-<td><code>PRD</code></td>
-<td><code>PRD-A</code>、<code>PRD-AA</code></td>
-</tr>
-<tr>
-<td><code>design</code></td>
-<td><code>DSGN</code>（pipeline design 用 <code>PIPE</code>）</td>
-<td><code>DSGN-A</code>、<code>PIPE-B</code></td>
-</tr>
-<tr>
-<td><code>decision-history</code></td>
-<td><code>ARD</code></td>
-<td><code>ARD-A</code>、<code>ARD-AA</code></td>
-</tr>
-<tr>
-<td><code>impl-plan</code></td>
-<td><code>IMPL</code></td>
-<td><code>IMPL-A</code></td>
-</tr>
-<tr>
-<td><code>test-plan</code></td>
-<td><code>TST</code></td>
-<td><code>TST-A</code></td>
-</tr>
-<tr>
-<td>未决问题</td>
-<td><code>QUES</code></td>
-<td><code>QUES-A</code></td>
-</tr>
-<tr>
-<td>没有编号、被别处引用的一段话</td>
-<td><code>REF</code></td>
-<td><code>REF-KQT</code></td>
-</tr>
-</tbody></table>
-<p>研究类题目的前缀见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。</p>
-<p><code>REF</code> 后面是三个大写字母，随便取，不按顺序；它不属于哪一种文档类型，什么时候用见 <a href="#dsgn-e--格式">DSGN-E</a> 的「引用」。出处只改措辞、意思没变的，<code>REF</code> 编号不变。</p>
-<p><strong>编号永不改（MUST）。</strong> 一个编号一旦写进文档（表格、标题、正文、外部链接），就永远不变：不改字母、不改前缀、不「修正拼写」、不重新编号、不把一个条目并进另一个。用过的编号即使条目已作废，也不再给别的条目用。说法变了，就起一个新编号，旧的按 <a href="#dsgn-j--decision-history-怎么写">DSGN-J</a> 处理。</p>
-<p><strong>迁移时留对照（MUST）。</strong> 如果确实必须改编号（例如修正不合规的编号，要记一条 ARD），保留一张新旧编号对照表。标题改名时，把旧锚点留在新标题上方，旧链接才不会失效（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</p>
-<p><strong>凡是要被引用的都要编号（MUST）。</strong> 需求、design 的规则小节、实现任务、测试用例、延后或未决的问题，都必须用上表的格式。不能用纯数字（<code>0001</code>），也不能用 <code>PRD-1</code>、<code>FR-3</code>、<code>OQ-1</code>、<code>QUES-1</code>、<code>D1</code> 这类数字编号。一个规则小节下面的子条款，可以在后面再加一个字母，例如 <code>DSGN-N-A</code>，只在本篇内使用。</p>
-<p><strong>编号的范围（MUST）。</strong> 编号在「同一个 feature 的同一种文档」里唯一。引用别的 feature 的编号时写成 <code>&lt;feature&gt;/&lt;编号&gt;</code>，例如 <code>document-standard/DSGN-B</code>，或者在句子里写明是哪个 feature。不带 feature 的编号只在本 feature 内有意义。<code>REF</code> 编号是例外：它在整个 <code>docs/features/</code> 里唯一，引用时不带 feature。</p>
-<p><strong>整体设计的例外。</strong> parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要编号（<a href="decision-history/spec-driven-development-decision-history.html#ard-ac">ARD-AC</a>）。</p>
-<p><strong>检查方法。</strong> <code>ids.py</code> 检查文档里有没有 <code>PRD-1</code> 这类数字编号，有就报错。</p>
-<p><strong>改已有正文（MUST，由 spec-write 执行）。</strong> 正文只写现行规则：不再成立的句子直接改写，在新句后面链到推翻旧说法的 ARD。删除线只用在 decision-history，以及研究类题目的 judgment-log 和它目录下的 evidence 文件（parent ARD-CO）；正文的旧版本从 git 历史里找。错别字直接改（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。</p>
+<p><strong>编号。</strong> 需要被引用的条目都用「前缀加字母」编号，例如需求 <code>PRD-A</code>、design 的规则小节 <code>DSGN-AA</code>、决定 <code>ARD-B</code>、测试用例 <code>TST-C</code>。编号只用字母，<code>PRD-1</code> 这样的数字编号不行。编号在同一个 feature 的同一种文档里唯一；引用别的 feature 的编号要带上它的名字，例如 <code>skill-factory/ARD-R</code>。各类文档的前缀和字母的顺序，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#ids-must">IDs</a>。研究类题目的前缀见 research-standard design 的 <a href="features/research-standard/design/research-standard-design.html#dsgn-e--编号规则">DSGN-E</a>。几条的来由：</p>
+<ul>
+<li>编号一旦写进文档就不变，用过的也不再给别的条目用。只有避不开时才改，例如修正不合规的编号，并且记一条 ARD；这时留新旧编号对照表和旧锚点，旧链接才不会失效（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。</li>
+<li>没有编号、被别处引用的一段话用 <code>REF</code> 编号。它在整个 <code>docs/features/</code> 里唯一，所以引用时不带 feature（ARD-EF）。</li>
+<li>parent 的整体设计（HLD）里讲架构的章节不需要编号，只有可以被引用的规则小节才要（<a href="decision-history/spec-driven-development-decision-history.html#ard-ac">ARD-AC</a>）。</li>
+</ul>
+<p><strong>改已有正文。</strong> 正文只写现行规则：一句话不再成立，就直接改写，并链到改变它的 ARD，不用删除线留着旧句；旧版本从 git 历史里找。删除线只用在 decision-history 和研究类题目的两种文件里，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#edits-to-existing-prose-must">Edits to existing prose</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>、<a href="decision-history/spec-driven-development-decision-history.html#ard-as">ARD-AS</a>）。由 spec-write 执行。</p>
 <p>AI 每次改动的大小上限不归本篇管，见 parent design 的 <a href="design/spec-driven-development-design.html#dsgn-a">DSGN-A</a>。</p>
 <hr>
 <a id="document-standard-dsgn-g--冲突时以谁为准"></a><h4 id="document-standard-DSGN-G">DSGN-G — 冲突时以谁为准</h4>
-<p>不设一个「全局唯一的真相来源」，而是按关注点分：每类事实认一份文档为准。两份文档不一致时，按「发现、报告、问人」处理：不能悄悄改掉其中一份，也不能默认 design 一定比代码对。</p>
-<table><thead><tr>
-<th>关注点</th>
-<th>以谁为准</th>
-</tr></thead><tbody>
-<tr>
-<td>想要的行为</td>
-<td>feature 的 design 文档</td>
-</tr>
-<tr>
-<td>接口约定</td>
-<td>OpenAPI、protobuf、GraphQL、JSON Schema 等机器可读的定义文件</td>
-</tr>
-<tr>
-<td>数据库结构</td>
-<td>migration 或 schema 文件</td>
-</tr>
-<tr>
-<td>当前实现</td>
-<td>代码</td>
-</tr>
-<tr>
-<td>可执行的验证</td>
-<td>测试</td>
-</tr>
-</tbody></table>
-<p>design 管「想要怎样」，写到 <a href="#dsgn-h--design-写什么不写什么">DSGN-H</a> 那一层；代码管「现在怎样」和内部结构。已有机器可读的接口定义或 schema 文件时怎么写，见 <a href="#dsgn-h--design-写什么不写什么">DSGN-H</a> 的「已有定义文件时」；也可以从那份文件自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改，不整篇重写；人同意的例外除外（parent 的 ARD-ED）。</p>
+<p>不设一个「全局唯一的真相来源」，而是按关注点分：每类事实认一份文档为准。两份文档不一致时，按「发现、报告、问人」处理：不悄悄改掉其中一份，也不默认 design 一定比代码对。</p>
+<p>哪一类事实以哪份文件为准，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#conflicts-must">Conflicts</a> 的表。例如数据库结构以 migration 或 schema 文件为准。</p>
+<p>design 管「想要怎样」，写到 <a href="#dsgn-h--design-写什么不写什么">DSGN-H</a> 那一层；代码管「现在怎样」和内部结构。已有机器可读的接口定义或 schema 文件时怎么写，见 <a href="#dsgn-h--design-写什么不写什么">DSGN-H</a> 的「已有定义文件时」；也可以从那份文件自动生成。测试是验证手段，不能代替需求。文档变成 <code>final</code> 后只做维护性修改；人同意的例外除外（parent 的 ARD-ED）。</p>
 <hr>
 <a id="document-standard-dsgn-h--design-写什么不写什么"></a><h4 id="document-standard-DSGN-H">DSGN-H — design 写什么、不写什么</h4>
-<p><strong>写：</strong> 系统的行为、接口约定、不变量、约束、错误怎么处理、状态怎么变化、和外部怎么交互、架构边界（包括画图）。</p>
-<p><strong>代码细节写到哪一层。</strong> design 写到不读代码也能看懂这个设计为止，再细的留给代码（parent PRD 的 PRD-AH，<a href="decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。下面六样可以写：</p>
-<ul>
-<li>接口（interface）：各部分之间的接口和对外的接口，写名字、输入和输出。</li>
-<li>数据模型和 schema（数据的结构定义）：有哪些实体和字段，字段的类型，实体之间的关系，要守的约束。</li>
-<li>方法名：只写接口上的方法，也就是别的部分会调用的那些，写名字、参数和返回什么。</li>
-<li>错误码：有哪些，各在什么情况下出现，调用的一方怎么办。</li>
-<li>API 约定（API contract）：路径或命令，请求和响应的字段，状态码或退出码。</li>
-<li>关键字：脚本或 skill 会读取的配置项的键、标签和固定取值。</li>
-</ul>
-<p><strong>不写：</strong> 类的层级结构、私有方法和内部辅助函数、局部变量、算法的正文（方法里面一步步怎么算）、伪代码、整段的代码、框架内部的细节。按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减时，这些本来就不该出现。</p>
-<p><strong>判断方法：</strong> 把这一句去掉，读的人还能看懂各部分怎么分工、怎么互相调用、数据长什么样、出错时怎样，这一句就不写。只在一个部分里面用、别的部分看不到的名字，不写。</p>
-<p><strong>管哪几种文档。</strong> 这条规则管 design 和 PRD。impl-plan 可以点名要改的文件和函数，test-plan 写跑每个用例的测试函数名（parent 的 <a href="decision-history/spec-driven-development-decision-history.html#ard-cz">ARD-CZ</a>）；这两种也不贴整段代码。</p>
-<p><strong>已有定义文件时。</strong> 仓库里已经有机器可读的接口定义或 schema 文件时（例如 OpenAPI 文件、migration），每个字段的完整定义以那份文件为准（<a href="#dsgn-g--冲突时以谁为准">DSGN-G</a>）。design 仍然写到上面这一层，链到那份文件，不整份抄。</p>
-<p><strong>写了就跟着改。</strong> design 里写了的名字（接口、接口上的方法、字段、错误码）是设计的一部分。它改了名字或意思，design 在同一个 PR 里改（parent PRD 的 PRD-R）。别的名字改了，不用改 spec。</p>
+<p>design 写系统的行为、约定、约束和边界，写到不读代码也能看懂这个设计为止，再细的留给代码（parent PRD 的 PRD-AH，<a href="decision-history/spec-driven-development-decision-history.html#ard-eg">ARD-EG</a>）。例如接口和数据模型可以写，伪代码不写。可以写哪六样、什么不写、怎么判断、管哪几种文档，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#chapter-2--what-to-write-what-to-skip-how-to-say-it">第 2 章</a>。</p>
+<p><strong>已有定义文件时。</strong> 仓库里已经有机器可读的接口定义或 schema 文件时（例如 OpenAPI 文件、migration），每个字段的完整定义以那份文件为准（<a href="#dsgn-g--冲突时以谁为准">DSGN-G</a>）；design 仍然写到上面这一层，链到那份文件，不整份抄。</p>
+<p><strong>写了就跟着改。</strong> design 里写了的名字是设计的一部分。它改了，design 在同一个 PR 里改（parent PRD 的 PRD-R）。</p>
 <p><strong>AI 读文档的顺序：</strong> 全局规则、领域 design、架构、接口约定、例子和测试、代码。如果回答一个很窄的问题也要读完整篇 design，说明 design 的边界划得不对，应该重新拆分。</p>
 <p>行数和拆分见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>，编号见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a>。</p>
 <hr>
 <a id="document-standard-dsgn-i--内容的四个优先级"></a><h4 id="document-standard-DSGN-I">DSGN-I — 内容的四个优先级</h4>
-<p>文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删。删减后仍然超过上限，就按 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 拆分篇（<a href="decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。做完的条目和它的标记不在删减之列，见 <a href="#dsgn-e--格式">DSGN-E</a> 的「做完的留在正文」。</p>
-<table><thead><tr>
-<th>级别</th>
-<th>包括什么</th>
-<th>删减时</th>
-</tr></thead><tbody>
-<tr>
-<td>L1 决定性内容</td>
-<td>行为、接口约定、数据模型、不变量、错误处理、安全规则、边界、不在范围内的事项、前提假设、兼容性约束、未决问题</td>
-<td>永远不删</td>
-</tr>
-<tr>
-<td>L2 理由</td>
-<td>为什么这样设计</td>
-<td>可以压缩</td>
-</tr>
-<tr>
-<td>L3 放弃的方案</td>
-<td>为什么不选另一种做法</td>
-<td>L4 之后删</td>
-</tr>
-<tr>
-<td>L4 参考资料</td>
-<td>摘抄的资料、原始输出、例子</td>
-<td>先删；已经在别处写过的事实，只能放链接</td>
-</tr>
-</tbody></table>
+<p>内容分四级：L1 是决定性内容，例如行为、约束和不在范围内的事项；L2 是理由；L3 是放弃的方案；L4 是参考资料，例如摘抄和原始输出。文档需要变短时，按 L4、L3、L2 的顺序删减或压缩，L1 永远不删（<a href="decision-history/spec-driven-development-decision-history.html#ard-h">ARD-H</a>）。每一级包括什么，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#levels-of-content-must-ard-h">Levels of content</a>。删减后仍然超过上限，就拆分篇，见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a>。做完的条目和它的标记不在删减之列，见 <a href="#dsgn-e--格式">DSGN-E</a> 的「做完的留在正文」。</p>
 <hr>
 <a id="document-standard-dsgn-j--decision-history-怎么写"></a><h4 id="document-standard-DSGN-J">DSGN-J — decision-history 怎么写</h4>
 <p><strong>它是什么。</strong> decision-history 是所有决定的索引加正文：Decision Log 一行一条，Evidence Appendix 每条一节（格式见 <a href="#dsgn-e--格式">DSGN-E</a>）。它不是 PRD 或 design 的摘要。</p>
-<p><strong>顺序。</strong> 新决定写在 Decision Log 的最上面，越往下越早。</p>
-<p><strong>每条都有一节说明（MUST）。</strong> 每条 ARD 在 Evidence Appendix 里有一节，写明原因；当时考虑过别的做法，就写出放弃了哪些、为什么。</p>
-<p><strong>编号。</strong> <code>ARD-</code> 加字母（DSGN-F），分配后不能改。表格里的编号和 <code>### ARD-A — …</code> 小节标题里的编号一致。</p>
-<p><strong>推翻旧决定。</strong> 旧行不删，用删除线划掉，后面链到新决定，例如：被划掉的旧说法，后面跟一个指向新决定的链接。新说法用一个新编号完整写一条，放在 Log 最上面。按 <a href="#dsgn-i--内容的四个优先级">DSGN-I</a> 删减时，不删被划掉的文字。旧决定的大部分或者全部不再成立时，划掉整行，并在新决定里重述仍然有效的部分（例如 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>）。新决定只改旧决定里的一两句、或者只加一个例外时，不划掉：新决定写明改了哪一句，旧决定的附录加一行指向新决定（<a href="decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。哪些文件可以用删除线，见 <a href="#dsgn-f--编号以及怎么改已有正文">DSGN-F</a> 的「改已有正文」（<a href="decision-history/spec-driven-development-decision-history.html#ard-bm">ARD-BM</a>）。</p>
-<p><strong>依赖哪些决定（NICE）。</strong> 2026-12-27 起的新决定，在附录里写一行 <code>**Depends on:** ARD-X, ARD-Y</code>，列出它靠哪几条决定才成立；一条都没有就写 <code>none</code>（parent PRD 的 PRD-AB，<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。依赖别的 feature 的决定，写成 <code>&lt;feature&gt;/ARD-X</code>。旧决定可以补这一行，不要求。脚本把这一行里的每个编号都当成依赖，所以不要在这一行写别的编号。</p>
-<p><strong>被依赖的决定变了（NICE）。</strong> 检查脚本 <code>decision_deps</code> 找出两种决定：被划掉的，和文字跟 git 里上一次提交不同的。它点名依赖它们的每一条决定，隔着几条的间接依赖也算。人对点名的每一条选保留、改或作废，记在那一条的附录里：</p>
-<pre><code>**Dependency review:** ARD-X 2026-12-28 keep: &lt;原因&gt;</code></pre>
-<p><code>keep</code> 是保留，另外两个词是 <code>change</code>（改）和 <code>drop</code>（作废）。</p>
-<ul>
-<li>记了结果就不再点名。ARD-X 以后又变了，要再记一次。</li>
-<li>选作废的，还要照上面的做法划掉整行。</li>
-<li>选保留，说明这一条没有变，脚本就不再往下找依赖它的决定；选改或作废，继续点名它们。</li>
-<li>只加了依赖或依赖复核这两种行，不算改过。跟着这次改动一起新写的决定不点名，因为写的时候已经知道改了什么。</li>
-<li>全部只是提醒：<code>run_spec_checks.py</code> 把它们列成 NICE；提交里有 decision-history 时，<code>commit-msg</code> 钩子把它们打印成警告，提交照常通过。</li>
-<li>研究类题目的 judgment-log 不写这两行。</li>
-</ul>
-<p><strong>复议（MUST）。</strong> 复议，就是 AI 认为一条已经带理由定下的事定错了，请人再定一次（parent PRD 的 PRD-AF，<a href="decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>）。AI 要写出哪里错了和证据；只是想换一种做法，不算。</p>
-<p>人答保留时，在那条决定的附录里加一行，写明 AI 的理由和人保留的理由；这件事还没有 ARD 的，先补一条：</p>
-<pre><code>**Challenged.** 2026-12-28: &lt;AI 认为哪里错了&gt;. keep: &lt;人为什么保留&gt;</code></pre>
-<p>中文写成 <code>**复议。**</code> 和「保留：」。记了以后，同一个理由不再提；有新的证据才可以再提。人答改时，照上面「推翻旧决定」的做法写一条新决定，原因里写明是复议提出来的。</p>
-<p>只加了复议这一行，不算改过这条决定。研究类题目的 judgment-log 不写这一行；对判断的异议，照研究类的做法写进那条判断的反证和限制。</p>
-<p><strong>拆分篇。</strong> decision-history 不设行数上限，但也可以拆分篇。拆了之后编号在整个 feature 内唯一；新决定写在当前那篇的 Log 最上面；旧篇保留，篇与篇之间用链接连起来。</p>
-<p><strong>什么时候加一条。</strong> 规则只写在一处：<a href="design/spec-driven-development-design.html#dsgn-b">parent design 的 DSGN-B</a>。另外，改名、撞名这类流程要求记录的事（DSGN-K）也要加一条。</p>
+<p><strong>怎么写。</strong> 每条决定在 Evidence Appendix 里都有一节，标题里的编号和表里那一行相同；里面写原因，考虑过别的做法的，写出放弃了哪些、为什么。新说法用新编号，写在 Log 最上面。Log 的写法和怎么拆分篇，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#decision-history-must">Decision history</a>。被推翻的旧行只划掉，不删；旧决定的大部分不再成立时划掉整行，并在新决定里重述仍然有效的部分，例如 <a href="decision-history/spec-driven-development-decision-history.html#ard-ch">ARD-CH</a>；只改一两句时不划掉，在旧决定的附录加一行（<a href="decision-history/spec-driven-development-decision-history.html#ard-cr">ARD-CR</a>）。</p>
+<p><strong>决定之间的依赖。</strong> 新决定写明它靠哪几条决定才成立，例如 <code>**Depends on:** ARD-X, ARD-Y</code>；被依赖的决定变了，检查脚本 <code>decision_deps</code> 点名依赖它的每一条，由人选保留、改或作废（parent PRD 的 PRD-AB，<a href="decision-history/spec-driven-development-decision-history.html#ard-do">ARD-DO</a>）。全部只是提醒，不挡住提交。跟着这次改动一起新写的决定不点名，因为写的时候已经知道改了什么。写法见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#decision-history-must">Decision history</a> 里以 Dependencies 开头的一段。</p>
+<p><strong>复议。</strong> 复议，就是 AI 认为一条已经带理由定下的事定错了，请人再定一次（parent PRD 的 PRD-AF，<a href="decision-history/spec-driven-development-decision-history.html#ard-ec">ARD-EC</a>）。AI 要写出哪里错了和证据；只是想换一种做法，不算。人答保留的，在那条决定的附录加一行 <code>**Challenged.**</code>；以后同一个理由不再提，有新证据才可以再提。答改的，写一条新决定。写法见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#decision-history-must">Decision history</a> 里以 Challenge 开头的一段。</p>
+<p><strong>什么时候加一条。</strong> 规则的出处是 <a href="design/spec-driven-development-design.html#dsgn-b">parent design 的 DSGN-B</a>，<code>SPEC-STANDARD.md</code> 重复它；要改就先改那里。另外，改名、撞名这类流程要求记录的事（DSGN-K）也要加一条。</p>
 <hr>
 <a id="document-standard-dsgn-k--名字撞车时怎么处理"></a><h4 id="document-standard-DSGN-K">DSGN-K — 名字撞车时怎么处理</h4>
-<p>新建 feature 或文件时，必须和已有的名字比一比。符合下面任何一条，就算撞车：</p>
-<table><thead><tr>
-<th>情况</th>
-<th>例子</th>
-</tr></thead><tbody>
-<tr>
-<td>大小写、符号统一后相同</td>
-<td><code>Payment</code> 和 <code>payment</code></td>
-</tr>
-<tr>
-<td>一个名字包含另一个</td>
-<td><code>auth</code> 和 <code>auth-service</code></td>
-</tr>
-<tr>
-<td>单复数或常见缩写</td>
-<td><code>doc</code> 和 <code>docs</code></td>
-</tr>
-<tr>
-<td>只差两个字符以内</td>
-<td><code>payment-api</code> 和 <code>payments-api</code></td>
-</tr>
-</tbody></table>
-<p>怎么处理：</p>
-<ul>
-<li>属于同一块业务：合并成一个 feature，再按方面拆 design 分篇。</li>
-<li>不同业务但容易混淆：两边都改名，并在 decision-history 里记一条。</li>
-<li>同一个 feature 内的文件撞名：给分篇换一个更准确的名词，或者给 feature 改名。</li>
-</ul>
-<p>改名本身就是一个决定：要更新所有指向它的链接，不能悄悄改。</p>
+<p>新建 feature 或文件时，先和已有的名字比一比。例如 <code>auth</code> 和 <code>auth-service</code> 就算撞车，因为一个名字的词都在另一个里。处理看情况：属于同一块业务的，合并成一个 feature；业务不同但容易混淆的，两边都改名，并记进 decision-history；同一个 feature 里的两个文件撞名，给分篇换一个更准确的名词，或者给 feature 改名。什么算撞车，完整的条件见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans</a>。改名本身就是一个决定：要更新所有指向它的链接，不能悄悄改。</p>
 <hr>
 <a id="document-standard-dsgn-l--检查和整理文档的几种模式"></a><h4 id="document-standard-DSGN-L">DSGN-L — 检查和整理文档的几种模式</h4>
 <table><thead><tr>
@@ -8811,39 +8550,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <p>设计本身是否合理，由 Review 的内容审查负责，不属于本标准的 MUST。</p>
 <hr>
 <a id="document-standard-dsgn-m--质量门槛"></a><h4 id="document-standard-DSGN-M">DSGN-M — 质量门槛</h4>
-<p><strong>MUST，做不到就算失败：</strong></p>
-<ul>
-<li>DSGN-A 契约全部满足，包括编号永不改、永不复用（DSGN-F）。</li>
-<li>冲突不能悄悄处理（DSGN-G）。</li>
-<li>不删 L1（DSGN-I）。</li>
-<li>合并文档时不丢任何决定。</li>
-<li>不能提交的路径没有被提交（DSGN-C）。</li>
-<li>INDEX 没有孤立文档和死链；文档里的链接和锚点都能打开（<a href="decision-history/spec-driven-development-decision-history.html#ard-ap">ARD-AP</a>）。指向 <code>raw/</code> 的链接不算死链（<a href="decision-history/spec-driven-development-decision-history.html#ard-bw">ARD-BW</a>）。</li>
-<li>推送 <code>docs/features/</code> 的改动时，INDEX 和 book 已经同步。</li>
-<li>新名字已经检查过撞车（DSGN-K）。</li>
-<li>正文改动遵守 DSGN-F 的「改已有正文」规则。</li>
-<li>结论有依据，查不到写 <code>UNKNOWN</code>（pipeline design 的 PIPE-L）。</li>
-<li>DSGN-E 里所有标了 MUST 的条目都满足，例如：impl-plan 的任务写明依赖、挡住和完成标准；引用代码写明 commit；每个 feature 只有一份未决问题清单；文档能让本科程序员读懂。</li>
-<li>本地翻译副本不提交（DSGN-C）；改编号时留对照表和旧锚点（DSGN-F）；每条 ARD 都有说明（DSGN-J）。</li>
-<li>图不写正文没有的事实，也不和正文矛盾（DSGN-E 的「插图」）。</li>
-</ul>
-<p><strong>NICE，做不到只提醒（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>；下面的 ARD 都在 parent 的 decision-history 里）：</strong></p>
-<ul>
-<li>标题层级不跳级；术语和 <code>CONTEXT.md</code> 一致；<code>last_verified</code> 不要太旧；文档边界划得合理。</li>
-<li>每节写明哪份文档对这些事实有权威（ARD-AL 的后半句）。</li>
-<li>步骤编号只表示位置（ARD-AM）。</li>
-<li>决定的就绪程度可以写在条目里，同一行可以原地修订，未决事项按负责人分组（ARD-AN）。</li>
-<li>新决定写明依赖哪些决定；被依赖的决定变了，记下保留、改还是作废（DSGN-J，ARD-DO）。</li>
-<li>不变量写成表格，不写成口号（ARD-AR）。</li>
-<li>写成「§N」的链接落在第 N 节或它的上下级；同一篇里的步骤范围不重叠（ARD-AZ）。</li>
-<li>手工维护的 HTML 更新记录，覆盖 markdown Change Log 里的每个日期（ARD-BA）。</li>
-<li>问题清单里写的总数和各状态的数量，等于实际行数（ARD-BB）。</li>
-<li>图的步骤数和所在章节一致；一张图不超过 9 个节点、12 条边；用 diagram-design 默认的字体和配色（ARD-CA）。</li>
-</ul>
+<p><code>SPEC-STANDARD.md</code> 里，标题写了 MUST 的一节，每条都是门槛；标题没写 MUST 的章节里，带 MUST 标记的那一行也是，例如第 3 章的「结论要有依据，查不到写 <code>UNKNOWN</code>」。做不到就算失败；标了 NICE 的除外。NICE 做不到只提醒，清单见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#nice-rules-reminders-not-failures--ard-bn">NICE rules</a>（<a href="decision-history/spec-driven-development-decision-history.html#ard-bn">ARD-BN</a>）。MUST 逐条收进 <code>must_registry.yaml</code>，由 parent test-plan 的 TST-A 检查有没有漏。</p>
 <a id="document-standard-dsgn-o--report-怎么写"></a><h4 id="document-standard-DSGN-O">DSGN-O — report 怎么写</h4>
-<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，文件名是 <code>&lt;f&gt;-report-&lt;日期&gt;-&lt;简称&gt;.md</code>，同一个 feature 可以有多份。一个文件就完整，不要求同一个 feature 有 PRD 和 design。 <code>report</code> 默认只留本地：不提交，也不进提交到 git 的网站；用户明说要提交的那一份才提交。 做法：<code>.gitignore</code> 忽略 <code>docs/features/**/report/</code>，要提交的那一份用 <code>git add -f</code>；网站和 INDEX 只收提交了的。只有 <code>report</code> 的 feature 不要求有其他类型。 想看本地那一份的网页，运行 <code>python3 tools/build_sdd_site.py --report &lt;文件&gt;</code>，它在旁边生成 <code>&lt;文件名&gt;.page.html</code>，图会画出来；别的仓库里的报告也可以。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 Summary 写问题、持续时间、影响、结论和把握程度。 Timeline 下放一张 sequence diagram，用 Mermaid 围栏块来画；本地的 HTML 和 artifact 都要能把它渲染出来。 用户定的方向是所有文档的图尽量都用 Mermaid（ARD-CU）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 QUES-E。实线表示查到的，虚线表示推断的，箭头的编号和证据表里的编号对应。 Hypotheses 是一张假设表，假设编号 <code>HYP-A</code>，每行标已确认、已排除或未验证。Evidence Appendix 里证据编号 <code>EV-A</code>，写法和研究类的证据编号一致。 Unknowns 列出没能确定的事和已经查过的来源。 值班（on-call）时，每个问题是 <code>on-call</code> 这个 feature 下的一个子 feature，各有一份 report。值班的 feature 目录可以整个不提交，由仓库的主人决定。 <code>report</code> 的建议行数和上限见 <a href="#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 的行数表（agent 定，见 QUES-F）。日志原文只摘要用到的几行，全文留在 <code>raw/evidence/</code>。</p>
+<p><code>report</code> 讲一件已经发生的事的起因、经过和结果，例如一次线上问题的调查（<a href="decision-history/spec-driven-development-decision-history.html#ard-cu">ARD-CU</a>）。 一件事一个报告文件，一个文件就完整。它默认只留本地，用户明说要提交的那一份才提交。文件名、怎么提交、怎么看本地那一份的网页，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#path--filename-must">Path &amp; filename</a>。 它和研究类的 <code>synthesis</code> 不同：<code>synthesis</code> 回答一个课题的研究问题，要和 proposal、judgment-log 配套。 <code>report</code> 有自己的一套必需章节，例如 Summary（问题、影响和结论）、Timeline（事情的经过，放一张时序图）和 Unknowns（没能确定的事）。有哪几节、各写什么，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#required-sections-must">Required sections</a> 的表和最后一段；值班（on-call）的问题怎么放，见 SPEC-STANDARD.md 的 <a href="features/document-standard/design/SPEC-STANDARD.html#committed-types">Committed types</a>。 Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的。用户定的方向是所有文档的图尽量都用 Mermaid（ARD-CU）；<code>report</code> 先照做，已有的 SVG 图怎么迁见 QUES-E。 建议行数和上限是 agent 定的，见 QUES-F。</p>
 <h3 id="document-standard-testing-decisions">Testing Decisions</h3>
-<p>测试见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。本篇所有的 MUST 和禁止事项，由 parent test-plan 的 TST-A 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
+<p>测试见 parent 的 <a href="test-plan/spec-driven-development-test-plan.html">test-plan</a>。<code>SPEC-STANDARD.md</code> 所有的 MUST，由 parent test-plan 的 TST-A 扫描收进 <code>must_registry.yaml</code>：格式类的由 Python 脚本判断，其余由判分模型判断。</p>
 <h3 id="document-standard-out-of-scope-1">Out of Scope</h3>
 <ul>
 <li>写 spec 的阶段怎么安排，见 pipeline design。</li>
@@ -8876,11 +8587,11 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 <tr>
 <td>标准和检查脚本慢慢对不上</td>
-<td><code>SPEC-STANDARD.md</code> 和本篇同一批修改；出处比对脚本 <code>registry_provenance</code> 检查 MUST 清单里每条规则是否真的出自本篇的规则小节</td>
+<td>出处比对脚本 <code>registry_provenance</code> 检查 <code>SPEC-STANDARD.md</code> 里每个标了 MUST 的小节都有规则进了 MUST 清单（Sub-problem ownership 和 Research topics 两节除外，它们的出处是别的 design）；<code>build_spec_skills.py --check</code> 检查 skill 里的那一份和它一样</td>
 </tr>
 <tr>
 <td>检查脚本有漏洞，不合规的文档也能通过</td>
-<td>每个检查都配有必须报错的反例（parent test-plan 的 TST-B）；发现漏洞记进 parent impl-plan 的 IMPL-P</td>
+<td>每个检查都配有必须报错的反例（parent test-plan 的 TST-B）；发现漏洞，在 parent impl-plan 里新开一个任务</td>
 </tr>
 </tbody></table>
 <h3 id="document-standard-open-questions">Open Questions</h3>
@@ -8908,7 +8619,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 <tr>
 <td>QUES-C</td>
-<td>DSGN-B 的具体数字（800、1,000、600）是否合适</td>
+<td>行数上限的具体数字（800、1,000、600，见 <code>SPEC-STANDARD.md</code> 的 <a href="features/document-standard/design/SPEC-STANDARD.html#size-must">Size</a>）是否合适</td>
 <td>已定（agent 按用户 2026-12-25「别再问我了」定）：沿用现值</td>
 <td>人决定</td>
 <td>no</td>
@@ -8962,12 +8673,26 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>人决定</td>
 <td>no</td>
 </tr>
+<tr>
+<td>QUES-K</td>
+<td>DSGN-D 说 <code>docs/book/</code> 是一层短摘要，但现在没有这一层，只有 <code>docs/book/html/</code> 下的网页。这层摘要还要不要？</td>
+<td>没定。<code>SPEC-STANDARD.md</code> 没有写这一层（ARD-EL）</td>
+<td>人决定</td>
+<td>no</td>
+</tr>
+<tr>
+<td>QUES-L</td>
+<td><code>SPEC-STANDARD.md</code> 说 <code>auth</code> 和 <code>auth-service</code> 算撞名，检查脚本 <code>collision</code> 却放过「一个名字后面再加一段」的名字。改规则还是改脚本？</td>
+<td>没定。先照规则由人看</td>
+<td>人决定</td>
+<td>no</td>
+</tr>
 </tbody></table>
 <h3 id="document-standard-reversibility">Reversibility</h3>
 <ul>
-<li>必需章节可以撤回：同时改 DSGN-E、<code>SPEC-STANDARD.md</code> 和 <code>sections.py</code> 三处，旧文档补上章节即可，没有数据要迁移。</li>
+<li>必需章节可以撤回：同时改 <code>SPEC-STANDARD.md</code> 和 <code>sections.py</code> 两处，再运行 build，旧文档补上章节即可，没有数据要迁移。</li>
 <li>给必需章节改名属于新规则：旧文档还用旧名字，检查必需章节的脚本 <code>sections.py</code> 会报错，所以要同一批修改所有文档。</li>
-<li>MUST 和 NICE 的划分可以调整：改 DSGN-M 和 ARD-BN，再同步检查脚本。</li>
+<li>MUST 和 NICE 的划分可以调整：改 <code>SPEC-STANDARD.md</code> 和 ARD-BN，再同步检查脚本。</li>
 </ul>
 <h3 id="document-standard-change-log-1">Change Log</h3>
 <table><thead><tr>
@@ -9385,7 +9110,398 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 <td>2026-12-27</td>
 <td>按 parent 的 ARD-EK 删减，规则没有变：Solution、Implementation Decisions、DSGN-C、DSGN-G 和 Testing Decisions 里本篇或 decision-history 已经写过的话去掉，或改成引用；DSGN-B 去掉检查脚本逐行认流程图的说法，留下怎样的流程图不计入行数；整节去掉 Further Notes（2026-11-07 那批规则挪到哪里的记录，和一个已经不成立的旧目录例子）。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
+<tr>
+<td>0.15.0</td>
+<td>2026-12-28</td>
+<td>规则的准确说法改为只写在同目录的 <code>SPEC-STANDARD.md</code>，skill 里的那一份由脚本复制（parent 的 ARD-EL）。DSGN-B 到 DSGN-O 里的条件、取值和对照表换成指向它的链接，编号、标题、来源、理由和解释用的表留着；原来只写在本篇的规则先补进了 <code>SPEC-STANDARD.md</code>。DSGN-D 的「一起推送」订正为「一起提交」（ARD-CF）。新增 QUES-K、QUES-L。对照审查后，补回漏掉的条件（例如没写 feature 名的编号指本篇所在的 feature），各条加上例子；发现检查脚本的漏洞改为新开任务，因为 IMPL-P 已经做完。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
 </tbody></table>
+<hr><p class="src-inline">Source: <code>features/document-standard/design/SPEC-STANDARD.md</code></p>
+<h2 id="document-standard-spec-standard">Spec Standard</h2>
+<p><strong>Authoritative spec:</strong> this text itself. It is written in <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md</code>; the file in <code>skills/spec-organize/</code> is a copy that <code>tools/build_spec_skills.py</code> makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of <code>document-standard-design.md</code>. The reasons and the rejected options are in <code>document-standard-design.md</code> beside it (<strong>DSGN-A–O</strong>).</p>
+<p>Some parts repeat a rule whose home is another design, so change that design first: <strong>Research topics</strong> (research-standard design); <strong>Sub-problem ownership</strong>, the five items of <code>Resources Needed</code> and what stops Downstream (pipeline design); the edit size under <strong>Edits to existing prose</strong>, when to add a decision, and what a plan that implements SDD includes (parent design DSGN-A, DSGN-B, DSGN-C).</p>
+<p>Rules are <strong>MUST</strong> (a violation is a failure) or <strong>NICE</strong> (a reminder, never a failure). The split is ARD-BN. MUST in a heading covers the whole section, except what is marked NICE. A line of text that carries the mark MUST in brackets is one item of <code>must_registry.yaml</code>; only MUST rules go into it. A new rule needs that mark on its line, or the registry misses it.</p>
+<p>In this file, an <code>ARD-</code>, <code>PRD-</code> or <code>TST-</code> id without a feature name belongs to the feature spec-driven-development, and a <code>DSGN-</code> id to document-standard. An old document that breaks a rule is reported and brought into line when it is next worked on; there is no migration of all old documents at once (ARD-CK).</p>
+<h3 id="document-standard-committed-types">Committed types</h3>
+<p><code>prd</code> | <code>design</code> | <code>impl-plan</code> | <code>test-plan</code> | <code>decision-history</code> | <code>how-to</code> — under <code>docs/features/&lt;f&gt;/</code>. Local only: <code>raw/**</code>, <code>.scratch/</code>, <code>docs/state/</code> (drafts before a feature is named). Wayfinder maps, tickets and handoff live in the private tracker, not in the repo (ARD-CT).</p>
+<p>What each type holds: <code>prd</code> what to build and why; <code>design</code> how it works; <code>impl-plan</code> the tasks and their order; <code>test-plan</code> how the result is verified; <code>decision-history</code> every decision; <code>how-to</code> how to use and operate the result.</p>
+<p><code>report</code> — one incident (a production problem, a bug that needed an investigation): its cause, course and result, in one file. It stays local unless the user asks for that one to be committed (ARD-CU, document-standard DSGN-O).</p>
+<p>A report is complete in one file; the feature needs no PRD and no design. Quote only the log lines that are used; the full log stays in <code>raw/evidence/</code>. On call, each problem is a sub-feature under the feature <code>on-call</code>, with a report of its own; the owner of the repository decides whether that folder is committed at all.</p>
+<p>Research topics use five other types: <code>proposal</code> | <code>synthesis</code> | <code>judgment-log</code> | <code>monitoring-plan</code> | <code>verification</code> — see <strong>Research topics</strong> below (ARD-CM).</p>
+<h3 id="document-standard-path--filename-must">Path &amp; filename (MUST)</h3>
+<ul>
+<li>Root: <code>docs/features/&lt;f&gt;/</code> (sub: <code>docs/features/&lt;parent&gt;/features/&lt;sub&gt;/</code>, frontmatter <code>feature</code> = <strong>sub</strong> slug). <code>&lt;f&gt;</code> is the feature name in lower case with hyphens, the same as in the filename. So the entry design of a sub-feature is <code>docs/features/&lt;parent&gt;/features/&lt;sub&gt;/design/&lt;sub&gt;-design.md</code>, a part of it is <code>&lt;sub&gt;-design-&lt;noun&gt;.md</code> beside it, and a note is <code>raw/research/&lt;topic&gt;.md</code> under the same root.</li>
+<li><strong>File names (MUST).</strong> A committed document is in the folder of its type, and its name starts with <code>&lt;f&gt;-&lt;type&gt;</code>. The two exceptions are a file under <code>raw/</code> and a supporting file (below). Entry: <code>&lt;f&gt;-&lt;type&gt;.md</code> in <code>&lt;type&gt;/</code> directory. Parts: <code>&lt;f&gt;-prd-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-design-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-test-plan-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-how-to-&lt;noun&gt;.md</code> (aspect noun); <code>&lt;f&gt;-impl-plan-&lt;NN&gt;-&lt;phase&gt;.md</code>, <code>&lt;f&gt;-decision-history-&lt;NN&gt;-&lt;period&gt;.md</code> (zero-padded sequence, ARD-G).</li>
+<li><code>report</code>: <code>docs/features/&lt;f&gt;/report/&lt;f&gt;-report-&lt;YYYY-MM-DD&gt;-&lt;name&gt;.md</code>. No entry file and no parts; a feature may hold only reports. <code>docs/features/**/report/</code> is git-ignored; commit one with <code>git add -f</code>. The site and INDEX leave out the local ones; <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py&quot; --report &lt;file&gt;</code> makes a page beside one. That page is <code>&lt;file&gt;.page.html</code>, and it works for a report in another repository too.</li>
+<li><strong>Entry file (MUST, ARD-BQ).</strong> All six types may split into parts. When a type has parts, the entry file <code>&lt;f&gt;-&lt;type&gt;.md</code> must exist and link to each part.</li>
+<li>Local drafts under <code>docs/features/&lt;f&gt;/raw/</code> need no frontmatter and no Change Log and are not in INDEX. Their names: <code>research/&lt;topic&gt;.md</code>, <code>review/&lt;YYYY-MM-DD&gt;-&lt;reviewer&gt;-&lt;subject&gt;.md</code>, <code>design/&lt;YYYY-MM-DD&gt;-&lt;subject&gt;.md</code>, <code>evidence/&lt;YYYY-MM-DD&gt;-&lt;name&gt;.md</code>, <code>discussion/&lt;topic&gt;.md</code> (optional), <code>state/state-&lt;YYYY-MM-DD&gt;.md</code> (at most 400 lines; SDD progress is in the tracker, not here) (document-standard DSGN-B).</li>
+<li>What each folder of <code>raw/</code> is for: <code>research/</code> raw research output, <code>review/</code> notes of an AI review, <code>design/</code> drafts that are not in the design yet, <code>evidence/</code> evidence and tool output, <code>discussion/</code> discussion notes, <code>state/</code> a snapshot to recover the context after a long conversation was compacted. When a conclusion from a draft goes into a committed document, write the conclusion there and link the draft; the sentence in the committed document has authority, not the draft.</li>
+<li><strong>Ignored paths (MUST).</strong> <code>.gitignore</code>, or something equal to it, excludes <code>docs/features/**/raw/</code> (at every level, sub-features included), <code>docs/features/**/report/</code>, <code>docs/state/</code> and <code>.scratch/</code>. None of these files is in INDEX, except a <code>report</code> that was committed. A draft in <code>docs/state/</code> or <code>.scratch/</code> needs no frontmatter and no Change Log either; a local <code>report</code> has its frontmatter.</li>
+<li><strong>Never committed (MUST).</strong> Committing a file from an ignored path is a failure, except a <code>report</code> that the user asked to commit.</li>
+<li><strong>Translation copies (MUST, ARD-AU).</strong> A translation copy <code>&lt;name&gt;.&lt;lang&gt;.md</code> is local only, never committed. Its first lines say that <code>&lt;name&gt;.md</code> has authority. Its headings may be translated.</li>
+<li>In an old project, move <code>state/</code>, <code>research/</code> and <code>discussion/</code> from the feature root into <code>raw/</code>. Local tickets live outside the repository, in <code>~/.ww/tracker/&lt;feature&gt;/</code>.</li>
+<li>No committed <code>reference/</code> type. A supporting file is an .md in any <code>&lt;type&gt;/</code> folder of the feature, without a committed <code>type:</code> frontmatter, linked from a committed document of that feature (document-standard DSGN-B). When its content comes from one source, it is named after it (<code>&lt;source&gt;.md</code>). It has the line cap of the type whose folder it is in. Material from outside goes into a supporting file or into <code>raw/</code>. Figure SVG: <code>&lt;doc-stem&gt;-fig-&lt;slug&gt;.svg</code> next to the citing <code>.md</code> (ARD-CA).</li>
+</ul>
+<h3 id="document-standard-frontmatter-must">Frontmatter (MUST)</h3>
+<p><strong>Fields (MUST).</strong> Every committed document starts with frontmatter: <code>feature</code>, <code>type</code> (one of the types above), <code>state</code> (<code>draft</code>|<code>final</code>), <code>final_date</code> (<code>YYYY-MM-DD</code>) when <code>final</code>.</p>
+<p>Use <strong><code>health</code></strong>, not <code>status</code>. Optional: <code>spec_id</code>, <code>version</code>, <code>health</code> (<code>active</code>, <code>stale</code> or <code>deprecated</code>), <code>owner</code>, <code>last_verified</code>, and <code>audience</code> (<code>internal</code> or <code>external</code>, ARD-AL). These six are all the optional fields (document-standard DSGN-E).</p>
+<p><code>docs/INDEX.md</code>, <code>docs/book/**</code>, <code>CONTEXT.md</code> (the glossary of the domain) and <code>README.md</code> are not feature documents: they have no frontmatter and no Change Log, and only their links are checked. A supporting file (<strong>Path &amp; filename</strong>) has no such frontmatter either and needs no Change Log.</p>
+<h3 id="document-standard-required-sections-must">Required sections (MUST)</h3>
+<p><strong>Headings (MUST).</strong> Every document has the headings of its type in the table below, except those marked optional: exact English heading text, unnumbered, <code>##</code> level. Never translate or rename a heading (<code>## 1. 概述</code> is a violation); sections may be added.</p>
+<p>An optional section with nothing of its own to say is left out, heading included, in a document of any age (ARD-DY, ARD-EB); <code>Testing Decisions</code> stays when there is code to test and no test-plan. A required one that does not apply keeps its heading and one sentence that says why, or a link, except <code>Open Questions</code>: it keeps its table header even with no row, because <code>ww lead</code> reads it.</p>
+<table><thead><tr>
+<th>Type</th>
+<th>Required headings</th>
+</tr></thead><tbody>
+<tr>
+<td><code>prd</code></td>
+<td>Overview, Goals and Success Metrics, Functional Requirements, Out of Scope, Resources Needed. Optional: User Stories</td>
+</tr>
+<tr>
+<td><code>design</code></td>
+<td>Problem Statement, Solution, Design, Out of Scope, Open Questions. Optional: User Stories, Implementation Decisions, Testing Decisions, Further Notes, Alternatives Considered, Drawbacks, Risks and Mitigations, Reversibility</td>
+</tr>
+<tr>
+<td><code>impl-plan</code></td>
+<td>Global Constraints, Acceptance Criteria, plus one <code>## IMPL-*</code> section per task</td>
+</tr>
+<tr>
+<td><code>test-plan</code></td>
+<td>Test Cases, Test Execution Order, Expected Pass Threshold</td>
+</tr>
+<tr>
+<td><code>decision-history</code></td>
+<td>Decision Log, Evidence Appendix</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Summary, Timeline, Hypotheses, Root Cause, Fix, Prevention, Unknowns, Evidence Appendix (a Change Log is optional)</td>
+</tr>
+</tbody></table>
+<p><code>how-to</code>: Overview, Prerequisites, Steps, Verification (not mechanically checked).</p>
+<p><code>Resources Needed</code> of a <code>prd</code> states five items before Downstream starts: limits, preferences, time, resources and tools. An item that does not apply says <code>not apply</code>; none is left blank (pipeline PIPE-E-B).</p>
+<p>A split design carries its sections in the entry file only; each part links back to the entry at its start and holds only its own piece (ARD-AV).</p>
+<p><code>Alternatives Considered</code> lists rejected options and why. <code>Drawbacks</code> and <code>Risks and Mitigations</code> are separate: the first is what is bad about the chosen design, the second is what can go wrong in use. <code>Open Questions</code> carries the feature&#x27;s questions, each with an owner; an answered one stays, marked (<strong>Finished items stay</strong>). <code>Reversibility</code> covers undo/return/rollback. <code>Acceptance Criteria</code> is the done bar (KEP&#x27;s Graduation Criteria, generalized).</p>
+<p>In a <code>report</code>: Summary gives the problem, how long it lasted, the effect, the conclusion and how sure it is. Timeline has a sequence diagram in a Mermaid block, which the local page and an artifact made from it must be able to draw: a solid line was found, a dashed line is inferred, and the number on an arrow is that of the evidence row. Hypotheses is a table with ids <code>HYP-A</code> and, per row, confirmed, ruled out or not verified. Evidence rows have ids <code>EV-A</code>, written as in <strong>Research topics</strong>. Unknowns lists what could not be established and which sources were already checked (document-standard DSGN-O).</p>
+<h3 id="document-standard-impl-plan-tasks-must">impl-plan tasks (MUST)</h3>
+<p><strong>Dependencies and order (MUST).</strong> Each <code>IMPL-*</code> has a <code>**Depends on:**</code> line and a <code>**Blocks:**</code> line, writing <code>none</code> when there is none, and a done line (<code>Verify:</code>; the Chinese forms: <strong>Keywords</strong> below). The two sides agree: if A blocks B, B depends on A. <code>Execution order</code> puts blocked work later (change the DB before the API that uses it).</p>
+<p>High-priority unblocked work goes first; unblocked work can proceed in parallel. Read side before write side; when a partner port is not live, state the mock (ARD-AT).</p>
+<p><strong>Status of a task (MUST, ARD-CY).</strong> The first line under the heading of a new or touched <code>IMPL-*</code> is its status: <code>Status: todo</code> / <code>in progress</code> / <code>done &lt;date&gt; (&lt;commit or PR&gt;)</code>. Partly done is <code>in progress: &lt;what is left&gt;</code>; a task given up is <code>dropped &lt;date&gt; (&lt;ARD&gt;)</code>. Replace an old <code>现状：</code> sentence that says the same.</p>
+<h3 id="document-standard-test-plan-results-must">test-plan results (MUST)</h3>
+<p><strong>Result of a case (MUST, ARD-CY).</strong> A new or touched <code>TST-*</code> case has a result. In a table it is the last column, headed exactly <code>Result</code> or <code>结果</code> (an expected outcome gets another heading); a case that is a section of its own has a line <code>Result:</code>. The value is <code>not run</code>, <code>pass &lt;date&gt;</code>, <code>fail &lt;date&gt;: &lt;reason&gt;</code>, or <code>n/a: &lt;reason&gt;</code>. Write pass or fail only after the case was run, and pass only when every test of the case passed; judge by the pass condition of the case itself.</p>
+<p>When the case or the behavior it covers changes, set it back to <code>not run</code>. When a case fails later, write <code>fail</code> and set its task back to <code>in progress</code>. Scores of an evaluation are not written here. The walter-worker dashboard counts these marks. <code>MON-*</code> and <code>VER-*</code> have none.</p>
+<p>Each case names the automated test that runs it, or says it is done by hand and how. A change of behavior, a decision, a task or a test updates design, impl-plan and test-plan in the same PR (ARD-CZ). Every new behavior has at least one case. A change that only refactors or optimizes and leaves the behavior as it is needs no spec edit. A rename or a change of a name the design states updates the design in the same PR (<strong>Chapter 2</strong>, ARD-EG).</p>
+<h3 id="document-standard-finished-items-stay-must-ard-eh">Finished items stay (MUST, ARD-EH)</h3>
+<p><strong>What stays (MUST).</strong> An item that is done, decided or given up stays where it is, and the mark after it says that it is finished, so a reader can skip it. It is never deleted or moved away because it is finished. An item is one thing that had to be done or decided; there are four kinds, and each uses the mark it already has:</p>
+<table><thead><tr>
+<th>Item</th>
+<th>Mark when finished</th>
+<th>Where</th>
+</tr></thead><tbody>
+<tr>
+<td><code>IMPL-*</code> task</td>
+<td><code>Status: done &lt;date&gt; (&lt;commit or PR&gt;)</code>; given up: <code>dropped &lt;date&gt; (&lt;ARD&gt;)</code></td>
+<td>first line under its heading (<strong>impl-plan tasks</strong>)</td>
+</tr>
+<tr>
+<td><code>TST-*</code> case</td>
+<td><code>pass &lt;date&gt;</code>; does not apply: <code>n/a: &lt;reason&gt;</code></td>
+<td>its result (<strong>test-plan results</strong>)</td>
+</tr>
+<tr>
+<td><code>QUES-*</code> question</td>
+<td>the answer starts with <code>decided</code> (<code>已定</code>), then, if wanted, who decided and the date in brackets, then the answer: <code>decided (user 2026-12-25): no tiers</code></td>
+<td>the <code>Answer so far</code> cell</td>
+</tr>
+<tr>
+<td><code>ARD-*</code> decision</td>
+<td>superseded: struck and linked to the new one; changed in part: a <code>**后来的修改。**</code> line</td>
+<td><strong>Decision history</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li>An existing answer that starts with <code>resolved</code> (<code>已解决</code>) counts as decided and is left as it is.</li>
+<li>A step, a note or a run record inside a task or a case is not an item and gets no mark of its own.</li>
+<li>A document over its cap is split (<strong>Size</strong>); it is never shortened by cutting finished items.</li>
+</ul>
+<h3 id="document-standard-ids-must">IDs (MUST)</h3>
+<p><strong>What has an id (MUST).</strong> Each of these has a prefix-letter id: a requirement (<code>PRD-</code>), a design clause (<code>DSGN-</code>, in the pipeline design <code>PIPE-</code>), a decision (<code>ARD-</code>), a task (<code>IMPL-</code>), a test case (<code>TST-</code>), an open or postponed question (<code>QUES-</code>), and in a report a hypothesis (<code>HYP-</code>) and an evidence row (<code>EV-</code>). No bare numeric permanent IDs: <code>IMPL-1</code>, <code>TST-3</code>, <code>PRD-2</code>, <code>FR-3</code>, <code>D1</code> and <code>0001</code> are violations; use letters (<code>IMPL-A</code>, <code>TST-C</code>, <code>QUES-A</code>). <code>ids</code> reports only a known prefix with a number, such as <code>PRD-2</code>, not <code>FR-3</code>, <code>D1</code> or <code>0001</code>.</p>
+<p>Open questions use <code>QUES-A</code>, not <code>OQ-1</code> or <code>QUES-1</code>. A cited passage that has no id of its own gets <code>REF-</code> plus three capital letters picked at random (<code>REF-KQT</code>; see <strong>Citing instead of repeating</strong>). The letters run <code>A</code> to <code>Z</code>, then <code>AA</code> to <code>AZ</code>, then <code>BA</code> and so on; a new id may be put between two existing ones (document-standard DSGN-F). A sub-clause may add one more letter (<code>DSGN-N-A</code>, <code>PIPE-E-A</code>), never a digit (<code>PIPE-E1</code> is a violation; ARD-BR). The architecture chapters of an overall design need no id; only the clauses that can be cited do (ARD-AC).</p>
+<p><strong>An id never changes (MUST).</strong> Once an id is written anywhere, it is immutable and never reused: no other letter, no other prefix, no corrected spelling, no renumbering, no merging of one item into another. The id of a dropped item is not given to another one. When a decision changes, the new one gets a new id, and the old one is treated as in <strong>Decision history</strong>; a requirement, clause, task or case that is rewritten in place keeps its id (<strong>Edits to existing prose</strong>).</p>
+<p><strong>Old-to-new table (MUST, ARD-AP).</strong> Ids move only when it cannot be avoided, for example to repair ids that break this rule, and an ARD records it. When ids move, keep an old-to-new table, and keep the old anchor above a renamed heading.</p>
+<p><strong>Scope of an id (MUST).</strong> IDs are unique within one feature and one doc type; cite another feature&#x27;s id as <code>&lt;feature&gt;/&lt;id&gt;</code> or name the feature in the sentence. An id without a feature name means the feature of the document it stands in. A <code>REF-</code> id is the exception: it is unique in all of <code>docs/features/</code> and is cited without a feature name.</p>
+<p>Every <code>PRD-*</code> id must be anchored in at least one design clause (TST-O).</p>
+<h3 id="document-standard-keywords-must-ard-ea">Keywords (MUST, ARD-EA)</h3>
+<p><strong>Either language (MUST).</strong> A keyword that a script or a skill reads (a label at the start of a line, a table header, one of its fixed values) may be English or Chinese, in old and new documents alike. New text uses English by default, and that is a preference: the language of a keyword is never a finding, except for the header <code>Blocking</code> (English only) and the Chinese-only labels, both explained below the table. The pairs:</p>
+<table><thead><tr>
+<th>Where</th>
+<th>English</th>
+<th>Chinese</th>
+</tr></thead><tbody>
+<tr>
+<td>Labels of tasks and cases</td>
+<td><code>Status</code>, <code>Depends on</code>, <code>Blocks</code>, <code>Verify</code>, <code>Result</code></td>
+<td>状态、依赖、挡住、完成标准、结果</td>
+</tr>
+<tr>
+<td>Status of a task</td>
+<td><code>todo</code>, <code>in progress</code>, <code>done</code>, <code>dropped</code></td>
+<td>未开始、进行中、已完成、不做</td>
+</tr>
+<tr>
+<td>Result of a case</td>
+<td><code>not run</code>, <code>pass</code>, <code>fail</code>, <code>n/a</code></td>
+<td>未跑、通过、失败、不适用</td>
+</tr>
+<tr>
+<td>Dependencies of a decision</td>
+<td><code>Depends on</code>, <code>Dependency review</code>, <code>keep</code>, <code>change</code>, <code>drop</code></td>
+<td>依赖、依赖复核、保留、改、作废</td>
+</tr>
+<tr>
+<td>Challenge of a decision</td>
+<td><code>Challenged</code>, <code>keep</code></td>
+<td>复议、保留</td>
+</tr>
+<tr>
+<td>Other values</td>
+<td><code>none</code>, <code>yes</code>, <code>no</code></td>
+<td>无、是、否</td>
+</tr>
+<tr>
+<td>Header of the open-questions table</td>
+<td><code>Question</code></td>
+<td>问题</td>
+</tr>
+</tbody></table>
+<p>The colon stands inside the bold marks (<code>**依赖：**</code>, <code>**Depends on:**</code>), and <code>Verify</code> takes a half-width colon. A done line may also read <code>Done when:</code>. <code>**Challenged.**</code> (<code>**复议。**</code>) ends with a full stop.</p>
+<p>Two things have one form only. The header <code>Blocking</code> of the open-questions table is English everywhere, because <code>ww lead</code> (the walter-worker command that reads that table before work starts) reads no other word. The labels of <strong>Research topics</strong>, the <code>子问题归属</code> table and the handoff template are Chinese, because the scripts and skills that read them are.</p>
+<h3 id="document-standard-edits-to-existing-prose-must">Edits to existing prose (MUST)</h3>
+<p><strong>Current rule only (MUST, ARD-BM, ARD-AS).</strong> Body text states the current rule only. When a sentence no longer holds, rewrite it and link the ARD that changed it. Strikethrough appears <strong>only</strong> in decision-history (a superseded row, struck and linked to the new ARD), and in a research feature&#x27;s judgment-log and the evidence files in its folder (ARD-CM, ARD-CO). Older body wording lives in git history. A typo is fixed in place.</p>
+<p>Text between a line <code>&lt;!-- PROTECTED --&gt;</code> and a line <code>&lt;!-- END PROTECTED --&gt;</code> is never changed, by any tool in any mode.</p>
+<p>Edit size (a MUST, but Unverified — PRD-I: spec-write enforces it, it is not in must_registry) for AI edits under <code>docs/</code>: at most 10 lines <strong>and</strong> at most 200 characters per edit to an existing file, both limits at once; Mermaid flowchart code is outside this limit, and changing one flowchart is one edit; creating a new file is exempt (content moved out of an existing file counts as an edit) but still meets <strong>Size</strong> (ARD-CE); a larger change is split into several edits; when you judge that it is better made in one go, for example because splitting would make it harder to follow, ask for an exception: say what changes, about how many lines, and why not split; make the change only after the human agrees, and say in that document&#x27;s Change Log row that it was an exception (parent design DSGN-A, ARD-ED). Content edits go through spec-write; spec-organize Lint may fix format-class MUST violations directly, under the same cap (ARD-BV). Lint only reports a dead link; spec-write repairs it (PRD-V).</p>
+<h3 id="document-standard-concise-must-ard-dy-ard-eb-ard-ee">Concise (MUST, ARD-DY, ARD-EB, ARD-EE)</h3>
+<p><strong>Say it once, and only what matters (MUST).</strong> These points hold for text of any age: old text has no exemption (ARD-EB).</p>
+<ul>
+<li>State a fact once, in the document that has authority over it, and cite it from the others (<strong>Citing instead of repeating</strong>, below). A design states a skill&#x27;s behavior and limits; commands, prompt text and operating detail stay in <code>SKILL.md</code>. A repeat that another rule asks for is fine; the list is under <strong>Citing instead of repeating</strong>.</li>
+<li>Leave out a sentence that would not change what a maintainer does.</li>
+<li>A flowchart is not redundant: a skill&#x27;s <code>## Flow</code> shows every step and every branch, and is never left out or cut down to save words (ARD-EE).</li>
+<li>Ask what happens on empty input, when everything fails and when a run is stopped; what no rule answers is an Open Question.</li>
+<li>Never leave out, to save words: L1 content (<strong>Levels of content</strong>), a reason or a rejected option, a source or <code>UNKNOWN</code>, the explanation of a term, a <code>not apply</code> that another rule asks for, or a finished item and its mark (<strong>Finished items stay</strong>).</li>
+</ul>
+<h3 id="document-standard-citing-instead-of-repeating-must">Citing instead of repeating (MUST)</h3>
+<p><strong>Write once, cite elsewhere (MUST, ARD-EF).</strong> A statement is written once, at its home. Everywhere else it is cited. The points below say how.</p>
+<ul>
+<li><strong>An item with an id</strong> (a requirement, a design clause, a decision, a task, a test case, an open question): write its id and a relative link beside it, for example <code>[ARD-EB](../decision-history/&lt;f&gt;-decision-history.md#ard-eb)</code>. Link to the anchor when the home has one, otherwise to the file. The link is required where the id stands in place of the rule (&quot;see X&quot;, &quot;as X says&quot;). An id in brackets after a rule that is written out in full, an id in a <code>Depends on</code>, <code>Blocks</code> or <code>Verify</code> line, and an id in a Change Log row may stay bare; the site adds the link. To cite a whole file, for example a piece of evidence, link to the file; it needs no id.</li>
+<li><strong>A passage without an id:</strong> give it a <code>REF-</code> id. Above the passage write the anchor on a line of its own, with an empty line above and below it: <code>&lt;a id=&quot;ref-kqt&quot;&gt;&lt;/a&gt;</code>. Cite it as <code>[REF-KQT](&lt;relative path&gt;#ref-kqt)</code>. The home shows no id. The passage runs to the next empty line. A table row, a list item or a flowchart node cannot carry the anchor: cite the numbered item around it, or first move the sentence into a paragraph of its own. Pick the three letters at random and check that <code>grep -rn &#x27;id=&quot;ref-kqt&quot;&#x27; docs/features</code> finds nothing. Rewording the home without changing its meaning keeps the id.</li>
+<li><strong>One short sentence may stay</strong> beside the citation and say what the rule is about, for the human reader. Per citation it may carry one value of the home: one number with its unit, one date, one name, or one threshold (a number with a comparison, &quot;more than three months&quot;). Write the value exactly as the home writes it, never as a vague word (&quot;after the period&quot;). A plain-word condition that makes the sentence true may stand with it (&quot;more than three months old and not cited&quot;). A second value, an exception or a list stands only at the home; when the sentence would mislead without them, leave the sentence out and cite only. The reason for this item and for this whole section: accuracy comes before saving words. Whether the reader, a person or an agent, gets the rule right matters more than a shorter text.</li>
+<li><strong>Cite in the document that relies on the rule.</strong> A citation that stands only in a README, an index or another document is not enough: a reader who opens only this document never sees it. This means a rule that is specific to this feature or this document and that a person who edits the document must follow; the rules of this standard are not cited in every document.</li>
+<li><strong>Cite only between files that will stay together</strong>, by relative path. Documents inside <code>docs/features/</code> cite each other. A spec never links into a skill&#x27;s files (a markdown link; a path in backticks that says where something lives is fine), and a skill never cites the spec in place of a rule it needs: the two will not stay in one place, and when the cited file is gone the whole rule is gone. What both sides need is written out on both sides, and that is not a repeat. Where both sides need a whole file, it is written once in the spec, and a script copies it into the skill: the copy is complete by itself, nobody edits it, and a check fails when the two differ (ARD-EL). This file is such a file. A line that names a skill file&#x27;s design for the person who changes it (<code>Spec:</code>, <code>Authoritative spec:</code>, <code>Contract authority:</code>), and a spec id in brackets after a rule that is written out in full, are not citations in this sense. Before you write a citation, ask whether the two files will stay together; if they will not, write the text out.</li>
+<li><strong>Inside one skill&#x27;s folder</strong> the same holds: a rule is written once and cited. How a skill cites, in its own folder and outside it, is written in <code>${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md</code>, Citing.</li>
+<li>Still fine as repeats: a Decision Log row and its appendix entry, the body and its ARD, a PRD requirement and the design clause that carries it out (the PRD says in one sentence what is wanted; values and conditions stand in the design), a name explained once in each document (<strong>Readability</strong>), text inside a figure or a flowchart, a copy that a script makes, and the parts of this file that repeat another design (named at its start). A repeat that another rule asks for is fine too.</li>
+</ul>
+<p>The <code>refs</code> check reports a <code>REF-</code> id with two homes, an anchor that does not stand on a line of its own with an empty line above and below it, a <code>REF-</code> id written without a link, a link whose anchor does not match its id or does not lead to the home, a cited id that has no home, and a link from a spec into a skill&#x27;s files.</p>
+<h3 id="document-standard-readability-must">Readability (MUST)</h3>
+<p><strong>The reader (MUST, PRD-M).</strong> An undergraduate programmer who reads only this one document and the glossary must understand it (ARD-BO; tested by TST-V).</p>
+<ul>
+<li>Write complete sentences. A keyword list, a chain of arrows (<code>A → B → fails</code>), or a cell full of abbreviations is not a sentence.</li>
+<li>Explain every term or abbreviation at first use, or link it to the glossary. The glossary lives in one place: the parent design&#x27;s appendix (<code>#glossary</code>). Add new terms there. A feature with no parent needs no glossary; it may keep one in its own design, and a link to that one counts (ARD-DZ).</li>
+<li>A name the author coined (a short name for a rule, a group or a source) and a trade word copied from the input are explained in <strong>every</strong> document that uses them, at the first use there; when that is in a table, a list or a diagram, in a line before it. The parent design&#x27;s glossary counts; an explanation in any other document does not, and saying it again is not a repeat (ARD-DZ; text of any age, ARD-EB).</li>
+<li>Body text may mix Chinese and English when it reads smoothly; an author&#x27;s own words (such as a Problem Statement) keep their voice. Required headings and IDs stay English (ARD-BS).</li>
+<li><strong>The word spec (MUST, ARD-DN).</strong> These documents are called &quot;spec&quot;, never by the Chinese word for it (its first character is 「规」, its second 「格」; checked by <code>wording</code>, in the-super-lab only: the markdown under <code>docs/features/</code> and in the skill folders).</li>
+<li>NICE (ARD-BN): prefer the plain word over the coined one. If a sentence needs an ID to make sense, say in words what the ID means the first time.</li>
+</ul>
+<h3 id="document-standard-open-questions-must">Open questions (MUST)</h3>
+<p><strong>One tracker (MUST).</strong> One tracker per feature: the table under <code>## Open Questions</code> in the entry design <code>&lt;f&gt;-design.md</code> (a research feature: its entry synthesis). Other docs link to it, never copy it (ARD-AO). Each entry: <code>QUES-</code> plus a letter, the question, the answer so far, the owner, and <strong>blocking</strong> yes/no (ARD-AG), under the header <code>ID | Question | Answer so far | Owner | Blocking</code> (ARD-EA).</p>
+<p>A blocking open question stops Downstream, the phase that writes the test-plan and the impl-plan from the design (pipeline PIPE-E-A). A citation&#x27;s open/closed status matches the tracker (ARD-BC).</p>
+<p>The tracker table is never in a design part, a supporting file or another document type: spec-ticket refuses to open tickets while a <code>QUES-*</code> row is blocking, and it reads only the entry file (ARD-DJ).</p>
+<h3 id="document-standard-sub-problem-ownership-must-prd-l--pipe-l">Sub-problem ownership (MUST, PRD-L / PIPE-L)</h3>
+<p>A design for a feature with sub-problems carries a <code>子问题归属</code> table: <code>| 子问题 | 归属 | 依据 |</code>. Owner is one of <code>AI 查</code>, <code>人决定</code>, <code>AI 查完人决定</code>; evidence is a <code>raw/</code> path, a URL, an <code>ARD-*</code> id, or <code>UNKNOWN</code> as long as nothing was found; never a guess. The answer to the same question in Open Questions may say that the user has not given it: that cell holds the answer, this one the evidence, so the two do not disagree. A pure standard/orchestration design may state not apply. The AI must add rows for blind spots and risks the human did not ask about (PIPE-L). If every tracker row has Owner and Evidence, the design may link the tracker instead (ARD-AY). spec-review reports a conclusion without evidence, and a guess written as a fact where <code>UNKNOWN</code> belongs.</p>
+<h3 id="document-standard-decision-history-must">Decision history (MUST)</h3>
+<p>A decision-history is the index and the text of all decisions. It is not a summary of the PRD or the design. Add an entry only for a direction that already holds or that has changed, or must change, existing work, for a decision made by others that the team needs to see, and for a rename, a clash of names or a superseded decision. The AI adds no entry by default; when unsure, it asks the human (parent design DSGN-B).</p>
+<p><strong>The Log (MUST, ARD-AX).</strong> Log: <code>ID | Date | Decision</code> (optional 4th column <code>Ready</code>; no Status, no Supersedes column), newest first.</p>
+<p><strong>An entry for each decision (MUST).</strong> Each ARD has an Evidence Appendix entry under a heading with the same id as the row (<code>### ARD-A</code>, or <code>### ARD-A — &lt;title&gt;</code>). It gives the reason and, when other ways were considered, which ones were rejected and why.</p>
+<p>Supersede: <del>strike</del> the old row + link to the new <strong>ARD</strong>; old rows stay. The new decision is written out in full under a new id, at the top of the Log. When most or all of an old decision no longer holds, strike the whole row and restate the parts that still hold in the new ARD. When a new ARD changes only a sentence or two of an old one, or adds one exception to it, do not strike: the new ARD says which sentence it changes, and the old ARD&#x27;s appendix entry gets a last line <code>**后来的修改。**</code> pointing to the new one (document-standard DSGN-J, ARD-CR). When a decision-history is split into parts, ids stay unique in the feature, a new decision goes on top of the Log of the current part, and the older parts stay, linked to each other (document-standard DSGN-J).</p>
+<p>Dependencies (NICE, document-standard DSGN-J, ARD-DO): the appendix entry of a decision dated 2026-12-27 or later has a line <code>**Depends on:** ARD-X, other-feature/ARD-Y</code>, or <code>none</code>; an older entry may have one. Every id on that line counts as a dependency, so write no other id there. When a decision is struck, or its text differs from git HEAD, <code>decision_deps</code> names every decision that rests on it, directly or through others, until that decision&#x27;s own entry records what the human chose: <code>**Dependency review:** ARD-X &lt;date&gt; keep: &lt;reason&gt;</code> (or <code>change</code>, <code>drop</code>). <code>drop</code> also means striking the row. A recorded review ends the reminder; when that decision changes again, a new review is needed. After <code>keep</code> the script does not look at what rests on this decision; after <code>change</code> or <code>drop</code> it names those too. Adding only a <code>Depends on</code> or a <code>Dependency review</code> line does not count as a change, and decisions written in the same change are not named. A research feature&#x27;s judgment-log takes neither line. It shows as NICE in <code>run_spec_checks.py</code> and, when the commit contains a decision-history, as a warning from the <code>commit-msg</code> hook, which never stops the commit.</p>
+<p>Challenge (MUST, document-standard DSGN-J, ARD-EC): when the AI has evidence that a point decided with a reason is wrong, it asks the human once more, keep or change; wanting another way is not evidence. Kept: the decision&#x27;s appendix entry gets a line <code>**Challenged.** &lt;date&gt;: &lt;what the AI said is wrong&gt;. keep: &lt;the human&#x27;s reason&gt;</code> (<code>**复议。**</code>, <code>保留：</code>); a point that has no ARD yet gets one first.</p>
+<p>The same argument is not raised again; only new evidence reopens it. Changed: a new ARD, written as above, whose reason names the challenge. A <code>Challenged</code> line alone does not count as a change to the decision. A research feature&#x27;s judgment-log takes no such line: an objection to a judgment goes into its counter-evidence and limits (§Research topics).</p>
+<h3 id="document-standard-size-must">Size (MUST)</h3>
+<p><strong>Caps (MUST, PRD-D).</strong> The most lines a document may have: <code>prd</code> 800, <code>design</code> 1,000, <code>impl-plan</code> 1,000, <code>test-plan</code> 800, <code>how-to</code> 600, <code>report</code> 800. <code>decision-history</code> and files under <code>raw/</code> have no cap. Frontmatter and Change Log count. A document over its cap is a failure.</p>
+<p>NICE, a usual length in lines: <code>prd</code> 150–400, <code>design</code> 200–500 (an overall architecture 500–900), <code>impl-plan</code> 100–500, <code>test-plan</code> 200–600, <code>how-to</code> 100–350, <code>report</code> 100–400, a file under <code>raw/</code> at most 2,000.</p>
+<p>What does not count: a Mermaid flowchart block, fences included (ARD-DH). It opens with exactly ```<code> </code>`<code>mermaid </code>``<code>, closes with </code>``<code> </code>`<code> </code>``<code>, and its first line that is neither blank nor starts with </code>%%<code> begins with </code>flowchart<code> or </code>graph<code>. Other Mermaid diagrams, a flowchart quoted inside another code block and a block that never closes all count. The table lines under the first </code>## Open Questions` heading are not counted either (ARD-DJ).</p>
+<p><strong>Over the cap (MUST).</strong> First compress struck content (below), then trim as <strong>Levels of content</strong> says; never delete <strong>L1</strong> to fit. If the document is still over, split it along a boundary (business area, domain, owner, life cycle or period), never by line count, with an entry file that links each part (<strong>Path &amp; filename</strong>). Entries of a <code>decision-history</code> are not deleted; it is only split.</p>
+<p>Struck decision-log rows and their appendix entries are kept. When a document must shrink, they are compressed first, for example to one line with a link to the new decision (ARD-CL).</p>
+<h3 id="document-standard-levels-of-content-must-ard-h">Levels of content (MUST, ARD-H)</h3>
+<p><strong>L1 is never deleted (MUST).</strong> L1 is what decides: requirements, business rules, behavior, interface contracts, the data model, invariants, constraints, state transitions, interaction with the outside, error handling, security, authorization and permission rules, performance guarantees that were explicitly specified, architecture boundaries, what is out of scope, assumptions, compatibility and migration constraints, open questions.</p>
+<p>L2 is the reasons. L3 is the rejected options. L4 is excerpts, raw output and examples; a fact that already stands elsewhere is L4 too, and only a link to it stays. A document that is too long loses L4 first, then L3, and then L2 is compressed. A finished item and its mark are not trimmed (<strong>Finished items stay</strong>), and neither is a rejected option that is recorded nowhere else.</p>
+<h3 id="document-standard-index--book-must">INDEX / book (MUST)</h3>
+<p>The committed documents are the only source; INDEX and the site are derived from them and hold no decision of their own.</p>
+<ul>
+<li><code>docs/INDEX.md</code> is brought up to date after a committed document was created, moved, renamed or deleted; it is a generated file, not one that is kept by hand line by line over time. It lists committed documents only, sub-features included, never <code>raw/</code> or <code>.scratch/</code>, grouped by feature and in the order prd, design, impl-plan, test-plan, decision-history, with links relative to <code>docs/</code>.</li>
+<li><strong>INDEX is complete (MUST).</strong> No orphan and no dead link: a document that INDEX does not list is an orphan, and an entry whose file is gone is a dead link.</li>
+<li><strong>Links open (MUST, ARD-AP).</strong> No document has a dead link or a dead anchor. A link into <code>raw/</code> is not a dead link, even though <code>raw/</code> is never committed (ARD-BW).</li>
+<li><strong>Rebuild before the commit (MUST, ARD-CF).</strong> Before a commit that changes markdown under <code>docs/features/</code>, regenerate INDEX and the pages, for a draft as for a final document, so that committed HTML matches the markdown.</li>
+<li><strong>INDEX, pages and navigation agree (MUST).</strong> The pages are in <code>docs/book/html/</code>, with the same folders as <code>docs/features/</code> (ARD-BF). How the site orders its navigation is implementation, but it must not contradict the feature tree or INDEX (<strong>DSGN-D</strong>).</li>
+</ul>
+<h3 id="document-standard-name-collisions-merging-change-log-plans-must">Name collisions, merging, Change Log, plans (MUST)</h3>
+<p><strong>Compare names first (MUST).</strong> Before creating a feature or file, compare its name with existing ones. Names clash when they are equal after upper and lower case and signs are unified (<code>Payment</code>, <code>payment</code>), when all the words of one name, split at the hyphens, are in the other (<code>auth</code>, <code>auth-service</code>), when they differ only in number (<code>doc</code>, <code>docs</code>) or by a common abbreviation (<code>auth</code>, <code>authentication</code>), or when at most two characters differ (<code>payment-api</code>, <code>payments-api</code>).</p>
+<p>Same business area: merge into one feature and split its design by aspect. Different areas that are easy to confuse: rename both and record it in the decision-history. Two files of one feature: give the part a more exact noun, or rename the feature. A rename is a decision: log it, never do it silently, and update every link to the old name (document-standard DSGN-K).</p>
+<p><strong>Merging (MUST).</strong> Merging documents keeps every decision.</p>
+<p><strong>Change Log (MUST).</strong> The Change Log is the last section and is append-only: old rows are not changed.</p>
+<p><strong>Version of a document (MUST, ARD-DN).</strong> The Change Log has a Version column, and a new row is <code>MAJOR.MINOR.PATCH</code> and higher than the row before it; the document&#x27;s version is the last row&#x27;s. Which part to raise:</p>
+<table><thead><tr>
+<th>Part</th>
+<th>When</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr>
+<td>MAJOR</td>
+<td>a requirement changed or was removed, so that what was built to the old version no longer conforms, or a decision was superseded</td>
+<td>a requirement is deleted</td>
+</tr>
+<tr>
+<td>MINOR</td>
+<td>only added, the old still holds</td>
+<td>a new requirement, design rule or test case</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>same meaning</td>
+<td>a typo, a link, a clearer sentence, a test result</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The parts after the raised one go back to 0; a change of several kinds takes the highest.</li>
+<li>While <code>0.y.z</code> (not final) a changed requirement raises MINOR; the edit that sets <code>state: final</code> is <code>1.0.0</code>.</li>
+<li>Old two-part rows stay and count as <code>X.Y.0</code>; the row after one has three parts.</li>
+<li>A log whose rows are all older than 2026-12-27 needs no column yet; its next edit adds it. Rows from before this rule have <code>—</code>; the row that adds the column is <code>0.1.0</code> (<code>1.0.0</code> in a final document).</li>
+<li>The frontmatter <code>version</code> of the parent PRD is the skill bundle&#x27;s build number, not this one.</li>
+<li><code>change_log</code> checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column. It cannot tell which part should have been raised: the writer judges that, and spec-review checks it.</li>
+</ul>
+<p>A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (<code>~/.claude/CLAUDE.md</code>, and the project&#x27;s <code>CLAUDE.md</code> and <code>CLAUDE.local.md</code>); both carry the same rules (parent DSGN-C).</p>
+<h3 id="document-standard-conflicts-must">Conflicts (MUST)</h3>
+<p><strong>Report, never pick a side (MUST).</strong> When two documents, or a spec and the code, disagree: detect, then report, then ask; never silently change one of them, and never silently pick the spec side or the code side (<strong>DSGN-G</strong>).</p>
+<p>Authority goes by concern, not to one source:</p>
+<table><thead><tr>
+<th>Concern</th>
+<th>Authority</th>
+</tr></thead><tbody>
+<tr>
+<td>intended behavior</td>
+<td>the feature&#x27;s design</td>
+</tr>
+<tr>
+<td>interface contract</td>
+<td>its machine-readable file (OpenAPI, protobuf, GraphQL, JSON Schema)</td>
+</tr>
+<tr>
+<td>database structure</td>
+<td>the migration or schema file</td>
+</tr>
+<tr>
+<td>current implementation</td>
+<td>the code</td>
+</tr>
+<tr>
+<td>executable verification</td>
+<td>the tests</td>
+</tr>
+</tbody></table>
+<p>A passing test is no requirement. A document whose <code>state</code> is <code>final</code> is only maintained, not rewritten as a whole, unless a human agreed to an exception (ARD-ED).</p>
+<p>Multi-person decisions: the later decision-history entry wins; if the order is unclear, ask the user (PRD-F).</p>
+<h3 id="document-standard-figures-must-ard-ca">Figures (MUST, ARD-CA)</h3>
+<p><strong>Nothing only in a figure (MUST).</strong> A figure states no fact that prose does not state, and never contradicts prose; L1 text never lives only in a figure. spec-review reports a break at severity 3 and names the SVG file.</p>
+<p>The SVG is static (no script); its file name and place are in Path &amp; filename. A <code>report</code> draws its sequence diagram in a Mermaid block instead (ARD-CU). In a design&#x27;s <code>## Flow</code> section the Mermaid flowchart is the text: the section may hold figures only, and they may state steps and branches that prose does not repeat; the limits of 9 nodes and 12 edges do not apply there, and a flowchart that contradicts prose elsewhere is still an error (ARD-DI).</p>
+<h3 id="document-standard-research-topics-must-ard-cm-ard-co">Research topics (MUST, ARD-CM, ARD-CO)</h3>
+<p><strong>Authoritative spec:</strong> <code>${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/research-standard/design/research-standard-design.md</code> (<strong>DSGN-A–I</strong>). A topic is research when it delivers knowledge and judgment about a question, not a built system; the human decides this when confirming the feature name. Topics that end in doing something (build a shed, book a trip, buy a phone) keep the software types. A feature uses one set of type names, never both.</p>
+<table><thead><tr>
+<th>Research type</th>
+<th>Follows the rules of</th>
+<th>ID prefix</th>
+<th>Required headings</th>
+</tr></thead><tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>prd</code></td>
+<td><code>RQ-</code></td>
+<td>Overview, Research Questions, Goals and Success Metrics, Constraints, Out of Scope, Resources Needed (the five items, as in a prd: <strong>Required sections</strong>)</td>
+</tr>
+<tr>
+<td><code>synthesis</code></td>
+<td><code>design</code></td>
+<td><code>SYN-</code></td>
+<td>Summary, Background, Method, Analysis, Conclusions, Limitations, Open Questions</td>
+</tr>
+<tr>
+<td><code>judgment-log</code></td>
+<td><code>decision-history</code></td>
+<td><code>KJ-</code></td>
+<td>Judgment Log, Evidence Appendix</td>
+</tr>
+<tr>
+<td><code>monitoring-plan</code></td>
+<td><code>impl-plan</code></td>
+<td><code>MON-</code></td>
+<td>Schedule, plus one <code>## MON-*</code> section per item</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>test-plan</code></td>
+<td><code>VER-</code></td>
+<td>Verification Schedule, Verification Log, Follow-up</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Paths.</strong> <code>docs/features/&lt;f&gt;/&lt;type&gt;/&lt;f&gt;-&lt;type&gt;.md</code>. Parts: <code>&lt;f&gt;-proposal-&lt;noun&gt;.md</code>, <code>&lt;f&gt;-synthesis-&lt;noun&gt;.md</code>; <code>judgment-log</code>, <code>monitoring-plan</code> and <code>verification</code> parts use <code>&lt;NN&gt;-&lt;period&gt;</code>. Caps: proposal 800, synthesis 1000, monitoring-plan 1000, verification 800; judgment-log has none.</li>
+<li><strong>Evidence.</strong> Committed evidence is a supporting file <code>judgment-log/evidence-&lt;topic&gt;.md</code>: one <code>EV-*</code> row per item with source, a <code>来源级别</code> column, URL or <code>raw/</code> path, retrieval date, and a summary in your own words. A row records facts only; a judgment goes to judgment-log. <code>来源级别</code> is exactly <code>原文</code> (you opened the page published by the party that said it), <code>转述</code> (someone else&#x27;s retelling, including aggregators and search snippets) or <code>百科</code> (a many-editor compilation such as Wikipedia). No full copies of articles. <code>EV-*</code> ids are unique in the feature. <code>raw/</code> stays local. A <code>支持的判断</code> column is optional and not authoritative: which judgment uses which evidence is stated only in each <code>KJ-*</code> basis.</li>
+<li><strong>Correcting evidence.</strong> When a row disagrees with its source, do not rewrite the summary: strike it, write 「已被 <code>EV-*</code> 取代」 in the same cell, and add a new row. Typos and dead URLs may be fixed in place. Strikethrough is allowed in the evidence file as in judgment-log. A struck row is no longer cited as basis.</li>
+<li><strong>Judgments.</strong> The Judgment Log table is <code>ID | Date | Judgment</code>, newest first. Each <code>KJ-*</code> appendix entry gives basis (<code>EV-*</code>, or <code>UNKNOWN</code>), counter-evidence, limits, confidence, what would overturn it, and a <code>- 确认：</code> line (each item on its own line starting with its label, e.g. <code>- 依据：</code>): who confirmed it and the date (<code>用户 2026-11-27</code>), or <code>待确认</code> when the AI wrote it and no human has confirmed it yet (an AI-assigned confidence the human has not seen is also <code>待确认</code>). While any judgment is <code>待确认</code>, neither the judgment-log nor the synthesis may be <code>state: final</code>. Supersede as in decision-history: strike the row and link the new <code>KJ-*</code>.</li>
+<li><strong>Synthesis.</strong> Answers by research question are authoritative in synthesis; single judgments and predictions are authoritative in judgment-log. Every <code>RQ-*</code> appears in Conclusions. Method states this study&#x27;s sources and standards and carries the ownership table.</li>
+<li><strong>Predictions.</strong> A prediction is written once, as a <code>KJ-*</code>. Its appendix entry adds two lines: <code>- 到期日：</code> with a full date (<code>2026-12-31</code>) and <code>- 什么结果算错：</code> with an outcome that can be checked objectively on that date (an event, a number; not 「偏软」 or 「明显加大」; no date later than the due date). Every prediction has a <code>MON-*</code> whose <code>**关联：**</code> names it; a sub-study&#x27;s prediction may be watched by the parent study&#x27;s monitoring-plan, written as 「&lt;sub-study&gt; 的 KJ-X」. A <code>MON-*</code> item has <code>**触发：**</code>, <code>**关联：**</code> (the <code>KJ-*</code>, or 无) and <code>**完成标准：**</code>; it has no 依赖/挡住 lines. At the due date a <code>VER-*</code> records the date checked, the <code>KJ-*</code> checked, and holds, fails, or cannot tell yet; the human confirms the result, and cannot-tell-yet gets a new <code>MON-*</code> with the next date. A failed prediction gets a new <code>KJ-*</code>, a rewritten synthesis passage, and a Follow-up entry.</li>
+<li><strong>Review results.</strong> Devil&#x27;s-advocate and content-review reports go to <code>raw/review/</code> and are not committed. What the human accepts is written straight into the judgment&#x27;s counter-evidence and limits, and new facts become evidence rows. Body text states the current position only: no dated notes such as 「2026-11-26 核对：」; what changed when goes to the Change Log. Proposals still waiting for a human stay in the report, with one Open Questions row in the synthesis.</li>
+<li><strong>Completeness.</strong> A research feature needs proposal, synthesis and judgment-log. monitoring-plan is needed only when there are predictions or dated follow-up work, verification only when there are predictions, and the evidence file as soon as a judgment cites evidence. A research feature below another one is checked only for the documents it has.</li>
+<li><strong>Details.</strong> A tool written for a study is a feature of its own. L1 of a study is the research questions, the constraints, the conclusions, the <code>KJ-*</code> rows and the <code>EV-*</code> rows they cite. Evidence without a URL and without a <code>raw/</code> path is no evidence; a short quote is allowed; split a long evidence file by topic. A basis may give a range (<code>EV-C</code> to <code>EV-F</code>, both ids in full), and every row in it counts as cited. An <code>RQ-*</code> without an answer says so in Conclusions, and a conclusion is cited by its <code>RQ-*</code>. Analysis links each step to its <code>KJ-*</code> and has <code>SYN-*</code> sections. When a prediction is written, its <code>MON-*</code> and its row in Verification Schedule are written too; the due date in the <code>KJ-*</code> has authority, the dates elsewhere are an index. Whoever continues the study first looks for due items in Schedule. When synthesis and judgment-log disagree, report it and ask.</li>
+</ul>
+<p>Where this section contradicts a rule for software types, this section wins for a research topic. Rules this section does not state come from the software type in the second column.</p>
+<h3 id="document-standard-chapter-1--path-permission-scope">Chapter 1 — Path, permission, scope</h3>
+<p><strong>spec-write</strong> may create or edit committed spec markdown. <strong>spec-review</strong> reports only. Paths and filenames follow <strong>Path &amp; filename</strong> above. One fact has one home; other docs cite it (<strong>Citing instead of repeating</strong>). Before editing, list every doc that states the same fact and change those to citations.</p>
+<h3 id="document-standard-chapter-2--what-to-write-what-to-skip-how-to-say-it">Chapter 2 — What to write, what to skip, how to say it</h3>
+<p>Write behavior, contracts, invariants, constraints, error semantics, state transitions, interaction with the outside, and architecture boundaries, diagrams included. Levels L1–L4 are in <strong>Levels of content</strong>: never delete L1.</p>
+<p><strong>How much code detail a design holds (document-standard DSGN-H, ARD-EG).</strong> Write a design or a PRD down to the level at which a reader understands the design without opening the code, and no deeper.</p>
+<p>In, six kinds:</p>
+<ul>
+<li>an interface between parts or to the outside: its name, what goes in, what comes out;</li>
+<li>the data model and its schema: entities, fields and their types, relations, constraints;</li>
+<li>the names of the methods on an interface (the ones another part calls), with parameters and result;</li>
+<li>error codes: which exist, when each occurs, what the caller does;</li>
+<li>an API contract: path or command, request and response fields, status or exit codes;</li>
+<li>keywords that a script or a skill reads: config keys, labels, fixed values.</li>
+</ul>
+<p>Out: class hierarchies, private methods and internal helper functions, local variables, the body of an algorithm (the steps inside a method), pseudocode, code listings, framework internals.</p>
+<p>The test: take the sentence out. If a reader still understands how the parts divide the work, how they call each other, what the data looks like and what happens on an error, leave it out. A name that only one part uses and no other part sees is out.</p>
+<p>Other types: an impl-plan may name the files and functions to change, and a test-plan names the test function that runs each case (ARD-CZ); neither holds code listings.</p>
+<p>Where a machine-readable contract or schema file exists (an OpenAPI file, a migration), it has authority over the field-by-field definition (<strong>Conflicts</strong>): still write the design to this level, link the file, and do not copy it whole.</p>
+<p>A name the design states (an interface, a method on it, a field, an error code) is part of the design: when it is renamed or changes meaning, the design changes in the same PR. Renaming anything else needs no spec edit.</p>
+<p>Required headings stay English and unnumbered. Numbered headings are only for an ordered procedure; the one exception is the author&#x27;s own numbered subheadings under Problem Statement (ARD-BS, which restates ARD-AW). Expression form is <code>${CLAUDE_PLUGIN_ROOT}/skills/spec-html-standard/SPEC-PRESENTATION.md</code>.</p>
+<h3 id="document-standard-chapter-3--evidence-citation-reference-commit">Chapter 3 — Evidence, citation, reference, commit</h3>
+<p><strong>Evidence (MUST).</strong> A conclusion is stated in the committed document and cites a <code>raw/</code> path, a URL, an <code>ARD-*</code> id, or a commit. A <code>raw/</code> path alone is valid evidence, even though other readers cannot open it (ARD-BW). If the fact was not found, write <code>UNKNOWN</code>. Do not guess (pipeline PIPE-L).</p>
+<p><strong>Lines of code (MUST, ARD-AQ).</strong> A <code>file:line</code> citation names the commit.</p>
+<p>An external gold is a manifest only, never a copy of someone else&#x27;s spec (ARD-BD).</p>
+<h3 id="document-standard-nice-rules-reminders-not-failures--ard-bn">NICE rules (reminders, not failures — ARD-BN)</h3>
+<ul>
+<li>Each section may say which artifact is authoritative for its facts (ARD-AL, second half).</li>
+<li>Step numbers are positions, not permanent ids; a task names the step range it implements (ARD-AM).</li>
+<li>Readiness may be written in the decision row; rows may be revised in place; group open items by owner (ARD-AN).</li>
+<li>An invariant is a table, not a slogan (ARD-AR).</li>
+<li>A §N link lands on N or its parent or child; step ranges do not overlap (ARD-AZ).</li>
+<li>A hand-maintained HTML changelog has a row for every markdown Change Log date (ARD-BA).</li>
+<li>Tracker counts, the total and the count per status, match the rows (ARD-BB).</li>
+<li>≤9 nodes and ≤12 edges per figure; diagram-design default fonts and skin; the number of steps in a figure matches the section it stands in (ARD-CA).</li>
+<li>The boundaries of a document make sense: when a narrow question needs the whole design, cut it differently.</li>
+<li>The script only gives a reminder when an entry design has no open-questions table; the table is still required (<strong>Required sections</strong>).</li>
+<li>Heading levels do not skip; terms match <code>CONTEXT.md</code>; <code>last_verified</code> is recent.</li>
+<li>A new decision names the decisions it rests on, and a named dependent records its outcome — see <strong>Decision history</strong> (ARD-DO).</li>
+</ul>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/document-standard-design-spec-reader-html.md</code></p>
 <h2 id="document-standard-document-standard--给人读的-html-页面design">Document Standard — 给人读的 HTML 页面（Design）</h2>
 <p>本篇是 <a href="features/document-standard/design/document-standard-design.html">document-standard-design.md</a> 的分篇，规则编号 DSGN-N。需求见 <a href="features/document-standard/prd/document-standard-prd-spec-reader-html.html">reader PRD</a>（PRD-A 到 PRD-T）。路径规则和 DSGN-B 一致，内容优先级和 DSGN-I 一致，编号和 DSGN-F 一致。术语见 <a href="design/spec-driven-development-design.html#glossary">parent design 的术语表</a>。</p>
@@ -9994,7 +10110,7 @@ final_date: YYYY-MM-DD   # state 是 final 时必填
 </tr>
 </tbody></table>
 </div>
-<p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
+<p class="src">Canonical: <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md</code> · <code>docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md</code> · <code>docs/features/spec-driven-development/features/document-standard/prd/document-standard-prd-spec-reader-html.md</code></p>
 </article>
   <p class="foot">SDD Human Reader · assembled from canonical .md · not source of truth</p>
 </div>

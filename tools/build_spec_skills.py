@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Stamp SDD skill SKILL.md files with the parent PRD spec bundle version.
+"""Stamp SDD skill SKILL.md files with the parent PRD spec bundle version, and copy the spec standard.
 
-Each build (without --check) first adds 1 to the last part of the version (ARD-CK).
+Each build (without --check) first adds 1 to the last part of the version (ARD-CK), then writes
+skills/spec-organize/SPEC-STANDARD.md as an exact copy of the file in the document-standard design
+folder (ARD-EL). --check writes nothing and fails when a stamp or the copy does not match.
 """
 
 from __future__ import annotations
@@ -22,6 +24,9 @@ SKILLS = [
     ROOT / "skills/spec-pipeline/SKILL.md",
     ROOT / "import-skills/wayfinder/SKILL.md",
 ]
+
+STANDARD = ROOT / "docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md"
+STANDARD_COPY = ROOT / "skills/spec-organize/SPEC-STANDARD.md"
 
 BUNDLE_START = "<!-- SPEC-BUNDLE-START -->"
 BUNDLE_END = "<!-- SPEC-BUNDLE-END -->"
@@ -156,31 +161,52 @@ def check_skill(path: Path, version: str) -> None:
         sys.exit(1)
 
 
+def copy_standard() -> bool:
+    """Write the skill's copy of the standard, byte for byte; True when it changed (ARD-EL)."""
+    source = STANDARD.read_bytes()
+    if STANDARD_COPY.is_file() and STANDARD_COPY.read_bytes() == source:
+        return False
+    STANDARD_COPY.write_bytes(source)
+    return True
+
+
+def check_standard() -> None:
+    if not STANDARD_COPY.is_file() or STANDARD_COPY.read_bytes() != STANDARD.read_bytes():
+        sys.exit(
+            f"{STANDARD_COPY} is not a copy of {STANDARD}.\n"
+            "Edit only the second file, then run: python3 tools/build_spec_skills.py"
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Fail if SKILL stamps do not match parent PRD version",
+        help="Write nothing; fail if a SKILL stamp does not match the parent PRD version, or the copy of the standard differs",
     )
     args = parser.parse_args()
     # Before anything is written: a build that stops halfway leaves some skills with the new version.
     wrong = [path for path in SKILLS if not path.is_file() or not re.match(r"^---\n.*?\n---\n", path.read_text(encoding="utf-8"), re.S)]
     if wrong:
         sys.exit("\n".join(f"missing, or without frontmatter: {path}" for path in wrong))
+    if not STANDARD.is_file():
+        sys.exit(f"missing: {STANDARD}")
     version = read_prd_version() if args.check else bump_prd_version()
     built = date.today().isoformat()
     sha = git_sha()
     if args.check:
         for path in SKILLS:
             check_skill(path, version)
-        print(f"ok: spec bundle {version} on {len(SKILLS)} skill(s)")
+        check_standard()
+        print(f"ok: spec bundle {version} on {len(SKILLS)} skill(s); the standard is an exact copy")
         return
     changed = 0
     for path in SKILLS:
         if stamp_skill(path, version, built, sha):
             changed += 1
-    print(f"spec bundle {version} · sha {sha} · updated {changed}/{len(SKILLS)} skill(s)")
+    copied = copy_standard()
+    print(f"spec bundle {version} · sha {sha} · updated {changed}/{len(SKILLS)} skill(s) · standard {'copied' if copied else 'unchanged'}")
 
 
 if __name__ == "__main__":

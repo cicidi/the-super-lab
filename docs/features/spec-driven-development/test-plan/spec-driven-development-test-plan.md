@@ -13,7 +13,7 @@ last_verified: 2026-12-27
 本篇是整个 SDD 的测试计划，sub-feature 一般不另写；例外见 parent design 的 [DSGN-D](../design/spec-driven-development-design.md#dsgn-d)。
 
 - **被测对象：** 交付的三个 skill：spec-write、spec-review，以及只做静态检查（TST-AA）的 wayfinder（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
-- **判断对错的依据：** 三份标准文件 `SPEC-STANDARD.md`、`SPEC-PRESENTATION.md`、`SPEC-HTML-STANDARD.md`，以及它们摘要的 document-standard design 和 reader design（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
+- **判断对错的依据：** 三份标准文件 `SPEC-STANDARD.md`、`SPEC-PRESENTATION.md`、`SPEC-HTML-STANDARD.md`，以及后两份摘要的 document-standard design 和 reader design；第一份就是规则的出处（[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)）（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）。
 - **验收方式：** 人不读 skill 的正文；skill 好不好用，只看本计划的测试结果。
 
 术语见 [parent design 的术语表](../design/spec-driven-development-design.md#glossary)。
@@ -105,9 +105,9 @@ last_verified: 2026-12-27
 
 ### TST-A — 生成 MUST 清单
 
-**目标：** 扫描每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些 design。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）；`test_tst_a_registry.py` 把清单和重新扫描的结果逐条比对。
+**目标：** 扫描 document-standard 的 `SPEC-STANDARD.md`，和每篇 design 的入口和分篇（document-standard design 和它的 reader 分篇、pipeline design 和它的 tracker、feature-context 分篇），以及 parent design 的 DSGN-A、DSGN-B、DSGN-C、DSGN-E，把所有「必须」「禁止」类规则收进 `must_registry.yaml`。spec 定稿后重新扫描。**输入：** 上面这些文件。**通过条件：** 覆盖率 100%；每条都标明 `python` 或 `llm`；parent DSGN-A 的单次改动上限不收，它明确不作通过条件（PRD-I）；NICE 规则不收（[ARD-BN](../decision-history/spec-driven-development-decision-history.md#ard-bn)）。**判定：** 出处比对脚本（`registry_provenance`）：`SPEC-STANDARD.md` 里每个标了 MUST 的小节都至少有一条进了清单，出处在别的 design 的两节除外；`test_tst_a_registry.py` 把清单和重新扫描的结果逐条比对。
 
-结果：通过 2026-12-27
+结果：通过 2026-12-28
 
 ### TST-B — 检查脚本的反例和正例
 
@@ -477,19 +477,19 @@ Result: pass 2026-12-27
 
 ### TST-BM — design 的代码细节写到哪一层
 
-**目标：** design 的代码细节写到哪一层，这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AH，[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。两处是 document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么) 和 `SPEC-STANDARD.md` 的第 2 章；别的 skill 文件引用第 2 章，不再各列一份。**通过条件：** 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
+**目标：** design 的代码细节写到哪一层，这条规则只写一处，别处引用它（PRD-AH，[ARD-EG](../decision-history/spec-driven-development-decision-history.md#ard-eg)）。出处是 `SPEC-STANDARD.md` 的第 2 章；document-standard 的 [DSGN-H](../features/document-standard/design/document-standard-design.md#dsgn-h--design-写什么不写什么) 和别的 skill 文件引用它，不再各列一份（[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)）。**通过条件：** 六个测试都通过。它只查文字在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
 
 **判定：** Python（`skills/spec-organize/tests/test_tst_bm_design_detail.py`，不调用模型）。
 
-Result: pass 2026-12-27
+Result: pass 2026-12-28
 
 ### TST-BN — 做完的留在正文，定了的问题带「已定」
 
-**目标：** 「做完的留在正文」这条规则在 spec 和 skill 两边各写了一遍，说法一样（PRD-AI，[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。两处是 document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」和 `SPEC-STANDARD.md` 的「Finished items stay」一节。另外查 `docs/features/` 里每一张未决问题表：每一行的回答要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。**通过条件：** 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
+**目标：** 「做完的留在正文」这条规则只写一处，别处引用它（PRD-AI，[ARD-EH](../decision-history/spec-driven-development-decision-history.md#ard-eh)）。出处是 `SPEC-STANDARD.md` 的「Finished items stay」一节；document-standard 的 [DSGN-E](../features/document-standard/design/document-standard-design.md#dsgn-e--格式)「做完的留在正文」引用它（[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)）。另外查 `docs/features/` 里每一张未决问题表：每一行的回答要么以「已定」这类词开头，要么写明还没定；两行已知还没定、又没有这样写的行，列在测试里。**通过条件：** 五个测试都通过。它只查文字和标记在不在；spec-review 审查时是不是照这条规则报，没有案例，是 Unverified。
 
 **判定：** Python（`skills/spec-organize/tests/test_tst_bn_finished_items.py`，不调用模型）。
 
-Result: pass 2026-12-27
+Result: pass 2026-12-28
 
 ### TST-BO — 做 spec 的事从 spec-write 开始
 
@@ -507,6 +507,14 @@ Result: pass 2026-12-27
 
 Result: pass 2026-12-27
 
+### TST-BQ — skill 里的标准和 spec 里的一样
+
+**目标：** 文档标准只写一份（PRD-AG，[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)）：`skills/spec-organize/SPEC-STANDARD.md` 是 document-standard 的 [SPEC-STANDARD.md](../features/document-standard/design/SPEC-STANDARD.md) 的副本。**通过条件：** 真实的两份逐字节一样；提交里只有其中一份改了时，`pre-commit` 钩子不让提交；build 把原文原样复制过去，再跑一次不再改；副本被手改过、或者不在时，`--check` 失败，并说出改哪一份、运行什么；原文不链到别的文件，标题里没有条款编号；标准里某个标了 MUST 的小节没有一条进清单时会报出来；辅助文件里的死链会报出来。
+
+**判定：** Python，不调用模型：`skills/spec-organize/tests/test_build_spec_skills.py`，和 `skills/spec-organize/tests/test_checks.py` 的 `test_registry_provenance_reports_a_must_section_without_an_item`、`test_a_dead_link_in_a_supporting_file_is_reported`。
+
+Result: pass 2026-12-28
+
 ### TST-AQ — 决定之间的依赖
 
 **目标：** 被依赖的决定划掉或改过以后，直接和间接依赖它的决定都被点名，跨 feature 的也算；记了处理结果的不再点名，但以前的结果不能抵以后的改动；依赖成环时能跑完；只有新决定漏写依赖才提醒；提交时只警告，不拦（[ARD-DO](../decision-history/spec-driven-development-decision-history.md#ard-do)，PRD-AB）。
@@ -523,7 +531,7 @@ Result: pass 2026-12-27
 4. TST-S，然后 TST-C、TST-D：生成 gold 前先确认 spec-write 正文齐全；只在第一次运行、或需求和背景输入变了时做。gold 升版（追加标注）走 TST-M。
 5. TST-G、TST-N、TST-R、TST-T、TST-U、TST-W、TST-X、TST-Y、TST-Z、TST-AA、TST-AB、TST-AC、TST-AD、TST-AE、TST-AG、TST-AH、TST-AI、TST-AJ、TST-AK、TST-AP、TST-AQ、TST-AX、TST-BF、TST-BG、TST-BH、TST-BI。
 6. TST-E、TST-F，然后对 TST-C、TST-E 里 spec-write 写出的文档跑 TST-V。
-7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP 不调用模型，随时可以跑。
+7. TST-H，然后 TST-I、TST-BJ、TST-BK。TST-BL、TST-BM、TST-BN、TST-BO、TST-BP、TST-BQ 不调用模型，随时可以跑。
 8. TST-Q：mock 执行。
 9. TST-L，然后 TST-K（报告要带上复核结果）。
 10. TST-J（可选）。
@@ -578,9 +586,9 @@ Result: pass 2026-12-27
 | PRD-AD | TST-BG |
 | PRD-AE | TST-BH；TST-BJ；另外两条 Unverified |
 | PRD-AF | TST-BK（报出来，改法是问人）；「把双方的理由记在决定下面」「答过的同一个理由不再报」Unverified（由 spec-write 在对话里做，没有案例，PRD-I） |
-| PRD-AG | TST-BL（`REF` 编号和引用的格式）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I） |
-| PRD-AH | TST-BM（spec 和 skill 两边都写着这条规则）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，PRD-I） |
-| PRD-AI | TST-BN（两边都写着这条规则；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，PRD-I） |
+| PRD-AG | TST-BL（`REF` 编号和引用的格式）；TST-BQ（文档标准只写一份，skill 里的是副本）；TST-BJ（重复的改法是只留一处，别处引用）；「用到规则的那一篇没引用要报」「spec 和 skill 各写一遍的不报」「引用旁边那句话最多带一个值，而且和出处一样」「skill 不拿 spec 代替规则」「编号代替规则时要带链接」Unverified（没有案例，PRD-I） |
+| PRD-AH | TST-BM（规则写在标准里，别处引用它）；「审查时照这条规则报」Unverified（由 spec-review 判断，没有案例，PRD-I） |
+| PRD-AI | TST-BN（规则写在标准里，别处引用它；定了的问题都带标记）；「做完的条目不删、不搬走」「审查时不建议删」Unverified（由 spec-write 和 spec-review 执行，没有案例，PRD-I） |
 
 document-standard 的 reader PRD：
 
@@ -715,3 +723,4 @@ document-standard 的 reader PRD：
 | 0.16.2 | 2026-12-27 | 写入 2026-12-27 重跑的结果：TST-E、TST-F、TST-I、TST-BJ、TST-BK 通过，TST-H 仍不通过；TST-H 加范例改成引用以后的两次审查记录。记录超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.17.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.17.1 | 2026-12-27 | 按 ARD-EK 删减：TST-D 到 TST-I、TST-V 里历次运行和审查的经过删掉，留最近一次的结果、没通过的原因和等用户决定的事；TST-BM、BN、BO、BP 里测试逐项查哪几句话删掉；Test Scope 里术语表已有的两个词改成引用。用例、步骤、通过条件和结果都没有变；删掉的记录在 commit 4b05360b 的本篇里。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.18.0 | 2026-12-28 | 新增 TST-BQ：skill 里的标准和 spec 里的一样；TST-A 加上 `SPEC-STANDARD.md`；TST-BM、TST-BN 改成规则只写一处（ARD-EL）。这四个用例 2026-12-28 跑过，都通过。按例外做（ARD-ED；这次改动是用户要求的） |

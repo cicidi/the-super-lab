@@ -21,6 +21,8 @@ these need no frontmatter), for:
                a skill elsewhere has no `source_author` other than this repo's owner
   conflict     no conflict mark that `git` or `update_imported_skills.py merge` left
   home-path    no `/home/<user>/` or `/Users/<user>/` path (the repo is public)
+  retired      no name of a skill that no longer exists, outside history sections
+  spec         every skill has a `Spec:` line that names an existing design
   readme       README.md lists every skill and nothing else (only when no SKILL_DIR is given)
   duplicate    no two skill folders have the same name (they install to one place)
 Exit 0 when nothing is found.

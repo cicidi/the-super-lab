@@ -1,6 +1,6 @@
 # Spec Presentation
 
-How a committed spec is expressed. Paths, what to write, and evidence are in `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`. If this file and a design diverge, fix the design first. Rules marked NICE are reminders, not failures (ARD-BN).
+How a committed spec is expressed. Paths, what to write, and evidence are in `${CLAUDE_PLUGIN_ROOT}/skills/spec-organize/SPEC-STANDARD.md`. If this file differs from SPEC-STANDARD.md, that file is right; if it differs from a design, fix the design first. Rules marked NICE are reminders, not failures (ARD-BN).
 
 Markdown is the full text. HTML is a reader view of that markdown. Generated HTML is rebuilt from the markdown; it does not add facts. A hand-maintained HTML changelog has a row for every markdown Change Log date (NICE, ARD-BA).
 

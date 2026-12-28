@@ -126,7 +126,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 项 | 约定 |
 |---|---|
 | 交付物 | spec-write、spec-review 和 wayfinder（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
-| spec-write、spec-review 读的标准文件 | `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)） |
+| spec-write、spec-review 读的标准文件 | `skills/spec-organize/SPEC-STANDARD.md`、`skills/spec-html-standard/SPEC-PRESENTATION.md` 和 `skills/spec-html-standard/SPEC-HTML-STANDARD.md`（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)）；第一份是脚本从 spec 复制的（[ARD-EL](../decision-history/spec-driven-development-decision-history.md#ard-el)） |
 | 测试放在哪 | 每个 skill 的测试放在 `skills/<skill>/tests/`；跨 skill 的检查器、gold、报告放在 `skills/spec-organize/tests/`（[ARD-Q](../decision-history/spec-driven-development-decision-history.md#ard-q)） |
 | 检查脚本、建站脚本和 git 钩子 | 在 `tools/` 下，随 plugin 安装；在哪个仓库里运行，就检查、生成哪个仓库的文档（[ARD-DU](../decision-history/spec-driven-development-decision-history.md#ard-du)） |
 | 打分用的 gold | iPhone 购买案例 `skills/spec-organize/tests/gold/v1/`；本套 spec 是写法样板，由 spec-review 审查，不用来打分（[ARD-BL](../decision-history/spec-driven-development-decision-history.md#ard-bl)） |
@@ -318,7 +318,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | spec-review | 交付的 skill 之一：检查 spec 文档，只给修改建议，不直接改 |
 | spec-organize | 早期的主 skill，现在不是交付物；里面放着标准文件、检查脚本和测试 |
 | spec-pipeline | 早期的编排 skill，现在不是入口；它的阶段步骤保留在 pipeline design 里作参考 |
-| SPEC-STANDARD.md | 文档标准的摘要：路径、章节、编号、证据等规则。完整规则在 document-standard design |
+| SPEC-STANDARD.md | 文档标准的规则：路径、章节、编号、证据等。写在 document-standard 的 `design/` 目录，skill 里的是脚本复制的副本；理由在 document-standard design |
 | SPEC-PRESENTATION.md | 表达规则的摘要：什么时候用表格、怎么排标题、怎么画图 |
 | SPEC-HTML-STANDARD.md | 生成 HTML 页面的规则摘要，完整规则在 reader design |
 | Organize、Lint、Consolidate、Sync 模式 | spec-organize 的几种工作方式：整理、扫描并修格式、合并文档、找文档和代码的不一致。详见 document-standard design 的 DSGN-L |
@@ -442,3 +442,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.7.0 | 2026-12-27 | Alternatives Considered「保留 spec-pipeline 作为统一入口」一条：现在从 spec-write 开始，审查可以单独叫（ARD-EI） |
 | 0.8.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.8.1 | 2026-12-27 | 按 ARD-EK 删减，规则没有变：开头的内容表和目录树并进「目录结构」的一张表；Problem Statement、Solution、User Stories 和「整体结构」里的重复合成一处；旧编号对照去掉旧小节的名字；风险表里一行和术语表里抄的规则改成引用出处，风险表另一行去掉已完成的任务；QUES-A、QUES-F、QUES-G、QUES-H 去掉当时的经过；术语表里 `run_id` 的格式写错了（写成日期加分支名），改成 UTC 时间并引用 test-plan。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.8.2 | 2026-12-28 | 标准文件一行和术语表：`SPEC-STANDARD.md` 是规则的出处，skill 里的是副本（ARD-EL） |

@@ -12,7 +12,7 @@ last_verified: 2026-11-20
 
 ## Overview
 
-document-standard 规定 spec 文档怎么写：有哪几种文档、放在哪里、文件怎么命名、编号怎么起、什么内容不能删。这些要求本身已经写在 [parent PRD](../../../prd/spec-driven-development-prd.md) 里（PRD-B 到 PRD-F，以及 PRD-M 的可读性要求），具体做法写在 [document-standard design](../design/document-standard-design.md)。
+document-standard 规定 spec 文档怎么写：有哪几种文档、放在哪里、文件怎么命名、编号怎么起、什么内容不能删。这些要求本身已经写在 [parent PRD](../../../prd/spec-driven-development-prd.md) 里（PRD-B 到 PRD-F，以及 PRD-M 的可读性要求），准确的规则写在 [SPEC-STANDARD.md](../design/SPEC-STANDARD.md)，理由写在 [document-standard design](../design/document-standard-design.md)（[ARD-EL](../../../decision-history/spec-driven-development-decision-history.md#ard-el)）。
 
 本篇是入口文件。按 [ARD-BQ](../../../decision-history/spec-driven-development-decision-history.md#ard-bq)，一种文档拆成分篇时，必须有一个入口文件链到各分篇。
 
@@ -50,3 +50,4 @@ document-standard 规定 spec 文档怎么写：有哪几种文档、放在哪�
 |------|---|---|
 | — | 2026-11-20 | 新建入口文件，链到 reader HTML 分篇（ARD-BQ） |
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
+| 0.1.1 | 2026-12-28 | Overview 写明规则和理由各在哪个文件（ARD-EL） |

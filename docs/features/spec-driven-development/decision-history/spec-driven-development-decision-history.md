@@ -24,6 +24,7 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|------|----------|
+| ARD-EL | 2026-12-27 | 文档标准只写一份：规则写在 document-standard 的 `design/SPEC-STANDARD.md`，脚本把它原样复制进 skill，没有人改副本；中文 design 留编号、理由和放弃的方案 |
 | ARD-EK | 2026-12-27 | 删减 SDD 的 spec：流水账和脚本内部的做法删掉，重复的话改成引用编号；准确第一，可读第二，字数最后 |
 | ARD-EJ | 2026-12-27 | 模型写的、模型判的用例跑 3 次，至少 2 次通过算通过；一套这样的用例通过 85% 算整套通过；复核的 5 次 4 票、TST-V 每篇都要通过、干净范例的条件和机械用例不变 |
 | ARD-EI | 2026-12-27 | 做 spec 的事都从 spec-write 开始：它先用最多三行说明现在在哪一步、这次做什么、做完以后是什么；提交前由它问要不要审查，用户同意就由它调用 spec-review |
@@ -163,6 +164,65 @@ last_verified: 2026-12-27
 
 ## Evidence Appendix
 
+<a id="ard-el"></a>
+
+### ARD-EL — 文档标准只写一份
+
+**Depends on:** [ARD-EF](#ard-ef), [ARD-EK](#ard-ek), [ARD-AJ](#ard-aj), [ARD-BN](#ard-bn), skill-factory/ARD-S
+
+**原因。** 同一套规则原来有两份：document-standard 的 design（中文）和 `skills/spec-organize/SPEC-STANDARD.md`（英文摘要），两份都靠手改。用户 2026-12-27 说：「SPEC-STANDARD 维护一套」，又说：「spec standard 这个规则其实就一份就够了。然后的话，skill 的话是 copy 这一份过来」。同一天逐条对照，两份大多一样，也找到几处说法不同：可读性的读者有没有术语表，划掉的内容能不能压缩，L1 里有没有「约束」，网页在提交前还是推送前重新生成。
+
+**规则。**
+
+- 规则的准确说法只写在一个文件里：document-standard 的 `design/` 目录下的英文 [SPEC-STANDARD.md](../features/document-standard/design/SPEC-STANDARD.md)。
+- `tools/build_spec_skills.py` 把它原样复制成 `skills/spec-organize/SPEC-STANDARD.md`。两份一个字节都不差。没有人改 skill 里的那一份。
+- 两份不一样时，`build_spec_skills.py --check` 失败，机械闸门和 CI 都会跑它。提交前的钩子 `pre-commit` 另外比对这次要提交的两份，不一样就不让提交。
+- 改了一条规则，在 `document-standard-design.md` 的 Change Log 加一行；`SPEC-STANDARD.md` 自己没有 Change Log。
+- 这个文件自己就完整：不链到别的文件，所以放在哪个目录里都能用。
+- `document-standard-design.md` 留着编号、标题、来源、理由、放弃的方案和帮人看懂的表；准确的条件和取值链到 `SPEC-STANDARD.md`。两边说法不一样时，以 `SPEC-STANDARD.md` 为准。
+
+**放弃的方案。**
+
+- 以中文 design 为准，英文摘要继续手改：就是现在的做法，两份已经说得不一样。
+- 由脚本或模型把中文翻成英文：每次结果可能不同，没法比对，规则会在翻译里变。
+- skill 直接读 `docs/` 里的那一份：spec 和 skill 以后不在一处，文件一搬走规则就拿不到（skill-factory 的 ARD-S）。
+- 在复制出来的文件开头加一句「这是副本」：两份就不能逐字节比对。改为在原文开头写明哪一份能改，这句话在两处都成立。
+- 把整篇中文 design 换成英文文件：会丢掉理由和放弃的方案。
+
+**改了哪几句。** [ARD-EF](#ard-ef) 的「spec 和 skill 之间各写一遍」加一个例外：两边都要用整个文件时，写在 spec 里，由脚本复制。[ARD-AJ](#ard-aj) 的「写在 `skills/spec-organize/SPEC-STANDARD.md`」改成写在 spec 里，skill 里的是副本。[ARD-CI](#ard-ci) 放弃过「并进 SPEC-STANDARD.md」；现在哪类事实以谁为准的表和 L1 到 L4 的定义写进了标准，三份审查参考照旧。[ARD-EG](#ard-eg) 和 [ARD-EH](#ard-eh) 说的两处写法，现在是一处。[ARD-H](#ard-h) 的 L1 加了几项，放弃的方案在删减时多一个例外，见下面 agent 定的几条。
+
+**MUST 清单的编号对照（[ARD-AP](#ard-ap)）。** 清单里有 46 条出自 `document-standard-design.md`，其中 40 条换了出处和文字，编号不变。另外 6 条是 DSGN-M 里重复别处的一行，规则都还在，编号停用，不再给别的规则用：
+
+| 停用的编号 | 原来的一行 | 规则现在在哪一条 |
+|---|---|---|
+| MUST-X | DSGN-A 契约全部满足，包括编号永不改 | MUST-Q（编号永不改）和各节自己的条目 |
+| MUST-AE | 新名字已经检查过撞车 | MUST-W |
+| MUST-AF | 正文改动遵守「改已有正文」 | MUST-U |
+| MUST-AI | 翻译副本不提交；留对照表和旧锚点；每条 ARD 都有说明 | MUST-F、MUST-R、MUST-V |
+| MUST-BB | 图不写正文没有的事实 | MUST-BA |
+| MUST-BJ | DSGN-E 里标了 MUST 的条目都满足 | MUST-CC、MUST-L、MUST-BR、MUST-N 和 DSGN-E 的其他条目 |
+
+document-standard-design 里带 MUST 的句子因此变少，它们搬进了 `SPEC-STANDARD.md`，不是删掉。
+
+**还有两份的。** 这次只管 document-standard 的规则。`SPEC-STANDARD.md` 里 Research topics 一节仍是 research-standard design 的摘要，由 [IMPL-BP](../impl-plan/spec-driven-development-impl-plan.md#impl-bp--研究类的规则也只写一份) 接着做。另外几处的出处仍是别的 design：子问题归属、资源五项、什么问题挡住 Downstream 在 pipeline design；一次改动的大小、什么时候加一条决定、计划要包含 CLAUDE 层在 parent design。`SPEC-PRESENTATION.md` 和 `SPEC-HTML-STANDARD.md` 也仍是手写的摘要。
+
+**代价。** 规则的准确说法只有英文；读中文 design 的人要多点一次链接。
+
+**谁定的。** 用户 2026-12-27 定的：标准只维护一份，skill 用的那一份是复制过去的。
+
+agent 定的，用户还没看过：
+
+- 这一份用英文，放在 document-standard 的 `design/` 目录，由已有的 build 脚本复制，不另写脚本。
+- 中文 design 留什么、换成链接的是什么。
+- 两份说法不一样的几处按哪一份：读者有术语表（[ARD-BO](#ard-bo)）；划掉的内容留着，要压缩时先压它（[ARD-CL](#ard-cl)）；L1 包括约束（[ARD-H](#ard-h)）；提交前重新生成网页（[ARD-CF](#ard-cf)）；只有有预测的研究才要 verification（research-standard 的 DSGN-I）。
+- 停用 6 个重复的 MUST 编号，不把它们挂到别的文字上。
+- 本地的 `report` 照样写 frontmatter；原来 DSGN-C 笼统地说不提交的文件都不需要。
+- 辅助文件（被 feature 文档引用、自己没有 `type:` 的文件）不需要 Change Log，改动记在引用它的文档里。`SPEC-STANDARD.md` 就是这样的文件；原来没有写明这一点。
+- 两个没定的问题记进 document-standard 的 [Open Questions](../features/document-standard/design/document-standard-design.md#open-questions)（QUES-K、QUES-L），不在这里定。
+- 不在任何别处写着的被放弃方案，删减时也留着；L1 加上原来只在 `CONTENT-PRIORITY.md` 里写着的几项：需求、业务规则、状态变化、和外部的交互、授权和权限规则、迁移约束，还有明确写出的性能保证。
+- 「说法变了就起一个新编号」只管决定。需求、规则小节、任务和用例原地改写，编号不变：标准的另外两条（正文直接改写；用例变了就改回 `not run`）本来就这样要求。
+- 去掉「子条款的编号只在本篇内使用」：`PIPE-E-A` 这样的编号早就被别的文档引用。
+
 <a id="ard-ek"></a>
 
 ### ARD-EK — 删减 SDD 的 spec
@@ -188,6 +248,10 @@ last_verified: 2026-12-27
 **放弃的方案。** 全部按清单删，约剩 47,000 个汉字：会丢掉手工测试的步骤、只在一处写过的理由和一条隐私规则。
 
 **谁定的。** 上表每一行都是用户 2026-12-27 逐项说的。哪一段属于哪一行，是 agent 判的。
+
+**Dependency review:** ARD-EH、ARD-EG、ARD-EF、ARD-CI 2026-12-28 keep: 这四条只改了规则写在哪一处，删减的原则没有变（agent 判的，用户还没看过）。
+
+**Dependency review:** ARD-H 2026-12-28 keep: 这次只给 L1 加了几项、给放弃的方案加了一个删减例外，L1 永远不删和删减的顺序没有变；本条的删减照旧（agent 判的，用户还没看过）。
 
 <a id="ard-ej"></a>
 
@@ -261,6 +325,8 @@ agent 定的，用户还没看过：
 - wayfinder 的 description 和正文这次不改：description 仍写着每件 spec 的事都用它，正文仍有提交前问审查这一条。改不改留给用户定。
 - 仓库里第一个 feature 目录由谁建（spec-write 自己建，还是 walter-worker 的 feature create 命令），这次不改，留给用户定（`raw/review/2026-12-27-drift-triage.md` 的 D-104）。
 
+**Dependency review:** ARD-AJ 2026-12-28 keep: 只改了标准写在哪个目录，spec-write 仍是入口，仍读 skill 里的那一份（agent 判的，用户还没看过）。
+
 <a id="ard-eh"></a>
 
 ### ARD-EH — 做完的事留在正文，带状态标记
@@ -290,6 +356,10 @@ agent 定的，用户还没看过：
 - skill-factory 里 12 行已经回答、却没有以「已定」开头的问题，补上「已定」，行里别的字不动。
 - 这条规则定为 MUST，由 spec-write 执行，由 spec-review 检查；检查脚本不改。
 - skill 一侧写在 `SPEC-STANDARD.md` 的「Finished items stay」一节，同一个文件夹里的文件引用它，别的 skill 各写一句。
+
+**后来的修改。** 2026-12-28：准确的规则只写在 `SPEC-STANDARD.md` 的「Finished items stay」一节，DSGN-E 链过去，见 [ARD-EL](#ard-el)。规则没有变。
+
+**Dependency review:** ARD-H 2026-12-28 keep: 这次只给 L1 加了几项、给放弃的方案加了一个删减例外，L1 永远不删和删减的顺序没有变；做完的条目照旧不删（agent 判的，用户还没看过）。
 
 <a id="ard-eg"></a>
 
@@ -331,6 +401,12 @@ agent 定的，用户还没看过：
 
 **Dependency review:** ARD-EF 2026-12-27 keep: ARD-EF 这次只加了一行，说 spec 和 skill 分开放现在是一条决定；本条用到的「spec 和 skill 两边各写一遍」没有变（agent 判的，用户还没看过）
 
+**后来的修改。** 2026-12-28：准确的规则只写在 `SPEC-STANDARD.md` 的第 2 章，DSGN-H 链过去，见 [ARD-EL](#ard-el)。六条规则没有变。
+
+**Dependency review:** ARD-EF、ARD-CI 2026-12-28 keep: 引用的规则没有变，只加了「由脚本复制」这个例外；design 写到哪一层不受影响（agent 判的，用户还没看过）。
+
+**Dependency review:** ARD-H 2026-12-28 keep: 这次只给 L1 加了几项、给放弃的方案加了一个删减例外，L1 永远不删和删减的顺序没有变；数据模型仍在 L1（agent 判的，用户还没看过）。
+
 <a id="ard-ef"></a>
 
 ### ARD-EF — 一句话只写一处，别处引用
@@ -368,6 +444,8 @@ agent 定的，用户还没看过：这条规则定为 MUST，格式由 `refs` �
 **后来的修改。** 2026-12-27：「原因」里说 spec 和 skill 以后分开放「还不是一条单独的决定」，现在是了：skill 不靠 spec 也完整，要用的规则、取值和格式都写在 skill 自己的文件里。用户 2026-12-27 定的（会话 3dad7f41），见 skill-factory 的 [ARD-S](../../skill-factory/decision-history/skill-factory-decision-history.md#ard-s)；「不靠 spec 也完整」这个说法是 agent 对用户原话的理解。`Spec:` 这类一行怎么办还没定，留着问用户。
 
 **Dependency review:** ARD-DY 2026-12-27 keep: ARD-EH 只给不能省的内容加了一项，做完的条目和它的标记；本条用到的「一个事实只写一次」没有变（agent 判的）
+
+**后来的修改。** 2026-12-28：「spec 和 skill 之间各写一遍」加一个例外：两边都要用整个文件时，写在 spec 里，由脚本原样复制进 skill，见 [ARD-EL](#ard-el)。现在只有 `SPEC-STANDARD.md` 这样做。
 
 <a id="ard-ee"></a>
 
@@ -1085,6 +1163,8 @@ spec-to-demo 生成的页面、用 Artifact 工具发布的页面同样处理：
 
 **后来的修改。** 2026-12-27：`SPEC-SCOPE.md` 里「design 不写什么」的清单搬到了 `SPEC-STANDARD.md` 的第 2 章，`SPEC-SCOPE.md` 改成引用它；三份审查参考照旧，见 [ARD-EG](#ard-eg)。
 
+**后来的修改。** 2026-12-28：哪类事实以谁为准的表和 L1 到 L4 的定义写进了 `SPEC-STANDARD.md`，写作时也用得到；三份审查参考照旧，和标准不一样时以标准为准，见 [ARD-EL](#ard-el)。
+
 <a id="ard-ch"></a>
 
 ### ARD-CH — wayfinder 负责进度规则
@@ -1532,6 +1612,8 @@ frontmatter 的 `audience` 可以是 `internal` 或 `external`。不写不算错
 
 **后来的修改。** 2026-12-27：「使用者从 spec-write 和 spec-review 进入」一句已由 [ARD-EI](#ard-ei) 改为：做 spec 的事从 spec-write 开始，提交前由它问要不要审查，用户同意就由它调用 spec-review；spec-review 仍可单独叫。
 
+**后来的修改。** 2026-12-28：`SPEC-STANDARD.md` 写在 document-standard 的 `design/` 目录，`skills/spec-organize/` 下的是脚本复制的副本，见 [ARD-EL](#ard-el)。
+
 <a id="ard-ai"></a>
 
 ### ARD-AI — 那一次合并是授权的大改
@@ -1709,7 +1791,7 @@ L1 是决定性内容：行为、接口约定、不变量、约束、错误处�
 
 「不在范围内」「前提假设」「兼容性约束」「未决问题」归在 L1 而不是 L2，因为丢掉其中任何一项，实现会和丢掉一条需求一样出错。如果一个事实的权威出处在别的文档，这里只能放链接（L4），不能复述一遍。
 
-**后来的修改。** 2026-12-27：L1 加上数据模型，见 [ARD-EG](#ard-eg)。2026-12-27：删减顺序加一个例外，做完的条目和它的标记不删，见 [ARD-EH](#ard-eh)。
+**后来的修改。** 2026-12-27：L1 加上数据模型，见 [ARD-EG](#ard-eg)。2026-12-27：删减顺序加一个例外，做完的条目和它的标记不删，见 [ARD-EH](#ard-eh)。2026-12-28：L1 加上原来只在 `CONTENT-PRIORITY.md` 里写着的几项，例如需求、业务规则和状态变化；没有在别处写着的放弃方案，删减时也留着，见 [ARD-EL](#ard-el)。
 
 <a id="ard-g"></a>
 
@@ -1869,3 +1951,4 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 | 4.7.0 | 2026-12-27 | 新增 ARD-EI：做 spec 的事从 spec-write 开始，提交前由它问、用户同意就由它调用 spec-review（用户 2026-12-27；细则是 agent 定的）；ARD-AJ、ARD-CH 各加一行「后来的修改」。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 4.8.0 | 2026-12-27 | 新增 ARD-EJ：模型写的、模型判的用例跑 3 次、过 2 次算过，整套过 85% 算过（用户 2026-12-27；谁用它、哪四处不变和细则是 agent 定的）。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
 | 4.9.0 | 2026-12-27 | 新增 ARD-EK：删减 SDD 的 spec，准确第一，可读第二，字数最后（用户 2026-12-27）；复核后保留 ARD-DY、ARD-EB、ARD-EE、ARD-EF、ARD-EG、ARD-EH、ARD-H（agent 判的）。新写的一条超过 10 行，按例外做（ARD-ED；这次改动是用户要求的） |
+| 4.10.0 | 2026-12-28 | 新增 ARD-EL：文档标准只写一份；ARD-EF、ARD-EG、ARD-EH、ARD-CI、ARD-AJ、ARD-H 各加「后来的修改」；复核后保留 ARD-EG、ARD-EH、ARD-EI、ARD-EK（agent 判的）。新写的一条按例外整段写（ARD-ED；这次改动是用户要求的） |
