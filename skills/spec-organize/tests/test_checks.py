@@ -320,15 +320,15 @@ def test_impl_missing_depends_or_blocks_line_flagged(tmp_path):
 
 
 def test_registry_provenance_splits_check_lists(tmp_path):
-    from checks.registry_provenance import DESIGN_REL, check_registry_provenance
+    from checks.registry_provenance import STANDARD_REL, check_registry_provenance
 
     tests = tmp_path / "skills/spec-organize/tests"
     (tests / "checks").mkdir(parents=True)
     for name in ("index_book", "anchors"):
         (tests / "checks" / f"{name}.py").write_text("", encoding="utf-8")
-    design = tmp_path / DESIGN_REL
-    design.parent.mkdir(parents=True)
-    design.write_text("# d\n", encoding="utf-8")
+    standard = tmp_path / STANDARD_REL
+    standard.parent.mkdir(parents=True)
+    standard.write_text("# d\n", encoding="utf-8")
     (tests / "must_registry.yaml").write_text(
         "items:\n"
         "  - id: MUST-A\n    method: python\n    check: 'index_book,anchors'\n"
@@ -337,6 +337,33 @@ def test_registry_provenance_splits_check_lists(tmp_path):
     )
     msgs = [f.message for f in check_registry_provenance(tmp_path)]
     assert msgs == ["MUST-B: no module checks/nope.py"]
+
+
+def test_registry_provenance_reports_a_must_section_without_an_item(tmp_path):
+    """A rule section that the scanner no longer reads must not leave the registry in silence (ARD-EL)."""
+    from checks.registry_provenance import STANDARD_REL, check_registry_provenance
+
+    (tmp_path / "skills/spec-organize/tests/checks").mkdir(parents=True)
+    standard = tmp_path / STANDARD_REL
+    standard.parent.mkdir(parents=True)
+    standard.write_text(
+        "## A (MUST)\n\n**One (MUST).** x\n\n## B (MUST, ARD-X)\n\ntext\n\n## Research topics (MUST)\n\n## C\n", encoding="utf-8"
+    )
+    (tmp_path / "skills/spec-organize/tests/must_registry.yaml").write_text(
+        f"items:\n  - id: MUST-A\n    source: {STANDARD_REL}:3\n    method: llm\n    check: ''\n", encoding="utf-8"
+    )
+    assert [f.message for f in check_registry_provenance(tmp_path)] == ["no registry item comes from section `B (MUST, ARD-X)`"]
+
+
+def test_a_dead_link_in_a_supporting_file_is_reported(tmp_path):
+    from checks.runners import run_file
+
+    folder = tmp_path / "docs/features/demo/design"
+    folder.mkdir(parents=True)
+    (folder / "demo-design.md").write_text("---\nfeature: demo\ntype: design\n---\n[n](notes.md)\n", encoding="utf-8")
+    notes = folder / "notes.md"
+    notes.write_text("# N\n\n[gone](gone.md)\n", encoding="utf-8")
+    assert [f.check for f in run_file(notes, notes.read_text(encoding="utf-8"))] == ["anchors"]
 
 
 def test_parent_complete_skips_subfeature_and_accepts_relative_path(tmp_path, monkeypatch):

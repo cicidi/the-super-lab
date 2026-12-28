@@ -1,7 +1,9 @@
 # Content Priority
 
 A spec is trimmed from the bottom up. Every piece of content sits at one of four
-levels, and the level decides what happens when the document needs to shrink.
+levels, and the level decides what happens when the document needs to shrink. The
+rule is in [SPEC-STANDARD.md](SPEC-STANDARD.md#levels-of-content-must-ard-h);
+this file explains it for a review, and where the two differ, that file is right.
 
 ## The four levels
 
@@ -66,7 +68,7 @@ the copy with a link to the document that owns it.
 
 One case is not a duplicate: a rule that a spec and a skill both need. The two
 will not stay in one place, so no link runs between them and the text is
-written out on both sides ([SPEC-STANDARD.md](SPEC-STANDARD.md#citing-instead-of-repeating-must)).
+written out on both sides, or a script copies the whole file into the skill ([SPEC-STANDARD.md](SPEC-STANDARD.md#citing-instead-of-repeating-must)).
 
 The link survives trimming as long as something depends on following it. What
 never survives is the copy. This is the same rule as the duplication section of

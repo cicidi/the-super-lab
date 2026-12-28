@@ -7,12 +7,12 @@ description: |
 license: MIT
 compatibility: claude-code,opencode
 metadata:
-  spec_bundle_version: "1.0.73"
-  spec_built_at: "2026-12-27"
-  spec_git_sha: "b9ceb1d1"
+  spec_bundle_version: "1.0.77"
+  spec_built_at: "2026-12-28"
+  spec_git_sha: "96cb7427"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.73` · built 2026-12-27 · git `b9ceb1d1`
+> **SDD spec bundle** `1.0.77` · built 2026-12-28 · git `96cb7427`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-organize
@@ -111,7 +111,7 @@ documents and carry no frontmatter, type, or Change Log:
 | Path | Why exempt |
 |---|---|
 | `docs/INDEX.md` | Generated index, rewritten wholesale each time |
-| `docs/book/**` | Assembled output, built from documents that are already `final` |
+| `docs/book/**` | Assembled output, built from the committed documents, draft and final alike (ARD-CF) |
 | `CONTEXT.md` | Domain glossary, owned by domain-modeling |
 | `README.md` | Repository orientation, not a feature document |
 
@@ -135,8 +135,9 @@ How a part is named and when a document is split: see
 [NAMING.md](NAMING.md#splitting-a-spec-or-a-plan); the kinds of boundary to split on:
 [SPEC-SCOPE.md](SPEC-SCOPE.md#size-guidelines). Check every new feature and file name against
 what already exists before creating it, and log a rename rather than performing
-it silently: the collision signals and how to resolve each case are in
-[NAMING.md](NAMING.md#name-collisions).
+it silently: the collision signals are in
+[SPEC-STANDARD.md](SPEC-STANDARD.md#name-collisions-merging-change-log-plans-must),
+and how to resolve each case is in [NAMING.md](NAMING.md#name-collisions).
 
 ### Frontmatter
 
@@ -279,7 +280,7 @@ is spec-review, not this skill.
    product intent and technical detail together — split it: intent goes to `prd`,
    technical detail to `design`.
 3. Check the feature name and the intended filename against what already exists
-   ([NAMING.md](NAMING.md#name-collisions) lists the collision signals). Merge, rename, or confirm with the
+   ([SPEC-STANDARD.md](SPEC-STANDARD.md#name-collisions-merging-change-log-plans-must) lists the collision signals). Merge, rename, or confirm with the
    user before going further.
 4. Compute the path: `docs/features/<feature>/<type>/<feature>-<type>.md`.
 5. If that file already exists, do not create a second one — unless the existing
@@ -337,7 +338,7 @@ rest.
    - **Oversized document** — a document over its DSGN-B hard cap
      ([SPEC-STANDARD.md](SPEC-STANDARD.md#size-must)); report it for splitting. `decision-history` is exempt
    - **Name collision** — two features or two files whose names trip a collision
-     signal from [NAMING.md](NAMING.md#name-collisions)
+     signal from [SPEC-STANDARD.md](SPEC-STANDARD.md#name-collisions-merging-change-log-plans-must)
    - **Restated fact** — the same fact written out in two documents; the second
      occurrence should be a link
 3. Apply the mechanical fixes directly: rename an invalid name to the standard

@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
 # Runs tools/check_skills.py when a commit touches a SKILL.md or a method file
-# beside one (skill design, ARD-K, ARD-M).
+# beside one (skill design, ARD-K, ARD-M). Stops a commit in which the spec standard and
+# its copy in the skill are not the same file (SDD ARD-EL); it compares what is staged.
 # Enable once per clone: git config core.hooksPath tools/git-hooks
 set -euo pipefail
+standard=docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md
+copy=skills/spec-organize/SPEC-STANDARD.md
+if ! git diff --cached --quiet -- "$standard" "$copy" &&
+  [ "$(git rev-parse -q --verify ":$standard")" != "$(git rev-parse -q --verify ":$copy")" ]; then
+  echo "$copy is not a copy of $standard in this commit." >&2
+  echo "Edit only the second file, run python3 tools/build_spec_skills.py, and stage both." >&2
+  exit 1
+fi
 changed=$(git diff --cached --name-only --diff-filter=ACMR -- ':(glob)skills/*/*.md' ':(glob)import-skills/*/*.md' ':(glob)personal-skills/*/*.md')
 [ -z "$changed" ] && exit 0
 # A folder of shared standards has no SKILL.md and is not a skill.

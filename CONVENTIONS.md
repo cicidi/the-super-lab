@@ -170,7 +170,9 @@ the home of that rule for skills (skill-factory ARD-R).
   and the skills will not stay in one place, and when the cited file is gone the
   whole rule is gone. What a skill needs from the spec it writes out itself; that
   is not a repeat. The `Spec:` line, and a spec id in brackets after a rule that
-  is written out in full, are not citations in this sense.
+  is written out in full, are not citations in this sense. A file that a script
+  copies from the spec (`skills/spec-organize/SPEC-STANDARD.md`) is the skill's own
+  text: complete by itself, and never edited in the skill (SDD ARD-EL).
 - **One short sentence may stay** beside a citation and say what the rule is
   about. It may carry one value of the home, written exactly as the home writes
   it. A second value, an exception or a list stands only at the home.

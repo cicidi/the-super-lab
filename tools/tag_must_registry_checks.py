@@ -18,26 +18,27 @@ REG = ROOT / "skills/spec-organize/tests/must_registry.yaml"
 # Ordered: first match on the item's `text:` wins; no match -> llm.
 # Match on the rule's own wording, never on its MUST-* id (ids move on rescan).
 RULES: list[tuple[re.Pattern[str], str, str]] = [
-    (re.compile(r"^\*\*文件名规则"), "python", "paths"),
-    (re.compile(r"^\*\*行数（MUST"), "python", "size"),
-    (re.compile(r"必须写进 `\.gitignore`|^- 不能提交的路径没有被提交"), "python", "no_commit"),
+    # The standard (English): the bold label at the start of the line.
+    (re.compile(r"^- \*\*File names \(MUST"), "python", "paths"),
+    (re.compile(r"^- \*\*(?:Ignored paths|Never committed) \(MUST"), "python", "no_commit"),
+    (re.compile(r"^\*\*Fields \(MUST"), "python", "frontmatter"),
+    (re.compile(r"^\*\*Headings \(MUST"), "python", "sections"),
+    (re.compile(r"^\*\*(?:Status of a task|Result of a case) \(MUST"), "python", "marks"),
+    (re.compile(r"^\*\*What has an id \(MUST"), "python", "ids"),
+    (re.compile(r"^- \*\*The word spec \(MUST"), "python", "wording"),
+    (re.compile(r"^\*\*One tracker \(MUST"), "python", "open_questions,resolved_refs"),
+    (re.compile(r"^\*\*The Log \(MUST"), "python", "decision_log"),
+    (re.compile(r"^\*\*Caps \(MUST"), "python", "size"),
     # A `check` may list several modules; score_eval merges their findings.
-    (re.compile(r"INDEX 没有孤立文档"), "python", "index_book,anchors"),
-    (re.compile(r"孤立文档.*死链"), "python", "index_book"),
-    (re.compile(r"INDEX 和 book 已经同步"), "python", "index_book,book,publish_nav"),
-    (re.compile(r"^\*\*frontmatter（MUST"), "python", "frontmatter"),
-    (re.compile(r"^\*\*必需章节（MUST"), "python", "sections"),
-    (re.compile(r"^\*\*引用代码（MUST"), "python", "code_citation_base"),
+    (re.compile(r"^- \*\*INDEX is complete \(MUST"), "python", "index_book"),
+    (re.compile(r"^- \*\*Links open \(MUST"), "python", "index_book,anchors"),
+    (re.compile(r"^- \*\*INDEX, pages and navigation agree \(MUST"), "python", "index_book,book,publish_nav"),
+    (re.compile(r"^\*\*Compare names first \(MUST"), "python", "collision"),
+    (re.compile(r"^\*\*(?:Change Log|Version of a document) \(MUST"), "python", "change_log"),
+    (re.compile(r"^\*\*Lines of code \(MUST"), "python", "code_citation_base"),
+    # The other designs (Chinese).
     (re.compile(r"^- \*\*parent\*\*（`docs/features/spec-driven-development/`"), "python", "parent_complete"),
-    (re.compile(r"^\*\*未决问题清单（MUST"), "python", "open_questions,resolved_refs"),
-    (re.compile(r"^\*\*Decision Log（MUST"), "python", "decision_log"),
-    (re.compile(r"^\*\*Change Log（MUST"), "python", "change_log"),
-    (re.compile(r"^\*\*版本号（MUST"), "python", "change_log"),
-    (re.compile(r"^\*\*任务状态（MUST|^\*\*测试结果（MUST"), "python", "marks"),
-    (re.compile(r"^- 这套文档一律叫 spec"), "python", "wording"),
     (re.compile(r"本仓库的 build 号加 1"), "python", "build_version"),
-    (re.compile(r"^\*\*凡是要被引用的都要编号"), "python", "ids"),
-    (re.compile(r"必须和已有的名字比一比|新名字已经检查过撞车"), "python", "collision"),
 ]
 
 

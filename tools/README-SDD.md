@@ -23,10 +23,10 @@ Mechanical gate: `./tools/run_sdd_mechanical.sh` (alias for `skills/spec-organiz
 | `check_commit_gates.py` | Commit gates for spec docs: `Tracker:` line (ARD-CT) and `Spec-Review:` line (ARD-CQ), and a warning for decisions that rest on a changed one (ARD-DO); called by `tools/git-hooks/commit-msg` |
 | `enable_commit_hook.sh` | Run by the user in another repository: switches the `commit-msg` hook on there (ARD-DU) |
 | `tst_a_registry_stats.py` | Registry vs scan candidate counts |
-| `tst_a_scan_must_registry.py` | Draft registry from design (destructive with `--write`) |
+| `tst_a_scan_must_registry.py` | Draft registry from `SPEC-STANDARD.md` and the designs (destructive with `--write`) |
 | `tag_must_registry_checks.py` | Heuristic `method`/`check` tags |
 | `build_sdd_reader.py` | Regenerate `docs/book/html/<parent>/<parent>-reader.html` (`--check-sources`) |
-| `build_spec_skills.py` | Stamp SDD `SKILL.md` from parent PRD `version` (`--check` for CI) |
+| `build_spec_skills.py` | Stamp SDD `SKILL.md` from parent PRD `version` and copy `SPEC-STANDARD.md` into spec-organize (`--check` for CI) |
 | `verify_sdd_skills_map.py` | `SDD-DELIVERABLES.md` links exist |
 | `validate_sdd_reader.py` | Reader smoke test |
 | `check_site_reachable.py` | Every site page reachable from `docs/book/html/index.html` (ARD-BG) |

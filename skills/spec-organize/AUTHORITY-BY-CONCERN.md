@@ -2,7 +2,9 @@
 
 No single artifact is the source of truth for everything. Each kind of fact has
 one authoritative artifact, and that artifact is what to read — and to change
-first — when the fact is in question.
+first — when the fact is in question. The rule is in
+[SPEC-STANDARD.md](SPEC-STANDARD.md#conflicts-must); this file explains it for a
+review, and where the two differ, that file is right.
 
 ## The authority table
 

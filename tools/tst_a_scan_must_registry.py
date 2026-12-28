@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The rules of document-standard, in English (ARD-EL). Its Chinese design beside it holds the reasons.
+STANDARD = ROOT / "docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md"
 SOURCES = [
     ROOT / "docs/features/spec-driven-development/features/document-standard/design/document-standard-design.md",
     ROOT / "docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md",
@@ -15,6 +17,7 @@ SOURCES = [
     ROOT / "docs/features/spec-driven-development/features/document-standard/design/document-standard-design-spec-reader-html.md",
     ROOT / "docs/features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md",
     ROOT / "docs/features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md",
+    STANDARD,
 ]
 
 # A rule line sits inside a numbered clause (### DSGN-X, or ## PIPE-X in a design part) and either
@@ -51,6 +54,21 @@ def rule_lines(text: str):
         if NEGATED.search(line):
             continue
         if MARK.search(line) or MODAL.search(line) or (in_gate and stripped.startswith("- ")):
+            yield i, line
+
+
+def source_rules(path: Path):
+    """Yield (line_no, line) for the MUST rule lines of one file of SOURCES.
+
+    The standard has no numbered clauses: there a rule line is any line with the mark "(MUST".
+    A heading with the mark names a section, not a rule, so it is left out.
+    """
+    text = path.read_text(encoding="utf-8")
+    if path != STANDARD:
+        yield from rule_lines(text)
+        return
+    for i, line in enumerate(text.splitlines(), 1):
+        if MARK.search(line) and not line.startswith("#"):
             yield i, line
 
 
@@ -104,7 +122,7 @@ def main() -> None:
             print(f"missing: {path}")
             continue
         rel = path.relative_to(ROOT).as_posix()
-        for i, line in rule_lines(path.read_text(encoding="utf-8")):
+        for i, line in source_rules(path):
             text = line.strip()[:500]
             print(f"{rel}:{i}: {text[:120]}")
             old = known.get(text)

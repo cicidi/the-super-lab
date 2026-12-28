@@ -1,9 +1,9 @@
 """TST-BN: a finished item stays in the body and carries the mark of its kind (ARD-EH).
 
-The spec home is the part 「做完的留在正文」 of document-standard DSGN-E; the skill home is
-the section "Finished items stay" of SPEC-STANDARD.md. Both list the four kinds of item
-and the mark each already has, and neither says any more that Open Questions holds only
-unresolved questions. The concise rule and the trim order point to the rule, and
+The rule is the section "Finished items stay" of SPEC-STANDARD.md (ARD-EL): it lists the four
+kinds of item and the mark each already has. The part 「做完的留在正文」 of document-standard
+DSGN-E gives the reason and cites it. Neither says that Open Questions holds only unresolved
+questions. The concise rule and the trim order point to the rule, and
 spec-write and spec-review each state it in one sentence.
 
 The last test reads every Open Questions table under docs/features. A script cannot tell
@@ -37,24 +37,23 @@ def _between(path: Path, start: str, end: str) -> str:
     return text[begin : text.index(end, begin + len(start))]
 
 
-def _spec_home() -> str:
-    return _between(DSGN, "\n**做完的留在正文（MUST", "\n**可读性（MUST")
+def _dsgn_part() -> str:
+    return _between(DSGN, "\n**做完的留在正文。**", "\n**可读性。**")
 
 
-def _skill_home() -> str:
+def _rule() -> str:
     return _between(STANDARD, "\n## Finished items stay (MUST, ARD-EH)", "\n## IDs (MUST)")
 
 
-def test_spec_home_names_the_four_kinds_and_their_marks():
-    part = _spec_home()
-    wanted = ["`IMPL-*`", "`TST-*`", "`QUES-*`", "`ARD-*`", "Status: done", "pass 2026", "已定", "`decided`", "后来的修改"]
-    assert [w for w in wanted if w not in part] == []
+def test_dsgn_e_cites_the_rule_and_keeps_no_table_of_its_own():
+    part = _dsgn_part()
+    assert f"]({SKILL_HOME})" in part and "| `IMPL-*`" not in part
     assert "留在原处" in part and "不因为做完了就被删掉或搬走" in part
     assert "PRD-AI" in part and "#ard-eh" in part
 
 
-def test_skill_home_names_the_four_kinds_and_their_marks():
-    section = _skill_home()
+def test_the_standard_names_the_four_kinds_and_their_marks():
+    section = _rule()
     wanted = ["`IMPL-*`", "`TST-*`", "`QUES-*`", "`ARD-*`", "Status: done", "`pass <date>`", "`decided`", "已定", "后来的修改"]
     assert [w for w in wanted if w not in section] == []
     assert "stays where it is" in section and "never deleted or moved away because it is finished" in section
@@ -70,7 +69,7 @@ def test_open_questions_is_no_longer_said_to_hold_only_unresolved_questions():
 
 
 def test_concise_rule_trim_order_and_the_two_skills_point_to_the_rule():
-    assert "做完的条目和它的标记" in _between(DSGN, "\n**精简（MUST", "\n**引用（MUST")
+    assert "做完的条目和它的标记" in _between(DSGN, "\n**精简。**", "\n**引用。**")
     assert "做完的条目和它的标记不在删减之列" in _between(DSGN, "\n### DSGN-I ", "\n### DSGN-J ")
     assert "a finished item and its mark (**Finished items stay**)" in _between(STANDARD, "\n## Concise (MUST", "\n## Citing instead of repeating")
     step_6 = next(line for line in (ORGANIZE / "CONTENT-PRIORITY.md").read_text(encoding="utf-8").splitlines() if line.startswith("6. "))

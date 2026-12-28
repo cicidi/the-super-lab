@@ -108,12 +108,12 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 「字母后面跟数字」的编号，例如 `PRD-F1`，它不报，虽然标准不允许编号里有数字。
 本 feature 的 PRD 入口里就有这样的编号，检查能通过（QUES-D）。
 
-`skills/spec-organize/tests/checks/README.md` 没有把检查模块列全，以目录里实际有的文件为准。
+每个模块报什么编号，列在 `skills/spec-organize/tests/checks/README.md` 里。
 
 ### DSGN-E — MUST 清单的工具
 
 MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_registry.yaml` 这个文件。
-它列出 SDD 六篇 design 里的每一条 MUST 规则（扫描器扫的就是这六篇，research-standard 和 spec-cleanup 等子 feature 不在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（`method: python`）还是语言模型（`method: llm`）。
+它列出 document-standard 的 `SPEC-STANDARD.md` 和 SDD 六篇 design 里的每一条 MUST 规则（扫描器扫的就是这七个文件，research-standard 和 spec-cleanup 等子 feature 不在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（`method: python`）还是语言模型（`method: llm`）。
 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 [TST-A](../../../test-plan/spec-driven-development-test-plan.md#tst-a--生成-must-清单)）。
 清单现在有多少条、各由谁判断，运行下表第一个工具就能看到。
 有五个工具保持它前后一致，这是 PRD-E。
@@ -123,10 +123,12 @@ MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_regis
 | `tools/must_registry_coverage.py` | 确认每条 `python` 规则写的检查模块都存在；确认每个检查模块要么被某条规则用到，要么列在工具里的「辅助」名单里并写了理由 | `items=N python=N llm=N` | 有 `python` 规则没写模块、写了不存在的模块，或者辅助名单里的模块又被规则用到时是 1，否则是 0 | 不写 |
 | `tools/tst_a_anchor_check.py` | 确认每条规则的出处那一行，开头仍然是规则的原文 | `ok: N registry anchors` | 行挪了、改了，或者文件没了时是 1 | 不写 |
 | `tools/tst_a_registry_stats.py` | 比较清单的条数和扫描器找到的候选行数 | 两个数字，清单更少时多一行提示，最后是 `ok` | 永远是 0 | 不写 |
-| `tools/tst_a_scan_must_registry.py` | 扫描六篇 SDD design，把每一行规则打印出来 | 候选行和 `# candidates: N` | 0 | 加 `--write` 时重写清单文件 |
+| `tools/tst_a_scan_must_registry.py` | 扫描上面七个文件，把每一行规则打印出来 | 候选行和 `# candidates: N` | 0 | 加 `--write` 时重写清单文件 |
 | `tools/tag_must_registry_checks.py` | 按一张固定的文字模式表，给每条规则设 `method` 和 `check` | `updated <文件>; python-tagged items: N` | 0 | 重写清单文件；加 `--check` 时不写，再跑会改动文件就是 1 |
 
-前三个在机械闸门里跑。后两个在 design 改了以后由人手工跑，SDD 的 test-plan 把这件事写成那里的 TST-M。
+在 `SPEC-STANDARD.md` 里，正文中带「(MUST」标记的一行是一条规则，标题不算。改了一条规则的文字，又要留住它的编号时，先在清单里把那一条的 `text` 改成新的一行，再运行扫描器。
+
+前三个在机械闸门里跑。后两个在这七个文件改了以后由人手工跑，SDD 的 test-plan 把这件事写成那里的 TST-M。
 出处工具和扫描器需要 PyYAML；统计工具会启动扫描器，所以也需要。另外两个只需要 Python 3。
 
 打标签的工具会覆盖每条规则的 `method` 和 `check`：一个人手工设的、任何模式都产生不了的标签，会被换成 `llm` 和空的 `check`。
@@ -135,6 +137,7 @@ MUST 清单（代码里叫 registry）是 `skills/spec-organize/tests/must_regis
 design 里新加一行 MUST 规则而没有进清单，前三个工具都不会失败：统计工具能看出来，但它的退出码永远是 0。
 能让机械闸门失败的是测试 `skills/spec-organize/tests/test_tst_a_registry.py`：它把清单和一次新的扫描两边对比，多一条少一条都失败，还确认 document-standard 和 pipeline 两个子 feature 的每篇 design 分篇都在扫描范围里。
 机械闸门会跑这个测试，所以清单漏一条规则，闸门就失败（QUES-C、PRD-E）。
+检查模块 `registry_provenance` 另外确认 `SPEC-STANDARD.md` 里每个标了 MUST 的小节都至少有一条进了清单；Sub-problem ownership 和 Research topics 两节除外，它们的出处在别的 design。这样扫描器认不出规则时，不会悄悄漏掉一整节。
 
 ### DSGN-F — 反例、正例和它们的目录核对
 
@@ -254,3 +257,5 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.13.0 | 2026-12-27 | `tag_must_registry_checks.py` 加 `--check`，再跑一次不改文件；`tools/` 的每个程序都有 `--help`（`tests/test_tool_help.py`） |
 | 0.14.0 | 2026-12-27 | DSGN-H-A：每个案例默认跑 3 次，怎样算通过改为引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；多打印每个案例一行，退出码看整套（SDD 的 ARD-EJ） |
 | 0.14.1 | 2026-12-27 | 删掉当天运行的输出、会过时的个数和脚本内部的做法（怎样认写法、怎样解析、边缘情况，这些看脚本），PRD-M 的重复改成引用；顺手改正或补上三处：不报的撞名有两对、TST-G 的对比已有工具、核对审查案例的工具和语义案例的执行器需要 PyYAML（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.14.2 | 2026-12-28 | DSGN-D：`checks/README.md` 已经列全 |
+| 0.15.0 | 2026-12-28 | DSGN-E：清单也扫描 `SPEC-STANDARD.md`，写明怎样留住编号；`registry_provenance` 改查每个 MUST 小节（SDD 的 ARD-EL） |

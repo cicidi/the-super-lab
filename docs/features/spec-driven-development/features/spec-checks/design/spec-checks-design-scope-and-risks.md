@@ -34,7 +34,7 @@ skill 指放在仓库里、教 AI 编程助手怎么做一类事的说明文件�
 | 判分用哪个模型、怎么调用、投票规则、Claude 的核对 | SDD：[ARD-DG](../../../decision-history/spec-driven-development-decision-history.md#ard-dg)、[ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj) |
 | 功能开关 `judge-strict` 和 `gold-eval-repair` | SDD：[ARD-DF](../../../decision-history/spec-driven-development-decision-history.md#ard-df) |
 | 生成和发布 spec 网站：`build_sdd_site.py`、`build_sdd_reader.py`、`build_version.py`、`validate_sdd_reader.py`、`check_site_reachable.py`、`spec-site.yml` | SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），[ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da)、[ARD-CN](../../../decision-history/spec-driven-development-decision-history.md#ard-cn) |
-| 给 skill 盖版本戳：`build_spec_skills.py`、`verify_sdd_skills_map.py` | SDD：[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck) |
+| 给 skill 盖版本戳、复制文档标准：`build_spec_skills.py`、`verify_sdd_skills_map.py` | SDD：[ARD-CK](../../../decision-history/spec-driven-development-decision-history.md#ard-ck)、[ARD-EL](../../../decision-history/spec-driven-development-decision-history.md#ard-el) |
 | 清理旧 spec 文件的脚本和它的测试 `test_spec_cleanup.py` | SDD 的子 feature spec-cleanup |
 | skill 文件的格式规则 | skill-factory 和它的子 feature skill-builder（[ARD-K](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k) 到 [ARD-N](../../../../skill-factory/features/skill-builder/decision-history/skill-builder-decision-history.md#ard-n)；skill-factory 的 [ARD-I](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-i)、[ARD-J](../../../../skill-factory/decision-history/skill-factory-decision-history.md#ard-j)） |
 | auto-tdd 这个 skill | skill-factory 的子 feature [auto-tdd](../../../../skill-factory/features/auto-tdd/design/auto-tdd-design.md) |
@@ -75,6 +75,7 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 | `run_gold_eval.py` | `skills/spec-organize/tests/runs/` 下生成的 spec，被 git 忽略 |
 | `run_judged_cases.py` | `skills/spec-organize/tests/runs/` 下生成的 spec 和结果，被 git 忽略 |
 | `run_readability.py --out` | 给定路径上的一个 JSON 文件 |
+| `run_semantic_cases.py --keep` | 审查报告的副本，写进用户给的目录 |
 | `render_eval_report.py` | 一份 HTML 报告，默认在 `skills/spec-organize/tests/runs/` 下，被 git 忽略 |
 | `tst_a_scan_must_registry.py --write` 和 `tag_must_registry_checks.py` | MUST 清单，一个已提交的文件 |
 | `pre-push` 钩子 | 结论全部通过时，一个只含两个结论文件的提交；有条目没通过时，把两个文件放进工作目录，不提交 |
@@ -155,3 +156,5 @@ Python 工具用退出码表示结果：0 是通过，1 是失败。
 | 0.5.4 | 2026-12-27 | Drawbacks 第一条不再写出语料的文件和每次调用的字数，改为引用评测分篇的 DSGN-M 和闸门分篇的 DSGN-T；DSGN-X 的表和 Implementation Decisions 里代替规则的编号补上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.5.5 | 2026-12-27 | DSGN-X 里的编号带上链接或锚点 |
 | 0.5.6 | 2026-12-27 | 别处已经写全的话改成引用：DSGN-X 的第三栏、几条缺点、三种风险、测试的做法；去掉过时的 PyYAML 名单、指纹那条缺点（DSGN-M 已写）、「生成的文件可以删」一条，以及 Further Notes 里两段在别处已有的话；又删掉脚本内部的做法：Implementation Decisions 里打印在哪个通道，Testing Decisions 里测试用的替身和什么时候跳过（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.5.7 | 2026-12-28 | 会写文件的名单补上 `run_semantic_cases.py --keep` |
+| 0.5.8 | 2026-12-28 | DSGN-X 的表：`build_spec_skills.py` 也复制文档标准（SDD 的 ARD-EL） |
