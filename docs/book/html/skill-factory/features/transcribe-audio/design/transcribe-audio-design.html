@@ -46,7 +46,7 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>skill 不写代码，只给出命令和判断规则，由 agent 在终端里执行。 写法改编自 openclaw 项目的 <code>openai-whisper</code> skill（SKILL.md 的 Sources 一节；<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-B">PRD-B</a>）。 Whisper 首次运行会把模型下载到本机缓存，之后离线可用（openclaw 那份 skill 的说明）。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查显卡。</strong> 先问 Whisper 自己用的 PyTorch 能不能用显卡，再用 <code>nvidia-smi</code> 看显卡和空闲显存（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。只看 <code>nvidia-smi</code> 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）。这时把情况告诉用户；要换成显卡版，得先经用户同意。 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 先查 Whisper 和显卡。</strong> 没装 Whisper 就告诉用户，提议 <code>pipx install openai-whisper</code>，用户同意才装，不同意就停。装了再查显卡；Mac 上总是用 CPU。 先问 Whisper 自己用的 PyTorch 能不能用显卡，再用 <code>nvidia-smi</code> 看显卡和空闲显存（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。只看 <code>nvidia-smi</code> 会误判：有显卡但 PyTorch 是 CPU 版时，Whisper 仍跑在 CPU 上（2026-12-26 实测）。这时把情况告诉用户；要换成显卡版，得先经用户同意。 用不了显卡时提醒用户：CPU 上会慢 5 到 10 倍，默认改用 <code>base</code>；只想快速看一眼时用 <code>tiny</code>（<a class="id-ref" href="#QUES-F">QUES-F</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 处理输入。</strong> 视频文件（mp4、mkv）、webm 和其他格式先用 ffmpeg 抽出音轨，存成临时 mp3（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 临时文件用原文件的全名加 <code>.mp3</code>，放在每次新建的临时文件夹里，批量时不会互相覆盖（<a class="id-ref" href="#QUES-D">QUES-D</a>）。 m4a、mp3、wav 直接交给 Whisper。多个文件时用一个简单的 bash 循环批量处理；循环里的 ffmpeg 要带 <code>-nostdin</code>，否则它会吃掉文件清单，漏转文件（2026-12-26 实测）。 没有 ffmpeg 时，请用户自己先把音频抽出来。 文件不存在、读不了或没有音轨时，说出文件名和原因，不转这个文件；批量时其余文件照常转。 每个文件的原始输出放在临时文件夹里各自的子文件夹，同名文件不会混在一起。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 转写并选模型。</strong> 命令是 <code>whisper &lt;文件&gt; --model &lt;模型&gt; --output_format &lt;格式&gt; --output_dir &lt;目录&gt;</code>（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-C">PRD-C</a>）。 <code>--language</code> 可选；不写时 Whisper 自动识别语言（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-E">PRD-E</a>）。 模型从小到大有 tiny、base、small、medium、large，另有可选的 turbo；越大越准，也越慢、越占显存。 有显卡时，默认按语言选：中文或多语混合用 large，英文、其他语言或还不知道语言时用 medium，用户可以改（decision-history 的 <a class="id-ref" href="../decision-history/transcribe-audio-decision-history.html#ARD-C">ARD-C</a>）。 按用途选模型的那张表只作参考，用户说了速度或准确度的要求时才按它选；没装 turbo 时改用 medium（<a class="id-ref" href="#QUES-G">QUES-G</a>）。 一律用 <code>--output_format all</code> 写进临时文件夹，这样不重跑也有时间戳可用。默认给用户 txt；用户要别的格式时，再给 srt、tsv 或全部。 文件读不了时 Whisper 只打一行 <code>Skipping</code>，exit code 仍是 0，所以要看输出文件在不在，不能看 exit code。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 清理文字稿。</strong> Whisper 在静音段有时会重复同一句话，要删掉（<a class="id-ref" href="../prd/transcribe-audio-prd.html#PRD-A">PRD-A</a>）。 整段连成一块时，按停顿或句末分段；可以借 tsv 里的时间间隔判断停顿。 还要删掉模型凭空编出的字幕套话，例如&quot;Thanks for watching&quot;。</p>
@@ -60,6 +60,10 @@
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：用户给出音频或视频&quot;])
+  has{&quot;Step 0：装了 Whisper 吗？&quot;}
+  ask[/&quot;告诉用户没装，问要不要用&lt;br/&gt;pipx install openai-whisper 安装&quot;/]
+  yes{&quot;用户同意吗？&quot;}
+  noW([&quot;停止：没有 Whisper&quot;])
   s0[[&quot;Step 0：问 Whisper 的 PyTorch&lt;br/&gt;能不能用显卡，再看 nvidia-smi&quot;]]
   gpu{&quot;PyTorch 能用 GPU 吗？&quot;}
   warn[&quot;提醒：用不了 GPU，会很慢&lt;br/&gt;（Whisper 在 CPU 上慢 5 到 10 倍）；&lt;br/&gt;改用 --model tiny 或 base；有显卡时&lt;br/&gt;说明是 PyTorch 装成了 CPU 版&quot;]
@@ -74,7 +78,12 @@ flowchart TD
   exists{&quot;音频文件存在，&lt;br/&gt;而且可以读取吗？&quot;}
   toS2([&quot;转到：Step 2&quot;])
   bad([&quot;停止：不转这个文件；说出文件名和原因，&lt;br/&gt;请用户给对的文件。批量时&lt;br/&gt;其余文件照常转&quot;])
-  start --&gt; s0
+  start --&gt; has
+  has --&gt;|&quot;是&quot;| s0
+  has --&gt;|&quot;否&quot;| ask
+  ask --&gt; yes
+  yes --&gt;|&quot;是&quot;| s0
+  yes --&gt;|&quot;否&quot;| noW
   s0 --&gt; gpu
   gpu --&gt;|&quot;是&quot;| s1
   gpu --&gt;|&quot;否&quot;| warn
@@ -354,6 +363,11 @@ flowchart TD
 <td>0.2.5</td>
 <td>2026-12-27</td>
 <td>Open Questions：<a class="id-ref" href="#QUES-C">QUES-C</a> 的回答前面加上「已定」，回答本身不变（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>：定了的问题留在表里，带标记）</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#DSGN-A">DSGN-A</a> 和图：先查有没有装 Whisper；写明 Mac 上用 CPU</td>
 </tr>
 </tbody></table></div>
       </div>

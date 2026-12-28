@@ -87,7 +87,7 @@ class RunTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for name in ("data", "logs", "bin", "drive", "home", "card/DCIM"):
+        for name in ("data", "logs", "bin", "drive", "home", "gvfs/card/DCIM"):
             (self.root / name).mkdir(parents=True)
         self.program("gio", 'cp "$2" "$3"')
         self.program("rclone", f"""case $1 in
@@ -109,7 +109,7 @@ class RunTest(unittest.TestCase):
         return done.returncode, done.stdout + done.stderr
 
     def gopro(self, *args):
-        return self.run_it("gopro", "--source", str(self.root / "card"), *args)
+        return self.run_it("gopro", "--source", str(self.root / "gvfs/card"), *args)
 
     def zip(self, number, files, date=(2026, 1, 2, 3, 4, 6)):
         path = self.root / f"drive/takeout-1-{number:03}.zip"
@@ -119,7 +119,7 @@ class RunTest(unittest.TestCase):
         return path
 
     def test_the_first_dry_run_counts_the_files_and_the_run_copies_them_once(self):
-        (self.root / "card/DCIM/GX1.MP4").write_bytes(b"film")
+        (self.root / "gvfs/card/DCIM/GX1.MP4").write_bytes(b"film")
         code, said = self.gopro("--dry-run")
         self.assertEqual(code, 0)
         self.assertIn("would copy=1", said.splitlines()[-1])
@@ -131,13 +131,13 @@ class RunTest(unittest.TestCase):
         self.assertEqual(len((self.root / "logs/import-manifest.tsv").read_text().splitlines()), 2)
 
     def test_a_broken_link_on_the_disk_stops_nothing(self):
-        (self.root / "card/DCIM/a.JPG").write_bytes(b"1")
+        (self.root / "gvfs/card/DCIM/a.JPG").write_bytes(b"1")
         (self.root / "data/gopro").mkdir()
         (self.root / "data/gopro/old.JPG").symlink_to("/nonexistent")
         self.assertIn("copied=1", self.gopro()[1].splitlines()[-1])
 
     def test_a_copy_that_fails_leaves_nothing(self):
-        (self.root / "card/DCIM/a.JPG").write_bytes(b"12345")
+        (self.root / "gvfs/card/DCIM/a.JPG").write_bytes(b"12345")
         self.program("gio", 'printf 1 > "$3"')
         code, said = self.gopro()
         self.assertEqual(code, 1)
@@ -216,10 +216,10 @@ class RunTest(unittest.TestCase):
 
     @unittest.skipIf(os.geteuid() == 0, "root reads every folder")
     def test_a_folder_of_the_card_that_cannot_be_read_is_a_failure(self):
-        closed = self.root / "card/DCIM/100"
+        closed = self.root / "gvfs/card/DCIM/100"
         closed.mkdir()
         (closed / "a.JPG").write_bytes(b"1")
-        (self.root / "card/DCIM/b.JPG").write_bytes(b"2")
+        (self.root / "gvfs/card/DCIM/b.JPG").write_bytes(b"2")
         closed.chmod(0)
         self.addCleanup(closed.chmod, 0o755)
         code, said = self.gopro()
@@ -228,16 +228,16 @@ class RunTest(unittest.TestCase):
 
     def test_a_file_that_goes_away_during_the_run_fails_alone(self):
         for name in "abc":
-            (self.root / f"card/DCIM/{name}.JPG").write_bytes(name.encode())
-        self.program("gio", f'cp "$2" "$3"; rm -f "{self.root}/card/DCIM/b.JPG"')
+            (self.root / f"gvfs/card/DCIM/{name}.JPG").write_bytes(name.encode())
+        self.program("gio", f'cp "$2" "$3"; rm -f "{self.root}/gvfs/card/DCIM/b.JPG"')
         said = self.gopro()[1]
         self.assertIn("copied=2 (0.0G) skipped=0 failed=1", said.splitlines()[-1])
 
     @unittest.skipUnless(sys.platform == "linux", "other systems refuse such a name")
     def test_a_name_that_is_not_utf8_stops_nothing(self):
-        with open(os.fsencode(self.root / "card/DCIM/a") + b"\xff.JPG", "wb") as f:
+        with open(os.fsencode(self.root / "gvfs/card/DCIM/a") + b"\xff.JPG", "wb") as f:
             f.write(b"1")
-        (self.root / "card/DCIM/b.JPG").write_bytes(b"2")
+        (self.root / "gvfs/card/DCIM/b.JPG").write_bytes(b"2")
         self.assertIn("copied=2 (0.0G) skipped=0 failed=0", self.gopro()[1].splitlines()[-1])
         self.assertIn("skipped=2 failed=0", self.gopro()[1].splitlines()[-1])
 
@@ -251,7 +251,7 @@ class RunTest(unittest.TestCase):
         self.assertTrue((self.out / "link.jpg").is_symlink())
 
     def test_a_file_that_cannot_be_recorded_is_not_kept(self):
-        (self.root / "card/DCIM/a.JPG").write_bytes(b"1")
+        (self.root / "gvfs/card/DCIM/a.JPG").write_bytes(b"1")
         manifest = self.root / "logs/import-manifest.tsv"
         manifest.mkdir()
         self.assertIn("failed=1", self.gopro()[1].splitlines()[-1])
@@ -262,8 +262,16 @@ class RunTest(unittest.TestCase):
 
     def test_a_dry_run_from_a_folder_does_not_need_gio(self):
         self.assertEqual(self.gopro("--dry-run")[0], 0)
-        self.assertEqual(self.run_it("gopro", "--source", str(self.root / "card"), "--dry-run",
+        self.assertEqual(self.run_it("gopro", "--source", str(self.root / "gvfs/card"), "--dry-run",
                                      PATH=str(self.root / "home"))[0], 0)
+
+    def test_a_card_in_a_reader_is_copied_without_gio(self):
+        (self.root / "reader/DCIM").mkdir(parents=True)
+        (self.root / "reader/DCIM/a.JPG").write_bytes(b"photo")
+        self.program("gio", "exit 1")
+        code, said = self.run_it("gopro", "--source", str(self.root / "reader"))
+        self.assertEqual(code, 0, said)
+        self.assertEqual([p.read_bytes() for p in (self.root / "data").rglob("a.JPG")], [b"photo"])
 
     def test_quotes_around_a_setting_are_not_part_of_it(self):
         cfg = self.root / "env"

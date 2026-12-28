@@ -1063,3 +1063,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.1.1 | 2026-12-26 | 本地的交接写进 `map.md`（ARD-X） |
 | 0.1.2 | 2026-12-27 | DSGN-C 的读取顺序、DSGN-I 的 `host:` 标签不再抄一遍，改成引用 SDD 的 PIPE-H-A、PIPE-H-B；DSGN-O 的 PIPE-H-D、PIPE-H-F、PIPE-H-L 和 Out of Scope 的 ARD-M 带上链接；Reversibility 的两个路径注明 DSGN-J、DSGN-G（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-K、Risks and Mitigations：说法和出处、现在的实现对齐 |
+| 0.3.0 | 2026-12-27 | SKILL.md 不再写死 tracker 仓库（skill-factory 的 DSGN-B） |

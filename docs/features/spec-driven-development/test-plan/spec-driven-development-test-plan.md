@@ -399,13 +399,13 @@ Result: fail 2026-12-26: spec-write 写的 15 篇里有 1 篇没通过
 
 ### TST-AE — git 钩子检查 Tracker 和审查记录
 
-**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 `Tracker:` 一行（ARD-CT）或缺 `Spec-Review:` 一行，都会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。`Tracker:` 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker `~/.coworker/tracker/` 下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。只改任务状态和测试结果时，没有 `Spec-Review:` 一行也放行，没有 `Tracker:` 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。**判定：** Python（`test_commit_gates.py`）。
+**目标：** 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 `Tracker:` 一行（ARD-CT）或缺 `Spec-Review:` 一行，都会被拦下（[ARD-CQ](../decision-history/spec-driven-development-decision-history.md#ard-cq)，PRD-J）。`Tracker:` 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker（`~/.ww/tracker/` 或旧名 `~/.coworker/tracker/`）下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 `version:` 一行时放行。只改任务状态和测试结果时，没有 `Spec-Review:` 一行也放行，没有 `Tracker:` 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（ARD-DE）。**判定：** Python（`test_commit_gates.py`）。
 
 结果：通过 2026-12-16
 
 ### TST-AF — skill 写明 tracker 和交接的规则
 
-**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `coworker tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.coworker/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
+**目标：** 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 `coworker tracker resolve`，不行再读 `tracker:` 一行；issue 带 `feature:<f>` 标签和本机的 `host:` 标签，查询留下本机和没有 `host:` 标签的 issue；本地 tracker 在 `~/.coworker/tracker/<f>/`（walter-worker install-and-uninstall 的 DSGN-E）；认领用 `claimed` 标签和 `claimed-by:` 评论、交接格式、接手先读交接（ARD-CT、ARD-DC）；skill 正文里没有某个人的 tracker 仓库名。**判定：** Python（`test_tst_af_tracker.py`）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。
 
 结果：通过 2026-12-14
 
@@ -744,3 +744,4 @@ document-standard 的 reader PRD：
 | 0.11.0 | 2026-12-27 | Traceability 的 PRD-AG 一行：「不写数值」改成「最多带一个值，而且和出处一样」，仍是 Unverified（ARD-EF 的「后来的修改」，用户 2026-12-27） |
 | 0.12.0 | 2026-12-27 | 新增 TST-BM（ARD-EG）；Traceability 加 PRD-AH |
 | 0.13.0 | 2026-12-27 | 新增 TST-BN（ARD-EH）；Traceability 加 PRD-AI |
+| 0.14.0 | 2026-12-27 | TST-AE：本地 tracker 的新旧两个文件夹名都认；TST-AF：skill 不写某个人的 tracker 仓库 |

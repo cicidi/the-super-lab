@@ -16,7 +16,7 @@ metadata:
 
 # Humanizer
 
-Spec: `docs/features/skill-factory/features/humanizer/design/humanizer-design.md` in the the-super-lab repository. To change this skill, change the spec there first, then this file.
+Spec: `docs/features/skill-factory/features/humanizer/design/humanizer-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
 Rewrite English prose so it sounds like the person who wrote it without changing what they mean. Judge each edit by what it does for the reader. Don't aim for a target word count unless the user or format sets a length limit.
 

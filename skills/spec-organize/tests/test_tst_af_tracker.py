@@ -12,7 +12,7 @@ REQUIRED = {
     "spec-ticket": {
         "tracker line read from project, then global CLAUDE": "then in `~/.claude/CLAUDE.md`",
         "tracker may name a repo": "`github:<owner>/<repo>`",
-        "SDD tracker is the private repo": "`github:cicidi/agent-job-tracker`",
+        "SDD tracker is one private repo": "one private repo in this form",
         "every issue carries the feature label": "every issue also gets `feature:<f>`",
         "find filters by the feature label": "--label \"feature:<f>\"",
         "claim adds a label and a claimed-by comment": "claimed-by: <branch> @ <worktree> <time>",
@@ -78,3 +78,10 @@ def test_spec_ticket_handoff_template_matches_the_design():
     assert len(fields) == 12, fields
     for field in fields:
         assert f"\n{field}:" in skill, field
+
+
+def test_no_skill_names_the_tracker_of_one_person():
+    """The skills are public: a reader who follows a literal name writes to somebody else's tracker."""
+    roots = (SKILLS, IMPORTED, SKILLS.parent / "personal-skills")
+    named = [str(p) for r in roots for p in r.glob("*/*.md") if "agent-job-tracker" in p.read_text(encoding="utf-8")]
+    assert not named

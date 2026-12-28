@@ -438,10 +438,10 @@
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ae--git-钩子检查地图和审查记录"></a>
 <a id="tst-ae--git-钩子检查-tracker-和审查记录"></a><h4 id="TST-AE"><a id="tst-ae"></a><a class="id-ref" href="#TST-AE">TST-AE</a> — git 钩子检查 Tracker 和审查记录</h4>
-<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。<code>Tracker:</code> 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker <code>~/.coworker/tracker/</code> 下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
+<p><strong>目标：</strong> 提交里有 spec 文档时（新增、修改、改名、删除都算），提交说明里缺 <code>Tracker:</code> 一行（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>）或缺 <code>Spec-Review:</code> 一行，都会被拦下（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cq">ARD-CQ</a>，<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-J">PRD-J</a>）。<code>Tracker:</code> 写的不是 issue 编号、不是仓库里存在的本地文件、也不是本地 tracker（<code>~/.ww/tracker/</code> 或旧名 <code>~/.coworker/tracker/</code>）下存在的文件时也拦下（walter-worker install-and-uninstall 的 DSGN-E）。两样都有、提交里没有 spec 文档、或者只改了文档开头的 <code>version:</code> 一行时放行。只改任务状态和测试结果时，没有 <code>Spec-Review:</code> 一行也放行，没有 <code>Tracker:</code> 一行照样拦下；同时改了别的字、写法不对、或者改的是代码块里的例子时，照旧拦下（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DE">ARD-DE</a>）。<strong>判定：</strong> Python（<code>test_commit_gates.py</code>）。</p>
 <p>结果：通过 2026-12-16</p>
 <a id="tst-af--skill-写明-tracker-和交接的规则"></a><h4 id="TST-AF"><a id="tst-af"></a><a class="id-ref" href="#TST-AF">TST-AF</a> — skill 写明 tracker 和交接的规则</h4>
-<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
+<p><strong>目标：</strong> 三个 skill（wayfinder、spec-ticket、implement）写明：tracker 先问 <code>coworker tracker resolve</code>，不行再读 <code>tracker:</code> 一行；issue 带 <code>feature:&lt;f&gt;</code> 标签和本机的 <code>host:</code> 标签，查询留下本机和没有 <code>host:</code> 标签的 issue；本地 tracker 在 <code>~/.coworker/tracker/&lt;f&gt;/</code>（walter-worker install-and-uninstall 的 DSGN-E）；认领用 <code>claimed</code> 标签和 <code>claimed-by:</code> 评论、交接格式、接手先读交接（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>、<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）；skill 正文里没有某个人的 tracker 仓库名。<strong>判定：</strong> Python（<code>test_tst_af_tracker.py</code>）；在真实 tracker 上走一遍认领、交接、接手，结果记进 Change Log。</p>
 <p>结果：通过 2026-12-14</p>
 <a id="tst-ag--状态和结果的写法"></a><h4 id="TST-AG"><a id="tst-ag"></a><a class="id-ref" href="#TST-AG">TST-AG</a> — 状态和结果的写法</h4>
 <p><strong>目标：</strong> 写了状态的 <code>IMPL-*</code> 和写了结果的 <code>TST-*</code> 用的是 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-e--格式">DSGN-E</a> 列出的词，完成和通过带日期，完成带 commit 或 PR，失败带原因；写错的要报错，没有标记的旧条目不报（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>）。<strong>判定：</strong> Python（<code>test_checks.py</code> 里名字以 <code>test_marks</code> 开头的测试）。</p>
@@ -1296,6 +1296,11 @@
 <td>0.13.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#TST-BN">TST-BN</a>（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EH">ARD-EH</a>）；Traceability 加 <a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-AI">PRD-AI</a></td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-AE">TST-AE</a>：本地 tracker 的新旧两个文件夹名都认；<a class="id-ref" href="#TST-AF">TST-AF</a>：skill 不写某个人的 tracker 仓库</td>
 </tr>
 </tbody></table></div>
       </div>

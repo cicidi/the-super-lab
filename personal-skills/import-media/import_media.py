@@ -132,8 +132,13 @@ def copy_verified(fsrc, dest, size, mtime, src_path):
 
 # ---------- GoPro ----------
 
-def gio_copy_verified(src, dest, size, mtime):
-    """Copy one camera file with `gio copy`, check its size, return the sha256 of the copy.
+def on_camera(path):
+    """Whether the path is on a camera that gio mounted, and not in a plain folder, such as a card in a reader."""
+    return "gvfs" in Path(path).parts
+
+
+def copy_gopro_verified(src, dest, size, mtime):
+    """Copy one file, from a camera with `gio copy`, check its size, return the sha256 of the copy.
 
     gio transfers the whole file in one MTP request. Reading the same file through
     the mounted path was measured about 20 times slower (1.7 against 34 MB/s).
@@ -143,9 +148,14 @@ def gio_copy_verified(src, dest, size, mtime):
         raise OSError(f"not enough free space for {size} bytes")
     part = dest.with_name(dest.name + PART)
     try:
-        r = subprocess.run(["gio", "copy", str(src), str(part)], capture_output=True, text=True, errors="replace")
-        if r.returncode or part.stat().st_size != size:
-            raise OSError(r.stderr.strip() or "copy has a different size from the source")
+        if on_camera(src):
+            r = subprocess.run(["gio", "copy", str(src), str(part)], capture_output=True, text=True, errors="replace")
+            if r.returncode:
+                raise OSError(r.stderr.strip() or "gio copy failed")
+        else:
+            shutil.copyfile(src, part)
+        if part.stat().st_size != size:
+            raise OSError("copy has a different size from the source")
         sha = sha256_file(part)
         keep(part, dest, "gopro", src, size, mtime, sha)
     except BaseException:  # also Ctrl-C
@@ -226,7 +236,7 @@ def run_gopro(source, dry):
                 log(f"  would copy {rel} ({st.st_size} bytes)")
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
-            sha = gio_copy_verified(src, dest, st.st_size, st.st_mtime)
+            sha = copy_gopro_verified(src, dest, st.st_size, st.st_mtime)
             index.setdefault((src.name, st.st_size), []).append(dest)
             copied += 1
             nbytes += st.st_size
@@ -369,8 +379,8 @@ def main():
     if not DATA.is_dir() or not LOGS.is_dir():
         sys.exit(f"missing {DATA} or {LOGS}: is the destination disk mounted?")
     program = "gio" if args.what == "gopro" else "rclone"
-    reads_only = args.what == "gopro" and args.source and args.dry_run  # needs no program
-    if not reads_only and not shutil.which(program):
+    from_folder = args.what == "gopro" and args.source and (args.dry_run or not on_camera(args.source))  # needs no program
+    if not from_folder and not shutil.which(program):
         sys.exit(f"{program} is not installed")
     if args.what == "gopro":
         return run_gopro(args.source, args.dry_run)

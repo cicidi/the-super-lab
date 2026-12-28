@@ -16,7 +16,7 @@ Output:
 
 Every image is read with Pillow, turned the way the camera noted, and given to the
 engine as pixels at its full size. HEIC/HEIF (iPhone photos) need pillow-heif, else
-`heif-convert`, else ImageMagick (`magick`/`convert`).
+`heif-convert`, else `sips` (part of macOS), else ImageMagick (`magick`/`convert`).
 """
 
 import argparse
@@ -73,15 +73,18 @@ def open_image(path: Path, tmp_dir: Path):
             return Image.open(path)
     jpg = tmp_dir / "heic.jpg"
     jpg.unlink(missing_ok=True)
-    for tool, source in (("heif-convert", str(path)), ("magick", f"{path}[0]"), ("convert", f"{path}[0]")):
+    for tool, *args in (("heif-convert", str(path), str(jpg)),
+                        ("sips", "-s", "format", "jpeg", str(path), "--out", str(jpg)),  # part of macOS
+                        ("magick", f"{path}[0]", str(jpg)), ("convert", f"{path}[0]", str(jpg))):
         if shutil.which(tool):
-            done = subprocess.run([tool, source, str(jpg)], capture_output=True)
+            done = subprocess.run([tool, *args], capture_output=True)
             if done.returncode == 0 and jpg.exists():
                 return Image.open(jpg)
     raise OSError(
         "nothing here can read this HEIC photo. Install one of:\n"
         "  pip install pillow-heif                      (recommended)\n"
         "  sudo apt install libheif-examples            (provides heif-convert)\n"
+        "  brew install libheif                         (macOS; the same)\n"
         "  ImageMagick built with HEIC support          (magick / convert)"
     )
 

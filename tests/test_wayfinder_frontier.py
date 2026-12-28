@@ -28,11 +28,13 @@ def test_the_command_lists_open_briefs_with_what_holds_them():
         _issue(7, "OPEN", "wayfinder:research", blocked_by=[(4, "OPEN", None)]),
         _issue(8, "OPEN", "wayfinder:grilling", blocked_by=[(1, "CLOSED", "COMPLETED")]),
     ]
-    reply = {"data": {"repository": {"issue": {"subIssues": {"totalCount": 120, "nodes": nodes}}}}}
+    reply = {"data": {"repository": {"issue": {"subIssues": {"totalCount": 120, "nodes": nodes,
+                                                                       "pageInfo": {"hasNextPage": True, "endCursor": "abc"}}}}}}
     run = subprocess.run(["jq", "-r", re.search(r"--jq '(.*)'$", command)[1]], input=json.dumps(reply),
                          capture_output=True, text=True, check=True)
     assert run.stdout.splitlines() == [
         "sub-issues: 120, read: 7",
+        "next page: -f a=abc",
         "#4\tt4\tclaimed\t",
         "#5\tt5\tfree\twaits for #6 NOT_PLANNED",
         "#7\tt7\tfree\twaits for #4 OPEN",

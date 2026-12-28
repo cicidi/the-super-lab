@@ -473,6 +473,8 @@ OCR 的细节见 [pic-to-txt design](../../pic-to-txt/design/pic-to-txt-design.m
 
 ## Drawbacks
 
+会离开本机的数据（SKILL.md 开头写明）：搜索用的词和打开网页的请求。材料里的私人名字、数字和原文不给 agent 拿去搜；材料保密时，Phase 1 之前先问用户。
+
 图已经嵌在 HTML 里，但 Chart.js 和字体从网上加载，离线打开时图表和字体会缺失（DSGN-H、DSGN-I）。
 图片取自网上搜索，版权只靠记下出处，没有检查授权（DSGN-G）。
 SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent 需要自己改写（DSGN-G）。
@@ -517,3 +519,4 @@ SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent �
 | 0.3.2 | 2026-12-27 | DSGN-B、Alternatives 和风险表里 `ocr.py` 的备用位置改成 skill 被复制到的文件夹，和 Flow、`SKILL.md` 一致 |
 | 0.3.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.4 | 2026-12-27 | DSGN-B 里 `ocr.py` 读不了图时的行为改成引用 pic-to-txt 的 DSGN-E；Alternatives 里的路径写法引用 DSGN-B；DSGN-L 的 document-standard DSGN-K 带上链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.4.0 | 2026-12-27 | Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写 |

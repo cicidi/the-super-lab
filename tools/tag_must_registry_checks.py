@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Assign method:python and check names to must_registry items where obvious."""
+"""Assign method:python and check names to must_registry items where obvious.
+
+usage: tag_must_registry_checks.py [--check]     (--check: write nothing, exit 1 when a run would change the file)
+
+A rule that no pattern in RULES knows becomes `llm`. So a check named by hand in the registry needs a pattern here.
+"""
 
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +32,10 @@ RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^\*\*未决问题清单（MUST"), "python", "open_questions,resolved_refs"),
     (re.compile(r"^\*\*Decision Log（MUST"), "python", "decision_log"),
     (re.compile(r"^\*\*Change Log（MUST"), "python", "change_log"),
+    (re.compile(r"^\*\*版本号（MUST"), "python", "change_log"),
+    (re.compile(r"^\*\*任务状态（MUST|^\*\*测试结果（MUST"), "python", "marks"),
+    (re.compile(r"^- 这套文档一律叫 spec"), "python", "wording"),
+    (re.compile(r"本仓库的 build 号加 1"), "python", "build_version"),
     (re.compile(r"^\*\*凡是要被引用的都要编号"), "python", "ids"),
     (re.compile(r"必须和已有的名字比一比|新名字已经检查过撞车"), "python", "collision"),
 ]
@@ -47,7 +57,8 @@ def _tag(item_id: str, text_blob: str) -> tuple[str, str]:
 
 
 def main() -> None:
-    lines = REG.read_text(encoding="utf-8").splitlines()
+    before = REG.read_text(encoding="utf-8")
+    lines = before.splitlines()
     out: list[str] = []
     item_lines: list[str] = []
 
@@ -82,10 +93,17 @@ def main() -> None:
         else:
             out.append(line)
     flush_item()
-    REG.write_text("\n".join(out) + "\n", encoding="utf-8")
+    after = "\n".join(out) + "\n"
+    if "--check" in sys.argv[1:]:
+        print("ok: a run changes nothing" if after == before else f"a run would change {REG}")
+        sys.exit(after != before)
+    REG.write_text(after, encoding="utf-8")
     tagged = sum(1 for ln in out if ln.strip().startswith("method: python"))
     print(f"updated {REG}; python-tagged items: {tagged}")
 
 
 if __name__ == "__main__":
+    import cli_help
+
+    cli_help.show(__doc__)
     main()

@@ -45,9 +45,10 @@ skill 有两个文件：SKILL.md 是给 agent 读的流程，`import_media.py` �
 脚本调用两个外部命令行工具：`gio` 用来挂载相机并复制相机文件，`rclone` 用来列出和下载 Drive 上的文件。
 agent 自己还要运行 `findmnt`（看盘有没有挂上）和 `lsusb`（看 USB 上有没有相机）。
 SKILL.md 给出脚本安装后的位置：`${CLAUDE_PLUGIN_ROOT}/import-media/import_media.py`。skill 现在随插件安装，`~/.claude/skills/` 下没有它，只可能有旧副本。
+用 USB 找相机、读相机只在 Linux 上能用，因为靠 `gio`。别的系统（例如 macOS）把卡插进读卡器，用 `--source` 指向它；这时是普通文件夹，脚本用 Python 直接复制，不需要 `gio`。
 相机文件用 `gio copy` 复制，而不是从挂载路径直接读。脚本的注释给出理由：`gio` 用一次 MTP 请求传完整个文件，从挂载路径读同一个文件，实测慢约 20 倍（1.7 MB/s 对 34 MB/s）。
 MTP 是相机通过 USB 把文件交给电脑的一种连接方式。
-`gio copy` 会覆盖目标文件，所以脚本永远让它写到带 `.part` 后缀的临时文件名（`gio_copy_verified` 的注释）。
+`gio copy` 会覆盖目标文件，所以脚本永远让它写到带 `.part` 后缀的临时文件名（`copy_gopro_verified` 的注释）。
 frontmatter 写的是 `license: MIT` 和 `compatibility: claude-code`。
 
 ## Design
@@ -103,7 +104,7 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 
 **DSGN-H 脚本的共同规则。** 脚本的用法是 `import_media.py gopro [--source DIR] [--dry-run]` 和 `import_media.py takeout [--dry-run]`。
 启动时，如果数据目录或日志目录不存在，脚本就退出，并显示以 `is the destination disk mounted?` 结尾的消息。
-要用的程序（GoPro 是 `gio`，Takeout 是 `rclone`）没有装时，脚本也退出，并说缺哪一个；`gopro --source DIR --dry-run` 用不到 `gio`，所以不查。
+要用的程序（GoPro 是 `gio`，Takeout 是 `rclone`）没有装时，脚本也退出，并说缺哪一个；`gopro --source DIR` 指向普通文件夹，或者带 `--dry-run` 时，用不到 `gio`，所以不查。
 每条日志同时打印到屏幕和追加到当天的 `import-<日期>.log`。试跑时除了日志什么都不写。
 清单是一个 tab 分隔的文件，列是 `imported_at`、`source`、`src_path`、`dest_path`、`size`、`mtime`、`sha256`；文件不存在时先写表头。
 复制一个文件之前，目标盘的剩余空间必须不少于文件大小加 2 GiB，否则这个文件记为失败。
@@ -117,7 +118,7 @@ agent 把这个大小和剩余空间比一比。解开之后 zip 还留着，所
 `DCIM` 下读不了的文件夹，每个记一条 `FAILED`，算一个失败；中途消失的文件只算它自己失败。
 对 `DCIM` 下的每个文件，脚本先看 `data/gopro` 下是否已有文件名相同、大小相同、前 1 MiB 的 sha256 也相同的文件；有就记 `skip`，不再复制。所以留在卡上的旧文件不会被复制第二次（PRD-F）。
 这一批的目标路径已经存在时，记 `FAILED`，不覆盖。
-试跑时只记 `would copy`。真跑时用 `gio copy`（ARD-B）复制到 `.part`；如果 `gio` 报错，或者副本的大小和源文件不同，就删掉 `.part` 并记 `FAILED`。
+试跑时只记 `would copy`。真跑时复制到 `.part`：相机上的文件用 `gio copy`（ARD-B），普通文件夹里的直接复制；如果复制报错，或者副本的大小和源文件不同，就删掉 `.part` 并记 `FAILED`。
 成功时算出副本的 sha256，在清单里加一行，改成最终名字，日志记 `copied`。
 最后一行以 `gopro done:` 开头，给出 `copied`（试跑时是 `would copy`）、总大小、`skipped`、`failed` 和 `free`。
 
@@ -347,7 +348,7 @@ flowchart TD
   noCfg(["停止：退出，并提示要设这两个名字"])
   dirs{"数据目录和日志目录<br/>都存在吗？"}
   noDisk(["停止：退出，并显示消息 is the<br/>destination disk mounted?"])
-  prog{"gio 装了吗，或者是<br/>--source 加试跑？"}
+  prog{"gio 装了吗，或者用不到它<br/>（--source 是普通文件夹，或者试跑）？"}
   noProg(["停止：退出，并显示<br/>gio is not installed"])
   src{"给了 --source DIR 吗？"}
   auto[["用 gio 挂载相机，找 GoPro 的<br/>DCIM 目录，最多找 10 次，<br/>每次间隔 1 秒"]]
@@ -362,8 +363,8 @@ flowchart TD
   would["日志记 would copy"]
   space{"剩余空间是否至少有<br/>文件大小加 2 GiB？"}
   failSp["日志记 FAILED：not enough free space"]
-  gio[["用 gio copy 复制到<br/>目标文件名加 .part"]]
-  ok{"gio 成功了吗，而且大小<br/>和源文件相同吗？"}
+  gio[["复制到目标文件名加 .part：<br/>相机上的用 gio copy，<br/>普通文件夹里的直接复制"]]
+  ok{"复制成功了吗，而且大小<br/>和源文件相同吗？"}
   failCp["删掉 .part 文件；日志记 FAILED"]
   unread["DCIM 下读不了的文件夹：<br/>每个日志记 FAILED"]
   keep["算出副本的 sha256，设好它的时间，<br/>在清单里加一行，把 .part 改成<br/>最终文件名，日志记 copied"]
@@ -625,3 +626,4 @@ skill 在 git 里，它的文件的改动可以用 `git revert` 撤回。
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | Testing Decisions 里两个测得的速度不再抄一遍，改成引用 ARD-B，USB 2 的速度注明出处 DSGN-D；Alternatives Considered 和 Out of Scope 各一句注明出处 ARD-B、DSGN-A（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
+| 0.2.0 | 2026-12-27 | DSGN-H、DSGN-I 和图：读卡器这样的普通文件夹不用 `gio`，所以 macOS 也能用；写明 USB 读相机只在 Linux 上能用 |

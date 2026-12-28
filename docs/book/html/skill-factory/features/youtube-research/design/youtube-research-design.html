@@ -379,6 +379,7 @@ flowchart TD
 <h3 id="alternatives-considered">Alternatives Considered</h3>
 <p>一个 agent 串行调研：被否决，改为三个子 agent 并行再汇总（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 按题目写死图表：被否决，改为按数据形状选（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。 文字稿和 HTML 分开：被否决，文字稿嵌在 HTML 里（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。 写死 skill 仓库里的 <code>ocr.py</code> 路径：被否决，现在的写法见 <a class="id-ref" href="#DSGN-B">DSGN-B</a>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>、skill-factory 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
+<p>会离开本机的数据（SKILL.md 开头写明）：搜索用的词和打开网页的请求。材料里的私人名字、数字和原文不给 agent 拿去搜；材料保密时，Phase 1 之前先问用户。</p>
 <p>图已经嵌在 HTML 里，但 Chart.js 和字体从网上加载，离线打开时图表和字体会缺失（<a class="id-ref" href="#DSGN-H">DSGN-H</a>、<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 图片取自网上搜索，版权只靠记下出处，没有检查授权（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。 SKILL.md 里的配图关键词表是房价题目的例子，换题目时 agent 需要自己改写（<a class="id-ref" href="#DSGN-G">DSGN-G</a>）。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -514,6 +515,11 @@ flowchart TD
 <td>0.3.4</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-B">DSGN-B</a> 里 <code>ocr.py</code> 读不了图时的行为改成引用 pic-to-txt 的 <a class="id-ref" href="../../pic-to-txt/design/pic-to-txt-design.html#DSGN-E">DSGN-E</a>；Alternatives 里的路径写法引用 <a class="id-ref" href="#DSGN-B">DSGN-B</a>；<a class="id-ref" href="#DSGN-L">DSGN-L</a> 的 document-standard <a class="id-ref" href="#DSGN-K">DSGN-K</a> 带上链接（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>；用户说这次是大规模改动，按例外做，ARD-ED）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写</td>
 </tr>
 </tbody></table></div>
       </div>
