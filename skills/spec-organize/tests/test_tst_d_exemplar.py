@@ -33,6 +33,13 @@ def test_exemplar_scores_1_in_full():
     assert passed == total, findings
 
 
+def test_a_run_without_all_five_documents_does_not_pass(tmp_path):
+    (tmp_path / "prd").mkdir()
+    (tmp_path / "prd/x-prd.md").write_text((EXEMPLAR / "prd/iphone-purchase-prd.md").read_text(encoding="utf-8"), encoding="utf-8")
+    passed, total, _, findings, _ = score_run(tmp_path)
+    assert passed == total - 1 and findings["documents"] == 4
+
+
 def test_annotations_are_complete():
     for note in yaml.safe_load((GOLD / "annotations.yaml").read_text(encoding="utf-8"))["annotations"]:
         assert note.get("where") and note.get("text"), note["id"]
