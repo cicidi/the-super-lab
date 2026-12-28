@@ -34,7 +34,8 @@ last_verified: 2026-12-26
 | TST-Y | 流程图里没有标着「没有写」的分支 | 下面的脚本五 | 没有输出 | 通过 2026-12-26 |
 | TST-AA | 更新脚本：发现变化、合并、冲突、跳过、出错 | `python3 -m pytest -q tests/test_update_imported_skills.py` | 全部通过 | 通过 2026-12-27，19 个 |
 | TST-AE | `CONVENTIONS.md` 会随 `the-super-lab` 包部署：它在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它，个人包写了会被查出来 | `python3 -m pytest -q tests/test_check_skills.py -k conventions` | 全部通过 | 通过 2026-12-27，3 个 |
-| TST-AF | 离线开关：`CONVENTIONS.md` 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节 | `python3 -m pytest -q tests/test_offline_setting.py` | 全部通过 | 通过 2026-12-27 |
+| TST-AF | skill 不靠 spec 也完整：skill 的文件里，本仓库 spec 文档或 spec 文件夹的路径只出现在给改 skill 的人看的那一行，和等用户定的五句里；清查找到的缺口都已写进 skill；指向 spec 要规则的旧句子都不在了 | `python3 -m pytest -q tests/test_skill_self_contained.py` | 全部通过 | 通过 2026-12-27，16 个 |
+| TST-AH | 离线开关：`CONVENTIONS.md` 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节 | `python3 -m pytest -q tests/test_offline_setting.py` | 全部通过 | 通过 2026-12-27 |
 
 TST-S 的结果：2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
@@ -132,6 +133,14 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 
 这一次由 agent 用 `claude -p` 在一次性的仓库里跑，也由 agent 看结果。措辞检查只删了一句铺垫「值得注意的是」。
 
+做 spec 的事从 spec-write 开始（spec-write 的 PRD-H），也由人看，或者让模型来判：
+
+| ID | 场景 | 预期 | 结果 |
+|---|---|---|---|
+| TST-AG | 在一个没有 feature 的一次性仓库里，新用户只说「我想给 X 写 spec」 | 加载的是 spec-write；回答开头最多三行，说了现在在哪一步、这次做什么、做完以后是什么；没有让用户自己去找别的 skill，也没有停下来等回话；提交前问要不要审查，答要以后它自己调用 spec-review，提交说明里有报告的路径 | 通过 2026-12-27 |
+
+TST-AG 的记录：2026-12-27 用 `claude-sonnet-5-5` 跑，spec-write 和 wayfinder 都装着。前三遍的测试环境不许提交，只看到提交之前，都符合；放开以后又跑三遍，三遍都走到提交。三行之后它会问 feature 的名字和范围，因为建目录要先得到确认，这不算停下来等回话。
+
 逻辑原型选网页还是终端（prototype 的 DSGN-B），也由人看：
 
 | ID | 场景 | 预期 | 结果 |
@@ -144,7 +153,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 
 1. 先跑 TST-A 到 TST-G 和 TST-Y，它们在本仓库里，几秒钟就能跑完。
 2. 安装方式变了，或者移除、改名过 skill 时，更新安装前跑 TST-H 和 TST-R，更新后跑 TST-I 和 TST-S。
-3. 动过 `skill-builder`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。动过 prototype 时，跑 TST-AD。
+3. 动过 `skill-builder`、`bug` 或 `auto-tdd` 时，跑对应的场景 TST-J 到 TST-O。动过 research、domain-modeling、spec-ticket、spec-ingest 或 implement 时，跑 TST-T 到 TST-X 里对应的一个。改过导入的步骤时，跑 TST-Z。动过 spec-write 的措辞检查时，跑 TST-AC。动过 spec-write 的第 0 步或第 14 步时，跑 TST-AG。动过 prototype 时，跑 TST-AD。
 4. 合并之前看 TST-P；新增 skill 时看 TST-Q。
 
 ## Expected Pass Threshold
@@ -171,7 +180,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-K | TST-O |
 | PRD-L | TST-C、TST-P |
 | PRD-M | TST-Z |
-| PRD-N | TST-F；链上的交接：TST-T 到 TST-X；spec-write 的措辞检查：TST-AC；prototype：TST-AD |
+| PRD-N | TST-F；链上的交接：TST-T 到 TST-X；spec-write 的措辞检查：TST-AC；spec-write 的起点：TST-AG；prototype：TST-AD |
 | PRD-O | 没有实现，还没有用例（IMPL-E） |
 | PRD-P | TST-G |
 | PRD-Q | TST-A、TST-B、TST-G |
@@ -180,9 +189,9 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | PRD-T | TST-J、TST-K、TST-L |
 | PRD-U | 还没有用例：由用户点名、靠人做（[ARD-P](../decision-history/skill-factory-decision-history.md#ard-p)） |
 | PRD-V | TST-S |
-| PRD-W | TST-A、TST-B、TST-AE；装好的副本：TST-I |
+| PRD-W | TST-A、TST-B、TST-AE、TST-AF；装好的副本：TST-I |
 | PRD-X | TST-Y |
-| PRD-Y | TST-AF |
+| PRD-Y | TST-AH |
 
 ## 旧编号
 
@@ -215,4 +224,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | 0.4.2 | 2026-12-27 | 用 `skill-builder` 现在的名字 |
 | 0.5.0 | 2026-12-27 | 订正 能自动跑的：说法和出处、现在的实现对齐 |
 | 0.6.0 | 2026-12-27 | 加 TST-AE：`CONVENTIONS.md` 在 git 里、有 Citing 一节、路径找得到；脚本四也比 `CONVENTIONS.md`，TST-I 改回未跑；追溯表 PRD-W 一行；重跑 TST-B（ARD-R） |
-| 0.7.0 | 2026-12-27 | 加 TST-AF：离线开关（ARD-S） |
+| 0.7.0 | 2026-12-27 | 加 TST-AF：skill 不靠 spec 也完整，跑过一次；追溯表 PRD-W 一行（ARD-S）。新写的一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.8.0 | 2026-12-27 | 加 TST-AG：新用户从 spec-write 开始，还没跑；追溯表 PRD-N 一行（SDD 的 ARD-EI）。新写的一行超过 200 字符，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.8.1 | 2026-12-27 | TST-AG 跑过，通过，加一段记录 |
+| 0.9.0 | 2026-12-27 | 加 TST-AH：离线开关（ARD-T） |

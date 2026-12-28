@@ -37,7 +37,7 @@ last_verified: 2026-12-25
 |---|---|---|
 | `tools/run_gold_eval.py` | 不读 | 模型名写死在 `tools/claude_cli.py`；跑几次来自 `--runs`（默认 3），附加的 skill 来自 `--grill`，修几轮来自 `--repairs` |
 | `tools/judge_claude.py` | 不读；它把这个文件当作语料的一部分发给判分模型 | 模型名同上；默认跑 5 次，写死在工具里，`--runs` 可以改 |
-| `tools/run_judged_cases.py` | 不读 | 模型名同上；投几票来自 `--votes`（默认 5），修几轮来自 `--repairs` |
+| `tools/run_judged_cases.py` | 不读 | 模型名同上；投几票来自 `--votes`（默认 5），修几轮来自 `--repairs`；`f` 的每种输入跑几次来自 `--runs`（默认 3） |
 | `tools/run_readability.py` | `judge.model` | 跑几次来自 `--runs`（默认 3） |
 | `tools/render_eval_report.py` | `gold.version`、`gold.models`、`gold.repeats`、`grill.skills`、`checkers.models`、`checkers.repeats`、`target.feature`，只是为了印在报告里 | 分数来自打分工具 |
 | `tools/check_eval_config.py` 和 `test_eval_config.py` | 整个文件，确认键和值都在 | 无 |
@@ -245,6 +245,8 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 ### DSGN-Y — 要靠模型判的三个用例，以及审查报告的对比
 
 `tools/run_judged_cases.py` 跑 SDD 的 TST-F、TST-S 和 TST-P 里要靠模型判的部分，实现 PRD-J 和 PRD-L。它调用模型，票数规则和判分脚本一样（DSGN-M）。
+`f` 的每种输入从头写 3 次、判 3 次，怎样算这种输入通过、怎样算四种整套通过，按 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；`s` 和 `p` 判的是固定的文字，没有重写这一步，只投票。
+算通过的函数是 `tools/claude_cli.py` 里的 `repeat_verdict`，语义案例的执行器用的也是它。可读性运行只算一篇文档，用的是它里面算一个用例的 `case_passes`。
 
 | 参数 | 做什么 | 防止误判的办法 |
 |---|---|---|
@@ -253,7 +255,7 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | `p` | 判每个结论有没有查得到的依据 | 样例 `fixtures/judged/conclusions.md` 里五个结论的正确答案写在旁边的 `conclusions.expected.yaml`；同时判 SDD design 的归属表每一行 |
 
 中途改主意那一种，从范例 `gold/v1/exemplar/` 写好的文档改起，因为它测的是已有的决定怎么被取代。
-结果写成 `runs/<run_id>/tstf.json`、`tsts.json` 或 `tstp.json`，不提交。每一项都通过时退出码是 0，否则是 1。没有 CLI 时报一句话就停。
+结果写成 `runs/<run_id>/tstf.json`、`tsts.json` 或 `tstp.json`，不提交。`tstf.json` 里每种输入多一个 `runs`，是每次运行的结论。`s` 和 `p` 每一项都通过、`f` 整套通过时，退出码是 0，否则是 1。没有 CLI 时报一句话就停。
 
 `tools/compare_review_report.py` 不调用模型。它把一份 spec-review 的报告和 `run_spec_checks.py` 的输出按「检查编号加文件名」对比，印出报告漏掉的和报告多出来的，两样都没有时退出码是 0。提醒（NICE 规则）两边都不算。这是 SDD 的 TST-G。
 
@@ -276,3 +278,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.8.0 | 2026-12-27 | DSGN-M、DSGN-N：标着 `method: python` 的标注由脚本判，不问模型（ARD-G） |
 | 0.9.0 | 2026-12-27 | 订正 DSGN-M、DSGN-K、正文：说法和出处、现在的实现对齐 |
 | 0.10.0 | 2026-12-27 | DSGN-N：`score_run.py` 多查一项，五种文档是否都在；以前只有一篇 PRD 的目录也得满分 |
+| 0.11.0 | 2026-12-27 | DSGN-J、DSGN-Y：`run_judged_cases.py f` 的每种输入默认跑 3 次，怎样算通过引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；`tstf.json` 多一个 `runs`（SDD 的 ARD-EJ） |

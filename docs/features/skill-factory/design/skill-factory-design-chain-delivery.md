@@ -72,10 +72,10 @@ implement 和它调用的 spec-ticket、auto-tdd、spec-write 不在同一个包
 
 | 步 | 谁交给谁 | 交的是什么 | 结果落在哪里 | 交接写在哪里 |
 |---|---|---|---|---|
-| 1 | wayfinder 或用户交给 spec-ingest | 已经有结论的材料：当前对话，或者本地的 `.md`、`.pdf`、`.txt` 文件。别的输入第一版不收 | 还没有落到任何地方 | `import-skills/wayfinder/SKILL.md`（下称 wayfinder 的 SKILL.md）的 Spec Creation & Spec-Review Checkpoint 一节；`skills/spec-ingest/SKILL.md` 的第 1 节 |
+| 1 | wayfinder、spec-write 或用户交给 spec-ingest | 已经有结论的材料：当前对话，或者本地的 `.md`、`.pdf`、`.txt` 文件。别的输入第一版不收 | 还没有落到任何地方 | `import-skills/wayfinder/SKILL.md`（下称 wayfinder 的 SKILL.md）的 Spec Creation & Spec-Review Checkpoint 一节；`skills/spec-write/SKILL.md` 的 Process 第 0 步；`skills/spec-ingest/SKILL.md` 的第 1 节 |
 | 2 | spec-ingest 交给 spec-write | 用户确认过的分拣表：每个条目一行，写着原话、出处、文档类型和目标 feature。另外交出输入清单和出处是 UNKNOWN 的条目清单 | 分拣表在 `docs/features/<f>/raw/state/spec-ingest/<日期>-sort.md`；feature 还没确认时在 `docs/state/spec-ingest-<暂用名>/` 下。两处都不提交 | `skills/spec-ingest/SKILL.md` 的第 5、7 节 |
 | 3 | spec-write 写进仓库 | spec 文档。写进哪个文件、新建还是修改、用什么编号，都由 spec-write 决定 | `docs/features/<f>/` 下的 PRD、design、decision-history、impl-plan、test-plan，随后提交 | `skills/spec-ingest/SKILL.md` 的第 4、7 节；`skills/spec-write/SKILL.md` 的 Process 一节 |
-| 4 | spec-write 或 wayfinder 交给 spec-review | 要提交的 spec 文档。提交之前先问用户要不要审查 | 审查报告在 `docs/features/<f>/raw/review/` 下，不提交。提交说明里写一行 `Spec-Review:`，值是报告的路径，用户不要审查时是 `skipped by user` | `skills/spec-write/SKILL.md` 的 Process 第 14 步；wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条；`skills/spec-review/SKILL.md` 的 Branch A |
+| 4 | spec-write 或 wayfinder 交给 spec-review | 要提交的 spec 文档。提交之前先问用户要不要审查；用户说要，spec-write 自己调用 spec-review（SDD 的 ARD-EI） | 审查报告在 `docs/features/<f>/raw/review/` 下，不提交。提交说明里写一行 `Spec-Review:`，值是报告的路径，用户不要审查时是 `skipped by user` | `skills/spec-write/SKILL.md` 的 Process 第 14 步；wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条；`skills/spec-review/SKILL.md` 的 Branch A |
 | 5 | impl-plan 交给 spec-ticket | impl-plan 里每个还没完成的 `IMPL-*` 任务，以及任务之间的依赖 | 每个任务一张子工单，挂在这个 feature 的总 issue 下：有地图时是地图，没有时是标题为 `[<f>] feature` 的母工单。工单带 `feature:<f>`、本机的 host 标签、`project:<代码仓库>` 和 `ready-for-agent` 四个标签。状态是已完成或不做的任务不开工单 | `skills/spec-ticket/SKILL.md` 的 Process 第 1 到 8 步和 Ticket content 一节 |
 | 6 | tracker 交给 implement | 这个 feature 上一次的交接，以及还开着的工单 | implement 先运行 spec-ticket 的 `resume` 读交接，再挑一张没有被未完成的工单挡住的工单，用 spec-ticket 的 `claim` 认领。认领是工单上的 `claimed` 标签加一条 `claimed-by:` 评论 | `import-skills/implement/SKILL.md` 的 Ticket status 一节；`skills/spec-ticket/SKILL.md` 的 resume 和 claim 两小节 |
 | 7 | implement 交给 auto-tdd | 写代码这一步，在事先商量好的测试接入点上做 | 代码和测试。auto-tdd 每通过一步提交一次，并把它跑过的测试用例的结果写进 test-plan | `import-skills/implement/SKILL.md` 的开头一段；`skills/auto-tdd/SKILL.md` 的 Incremental Commits 和 The test-plan 两小节 |
@@ -164,3 +164,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 0.1.3 | 2026-12-27 | DSGN-BO 的前缀规则注明 DSGN-BD、DSGN-BF、DSGN-BG，DSGN-BP 的 tracker 找法引用 SDD 的 PIPE-H-A，DSGN-BT 的步骤引用 spec-publish 的 DSGN-C；「别处写了什么」一表不再写包的个数（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 DSGN-BP：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | DSGN-BP 第 9 步：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |
+| 0.4.0 | 2026-12-27 | 交接表第 4 行：用户同意审查以后，spec-write 自己调用 spec-review；第 1 行：手里有现成的材料时 spec-write 也调用 spec-ingest（SDD 的 ARD-EI） |

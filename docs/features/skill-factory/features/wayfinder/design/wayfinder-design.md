@@ -611,9 +611,9 @@ flowchart TD
 flowchart TD
   start(["开始：SDD 仓库；工作往前走了，<br/>就更新地图头部的 phase"])
   create["Create：定一个暂用名，<br/>收集背景"]
-  map["Map：找出已知和未知，<br/>决定要不要拆分"]
+  map["Map：找出已知和未知，决定要不要拆分<br/>（一个人 20 小时内能搞清楚的算一个 feature，<br/>超过就拆成 peer feature 或 sub-feature）"]
   confirm{"人确认拆法和名字了吗？"}
-  dir["建好 feature 目录，<br/>把地图的标签改成正式名"]
+  dir[["用 walter-worker 的 feature create 建 feature 目录，<br/>把地图的标签改成正式名"]]
   rm["从地图里去掉<br/>Rough PRD and background 一节"]
   conv["Converge：打磨 PRD、design 和<br/>decision-history（research feature：<br/>proposal、synthesis 和 judgment-log）"]
   stable{"它们稳定了吗？"}
@@ -685,7 +685,7 @@ flowchart TD
   claimG[["spec-ticket claim：加上 claimed 标签和<br/>一条 claimed-by 评论，写明分支、<br/>worktree 和时间"]]
   claimL["在这个 brief 的文件里<br/>写 Status: claimed"]
   locR{"tracker 是 local 吗？"}
-  resG[["把答案发成评论，gh issue close N，<br/>并在 Decisions so far 标题下加一行要点"]]
+  resG[["把答案发成评论，gh issue close N；<br/>重新读一遍地图正文，只在 Decisions so far<br/>标题下加一行要点；正文和评论不一致时以评论为准"]]
   resL["加一个 Answer 小节，<br/>并写 Status: resolved"]
   locO{"tracker 是 local 吗？"}
   oosG[["评论 out-of-scope: WHY，并用<br/>gh issue close N 按 not planned 关闭"]]
@@ -758,7 +758,7 @@ flowchart TD
   hand[["在地图 issue 上运行 spec-ticket handoff"]]
   resume[["先运行 spec-ticket resume：它读地图<br/>和最新的 Handoff 评论，<br/>并登记这个分支"]]
   read["读地图 issue、它最新的 handoff<br/>评论和已提交的文档"]
-  recap["给出回顾（recap）：做了什么、现在到哪里、<br/>还剩什么、建议的下一步；<br/>回顾不提交"]
+  recap["给出回顾（recap）：做了什么、现在到哪里、<br/>还剩什么、建议的下一步（按阶段表<br/>点名下一个 skill）；回顾不提交"]
   done(["结束"])
   start --> what
   what -->|"你要停下了，<br/>或者有 PR 合并了"| hand
@@ -848,7 +848,7 @@ flowchart TD
   run[["运行 spec-review"]]
   lineR["在提交信息里写一行<br/>Spec-Review: 加上审查报告的路径"]
   lineS["在提交信息里写一行<br/>Spec-Review: skipped by user；<br/>绝不悄悄跳过"]
-  tracker["再加一行 Tracker:，<br/>写明地图 issue 或工单"]
+  tracker["再加一行 Tracker:，写明地图 issue 或工单；<br/>用本地 tracker 时写 Tracker: local:路径"]
   commit["提交"]
   stopped{"装了 SDD git hook 的仓库：提交<br/>因为缺一行而被拦下了吗？"}
   bypass{"用户说要绕过吗？"}
@@ -975,3 +975,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.3.3 | 2026-12-27 | DSGN-C：SDD 里认领的写法不再抄，改成引用 SDD 的 PIPE-H-D；DSGN-F：SDD 仓库用哪个 tracker 注明出处 PIPE-H-A（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.4.0 | 2026-12-27 | 订正 DSGN-I、DSGN-G、Drawbacks、Implementation Decisions：说法和出处、现在的实现对齐 |
 | 0.5.0 | 2026-12-27 | 图：旧版 `gh` 去掉阻塞关系的办法，别的仓库怎么重建站点；查询 brief 的命令能一页页读完；正文不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
+| 0.6.0 | 2026-12-27 | Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 `Tracker:` 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |

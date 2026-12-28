@@ -1,4 +1,4 @@
-"""The line `offline: true` (skill-factory DSGN-BU, TST-AF): the command in CONVENTIONS.md finds it, the hook
+"""The line `offline: true` (skill-factory DSGN-BU, TST-AH): the command in CONVENTIONS.md finds it, the hook
 refuses the web tools, and the skills that go to the web or to GitHub by themselves cite the rule."""
 import json
 import re

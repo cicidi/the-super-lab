@@ -136,6 +136,7 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | 外部的参照 spec | SDD 的 [ARD-BD](../../../decision-history/spec-driven-development-decision-history.md#ard-bd) | 评测分篇的 DSGN-L |
 | 规则分 MUST 和 NICE 两级 | SDD 的 [ARD-BN](../../../decision-history/spec-driven-development-decision-history.md#ard-bn) | spec 检查分篇的 DSGN-C |
 | 判分跑几次、几票算数、谁来核对 | SDD 的 [ARD-CJ](../../../decision-history/spec-driven-development-decision-history.md#ard-cj) | 评测分篇的 DSGN-M |
+| 模型写的、模型判的用例跑几次、整套怎么算 | SDD 的 [ARD-EJ](../../../decision-history/spec-driven-development-decision-history.md#ard-ej) | spec 检查分篇的 DSGN-H-A，评测分篇的 DSGN-Y |
 | 改 spec 的提交要带的两行 | SDD 的 [ARD-CQ](../../../decision-history/spec-driven-development-decision-history.md#ard-cq) 和 [ARD-CT](../../../decision-history/spec-driven-development-decision-history.md#ard-ct) | 闸门分篇的 DSGN-S |
 | 只改任务状态和测试结果的提交 | SDD 的 [ARD-DE](../../../decision-history/spec-driven-development-decision-history.md#ard-de) | 闸门分篇的 DSGN-S |
 | spec 网站在哪里部署 | SDD 的 [ARD-DA](../../../decision-history/spec-driven-development-decision-history.md#ard-da) | 闸门分篇的 DSGN-V |
@@ -155,3 +156,4 @@ workflow `sdd-mechanical.yml` 是为了调用它而加的；同一天又在 `too
 | 0.3.0 | 2026-12-26 | 新增 ARD-F：`master` 有分支保护 |
 | 0.4.0 | 2026-12-27 | 新增 ARD-G：BAD-A 由脚本判 |
 | 0.5.0 | 2026-12-27 | 来源说明里的「skill」改成「skill-builder」：skill-factory 的那个子 feature 已改名 |
+| 0.6.0 | 2026-12-27 | 对照表加一行：SDD 的 ARD-EJ |

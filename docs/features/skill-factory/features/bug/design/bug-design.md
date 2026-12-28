@@ -324,4 +324,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉�
 | 0.1.2 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.3 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.1.4 | 2026-12-27 | DSGN-B 到 DSGN-E 的 research DSGN-Q 带上链接；DSGN-I、Out of Scope、回退一节注明出处 DSGN-F、DSGN-G、DSGN-H（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
-| 0.2.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-S） |
+| 0.2.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |

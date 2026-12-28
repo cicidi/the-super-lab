@@ -6,17 +6,18 @@ state: draft
 
 ## Global Constraints
 
-- 用户事实只来自上下文包；没有的不编造，写法见 design 的[术语](../design/iphone-purchase-design.md#术语)。
-- 选候选时遵守 design 的 [Implementation Decisions](../design/iphone-purchase-design.md#implementation-decisions)；硬条件有哪些，见 DSGN-J。
+- 用户事实只来自上下文包；没有的怎么写，见 design 的[术语](../design/iphone-purchase-design.md#术语)。
+- 选候选时遵守 design 的 [Implementation Decisions](../design/iphone-purchase-design.md#implementation-decisions)；硬条件有哪些，见 [DSGN-J](../design/iphone-purchase-design.md#implementation-decisions)。
 - 先读后写：先核实，再输出推荐与下单步骤。
-- design 的 [Open Questions](../design/iphone-purchase-design.md#open-questions) 里标为阻塞的问题没有答案前，不得给出最终型号参数或确认总价。
+- design 的 [Open Questions](../design/iphone-purchase-design.md#open-questions) 开头点名的五个问题没有答案前，不得给出最终型号参数或确认总价，也不得下单。
 - 不做 [PRD](../prd/iphone-purchase-prd.md#out-of-scope) 的 Out of Scope 里的事。
 
 ## Acceptance Criteria
 
 - 至少一个候选满足全部硬条件（DSGN-J），并写明型号、存储、成色、渠道和含税结账总价；一个都没有时，已写明每个候选缺哪一条，并由用户决定。
 - 候选来自 Apple 当期官方 lineup；未确认的「17 Duo」没有被写成真实 SKU。
-- 存储、成色、渠道、双卡、14 天退货、到货时限、AppleCare+ 补购期限均已核对并记录。
+- 推荐写明了标准版、Plus、Pro 的取舍，每条理由都有核实过的出处。
+- 存储、成色、渠道、双卡、14 天退货和到货时限均已核对并记录；首单没买 AppleCare+ 的，补购期限也已核对并记录。
 - iPhone 13 Trade-In 报价保持 `未提供`，没有编造金额。
 - 决策记录包含 ARD-A 至 ARD-F；测试结果达到 test-plan 的 [Expected Pass Threshold](../test-plan/iphone-purchase-test-plan.md#expected-pass-threshold)。
 - 用户可按下单清单完成购买，且不依赖真实支付 API。
@@ -60,7 +61,7 @@ state: draft
 **Status:** todo
 **Depends on:** IMPL-D
 **Blocks:** none
-**Verify:** 把从核实 lineup 到下单确认的步骤写成清单交给用户，并问清支付方式和时间（QUES-I）；下单前再看一次结账总价、14 天退货和到货日期，有变化而不合格的，回到 IMPL-D 重选；用户下单后，保存订单确认，首单没买 AppleCare+ 的设好补购提醒；Trade-In 金额写 `未提供`。
+**Verify:** 把从核实 lineup 到下单确认的步骤写成清单交给用户，并问清支付方式和时间（QUES-I）；下单前再看一次结账总价、14 天退货和到货日期，有变化而不合格的，回到 IMPL-D 重选；用户下单后，保存订单确认，首单没买 AppleCare+ 的设好补购提醒；Trade-In 按 DSGN-H 写。
 
 ## Change Log
 

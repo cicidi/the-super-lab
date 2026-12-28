@@ -189,7 +189,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 
 - **一个 skill 同时负责写和审**：放弃。自己审自己写的东西，容易看不出问题（[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)）。
 - **一篇大文档装下所有内容**：放弃。很快会超过行数上限，而且「要什么」「为什么」「怎么做」混在一起，改一处要翻全篇。
-- **保留 spec-pipeline 作为统一入口**：放弃。四个入口让使用者不知道该从哪个开始；写、审两个入口加上负责进度的 wayfinder 覆盖全部场景（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)、[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)）。
+- **保留 spec-pipeline 作为统一入口**：放弃。四个入口让使用者不知道该从哪个开始；现在从 spec-write 开始，审查可以单独叫，进度归 wayfinder（[ARD-CH](../decision-history/spec-driven-development-decision-history.md#ard-ch)、[ARD-AJ](../decision-history/spec-driven-development-decision-history.md#ard-aj)、[ARD-EI](../decision-history/spec-driven-development-decision-history.md#ard-ei)）。
 
 ## Drawbacks
 
@@ -463,3 +463,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.5.0 | 2026-12-27 | 术语表：出处、引用、`REF` 编号（ARD-EF） |
 | 0.5.1 | 2026-12-27 | DSGN-A、DSGN-B 里「见某条」的编号带上链接；旧编号对照注明 document-standard 的 DSGN-F；Reversibility 和术语表「编号」下面那一段不再抄规则，改成引用 document-standard 的 DSGN-J、DSGN-F（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.6.0 | 2026-12-27 | 订正 旧编号对照、Open Questions、Risks and Mitigations、DSGN-D：说法和出处、现在的实现对齐 |
+| 0.7.0 | 2026-12-27 | Alternatives Considered「保留 spec-pipeline 作为统一入口」一条：现在从 spec-write 开始，审查可以单独叫（ARD-EI） |

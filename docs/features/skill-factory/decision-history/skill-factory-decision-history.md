@@ -20,7 +20,8 @@ last_verified: 2026-12-27
 
 | ID | Date | Decision |
 |---|---|---|
-| ARD-S | 2026-12-27 | 一行 `offline: true` 让 skill 不上网、不往外发；规则只写在 `CONVENTIONS.md`，五个 skill 引用 |
+| ARD-T | 2026-12-27 | 一行 `offline: true` 让 skill 不上网、不往外发；规则只写在 `CONVENTIONS.md`，五个 skill 引用 |
+| ARD-S | 2026-12-27 | skill 不靠 spec 也完整：照着 skill 做事要用的规则、取值和格式都写在 skill 自己的文件里（这个说法是 agent 对用户原话的理解） |
 | ARD-R | 2026-12-27 | `CONVENTIONS.md` 和 skill 一起部署；所有 skill 共用的规则只写在它里面，skill 引用它；skill 怎么引用，写在它的 Citing 一节 |
 | ARD-Q | 2026-12-27 | 必须赶在动手之前加载的 skill，描述里写上用户平时的说法，再写一句「先加载它」（agent 推荐） |
 | ARD-P | 2026-12-27 | 本机的 skill 由用户点名才收进 `personal-skills/`，不按调用次数自动收 |
@@ -181,9 +182,9 @@ last_verified: 2026-12-27
 
 ## Evidence Appendix
 
-<a id="ard-r"></a>
+<a id="ard-t"></a>
 
-### ARD-S
+### ARD-T
 
 **Depends on:** [ARD-R](#ard-r)
 
@@ -193,6 +194,38 @@ last_verified: 2026-12-27
 写法照 `tracker:` 一行，用户只需要记一种写法，不装 walter-worker 也能用。查的时候发现 `spec-review` 和 `skill-builder` 也会自己上网搜，一起管（agent 定）。
 
 **否决的方案。** 环境变量：换一个终端就没了，在文件里也看不见。每个 skill 各写一遍规则：违反 ARD-R。只写规则、不加 hook：2026-12-27 实测，请求里明写「上网查」时，`research` 把查开关和上网搜放在同一步里发出去；改过措辞以后，三次里仍有一次先搜了。
+
+<a id="ard-s"></a>
+
+### ARD-S
+
+**Depends on:** [ARD-R](#ard-r), [ARD-J](#ard-j), spec-driven-development/ARD-EF
+
+**决策。** skill 不靠 spec 也完整。模型照着一个 skill 做事时要用的规则、取值和格式，都写在这个 skill 自己的文件里。同一个文件夹里已经有文件写着的，用相对链接引用那个文件。同一个包里别的 skill 的文件和 `CONVENTIONS.md` 也算 skill 这一侧，照 Citing 一节引用（[ARD-R](#ard-r)）；不能拿来代替规则的只是 spec。
+
+**原因。** 用户 2026-12-27 说（会话 3dad7f41）：「skill 不要引用 spec 里的东西，因为 spec 和 skill 以后会在独立的地方」，又说：「引用的话要用相对路径…这个俩文件以后不太可能在一起，所以不要把它们用这个相对路径然后呢就老老实实写一遍吧」。agent 同一天问：「spec 和 skill 分开以后，skill 里的 `Spec:` 那一行怎么办？」用户答：「spec 重新写一遍」。
+前两句在 [ARD-R](#ard-r) 里已经引过，那里定的是「skill 不拿对 spec 的引用代替规则」。SDD 的 ARD-EF 当时写着：spec 和 skill 以后分开放只是用户说的打算，还不是一条单独的决定。本条把它记成决定。
+同一天做了三份清查，28 个 skill 文件夹逐个读过，找到 7 个 skill 离开 spec 就做不全：spec-write、spec-organize、spec-review、wayfinder、spec-ticket、spec-pipeline、skill-builder。其中 skill-builder 的两处在 ARD-R 那次已经改好。
+清查记录在 `docs/features/spec-driven-development/raw/research/2026-12-27-decisions/` 下，文件名是 `skill-self-contained-0.md`、`skill-self-contained-1.md`、`skill-self-contained-2.md`。
+
+**规则。** 现行写法见 `CONVENTIONS.md` 的 Citing 一节，这一节这次没有改。这次要做的事见 impl-plan 的 [IMPL-L](../impl-plan/skill-factory-impl-plan.md#impl-l--skill-要用的-spec-内容写进-skill)。
+
+**谁定的。** 用户 2026-12-27 定的：skill 不引用 spec 里的东西，要用的老老实实写一遍；问到 `Spec:` 一行时答「spec 重新写一遍」。
+
+agent 定的，用户还没看过：
+
+- 用户的这三句话，带这次改动的 agent 读成「skill 不靠 spec 也完整，模型要用的都写在 skill 里」。这是 agent 的理解，不是用户的原话。
+- 清查找到的缺口都补进 skill。spec-review 这次只补一处：只用一个编号表示范围的那一句。
+- 这次不改、留着问用户的有两样。一是 `Spec:`、`Authoritative spec:`、`Contract authority:` 这几行和它们的写法。二是 spec-write、spec-review、spec-ticket 里「skill 和 spec 不一致时以契约或 design 为准」的句子，连同查这些句子的测试。
+- `import-skills/` 下的文件只改本仓库自己加的段落，不动上游的原文。
+- spec 里要求 skill 指向 spec 的条款，先改条款和测试的文字，再改 skill。已知的是 spec-cleanup 的 DSGN-L 和 TST-R。
+- research 按「仓库里有没有 `docs/features/spec-driven-development/`」分支的那一处不改。
+- 同一天一并做的：spec-organize、spec-pipeline、research 三个文件夹里，拿文件名代替规则或格式的地方改成相对链接；只告诉模型读哪个文件的表和清单不动。用户说过这次引用的迁移是大规模改动。
+- 加一个测试（test-plan 的 TST-AF）。
+
+**否决的方案。** 趁 plugin 还带着 `docs/` 继续引用：spec 一搬走，被引用的规则就拿不到了；SDD 的实验里，被引用的文件不在时 24 次没有一次写对（[SDD 的 ARD-EF](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ef)）。现在就去掉 `Spec:` 一行：用户 2026-12-25 要过这一行（[ARD-J](#ard-j)），「spec 重新写一遍」说的是不是这一行还不清楚，所以先问。
+
+<a id="ard-r"></a>
 
 ### ARD-R
 
@@ -225,6 +258,8 @@ agent 定的，用户还没看过：
 - 加三个测试（test-plan 的 TST-AE）；`tools/check_skills.py` 不改。
 
 **否决的方案。** 在 `skill-builder` 的 `SKILL.md` 里把引用的规则再写一遍：两处以后会说得不一样。在 `import-skills/` 和 `personal-skills/` 里各放一份 `CONVENTIONS.md`：一份规则就有了三处。让 skill 用相对链接指向 `CONVENTIONS.md`：链接指到了 skill 文件夹外面，`check_skills.py` 会报 `escape`。
+
+**Dependency review:** spec-driven-development/ARD-EF 2026-12-27 keep: ARD-EF 这次只加了一行，说 spec 和 skill 分开放现在是一条决定（[ARD-S](#ard-s)）；本条用到的「skill 不拿对 spec 的引用代替规则」没有变（agent 判的，用户还没看过）
 
 <a id="ard-q"></a>
 
@@ -1825,4 +1860,5 @@ Date: 2026-09-25
 | 0.6.0 | 2026-12-27 | ARD-Q 加一段后来的修改：又改了八个描述，先概括再举例 |
 | 0.7.0 | 2026-12-27 | 新增 ARD-R：`CONVENTIONS.md` 和 skill 一起部署，skill 怎么引用写在它的 Citing 一节（用户 2026-12-27）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.7.1 | 2026-12-27 | ARD-Q：`auto-tdd` 和 `bug` 用全新说法复测，描述再改一次 |
-| 0.8.0 | 2026-12-27 | 新增 ARD-S：离线开关。新写的一条超过一次改动的上限，按新条目整段写 |
+| 0.8.0 | 2026-12-27 | 新增 ARD-S：skill 不靠 spec 也完整，要用的规则写在 skill 自己的文件里（用户 2026-12-27；这个说法是 agent 的理解）。ARD-R 复核后保留（agent 判的）。新写的一条超过一次改动的上限，按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.9.0 | 2026-12-27 | 新增 ARD-T：离线开关。新写的一条超过一次改动的上限，按新条目整段写 |

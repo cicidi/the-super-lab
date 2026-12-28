@@ -67,4 +67,4 @@ sequenceDiagram
   B-->>P: *-reader.html (not source of truth)
 ```
 
-See **INTEGRATIONS.md** for skill routing table.
+See [INTEGRATIONS.md](INTEGRATIONS.md#phase--skill-routing) for the skill routing table.

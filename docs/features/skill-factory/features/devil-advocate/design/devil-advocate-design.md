@@ -241,4 +241,4 @@ flowchart TD
 | 0.3.1 | 2026-12-27 | 回退一节：副本怎么同步只留一句，规则引用 skill-factory 的 DSGN-AA（SDD 的 ARD-EF） |
 | 0.3.2 | 2026-12-27 | Solution 里的「最多五轮」注明出处 DSGN-C（SDD 的 ARD-EF） |
 | 0.3.3 | 2026-12-27 | Out of Scope 里的编号带上链接或锚点 |
-| 0.4.0 | 2026-12-27 | DSGN-G 和图：离线开关（skill-factory ARD-S） |
+| 0.4.0 | 2026-12-27 | DSGN-G 和图：离线开关（skill-factory ARD-T） |

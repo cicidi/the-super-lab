@@ -232,7 +232,8 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 
 判断要附上报告里的原话。原话在报告里找不到、回答的格式不对，或者 spec-review 没写报告，这一次记为 `error`，不算找到。
 严重度低于案例要求的，记为 `missed`。
-每次运行打印一行，最后一行是找到几个、改法对几个；有一次没找到，退出码就是 1。
+每个案例默认跑 3 次，`--runs` 可以改。跑几次、怎样算一个案例通过、怎样算整套通过，按 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)。
+每次运行打印一行，每个案例打印一行，最后一行是整套：通过几个案例、改法对几个。整套没通过时退出码是 1。次数少于 3 时另打印一行，说这一次是试跑。
 
 加 `--clean` 时审的是认可过的范例（SDD 的 TST-BI），一共三轮，每轮用一个新的临时目录，看不到前一轮的报告。
 它列出严重度 3 及以上的问题，不判断是不是误报。报告读不懂时算出错，退出码是 1，不当作没有问题。
@@ -279,3 +280,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.12.1 | 2026-12-27 | DSGN-D、DSGN-E、DSGN-F：三处代替规则的编号补上链接，document-standard 的 DSGN-B 和 SDD 的 TST-A、TST-B（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.12.2 | 2026-12-27 | 正文 里的编号带上链接或锚点 |
 | 0.13.0 | 2026-12-27 | `tag_must_registry_checks.py` 加 `--check`，再跑一次不改文件；`tools/` 的每个程序都有 `--help`（`tests/test_tool_help.py`） |
+| 0.14.0 | 2026-12-27 | DSGN-H-A：每个案例默认跑 3 次，怎样算通过改为引用 SDD 的 [REF-AZT](../../../test-plan/spec-driven-development-test-plan.md#ref-azt)；多打印每个案例一行，退出码看整套（SDD 的 ARD-EJ） |

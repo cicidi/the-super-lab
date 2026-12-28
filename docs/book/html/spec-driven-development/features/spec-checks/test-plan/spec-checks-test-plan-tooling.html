@@ -75,9 +75,9 @@
 <tr>
 <td id="TST-AO"><a id="tst-ao"></a><a class="id-ref" href="#TST-AO">TST-AO</a></td>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a></td>
-<td>语义案例的字段写漏或写错会被报出来；执行器读得懂判断的回答，原话不在报告里的不算；机械闸门不启动它</td>
+<td>语义案例的字段写漏或写错会被报出来；执行器读得懂判断的回答，原话不在报告里的不算；机械闸门不启动它；每个案例默认跑 3 次，按 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-BP">TST-BP</a> 算通过</td>
 <td><a href="../../../../../../../tests/test_semantic_cases.py"><code>tests/test_semantic_cases.py</code></a>，不调用模型</td>
-<td>通过 2026-12-26</td>
+<td>通过 2026-12-27</td>
 </tr>
 <tr>
 <td id="TST-AP"><a id="tst-ap"></a><a class="id-ref" href="#TST-AP">TST-AP</a></td>
@@ -250,9 +250,9 @@
 <tr>
 <td id="TST-AM"><a id="tst-am"></a><a class="id-ref" href="#TST-AM">TST-AM</a></td>
 <td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-J">PRD-J</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-L">PRD-L</a></td>
-<td>输入的预期只发给判的那一方；模型把只点名的文字或没依据的结论判成通过时，用例失败；审查报告漏报或多报一个检查结果时对比失败</td>
+<td>输入的预期只发给判的那一方；模型把只点名的文字或没依据的结论判成通过时，用例失败；审查报告漏报或多报一个检查结果时对比失败；<code>f</code> 的每种输入默认跑 3 次，按 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-BP">TST-BP</a> 算通过</td>
 <td><a href="../../../../../../../tests/test_run_judged_cases.py"><code>tests/test_run_judged_cases.py</code></a>、<a href="../../../../../../../tests/test_compare_review_report.py"><code>tests/test_compare_review_report.py</code></a>，用固定的回答，不调用模型</td>
-<td>通过 2026-12-26</td>
+<td>通过 2026-12-27</td>
 </tr>
 <tr>
 <td id="TST-AN"><a id="tst-an"></a><a class="id-ref" href="#TST-AN">TST-AN</a></td>
@@ -454,6 +454,11 @@
 <td>0.12.0</td>
 <td>2026-12-27</td>
 <td>新增 <a class="id-ref" href="#TST-AT">TST-AT</a>：BAD-A 由脚本判（<a class="id-ref" href="../decision-history/spec-checks-decision-history.html#ARD-G">ARD-G</a>）</td>
+</tr>
+<tr>
+<td>0.13.0</td>
+<td>2026-12-27</td>
+<td><a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>：两个执行器默认跑 3 次，怎样算通过由 SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-BP">TST-BP</a> 测（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EJ">ARD-EJ</a>）；重跑，通过</td>
 </tr>
 </tbody></table></div>
       </div>

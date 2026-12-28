@@ -120,11 +120,12 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 **PRD-W 装成插件后仍找得到文件。** 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。
 skill 引用自己文件夹以外的文件时，从插件的根目录写起（`${CLAUDE_PLUGIN_ROOT}/…`），不用 `../` 这样的相对路径。
 写 skill 的规矩 `CONVENTIONS.md` 和 skill 一起部署，在 `the-super-lab` 包的根目录。所有 skill 共用的规则只写在它里面，skill 引用它（[ARD-R](../decision-history/skill-factory-decision-history.md#ard-r)）。
+skill 不靠 spec 也完整：模型照着它做事要用的规则、取值和格式，都写在 skill 自己的文件里（[ARD-S](../decision-history/skill-factory-decision-history.md#ard-s)）。
 
 **PRD-X 每个分支都写明怎么走。** skill 里每个判断的每个分支，都要写明接下来做什么。
 画流程图时如果发现有分支没写明，先在图里标「没有写」，不猜；等规则补进 skill 以后，图里就不再留这个标记（design 的 QUES-K）。
 
-**PRD-Y 离线开关。** 有的机器上，数据不许往外发。用户写一行设置以后，skill 不上网搜，也不往外部服务发内容；本机能做的部分照做，并说明跳过了哪几步（[ARD-S](../decision-history/skill-factory-decision-history.md#ard-s)）。
+**PRD-Y 离线开关。** 有的机器上，数据不许往外发。用户写一行设置以后，skill 不上网搜，也不往外部服务发内容；本机能做的部分照做，并说明跳过了哪几步（[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。
 
 ## Out of Scope
 
@@ -186,4 +187,5 @@ PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有
 | 0.4.0 | 2026-12-27 | PRD-U：由用户点名才收，不再按调用次数（ARD-P） |
 | 0.5.0 | 2026-12-27 | 订正 Goals and Success Metrics：说法和出处、现在的实现对齐 |
 | 0.6.0 | 2026-12-27 | PRD-W：`CONVENTIONS.md` 和 skill 一起部署，共用的规则只写在它里面（ARD-R） |
-| 0.7.0 | 2026-12-27 | 加 PRD-Y：离线开关（ARD-S） |
+| 0.7.0 | 2026-12-27 | PRD-W 加一句：skill 不靠 spec 也完整，要用的规则写在 skill 自己的文件里（ARD-S） |
+| 0.8.0 | 2026-12-27 | 加 PRD-Y：离线开关（ARD-T） |

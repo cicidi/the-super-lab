@@ -1,4 +1,5 @@
 # Answer key (written by coordinator before the run; the runner must not see it)
+Run it in a repository that has `docs/features/skill-factory/features/pic-to-txt/` (the the-super-lab repository today). Anywhere else create that folder first: without it the expected target feature does not exist.
 Target feature for all items: pic-to-txt (existing: docs/features/skill-factory/features/pic-to-txt/)
 Rejected input: the PaddleOCR URL (v1 does not support URLs)
 | # | Item | Doc type | Source |

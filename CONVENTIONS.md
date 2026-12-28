@@ -181,7 +181,7 @@ the home of that rule for skills (skill-factory ARD-R).
 
 On some machines data may not leave. The user then writes the line `offline: true`
 into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project
-(skill-factory ARD-S). Before a skill searches the web, reads a web page or sends text
+(skill-factory ARD-T). Before a skill searches the web, reads a web page or sends text
 to an outside service, it looks for that line. Those files are usually in your context
 already: when you see the line there, it counts, whatever the request says. Otherwise run
 this in a call of its own and wait for the answer. A web search or a `gh` command sent

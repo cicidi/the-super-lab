@@ -1,10 +1,10 @@
 # spec-pipeline — phase checklists (operational)
 
-Normative rules: `pipeline-design.md` (**PIPE-***). Routing: **`INTEGRATIONS.md`**. Sequences: **`SEQUENCE.md`**.
+Normative rules: `pipeline-design.md` (**PIPE-***). Routing: [INTEGRATIONS.md](INTEGRATIONS.md#phase--skill-routing). Sequences: [SEQUENCE.md](SEQUENCE.md).
 
 ## Create
 
-- [ ] Confirm `<feature-slug>` and nested vs peer placement (parent HLD §3.1)
+- [ ] Confirm `<feature-slug>` and peer or sub-feature placement ([SKILL.md](SKILL.md#step-2-map-when-splitting-or-unknowns), the split rule)
 - [ ] Rough PRD in the wayfinder map issue (PIPE-C, ARD-CT); a first `prd/` draft only after the directory exists (PIPE-D step 5)
 - [ ] No committed tree until the human confirms name and split (PIPE-D step 5)
 
@@ -16,7 +16,7 @@ Normative rules: `pipeline-design.md` (**PIPE-***). Routing: **`INTEGRATIONS.md`
 
 ## Converge
 
-- [ ] PRD ↔ design ↔ decision-history loop until PIPE-E satisfied
+- [ ] PRD ↔ design ↔ decision-history loop until the three conditions of [Step 3](SKILL.md#step-3-converge) hold (PIPE-E)
 - [ ] **spec-write** for prose; **spec-organize** after moves/INDEX
 - [ ] `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/` before review prompt (or full `./tools/run_sdd_mechanical.sh` on SDD initiative), or **spec-organize** Lint: required after a document was created, moved or merged (PIPE-G), optional otherwise
 

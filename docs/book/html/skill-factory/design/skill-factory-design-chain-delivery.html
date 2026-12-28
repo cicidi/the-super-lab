@@ -144,10 +144,10 @@
 </tr></thead><tbody>
 <tr>
 <td>1</td>
-<td>wayfinder 或用户交给 spec-ingest</td>
+<td>wayfinder、spec-write 或用户交给 spec-ingest</td>
 <td>已经有结论的材料：当前对话，或者本地的 <code>.md</code>、<code>.pdf</code>、<code>.txt</code> 文件。别的输入第一版不收</td>
 <td>还没有落到任何地方</td>
-<td><a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>（下称 wayfinder 的 SKILL.md）的 Spec Creation &amp; Spec-Review Checkpoint 一节；<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 1 节</td>
+<td><a href="../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>（下称 wayfinder 的 SKILL.md）的 Spec Creation &amp; Spec-Review Checkpoint 一节；<a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Process 第 0 步；<a href="../../../../../skills/spec-ingest/SKILL.md"><code>skills/spec-ingest/SKILL.md</code></a> 的第 1 节</td>
 </tr>
 <tr>
 <td>2</td>
@@ -166,7 +166,7 @@
 <tr>
 <td>4</td>
 <td>spec-write 或 wayfinder 交给 spec-review</td>
-<td>要提交的 spec 文档。提交之前先问用户要不要审查</td>
+<td>要提交的 spec 文档。提交之前先问用户要不要审查；用户说要，spec-write 自己调用 spec-review（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）</td>
 <td>审查报告在 <code>docs/features/&lt;f&gt;/raw/review/</code> 下，不提交。提交说明里写一行 <code>Spec-Review:</code>，值是报告的路径，用户不要审查时是 <code>skipped by user</code></td>
 <td><a href="../../../../../skills/spec-write/SKILL.md"><code>skills/spec-write/SKILL.md</code></a> 的 Process 第 14 步；wayfinder 的 SKILL.md 的 SDD progress record 一节里 Review gate before commit 一条；<a href="../../../../../skills/spec-review/SKILL.md"><code>skills/spec-review/SKILL.md</code></a> 的 Branch A</td>
 </tr>
@@ -440,6 +440,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#DSGN-BP">DSGN-BP</a> 第 9 步：改的是 design 里写了的名字时，design 跟着改（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-27</td>
+<td>交接表第 4 行：用户同意审查以后，spec-write 自己调用 spec-review；第 1 行：手里有现成的材料时 spec-write 也调用 spec-ingest（SDD 的 <a class="id-ref" href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EI">ARD-EI</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

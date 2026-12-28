@@ -1209,4 +1209,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.2.3 | 2026-12-27 | DSGN-P 和 Drawbacks：`check_skills.py` 查不查方法文件，改成引用 skill-builder 的 ARD-M；DSGN-Q：报告几个文件、提不提交，改成引用 SDD document-standard 的 DSGN-O；开头的 ARD-M、ARD-N 和两处 PRD-AC 加链接（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.3.0 | 2026-12-27 | 根 `SKILL.md` 的描述先写什么时候加载，再写触发词（ARD-AC） |
 | 0.4.0 | 2026-12-27 | 订正 分流：信息不够、Drawbacks：说法和出处、现在的实现对齐 |
-| 0.5.0 | 2026-12-27 | DSGN-S 和图：离线开关（skill-factory ARD-S） |
+| 0.5.0 | 2026-12-27 | DSGN-S 和图：离线开关（skill-factory ARD-T） |
