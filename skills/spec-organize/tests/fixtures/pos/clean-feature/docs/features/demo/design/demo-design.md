@@ -20,6 +20,8 @@ A single command that runs the thing and prints the result.
 
 ## Design
 
+One command does the one thing (PRD-A) and prints its result (PRD-B).
+
 | Concern | Choice |
 |---|---|
 | Input | one argument |

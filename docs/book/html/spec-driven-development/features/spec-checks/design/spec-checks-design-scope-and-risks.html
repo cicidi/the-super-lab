@@ -74,6 +74,18 @@
 <td>SDD：document-standard 的 reader 分篇（reader 指把 SDD 的全部 spec 拼成一个 HTML 页面的那一页），<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-da">ARD-DA</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cn">ARD-CN</a></td>
 </tr>
 <tr>
+<td>查网页是不是最新：<code>build_sdd_site.py --check</code></td>
+<td>本 feature：spec 检查分篇的 <a href="spec-checks-design-rules.html#dsgn-z--网页是不是最新">DSGN-Z</a></td>
+</tr>
+<tr>
+<td>写 spec 里格式固定的部分：<a href="../../../../../../../tools/spec.py"><code>tools/spec.py</code></a></td>
+<td>SDD：document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a></td>
+</tr>
+<tr>
+<td>tracker 上的固定步骤：<a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a></td>
+<td>skill-factory 的子 feature <a href="../../../../skill-factory/features/spec-ticket/design/spec-ticket-design.html">spec-ticket</a> 的 <a class="id-ref" href="spec-checks-design-evaluation.html#DSGN-P">DSGN-P</a></td>
+</tr>
+<tr>
 <td>给 skill 盖版本戳、复制文档标准：<code>build_spec_skills.py</code>、<code>verify_sdd_skills_map.py</code></td>
 <td>SDD：<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-ck">ARD-CK</a>、<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-el">ARD-EL</a></td>
 </tr>
@@ -110,8 +122,8 @@
 <p>本 feature 该不该只写运行约定、把规则都留在 SDD，没有找到用户对这件事的决定，见 <a href="spec-checks-design.html#open-questions">QUES-N</a>。</p>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>下面这些做法对三个分篇里的 Python 工具成立，例外在句子里点了名。它们是从代码读出来的；有决策记录的，在<a href="../decision-history/spec-checks-decision-history.html">决策记录</a>里有链接。</p>
-<p>每个工具是一个 Python 文件，放在 <code>tools/</code> 下；spec-review 案例的检查放在 <code>skills/spec-review/tests/</code> 下。 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。 例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、<code>check_site_reachable.py</code>、提交闸门工具（<code>check_commit_gates.py</code>，提交时查提交说明）和钩子，它们默认作用在当前目录所在的仓库上（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）。</p>
-<p>Python 工具用退出码表示结果：0 是通过，1 是失败。 有两个例外：<code>check_commit_gates.py</code> 还用 2，表示命令行写错；<code>tst_a_registry_stats.py</code> 只报告数字，退出码永远是 0。</p>
+<p>每个工具是一个 Python 文件，放在 <code>tools/</code> 下；spec-review 案例的检查放在 <code>skills/spec-review/tests/</code> 下。 机械闸门和三个 git 钩子不在此列，它们是 shell 脚本。 工具从自己所在的位置找仓库，不从启动它的目录找，所以从哪里运行都行，而且永远作用在它所在的那个仓库上。 例外是要用在别的仓库上的那几个：spec 检查器、建站脚本、<code>check_site_reachable.py</code>、提交闸门工具（<code>check_commit_gates.py</code>，提交时查提交说明）和钩子、<code>compare_review_report.py --finish</code>、<code>spec.py</code> 和 <code>sdd_tracker.py</code>，它们默认作用在当前目录所在的仓库上（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>）。</p>
+<p>Python 工具用退出码表示结果：0 是通过，1 是失败。 有两种例外：一部分工具还用 2，表示命令行写错，例如 <code>check_commit_gates.py</code>、<code>build_sdd_site.py</code>、<code>spec.py</code> 和 <code>sdd_tracker.py</code>；<code>tst_a_registry_stats.py</code> 只报告数字，退出码永远是 0。</p>
 <p>工具依赖的东西很少。 全部需要 Python 3；CI 用 Python 3.12，没有文件写明最低版本：UNKNOWN，要问 cicidi 最低支持到哪个版本。 一部分工具还需要 PyYAML（读写 YAML 文件的 Python 包）；哪个需要，写在各分篇讲那个工具的条款里。 测试需要 pytest（Python 的测试运行器）。 调用模型都经过 <a href="../../../../../../../tools/claude_cli.py"><code>tools/claude_cli.py</code></a> 去启动 <code>claude</code> 命令行，不依赖任何厂商的库（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DG">ARD-DG</a>）。 工具自己不读 API 密钥；命令行用哪个凭据，见评测分篇的 <a href="spec-checks-design-evaluation.html#dsgn-q--每一处调用模型的地方">DSGN-Q</a>。</p>
 <p>大多数工具只读。会写文件的名单很短，下表是全部；<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-M">PRD-M</a> 说的「名单」就是它。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -147,6 +159,14 @@
 <td><span class="lvl lvl--must">MUST</span> 清单，一个已提交的文件</td>
 </tr>
 <tr>
+<td><code>spec.py</code></td>
+<td><code>docs/features/</code> 下的文档和 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a>；git 没有忽略草稿时，还有本机的 <code>.git/info/exclude</code>。归 SDD 管</td>
+</tr>
+<tr>
+<td><code>sdd_tracker.py</code></td>
+<td>tracker 里的 issue 或本地文件；<code>raw/state/</code> 下的工单对照表；通过 <code>ww</code> 写交接，并把总 issue 记进 feature 的记录。归 spec-ticket 管</td>
+</tr>
+<tr>
 <td><code>pre-push</code> 钩子</td>
 <td>结论全部通过时，一个只含两个结论文件的提交；有条目没通过时，把两个文件放进工作目录，不提交</td>
 </tr>
@@ -178,7 +198,7 @@
 <li>钩子要每个克隆自己打开。没打开的克隆，提交和 push 都没有闸门，见闸门分篇的 <a href="spec-checks-design-gates.html#dsgn-s--提交时的两个钩子">DSGN-S</a>。</li>
 <li>机械闸门一次运行只露出一个失败，见闸门分篇的 <a href="spec-checks-design-gates.html#dsgn-r--机械闸门">DSGN-R</a>。</li>
 <li>基线比的是个数。修掉一个问题、又新出一个问题，个数不变。</li>
-<li>有几个工具按名字绑在 SDD 这个 feature 上：打分的默认目标、可读性运行的术语表、追溯检查和划掉链接的检查。不改代码就不能让它们指向别的 feature。</li>
+<li>有几个工具按名字绑在 SDD 这个 feature 上：打分的默认目标和可读性运行的术语表。不改代码就不能让它们指向别的 feature。</li>
 </ul>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
 <div class="table-wrap"><table><thead><tr>
@@ -296,6 +316,11 @@
 <td>0.5.8</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-X">DSGN-X</a> 的表：<code>build_spec_skills.py</code> 也复制文档标准（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-X">DSGN-X</a> 和会写文件的名单加上 <code>spec.py</code>、<code>sdd_tracker.py</code>，<a class="id-ref" href="#DSGN-X">DSGN-X</a> 加上 <code>build_sdd_site.py --check</code>；退出码 2 和「默认作用在当前仓库」的名单补全；Drawbacks 去掉两项：追溯检查和划掉链接的检查现在查每个 feature（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

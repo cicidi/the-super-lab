@@ -94,3 +94,18 @@ def check_resolved_refs(path: Path, text: str | None = None) -> list[Finding]:
             if there and there != here:
                 findings.append(Finding("resolved_refs", str(path), f"{ident} is {here} here and {there} in the tracker"))
     return findings
+
+
+# An answer that says it is not there yet, or which task will find it, needs no mark.
+_NO_ANSWER = re.compile(r"\W*(?:(?:none|nothing|no answer|not (?:yet|decided)|tbd|无|没有|待)|$)|.*(?:UNKNOWN|未提供|没有答案|还没有|由 IMPL-)", re.I | re.S)
+
+
+def check_answer_marks(path: Path, text: str | None = None) -> list[Finding]:
+    """An answer starts with `decided` once it is settled, or says that the question is open (ARD-EH). A reminder:
+    a script cannot tell which of the two a plain answer is."""
+    raw = text if text is not None else path.read_text(encoding="utf-8")
+    return [
+        Finding("answer_mark", str(path), f"{cells[0]}: start the answer with `decided` when it is settled, else say that it is open", "nice")
+        for cells in (table_rows(raw) or [])[1:]
+        if len(cells) > 2 and not cells[0].startswith("~~") and not any(p.match(cells[2]) for p in (_CLOSED_ANSWER, _OPEN_ANSWER, _NO_ANSWER))
+    ]

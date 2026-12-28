@@ -63,6 +63,7 @@
 <p><strong id="PRD-P"><a id="prd-p"></a><a class="id-ref" href="#PRD-P">PRD-P</a> 交接时放开认领。</strong> 交接列出的每张没做完的工单，都要写明已经交出，下一个会话不用等 24 小时就能接手。GitHub、Jira 和本机都一样。 脚本自动写的交接不放开认领（spec-driven-development 的 PIPE-H-E）。</p>
 <p><strong id="PRD-Q"><a id="prd-q"></a><a class="id-ref" href="#PRD-Q">PRD-Q</a> 已经结束的工单不能再认领。</strong> 工单已经关闭或完成时，停下并报告；要不要重新打开由用户定。 这一条是 agent 2026-12-25 加的，用户没有逐条确认。</p>
 <p><strong id="PRD-R"><a id="prd-r"></a><a class="id-ref" href="#PRD-R">PRD-R</a> 工作提交以后才能标完成。</strong> 测试通过、审查做完、改动已经提交，才把工单标成完成，并在工单上写下提交号。 「已经提交」是 agent 2026-12-25 补的，因为完成的那句话里要写提交号。</p>
+<p><strong id="PRD-S"><a id="prd-s"></a><a class="id-ref" href="#PRD-S">PRD-S</a> 固定的步骤由命令做。</strong> 认领、完成、建工单、找下一张、按计划开工单、交接、接手，凡是步骤固定的部分都由脚本做，模型只写内容和做判断。Jira 除外，仍照 <a class="id-ref" href="#PRD-N">PRD-N</a> 手工做；这个例外是 agent 定的。 这是用户 2026-12-27 定的方向（SDD 的 <a href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a>），用到 tracker 上是 <a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>。做法见 design 的 <a href="../design/spec-ticket-design.html">DSGN-P</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>v1 不做：双向同步、把状态写回 spec（<a class="id-ref" href="#PRD-F">PRD-F</a>）。 不重新切分工作：to-tickets 的纵向切片（tracer bullet）不要了，切分已在 impl-plan 里做完（<a class="id-ref" href="#PRD-A">PRD-A</a>）。 不写 spec 文档，那是 spec-ingest 和 spec-write 的事；不写代码，那是 implement 的事。</p>
 <h3 id="resources-needed">Resources Needed</h3>
@@ -137,6 +138,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-28</td>
+<td>加 <a class="id-ref" href="#PRD-S">PRD-S</a>：固定的步骤由命令做（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

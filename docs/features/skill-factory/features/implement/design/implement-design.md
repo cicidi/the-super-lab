@@ -74,7 +74,7 @@ README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 两份进度记录各管什么、哪些规则有程序把关，见分篇 [ticket 状态](implement-design-ticket-status.md)；需求是 PRD-H，决策是 ARD-H。
 
 **DSGN-K 代码和 spec 一起交付。** 改了行为、决定、任务或测试，同一个 PR 里用 `/spec-write` 改 design、impl-plan、test-plan（spec-driven-development 的 ARD-CZ）。任务状态和测试结果两种标记由本 skill 直接写，是 DSGN-B 里用 `/spec-write` 的唯一例外（spec-driven-development 的 ARD-CY）。
-SKILL.md 里给出了任务做完时状态行和测试结果的原样写法，因为缺日期或者把日期写进括号里，检查脚本 `marks.py` 都会报错。
+SKILL.md 里给出了任务做完时状态行和测试结果的原样写法，因为缺日期或者把日期写进括号里，检查脚本 `marks.py` 都会报错。这两种标记也可以由命令 `tools/spec.py mark` 写（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)），日期自动填；到 2026-12-28 本 skill 还没有调用它。
 
 ## Flow
 
@@ -420,3 +420,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.5.0 | 2026-12-27 | DSGN-B 和 Flow：改的是 design 里写了的名字时，design 跟着改（SDD 的 ARD-EG） |
 | 0.6.0 | 2026-12-27 | SKILL.md 不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
 | 0.7.0 | 2026-12-27 | Flow：找 tracker 改用 `ww tracker resolve`（walter-worker 的 ARD-Q） |
+| 0.8.0 | 2026-12-28 | DSGN-K：指出两种标记现在有命令可写。按例外做（ARD-ED；这次改动是用户要求的） |

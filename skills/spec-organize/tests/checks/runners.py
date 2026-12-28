@@ -25,10 +25,11 @@ from checks.research import (
     check_monitoring_items,
     check_prediction_lines,
 )
-from checks.resolved_refs import check_resolved_refs
+from checks.resolved_refs import check_answer_marks, check_resolved_refs
 from checks.section_refs import check_section_refs
-from checks.sections import check_sections
+from checks.sections import check_ownership, check_sections
 from checks.size import check_size
+from checks.struck_links import check_strikethrough
 from checks.translation_banner import check_translation_banner
 
 _TRANSLATION = re.compile(r"^.+\.[a-z]{2}(?:-[a-z]{2})?\.md$")
@@ -51,12 +52,15 @@ RUNNERS = [
     check_section_refs,
     check_counts,
     check_resolved_refs,
+    check_answer_marks,
     check_diagram_steps,
     check_figures,
     check_monitoring_items,
     check_judgment_evidence,
     check_judgment_confirmation,
     check_prediction_lines,
+    check_ownership,
+    check_strikethrough,
 ]
 
 

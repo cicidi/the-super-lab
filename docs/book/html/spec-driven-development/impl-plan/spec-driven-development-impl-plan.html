@@ -393,12 +393,49 @@
 <p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BO">IMPL-BO</a></p>
 <p><strong>Blocks:</strong> none</p>
 <p class="impl-verify"><strong>Verify:</strong> 对照表里每条规则在 Research topics 一节都找得到；那一节不再写「先改 research-standard design」；<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AB">TST-AB</a> 和 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-AD">TST-AD</a> 通过。</p>
+<a id="impl-bq--写-spec-固定格式的脚本"></a><h3 id="IMPL-BQ"><a id="impl-bq"></a><a class="id-ref" href="#IMPL-BQ">IMPL-BQ</a> — 写 spec 固定格式的脚本</h3>
+<p><strong>Status:</strong> done 2026-12-28 (8d2dbbfe)</p>
+<p><strong>目标：</strong> 按 <a href="../decision-history/spec-driven-development-decision-history.html#ard-em">ARD-EM</a> 写 <a href="../../../../../tools/spec.py"><code>tools/spec.py</code></a>，命令是 <code>new</code>、<code>index</code>、<code>id</code>、<code>cite</code>、<code>log</code>、<code>mark</code> 和 <code>decide</code>，照 document-standard 的 <a href="../features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>。</p>
+<p><strong>Depends on:</strong> none</p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BU">IMPL-BU</a></p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BR">TST-BR</a> 通过。</p>
+<a id="impl-br--tracker-固定步骤的脚本"></a><h3 id="IMPL-BR"><a id="impl-br"></a><a class="id-ref" href="#IMPL-BR">IMPL-BR</a> — tracker 固定步骤的脚本</h3>
+<p><strong>Status:</strong> done 2026-12-28（8d2dbbfe）</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a> 写 <a href="../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 和它的五个分文件，命令是 <code>claim</code>、<code>done</code>、<code>add</code>、<code>next</code>、<code>open</code>、<code>handoff</code> 和 <code>resume</code>，照 <a href="../../skill-factory/features/spec-ticket/design/spec-ticket-design.html">spec-ticket design</a> 的 DSGN-P 到 DSGN-U。这个任务只用假的 <code>gh</code> 和 <code>ww</code> 测；真的跑一遍是 <a class="id-ref" href="#IMPL-BT">IMPL-BT</a>。</p>
+<p><strong>Depends on:</strong> none</p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BT">IMPL-BT</a>、<a class="id-ref" href="#IMPL-BU">IMPL-BU</a></p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BS">TST-BS</a> 通过。</p>
+<a id="impl-bs--检查工具的扩充"></a><h3 id="IMPL-BS"><a id="impl-bs"></a><a class="id-ref" href="#IMPL-BS">IMPL-BS</a> — 检查工具的扩充</h3>
+<p><strong>Status:</strong> done 2026-12-28 (8d2dbbfe)</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>，<code>run_spec_checks.py</code> 加 <code>--ready</code> 和几项新的检查，<code>test_trace</code> 和 <code>struck_links</code> 改为查每个 feature；<code>build_sdd_site.py</code> 加 <code>--check</code>；<code>compare_review_report.py</code> 加 <code>--finish</code>。照 spec-checks 的 <a href="../features/spec-checks/design/spec-checks-design-rules.html#dsgn-c--spec-检查器">DSGN-C</a>、<a href="../features/spec-checks/design/spec-checks-design-rules.html#dsgn-d--哪些检查对哪个目标运行">DSGN-D</a>、<a href="../features/spec-checks/design/spec-checks-design-rules.html#dsgn-z--网页是不是最新">DSGN-Z</a> 和 <a href="../features/spec-checks/design/spec-checks-design-evaluation.html#dsgn-y--要靠模型判的三个用例以及审查报告的对比">DSGN-Y</a>。</p>
+<p><strong>Depends on:</strong> none</p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BU">IMPL-BU</a></p>
+<p class="impl-verify"><strong>Verify:</strong> spec-checks 的 <a class="id-ref" href="../features/spec-checks/test-plan/spec-checks-test-plan-tooling.html#TST-AU">TST-AU</a> 到 <a class="id-ref" href="../features/spec-checks/test-plan/spec-checks-test-plan-tooling.html#TST-AX">TST-AX</a> 通过；<code>python3 tools/run_neg_fixtures.py</code> 和 <code>python3 tools/run_pos_fixtures.py</code> 以 0 退出。</p>
+<a id="impl-bt--在真的-github-上跑一遍"></a><h3 id="IMPL-BT"><a id="impl-bt"></a><a class="id-ref" href="#IMPL-BT">IMPL-BT</a> — 在真的 GitHub 上跑一遍</h3>
+<p><strong>Status:</strong> done 2026-12-28（8d2dbbfe）</p>
+<p><strong>目标：</strong> 用真的 <code>gh</code> 和 <code>ww</code> 把 <a href="../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 的七个命令各跑一次：<code>claim</code>、<code>done</code>、<code>handoff</code> 和 <code>resume</code> 用一个试验用的 feature 和一张可以作废的 issue 跑；<code>open --yes</code> 在一个私有的测试仓库里跑，因为它一次建很多张。发现的错改在脚本里，并补一个测试。</p>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BR">IMPL-BR</a></p>
+<p><strong>Blocks:</strong> <a class="id-ref" href="#IMPL-BU">IMPL-BU</a></p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BT">TST-BT</a> 通过。</p>
+<a id="impl-bu--skill-改用脚本"></a><h3 id="IMPL-BU"><a id="impl-bu"></a><a class="id-ref" href="#IMPL-BU">IMPL-BU</a> — skill 改用脚本</h3>
+<p><strong>Status:</strong> todo</p>
+<p><strong>目标：</strong> 按 <a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>，用到这些步骤的 skill 改成调用脚本，删掉教手工步骤的文字。每个 skill 先改它的 design 和流程图，再改 <code>SKILL.md</code>。动手前先处理四件事：</p>
+<ul>
+<li>wayfinder 和 implement 装在另一个 plugin 里，那个目录没有 <code>tools/</code>，它们要先加载 spec-ticket 才拿得到脚本的路径。</li>
+<li>gold 评测把 spec-write 的全文交给不能用工具的模型，所以先把模板放进评测的提示词，再删 spec-write 里的模板。</li>
+<li>有的测试查 skill 里的原句，例如 <code>test_tst_af_tracker.py</code> 和 <code>test_tst_aa_wayfinder.py</code>，跟着一起改。</li>
+<li><code>spec.py index</code> 在本仓库第一次运行会改掉很多标题，单独做成一个提交，排在第一次 <code>spec.py new</code> 之前。</li>
+</ul>
+<p><strong>Depends on:</strong> <a class="id-ref" href="#IMPL-BQ">IMPL-BQ</a>、<a class="id-ref" href="#IMPL-BR">IMPL-BR</a>、<a class="id-ref" href="#IMPL-BS">IMPL-BS</a>、<a class="id-ref" href="#IMPL-BT">IMPL-BT</a></p>
+<p><strong>Blocks:</strong> none</p>
+<p class="impl-verify"><strong>Verify:</strong> <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-BU">TST-BU</a> 通过；<code>python3 tools/check_skills.py</code> 没有发现；<code>SKILL.md</code> 变了，<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-E">TST-E</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-F">TST-F</a>、<a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-S">TST-S</a> 重跑，分数不低于上一次。</p>
 <h3 id="execution-order">Execution order</h3>
-<p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的五个：</p>
+<p>先做不依赖别人的任务，被挡住的后做。已完成的任务之间的先后，见各任务的「依赖」一行。还没做完的八个：</p>
 <ol>
 <li><a class="id-ref" href="#IMPL-BJ">IMPL-BJ</a> 和 <a class="id-ref" href="#IMPL-E">IMPL-E</a>：它们依赖的任务都已完成，互不依赖，可以同时做。</li>
 <li><a class="id-ref" href="#IMPL-I">IMPL-I</a>：依赖 <a class="id-ref" href="#IMPL-E">IMPL-E</a>，但要用的评测结果已经有了，不用等它。</li>
 <li><a class="id-ref" href="#IMPL-BO">IMPL-BO</a>，然后 <a class="id-ref" href="#IMPL-BP">IMPL-BP</a>。</li>
+<li><a class="id-ref" href="#IMPL-BR">IMPL-BR</a>，然后 <a class="id-ref" href="#IMPL-BT">IMPL-BT</a>，然后 <a class="id-ref" href="#IMPL-BU">IMPL-BU</a>。</li>
 </ol>
 <h3 id="acceptance-criteria">Acceptance Criteria</h3>
 <ul>
@@ -826,6 +863,11 @@
 <td>0.13.0</td>
 <td>2026-12-28</td>
 <td>新增 <a class="id-ref" href="#IMPL-BO">IMPL-BO</a>（文档标准只写一份）和 <a class="id-ref" href="#IMPL-BP">IMPL-BP</a>（研究类的规则也只写一份）（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>）；<a class="id-ref" href="#IMPL-C">IMPL-C</a> 的目标和完成标准写明第一份标准后来的出处；<a class="id-ref" href="#IMPL-BK">IMPL-BK</a>、<a class="id-ref" href="#IMPL-BL">IMPL-BL</a> 的 Blocks 加上 <a class="id-ref" href="#IMPL-BO">IMPL-BO</a>。新写的任务超过 10 行，按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#IMPL-BQ">IMPL-BQ</a>、<a class="id-ref" href="#IMPL-BR">IMPL-BR</a>、<a class="id-ref" href="#IMPL-BS">IMPL-BS</a>（脚本）、<a class="id-ref" href="#IMPL-BT">IMPL-BT</a>（在真的 GitHub 上跑一遍），都已完成；新增 <a class="id-ref" href="#IMPL-BU">IMPL-BU</a>（skill 改用脚本），还没做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

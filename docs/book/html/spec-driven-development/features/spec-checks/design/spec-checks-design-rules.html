@@ -33,7 +33,7 @@
       <div class="doc-body">
         <h2 id="spec-checks--设计分篇spec-检查和-must-清单">Spec Checks — 设计分篇：spec 检查和 <span class="lvl lvl--must">MUST</span> 清单</h2>
 <p>本篇是<a href="spec-checks-design.html">设计入口</a>的一个分篇。 它讲不调用语言模型就能检查 spec 文档的那些工具：spec 检查器和它的检查模块、围绕 <span class="lvl lvl--must">MUST</span> 清单的工具、反例和正例、真实目录的基线、spec-review 案例的检查，以及 L1 内容检查。 另外三个分篇是<a href="spec-checks-design-evaluation.html">评测</a>、<a href="spec-checks-design-gates.html">闸门</a>和<a href="spec-checks-design-scope-and-risks.html">范围和风险</a>。</p>
-<p>本篇每一句讲行为的话，都是 2026-12-25 按 commit <code>660a6b1</code> 的代码核对的。 文档必须遵守哪些规则，本篇不重复：它们写在 spec-driven-development 这个 feature（下面叫 SDD，意思是先写 spec 再开发的那套做法）的文档标准里，测试用例写在 <a href="../../../test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a> 里。 本篇只写每个工具的运行约定：对什么运行、需要什么、打印什么、退出码是多少、写什么文件、挡住什么。 一个检查怎样认出一种写法、跳过哪些行、怎样解析一个值，写在那个脚本自己的文件里，本篇不写。</p>
+<p>本篇每一句讲行为的话，都是 2026-12-25 按 commit <code>660a6b1</code> 的代码核对的；2026-12-28 加的内容按 commit <code>8d2dbbfe</code> 核对。 文档必须遵守哪些规则，本篇不重复：它们写在 spec-driven-development 这个 feature（下面叫 SDD，意思是先写 spec 再开发的那套做法）的文档标准里，测试用例写在 <a href="../../../test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a> 里。 本篇只写每个工具的运行约定：对什么运行、需要什么、打印什么、退出码是多少、写什么文件、挡住什么。 一个检查怎样认出一种写法、跳过哪些行、怎样解析一个值，写在那个脚本自己的文件里，本篇不写。</p>
 <p>下面几个词全篇都用：</p>
 <ul>
 <li><strong>问题</strong>（代码里叫 finding）：检查报出来的一条违规，由检查编号、文件路径和一句说明组成。</li>
@@ -60,7 +60,7 @@
 </tr>
 <tr>
 <td>选项</td>
-<td><code>--summary</code> 只打印 <span class="lvl lvl--must">MUST</span> 问题的个数。<code>--help</code> 或 <code>-h</code> 打印用法，退出码 0。</td>
+<td><code>--summary</code> 只打印 <span class="lvl lvl--must">MUST</span> 问题的个数。<code>--ready</code> 不跑检查，只说能不能开始写计划，见本条末尾。<code>--help</code> 或 <code>-h</code> 打印用法，退出码 0。</td>
 </tr>
 <tr>
 <td>打印什么</td>
@@ -84,6 +84,28 @@
 <p>路径在另一个仓库里时，仓库级的检查都看那个仓库，不看工具所在的仓库。那个仓库没有 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 时，不查 INDEX。</p>
 <p>检查器跳过三类文件：名字以 <code>._</code> 开头的、在 <code>raw/</code> 目录下的、在 <code>.scratch</code> 目录下的。 没有被豁免的路径：工具里的豁免名单是空的。 有两对 feature 名的撞名问题不报（<code>collision</code> 检查）：<code>delivery-pipeline</code> 和 <code>pipeline</code>，已经记下要改名；<code>research</code> 和 <code>youtube-research</code>，因为 <code>research</code> 这个名字是用户选的。</p>
 <p>spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec-write 也点名用它。 本篇其余的 Python 工具大多是同一个样子，见 <a href="../prd/spec-checks-prd-tooling.html#functional-requirements">PRD-M</a> 和范围分篇的 <a href="spec-checks-design-scope-and-risks.html#implementation-decisions">Implementation Decisions</a>，例外也写在那里。</p>
+<p><strong><code>--ready</code>：能不能开始写计划。</strong> 写 test-plan 和 impl-plan 之前，运行 <code>python3 tools/run_spec_checks.py --ready docs/features/&lt;f&gt;/</code>，看这个 feature 还缺什么。 什么算缺，由 pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-e--converge收敛">PIPE-E</a> 规定。这个选项查那里的 PIPE-E-A 和 PIPE-E-B；PIPE-E-C 问 design 写得够不够，脚本判断不了，只提醒人去读。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>查什么</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>阻塞的问题</td>
+<td>这个 feature 和它下面每一级子 feature 的未决问题表里，Blocking 一栏标着阻塞的每一行。上级和平级的不算</td>
+</tr>
+<tr>
+<td>缺的文档</td>
+<td>PRD、design、decision-history。子 feature 自己没有 PRD 或 decision-history 时，用上一级 feature 的。研究类 feature 看 proposal、synthesis、judgment-log</td>
+</tr>
+<tr>
+<td>五项资源</td>
+<td>PRD 的 <code>## Resources Needed</code> 里没写的限制、偏好、时间、资源、工具。标签放在一行、一格或一句的开头，后面跟冒号、句号或表格的竖线，例如 <code>- **Limits.** …</code>、<code>- **限制（limits）**：…</code>、`</td>
+<td>工具</td>
+<td>…</td>
+<td>`；内容可以缩进写在下一行</td>
+</tr>
+</tbody></table></div>
+<p>每缺一项打印一行：<code>ready</code>、路径、说明，用制表符隔开；最后一行是 <code># not ready: N</code>，退出码 1。 什么都不缺时打印 <code># ready: …</code>，退出码 0。给的目录不是一个 feature 时报一句话，退出码 1。 五项里写着 <code>UNKNOWN</code> 的，另外列在一行里，提醒去问用户，不算缺：规则只禁止留空，已有的 PRD 也有意写 <code>UNKNOWN</code>。 它不看答案对不对，只看 Blocking 一栏。 它是单独的选项，不并进平常的检查：不少旧 PRD 的五项不全，并进去以后，和这次改动无关的旧文档也会报错。</p>
 <a id="dsgn-d--哪些检查对哪个目标运行"></a><h4 id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> — 哪些检查对哪个目标运行</h4>
 <p>检查模块是 <code>skills/spec-organize/tests/checks/</code> 下的 Python 文件，这是入口 PRD 里较早的 PRD-F4。 每个模块查什么规则，由 SDD 的文档标准规定，并列在 <span class="lvl lvl--must">MUST</span> 清单里（<a class="id-ref" href="#DSGN-E">DSGN-E</a>），本篇不重复。 别的文档都没有写的一点是：检查器不是对每个目标都跑同一组模块。 这一点对 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 很要紧，因为「一个目录没有问题」和「整棵树没有问题」说的不是同一件事。</p>
 <div class="table-wrap"><table><thead><tr>
@@ -100,15 +122,9 @@
 </tr>
 <tr>
 <td>仓库级</td>
-<td>十二个模块，查的是要把整个仓库放在一起才看得出的事。<code>collision</code> 查 feature 和文件有没有撞名；<code>no_commit</code> 查有没有提交了不该提交的路径；<code>index_book</code> 查 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 有没有断掉的链接和漏列的文档；<code>book</code> 和 <code>publish_nav</code> 查 <code>docs/book/</code> 下的摘要页和导航是不是只指向已提交的正式文档；<code>build_version</code> 查 build 号是不是只印在首页；<code>paired_html</code> 查手工维护的 HTML 和它的 markdown 是否一致；<code>registry_provenance</code> 查 <span class="lvl lvl--must">MUST</span> 清单每一条的出处找不找得到；<code>figure_tree</code> 查有没有没人引用的插图；<code>wording</code> 查有没有用 spec 的中文译名，也查各个 skill 目录，只对 the-super-lab 自己跑；<code>decision_deps</code> 查决定之间的依赖；<code>refs</code> 查 <code>REF</code> 编号和引用的格式，也查 spec 有没有链到 skill 的文件（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）</td>
+<td>十五个模块，查的是要把整个仓库放在一起才看得出的事。<code>collision</code> 查 feature 和文件有没有撞名；<code>no_commit</code> 查有没有提交了不该提交的路径；<code>index_book</code> 查 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a> 有没有断掉的链接和漏列的文档；<code>book</code> 和 <code>publish_nav</code> 查 <code>docs/book/</code> 下的摘要页和导航是不是只指向已提交的正式文档；<code>build_version</code> 查 build 号是不是只印在首页；<code>paired_html</code> 查手工维护的 HTML 和它的 markdown 是否一致；<code>registry_provenance</code> 查 <span class="lvl lvl--must">MUST</span> 清单每一条的出处找不找得到；<code>figure_tree</code> 查有没有没人引用的插图；<code>wording</code> 查有没有用 spec 的中文译名，也查各个 skill 目录，只对 the-super-lab 自己跑；<code>decision_deps</code> 查决定之间的依赖；<code>refs</code> 查 <code>REF</code> 编号和引用的格式，也查 spec 有没有链到 skill 的文件（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EF">ARD-EF</a>）；<code>ids</code>、<code>test_trace</code> 和 <code>struck_links</code> 查每个 feature 的编号、需求和失效决定的链接，见下面第三点</td>
 <td>传进来的路径里含有 <code>docs/features</code> 这段文字时</td>
 <td>目标路径所在的整个仓库，不只是目标目录</td>
-</tr>
-<tr>
-<td>只查 SDD</td>
-<td><code>test_trace</code>、<code>struck_links</code></td>
-<td>同上</td>
-<td>永远是 <code>docs/features/spec-driven-development</code> 这个目录，不管目标是什么</td>
 </tr>
 <tr>
 <td>只查目标</td>
@@ -126,8 +142,88 @@
 <p>从这张表可以推出四件事。</p>
 <p>第一，对一个 feature 目录运行，也会报出属于别的 feature 的问题，因为仓库级一组看的是整个仓库。 例如别的 feature 加了一篇文档却没有列进 <a href="../../../../../../INDEX.md"><code>docs/INDEX.md</code></a>，每个 feature 的运行结果里都会出现一个 <code>index_book</code> 问题。</p>
 <p>第二，对整棵树运行时，不检查每个 feature 的文档类型齐不齐，因为这时目标是 <code>docs/features/</code>，不是某个 feature 目录。 一个缺 impl-plan 的 feature，只有单独检查它的目录时才会被报出来；机械闸门就是对每个顶层 feature 目录各跑一次（<a class="id-ref" href="spec-checks-design.html#QUES-B">QUES-B</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-U">PRD-U</a>）。</p>
-<p>第三，<code>test_trace</code>（每条 PRD 需求都出现在 test-plan 的 Traceability 表里）和 <code>struck_links</code>（正文不能链到已划掉的决定）只对 SDD 这个 feature 运行。别的 feature 都没有这两项检查，本 feature 也没有。</p>
+<p>第三，编号有没有重复、需求有没有进 design 和 test-plan、正文有没有链到已划掉的决定，不管给的是哪个路径，都查整棵 <code>docs/features/</code>，每个 feature 各算各的。</p>
 <p>第四，仓库级一组查的是目标路径所在的仓库，也就是放着那个 <code>docs/features/</code> 的目录，不是工具所在的仓库。 所以随 plugin 安装的一份工具可以检查任何一个仓库，两边的问题不会混在一起；SDD 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-BF">TST-BF</a> 拿一个临时仓库测这一点。 别的仓库不复制工具，直接运行安装好的那一份（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-cp">SDD 的 ARD-CP</a>）。</p>
+<p>写文档时最容易碰到的是下面这些检查。「问题」会让退出码变成 1，「提醒」以 <code>nice</code> 开头，不影响退出码。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>查出什么</th>
+<th>检查编号</th>
+<th>算什么</th>
+</tr></thead><tbody>
+<tr>
+<td>同一个 feature 的同一类文档里，一个编号定义了两次</td>
+<td><code>ids</code></td>
+<td>问题</td>
+</tr>
+<tr>
+<td>PRD 的编号没有出现在任何 design 文档里。分篇和下级 feature 的 design 都算；一篇 design 都没有时不查</td>
+<td><code>test_trace</code></td>
+<td>问题</td>
+</tr>
+<tr>
+<td>正文链到已划掉的决定</td>
+<td><code>struck_ard_link</code></td>
+<td>问题</td>
+</tr>
+<tr>
+<td><code>decision-history/</code> 和 <code>judgment-log/</code> 目录以外的正文里有删除线</td>
+<td><code>strikethrough</code></td>
+<td>问题</td>
+</tr>
+<tr>
+<td>「子问题归属」表里的归属不是规定的三种之一。后面可以加备注，例如 <code>AI 查（问学校）</code></td>
+<td><code>ownership</code></td>
+<td>问题</td>
+</tr>
+<tr>
+<td>markdown 文件不在文档类型的目录里</td>
+<td><code>paths</code></td>
+<td>问题</td>
+</tr>
+<tr>
+<td>引用的编号，在本 feature 和它的上下级里都没有定义</td>
+<td><code>ids</code></td>
+<td>提醒</td>
+</tr>
+<tr>
+<td>PRD 的编号没有被 test-plan 覆盖（入口和所有分篇一起算）；有 PRD 的 feature 没有自己的 test-plan</td>
+<td><code>test_trace</code></td>
+<td>提醒</td>
+</tr>
+<tr>
+<td>未决问题的答案没有写明是已定还是没定</td>
+<td><code>answer_mark</code></td>
+<td>提醒</td>
+</tr>
+<tr>
+<td><code>last_verified</code> 超过 90 天</td>
+<td><code>frontmatter</code></td>
+<td>提醒</td>
+</tr>
+<tr>
+<td>预测过了到期日，还没有 <code>VER-*</code> 验证它</td>
+<td><code>research</code></td>
+<td>提醒</td>
+</tr>
+<tr>
+<td>仓库里还有旧目录 <code>docs/adr</code> 或 <code>docs/initiatives</code></td>
+<td><code>no_commit</code></td>
+<td>提醒</td>
+</tr>
+</tbody></table></div>
+<p>为什么后六项只提醒：</p>
+<ul>
+<li>标准没有规定每条需求都要有测试用例，很多 feature 也没有自己的 test-plan。SDD 自己要求得更严：<code>test_gates.py</code> 的 <code>test_test_trace_is_clean_on_repo</code> 不许它漏掉任何一条。</li>
+<li>正文不一定写明一个编号属于哪个 feature，脚本会猜错。句子里点了别的 feature 的名字时，脚本跳过这一句，所以有些错的编号它也看不到。</li>
+<li>其余四项要由人判断该怎么办。</li>
+</ul>
+<p>编号怎么算：</p>
+<ul>
+<li>「从某个编号到某个编号」这样的范围，算提到了两端和中间每一个定义过的编号。</li>
+<li>新旧编号对照表里的旧编号、已划掉的行、入口文档里只有标题和一个指向分篇的链接的小节，都不算定义。<code>decision-history/</code> 和 <code>judgment-log/</code> 里划掉的行除外，仍算定义：作废的编号不能再给别的决定用。</li>
+<li>一个编号可以有标题、加粗开头、表格行三种写法。只要其中一种只出现一次，就不算重复，其余的当作对它的说明。<code>IMPL-*</code> 在同一个文件里定义两次，由 <code>impl_tasks</code> 报。</li>
+</ul>
+<p><code>test_trace</code> 只看编号有没有出现。编号写在 design 里，不等于那一条真的实现了它，这要由读的人判断。</p>
 <p>本地的翻译副本（文件名是 <code>&lt;名字&gt;.&lt;语言&gt;.md</code>）和辅助文件（放在某个类型目录下、自己没有 <code>type:</code> 一行、被同一个 feature 的正式文档链接的 markdown 文件）只查一部分，查哪些见 <code>checks/runners.py</code>。</p>
 <p>每个模块认哪些写法，写在 <code>checks/</code> 下它自己的文件里。下面只写会影响写文档的人的几点。</p>
 <p><code>size</code> 数行数时不算 Mermaid 流程图代码块；<code>## Open Questions</code> 一节里表格的行也不算（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）。Mermaid 是一种用文字画图的写法。 哪种代码块算流程图，由 <a href="../../../decision-history/spec-driven-development-decision-history.html#ard-dh">SDD 的 ARD-DH</a> 和 document-standard 的 <a href="../../document-standard/design/document-standard-design.html#dsgn-b--文档类型目录文件名行数上限拆分">DSGN-B</a> 规定。</p>
@@ -136,7 +232,7 @@
 <p><code>marks</code> 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果（<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a>）。它只查已经写了的标记，没写标记的旧任务和旧用例不报。</p>
 <p><code>decision_deps</code> 只报 <span class="lvl lvl--nice">NICE</span>。它比较磁盘上的文件和 <code>HEAD</code>（<a href="../../../decision-history/spec-driven-development-decision-history.html#ard-do">SDD 的 ARD-DO</a>）。</p>
 <p><code>anchors</code> 查写成 <code>[文字](地址)</code> 的本地链接，看文件和锚点在不在。引用式链接和 HTML 标签它不查；指向 <code>raw/</code> 的链接不算死链（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-BW">ARD-BW</a>）。</p>
-<p><code>ids</code> 只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。</p>
+<p><code>ids</code> 看单个文件时，只报「前缀加纯数字」的编号，例如 <code>PRD-1</code>。 「字母后面跟数字」的编号，例如 <code>PRD-F1</code>，它不报，虽然标准不允许编号里有数字。 本 feature 的 PRD 入口里就有这样的编号，检查能通过（<a class="id-ref" href="spec-checks-design.html#QUES-D">QUES-D</a>）。</p>
 <p>每个模块报什么编号，列在 <a href="../../../../../../../skills/spec-organize/tests/checks/README.md"><code>skills/spec-organize/tests/checks/README.md</code></a> 里。</p>
 <a id="dsgn-e--must-清单的工具"></a><h4 id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> — <span class="lvl lvl--must">MUST</span> 清单的工具</h4>
 <p><span class="lvl lvl--must">MUST</span> 清单（代码里叫 registry）是 <a href="../../../../../../../skills/spec-organize/tests/must_registry.yaml"><code>skills/spec-organize/tests/must_registry.yaml</code></a> 这个文件。 它列出 document-standard 的 <code>SPEC-STANDARD.md</code> 和 SDD 六篇 design 里的每一条 <span class="lvl lvl--must">MUST</span> 规则（扫描器扫的就是这七个文件，research-standard 和 spec-cleanup 等子 feature 不在内），每条有编号、出处的行号、原文，以及由谁判断：检查模块（<code>method: python</code>）还是语言模型（<code>method: llm</code>）。 它的格式和用途由 SDD 的 test-plan 规定（Test Assets 一节和那里的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-a--生成-must-清单">TST-A</a>）。 清单现在有多少条、各由谁判断，运行下表第一个工具就能看到。 有五个工具保持它前后一致，这是 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-E">PRD-E</a>。</p>
@@ -305,6 +401,38 @@
 </tr>
 </tbody></table></div>
 <p>它报两种情况：一个以编号开头的标题（例如 <code>### DSGN-C</code>）在旧版本的文件里有、现在没了；一个文件里含 <span class="lvl lvl--must">MUST</span> 字样的行比以前少。 如果两个版本之间，某篇 decision-history 新加的行里提到了这个文件，就不算问题；只提到编号时，要写在同一个 feature 或它上级的 decision-history 里，因为同一个编号在别的 feature 里是另一件事。 它的测试是 <a href="../../../../../../../skills/spec-organize/tests/test_tst_x_l1_delta.py"><code>skills/spec-organize/tests/test_tst_x_l1_delta.py</code></a>，机械闸门也跑它（<a class="id-ref" href="spec-checks-design.html#QUES-C">QUES-C</a>）。</p>
+<a id="dsgn-z--网页是不是最新"></a><h4 id="DSGN-Z"><a id="dsgn-z"></a><a class="id-ref" href="#DSGN-Z">DSGN-Z</a> — 网页是不是最新</h4>
+<p><code>python3 tools/build_sdd_site.py --check</code> 查 <code>docs/book/html/</code> 是不是由现在的 markdown 生成的。 什么时候要重新生成网页，见 document-standard 的 reader 分篇的 <a href="../../document-standard/design/document-standard-design-spec-reader-html.html#dsgn-n-f--什么时候重新生成">DSGN-N-F</a>。怎样建站归 SDD 管（范围分篇的 <a href="spec-checks-design-scope-and-risks.html#dsgn-x--哪件事归哪个-feature-管">DSGN-X</a>），本条只写这个只读的检查。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>方面</th>
+<th>行为</th>
+</tr></thead><tbody>
+<tr>
+<td>对什么运行</td>
+<td>当前目录所在的仓库。<code>--root &lt;项目目录&gt;</code> 换一个项目，<code>--out &lt;目录&gt;</code> 换放网页的目录。</td>
+</tr>
+<tr>
+<td>需要什么</td>
+<td>Python 3 和 git。</td>
+</tr>
+<tr>
+<td>打印什么</td>
+<td>每个不对的文件一行，状态和路径用制表符隔开。文件是网页，和网页共用的 <code>styles.css</code>、<code>app.js</code>。状态有三种：<code>stale</code> 是过期，<code>missing</code> 是缺少，<code>left over</code> 是文档已经没了、页面还在。最后一行说有几个文件要重建。全部最新时只有一行 <code>ok: …</code>。</td>
+</tr>
+<tr>
+<td>退出码</td>
+<td>全部最新是 0；有任何一个文件不对，或者汇编页（把 SDD 的全部 spec 拼成的那一页）要用的文档不见了，是 1；仓库里没有 <code>docs/features/</code>，或者命令写错，是 2。</td>
+</tr>
+<tr>
+<td>写什么</td>
+<td>不写，build 号也不加。</td>
+</tr>
+<tr>
+<td>挡住什么</td>
+<td>什么都不挡。没有钩子、闸门脚本或 workflow 调用它。闸门只挡住过期的汇编页（SDD 的 <a href="../../../test-plan/spec-driven-development-test-plan.html#tst-r--网页不能比-markdown-旧">TST-R</a>），别的网页过期了，要靠运行这条命令才知道。</td>
+</tr>
+</tbody></table></div>
+<p>它比较内容，不看文件的修改时间，因为刚克隆下来的仓库里，修改时间没有意义。 它不比较首页的 build 号，也不比较汇编页第一行的 git 版本。仓库里没有 SDD 的 spec 时，不要求有汇编页。 已知的一个例外：一个仓库第一次建站以后，链到 <code>build-version.txt</code> 的页面会被报成过期，再建一次就好。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -420,6 +548,11 @@
 <td>0.15.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-E">DSGN-E</a>：清单也扫描 <code>SPEC-STANDARD.md</code>，写明怎样留住编号；<code>registry_provenance</code> 改查每个 <span class="lvl lvl--must">MUST</span> 小节（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EL">ARD-EL</a>）</td>
+</tr>
+<tr>
+<td>0.16.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-C">DSGN-C</a>：新增 <code>--ready</code>，说一个 feature 能不能开始写计划。<a class="id-ref" href="#DSGN-D">DSGN-D</a>：<code>test_trace</code> 和 <code>struck_links</code> 改为查每个 feature；列出新增和改过的检查，六种算问题、六种只提醒；写明编号怎么算。新增 <a class="id-ref" href="#DSGN-Z">DSGN-Z</a>：<code>build_sdd_site.py --check</code> 查网页是不是最新（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

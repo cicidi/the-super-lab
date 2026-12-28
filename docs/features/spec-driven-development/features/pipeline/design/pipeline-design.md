@@ -73,7 +73,7 @@ PIPE-A-D 由 spec-write 执行：用户说要审查，就由它调用 spec-revie
 
 ### PIPE-E — Converge（收敛）
 
-PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream：
+PRD、design、decision-history 三篇反复打磨（见 parent PRD 的 Solution）。下面三个条件全部满足，才能进入 Downstream。前两条还差什么，由 `run_spec_checks.py --ready` 列出（spec-checks 的 [DSGN-C](../../spec-checks/design/spec-checks-design-rules.md#dsgn-c--spec-检查器)）；第三条靠读的人判断：
 
 - **PIPE-E-A**：没有阻塞的未决问题。每个未决问题都写在本 feature 的问题清单里，并在 `Blocking` 一列写 `yes` 或 `no`。检查父 feature 时，每一级子 feature 的清单也要读；检查子 feature 时只读它自己和它下面的（与 spec-ticket 的 ARD-U 相同）。只要还有标「是」的问题没解决，就不能进入 Downstream（MUST）；由 wayfinder 检查（ARD-CH）（[ARD-AG](../../../decision-history/spec-driven-development-decision-history.md#ard-ag)）。
 - **PIPE-E-B**：PRD 写清了限制、偏好、时间、资源、工具五项；不适用的写 not apply，不能留空（MUST）。由 wayfinder 在进入 Downstream 前检查。design 和 decision-history 两篇都已存在（[ARD-Z](../../../decision-history/spec-driven-development-decision-history.md#ard-z)）。
@@ -664,3 +664,4 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | 0.3.1 | 2026-12-27 | Step 2 的图：判断拆分的节点写上 PIPE-D 第 6 步的标准。spec-pipeline 的 `SKILL.md` 现在也写着这条标准和 PIPE-E 的三个条件（skill-factory 的 ARD-S） |
 | 0.4.0 | 2026-12-27 | 开头、PIPE-A-A、PIPE-A 的分工、PIPE-G、Testing Decisions 和 Alternatives Considered 的「每个阶段一个 skill」：从 spec-write 开始，提交前由它询问、用户同意就由它调用 spec-review（ARD-EI）；PIPE-A-D 原文没有改 |
 | 0.4.1 | 2026-12-27 | 按 ARD-EK 删减重复的话：删掉 User Stories 和 Implementation Decisions 两节，里面只写过一次的几句移到开头、PIPE-H、PIPE-L；Solution、PIPE-H 的表、PIPE-I、PIPE-J、PIPE-K 的重复部分改成引用；按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.4.2 | 2026-12-28 | PIPE-E：前两个条件还差什么，由 `run_spec_checks.py --ready` 列出（SDD 的 ARD-EM） |

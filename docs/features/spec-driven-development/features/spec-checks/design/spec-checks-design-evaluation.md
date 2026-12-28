@@ -245,6 +245,24 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 
 `tools/compare_review_report.py` 不调用模型。它把一份 spec-review 的报告和 `run_spec_checks.py` 的输出对比，印出报告漏掉的和报告多出来的，两样都没有时退出码是 0。提醒（NICE 规则）两边都不算。这是 SDD 的 TST-G。
 
+加 `--finish` 时，它核对一份刚写完的审查报告：`python3 tools/compare_review_report.py --finish docs/features/<f>/raw/review/<报告>.md`。
+它只用于设计审查的两种报告，也就是开头是 `# Gap Report` 或 `# Review Report` 的；验收报告不用。它自己运行 spec 检查器，再用 `check_l1_delta.py` 查没提交的改动删掉了哪些内容，然后指出：
+
+- 报告漏写的或编造的检查结果；
+- 没有级别或缺格子的行；表格有 Evidence（依据）一栏时，这一栏空着的行；
+- 和表格的行对不上的个数或结论；
+- 报告说不存在、其实存在的路径或编号。
+
+| 方面 | 行为 |
+|---|---|
+| 需要什么 | Python 3、git 和 PyYAML。不带 `--finish` 的对比不需要 PyYAML。 |
+| 打印什么 | 表格数不了时（例如一行缺格子或没有级别），只说这一处，改好再跑。能数时，每处要改的地方一行，然后是一行：级别 3 到 5 的有几行、要改几处。没有要改的，再打印提交说明要用的 `Spec-Review: <路径>` 一行。 |
+| 退出码 | 报告正确是 0；有要改的地方，或者文件不是这两种报告，是 1。 |
+| 写什么 | 不写，也不替人改报告。 |
+
+它按表格的行计数，一行合写几个问题只算一个；推迟的问题（`## Deferred` 一节）不计入。
+一个问题有多严重，以及 BLOCKED 和 NEEDS REVISION 选哪个，由审查的人决定。
+
 ## Change Log
 
 | Version | Date | Description |
@@ -267,3 +285,4 @@ SDD 的 test-plan 给报告写的是另一个位置和另一种 `run_id`（QUES-
 | 0.12.1 | 2026-12-27 | 删掉当天试过的记录、会过时的个数和指纹，以及脚本内部的做法（谁导入谁、函数名、打印的原文、怎么认票、查哪几项、测试的名字、等多久、修改轮和坏输入怎么处理材料），脚本里都有；别处已经写全的 `claude_audit` 保留规则、分数 2 的最高分和 TST-F 的条件也不再重复；语料清单、参数、退出码和发出什么都没有动；DSGN-Y 补一句需要 PyYAML，DSGN-M 补一句结论文件有 `claude_audit` 一栏；DSGN-J 订正 `SDD_EVAL_REPO` 那一句，`eval.yaml` 的注释早已改过（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.12.2 | 2026-12-28 | DSGN-P 去掉「两处文字过时」一句：`eval_preflight.py` 和 `eval_next_steps.py` 打印的话已经改对 |
 | 0.13.0 | 2026-12-28 | DSGN-M：语料里不再单独加 skill 的 `SPEC-STANDARD.md`，它是 SDD 文档里那一份的副本（SDD 的 ARD-EL） |
+| 0.14.0 | 2026-12-28 | DSGN-Y：`compare_review_report.py` 新增 `--finish`，核对一份写完的设计审查报告，正确时打印 `Spec-Review:` 一行（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

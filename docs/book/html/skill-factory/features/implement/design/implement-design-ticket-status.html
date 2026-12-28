@@ -51,7 +51,7 @@
 </tr>
 <tr>
 <td>认领、完成、交接、接手在 tracker 里各写下什么</td>
-<td>spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-O</a>，和它 Flow 一节的 claim、done、handoff、resume 四张图。格式定在 SDD pipeline design 的分篇 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a>（PIPE-H-D 到 PIPE-H-F）</td>
+<td>spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-O</a>，和它 Flow 一节的 claim、done、handoff、resume 四张图；命令写下的每种评论见同一篇的 <a class="id-ref" href="../../../design/skill-factory-design-verify-upgrade.html#DSGN-Q">DSGN-Q</a>。格式定在 SDD pipeline design 的分篇 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md">tracker 和交接</a>（PIPE-H-D 到 PIPE-H-F）</td>
 </tr>
 <tr>
 <td>tracker 是本机文件时，文件在哪里、状态怎么写</td>
@@ -120,7 +120,7 @@
 </tr>
 <tr>
 <td>不开工别的会话占着的工单</td>
-<td>只靠 agent。spec-ticket 的 <code>claim</code> 是写给 agent 的几步，不是一个会自己拦人的程序</td>
+<td>只靠 agent。spec-ticket 的 skill 现在写给 agent 的仍是手工的几步。命令 <code>tools/sdd_tracker.py claim</code>（spec-ticket 的 <a href="../../spec-ticket/design/spec-ticket-design.html">DSGN-P</a>）会拒绝认领别人占着的、被挡住的和已关闭的工单，但要 agent 去运行它；到 2026-12-28 skill 还没有调用它</td>
 <td><a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 的 claim 一节；分篇「tracker 和交接」的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领">PIPE-H-D</a></td>
 </tr>
 <tr>
@@ -144,7 +144,7 @@
 <td>SDD test-plan 的 <a class="id-ref" href="../../../../spec-driven-development/test-plan/spec-driven-development-test-plan.html#TST-AF">TST-AF</a>；2026-12-25 运行这个文件，4 个测试全部通过</td>
 </tr>
 </tbody></table></div>
-<p>标着「只靠 agent」的三条，本仓库里没有程序去查：2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a>，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a href="implement-design.html">QUES-E</a>。</p>
+<p>标着「只靠 agent」的三条，没有程序会自己去查。2026-12-25 在 <code>tools/</code>、<code>skills/</code> 和 <code>import-skills/</code> 的 Python 和 shell 脚本里搜 <code>claimed</code>，只找到两个检查 SKILL.md 文字的测试文件（上表的 <a class="id-ref" href="../../../test-plan/skill-factory-test-plan.html#TST-AF">TST-AF</a>，和查 wayfinder 的 <code>test_tst_aa_wayfinder.py</code>）。 2026-12-28 起有了 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a>。agent 运行 <code>claim</code> 时它检查前两条，运行 <code>done</code> 时它把工单标成完成；agent 不运行，还是没有东西拦住。 walter-worker 在会话开始时运行的 hook 会数本机工单里还有几张没有 <code>Status: done</code>。cicidi/walter-worker#167 合并以前，这个 hook 找的是工单搬家以前的目录，见入口文件 Open Questions 的 <a href="implement-design.html">QUES-E</a>。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -185,6 +185,11 @@
 <td>0.3.0</td>
 <td>2026-12-27</td>
 <td>命令改用 <code>ww</code>，文件夹先看 <code>~/.ww</code> 再看 <code>~/.coworker</code>（walter-worker 的 ARD-Q）</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-J-A">DSGN-J-A</a>、<a class="id-ref" href="#DSGN-J-C">DSGN-J-C</a>：<code>claim</code> 和 <code>done</code> 现在有命令，但 skill 还没有调用它（spec-ticket 的 <a class="id-ref" href="../../spec-ticket/decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>）。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

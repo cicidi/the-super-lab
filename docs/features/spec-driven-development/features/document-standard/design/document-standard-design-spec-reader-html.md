@@ -144,7 +144,7 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 
 - parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（MUST，parent ARD-CF；网页过期由 parent test-plan 的 TST-R 检查）。
 - 用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。
-- 只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。
+- 只改错别字的提交也一样：改了 markdown 就重新生成，TST-R 要求网页和重新生成的一致。哪些网页过期了，由 `build_sdd_site.py --check` 列出（spec-checks 的 [DSGN-Z](../../spec-checks/design/spec-checks-design-rules.md#dsgn-z--网页是不是最新)）。
 - 每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（MUST，parent ARD-CN、ARD-CX）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。
 - 没有建站脚本的项目，在那个项目里运行随 plugin 安装的 `tools/build_sdd_site.py`（parent ARD-DU），或者用 `--root <项目目录>` 指定项目；网站默认写到那个项目的 `docs/book/html/`；加 `--out <目录>` 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD spec 的项目才生成汇编页。
 - spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（MUST，parent ARD-CN）。
@@ -253,3 +253,4 @@ spec-pipeline 里的 `SPEC-READER.md` 如果还在，只能是指向本篇和 `S
 | 0.1.1 | 2026-12-27 | Problem Statement 里的「L1 永远不删」注明出处是入口 design 的 DSGN-I（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | DSGN-N-K 里的 DSGN-N-L、DSGN-N-F 带上链接（SDD 的 ARD-EF） |
 | 0.1.3 | 2026-12-27 | Testing Decisions 里抄的用例内容去掉，改成引用 parent test-plan 的 TST-R、TST-U，并补上 TST-W；spec-review 抽查编号的一条留着（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.1.4 | 2026-12-28 | DSGN-N-F：哪些网页过期了，由 `build_sdd_site.py --check` 列出（SDD 的 ARD-EM） |

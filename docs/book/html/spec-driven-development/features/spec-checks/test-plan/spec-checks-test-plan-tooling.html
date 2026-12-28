@@ -32,7 +32,7 @@
       
       <div class="doc-body">
         <h2 id="spec-checks--测试计划分篇检查评测和闸门">Spec Checks — 测试计划分篇：检查、评测和闸门</h2>
-<p>本篇是<a href="spec-checks-test-plan.html">测试计划入口</a>的一个分篇。 入口有 <a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="spec-checks-test-plan.html#TST-C">TST-C</a> 三个用例；本篇的 <a class="id-ref" href="#TST-D">TST-D</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 和 <a class="id-ref" href="#TST-AN">TST-AN</a> 对应 <a href="../prd/spec-checks-prd-tooling.html">PRD 工具分篇</a>的 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a>。 被测的行为写在 <a href="../design/spec-checks-design.html">design</a> 的各个分篇里。</p>
+<p>本篇是<a href="spec-checks-test-plan.html">测试计划入口</a>的一个分篇。 入口有 <a class="id-ref" href="spec-checks-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="spec-checks-test-plan.html#TST-C">TST-C</a> 三个用例；本篇的用例对应 <a href="../prd/spec-checks-prd-tooling.html">PRD 工具分篇</a>的 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a> 到 <a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-V">PRD-V</a>。 被测的行为写在 <a href="../design/spec-checks-design.html">design</a> 的各个分篇里。</p>
 <p>这些工具很多是为了跑 spec-driven-development 这个 feature（下面叫 SDD）的用例而做的。 下面的用例和 SDD 的某个用例是同一件事时，会写明「SDD 的 TST-某某」，通过条件在 <a href="../../../test-plan/spec-driven-development-test-plan.html">SDD 的 test-plan</a> 里，不重复。 没写目录的测试文件都在 <code>skills/spec-organize/tests/</code> 下。</p>
 <p>本篇用到的几个词：机械闸门是把所有不调用模型的检查按固定顺序跑一遍的脚本；CI 指 push 之后在 GitHub 服务器上自动运行的 workflow；git 钩子是 git 在提交或 push 时自己运行的脚本；反例是一个检查必须报出来的坏样本，正例是任何检查都不能报的好样本；复核结论文件记着模型对每条规则的结论，指纹是它判的那份内容的摘要。</p>
 <h3 id="test-cases">Test Cases</h3>
@@ -275,12 +275,40 @@
 <td><a href="../../../../../../../tests/test_scoring_tools.py"><code>tests/test_scoring_tools.py</code></a></td>
 <td>通过 2026-12-27</td>
 </tr>
+<tr>
+<td id="TST-AU"><a id="tst-au"></a><a class="id-ref" href="#TST-AU">TST-AU</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a>、SDD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AJ">PRD-AJ</a></td>
+<td><code>--ready</code> 点名阻塞的问题、缺的文档和五项里没写的；下级的阻塞问题算，上级和平级的不算；写着 <code>UNKNOWN</code> 的只列出来；研究类 feature 看它的三种文档；不是 feature 的目录被拒绝</td>
+<td><a href="../../../../../../../tests/test_run_spec_checks_ready.py"><code>tests/test_run_spec_checks_ready.py</code></a></td>
+<td>pass 2026-12-28</td>
+</tr>
+<tr>
+<td id="TST-AV"><a id="tst-av"></a><a class="id-ref" href="#TST-AV">TST-AV</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-D">PRD-D</a>、SDD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AJ">PRD-AJ</a></td>
+<td>编号重复、需求没进 design、链到失效决定、正文删除线、归属表的值、放错目录都报出来；允许的写法不报；没有测试用例的需求、过期的预测等只提醒；别的仓库里也查每个 feature</td>
+<td><code>test_feature_checks.py</code>；<a href="../../../../../../../tests/test_run_spec_checks_ready.py"><code>tests/test_run_spec_checks_ready.py</code></a> 的 <code>test_the_requirement_and_link_checks_read_every_feature_of_another_repository</code>；<a href="../../../../../../../tools/run_neg_fixtures.py"><code>tools/run_neg_fixtures.py</code></a></td>
+<td>pass 2026-12-28</td>
+</tr>
+<tr>
+<td id="TST-AW"><a id="tst-aw"></a><a class="id-ref" href="#TST-AW">TST-AW</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-M">PRD-M</a>、SDD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AJ">PRD-AJ</a></td>
+<td><code>build_sdd_site.py --check</code> 报出过期、缺少和多余的网页，不写文件；文件时间不同、build 号不同都不报</td>
+<td><a href="../../../../../../../tests/test_build_sdd_site_check.py"><code>tests/test_build_sdd_site_check.py</code></a></td>
+<td>pass 2026-12-28</td>
+</tr>
+<tr>
+<td id="TST-AX"><a id="tst-ax"></a><a class="id-ref" href="#TST-AX">TST-AX</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd.html#PRD-B">PRD-B</a>、SDD 的 <a class="id-ref" href="../../../prd/spec-driven-development-prd.html#PRD-AJ">PRD-AJ</a></td>
+<td><code>compare_review_report.py --finish</code>：正确的报告得到 <code>Spec-Review:</code> 一行；漏写和编造的结果、没有依据的行、对不上的个数和结论、说错的「不存在」都被点名；验收报告和 <code>raw/review/</code> 以外的文件被拒绝</td>
+<td><a href="../../../../../../../tests/test_compare_review_report.py"><code>tests/test_compare_review_report.py</code></a></td>
+<td>pass 2026-12-28</td>
+</tr>
 </tbody></table></div>
 <p>上面引用的未决问题在 <a href="../design/spec-checks-design.html#open-questions">design 的 Open Questions</a> 里。</p>
 <p>没有任何用例覆盖的：<code>score_run.py</code> 和 <code>render_eval_report.py</code> 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；<code>run_gold_eval.py</code> 和 <code>judge_claude.py</code> 在命令行出错或超时时的行为；<a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 整条命令；以及 <code>spec-site.yml</code> 这个 workflow 失败时的样子。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
-<li>运行机械闸门 <code>./tools/run_sdd_mechanical.sh</code>。它覆盖 <a class="id-ref" href="#TST-E">TST-E</a> 到 <a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>，和 <a class="id-ref" href="#TST-W">TST-W</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>。它在第一个失败处停下，所以修掉以后要再跑。</li>
+<li>运行机械闸门 <code>./tools/run_sdd_mechanical.sh</code>。它覆盖 <a class="id-ref" href="#TST-E">TST-E</a> 到 <a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>，<a class="id-ref" href="#TST-W">TST-W</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>，和 <a class="id-ref" href="#TST-AU">TST-AU</a> 到 <a class="id-ref" href="#TST-AX">TST-AX</a>。它在第一个失败处停下，所以修掉以后要再跑。</li>
 <li>闸门停在前面的命令时，测试还没跑到；可以单独运行 <code>python3 -m pytest -q skills/spec-organize/tests tests</code>。</li>
 <li>改了 spec 检查器以后，手工做 <a class="id-ref" href="#TST-D">TST-D</a>；改了判分、生成或可读性的脚本以后，手工做 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 <li>改了 workflow 或钩子以后，读文件做 <a class="id-ref" href="#TST-K">TST-K</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>；改了闸门脚本以后，手工做 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
@@ -376,6 +404,11 @@
 <td>0.13.1</td>
 <td>2026-12-27</td>
 <td><a class="id-ref" href="#TST-O">TST-O</a> 去掉以前几次怎么试的经过；需求和用例的对照表和「覆盖」一栏重复，改成一句话。用例、手工步骤和结果都没有动（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.14.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#TST-AU">TST-AU</a> 到 <a class="id-ref" href="#TST-AX">TST-AX</a>：<code>--ready</code>、新的检查、<code>build_sdd_site.py --check</code> 和 <code>compare_review_report.py --finish</code>，都跑过，通过；开头不再列用例的编号（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

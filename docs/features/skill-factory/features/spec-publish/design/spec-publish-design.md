@@ -91,6 +91,7 @@ linked worktree 指用 `git worktree add` 给同一个仓库另开的工作目�
 已经链接上的项目重建之后，网站立刻显示新内容，不用重启任何东西（SKILL.md:49）。
 用户不要重建时，agent 用旧页面继续，并在第五步说明页面是旧的。
 差得更少只是 git 写文件的先后：它先写 `docs/book`，后写 `docs/features`，所以每次 clone 或 pull 之后 markdown 都新几毫秒。链接脚本和 dashboard 用同一个 5 秒。
+建站脚本现在有 `--check`，它比较内容，不看时间（spec-checks 的 [DSGN-Z](../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-rules.md#dsgn-z--网页是不是最新)）。这一步以后改用它；到 2026-12-28 skill 仍按时间判断。
 
 **DSGN-F linked worktree 里的做法。** 在 linked worktree 里，`/specs/` 不参与（SKILL.md:50；PRD-G）。
 SKILL.md 说 walter-worker dashboard 自己提供那个 worktree 的页面，页面比 markdown 旧时它会显示"pages out of date"（SKILL.md:50-52）。
@@ -377,3 +378,4 @@ skill 不把项目的站点文件搬到或复制到别处，也不自己去改 s
 | 0.1.2 | 2026-12-27 | 开头讲源文件和行号的一段加上 `REF` 锚点，供 PRD 引用；Implementation Decisions 里链接脚本的路径不再抄一遍，改成引用 DSGN-G；两处 SDD 的 ARD-DA 带上链接；DSGN-B 的「不另起服务器」注明 DSGN-I（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.0 | 2026-12-27 | 订正 Risks and Mitigations、DSGN-I：说法和出处、现在的实现对齐 |
 | 0.3.0 | 2026-12-27 | DSGN-A、DSGN-G、DSGN-H 和 Flow：模块改成 `ww.dashboard.link_specs`，文件夹先看 `~/.ww`（walter-worker 的 ARD-Q） |
+| 0.4.0 | 2026-12-28 | DSGN-E：指出建站脚本的 `--check`，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的） |

@@ -1,6 +1,6 @@
 # Spec Standard
 
-**Authoritative spec:** this text itself. It is written in `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md`; the file in `skills/spec-organize/` is a copy that `tools/build_spec_skills.py` makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of `document-standard-design.md`. The reasons and the rejected options are in `document-standard-design.md` beside it (**DSGN-A–O**).
+**Authoritative spec:** this text itself. It is written in `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/document-standard/design/SPEC-STANDARD.md`; the file in `skills/spec-organize/` is a copy that `tools/build_spec_skills.py` makes. Edit only the first one, in a checkout of the-super-lab, then run the build; a change of a rule gets a row in the Change Log of `document-standard-design.md`. The reasons and the rejected options are in `document-standard-design.md` beside it (**DSGN-A–P**).
 
 Some parts repeat a rule whose home is another design, so change that design first: **Research topics** (research-standard design); **Sub-problem ownership**, the five items of `Resources Needed` and what stops Downstream (pipeline design); the edit size under **Edits to existing prose**, when to add a decision, and what a plan that implements SDD includes (parent design DSGN-A, DSGN-B, DSGN-C).
 

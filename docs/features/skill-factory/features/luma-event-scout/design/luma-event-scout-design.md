@@ -65,7 +65,7 @@ hackathon 和讲座用同一标准，演讲人或评委也要过硬门槛（DSGN
 只要免费活动（PRD-H）。标题或描述是中文的活动跳过（PRD-F）；这是否就是用户的原意，见 QUES-D。
 
 **DSGN-G 抓取方法。** SKILL.md 记录了四种方法的演进，只有第四种管用（PRD-M）。
-前三种是直接抓网页、解析页面内嵌的 `__NEXT_DATA__` JSON 和 Playwright 下拉；它们为什么不行，见 decision-history 的 [ARD-E](../decision-history/luma-event-scout-decision-history.md#ard-e)。
+前三种是直接抓网页、解析页面内嵌的 `__NEXT_DATA__` JSON 和 Playwright 下拉；它们被 decision-history 的 [ARD-D](../decision-history/luma-event-scout-decision-history.md#ard-d) 否决，为什么不行，写在它取代的旧决定（ARD-E）的附录里。
 第四种是调公开接口 `calendar/get-items`，按游标分页拉某个 calendar 的全部活动。
 请求要带 User-Agent 和 Referer 两个请求头，否则返回 403。
 
@@ -628,3 +628,4 @@ Luma 官方 REST API：要付费订阅，而且只能查自己的 calendar，被
 | 0.2.2 | 2026-12-27 | DSGN-G：前三种方法为什么不行不再抄一遍，改成引用 ARD-E；DSGN-C 提到的硬门槛注明 DSGN-D（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.2.3 | 2026-12-27 | Open Questions：QUES-B、QUES-G 的回答前面加上「已定」，回答本身不变（SDD 的 ARD-EH：定了的问题留在表里，带标记） |
 | 0.3.0 | 2026-12-27 | Drawbacks 写明哪些数据会离开本机，SKILL.md 开头也写 |
+| 0.3.1 | 2026-12-28 | DSGN-G：不再直接链接已作废的 ARD-E，改成引用取代它的 ARD-D，并说明原因写在哪里 |

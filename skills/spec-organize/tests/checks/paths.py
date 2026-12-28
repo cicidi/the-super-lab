@@ -129,6 +129,9 @@ def check_committed_path(path: Path, docs_root: Path | None = None) -> list[Find
     parts = path.parts
     loc = _type_folder(path)
     if loc is None:
+        inside = rel.rpartition("docs/features/")
+        if inside[1] and not {"raw", ".scratch"} & set(Path(inside[2]).parts) and path.name not in ("INDEX.md", "README.md", "CONTEXT.md"):
+            findings.append(Finding("paths", rel, f"not in a document type folder; move it into one of: {', '.join(ALL_TYPES)}"))
         return findings
     feature_dir, type_dir = loc
     name = path.name

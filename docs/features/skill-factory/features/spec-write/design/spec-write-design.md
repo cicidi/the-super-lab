@@ -46,6 +46,7 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 **DSGN-C 谁来检查。** 四个例子由 `test_skill_examples.py` 查（PRD-E）。提交说明里的 `Tracker:` 和 `Spec-Review:` 两行由 git 钩子查（PRD-B）。单次修改的大小没有自动检查（PRD-C），SDD 按它的 [PRD-I](../../../../spec-driven-development/prd/spec-driven-development-prd.md) 标为 `Unverified`。
 
 **DSGN-D 脚本从哪里运行。** 检查脚本和建站脚本用 plugin 目录 `tools/` 下的那一份，在正在写 spec 的仓库里运行；改 the-super-lab 自己时用那个检出里的 `tools/`（[SDD 的 ARD-DU](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-du)）。仓库没有提交钩子、用户想要时，skill 告诉用户 `enable_commit_hook.sh` 这条命令，不自己运行。
+格式固定的部分现在有命令 `tools/spec.py`（document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)）：按模板建文件、取编号、写链接、加 Change Log 行、改状态标记、写决定、更新 INDEX。写 test-plan 和 impl-plan 之前缺什么，由 `run_spec_checks.py --ready` 查（spec-checks 的 [DSGN-C](../../../../spec-driven-development/features/spec-checks/design/spec-checks-design-rules.md#dsgn-c--spec-检查器)）。到 2026-12-28 本 skill 还没有调用这两个。
 
 **DSGN-E 版本号和决定之间的依赖。** 规则归 SDD（document-standard 的 [DSGN-E](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-e--格式)、[DSGN-J](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-j--decision-history-怎么写)；它的 [ARD-DN](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-dn)、[ARD-DO](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-do)）。这个 skill 照做四件事：Change Log 没有 Version 列时补上，并按改动的性质升三段版本号；新决定写一行 `Depends on:`；推翻或改了一条决定以后跑检查脚本，把点名的每一条拿去问人保留、改还是作废，再记进那一条的附录；spec-review 复议过的决定（SDD 的 ARD-EC），人答保留就在附录加一行 `Challenged`，没有 ARD 的先补一条，人答改就写新决定。不替人选。
 
@@ -803,3 +804,4 @@ flowchart TD
 | 0.10.0 | 2026-12-27 | Flow 的 any 一格：做完的条目留在原处，带着它这一类的标记；定了的问题回答以「已定」开头（SDD 的 ARD-EH） |
 | 0.11.0 | 2026-12-27 | Flow 加「上游文档」一图：要写的内容和上游文档不一致时问人，不悄悄改（DSGN-A 的最后一项；`SKILL.md` 原来没有写这一条，skill-factory 的 ARD-S）。新加的一图按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.12.0 | 2026-12-27 | 新增 DSGN-G：第 0 步说明现在在哪一步；第 14 步由它调用 spec-review；Flow 加「起点：第 0 步」一图，「提交之前」一图跟着改（SDD 的 ARD-EI）。新写的一条和一图按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.13.0 | 2026-12-28 | DSGN-D：指出两个新命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的） |

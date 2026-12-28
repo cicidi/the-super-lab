@@ -1,0 +1,393 @@
+"""The two trackers sdd_tracker.py works with, GitHub issues and files in ~/.ww/tracker, and how to find the one that counts.
+
+GitHub and Local have the same methods. Both give an issue as a dict: id, ref (what people read), title, url, link (from
+the map), body, open, dropped (closed as not planned), labels, parent, blockers (ids), waits [(ref, state)] for blockers that
+are not completed, comments [(time, text)].
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import time
+from calendar import timegm
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/spec-organize/tests"))
+
+import ww_folder  # noqa: E402
+from checks.anchors import _COMMENT  # noqa: E402
+from checks.frontmatter import without_fences  # noqa: E402
+
+BRIEFS = ("research", "prototype", "grilling", "task")
+TIME = "%Y-%m-%dT%H:%M:%SZ"
+FIELDS = """number title url state stateReason body labels(first:50){nodes{name}} parent{number}
+blockedBy(first:50){nodes{number state stateReason}} blocking(first:50){nodes{number title state}}
+comments(last:50){nodes{createdAt body}}"""
+
+
+def run(*args: str, text: str | None = None, cwd: Path | None = None) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(args, capture_output=True, text=True, input=text, cwd=cwd)
+    except FileNotFoundError:
+        return subprocess.CompletedProcess(args, 127, "", f"{args[0]} is not installed")
+
+
+def git(*args: str) -> str:
+    return run("git", *args).stdout.strip()
+
+
+def checkout() -> Path:
+    return Path(git("rev-parse", "--show-toplevel") or sys.exit(
+        "The current folder is in no git repository. Go to the checkout you work in and run it again."))
+
+
+def who() -> str:
+    """What stands in a claim: the branch and the folder's name, never the full path."""
+    return f"{git('branch', '--show-current') or 'no-branch'} @ {checkout().name}"
+
+
+def code_repo() -> str:
+    """The name of the repository the code lives in, the same in each of its worktrees."""
+    url = re.search(r"([^/:]+?)(?:\.git)?/?$", git("remote", "get-url", "origin"))
+    return url[1] if url else Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")).parent.name
+
+
+def written(file: str) -> str:
+    """The text of a file that the caller wrote for this command."""
+    text = Path(file).read_text(encoding="utf-8").strip() if Path(file).is_file() else ""
+    return text or sys.exit(f"The file {file} is not there or is empty. Write the text into it and run the command again.")
+
+
+def now() -> str:
+    return time.strftime(TIME, time.gmtime())
+
+
+def _seconds(text: str) -> int:
+    """The time in the text; 0 when it has none."""
+    found = re.search(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", text)
+    return timegm(time.strptime(found[0], TIME)) if found else 0
+
+
+# ── which tracker ───────────────────────────────────────────────────────────
+
+
+def _from_line(root: Path) -> dict:
+    """The answer of `ww tracker resolve` for a machine without it: the first `tracker:` line, else local."""
+    value = "local"
+    for path in (root / "CLAUDE.local.md", Path.home() / ".claude/CLAUDE.md"):
+        text = _COMMENT.sub("", without_fences(path.read_text(encoding="utf-8"))) if path.is_file() else ""
+        if line := re.search(r"(?m)^tracker:[ \t]*(\S+)", text):
+            value = line[1]
+            break
+    known = re.fullmatch(r"(github|jira|local)|github:([\w.-]+/[\w.-]+)", value)
+    if not known:
+        sys.exit(f"The line `tracker: {value}` names no known tracker. Write github, github:<owner>/<repo>, jira or local.")
+    machine = ww_folder.folder() / "machine.yaml"
+    name = re.search(r"""(?m)^name:[ \t]*["']?([^"'\s]+)""", machine.read_text(encoding="utf-8")) if machine.is_file() else None
+    return {"kind": known[1] or "github", "repo": known[2] or "", "path": str(ww_folder.folder() / "tracker"),
+            "host_label": f"host:{name[1]}" if name else ""}
+
+
+def open_tracker(feature: str) -> GitHub | Local:
+    """The tracker of this checkout. What the user has to know about it is printed first."""
+    root = checkout()
+    if feature and not re.fullmatch(r"\w[\w.-]*", feature):
+        sys.exit(f"`{feature}` is no feature name. Give the name of its folder under docs/features, such as spec-ticket.")
+    asked = run("ww", "tracker", "resolve", "--project", str(root))
+    try:
+        found = json.loads(asked.stdout) if asked.returncode == 0 else None
+    except ValueError:
+        found = None
+    if not isinstance(found, dict):
+        print("`ww tracker resolve` gave no answer, so the `tracker:` line of CLAUDE.local.md or ~/.claude/CLAUDE.md counts, "
+              "else the local tracker.")
+        found = _from_line(root)
+    if found.get("message"):
+        print(found["message"])
+    if found["kind"] == "github":
+        return GitHub(found["repo"], found["host_label"], feature)
+    if found["kind"] == "jira":
+        sys.exit("The tracker is Jira, which this script does not write to. Do the step by hand as the Jira part of the spec-ticket skill says.")
+    if found["kind"] != "local":
+        sys.exit(f"`ww tracker resolve` names the tracker {found['kind']!r}, which this script does not know. Ask the user.")
+    if (root / "docs/features/spec-driven-development").is_dir():
+        print("Warning: the tickets are on this machine, not in the private tracker SDD expects (ARD-V).")
+    if not feature:
+        sys.exit("No feature is active in CLAUDE.local.md. Ask the user which one it is and add --feature <name>.")
+    return Local(Path(found["path"]) / feature, feature)
+
+
+# ── GitHub ──────────────────────────────────────────────────────────────────
+
+
+class GitHub:
+    def __init__(self, repo: str, host: str, feature: str):
+        seen = json.loads(self.gh("repo", "view", *([repo] if repo else []), "--json", "nameWithOwner,visibility"))
+        self.repo, self.host, self.feature, self.known = seen["nameWithOwner"], host, feature, None
+        self.private = seen["visibility"] == "PRIVATE"
+        if not self.private:
+            print(f"Warning: the tracker {self.repo} is {seen['visibility'].lower()}: others can read what is written there.")
+
+    def gh(self, *args: str, text: str | None = None) -> str:
+        done = run("gh", *args, text=text)
+        if done.returncode:
+            old = " This needs gh 2.94 or newer." if "unknown flag" in done.stderr else ""
+            sys.exit(f"GitHub refused `gh {' '.join(args[:3])}`; the steps after it were not done. It said: {done.stderr.strip()}{old}")
+        return done.stdout
+
+    def _issue(self, *args: str, text: str | None = None) -> str:
+        return self.gh("issue", *args, "--repo", self.repo, text=text)
+
+    def _ask(self, query: str, *values: str, pages: bool = False) -> list[dict]:
+        """What the query gives for the repository, one entry for each page."""
+        owner, name = self.repo.split("/")
+        given = [x for value in values for x in ("-F" if value.startswith("number=") else "-f", value)]  # -F: a number
+        said = json.loads(self.gh("api", "graphql", *(["--paginate", "--slurp"] if pages else []), "-f", f"owner={owner}", "-f", f"name={name}",
+                                  *given, "-f", f"query={query}"))
+        return [page["data"]["repository"] for page in (said if pages else [said])]
+
+    def _item(self, node: dict) -> dict:
+        blockers = node["blockedBy"]["nodes"]
+        return {"id": str(node["number"]), "ref": f"#{node['number']}", "title": node["title"], "url": node["url"], "link": node["url"],
+                "body": node["body"].replace("\r\n", "\n"), "open": node["state"] == "OPEN",
+                "dropped": node["state"] == "CLOSED" and node["stateReason"] in ("NOT_PLANNED", "DUPLICATE"),
+                "labels": {x["name"] for x in node["labels"]["nodes"]}, "parent": str((node["parent"] or {}).get("number", "")),
+                "blockers": [str(b["number"]) for b in blockers],
+                "waits": [(f"#{b['number']}", b["stateReason"] or b["state"]) for b in blockers if b["stateReason"] != "COMPLETED"],
+                "blocks": [f"#{b['number']} {b['title']}" for b in node["blocking"]["nodes"] if b["state"] == "OPEN"],
+                "comments": [(_seconds(c["createdAt"]), c["body"]) for c in node["comments"]["nodes"]]}
+
+    def number(self, said: str) -> str:
+        found = re.fullmatch(r"(?:(?:https://github\.com/)?([\w.-]+/[\w.-]+)(?:#|/issues/)|#)?(\d+)", said)
+        if not found:
+            sys.exit(f"`{said}` is no issue. Give its number, such as 12.")
+        if found[1] and found[1].lower() != self.repo.lower():
+            sys.exit(f"{said} is not in the tracker of this checkout, which is {self.repo}. Go to the checkout it belongs to.")
+        return found[2]
+
+    def issue(self, said: str) -> dict:
+        return self._item(self._ask("query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){"
+                                    f"issue(number:$number){{{FIELDS}}}}}}}", f"number={self.number(said)}")[0]["issue"])
+
+    def items(self) -> list[dict]:
+        """The feature's issues, open and closed, without those another machine made."""
+        pages = self._ask("query($owner:String!,$name:String!,$label:String!,$endCursor:String){repository(owner:$owner,name:$name){"
+                          "issues(first:50,after:$endCursor,labels:[$label],orderBy:{field:CREATED_AT,direction:ASC})"
+                          f"{{pageInfo{{hasNextPage endCursor}} nodes{{{FIELDS}}}}}}}}}", f"label=feature:{self.feature}", pages=True)
+        found = [self._item(node) for page in pages for node in page["issues"]["nodes"]]
+        return [i for i in found if not self.host or self.host in i["labels"] or not any(x.startswith("host:") for x in i["labels"])]
+
+    def children(self, number: str) -> list[dict]:
+        pages = self._ask("query($owner:String!,$name:String!,$number:Int!,$endCursor:String){repository(owner:$owner,name:$name){"
+                          "issue(number:$number){subIssues(first:50,after:$endCursor)"
+                          f"{{pageInfo{{hasNextPage endCursor}} nodes{{{FIELDS}}}}}}}}}}}", f"number={number}", pages=True)
+        return [self._item(node) for page in pages for node in page["issue"]["subIssues"]["nodes"]]
+
+    def waiting_for(self, issue: dict) -> list[str]:
+        return issue["blocks"]
+
+    def has_label(self, name: str) -> bool:
+        if self.known is None:
+            self.known = {x["name"].lower() for x in json.loads(self.gh("label", "list", "--repo", self.repo, "--limit", "1000", "--json", "name"))}
+        return name.lower() in self.known
+
+    def _labels(self, *names: str) -> list[str]:
+        """The names, each made when the repository lacks it."""
+        for name in names:
+            if not self.has_label(name):
+                self.gh("label", "create", name, "--repo", self.repo, "--force")
+                self.known.add(name.lower())
+        return list(names)
+
+    def create(self, kind: str, title: str, body: str, parent: str = "", blockers: tuple[str, ...] | list[str] = ()) -> str:
+        """Open an issue; its id. `kind` is feature (the parent ticket), map, a type of brief, ticket, or a task's IMPL id."""
+        own = {"feature": [], "map": ["wayfinder:map"], **{b: [f"wayfinder:{b}"] for b in BRIEFS}}.get(kind, [f"project:{code_repo()}"])
+        if kind.startswith("IMPL-") and self.has_label("ready-for-agent"):
+            own.append("ready-for-agent")
+        if not self.host:
+            print("This machine has no name, so the issue gets no `host:` label.")
+        labels = self._labels(f"feature:{self.feature}", *([self.host] if self.host else []), *own)
+        url = self._issue("create", "--title", title, "--body-file", "-", *(x for name in labels for x in ("--label", name)),
+                          *(["--parent", parent] if parent else []), *(["--blocked-by", ",".join(blockers)] if blockers else []), text=body)
+        return url.strip().rsplit("/", 1)[-1]
+
+    def to_map(self, number: str, title: str, body: str) -> None:
+        """Turn the parent ticket into the map. It keeps its title, and its links move below the map."""
+        links = self.issue(number)["body"].strip()
+        self._issue("edit", number, "--add-label", *self._labels("wayfinder:map"), "--body-file", "-", text=f"{body.rstrip()}\n\n## Documents\n\n{links}\n")
+
+    def set_body(self, number: str, body: str) -> None:
+        self._issue("edit", number, "--body-file", "-", text=body)
+
+    def comment(self, number: str, text: str) -> None:
+        self._issue("comment", number, "--body-file", "-", text=text)
+
+    def claim(self, number: str, claim: str) -> None:
+        self._issue("edit", number, "--add-label", *self._labels("claimed"))
+        self.comment(number, f"claimed-by: {claim}")
+
+    def lost(self, number: str, me: str) -> None:
+        self.comment(number, f"released: {me}")
+
+    def close(self, issue: dict, text: str, how: str = "done") -> None:
+        """Finish the issue: `how` is done, resolved (the text is a brief's answer) or out-of-scope. A second run says nothing twice."""
+        if text not in [said.replace("\r\n", "\n").strip() for _, said in issue["comments"]]:
+            self.comment(issue["id"], text)
+        if issue["open"]:
+            self._issue("close", issue["id"], *(["--reason", "not planned"] if how == "out-of-scope" else []))
+        self.unclaim(issue)
+
+    def unclaim(self, issue: dict) -> None:
+        if "claimed" in issue["labels"]:
+            self._issue("edit", issue["id"], "--remove-label", "claimed")
+
+    def add_blocker(self, number: str, blocker: str) -> None:
+        self._issue("edit", number, "--add-blocked-by", blocker)
+
+
+# ── files ───────────────────────────────────────────────────────────────────
+
+
+def slug(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def _entry(name: str) -> str:
+    """How a `Blocked by:` line names a file: a brief by its number, a ticket by its id and its file."""
+    return name[:2] if name[:2].isdigit() else f"{re.match(r'IMPL-[A-Z]+(?:-[A-Z]+)?|TICKET-[0-9]+', name)[0]} ({name}.md)"
+
+
+class Local:
+    """<tracker>/<feature>/map.md and issues/*.md; an id is a file name without .md. A line at the end of a file is its comment."""
+
+    private, host, repo = True, "", ""
+
+    def __init__(self, folder: Path, feature: str):
+        self.dir, self.feature = folder, feature
+
+    def _path(self, name: str) -> Path:
+        return self.dir / "map.md" if name == "map" else self.dir / "issues" / f"{name}.md"
+
+    def _parts(self, name: str) -> tuple[str, str, str]:
+        """The title line, the header lines and the rest of the file."""
+        title, header, rest = (self._path(name).read_text(encoding="utf-8") + "\n\n").split("\n\n", 2)
+        return title, header, rest.rstrip()
+
+    def number(self, said: str) -> str:
+        said = said.removesuffix(".md")
+        names = [p.stem for p in sorted(self.dir.glob("issues/*.md"))] + ["map"] * (self.dir / "map.md").is_file()
+        found = [n for n in names if n == said] or [n for n in names if n.startswith(f"{said}-")]
+        if len(found) != 1:
+            sys.exit(f"`{said}` is {'more than one file' if found else 'no file'} in {self.dir}/issues. The files are: {', '.join(names) or 'none'}.")
+        return found[0]
+
+    def _state(self, name: str) -> str:
+        found = re.search(r"(?m)^Status:[ \t]*(\S+)", self._parts(name)[1]) if self._path(name).is_file() else None
+        return found[1] if found else "open"
+
+    def issue(self, said: str) -> dict:
+        name = self.number(said)
+        text = self._path(name).read_text(encoding="utf-8")
+        said_later = [(_seconds(m[0]), m[0]) for m in re.finditer(r"(?m)^(?:(?:handed-off|done|branch):|## Handoff\b).*$", text)]
+        if name == "map":
+            text = re.split(r"(?m)^(?=## Handoff\b)", text)[0]
+        title, header = self._parts(name)[:2]
+        fields = dict(re.findall(r"(?m)^([A-Z][\w -]*):[ \t]*(.*)$", header)) if name not in ("map", "_feature") else {}
+        blockers = [m[1] or self.number(m[2]) for m in re.finditer(r"\(([^()]+)\.md\)|(?<![\w-])(\d\d)\b", fields.get("Blocked by", ""))]
+        state = self._state(name)
+        labels = {"claimed"} if state == "claimed" else {"wayfinder:map"} if name == "map" else set()
+        if re.match(r"\d\d(-|$)", name):
+            labels.add(f"wayfinder:{fields.get('Type', '')}")
+        claims = [(_seconds(fields["Claimed-by"]), f"claimed-by: {fields['Claimed-by']}")] if "Claimed-by" in fields else []
+        return {"id": name, "ref": name, "title": title.removeprefix("# "), "url": str(self._path(name)), "link": f"issues/{name}.md",
+                "body": text.partition("\n\n")[2], "open": state in ("open", "claimed"),
+                "dropped": state == "out-of-scope", "labels": labels,
+                "parent": "map" if self.is_map() else "_feature",
+                "blockers": blockers, "waits": [(b, s) for b in blockers if (s := self._ended(b)) != "COMPLETED"],
+                "comments": sorted(claims + said_later, key=lambda c: c[0])}
+
+    def _ended(self, name: str) -> str:
+        return {"done": "COMPLETED", "resolved": "COMPLETED", "out-of-scope": "NOT_PLANNED"}.get(self._state(name), "OPEN")
+
+    def items(self) -> list[dict]:
+        return [self.issue(p.stem) for p in sorted(self.dir.glob("issues/*.md")) if p.stem != "_feature"]
+
+    def children(self, _name: str) -> list[dict]:
+        return self.items()
+
+    def waiting_for(self, issue: dict) -> list[str]:
+        return [f"{i['ref']} {i['title']}" for i in self.items() if i["open"] and issue["id"] in i["blockers"]]
+
+    def is_map(self) -> bool:
+        """map.md can hold nothing but handoffs; then it is no map yet."""
+        path = self.dir / "map.md"
+        return path.is_file() and bool(re.search(r"(?m)^phase:", re.split(r"(?m)^## Handoff\b", path.read_text(encoding="utf-8"))[0]))
+
+    def _write(self, path: Path, text: str, new: bool = False) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "x" if new else "w", encoding="utf-8") as f:
+            f.write(text.rstrip() + "\n")
+
+    def create(self, kind: str, title: str, body: str, parent: str = "", blockers: tuple[str, ...] | list[str] = ()) -> str:
+        if kind == "map":
+            self.to_map("", title, body)
+            return "map"
+        short = slug(title.removeprefix(f"[{self.feature}] ").removeprefix(f"{kind} — "))
+        files = ", ".join(map(_entry, blockers)) or "none"
+        if kind in BRIEFS:
+            header = f"Status: open\nType: {kind}\nBlocked by: {files}"
+        elif kind == "ticket":
+            header = f"Status: open\nParent: {parent}" + (f"\nBlocked by: {files}" if blockers else "")
+        else:
+            header = f"Parent: _feature\nBlocked by: {files}\nLabels: ready-for-agent"
+        text = f"# {title}\n\n{body}" if kind == "feature" else f"# {title}\n\n{header}\n\n{body}"
+        if kind == "feature":
+            name = "_feature"
+        elif kind == "ticket" or kind in BRIEFS:
+            start = "TICKET-" if kind == "ticket" else ""
+            used = [int(p.stem[len(start):][:2]) for p in self.dir.glob(f"issues/{start}[0-9][0-9]*.md")]
+            name = f"{start}{max(used, default=0) + 1:02}{short and '-' + short}"
+        else:
+            name = f"{kind}{short and '-' + short}"
+        self._write(self._path(name), text, new=True)  # never over a file another session made meanwhile
+        return name
+
+    def to_map(self, _name: str, title: str, body: str) -> None:
+        path = self.dir / "map.md"
+        handoffs = re.split(r"(?m)^(?=## Handoff\b)", path.read_text(encoding="utf-8"), maxsplit=1)[1:] if path.is_file() else []
+        self._write(path, "\n\n".join([f"# {title}", body.strip(), *handoffs]))
+
+    def set_body(self, name: str, body: str) -> None:
+        self.to_map(name, self._parts(name)[0].removeprefix("# "), body)
+
+    def comment(self, name: str, text: str) -> None:
+        path = self._path(name)
+        self._write(path, f"{path.read_text(encoding='utf-8').rstrip() if path.is_file() else '# ' + self.feature}\n\n{text}")
+
+    def _mark(self, name: str, state: str, claim: str = "") -> None:
+        title, header, rest = self._parts(name)
+        lines = [f"Status: {state}"] + [f"Claimed-by: {claim}"] * bool(claim)
+        lines += [x for x in header.splitlines() if not x.startswith("Status:") and not (claim and x.startswith("Claimed-by:"))]
+        self._write(self._path(name), "\n\n".join([title, "\n".join(lines), rest]))
+
+    def claim(self, name: str, claim: str) -> None:
+        self._mark(name, "claimed", claim)
+
+    def lost(self, _name: str, _me: str) -> None:
+        """The other session's line has replaced this one's."""
+
+    def close(self, issue: dict, text: str, how: str = "done") -> None:
+        self._mark(issue["id"], how)
+        if f"\n{text}\n" not in f"\n{issue['body']}\n":
+            self.comment(issue["id"], f"## Answer\n\n{text}" if how == "resolved" else text)
+
+    def unclaim(self, _issue: dict) -> None:
+        """A finished file has another status, so no claim is left on it."""
+
+    def add_blocker(self, name: str, blocker: str) -> None:
+        title, header, rest = self._parts(name)
+        entry = _entry(blocker)
+        header = re.sub(r"(?m)^Blocked by:[ \t]*(.*)$", lambda m: f"Blocked by: {entry if m[1] == 'none' else m[1] + ', ' + entry}", header)
+        self._write(self._path(name), "\n\n".join([title, header, rest]))

@@ -44,7 +44,7 @@
 <li>作为开发者，design 里还有 blocking 的问题时，spec-ticket 拒绝运行并告诉我是哪几条（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-H">PRD-H</a>）。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 由一份 SKILL.md 加三个 tracker 适配器组成；适配器指把同一套操作翻译成某个 tracker 的具体命令的部分。 三个适配器提供同一组操作：查找已有工单、创建工单、加阻塞边（<a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 发到 GitHub 或 Jira 之前，先列出将要创建的工单并请用户确认一次；写本地文件不用确认。 这是本设计自己的选择，不是用户的决定：发到网上的工单删起来麻烦（见 Reversibility），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 spec-ingest 的 spec 用 <a href="../../spec-ingest/design/spec-ingest-design.html"><code>docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md</code></a>；两者不共享代码。</p>
+<p>skill 由一份 SKILL.md 加三个 tracker 适配器组成；适配器指把同一套操作翻译成某个 tracker 的具体命令的部分。 三个适配器提供同一组操作：查找已有工单、创建工单、加阻塞边（<a class="id-ref" href="#DSGN-I">DSGN-I</a>、<a class="id-ref" href="#DSGN-J">DSGN-J</a>、<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 GitHub 和本地这两种，步骤固定的部分另有一个命令 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a>（<a class="id-ref" href="#DSGN-P">DSGN-P</a>）。 发到 GitHub 或 Jira 之前，先列出将要创建的工单并请用户确认一次；写本地文件不用确认。 这是本设计自己的选择，不是用户的决定：发到网上的工单删起来麻烦（见 Reversibility），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 spec-ingest 的 spec 用 <a href="../../spec-ingest/design/spec-ingest-design.html"><code>docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md</code></a>；两者不共享代码。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 触发与流水线位置。</strong> 输入是一个 feature 名，或一份 impl-plan 的路径（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-A">PRD-A</a>）。 在流水线里，它排在 spec-review 通过之后、implement 之前，占的是 to-tickets 原来的位置（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-I">PRD-I</a>）。 上游是 spec-ingest 和 spec-write 写好的 spec；spec-ticket 自己不写任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 找不到 impl-plan，或 impl-plan 里没有 <code>IMPL-*</code> 时，停下并提示先用 spec-write 写 impl-plan。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 阻塞问题闸（PIPE-E-A）。</strong> 开工单前，读该 feature 入口 design（<code>&lt;f&gt;-design.md</code>）的 Open Questions 表（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-H">PRD-H</a>）；清单只放在入口 design 里（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DJ">ARD-DJ</a>）。 只要有一行 <code>QUES-*</code> 的 Blocking 列是 <code>yes</code> 或 <code>是</code>，就停下（不看目前答案一栏，<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-M">ARD-M</a>），列出这些 QUES，不开任何工单。 这条规则来自 <a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a>；spec-ticket 自己再查一次，因为它可能不经 wayfinder 被直接调用。 feature 是一棵树：它下面每一级子 feature（<code>features/&lt;sub&gt;/</code>）的入口 design 也读，规则相同；父 feature 和同级 feature 的表不读（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>）。 停下时，每一行 QUES 都写明它在哪个文件里。</p>
@@ -63,9 +63,128 @@
 <p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> 认领和交接。</strong> 格式和时机按 SDD pipeline design 的分篇「tracker 和交接」（<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领">PIPE-H-D</a> 到 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-f--新的分支或工作目录接手">PIPE-H-F</a>）和「每个会话都有 feature」（<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写">PIPE-H-L</a>），这里不重复（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 spec-ticket 提供五个操作：<code>ticket</code>（为清楚的小改动开一张工单，<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-O">PRD-O</a>）、<code>claim</code>（认领）、<code>done</code>（完成）、<code>handoff</code>（写交接）、<code>resume</code>（接手）。地图和 brief 由 wayfinder 自己写。 tracker 是 jira 时五个操作也有写法，没有测过；步骤见 Flow 的「jira：五个操作」（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-N">PRD-N</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）。 三种 tracker 都守下面几条：</p>
 <ul>
 <li>还没有总 issue 时，<code>handoff</code> 和 <code>ticket</code> 先建母工单，<code>resume</code> 什么都不建（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-J">PRD-J</a>）。</li>
-<li>交接的每一项都写，空的写「无」（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-L">PRD-L</a>）；交接列出的每张没做完的工单都放开认领（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-P">PRD-P</a>）。</li>
+<li>交接的每一项都写，空的写「无」（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-L">PRD-L</a>）；交接列出的每张没做完的工单都放开认领（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-P">PRD-P</a>）；命令有一个例外，见 <a class="id-ref" href="#DSGN-T">DSGN-T</a>。</li>
 <li>本地的交接一律写进 <code>map.md</code>，总 issue 是 <code>_feature.md</code> 时也一样（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-X">ARD-X</a>）。</li>
 <li>已经关闭或完成的工单不能再认领（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-Q">PRD-Q</a>）；工作提交以后才能 <code>done</code>，并写下提交号（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-R">PRD-R</a>）。</li>
+</ul>
+<p><strong id="DSGN-P"><a id="dsgn-p"></a><a class="id-ref" href="#DSGN-P">DSGN-P</a> 固定的步骤有一个命令。</strong> <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 做 tracker 上步骤固定的事：认领、完成、建工单、找下一张、按计划开工单、交接、接手（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-S">PRD-S</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>）。照着说明手工做容易漏一步；由命令做，步骤的先后、标签和评论的格式每次都一样。 总 issue 指 feature 的地图，没有地图时是母工单（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-J">PRD-J</a>）；brief 是地图里一个要定的问题，由 wayfinder 开。 工单的内容、交接写什么、小改动要不要开工单，由模型定；feature 的名字、重新打开一张已关闭的 issue，由用户定。命令缺了这些就停下，不代填。 到 2026-12-28 为止，<code>SKILL.md</code> 还没有调用这个命令，Flow 一节画的也是手工步骤；改用它是 SDD 的 <a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#impl-bu--skill-改用脚本">IMPL-BU</a>：先改图，再改 <code>SKILL.md</code>。</p>
+<p>在写代码的那个检出里运行 <code>python3 ${CLAUDE_PLUGIN_ROOT}/tools/sdd_tracker.py &lt;命令&gt;</code>。它处理当前目录所在的仓库，不是脚本自己所在的仓库。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>命令</th>
+<th>做什么</th>
+<th>什么时候停下，tracker 上什么都不写</th>
+</tr></thead><tbody>
+<tr>
+<td><code>claim &lt;n&gt;</code></td>
+<td>认领一张工单或 brief，然后打印标题、网址、提交说明要用的 <code>Tracker:</code> 一行和正文</td>
+<td>已关闭；还在等别的 issue；别的会话占着；它是总 issue</td>
+</tr>
+<tr>
+<td><code>done &lt;n&gt;</code></td>
+<td>工单：写下提交号，关闭，去掉 <code>claimed</code> 标签。默认用最后一个提交，<code>--commit &lt;sha&gt;</code> 指定别的；没有提交的工作用 <code>--no-commit &quot;&lt;做了什么&gt;&quot;</code>。brief：用 <code>--answer-file &lt;文件&gt; --gist &quot;&lt;一行&gt;&quot;</code>，答案写在 brief 上，那一行写进地图。不做了：用 <code>--out-of-scope &quot;&lt;为什么&gt;&quot;</code></td>
+<td>它是总 issue；没有指定提交，而最后一个提交比认领还早；brief 没有给答案；已经以另一种结果关闭（做完了却要标成不做，或者反过来）</td>
+</tr>
+<tr>
+<td><code>add &quot;&lt;标题&gt;&quot; --type &lt;类型&gt; --body-file &lt;文件&gt;</code></td>
+<td>建一张工单（<code>ticket</code>）、一张地图（<code>map</code>）或一个 brief（<code>research</code>、<code>prototype</code>、<code>grilling</code>、<code>task</code>）；<code>--blocked-by &lt;n&gt;,&lt;n&gt;</code> 写它要等谁。工单的标题前面自动加上 <code>[&lt;feature&gt;] </code></td>
+<td>工单没有 <code>Verify:</code> 一行（只认这个英文写法）；地图没有 <code>phase:</code> 一行，或者已经有地图；要建 brief 却没有地图；有一张同名的还开着；总 issue 已关闭</td>
+</tr>
+<tr>
+<td><code>next [&lt;feature&gt; 或 &lt;地图&gt;]</code></td>
+<td>给 feature 列工单，给地图列 brief：先列现在能做的，再列其余的在等什么。不写任何东西</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>open &lt;feature 或 impl-plan 的路径&gt; [--yes]</code></td>
+<td>按 impl-plan 开工单（<a class="id-ref" href="#DSGN-S">DSGN-S</a>）</td>
+<td>见 <a class="id-ref" href="#DSGN-S">DSGN-S</a></td>
+</tr>
+<tr>
+<td><code>handoff --start</code>、<code>handoff --file &lt;文件&gt;</code></td>
+<td>打印交接表；检查填好的表并发出（<a class="id-ref" href="#DSGN-T">DSGN-T</a>）</td>
+<td>见 <a class="id-ref" href="#DSGN-T">DSGN-T</a></td>
+</tr>
+<tr>
+<td><code>resume [--goal &quot;&lt;目标&gt;&quot;]</code></td>
+<td>汇总现状；给了 <code>--goal</code> 才登记分支（<a class="id-ref" href="#DSGN-T">DSGN-T</a>）</td>
+<td>有两张开着的总 issue（<a class="id-ref" href="#DSGN-U">DSGN-U</a>）</td>
+</tr>
+</tbody></table></div>
+<p>feature 默认是 <code>CLAUDE.local.md</code> 里正在做的那个，<code>--feature &lt;名字&gt;</code> 换成别的。用哪个 tracker 照 <a class="id-ref" href="#DSGN-C">DSGN-C</a>。支持 GitHub 和本地文件，本地的 <code>&lt;n&gt;</code> 是文件名，也可以只写开头的编号，例如 <code>TICKET-01</code>；Jira 会停下，仍按 <code>SKILL.md</code> 的 Jira 一节手工做（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）。tracker 不是私有仓库时先打印警告。没有机器名时不带 <code>host:</code> 标签，开工单时命令会说出来，模型把这一句写进报告（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 退出码：0 是做完了，也包括「没有可做的」；1 是拒绝或失败，文字说明原因和怎么修；2 是命令写错了。</p>
+<p><strong id="DSGN-Q"><a id="dsgn-q"></a><a class="id-ref" href="#DSGN-Q">DSGN-Q</a> 标签和评论的写法。</strong> 标签见 SDD 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a> 和 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领">PIPE-H-D</a>，另有 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 的 <code>ready-for-agent</code>。除了 <code>ready-for-agent</code>，缺的标签由命令建好。 每种评论的开头固定，命令靠开头认出它。walter-worker 的 <code>ww</code> 也认其中五种：<code>claimed-by:</code>、<code>released:</code>、<code>handed-off:</code>、<code>done:</code> 和 <code>## Handoff</code>，所以这几种不能改写法。</p>
+<div class="table-wrap"><table><thead><tr>
+<th>开头</th>
+<th>谁写，什么意思</th>
+<th>完整写法</th>
+</tr></thead><tbody>
+<tr>
+<td><code>claimed-by:</code></td>
+<td><code>claim</code>：这一张有人在做</td>
+<td>PIPE-H-D</td>
+</tr>
+<tr>
+<td><code>released:</code></td>
+<td><code>claim</code>：两个会话同时认领，晚的一方退出</td>
+<td><code>released: &lt;分支&gt; @ &lt;工作目录&gt;</code></td>
+</tr>
+<tr>
+<td><code>handed-off:</code></td>
+<td><code>handoff</code>：认领交出去了</td>
+<td><a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-e--交接清单">PIPE-H-E</a>；命令用 <code>see</code>，后面是总 issue。交接没有写到 tracker 上时，后面是它所在的文件</td>
+</tr>
+<tr>
+<td><code>done:</code></td>
+<td><code>done</code>：做完了</td>
+<td><code>done: &lt;代码仓库&gt;@&lt;短提交号&gt;</code>；没有提交时是 <code>done: &lt;做了什么&gt;</code></td>
+</tr>
+<tr>
+<td><code>out-of-scope:</code></td>
+<td><code>done</code>：不做了，按 not planned 关闭</td>
+<td><code>out-of-scope: &lt;为什么&gt;</code></td>
+</tr>
+<tr>
+<td><code>branch:</code></td>
+<td><code>resume --goal</code>：登记分支</td>
+<td><a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-f--新的分支或工作目录接手">PIPE-H-F</a></td>
+</tr>
+<tr>
+<td><code>## Handoff</code></td>
+<td><code>handoff</code>：交接</td>
+<td>PIPE-H-E</td>
+</tr>
+</tbody></table></div>
+<p><code>&lt;工作目录&gt;</code> 只写文件夹名，不写完整路径。brief 的答案没有固定开头，本地写在 <code>## Answer</code> 标题下面。 本地文件没有评论，同样的文字写在文件末尾，有两处不同。认领是文件头的 <code>Claimed-by:</code> 一行，只留最后写的那一行；写完再读，不是自己的就停下，不写 <code>released:</code>。状态是文件头的 <code>Status:</code> 一行，取值 <code>open</code>、<code>claimed</code>、<code>done</code>、<code>resolved</code>（brief 有了答案）、<code>out-of-scope</code>；没有这一行就算 <code>open</code>。</p>
+<p><strong id="DSGN-R"><a id="dsgn-r"></a><a class="id-ref" href="#DSGN-R">DSGN-R</a> 认领和完成的规则。</strong> 认领什么时候有效、两个会话同时认领谁算数，见 PIPE-H-D。命令另外守下面几条：</p>
+<ul>
+<li>只看评论，不看标签：标签被人去掉了，有效的认领照样算；后面有 <code>done:</code> 的认领不算。</li>
+<li>GitHub 上按评论自己的时间算，不看文字里写的时间，因为那是写的人填的。本地文件只有文字里的时间，就按它算。</li>
+<li>同一个分支和工作目录再认领一次，保留原来的认领。</li>
+<li><code>done</code> 中途停下，再跑同一条命令就会补完，不会重复写。提交号写错了，用 <code>done &lt;n&gt; --commit &lt;sha&gt;</code> 再跑一次，它补上正确的一条。</li>
+<li>别的会话占着的工单也能标完成，命令会说出是谁占着。</li>
+<li>标成不做的 issue 挡着别的 issue 时，命令列出它们：要改那几张的内容，或者也标成不做。</li>
+</ul>
+<p><strong id="DSGN-S"><a id="dsgn-s"></a><a class="id-ref" href="#DSGN-S">DSGN-S</a> 按计划开工单。</strong> <code>open</code> 照 <a class="id-ref" href="#DSGN-B">DSGN-B</a>、<a class="id-ref" href="#DSGN-D">DSGN-D</a> 到 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 和 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 做。在 GitHub 上，不带 <code>--yes</code> 只列出要开的工单，把清单给用户看过、用户同意以后再带 <code>--yes</code> 运行；本地直接写文件。 有阻塞的问题、依赖成环，或者一个 <code>IMPL-*</code> 编号出现两次，就停下，说出位置和修法。 和前面几条有两处不同：</p>
+<ul>
+<li>按编号 <code>[&lt;feature&gt;] IMPL-X —</code> 找旧工单，不比较整个标题，所以改过标题的任务不会再开一张。</li>
+<li><a class="id-ref" href="#DSGN-I">DSGN-I</a> 给旧的自建 GitHub 留的退路没有做。</li>
+</ul>
+<p>两张旧工单之间新出现的依赖，和手工步骤一样不自动加；命令报告它，并写明怎么补。</p>
+<p><strong id="DSGN-T"><a id="dsgn-t"></a><a class="id-ref" href="#DSGN-T">DSGN-T</a> 交接和接手。</strong> <code>handoff --start</code> 打印 PIPE-H-E 的十二项，并填好查得到的几项：phase、本分支的认领、没提交没推送没合并的改动、阻塞的问题、文件在哪。模型把这张表存成一个文件，填好其余几项，再交给 <code>handoff --file</code>。它按这个顺序做：</p>
+<ol>
+<li>第一行不是 PIPE-H-E 的写法，缺一项或有一项没填，就拒绝并说出是哪里。</li>
+<li>核对「已认领没做完」里的编号。写错的编号在发出之前就被挡住，改好再跑不会发两次。</li>
+<li>用 <code>ww handoff write</code> 发出。失败时停下，文字留在原文件里，并打印重新发送的命令。</li>
+<li>给列出的每张没关的工单写 <code>handed-off:</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-P">PRD-P</a>）。括号里的备注提到的编号不算；已经被别的会话接手的不动，并说出来。</li>
+<li>总 issue 是地图时，更新它的 <code>last_action:</code> 一行：日期，加上「本次做了」的第一条。</li>
+</ol>
+<p>没有 <code>ww</code> 时，私有的 tracker 直接写评论，否则写进本机的 <code>map.md</code>。文字里像密钥的内容，有 <code>ww</code> 时由它去掉；没有时，命令看到几种常见的密钥写法就拒绝发送，别的写法它认不出。 tracker 是公开仓库时，交接的正文不发上去，也不为它建母工单。第 4、5 步照做，但地图的 <code>last_action:</code> 只写日期和「handoff kept off this public tracker」，不写「本次做了」的内容。 <code>resume</code> 打印最近的交接、各文档和任务的状态、阻塞的问题、有人认领的工单、可能还在做的其他分支，以及这个阶段接下来用哪个 skill。没有记录时照 <a class="id-ref" href="#DSGN-O">DSGN-O</a>，什么都不建。</p>
+<p><strong id="DSGN-U"><a id="dsgn-u"></a><a class="id-ref" href="#DSGN-U">DSGN-U</a> 总 issue 和限制。</strong> 在 GitHub 上，命令按这个顺序找总 issue：feature 的记录（正在做的 feature 看 <code>CLAUDE.local.md</code> 的 <code>Tracker issue:</code> 一行，其他的看 <code>ww</code> 自己的记录）；开着的地图；<a class="id-ref" href="#DSGN-N">DSGN-N</a> 的母工单。没有记录，又有两张开着的地图，或者没有地图却有两张开着的母工单，就停下，问用户留哪一张。本地只看文件：<code>map.md</code> 里有 <code>phase:</code> 一行时它就是总 issue，否则是 <code>_feature.md</code>。 在 GitHub 上，<code>add</code>、<code>open --yes</code> 和 <code>handoff --file</code> 找到或新建总 issue 以后，用 <code>ww</code> 记进 feature 的记录；feature 不是这个检出里正在做的那个时，不切换过去。 用 <code>add --type map</code> 建地图时已经有母工单，GitHub 上就把那一张变成地图：标题不变，正文换成地图的，原来的链接移到末尾的 <code>## Documents</code> 一节。 总 issue 已关闭时，不在它下面建新的，也不另开一个，因为一个 feature 只有一个总 issue（<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图">PIPE-H-C</a>）；要不要重新打开，问用户。</p>
+<p>命令做不到的事：</p>
+<ul>
+<li><code>done</code> 只能证明有提交，不能证明测试通过，也不查还有没有没提交的文件。</li>
+<li>连不上 GitHub 时，交接在发送之前就停下，文字只留在原文件里。</li>
+<li>每张 issue 只读最后 50 条评论，更早的认领和登记看不到。一张总 issue 下最多 100 个子 issue，这是 <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues">GitHub 的上限</a>；超过时 GitHub 拒绝，命令打印它的原话。</li>
+<li>总 issue 既没有地图标签、标题也不是 <code>[&lt;f&gt;] feature</code> 时，<code>next</code> 和 <code>claim</code> 会把它当成普通工单。</li>
 </ul>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 <a href="../../../../../../../skills/spec-ticket/SKILL.md"><code>skills/spec-ticket/SKILL.md</code></a> 和它旁边的方法文件画成（commit 98ae80f，2026-12-25 又按 <code>3e291d5</code> 核对）。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
@@ -791,12 +910,19 @@ flowchart TD
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>2026-11-24 实测：agent 照 SKILL.md 手写跑完本地 6 个夹具，全过；GitHub 沙盒仓库 cicidi/spec-ticket-sandbox 开真 issue，全过；Jira 只对照模拟服务器跑过，两种链接方向都通过（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-R">ARD-R</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。</p>
 <p>只测外部行为：给定 impl-plan 和配置，看 tracker 上（或本地 issues 目录里）出现了什么，不测内部怎么解析。 主要测试用一个固定的小 feature 做夹具（fixture，即事先准备好的测试输入），放在 <code>skills/spec-ticket/tests/</code> 下。 夹具的 impl-plan 有四条 IMPL：一条无依赖，两条依赖它，一条依赖那两条；其中一处只在一边写了依赖。 用 <code>tracker: local</code> 跑一次，期望得到 <code>_feature.md</code> 加四个 IMPL 文件、正确的 &quot;Blocked by&quot; 行，报告里列出那处不一致。 再跑一次，期望文件都不变。加一条新 IMPL 后再跑，期望只多一个文件。 第二个夹具是真实的 <code>docs/features/spec-driven-development/impl-plan/</code>：期望已完成的 IMPL（如 <a class="id-ref" href="../../../impl-plan/skill-factory-impl-plan.html#IMPL-A">IMPL-A</a>）不开工单，非 IMPL 的依赖文字都进报告。 另备两份反例夹具：design 里有一行 Blocking 写 <code>是</code> 的中文 QUES，期望拒绝运行；依赖成环，期望停下并报出环。 第三份反例夹具 <code>blocking-sub</code> 测子 feature：父 feature 和它的一个子 feature 各有一行阻塞的 QUES，期望在父 feature 上拒绝运行并列出这两行。 在它另一个没有阻塞问题的子 feature 上运行，期望照常开出一张工单（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-U">ARD-U</a>；2026-12-25 由 agent 实跑，两处都符合）。 <code>tracker: jira</code> 但缺环境变量时，期望停下报错、不产生任何文件；真正的 Jira 没有测试环境（见 Risks）。 GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自动测试，因为它会在网上真的开 issue；人工跑时删掉对应表再跑一次，期望不开重复 issue（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 本地结果由 <a href="../../../../../../../tools/check_spec_ticket_fixture.py"><code>tools/check_spec_ticket_fixture.py</code></a> 检查：agent 跑完后，它把 issues 目录的文件名和 Blocked by 行与夹具的期望清单比对（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-N">ARD-N</a>）。 选脚本不选人工清单：重跑、删表这类检查要反复做，人工逐个比对容易漏。</p>
+<p><a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a>（<a class="id-ref" href="#DSGN-P">DSGN-P</a> 到 <a class="id-ref" href="#DSGN-U">DSGN-U</a>）由三个测试文件查，用假的 <code>gh</code> 和 <code>ww</code>（在 <a href="../../../../../../../tests/test_sdd_tracker_fakes.py"><code>tests/test_sdd_tracker_fakes.py</code></a>），2026-12-28 跑过，92 个都通过。三个文件各查：</p>
+<ul>
+<li><a href="../../../../../../../tests/test_sdd_tracker.py"><code>tests/test_sdd_tracker.py</code></a>：<code>claim</code>、<code>done</code>、<code>add</code>、<code>next</code>，GitHub 和本地两种。</li>
+<li><a href="../../../../../../../tests/test_sdd_tracker_open.py"><code>tests/test_sdd_tracker_open.py</code></a>：<code>open</code>，也用上面那些夹具和它们的期望清单。</li>
+<li><a href="../../../../../../../tests/test_sdd_tracker_handoff.py"><code>tests/test_sdd_tracker_handoff.py</code></a>：<code>handoff</code> 和 <code>resume</code>。</li>
+</ul>
+<p>2026-12-28 又在真的 GitHub 和真的 <code>ww</code> 上把七个命令各跑了一遍，都通过；做法见 SDD 的 <a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#impl-bt--在真的-github-上跑一遍">IMPL-BT</a>。 审查时故意把脚本改坏 26 处，有两处没有测试发现：等 5 秒再查一次（GitHub 的查询会慢几秒），和两个会话同时新建同一个本地文件。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>双向同步、把工单状态写回 spec（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 重新切分工作（纵向切片）；写 spec 文档（spec-ingest、spec-write）；写代码（implement）。 <code>docs/features/downstream-delivery/</code> 已原地改写为新 skill（spec-ingest 的 <a class="id-ref" href="../../spec-ingest/decision-history/spec-ingest-decision-history.html#ARD-N">ARD-N</a>）；2026-12-25 用户又决定删除，见 skill-factory 的 <a href="../../../decision-history/skill-factory-decision-history.html#ard-m">ARD-M</a>。</p>
 <h3 id="further-notes">Further Notes</h3>
 <p>用户对本 skill 的定位是演示和跟踪，还没发现效率或准确度上的实际收益（PRD 的 Goals 一节）。 上游 skill 的需求见 <a href="../../spec-ingest/prd/spec-ingest-prd.html"><code>docs/features/skill-factory/features/spec-ingest/prd/spec-ingest-prd.md</code></a>。 被取代的旧 skill 的现状见 <a href="../../to-tickets/design/to-tickets-design.html">to-tickets design</a>。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
-<p>沿用 to-tickets 的纵向切片加用户审拆法：被否决，impl-plan 已切好（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-B">ARD-B</a>）。 把工单号写回 impl-plan，或同步工单状态：被否决，用途只是演示，同步代价大（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-D">ARD-D</a>）。 Jira 只留接口（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-F">ARD-F</a>）：被取代，用户要保留给其他人用，改为真实适配器（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。 Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API 只要 curl（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。 没配置 tracker 时报错停下：被否决，改为缺省写本地（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-C">ARD-C</a>）。</p>
+<p>沿用 to-tickets 的纵向切片加用户审拆法：被否决，impl-plan 已切好（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-B">ARD-B</a>）。 把工单号写回 impl-plan，或同步工单状态：被否决，用途只是演示，同步代价大（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-D">ARD-D</a>）。 Jira 只留接口（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-F">ARD-F</a>）：被取代，用户要保留给其他人用，改为真实适配器（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。 Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API 只要 curl（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）。 没配置 tracker 时报错停下：被否决，改为缺省写本地（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-C">ARD-C</a>）。 固定的步骤继续写成说明、由模型照做：被否决，改用一个命令（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>）。</p>
 <h3 id="drawbacks">Drawbacks</h3>
 <p>依赖是从中文或英文的散文行里读出来的，写法稍有变化就可能漏读（<a class="id-ref" href="#DSGN-D">DSGN-D</a>）。 对应表不进 git，多台机器各有一份；只能靠按标题查找来避免重复（<a class="id-ref" href="#DSGN-G">DSGN-G</a>、<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 工单不跟着 impl-plan 更新：IMPL 改了文字，工单上还是旧的（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 用户自己说还没看到实际收益；维护这个 skill 的成本可能高于它的价值。</p>
 <h3 id="risks-and-mitigations">Risks and Mitigations</h3>
@@ -823,6 +949,10 @@ flowchart TD
 <tr>
 <td>Jira 这一路只对照模拟服务器跑过，没有对着真的 Jira 测过（本机没有 Jira），链接方向或字段格式可能不对</td>
 <td>第一次用真实 Jira 时，先在测试项目开两张票核对（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）</td>
+</tr>
+<tr>
+<td><a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 在真的 GitHub 上只跑过一遍，两个会话同时认领、公开的 tracker、把 brief 划出范围都没有试</td>
+<td>这几种情况只有假的 <code>gh</code> 测过（Testing Decisions）</td>
 </tr>
 <tr>
 <td>移除 to-tickets 后有残留引用，形成断链</td>
@@ -1098,6 +1228,11 @@ flowchart TD
 <td>0.5.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#DSGN-P">DSGN-P</a> 到 <a class="id-ref" href="#DSGN-U">DSGN-U</a>：<a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 的命令、标签和评论的写法、退出码、规则和限制（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-S">PRD-S</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Y">ARD-Y</a>）；Implementation Decisions、Testing Decisions、Alternatives Considered、Risks 各补一处。Flow 没有动，等 <code>SKILL.md</code> 改用命令时一起改。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

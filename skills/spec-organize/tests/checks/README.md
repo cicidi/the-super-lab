@@ -6,8 +6,8 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 |---|---|
 | `frontmatter.py` | `frontmatter` |
 | `paths.py` | `paths` |
-| `sections.py` | `sections` |
-| `ids.py` | `ids` |
+| `sections.py` | `sections`, `ownership` |
+| `ids.py` | `ids` (an id defined twice is a finding, one defined nowhere a reminder) |
 | `size.py` | `size` |
 | `change_log.py` | `change_log` |
 | `decision_log.py` | `decision_log` |
@@ -25,9 +25,9 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 | `translation_banner.py` | `translation_banner` |
 | `section_refs.py` | `section_refs` |
 | `counts.py` | `counts` |
-| `resolved_refs.py` | `resolved_refs` |
+| `resolved_refs.py` | `resolved_refs`, `answer_mark` (reminder only) |
 | `diagram_steps.py` | `diagram_steps` |
-| `struck_links.py` | `struck_ard_link` |
+| `struck_links.py` | `struck_ard_link`, `strikethrough` |
 | `wording.py` | `wording` |
 | `decision_deps.py` | `decision_deps` |
 | `refs.py` | `refs` |
@@ -38,7 +38,7 @@ Invoked by `tools/run_spec_checks.py` and pytest `test_checks.py`.
 | `publish_nav.py` | `publish_nav` |
 | `registry_provenance.py` | `registry_provenance` |
 | `research.py` | `research` |
-| `test_trace.py` | `test_trace` |
+| `test_trace.py` | `test_trace` (a requirement in no design is a finding, one in no test-plan a reminder) |
 | `doc_types.py` | none: the document types and id prefixes the others use |
 | `runners.py` | shared per-file list |
 

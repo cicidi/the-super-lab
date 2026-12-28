@@ -44,7 +44,7 @@
 <li>作为维护者，我希望写进哪个文件只由 spec-write 一处决定，规则不分叉。</li>
 </ul>
 <h3 id="implementation-decisions">Implementation Decisions</h3>
-<p>skill 只有一个 SKILL.md，不带脚本。分类、找出处由 agent 按本篇的规则做。 pdf 用 agent 的文件读取工具读，不另装解析库（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-C">PRD-C</a>）。 分拣表存为 <code>docs/features/&lt;f&gt;/raw/state/spec-ingest/&lt;date&gt;-sort.md</code>；写之前先确认 git 会忽略它，不会就加进本机的 <code>info/exclude</code>；加不了也照样写表，并告诉用户 git 还没有忽略它（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）。</p>
+<p>skill 只有一个 SKILL.md，不带脚本。分类、找出处由 agent 按本篇的规则做。 空的分拣表可以由命令 <code>tools/spec.py new &lt;feature&gt; sort-table</code> 建（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>）；到 2026-12-28 本 skill 还没有调用它。 pdf 用 agent 的文件读取工具读，不另装解析库（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-C">PRD-C</a>）。 分拣表存为 <code>docs/features/&lt;f&gt;/raw/state/spec-ingest/&lt;date&gt;-sort.md</code>；写之前先确认 git 会忽略它，不会就加进本机的 <code>info/exclude</code>；加不了也照样写表，并告诉用户 git 还没有忽略它（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-J">ARD-J</a>、<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 输入。</strong> 第一版只接受两种输入（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-C">PRD-C</a>）。 一是当前聊天的上下文：从用户指定的起点到现在的消息；没指定起点就用整段会话。 二是本地文件：扩展名为 <code>.md</code>、<code>.pdf</code>、<code>.txt</code> 的路径，可以一次给多个。 给了网址、音视频、代码目录等其他输入时，spec-ingest 停下，说明第一版不支持，并列出以后的方向。 pdf 没有文字层（例如扫描件）读不出字时，同样停下报告，不猜内容，并建议把每一页存成图片、先用 pic-to-txt 转成文字（<a class="id-ref" href="#QUES-C">QUES-C</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 切条目，带出处。</strong> 每个条目只说一件事。一句话同时含需求和理由时，拆成两条：需求归 PRD，理由作为背后的决定归 decision-history。 出处的写法：聊天消息写&quot;用户 日期（会话 id 前缀）&quot;；文件写行里点名的人或引用，再加路径和行号（pdf 加页码）。 文件里既没点名也没引用的事实，出处写 UNKNOWN 并附位置；待定问题不需要依据，只写位置。 只提到一类来源、读者没法去查的说法（如「按国家标准」「业界都这样」，没有文件名、编号或链接），不算引用，出处照样写 UNKNOWN。 找不到出处的条目，出处写 UNKNOWN，内容照样保留（<a class="id-ref" href="../prd/spec-ingest-prd.html#PRD-G">PRD-G</a>）。 agent 自己推出来、输入里没有明说的内容，不算条目，不进表。 聊天里只有用户说过、或者对着 agent 的某条建议明确同意的，才是条目（<a class="id-ref" href="../decision-history/spec-ingest-decision-history.html#ARD-O">ARD-O</a>）。笼统的一句「好主意」不算同意其中每一条。 没被同意的建议不进表，在表下面用一行列出来，用户想要就自己说。 理由也一样：用户说了它是理由才写；两句话挨在一起不算，写 UNKNOWN。</p>
@@ -457,6 +457,11 @@ flowchart TD
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>分类表和 Flow 的「行为或约定」一行：数据模型、方法名、错误码也归 design（SDD 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-EG">ARD-EG</a>）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-28</td>
+<td>Implementation Decisions：指出建分拣表的命令，skill 下一步改用。按例外做（ARD-ED；这次改动是用户要求的）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -48,6 +48,7 @@ SKILL.md 说 research、matt-code-review 来自 ai-coworker；research 现在就
 **DSGN-C brief。** 每个 brief 是地图的子 issue，正文只有一个 Question，大小按一个 100K token 的会话来定（PRD-B）。
 claim（占用）：开工前先把 brief 指派给自己，指派就是占用，别的会话会跳过它。SDD 里所有会话共用一个账号，改为加标签并写评论，写法见 SDD pipeline design 的 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领)（spec-driven-development 的 ARD-CT）。
 阻塞用 tracker 原生的依赖关系。frontier（前沿）指打开、没被阻塞、也没被占用的 brief。
+SDD 里，建地图和 brief、找前沿、认领、记录答案、划到范围外，都有命令可用：spec-ticket 的 [DSGN-P](../../spec-ticket/design/spec-ticket-design.md)。到 2026-12-28，本 skill 还没有改用它，Flow 里仍是手工步骤。
 工单也挂在地图下（spec-driven-development 的 ARD-DC），所以只有带 `wayfinder:<类型>` 标签的子 issue 才算 brief。
 本地文件里，工单和 brief 也在同一个文件夹，按文件名区分。交接可能比地图先写进 `map.md`，建地图时正文写在交接前面，交接都留着。
 
@@ -977,3 +978,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.5.0 | 2026-12-27 | 图：旧版 `gh` 去掉阻塞关系的办法，别的仓库怎么重建站点；查询 brief 的命令能一页页读完；正文不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
 | 0.6.0 | 2026-12-27 | Flow 五个节点：拆分标准、用 feature create 建目录、改地图正文前先重读、回顾里按阶段表点名下一个 skill、本地 tracker 的 `Tracker:` 一行。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
 | 0.7.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.8.0 | 2026-12-28 | DSGN-C：指出这些操作现在有命令（spec-ticket 的 ARD-Y）。按例外做（ARD-ED；这次改动是用户要求的） |

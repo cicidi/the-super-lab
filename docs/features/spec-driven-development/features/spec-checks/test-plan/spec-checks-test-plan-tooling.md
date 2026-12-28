@@ -10,7 +10,7 @@ last_verified: 2026-12-25
 # Spec Checks — 测试计划分篇：检查、评测和闸门
 
 本篇是[测试计划入口](spec-checks-test-plan.md)的一个分篇。
-入口有 TST-A 到 TST-C 三个用例；本篇的 TST-D 到 TST-AA、TST-AI、TST-AM 和 TST-AN 对应 [PRD 工具分篇](../prd/spec-checks-prd-tooling.md)的 PRD-C 到 PRD-V。
+入口有 TST-A 到 TST-C 三个用例；本篇的用例对应 [PRD 工具分篇](../prd/spec-checks-prd-tooling.md)的 PRD-C 到 PRD-V。
 被测的行为写在 [design](../design/spec-checks-design.md) 的各个分篇里。
 
 这些工具很多是为了跑 spec-driven-development 这个 feature（下面叫 SDD）的用例而做的。
@@ -59,6 +59,10 @@ last_verified: 2026-12-25
 | TST-AN | PRD-J | 可读性运行去掉编号、文件名、引文对不上的词和解释过的词；对照文字里两个没解释的词都留下；发给模型的术语表有内容 | `test_tst_v_readability.py`，用固定的回答，不调用模型 | 通过 2026-12-26 |
 | TST-AS | PRD-J、PRD-P、PRD-U | 没判过的不算通过：一次调用一票，试跑不写结论，别的 feature 不用 SDD 的结论，空目录报错，可读性的回答不全算不通过，删除只由讲它的决定放行 | `tests/test_scoring_tools.py` | 通过 2026-12-27 |
 | TST-AT | PRD-J | 标着 `method: python` 的标注不发给判分模型；INDEX 漏登记时，结论文件写着通过也照样扣分 | `tests/test_scoring_tools.py` | 通过 2026-12-27 |
+| TST-AU | PRD-C、SDD 的 PRD-AJ | `--ready` 点名阻塞的问题、缺的文档和五项里没写的；下级的阻塞问题算，上级和平级的不算；写着 `UNKNOWN` 的只列出来；研究类 feature 看它的三种文档；不是 feature 的目录被拒绝 | `tests/test_run_spec_checks_ready.py` | pass 2026-12-28 |
+| TST-AV | PRD-C、PRD-D、SDD 的 PRD-AJ | 编号重复、需求没进 design、链到失效决定、正文删除线、归属表的值、放错目录都报出来；允许的写法不报；没有测试用例的需求、过期的预测等只提醒；别的仓库里也查每个 feature | `test_feature_checks.py`；`tests/test_run_spec_checks_ready.py` 的 `test_the_requirement_and_link_checks_read_every_feature_of_another_repository`；`tools/run_neg_fixtures.py` | pass 2026-12-28 |
+| TST-AW | PRD-M、SDD 的 PRD-AJ | `build_sdd_site.py --check` 报出过期、缺少和多余的网页，不写文件；文件时间不同、build 号不同都不报 | `tests/test_build_sdd_site_check.py` | pass 2026-12-28 |
+| TST-AX | PRD-B、SDD 的 PRD-AJ | `compare_review_report.py --finish`：正确的报告得到 `Spec-Review:` 一行；漏写和编造的结果、没有依据的行、对不上的个数和结论、说错的「不存在」都被点名；验收报告和 `raw/review/` 以外的文件被拒绝 | `tests/test_compare_review_report.py` | pass 2026-12-28 |
 
 上面引用的未决问题在 [design 的 Open Questions](../design/spec-checks-design.md#open-questions) 里。
 
@@ -66,7 +70,7 @@ last_verified: 2026-12-25
 
 ## Test Execution Order
 
-1. 运行机械闸门 `./tools/run_sdd_mechanical.sh`。它覆盖 TST-E 到 TST-J、TST-L、TST-N、TST-P、TST-S、TST-T，和 TST-W 到 TST-AA、TST-AM、TST-AN。它在第一个失败处停下，所以修掉以后要再跑。
+1. 运行机械闸门 `./tools/run_sdd_mechanical.sh`。它覆盖 TST-E 到 TST-J、TST-L、TST-N、TST-P、TST-S、TST-T，TST-W 到 TST-AA、TST-AM、TST-AN，和 TST-AU 到 TST-AX。它在第一个失败处停下，所以修掉以后要再跑。
 2. 闸门停在前面的命令时，测试还没跑到；可以单独运行 `python3 -m pytest -q skills/spec-organize/tests tests`。
 3. 改了 spec 检查器以后，手工做 TST-D；改了判分、生成或可读性的脚本以后，手工做 TST-Q。
 4. 改了 workflow 或钩子以后，读文件做 TST-K 和 TST-R；改了闸门脚本以后，手工做 TST-V。
@@ -103,3 +107,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.12.0 | 2026-12-27 | 新增 TST-AT：BAD-A 由脚本判（ARD-G） |
 | 0.13.0 | 2026-12-27 | TST-AO、TST-AM：两个执行器默认跑 3 次，怎样算通过由 SDD 的 TST-BP 测（SDD 的 ARD-EJ）；重跑，通过 |
 | 0.13.1 | 2026-12-27 | TST-O 去掉以前几次怎么试的经过；需求和用例的对照表和「覆盖」一栏重复，改成一句话。用例、手工步骤和结果都没有动（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.14.0 | 2026-12-28 | 新增 TST-AU 到 TST-AX：`--ready`、新的检查、`build_sdd_site.py --check` 和 `compare_review_report.py --finish`，都跑过，通过；开头不再列用例的编号（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |

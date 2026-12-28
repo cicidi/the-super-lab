@@ -36,6 +36,7 @@ impl-plan 已经把工作切成一条条 `IMPL-*`，但它们只在 markdown 里
 
 skill 由一份 SKILL.md 加三个 tracker 适配器组成；适配器指把同一套操作翻译成某个 tracker 的具体命令的部分。
 三个适配器提供同一组操作：查找已有工单、创建工单、加阻塞边（DSGN-I、DSGN-J、DSGN-K）。
+GitHub 和本地这两种，步骤固定的部分另有一个命令 `tools/sdd_tracker.py`（DSGN-P）。
 发到 GitHub 或 Jira 之前，先列出将要创建的工单并请用户确认一次；写本地文件不用确认。
 这是本设计自己的选择，不是用户的决定：发到网上的工单删起来麻烦（见 Reversibility），见 QUES-F。
 spec-ingest 的 spec 用 `docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md`；两者不共享代码。
@@ -131,9 +132,87 @@ tracker 是 jira 时五个操作也有写法，没有测过；步骤见 Flow 的
 三种 tracker 都守下面几条：
 
 - 还没有总 issue 时，`handoff` 和 `ticket` 先建母工单，`resume` 什么都不建（PRD-J）。
-- 交接的每一项都写，空的写「无」（PRD-L）；交接列出的每张没做完的工单都放开认领（PRD-P）。
+- 交接的每一项都写，空的写「无」（PRD-L）；交接列出的每张没做完的工单都放开认领（PRD-P）；命令有一个例外，见 DSGN-T。
 - 本地的交接一律写进 `map.md`，总 issue 是 `_feature.md` 时也一样（ARD-X）。
 - 已经关闭或完成的工单不能再认领（PRD-Q）；工作提交以后才能 `done`，并写下提交号（PRD-R）。
+
+**DSGN-P 固定的步骤有一个命令。** `tools/sdd_tracker.py` 做 tracker 上步骤固定的事：认领、完成、建工单、找下一张、按计划开工单、交接、接手（PRD-S、ARD-Y）。照着说明手工做容易漏一步；由命令做，步骤的先后、标签和评论的格式每次都一样。
+总 issue 指 feature 的地图，没有地图时是母工单（PRD-J）；brief 是地图里一个要定的问题，由 wayfinder 开。
+工单的内容、交接写什么、小改动要不要开工单，由模型定；feature 的名字、重新打开一张已关闭的 issue，由用户定。命令缺了这些就停下，不代填。
+到 2026-12-28 为止，`SKILL.md` 还没有调用这个命令，Flow 一节画的也是手工步骤；改用它是 SDD 的 [IMPL-BU](../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.md#impl-bu--skill-改用脚本)：先改图，再改 `SKILL.md`。
+
+在写代码的那个检出里运行 `python3 ${CLAUDE_PLUGIN_ROOT}/tools/sdd_tracker.py <命令>`。它处理当前目录所在的仓库，不是脚本自己所在的仓库。
+
+| 命令 | 做什么 | 什么时候停下，tracker 上什么都不写 |
+|---|---|---|
+| `claim <n>` | 认领一张工单或 brief，然后打印标题、网址、提交说明要用的 `Tracker:` 一行和正文 | 已关闭；还在等别的 issue；别的会话占着；它是总 issue |
+| `done <n>` | 工单：写下提交号，关闭，去掉 `claimed` 标签。默认用最后一个提交，`--commit <sha>` 指定别的；没有提交的工作用 `--no-commit "<做了什么>"`。brief：用 `--answer-file <文件> --gist "<一行>"`，答案写在 brief 上，那一行写进地图。不做了：用 `--out-of-scope "<为什么>"` | 它是总 issue；没有指定提交，而最后一个提交比认领还早；brief 没有给答案；已经以另一种结果关闭（做完了却要标成不做，或者反过来） |
+| `add "<标题>" --type <类型> --body-file <文件>` | 建一张工单（`ticket`）、一张地图（`map`）或一个 brief（`research`、`prototype`、`grilling`、`task`）；`--blocked-by <n>,<n>` 写它要等谁。工单的标题前面自动加上 `[<feature>] ` | 工单没有 `Verify:` 一行（只认这个英文写法）；地图没有 `phase:` 一行，或者已经有地图；要建 brief 却没有地图；有一张同名的还开着；总 issue 已关闭 |
+| `next [<feature> 或 <地图>]` | 给 feature 列工单，给地图列 brief：先列现在能做的，再列其余的在等什么。不写任何东西 | — |
+| `open <feature 或 impl-plan 的路径> [--yes]` | 按 impl-plan 开工单（DSGN-S） | 见 DSGN-S |
+| `handoff --start`、`handoff --file <文件>` | 打印交接表；检查填好的表并发出（DSGN-T） | 见 DSGN-T |
+| `resume [--goal "<目标>"]` | 汇总现状；给了 `--goal` 才登记分支（DSGN-T） | 有两张开着的总 issue（DSGN-U） |
+
+feature 默认是 `CLAUDE.local.md` 里正在做的那个，`--feature <名字>` 换成别的。用哪个 tracker 照 DSGN-C。支持 GitHub 和本地文件，本地的 `<n>` 是文件名，也可以只写开头的编号，例如 `TICKET-01`；Jira 会停下，仍按 `SKILL.md` 的 Jira 一节手工做（ARD-W）。tracker 不是私有仓库时先打印警告。没有机器名时不带 `host:` 标签，开工单时命令会说出来，模型把这一句写进报告（DSGN-I）。
+退出码：0 是做完了，也包括「没有可做的」；1 是拒绝或失败，文字说明原因和怎么修；2 是命令写错了。
+
+**DSGN-Q 标签和评论的写法。** 标签见 SDD 的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签) 和 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领)，另有 DSGN-E 的 `ready-for-agent`。除了 `ready-for-agent`，缺的标签由命令建好。
+每种评论的开头固定，命令靠开头认出它。walter-worker 的 `ww` 也认其中五种：`claimed-by:`、`released:`、`handed-off:`、`done:` 和 `## Handoff`，所以这几种不能改写法。
+
+| 开头 | 谁写，什么意思 | 完整写法 |
+|---|---|---|
+| `claimed-by:` | `claim`：这一张有人在做 | PIPE-H-D |
+| `released:` | `claim`：两个会话同时认领，晚的一方退出 | `released: <分支> @ <工作目录>` |
+| `handed-off:` | `handoff`：认领交出去了 | [PIPE-H-E](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-e--交接清单)；命令用 `see`，后面是总 issue。交接没有写到 tracker 上时，后面是它所在的文件 |
+| `done:` | `done`：做完了 | `done: <代码仓库>@<短提交号>`；没有提交时是 `done: <做了什么>` |
+| `out-of-scope:` | `done`：不做了，按 not planned 关闭 | `out-of-scope: <为什么>` |
+| `branch:` | `resume --goal`：登记分支 | [PIPE-H-F](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-f--新的分支或工作目录接手) |
+| `## Handoff` | `handoff`：交接 | PIPE-H-E |
+
+`<工作目录>` 只写文件夹名，不写完整路径。brief 的答案没有固定开头，本地写在 `## Answer` 标题下面。
+本地文件没有评论，同样的文字写在文件末尾，有两处不同。认领是文件头的 `Claimed-by:` 一行，只留最后写的那一行；写完再读，不是自己的就停下，不写 `released:`。状态是文件头的 `Status:` 一行，取值 `open`、`claimed`、`done`、`resolved`（brief 有了答案）、`out-of-scope`；没有这一行就算 `open`。
+
+**DSGN-R 认领和完成的规则。** 认领什么时候有效、两个会话同时认领谁算数，见 PIPE-H-D。命令另外守下面几条：
+
+- 只看评论，不看标签：标签被人去掉了，有效的认领照样算；后面有 `done:` 的认领不算。
+- GitHub 上按评论自己的时间算，不看文字里写的时间，因为那是写的人填的。本地文件只有文字里的时间，就按它算。
+- 同一个分支和工作目录再认领一次，保留原来的认领。
+- `done` 中途停下，再跑同一条命令就会补完，不会重复写。提交号写错了，用 `done <n> --commit <sha>` 再跑一次，它补上正确的一条。
+- 别的会话占着的工单也能标完成，命令会说出是谁占着。
+- 标成不做的 issue 挡着别的 issue 时，命令列出它们：要改那几张的内容，或者也标成不做。
+
+**DSGN-S 按计划开工单。** `open` 照 DSGN-B、DSGN-D 到 DSGN-I 和 DSGN-N 做。在 GitHub 上，不带 `--yes` 只列出要开的工单，把清单给用户看过、用户同意以后再带 `--yes` 运行；本地直接写文件。
+有阻塞的问题、依赖成环，或者一个 `IMPL-*` 编号出现两次，就停下，说出位置和修法。
+和前面几条有两处不同：
+
+- 按编号 `[<feature>] IMPL-X —` 找旧工单，不比较整个标题，所以改过标题的任务不会再开一张。
+- DSGN-I 给旧的自建 GitHub 留的退路没有做。
+
+两张旧工单之间新出现的依赖，和手工步骤一样不自动加；命令报告它，并写明怎么补。
+
+**DSGN-T 交接和接手。** `handoff --start` 打印 PIPE-H-E 的十二项，并填好查得到的几项：phase、本分支的认领、没提交没推送没合并的改动、阻塞的问题、文件在哪。模型把这张表存成一个文件，填好其余几项，再交给 `handoff --file`。它按这个顺序做：
+
+1. 第一行不是 PIPE-H-E 的写法，缺一项或有一项没填，就拒绝并说出是哪里。
+2. 核对「已认领没做完」里的编号。写错的编号在发出之前就被挡住，改好再跑不会发两次。
+3. 用 `ww handoff write` 发出。失败时停下，文字留在原文件里，并打印重新发送的命令。
+4. 给列出的每张没关的工单写 `handed-off:`（PRD-P）。括号里的备注提到的编号不算；已经被别的会话接手的不动，并说出来。
+5. 总 issue 是地图时，更新它的 `last_action:` 一行：日期，加上「本次做了」的第一条。
+
+没有 `ww` 时，私有的 tracker 直接写评论，否则写进本机的 `map.md`。文字里像密钥的内容，有 `ww` 时由它去掉；没有时，命令看到几种常见的密钥写法就拒绝发送，别的写法它认不出。
+tracker 是公开仓库时，交接的正文不发上去，也不为它建母工单。第 4、5 步照做，但地图的 `last_action:` 只写日期和「handoff kept off this public tracker」，不写「本次做了」的内容。
+`resume` 打印最近的交接、各文档和任务的状态、阻塞的问题、有人认领的工单、可能还在做的其他分支，以及这个阶段接下来用哪个 skill。没有记录时照 DSGN-O，什么都不建。
+
+**DSGN-U 总 issue 和限制。** 在 GitHub 上，命令按这个顺序找总 issue：feature 的记录（正在做的 feature 看 `CLAUDE.local.md` 的 `Tracker issue:` 一行，其他的看 `ww` 自己的记录）；开着的地图；DSGN-N 的母工单。没有记录，又有两张开着的地图，或者没有地图却有两张开着的母工单，就停下，问用户留哪一张。本地只看文件：`map.md` 里有 `phase:` 一行时它就是总 issue，否则是 `_feature.md`。
+在 GitHub 上，`add`、`open --yes` 和 `handoff --file` 找到或新建总 issue 以后，用 `ww` 记进 feature 的记录；feature 不是这个检出里正在做的那个时，不切换过去。
+用 `add --type map` 建地图时已经有母工单，GitHub 上就把那一张变成地图：标题不变，正文换成地图的，原来的链接移到末尾的 `## Documents` 一节。
+总 issue 已关闭时，不在它下面建新的，也不另开一个，因为一个 feature 只有一个总 issue（[PIPE-H-C](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)）；要不要重新打开，问用户。
+
+命令做不到的事：
+
+- `done` 只能证明有提交，不能证明测试通过，也不查还有没有没提交的文件。
+- 连不上 GitHub 时，交接在发送之前就停下，文字只留在原文件里。
+- 每张 issue 只读最后 50 条评论，更早的认领和登记看不到。一张总 issue 下最多 100 个子 issue，这是 [GitHub 的上限](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues)；超过时 GitHub 拒绝，命令打印它的原话。
+- 总 issue 既没有地图标签、标题也不是 `[<f>] feature` 时，`next` 和 `claim` 会把它当成普通工单。
 
 ## Flow
 
@@ -966,6 +1045,15 @@ GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自�
 本地结果由 `tools/check_spec_ticket_fixture.py` 检查：agent 跑完后，它把 issues 目录的文件名和 Blocked by 行与夹具的期望清单比对（ARD-N）。
 选脚本不选人工清单：重跑、删表这类检查要反复做，人工逐个比对容易漏。
 
+`tools/sdd_tracker.py`（DSGN-P 到 DSGN-U）由三个测试文件查，用假的 `gh` 和 `ww`（在 `tests/test_sdd_tracker_fakes.py`），2026-12-28 跑过，92 个都通过。三个文件各查：
+
+- `tests/test_sdd_tracker.py`：`claim`、`done`、`add`、`next`，GitHub 和本地两种。
+- `tests/test_sdd_tracker_open.py`：`open`，也用上面那些夹具和它们的期望清单。
+- `tests/test_sdd_tracker_handoff.py`：`handoff` 和 `resume`。
+
+2026-12-28 又在真的 GitHub 和真的 `ww` 上把七个命令各跑了一遍，都通过；做法见 SDD 的 [IMPL-BT](../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.md#impl-bt--在真的-github-上跑一遍)。
+审查时故意把脚本改坏 26 处，有两处没有测试发现：等 5 秒再查一次（GitHub 的查询会慢几秒），和两个会话同时新建同一个本地文件。
+
 ## Out of Scope
 
 双向同步、把工单状态写回 spec（PRD-F）。
@@ -985,6 +1073,7 @@ GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自�
 Jira 只留接口（ARD-F）：被取代，用户要保留给其他人用，改为真实适配器（ARD-I）。
 Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API 只要 curl（ARD-I）。
 没配置 tracker 时报错停下：被否决，改为缺省写本地（ARD-C）。
+固定的步骤继续写成说明、由模型照做：被否决，改用一个命令（ARD-Y）。
 
 ## Drawbacks
 
@@ -1002,6 +1091,7 @@ Jira 改用 ankitpokhrel/jira-cli：没采用，要多装一个工具；REST API
 | 误把工单发到公开仓库 | 缺省写本地（DSGN-C）；发到网上前请用户确认一次（QUES-F） |
 | `docs/features/downstream-delivery/` 还描述 to-spec 和 to-tickets，新 skill 上线后成为过时的重复文档 | 已原地改写（spec-ingest 的 ARD-N）；2026-12-25 用户又决定删除，见 skill-factory 的 ARD-M |
 | Jira 这一路只对照模拟服务器跑过，没有对着真的 Jira 测过（本机没有 Jira），链接方向或字段格式可能不对 | 第一次用真实 Jira 时，先在测试项目开两张票核对（DSGN-K） |
+| `tools/sdd_tracker.py` 在真的 GitHub 上只跑过一遍，两个会话同时认领、公开的 tracker、把 brief 划出范围都没有试 | 这几种情况只有假的 `gh` 测过（Testing Decisions） |
 | 移除 to-tickets 后有残留引用，形成断链 | 改前改后各全仓搜索一次（DSGN-M） |
 
 ## Open Questions
@@ -1066,3 +1156,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.3.0 | 2026-12-27 | SKILL.md 不再写死 tracker 仓库（skill-factory 的 DSGN-B） |
 | 0.4.0 | 2026-12-27 | Flow 两个节点：改 `last_action:` 一行前先重读正文，正文和评论不一致时以评论为准；recap 里写哪四项。这些规则原来只在 SDD 的 pipeline design 里，现在 skill 里也写（skill-factory 的 ARD-S） |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.6.0 | 2026-12-28 | 新增 DSGN-P 到 DSGN-U：`tools/sdd_tracker.py` 的命令、标签和评论的写法、退出码、规则和限制（PRD-S、ARD-Y）；Implementation Decisions、Testing Decisions、Alternatives Considered、Risks 各补一处。Flow 没有动，等 `SKILL.md` 改用命令时一起改。按例外做（ARD-ED；这次改动是用户要求的） |

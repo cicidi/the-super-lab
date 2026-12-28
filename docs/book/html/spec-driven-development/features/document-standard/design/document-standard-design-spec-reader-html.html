@@ -194,7 +194,7 @@
 <ul>
 <li>parent 或任何 sub-feature 的已提交文档有实质修改（尤其是 L1、L2）之后，commit 前必须重新生成（<span class="lvl lvl--must">MUST</span>，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CF">ARD-CF</a>；网页过期由 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 检查）。</li>
 <li>用户明确要求时，例如「生成 reader」「生成网页」「reader 太简略了，补全」。</li>
-<li>只改错别字的提交也一样：改了 markdown 就重新生成，<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 要求网页和重新生成的一致。</li>
+<li>只改错别字的提交也一样：改了 markdown 就重新生成，<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a> 要求网页和重新生成的一致。哪些网页过期了，由 <code>build_sdd_site.py --check</code> 列出（spec-checks 的 <a href="../../spec-checks/design/spec-checks-design-rules.html#dsgn-z--网页是不是最新">DSGN-Z</a>）。</li>
 <li>每次生成网站或 reader，本仓库的 build 号加 1，只印在首页上（<span class="lvl lvl--must">MUST</span>，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CN">ARD-CN</a>、<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CX">ARD-CX</a>）。build 号和 skill 的版本号分开；只做比对的检查和 CI 里的重建不加号。</li>
 <li>没有建站脚本的项目，在那个项目里运行随 plugin 安装的 <a href="../../../../../../../tools/build_sdd_site.py"><code>tools/build_sdd_site.py</code></a>（parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-DU">ARD-DU</a>），或者用 <code>--root &lt;项目目录&gt;</code> 指定项目；网站默认写到那个项目的 <code>docs/book/html/</code>；加 <code>--out &lt;目录&gt;</code> 就写到别处，不往项目里写文件。写到项目外面时，页面里提到的项目文件只显示文字，不做成链接；build 号记在输出目录里。只有放着 SDD spec 的项目才生成汇编页。</li>
 <li>spec-to-demo 生成的页面和用 Artifact 工具发布的页面，每次生成或重新发布时，页面上的版本号也加 1（<span class="lvl lvl--must">MUST</span>，parent <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-CN">ARD-CN</a>）。</li>
@@ -467,6 +467,11 @@
 <td>0.1.3</td>
 <td>2026-12-27</td>
 <td>Testing Decisions 里抄的用例内容去掉，改成引用 parent test-plan 的 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-R">TST-R</a>、<a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-U">TST-U</a>，并补上 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-W">TST-W</a>；spec-review 抽查编号的一条留着（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>）。按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-N-F">DSGN-N-F</a>：哪些网页过期了，由 <code>build_sdd_site.py --check</code> 列出（SDD 的 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EM">ARD-EM</a>）</td>
 </tr>
 </tbody></table></div>
       </div>

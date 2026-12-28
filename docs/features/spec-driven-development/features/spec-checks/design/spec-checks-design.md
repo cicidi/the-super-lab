@@ -30,7 +30,7 @@ The decisions are DSGN-A and DSGN-B under Design. 后来的决定和理由见[�
 
 细节在四个分篇里：
 
-- [spec 检查和 MUST 清单](spec-checks-design-rules.md)，DSGN-C 到 DSGN-I
+- [spec 检查和 MUST 清单](spec-checks-design-rules.md)，DSGN-C 到 DSGN-I、DSGN-Z
 - [评测](spec-checks-design-evaluation.md)，DSGN-J 到 DSGN-Q、DSGN-Y
 - [闸门和 CI](spec-checks-design-gates.md)，DSGN-R 到 DSGN-W
 - [范围、共同做法和风险](spec-checks-design-scope-and-risks.md)，DSGN-X
@@ -111,3 +111,4 @@ Full mkdocs build in check runner
 | 0.7.2 | 2026-12-26 | QUES-I：四种有坑的输入现在有工具（评测分篇的 DSGN-Y，agent 定）；目录加上 DSGN-Y |
 | 0.8.0 | 2026-12-26 | QUES-L 已定：`master` 加分支保护（ARD-F） |
 | 0.8.1 | 2026-12-27 | 未决问题的回答去掉当天运行的记录，「别再问我了」改为在表下面说一次，15 行和标记都在；DSGN-B 改为引用 PRD-B 和 DSGN-S（SDD 的 ARD-EK）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.8.2 | 2026-12-28 | 目录加上 DSGN-Z（spec 检查分篇） |

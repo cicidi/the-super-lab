@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 
 from checks.doc_types import ALL_TYPES
@@ -68,6 +69,9 @@ def check_frontmatter(path: Path, text: str | None = None) -> list[Finding]:
         findings.append(
             Finding("frontmatter", rel, "audience must be internal or external")
         )
+    seen = fm.get("last_verified", "")
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", seen) and seen < str(date.today() - timedelta(days=90)):
+        findings.append(Finding("frontmatter", rel, f"last_verified is {seen}, more than 90 days ago; compare the document with the code, then set the new date", "nice"))
     return findings
 
 
