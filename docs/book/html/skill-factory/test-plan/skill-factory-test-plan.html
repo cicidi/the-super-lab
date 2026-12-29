@@ -153,14 +153,14 @@
 <td>离线开关：<a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节</td>
 <td><code>python3 -m pytest -q tests/test_offline_setting.py</code></td>
 <td>全部通过</td>
-<td>通过 2026-12-27</td>
+<td>pass 2026-12-28</td>
 </tr>
 <tr>
 <td id="TST-AI"><a id="tst-ai"></a><a class="id-ref" href="#TST-AI">TST-AI</a></td>
 <td>新旧文件名：只有新的、只有旧的、两个都有、都没有时，工具找到的 feature、tracker 和离线设置都对；规则只在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a></td>
 <td><code>python3 -m pytest -q tests/test_project_files.py</code></td>
 <td>全部通过</td>
-<td>not run</td>
+<td>pass 2026-12-28</td>
 </tr>
 </tbody></table></div>
 <p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-28 第一次不通过：多了一个不带前缀的 <code>import-media</code>，来自 plugin 以外的一份。用户同意去掉以后重跑，包的名单都对，没有不带前缀的重复。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
