@@ -87,7 +87,7 @@ work-review 后来并进 doc-review（commit `6086424`），doc-review 又在 20
 **DSGN-W 通用的检查脚本是 `tools/check_skills.py`。**
 它取代了过时的 `tests/test_skills.sh`（[skill-builder 的 ARD-K](../features/skill-builder/decision-history/skill-builder-decision-history.md#ard-k)，2026-11-24），查这些：
 
-- 元数据能解析，`name` 等于文件夹名，`description` 不为空；
+- 元数据能解析，`name` 等于文件夹名，`description` 不为空，以 "Use when" 开头（只供查阅的两个 skill 除外，见 [DSGN-I](skill-factory-design-why-and-anatomy.md)）；
 - 反引号里的 `/名字` 都指向存在的 skill，包括从 git 历史里找出已经移除的旧名字；
 - 相对链接指向存在的文件；
 - 反引号里的仓库路径存在；
@@ -222,3 +222,4 @@ plugin 的内容默认取自 GitHub 上本仓库的 master，不看本机的工�
 | 0.5.0 | 2026-12-28 | DSGN-W：也查从 `skills/` 指进别的包的路径 |
 | 0.6.0 | 2026-12-28 | DSGN-W：导入的 skill 要有 When to Use 和 When NOT to Use 两节（skill-builder 的 ARD-P） |
 | 0.6.1 | 2026-12-28 | 有命令测试的 skill 加 github-issue-reporter |
+| 0.6.2 | 2026-12-28 | DSGN-W：也查 `description` 的开头（issue #145） |
