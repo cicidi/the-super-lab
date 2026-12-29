@@ -58,6 +58,13 @@ def test_a_new_file_does_not_hide_the_local_tracker_of_the_old_one(project, worl
     assert spec_cleanup_scan.tracker_name(root) is None
 
 
+def test_an_empty_line_does_not_take_its_value_from_the_next_one(project):
+    root = project({NEW: "tracker:\noffline: true\n\n## Active Feature: demo\n\nTracker issue:\n\n> text\n", OLD: THIS})
+    assert spec_cleanup_scan.tracker_name(root) == "me/tracker"
+    assert sdd_tracker_store._from_line(root)["repo"] == "me/tracker"
+    assert sdd_tracker_issues.active_feature(root) == ("demo", "me/tracker#1")
+
+
 @pytest.mark.parametrize("old, issue", [("demo", "me/tracker#1"), ("other", "")])
 def test_the_main_issue_comes_from_the_old_file_only_for_the_same_feature(project, old, issue):
     root = project({NEW: "## Active Feature: demo\n", OLD: f"## Active Feature: {old}\n\nTracker issue: me/tracker#1\n"})
@@ -127,6 +134,19 @@ def test_the_offline_check_names_every_file_that_can_hold_the_line(skill):
     text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
     (check,) = [p for p in paragraphs(text) if "a line `offline:`" in p]
     assert NEW in check and OLD in check and "~/.claude/CLAUDE.md" in check
+
+
+@pytest.mark.parametrize("rule", [
+    "from the new file, and from the old one when the new one does not say it",
+    "nothing that the old one says may be lost",
+    "**Write private context** into the file that exists; into the new one when both or neither do",
+    "read both files when both are there",
+    "Never move or remove what stands in either",
+    "tell the user that Claude Code by default does not load the new text",
+])
+def test_the_rule_says(rule):
+    text = (ROOT / "CONVENTIONS.md").read_text(encoding="utf-8")
+    assert rule in " ".join(text.split("\n## Project Files\n")[1].split("\n## ")[0].split())
 
 
 @pytest.mark.parametrize("file", ["README.md", "CONVENTIONS.md"])

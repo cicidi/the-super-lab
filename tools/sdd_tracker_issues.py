@@ -72,7 +72,7 @@ def active_feature(root: Path) -> tuple[str, str]:
         if not block or feature not in ("", block[1]):
             continue
         feature = block[1]
-        if line := re.search(r"(?m)^Tracker issue:\s*(\S+)", block[2]):
+        if line := re.search(r"(?m)^Tracker issue:[ \t]*(\S+)", block[2]):
             return feature, line[1]
     return feature, ""
 

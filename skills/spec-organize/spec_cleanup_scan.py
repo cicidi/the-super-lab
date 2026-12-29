@@ -195,7 +195,7 @@ class Checkout:
 def tracker_name(repo: Path) -> str | None:
     """The repo of the `tracker:` line of the project, else of the global one (DSGN-D); `github` alone is this repo."""
     for path in (repo / "AGENTS.local.md", repo / "CLAUDE.local.md", Path.home() / ".claude/CLAUDE.md"):
-        match = re.search(r"(?m)^tracker:\s*(\S+)", read_text(path) or "")
+        match = re.search(r"(?m)^tracker:[ \t]*(\S+)", read_text(path) or "")
         if match:
             if match[1] == "github":
                 url = subprocess.run(["git", "-C", str(repo), "remote", "get-url", "origin"], capture_output=True, text=True).stdout

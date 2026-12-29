@@ -106,11 +106,19 @@ When the user wants to generate prevention rules from accumulated traces:
 1. Read all `traces/*.yaml` files, group by category, count frequency
 2. Find patterns: same correction occurring 2+ times
 3. Generate a markdown block with the rules
-4. Inject into the project's shared rules, `AGENTS.md` or `CLAUDE.md`. Which of the two, and what to tell
-   the user when Claude Code does not load it: `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files.
-   Replace the SELF-ANALYZE block in that file or append one. Keep one block only: when the other file
-   has one too, take over the rules that the new block lacks and remove it there
-5. Report: traces analyzed, patterns found, rules injected, into which file, and whether Claude Code loads it
+4. Choose one file of the project's shared rules, `AGENTS.md` or `CLAUDE.md`. Which of the two, and what
+   to tell the user when Claude Code does not load it: `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files
+5. When that file has a SELF-ANALYZE block, compare its rules with the new ones. Keep an old rule that has
+   no trace on this machine, unless the user says otherwise: somebody else may have added it
+6. Show the user the file, whether git shares it, the new block, and each old rule of that block that would
+   be dropped. Write only after a yes: replace the block in that file, or append one. Without a yes write nothing
+   ```bash
+   if [ -z "$(git ls-files -- '<file>')" ] && git check-ignore -q '<file>'; then echo private; else echo shared; fi
+   ```
+7. Never move or remove a block in another file. When there is one, leave it alone and tell the user in one
+   sentence that it exists and where. A link to the chosen file, or a file that has the block only through
+   an import of it, is the same file, not a second one
+8. Report: traces analyzed, patterns found, rules injected, into which file, and whether Claude Code loads it
 
 A single correction does NOT trigger a rule — only repeated patterns (2+ occurrences).
 

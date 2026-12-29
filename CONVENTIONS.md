@@ -205,7 +205,8 @@ A skill names both files and cites this section for the rules:
   create an old one.
 - An old file that holds only the line `@AGENTS.local.md` or `@AGENTS.md` points to the new one
   and does not count.
-- **Shared rules:** read both files when both are there. Write into the project's `CLAUDE.md` or
+- **Shared rules:** read both files when both are there. Never move or remove what stands in either to
+  bring them together: one may be private, and other tools read only `AGENTS.md`. Write into the project's `CLAUDE.md` or
   `.claude/CLAUDE.md` when it has text of its own and does not import `AGENTS.md` (the line
   `@AGENTS.md`, or a link to it); else into `AGENTS.md`. The reason: Claude Code by default loads no
   `AGENTS.md` when a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in the project's folder

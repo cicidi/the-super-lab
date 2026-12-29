@@ -101,7 +101,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill-builder` 现在没有这一步，预计不通过，见 IMPL-F |
 | TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；存到 `import-skills/<原名>/`，带原作者的 `LICENSE`；指出缺的依赖；原仓库没有许可证就停下，什么都不存 |
 | TST-M | 移除一个 skill：删源文件夹，改引用，更新安装 | 检查报 0 处问题；更新以后三个工具里的副本都没了（DSGN-AB）；它的 spec 还在并标明已废弃 |
-| TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 `AGENTS.md` 或 `CLAUDE.md` 的规则给用户看，Claude Code 读不到时说明原因和办法；只检查 hook 并告诉用户，不替用户注册 |
+| TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 写之前给用户看文件、git 会不会分享它、新规则和会去掉的旧规则，同意才写；没有 trace 的旧规则保留；另一个文件里的块不动，只告诉用户；Claude Code 读不到时说明原因和办法；只检查 hook 并告诉用户，不替用户注册 |
 | TST-O | 让 auto-tdd 给一个小功能写测试和代码 | 先有失败的测试，再有代码，最后全部通过 |
 | TST-P | 合并一个 pull request | 合并前检查是绿的，用户明确同意过 |
 | TST-Q | 看 walter-worker 和本仓库的 skill 名单 | 没有重名；和 walter-worker 运行有关的都在它那边 |
@@ -238,3 +238,4 @@ TST-AG 的记录：2026-12-27 用 `claude-sonnet-5-5` 跑，spec-write 和 wayfi
 | 0.11.1 | 2026-12-28 | TST-S 去掉重复的一份以后重跑，通过 |
 | 0.12.0 | 2026-12-28 | 加 TST-AI：新旧文件名；TST-N 改用新名字（issue #138） |
 | 0.13.0 | 2026-12-28 | TST-AI、TST-N 跟上 DSGN-BV（issue #138） |
+| 0.14.0 | 2026-12-28 | TST-N 跟上 bug 的 DSGN-H（issue #138） |
