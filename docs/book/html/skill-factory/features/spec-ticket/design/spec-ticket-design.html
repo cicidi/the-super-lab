@@ -540,7 +540,7 @@ flowchart TD
 flowchart TD
   start([&quot;开始：ww 不在 PATH 上、没有 tracker 命令、&lt;br/&gt;退出码不是 0，或者没有打印出一个 JSON 对象；&lt;br/&gt;脚本会说明这一点&quot;])
   fb[&quot;找写着 tracker: VALUE 的一行；&lt;br/&gt;先找到的那一行算数&quot;]
-  inProj{&quot;这一行在项目的 AGENTS.local.md 里吗？&lt;br/&gt;（没有这个文件时看 CLAUDE.local.md）&quot;}
+  inProj{&quot;这一行在项目的 AGENTS.local.md 里吗？&lt;br/&gt;（它没写时看 CLAUDE.local.md）&quot;}
   inUser{&quot;这一行在 ~/.claude/CLAUDE.md 里吗？&quot;}
   fall[&quot;用 local，本地 tracker 在&lt;br/&gt;~/.ww/tracker 下&quot;]
   val{&quot;值是哪一个？&quot;}
@@ -1408,6 +1408,11 @@ flowchart TD
 <td>0.9.0</td>
 <td>2026-12-28</td>
 <td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-28</td>
+<td>旧文件名什么时候算数，跟上 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

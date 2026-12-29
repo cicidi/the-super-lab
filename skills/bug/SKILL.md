@@ -106,10 +106,11 @@ When the user wants to generate prevention rules from accumulated traces:
 1. Read all `traces/*.yaml` files, group by category, count frequency
 2. Find patterns: same correction occurring 2+ times
 3. Generate a markdown block with the rules
-4. Inject into the project's shared rules, `AGENTS.md` or its old name: replace the SELF-ANALYZE block
-   in the file that has one, else append to the file that `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`,
-   Project Files, names
-5. Report: traces analyzed, patterns found, rules injected
+4. Inject into the project's shared rules, `AGENTS.md` or `CLAUDE.md`. Which of the two, and what to tell
+   the user when Claude Code does not load it: `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files.
+   Replace the SELF-ANALYZE block in that file or append one. Keep one block only: when the other file
+   has one too, take over the rules that the new block lacks and remove it there
+5. Report: traces analyzed, patterns found, rules injected, into which file, and whether Claude Code loads it
 
 A single correction does NOT trigger a rule — only repeated patterns (2+ occurrences).
 

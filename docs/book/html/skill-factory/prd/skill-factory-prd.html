@@ -142,7 +142,7 @@
 <p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 装成插件后仍找得到文件。</strong> 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。 skill 引用自己文件夹以外的文件时，从插件的根目录写起（<code>${CLAUDE_PLUGIN_ROOT}/…</code>），不用 <code>../</code> 这样的相对路径。 写 skill 的规矩 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署，在 <code>the-super-lab</code> 包的根目录。所有 skill 共用的规则只写在它里面，skill 引用它（<a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>）。 skill 不靠 spec 也完整：模型照着它做事要用的规则、取值和格式，都写在 skill 自己的文件里（<a href="../decision-history/skill-factory-decision-history.html#ard-s">ARD-S</a>）。</p>
 <p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 每个分支都写明怎么走。</strong> skill 里每个判断的每个分支，都要写明接下来做什么。 画流程图时如果发现有分支没写明，先在图里标「没有写」，不猜；等规则补进 skill 以后，图里就不再留这个标记（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-K">QUES-K</a>）。</p>
 <p><strong id="PRD-Y"><a id="prd-y"></a><a class="id-ref" href="#PRD-Y">PRD-Y</a> 离线开关。</strong> 有的机器上，数据不许往外发。用户写一行设置以后，skill 不上网搜，也不往外部服务发内容；本机能做的部分照做，并说明跳过了哪几步（<a href="../decision-history/skill-factory-decision-history.html#ard-t">ARD-T</a>）。</p>
-<p><strong id="PRD-Z"><a id="prd-z"></a><a class="id-ref" href="#PRD-Z">PRD-Z</a> 新旧两种文件名都认得。</strong> walter-worker 把项目的私有内容和共用规则搬到 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>。skill 和工具在搬过的项目里找得到它们，在没有搬的项目里照旧找到 <code>CLAUDE.local.md</code> 和 <code>CLAUDE.md</code>。</p>
+<p><strong id="PRD-Z"><a id="prd-z"></a><a class="id-ref" href="#PRD-Z">PRD-Z</a> 新旧两种文件名都认得。</strong> walter-worker 把项目的私有内容和共用规则搬到 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>。skill 和工具在搬过的项目里找得到它们，在没有搬的项目里照旧找到 <code>CLAUDE.local.md</code> 和 <code>CLAUDE.md</code>。两个文件都在时，旧文件里写的不会不声不响地丢掉。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li><strong>规定要有哪些 skill。</strong> 本篇讲平台，不讲某个 skill 的内容。</li>
@@ -337,6 +337,11 @@
 <td>0.9.0</td>
 <td>2026-12-28</td>
 <td>加 <a class="id-ref" href="#PRD-Z">PRD-Z</a>：新旧两种文件名都认得；<a class="id-ref" href="#PRD-I">PRD-I</a> 改用新名字（issue #138）</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#PRD-Z">PRD-Z</a>：两个文件都在时，旧文件里写的不丢（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

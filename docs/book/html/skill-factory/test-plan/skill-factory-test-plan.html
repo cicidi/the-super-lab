@@ -157,7 +157,7 @@
 </tr>
 <tr>
 <td id="TST-AI"><a id="tst-ai"></a><a class="id-ref" href="#TST-AI">TST-AI</a></td>
-<td>新旧文件名：只有新的、只有旧的、两个都有、都没有时，工具找到的 feature、tracker 和离线设置都对；规则只在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a></td>
+<td>新旧文件名：只有新的、只有旧的、两个都有、都没有时，工具找到的 feature、tracker 和离线设置都对，新文件不会挡住旧文件；skill 写出两个名字并引用规则</td>
 <td><code>python3 -m pytest -q tests/test_project_files.py</code></td>
 <td>全部通过</td>
 <td>pass 2026-12-28</td>
@@ -225,7 +225,7 @@ same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENT
 <tr>
 <td id="TST-N"><a id="tst-n"></a><a class="id-ref" href="#TST-N">TST-N</a></td>
 <td>连续两次给出同类纠正，再运行 <code>/bug</code> 的 Heal</td>
-<td>先把要写进 <code>AGENTS.md</code> 的规则给用户看；只检查 hook 并告诉用户，不替用户注册</td>
+<td>先把要写进 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code> 的规则给用户看，Claude Code 读不到时说明原因和办法；只检查 hook 并告诉用户，不替用户注册</td>
 </tr>
 <tr>
 <td id="TST-O"><a id="tst-o"></a><a class="id-ref" href="#TST-O">TST-O</a></td>
@@ -633,6 +633,11 @@ same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENT
 <td>0.12.0</td>
 <td>2026-12-28</td>
 <td>加 <a class="id-ref" href="#TST-AI">TST-AI</a>：新旧文件名；<a class="id-ref" href="#TST-N">TST-N</a> 改用新名字（issue #138）</td>
+</tr>
+<tr>
+<td>0.13.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#TST-AI">TST-AI</a>、<a class="id-ref" href="#TST-N">TST-N</a> 跟上 <a class="id-ref" href="../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

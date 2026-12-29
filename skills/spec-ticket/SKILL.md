@@ -71,7 +71,7 @@ Work with open decisions goes to **wayfinder** first; it also says how to make m
 
 For every command:
 
-- The feature is the active one in `AGENTS.local.md` (or its old name, see `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files); `--feature <name>` takes another.
+- The feature is the active one in `AGENTS.local.md` or `CLAUDE.local.md` (`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files); `--feature <name>` takes another.
 - Tell the user every warning it prints, word for word, for example that the tracker is public or is only on this machine.
 - **When it refuses**, it says why and what to do. Do that. Never go around it with `gh` or by editing the tracker's files.
 - `<n>` is the number of an issue. For local files it is how the file name starts: `TICKET-01`, or `01` for a brief.

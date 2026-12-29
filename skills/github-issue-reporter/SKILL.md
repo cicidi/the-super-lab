@@ -80,8 +80,8 @@ Before the discussion, so that nobody talks through what is already written down
    gh issue list --repo {owner}/{repo} --state all --search "{words}" --json number,state,title
    ```
 3. Do both in the tracker as well when it is another repository on GitHub. It is the one that
-   `ww tracker resolve --project <checkout>` prints, or the `tracker:` line in `AGENTS.local.md`
-   (or its old name, see `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files) or `~/.claude/CLAUDE.md` names.
+   `ww tracker resolve --project <checkout>` prints, or the `tracker:` line in `AGENTS.local.md`,
+   `CLAUDE.local.md` (`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files) or `~/.claude/CLAUDE.md` names.
 4. Open every candidate with its comments (`gh issue view <n> --repo {owner}/{repo} --comments`)
    before you judge it. A title alone decides nothing.
 

@@ -19,12 +19,12 @@ metadata:
     - verify work
     - check work
     - accept work
-  spec_bundle_version: "1.0.99"
+  spec_bundle_version: "1.0.100"
   spec_built_at: "2026-12-28"
-  spec_git_sha: "7e4c0591"
+  spec_git_sha: "9255c0fe"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.99` · built 2026-12-28 · git `7e4c0591`
+> **SDD spec bundle** `1.0.100` · built 2026-12-28 · git `9255c0fe`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-review
@@ -65,7 +65,7 @@ To check finished work, follow [ACCEPTANCE.md](ACCEPTANCE.md). The rest of this 
 
 1. **Start the report.** Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/spec.py" new <feature> review --topic <name>`, where `<name>` says in a word or two what is reviewed. Add `--full` when the user asked for an adversarial review or a sign-off. The script makes the report file, prints its path, and says which mode to use: Quick Scan or Full Adversarial Review. Follow that mode without asking. Never commit the file.
 2. **Run the checks.** Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/run_spec_checks.py" docs/features/<f>/`, also when the repository has no `tools/` of its own; for a sub-feature, take the folder from the path that step 1 printed. What to do with its output: [What the script finds](#what-the-script-finds).
-3. **Check the offline setting** before the first web search: is there a line `offline:` in `AGENTS.local.md` or `~/.claude/CLAUDE.md`? The rule is in `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. Make no web call before you have the answer, not even in the same step. When the setting is on, look for evidence in the repository and its history instead, and say in the Summary that the web was not searched.
+3. **Check the offline setting** before the first web search: is there a line `offline:` in `AGENTS.local.md`, `CLAUDE.local.md` or `~/.claude/CLAUDE.md`? The rule is in `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. Make no web call before you have the answer, not even in the same step. When the setting is on, look for evidence in the repository and its history instead, and say in the Summary that the web was not searched.
 4. **Review** as [Quick Scan](#quick-scan) or [Full Adversarial Review](#full-adversarial-review) says, and fill in the report.
 5. **Finish the report,** also when the document passes. Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/compare_review_report.py" --finish <report>`, repair what it names, and run it again until it prints the `Spec-Review:` line; that line goes into the commit message. Never change a severity to make the counts fit.
 6. When no finding is at level 3 or higher, say that the document passes, and stop. Otherwise go through the findings as [Asking the user](#asking-the-user) says.

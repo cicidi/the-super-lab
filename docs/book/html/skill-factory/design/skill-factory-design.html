@@ -298,7 +298,7 @@
 </tbody></table></div>
 <p>还没做到的，要做什么写在 <a href="../impl-plan/skill-factory-impl-plan.html">impl-plan</a> 里。</p>
 <p><strong><a class="id-ref" href="#DSGN-BC">DSGN-BC</a> 个人信息。</strong> 仓库是公开的，<code>personal-skills/</code> 也在里面，所以任何人都读得到。 个人资料（姓名、联系方式）放在本机的 <code>~/.person_info.md</code>，现在只有 <code>luma-event-scout</code> 会读它。密钥用环境变量。 只在某一台机器上成立的路径也不写进 skill（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-G">PRD-G</a>）。例如 <code>import-media</code> 用到的照片盘位置，就放在环境变量或 <code>~/.config/import-media/env</code> 里。 现在没有脚本检查 skill 里有没有混进个人信息。</p>
-<p><strong><a class="id-ref" href="#DSGN-BU">DSGN-BU</a> 离线开关（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a>、<a href="../decision-history/skill-factory-decision-history.html#ard-t">ARD-T</a>）。</strong> 开关是一行 <code>offline: true</code>，写在项目的 <code>AGENTS.local.md</code>，或者全局的 <code>~/.claude/CLAUDE.md</code>；两处都有时项目的算。除了 <code>false</code>，写什么值都算打开，写错字也不会悄悄上网。 规则和查开关的命令只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：<code>research</code>、<code>devil-advocate</code>、<code>spec-review</code>、<code>skill-builder</code> 不上网搜，<code>github-issue-reporter</code> 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。 在 Claude Code 里，插件的 hook <a href="../../../../../hooks/offline.sh"><code>hooks/offline.sh</code></a> 会在整个会话里拒绝 <code>WebSearch</code> 和 <code>WebFetch</code>。别的命令（<code>gh</code>、<code>curl</code>、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，<code>tracker: local</code> 才让它留在本机。</p>
+<p><strong><a class="id-ref" href="#DSGN-BU">DSGN-BU</a> 离线开关（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a>、<a href="../decision-history/skill-factory-decision-history.html#ard-t">ARD-T</a>）。</strong> 开关是一行 <code>offline: true</code>，写在项目的私有文件（<a class="id-ref" href="#DSGN-BV">DSGN-BV</a>），或者全局的 <code>~/.claude/CLAUDE.md</code>；两处都有时项目的算。除了 <code>false</code>，写什么值都算打开，写错字也不会悄悄上网。 规则和查开关的命令只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：<code>research</code>、<code>devil-advocate</code>、<code>spec-review</code>、<code>skill-builder</code> 不上网搜，<code>github-issue-reporter</code> 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。 在 Claude Code 里，插件的 hook <a href="../../../../../hooks/offline.sh"><code>hooks/offline.sh</code></a> 会在整个会话里拒绝 <code>WebSearch</code> 和 <code>WebFetch</code>。别的命令（<code>gh</code>、<code>curl</code>、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，<code>tracker: local</code> 才让它留在本机。</p>
 <p><strong><a class="id-ref" href="#DSGN-BV">DSGN-BV</a> 项目的两个文件（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Z">PRD-Z</a>）。</strong> 每个项目有两个给 agent 读的文件。私有的一个不进 git，写着正在做的 feature、总 issue、<code>tracker:</code> 和 <code>offline:</code>；共用的一个写项目的规则，进 git。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>内容</th>
@@ -316,7 +316,7 @@
 <td><code>CLAUDE.md</code></td>
 </tr>
 </tbody></table></div>
-<p>读的时候先看新文件，没有才看旧的。写进已经有的那一个；两个都有或者都没有，就写新的，不新建旧文件。旧文件只有一行 <code>@AGENTS.local.md</code> 或 <code>@AGENTS.md</code> 时，它只是指向新文件，不算有。 共用的规则有一处例外：很多项目两个文件各写各的，而 Claude Code 见到 <code>CLAUDE.md</code>，默认就不读 <code>AGENTS.md</code>（<a href="https://github.com/cicidi/walter-worker/issues/286">walter-worker #286</a> 查过它的文档）。 所以这时两个都读，说法不同时以 <code>AGENTS.md</code> 为准；新规则写进 <code>CLAUDE.md</code>，除非它用 <code>@AGENTS.md</code> 引入了新文件。 <code>offline:</code> 一行在两个私有文件里都找，先看新的。留下来的旧文件里写着离线，就不能悄悄上网。 规则只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Project Files 一节，<code>skills/</code> 下的 skill 引用它。<code>implement</code> 在另一个包里，引用不到，所以自己写出两个名字。 用户给所有项目写的 <code>~/.claude/CLAUDE.md</code> 不改名。本仓库的文档只写新名字，在还没有迁移的项目里指的是旧文件；决策记录和旧的变更记录保持原样。</p>
+<p>读的时候一项一项找：正在做的 feature、<code>tracker:</code>、<code>offline:</code>，每一项先看新文件，新文件没写才看旧的。新文件可能只为一行而建，旧文件里写的不能就这样不算数。总 issue 跟着它的 feature：只有旧文件写的是同一个 feature，才用旧文件里的。私有的内容写进已经有的那一个；两个都有或者都没有，就写新的，不新建旧文件。旧文件只有一行 <code>@AGENTS.local.md</code> 或 <code>@AGENTS.md</code> 时，它只是指向新文件，不算有。 共用的规则两个文件都读。写的时候有一处例外：项目的文件夹或它上面的文件夹里有 <code>CLAUDE.md</code>、<code>.claude/CLAUDE.md</code> 或 <code>CLAUDE.local.md</code> 时，Claude Code 默认不读 <code>AGENTS.md</code>（<a href="https://code.claude.com/docs/en/memory.md">它的文档</a>）。 所以项目的 <code>CLAUDE.md</code> 有自己的内容、又没有引入 <code>AGENTS.md</code> 时，新规则写进它；别的情况写进 <code>AGENTS.md</code>。 写进 <code>AGENTS.md</code> 而它不会被读到时，告诉用户 Claude Code 默认读不到、是哪个文件挡住的，以及两个办法：旁边放一个只有 <code>@AGENTS.md</code> 的 <code>CLAUDE.md</code>，或者把设置改成 <code>claude-md-and-agents-md</code>。 规则只写在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Project Files 一节，<code>skills/</code> 下的 skill 写出两个名字，再引用它。<code>implement</code> 在另一个包里，引用不到，所以自己写全。 用户给所有项目写的 <code>~/.claude/CLAUDE.md</code> 不改名。本仓库的文档只写新名字，在还没有迁移的项目里指的是旧文件；决策记录和旧的变更记录保持原样。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p>检查分三种：脚本查格式和引用（<a class="id-ref" href="#DSGN-AZ">DSGN-AZ</a>）；SDD 的 skill 有自动测试和模型评测（<a class="id-ref" href="skill-factory-design-verify-upgrade.html#DSGN-Y">DSGN-Y</a>）；其余 skill 靠人在真实任务里用。 用例见 <a href="../test-plan/skill-factory-test-plan.html">test-plan</a>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -729,6 +729,11 @@
 <td>0.9.0</td>
 <td>2026-12-28</td>
 <td>加 <a class="id-ref" href="#DSGN-BV">DSGN-BV</a>：项目的两个文件；<a class="id-ref" href="#DSGN-BU">DSGN-BU</a> 改用新名字（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Z">PRD-Z</a>、issue #138）</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-BV">DSGN-BV</a>：一项一项先新后旧地找，新文件不挡住旧文件；写进 <code>AGENTS.md</code> 而 Claude Code 读不到时告诉用户（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

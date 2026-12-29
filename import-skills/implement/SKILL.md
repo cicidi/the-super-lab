@@ -51,8 +51,8 @@ installed, fall back to the generic /code-review.
 
 Commit your work to the current branch.
 
-**A feature before the first edit.** A hook refuses edits in a checkout whose `AGENTS.local.md`
-(or `CLAUDE.local.md`, its old name, where that is the only one) names no feature, whether or not
+**A feature before the first edit.** A hook refuses edits in a checkout where neither
+`AGENTS.local.md` nor `CLAUDE.local.md`, its old name, names a feature, whether or not
 the work comes from tickets. Follow its message: ask the user what the work is, activate the feature, then go on. Never switch the check off to get past it.
 
 ## Ticket status

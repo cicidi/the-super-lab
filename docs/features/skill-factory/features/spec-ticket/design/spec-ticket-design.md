@@ -620,7 +620,7 @@ flowchart TD
 flowchart TD
   start(["开始：ww 不在 PATH 上、没有 tracker 命令、<br/>退出码不是 0，或者没有打印出一个 JSON 对象；<br/>脚本会说明这一点"])
   fb["找写着 tracker: VALUE 的一行；<br/>先找到的那一行算数"]
-  inProj{"这一行在项目的 AGENTS.local.md 里吗？<br/>（没有这个文件时看 CLAUDE.local.md）"}
+  inProj{"这一行在项目的 AGENTS.local.md 里吗？<br/>（它没写时看 CLAUDE.local.md）"}
   inUser{"这一行在 ~/.claude/CLAUDE.md 里吗？"}
   fall["用 local，本地 tracker 在<br/>~/.ww/tracker 下"]
   val{"值是哪一个？"}
@@ -1338,3 +1338,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.7.0 | 2026-12-28 | `SKILL.md` 改用脚本（ARD-Y，SDD 的 ARD-EM）：DSGN-P 写明 skill 留下什么、脚本不能运行时怎么办；Jira 的步骤搬到 `JIRA.md`；Flow 重画成三组：模型做的、脚本里的、jira 的。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.0 | 2026-12-28 | 试用后修改：公开的 tracker 上 `add` 先问；重跑 `handoff --file` 会再发一次；本地交过班的分支不算在做；打印的 `gh` 写明仓库；jira 加 next。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
+| 0.10.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |

@@ -127,7 +127,7 @@ skill 不靠 spec 也完整：模型照着它做事要用的规则、取值和�
 
 **PRD-Y 离线开关。** 有的机器上，数据不许往外发。用户写一行设置以后，skill 不上网搜，也不往外部服务发内容；本机能做的部分照做，并说明跳过了哪几步（[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。
 
-**PRD-Z 新旧两种文件名都认得。** walter-worker 把项目的私有内容和共用规则搬到 `AGENTS.local.md` 和 `AGENTS.md`。skill 和工具在搬过的项目里找得到它们，在没有搬的项目里照旧找到 `CLAUDE.local.md` 和 `CLAUDE.md`。
+**PRD-Z 新旧两种文件名都认得。** walter-worker 把项目的私有内容和共用规则搬到 `AGENTS.local.md` 和 `AGENTS.md`。skill 和工具在搬过的项目里找得到它们，在没有搬的项目里照旧找到 `CLAUDE.local.md` 和 `CLAUDE.md`。两个文件都在时，旧文件里写的不会不声不响地丢掉。
 
 ## Out of Scope
 
@@ -193,3 +193,4 @@ PRD-Z 来自 [issue #138](https://github.com/cicidi/the-super-lab/issues/138)，
 | 0.7.0 | 2026-12-27 | PRD-W 加一句：skill 不靠 spec 也完整，要用的规则写在 skill 自己的文件里（ARD-S） |
 | 0.8.0 | 2026-12-27 | 加 PRD-Y：离线开关（ARD-T） |
 | 0.9.0 | 2026-12-28 | 加 PRD-Z：新旧两种文件名都认得；PRD-I 改用新名字（issue #138） |
+| 0.10.0 | 2026-12-28 | PRD-Z：两个文件都在时，旧文件里写的不丢（issue #138） |

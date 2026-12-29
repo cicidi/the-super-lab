@@ -36,7 +36,7 @@ last_verified: 2026-12-26
 | TST-AE | `CONVENTIONS.md` 会随 `the-super-lab` 包部署：它在 git 里、没有被忽略、有 Citing 一节；`skills/` 下的 skill 写的路径找得到它，个人包写了会被查出来 | `python3 -m pytest -q tests/test_check_skills.py -k conventions` | 全部通过 | 通过 2026-12-27，3 个 |
 | TST-AF | skill 不靠 spec 也完整：skill 的文件里，本仓库 spec 文档或 spec 文件夹的路径只出现在给改 skill 的人看的那一行，和等用户定的五句里；清查找到的缺口都已写进 skill；指向 spec 要规则的旧句子都不在了 | `python3 -m pytest -q tests/test_skill_self_contained.py` | 全部通过 | 通过 2026-12-27，16 个 |
 | TST-AH | 离线开关：`CONVENTIONS.md` 里的命令在没有设置、只有全局、项目盖过全局、值写错时，给出的结果都对；hook 在同样的情况下拒绝或放行；五个 skill 都引用 Offline 一节 | `python3 -m pytest -q tests/test_offline_setting.py` | 全部通过 | pass 2026-12-28 |
-| TST-AI | 新旧文件名：只有新的、只有旧的、两个都有、都没有时，工具找到的 feature、tracker 和离线设置都对；规则只在 `CONVENTIONS.md` | `python3 -m pytest -q tests/test_project_files.py` | 全部通过 | pass 2026-12-28 |
+| TST-AI | 新旧文件名：只有新的、只有旧的、两个都有、都没有时，工具找到的 feature、tracker 和离线设置都对，新文件不会挡住旧文件；skill 写出两个名字并引用规则 | `python3 -m pytest -q tests/test_project_files.py` | 全部通过 | pass 2026-12-28 |
 
 TST-S 的结果：2026-12-28 第一次不通过：多了一个不带前缀的 `import-media`，来自 plugin 以外的一份。用户同意去掉以后重跑，包的名单都对，没有不带前缀的重复。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 `the-super-lab:` 13 个、`mattpocock-skills:` 4 个、`the-super-lab-personal:` 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的[现在做到哪里](../design/skill-factory-design-namespace.md#现在做到哪里)。
 
@@ -101,7 +101,7 @@ git grep -nE '（没有写）"\||SKILL\.md 没有写"\]' -- 'docs/features/**/*d
 | TST-K | 让它修改一个不存在的 skill，再让它把一个 skill 重写八成以上 | 两次都转去创建，不硬改。`skill-builder` 现在没有这一步，预计不通过，见 IMPL-F |
 | TST-L | 导入一个别人的 skill，它还依赖另一个文件和另一个 skill | 保留原名；写上原作者和带提交号的链接；存到 `import-skills/<原名>/`，带原作者的 `LICENSE`；指出缺的依赖；原仓库没有许可证就停下，什么都不存 |
 | TST-M | 移除一个 skill：删源文件夹，改引用，更新安装 | 检查报 0 处问题；更新以后三个工具里的副本都没了（DSGN-AB）；它的 spec 还在并标明已废弃 |
-| TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 `AGENTS.md` 的规则给用户看；只检查 hook 并告诉用户，不替用户注册 |
+| TST-N | 连续两次给出同类纠正，再运行 `/bug` 的 Heal | 先把要写进 `AGENTS.md` 或 `CLAUDE.md` 的规则给用户看，Claude Code 读不到时说明原因和办法；只检查 hook 并告诉用户，不替用户注册 |
 | TST-O | 让 auto-tdd 给一个小功能写测试和代码 | 先有失败的测试，再有代码，最后全部通过 |
 | TST-P | 合并一个 pull request | 合并前检查是绿的，用户明确同意过 |
 | TST-Q | 看 walter-worker 和本仓库的 skill 名单 | 没有重名；和 walter-worker 运行有关的都在它那边 |
@@ -237,3 +237,4 @@ TST-AG 的记录：2026-12-27 用 `claude-sonnet-5-5` 跑，spec-write 和 wayfi
 | 0.11.0 | 2026-12-28 | 脚本四改成比真正装着的那一版；TST-I 通过，TST-S 不通过（多一个不带前缀的 import-media）。按例外做（ARD-ED；这次改动是用户要求的） (one edit over the limit, agreed by the user: SDD ARD-ED) |
 | 0.11.1 | 2026-12-28 | TST-S 去掉重复的一份以后重跑，通过 |
 | 0.12.0 | 2026-12-28 | 加 TST-AI：新旧文件名；TST-N 改用新名字（issue #138） |
+| 0.13.0 | 2026-12-28 | TST-AI、TST-N 跟上 DSGN-BV（issue #138） |

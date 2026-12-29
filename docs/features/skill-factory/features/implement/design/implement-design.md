@@ -78,7 +78,7 @@ README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。
 两种标记用命令 `spec.py mark` 写（SDD document-standard 的 [DSGN-P](../../../../spec-driven-development/features/document-standard/design/document-standard-design.md#dsgn-p--写固定格式的脚本)），日期由它填；它和 spec-ticket 的脚本在同一个文件夹。
 有一种情况仍用 Edit 工具改：检出的 `AGENTS.local.md` 没有写 feature，或者脚本不在。前一种是因为 dashboard 要从 Edit 调用知道会话在做哪个 feature。SKILL.md 给出用 Edit 时的原样写法，因为缺日期或者把日期写进括号里，检查脚本 `marks.py` 都会报错。
 
-**DSGN-M 新旧文件名。** 有没有 feature，看检出的 `AGENTS.local.md`，没有它才看 `CLAUDE.local.md`（skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)）。
+**DSGN-M 新旧文件名。** 有没有 feature，先看检出的 `AGENTS.local.md`，它没写才看 `CLAUDE.local.md`（skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)）。
 `SKILL.md` 里提到这个文件的两句都是本仓库加的，原作者那里没有。以后用 `/skill-builder update` 合并来源的改动时，保留这两句和两个名字。
 
 ## Flow
@@ -98,7 +98,7 @@ flowchart TD
   askRef[/"问用户是哪一张工单"/]
   title["从 tracker 读出这张工单和它<br/>写明的 spec，报出工单标题"]
   tickets{"这项工作来自<br/>spec-ticket 建的工单吗？"}
-  feature{"有 hook 因为 AGENTS.local.md（没有它时看<br/>旧的 CLAUDE.local.md）没有写 feature<br/>而拒绝编辑吗（有没有工单都会查）？"}
+  feature{"有 hook 因为 AGENTS.local.md 和旧的<br/>CLAUDE.local.md 都没有写 feature<br/>而拒绝编辑吗（有没有工单都会查）？"}
   askWork[/"按它的提示做：<br/>问用户这是什么工作"/]
   activate["用 ww feature activate 激活这个 feature，然后继续；<br/>绝不关掉这项检查"]
   fresh{"这是新的分支、<br/>worktree 或会话吗？"}
@@ -434,3 +434,4 @@ implement 的描述是按 spec 实现、用 TDD；auto-tdd 的描述是用 TDD �
 | 0.10.0 | 2026-12-28 | 试用后修改 DSGN-K 和 Flow：只做文档已写好的事时不改 spec，只写标记。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.10.1 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |
 | 0.11.0 | 2026-12-28 | 加 DSGN-M：新旧文件名，以及更新时要保留的两句；图跟着改（issue #138） |
+| 0.12.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |

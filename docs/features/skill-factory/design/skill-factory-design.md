@@ -146,7 +146,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 现在没有脚本检查 skill 里有没有混进个人信息。
 
 **DSGN-BU 离线开关（PRD-Y、[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。**
-开关是一行 `offline: true`，写在项目的 `AGENTS.local.md`，或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
+开关是一行 `offline: true`，写在项目的私有文件（DSGN-BV），或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
 规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`github-issue-reporter` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
 在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
 
@@ -158,11 +158,11 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 私有的 | `AGENTS.local.md` | `CLAUDE.local.md` |
 | 共用的规则 | `AGENTS.md` | `CLAUDE.md` |
 
-读的时候先看新文件，没有才看旧的。写进已经有的那一个；两个都有或者都没有，就写新的，不新建旧文件。旧文件只有一行 `@AGENTS.local.md` 或 `@AGENTS.md` 时，它只是指向新文件，不算有。
-共用的规则有一处例外：很多项目两个文件各写各的，而 Claude Code 见到 `CLAUDE.md`，默认就不读 `AGENTS.md`（[walter-worker #286](https://github.com/cicidi/walter-worker/issues/286) 查过它的文档）。
-所以这时两个都读，说法不同时以 `AGENTS.md` 为准；新规则写进 `CLAUDE.md`，除非它用 `@AGENTS.md` 引入了新文件。
-`offline:` 一行在两个私有文件里都找，先看新的。留下来的旧文件里写着离线，就不能悄悄上网。
-规则只写在 `CONVENTIONS.md` 的 Project Files 一节，`skills/` 下的 skill 引用它。`implement` 在另一个包里，引用不到，所以自己写出两个名字。
+读的时候一项一项找：正在做的 feature、`tracker:`、`offline:`，每一项先看新文件，新文件没写才看旧的。新文件可能只为一行而建，旧文件里写的不能就这样不算数。总 issue 跟着它的 feature：只有旧文件写的是同一个 feature，才用旧文件里的。私有的内容写进已经有的那一个；两个都有或者都没有，就写新的，不新建旧文件。旧文件只有一行 `@AGENTS.local.md` 或 `@AGENTS.md` 时，它只是指向新文件，不算有。
+共用的规则两个文件都读。写的时候有一处例外：项目的文件夹或它上面的文件夹里有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时，Claude Code 默认不读 `AGENTS.md`（[它的文档](https://code.claude.com/docs/en/memory.md)）。
+所以项目的 `CLAUDE.md` 有自己的内容、又没有引入 `AGENTS.md` 时，新规则写进它；别的情况写进 `AGENTS.md`。
+写进 `AGENTS.md` 而它不会被读到时，告诉用户 Claude Code 默认读不到、是哪个文件挡住的，以及两个办法：旁边放一个只有 `@AGENTS.md` 的 `CLAUDE.md`，或者把设置改成 `claude-md-and-agents-md`。
+规则只写在 `CONVENTIONS.md` 的 Project Files 一节，`skills/` 下的 skill 写出两个名字，再引用它。`implement` 在另一个包里，引用不到，所以自己写全。
 用户给所有项目写的 `~/.claude/CLAUDE.md` 不改名。本仓库的文档只写新名字，在还没有迁移的项目里指的是旧文件；决策记录和旧的变更记录保持原样。
 
 ## Testing Decisions
@@ -286,3 +286,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.8.0 | 2026-12-27 | 加 DSGN-BU：离线开关（PRD-Y、ARD-T） |
 | 0.8.1 | 2026-12-28 | 离线时写本地文件的 skill 由 bug 改成 github-issue-reporter |
 | 0.9.0 | 2026-12-28 | 加 DSGN-BV：项目的两个文件；DSGN-BU 改用新名字（PRD-Z、issue #138） |
+| 0.10.0 | 2026-12-28 | DSGN-BV：一项一项先新后旧地找，新文件不挡住旧文件；写进 `AGENTS.md` 而 Claude Code 读不到时告诉用户（issue #138） |

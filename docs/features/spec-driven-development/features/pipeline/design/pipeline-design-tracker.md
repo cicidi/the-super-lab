@@ -29,7 +29,7 @@ tracker 是记录待办事项的地方。所有项目共用一个私有 GitHub �
 
 脚本 `sdd_tracker.py` 先跑 walter-worker 的命令行工具 `ww`（Jira 没有脚本，由模型照 spec-ticket 的 `JIRA.md` 自己跑）：`ww tracker resolve`。它按 walter-worker install-and-uninstall 的 DSGN-E 决定 tracker：项目 `AGENTS.local.md` 里有 `tracker:` 一行就用它；没有时看全局 `~/.claude/CLAUDE.md` 的 `tracker:` 一行；再没有时，用 walter-worker 的 `tracker_repo` 选项指定的私有仓库（`gh` 要已登录）；都没有就用本地 tracker。它同时给出本机的 `host:` 标签（PIPE-H-B）。还没有搬家的机器上，`~/.ww` 仍叫 `~/.coworker`，本篇其他地方也一样。`ww` 不在 PATH 上、没有 `tracker` 命令、退出码不是 0、或者没输出一个 JSON 对象时，按下面的顺序找 `tracker:` 一行，找到第一个就用：
 
-1. 项目的 `AGENTS.local.md`，没有这个文件时是 `CLAUDE.local.md`（skill-factory 的 [DSGN-BV](../../../../skill-factory/design/skill-factory-design.md)）；
+1. 项目的 `AGENTS.local.md`，它没写时是 `CLAUDE.local.md`（skill-factory 的 [DSGN-BV](../../../../skill-factory/design/skill-factory-design.md)）；
 2. 全局的 `~/.claude/CLAUDE.md`；
 3. 都没有时用 `local`。
 
@@ -145,3 +145,4 @@ ARD-CT 之前的地图放在 `docs/state/wayfinder-<暂定名>/` 或 `docs/featu
 | 0.4.1 | 2026-12-28 | PIPE-H-A：找 tracker 的是脚本，Jira 才由模型自己找（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.4.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.5.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
+| 0.6.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |

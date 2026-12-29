@@ -53,7 +53,7 @@
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Hunt 深挖模式。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。深入调查只出报告，用户要求时才提 issue（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Report 写 issue（<a class="id-ref" href="../prd/bug-prd.html#PRD-E">PRD-E</a>、<a class="id-ref" href="../prd/bug-prd.html#PRD-L">PRD-L</a>）。</strong> 已搬到 github-issue-reporter：见它的 <a href="../../github-issue-reporter/design/github-issue-reporter-design.html">DSGN-A 到 DSGN-H</a>（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-P">ARD-P</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> Heal 记录纠正。</strong> 用户纠正 AI 时，写一条 trace（<a class="id-ref" href="../prd/bug-prd.html#PRD-G">PRD-G</a>）。 识别纠正靠关键词，如 no、don&#x27;t、stop、wrong、never、&quot;I told you&quot;。 trace 追加到当前项目的 <code>.self-healing/traces/YYYY-MM-DD.yaml</code>，每天一个文件。 里面有用户的原话，不能提交（<a class="id-ref" href="../prd/bug-prd.html#PRD-M">PRD-M</a>）：写之前先确认 <code>.self-healing/</code> 被 git 忽略；没有的话，把它加进 <code>git rev-parse --git-path info/exclude</code> 打印出的那个文件。 字段有 id、timestamp、context（AI 做错了什么）、correction（用户说了什么）、category。 context 和 correction 用 YAML 的块文本（<code>|</code>）写，否则原话里的冒号会让文件读不出来。 category 五选一：code-conventions、workflow、security、architecture、tool-use。 记录之前先检查 Claude Code 和 OpenCode 的 hook 脚本在不在、有没有注册（<a class="id-ref" href="../prd/bug-prd.html#PRD-H">PRD-H</a>）。 再数一数 walter-worker 在 <code>~/.ww/analytics/traces/</code>（还没有搬家的机器上是 <code>~/.coworker/</code>）自动记下的疑似纠正。有的话，告诉用户一共几条、最新一条是哪个文件，并说明 Heal 不读这些记录。这些记录会误报，也没写属于哪个项目。 两边都没有时，才告诉用户&quot;纠正只在手动跑 Heal 时记录&quot;；用户没明确要求，不安装也不注册（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。 用户明确要求时，先看脚本在不在。脚本在，就给用户看要加的那一条配置，确认后只加这一条。脚本不在，就告诉用户没有脚本，什么都不装，因为本 skill 不带 hook 脚本。</p>
-<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Heal 分析规律。</strong> 读所有 trace，按 category 分组，统计每条纠正出现的次数（<a class="id-ref" href="../prd/bug-prd.html#PRD-I">PRD-I</a>）。 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-H">ARD-H</a>）。 把规则写成一段 markdown，放进项目共用的规则文件：已有 SELF-ANALYZE 块就在它所在的文件里替换；没有就追加到末尾，写哪个文件照 skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BV</a>。 最后报告分析了几条 trace、找到几个规律、写入几条规则。</p>
+<p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> Heal 分析规律。</strong> 读所有 trace，按 category 分组，统计每条纠正出现的次数（<a class="id-ref" href="../prd/bug-prd.html#PRD-I">PRD-I</a>）。 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 <a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-H">ARD-H</a>）。 把规则写成一段 markdown，放进项目共用的规则文件：写哪个文件，以及 Claude Code 读不到它时告诉用户什么，照 skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BV</a>。那个文件里已有 SELF-ANALYZE 块就替换，没有就追加到末尾。 只留一个块：另一个文件里也有时，把新块里没有的规则并进来，再从那里删掉。 最后报告分析了几条 trace、找到几个规律、写入几条规则、写进了哪个文件、Claude Code 读不读得到。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 质量门。</strong> <span class="lvl lvl--must">MUST</span> 会挡住交付：只要有一条没过，就不写 trace 或规则，全部通过才继续（<a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="#DSGN-K">DSGN-K</a>）。 Heal 要求报告 hook 状态，trace 的类别合法（<a class="id-ref" href="#DSGN-G">DSGN-G</a>），并且只为出现 2 次以上的规律生成规则（<a class="id-ref" href="#DSGN-H">DSGN-H</a>）。 <span class="lvl lvl--nice">NICE</span> 只提醒：积累后跑分析。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 存放位置。</strong> skill 在本仓库的 <a href="../../../../../../../skills/bug/SKILL.md"><code>skills/bug/SKILL.md</code></a>，不在 personal-skills（<a class="id-ref" href="../prd/bug-prd.html#PRD-J">PRD-J</a>）。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> Hunt 搬到 research。</strong> <a class="id-ref" href="#DSGN-B">DSGN-B</a> 到 <a class="id-ref" href="#DSGN-E">DSGN-E</a>，以及 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 里 Hunt 的质量门，搬到 research 的 <a href="../../../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>、<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-O">ARD-O</a>）。 已实现（2026-12-12）：这几条现在只指向 research 的 <a class="id-ref" href="../../research/design/research-design.html#DSGN-Q">DSGN-Q</a>。 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 里提 issue 这一步不跟着搬：深入调查只出报告，用户要求时才提 issue（research 的 <a class="id-ref" href="../../research/prd/research-prd.html#PRD-AB">PRD-AB</a>）。</p>
@@ -87,11 +87,15 @@ flowchart TD
   once{&quot;某种纠正只出现过一次吗？&quot;}
   noRule[&quot;它不会产生规则&quot;]
   c2c[&quot;3. 生成一段写有规则的 markdown&lt;br/&gt;（只包含重复出现的模式）&quot;]
-  c2d[&quot;4. 写进项目共用的规则文件：&lt;br/&gt;AGENTS.md 或旧的 CLAUDE.md&quot;]
-  blk{&quot;哪个文件里已经有&lt;br/&gt;SELF-ANALYZE 这一段了吗？&quot;}
-  rep[&quot;在那个文件里替换它&quot;]
-  app[&quot;照 CONVENTIONS.md 的 Project Files&lt;br/&gt;选文件，把这一段加在末尾&quot;]
-  c2e([&quot;结束：5. 报告：分析了多少条 trace，&lt;br/&gt;找到多少个模式，写进了多少条规则&quot;])
+  c2d[&quot;4. 照 CONVENTIONS.md 的 Project Files&lt;br/&gt;选文件：AGENTS.md 或 CLAUDE.md&quot;]
+  blk{&quot;那个文件里已经有&lt;br/&gt;SELF-ANALYZE 这一段了吗？&quot;}
+  rep[&quot;替换它&quot;]
+  two{&quot;另一个文件里也有这一段吗？&quot;}
+  one[&quot;把新的一段里没有的规则并进来，&lt;br/&gt;再从那个文件里删掉它&quot;]
+  load{&quot;写进了 AGENTS.md，而 Claude Code&lt;br/&gt;默认读不到它吗？&quot;}
+  cure[&quot;告诉用户是哪个文件挡住的，&lt;br/&gt;以及两个办法&quot;]
+  app[&quot;把这一段加在末尾&quot;]
+  c2e([&quot;结束：5. 报告：分析了多少条 trace，&lt;br/&gt;找到多少个模式，写进了多少条规则、&lt;br/&gt;写进哪个文件、Claude Code 读不读得到&quot;])
   start --&gt; c0
   c0 --&gt; miss
   miss --&gt;|&quot;是&quot;| ww
@@ -125,8 +129,14 @@ flowchart TD
   c2d --&gt; blk
   blk --&gt;|&quot;是&quot;| rep
   blk --&gt;|&quot;否&quot;| app
-  rep --&gt; c2e
-  app --&gt; c2e</pre>
+  rep --&gt; two
+  app --&gt; two
+  two --&gt;|&quot;是&quot;| one
+  two --&gt;|&quot;否&quot;| load
+  one --&gt; load
+  load --&gt;|&quot;是&quot;| cure
+  load --&gt;|&quot;否&quot;| c2e
+  cure --&gt; c2e</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <p><a href="../../../../../../../tests/test_bug_skill_commands.py"><code>tests/test_bug_skill_commands.py</code></a> 运行 SKILL.md 里写的命令，确认 trace 写完能读回来，疑似纠正的条数也数得对。Heal 的步骤本身没有自动测试或评测集。 旧 bug-report 曾有 4 个测试场景，例如&quot;业务项目的 bug 应转去项目自己的 tracker&quot;，合并时被删（6086424）。 skill 是否好用，目前只能在真实场景里用一次再人工判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -340,6 +350,11 @@ flowchart TD
 <td>0.5.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和图：规则写进 <code>AGENTS.md</code> 或旧的 <code>CLAUDE.md</code>，已有的块在原处替换（issue #138）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和图：只留一个块；Claude Code 读不到时告诉用户（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

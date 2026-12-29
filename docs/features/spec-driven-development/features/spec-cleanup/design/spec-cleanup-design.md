@@ -47,7 +47,7 @@ last_verified: 2026-12-14
    符号链接算引用了它指向的文件。
 2. 这个仓库所有分支的提交信息。审查报告就是靠提交信息里的 `Spec-Review:` 一行被引用的。
 3. tracker 里没有关闭的 issue 的正文和评论。带 `feature:spec-cleanup` 标签的不算：清理功能自己的 issue 会列出候选，那不是留下它们的理由。
-   tracker 是哪个仓库由参数给出；没给时读 `tracker:` 那一行，先找项目的 `AGENTS.local.md`（没有时是 `CLAUDE.local.md`），再找 `~/.claude/CLAUDE.md`；那一行只写 `github` 时，就是这个仓库自己（看 `origin` 的地址）。要把没关闭的 issue 全部读完（`gh` 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。
+   tracker 是哪个仓库由参数给出；没给时读 `tracker:` 那一行，先找项目的 `AGENTS.local.md`（它没写时是 `CLAUDE.local.md`），再找 `~/.claude/CLAUDE.md`；那一行只写 `github` 时，就是这个仓库自己（看 `origin` 的地址）。要把没关闭的 issue 全部读完（`gh` 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。
 
 大小写、文字编码和网址编码不影响匹配，各种写法怎么认，见 `skills/spec-organize/spec_cleanup_scan.py`。
 匹配时先找完整的相对路径。只出现文件名、而这个名字在仓库里唯一时，也算引用。
@@ -222,3 +222,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.5.1 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删减：删掉只是重复的 User Stories、Implementation Decisions、Testing Decisions、Risks and Mitigations 四节；Problem Statement、Solution、Out of Scope 和 DSGN-H 改成引用；DSGN-D 去掉脚本内部的做法，DSGN-J 把讲先后顺序的两处合成一处，并写明过期或没查 tracker 的清单整份拒绝（原来只写在 impl-plan 的 IMPL-B），DSGN-L 去掉当时怎么改的说明；删掉的几节里只写过一次的理由移进 DSGN-A、DSGN-J；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.5.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.6.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
+| 0.7.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |

@@ -61,8 +61,9 @@ category 五选一：code-conventions、workflow、security、architecture、too
 
 **DSGN-H Heal 分析规律。** 读所有 trace，按 category 分组，统计每条纠正出现的次数（PRD-I）。
 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 ARD-H）。
-把规则写成一段 markdown，放进项目共用的规则文件：已有 SELF-ANALYZE 块就在它所在的文件里替换；没有就追加到末尾，写哪个文件照 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)。
-最后报告分析了几条 trace、找到几个规律、写入几条规则。
+把规则写成一段 markdown，放进项目共用的规则文件：写哪个文件，以及 Claude Code 读不到它时告诉用户什么，照 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)。那个文件里已有 SELF-ANALYZE 块就替换，没有就追加到末尾。
+只留一个块：另一个文件里也有时，把新块里没有的规则并进来，再从那里删掉。
+最后报告分析了几条 trace、找到几个规律、写入几条规则、写进了哪个文件、Claude Code 读不读得到。
 
 **DSGN-I 质量门。** MUST 会挡住交付：只要有一条没过，就不写 trace 或规则，全部通过才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
 Heal 要求报告 hook 状态，trace 的类别合法（DSGN-G），并且只为出现 2 次以上的规律生成规则（DSGN-H）。
@@ -109,11 +110,15 @@ flowchart TD
   once{"某种纠正只出现过一次吗？"}
   noRule["它不会产生规则"]
   c2c["3. 生成一段写有规则的 markdown<br/>（只包含重复出现的模式）"]
-  c2d["4. 写进项目共用的规则文件：<br/>AGENTS.md 或旧的 CLAUDE.md"]
-  blk{"哪个文件里已经有<br/>SELF-ANALYZE 这一段了吗？"}
-  rep["在那个文件里替换它"]
-  app["照 CONVENTIONS.md 的 Project Files<br/>选文件，把这一段加在末尾"]
-  c2e(["结束：5. 报告：分析了多少条 trace，<br/>找到多少个模式，写进了多少条规则"])
+  c2d["4. 照 CONVENTIONS.md 的 Project Files<br/>选文件：AGENTS.md 或 CLAUDE.md"]
+  blk{"那个文件里已经有<br/>SELF-ANALYZE 这一段了吗？"}
+  rep["替换它"]
+  two{"另一个文件里也有这一段吗？"}
+  one["把新的一段里没有的规则并进来，<br/>再从那个文件里删掉它"]
+  load{"写进了 AGENTS.md，而 Claude Code<br/>默认读不到它吗？"}
+  cure["告诉用户是哪个文件挡住的，<br/>以及两个办法"]
+  app["把这一段加在末尾"]
+  c2e(["结束：5. 报告：分析了多少条 trace，<br/>找到多少个模式，写进了多少条规则、<br/>写进哪个文件、Claude Code 读不读得到"])
   start --> c0
   c0 --> miss
   miss -->|"是"| ww
@@ -147,8 +152,14 @@ flowchart TD
   c2d --> blk
   blk -->|"是"| rep
   blk -->|"否"| app
-  rep --> c2e
-  app --> c2e
+  rep --> two
+  app --> two
+  two -->|"是"| one
+  two -->|"否"| load
+  one --> load
+  load -->|"是"| cure
+  load -->|"否"| c2e
+  cure --> c2e
 ```
 
 ## Testing Decisions
@@ -231,3 +242,4 @@ Heal 写进规则文件的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉�
 | 0.3.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |
 | 0.4.0 | 2026-12-28 | Report 搬到 github-issue-reporter：DSGN-A、DSGN-F、DSGN-I、Flow 和测试一节跟着改（ARD-P）。用户同意了拆分方案 (one edit over the limit, agreed by the user: SDD ARD-ED) |
 | 0.5.0 | 2026-12-28 | DSGN-H 和图：规则写进 `AGENTS.md` 或旧的 `CLAUDE.md`，已有的块在原处替换（issue #138） |
+| 0.6.0 | 2026-12-28 | DSGN-H 和图：只留一个块；Claude Code 读不到时告诉用户（issue #138） |
