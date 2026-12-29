@@ -99,7 +99,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | TST-AP | 不能确定 tracker 时不许删 | `ww` 没有答复、它附带提醒、是 Jira、`gh` 失败、三份文件之一的 `tracker:` 行写着另一个 tracker：清单都写“没有查 tracker”，执行时拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
 | TST-AQ | 不让联网时不问 GitHub | `offline:` 行在扫描前就有、扫描后才加、只在被扫描的那个工作目录里，或者用 `--tracker` 指定仓库：脚本都不调用 `gh`，写明原因，执行时拒绝；本地的 tracker 照常。真的 `ww` 自己可能会问 `gh`，这里用的是假的 | PRD-C、PRD-H | 通过 2026-12-28 |
 | TST-AR | tracker 是 GitHub，本地还留着工单 | 留下的工单引用的文件不在清单里；扫描后才被它引用的，执行时跳过；那个文件夹读不了或后来不见了，整份拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
-| TST-AS | 第二个工作目录写着另一个 tracker | 它的清单写“没有查 tracker”，执行时拒绝，`raw/own.md` 还在；两边一样，或者它自己没有写时，清单照常能用 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AS | 第二个工作目录写着另一个 tracker | 从哪一个扫描，两份清单都写“没有查 tracker”，执行时拒绝，文件还在；两边查到的一样，或者主工作目录的是 GitHub、它的是本地时，清单照常能用 | PRD-C、PRD-H | 通过 2026-12-28 |
 
 ### agent 的步骤和文字
 
@@ -163,3 +163,4 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | 0.4.0 | 2026-12-28 | 新增 TST-AN、TST-AO、TST-AP：tracker 从哪里来，不能确定时拒绝（the-super-lab #147） |
 | 0.5.0 | 2026-12-28 | TST-AO、TST-AP 加上审查找到的情况；新增 TST-AQ：不让联网时不问 GitHub（the-super-lab #147） |
 | 0.6.0 | 2026-12-28 | 新增 TST-AR、TST-AS：留在本地的工单，写着另一个 tracker 的工作目录（the-super-lab #147） |
+| 0.6.1 | 2026-12-28 | TST-AS：两份清单都拒绝；改正什么时候清单照常能用（the-super-lab #147） |

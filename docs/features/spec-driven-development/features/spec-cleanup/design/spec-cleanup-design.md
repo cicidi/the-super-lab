@@ -51,7 +51,7 @@ last_verified: 2026-12-14
    本地的 tracker 里，每个没有完成的工单、调研题（wayfinder 的 brief）或地图文件算一个 issue，评论就写在文件里。
    walter-worker 指的文件夹还不存在，就是还没有 issue，清单开头会写明。执行时它又不在，只有清单这样写过、walter-worker 也还指着它，才同样算数；别的时候文件夹不在，按查不到处理。
    tracker 是 GitHub 时，这个文件夹只要存在也一起读：`gh` 没登录的时候，walter-worker 把工单留在那里。扫描时读过、执行时不在了，就拒绝。
-   别的工作目录自己的 tracker 如果没有被读到，它的清单写“没有查 tracker”；它正是被扫描的那个时，所有清单都这样写。用参数写明 tracker 时不比较。
+   只要有一个工作目录自己的 tracker 没有被读到，这次扫描的所有清单都写“没有查 tracker”，并说出是哪两个。用参数写明 tracker 时不比较。
 
 大小写、文字编码和网址编码不影响匹配，各种写法怎么认，见 `skills/spec-organize/spec_cleanup_scan.py`。
 匹配时先找完整的相对路径。只出现文件名、而这个名字在仓库里唯一时，也算引用。
@@ -236,3 +236,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.8.0 | 2026-12-28 | DSGN-D：tracker 改由 spec-ticket 的脚本找，本地文件的 tracker 也查；不能确定是哪一个时按查不到处理（the-super-lab #147） |
 | 0.9.0 | 2026-12-28 | DSGN-D：`tracker:` 行没被读到、文件夹不见了、`offline:` 行不让联网时，都按查不到处理（the-super-lab #147） |
 | 0.10.0 | 2026-12-28 | DSGN-D：GitHub 之外也读留在本地的工单；别的工作目录写着另一个 tracker 时不许删；改正 `offline:` 对本地 tracker 的影响（the-super-lab #147） |
+| 0.10.1 | 2026-12-28 | DSGN-D：一个工作目录的 tracker 没被读到，这次扫描的所有清单都不能用（the-super-lab #147） |
