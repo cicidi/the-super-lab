@@ -45,7 +45,7 @@ last_verified: 2026-12-12
 | TST-C | 根文件只留入口 | `SKILL.md` 里有：一张“什么情况读哪份文件”的表，六份文件都列到；四类目的；“点名的方法直接用，只管它点名的那个目的”；“找出每个目的”；“两样都缺时先问对象”；“无人在场是运行条件”；“最多两题”；“直接开始，方法确定后的第一条回复开头用一行说明方法、依据和先查了哪里”；“多个目的按顺序做”；“无人在场时夹着的选择交回，不比较”。metadata 里有 `source` 和 `source_url`。`description` 开头有访谈类和找根因类的触发词。没有“查 bug 是另一个 skill”这类句子 | PRD-W、PRD-X、PRD-Y、PRD-Z、PRD-Q、PRD-AG |
 | TST-G | 深入调查只出报告 | `DEBUG.md` 写明：线上的问题一律用深入调查；深入调查不改线上的东西、不自动提 issue，修法写进报告；用户看过根因并同意后才改本地代码，用户要求时才提交 | PRD-AA、PRD-AB |
 | TST-H | 停止标准 | `DEBUG.md` 写明：只用于深入调查；大约 15 到 20 分钟或十美元左右仍无任何信息就停下来问，并附上查过的内容；有进展没结论时到这个量也汇报一次；用开始时间和查询的轮数来估，大约十轮算到量；用户说一直跑时不受限；无人在场时交回而不是提问 | PRD-AC |
-| TST-I | 来源的规则 | `SOURCES.md` 写明：两条 `ww memory` 命令，没有 `ww` 时跳过并说明；探索型的公开搜索用 last30days，稳定的事实查官方文档；公开查询不带内部信息；academic-research-skills 只用于个人课题；用户没明说、`CLAUDE.local.md` 也没标明时按工作课题处理，不为此追问 | PRD-AD、PRD-AE、PRD-AF |
+| TST-I | 来源的规则 | `SOURCES.md` 写明：两条 `ww memory` 命令，没有 `ww` 时跳过并说明；探索型的公开搜索用 last30days，稳定的事实查官方文档；公开查询不带内部信息；academic-research-skills 只用于个人课题；用户没明说、`AGENTS.local.md` 也没标明时按工作课题处理，不为此追问 | PRD-AD、PRD-AE、PRD-AF |
 | TST-J | 无人值守查资料 | `LOOKUP.md` 写明先判断是探索还是定向。它有无人值守一节：全程不提问；遇到关键问题写进“阻塞”一节交回；调用方指定了位置就用它；否则写到 feature 的 `raw/research/`；找不到 feature 时写到 `docs/state/research/` 并在交回时说明；写之前检查忽略规则 | PRD-M、PRD-P、PRD-R、PRD-T |
 | TST-K | 查事实的三条规则 | `SKILL.md` 里保留三条：先查再问；只在关键处问；猜测只用来收窄下一步的搜索，不当结论 | PRD-E、PRD-R、PRD-S |
 | TST-L | 旧 skill 清理 | `skills/grilling/` 和 `skills/grill-with-docs/` 不存在；`skills/bug/SKILL.md` 里没有 Hunt 分支；`python3 tools/check_skills.py` 报 0 个问题 | PRD-V、PRD-AA |
@@ -174,3 +174,4 @@ last_verified: 2026-12-12
 | 0.2.2 | 2026-12-27 | 夹具的数目改成五样，和表一致；TST-G 的「不提交」改成「用户要求时才提交」，和 PRD-AB、DSGN-Q、`DEBUG.md` 一致 |
 | 0.3.0 | 2026-12-27 | 订正 文本检查、行为场景：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.5.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

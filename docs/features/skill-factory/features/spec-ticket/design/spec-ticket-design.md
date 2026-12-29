@@ -154,7 +154,7 @@ tracker 是 jira 时五个操作也有写法，在 `JIRA.md` 里，没有测过�
 | `handoff --start`、`handoff --file <文件>` | 打印交接表；检查填好的表并发出（DSGN-T） | 见 DSGN-T |
 | `resume [--goal "<目标>"]` | 汇总现状；给了 `--goal` 才登记分支（DSGN-T） | 有两张开着的总 issue（DSGN-U） |
 
-feature 默认是 `CLAUDE.local.md` 里正在做的那个，`--feature <名字>` 换成别的。用哪个 tracker 照 DSGN-C。支持 GitHub 和本地文件，本地的 `<n>` 是文件名，也可以只写开头的编号，例如 `TICKET-01`，brief 是 `01`；Jira 会停下，模型改照 `JIRA.md` 手工做（ARD-W）；这份文件只在 tracker 是 Jira 时才读，所以它自己写全了解析、工单内容、评论写法和交接表。tracker 不是私有仓库时先打印警告。新建了母工单时打印它的位置；`add` 建了 brief，而地图的 `## Not yet specified` 一节还有内容时，提醒把这个问题从那里去掉。没有机器名时不带 `host:` 标签，开工单时命令会说出来，模型把这一句写进报告（DSGN-I）。
+feature 默认是 `AGENTS.local.md`（旧名字见 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)）里正在做的那个，`--feature <名字>` 换成别的。用哪个 tracker 照 DSGN-C。支持 GitHub 和本地文件，本地的 `<n>` 是文件名，也可以只写开头的编号，例如 `TICKET-01`，brief 是 `01`；Jira 会停下，模型改照 `JIRA.md` 手工做（ARD-W）；这份文件只在 tracker 是 Jira 时才读，所以它自己写全了解析、工单内容、评论写法和交接表。tracker 不是私有仓库时先打印警告。新建了母工单时打印它的位置；`add` 建了 brief，而地图的 `## Not yet specified` 一节还有内容时，提醒把这个问题从那里去掉。没有机器名时不带 `host:` 标签，开工单时命令会说出来，模型把这一句写进报告（DSGN-I）。
 退出码：0 是做完了，也包括「没有可做的」；1 是拒绝或失败，文字说明原因和怎么修；2 是命令写错了。
 
 **DSGN-Q 标签和评论的写法。** 标签见 SDD 的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签) 和 [PIPE-H-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领)，另有 DSGN-E 的 `ready-for-agent`。除了 `ready-for-agent`，缺的标签由命令建好。
@@ -204,7 +204,7 @@ tracker 是公开仓库时，交接的正文不发上去，也不为它建母工
 `resume` 打印最近的交接、各文档和任务的状态、阻塞的问题、有人认领的工单、可能还在做的其他分支，以及这个阶段接下来用哪个 skill。没有记录时照 DSGN-O，什么都不建。
 本地的交接在 `map.md`，登记的分支可能在 `_feature.md`（ARD-X），两边都没有可比的时间；所以在本地，一个分支只要写过交接，就不再说它可能还在做。
 
-**DSGN-U 总 issue 和限制。** 在 GitHub 上，命令按这个顺序找总 issue：feature 的记录（正在做的 feature 看 `CLAUDE.local.md` 的 `Tracker issue:` 一行，其他的看 `ww` 自己的记录）；开着的地图；DSGN-N 的母工单。没有记录，又有两张开着的地图，或者没有地图却有两张开着的母工单，就停下，问用户留哪一张。本地只看文件：`map.md` 里有 `phase:` 一行时它就是总 issue，否则是 `_feature.md`。
+**DSGN-U 总 issue 和限制。** 在 GitHub 上，命令按这个顺序找总 issue：feature 的记录（正在做的 feature 看 `AGENTS.local.md` 的 `Tracker issue:` 一行，其他的看 `ww` 自己的记录）；开着的地图；DSGN-N 的母工单。没有记录，又有两张开着的地图，或者没有地图却有两张开着的母工单，就停下，问用户留哪一张。本地只看文件：`map.md` 里有 `phase:` 一行时它就是总 issue，否则是 `_feature.md`。
 在 GitHub 上，`add`、`open --yes` 和 `handoff --file` 找到或新建总 issue 以后，用 `ww` 记进 feature 的记录；feature 不是这个检出里正在做的那个时，不切换过去。
 用 `add --type map` 建地图时已经有母工单，GitHub 上就把那一张变成地图：标题不变，正文换成地图的，原来的链接移到末尾的 `## Documents` 一节。
 总 issue 已关闭时，不在它下面建新的，也不另开一个，因为一个 feature 只有一个总 issue（[PIPE-H-C](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图)）；要不要重新打开，问用户。
@@ -620,7 +620,7 @@ flowchart TD
 flowchart TD
   start(["开始：ww 不在 PATH 上、没有 tracker 命令、<br/>退出码不是 0，或者没有打印出一个 JSON 对象；<br/>脚本会说明这一点"])
   fb["找写着 tracker: VALUE 的一行；<br/>先找到的那一行算数"]
-  inProj{"这一行在项目的<br/>CLAUDE.local.md 里吗？"}
+  inProj{"这一行在项目的 AGENTS.local.md 里吗？<br/>（它没写时看 CLAUDE.local.md）"}
   inUser{"这一行在 ~/.claude/CLAUDE.md 里吗？"}
   fall["用 local，本地 tracker 在<br/>~/.ww/tracker 下"]
   val{"值是哪一个？"}
@@ -969,11 +969,11 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：找出这个 feature 唯一的总 issue<br/>（工单挂在它下面；交接是<br/>它上面的评论）"])
-  slug{"给了 --feature，或者 CLAUDE.local.md<br/>里有正在做的 feature 吗？"}
+  slug{"给了 --feature，或者 AGENTS.local.md<br/>里有正在做的 feature 吗？"}
   askF(["停止：要问用户是哪个 feature"])
   loc{"tracker 是 local 吗？"}
   lmap["map.md 里有 phase: 一行时它就是总 issue，<br/>否则是 _feature.md"]
-  line{"feature 的记录里写了总 issue 吗<br/>（正在做的看 CLAUDE.local.md 的<br/>Tracker issue: 一行，别的看 ww 的记录）？"}
+  line{"feature 的记录里写了总 issue 吗<br/>（正在做的看 AGENTS.local.md 的<br/>Tracker issue: 一行，别的看 ww 的记录）？"}
   useLine["那个 issue 就是总 issue"]
   map{"有几张开着的 map issue，带着标签<br/>wayfinder:map 和 feature:F，<br/>并且通过了 host 过滤？"}
   useMap["这个 map issue 就是总 issue"]
@@ -1337,3 +1337,5 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.6.0 | 2026-12-28 | 新增 DSGN-P 到 DSGN-U：`tools/sdd_tracker.py` 的命令、标签和评论的写法、退出码、规则和限制（PRD-S、ARD-Y）；Implementation Decisions、Testing Decisions、Alternatives Considered、Risks 各补一处。Flow 没有动，等 `SKILL.md` 改用命令时一起改。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.7.0 | 2026-12-28 | `SKILL.md` 改用脚本（ARD-Y，SDD 的 ARD-EM）：DSGN-P 写明 skill 留下什么、脚本不能运行时怎么办；Jira 的步骤搬到 `JIRA.md`；Flow 重画成三组：模型做的、脚本里的、jira 的。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.8.0 | 2026-12-28 | 试用后修改：公开的 tracker 上 `add` 先问；重跑 `handoff --file` 会再发一次；本地交过班的分支不算在做；打印的 `gh` 写明仓库；jira 加 next。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.9.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
+| 0.10.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |

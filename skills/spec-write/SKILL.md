@@ -26,12 +26,12 @@ metadata:
     - start spec
     - new spec
     - where do I start with a spec
-  spec_bundle_version: "1.0.98"
+  spec_bundle_version: "1.0.102"
   spec_built_at: "2026-12-28"
-  spec_git_sha: "14eac8a7"
+  spec_git_sha: "cd50187a"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.98` · built 2026-12-28 · git `14eac8a7`
+> **SDD spec bundle** `1.0.102` · built 2026-12-28 · git `cd50187a`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write
@@ -70,8 +70,8 @@ What the other SDD skills do: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`
 
 ## Process
 
-0. **Start here (ARD-EI).** Find where the work stands from three places: the checkout's `CLAUDE.local.md` (does it name a feature), the documents under `docs/features/<f>/`, and what the user brought (conclusions in this chat, local files, a draft). Tell the user in at most three lines: where the work stands, what this run does, and what comes after it. Then go on without waiting for an answer; ask only for what those three places do not say. Go by the first case that fits:
-   - **No feature yet** (`CLAUDE.local.md` names none, or the feature has no directory): settle with the user which feature the work belongs to. Where walter-worker is installed, set it with `ww feature activate <f> -p <checkout>` (a new name: add `--create`) before a script writes a file. Then step 1. Make no feature directory before the human has confirmed its name and split.
+0. **Start here (ARD-EI).** Find where the work stands from three places: the checkout's `AGENTS.local.md` or `CLAUDE.local.md` (does it name a feature; `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files), the documents under `docs/features/<f>/`, and what the user brought (conclusions in this chat, local files, a draft). Tell the user in at most three lines: where the work stands, what this run does, and what comes after it. Then go on without waiting for an answer; ask only for what those three places do not say. Go by the first case that fits:
+   - **No feature yet** (that file names none, or the feature has no directory): settle with the user which feature the work belongs to. Where walter-worker is installed, set it with `ww feature activate <f> -p <checkout>` (a new name: add `--create`) before a script writes a file. Then step 1. Make no feature directory before the human has confirmed its name and split.
    - **Material at hand but no document** (conclusions in this chat, or in local md, pdf or txt files, that spec-ingest has not sorted yet): call the Skill tool with `spec-ingest`. It hands its sort table back to this skill; then step 1, and do not call it again for that table.
    - **A draft to finish:** step 1.
    - **A committed document to change:** step 1.
@@ -151,7 +151,7 @@ It then names the decisions that rest on the old one. Ask the human whether each
 
 §Research topics has the types, the ids and the forms. Never confirm a judgment (`待确认`) yourself. A proposal from a review that the human rejected is not written into the judgment: it stays in the report, and its Open Questions row, if it had one, is closed as rejected.
 
-Gathering sources and challenging conclusions is not this skill's job (ARD-CV). A topic is a work topic unless the user says it is personal, or the project's `CLAUDE.local.md` says so of the project in so many words (`${CLAUDE_PLUGIN_ROOT}/skills/research/SOURCES.md`); do not ask which it is. The synthesis says under `Method` what was used for both.
+Gathering sources and challenging conclusions is not this skill's job (ARD-CV). A topic is a work topic unless the user says it is personal, or the project's `AGENTS.local.md` or `CLAUDE.local.md` says so of the project in so many words (`${CLAUDE_PLUGIN_ROOT}/skills/research/SOURCES.md`); do not ask which it is. The synthesis says under `Method` what was used for both.
 
 - **Work topic:** never use the `academic-research-skills` plugin. Collect sources with the `research` skill, and challenge the conclusions by other means.
 - **Personal topic:** when that plugin is installed, use its `deep-research` skill to collect and grade sources, and its devil's advocate to challenge the conclusions. When it is not, do as for a work topic.

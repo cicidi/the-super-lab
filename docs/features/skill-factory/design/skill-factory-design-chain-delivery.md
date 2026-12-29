@@ -100,7 +100,7 @@ tracker 从不反过来写 spec 文档；第 10 步的标记是 implement 写的
 |---|---|---|---|
 | spec-ingest 交给 spec-write | 用户确认分拣表分得对 | 不写任何 spec 文档，分拣表留作本地草稿 | 说明：`skills/spec-ingest/SKILL.md` 的第 6 节 |
 | spec-write 建新的 feature 目录 | 人确认了 feature 的名字 | 不建目录 | 说明：`skills/spec-ingest/SKILL.md` 的第 4 节 |
-| 第一次编辑文件 | 这个工作目录的 `CLAUDE.local.md` 写着当前的 feature | 编辑被拒绝，agent 要先问用户这是什么工作，再激活 feature | 程序：walter-worker 装的 hook，也就是每次编辑之前自动运行的一段检查（[SDD 的 ARD-DB](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-db)）；说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节 |
+| 第一次编辑文件 | 这个工作目录的 `AGENTS.local.md` 写着当前的 feature | 编辑被拒绝，agent 要先问用户这是什么工作，再激活 feature | 程序：walter-worker 装的 hook，也就是每次编辑之前自动运行的一段检查（[SDD 的 ARD-DB](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-db)）；说明：`import-skills/implement/SKILL.md` 的 Ticket status 一节 |
 | 提交 spec 文档 | 提交说明里有 `Tracker:` 一行和 `Spec-Review:` 一行。只改进度标记的提交不用 `Spec-Review:` 一行 | 提交被拒绝 | 程序：`tools/git-hooks/commit-msg` 调用 `tools/check_commit_gates.py`（[SDD 的 ARD-CQ](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cq)、[ARD-DE](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-de)）。它查这两行在不在，不查审查的质量 |
 | 提交 spec 文档 | HTML 站点已经用 `python3 tools/build_sdd_site.py` 重建，和 markdown 一致 | 提交的页面是旧的 | 说明：`skills/spec-write/SKILL.md` 的 Process 第 15 步（[SDD 的 ARD-CF](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cf)） |
 | 进入 Downstream 阶段 | 没有阻塞的未决问题；PRD 写清了限制、偏好、时间、资源、工具五项；design 写清了接口和边界 | 不开始写 impl-plan、test-plan，也不开工单 | 程序：前两项由 `run_spec_checks.py --ready` 列出来；第三项由 AI 看 design。说明：wayfinder 的 SKILL.md 的 SDD progress record 一节（pipeline design 的 PIPE-E-A、PIPE-E-B、PIPE-E-C） |
@@ -167,3 +167,4 @@ PR 合并以后，站点要更新到本机网站 `http://localhost:8099/specs/` 
 | 0.4.0 | 2026-12-27 | 交接表第 4 行：用户同意审查以后，spec-write 自己调用 spec-review；第 1 行：手里有现成的材料时 spec-write 也调用 spec-ingest（SDD 的 ARD-EI） |
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.6.0 | 2026-12-28 | 交接、检查和人做决定三张表跟上脚本：在 tracker 上的步骤和开工单前的检查由 `sdd_tracker.py` 做，进 Downstream 前由 `--ready` 查；出处改成 skill 现在的小节（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.7.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

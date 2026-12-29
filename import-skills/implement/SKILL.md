@@ -51,9 +51,9 @@ installed, fall back to the generic /code-review.
 
 Commit your work to the current branch.
 
-**A feature before the first edit.** A hook refuses edits in a checkout whose `CLAUDE.local.md`
-names no feature, whether or not the work comes from tickets. Follow its message: ask the user
-what the work is, activate the feature, then go on. Never switch the check off to get past it.
+**A feature before the first edit.** A hook refuses edits in a checkout where neither
+`AGENTS.local.md` nor `CLAUDE.local.md`, its old name, names a feature, whether or not
+the work comes from tickets. Follow its message: ask the user what the work is, activate the feature, then go on. Never switch the check off to get past it.
 
 ## Ticket status
 
@@ -112,8 +112,8 @@ folder as the script of /spec-ticket; load that skill to find the folder:
   fails sets its task back to `in progress`.
 - A task or case without a mark gets one when you touch it. Leave the others.
 
-In a checkout whose `CLAUDE.local.md` names no feature, or without the script, use the Edit tool instead,
-because the dashboard learns the feature from it. The forms are `Status: done 2026-12-26 (a1b2c3d)`,
+In a checkout without an active feature (Process says which file names it), or without the script, use
+the Edit tool instead, because the dashboard learns the feature from it. The forms are `Status: done 2026-12-26 (a1b2c3d)`,
 `pass 2026-12-26` and `fail 2026-12-26: <reason>`; a checker rejects one without the date. In a table
 without the column, add `Result` as the last one.
 

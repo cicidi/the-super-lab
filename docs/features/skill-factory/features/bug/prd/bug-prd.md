@@ -69,8 +69,9 @@ Heal 的起因：用户问 self-heal 和 self-analyze"为什么之前我从来�
 用户补充：hook 是全局的，Claude Code 和 OpenCode 都要装；数据是项目级的（同一会话）。
 2026-11-24 起 Heal 先检查并告诉用户；用户明确要求时才注册，见 design 的 [QUES-D](../design/bug-design.md) 和 [DSGN-G](../design/bug-design.md)。
 
-**PRD-I 分析结果写进项目的 CLAUDE.md。** 用户要求 self-analyze"分析当前project 下面的trace 然后总结"。
+**PRD-I 分析结果写进项目共用的规则文件。** 用户要求 self-analyze"分析当前project 下面的trace 然后总结"。
 总结要"放到当前project level 的claude.md"（ses_1417bab9，2026-06-23）。
+这个文件现在叫 `AGENTS.md`，没有迁移的项目里仍是 `CLAUDE.md`（skill-factory 的 PRD-Z）。
 
 **PRD-J 放在 skill 仓库，不放 personal。** 用户说"这个self healing move 到skill-factory/ai-coworker-skill factory 里面"。
 又问"self analyze 和heal 怎么还在personal folder 里面"，随后 commit bd9bb02 从 personal-skills 删除（2026-06-23）。
@@ -113,3 +114,4 @@ Heal 需要在 Claude Code 和 OpenCode 里各装一个全局 hook（PRD-H）。
 | 0.1.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.1.2 | 2026-12-27 | PRD-C、PRD-D、PRD-F、PRD-H 里的编号带上链接或锚点 |
 | 0.2.0 | 2026-12-28 | 加 PRD-N：提 issue 交给 github-issue-reporter；PRD-A、PRD-L、Overview、Out of Scope 跟着改（ARD-P） |
+| 0.3.0 | 2026-12-28 | PRD-I：规则写进项目共用的规则文件，新旧名字都认得（issue #138） |

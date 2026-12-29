@@ -219,7 +219,7 @@
 <td>一份 HTML 报告。报告存在哪里，没有写</td>
 </tr>
 </tbody></table></div>
-<p>各种方法在查事实之前都先读 <a href="../../../../../skills/research/SOURCES.md"><code>skills/research/SOURCES.md</code></a>。它定了三件和交接有关的事。 第一，先判断这次查找是探索型还是定向型：自己这边没有材料就先去公开网络，有材料就先读自己的材料。 第二，发到外面的查询不带内部信息。「外面」指公开网络和第三方的服务，例如网页搜索和 <code>last30days</code> 这个 skill；内部信息指内部的编号、主机名、客户数据和代码。 第三，课题分个人课题和工作课题。<code>academic-research-skills</code> 这个 plugin 只在个人课题里用，而且要已经安装；工作课题一律不用。 用户在请求里说了这是个人课题，或者项目的 <code>CLAUDE.local.md</code> 明文写着这个项目是个人项目，才算个人课题；文件标题里有 Personal Working Context 这样的字样不算。其余都按工作课题处理，research 不为这件事问用户（<a href="../../../../../skills/research/SOURCES.md"><code>skills/research/SOURCES.md</code></a> 的 The academic-research-skills plugin 一节；<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cv">SDD 的 ARD-CV</a>）。</p>
+<p>各种方法在查事实之前都先读 <a href="../../../../../skills/research/SOURCES.md"><code>skills/research/SOURCES.md</code></a>。它定了三件和交接有关的事。 第一，先判断这次查找是探索型还是定向型：自己这边没有材料就先去公开网络，有材料就先读自己的材料。 第二，发到外面的查询不带内部信息。「外面」指公开网络和第三方的服务，例如网页搜索和 <code>last30days</code> 这个 skill；内部信息指内部的编号、主机名、客户数据和代码。 第三，课题分个人课题和工作课题。<code>academic-research-skills</code> 这个 plugin 只在个人课题里用，而且要已经安装；工作课题一律不用。 用户在请求里说了这是个人课题，或者项目的 <code>AGENTS.local.md</code> 明文写着这个项目是个人项目，才算个人课题；文件标题里有 Personal Working Context 这样的字样不算。其余都按工作课题处理，research 不为这件事问用户（<a href="../../../../../skills/research/SOURCES.md"><code>skills/research/SOURCES.md</code></a> 的 The academic-research-skills plugin 一节；<a href="../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ard-cv">SDD 的 ARD-CV</a>）。</p>
 <p>domain-modeling 和 prototype 也可以由用户直接叫名字来用，做的事和 <a class="id-ref" href="#DSGN-BK">DSGN-BK</a> 的第 2 步、第 5 步一样。 research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design 的 <a href="../../../../features/spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-g--每个阶段推荐的-skill">PIPE-G</a>。</p>
 <a id="dsgn-bm--人在哪里做决定"></a><h4 id="DSGN-BM"><a id="dsgn-bm"></a><a class="id-ref" href="#DSGN-BM">DSGN-BM</a> — 人在哪里做决定</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -374,6 +374,11 @@
 <td>0.3.1</td>
 <td>2026-12-28</td>
 <td>提 issue 改用 github-issue-reporter</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -226,15 +226,15 @@
 </tr>
 </tbody></table></div>
 <p>没提交的草稿和 <code>raw/design/</code> 不能代替 decision-history。要把草稿里的结论正式写进文档时，按上表判断要不要记。AI 补写 feature spec 时，默认不自动往 decision-history 里加条目；拿不准就问人。</p>
-<a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a>
-<a id="dsgn-c--规范要同时写进-claudemd-和-skill"></a><h4 id="DSGN-C"><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 规范要同时写进 CLAUDE.md 和 skill</h4>
+<a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a><a id="dsgn-c--规范要同时写进-claudemd-和-skill"></a>
+<a id="dsgn-c--规范要同时写进-agentsmd-和-skill"></a><h4 id="DSGN-C"><a class="id-ref" href="#DSGN-C">DSGN-C</a> — 规范要同时写进 AGENTS.md 和 skill</h4>
 <p><a class="id-ref" href="#DSGN-A">DSGN-A</a>（改动上限）、<a class="id-ref" href="#DSGN-B">DSGN-B</a>（什么时候记决定）以及各篇文档的职责，要让 AI 在任何会话里都记得，不能只写在本仓库的 skill 正文里（<a class="id-ref" href="../prd/spec-driven-development-prd.html#PRD-H">PRD-H</a>：复用已有的机制）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>渠道</th>
 <th>作用</th>
 </tr></thead><tbody>
 <tr>
-<td><code>~/.claude/CLAUDE.md</code>，以及项目里的 <code>CLAUDE.md</code>、<code>CLAUDE.local.md</code></td>
+<td><code>~/.claude/CLAUDE.md</code>，以及项目里的 <code>AGENTS.md</code>、<code>AGENTS.local.md</code></td>
 <td>跨会话、跨 feature 的默认 AI 行为</td>
 </tr>
 <tr>
@@ -242,7 +242,7 @@
 <td>具体任务的操作步骤；规则来自三份标准文件</td>
 </tr>
 </tbody></table></div>
-<p>项目里写哪个文件：有 <code>CLAUDE.local.md</code> 就写它，没有就写 <code>CLAUDE.md</code>，两个都没有就问用户要不要新建（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。记录当前 feature 是哪个时例外：一律写在 <code>CLAUDE.local.md</code>，没有就新建（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a>）。</p>
+<p>项目里写哪个文件：有 <code>AGENTS.local.md</code> 就写它，没有就写 <code>AGENTS.md</code>，两个都没有就问用户要不要新建（<a href="../decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。记录当前 feature 是哪个时例外：一律写在 <code>AGENTS.local.md</code>，没有就新建（<a class="id-ref" href="../decision-history/spec-driven-development-decision-history.html#ARD-DB">ARD-DB</a>）。没有迁移的项目里两个文件用旧名字，见 skill-factory 的 <a href="../../skill-factory/design/skill-factory-design.html">DSGN-BV</a>。</p>
 <p>实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <a id="7-deliverable-与测试"></a><a id="dsgn-d"></a>
@@ -845,8 +845,8 @@
 <td><code>must_registry.yaml</code>，列出所有 <span class="lvl lvl--must">MUST</span> 规则以及每条由谁来检查（脚本或 LLM）</td>
 </tr>
 <tr>
-<td>CLAUDE.md、CLAUDE.local.md、CLAUDE 层</td>
-<td>AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层。<code>CLAUDE.local.md</code> 只在本地，不提交</td>
+<td>AGENTS.md、AGENTS.local.md、CLAUDE 层</td>
+<td>AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层，旧名字是 <code>CLAUDE.md</code> 和 <code>CLAUDE.local.md</code>。<code>AGENTS.local.md</code> 只在本地，不提交</td>
 </tr>
 <tr>
 <td>wayfinder、research</td>
@@ -1353,6 +1353,11 @@
 <td>0.9.4</td>
 <td>2026-12-28</td>
 <td>解释 <a class="id-ref" href="../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 报出来的词，意思没有变</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="../../skill-factory/design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

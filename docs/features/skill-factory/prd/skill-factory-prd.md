@@ -60,7 +60,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 | P0 | PRD-A、PRD-B、PRD-E、PRD-G、PRD-J、PRD-L、PRD-O |
 | P1 | PRD-C、PRD-F、PRD-I、PRD-K、PRD-N、PRD-P |
 | P2 | PRD-D |
-| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U、PRD-V、PRD-W、PRD-X |
+| 第一版没有标，或者是后来提出的 | PRD-H、PRD-M、PRD-Q、PRD-R、PRD-S、PRD-T、PRD-U、PRD-V、PRD-W、PRD-X、PRD-Z |
 
 ### skill 的一生
 
@@ -85,7 +85,7 @@ skill-factory 是存放、创建、检查和分发这些 skill 的地方，仓�
 
 ### 质量
 
-**PRD-I 从纠正中学习。** 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 `CLAUDE.md` 的预防规则。
+**PRD-I 从纠正中学习。** 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 `AGENTS.md` 的预防规则。
 
 **PRD-J 自动检查。** 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。凡是改到 skill 的 pull request，都自动跑这个检查。
 `SKILL.md` 旁边的方法文件（把一种做法单独写成的 `.md` 文件）也要查。
@@ -127,6 +127,8 @@ skill 不靠 spec 也完整：模型照着它做事要用的规则、取值和�
 
 **PRD-Y 离线开关。** 有的机器上，数据不许往外发。用户写一行设置以后，skill 不上网搜，也不往外部服务发内容；本机能做的部分照做，并说明跳过了哪几步（[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。
 
+**PRD-Z 新旧两种文件名都认得。** walter-worker 把项目的私有内容和共用规则搬到 `AGENTS.local.md` 和 `AGENTS.md`。skill 和工具在搬过的项目里找得到它们，在没有搬的项目里照旧找到 `CLAUDE.local.md` 和 `CLAUDE.md`。两个文件都在时，旧文件里写的不会不声不响地丢掉。
+
 ## Out of Scope
 
 - **规定要有哪些 skill。** 本篇讲平台，不讲某个 skill 的内容。
@@ -166,6 +168,7 @@ skill 不靠 spec 也完整：模型照着它做事要用的规则、取值和�
 
 PRD-Q、PRD-R、PRD-S、PRD-U、PRD-V 是用户后来提出的，旧版没有。
 PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有。
+PRD-Z 来自 [issue #138](https://github.com/cicidi/the-super-lab/issues/138)，2026-12-28 加入。
 
 ## Change Log
 
@@ -189,3 +192,5 @@ PRD-W、PRD-X 是 2026-12-26 按已经实现的做法补写的，旧版也没有
 | 0.6.0 | 2026-12-27 | PRD-W：`CONVENTIONS.md` 和 skill 一起部署，共用的规则只写在它里面（ARD-R） |
 | 0.7.0 | 2026-12-27 | PRD-W 加一句：skill 不靠 spec 也完整，要用的规则写在 skill 自己的文件里（ARD-S） |
 | 0.8.0 | 2026-12-27 | 加 PRD-Y：离线开关（ARD-T） |
+| 0.9.0 | 2026-12-28 | 加 PRD-Z：新旧两种文件名都认得；PRD-I 改用新名字（issue #138） |
+| 0.10.0 | 2026-12-28 | PRD-Z：两个文件都在时，旧文件里写的不丢（issue #138） |

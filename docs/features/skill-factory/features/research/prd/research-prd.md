@@ -150,7 +150,7 @@ agent 看不到花费，所以用开始时间和查询的轮数来估，大约�
 
 **PRD-AD 第三方 skill。** 公开网络的探索型搜索用 last30days，它是查最近 30 天公开讨论的插件；查稳定的事实用官方文档和普通的网页搜索。academic-research-skills 只用于个人课题，工作里不用（8f2adb13，2026-12-12）。
 
-**PRD-AE 默认当作工作课题。** 用户明说，或项目的 `CLAUDE.local.md` 里标明，才算个人课题。
+**PRD-AE 默认当作工作课题。** 用户明说，或项目的 `AGENTS.local.md` 里标明，才算个人课题。
 不为这件事追问（8f2adb13，2026-12-12）。
 
 **PRD-AF 公开查询不带内部信息。** 发到公开网络或第三方服务的查询里，不写内部的 ID、主机名、客户数据和代码。
@@ -196,3 +196,4 @@ prototype、youtube-summarize、youtube-research-pipeline 仍是独立的 skill�
 | 0.2.0 | 2026-12-27 | PRD-AG：描述先写什么时候加载，再写触发词（ARD-AC） |
 | 0.3.0 | 2026-12-27 | 订正 PRD-AA、PRD-X、Resources Needed：说法和出处、现在的实现对齐 |
 | 0.4.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
+| 0.5.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

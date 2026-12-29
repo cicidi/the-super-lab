@@ -16,8 +16,9 @@ Usage, in the checkout the work is in:
   sdd_tracker.py handoff --start              print the handoff form with the known facts filled in
   sdd_tracker.py handoff --file <file>        check the finished form, send it and release the claims it lists
 
-The feature is the active one in CLAUDE.local.md; --feature <name> takes another. The tracker is the one `ww tracker
-resolve` names: GitHub issues or local files, where <n> is how the file name starts: TICKET-01, or 01 for a brief.
+The feature is the active one in AGENTS.local.md (old name: CLAUDE.local.md); --feature <name> takes another.
+The tracker is the one `ww tracker resolve` names: GitHub issues or local files, where <n> is how the file name starts:
+TICKET-01, or 01 for a brief.
 Exit code: 0 done, 1 refused (the text says why and what to do), 2 wrong usage.
 """
 from __future__ import annotations

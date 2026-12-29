@@ -54,7 +54,7 @@ wayfinder 还需要一个不用人参与的调研能力，而旧版的每条分�
 其他情况按 DSGN-O 判断目的，不再固定只问“你想做什么”这一句（ARD-R）。
 合并后各方法共用 DSGN-N 的三条规则，访谈类的规则合成一套（PRD-B、DSGN-R、ARD-Q）。
 
-**DSGN-B 默默扫描（A1）。** 提问前，先读相关代码和项目规则文件（CLAUDE.md、CONVENTIONS.md）。
+**DSGN-B 默默扫描（A1）。** 提问前，先读相关代码和项目规则文件（`AGENTS.md`、`CONVENTIONS.md`；旧名字见 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)）。
 弄清已有什么、有哪些约束、哪些决定还没做；这一步不问用户（PRD-E）。
 
 **DSGN-C 访谈（A2）。** 一次只问一个问题，等用户回答后再问下一个（PRD-C、PRD-D）。
@@ -318,7 +318,7 @@ flowchart TD
   start(["开始：Interview（访谈）"])
   unatt{"Unattended（无人值守）：没有人在场吗？"}
   hb(["结束：不访谈，也不自己回答这些问题；<br/>交回 needs a human present，并按优先级<br/>列出你的问题，每个附上<br/>你推荐的答案"])
-  a1a["Phase A1: Scan and Prepare（静默准备）<br/>1. 读相关的代码和项目的规则文件<br/>（CLAUDE.md、CONVENTIONS.md）"]
+  a1a["Phase A1: Scan and Prepare（静默准备）<br/>1. 读相关的代码和项目的规则文件<br/>（AGENTS.md 或旧的 CLAUDE.md、<br/>CONVENTIONS.md）"]
   a1b["2. 摸清现状：已经有什么，<br/>有哪些约束在起作用"]
   a1c["3. 找出缺口：哪些决定还没有做"]
   unf{"4. 对这块地方不熟悉吗？"}
@@ -1067,7 +1067,7 @@ flowchart TD
   runL30[["用 last30days skill"]]
   plain["用普通的 web search，<br/>并说明你这样做了"]
   official["读官方文档，或用普通的 web search；<br/>不要用 last30days，即使这次查找<br/>整体上是 exploratory"]
-  pers{"academic-research-skills 插件：<br/>话题是个人的吗？（用户这样说了，或<br/>CLAUDE.local.md 明明白白这样写了；<br/>不要问用户）"}
+  pers{"academic-research-skills 插件：<br/>话题是个人的吗？（用户这样说了，或<br/>AGENTS.local.md 明明白白这样写了；<br/>不要问用户）"}
   inst{"装了这个插件吗？"}
   useAc[["用这个插件"]]
   never["不要用；工作话题绝不用"]
@@ -1212,3 +1212,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.6.0 | 2026-12-27 | DSGN-S 和图：离线开关（skill-factory ARD-T） |
 | 0.6.1 | 2026-12-28 | Flow：提 issue 改用 github-issue-reporter |
+| 0.7.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

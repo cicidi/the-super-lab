@@ -166,7 +166,7 @@ feature 名字定下前后，地图 issue 里各记什么、标签怎么写，�
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：做 spec 的一次会话"])
-  z1["Step 0，1. 弄清是哪个 feature：CLAUDE.local.md<br/>里写着的那个；slug 还没有时，<br/>用 --feature 给出暂定名"]
+  z1["Step 0，1. 弄清是哪个 feature：AGENTS.local.md<br/>里写着的那个；slug 还没有时，<br/>用 --feature 给出暂定名"]
   z2[["Step 0，2. sdd_tracker.py resume（spec-ticket）：<br/>找到 map issue 或母工单，打印最新的交接；<br/>读完它再做别的事"]]
   z3{"Step 0，3. 推断阶段：<br/>现在是哪一个？"}
   toCreate(["转到：Step 1：Create"])
@@ -684,3 +684,4 @@ Map 的拆分标准见 [PIPE-D](#pipe-d--map摸底) 第 6 步。还没定的事�
 | 0.4.2 | 2026-12-28 | PIPE-E：前两个条件还差什么，由 `run_spec_checks.py --ready` 列出（SDD 的 ARD-EM） |
 | 0.5.0 | 2026-12-28 | Flow：写明每张图由哪个 skill 执行，spec-pipeline 只剩一页指路；tracker、收敛、提交之前、回顾和网页的步骤改成调用脚本；Map 里人没有确认时改了再问，不往下走；PIPE-G 加上 `--ready` 一行；QUES-D 改成前两条由脚本查；开头不再写核对时的提交 `3e291d5`（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.5.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
+| 0.6.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

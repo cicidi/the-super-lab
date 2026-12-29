@@ -174,7 +174,7 @@ flowchart LR
 
 **DSGN-AM 自愈和 bug 循环。**
 自愈（self-heal）指 AI 记下用户对它的纠正，同类纠正重复出现后，自动写成预防规则。
-bug 现在只做 Heal：把纠正写进 `.self-healing/traces/`，同类纠正出现 2 次以上，就生成规则写进项目的 CLAUDE.md。
+bug 现在只做 Heal：把纠正写进 `.self-healing/traces/`，同类纠正出现 2 次以上，就生成规则写进项目的 `AGENTS.md`（旧名字见 [DSGN-BV](skill-factory-design.md)）。
 
 找根因归 research 的 `DEBUG.md`，修好以后再问用户要不要跑 Heal。
 Heal 要由用户发起。记录和生成规则现在没有接上：
@@ -254,3 +254,4 @@ github-issue-reporter 和 walter-worker-fix 都处理 walter-worker 自身的问
 | 0.5.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.5.1 | 2026-12-28 | spec-pipeline 只剩一页指路（SDD 的 ARD-EM） |
 | 0.6.0 | 2026-12-28 | 目录加 github-issue-reporter，现在是 29 个；bug 只留 Heal，调用图和 DSGN-AM 跟着改 |
+| 0.7.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

@@ -266,7 +266,7 @@ Same business area: merge into one feature and split its design by aspect. Diffe
 - The frontmatter `version` of the parent PRD is the skill bundle's build number, not this one.
 - `change_log` checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column. It cannot tell which part should have been raised: the writer judges that, and spec-review checks it.
 
-A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (`~/.claude/CLAUDE.md`, and the project's `CLAUDE.md` and `CLAUDE.local.md`); both carry the same rules (parent DSGN-C).
+A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (`~/.claude/CLAUDE.md`, and the project's `AGENTS.md` and `AGENTS.local.md`, or `CLAUDE.md` and `CLAUDE.local.md` under their old names); both carry the same rules (parent DSGN-C).
 
 ## Conflicts (MUST)
 

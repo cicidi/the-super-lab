@@ -373,7 +373,7 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 - 没有取回到本机的分支，`id` 看不到，所以两个分支仍可能取到同一个编号。
 - `mark` 换掉整个旧标记，并把旧的打印出来；决定的复核和复议不换旧的，在那一条末尾加一行。它不检查测试是不是真的跑过，也不检查提交存不存在。
 - 分拣表和审查报告不提交。git 没有忽略它们时，脚本在本机的 `.git/info/exclude` 里加两行，不改 `.gitignore`。
-- walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 `CLAUDE.local.md` 得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。
+- walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 `AGENTS.local.md`（旧名字 `CLAUDE.local.md`）得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。
 
 **为什么 INDEX 只更新、不重建。** 有的仓库按书的顺序手工排过 INDEX，还写了说明，重建会把这些冲掉。代价是手写的标题会换成文档的一级标题，所以一个仓库第一次运行 `index` 时，单独做成一个提交。
 
@@ -526,3 +526,4 @@ Timeline 的图用 Mermaid 画：实线表示查到的，虚线表示推断的�
 | 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.17.0 | 2026-12-28 | `SPEC-STANDARD.md` 的 Research topics 一节成为研究类规则唯一的出处，补上原来只在 research-standard design 里的规则，13 条进 MUST 清单；本篇指向它的几处跟着改（ARD-EL、IMPL-BP）。那一节另外写明：判断的另外四个标签可以用短的说法；还没有 `VER-*` 时，Verification Log（verification 文档里放验证结果的一节）写一句说明；`MON-*` 的三行不写成列表；哪些格式不作规定。有一次修改超过上限（ARD-ED）：依据是用户 2026-12-27 要求标准只留一份，这一次修改没有单独问过用户 |
 | 0.17.1 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |
+| 0.18.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

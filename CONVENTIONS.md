@@ -185,18 +185,53 @@ the home of that rule for skills (skill-factory ARD-R).
 - Before writing a citation, ask whether the two files will stay together. If
   they will not, write the text out.
 
+## Project Files
+
+Two files of a project tell an agent about it, each with a new and an old name
+(skill-factory DSGN-BV):
+
+| File | New name | Old name |
+|---|---|---|
+| Private context of a checkout, not in git: the active feature, the lines `Tracker issue:`, `tracker:` and `offline:` | `AGENTS.local.md` | `CLAUDE.local.md` |
+| Shared rules, in git | `AGENTS.md` | `CLAUDE.md` |
+
+A skill names both files and cites this section for the rules:
+
+- **Read** each thing by itself (the active feature, `tracker:`, `offline:`, a statement about the
+  project): from the new file, and from the old one when the new one does not say it. A new file may
+  have been made for a single line, and nothing that the old one says may be lost for that.
+  `Tracker issue:` goes with its feature: the old file's counts only when it names the same feature.
+- **Write private context** into the file that exists; into the new one when both or neither do. Never
+  create an old one.
+- An old file that holds only the line `@AGENTS.local.md` or `@AGENTS.md` points to the new one
+  and does not count.
+- **Shared rules:** read both files when both are there. Never move or remove what stands in either to
+  bring them together: one may be private, and other tools read only `AGENTS.md`. Write into the project's `CLAUDE.md` or
+  `.claude/CLAUDE.md` when it has text of its own and does not import `AGENTS.md` (the line
+  `@AGENTS.md`, or a link to it); else into `AGENTS.md`. The reason: Claude Code by default loads no
+  `AGENTS.md` when a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in the project's folder
+  or in one above it (https://code.claude.com/docs/en/memory.md); `~/.claude/CLAUDE.md` does not count.
+- **After writing into `AGENTS.md`**, look for those three files. When one is there and no `CLAUDE.md`
+  of the project imports `AGENTS.md`, tell the user that Claude Code by default does not load the new
+  text, which file stops it, and the two cures: a `CLAUDE.md` beside it that holds the line `@AGENTS.md`, or the
+  setting "Project instructions" (`/config`) on `claude-md-and-agents-md`.
+
+The user's file for all projects, `~/.claude/CLAUDE.md`, keeps its name.
+
 ## Offline
 
 On some machines data may not leave. The user then writes the line `offline: true`
-into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project
-(skill-factory ARD-T). Before a skill searches the web, reads a web page or sends text
-to an outside service, it looks for that line. Those files are usually in your context
+into the private file that the project has, `AGENTS.local.md` or `CLAUDE.local.md` (Project
+Files), or into `~/.claude/CLAUDE.md` for every project (skill-factory ARD-T). Before a
+skill searches the web, reads a web page or sends text to an outside service, it looks for
+that line. Those files are usually in your context
 already: when you see the line there, it counts, whatever the request says. Otherwise run
 this in a call of its own and wait for the answer. A web search or a `gh` command sent
 together with it has left the machine before you know:
 
 ```bash
-grep -hi '^offline:' "$(git rev-parse --show-toplevel 2>/dev/null || pwd)/CLAUDE.local.md" ~/.claude/CLAUDE.md 2>/dev/null | head -1
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+grep -hi '^offline:' "$root/AGENTS.local.md" "$root/CLAUDE.local.md" ~/.claude/CLAUDE.md 2>/dev/null | head -1
 ```
 
 Nothing printed, or `offline: false`: go on as usual. Any other value is on, a misspelt

@@ -32,9 +32,9 @@ def test_falls_back_to_existence_without_git(tmp_path, monkeypatch):
     assert not site._linkable_file("tools/missing.py")
 
 
-def test_real_repo_does_not_link_claude_local_md():
+def test_real_repo_does_not_link_the_private_files():
     tracked = site._tracked_files()
-    assert tracked is None or "CLAUDE.local.md" not in tracked
+    assert tracked is None or not {"AGENTS.local.md", "CLAUDE.local.md"} & set(tracked)
 
 
 def test_untracked_but_not_ignored_file_is_linkable(tmp_path, monkeypatch):

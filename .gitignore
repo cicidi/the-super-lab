@@ -5,6 +5,7 @@
 *~
 node_modules/
 personal/
+AGENTS.local.md
 CLAUDE.local.md
 CHANGELOG.md
 .idea/

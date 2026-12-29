@@ -56,7 +56,8 @@
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 和 auto-tdd 的关系。</strong> wayfinder 流水线各步的顺序见 wayfinder design 的 <a href="../../wayfinder/design/wayfinder-design.html">DSGN-L</a>，最后一步是 implement（skill-factory design 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-M">QUES-M</a>）。 implement 的 TDD 一步转调 auto-tdd，所以代码最终由 auto-tdd 写（<a class="id-ref" href="../prd/implement-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-F">ARD-F</a>）。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 出处。</strong> frontmatter 的 <code>source_author</code> 是 mattpocock，<code>source_url</code> 指向原仓库的 engineering/implement/SKILL.md（<a class="id-ref" href="../prd/implement-prd.html#PRD-B">PRD-B</a>）。 README 把它列在导入的 skill 表里，注明来自 mattpocock/skills。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 认领和交接。</strong> 做 ticket 前，用 spec-ticket 的 <code>next</code> 挑一张，用 <code>claim</code> 认领。测试通过、审查完成、工作已提交之后，用它的 <code>done</code> 关闭 ticket（<code>done</code> 默认写下最后一个提交，要核对是不是这项工作的）。交接用它的 <code>handoff</code> 写，什么时候写见 SDD pipeline design 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-l--交接什么时候读什么时候写">PIPE-H-L</a>（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CT">ARD-CT</a>、<a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-DC">ARD-DC</a>）。 两份进度记录各管什么、哪些规则有程序把关，见分篇 <a href="implement-design-ticket-status.html">ticket 状态</a>；需求是 <a class="id-ref" href="../prd/implement-prd.html#PRD-H">PRD-H</a>，决策是 <a class="id-ref" href="../decision-history/implement-decision-history.html#ARD-H">ARD-H</a>。 这些操作都是脚本 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a> 的命令。本 skill 装在另一个 plugin 里，那里没有 <code>tools/</code>，所以先加载 spec-ticket，由它给出脚本的路径，也由它说明脚本拒绝或不能运行时怎么办。</p>
-<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 代码和 spec 一起交付。</strong> 改了行为、决定、任务或测试，同一个 PR 里用 <code>/spec-write</code> 改 design、impl-plan、test-plan（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）。只做文档里已经写好的事，就不改 spec，只写标记。任务状态和测试结果两种标记由本 skill 直接写，是 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 里用 <code>/spec-write</code> 的唯一例外（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>）。 两种标记用命令 <code>spec.py mark</code> 写（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>），日期由它填；它和 spec-ticket 的脚本在同一个文件夹。 有一种情况仍用 Edit 工具改：检出的 <code>CLAUDE.local.md</code> 没有写 feature，或者脚本不在。前一种是因为 dashboard 要从 Edit 调用知道会话在做哪个 feature。SKILL.md 给出用 Edit 时的原样写法，因为缺日期或者把日期写进括号里，检查脚本 <code>marks.py</code> 都会报错。</p>
+<p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> 代码和 spec 一起交付。</strong> 改了行为、决定、任务或测试，同一个 PR 里用 <code>/spec-write</code> 改 design、impl-plan、test-plan（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CZ">ARD-CZ</a>）。只做文档里已经写好的事，就不改 spec，只写标记。任务状态和测试结果两种标记由本 skill 直接写，是 <a class="id-ref" href="#DSGN-B">DSGN-B</a> 里用 <code>/spec-write</code> 的唯一例外（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CY">ARD-CY</a>）。 两种标记用命令 <code>spec.py mark</code> 写（SDD document-standard 的 <a href="../../../../spec-driven-development/features/document-standard/design/document-standard-design.html#dsgn-p--写固定格式的脚本">DSGN-P</a>），日期由它填；它和 spec-ticket 的脚本在同一个文件夹。 有一种情况仍用 Edit 工具改：检出的 <code>AGENTS.local.md</code> 没有写 feature，或者脚本不在。前一种是因为 dashboard 要从 Edit 调用知道会话在做哪个 feature。SKILL.md 给出用 Edit 时的原样写法，因为缺日期或者把日期写进括号里，检查脚本 <code>marks.py</code> 都会报错。</p>
+<p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 新旧文件名。</strong> 有没有 feature，先看检出的 <code>AGENTS.local.md</code>，它没写才看 <code>CLAUDE.local.md</code>（skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BV</a>）。 <code>SKILL.md</code> 里提到这个文件的两句都是本仓库加的，原作者那里没有。以后用 <code>/skill-builder update</code> 合并来源的改动时，保留这两句和两个名字。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 2026-12-28 的 <a href="../../../../../../../import-skills/implement/SKILL.md"><code>import-skills/implement/SKILL.md</code></a> 画成。「脚本」指 spec-ticket 的 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a>，它里面的步骤画在 spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html#flow">Flow</a> 里。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -69,7 +70,7 @@ flowchart TD
   askRef[/&quot;问用户是哪一张工单&quot;/]
   title[&quot;从 tracker 读出这张工单和它&lt;br/&gt;写明的 spec，报出工单标题&quot;]
   tickets{&quot;这项工作来自&lt;br/&gt;spec-ticket 建的工单吗？&quot;}
-  feature{&quot;有 hook 因为 CLAUDE.local.md 没有写 feature&lt;br/&gt;而拒绝编辑吗（有没有工单都会查）？&quot;}
+  feature{&quot;有 hook 因为 AGENTS.local.md 和旧的&lt;br/&gt;CLAUDE.local.md 都没有写 feature&lt;br/&gt;而拒绝编辑吗（有没有工单都会查）？&quot;}
   askWork[/&quot;按它的提示做：&lt;br/&gt;问用户这是什么工作&quot;/]
   activate[&quot;用 ww feature activate 激活这个 feature，然后继续；&lt;br/&gt;绝不关掉这项检查&quot;]
   fresh{&quot;这是新的分支、&lt;br/&gt;worktree 或会话吗？&quot;}
@@ -537,6 +538,16 @@ flowchart TD
 <td>0.10.1</td>
 <td>2026-12-28</td>
 <td>Out of Scope：引用的 <code>when_not_to_use</code> 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 <a class="id-ref" href="../../skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-28</td>
+<td>加 <a class="id-ref" href="#DSGN-M">DSGN-M</a>：新旧文件名，以及更新时要保留的两句；图跟着改（issue #138）</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-28</td>
+<td>旧文件名什么时候算数，跟上 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>
