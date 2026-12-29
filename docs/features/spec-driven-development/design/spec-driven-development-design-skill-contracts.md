@@ -810,7 +810,7 @@ flowchart TD
   start(["开始：用户要清理 raw 或 research，<br/>或者 docs/state/spec-cleanup 下面<br/>有一份清理清单在等"])
   k1[["1. 扫描：python3 spec_cleanup_scan.py REPO<br/>（它只读；它为每个 worktree 打印<br/>一份清单的路径）"]]
   nt{"有清单写着「没有查 tracker」吗？"}
-  fixT["这样的清单不能用：用 gh 登录，<br/>或者传 --tracker OWNER/REPO"]
+  fixT["这样的清单不能用：照扫描打印的原因处理<br/>（例如用 gh 登录），或者用 --tracker<br/>指定 tracker"]
   k2["2. 读清单上「内容已读」一格为空的<br/>每个文本文件<br/>（见「清理：第 2 步，一行」一节）"]
   k3["3. 「部分清理」而且「保留」一格为空的行<br/>（见「清理：第 3、4 步，一行」一节）"]
   k4["4. 「可能被引用」的行<br/>（见「清理：第 3、4 步，一行」一节）"]
@@ -942,7 +942,7 @@ flowchart TD
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：运行 spec_cleanup_scan.py REPO"])
-  trk{"读得到 tracker 里未关闭的 issue 吗<br/>（gh、--tracker 或 --issues）？"}
+  trk{"确定是哪个 tracker（spec-ticket 用的那个，<br/>或 --tracker、--issues 给的），<br/>而且读得到里面未关闭的 issue 吗？"}
   mark["每份清单都标上「没有查 tracker」：<br/>可以读，但不能用来删除"]
   each["对每个 worktree：看 feature 的 raw 或<br/>research 下面的每个文件"]
   site{"这个文件属于一个导出的<br/>网页目录吗？"}
@@ -1187,3 +1187,4 @@ flowchart TD
 | 0.5.2 | 2026-12-28 | 两张流程图和「撞名」一节的开头：撞名信号现在列在 `SPEC-STANDARD.md`（ARD-EL） |
 | 0.6.0 | 2026-12-28 | spec-organize 改用脚本：Mode A、Mode B 两张图重画，Mode C、每个模式都适用的规则、撞名、拆分文档和两节 Lint 检查的说明跟着改；Design 写明固定的步骤由脚本做，spec-pipeline 只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.7.0 | 2026-12-28 | Mode B 的图：旧的 docs/adr 只报告，用户同意后由 Mode C 搬。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.7.1 | 2026-12-28 | 清理的两张图：tracker 是 spec-ticket 用的那个，也可以是本地文件（the-super-lab #147） |

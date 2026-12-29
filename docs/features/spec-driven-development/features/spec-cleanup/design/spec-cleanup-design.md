@@ -47,7 +47,8 @@ last_verified: 2026-12-14
    符号链接算引用了它指向的文件。
 2. 这个仓库所有分支的提交信息。审查报告就是靠提交信息里的 `Spec-Review:` 一行被引用的。
 3. tracker 里没有关闭的 issue 的正文和评论。带 `feature:spec-cleanup` 标签的不算：清理功能自己的 issue 会列出候选，那不是留下它们的理由。
-   tracker 是哪个仓库由参数给出；没给时读 `tracker:` 那一行，先找项目的 `AGENTS.local.md`（它没写时是 `CLAUDE.local.md`），再找 `~/.claude/CLAUDE.md`；那一行只写 `github` 时，就是这个仓库自己（看 `origin` 的地址）。要把没关闭的 issue 全部读完（`gh` 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。
+   tracker 是哪个由参数给出；没给时，就是 spec-ticket 的脚本在主工作目录里找到的那个：GitHub 仓库，或本地文件的文件夹。要把没关闭的 issue 全部读完（`gh` 默认只给前 30 个），清单开头写上读了多少个 issue、多少条评论。
+   本地的 tracker 里，每个没有完成的工单、调研题（wayfinder 的 brief）或地图文件算一个 issue，评论就写在文件里。文件夹还不存在，就是还没有 issue。
 
 大小写、文字编码和网址编码不影响匹配，各种写法怎么认，见 `skills/spec-organize/spec_cleanup_scan.py`。
 匹配时先找完整的相对路径。只出现文件名、而这个名字在仓库里唯一时，也算引用。
@@ -63,7 +64,9 @@ last_verified: 2026-12-14
 这些文件要等用它的网页清掉之后，下一次扫描才列出来。
 `raw/` 里面如果有另一个 git 仓库，整个跳过。
 带锚点或行号的引用，记下它指向文件的哪一部分，给 DSGN-F 用。
-tracker 查不到（没登录或没有网络）时，清单开头写明“没有查 tracker”，执行脚本拒绝按这份清单删除（QUES-D）。
+tracker 查不到（没登录、没有网络，或者不能确定是哪一个）时，清单开头写明“没有查 tracker”，执行脚本拒绝按这份清单删除（QUES-D）。
+自己找到的本地 tracker，只有 `ww tracker resolve`（walter-worker 说出 tracker 的命令）说是本地、又没有附带提醒时才算确定：GitHub 仓库用不了时它也答本地，而那个仓库里的 issue 可能正引用着这个文件。
+`AGENTS.local.md` 的 `tracker:` 行和它的答案不一样时，也算不能确定。
 
 **DSGN-E 候选分四类（PRD-B、PRD-E、PRD-F、PRD-G）。** 扫描把每个旧文件归到下面一类：
 
@@ -223,3 +226,4 @@ agent 要做的步骤（DSGN-F、DSGN-G）写成 `skills/spec-organize/CLEANUP.m
 | 0.5.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.6.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
 | 0.7.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |
+| 0.8.0 | 2026-12-28 | DSGN-D：tracker 改由 spec-ticket 的脚本找，本地文件的 tracker 也查；不能确定是哪一个时按查不到处理（the-super-lab #147） |
