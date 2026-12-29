@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 7658c6d2 -->
+<!-- SDD reader · source .md · git 0f5b1476 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2567,7 +2567,7 @@ flowchart TD
   start([&quot;开始：用户要清理 raw 或 research，&lt;br/&gt;或者 docs/state/spec-cleanup 下面&lt;br/&gt;有一份清理清单在等&quot;])
   k1[[&quot;1. 扫描：python3 spec_cleanup_scan.py REPO&lt;br/&gt;（它只读；它为每个 worktree 打印&lt;br/&gt;一份清单的路径）&quot;]]
   nt{&quot;有清单写着「没有查 tracker」吗？&quot;}
-  fixT[&quot;这样的清单不能用：用 gh 登录，&lt;br/&gt;或者传 --tracker OWNER/REPO&quot;]
+  fixT[&quot;这样的清单不能用：照扫描打印的原因处理&lt;br/&gt;（例如用 gh 登录），或者用 --tracker&lt;br/&gt;指定 tracker&quot;]
   k2[&quot;2. 读清单上「内容已读」一格为空的&lt;br/&gt;每个文本文件&lt;br/&gt;（见「清理：第 2 步，一行」一节）&quot;]
   k3[&quot;3. 「部分清理」而且「保留」一格为空的行&lt;br/&gt;（见「清理：第 3、4 步，一行」一节）&quot;]
   k4[&quot;4. 「可能被引用」的行&lt;br/&gt;（见「清理：第 3、4 步，一行」一节）&quot;]
@@ -2679,7 +2679,7 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：运行 spec_cleanup_scan.py REPO&quot;])
-  trk{&quot;读得到 tracker 里未关闭的 issue 吗&lt;br/&gt;（gh、--tracker 或 --issues）？&quot;}
+  trk{&quot;确定是哪个 tracker（spec-ticket 用的那个，&lt;br/&gt;或 --tracker、--issues 给的），&lt;br/&gt;而且读得到里面未关闭的 issue 吗？&quot;}
   mark[&quot;每份清单都标上「没有查 tracker」：&lt;br/&gt;可以读，但不能用来删除&quot;]
   each[&quot;对每个 worktree：看 feature 的 raw 或&lt;br/&gt;research 下面的每个文件&quot;]
   site{&quot;这个文件属于一个导出的&lt;br/&gt;网页目录吗？&quot;}
@@ -3060,6 +3060,11 @@ flowchart TD
 <td>0.7.0</td>
 <td>2026-12-28</td>
 <td>Mode B 的图：旧的 docs/adr 只报告，用户同意后由 Mode C 搬。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.7.1</td>
+<td>2026-12-28</td>
+<td>清理的两张图：tracker 是 spec-ticket 用的那个，也可以是本地文件（the-super-lab #147）</td>
 </tr>
 </tbody></table>
 </div>

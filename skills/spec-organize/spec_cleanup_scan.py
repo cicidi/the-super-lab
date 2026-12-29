@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """List old, uncited files under raw/ and research/ as candidates for a cleanup (spec-cleanup DSGN-A).
 
-usage: spec_cleanup_scan.py [REPO] [--tracker OWNER/REPO] [--issues FILE]
+usage: spec_cleanup_scan.py [REPO] [--tracker OWNER/REPO|FOLDER] [--issues FILE]
 
 Reads only. The one thing it writes is the candidate list of each worktree:
 docs/state/spec-cleanup/<date>-candidates.md. Nothing in a list takes effect until a
 person confirms rows and runs spec_cleanup_apply.py in a terminal.
+Without --tracker the tracker is the one spec-ticket works with (GitHub issues or local files).
 --issues reads the open issues from a JSON file instead of asking GitHub (used by the tests).
 """
 
@@ -15,12 +16,14 @@ import argparse
 import fnmatch
 import hashlib
 import html
+import io
 import json
 import os
 import re
 import subprocess
 import sys
 import unicodedata
+from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
@@ -41,7 +44,10 @@ STOP = set(" \t\r\n()<>[]{}\"'`|*,;:!?#=，。、；：！？（）《》「」�
 WHOLE, PART, DUP, MOVE, MAYBE = "整份可删", "部分清理", "重复", "先搬再清", "可能被引用"
 COLUMNS = ("类别", "路径", "大小", "最后改动", "为什么", "引用", "引用校验", "提到它的那句话", "建议", "保留", "校验和", "内容已读", "确认")
 NO_TRACKER = "没有查 tracker"
-OWN_LABEL = "feature:spec-cleanup"  # this feature's own issues name the candidates; that is no reason to keep them
+NO_FOLDER = "还没有这个文件夹"
+ALSO = "；另加 "  # before the folder of local tickets that was read next to GitHub
+OWN = "spec-cleanup"
+OWN_LABEL = f"feature:{OWN}"  # this feature's own issues name the candidates; that is no reason to keep them
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -192,33 +198,145 @@ class Checkout:
 # --- references ---------------------------------------------------------------------------
 
 
-def tracker_name(repo: Path) -> str | None:
-    """The repo of the `tracker:` line of the project, else of the global one (DSGN-D); `github` alone is this repo."""
-    for path in (repo / "AGENTS.local.md", repo / "CLAUDE.local.md", Path.home() / ".claude/CLAUDE.md"):
-        match = re.search(r"(?m)^tracker:[ \t]*(\S+)", read_text(path) or "")
-        if match:
-            if match[1] == "github":
-                url = subprocess.run(["git", "-C", str(repo), "remote", "get-url", "origin"], capture_output=True, text=True).stdout
-                here = re.search(r"github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?/?$", url.strip())
-                return here[1] if here else None
-            return match[1].removeprefix("github:") if match[1].startswith("github:") else None
-    return None
+def spec_ticket():
+    """The part of spec-ticket's script that knows the tracker and the offline setting. It works on the folder it is called in.
+    None when this skill's folder was copied without the rest of the-super-lab."""
+    tools = Path(__file__).resolve().parents[2] / "tools"
+    sys.path.insert(0, str(tools))
+    try:
+        import sdd_tracker_store
+    except ImportError:
+        print(f"{tools} 里没有 spec-ticket 的脚本，不知道 tracker 是哪个，也不知道能不能联网；"
+              "请运行装好的 the-super-lab 里的这个脚本；本地的 tracker 也可以用 --tracker <文件夹> 指定", file=sys.stderr)
+        return None
+    return sdd_tracker_store
 
 
-def load_issues(tracker: str | None, issues_file: Path | None) -> tuple[list[tuple[str, str]], str] | None:
-    """([(name, text of one open issue with its comments)], a line for the list); None when unreachable."""
+def kept_here() -> Path:
+    """Where walter-worker keeps tickets on this machine, also those of a GitHub tracker while gh is not logged in."""
+    return spec_ticket().ww_folder.folder() / "tracker"
+
+
+def github_allowed(checkouts: tuple[Path, ...]) -> bool:
+    """Whether GitHub may be asked for work in these checkouts (CONVENTIONS.md, Offline). When not, why is said on stderr."""
+    store, here = spec_ticket(), Path.cwd()
+    try:
+        for root in checkouts if store else ():
+            os.chdir(root)
+            if file := store.offline():
+                print(f"{file} 里的 `offline:` 行不让这台机器联网，所以没有问 GitHub", file=sys.stderr)
+                return False
+    finally:
+        os.chdir(here)
+    return bool(store)
+
+
+def tracker_name(repo: Path, asked_in: Path | None = None, beside_github: bool = False) -> str | None:
+    """The tracker spec-ticket works with in this checkout (DSGN-D): owner/repo, or the folder of the local tickets.
+    None when it cannot be reached or is not certain; why is said on stderr. `asked_in`: the checkout that is cleaned,
+    when it is another one of the same repository; an `offline:` line there counts too. `beside_github`: this is a linked
+    checkout and the main one is on GitHub, so the local tickets are read anyway."""
+    store, here, said, project = spec_ticket(), Path.cwd(), io.StringIO(), os.environ.get("CLAUDE_PROJECT_DIR")
+    if not store:
+        return None
+    try:
+        os.chdir(asked_in or repo)
+        offline = store.offline()
+        os.chdir(repo)
+        if offline and not store.offline():
+            os.environ["CLAUDE_PROJECT_DIR"] = str(asked_in)  # offline() reads the files of this folder after those of the current one
+            if not store.offline():
+                sys.exit(f"The line `offline:` in {offline} keeps this machine offline, and {repo} says that it is not.")
+        with redirect_stdout(said):
+            found = store.open_tracker(OWN)
+            # walter-worker does not read AGENTS.local.md yet and skips a line with text after the value. A line that it would have
+            # taken before the place its answer comes from, and that names another tracker, was not read: then nothing is certain.
+            asked = store.run("ww", "tracker", "resolve", "--project", str(repo))
+            try:
+                source = json.loads(asked.stdout).get("source")
+            except (ValueError, AttributeError):
+                source = None
+            files = (*store.private_files(repo), Path.home() / ".claude/CLAUDE.md")
+            files = files[:{"project-settings": 1, "project": 2, "settings": 2}.get(source, 3)]
+            for file in files:
+                try:
+                    file.read_bytes()
+                except (FileNotFoundError, NotADirectoryError):
+                    pass
+                except OSError as why:
+                    sys.exit(f"A `tracker:` line may stand in a file that cannot be read: {why}")
+            if any(re.search(r"(?m)^tracker:[ \t]*\S", store._COMMENT.sub("", store.without_fences(read_text(f) or ""))) for f in files):
+                line = store._from_line(repo)
+                if line["kind"] != ("github" if found.repo else "local") or found.repo and store.GitHub(line["repo"], "", "").repo != found.repo:
+                    sys.exit(f"`ww tracker resolve` answers {found.repo or 'local files'}, but the first `tracker:` line of AGENTS.local.md, "
+                             f"CLAUDE.local.md and ~/.claude/CLAUDE.md says {line['kind']} {line['repo']}. Name the right one with --tracker.")
+        # Local files also stand in for a GitHub tracker that was refused or not found; then something is said about it.
+        # Beside GitHub it is enough that no line names a tracker, when walter-worker, which could name one, is not installed.
+        known = ("Warning: ", "`ww tracker resolve` gave no answer") if beside_github and asked.returncode == 127 else "Warning: "
+        if not found.repo and any(not line.startswith(known) for line in said.getvalue().splitlines()):
+            return None
+        return found.repo or str(found.dir.parent)
+    except SystemExit as why:
+        said.write(f"{why}\n")
+        return None
+    finally:
+        os.chdir(here)
+        if project is None:
+            os.environ.pop("CLAUDE_PROJECT_DIR", None)
+        else:
+            os.environ["CLAUDE_PROJECT_DIR"] = project
+        print(said.getvalue(), end="", file=sys.stderr)
+
+
+def local_issues(folder: Path) -> list[tuple[str, str]]:
+    """[(name, text)] of the open tickets, briefs and maps of a local tracker, each a file that holds its comments.
+    An OSError says that something in it cannot be read."""
+    def stop(error: OSError):
+        raise error
+    texts = []
+    for at, dirs, names in os.walk(folder, onerror=stop, followlinks=True):
+        if Path(at) == folder:
+            dirs[:] = [d for d in dirs if d != OWN]
+        for path in [Path(at) / name for name in sorted(names)]:
+            path.stat()  # a link that leads nowhere stands among the files, also when it stood for a folder
+            if path.suffix != ".md":
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if not re.search(r"(?m)^Status:[ \t]*(?:done|resolved|out-of-scope)\b", "".join(text.split("\n\n")[1:2])):
+                texts.append((f"issue {path.relative_to(folder).as_posix()}", text))
+    return texts
+
+
+def load_issues(tracker: str | None, issues_file: Path | None, checkouts: tuple[Path, ...],
+                may_lack: bool = False) -> tuple[list[tuple[str, str]], str] | None:
+    """([(name, text of one open issue with its comments)], a line for the list); None when unreachable, and why is said on stderr.
+    `checkouts`: an `offline:` line in one of them keeps GitHub from being asked. `may_lack`: walter-worker names this folder, so when it is not there, no ticket was made yet."""
     if issues_file:
         data = [i for i in json.loads(issues_file.read_text(encoding="utf-8")) if i.get("state", "open").lower() == "open"]
         where = str(issues_file)
     else:
         if not tracker:
             return None
+        if os.path.isabs(tracker):
+            folder = Path(tracker)
+            try:
+                if may_lack and folder.parent.is_dir() and not folder.is_symlink() and not folder.exists():
+                    return [], f"{tracker}，读了 0 个没有关闭的 issue（{NO_FOLDER}）"
+                found = local_issues(folder)
+            except OSError as why:
+                print(f"读不了本地的 tracker：{why}", file=sys.stderr)
+                return None
+            return found, f"{tracker}，读了 {len(found)} 个没有关闭的 issue"
+        if not github_allowed(checkouts):
+            return None
         try:
             pages = [json.loads(subprocess.run(
                 ["gh", "api", "--paginate", "--slurp", f"repos/{tracker}/{what}"],
                 capture_output=True, check=True, timeout=300).stdout)
                 for what in ("issues?state=open&per_page=100", "issues/comments?per_page=100")]
-        except (OSError, subprocess.SubprocessError, ValueError):
+        except (OSError, subprocess.SubprocessError, ValueError) as why:
+            said = (getattr(why, "stderr", None) or b"").decode("utf-8", "replace").strip()
+            print(f"gh 没有给出 {tracker} 的 issue：{said or why}", file=sys.stderr)
             return None
         data = [i for page in pages[0] for i in page]
         by_number: dict[int, list] = {}
@@ -230,8 +348,17 @@ def load_issues(tracker: str | None, issues_file: Path | None) -> tuple[list[tup
     data = [i for i in data if OWN_LABEL not in [label["name"] for label in i.get("labels") or []]]
     texts = [(f"issue #{i['number']}", "\n".join([i.get("title") or "", i.get("body") or ""]
               + [c.get("body") or "" for c in i.get("comments") or []])) for i in data]
-    count = sum(len(i.get("comments") or []) for i in data)
-    return texts, f"{where}，读了 {len(data)} 个没有关闭的 issue、{count} 条评论"
+    count, more = sum(len(i.get("comments") or []) for i in data), ""
+    if not issues_file:
+        folder = kept_here()
+        try:
+            if folder.is_symlink() or folder.exists():
+                kept = local_issues(folder)
+                texts, more = texts + kept, f"{ALSO}{folder} 里的 {len(kept)} 个"
+        except OSError as why:
+            print(f"读不了留在本地的工单：{why}", file=sys.stderr)
+            return None
+    return texts, f"{where}，读了 {len(data)} 个没有关闭的 issue、{count} 条评论{more}"
 
 
 def citing_texts(checkouts: list[Checkout]) -> dict[str, list[tuple[str, str]]]:
@@ -701,7 +828,19 @@ def render(root: Path, tracker: str | None, rows, similar, folder_files, now: da
 def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None) -> list[Path]:
     repo = Path(git(repo, "rev-parse", "--show-toplevel").strip())
     checkouts = [Checkout(p, i == 0) for i, p in enumerate(worktrees(repo))]
-    issues = load_issues(tracker or tracker_name(checkouts[0].root), issues_file)
+    main, by_hand = checkouts[0].root, tracker or issues_file
+    name = tracker or (None if issues_file else tracker_name(main, repo))
+    issues = load_issues(name, issues_file, (repo, main), may_lack=not tracker)
+    # The issues are those of the main checkout's tracker. A linked checkout may name another one, whose issues nobody read.
+    unread = False
+    for co in checkouts[1:] if issues and not by_hand else ():
+        own = tracker_name(co.root, beside_github=not os.path.isabs(name))
+        if own not in (name, str(kept_here())):
+            unread = True
+            print(f"{co.root} 的 tracker 是 {own or '不能确定的'}，主工作目录的是 {name}，只读了后一个；"
+                  "请用 --tracker 写明要查哪一个", file=sys.stderr)
+    if unread:
+        issues = None
     refs = Refs(checkouts, issues[0] if issues else [])
     now, written = datetime.now(), []
     for co in checkouts:
@@ -727,7 +866,7 @@ def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("repo", nargs="?", type=Path, default=Path.cwd())
-    parser.add_argument("--tracker", help="repo whose open issues count as references")
+    parser.add_argument("--tracker", help="repo, or folder of local tickets, whose open issues count as references")
     parser.add_argument("--issues", type=Path, help="JSON file with the issues, instead of GitHub")
     args = parser.parse_args()
     scan(args.repo, args.tracker, args.issues)

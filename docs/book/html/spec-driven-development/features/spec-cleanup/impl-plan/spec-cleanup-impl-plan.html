@@ -45,7 +45,7 @@
 </ul>
 <a id="impl-a--扫描命令"></a><h3 id="IMPL-A"><a id="impl-a"></a><a class="id-ref" href="#IMPL-A">IMPL-A</a> — 扫描命令</h3>
 <p><strong>状态：</strong> 已完成 2026-12-14（分支 feat/spec-cleanup）</p>
-<p><strong>目标：</strong> 写扫描脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_scan.py"><code>skills/spec-organize/spec_cleanup_scan.py</code></a>，只读。 它接收仓库路径，按 design 的 <a href="../design/spec-cleanup-design.html">DSGN-B</a> 找文件，按 <a href="../design/spec-cleanup-design.html">DSGN-C</a> 算多旧，按 <a href="../design/spec-cleanup-design.html">DSGN-D</a> 查引用（包括同名文件、目录和网页目录的规则；网页目录是装着导出的网页和它的样式、图片的目录），按 <a href="../design/spec-cleanup-design.html">DSGN-E</a> 和 <a href="../design/spec-cleanup-design.html">DSGN-H</a> 分类，按 <a href="../design/spec-cleanup-design.html">DSGN-I</a> 写出清单。 查 tracker 用 <code>gh</code>；读哪个仓库、读到哪里为止、查不到时怎么办，也按 <a href="../design/spec-cleanup-design.html">DSGN-D</a>。</p>
+<p><strong>目标：</strong> 写扫描脚本 <a href="../../../../../../../skills/spec-organize/spec_cleanup_scan.py"><code>skills/spec-organize/spec_cleanup_scan.py</code></a>，只读。 它接收仓库路径，按 design 的 <a href="../design/spec-cleanup-design.html">DSGN-B</a> 找文件，按 <a href="../design/spec-cleanup-design.html">DSGN-C</a> 算多旧，按 <a href="../design/spec-cleanup-design.html">DSGN-D</a> 查引用（包括同名文件、目录和网页目录的规则；网页目录是装着导出的网页和它的样式、图片的目录），按 <a href="../design/spec-cleanup-design.html">DSGN-E</a> 和 <a href="../design/spec-cleanup-design.html">DSGN-H</a> 分类，按 <a href="../design/spec-cleanup-design.html">DSGN-I</a> 写出清单。 GitHub 上的 tracker 用 <code>gh</code> 查；读哪个 tracker、读到哪里为止、查不到时怎么办，也按 <a href="../design/spec-cleanup-design.html">DSGN-D</a>。</p>
 <p><strong>依赖：</strong> 无。<strong>挡住：</strong> <a class="id-ref" href="#IMPL-B">IMPL-B</a>、<a class="id-ref" href="#IMPL-C">IMPL-C</a>、<a class="id-ref" href="#IMPL-E">IMPL-E</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a>。</p>
 <p class="impl-verify"><strong>Verify:</strong> test-plan 的 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-A">TST-A</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-I">TST-I</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Q">TST-Q</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-Z">TST-Z</a> 到 <a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AD">TST-AD</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AF">TST-AF</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AG">TST-AG</a>、<a class="id-ref" href="../test-plan/spec-cleanup-test-plan.html#TST-AL">TST-AL</a> 通过。</p>
 <a id="impl-b--执行命令"></a><h3 id="IMPL-B"><a id="impl-b"></a><a class="id-ref" href="#IMPL-B">IMPL-B</a> — 执行命令</h3>
@@ -132,6 +132,11 @@
 <td>0.1.2</td>
 <td>2026-12-27</td>
 <td>按 <a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-EK">ARD-EK</a>（SDD 的决定）删减：<a class="id-ref" href="#IMPL-A">IMPL-A</a> 到 <a class="id-ref" href="#IMPL-D">IMPL-D</a>、<a class="id-ref" href="#IMPL-F">IMPL-F</a> 去掉动手时的提醒，<a class="id-ref" href="#IMPL-B">IMPL-B</a> 里哪些清单要拒绝的那句移到 design 的 <a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>，<a class="id-ref" href="#IMPL-E">IMPL-E</a> 去掉预览和试算的细节，Global Constraints 里重复 design 的话改成引用；状态、依赖和 Verify 没有动；按例外做（<a class="id-ref" href="../../../decision-history/spec-driven-development-decision-history.html#ARD-ED">ARD-ED</a>；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#IMPL-A">IMPL-A</a>：tracker 不一定在 GitHub 上（the-super-lab #147）</td>
 </tr>
 </tbody></table></div>
       </div>

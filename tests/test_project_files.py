@@ -31,7 +31,9 @@ CASES = [
 
 @pytest.fixture
 def project(world):  # noqa: F811
-    """Put exactly these private files into the checkout."""
+    """Put exactly these private files into the checkout. walter-worker gives no answer, so they decide about the tracker."""
+    world.set(world.ww_file, tracker=None)
+
     def put(files: dict) -> Path:
         (world.repo / OLD).unlink()
         for name, text in files.items():
@@ -41,11 +43,15 @@ def project(world):  # noqa: F811
 
 
 @pytest.mark.parametrize("files, found", CASES)
-def test_the_tracker_and_the_feature_are_found(project, files, found):
+def test_the_tracker_and_the_feature_are_found(project, capsys, files, found):
     root = project(files)
     tracker = sdd_tracker_store._from_line(root)
     assert (tracker["kind"], tracker["repo"]) == (("github", "me/tracker") if found else ("local", ""))
     assert sdd_tracker_issues.active_feature(root) == (("demo", "me/tracker#1") if found else ("", ""))
+    assert spec_cleanup_scan.tracker_name(root) is None  # offline is on, so GitHub may not be asked
+    assert ("`offline:`" in capsys.readouterr().err) == found
+    for name, text in files.items():
+        (root / name).write_text(text.replace("offline: true", "offline: false"))
     assert spec_cleanup_scan.tracker_name(root) == ("me/tracker" if found else None)
 
 
@@ -59,7 +65,7 @@ def test_a_new_file_does_not_hide_the_local_tracker_of_the_old_one(project, worl
 
 
 def test_an_empty_line_does_not_take_its_value_from_the_next_one(project):
-    root = project({NEW: "tracker:\noffline: true\n\n## Active Feature: demo\n\nTracker issue:\n\n> text\n", OLD: THIS})
+    root = project({NEW: "tracker:\noffline: false\n\n## Active Feature: demo\n\nTracker issue:\n\n> text\n", OLD: THIS})
     assert spec_cleanup_scan.tracker_name(root) == "me/tracker"
     assert sdd_tracker_store._from_line(root)["repo"] == "me/tracker"
     assert sdd_tracker_issues.active_feature(root) == ("demo", "me/tracker#1")
