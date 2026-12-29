@@ -194,8 +194,7 @@ class Checkout:
 
 def tracker_name(repo: Path) -> str | None:
     """The repo of the `tracker:` line of the project, else of the global one (DSGN-D); `github` alone is this repo."""
-    new, old = repo / "AGENTS.local.md", repo / "CLAUDE.local.md"  # the new name first (CONVENTIONS.md, Project Files)
-    for path in (old if old.is_file() and not new.is_file() else new, Path.home() / ".claude/CLAUDE.md"):
+    for path in (repo / "AGENTS.local.md", repo / "CLAUDE.local.md", Path.home() / ".claude/CLAUDE.md"):
         match = re.search(r"(?m)^tracker:\s*(\S+)", read_text(path) or "")
         if match:
             if match[1] == "github":

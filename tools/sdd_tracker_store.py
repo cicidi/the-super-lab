@@ -45,10 +45,9 @@ def checkout() -> Path:
         "The current folder is in no git repository. Go to the checkout you work in and run it again."))
 
 
-def private_file(root: Path) -> Path:
-    """The project's private context: AGENTS.local.md, or CLAUDE.local.md where only the old name exists (CONVENTIONS.md, Project Files)."""
-    new, old = root / "AGENTS.local.md", root / "CLAUDE.local.md"
-    return old if old.is_file() and not new.is_file() else new
+def private_files(root: Path) -> list[Path]:
+    """The project's private context, the new name first: what the first file does not say, the second may (CONVENTIONS.md, Project Files)."""
+    return [root / name for name in ("AGENTS.local.md", "CLAUDE.local.md")]
 
 
 def who() -> str:
@@ -84,7 +83,7 @@ def _seconds(text: str) -> int:
 def _from_line(root: Path) -> dict:
     """The answer of `ww tracker resolve` for a machine without it: the first `tracker:` line, else local."""
     value = "local"
-    for path in (private_file(root), Path.home() / ".claude/CLAUDE.md"):
+    for path in (*private_files(root), Path.home() / ".claude/CLAUDE.md"):
         text = _COMMENT.sub("", without_fences(path.read_text(encoding="utf-8"))) if path.is_file() else ""
         if line := re.search(r"(?m)^tracker:[ \t]*(\S+)", text):
             value = line[1]
@@ -109,8 +108,8 @@ def open_tracker(feature: str) -> GitHub | Local:
     except ValueError:
         found = None
     if not isinstance(found, dict):
-        print(f"`ww tracker resolve` gave no answer, so the `tracker:` line of {private_file(root).name} or ~/.claude/CLAUDE.md counts, "
-              "else the local tracker.")
+        print("`ww tracker resolve` gave no answer, so the first `tracker:` line of AGENTS.local.md, CLAUDE.local.md and "
+              "~/.claude/CLAUDE.md counts, else the local tracker.")
         found = _from_line(root)
     if found.get("message"):
         print(found["message"])
