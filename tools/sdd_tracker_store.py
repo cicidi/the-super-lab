@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 from calendar import timegm
+from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/spec-organize/tests"))
@@ -51,11 +52,20 @@ def private_files(root: Path) -> list[Path]:
     return [root / name for name in ("AGENTS.local.md", "CLAUDE.local.md")]
 
 
+@cache
+def _unread(path: Path) -> None:
+    """Said once per run, and not on stdout, which holds the form of a handoff."""
+    print(f"cannot read {path}: an `offline:` or `tracker:` line in it does not count", file=sys.stderr)
+
+
 def _text(path: Path) -> str:
     """What the file holds; "" when it is not there or cannot be read, as for hooks/offline.sh and `ww`."""
     try:
         return path.read_text(encoding="utf-8", errors="replace")
+    except (FileNotFoundError, NotADirectoryError):
+        return ""
     except OSError:
+        _unread(path)
         return ""
 
 

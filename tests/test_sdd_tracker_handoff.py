@@ -138,16 +138,19 @@ def test_a_byte_that_is_not_utf8_does_not_hide_the_offline_line(world, run):
 @pytest.mark.parametrize("closed", [".claude/CLAUDE.md", ".claude"])
 @pytest.mark.parametrize("line", ["", "offline: true\n\n"])
 def test_a_global_file_that_cannot_be_read_does_not_count(world, run, closed, line):
-    """The hook passes over it too."""
+    """The hook passes over it too. One line on stderr says so; `run` gives stderr after stdout, which stays as it is without the file."""
     world.use_local()
     world.file("CLAUDE.local.md", f"{line}## Active Feature: demo\n")
-    world.file("../home/.claude/CLAUDE.md", "offline: true\ntracker: github\n")
+    code, plain = run("handoff", "--start")
+    assert code == 0 and "cannot read" not in plain
+    file = world.file("../home/.claude/CLAUDE.md", "offline: true\ntracker: github\n").resolve()
     path = world.base / "home" / closed
     path.chmod(0)
     try:
-        assert run("handoff", "--start")[0] == 0
+        code, said = run("handoff", "--start")
     finally:
         path.chmod(0o755)
+    assert code == 0 and said == f"{plain}cannot read {file}: an `offline:` or `tracker:` line in it does not count\n"
 
 
 def test_offline_a_tracker_that_ww_does_not_know_stays_local(world, run):
