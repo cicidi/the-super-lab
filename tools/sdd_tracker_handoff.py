@@ -11,7 +11,7 @@ from pathlib import Path
 import ww_folder
 from sdd_tracker_docs import blocking, feature_dir, standing
 from sdd_tracker_issues import holds, is_brief, is_main, main_issue, named, need_feature, tracker_line
-from sdd_tracker_store import NO_FEATURE, Local, checkout, git, now, run, who, written
+from sdd_tracker_store import NO_FEATURE, Local, checkout, git, now, offline, run, who, written
 
 HINT = "<fill in"  # what a line that nobody filled in still holds
 FIELDS = {"phase": "Create | Map | Converge | Downstream", "本次做了": "3 to 6 items, results not steps",
@@ -31,13 +31,25 @@ def _phase(main: dict | None) -> str:
     return found[1] if found else ""
 
 
-def _unfinished() -> str:
+def _unmerged(tracker, remotes: str) -> list[str]:
+    """The open pull requests of this branch. GitHub is asked only when it may be, and when the tracker or a remote is there."""
+    if offline():
+        return ["open pull requests: UNKNOWN, offline is on"]
+    if not tracker.repo and not re.search(r"(?im)^\S+\t(?:[\w+]+://)?(?:[^@/\s]+@)?[^@/:\s]*github[^@/:\s]*[:/]", remotes):
+        return ["open pull requests: UNKNOWN, no remote has github in its host name"]
+    prs = run("gh", "pr", "list", "--head", who().split(" @ ")[0], "--state", "open", "--json", "url")
+    return [f"not merged: {p['url']}" for p in json.loads(prs.stdout)] if prs.returncode == 0 else ["open pull requests: UNKNOWN, gh gave no answer"]
+
+
+def _unfinished(tracker) -> str:
     """Uncommitted, unpushed and unmerged work, from git and GitHub."""
     changed = len(git("status", "--short").splitlines())
+    found = [f"{changed} files not committed"] * bool(changed)
+    remotes = git("remote", "-v")
+    if not remotes:
+        return "; ".join([*found, "no remote"])
     ahead = git("rev-list", "--count", "HEAD", "--not", "--remotes")
-    prs = run("gh", "pr", "list", "--head", who().split(" @ ")[0], "--state", "open", "--json", "url")
-    found = [f"{changed} files not committed"] * bool(changed) + [f"{ahead} commits not pushed"] * (ahead not in ("", "0"))
-    found += [f"not merged: {p['url']}" for p in json.loads(prs.stdout)] if prs.returncode == 0 else ["open pull requests: UNKNOWN, gh gave no answer"]
+    found += [f"{ahead} commits not pushed"] * (ahead not in ("", "0")) + _unmerged(tracker, remotes)
     return "; ".join(found) or "无"
 
 
@@ -46,7 +58,7 @@ def _form(tracker) -> str:
     mine = [i for i in tracker.items() if i["open"] and not is_main(i) and holds(i).startswith(f"{me} ")]
     folder = feature_dir(root, tracker.feature)
     known = {"phase": _phase(main_issue(tracker)), "已认领没做完": "、".join(f"{i['ref']}（Note: {HINT}: what is left>）" for i in mine) or "无",
-             "没提交、没推送或没合并的改动": _unfinished(), "阻塞中的问题": "; ".join(blocking(root, folder) if folder else []) or "无",
+             "没提交、没推送或没合并的改动": _unfinished(tracker), "阻塞中的问题": "; ".join(blocking(root, folder) if folder else []) or "无",
              "文件在哪": f"branch and worktree {me}, folder {root}" + (f", documents {folder}" if folder else "")}
     lines = [f"- {name}: {known.get(name) or f'{HINT}: {hint}>'}" for name, hint in FIELDS.items()]
     session = os.environ.get("CLAUDE_CODE_SESSION_ID")

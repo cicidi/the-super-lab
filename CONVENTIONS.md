@@ -250,7 +250,8 @@ one too. When it is on:
 The tracker is a setting of its own: `tracker: local` keeps the tickets on the machine.
 In Claude Code the plugin's hook `hooks/offline.sh` also refuses `WebSearch` and `WebFetch`
 in the whole session while the setting is on. Everything else, such as `gh`, `curl` or
-a script, is held back only by this rule, and so is every tool in OpenCode and Cursor.
+a script, is held back only by this rule, and so is every tool in OpenCode and Cursor; only
+`tools/sdd_tracker.py` stops by itself, before its first `gh`, when the tracker is on GitHub.
 The conversation itself still goes to the model's provider.
 
 ## Prohibited

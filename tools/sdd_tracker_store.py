@@ -7,6 +7,7 @@ are not completed, comments [(time, text)].
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -50,6 +51,17 @@ def private_files(root: Path) -> list[Path]:
     return [root / name for name in ("AGENTS.local.md", "CLAUDE.local.md")]
 
 
+def offline() -> Path | None:
+    """The file whose `offline:` line keeps this machine from sending anything out (CONVENTIONS.md, Offline), read as hooks/offline.sh reads it."""
+    root = checkout()
+    project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or root)
+    for path in (*private_files(root), *private_files(project), Path.home() / ".claude/CLAUDE.md"):
+        line = re.search(r"(?im)^offline:(.*)$", path.read_text(encoding="utf-8", errors="replace")) if path.is_file() else None
+        if line:
+            return path if line[1].strip().lower() != "false" else None
+    return None
+
+
 def who() -> str:
     """What stands in a claim: the branch and the folder's name, never the full path."""
     return f"{git('branch', '--show-current') or 'no-branch'} @ {checkout().name}"
@@ -84,7 +96,7 @@ def _from_line(root: Path) -> dict:
     """The answer of `ww tracker resolve` for a machine without it: the first `tracker:` line, else local."""
     value = "local"
     for path in (*private_files(root), Path.home() / ".claude/CLAUDE.md"):
-        text = _COMMENT.sub("", without_fences(path.read_text(encoding="utf-8"))) if path.is_file() else ""
+        text = _COMMENT.sub("", without_fences(path.read_text(encoding="utf-8", errors="replace"))) if path.is_file() else ""
         if line := re.search(r"(?m)^tracker:[ \t]*(\S+)", text):
             value = line[1]
             break
@@ -102,6 +114,12 @@ def open_tracker(feature: str) -> GitHub | Local:
     root = checkout()
     if feature and not re.fullmatch(r"\w[\w.-]*", feature):
         sys.exit(f"`{feature}` is no feature name. Give the name of its folder under docs/features, such as spec-ticket.")
+    file = offline()
+    stop = (f"The tracker is on GitHub, and the line `offline:` in {file} keeps this machine offline: this script asked GitHub nothing and sent nothing. "
+            "Do not run it again. Tell the user, and write what it would have sent, such as a handoff, into a local file. "
+            "Only the user changes that line, or writes `tracker: local` to keep the tickets on this machine.")
+    if file and _from_line(root)["kind"] == "github":  # before ww, which may ask GitHub for the name of the repository
+        sys.exit(stop)
     asked = run("ww", "tracker", "resolve", "--project", str(root))
     try:
         found = json.loads(asked.stdout) if asked.returncode == 0 else None
@@ -114,6 +132,8 @@ def open_tracker(feature: str) -> GitHub | Local:
     if found.get("message"):
         print(found["message"])
     if found["kind"] == "github":
+        if file:
+            sys.exit(stop)
         return GitHub(found["repo"], found["host_label"], feature)
     if found["kind"] == "jira":
         sys.exit("The tracker is Jira, which this script does not write to. Do the step by hand as the Jira part of the spec-ticket skill says.")
