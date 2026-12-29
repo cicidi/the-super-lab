@@ -22,7 +22,7 @@ from checks.frontmatter import without_fences  # noqa: E402
 
 BRIEFS = ("research", "prototype", "grilling", "task")
 TIME = "%Y-%m-%dT%H:%M:%SZ"
-NO_FEATURE = ("No feature is active in CLAUDE.local.md; a new worktree starts without one. Ask the user which one it is, then run "
+NO_FEATURE = ("No feature is active in AGENTS.local.md (old name: CLAUDE.local.md); a new worktree starts without one. Ask the user which one it is, then run "
               "`ww feature activate <name>` here (with --create when the name is new), or add --feature <name> to every command.")
 FIELDS = """number title url state stateReason body labels(first:50){nodes{name}} parent{number}
 blockedBy(first:50){nodes{number state stateReason}} blocking(first:50){nodes{number title state}}
@@ -43,6 +43,12 @@ def git(*args: str) -> str:
 def checkout() -> Path:
     return Path(git("rev-parse", "--show-toplevel") or sys.exit(
         "The current folder is in no git repository. Go to the checkout you work in and run it again."))
+
+
+def private_file(root: Path) -> Path:
+    """The project's private context: AGENTS.local.md, or CLAUDE.local.md where only the old name exists (CONVENTIONS.md, Project Files)."""
+    new, old = root / "AGENTS.local.md", root / "CLAUDE.local.md"
+    return old if old.is_file() and not new.is_file() else new
 
 
 def who() -> str:
@@ -78,7 +84,7 @@ def _seconds(text: str) -> int:
 def _from_line(root: Path) -> dict:
     """The answer of `ww tracker resolve` for a machine without it: the first `tracker:` line, else local."""
     value = "local"
-    for path in (root / "CLAUDE.local.md", Path.home() / ".claude/CLAUDE.md"):
+    for path in (private_file(root), Path.home() / ".claude/CLAUDE.md"):
         text = _COMMENT.sub("", without_fences(path.read_text(encoding="utf-8"))) if path.is_file() else ""
         if line := re.search(r"(?m)^tracker:[ \t]*(\S+)", text):
             value = line[1]
@@ -103,7 +109,7 @@ def open_tracker(feature: str) -> GitHub | Local:
     except ValueError:
         found = None
     if not isinstance(found, dict):
-        print("`ww tracker resolve` gave no answer, so the `tracker:` line of CLAUDE.local.md or ~/.claude/CLAUDE.md counts, "
+        print(f"`ww tracker resolve` gave no answer, so the `tracker:` line of {private_file(root).name} or ~/.claude/CLAUDE.md counts, "
               "else the local tracker.")
         found = _from_line(root)
     if found.get("message"):

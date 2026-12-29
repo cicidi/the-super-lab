@@ -8,7 +8,7 @@ from pathlib import Path
 
 import ww_folder
 from sdd_tracker_docs import parent_body, web_base
-from sdd_tracker_store import NO_FEATURE, checkout, run
+from sdd_tracker_store import NO_FEATURE, checkout, private_file, run
 
 HOURS = 24  # a claim ends after that
 
@@ -65,8 +65,8 @@ def waits_for(issue: dict) -> str:
 
 
 def active_feature(root: Path) -> tuple[str, str]:
-    """The active feature in CLAUDE.local.md and its `Tracker issue:`; "" for what it does not say."""
-    path = root / "CLAUDE.local.md"
+    """The active feature in the private file and its `Tracker issue:`; "" for what it does not say."""
+    path = private_file(root)
     block = re.search(r"(?m)^## Active Feature: *(\S+)[^\n]*\n((?:(?!## ).*\n?)*)", path.read_text(encoding="utf-8")) if path.is_file() else None
     line = re.search(r"(?m)^Tracker issue:\s*(\S+)", block[2]) if block else None
     return block[1] if block else "", line[1] if line else ""
@@ -78,7 +78,7 @@ def need_feature(tracker) -> None:
 
 
 def _recorded(root: Path, feature: str) -> str:
-    """The main issue that the feature's record names: CLAUDE.local.md for the active feature, else walter-worker's own file."""
+    """The main issue that the feature's record names: the private file for the active feature, else walter-worker's own file."""
     active, issue = active_feature(root)
     file = ww_folder.folder() / f"features/{feature}.yaml"
     if active == feature or not file.is_file():

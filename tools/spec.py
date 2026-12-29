@@ -30,7 +30,7 @@ usage: spec.py new <feature> <type> [--part NAME] [--topic NAME] [--dry-run] [--
 Names, reasons and whether a decision is recorded at all come from the user; the tool refuses to go on without them.
 The text of one call is at most 10 lines and 200 characters, as for any edit; add more with Edit afterwards.
 The walter-worker dashboard counts marks written here, because it reads the files. It does not learn from this tool
-which feature a session works on: that comes from the Edit and Write tools, from commits, and from CLAUDE.local.md.
+which feature a session works on: that comes from the Edit and Write tools, from commits, and from AGENTS.local.md.
 Exit 0: done, or nothing to do. 1: refused with the reason, or `index --check` found a difference. 2: wrong usage.
 """
 from __future__ import annotations
