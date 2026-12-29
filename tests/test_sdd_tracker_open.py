@@ -8,7 +8,7 @@ import sys
 import pytest
 from test_sdd_tracker_fakes import ROOT, run, world  # noqa: F401  (it also puts tools/ on the path)
 
-from sdd_tracker_store import BLOCKER, LINKS, GitHub
+from sdd_tracker_store import BLOCKER, LINKS, PARENT, GitHub
 
 FIXTURES = ROOT / "skills/spec-ticket/tests/fixtures"
 PLAN = "docs/features/{0}/impl-plan/{0}-impl-plan.md"
@@ -343,14 +343,33 @@ def test_an_issue_without_its_links_is_named_with_the_lines_that_repair_it(world
     assert (world.issues()["3"]["parent"], world.issues()["3"]["waits"]) == ("2", ["1"]) and len(world.issues()) == 3
 
 
+def test_a_blocker_that_is_named_twice_is_added_once(world, run):
+    world.issue("first"), world.issue("[demo] feature")
+    world.set(world.gh_file, old=True)
+    assert small(world, run, "1", "1")[0] == 0 and world.issues()["3"]["waits"] == ["1"]
+
+
+def test_each_link_that_failed_has_its_own_reason(world, run):
+    n = world.issue("[demo] feature")
+    world.set(world.gh_file, old=True, refuses="addSubIssue")
+    tracker = GitHub("me/tracker", "host:box", "demo")
+    world.issue("first"), world.issue("second", waits=["2"])
+    with pytest.raises(SystemExit) as stop:
+        tracker._link("3", [(PARENT, n), (BLOCKER, "2")])
+    said = str(stop.value.code)
+    assert "its parent #1: could not connect" in said and re.search(r"its blocker #2: .*already been taken", said)
+    assert "were not done" not in said
+
+
 def test_a_rerun_opens_a_ticket_without_its_parent_no_second_time_and_names_it(world, run):
     put(world, "basic")
     world.set(world.gh_file, old=True, refuses="addSubIssue")
     assert run("open", "basic", "--yes")[0] == 1 and len(world.issues()) == 2
     world.set(world.gh_file, refuses="", lag=2)  # the search does not find the new ticket yet, also after the wait
     assert run("open", "basic", "--yes")[0] == 0 and len(world.issues()) == 5
-    code, said = run("open", "basic", "--yes")
-    assert code == 0 and "the ticket of IMPL-A has no parent" in said and said.count("has no parent") == 1
+    for more in (["--yes"], []):
+        code, said = run("open", "basic", *more)
+        assert code == 0 and "the ticket of IMPL-A has no parent" in said and said.count("has no parent") == 1
     subprocess.run(re.search(r"gh api graphql .*", said)[0], shell=True, check=True)
     assert world.issues()["2"]["parent"] == "1" and "has no parent" not in run("open", "basic", "--yes")[1]
 

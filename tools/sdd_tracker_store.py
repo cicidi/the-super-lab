@@ -174,6 +174,14 @@ def open_tracker(feature: str) -> GitHub | Local:
 # ── GitHub ──────────────────────────────────────────────────────────────────
 
 
+class Refused(SystemExit):
+    """gh ended with an error; `said` is its own text."""
+
+    def __init__(self, why: str, said: str):
+        super().__init__(why)
+        self.said = said
+
+
 class Unlinked(SystemExit):
     """The issue `number` is there, without its parent or one of its blockers."""
 
@@ -197,7 +205,8 @@ class GitHub:
             if older and re.match(r"unknown flag: --(parent|blocked-by|add-blocked-by)\b", done.stderr):
                 return older()
             old = " This needs gh 2.48.0 or newer." if "unknown flag" in done.stderr else ""
-            sys.exit(f"GitHub refused `gh {' '.join(args[:3])}`; the steps after it were not done. It said: {done.stderr.strip()}{old}")
+            said = done.stderr.strip() + old
+            raise Refused(f"GitHub refused `gh {' '.join(args[:3])}`; the steps after it were not done. It said: {said}", said)
         return done.stdout
 
     def _issue(self, *args: str, text: str | None = None, older: Callable[[], str] | None = None) -> str:
@@ -273,7 +282,7 @@ class GitHub:
             print("This machine has no name, so the issue gets no `host:` label.")
         labels = self._labels(f"feature:{self.feature}", *([self.host] if self.host else []), *own)
         new = ("create", "--title", title, "--body-file", "-", *(x for name in labels for x in ("--label", name)))
-        links = [(PARENT, parent)] * bool(parent) + [(BLOCKER, b) for b in blockers]
+        links = [(PARENT, parent)] * bool(parent) + [(BLOCKER, b) for b in dict.fromkeys(blockers)]  # GitHub refuses the same edge a second time
         url = self._issue(*new, *(["--parent", parent] if parent else []), *(["--blocked-by", ",".join(blockers)] if blockers else []), text=body,
                           older=lambda: self._create_then_link(new, body, links))
         return url.strip().rsplit("/", 1)[-1]
@@ -324,18 +333,17 @@ class GitHub:
 
     def _link(self, number: str, links: list[tuple[str, str]]) -> str:
         """Give an issue that is there its parent and blockers, for a gh before 2.94.0. Each is tried before it stops."""
-        failed, why = [], ""
+        failed = []
         for link, other in links:
             try:
                 self.gh("api", "graphql", "-f", f"issue={self._node(number)}", "-f", f"other={self._node(other)}", "-f", f"query={LINKS[link]}")
-            except SystemExit as stop:
-                failed.append((link, other))
-                why = stop.code
+            except Refused as stop:
+                failed.append((link, other, stop.said))
         if failed:
-            raise Unlinked(number, f"The issue https://github.com/{self.repo}/issues/{number} is there, but GitHub did not add "
-                           f"{', '.join(f'its {link} #{other}' for link, other in failed)}. Do not open it a second time; running this command again does not add "
-                           "what is missing. Run this first, then go on:\n"
-                           + "\n".join(f"  {self.by_hand(link, number, other)}" for link, other in failed) + f"\n{why}")
+            raise Unlinked(number, f"The issue https://github.com/{self.repo}/issues/{number} is there, but GitHub did not add everything:\n"
+                           + "\n".join(f"- its {link} #{other}: {said}" for link, other, said in failed)
+                           + "\nDo not open it a second time; running this command again does not add what is missing. Run this first, then go on:\n"
+                           + "\n".join(f"  {self.by_hand(link, number, other)}" for link, other, _ in failed))
         return ""
 
     def by_hand(self, link: str, number: str, other: str) -> str:

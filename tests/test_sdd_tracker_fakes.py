@@ -84,7 +84,10 @@ if argv[:2] == ["api", "graphql"]:
     if db["refuses"] and db["refuses"] + "(" in given["query"]: end("could not connect", 1)
     if given["query"].startswith("mutation"):
         i, other = db["issues"][given["issue"].removeprefix("I_")], given["other"].removeprefix("I_")
-        if "addBlockedBy(input:{issueId:$issue,blockingIssueId:$other}" in given["query"]: i["waits"].append(other); end("{}")
+        if "addBlockedBy(input:{issueId:$issue,blockingIssueId:$other}" in given["query"]:
+            if other in i["waits"]:  # GitHub's own words
+                end("gh: An error occurred while adding the blocking issue to the issue. Validation failed: Target issue has already been taken", 1)
+            i["waits"].append(other); end("{}")
         if "addSubIssue(input:{issueId:$other,subIssueId:$issue}" in given["query"]: i["parent"] = other; end("{}")
     key = "subIssues" if "subIssues(" in given["query"] else "issues" if "issues(" in given["query"] else ""
     if not key:

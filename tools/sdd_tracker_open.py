@@ -167,8 +167,6 @@ def _publish(tracker, folder: Path, tasks: dict, order: dict, old: dict[str, str
         for t, number, title in [("_feature", parent, main["title"]), *((t, n, issues[n]["title"]) for t, n in old.items() if n in issues)]:
             if t not in rows:
                 _keep(folder, t, number, title, "found ")
-        for t in (t for t in order if t in old and old[t] in issues and issues[old[t]]["open"] and not issues[old[t]]["parent"]):
-            print(f"Note: the ticket of {t} has no parent. By hand: {tracker.by_hand(PARENT, old[t], parent)}")
     elif not (tracker.dir / "issues/_feature.md").is_file():
         open_parent(tracker, "")
     parent = parent if tracker.repo else "_feature"
@@ -211,6 +209,10 @@ def open_plan(tracker, args) -> None:
             notes.append(f"{t} waits for {b} since both have tickets, and that is not written in the ticket. By hand: " + (
                 f"gh issue edit {old[t]} --add-blocked-by {old[b]} --repo {tracker.repo}\n  or, with a gh before 2.94.0: {tracker.by_hand(BLOCKER, old[t], old[b])}"
                 if tracker.repo else f"the `Blocked by:` line of {issues[old[t]]['url']}"))
+    alone = [t for t in order if tracker.repo and t in old and old[t] in issues and issues[old[t]]["open"] and not issues[old[t]]["parent"]]
+    main = main_issue(tracker) if alone else None
+    notes += [f"the ticket of {t} has no parent. By hand: " + (
+        tracker.by_hand(PARENT, old[t], main["id"]) if main else "`open` with --yes makes the main issue; then run this again for the command") for t in alone]
     notes += [f"no longer in the plan, decide with the user: {named(issues[n])}" for t, n in old.items() if t not in tasks and n in issues and issues[n]["open"]]
     if new and tracker.repo and not tracker.has_label("ready-for-agent"):
         notes.append("the tracker has no label ready-for-agent, so the tickets do not get it")

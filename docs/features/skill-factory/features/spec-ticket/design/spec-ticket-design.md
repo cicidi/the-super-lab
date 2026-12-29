@@ -98,7 +98,7 @@ impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关�
 每个 issue 还带本机的 `host:<机器名>` 标签，查询也按它过滤；机器名从哪里来、过滤留下哪些 issue、没有机器名时怎么办，见 SDD 的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。在这里，没有机器名指 `host_label` 是空的，或 Fallback 时没有 `machine.yaml`、文件里没有 `name:`；遇到时在报告里说明（`host_label` 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 创建：`gh issue create --parent <母工单号> --blocked-by <编号>`，创建时直接带上子工单和依赖关系（DSGN-N）。
 这两个参数和 `gh issue edit --add-blocked-by` 从 gh 2.94.0 起才有。更旧的 `gh` 不认识它们，这时命令先查好上级和挡路的 issue，不带参数建一次，再用 `gh api` 逐条补上（ARD-K）。
-有没补上的，命令就停下，说出是哪张 issue、缺什么，并打印补救的命令。先运行它，再往下做。重跑 `open --yes` 不会再开一张，只再说一遍缺什么，不替你补。
+有没补上的，命令就停下，说出是哪张 issue、缺什么，并打印补救的命令。先运行它，再往下做。重跑 `open`，带不带 `--yes` 都不会再开一张，只再说一遍缺什么，不替你补。
 去掉一条依赖没有退路：命令打印的 `--remove-blocked-by` 要 gh 2.94.0 以上，它自己也这么说。
 旧的自建 GitHub（GHES）服务器没有这两种关系（子工单要 3.17，依赖要 3.19，见 [gh 2.94.0 的发布说明](https://github.com/cli/cli/releases/tag/v2.94.0)）。原来定的退路是在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q），现在没有做：命令停下，打印 GitHub 的原话。
 gh 没装或没登录时，停下并提示，不自动退回本地。
