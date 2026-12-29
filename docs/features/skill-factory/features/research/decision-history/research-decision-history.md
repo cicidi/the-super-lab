@@ -72,6 +72,8 @@ Claude Code 会话按 `~/.claude/history.jsonl` 里会话 id 的前八位引用�
 
 **没有选的做法。** 保留旧写法，靠用户输入 `/research`。把「选方案」也写进第一句：选方案只有 1/4 加载，查资料降到 2/4。
 
+**后来的修改。** 2026-12-28 起描述以 "Use when" 开头，「先加载它」是第二句，触发词仍在后面；重测的次数见 skill-factory 的 [ARD-Q](../../../decision-history/skill-factory-decision-history.md#ard-q)。
+
 **Depends on:** ARD-V
 
 <a id="ard-ab"></a>
@@ -344,3 +346,4 @@ commit 6086424 删掉的有：四类未知的表、实现中的访谈、实现�
 | 0.2.0 | 2026-12-27 | 新增 ARD-AB：worktree 里用哪个项目名搜笔记；小测验存在哪、怎么判分 |
 | 0.2.1 | 2026-12-27 | 用 humanizer-zh 改顺措辞，意思不变 |
 | 0.3.0 | 2026-12-27 | 新增 ARD-AC：描述先写什么时候加载；ARD-V 加一行后来的修改 |
+| 0.3.1 | 2026-12-28 | ARD-AC 加一行后来的修改：描述以 "Use when" 开头（issue #145） |

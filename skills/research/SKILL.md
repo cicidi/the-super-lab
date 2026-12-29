@@ -1,12 +1,12 @@
 ---
 name: research
 description: |
-  Load this FIRST, before you open a file or run a command, whenever something
-  has to be found out: a failing test, an error, a customer complaint or a
-  production problem ("why", "find out why", 测试挂了, 报错, root cause,
-  investigate, debug), or a fact from the docs, the code, past sessions or the
-  web ("look up", "how many", "how does it work", "find out"), also when the
-  answer looks easy. It says what may be changed and how the answer is proven.
+  Use when something has to be found out. Load it first, before you open a file
+  or run a command, also when the answer looks easy: for a failing test, an
+  error, a customer complaint or a production problem ("why", "find out why",
+  测试挂了, 报错, root cause, investigate, debug), or a fact from the docs, the
+  code, past sessions or the web ("look up", "how many", "how does it work",
+  "find out"). It says what may be changed and how the answer is proven.
   The one entry for research: it picks the method itself. Also for grill me,
   interview me, stress-test a plan, "what am I missing", brainstorm, compare
   approaches, which option, design doc, quiz me.
