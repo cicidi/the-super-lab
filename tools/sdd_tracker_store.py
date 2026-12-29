@@ -51,13 +51,20 @@ def private_files(root: Path) -> list[Path]:
     return [root / name for name in ("AGENTS.local.md", "CLAUDE.local.md")]
 
 
+def _text(path: Path) -> str:
+    """What the file holds; "" when it is not there or cannot be read, as for hooks/offline.sh and `ww`."""
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
 def offline() -> Path | None:
     """The file whose `offline:` line keeps this machine from sending anything out (CONVENTIONS.md, Offline), read as hooks/offline.sh reads it."""
     root = checkout()
     project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or root)
     for path in (*private_files(root), *private_files(project), Path.home() / ".claude/CLAUDE.md"):
-        line = re.search(r"(?im)^offline:(.*)$", path.read_text(encoding="utf-8", errors="replace")) if path.is_file() else None
-        if line:
+        if line := re.search(r"(?im)^offline:(.*)$", _text(path)):
             return path if line[1].strip().lower() != "false" else None
     return None
 
@@ -92,14 +99,17 @@ def _seconds(text: str) -> int:
 # ── which tracker ───────────────────────────────────────────────────────────
 
 
-def _from_line(root: Path) -> dict:
-    """The answer of `ww tracker resolve` for a machine without it: the first `tracker:` line, else local."""
-    value = "local"
+def _tracker_line(root: Path) -> str:
+    """The value of the first `tracker:` line, else local."""
     for path in (*private_files(root), Path.home() / ".claude/CLAUDE.md"):
-        text = _COMMENT.sub("", without_fences(path.read_text(encoding="utf-8", errors="replace"))) if path.is_file() else ""
-        if line := re.search(r"(?m)^tracker:[ \t]*(\S+)", text):
-            value = line[1]
-            break
+        if line := re.search(r"(?m)^tracker:[ \t]*(\S+)", _COMMENT.sub("", without_fences(_text(path)))):
+            return line[1]
+    return "local"
+
+
+def _from_line(root: Path) -> dict:
+    """The answer of `ww tracker resolve` for a machine without it, from the `tracker:` line."""
+    value = _tracker_line(root)
     known = re.fullmatch(r"(github|jira|local)|github:([\w.-]+/[\w.-]+)", value)
     if not known:
         sys.exit(f"The line `tracker: {value}` names no known tracker. Write github, github:<owner>/<repo>, jira or local.")
@@ -117,8 +127,8 @@ def open_tracker(feature: str) -> GitHub | Local:
     file = offline()
     stop = (f"The tracker is on GitHub, and the line `offline:` in {file} keeps this machine offline: this script asked GitHub nothing and sent nothing. "
             "Do not run it again. Tell the user, and write what it would have sent, such as a handoff, into a local file. "
-            "Only the user changes that line, or writes `tracker: local` to keep the tickets on this machine.")
-    if file and _from_line(root)["kind"] == "github":  # before ww, which may ask GitHub for the name of the repository
+            "Only the user changes that line, or writes `tracker: local` to keep the tickets on this machine (`ww` may not read AGENTS.local.md yet).")
+    if file and _tracker_line(root).split(":")[0] == "github":  # before ww, which may ask GitHub for the name of the repository
         sys.exit(stop)
     asked = run("ww", "tracker", "resolve", "--project", str(root))
     try:

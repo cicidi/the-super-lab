@@ -215,7 +215,7 @@ tracker 是公开仓库时，交接的正文不发上去，也不为它建母工
 
 - `done` 只能证明有提交，不能证明测试通过，也不查还有没有没提交的文件。
 - 连不上 GitHub 时，交接在发送之前就停下，文字只留在原文件里。
-- 离线开关打开时，只有 `tracker:` 一行写着 GitHub，命令才在问 `ww` 之前停下。仓库写在 walter-worker 自己的设置里时，`ww tracker resolve` 可能先运行 `gh repo view`；它连不上就答 local，命令就写本地文件。这要在 walter-worker 里改。
+- 离线开关打开时，只有 `tracker:` 一行写着 GitHub，命令才在问 `ww` 之前停下。有两种情况，`ww tracker resolve` 可能先运行 `gh repo view`。一是仓库写在 walter-worker 自己的设置里；它连不上就答 local，命令就写本地文件。二是 `AGENTS.local.md` 写着 `tracker: local`，而全局文件只写 `tracker: github`，因为 `ww` 还不读 `AGENTS.local.md`。这要在 walter-worker 里改。
 - 离线开关只写在另一个检出的私有文件里时，命令看不到；新建的 worktree 没有私有文件。写在 `~/.claude/CLAUDE.md` 里，对每个检出都算，除非那个检出自己写了别的值。
 - 每张 issue 只读最后 50 条评论，更早的认领和登记看不到。一张总 issue 下最多 100 个子 issue，这是 [GitHub 的上限](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues)；超过时 GitHub 拒绝，命令打印它的原话。
 - 总 issue 既没有地图标签、标题也不是 `[<f>] feature` 时，`next` 和 `claim` 会把它当成普通工单。

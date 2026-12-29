@@ -1,5 +1,6 @@
 """tools/sdd_tracker.py handoff and resume."""
 
+import os
 import re
 
 import pytest
@@ -133,7 +134,31 @@ def test_a_byte_that_is_not_utf8_does_not_hide_the_offline_line(world, run):
     assert run("handoff", "--start")[0] == 0 and not world.gh_calls()
 
 
-@pytest.mark.parametrize("line",["offline: false\n\n", ""])
+@pytest.mark.skipif(os.geteuid() == 0, reason="root can read every file")
+@pytest.mark.parametrize("closed", [".claude/CLAUDE.md", ".claude"])
+@pytest.mark.parametrize("line", ["", "offline: true\n\n"])
+def test_a_global_file_that_cannot_be_read_does_not_count(world, run, closed, line):
+    """The hook passes over it too."""
+    world.use_local()
+    world.file("CLAUDE.local.md", f"{line}## Active Feature: demo\n")
+    world.file("../home/.claude/CLAUDE.md", "offline: true\ntracker: github\n")
+    path = world.base / "home" / closed
+    path.chmod(0)
+    try:
+        assert run("handoff", "--start")[0] == 0
+    finally:
+        path.chmod(0o755)
+
+
+def test_offline_a_tracker_that_ww_does_not_know_stays_local(world, run):
+    world.use_local()
+    world.set(world.ww_file, tracker={**world.ww("tracker"), "message": "The line 'tracker: gitlab' names no tracker"})
+    world.file("CLAUDE.local.md", "offline: true\ntracker: gitlab\n\n## Active Feature: demo\n")
+    code, said = run("handoff", "--start")
+    assert code == 0 and "names no tracker" in said and not world.gh_calls()
+
+
+@pytest.mark.parametrize("line", ["offline: false\n\n", ""])
 def test_not_offline_a_tracker_on_github_works_as_before(world, run, line):
     n = world.issue("a")
     world.git("remote", "add", "origin", "https://github.com/me/code.git")
