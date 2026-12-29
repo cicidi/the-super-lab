@@ -219,6 +219,13 @@ def tracker_name(repo: Path) -> str | None:
                 source = None
             files = (*store.private_files(repo), Path.home() / ".claude/CLAUDE.md")
             files = files[:{"project-settings": 1, "project": 2, "settings": 2}.get(source, 3)]
+            for file in files:
+                try:
+                    file.read_bytes()
+                except (FileNotFoundError, NotADirectoryError):
+                    pass
+                except OSError as why:
+                    sys.exit(f"A `tracker:` line may stand in a file that cannot be read: {why}")
             if any(re.search(r"(?m)^tracker:[ \t]*\S", store._COMMENT.sub("", store.without_fences(read_text(f) or ""))) for f in files):
                 line = store._from_line(repo)
                 if line["kind"] != ("github" if found.repo else "local") or found.repo and store.GitHub(line["repo"], "", "").repo != found.repo:

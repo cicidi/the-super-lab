@@ -709,6 +709,22 @@ def test_a_line_in_the_new_private_file_that_agrees(repo, line):
     assert "，读了 0 个" in scan_alone(repo, env)[0].read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize("ww", [True, False])
+def test_a_private_file_that_is_not_utf8(repo, ww):
+    put(repo, "AGENTS.local.md", "说明\ntracker: github:mine/tracker\n".encode("gb18030"))
+    target, _ = scan_alone(repo, machine(repo, OPTION, ww=ww))
+    assert "- tracker：mine/tracker，读了 0 个" in target.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("file", [AGENTS, CLAUDE, GLOBAL])
+def test_a_file_that_cannot_be_read_may_name_another_tracker(repo, file):
+    env = machine(repo)
+    path = put(repo.parent, file, "tracker: github:mine/tracker\n")
+    path.chmod(0)
+    target, said = scan_alone(repo, env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and str(path) in said
+
+
 def test_the_cleanup_of_an_installed_plugin_finds_the_tracker(repo):
     root = repo.parent / "my home/plugins/cache/market/the-super-lab/v1"
     for name in ("tools", "skills"):
