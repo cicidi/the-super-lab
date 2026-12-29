@@ -15,7 +15,7 @@ from checks.impl_tasks import _BLOCKS, _DEPS, _TASK, _edge_findings, _ids
 from checks.marks import _FENCE, _STATUS, _STATUS_FORM
 from sdd_tracker_docs import blocking, feature_dir, web_base
 from sdd_tracker_issues import main_issue, must_be_open, named, open_parent
-from sdd_tracker_store import checkout, run
+from sdd_tracker_store import BLOCKER, PARENT, Unlinked, checkout, run
 
 _SAID_DONE = re.compile(r"(?:这一项|本项)已(?:经|于[^。\n]*?)?完成")
 _MARK = re.compile(r"(?m)^[\s*-]*(?:状态|现状|Status)[*\s]*[：:][*\s]*(已完成|done|不做|dropped)?", re.I)
@@ -173,7 +173,11 @@ def _publish(tracker, folder: Path, tasks: dict, order: dict, old: dict[str, str
     now = dict(old)
     for t in (t for t in order if t not in old):
         title = f"[{tracker.feature}] {t} — {tasks[t]['title']}"
-        now[t] = tracker.create(t, title, ticket_body(tasks[t], root, base), parent, [now[b] for b in order[t]])
+        try:
+            now[t] = tracker.create(t, title, ticket_body(tasks[t], root, base), parent, [now[b] for b in order[t]])
+        except Unlinked as half:  # it is there, so it gets its row
+            _keep(folder, t, half.number, title)
+            raise
         if tracker.repo:
             _keep(folder, t, now[t], title)
         print(f"Opened: {t} -> {tracker.issue(now[t])['url']}")
@@ -203,7 +207,12 @@ def open_plan(tracker, args) -> None:
     for t in (t for t in order if t in old and old[t] in issues and issues[old[t]]["open"]):
         for b in (b for b in order[t] if b in old and old[b] not in issues[old[t]]["blockers"]):
             notes.append(f"{t} waits for {b} since both have tickets, and that is not written in the ticket. By hand: " + (
-                f"gh issue edit {old[t]} --add-blocked-by {old[b]} --repo {tracker.repo}" if tracker.repo else f"the `Blocked by:` line of {issues[old[t]]['url']}"))
+                f"gh issue edit {old[t]} --add-blocked-by {old[b]} --repo {tracker.repo}\n  or, with a gh before 2.94.0: {tracker.by_hand(BLOCKER, old[t], old[b])}"
+                if tracker.repo else f"the `Blocked by:` line of {issues[old[t]]['url']}"))
+    alone = [t for t in order if tracker.repo and t in old and old[t] in issues and issues[old[t]]["open"] and not issues[old[t]]["parent"]]
+    main = main_issue(tracker) if alone else None
+    notes += [f"the ticket of {t} has no parent. By hand: " + (
+        tracker.by_hand(PARENT, old[t], main["id"]) if main else "`open` with --yes makes the main issue; then run this again for the command") for t in alone]
     notes += [f"no longer in the plan, decide with the user: {named(issues[n])}" for t, n in old.items() if t not in tasks and n in issues and issues[n]["open"]]
     if new and tracker.repo and not tracker.has_label("ready-for-agent"):
         notes.append("the tracker has no label ready-for-agent, so the tickets do not get it")

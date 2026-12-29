@@ -92,12 +92,15 @@ SDD 仓库（有 `docs/features/spec-driven-development/` 的仓库）里结果�
 已有的工单一律不改，包括标题和正文；只在新 IMPL 挡住旧 IMPL 时，给旧工单补一条阻塞边（见 QUES-E）。
 impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关闭也不修改它的工单（PRD-F）。
 
-**DSGN-I GitHub 适配器。** 用 gh 命令行（2.94 以上，本机 2.101）操作 `github:<owner>/<repo>` 指定的仓库，只写 `github` 时操作当前仓库（PRD-B、ARD-K、ARD-T）。
-查找：`gh issue list --state all --label feature:<f> --json number,title --limit 1000`，按标题精确匹配。
+**DSGN-I GitHub 适配器。** 用 gh 命令行（2.48.0 以上，本机 2.101）操作 `github:<owner>/<repo>` 指定的仓库，只写 `github` 时操作当前仓库（PRD-B、ARD-K、ARD-T）。
+查找：`gh api graphql --paginate --slurp` 按标签 `feature:<f>` 一页页读完，再按编号找（DSGN-S）。`--slurp` 从 gh 2.48.0 起才有，所以最低是这一版。
 每个 issue 都加 `feature:<f>` 标签，IMPL 工单再加 `project:<代码仓库>`；标签不存在时先建（ARD-T）。
 每个 issue 还带本机的 `host:<机器名>` 标签，查询也按它过滤；机器名从哪里来、过滤留下哪些 issue、没有机器名时怎么办，见 SDD 的 [PIPE-H-B](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签)。在这里，没有机器名指 `host_label` 是空的，或 Fallback 时没有 `machine.yaml`、文件里没有 `name:`；遇到时在报告里说明（`host_label` 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。
 创建：`gh issue create --parent <母工单号> --blocked-by <编号>`，创建时直接带上子工单和依赖关系（DSGN-N）。
-旧的自建 GitHub（GHES）不认这些参数。原来定的退路是在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q），现在没有做：命令停下，说要 2.94 以上的 gh。
+这两个参数和 `gh issue edit --add-blocked-by` 从 gh 2.94.0 起才有。更旧的 `gh` 不认识它们，这时命令先查好上级和挡路的 issue，不带参数建一次，再用 `gh api` 逐条补上（ARD-K）。
+有没补上的，命令就停下，说出是哪张 issue、缺什么，并打印补救的命令。先运行它，再往下做。重跑 `open`，带不带 `--yes` 都不会再开一张，只再说一遍缺什么，不替你补。
+去掉一条依赖没有退路：命令打印的 `--remove-blocked-by` 要 gh 2.94.0 以上，它自己也这么说。
+旧的自建 GitHub（GHES）服务器没有这两种关系（子工单要 3.17，依赖要 3.19，见 [gh 2.94.0 的发布说明](https://github.com/cli/cli/releases/tag/v2.94.0)）。原来定的退路是在正文写 `Blocked by: #编号` 和 `Parent: #母工单号` 两行（ARD-Q），现在没有做：命令停下，打印 GitHub 的原话。
 gh 没装或没登录时，停下并提示，不自动退回本地。
 
 **DSGN-J 本地适配器。** 还没有搬家的机器上，`~/.ww` 仍叫 `~/.coworker`，本篇其他地方也一样。每张工单一个文件：`~/.ww/tracker/<f>/issues/IMPL-X-<slug>.md`，和 wayfinder 的本地地图同在仓库外的 `~/.ww/tracker/<f>/` 下（PRD-B、PRD-D、ARD-J；walter-worker install-and-uninstall 的 DSGN-E）。
@@ -947,8 +950,14 @@ flowchart TD
   mkLab[["gh label create NAME --force"]]
   create[["gh issue create：带标题、正文、标签；<br/>有上级时带 --parent，<br/>有挡住它的项时带 --blocked-by"]]
   oldGh{"gh 不认识这些参数吗？"}
-  need(["停止：说明要 gh 2.94 或更新的版本"])
+  bare[["先查上级和挡住它的项，<br/>再不带这些参数建一次"]]
+  bareOk{"都查到了，也建成了吗？"}
+  bareNo(["停止：打印 gh 的原话；<br/>没有建 issue"])
   edge[["add edge：gh issue edit OLD<br/>--add-blocked-by NEW"]]
+  oldEdge{"gh 不认识这个参数吗？"}
+  link[["gh api graphql：逐条补上<br/>上级和挡住它的项"]]
+  lost{"有没补上的吗？"}
+  need(["停止：说出是哪张 issue、缺什么，<br/>打印补救的命令"])
   done(["结束"])
   start --> ok
   ok -->|"否"| stop
@@ -970,9 +979,17 @@ flowchart TD
   lab -->|"否"| create
   mkLab --> create
   create --> oldGh
-  oldGh -->|"是"| need
+  oldGh -->|"是"| bare
   oldGh -->|"否"| done
-  edge --> done
+  bare --> bareOk
+  bareOk -->|"是"| link
+  bareOk -->|"否"| bareNo
+  edge --> oldEdge
+  oldEdge -->|"是"| link
+  oldEdge -->|"否"| done
+  link --> lost
+  lost -->|"是"| need
+  lost -->|"否"| done
 ```
 
 ### 脚本里：总 issue
@@ -1242,6 +1259,7 @@ GitHub 适配器只在一个专门的测试仓库里人工跑一次，不进自�
 `skills/spec-organize/tests/test_tst_af_tracker.py` 查两件事。`SKILL.md` 里留着脚本保证不了的规则，例如先问用户再开工单、脚本拒绝时不绕过去。固定的写法在脚本和 `JIRA.md` 里都对：交接表的十二项、评论的开头。
 
 2026-12-28 又在真的 GitHub 和真的 `ww` 上把七个命令各跑了一遍，都通过；做法见 SDD 的 [IMPL-BT](../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.md#impl-bt--在真的-github-上跑一遍)。
+同一天用 gh 2.93.0 在测试仓库里跑了 DSGN-I 的退路：开出一张母工单和四张工单，其中一张故意少一条依赖，用打印的命令补上了。再加一条已有的依赖，GitHub 会拒绝（「has already been taken」）。
 审查时故意把脚本改坏 26 处，有两处没有测试发现：等 5 秒再查一次（GitHub 的查询会慢几秒），和两个会话同时新建同一个本地文件。
 
 ## Out of Scope
@@ -1352,3 +1370,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.9.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
 | 0.10.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |
 | 0.11.0 | 2026-12-28 | DSGN-C、DSGN-T、DSGN-U 和 Flow：离线开关打开时命令自己不运行 `gh`，以及它的限制；交接表什么时候不查 PR，没有 remote 时写什么（issue #143） |
+| 0.12.0 | 2026-12-28 | DSGN-I 和 Flow：gh 早于 2.94.0 时，上级和依赖用 `gh api` 补上；最低版本改为 2.48.0（issue #141） |

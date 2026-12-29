@@ -101,7 +101,7 @@ tracker 用哪个，由 spec-ticket 的命令决定（SDD pipeline design 的 [P
 "定终点是第一个 challenge"写成了画地图的一步，不是一个 brief（PRD-D），见 QUES-A。
 
 **DSGN-O SDD 一节写什么。** SKILL.md 的 SDD progress record 一节只留下命令代替不了的事：什么时候建地图、每个 phase 是什么意思（Map 里先访谈用户，查资料的 skill 只能帮忙，不能代替访谈）、怎么拆 feature、进入 Downstream 之前判断什么、提交之前问什么。
-建地图、建 brief、认领、关闭这些步骤只写命令的名字。命令没有做的三件事由模型手工做：改地图正文里的 `phase`、迷雾和背景；名字确认以后改标签；给两个已有的 brief 补一条阻塞关系。后两件用 `gh`，要写明 tracker 的仓库，因为它通常不是代码所在的仓库。
+建地图、建 brief、认领、关闭这些步骤只写命令的名字。命令没有做的三件事由模型手工做：改地图正文里的 `phase`、迷雾和背景；名字确认以后改标签；给两个已有的 brief 补一条阻塞关系。后两件用 `gh`，要写明 tracker 的仓库，因为它通常不是代码所在的仓库。补阻塞关系的参数要 gh 2.94.0 以上，更旧的改发 GitHub 的 mutation `addBlockedBy`。SKILL.md 只用一句话说这件事，并写明最低版本（spec-ticket 的 DSGN-I）。
 刚画好的地图在 Map；feature 目录建好以后才进入 Converge，决定从这时起写进 spec，在这之前留在它的 brief 里。建目录用 `ww feature create`，没有 walter-worker、或者它已经认识这个名字时用 `mkdir -p`，因为那时它不建文件夹（agent 2026-12-28 核对过）。
 进入 Downstream 之前运行 `run_spec_checks.py --ready`（SDD 的 spec-checks 写了它查什么）；它查阻塞的问题、缺的文档和 PRD 的五项；只有以 `ready` 开头的行才拦住 Downstream，写成 UNKNOWN 的项不拦，没问过用户的才去问。design 够不够开始实现仍由模型判断。
 提交说明要带哪几行，由 git hook 检查并说明写法；要不要审查必须问用户。
@@ -644,7 +644,7 @@ flowchart TD
   res[["脚本 done N --answer-file FILE --gist LINE：<br/>写下答案，关闭，在 Decisions so far<br/>标题下加一行"]]
   oos[["脚本 done N --out-of-scope WHY：<br/>按 not planned 关闭，在 Out of scope<br/>标题下加一行"]]
   rule["在阻塞关系上它不算已解决：<br/>脚本说出的每个 brief 都要重新划定范围，<br/>或者也划到范围外"]
-  hand["脚本没有的：改地图正文的 phase、迷雾和背景，<br/>给两个已有的 brief 补阻塞关系（gh 命令带上<br/>--repo 和 tracker 的仓库）。手工改：<br/>改之前重新读一遍正文，只改那几行；<br/>正文和评论不一致时以评论为准"]
+  hand["脚本没有的：改地图正文的 phase、迷雾和背景，<br/>给两个已有的 brief 补阻塞关系（gh 命令带上<br/>--repo 和 tracker 的仓库；早于 2.94.0 的<br/>gh 用 gh api graphql）。手工改：<br/>改之前重新读一遍正文，只改那几行；<br/>正文和评论不一致时以评论为准"]
   refuse{"脚本拒绝了吗？"}
   why["照它说的修；不用 gh 绕过去"]
   done(["结束"])
@@ -930,3 +930,4 @@ SKILL.md 引用的 /grilling 曾找不到；2026-11-24 补导到 `skills/grillin
 | 0.9.1 | 2026-12-28 | DSGN-O：Map 里先访谈用户，别的 skill 不能代替访谈。这条规则原来写在 spec-pipeline 里，那几个文件删掉以后由本 skill 写。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.10.0 | 2026-12-28 | 试用后修改 DSGN-O 和 Flow：什么行拦住 Downstream，目录怎么建，谁认领 research brief，决定何时写进 spec，分拣前先存答案。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.10.1 | 2026-12-28 | Out of Scope：引用的 `when_not_to_use` 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 ARD-P） |
+| 0.11.0 | 2026-12-28 | DSGN-O 和 Flow：补阻塞关系时，早于 2.94.0 的 gh 用 `gh api`；写明最低版本（issue #141） |

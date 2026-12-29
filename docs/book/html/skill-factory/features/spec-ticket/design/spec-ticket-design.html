@@ -54,7 +54,7 @@
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 阻塞边。</strong> 甲挡住乙，条件是乙的依赖里写了甲，或者甲的挡住里写了乙；两边取并集（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-C">PRD-C</a>）。 两边写得不一致时照样连，并在报告里列出不一致的地方，供作者修 impl-plan。 依赖指向一个不存在的 IMPL ID 时，跳过这条边并报告。被依赖的 IMPL 已完成时，它不再挡人，这条边也跳过并报告。依赖成环时，停下并报告环上的 IMPL，不开工单。 按依赖顺序一遍开完：被依赖的先开，开后面的工单时前面的编号已经有了，当场就能连边（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-K">ARD-K</a>）。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 对应表。</strong> 只在 github、jira 模式下用（本地模式见 <a class="id-ref" href="#DSGN-J">DSGN-J</a>）；每个 feature 一份，放在 <code>docs/features/&lt;f&gt;/raw/state/spec-ticket-map.md</code>（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-E">ARD-E</a>）。 内容是一张表，列为 IMPL、tracker、工单号或路径、标题、创建日期。 每开成一张工单就立即写一行，所以中途失败后重跑，也不会给已开的再开一张。 这个目录被 git 忽略，换一台机器或重新 clone 时表会丢；丢了靠 <a class="id-ref" href="#DSGN-H">DSGN-H</a> 的按标题查找兜底。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 幂等重跑。</strong> 幂等指同样的输入跑多少次，结果都和跑一次一样（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-E">PRD-E</a>）。 对每条 IMPL，先查对应表；表里没有，再让适配器按 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 的标题去 tracker 上找。 两处都没有才新开。找到的补写进对应表。 已有的工单一律不改，包括标题和正文；只在新 IMPL 挡住旧 IMPL 时，给旧工单补一条阻塞边（见 <a class="id-ref" href="#QUES-E">QUES-E</a>）。 impl-plan 里被删掉或改了文字的 IMPL，只在报告里列出，不关闭也不修改它的工单（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。</p>
-<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> GitHub 适配器。</strong> 用 gh 命令行（2.94 以上，本机 2.101）操作 <code>github:&lt;owner&gt;/&lt;repo&gt;</code> 指定的仓库，只写 <code>github</code> 时操作当前仓库（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-K">ARD-K</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 查找：<code>gh issue list --state all --label feature:&lt;f&gt; --json number,title --limit 1000</code>，按标题精确匹配。 每个 issue 都加 <code>feature:&lt;f&gt;</code> 标签，IMPL 工单再加 <code>project:&lt;代码仓库&gt;</code>；标签不存在时先建（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 每个 issue 还带本机的 <code>host:&lt;机器名&gt;</code> 标签，查询也按它过滤；机器名从哪里来、过滤留下哪些 issue、没有机器名时怎么办，见 SDD 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>。在这里，没有机器名指 <code>host_label</code> 是空的，或 Fallback 时没有 <code>machine.yaml</code>、文件里没有 <code>name:</code>；遇到时在报告里说明（<code>host_label</code> 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。 创建：<code>gh issue create --parent &lt;母工单号&gt; --blocked-by &lt;编号&gt;</code>，创建时直接带上子工单和依赖关系（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 旧的自建 GitHub（GHES）不认这些参数。原来定的退路是在正文写 <code>Blocked by: #编号</code> 和 <code>Parent: #母工单号</code> 两行（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Q">ARD-Q</a>），现在没有做：命令停下，说要 2.94 以上的 gh。 gh 没装或没登录时，停下并提示，不自动退回本地。</p>
+<p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> GitHub 适配器。</strong> 用 gh 命令行（2.48.0 以上，本机 2.101）操作 <code>github:&lt;owner&gt;/&lt;repo&gt;</code> 指定的仓库，只写 <code>github</code> 时操作当前仓库（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-K">ARD-K</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 查找：<code>gh api graphql --paginate --slurp</code> 按标签 <code>feature:&lt;f&gt;</code> 一页页读完，再按编号找（<a class="id-ref" href="#DSGN-S">DSGN-S</a>）。<code>--slurp</code> 从 gh 2.48.0 起才有，所以最低是这一版。 每个 issue 都加 <code>feature:&lt;f&gt;</code> 标签，IMPL 工单再加 <code>project:&lt;代码仓库&gt;</code>；标签不存在时先建（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-T">ARD-T</a>）。 每个 issue 还带本机的 <code>host:&lt;机器名&gt;</code> 标签，查询也按它过滤；机器名从哪里来、过滤留下哪些 issue、没有机器名时怎么办，见 SDD 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a>。在这里，没有机器名指 <code>host_label</code> 是空的，或 Fallback 时没有 <code>machine.yaml</code>、文件里没有 <code>name:</code>；遇到时在报告里说明（<code>host_label</code> 是空的这一种是推断，agent 2026-12-25：把 Fallback「没有机器名就不加标签」用到 JSON 这条路上；walter-worker install-and-uninstall 的 ARD-G、DSGN-E）。 创建：<code>gh issue create --parent &lt;母工单号&gt; --blocked-by &lt;编号&gt;</code>，创建时直接带上子工单和依赖关系（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 这两个参数和 <code>gh issue edit --add-blocked-by</code> 从 gh 2.94.0 起才有。更旧的 <code>gh</code> 不认识它们，这时命令先查好上级和挡路的 issue，不带参数建一次，再用 <code>gh api</code> 逐条补上（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-K">ARD-K</a>）。 有没补上的，命令就停下，说出是哪张 issue、缺什么，并打印补救的命令。先运行它，再往下做。重跑 <code>open</code>，带不带 <code>--yes</code> 都不会再开一张，只再说一遍缺什么，不替你补。 去掉一条依赖没有退路：命令打印的 <code>--remove-blocked-by</code> 要 gh 2.94.0 以上，它自己也这么说。 旧的自建 GitHub（GHES）服务器没有这两种关系（子工单要 3.17，依赖要 3.19，见 <a href="https://github.com/cli/cli/releases/tag/v2.94.0">gh 2.94.0 的发布说明</a>）。原来定的退路是在正文写 <code>Blocked by: #编号</code> 和 <code>Parent: #母工单号</code> 两行（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-Q">ARD-Q</a>），现在没有做：命令停下，打印 GitHub 的原话。 gh 没装或没登录时，停下并提示，不自动退回本地。</p>
 <p><strong id="DSGN-J"><a id="dsgn-j"></a><a class="id-ref" href="#DSGN-J">DSGN-J</a> 本地适配器。</strong> 还没有搬家的机器上，<code>~/.ww</code> 仍叫 <code>~/.coworker</code>，本篇其他地方也一样。每张工单一个文件：<code>~/.ww/tracker/&lt;f&gt;/issues/IMPL-X-&lt;slug&gt;.md</code>，和 wayfinder 的本地地图同在仓库外的 <code>~/.ww/tracker/&lt;f&gt;/</code> 下（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-D">PRD-D</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-J">ARD-J</a>；walter-worker install-and-uninstall 的 DSGN-E）。 slug 是标题转小写后，非 <code>a-z0-9</code> 的连续字符换成一个短横线、去掉首尾短横线；结果为空（如纯中文标题）就省略，文件名为 <code>IMPL-X.md</code>。文件名带 IMPL ID，所以文件名本身就是对应关系，本地模式不用对应表；&quot;查找&quot;就是看文件在不在。 母工单是同目录的 <code>_feature.md</code>；每个 IMPL 文件带一行 <code>Parent: _feature</code>（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 &quot;Blocked by&quot;行写被依赖工单的 IMPL ID 和文件名。这个目录在仓库外，不会被提交。 单独一张工单（<code>ticket</code>，<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-O">PRD-O</a>）放在同一个目录，文件名 <code>TICKET-NN-&lt;slug&gt;.md</code>，NN 是下一个没用过的两位编号；不叫 <code>NN-&lt;slug&gt;.md</code>，因为那是 wayfinder 的 brief。做法由用户 2026-12-25 同意（原 <a class="id-ref" href="#QUES-I">QUES-I</a>），文件名是 agent 定的。</p>
 <p><strong id="DSGN-K"><a id="dsgn-k"></a><a class="id-ref" href="#DSGN-K">DSGN-K</a> Jira 适配器。</strong> 用 Jira REST API v3（curl 调用），连接信息来自环境变量（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-G">PRD-G</a>、<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-I">ARD-I</a>）： JIRA_BASE_URL、JIRA_EMAIL、JIRA_API_TOKEN、JIRA_PROJECT_KEY；缺任何一个就停下，不退回本地。 查找：<code>POST /rest/api/3/search/jql</code> 按项目和标签 <code>spec-ticket-&lt;f&gt;</code> 搜，再按标题精确匹配；不用标题搜，因为它会分词，可能漏（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。 母工单建成 Epic；每张 IMPL 工单的 <code>parent</code> 字段设为这个 Epic（<a class="id-ref" href="#DSGN-N">DSGN-N</a>）。 创建：<code>POST /rest/api/3/issue</code>，正文用 ADF（Atlassian 的 JSON 文档格式），标签 <code>ready-for-agent</code>。 每次运行的第一条阻塞链接建好后读回来核对方向，反了就删掉重建并对调后续链接（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-S">ARD-S</a>）。 阻塞边：开完被挡住的工单，立即用 <code>POST /rest/api/3/issueLink</code> 建类型为 Blocks 的链接。 本机没有 Jira，这一路只对照模拟服务器跑过（Testing Decisions），没有对着真的 Jira 测过，链接方向要先在测试项目里核对（见 Risks）。v3 只适用于云版；自建版不支持（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-P">ARD-P</a>）。</p>
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 运行报告。</strong> 结束时在对话里报告，不写进任何 spec 文档（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 内容有：用了哪个 tracker；新开了哪些工单（IMPL 对工单号）；跳过了哪些已有的； 依赖不一致、指向不存在 ID、被删或改动的 IMPL；以及没打上的标签。</p>
@@ -837,8 +837,14 @@ flowchart TD
   mkLab[[&quot;gh label create NAME --force&quot;]]
   create[[&quot;gh issue create：带标题、正文、标签；&lt;br/&gt;有上级时带 --parent，&lt;br/&gt;有挡住它的项时带 --blocked-by&quot;]]
   oldGh{&quot;gh 不认识这些参数吗？&quot;}
-  need([&quot;停止：说明要 gh 2.94 或更新的版本&quot;])
+  bare[[&quot;先查上级和挡住它的项，&lt;br/&gt;再不带这些参数建一次&quot;]]
+  bareOk{&quot;都查到了，也建成了吗？&quot;}
+  bareNo([&quot;停止：打印 gh 的原话；&lt;br/&gt;没有建 issue&quot;])
   edge[[&quot;add edge：gh issue edit OLD&lt;br/&gt;--add-blocked-by NEW&quot;]]
+  oldEdge{&quot;gh 不认识这个参数吗？&quot;}
+  link[[&quot;gh api graphql：逐条补上&lt;br/&gt;上级和挡住它的项&quot;]]
+  lost{&quot;有没补上的吗？&quot;}
+  need([&quot;停止：说出是哪张 issue、缺什么，&lt;br/&gt;打印补救的命令&quot;])
   done([&quot;结束&quot;])
   start --&gt; ok
   ok --&gt;|&quot;否&quot;| stop
@@ -860,9 +866,17 @@ flowchart TD
   lab --&gt;|&quot;否&quot;| create
   mkLab --&gt; create
   create --&gt; oldGh
-  oldGh --&gt;|&quot;是&quot;| need
+  oldGh --&gt;|&quot;是&quot;| bare
   oldGh --&gt;|&quot;否&quot;| done
-  edge --&gt; done</pre>
+  bare --&gt; bareOk
+  bareOk --&gt;|&quot;是&quot;| link
+  bareOk --&gt;|&quot;否&quot;| bareNo
+  edge --&gt; oldEdge
+  oldEdge --&gt;|&quot;是&quot;| link
+  oldEdge --&gt;|&quot;否&quot;| done
+  link --&gt; lost
+  lost --&gt;|&quot;是&quot;| need
+  lost --&gt;|&quot;否&quot;| done</pre>
 <h4 id="脚本里总-issue">脚本里：总 issue</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
@@ -1086,7 +1100,7 @@ flowchart TD
 <li><a href="../../../../../../../tests/test_sdd_tracker_handoff.py"><code>tests/test_sdd_tracker_handoff.py</code></a>：<code>handoff</code> 和 <code>resume</code>。</li>
 </ul>
 <p><a href="../../../../../../../skills/spec-organize/tests/test_tst_af_tracker.py"><code>skills/spec-organize/tests/test_tst_af_tracker.py</code></a> 查两件事。<code>SKILL.md</code> 里留着脚本保证不了的规则，例如先问用户再开工单、脚本拒绝时不绕过去。固定的写法在脚本和 <a href="../../../../../../../skills/spec-ticket/JIRA.md"><code>JIRA.md</code></a> 里都对：交接表的十二项、评论的开头。</p>
-<p>2026-12-28 又在真的 GitHub 和真的 <code>ww</code> 上把七个命令各跑了一遍，都通过；做法见 SDD 的 <a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#impl-bt--在真的-github-上跑一遍">IMPL-BT</a>。 审查时故意把脚本改坏 26 处，有两处没有测试发现：等 5 秒再查一次（GitHub 的查询会慢几秒），和两个会话同时新建同一个本地文件。</p>
+<p>2026-12-28 又在真的 GitHub 和真的 <code>ww</code> 上把七个命令各跑了一遍，都通过；做法见 SDD 的 <a href="../../../../spec-driven-development/impl-plan/spec-driven-development-impl-plan.html#impl-bt--在真的-github-上跑一遍">IMPL-BT</a>。 同一天用 gh 2.93.0 在测试仓库里跑了 <a class="id-ref" href="#DSGN-I">DSGN-I</a> 的退路：开出一张母工单和四张工单，其中一张故意少一条依赖，用打印的命令补上了。再加一条已有的依赖，GitHub 会拒绝（「has already been taken」）。 审查时故意把脚本改坏 26 处，有两处没有测试发现：等 5 秒再查一次（GitHub 的查询会慢几秒），和两个会话同时新建同一个本地文件。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>双向同步、把工单状态写回 spec（<a class="id-ref" href="../prd/spec-ticket-prd.html#PRD-F">PRD-F</a>）。 重新切分工作（纵向切片）；写 spec 文档（spec-ingest、spec-write）；写代码（implement）。 <code>docs/features/downstream-delivery/</code> 已原地改写为新 skill（spec-ingest 的 <a class="id-ref" href="../../spec-ingest/decision-history/spec-ingest-decision-history.html#ARD-N">ARD-N</a>）；2026-12-25 用户又决定删除，见 skill-factory 的 <a href="../../../decision-history/skill-factory-decision-history.html#ard-m">ARD-M</a>。</p>
 <h3 id="further-notes">Further Notes</h3>
@@ -1428,6 +1442,11 @@ flowchart TD
 <td>0.11.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-C">DSGN-C</a>、<a class="id-ref" href="#DSGN-T">DSGN-T</a>、<a class="id-ref" href="#DSGN-U">DSGN-U</a> 和 Flow：离线开关打开时命令自己不运行 <code>gh</code>，以及它的限制；交接表什么时候不查 PR，没有 remote 时写什么（issue #143）</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-I">DSGN-I</a> 和 Flow：gh 早于 2.94.0 时，上级和依赖用 <code>gh api</code> 补上；最低版本改为 2.48.0（issue #141）</td>
 </tr>
 </tbody></table></div>
       </div>

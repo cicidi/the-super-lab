@@ -60,7 +60,7 @@
 <p><strong id="DSGN-L"><a id="dsgn-l"></a><a class="id-ref" href="#DSGN-L">DSGN-L</a> 流水线。</strong> 顺序是 wayfinder（决定）、spec-ingest（分拣）、spec-write（写）、spec-review（核对）、spec-ticket（开工单）、implement（实现，写代码这一步它转给 auto-tdd）（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-L">PRD-L</a>、<a class="id-ref" href="../decision-history/wayfinder-decision-history.html#ARD-L">ARD-L</a>；最后一步由 agent 改，skill-factory design 的 <a class="id-ref" href="../../../design/skill-factory-design.html#QUES-M">QUES-M</a>）。</p>
 <p><strong id="DSGN-M"><a id="dsgn-m"></a><a class="id-ref" href="#DSGN-M">DSGN-M</a> 出处。</strong> frontmatter 写 <code>source_author: mattpocock</code> 和指向原文件的 <code>source_url</code>（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-A">PRD-A</a>）。</p>
 <p><strong id="DSGN-N"><a id="dsgn-n"></a><a class="id-ref" href="#DSGN-N">DSGN-N</a> 只写在导入 spec 里的需求。</strong> 完整生命周期示例只在导入 spec 第 8 节，SKILL.md 没有（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-I">PRD-I</a>），见 <a class="id-ref" href="#QUES-F">QUES-F</a>。 &quot;先写测试计划，再写实现计划&quot;只约束当时的导入工作，不是 skill 的行为（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-K">PRD-K</a>）。 &quot;定终点是第一个 challenge&quot;写成了画地图的一步，不是一个 brief（<a class="id-ref" href="../prd/wayfinder-prd.html#PRD-D">PRD-D</a>），见 <a class="id-ref" href="#QUES-A">QUES-A</a>。</p>
-<p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> SDD 一节写什么。</strong> SKILL.md 的 SDD progress record 一节只留下命令代替不了的事：什么时候建地图、每个 phase 是什么意思（Map 里先访谈用户，查资料的 skill 只能帮忙，不能代替访谈）、怎么拆 feature、进入 Downstream 之前判断什么、提交之前问什么。 建地图、建 brief、认领、关闭这些步骤只写命令的名字。命令没有做的三件事由模型手工做：改地图正文里的 <code>phase</code>、迷雾和背景；名字确认以后改标签；给两个已有的 brief 补一条阻塞关系。后两件用 <code>gh</code>，要写明 tracker 的仓库，因为它通常不是代码所在的仓库。 刚画好的地图在 Map；feature 目录建好以后才进入 Converge，决定从这时起写进 spec，在这之前留在它的 brief 里。建目录用 <code>ww feature create</code>，没有 walter-worker、或者它已经认识这个名字时用 <code>mkdir -p</code>，因为那时它不建文件夹（agent 2026-12-28 核对过）。 进入 Downstream 之前运行 <code>run_spec_checks.py --ready</code>（SDD 的 spec-checks 写了它查什么）；它查阻塞的问题、缺的文档和 PRD 的五项；只有以 <code>ready</code> 开头的行才拦住 Downstream，写成 UNKNOWN 的项不拦，没问过用户的才去问。design 够不够开始实现仍由模型判断。 提交说明要带哪几行，由 git hook 检查并说明写法；要不要审查必须问用户。</p>
+<p><strong id="DSGN-O"><a id="dsgn-o"></a><a class="id-ref" href="#DSGN-O">DSGN-O</a> SDD 一节写什么。</strong> SKILL.md 的 SDD progress record 一节只留下命令代替不了的事：什么时候建地图、每个 phase 是什么意思（Map 里先访谈用户，查资料的 skill 只能帮忙，不能代替访谈）、怎么拆 feature、进入 Downstream 之前判断什么、提交之前问什么。 建地图、建 brief、认领、关闭这些步骤只写命令的名字。命令没有做的三件事由模型手工做：改地图正文里的 <code>phase</code>、迷雾和背景；名字确认以后改标签；给两个已有的 brief 补一条阻塞关系。后两件用 <code>gh</code>，要写明 tracker 的仓库，因为它通常不是代码所在的仓库。补阻塞关系的参数要 gh 2.94.0 以上，更旧的改发 GitHub 的 mutation <code>addBlockedBy</code>。SKILL.md 只用一句话说这件事，并写明最低版本（spec-ticket 的 <a class="id-ref" href="../../spec-ticket/design/spec-ticket-design.html#DSGN-I">DSGN-I</a>）。 刚画好的地图在 Map；feature 目录建好以后才进入 Converge，决定从这时起写进 spec，在这之前留在它的 brief 里。建目录用 <code>ww feature create</code>，没有 walter-worker、或者它已经认识这个名字时用 <code>mkdir -p</code>，因为那时它不建文件夹（agent 2026-12-28 核对过）。 进入 Downstream 之前运行 <code>run_spec_checks.py --ready</code>（SDD 的 spec-checks 写了它查什么）；它查阻塞的问题、缺的文档和 PRD 的五项；只有以 <code>ready</code> 开头的行才拦住 Downstream，写成 UNKNOWN 的项不拦，没问过用户的才去问。design 够不够开始实现仍由模型判断。 提交说明要带哪几行，由 git hook 检查并说明写法；要不要审查必须问用户。</p>
 <h3 id="flow">Flow</h3>
 <p>本节画出这个 skill 从开始到结束的每一步和每一个分支。图按 2026-12-28 的 <a href="../../../../../../../import-skills/wayfinder/SKILL.md"><code>import-skills/wayfinder/SKILL.md</code></a> 画成。「脚本」指 spec-ticket 的 <a href="../../../../../../../tools/sdd_tracker.py"><code>tools/sdd_tracker.py</code></a>，它里面的步骤画在 spec-ticket design 的 <a href="../../spec-ticket/design/spec-ticket-design.html#flow">Flow</a> 里。要改这个 skill 的流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。「没有写」表示 <code>SKILL.md</code> 没有说这个分支怎么走。</p>
@@ -530,7 +530,7 @@ flowchart TD
   res[[&quot;脚本 done N --answer-file FILE --gist LINE：&lt;br/&gt;写下答案，关闭，在 Decisions so far&lt;br/&gt;标题下加一行&quot;]]
   oos[[&quot;脚本 done N --out-of-scope WHY：&lt;br/&gt;按 not planned 关闭，在 Out of scope&lt;br/&gt;标题下加一行&quot;]]
   rule[&quot;在阻塞关系上它不算已解决：&lt;br/&gt;脚本说出的每个 brief 都要重新划定范围，&lt;br/&gt;或者也划到范围外&quot;]
-  hand[&quot;脚本没有的：改地图正文的 phase、迷雾和背景，&lt;br/&gt;给两个已有的 brief 补阻塞关系（gh 命令带上&lt;br/&gt;--repo 和 tracker 的仓库）。手工改：&lt;br/&gt;改之前重新读一遍正文，只改那几行；&lt;br/&gt;正文和评论不一致时以评论为准&quot;]
+  hand[&quot;脚本没有的：改地图正文的 phase、迷雾和背景，&lt;br/&gt;给两个已有的 brief 补阻塞关系（gh 命令带上&lt;br/&gt;--repo 和 tracker 的仓库；早于 2.94.0 的&lt;br/&gt;gh 用 gh api graphql）。手工改：&lt;br/&gt;改之前重新读一遍正文，只改那几行；&lt;br/&gt;正文和评论不一致时以评论为准&quot;]
   refuse{&quot;脚本拒绝了吗？&quot;}
   why[&quot;照它说的修；不用 gh 绕过去&quot;]
   done([&quot;结束&quot;])
@@ -1022,6 +1022,11 @@ flowchart TD
 <td>0.10.1</td>
 <td>2026-12-28</td>
 <td>Out of Scope：引用的 <code>when_not_to_use</code> 字段已移到正文，改称 When NOT to Use 一节（skill-builder 的 <a class="id-ref" href="../../skill-builder/decision-history/skill-builder-decision-history.html#ARD-P">ARD-P</a>）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-O">DSGN-O</a> 和 Flow：补阻塞关系时，早于 2.94.0 的 gh 用 <code>gh api</code>；写明最低版本（issue #141）</td>
 </tr>
 </tbody></table></div>
       </div>

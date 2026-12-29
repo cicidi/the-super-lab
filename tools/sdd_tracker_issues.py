@@ -52,7 +52,7 @@ def waits_for(issue: dict) -> str:
     for ref, state in issue["waits"]:
         if state in ("NOT_PLANNED", "DUPLICATE"):
             # The tracker is seldom the repository of the code, so the command names it.
-            way = (f"gh issue edit {issue['id']} --remove-blocked-by {ref.lstrip('#')} --repo {'/'.join(issue['url'].split('/')[3:5])}"
+            way = (f"gh issue edit {issue['id']} --remove-blocked-by {ref.lstrip('#')} --repo {'/'.join(issue['url'].split('/')[3:5])}, with gh 2.94.0 or newer"
                    if issue["ref"].startswith("#") else "the `Blocked by:` line of its file")
             said.append(f"{ref}, which was closed as not planned: change what {issue['ref']} asks and drop the blocker ({way}), "
                         "or rule it out of scope too")

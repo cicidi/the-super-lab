@@ -34,7 +34,7 @@ def end(text="", code=0):
 def node(n):
     i = db["issues"][n]
     small = lambda k: {"number": int(k), "title": db["issues"][k]["title"], "state": db["issues"][k]["state"], "stateReason": db["issues"][k]["reason"]}
-    return {"number": int(n), "title": i["title"], "url": f"https://github.com/me/tracker/issues/{n}", "state": i["state"],
+    return {"id": f"I_{n}", "number": int(n), "title": i["title"], "url": f"https://github.com/me/tracker/issues/{n}", "state": i["state"],
             "stateReason": i["reason"], "body": i["body"], "labels": {"nodes": [{"name": x} for x in i["labels"]]},
             "parent": {"number": int(i["parent"])} if i["parent"] else None,
             "blockedBy": {"nodes": [small(k) for k in i["waits"]]},
@@ -47,6 +47,9 @@ def comment(n, body):
         db["issues"][n]["comments"].insert(-1, [stamp(), db.pop("rival")])
         db["rival"] = ""
 
+new = [a for a in argv if a in ("--parent", "--blocked-by", "--add-blocked-by")]
+if db["old"] and new:  # as gh 2.93.0 says it, before it sends anything
+    end(f"unknown flag: {new[0]}\n\nUsage:  gh issue {argv[1]} [flags]\n", 1)
 if db["down"] and argv[0] != "repo":
     end("could not connect", 1)
 body = sys.stdin.read() if opt("--body-file") == "-" else opt("--body")
@@ -58,6 +61,7 @@ if argv[:2] == ["label", "list"]: end(json.dumps([{"name": x} for x in db["label
 if argv[:2] == ["label", "create"]: db["labels"].append(argv[2]); end()
 if argv[:2] == ["pr", "list"]: end(json.dumps([{"url": u} for u in db["prs"] if opt("--head") in ("", "work")]))  # no name: no filter
 if argv[:2] == ["issue", "create"]:
+    if db["refuses"] == "create": end("could not connect", 1)
     n = str(max(map(int, db["issues"]), default=0) + 1)
     missing = set(opt("--label", True)) - set(db["labels"])
     if missing: end(f"could not add label: {missing} not found", 1)
@@ -65,6 +69,7 @@ if argv[:2] == ["issue", "create"]:
                        "parent": opt("--parent"), "waits": [x for x in opt("--blocked-by").split(",") if x], "comments": []}
     end(f"https://github.com/me/tracker/issues/{n}\n")
 if argv[1] == db["refuses"]: end("could not connect", 1)
+if argv[:2] == ["issue", "view"] and opt("--json") == "id" and opt("-q") == ".id": end(node(argv[2])["id"] + "\n")
 if argv[:2] == ["issue", "comment"]: comment(argv[2], body); end()
 if argv[:2] == ["issue", "close"]:
     db["issues"][argv[2]].update(state="CLOSED", reason="NOT_PLANNED" if opt("--reason") == "not planned" else "COMPLETED"); end()
@@ -76,6 +81,14 @@ if argv[:2] == ["issue", "edit"]:
     end()
 if argv[:2] == ["api", "graphql"]:
     given = dict(x.split("=", 1) for x in opt("-f", True) + opt("-F", True))
+    if db["refuses"] and db["refuses"] + "(" in given["query"]: end("could not connect", 1)
+    if given["query"].startswith("mutation"):
+        i, other = db["issues"][given["issue"].removeprefix("I_")], given["other"].removeprefix("I_")
+        if "addBlockedBy(input:{issueId:$issue,blockingIssueId:$other}" in given["query"]:
+            if other in i["waits"]:  # GitHub's own words
+                end("gh: An error occurred while adding the blocking issue to the issue. Validation failed: Target issue has already been taken", 1)
+            i["waits"].append(other); end("{}")
+        if "addSubIssue(input:{issueId:$other,subIssueId:$issue}" in given["query"]: i["parent"] = other; end("{}")
     key = "subIssues" if "subIssues(" in given["query"] else "issues" if "issues(" in given["query"] else ""
     if not key:
         if given["number"] not in db["issues"]: end("gh: Could not resolve to an Issue with the number of " + given["number"], 1)
@@ -117,7 +130,7 @@ class World:
         self.gh_file, self.ww_file = base / "gh.json", base / "ww.json"
         self.local = base / "home/.ww/tracker/demo"
         self.set(self.gh_file, issues={}, labels=["ready-for-agent"], calls=[], prs=[], visibility="PRIVATE", code="me/code", rival="",
-                 lag=0, down=False, refuses="")
+                 lag=0, down=False, refuses="", old=False)
         self.set(self.ww_file, calls=[], handoffs=[], fails=0, sent="On the tracker: me/tracker#1", show="Last handoff",
                  tracker={"kind": "github", "repo": "me/tracker", "path": str(self.local.parent), "host_label": "host:box", "message": ""})
 
