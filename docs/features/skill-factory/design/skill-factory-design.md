@@ -149,6 +149,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 开关是一行 `offline: true`，写在项目的私有文件（DSGN-BV），或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
 规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`github-issue-reporter` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
 在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
+只有 `sdd_tracker.py` 是例外，它自己会挡：离线开关不会把 tracker 换成本地的，所以 tracker 在 GitHub 上时它停下，不运行 `gh`（[spec-ticket](../features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-C）。
 
 **DSGN-BV 项目的两个文件（PRD-Z）。**
 每个项目有两个给 agent 读的文件。私有的一个不进 git，写着正在做的 feature、总 issue、`tracker:` 和 `offline:`；共用的一个写项目的规则，进 git。
@@ -288,3 +289,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.9.0 | 2026-12-28 | 加 DSGN-BV：项目的两个文件；DSGN-BU 改用新名字（PRD-Z、issue #138） |
 | 0.10.0 | 2026-12-28 | DSGN-BV：一项一项先新后旧地找，新文件不挡住旧文件；写进 `AGENTS.md` 而 Claude Code 读不到时告诉用户（issue #138） |
 | 0.11.0 | 2026-12-28 | DSGN-BV：不在两个共用的文件之间移动或删除内容（issue #138） |
+| 0.12.0 | 2026-12-28 | DSGN-BU：写明离线开关打开而 tracker 在 GitHub 上时怎么办（issue #143） |

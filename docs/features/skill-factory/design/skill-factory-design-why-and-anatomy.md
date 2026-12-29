@@ -102,7 +102,7 @@ frontmatter 是 SKILL.md 开头两行 `---` 之间的 YAML 元数据，agent 靠
 `description` 以 "Use when" 开头，写触发条件，不写流程。
 先概括它管哪一类请求，再写几句用户平时会说的话，中文和英文都写。
 必须赶在 agent 动手之前加载的 skill，再写一句先加载它、再打开文件或运行命令（[ARD-Q](../decision-history/skill-factory-decision-history.md#ard-q)）。
-现在有 3 个不是这样开头的：`research` 按自己的决定先写什么时候加载（[research 的 ARD-AC](../features/research/decision-history/research-decision-history.md#ard-ac)），另外 2 个是 `spec-organize` 和 `spec-pipeline`。
+只供查阅的 `spec-organize` 和 `spec-pipeline` 除外，它们以 "Not an entry skill" 开头。`tools/check_skills.py` 检查开头，这两个名字写在它的 `REFERENCE_ONLY` 里。
 `metadata` 是一个自由的键值表，本仓库常用 `triggers`；导入的 skill 还用 `source_author`、`source_url` 和 `imported`（导入的日期）（例如 `import-skills/wayfinder/SKILL.md`）。
 29 个 skill 的五个字段都齐全。
 
@@ -178,3 +178,4 @@ Claude Code 把整个包连同子目录一起拷进缓存，附属文件和 `tes
 | 0.6.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.6.1 | 2026-12-28 | DSGN-I：导入的 skill 不再用 `when_to_use` 字段，写成正文的两节（skill-builder 的 ARD-P） |
 | 0.6.2 | 2026-12-28 | skill 现在是 29 个 |
+| 0.6.3 | 2026-12-28 | DSGN-I：`research` 也以 "Use when" 开头；`check_skills.py` 检查描述的开头（issue #145） |

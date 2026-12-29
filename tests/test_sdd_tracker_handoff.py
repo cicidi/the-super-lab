@@ -1,5 +1,6 @@
 """tools/sdd_tracker.py handoff and resume."""
 
+import os
 import re
 
 import pytest
@@ -50,6 +51,7 @@ def form(world):
 def test_the_form_has_the_facts_filled_in(world, run):
     world.file("docs/features/demo/design/demo-design.md", DESIGN)
     world.set(world.gh_file, prs=["https://github.com/me/code/pull/7"])
+    world.git("remote", "add", "origin", "https://github.com/me/code.git")
     world.issue("the map", "wayfinder:map", body="phase: Converge\nfeature: demo\nlast_action: x\n")
     world.issue("mine", "claimed", comments=[(ago(2), "claimed-by: work @ code x")])
     world.issue("not mine", "claimed", comments=[(ago(2), "claimed-by: other @ tree x")])
@@ -65,6 +67,129 @@ def test_the_form_has_the_facts_filled_in(world, run):
     # HEAD, PLACE and OPEN_WORK in walter-worker's ww/handoff.py
     assert re.search(r"(?m)^## Handoff\b[^\n]*— (\S+) @ (\S+)$", said) and re.search(r"(?m)^- 没提交[^:：\n]*[:：].*pull/7", said)
     assert not world.writes()
+
+
+def _changes(said: str) -> str:
+    return re.search(r"- 没提交、没推送或没合并的改动: (.*)", said)[1]
+
+
+@pytest.mark.parametrize("private, everywhere, asks", [
+    ({}, "", True),
+    ({"CLAUDE.local.md": "offline: true\n"}, "", False),
+    ({}, "offline: true\n", False),
+    ({"CLAUDE.local.md": "Offline: ture\n"}, "", False),  # misspelt counts as on
+    ({"CLAUDE.local.md": "offline:\n"}, "", False),
+    ({"CLAUDE.local.md": "offline: False \n"}, "offline: true\n", True),  # the project's line comes first
+    ({"AGENTS.local.md": "offline: true\n", "CLAUDE.local.md": "offline: false\n"}, "", False),
+    ({"AGENTS.local.md": "tracker: local\n", "CLAUDE.local.md": "offline: true\n"}, "", False),
+    ({"CLAUDE.local.md": "The word offline: in a sentence.\n"}, "", True),
+])
+def test_offline_the_form_asks_github_nothing(world, run, private, everywhere, asks):
+    world.use_local()
+    world.git("remote", "add", "origin", "https://github.com/me/code.git")
+    world.set(world.gh_file, prs=["https://github.com/me/code/pull/7"])
+    for name, text in {"CLAUDE.local.md": "", **private}.items():
+        world.file(name, f"{text}\n## Active Feature: demo\n")
+    world.file("../home/.claude/CLAUDE.md", everywhere)
+    code, said = run("handoff", "--start")
+    assert code == 0 and "1 commits not pushed" in _changes(said)
+    assert bool(world.gh_calls()) == asks and ("pull/7" in _changes(said)) == asks
+    assert ("open pull requests: UNKNOWN, offline is on" in _changes(said)) != asks
+
+
+def test_offline_the_session_project_counts_as_it_does_for_the_hook(world, run, monkeypatch):
+    world.use_local()
+    world.git("remote", "add", "origin", "https://github.com/me/code.git")
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(world.file("../project/CLAUDE.local.md", "offline: true\n").parent))
+    assert run("handoff", "--start")[0] == 0 and not world.gh_calls()
+
+
+@pytest.mark.parametrize("command", [
+    ["handoff", "--start"], ["resume", "--goal", "x"], ["next"], ["claim", "1"], ["done", "1", "--no-commit", "x"],
+    ["add", "b", "--type", "ticket", "--body-file", "raw/b.md"], ["open", "demo", "--yes"], ["handoff", "--file", "raw/h.md"],
+])
+def test_offline_a_tracker_on_github_is_not_asked(world, run, form, command):
+    world.issue("a")
+    form("#1")
+    world.file("raw/b.md", "Do.\n\nVerify: ok\n")
+    world.file("CLAUDE.local.md", "offline: true\n\n## Active Feature: demo\n")
+    code, said = run(*command)
+    assert code == 1 and not world.gh_calls()
+    assert "`offline:`" in said and str(world.repo / "CLAUDE.local.md") in said and "tracker: local" in said
+    assert not world.ww("handoffs") and not world.local.exists()
+
+
+@pytest.mark.parametrize("line", ["github", "github:me/tracker"])
+def test_offline_a_line_that_names_github_stops_before_ww_is_asked(world, run, line):
+    """`ww tracker resolve` runs `gh repo view` itself when the line names no repository."""
+    world.file("CLAUDE.local.md", f"offline: true\ntracker: {line}\n\n## Active Feature: demo\n")
+    code, said = run("handoff", "--start")
+    assert code == 1 and "`offline:`" in said and not world.gh_calls() and not world.ww("calls")
+
+
+def test_a_byte_that_is_not_utf8_does_not_hide_the_offline_line(world, run):
+    world.use_local()
+    world.git("remote", "add", "origin", "https://github.com/me/code.git")
+    world.file("../home/.claude/CLAUDE.md", "").write_bytes(b"caf\xe9\noffline: true\n")
+    assert run("handoff", "--start")[0] == 0 and not world.gh_calls()
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root can read every file")
+@pytest.mark.parametrize("closed", [".claude/CLAUDE.md", ".claude"])
+@pytest.mark.parametrize("line", ["", "offline: true\n\n"])
+def test_a_global_file_that_cannot_be_read_does_not_count(world, run, closed, line):
+    """The hook passes over it too. One line on stderr says so; `run` gives stderr after stdout, which stays as it is without the file."""
+    world.use_local()
+    world.file("CLAUDE.local.md", f"{line}## Active Feature: demo\n")
+    code, plain = run("handoff", "--start")
+    assert code == 0 and "cannot read" not in plain
+    file = world.file("../home/.claude/CLAUDE.md", "offline: true\ntracker: github\n").resolve()
+    path = world.base / "home" / closed
+    path.chmod(0)
+    try:
+        code, said = run("handoff", "--start")
+    finally:
+        path.chmod(0o755)
+    assert code == 0 and said == f"{plain}cannot read {file}: an `offline:` or `tracker:` line in it does not count\n"
+
+
+def test_offline_a_tracker_that_ww_does_not_know_stays_local(world, run):
+    world.use_local()
+    world.set(world.ww_file, tracker={**world.ww("tracker"), "message": "The line 'tracker: gitlab' names no tracker"})
+    world.file("CLAUDE.local.md", "offline: true\ntracker: gitlab\n\n## Active Feature: demo\n")
+    code, said = run("handoff", "--start")
+    assert code == 0 and "names no tracker" in said and not world.gh_calls()
+
+
+@pytest.mark.parametrize("line", ["offline: false\n\n", ""])
+def test_not_offline_a_tracker_on_github_works_as_before(world, run, line):
+    n = world.issue("a")
+    world.git("remote", "add", "origin", "https://github.com/me/code.git")
+    world.set(world.gh_file, prs=["https://github.com/me/code/pull/7"])
+    world.file("CLAUDE.local.md", f"{line}## Active Feature: demo\n")
+    assert run("claim", n)[0] == 0 and world.said(n)[0].startswith("claimed-by: work @ code")
+    code, said = run("handoff", "--start")
+    assert code == 0 and f"#{n}（Note" in said and "pull/7" in _changes(said)
+
+
+@pytest.mark.parametrize("url, asks", [
+    ("https://github.com/me/code.git", True), ("git@github.com:me/code.git", True), ("ssh://git@github.com/me/code", True),
+    ("https://GitHub.com/me/code", True), ("git+ssh://git@github.com/me/code", True), ("git@github.com-work:me/code.git", True),
+    ("https://github-ci@gitlab.com/me/code", False), ("git@work:me/code.git", False),
+    ("https://gitlab.com/me/github-code.git", False),("git@gitlab.com:github/code.git", False), ("/srv/github/code.git", False),
+])
+def test_a_local_tracker_asks_github_only_when_the_code_is_there(world, run, url, asks):
+    world.use_local()
+    world.git("remote", "add", "upstream", url)
+    code, said = run("handoff", "--start")
+    assert code == 0 and bool(world.gh_calls()) == asks
+    assert ("open pull requests: UNKNOWN, no remote has github in its host name" in _changes(said)) != asks
+
+
+def test_without_a_remote_the_form_says_so_and_counts_nothing(world, run):
+    world.use_local()
+    code, said = run("handoff", "--start")
+    assert code == 0 and _changes(said) == "no remote" and not world.gh_calls()
 
 
 def test_a_form_that_was_not_filled_in_is_refused_and_each_line_is_named(world, run, form):
@@ -126,6 +251,7 @@ def test_a_release_does_not_point_to_a_handoff_that_is_not_there(world, run, for
 
 def test_the_form_on_no_branch_lists_no_pull_request_of_others(world, run):
     world.set(world.gh_file, prs=["https://github.com/me/code/pull/7"])
+    world.git("remote", "add", "origin", "https://github.com/me/code.git")
     world.git("checkout", "-q", "--detach")
     assert "pull/7" not in run("handoff", "--start")[1]
 

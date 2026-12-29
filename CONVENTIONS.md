@@ -44,7 +44,8 @@ metadata:               # arbitrary string-to-string map for extensions
 
 ### Description rules (per obra CSO)
 
-- Start with "Use when..." to focus on triggering conditions
+- Start with "Use when..." to focus on triggering conditions. A skill that is only read starts with
+  "Not an entry skill" and is listed in `REFERENCE_ONLY` of `tools/check_skills.py`, which checks both
 - Say first which kind of request it is for, in general words; then quote what users really say, in English and Chinese
 - When the skill must be read before anything is done, add "Load it first, before you open a file or run a command"
 - Describe the problem, not the solution
@@ -250,7 +251,8 @@ one too. When it is on:
 The tracker is a setting of its own: `tracker: local` keeps the tickets on the machine.
 In Claude Code the plugin's hook `hooks/offline.sh` also refuses `WebSearch` and `WebFetch`
 in the whole session while the setting is on. Everything else, such as `gh`, `curl` or
-a script, is held back only by this rule, and so is every tool in OpenCode and Cursor.
+a script, is held back only by this rule, and so is every tool in OpenCode and Cursor; only
+`tools/sdd_tracker.py` stops by itself, before its first `gh`, when the tracker is on GitHub.
 The conversation itself still goes to the model's provider.
 
 ## Prohibited
