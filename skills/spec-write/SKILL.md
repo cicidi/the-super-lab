@@ -26,12 +26,12 @@ metadata:
     - start spec
     - new spec
     - where do I start with a spec
-  spec_bundle_version: "1.0.101"
+  spec_bundle_version: "1.0.102"
   spec_built_at: "2026-12-28"
-  spec_git_sha: "0febe2b3"
+  spec_git_sha: "cd50187a"
 ---
 <!-- SPEC-BUNDLE-START -->
-> **SDD spec bundle** `1.0.101` · built 2026-12-28 · git `0febe2b3`
+> **SDD spec bundle** `1.0.102` · built 2026-12-28 · git `cd50187a`
 <!-- SPEC-BUNDLE-END -->
 
 # spec-write

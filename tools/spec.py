@@ -211,12 +211,12 @@ def log(args: argparse.Namespace) -> None:
     if date_at is None:
         refuse(f"the Change Log of {path} has no `Date` column. Add it, then run this again.")
     what_at = next(i for i in range(len(names)) if i not in (version_at, date_at))
-    rows = [cells(line) for line in lines[first:end]]
+    rows = [row + [""] * (len(names) - len(row)) for row in map(cells, lines[first:end])]
     if rows and rows[-1][date_at] == TODAY and rows[-1][what_at] == in_cell(what):
         print(f"nothing written: the last row, {rows[-1][version_at]}, already says this")
         return
     versions = [m for row in rows if (m := _THREE_PARTS.fullmatch(row[version_at]) or _TWO_PARTS.fullmatch(row[version_at]))]
-    before = (*map(int, versions[-1].groups()), 0)[:3] if versions else None
+    before = max(((*map(int, m.groups()), 0)[:3] for m in versions), default=None)  # not the last: a log can have its newest row first
     final = (_parse_frontmatter("\n".join(lines)) or {}).get("state") == "final"
     version = next_version(before, kind, final)
     row = "|" * (len(names) + 1)
@@ -256,8 +256,11 @@ def set_line(lines: list[str], prose: list[str], at: int, form: re.Pattern, new:
     """Rewrite the first mark below the heading in line `at`, or put `new` there; the old mark is returned."""
     for n in range(at + 1, next_heading(prose, at, 4)):
         if found := form.match(prose[n]):
-            lines[n] = prose[n][: found.start(1)] + value
-            return found[1]
+            label, old = prose[n][: found.start(1)], found[1]
+            if label.count("**") % 2:  # `**Status: todo**`: the stars go around the label alone
+                label, old = label.rstrip() + "** ", old.removesuffix("**")
+            lines[n] = label + value
+            return old
     if new:
         lines[at + 1:at + 1] = ["", new] if prose[at + 1:at + 2] == [""] else [new]
     return ""

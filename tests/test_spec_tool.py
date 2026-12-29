@@ -106,6 +106,20 @@ def test_log_refuses_what_it_cannot_write_to(repo):
     assert "## Change Log" in spec(repo, "log", str(doc(repo, "prd", "\n## Overview\n")), "--minor", "x", code=1)
 
 
+def test_a_log_with_the_newest_row_first_gives_no_version_twice(repo):
+    path = doc(repo, "prd", f"{LOG}| 1.4.0 | 2026-12-02 | second |\n| 1.3.0 | 2026-12-01 | first |\n")
+    spec(repo, "log", str(path), "--minor", "third")
+    assert path.read_text().endswith(f"| 1.5.0 | {TODAY} | third |\n")
+
+
+@pytest.mark.parametrize("last", ["| 0.2.0 |", "| 0.2.0 | 2026-12-02 |", "| |"])
+def test_a_row_that_lacks_cells_does_not_stop_the_log(repo, last):
+    path = doc(repo, "prd", f"{LOG}| 0.1.0 | 2026-12-01 | first |\n{last}\n")
+    spec(repo, "log", str(path), "--minor", "third")
+    after = "0.3.0" if "0.2.0" in last else "0.2.0"
+    assert path.read_text().endswith(f"{last}\n| {after} | {TODAY} | third |\n")
+
+
 # mark
 
 PLAN = """
@@ -147,6 +161,15 @@ def test_the_status_of_a_task(repo, monkeypatch, ident, args, line):
     git(repo, "add", ".")
     monkeypatch.chdir(repo)
     assert _only_marks(path.relative_to(repo))  # so the commit needs no Spec-Review line
+
+
+@pytest.mark.parametrize("before, after", [("**Status: todo**", "**Status:** in progress"), ("- **状态：未开始**", "- **状态：** in progress"),
+                                           ("**Status**: todo", "**Status**: in progress")])
+def test_a_status_that_is_bold_as_a_whole_keeps_its_stars_in_pairs(repo, before, after):
+    path = doc(repo, "impl-plan", f"\n## IMPL-A — first\n\n{before}\n{LOG}")
+    spec(repo, "mark", str(path), "IMPL-A", "in progress")
+    assert after in path.read_text().splitlines()
+    assert not check_marks(path)
 
 
 CASES = """

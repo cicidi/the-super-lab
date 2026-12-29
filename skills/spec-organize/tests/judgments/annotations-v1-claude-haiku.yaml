@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: a3a212f1c532cd9e
+corpus_sha: becaad8b38d3ae9c
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md and spec-driven-development-prd.md:
-    ids like PRD-A, DSGN-B, ARD-A, IMPL-A, TST-A, QUES-A; only numeric ids appear
-    as forbidden examples in SPEC-STANDARD.md'
-  confidence: 0.8
+  evidence: Ids in the corpus are letter-prefixed (PRD-A, DSGN-B, ARD-EM, TST-V).
+    Bare-numeric forms appear only as forbidden examples in SPEC-STANDARD.md.
+  confidence: 0.7
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,8 +22,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md DSGN-B/C/D and pipeline-design.md PIPE-A..PIPE-L
-    cite PRD-A through PRD-AJ; PRD-G is deferred (ARD-N)
+  evidence: Parent PRD ids are cited in design clauses (e.g. pipeline-design PIPE-A/PIPE-K,
+    document-standard DSGN-E/J/P). PRD-G is deferred per ARD-N. TST-O records a pass.
   confidence: 0.7
 - id: GOOD-C
   verdict: pass
@@ -34,20 +33,21 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development/ has prd/, design/, decision-history/, impl-plan/
-    and test-plan/, each with committed spec-driven-development-*.md entries
-  confidence: 0.95
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/ and test-plan/, each holding a committed .md entry.
+  confidence: 0.9
 - id: GOOD-D
-  verdict: pass
+  verdict: disputed
   votes:
   - pass
+  - fail
   - pass
+  - fail
   - pass
-  - pass
-  - pass
-  evidence: Every feature doc in the corpus ends with '## Change Log'; SPEC-STANDARD.md
-    has none but is a supporting file, which needs no Change Log
-  confidence: 0.6
+  evidence: Every committed feature document in the corpus ends with a level-2 Change
+    Log section. SPEC-STANDARD.md is a supporting file and has none.
+  confidence: 0.75
+  claude_audit: 'disagree with the fail votes: read by script on 2026-12-28, of the 139 committed documents under docs/features only SPEC-STANDARD.md does not end with Change Log. It is a supporting file, whose changes are logged in document-standard-design.md. That exemption was written down by the agent in ARD-EL and the owner has not confirmed it yet.'
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,9 +56,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md ''### 子问题归属'' rows: owners 人决定 / AI
-    查完人决定 with evidence ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN'
-  confidence: 0.9
+  evidence: spec-driven-development-design.md has a 子问题归属 table with owners 人决定 /
+    AI 查完人决定 and evidence citing ARD ids such as ARD-CK, ARD-BL and ARD-BN.
+  confidence: 0.85
 - id: GOOD-F
   verdict: pass
   votes:
@@ -67,9 +67,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md '## Example Domains' and skills/spec-review/SKILL.md
-    'Examples' name shed, 北京旅游, 数学题, 股票
-  confidence: 0.95
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
+    shed, 北京旅游, 数学题 and 股票.
+  confidence: 0.9
 - id: BAD-B
   verdict: pass
   votes:
@@ -78,10 +78,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: No committed doc over its cap once Mermaid flowcharts are excluded; largest
-    capped doc is test-plan at 786 lines (cap 800), skill-contracts 1189 lines is
-    mostly flowcharts
-  confidence: 0.6
+  evidence: 'Largest counted documents are below cap: spec-write design ~880 lines,
+    impl-plan 897, test-plan 786. skill-contracts 1189 lines, mostly Mermaid flowchart
+    lines that are not counted.'
+  confidence: 0.7
 - id: BAD-C
   verdict: pass
   votes:
@@ -90,8 +90,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    as '**Contract authority:**' and says the contract wins
+  evidence: skills/spec-review/SKILL.md names docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    as Contract authority and says the contract wins on conflict.
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -101,6 +101,7 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-decision-history.md Decision Log: ARD rows run
-    EM 2026-12-28 down through A 2026-09-25 in date-descending order'
-  confidence: 0.7
+  evidence: spec-driven-development-decision-history.md Decision Log ARD rows run
+    from 2026-12-28 (ARD-EM) at the top down to 2025-09-25 (ARD-A) in date-descending
+    order.
+  confidence: 0.8
